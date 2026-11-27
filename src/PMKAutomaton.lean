@@ -27,6 +27,7 @@ import PMKAutomaton.AutonomousCensus43
 import PMKAutomaton.ClockPhaseSymmetry
 import PMKAutomaton.PhaseTimedRing
 import PMKAutomaton.ClockGatedCycle
+import PMKAutomaton.ClockReferenceBoundary
 import PMKAutomaton.CollisionBoundary
 
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/

@@ -4,7 +4,8 @@ See the [named premises](../../SCOPE.md#named-premises) and the [checked results
 
 ## Timed and interacting persistent targets
 
-- Admit the retained clock reference before using nonconstant native gates; full-root scalar invariance forces constancy (`ClockPhaseSymmetry.full_root_invariance_constant`).
+- Admit a local retained clock-reference encoding with a zero readout and occupied transport/update law for both directions; field-only and position-only readers fail (`ClockReferenceBoundary.no_packet_reader`, `backward_site_not_temporal_advance`).
+- Identify the retained clock-plane reference under symmetries before using nonconstant gates; full-root scalar invariance forces constancy (`ClockPhaseSymmetry.full_root_invariance_constant`).
 - Identify the robust unit-average Boolean cycle with a labelled charged excitation and its physical Margin (`ClockGatedCycle.unit_cycle`).
 - Classify the full inverse-paired phase-table space; the complete gate census covers only kinds 1/4 (`PhaseTimedRing.InversePaired`).
 - Define native per-packet collision routing/action before a 2/3-packet mass census; Boolean lifts disagree on turns (`CollisionBoundary.no_native_collision_turn_readout`).

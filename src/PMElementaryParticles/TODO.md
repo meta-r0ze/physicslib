@@ -4,7 +4,8 @@ See [SCOPE](../../SCOPE.md#named-premises) for the shared premises.
 
 ## Autonomous excitation cycles
 
-- Admit the retained clock reference and identify the robust timed unit-average candidate with the charged electron and physical Margin (`ClockGatedCycle.unit_cycle`, `ClockPhaseSymmetry.full_root_invariance_constant`).
+- Resolve the upstream local clock-reference admission before collisions or the 1+1 lift: current fields cannot read phase zero, and backward site readings retreat (`ClockReferenceBoundary.no_packet_reader`, `backward_site_not_temporal_advance`).
+- Identify the admitted timed unit-average cycle with the charged electron and physical Margin (`ClockGatedCycle.unit_cycle`).
 - Define native labelled collision routing/action and spatial interactions for the proton target; Boolean collision-only flow cannot bind (`CollisionBoundary.no_native_collision_turn_readout`, `no_confined_collision_only`).
 - Derive or calibrate the shared root-update duration; distinguish the context rate relation from a PM theorem (`ClockScaleBoundary`, `PMSubstrate.ClockScale.TickDuration`; [SCOPE](../../SCOPE.md#named-premises)).
 - Resolve kind 2/3 winding at n=43 before claiming a complete at-rest classification (`AutonomousRing.closed_half_rate_two/three`).

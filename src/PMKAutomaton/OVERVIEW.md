@@ -3,6 +3,30 @@
 The results keep their stated hypotheses. Use [TODO](TODO.md) for the open work.
 Import `PMKAutomaton.Interface` for transport and `PMKAutomaton.Values` for the checked numbers.
 
+## Local clock-reference admission
+
+`ClockReferenceBoundary` audits the local phase-zero reader. The clock coordinate
+exists as a supplied input. Its physical encoding at an occupied site is not proved.
+The collision-rule and 1+1-lift tasks stop here, as required by the admission check.
+
+| Existing data / proposed reader | Checked result | Lean source |
+| --- | --- | --- |
+| Retained `ClockControlledRoot.State` phase | If retained locally, its zero guard is exactly the timed gate. | `supplied_reference_guard` |
+| Existing clock update | Advances the supplied phase by `finRotate 43`, leaving the root coordinate fixed. | `supplied_reference_advance` |
+| Occupied one-packet state without the phase | Even the all-marker, all-phase candidate family has no phase-blind zero reader. | `no_packet_reader` |
+| All receiver fields, even beyond a local stencil | No zero reader works on every state: identical fields can accompany phases 0 and 1. | `no_receiver_field_reader` |
+| Root position alone | Does not determine the independent supplied temporal phase. | `no_position_reader` |
+| Use `ClockSites.site` as the temporal reference | A backward root retreats the site while time advances. Initial equality is lost. | `backward_site_not_temporal_advance` |
+| Use the standalone root clock to maintain phase = site | It advances phase and keeps position fixed, so equality is lost. | `standalone_clock_not_site` |
+| Missing admission | A local retained clock-reference encoding, zero-marked readout and occupied transport/update law that intertwines with the existing clock, including both travel directions and the retained symmetry reference. | Open; conditional supplied-phase reads do not construct this interface. |
+
+These obstructions concern the full existing product state spaces. They do not rule
+out an admitted correlated family or a future retained clock register. Copying the
+free phase into a new register would supply the missing admission. `probe_realisation`
+also receives the shared phase; it does not recover it from the probe. Coherent
+`RootClockCalibration` tests use supplied pulses and do not construct that local
+zero reference. No clock duration, collision rule or spatial lift is chosen here.
+
 ## Clock-timed native cycles
 
 The global phase is native state. `PhaseTimedRing.tick` scatters, streams and
