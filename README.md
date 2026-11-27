@@ -11,7 +11,7 @@ This output is an informational theoretic dual to the standard model. The Lean p
  * [Substrate](src/PMSubstrate): PM to the vacuum to derive the E8 lattice with its split on D4, clock 43, invariants, etc.
  * [Action](src/PMAction) - PM dynamics on the substrate to get the Lagrangian and General Relativity and gauge/scalar transport.
  * [Constants](src/PMConstants) - The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
- * [KAutomaton](src/PMKAutomaton) - State and record transfer between E8 nodes, a reversible cellular automaton.
+ * [KAutomaton](src/PMKAutomaton) - State and record transfer between E8 nodes, a reversible E8 node update system.
  * [Elementary Particles](src/PMElementaryParticles) - Systems that can persist on top of the substrate.  (All 5 x 3 generations, "mass" & decay rates)
  * [Flavor](src/PMFlavor) - Information transfer (flavor mixing, wall spectra, propagation)
  * [Hadrons](src/PMHadrons) - Composites systems: proton, neutron, etc. Their mass and decays.

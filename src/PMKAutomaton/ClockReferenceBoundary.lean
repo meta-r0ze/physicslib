@@ -29,7 +29,7 @@ zero-marked readout equal to the existing phase and a transport/update law
 intertwining the occupied tick with ClockControlledRoot.clock. It must work
 along both forward and backward legs and specify the retained clock-plane
 reference under symmetries. A copied free phase would supply this interface,
-not derive it. No independent oscillator, offset rule or premise is added.
+not derive it. No independent clock state, offset rule or premise is added.
 
 The requested collision and 1+1 tasks stop at this boundary. These theorems
 are obstructions to the proposed phase-blind readers, not a no-go for every

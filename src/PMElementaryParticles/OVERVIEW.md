@@ -159,8 +159,9 @@ keep the detailed audit. Closed-ring zero erasure does not prove reference renew
 
 `RootCollisionCharge.routes_preserve_electric` checks the canonical charge on the
 supplied root/channel payload routings; it does not admit a physical collision.
-The [ether tests](../PMKAutomaton/OVERVIEW.md#vacuum-ether-and-particle-defects) find
-marker robustness but failure under one-site clock errors.
+The [per-site clock reading tests](../PMKAutomaton/OVERVIEW.md#vacuum-site-clock-readings-and-localized-differences) find
+rate-one recurrence throughout the maximal-agreement one-packet sector. A single-site
+clock change crosses invariant sectors; physical energy and charge admission remain open.
 
 Work proceeds in that order. A robust recurring native pattern is the target;
 encoding-dependent Hamming distances are not physical mass costs.
@@ -178,6 +179,9 @@ encoding-dependent Hamming distances are not physical mass costs.
 | Complete kind-1/kind-4 subclass census | All 2^22 gate sets at odd n=3..13 and n=43. Odd M gates: at rest, average M. Even M: moving, average M. Arbitrary phase tables are not classified. |
 | Unit gate | n=43: T=86, R=2 proved. Small tested rings: T=172, R=4 computed. Marker independence includes arbitrary backgrounds; full support also includes spectator markers. |
 | Time reversal | `PhaseTimedRing.reverse_tick` uses the native collision-dressed chart. Bare phase negation with stream exchange is not asserted to reverse the ordered tick. |
+| Joint invariants / energy | `JointInvariants`: packet number and relative-clock densities are conserved. `ClockMassObstruction.no_joint_at_rest_normalization`: no radius-two additive density equals the reversal average on every admitted at-rest joint state. Uniform-background normalization alone does not select energy. |
+| Invariant-preserving static-marker test | Kind 0/no double flip excludes every single-marker flip by marker count. Kind 0/double flip admits 3,038 flips at radius two; all change its unit mirror rate. Sector robustness and scattering are separate tests. |
+| Geometric clock trial | `GeometricClockTrial.no_at_rest_return`: t ± site fails at rest in both directions. No physical clock or energy is chosen. |
 | Two/three packets, collision-only | No localized bound state, for AA/AB/BB or AAA/AAB/ABB/BBB. Named turns need a routing definition: compatible lifts give different counts. General marker-mediated families remain unclassified. |
 
 See [PMKAutomaton](../PMKAutomaton/OVERVIEW.md#clock-timed-native-cycles) for formulas,

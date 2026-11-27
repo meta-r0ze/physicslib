@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Candidate-ether one-site phase-error census, not a physical vacuum census.
+"""Stored per-site clock-reading one-site phase-change census, not a physical vacuum census.
 
-Usage: python3 tools/ether_defect_census.py OUTPUT.csv
+Usage: python3 tools/site_clock_packet_census.py OUTPUT.csv
 Checks all 43 error sites, all 42 nonzero relative offsets, and all 43*43*2
 initial phase/position/direction states per profile. CSV stores the site-zero
 normalization; every other site's grouped results are independently checked.
-Markers are spectators for routing (EtherDefect.chart_marker_offset).
+Markers are spectators for routing (SiteClockPacket.chart_marker_offset).
 The phase is a proved chart on local clock fields, not an external controller.
 """
 from collections import Counter

@@ -15,7 +15,7 @@ The existing NativeSplit.stationary_iff also fixes the homogeneous lifted
 rest modes for its stated small nonzero split-tick interval, uniformly in
 torus size. This does not identify each four-phase scheduling microstep with
 a 43-tick clock, or prove completeness of these modes as physical initial states.
-The ether candidate is a new structure, not a consequence of stationarity.
+The per-site clock reading candidate is a new structure, not a consequence of stationarity.
 -/
 noncomputable section
 namespace PMKAutomaton.VacuumClockAudit

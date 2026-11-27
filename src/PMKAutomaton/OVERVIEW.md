@@ -3,12 +3,11 @@
 The results keep their stated hypotheses. Use [TODO](TODO.md) for the open work.
 Import `PMKAutomaton.Interface` for transport and `PMKAutomaton.Values` for the checked numbers.
 
-## Vacuum, ether and particle defects
+## Vacuum, site clock readings and localized differences
 
-GoL labels describe patterns here. An **ether** is a periodic background.
-A **defect** differs locally from that background. An **oscillator** returns
-at rest. A **spaceship** recurs while moving. These names do not identify a
-pattern with a physical particle.
+The descriptions below concern recurring at-rest patterns, recurring moving
+patterns, and localized differences from the vacuum. The stored per-site
+clock readings are model inputs, not a derived E8 structure.
 
 | Certified vacuum data | Does a local state tick? | Proof / limit |
 | --- | --- | --- |
@@ -16,38 +15,134 @@ pattern with a physical particle.
 | Homogeneous lift of those modes | Fixed by the existing split tick in its certified small nonzero tick interval, uniformly in torus size; each site's amplitudes equal the original mode. | `split_rest_fixed`, `restField_at`; separate scheduling microsteps are not identified with a 43-phase vacuum clock. |
 | Certified two-stream reference field | Exactly fixed by its existing discrete update, not only up to phase. | `reference_tick_fixed` |
 
-| Candidate ether property | Result | Lean source |
+| Candidate per-site clock reading property | Result | Lean source |
 | --- | --- | --- |
-| Site state | Observable `Fin 43` clock, advanced by the existing `finRotate 43`. A faithful full-phase alphabet needs at least 43 states. | `EtherClock.advance`, `minimum_alphabet` |
+| Site state | Observable `Fin 43` clock, advanced by the existing `finRotate 43`. A faithful full-phase alphabet needs at least 43 states. | `SiteClockReading.advance`, `minimum_alphabet` |
 | Reversibility / homogeneity | A permutation; commutes with arbitrary site reindexing, including translations. | `advance`, `translation_invariant` |
 | Time reversal | Negate each local phase; this is an involution reversing clock advance. | `reverse_involutive`, `reverse_advance` |
-| Uniform ether | The orbit of uniform fields is an invariant family; every field returns after 43 ticks. It is not pointwise fixed. Empty native packet ports also preserve this ether evolution. | `uniform_advance`, `period`, `not_fixed`, `EtherDefect.empty_tick` |
-| Local zero reader | Reads its own stored clock value, not the packet's direction-dependent site coordinate. | `local_zero`, `EtherDefect.step`, `realizes_tick` |
+| Uniform per-site clock reading | The orbit of uniform fields is an invariant family; every field returns after 43 ticks. It is not pointwise fixed. Empty native packet ports also preserve this per-site clock reading evolution. | `uniform_advance`, `period`, `not_fixed`, `SiteClockPacket.empty_tick` |
+| Local zero reader | Reads its own stored clock value, not the packet's direction-dependent site coordinate. | `local_zero`, `SiteClockPacket.step`, `realizes_tick` |
 | Local phase error | The offset persists. There is no synchronization or error repair. | `profile_advance`, `error_persists` |
 
-This ether is a candidate structure, assumed only in its conditional tests
+This per-site clock reading is a candidate structure, assumed only in its conditional tests
 ([SCOPE](../../SCOPE.md#named-premises)). It is not the certified rest vacuum.
 Its observable phases are not complex global phases. A physical clock reference
 and its symmetry admission remain open.
 
-| Defect / perturbation, n=43 | Full return | Turns | Per 43 ticks | Net displacement | Persistence test |
+| Localized difference from the vacuum / perturbation, n=43 | Full return | Turns | Per 43 ticks | Net displacement | Persistence test |
 | --- | --- | --- | --- | --- | --- |
-| Uniform-ether single packet, either direction | 86 | 2 | 1 | 0 | Oscillator for all marker words and initial phases; `uniform_oscillator`. |
+| Uniform site clocks, single packet, either direction | 86 | 2 | 1 | 0 | Recurring at-rest pattern for all marker words and initial phases; `uniform_recurring_at_rest`. |
 | Every single-marker change | 86 | 2 | 1 | 0 | Passes; markers do not control routing. |
-| One-site phase error: rate-one outcomes | 86 | 2 | 1 | 0 | Oscillator; computational census, 144,480 normalized initial states. |
-| One-site phase error: changed oscillator | 172 | 6 | 3/2 | 0 | Fails the same-average test; `error_oscillator`, `changed_average`, `phase_error_changes_rate`; 7,224 census states. |
-| One-site phase error: moving outcomes | 86 | 0 | 0 | +86 or -86 | Spaceships, not at-rest oscillators; `error_spaceships`, `native_error_spaceships`; 1,806 census states in each direction. |
+| One-site phase error: rate-one outcomes | 86 | 2 | 1 | 0 | Recurring at-rest pattern; computational census, 144,480 normalized initial states. |
+| One-site phase error: changed recurring at-rest pattern | 172 | 6 | 3/2 | 0 | Fails the same-average test; `error_recurring_at_rest`, `changed_average`, `phase_error_changes_rate`; 7,224 census states. |
+| One-site phase error: moving outcomes | 86 | 0 | 0 | +86 or -86 | Recurring moving patterns; `error_recurring_movers`, `native_error_recurring_movers`; 1,806 census states in each direction. |
 
-The clock error remains as a pinned phase-offset defect. It can coexist with the
-packet pattern, but does not leave its rate invariant in every case. Therefore
-this ether does not give a phase-error-robust electron candidate.
-`tools/ether_defect_census.py` checks all 43 error locations, all 42 nonzero offsets
+The changed site retains its phase offset. The examples have different values of
+an additive joint invariant: adjacent-clock agreement is 43 before a single-site
+change and 41 after it. They do not exhibit a native violation of conservation.
+An incoming localized background difference would carry its own invariant values;
+its scattering is a separate question.
+`tools/site_clock_packet_census.py` checks all 43 error locations, all 42 nonzero offsets
 and all 43×43×2 phase/position/direction starts: 6,678,588 compact initial states.
 The table and CSV normalize the error site to zero: 155,316 states and 1,806 cycles.
 Each other location is checked to give the same grouped results. Marker XOR
 commutes with the chart step (`chart_marker_offset`). The complete census is
 computation; explicit rate-changing and moving counterexamples are kernel proofs.
 Native return is on the finite ring; no 1+1 or infinite-cover field return is claimed.
+
+## Additive invariants and the mass normalization
+
+The density convention is a translation-homogeneous rational function of at most
+five consecutive sites. We quotient spatial differences, whose sums vanish, and
+retain the constant site-count density. The Boolean calculation applies to all
+periodic ring sizes. Radius is a bound, so each column includes shorter densities.
+The exact bases are generated by `tools/additive_invariant_audit.py` and
+`tools/local_invariant_rank.cpp`. The native truth table is kernel-checked by
+`LocalInvariantRuleTable.table_matches_native`. Modular rank plus independent
+rational vectors, checked by exact pullback, certifies each calculated basis.
+This calculation is not a Lean proof of the elimination algorithm.
+
+| Kind | Double-marker flip | Radius 0 dimension / basis | Radius 1 dimension | Radius 2 dimension |
+| --- | --- | --- | --- | --- |
+| 0 | No | 3: site count, packet number, marker count | 25 | 729 |
+| 0 | Yes | 2: site count, packet number | 7 | 37 |
+| 1 | No | 3: site count, forward number, backward number | 11 | 41 |
+| 1 | Yes | Same three | 9 | 33 |
+| 2 | No / yes | 2: site count, packet number | 2 / 2 | 2 / 2 |
+| 3 | No / yes | 2: site count, packet number | 2 / 2 | 2 / 2 |
+| 4 | No | 2: site count, packet number | 20 | 917 |
+| 4 | Yes | Same two | 32 | 1559 |
+
+Kind 2 and kind 3 are conjugate by marker complement
+(`LocalInvariantRuleTable.two_three_conjugacy`). For kinds 1/no-flip and
+4/no-flip, each finite closed orbit of translation-reduced Walsh characters
+under pullback gives one basis vector: the sum of its characters. The other
+bases use exact linear elimination; their coefficient files are generated by
+the audit tool. The large dimensions do not count distinct physical energies.
+
+| Joint account / constraint | Checked finding | Source |
+| --- | --- | --- |
+| Packet number | Conserved, including collisions in the Boolean projection. | `JointInvariants.packet_number_conserved` |
+| Carried labels | Each payload count and every supplied charge sum are conserved by both routings. No native root/channel admission is supplied. | `RootCollisionRoutes.charge_conserved`, `full_erases_native` |
+| Stored-clock on-site density | Complete rational basis: site count and packet number; exact rank 342 on the 344-state alphabet. | Audit tool `--clock-onsite`; number sufficiency is proved in Lean. |
+| Relative clock readings | Every function of four relative readings in five sites is pointwise invariant. The indicator functions form a 43^4-dimensional density basis before quotienting spatial differences. This is only the pure-clock sector. | `JointInvariants.clock_density_conserved`, `ClockDensityBasis.relative_normal_form`, `indicator_expansion`, `expansion_unique` |
+| Mixed stored-clock radius 1/2 densities | Not classified. Pure-clock families and the on-site result do not give this full basis. | Open audit scope. |
+| Adjacent-clock agreement | Conserved. Its maximal value forces a uniform field; a genuine single-site phase change cannot preserve it. | `agreement_conserved`, `uniform_of_maximal_agreement`, `single_phase_change_not_preserving` |
+| Number plus background account | For every nonnegative rational λ, N + λ(43 − agreement) is nonnegative and conserved, and equals 1 on the uniform single-packet family. Normalization there selects no λ. | `additive_account_conserved`, `additive_account_nonnegative`, `additive_account_uniform` |
+| Turn-related account, kind 4 | (43/2) times singleton activity now plus next tick is a radius-one invariant; it equals 43 on one packet. It uses the zero-turn Boolean double-occupancy interpretation. | `TurnActivityInvariant.turn_cycle_conserved`, `local_density`, `one_packet_value` |
+| PM Conservation | The present requirement is injectivity. It does not require the supplied cost to be conserved. An explicit swap changes cost while satisfying the requirement. | `pm_requirements_allow_changing_cost` |
+| Normalize every admitted at-rest joint pattern by its reversal average | Impossible for any homogeneous radius-two additive density: two states have identical five-site neighbourhood multisets but averages 1 and 3/2. This includes nonconserved densities. | `ClockMassObstruction.no_joint_at_rest_normalization` |
+| Static-marker counterpart | Kind 0, either double-marker choice: two at-rest patterns have the same local multisets but averages 43/12 and 43/20. | `LocalMassObstruction.no_joint_turn_normalization` |
+
+| Static rule kind, both double-marker choices | Isolated-single-packet reversal normalization | Additive invariant / obstruction |
+| --- | --- | --- |
+| 0 | Fails if both exhibited trapped patterns are admitted. | `LocalMassObstruction.no_joint_turn_normalization` |
+| 1 | Zero turn rate; no massive at-rest single packet. | Separate forward and backward numbers are conserved. |
+| 2 / 3 | Every positive full return has average 43/2; this also covers any at-rest subset. | (43/2) N; `TurnActivityInvariant.half_two_normalization`, `half_three_normalization`, `number_account_conserved`. |
+| 4 | Every single packet has average 43. | 43 N; `saturated_normalization`, `number_account_conserved`; the finer turn-cycle account is another invariant. |
+| Stored site clocks, zero gate | Uniform family alone: yes, N and infinitely many background accounts. All exhibited at-rest patterns: no radius-two solution. | `JointInvariants.number_matches_uniform_turn_rate`, `additive_account_uniform`; `ClockMassObstruction.no_joint_at_rest_normalization`. |
+
+These are existence tests for scalar accounts, not selected physical energies.
+Static marker changes leave the kind-2/3 and kind-4 one-packet averages fixed;
+this follows before imposing further invariant-preserving restrictions. Their
+rates are 43/2 and 43, respectively, so neither supplies the unit-rate candidate.
+
+The stronger normalization no-go assumes both exhibited at-rest states are admitted.
+Restricting normalization to a uniform background admits packet number already;
+it does not determine energy. No physical energy is selected here. An energy
+that also values motion or background, a nonlocal account, or a smaller admitted
+state family is a different requirement. Both collision routings erase to the
+same Boolean rule. Their full labelled bases are not computed, including the
+existing test alphabet `Root × Channels` in EP `RootCollisionCharge`. That
+Cartesian product is supplied data, not a derived root/channel admission.
+
+| Invariant-preserving single-packet test, n=43 | Return / average | Collision interpretation |
+| --- | --- | --- |
+| Any change preserving maximal agreement, with any marker word, phase and heading | 86 ticks, 2 turns, zero displacement, average 1. | Any perturbation preserving all invariants is a subset of this proved rate-preserving family. |
+| One nonzero single-site clock change | Excluded from the uniform invariant sector. | The inserted background difference changes agreement by −2. It is not a native transition within that sector. |
+| Static unit mirror, kind 0/no double-marker flip | Average 1; all 3,698 single-marker flips over its 86 phases are excluded already by radius-one accounts (marker count suffices). | This marker test is vacuous within the fixed sector. Packet position/heading changes stay on the same 86-state orbit. |
+| Static unit mirror, kind 0/double-marker flip | 3,038 of 3,698 single-marker flips preserve every radius-two invariant; 660 are excluded. All admitted flips change the rate. | 86 moving zero-turn outcomes; 2,952 different at-rest outcomes. Exact basis evaluation and native one-packet iteration; tool flag `--mirror-sectors`. |
+| Always-turning kind 4 | Every one-packet state returns at rest with average 43, also after marker changes. | `AutonomousRing.saturated_resting`, `saturated_marker_robust`; a non-unit rate, with the existing conditional non-saturation conflict. |
+| Incoming background difference already present | Not classified by this test. | Uniform rate-one, rate-3/2 and moving zero-turn outcomes from the previous census compare joint initial states in different sectors. No charged scattering law or selected energy is inferred. |
+
+The rate result is `JointInvariants.recurring_when_agreement_preserved`. It does
+not prove identity retention, a physical Margin, or correction of a background
+perturbation. Boolean number is not a derived electric-charge label.
+
+## Geometric local-clock trial
+
+`GeometricClockTrial` tests exactly t + site(x) and t − site(x), using the native
+site reading and temporal advance. These trials have no free clock register.
+Their initial temporal origin, aligned chart and choice of sign are supplied
+([SCOPE](../../SCOPE.md#named-premises)). Neither trial gives a recurring at-rest
+single packet: every positive full-state return has nonzero lifted displacement,
+for either initial direction and any marker word (`no_at_rest_return`).
+A proved drift/potential balance establishes this for all horizons (`drift_balance`).
+For t + site, the local phase advances by two on forward motion and by zero on
+backward motion (`phase_forward`, `phase_backward`); the opposite sign reverses
+these roles. This rules out these affine trials, not every geometric clock.
+Marker, packet-position/heading, temporal-origin and geometry changes remain
+possible perturbations; there is no free single-site phase-register error.
 
 ## Root collisions: what is and is not selected
 
@@ -77,7 +172,7 @@ supply a new objective. The next spatial lift and proton census remain open.
 
 `ClockReferenceBoundary` audits the local phase-zero reader. The clock coordinate
 exists as a supplied input. Its physical encoding at an occupied site is not proved.
-The candidate ether below supplies a local clock as an explicit model input. It
+The candidate per-site clock reading above supplies a local clock as an explicit model input. It
 does not derive that clock from the certified rest vacuum.
 
 | Existing data / proposed reader | Checked result | Lean source |

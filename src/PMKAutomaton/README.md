@@ -1,7 +1,7 @@
 # PMKAutomaton
 
 PMKAutomaton describes state and record transfer between E8 nodes. It is an E8
-persistence automaton: a reversible cellular automaton on the E8 substrate.
+persistence automaton: a reversible node update system on the E8 substrate.
 Import `PMKAutomaton.Interface` for the handoff, record, cost, clock and
 route and embedded symmetry theorems. Import `PMKAutomaton.Values` for the checked numbers and
 their conditions. Use [the component inventory](OVERVIEW.md#component-contracts) and
@@ -107,3 +107,11 @@ reproducible with `tools/autonomous_ring_census.py`; it is not a kernel certific
 `ClockGatedCycle` proves the timed unit-average Boolean candidate.
 `CollisionBoundary` proves the collision-only binding obstruction and the missing
 named-packet routing. See the [timed results](OVERVIEW.md#clock-timed-native-cycles).
+
+`SiteClockReading` tests a stored clock copy at each receiver site; it is not
+an E8 derivation. `JointInvariants` proves number and relative-reading accounts
+and rate-one recurrence within the uniform invariant sector.
+`ClockMassObstruction` rules out a radius-two additive reversal normalization
+on all exhibited at-rest joint patterns. `GeometricClockTrial` rules out the
+two phases t ± site as at-rest clocks. See the [invariant audit](OVERVIEW.md#additive-invariants-and-the-mass-normalization)
+for complete Boolean bases and the unclassified mixed/labelled sectors.

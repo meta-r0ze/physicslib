@@ -31,8 +31,15 @@ import PMKAutomaton.ClockReferenceBoundary
 import PMKAutomaton.CollisionBoundary
 
 import PMKAutomaton.VacuumClockAudit
-import PMKAutomaton.EtherClock
-import PMKAutomaton.EtherDefect
+import PMKAutomaton.SiteClockReading
+import PMKAutomaton.SiteClockPacket
 import PMKAutomaton.RootCollisionRoutes
+import PMKAutomaton.LocalInvariantRuleTable
+import PMKAutomaton.JointInvariants
+import PMKAutomaton.ClockDensityBasis
+import PMKAutomaton.LocalMassObstruction
+import PMKAutomaton.ClockMassObstruction
+import PMKAutomaton.TurnActivityInvariant
+import PMKAutomaton.GeometricClockTrial
 
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/

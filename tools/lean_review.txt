@@ -16,6 +16,6 @@ Definitional Substitution / Dilution:
    - Identify where a sophisticated mathematical or physical concept named in the paper's prose (e.g., Barbier's theorem on convex envelopes, Cauchy perimeter formulas, channel capacity aliasing) was substituted in Lean with an oversimplified scalar toy case (e.g., integrating a constant function on an interval).
 
 Unbridged Physical Assertions:
-   - List every point where an empirical physical property (such as the fine-structure constant α, Minkowski signature, or gauge coupling normalization) is simply matched by asserting an equivalence record or supplying a handpicked witness, rather than emerging from a dynamic operator or cellular automaton update.
+   - List every point where an empirical physical property (such as the fine-structure constant α, Minkowski signature, or gauge coupling normalization) is simply matched by asserting an equivalence record or supplying a handpicked witness, rather than emerging from a dynamic operator or E8 node update.
 
 Review against these criteria. Provide an itemized catalog of every definitional shortcut taken, explain what a true, unrigged formalization would actually require, and distinguish the valid mathematical theorems from the theater.

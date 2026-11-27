@@ -4,8 +4,9 @@ See [SCOPE](../../SCOPE.md#named-premises) for the shared premises.
 
 ## Autonomous excitation cycles
 
-- Resolve physical ether admission and clock-error repair; the uniform oscillator fails a one-site phase-error test (`EtherDefect.phase_error_changes_rate`, `VacuumClockAudit.rest_evolution_fixed`).
-- Identify a fully robust charged oscillator and its physical Margin; the local-ether cycle is only marker-robust (`EtherDefect.uniform_oscillator`).
+- Admit a physical local clock: stored readings are supplied, and t ± site has no at-rest return (`PMKAutomaton.GeometricClockTrial.no_at_rest_return`).
+- Identify energy and its normalization family before charged scattering; uniform rate robustness holds within maximal clock agreement, but all-at-rest local normalization fails (`JointInvariants.recurring_when_agreement_preserved`, `ClockMassObstruction.no_joint_at_rest_normalization`).
+- Identify a labelled charged excitation and physical Margin; Boolean invariant-sector rate robustness does not prove them (`SiteClockPacket.uniform_recurring_at_rest`).
 - Admit the root/channel/stream collision map and cost, then do the 1+1 lift and proton census; fixed-payload charge conservation selects no routing (`RootCollisionCharge.routes_preserve_electric`, `RootCollisionRoutes.routing_complete`).
 - Derive or calibrate the shared root-update duration; distinguish the context rate relation from a PM theorem (`ClockScaleBoundary`, `PMSubstrate.ClockScale.TickDuration`; [SCOPE](../../SCOPE.md#named-premises)).
 - Resolve kind 2/3 winding at n=43 before claiming a complete at-rest classification (`AutonomousRing.closed_half_rate_two/three`).

@@ -1,16 +1,17 @@
 import PMKAutomaton.ClockReferenceBoundary
 
 /-!
-# Candidate ether: an observable local clock at each site
+# Stored per-site clock reading
 
-This is a candidate background, not an identification of the certified rest
-vacuum. Each site holds the existing Fin 43 clock, with its existing advance.
-The uniform orbit is an ether: stationary as an invariant family of patterns,
-not a pointwise fixed field and not an unobservable complex global phase.
-No synchronization or correction is derived. Spatial phase errors persist.
-All results below are about this explicitly supplied candidate structure.
+A stored copy of the clock reading at each receiver site; not derived from E8;
+replaces the single shared Phase of RingReceiver.State.
+
+Each site holds the existing Fin 43 clock with the existing advance. Uniform
+fields form an invariant periodic family. They are not pointwise fixed and
+are not an unobservable complex global phase. Synchronization and physical
+vacuum admission are not derived. Relative phase changes persist.
 -/
-namespace PMKAutomaton.EtherClock
+namespace PMKAutomaton.SiteClockReading
 abbrev Phase := Fin 43
 abbrev Field (X : Type*) := X → Phase
 
@@ -73,7 +74,7 @@ theorem minimum_alphabet {R : Type*} [Fintype R] (encode : Phase → R) (read : 
     simpa only [h] using congrArg read hab
   simpa using Fintype.card_le_of_injective encode hi
 
-/-- Offset profiles are a chart on the candidate ether, not an external schedule. -/
+/-- Offset profiles are a chart on the candidate per-site clock reading, not an external schedule. -/
 def profile {X : Type*} (offset : Field X) (t : Phase) : Field X := fun x => t+offset x
 
 theorem profile_advance {X : Type*} (offset : Field X) (t : Phase) :
@@ -85,4 +86,4 @@ theorem error_persists {X : Type*} (a b : Field X) (x : X) :
     advance X a x - advance X b x = a x-b x := by
   simp [advance,finRotate_apply]
 
-end PMKAutomaton.EtherClock
+end PMKAutomaton.SiteClockReading

@@ -4,10 +4,14 @@ See the [named premises](../../SCOPE.md#named-premises) and the [checked results
 
 ## Timed and interacting persistent targets
 
-- Derive or admit a physical periodic background and clock-error correction; the candidate ether changes the defect rate under a one-site phase error (`EtherDefect.phase_error_changes_rate`, `native_error_spaceships`).
+- Classify all mixed stored-clock/packet radius-one and radius-two densities; the pure-clock family and on-site basis are not the full kernel (`JointInvariants`, `ClockDensityBasis`).
+- Classify labelled pass/exchange kernels, including the supplied `Root × Channels` test; separately derive physical root/channel admission (`RootCollisionRoutes.fullRule`, EP `RootCollisionCharge`).
+- State the physical energy readout and admitted normalization family; uniform number-normalization is underdetermined, while all-at-rest local normalization fails (`ClockMassObstruction.no_joint_at_rest_normalization`).
+- Derive the stored site-clock encoding from an admitted E8 background or replace it with a successful geometric rule; the two affine trials cannot rest (`SiteClockReading`, `GeometricClockTrial.no_at_rest_return`).
+- Classify scattering of incoming localized background differences with their joint invariant values; inserting a phase change crosses sectors (`JointInvariants.single_phase_change_not_preserving`).
 - Identify the retained clock-plane reference under symmetries before using nonconstant gates; full-root scalar invariance forces constancy (`ClockPhaseSymmetry.full_root_invariance_constant`).
-- Identify a clock-error-robust labelled charged oscillator with physical Margin; uniform-ether marker robustness alone is insufficient (`EtherDefect.uniform_oscillator`).
-- Lift an admitted ether/defect rule to the aligned 1+1 root region before a proton census (`EtherDefect.realizes_tick`, EP `SpacetimeProgram`).
+- Identify a clock-error-robust labelled charged recurring at-rest pattern with physical Margin; invariant-sector rate robustness does not prove physical identity (`JointInvariants.recurring_when_agreement_preserved`).
+- Lift an admitted per-site clock reading/localized difference from the vacuum rule to the aligned 1+1 root region before a proton census (`SiteClockPacket.realizes_tick`, EP `SpacetimeProgram`).
 - Classify the full inverse-paired phase-table space; the complete gate census covers only kinds 1/4 (`PhaseTimedRing.InversePaired`).
 - Admit root-pair/channel-label/outgoing-stream data and a physical collision cost; the two fixed-payload routings are not the full successor family (`RootCollisionRoutes.full_erases_native`, `mutual_not_reversible`).
 - Classify marker-mediated interacting families after routing is specified; collision-only free streams cannot bind (`CollisionBoundary.no_confined_collision_only`).
