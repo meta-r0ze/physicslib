@@ -4,11 +4,12 @@ See the [named premises](../../SCOPE.md#named-premises) and the [checked results
 
 ## Timed and interacting persistent targets
 
-- Admit a local retained clock-reference encoding with a zero readout and occupied transport/update law for both directions; field-only and position-only readers fail (`ClockReferenceBoundary.no_packet_reader`, `backward_site_not_temporal_advance`).
+- Derive or admit a physical periodic background and clock-error correction; the candidate ether changes the defect rate under a one-site phase error (`EtherDefect.phase_error_changes_rate`, `native_error_spaceships`).
 - Identify the retained clock-plane reference under symmetries before using nonconstant gates; full-root scalar invariance forces constancy (`ClockPhaseSymmetry.full_root_invariance_constant`).
-- Identify the robust unit-average Boolean cycle with a labelled charged excitation and its physical Margin (`ClockGatedCycle.unit_cycle`).
+- Identify a clock-error-robust labelled charged oscillator with physical Margin; uniform-ether marker robustness alone is insufficient (`EtherDefect.uniform_oscillator`).
+- Lift an admitted ether/defect rule to the aligned 1+1 root region before a proton census (`EtherDefect.realizes_tick`, EP `SpacetimeProgram`).
 - Classify the full inverse-paired phase-table space; the complete gate census covers only kinds 1/4 (`PhaseTimedRing.InversePaired`).
-- Define native per-packet collision routing/action before a 2/3-packet mass census; Boolean lifts disagree on turns (`CollisionBoundary.no_native_collision_turn_readout`).
+- Admit root-pair/channel-label/outgoing-stream data and a physical collision cost; the two fixed-payload routings are not the full successor family (`RootCollisionRoutes.full_erases_native`, `mutual_not_reversible`).
 - Classify marker-mediated interacting families after routing is specified; collision-only free streams cannot bind (`CollisionBoundary.no_confined_collision_only`).
 - Prove the general gate-subclass cycle and minimal-period formulas beyond the singleton n=43 certificate (`tools/phase_gate_census.cpp`).
 

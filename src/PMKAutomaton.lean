@@ -30,4 +30,9 @@ import PMKAutomaton.ClockGatedCycle
 import PMKAutomaton.ClockReferenceBoundary
 import PMKAutomaton.CollisionBoundary
 
+import PMKAutomaton.VacuumClockAudit
+import PMKAutomaton.EtherClock
+import PMKAutomaton.EtherDefect
+import PMKAutomaton.RootCollisionRoutes
+
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/

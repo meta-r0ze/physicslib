@@ -157,6 +157,11 @@ keep the detailed audit. Closed-ring zero erasure does not prove reference renew
 
 ## Persistent targets: photon, electron, proton
 
+`RootCollisionCharge.routes_preserve_electric` checks the canonical charge on the
+supplied root/channel payload routings; it does not admit a physical collision.
+The [ether tests](../PMKAutomaton/OVERVIEW.md#vacuum-ether-and-particle-defects) find
+marker robustness but failure under one-site clock errors.
+
 Work proceeds in that order. A robust recurring native pattern is the target;
 encoding-dependent Hamming distances are not physical mass costs.
 

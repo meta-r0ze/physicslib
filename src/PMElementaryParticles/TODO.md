@@ -4,9 +4,9 @@ See [SCOPE](../../SCOPE.md#named-premises) for the shared premises.
 
 ## Autonomous excitation cycles
 
-- Resolve the upstream local clock-reference admission before collisions or the 1+1 lift: current fields cannot read phase zero, and backward site readings retreat (`ClockReferenceBoundary.no_packet_reader`, `backward_site_not_temporal_advance`).
-- Identify the admitted timed unit-average cycle with the charged electron and physical Margin (`ClockGatedCycle.unit_cycle`).
-- Define native labelled collision routing/action and spatial interactions for the proton target; Boolean collision-only flow cannot bind (`CollisionBoundary.no_native_collision_turn_readout`, `no_confined_collision_only`).
+- Resolve physical ether admission and clock-error repair; the uniform oscillator fails a one-site phase-error test (`EtherDefect.phase_error_changes_rate`, `VacuumClockAudit.rest_evolution_fixed`).
+- Identify a fully robust charged oscillator and its physical Margin; the local-ether cycle is only marker-robust (`EtherDefect.uniform_oscillator`).
+- Admit the root/channel/stream collision map and cost, then do the 1+1 lift and proton census; fixed-payload charge conservation selects no routing (`RootCollisionCharge.routes_preserve_electric`, `RootCollisionRoutes.routing_complete`).
 - Derive or calibrate the shared root-update duration; distinguish the context rate relation from a PM theorem (`ClockScaleBoundary`, `PMSubstrate.ClockScale.TickDuration`; [SCOPE](../../SCOPE.md#named-premises)).
 - Resolve kind 2/3 winding at n=43 before claiming a complete at-rest classification (`AutonomousRing.closed_half_rate_two/three`).
 - Derive mass counts from native dynamics; exclude encoding-dependent Hamming comparison costs (`ChannelRecord.encoding_changes_distance`).

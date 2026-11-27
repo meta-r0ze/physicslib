@@ -3,11 +3,82 @@
 The results keep their stated hypotheses. Use [TODO](TODO.md) for the open work.
 Import `PMKAutomaton.Interface` for transport and `PMKAutomaton.Values` for the checked numbers.
 
+## Vacuum, ether and particle defects
+
+GoL labels describe patterns here. An **ether** is a periodic background.
+A **defect** differs locally from that background. An **oscillator** returns
+at rest. A **spaceship** recurs while moving. These names do not identify a
+pattern with a physical particle.
+
+| Certified vacuum data | Does a local state tick? | Proof / limit |
+| --- | --- | --- |
+| Twelve exhibited coordinate rest modes | No: the Hamiltonian exponential fixes each vector exactly for every time. There is no observable or global-phase clock. | `VacuumClockAudit.rest_evolution_fixed`, `no_rest_phase_reader`; the family is not a complete initial-state census. |
+| Homogeneous lift of those modes | Fixed by the existing split tick in its certified small nonzero tick interval, uniformly in torus size; each site's amplitudes equal the original mode. | `split_rest_fixed`, `restField_at`; separate scheduling microsteps are not identified with a 43-phase vacuum clock. |
+| Certified two-stream reference field | Exactly fixed by its existing discrete update, not only up to phase. | `reference_tick_fixed` |
+
+| Candidate ether property | Result | Lean source |
+| --- | --- | --- |
+| Site state | Observable `Fin 43` clock, advanced by the existing `finRotate 43`. A faithful full-phase alphabet needs at least 43 states. | `EtherClock.advance`, `minimum_alphabet` |
+| Reversibility / homogeneity | A permutation; commutes with arbitrary site reindexing, including translations. | `advance`, `translation_invariant` |
+| Time reversal | Negate each local phase; this is an involution reversing clock advance. | `reverse_involutive`, `reverse_advance` |
+| Uniform ether | The orbit of uniform fields is an invariant family; every field returns after 43 ticks. It is not pointwise fixed. Empty native packet ports also preserve this ether evolution. | `uniform_advance`, `period`, `not_fixed`, `EtherDefect.empty_tick` |
+| Local zero reader | Reads its own stored clock value, not the packet's direction-dependent site coordinate. | `local_zero`, `EtherDefect.step`, `realizes_tick` |
+| Local phase error | The offset persists. There is no synchronization or error repair. | `profile_advance`, `error_persists` |
+
+This ether is a candidate structure, assumed only in its conditional tests
+([SCOPE](../../SCOPE.md#named-premises)). It is not the certified rest vacuum.
+Its observable phases are not complex global phases. A physical clock reference
+and its symmetry admission remain open.
+
+| Defect / perturbation, n=43 | Full return | Turns | Per 43 ticks | Net displacement | Persistence test |
+| --- | --- | --- | --- | --- | --- |
+| Uniform-ether single packet, either direction | 86 | 2 | 1 | 0 | Oscillator for all marker words and initial phases; `uniform_oscillator`. |
+| Every single-marker change | 86 | 2 | 1 | 0 | Passes; markers do not control routing. |
+| One-site phase error: rate-one outcomes | 86 | 2 | 1 | 0 | Oscillator; computational census, 144,480 normalized initial states. |
+| One-site phase error: changed oscillator | 172 | 6 | 3/2 | 0 | Fails the same-average test; `error_oscillator`, `changed_average`, `phase_error_changes_rate`; 7,224 census states. |
+| One-site phase error: moving outcomes | 86 | 0 | 0 | +86 or -86 | Spaceships, not at-rest oscillators; `error_spaceships`, `native_error_spaceships`; 1,806 census states in each direction. |
+
+The clock error remains as a pinned phase-offset defect. It can coexist with the
+packet pattern, but does not leave its rate invariant in every case. Therefore
+this ether does not give a phase-error-robust electron candidate.
+`tools/ether_defect_census.py` checks all 43 error locations, all 42 nonzero offsets
+and all 43×43×2 phase/position/direction starts: 6,678,588 compact initial states.
+The table and CSV normalize the error site to zero: 155,316 states and 1,806 cycles.
+Each other location is checked to give the same grouped results. Marker XOR
+commutes with the chart step (`chart_marker_offset`). The complete census is
+computation; explicit rate-changing and moving counterexamples are kernel proofs.
+Native return is on the finite ring; no 1+1 or infinite-cover field return is claimed.
+
+## Root collisions: what is and is not selected
+
+| Candidate | Reversible? | Turns per collision | Scope |
+| --- | --- | --- | --- |
+| Fixed-payload pass routing | Yes | 0 | One of exactly two two-port permutations. |
+| Fixed-payload exchange routing | Yes | 2 | The other permutation; an explicit norm-two reflection exchanges an adjacent root pair. |
+| Reflect each incoming root in the other | No | Not an admissible count | Ordered adjacent inputs collapse to the same output pair. |
+
+`RootCollisionRoutes.routing_complete` and `routing_card` enumerate only the
+fixed-payload port permutations. `fullRule` includes markers and `full_erases_native`
+proves both choices project to the existing Boolean phase gate on all inputs.
+They preserve payloads and arbitrary carried charge (`charge_conserved`), commute
+with simultaneous payload actions and stream exchange (`payload_equivariant`,
+`stream_exchange_covariant`), and reduce to the one-packet gate. EP's
+`RootCollisionCharge.routes_preserve_electric` uses `CarrierChannels.electric`.
+`reflection_exchange_witness` gives the substrate operation; `mutual_not_reversible`
+rejects the naive mutual-reflection proposal.
+
+There is no complete physical collision-rule enumeration yet. The root-pair,
+channel-label and outgoing-stream admission is missing; unrestricted reflection
+words are not the fixed-payload routing family. No existing collision cost or
+selection theorem chooses a physical member. Selecting pass by least turns would
+supply a new objective. The next spatial lift and proton census remain open.
+
 ## Local clock-reference admission
 
 `ClockReferenceBoundary` audits the local phase-zero reader. The clock coordinate
 exists as a supplied input. Its physical encoding at an occupied site is not proved.
-The collision-rule and 1+1-lift tasks stop here, as required by the admission check.
+The candidate ether below supplies a local clock as an explicit model input. It
+does not derive that clock from the certified rest vacuum.
 
 | Existing data / proposed reader | Checked result | Lean source |
 | --- | --- | --- |
