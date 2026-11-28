@@ -14,7 +14,7 @@ own realization. The account makes no identification with comparison flags.
 
 ### Boundary erasure
 
-The [audit](OVERVIEW.md#reversibility-boundary) marks the retained results,
+The [audit](OVERVIEW.md#conditional-interfaces-and-decay) marks the retained results,
 boundary claims and counts. `BoundaryErasure.identity_bijective`
 keeps the protected update bijective. Keep and recycle preserve
 the exported bit. Erasure merges its two values into the clean
@@ -332,5 +332,16 @@ theorem exchange_erasure_gap (requests : Fin PMSubstrate.E8Values.Delta → Loca
   intro d _
   rcases h : requests d with ⟨a, b⟩
   cases a <;> cases b <;> simp [RingReceiver.exchange, h]
+
+
+/-- Retained interface limit; this is not an autonomous-rule construction. -/
+theorem protected_step_does_not_select_boundary_account {I : Type*}
+    (update : Equiv.Perm I) (i : I) (bit : Bool) :
+    (BoundaryErasure.step update i (some bit) .keep).1 =
+      (BoundaryErasure.step update i (some bit) .erase).1 ∧
+    BoundaryErasure.erasedBits .keep (some bit) = 0 ∧
+    BoundaryErasure.erasedBits .erase (some bit) = 1 := by
+  exact ⟨rfl, BoundaryErasure.keep_no_erasure _, BoundaryErasure.erasing_pays_one bit⟩
+
 
 end PMKAutomaton.BoundaryErasure

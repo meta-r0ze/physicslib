@@ -3,11 +3,15 @@ import PMElementaryParticles.ProgramClasses
 import PersistenceMechanics.Requirements
 
 /-!
-# A running program for every visible class
+# Supplied-request ring witnesses for visible classes
+
+The firing fields below are supplied. Their witnesses do not select native
+firing or prove full-state return. This is a conditional interface result,
+not the current autonomous particle-construction program.
 
 A program on the 43-site clock ring is a label, a reference, one firing pattern
 per record-bit ring, and a start site (`RingProgram`). The pillar conditions
-on the physical ring:
+on this supplied-request ring:
 
 | Pillar | Condition (`RingProgram`) |
 | --- | --- |
@@ -20,7 +24,7 @@ on the physical ring:
 
 MapRecord checks a two-bit label/reference difference. It does not decode the
 conserved generation or certify period-end record readability. See
-`PMElementaryParticles.RetainedMap` for that separate strengthened contract.
+`PMElementaryParticles.NoGo` for countermodels of the retired readout contract.
 The witness fires both bit rings. Its differing-bit subtotal is one, while
 its total registrations are two. `ReversalEvents.quietEqualRing` leaves the
 equal bit ring empty and attains one total reversal instead.

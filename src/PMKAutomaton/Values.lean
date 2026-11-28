@@ -121,7 +121,7 @@ explored duration options span `1/8 ≤ r ≤ 1/2`. The two conditional
 six-reflection ratios above are above the preferred range under equal
 normalization. Neither number selects a pulse, a clock, or a record.
 See [first-row wall leakage](../PMFlavor/TODO.md#first-row-wall-leakage)
-and the [EP readout comparison](../PMElementaryParticles/OVERVIEW.md#charged-density-and-wall-leakage).
+and the [EP readout comparison](../PMElementaryParticles/OVERVIEW.md#programs-reversals-and-supplied-interfaces).
 
 ### Per-instance rates
 
@@ -143,7 +143,7 @@ parallel instances. G and O govern which opportunities are used.
 | Record path | One FIFO output and one incoming packet accepted per FIFO step, with the record bank shifted. | `RecordTransport.tick_fifo`, `Components.fifo_tick_ports`. FIFO steps per physical tick are T. |
 | Boundary | At most one booked exported bit erased per port per tick, and at most 43 per port per period. | `Components.erased_bits_le_one`, `cycle_erased_le_period`. Actual exports and disposition are B. |
 | Maintenance | A specified job uses one root event. | `RootMaintenance.event_is_root`. Jobs fitting simultaneously or per period are J/T. |
-| EP endpoint | Logical comparisons per candidate write or insertion. | [Clock requirements](OVERVIEW.md#clock). Clock placements and admitted consumer visits are T/U. |
+| EP endpoint | Logical comparisons per candidate write or insertion. | [Clock requirements](OVERVIEW.md#local-clock-reference-admission). Clock placements and admitted consumer visits are T/U. |
 
 ### Margin in matching units
 

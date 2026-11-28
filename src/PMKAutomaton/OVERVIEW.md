@@ -1,7 +1,21 @@
 # PMKAutomaton — checked results
 
-The results keep their stated hypotheses. Use [TODO](TODO.md) for the open work.
-Import `PMKAutomaton.Interface` for transport and `PMKAutomaton.Values` for the checked numbers.
+## How the machine program works now
+
+Work proceeds from the bottom up. PMKAutomaton supplies an autonomous update
+rule, its invariants, and a census of recurring localized patterns. EP uses
+those results to identify particles, compare with data, and study decay.
+Mass is reversals per period, priced by `PMSubstrate.OccupancyCost.cost`.
+The [K1--K5 roadmap](TODO.md#roadmap-the-contract-ep-consumes) is the contract EP consumes.
+A request field supplied by a client does not select a particle's firing rule.
+
+## Current scorecard
+
+| Target | Proved or computed result | Limit |
+| --- | --- | --- |
+| Photon-like moving pattern | Kind 1 has a recurring zero-turn moving pattern; `AutonomousRing.recurrent_passive`. | Electromagnetic identity and polarization remain open. |
+| Electron-like at-rest pattern | `SiteClockPacket.uniform_recurring_at_rest`: full return in 86 ticks, two reversals, zero drift, average 1 per 43 ticks. `JointInvariants.recurring_when_agreement_preserved` covers the uniform invariant sector. | Conditional on `SiteClockReading`, a stored per-site clock copy. Its E8 origin and physical particle identity are not proved. |
+| Proton | `CollisionBoundary.no_confined_collision_only` excludes binding by the tested collision-only occupation rule. | Blocked on a native collision rule (K2) and an aligned 1+1 lift (K4). No proton census is certified. |
 
 ## Vacuum, site clock readings and localized differences
 
@@ -91,7 +105,7 @@ the audit tool. The large dimensions do not count distinct physical energies.
 | Number plus background account | For every nonnegative rational λ, N + λ(43 − agreement) is nonnegative and conserved, and equals 1 on the uniform single-packet family. Normalization there selects no λ. | `additive_account_conserved`, `additive_account_nonnegative`, `additive_account_uniform` |
 | Turn-related account, kind 4 | (43/2) times singleton activity now plus next tick is a radius-one invariant; it equals 43 on one packet. It uses the zero-turn Boolean double-occupancy interpretation. | `TurnActivityInvariant.turn_cycle_conserved`, `local_density`, `one_packet_value` |
 | PM Conservation | The present requirement is injectivity. It does not require the supplied cost to be conserved. An explicit swap changes cost while satisfying the requirement. | `pm_requirements_allow_changing_cost` |
-| Normalize every admitted at-rest joint pattern by its reversal average | Impossible for any homogeneous radius-two additive density: two states have identical five-site neighbourhood multisets but averages 1 and 3/2. This includes nonconserved densities. | `ClockMassObstruction.no_joint_at_rest_normalization` |
+| Normalize every admitted at-rest joint pattern by its reversal average | Impossible for any homogeneous radius-two additive density: two states have identical five-site neighbourhood multisets but averages 1 and 3/2. This includes nonconserved densities. | `LocalMassObstruction.no_joint_at_rest_normalization` |
 | Static-marker counterpart | Kind 0, either double-marker choice: two at-rest patterns have the same local multisets but averages 43/12 and 43/20. | `LocalMassObstruction.no_joint_turn_normalization` |
 
 | Static rule kind, both double-marker choices | Isolated-single-packet reversal normalization | Additive invariant / obstruction |
@@ -100,7 +114,7 @@ the audit tool. The large dimensions do not count distinct physical energies.
 | 1 | Zero turn rate; no massive at-rest single packet. | Separate forward and backward numbers are conserved. |
 | 2 / 3 | Every positive full return has average 43/2; this also covers any at-rest subset. | (43/2) N; `TurnActivityInvariant.half_two_normalization`, `half_three_normalization`, `number_account_conserved`. |
 | 4 | Every single packet has average 43. | 43 N; `saturated_normalization`, `number_account_conserved`; the finer turn-cycle account is another invariant. |
-| Stored site clocks, zero gate | Uniform family alone: yes, N and infinitely many background accounts. All exhibited at-rest patterns: no radius-two solution. | `JointInvariants.number_matches_uniform_turn_rate`, `additive_account_uniform`; `ClockMassObstruction.no_joint_at_rest_normalization`. |
+| Stored site clocks, zero gate | Uniform family alone: yes, N and infinitely many background accounts. All exhibited at-rest patterns: no radius-two solution. | `JointInvariants.number_matches_uniform_turn_rate`, `additive_account_uniform`; `LocalMassObstruction.no_joint_at_rest_normalization`. |
 
 These are existence tests for scalar accounts, not selected physical energies.
 Static marker changes leave the kind-2/3 and kind-4 one-packet averages fixed;
@@ -295,7 +309,7 @@ the average is unchanged. Lifted displacement counts signed steps, not position 
 | `closed_half_rate_two/three` | Marker-population balance forces 2R=T on every closed cycle, all n. |
 | `packet_periodic`, `recurrent_passive/half_two/half_three/saturated` | Every finite one-packet state recurs with its stated rate. This is not attraction/self-correction. |
 | `saturated_four_return`, `saturated_four_displacement`, `saturated_resting` | Four-tick return, zero lifted displacement, average 43; all n. |
-| `AutonomousCensus43`: `mirror43_minimal`, `mirror43_resting`, `mirror43_not_robust` | Native minimal period 86, R=2, average 1, at rest; removing the marker gives average 0. |
+| `AutonomousCensus`: `mirror43_minimal`, `mirror43_resting`, `mirror43_not_robust` | Native minimal period 86, R=2, average 1, at rest; removing the marker gives average 0. |
 | `native_average_bound` | Every single-packet native average is ≤43, independent of cycle length. |
 | `and_or_marker_embeddings`, `static_receiver_collision` | AND/OR port dynamics both compress to kind 0 with the scalar guard retained. Full two-request states lie outside the eight-state alphabet. |
 
@@ -305,152 +319,11 @@ is a different chart, not an invertible reconstruction of the two original reque
 
 The lightest static at-rest count is 43/n (1 at n=43), but it is not marker-robust
 and visits the whole ring. The robust at-rest kind 4 count is 43, but it saturates
-43 updates. Thus no robust, unsaturated electron is selected in the tested sizes.
+43 updates. These static rules do not select an unsaturated electron-like pattern. The stored-clock result above is conditional on different native clock data.
 At n=43 this statement is proved for the exhibited static witness and kind 4;
 kind 2/3 winding and general static minimality still need formal classification.
 `nonstatic_no_unit_average` excludes mean one for kinds 1–4 at ALL n, regardless
 of the unresolved winding.
-
-## Component contracts
-
-| Part | What to read | Module notes |
-| --- | --- | --- |
-| Six pillars and port limits | Check the inputs and outputs for each part. | [Components](Components.lean), components, pillars, interactions and classification |
-| Joint update and headroom | The packet-bank action is supplied. The lift projects to the core. The margin uses the same units as the load. | [Components](Components.lean) and [Values](Values.lean) |
-| Receiver outputs | A visit can deliver a live value, a record or a comparison flag. The consumer must name its input. | [RingReceiver](RingReceiver.lean) and [Interface](Interface.lean) |
-| Flags, exports and costs | Compare traces only after the booked events and their units are fixed. | [BoundaryErasure](BoundaryErasure.lean) and [LocalController](LocalController.lean) |
-
-## Admission
-
-| Question | Where to read |
-| --- | --- |
-| Which start and supply are given? | [OddReferenceSource](OddReferenceSource.lean) and [OpenHandoff](OpenHandoff.lean) |
-| What can the clocked trials reach? | [ClockedRootTrials](ClockedRootTrials.lean). The four histories keep both request bits. |
-| Which guards are reversible? | [LocalController](LocalController.lean). Compare the tagged trace with the mixed input. |
-| What reaches the reader? | [Interface](Interface.lean) and [RingReceiver](RingReceiver.lean). The receiver rule can change a port or a flag. |
-| What can the boundary erase? | [BoundaryErasure](BoundaryErasure.lean). The account counts only a supplied export. |
-
-The parked [joint-successor work](TODO.md#reachable-occupied-background) concerns the closed
-resource-exchanging execution for decay. It does not define held-event mass. The clean backward reference stream is a supplied
-input. Its renewal by the occupied vacuum and its return within one period
-are not certified. EP's `ExcitationPersistence` records the exact missing
-joint execution and resource account. Zero retained-ring erasures and a
-reversible packet lift do not fill this contract.
-
-## Constraints on occupied joint successors
-
-`JointSuccessorConstraints` audits the admissibility contract before a joint
-successor is selected. The generic `Components` core has not been identified
-with a packet-free physical background. Its one-way projection does imply
-packet-independent core trajectories. It does not imply zero gross use of
-resources that can be replenished during the same period.
-
-| Question | Checked result or missing definition | Lean entry point |
-| --- | --- | --- |
-| One-way projection | Equal initial backgrounds have equal background endpoints for all packet banks and horizons. | `packet_independent_background` |
-| Resource debit | An identified net loss in a background-only reserve is packet-independent. A zero-bank baseline with zero net loss forces zero net loss for all banks. This is conditional on that account and baseline. | `net_debit_independent`, `zero_baseline_forces_zero_net_debit` |
-| Gross consumption | Positive matched consumption and intake can maintain a constant reserve. Capacity alone does not force zero gross consumption. | `positive_matched_flows`, `PMSubstrate.Pillars.capacity_sustains` |
-| Conservation and activity | A one-way FIFO preserves packet population, changes an occupied slot and returns the bank in 43 ticks with a fixed background. This algebraic example is not an admitted physical successor. | `one_way_reversible`, `fifo_population_conserved`, `fifo43_nontrivial`, `one_way43_return` |
-| Reversibility clause | `Equiv.Perm` supplies the required notion. | `Components.joint_bijective_iff` |
-| First missing clause of A | No locality/primitive-root-event predicate classifies arbitrary background × packet-bank permutations. The existing ticks certify their own operations and stencils. | `RecordTransport.tick_local`, `RingReceiver.tick`, `ClockedRootTrials.quiet_trial_tick` |
-| Joint charges and labels | Component readouts exist. The total readout on the proposed physical joint state is not identified. | `Components` component contracts |
-| Closure clause | Weight invariance is the SCOPE premise. Successor equivariance also needs a joint group action and its justification. G₊ fixes `cu` but need not fix the 43-state reading. | `ClockSymmetry.Gplus`, `swap_changes_clockReading` |
-| Empty and clamped cases | An algebraic zero bank exists. A physical no-packet embedding, stationary-family joint encoding and clamping operation remain unspecified. | `Components.PacketBank`, `OddReferenceSource.rest_stationary` |
-| Finite reduction | Finite cell/channel indices still give an infinite complex-valued packet state. No faithful finite admissible-successor implementation family is specified. | `packetBank_infinite` |
-
-The requested zero-gross-consumption no-go is not derived. Back-reaction can
-be required by a packet-dependent background-resource account, once that
-account and its no-packet baseline are identified. It does not follow from
-reversibility and period balance alone. The set A is not filled with placeholder
-predicates. It is not classified as empty, unique or a family. No selected
-successor, loaded-seed derivation or coset-0 contact count follows yet.
-The [joint-successor TODO](TODO.md#reachable-occupied-background) names the missing inputs.
-
-## KAutomaton closeout
-
-The conditional joint update, port contract and least-cost rule are in
-[Interface](Interface.lean), [Components](Components.lean) and [RingReceiver](RingReceiver.lean).
-Admission, clock placement, tariffs and supply stay as named inputs.
-
-<a id="bare-line-stabilizer"></a>
-
-The [bare-line stabilizer](Components.lean) gives the checked E7 generators,
-their sector action and the reference for the group orders.
-
-## Native machine
-
-The [machine module](Machine.lean) lists the implementation and its certificates.
-The machine builds with PMAction. The packet interface imports it from above.
-
-| Area | Entry modules |
-| --- | --- |
-| Carriers, parity and vacuum | `CarrierEvents`, `CarrierParity`, `CarrierVacuumSector`, `VectorEvenFrame` |
-| Registers, controls and readout | `IndependentRegisters`, `RegisterControl`, `ScheduledReadout`, `InterferenceReadout` |
-| Root transfers and reference | `RootTransfer`, `RootTransferPhase`, `RootReferencePreparation`, `NativeReferenceBackground` |
-| Records and supply | `RecordTransport`, `RecordSupply`, `OpenReferenceFlow`, `PrimitiveRecordBoundary` |
-| Clock and microscopic hop | `ClockRing`, `ClockControlledRoot`, `ClockDynamics`, `AxisHop`, `SliceHop` |
-| Native links and locality | `NativePacketUpdate`, `NativePacketRouting`, `NativeCoherentLinks`, `EdgeLocality` |
-| Refresh and repair | `RootMaintenance`, `FactorRepair` |
-| Finite paths and limits | `FiniteRootWordControls`, `FiniteConfigurationControls`, `NativeConsistency`, `CompactLimits`, `MatterContinuum` |
-
-<a id="node-handoff-and-admittance"></a>
-<a id="two-site-handoff-and-the-six-pillars"></a>
-
-## Handoff
-
-| Check | What it gives | Lean names |
-| --- | --- | --- |
-| Tagged and mixed starts | Tagged starts give the same trace. A mixed start can change a destination and its flag rate. | `LocalController.tagged_trace_observable_eq`, `mixed_open_receiver_destinations`, `RingReceiver.mixed_ring_registration_rate` |
-| Local guards | Classify the reversible rows. Two distinct tables give the same tagged open trace. | `LocalController.radius_one`, `receiver_realisation`, `reversible_iff_rows`, `enumerated_rule_count`, `two_open_compatible_rules` |
-| Carrier and port routing | Read the native update on the supplied ports. Each site has two live modes and two record modes. | `NativeCarrierProtocol`, `NativePacketRouting`, `NativePacketUpdate`, `TwoSiteHandoff.port_count` |
-| Exchange and bypass | Trace the live and record destinations. A supplied root half-pulse realizes exchange. | `TwoSiteHandoff.step_trace`, `export_trace`, `receiver_half_pulse`, `OpenReferenceFlow.exchange_reflects`, `bypass_transmits` |
-| Closed pair | Four exchanges return the full state. Four restorations need the reference in all four slots. | `TwoSiteHandoff.first_reference_iff`, `second_reference_iff`, `exchange_four_returns`, `four_restorations_iff` |
-| Through weight | The current law gives the through weight. Product weights need independent steps with equal weights. | `HandoffAdmittance.node_current`, `through_eq_conductance`, `direct_crossing_prob`, `Interface.Handoff.through_weight_eq_alpha` |
-| Pulse calibration | Read the principal exchange area on a through pulse. The clock duration and wall-rate conversion remain inputs. | `Interface.Handoff.principal_through_area_eq`, `HandoffAdmittance.two_pass_alternative`, `reflected_event_ne_alpha`, `pulse_calibration_transfers` |
-
-<a id="open-route-and-reference-supply"></a>
-<a id="odd-rest-modes-as-occupied-reference-candidates"></a>
-
-## Record
-
-| Check | What it gives | Lean names |
-| --- | --- | --- |
-| Coherent recording | Unequal outputs with overlap need orthogonal records. A supplied reversible reset stores the displaced state. | `CoherentGate.unequal_needs_orthogonal`, `CoherentRecordRestoration.prepared_repair`, `unitary_reset_factorization`, `twice_undoes` |
-| Open line | Trace arrivals and exports for each supplied visit. A three-site start fixes only the first visit. | `OpenHandoff.address_step`, `receiver_trace`, `export_trace`, `any_incoming_trace`, `neighbours_do_not_determine_second_visit` |
-| Readiness | Check the supplied population and accepted error. Distinguish an open orbit from a finite ring return. | `OpenHandoff.acceptance_iff_supply`, `population_required`, `basis_loading_iff`, `RecordSupply.open_orbit_forever`, `ring_returns` |
-| Odd reference | The sharp seed fails the odd-sector test. A supplied occupied rest mode can load the ready port. | `OddReferenceSource.basis_label_not_odd`, `root_phase_word_no_basis`, `rest_stationary`, `rest_population`, `first_wall_ports`, `odd_seed_train_restores` |
-
-## Cost
-
-| Check | What it gives | Lean names |
-| --- | --- | --- |
-| Request complement | One visit has a complement identity. A clocked trace need not have this symmetry. | `LocalController.complemented_output`, `receiver_dual_not_conjugate`, `receiver_dual_flag_counterexample` |
-| Erasure | A booked binary reset counts one bit. The retained ring exports zero bits. | `BoundaryErasure.erasing_pays_one`, `erasedBitsPerTick`, `ring_cycle_erasure`, `tagged_rule_exports` |
-| Closed-ring selection | Enumerate the finite orbits. Both rules attain the least registration rate on the certified family. | `RingReceiver.orbit_enumeration_covers`, `orbitRegistrationRate`, `minimum_orbit_registration_rate`, `both_rules_attain_best_survival` |
-| Weighted visits | Sum the flags with the supplied visit weights. Uniform ports give zero exchange flag cost. | `LocalController.traceExchangeFlagCost`, `uniform_trace_exchange_flag_cost`, `uniform_remaining_cost_iff` |
-| Booked events | Group registrations by owner. Add the bits erased at the boundary. | `NetCost.expected_count_linear`, `Components.booked_registration_and_erasure_sum` |
-| Root attempts | Multiply the Bernoulli attempt law by the uniform carrier law. The expected cost includes the active carrier fraction. | `RootTransferAccounting.rootAttemptPMF`, `root_attempt_pmf_normalized`, `expected_root_cost` |
-| Selection and refresh | Compare the supplied families and prices. A least-cost refresh uses the required job ledger. | `PersistenceSelection.within_family_iff_cheapest`, `RefreshSchedule.minimal_is_ledger`, `CoherentRefresh.minimum_once` |
-| Reference comparisons | Read the conditional output and balanced-reset thresholds. | `Values.outputFlagThreshold_eq`, `balancedResetThreshold_eq`, `WireReferenceCost.balanced_reset_gap_eq_values` |
-
-<a id="calibrating-the-root-clock"></a>
-
-## Clock
-
-The period is `PMSubstrate.E8Values.Delta`. The [machine clock geometry](Machine/ClockRing.lean)
-uses the substrate lattice pairing. The [clock values](Values.lean) keep the word lengths and
-rate ratios. The [interface notes](Interface.lean) give the supplied clock placements.
-
-| Check | What it gives | Lean names |
-| --- | --- | --- |
-| Period | One full clock has 43 phases. A closed mask excursion can fire in two phases. | `E8Values.Delta_eq`, `ClockControlledRoot.cycle_closes`, `CarrierReferenceCycle.excursion_boundaries` |
-| Serial words | The root half-pulse takes two quarter-times. Word bounds use the stated serial schedule. | `RootTransferPhase.half_pulse_word`, `Values.shortSerialTicks`, `longSerialTicks` |
-| Alias and calibration | Integer samples can identify several gaps. A trial statistic or a principal-range witness fixes the calibrated gap. | `RootClockCalibration.phase_alias_iff`, `trial_weight_inj`, `gap_from_trials`, `principal_flag_inj` |
-| Two retained trials | The request pair fixes the endpoint. The four histories do not supply their own physical prior. | `ClockedRootTrials.pair_endpoint`, `historyCount`, `all_pairs_history_count`, `shared_request_history_count`, `history_pmf_factorizes` |
-| Common clock | A supplied relation between a statistical pair and two ticks sets the generator per tick. A common tick cancels from the rate ratio. | `ClockedRootTrials.phase_in_ticks`, `CertainTransferRate.common_tick_rate_ratio`, `Values.equal_normalization_rate` |
-| Clock-plane projection | Read each coset's drift per lap. The vector class has transverse-silent closure. | `ClockPlaneProjection.cospinor_lap`, `spinor_lap`, `vector_self_closing`, `self_closing_iff` |
-
-<a id="heavy-label-application"></a>
 
 ## Full clock-root symmetries
 
@@ -474,29 +347,36 @@ The [EP generation table](../PMElementaryParticles/OVERVIEW.md#generation-orbits
 adds the existing generation-specific channel placement. This is a separate
 restriction from the bare clock root and the two factors.
 
-## Route
+## Conditional interfaces and decay
 
-| Check | What it gives | Lean names |
+The autonomous program does not ask EP to supply a firing pattern, bookings
+or tariffs. The following APIs retain their stated hypotheses. They are
+kept because existing theorem clients use them, not as another mass program.
+The detailed interface contracts remain in the Lean module docstrings.
+
+| Module family | Role | Current scope |
 | --- | --- | --- |
-| Wall pairs | The omitted class labels the packet. A crossing word acts on the two walls. | `GenerationWalls.one_class_per_wall`, `GenerationEncoding.carriers_per_packet_card`, `GluedRegister.crossing_word_glued` |
-| Stationary reference | The stated node model gives the direct and two-leg routes. A stationary reference and the route admission remain inputs. | `ReferenceClassHop.stationary_iff`, `ReferenceNode.restoring_two_classes`, `direct_three_classes`, `restoring_series` |
-| Heavy label | A supplied companion seed permits a guarded crossing. The setup has conditional flag sums on the active and static sides. | `ElectricCompanionBank.guarded_companion_transport`, `ElectricCompanionSetupFlagCosts.primitive_setup_sum` |
+| `RingReceiver`, `LocalController` | Reversible stream and guarded receiver operations. | Native operations reused by autonomous rules; a supplied guard alone selects no particle. |
+| `Interface`, `Components`, `Values` | Conditional exports, packet-bank lifts and threshold arithmetic. | Kept clients include EP receiver, record and schedule APIs. Their former admission task list is not the autonomous roadmap. |
+| `HandoffAdmittance`, `TwoSiteHandoff`, `OpenHandoff`, `OpenReferenceFlow` | Prepared handoff and open-reference transfer identities. | Conditional transport and decay/renewal tools; no new client choice is required for the mass census. |
+| `RootClockCalibration`, `ClockedRootTrials` | Supplied pulse/branch calibration and trial histories. | Conditional pulse tests. They do not derive a local physical clock. |
+| `BoundaryErasure`, `RecordSupply`, `OddReferenceSource` | Disposal, incoming reference supply and stationary seeds. | Decay and renewal. Closed-ring zero erasure is not gross resource restoration. |
+| `JointSuccessorConstraints` | One-way projection and resource-account limits. | Decay. Arbitrary joint locality, charge/readout and primitive-event admission remain undefined. |
+| `RefreshSchedule` | Shared-job accounting for supplied work. | Kept conditional accounting; not an open mass-derivation task. |
+| `WallCrossing` | Line-bundle chirality crossing result. | Kept as a structural result; its relevance to the autonomous census is not established. |
 
-### Implementation imports
+## Consolidated proof modules
 
-| Reader | Implementation it uses |
+| Module | Consolidation or reason to keep separate |
 | --- | --- |
-| `ControlledGluedRegister`, `DoubletSign` | `GluedRegister` and `CarrierWeyl` |
-| `RefreshMap`, `HeavyFlipNativeBoundary` | `ClockControlledRoot` and `InBandRootReadout` |
-| `ElectricCompanionBank`, `ElectricChiralKick`, `ElectricHeavyRecord` | `CarrierTriality`, `RegisterInteraction` and `RootBranchEncoding` |
-| `ReferenceSafeRestoration` | `RootOrderComparison` |
+| `AutonomousRing`, `AutonomousRingEnumeration`, `AutonomousCensus` | Rule definition, exhaustive finite rule classification, and cycle/rate proofs. The former 43-site census specialization now lives in `AutonomousCensus`. |
+| `LocalMassObstruction` | One density/word API for both static-marker and stored-clock normalization counterexamples. The former clock-specific module is merged here. |
+| `ClockSymmetry`, `ClockSymmetryNormalForm`, `ClockSymmetryFrames`, `ClockSymmetryGenerators` | Intrinsic group, normal form, finite certificates, and exhaustive generators. Each layer is used by the next; they are not duplicate groups. |
+| `ClockPhaseSymmetry`, `PhaseTimedRing`, `ClockGatedCycle` | Phase action, native timed permutation, and a checked gate family. Each has a separate mathematical contract. |
+| `SiteClockReading`, `SiteClockPacket`, `JointInvariants`, `ClockDensityBasis` | Stored field, coupled packet rule, joint accounts and pure-clock basis. A pure-clock basis is not the unclassified mixed basis. |
+| `TurnActivityInvariant`, `LocalInvariantRuleTable` | Turn-account certificate and finite native truth-table certificate. They do not select energy. |
+| `CollisionBoundary`, `RootCollisionRoutes` | Occupation-only binding obstruction and labelled fixed-payload routings. One does not replace the other. |
+| `ClockReferenceBoundary`, `VacuumClockAudit`, `GeometricClockTrial` | Missing-reader proofs, certified fixed vacuum modes, and failed affine geometric trials. They constrain K1 in different state spaces. |
 
-## Reversibility boundary
-
-Keep the records in the reversible state until their last use.
-The comparison flag is an observation. A booking determines whether it is paid.
-A separate export can be kept, returned or erased. The retained update and the
-boundary operation have different hypotheses. See [BoundaryErasure](BoundaryErasure.lean).
-
-The packet interface follows PMConstants. The machine modules build with PMAction.
-The [dependency audit](../AuditDependencies.lean) checks these boundaries.
+Use [SCOPE](../../SCOPE.md#named-premises) for the physical inputs. Conditional
+stored-clock tests do not identify a derived E8 vacuum or a charged particle.

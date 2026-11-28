@@ -3,20 +3,17 @@ import PMKAutomaton.Values
 import PMElementaryParticles.ProtocolInventory
 
 /-!
-# The isolated-excitation sector and its clocked trace
+# Conditional vacuum and packet-bank interface
 
-A mass is a property of one isolated excitation on the vacuum.  The import
-surface is still `PMKAutomaton.Interface` and `PMKAutomaton.Values`; the
-transitive names of the machine are used only to state the existing
-acceptance, supply and stationary-background results.
+This module constructs stationary vacuum examples and independent occupied
+banks. It supplies no autonomous interacting particle rule. The stored labels
+and coherent vacuum modes are different typed objects. Their physical joint
+admission remains a decay/renewal question.
 
-The occupied input is the product of the E8 reference background and one
-16-slot packet label.  It is **not** a new choice of `O`: the occupancy is
-vacuum plus one packet, which is what the quantity "mass" refers to.  The
-background itself is a certified family (`vacuum_stationary` and
-`vacuum_nonunique`), not a single preferred vector.
-
-The localized receiver embedding and its occupancy check live in `IsolatedReceiverTrace`.
+The exhibited stationary family is not a unique preferred vacuum. The
+localized Boolean receiver tests live in IsolatedReceiverTrace. Those tests
+supply their controller fields; they do not derive particle masses. Current
+particle work consumes the PMKAutomaton K1--K5 native-rule contract.
 -/
 
 noncomputable section
@@ -122,5 +119,17 @@ theorem occupiedInput_acceptance {V : Type*} (s : PMKAutomaton.OpenHandoff.State
     (∀ j : Fin N, accepts (PMKAutomaton.OpenHandoff.run s (j.val + 1) 0).1) ↔
       (∀ j : Fin N, accepts (s (j.val + 1 : ℤ)).2) :=
   PMKAutomaton.OpenHandoff.acceptance_iff_supply s accepts N
+
+
+/-- Retained interface limit; this is not an autonomous-rule construction. -/
+theorem distinct_stationary_modes (c : Fin 3) (wall : Bool) (p : ℝ)
+    (hp : 0 < p) (hp' : p < 1/2) :
+    ∃ v w : VacuumLabel c → ℂ,
+      PMAction.NativeSector.nativeHamiltonian c p 0 0 *ᵥ v = 0 ∧
+      PMAction.NativeSector.nativeHamiltonian c p 0 0 *ᵥ w = 0 ∧ v ≠ w :=
+  ⟨vacuumMode c wall false, vacuumMode c wall true,
+    vacuum_stationary c wall false p hp hp', vacuum_stationary c wall true p hp hp',
+    vacuum_nonunique c wall⟩
+
 
 end PMElementaryParticles.IsolatedExcitation

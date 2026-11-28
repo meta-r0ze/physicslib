@@ -23,7 +23,6 @@ import PMKAutomaton.JointSuccessorConstraints
 import PMKAutomaton.AutonomousRing
 import PMKAutomaton.AutonomousRingEnumeration
 import PMKAutomaton.AutonomousCensus
-import PMKAutomaton.AutonomousCensus43
 import PMKAutomaton.ClockPhaseSymmetry
 import PMKAutomaton.PhaseTimedRing
 import PMKAutomaton.ClockGatedCycle
@@ -38,7 +37,6 @@ import PMKAutomaton.LocalInvariantRuleTable
 import PMKAutomaton.JointInvariants
 import PMKAutomaton.ClockDensityBasis
 import PMKAutomaton.LocalMassObstruction
-import PMKAutomaton.ClockMassObstruction
 import PMKAutomaton.TurnActivityInvariant
 import PMKAutomaton.GeometricClockTrial
 

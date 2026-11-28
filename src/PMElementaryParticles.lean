@@ -1,13 +1,6 @@
 import PMElementaryParticles.RootCollisionCharge
 import PMKAutomaton.ClockGatedCycle
 import PMKAutomaton.CollisionBoundary
-import PMElementaryParticles.LedgerPillars
-import PMElementaryParticles.LevelZeroFermions
-import PMElementaryParticles.Muon
-import PMElementaryParticles.NestedFermion
-import PMElementaryParticles.LedgerLevels
-import PMElementaryParticles.GenerationReadoutContact
-import PMElementaryParticles.RetainedMap
 import PMElementaryParticles.SpacetimeProgram
 import PMElementaryParticles.SharedUnits
 import PMElementaryParticles.MeanLife
@@ -121,9 +114,7 @@ import PMElementaryParticles.FootprintNoGo
 import PMElementaryParticles.GluedExcursions
 import PMElementaryParticles.GenerationOrbits
 import PMElementaryParticles.FullGenerationOrbits
-import PMElementaryParticles.ExcitationPersistence
 
-import PMElementaryParticles.ChannelRecord
-import PMElementaryParticles.MapMaintenance
 import PMElementaryParticles.AutonomousCycleBoundary
 import PMElementaryParticles.ClockScaleBoundary
+import PMElementaryParticles.NoGo

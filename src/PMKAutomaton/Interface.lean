@@ -27,7 +27,14 @@ import PMAction.GenerationOrientation
 import PMAction.ReferenceNode
 
 /-!
+
 # Public transport interface
+
+Conditional interface results. Supplied requests, phases, bookings and loads
+are hypotheses of these APIs. They do not select the autonomous update rule
+or derive a particle cost. The current machine contract is PMKAutomaton TODO
+K1--K5. Renewal and resource restoration belong to decay.
+
 
 The exports keep the hypotheses and conclusions of the source theorems.
 The original namespaces remain available for existing callers. Premise
@@ -35,26 +42,14 @@ names refer to `PMKAutomaton/TODO.md`. The physical update is a
 client obligation. Phase, branch, reader and work choices appear in
 the original hypotheses. See the component contracts in `OVERVIEW.md`.
 
-## Protocol inputs supplied by EP
+## Conditional client inputs
 
-KAutomaton's open list contains machine inputs only. The following are
-protocol inputs owned by EP, not KAutomaton:
-
-* the retained request field and firing pattern G (`firingPattern`,
-  `bitRingTotal43_eq`);
-* the excitation occupancy and reference-record choice O (`refRecord`,
-  `bitRingEmbed`, `writeFlagCount_eq_hamming`);
-* the label record, reference and comparison angle theta in the EP half of U;
-  the certified phase set is `{0, π}` (`PhaseToRecord`);
-* which label record W reads;
-* the label Toll and paid-event choice in the EP half of K;
-* the history/prior family H.
-
-EP supplies these from persistence; KAutomaton only supplies the machine
-comparator, receiver-flag computation, tariff unit, links, boundary, clock and
-job mechanics. The six individual pillar predicates are not defined in
-`PersistenceMechanics.Requirements`; expressing them on `Protocol` is an EP
-open definition, not a KAutomaton input.
+The retained requests, firing pattern, occupancy, phase, readout, paid-event
+choice and history family remain supplied hypotheses in this API. A future
+autonomous execution must derive any such data it uses from native state.
+These arguments are not a list of current EP particle-construction tasks.
+The finite identities and transport/renewal results remain available to
+clients; they do not select particle masses.
 
 ## Interface, clock and admission notes
 
@@ -91,23 +86,23 @@ use different traffic, compute the two weighted charges separately.
 
 ### Downstream scope
 
-[The top-down filter](OVERVIEW.md#component-contracts) keeps both
+[The top-down filter](OVERVIEW.md#conditional-interfaces-and-decay) keeps both
 equivariant conserving bank witnesses under the certified cellwise
-action. [The least-Toll test](OVERVIEW.md#cost)
+action. [The least-Toll test](OVERVIEW.md#conditional-interfaces-and-decay)
 selects only within a supplied physical booking. The mixed receiver
 gap and the scoped tagged symmetry therefore remain.
 
-The [joint lift](OVERVIEW.md#component-contracts) projects
+The [joint lift](OVERVIEW.md#conditional-interfaces-and-decay) projects
 to these exact core traces. Its packet bank has a certified FIFO
 permutation. The projection supplies no physical FIFO firing time
-or packet operator. The [fan-out result](OVERVIEW.md#component-contracts)
+or packet operator. The [fan-out result](OVERVIEW.md#conditional-interfaces-and-decay)
 puts the routed pair and computed comparison in one receiver
 stencil. A clocked EP attachment and detector support are still
 required to use either one. The retained core routes its values
 without booking that comparison.
 
 
-The [downstream audit](OVERVIEW.md#component-contracts) separates fixed values and
+The [downstream audit](OVERVIEW.md#conditional-interfaces-and-decay) separates fixed values and
 formulae from observations of receiver traces. **Symmetry.**
 `LocalController.tagged_ticks_equal` and
 `tagged_trace_observable_eq` cover every common read of the full
@@ -133,7 +128,7 @@ population and on the Toll in the wire amplitude. The
 normalized supplied prior. **Conditional.** For reset erasure
 the electric-reference threshold needs the difference of the
 writers' booked erase counts. See the
-[prior and reset checks](OVERVIEW.md#component-contracts).
+[prior and reset checks](OVERVIEW.md#conditional-interfaces-and-decay).
 
 ### Assumed and open clock inputs
 
@@ -292,7 +287,7 @@ halves of split inputs are removed to EP; see the section below.
 | Q · Reference supply and acceptance | 3 | Clean visits, sustained renewal, heavy bank readiness. The reference record choice is EP. |
 | L · Admitted link and successor law | 2 | Realized route, effective through weight. |
 
-Layering is a separate build decision in [the open list](OVERVIEW.md#native-machine).
+Layering is a separate build decision in [the open list](OVERVIEW.md#conditional-interfaces-and-decay).
 It supplies no physical input to this ranking.
 
 **Certified coin (Task L).** The converter's pass/flip amplitudes are
@@ -362,7 +357,7 @@ separate column. The hold/FIFO lifts do not determine booking ticks.
 G remains open. The top-down checks narrow the admissible fibre
 actions by equivariance and conservation, and leave at least the
 hold/FIFO witness pair in the certified interface. The previous
-[reach ranking](OVERVIEW.md#component-contracts) therefore still
+[reach ranking](OVERVIEW.md#conditional-interfaces-and-decay) therefore still
 applies. Distinct outputs remain possible even at tied booked cost.
 
 | Input | Narrowed interface | Still needed |
@@ -401,7 +396,7 @@ remain open.
 
 | Certified interface | Physical contract left to the caller | Why the present laws leave it open |
 | --- | --- | --- |
-| Embedded Weyl generators and marked edge groups | L/G/U. Give the marked geometry and its simultaneous action on core and packet. | Different marked edge stabilizers and the probe obstruction. See [bare-line stabilizer](OVERVIEW.md#bare-line-stabilizer). |
+| Embedded Weyl generators and marked edge groups | L/G/U. Give the marked geometry and its simultaneous action on core and packet. | Different marked edge stabilizers and the probe obstruction. See [bare-line stabilizer](OVERVIEW.md#full-clock-root-symmetries). |
 | Reversible controller, conditional FIFO and conservation | G/T/O. Give the admitted fibre operation, ticks and initial traffic. | Two distinct conserving equivariant bank operations over the same core. Distinct excursion masks share a period and minimum cost. |
 | Tagged symmetry and computed receiver output | W/D/U. Give the reader, clocked detector support and label embedding. | The mixed destinations and flag differ and share a local stencil. |
 | Open restoration, records and terminal erasure | Q/B/J. Give continuing ready inputs, booked outputs and any reuse/contending jobs. | Exact results require supplied reference and export contracts. The retained ring has no disposal event. |
@@ -411,7 +406,7 @@ EP can use the rate and amplitude laws on a specified trace. The
 booked mixed comparison uses `mixed_and_survives_iff`. A balanced
 reference-reset threshold can be used for a boundary erasure
 account only under `erasure_reset_matches_balanced_iff`.
-The [EP occupancy-cost task](../PMElementaryParticles/TODO.md#occupancy-cost) needs a physical recurring trace and a capacity unit. The interface supplies the conditional rate and accounting laws for that trace. The [ranked ledger](OVERVIEW.md#component-contracts)
+The [EP occupancy-cost task](../PMElementaryParticles/TODO.md#occupancy-cost) needs a physical recurring trace and a capacity unit. The interface supplies the conditional rate and accounting laws for that trace. The [ranked ledger](OVERVIEW.md#conditional-interfaces-and-decay)
 retains all 12 entries.
 -/
 

@@ -42,7 +42,7 @@ law. A closed finite ring is a different update.
 
 One 43-tick period suffices to check the isolated trial pair from phase
 zero, including its quiet suffix. It gives no whole-wire upper bound.
-The conditional serial lower bounds in [clock word bounds](OVERVIEW.md#clock)
+The conditional serial lower bounds in [clock word bounds](OVERVIEW.md#local-clock-reference-admission)
 are 60 and 152 ticks for the two direct words and 36 and 88 before
 additional work for the restoring words. A schedule across more than
 one period needs the admitted intervening operations and supply

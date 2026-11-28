@@ -3,23 +3,27 @@ import PMKAutomaton.ClockSites
 import PMElementaryParticles.ProgramWitness
 
 /-!
-# The EP spine: programs on the node machinery
+# Supplied-request program compatibility with the node machinery
 
-**Step 2: ring steps keep the generation.** A ring step is a clock-axis root of
+These results concern the supplied firing fields of ProgramWitness. They
+do not select an autonomous rule, certify a recurring particle, or derive
+a species cost. Native recurring patterns come from PMKAutomaton K1--K5.
+
+**Ring steps keep the generation.** A ring step is a clock-axis root of
 the spacetime `D4`. Spacetime roots have glue key `0` (`clockAxis_key`), and the
 glue key is additive (`ClockAlignment.glueKey_add`), so a step never changes a
 packet's glue coset (`step_keeps_generation`). Walking forward `n` steps keeps
 the coset and moves the receiver site `n` places (`forward_walk`); the same
 holds backward (`backward_walk`). The ring dynamics are generation-blind.
 
-**Step 1: one program type on the physical machine.** A `Program` is a label,
+**One supplied-request program type.** A `Program` is a label,
 a generation (one of the three nonzero glue keys, `generation_card`), a
 reference, one firing pattern per record-bit ring on the 43-site clock ring,
 and an E8 packet: a root in the program's coset. Its start site is the
 packet's clock reading (`Program.x0 = site packet`), so the receiver ring the
 pillars are checked on is the packet's own clock position.
 
-**Step 4: the spine theorem.** For every generation and every visible class
+**The conditional spine theorem.** For every generation and every visible class
 there is a program meeting all six pillars (`spine`); the invisible class has
 none (`singlet_no_program`); `3 × 5 = 15` (`programs_card`). Each program's
 packet stays in its coset and tracks the receiver ring under its own steps

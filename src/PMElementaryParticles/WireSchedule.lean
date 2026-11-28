@@ -4,7 +4,14 @@ import PMElementaryParticles.ElectricCompanionSetupFlagCosts
 import PMKAutomaton.Interface
 
 /-!
+
 # Finite serial wire-cycle candidates
+
+Conditional interface results. Supplied requests, phases, bookings and loads
+are hypotheses of these APIs. They do not select the autonomous update rule
+or derive a particle cost. The current machine contract is PMKAutomaton TODO
+K1--K5. Renewal and resource restoration belong to decay.
+
 
 A bounded family for the literal Schur order with the exact two-visit
 electric writer. It represents a cycle at one glue address. Other record
@@ -16,8 +23,8 @@ or a registration policy.
 
 ## Admissible candidates
 
-[Clock ledger](../PMKAutomaton/OVERVIEW.md#clock) records the available words.
-[Generations](OVERVIEW.md#generations-on-the-e8-wire) records their address and label support.
+[Clock ledger](../PMKAutomaton/OVERVIEW.md#local-clock-reference-admission) records the available words.
+[Generations](OVERVIEW.md#generation-orbits) records their address and label support.
 `WireSchedule.family` enumerates a bounded, serial, fresh-record
 template for one cycle at a supplied glue address. A candidate stores a
 start tick, live port and registration bit for each present block. It
@@ -142,7 +149,7 @@ the live stream. It must say what counts as a writer visit and
 which ensemble of visits enters the cost. The reference supply
 law cannot replace it.
 
-The [KAutomaton closeout](../PMKAutomaton/OVERVIEW.md#kautomaton-closeout)
+The [KAutomaton closeout](../PMKAutomaton/OVERVIEW.md#conditional-interfaces-and-decay)
 identifies the scope of tagged symmetry, mixed-input differences
 and the conditional rates. O supplies the writer population and H
 its prior. G, U and W attach the writer to a clocked operation on
@@ -360,7 +367,7 @@ There is no physically identified minimizer to evaluate.
 | Enter the reference class, address 1 | 36 ticks plus entry, exit and records. One period requires all added elapsed work to fit seven ticks. | At least 88 ticks before node and records, so at least three periods. |
 | Leave the reference class, address 2 | The same 36-tick subtotal. Add the node, records, two matched tests and the offset when running that candidate. | The same 88-tick subtotal and three-period lower bound, before the added events. |
 
-These are the conditional [clock bounds](../PMKAutomaton/OVERVIEW.md#clock).
+These are the conditional [clock bounds](../PMKAutomaton/OVERVIEW.md#local-clock-reference-admission).
 They assume one gapped word and one beta word on each beta-driven wall.
 A separate class-changing crossing adds twelve quarter-times. The
 logical record counts agree for electron, up and down in this template.

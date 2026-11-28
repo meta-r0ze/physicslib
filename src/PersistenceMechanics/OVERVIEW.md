@@ -66,7 +66,8 @@ clock-ring instance is `PMElementaryParticles.CapacityLedger`. (Compiled.)
 
 These are the only general definitions of these rules. PMConstants retains
 its concrete quotient/remainder, finite-frame, clock and substrate applications.
-EP's `NestedFermion` gives a conditional level-role map, not new rule definitions.
+EP uses native recurring patterns for particle work. Its retired ledger-role
+construction added no general rule definitions; `PMElementaryParticles.NoGo` keeps its counterexamples.
 
 ## Substrate-free accounting and nesting
 

@@ -4,7 +4,14 @@ import PMKAutomaton.RingReceiver
 import PMKAutomaton.Components
 
 /-!
+
 # Embedding the isolated excitation into the retained receiver
+
+Conditional interface results. Supplied requests, phases, bookings and loads
+are hypotheses of these APIs. They do not select the autonomous update rule
+or derive a particle cost. The current machine contract is PMKAutomaton TODO
+K1--K5. Renewal and resource restoration belong to decay.
+
 
 `IsolatedExcitation.occupiedInput` supplies one carrier label and one 16-slot
 packet label.  This file records two embeddings.
@@ -1081,5 +1088,25 @@ theorem fifo_lift_differs :
   intro he
   apply h
   simp [Components.jointTick, he]
+
+
+/-- Retained interface limit; this is not an autonomous-rule construction. -/
+theorem localized_embedding_ignores_vacuum (n : ℕ) (c : Fin 3)
+    (v w : VacuumLabel c) (label : PacketLabel) (x0 : Fin n)
+    (fields : ReceiverFieldsN n) :
+    localizedEmbedN n c v label x0 fields = localizedEmbedN n c w label x0 fields := rfl
+
+
+
+/-- Retained interface limit; this is not an autonomous-rule construction. -/
+theorem finite_supply_returns_disturbance {X A : Type*} [DecidableEq X]
+    (o : X) (e : Equiv.Perm X) (s : X → A × A) (reference : A)
+    (N : ℕ) (hN : 1 ≤ N) (hclose : (e ^ N) o = o)
+    (hmin : ∀ m, 1 ≤ m → m < N → (e ^ m) o ≠ o)
+    (hdirty : (s (e⁻¹ o)).1 ≠ reference) :
+    (PMAction.RecordSupply.run o e (N+1) s o).1 ≠ reference := by
+  rw [PMAction.RecordSupply.ring_returns o e s N hN hclose hmin]
+  exact hdirty
+
 
 end PMElementaryParticles.IsolatedExcitation

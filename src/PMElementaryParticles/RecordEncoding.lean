@@ -2,7 +2,14 @@ import PMElementaryParticles.RecordPortIdentification
 import PersistenceMechanics.ReversibleEncoding
 
 /-!
+
 # Reversible Encoding on the record ledger, and the colour reference
+
+Conditional interface results. Supplied requests, phases, bookings and loads
+are hypotheses of these APIs. They do not select the autonomous update rule
+or derive a particle cost. The current machine contract is PMKAutomaton TODO
+K1--K5. Renewal and resource restoration belong to decay.
+
 
 Nested Rule 2 (`PersistenceMechanics.ReversibleEncoding`) applied to the protocol record.
 The coarse description is `labelRecord` (two bits: lepton axis or not, sign). It merges

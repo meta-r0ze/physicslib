@@ -1,7 +1,14 @@
 import PersistenceMechanics.CapacityPartitioning
 
 /-!
+
 # Capacity Partitioning on the clock ring
+
+Conditional interface results. Supplied requests, phases, bookings and loads
+are hypotheses of these APIs. They do not select the autonomous update rule
+or derive a particle cost. The current machine contract is PMKAutomaton TODO
+K1--K5. Renewal and resource restoration belong to decay.
+
 
 Nested Rule 1 (`PersistenceMechanics.CapacityPartitioning`) on the K-Automaton. One receiver
 ring offers `Δ = 43` exchange opportunities per clock period

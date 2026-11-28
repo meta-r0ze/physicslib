@@ -2,7 +2,10 @@ import PMKAutomaton.Components
 import PMSubstrate.Pillars
 
 /-!
-# What the existing joint-successor interface constrains
+# Decay and renewal: joint-successor interface limits
+
+This work concerns decay and reference restoration. It does not supply a
+particle mass rule. The autonomous persistence contract is K1--K5 in TODO.
 
 The one-way projection is a restriction: the background trajectory cannot
 respond to which packet was supplied. It does NOT say that the packet is

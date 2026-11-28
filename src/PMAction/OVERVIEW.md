@@ -144,7 +144,7 @@ Hermitian `H`, unitary transport of a normalized `φ`, with two-branch response
 
 ## Shared state/controller and register layer
 
-The native machine files are in [PMKAutomaton/Machine](../PMKAutomaton/OVERVIEW.md#native-machine).
+The native machine files are in [PMKAutomaton/Machine](../PMKAutomaton/OVERVIEW.md#conditional-interfaces-and-decay).
 They share the PMAction build layer. The downstream
 [transport library](../PMKAutomaton/OVERVIEW.md) owns the node handoff and its
 record lifecycle.
@@ -176,7 +176,7 @@ its branch and the packet’s electric charge for the controlled kick.
 The forward/reverse six-root activity ledger and the closed clock’s
 idle and excursion witnesses are checked there too.
 The application and its hypercharge record exclusion are in
-[PMElementaryParticles](../PMElementaryParticles/OVERVIEW.md#record-comparisons-and-heavy-flip-flag-costs).
+[PMElementaryParticles](../PMElementaryParticles/OVERVIEW.md#programs-reversals-and-supplied-interfaces).
 
 `PersistenceSelection`, `PersistentBackground`, `CompletionSelection` give
 family-restricted selection with the real admissible family; `ReversibleStationarity`

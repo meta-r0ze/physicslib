@@ -8,6 +8,21 @@ These are the declared occupancy ledgers. Their costs are in electron units.
 Use the same footprints for particle values and for thresholds in the running law.
 A non-integral region count contributes its whole part to events. Its remaining part
 stays in the residual.
+
+## Comparison notes from the retired EP ledger track
+
+These statements describe the declared formulas only. They do not derive
+nested systems, a generation-to-depth map, or autonomous cycle costs.
+* Tau subtracts sigma*Delta, exactly the muon leading term muonSweep.
+  Its boundary multiplier is chi; its corrections do not inherit the muon's
+  spin and feedback terms.
+* Down-family leading terms are D*Delta^n/eta for n=0,1,2. Their corrections
+  are sigma, chi*sigma and Delta^2*chi/sigma; they are not a repeated series.
+* Up-family entries skip level 1. Charm scales the up leading term by
+  Delta^2/(sigma-chi). Top drops eta and adds Delta^3/D; it is not simply
+  Delta times charm. The anchorVolume term is Delta times anchorArea.
+These are comparison ledgers. Particle costs must come from native recurring
+patterns before comparison with these formulas or measured data.
 -/
 
 noncomputable section

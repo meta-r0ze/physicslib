@@ -53,7 +53,7 @@ coherent pulse on the same clock.
 
 The isolated trial's requests persist unchanged. Its carrier is idle
 in phases 2–42 (`iterate_controls`, `quiet_trial_tick`,
-`trial_period_endpoint`). The [admission check](OVERVIEW.md#admission)
+`trial_period_endpoint`). The [admission check](OVERVIEW.md#conditional-interfaces-and-decay)
 enumerates the four retained pairs. The shared-request preparation
 has only the two equal-bit histories. Physical prior counts require
 the actual controller background.
