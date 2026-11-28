@@ -42,5 +42,7 @@ import PMKAutomaton.GeometricClockTrial
 
 import PMKAutomaton.ScheduleClock
 import PMKAutomaton.ScheduleGates
+import PMKAutomaton.CarrierSlotGeometry
+import PMKAutomaton.SerialCarrierSchedule
 
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/

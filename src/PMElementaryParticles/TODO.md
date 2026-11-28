@@ -7,8 +7,8 @@ records the inputs. The retired ledger-derivation program has no open tasks.
 ## Identification
 
 - Identify the kind-1 moving pattern with physical charge, polarization and photon observables (`AutonomousRing.recurrent_passive`, `CarrierChannels`).
-- Identify the clock-conditional unit-average pattern with a charged particle after K1/K3/K5; prove native label retention and physical Margin (`ScheduleGates.unit_cycle`, `RootCollisionCharge.routes_preserve_electric`).
-- Identify proton/colour-composite patterns after K2/K4/K5; standalone quark footprints are comparison data, not persistent particles (`CollisionBoundary.no_confined_collision_only`, `NoGo.unit_is_not_declared_quark_footprint`).
+- Identify a native unit-average charged pattern after K1/K3/K5; sector projections and conditional gates alone do not admit a root/receiver execution (`CarrierSlotGeometry.no_integral_direction`, `SerialCarrierSchedule.no_fixed_equivariant_frame`, `ScheduleGates.unit_cycle`).
+- Identify proton/colour-composite patterns after K2/K4/K5; same-carrier collision routing remains open (`SerialCarrierSchedule.active_collision_choice`); standalone quark footprints are comparison data, not persistent particles (`CollisionBoundary.no_confined_collision_only`, `NoGo.unit_is_not_declared_quark_footprint`).
 - Relate certified generation-labelled patterns to the channel placement without treating symmetry or a tier list as a mass selector (`FullGenerationOrbits.orbit_table`, `TierLedger.tiersFor`).
 
 - Distinguish physical species by certified pattern structure: a single own-slot gate gives every abstract slot label the same unit average (`ScheduleGates.every_label_cycle`).

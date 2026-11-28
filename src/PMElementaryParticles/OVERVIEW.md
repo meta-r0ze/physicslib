@@ -24,6 +24,14 @@ has a two-event labelled reader. This is conditional on native event visibility;
 No copied clock is present in the new time-law model. No E8-native replacement
 has yet been admitted, so the stored-clock comparison modules are retained.
 
+The [carrier-slot follow-up](../PMKAutomaton/OVERVIEW.md#k1-carrier-slot-identification-and-the-first-k2-consequence)
+certifies the 32-count as sector directions. They are norm-one projections,
+not individual E8 root events. Central reversal preserves their glue classes.
+A fixed serial word cannot have full clock-group equivariance. Thus no native
+electron follows yet. Serial polling separates different carriers but does
+not select pass versus exchange on a shared carrier. A bound of 32 is a
+single-occupation bound; two-port routing permits 64 named turns per frame.
+
 ## Programs, reversals and supplied interfaces
 
 | Result | What it proves | What it does not select |

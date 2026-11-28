@@ -7,16 +7,16 @@ recurring localized patterns. EP owns particle identification and comparison.
 Mass is reversals per period (`OccupancyCost`); restoration belongs to decay.
 Use [SCOPE](../../SCOPE.md#named-premises) for named inputs.
 
-- **K1 — Native scheduled clock.** Bind a receiver-local active-slot/idle observable and channel/packet action to the substrate schedule, with idle behavior and an E8 label action. The conditional word reader needs only two labelled events. Blockers: `ScheduleClock.no_fixed_history_reader`, `profile_classification`; `ScheduleGates.distinguished_not_idle`, `own_rule_not_inverse_paired`. No stored copy is admitted as the replacement.
-- **K2 — Native collision rule.** Identify two roots at one node with their labels and outgoing streams. Blockers: `RootCollisionRoutes.full_erases_native` leaves both fixed-payload routings possible; `mutual_not_reversible` rejects naive mutual reflection.
+- **K1 — Native carrier-event clock.** Admit complete E8 events and receiver actions from the 32 sector projections; reconcile stream sides with class-preserving reversal and specify a transforming retained order or a justified symmetry restriction (`CarrierSlotGeometry.no_integral_direction`, `reversal_does_not_exchange_classes`, `SerialCarrierSchedule.no_fixed_equivariant_frame`).
+- **K2 — Native collision rule.** Derive same-carrier routing after event/port admission; serial polling separates different carriers but leaves pass/exchange on one carrier (`SerialCarrierSchedule.shared_activation_iff`, `active_collision_choice`; `RootCollisionRoutes.mutual_not_reversible`).
 - **K3 — Energy readout.** Define and prove a native conserved account and its physical normalization. Larger-radius and nonlocal accounts are allowed. Blockers: `LocalMassObstruction.no_joint_at_rest_normalization`; `JointInvariants.additive_account_uniform` leaves infinitely many uniform-normalized accounts.
 - **K4 — Aligned 1+1 lift.** Lift the admitted rule to the aligned root region with native spatial motion, localization and return. Blockers: EP `SpacetimeProgram.execution_changes_space` forbids treating a fixed spatial line as the full root execution; `CollisionBoundary.no_confined_collision_only` excludes the tested collision-only binding rule.
 - **K5 — Certified census interface.** Export admitted states, rule, invariant sectors, return period, reversals, drift/support and perturbation certificates. Blockers: `AutonomousRing.packet_periodic` proves recurrence, not a complete census; `MarkerRateRobust` alone proves no physical identity or self-correction.
 
 ## Autonomous-rule certificates
 
-- Derive the physical placement, cyclic channel order and clock-plane origin instead of selecting a gap witness (`ScheduleClock.profile_classification`, `not_relabelled`; [SCOPE](../../SCOPE.md#named-premises)).
-- Derive a native implementation of the two-event guard or label-slot coupling; the tested adapter continues packet/marker operations at idle (`ScheduleGates.distinguished_rule_from_past`, `own_idle_not_identity`).
+- Derive the physical retained slot order and its symmetry action; no fixed serial word has full clock-group equivariance (`SerialCarrierSchedule.invariant_frames_empty`; [SCOPE](../../SCOPE.md#named-premises)).
+- Derive a native implementation of the two-event guard or label-slot coupling with strict idle identity and admitted complete E8 events (`ScheduleGates.own_idle_not_identity`, `CarrierSlotGeometry.no_integral_direction`).
 
 - Classify mixed stored-clock/packet radius-one/two densities without replacing the full kernel by the pure-clock family (`JointInvariants`, `ClockDensityBasis`).
 - Classify labelled pass/exchange invariant kernels, including the supplied Cartesian test alphabet (`RootCollisionRoutes.fullRule`).

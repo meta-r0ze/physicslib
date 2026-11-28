@@ -9,6 +9,50 @@ Mass is reversals per period, priced by `PMSubstrate.OccupancyCost.cost`.
 The [K1--K5 roadmap](TODO.md#roadmap-the-contract-ep-consumes) is the contract EP consumes.
 A request field supplied by a client does not select a particle's firing rule.
 
+## K1 carrier-slot identification and the first K2 consequence
+
+`Channels` gives 32 **sector directions**, not 32 individual E8 lattice
+vectors. Each minimal D4 dual vector has norm one. In the aligned rational
+E8 space it is a projection with one sector component. An E8 lattice vector
+has even norm. Each sector direction has eight complete norm-two root lifts. A native
+root event needs a selected second component; counting directions does not
+select that component or a receiver action.
+
+| Question | Checked result | Lean entry point |
+| --- | --- | --- |
+| Explicit aligned coordinates | `fourVector` gives four times each embedded sector direction. Each class has eight distinct directions; two classes per sector give 32. Their ambient norm is one, so none is an integral E8 vector. | `CarrierSlotGeometry.weight_counts`, `ambient_norm_one`, `selected_count`, `ambient_not_integral` |
+| Full E8 event lifts | Each direction has exactly eight existing E8 root completions. The direction count does not select one. | `eight_root_completions`, `rootCompletions` |
+| Which two classes? | Under all positive clock-root symmetries, the unique unordered stable choice is vector/cospinor in spacetime and vector/spinor internally, in `Channels.d4Basis` coordinates. Input versus output is not selected. A numbering by `Fin 32` exists but is not a physical order. | `positive_selection_iff`, `positive_stable`, `slot_numbering_exists` |
+| Six inner generators | Preserve each of the three classes in both sectors. Their explicit linear maps act on the embedded directions. | `inner_generator_classes`, `ClockSymmetry.generatorWeyl` |
+| Glued generator | Exchanges vector/cospinor in spacetime and vector/spinor internally. | `glued_generator_classes` |
+| Central time reversal | Negates directions and preserves every glue class. It extends the positive action to the full line stabilizer. The selected 32 directions remain stable. | `negation_classes`, `reversal_does_not_exchange_classes`, `line_stable`; `ClockSymmetry.line_generators_exhaustive` |
+| Other reversing word | Central negation composed with the glued swap exchanges the selected classes, but it has no action on the native phase quotient. It does not supply `t -> -t`. This is not a claim that all reversing elements have the same class action. | `SerialCarrierSchedule.reversing_glued_classes`, `reversing_glued_no_phase_action` |
+| Are live/record distinct input/output classes? | Not equivariantly under the proposed reversal: receiver sides exchange, while this reversal preserves classes. The stream-side and glue-class distinctions are different data. | `reversal_does_not_exchange_classes`; `AutonomousRing.exchangeStreams`, `reflect`, `clock_site_reflection` |
+| Idle profiles before native symmetry constraints | All 129,024,480 existing profiles remain admitted by the gap postulate. Cardinality alone supplies neither order nor packet action. | `ScheduleClock.profile_classification`, `placement_count` |
+| Fixed-word equivariance under the full clock group | Zero compatible frames and zero orbits. One silent generator fixes both clock-plane vectors and phase, but moves carrier directions. No order or idle placement repairs that conflict. | `silent_generator`, `silent_generator_phase`, `SerialCarrierSchedule.no_fixed_equivariant_frame`, `invariant_frames_count` |
+| Time reversal required to exchange distinct classes | Zero compatible placements/orders: the existing central reversal does not have that class action. This is an obstruction before any census. | `reversal_does_not_exchange_classes` |
+| Covariance of a family of words | Not excluded. The retained order could itself transform. This is different from an invariant selected word; no native retained-order state or orbit selection is proved here. | `SerialCarrierSchedule.Covariant` states the fixed-word condition explicitly. |
+| Own-slot time-reversal test | With a supplied trace that negates the carrier at reversed time, the own-slot guard is covariant when the packet carrier also negates. This does not give an input/output class swap or a native electron. | `own_slot_reversal_covariance` |
+| Slot actions per node/frame | At most 32. For single occupation this bounds reversals by 32. With two ports per carrier, the routing bound is 64; one exchange activation can turn two named packets. | `opportunities_bound`, `single_packet_bound`, `full_two_port_bound`, `one_slot_two_turns`, `all_exchange_turns` |
+| First K2 consequence | Distinct carriers never share a polled tick. Two packets share an activation only on the same active carrier. Pass and exchange still give different reversible outcomes there. | `different_carriers_not_simultaneous`, `shared_activation_iff`, `update_involutive`, `idle_identity`, `active_collision_choice` |
+
+These are geometric certificates and a conditional polling interface. They
+are not a new native rule. `RingReceiver.exchange` still uses its retained
+requests and an AND/OR choice. No theorem turns a sector projection into
+that request or port operation. The new interface keeps strict idle identity
+but does not choose the same-carrier collision. A larger reversal count needs
+more packet-slot opportunities, such as more occupied nodes; 32 directions
+alone do not prove a dimensional requirement.
+
+K1 is open at a corrected boundary: admit complete E8 events and their
+receiver action; reconcile the input/output role with central reversal; and
+state whether the schedule is invariant or its retained order transforms.
+The requested clauses cannot all hold under the tested identifications.
+There is no native electron result for a surviving full-symmetry placement,
+because that fixed-word set is empty. The older conditional gate certificates
+remain valid, but are not promoted to native results. `SiteClockReading` and
+the selected-adapter SCOPE row remain. No new premise is added.
+
 ## K1 test: the serialized substrate schedule
 
 `Vacuum.ClockPostulates.schedule` is an existential gap-profile clause.
@@ -57,9 +101,9 @@ inverse-paired condition; its label-transforming FAMILY is covariant
 (`own_rule_not_inverse_paired`, `own_table_reversed`). A physical label action
 and packet action must be identified before calling either an E8 rule.
 
-K1 is therefore open at one operational bridge: identify the native active
-slot/idle observable and its channel/packet action at receiver sites, including
-idle behavior and the E8 symmetry action. Placement/order/origin remain one
+This conditional test leaves the native active-slot/idle observable and its
+channel/packet action open, including idle behavior. The carrier-slot section
+above gives the newer class-reversal and fixed-order symmetry obstructions. Placement/order/origin remain one
 named conditional choice in [SCOPE](../../SCOPE.md#named-premises). The stored-clock
 modules and their premise are retained as comparison tests; steps 1--4 do not
 yet establish the native replacement. Their local phase-error counterexamples
