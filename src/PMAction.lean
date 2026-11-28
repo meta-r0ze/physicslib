@@ -349,3 +349,5 @@ import PMAction.TensorKernel
 import PMAction.OrderComparison
 import PMAction.OrderRestoration
 import PMAction.MassGap
+import PMAction.TwoStreamDispersion
+import PMAction.RestPhaseBridge

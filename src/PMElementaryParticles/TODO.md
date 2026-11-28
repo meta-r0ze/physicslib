@@ -6,16 +6,16 @@ records the inputs. The retired ledger-derivation program has no open tasks.
 
 ## Identification
 
-- Identify the kind-1 moving pattern with physical charge, polarization and photon observables (`AutonomousRing.recurrent_passive`, `CarrierChannels`).
-- Identify a native unit-average charged pattern after K1/K3/K5; sector projections and conditional gates alone do not admit a root/receiver execution (`CarrierSlotGeometry.no_integral_direction`, `SerialCarrierSchedule.no_fixed_equivariant_frame`, `ScheduleGates.unit_cycle`).
-- Identify proton/colour-composite patterns after K2/K4/K5; same-carrier collision routing remains open (`SerialCarrierSchedule.active_collision_choice`); standalone quark footprints are comparison data, not persistent particles (`CollisionBoundary.no_confined_collision_only`, `NoGo.unit_is_not_declared_quark_footprint`).
-- Relate certified generation-labelled patterns to the channel placement without treating symmetry or a tier list as a mass selector (`FullGenerationOrbits.orbit_table`, `TierLedger.tiersFor`).
-
-- Distinguish physical species by certified pattern structure: a single own-slot gate gives every abstract slot label the same unit average (`ScheduleGates.every_label_cycle`).
+- Define physical generation, electric-charge, colour-multiplet and B/L sectors on the native amplitude space; instantiate their conserved payload operators (`WallExchange.payload_symmetry_iff`, `CarrierChannels`, `FootprintNoGo`).
+- Identify the photon sector and its transverse modes in the aligned-root amplitude walk (`VacuumSplit.vacuum_preserved`; roadmap K4/K5).
+- Derive sector inputs p, delta and Y before computing charged-lepton rest energies (`NativeFlavourWall.native_observed`, `RestPhaseBridge.arbitrarily_small_positive_gap`).
+- Match the centered classical turn-cost limit to vacuum-relative sector energy and fix the reference unit by definition after a positive sector is identified (`RestPhaseBridge.tick_generator_split`, `frame_kac_error`, `unit_normalization`).
+- Identify colour-composite sectors through their interacting spectrum, not isolated quark or node-ring footprints (`ConfinedWalk.cube_axisStep_unitary`; roadmap K2/K5).
+- Transport the generation-root constraints to the amplitude operator without treating tier lists or generation labels as spectral inputs (`FootprintNoGo`, `FullGenerationOrbits`, `TierLedger.tiersFor`).
 
 ## Comparison
 
-- Compare certified reversal footprints and orderings with data only after native identity and the common physical unit are fixed (`ReversalEvents.footprint_cost`, `ClockScaleBoundary`).
+- Compare conserved-sector rest spectra and classical cost limits with data after identity and a common energy/time unit are fixed (`RestPhaseBridge.frame_kac_error`, `PMSubstrate.ClockScale.TickDuration`).
 - State which declared lepton/quark comparison entries, scales and residuals are tested by a native output (`LeptonMasses`, `QuarkMasses`, `SpeciesFootprints`).
 - Instantiate physical time comparisons from the shared tick-duration input without adding a second clock calibration (`PhysicalUnits.rootTickSeconds`, `PMSubstrate.ClockScale.TickDuration`).
 

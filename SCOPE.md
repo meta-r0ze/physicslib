@@ -80,6 +80,14 @@ places the sixteen channels in the aligned internal D4. Its class table and
 vector coset, so the reference-class identification is a consequence of the
 library conventions rather than a premise.
 
+The amplitude links in `PMAction.TwoStreamDispersion` and `RestPhaseBridge`
+use existing complex amplitudes and supplied operator parameters. Their
+classical transfer rate, detuning, flavour link and energy reference are not
+selected species laws. The scalar centering of an involution is not identified
+with the physical vacuum energy. No new clock, particle or electron-unit premise
+is added by these identities; the receiver-clock test rows remain conditional
+node-model tests.
+
 ## How each kind is closed
 - **postulate** — state it once and stop calling it derived; the tree already flags
   Born rule / signature this way inside modules.

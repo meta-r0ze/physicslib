@@ -6,8 +6,9 @@ event accounting and action-response mathematics** to the later papers. In this
 repository it builds on `PersistenceMechanics` and `PMSubstrate` and **rejects
 imports from Papers III–VI**.
 
-The spectral modules expose operators and gaps. See the scalar mass reading
-in [PMSubstrate](../PMSubstrate/OVERVIEW.md#occupancy-footprints). For accounting,
+The spectral modules expose Hamiltonians, unitary updates and rest-energy branches.
+The [amplitude bridge](OVERVIEW.md#amplitude-walk-and-the-rest-phase-bridge) links the existing lazy classical transfer to expected occupancy cost and a centered phase.
+Physical particle sectors, the energy reference and the full aligned-root match remain open. For accounting,
 use `EventAccounting.eventWeight` and `TollAmplitude.weightedFlagCost`.
 The diagonal schedule uses the same sum.
 

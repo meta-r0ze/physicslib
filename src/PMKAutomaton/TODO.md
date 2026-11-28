@@ -2,33 +2,23 @@
 
 ## Roadmap: the contract EP consumes
 
-Work proceeds from the bottom up. Supply an autonomous rule and certified
-recurring localized patterns. EP owns particle identification and comparison.
-Mass is reversals per period (`OccupancyCost`); restoration belongs to decay.
-Use [SCOPE](../../SCOPE.md#named-premises) for named inputs.
+PMAction supplies the amplitude dynamics. EP uses conserved-sector spectra
+for particle identification and comparison. The receiver ring remains a
+node-processing, registration and decay model. Its clock-gate census is not
+the substrate-particle construction. See [PMAction](../PMAction/OVERVIEW.md#amplitude-walk-and-the-rest-phase-bridge)
+and [SCOPE](../../SCOPE.md#named-premises).
 
-- **K1 — Native carrier-event clock.** Admit complete E8 events and receiver actions from the 32 sector projections; reconcile stream sides with class-preserving reversal and specify a transforming retained order or a justified symmetry restriction (`CarrierSlotGeometry.no_integral_direction`, `reversal_does_not_exchange_classes`, `SerialCarrierSchedule.no_fixed_equivariant_frame`).
-- **K2 — Native collision rule.** Derive same-carrier routing after event/port admission; serial polling separates different carriers but leaves pass/exchange on one carrier (`SerialCarrierSchedule.shared_activation_iff`, `active_collision_choice`; `RootCollisionRoutes.mutual_not_reversible`).
-- **K3 — Energy readout.** Define and prove a native conserved account and its physical normalization. Larger-radius and nonlocal accounts are allowed. Blockers: `LocalMassObstruction.no_joint_at_rest_normalization`; `JointInvariants.additive_account_uniform` leaves infinitely many uniform-normalized accounts.
-- **K4 — Aligned 1+1 lift.** Lift the admitted rule to the aligned root region with native spatial motion, localization and return. Blockers: EP `SpacetimeProgram.execution_changes_space` forbids treating a fixed spatial line as the full root execution; `CollisionBoundary.no_confined_collision_only` excludes the tested collision-only binding rule.
-- **K5 — Certified census interface.** Export admitted states, rule, invariant sectors, return period, reversals, drift/support and perturbation certificates. Blockers: `AutonomousRing.packet_periodic` proves recurrence, not a complete census; `MarkerRateRobust` alone proves no physical identity or self-correction.
+- **K1 — Amplitude turning.** Match the existing time-independent unitary factors to the aligned-root walk. No receiver request clock is needed for `LocalUnitary.rotation`; the root/stencil match is open (`WilsonSplit.generator_identity`, `ClockTickWeights.forward_one_orbit`).
+- **K2 — Interaction vertex.** Connect the PMAction weak vertex and couplings to admitted multi-carrier states and prove joint conserved charges (`WeakVertex.vertex_eq`, `ChargedCurrent.vertex_coefficient`, `NativeFlavourWall.native_payload_symmetry`).
+- **K3 — Sector energy and cost.** Match the finite split spectrum, exact Hamiltonian and physical energy reference; instantiate the classical occupancy bridge without replacing it by Born flip probabilities (`RestPhaseBridge.exact_energy_conserved`, `tick_generator_split`, `frame_kac_error`, `TwoStreamDispersion.born_ratio_zero`).
+- **K4 — Aligned-root walk.** Identify the six forward/six backward/twelve silent root contributions and their Closure weights with an operator on the aligned region (`ClockAlignment.clockAxisRoots_counts`, `ClockTickWeights.forward_one_orbit`, `SplitUpdate.update_local`).
+- **K5 — Sector spectra.** Define physical sectors on the amplitude state space, prove their generator invariance and obtain their lowest rest energies from derived inputs (`WallExchange.payload_symmetry_iff`, `WallDispersion.two_dirac_particles`, `RestPhaseBridge.arbitrarily_small_positive_gap`).
 
-## Autonomous-rule certificates
+## Node processing and registration
 
-- Derive the physical retained slot order and its symmetry action; no fixed serial word has full clock-group equivariance (`SerialCarrierSchedule.invariant_frames_empty`; [SCOPE](../../SCOPE.md#named-premises)).
-- Derive a native implementation of the two-event guard or label-slot coupling with strict idle identity and admitted complete E8 events (`ScheduleGates.own_idle_not_identity`, `CarrierSlotGeometry.no_integral_direction`).
-
-- Classify mixed stored-clock/packet radius-one/two densities without replacing the full kernel by the pure-clock family (`JointInvariants`, `ClockDensityBasis`).
-- Classify labelled pass/exchange invariant kernels, including the supplied Cartesian test alphabet (`RootCollisionRoutes.fullRule`).
-- Certify scattering with the incoming background's joint invariants; inserted clock changes cross sectors (`JointInvariants.single_phase_change_not_preserving`).
-- Identify the retained reading and symmetry action before applying Closure to a nonconstant gate (`ClockPhaseSymmetry.full_root_invariance_constant`, `ClockSymmetry.swap_changes_clockReading`).
-- Classify the full inverse-paired phase tables beyond the kind-1/kind-4 gate subclass (`PhaseTimedRing.InversePaired`).
-- Prove general gate-cycle/primitive-period formulas beyond the singleton certificate (`ClockGatedCycle.unit_cycle`; `tools/phase_gate_census.cpp`).
-- Prove the general static-reflector gap and minimality classification (`AutonomousRing.mirror43_not_robust`).
-- Classify kind-2/3 primitive periods and winding at 43 sites (`AutonomousRing.closed_half_rate_two`, `closed_half_rate_three`).
-- Derive physical localization, retained labels and native Margin for the admitted E8 model; distinguish reflection from inverse-time conjugacy (`AutonomousRing.Admissible`, `reflect_tick`).
-- Derive or calibrate the shared tick duration before exporting physical-time comparisons (`PMSubstrate.ClockScale.TickDuration`).
-- Classify interacting families after native collision/spatial admission (`CollisionBoundary.no_confined_collision_only`).
+- Match node receiver fields and requests to an amplitude readout, with its measurement or retained-record contract (`RingReceiver.tick`, `Measurement.born`, `CoherentComparisonRepair.uncompute`).
+- Prove physical node registration and tolerance for the admitted readout, without using a receiver census as a particle spectrum (`ReversalEvents.registrations_eq_reversals`, `AutonomousRing.MarkerRateRobust`).
+- Specify any native retained slot order and its transformation if the serial interface is used (`SerialCarrierSchedule.no_fixed_equivariant_frame`).
 
 ## Decay
 

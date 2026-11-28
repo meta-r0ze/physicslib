@@ -2,37 +2,34 @@
 
 ## How EP works now
 
-Work proceeds from the bottom up. PMKAutomaton supplies an autonomous update
-rule, its invariants, and a census of recurring localized patterns. EP uses
-those results to identify particles. EP then compares the results with data
-and studies decay. Mass is reversals per period, priced by
-`PMSubstrate.OccupancyCost.cost`. A finite count identity is not a particle
-identification. The [machine roadmap](../PMKAutomaton/TODO.md#roadmap-the-contract-ep-consumes)
-sets the inputs EP needs. No ledger formula selects the rule.
+Work proceeds from the PMAction amplitude walk. The target mass is the lowest
+vacuum-relative rest energy in a sector of conserved quantities. EP must
+identify those sectors, compare their spectra with data, and study decay.
+`PMSubstrate.OccupancyCost` is the event-cost ledger. Its expected classical
+turn count has a proved small-rate link to a centered lazy-transfer phase
+(`RestPhaseBridge.frame_kac_error`). This is not an identity with the coherent
+Born turn probability (`TwoStreamDispersion.born_ratio_zero`).
+
+PMKAutomaton supplies aligned-root and clock geometry. Its receiver ring is
+a node-processing, registration and decay model. The receiver clock/census
+route is parked as a particle-construction program. The existing amplitude
+step does not need a clock gate to decide when to turn. The
+[machine roadmap](../PMKAutomaton/TODO.md#roadmap-the-contract-ep-consumes)
+tracks the remaining operator and sector links. See the
+[amplitude inventory](../PMAction/OVERVIEW.md#amplitude-walk-and-the-rest-phase-bridge).
+No mass comparison uses the new bridge yet.
 
 ## Current scorecard
 
-| Target | Proved or computed result | Limit |
+| Target | Existing amplitude result | Open question |
 | --- | --- | --- |
-| Photon-like moving pattern | Kind 1 has a recurring zero-turn moving pattern; `AutonomousRing.recurrent_passive`. | Electromagnetic identity and polarization remain open. |
-| Electron-like at-rest pattern | `ScheduleGates.unit_cycle`: primitive return 86, two turns, zero drift and average 1 under the time-periodic schedule coupling, with no per-site phase field. The stored-copy tests remain checked. | Native active-slot visibility and packet/channel action are not derived. All 32 own-slot gates give the same unit average. |
-| Proton | `CollisionBoundary.no_confined_collision_only` excludes binding by the tested collision-only occupation rule. | Blocked on a native collision rule (K2) and an aligned 1+1 lift (K4). No proton census is certified. |
+| Gapless propagation | Vacuum modes are fixed and the Wilson tangent has the stated origin kernel (`VacuumSplit.vacuum_preserved`, `ConcreteFermion.kernel_coordinates`). | Physical photon sector, polarization and the full aligned-root propagation. The kind-1 mover remains a node-model comparison. |
+| Charged leptons | Complete supplied-parameter two-wall energy branches (`WallDispersion.two_dirac_particles`); exact Hamiltonian energy conservation (`RestPhaseBridge.exact_energy_conserved`). | Physical conserved sectors and the laws for p, delta and Y. Free detuning does not select a smallest positive gap. The receiver's average-one pattern is not a native electron proof. |
+| Proton / colour composites | Unitary confined axis factors on the 27-site cube (`ConfinedWalk.cube_axisStep_unitary`). | Interacting multi-carrier spectrum and its charge/colour sector. The free cube is not a bound proton. |
+| Classical cost link | Expected integer-event footprint cost equals classical expected turns; the centered phase agrees at small rate (`classical_turns`, `frame_kac_error`). | Vacuum-relative energy reference and transport to the full native sector spectrum. No fractional count or fitted residual is inserted. |
 
-The [serialized-schedule K1 test](../PMKAutomaton/OVERVIEW.md#k1-test-the-serialized-substrate-schedule)
-has a two-event labelled reader. This is conditional on native event visibility;
-`ClockPostulates.schedule` itself only reconstructs the indexed gap profile.
-No copied clock is present in the new time-law model. No E8-native replacement
-has yet been admitted, so the stored-clock comparison modules are retained.
+## Node processing, reversals and supplied interfaces
 
-The [carrier-slot follow-up](../PMKAutomaton/OVERVIEW.md#k1-carrier-slot-identification-and-the-first-k2-consequence)
-certifies the 32-count as sector directions. They are norm-one projections,
-not individual E8 root events. Central reversal preserves their glue classes.
-A fixed serial word cannot have full clock-group equivariance. Thus no native
-electron follows yet. Serial polling separates different carriers but does
-not select pass versus exchange on a shared carrier. A bound of 32 is a
-single-occupation bound; two-port routing permits 64 named turns per frame.
-
-## Programs, reversals and supplied interfaces
 
 | Result | What it proves | What it does not select |
 | --- | --- | --- |
@@ -70,14 +67,15 @@ does not prove invariance of that reading.
 
 ## Mass and comparison ledgers
 
-A native candidate's mass account is its reversal average per period. The
+The target is a conserved-sector rest energy. A local classical transfer has a
+proved centered-phase cost link; its transport to that physical sector remains
+open. The
 canonical scalar footprint price is `OccupancyCost.cost`. The physical event
 unit and tick-to-time conversion remain the named inputs in [SCOPE](../../SCOPE.md#named-premises).
 
 `LeptonMasses`, `QuarkMasses` and `TierLedger` keep declared comparison values
 used by current consumers. Their canonical formulas are in
-`PMSubstrate.SpeciesFootprints`. They are not derived from the new autonomous
-census. The [substrate footprint table](../PMSubstrate/OVERVIEW.md#occupancy-footprints)
+`PMSubstrate.SpeciesFootprints`. They are not derived from the amplitude-sector spectrum. The [substrate footprint table](../PMSubstrate/OVERVIEW.md#occupancy-footprints)
 records counts and residuals. Its module docstring keeps ledger-shape notes.
 No promotion workload or level-1 charged-lepton existence is assumed by EP.
 

@@ -20,6 +20,14 @@ external calculation awaiting formal verification. Each current theorem states i
   and the MassGap branch covers only the distinction substrate, not a continuum relativistic gauge
   theory (see [MassGap/README.md](MassGap/README.md)).
 
+## Amplitude spectrum links
+
+- Match the cubic split to the aligned 24-root walk and Closure weights (`WilsonSplit.generator_identity`; PMKAutomaton `ClockTickWeights.forward_one_orbit`).
+- Identify the finite split's physical generator, branch and tick duration; its tangent Hamiltonian is conserved by the exact exponential (`RestPhaseBridge.exact_energy_conserved`, `VacuumIteration.fixed_time_norm_convergence`).
+- Instantiate charge/generation/colour-multiplet/B/L payload sectors and prove the required link commutators (`WallExchange.payload_symmetry_iff`, `NativeFlavourWall.native_payload_symmetry`).
+- Link the classical centered half-gap to the vacuum-relative sector rest energy; coherent Born flip counts are different (`RestPhaseBridge.tick_generator_split`, `TwoStreamDispersion.born_ratio_zero`).
+- Derive the sector dependence of p, delta and Y and select a positive reference sector (`RestPhaseBridge.arbitrarily_small_positive_gap`, `NativeFlavourWall.native_observed`).
+
 ## Extensions
 
 - **Polarization continuum matching.** Compare the normalized primitive-period response tensor
@@ -38,7 +46,7 @@ external calculation awaiting formal verification. Each current theorem states i
 
 ## Occupied program accounting
 
-`CommonResponse.bookedCapacity` adds capacity times registration weight over a supplied visit set. The physical resources, local valuations and visits still need to come from a complete recurring execution. The [EP occupancy-cost TODO](../PMElementaryParticles/TODO.md#occupancy-cost) tracks that construction.
+`CommonResponse.bookedCapacity` adds capacity times registration weight over a supplied visit set. The physical resources, local valuations and visits still need to come from a complete recurring execution. The [EP occupancy-cost TODO](../PMElementaryParticles/TODO.md#identification) tracks that construction.
 
 - **Single crossing at a fixed class.** Whether `GenerationOrientation.single_crossing_unequal`
   is a physical move.

@@ -1,13 +1,37 @@
 # PMKAutomaton — checked results
 
-## How the machine program works now
+## How the amplitude and node layers work now
 
-Work proceeds from the bottom up. PMKAutomaton supplies an autonomous update
-rule, its invariants, and a census of recurring localized patterns. EP uses
-those results to identify particles, compare with data, and study decay.
-Mass is reversals per period, priced by `PMSubstrate.OccupancyCost.cost`.
-The [K1--K5 roadmap](TODO.md#roadmap-the-contract-ep-consumes) is the contract EP consumes.
-A request field supplied by a client does not select a particle's firing rule.
+PMAction supplies amplitude dynamics. Its split step is local and unitary;
+its exact Hamiltonian limit conserves that Hamiltonian. PMKAutomaton supplies
+aligned-root geometry, clock facts and node-processing interfaces. EP seeks
+particle masses as lowest vacuum-relative rest energies in conserved sectors.
+`OccupancyCost` supplies the classical event ledger. The proved lazy-transfer
+bridge relates its expected turns to a centered phase in a small-rate limit.
+It does not identify coherent Born turn probabilities with that phase.
+
+The receiver ring remains a registration and decay model. Its supplied-request
+or autonomous-marker census does not select the substrate Hamiltonian. Its
+clock-admission obstructions are not obstructions to the existing amplitude
+rotation. The [K1--K5 roadmap](TODO.md#roadmap-the-contract-ep-consumes) now follows
+the amplitude/sector links. K1 and K3 are not declared mathematically complete:
+the full aligned-root operator, physical sectors and energy reference are
+still needed. No spectrum is fitted to a ledger or measurement.
+
+| Amplitude result EP can use | Proof | Remaining link |
+| --- | --- | --- |
+| Local unitary split and conserved amplitude norm | PMAction `SplitUpdate.update_unitary`, `update_population` | Aligned-root operator and physical labels. |
+| Exact generator conserves its energy | `RestPhaseBridge.exact_energy_conserved` | The finite split's generator and energy reference. |
+| Existing classical turn/phase limit | `RestPhaseBridge.classical_turns`, `frame_kac_error`, `classical_kac_ratio` | This uses the lazy classical transfer; the coherent Born count is different. |
+| Complete two-wall branch algebra | `WallDispersion.two_dirac_particles` | Derived delta, link Y and physical sector identification. |
+| Conserved payload criterion | `WallExchange.payload_symmetry_iff` | Instantiate physical charge and generation operators. |
+
+## Receiver comparison results
+
+The remaining schedule, clock, marker and collision tables describe the node
+models and their conditional tests. They do not claim physical photons,
+electrons or proton spectra. A time-dependent gate is not needed merely to
+make an amplitude turn.
 
 ## K1 carrier-slot identification and the first K2 consequence
 
@@ -44,10 +68,10 @@ but does not choose the same-carrier collision. A larger reversal count needs
 more packet-slot opportunities, such as more occupied nodes; 32 directions
 alone do not prove a dimensional requirement.
 
-K1 is open at a corrected boundary: admit complete E8 events and their
+Within this receiver-interface test, admit complete E8 events and their
 receiver action; reconcile the input/output role with central reversal; and
 state whether the schedule is invariant or its retained order transforms.
-The requested clauses cannot all hold under the tested identifications.
+Those receiver clauses cannot all hold under the tested identifications. They are not a prerequisite for the amplitude walk.
 There is no native electron result for a surviving full-symmetry placement,
 because that fixed-word set is empty. The older conditional gate certificates
 remain valid, but are not promoted to native results. `SiteClockReading` and
@@ -109,13 +133,13 @@ modules and their premise are retained as comparison tests; steps 1--4 do not
 yet establish the native replacement. Their local phase-error counterexamples
 do not apply to the new law's state space. No physical tick duration is chosen.
 
-## Current scorecard
+## Receiver comparison scorecard
 
 | Target | Proved or computed result | Limit |
 | --- | --- | --- |
 | Photon-like moving pattern | Kind 1 has a recurring zero-turn moving pattern; `AutonomousRing.recurrent_passive`. | Electromagnetic identity and polarization remain open. |
 | Electron-like at-rest pattern | `ScheduleGates.unit_cycle` reproduces primitive return 86, two turns, zero drift and average 1 without a per-site phase field in the time-law model. The stored-copy test also remains checked. | Native scheduled-event visibility, label action, packet coupling and physical identity remain open. |
-| Proton | `CollisionBoundary.no_confined_collision_only` excludes binding by the tested collision-only occupation rule. | Blocked on a native collision rule (K2) and an aligned 1+1 lift (K4). No proton census is certified. |
+| Collision-only bound-state toy | `CollisionBoundary.no_confined_collision_only` excludes binding by the tested Boolean occupation rule. | This does not exclude an amplitude interaction vertex or establish a physical proton spectrum. |
 
 ## Vacuum, site clock readings and localized differences
 
@@ -165,6 +189,10 @@ computation; explicit rate-changing and moving counterexamples are kernel proofs
 Native return is on the finite ring; no 1+1 or infinite-cover field return is claimed.
 
 ## Additive invariants and the mass normalization
+
+These are stored-clock/node-model accounts. Their normalization obstructions
+do not apply to the PMAction Hamiltonian energy on its amplitude state space.
+
 
 The density convention is a translation-homogeneous rational function of at most
 five consecutive sites. We quotient spatial differences, whose sums vanish, and

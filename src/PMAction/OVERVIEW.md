@@ -6,9 +6,57 @@ is in [`TODO.md`](TODO.md); build instructions are in
 `PMAction.lean`; there are no separate research copies. Theorem names are entry
 points, not exhaustive lists. Lean source is the ground truth.
 
+## Amplitude walk and the rest-phase bridge
+
+The substrate walk uses complex amplitudes. The receiver ring describes node
+processing, registrations and decay interfaces. A supplied receiver firing
+pattern is not the substrate generator. The following links reuse existing
+operators; they add no physical generator, species law or measured input.
+
+| Layer | State / operator | Checked result | Input or limit |
+| --- | --- | --- | --- |
+| Local axis factor | `X × Fin 4` amplitudes; `cos tau I + i sin tau N_j` | `LocalUnitary.step_unitary`, `step_local`, `coefficient_relations` | Supplied permutation, direction and tick size. |
+| Full split | `X × (Fin 4 ⊕ Fin 4)`; on-site coin times three axis factors | `SplitUpdate.update_unitary`, `update_population`, `update_local` | On-site unitary is an input. |
+| Wilson choice | Periodic cubic lattice, eight internal components | `WilsonSplit.generator_identity`, `momentumUpdate_deriv` | Tangent generator, not equality of finite-step spectra. |
+| Vacuum-preserving choice | Same space; cancel the three on-site beta rotations | `VacuumSplit.origin_update`, `vacuum_preserved`; `VacuumIteration.fixed_time_norm_convergence`; `VacuumErrorRate.fixed_time_error` | Fixed ordering; the finite-tick walk and its exact Hamiltonian limit are distinct. |
+| Confined carrier | Open cube, 27 sites times eight components | `ConfinedWalk.cube_axisStep_unitary`, `ConfinedCarrier.twoSlice_hermitian` | Full 216-dimensional spectrum still needs its numerical certificate. |
+| Chirality flip | Wilson part `-(r/2) beta`; kinetic part preserves chirality | `CarrierFlip.hop_split`, `keep_commutes`, `flip_anticommutes` | Neither r nor an attempt rate is a derived species table. |
+| Two-wall rest branches | `WallDispersion.Hy`, with detuning delta and link y | `two_dirac_particles`, `branch_gap_squares` | Spectrum is explicit for supplied inputs. |
+| Native carrier/record lift | Two carrier blocks with finite flavour space and link Y | `NativeFlavourWall.native_observed`, `native_payload_symmetry` | p, delta, flavour labels, records and Y are supplied. |
+| Aligned-root weights | Six forward, six backward, twelve silent spacetime roots | PMKAutomaton `ClockTickWeights.forward_one_orbit`, `backward_one_orbit`; `ClockAlignment` | No theorem identifies these weighted root steps with the cubic split operator. |
+| Euclidean measure and transfer gaps | Link configurations / distinction-substrate histories | `LatticeGibbs.gibbs_isProbability`; `MassGap.SlabGap.slab_gap_explicit` | Not the free fermion walk or its particle spectrum. |
+
+| Rest-phase question | Exact statement | Lean entry point / limit |
+| --- | --- | --- |
+| Restored two-stream algebra | `cos E = cos(x/2) cos k`; characteristic roots `exp(i x/2) exp(±i E)` | `TwoStreamDispersion.M_trace`, `M_det`, `M_eigenvalue_plus`, `M_eigenvalue_minus`. Restored from the retired EP algebra, upstream. |
+| Same local coin | `compare(phase x) = exp(i x/2) rotation(flip,-x/2)` | `encounter_rotation`. This is not an identification with the full eight-component split. |
+| Centered rest phase | `E0 = arccos(cos theta)`; `E0 = theta` on `[0,pi]` | `rest_phase_eq`, `rest_dispersion`; on the old half-range, `rest_from_amplitude` gives `E0=arcsin(a)`. The scalar phase is removed explicitly. |
+| Principal maximum | `43 E0 ≤ pi*43 = capacityTerm baseline`, with equality at theta = pi | `principal_period_max`. A phase-branch bound, not a Hamiltonian energy ceiling. |
+| Old restricted maximum | For x in `[0,pi]`, theta = x/2 gives half that maximum | `old_period_max`. The restriction is not selected by unitarity. |
+| Born flip readout | `Pflip = sin(theta)^2`; `Pflip/theta -> 0` | `born_flip`, `born_ratio_zero`, `same_born_different_phase`. A flip magnitude does not select the full phase branch. |
+| Amplitude error | `abs(theta - sin theta) ≤ abs(theta)^3/6` | `amplitude_error`. |
+| Existing lazy transfer | `exp(-H) = T(p)^2`; original-tick generator `r I-r P`, with `r=-log(1-2p)/2` | `RootTransferPhase.heat_matches`; `RestPhaseBridge.tick_generator_split`, `frame_phase`, `original_tick_encounter`. Uncentered energies are 0 and 2r; centered energies are ±r. |
+| Classical occupancy | Mean cost of the integer zero/one-event footprints is p; N-step expected reversals are Np | `mean_event_cost`, `classical_flip_weight`, `classical_turns`. No fractional event field or residual is introduced. |
+| Classical Kac limit | `0 ≤ N r-N p ≤ N*2p^2/(1-2p)` for `0 ≤ p < 1/2`; `r/p -> 1` | `frame_kac_error`, `classical_kac_ratio`. This is the lazy-transfer/centered-phase link, not a Born-history identity. |
+| Exact conserved energy | At each fixed momentum, the exact exponential preserves the Wilson Hamiltonian quadratic form | `exact_generator_commutes`, `exact_energy_conserved`. Not a conservation claim for the same Hamiltonian under a finite split tick. |
+| Sector observables | A commuting observable is conserved; payload conservation requires both directed links to commute | `conserved_form`; `WallExchange.payload_symmetry_iff`, `NativeFlavourWall.native_payload_symmetry`. Physical label-sector instantiations remain open. |
+| Electron unit | A nonzero reference divided by itself is one | `unit_normalization`; `SignedSpectrum.origin_charpoly` gives the fixed undetuned origin energies 0 and ±1, so its positive reference gap is 1. This does not identify the electron sector. Free detuning has arbitrarily small positive gaps and no finite ceiling (`arbitrarily_small_positive_gap`, `unbounded_detuning_gap`). |
+
+No existing theorem identifies all of the two-stream block, the full aligned
+D4 walk, the physical charge/generation sectors, and the occupancy ledger.
+The additive 43-times phase sums a per-tick branch; it is not the re-folded
+phase of the whole-period operator. The classical bridge above is proved for
+the unwrapped rate. The coherent Born-turn replacement is
+false in that block. The lowest vacuum-relative sector energy must still be
+matched to the stated centering and physical time unit. No new premise fills
+that gap. Node admittance ratios (`NodeAmplitude`) do not fix Hamiltonian-rate
+ratios without their event-duration/update link. `OtherWallStationary.selected_flip`
+constrains the wire detuning from supplied links and its stationary-state
+selection; it is not by itself a physical species law for the amplitude walk.
+
 ## Scope
 
-PMAction defines no particle mass, and `PMSubstrate.OccupancyCost.cost` is the scalar mass reading.
+PMAction supplies operator spectra and rest-energy branches. It identifies no physical particle sector. `PMSubstrate.OccupancyCost.cost` remains the event ledger; its expected classical reading is linked below, with the energy reference and model stated.
 
 - `EventAccounting.eventWeight` totals a supplied finite law. `uniform_eventWeight`
   gives the substrate probability at uniform sampling. `binaryPMF` is the two-outcome law.
