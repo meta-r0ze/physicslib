@@ -9,12 +9,68 @@ Mass is reversals per period, priced by `PMSubstrate.OccupancyCost.cost`.
 The [K1--K5 roadmap](TODO.md#roadmap-the-contract-ep-consumes) is the contract EP consumes.
 A request field supplied by a client does not select a particle's firing rule.
 
+## K1 test: the serialized substrate schedule
+
+`Vacuum.ClockPostulates.schedule` is an existential gap-profile clause.
+`Sectors.obs` observes the full vector indexed by active labels. It does not
+observe the current receiver phase. `e8_clock` exhibits a profile; it does
+not select that profile as a physical update or align its origin with the
+clock plane. The new tests keep those distinctions explicit.
+
+| Question | Proved result | Lean entry point / limit |
+| --- | --- | --- |
+| Which profiles meet the existing clause? | Exactly the 0/1 profiles with eleven gaps among 32 labels: 129,024,480 placements. All can share the same E8 clock plane. | `ScheduleClock.profile_classification`, `placement_count`, `every_placement_clock` |
+| Time-periodic update | Apply a supplied channel permutation at every site, or identity local scattering at idle. This is radius zero, reversible and coefficient-periodic after 43 ticks. It stores no per-site phase. | `update_local`, `update_reversible`, `update_periodic`. The channel operations are still inputs. |
+| Does every state return in 43 ticks? | No. A reversible one-channel bit flip has the same 43-tick coefficient period but changes the bit after that cycle. | `periodic_rule_not_state_return` |
+| First-eleven origin | The literal word starts with active label zero. It fails origin-fixing time reversal under any label renaming. Moving the origin to tick 11 puts the reflection-fixed idle at zero. | `unshifted_first_not_reversed`, `firstRead`, `zero_is_idle` |
+| Placement uniqueness after finite symmetry tests | Two placements have covariant traces under the same explicit test reversal of 32 labels, yet no label renaming plus either descending phase action relates them. | `example_reversal`, `not_relabelled`. The test label reversal is not a derived E8 channel action. |
+| Existing clock symmetries | Descending phases act by identity/negation. Full-root invariance cannot be imposed on this nonconstant word. | `ClockPhaseSymmetry.full_image`; `ScheduleClock.not_full_root_invariant`. A native E8 action on these 32 slot labels is missing. |
+| Labelled events visible locally | Minimal window two, for both exhibited profiles and any spatial path. A causal reader uses previous/current events. | `minimal_labelled`, `observations_along_path`, `past_two_readers` |
+| Active/idle visible, no label | Minimal windows 22 for first-eleven and 33 for the second profile. | `minimal_active` |
+| Only the packet's own-label pulse visible | Minimal phase-recovery window 42, for every label. Detecting that pulse alone needs no full phase recovery. | `minimal_own` |
+| Do the postulates ensure those events are visible? | No. A local state fixed by all scheduled operations has constant histories at every start phase. | `no_fixed_history_reader`; no admitted receiver active-slot observable is supplied by the postulate. |
+
+The labelled history removes the independent-phase hypothesis of
+`no_packet_reader` / `no_receiver_field_reader` only IF that history is
+admitted as an actual native site observation. Its temporal correlation is
+new data beyond the phase-erased snapshot. The current postulate supplies
+no such receiver encoding. A two-event lookup is not a run-length counter,
+but an implementation still needs access to those events.
+
+| Packet gate test | Full return | Turns | Drift | Average per 43 ticks | Qualification |
+| --- | --- | --- | --- | --- | --- |
+| (a) Distinguished phase zero | Primitive 86 | 2 | 0 | 1 | `ScheduleGates.distinguished_cycle`, `no_short_return`. Equivalent to the causal history guard (label 5, then idle), if that history is observable. |
+| (b) Its own active-label slot, every label 0..31 | Primitive 86 | 2 | 0 | 1 for ALL labels | `every_label_cycle`, `own_rule_from_schedule`. This gate alone produces no label mass split. |
+| Any marker word, either heading, any start phase | Same | Same | Same | Same | `unit_cycle`, `marker_robust`; all-time displacement is bounded by 43 (`localization`). |
+
+These packet tests use the existing marker-independent kind-1/kind-4
+coupling. `timedRun` has no phase field; `time_chart` proves that the global
+Phase in the earlier proof is a chart of tick time. A one-site phase-register
+error is not a state of this model. Marker, packet and rule/readout faults
+remain different perturbations.
+
+Neither packet coupling follows from the gap clause. Gate (a) turns on an
+idle; even gate (b) updates a marker on idle in this adapter. Both differ from
+strict identity scattering at idle (`distinguished_not_idle`,
+`own_idle_not_identity`). With a fixed label, gate (b) also fails the existing
+inverse-paired condition; its label-transforming FAMILY is covariant
+(`own_rule_not_inverse_paired`, `own_table_reversed`). A physical label action
+and packet action must be identified before calling either an E8 rule.
+
+K1 is therefore open at one operational bridge: identify the native active
+slot/idle observable and its channel/packet action at receiver sites, including
+idle behavior and the E8 symmetry action. Placement/order/origin remain one
+named conditional choice in [SCOPE](../../SCOPE.md#named-premises). The stored-clock
+modules and their premise are retained as comparison tests; steps 1--4 do not
+yet establish the native replacement. Their local phase-error counterexamples
+do not apply to the new law's state space. No physical tick duration is chosen.
+
 ## Current scorecard
 
 | Target | Proved or computed result | Limit |
 | --- | --- | --- |
 | Photon-like moving pattern | Kind 1 has a recurring zero-turn moving pattern; `AutonomousRing.recurrent_passive`. | Electromagnetic identity and polarization remain open. |
-| Electron-like at-rest pattern | `SiteClockPacket.uniform_recurring_at_rest`: full return in 86 ticks, two reversals, zero drift, average 1 per 43 ticks. `JointInvariants.recurring_when_agreement_preserved` covers the uniform invariant sector. | Conditional on `SiteClockReading`, a stored per-site clock copy. Its E8 origin and physical particle identity are not proved. |
+| Electron-like at-rest pattern | `ScheduleGates.unit_cycle` reproduces primitive return 86, two turns, zero drift and average 1 without a per-site phase field in the time-law model. The stored-copy test also remains checked. | Native scheduled-event visibility, label action, packet coupling and physical identity remain open. |
 | Proton | `CollisionBoundary.no_confined_collision_only` excludes binding by the tested collision-only occupation rule. | Blocked on a native collision rule (K2) and an aligned 1+1 lift (K4). No proton census is certified. |
 
 ## Vacuum, site clock readings and localized differences

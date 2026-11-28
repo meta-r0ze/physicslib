@@ -40,4 +40,7 @@ import PMKAutomaton.LocalMassObstruction
 import PMKAutomaton.TurnActivityInvariant
 import PMKAutomaton.GeometricClockTrial
 
+import PMKAutomaton.ScheduleClock
+import PMKAutomaton.ScheduleGates
+
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/

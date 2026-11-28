@@ -15,8 +15,14 @@ sets the inputs EP needs. No ledger formula selects the rule.
 | Target | Proved or computed result | Limit |
 | --- | --- | --- |
 | Photon-like moving pattern | Kind 1 has a recurring zero-turn moving pattern; `AutonomousRing.recurrent_passive`. | Electromagnetic identity and polarization remain open. |
-| Electron-like at-rest pattern | `SiteClockPacket.uniform_recurring_at_rest`: full return in 86 ticks, two reversals, zero drift, average 1 per 43 ticks. `JointInvariants.recurring_when_agreement_preserved` covers the uniform invariant sector. | Conditional on `SiteClockReading`, a stored per-site clock copy. Its E8 origin and physical particle identity are not proved. |
+| Electron-like at-rest pattern | `ScheduleGates.unit_cycle`: primitive return 86, two turns, zero drift and average 1 under the time-periodic schedule coupling, with no per-site phase field. The stored-copy tests remain checked. | Native active-slot visibility and packet/channel action are not derived. All 32 own-slot gates give the same unit average. |
 | Proton | `CollisionBoundary.no_confined_collision_only` excludes binding by the tested collision-only occupation rule. | Blocked on a native collision rule (K2) and an aligned 1+1 lift (K4). No proton census is certified. |
+
+The [serialized-schedule K1 test](../PMKAutomaton/OVERVIEW.md#k1-test-the-serialized-substrate-schedule)
+has a two-event labelled reader. This is conditional on native event visibility;
+`ClockPostulates.schedule` itself only reconstructs the indexed gap profile.
+No copied clock is present in the new time-law model. No E8-native replacement
+has yet been admitted, so the stored-clock comparison modules are retained.
 
 ## Programs, reversals and supplied interfaces
 
