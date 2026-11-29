@@ -178,6 +178,111 @@ does not prove invariance of that reading.
 | `ClockSymmetryGenerators` | Exhaustive E8 reflection generators for the two intrinsic groups. | No physical cost is selected. |
 | `ClockPhaseSymmetry` | Descending phase actions and the limits on invariant gate sets. | Full-root scalar invariance is stronger than the retained-reading subgroup. |
 
+## Triality, flip blocks and generation sectors
+
+`TrialityWalk` tests the vector-plus-pair hypothesis. The raw clock-root group
+has that partition. The joint retained placement need not have it. Only a
+vector has a glue class; root words, frames, operators and wall-incidence
+rules need covariance tests instead of a vector-class label.
+
+| Breaker or input | Existing data | Result for the proposed exchange |
+| --- | --- | --- |
+| Spacetime clock direction | `ClockSymmetry.clock_chart`, `ClockAlignment.cu_key` | Vector key (0,1); raw Gplus and Gpm fix it and can exchange the other two keys. |
+| Internal part of the same clock | In the existing epsilon chart, doubled projection (1,-1,-1,-1), class 3 | It is conjugate spinor in the carrier chart, not the lepton reference's vector class (`clock_internal_coordinates`, `internal_classes`). |
+| Lepton reference axis in that chart | Doubled weight (2,0,0,0), class 1; aligned internal key (1,0) | Retaining this ray as well as the clock removes every nontrivial generation action, for both Gplus and Gpm (`reference_ray_fixes_generations`). |
+| Full scalar clock reading | Uses cu and cv, not just the cu stabilizer | Silent-root counts for generation indices 0,1,2 are 2,8,0 (`silent_root_counts`). The pair is distinguished even when time sign is ignored. This is not a turn law. |
+| Fixed native root words | `CarrierWeyl.word`, beta pairing of axes 0 with 2 and 1 with 3 | A lepton-axis sign flip fails to commute with beta (`lepton_flip_beta_obstruction`). The raw root permutation has different spinor fixed-point counts. |
+| Coherent phase and selected odd sector | `OddCarrierPhase.phaseI`, `CarrierParity.embedding` | These are existing admissions. The restricted beta and Clifford links are the same in every carrier class (`beta_odd_readout`, `link_odd_readout`). |
+| Oriented wall/channel placement | `EPLabelGen.channelKeyGen_wallClass`, `FullGenerationOrbits.classGroup_generation_identity` | The class-respecting group fixes all generations. It does not retain the raw spinor exchange. |
+| Ordered cubic split, on-site coin and confined region | `SplitUpdate.update`, `WilsonSplit.onsiteCoin`, `ConfinedWalk` | More operator and boundary data than two axes. Their joint aligned triality covariance has not been proved. |
+| Supplied p, detunings, links and duration | `NativeFlavourWall`, `RootTransferPhase` | No theorem derives their physical generation dependence. A supplied asymmetric link is not a derived breaker. |
+
+The internal clock and reference have distinct discriminant classes in one
+common chart. A change of triality frame cannot make two distinct classes the
+same class. `reference_class_fixes_generations` proves the stabilizer result
+without selecting a swap representative or a spacetime determinant sign.
+The reference may instead be a transforming family of frames. No theorem
+identifies that family with the assembled walk yet. The raw conditional tie
+(`FullGenerationOrbits.raw_invariant_tie`) still holds when its invariance
+hypothesis holds. It is not established for the joint retained data above.
+`ColourRegister.colour_not_on_axes` also keeps physical colour in a separate
+payload factor. The fixed-ray test does not identify physical protocol axes
+with Dirac component axes or assign a physical cost to their incidence.
+
+| EP index | Aligned E8 key / name | Native classes in placed channels | Omitted native index | Candidate flavour row under this transport |
+| --- | --- | --- | --- | --- |
+| 0 | (0,1), vector clock coset | Vector and spinor | 2 | Row 2, tau, conditional on the flavour basis premise. |
+| 1 | (1,0), conjugate spinor | Spinor and conjugate spinor | 0 | Row 0, electron, under the same premise. |
+| 2 | (1,1), spinor | Vector and conjugate spinor | 1 | Row 1, muon, under the same premise. |
+
+`key_index_table`, `placed_class_table` and `placed_omission_unique` certify the
+finite geometry. In contrast, `PacketCarriers 0` contains native classes
+{1,2}, `PacketCarriers 1` has {0,2}, and `PacketCarriers 2` has {0,1}, in
+zero-based carrier indices (`packet_class_table`). Placed EP generation g
+has the class content of `PacketCarriers (g-1)`, not `PacketCarriers g`.
+This is a class-content transport, not a full packet or energy-basis map.
+
+| Native carrier class c | Raw beta entry | Fixed labels out of eight | Odd-coordinate flip and links | Cross-class entries |
+| --- | --- | --- | --- | --- |
+| 0: vector | 1 exactly at the root-word permutation target | 0 | beta; Wilson flip -r*beta/2; link (beta+i*alpha_j)/2 | Zero. |
+| 1: spinor | Same permutation-entry rule | 4 | Same four-mode matrices. | Zero, including to class 2. |
+| 2: conjugate spinor | Same permutation-entry rule | 0 | Same four-mode matrices. | Zero, including to class 1. |
+
+`beta_entry`, `beta_fixed_counts`, `wilson_same_class`,
+`wilson_cross_class_zero` and `link_cross_class_zero` give the entries.
+`link_same_class` gives each entry as half the beta permutation entry plus
+i/2 times the native alpha entry. `alpha_real_entries` gives root-word
+permutation entries in directions 0 and 2; `alpha_phase_entry` gives the
+existing within-class phase sum in direction 1.
+The two direct-sum displays package the existing class-indexed APIs; they
+are not a new physical coupling prescription. Raw fixed-point differences
+concern all eight labels. They do not split the selected four odd modes.
+There is no native two-by-two spinor-generation flip block here.
+The gamma chirality flipped by `CarrierFlip.flip_anticommutes` is not a D4
+glue-class label. Here beta is a root-word endomorphism, not a class-changing
+triality map.
+
+| Orientation-dependent structure | Does it split the pair? | Source and limit |
+| --- | --- | --- |
+| Sign of time | No derived energy split. Full clock silence already distinguishes the keys without a sign. | `silent_root_counts`; `ClockPhaseSymmetry.swap_has_no_phase_action`. |
+| Spacetime parity of a raw swap | Not a necessary pair-splitting sign. Both determinant signs realize the raw swap. | `ClockSymmetry.swap_orientations`. Neither retains the reference ray if its key action is nontrivial. |
+| Carrier chirality and beta word | Raw permutations differ, but their odd readouts agree. | `beta_fixed_counts`, `beta_odd_readout`; no sector-dependent amplitude follows. |
+| Wall chirality and wall parity | The observed operation is identical in every carrier class. Retaining a placed wall can remove the exchange symmetry. | `CarrierClassBundle.wallParity_same`, `wallParity_preserves_class`; `FullGenerationOrbits`. |
+| Reference orientation and gamma-five sign | Selects a reference wall/convention, not different class flip coefficients. | `ChiralityConvention.exchange_chi`, `reference_proj`, `orientation_flips_gammaFive`, `axis_swap_flips_gammaFive`. |
+| Weak doublet sign | Acts within the placed channel class and wall; no derived generation turn split. | `EPLabelGen.weak_wall_invariant`, `weak_preserves_wall_pairs`; `CarrierRepresentation`. |
+| Reconstructed complex phase and the selected alpha-1 route | The same positive i phase on every odd carrier class; no derived pair splitting. | `OddCarrierPhase.phaseI_sector`, `alpha1_intertwining`; calibration/admission and duration remain inputs. |
+| Complex/CP orientation | Selects the stated CP-sign convention, not a rest energy. | PMFlavor `PMNSGeometry.selectedCPBranch`, `ReferenceFlavour.column2_difference_conj`. |
+
+The raw clock exchange is EP index 1 with 2. Under the derived omitted-class
+map (2,0,1), it becomes native omitted index 0 with 1
+(`clock_exchange_transport`). PMFlavor's reference uses omitted index 1
+with 2; it pulls back to EP index 0 with 2 (`reference_exchange_transport`).
+Thus these are different residual exchanges in a common carrier chart.
+An identity of bare Fin 3 labels would hide this mismatch. The table's flavour
+names are conditional row labels, not particle identifications. Under that
+class-content transport the clock pair would be the e-mu rows, not mu-tau.
+No theorem maps the aligned walk's energy eigensectors to physical flavour rows.
+
+`reference_z2_balance` needs invariant cost and a unique minimizer;
+`mu_tau_column` also needs the charged-lepton basis identification. Equal
+reference components do not mean equal rest energies. Moreover,
+`GenerationBreaking.pmns_no_shared_state` excludes a shared protected mass
+state for the supplied PMNS matrix. A symmetry of one reference column is
+not a symmetry of both mass generators. Flavour files remain unchanged.
+
+| Rest-energy setting | What the tree permits | Free or missing input |
+| --- | --- | --- |
+| Existing common odd-carrier vacuum | The same H(k,delta) in all three carrier classes; hence the same eigenvalues at common inputs. | `ClassAdmission.observed_class_symmetric`, `CarrierClassBundle.common_eigenvalue`; physical generation identification remains open. |
+| Conserved EP generation sectors | Separate blocks H0, H1, H2. A conserved generation has no inter-generation flip entry. | Their admitted generators, states, p, detunings, links, tick and vacuum reference. No ordering is forced. |
+| Conserved sectors plus an admitted pair exchange | H1 and H2 have equivalent spectra if the exchange intertwines them; their lowest energies then agree. In a scalar three-state reading the form is diag(a,b,b). | The extra invariance is not proved for the retained placement (`conserved_symmetric_form`). |
+
+A nonzero two-by-two coupling between generations would change the conserved
+key. It needs an admitted interaction and cannot be inferred from the
+within-class chirality flip. `GenerationWalls.exchange_not_generation_only`
+also warns that wall exchange in its incidence encoding is not an independent
+generation-preserving operation. That encoding has not been identified with
+the conserved aligned stencil. No turn angle, ordering or mass value is chosen.
+
 ## Mass and comparison ledgers
 
 The target is a conserved-sector rest energy. A local classical transfer has a

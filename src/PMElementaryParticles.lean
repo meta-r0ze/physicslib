@@ -120,3 +120,5 @@ import PMElementaryParticles.ClockScaleBoundary
 import PMElementaryParticles.NoGo
 
 import PMElementaryParticles.LineCapacity
+
+import PMElementaryParticles.TrialityWalk

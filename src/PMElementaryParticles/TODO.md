@@ -6,6 +6,9 @@ records the inputs. The retired ledger-derivation program has no open tasks.
 
 ## Identification
 
+- Identify the physical retained reference family in the aligned walk; the fixed clock and reference ray have no residual spinor exchange (`TrialityWalk.reference_ray_fixes_generations`, `FullGenerationOrbits`).
+- Derive any pair-breaking amplitude after distinguishing raw carrier permutations, odd readouts and omitted-class packets (`TrialityWalk.beta_odd_readout`, `packet_class_table`, `ClassAdmission.observed_class_symmetric`).
+- Reconcile the clock exchange with the flavour reference under the derived omitted-class transport before identifying energy bases (`TrialityWalk.clock_exchange_transport`, `reference_exchange_transport`; PMFlavor `ReferenceFlavour.reference_z2_balance`).
 - Define physical generation, electric-charge, colour-multiplet and B/L sectors on the native amplitude space; instantiate their conserved payload operators (`WallExchange.payload_symmetry_iff`, `CarrierChannels`, `FootprintNoGo`).
 - Identify the photon sector and its transverse modes in the aligned-root amplitude walk (`VacuumSplit.vacuum_preserved`; roadmap K4/K5).
 - Derive sector inputs p, delta and Y from native dynamics; distinguish temporal transfer, uniform sampling, flag probabilities and pillar prices (`RootTransferAccounting.actual_rate_freedom`, `NativeFlavourWall.native_observed`).
