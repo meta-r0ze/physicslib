@@ -26,11 +26,12 @@ external calculation awaiting formal verification. Each current theorem states i
 
 ## Amplitude spectrum links
 
-- Assemble the matrix-valued aligned 24-root walk with Closure weights, on-site coin, silent roots and factor order (`WilsonSplit.generator_identity`; PMKAutomaton `AlignedAmplitude.forward_cubic_neighbours`, `scalar_average_not_unitary`).
-- Identify the finite split's physical generator, branch and tick duration; its tangent Hamiltonian is conserved by the exact exponential (`RestPhaseBridge.exact_energy_conserved`, `VacuumIteration.fixed_time_norm_convergence`).
-- Construct the physical payload observables and prove both directed-link charge commutators, then transport generation conservation to the assembled operator (`WallExchange.payload_symmetry_iff`, `NativeFlavourWall.native_payload_symmetry`; PMKAutomaton `AlignedAmplitude.stencil_preserves_generation`).
-- Connect the weak vertex and couplings to admitted multi-carrier amplitude states and prove joint charge conservation (`WeakVertex.vertex_eq`, `ChargedCurrent.vertex_coefficient`, `NativeFlavourWall.native_payload_symmetry`).
-- Link the classical centered half-gap to the vacuum-relative sector rest energy; coherent Born flip counts are different (`RestPhaseBridge.tick_generator_split`, `TwoStreamDispersion.born_ratio_zero`).
+- Construct a native carrier spin lift or root-link assignment that meets full clock-group covariance; the direct Clifford assignment fails the internal fixed-root stabilizer (`WalkCovariance.no_fixed_root_clifford`, downstream EP; `AlignedWalk.seed_stabilizer`).
+- Derive a factorization whose full tick is Closure covariant, not only its ordered factors; a palindrome gives inverse-time symmetry but is not permutation invariant (`AlignedWalk.word_covariant`, `palindrome_not_permutation_invariant`).
+- Identify the physical spatial slice, Fourier character and root-to-Clifford map; the conditional root symbol and rest formulas do not select this map (PMKAutomaton `AlignedRootWalk.hop_plane`; `AlignedRestPhase.rest_symbol_for_coin`).
+- Identify the physical generator, vacuum-relative branch and tick duration; prove its selected eigenphase matches the centered half-gap (`AlignedRestPhase.relative_eigenphase`, `half_gap_error`; `RestPhaseBridge.exact_energy_conserved`).
+- Derive the physical payload links and prove their charge selection rule; free identity-payload links commute, while a lone neutrino/electron entry does not (EP `WalkCharge.free_links`, `charged_entry_obstruction`).
+- Connect the weak vertex and couplings to admitted multi-carrier amplitude states and prove joint charge conservation (`WeakVertex.vertex_eq`, `ChargedCurrent.vertex_coefficient`).
 - Derive the sector dependence of p, delta and Y and select a positive reference sector (`RestPhaseBridge.arbitrarily_small_positive_gap`, `NativeFlavourWall.native_observed`).
 
 ## Extensions

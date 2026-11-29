@@ -8,7 +8,7 @@ imports from Papers III–VI**.
 
 The spectral modules expose Hamiltonians, unitary updates and rest-energy branches.
 The [amplitude bridge](OVERVIEW.md#amplitude-walk-and-the-rest-phase-bridge) links the existing lazy classical transfer to expected occupancy cost and a centered phase.
-Physical particle sectors, the energy reference and the full aligned-root match remain open. For accounting,
+The aligned assembly supplies unitary factors and conditional rest phases. Its direct native Clifford assignment fails full clock-group covariance (see OVERVIEW). Physical sectors, the energy reference and a replacement carrier lift remain open. For accounting,
 use `EventAccounting.eventWeight` and `TollAmplitude.weightedFlagCost`.
 The diagonal schedule uses the same sum.
 

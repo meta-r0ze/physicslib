@@ -40,13 +40,21 @@ matrix lift or a generator-level link. The existing native odd-carrier
 representation already contains the Clifford links
 (`native_coefficient_intertwining`, from `CarrierVacuumSector`). This uses
 the stated coherent phase and odd-sector admission. It does not assign those
-internal operations to spacetime roots. No theorem gives their matrix
-covariance under the same clock-fixing group that acts on these roots.
-The root sum reads spacetime addresses;
-the unitary split evolves a spatial slice with internal components. Their
-clock-slice reduction and tick identification remain open.
-No assembled-walk dispersion is proved.
-
+internal operations to spacetime roots. The direct native assignment now has a counterexample.
+`WalkCovariance.native_carrier_action` identifies an internal reflection that
+fixes every spacetime root. `no_fixed_root_clifford` proves its native carrier
+action fails every Clifford-link stabilizer commutator. This rules out that
+assignment, not every spin lift. PMAction `AlignedWalk` supplies unitary
+palindromic factors; PMKAutomaton `AlignedRootWalk` supplies the actual roots,
+three Gplus orbits, exact character symbols and generation projectors.
+`homogeneous_sector_charpoly` proves equal spectra for common coefficients,
+coin and periodic domain. A retained-reference or boundary restriction can
+break that hypothesis. `WalkCharge.free_links` proves canonical charge
+conservation for free identity-payload links; `charged_entry_obstruction`
+exhibits a lone charged-entry failure. `AlignedRestPhase` gives exact
+conditional rest matrices, relative phases and the half-gap mismatch bound.
+The physical clock-slice map, covariant factor order, vacuum sector and
+generator remain open.
 For now the cell reading uses the centered **two-stream** principal phase.
 `LineCapacity.cell_pillars` proves the arithmetic identity
 `impedance baseline = lineBudget + mapTerm + protocolTerm + governorTerm + tollTerm + marginTerm`.

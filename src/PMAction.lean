@@ -355,3 +355,6 @@ import PMAction.RestPhaseBridge
 import PMAction.GeneratorConstraints
 
 import PMAction.GeneratorSelection
+
+import PMAction.AlignedWalk
+import PMAction.AlignedRestPhase

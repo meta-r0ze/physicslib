@@ -26,4 +26,6 @@ import PMKAutomaton.RootCollisionRoutes
 
 import PMKAutomaton.AlignedAmplitude
 
+import PMKAutomaton.AlignedRootWalk
+
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/

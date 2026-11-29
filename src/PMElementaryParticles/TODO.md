@@ -6,13 +6,14 @@ and the [node-machine roadmap](../PMKAutomaton/TODO.md#node-machine-roadmap).
 
 ## Identification
 
-- Identify physical charge, generation, colour and B/L sectors on the selected amplitude space and apply upstream conservation (`GeneratorConstraintBoundary`, `AlignedAmplitude.stencil_preserves_generation`, `WallExchange.payload_symmetry_iff`).
+- Resolve the native root-link covariance obstruction before identifying the aligned-walk particle sectors (`WalkCovariance.no_fixed_root_clifford`; PMAction TODO).
+- Identify physical colour and B/L observables on the selected amplitude space; generation and free-payload charge transport are certified on their stated common domains (`AlignedRootWalk.walk_preserves_generation`, `WalkCharge.free_links`).
 - Identify the retained reference family and energy basis once the native generator and required workload are derived (`TrialityWalk.reference_ray_fixes_generations`; PMAction `GeneratorSelection`).
 - Reconcile the raw clock exchange with the flavour reference under omitted-class transport before assigning flavour names (`TrialityWalk.clock_exchange_transport`, `reference_exchange_transport`; PMFlavor `ReferenceFlavour.reference_z2_balance`).
 - Identify the photon sector and transverse modes of the assembled walk (`VacuumSplit.vacuum_preserved`, `ConcreteFermion.kernel_coordinates`).
 - Identify charged-lepton lowest rest-phase states from the derived sector spectra, not the declared tiers (`TrialityWalk.beta_odd_readout`, `link_odd_readout`; PMAction `GeneratorSelection`).
 - Identify colour-composite sectors through their interacting spectra; isolated quark ledgers are not persistence certificates (`ConfinedWalk.cube_axisStep_unitary`, `RootCollisionCharge`).
-- Transport the classical turn/phase limit to the vacuum-relative sector reading and define the common reference unit (`RestPhaseBridge.frame_kac_error`, `unit_normalization`).
+- Select the vacuum and excitation eigenmodes, then remove the free angle/half-gap mismatch before defining the reference unit (`AlignedRestPhase.relative_eigenphase`, `half_gap_error`, `half_gap_match`).
 
 ## Comparison
 

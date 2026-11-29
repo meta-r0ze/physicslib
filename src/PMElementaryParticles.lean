@@ -120,3 +120,6 @@ import PMElementaryParticles.LineCapacity
 import PMElementaryParticles.TrialityWalk
 
 import PMElementaryParticles.GeneratorConstraintBoundary
+
+import PMElementaryParticles.WalkCharge
+import PMElementaryParticles.WalkCovariance

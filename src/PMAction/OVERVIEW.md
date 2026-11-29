@@ -6,6 +6,38 @@ is in [`TODO.md`](TODO.md); build instructions are in
 `PMAction.lean`; there are no separate research copies. Theorem names are entry
 points, not exhaustive lists. Lean source is the ground truth.
 
+## Aligned-root assembly and its boundary
+
+The unitary assembly is now explicit. PMAction supplies the generic factors.
+PMKAutomaton supplies the 24 actual roots and their translations. These results
+select no carrier representation, order, on-site generator or physical vacuum.
+There is a concrete obstruction to assigning the current Clifford links directly.
+
+| Question | Checked result | Input or boundary |
+| --- | --- | --- |
+| One root hop | `AlignedWalk.fromLink`, `rotate_unitary` | A partial-isometry shift and normalized nilpotent link give N cubed = N. Rotation rates remain free. |
+| Whole tick | `tick_unitary`, `tick_reverse` | A word, central on-site factor and reversed word give a unitary self-adjoint splitting. Inverse time is not yet physical antiunitary time reversal. |
+| Factor order | `word_covariant`, `palindrome_not_permutation_invariant` | Covariance also transforms the ordered word. A palindrome alone does not make the tick invariant under a root permutation. |
+| Cubic restriction | `cubic_factor`, `cubic_ordered` | The ordered cubic word gives the existing split. The symmetric tick uses a different finite-step order. |
+| Actual aligned roots | PMKAutomaton `AlignedRootWalk.order_complete`, `same_orbit_iff`, `invariant_rates_iff` | Gplus has three orbits of sizes 6, 6, 12. Invariant rates are three real scalars. |
+| Coefficient family | `AlignedWalk.seed_stabilizer`; PMKAutomaton `AlignedRootWalk.three_seed_formula` | For a supplied unitary carrier representation, three seed matrices determine the family. Each must satisfy its stabilizer commutants, nilpotence and normalization. This is not three unconstrained matrices. |
+| Native obstruction | EP `WalkCovariance.native_carrier_action`, `no_fixed_root_clifford` | An internal reflection fixes every spacetime root. Its native coordinate swap does not commute with beta or any current Clifford link. Other spin lifts are not excluded. |
+| Generation | PMKAutomaton `AlignedRootWalk.walk_preserves_generation` | Every factor and the on-site coin preserve the actual glue-key projectors on an even periodic root lattice. |
+| Equal sector spectra | `AlignedRootWalk.unitary_sector_intertwiner`, `homogeneous_sector_charpoly` | Common homogeneous links, coin, rates and periodic domain give unitary-equivalent sectors. Different boundary or reference restrictions are outside this theorem. |
+| Payload charge | EP `WalkCharge.charge_blocks`, `free_links`, `wall_charge_iff` | Charge is the canonical rational channel charge. Both directed links commute exactly when every nonzero link joins equal charges. |
+| Charged link counterexample | EP `WalkCharge.charged_entry_obstruction` | A lone neutrino/electron matrix entry violates the charge commutator. No compensating charged boson state is added here. |
+| Root Fourier symbol | `AlignedRootWalk.hop_plane`, `step_plane` | A supplied lattice character gives chi(r)c + chi(-r)c-adjoint, then its completed cubic rotation. A physical clock-slice reduction remains open. |
+| Rest matrix | `AlignedRestPhase.rest_symbol_for_coin`, `detuned_rest_eigenphase` | In the Clifford-symbol family, symmetric beta compensation leaves the supplied central evolution exactly. At detuning delta its rest energies are the existing signed Hamiltonian branches. |
+| Relative rest phase | `relative_eigenphase`, `line_phase_bound` | The principal magnitude is arccos(cos(t(E-Evac))). Its period sum is at most pi*Delta. The physical Evac and excitation sector remain inputs. |
+| Classical half-gap | `half_gap_decomposition`, `half_gap_error`, `half_gap_match` | Separate phase wrapping, parameter mismatch and the existing Kac error. Coherent Born counts stay separate. |
+
+For the wall coin the rest eigenphases are exp(-i*t*wallRate*E), with
+E = 0, +1 or -1. For the detuned central Hamiltonian they are exp(-i*t*E),
+with signed rest branches +/-g(delta) and +/-(g(delta)+1). The wall rate is
+not detuning. The on-site compensation is an explicit family choice, not a
+selected generator. No full-Gplus native aligned-walk dispersion follows while
+the direct-link covariance obstruction remains.
+
 ## Amplitude walk and the rest-phase bridge
 
 The substrate walk uses complex amplitudes. The receiver ring describes node
