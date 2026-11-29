@@ -8,11 +8,11 @@ node-processing, registration and decay model. Its clock-gate census is not
 the substrate-particle construction. See [PMAction](../PMAction/OVERVIEW.md#amplitude-walk-and-the-rest-phase-bridge)
 and [SCOPE](../../SCOPE.md#named-premises).
 
-- **K1 — Amplitude turning.** Match the existing time-independent unitary factors to the aligned-root walk. No receiver request clock is needed for `LocalUnitary.rotation`; the root/stencil match is open (`WilsonSplit.generator_identity`, `ClockTickWeights.forward_one_orbit`).
+- **K1 — Amplitude turning.** Prove a Closure-covariant assignment of the existing odd-carrier Clifford links to aligned-root transports, with the on-site coin and factorization. The six-neighbour support matches, but the bare scalar mean is not unitary (`AlignedAmplitude.forward_cubic_neighbours`, `scalar_average_not_unitary`).
 - **K2 — Interaction vertex.** Connect the PMAction weak vertex and couplings to admitted multi-carrier states and prove joint conserved charges (`WeakVertex.vertex_eq`, `ChargedCurrent.vertex_coefficient`, `NativeFlavourWall.native_payload_symmetry`).
 - **K3 — Sector energy and cost.** Match the finite split spectrum, exact Hamiltonian and physical energy reference; instantiate the classical occupancy bridge without replacing it by Born flip probabilities (`RestPhaseBridge.exact_energy_conserved`, `tick_generator_split`, `frame_kac_error`, `TwoStreamDispersion.born_ratio_zero`).
-- **K4 — Aligned-root walk.** Identify the six forward/six backward/twelve silent root contributions and their Closure weights with an operator on the aligned region (`ClockAlignment.clockAxisRoots_counts`, `ClockTickWeights.forward_one_orbit`, `SplitUpdate.update_local`).
-- **K5 — Sector spectra.** Define physical sectors on the amplitude state space, prove their generator invariance and obtain their lowest rest energies from derived inputs (`WallExchange.payload_symmetry_iff`, `WallDispersion.two_dirac_particles`, `RestPhaseBridge.arbitrarily_small_positive_gap`).
+- **K4 — Aligned-root walk.** Identify a matrix-valued operator and its silent-root treatment on the aligned region; distinguish one-root events from three-factor split ticks (`AlignedAmplitude.silent_spatial_support`, `no_root_spatial_corner`, `SplitUpdate.update_local`).
+- **K5 — Sector spectra.** Instantiate physical payload sectors and both directed charge commutators; transport generic root-stencil generation conservation to the selected operator (`AlignedAmplitude.stencil_preserves_generation`, `stencil_payload_commutes`, `WallExchange.payload_symmetry_iff`).
 
 ## Node processing and registration
 

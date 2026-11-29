@@ -45,4 +45,6 @@ import PMKAutomaton.ScheduleGates
 import PMKAutomaton.CarrierSlotGeometry
 import PMKAutomaton.SerialCarrierSchedule
 
+import PMKAutomaton.AlignedAmplitude
+
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/

@@ -8,15 +8,15 @@ records the inputs. The retired ledger-derivation program has no open tasks.
 
 - Define physical generation, electric-charge, colour-multiplet and B/L sectors on the native amplitude space; instantiate their conserved payload operators (`WallExchange.payload_symmetry_iff`, `CarrierChannels`, `FootprintNoGo`).
 - Identify the photon sector and its transverse modes in the aligned-root amplitude walk (`VacuumSplit.vacuum_preserved`; roadmap K4/K5).
-- Derive sector inputs p, delta and Y before computing charged-lepton rest energies (`NativeFlavourWall.native_observed`, `RestPhaseBridge.arbitrarily_small_positive_gap`).
+- Derive sector inputs p, delta and Y from native dynamics; distinguish temporal transfer, uniform sampling, flag probabilities and pillar prices (`RootTransferAccounting.actual_rate_freedom`, `NativeFlavourWall.native_observed`).
 - Match the centered classical turn-cost limit to vacuum-relative sector energy and fix the reference unit by definition after a positive sector is identified (`RestPhaseBridge.tick_generator_split`, `frame_kac_error`, `unit_normalization`).
 - Identify colour-composite sectors through their interacting spectrum, not isolated quark or node-ring footprints (`ConfinedWalk.cube_axisStep_unitary`; roadmap K2/K5).
-- Transport the generation-root constraints to the amplitude operator without treating tier lists or generation labels as spectral inputs (`FootprintNoGo`, `FullGenerationOrbits`, `TierLedger.tiersFor`).
+- Admit the finite split factors as aligned root translations, then apply generic generation conservation; do not use declared tiers as spectral inputs (`AlignedAmplitude.stencil_preserves_generation`, `SplitUpdate.update`).
 
 ## Comparison
 
 - Compare conserved-sector rest spectra and classical cost limits with data after identity and a common energy/time unit are fixed (`RestPhaseBridge.frame_kac_error`, `PMSubstrate.ClockScale.TickDuration`).
-- State which declared lepton/quark comparison entries, scales and residuals are tested by a native output (`LeptonMasses`, `QuarkMasses`, `SpeciesFootprints`).
+- Determine which comparison targets are native outputs; arithmetic line coverage is not a persistent state or an occupancy derivation (`LineCapacity.lines_minimal`, `SpeciesFootprints`).
 - Instantiate physical time comparisons from the shared tick-duration input without adding a second clock calibration (`PhysicalUnits.rootTickSeconds`, `PMSubstrate.ClockScale.TickDuration`).
 
 ## Decay

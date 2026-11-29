@@ -24,9 +24,122 @@ No mass comparison uses the new bridge yet.
 | Target | Existing amplitude result | Open question |
 | --- | --- | --- |
 | Gapless propagation | Vacuum modes are fixed and the Wilson tangent has the stated origin kernel (`VacuumSplit.vacuum_preserved`, `ConcreteFermion.kernel_coordinates`). | Physical photon sector, polarization and the full aligned-root propagation. The kind-1 mover remains a node-model comparison. |
-| Charged leptons | Complete supplied-parameter two-wall energy branches (`WallDispersion.two_dirac_particles`); exact Hamiltonian energy conservation (`RestPhaseBridge.exact_energy_conserved`). | Physical conserved sectors and the laws for p, delta and Y. Free detuning does not select a smallest positive gap. The receiver's average-one pattern is not a native electron proof. |
+| Charged leptons | Supplied-parameter branches, exact Hamiltonian energy conservation, and generic root-stencil generation conservation (`AlignedAmplitude.stencil_preserves_generation`). | Physical conserved sectors and the laws for p, delta and Y. Free detuning does not select a smallest positive gap. The receiver's average-one pattern is not a native electron proof. |
 | Proton / colour composites | Unitary confined axis factors on the 27-site cube (`ConfinedWalk.cube_axisStep_unitary`). | Interacting multi-carrier spectrum and its charge/colour sector. The free cube is not a bound proton. |
-| Classical cost link | Expected integer-event footprint cost equals classical expected turns; the centered phase agrees at small rate (`classical_turns`, `frame_kac_error`). | Vacuum-relative energy reference and transport to the full native sector spectrum. No fractional count or fitted residual is inserted. |
+| Classical cost link | Classical turn/phase limit (`classical_turns`, `frame_kac_error`); two-stream maximal phase equals the Capacity price; conditional target line counts (`LineCapacity`). | Vacuum-relative energy reference and transport to the full native sector spectrum. No fractional count or fitted residual is inserted. |
+
+## Aligned walk, cell budget and sector transport
+
+`AlignedAmplitude.forward_cubic_neighbours` matches the six forward roots
+with the six cubic spatial neighbours. The twelve silent roots change two
+spatial coordinates (`silent_spatial_support`). The backward set has the same six spatial neighbours
+(`backward_cubic_neighbours`). No root changes all three
+(`no_root_spatial_corner`). `SplitUpdate.update` instead multiplies three
+directional rotations and a supplied on-site coin. Its links are not scalar matrices (`split_coefficient_not_scalar`).
+Equal scalar weights do not specify its Clifford links, silent-root treatment or factor order.
+The three-forward-link product is nonzero (`split_triple_link_nonzero`).
+The bare equal-weight 24-root average is not unitary: its spatial parity
+symbol vanishes (`scalar_average_not_unitary`). This does not exclude a
+matrix lift or a generator-level link. The existing native odd-carrier
+representation already contains the Clifford links
+(`native_coefficient_intertwining`, from `CarrierVacuumSector`). This uses
+the stated coherent phase and odd-sector admission. It does not assign those
+internal operations to spacetime roots. No theorem gives their matrix
+covariance under the same clock-fixing group that acts on these roots.
+The root sum reads spacetime addresses;
+the unitary split evolves a spatial slice with internal components. Their
+clock-slice reduction and tick identification remain open.
+No assembled-walk dispersion is proved.
+
+For now the cell reading uses the centered **two-stream** principal phase.
+`LineCapacity.cell_pillars` proves the arithmetic identity
+`impedance baseline = lineBudget + mapTerm + protocolTerm + governorTerm + tollTerm + marginTerm`.
+Here `lineBudget = pi*Delta`; the other five terms total about 1.947515108.
+This is a decomposition of the declared cell price, not a derivation of those
+five terms from the walk. The Nambu/MacGregor mass-quantum comparison is
+context only. It supplies no premise or turn parameter.
+
+| Declared target | Target in electron units | Minimum lines at pi*Delta each | Meaning |
+| --- | --- | --- | --- |
+| Electron unit | 1 | 1 | Unit target; no electron-sector identification. |
+| Muon | 206.7682716 to 206.7682718 | 2 | Declared comparison ledger. |
+| Tau | 3477 | 26 | Declared comparison ledger. |
+| Up | 688/171 | 1 | Confined quark comparison entry. |
+| Down | 172/19 | 1 | Confined quark comparison entry. |
+| Strange | 31304/171 | 2 | Confined quark comparison entry. |
+| Charm | 1272112/513 | 19 | Confined quark comparison entry. |
+| Bottom | 6996616/855 | 61 | Confined quark comparison entry. |
+| Top | 1351619/4 | 2502 | Confined quark comparison entry. |
+| Nucleon base expression | Delta squared = 1849 | 14 | Target expression only; no hadron import. |
+
+`LineCapacity.lines_minimal` proves arithmetic coverage and minimality for
+all targets. It does not prove a physical line count, a persistent pattern,
+or the existence of a state that saturates each line budget. Ledger electron
+units have not been identified with native phase units. Tick phases
+are added before reduction modulo 2*pi. Hamiltonian energy is not bounded
+by this principal-phase statement. Nor is it a maximum turn-count theorem:
+a phase pi has Born flip probability zero (`same_born_different_phase`).
+The classical turn/phase bridge is a small-rate result.
+
+| Conserved quantity | Checked transport | Remaining link |
+| --- | --- | --- |
+| Generation | `AlignedAmplitude.stencil_preserves_generation`: any matrix-weighted sum of the 24 translations preserves each glue-key support sector. | Admit the split factors as such translations and identify their physical sector. No choice of amplitudes is made by this theorem. |
+| Electric charge | `stencil_payload_commutes` gives the coefficient-by-coefficient criterion. `WallExchange.payload_symmetry_iff` requires both C*Y=Y*C and C*Y-adjoint=Y-adjoint*C. | Define the physical carrier-charge operator on the walk's payload space and prove those two commutators. A canonical rational charge rule alone is not that operator bridge. |
+
+## Turn quantities: meanings must stay separate
+
+Write `r(q) = -log(1-2q)/2`. The existing classical bridge gives this centered
+angle per original tick only when q is the **supplied lazy-transfer
+probability**, with 0 <= q < 1/2. Its unwrapped phase per period is Delta*r(q).
+For a general angle a, the principal period phase is
+`F(a) = Delta*arccos(cos(a))`; it can differ from Delta*a.
+For a coherent two-stream Born flip weight q on the half branch, the angle
+is instead `asin(sqrt(q))` and the period phase is Delta times that angle.
+A coherent **through** weight q gives `acos(sqrt(q))`. These maps differ.
+None of the fractions below becomes a lazy-transfer parameter by its value
+alone. The carrier class c in the sampling and detuning results names a
+D4 minimal-vector class; it is not an identified EP generation sector. In the following table, “unlinked” means no theorem gives a turn
+angle or period rest phase for that quantity.
+
+| Quantity | Source | Pillar role | Existing sector dependence | Turn angle; phase per period |
+| --- | --- | --- | --- | --- |
+| Equal forward/backward root weights | `ClockTickWeights.forward_one_orbit`, `backward_one_orbit`, Closure premise | Protocol/transition symmetry constraint. | Each six-root orbit is uniform under Closure; relative weights, normalization and matrix lift remain unspecified. | Unlinked; six neighbours do not determine a mixing angle. |
+| Supplied p in (1-p)I+pP | `RootTransfer.transfer`, `RestPhaseBridge.original_tick_encounter` | Attempt law for a root transition; Toll spends on the event. | Same free p is available for every carrier class; `actual_rate_freedom`. | r(p); F(r(p)) principal, Delta*r(p) unwrapped. |
+| Gibbs attempt probability exp(-b*c)/(1+exp(-b*c)) | `RootTransferAccounting.gibbsRate_formula`, `gibbsRate_range` | Toll action bias; supplied history model. | Depends on supplied b,c; no physical sector law. | r(q) if this law drives the lazy transfer; F(r(q)) principal. |
+| Sampled root activation 1/2; attempt-and-activation p/2 | `SelectedSampling.selected_activation`, `RootTransferAccounting.expected_root_cost` | Toll event count under uniform carrier sampling. | Activation is 1/2 for all three carrier classes. | Unlinked. 1/2 is outside the finite lazy log-generator domain. |
+| Reflection comparison flag 1/4 | `CarrierResponse.reflection_flag`, `reflection_repair_cost` | Map/Toll comparison readout. | Same uniform result for every carrier class; preparation still matters. | Unlinked; this is a flag probability, not an attempt law. |
+| Balanced branch pulse | `BranchPulseContract.balanced_angle_iff`, `transfer_weight` | Protocol comparison task. | Supplied balanced task, carrier-pair independent. | pi/4 for this pulse; native ticks per pulse are not selected. |
+| Coherent flip i*sin(theta); Born flip sin(theta)^2 | `LocalUnitary.rotation`, `TwoStreamDispersion.born_flip` | Executed transition: Toll; not a tariff identity. | Supplied angle, no derived physical sector dependence. | theta on [0,pi/2]; Delta*theta. Same Born weight can have a different principal phase. |
+| Wilson flip coefficient -r*beta/2 | `CarrierFlip.hop_split`, `flip_anticommutes` | Chirality-changing part of a hop. | Supplied common Wilson r; no generation or charge law. | An isolated Hermitian kappa*beta factor has angle kappa*tickDuration. Not the rest phase of the full product. |
+| Detuning delta; native gap -2log(1-2p) | `NativeDetuning.generator_split`, `NativeFlavourWall.native_observed2` | On-site flip generator, not one pillar price. | Supplied class, p, link and detunings; the two walls may differ. | Original tick: r(p), F(r(p)); an isolated real delta*beta factor gives angle delta*tickDuration, F(delta*tickDuration). No physical tick selected. |
+| Reference-axis crossings of beta | `NativeDetuning.beta_crossings`, `lepton_always_crosses`, `colour_crosses_iff` | Map/reference geometry. | Four of eight vector carriers cross; neither spinor class does. Within vectors the reference and colour axes differ. | Unlinked. This is an axis-incidence count, not a temporal flip law. |
+| Fixed carrier-coordinate chirality with full colour-axis relabelling | `NativeDetuning.colour_invariant_flip_zero` | Constraint on representation, not a priced event. | Such a flip must vanish. This does not apply to colour in a separate payload register. | Zero for that restricted representation; it selects no physical massive sector. |
+| Quarter root pulse: mean changed label 1/4, mean flag 1/8 | `RootPulseEvents.actual_mean_change`, `actual_mean_flag`, `actual_quarter_events` | Toll readout; changed state and comparison flag differ. | Uniform means agree across all carrier classes; individual carriers may be fixed. | Rotation angle gap(p)*t/2; quarter pulse pi/4. The period phase needs the pulse duration in ticks. |
+| Interference flag (1-cos(x))/2 | `InterferenceReadout.phase_probability`, `DiagonalReadout` | Weighted flag cost for a retained comparison. | Depends on input state/reference and supplied phase. | x/2 for the comparator flip branch, not x itself; no physical period selected. |
+| Actual repair: selected basis price toll, coherent reference response zero | `ActualRootRepair.classical_event_price`, `reference_response` | Map correction and Toll flag. | Same operator, different preparation/reference. | Unlinked. A readout cost is not a Hamiltonian rate. |
+| Certain transfer sin(t*tau)^2=1 | `CertainTransferRate.certain_min`, `principal_transfer_area`, `principal_through_area` | Transfer event, with supplied pulse duration. | No derived physical sector duration. | Least positive area pi/2; general area asin(sqrt(q)) for transfer, acos(sqrt(q)) for through weight. |
+| Governor credit chi/Delta = 2/43 | `ImpedanceTerms.governor_uniform`; PMHadrons `TollGovernor.governorPerSlot` | Governor restricts transitions; uniform cycle-credit allocation. | No generation, charge, colour or wall law. Hadron use is a composite role. | Unlinked. The signed pillar price is -2/43, not a probability. |
+| Toll fraction 334/(32^3*5*172) | `uniform_toll`, `TollFilters.toll_as_filters`; PMHadrons `emissionBoundary_weight` | Toll: uniform boundary-event fraction. | Depends on the specified three-leg event, not a derived elementary sector. | Unlinked. No theorem says a chirality flip samples this boundary once per tick. |
+| Toll filters 1/32, 1/32, 2/32, 1/5, 167/172 | `TollFilters`, `ProtocolToll.toll_from_sampling` | Toll/Protocol sampling factors. | Chosen product sample space and arity. | Unlinked; factorization is not temporal independence of flips. |
+| One reserved address 1/RM = 1/172; eta = 171/172 | `E8Values.RM_eq`, `overhead_eq`, `SpeciesFootprints.Quark` | Capacity/address occupancy. | eta is used in declared quark ledgers, not a derived walk law. | Unlinked. |
+| Aliasing sigma/RM=5/172; nonaliasing 167/172 | `TollFilters.nonaliasing_prob`; PMHadrons `emission_self_aliasing` | Boundary/Protocol admissibility. | Composite emission context, not an elementary turn selection. | Unlinked. |
+| Viability distance and disturbance bound W/k | `MinimumMargin.persists_of_margin`, `Pillars.margin_iff` | Margin distance to a nonviable state. | Supplied disturbance, response and viable set. | Unlinked; distance is not probability. |
+| Margin price 1/(31*6*43^2) | `ImpedanceTerms.margin_volume`, `marginTerm` | Margin configuration-volume price. | No sector law. | Unlinked; neither the reciprocal volume nor viability distance is a tick probability. |
+| Phase survival 41/43; pion margin 32/33 | `E8Margin.phaseMargin_eq`, `pionMargin_eq`, `maskedCorrected_particle` | Margin survival correction. | Explicit decay-channel mask; particle channel gets no phase correction. | Unlinked; not a particle turn law. |
+| Capacity pi*Delta; Map chi; Protocol -1/167 | `Impedance`, `LineCapacity.cell_pillars` | Capacity, Map, Protocol prices. | Baseline common prices. | Only Capacity has the proved two-stream maximum-phase identity. The other prices are not flip probabilities. |
+| Handoff alpha; coherent through weight alpha | `HandoffAdmittance.handoff_from_conductance`, `pulse_calibration_transfers` | Transfer/admittance and reference renewal. | Label-blind under the stated Closure/calibration hypotheses. | Through pulse angle acos(sqrt(alpha)) on the principal branch; no supplied pulse-to-native-tick equality. |
+| Two-leg series admittance alpha/2 | `NodeAmplitude.node_series`, `node_amplitude_value` | Node transfer network. | No physical species law. | Unlinked; series conductance is not a generator coefficient. |
+| Q*sqrt(alpha), weak and strong vertex slots; payload Y | `CarrierCouplings.amplitude`, `WeakVertex.vertex_eq`, `WallExchange.H2` | Interaction/Protocol amplitudes. | Explicit charge/colour dependence and supplied Y; no free-rest-turn law. | Unlinked without the admitted generator, state and duration. |
+| Supplied carrier requests / firing mask | `ClockedRootTrials.fire`, `ClockControlledRoot.update`, `CarrierReferenceCycle.carrierEvents` | Node controller and scheduled transitions. | Supplied request, phase or mask; no native physical sector law. | Unlinked to free amplitude turning. |
+| Multi-flavour wall-transfer factor (det M)^n | `WallTransfer.history_factor`, `FermionFlip.flip_amplitude` | Conserved transfer/history amplitude. | Supplied flavour matrix and transfer number. | Unlinked; a history weight is not a tick mixing angle. |
+| Euclidean Gibbs weights exp(-b*S) | `LatticeGibbs.weight`, `gibbs_isProbability` | Action measure, not real-time flips. | Supplied action and inverse scale. | Unlinked; normalization gives no per-tick transition rule. |
+| Stationary-wall delta cubed = -product(kappa) | `OtherWallStationary.selected_flip` | Conditional wall/reference stationarity. | Depends on supplied directed links and selected wall. | Selects an algebraic detuning only under its kernel hypotheses; no physical sector tick angle. |
+
+By the PM definitions, a flip **spent as a causal transition** has a Toll
+role (`Requirements.Pillar.requirement`, `Pillar.regulates`). Governor
+restricts transitions. Protocol coordinates them. A corrective flip can
+also implement Map. These roles do not prove that the flip probability is
+the baseline Toll fraction, nor assign a unique numeric coefficient.
 
 ## Node processing, reversals and supplied interfaces
 

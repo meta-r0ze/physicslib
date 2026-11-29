@@ -118,3 +118,5 @@ import PMElementaryParticles.FullGenerationOrbits
 import PMElementaryParticles.AutonomousCycleBoundary
 import PMElementaryParticles.ClockScaleBoundary
 import PMElementaryParticles.NoGo
+
+import PMElementaryParticles.LineCapacity

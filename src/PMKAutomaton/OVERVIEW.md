@@ -26,6 +26,31 @@ still needed. No spectrum is fitted to a ledger or measurement.
 | Complete two-wall branch algebra | `WallDispersion.two_dirac_particles` | Derived delta, link Y and physical sector identification. |
 | Conserved payload criterion | `WallExchange.payload_symmetry_iff` | Instantiate physical charge and generation operators. |
 
+## Aligned amplitude interface
+
+The root geometry matches the six cubic neighbours. It does not yet select
+a matrix-valued spacetime update. The existing odd-carrier realization
+contains the Clifford coefficients (`native_coefficient_intertwining`).
+Their spacetime-root assignment remains open. The coefficients are not scalar
+(`split_coefficient_not_scalar`). The scalar equal-weight 24-root mean fails a unitary
+symbol test. This excludes that bare mean, not a spinor lift or a continuous
+generator. The full split also needs its on-site coin and factor order.
+
+| Result | Theorem | Limit |
+| --- | --- | --- |
+| Six forward roots project to six cubic neighbours | `AlignedAmplitude.forward_cubic_neighbours`, `backward_cubic_neighbours` | A geometric support match, not a matrix equality. |
+| Silent roots move in two spatial directions; no root has a three-spatial-axis corner | `silent_spatial_support`, `no_root_spatial_corner` | A full split uses three successive directional factors; their forward-link product is nonzero (`split_triple_link_nonzero`). |
+| Existing native odd-carrier coefficients contain the split links | `native_coefficient_intertwining` | Uses the existing coherent phase and odd-sector admission; does not fix a translation, tick or rate. |
+| Scalar equal-weight mean is not unitary | `scalar_average_parity_zero`, `scalar_average_not_unitary` | Its parity symbol is zero. No matrix-weighted lift is excluded. |
+| Any matrix-weighted root sum preserves generation support | `stencil_preserves_generation` | No unitarity, selected amplitudes or physical sector identification is assumed or proved. |
+| Payload conservation from link commutation | `stencil_payload_commutes` | Physical charge still needs its payload representation and link commutators. |
+
+EP's `LineCapacity` uses the existing two-stream phase bound while this
+operator link is open. It proves the cell-price identity and conditional
+line coverage for declared targets. It does not construct those particles.
+The [EP inventory](../PMElementaryParticles/OVERVIEW.md#turn-quantities-meanings-must-stay-separate)
+keeps candidate turn quantities separate from sampling fractions and prices.
+
 ## Receiver comparison results
 
 The remaining schedule, clock, marker and collision tables describe the node
