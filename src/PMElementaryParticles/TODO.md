@@ -6,6 +6,7 @@ records the inputs. The retired ledger-derivation program has no open tasks.
 
 ## Identification
 
+- Consume the upstream generator/action construction before deriving sector turns; its zero-turn and conditional tie diagnostics are not particle spectra (`PMAction.GeneratorSelection`; `GeneratorConstraintBoundary`).
 - Identify the physical retained reference family in the aligned walk; the fixed clock and reference ray have no residual spinor exchange (`TrialityWalk.reference_ray_fixes_generations`, `FullGenerationOrbits`).
 - Derive any pair-breaking amplitude after distinguishing raw carrier permutations, odd readouts and omitted-class packets (`TrialityWalk.beta_odd_readout`, `packet_class_table`, `ClassAdmission.observed_class_symmetric`).
 - Reconcile the clock exchange with the flavour reference under the derived omitted-class transport before identifying energy bases (`TrialityWalk.clock_exchange_transport`, `reference_exchange_transport`; PMFlavor `ReferenceFlavour.reference_z2_balance`).

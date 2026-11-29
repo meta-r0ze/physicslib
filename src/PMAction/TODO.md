@@ -10,6 +10,10 @@ external calculation awaiting formal verification. Each current theorem states i
 
 ## Scope premises
 
+- **Physical generator selection.** Derive an operational-action rate for each admitted native execution at fixed required workload and tick calibration; the matrix envelope and classical zero-turn diagnostic do not select a physical generator (`GeneratorConstraints`, `GeneratorSelection.most_persistent_iff_zero`).
+
+- **Native admission.** Instantiate the root-kernel envelope with physical invariant features, the clock/reference symmetry representation and a required occupied configuration (`GeneratorConstraints.Data`, `Admissible`; downstream `GeneratorConstraintBoundary`).
+
 - **Wall and wire inputs.** Derive the detuning, carrier transfers and paid
   flag schedule that enter `DetunedWire.detunedWireOperator` and
   `TollAmplitude.weightedFlagCost` for a specific persistent configuration.

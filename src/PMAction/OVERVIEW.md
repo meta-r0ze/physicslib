@@ -54,6 +54,87 @@ ratios without their event-duration/update link. `OtherWallStationary.selected_f
 constrains the wire detuning from supplied links and its stationary-state
 selection; it is not by itself a physical species law for the amplitude walk.
 
+## Physical generator: admission and selection boundary
+
+`GeneratorConstraints` is an algebraic envelope. It is not a selected native
+update. It keeps the tower direction: PMAction imports no PMConstants,
+PMKAutomaton transport or EP geometry. The downstream
+`GeneratorConstraintBoundary` certifies the existing aligned roots and key
+readout for this interface. It does not supply a physical symmetry frame.
+
+| Parameter or constraint | Explicit form | What is supplied or proved |
+| --- | --- | --- |
+| Region and roots | Finite positions x in the E8 lattice; allowed root set R; one on-site slot | Positions are injective and roots have norm two. The aligned adapter certifies 24 roots: six forward, six backward, twelve silent. A physical finite region remains supplied. |
+| Breaker relation k | Clock, reference, neither | The adapter reads keys (0,1), (1,0), (1,1), respectively, from the existing clock and reference. These are not native carrier-class indices. |
+| Configuration features b | Certified invariantData(x,y) | The caller supplies the features and proves invariance under the site action. Calling arbitrary data invariant is not enough. No complete native feature set is derived. |
+| Coefficients A | A(k,b,None) and A(k,b,Some r), each a matrix on the supplied finite spin/payload space | This is the explicit root-kernel parametrization. Unused parameter values do not count as different generators. On-site delta*beta is a possible component, not a forced complete form. |
+| Locality and generation | Entries only on-site or across R; roots keep the sector | `assembled_local`, `assembled_preserves_sector`, `split_supported`; the aligned adapter proves full glue-key preservation. No primitive request schedule is inserted. |
+| Hermiticity | H-adjoint = H for H = assemble A | Required by `Admissible`; every admitted H has the existing exact unitary transport (`exact_transport_unitary`); sector projectors and commuting observables remain conserved (`exact_sector_conserved`, `exact_transport_commutes`). This does not prove a finite split tick equals exp(i*t*H). |
+| Charge | Q*H = H*Q | Q and the proof remain explicit. For wall links, both directed payload commutators remain the criterion (`WallExchange.payload_symmetry_iff`). |
+| Closure covariance | rho(g)*H = H*rho(g) | The caller supplies a unitary group representation compatible with a root-neighbourhood-preserving site action. Sector and feature invariance are certified fields. The physical spin/payload representation is not selected. |
+
+At fixed breaker relations the three coefficient arrays may differ. Closure
+can restrict their matrices through rho, but the joint fixed-ray stabilizer
+does not permute the three generation keys (EP `reference_ray_fixes_generations`).
+No theorem supplies the amplitudes, their relative sizes or an ordering.
+The homogeneous matrix conditions admit zero and real rescaling
+(`zero_admissible`, `scale_admissible`). A nonzero current, required occupied
+workload or fixed hopping normalization must be derived or supplied separately.
+This is not a proof that a zero generator is a physical particle or vacuum.
+The root kernel is not yet a Hamiltonian on an identified spatial slice.
+The aligned clock-coordinate to evolution-step map remains a construction
+obligation; the matrix transport parameter is not a second physical clock.
+
+| Existing selection result | Its actual input | What can be concluded |
+| --- | --- | --- |
+| `Main.hermitian_action_response` | H, normalized state and response time | A constructed unitary response and its error bound, not selection of H. |
+| `CoherentAction`, `EffectiveAction` | Separate phase and attenuation cost | At fixed supplied cost every phase has the same attenuation (`GeneratorSelection.fixed_cost_phase_tie`). This is not a proof that a full generator cost is phase independent. |
+| `Selection.selection_principle` | Finite history family, common hazard and asymptotic action rates | Concentration on supplied minimum-rate histories; no candidate generator or action-rate map is invented. |
+| `LawSelection` | Positive label law and its average/worst log cost | Uniform label sampling. It does not fix an attempt frequency, pulse duration or detuning. |
+| `CompletionSelection` | A visible update, admitted completions and a positive invisible displacement price | Identity on the invisible complement. The visible generator is still supplied. |
+| Native flip implementations and offset selection | `ClassBlindFlip`, `SplitClassBlindFlip`, `PersistenceSelections.offset_price_pos` | Implement a specified flip and compare implementations under the stated price. They do not select its physical amplitude or duration. |
+| Wire resonance | `OtherWallStationary.selected_flip`, supplied directed links | Constrains delta cubed to minus their product. It does not select those links or the aligned walk generator. |
+| `SelectionSymmetry.unique_minimizer_fixed` | A cost and a transformation preserving it | A unique minimizer must be fixed. If a generator cost is scale invariant, a nonzero H has an admitted tied 2H (`scale_invariant_tie`); a unique minimum must be zero (`scale_invariant_unique_zero`). Physical scale invariance has not been proved. |
+| Existing classical turn account | Supplied opportunity counts N_k and transfer probabilities p_k | `turnCost_formula`: cost = sum N_k*p_k. With all N_k positive, `most_persistent_iff_zero` and `unique_classical_minimum` select p=0 on 0<=p<1/2. |
+| Zero-workload sectors in that account | Supplied N_k=0 | The minimum permits any p_k in that coordinate; its whole interval is unpriced (`cheapest_profile`, `unpriced_slot`). This is a cost-projection tie, not a derived physical generation symmetry. |
+| Strictly positive classical attempts | All N_k>0 and 0<p_k<1/2 | No minimum: halving p lowers cost (`positive_no_minimum`). A continuous parameter alone does not imply a tie. |
+
+No cost functional on the full physically admitted root-generator class is
+defined by these results. Minimizing a state energy at fixed H is a different
+problem from selecting H by operational action. Thus neither a unique physical minimizer nor a
+physical tied family has been established. Unitarity does not make required
+operational work free. The classical zero minimum only shows what happens
+when no required work excludes the zero-turn profile.
+
+For the existing lazy two-stream family, let r_k=-log(1-2*p_k)/2.
+The original-tick generator is r_k*I-r_k*P. Its centered flip coefficient is
+-r_k; the two-tick `NativeDetuning` coefficient is -2*r_k. The principal
+centered rest phase per tick is arccos(cos(r_k)); its additive period reading
+is Delta times that value. The unwrapped reading is Delta*r_k.
+
+| Sector relation | Aligned key | Turn parameter left free | Conditional two-stream period phase |
+| --- | --- | --- | --- |
+| Clock | (0,1) | p_clock, hence r_clock | Delta*arccos(cos(r_clock)) |
+| Reference | (1,0) | p_reference, hence r_reference | Delta*arccos(cos(r_reference)) |
+| Neither | (1,1) | p_neither, hence r_neither | Delta*arccos(cos(r_neither)) |
+
+These formulas do not identify the assembled aligned-root spectrum. For a
+supplied finite Hermitian H its phases are exp(i*t*lambda_j(H)); the physical
+rest subspace and vacuum reference still need identification. No ordering of
+the three sectors follows. In the classical zero-turn diagnostic all three
+r_k vanish (`zero_profile_angles`). A zero local turn coupling does not remove
+any independently fixed kinetic transport. This is not an electron or vacuum
+identification.
+
+Missing selection input, not assumed: **a derived operational-action rate for
+each admitted native execution at fixed required workload and tick calibration**.
+Construct the executions, their required primitive work and their action map
+to remove this input. The symmetry/frame and nontrivial configuration admission
+are also construction obligations. No theorem assumes a missing physical
+cost identification, so no new SCOPE premise is added. Paper II's
+`2_entropic_action.tex` likewise treats events, c, K, f and measure as application
+inputs; its roles are not a substitute for that construction.
+
 ## Scope
 
 PMAction supplies operator spectra and rest-energy branches. It identifies no physical particle sector. `PMSubstrate.OccupancyCost.cost` remains the event ledger; its expected classical reading is linked below, with the energy reference and model stated.

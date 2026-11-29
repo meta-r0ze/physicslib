@@ -283,6 +283,17 @@ also warns that wall exchange in its incidence encoding is not an independent
 generation-preserving operation. That encoding has not been identified with
 the conserved aligned stencil. No turn angle, ordering or mass value is chosen.
 
+## Upstream generator selection
+
+`GeneratorConstraintBoundary` certifies the aligned 24-root alphabet, its
+6/6/12 partition and the clock/reference/neither readout for PMAction's
+`GeneratorConstraints` template. Full glue-key conservation follows from
+root support. Physical invariant features, symmetry/frame admission and a
+native execution-to-action map remain open. `GeneratorSelection` proves
+only scoped diagnostics: fixed supplied attenuation is phase blind; positive
+classical turn cost selects zero unless required work excludes it. Neither
+result selects a particle generator or sector ordering.
+
 ## Mass and comparison ledgers
 
 The target is a conserved-sector rest energy. A local classical transfer has a

@@ -7,6 +7,8 @@ the terms (wire, label state, protocol, event, `J`, `U`) are in [README](README.
 
 ## Open work
 
+- The EP raw clock exchange is omitted-class 0 <-> 1; PMFlavor's reference exchange is 1 <-> 2. Reconcile before identifying mu-tau (b2f73e0).
+
 1. **`U` from the protocol readout.** The observed matrix is `U_uᴴ J U_d`. On the derived wire the
    mass-matrix rotations are small for the heavy–light part (`|V_cb|`-size `≤ 0.010`) and depend on the
    lightest-mass offsets for the light pair (the [PMElementaryParticles open list](../PMElementaryParticles/TODO.md), "Lightest masses"); until
