@@ -12,10 +12,11 @@ import PMConstants.SharedReference
 
 # Component contracts
 
-Conditional interface results. Supplied requests, phases, bookings and loads
-are hypotheses of these APIs. They do not select the autonomous update rule
-or derive a particle cost. The current machine contract is PMKAutomaton TODO
-K1--K5. Renewal and resource restoration belong to decay.
+Conditional node-interface results. Supplied requests, phases, bookings
+and loads are hypotheses of these APIs. PMAction owns the amplitude walk
+and physical generator. EP identifies conserved-sector rest-phase states.
+These interfaces serve registration, records and decay. They do not select
+a particle spectrum. Renewal and resource restoration belong to decay.
 
 
 The six fields follow the pillar inventory in the module notes below. Each
@@ -42,7 +43,7 @@ reversible lifts preserve the core projection. Their physical packet
 operation and its clock placement remain open.
 
 The [open list](TODO.md) owns the physical questions. This page
-locates them at component interfaces. [Machine](OVERVIEW.md#conditional-interfaces-and-decay)
+locates them at component interfaces. [Machine](OVERVIEW.md#node-registration-records-and-decay)
 indexes the implementation and its continuum applications.
 [Interface](Interface.lean) and [Values](Values.lean) remain the certified
 KAutomaton entry points. [Components](Components.lean) packages the
@@ -85,7 +86,7 @@ and feedback are included in their owning components above.
 | Ground or shared reference | Defined in Lean | `SharedReference.shared` identifies the reserved cell for the weak and hypercharge layout. `ColourReference.colour_reference_in_payload` locates its separate reference. Writer sharing at the same state and time is open · J. |
 | Termination and sink | Defined in Lean for candidates · B | `OpenHandoff.export_trace`, `RecordSupply.ring_returns` and `BoundaryErasure.deliver` specify different endpoints. The admitted export and disposition are missing. |
 | Power-on state | Isolated input defined · O | `RegisterVacuum`, `CarrierVacuumSector.range_iff_odd` and `NativeReferenceBackground.stationary_iff` constrain starts. `IsolatedExcitation.occupiedInput` supplies vacuum plus one packet label; the embedded receiver state and the accessible family for general traffic are still missing. |
-| Fan-out to readers | Missing · W | The routed-value port, retained record port and comparison flag are typed separately. The EP attachment is open. The [export contract](OVERVIEW.md#conditional-interfaces-and-decay) describes its required inputs. |
+| Fan-out to readers | Missing · W | The routed-value port, retained record port and comparison flag are typed separately. The EP attachment is open. The [export contract](OVERVIEW.md#node-registration-records-and-decay) describes its required inputs. |
 | Per-part energy budget | Missing · K | `CarrierEvents.uniform_activation`, `OpenHandoff.balanced_basis_repair_flag` and `BoundaryErasure.erasing_pays_one` give exact accounts in their scopes. No exhaustive assignment of paid work to the parts exists. |
 
 None of the physical interfaces in this checklist has a complete contract
@@ -260,7 +261,7 @@ An intertwining theorem to a chosen 16-slot wire update is still needed.
 Across the family, the core-projected clock, requests, receiver
 branch, Boolean destinations, flags and tagged exports are the same
 at a common core rule and start. So are the parameter-free values
-and conditional formulae in the [export contract](OVERVIEW.md#conditional-interfaces-and-decay). The joint
+and conditional formulae in the [export contract](OVERVIEW.md#node-registration-records-and-decay). The joint
 packet output, effective writer population and paid work can depend
 on the supplied packet-bank action and reader attachment.
 

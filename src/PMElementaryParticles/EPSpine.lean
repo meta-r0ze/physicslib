@@ -6,8 +6,8 @@ import PMElementaryParticles.ProgramWitness
 # Supplied-request program compatibility with the node machinery
 
 These results concern the supplied firing fields of ProgramWitness. They
-do not select an autonomous rule, certify a recurring particle, or derive
-a species cost. Native recurring patterns come from PMKAutomaton K1--K5.
+do not select the physical generator or derive a particle spectrum.
+Particle identification uses conserved sectors of the PMAction amplitude walk.
 
 **Ring steps keep the generation.** A ring step is a clock-axis root of
 the spacetime `D4`. Spacetime roots have glue key `0` (`clockAxis_key`), and the

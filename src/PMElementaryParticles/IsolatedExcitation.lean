@@ -13,7 +13,7 @@ admission remains a decay/renewal question.
 The exhibited stationary family is not a unique preferred vacuum. The
 localized Boolean receiver tests live in IsolatedReceiverTrace. Those tests
 supply their controller fields; they do not derive particle masses. Current
-particle work consumes the PMKAutomaton K1--K5 native-rule contract.
+particle work consumes conserved-sector spectra of the PMAction amplitude walk.
 -/
 
 noncomputable section

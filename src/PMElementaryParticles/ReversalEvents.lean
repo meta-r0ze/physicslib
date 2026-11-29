@@ -10,7 +10,7 @@ Registrations count both directions of reversal. The result holds for every
 request field, either guard and every finite horizon. It is not a probability
 or the coherent phase flag `DiagonalReadout.flag`.
 
-`footprint` is the requested reversal reading of OccupancyCost. Its event
+`footprint` is a classical registration account in OccupancyCost. Its event
 field counts all reversals of both bit rings. Its cost equality is a theorem
 about that defined account. Kinematics alone does not prove that every
 physical held event is a reversal. No Dirac equation or mass unit conversion

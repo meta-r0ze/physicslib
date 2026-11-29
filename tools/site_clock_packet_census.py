@@ -5,8 +5,9 @@ Usage: python3 tools/site_clock_packet_census.py OUTPUT.csv
 Checks all 43 error sites, all 42 nonzero relative offsets, and all 43*43*2
 initial phase/position/direction states per profile. CSV stores the site-zero
 normalization; every other site's grouped results are independently checked.
-Markers are spectators for routing (SiteClockPacket.chart_marker_offset).
-The phase is a proved chart on local clock fields, not an external controller.
+Historical comparison from git 9df4480; the stored-field model is retired.
+Markers are spectators for routing. The phase chart in this script is not
+a native clock identification or a premise of the amplitude particle work.
 """
 from collections import Counter
 from fractions import Fraction

@@ -28,12 +28,14 @@ The canonical translation gauge removes leading empty blocks. Any Q-linear
 combination of the listed vectors is conserved; every such additive functional
 of the requested radius is represented, modulo spatial differences.
 
-The native table is kernel-checked in PMKAutomaton.LocalInvariantRuleTable.
+This is a historical deterministic comparison, not particle generator selection.
+The former native-table Lean certificate is archived in git 9df4480.
 This program checks its scatter implementation against the same table.
 The full 344-state mixed clock/packet radius-two problem and generic labelled
 collision alphabets are NOT classified by this program. --clock-onsite checks
 only on-site clock/packet densities using an exact necessary-rank certificate;
-constant and packet number are globally conserved (JointInvariants).
+constant and packet number are globally conserved in this comparison model.
+The former joint-clock Lean certificates are archived in git 9df4480.
 """
 from fractions import Fraction as Q
 from itertools import product
@@ -333,7 +335,7 @@ def clock_onsite():
     return dict(alphabet=344, radius=0, dimension=2, rank=342,
                 basis=['constant site density', 'forward occupancy + backward occupancy'],
                 necessary_rank_witnesses=witnesses,
-                sufficiency='JointInvariants.packet_number_conserved and constant site count')
+                sufficiency='historical packet-number and site-count argument; Lean certificate archived at 9df4480')
 
 
 def static_marker_sectors(results):
@@ -430,7 +432,7 @@ if __name__ == '__main__':
         results += [classify(k,0,2,args.rank_binary) for k in [1,4]]
     data = dict(scope='homogeneous additive Boolean functionals; all ring sizes; modulo spatial differences; constant retained',
                 character_encoding='Three bits per site: F, B, marker. Mask m denotes (-1)^(selected-bit sum). Density is sum of listed characters.',
-                native_table='PMKAutomaton.LocalInvariantRuleTable.table_matches_native', results=results)
+                native_table='historical table certificate archived in git 9df4480', results=results)
     if args.mirror_sectors:
         data['static_marker_sectors'] = static_marker_sectors(results)
     if args.clock_onsite:

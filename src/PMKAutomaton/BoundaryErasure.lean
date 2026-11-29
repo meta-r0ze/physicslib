@@ -14,7 +14,7 @@ own realization. The account makes no identification with comparison flags.
 
 ### Boundary erasure
 
-The [audit](OVERVIEW.md#conditional-interfaces-and-decay) marks the retained results,
+The [audit](OVERVIEW.md#node-registration-records-and-decay) marks the retained results,
 boundary claims and counts. `BoundaryErasure.identity_bijective`
 keeps the protected update bijective. Keep and recycle preserve
 the exported bit. Erasure merges its two values into the clean

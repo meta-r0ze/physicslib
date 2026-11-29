@@ -157,6 +157,6 @@ arbitrary-disturbance restoration in the retained routing
 (`HomogeneousRouting.forever_iff_open`, `forever_needs_infinite`) and the minimum-execution cost
 (`ReferenceMaintenance.minimum_executable_cost`).
 
-The [boundary audit](OVERVIEW.md#conditional-interfaces-and-decay) distinguishes these
+The [boundary audit](OVERVIEW.md#node-registration-records-and-decay) distinguishes these
 updates from disposal of exported records.
 -/

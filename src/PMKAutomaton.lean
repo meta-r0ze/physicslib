@@ -1,3 +1,5 @@
+import PMKAutomaton.ClassicalLimit
+import PMKAutomaton.NoGo
 import PMKAutomaton.Machine
 import PMKAutomaton.HandoffAdmittance
 import PMKAutomaton.TwoSiteHandoff
@@ -20,30 +22,7 @@ import PMKAutomaton.ClockPlaneProjection
 import PMKAutomaton.ClockSymmetryGenerators
 import PMKAutomaton.JointSuccessorConstraints
 
-import PMKAutomaton.AutonomousRing
-import PMKAutomaton.AutonomousRingEnumeration
-import PMKAutomaton.AutonomousCensus
-import PMKAutomaton.ClockPhaseSymmetry
-import PMKAutomaton.PhaseTimedRing
-import PMKAutomaton.ClockGatedCycle
-import PMKAutomaton.ClockReferenceBoundary
-import PMKAutomaton.CollisionBoundary
-
-import PMKAutomaton.VacuumClockAudit
-import PMKAutomaton.SiteClockReading
-import PMKAutomaton.SiteClockPacket
 import PMKAutomaton.RootCollisionRoutes
-import PMKAutomaton.LocalInvariantRuleTable
-import PMKAutomaton.JointInvariants
-import PMKAutomaton.ClockDensityBasis
-import PMKAutomaton.LocalMassObstruction
-import PMKAutomaton.TurnActivityInvariant
-import PMKAutomaton.GeometricClockTrial
-
-import PMKAutomaton.ScheduleClock
-import PMKAutomaton.ScheduleGates
-import PMKAutomaton.CarrierSlotGeometry
-import PMKAutomaton.SerialCarrierSchedule
 
 import PMKAutomaton.AlignedAmplitude
 

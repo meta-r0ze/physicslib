@@ -5,10 +5,11 @@ import PersistenceMechanics.ReversibleEncoding
 
 # Reversible Encoding on the record ledger, and the colour reference
 
-Conditional interface results. Supplied requests, phases, bookings and loads
-are hypotheses of these APIs. They do not select the autonomous update rule
-or derive a particle cost. The current machine contract is PMKAutomaton TODO
-K1--K5. Renewal and resource restoration belong to decay.
+Conditional node-interface results. Supplied requests, phases, bookings
+and loads are hypotheses of these APIs. PMAction owns the amplitude walk
+and physical generator. EP identifies conserved-sector rest-phase states.
+These interfaces serve registration, records and decay. They do not select
+a particle spectrum. Renewal and resource restoration belong to decay.
 
 
 Nested Rule 2 (`PersistenceMechanics.ReversibleEncoding`) applied to the protocol record.
@@ -37,7 +38,7 @@ lepton axis, axes 1–3 the colour axes):
   enter the record Toll.
 
 So the colour reference does not force composites, and it does not supply a partial
-comparison angle. See `OVERVIEW.md#record-comparisons-and-heavy-flip-flag-costs`.
+comparison angle. See `OVERVIEW.md#node-processing-reversals-and-supplied-interfaces`.
 -/
 
 noncomputable section

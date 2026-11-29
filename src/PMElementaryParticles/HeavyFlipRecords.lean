@@ -78,7 +78,7 @@ work still decide the polarity.
 
 Open premises.
 
-- Supply and renew the occupied seed, admit the joint current, controlled phases and crossing, and schedule the two wall insertions. Retain reset or export in the record trace. See the [clock ledger](../PMKAutomaton/OVERVIEW.md#local-clock-reference-admission).
+- Supply and renew the occupied seed, admit the joint current, controlled phases and crossing, and schedule the two wall insertions. Retain reset or export in the record trace. See the [clock ledger](../PMKAutomaton/OVERVIEW.md#retained-classical-limits-and-counterexamples).
 - Derive the event and tariff. Choose which visits register, which polarity persists, and how the displacement and preparation prices enter. For a price on the node rather than the direct flip, use `node_toll_raises_heavy`.
 - The half-period and node-phase diagnostics suggest competing scores. Their selected cadence and paid visits remain open.
 

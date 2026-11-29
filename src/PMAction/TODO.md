@@ -10,7 +10,7 @@ external calculation awaiting formal verification. Each current theorem states i
 
 ## Scope premises
 
-- **Physical generator selection.** Derive an operational-action rate for each admitted native execution at fixed required workload and tick calibration; the matrix envelope and classical zero-turn diagnostic do not select a physical generator (`GeneratorConstraints`, `GeneratorSelection.most_persistent_iff_zero`).
+- **Physical generator selection.** Derive an operational-action rate for each admitted native execution at fixed required workload per sector and tick calibration; the matrix envelope and classical zero-turn diagnostic do not select a physical generator (`GeneratorConstraints`, `GeneratorSelection.most_persistent_iff_zero`).
 
 - **Native admission.** Instantiate the root-kernel envelope with physical invariant features, the clock/reference symmetry representation and a required occupied configuration (`GeneratorConstraints.Data`, `Admissible`; downstream `GeneratorConstraintBoundary`).
 
@@ -26,9 +26,10 @@ external calculation awaiting formal verification. Each current theorem states i
 
 ## Amplitude spectrum links
 
-- Match the cubic split to the aligned 24-root walk and Closure weights (`WilsonSplit.generator_identity`; PMKAutomaton `ClockTickWeights.forward_one_orbit`).
+- Assemble the matrix-valued aligned 24-root walk with Closure weights, on-site coin, silent roots and factor order (`WilsonSplit.generator_identity`; PMKAutomaton `AlignedAmplitude.forward_cubic_neighbours`, `scalar_average_not_unitary`).
 - Identify the finite split's physical generator, branch and tick duration; its tangent Hamiltonian is conserved by the exact exponential (`RestPhaseBridge.exact_energy_conserved`, `VacuumIteration.fixed_time_norm_convergence`).
-- Instantiate charge/generation/colour-multiplet/B/L payload sectors and prove the required link commutators (`WallExchange.payload_symmetry_iff`, `NativeFlavourWall.native_payload_symmetry`).
+- Construct the physical payload observables and prove both directed-link charge commutators, then transport generation conservation to the assembled operator (`WallExchange.payload_symmetry_iff`, `NativeFlavourWall.native_payload_symmetry`; PMKAutomaton `AlignedAmplitude.stencil_preserves_generation`).
+- Connect the weak vertex and couplings to admitted multi-carrier amplitude states and prove joint charge conservation (`WeakVertex.vertex_eq`, `ChargedCurrent.vertex_coefficient`, `NativeFlavourWall.native_payload_symmetry`).
 - Link the classical centered half-gap to the vacuum-relative sector rest energy; coherent Born flip counts are different (`RestPhaseBridge.tick_generator_split`, `TwoStreamDispersion.born_ratio_zero`).
 - Derive the sector dependence of p, delta and Y and select a positive reference sector (`RestPhaseBridge.arbitrarily_small_positive_gap`, `NativeFlavourWall.native_observed`).
 

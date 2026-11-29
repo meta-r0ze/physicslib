@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Exhaust all one-packet stream/marker cycles; this is not a Lean certificate.
 
-Implements AutonomousCensus.packet_formula, with False=forward, True=backward.
+Historical deterministic comparison, not the current particle construction.
+Implements PMKAutomaton.ClassicalLimit.packet_formula, with False=forward, True=backward.
 Every position, direction and n-bit marker word is included. Perturbations are
 checked at every orbit phase. Report support; do not silently choose a
 localization cutoff. Double-occupancy variants coincide by double_flip_unseen.

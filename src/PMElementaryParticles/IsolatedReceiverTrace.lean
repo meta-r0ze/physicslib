@@ -7,10 +7,11 @@ import PMKAutomaton.Components
 
 # Embedding the isolated excitation into the retained receiver
 
-Conditional interface results. Supplied requests, phases, bookings and loads
-are hypotheses of these APIs. They do not select the autonomous update rule
-or derive a particle cost. The current machine contract is PMKAutomaton TODO
-K1--K5. Renewal and resource restoration belong to decay.
+Conditional node-interface results. Supplied requests, phases, bookings
+and loads are hypotheses of these APIs. PMAction owns the amplitude walk
+and physical generator. EP identifies conserved-sector rest-phase states.
+These interfaces serve registration, records and decay. They do not select
+a particle spectrum. Renewal and resource restoration belong to decay.
 
 
 `IsolatedExcitation.occupiedInput` supplies one carrier label and one 16-slot

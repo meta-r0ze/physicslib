@@ -1,4 +1,4 @@
-import PMKAutomaton.CollisionBoundary
+import PMKAutomaton.ClassicalLimit
 import PMKAutomaton.ClockAlignment
 
 /-!
@@ -56,14 +56,14 @@ theorem full_involutive {A : Type*} (b g : Bool) : Function.Involutive (fullUpda
 def fullRule {A : Type*} (b g : Bool) : Equiv.Perm (Ports A × Bool) :=
   (full_involutive (A := A) b g).toPerm _
 
-def erase {A : Type*} (s : Ports A × Bool) : AutonomousRing.Site :=
+def erase {A : Type*} (s : Ports A × Bool) : ClassicalLimit.Site :=
   ((s.1.1.isSome,s.1.2.isSome),s.2)
 
 /-- Both collision routings have EXACTLY the existing single-packet gate and
 marker update, and project to the same native Boolean rule on every input. -/
 theorem full_erases_native {A : Type*} (b g : Bool) (s : Ports A × Bool) :
     erase (fullUpdate b g s) =
-      AutonomousRing.explicitRule (if g then 4 else 1) false (erase s) := by
+      ClassicalLimit.explicitRule (if g then 4 else 1) false (erase s) := by
   rcases s with ⟨⟨a,c⟩,m⟩
   cases a <;> cases c <;> cases b <;> cases g <;> cases m <;> rfl
 

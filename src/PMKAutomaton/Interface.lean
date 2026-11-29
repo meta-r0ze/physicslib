@@ -30,10 +30,11 @@ import PMAction.ReferenceNode
 
 # Public transport interface
 
-Conditional interface results. Supplied requests, phases, bookings and loads
-are hypotheses of these APIs. They do not select the autonomous update rule
-or derive a particle cost. The current machine contract is PMKAutomaton TODO
-K1--K5. Renewal and resource restoration belong to decay.
+Conditional node-interface results. Supplied requests, phases, bookings
+and loads are hypotheses of these APIs. PMAction owns the amplitude walk
+and physical generator. EP identifies conserved-sector rest-phase states.
+These interfaces serve registration, records and decay. They do not select
+a particle spectrum. Renewal and resource restoration belong to decay.
 
 
 The exports keep the hypotheses and conclusions of the source theorems.
@@ -78,7 +79,7 @@ The [three reset-inclusive thresholds](../PMElementaryParticles/WireSchedule.lea
 are conditional cases of this account. The decisive missing inputs
 are the booked traffic and polarity traces from **Background occupancy
 and boundary supply** and the **Joint clocked controller**, followed
-by the signed remainder under the [Registration tariff](TODO.md#clock-and-accounting).
+by the signed remainder under the [Registration tariff](TODO.md#registration-and-records).
 For this decision only, under a common population it suffices to give
 the signed sector mass difference and enough unmatched paid work to
 bound the total on one side of zero. If the two admitted polarities
@@ -86,23 +87,23 @@ use different traffic, compute the two weighted charges separately.
 
 ### Downstream scope
 
-[The top-down filter](OVERVIEW.md#conditional-interfaces-and-decay) keeps both
+[The top-down filter](OVERVIEW.md#node-registration-records-and-decay) keeps both
 equivariant conserving bank witnesses under the certified cellwise
-action. [The least-Toll test](OVERVIEW.md#conditional-interfaces-and-decay)
+action. [The least-Toll test](OVERVIEW.md#node-registration-records-and-decay)
 selects only within a supplied physical booking. The mixed receiver
 gap and the scoped tagged symmetry therefore remain.
 
-The [joint lift](OVERVIEW.md#conditional-interfaces-and-decay) projects
+The [joint lift](OVERVIEW.md#node-registration-records-and-decay) projects
 to these exact core traces. Its packet bank has a certified FIFO
 permutation. The projection supplies no physical FIFO firing time
-or packet operator. The [fan-out result](OVERVIEW.md#conditional-interfaces-and-decay)
+or packet operator. The [fan-out result](OVERVIEW.md#node-registration-records-and-decay)
 puts the routed pair and computed comparison in one receiver
 stencil. A clocked EP attachment and detector support are still
 required to use either one. The retained core routes its values
 without booking that comparison.
 
 
-The [downstream audit](OVERVIEW.md#conditional-interfaces-and-decay) separates fixed values and
+The [downstream audit](OVERVIEW.md#node-registration-records-and-decay) separates fixed values and
 formulae from observations of receiver traces. **Symmetry.**
 `LocalController.tagged_ticks_equal` and
 `tagged_trace_observable_eq` cover every common read of the full
@@ -122,13 +123,13 @@ and destination or its executed comparison and booked flag
 through the relevant read. The missing choice is which of these
 observations a writer or insertion consumes. It bears on writer
 population and on the Toll in the wire amplitude. The
-[admission contract](TODO.md#admission-and-ports).
+[admission contract](TODO.md#decay-and-renewal).
 
 **Derived.** The no-export ring's erasure weights give the
 normalized supplied prior. **Conditional.** For reset erasure
 the electric-reference threshold needs the difference of the
 writers' booked erase counts. See the
-[prior and reset checks](OVERVIEW.md#conditional-interfaces-and-decay).
+[prior and reset checks](OVERVIEW.md#node-registration-records-and-decay).
 
 ### Assumed and open clock inputs
 
@@ -287,7 +288,7 @@ halves of split inputs are removed to EP; see the section below.
 | Q · Reference supply and acceptance | 3 | Clean visits, sustained renewal, heavy bank readiness. The reference record choice is EP. |
 | L · Admitted link and successor law | 2 | Realized route, effective through weight. |
 
-Layering is a separate build decision in [the open list](OVERVIEW.md#conditional-interfaces-and-decay).
+Layering is a separate build decision in [the open list](OVERVIEW.md#node-registration-records-and-decay).
 It supplies no physical input to this ranking.
 
 **Certified coin (Task L).** The converter's pass/flip amplitudes are
@@ -357,7 +358,7 @@ separate column. The hold/FIFO lifts do not determine booking ticks.
 G remains open. The top-down checks narrow the admissible fibre
 actions by equivariance and conservation, and leave at least the
 hold/FIFO witness pair in the certified interface. The previous
-[reach ranking](OVERVIEW.md#conditional-interfaces-and-decay) therefore still
+[reach ranking](OVERVIEW.md#node-registration-records-and-decay) therefore still
 applies. Distinct outputs remain possible even at tied booked cost.
 
 | Input | Narrowed interface | Still needed |
@@ -406,7 +407,7 @@ EP can use the rate and amplitude laws on a specified trace. The
 booked mixed comparison uses `mixed_and_survives_iff`. A balanced
 reference-reset threshold can be used for a boundary erasure
 account only under `erasure_reset_matches_balanced_iff`.
-The [EP occupancy-cost task](../PMElementaryParticles/TODO.md#occupancy-cost) needs a physical recurring trace and a capacity unit. The interface supplies the conditional rate and accounting laws for that trace. The [ranked ledger](OVERVIEW.md#conditional-interfaces-and-decay)
+The [EP occupancy-cost task](../PMElementaryParticles/TODO.md#identification) needs a physical recurring trace and a capacity unit. The interface supplies the conditional rate and accounting laws for that trace. The [ranked ledger](OVERVIEW.md#node-registration-records-and-decay)
 retains all 12 entries.
 -/
 

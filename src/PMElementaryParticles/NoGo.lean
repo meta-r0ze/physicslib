@@ -1,3 +1,5 @@
+import PMKAutomaton.ClassicalLimit
+import PMSubstrate.ClockScale
 import PMElementaryParticles.ReversalEvents
 import PMElementaryParticles.GluedExcursions
 import PMElementaryParticles.RecordEncoding
@@ -11,7 +13,7 @@ import Mathlib.InformationTheory.Hamming
 # Constraints from retired EP constructions
 
 These counterexamples constrain future particle identification. They do not
-supply an autonomous rule, an energy, or a particle mass derivation.
+select the amplitude generator, an energy reference or a particle identity.
 
 The supplied-request ring can carry a preloaded generation code. One shared
 reader then recovers it without acquiring fresh information each period.
@@ -35,8 +37,8 @@ repair Toll/Margin, and Protocol+Governor differed from the proposed muon
 feedback by +226 sigma. Six pillar names and a residual supply no missing
 charges. These historical comparison notes add no measured source value.
 
-Full cycle parity and the one-site nonclosure result live
-in AutonomousCycleBoundary. See OVERVIEW's tried-and-retired table for history.
+Full cycle parity lives in PMKAutomaton.ClassicalLimit. The one-site
+nonclosure and conditional clock-scale counterexamples are retained below. See OVERVIEW's tried-and-retired table for history.
 -/
 noncomputable section
 namespace PMElementaryParticles.NoGo
@@ -517,5 +519,54 @@ theorem price_support_not_determined_by_value :
   · norm_num [cost,PMSubstrate.mapTerm,PMSubstrate.baseline]
   · decide +kernel
 
+
+end PMElementaryParticles.NoGo
+
+/-! Counterexamples retained from the retired receiver comparison. -/
+namespace PMElementaryParticles.NoGo
+open PMKAutomaton
+open PMElementaryParticles.ReversalEvents PMElementaryParticles.RingRates
+open PMElementaryParticles.IsolatedExcitation
+
+theorem count_eq_native {n : ℕ} (either : Bool) (r : Fin n → IsolatedRequests)
+    (x0 : Fin n) (t : ℕ) : count either r x0 t =
+      ClassicalLimit.reversals (step either r) Prod.snd (x0,false) t := by
+  rw [ClassicalLimit.reversals_eq_sum]
+  simp only [count,reversal,trace,Function.iterate_succ_apply']
+  rfl
+
+theorem one_site_not_closed {n : ℕ} (either : Bool) (s x0 : Fin n) :
+    (step either (oneFiringN n s))^[n] (x0,false) ≠ (x0,false) := by
+  intro hc
+  have hr : ClassicalLimit.reversals (step either (oneFiringN n s)) Prod.snd (x0,false) n = 1 := by
+    rw [← count_eq_native,← registrations_eq_reversals,one_site_exact]
+  exact ClassicalLimit.no_one_reversal_cycle _ _ _ _ hc hr
+
+/-- The statement includes 43; there is no special finite-size exception. -/
+theorem ring43_unit_not_closed (s x0 : Fin 43) :
+    (step true (oneFiringN 43 s))^[43] (x0,false) ≠ (x0,false) :=
+  one_site_not_closed true s x0
+
+end PMElementaryParticles.NoGo
+
+/-! Counterexamples retained from the retired receiver comparison. -/
+namespace PMElementaryParticles.NoGo
+open PMSubstrate.ClockScale PMElementaryParticles.ProgramWitness
+
+theorem differing_ring_margin_excludes_unit_rate (p : RingProgram) (hm : Margin p)
+    (b : Fin 2) (hd : differs p b) :
+    perElectronTime legacyUnitTick (registrations p b : ℝ) PMSubstrate.E8Values.Delta ≠ 1 := by
+  apply legacy_unit_rate_excludes_margin
+  have hr := hm b hd
+  have hb : registrations p b ≤ 42 := by omega
+  exact_mod_cast hb
+
+/-- The robust at-rest Boolean family fails the old strict per-ring Margin ceiling. -/
+theorem saturated_family_exceeds_margin {n : ℕ} (b : Bool)
+    (s : PMKAutomaton.ClassicalLimit.OnePacket n) :
+    ¬ PMKAutomaton.ClassicalLimit.nativeReversals
+      (PMKAutomaton.ClassicalLimit.explicitRule 4 b) s 43 ≤ 42 := by
+  rw [PMKAutomaton.ClassicalLimit.saturated_reversals]
+  norm_num
 
 end PMElementaryParticles.NoGo

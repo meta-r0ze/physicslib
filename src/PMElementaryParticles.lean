@@ -1,6 +1,4 @@
 import PMElementaryParticles.RootCollisionCharge
-import PMKAutomaton.ClockGatedCycle
-import PMKAutomaton.CollisionBoundary
 import PMElementaryParticles.SpacetimeProgram
 import PMElementaryParticles.SharedUnits
 import PMElementaryParticles.MeanLife
@@ -115,8 +113,6 @@ import PMElementaryParticles.GluedExcursions
 import PMElementaryParticles.GenerationOrbits
 import PMElementaryParticles.FullGenerationOrbits
 
-import PMElementaryParticles.AutonomousCycleBoundary
-import PMElementaryParticles.ClockScaleBoundary
 import PMElementaryParticles.NoGo
 
 import PMElementaryParticles.LineCapacity

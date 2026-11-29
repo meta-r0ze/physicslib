@@ -2,22 +2,18 @@
 
 ## How EP works now
 
-Work proceeds from the PMAction amplitude walk. The target mass is the lowest
-vacuum-relative rest energy in a sector of conserved quantities. EP must
-identify those sectors, compare their spectra with data, and study decay.
-`PMSubstrate.OccupancyCost` is the event-cost ledger. Its expected classical
-turn count has a proved small-rate link to a centered lazy-transfer phase
-(`RestPhaseBridge.frame_kac_error`). This is not an identity with the coherent
-Born turn probability (`TwoStreamDispersion.born_ratio_zero`).
-
-PMKAutomaton supplies aligned-root and clock geometry. Its receiver ring is
-a node-processing, registration and decay model. The receiver clock/census
-route is parked as a particle-construction program. The existing amplitude
-step does not need a clock gate to decide when to turn. The
-[machine roadmap](../PMKAutomaton/TODO.md#roadmap-the-contract-ep-consumes)
-tracks the remaining operator and sector links. See the
-[amplitude inventory](../PMAction/OVERVIEW.md#amplitude-walk-and-the-rest-phase-bridge).
-No mass comparison uses the new bridge yet.
+EP treats particles as lowest rest-phase states of conserved sectors of the
+native PMAction amplitude walk. Mass is rest phase per tick. Occupancy,
+measured as expected classical reversals per period, is its classical
+reading through the Kac bridge. The bridge is a small-rate limit; coherent
+Born flip counts are different. One line carries at most pi*Delta =
+capacityTerm of principal rest phase per period. Generation is a conserved
+sector. The clock key (0,1), reference key (1,0) and third key (1,1) are
+geometrically distinct. The assembled aligned walk and physical generator
+remain open. Generator selection needs a required workload per sector and
+its operational-action rate (9df4480). PMKAutomaton is the node machine for
+registration, records and decay. Its classical rule census serves as a
+deterministic-limit comparison, not a particle spectrum.
 
 ## Current scorecard
 
@@ -143,11 +139,10 @@ the baseline Toll fraction, nor assign a unique numeric coefficient.
 
 ## Node processing, reversals and supplied interfaces
 
-
 | Result | What it proves | What it does not select |
 | --- | --- | --- |
 | `ReversalEvents.registrations_eq_reversals`, `footprint_cost` | Registration is a direction reversal for arbitrary supplied request fields. The event footprint has that cost. | An autonomous request rule or particle identity. |
-| `AutonomousCycleBoundary.one_site_not_closed` | A one-reversal window is not a full-state return. Closed native cycles have even turn count. | A ban on average one over a longer cycle. |
+| `NoGo.one_site_not_closed` | A one-reversal window is not a full-state return. Closed native cycles have even turn count. | A ban on average one over a longer cycle. |
 | `SpacetimeProgram.program_registration_bound` | The supplied two-ring program has at most 86 registrations in 43 ticks. | A bound of 86 on an autonomous cycle of arbitrary length. |
 | `ProgramWitness` | Conditional ring pillar predicates and witnesses. | Native preparation, a complete particle cycle, or six separately priced charges. |
 | `RecordEncoding`, `CapacityLedger`, `ImpedanceLedger` | Finite encoding, supplied-load bounds and converter identities. | Metadata maintenance work, higher particle levels, or physical mass. |
@@ -157,7 +152,7 @@ the baseline Toll fraction, nor assign a unique numeric coefficient.
 Supplied-request and wire APIs remain conditional tools. They are not the EP
 construction program. `WireSchedule` and `PolarMeasure` keep working notes in
 Lean docstrings. Resource restoration and `JointSuccessorConstraints` concern
-decay and renewal, not the mass census.
+decay and renewal, not the sector spectrum.
 
 ## Generation orbits
 
@@ -176,7 +171,7 @@ does not prove invariance of that reading.
 | `ClockSymmetryNormalForm` | Normal form of an arbitrary stabilizer element. | A proof layer, not another proposed symmetry group. |
 | `ClockSymmetryFrames` | Finite signed-frame and root-word certificates for that normal form. | A certificate layer, not a particle rule. |
 | `ClockSymmetryGenerators` | Exhaustive E8 reflection generators for the two intrinsic groups. | No physical cost is selected. |
-| `ClockPhaseSymmetry` | Descending phase actions and the limits on invariant gate sets. | Full-root scalar invariance is stronger than the retained-reading subgroup. |
+| `PMKAutomaton.ClassicalLimit.PhaseReading` | Descending phase actions and the limits on scalar phase invariance. | Full-root scalar invariance is stronger than the retained-reading subgroup. |
 
 ## Triality, flip blocks and generation sectors
 
@@ -244,7 +239,7 @@ triality map.
 
 | Orientation-dependent structure | Does it split the pair? | Source and limit |
 | --- | --- | --- |
-| Sign of time | No derived energy split. Full clock silence already distinguishes the keys without a sign. | `silent_root_counts`; `ClockPhaseSymmetry.swap_has_no_phase_action`. |
+| Sign of time | No derived energy split. Full clock silence already distinguishes the keys without a sign. | `silent_root_counts`; `PMKAutomaton.ClassicalLimit.PhaseReading.swap_has_no_phase_action`. |
 | Spacetime parity of a raw swap | Not a necessary pair-splitting sign. Both determinant signs realize the raw swap. | `ClockSymmetry.swap_orientations`. Neither retains the reference ray if its key action is nontrivial. |
 | Carrier chirality and beta word | Raw permutations differ, but their odd readouts agree. | `beta_fixed_counts`, `beta_odd_readout`; no sector-dependent amplitude follows. |
 | Wall chirality and wall parity | The observed operation is identical in every carrier class. Retaining a placed wall can remove the exchange symmetry. | `CarrierClassBundle.wallParity_same`, `wallParity_preserves_class`; `FullGenerationOrbits`. |
@@ -318,8 +313,8 @@ No promotion workload or level-1 charged-lepton existence is assumed by EP.
 
 ## Tried and retired
 
-The hash points to the last tree before this housekeeping deletion. Git retains
-the full proofs and notes. `NoGo` keeps counterexamples that constrain later work.
+Each hash identifies the relevant pre-retirement tree or result. Git retains
+the former constructions and notes. `NoGo` keeps counterexamples that constrain later work.
 Retired approaches are not open tasks.
 
 | Approach | Why retired | Closing result or limit | Git hash |
@@ -328,8 +323,13 @@ Retired approaches are not open tasks.
 | Infer six elementary charges from six pillar names | Pillar predicates do not assign six prices. Equal values do not identify resource ownership. | `NoGo.ring_pillars_do_not_force_six_prices`, `price_support_not_determined_by_value`. | `9fbdf9d` |
 | Price full-record maintenance by a chosen Hamming code | An equally short reversible code changes the distance. | `NoGo.encoding_changes_distance`. | `9fbdf9d` |
 | Force a fresh generation contact from period-end readability | A retained request can preload the generation. Identical observations cannot decode different initial identities. | `NoGo.preloaded_strong_family`, `no_reader_equal_initial_states`. | `9fbdf9d` |
-| Minimize supplied flat ring programs to obtain particle masses | Supplied requests permit unit witnesses in every generation; they do not select native firing. A one-reversal window is not a closed cycle. | `NoGo.quiet_program_cost`, `AutonomousCycleBoundary.one_site_not_closed`. | `9fbdf9d` |
+| Minimize supplied flat ring programs to obtain particle masses | Supplied requests permit unit witnesses in every generation; they do not select native firing. A one-reversal window is not a closed cycle. | `NoGo.quiet_program_cost`, `NoGo.one_site_not_closed`. | `9fbdf9d` |
 | Require occupied-background renewal before defining mass | Gross restoration is a decay/resource question. Net occupancy does not determine it. | `JointSuccessorConstraints.positive_matched_flows`, `net_debit_independent`; `BoundaryErasure.cycleErased`. | `9fbdf9d` |
+| Classical autonomous-rule particle census | The Boolean receiver does not select the substrate amplitude generator. Full-cycle parity also excludes one turn per return. | `PMKAutomaton.ClassicalLimit.closed_cycle_even`, `NoGo.one_site_not_closed`; PMAction `RestPhaseBridge.exact_energy_conserved`. | `9df4480` |
+| Stored per-site particle clock | Supplied clock copies were not derived from the native walk. The conditional 86-tick cycle is a comparison result only. | `PMKAutomaton.NoGo.Reader.no_packet_reader`, `no_receiver_field_reader`; `ClassicalLimit.SingleGate.unit_cycle`. | `9df4480` |
+| Serialized carrier schedule as particle dynamics | Sector directions do not select native root events or a fixed full-symmetry serial word. | `PMKAutomaton.NoGo.CarrierDirections.no_integral_direction`, `SerialFrame.no_fixed_equivariant_frame`. | `9df4480` |
+| Triality vector plus an equivalent spinor pair | Keeping both clock and reference rays fixes all three generation keys. Equal native readouts still do not select sector inputs. | `TrialityWalk.reference_ray_fixes_generations`, `beta_odd_readout`, `link_odd_readout`. | `b2f73e0` |
+| Flat generator cost minimization as a particle law | Selection requires the native workload and action. The classical turn account alone selects zero, or has no positive minimum. | PMAction `GeneratorSelection.unique_classical_minimum`, `positive_no_minimum`; scaling ties require an explicit invariant-cost hypothesis. | `9df4480` |
 
 ## Charges
 
@@ -384,7 +384,8 @@ The van Ritbergen–Stuart series is supplied theory, not a measurement or a PM 
 ## Premises and ownership
 
 [SCOPE](../../SCOPE.md#named-premises) owns the named inputs. Carrier axes/signs,
-clock placement, Closure, units, stored-clock tests and supplied decay inputs
-remain explicit there. No measured value is introduced here. The machine owns
-K1--K5. EP owns particle identification, comparison and physical decay readouts.
+clock placement, Closure, units and supplied decay inputs remain explicit
+there. No measured value is introduced here. PMAction owns the amplitude
+operator and generator work. The machine owns registration and renewal.
+EP owns particle identification, comparison and physical decay readouts.
 Conditional interface premises apply only to clients of those retained APIs.

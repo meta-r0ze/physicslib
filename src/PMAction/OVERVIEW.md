@@ -273,7 +273,7 @@ Hermitian `H`, unitary transport of a normalized `φ`, with two-branch response
 
 ## Shared state/controller and register layer
 
-The native machine files are in [PMKAutomaton/Machine](../PMKAutomaton/OVERVIEW.md#conditional-interfaces-and-decay).
+The native machine files are in [PMKAutomaton/Machine](../PMKAutomaton/OVERVIEW.md#node-registration-records-and-decay).
 They share the PMAction build layer. The downstream
 [transport library](../PMKAutomaton/OVERVIEW.md) owns the node handoff and its
 record lifecycle.

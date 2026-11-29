@@ -7,7 +7,7 @@ import PersistenceMechanics.Requirements
 
 The firing fields below are supplied. Their witnesses do not select native
 firing or prove full-state return. This is a conditional interface result,
-not the current autonomous particle-construction program.
+not a particle-sector construction from the amplitude walk.
 
 A program on the 43-site clock ring is a label, a reference, one firing pattern
 per record-bit ring, and a start site (`RingProgram`). The pillar conditions

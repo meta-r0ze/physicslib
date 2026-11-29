@@ -1,6 +1,5 @@
 import PMElementaryParticles.FullGenerationOrbits
 import PMKAutomaton.AlignedAmplitude
-import PMKAutomaton.ClockPhaseSymmetry
 import PMAction.CarrierFlip
 import PMAction.ClassAdmission
 import PMAction.GenerationWalls

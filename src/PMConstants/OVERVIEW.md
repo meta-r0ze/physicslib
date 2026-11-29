@@ -453,7 +453,7 @@ Generated from `PMConstants.lean`'s imports (in import order) and each module's 
 
 The node handoff uses these constants in
 [PMKAutomaton.HandoffAdmittance](../PMKAutomaton/HandoffAdmittance.lean).
-The [transport overview](../PMKAutomaton/OVERVIEW.md#conditional-interfaces-and-decay)
+The [transport overview](../PMKAutomaton/OVERVIEW.md#node-registration-records-and-decay)
 gives the reversible receiver model and the relation to conductance.
 
 The generation-sector modules moved to [PMAction](../PMAction/OVERVIEW.md)

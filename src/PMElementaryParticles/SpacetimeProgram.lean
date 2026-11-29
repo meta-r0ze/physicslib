@@ -8,10 +8,11 @@ import PMKAutomaton.ClockSymmetry
 # Ring capacity and spatial extension
 
 These are conditional registration bounds and geometric compatibility tests
-for supplied-request rings. They do not select an autonomous particle rule.
+for supplied-request rings. They do not select the amplitude generator.
 The bound includes programs that do not satisfy the ring predicates.
 ReversalEvents supplies the registration/reversal bridge and event account.
-The native particle reading comes from recurring-cycle reversals per period.
+The particle mass reading is rest phase per tick of the amplitude walk.
+The Kac bridge links classical expected turns to that reading in its limit.
 
 A family of ring programs lifts the existing ring predicates pointwise. It
 is not yet a spatial execution: no root path is identified with those rings.
@@ -24,7 +25,7 @@ Margin applies only to differing bit rings. It gives 42 per bit ring, not
 42 per two-bit spatial line. An arbitrary spatial line has bound 84 for its
 relevant registrations. With Hamming distance one that bound improves to 42.
 R in the bounds below is supplied demand, not a species requirement to infer
-from a declared ledger. K4 in PMKAutomaton TODO owns the native spatial lift.
+from a declared ledger. PMAction TODO owns the assembled aligned amplitude walk.
 -/
 
 noncomputable section
