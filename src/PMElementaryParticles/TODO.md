@@ -1,29 +1,37 @@
 # PMElementaryParticles — open work
 
-EP uses the [PMAction amplitude tasks](../PMAction/TODO.md#amplitude-spectrum-links)
-and the [node-machine roadmap](../PMKAutomaton/TODO.md#node-machine-roadmap).
-[SCOPE](../../SCOPE.md#named-premises) owns the physical inputs.
+The catalogue is conditional on [SCOPE](../../SCOPE.md#named-premises).
+EP consumes [PMAction's amplitude results](../PMAction/TODO.md#amplitude-spectrum-links)
+and the [node-machine interface](../PMKAutomaton/TODO.md#node-machine-roadmap).
 
-## Identification
+## Catalogue and spin
 
-- Derive which common-input hypothesis fails for physical generations: seeds/rates, on-site coin, admitted domain or reference restriction; the existing geometric distinctions force none (`SpinRootFamily.full_family`, `TrialityWalk.reference_ray_fixes_generations`, `AlignedRootWalk.homogeneous_sector_charpoly`; PMAction TODO).
-- Identify physical colour and B/L observables on the selected amplitude space; generation and free-payload charge transport are certified on their stated common domains (`AlignedRootWalk.walk_preserves_generation`, `WalkCharge.free_links`).
-- Identify the retained reference family and energy basis once the native generator and required workload are derived (`TrialityWalk.reference_ray_fixes_generations`; PMAction `GeneratorSelection`).
-- Reconcile the raw clock exchange with the flavour reference under omitted-class transport before assigning flavour names (`TrialityWalk.clock_exchange_transport`, `reference_exchange_transport`; PMFlavor `ReferenceFlavour.reference_z2_balance`).
-- Identify the photon sector and transverse modes of the assembled walk (`VacuumSplit.vacuum_preserved`, `ConcreteFermion.kernel_coordinates`).
-- Identify charged-lepton lowest rest-phase states from the derived sector spectra, not the declared tiers (`TrialityWalk.beta_odd_readout`, `link_odd_readout`; PMAction `GeneratorSelection`).
-- Identify colour-composite sectors through their interacting spectra; isolated quark ledgers are not persistence certificates (`ConfinedWalk.cube_axisStep_unitary`, `RootCollisionCharge`).
-- Select the vacuum and excitation eigenmodes, then remove the free angle/half-gap mismatch before defining the reference unit (`AlignedRestPhase.relative_eigenphase`, `half_gap_error`, `half_gap_match`).
+- Admit the supplied sixteen-channel representation as the physical mode content; symmetry alone permits other representations (`Catalogue.channels_per_generation`).
+- Certify the finite scalar kernel, full character labels, vector restriction and physical mode admission (`CatalogueSpin.positive_word_irreducible`, `restriction_intertwines`, `angular_casimir`).
+- Identify photon helicities and physical W/Z/gluon polarization spaces; generator dimensions do not count polarizations (`CatalogueGauge.colourCoordinatesEquiv`, `weakCoordinatesEquiv`).
+- Admit a scalar Higgs mode and its spin action into the catalogue (`PMConstants.Values.higgsMass`; no EP scalar-mode bridge).
+- Derive the physical generation-to-family map; reconcile omitted-class transport with the flavour reference before naming the reference pair (`TrialityWalk.key_index_table`, `reference_exchange_transport`).
 
-## Comparison
+## Persistence filter
 
-- Compare identified sector spectra with data after a common energy/time unit is fixed (`RestPhaseBridge.frame_kac_error`, `PMSubstrate.ClockScale.TickDuration`).
-- Determine which declared comparison targets are native outputs; arithmetic line coverage alone constructs no particle (`LineCapacity.lines_minimal`, `SpeciesFootprints`).
-- Instantiate physical time comparisons from the shared tick-duration input (`PhysicalUnits.rootTickSeconds`, `PMSubstrate.ClockScale.TickDuration`).
+- Derive exclusion of isolated colour non-singlets from the interacting pillars; remove the supplied colour filter (`Catalogue.IsolatedColourPremise`, SCOPE).
+- Derive recurrence and Margin for the candidate modes; Map/colour filtering alone does not prove persistence (`Catalogue.persistent_subset`).
+- Check physical observability of neutral modes separately from the matter-only invisible class (`ProgramClasses.invisible_iff`).
 
-## Decay
+## Conservation, stability and allowed decays
 
-- Bind physical external states and the carrier current to the admitted node decay execution (`ExternalStates`, `NativeExternal`, `CarrierTransitionOperator.substrateOperator`; upstream `JointSuccessorConstraints`).
-- Relate state transitions and boundary records to physical partial rates (`ProtocolDynamics`, `RateModel`, `BoundaryErasure.cycleErased`).
-- Assemble the second-stage radiative kernel and derive supplied correction coefficients and running law (`MuonQEDLoops`).
-- Derive the inclusive hadronic factor for the branch comparison (`TauBranching.branching`).
+- Prove joint interacting Q/B/L conservation for admitted external states and each vertex; pointwise packet invariance and free-link commutators have limited domains (`WalkCharge.wall_charge_iff`, `CatalogueSelection.lepton_flipWeak`).
+- Add spin/colour tensor contractions and nonzero native vertices to the label-only final-state filter (`CatalogueSelection.Allowed`, `allowedFinals`).
+- Derive thresholds over all physical many-body final states and stable multiplets after energies are selected (`CatalogueSelection.ThresholdStable`, `threshold_forbids_decay`).
+- Bound glue/sector-breaking amplitudes before inferring long lifetimes; key-zero conservation provides no rate bound (`FootprintNoGo.generation_preserved_iff`).
+- Explain the suppression of label-allowed flavour-radiative channels; Q/B/L do not forbid them (`CatalogueSelection.radiative_template`).
+- Bind external states and currents to admitted decay executions, then transport partial rates (`ExternalStates`, `NativeExternal`, `CarrierTransitionOperator.substrateOperator`; upstream `JointSuccessorConstraints`).
+- Derive radiative coefficients, running law and inclusive hadronic factors now supplied to lifetime adapters (`MuonQEDLoops`, `TauBranching.branching`).
+
+## Dynamics, masses and comparison
+
+- Derive the physical generator's required workload, seed/rate law, coin, domain and reference restriction; geometry forces neither splitting nor unconditional degeneracy (`SpinRootFamily.full_family`, `AlignedRootWalk.homogeneous_sector_charpoly`; PMAction TODO).
+- Finish full-tick covariance and aligned-walk admission for physical modes (`SpinRootFamily`, `AlignedRootWalk.walk_unitary`).
+- Select the vacuum-relative energy basis and reference unit; the half-gap equality remains conditional (`AlignedRestPhase.half_gap_error`, `half_gap_match`).
+- Compare identified spectra with data using the shared positive tick-duration input; comparison ledgers are not spectrum derivations (`RestPhaseBridge.frame_kac_error`, `PMSubstrate.ClockScale.TickDuration`, `SpeciesFootprints`).
+- Identify interacting colour-composite sectors through their spectra; isolated quark components are not particles (`ConfinedWalk.cube_axisStep_unitary`, `RootCollisionCharge`).

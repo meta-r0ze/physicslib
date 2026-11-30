@@ -1,3 +1,6 @@
+import PMElementaryParticles.CatalogueGauge
+import PMElementaryParticles.CatalogueSpin
+import PMElementaryParticles.CatalogueSelection
 import PMElementaryParticles.RootCollisionCharge
 import PMElementaryParticles.SpacetimeProgram
 import PMElementaryParticles.SharedUnits
