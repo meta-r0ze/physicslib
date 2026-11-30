@@ -4,6 +4,7 @@ src/PersistenceMechanics/
 src/PMSubstrate/
 src/PMAction/
 src/PMConstants/
+src/PMKAutomaton/
 src/PMFlavor/
 src/PMElementaryParticles/
 src/PMAtoms/
