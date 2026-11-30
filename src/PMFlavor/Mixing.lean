@@ -1,3 +1,5 @@
+import PMAction.CommonResponse
+import PMFlavor.CKMDressing
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
@@ -15,26 +17,27 @@ theorem first_row_normalized (c12 s12 c13 s13 : ℝ)
     (c12*c13)^2+(s12*c13)^2+s13^2 = (c12^2+s12^2)*c13^2+s13^2 := by ring
     _ = 1 := by rw [h12, one_mul, h13]
 
-def dressing : ℝ := Real.sqrt (1-1/516)
 
-theorem dressing_squared : dressing^2 = 515/516 := by
-  rw [dressing, Real.sq_sqrt (by norm_num)]
-  norm_num
+theorem dressing_squared : (Real.sqrt CKMDressing.q2)^2 = 515/516 := by
+  unfold CKMDressing.q2
+  rw [Real.sq_sqrt (by norm_num)]
 
-def rowMass {ι : Type*} [Fintype ι] (row : ι → ℂ) : ℝ := ∑ i, Complex.normSq (row i)
+theorem common_nsq_eq_sum {ι : Type*} [Fintype ι] (row : ι → ℂ) :
+    PMAction.CommonResponse.nsq row=∑ i, Complex.normSq (row i) := by
+  simp [PMAction.CommonResponse.nsq,dotProduct,← Complex.normSq_eq_conj_mul_self]
 
-theorem dressed_row_mass {ι : Type*} [Fintype ι] (q : ℝ) (row : ι → ℂ) :
-    rowMass (fun i => (q : ℂ)*row i) = q^2*rowMass row := by
-  simp only [rowMass, Complex.normSq_mul, Complex.normSq_ofReal]
+theorem dressed_row_weight {ι : Type*} [Fintype ι] (q : ℝ) (row : ι → ℂ) :
+    PMAction.CommonResponse.nsq (fun i => (q : ℂ)*row i) = q^2*PMAction.CommonResponse.nsq row := by
+  simp only [common_nsq_eq_sum, Complex.normSq_mul, Complex.normSq_ofReal]
   rw [← mul_sum]
   ring
 
 /-- Uniform dressing is a visible-channel probability loss, not a unitary 3×3 change. -/
 theorem dressed_normalization_deficit {ι : Type*} [Fintype ι] (row : ι → ℂ)
-    (h : rowMass row = 1) :
-    rowMass (fun i => (dressing : ℂ)*row i) = 515/516 ∧
-    rowMass (fun i => (dressing : ℂ)*row i) ≠ 1 := by
-  rw [dressed_row_mass, h, mul_one, dressing_squared]
+    (h : PMAction.CommonResponse.nsq row = 1) :
+    PMAction.CommonResponse.nsq (fun i => ((Real.sqrt CKMDressing.q2 : ℝ) : ℂ)*row i) = 515/516 ∧
+    PMAction.CommonResponse.nsq (fun i => ((Real.sqrt CKMDressing.q2 : ℝ) : ℂ)*row i) ≠ 1 := by
+  rw [dressed_row_weight, h, mul_one, dressing_squared]
   norm_num
 
 theorem missing_outcome_restores_total : (515 : ℝ)/516 + 1/516 = 1 := by norm_num

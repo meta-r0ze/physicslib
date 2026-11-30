@@ -14,7 +14,7 @@ open Matrix
 open scoped Matrix.Norms.Operator
 abbrev M := Matrix (Fin 3) (Fin 3) ℂ
 
-/-- The flavour Hamiltonian `U · diag(E) · Uᴴ` (`PMFlavor.MassMixing.mass` is the same matrix). -/
+/-- The flavour Hamiltonian `U · diag(E) · Uᴴ` (canonical spectral-frame operator). -/
 def hamiltonian (U : M) (energy : Fin 3 → ℝ) : M := U * diagonal (fun i => (energy i : ℂ)) * Uᴴ
 
 def evolution (U : M) (energy : Fin 3 → ℝ) (t : ℝ) :=

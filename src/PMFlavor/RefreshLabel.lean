@@ -17,7 +17,7 @@ the other (`refresh_is_sign`, `refresh_fixes_other`).
 So the weak refresh changes the protocol (doublet position: up ↔ down, `ν ↔ e`) and never the
 label. In particular it does not supply `EventTransfer.J`'s in-cycle entry `κ₀` (labels `2 → 1`),
 which needs a single-wall shift by the nontrivial vector class (`GenerationCurrent`). Where that
-change comes from, if anywhere at the event level, is PMFlavor REVIEW item 0.
+change comes from, if anywhere at the event level, is PMFlavor TODO (native event admission).
 -/
 
 namespace PMFlavor.RefreshLabel

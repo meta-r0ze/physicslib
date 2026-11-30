@@ -36,6 +36,10 @@ non-conserving leak). To first order such a term `P` mixes the zero mode `w` wit
   whose two classes are both node classes) and `a + b/2` on `(0, 1, −1)` (the in-cycle pair).
   With `b = α` (`VubSeriesPath`) the first gap is `3α/2`, small; the second is of order the
   in-cycle leg.
+
+The distinguished zero-mode slot is a model coordinate. Calling it the
+physical third family requires a sector-spectrum and current identification,
+which is not proved by these invariant-link calculations.
 -/
 
 noncomputable section

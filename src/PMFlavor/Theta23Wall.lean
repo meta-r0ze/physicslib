@@ -6,8 +6,7 @@ import Mathlib.Tactic
 `θ₂₃`'s deviation from maximal is the lepton `s`/`c` parity breaking (`ExchangeChirality`). It is
 read from the third neutrino state's charged-current strengths into the `μ` and `τ` readouts:
 `asym_is_theta23`: for a unitary third column `(s₁₃, s₂₃c₁₃, c₂₃c₁₃)` the normalized asymmetry
-`(W_μ − W_τ)/(W_μ + W_τ)` is `2 sin²θ₂₃ − 1`, with `c₁₃²` cancelling (NuFIT 6.0 normal ordering:
-`+0.122` without the Super-Kamiokande atmospheric data, `−0.060` with it).
+`(W_μ − W_τ)/(W_μ + W_τ)` is `2 sin²θ₂₃ − 1`, with `c₁₃²` cancelling. Frozen experimental comparisons live in e8p.
 
 The native current factorizes as `P_L ⊗ G` on both walls (`WeakCurrentBridge.modelCurrent_eq_PL`),
 so a strength is a wall factor times a generation factor.

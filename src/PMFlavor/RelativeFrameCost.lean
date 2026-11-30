@@ -1,3 +1,4 @@
+import PMFlavor.SelectionSymmetry
 import PMFlavor.LabelOrderComparison
 import PMFlavor.ReferenceSelection
 import Mathlib.Tactic
@@ -21,8 +22,8 @@ is the squared Frobenius norm of the commutator of two updates,
 **Why it is a relative-frame cost.**
 * `common_relabel` — one class permutation applied to *both* sectors divides
   out, so the value is a function of the relative configuration only.
-* `aligned_zero`, `frameCost_zero_iff` — it vanishes exactly when the two
-  frames are simultaneously diagonal, i.e. when there is no mixing.
+* `aligned_zero`, `frameCost_zero_iff` — it vanishes exactly when the two frames commute. Simultaneous
+  diagonalization needs the additional normality hypotheses.
 * `gap_weighted` — in one sector's eigenbasis the cost is the other frame's
   entries, each weighted by the squared gap of its own eigenphase pair.
   Distinct gaps price distinct entries: **this is the `S₃`-breaking weighting.**
@@ -87,31 +88,29 @@ theorem frameCost_symm (A B : M) : frameCost A B = frameCost B A := by
 
 /-! ## Reference covariance -/
 
-/-- Relabeling a frame by one class permutation. -/
-def relabel (σ : Equiv.Perm (Fin 3)) (Y : M) : M := fun i j => Y (σ i) (σ j)
 
 /-- Relabeling is multiplicative and additive, so it carries commutators to
 commutators. -/
 theorem relabel_mul (σ : Equiv.Perm (Fin 3)) (A B : M) :
-    relabel σ (A * B) = relabel σ A * relabel σ B := by
+    SelectionSymmetry.relabel σ (A * B) = SelectionSymmetry.relabel σ A * SelectionSymmetry.relabel σ B := by
   ext i j
   show (A*B) (σ i) (σ j) = ∑ k, A (σ i) (σ k) * B (σ k) (σ j)
   rw [Matrix.mul_apply]
   exact (Equiv.sum_comp (σ : Fin 3 ≃ Fin 3) (fun k => A (σ i) k * B k (σ j))).symm
 
 theorem relabel_sub (σ : Equiv.Perm (Fin 3)) (A B : M) :
-    relabel σ (A - B) = relabel σ A - relabel σ B := by
+    SelectionSymmetry.relabel σ (A - B) = SelectionSymmetry.relabel σ A - SelectionSymmetry.relabel σ B := by
   ext i j
   show (A - B) (σ i) (σ j) = (A (σ i) (σ j) : ℂ) - B (σ i) (σ j)
   exact Matrix.sub_apply A B _ _
 
 theorem comm_relabel (σ : Equiv.Perm (Fin 3)) (A B : M) :
-    relabel σ A * relabel σ B - relabel σ B * relabel σ A = relabel σ (A*B - B*A) := by
+    SelectionSymmetry.relabel σ A * SelectionSymmetry.relabel σ B - SelectionSymmetry.relabel σ B * SelectionSymmetry.relabel σ A = SelectionSymmetry.relabel σ (A*B - B*A) := by
   rw [← relabel_mul σ A B, ← relabel_mul σ B A, relabel_sub]
 
 /-- The squared Frobenius norm is unchanged by a relabeling. -/
 theorem frobenius_relabel (σ : Equiv.Perm (Fin 3)) (X : M) :
-    (∑ i : Fin 3, ∑ j : Fin 3, Complex.normSq (relabel σ X i j)) =
+    (∑ i : Fin 3, ∑ j : Fin 3, Complex.normSq (SelectionSymmetry.relabel σ X i j)) =
       ∑ i : Fin 3, ∑ j : Fin 3, Complex.normSq (X i j) := by
   have hi : (∑ i : Fin 3, ∑ j : Fin 3, Complex.normSq (X (σ i) (σ j))) =
       ∑ i : Fin 3, ∑ j : Fin 3, Complex.normSq (X (σ i) j) := by
@@ -125,7 +124,7 @@ theorem frobenius_relabel (σ : Equiv.Perm (Fin 3)) (X : M) :
 /-- **The cost is a function of the relative frame.** A common class relabeling
 of both sectors divides out. -/
 theorem common_relabel (σ : Equiv.Perm (Fin 3)) (A B : M) :
-    frameCost (relabel σ A) (relabel σ B) = frameCost A B := by
+    frameCost (SelectionSymmetry.relabel σ A) (SelectionSymmetry.relabel σ B) = frameCost A B := by
   rw [frameCost_formula, frameCost_formula]
   refine congrArg (fun x => x/12) ?_
   rw [comm_relabel]

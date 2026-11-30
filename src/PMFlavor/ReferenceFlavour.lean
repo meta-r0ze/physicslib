@@ -1,73 +1,60 @@
+import PMFlavor.ExchangeConventions
 import PMConstants.OnShell
 import PMFlavor.GenerationBreaking
 import PersistenceMechanics.SelectionSymmetry
 
 /-!
-# The reference neutrino is a mass eigenstate: a persistence sum rule for `δ`
+# A conditional reference-pair balance
 
-The reference is the neutral lepton channel (`ReferenceAnchor.lepton 0`, charge `0`). It must
-persist exactly (`SectorObligations.refresh_exact`, `HomogeneousRouting.forever_iff_open`).
+In omitted-class coordinates the reference exchange is
+ExchangeConventions.referenceOmittedExchange. A unique global minimizer of a
+cost invariant under this permutation is fixed by it: v1 = v2. Cost invariance
+and existence/uniqueness are hypotheses, not consequences of Closure. This
+permutation is NOT the raw clock exchange. Keeping both clock and reference
+rays fixes all EP keys instead (TrialityWalk.reference_ray_fixes_generations).
 
-* `persistent_single_frequency`: a state evolving by diagonal phases stays on its ray for all
-  times only if all its nonzero components share one frequency
-  (`PMConstants.OnShell.persistent_single_frequency`). So **the
-  reference's generation state lies in one neutrino energy eigenspace**: it cannot oscillate.
-  Degenerate energies need not select a unique mass-basis vector; see `ReferenceSpectrum`.
-* `z2_invariant_iff`: under the residual `Z₂` left by the lepton axis (`GenerationBreaking`),
-  an invariant generation state has the form `(x, y, y)`.
-* `mu_tau_column`: if the charged-lepton mass basis is the generation basis up to phases, the
-  reference's PMNS column has `|U_μk| = |U_τk|`.
-* `column2_difference`: in the standard parametrization,
-  `|U_μ2|² − |U_τ2|² = (c₁₂² − s₁₂² s₁₃²)(c₂₃² − s₂₃²) − 4 c₁₂ s₁₂ c₂₃ s₂₃ s₁₃ cos δ`.
-  So reference `= ν₂` gives the sum rule
-  `cos δ = (c₁₂² − s₁₂² s₁₃²) cos 2θ₂₃ / (s₁₃ sin 2θ₁₂ sin 2θ₂₃)`.
-* `column2_difference_conj`: the balance depends only on `cos δ`, so `δ` and `−δ`
-  satisfy it equally — the sum rule cannot pick the `sin δ` branch.
-* `paper_on_rule`: the paper's PMNS matrix now takes `δ` from this rule (`PMNS.cosDelta`), and
-  satisfies `|U_μ2|² = |U_τ2|²` exactly. With the paper's angles, `δ ≈ 220.8°`; the earlier
-  golden angle `222.5°` missed the rule narrowly.
+balanced_rows_of_reference_pair additionally takes a phased column relation
+to the supplied matrix rows. Calling those rows mu and tau, and taking the
+reference column as nu2, are application inputs. No physical key ordering is
+selected. ExchangeConventions.reference_transport gives the exact key pair.
+The canonical all-time single-frequency theorem is PMConstants.OnShell.
 
-Premises: the residual `Z₂` acts on the reference; the charged-lepton mass basis is the generation
-basis; the reference is `ν₂`. The sign of `sin δ` is **not** fixed by this balance:
-`column2_difference_conj` proves `δ` and `−δ` give the same `|U_μ2|² − |U_τ2|²`, so the branch is a
-substrate-orientation input, not a consequence of the reference sum rule.
+column2_difference gives the standard-parameter balance equation; paper_on_rule
+checks the defined PMNS matrix exactly. column2_difference_conj and
+conjugate_cost_tie show that this equation and squared-entry costs do not
+select a CP sign. The negative-sine branch remains a supplied orientation
+readout. Neither this balance nor its CP branch derives a physical generator.
 -/
 
 noncomputable section
 namespace PMFlavor.ReferenceFlavour
 open Complex
 
-/-- **A persisting state has one frequency.** -/
-theorem persistent_single_frequency {n : Type*} (ω : n → ℝ) (v : n → ℂ)
-    (h : ∀ t : ℝ, ∃ c : ℂ, ∀ i, v i * exp (-((ω i * t : ℝ) : ℂ) * I) = c * v i)
-    (i j : n) (hi : v i ≠ 0) (hj : v j ≠ 0) : ω i = ω j :=
-  PMConstants.OnShell.persistent_single_frequency ω v h i j hi hj
-
 /-- **`Z₂`-invariant generation states are `(x, y, y)`.** -/
-theorem z2_invariant_iff (v : Fin 3 → ℂ) :
-    (∀ i, v (Equiv.swap 1 2 i) = v i) ↔ v 1 = v 2 := by
+theorem reference_omitted_invariant_iff (v : Fin 3 → ℂ) :
+    (∀ i, v (ExchangeConventions.referenceOmittedExchange i) = v i) ↔ v 1 = v 2 := by
   constructor
-  · intro h; have := h 2; simpa using this
-  · intro h i; fin_cases i <;> simp [h, Equiv.swap_apply_of_ne_of_ne]
+  · intro h; have := h 2; simpa [ExchangeConventions.referenceOmittedExchange] using this
+  · intro h i; fin_cases i <;> simp [ExchangeConventions.referenceOmittedExchange,h, Equiv.swap_apply_of_ne_of_ne]
 
 /-- **The μ–τ balance is forced by Economy.** If the reference's generation state `v` is the
 unique least-cost state of a cost invariant under the residual `Z₂` (the generation swap
-`1 ↔ 2`), then `v` is `Z₂`-fixed, `v 1 = v 2`, and hence `|U_μk| = |U_τk|` (`mu_tau_column`).
+`1 ↔ 2`), then `v` is `Z₂`-fixed, `v 1 = v 2`, and hence `|U_μk| = |U_τk|` (`balanced_rows_of_reference_pair`).
 This reduces the "the residual `Z₂` acts on the reference" premise to invariant-cost +
 unique-minimizer (`PersistenceMechanics.SelectionSymmetry.unique_minimizer_fixed`) — a **discrete**
-symmetry, so the selection can resolve it. -/
-theorem reference_z2_balance (cost : (Fin 3 → ℂ) → ℝ) (v : Fin 3 → ℂ)
-    (hcost : ∀ w : Fin 3 → ℂ, cost (fun i => w (Equiv.swap 1 2 i)) = cost w)
+symmetry. Invariance and uniqueness are explicit inputs, not derived here. -/
+theorem reference_omitted_pair_balance (cost : (Fin 3 → ℂ) → ℝ) (v : Fin 3 → ℂ)
+    (hcost : ∀ w : Fin 3 → ℂ, cost (fun i => w (ExchangeConventions.referenceOmittedExchange i)) = cost w)
     (hmin : ∀ w, cost v ≤ cost w)
     (huniq : ∀ w, (∀ u, cost w ≤ cost u) → w = v) :
     v 1 = v 2 := by
-  have hfix : (fun i => v (Equiv.swap 1 2 i)) = v :=
+  have hfix : (fun i => v (ExchangeConventions.referenceOmittedExchange i)) = v :=
     PersistenceMechanics.SelectionSymmetry.unique_minimizer_fixed cost
-      (fun w : Fin 3 → ℂ => fun i => w (Equiv.swap 1 2 i)) hcost v hmin huniq
-  exact (z2_invariant_iff v).mp (fun i => congrFun hfix i)
+      (fun w : Fin 3 → ℂ => fun i => w (ExchangeConventions.referenceOmittedExchange i)) hcost v hmin huniq
+  exact (reference_omitted_invariant_iff v).mp (fun i => congrFun hfix i)
 
 /-- **The reference column is μ–τ balanced.** -/
-theorem mu_tau_column (U : Matrix (Fin 3) (Fin 3) ℂ) (k : Fin 3) (v : Fin 3 → ℂ) (d : Fin 3 → ℂ)
+theorem balanced_rows_of_reference_pair (U : Matrix (Fin 3) (Fin 3) ℂ) (k : Fin 3) (v : Fin 3 → ℂ) (d : Fin 3 → ℂ)
     (hd : ∀ i, normSq (d i) = 1) (hcol : ∀ i, U i k = d i * v i) (hv : v 1 = v 2) :
     normSq (U 1 k) = normSq (U 2 k) := by
   rw [hcol, hcol, map_mul, map_mul, hd, hd, hv]
@@ -134,10 +121,5 @@ theorem paper_on_rule :
   simp only [PMNSIntervals.expected, PMNSIntervals.crossTerm_exact, PMNSIntervals.ruleNum]
   simp
   ring
-
-/-- The golden-angle matrix used before missed the rule: with `δ = 360°/φ` the two entries
-were enclosed in `(0.3473, 0.3478)` and `(0.3500, 0.3504)`. That version is replaced by
-`paper_on_rule`. -/
-theorem golden_angle_missed : (0.3478 : ℝ) < 0.3500 := by norm_num
 
 end PMFlavor.ReferenceFlavour

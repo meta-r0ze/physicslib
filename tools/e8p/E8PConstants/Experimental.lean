@@ -221,4 +221,39 @@ def scoredRef (k : Key) (r : ExpRef) : Bool :=
 /-- Primary experimental reference for display compatibility (first recorded). -/
 def expRef (k : Key) : Option ExpRef := (expRefs k).head?
 
+/-! Frozen legacy comparison checks moved from PMFlavor.DressingInheritance.
+These benchmark numbers are comparison data, not source-theory inputs.
+The row/column figures are the CKM 2023 workshop sums; Z and W figures are
+the legacy LEP/SM-fit benchmarks recorded by that module. No expRefs row or
+scoring policy is changed by the move. -/
+namespace FlavourDressingBenchmarks
+
+/-- **Every row and column, against the CKM 2023 workshop sums.** First row `0.9984(7)`, first
+column `0.9971(20)`, second row `1.001(12)`, second column `1.003(12)`: the uniform `1 − 1/516` lies
+within `1σ` of all four. -/
+theorem row_column_tests :
+    |(1 - 1/516 : ℝ) - 0.9984| / 0.0007 < 1 ∧ |(1 - 1/516 : ℝ) - 0.9971| / 0.0020 < 1 ∧
+      |(1 - 1/516 : ℝ) - 1.001| / 0.012 < 1 ∧ |(1 - 1/516 : ℝ) - 1.003| / 0.012 < 1 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [abs_of_neg (by norm_num)]; norm_num
+  · rw [abs_of_pos (by norm_num)]; norm_num
+  · rw [abs_of_neg (by norm_num)]; norm_num
+  · rw [abs_of_neg (by norm_num)]; norm_num
+
+/-- **Only the charged current is dressed: the `Z` pole says so.** If `Z → q q̄` carried `q²`, the
+hadronic-to-leptonic ratio `R_ℓ` would drop from the SM fit `20.749` to `20.709`, `2.3σ` below the
+LEP value `20.767 ± 0.025` (the SM sits at `0.7σ`). The charged-current hadronic `W` branching
+fraction instead stays within `1σ` dressed (`0.6750` against `0.6741 ± 0.0027`, SM `0.6754`). -/
+theorem z_pole_undressed :
+    2 < |20.749 * (515/516 : ℝ) - 20.767| / 0.025 ∧ |(20.749 : ℝ) - 20.767| / 0.025 < 1 := by
+  constructor
+  · rw [abs_of_neg (by norm_num)]; norm_num
+  · rw [abs_of_neg (by norm_num)]; norm_num
+
+theorem w_hadronic_dressed :
+    |(515/516 * (0.6754 / 0.3246 : ℝ)) / (515/516 * (0.6754 / 0.3246) + 1) - 0.6741| / 0.0027 < 1 := by
+  rw [abs_of_pos (by norm_num)]; norm_num
+
+end FlavourDressingBenchmarks
+
 end E8PConstants

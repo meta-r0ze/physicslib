@@ -28,7 +28,7 @@ theorem persists_iff_single_energy {n : Type*} (energy : n → ℝ) (v : n → �
       by_contra hn
       push Not at hn
       exact hv (funext hn)
-    exact ⟨energy j, fun i hi => ReferenceFlavour.persistent_single_frequency energy v h i j hi hj⟩
+    exact ⟨energy j, fun i hi => PMConstants.OnShell.persistent_single_frequency energy v h i j hi hj⟩
   · rintro ⟨E, hE⟩ t
     refine ⟨exp (-((E * t : ℝ) : ℂ) * I), fun i => ?_⟩
     by_cases hi : v i = 0
@@ -50,7 +50,7 @@ theorem simple_spectrum_single_slot {n : Type*} [DecidableEq n]
   · subst i; simp
   · have hi : v i = 0 := by
       by_contra hi
-      exact hij (hs (ReferenceFlavour.persistent_single_frequency energy v h i j hi hj))
+      exact hij (hs (PMConstants.OnShell.persistent_single_frequency energy v h i j hi hj))
     simp [hij, hi]
 
 /-- A fully populated state persists iff all energies coincide. -/
@@ -126,7 +126,7 @@ theorem sampled_aliasing :
           ((-t : ℤ) : ℂ) * (2 * Real.pi * I) := by push_cast; ring
       rw [he, exp_int_mul, exp_two_pi_mul_I, one_zpow]
   · intro h
-    have he := ReferenceFlavour.persistent_single_frequency
+    have he := PMConstants.OnShell.persistent_single_frequency
       (![0, 2 * Real.pi] : Fin 2 → ℝ) (fun _ => (1 : ℂ)) h 0 1 one_ne_zero one_ne_zero
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at he
     linarith [Real.pi_pos]

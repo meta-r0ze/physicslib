@@ -159,7 +159,7 @@ There is no finite complete decay list without an arity/energy cutoff:
 | Parent | Label-permitted template | Certificate or test | Further physical tests |
 | --- | --- | --- | --- |
 | Any charged lepton g | lepton h + neutrino g + antineutrino h | D `leptonic_template`, for all keys g,h. | Mass threshold, generation/flavour mapping, nonzero weak vertex. |
-| Any charged lepton g | lepton h + photon | D `radiative_template`, including different keys. | Suppression is not explained by Q/B/L; needs the current and mixing structure. |
+| Any charged lepton g | lepton h + photon | D `radiative_template`, including different keys. | [Current/mixing suppression is open in PMFlavor](../PMFlavor/TODO.md#radiative-flavour-change). |
 | Neutral electroweak direction | charged lepton + its conjugate | D `neutral_pair`. | Threshold and physical neutral-mode/vertex admission. |
 | Neutrino or antineutrino | neutral radiation plus same-sign lepton-number inventory | D test `Allowed`; no physical branch selected. | Mass eigenbasis, flavour rules and interaction. |
 | W pair | final inventory with Q = +1 or -1, B = L = 0, even fermion parity | D `charged_gauge_labels`; `allowedFinals`. | Weak vertex, colour contraction and threshold. |

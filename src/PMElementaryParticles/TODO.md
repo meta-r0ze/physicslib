@@ -10,7 +10,7 @@ and the [node-machine interface](../PMKAutomaton/TODO.md#node-machine-roadmap).
 - Certify the finite scalar kernel, full character labels, vector restriction and physical mode admission (`CatalogueSpin.positive_word_irreducible`, `restriction_intertwines`, `angular_casimir`).
 - Identify photon helicities and physical W/Z/gluon polarization spaces; generator dimensions do not count polarizations (`CatalogueGauge.colourCoordinatesEquiv`, `weakCoordinatesEquiv`).
 - Admit a scalar Higgs mode and its spin action into the catalogue (`PMConstants.Values.higgsMass`; no EP scalar-mode bridge).
-- Derive the physical generation-to-family map; reconcile omitted-class transport with the flavour reference before naming the reference pair (`TrialityWalk.key_index_table`, `reference_exchange_transport`).
+- Derive the physical generation-to-family map after sector spectra; the differing reference/clock transports are certified in PMFlavor (`TrialityWalk.key_index_table`, `ExchangeConventions.reference_transport`).
 
 ## Persistence filter
 
@@ -24,7 +24,7 @@ and the [node-machine interface](../PMKAutomaton/TODO.md#node-machine-roadmap).
 - Add spin/colour tensor contractions and nonzero native vertices to the label-only final-state filter (`CatalogueSelection.Allowed`, `allowedFinals`).
 - Derive thresholds over all physical many-body final states and stable multiplets after energies are selected (`CatalogueSelection.ThresholdStable`, `threshold_forbids_decay`).
 - Bound glue/sector-breaking amplitudes before inferring long lifetimes; key-zero conservation provides no rate bound (`FootprintNoGo.generation_preserved_iff`).
-- Explain the suppression of label-allowed flavour-radiative channels; Q/B/L do not forbid them (`CatalogueSelection.radiative_template`).
+- Consume [PMFlavor's radiative suppression result](../PMFlavor/TODO.md#radiative-flavour-change); Q/B/L alone allow the channel (`CatalogueSelection.radiative_template`).
 - Bind external states and currents to admitted decay executions, then transport partial rates (`ExternalStates`, `NativeExternal`, `CarrierTransitionOperator.substrateOperator`; upstream `JointSuccessorConstraints`).
 - Derive radiative coefficients, running law and inclusive hadronic factors now supplied to lifetime adapters (`MuonQEDLoops`, `TauBranching.branching`).
 

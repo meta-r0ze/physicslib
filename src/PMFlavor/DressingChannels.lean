@@ -16,7 +16,7 @@ Economy (no spare channel, `PMSubstrate.FinalPremises.description_minimal`) take
 dilation, so the dressing needs exactly three outlets. The substrate already has exactly three
 outlets of that kind: the `D − 1` spatial axes on which readout transfers land
 (`PMConstants.VevEvent`, `VevLedger.noiseDenominator_eq_orthogonal`), the same channels as the
-reactor angle's node conductance (`ReactorConductance`). That identification is the reading; the
+reactor angle's node conductance (`PMNSGeometry.reactor_role_form`). That identification is the reading; the
 count `3 = D − 1` is checked.
 
 **What it says about the divisor.** Three rows each lose `ε` into the three spatial channels, so

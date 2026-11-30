@@ -4,7 +4,7 @@ import PMFlavor.KronSeries
 /-!
 # The admittance network is the Kron reduction of the generation–class incidence
 
-**The shared object.** A generation is a pair of glue classes (`GenerationLink.pair_of_missing`),
+**The shared object.** A generation is a pair of glue classes (`PMAction.GenerationEncoding.occupiedClasses`),
 so there is a bipartite incidence graph: three generation vertices, three class vertices, and a
 leg from a generation to each of its two classes. Every class vertex has exactly two legs, the two
 generations that contain it (`ExchangeAxis.one_pair_through`).
@@ -38,8 +38,8 @@ open Matrix GenerationLink SubstrateLink
 def incidence : Matrix (Fin 3) (Fin 3) ℂ := of fun i c => if c = i then 0 else 1
 
 theorem incidence_mem (i c : Fin 3) :
-    incidence i c = if c ∈ pair_of_missing i then 1 else 0 := by
-  by_cases h : c = i <;> simp [incidence, pair_of_missing, h]
+    incidence i c = if c ∈ PMAction.GenerationEncoding.occupiedClasses i then 1 else 0 := by
+  by_cases h : c = i <;> simp [incidence, PMAction.GenerationEncoding.occupiedClasses, h]
 
 /-- **The substrate link is `B Bᵀ`**: a sum over shared classes of a product of two legs. -/
 theorem linkOverlap_eq_gram : linkOverlap = incidence * incidenceᵀ := by

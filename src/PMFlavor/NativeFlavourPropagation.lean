@@ -54,13 +54,13 @@ theorem packet_intertwining (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2)
     (k : Fin 3 → ℝ) (δ : ℝ) (Y : Matrix f f ℂ)
     (Ψ : Matrix (Modes (f := f)) (Fin 3) ℂ) (ρ : r → ℂ) (E : Fin 3 → ℝ)
     (he : ∀ j, WallExchange.H (momentum k) δ Y *ᵥ (fun x => Ψ x j) = (E j : ℂ) • (fun x => Ψ x j)) :
-    generator c p k δ Y * packet c Ψ ρ = packet c Ψ ρ * MassMixing.eigenMass E := by
+    generator c p k δ Y * packet c Ψ ρ = packet c Ψ ρ * PMAction.LinkExpansion.genDiag E := by
   ext q j
   have hh := encoded_eigenstate c p hp hp1 k δ Y (E j) (fun x => Ψ x j) ρ (he j)
   have hcol : (fun x => packet c Ψ ρ x j) = encode c (fun x => Ψ x j) ρ := rfl
   change (generator c p k δ Y *ᵥ (fun x => packet c Ψ ρ x j)) q = _
   rw [hcol, hh]
-  simp only [MassMixing.eigenMass, Matrix.mul_diagonal, Pi.smul_apply, smul_eq_mul]
+  simp only [PMAction.LinkExpansion.genDiag, Matrix.mul_diagonal, Pi.smul_apply, smul_eq_mul]
   rw [← congrFun hcol q, mul_comm]
 
 def frame (Ψ : Matrix (Modes (f := f)) (Fin 3) ℂ) (ρ : r → ℂ) (U : FlavourCurrent.M) :=
@@ -85,20 +85,19 @@ variable (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2) (k : Fin 3 → ℝ) (δ : ℝ)
 include hp hp1 he
 
 theorem frame_intertwining (U : FlavourCurrent.M) (hU : U * Uᴴ = 1) :
-    generator c p k δ Y * frame c Ψ ρ U = frame c Ψ ρ U * MassMixing.mass U E := by
+    generator c p k δ Y * frame c Ψ ρ U = frame c Ψ ρ U * PMAction.FlavourEvolution.hamiltonian U E := by
   have h := packet_intertwining c p hp hp1 k δ Y Ψ ρ E he
   have hl : Uᴴ * U = 1 := mul_eq_one_comm.mp hU
-  simp only [frame, MassMixing.mass]
+  simp only [frame, PMAction.FlavourEvolution.hamiltonian]
   rw [← Matrix.mul_assoc, h]
-  simp only [Matrix.mul_assoc, ← Matrix.mul_assoc Uᴴ U, hl, one_mul]
+  simp only [PMAction.LinkExpansion.genDiag,Matrix.mul_assoc, ← Matrix.mul_assoc Uᴴ U, hl, one_mul]
 
 
 theorem evolution_intertwining (U : FlavourCurrent.M) (hU : U * Uᴴ = 1) (t : ℝ) :
     evolve (r := r) c p k δ Y t * frame c Ψ ρ U = frame c Ψ ρ U * PMAction.FlavourEvolution.evolution U E t := by
-  have h := RectangularEvolution.scaled (generator c p k δ Y) (MassMixing.mass U E)
+  have h := RectangularEvolution.scaled (generator c p k δ Y) (PMAction.FlavourEvolution.hamiltonian U E)
     (frame c Ψ ρ U) (frame_intertwining c p hp hp1 k δ Y Ψ ρ E he U hU)
     (((-t : ℝ) : ℂ) * Complex.I)
-  rw [show MassMixing.mass U E = PMAction.FlavourEvolution.hamiltonian U E from rfl] at h
   rwa [← PMAction.FlavourEvolution.equals_exponential U E hU t] at h
 
 theorem compressed_evolution (hΨ : Ψᴴ * Ψ = 1) (hρ : ∑ j, star (ρ j) * ρ j = 1)

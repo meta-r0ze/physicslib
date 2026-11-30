@@ -1,3 +1,4 @@
+import PMFlavor.ExchangeConventions
 import PMFlavor.Mixing
 import PMFlavor.CKM
 import PMFlavor.FlavourInvariants
@@ -9,7 +10,7 @@ import PMFlavor.FlavourConstants
 import PMFlavor.GoldenGeometry
 import PMFlavor.SixHundredCell
 import PMFlavor.PMNSGeometry
-import PMFlavor.SharedWeakMixing
+import PMFlavor.ClockRatioIdentity
 import PMFlavor.UnitarityTriangle
 import PMFlavor.JarlskogReview
 import PMFlavor.CPPhases
@@ -61,7 +62,6 @@ import PMFlavor.ChordBranch
 import PMFlavor.FlavourCoherence
 import PMFlavor.WolfensteinOctant
 import PMFlavor.CabibboDressing
-import PMFlavor.ReactorConductance
 import PMFlavor.ExchangeAxis
 import PMFlavor.ExchangeChirality
 import PMFlavor.TransferGraph

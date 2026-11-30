@@ -26,12 +26,12 @@ theorem ratio_window : 0.9789 < pmJ / pm3J ∧ pmJ / pm3J < 0.9823 := by
   · rw [lt_div_iff₀ hp]; nlinarith
   · rw [div_lt_iff₀ hp]; nlinarith
 
-def geoNoEta : ℝ := ((1 + Real.sqrt 5) / 2) ^ 2 * (2 * (172 - 5) / (32 ^ 3 * 5 * 172))
+def geoNoEta : ℝ := FlavourConstants.φ ^ 2 * (2 * (172 - 5) / (32 ^ 3 * 5 * 172))
 
 theorem eta_not_the_fix : 3.1028e-5 < geoNoEta ∧ geoNoEta < 3.1031e-5 := by
   have h1 : (2.236067 : ℝ) < Real.sqrt 5 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
   have h2 : Real.sqrt 5 < (2.236068 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
-  unfold geoNoEta
+  unfold geoNoEta FlavourConstants.φ
   constructor <;> nlinarith [h1, h2]
 
 /-- The Jarlskog quartet is invariant under independent unit phases on rows

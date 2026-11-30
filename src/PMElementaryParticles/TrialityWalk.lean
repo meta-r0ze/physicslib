@@ -41,8 +41,8 @@ readings agree. A nonzero two-by-two coupling would change the generation;
 it cannot be inferred from the within-class chirality flip.
 
 Flavour is read only. GenerationLink uses an omitted-class index and its
-residual exchange is 1 with 2. ReferenceFlavour.reference_z2_balance assumes
-that exchange on a unique least-cost reference; mu_tau_column also assumes
+residual exchange is 1 with 2. ReferenceFlavour.reference_omitted_pair_balance assumes
+that exchange on a unique least-cost reference; balanced_rows_of_reference_pair also assumes
 the charged-lepton basis identification. EP placed channels omit native
 classes in order (2,0,1). Under that common
 class transport the raw clock exchange is 0 with 1 on omitted classes,

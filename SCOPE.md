@@ -64,7 +64,7 @@ the text. Each appears once here; the owning TODO links back to this table.
 | The weak `SU(2)` on the sign pair. Colour and the hypercharge direction are derived (`PMConstants.ReferenceAxis.axis_stabilizer`, `bl_unique`); the sign flip is the only move between the two carriers on an axis (`CarrierActions.same_axis_iff`), but that the action on the pair is the continuous `SU(2)` is not proved | `PMConstants.PacketGaugeActions` | Weak action on the packet, the weak ledger |
 | Refresh stiffness is counted per unit of conserved charge, not per unit of packet trace form | `PMConstants.GeneratorNormalization` | The generator normalization, the mixing value, `g` and `g′` |
 | The link transport form `θ = (g/2)W·σ + (g′/2)Y B`. The link charge `Y = 1` is derived (`LinkMass.link_charge_one`, `thetaY_one`); the transport form itself is not | `PMConstants.LinkMass` | W and Z masses from the inter-sector link |
-| The flavour aperture and forward-composition premises | `PMFlavor.HalfTurnAperture`, `PMFlavor.TransferAmplitude`, `PMFlavor.ConductionRule` | `s12`, `s13`, `|V_cb|` candidates and the completion-order choice |
+| The flavour comparison forms, aperture/forward composition, and reference-column, basis and CP-orientation readouts | `PMFlavor.CKM`, `PMNS`, `HalfTurnAperture`, `TransferAmplitude`, `ConductionRule`, `ReferenceFlavour.reference_omitted_pair_balance` | Conditional CKM/PMNS comparisons. Reference-cost invariance and uniqueness, the physical row/column map and the negative-sine branch are not selected by the native walk; the reference-only pair is not the raw clock pair. |
 
 Three former rows are now narrower or derived. The link's unit hypercharge is a consequence of the
 carriers (`CarrierRepresentation.carrierCharges_yukawa` with `carrierCharges_eq_standard`, read as
@@ -100,7 +100,7 @@ conditional mathematical tests, not physical clock identifications.
 *derivable* iff the relevant symmetry is **discrete** and its cost forces a **unique
 minimizer** (`unique_minimizer_fixed`). Discrete examples that close this way:
 sector exchange (`SectorExchange`), the μ–τ balance
-(`ReferenceFlavour.reference_z2_balance`), the uniform law (`LawSelection`).
+(`ReferenceFlavour.reference_omitted_pair_balance`), the uniform law (`LawSelection`).
 Continuous symmetries (the CP-sign phase conjugation,
 `ReferenceSelection.invariant_cost_tie`) provably tie and need a symmetry-breaking
 input.

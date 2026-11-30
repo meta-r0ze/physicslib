@@ -13,9 +13,9 @@ With the standard parametrization (`V_ud = c₁₂c₁₃`, `V_ub* = s₁₃ e^{
 
   `ρ̄ + iη̄ = c₁₂ s₁₃ e^{iδ} / (s₂₃ (P + R e^{iδ}))`,
 
-so with `D = P² + 2PR cos δ + R²`:
+so with `apexDenominator = P² + 2PR cos δ + R²`:
 
-  `ρ̄ = c₁₂ s₁₃ (P cos δ + R) / (s₂₃ D)`,  `η̄ = c₁₂ s₁₃ P sin δ / (s₂₃ D)`.
+  `ρ̄ = c₁₂ s₁₃ (P cos δ + R) / (s₂₃ apexDenominator)`,  `η̄ = c₁₂ s₁₃ P sin δ / (s₂₃ apexDenominator)`.
 
 * `zbar_eq`: the closed form equals the PDG ratio `−V_ud V_ub*/(V_cd V_cb*)` on `Wolfenstein.matrix`.
 * `rhoBar_bounds`, `etaBar_bounds`, `wA_tight`: enclosures narrow enough for e8p's σ.
@@ -29,13 +29,13 @@ open CKM Wolfenstein ComplexConjugate
 def P : ℝ := s12 * c23
 /-- `R = c₁₂ s₂₃ s₁₃`. -/
 def R : ℝ := c12 * s23 * s13
-/-- `D = |P + R e^{iδ}|²`. -/
-def D : ℝ := P ^ 2 + 2 * P * R * Real.cos δ + R ^ 2
+/-- `apexDenominator = |P + R e^{iδ}|²`. -/
+def apexDenominator : ℝ := P ^ 2 + 2 * P * R * Real.cos δ + R ^ 2
 
 /-- Barred `ρ̄`. -/
-def rhoBar : ℝ := c12 * s13 * (P * Real.cos δ + R) / (s23 * D)
+def rhoBar : ℝ := c12 * s13 * (P * Real.cos δ + R) / (s23 * apexDenominator)
 /-- Barred `η̄`. -/
-def etaBar : ℝ := c12 * s13 * P * Real.sin δ / (s23 * D)
+def etaBar : ℝ := c12 * s13 * P * Real.sin δ / (s23 * apexDenominator)
 
 lemma add_bounds {a b la ua lb ub : ℝ} (ha : la < a ∧ a < ua) (hb : lb < b ∧ b < ub) :
     la + lb < a + b ∧ a + b < ua + ub := ⟨by linarith [ha.1, hb.1], by linarith [ha.2, hb.2]⟩
@@ -59,17 +59,17 @@ theorem R_bounds : (0.0001452 : ℝ) < R ∧ R < 0.0001453 := by
   have h2 := mul_bounds (by norm_num) (by norm_num) h1 s13_bounds
   unfold R; constructor <;> nlinarith [h2.1, h2.2]
 
-theorem D_bounds : (0.0502929 : ℝ) < D ∧ D < 0.0502939 := by
+theorem apexDenominator_bounds : (0.0502929 : ℝ) < apexDenominator ∧ apexDenominator < 0.0502939 := by
   have hP := P_bounds; have hR := R_bounds
   have pp := mul_bounds (by norm_num) (by norm_num) hP hP
   have pr := mul_bounds (by norm_num) (by norm_num) hP hR
   have prc := mul_bounds (by norm_num) (by norm_num) pr cosδ_bounds
   have rr := mul_bounds (by norm_num) (by norm_num) hR hR
-  unfold D
+  unfold apexDenominator
   constructor <;> nlinarith [pp.1, pp.2, prc.1, prc.2, rr.1, rr.2]
 
-theorem den_bounds : (0.0020774 : ℝ) < s23 * D ∧ s23 * D < (0.0020776 : ℝ) := by
-  have h := mul_bounds (by norm_num) (by norm_num) s23_bounds D_bounds
+theorem den_bounds : (0.0020774 : ℝ) < s23 * apexDenominator ∧ s23 * apexDenominator < (0.0020776 : ℝ) := by
+  have h := mul_bounds (by norm_num) (by norm_num) s23_bounds apexDenominator_bounds
   constructor <;> nlinarith [h.1, h.2]
 
 theorem etaNum_bounds :
@@ -132,23 +132,23 @@ theorem m10 : matrix 1 0 = -((s12 * c23 : ℝ) : ℂ) -
     ((c12 * s23 * s13 : ℝ) : ℂ) * Complex.exp ((δ : ℂ) * Complex.I) := by
   unfold matrix; simp [ckm]
 
-theorem D_pos : 0 < D := by linarith [D_bounds.1]
+theorem D_pos : 0 < apexDenominator := by linarith [apexDenominator_bounds.1]
 
 theorem key_re : (P * Real.cos δ + R) * (P + R * Real.cos δ) - (P * Real.sin δ) * (R * Real.sin δ) =
-    Real.cos δ * D := by
-  unfold D; linear_combination (-(P * R)) * Real.cos_sq_add_sin_sq δ
+    Real.cos δ * apexDenominator := by
+  unfold apexDenominator; linear_combination (-(P * R)) * Real.cos_sq_add_sin_sq δ
 
 theorem key_im : (P * Real.cos δ + R) * (R * Real.sin δ) + (P * Real.sin δ) * (P + R * Real.cos δ) =
-    Real.sin δ * D := by
-  unfold D; ring
+    Real.sin δ * apexDenominator := by
+  unfold apexDenominator; ring
 
 /-- Real part: `s₂₃c₁₃ (ρ̄ X − η̄ Y) = −c₁₂c₁₃s₁₃ cos δ`, with `V_cd = X + iY`. -/
 theorem re_part : s23 * c13 * (rhoBar * (-(P + R * Real.cos δ)) - etaBar * (-(R * Real.sin δ))) =
     -(c12 * c13 * s13 * Real.cos δ) := by
   have hs23 : s23 ≠ 0 := ne_of_gt s23_pos
-  have hD : D ≠ 0 := ne_of_gt D_pos
+  have hD : apexDenominator ≠ 0 := ne_of_gt D_pos
   have e : rhoBar * (-(P + R * Real.cos δ)) - etaBar * (-(R * Real.sin δ)) =
-      -(c12 * s13 / (s23 * D)) * ((P * Real.cos δ + R) * (P + R * Real.cos δ) -
+      -(c12 * s13 / (s23 * apexDenominator)) * ((P * Real.cos δ + R) * (P + R * Real.cos δ) -
         (P * Real.sin δ) * (R * Real.sin δ)) := by
     unfold rhoBar etaBar; ring
   rw [e, key_re]; field_simp
@@ -157,9 +157,9 @@ theorem re_part : s23 * c13 * (rhoBar * (-(P + R * Real.cos δ)) - etaBar * (-(R
 theorem im_part : s23 * c13 * (rhoBar * (-(R * Real.sin δ)) + etaBar * (-(P + R * Real.cos δ))) =
     -(c12 * c13 * s13 * Real.sin δ) := by
   have hs23 : s23 ≠ 0 := ne_of_gt s23_pos
-  have hD : D ≠ 0 := ne_of_gt D_pos
+  have hD : apexDenominator ≠ 0 := ne_of_gt D_pos
   have e : rhoBar * (-(R * Real.sin δ)) + etaBar * (-(P + R * Real.cos δ)) =
-      -(c12 * s13 / (s23 * D)) * ((P * Real.cos δ + R) * (R * Real.sin δ) +
+      -(c12 * s13 / (s23 * apexDenominator)) * ((P * Real.cos δ + R) * (R * Real.sin δ) +
         (P * Real.sin δ) * (P + R * Real.cos δ)) := by
     unfold rhoBar etaBar; ring
   rw [e, key_im]; field_simp

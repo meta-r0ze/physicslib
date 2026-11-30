@@ -11,7 +11,7 @@ supplied matrix. This module **derives** the link from the substrate's own glue
 structure and shows the resulting spectrum is forced.
 
 **The link is the generation overlap.** A generation is one of the three unordered
-pairs of nontrivial glue classes (`GenerationLink.pair_of_missing`). Two
+pairs of nontrivial glue classes (`PMAction.GenerationEncoding.occupiedClasses`). Two
 generations are coupled through the classes they share. The natural substrate
 linking matrix therefore counts overlaps,
 
@@ -48,11 +48,11 @@ open Matrix GenerationLink SpectralGapOrder RelativeFrameCost
 /-- **The substrate generation link**: the number of glue classes two generations
 share. Every entry is an intersection cardinality of substrate glue classes. -/
 def linkOverlap : Matrix (Fin 3) (Fin 3) ℂ :=
-  of fun i j => ((pair_of_missing i ∩ pair_of_missing j).card : ℂ)
+  of fun i j => ((PMAction.GenerationEncoding.occupiedClasses i ∩ PMAction.GenerationEncoding.occupiedClasses j).card : ℂ)
 
 /-- Diagonal entries are two: a generation shares both its own classes. -/
 theorem linkOverlap_diag (i : Fin 3) : linkOverlap i i = 2 := by
-  simp [linkOverlap, pair_of_missing]
+  simp [linkOverlap, PMAction.GenerationEncoding.occupiedClasses]
 
 /-- Off-diagonal entries are one: two distinct generations share exactly one class
 (`GenerationLink.share_one`). -/

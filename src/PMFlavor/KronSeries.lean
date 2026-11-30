@@ -34,7 +34,7 @@ theorem vub_from_kron (Z : ℝ) :
   simp only [one_div_one_div]
   congr 1; ring
 
-theorem vub_is_kron : 1 / (1 / (1 / CKM.αinv) + 1 / (1 / CKM.αinv) + 1 / (1 / Real.pi)) =
+theorem vub_is_kron : 1 / (1 / (1 / PMSubstrate.geometricIndex) + 1 / (1 / PMSubstrate.geometricIndex) + 1 / (1 / Real.pi)) =
     CKM.s13 := by
   rw [vub_from_kron]; rfl
 

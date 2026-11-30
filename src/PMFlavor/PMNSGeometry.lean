@@ -10,51 +10,71 @@ the atmospheric angle is a maximal bisection dilated by the bulk strain of the
 The CP sign and octant are retained as explicit branch choices.
 -/
 
+/-!
+
+# The reactor angle as a node conductance into the spatial axes
+
+The PMNS reactor angle is written `sin²θ₁₃ = (σ − χ)/α⁻¹`. Its pieces are E8 quantities with
+established readings:
+* `α = 1/Z_geo` is the node admittance in units of one open channel (`PMSubstrate.causalCoupling`),
+  and a node's through weight is its conductance in those units
+  (`PMConstants.HandoffAdmittance.node_current`, Landauer's relation derived from the two streams);
+* `σ − χ = D − 1` are the spatial axes (`PMConstants.VevLedger.noiseDenominator_eq_orthogonal`),
+  the axes on which readout events occur (`PMConstants.VevEvent`).
+
+**Construction (candidate formula).** Premises named: the outlets are the `D − 1` spatial-axis
+labels, and the mixing probability is read as a conductance (Landauer). A transfer through the node
+into those channels in parallel (admittances add, `PMSubstrate.ProtocolToll`) then has probability
+`(D − 1)/Z_geo`. A lepton-axis state is the node passage itself (`NodeElimination`, Landauer), so its
+path has no boundary to cross, unlike the quark path of `VubSeriesPath`, which enters and leaves the
+node. The outlet count is the dressing's (`DressingChannels`: three spatial axes); deriving both from
+one count is open (PMFlavor TODO). The comparison with data is in e8p (`E8PConstants.FlavourPulls.reactor_pull`).
+-/
+
 noncomputable section
 namespace PMFlavor.PMNSGeometry
 
 open PMFlavor
 
 /-- Active bulk capacity basin `ν+σ`. -/
-def capacityBasin : ℕ := FlavourInvariants.nu + FlavourInvariants.sigma
+def capacityBasin : ℕ := PMSubstrate.E8Values.nu + PMSubstrate.E8Values.sigma
 
 theorem capacityBasin_eq : capacityBasin = 21 := by
-  norm_num [capacityBasin, FlavourInvariants.nu_eq, FlavourInvariants.sigma_eq]
+  norm_num [capacityBasin, PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.sigma_eq]
 
 /-- Bare two-channel bisection. -/
-def bareBisection : ℝ := 1 / FlavourInvariants.chi
+def bareBisection : ℝ := 1 / PMSubstrate.E8Values.chi
 
 /-- Bulk strain carried by the capacity basin. -/
 def bulkStrain : ℝ := Real.pi / capacityBasin
 
 /-- Dressed atmospheric squared sine. -/
-def atmosSineSq : ℝ := bareBisection * (1 + bulkStrain)
 
-theorem atmosSineSq_eq : atmosSineSq = PMNS.sineSquared 1 := by
-  unfold atmosSineSq bareBisection bulkStrain capacityBasin
-  rw [FlavourInvariants.chi_eq, FlavourInvariants.nu_eq, FlavourInvariants.sigma_eq]
+theorem atmospheric_role_form : PMNS.sineSquared 1 = bareBisection * (1 + bulkStrain) := by
+  unfold bareBisection bulkStrain capacityBasin
+  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.sigma_eq]
   simp [PMNS.sineSquared]
   ring
 
 /-- The bulk strain puts the atmospheric angle in the upper octant. -/
-theorem atmos_upper_octant : (1 / 2 : ℝ) < atmosSineSq := by
-  unfold atmosSineSq bareBisection bulkStrain capacityBasin
-  rw [FlavourInvariants.chi_eq, FlavourInvariants.nu_eq, FlavourInvariants.sigma_eq]
+theorem atmos_upper_octant : (1 / 2 : ℝ) < PMNS.sineSquared 1 := by
+  rw [atmospheric_role_form]
+  unfold bareBisection bulkStrain capacityBasin
+  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.sigma_eq]
   norm_num
   nlinarith [Real.pi_pos]
 
 /-- Colour-sector remainder `σ−χ`. -/
-def colourRemainder : ℕ := FlavourInvariants.sigma - FlavourInvariants.chi
+def colourRemainder : ℕ := PMSubstrate.E8Values.sigma - PMSubstrate.E8Values.chi
 
 theorem colourRemainder_eq : colourRemainder = 3 := by
-  norm_num [colourRemainder, FlavourInvariants.sigma_eq, FlavourInvariants.chi_eq]
+  norm_num [colourRemainder, PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
 
 /-- Reactor (colour cross-talk) squared sine. -/
-def reactorSineSq : ℝ := colourRemainder / CKM.αinv
 
-theorem reactorSineSq_eq : reactorSineSq = PMNS.sineSquared 2 := by
-  unfold reactorSineSq colourRemainder
-  rw [FlavourInvariants.sigma_eq, FlavourInvariants.chi_eq]
+theorem reactor_role_form : PMNS.sineSquared 2 = colourRemainder / PMSubstrate.geometricIndex := by
+  unfold colourRemainder
+  rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
   simp [PMNS.sineSquared]
 
 /-- Atmospheric octant. -/

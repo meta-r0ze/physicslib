@@ -13,7 +13,7 @@ open Matrix PMAction PMAction.NativeFlavourWall NativeFlavourCurrent
 open scoped Kronecker
 
 def link (Uu Ud : FlavourCurrent.M) (mu md : Fin 3 → ℝ) : Matrix F F ℂ :=
-  fromBlocks (MassMixing.mass Uu mu) 0 0 (MassMixing.mass Ud md)
+  fromBlocks (PMAction.FlavourEvolution.hamiltonian Uu mu) 0 0 (PMAction.FlavourEvolution.hamiltonian Ud md)
 def spectrum (mu md : Fin 3 → ℝ) : F → ℝ := Sum.elim mu md
 
 theorem link_hermitian (Uu Ud : FlavourCurrent.M) (mu md : Fin 3 → ℝ) :
@@ -22,7 +22,7 @@ theorem link_hermitian (Uu Ud : FlavourCurrent.M) (mu md : Fin 3 → ℝ) :
     (MassMixing.mass_hermitian Ud md).eq]
 
 private theorem mass_diagonal (U : FlavourCurrent.M) (m : Fin 3 → ℝ) (hU : U * Uᴴ = 1) :
-    Uᴴ * MassMixing.mass U m * U = MassMixing.eigenMass m := by
+    Uᴴ * PMAction.FlavourEvolution.hamiltonian U m * U = PMAction.LinkExpansion.genDiag m := by
   rw [Matrix.mul_assoc, MassMixing.diagonalizes U m hU, ← Matrix.mul_assoc,
     mul_eq_one_comm.mp hU, Matrix.one_mul]
 
@@ -34,7 +34,7 @@ theorem diagonalizes_link (Uu Ud : FlavourCurrent.M) (mu md : Fin 3 → ℝ)
     fromBlocks_multiply, mul_zero, zero_mul, add_zero, zero_add, mass_diagonal Uu mu hu,
     mass_diagonal Ud md hd]
   ext i j
-  cases i <;> cases j <;> simp [MassMixing.eigenMass, spectrum, diagonal_apply, fromBlocks]
+  cases i <;> cases j <;> simp [PMAction.LinkExpansion.genDiag, spectrum, diagonal_apply, fromBlocks]
 
 variable (c : Fin 3) {r : Type*} [Fintype r] [DecidableEq r]
 

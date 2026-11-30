@@ -34,7 +34,7 @@ open Matrix RelativeFrameCost TransferWorkLaw
 theorem workPrice_pos_of_transfer (phase : Fin 3 → ℂ) (B : Matrix (Fin 3) (Fin 3) ℂ) (g : ℝ)
     (hg : 0 < g) (h01 : g ≤ gap phase 0 1) (h02 : g ≤ gap phase 0 2)
     (h12 : g ≤ gap phase 1 2) (hW : 0 < totalWeight B) :
-    0 < workPrice phase B := by
+    0 < frameCost (Matrix.diagonal phase) B := by
   have h := min_cost_is_min_gap phase B g h01 h02 h12
   have hgt : 0 < g * totalWeight B / 12 := by positivity
   linarith
@@ -54,7 +54,7 @@ exactly the zero-weight policy, so `zero_weight_minimum` is isolated. -/
 theorem zero_is_only_free_route (phase : Fin 3 → ℂ) (B : Matrix (Fin 3) (Fin 3) ℂ) (g : ℝ)
     (hg : 0 < g) (h01 : g ≤ gap phase 0 1) (h02 : g ≤ gap phase 0 2)
     (h12 : g ≤ gap phase 1 2) :
-    workPrice phase B = 0 ↔ totalWeight B ≤ 0 := by
+    frameCost (Matrix.diagonal phase) B = 0 ↔ totalWeight B ≤ 0 := by
   constructor
   · intro hz
     by_contra hpos

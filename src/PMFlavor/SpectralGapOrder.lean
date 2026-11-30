@@ -280,7 +280,7 @@ energy list, not a free input. -/
 theorem route_is_tightest_adjacent (e : Fin 3 → ℝ) (t : ℝ) (B : M) (ht : 0 < t)
     (h01 : e 0 < e 1) (h12 : e 1 < e 2) (hband : t * (e 2 - e 0) ≤ Real.pi)
     (hsplit : splitting e t 0 1 < splitting e t 1 2)
-    (hmin : workPrice (eigenphase e t) B
+    (hmin : frameCost (Matrix.diagonal (eigenphase e t)) B
         = gap (eigenphase e t) 0 1 * totalWeight B / 12) :
     pairWeight B 1 2 = 0 ∧ pairWeight B 0 2 = 0 := by
   have hb := branch e t ht.le (le_of_lt h01) (le_of_lt h12) hband
@@ -293,7 +293,7 @@ theorem route_is_tightest_adjacent (e : Fin 3 → ℝ) (t : ℝ) (B : M) (ht : 0
 theorem route_is_tightest_adjacent' (e : Fin 3 → ℝ) (t : ℝ) (B : M) (ht : 0 < t)
     (h01 : e 0 < e 1) (h12 : e 1 < e 2) (hband : t * (e 2 - e 0) ≤ Real.pi)
     (hsplit : splitting e t 1 2 < splitting e t 0 1)
-    (hmin : workPrice (eigenphase e t) B
+    (hmin : frameCost (Matrix.diagonal (eigenphase e t)) B
         = gap (eigenphase e t) 1 2 * totalWeight B / 12) :
     pairWeight B 0 1 = 0 ∧ pairWeight B 0 2 = 0 := by
   have hb := branch e t ht.le (le_of_lt h01) (le_of_lt h12) hband
@@ -303,7 +303,7 @@ theorem route_is_tightest_adjacent' (e : Fin 3 → ℝ) (t : ℝ) (B : M) (ht : 
   have ht' : totalWeight B = pairWeight B 1 2 + pairWeight B 0 1 + pairWeight B 0 2 := by
     show pairWeight B 0 1 + pairWeight B 0 2 + pairWeight B 1 2 = _
     ring
-  have hw' : 12 * workPrice (eigenphase e t) B
+  have hw' : 12 * frameCost (Matrix.diagonal (eigenphase e t)) B
       = gap (eigenphase e t) 1 2 * pairWeight B 1 2
         + gap (eigenphase e t) 0 1 * pairWeight B 0 1
         + gap (eigenphase e t) 0 2 * pairWeight B 0 2 := by
@@ -321,7 +321,7 @@ price bound has no `(0,2)` transfer amplitude at all. -/
 theorem route_extreme_amplitude_vanishes (e : Fin 3 → ℝ) (t : ℝ) (B : M) (ht : 0 < t)
     (h01 : e 0 < e 1) (h12 : e 1 < e 2) (hband : t * (e 2 - e 0) ≤ Real.pi)
     (hsplit : splitting e t 0 1 < splitting e t 1 2)
-    (hmin : workPrice (eigenphase e t) B
+    (hmin : frameCost (Matrix.diagonal (eigenphase e t)) B
         = gap (eigenphase e t) 0 1 * totalWeight B / 12) :
     Complex.normSq (B 0 2) = 0 ∧ Complex.normSq (B 2 0) = 0 := by
   have h := route_is_tightest_adjacent e t B ht h01 h12 hband hsplit hmin
@@ -419,7 +419,7 @@ zero and weight on that pair is unpriced. The cost side cannot separate the two
 members of a degenerate doublet — `GenerationLink.light_mixing_free` re-derived
 from the price. -/
 theorem doublet_free (e : Fin 3 → ℝ) (t : ℝ) (hdeg : e 1 = e 2) (c s : ℝ) :
-    workPrice (eigenphase e t) (rot12 c s) = 0 := by
+    frameCost (Matrix.diagonal (eigenphase e t)) (rot12 c s) = 0 := by
   show frameCost (diagonal (eigenphase e t)) (rot12 c s) = 0
   rw [plane_cost12, degenerate_route_free e t 1 2 hdeg]
   ring
@@ -427,7 +427,7 @@ theorem doublet_free (e : Fin 3 → ℝ) (t : ℝ) (hdeg : e 1 = e 2) (c s : ℝ
 /-- At a degenerate doublet the price cannot rank the doublet against an aligned
 frame: both are zero. -/
 theorem doublet_price_tie (e : Fin 3 → ℝ) (t : ℝ) (hdeg : e 1 = e 2) (c s : ℝ) :
-    workPrice (eigenphase e t) (rot12 c s) = workPrice (eigenphase e t) (rot12 1 0) := by
+    frameCost (Matrix.diagonal (eigenphase e t)) (rot12 c s) = frameCost (Matrix.diagonal (eigenphase e t)) (rot12 1 0) := by
   rw [doublet_free e t hdeg c s, doublet_free e t hdeg 1 0]
 
 /-! ## The gaps are not three free numbers -/

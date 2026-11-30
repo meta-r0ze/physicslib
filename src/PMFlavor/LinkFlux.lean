@@ -1,3 +1,4 @@
+import PMFlavor.ExchangeConventions
 import PMFlavor.LinkKronComparison
 import PMKAutomaton.Interface
 
@@ -23,7 +24,7 @@ its wall (`legA`: `u` on one wall, `ū` on the other, moduli free):
   wall to a leg on the other, so every one of the six legs contributes the same `ū`.
 * `wall_swap_conj`, `flux_swapped`: exchanging the wall names (the other balanced convention of
   `GenerationWalls`) conjugates every leg, so the flux becomes `u⁶` and `J → −J`.
-* `swap_reverses_orientation`: the `μ`–`τ` swap (`1 ↔ 2` on generations and classes) maps every
+* `reference_omitted_exchange_reverses_orientation`: the reference omitted-class swap (`1 ↔ 2` on generations and classes) maps every
   leg to the other wall (the `v = 0` case of `ExchangeChirality.swap_reverses_side`). So a phase pattern invariant under the residual `Z₂` of
   `GenerationBreaking` has flux equal to its conjugate, a real flux, and conserves CP.
 
@@ -124,11 +125,11 @@ theorem flux_swapped (m : Fin 3 → Fin 3 → ℝ) (u : ℂ) :
         ((m 2 1 : ℂ) * m 0 1 / ((m 2 1 : ℂ) + m 0 1)) * u ^ 6 := by
   rw [flux_cyclic, Complex.conj_conj]
 
-/-- **The `μ`–`τ` swap reverses the incidence orientation**: it puts every leg on the other wall.
+/-- **The reference omitted-class swap reverses the incidence orientation**: it puts every leg on the other wall.
 A phase pattern invariant under it therefore has a real flux. -/
-theorem swap_reverses_orientation :
+theorem reference_omitted_exchange_reverses_orientation :
     ∀ g c : Fin 3, g ≠ c →
-      side (Equiv.swap 1 2 g) (Equiv.swap 1 2 c) = !side g c := by
+      side (ExchangeConventions.referenceOmittedExchange g) (ExchangeConventions.referenceOmittedExchange c) = !side g c := by
   decide
 
 /-! ## The real network's shared zero mode -/

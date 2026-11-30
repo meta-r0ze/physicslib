@@ -1,3 +1,4 @@
+import PMAction.GenerationEncoding
 import PMAction.Generations
 import PMSubstrate.ChannelSymmetry
 import Mathlib.LinearAlgebra.Matrix.Hermitian
@@ -12,7 +13,7 @@ permute the three classes as `S₃` (`ChannelSymmetry.hada_class`, `flip_class`)
 
 **Item 1: the generation carrier and its primitive transitions.**
 * In this candidate model a generation is the pair of classes it uses. Equivalently, it is the one class it omits
-  (`pair_of_missing`), so the generation label lives in `Fin 3`.
+  (`PMAction.GenerationEncoding.occupiedClasses`), so the generation label lives in `Fin 3`.
 * A primitive generation transition replaces one class of the pair. `share_one`: any two distinct
   generations share exactly one class, so every generation is one primitive step from every other
   (the complete graph on three generations).
@@ -37,6 +38,10 @@ of the finite pair classification alone.
 So the symmetric update selects the structure (one distinct generation unmixed with a degenerate
 pair). The observed light-sector mixing, the `V_cb`/`V_ub` entries and the light mass splitting all
 require `S₃` breaking. The supplied CKM/PMNS formulas are not derived here.
+
+The historical heavy/light names in this model denote the distinguished
+and sum-zero eigenspaces. For arbitrary complex a,b they prove no physical
+energy ordering. No observed generation is identified by these names.
 -/
 
 noncomputable section
@@ -46,27 +51,26 @@ open Matrix
 /-! ## Item 1 -/
 
 /-- The generation omitting class `c`: its two classes. -/
-def pair_of_missing (c : Fin 3) : Finset (Fin 3) := Finset.univ.erase c
 
-theorem pair_card (c : Fin 3) : (pair_of_missing c).card = 2 := by
+theorem pair_card (c : Fin 3) : (PMAction.GenerationEncoding.occupiedClasses c).card = 2 := by
   fin_cases c <;> decide
 
 /-- The three generations are exactly the three pairs of distinct classes. -/
 theorem pairs_are_generations :
-    (∀ s : Finset (Fin 3), s.card = 2 → ∃ c, pair_of_missing c = s) ∧
-      Function.Injective pair_of_missing := by
+    (∀ s : Finset (Fin 3), s.card = 2 → ∃ c, PMAction.GenerationEncoding.occupiedClasses c = s) ∧
+      Function.Injective PMAction.GenerationEncoding.occupiedClasses := by
   decide
 
 /-- **Every two generations are one primitive step apart.** -/
 theorem share_one (c d : Fin 3) (h : c ≠ d) :
-    (pair_of_missing c ∩ pair_of_missing d).card = 1 := by
+    (PMAction.GenerationEncoding.occupiedClasses c ∩ PMAction.GenerationEncoding.occupiedClasses d).card = 1 := by
   revert c d; decide
 
 /-- Class permutations act on generations through the missing class. -/
 theorem act_pair (σ : Equiv.Perm (Fin 3)) (c : Fin 3) :
-    (pair_of_missing c).map σ.toEmbedding = pair_of_missing (σ c) := by
+    (PMAction.GenerationEncoding.occupiedClasses c).map σ.toEmbedding = PMAction.GenerationEncoding.occupiedClasses (σ c) := by
   ext x
-  simp [pair_of_missing]
+  simp [PMAction.GenerationEncoding.occupiedClasses]
 
 /-! ## Items 2–3 -/
 

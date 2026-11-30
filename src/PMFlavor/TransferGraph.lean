@@ -1,3 +1,4 @@
+import PMFlavor.ExchangeConventions
 import PMFlavor.ExchangeChirality
 import PersistenceMechanics.InformationTransfer
 
@@ -21,7 +22,7 @@ reference-free label state.
   reference's class (`ExchangeAxis.vector_free`, `spinor_ne`). So exactly one transfer (through `0`,
   label states `1` and `2`) stays inside the maintenance cycle; the other two change the channel type
   and cross the reference node, by two legs each (`LinkKronComparison.two_leg_from_incidence`).
-* `node_walls_opposite`, `swap_flips_wall`: the two node-crossing classes sit on opposite walls of the
+* `node_walls_opposite`, `reference_omitted_exchange_flips_wall`: the two node-crossing classes sit on opposite walls of the
   reference-free label state (`ExchangeChirality.free_generation_split`), and the class swap fixing
   the reference exchanges them while flipping the wall.
 * `three_types`: the data a one-wall current can see, (in-cycle?, wall), separate all three
@@ -43,8 +44,8 @@ promotion `0` and `1`, the other-wall change `0` and `2`; label state `0` is the
 two transfers both cross the node (`PMAction.LabelInsertion.label_v_mixings_cross`). The readout as
 matrix elements (e8p prints the in-cycle change as `s₁₂`, the reference-wall change as `|V_cb|`, the other-wall change as `|V_ub|`)
 names label state `1` the second and `2` the first, the wall-naming convention
-(`GenerationWalls.balanced_classification`; the wire's masses with the derived carrier placement,
-`PMAction.DetunedWire`, give the same names, REVIEW item 0); which protocols read which transfers is
+(`GenerationWalls.balanced_classification`; a wall-naming convention, not a
+physical mass-order theorem); which protocols read which transfers is
 PMElementaryParticles.
 -/
 
@@ -85,8 +86,8 @@ def wall (c : Fin 3) : Bool := side 0 c
 theorem node_walls_opposite : wall 1 ≠ wall 2 := by decide
 
 /-- **The class swap fixing the reference exchanges the node crossings and flips the wall.** -/
-theorem swap_flips_wall : ExchangeChirality.swap 0 0 = 0 ∧ ExchangeChirality.swap 0 1 = 2 ∧
-    ∀ c : Fin 3, c ≠ 0 → wall (ExchangeChirality.swap 0 c) = !wall c := by
+theorem reference_omitted_exchange_flips_wall : ExchangeConventions.referenceOmittedExchange 0 = 0 ∧ ExchangeConventions.referenceOmittedExchange 1 = 2 ∧
+    ∀ c : Fin 3, c ≠ 0 → wall (ExchangeConventions.referenceOmittedExchange c) = !wall c := by
   decide
 
 /-- What a current coupled to one wall sees of a transfer: in-cycle or not, and its wall. -/

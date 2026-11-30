@@ -1,36 +1,23 @@
+import PMFlavor.ExchangeConventions
 import PMFlavor.GenerationLink
 import PMFlavor.PMNSIntervals
 
 /-!
-# How far the lepton axis breaks the generation symmetry, and a no-go for the leptons
+# The reference-only class stabilizer and its conditional link form
 
-`GenerationLink` showed that a fully `S₃`-symmetric link leaves one generation unmixed, with the
-others degenerate, so observed mixing measures `S₃` breaking. The natural breaking source already
-in the framework is the lepton axis (`CarrierRepresentation`: axis `0`). Only the vector class has
-axes. Its carriers are `±2eᵢ`; the spinor classes are `(±1,±1,±1,±1)`.
+A permutation fixing omitted class 0 is identity or the canonical reference
+exchange (1 with 2). ChannelSymmetry.flip keeps the lepton axis while hada
+moves its carrier to a spinor class. These facts concern the reference-only
+internal action. They do not prove a residual symmetry of the joint clock
+and reference background: the EP transported pair differs from the raw clock
+pair, and retaining both rays fixes all keys.
 
-**What the lepton axis leaves.**
-* `stabilizer_of_fixed`: a class permutation fixing the vector class is the identity or the swap
-  of the two spinor classes. A substrate symmetry fixing a lepton-axis carrier fixes the class
-  that carrier belongs to, so **at most a `Z₂` survives** (μ–τ type).
-* `flip_keeps_axis`: Paper I's `flip` keeps axis `0` and swaps the spinor classes
-  (`ChannelSymmetry.flip_class`). `hada_leaves_axis`: `hada` sends `2e₀` into a spinor class, so it
-  is broken.
-
-**What a residual `Z₂` would do.**
-* `z2_form`: a link invariant under exchanging generations `1, 2` has `Y₁₁ = Y₂₂`, `Y₀₁ = Y₀₂`,
-  `Y₁₀ = Y₂₀`, `Y₁₂ = Y₂₁`.
-* `antisym_eigen`, `antisym_protected`: `(0, 1, −1)` is an eigenvector, and, when its eigenvalue
-  is not shared with the symmetric block, the only one at that eigenvalue.
-* `shared_state_zero`: if two sectors share a mass state (in any slots), the mixing matrix vanishes
-  in that state's column away from its partner row.
-
-**The no-go.** `pmns_all_nonzero`: every entry of the supplied PMNS matrix is nonzero
-(`PMNSIntervals.squared_entry_bounds`). `pmns_no_shared_state`: so no two lepton mass bases sharing
-a state produce it. The charged-lepton and neutrino links cannot both keep the protected `Z₂` state.
-The lepton sector must break the residual `Z₂` too, so the lepton axis alone cannot be the whole
-breaking law. For quarks, an exact shared state would make `V_ub = V_cb = 0`. The observed entries
-are small but nonzero, so there the `Z₂` is at best approximate.
+z2_form, antisym_eigen and antisym_protected classify links that are assumed
+invariant under the reference exchange. shared_state_zero proves the mixing
+zero implied by a shared basis state. The supplied PMNS matrix has no zero
+entries, so both links cannot share that protected state (pmns_no_shared_state).
+These are conditional algebra and a comparison-form no-go, not a selected
+mass hierarchy or a physical mu/tau identification.
 -/
 
 noncomputable section
@@ -39,7 +26,7 @@ open Matrix
 
 /-- **At most a `Z₂` fixes a class.** -/
 theorem stabilizer_of_fixed :
-    ∀ σ : Equiv.Perm (Fin 3), σ 0 = 0 → σ = 1 ∨ σ = Equiv.swap 1 2 := by decide
+    ∀ σ : Equiv.Perm (Fin 3), σ 0 = 0 → σ = 1 ∨ σ = ExchangeConventions.referenceOmittedExchange := by decide
 
 /-- `flip` keeps the lepton axis. -/
 theorem flip_keeps_axis :
@@ -54,13 +41,13 @@ theorem hada_leaves_axis :
 variable {Y : Matrix (Fin 3) (Fin 3) ℂ}
 
 /-- **The `Z₂`-invariant form.** -/
-theorem z2_form (h : ∀ i j, Y (Equiv.swap 1 2 i) (Equiv.swap 1 2 j) = Y i j) :
+theorem z2_form (h : ∀ i j, Y (ExchangeConventions.referenceOmittedExchange i) (ExchangeConventions.referenceOmittedExchange j) = Y i j) :
     Y 1 1 = Y 2 2 ∧ Y 0 1 = Y 0 2 ∧ Y 1 0 = Y 2 0 ∧ Y 1 2 = Y 2 1 := by
   have a := h 2 2
   have b := h 0 2
   have c := h 2 0
   have d := h 2 1
-  simp [Equiv.swap_apply_of_ne_of_ne] at a b c d
+  simp [ExchangeConventions.referenceOmittedExchange,Equiv.swap_apply_of_ne_of_ne] at a b c d
   exact ⟨a, b, c, d⟩
 
 /-- The antisymmetric vector `(0, 1, −1)`. -/

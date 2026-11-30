@@ -23,7 +23,7 @@ type. So the type-preserving channels are the sector's own vector carriers plus 
 `half_turn_golden`: the supplied solar value `1/(2φ)` is exactly `sin(π/10)`, the same half-turn over
 ten channels read as a finite rotation. One rule must cover both sectors: the generator `π/N` for both
 (solar `π/10`) or the finite rotation for both (Cabibbo `sin(π/14)`), unless the difference is derived
-(REVIEW). The comparisons with data are in `E8PConstants.CandidateTests`.
+(PMFlavor TODO). The comparisons with data are in `E8PConstants.CandidateTests`.
 
 The amplitude-versus-probability split matches `NodeElimination` (quarks reach the reference node
 by two legs, lepton-axis states by one). Open: why the in-cycle share reads the generator element

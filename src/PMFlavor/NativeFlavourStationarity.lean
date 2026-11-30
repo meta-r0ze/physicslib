@@ -103,7 +103,7 @@ theorem sampled_iff_of_band (v : Fin 3 → ℂ) (hv : v ≠ 0) (tick : ℝ) (ht 
 
 theorem residual_eq (U : FlavourCurrent.M) (hU : U * Uᴴ = 1) (a : Fin 3) (ω : ℝ) :
     residual c p k δ Y Ψ ρ U a ω = LabelStationarity.residual U E a ω := by
-  let v := MassMixing.mass U E *ᵥ Pi.single a 1 - (ω : ℂ) • Pi.single a 1
+  let v := PMAction.FlavourEvolution.hamiltonian U E *ᵥ Pi.single a 1 - (ω : ℂ) • Pi.single a 1
   have hv : generator c p k δ Y *ᵥ (frame c Ψ ρ U *ᵥ Pi.single a 1) -
       (ω : ℂ) • (frame c Ψ ρ U *ᵥ Pi.single a 1) = frame c Ψ ρ U *ᵥ v := by
     simp only [v, Matrix.mulVec_sub, Matrix.mulVec_smul, Matrix.mulVec_mulVec,

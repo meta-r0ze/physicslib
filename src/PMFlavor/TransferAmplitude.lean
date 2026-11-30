@@ -27,9 +27,8 @@ fitted.
 So the library's rules give `|promotion/jump| ∈ {1, ≈ 1.98, ≈ 23.7}`. Read out as `|V_cb|/|V_ub|`
 (e8p's naming, `TransferGraph`), the comparison with measurement is in
 `E8PConstants.CandidateTests` (`promo_rules_excluded`): all three are excluded. The wall must change
-the amplitude by a factor the existing rules do not produce. The one
-form in the library that reaches it, the removed unbased envelope candidate's refresh-tick envelope `env 1 / env (Δ − D)`, has
-no schedule basis (REVIEW).
+the amplitude by a factor the existing rules do not produce. The older refresh-envelope interpretation was retired. A native current
+readout that separates the two node edges remains open (PMFlavor TODO).
 -/
 
 noncomputable section
@@ -37,7 +36,7 @@ namespace PMFlavor.TransferAmplitude
 open PMFlavor.CKM
 
 /-- The jump: two node legs and a unit boundary in series. -/
-def jump : ℝ := VubSeriesPath.seriesAdmittance [αinv, αinv, Real.pi]
+def jump : ℝ := VubSeriesPath.seriesAdmittance [PMSubstrate.geometricIndex, PMSubstrate.geometricIndex, Real.pi]
 
 /-- **The jump is `s₁₃`.** -/
 theorem jump_eq_s13 : jump = s13 := VubSeriesPath.vub_is_path
@@ -46,17 +45,17 @@ theorem jump_eq_s13 : jump = s13 := VubSeriesPath.vub_is_path
 def promoA : ℝ := jump
 
 /-- Rule B: the node is one end; one leg and the boundary. -/
-def promoB : ℝ := VubSeriesPath.seriesAdmittance [αinv, Real.pi]
+def promoB : ℝ := VubSeriesPath.seriesAdmittance [PMSubstrate.geometricIndex, Real.pi]
 
 /-- Rule C: one leg read as a probability `α`, amplitude `√α`. -/
-def promoC : ℝ := Real.sqrt (1 / αinv)
+def promoC : ℝ := Real.sqrt (1 / PMSubstrate.geometricIndex)
 
-lemma αinv_pos : 0 < αinv := by linarith [ai_bounds.1]
+lemma αinv_pos : 0 < PMSubstrate.geometricIndex := by linarith [ai_bounds.1]
 
-lemma jump_eq : jump = 1 / (2 * αinv + Real.pi) := by
+lemma jump_eq : jump = 1 / (2 * PMSubstrate.geometricIndex + Real.pi) := by
   unfold jump VubSeriesPath.seriesAdmittance; simp only [List.sum_cons, List.sum_nil]; ring
 
-lemma promoB_eq : promoB = 1 / (αinv + Real.pi) := by
+lemma promoB_eq : promoB = 1 / (PMSubstrate.geometricIndex + Real.pi) := by
   unfold promoB VubSeriesPath.seriesAdmittance; simp only [List.sum_cons, List.sum_nil]; ring
 
 /-- **Rule A gives equal node crossings.** -/
@@ -68,9 +67,9 @@ theorem promoA_ratio : promoA / jump = 1 := by
 theorem promoB_ratio : 1.97 < promoB / jump ∧ promoB / jump < 1.98 := by
   have ha := ai_bounds
   have hp1 := Real.pi_gt_d4; have hp2 := Real.pi_lt_d4
-  have h1 : 0 < αinv + Real.pi := by linarith
-  have h2 : 0 < 2 * αinv + Real.pi := by linarith
-  have e : promoB / jump = (2 * αinv + Real.pi) / (αinv + Real.pi) := by
+  have h1 : 0 < PMSubstrate.geometricIndex + Real.pi := by linarith
+  have h2 : 0 < 2 * PMSubstrate.geometricIndex + Real.pi := by linarith
+  have e : promoB / jump = (2 * PMSubstrate.geometricIndex + Real.pi) / (PMSubstrate.geometricIndex + Real.pi) := by
     rw [promoB_eq, jump_eq]; field_simp
   rw [e]
   constructor
@@ -78,7 +77,7 @@ theorem promoB_ratio : 1.97 < promoB / jump ∧ promoB / jump < 1.98 := by
   · rw [div_lt_iff₀ h1]; nlinarith
 
 /-- **Rule C: `promoC² = α`.** -/
-theorem promoC_sq : promoC ^ 2 = 1 / αinv := by
+theorem promoC_sq : promoC ^ 2 = 1 / PMSubstrate.geometricIndex := by
   unfold promoC; rw [Real.sq_sqrt (by have := αinv_pos; positivity)]
 
 /-- **Rule C gives a ratio near `23.7`** (its square lies in `(560, 561)`). -/
@@ -86,13 +85,13 @@ theorem promoC_ratio_sq : 560 < (promoC / jump) ^ 2 ∧ (promoC / jump) ^ 2 < 56
   have ha := ai_bounds
   have hp1 := Real.pi_gt_d4; have hp2 := Real.pi_lt_d4
   have hpos := αinv_pos
-  have h2 : 0 < 2 * αinv + Real.pi := by linarith
-  have e : (promoC / jump) ^ 2 = (2 * αinv + Real.pi) ^ 2 / αinv := by
+  have h2 : 0 < 2 * PMSubstrate.geometricIndex + Real.pi := by linarith
+  have e : (promoC / jump) ^ 2 = (2 * PMSubstrate.geometricIndex + Real.pi) ^ 2 / PMSubstrate.geometricIndex := by
     rw [div_pow, promoC_sq, jump_eq]; field_simp
-  have z2l : (137.0359992 : ℝ) ^ 2 < αinv ^ 2 := by nlinarith
-  have z2u : αinv ^ 2 < (137.0359993 : ℝ) ^ 2 := by nlinarith
-  have zpl : (137.0359992 : ℝ) * 3.1415 < αinv * Real.pi := by nlinarith
-  have zpu : αinv * Real.pi < (137.0359993 : ℝ) * 3.1416 := by nlinarith
+  have z2l : (137.0359992 : ℝ) ^ 2 < PMSubstrate.geometricIndex ^ 2 := by nlinarith
+  have z2u : PMSubstrate.geometricIndex ^ 2 < (137.0359993 : ℝ) ^ 2 := by nlinarith
+  have zpl : (137.0359992 : ℝ) * 3.1415 < PMSubstrate.geometricIndex * Real.pi := by nlinarith
+  have zpu : PMSubstrate.geometricIndex * Real.pi < (137.0359993 : ℝ) * 3.1416 := by nlinarith
   have p2l : (3.1415 : ℝ) ^ 2 < Real.pi ^ 2 := by nlinarith
   have p2u : Real.pi ^ 2 < (3.1416 : ℝ) ^ 2 := by nlinarith
   rw [e]

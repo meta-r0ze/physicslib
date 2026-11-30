@@ -11,7 +11,7 @@ The calculator's unitarity-triangle values are now checked in Lean from the same
   `c₁₂s₁₂s₁₃ sin δ`. Since `V_cb* V_tb > 0`, `β = arg w`.
 * `sin_two_beta`: `sin 2β = 2 Re w Im w/|w|²` (`Complex.sin_arg`, `cos_arg`).
 * `sin2β_bounds`: `0.7019 < sin 2β < 0.7023` (calculator: `0.70215`). The benchmark
-  pull is in `PMFlavor.ExperimentalPulls`.
+  pull is in `E8PConstants.ExperimentalPulls`.
 -/
 
 noncomputable section

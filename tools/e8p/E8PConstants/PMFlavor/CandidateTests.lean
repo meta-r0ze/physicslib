@@ -51,12 +51,12 @@ most `1/(2Z − 6π) ≈ 0.0039`, far below `|V_cb| = 0.0411 ± 0.0012`. So the 
 mixing carries a drive of order `π + χ` that the `|V_ub|` path does not: the `s`/`c` parity
 asymmetry (`ExchangeChirality`) shows up as a factor `≈ 10` in the drive, not only in the path. -/
 theorem vcb_not_two_leg (k : ℤ) (hk : -6 ≤ k) :
-    1 / (2 * CKM.αinv + k * Real.pi) < 0.0411 - 3 * 0.0012 := by
+    1 / (2 * PMSubstrate.geometricIndex + k * Real.pi) < 0.0411 - 3 * 0.0012 := by
   have ha := CKM.ai_bounds
   have hp1 := Real.pi_gt_d4; have hp2 := Real.pi_lt_d4
   have hk' : (-6 : ℝ) ≤ k := by exact_mod_cast hk
   have hkp : -6 * Real.pi ≤ k * Real.pi := by nlinarith
-  have hden : 255 < 2 * CKM.αinv + k * Real.pi := by linarith
+  have hden : 255 < 2 * PMSubstrate.geometricIndex + k * Real.pi := by linarith
   rw [div_lt_iff₀ (by linarith)]
   nlinarith
 

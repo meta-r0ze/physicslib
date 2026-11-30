@@ -1,20 +1,12 @@
 import PMFlavor.ChordBranch
 import PersistenceMechanics.CoherentAction
 
-/-! **Experimental/candidate module.**
+/-!
+# Coherence tests for supplied phases
 
-# Flavour coherence
-
-The chord-branch condition is a phase-coherence condition:
-
-```
-phaseDrift e t = t · (e₂ − e₀)
-coherentBranch e t ↔ phaseDrift e t ≤ π
-```
-
-The substrate clock `Δ = 43` lies inside the coherence window when the energy
-spread is at most `π/43`.  Per-step restoration is the stronger condition that
-the phase step is a full `2π` multiple.
+These are phase-window and exact restoration predicates. The Delta
+specialization uses a frame count, not a derived physical duration.
+PreparationSpreadBound is an input. No generator or amplitude is selected.
 -/
 
 noncomputable section
@@ -36,12 +28,12 @@ theorem coherentBranch_iff_tStar (e : Fin 3 → ℝ) (t : ℝ)
   unfold coherentBranch phaseDrift
   exact branch_iff_tick_le e t ht h02
 
-/-- The substrate clock is coherent when the spread is at most `π/43`. -/
-theorem oneTickCoherent (e : Fin 3 → ℝ) (h02 : e 0 < e 2)
-    (hspread : e 2 - e 0 ≤ Real.pi / clock) :
-    coherentBranch e clock := by
+/-- The substrate (PMSubstrate.E8Values.Delta : ℝ) is coherent when the spread is at most `π/43`. -/
+theorem frameCountCoherent (e : Fin 3 → ℝ) (h02 : e 0 < e 2)
+    (hspread : e 2 - e 0 ≤ Real.pi / (PMSubstrate.E8Values.Delta : ℝ)) :
+    coherentBranch e (PMSubstrate.E8Values.Delta : ℝ) := by
   unfold coherentBranch phaseDrift
-  exact substrate_branch_condition e h02 hspread
+  exact frame_count_branch_condition e h02 hspread
 
 /-- Exact per-step restoration: the phase step is a full `2π` multiple. -/
 def perStepRestores (phaseStep : ℝ) : Prop :=
@@ -57,10 +49,10 @@ theorem phaseWeight_unit (phase : ℝ) :
 
 /-- The physical preparation spread is an explicit input. -/
 def PreparationSpreadBound (e : Fin 3 → ℝ) : Prop :=
-  e 2 - e 0 ≤ Real.pi / clock
+  e 2 - e 0 ≤ Real.pi / (PMSubstrate.E8Values.Delta : ℝ)
 
-theorem oneTickCoherent_of_preparation (e : Fin 3 → ℝ) (h02 : e 0 < e 2)
-    (h : PreparationSpreadBound e) : coherentBranch e clock :=
-  oneTickCoherent e h02 h
+theorem frameCountCoherent_of_preparation (e : Fin 3 → ℝ) (h02 : e 0 < e 2)
+    (h : PreparationSpreadBound e) : coherentBranch e (PMSubstrate.E8Values.Delta : ℝ) :=
+  frameCountCoherent e h02 h
 
 end PMFlavor.FlavourCoherence

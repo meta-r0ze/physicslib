@@ -56,20 +56,18 @@ open PMConstants
 /-- Hypercharge balance with `a` doublet and `b` conjugate insertions (`Y_H = 1`). -/
 def Balanced (Yt : ℚ) (a b : ℕ) : Prop := Yt + ((a : ℚ) - b) = 0
 
-def YL : ℚ := CarrierRepresentation.carrierStandard.l
-def Yn : ℚ := CarrierRepresentation.carrierStandard.n
 
-theorem charges : YL = -1 ∧ Yn = 0 ∧ CarrierRepresentation.carrierStandard.e - YL = -1 := by
-  norm_num [YL, Yn, CarrierRepresentation.carrierStandard,
+theorem charges : CarrierRepresentation.carrierStandard.l = -1 ∧ CarrierRepresentation.carrierStandard.n = 0 ∧ CarrierRepresentation.carrierStandard.e - CarrierRepresentation.carrierStandard.l = -1 := by
+  norm_num [CarrierRepresentation.carrierStandard,
     CarrierRepresentation.carrierCharges, CarrierRepresentation.blAxis]
 
 /-- Total hypercharges of the three neutrino bilinears. -/
-def dirac : ℚ := -YL + Yn
-def weinberg : ℚ := YL + YL
-def sterile : ℚ := Yn + Yn
+def dirac : ℚ := -CarrierRepresentation.carrierStandard.l + CarrierRepresentation.carrierStandard.n
+def weinberg : ℚ := CarrierRepresentation.carrierStandard.l + CarrierRepresentation.carrierStandard.l
+def sterile : ℚ := CarrierRepresentation.carrierStandard.n + CarrierRepresentation.carrierStandard.n
 
 theorem totals : dirac = 1 ∧ weinberg = -2 ∧ sterile = 0 := by
-  norm_num [dirac, weinberg, sterile, YL, Yn, CarrierRepresentation.carrierStandard,
+  norm_num [dirac, weinberg, sterile, CarrierRepresentation.carrierStandard,
     CarrierRepresentation.carrierCharges, CarrierRepresentation.blAxis]
 
 theorem dirac_one : Balanced dirac 0 1 ∧ ∀ a b, Balanced dirac a b → 1 ≤ a + b := by

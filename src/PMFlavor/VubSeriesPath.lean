@@ -46,7 +46,7 @@ theorem path_admittance (Z : ℝ) : seriesAdmittance [Z, Z, Real.pi] = 1 / (2 * 
   simp only [seriesAdmittance, List.sum_cons, List.sum_nil, add_zero]
   congr 1; ring
 
-theorem vub_is_path : seriesAdmittance [CKM.αinv, CKM.αinv, Real.pi] = CKM.s13 := by
+theorem vub_is_path : seriesAdmittance [PMSubstrate.geometricIndex, PMSubstrate.geometricIndex, Real.pi] = CKM.s13 := by
   rw [path_admittance]; rfl
 
 theorem as_node_elimination (Z : ℝ) (hZ : 0 < Z) :

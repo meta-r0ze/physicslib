@@ -4,8 +4,8 @@ import Mathlib.Tactic
 /-!
 # Flavour constants and numerical enclosures
 
-This module isolates the two numerical inputs that the derivation modules need:
-the golden-ratio postulate `φ` and the certified enclosures for `π` and `√5`.
+This module owns the mathematical golden ratio `φ` and certified numerical
+enclosures for `π` and `√5`. These enclosures are proved, not measured inputs.
 Measured PDG/NuFIT comparisons live in `E8PConstants.FlavourPulls`, which is **not**
 imported by the CKM/PMNS derivation modules.
 
@@ -16,7 +16,7 @@ form `1/(2φ)` that uses it is still supplied.
 noncomputable section
 namespace PMFlavor.FlavourConstants
 
-/-- The solar-sector postulate `φ = (1 + √5)/2`. -/
+/-- The golden ratio; GoldenGeometry derives it from the positive pentagon ratio. -/
 def φ : ℝ := (1 + Real.sqrt 5) / 2
 
 lemma pi_b : (3.14159265358979 : ℝ) < Real.pi ∧ Real.pi < 3.1415926535898 :=

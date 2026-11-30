@@ -31,11 +31,11 @@ theorem wall_reference_eigenstate (U : M) (hu : U * Uᴴ=1) (c s : ℝ)
     (v : WallDispersion.Ix → ℂ) (hv : v ≠ 0) (E : ℂ)
     (he : WallDispersion.Hy k δ (m 1) *ᵥ v = E • v) :
     let ψ := PMAction.FlavourWallReduction.basis U *ᵥ PMAction.FlavourWallReduction.inject 1 v
-    ψ ≠ 0 ∧ WallExchange.H k δ (MassMixing.mass (basis U c s) m) *ᵥ ψ = E • ψ := by
+    ψ ≠ 0 ∧ WallExchange.H k δ (PMAction.FlavourEvolution.hamiltonian (basis U c s) m) *ᵥ ψ = E • ψ := by
   have hb := basis_unitary U hu c s h
-  have hd : (basis U c s)ᴴ * MassMixing.mass (basis U c s) m * basis U c s =
+  have hd : (basis U c s)ᴴ * PMAction.FlavourEvolution.hamiltonian (basis U c s) m * basis U c s =
       diagonal (fun j => (m j:ℂ)) := by
-    simp [MassMixing.mass, MassMixing.eigenMass, Matrix.mul_assoc,
+    simp [PMAction.FlavourEvolution.hamiltonian,PMAction.LinkExpansion.genDiag, PMAction.LinkExpansion.genDiag, Matrix.mul_assoc,
       ← Matrix.mul_assoc (basis U c s)ᴴ (basis U c s), mul_eq_one_comm.mp hb]
   have hh := PMAction.FlavourWallReduction.lift_eigenstate k δ _ (basis U c s)
     (mul_eq_one_comm.mp hb) hb m hd 1 v hv E he
@@ -52,7 +52,7 @@ theorem native_reference_eigenstate {r : Type*} [Fintype r] [DecidableEq r]
     (ρ : r → ℂ) (hρ : ρ ≠ 0) :
     let ψ := PMAction.NativeFlavourWall.encode a
       (PMAction.FlavourWallReduction.basis U *ᵥ PMAction.FlavourWallReduction.inject 1 v) ρ
-    ψ ≠ 0 ∧ PMAction.NativeFlavourWall.generator a p k δ (MassMixing.mass (basis U c s) m) *ᵥ ψ = E • ψ := by
+    ψ ≠ 0 ∧ PMAction.NativeFlavourWall.generator a p k δ (PMAction.FlavourEvolution.hamiltonian (basis U c s) m) *ᵥ ψ = E • ψ := by
   have hh := wall_reference_eigenstate U hu c s h m (PMAction.NativeFlavourWall.momentum k) δ v hv E he
   exact ⟨PMAction.NativeFlavourWall.encode_ne_zero a _ hh.1 ρ hρ,
     PMAction.NativeFlavourWall.encoded_eigenstate a p hp hp1 k δ _ E _ ρ hh.2⟩

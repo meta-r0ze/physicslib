@@ -4,42 +4,15 @@ import PMSubstrate.E8Values
 import Mathlib.Tactic
 
 /-!
-# Reducing the chord-branch hypothesis to a derived tick window
+# The chord branch is a conditional time window
 
-`SpectralGapOrder` obtained the work-ordering theorems under a standing
-hypothesis `hband : t · (e₂ − e₀) ≤ π`: the whole spectrum must sit inside one
-chord branch of the circle. An earlier review item flagged this as an input, not a
-derivation. This module removes the hypothesis as a *free* assumption by turning
-it into a **derived window on the tick**, and by exhibiting the substrate clock
-`Δ = 43` inside that window whenever the spectrum is wide enough.
-
-**The maximal admissible tick.** Define
-
-    tStar e = π / (e₂ − e₀)      (the largest tick keeping the spectrum in one branch).
-
-Then:
-* `tStar_pos` — a strictly increasing spectrum gives a positive maximal tick.
-* `branch_at_tStar` — the branch condition holds at `t = tStar`.
-* `branch_at_tick_le` — **any** tick `t ∈ (0, tStar]` satisfies the branch
-  condition. So the hypothesis is not independent: it is exactly `t ≤ tStar`.
-
-**The substrate clock inside the window.** Paper I forces the clock period
-`Δ = 43` (`PMSubstrate.Derived.parameters_forced`). If the energy spread is at most
-`π/43` — i.e. `e₂ − e₀ ≤ π/43` — then the physical tick `t = 43` lies in the
-window and the branch condition is a *derived* consequence of the substrate
-clock, not a hypothesis:
-
-* `substrate_tick_in_window` — `43 ≤ tStar e` when `e₂ − e₀ ≤ π/43`.
-* `substrate_branch_condition` — consequently `43 · (e₂ − e₀) ≤ π`.
-
-**What this does and does not do.** It does not prove that the physical spectrum
-has spread `≤ π/43`; that is a fact about the link `Y`, which `SubstrateLink`
-shows is degenerate in the symmetric case. What it does is remove `hband` as an
-independent hypothesis: the branch condition is equivalent to a single scalar
-comparison between the forced clock `43` and the spectral spread, with the
-threshold `π/43` written down explicitly. Any link whose spread exceeds that
-threshold is *outside* the one-branch regime, and the paper's work-ordering
-theorems simply do not apply there — which is now visible rather than assumed.
+For supplied energies, tStar = pi/(e2-e0). A positive elapsed parameter is
+in one monotone chord branch exactly when t <= tStar. Energy conservation
+and unitary aligned factors do not bound the physical spread or choose t.
+The Delta specialization below uses the canonical FRAME COUNT in the same
+abstract phase units. It is not a theorem that one physical tick takes 43
+electron time units. Physical time still uses PMSubstrate.ClockScale.TickDuration.
+The spread bound and selected invariant wall-mode embedding remain open.
 -/
 
 noncomputable section
@@ -83,34 +56,31 @@ theorem branch_iff_tick_le (e : Fin 3 → ℝ) (t : ℝ) (ht : 0 < t) (h02 : e 0
     linarith
   · exact branch_at_tick_le e t ht h02
 
-/-! ## Putting the substrate clock `43` inside the window -/
+/-! ## Putting the frame count Delta = 43 inside the window -/
 
-/-- Paper I's forced clock period, read from the canonical substrate record. -/
-def clock : ℝ := (PMSubstrate.E8Values.Delta : ℝ)
 
-/-- The clock is positive. -/
-theorem clock_pos : 0 < clock := by
-  unfold clock
+/-- The frame count is positive. -/
+theorem frame_count_pos : 0 < (PMSubstrate.E8Values.Delta : ℝ) := by
   norm_num [PMSubstrate.E8Values.Delta, PMSubstrate.baseline]
 
-/-- **The clock sits inside the window** when the spectral spread is at most
+/-- **The frame count sits inside the window** when the spectral spread is at most
 `π/43`. -/
-theorem substrate_tick_in_window (e : Fin 3 → ℝ) (h02 : e 0 < e 2)
-    (hspread : e 2 - e 0 ≤ Real.pi / clock) :
-    clock ≤ tStar e := by
+theorem frame_count_in_window (e : Fin 3 → ℝ) (h02 : e 0 < e 2)
+    (hspread : e 2 - e 0 ≤ Real.pi / (PMSubstrate.E8Values.Delta : ℝ)) :
+    (PMSubstrate.E8Values.Delta : ℝ) ≤ tStar e := by
   unfold tStar
   rw [le_div_iff₀ (by linarith)]
-  have hc : 0 < clock := clock_pos
-  calc clock * (e 2 - e 0) ≤ clock * (Real.pi / clock) :=
+  have hc : 0 < (PMSubstrate.E8Values.Delta : ℝ) := frame_count_pos
+  calc (PMSubstrate.E8Values.Delta : ℝ) * (e 2 - e 0) ≤ (PMSubstrate.E8Values.Delta : ℝ) * (Real.pi / (PMSubstrate.E8Values.Delta : ℝ)) :=
         mul_le_mul_of_nonneg_left hspread hc.le
     _ = Real.pi := by field_simp
 
-/-- **The branch condition follows from the substrate clock and the spread
+/-- **The branch condition follows from the frame count and the spread
 bound** — no independent `hband` hypothesis. -/
-theorem substrate_branch_condition (e : Fin 3 → ℝ) (h02 : e 0 < e 2)
-    (hspread : e 2 - e 0 ≤ Real.pi / clock) :
-    clock * (e 2 - e 0) ≤ Real.pi :=
-  branch_at_tick_le e clock clock_pos h02 (substrate_tick_in_window e h02 hspread)
+theorem frame_count_branch_condition (e : Fin 3 → ℝ) (h02 : e 0 < e 2)
+    (hspread : e 2 - e 0 ≤ Real.pi / (PMSubstrate.E8Values.Delta : ℝ)) :
+    (PMSubstrate.E8Values.Delta : ℝ) * (e 2 - e 0) ≤ Real.pi :=
+  branch_at_tick_le e (PMSubstrate.E8Values.Delta : ℝ) frame_count_pos h02 (frame_count_in_window e h02 hspread)
 
 /-- **The window is nonempty**: a positive tick always exists that keeps the
 spectrum in one chord branch. The branch hypothesis is never vacuous. -/
@@ -133,7 +103,7 @@ condition supplied by the window rather than assumed. -/
 theorem route_at_tStar (e : Fin 3 → ℝ) (B : Matrix (Fin 3) (Fin 3) ℂ)
     (h01 : e 0 < e 1) (h12 : e 1 < e 2)
     (hsplit : splitting e (tStar e) 0 1 < splitting e (tStar e) 1 2)
-    (hmin : workPrice (eigenphase e (tStar e)) B
+    (hmin : frameCost (Matrix.diagonal (eigenphase e (tStar e))) B
         = gap (eigenphase e (tStar e)) 0 1 * totalWeight B / 12) :
     pairWeight B 1 2 = 0 ∧ pairWeight B 0 2 = 0 := by
   have h02 : e 0 < e 2 := lt_trans h01 h12
@@ -141,12 +111,11 @@ theorem route_at_tStar (e : Fin 3 → ℝ) (B : Matrix (Fin 3) (Fin 3) ℂ)
     (branch_at_tStar e h02) hsplit hmin
 
 /-- The window threshold `π/43` is a concrete positive number. -/
-theorem spread_threshold_pos : 0 < Real.pi / clock :=
-  div_pos Real.pi_pos clock_pos
+theorem spread_threshold_pos : 0 < Real.pi / (PMSubstrate.E8Values.Delta : ℝ) :=
+  div_pos Real.pi_pos frame_count_pos
 
 /-- The threshold is exactly `π/43`. -/
-theorem spread_threshold_eq : Real.pi / clock = Real.pi / 43 := by
-  unfold clock
+theorem spread_threshold_eq : Real.pi / (PMSubstrate.E8Values.Delta : ℝ) = Real.pi / 43 := by
   norm_num [PMSubstrate.E8Values.Delta, PMSubstrate.baseline]
 
 end PMFlavor.ChordBranch

@@ -5,7 +5,7 @@ import PMFlavor.MassMixing
 /-!
 # Quantitative stationarity test for the actual flavour Hamiltonian
 
-The energy-basis residual is derived from `MassMixing.mass`, not assigned as a
+The energy-basis residual is derived from `PMAction.FlavourEvolution.hamiltonian`, not assigned as a
 new physical cost. Its exact minimum is energy variance. A nonzero mixing pair
 and an energy gap force a strictly positive residual at every trial frequency.
 This tests proposed stationary references; it selects neither dynamics nor masses.
@@ -27,34 +27,34 @@ theorem weights_sum (U : M) (hU : U * Uᴴ = 1) (a : Fin 3) :
 /-- Coordinates of `(H - f) e_a` in the energy basis, for the existing Hamiltonian. -/
 theorem residual_coordinates (U : M) (hU : U * Uᴴ = 1)
     (energy : Fin 3 → ℝ) (a : Fin 3) (f : ℝ) :
-    Uᴴ *ᵥ (MassMixing.mass U energy *ᵥ Pi.single a 1 -
+    Uᴴ *ᵥ (PMAction.FlavourEvolution.hamiltonian U energy *ᵥ Pi.single a 1 -
       (f : ℂ) • Pi.single a 1) =
       fun i => ((energy i - f : ℝ) : ℂ) * star (U a i) := by
   have hU' : Uᴴ * U = 1 := mul_eq_one_comm.mp hU
-  have hd : Uᴴ * MassMixing.mass U energy = MassMixing.eigenMass energy * Uᴴ := by
-    simp [MassMixing.mass, ← Matrix.mul_assoc, hU']
+  have hd : Uᴴ * PMAction.FlavourEvolution.hamiltonian U energy = PMAction.LinkExpansion.genDiag energy * Uᴴ := by
+    simp [PMAction.FlavourEvolution.hamiltonian,PMAction.LinkExpansion.genDiag, ← Matrix.mul_assoc, hU']
   rw [mulVec_sub, mulVec_smul, mulVec_mulVec, hd, ← mulVec_mulVec]
   ext i
-  simp [MassMixing.eigenMass, mulVec_diagonal, mulVec_single, conjTranspose_apply]
+  simp [PMAction.LinkExpansion.genDiag, mulVec_diagonal, mulVec_single, conjTranspose_apply]
   ring
 
 /-- Squared residual, expressed in the orthonormal energy coordinates. -/
 def residual (U : M) (energy : Fin 3 → ℝ) (a : Fin 3) (f : ℝ) : ℝ :=
-  ∑ i, normSq ((Uᴴ *ᵥ (MassMixing.mass U energy *ᵥ Pi.single a 1 -
+  ∑ i, normSq ((Uᴴ *ᵥ (PMAction.FlavourEvolution.hamiltonian U energy *ᵥ Pi.single a 1 -
     (f : ℂ) • Pi.single a 1)) i)
 
 /-- The energy-coordinate residual equals the squared residual in the original
 flavour coordinates; changing the basis does not change its size. -/
 theorem physical_residual (U : M) (hU : U * Uᴴ = 1)
     (energy : Fin 3 → ℝ) (a : Fin 3) (f : ℝ) :
-    residual U energy a f = ∑ i, normSq ((MassMixing.mass U energy *ᵥ Pi.single a 1 -
+    residual U energy a f = ∑ i, normSq ((PMAction.FlavourEvolution.hamiltonian U energy *ᵥ Pi.single a 1 -
       (f : ℂ) • (Pi.single a 1 : Fin 3 → ℂ)) i) := by
   have hu : Uᴴ ∈ unitary M := by
     exact ⟨by simpa only [star_eq_conjTranspose, conjTranspose_conjTranspose] using hU,
       by simpa only [star_eq_conjTranspose, conjTranspose_conjTranspose] using
         (mul_eq_one_comm.mp hU)⟩
   have h := congrArg Complex.re (PMAction.CommonResponse.unitary_nsq Uᴴ hu
-    (MassMixing.mass U energy *ᵥ Pi.single a 1 - (f : ℂ) • Pi.single a 1))
+    (PMAction.FlavourEvolution.hamiltonian U energy *ᵥ Pi.single a 1 - (f : ℂ) • Pi.single a 1))
   simp only [dotProduct, Pi.star_apply, Complex.star_def, ← Complex.normSq_eq_conj_mul_self,
     Complex.re_sum, Complex.ofReal_re] at h
   exact h

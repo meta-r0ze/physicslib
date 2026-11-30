@@ -18,7 +18,7 @@ direct link entry between them vanishes. This module shows what eliminating the 
 
 With `w = α` this gives the split: states that reach the node from outside (colour carriers, off the reference axis) mix through two legs, amplitude `∝ α`
 (`|V_ub|`, `|V_cb|`); a state that sits on the reference's own axis needs only one leg, probability
-`∝ α` (`sin²θ₁₃ = 3α`, three spatial channels in parallel, `ReactorConductance`). The reading that
+`∝ α` (`sin²θ₁₃ = 3α`, three spatial channels in parallel, `PMNSGeometry.reactor_role_form`). The reading that
 the lepton-axis states are one leg from the reference node uses the reference's axis being the
 lepton axis (`PMConstants.ReferenceAxis`, `CarrierRepresentation`); the leg weight being the same
 for every leg is the Closure statement `HandoffAdmittance.closure_one_price`.

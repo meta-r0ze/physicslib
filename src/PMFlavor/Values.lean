@@ -23,11 +23,13 @@ Single source for the CKM magnitudes used by later libraries, mirroring
 * Re-exported facts: the angle bounds, Pythagorean identities, signs, `vus/vud = s₁₂/c₁₂`, and an
   enclosure for every value above.
 
-e8p reads PMFlavor only through this module and compares these values with measurement.
+Main e8p rows read this facade. Separate diagnostic leaves also read candidate
+models directly. No measured number enters the source derivations.
 
-**Readout names.** `vub = s₁₃` is the jump, the other-wall node crossing, and `vcb` the reference-wall
-entry: `TransferGraph`'s naming, which the wire's masses with the derived carrier placement
-(`PMAction.DetunedWire`) also give (lightest label `2`, middle `1`, heavy `0`; REVIEW item 0).
+**Readout names.** The CKM/PMNS names are comparison labels. No wall gap
+fixes the physical generation order. The (2,0,1) omitted-class transport is
+certified in ExchangeConventions, but the mass-ordered key map waits on the
+selected sector spectra. No e8p readout value is changed by this distinction.
 -/
 
 noncomputable section

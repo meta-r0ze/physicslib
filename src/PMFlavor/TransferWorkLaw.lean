@@ -53,16 +53,14 @@ namespace PMFlavor.TransferWorkLaw
 open Matrix RelativeFrameCost GenerationPersistence
 abbrev M := Matrix (Fin 3) (Fin 3) ℂ
 
-/-- **The work-price of a frame**: the joint comparison cost of the two sector
-frames, i.e. the work billed per joint comparison. -/
-def workPrice (phase : Fin 3 → ℂ) (B : M) : ℝ := frameCost (diagonal phase) B
+/- The canonical price is RelativeFrameCost.frameCost on a diagonal first frame. -/
 
-theorem workPrice_nonneg (phase : Fin 3 → ℂ) (B : M) : 0 ≤ workPrice phase B :=
+theorem workPrice_nonneg (phase : Fin 3 → ℂ) (B : M) : 0 ≤ frameCost (Matrix.diagonal phase) B :=
   frameCost_nonneg _ _
 
 /-- **Price as a linear form over the three generation pairs.** -/
 theorem workPrice_sum (phase : Fin 3 → ℂ) (B : M) :
-    12 * workPrice phase B =
+    12 * frameCost (Matrix.diagonal phase) B =
       gap phase 0 1 * pairWeight B 0 1
         + gap phase 0 2 * pairWeight B 0 2
         + gap phase 1 2 * pairWeight B 1 2 := by
@@ -76,7 +74,7 @@ def totalWeight (B : M) : ℝ :=
 
 /-- Required work billed over one period. -/
 def requiredWork (period : ℝ) (phase : Fin 3 → ℂ) (B : M) : ℝ :=
-  period * workPrice phase B
+  period * frameCost (Matrix.diagonal phase) B
 
 theorem requiredWork_nonneg (period : ℝ) (hperiod : 0 ≤ period)
     (phase : Fin 3 → ℂ) (B : M) : 0 ≤ requiredWork period phase B :=
@@ -90,8 +88,8 @@ theorem price_is_work_per_period (period : ℝ) (phase : Fin 3 → ℂ) (B : M) 
         + gap phase 1 2 * pairWeight B 1 2) := by
   have key := workPrice_sum phase B
   calc 12 * requiredWork period phase B
-      = period * (12 * workPrice phase B) := by
-        show 12 * (period * workPrice phase B) = _
+      = period * (12 * frameCost (Matrix.diagonal phase) B) := by
+        show 12 * (period * frameCost (Matrix.diagonal phase) B) = _
         ring
     _ = period * (gap phase 0 1 * pairWeight B 0 1
         + gap phase 0 2 * pairWeight B 0 2
@@ -103,7 +101,7 @@ theorem price_is_work_per_period (period : ℝ) (phase : Fin 3 → ℂ) (B : M) 
 lower bound on the price per unit of delivered transfer weight. -/
 theorem min_cost_is_min_gap (phase : Fin 3 → ℂ) (B : M) (g : ℝ)
     (h01 : g ≤ gap phase 0 1) (h02 : g ≤ gap phase 0 2) (h12 : g ≤ gap phase 1 2) :
-    workPrice phase B ≥ g * totalWeight B / 12 := by
+    frameCost (Matrix.diagonal phase) B ≥ g * totalWeight B / 12 := by
   have w0 : 0 ≤ pairWeight B 0 1 := pairWeight_nonneg B 0 1
   have w1 : 0 ≤ pairWeight B 0 2 := pairWeight_nonneg B 0 2
   have w2 : 0 ≤ pairWeight B 1 2 := pairWeight_nonneg B 1 2
@@ -127,7 +125,7 @@ transfer at strictly higher price. -/
 theorem wasted_work (phase : Fin 3 → ℂ) (B : M)
     (h01 : gap phase 0 1 < gap phase 1 2) (hw : 0 < pairWeight B 1 2)
     (h02 : gap phase 0 1 ≤ gap phase 0 2) :
-    workPrice phase B > gap phase 0 1 * totalWeight B / 12 := by
+    frameCost (Matrix.diagonal phase) B > gap phase 0 1 * totalWeight B / 12 := by
   have hd : gap phase 0 1 * totalWeight B
       = gap phase 0 1 * pairWeight B 0 1 + gap phase 0 1 * pairWeight B 0 2
         + gap phase 0 1 * pairWeight B 1 2 := by
@@ -158,7 +156,7 @@ theorem concentrate_three (a1 a2 a3 w1 w2 w3 : ℝ)
 smallest-gap lower bound exactly when the two wider pairs carry nothing. -/
 theorem unique_min_concentrates (phase : Fin 3 → ℂ) (B : M)
     (h01 : gap phase 0 1 < gap phase 1 2) (h02 : gap phase 0 1 < gap phase 0 2) :
-    workPrice phase B = gap phase 0 1 * totalWeight B / 12 ↔
+    frameCost (Matrix.diagonal phase) B = gap phase 0 1 * totalWeight B / 12 ↔
       pairWeight B 1 2 = 0 ∧ pairWeight B 0 2 = 0 := by
   have key := workPrice_sum phase B
   have w1 : 0 ≤ pairWeight B 0 2 := pairWeight_nonneg B 0 2
@@ -182,7 +180,7 @@ theorem unique_min_concentrates (phase : Fin 3 → ℂ) (B : M)
       show gap phase 0 1 * (pairWeight B 0 1 + pairWeight B 0 2 + pairWeight B 1 2) = _
       rw [h1, h2]
       ring
-    show workPrice phase B = gap phase 0 1 * totalWeight B / 12
+    show frameCost (Matrix.diagonal phase) B = gap phase 0 1 * totalWeight B / 12
     rw [hd]
     linarith
 
@@ -190,20 +188,20 @@ theorem unique_min_concentrates (phase : Fin 3 → ℂ) (B : M)
 the three generation pairs permuted: whichever pair has the strictly smallest
 gap is the only one that can carry weight at the price bound. -/
 theorem concentrate_on_pair (phase : Fin 3 → ℂ) (B : M) (a1 a2 a3 : ℝ)
-    (w1 w2 w3 : ℝ) (hw : 12 * workPrice phase B = a1 * w1 + a2 * w2 + a3 * w3)
+    (w1 w2 w3 : ℝ) (hw : 12 * frameCost (Matrix.diagonal phase) B = a1 * w1 + a2 * w2 + a3 * w3)
     (hwt : totalWeight B = w1 + w2 + w3) (h12 : a1 < a2) (h13 : a1 < a3)
     (hw2 : 0 ≤ w2) (hw3 : 0 ≤ w3) :
-    workPrice phase B = a1 * totalWeight B / 12 ↔ w2 = 0 ∧ w3 = 0 := by
+    frameCost (Matrix.diagonal phase) B = a1 * totalWeight B / 12 ↔ w2 = 0 ∧ w3 = 0 := by
   constructor
   · intro H
-    have h : (12 : ℝ) * workPrice phase B = a1 * (w1 + w2 + w3) := by
+    have h : (12 : ℝ) * frameCost (Matrix.diagonal phase) B = a1 * (w1 + w2 + w3) := by
       rw [← hwt, H]; ring
     rw [hw] at h
     exact (concentrate_three a1 a2 a3 w1 w2 w3 h12 h13 hw2 hw3).mp h
   · rintro ⟨rfl, rfl⟩
     rw [hwt]
-    show workPrice phase B = a1 * (w1 + 0 + 0) / 12
-    have h : (12 : ℝ) * workPrice phase B = a1 * w1 := by
+    show frameCost (Matrix.diagonal phase) B = a1 * (w1 + 0 + 0) / 12
+    have h : (12 : ℝ) * frameCost (Matrix.diagonal phase) B = a1 * w1 := by
       rw [hw]
       ring
     linarith
@@ -220,10 +218,10 @@ an aligned pair of frames, price minimization selects a frame of price zero:
 exactly the zero-flux minimum of `TransitionSelection.zero_flux_minimum`. -/
 theorem zero_weight_minimum (phase : Fin 3 → ℂ) (P : Set M)
     (halign : ∃ p q : Fin 3 → ℂ, diagonal p * diagonal q ∈ P) :
-    ∃ C ∈ P, (∀ D ∈ P, workPrice phase C ≤ workPrice phase D) ∧
-      workPrice phase C = 0 := by
+    ∃ C ∈ P, (∀ D ∈ P, frameCost (Matrix.diagonal phase) C ≤ frameCost (Matrix.diagonal phase) D) ∧
+      frameCost (Matrix.diagonal phase) C = 0 := by
   obtain ⟨p, q, hpq⟩ := halign
-  have h0 : workPrice phase (diagonal p * diagonal q) = 0 := by
+  have h0 : frameCost (Matrix.diagonal phase) (diagonal p * diagonal q) = 0 := by
     show frameCost (diagonal phase) (diagonal p * diagonal q) = 0
     rw [Matrix.diagonal_mul_diagonal]
     exact aligned_zero phase (fun i => p i * q i)
@@ -253,7 +251,7 @@ surviving policy is balanced, the cheapest policy is concentrated, and the total
 weight stays free. -/
 theorem persists_and_minimizes (B : M) (phase : Fin 3 → ℂ)
     (h01 : gap phase 0 1 < gap phase 1 2) (h02 : gap phase 0 1 < gap phase 0 2)
-    (hmin : workPrice phase B = gap phase 0 1 * totalWeight B / 12) :
+    (hmin : frameCost (Matrix.diagonal phase) B = gap phase 0 1 * totalWeight B / 12) :
     Balanced (policyOf B) ∧ pairWeight B 1 2 = 0 ∧ pairWeight B 0 2 = 0 :=
   ⟨policyOf_balanced B, (unique_min_concentrates phase B h01 h02).mp hmin⟩
 
@@ -261,7 +259,7 @@ theorem persists_and_minimizes (B : M) (phase : Fin 3 → ℂ)
 amplitude, so the surviving level set is not a point. -/
 theorem weight_not_selected (phase : Fin 3 → ℂ) (c s : ℝ) :
     totalWeight (rot01 c s) = totalWeight (rot01 c (-s)) ∧
-      workPrice phase (rot01 c s) = workPrice phase (rot01 c (-s)) := by
+      frameCost (Matrix.diagonal phase) (rot01 c s) = frameCost (Matrix.diagonal phase) (rot01 c (-s)) := by
   refine ⟨?_, ?_⟩
   · show pairWeight (rot01 c s) 0 1 + pairWeight (rot01 c s) 0 2
         + pairWeight (rot01 c s) 1 2

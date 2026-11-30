@@ -35,7 +35,7 @@ statements an earlier review item was missing.
 
 noncomputable section
 namespace PMFlavor.WolfensteinOctant
-open FlavourInvariants FlavourConstants
+open PMSubstrate.E8Values FlavourInvariants FlavourConstants
 
 /-- `√5` lies in `(2.2360679, 2.2360680)`, restated locally so this module does not
 depend on the proof layout of `FlavourConstants`. -/
@@ -104,8 +104,7 @@ theorem solar_gt_quarter_iff : 1 / 4 < PMNS.sineSquared 0 ↔ φ < 2 := by
 
 /-- **Upper octant: the atmospheric mixing is above maximal.** `1/2 < sin²θ₂₃`. -/
 theorem atmos_gt_half : 1 / 2 < PMNS.sineSquared 1 := by
-  rw [← FlavourInvariants.atmos_eq]
-  unfold atmosf
+  rw [FlavourInvariants.atmos_eq]
   rw [nu_eq, sigma_eq, chi_eq]
   have hmain : (1 / 2 : ℝ) < 1 / 2 * (1 + Real.pi / (16 + 5)) := by
     rw [show (16 : ℝ) + 5 = 21 by norm_num]
@@ -114,14 +113,13 @@ theorem atmos_gt_half : 1 / 2 < PMNS.sineSquared 1 := by
 
 /-- **The reactor angle is small.** `sin²θ₁₃ < 1/4`, hence in no upper octant. -/
 theorem reactor_lt_quarter : PMNS.sineSquared 2 < 1 / 4 := by
-  rw [← FlavourInvariants.reactor_eq]
-  unfold reactorf
-  have hg : (137 : ℝ) < CKM.αinv := by
+  rw [FlavourInvariants.reactor_eq]
+  have hg : (137 : ℝ) < PMSubstrate.geometricIndex := by
     have := CKM.ai_bounds
     linarith
-  have hd : 0 < CKM.αinv := by linarith
+  have hd : 0 < PMSubstrate.geometricIndex := by linarith
   rw [div_lt_iff₀ hd]
-  -- (σ − χ) < αinv/4
+  -- (σ − χ) < PMSubstrate.geometricIndex/4
   have hs : ((sigma : ℝ) - chi) = 3 := by
     have := sigma_eq; have := chi_eq
     norm_num

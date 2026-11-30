@@ -1,3 +1,4 @@
+import PMFlavor.FlavourConstants
 import PMSubstrate.Impedance
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
@@ -90,20 +91,19 @@ theorem jarlskog_ckm {c12 s12 c23 s23 c13 s13 : ℝ} (u : ℂ) (r12 : c12^2 + s1
 
 /-! ## Paper IV's values -/
 
-def αinv : ℝ := PMSubstrate.geometricIndex
 def s12 : ℝ := Real.pi / 14
 def c12 : ℝ := Real.sqrt (1 - s12^2)
-def s13 : ℝ := 1 / (2*αinv + Real.pi)
+def s13 : ℝ := 1 / (2*PMSubstrate.geometricIndex + Real.pi)
 def c13 : ℝ := Real.sqrt (1 - s13^2)
-def vcb : ℝ := (Real.pi + 2) / (αinv - 4*Real.pi)
+def vcb : ℝ := (Real.pi + 2) / (PMSubstrate.geometricIndex - 4*Real.pi)
 def s23 : ℝ := vcb / c13
 def c23 : ℝ := Real.sqrt (1 - s23^2)
 def δ : ℝ := Real.arctan (5/2)
 def pmJ : ℝ := c12*s12*c23*s23*c13^2*s13*Real.sin δ
 
-lemma ai_bounds : (137.0359992 : ℝ) < αinv ∧ αinv < 137.0359993 := by
+lemma ai_bounds : (137.0359992 : ℝ) < PMSubstrate.geometricIndex ∧ PMSubstrate.geometricIndex < 137.0359993 := by
   have h := PMSubstrate.geometricIndex_bounds
-  unfold αinv; constructor <;> linarith [h.1, h.2]
+  constructor <;> linarith [h.1, h.2]
 
 lemma s12_bounds : (0.2243994 : ℝ) < s12 ∧ s12 < 0.2243995 := by
   unfold s12; constructor <;> linarith [Real.pi_gt_d6, Real.pi_lt_d6]
@@ -111,7 +111,7 @@ lemma s12_bounds : (0.2243994 : ℝ) < s12 ∧ s12 < 0.2243995 := by
 lemma s13_bounds : (0.0036073 : ℝ) < s13 ∧ s13 < 0.0036074 := by
   have ha := ai_bounds
   have hp1 := Real.pi_gt_d6; have hp2 := Real.pi_lt_d6
-  have hd : 0 < 2*αinv + Real.pi := by linarith
+  have hd : 0 < 2*PMSubstrate.geometricIndex + Real.pi := by linarith
   unfold s13
   constructor
   · rw [lt_div_iff₀ hd]; linarith
@@ -120,7 +120,7 @@ lemma s13_bounds : (0.0036073 : ℝ) < s13 ∧ s13 < 0.0036074 := by
 lemma vcb_bounds : (0.041308 : ℝ) < vcb ∧ vcb < 0.0413081 := by
   have ha := ai_bounds
   have hp1 := Real.pi_gt_d6; have hp2 := Real.pi_lt_d6
-  have hd : 0 < αinv - 4*Real.pi := by linarith
+  have hd : 0 < PMSubstrate.geometricIndex - 4*Real.pi := by linarith
   unfold vcb
   constructor
   · rw [lt_div_iff₀ hd]; linarith
@@ -206,12 +206,12 @@ theorem pm_jarlskog_matrix :
 
 /-! ## Paper III's separate proposal -/
 
-def pm3J : ℝ := ((1 + Real.sqrt 5)/2)^2 * (2*(172 - 5)/(32^3 * 5 * 172)) * (171/172)
+def pm3J : ℝ := FlavourConstants.φ^2 * (2*(172 - 5)/(32^3 * 5 * 172)) * (171/172)
 
 theorem pm3J_bounds : (3.0848e-5 : ℝ) < pm3J ∧ pm3J < 3.0850e-5 := by
   have h1 : (2.236067 : ℝ) < Real.sqrt 5 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
   have h2 : Real.sqrt 5 < (2.236068 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
-  unfold pm3J
+  unfold pm3J FlavourConstants.φ
   constructor <;> nlinarith [h1, h2]
 
 theorem papers_disagree : 1.016 * pmJ < pm3J := by
