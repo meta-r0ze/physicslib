@@ -61,6 +61,7 @@ globs = [
   "PMKAutomaton.NoGo",
   "PMKAutomaton.OddReferenceSource",
   "PMKAutomaton.OpenHandoff",
+  "PMKAutomaton.RestWorkload",
   "PMKAutomaton.RingReceiver",
   "PMKAutomaton.RootClockCalibration",
   "PMKAutomaton.RootCollisionRoutes",

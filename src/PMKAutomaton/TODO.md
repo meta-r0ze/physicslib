@@ -8,6 +8,10 @@ The amplitude operator and generator tasks belong to
 EP consumes those results for identification and comparison.
 [SCOPE](../../SCOPE.md#named-premises) owns the physical inputs.
 
+## Classical workload to amplitude execution
+
+- Relate the cutoff-free bound workload × width ≥ Δ to an admitted amplitude execution and its operational action (`RestWorkload.width_average`, `timed_width_average`). Derive the physical width and keep the static marker alive; price that maintenance by the pillars (`NoGo.mirror43_not_robust`). The sharp static family and its average-one singleton do not select sector workloads, physical seeds or tick calibration.
+
 ## Registration and records
 
 - Match receiver fields and requests to an amplitude readout and its retained-record contract (`RingReceiver.tick`, `Measurement.born`, `CoherentComparisonRepair.uncompute`).
