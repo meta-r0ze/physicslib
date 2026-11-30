@@ -1,5 +1,6 @@
 import PMKAutomaton.ClassicalLimit
 import PMKAutomaton.RestWorkload
+import PMKAutomaton.WallRestPhase
 import PMKAutomaton.NoGo
 import PMKAutomaton.Machine
 import PMKAutomaton.HandoffAdmittance

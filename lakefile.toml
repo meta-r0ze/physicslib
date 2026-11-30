@@ -69,6 +69,7 @@ globs = [
   "PMKAutomaton.TwoSiteHandoff",
   "PMKAutomaton.Values",
   "PMKAutomaton.WallCrossing",
+  "PMKAutomaton.WallRestPhase",
 ]
 
 [[lean_lib]]

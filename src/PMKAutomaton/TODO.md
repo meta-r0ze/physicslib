@@ -12,6 +12,10 @@ EP consumes those results for identification and comparison.
 
 - Relate the cutoff-free bound workload × width ≥ Δ to an admitted amplitude execution and its operational action (`RestWorkload.width_average`, `timed_width_average`). Derive the physical width and keep the static marker alive; price that maintenance by the pillars (`NoGo.mirror43_not_robust`). The sharp static family and its average-one singleton do not select sector workloads, physical seeds or tick calibration.
 
+## Static-wall phase to physical mode
+
+- Derive the maintained reflector, its width and occupied mode from a complete pillar-priced execution (`WallRestPhase.one_spectrum`, `two_wall_spectrum`). The flip walk retains a zero-phase mode. Its fundamental nonzero mode gives π radians per classical turn workload, while the homogeneous averaged Kac account gives a different phase (`one_turn_to_phase`, `averaged_kac_disagrees`). Neither the spectral gap nor the capacity maximum selects a physical generator.
+
 ## Registration and records
 
 - Match receiver fields and requests to an amplitude readout and its retained-record contract (`RingReceiver.tick`, `Measurement.born`, `CoherentComparisonRepair.uncompute`).

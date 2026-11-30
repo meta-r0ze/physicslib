@@ -97,6 +97,26 @@ Detailed contracts are in the Lean docstrings.
 | `RefreshSchedule` | Shared-job accounting. | Supplied node work. |
 | `WallCrossing` | Line-bundle chirality crossing. | Physical state and current identification. |
 
+## Static-wall quantum phase
+
+`WallRestPhase` uses the existing direction flip with no extra reflection
+phase and the existing ring moves. False is the forward port; true is backward.
+The spectrum includes a zero-phase uniform mode. The lowest nonzero phase
+is a spectral gap, not selection of a physical occupied mode.
+
+| Result | Lean entry point | Scope |
+| --- | --- | --- |
+| One static wall | `walk_unitary`, `reflecting_coin_matrix`, `one_conjugacy`, `one_spectrum`, `one_gap_is_smallest` | A permutation basis gives the exact 86-cycle spectrum exp(2πik/86). Lowest nonzero magnitude π/43 per tick, π per Δ ticks (`one_principal_rest_phase`). |
+| Turn-to-phase comparison | `one_turn_to_phase`, `phase_is_not_turn_count`, `zero_mode_disagreement` | Classical average one corresponds to π radians for the fundamental nonzero mode. The zero mode remains, so the classical workload does not force a positive phase for every eigenstate. |
+| Kac bridge boundary | `wall_kac_hypothesis_fails`, `averaged_kac_bounds`, `averaged_kac_disagrees` | The local wall rate one fails p < 1/2. The averaged p = 1/43 meets the numeric hypotheses, but its homogeneous bridge phase is in [1,43/41], strictly below π. It is a different generator. |
+| Capacity comparison | `capacity_comparison` | The upstream capacityTerm, equal to EP's later lineBudget, is πΔ = 43π. It is 43 times the fundamental period phase, a maximum budget rather than that mode's value. |
+| Two static walls | `arc_conjugacy`, `arc_spectrum`, `arc_gap_is_smallest`, `two_wall_conjugacy`, `two_wall_spectrum` | The width-w arc has spacing 2π/(2w). The full operator has both the 2w and 2(43-w) cycles. |
+| Phase workload and width | `arc_turn_to_phase`, `phase_workload_width`, `fundamental_phase_width` | In the chosen arc, raw period phase × width ≥ πΔ, with equality for the fundamental mode. The weaker ≥ Δ also follows. No rescaling is inserted into the operator. |
+
+The walls are retained inputs. Their maintenance, the physical width,
+reflection dynamics and mode admission still need a pillar-based execution.
+See `NoGo.mirror43_not_robust` and the [open tasks](TODO.md).
+
 ## Retained classical limits and counterexamples
 
 `ClassicalLimit` and `NoGo` contain the retained results of the classical
