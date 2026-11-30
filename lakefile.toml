@@ -35,8 +35,40 @@ globs = ["PMConstants", "PMConstants.+"]
 [[lean_lib]]
 name = "PMKAutomaton"
 srcDir = "src"
-# The machine is built with PMAction. This target adds the packet-level handoff.
-globs = ["PMKAutomaton", "PMKAutomaton.HandoffAdmittance", "PMKAutomaton.TwoSiteHandoff", "PMKAutomaton.OpenHandoff", "PMKAutomaton.OddReferenceSource", "PMKAutomaton.RootClockCalibration", "PMKAutomaton.ClockedRootTrials", "PMKAutomaton.Interface", "PMKAutomaton.Values", "PMKAutomaton.LocalController", "PMKAutomaton.RingReceiver", "PMKAutomaton.BoundaryErasure", "PMKAutomaton.Components", "PMKAutomaton.ClockAlignment", "PMKAutomaton.ClockTickWeights", "PMKAutomaton.ClockSites", "PMKAutomaton.WallCrossing", "PMKAutomaton.AlignedSectors", "PMKAutomaton.ClockPlaneProjection"]
+# Machine and Machine.* are built only with PMAction.
+globs = [
+  "PMKAutomaton",
+  "PMKAutomaton.AlignedAmplitude",
+  "PMKAutomaton.AlignedRootWalk",
+  "PMKAutomaton.AlignedSectors",
+  "PMKAutomaton.AlignedSpinLift",
+  "PMKAutomaton.BoundaryErasure",
+  "PMKAutomaton.ClassicalLimit",
+  "PMKAutomaton.ClockAlignment",
+  "PMKAutomaton.ClockPlaneProjection",
+  "PMKAutomaton.ClockSites",
+  "PMKAutomaton.ClockSymmetry",
+  "PMKAutomaton.ClockSymmetryFrames",
+  "PMKAutomaton.ClockSymmetryGenerators",
+  "PMKAutomaton.ClockSymmetryNormalForm",
+  "PMKAutomaton.ClockTickWeights",
+  "PMKAutomaton.ClockedRootTrials",
+  "PMKAutomaton.Components",
+  "PMKAutomaton.HandoffAdmittance",
+  "PMKAutomaton.Interface",
+  "PMKAutomaton.JointSuccessorConstraints",
+  "PMKAutomaton.LocalController",
+  "PMKAutomaton.NoGo",
+  "PMKAutomaton.OddReferenceSource",
+  "PMKAutomaton.OpenHandoff",
+  "PMKAutomaton.RingReceiver",
+  "PMKAutomaton.RootClockCalibration",
+  "PMKAutomaton.RootCollisionRoutes",
+  "PMKAutomaton.SpinRootFamily",
+  "PMKAutomaton.TwoSiteHandoff",
+  "PMKAutomaton.Values",
+  "PMKAutomaton.WallCrossing",
+]
 
 [[lean_lib]]
 name = "PMFlavor"

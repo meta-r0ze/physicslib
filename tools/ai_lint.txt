@@ -5,11 +5,13 @@ src/PMSubstrate/
 src/PMAction/
 src/PMConstants/
 src/PMKAutomaton/
-src/PMFlavor/
 src/PMElementaryParticles/
+src/PMFlavor/
+src/PMHadrons/
 src/PMAtoms/
 src/PMCosmology/
 
+Exception: PMKAutomaton.Machine and Machine.* share the PMAction build layer and are built only in that library.
 
 For example: PMConstants can and should refer to PMSubstrate lean and it shouldn't rederive anything.
 

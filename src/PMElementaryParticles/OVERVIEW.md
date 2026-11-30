@@ -228,12 +228,28 @@ predictions. No e8p data or row changes are made here. Composite lifetime rows
 | Generation geometry | `TrialityWalk.key_index_table`, `reference_ray_fixes_generations` | Clock key (0,1), reference key (1,0), neither (1,1) are distinct. Observed family map O. |
 | Conditional equal spectra | `AlignedRootWalk.homogeneous_sector_charpoly`; `TrialityWalk.beta_odd_readout`, `link_odd_readout` | Common homogeneous coefficients, coin and periodic domain imply equal spectra. Geometry forces neither common inputs nor different inputs. |
 | Generator selection | PMAction `GeneratorSelection.actual_rate_freedom`, `GeneratorConstraints` | Required workload per sector and operational action rate (9df4480). Flat economy does not select them. |
+| Koide constraint | `KoideSelection.koide_of_selected_average`, `koide_of_selected_worst` | Q = 2/3 under the named `GenerationRecord` premise and selected uniform law, with nonzero total amplitude and positive breaking norm. A constraint for later lepton masses; the substrate record and mass identification remain open. |
 | Declared mass comparisons | PMSubstrate `SpeciesFootprints`; EP `LeptonMasses`, `QuarkMasses`, `TierLedger` | Premise-based ledgers remain comparison targets, not sector spectra or input to this catalogue. |
 
 The 4f782e0 degeneracy audit finds no **forced** generation dependence and no
 unconditional forced degeneracy. It proves equality under the common-input
 hypotheses above. The required-workload question on the assembled walk remains
 the mass-column blocker. No mass comparison is used to fill a catalogue label.
+
+## Legacy mass ledgers (to be replaced)
+
+These modules remain in use. Their formulas and accounting do not select
+physical sector spectra. The table lists direct importers found with `grep`
+in `src` and `tools`; imports through library roots also reach downstream users.
+
+| Module | What it defines | Downstream importers |
+| --- | --- | --- |
+| `PMElementaryParticles.TierLedger` | Declared protocol tier sets and per-tier mass/decay status. | `PMElementaryParticles`, `PMElementaryParticles.ChannelStatusLedger`, `PMElementaryParticles.GluedExcursions`, `PMHadrons.CompositeStates` |
+| `PMElementaryParticles.LeptonMasses` | Charged-lepton mass formulas and feedback identities in electron units. | `PMAtoms.SpectralMeasure`, `PMElementaryParticles`, `PMElementaryParticles.LeptonLifetime`, `PMElementaryParticles.LineCapacity`, `PMElementaryParticles.MuonLifetime`, `PMElementaryParticles.TauBranching`, `PMElementaryParticles.TauE8`, `PMElementaryParticles.TauLifetime`, `PMElementaryParticles.Values`, `PMHadrons.CompositePhaseSpace`, `PMHadrons.KaonWidth`, `PMHadrons.Particle`, `PMHadrons.PionWidth`, `PMHadrons.SpinFlavour` |
+| `PMElementaryParticles.QuarkMasses` | Quark mass formulas and named tier costs in electron units. | `PMAtoms.ShellGaps`, `PMElementaryParticles`, `PMElementaryParticles.CarrierSpecies`, `PMElementaryParticles.Values`, `PMHadrons.MesonMasses` |
+| `PMElementaryParticles.MassScaling` | Contact-width dimensions and fifth-power mass scaling. | `PMElementaryParticles`, `PMElementaryParticles.MuonRate`, `PMElementaryParticles.SubstrateBridge`, `PMElementaryParticles.WeakMatching` |
+| `PMSubstrate.SpeciesFootprints` | Shared declared lepton and quark occupancy footprints. | `PMConstants.StrongRunning`, `PMElementaryParticles.LeptonMasses`, `PMElementaryParticles.LineCapacity`, `PMElementaryParticles.NoGo`, `PMElementaryParticles.QuarkMasses`, `PMElementaryParticles.SpacetimeProgram`, `PMElementaryParticles.Values`, `PMSubstrate` |
+| `PMElementaryParticles.MuonLifetime` | Continuum muon width and inverse lifetime using the declared mass ledger. | `PMElementaryParticles`, `PMElementaryParticles.LeptonLifetime`, `PMElementaryParticles.PhysicalUnits`, `PMElementaryParticles.SubstrateTransition`, `PMElementaryParticles.TauE8`, `PMElementaryParticles.Values`, `PMHadrons.BetaCalibration`, `PMHadrons.KaonWidth`, `PMHadrons.PionWidth` |
 
 ## Generation geometry: retained results
 
@@ -271,7 +287,7 @@ Retired approaches are not open tasks.
 
 | Approach | Why retired | Closing result or limit | Git hash |
 | --- | --- | --- | --- |
-| Derive ledgers by nested fermion levels and a muon parent | Counts, parent periods and promotion workloads were not derived. Ledger identities did not construct persistent systems. | Former `Muon.conditional_cost` was n + unresolved; `NoGo.phase_measure_not_event_count`, `unit_is_not_declared_quark_footprint`. | `9fbdf9d` |
+| Derive ledgers by nested fermion levels and a muon parent | Counts, parent periods and promotion workloads were not derived. Ledger identities did not construct persistent systems. | `NoGo.phase_measure_not_event_count`, `unit_is_not_declared_quark_footprint`. | `9fbdf9d` |
 | Infer six elementary charges from six pillar names | Pillar predicates do not assign six prices. Equal values do not identify resource ownership. | `NoGo.ring_pillars_do_not_force_six_prices`, `price_support_not_determined_by_value`. | `9fbdf9d` |
 | Price full-record maintenance by a chosen Hamming code | An equally short reversible code changes the distance. | `NoGo.encoding_changes_distance`. | `9fbdf9d` |
 | Force a fresh generation contact from period-end readability | A retained request can preload the generation. Identical observations cannot decode different initial identities. | `NoGo.preloaded_strong_family`, `no_reader_equal_initial_states`. | `9fbdf9d` |

@@ -2,29 +2,26 @@
 
 ## How the node and amplitude layers work now
 
-EP treats particles as lowest rest-phase states of conserved sectors of the
-native PMAction amplitude walk. Mass is rest phase per tick. Occupancy,
-measured as expected classical reversals per period, is its classical
-reading through the Kac bridge. The bridge is a small-rate limit; coherent
-Born flip counts are different. One line carries at most pi*Delta =
-capacityTerm of principal rest phase per period. Generation is a conserved
-sector. The clock key (0,1), reference key (1,0) and third key (1,1) are
-geometrically distinct. The assembled aligned walk and physical generator
-remain open. Generator selection needs a required workload per sector and
-its operational-action rate (9df4480). PMKAutomaton is the node machine for
-registration, records and decay. Its classical rule census serves as a
-deterministic-limit comparison, not a particle spectrum.
+KA defines the aligned E8 root walk and the node machine.
+The clock symmetry fixes the root classes. The spin lift acts on the
+amplitudes. The covariant root-link family gives the allowed coefficients.
+The ordered walk is unitary for supplied normalized links, rates and coin.
+These results do not select physical inputs or a factor order.
 
-The [node roadmap](TODO.md#node-machine-roadmap) covers registrations and
-decay. The [PMAction tasks](../PMAction/TODO.md#amplitude-spectrum-links)
-cover the aligned walk, payload commutators and physical generator.
-No receiver clock or firing schedule is a particle-construction task.
+The node machine handles registration, records and decay. Its interfaces
+state the inputs for handoff, reference supply and renewal. The retained
+classical limits test receiver rules; they do not select amplitude modes.
+See [EP](../PMElementaryParticles/OVERVIEW.md) for particle identification.
+
+The [node roadmap](TODO.md#node-machine-roadmap) covers registration and decay.
+The [PMAction tasks](../PMAction/TODO.md#amplitude-spectrum-links) cover the
+physical generator and its required workload.
 
 ## Current scorecard
 
 | Target | Checked result | What is still open |
 | --- | --- | --- |
-| Amplitude propagation | Local unitary split and conserved norm (`SplitUpdate.update_unitary`, `update_population`). | The full aligned-root operator and its physical sectors. |
+| Amplitude propagation | Local unitary split and conserved norm (`SplitUpdate.update_unitary`, `update_population`). | Physical seeds, rates, coin, factor order and sector admission. |
 | Mass and classical cost | `RestPhaseBridge.frame_kac_error`, `exact_energy_conserved`; the line bound is `LineCapacity.lineBudget`. | Native workload, action, energy reference and sector-dependent turn parameters. |
 | Photon comparison | Kind 1 has zero turns and finite-ring recurrence (`ClassicalLimit.passive_reversals`, `recurrent_passive`). | Physical photon sector and polarization belong to the amplitude walk. |
 | Electron comparison | A supplied-phase 43-site pattern returns in 86 ticks, turns twice and has zero drift (`ClassicalLimit.SingleGate.unit_cycle`). | This is not a native electron identification. No stored local clock is assumed. |
