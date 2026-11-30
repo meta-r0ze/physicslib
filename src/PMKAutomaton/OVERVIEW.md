@@ -46,6 +46,9 @@ on-site coin. This support match does not identify the two operators.
 | Bare scalar mean fails unitarity | `scalar_average_parity_zero`, `scalar_average_not_unitary` | A matrix lift or generator is not excluded. |
 | Root-stencil generation conservation | `stencil_preserves_generation` | Holds for any matrix weights; does not select them. |
 | Payload conservation criterion | `stencil_payload_commutes`; PMAction `WallExchange.payload_symmetry_iff` | Physical charge needs both directed-link commutators. |
+| Spacetime spin lift | `AlignedSpinLift.generator_implements`, `reversal_implements`, `projective_mul` | A projective pullback of the existing Gplus/Gpm spacetime action; the classical carrier permutation is separate. |
+| All covariant seed families | `SpinRootFamily.full_family`, `seed_parameters_injective`, `full_clock_covariance` | Three stabilizer-compatible normalized seeds; the full line stabilizer adds explicit reversal equations and equates forward/backward rates. |
+| Exact symbol and rest product | `SpinRootFamily.symbol_unitary`, `rest_matrix`, `wall_rest`, `rest_phase_bound` | No physical seed, scalar rest angle, vacuum or factor order is selected. |
 | Actual unitary root walk | `AlignedRootWalk.order_complete`, `walk_unitary`, `walk_preserves_generation` | Supplied normalized links, rates, coin and fixed order. |
 | Full clock-group root orbits | `same_orbit_iff`, `root_kind_counts`, `three_seed_formula`, `invariant_rates_iff` | Three orbits, sizes 6/6/12; three seed matrices constrained by stabilizers and three scalar rates. |
 | Fourier and sector transport | `hop_plane`, `step_plane`, `run_plane`, `unitary_sector_intertwiner`, `homogeneous_sector_charpoly` | Exact lattice-character symbols and equal spectra on a common homogeneous periodic domain. No physical slice is selected. |

@@ -11,7 +11,8 @@ points, not exhaustive lists. Lean source is the ground truth.
 The unitary assembly is now explicit. PMAction supplies the generic factors.
 PMKAutomaton supplies the 24 actual roots and their translations. These results
 select no carrier representation, order, on-site generator or physical vacuum.
-There is a concrete obstruction to assigning the current Clifford links directly.
+Use the spin action for Dirac coefficients. The earlier vector-action obstruction
+still holds for carrier permutations, but it does not exclude this spin action.
 
 | Question | Checked result | Input or boundary |
 | --- | --- | --- |
@@ -21,7 +22,15 @@ There is a concrete obstruction to assigning the current Clifford links directly
 | Cubic restriction | `cubic_factor`, `cubic_ordered` | The ordered cubic word gives the existing split. The symmetric tick uses a different finite-step order. |
 | Actual aligned roots | PMKAutomaton `AlignedRootWalk.order_complete`, `same_orbit_iff`, `invariant_rates_iff` | Gplus has three orbits of sizes 6, 6, 12. Invariant rates are three real scalars. |
 | Coefficient family | `AlignedWalk.seed_stabilizer`; PMKAutomaton `AlignedRootWalk.three_seed_formula` | For a supplied unitary carrier representation, three seed matrices determine the family. Each must satisfy its stabilizer commutants, nilpotence and normalization. This is not three unconstrained matrices. |
-| Native obstruction | EP `WalkCovariance.native_carrier_action`, `no_fixed_root_clifford` | An internal reflection fixes every spacetime root. Its native coordinate swap does not commute with beta or any current Clifford link. Other spin lifts are not excluded. |
+| Vector-action obstruction and resolution | EP `WalkCovariance.no_fixed_root_clifford`; `WalkSpinTransport.fixed_root_resolved` | The old vector permutation still fails. The spacetime spin lift of that internal reflection is scalar, so it commutes with every link. |
+| Pin reflection | `PinAction.reflection_unitary`, `fixes_beta`, `reflects_alpha` | Ordinary conjugation uses beta*gamma*alpha(n), the chirality-corrected graded Pin reflection. Matrices and orientation come from the existing Hamiltonian. |
+| Clock-group lift | PMKAutomaton `AlignedSpinLift.generator_implements`, `reversal_implements`, `exists_implementer`, `projective_mul` | All seven positive Weyl generators and the reversing word have unitary spin implementers. Their group relations hold up to a scalar unit phase. This is a pullback of the spacetime action, not a faithful Pin(8) construction. |
+| Complete coefficient parameters | `SpinRootFamily.fromSeeds`, `full_family`, `seed_parameters_injective` | Three two-wall seed matrices, each fixed by its actual spin stabilizer and subject to nilpotence and normalization. Transport constructs every member and recovery proves completeness. |
+| Full line-stabilizer constraint | `ReversalCompatible`, `full_clock_covariance`, `full_clock_spin_covariance`, `reversal_seed_classification`, `reversal_rates` | Add 24 linear reversal equations. Forward and backward scalar rates agree; the silent rate stays free. `wallFamily_reversal` proves this subfamily is nonempty. |
+| Native amplitude transport | EP `WalkSpinTransport.carrierLift_unitary`, `carrierLift_intertwining` | The existing odd-carrier isometry transports the spin action, with identity on its complement. This is not equality to a classical label permutation. |
+| Whole family and its rest matrix | `RootLinkSymbol.symbol_unitary`, `rest_formula`; `SpinRootFamily.rest_matrix`, `symbol_reverse` | Every normalized member is unitary. Its rest matrix is the explicit palindromic product of rotations of c+c-adjoint and the supplied on-site path. General seeds need not share a rest involution. |
+| Explicit nonempty member | `SpinRootFamily.wallFamily`, `wall_rest`, `rate_sum` | The existing two-wall multiplicity admits a common transfer link. With identity on-site factor its rest rotation angle is t*(6*aF+6*aB+12*aS). This is a member, not a selected particle or Dirac kinetic law. |
+| Spin rotation and tick return | EP `WalkSpinTransport.vector_rotation_word`, `spin_rotation_word`, `spin_rotation_twice`; `SpinRootFamily.wall_zero_rates` | The specified rotation loop closes on vectors and gives minus identity on spinors. Twice gives plus identity. No theorem maps that loop to 43 ticks; zero-rate ticks disprove a universal doubled-period rule. |
 | Generation | PMKAutomaton `AlignedRootWalk.walk_preserves_generation` | Every factor and the on-site coin preserve the actual glue-key projectors on an even periodic root lattice. |
 | Equal sector spectra | `AlignedRootWalk.unitary_sector_intertwiner`, `homogeneous_sector_charpoly` | Common homogeneous links, coin, rates and periodic domain give unitary-equivalent sectors. Different boundary or reference restrictions are outside this theorem. |
 | Payload charge | EP `WalkCharge.charge_blocks`, `free_links`, `wall_charge_iff` | Charge is the canonical rational channel charge. Both directed links commute exactly when every nonzero link joins equal charges. |
@@ -35,8 +44,10 @@ For the wall coin the rest eigenphases are exp(-i*t*wallRate*E), with
 E = 0, +1 or -1. For the detuned central Hamiltonian they are exp(-i*t*E),
 with signed rest branches +/-g(delta) and +/-(g(delta)+1). The wall rate is
 not detuning. The on-site compensation is an explicit family choice, not a
-selected generator. No full-Gplus native aligned-walk dispersion follows while
-the direct-link covariance obstruction remains.
+selected generator. The spin-covariant family now has an exact matrix dispersion. It does not
+select a scalar rest angle. Full fixed-tick Closure covariance still needs
+a compatible factor order and on-site path. A general Dirac tangent and a
+physical vacuum sector do not follow from these family constraints.
 
 ## Amplitude walk and the rest-phase bridge
 

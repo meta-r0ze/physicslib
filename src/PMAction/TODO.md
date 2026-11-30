@@ -26,9 +26,9 @@ external calculation awaiting formal verification. Each current theorem states i
 
 ## Amplitude spectrum links
 
-- Construct a native carrier spin lift or root-link assignment that meets full clock-group covariance; the direct Clifford assignment fails the internal fixed-root stabilizer (`WalkCovariance.no_fixed_root_clifford`, downstream EP; `AlignedWalk.seed_stabilizer`).
+- Derive the physical seeds, on-site path and occupied workload in the complete spin-covariant family; the matrix parameterization selects none (PMKAutomaton `SpinRootFamily.Seeds`, `full_family`, `reversal_seed_classification`; `GeneratorSelection`).
 - Derive a factorization whose full tick is Closure covariant, not only its ordered factors; a palindrome gives inverse-time symmetry but is not permutation invariant (`AlignedWalk.word_covariant`, `palindrome_not_permutation_invariant`).
-- Identify the physical spatial slice, Fourier character and root-to-Clifford map; the conditional root symbol and rest formulas do not select this map (PMKAutomaton `AlignedRootWalk.hop_plane`; `AlignedRestPhase.rest_symbol_for_coin`).
+- Identify the physical spatial slice, admitted native sector and vacuum in the spin-covariant family (`RootLinkSymbol.rest_formula`; PMKAutomaton `SpinRootFamily.rest_matrix`; EP `WalkSpinTransport.carrierLift_intertwining`).
 - Identify the physical generator, vacuum-relative branch and tick duration; prove its selected eigenphase matches the centered half-gap (`AlignedRestPhase.relative_eigenphase`, `half_gap_error`; `RestPhaseBridge.exact_energy_conserved`).
 - Derive the physical payload links and prove their charge selection rule; free identity-payload links commute, while a lone neutrino/electron entry does not (EP `WalkCharge.free_links`, `charged_entry_obstruction`).
 - Connect the weak vertex and couplings to admitted multi-carrier amplitude states and prove joint charge conservation (`WeakVertex.vertex_eq`, `ChargedCurrent.vertex_coefficient`).

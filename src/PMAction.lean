@@ -358,3 +358,6 @@ import PMAction.GeneratorSelection
 
 import PMAction.AlignedWalk
 import PMAction.AlignedRestPhase
+
+import PMAction.PinAction
+import PMAction.RootLinkSymbol

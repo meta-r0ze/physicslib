@@ -28,4 +28,7 @@ import PMKAutomaton.AlignedAmplitude
 
 import PMKAutomaton.AlignedRootWalk
 
+import PMKAutomaton.AlignedSpinLift
+import PMKAutomaton.SpinRootFamily
+
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/

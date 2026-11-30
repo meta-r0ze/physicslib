@@ -6,7 +6,7 @@ and the [node-machine roadmap](../PMKAutomaton/TODO.md#node-machine-roadmap).
 
 ## Identification
 
-- Resolve the native root-link covariance obstruction before identifying the aligned-walk particle sectors (`WalkCovariance.no_fixed_root_clifford`; PMAction TODO).
+- Derive which common-input hypothesis fails for physical generations: seeds/rates, on-site coin, admitted domain or reference restriction; the existing geometric distinctions force none (`SpinRootFamily.full_family`, `TrialityWalk.reference_ray_fixes_generations`, `AlignedRootWalk.homogeneous_sector_charpoly`; PMAction TODO).
 - Identify physical colour and B/L observables on the selected amplitude space; generation and free-payload charge transport are certified on their stated common domains (`AlignedRootWalk.walk_preserves_generation`, `WalkCharge.free_links`).
 - Identify the retained reference family and energy basis once the native generator and required workload are derived (`TrialityWalk.reference_ray_fixes_generations`; PMAction `GeneratorSelection`).
 - Reconcile the raw clock exchange with the flavour reference under omitted-class transport before assigning flavour names (`TrialityWalk.clock_exchange_transport`, `reference_exchange_transport`; PMFlavor `ReferenceFlavour.reference_z2_balance`).

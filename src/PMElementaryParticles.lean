@@ -123,3 +123,5 @@ import PMElementaryParticles.GeneratorConstraintBoundary
 
 import PMElementaryParticles.WalkCharge
 import PMElementaryParticles.WalkCovariance
+
+import PMElementaryParticles.WalkSpinTransport
