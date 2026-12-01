@@ -198,3 +198,30 @@ classes (the total singlet is invisible), 15 visible channels per generation, an
 Each program meets the six pillars on the 43-site ring (`spine_generations`). Masses are open.
 The generation count has a catalog row, `light_generations`, compared with `N_ν` from the Z
 invisible width.
+
+## Inverse one-type light-spectrum comparison
+
+This standalone diagnostic reads the proved `PMKAutomaton.LightSpectrum`
+invariants through `PMKAutomaton.Values`. It does not add a fitted value to the
+prediction catalog. With the usual import caches available, run only fast checks:
+
+```sh
+./build.sh lean tools/e8p/LightSpectrumInput.lean > /tmp/light-spectrum-input.log
+python3 tools/e8p/light_spectrum_comparison.py /tmp/light-spectrum-input.log
+```
+
+`LightSpectrumInput.lean` exports exact rational evaluations and existing frozen
+experimental inputs. `Values.light_invariants_degree` proves degree at most 14.
+The Python tool reconstructs each polynomial by exact rational interpolation,
+checks five additional exported samples, and brackets inverse roots using exact
+rational residual signs. It never reimplements the model coefficients. The
+normalization and radical evaluation use decimal arithmetic only for display.
+
+[The recorded report](LightSpectrumComparison.md) shows both orientations,
+forward reciprocal branches, input-endpoint sensitivities, the conditional
+shared-flip comparison, and separate-up-flip ratios. These are inverse fits on
+the displayed branch, not predictions or proved uniqueness of the inverse.
+Quark inputs use different scales/schemes; common-scale matching and common
+crossing normalization are needed for a physical universality test. No absolute
+neutrino mass ratio is supplied. The first-order zero remains distinct from the
+open next-order first-generation mass.

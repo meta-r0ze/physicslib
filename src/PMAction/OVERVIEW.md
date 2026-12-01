@@ -727,3 +727,10 @@ Forward t and 1/t have the same delta-normalized invariant pair (`LightSpectrum.
 The conjugate up-type link (`SectorLinks.standard_links`) may require a different
 flip or orientation. This is an open event-law question, not a conclusion of the
 read-count selection theorem.
+
+## Light-spectrum comparison interface
+
+| Interface | Content | Scope |
+| --- | --- | --- |
+| KA `Values.lightPlusTraceQ`, `lightPlusProductQ`, `lightReverseTraceQ`, `lightReverseProductSqQ` | Exact rational evaluations of the proved invariant formulas. `light_invariants_degree` certifies their interpolation degree. | No fitted ratio or measured input is in these values. |
+| [e8p inverse report](../../tools/e8p/LightSpectrumComparison.md) | Per-type inverse ratios, both orientations, reciprocal forward branches and the conditional shared-flip comparison. | Comparison only. Cross-sector interpretation needs common scale, scheme, mass conversion and crossing normalization. Carrier ratios and per-type orientation remain open. |

@@ -1,3 +1,5 @@
+import PMKAutomaton.LightSpectrum
+import Mathlib.Tactic.ComputeDegree
 import PMKAutomaton.FixedWalk
 import PMKAutomaton.Interface
 import PMKAutomaton.RingReceiver
@@ -329,5 +331,28 @@ theorem mixedReceiverRate_all_booked (either : Bool) :
   · exact mixedReceiverRate_and _
   · rw [mixedReceiverRate_or]
     norm_num [Delta_eq]
+
+
+/-- Computable one-type invariants for comparison tools. These are exact
+rational evaluations of the proved formulas, not fitted ratios or masses. -/
+def lightPlusTraceQ (t : ℚ) : ℚ := LightSpectrum.plusTrace t
+def lightPlusProductQ (t : ℚ) : ℚ := LightSpectrum.plusProduct t
+def lightReverseTraceQ (t : ℚ) : ℚ := LightSpectrum.reverseTrace t
+def lightReverseProductSqQ (t : ℚ) : ℚ := LightSpectrum.reverseProductSq t
+
+/-- Fifteen rational samples determine each exported invariant. -/
+theorem light_invariants_degree :
+ (LightSpectrum.plusTrace (Polynomial.X : Polynomial ℚ)).natDegree≤14 ∧
+ (LightSpectrum.plusProduct (Polynomial.X : Polynomial ℚ)).natDegree≤14 ∧
+ (LightSpectrum.reverseTrace (Polynomial.X : Polynomial ℚ)).natDegree≤14 ∧
+ (LightSpectrum.reverseProductSq (Polynomial.X : Polynomial ℚ)).natDegree≤14 := by
+ simp only [LightSpectrum.plusTrace,LightSpectrum.plusProduct,LightSpectrum.reverseTrace,LightSpectrum.reverseProductSq]
+ refine ⟨?_,?_,?_,?_⟩
+ all_goals compute_degree!
+
+abbrev lightPlusSmall := LightSpectrum.plusSmall
+abbrev lightPlusLarge := LightSpectrum.plusLarge
+abbrev lightReverseSmall := LightSpectrum.reverseSmall
+abbrev lightReverseLarge := LightSpectrum.reverseLarge
 
 end PMKAutomaton.Values
