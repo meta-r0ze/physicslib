@@ -9,6 +9,9 @@ Internal transformations have no action on this spin factor. Their native
 carrier-label action is not replaced or identified with this spin action.
 The matrices are the existing Hermitian Hamiltonian Clifford set. Ordinary
 conjugation uses the chirality-corrected graded Pin reflection.
+The canonical outer-wall representation is gradedDoubled: odd chirality
+grade exchanges the walls; even grade acts within each wall. Scalar
+projective phases do not change this grade.
 -/
 noncomputable section
 namespace PMKAutomaton.AlignedSpinLift
@@ -266,21 +269,184 @@ instance : MulAction PositiveCover AlignedRootWalk.Root where
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
-/-- The existing two-wall carrier space carries the same spin action on both walls. -/
-def doubled (U : unitary Spin) : unitary (Matrix Sites Sites ℂ) :=
-  ⟨fromBlocks U.val 0 0 U.val, by
-    have hl : U.valᴴ*U.val=1 := U.property.1
-    have hr : U.val*U.valᴴ=1 := U.property.2
-    constructor
-    · change (fromBlocks U.val 0 0 U.val)ᴴ*fromBlocks U.val 0 0 U.val=1
-      simp [fromBlocks_conjTranspose,fromBlocks_multiply,hl,fromBlocks_one]
-    · change fromBlocks U.val 0 0 U.val*(fromBlocks U.val 0 0 U.val)ᴴ=1
-      simp [fromBlocks_conjTranspose,fromBlocks_multiply,hr,fromBlocks_one]⟩
+/-- Scalar sign of a chirality grade. -/
+def gradeSign (b : Bool) : ℂ := if b then -1 else 1
 
-def representation : PositiveCover →* unitary (Matrix Sites Sites ℂ) where
-  toFun p := doubled p.val.2
-  map_one' := by apply Subtype.ext; exact fromBlocks_one
-  map_mul' p q := by apply Subtype.ext; simp [doubled,fromBlocks_multiply]
+def HasGrade (b : Bool) (U : Spin) : Prop := U*gamma = gradeSign b • (gamma*U)
+
+theorem sign_xor (b c : Bool) : gradeSign (Bool.xor b c) = gradeSign c*gradeSign b := by
+  cases b <;> cases c <;> norm_num [gradeSign]
+
+theorem reflection_chirality (v : Fin 3 → ℝ) :
+    PinAction.reflection v * gamma = -(gamma*PinAction.reflection v) := by
+  have hs : PinAction.spatial v*gamma = gamma*PinAction.spatial v := by
+    simp only [PinAction.spatial, Matrix.sum_mul, Matrix.mul_sum, Matrix.smul_mul, Matrix.mul_smul, alpha_gamma]
+  have hgb : gamma*ConcreteFermion.beta = -(ConcreteFermion.beta*gamma) := by rw [beta_gamma]; simp
+  unfold PinAction.reflection
+  calc
+    _ = ConcreteFermion.beta*(gamma*(PinAction.spatial v*gamma)) := by noncomm_ring
+    _ = ConcreteFermion.beta*((gamma*gamma)*PinAction.spatial v) := by rw [hs, Matrix.mul_assoc]
+    _ = ConcreteFermion.beta*PinAction.spatial v := by rw [gamma_square, one_mul]
+    _ = -((-(ConcreteFermion.beta*gamma))*gamma*PinAction.spatial v) := by
+      simp [neg_mul, Matrix.mul_assoc, gamma_square]
+    _ = _ := by rw [← hgb]; noncomm_ring
+
+theorem reversal_chirality : PinAction.reversal*gamma = -(gamma*PinAction.reversal) := by
+  have hgb : gamma*ConcreteFermion.beta = -(ConcreteFermion.beta*gamma) := by rw [beta_gamma]; simp
+  simp [PinAction.reversal, ← Matrix.mul_assoc, hgb]
+
+/-- Only the four generators acting by a spacetime reflection have odd grade. -/
+def generatorGrade (g : Fin 7) : Bool := decide (g.val < 3 ∨ g = 6)
+
+theorem generator_chirality (g : Fin 7) :
+    (g.val < 3 ∨ g = 6 → generatorMatrix g*gamma = -(gamma*generatorMatrix g)) ∧
+    (¬(g.val < 3 ∨ g = 6) → generatorMatrix g = 1) := by
+  constructor
+  · intro h
+    simp only [generatorMatrix, h, ite_true]
+    exact reflection_chirality _
+  · intro h
+    simp [generatorMatrix, h]
+
+theorem generator_hasGrade (g : Fin 7) : HasGrade (generatorGrade g) (generatorMatrix g) := by
+  by_cases h : g.val < 3 ∨ g = 6
+  · simpa [HasGrade, generatorGrade, h, gradeSign] using (generator_chirality g).1 h
+  · simp [HasGrade, generatorGrade, h, gradeSign, (generator_chirality g).2 h]
+
+theorem hasGrade_one : HasGrade false (1 : Spin) := by simp [HasGrade, gradeSign]
+
+theorem hasGrade_mul {b c : Bool} {U V : Spin} (hu : HasGrade b U) (hv : HasGrade c V) :
+    HasGrade (Bool.xor b c) (U*V) := by
+  unfold HasGrade at *
+  calc
+    (U*V)*gamma = U*(V*gamma) := Matrix.mul_assoc _ _ _
+    _ = gradeSign c • ((U*gamma)*V) := by rw [hv, Matrix.mul_smul, ← Matrix.mul_assoc]
+    _ = (gradeSign c*gradeSign b) • (gamma*(U*V)) := by
+      rw [hu, Matrix.smul_mul, smul_smul, Matrix.mul_assoc]
+    _ = _ := by rw [sign_xor]
+
+theorem hasGrade_smul {b : Bool} {U : Spin} (h : HasGrade b U) (z : ℂ) : HasGrade b (z • U) := by
+  unfold HasGrade at h ⊢
+  simp only [Matrix.smul_mul, Matrix.mul_smul, h, smul_comm z (gradeSign b)]
+
+/-- Grade is unique on unitaries, so a projective phase cannot change it. -/
+theorem grade_unique (U : unitary Spin) {b c : Bool} (hb : HasGrade b U.val) (hc : HasGrade c U.val) : b = c := by
+  have he := congrArg (fun A : Spin => A*U.valᴴ) (hb.symm.trans hc)
+  have hu : U.val*U.valᴴ = 1 := U.property.2
+  simp only [Matrix.smul_mul, Matrix.mul_assoc, hu, mul_one] at he
+  have hs : gradeSign b = gradeSign c := by
+    have ht := congrArg (fun A : Spin => A 0 0) he
+    simpa [gamma] using ht
+  cases b <;> cases c <;> first | rfl | norm_num [gradeSign] at hs
+
+theorem phase_does_not_change_grade (U V : unitary Spin) (z : ℂ) (hz : U.val = z • V.val)
+    {b c : Bool} (hu : HasGrade b U.val) (hv : HasGrade c V.val) : b = c := by
+  apply grade_unique U hu
+  rw [hz]
+  exact hasGrade_smul hv z
+
+def wordGrade : List (Fin 7) → Bool
+  | [] => false
+  | g::gs => Bool.xor (generatorGrade g) (wordGrade gs)
+
+theorem word_hasGrade (gs : List (Fin 7)) : HasGrade (wordGrade gs) (wordMatrix gs) := by
+  induction gs with
+  | nil => exact hasGrade_one
+  | cons g gs ih => exact hasGrade_mul (generator_hasGrade g) ih
+
+private theorem cover_word_phase (p : PositiveCover) :
+    ∃ gs : List (Fin 7), ∃ z : ℂ, z*star z = 1 ∧ p.val.2.val = z • wordMatrix gs := by
+  obtain ⟨gs, hg⟩ := positive_generators_exhaustive p.val.1
+  have hw : Implements (includePositive p.val.1) (wordMatrix gs) := by
+    rw [← hg]
+    exact word_implements gs
+  obtain ⟨z, hz, he⟩ := implementer_phase p.val.2 ⟨wordMatrix gs, word_unitary gs⟩ p.property hw
+  exact ⟨gs, z, hz, he⟩
+
+theorem cover_hasGrade (p : PositiveCover) : ∃ b, HasGrade b p.val.2.val := by
+  obtain ⟨gs, z, _, he⟩ := cover_word_phase p
+  refine ⟨wordGrade gs, ?_⟩
+  rw [he]
+  exact hasGrade_smul (word_hasGrade gs) z
+
+def chiralityGrade (p : PositiveCover) : Bool := Classical.choose (cover_hasGrade p)
+
+theorem chiralityGrade_spec (p : PositiveCover) : HasGrade (chiralityGrade p) p.val.2.val :=
+  Classical.choose_spec (cover_hasGrade p)
+
+theorem chiralityGrade_one : chiralityGrade 1 = false :=
+  grade_unique (1 : unitary Spin) (chiralityGrade_spec 1) hasGrade_one
+
+theorem chiralityGrade_mul (p q : PositiveCover) :
+    chiralityGrade (p*q) = Bool.xor (chiralityGrade p) (chiralityGrade q) :=
+  grade_unique (p*q).val.2 (chiralityGrade_spec (p*q))
+    (hasGrade_mul (chiralityGrade_spec p) (chiralityGrade_spec q))
+
+/-- The same grade as a bundled homomorphism to the multiplicative form of Z/2. -/
+def gradeHom : PositiveCover →* Multiplicative (ZMod 2) where
+  toFun p := Multiplicative.ofAdd (if chiralityGrade p then 1 else 0)
+  map_one' := by simp [chiralityGrade_one]
+  map_mul' p q := by
+    change Multiplicative.ofAdd (if chiralityGrade (p*q) then (1 : ZMod 2) else 0) =
+      Multiplicative.ofAdd ((if chiralityGrade p then 1 else 0)+(if chiralityGrade q then 1 else 0))
+    rw [chiralityGrade_mul]
+    cases chiralityGrade p <;> cases chiralityGrade q <;> decide +kernel
+
+/-- Explicit generator in the existing cover, with the displayed spin implementer. -/
+def generatorCover (g : Fin 7) : PositiveCover :=
+  ⟨(positiveGenerator g, ⟨generatorMatrix g, generator_unitary g⟩), generator_implements g⟩
+
+theorem generator_grade (g : Fin 7) : chiralityGrade (generatorCover g) = generatorGrade g :=
+  grade_unique (generatorCover g).val.2 (chiralityGrade_spec _) (generator_hasGrade g)
+
+private theorem generator_beta (g : Fin 7) : generatorMatrix g*ConcreteFermion.beta = ConcreteFermion.beta*generatorMatrix g := by
+  unfold generatorMatrix
+  split_ifs
+  · exact PinAction.fixes_beta _
+  · simp
+
+private theorem word_beta (gs : List (Fin 7)) : wordMatrix gs*ConcreteFermion.beta = ConcreteFermion.beta*wordMatrix gs := by
+  induction gs with
+  | nil => simp [wordMatrix]
+  | cons g gs ih =>
+    change (generatorMatrix g*wordMatrix gs)*ConcreteFermion.beta = ConcreteFermion.beta*(generatorMatrix g*wordMatrix gs)
+    rw [Matrix.mul_assoc, ih, ← Matrix.mul_assoc, generator_beta, Matrix.mul_assoc]
+
+theorem cover_fixes_beta (p : PositiveCover) : p.val.2.val*ConcreteFermion.beta = ConcreteFermion.beta*p.val.2.val := by
+  obtain ⟨gs, z, _, he⟩ := cover_word_phase p
+  rw [he]
+  simp only [Matrix.smul_mul, Matrix.mul_smul, word_beta]
+
+/-- Exchange outer walls exactly when the spin part changes chirality. -/
+def gradedMatrix (b : Bool) (U : Spin) : Matrix Sites Sites ℂ :=
+  if b then fromBlocks 0 U U 0 else fromBlocks U 0 0 U
+
+def gradedUnitary (b : Bool) (U : unitary Spin) : unitary (Matrix Sites Sites ℂ) :=
+  ⟨gradedMatrix b U.val, by
+    have hl : U.valᴴ*U.val = 1 := U.property.1
+    have hr : U.val*U.valᴴ = 1 := U.property.2
+    constructor
+    · change (gradedMatrix b U.val)ᴴ*gradedMatrix b U.val = 1
+      cases b <;> simp [gradedMatrix, fromBlocks_conjTranspose, fromBlocks_multiply, hl, fromBlocks_one]
+    · change gradedMatrix b U.val*(gradedMatrix b U.val)ᴴ = 1
+      cases b <;> simp [gradedMatrix, fromBlocks_conjTranspose, fromBlocks_multiply, hr, fromBlocks_one]⟩
+
+/-- A genuine unitary representation of PositiveCover, not just a projective section. -/
+def gradedDoubled : PositiveCover →* unitary (Matrix Sites Sites ℂ) where
+  toFun p := gradedUnitary (chiralityGrade p) p.val.2
+  map_one' := by
+    apply Subtype.ext
+    simp [gradedUnitary, gradedMatrix, chiralityGrade_one, fromBlocks_one]
+  map_mul' p q := by
+    apply Subtype.ext
+    change gradedMatrix (chiralityGrade (p*q)) (p.val.2.val*q.val.2.val) =
+      gradedMatrix (chiralityGrade p) p.val.2.val*gradedMatrix (chiralityGrade q) q.val.2.val
+    rw [chiralityGrade_mul]
+    cases chiralityGrade p <;> cases chiralityGrade q <;> simp [gradedMatrix, fromBlocks_multiply]
+
+
+/-- The canonical chirality-graded wall representation. -/
+def representation : PositiveCover →* unitary (Matrix Sites Sites ℂ) := gradedDoubled
 
 /-- Every geometric transporter has a unitary spin lift. -/
 def lift (g : Gplus) : PositiveCover :=

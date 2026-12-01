@@ -53,8 +53,8 @@ particle still needs a mode admission and a vacuum reference.
 | Occupancy | The moving amplitude carries the state. The unitary walk keeps its norm. | PMKAutomaton `SpinRootFamily.walk_unitary`; PMAction `SplitUpdate.update_population`. A physical occupancy readout is still needed. Nonzero momentum alone does not prove motion (`RestReversal.zero_rates_no_transport`). |
 | Mass | In the unit-link domain-wall model, intrinsic mass is the wall-detuning seesaw: m has leading value δ². Confinement can also set a mode spacing. | PMKAutomaton `GradedWalls.light_eigenvalue`, `light_square_formula`, `light_quartic_error`, `unit_link_schur_block`; `WallRestPhase.one_gap_is_smallest`, `arc_gap_is_smallest`. The exact m is √(δ²+1/4)−1/2. Physical graded-family admission, detuning, scalar vertex and per-key coupling remain open. |
 
-Reversal exchanges beta modules, not the outer walls of the doubled space
-(`RestReversal.outer_wall_counterexample`). Beta and gamma chirality are
+Canonical graded reversal exchanges both beta modules and outer walls
+(`RestReversal.rest_reversal_both_beta`, `rest_reversal_both_outer`). Beta and gamma chirality are
 not the same. The zero-phase counterexamples exclude a universal rule that
 zero rest phase forces zero crossing rates (`cancellation_counterexample`,
 `positive_wrapping_counterexample`).

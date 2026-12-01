@@ -240,11 +240,11 @@ are not interchangeable. The papers' names do not supply the missing vertex.
 | Test | Checked result | What the map does |
 | --- | --- | --- |
 | Common wall space | `shared_wall_space` | KA uses `ConcreteFermion.Sites = Fin 4 ⊕ Fin 4`, exactly the domain of the concrete `DomainWallSpectrum.H`. This is not a second incompatible wall-index type. Nor does that type equality identify spin modes with the aligned geometric D4 factors. |
-| KA wall transfer | `wall_link_action`, `wall_link_preserves_chirality`, `opposite_chiral_component_zero` | `wallLink` copies all four spin coordinates from the second outer wall to the first. It preserves gamma chirality and has no component between opposite chiral sectors. |
-| Actual domain-wall hop | `no_scalar_repairs_directed_hop` | The existing directed hop is −β(1+γ)/2, not I. No scalar multiple of `wallLink` equals this hop on the same walls. This tests the existing operator, not every possible future scalar vertex. |
-| Exact operator map | `domainwall_hop_map` | The rest Hamiltonian is the sum of the directed wall copy composed with the existing hop block and the reverse copy composed with the back block. The beta/chirality filters are required; a scalar rescaling does not replace them. |
-| Chirality versus outer wall | `kernel_current_map`, `outer_wall_not_chiral_sector`, `wall_link_leaves_zero_kernel` | The current projector selects the second outer wall only on the actual domain-wall zero kernel. Off that kernel it can retain a first-wall state. KA's unfiltered copy takes an exhibited zero mode outside that kernel. This is not a no-go for a future mass-generating vertex. |
-| Existing carrier map | `carrier_wall_map`, `carrier_wall_link_map` | `CarrierVacuumSector.embedding` embeds the two spinor walls into odd modes of two copies of the same native carrier class and keeps their outer tags. It does not select distinct-class generation placement or a scalar coupling. |
+| KA wall transfer | `wall_link_action`, `wall_link_preserves_chirality`, `opposite_chiral_component_zero` | `wallLink` transfers Pplus from the second wall to the first and Pminus in reverse. It preserves gamma chirality. |
+| Actual domain-wall hop | `no_scalar_repairs_directed_hop` | The existing directed hop is −β(1+γ)/2. No scalar multiple of `wallLink` equals this hop on the same walls. This tests the existing operator, not every possible future scalar vertex. |
+| Exact operator map | `domainwall_hop_map` | The exact relation is H(0,0) = -beta8 * wallLink. The beta operator is required; scalar rescaling does not replace it. |
+| Chirality versus outer wall | `kernel_current_map`, `outer_wall_not_chiral_sector`, `wall_link_kills_zero_kernel` | The current projector selects the second outer wall only on the actual domain-wall zero kernel. Off that kernel it can retain a first-wall state. The canonical graded coefficient annihilates that kernel. This is not a no-go for a future mass-generating vertex. |
+| Existing carrier map | `carrier_wall_map` | `CarrierVacuumSector.embedding` embeds the two spinor walls into odd modes of two copies of the same native carrier class and keeps their outer tags. It does not select distinct-class generation placement or a scalar coupling. |
 | Scalar charge contract | `scalar_charge_contract`; PMConstants `SectorLinks.links_iff_yukawa`, `standard_links`, `LinkMass.link_charge_one` | The four endpoint charge differences are (1,−1,−1,1). They are charges, not matrix elements or generation-dependent coupling amplitudes. `LinkMass.theta` acts on a scalar weak doublet; it is not a supplied scalar-dependent fermion vertex on Sites. |
 
 The unqualified step-1 identification therefore does not hold: common wall
@@ -264,31 +264,25 @@ clock units before comparing a key's coupling or applying necessary response.
 
 ## Chirality-graded walls
 
-`GradedWalls` tests a new representation without changing `AlignedSpinLift`
-or `SpinRootFamily`. The geometric root action and the existing positive
-spin cover stay the same. Only the action on the two outer walls changes.
+`AlignedSpinLift.representation` is the canonical `gradedDoubled` action.
+Odd chirality grade exchanges the outer walls. `SpinRootFamily` uses it
+for all seed stabilizers and transported coefficients. `GradedWalls` checks
+the domain-wall Hamiltonian and its unit-link rest spectrum.
 
-| Test | Lean entry point | Result and scope |
+| Result | Lean entry point | Scope |
 | --- | --- | --- |
-| Chirality of generators | `generator_chirality`, `generator_hasGrade`, `reversal_chirality` | Generators 0,1,2,6 anticommute with gamma. Generators 3,4,5 are identity on the spin factor. Pin reversal also anticommutes with gamma; no reversing-group covariance is claimed here. |
-| Grade | `chiralityGrade_spec`, `chiralityGrade_mul`, `gradeHom`, `phase_does_not_change_grade` | Every PositiveCover element has a unique grade. Multiplication adds grades in Z/2. A scalar projective phase cannot change the grade. |
-| New representation | `gradedDoubled` | Even elements use diag(U,U); odd elements use [[0,U],[U,0]]. This is a genuine unitary representation of PositiveCover. |
-| Wall/chirality locking | `graded_preserves_locking`, `doubled_odd_flips_locking`, `zero_modes_locked` | The new action preserves wall-sign times gamma. The old odd doubling flips it. The actual domain-wall zero modes have locking value +1. |
-| Domain-wall covariance | `hamiltonian_covariant`, `cover_hamiltonian_covariant`, `geometric_covariance`, `rest_covariant` | Holds for every positive-cover element, hence every Gplus generator. The kinetic matrix transforms with the spin action; at K=0 the rest Hamiltonian is invariant at every detuning. The generic proof needs only the intertwining relations, fewer assumptions than `hamiltonian_square`. |
-| Failure of old doubling | `doubled_reflection_fails` | The displayed generator 6 fails to commute with the actual rest Hamiltonian already at zero detuning. Step 3 holds for the new action and fails for the old one. |
-| Existing constant link | `wallLink_conjugation`, `wallLink_not_covariant` | Odd elements send wallLink to its adjoint. The old constant wallFamily is not covariant for the new action. Its old theorems still concern the old representation. |
-| Domain-wall pair | `hop_pair_admissible`, `domainLink_nilpotent`, `domainLink_normalization`, `domainLink_not_normalized` | The four-spinor hop/back pair is nilpotent and normalized. A single directed hop embedded on eight outer-wall components remains nilpotent but normalizes only to diag(Pminus,Pplus), not identity. It is not a normalized eight-component root link. |
-| Admissible family shape | `Family`, `Seeds`, `seedData`, `family_three_seeds`, `canonicalFamily` | Three root-orbit seed matrices obey the graded stabilizer constraints, nilpotence and full normalization. Every admissible family is transported from those seeds. A chirality-correlated constant member is exhibited; this selects no physical seed or rate. |
-| Exact light spectrum | `light_eigenvalue`, `light_square_formula`, `zero_modes` | In the existing unit-link domain-wall model at K=0, m = √(δ²+1/4)−1/2 is an actual eigenvalue and m² = δ²+1/2−√(δ²+1/4). At δ=0 the kernel has dimension four. Reuses `DetuningGap` and `WallDispersion`. |
-| Quadratic detuning law | `light_quadratic_bounds`, `light_quartic_error` | δ²/(1+δ²) ≤ m ≤ δ² and \|m−δ²\| ≤ δ⁴. Thus m has leading value δ² as δ tends to zero. No detuning is selected. |
-| Seesaw link | `seesaw_unit_link`, `unit_link_schur_block` | Reuses `WallSeesaw.effective_light_block`. At unit link the zero-energy Schur mass is δ². This leading value is not the exact finite-detuning mass m. |
+| Generator grade | `AlignedSpinLift.generator_chirality`, `reversal_chirality`, `chiralityGrade_mul`, `gradeHom`, `phase_does_not_change_grade` | Generators 0,1,2,6 are odd; 3,4,5 act as identity. Projective phases leave the grade unchanged. |
+| Canonical representation | `AlignedSpinLift.gradedDoubled`, `representation` | Even: diag(U,U). Odd: [[0,U],[U,0]]. A unitary representation of PositiveCover. |
+| Wall/chirality locking | `GradedWalls.graded_preserves_locking`, `zero_modes_locked` | Wall-sign times gamma is preserved. The zero modes have locking value +1. |
+| Domain-wall covariance | `GradedWalls.hamiltonian_covariant`, `geometric_covariance`, `rest_covariant` | Positive-cover covariance with transformed kinetic matrix; invariance at zero momentum for every detuning. |
+| Canonical seed family | `SpinRootFamily.full_family`, `seed_parameters_injective`, `wallLink_covariant`, `wallFamily_reversal` | Three graded-stabilizer-compatible normalized seeds. The constant member has blocks [[0,Pplus],[Pminus,0]]. Its rates and coin stay free. |
+| Directed-hop boundary | `GradedWalls.hop_pair_admissible`, `domainLink_not_normalized` | The four-component pair is normalized. One directed hop embedded on eight components is not fully normalized. |
+| Exact light spectrum | `GradedWalls.light_eigenvalue`, `light_square_formula`, `zero_modes` | Unit-link Hamiltonian: m = √(δ²+1/4)−1/2; four zero modes at δ=0. |
+| Quadratic detuning law | `GradedWalls.light_quadratic_bounds`, `light_quartic_error`, `unit_link_schur_block` | δ²/(1+δ²) ≤ m ≤ δ² and absolute error ≤ δ⁴. The leading Schur mass is δ². |
 
-The domain-wall spectrum belongs to its stated Hamiltonian, not automatically
-to every normalized graded root-link family. This corrects the covariance
-obstruction without selecting a kinetic law, occupied state, detuning,
-scalar vertex, generation splitting or clock calibration. The full reversing
-group and the charged-current/payload attachment require separate tests.
-The [migration TODO](TODO.md#graded-wall-migration) lists users found by grep.
+This representation fixes covariance. It does not identify a generic
+finite-tick rest symbol with a domain-wall Hamiltonian, select a scalar
+vertex or fix the physical detuning, occupied mode or vacuum.
 
 ## Phase units, capacity and line counts
 
@@ -337,7 +331,7 @@ The beta modules, gamma chirality and outer wall summands are distinct.
 | Test | Lean entry point | Result and scope |
 | --- | --- | --- |
 | Reversal eigenstate in one beta module | `RestReversal.rest_reversal_both_beta`, `no_single_beta` | Excluded. The existing Pin anticommutator forces both beta projections to be nonzero. This is the upstream beta-exchange fact used by EP `CatalogueSpin.reversal_exchanges`. |
-| Reversal eigenstate in one outer wall | `outer_wall_counterexample` | Allowed, even at rest. The doubled reversalMatrix acts within each outer wall. |
+| Reversal eigenstate on outer walls | `reversal_both_outer`, `rest_reversal_both_outer` | Every nonzero reversal eigenvector has both outer components under the canonical graded reversal. This forces no nonzero rest phase. |
 | Intrinsic rest angle | `wall_phase`, `wall_relative_phase`, `invariant_rate_total` | For wallFamily and identity coin, the angle rate is 6a0+6a1+12a2. Scalar-rate reversal invariance gives a0=a1 and rate 12(a0+a2). Link ReversalCompatible alone does not impose this scalar condition (`link_reversal_does_not_fix_rates`). General families retain the matrix product in `SpinRootFamily.rest_matrix`. |
 | Zero phase forces zero rates | `cancellation_counterexample`, `positive_wrapping_counterexample` | False, with both beta and outer-wall components and vacuum eigenvalue one. Signed rates can cancel. Strictly positive rates can give a full 2π wrap. |
 | Nonzero phase needs root rates | `nonzero_phase_needs_total`, `nonzero_phase_needs_some_rate`, `on_site_phase_counterexample` | True for the explicit wall-family angle with identity coin and reference one. Not universal when the on-site path may supply wall mixing; the counterexample includes a vacuum eigenvector of that same walk. |

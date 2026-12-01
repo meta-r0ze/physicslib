@@ -18,7 +18,7 @@ EP consumes those results for identification and comparison.
 
 ## Reversal and kinetic admission
 
-- Derive a physical kinetic/crossing split, occupied mode and vacuum in the full covariant family (`RestReversal.wall_phase`, `zero_rates_no_transport`). A reversal eigenvector has both beta components; this forces neither outer-wall crossing nor a nonzero rest phase. Zero phase does not select zero rates; nonzero momentum does not select motion at zero root rates.
+- Derive a physical kinetic/crossing split, occupied mode and vacuum in the full covariant family (`RestReversal.wall_phase`, `zero_rates_no_transport`). A reversal eigenvector has both beta and outer-wall components; this forces no nonzero crossing rate or rest phase. Zero phase does not select zero rates; nonzero momentum does not select motion at zero root rates.
 
 ## Independent-line admission
 
@@ -56,10 +56,8 @@ EP consumes those results for identification and comparison.
 
 ## Scalar-link identification
 
-- `LinkCrossing` stops at step 1: the outer wall space is shared, but KA's full-spin wall copy is not the existing chiral domain-wall hop, even after a scalar rescaling. `domainwall_hop_map` and `kernel_current_map` give the exact existing maps. Define and admit the physical scalar-dependent fermion vertex and its payload/mode intertwiner before deriving per-key couplings, a VEV-phase formula, a Margin comparison or a response rate. `SectorLinks` fixes charge differences; it supplies no coupling matrix or event schedule. Do not identify outer-wall, gamma-chirality, beta-module and aligned-key labels by their common counts.
+- `LinkCrossing` stops at step 1: the outer wall space is shared, but KA's chirality-correlated coefficient is not a single embedded chiral domain-wall hop, even after a scalar rescaling. `domainwall_hop_map` and `kernel_current_map` give the exact existing maps. Define and admit the physical scalar-dependent fermion vertex and its payload/mode intertwiner before deriving per-key couplings, a VEV-phase formula, a Margin comparison or a response rate. `SectorLinks` fixes charge differences; it supplies no coupling matrix or event schedule. Do not identify outer-wall, gamma-chirality, beta-module and aligned-key labels by their common counts.
 
-## Graded-wall migration
+## Graded-family admission
 
-- **replace doubled by gradedDoubled if step 3 holds**. Step 3 now holds for PositiveCover/Gplus (`GradedWalls.geometric_covariance`, `rest_covariant`), with an explicit failure of the old action (`doubled_reflection_fails`). Keep `AlignedSpinLift` and `SpinRootFamily` unchanged in this task. A migration must rebuild seed stabilizers and family covariance: odd elements send the old wallLink to its adjoint. The directed domain-wall hop is not fully normalized on the eight-component space; do not force that law.
-- Downstream users found with `grep -R -l -E 'AlignedSpinLift|SpinRootFamily' src --include='*.lean'`: KA `SpinRootFamily`, `RestReversal`, `GenerationClock`, `LinkCrossing` and the root import; EP `WalkSpinTransport`, `Catalogue`, `CatalogueSpin`; PMFlavor `ReferenceSelection` also mentions the family in its module contract. `GradedWalls` is the new test owner. The EP spin-word results use the four-spinor lift and need a scope check, not an automatic rewrite. Recheck indirect users of the native lift after the direct adapters migrate.
-- Admit the physical graded family, kinetic law, on-site coin, detuning and vacuum. The unit-link domain-wall intrinsic mass has leading seesaw value δ², but neither its detuning nor a scalar/payload vertex follows from this representation change. Extend to Gpm separately; reversal also changes beta, so positive-group covariance alone is insufficient there.
+- Admit the physical graded family, kinetic law, on-site coin, detuning and vacuum. The unit-link domain-wall intrinsic mass has leading seesaw value δ², but its detuning and scalar/payload vertex do not follow from the representation. Test reversing-group Hamiltonian covariance separately: reversal also changes beta, so positive-group covariance is insufficient there.

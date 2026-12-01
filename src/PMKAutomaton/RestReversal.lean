@@ -11,8 +11,9 @@ linear Pin implementer, not a new antiunitary time-reversal law.
 The beta modules and the outer wall doubling are different factors.
 PinAction.reversal anticommutes with beta. Thus a reversal eigenvector
 has both beta components (the upstream form of CatalogueSpin.reversal_exchanges).
-But reversalMatrix is block diagonal on the outer walls; a reversal
-eigenvector can lie entirely in one outer wall, even at rest.
+The canonical graded reversal also exchanges the outer walls. A nonzero
+reversal eigenvector has both outer-wall components. Neither conclusion
+forces a nonzero crossing rate or rest phase.
 
 For the explicit wallFamily with identity on-site coin, the rest angle is
 (6*a0+6*a1+12*a2)*t. Invariance of the scalar rates under reversal, a separate
@@ -57,11 +58,11 @@ def BothBeta (v : Sites → ℂ) : Prop :=
 def BothOuter (v : Sites → ℂ) : Prop :=
   (fun i => v (.inl i)) ≠ 0 ∧ (fun i => v (.inr i)) ≠ 0
 
-/-- The existing four-spinor beta exchange, doubled without exchanging outer walls. -/
+/-- The existing four-spinor beta exchange with graded outer-wall exchange. -/
 theorem reversal_beta : reversalMatrix * VacuumSplit.beta8 =
     -(VacuumSplit.beta8 * reversalMatrix) := by
-  change fromBlocks PinAction.reversal 0 0 PinAction.reversal * fromBlocks beta 0 0 beta = _
-  simp [VacuumSplit.beta8,reversalMatrix,AlignedSpinLift.doubled,fromBlocks_multiply,
+  change fromBlocks 0 PinAction.reversal PinAction.reversal 0 * fromBlocks beta 0 0 beta = _
+  simp [VacuumSplit.beta8,reversalMatrix,AlignedSpinLift.gradedUnitary,AlignedSpinLift.gradedMatrix,fromBlocks_multiply,
     PinAction.reversal_relations.2.2.1]
   ext i j; cases i <;> cases j <;> simp
 
@@ -112,8 +113,6 @@ def spinWitness : Fin 4 → ℂ := ![1,0,Complex.I,0]
 
 def bothWitness : Sites → ℂ := wallPlus spinWitness
 
-def leftWitness : Sites → ℂ := Sum.elim spinWitness (fun _ => 0)
-
 private theorem spin_witness_reversal : PinAction.reversal *ᵥ spinWitness = spinWitness := by
   ext i; fin_cases i <;>
     norm_num [spinWitness,PinAction.reversal,beta,gamma,Matrix.mulVec,Matrix.mul_apply,
@@ -124,24 +123,50 @@ private theorem both_witness_ne : bothWitness ≠ 0 := by
 
 private theorem both_witness_reversal : HasReversalPhase bothWitness := by
   refine ⟨1,by simp,?_⟩
-  change fromBlocks PinAction.reversal 0 0 PinAction.reversal *ᵥ Sum.elim spinWitness spinWitness = _
+  change fromBlocks 0 PinAction.reversal PinAction.reversal 0 *ᵥ Sum.elim spinWitness spinWitness = _
   simp [fromBlocks_mulVec,spin_witness_reversal,bothWitness,wallPlus]
 
 private theorem both_witness_outer : BothOuter bothWitness := by
   constructor <;> intro h
   all_goals have hh := congrFun h 0; norm_num [bothWitness,wallPlus,spinWitness] at hh
 
-/-- Reversal preserves, rather than exchanges, the outer wall summands. -/
-theorem outer_wall_counterexample :
-    IsRestState wallFamily (fun _ => 0) (fun _ => 1) 1 1 leftWitness ∧
-    HasReversalPhase leftWitness ∧ (fun i => leftWitness (.inr i)) = 0 := by
-  refine ⟨(rest_iff _ _ _ _ _ _).mpr ⟨?_,?_⟩,?_,rfl⟩
-  · intro h; have hh := congrFun h (.inl 0); norm_num [leftWitness,spinWitness] at hh
-  · rw [wall_zero_rates]; simp
-  · refine ⟨1,by simp,?_⟩
-    change fromBlocks PinAction.reversal 0 0 PinAction.reversal *ᵥ Sum.elim spinWitness 0 = _
-    simp [fromBlocks_mulVec,spin_witness_reversal,leftWitness]
-    rfl
+/-- Graded reversal exchanges outer walls: no nonzero reversal eigenstate
+can live in only one outer summand. This needs no eigenvalue of the walk. -/
+theorem reversal_both_outer (v : Sites → ℂ) (hv : v ≠ 0)
+    (hr : HasReversalPhase v) : BothOuter v := by
+  obtain ⟨z,hz,he⟩ := hr
+  have hn : z ≠ 0 := by intro h; simp [h] at hz
+  have hl := congrArg (fun w : Sites → ℂ => fun i => w (.inl i)) he
+  have hr := congrArg (fun w : Sites → ℂ => fun i => w (.inr i)) he
+  simp only [reversalMatrix, AlignedSpinLift.gradedUnitary, AlignedSpinLift.gradedMatrix,
+    ite_true, fromBlocks_mulVec, zero_mulVec, zero_add, add_zero, Sum.elim_inl,
+    Sum.elim_inr] at hl hr
+  constructor
+  · intro h
+    change v ∘ Sum.inl = 0 at h
+    have hzv : (fun i => v (.inr i)) = 0 := by
+      ext i
+      have hh := congrFun hr i
+      simpa [h, hn] using hh
+    apply hv
+    ext (i|i)
+    · exact congrFun h i
+    · exact congrFun hzv i
+  · intro h
+    change v ∘ Sum.inr = 0 at h
+    have hzv : (fun i => v (.inl i)) = 0 := by
+      ext i
+      have hh := congrFun hl i
+      simpa [h, hn] using hh
+    apply hv
+    ext (i|i)
+    · exact congrFun hzv i
+    · exact congrFun h i
+
+theorem rest_reversal_both_outer (F : Family) (rate : Root → ℝ) (coin : ℝ → Mat)
+    (t : ℝ) (z : ℂ) (v : Sites → ℂ)
+    (hv : IsRestState F rate coin t z v) (hr : HasReversalPhase v) : BothOuter v :=
+  reversal_both_outer v ((rest_iff F rate coin t z v).mp hv).1 hr
 
 /-- This is the explicit wall member's rate, not a scalar formula for every Family. -/
 abbrev rateTotal (a : Fin 3 → ℝ) : ℝ := 6*a 0+6*a 1+12*a 2
@@ -276,7 +301,7 @@ theorem on_site_phase_counterexample :
   · apply (rest_iff _ _ _ _ _ _).mpr
     refine ⟨minus_witness_ne,?_⟩
     rw [symbol_zero_rates,Matrix.neg_mulVec]
-    simp [wallInvolution,wallLink,minusWitness,fromBlocks_conjTranspose,fromBlocks_mulVec,add_mulVec]
+    simp [wallInvolution_blocks,minusWitness,fromBlocks_mulVec]
     ext i; cases i <;> simp
 
 /-- Link reversal compatibility alone does not impose scalar-rate invariance. -/

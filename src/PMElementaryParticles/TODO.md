@@ -30,9 +30,9 @@ and the [node-machine interface](../PMKAutomaton/TODO.md#node-machine-roadmap).
 
 ## Dynamics, masses and comparison
 
-- Consume the graded-wall migration and recheck the native spin/readout adapters (`GradedWalls.gradedDoubled`, `doubled_reflection_fails`). The unit-link detuning spectrum is proved; physical detuning, graded-family admission and the scalar vertex remain inputs.
+- Admit the physical graded seed family, on-site coin and detuning (`AlignedSpinLift.gradedDoubled`, `SpinRootFamily.full_family`). The unit-link detuning spectrum is proved; the scalar vertex remains an input.
 
-- Consume a proved scalar-vertex/mode intertwiner before reading a KA wall coefficient as a Yukawa coupling. `LinkCrossing` proves common outer coordinates but refutes equality of the unfiltered copy and the existing chiral hop. The physical scalar-dependent fermion vertex remains open.
+- Consume a proved scalar-vertex/mode intertwiner before reading a KA wall coefficient as a Yukawa coupling. `LinkCrossing` proves common outer coordinates but gives the exact relation H(0,0) = -beta8 * wallLink, while refuting scalar equality with a single embedded directed hop. The physical scalar-dependent fermion vertex remains open.
 
 - Admit a kinetic/crossing split and a vacuum for physical modes; beta exchange alone does not force a nonzero rest phase, and zero root rates do not give moving modes (PMKAutomaton `RestReversal.rest_reversal_both_beta`, `positive_wrapping_counterexample`, `zero_rates_no_transport`).
 

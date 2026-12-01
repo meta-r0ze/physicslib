@@ -189,23 +189,50 @@ theorem rest_phase_bound (z zvac : ℂ) :
     43*AlignedRestPhase.eigenphase (z*star zvac) ≤ PMSubstrate.capacityTerm PMSubstrate.baseline :=
   AlignedRestPhase.line_phase_bound _
 
-/-- An explicit covariant member on the EXISTING wall multiplicity. It is not a selected kinetic law. -/
-def wallLink : Mat := fromBlocks (0 : Spin) 1 0 0
+/-- A normalized nilpotent constant link for the canonical graded action.
+Its opposite wall transfers select complementary spinor chiralities. -/
+def wallLink : Mat :=
+  fromBlocks 0 (DomainWallSpectrum.plus gamma) (DomainWallSpectrum.minus gamma) 0
 
-theorem wallLink_nilpotent : wallLink*wallLink=0 := by
-  simp [wallLink,fromBlocks_multiply]
+private theorem plus_diag : DomainWallSpectrum.plus gamma = diagonal (![1,1,0,0] : Fin 4 → ℂ) := by
+  ext i j; fin_cases i <;> fin_cases j <;> norm_num [DomainWallSpectrum.plus, gamma]
 
-theorem wallLink_normalized : wallLink*wallLinkᴴ+wallLinkᴴ*wallLink=1 := by
-  simp only [wallLink,fromBlocks_conjTranspose,conjTranspose_zero,conjTranspose_one,
-    fromBlocks_multiply,mul_zero,zero_mul,zero_add,add_zero,mul_one,one_mul]
-  ext i j
-  cases i <;> cases j <;> simp [Matrix.one_apply]
+private theorem minus_diag : DomainWallSpectrum.minus gamma = diagonal (![0,0,1,1] : Fin 4 → ℂ) := by
+  ext i j; fin_cases i <;> fin_cases j <;> norm_num [DomainWallSpectrum.minus, gamma]
 
-theorem wallLink_covariant (p : PositiveCover) : conjugate p wallLink=wallLink := by
-  have hr : p.val.2.val*p.val.2.valᴴ=1 := p.val.2.property.2
-  change (fromBlocks p.val.2.val 0 0 p.val.2.val)*wallLink*
-    (fromBlocks p.val.2.val 0 0 p.val.2.val)ᴴ=wallLink
-  simp [wallLink,fromBlocks_conjTranspose,fromBlocks_multiply,hr]
+theorem wallLink_nilpotent : wallLink*wallLink = 0 := by
+  simp [wallLink, fromBlocks_multiply, plus_diag, minus_diag, -diagonal_mul_diagonal]
+  ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;> norm_num
+
+theorem wallLink_normalized : wallLink*wallLinkᴴ + wallLinkᴴ*wallLink = 1 := by
+  simp [wallLink, fromBlocks_conjTranspose, fromBlocks_multiply, plus_diag, minus_diag, -diagonal_mul_diagonal]
+  ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;> norm_num
+
+theorem wallLink_covariant (p : PositiveCover) : conjugate p wallLink = wallLink := by
+  have hu := chiralityGrade_spec p
+  have hp : p.val.2.val*DomainWallSpectrum.plus gamma =
+      (if chiralityGrade p then DomainWallSpectrum.minus gamma else DomainWallSpectrum.plus gamma)*p.val.2.val := by
+    cases h : chiralityGrade p <;>
+      simp [HasGrade, h, gradeSign] at hu <;>
+      simp [DomainWallSpectrum.plus, DomainWallSpectrum.minus,
+        mul_add, add_mul, smul_add, sub_eq_add_neg, hu]
+  have hm : p.val.2.val*DomainWallSpectrum.minus gamma =
+      (if chiralityGrade p then DomainWallSpectrum.plus gamma else DomainWallSpectrum.minus gamma)*p.val.2.val := by
+    cases h : chiralityGrade p <;>
+      simp [HasGrade, h, gradeSign] at hu <;>
+      simp [DomainWallSpectrum.plus, DomainWallSpectrum.minus,
+        mul_add, add_mul, smul_add, sub_eq_add_neg, hu]
+  have hr : p.val.2.val*p.val.2.valᴴ = 1 := p.val.2.property.2
+  have he : gradedMatrix (chiralityGrade p) p.val.2.val*wallLink =
+      wallLink*gradedMatrix (chiralityGrade p) p.val.2.val := by
+    cases h : chiralityGrade p <;> simp [h] at hp hm <;>
+      simp [gradedMatrix, wallLink, fromBlocks_multiply, hp, hm]
+  change gradedMatrix (chiralityGrade p) p.val.2.val*wallLink*
+    (gradedMatrix (chiralityGrade p) p.val.2.val)ᴴ = _
+  rw [he, Matrix.mul_assoc]
+  have hunit : gradedMatrix (chiralityGrade p) p.val.2.val *
+      (gradedMatrix (chiralityGrade p) p.val.2.val)ᴴ = 1 := (gradedDoubled p).property.2
+  rw [hunit, mul_one]
 
 def wallFamily : Family where
   link _ := wallLink
@@ -214,6 +241,10 @@ def wallFamily : Family where
   normalized _ := wallLink_normalized
 
 def wallInvolution : Mat := wallLink+wallLinkᴴ
+
+theorem wallInvolution_blocks : wallInvolution = fromBlocks (0 : Spin) 1 1 0 := by
+  simp [wallInvolution, wallLink, fromBlocks_conjTranspose, plus_diag, minus_diag]
+  ext (i|i) (j|j) <;> fin_cases i <;> fin_cases j <;> norm_num
 
 theorem wallInvolution_square : wallInvolution*wallInvolution=1 := by
   simpa [wallInvolution,RootLinkSymbol.matrix] using
@@ -259,9 +290,8 @@ theorem wall_zero_rates (phase : Root → ℂ) (hp : ∀ r, phase r*star (phase 
 def wallPlus (v : Fin 4 → ℂ) : Sites → ℂ := Sum.elim v v
 
 theorem wallPlus_eigen (v : Fin 4 → ℂ) : wallInvolution*ᵥwallPlus v=wallPlus v := by
-  simp [wallInvolution,wallLink,wallPlus,fromBlocks_conjTranspose,add_mulVec,fromBlocks_mulVec]
-  ext i
-  cases i <;> simp
+  rw [wallInvolution_blocks]
+  simp [wallPlus,fromBlocks_mulVec]
 
 /-- Exact rest eigenphase in the explicit member; no physical vacuum is identified. -/
 theorem wall_rest_eigenphase (rate : Root → ℝ) (t : ℝ) (v : Fin 4 → ℂ) :
@@ -279,7 +309,7 @@ theorem negative_roots : ∀ r : Root, -r.val ∈ spacetimeRoots.toFinset := by 
 def negative (r : Root) : Root := ⟨-r.val,negative_roots r⟩
 
 def reversalMatrix : Mat :=
-  (doubled ⟨PinAction.reversal,PinAction.reversal_unitary⟩).val
+  (gradedUnitary true ⟨PinAction.reversal,PinAction.reversal_unitary⟩).val
 
 /-- These 24 matrix equations are the extra linear restriction for the Gpm reversal. -/
 def ReversalCompatible (F : Family) : Prop :=
@@ -338,42 +368,63 @@ theorem lineSpin_implements (t : Bool) (gs : List (Fin 7)) :
   · exact word_implements gs
   · exact implements_mul reversal_implements (word_implements gs)
 
-theorem lineSpin_doubled (t : Bool) (gs : List (Fin 7)) :
-    (doubled (lineSpin t gs)).val=lineWordMatrix t gs := by
-  cases t
-  · rfl
-  · change fromBlocks (PinAction.reversal*wordMatrix gs) 0 0
-      (PinAction.reversal*wordMatrix gs)=
-      fromBlocks PinAction.reversal 0 0 PinAction.reversal*
-        fromBlocks (wordMatrix gs) 0 0 (wordMatrix gs)
-    simp [fromBlocks_multiply]
+/-- Grade of the full-line word, including its possible reversing factor. -/
+def lineGrade (t : Bool) (gs : List (Fin 7)) : Bool :=
+  Bool.xor t (chiralityGrade (wordCover gs))
 
-/-- Covariance is independent of the chosen word and holds for the projective section itself. -/
+theorem lineSpin_graded (t : Bool) (gs : List (Fin 7)) :
+    (gradedUnitary (lineGrade t gs) (lineSpin t gs)).val = lineWordMatrix t gs := by
+  cases t
+  · change gradedMatrix (Bool.xor false (chiralityGrade (wordCover gs))) (wordMatrix gs) =
+      gradedMatrix (chiralityGrade (wordCover gs)) (wordMatrix gs)
+    cases chiralityGrade (wordCover gs) <;> rfl
+  · change gradedMatrix (Bool.xor true (chiralityGrade (wordCover gs)))
+        (PinAction.reversal*wordMatrix gs) =
+      gradedMatrix true PinAction.reversal *
+        gradedMatrix (chiralityGrade (wordCover gs)) (wordMatrix gs)
+    cases chiralityGrade (wordCover gs) <;> simp [gradedMatrix, fromBlocks_multiply]
+
+/-- Covariance for the projective section, using the same grade as its word.
+A scalar projective phase does not alter this wall exchange. -/
 theorem full_clock_spin_covariance (F : Family) (hF : ReversalCompatible F)
     (w : Gpm) (t : Bool) (gs : List (Fin 7))
     (hw : w=(if t then reversingElement*includePositive (wordElement gs)
       else includePositive (wordElement gs))) (r : Root) :
     F.link (lineWordRoot t gs r)=
-      (doubled (spin w)).val*F.link r*(doubled (spin w)).valᴴ := by
+      (gradedUnitary (lineGrade t gs) (spin w)).val*F.link r*
+        (gradedUnitary (lineGrade t gs) (spin w)).valᴴ := by
   have hi : Implements w (lineSpin t gs).val := by rw [hw]; exact lineSpin_implements t gs
   obtain ⟨z,hz,he⟩ := implementer_phase (lineSpin t gs) (spin w) hi (spin_implements w)
-  have hd : lineWordMatrix t gs=z • (doubled (spin w)).val := by
-    rw [← lineSpin_doubled]
-    change fromBlocks (lineSpin t gs).val 0 0 (lineSpin t gs).val=
-      z • fromBlocks (spin w).val 0 0 (spin w).val
+  have hd : lineWordMatrix t gs=z • (gradedUnitary (lineGrade t gs) (spin w)).val := by
+    rw [← lineSpin_graded]
+    change gradedMatrix (lineGrade t gs) (lineSpin t gs).val =
+      z • gradedMatrix (lineGrade t gs) (spin w).val
     rw [he]
-    ext i j
-    cases i <;> cases j <;> simp
+    cases lineGrade t gs <;> ext (i|i) (j|j) <;> simp [gradedMatrix]
   have hz' : star z*z=1 := by simpa only [mul_comm] using hz
   rw [line_word_covariant F hF,hd]
   simp only [conjTranspose_smul,smul_mul_assoc,mul_smul_comm,smul_smul,hz',one_smul]
 
 theorem wallFamily_reversal : ReversalCompatible wallFamily := by
   intro r
-  have hr : PinAction.reversal*PinAction.reversalᴴ=1 := PinAction.reversal_unitary.2
-  change wallLink=fromBlocks PinAction.reversal 0 0 PinAction.reversal*wallLink*
-    (fromBlocks PinAction.reversal 0 0 PinAction.reversal)ᴴ
-  simp [wallLink,fromBlocks_conjTranspose,fromBlocks_multiply,hr]
+  change wallLink = gradedMatrix true PinAction.reversal * wallLink *
+    (gradedMatrix true PinAction.reversal)ᴴ
+  have hu := reversal_chirality
+  have hp : PinAction.reversal*DomainWallSpectrum.plus gamma =
+      DomainWallSpectrum.minus gamma*PinAction.reversal := by
+    simp [DomainWallSpectrum.plus, DomainWallSpectrum.minus, mul_add, add_mul,
+      sub_eq_add_neg, hu]
+  have hm : PinAction.reversal*DomainWallSpectrum.minus gamma =
+      DomainWallSpectrum.plus gamma*PinAction.reversal := by
+    simp [DomainWallSpectrum.plus, DomainWallSpectrum.minus, mul_add, add_mul,
+      sub_eq_add_neg, hu]
+  have hc : gradedMatrix true PinAction.reversal*wallLink =
+      wallLink*gradedMatrix true PinAction.reversal := by
+    simp [gradedMatrix, wallLink, fromBlocks_multiply, hp, hm]
+  rw [hc, Matrix.mul_assoc]
+  have hr : gradedMatrix true PinAction.reversal*(gradedMatrix true PinAction.reversal)ᴴ = 1 :=
+    (gradedUnitary true ⟨PinAction.reversal,PinAction.reversal_unitary⟩).property.2
+  rw [hr, mul_one]
 
 /-- Restrict the complete three-seed family by precisely the reversal equations. -/
 theorem reversal_seed_classification (F : Family) (hF : ReversalCompatible F) :
