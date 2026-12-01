@@ -131,3 +131,5 @@ import PMElementaryParticles.WalkCovariance
 import PMElementaryParticles.WalkSpinTransport
 
 import PMElementaryParticles.KoideSelection
+
+import PMElementaryParticles.TypedModesBridge

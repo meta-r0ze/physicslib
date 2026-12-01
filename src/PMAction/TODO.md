@@ -1,6 +1,9 @@
 # PMAction — open work
 
-- carriers kappa per (class, wall, type) from the reference background. Derive a charge-compatible mode space and operator intertwiner first: the odd coordinate carrier embedding fails right-type and charge closure (`PMKAutomaton.SectorCharge`). Keep crossings y and the wall ratios explicit; `PMAction.LightSplit.near_maximal` supplies a conditional bound.
+- carriers kappa per (class, wall, type) from the reference background. Derive physical admission of the separate TypedModes factor, the common-incidence light-operator identification, carrier/crossing rates and the per-type pricing/flip law. Shared flip compatibility requires equal cycle products; the conditional Economy theorem does not supply these inputs.
+
+- retire the internal-axis Dirac placement in favour of TypedModes. Migrate the complete grep inventory in [KA OVERVIEW](../PMKAutomaton/OVERVIEW.md#internal-axis-dirac-retirement-inventory), including the retained conflict record. Keep the old modules until their consumers and readout contracts have been replaced.
+
 
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).

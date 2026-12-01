@@ -559,3 +559,66 @@ closed under that charge action. The charge-attachment test stops at step 1.
 | Economy and convention test | With nonzero reference carrier and cycle product, the resonant flip is nonzero and the displayed cross-wall entry changes the axis, the required partner type and charge in either incidence convention. | `economy_type_mixing`, `incidence_type_mixing`; PMAction `OtherWallStationary.flip_nonzero`. The existing class-admission premises include the vector class (`vector_class_admitted`). |
 | Per-sector zero modes | Not obtained: the requested carrier-type sectors fail the preceding test. The existing flavour determinant zero remains an untyped statement. | No per-type massless-generation or zero-mode charge theorem is inferred. Supply a charge-compatible native light space and its operator intertwiner first. |
 | Reserved axis and LightSplit | Axis zero is the lepton axis; its carriers read L or nu/e, while the others read Q or u/d. This geometry gives no carrier wall ratio or asymmetric flip rate. | `reserved_axis_table`; PMConstants `ReferenceAxis.axis_stabilizer`. PMAction `LightSplit.near_maximal` still needs its explicit ratios and inequality. |
+
+
+## Typed modes
+
+This is a constructed mode space and transport extension. It does not identify
+the retained internal-axis Dirac model with the new one, select an occupied
+physical sector or derive its carrier rates.
+
+| Factor or test | Carries or result | Lean entry point |
+| --- | --- | --- |
+| Sites (8) | Spacetime Dirac spinor and the two walls. Clifford ignores internal directions. | `TypedModes.clifford_internal_zero`, `clifford_ignores_internal`, `beta_alpha_internal_free`; existing `AlignedSpinLift.clifford_tests`. |
+| InternalCarrier c (8) | Full minimal internal vectors, carried to the vector frame by existing triality. Internal axis/sign give colour/lepton and weak-partner labels. No odd-coordinate projection is imposed here. | `InternalCarrier`, `SectorCharge.toVector`; PMConstants `CarrierRepresentation.charges_from_carriers`. The class c is a frame parameter, not another generation count. |
+| GenerationKey (3) | Existing nonzero aligned keys, in one common chart for all species. | `keyEquiv`, `requestedOrder`, `mode_card`: 192 finite basis labels per class frame. EP `TypedModesBridge.key_chart` relates the chart to the existing generation table. |
+| Internal reference | The raw reference is (2,0,0,0), on internal axis 0, not a Dirac coordinate. Its aligned placement has zero Clifford image. | `reference_axis`; EP `TypedModesBridge.reference_placement`, `reference_classes`, `internal_clifford_zero`. |
+| Transport and spin | Each constructed lift is A tensor 1 on internal carriers. Spin, beta/alpha, Wilson symbols/on-site terms, supplied coins and the address walk preserve internal labels and charge. | `onSites_entry`, `spinLift`, `wilsonHamiltonian`, `fixedHamiltonian`, `wilsonOnsite`, `coinLift`, `wilsonWalk`, `operator_preserves_charge_and_species`; unitarity is preserved by `lift_unitary`, `coinLift_unitary`, `wilsonWalk_unitary`. Root shifts have no internal displacement (`root_has_no_internal_step`). These are extensions of the listed spacetime operators, not all gauge/clock actions or the old native model. |
+| Type interpretation | The conserved label is the internal right-species refinement u/d/nu/e, including its left partner component. A literal wall-dependent Q/L/u/d/nu/e label changes at a wall hop. | `typeProjector`, `displayed_type_not_conserved`. Electric charge remains T3 + Y_left/2 = Y_right/2. |
+| Per-type carrier data | Different rates give a controlled sum M_t tensor P_t, rather than one common A tensor 1. It still preserves charge and species. | `controlledMass`, `controlled_commutes`, `controlled_on_type`. Carrier rates and the actual physical sector operators remain inputs. |
+| Economy zero modes | Under `SameIncidence` and `EconomyPerType`, each occupied species restriction has determinant zero and a nonzero kernel. Zero is an attained lower bound of squared mass, so the lightest generation of each type is massless in this first-order model. | `per_type_economy`, `per_type_lowest_squared_mass`, `all_species_zero`; witnesses lie inside the type projector, not its excluded complement. `zeroMode_light_equation` places a witness on the other wall with positive chirality and independent internal charge. |
+| Charges of the zeros | u: 2/3; d: -1/3; nu: 0; e: -1. The assignment follows from internal type, not the generation amplitudes. | `charge_table`, `zeroMode_charge_and_type`, `typed_coherent_zero`. Rates stay symbolic. |
+| Flip and offset limits | Independent per-type Economy needs separate flip freedom and the stated stationary price contract. A shared flip requires equal cycle products. The real lazy branch needs a positive real product; an offset keeps an adjoint-null zero on the reference side, with the same charge. | `shared_flip_requires_equal_products`, `lazy_flip_value`, `typed_lazy_zero`; reuse `OtherWallFlipEvent`. No claim about the exact spectrum of the physical finite KA coin follows. |
+| Legacy conflict | The old embedding identifies Dirac components with carrier axes. Its displayed native mass entry is -d[g] delta/4 from lepton axis to colour axis and is not charge-equivariant. Nontrivial colour cannot commute with Dirac matrices on those same four axes. | `old_placement_conflict`, `old_placement_not_charge_equivariant`; canonical PMAction `ColourRegister.colour_not_on_axes`, `factor_commutes`, `readout_colour_free`. Old code is retained pending migration. |
+
+### Internal-axis Dirac retirement inventory
+
+The grep inventory below includes all modules containing `CarrierVacuumSector`.
+Direct embedding consumers are distinguished from broader namespace/import/doc
+hits. This is an API migration list, not every transitive import dependency.
+`TypedModes` retains the old model only through the raw carrier table and its
+negative-control conflict proof; `TypedModesBridge` imports that record indirectly.
+
+| Module | Grep result |
+| --- | --- |
+| `PMAction.CarrierAdmittance` | Other API/import or documentation reference |
+| `PMAction.ColourRegister` | Other API/import or documentation reference |
+| `PMAction.EvenComplement` | Other API/import or documentation reference |
+| `PMAction.LocalIsometricDynamics` | Direct embedding use after open |
+| `PMAction.NativeDetuning` | Other API/import or documentation reference |
+| `PMAction.SplitClassBlindFlip` | Other API/import or documentation reference |
+| `PMAction.StateIdentification` | Direct named embedding use |
+| `PMConstants.CarrierRegisterModel` | Direct named embedding use |
+| `PMConstants.GenerationVacuumChoice` | Direct named embedding use |
+| `PMElementaryParticles.DoubletSign` | Other API/import or documentation reference |
+| `PMElementaryParticles.TrialityWalk` | Other API/import or documentation reference |
+| `PMFlavor.NativeFlavourCurrent` | Other API/import or documentation reference |
+| `PMHadrons.BetaCalibration` | Direct embedding use after open |
+| `PMKAutomaton.AlignedAmplitude` | Other API/import or documentation reference |
+| `PMKAutomaton.Components` | Other API/import or documentation reference |
+| `PMKAutomaton.LinkCrossing` | Other API/import or documentation reference |
+| `PMKAutomaton.Machine` | Other API/import or documentation reference |
+| `PMKAutomaton.Machine.CarrierClassBundle` | Direct named embedding use |
+| `PMKAutomaton.Machine.CarrierClifford` | Other API/import or documentation reference |
+| `PMKAutomaton.Machine.CarrierReadoutQuotient` | Direct embedding use after open |
+| `PMKAutomaton.Machine.CarrierVacuumEvolution` | Direct embedding use after open |
+| `PMKAutomaton.Machine.CarrierVacuumSector` | Owner; retained |
+| `PMKAutomaton.Machine.NativeLocalityBoundary` | Other API/import or documentation reference |
+| `PMKAutomaton.Machine.ReferenceClassHop` | Other API/import or documentation reference |
+| `PMKAutomaton.Machine.RegisterReference` | Other API/import or documentation reference |
+| `PMKAutomaton.Machine.RegisterSplit` | Other API/import or documentation reference |
+| `PMKAutomaton.Machine.RegisterVacuum` | Direct named embedding use |
+| `PMKAutomaton.Machine.VectorEvenFrame` | Other API/import or documentation reference |
+| `PMKAutomaton.NoGo` | Other API/import or documentation reference |
+| `PMKAutomaton.OddReferenceSource` | Direct named embedding use |
+| `PMKAutomaton.SectorCharge` | Direct named embedding use |

@@ -49,3 +49,5 @@ import PMKAutomaton.GenerationIndex
 import PMKAutomaton.FixedWalk
 
 import PMKAutomaton.SectorCharge
+
+import PMKAutomaton.TypedModes

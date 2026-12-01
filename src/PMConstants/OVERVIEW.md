@@ -6,6 +6,18 @@ dependencies are in [`TODO.md`](TODO.md).
 
 The electron Yukawa is a comparison label, not a premise, and is not scored.
 
+## Carrier axes in the aligned typed model
+
+`CarrierRepresentation` reads **internal D4** axes and signs. They are not
+spacetime Dirac coordinates. KA `TypedModes` keeps the eight internal minimal
+vectors as a separate tensor factor from the spinor/wall Sites space. EP
+`TypedModesBridge` identifies its (2,0,0,0) reference with the existing aligned
+internal reference and proves that its placement has zero spacetime Clifford
+image. The charge table is unchanged. The old `CarrierVacuumSector` placement
+on the same axes is incompatible with conserved nontrivial colour
+(`ColourRegister.colour_not_on_axes`); migration remains open. Factor separation
+does not derive carrier rates, physical sector admission or a common flip law.
+
 ## Entry points
 
 - `Values`: single canonical façade for downstream papers — the current

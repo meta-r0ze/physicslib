@@ -1,6 +1,9 @@
 # PMKAutomaton — open work
 
-- carriers kappa per (class, wall, type) from the reference background. Derive a charge-compatible mode space and operator intertwiner first: the odd coordinate carrier embedding fails right-type and charge closure (`PMKAutomaton.SectorCharge`). Keep crossings y and the wall ratios explicit; `PMAction.LightSplit.near_maximal` supplies a conditional bound.
+- carriers kappa per (class, wall, type) from the reference background. Derive physical admission of the separate TypedModes factor, the common-incidence light-operator identification, carrier/crossing rates and the per-type pricing/flip law. Shared flip compatibility requires equal cycle products; the conditional Economy theorem does not supply these inputs.
+
+- retire the internal-axis Dirac placement in favour of TypedModes. Migrate the complete grep inventory in [KA OVERVIEW](../PMKAutomaton/OVERVIEW.md#internal-axis-dirac-retirement-inventory), including the retained conflict record. Keep the old modules until their consumers and readout contracts have been replaced.
+
 
 
 ## Node-machine roadmap
@@ -69,7 +72,7 @@ EP consumes those results for identification and comparison.
 
 - Derive admission of the fixed bare-walk constraints and the interacting on-site coin; `FixedWalk.fixed_unique` fixes rates and m0 only under reversal, unit speed and leading light isotropy. Relate an admitted finite ordered tick to the additive generator before using its energy branches as exact tick phases. Derive any fourth-order angular isotropy from the retained momentum-dependent Wilson term, rather than reading the Wilson-point axial speed as universal.
 - Calibrate beta-event execution against classical turn workload and derive native detuning for the occupied sector. The on-site wall-hop placement does not supply that action/execution calibration.
-- Construct a charge-compatible realization of the Economy cyclic light operator on occupied KA wall/spin/address modes and the downstream EP catalogue. The existing odd carrier isometry mixes opposite right types (`SectorCharge`); a spectator type factor is not yet derived. Derive generation and electric-charge readouts before identifying its zero mode with the reference background or a charged lepton. Address-key conservation and `WilsonRoots.wilson_zero_not_reference` prevent either identification from zero energy alone.
+- Admit the constructed TypedModes realization as the occupied KA carrier/spin/address sector and connect its light operator to the physical coin and downstream catalogue. The separate factor closes the charge-placement construction; it does not derive its occupied-mode, pricing or incidence premises. Derive generation and electric-charge readouts before identifying its zero mode with the reference background or a charged lepton. Address-key conservation and `WilsonRoots.wilson_zero_not_reference` prevent either identification from zero energy alone.
 
 ## Generation-index admission
 
