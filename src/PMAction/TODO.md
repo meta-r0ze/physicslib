@@ -26,6 +26,8 @@ external calculation awaiting formal verification. Each current theorem states i
 
 ## Amplitude spectrum links
 
+- Admit a nonzero kinetic realization compatible with the actual downstream E8 stabilizers before attaching the shared domain-wall coin to a moving sector. KA `CoinWall.no_nonzero_within_walls` excludes identical gamma-preserving nilpotent wall blocks. Derive the ordered-update/generator match and the generation/readout map before importing the conditional cyclic seesaw or Economy zero-mode interpretation.
+
 - Derive the physical seeds, on-site path and occupied workload in the complete spin-covariant family; the matrix parameterization selects none (PMKAutomaton `SpinRootFamily.Seeds`, `full_family`, `reversal_seed_classification`; `GeneratorSelection`).
 - Derive a factorization whose full tick is Closure covariant, not only its ordered factors; a palindrome gives inverse-time symmetry but is not permutation invariant (`AlignedWalk.word_covariant`, `palindrome_not_permutation_invariant`).
 - Identify the physical spatial slice, admitted native sector and vacuum in the spin-covariant family (`RootLinkSymbol.rest_formula`; PMKAutomaton `SpinRootFamily.rest_matrix`; EP `WalkSpinTransport.carrierLift_intertwining`).

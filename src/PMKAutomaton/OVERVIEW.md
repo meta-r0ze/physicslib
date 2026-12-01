@@ -295,6 +295,27 @@ does not remove that obstruction.
 | Retained normalized-member test | `WallBridge.weighted_generator_not_h2`, `idle_rest_not_h2` | The fully normalized full-swap member still does not force H2, even with a scalar identity offset. |
 | Generation and workload | No derived Y or event-rate identity | The seed obstruction blocks the proposed KA instance. No generation entries, beta-attempt/classical-turn equality, kappa_O or finite Y parameter count is inferred. |
 
+## Coin carries the wall
+
+The proposed placement stops at its kinetic-link test. Identical wall
+blocks and gamma preservation are separate conditions. With both conditions,
+the existing seed stabilizers force every nilpotent coefficient to zero.
+The zero family exists, but it does not describe a moving packet.
+
+| Step | Lean entry point or status | Result and limit |
+| --- | --- | --- |
+| 1: within-wall family | `CoinWall.WithinWalls`, `within_walls_only_zero`, `no_nonzero_within_walls` | With F.link(r) = diag(L(r),L(r)) and L(r) commuting with gamma, all links vanish. Generator 6 and generator 0 (forward/backward seeds) or 1 (silent seed) force a normal commutant. Nilpotence forces zero. |
+| 1: degenerate witness | `CoinWall.zeroFamily`, `zero_within_walls` | The literal equations admit zero projector support. This is not a nonzero kinetic solution. |
+| 1: root rest sum | `CoinWall.root_symbol_sum_zero`, `symbol_is_onsite`, `walk_is_onsite` | The sum vanishes for every momentum and every rate, hence also when a0=a1 (`SpinRootFamily.reversal_rates`). Every root factor is identity and the full walk is I-space tensor the supplied coin. This is absence of spatial kinetics. |
+| 2: on-site exponential | Construction stops at 1 | The existing PMAction exponential and light-gap results do not supply the missing moving root family. No new coin/walk spectrum identification is asserted. |
+| 3: small momentum | Construction stops at 1 | No nonzero kinetic K or factor-order identification is derived. `DomainWallSpectrum.hamiltonian_square` and `energy_branches` remain conditional on their stated Hamiltonian inputs. |
+| 4: cyclic generation link | Construction stops at 1 | No map from KA address keys to the class/wall flavour encoding is selected. No Y = cyc y instance follows. |
+| 5: Economy zero mode | Not reached | The required moving kinetic and generation bridges are absent. No theorem here identifies an Economy-selected mode with the reference background or a charged-lepton catalogue entry. Its labels remain undetermined by this construction. |
+
+Exclusion of the specific directed root hop in WallBridge does not prove
+that on-site placement completes a physical model. The kinetic admission,
+ordered update and the flavour/charge readout must be derived first.
+
 ## Phase units, capacity and line counts
 
 One event is defined as one radian of rest phase per refresh (Δ ticks).

@@ -53,6 +53,7 @@ globs = [
   "PMKAutomaton.ClockSymmetryNormalForm",
   "PMKAutomaton.ClockTickWeights",
   "PMKAutomaton.ClockedRootTrials",
+  "PMKAutomaton.CoinWall",
   "PMKAutomaton.Components",
   "PMKAutomaton.HandoffAdmittance",
   "PMKAutomaton.Interface",

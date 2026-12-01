@@ -30,6 +30,8 @@ and the [node-machine interface](../PMKAutomaton/TODO.md#node-machine-roadmap).
 
 ## Dynamics, masses and comparison
 
+- Resolve the KA kinetic-admission obstruction and derive the generation/charge readout before interpreting the proposed coin Economy zero mode (`CoinWall.no_nonzero_within_walls`). No reference-background or charged-lepton assignment follows from the degenerate zero-root family.
+
 - Admit the physical graded seed family, on-site coin and detuning (`AlignedSpinLift.gradedDoubled`, `SpinRootFamily.full_family`). The unit-link detuning spectrum is proved; the scalar vertex remains an input.
 
 - Consume a proved scalar-vertex/mode intertwiner before reading a KA wall coefficient as a Yukawa coupling. `LinkCrossing` proves common outer coordinates but gives the exact relation H(0,0) = -beta8 * wallLink, while refuting scalar equality with a single embedded directed hop. The physical scalar-dependent fermion vertex remains open.

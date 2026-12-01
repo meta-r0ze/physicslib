@@ -65,3 +65,7 @@ EP consumes those results for identification and comparison.
 ## Wall bridge admission
 
 - Resolve the directed-pair action and odd seed-stabilizer obstruction before claiming a domain-wall member of the E8 root family (`WallBridge.directed_not_root_seed`). Projector support admits the local hop but does not change root covariance. Derive the physical kinetic law, coin generator, occupied mode and flavour/generation map, then Y and detuning. A beta attempt probability still needs an execution, schedule and action calibration before it is a classical turn workload. Do not identify the conditional scaled Hamiltonian with an arbitrary finite-tick product.
+
+## Coin-wall kinetic admission
+
+- Resolve the within-wall kinetic obstruction before constructing the proposed coin-bearing moving sector (`CoinWall.no_nonzero_within_walls`). The identical gamma-preserving blocks allowed by the current covariant nilpotent family are all zero. Derive a compatible kinetic operator and its full ordered-tick/generator relation; do not use zero links as evidence of moving dynamics. Then derive the generation/flavour and catalogue-charge readouts before applying Economy or classifying a zero mode as reference background or a charged-lepton mode.
