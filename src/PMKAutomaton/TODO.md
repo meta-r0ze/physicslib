@@ -1,6 +1,6 @@
 # PMKAutomaton — open work
 
-- derive carriers kappa and crossings y per class from the reference background (LightSplit.near_maximal). Keep the carrier and crossing amplitudes symbolic until this map is derived; `PMAction.LightSplit.near_maximal` is a conditional bound.
+- carriers kappa per (class, wall, type) from the reference background. Derive a charge-compatible mode space and operator intertwiner first: the odd coordinate carrier embedding fails right-type and charge closure (`PMKAutomaton.SectorCharge`). Keep crossings y and the wall ratios explicit; `PMAction.LightSplit.near_maximal` supplies a conditional bound.
 
 
 ## Node-machine roadmap
@@ -69,7 +69,7 @@ EP consumes those results for identification and comparison.
 
 - Derive admission of the fixed bare-walk constraints and the interacting on-site coin; `FixedWalk.fixed_unique` fixes rates and m0 only under reversal, unit speed and leading light isotropy. Relate an admitted finite ordered tick to the additive generator before using its energy branches as exact tick phases. Derive any fourth-order angular isotropy from the retained momentum-dependent Wilson term, rather than reading the Wilson-point axial speed as universal.
 - Calibrate beta-event execution against classical turn workload and derive native detuning for the occupied sector. The on-site wall-hop placement does not supply that action/execution calibration.
-- Supply the intertwiner from the Economy cyclic light operator to the occupied KA wall/spin/address modes and the downstream EP catalogue. Derive generation and electric-charge readouts before identifying its zero mode with the reference background or a charged lepton. Address-key conservation and `WilsonRoots.wilson_zero_not_reference` prevent either identification from zero energy alone.
+- Construct a charge-compatible realization of the Economy cyclic light operator on occupied KA wall/spin/address modes and the downstream EP catalogue. The existing odd carrier isometry mixes opposite right types (`SectorCharge`); a spectator type factor is not yet derived. Derive generation and electric-charge readouts before identifying its zero mode with the reference background or a charged lepton. Address-key conservation and `WilsonRoots.wilson_zero_not_reference` prevent either identification from zero energy alone.
 
 ## Generation-index admission
 

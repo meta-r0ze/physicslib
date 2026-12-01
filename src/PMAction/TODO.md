@@ -1,6 +1,6 @@
 # PMAction — open work
 
-- derive carriers kappa and crossings y per class from the reference background (LightSplit.near_maximal). Keep the carrier and crossing amplitudes symbolic until this map is derived; `PMAction.LightSplit.near_maximal` is a conditional bound.
+- carriers kappa per (class, wall, type) from the reference background. Derive a charge-compatible mode space and operator intertwiner first: the odd coordinate carrier embedding fails right-type and charge closure (`PMKAutomaton.SectorCharge`). Keep crossings y and the wall ratios explicit; `PMAction.LightSplit.near_maximal` supplies a conditional bound.
 
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
