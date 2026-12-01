@@ -61,6 +61,7 @@ globs = [
   "PMKAutomaton.LinkCrossing",
   "PMKAutomaton.GenerationClock",
   "PMKAutomaton.GradedWalls",
+  "PMKAutomaton.WallBridge",
   "PMKAutomaton.LocalController",
   "PMKAutomaton.NoGo",
   "PMKAutomaton.OddReferenceSource",

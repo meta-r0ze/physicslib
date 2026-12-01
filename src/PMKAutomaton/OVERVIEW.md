@@ -284,6 +284,22 @@ This representation fixes covariance. It does not identify a generic
 finite-tick rest symbol with a domain-wall Hamiltonian, select a scalar
 vertex or fix the physical detuning, occupied mode or vacuum.
 
+## Wall bridge
+
+The canonical graded action does not fix the physical rest generator.
+`WallBridge` tests the proposed domain-wall form and stops at this test.
+A shared wall space and a covariant action do not supply that form.
+
+| Step | Checked result | Limit |
+| --- | --- | --- |
+| 4: generic rest symbol | `WallBridge.rest_product` | Ordered rotations of F.link + F.link-adjoint around the supplied on-site coin. This is a finite-tick unitary. |
+| 4: constant graded member | `WallBridge.constant_rest` | The rest path rotates the full wall swap at rate 6a0+6a1+12a2. The rates stay free. |
+| 4: H2 obstruction | `WallBridge.h2_same_chirality_zero`, `weighted_generator_not_h2`, `idle_rest_not_h2` | H2 has no same-chirality inter-wall entry. A nonzero multiple of the exhibited rest generator has one, even allowing an identity offset. The idle unitary also differs from every H2. |
+| Exact coefficient map | `LinkCrossing.domainwall_hop_map` | H(0,0) = -beta8 * wallLink. This extra beta factor is not selected by the rest path. |
+| 5: generation entries | Test stops at 4 | No Y or generation-index map is derived. The 6/6/12 orbit counts weight one common generator in the exhibited member. |
+| 6: workload | Test stops at 4 | No identity between a native beta attempt probability and a classical turn workload is inferred. |
+| 7: seesaw and economy | Conditional PMAction inputs | `WallSeesaw.seesaw` and `OtherWallStationary.economy_selects` apply to their stated models. No KA Y, kappa_O or finite parameter count is selected here. The generic coin remains an arbitrary unitary path. |
+
 ## Phase units, capacity and line counts
 
 One event is defined as one radian of rest phase per refresh (Δ ticks).

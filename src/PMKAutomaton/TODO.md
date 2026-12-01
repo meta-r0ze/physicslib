@@ -61,3 +61,7 @@ EP consumes those results for identification and comparison.
 ## Graded-family admission
 
 - Admit the physical graded family, kinetic law, on-site coin, detuning and vacuum. The unit-link domain-wall intrinsic mass has leading seesaw value δ², but its detuning and scalar/payload vertex do not follow from the representation. Test reversing-group Hamiltonian covariance separately: reversal also changes beta, so positive-group covariance is insufficient there.
+
+## Wall bridge admission
+
+- Identify and admit the physical generator, on-site coin and occupied modes before applying WallExchange.H2 to a KA sector. `WallBridge.weighted_generator_not_h2` excludes a universal identification even at the constant member's rest generator; an identity offset does not repair it. Supply the missing beta-dependent kinetic/link structure, then the flavour-space and generation-key map. Derive Y and detuning before applying the conditional seesaw/economy results; a native beta attempt probability still needs an execution, schedule and action calibration to become a classical turn workload.
