@@ -753,3 +753,28 @@ theorem wilson_mass_ray_order_eight (a k : Fin 3 → ℝ) (t : ℝ) :
     _ = _ := by ring
 
 end PMKAutomaton.GenerationIndex
+
+namespace PMKAutomaton.GenerationIndex
+
+/-- Reversal, unit axial speed and the Dirac quartic condition select one
+rate tuple. These constraints are the premises; this is not a vacuum law. -/
+theorem rate_constraints_unique (a : Fin 3 → ℝ) (hR : a 0=a 1)
+    (hV : 2*(a 0+a 1)+4*Real.sqrt 2*a 2=1)
+    (hI : a 2=Real.sqrt 2*a 0) :
+    a=![1/12,1/12,Real.sqrt 2/12] := by
+  have hs := Real.sq_sqrt (show (0:ℝ)≤2 by norm_num)
+  rw [← hR,hI] at hV
+  ring_nf at hV
+  rw [hs] at hV
+  have h0 : a 0=1/12 := by linarith
+  ext i
+  fin_cases i <;> simp [h0,← hR,hI,div_eq_mul_inv]
+
+/-- Fixing the reference wall leaves two crossing directions. The step is
+computed from the existing balanced incidence label, not assigned a weight. -/
+theorem reference_crossing_direction : ∀ (rev ref : Bool) (c : Fin 3),
+    incidence rev (!ref) c=
+      if Bool.xor rev ref then incidence rev ref c-1 else incidence rev ref c+1 := by
+  decide +kernel
+
+end PMKAutomaton.GenerationIndex

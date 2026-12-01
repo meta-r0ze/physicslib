@@ -45,3 +45,5 @@ import PMKAutomaton.WilsonRoots
 import PMKAutomaton.GenerationIndex
 
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/
+
+import PMKAutomaton.FixedWalk

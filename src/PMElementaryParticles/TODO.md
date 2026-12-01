@@ -1,5 +1,8 @@
 # PMElementaryParticles — open work
 
+- derive carriers kappa and crossings y per class from the reference background (LightSplit.near_maximal). Keep the carrier and crossing amplitudes symbolic until this map is derived; `PMAction.LightSplit.near_maximal` is a conditional bound.
+
+
 The catalogue is conditional on [SCOPE](../../SCOPE.md#named-premises).
 EP consumes [PMAction's amplitude results](../PMAction/TODO.md#amplitude-spectrum-links)
 and the [node-machine interface](../PMKAutomaton/TODO.md#node-machine-roadmap).

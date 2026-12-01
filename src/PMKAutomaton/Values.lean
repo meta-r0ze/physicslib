@@ -1,3 +1,4 @@
+import PMKAutomaton.FixedWalk
 import PMKAutomaton.Interface
 import PMKAutomaton.RingReceiver
 import PMKAutomaton.BoundaryErasure
@@ -162,6 +163,8 @@ requires supply. The remaining applicable margin entries require the inputs show
 
 noncomputable section
 namespace PMKAutomaton.Values
+
+export PMKAutomaton.FixedWalk (fixedRates fixedWilsonPoint fixedWilsonPoint_eq)
 
 export PMSubstrate.E8Values (Delta Delta_eq)
 

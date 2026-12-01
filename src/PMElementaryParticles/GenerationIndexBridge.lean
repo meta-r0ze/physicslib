@@ -1,4 +1,4 @@
-import PMKAutomaton.GenerationIndex
+import PMKAutomaton.FixedWalk
 import PMElementaryParticles.TrialityWalk
 import PMElementaryParticles.Catalogue
 
@@ -62,5 +62,19 @@ theorem same_generation_different_charge (g : EPSpine.Generation) :
   change (Catalogue.channelLabels (.inr (.inr (.inl 0)))).electric ≠
     (Catalogue.channelLabels (.inr (.inr (.inl 1)))).electric
   decide +kernel
+
+
+/-- A generic Economy kernel occupies every generation coordinate, but no
+catalogue channel is selected: each coordinate still admits distinct charges.
+This proves a readout ambiguity, not a physical charge superposition. -/
+theorem economy_charge_unresolved (k : Fin 3 → ℂ) (d : ℂ) (hd : d≠0)
+    (hk : ∀i,k i≠0) (g : Fin 3) :
+    PMAction.OtherWallStationary.nullVec d k g≠0 ∧
+    PMKAutomaton.FixedWalk.reverseNull d k g≠0 ∧
+    ∃ c e : PMConstants.PacketGaugeActions.Channels,
+      (Catalogue.matterLabels (false,(GluedExcursions.generationAt g,c))).electric ≠
+        (Catalogue.matterLabels (false,(GluedExcursions.generationAt g,e))).electric := by
+  exact ⟨PMAction.OtherWallStationary.null_all_labels d k hd (hk 0) (hk 1) g,
+    PMKAutomaton.FixedWalk.reverse_all_labels d k hd hk g,same_generation_different_charge (GluedExcursions.generationAt g)⟩
 
 end PMElementaryParticles.GenerationIndexBridge

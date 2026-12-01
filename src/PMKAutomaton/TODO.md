@@ -1,5 +1,8 @@
 # PMKAutomaton — open work
 
+- derive carriers kappa and crossings y per class from the reference background (LightSplit.near_maximal). Keep the carrier and crossing amplitudes symbolic until this map is derived; `PMAction.LightSplit.near_maximal` is a conditional bound.
+
+
 ## Node-machine roadmap
 
 PMKAutomaton supplies node registration, records and decay interfaces.
@@ -64,11 +67,11 @@ EP consumes those results for identification and comparison.
 
 ## Wilson-root physical admission
 
-- Select physical orbit rates and the on-site mass/coin; the Wilson family itself is constructed (`WilsonRoots.family`). Relate an admitted finite ordered tick to the additive generator before using its energy branches as exact tick phases. Derive any fourth-order angular isotropy from the retained momentum-dependent Wilson term, rather than reading the Wilson-point axial speed as universal.
+- Derive admission of the fixed bare-walk constraints and the interacting on-site coin; `FixedWalk.fixed_unique` fixes rates and m0 only under reversal, unit speed and leading light isotropy. Relate an admitted finite ordered tick to the additive generator before using its energy branches as exact tick phases. Derive any fourth-order angular isotropy from the retained momentum-dependent Wilson term, rather than reading the Wilson-point axial speed as universal.
 - Calibrate beta-event execution against classical turn workload and derive native detuning for the occupied sector. The on-site wall-hop placement does not supply that action/execution calibration.
 - Supply the intertwiner from the Economy cyclic light operator to the occupied KA wall/spin/address modes and the downstream EP catalogue. Derive generation and electric-charge readouts before identifying its zero mode with the reference background or a charged lepton. Address-key conservation and `WilsonRoots.wilson_zero_not_reference` prevent either identification from zero energy alone.
 
 ## Generation-index admission
 
 - Supply the occupied carrier/spin/address intertwiner and the physical conservation contract. C1-C4 leave two balanced incidence conventions for root-only conservation and no candidate for full Hamiltonian conservation (`GenerationIndex.root_survivors`, `no_full_survivor`). Derive an additional physical distinction before choosing an index or assigning the Economy kernel a reference/particle charge.
-- Derive physical rates and detuning before applying the jet conditions. The Dirac and Wilson operator conditions are incompatible at unit speed, while leading light dispersion at the Wilson point can be isotropic. Neither the algebraic witness nor cancellation in the massive jet selects a law.
+- Derive the physical orientation transport and factor-order law. The two convention/reference-wall classes have opposite steps, but weighted arrow reversal in the same order need not preserve masses (`FixedWalk.same_order_masses_can_differ`). Whole-word transpose does preserve the squared singular spectrum. Admit the native carrier/spin/address/charge intertwiner before assigning the Economy superposition a physical identity; account separately for coherent right-null and lazy adjoint-null wall support.

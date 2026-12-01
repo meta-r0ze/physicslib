@@ -1,5 +1,8 @@
 # PMAction — open work
 
+- derive carriers kappa and crossings y per class from the reference background (LightSplit.near_maximal). Keep the carrier and crossing amplitudes symbolic until this map is derived; `PMAction.LightSplit.near_maximal` is a conditional bound.
+
+
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
 Checked results are in [OVERVIEW](OVERVIEW.md). The shared clock, record and

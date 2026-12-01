@@ -523,3 +523,23 @@ Pure cycle, wall-spectrum and generic sector laws have one PMAction owner.
 Removed exact wrappers use `Real.arccos_le_pi`,
 `OperationalClock.no_disturbance`, and the existing current/carrier/charge
 entry points directly. There are no compatibility copies in KA.
+
+
+## Fixed walk
+
+The values below follow from reversal, unit speed and leading light
+isotropy at the Wilson point. These constraints fix the bare walk. They
+do not fix the interacting carrier rates or the physical occupied mode.
+
+| Quantity or test | Result | Lean entry point |
+| --- | --- | --- |
+| Orbit rates | a0 = a1 = 1/12; a2 = sqrt(2)/12. This solution is unique. | `GenerationIndex.rate_constraints_unique`; `FixedWalk.fixedRates`, `fixed_constraints`, `fixed_unique`. |
+| Wilson sum W | 1 + sqrt(2), from 6a0 + 6a1 + 12a2. | `FixedWalk.fixedWilsonPoint_eq`. |
+| Bare cancellation m0 | 1 + sqrt(2); the rest gap is zero exactly there. | `FixedWalk.fixedWilsonPoint`, `fixed_massless_iff`; exported by `Values`. |
+| Constraints used | Reversal, unit axial speed and the Dirac quartic condition. The light Wilson mass term starts at order eight. | `FixedWalk.fixed_light_isotropic`; `GenerationIndex.wilson_mass_ray_order_eight`. The Wilson operator quartic condition is a different test. |
+| Doublers | All nonzero zone corners have a positive gap. | `FixedWalk.fixed_doublers_gapped`. |
+| Residual orientation | Exactly two (convention, reference-wall) classes under simultaneous wall exchange; crossings have opposite steps. | `FixedWalk.orientation_classes`, `fixed_reference_representatives`; `GenerationIndex.reference_crossing_direction`. |
+| Weighted reversal | Reversing the entire product gives transpose and equal squared singular spectra. Reversing each arrow in the same factor order can give unequal spectra, even at the same Economy root. | `FixedWalk.whole_word_transpose`, `whole_word_mass_agreement`, `wall_relabel_massPolynomial`, `same_order_counterfamily`. A physical transport and ordering law is still needed. Matrix phases may differ; CP also needs the other sector and a current/readout map. |
+| Economy nulls | Forward: (1, -k0/d, k0 k1/d²). Reverse: (1, k1 k2/d², -k2/d). All three labels are present when the cycle rates are nonzero; amplitudes depend on kappa. | `FixedWalk.orientation_nulls`, `reverseNull`; PMAction `OtherWallStationary.null_all_labels`; `FixedWalk.reverse_all_labels`, `carrier_support`. The resonance is d³ = -k0 k1 k2. Zero-product cases have zero-edge basis kernels (`zero_edge_nulls`). |
+| Wall and chirality | The coherent right null is on the other wall. A supplied spin polarization embeds it with positive chirality, distinct from the physical reference background. The lazy offset retains an adjoint null on the reference side instead. | `FixedWalk.coherent_zero`, `polarized_chirality`, `polarized_not_background`; PMAction `OtherWallFlipEvent.offset_zero_mode`, `ReferenceDetuning.physical_form`. Neither wall support fixes a catalogue charge or identifies the background state. |
+| Charge and native labels | The flavour kernel has no supplied native carrier/address/charge intertwiner. A generation coordinate still permits different EP charges. | EP `GenerationIndexBridge.economy_charge_unresolved`. Reference-background versus charged-lepton identity is not determined. |
