@@ -79,6 +79,44 @@ The [EP generation table](../PMElementaryParticles/OVERVIEW.md#generation-orbits
 adds the existing generation-specific channel placement. This is a separate
 restriction from the bare clock root and the two factors.
 
+## Phase units, capacity and line counts
+
+One event is defined as one radian of rest phase per refresh (Δ ticks).
+The name m_e denotes that unit. This does not turn a classical reversal
+into one radian; the wall model's π conversion remains a separate result.
+
+| Result | Lean entry point | Input or limit |
+| --- | --- | --- |
+| Maximum line phase in event units | `LineCount.line_maximum_in_events` | The maximum principal phase is πΔ = capacityTerm baseline events. The unit-modulus value -1 attains the bound at each tick. This does not select a physical line state. |
+| Independent lines needed | `LineCount.additive_line_count`, `sector_needs_lines`, `stationary_sector_needs_lines` | If n independent lines have real phases that sum to sector phase m, then n ≥ ⌈m/(πΔ)⌉. The equality `hadd` states additivity explicitly. It is not the principal argument of a product and is not derived from geometry. |
+
+### Inventory from the existing aligned placement
+
+An update root is an increment. The aligned spacetime increments have zero
+glue key, so the same update alphabet acts within every generation key.
+Roots whose own address has a nonzero key are a different inventory.
+A geometric line below is the antipodal pair {r,-r}. No theorem identifies
+such a pair, or a catalogue channel, with an independent phase-carrying line.
+
+| Inventory | Count | Generation scope and Lean source |
+| --- | --- | --- |
+| Aligned oriented update roots | 6 forward, 6 backward, 12 silent; 24 total | Same at every key: `LineCount.root_counts_at_key`; full clock-root orbits: `AlignedRootWalk.same_orbit_iff`, `root_kind_counts`. These are root kinds, not three generation populations. |
+| Aligned geometric update lines | 12: six clock-axis and six silent | Same update alphabet at every key: `LineCount.d4_root_lines`, `update_preserves_key`. These are geometric pairs, not admitted phase factors. |
+| Spacetime D4 sector | 24 roots, 12 geometric lines | A zero-key sector: `ClockAlignment.spacetimeRoots_length`, `LineCount.d4_root_lines`. |
+| Internal D4 sector | 24 roots, 12 geometric lines | Also zero-key: `ClockAlignment.internalRoots_length`, `LineCount.d4_root_lines`. |
+| Raw roots at key zero | 48 roots, 24 geometric lines | The two D4 sectors together, not a fourth generation: `LineCount.roots_per_key`, `geometric_lines_per_key`. |
+| Raw roots at each nonzero key | 64 roots, 32 geometric lines | Equal at (0,1), (1,0) and (1,1): `LineCount.roots_per_key`, `geometric_lines_per_key`. |
+| Raw clock-reading subsets (+1 / -1 / 0) | (0,1): 7/7/2; (1,0): 4/4/8; (1,1): 4/4/0 | Subsets of the 64 roots; other readings remain. `ClockAlignment.vectorRoots_counts`, `conjugateSpinorRoots_counts`, `spinorRoots_counts`. No subset is selected as the physical line inventory. |
+| Supplied EP chiral channels | 16 per generation; class counts 6/3/3/2/1/1 | Same declared carrier type at each key: EP `Catalogue.channels_per_generation`, `class_counts`. This count uses the representation-content premise. |
+| Generation orbits | Raw full group: {0}, {1,2}; placed class-respecting group: {0}, {1}, {2} | EP `FullGenerationOrbits.raw_orbit_table`, `sameOrbit_iff`; `GenerationOrbits.sameGenerationOrbit_iff`, `group_fixes_channels`. These orbit statements do not select an event or line-count functional. |
+
+The geometric counts are fixed by the existing aligned placement. The
+sixteen-channel count is fixed within the supplied representation. The
+number of occupied, independent phase-carrying lines per generation is
+still free: no admission map or additivity theorem connects it to either
+inventory. The ceiling result is a conditional lower bound, not a choice
+of that number. Physical phase m and the admitted execution remain inputs.
+
 ## Reversal at rest
 
 `RestReversal.IsRestState` is a nonzero eigenvector of the homogeneous

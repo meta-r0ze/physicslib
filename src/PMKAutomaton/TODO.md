@@ -20,6 +20,10 @@ EP consumes those results for identification and comparison.
 
 - Derive a physical kinetic/crossing split, occupied mode and vacuum in the full covariant family (`RestReversal.wall_phase`, `zero_rates_no_transport`). A reversal eigenvector has both beta components; this forces neither outer-wall crossing nor a nonzero rest phase. Zero phase does not select zero rates; nonzero momentum does not select motion at zero root rates.
 
+## Independent-line admission
+
+- Identify the occupied independent phase-carrying lines of each physical sector and justify their real-phase additivity (`LineCount.sector_needs_lines`). The 12 geometric update lines, 32 raw root lines per nonzero key and 16 supplied chiral channels are different inventories. None is yet a derived occupied line count per generation.
+
 ## Registration and records
 
 - Match receiver fields and requests to an amplitude readout and its retained-record contract (`RingReceiver.tick`, `Measurement.born`, `CoherentComparisonRepair.uncompute`).

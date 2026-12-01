@@ -57,6 +57,7 @@ globs = [
   "PMKAutomaton.HandoffAdmittance",
   "PMKAutomaton.Interface",
   "PMKAutomaton.JointSuccessorConstraints",
+  "PMKAutomaton.LineCount",
   "PMKAutomaton.LocalController",
   "PMKAutomaton.NoGo",
   "PMKAutomaton.OddReferenceSource",

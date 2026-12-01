@@ -36,12 +36,13 @@ derived, then compared to SM values by `tools/e8p`.
 
 ## Named premises
 
-These are identification or modelling premises, not theorem hypotheses hidden in
+These are unit definitions, identification or modelling premises, not theorem hypotheses hidden in
 the text. Each appears once here; the owning TODO links back to this table.
 
 | Premise | Where it enters in Lean | What depends on it |
 | --- | --- | --- |
-| One clock event costs m_e | `PMSubstrate.OccupancyCost.cost_oneEvent` | Sets the physical unit of the occupancy ledger. |
+| One event = one radian of rest phase per refresh (Δ ticks); m_e names this unit | `PMSubstrate.OccupancyCost.cost_oneEvent` | Phase-unit definition for the occupancy ledger, not a new particle-mass claim. It does not equate a clock tick or a classical reversal with one radian. |
+| Chosen independent lines have real rest phases that add | `PMKAutomaton.LineCount.sector_needs_lines` (`hadd`) | Conditional ceiling lower bound. Root directions and channel counts do not supply the factorization or occupied line count. |
 | A physical root update takes a supplied positive duration kappa in electron time units; no theorem selects kappa | `PMSubstrate.ClockScale.TickDuration`; EP `PhysicalUnits.rootTickSeconds` / `rootPeriodSeconds`; `PMAtoms.physicalE8Period` (module `E8Tick`) | One canonical tick-to-time input. The unchanged atoms/e8p legacy candidate sets kappa = 1 and reports a whole 43-update block as an E8 tick. The context reversal-rate/mass relation is not an added PM premise. |
 | One receiver tick is one root event | `PMKAutomaton.ClockSites.site`, `arrivals_are_lattice_steps`; `PMKAutomaton.RingReceiver.tick` | Conditional node line and ring traces, registration counts and supplied receiver routes |
 | Closure: a substrate-defined weight is invariant under the substrate symmetries that fix the clock | `PMKAutomaton.ClockTickWeights.forward_one_orbit`, `backward_one_orbit`; `PMKAutomaton.Machine.SliceHop.silent_words_eq_orbit`, `slice_uniform` | Equal weights of the six forward and six backward tick steps; tick-word costs. `ClockSymmetry.Gplus/Gpm` stabilize `cu`; their explicit swap does not stabilize the reading using `cv` (`swap_changes_clockReading`). Cost invariance for that larger action is conditional. |
@@ -65,6 +66,15 @@ the text. Each appears once here; the owning TODO links back to this table.
 | Refresh stiffness is counted per unit of conserved charge, not per unit of packet trace form | `PMConstants.GeneratorNormalization` | The generator normalization, the mixing value, `g` and `g′` |
 | The link transport form `θ = (g/2)W·σ + (g′/2)Y B`. The link charge `Y = 1` is derived (`LinkMass.link_charge_one`, `thetaY_one`); the transport form itself is not | `PMConstants.LinkMass` | W and Z masses from the inter-sector link |
 | The flavour comparison forms, aperture/forward composition, and reference-column, basis and CP-orientation readouts | `PMFlavor.CKM`, `PMNS`, `HalfTurnAperture`, `TransferAmplitude`, `ConductionRule`, `ReferenceFlavour.reference_omitted_pair_balance` | Conditional CKM/PMNS comparisons. Reference-cost invariance and uniqueness, the physical row/column map and the negative-sine branch are not selected by the native walk; the reference-only pair is not the raw clock pair. |
+
+Evidence for the phase-unit reading: Capacity is the proved principal-phase
+aliasing limit πΔ per line and refresh (`PMAction.AlignedRestPhase.line_phase_bound`;
+KA `WallRestPhase.capacity_comparison`). Thus `OccupancyCost.cost_oneCell_eq_inverse_coupling`,
+read as cost(oneCell) = α⁻¹ events, is the cell-ledger claim “a cell carries
+πΔ + the other pillar terms radians per refresh”. The phase bound supplies
+that maximum line budget; it does not prove that a physical cell realizes
+the full six-term ledger. A classical reversal is a separate count, with the
+static-wall fundamental conversion given by `WallRestPhase.one_turn_to_phase`.
 
 Three former rows are now narrower or derived. The link's unit hypercharge is a consequence of the
 carriers (`CarrierRepresentation.carrierCharges_yukawa` with `carrierCharges_eq_standard`, read as

@@ -19,7 +19,7 @@ measured coupling.
 
 ## Occupancy cost
 
-- Connect the counts of occupied clock regions to physical footprints. The physical event unit is in [SCOPE](../../SCOPE.md#named-premises).
+- Connect admitted configurations to their phase-account footprints and cell ledgers. One event is defined as one radian per refresh; the physical realization of the full cell price remains open ([SCOPE](../../SCOPE.md#named-premises)). Do not identify classical reversal counts with phase units without a bridge.
 
 ## Current priority
 

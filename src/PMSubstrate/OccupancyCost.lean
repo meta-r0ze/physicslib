@@ -4,11 +4,25 @@ import Mathlib.Analysis.Real.Cardinality
 /-!
 # Occupancy cost
 
-This is the only mass reading in the tree.
+Unit convention: one event is one radian of rest phase per refresh
+(Delta ticks). The symbol m_e names this unit, so `cost_oneEvent = 1`
+is a definition, not a new particle-mass claim. A clock tick or a classical
+trajectory reversal is not automatically one phase event; that reading
+needs its own bridge. In particular the static-wall fundamental mode gives
+pi radians per classical turn workload (`WallRestPhase.one_turn_to_phase`).
 
-A footprint counts the clock events and full cells a configuration holds in
-one period. Each event has unit price. Each full cell has the baseline
-impedance price. Extra pillar charges have signed whole counts.
+A footprint counts phase-account events and full cells held per refresh.
+Each event has unit price. Each full cell has the baseline impedance price.
+Extra pillar charges have signed whole counts. The identity
+`cost_oneCell_eq_inverse_coupling` reads a cell price alpha-inverse events:
+with this convention, the cell ledger claims pi*Delta plus the other pillar
+terms in radians per refresh. It does not construct a cell state carrying
+that phase. Here alpha is the defined `PMSubstrate.causalCoupling`.
+
+The principal-phase aliasing limit is pi per tick, hence pi*Delta per line
+per refresh (`AlignedRestPhase.line_phase_bound`; the downstream KA
+`WallRestPhase.capacity_comparison`). This is the additive tick budget,
+not the principal argument of a whole-refresh product.
 
 The residual records charges without a whole count. Fix the residual before
 testing the cost. A free residual can make the cost equal any real value.
@@ -37,6 +51,7 @@ def cost (f : Footprint) : ℝ :=
     (f.protocol : ℝ) * protocolTerm baseline + (f.governor : ℝ) * governorTerm baseline +
     (f.toll : ℝ) * tollTerm baseline + (f.margin : ℝ) * marginTerm baseline + f.residual
 
+/-- One radian per refresh is one event by the chosen phase-unit definition. -/
 theorem cost_oneEvent : cost { events := 1 } = 1 := by simp [cost]
 
 /-- An account with full cells and a residual. -/

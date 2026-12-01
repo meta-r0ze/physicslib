@@ -78,8 +78,13 @@ Postulate I). See [`TODO.md`](TODO.md) for the missing implications.
 
 ## Occupancy footprints
 
-`OccupancyCost.cost` prices whole clock events at one and full cells at the
-baseline impedance. Extra pillar charges are signed integers. A fixed
+`OccupancyCost.cost` defines one event as one radian of rest phase per refresh
+(Δ ticks). The name m_e denotes this unit; this is a unit definition, not a
+particle-mass theorem. Full cells have the baseline impedance price. In these
+units the cell ledger claims πΔ plus the other pillar terms radians per refresh.
+The maximum principal phase per line is πΔ (KA `LineCount.line_maximum_in_events`);
+physical cell realization and classical reversal counting remain separate.
+Extra pillar charges are signed integers. A fixed
 residual gives only countably many possible costs
 (`countable_costs_at_residual`, `exists_not_cost_at_residual`).
 
