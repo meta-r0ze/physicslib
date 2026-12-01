@@ -157,6 +157,80 @@ stated queue/deadline model. The primitive response work, phase billing,
 occupied state and tick calibration must also be derived. No required
 aligned-substrate disturbance is chosen here.
 
+## Sector disturbance inventory
+
+`SectorDisturbance` audits candidate backgrounds. None of the entries below
+provides the whole contract: a mandatory event at every site on every
+refresh, its action on the occupied state at an aligned key, and the
+response deadline. A constructed action, a zero mode or a calibrated scalar
+value does not supply that contract. The theorem names below use the actual
+namespace; many files under Machine belong to `PMAction`.
+
+| Candidate | Existing Lean object and result | Derived result versus supplied premise | Action on aligned sector states / recurrence |
+| --- | --- | --- | --- |
+| Native finite reference field | `PMAction.NativeCarrierState.tick`; `NativeReferenceBackground.stationary_iff`, `referenceField_fixed`, `background_zero_mode` | Fixed common contents follow for the specified connected neighbour update. The common value, nonzero occupancy, accessible family, update and excess-price rule are inputs. | The native update and linear lift are defined. A fixed reference has zero flag; a one-carrier state moves. No action transported to aligned generation keys, or compulsory global recurrence, is defined. |
+| Native reference exchange/parity | `ReferenceWalkParity.swapS`, `walk_parity`, `background_fixed` | The exchange fixes equal streams; parity also reverses the neighbour map. | A defined coordinate transformation, not a selected background event train. No aligned-key action or event cadence. |
+| Carrier reference clock cycle | `CarrierReferenceCycle.tick`, `reference_preserved`, `tick_gate_form`, `clock_closes` | Every supplied mask gives a closed cycle. Carrier gates occur at mask boundaries. The phase register, mask, gate implementation and clock price are model inputs. | The cycle acts on carrier × clock phase. It preserves its encoded reference. The mask is not selected and no aligned-key attachment is given. |
+| Uniform source candidates | `ReferenceSourceBoundary.uniformMixture`, `mixture_invariant`, `phase_fixes_uniform`, `no_closed_mixed_source` | Closed unitary control preserves the uniform mixture; reconstructed phases preserve the coherent uniform vector. Neither prepares the specified reference under those contracts. | Actual carrier actions are defined. No theorem selects either source as the physical background or maps it to an occupied aligned sector. |
+| Odd rest seeds | `OddReferenceSource.restMode`, `rest_stationary`, `rest_population`, `rest_modes_distinct` | Two exhibited unit-population zero modes per wall and native carrier class. No complete initial-state family or physical occupation is selected. | Stationarity is proved for the supplied native Hamiltonian. Carrier class c is not `GenerationClock.key c`. No imposed per-refresh loading. |
+| Odd-reference loader and source train | `OddReferenceSource.wallLoader`, `load_rest_mode`, `loading_pulse_stays_at_rest`, `odd_seed_train_restores` | The loader changes the displayed rest seed and stays in the rest kernel. Restoration requires the `loaded` supply hypothesis at every supplied visit. | Nontrivial action is defined on the rest modes. The call count, boundary source and aligned-key attachment remain inputs. |
+| Carrier vacuum operator | `PMAction.CarrierVacuumSector.hamiltonian`, `identification`, `full_intertwining` | Exact odd-sector Hamiltonian identification for supplied momentum, detuning and phase parameter. Sector preparation, coefficients and identity completion are model choices. | A Hamiltonian family on doubled carrier labels, not an automatic state-fixing background kick or its calendar. No aligned-key action is specified. |
+| Independent register vacuum | `PMAction.RegisterVacuum.generator`, `observed`, `evolution_readout`; `PMConstants.CarrierRegisterVacuum.generator`, `observed` | Constructed Hermitian generator and exact readout for supplied banks, payload and parameters. The constants adapter specializes carrier class zero. | No physical all-site preparation or primitive event schedule. `CarrierRegisterChirality.wall_matching_not_commute`, `chirality_matching_not_commute` show that proposed packet/wall masks need not commute with this vacuum. Those masks are not aligned-key projectors. |
+| Class-definite reference and exchange | `ReferenceClassHop.act`, `reference`, `stationary_iff`; `PersistenceSelections.robust_iff` | On the supplied reference wall, stationarity excludes exchanges out of the reference support; robustness is conditional on independent class phases. The exchange blocks and required phase threats are inputs. | An action on class × spinor modes exists. It is not a specified event sequence on aligned sector fields. Native class labels, omitted-class generations and aligned keys need their existing distinct conventions; no new transport is introduced here. |
+| Clock plane | `PMSubstrate.ClockPlane.cu`, `cv`, `e8_clock_plane`, `clock_glue`; `ClockRing.clockReading` | The plane and discriminant reading are derived for the displayed vectors. `GenerationClock.plane_key_table`: cu has key (0,1), cv has key zero, and both read zero. | Vectors and a readout are not background kicks. Neither vector is prescribed as a translation applied once per refresh. |
+| Clock sites and receiver | `ClockSites.site`, `site_add_forward`, `site_add_backward`; `RingReceiver.tick`, `LocalController.applyGuard` | A root tick advances the clock site; ring size is Δ. Identifying a receiver tick with a root event is a model premise. | Receiver actions exist on requests, probes and ports, with supplied guard and contents. Their physical attachment to an aligned occupied sector is not specified. The clock readout alone has no state action. |
+| Homogeneous aligned walk | `AlignedRootWalk.order`, `walk_preserves_generation`; `SpinRootFamily.symbol_unitary`, `wall_zero_rates` | Unitarity and key-projector commutation follow for normalized links and homogeneous on-site coin. Links, rates, coin, factor order and physical state remain inputs. | Every root shift preserves the key. States within a key can still change (`key_conservation_not_state_invariance`). This is dynamics, not a derived external threat process. |
+| Maintained static markers | `RestWorkload.one_static_marker`, `two_markers_sharp`; `NoGo.mirror43_not_robust` | The supplied marker words give sharp returning trajectories. Removing a marker can destroy return. | Marker presence, maintenance and quantum execution are not selected. No universal marker distribution or per-generation threat count. |
+| Reserved reference / axis | `PMConstants.SharedReference.ReferenceLayout`, `reserved_single`, `shared`; `ReferenceEconomy.economy_selects_lepton`; `ReferenceAxis.axis_stabilizer`; `ReferenceStabilizer.electroweak_stabilizer` | A mandatory in-band reservation and maximal payload give one shared cell; colour preservation constrains its type. Generator stabilizers are proved. Physical preparation and actual exposure to the broken generators are not supplied by these results. | The generator action on the carrier/payload reference is defined. A broken symmetry is not an automatically occurring event. No per-refresh aligned-key action or call count. |
+| Reference drift and repair work | `ReferenceDirections.displacement`, `displacement_dim`; `ReferenceAxis.skipped_maintenance_fails`; `RepairBudget.ExactRepair`, `repair_gain`; `SectorObligations.colour_needs_twelve_reads` | Repair directions and conditional resource bounds are derived. Positive unrepaired drift, independent tasks, exact repair, prepared records and budget-as-gain identification are premises. Three drift directions are not three arrivals per refresh. | `ReferenceMaintenance.event`, `RootMaintenance.siteEvent` implement supplied required jobs. `CoherentBudget.coherent_repair`, `GaugeWalkBudget.gauge_repair` give prepared-record witnesses. No source schedule for the drift or aligned-key threat is derived. |
+| Record renewal | `RecordSupply.lattice_forever`; `SectorObligations.refresh_exact`, `refresh_exact_homogeneous` | Exact visits follow from supplied ready record fields and routing. Readiness and renewal are not supplied for free. | An existing routed action, but no occupied all-site source or per-key arrival count is selected. |
+| VEV repair/readout | `PMConstants.VevEvent.flag_zero_iff`, `time_never_fires`, `conditioned_on_event`; `VevReadout.normalized_share`; `NoiseShare.share_spatial` | A fixed maintained reference gives zero time flag. Event-conditioned spatial shares use exactness, symmetry, normalization and nonzero readout hypotheses. | These are comparison and repair statements, not an action of a scalar VEV value on an aligned key or a count of occurrences. |
+| VEV value / normalization | `PMConstants.VevClosure.factorStatus`, `vev_closure`; `VevPremises.handoff_is_footprint_repair`; `ScalarNormalization.canonicalVev`; `ScalarVevLink.canonicalVev_vsubOfVev` | Arithmetic factor identities are proved. Geometry, boundary, margin and handoff calibrations remain conditional; `factorStatus` records the anchor as an input. Scalar normalization also requires its stated calibration. | Values and conditional ledger factors define no universal event operator or recurrence on sector states. |
+| Other background-valued ledgers | `PMConstants.Bulk.vacuumDensity`; `UnitTransferWitness.witness_of_certificate`; `SubstrateCharge.theta_zero_substrate` | A scalar density formula and conditional history/inertia certificates. The history, certificate and vacuum-selection contracts remain inputs. | No compulsory real-time event train on the aligned generation sectors. These cannot be used as a derived λ. |
+
+### What can actually be counted
+
+All counts below have their object and state contract attached. The zero
+key-transfer counts are not counts of state-changing disturbances.
+
+| Quantity per key, in order (0,1), (1,0), (1,1) | Result | Lean entry point / limit |
+| --- | --- | --- |
+| Key transfers in the aligned root word | 0, 0, 0 | `SectorDisturbance.root_key_changes_zero`; counts the given word, without selecting rates. |
+| Key transfers over Δ repetitions | 0, 0, 0 | `root_refresh_table`; holds for every repetition count (`repeated_root_key_changes_zero`). |
+| Key transfers in any supplied full-reading-fixing word | 0, 0, 0 | `reading_key_changes_zero`; the word is an argument, not a prescribed background schedule. |
+| Key transfers in a supplied cu-only symmetry word | 0, n, n | `cu_key_change_table`; n depends on that supplied word. No n is selected. |
+| Physical state-changing background events per refresh, λ | **Undefined, undefined, undefined** | The occupied state, background/sector interaction and mandatory schedule are not jointly supplied. Do not replace these gaps with zeros. |
+
+`native_state_dependence` proves zero changes on a uniform native field and
+positive changes on a one-carrier field under the same protocol.
+`maintained_reference_flag_zero` gives zero comparison flag on the fixed
+reference. `stationary_reference_no_extra_source` proves that its addition
+adds no source term to linear discrepancy evolution. `odd_loader_changes`
+proves a change whenever that loader is actually called; it supplies no
+call rate. These results use native state spaces, not a newly assigned key.
+
+The actual root translation counterexample is stronger: at **every aligned
+key** a point-supported field keeps its key support and changes its state
+(`key_conservation_not_state_invariance`). The same step advances the clock
+site (`forward_step_key_and_site`). Thus commutation with a key projector
+cannot be read as leaving every state unchanged.
+
+The zero transfer counts do not separate keys. The silent histogram counts
+2,8,0 do; agreement with the zero transfer diagnostic occurs only at the
+third key (`silent_count_agreement`, `zero_counts_do_not_separate`). The
+full reading histograms remain (7,7,2), (4,4,8), (4,4,0). The reading-tagged
+transfer subtotals are all zero (`root_transfer_histogram_zero`), and differ
+from each of those triples (`transfer_histogram_disagrees`). Update increments
+and nonzero-key root addresses are different inventories. Neither supplies
+a disturbance calendar. No weight is fitted to them.
+
+To use `OperationalClock.necessary_response`, supply a mandatory background
+interaction on the occupied aligned-sector field, its retained discrepancy
+or comparison contract, and its visits and deadline. The reference/current
+attachment and occupied source/renewal execution are possible places to
+carry this missing object. A chosen VEV value, reference ray or clock
+observable supplies none of those time counts by itself.
+
 ## Phase units, capacity and line counts
 
 One event is defined as one radian of rest phase per refresh (Δ ticks).

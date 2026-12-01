@@ -49,3 +49,7 @@ EP consumes those results for identification and comparison.
 ## Sector necessary response
 
 - Derive the disturbance a sector must answer (cKf necessary response), its deadline and primitive response work. `SectorBudget` proves the two-stream branch identity and its central-zone trend; the full-zone trend is false. `sector_cKf` needs an explicit phase bill, while `streaming_not_turn_bill` excludes a universal turn-only bill. The generic idle minimum does not select a rest parameter; the existing classical turn minimum has zero centered rest phase.
+
+## Disturbance inventory result
+
+- `SectorDisturbance` closes the background inventory diagnostic: aligned root words and full-reading-fixing symmetry words have zero key transfers at all three keys. This is not λ=0: a key-preserving root translation can change a state at every key. The physical per-key disturbance counts remain undefined. Supply the mandatory background/sector interaction, occupied state, comparison or retained-discrepancy contract, visit schedule and deadline before applying necessary response. Existing stationary references, conditional loaders, class-exchange operators, VEV values and repair witnesses do not jointly supply that object. Do not identify native carrier class with the aligned generation index or fit a rate to the silent counts.
