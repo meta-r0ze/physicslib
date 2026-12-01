@@ -262,6 +262,34 @@ payload charge covariance and the physical mode/sector intertwiner. It
 must then relate its coefficient to the admitted rest generator and its
 clock units before comparing a key's coupling or applying necessary response.
 
+## Chirality-graded walls
+
+`GradedWalls` tests a new representation without changing `AlignedSpinLift`
+or `SpinRootFamily`. The geometric root action and the existing positive
+spin cover stay the same. Only the action on the two outer walls changes.
+
+| Test | Lean entry point | Result and scope |
+| --- | --- | --- |
+| Chirality of generators | `generator_chirality`, `generator_hasGrade`, `reversal_chirality` | Generators 0,1,2,6 anticommute with gamma. Generators 3,4,5 are identity on the spin factor. Pin reversal also anticommutes with gamma; no reversing-group covariance is claimed here. |
+| Grade | `chiralityGrade_spec`, `chiralityGrade_mul`, `gradeHom`, `phase_does_not_change_grade` | Every PositiveCover element has a unique grade. Multiplication adds grades in Z/2. A scalar projective phase cannot change the grade. |
+| New representation | `gradedDoubled` | Even elements use diag(U,U); odd elements use [[0,U],[U,0]]. This is a genuine unitary representation of PositiveCover. |
+| Wall/chirality locking | `graded_preserves_locking`, `doubled_odd_flips_locking`, `zero_modes_locked` | The new action preserves wall-sign times gamma. The old odd doubling flips it. The actual domain-wall zero modes have locking value +1. |
+| Domain-wall covariance | `hamiltonian_covariant`, `cover_hamiltonian_covariant`, `geometric_covariance`, `rest_covariant` | Holds for every positive-cover element, hence every Gplus generator. The kinetic matrix transforms with the spin action; at K=0 the rest Hamiltonian is invariant at every detuning. The generic proof needs only the intertwining relations, fewer assumptions than `hamiltonian_square`. |
+| Failure of old doubling | `doubled_reflection_fails` | The displayed generator 6 fails to commute with the actual rest Hamiltonian already at zero detuning. Step 3 holds for the new action and fails for the old one. |
+| Existing constant link | `wallLink_conjugation`, `wallLink_not_covariant` | Odd elements send wallLink to its adjoint. The old constant wallFamily is not covariant for the new action. Its old theorems still concern the old representation. |
+| Domain-wall pair | `hop_pair_admissible`, `domainLink_nilpotent`, `domainLink_normalization`, `domainLink_not_normalized` | The four-spinor hop/back pair is nilpotent and normalized. A single directed hop embedded on eight outer-wall components remains nilpotent but normalizes only to diag(Pminus,Pplus), not identity. It is not a normalized eight-component root link. |
+| Admissible family shape | `Family`, `Seeds`, `seedData`, `family_three_seeds`, `canonicalFamily` | Three root-orbit seed matrices obey the graded stabilizer constraints, nilpotence and full normalization. Every admissible family is transported from those seeds. A chirality-correlated constant member is exhibited; this selects no physical seed or rate. |
+| Exact light spectrum | `light_eigenvalue`, `light_square_formula`, `zero_modes` | In the existing unit-link domain-wall model at K=0, m = √(δ²+1/4)−1/2 is an actual eigenvalue and m² = δ²+1/2−√(δ²+1/4). At δ=0 the kernel has dimension four. Reuses `DetuningGap` and `WallDispersion`. |
+| Quadratic detuning law | `light_quadratic_bounds`, `light_quartic_error` | δ²/(1+δ²) ≤ m ≤ δ² and \|m−δ²\| ≤ δ⁴. Thus m has leading value δ² as δ tends to zero. No detuning is selected. |
+| Seesaw link | `seesaw_unit_link`, `unit_link_schur_block` | Reuses `WallSeesaw.effective_light_block`. At unit link the zero-energy Schur mass is δ². This leading value is not the exact finite-detuning mass m. |
+
+The domain-wall spectrum belongs to its stated Hamiltonian, not automatically
+to every normalized graded root-link family. This corrects the covariance
+obstruction without selecting a kinetic law, occupied state, detuning,
+scalar vertex, generation splitting or clock calibration. The full reversing
+group and the charged-current/payload attachment require separate tests.
+The [migration TODO](TODO.md#graded-wall-migration) lists users found by grep.
+
 ## Phase units, capacity and line counts
 
 One event is defined as one radian of rest phase per refresh (Δ ticks).
