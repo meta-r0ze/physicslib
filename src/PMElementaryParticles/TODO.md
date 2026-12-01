@@ -30,7 +30,7 @@ and the [node-machine interface](../PMKAutomaton/TODO.md#node-machine-roadmap).
 
 ## Dynamics, masses and comparison
 
-- Resolve the KA kinetic-admission obstruction and derive the generation/charge readout before interpreting the proposed coin Economy zero mode (`CoinWall.no_nonzero_within_walls`). No reference-background or charged-lepton assignment follows from the degenerate zero-root family.
+- Admit the occupied Wilson-root mode and derive the Economy/flavour-to-address and catalogue-charge intertwiners (`WilsonRoots.walk_preserves_keys`, `wilson_zero_not_reference`). Zero energy alone supplies neither a reference-background nor a charged-lepton assignment.
 
 - Admit the physical graded seed family, on-site coin and detuning (`AlignedSpinLift.gradedDoubled`, `SpinRootFamily.full_family`). The unit-link detuning spectrum is proved; the scalar vertex remains an input.
 

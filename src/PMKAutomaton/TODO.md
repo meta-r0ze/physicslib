@@ -62,10 +62,8 @@ EP consumes those results for identification and comparison.
 
 - Admit the physical graded family, kinetic law, on-site coin, detuning and vacuum. The unit-link domain-wall intrinsic mass has leading seesaw value δ², but its detuning and scalar/payload vertex do not follow from the representation. Test reversing-group Hamiltonian covariance separately: reversal also changes beta, so positive-group covariance is insufficient there.
 
-## Wall bridge admission
+## Wilson-root physical admission
 
-- Resolve the directed-pair action and odd seed-stabilizer obstruction before claiming a domain-wall member of the E8 root family (`WallBridge.directed_not_root_seed`). Projector support admits the local hop but does not change root covariance. Derive the physical kinetic law, coin generator, occupied mode and flavour/generation map, then Y and detuning. A beta attempt probability still needs an execution, schedule and action calibration before it is a classical turn workload. Do not identify the conditional scaled Hamiltonian with an arbitrary finite-tick product.
-
-## Coin-wall kinetic admission
-
-- Resolve the within-wall kinetic obstruction before constructing the proposed coin-bearing moving sector (`CoinWall.no_nonzero_within_walls`). The identical gamma-preserving blocks allowed by the current covariant nilpotent family are all zero. Derive a compatible kinetic operator and its full ordered-tick/generator relation; do not use zero links as evidence of moving dynamics. Then derive the generation/flavour and catalogue-charge readouts before applying Economy or classifying a zero mode as reference background or a charged-lepton mode.
+- Select physical orbit rates and the on-site mass/coin; the Wilson family itself is constructed (`WilsonRoots.family`). Relate an admitted finite ordered tick to the additive generator before using its energy branches as exact tick phases. Derive any fourth-order angular isotropy from the retained momentum-dependent Wilson term, rather than reading the Wilson-point axial speed as universal.
+- Calibrate beta-event execution against classical turn workload and derive native detuning for the occupied sector. The on-site wall-hop placement does not supply that action/execution calibration.
+- Supply the intertwiner from the Economy cyclic light operator to the occupied KA wall/spin/address modes and the downstream EP catalogue. Derive generation and electric-charge readouts before identifying its zero mode with the reference background or a charged lepton. Address-key conservation and `WilsonRoots.wilson_zero_not_reference` prevent either identification from zero energy alone.

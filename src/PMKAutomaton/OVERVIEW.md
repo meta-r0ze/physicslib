@@ -297,7 +297,7 @@ does not remove that obstruction.
 
 ## Coin carries the wall
 
-The proposed placement stops at its kinetic-link test. Identical wall
+The gamma-preserving placement stops at its kinetic-link test. Identical wall
 blocks and gamma preservation are separate conditions. With both conditions,
 the existing seed stabilizers force every nilpotent coefficient to zero.
 The zero family exists, but it does not describe a moving packet.
@@ -315,6 +315,22 @@ The zero family exists, but it does not describe a moving packet.
 Exclusion of the specific directed root hop in WallBridge does not prove
 that on-site placement completes a physical model. The kinetic admission,
 ordered update and the flavour/charge readout must be derived first.
+
+## Wilson roots
+
+**Wilson roots: KA's fermion is PMAction's domain-wall fermion on aligned roots**
+is an exact additive-Hamiltonian identity. It is not a catalogue admission or a
+claim about the logarithm of an arbitrary ordered unitary tick.
+
+| Step | Lean entry point | Result and limit |
+| --- | --- | --- |
+| 1: all directions | `WilsonRoots.geometry`, `length_pos`, `direction_unit`, `root_data` | All 24 roots occur. The 6/6 axial orbits have spatial length 1; the 12 silent roots have length sqrt(2), in chart/2 units. No spatial projection is zero. |
+| 1: Wilson coefficients | `along`, `along_formula`, `family`, `link_relations`, `link_covariant`, `coefficient_changes_chirality` | Import and transport PMAction's coefficient. The identical wall blocks are normalized and nilpotent, and covariant under gradedDoubled. They mix gamma chirality and evade the restricted CoinWall obstruction. |
+| 2: rest | `rest_sum`, `rest_hamiltonian`, `rest_light_eigenvalue`, `massless_iff` | W = 6a0+6a1+12a2. With the on-site -m0 beta8 and unit domain-wall hop pair, delta = W-m0; the light gap is PMAction `DetuningGap.lightGap`. It vanishes exactly at m0=W. Rates and m0 are supplied. |
+| 3: exact generator and axes | `root_hamiltonian_eq`, `energy_branches`, `axis_light_formula`, `axis_wilson_error`, `axis_massive_error`, `axis_defect_derivative`, `massive_speed_counterexample` | Reuse PMAction's Hamiltonian branches. At the Wilson point E_light^2 = v^2 t^2 + O(t^4), with v = 2(a0+a1)+4sqrt(2)a2 and an explicit error bound. Away from it, the quadratic coefficient is v^2-b*lightGap(delta)*delta/sqrt(delta^2+1/4), with b = 2(a0+a1)+8a2; it is not rate-only. The corrected massive expansion also has an explicit global fourth-order bound. No finite-tick factor-order identity is assumed. |
+| Isotropy limit | `scalar_axis`, `vector_axis`; PMAction `D4Isotropy.fourth_moment` | All three cubic axes have the same coefficients. Root moment isotropy does not select rates or prove isotropy of all finite-update errors. |
+| 4: corners | `corner_values`, `corner_gap`, `standard_twin_gap`, `silent_corner_counterexample`, `zero_rates_corner_counterexample` | For n pi components, delta = -4(a0+a1)n-8a2 n(3-n). If a0+a1>0 and a2>=0, every nonzero corner has gap at least lightGap(4(a0+a1))>0. Silent-only rates leave the all-pi corner ungapped. |
+| 5: labels | `walk_preserves_keys`, `wilson_zero_not_reference`; PMAction `OtherWallFlipEvent.offset_zero_mode_iff` | Singularity of the separate cyclic light matrix does not supply its KA/EP mode map. The explicit Wilson zero mode is on the first wall with positive gamma chirality and is not the reference background. This is not an Economy-mode classification. The Economy mode's generation key and charge are undetermined by this bridge. Its reference-wall factorization has zero detuning on one wall, unlike the equal scalar detunings here; delta_O is not identified with W-m0. EP `GappedGluedCrossing` and `ChargedInsertion` give conditional label/control models, not that missing intertwiner. |
 
 ## Phase units, capacity and line counts
 
