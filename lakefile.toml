@@ -66,6 +66,7 @@ globs = [
   "PMKAutomaton.FixedWalk",
   "PMKAutomaton.SectorCharge",
   "PMKAutomaton.TypedModes",
+  "PMKAutomaton.SharedFlip",
   "PMKAutomaton.GradedWalls",
   "PMKAutomaton.WallBridge",
   "PMKAutomaton.LocalController",

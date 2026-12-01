@@ -622,3 +622,17 @@ negative-control conflict proof; `TypedModesBridge` imports that record indirect
 | `PMKAutomaton.NoGo` | Other API/import or documentation reference |
 | `PMKAutomaton.OddReferenceSource` | Direct named embedding use |
 | `PMKAutomaton.SectorCharge` | Direct named embedding use |
+
+## Shared flip test
+
+| Test | Result | Lean entry point |
+| --- | --- | --- |
+| Bare beta direction | The other-wall beta matrix acts on Sites. Its bare lift is type blind. This does not fix the attempt-rate operator. | `SharedFlip.betaOther_blocks`, `TypedModes.onSites` |
+| Type-controlled event | A symbolic positive rate a gives detunings -a on u/d/nu and -2a on e. All lazy attempts lie between 0 and 1/2. The native fibre split uses the existing beta coefficient. | `SharedFlip.attempts_admissible`, `delta_eq`, `native_fibre_split`, `rateMatrix_decomposition` |
+| Admissibility checks | The generator is Hermitian, preserves charge and species, and kills reference-wall inputs. Its coherent evolution is unitary. | `flip_hermitian`, `commutes_charge_and_species`, `reference_wall_zero`, `coherent_evolution_unitary` |
+| Shared-rate claim | False from factor placement alone: the controlled event is not A tensor 1. Its rates can be arbitrarily small. | `not_type_blind`, `arbitrarily_small_counter` |
+| Economy consequence | Equal cycle products still need a shared-flip premise. The separate per-type pricing contract is retained. Closed-form spectrum and universality claims are not derived by this test. | `TypedModes.shared_flip_requires_equal_products`, `EconomyPerType` |
+
+The counterprofile does not select the physical event law. The open input is
+whether primitive attempts must be species blind, or how type-conditioned
+controls are admitted and priced. Charge conservation alone cannot supply it.
