@@ -5,7 +5,7 @@
 KA defines the aligned E8 root walk and the node machine.
 The clock symmetry fixes the root classes. The spin lift acts on the
 amplitudes. The covariant root-link family gives the allowed coefficients.
-The ordered walk is unitary for supplied normalized links, rates and coin.
+The ordered walk is unitary for supplied projector-supported links, rates and coin.
 These results do not select physical inputs or a factor order.
 
 The node machine handles registration, records and decay. Its interfaces
@@ -44,9 +44,9 @@ on-site coin. This support match does not identify the two operators.
 | Root-stencil generation conservation | `stencil_preserves_generation` | Holds for any matrix weights; does not select them. |
 | Payload conservation criterion | `stencil_payload_commutes`; PMAction `WallExchange.payload_symmetry_iff` | Physical charge needs both directed-link commutators. |
 | Spacetime spin lift | `AlignedSpinLift.generator_implements`, `reversal_implements`, `projective_mul` | A projective pullback of the existing Gplus/Gpm spacetime action; the classical carrier permutation is separate. |
-| All covariant seed families | `SpinRootFamily.full_family`, `seed_parameters_injective`, `full_clock_covariance` | Three stabilizer-compatible normalized seeds; the full line stabilizer adds explicit reversal equations and equates forward/backward rates. |
+| All covariant seed families | `SpinRootFamily.full_family`, `seed_parameters_injective`, `full_clock_covariance` | Three stabilizer-compatible projector-supported seeds; the full line stabilizer adds explicit reversal equations and equates forward/backward rates. |
 | Exact symbol and rest product | `SpinRootFamily.symbol_unitary`, `rest_matrix`, `wall_rest`, `rest_phase_bound` | No physical seed, scalar rest angle, vacuum or factor order is selected. |
-| Actual unitary root walk | `AlignedRootWalk.order_complete`, `walk_unitary`, `walk_preserves_generation` | Supplied normalized links, rates, coin and fixed order. |
+| Actual unitary root walk | `AlignedRootWalk.order_complete`, `walk_unitary`, `walk_preserves_generation` | Supplied projector-supported links, rates, coin and fixed order. |
 | Full clock-group root orbits | `same_orbit_iff`, `root_kind_counts`, `three_seed_formula`, `invariant_rates_iff` | Three orbits, sizes 6/6/12; three seed matrices constrained by stabilizers and three scalar rates. |
 | Fourier and sector transport | `hop_plane`, `step_plane`, `run_plane`, `unitary_sector_intertwiner`, `homogeneous_sector_charpoly` | Exact lattice-character symbols and equal spectra on a common homogeneous periodic domain. No physical slice is selected. |
 
@@ -179,7 +179,7 @@ namespace; many files under Machine belong to `PMAction`.
 | Class-definite reference and exchange | `ReferenceClassHop.act`, `reference`, `stationary_iff`; `PersistenceSelections.robust_iff` | On the supplied reference wall, stationarity excludes exchanges out of the reference support; robustness is conditional on independent class phases. The exchange blocks and required phase threats are inputs. | An action on class × spinor modes exists. It is not a specified event sequence on aligned sector fields. Native class labels, omitted-class generations and aligned keys need their existing distinct conventions; no new transport is introduced here. |
 | Clock plane | `PMSubstrate.ClockPlane.cu`, `cv`, `e8_clock_plane`, `clock_glue`; `ClockRing.clockReading` | The plane and discriminant reading are derived for the displayed vectors. `GenerationClock.plane_key_table`: cu has key (0,1), cv has key zero, and both read zero. | Vectors and a readout are not background kicks. Neither vector is prescribed as a translation applied once per refresh. |
 | Clock sites and receiver | `ClockSites.site`, `site_add_forward`, `site_add_backward`; `RingReceiver.tick`, `LocalController.applyGuard` | A root tick advances the clock site; ring size is Δ. Identifying a receiver tick with a root event is a model premise. | Receiver actions exist on requests, probes and ports, with supplied guard and contents. Their physical attachment to an aligned occupied sector is not specified. The clock readout alone has no state action. |
-| Homogeneous aligned walk | `AlignedRootWalk.order`, `walk_preserves_generation`; `SpinRootFamily.symbol_unitary`, `wall_zero_rates` | Unitarity and key-projector commutation follow for normalized links and homogeneous on-site coin. Links, rates, coin, factor order and physical state remain inputs. | Every root shift preserves the key. States within a key can still change (`key_conservation_not_state_invariance`). This is dynamics, not a derived external threat process. |
+| Homogeneous aligned walk | `AlignedRootWalk.order`, `walk_preserves_generation`; `SpinRootFamily.symbol_unitary`, `wall_zero_rates` | Unitarity and key-projector commutation follow for projector-supported links and homogeneous on-site coin. Links, rates, coin, factor order and physical state remain inputs. | Every root shift preserves the key. States within a key can still change (`key_conservation_not_state_invariance`). This is dynamics, not a derived external threat process. |
 | Maintained static markers | `RestWorkload.one_static_marker`, `two_markers_sharp`; `NoGo.mirror43_not_robust` | The supplied marker words give sharp returning trajectories. Removing a marker can destroy return. | Marker presence, maintenance and quantum execution are not selected. No universal marker distribution or per-generation threat count. |
 | Reserved reference / axis | `PMConstants.SharedReference.ReferenceLayout`, `reserved_single`, `shared`; `ReferenceEconomy.economy_selects_lepton`; `ReferenceAxis.axis_stabilizer`; `ReferenceStabilizer.electroweak_stabilizer` | A mandatory in-band reservation and maximal payload give one shared cell; colour preservation constrains its type. Generator stabilizers are proved. Physical preparation and actual exposure to the broken generators are not supplied by these results. | The generator action on the carrier/payload reference is defined. A broken symmetry is not an automatically occurring event. No per-refresh aligned-key action or call count. |
 | Reference drift and repair work | `ReferenceDirections.displacement`, `displacement_dim`; `ReferenceAxis.skipped_maintenance_fails`; `RepairBudget.ExactRepair`, `repair_gain`; `SectorObligations.colour_needs_twelve_reads` | Repair directions and conditional resource bounds are derived. Positive unrepaired drift, independent tasks, exact repair, prepared records and budget-as-gain identification are premises. Three drift directions are not three arrivals per refresh. | `ReferenceMaintenance.event`, `RootMaintenance.siteEvent` implement supplied required jobs. `CoherentBudget.coherent_repair`, `GaugeWalkBudget.gauge_repair` give prepared-record witnesses. No source schedule for the drift or aligned-key threat is derived. |
@@ -275,7 +275,7 @@ the domain-wall Hamiltonian and its unit-link rest spectrum.
 | Canonical representation | `AlignedSpinLift.gradedDoubled`, `representation` | Even: diag(U,U). Odd: [[0,U],[U,0]]. A unitary representation of PositiveCover. |
 | Wall/chirality locking | `GradedWalls.graded_preserves_locking`, `zero_modes_locked` | Wall-sign times gamma is preserved. The zero modes have locking value +1. |
 | Domain-wall covariance | `GradedWalls.hamiltonian_covariant`, `geometric_covariance`, `rest_covariant` | Positive-cover covariance with transformed kinetic matrix; invariance at zero momentum for every detuning. |
-| Canonical seed family | `SpinRootFamily.full_family`, `seed_parameters_injective`, `wallLink_covariant`, `wallFamily_reversal` | Three graded-stabilizer-compatible normalized seeds. The constant member has blocks [[0,Pplus],[Pminus,0]]. Its rates and coin stay free. |
+| Canonical seed family | `SpinRootFamily.full_family`, `seed_parameters_injective`, `wallLink_covariant`, `wallFamily_reversal` | Three graded-stabilizer-compatible projector-supported seeds. The constant member has blocks [[0,Pplus],[Pminus,0]]. Its rates and coin stay free. |
 | Directed-hop boundary | `GradedWalls.hop_pair_admissible`, `domainLink_not_normalized` | The four-component pair is normalized. One directed hop embedded on eight components is not fully normalized. |
 | Exact light spectrum | `GradedWalls.light_eigenvalue`, `light_square_formula`, `zero_modes` | Unit-link Hamiltonian: m = √(δ²+1/4)−1/2; four zero modes at δ=0. |
 | Quadratic detuning law | `GradedWalls.light_quadratic_bounds`, `light_quartic_error`, `unit_link_schur_block` | δ²/(1+δ²) ≤ m ≤ δ² and absolute error ≤ δ⁴. The leading Schur mass is δ². |
@@ -286,19 +286,20 @@ vertex or fix the physical detuning, occupied mode or vacuum.
 
 ## Wall bridge
 
-The canonical graded action does not fix the physical rest generator.
-`WallBridge` tests the proposed domain-wall form and stops at this test.
-A shared wall space and a covariant action do not supply that form.
+The canonical graded action and projector admission are separate tests.
+The directed domain-wall link passes the local algebra test. It fails the
+existing root-seed stabilizer test. Its conditional Hamiltonian identity
+does not remove that obstruction.
 
-| Step | Checked result | Limit |
+| Test | Lean entry point | Result and scope |
 | --- | --- | --- |
-| 4: generic rest symbol | `WallBridge.rest_product` | Ordered rotations of F.link + F.link-adjoint around the supplied on-site coin. This is a finite-tick unitary. |
-| 4: constant graded member | `WallBridge.constant_rest` | The rest path rotates the full wall swap at rate 6a0+6a1+12a2. The rates stay free. |
-| 4: H2 obstruction | `WallBridge.h2_same_chirality_zero`, `weighted_generator_not_h2`, `idle_rest_not_h2` | H2 has no same-chirality inter-wall entry. A nonzero multiple of the exhibited rest generator has one, even allowing an identity offset. The idle unitary also differs from every H2. |
-| Exact coefficient map | `LinkCrossing.domainwall_hop_map` | H(0,0) = -beta8 * wallLink. This extra beta factor is not selected by the rest path. |
-| 5: generation entries | Test stops at 4 | No Y or generation-index map is derived. The 6/6/12 orbit counts weight one common generator in the exhibited member. |
-| 6: workload | Test stops at 4 | No identity between a native beta attempt probability and a classical turn workload is inferred. |
-| 7: seesaw and economy | Conditional PMAction inputs | `WallSeesaw.seesaw` and `OtherWallStationary.economy_selects` apply to their stated models. No KA Y, kappa_O or finite parameter count is selected here. The generic coin remains an arbitrary unitary path. |
+| Projector-supported links | PMAction `RootLinkSymbol.square`, `factor`, `factor_normalized`, `symbol_unitary` | Pi = c*cᴴ+cᴴ*c is a projector. The symbol squares to Pi. The rotation fixes 1-Pi and is unitary. Pi=1 recovers full normalization. |
+| Directed wall link | `WallBridge.directed_support`, `directed_projector`, `directed_rank` | A = [[0,-beta*Pplus],[0,0]] has Pi = diag(Pminus,Pplus), rank four. |
+| Graded transport | `WallBridge.directed_conjugation`, `odd_seed_stabilizer`, `directed_not_root_seed` | Odd elements send A to A-adjoint. Generator 6 fixes all three orbit seeds, so A cannot be a seed of the current covariant Family. |
+| Conditional generator | `WallBridge.directed_generator`, `directed_light_eigenvalue`, `directed_seesaw_bounds` | With supplied generator delta*beta8 and R nonzero: G = R*H(0,beta,gamma,delta/R). For R positive, m = R*lightGap(delta/R) lies between delta²/[R*(1+(delta/R)²)] and delta²/R. This is a Hamiltonian statement, not finite-tick coin equality or KA mode admission. |
+| General family | `SpinRootFamily.rest_matrix` | Ordered completed rotations around an arbitrary on-site coin. Three orbit seeds and rates remain inputs. |
+| Retained normalized-member test | `WallBridge.weighted_generator_not_h2`, `idle_rest_not_h2` | The fully normalized full-swap member still does not force H2, even with a scalar identity offset. |
+| Generation and workload | No derived Y or event-rate identity | The seed obstruction blocks the proposed KA instance. No generation entries, beta-attempt/classical-turn equality, kappa_O or finite Y parameter count is inferred. |
 
 ## Phase units, capacity and line counts
 

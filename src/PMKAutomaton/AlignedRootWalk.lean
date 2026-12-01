@@ -1,6 +1,6 @@
 import PMKAutomaton.AlignedAmplitude
 import PMKAutomaton.ClockSymmetryGenerators
-import PMAction.AlignedWalk
+import PMAction.RootLinkSymbol
 
 /-!
 # The 24-root ordered walk and generation sectors
@@ -9,7 +9,7 @@ The finite construction uses the actual integral E8 root addresses reduced
 modulo an arbitrary positive even period. This is a periodic mathematical
 region, not selection of a physical boundary. Every root translation keeps
 the glue key. Thus every completed factor and their product keep generation,
-for arbitrary normalized links, rates and an on-site payload matrix.
+for arbitrary projector-supported nilpotent links, rates and an on-site payload matrix.
 
 The full-lattice formula below is translation invariant. Translation gives
 an invertible relabelling between any two glue-key supports and intertwines
@@ -170,7 +170,7 @@ def CoefficientFamily {I : Type*} [Fintype I] [DecidableEq I]
     (rho : Gplus →* unitary (Matrix I I ℂ)) :=
   {c : Root → Matrix I I ℂ //
     (∀ g r, (rho g).val*c r=c (rootAction g r)*(rho g).val) ∧
-    (∀ r, c r*c r=0) ∧ (∀ r, c r*(c r)ᴴ+(c r)ᴴ*c r=1)}
+    (∀ r, c r*c r=0) ∧ (∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))}
 
 /-- Every allowed family is determined by three seed matrices and transporters. -/
 theorem three_seed_formula {I : Type*} [Fintype I] [DecidableEq I]
@@ -220,19 +220,18 @@ section Finite
 variable (q : ℕ) [NeZero q]
 variable {I : Type*} [Fintype I] [DecidableEq I]
 
-/-- The explicit periodic root shift and supplied normalized carrier link. -/
+/-- The explicit periodic root shift and supplied projector-supported carrier link. -/
 def hop (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, c r*(c r)ᴴ+(c r)ᴴ*c r=1) (r : Root) : Hop (Site q × I) :=
-  fromLink ((shift q r.val).permMatrix ℂ) (c r)
-    (by simp [conjTranspose_permMatrix, ← Matrix.permMatrix_mul]) (h0 r) (h1 r)
+    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r)) (r : Root) : Hop (Site q × I) :=
+  PMAction.RootLinkSymbol.periodicHop (shift q r.val) (c r) (h0 r) (h1 r)
 
 def walk (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, c r*(c r)ᴴ+(c r)ᴴ*c r=1)
+    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
     (rate : Root → ℝ) (Q : ℝ → Matrix (Site q × I) (Site q × I) ℂ) (t : ℝ) :=
   tick (hop q c h0 h1) rate order Q t
 
 theorem walk_unitary (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, c r*(c r)ᴴ+(c r)ᴴ*c r=1)
+    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
     (rate : Root → ℝ) (Q : ℝ → Matrix (Site q × I) (Site q × I) ℂ)
     (hQ : ∀ t, Q t ∈ unitary (Matrix (Site q × I) (Site q × I) ℂ)) (t : ℝ) :
     walk q c h0 h1 rate Q t ∈ unitary (Matrix (Site q × I) (Site q × I) ℂ) :=
@@ -250,16 +249,16 @@ def projector (hq : 2 ∣ q) (k : ZMod 2 × ZMod 2) : Matrix (Site q × I) (Site
   diagonal fun x => if grade q hq x.1=k then 1 else 0
 
 theorem hop_support (hq : 2 ∣ q) (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, c r*(c r)ᴴ+(c r)ᴴ*c r=1)
+    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
     (r : Root) (x y : Site q) (i j : I) (h : grade q hq x ≠ grade q hq y) :
     (hop q c h0 h1 r).matrix (x,i) (y,j)=0 := by
-  simp only [hop, fromLink, PMAction.ConfinedWalk.truncHop, Matrix.add_apply, kronecker_apply,
+  simp only [hop, PMAction.RootLinkSymbol.periodicHop_matrix, PMAction.ConfinedWalk.truncHop, Matrix.add_apply, kronecker_apply,
     conjTranspose_apply]
   rw [shift_support q hq r x y h, shift_support q hq r y x (Ne.symm h)]
   simp
 
 theorem hop_commutes (hq : 2 ∣ q) (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, c r*(c r)ᴴ+(c r)ᴴ*c r=1) (r : Root) (k : ZMod 2 × ZMod 2) :
+    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r)) (r : Root) (k : ZMod 2 × ZMod 2) :
     projector (I := I) q hq k*(hop q c h0 h1 r).matrix =
       (hop q c h0 h1 r).matrix*projector q hq k := by
   ext ⟨x,i⟩ ⟨y,j⟩
@@ -269,7 +268,7 @@ theorem hop_commutes (hq : 2 ∣ q) (c : Root → Matrix I I ℂ) (h0 : ∀ r, c
   · rw [hop_support q hq c h0 h1 r x y i j h]; simp
 
 theorem walk_preserves_generation (hq : 2 ∣ q) (c : Root → Matrix I I ℂ)
-    (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, c r*(c r)ᴴ+(c r)ᴴ*c r=1)
+    (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
     (rate : Root → ℝ) (coin : ℝ → Matrix I I ℂ) (t : ℝ) (k : ZMod 2 × ZMod 2) :
     projector q hq k * walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t =
       walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t * projector q hq k := by
@@ -308,15 +307,15 @@ theorem shift_inverse (v : V) : (shift q v)⁻¹=shift q (-v) := by
   simp [shift, reduce]
 
 theorem translation_hop (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, c r*(c r)ᴴ+(c r)ᴴ*c r=1) (v : V) (r : Root) :
+    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r)) (v : V) (r : Root) :
     translation q v*(hop q c h0 h1 r).matrix =
       (hop q c h0 h1 r).matrix*translation q v := by
-  simp only [translation, hop, fromLink, PMAction.ConfinedWalk.truncHop,
+  simp only [translation, hop, PMAction.RootLinkSymbol.periodicHop_matrix, PMAction.ConfinedWalk.truncHop,
     mul_add, add_mul, ← mul_kronecker_mul, one_mul, mul_one,
     conjTranspose_permMatrix, shift_inverse, shift_matrices_commute]
 
 theorem homogeneous_walk_commutes (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, c r*(c r)ᴴ+(c r)ᴴ*c r=1) (rate : Root → ℝ)
+    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r)) (rate : Root → ℝ)
     (coin : ℝ → Matrix I I ℂ) (t : ℝ) (v : V) :
     translation q v*walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t =
       walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t*translation q v := by
@@ -462,7 +461,7 @@ variable {J : Type*} [Fintype J] [DecidableEq J]
 /-- Actual unitary intertwiner, for identical periodic domains and homogeneous inputs.
 It holds for all four keys, hence for the three nonzero generation keys. -/
 theorem unitary_sector_intertwiner (c : Root → Matrix J J ℂ)
-    (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, c r*(c r)ᴴ+(c r)ᴴ*c r=1)
+    (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
     (rate : Root → ℝ) (coin : ℝ → Matrix J J ℂ) (t : ℝ)
     (k l : ZMod 2 × ZMod 2) :
     let U := walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t
@@ -475,7 +474,7 @@ theorem unitary_sector_intertwiner (c : Root → Matrix J J ℂ)
 /-- Complete algebraic multiplicities agree after the same ambient zero padding.
 The preceding theorem also identifies the sector projectors unitarily. -/
 theorem homogeneous_sector_charpoly (c : Root → Matrix J J ℂ)
-    (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, c r*(c r)ᴴ+(c r)ᴴ*c r=1)
+    (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
     (rate : Root → ℝ) (coin : ℝ → Matrix J J ℂ) (t : ℝ)
     (k l : ZMod 2 × ZMod 2) :
     let U := walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t

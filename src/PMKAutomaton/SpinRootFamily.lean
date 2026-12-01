@@ -2,16 +2,17 @@ import PMKAutomaton.AlignedSpinLift
 import PMAction.RootLinkSymbol
 
 /-!
-# All covariant normalized root links for the constructed spin action
+# All covariant projector-supported root links for the constructed spin action
 
 The parameters are three two-wall seed matrices. Each seed commutes with
-its actual point stabilizer in the spin cover. Each is nilpotent and obeys
-the existing normalized directed-link equation. Transport gives all links.
+its actual point stabilizer in the spin cover. Each is nilpotent and its
+support c*c-adjoint+c-adjoint*c is a projector. Transport gives all links.
 The construction and recovery theorems give the whole family, not a selected
 member. There are also three invariant real rotation rates and an on-site
 unitary path. No turn rate, occupied sector, vacuum or factor order is selected.
 
-The whole tick is unitary. Palindromic order gives inverse-time symmetry
+The completed rotation fixes the support complement. Full normalization
+is the support=1 corollary, not an admission condition. The whole tick is unitary. Palindromic order gives inverse-time symmetry
 when the on-site path has that property. It does not make an arbitrary
 fixed order invariant under a permutation of noncommuting factors.
 -/
@@ -76,7 +77,7 @@ structure Seeds where
   stable : ∀ i p, p • AlignedRootWalk.seed i=AlignedRootWalk.seed i →
     conjugate p (value i)=value i
   nilpotent : ∀ i, value i*value i=0
-  normalized : ∀ i, value i*(value i)ᴴ+(value i)ᴴ*value i=1
+  support_projector : ∀ i, RootLinkSymbol.support (value i)*RootLinkSymbol.support (value i)=RootLinkSymbol.support (value i)
 
 def realize (C : Seeds) (r : Root) : Mat :=
   conjugate (transporter r) (C.value (AlignedRootWalk.rootKind r))
@@ -106,19 +107,23 @@ theorem realize_covariant (C : Seeds) (p : PositiveCover) (r : Root) :
 theorem realize_nilpotent (C : Seeds) (r : Root) : realize C r*realize C r=0 := by
   rw [realize,← conjugate_mul,C.nilpotent,conjugate_zero]
 
-theorem realize_normalized (C : Seeds) (r : Root) :
-    realize C r*(realize C r)ᴴ+(realize C r)ᴴ*realize C r=1 := by
-  simp only [realize,← conjugate_adjoint,← conjugate_mul,← conjugate_add]
-  rw [C.normalized,conjugate_identity]
+theorem realize_support_projector (C : Seeds) (r : Root) :
+    RootLinkSymbol.support (realize C r)*RootLinkSymbol.support (realize C r)=
+      RootLinkSymbol.support (realize C r) := by
+  simp only [RootLinkSymbol.support, realize, ← conjugate_adjoint, ← conjugate_mul, ← conjugate_add]
+  change conjugate (transporter r) (RootLinkSymbol.support (C.value (AlignedRootWalk.rootKind r))*
+    RootLinkSymbol.support (C.value (AlignedRootWalk.rootKind r))) = _
+  rw [C.support_projector]
+  rfl
 
 structure Family where
   link : Root → Mat
   covariant : ∀ p r, link (p • r)=conjugate p (link r)
   nilpotent : ∀ r, link r*link r=0
-  normalized : ∀ r, link r*(link r)ᴴ+(link r)ᴴ*link r=1
+  support_projector : ∀ r, RootLinkSymbol.support (link r)*RootLinkSymbol.support (link r)=RootLinkSymbol.support (link r)
 
 def fromSeeds (C : Seeds) : Family :=
-  ⟨realize C,realize_covariant C,realize_nilpotent C,realize_normalized C⟩
+  ⟨realize C,realize_covariant C,realize_nilpotent C,realize_support_projector C⟩
 
 def seedData (F : Family) : Seeds where
   value i := F.link (AlignedRootWalk.seed i)
@@ -127,7 +132,7 @@ def seedData (F : Family) : Seeds where
     rw [hp] at h
     exact h.symm
   nilpotent i := F.nilpotent _
-  normalized i := F.normalized _
+  support_projector i := F.support_projector _
 
 /-- Every covariant link family is obtained from exactly its three stabilizer-invariant seeds. -/
 theorem full_family (F : Family) (r : Root) : realize (seedData F) r=F.link r := by
@@ -143,12 +148,12 @@ theorem seed_parameters_injective (C D : Seeds)
 /-- The generic root assembly is now instantiated with the constructed spin coefficient family. -/
 def walk (F : Family) (q : ℕ) [NeZero q] (rate : Root → ℝ)
     (coin : ℝ → Mat) (t : ℝ) :=
-  AlignedRootWalk.walk q F.link F.nilpotent F.normalized rate (fun s => (1 : Matrix (AlignedRootWalk.Site q) _ ℂ) ⊗ₖ coin s) t
+  AlignedRootWalk.walk q F.link F.nilpotent F.support_projector rate (fun s => (1 : Matrix (AlignedRootWalk.Site q) _ ℂ) ⊗ₖ coin s) t
 
 theorem walk_unitary (F : Family) (q : ℕ) [NeZero q] (rate : Root → ℝ)
     (coin : ℝ → Mat) (hc : ∀ t, coin t ∈ unitary Mat) (t : ℝ) :
     walk F q rate coin t ∈ unitary _ :=
-  AlignedRootWalk.walk_unitary q F.link F.nilpotent F.normalized rate _ (fun s => by
+  AlignedRootWalk.walk_unitary q F.link F.nilpotent F.support_projector rate _ (fun s => by
     have hl : (coin s)ᴴ*coin s=1 := (hc s).1
     have hr : coin s*(coin s)ᴴ=1 := (hc s).2
     constructor
@@ -163,7 +168,7 @@ theorem walk_unitary (F : Family) (q : ℕ) [NeZero q] (rate : Root → ℝ)
 /-- Momentum is a supplied lattice character; no physical time slice is chosen. -/
 def symbol (F : Family) (phase : Root → ℂ) (hp : ∀ r, phase r*star (phase r)=1)
     (rate : Root → ℝ) (coin : ℝ → Mat) (t : ℝ) : Mat :=
-  RootLinkSymbol.symbol F.link F.nilpotent F.normalized phase hp rate AlignedRootWalk.order coin t
+  RootLinkSymbol.symbol F.link F.nilpotent F.support_projector phase hp rate AlignedRootWalk.order coin t
 
 theorem symbol_unitary (F : Family) (phase : Root → ℂ) (hp : ∀ r, phase r*star (phase r)=1)
     (rate : Root → ℝ) (coin : ℝ → Mat) (hc : ∀ t, coin t ∈ unitary Mat) (t : ℝ) :
@@ -178,10 +183,12 @@ theorem symbol_reverse (F : Family) (phase : Root → ℂ) (hp : ∀ r, phase r*
 /-- The general rest-phase formula is a matrix product, not a universal scalar angle. -/
 theorem rest_matrix (F : Family) (rate : Root → ℝ) (coin : ℝ → Mat) (t : ℝ) :
     symbol F (fun _ => 1) (fun _ => by simp) rate coin t=
-      (AlignedRootWalk.order.map fun r => LocalUnitary.rotation
-        (F.link r+(F.link r)ᴴ) (rate r*(t/2))).prod * coin t *
-      (AlignedRootWalk.order.reverse.map fun r => LocalUnitary.rotation
-        (F.link r+(F.link r)ᴴ) (rate r*(t/2))).prod :=
+      (AlignedRootWalk.order.map fun r => AlignedWalk.rotate
+        (RootLinkSymbol.hop (F.link r) (F.nilpotent r) (F.support_projector r) 1 (by simp))
+        (rate r*(t/2))).prod * coin t *
+      (AlignedRootWalk.order.reverse.map fun r => AlignedWalk.rotate
+        (RootLinkSymbol.hop (F.link r) (F.nilpotent r) (F.support_projector r) 1 (by simp))
+        (rate r*(t/2))).prod :=
   RootLinkSymbol.rest_formula _ _ _ _ _ _ _
 
 /-- Principal phase of a rest eigenvalue relative to a supplied vacuum eigenvalue. -/
@@ -238,7 +245,7 @@ def wallFamily : Family where
   link _ := wallLink
   covariant p _ := (wallLink_covariant p).symm
   nilpotent _ := wallLink_nilpotent
-  normalized _ := wallLink_normalized
+  support_projector _ := by unfold RootLinkSymbol.support; rw [wallLink_normalized]; simp
 
 def wallInvolution : Mat := wallLink+wallLinkᴴ
 
@@ -248,13 +255,20 @@ theorem wallInvolution_blocks : wallInvolution = fromBlocks (0 : Spin) 1 1 0 := 
 
 theorem wallInvolution_square : wallInvolution*wallInvolution=1 := by
   simpa [wallInvolution,RootLinkSymbol.matrix] using
-    RootLinkSymbol.square wallLink wallLink_nilpotent wallLink_normalized 1 (by simp)
+    (RootLinkSymbol.square wallLink wallLink_nilpotent 1 (by simp)).trans wallLink_normalized
 
 /-- A concrete rest formula within the family; its real angle is still free. -/
 theorem wall_rest (rate : Root → ℝ) (t : ℝ) :
     symbol wallFamily (fun _ => 1) (fun _ => by simp) rate (fun _ => 1) t=
       LocalUnitary.rotation wallInvolution ((AlignedRootWalk.order.map rate).sum*t) := by
+  have hf (r : Root) (s : ℝ) :
+      AlignedWalk.rotate (RootLinkSymbol.hop (wallFamily.link r) (wallFamily.nilpotent r)
+        (wallFamily.support_projector r) 1 (by simp)) s = LocalUnitary.rotation wallInvolution s := by
+    rw [RootLinkSymbol.factor_normalized _ _ _
+      (show RootLinkSymbol.support (wallFamily.link r)=1 from wallLink_normalized)]
+    simp [RootLinkSymbol.matrix, wallFamily, wallInvolution]
   rw [rest_matrix]
+  simp only [hf]
   change (AlignedRootWalk.order.map fun r => LocalUnitary.rotation wallInvolution
     (rate r*(t/2))).prod * 1 *
     (AlignedRootWalk.order.reverse.map fun r => LocalUnitary.rotation wallInvolution

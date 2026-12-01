@@ -17,7 +17,8 @@ at K=0 this is invariance at every detuning. Generic block covariance needs
 only the displayed intertwining relations. The four-spinor hop/back pair
 is nilpotent and normalized. A single directed hop embedded on the eight
 outer-wall components normalizes to diag(Pminus,Pplus), not to identity.
-It is not an admitted eight-component directed link.
+It is locally admitted by the relaxed projector law. The existing E8
+seed stabilizers still obstruct its directed covariance (WallBridge).
 
 The domain-wall rest spectrum is reused from DetuningGap and WallDispersion,
 not inferred from that normalized family. With unit inter-wall link its

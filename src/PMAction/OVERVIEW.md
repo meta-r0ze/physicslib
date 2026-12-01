@@ -16,7 +16,7 @@ still holds for carrier permutations, but it does not exclude this spin action.
 
 | Question | Checked result | Input or boundary |
 | --- | --- | --- |
-| One root hop | `AlignedWalk.fromLink`, `rotate_unitary` | A partial-isometry shift and normalized nilpotent link give N cubed = N. Rotation rates remain free. |
+| One root hop | `RootLinkSymbol.hop`, `periodicHop`, `factor`, `symbol_unitary` | A nilpotent link with projector support gives a Hermitian cubic hop. The rotation fixes the support complement; full normalization is a corollary. Rotation rates remain free. |
 | Whole tick | `tick_unitary`, `tick_reverse` | A word, central on-site factor and reversed word give a unitary self-adjoint splitting. Inverse time is not yet physical antiunitary time reversal. |
 | Factor order | `word_covariant`, `palindrome_not_permutation_invariant` | Covariance also transforms the ordered word. A palindrome alone does not make the tick invariant under a root permutation. |
 | Cubic restriction | `cubic_factor`, `cubic_ordered` | The ordered cubic word gives the existing split. The symmetric tick uses a different finite-step order. |
@@ -25,10 +25,10 @@ still holds for carrier permutations, but it does not exclude this spin action.
 | Vector-action obstruction and resolution | EP `WalkCovariance.no_fixed_root_clifford`; `WalkSpinTransport.fixed_root_resolved` | The old vector permutation still fails. The spacetime spin lift of that internal reflection is scalar, so it commutes with every link. |
 | Pin reflection | `PinAction.reflection_unitary`, `fixes_beta`, `reflects_alpha` | Ordinary conjugation uses beta*gamma*alpha(n), the chirality-corrected graded Pin reflection. Matrices and orientation come from the existing Hamiltonian. |
 | Clock-group lift | PMKAutomaton `AlignedSpinLift.generator_implements`, `reversal_implements`, `exists_implementer`, `projective_mul` | All seven positive Weyl generators and the reversing word have unitary spin implementers. Their group relations hold up to a scalar unit phase. This is a pullback of the spacetime action, not a faithful Pin(8) construction. |
-| Complete coefficient parameters | `SpinRootFamily.fromSeeds`, `full_family`, `seed_parameters_injective` | Three two-wall seed matrices, each fixed by its actual spin stabilizer and subject to nilpotence and normalization. Transport constructs every member and recovery proves completeness. |
+| Complete coefficient parameters | `SpinRootFamily.fromSeeds`, `full_family`, `seed_parameters_injective` | Three two-wall seed matrices, each fixed by its actual spin stabilizer and subject to nilpotence and projector support. Transport constructs every member and recovery proves completeness. |
 | Full line-stabilizer constraint | `ReversalCompatible`, `full_clock_covariance`, `full_clock_spin_covariance`, `reversal_seed_classification`, `reversal_rates` | Add 24 linear reversal equations. Forward and backward scalar rates agree; the silent rate stays free. `wallFamily_reversal` proves this subfamily is nonempty. |
 | Native amplitude transport | EP `WalkSpinTransport.carrierLift_unitary`, `carrierLift_intertwining` | The existing odd-carrier isometry transports the spin action, with identity on its complement. This is not equality to a classical label permutation. |
-| Whole family and its rest matrix | `RootLinkSymbol.symbol_unitary`, `rest_formula`; `SpinRootFamily.rest_matrix`, `symbol_reverse` | Every normalized member is unitary. Its rest matrix is the explicit palindromic product of rotations of c+c-adjoint and the supplied on-site path. General seeds need not share a rest involution. |
+| Whole family and its rest matrix | `RootLinkSymbol.symbol_unitary`, `rest_formula`; `SpinRootFamily.rest_matrix`, `symbol_reverse` | Every projector-supported member is unitary. Its rest matrix is the explicit palindromic product of identity-completed cubic rotations and the supplied on-site path. General seeds need not share a rest involution. |
 | Explicit nonempty member | `SpinRootFamily.wallFamily`, `wall_rest`, `rate_sum` | The existing two-wall multiplicity admits a common transfer link. With identity on-site factor its rest rotation angle is t*(6*aF+6*aB+12*aS). This is a member, not a selected particle or Dirac kinetic law. |
 | Spin rotation and tick return | EP `WalkSpinTransport.vector_rotation_word`, `spin_rotation_word`, `spin_rotation_twice`; `SpinRootFamily.wall_zero_rates` | The specified rotation loop closes on vectors and gives minus identity on spinors. Twice gives plus identity. No theorem maps that loop to 43 ticks; zero-rate ticks disprove a universal doubled-period rule. |
 | Generation | PMKAutomaton `AlignedRootWalk.walk_preserves_generation` | Every factor and the on-site coin preserve the actual glue-key projectors on an even periodic root lattice. |
@@ -675,3 +675,10 @@ Run `./build.sh PMAction` and `./build.sh audit`. No Paper III–VI imports; per
   partners are the carried charges (`Y_R`, `Q`). With the flip on the common resonance
   (`OtherWallStationary`), the protocols differ through a heavy-label weight, which signed `Y_R` orders
   as the data do (electron, down, up; PMElementaryParticles REVIEW).
+
+The downstream domain-wall bridge (`PMKAutomaton.WallBridge`) proves the
+conditional generator R*(A+A-adjoint)+delta*beta8 = R*H(0,beta,gamma,delta/R).
+For positive R its light gap has leading value delta²/R. The directed link
+has rank-four projector support, but generator 6 fixes each E8 orbit seed
+and exchanges A with A-adjoint. Thus this local link does not descend to
+the existing covariant root family without a further directed-pair action.

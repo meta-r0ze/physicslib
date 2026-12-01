@@ -1,38 +1,38 @@
 import PMKAutomaton.SpinRootFamily
 import PMAction.WallExchange
+import PMKAutomaton.GradedWalls
+import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
-# The graded root family does not force the domain-wall Hamiltonian form
+# Projector links, the domain-wall generator, and the remaining stabilizer test
 
-This bridge stops at the first test. A homogeneous zero-momentum symbol is
-an ordered palindromic product of link rotations around an arbitrary on-site
-coin. It is a finite-tick unitary, not a supplied Hermitian Hamiltonian.
-The seed transport is the canonical graded transport in SpinRootFamily.
+Root-link admission now requires Pi = c*c-adjoint+c-adjoint*c to be a
+projector. The completed rotation fixes 1-Pi. The directed domain-wall link
+A has Pi = diag(Pminus,Pplus), rank four, and is locally admitted. Full
+normalization is only a special case; the earlier normalized-member
+counterexample below still applies to that particular member.
 
-Even the explicit normalized constant member does not force WallExchange.H2.
-With identity coin its exact rest path is rotation of wallInvolution, with
-angle (6*a0+6*a1+12*a2)*t. This supplies a stronger obstruction than comparing
-a unitary with a Hamiltonian: any nonzero real multiple of that rest generator
-has a same-chirality inter-wall entry. H2 has zero in that entry for every
-link Y and either detuning. Adding a scalar identity offset does not repair
-it. The one-flavour comparison below merely aligns the eight existing
-coordinates; it does not choose a flavour or generation placement.
+The graded action sends A to A-adjoint for odd grade and fixes A for even
+grade. This is a two-element transport orbit, not a directed coefficient
+Family on the current E8 roots: generator 6 is odd and fixes all three
+orbit seeds. Covariance there would require A=A-adjoint, which is false.
+Thus projector admission alone does not make A a root-family member. No
+new orientation label or changed root action is assumed to bypass this.
 
-Thus covariance alone does not select the beta factor that converts the
-canonical wall coefficient into the domain-wall rest hop. The exact map
-is recorded in LinkCrossing.domainwall_hop_map. There is no derived Y,
-its generation index, detuning or finite list of free Y parameters here.
-The 6/6/12 root counts weight a common rest rotation; they do not assign
-entries of a flavour matrix. The on-site coin remains an arbitrary path.
+For a supplied generator, the exact conditional identity is
+R*(A+A-adjoint)+delta*beta8 = R*H(0,beta,gamma,delta/R), for R nonzero.
+The coin here means its GENERATOR delta*beta8, not a finite-tick unitary.
+For positive R the existing light branch is R*lightGap(delta/R). Its bounds
+are delta^2/(R*(1+(delta/R)^2)) <= m <= delta^2/R. They give the quadratic
+seesaw scaling at fixed positive R. These are reused domain-wall results,
+not a theorem that the arbitrary palindromic coin product is this evolution.
 
-Accordingly this module does not identify NativeDetuning's stochastic beta
-attempt probability with a classical turn count or apply WallSeesaw.seesaw
-and the economy detuning selection to the KA family. Those are conditional
-results for their stated domain-wall inputs. A proved kinetic/generator and
-mode identification is needed before that application, then a schedule and
-action calibration for a workload identification. No kappa_O is fixed by
-the graded representation. The maintained 1D reflector in WallRestPhase is
-a separate construction and is unchanged.
+No Y or generation-index map is derived. The three root-orbit rates and
+the unitary on-site path remain supplied. A native beta attempt probability
+is not equated to a classical turn workload. The economy selection and the
+multi-flavour seesaw remain conditional on their domain-wall inputs; no
+kappa_O or per-key coupling is selected. The physical directed-pair action,
+kinetic law, occupied mode, schedule and calibration remain open.
 -/
 noncomputable section
 namespace PMKAutomaton.WallBridge
@@ -41,11 +41,12 @@ open Matrix PMAction ConcreteFermion SpinRootFamily
 /-- The actual generic form, with the canonical graded seed transport. -/
 theorem rest_product (F : Family) (rate : Root → ℝ) (coin : ℝ → Mat) (t : ℝ) :
     symbol F (fun _ => 1) (fun _ => by simp) rate coin t =
-      (AlignedRootWalk.order.map fun r => LocalUnitary.rotation
-        (F.link r+(F.link r)ᴴ) (rate r*(t/2))).prod * coin t *
-      (AlignedRootWalk.order.reverse.map fun r => LocalUnitary.rotation
-        (F.link r+(F.link r)ᴴ) (rate r*(t/2))).prod :=
-  rest_matrix F rate coin t
+      (AlignedRootWalk.order.map fun r => AlignedWalk.rotate
+        (RootLinkSymbol.hop (F.link r) (F.nilpotent r) (F.support_projector r) 1 (by simp))
+        (rate r*(t/2))).prod * coin t *
+      (AlignedRootWalk.order.reverse.map fun r => AlignedWalk.rotate
+        (RootLinkSymbol.hop (F.link r) (F.nilpotent r) (F.support_projector r) 1 (by simp))
+        (rate r*(t/2))).prod := rest_matrix F rate coin t
 
 /-- The three orbit rates only weight one common generator in this member. -/
 theorem constant_rest (a : Fin 3 → ℝ) (t : ℝ) :
@@ -88,5 +89,121 @@ theorem idle_rest_not_h2 (delta1 delta2 : ℝ) (Y : Matrix Unit Unit ℂ) (t : �
   have he := congrArg (fun A : Mat => A (.inl 0) (.inl 0)) h
   norm_num [oneFlavorH2, unitIndex, WallExchange.H2, WallExchange.diag,
     WallExchange.K, beta] at he
+
+/-- The directed domain-wall link meets the relaxed local admission law. -/
+theorem directed_support : RootLinkSymbol.support GradedWalls.domainLink =
+    fromBlocks (DomainWallSpectrum.minus gamma) 0 0 (DomainWallSpectrum.plus gamma) :=
+  GradedWalls.domainLink_normalization
+
+theorem directed_projector :
+    RootLinkSymbol.support GradedWalls.domainLink * RootLinkSymbol.support GradedWalls.domainLink =
+      RootLinkSymbol.support GradedWalls.domainLink := by
+  rw [directed_support]
+  ext (i|i) (j|j) <;> fin_cases i <;> fin_cases j <;>
+    norm_num [DomainWallSpectrum.minus, DomainWallSpectrum.plus, gamma,
+      Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_four]
+
+theorem directed_rank : Matrix.rank (RootLinkSymbol.support GradedWalls.domainLink) = 4 := by
+  let d : Sites → ℂ := Sum.elim (![0,0,1,1]) (![1,1,0,0])
+  have hd : RootLinkSymbol.support GradedWalls.domainLink = diagonal d := by
+    rw [directed_support]
+    ext (i|i) (j|j) <;> fin_cases i <;> fin_cases j <;>
+      norm_num [d, DomainWallSpectrum.minus, DomainWallSpectrum.plus, gamma]
+  rw [hd, Matrix.rank_diagonal]
+  rw [Fintype.card_subtype, Finset.card_filter]
+  norm_num [d, Fintype.sum_sum_type, Fin.sum_univ_four]
+
+/-- The actual graded transport shape is a two-element orbit {A,A-adjoint}.
+This is not a constant covariant directed coefficient on the existing roots. -/
+theorem directed_conjugation (p : AlignedSpinLift.PositiveCover) :
+    conjugate p GradedWalls.domainLink =
+      if AlignedSpinLift.chiralityGrade p then GradedWalls.domainLinkᴴ else GradedWalls.domainLink := by
+  have hu := AlignedSpinLift.chiralityGrade_spec p
+  have hp : p.val.2.val*DomainWallSpectrum.plus gamma =
+      (if AlignedSpinLift.chiralityGrade p then DomainWallSpectrum.minus gamma else DomainWallSpectrum.plus gamma)*p.val.2.val := by
+    cases h : AlignedSpinLift.chiralityGrade p <;>
+      simp [AlignedSpinLift.HasGrade, h, AlignedSpinLift.gradeSign] at hu <;>
+      simp [DomainWallSpectrum.plus, DomainWallSpectrum.minus, mul_add, add_mul,
+        sub_eq_add_neg, smul_add, hu]
+  have hb := AlignedSpinLift.cover_fixes_beta p
+  have hh : p.val.2.val*DomainWallSpectrum.hop beta gamma =
+      (if AlignedSpinLift.chiralityGrade p then DomainWallSpectrum.back beta gamma
+        else DomainWallSpectrum.hop beta gamma)*p.val.2.val := by
+    simp only [DomainWallSpectrum.hop, mul_neg, ← Matrix.mul_assoc, hb]
+    rw [Matrix.mul_assoc, hp]
+    cases AlignedSpinLift.chiralityGrade p <;>
+      simp [DomainWallSpectrum.back, DomainWallSpectrum.hop, Matrix.mul_assoc]
+  have hr : p.val.2.val*p.val.2.valᴴ=1 := p.val.2.property.2
+  change AlignedSpinLift.gradedMatrix (AlignedSpinLift.chiralityGrade p) p.val.2.val *
+    GradedWalls.domainLink * (AlignedSpinLift.gradedMatrix (AlignedSpinLift.chiralityGrade p) p.val.2.val)ᴴ = _
+  cases h : AlignedSpinLift.chiralityGrade p <;> simp [h] at hh <;>
+    simp [AlignedSpinLift.gradedMatrix, GradedWalls.domainLink, fromBlocks_conjTranspose,
+      fromBlocks_multiply, ← Matrix.mul_assoc, hh, Matrix.mul_assoc, hr,
+      GradedWalls.hop_pair_admissible.2.1]
+
+theorem directed_ne_adjoint : GradedWalls.domainLink ≠ GradedWalls.domainLinkᴴ := by
+  intro h
+  have he := congrArg (fun A : Mat => A (.inl 2) (.inr 0)) h
+  norm_num [GradedWalls.domainLink, DomainWallSpectrum.hop, DomainWallSpectrum.plus,
+    beta, gamma, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_four] at he
+
+/-- The existing odd generator fixes every chosen root-orbit seed. -/
+theorem odd_seed_stabilizer : ∀ i : Fin 3,
+    AlignedSpinLift.generatorCover 6 • AlignedRootWalk.seed i = AlignedRootWalk.seed i := by
+  change ∀ i : Fin 3, AlignedRootWalk.rootAction (ClockSymmetry.positiveGenerator 6)
+    (AlignedRootWalk.seed i) = AlignedRootWalk.seed i
+  decide +kernel
+
+/-- Relaxing normalization does NOT make A a member of the current covariant
+root family: its odd seed stabilizer would equate A and its adjoint. -/
+theorem directed_not_root_seed (F : Family) (i : Fin 3) :
+    F.link (AlignedRootWalk.seed i) ≠ GradedWalls.domainLink := by
+  intro he
+  have hc := F.covariant (AlignedSpinLift.generatorCover 6) (AlignedRootWalk.seed i)
+  rw [odd_seed_stabilizer, he, directed_conjugation, AlignedSpinLift.generator_grade] at hc
+  exact directed_ne_adjoint hc
+
+/-- Conditional Hamiltonian bridge, with the coin GENERATOR delta*beta8.
+It is not an equality between a finite unitary coin and a Hamiltonian. -/
+theorem directed_generator (R delta : ℝ) (hR : R ≠ 0) :
+    (R : ℂ) • (GradedWalls.domainLink+GradedWalls.domainLinkᴴ) +
+      (delta : ℂ) • VacuumSplit.beta8 =
+      (R : ℂ) • DomainWallSpectrum.H 0 beta gamma (delta/R) := by
+  have hd : (R : ℂ)*((delta/R : ℝ) : ℂ) = delta := by
+    exact_mod_cast (mul_div_cancel₀ delta hR)
+  push_cast at hd
+  simp [GradedWalls.domainLink, fromBlocks_conjTranspose, GradedWalls.hop_pair_admissible.2.1,
+    DomainWallSpectrum.H, VacuumSplit.beta8, smul_add, smul_smul, hd]
+  ext (i|i) (j|j) <;> simp [fromBlocks, ← mul_assoc, hd]
+
+/-- The conditional scaled Hamiltonian has the existing light eigenvalue.
+This does not assert that the directed coefficient descends to a root Family. -/
+theorem directed_light_eigenvalue (R delta : ℝ) (hR : 0 < R) :
+    ∃ psi : Sites → ℂ, psi ≠ 0 ∧
+      ((R : ℂ) • (GradedWalls.domainLink+GradedWalls.domainLinkᴴ) +
+        (delta : ℂ) • VacuumSplit.beta8) *ᵥ psi =
+        ((R*DetuningGap.lightGap (delta/R) : ℝ) : ℂ) • psi := by
+  obtain ⟨psi, hn, he⟩ := GradedWalls.light_eigenvalue (delta/R)
+  refine ⟨psi, hn, ?_⟩
+  rw [directed_generator R delta hR.ne']
+  have hh : DomainWallSpectrum.H 0 beta gamma (delta/R) = hamiltonian 0 (delta/R) := by
+    simp [hamiltonian, DomainWallSpectrum.momentum]
+  rw [hh, Matrix.smul_mulVec, he, smul_smul, Complex.ofReal_mul]
+
+/-- In the displayed scaled Hamiltonian the light branch is R*lightGap(delta/R).
+Its quadratic bounds reuse DetuningGap; no R or delta is selected. -/
+theorem directed_seesaw_bounds (R delta : ℝ) (hR : 0 < R) :
+    delta^2/(R*(1+(delta/R)^2)) ≤ R*DetuningGap.lightGap (delta/R) ∧
+      R*DetuningGap.lightGap (delta/R) ≤ delta^2/R := by
+  have hg := DetuningGap.gap_le (delta/R)
+  have he := DetuningGap.gap_relation (delta/R)
+  have hq : (delta/R)^2/(1+(delta/R)^2) ≤ DetuningGap.lightGap (delta/R) := by
+    apply (div_le_iff₀ (by positivity : (0:ℝ)<1+(delta/R)^2)).2
+    nlinarith
+  constructor
+  · have h := mul_le_mul_of_nonneg_left hq hR.le
+    convert h using 1 <;> field_simp <;> ring
+  · have h := mul_le_mul_of_nonneg_left hg.2 hR.le
+    convert h using 1 <;> field_simp <;> ring
 
 end PMKAutomaton.WallBridge

@@ -16,7 +16,7 @@ external calculation awaiting formal verification. Each current theorem states i
 
 - **Wall and wire inputs.** Derive the detuning, carrier transfers and paid
   flag schedule that enter `DetunedWire.detunedWireOperator` and
-  `TollAmplitude.weightedFlagCost` for a specific persistent configuration. Establish the physical generator/mode identification with `WallExchange.H2` first: downstream KA `WallBridge` gives a constant-family rest-generator counterexample to a universal identification. Derive the beta-event execution and calibration before reading its attempt probability as classical turn workload.
+  `TollAmplitude.weightedFlagCost` for a specific persistent configuration. Establish the physical generator/mode identification with `WallExchange.H2`: downstream KA `WallBridge` proves the conditional scaled Hamiltonian identity, but the directed link fails the existing odd root-seed stabilizer test. Derive the beta-event execution and calibration before reading its attempt probability as classical turn workload.
 
 - **Spacetime and amplitude structure.** Derive the Lorentzian signature and complex amplitude from
   substrate persistence instead of entering them as modelling premises; the finite gauge measure has
