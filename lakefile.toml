@@ -58,6 +58,7 @@ globs = [
   "PMKAutomaton.Interface",
   "PMKAutomaton.JointSuccessorConstraints",
   "PMKAutomaton.LineCount",
+  "PMKAutomaton.LinkCrossing",
   "PMKAutomaton.GenerationClock",
   "PMKAutomaton.LocalController",
   "PMKAutomaton.NoGo",

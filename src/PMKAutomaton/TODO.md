@@ -53,3 +53,7 @@ EP consumes those results for identification and comparison.
 ## Disturbance inventory result
 
 - `SectorDisturbance` closes the background inventory diagnostic: aligned root words and full-reading-fixing symmetry words have zero key transfers at all three keys. This is not λ=0: a key-preserving root translation can change a state at every key. The physical per-key disturbance counts remain undefined. Supply the mandatory background/sector interaction, occupied state, comparison or retained-discrepancy contract, visit schedule and deadline before applying necessary response. Existing stationary references, conditional loaders, class-exchange operators, VEV values and repair witnesses do not jointly supply that object. Do not identify native carrier class with the aligned generation index or fit a rate to the silent counts.
+
+## Scalar-link identification
+
+- `LinkCrossing` stops at step 1: the outer wall space is shared, but KA's full-spin wall copy is not the existing chiral domain-wall hop, even after a scalar rescaling. `domainwall_hop_map` and `kernel_current_map` give the exact existing maps. Define and admit the physical scalar-dependent fermion vertex and its payload/mode intertwiner before deriving per-key couplings, a VEV-phase formula, a Margin comparison or a response rate. `SectorLinks` fixes charge differences; it supplies no coupling matrix or event schedule. Do not identify outer-wall, gamma-chirality, beta-module and aligned-key labels by their common counts.

@@ -231,6 +231,37 @@ attachment and occupied source/renewal execution are possible places to
 carry this missing object. A chosen VEV value, reference ray or clock
 observable supplies none of those time counts by itself.
 
+## Wall crossing and the scalar link
+
+`LinkCrossing` stops at the first identification test. The two constructions
+share their outer wall coordinates. Their hop operators and chiral sectors
+are not interchangeable. The papers' names do not supply the missing vertex.
+
+| Test | Checked result | What the map does |
+| --- | --- | --- |
+| Common wall space | `shared_wall_space` | KA uses `ConcreteFermion.Sites = Fin 4 ⊕ Fin 4`, exactly the domain of the concrete `DomainWallSpectrum.H`. This is not a second incompatible wall-index type. Nor does that type equality identify spin modes with the aligned geometric D4 factors. |
+| KA wall transfer | `wall_link_action`, `wall_link_preserves_chirality`, `opposite_chiral_component_zero` | `wallLink` copies all four spin coordinates from the second outer wall to the first. It preserves gamma chirality and has no component between opposite chiral sectors. |
+| Actual domain-wall hop | `no_scalar_repairs_directed_hop` | The existing directed hop is −β(1+γ)/2, not I. No scalar multiple of `wallLink` equals this hop on the same walls. This tests the existing operator, not every possible future scalar vertex. |
+| Exact operator map | `domainwall_hop_map` | The rest Hamiltonian is the sum of the directed wall copy composed with the existing hop block and the reverse copy composed with the back block. The beta/chirality filters are required; a scalar rescaling does not replace them. |
+| Chirality versus outer wall | `kernel_current_map`, `outer_wall_not_chiral_sector`, `wall_link_leaves_zero_kernel` | The current projector selects the second outer wall only on the actual domain-wall zero kernel. Off that kernel it can retain a first-wall state. KA's unfiltered copy takes an exhibited zero mode outside that kernel. This is not a no-go for a future mass-generating vertex. |
+| Existing carrier map | `carrier_wall_map`, `carrier_wall_link_map` | `CarrierVacuumSector.embedding` embeds the two spinor walls into odd modes of two copies of the same native carrier class and keeps their outer tags. It does not select distinct-class generation placement or a scalar coupling. |
+| Scalar charge contract | `scalar_charge_contract`; PMConstants `SectorLinks.links_iff_yukawa`, `standard_links`, `LinkMass.link_charge_one` | The four endpoint charge differences are (1,−1,−1,1). They are charges, not matrix elements or generation-dependent coupling amplitudes. `LinkMass.theta` acts on a scalar weak doublet; it is not a supplied scalar-dependent fermion vertex on Sites. |
+
+The unqualified step-1 identification therefore does not hold: common wall
+indices are proved, but the literal hop equality is refuted and the physical
+scalar vertex is not defined by the charge table. The per-key coupling tests,
+VEV-phase formula, Margin comparison and response-rate instance stop here.
+No coupling, dressing or arrival rate is inserted. `wall_rest_eigenphase`
+still depends on the supplied root rates and coin, not on a derived VEV bill.
+`WeakConfinement.weakReach_iff` gives clock-row reach under its task model;
+it adds no missing occupied scalar interaction or per-key event schedule.
+The conditional VEV noise readout likewise does not provide such a vertex.
+
+A continuation must supply the scalar-dependent fermion operator, its
+payload charge covariance and the physical mode/sector intertwiner. It
+must then relate its coefficient to the admitted rest generator and its
+clock units before comparing a key's coupling or applying necessary response.
+
 ## Phase units, capacity and line counts
 
 One event is defined as one radian of rest phase per refresh (Δ ticks).

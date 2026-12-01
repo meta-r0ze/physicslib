@@ -30,6 +30,8 @@ and the [node-machine interface](../PMKAutomaton/TODO.md#node-machine-roadmap).
 
 ## Dynamics, masses and comparison
 
+- Consume a proved scalar-vertex/mode intertwiner before reading a KA wall coefficient as a Yukawa coupling. `LinkCrossing` proves common outer coordinates but refutes equality of the unfiltered copy and the existing chiral hop. The physical scalar-dependent fermion vertex remains open.
+
 - Admit a kinetic/crossing split and a vacuum for physical modes; beta exchange alone does not force a nonzero rest phase, and zero root rates do not give moving modes (PMKAutomaton `RestReversal.rest_reversal_both_beta`, `positive_wrapping_counterexample`, `zero_rates_no_transport`).
 
 - Derive the physical generator's required workload, seed/rate law, coin, domain and reference restriction; geometry forces neither splitting nor unconditional degeneracy (`SpinRootFamily.full_family`, `AlignedRootWalk.homogeneous_sector_charpoly`; PMAction TODO).
