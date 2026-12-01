@@ -1,5 +1,6 @@
 import PMKAutomaton.AlignedRootWalk
 import PMAction.PinAction
+import PMAction.WallRest
 
 /-!
 # Projective spacetime spin action of the clock stabilizers
@@ -16,7 +17,7 @@ projective phases do not change this grade.
 noncomputable section
 namespace PMKAutomaton.AlignedSpinLift
 open Matrix ClockRing ClockAlignment ClockSymmetry PMAction
-open PMAction.ConcreteFermion
+open PMAction.ConcreteFermion PMAction.WallRest
 
 def clifford (z : V) : Spin :=
   (chart z 0 : ℂ) • ConcreteFermion.beta + ∑ j : Fin 3, (chart z ⟨j.val+1,by omega⟩ : ℂ) • alpha j
@@ -269,9 +270,6 @@ instance : MulAction PositiveCover AlignedRootWalk.Root where
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
-/-- Scalar sign of a chirality grade. -/
-def gradeSign (b : Bool) : ℂ := if b then -1 else 1
-
 def HasGrade (b : Bool) (U : Spin) : Prop := U*gamma = gradeSign b • (gamma*U)
 
 theorem sign_xor (b c : Bool) : gradeSign (Bool.xor b c) = gradeSign c*gradeSign b := by
@@ -416,20 +414,6 @@ theorem cover_fixes_beta (p : PositiveCover) : p.val.2.val*ConcreteFermion.beta 
   obtain ⟨gs, z, _, he⟩ := cover_word_phase p
   rw [he]
   simp only [Matrix.smul_mul, Matrix.mul_smul, word_beta]
-
-/-- Exchange outer walls exactly when the spin part changes chirality. -/
-def gradedMatrix (b : Bool) (U : Spin) : Matrix Sites Sites ℂ :=
-  if b then fromBlocks 0 U U 0 else fromBlocks U 0 0 U
-
-def gradedUnitary (b : Bool) (U : unitary Spin) : unitary (Matrix Sites Sites ℂ) :=
-  ⟨gradedMatrix b U.val, by
-    have hl : U.valᴴ*U.val = 1 := U.property.1
-    have hr : U.val*U.valᴴ = 1 := U.property.2
-    constructor
-    · change (gradedMatrix b U.val)ᴴ*gradedMatrix b U.val = 1
-      cases b <;> simp [gradedMatrix, fromBlocks_conjTranspose, fromBlocks_multiply, hl, fromBlocks_one]
-    · change gradedMatrix b U.val*(gradedMatrix b U.val)ᴴ = 1
-      cases b <;> simp [gradedMatrix, fromBlocks_conjTranspose, fromBlocks_multiply, hr, fromBlocks_one]⟩
 
 /-- A genuine unitary representation of PositiveCover, not just a projective section. -/
 def gradedDoubled : PositiveCover →* unitary (Matrix Sites Sites ℂ) where

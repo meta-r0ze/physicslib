@@ -143,13 +143,13 @@ not give the dispersion of every aligned root-link family member.
 
 | Claim | Checked result | Scope or open input |
 | --- | --- | --- |
-| Dispersion and velocity | `SectorBudget.certified_dispersion`, `energy_hasDerivAt`, `velocity_identity` | Reuses `TwoStreamDispersion.M_eigenvalue_plus`. For sin E ≠ 0, v = cos m sin k / sin E and 1−v² = sin²m/sin²E. |
-| Lattice time dilation | `lattice_time_dilation`, `rate_at_rest`, `dilation_absolute` | For 0<m<π, the defined internal rate sin m/sin E equals √(1−v²), and is one at k=0. Without a sign branch, the square root is the absolute rate. This does not select an operational tick flux. |
-| Momentum trend | `rate_antitone_abs`, `principal_zone_counterexample` | For 0<m<π/2 the rate strictly decreases with \|k\| up to π/2 (`rate_strict_abs`); at m=π/2 it is flat (`maximal_rest_flat`). Global decrease across the principal zone is false: at m=π/6 the rate is 1/2 at k=π/2 and one at k=π. |
-| Phase capacity | `phase_budget`, `energy_budget` | `AlignedRestPhase.line_phase_bound` gives π per tick on one line. This is a one-line principal-phase limit, not a dissipation law. Two additive lines can exceed it (`two_lines_exceed_one_line`). |
-| Supplied phase bill | `sector_cKf`, `sector_tradeoff`, `sector_response_budget`, `refresh_bill` | E=cKf must be supplied. K turns per refresh at frequency 1/43 fit π per tick iff cK≤πΔ. Neither the toll nor equality of turn cost and phase is derived. |
-| Streaming counterexample | `streaming_not_turn_bill` | At m=0, k=π/2, the centered phase is π/2 while the turn-only bill with K=0 is zero. A move-or-turn account must include moves in K. |
-| No disturbance | `no_disturbance_idle`, `idle_does_not_select_work`, `idle_nonzero_rest_parameter`, `no_disturbance_turn_minimum` | Generic cKf admits idle rate zero for every K. Only the supplied classical turn account, with positive opportunity counts, selects p=0 and hence zero centered rest phase, using `GeneratorSelection.most_persistent_iff_zero`. |
+| Dispersion and velocity | `PMAction.SectorBudget.certified_dispersion`, `PMAction.SectorBudget.energy_hasDerivAt`, `PMAction.SectorBudget.velocity_identity` | Reuses `TwoStreamDispersion.M_eigenvalue_plus`. For sin E ≠ 0, v = cos m sin k / sin E and 1−v² = sin²m/sin²E. |
+| Lattice time dilation | `PMAction.SectorBudget.lattice_time_dilation`, `PMAction.SectorBudget.rate_at_rest`, `PMAction.SectorBudget.dilation_absolute` | For 0<m<π, the defined internal rate sin m/sin E equals √(1−v²), and is one at k=0. Without a sign branch, the square root is the absolute rate. This does not select an operational tick flux. |
+| Momentum trend | `PMAction.SectorBudget.rate_antitone_abs`, `PMAction.SectorBudget.principal_zone_counterexample` | For 0<m<π/2 the rate strictly decreases with \|k\| up to π/2 (`PMAction.SectorBudget.rate_strict_abs`); at m=π/2 it is flat (`PMAction.SectorBudget.maximal_rest_flat`). Global decrease across the principal zone is false: at m=π/6 the rate is 1/2 at k=π/2 and one at k=π. |
+| Phase capacity | `Real.arccos_le_pi` | `AlignedRestPhase.line_phase_bound` gives π per tick on one line. This is a one-line principal-phase limit, not a dissipation law. Two additive lines can exceed it (`PMAction.SectorBudget.two_lines_exceed_one_line`). |
+| Supplied phase bill | `PMAction.SectorBudget.sector_cKf`, `PMAction.SectorBudget.sector_tradeoff`, `PMAction.SectorBudget.sector_response_budget`, `PMKAutomaton.SectorBudget.refresh_bill` | E=cKf must be supplied. K turns per refresh at frequency 1/43 fit π per tick iff cK≤πΔ. Neither the toll nor equality of turn cost and phase is derived. |
+| Streaming counterexample | `PMAction.SectorBudget.streaming_not_turn_bill` | At m=0, k=π/2, the centered phase is π/2 while the turn-only bill with K=0 is zero. A move-or-turn account must include moves in K. |
+| No disturbance | `PersistenceMechanics.OperationalClock.no_disturbance`, `PMAction.SectorBudget.idle_does_not_select_work`, `PMAction.SectorBudget.idle_nonzero_rest_parameter`, `PMAction.SectorBudget.no_disturbance_turn_minimum` | Generic cKf admits idle rate zero for every K. Only the supplied classical turn account, with positive opportunity counts, selects p=0 and hence zero centered rest phase, using `GeneratorSelection.most_persistent_iff_zero`. |
 
 The disturbance a sector must answer is an open input. Once it is known,
 `OperationalClock.minimum_response` gives a necessary response rate in its
@@ -239,13 +239,13 @@ are not interchangeable. The papers' names do not supply the missing vertex.
 
 | Test | Checked result | What the map does |
 | --- | --- | --- |
-| Common wall space | `shared_wall_space` | KA uses `ConcreteFermion.Sites = Fin 4 ⊕ Fin 4`, exactly the domain of the concrete `DomainWallSpectrum.H`. This is not a second incompatible wall-index type. Nor does that type equality identify spin modes with the aligned geometric D4 factors. |
+| Common wall space | PMAction `ConcreteFermion.hamiltonian` | KA uses `ConcreteFermion.Sites = Fin 4 ⊕ Fin 4`, exactly the domain of the concrete `DomainWallSpectrum.H`. This is not a second incompatible wall-index type. Nor does that type equality identify spin modes with the aligned geometric D4 factors. |
 | KA wall transfer | `wall_link_action`, `wall_link_preserves_chirality`, `opposite_chiral_component_zero` | `wallLink` transfers Pplus from the second wall to the first and Pminus in reverse. It preserves gamma chirality. |
 | Actual domain-wall hop | `no_scalar_repairs_directed_hop` | The existing directed hop is −β(1+γ)/2. No scalar multiple of `wallLink` equals this hop on the same walls. This tests the existing operator, not every possible future scalar vertex. |
 | Exact operator map | `domainwall_hop_map` | The exact relation is H(0,0) = -beta8 * wallLink. The beta operator is required; scalar rescaling does not replace it. |
-| Chirality versus outer wall | `kernel_current_map`, `outer_wall_not_chiral_sector`, `wall_link_kills_zero_kernel` | The current projector selects the second outer wall only on the actual domain-wall zero kernel. Off that kernel it can retain a first-wall state. The canonical graded coefficient annihilates that kernel. This is not a no-go for a future mass-generating vertex. |
-| Existing carrier map | `carrier_wall_map` | `CarrierVacuumSector.embedding` embeds the two spinor walls into odd modes of two copies of the same native carrier class and keeps their outer tags. It does not select distinct-class generation placement or a scalar coupling. |
-| Scalar charge contract | `scalar_charge_contract`; PMConstants `SectorLinks.links_iff_yukawa`, `standard_links`, `LinkMass.link_charge_one` | The four endpoint charge differences are (1,−1,−1,1). They are charges, not matrix elements or generation-dependent coupling amplitudes. `LinkMass.theta` acts on a scalar weak doublet; it is not a supplied scalar-dependent fermion vertex on Sites. |
+| Chirality versus outer wall | PMAction `WallChiralCurrent.kernel_projector`, `WallRest.outer_wall_not_chiral_sector`; KA `LinkCrossing.wall_link_kills_zero_kernel` | The current projector selects the second outer wall only on the actual domain-wall zero kernel. Off that kernel it can retain a first-wall state. The canonical graded coefficient annihilates that kernel. This is not a no-go for a future mass-generating vertex. |
+| Existing carrier map | PMAction `CarrierVacuumSector.embedding`; `Matrix.fromBlocks_mulVec` | `CarrierVacuumSector.embedding` embeds the two spinor walls into odd modes of two copies of the same native carrier class and keeps their outer tags. It does not select distinct-class generation placement or a scalar coupling. |
+| Scalar charge contract | PMConstants `SectorLinks.links_iff_yukawa`, `standard_links`, `LinkMass.link_charge_one` | The four endpoint charge differences are (1,−1,−1,1). They are charges, not matrix elements or generation-dependent coupling amplitudes. `LinkMass.theta` acts on a scalar weak doublet; it is not a supplied scalar-dependent fermion vertex on Sites. |
 
 The unqualified step-1 identification therefore does not hold: common wall
 indices are proved, but the literal hop equality is refuted and the physical
@@ -264,25 +264,19 @@ clock units before comparing a key's coupling or applying necessary response.
 
 ## Chirality-graded walls
 
-`AlignedSpinLift.representation` is the canonical `gradedDoubled` action.
-Odd chirality grade exchanges the outer walls. `SpinRootFamily` uses it
-for all seed stabilizers and transported coefficients. `GradedWalls` checks
-the domain-wall Hamiltonian and its unit-link rest spectrum.
+`AlignedSpinLift.gradedDoubled` is the canonical spin-cover representation.
+Its generic block matrices and the mass physics live in PMAction.WallRest.
+KA proves the action of the actual E8 cover and clock geometry.
 
-| Result | Lean entry point | Scope |
+| Result | Canonical entry point | Scope |
 | --- | --- | --- |
-| Generator grade | `AlignedSpinLift.generator_chirality`, `reversal_chirality`, `chiralityGrade_mul`, `gradeHom`, `phase_does_not_change_grade` | Generators 0,1,2,6 are odd; 3,4,5 act as identity. Projective phases leave the grade unchanged. |
-| Canonical representation | `AlignedSpinLift.gradedDoubled`, `representation` | Even: diag(U,U). Odd: [[0,U],[U,0]]. A unitary representation of PositiveCover. |
-| Wall/chirality locking | `GradedWalls.graded_preserves_locking`, `zero_modes_locked` | Wall-sign times gamma is preserved. The zero modes have locking value +1. |
-| Domain-wall covariance | `GradedWalls.hamiltonian_covariant`, `geometric_covariance`, `rest_covariant` | Positive-cover covariance with transformed kinetic matrix; invariance at zero momentum for every detuning. |
-| Canonical seed family | `SpinRootFamily.full_family`, `seed_parameters_injective`, `wallLink_covariant`, `wallFamily_reversal` | Three graded-stabilizer-compatible projector-supported seeds. The constant member has blocks [[0,Pplus],[Pminus,0]]. Its rates and coin stay free. |
-| Directed-hop boundary | `GradedWalls.hop_pair_admissible`, `domainLink_not_normalized` | The four-component pair is normalized. One directed hop embedded on eight components is not fully normalized. |
-| Exact light spectrum | `GradedWalls.light_eigenvalue`, `light_square_formula`, `zero_modes` | Unit-link Hamiltonian: m = √(δ²+1/4)−1/2; four zero modes at δ=0. |
-| Quadratic detuning law | `GradedWalls.light_quadratic_bounds`, `light_quartic_error`, `unit_link_schur_block` | δ²/(1+δ²) ≤ m ≤ δ² and absolute error ≤ δ⁴. The leading Schur mass is δ². |
-
-This representation fixes covariance. It does not identify a generic
-finite-tick rest symbol with a domain-wall Hamiltonian, select a scalar
-vertex or fix the physical detuning, occupied mode or vacuum.
+| E8 grade and representation | KA `AlignedSpinLift.generator_chirality`, `chiralityGrade_mul`, `gradeHom`, `gradedDoubled` | Odd spin grade exchanges the walls. Scalar projective phases preserve grade. |
+| Generic block covariance and locking | PMAction `WallRest.hamiltonian_covariant`, `locking`, `zero_modes_locked` | Shared domain-wall algebra, with no E8 group selected. |
+| Actual cover and clock covariance | KA `GradedWalls.cover_hamiltonian_covariant`, `geometric_covariance`, `rest_covariant`, `graded_preserves_locking` | Instantiates the shared algebra with PositiveCover and the existing clock Clifford map. |
+| Root seed family | KA `SpinRootFamily.full_family`, `seed_parameters_injective`, `wallFamily_reversal` | Three graded-stabilizer-compatible projector-supported seeds. Rates and coin stay free. |
+| Directed hop | PMAction `WallRest.domainLink_nilpotent`, `directed_support`, `directed_projector`, `directed_rank` | Rank-four support. Local projector admission does not settle root covariance. |
+| Exact light spectrum | PMAction `WallRest.light_eigenvalue`, `light_square_formula`, `PMAction.DetuningGap.light_gap_zero`, `PMAction.ConcreteFermion.zero_kernel_finrank` | Unit link: m = √(δ²+1/4)−1/2; four zero modes at δ=0. |
+| Detuning law and Schur block | PMAction `WallRest.light_quadratic_bounds`, `light_quartic_error`, `PMAction.WallSeesaw.effective_light_block` | Quadratic unit-link law with controlled error. The Schur mass is a leading value. |
 
 ## Wall bridge
 
@@ -294,9 +288,9 @@ does not remove that obstruction.
 | Test | Lean entry point | Result and scope |
 | --- | --- | --- |
 | Projector-supported links | PMAction `RootLinkSymbol.square`, `factor`, `factor_normalized`, `symbol_unitary` | Pi = c*cᴴ+cᴴ*c is a projector. The symbol squares to Pi. The rotation fixes 1-Pi and is unitary. Pi=1 recovers full normalization. |
-| Directed wall link | `WallBridge.directed_support`, `directed_projector`, `directed_rank` | A = [[0,-beta*Pplus],[0,0]] has Pi = diag(Pminus,Pplus), rank four. |
-| Graded transport | `WallBridge.directed_conjugation`, `odd_seed_stabilizer`, `directed_not_root_seed` | Odd elements send A to A-adjoint. Generator 6 fixes all three orbit seeds, so A cannot be a seed of the current covariant Family. |
-| Conditional generator | `WallBridge.directed_generator`, `directed_light_eigenvalue`, `directed_seesaw_bounds` | With supplied generator delta*beta8 and R nonzero: G = R*H(0,beta,gamma,delta/R). For R positive, m = R*lightGap(delta/R) lies between delta²/[R*(1+(delta/R)²)] and delta²/R. This is a Hamiltonian statement, not finite-tick coin equality or KA mode admission. |
+| Directed wall link | `PMAction.WallRest.directed_support`, `directed_projector`, `directed_rank` | A = [[0,-beta*Pplus],[0,0]] has Pi = diag(Pminus,Pplus), rank four. |
+| Graded transport | `WallBridge.directed_conjugation`, `odd_seed_stabilizer`, `directed_not_root_member` | Odd elements send A to A-adjoint. Generator 6 fixes all three orbit seeds, so A cannot occur at any root of the current covariant Family. |
+| Conditional generator | `PMAction.WallRest.directed_generator`, `directed_light_eigenvalue`, `directed_seesaw_bounds` | With supplied generator delta*beta8 and R nonzero: G = R*H(0,beta,gamma,delta/R). For R positive, m = R*lightGap(delta/R) lies between delta²/[R*(1+(delta/R)²)] and delta²/R. This is a Hamiltonian statement, not finite-tick coin equality or KA mode admission. |
 | General family | `SpinRootFamily.rest_matrix` | Ordered completed rotations around an arbitrary on-site coin. Three orbit seeds and rates remain inputs. |
 | Retained normalized-member test | `WallBridge.weighted_generator_not_h2`, `idle_rest_not_h2` | The fully normalized full-swap member still does not force H2, even with a scalar identity offset. |
 | Generation and workload | No derived Y or event-rate identity | The seed obstruction blocks the proposed KA instance. No generation entries, beta-attempt/classical-turn equality, kappa_O or finite Y parameter count is inferred. |
@@ -424,3 +418,19 @@ No classical census is identified with a conserved-sector spectrum.
 | Certified rest vectors are stationary | `NoGo.StationaryReference.rest_evolution_fixed`, `split_rest_fixed` | Exact evolution fixes the stated modes; no ticking clock follows. |
 
 See [SCOPE](../../SCOPE.md#named-premises) for the remaining physical inputs.
+
+## Geometry/physics ownership audit
+
+| KA module | Shared PMAction owner | E8 or bridge content retained in KA |
+| --- | --- | --- |
+| WallRestPhase | `CyclicSpectrum.cycle_spectrum`, `cycle_phases`, `cycle_phase_lower`, `cycle_gap_attained`; `TwoStreamDispersion.flip` | Actual 43-clock marked walk, arc/conjugacy proofs, and classical-workload/phase comparisons. |
+| SectorBudget | `PMAction.SectorBudget.energy`, `lattice_time_dilation`, `rate_antitone_central`, `sector_cKf`, `sector_response_budget` | Only the 43-refresh/capacity instance `PMKAutomaton.SectorBudget.refresh_bill`. |
+| GradedWalls | `WallRest` with `DomainWallSpectrum`, `DetuningGap`, `WallDispersion`, `WallSeesaw` | PositiveCover, actual Clifford geometry and its covariance/locking bridges. |
+| LinkCrossing / WallBridge | `WallRest.directed_generator`, `directed_seesaw_bounds`; `WallChiralCurrent.kernel_projector` | The actual KA coefficient map, 6/6/12 rate bridge and odd E8 seed-stabilizer obstruction. |
+| RestWorkload | `GeneratorSelection.turnCost`; `RestPhaseBridge.frame_kac_error` is reused by WallRestPhase | Actual one-packet receiver rules, lifted 43-clock coordinate, return/marker workload and accounting placement. No duplicate Kac or selection law. |
+| AlignedRootWalk / SpinRootFamily | `AlignedWalk.tick_unitary`, `tick_reverse`; `RootLinkSymbol.hop`, `periodicHop`, `rest_formula` | E8 root addresses/translations, glue-key sectors, 6/6/12 orbits and graded seed transport. |
+
+Pure cycle, wall-spectrum and generic sector laws have one PMAction owner.
+Removed exact wrappers use `Real.arccos_le_pi`,
+`OperationalClock.no_disturbance`, and the existing current/carrier/charge
+entry points directly. There are no compatibility copies in KA.

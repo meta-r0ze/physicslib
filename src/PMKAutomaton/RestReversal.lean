@@ -62,7 +62,7 @@ def BothOuter (v : Sites → ℂ) : Prop :=
 theorem reversal_beta : reversalMatrix * VacuumSplit.beta8 =
     -(VacuumSplit.beta8 * reversalMatrix) := by
   change fromBlocks 0 PinAction.reversal PinAction.reversal 0 * fromBlocks beta 0 0 beta = _
-  simp [VacuumSplit.beta8,reversalMatrix,AlignedSpinLift.gradedUnitary,AlignedSpinLift.gradedMatrix,fromBlocks_multiply,
+  simp [VacuumSplit.beta8,reversalMatrix,PMAction.WallRest.gradedUnitary,PMAction.WallRest.gradedMatrix,fromBlocks_multiply,
     PinAction.reversal_relations.2.2.1]
   ext i j; cases i <;> cases j <;> simp
 
@@ -138,7 +138,7 @@ theorem reversal_both_outer (v : Sites → ℂ) (hv : v ≠ 0)
   have hn : z ≠ 0 := by intro h; simp [h] at hz
   have hl := congrArg (fun w : Sites → ℂ => fun i => w (.inl i)) he
   have hr := congrArg (fun w : Sites → ℂ => fun i => w (.inr i)) he
-  simp only [reversalMatrix, AlignedSpinLift.gradedUnitary, AlignedSpinLift.gradedMatrix,
+  simp only [reversalMatrix, PMAction.WallRest.gradedUnitary, PMAction.WallRest.gradedMatrix,
     ite_true, fromBlocks_mulVec, zero_mulVec, zero_add, add_zero, Sum.elim_inl,
     Sum.elim_inr] at hl hr
   constructor

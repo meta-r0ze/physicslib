@@ -19,7 +19,7 @@ fixed order invariant under a permutation of noncommuting factors.
 noncomputable section
 namespace PMKAutomaton.SpinRootFamily
 open Matrix ClockRing ClockAlignment ClockSymmetry AlignedSpinLift PMAction
-open PMAction.ConcreteFermion
+open PMAction.ConcreteFermion PMAction.WallRest
 open scoped Kronecker
 abbrev Root := AlignedRootWalk.Root
 abbrev Mat := Matrix Sites Sites ℂ

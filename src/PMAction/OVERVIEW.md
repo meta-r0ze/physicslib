@@ -676,9 +676,22 @@ Run `./build.sh PMAction` and `./build.sh audit`. No Paper III–VI imports; per
   (`OtherWallStationary`), the protocols differ through a heavy-label weight, which signed `Y_R` orders
   as the data do (electron, down, up; PMElementaryParticles REVIEW).
 
-The downstream domain-wall bridge (`PMKAutomaton.WallBridge`) proves the
+The shared domain-wall algebra (`WallRest.directed_generator`) proves the
 conditional generator R*(A+A-adjoint)+delta*beta8 = R*H(0,beta,gamma,delta/R).
 For positive R its light gap has leading value delta²/R. The directed link
 has rank-four projector support, but generator 6 fixes each E8 orbit seed
 and exchanges A with A-adjoint. Thus this local link does not descend to
 the existing covariant root family without a further directed-pair action.
+
+## Shared mass-physics ownership
+
+| Module | Canonical results | Boundary |
+| --- | --- | --- |
+| CyclicSpectrum | `cycle_spectrum`, `cycle_phases`, `cycle_phase_lower`, `cycle_gap_attained` | Generic cyclic-shift spectrum; no chosen clock or occupied mode. |
+| SectorBudget | `energy`, `lattice_time_dilation`, `rate_antitone_central`, `principal_zone_counterexample`, `sector_cKf`, `sector_response_budget` | Existing two-stream dispersion and explicit billing/response premises. KA supplies only its clock-capacity instance. |
+| WallRest | `hamiltonian_covariant`, `domainLink`, `directed_projector`, `directed_rank`, `light_eigenvalue`, `directed_generator`, `directed_seesaw_bounds` | Reuses DomainWallSpectrum, DetuningGap, WallDispersion and WallSeesaw; no E8 seeds, physical detuning or flavour link is selected. |
+
+KA imports these results. Its remaining wall theorems instantiate the actual
+E8 spin cover, root stabilizers and orbit rates; they do not duplicate the
+mass spectrum. Its directed-root covariance obstruction remains open input
+to a physical sector, not an assumption removed by this source reorganization.

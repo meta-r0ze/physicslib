@@ -48,7 +48,7 @@ EP consumes those results for identification and comparison.
 
 ## Sector necessary response
 
-- Derive the disturbance a sector must answer (cKf necessary response), its deadline and primitive response work. `SectorBudget` proves the two-stream branch identity and its central-zone trend; the full-zone trend is false. `sector_cKf` needs an explicit phase bill, while `streaming_not_turn_bill` excludes a universal turn-only bill. The generic idle minimum does not select a rest parameter; the existing classical turn minimum has zero centered rest phase.
+- Derive the disturbance a sector must answer (cKf necessary response), its deadline and primitive response work. `PMAction.SectorBudget` proves the two-stream branch identity and its central-zone trend; the full-zone trend is false. `sector_cKf` needs an explicit phase bill, while `streaming_not_turn_bill` excludes a universal turn-only bill. The generic idle minimum does not select a rest parameter; the existing classical turn minimum has zero centered rest phase.
 
 ## Disturbance inventory result
 
@@ -56,7 +56,7 @@ EP consumes those results for identification and comparison.
 
 ## Scalar-link identification
 
-- `LinkCrossing` stops at step 1: the outer wall space is shared, but KA's chirality-correlated coefficient is not a single embedded chiral domain-wall hop, even after a scalar rescaling. `domainwall_hop_map` and `kernel_current_map` give the exact existing maps. Define and admit the physical scalar-dependent fermion vertex and its payload/mode intertwiner before deriving per-key couplings, a VEV-phase formula, a Margin comparison or a response rate. `SectorLinks` fixes charge differences; it supplies no coupling matrix or event schedule. Do not identify outer-wall, gamma-chirality, beta-module and aligned-key labels by their common counts.
+- `LinkCrossing` stops at step 1: the outer wall space is shared, but KA's chirality-correlated coefficient is not a single embedded chiral domain-wall hop, even after a scalar rescaling. `domainwall_hop_map` and `PMAction.WallChiralCurrent.kernel_projector` give the exact existing maps. Define and admit the physical scalar-dependent fermion vertex and its payload/mode intertwiner before deriving per-key couplings, a VEV-phase formula, a Margin comparison or a response rate. `SectorLinks` fixes charge differences; it supplies no coupling matrix or event schedule. Do not identify outer-wall, gamma-chirality, beta-module and aligned-key labels by their common counts.
 
 ## Graded-family admission
 
