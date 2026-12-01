@@ -79,6 +79,24 @@ The [EP generation table](../PMElementaryParticles/OVERVIEW.md#generation-orbits
 adds the existing generation-specific channel placement. This is a separate
 restriction from the bare clock root and the two factors.
 
+## Reversal at rest
+
+`RestReversal.IsRestState` is a nonzero eigenvector of the homogeneous
+zero-momentum symbol. Reversal is the existing linear Pin action.
+The beta modules, gamma chirality and outer wall summands are distinct.
+
+| Test | Lean entry point | Result and scope |
+| --- | --- | --- |
+| Reversal eigenstate in one beta module | `RestReversal.rest_reversal_both_beta`, `no_single_beta` | Excluded. The existing Pin anticommutator forces both beta projections to be nonzero. This is the upstream beta-exchange fact used by EP `CatalogueSpin.reversal_exchanges`. |
+| Reversal eigenstate in one outer wall | `outer_wall_counterexample` | Allowed, even at rest. The doubled reversalMatrix acts within each outer wall. |
+| Intrinsic rest angle | `wall_phase`, `wall_relative_phase`, `invariant_rate_total` | For wallFamily and identity coin, the angle rate is 6a0+6a1+12a2. Scalar-rate reversal invariance gives a0=a1 and rate 12(a0+a2). Link ReversalCompatible alone does not impose this scalar condition (`link_reversal_does_not_fix_rates`). General families retain the matrix product in `SpinRootFamily.rest_matrix`. |
+| Zero phase forces zero rates | `cancellation_counterexample`, `positive_wrapping_counterexample` | False, with both beta and outer-wall components and vacuum eigenvalue one. Signed rates can cancel. Strictly positive rates can give a full 2π wrap. |
+| Nonzero phase needs root rates | `nonzero_phase_needs_total`, `nonzero_phase_needs_some_rate`, `on_site_phase_counterexample` | True for the explicit wall-family angle with identity coin and reference one. Not universal when the on-site path may supply wall mixing; the counterexample includes a vacuum eigenvector of that same walk. |
+| Nonzero momentum proves motion at zero rates | `nonzero_momentum_single_beta_stationary`, `nonzero_momentum_chiral_stationary`, `zero_rates_no_transport` | False. Single-beta and single-chiral eigenvectors exist at a nontrivial lattice character, but all-zero root rates leave only the on-site coin. The identity-coin walk is stationary at every momentum. A separate kinetic/crossing split is not supplied by these facts. |
+
+These tests do not select a physical vacuum, occupied mode, kinetic law or
+mass. The static-wall phase results below are a separate confinement model.
+
 ## Node registration, records and decay
 
 These APIs describe node processing with their explicit inputs. They do

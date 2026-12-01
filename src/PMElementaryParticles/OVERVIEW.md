@@ -40,6 +40,25 @@ Names below omit the library prefix when the owning library is stated.
 | Weak sign pair | PMConstants `CarrierActions.same_axis_iff`, `PacketGaugeActions.weak` | D sign-pair moves; continuous SU(2) is P, not derived. |
 | Generation cosets | `EPSpine.generation_card`, `FootprintNoGo.generation_preserved_iff` | D three nonzero keys. Key-zero steps preserve them; nonzero glue events change them. No rarity bound follows. |
 
+## Where each property comes from
+
+These sources prove facts about the stated carrier and walk. A physical
+particle still needs a mode admission and a vacuum reference.
+
+| Property | Source | Lean entry points and limit |
+| --- | --- | --- |
+| Spin | Glue class and the supplied spin lift. The class labels the carrier; the lift acts on its spin fibre. | `WalkSpinTransport.carrierLift_intertwining`, `spin_rotation_word`; `CatalogueSpin.angular_casimir`, `reversal_exchanges`. Physical mode admission remains open. |
+| Charge | Internal axis and sign set the labels, under the carrier premises. | PMConstants `CarrierRepresentation.charges_from_carriers`; EP `Catalogue.channelLabels`. A label is not an interaction rate. |
+| Generation | The glue key labels the sector. A key-preserving walk keeps it. | `EPSpine.generation_card`; PMKAutomaton `AlignedRootWalk.walk_preserves_generation`. The physical family map remains open. |
+| Occupancy | The moving amplitude carries the state. The unitary walk keeps its norm. | PMKAutomaton `SpinRootFamily.walk_unitary`; PMAction `SplitUpdate.update_population`. A physical occupancy readout is still needed. Nonzero momentum alone does not prove motion (`RestReversal.zero_rates_no_transport`). |
+| Mass | With identity coin, the crossing rates set the rest phase in the explicit wall family. Confinement also sets a wall-mode spacing. | PMKAutomaton `RestReversal.wall_phase`, `invariant_rate_total`; `WallRestPhase.one_gap_is_smallest`, `arc_gap_is_smallest`. These are conditional models, not a selected physical mass law. The on-site path and vacuum also matter. |
+
+Reversal exchanges beta modules, not the outer walls of the doubled space
+(`RestReversal.outer_wall_counterexample`). Beta and gamma chirality are
+not the same. The zero-phase counterexamples exclude a universal rule that
+zero rest phase forces zero crossing rates (`cancellation_counterexample`,
+`positive_wrapping_counterexample`).
+
 ## Catalogue
 
 `Catalogue.Object` has matter/conjugate entries and gauge-generator directions.

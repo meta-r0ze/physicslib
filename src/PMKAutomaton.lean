@@ -32,5 +32,6 @@ import PMKAutomaton.AlignedRootWalk
 
 import PMKAutomaton.AlignedSpinLift
 import PMKAutomaton.SpinRootFamily
+import PMKAutomaton.RestReversal
 
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/

@@ -16,6 +16,10 @@ EP consumes those results for identification and comparison.
 
 - Derive the maintained reflector, its width and occupied mode from a complete pillar-priced execution (`WallRestPhase.one_spectrum`, `two_wall_spectrum`). The flip walk retains a zero-phase mode. Its fundamental nonzero mode gives π radians per classical turn workload, while the homogeneous averaged Kac account gives a different phase (`one_turn_to_phase`, `averaged_kac_disagrees`). Neither the spectral gap nor the capacity maximum selects a physical generator.
 
+## Reversal and kinetic admission
+
+- Derive a physical kinetic/crossing split, occupied mode and vacuum in the full covariant family (`RestReversal.wall_phase`, `zero_rates_no_transport`). A reversal eigenvector has both beta components; this forces neither outer-wall crossing nor a nonzero rest phase. Zero phase does not select zero rates; nonzero momentum does not select motion at zero root rates.
+
 ## Registration and records
 
 - Match receiver fields and requests to an amplitude readout and its retained-record contract (`RingReceiver.tick`, `Measurement.born`, `CoherentComparisonRepair.uncompute`).
