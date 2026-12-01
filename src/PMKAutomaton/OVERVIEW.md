@@ -79,6 +79,62 @@ The [EP generation table](../PMElementaryParticles/OVERVIEW.md#generation-orbits
 adds the existing generation-specific channel placement. This is a separate
 restriction from the bare clock root and the two factors.
 
+## Generation breaking by the clock
+
+`GenerationClock` uses the raw aligned keys. EP's `TrialityWalk.key_index_table`
+links them to `GluedExcursions.generationAt` in the order below. The full
+reading is `ClockRing.clockReading`; it uses both `cu` and `cv`. The key of
+`cu` is (0,1), while `cv` has key zero; both vectors read zero on the clock
+(`plane_key_table`). Fixing two independent glue classes is thus not the
+reason the full plane separates the keys.
+
+| Key (EP index) | Stabilizer in G₊ | Root-group orbit size | Full-reading orbit size | Root counts at readings (+1, −1, 0) |
+| --- | --- | --- | --- | --- |
+| (0,1) (0) | All G₊ | 1 | 1 | (7,7,2) |
+| (1,0) (1) | Kernel of `generationHom false` | 2 | 1 | (4,4,8) |
+| (1,1) (2) | Kernel of `generationHom false` | 2 | 1 | (4,4,0) |
+
+`stabilizer_clock`, `stabilizer_other` and `reading_stabilizer` give the
+actual subgroups. The kernel can still move lattice vectors. These are not
+claims that those stabilizers contain only one lattice map. Each key is
+fixed by the subgroup that fixes `cu` and `cv` pointwise (`plane_fixes_keys`,
+`plane_stabilizer`). The full-reading subgroup also fixes every key
+(`reading_fixes_keys`). This follows from histogram preservation for every
+representative, not just failure of the displayed swap.
+
+`breaking_chain` proves 3 → 1+2 → 1+1+1. The first 3 is the orbit under all
+permutations of the three keys. G₊ is already the clock-root stabilizer;
+this theorem does not add an ambient physical triality symmetry. The raw
+orbit sizes separate the clock key from the pair. Full-reading orbit sizes
+separate none. The reading histograms, and even their silent counts 2, 8, 0,
+separate all three (`histogram_table`, `silent_separates`). Raw root counts
+are 64 at each key. No one invariant is selected as a physical cost.
+
+| Natural invariant | Values in key order (0,1), (1,0), (1,1) | Separation |
+| --- | --- | --- |
+| G₊ key-orbit size | 1, 2, 2 | Clock key versus pair |
+| Full-reading key-orbit size | 1, 1, 1 | None |
+| Raw coset root count | 64, 64, 64 | None |
+| +1 count (also −1 count) | 7, 4, 4 | Clock key versus pair |
+| Silent count | 2, 8, 0 | All three |
+| (+1, −1, 0) histogram | (7,7,2), (4,4,8), (4,4,0) | All three |
+
+These values follow from the fixed geometry. No theorem chooses one of them
+as the physical re-sync price, or gives a rule for weighting the histogram.
+
+The zero-rate family has the identity rest symbol at all keys, including
+the two keys not fixed separately by G₊ (`zero_rate_at_every_key`,
+`zero_case_not_exclusive`, `zero_rate_refresh`). The latter proves zero
+total crossing angle and return after 43 ticks. Thus geometry alone does not require a positive
+re-sync rate. A visit once per refresh and its action price remain open.
+Flavor `GenerationPersistence.persistence_selects_balanced` requires a
+bounded-backlog premise and selects balance, not positive traffic.
+`GenerationLink` supplies its cost symmetry; `GenerationBreaking` treats
+the reference exchange. Keep that exchange distinct from the raw clock
+exchange: `ExchangeConventions.reference_transport`, `exchanges_distinct`.
+EP `TrialityWalk.reference_ray_fixes_generations` already proves the
+separate result for a retained reference ray.
+
 ## Phase units, capacity and line counts
 
 One event is defined as one radian of rest phase per refresh (Δ ticks).

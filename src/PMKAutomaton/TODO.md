@@ -24,6 +24,10 @@ EP consumes those results for identification and comparison.
 
 - Identify the occupied independent phase-carrying lines of each physical sector and justify their real-phase additivity (`LineCount.sector_needs_lines`). The 12 geometric update lines, 32 raw root lines per nonzero key and 16 supplied chiral channels are different inventories. None is yet a derived occupied line count per generation.
 
+## Generation clock admission
+
+- Derive a once-per-refresh re-sync obligation, its execution and action price, if the pillars require it (`GenerationClock.zero_rate_at_every_key`). The clock-reading histograms distinguish all three keys and the full-reading subgroup fixes them all; neither result selects a positive rate, a cost functional or a mass order. Reuse the existing flavor balance and reference-exchange results without identifying their exchange with the raw clock exchange.
+
 ## Registration and records
 
 - Match receiver fields and requests to an amplitude readout and its retained-record contract (`RingReceiver.tick`, `Measurement.born`, `CoherentComparisonRepair.uncompute`).
