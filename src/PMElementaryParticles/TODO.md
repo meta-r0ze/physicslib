@@ -4,7 +4,7 @@
 - Determine whether up-type needs its own flip or orientation. `SectorLinks.links_iff_yukawa` permits the conjugate up-type link; its effect on the typed event law is open.
 - Derive the first generation's next-order mass beyond the exactly singular first-order Economy operator.
 
-- carriers kappa per (class, wall, type) from the reference background. Derive physical admission of the separate TypedModes factor, the common-incidence light-operator identification, carrier/crossing rates and the per-type pricing/flip law. Shared flip compatibility requires equal cycle products; the conditional Economy theorem does not supply these inputs.
+- carriers kappa per (class, wall, type) from the reference background. Derive physical admission of the separate TypedModes factor, the common-incidence light-operator identification, carrier/crossing rates and the per-type pricing/flip law. Shared flip compatibility requires equal cycle products. Derive the internal-read execution, compatible carrier realizations and common non-read bills needed by KA `FlipReadPricing.type_spectrum_selection`; its conditional read minimum does not supply these inputs.
 
 
 The catalogue is conditional on [SCOPE](../../SCOPE.md#named-premises).

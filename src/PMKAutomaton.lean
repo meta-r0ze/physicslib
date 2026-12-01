@@ -55,3 +55,5 @@ import PMKAutomaton.TypedModes
 import PMKAutomaton.SharedFlip
 
 import PMKAutomaton.LightSpectrum
+
+import PMKAutomaton.FlipReadPricing

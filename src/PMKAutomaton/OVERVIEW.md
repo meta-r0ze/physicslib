@@ -653,3 +653,18 @@ coherent stationary pricing contract, carrier symmetry and per-type orientation.
 Crossing normalization must be held fixed for a common physical mass conversion.
 
 Forward t and 1/t have the same delta-normalized invariant pair (`LightSpectrum.reciprocal_normalized_invariants`). A large-t ratio fit does not select a carrier-ratio branch.
+
+## Flip schedules priced by reads
+
+| Question | Result | Lean entry point and contract |
+| --- | --- | --- |
+| Read price | An occurring read has positive price with positive occurrence probability and unit toll. No rate is set here. | KA `FlipReadPricing.positive_read_price`; PMAction `PersistenceSelection.event_price_pos`. The same execution-count rule underlies PMConstants `VevEntry.economy_one_insertion`. |
+| Shared implementation | An accessible shared schedule is strictly cheaper than a nonempty conditioned-read schedule when their non-read bill is the same. | `shared_strictly_cheaper`. A zero-event schedule has no strict read saving. The internal read execution is a pricing contract, not inferred from a diagonal operator. |
+| Exact conditioned types | For the exact target spectra and a supplied shared flip, the minimum reads each incompatible type-event once and reads no compatible type-event. | `LightSpectrum.Compatible`, `spectrumRequired`, `type_spectrum_selection`. Requires independent replacement/admission of the same-spectrum implementations and a common non-read bill. |
+| Economy | Positive survival hazard selects exactly that read minimum. | `persistence_selects_reads`; reuse `RefreshSchedule.strict_if_extra` and `PersistenceSelection.survival_strictAnti`. |
+| Limits | Positive read price alone does not order different non-read bills. | `total_cost_threshold`, `other_cost_counterexample`. Spectrum feasibility, carriers, event slots and other costs remain inputs. |
+| Colour | Controls must have equal weights along each colour orbit. This does not force a common lepton/colour or up/down flip. | `colour_control_iff`, reusing PMConstants `ColourWallCrossing.weighted_equivariant_iff`. |
+
+The conjugate up-type link (`SectorLinks.standard_links`) may require a different
+flip or orientation. This is an open event-law question, not a conclusion of the
+read-count selection theorem.
