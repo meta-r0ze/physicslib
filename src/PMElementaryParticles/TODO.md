@@ -10,7 +10,7 @@ and the [node-machine interface](../PMKAutomaton/TODO.md#node-machine-roadmap).
 - Certify the finite scalar kernel, full character labels, vector restriction and physical mode admission (`CatalogueSpin.positive_word_irreducible`, `restriction_intertwines`, `angular_casimir`).
 - Identify photon helicities and physical W/Z/gluon polarization spaces; generator dimensions do not count polarizations (`CatalogueGauge.colourCoordinatesEquiv`, `weakCoordinatesEquiv`).
 - Admit a scalar Higgs mode and its spin action into the catalogue (`PMConstants.Values.higgsMass`; no EP scalar-mode bridge).
-- Derive the physical generation-to-family map after sector spectra; the differing reference/clock transports are certified in PMFlavor (`TrialityWalk.key_index_table`, `ExchangeConventions.reference_transport`).
+- Derive the physical generation-to-family map after sector spectra; the certified index bijections and the two balanced root-only survivors do not select it (`GenerationIndexBridge.table`, KA `GenerationIndex.no_unique_root_survivor`); the differing reference/clock transports are certified in PMFlavor (`TrialityWalk.key_index_table`, `ExchangeConventions.reference_transport`).
 
 ## Persistence filter
 

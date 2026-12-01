@@ -121,6 +121,7 @@ import PMElementaryParticles.NoGo
 import PMElementaryParticles.LineCapacity
 
 import PMElementaryParticles.TrialityWalk
+import PMElementaryParticles.GenerationIndexBridge
 
 import PMElementaryParticles.GeneratorConstraintBoundary
 

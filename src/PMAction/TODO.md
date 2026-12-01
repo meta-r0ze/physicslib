@@ -57,4 +57,4 @@ external calculation awaiting formal verification. Each current theorem states i
 `CommonResponse.bookedCapacity` adds capacity times registration weight over a supplied visit set. The physical resources, local valuations and visits still need to come from a complete recurring execution. The [EP occupancy-cost TODO](../PMElementaryParticles/TODO.md#identification) tracks that construction.
 
 - **Single crossing at a fixed class.** Whether `GenerationOrientation.single_crossing_unequal`
-  is a physical move.
+  is a physical move. KA `GenerationIndex` separates root-only conservation from the on-site wall hop; its support constraints do not select a unique physical generation readout.

@@ -42,5 +42,6 @@ import PMKAutomaton.GradedWalls
 import PMKAutomaton.WallBridge
 import PMKAutomaton.CoinWall
 import PMKAutomaton.WilsonRoots
+import PMKAutomaton.GenerationIndex
 
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/

@@ -332,6 +332,58 @@ claim about the logarithm of an arbitrary ordered unitary tick.
 | 4: corners | `corner_values`, `corner_gap`, `standard_twin_gap`, `silent_corner_counterexample`, `zero_rates_corner_counterexample` | For n pi components, delta = -4(a0+a1)n-8a2 n(3-n). If a0+a1>0 and a2>=0, every nonzero corner has gap at least lightGap(4(a0+a1))>0. Silent-only rates leave the all-pi corner ungapped. |
 | 5: labels | `walk_preserves_keys`, `wilson_zero_not_reference`; PMAction `OtherWallFlipEvent.offset_zero_mode_iff` | Singularity of the separate cyclic light matrix does not supply its KA/EP mode map. The explicit Wilson zero mode is on the first wall with positive gamma chirality and is not the reference background. This is not an Economy-mode classification. The Economy mode's generation key and charge are undetermined by this bridge. Its reference-wall factorization has zero detuning on one wall, unlike the equal scalar detunings here; delta_O is not identified with W-m0. EP `GappedGluedCrossing` and `ChargedInsertion` give conditional label/control models, not that missing intertwiner. |
 
+## Generation index
+
+The three-element index sets have certified bijections. They are not the same
+state label. The table follows the existing EP placement, not a mass order.
+
+| EP index | KA glue key | Omitted native class index | Occupied native class indices | Placed native class labels |
+| --- | --- | --- | --- | --- |
+| 0 | (0,1) | 2 | {0,1} | {1,2} |
+| 1 | (1,0) | 0 | {1,2} | {2,3} |
+| 2 | (1,1) | 1 | {0,2} | {1,3} |
+
+`GenerationIndex.index_table`, `index_bijections` and EP
+`GenerationIndexBridge.table` join the existing tables. The internal-key map
+of a native carrier class c is key(c+1) (`carrier_key_table`). Only the omitted
+class has the packet key (`occupied_key_ne_packet`). Each actual carrier occurs
+in two packet modes (`carrier_has_two_packets`); the index bijections do not
+remove that distinction. The separate channel-placement root-key conversion
+must not be substituted for this internal-class readout.
+
+| Candidate | C1: three | C2: ordered roots | C3: wall hop changes it | C4: fixed reference label | Full Hamiltonian conserved? |
+| --- | --- | --- | --- | --- | --- |
+| KA key alone | Yes | Yes, including address transport | No | 1 in the supplied reference inventory | Yes |
+| Carrier class alone | Yes | Yes in the class-sector support test; native operators are class diagonal | No | 0 | Yes |
+| Wall/class incidence | Yes | Yes | Yes | 1 | No |
+| Opposite balanced convention | Yes | Yes | Yes | 2 | No |
+
+The support tests use supplied key/class sectors and ReferenceDetuning's actual
+spin state. The reference internal key is a component-class readout, not a
+proved occupied-packet generation. These tests admit no physical
+carrier/spin/address intertwiner.
+`root_survivors` and `no_unique_root_survivor` give two root-only survivors;
+`balanced_choices` and `wall_exchange_symmetry` relate the conventions by wall
+names. `kinetic_tick_preserves` checks the complete ordered root tick, while
+`full_tick_preserves_iff_coin` states the exact boundary at the on-site coin.
+`no_unique_tick_survivor` holds for every full tick matrix: the two incidence
+readouts pass or fail together. `full_hamiltonian_preserves_iff` and `no_full_survivor` show that including the
+wall hop in conservation leaves no candidate satisfying C3. The constraints
+therefore select no unique physical index. Step 3 stops: no Economy zero mode
+is relabelled as reference background or charged lepton. EP `retained_reference`
+reuses the existing fixed-key-action theorem; `same_generation_different_charge`
+shows that a generation coordinate alone cannot choose catalogue charge.
+
+| Rate / isotropy test | Exact result | Lean entry point |
+| --- | --- | --- |
+| Nonzero-corner gaps | B, B+2a2, B+4a2 must all be nonzero, B=a0+a1. On B>=0,a2>=0 this is B>0. Negative axial rates refute the unrestricted positive-rate iff. | `corner_gap_exact`, `corner_gap_nonnegative`, `signed_rate_counterexample` |
+| Reversal and unit speed | a0=a1; v=1 means 2B+4sqrt(2)a2=1. | `reversal_constraint`, `unit_speed_constraint` |
+| Dirac cubic jet | sqrt(2)a2=B; with reversal a2=sqrt(2)a0. | `dirac3_formula`, `sine_jet`, `dirac_isotropic_iff`, `reversal_ratios` |
+| Wilson quartic jet | 2a2=B; with reversal a2=a0. | `wilson4_formula`, `cosine_jet`, `wilson_isotropic_iff` |
+| Both operator parts | Only B=a2=0; impossible at unit speed. | `simultaneous_isotropy`, `unit_speed_not_simultaneously_isotropic` |
+| Leading light dispersion at the Wilson point | The mass term is order eight; quartic isotropy needs only the Dirac condition. The conditional unit-speed witness is (1/12,1/12,sqrt(2)/12), not a selected law. | `wilson_mass_ray_order_eight`, `kinetic4_isotropic_iff`, `wilson_point_light_isotropy`, `unit_dirac_witness` |
+| Massive nonradial quartic jet | 8v(B-sqrt(2)a2)+G(delta)(2a2-B)=0, with G(delta)=2 lightGap(delta) delta/sqrt(delta²+1/4). Detuning remains free. | `light_jet_isotropy_iff` |
+
 ## Phase units, capacity and line counts
 
 One event is defined as one radian of rest phase per refresh (Δ ticks).
