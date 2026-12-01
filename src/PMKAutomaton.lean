@@ -53,3 +53,5 @@ import PMKAutomaton.SectorCharge
 import PMKAutomaton.TypedModes
 
 import PMKAutomaton.SharedFlip
+
+import PMKAutomaton.LightSpectrum

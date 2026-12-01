@@ -1,5 +1,9 @@
 # PMElementaryParticles — open work
 
+- Derive what fixes t per type in the admitted light operator. The spectrum and its hierarchy laws do not select the carrier ratio.
+- Determine whether up-type needs its own flip or orientation. `SectorLinks.links_iff_yukawa` permits the conjugate up-type link; its effect on the typed event law is open.
+- Derive the first generation's next-order mass beyond the exactly singular first-order Economy operator.
+
 - carriers kappa per (class, wall, type) from the reference background. Derive physical admission of the separate TypedModes factor, the common-incidence light-operator identification, carrier/crossing rates and the per-type pricing/flip law. Shared flip compatibility requires equal cycle products; the conditional Economy theorem does not supply these inputs.
 
 

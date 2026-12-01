@@ -636,3 +636,20 @@ negative-control conflict proof; `TypedModesBridge` imports that record indirect
 The counterprofile does not select the physical event law. The open input is
 whether primitive attempts must be species blind, or how type-conditioned
 controls are admitted and priced. Charge conservation alone cannot supply it.
+
+## Per-type light spectrum
+
+| Test | Checked result | Lean source and limits |
+| --- | --- | --- |
+| Forward spectrum | Zero lightest mass. The two remaining masses have product k^4 t^2 (t^4+t^2+1) and squared sum k^4 (t^8+2t^6+2t^2+1). | KA `LightSpectrum.scaled_invariants`, `plus_masses`, `plus_characteristic`, `plus_spectrum`; existing PMAction `DetunedWire.detunedWireOperator`. |
+| Phase and root branch | Carrier phases and cube-root branches do not change the squared spectrum. | `phase_independent`, `cube_root_norm`. Equal carrier norms, swap/exchange order and Economy resonance are stated hypotheses; no reality premise is needed. |
+| Forward bounds | For t >= 2, m2/|delta|^2 lies in [1,1+1/t^2]. The error of m3/|delta|^2 from t^2+1 lies in [-1/t^2,0]. Both errors vanish. | `plus_bounds`, `plus_small_limit`, `plus_large_error_limit`. |
+| Same-order reverse | The proposed exact m3=|delta|^2(t^4+1/2) is false. The exact spectrum has trace k^4(t^12+t^8+2t^2+2) and product of squared masses k^8(t^14+2t^12+2t^10+t^8+t^4+t^2+1). | `reversed_exact_counterexample`, `reverse_characteristic`, `reverse_masses`. The t=2 witness satisfies resonance. |
+| Hierarchy | The forward mass ratio grows as t^2; the same-order reverse ratio grows as t^5. In reverse, m2*t/|delta|^2 and m3/(|delta|^2*t^4) tend to one. | `reverse_bounds`, `reverse_small_limit`, `reverse_large_limit`, `hierarchy_laws`. Whole-word transpose is a different operation. |
+| Conditional universality | With one supplied flip, forward types have second masses within the stated bounds of the same |delta|^2. | `SpeciesBlindFlip`, `conditional_universality`. `SharedFlip` shows that type/charge conservation does not supply this premise. |
+
+The first-order spectrum still needs its physical mode map (`SameIncidence`),
+coherent stationary pricing contract, carrier symmetry and per-type orientation.
+Crossing normalization must be held fixed for a common physical mass conversion.
+
+Forward t and 1/t have the same delta-normalized invariant pair (`LightSpectrum.reciprocal_normalized_invariants`). A large-t ratio fit does not select a carrier-ratio branch.

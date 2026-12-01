@@ -1,5 +1,9 @@
 # PMKAutomaton — open work
 
+- Derive what fixes t per type in the admitted light operator. The spectrum and its hierarchy laws do not select the carrier ratio.
+- Determine whether up-type needs its own flip or orientation. `SectorLinks.links_iff_yukawa` permits the conjugate up-type link; its effect on the typed event law is open.
+- Derive the first generation's next-order mass beyond the exactly singular first-order Economy operator.
+
 - carriers kappa per (class, wall, type) from the reference background. Derive physical admission of the separate TypedModes factor, the common-incidence light-operator identification, carrier/crossing rates and the per-type pricing/flip law. Derive a species-blind primitive attempt law, or price/exclude type-conditioned beta controls: KA `SharedFlip.not_type_blind` permits unequal admissible rates while preserving charge and reference-wall stationarity. Shared flip compatibility requires equal cycle products; tensor placement and the conditional Economy theorem do not supply that premise.
 
 - retire the internal-axis Dirac placement in favour of TypedModes. Migrate the complete grep inventory in [KA OVERVIEW](../PMKAutomaton/OVERVIEW.md#internal-axis-dirac-retirement-inventory), including the retained conflict record. Keep the old modules until their consumers and readout contracts have been replaced.
