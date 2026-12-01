@@ -35,5 +35,6 @@ import PMKAutomaton.SpinRootFamily
 import PMKAutomaton.RestReversal
 import PMKAutomaton.LineCount
 import PMKAutomaton.GenerationClock
+import PMKAutomaton.SectorBudget
 
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/

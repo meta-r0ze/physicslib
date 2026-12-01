@@ -68,6 +68,7 @@ globs = [
   "PMKAutomaton.RingReceiver",
   "PMKAutomaton.RootClockCalibration",
   "PMKAutomaton.RootCollisionRoutes",
+  "PMKAutomaton.SectorBudget",
   "PMKAutomaton.SpinRootFamily",
   "PMKAutomaton.TwoSiteHandoff",
   "PMKAutomaton.Values",

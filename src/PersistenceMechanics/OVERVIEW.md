@@ -82,3 +82,16 @@ construction added no general rule definitions; `PMElementaryParticles.NoGo` kee
 `CapacityPartitioning.bounded_queue_iff` proves equivalence of the queue and absolute
 backlog forms, retaining the nonnegative initial queue. `queue_absolute_bound` converts
 queue hypotheses for the canonical zero-drift and service-balance proofs.
+
+## Operational budgets and clocks
+
+| Module | Inputs | Result and limit |
+| --- | --- | --- |
+| `OperationalClock` | Toll c, work K, update flux f and a supplied budget | Demand D = cKf; positive c and K give f ≤ Dmax/(cK). `service_budget` reuses `WorkSelection.capacity_bound`. `tickCount` is the real constant-flux count fT; `relative_clocks` compares rates over one common nonzero interval. |
+| Necessary response | Constant fluid arrivals λ; one unit per update; bounded conserved queue; next-tick service with worst-case gap ≤ d | `response_service` reuses `Service.persistent_cycle_service`. For λ,d > 0, `necessary_response` and `minimum_response` derive and attain f_min = max(λ,1/d). `necessary_response_positive` derives a positive floor and deadline positivity; `response_budget` gives its resource floor. `response_batch_fits` checks batch capacity. Arbitrary bursts are outside this model. |
+| No disturbance | No arrivals and no other maintenance duty | `no_disturbance` admits f=0; `idle_minimum` gives zero cost at every K. Positive workload is not forced by the budget alone. |
+| Parent account | Complete, disjoint subsystem accounts, with interface work assigned | `parent_cost`, `shared_parent` sum costs and factor common toll/rate. See `Accounting.aggregate_is_work_weighted` and `CapacityPartitioning.global_budget`. `effective_width` reuses `EffectiveAction.width`; coherent phase is a separate input. |
+
+A mean traffic rate alone gives no deadline guarantee. The clock-gap rule,
+constant arrival model and one-unit update capacity are explicit premises.
+Applications must derive the actual threat, deadline, required work and toll.

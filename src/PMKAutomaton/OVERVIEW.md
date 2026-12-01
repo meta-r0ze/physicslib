@@ -135,6 +135,28 @@ exchange: `ExchangeConventions.reference_transport`, `exchanges_distinct`.
 EP `TrialityWalk.reference_ray_fixes_generations` already proves the
 separate result for a retained reference ray.
 
+## Sector cKf
+
+The clock identity below is for the existing two-stream comparator. Its
+centered principal phase is E = arccos(cos m cos k), with m=x/2. This does
+not give the dispersion of every aligned root-link family member.
+
+| Claim | Checked result | Scope or open input |
+| --- | --- | --- |
+| Dispersion and velocity | `SectorBudget.certified_dispersion`, `energy_hasDerivAt`, `velocity_identity` | Reuses `TwoStreamDispersion.M_eigenvalue_plus`. For sin E ≠ 0, v = cos m sin k / sin E and 1−v² = sin²m/sin²E. |
+| Lattice time dilation | `lattice_time_dilation`, `rate_at_rest`, `dilation_absolute` | For 0<m<π, the defined internal rate sin m/sin E equals √(1−v²), and is one at k=0. Without a sign branch, the square root is the absolute rate. This does not select an operational tick flux. |
+| Momentum trend | `rate_antitone_abs`, `principal_zone_counterexample` | For 0<m<π/2 the rate strictly decreases with \|k\| up to π/2 (`rate_strict_abs`); at m=π/2 it is flat (`maximal_rest_flat`). Global decrease across the principal zone is false: at m=π/6 the rate is 1/2 at k=π/2 and one at k=π. |
+| Phase capacity | `phase_budget`, `energy_budget` | `AlignedRestPhase.line_phase_bound` gives π per tick on one line. This is a one-line principal-phase limit, not a dissipation law. Two additive lines can exceed it (`two_lines_exceed_one_line`). |
+| Supplied phase bill | `sector_cKf`, `sector_tradeoff`, `sector_response_budget`, `refresh_bill` | E=cKf must be supplied. K turns per refresh at frequency 1/43 fit π per tick iff cK≤πΔ. Neither the toll nor equality of turn cost and phase is derived. |
+| Streaming counterexample | `streaming_not_turn_bill` | At m=0, k=π/2, the centered phase is π/2 while the turn-only bill with K=0 is zero. A move-or-turn account must include moves in K. |
+| No disturbance | `no_disturbance_idle`, `idle_does_not_select_work`, `idle_nonzero_rest_parameter`, `no_disturbance_turn_minimum` | Generic cKf admits idle rate zero for every K. Only the supplied classical turn account, with positive opportunity counts, selects p=0 and hence zero centered rest phase, using `GeneratorSelection.most_persistent_iff_zero`. |
+
+The disturbance a sector must answer is an open input. Once it is known,
+`OperationalClock.minimum_response` gives a necessary response rate in its
+stated queue/deadline model. The primitive response work, phase billing,
+occupied state and tick calibration must also be derived. No required
+aligned-substrate disturbance is chosen here.
+
 ## Phase units, capacity and line counts
 
 One event is defined as one radian of rest phase per refresh (Δ ticks).

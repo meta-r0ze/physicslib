@@ -45,3 +45,7 @@ EP consumes those results for identification and comparison.
 - Identify export ownership, disposal and return connections (`BoundaryErasure.policy_cycle_counts_booked_exports`).
 - Derive the occupied reference and loaded seed at each renewal visit (`OddReferenceSource.odd_seed_train_restores`).
 - Derive disturbances and tolerance for the occupied orbit (`OpenHandoff.acceptance_iff_supply`).
+
+## Sector necessary response
+
+- Derive the disturbance a sector must answer (cKf necessary response), its deadline and primitive response work. `SectorBudget` proves the two-stream branch identity and its central-zone trend; the full-zone trend is false. `sector_cKf` needs an explicit phase bill, while `streaming_not_turn_bill` excludes a universal turn-only bill. The generic idle minimum does not select a rest parameter; the existing classical turn minimum has zero centered rest phase.

@@ -10,7 +10,7 @@ external calculation awaiting formal verification. Each current theorem states i
 
 ## Scope premises
 
-- **Physical generator selection.** Derive an operational-action rate for each admitted native execution at fixed required workload per sector and tick calibration. Downstream KA `RestWorkload` proves workload × width ≥ Δ for returning native and timed classical orbits, with no width cutoff. The static-marker family is sharp at every width; one retained marker attains average one without a supplied phase. This does not select a physical width, amplitude execution, sector workload, generator or tick calibration. Marker maintenance must be derived and priced by the pillars, not assumed; the unrestricted zero-profile diagnostic remains valid (`GeneratorSelection.most_persistent_iff_zero`).
+- **The disturbance a sector must answer (cKf necessary response).** Derive the threat, deadline, primitive response work and operational-action bill for each admitted sector. `PersistenceMechanics.OperationalClock.minimum_response` derives max(λ,1/d) in its explicit constant-fluid, next-tick model; no disturbance permits zero update rate. Downstream KA `SectorBudget` proves the conditional two-stream clock law and shows that a turn-only bill misses moving phase. The phase-to-cKf billing equality, maintained reflectors, occupied state and tick calibration remain open. The supplied classical account still has its zero-profile optimum (`GeneratorSelection.most_persistent_iff_zero`).
 
 - **Native admission.** Instantiate the root-kernel envelope with physical invariant features, the clock/reference symmetry representation and a required occupied configuration (`GeneratorConstraints.Data`, `Admissible`; downstream `GeneratorConstraintBoundary`).
 
