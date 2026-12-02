@@ -1,6 +1,6 @@
 # PMAction — open work
 
-- Derive what fixes t per type in the admitted light operator. The spectrum and its hierarchy laws do not select the carrier ratio.
+- derive K/k (approximately 64 or 1/64) for leptons. These are comparison targets, not selected Lean values. Admit the class/wall-resolved carrier event and clock map; determine the physical branch.
 - Determine whether up-type needs its own flip or orientation. `SectorLinks.links_iff_yukawa` permits the conjugate up-type link; its effect on the typed event law is open.
 - Derive the first generation's next-order mass beyond the exactly singular first-order Economy operator.
 

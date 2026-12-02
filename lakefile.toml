@@ -68,6 +68,7 @@ globs = [
   "PMKAutomaton.TypedModes",
   "PMKAutomaton.SharedFlip",
   "PMKAutomaton.LightSpectrum",
+  "PMKAutomaton.CarrierRatio",
   "PMKAutomaton.FlipReadPricing",
   "PMKAutomaton.GradedWalls",
   "PMKAutomaton.WallBridge",

@@ -2,40 +2,14 @@ import PMAction.KronReduction
 import PMAction.ReferenceWallFactorization
 
 /-!
-**Status (2026-11).** The in-cycle/node split used below (`ExchangeAxis.vector_free`, `spinor_touch`)
-applies the protocols' lepton-axis rule to wire carriers. Redone on the wire, the split comes
-from the reference's class, not its axis: its stationarity forbids direct exchange into or out of
-that class on its wall (`ReferenceClassHop`), so the label-`v` generation has the direct insertion
-and the other two need a reference-restoring process. `ReferenceNode` counts its legs from the
-occupied carrier modes: every restoring move involves exactly two classes, so it is the two-leg series
-below, `k/K = α/2`; the spectator ports are free by Toll/Economy (`PersistenceSelections` (1)).
-
-# The node amplitude: a spinor-class carrier is `α/2` of the vector edge
-
-`ReferenceWallFactorization`: every charged sector's light mass is `D_R (δ_O + cyc κ_O)`, and the light
-carriers are spinor class with one magnitude `k` on both walls (one leg weight on both walls,
-`PMConstants.HandoffAdmittance.closure_one_price`; the repair adds only a sign). This module fixes
-their node admittance ratio. Reading that ratio as Hamiltonian rates requires an event-duration
-and update law in the same clock units (`CertainTransferRate`).
-
-* The vector carrier is an in-cycle exchange (`ExchangeAxis.vector_free`): a gauge-repairable cycle
-  event, which passes with certainty. Transmission is admittance normalized so a certain channel has
-  admittance `1` (`HandoffAdmittance.transmission_of_linear`), so `K = 1`.
-* The spinor carrier must cross the reference node (`ExchangeAxis.spinor_touch`): leg, node, leg,
-  each leg of admittance `α` (`HandoffAdmittance.handoff_is_alpha`). The link conserves what it
-  carries, so eliminating the node is Kron reduction (`PMAction.KronReduction.kron_two`): the two legs act in
-  series.
-* `node_series`, `node_kron`: so `k = 1/(1/α + 1/α) = α/2`, and `k/K = α/2`
-  (`node_amplitude_value`: `1/(2Z)` with `Z = α⁻¹`).
-
-The mass carrier stays on its wall, so no lead boundary enters. The CKM transfer between
-generations does add one (`KronSeries.vub_from_kron`: the unit boundary `1/π` in series), so the
-same node amplitude sets `|V_ub|` only with that boundary added.
-
-The equations here concern event transmission and admittance (`HandoffAdmittance`).
-The series calculation uses a Laplacian link (conservation, `KronSeries`) and the
-in-cycle normalization uses certain transmission. How each protocol uses the wire
-is work in `PMElementaryParticles`.
+# Conditional equal-leg node admittance
+`node_series`, `node_kron` and `node_amplitude_value` prove scalar equal-leg
+network identities. A floating two-leg network has admittance alpha/2. Reading
+that as kappa/K requires a direct-edge normalization, an admitted restoring
+process, its boundary condition, and a common event-duration and update law.
+None is selected by the scalar identity. `ReferenceNodeBoundary` distinguishes
+floating from clamped ports. KA CarrierRatio reports both accounts without
+identifying either admittance with a Hamiltonian carrier rate.
 -/
 
 namespace PMAction.NodeAmplitude

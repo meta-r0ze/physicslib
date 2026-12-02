@@ -729,3 +729,14 @@ read-count selection theorem.
 | --- | --- | --- |
 | KA `Values.lightPlusTraceQ`, `lightPlusProductQ`, `lightReverseTraceQ`, `lightReverseProductSqQ` | Exact rational evaluations of the proved invariant formulas. `light_invariants_degree` certifies their interpolation degree. | No fitted ratio or measured input is in these values. |
 | [e8p inverse report](../../tools/e8p/LightSpectrumComparison.md) | Per-type inverse ratios, both orientations, reciprocal forward branches and the conditional shared-flip comparison. | Comparison only. Cross-sector interpretation needs common scale, scheme, mass conversion and crossing normalization. Carrier ratios and per-type orientation remain open. |
+
+## Carrier ratio and reference accounts
+
+KA `CarrierRatio.economy_ratio` gives t cubed equal to the heavy/small carrier
+magnitude ratio; `economy_real_ratio` gives K/k under nonnegative-real K. The
+forward ratio has reciprocal branches (`reciprocal_spectrum_ratio`). The reversed
+operator does not share this identity (`reverse_reciprocal_invariants_differ`).
+The [KA inventory](../PMKAutomaton/OVERVIEW.md#carrier-ratio-what-the-tree-supplies)
+lists supplied amplitudes, coordinate counts, and boundary-conditioned admittances.
+None selects the physical carrier ratio without a class/wall-resolved event and
+clock map. Koide still needs its named GenerationRecord premise.

@@ -636,3 +636,53 @@ read-count selection theorem.
 | --- | --- | --- |
 | KA `Values.lightPlusTraceQ`, `lightPlusProductQ`, `lightReverseTraceQ`, `lightReverseProductSqQ` | Exact rational evaluations of the proved invariant formulas. `light_invariants_degree` certifies their interpolation degree. | No fitted ratio or measured input is in these values. |
 | [e8p inverse report](../../tools/e8p/LightSpectrumComparison.md) | Per-type inverse ratios, both orientations, reciprocal forward branches and the conditional shared-flip comparison. | Comparison only. Cross-sector interpretation needs common scale, scheme, mass conversion and crossing normalization. Carrier ratios and per-type orientation remain open. |
+
+## Carrier ratio: what the tree supplies
+
+For one type, Economy and equal small-carrier norms give
+`t^3 = ‖K‖/k` (`CarrierRatio.economy_ratio`). For nonnegative real K this is
+`K/k` (`economy_real_ratio`). The forward mass ratio is unchanged by reciprocal
+t (`reciprocal_spectrum_ratio`); all masses scale together by `t^(-4)`.
+The reversed operator has different reciprocal invariants
+(`reverse_reciprocal_invariants_differ`). A class/wall-resolved carrier norm,
+or a separately calibrated carrier scale and detuning, would tag the branch.
+The mass ratio alone supplies neither datum.
+
+The reference is the vector-class internal `(2,0,0,0)`, on internal axis zero.
+The following inventory separates amplitude laws from counts and conditional
+accounts. None selects a positive finite carrier ratio on its own.
+
+| Existing object | Supplied or proved content | Consequence for K/k |
+| --- | --- | --- |
+| `ReferenceAxis`; EP `TrialityWalk.internal_classes` | Reserved internal axis zero; reference has vector class. | None: a label is not an amplitude. |
+| `ReferenceDetuning.stationary_iff` | A stationary reference has zero reference-wall detuning. | None: the other detuning and carriers are free. |
+| `PersistentBackground.persistent_background`, `NativeReferenceBackground.stationary_iff` | Stationary fields are uniform for the supplied update; common value remains free. | No class-dependent carrier law. |
+| `ReferenceEconomy.servedCount`, `economy_selects_lepton` | Served gauge-index counts Q/u/d/L/e/nu are 3/2/2/2/1/0; colour-unbroken allocation is a named restriction. | Type allocation; no per-glue-class amplitude. |
+| `ReferenceFrames.payload_count` | N minus the number of reserved slots, under its register contract. | Capacity, not a carrier ratio. |
+| `ClassAdmission.all_classes_admitted`, `GenerationVacuumChoice.unbroken_class_freedom` | All three class copies of a supplied common spacetime generator; arbitrary class superpositions. | Symmetric copies, with no selected occupations or inter-class rates. |
+| `CarrierEvents.carrier_card`, `active_card`, `uniform_activation` | Eight internal vectors per class, four active for the specified root reflection; probability one half under uniform sampling. | Equal primitive activation counts only; no timing-to-amplitude map. |
+| `CarrierCost.primitive_trace_cost` | Expected cost under an explicitly admitted primitive and sampling contract. | No carrier rate without an event law. |
+| EP `TrialityWalk.beta_fixed_counts` | Raw coordinate-swap fixed counts 0/4/0; changed fractions 1, 1/2, 1 under uniform sampling. | Coordinate certificate, not spacetime beta or kappa. |
+| `NativeDetuning.coordinate_axis_crossings` | Raw coordinate reference-axis crossings 4/0/0. | No physical beta cadence or amplitude ratio. |
+| `NativeDetuning.generator_split`, `RootTransferPhase.gap` | Centered lazy-transfer coefficient is minus half the gap; gap is `-2 log(1-2p)`. | Free attempt probabilities and clock calibration; no class ratio selected. |
+| `CarrierAdmittance.uniform_hop`, `single_hop_anisotropic` | Equal-unit internal displacement sums are scalar with raw diagonal 16 (or 2 under the stated coordinate normalization); one displacement is anisotropic. | Equal-coordinate counts, not an admitted class-to-spacetime carrier rate. |
+| `ChannelSymmetry.class_to_vector`, `CarrierTriality`; EP `GenerationOrbits`, `FullGenerationOrbits` | Triality coordinate isometries and supplied channel/stabilizer counts. | No amplitude scale or rate; chart relabelling does not select a carrier. |
+| `ReadoutAccounting.selected_is_uniform`, `PreparationSelection`; `CarrierResponse.trace_cost` | Conditional uniform readout preparation and flagged repair accounts. | Prepared sampling weights and positive tariffs, not Hamiltonian kappa without an admitted execution. |
+| `ReferenceSampling.ref_generators`, `ReferenceStiffness`, `SummedReference.sum_canonical_iff` | A supplied reference response index and refresh/continuum stiffness normalization. | The response index named kappa_R is not a class-resolved light carrier entry. No K/k follows. |
+| `CarrierWeyl.word`; `PairedRootFlip`, `ClassBlindFlip`, `SplitClassBlindFlip` | Simple words have lengths 4/2/2/6/6/12; the first swap also has a two-root certificate (`CarrierRatio.coordinate_swap_words`). | Generating-set dependent certificates, not minimum prices. |
+| `ReferenceClassHop.stationary_iff`, `out_of_reference_kills_light` | In its supplied common-spacetime model, first-order direct reference-wall light insertions touching the reference class vanish. | Conditional first-order `(K,0,0)`; no finite positive K/k until a restoring process is supplied. |
+| `LightSplit.near_maximal`, `one_wall_flip` | Conditional wall-asymmetric carrier/flip laws and large-ratio inequalities. | No carrier magnitude selection. |
+| `ReferenceWallFactorization.reference_wall_factorization`, `DetunedWire.detunedWireOperator` | Factorized light operator with supplied carrier and crossing entries. | K, small carrier magnitude and crossing normalization remain free. |
+| `OtherWallFlipEvent.real_root_unique`, `lazy_root`, `attempt_probability` | Flip root is fixed given the carrier cycle product. | `t^3 = ‖K‖/k`; no separate equation for that ratio. |
+| `NodeAmplitude.node_series`, `ReferenceNode.star_pair`, `restoring_series` | Equal-leg two-port admittance alpha/2; direct edge may be normalized to one by the network contract. | Conditional admittance ratio 2/alpha, not a derived Hamiltonian carrier ratio. |
+| `ReferenceNodeBoundary.equal_floating`, `equal_clamped` | Floating equal legs give alpha/2; an equal clamped load gives alpha/3. | Conditional ratios 2/alpha or 3/alpha if the direct admittance is one (`CarrierRatio.equal_leg_ratios`). The boundary and duration/update map are inputs. |
+| `PersistenceSelections.free_boundary_equal` | Free-boundary optimum under accessible alternatives and positive maintenance price. | Does not set the leg amplitude or its Hamiltonian-rate calibration. |
+| `GenerationClock.histogram_table`, `silent_table`, `raw_orbit_sizes` | Key reading histograms; silent counts 2/8/0; raw key-orbit sizes 1/2/2, full-reading size one. | Key invariants, with no compulsory event, price or rate. |
+| `FixedWalk.fixedRates`, `fixedWilsonPoint` | Kinetic root rates 1/12, 1/12, sqrt(2)/12; W and m0 equal 1+sqrt(2), under the stated symmetry/speed/isotropy constraints. | Root kinetics, not flavour carrier entries. |
+| `TypedModes.mode_card`, `SharedFlip`, `FlipReadPricing.type_spectrum_selection` | Separate 192-label class charts; admissible typed attempts can vary by species; conditional read-price optimization. | No occupied-state law or t selection. |
+
+`CarrierRatio.free_carrier_family` gives a continuous family satisfying Economy.
+Counts do not become amplitudes without a primitive event, sampling law, update
+map and common clock normalization. The conditional network alternatives above
+are reported together; none is selected or fitted here. Experimental comparison
+and the target ratio belong in tools/e8p and the open TODO, not in Lean statements.
