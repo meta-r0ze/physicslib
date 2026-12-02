@@ -56,5 +56,6 @@ import PMKAutomaton.SharedFlip
 
 import PMKAutomaton.LightSpectrum
 import PMKAutomaton.CarrierRatio
+import PMKAutomaton.RestSchedule
 
 import PMKAutomaton.FlipReadPricing

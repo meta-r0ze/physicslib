@@ -1,5 +1,7 @@
 # PMKAutomaton — open work
 
+- Derive the charged-lepton and reference rest execution: complete primitive event counts, shared-resource ownership or parallelism, pulse durations, mandatory response and the amplitude-to-count map. `RestSchedule` proves the conditional slot window and no narrowing of carrier ratios from the current uncoupled equations; it does not supply this execution.
+
 - Derive the occupied footprint-to-phase identification and the physical unit calibration in [SCOPE](../../SCOPE.md#named-premises). The first-order charged Economy phase is zero; derive the next-order phase before using it as the electron unit. Keep the exact full-wall and effective singular operators distinct until their bridge is proved.
 
 - derive K/k (approximately 64 or 1/64) for leptons. These are comparison targets, not selected Lean values. Admit the class/wall-resolved carrier event and clock map; determine the physical branch.

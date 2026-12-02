@@ -695,3 +695,40 @@ and the target ratio belong in tools/e8p and the open TODO, not in Lean statemen
 | Closed-form light spectra | `LightSpectrum.forward_event_invariants`, `reverse_event_invariants` | Exact event-currency invariants on the positive principal branch; the orientations retain their own polynomials. |
 | Charged-lepton Economy zero | `TypedModes.charged_lepton_currency_tension` | Under typed per-species Economy, a nonzero charged mode is fixed for all times and has zero first-order event mass, not one priced event. |
 | Unit calibration | [SCOPE](../../SCOPE.md#named-premises) | A substrate unit does not compute a particle mass. An electron-next-order reading needs a physical correction and calibration; neither reading is selected. |
+
+## Rest schedule
+
+The inventory is for a typed charged-lepton sector and its reference on a
+**single shared serial resource**. That ownership/completeness contract is not
+proved for KA. Algebraic coefficients are not occurrence counts, and a slot
+operation is not one radian of phase. `RestSchedule.Kind` keeps these requests
+separate; `total` sums a supplied whole-count profile, including the reference.
+
+| Event or inventory | What existing Lean supplies | Per-refresh execution count or rate |
+| --- | --- | --- |
+| Root hops, each wall | `FixedWalk.fixedRates` gives generator weights 1/12, 1/12, sqrt(2)/12 under its kinetic constraints; `AlignedRootWalk.root_kind_counts` gives 6/6/12 roots. `fixedWilsonPoint_eq` gives the cancellation point. | Physical hop occurrences are free. These rotation coefficients are not primitive attempt probabilities or integer counts. Multiplication by a refresh length also needs the model-time/tick map. |
+| Symmetric root word | `AlignedRootWalk.order_complete`, PMAction `AlignedWalk.tick`; `RestSchedule.root_factor_inventory` | 24 root factors in each half-word, 48 before the supplied coin. These are circuit factors, not a minimum execution price. `factor_serialization_obstruction` rules out assigning each to its own one of 43 slots, even before the coin. |
+| Inter-wall hop/back | PMAction `DomainWallSpectrum.hop_relations`, `WallRest.hop_pair_admissible`; `ReferenceWallFactorization` | The unit-link Hamiltonian coefficient is not a hop frequency. General crossings and their pulse/event realization remain free. Hop and back terms do not force two separate executions. |
+| Reference-wall beta flip | `ReferenceDetuning.stationary_iff` | Zero detuning under its stationary-reference premise; this does not prove zero maintenance or read executions. |
+| Other-wall beta flip | `NativeDetuning.generator_split`, `OtherWallFlipEvent.attempt_probability`; KA `SharedFlip.not_type_blind` | Centered detuning is minus half the lazy-transfer gap for a supplied attempt probability. Economy relates it to the carrier product. Neither the primitive cadence nor a species-blind attempt law is derived. |
+| Reference-wall carrier transfers, vector and two spinor classes | `FixedWalk.forward`, `CarrierRatio.economy_ratio`; PMAction `ReferenceClassHop` | K, r_s, r_c are supplied effective amplitudes. The conditional first-order direct reference-touching insertions vanish, but the restoring process and its event counts are not supplied. |
+| Other-wall carrier transfers, same classes | `LightSpectrum.wire`, PMAction `DetunedWire.detunedWireOperator` | The swap/exchange subfamily uses K, r_c, r_s and equal small magnitudes k. No duration or amplitude-to-count law fixes their execution rates. |
+| Reference maintenance | `PersistentBackground.persistent_background`, `NativeReferenceBackground.stationary_iff` | Uniform stationary minimizers under the supplied update; this does not give a complete physical primitive maintenance schedule. Count free. |
+| Reference reads | `OperationalClock.necessary_response_positive`; KA `SectorDisturbance` | A mandatory interaction, occupied discrepancy contract, visits and deadline are missing. No per-type lambda or read count is derived or set here. |
+| Carrier/channel geometry | `Channels.minimal_class_card`, `channel_total`; `RestSchedule.channel_inventory`; `TypedModes` | Eight minimal internal vectors per class and 32 substrate channels are state counts, not 32 sector/reference operations. The separate spin/type factors do not provide an operation schedule. |
+
+| Scheduling result | Lean | Exact scope |
+| --- | --- | --- |
+| Shared slot window | `RestSchedule.slot_window`, `fits_iff` | A supplied combined count profile fits iff its total is 22 through 43. No adjacent idle slots is used for this entire active set, not asserted separately for each species. |
+| Reconstruction | `reconstructed_fits` | The same criterion follows from the existing gap-only observation model. That physical observation model remains an input. |
+| Labelled execution | `labelled_execution`, `serialization_budget`, `idle_budget` | Every supplied event label is allocated bijectively to an active slot; serialization bounds the total and the idle bound supplies the lower side. |
+| cKf | `sector_cKf`, `normalized_cKf_iff` | For nonnegative resource toll c, operations K=total per refresh and f=1/Delta refreshes per tick give cKf at most c per tick. This is a slot-resource budget, not a phase/mass equality. |
+| Missing execution | `overbooked`, `factor_serialization_obstruction` | Arbitrary counts do not automatically fit. Neither a complete physical count profile nor its amplitude-to-slot map is present. Step 5 is conditional, not a proved physical charged-lepton execution. |
+| Carrier-ratio freedom | `carrier_ratio_not_narrowed`, `reciprocal_schedule` | For any supplied profile that fits, the current uncoupled scheduling and Economy equations allow every nonnegative carrier magnitude ratio (including the degenerate zero boundary); positive ratios retain both forward reciprocal branches. Physical admission of those profiles is not inferred. No narrowing of K/k follows yet. |
+
+The missing object is an admitted, labelled rest execution: primitive events,
+resource ownership/parallelism, durations and sampling/read semantics, the
+reference's compulsory response, and a map from its amplitudes to those events.
+Without it the physical admissible ratio set is undetermined. The uncoupled
+mathematical constraints leave the nonnegative family, with a continuous positive interior, not a selected
+value or a finite narrowed interval. No count has been chosen to obtain a ratio.
