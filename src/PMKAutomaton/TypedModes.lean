@@ -1,3 +1,5 @@
+import PMKAutomaton.FixedWalk
+import PMAction.OtherWallFlipEvent
 import PMKAutomaton.SectorCharge
 import PMAction.ColourRegister
 import PMAction.VacuumSplit
@@ -41,10 +43,9 @@ changes the zero's wall, not its charge. No rates or measured masses are chosen.
 
 The statements concern the supplied first-order light operator. The physical
 sector admission, its identification with the full KA coin, and the event/rate
-law remain open. The previous internal-axis Dirac realization is retained as
-a conflict record: its explicit lepton-to-colour entry is not charge-equivariant,
-in agreement with ColourRegister.colour_not_on_axes. It is not silently identified
-with this typed space.
+law remain open. The internal-axis Dirac realization and its duplicate conflict records are
+retired. ColourRegister.colour_not_on_axes remains the placement-independent
+no-go theorem. This is the canonical spin/type/generation placement.
 -/
 
 noncomputable section
@@ -525,19 +526,6 @@ theorem displayed_type_not_conserved :
    ConcreteFermion.gamma,Matrix.mul_apply,Matrix.vecMul,dotProduct,Fin.sum_univ_four]
  norm_num [wallType,liftInternal,kroneckerMap_apply,hn,hl,hhop] at he
 
-/-- ColourRegister's incompatibility theorem is retained; the conflict record
-also exhibits the actual old lepton-to-colour entry instead of a dimension count. -/
-theorem old_placement_conflict (δ : ℂ) (d k : Vec3) (g : Fin 3) (rev : Bool)
- (hd : d g≠0) (hk : k 0*k 1*k 2≠0) (hδ : δ^3= -(k 0*k 1*k 2)) :
- SectorCharge.induced (DetunedWire.detunedWireOperator δ d k) g rev
-   (SectorCharge.referenceCarrier rev) SectorCharge.nu= -(d g*δ)/4 ∧
- SectorCharge.charge (SectorCharge.referenceClass rev) (SectorCharge.referenceCarrier rev)≠
-   SectorCharge.charge 0 SectorCharge.nu ∧
- SectorCharge.induced (DetunedWire.detunedWireOperator δ d k) g rev
-   (SectorCharge.referenceCarrier rev) SectorCharge.nu≠0 :=
- ⟨SectorCharge.wire_changes_axis δ d k g rev,(SectorCharge.economy_type_mixing δ d k g rev hd hk hδ).2⟩
-
-
 /-- An explicit positive-chirality other-wall light state, with an actual
 single internal carrier. Spin polarization is a basis witness, not a selected
 physical polarization. GenerationKey uses the same chart for every type. -/
@@ -584,23 +572,5 @@ theorem zeroMode_light_equation (c : Fin 3) (M : Mat3) (z : Vec3)
  · exact he
  · exact Matrix.mulVec_zero _
 
-
-theorem old_placement_not_charge_equivariant (δ : ℂ) (d k : Vec3) (g : Fin 3) (rev : Bool)
- (hd : d g≠0) (hk : k 0*k 1*k 2≠0) (hδ : δ^3= -(k 0*k 1*k 2)) :
- diagonal (fun v : InternalCarrier (SectorCharge.referenceClass rev)=>
-   (electric (SectorCharge.referenceClass rev) v:ℂ))*
-     SectorCharge.induced (DetunedWire.detunedWireOperator δ d k) g rev≠
- SectorCharge.induced (DetunedWire.detunedWireOperator δ d k) g rev*chargeOperator 0 := by
- intro he
- have hentry := congrArg (fun B=>B (SectorCharge.referenceCarrier rev) SectorCharge.nu) he
- dsimp only [chargeOperator] at hentry
- rw [Matrix.diagonal_mul,Matrix.mul_diagonal] at hentry
- have hout := (SectorCharge.reference_pair rev).2.2
- have hin := SectorCharge.lepton_pair.2.2.1
- simp only [electric] at hentry
- rw [hout,hin] at hentry
- norm_num at hentry
- have hn := (SectorCharge.economy_type_mixing δ d k g rev hd hk hδ).2.2
- exact hn hentry
 
 end PMKAutomaton.TypedModes

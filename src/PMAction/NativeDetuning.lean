@@ -1,34 +1,13 @@
 import PMKAutomaton.Machine.RootTransferPhase
 import PMKAutomaton.Machine.CarrierWeyl
 
-/-!
-# The on-site detuning as a native event rate
-
-Natively the on-site mass operator `β` is a carrier relabelling: `CarrierVacuumSector.beta c` is the
-permutation matrix of `CarrierWeyl.lookup c 0`, an involution. `RootTransferPhase`: a lazy transfer
-`(1 − p) + p e` by an involution `e`, with attempt probability `p` per tick, is reconstructed by the
-Hermitian generator `gap p · (1 − P_e)/2`, `gap p = −2 log(1 − 2p)` (`heat_matches`).
-
-* `generator_split`: that generator is `(gap p/2) · 1 − (gap p/2) · P_e`. With `e` the native `β`, it is
-  a constant plus an on-site term `δ β` with `δ = −gap p/2` (per the generator's time unit, two ticks).
-* `gap_zero_iff`: `δ = 0` exactly when `p = 0`.
-
-**Reading for the wire.** The on-site detuning of a wall is the rate of that wall's `β` event (a
-chirality flip). The reference's stationarity (`δ_R = 0`, `ReferenceDetuning`) is: no `β` event on
-the reference's wall. The other wall's `δ_O` is `−gap(p₁)/2` with `p₁` its `β` attempt probability,
-which the library does not fix. If the carriers are lazy transfers too, ratios are ratios of gaps,
-`δ_O/k_f = gap(p₁)/gap(p_s) ≈ p₁/p_s` for small attempt probabilities.
-
-**The `β` event and the reference node.** `beta_swaps_axes`: the native `β` (root word
-`[1, 0, 2, 1]`, coordinate swaps only) exchanges carrier axes `0` and `2` (and `1` and `3`). On the
-wire the axes are the Dirac components (`CarrierVacuumSector`), and protocol identity is a separate
-register (`ColourRegister`), so this swap does not change a protocol's type and is not a node
-passage: the flip is a wall term, realized by the coherent event (`PersistenceSelections` (2)), and
-its size is fixed by the resonance (`OtherWallStationary`), not by a leg count. `beta_crossings`,
-`lepton_always_crosses` and `colour_crosses_iff` remain as statements about which vector-class
-carriers the coordinate swap moves on or off axis `0`; the earlier readings of them as per-protocol
-crossing fractions put protocols on the axes and are withdrawn.
--/
+/-! Lazy involution generators and internal coordinate diagnostics.
+`generator_split` gives the centered coefficient -gap(p)/2 for a supplied
+involution; the attempt probability and physical generator identification are
+inputs. The following coordinate-swap counts concern CarrierWeyl's internal
+root word only. They are not KA spacetime beta events, wall crossings or prices.
+Canonical spin matrices act on Sites and lift with identity on internal carriers
+in TypedModes. No carrier amplitude ratio is selected by these diagnostics. -/
 
 namespace PMAction.NativeDetuning
 open Matrix PMAction.RootTransferPhase InvolutionSpectral
@@ -61,18 +40,18 @@ theorem gap_zero_iff (p : ℝ) (hp : p < 1/2) : gap p = 0 ↔ p = 0 := by
   · rintro rfl
     simp [RootTransferPhase.residual]
 
-/-- **The native `β` exchanges carrier axes `0` and `2`, and `1` and `3`.** -/
-theorem beta_swaps_axes : ∀ (c : Fin 3) (v : CarrierEvents.Carrier c),
+/-- **The internal coordinate word exchanges carrier axes `0` and `2`, and `1` and `3`.** -/
+theorem coordinate_swap_axes : ∀ (c : Fin 3) (v : CarrierEvents.Carrier c),
     CarrierEvents.vector (CarrierWeyl.lookup c 0 v) 0 = CarrierEvents.vector v 2 ∧
     CarrierEvents.vector (CarrierWeyl.lookup c 0 v) 2 = CarrierEvents.vector v 0 ∧
     CarrierEvents.vector (CarrierWeyl.lookup c 0 v) 1 = CarrierEvents.vector v 3 ∧
     CarrierEvents.vector (CarrierWeyl.lookup c 0 v) 3 = CarrierEvents.vector v 1 := by
   decide +kernel
 
-/-- **Which carriers a `β` event moves across the reference axis.** For the vector class, `4` of the
+/-- **Which carriers the coordinate word moves across the reference axis.** For the vector class, `4` of the
 `8` carriers change between on-axis and off-axis (`±2e₀ ↔ ±2e₂`); for the two spinor classes none do
 (every spinor carrier has axis-`0` component `±1` before and after). -/
-theorem beta_crossings : ∀ c : Fin 3,
+theorem coordinate_axis_crossings : ∀ c : Fin 3,
     (Finset.univ.filter (fun v : CarrierEvents.Carrier c =>
       decide (CarrierEvents.vector v 0 = 0) ≠
         decide (CarrierEvents.vector (CarrierWeyl.lookup c 0 v) 0 = 0))).card =
@@ -80,13 +59,13 @@ theorem beta_crossings : ∀ c : Fin 3,
   decide +kernel
 
 /-- **Per protocol (vector class).** A lepton-axis carrier (`±2e₀`, `ν`/`e`) always leaves the axis
-under `β`. -/
-theorem lepton_always_crosses : ∀ v : CarrierEvents.Carrier 0,
+under the coordinate word. -/
+theorem coordinate_lepton_leaves_axis : ∀ v : CarrierEvents.Carrier 0,
     CarrierEvents.vector v 0 ≠ 0 → CarrierEvents.vector (CarrierWeyl.lookup 0 0 v) 0 = 0 := by
   decide +kernel
 
-/-- **A colour carrier (`u`/`d`) reaches the axis under `β` exactly when it is on axis `2`.** -/
-theorem colour_crosses_iff : ∀ v : CarrierEvents.Carrier 0, CarrierEvents.vector v 0 = 0 →
+/-- **A colour carrier (`u`/`d`) reaches the axis under the coordinate word exactly when it is on axis `2`.** -/
+theorem coordinate_colour_reaches_axis_iff : ∀ v : CarrierEvents.Carrier 0, CarrierEvents.vector v 0 = 0 →
     (CarrierEvents.vector (CarrierWeyl.lookup 0 0 v) 0 ≠ 0 ↔ CarrierEvents.vector v 2 ≠ 0) := by
   decide +kernel
 

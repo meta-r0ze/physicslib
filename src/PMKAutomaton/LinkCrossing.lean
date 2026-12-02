@@ -1,5 +1,4 @@
 import PMKAutomaton.SpinRootFamily
-import PMKAutomaton.Machine.CarrierVacuumSector
 import PMAction.WallChiralCurrent
 import PMAction.WallRest
 
@@ -22,8 +21,7 @@ identify wallLink with a scalar-dependent vertex: no scalar multiple of
 it equals a single embedded directed domain-wall hop. Its adjoint
 completion is the invertible full wall swap, not the rest Hamiltonian.
 
-PMAction.CarrierVacuumSector.embedding keeps the native carrier class and outer
-wall tags. No unfiltered-copy intertwining law is claimed for this graded
+TypedModes keeps spacetime spin and walls separate from internal carrier labels. No unfiltered-copy intertwining law is claimed for this graded
 coefficient. Outer walls, gamma chirality, beta modules and generation keys
 remain distinct labels. Canonical graded reversal exchanges the outer walls
 and beta modules, without selecting a nonzero rest phase.

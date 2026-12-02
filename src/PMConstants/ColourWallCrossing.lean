@@ -1,6 +1,7 @@
 import PMConstants.PacketGaugeActions
 import PMAction.CyclicSeesaw
-import PMAction.NativeFlavourWall
+import PMAction.WallExchange
+import PMKAutomaton.Machine.CarrierWeyl
 import PMAction.GenerationWalls
 
 /-! Colour relabelling on the existing 48 generation-wall labels.
@@ -19,9 +20,9 @@ theorem packet_agreement (a b : Fin 3) (p : Packet) :
     (relabel a b (false, ⟨0, carried p⟩)).2 =
       ⟨0, carried (colour a b p)⟩ := by cases p <;> rfl
 
-/-- The existing on-site β and the physical axis action disagree on an
+/-- The internal coordinate root-word swap and the colour-axis action disagree on an
 actual vector carrier. An independent colour index changes this realization. -/
-theorem beta_fails_packet_colour : ∃ v : CarrierEvents.Carrier 0,
+theorem coordinate_swap_fails_packet_colour : ∃ v : CarrierEvents.Carrier 0,
     CarrierWeyl.lookup 0 0 (axisExchange 0 1 v) ≠
       axisExchange 0 1 (CarrierWeyl.lookup 0 0 v) := by decide +kernel
 
@@ -33,7 +34,7 @@ theorem no_faithful_joint_encoding {X : Type*} (encode : CarrierEvents.Carrier 0
     (hc : ∀ v, encode (axisExchange 0 1 v) = C (encode v)) :
     ¬ Function.Commute B C := by
   intro comm
-  obtain ⟨v, hv⟩ := beta_fails_packet_colour
+  obtain ⟨v, hv⟩ := coordinate_swap_fails_packet_colour
   apply hv
   apply faithful
   rw [hb, hc, hc, hb]
@@ -107,14 +108,6 @@ theorem wall_colour (V : Matrix (Fin 3) (Fin 3) ℂ) (y : Fin 3 → ℂ)
     C * H = H * C :=
   (WallExchange.payload_symmetry_iff _ _ _ _ _).mpr (directed_links V y)
 
-theorem native_colour (c : Fin 3) (V : Matrix (Fin 3) (Fin 3) ℂ) (y : Fin 3 → ℂ)
-    (p : ℝ) (k : Fin 3 → ℝ) (δ₁ δ₂ : ℝ) :
-    let B := (1 : Matrix (CarrierEvents.Carrier c) _ ℂ) ⊗ₖ action V
-    let C := fromBlocks B 0 0 B
-    let H := NativeFlavourWall.nativeHamiltonian2 c p k δ₁ δ₂ (crossing y)
-    C * H = H * C :=
-  NativeFlavourWall.native_payload_symmetry c _ _ _ _ _ _
-    (directed_links V y).1 (directed_links V y).2
 
 end
 end PMConstants.ColourWallCrossing

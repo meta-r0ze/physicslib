@@ -22,9 +22,8 @@ import PMAction.LocalUnitary
 4. Hence the exchange phase is `−1` (`exchange_is_minus_one`), two-carrier states are
    antisymmetric, and two carriers never share a slot (`exclusion`).
 
-On a site the observed single-carrier modes number `24` (`CarrierClassBundle.observed_card`), so
-at most `24` carriers occupy one site's observed modes. This is not the substrate's
-`nodeCapacity` (`32`).
+A coordinate count does not select occupied fermion modes or their statistics.
+KA TypedModes keeps spacetime spin separate from internal carrier coordinates.
 -/
 
 noncomputable section

@@ -199,7 +199,7 @@ pion.
 internal label as a separate occupied register bank: the configuration is a product, relabelling
 one bank leaves the other untouched (`left_untouched`, `right_untouched`), the two updates
 commute (`updates_commute`), and the readout is the tensor product (`tensor_observed`).
-`RegisterReference` shows the carrier's chiral-charge evolution and the record routing commute at
+TypedModes separates spacetime spin from internal carrier coordinates. Physical observation and admission remain inputs.
 the readout (`charge_observed`, `route_observed`). If the kaon's direction register is such a
 bank, keeping it coherent costs nothing at the emission readout: Protocol removes **no** emission
 modes, `|Ω_K| = |Ω_π|` from counting, and `f_K = f_π`, against the measured `1.19`. So, given that
@@ -213,7 +213,7 @@ massive species is slower, `|cos r|`) is the other mass channel; a slower cone w
 **What E8 itself says (Nov 2026).** E8's assigned kaon count is `|Ω_K| = Δ² − ν² = 1593`
 (`EmissionScale.kaonModes`): the one-cycle cone with its first `ν` time slices removed, and no
 Governor survivors. In pillar terms this has a reading that combines the two `Machine` facts: the
-register's routing costs nothing at the readout (`RegisterReference`), but every transition costs
+TypedModes separates spacetime spin from internal carrier coordinates. Physical observation and admission remain inputs.
 at least one tick (Toll, `Pillars.toll_excludes_zeno`). If the line carrier's register is routed
 through the `ν = 16` chiral channels of its sector (`Channels`: `ν` per sector) one transition per
 tick before the pair can annihilate, the kaon's emission cone starts `ν` ticks late:

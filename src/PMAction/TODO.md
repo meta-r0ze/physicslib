@@ -6,7 +6,6 @@
 
 - carriers kappa per (class, wall, type) from the reference background. Derive physical admission of the separate TypedModes factor, the common-incidence light-operator identification, carrier/crossing rates and the per-type pricing/flip law. Derive the actual internal-register read execution, same-spectrum replacement family and non-read bills (`FlipReadPricing.type_spectrum_selection` is conditional); determine whether these select a species-blind primitive attempt law: KA `SharedFlip.not_type_blind` permits unequal admissible rates while preserving charge and reference-wall stationarity. Shared flip compatibility requires equal cycle products; tensor placement and the conditional Economy theorem do not supply that premise.
 
-- retire the internal-axis Dirac placement in favour of TypedModes. Migrate the complete grep inventory in [KA OVERVIEW](../PMKAutomaton/OVERVIEW.md#internal-axis-dirac-retirement-inventory), including the retained conflict record. Keep the old modules until their consumers and readout contracts have been replaced.
 
 
 
@@ -38,13 +37,7 @@ external calculation awaiting formal verification. Each current theorem states i
 
 - Relate the downstream Wilson-root additive Hamiltonian to an admitted finite ordered tick and occupied sector. Supply its Economy/flavour-to-wall/address intertwiner and downstream charge readout before using the cyclic zero mode as a physical reference or particle identification.
 
-- Derive the physical seeds, on-site path and occupied workload in the complete spin-covariant family; the matrix parameterization selects none (PMKAutomaton `SpinRootFamily.Seeds`, `full_family`, `reversal_seed_classification`; `GeneratorSelection`).
-- Derive a factorization whose full tick is Closure covariant, not only its ordered factors; a palindrome gives inverse-time symmetry but is not permutation invariant (`AlignedWalk.word_covariant`, `palindrome_not_permutation_invariant`).
-- Identify the physical spatial slice, admitted native sector and vacuum in the spin-covariant family (`RootLinkSymbol.rest_formula`; PMKAutomaton `SpinRootFamily.rest_matrix`; EP `WalkSpinTransport.carrierLift_intertwining`).
-- Identify the physical generator, vacuum-relative branch and tick duration; prove its selected eigenphase matches the centered half-gap (`AlignedRestPhase.relative_eigenphase`, `half_gap_error`; `RestPhaseBridge.exact_energy_conserved`).
-- Derive the physical payload links and prove their charge selection rule; free identity-payload links commute, while a lone neutrino/electron entry does not (EP `WalkCharge.free_links`, `charged_entry_obstruction`).
-- Connect the weak vertex and couplings to admitted multi-carrier amplitude states and prove joint charge conservation (`WeakVertex.vertex_eq`, `ChargedCurrent.vertex_coefficient`).
-- Derive the sector dependence of p, delta and Y and select a positive reference sector (`RestPhaseBridge.arbitrarily_small_positive_gap`, `NativeFlavourWall.native_observed`).
+- Derive physical typed-sector admission, its reference/current contract and event price. Generic record and transport identities alone do not supply these inputs.
 
 ## Extensions
 

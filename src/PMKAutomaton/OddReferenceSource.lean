@@ -1,45 +1,11 @@
 import PMKAutomaton.OpenHandoff
 import PMAction.StateIdentification
 
-/-!
-# An antipodal-odd reference for the open handoff
-
-A single carrier basis label lies outside the antipodal-odd sector.
-The existing parity-preserving root phases cannot load such a label
-from an odd source. An occupied odd coordinate rest mode gives an
-alternative on each wall. One existing root loads the other rest
-coordinate on that wall. On the first wall this is an odd reference
-in the existing live/record port encoding.
-
-## Interface, clock and admission notes
-
-### Starting state
-
-| Certificate | What it fixes | What the physical initial state still needs |
-| --- | --- | --- |
-| `CarrierVacuumSector.range_iff_odd`, `identification` | The accessible carrier representation is the antipodal-odd sector of each class, with the stated Hamiltonian readout. | The occupied sites, class and amplitudes. The sector contains coherent states. |
-| `RegisterVacuum.isometry`, `evolution_readout`, `IndependentRegisters.occupied_encode` | The occupied two-bank encoding and its evolution for supplied inputs and parameters. | The physical occupation sector and contents of each bank, including the request register. |
-| `NativeReferenceBackground.stationary_iff`, `referenceField_fixed`, `minimum_in_family_iff` | For the specified connected finite update, the live and record copy of each active mode share one common value throughout the connected orbit. This applies in particular at a node and its neighbours. Other fields are free. A stationary witness in the accessible family minimizes the specified positive excess price. | The neighbourhood update and accessible occupation family. The common value is free even in the stationary family. In the linear field model zero and nonzero common fields are stationary. |
-| `SharedReference.reserved_single`, `shared`, `ReferenceEconomy.economy_selects_lepton` | Maximal payload with a nonempty reservation gives one cell for both refreshes. The allocation model selects the lepton type under colour preservation. | The occupied state arriving at a writer and the map from the reserved cell to its timed ports. |
-| `OddReferenceSource.rest_stationary`, `rest_modes_distinct`, `rest_population`, `odd_seed_train_restores` | In each class and on each wall there are two distinct exhibited unit-population rest seeds. The loaded first-wall vector seed gives a ready reference on the open route when supplied before each visit. | Which modes the background actually occupies, and which ready values feed the route. The finite index `Fin 3 × Bool × Bool` lists the coordinate seed witnesses. There is no completeness or accessibility certificate for this list as an initial-state family. |
-
-The fixed-field and supply theorems describe different parts of the
-problem. On an exactly homogeneous live and record pair, the supplied
-finite update preserves the same contents. A packet reaching the writer
-needs a specified excitation or incoming stream on that background.
-`OpenHandoff.acceptance_iff_supply` constrains readiness on one line.
-`any_incoming_trace` allows independently specified traffic on the other.
-The family of physically accessible initial microstates has no finite
-encoding in the present results. There is no basis for counting it as the
-coordinate witnesses, a product of independent ports, or the uniform
-packet inventory.
-
-**Background occupancy and boundary supply.** Specify the accessible
-occupied configurations, including excitations and controller states, and
-the incoming boundary contents for the chosen clock horizon. To count
-priors, give a finite enumeration or a certified finite quotient with
-its fibre sizes.
--/
+/-! Antipodal-odd record-port sources and conditional incoming supply.
+The four internal coordinate modes encode live/record ports, not spacetime
+Dirac components. Root-word lengths are certificates, not minimum prices.
+`wallCoordinate` is a separate spacetime basis witness; it is not identified
+with a carrier coordinate. TypedModes keeps these factors independent. -/
 
 noncomputable section
 namespace PMKAutomaton.OddReferenceSource
@@ -91,45 +57,16 @@ def localMode (c : Fin 3) (wall record : Bool) : CarrierEvents.Carrier c → ℂ
 def wallCoordinate (wall record : Bool) : ConcreteFermion.Sites → ℂ :=
   Pi.single (if wall then Sum.inr (axis wall record) else Sum.inl (axis wall record)) 1
 
-def restMode (c : Fin 3) (wall record : Bool) : CarrierVacuumSector.Labels c → ℂ :=
-  CarrierVacuumSector.embedding c *ᵥ wallCoordinate wall record
-
-private theorem rest_kernel (wall record : Bool) :
+theorem coordinate_stationary (wall record : Bool) :
     ConcreteFermion.hamiltonian 0 0 *ᵥ wallCoordinate wall record = 0 := by
   rw [ConcreteFermion.kernel_coordinates]
   cases wall <;> cases record <;> norm_num [wallCoordinate, axis, Pi.single_apply]
-
-theorem rest_stationary (c : Fin 3) (wall record : Bool) (p : ℝ) (hp : 0 < p) (hp' : p < 1 / 2) :
-    NativeSector.nativeHamiltonian c p 0 0 *ᵥ restMode c wall record = 0 := by
-  rw [restMode, Matrix.mulVec_mulVec, (NativeSector.native_obs hp hp' 0 0).1,
-    ← Matrix.mulVec_mulVec, rest_kernel, Matrix.mulVec_zero]
-
-theorem rest_population (c : Fin 3) (wall record : Bool) :
-    CommonResponse.nsq (restMode c wall record) = 1 := by
-  unfold restMode CommonResponse.nsq
-  rw [star_mulVec, ← dotProduct_mulVec, Matrix.mulVec_mulVec, CarrierVacuumSector.isometry,
-    Matrix.one_mulVec]
-  simp [wallCoordinate, dotProduct, Pi.single_apply]
-
-/-- Stationarity alone does not select a seed axis. The two supplied
-unit-population rest states on each wall are distinct. -/
-theorem rest_modes_distinct (c : Fin 3) (wall : Bool) :
-    restMode c wall false ≠ restMode c wall true := by
-  intro h
-  have hcoord := congrArg (fun ψ => (CarrierVacuumSector.embedding c)ᴴ *ᵥ ψ) h
-  simp only [restMode, Matrix.mulVec_mulVec, CarrierVacuumSector.isometry,
-    Matrix.one_mulVec] at hcoord
-  cases wall
-  · have hx := congrFun hcoord (Sum.inl (0 : Fin 4))
-    norm_num [wallCoordinate, axis, Pi.single_apply] at hx
-  · have hx := congrFun hcoord (Sum.inr (2 : Fin 4))
-    norm_num [wallCoordinate, axis, Pi.single_apply] at hx
 
 /-- The existing reflections in e₀−e₁ and e₂−e₃ supply the loading operations. -/
 def loadingRoot (c : Fin 3) (wall : Bool) : Equiv.Perm (CarrierEvents.Carrier c) :=
   OrthogonalRootPhase.event c (if wall then 2 else 0)
 
-theorem load_rest_coordinate (c : Fin 3) (wall record : Bool) :
+theorem load_record_coordinate (c : Fin 3) (wall record : Bool) :
     (loadingRoot c wall).permMatrix ℂ *ᵥ localMode c wall record =
       localMode c wall (!record) := by
   unfold localMode loadingRoot
@@ -140,59 +77,19 @@ theorem load_rest_coordinate (c : Fin 3) (wall record : Bool) :
     norm_num [coordinateSeed, axis, OrthogonalRootPhase.R, OrthogonalRootPhase.realMatrix,
       Matrix.mulVec_single_one, Matrix.col_apply, Pi.single_apply]
 
-private theorem rest_mode_blocks (c : Fin 3) (wall record : Bool) :
-    restMode c wall record = if wall then Sum.elim (0 : CarrierEvents.Carrier c → ℂ) (localMode c wall record)
-      else Sum.elim (localMode c wall record) (0 : CarrierEvents.Carrier c → ℂ) := by
-  have h₀ (r : Bool) : wallCoordinate false r = Sum.elim (coordinateSeed false r) (0 : Fin 4 → ℂ) := by
-    funext j
-    rcases j with j | j <;> simp [wallCoordinate, coordinateSeed, Pi.single_apply]
-  have h₁ (r : Bool) : wallCoordinate true r = Sum.elim (0 : Fin 4 → ℂ) (coordinateSeed true r) := by
-    funext j
-    rcases j with j | j <;> simp [wallCoordinate, coordinateSeed, Pi.single_apply]
-  cases wall
-  · rw [restMode, h₀, CarrierVacuumSector.embedding, fromBlocks_mulVec]
-    simp [localMode]
-  · rw [restMode, h₁, CarrierVacuumSector.embedding, fromBlocks_mulVec]
-    simp [localMode]
 
-/-- Apply the root on the selected wall and hold the other wall fixed. -/
-def wallLoader (c : Fin 3) (wall : Bool) : Equiv.Perm (CarrierVacuumSector.Labels c) :=
-  if wall then Equiv.sumCongr (Equiv.refl _) (loadingRoot c wall)
-  else Equiv.sumCongr (loadingRoot c wall) (Equiv.refl _)
-
-theorem wall_loader_involutive (c : Fin 3) (wall : Bool) :
-    Function.Involutive (wallLoader c wall) := by
-  have h (v : CarrierEvents.Carrier c) : loadingRoot c wall (loadingRoot c wall v) = v :=
-    OrthogonalRootPhase.event_involutive c _ v
-  intro x
-  rcases x with x | x <;> cases wall <;> simp [wallLoader, h]
-
-private theorem wall_loader_blocks (c : Fin 3) (wall : Bool) :
-    (wallLoader c wall).permMatrix ℂ =
-      fromBlocks (if wall then 1 else (loadingRoot c wall).permMatrix ℂ) 0 0
-        (if wall then (loadingRoot c wall).permMatrix ℂ else 1) := by
-  cases wall <;> ext i j <;> cases i <;> cases j <;>
-    simp [wallLoader, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, Matrix.one_apply]
-
-theorem wall_loader_unitary (c : Fin 3) (wall : Bool) :
-    (wallLoader c wall).permMatrix ℂ ∈ unitary _ :=
-  CarrierResponse.perm_unitary _
-
-theorem load_rest_mode (c : Fin 3) (wall record : Bool) :
-    (wallLoader c wall).permMatrix ℂ *ᵥ restMode c wall record = restMode c wall (!record) := by
-  rw [wall_loader_blocks, rest_mode_blocks, rest_mode_blocks]
-  cases wall <;> simp [fromBlocks_mulVec, load_rest_coordinate]
-
-/-- The entire reconstructed pulse stays in the native rest kernel.
-Both components of the intermediate superposition are rest modes. -/
-theorem loading_pulse_stays_at_rest (c : Fin 3) (wall record : Bool)
-    (p t : ℝ) (hp : 0 < p) (hp' : p < 1 / 2) :
-    NativeSector.nativeHamiltonian c p 0 0 *ᵥ
-      (RootTransferPhase.phase (wallLoader c wall) p t *ᵥ restMode c wall record) = 0 := by
-  rw [RootTransferPhase.phase_formula _ (wall_loader_involutive c wall)]
-  simp [InvolutionSpectral.plus, InvolutionSpectral.minus, Matrix.add_mulVec, Matrix.sub_mulVec,
-    Matrix.smul_mulVec, Matrix.mulVec_add, Matrix.mulVec_sub, Matrix.mulVec_smul,
-    load_rest_mode, rest_stationary _ _ _ p hp hp']
+/-- Distinct internal record-coordinate witnesses; no physical rest Hamiltonian
+is imposed on these carrier coordinates. -/
+theorem record_modes_distinct (c : Fin 3) (wall : Bool) :
+ localMode c wall false≠localMode c wall true := by
+ intro h
+ have hc := congrArg (fun ψ=>(CarrierParity.embedding c)ᴴ*ᵥψ) h
+ simp only [localMode,Matrix.mulVec_mulVec,CarrierParity.isometry,Matrix.one_mulVec] at hc
+ cases wall
+ · have hx := congrFun hc (0:Fin 4)
+   norm_num [coordinateSeed,axis,Pi.single_apply] at hx
+ · have hx := congrFun hc (2:Fin 4)
+   norm_num [coordinateSeed,axis,Pi.single_apply] at hx
 
 /-- The normalized odd reference in the first wall's existing record ports. -/
 def oddReference : Fin 2 → ℂ := (2 * CarrierParity.scale) • ![1, -1]
@@ -233,7 +130,7 @@ theorem odd_reference_population : CommonResponse.nsq oddReference = 1 := by
   rw [ActualRootRepair.population] at h
   simpa [LinkExpansion.nsq_eq] using h
 
-/-- With the first-wall root loader, a train of occupied odd rest seeds
+/-- With the first-wall root loader, a train of supplied odd record seeds
 supplies the odd reference at every corresponding open-route visit. -/
 theorem odd_seed_train_restores {N : ℕ} (s : OpenHandoff.State (Fin 2 → ℂ))
     (loaded : ∀ j : Fin N, (loadingRoot 0 false).permMatrix ℂ *ᵥ localMode 0 false false =
@@ -244,7 +141,7 @@ theorem odd_seed_train_restores {N : ℕ} (s : OpenHandoff.State (Fin 2 → ℂ)
     apply (OpenHandoff.acceptance_iff_supply s (· = oddReference) N).mpr
     intro j
     have h := loaded j
-    rw [load_rest_coordinate, Bool.not_false, first_wall_ports] at h
+    rw [load_record_coordinate, Bool.not_false, first_wall_ports] at h
     change ActualRootRepair.pack 0 oddReference =
       ActualRootRepair.pack 0 (s (j.val + 1 : ℤ)).2 at h
     exact (ActualRootRepair.pack_injective _ _ _ _ h).2.symm

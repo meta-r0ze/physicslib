@@ -466,8 +466,8 @@ export PMElementaryParticles.CoherentGate (recorded_orthogonal_iff unequal_needs
 export PMKAutomaton.OpenHandoff (receiver_trace export_trace any_incoming_trace sum_exported
   acceptance_iff_supply population_required basis_population_required basis_loading_iff
   receiver_flag balanced_basis_repair_flag neighbours_do_not_determine_second_visit)
-export PMKAutomaton.OddReferenceSource (rest_stationary rest_population load_rest_mode
-  loading_pulse_stays_at_rest odd_seed_train_restores)
+export PMKAutomaton.OddReferenceSource (coordinate_stationary load_record_coordinate
+  record_modes_distinct odd_seed_train_restores)
 export PMAction.RecordTransport (tick_fifo tick_norm stream_conserved)
 export PMAction.RecordSupply (run live_at_site clean_supply disturbance_exported
   open_orbit_forever lattice_forever ring_returns)
@@ -590,7 +590,7 @@ export PMAction.RootBranchEncoding (embed population root_action swap)
 end RootBranch
 
 namespace Registers
-export PMAction.RegisterInteraction (current current_observed current_unitary evolution_occupation)
+export PMAction.RegisterInteraction (interaction observed evolution_unitary evolution_occupation)
 end Registers
 
 namespace Probe

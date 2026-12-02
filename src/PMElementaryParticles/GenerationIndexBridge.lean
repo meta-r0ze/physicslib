@@ -36,12 +36,12 @@ theorem table :
   · simpa [PMKAutomaton.GenerationClock.key] using key_index_table.2.1
   · simpa [PMKAutomaton.GenerationClock.key] using key_index_table.2.2.1
 
-/-- Native class support is conserved by both existing operators. It is not
+/-- Typed class support is conserved by both existing operators. It is not
 an inter-generation coupling inferred from a bare equality of Fin 3 indices. -/
-theorem native_class_support (p : ℝ) (j : Fin 3) (r : ℂ) {c d : Fin 3} (h : c≠d)
-    (v : CarrierEvents.Carrier c) (w : CarrierEvents.Carrier d) :
-    nativeWilson r ⟨c,v⟩ ⟨d,w⟩=0 ∧ nativeLinks p j ⟨c,v⟩ ⟨d,w⟩=0 :=
-  ⟨wilson_cross_class_zero r h v w,link_cross_class_zero p j h v w⟩
+theorem typed_class_support (j : Fin 3) (r : ℂ) {c d : Fin 3} (h : c≠d)
+    (v : PMKAutomaton.TypedModes.Mode c) (w : PMKAutomaton.TypedModes.Mode d) :
+    typedWilson r ⟨c,v⟩ ⟨d,w⟩=0 ∧ typedLinks j ⟨c,v⟩ ⟨d,w⟩=0 :=
+  ⟨wilson_cross_class_zero r h v w,link_cross_class_zero j h v w⟩
 
 /-- The retained reference fixes the existing key action. It selects no
 wall-incidence convention or charge for an Economy kernel. -/

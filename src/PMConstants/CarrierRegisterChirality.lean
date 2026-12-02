@@ -1,4 +1,4 @@
-import PMConstants.CarrierRegisterModel
+import PMConstants.CarrierActions
 import PMAction.WallChiralCurrent
 
 /-!
@@ -14,7 +14,9 @@ No physical chiral current or interacting mass link is selected by this test.
 noncomputable section
 set_option synthInstance.maxSize 512
 namespace PMConstants.CarrierRegisterChirality
-open Matrix PMAction CarrierRegisterModel
+open Matrix PMAction
+abbrev Payload := CarrierActions.Packet
+abbrev Modes := ConcreteFermion.Sites × Payload
 open scoped Kronecker
 
 def leftPacket : Payload → Bool := Sum.elim (fun _ => true) (fun _ => false)

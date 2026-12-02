@@ -1,6 +1,5 @@
 import PMKAutomaton.ClockSymmetry
 import PMAction.SplitUpdate
-import PMKAutomaton.Machine.CarrierVacuumSector
 
 /-!
 # What the aligned root geometry supplies to an amplitude walk
@@ -8,8 +7,7 @@ import PMKAutomaton.Machine.CarrierVacuumSector
 The forward roots project to the six cubic neighbours. The silent roots
 have two nonzero spatial coordinates. These facts do not specify spinor
 coefficients, an on-site factor, or the order of the three split factors.
-The existing odd-carrier realization contains the Clifford links through
-its certified embedding. Its phase and sector admission remain inputs.
+Spacetime Clifford links lift to an independent internal factor in TypedModes.
 Closure makes scalar weights equal on each orbit. It does not identify
 those weights with the Clifford matrices of SplitUpdate.
 
@@ -69,20 +67,6 @@ theorem split_triple_link_nonzero :
   norm_num [PMAction.SplitUpdate.coefficient, PMAction.LocalUnitary.coefficient,
     PMAction.ConcreteFermion.beta, PMAction.ConcreteFermion.alpha,
     Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_four] at he
-
-/-- The existing odd-carrier realization contains each Clifford link.
-This uses its coherent phase and odd-sector admission. It does not identify
-that internal carrier operation with a particular spacetime translation. -/
-theorem native_coefficient_intertwining (c : Fin 3) (p : ℝ)
-    (hp : 0 < p) (hp1 : p < 1/2) (j : Fin 3) :
-    ((1/2 : ℂ) • PMAction.CarrierVacuumSector.beta c +
-      (Complex.I/2) • PMAction.CarrierVacuumSector.alpha c p j) *
-        PMAction.CarrierParity.embedding c =
-      PMAction.CarrierParity.embedding c * PMAction.LocalUnitary.coefficient j := by
-  simp only [PMAction.LocalUnitary.coefficient, Matrix.add_mul, Matrix.mul_add,
-    Matrix.smul_mul, Matrix.mul_smul,
-    PMAction.CarrierVacuumSector.beta_intertwining,
-    PMAction.CarrierVacuumSector.alpha_intertwining c p hp hp1 j]
 
 /-- A root step never changes all three spatial coordinates at once. -/
 theorem no_root_spatial_corner : ∀ r ∈ spacetimeRoots,

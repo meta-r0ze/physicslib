@@ -94,12 +94,12 @@ theorem maintained_reference_flag_zero {X : Type*} [Fintype X] [DecidableEq X]
 /-- The conditional loader really changes its displayed state in every carrier
 class; the class label is not a generation key and no cadence is specified. -/
 theorem odd_loader_changes (c : Fin 3) (wall record : Bool) :
-    (OddReferenceSource.wallLoader c wall).permMatrix ℂ *ᵥ
-      OddReferenceSource.restMode c wall record ≠ OddReferenceSource.restMode c wall record := by
-  rw [OddReferenceSource.load_rest_mode]
-  cases record
-  · exact (OddReferenceSource.rest_modes_distinct c wall).symm
-  · exact OddReferenceSource.rest_modes_distinct c wall
+ (OddReferenceSource.loadingRoot c wall).permMatrix ℂ*ᵥ
+   OddReferenceSource.localMode c wall record≠OddReferenceSource.localMode c wall record := by
+ rw [OddReferenceSource.load_record_coordinate]
+ cases record
+ · exact (OddReferenceSource.record_modes_distinct c wall).symm
+ · exact OddReferenceSource.record_modes_distinct c wall
 
 /-- A filter on the existing root word, not a supplied disturbance process. -/
 def rootKeyChanges (k : NonzeroKey) : ℕ :=

@@ -3,36 +3,11 @@ import PMAction.ChiralityConvention
 import PMKAutomaton.Machine.CarrierEvents
 
 /-!
-# Carrier admittance on the wire: every conserving exchange is scalar on the reference
-
-`NodeAmplitude`'s `K = 1`, `k = α/2` split carrier exchanges into in-cycle ones (vector class) and
-node crossings (spinor classes) by the protocols' axis-`0` test (`PMFlavor.ExchangeAxis`). On the wire
-the axes are the Dirac components (`CarrierVacuumSector`: a class-`c` wall state is the odd mode
-`ψ(x) = Σᵢ xᵢ φᵢ/√8` of the class's eight carriers, so component `i` is coordinate axis `i` in every
-class), and the reference is the second-wall zero mode on axes `2, 3`
-(`ChiralityConvention.physicalBackground_apply`). This module redoes the test there.
-
-**A conserving exchange cannot touch the reference.** A single-wall exchange keeps the wall
-(commutes with the chirality `Γ`) and is isotropic (commutes with the spin `Σⱼ`,
-`ConfinedAxialCurrent.Sigma`). Then:
-* `commutant_chiral`: it is `a (1 + Γ)/2 + b (1 − Γ)/2`;
-* `scalar_on_reference`: on any state supported on axes `2, 3`, the reference's support, it is
-  multiplication by `b`. It rescales the reference and never changes its spin state, so it is a
-  gauge-repairable (in-cycle) event for every class. The axis-contact test has no wire analogue,
-  and nothing in the exchange's class sends it through the reference node.
-
-**The native exchange is class-blind.** The native class-changing event moves a class-`a` carrier
-`x` to a class-`b` carrier `y` by a minimal displacement `y − x` (class `a + b`).
-* `uniform_hop`: with unit weight per allowed displacement, its Dirac block
-  `Σ_{x,y} y_j x_k [y − x minimal]` is `16 δ_jk` for every ordered pair of distinct classes, that is
-  `2 · 1` after the embedding's `1/8`. Every class pair has the same exchange, a scalar, as the
-  commutant requires.
-* `single_hop_anisotropic`: one fixed displacement (`−2e₀` from the spinor to the conjugate class) is
-  not scalar (`diag(−4, 4, 4, 4)`): it singles out an axis, so it is not a conserving wall term.
-
-So exchange amplitudes alone do not separate the classes, and the axis test does not give
-`k/K = α/2` on the wire. What separates them is the reference's own class: its stationarity forbids
-direct exchange into or out of that class on its wall (`ReferenceClassHop`).
+# Abstract spacetime commutant and internal hop sums
+`commutant_chiral` and `scalar_on_reference` concern supplied spacetime matrices.
+`uniform_hop` and `single_hop_anisotropic` are separate internal-coordinate sums.
+They do not identify internal axes with Dirac components or assign carrier rates.
+A physical carrier-to-wire amplitude map and its time normalization remain inputs.
 -/
 
 noncomputable section

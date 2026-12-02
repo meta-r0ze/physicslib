@@ -2,26 +2,11 @@ import PMAction.ConcreteFermion
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
-# Colour cannot act on the carrier axes: the Dirac structure has only scalar commutant
-
-`CarrierVacuumSector`, `NativeDetuning`: the wall's Dirac matrices `β`, `αⱼ` act on the four carrier
-coordinates (axes `0…3`). Premise (Conservation): colour persists under the wall's own terms, so
-its action commutes with the Dirac structure, the kinetic `αⱼ` and the mass/flip `β`. Here the Dirac generators have only scalar
-commutant on the four axes (`commutant_scalar`): any operator on the axes that commutes with `β` and
-all `αⱼ` is a multiple of the identity. So no nontrivial colour action lives on the axes
-(`colour_not_on_axes`); colour must be a separate register, a tensor factor on which the Dirac
-structure acts trivially. This settles `NativeDetuning.colour_invariant_flip_zero` and
-`PMConstants.ColourWallCrossing.no_faithful_joint_encoding` from the other side: the axis
-identification of colour is excluded, not repaired. Readings that used colour as carrier axes under
-`β` (`NativeDetuning`'s crossing fraction `1/3`, PMElementaryParticles `BetaReference`, since removed) need to be
-re-derived with colour as a separate factor.
-
-With colour a separate factor, the flavour and wall operators act as `A ⊗ 1` and colour as `1 ⊗ C`:
-* `factor_commutes`: they commute for every `A` and `C`, so every crossing and flip is
-  colour-equivariant and its weights are constant on colour orbits
-  (`PMConstants.ColourWallCrossing.weighted_equivariant_iff`);
-* `readout_colour_free`: a flavour readout `⟨ψ ⊗ χ, (A ⊗ 1)(ψ ⊗ χ)⟩` is `⟨ψ, Aψ⟩ ⟨χ, χ⟩`: it does
-  not depend on the colour state, so a colour average is the readout itself.
+# Separate spin and internal colour factors
+`commutant_scalar` and `colour_not_on_axes` rule out a nontrivial colour action
+on an irreducible spacetime Dirac factor. `factor_commutes` and
+`readout_colour_free` retain the canonical independent tensor-factor construction.
+KA TypedModes uses this separation; no internal-axis Dirac realization remains.
 -/
 
 namespace PMAction.ColourRegister

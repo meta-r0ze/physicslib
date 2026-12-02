@@ -1,39 +1,18 @@
 import PMElementaryParticles.ElectricPrimitiveFlagCosts
-import PMKAutomaton.Interface
+import PMAction.WallChiralCurrent
 
-/-!
-# Both electric kicks from one chiral register current
-
-The same existing register current suffices for both controls. Its chiral
-projector marks the high bit in either coordinate summand. A root swap
-conjugates it to the low-bit projector. The bank is a separate carrier
-register, and the charge is the packet's unbroken electric generator.
-This specifies an occupation-conserving interaction in the register
-model. Physical allocation, admission and clock calibration remain
-requirements.
--/
-
+/-! Abstract electric-kick masks and supplied state-flag accounts on spacetime spin times an independent packet. The internal-axis register current/readout is retired. These circuit identities do not select a microscopic implementation or minimum price. -/
 noncomputable section
 namespace PMElementaryParticles.ElectricChiralKick
-
 open Matrix PMAction ConcreteFermion PMConstants.PacketGaugeActions
 open ElectricHeavyRecord ElectricFourPortRecord
 open scoped Kronecker Matrix.Norms.Operator
-
-private instance : DecidableEq Channels := inferInstanceAs
-  (DecidableEq (PMConstants.PacketGaugeActions.Q ⊕
-    (PMConstants.PacketGaugeActions.Q ⊕ (Fin 2 ⊕ Fin 2))))
-private instance : Fintype Channels := inferInstanceAs
-  (Fintype (PMConstants.PacketGaugeActions.Q ⊕
-    (PMConstants.PacketGaugeActions.Q ⊕ (Fin 2 ⊕ Fin 2))))
-
-/-- The bank coordinate within either summand of the two-wall carrier. -/
 def port : Sites → Fin 4 := Sum.elim id id
 
 def onHigh (j : Fin 4) : Bool := decide (2 ≤ j.val)
+
 def onLow (j : Fin 4) : Bool := decide (j.val % 2 = 1)
 
-/-- The electric charge of the carriers (`ChargeProtocols.Q`) as a diagonal operator. -/
 def packetQ : Matrix Channels Channels ℂ := diagonal fun c => (q c : ℂ)
 
 theorem packetQ_hermitian : packetQ.IsHermitian := by
@@ -42,9 +21,6 @@ theorem packetQ_hermitian : packetQ.IsHermitian := by
   change star (q i : ℂ) = (q i : ℂ)
   simp
 
-/-- The existing full chiral projector has the same high-bit mask on
-both coordinate summands. This concerns a record bank; on a live
-zero mode the projector instead reads its wall. -/
 theorem projector_high :
     WallChiralCurrent.projector =
       diagonal (fun i : Sites => if onHigh (port i) then (1 : ℂ) else 0) := by
@@ -53,54 +29,11 @@ theorem projector_high :
     norm_num [WallChiralCurrent.projector, WallChiralCurrent.chirality, onHigh, port,
       ConcreteFermion.gamma, Matrix.one_apply, Matrix.diagonal_apply]
 
-def electricCurrent (c : Fin 3) :=
-  RegisterInteraction.current c packetQ
-
-def highPulse (c : Fin 3) (t : ℝ) :=
-  NormedSpace.exp ((((t : ℝ) : ℂ) * Complex.I) • electricCurrent c)
-
 def kickOn (select : Fin 4 → Bool) (t : ℝ) : Matrix (Sites × Channels) (Sites × Channels) ℂ :=
   diagonal (fun i => if select (port i.1) then phase t i.2 else 1)
 
-/-- The packet charge under the existing chiral current gives exactly
-the high-bit kick on the occupied modes. -/
-theorem high_observed (c : Fin 3) (t : ℝ) :
-    NativeObservation.Obs (RegisterVacuum.embedding c) (highPulse c t) (kickOn onHigh t) := by
-  have h := NativeObservation.exp (RegisterInteraction.current_observed c packetQ packetQ_hermitian)
-    ((t : ℂ) * Complex.I)
-  have hgen : WallChiralCurrent.projector ⊗ₖ packetQ =
-      diagonal fun i : Sites × Channels => if onHigh (port i.1) then (q i.2 : ℂ) else 0 := by
-    rw [projector_high, packetQ, diagonal_kronecker_diagonal]
-    congr 1
-    ext ⟨i, a⟩
-    by_cases hm : onHigh (port i) <;> simp [hm]
-  rw [hgen, ← Matrix.diagonal_smul, Matrix.exp_diagonal] at h
-  have heq :
-      Matrix.diagonal (NormedSpace.exp (((t : ℂ) * Complex.I) •
-        (fun i : Sites × Channels => if onHigh (port i.1) then (q i.2 : ℂ) else 0))) =
-        kickOn onHigh t := by
-    unfold kickOn
-    congr 1
-    ext ⟨i, a⟩
-    rw [Pi.coe_exp]
-    simp only [Pi.smul_apply, smul_eq_mul]
-    by_cases hm : onHigh (port i)
-    · simp only [hm, ite_true, phase, Complex.ofReal_mul, ← Complex.exp_eq_exp_ℂ]
-      congr 1
-      ring
-    · simp [hm]
-  rw [← heq]
-  exact h
-
-/-- The same root swap is applied to both banks of the carrier. -/
-def coordinateSwap (c : Fin 3) : Equiv.Perm (RegisterVacuum.Labels c) :=
-  Equiv.Perm.sumCongr (PairedRootFlip.rootEvent c 2 2) (PairedRootFlip.rootEvent c 2 2)
-
 def swapSite : Equiv.Perm Sites :=
   Equiv.Perm.sumCongr (Equiv.swap (1 : Fin 4) 2) (Equiv.swap 1 2)
-
-def swapUpdate (c : Fin 3) :=
-  (IndependentRegisters.update (coordinateSwap c) (Equiv.refl Channels)).permMatrix ℂ
 
 private theorem swap_bank_coordinate :
     fromBlocks swapBits 0 0 swapBits = swapSite.permMatrix ℂ := by
@@ -108,87 +41,6 @@ private theorem swap_bank_coordinate :
   rcases i with i | i <;> rcases j with j | j <;> fin_cases i <;> fin_cases j <;>
     norm_num [swapBits, swapSite, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply,
       Equiv.swap_apply_def]
-
-theorem swap_observed (c : Fin 3) :
-    NativeObservation.Obs (RegisterVacuum.embedding c) (swapUpdate c)
-      (swapSite.permMatrix ℂ ⊗ₖ (1 : Matrix Channels Channels ℂ)) := by
-  apply NativeObservation.compose (IndependentRegisters.tensor_observed (coordinateSwap c)
-    (Equiv.refl Channels))
-  apply NativeObservation.tensor _ (by simpa using
-    (NativeObservation.one : NativeObservation.Obs (1 : Matrix Channels Channels ℂ) 1 1))
-  rw [← swap_bank_coordinate, ← ElectricCoordinateDecoder.swap_coordinate]
-  have h := PairedRootFlip.root_observed c 2 2
-  have hs : (coordinateSwap c).permMatrix ℂ =
-      fromBlocks ((PairedRootFlip.rootEvent c 2 2).permMatrix ℂ) 0 0
-        ((PairedRootFlip.rootEvent c 2 2).permMatrix ℂ) := by
-    ext i j
-    cases i <;> cases j <;>
-      simp [coordinateSwap, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply]
-  rw [hs]
-  exact NativeObservation.blocks h NativeObservation.zero NativeObservation.zero h
-
-/-- Conjugate the one current by the root swap to mark the low bit. -/
-def lowPulse (c : Fin 3) (t : ℝ) :=
-  swapUpdate c * highPulse c t * swapUpdate c
-
-private theorem port_mask_swap (i : Sites) :
-    onHigh (port (swapSite i)) = onLow (port i) := by
-  rcases i with i | i <;> fin_cases i <;> decide +kernel
-
-private theorem swap_twice : Function.Involutive swapSite := by
-  rintro (i | i) <;> simp [swapSite]
-
-theorem low_observed (c : Fin 3) (t : ℝ) :
-    NativeObservation.Obs (RegisterVacuum.embedding c) (lowPulse c t) (kickOn onLow t) := by
-  have h := NativeObservation.mul (NativeObservation.mul (swap_observed c) (high_observed c t))
-    (swap_observed c)
-  let e : Equiv.Perm (Sites × Channels) := Equiv.prodCongr swapSite (Equiv.refl Channels)
-  have hs : swapSite.permMatrix ℂ ⊗ₖ (1 : Matrix Channels Channels ℂ) =
-      e.permMatrix ℂ := by
-    simpa [e] using (IndependentRegisters.tensor_permutation swapSite (Equiv.refl Channels)).symm
-  rw [hs] at h
-  have he : Function.Involutive e := by
-    rintro ⟨i, a⟩
-    exact Prod.ext (swap_twice i) rfl
-  have hdiag : e.permMatrix ℂ * kickOn onHigh t * e.permMatrix ℂ = kickOn onLow t := by
-    ext i j
-    rw [Matrix.mul_apply]
-    simp only [kickOn, Matrix.mul_diagonal, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply]
-    rw [Finset.sum_eq_single (e i)]
-    · by_cases hij : i = j
-      · subst j
-        rcases i with ⟨u, a⟩
-        simp [e, swap_twice u, port_mask_swap]
-      · simp [he i, hij]
-    · intro k _ hk
-      simp [Ne.symm hk]
-    · simp
-  rw [hdiag] at h
-  exact h
-
-theorem high_unitary (c : Fin 3) (t : ℝ) : highPulse c t ∈ unitary _ := by
-  have h := RegisterInteraction.current_unitary c packetQ (-t)
-  simpa [highPulse, electricCurrent, Complex.ofReal_neg, mul_comm] using h
-
-theorem high_preserves_occupation (c : Fin 3) (t : ℝ) :
-    let N := diagonal (fun r : RegisterVacuum.Config (b := Channels) c =>
-      (IndependentRegisters.occupied r : ℂ))
-    highPulse c t * N = N * highPulse c t :=
-  RegisterInteraction.evolution_occupation (RegisterVacuum.nativeProjector c) packetQ _
-
-theorem low_unitary (c : Fin 3) (t : ℝ) : lowPulse c t ∈ unitary _ :=
-  mul_mem (mul_mem (CarrierResponse.perm_unitary _) (high_unitary c t))
-    (CarrierResponse.perm_unitary _)
-
-/-- The executed pair of pulses uses one current and one intervening
-swap if the input is the already-balanced bank. -/
-theorem pair_observed (c : Fin 3) (t u : ℝ) :
-    NativeObservation.Obs (RegisterVacuum.embedding c)
-      (highPulse c u * (swapUpdate c * highPulse c t))
-      (kickOn onHigh u * ((swapSite.permMatrix ℂ ⊗ₖ (1 : Matrix Channels Channels ℂ)) *
-        kickOn onHigh t)) :=
-  NativeObservation.mul (high_observed c u) (NativeObservation.mul (swap_observed c)
-    (high_observed c t))
 
 /-- Each bank summand carries the same four-port kick at a fixed
 payload, with no transition to the other summand or payload. -/
@@ -288,7 +140,7 @@ theorem swapped_exposure_toll (label : Channels) :
   rw [← he, interPulseSwapFlag, phase, DiagonalReadout.normSq_one_sub_exp]
   ring
 
-/-- The forward record event using the single chiral-current interaction,
+/-- A supplied forward record event using the abstract mask interaction,
 its intervening swap, and the short decoder at bit-reversed ports. -/
 def chiralForwardFlagCost (label : Channels) : ℝ :=
   ElectricPrimitiveFlagCosts.primitiveForwardFlagCost label + interPulseSwapFlag label

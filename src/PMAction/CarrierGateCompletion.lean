@@ -2,7 +2,10 @@ import PMKAutomaton.Machine.RootTransferPhase
 import PMAction.CompletionSelection
 import PMKAutomaton.Machine.CarrierWeyl
 
-/-! Identity completion within the carrier permutation gates. The coordinate
+/-!
+Internal-coordinate circuit certificates only: no spacetime Dirac placement or
+minimum physical event price follows from a word length.
+Identity completion within the carrier permutation gates. The coordinate
 embedding separates labels, so changing the root word while retaining its
 encoded action cannot change its permutation on the hidden modes. -/
 noncomputable section

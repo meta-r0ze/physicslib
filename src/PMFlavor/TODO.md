@@ -4,9 +4,7 @@
 
 ## Upstream inputs first
 
-- Consume a selected generator, admitted domains and vacuum-relative sector spectra from [PMAction](../PMAction/TODO.md#amplitude-spectrum-links); covariance and block energy conservation do not select them (`SpinRootFamily.full_family`, `GeneratorSelection`).
-- Consume physical family/key and external-mode identifications from [EP](../PMElementaryParticles/TODO.md#catalogue-and-spin); the coordinate transport is not mass ordering (`ExchangeConventions.omitted_key_table`).
-- Prove the selected aligned tick has the invariant wall-mode embedding and common time/energy units needed by the transfer tests (`NativeFlavourPropagation.evolution_intertwining`, `ChordBranch.branch_iff_tick_le`).
+- Derive physical typed-sector admission, its reference/current contract and event price. Generic record and transport identities alone do not supply these inputs.
 
 ## Native charged-current event
 

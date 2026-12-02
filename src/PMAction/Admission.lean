@@ -6,7 +6,7 @@ import PMAction.ClockLedger
 
 REVIEW B.2 and B.5 come to one question: which local amplitude factors does the substrate
 implement? The split update's factors are exponentials of native Hermitian generators
-(`StateIdentification`'s `NativeSplit`). This file states the admission rule and checks the
+(`SplitUpdate`, with an explicitly supplied observation). This file states the admission rule and checks the
 factors against it.
 
 **Rule (Persistence Mechanics).** A factor is admitted when it conserves the total amplitude

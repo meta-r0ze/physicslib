@@ -63,10 +63,6 @@ import PMKAutomaton.Machine.CarrierWeyl
 import PMKAutomaton.Machine.SubstrateWeylRoots
 import PMKAutomaton.Machine.OrthogonalRootPhase
 import PMKAutomaton.Machine.OddCarrierPhase
-import PMKAutomaton.Machine.CarrierVacuumSector
-import PMKAutomaton.Machine.CarrierClifford
-import PMKAutomaton.Machine.CarrierVacuumEvolution
-import PMKAutomaton.Machine.CarrierReadoutQuotient
 import PMKAutomaton.Machine.ReferenceWalkParity
 import PMKAutomaton.Machine.NativeLocalityBoundary
 import PMKAutomaton.Machine.ReferenceSampling
@@ -79,16 +75,12 @@ import PMKAutomaton.Machine.NativePacketRouting
 import PMKAutomaton.Machine.NativeRootGenerators
 import PMKAutomaton.Machine.NativeCoherentLinks
 import PMKAutomaton.Machine.NativePacketUpdate
-import PMKAutomaton.Machine.CarrierClassBundle
 import PMKAutomaton.Machine.IndependentRegisters
 import PMKAutomaton.Machine.RegisterPrograms
 import PMKAutomaton.Machine.RegisterHamiltonian
-import PMKAutomaton.Machine.RegisterVacuum
 import PMKAutomaton.Machine.RegisterInteraction
 import PMKAutomaton.Machine.ChiralRegisterCurrent
 import PMKAutomaton.Machine.ClockDynamics
-import PMKAutomaton.Machine.RegisterSplit
-import PMKAutomaton.Machine.RegisterReference
 import PMKAutomaton.Machine.RegisterControl
 import PMKAutomaton.Machine.RootOrderComparison
 import PMKAutomaton.Machine.CoherentGate
@@ -129,9 +121,9 @@ The native crossing entry points are `GluedRegister.crossing_word_glued` and
 
 | Area | Modules | Result and retained inputs |
 | --- | --- | --- |
-| Carriers and events | `CarrierEvents`, `CarrierParity`, `CarrierWeyl`, `CarrierClifford`, `CarrierVacuumSector`, `CarrierVacuumEvolution`, `CarrierReadoutQuotient`, `CarrierResponse` | D₄ glue-class carriers, reversible reflection events, the antipodal-odd physical sector (`range_iff_odd`), native generators and full-Hamiltonian intertwining. Physical class/wall allocation, observation and cross-sector coupling remain inputs. |
+| Carriers and events | `CarrierEvents`, `CarrierParity`, `CarrierWeyl`, `CarrierResponse` | Internal D4 geometry and reversible coordinate certificates. Spacetime spin is a separate factor in KA TypedModes. Word lengths are certificates, not minimum prices. |
 | Even carrier records | `VectorEvenFrame` | Complete four-dimensional even pair basis of the actual vector carriers (`isometry`, `range_iff_even`), orthogonality to the odd contrasts, the coordinate stabilizer's `1 + 3` orbits, and explicit simple-root words writing its markers. These modes are stationary under the existing odd-compressed wall completion. |
-| Registers and readout | `IndependentRegisters`, `RegisterPrograms`, `RegisterHamiltonian`, `RegisterVacuum`, `RegisterInteraction`, `RegisterSplit`, `RegisterControl`, `RegisterReference`, `ChiralRegisterCurrent`, `ReadoutAdditivity`, `CarrierProbe`, `MatchedLatticeProbe`, `ScheduledReadout`, `ParityReadoutCircuit`, `InBandRootReadout`, `InterferenceReadout` | Boolean register banks with exact tensor readout; occupation-dependent hops; the full native generator/readout, four-phase clock and joint controls. Banks and admission are supplied; the preparation circuit for the coherent state exists (`CoherentPreparation`), the physical input it acts on is supplied. |
+| Registers and readout | `IndependentRegisters`, `RegisterPrograms`, `RegisterHamiltonian`, `RegisterInteraction`, `RegisterControl`, `ChiralRegisterCurrent` | Generic supplied banks, tensor readout, occupation-dependent hops and controls. Physical preparation and admission remain inputs. |
 | Roots and reference | `RootTransfer`, `RootTransferPhase`, `RootTransferAccounting`, `RootBranchEncoding`, `RootPulseEvents`, `ActualRootRepair`, `RootOrderComparison`, `RootReferencePreparation`, `ReferenceSourceBoundary`, `NativeCarrierProtocol`, `NativeCarrierState`, `NativeReferenceBackground`, `FullCarrierIdentification`, `ReferenceSampling`, `SummedReference`, `ReferenceWalkParity` | Lazy statistical root transfer, restoring words, stationary-reference classification, one-hot lift and conditional minimization. Physical preparation and source contracts remain inputs. |
 | Records and supply | `RecordTransport`, `WalkRecordTransport`, `RecordSupply`, `RecordFeedbackBoundary`, `PrimitiveRecordBoundary`, `OpenReferenceFlow`, `WalkReferenceCoupling`, `WalkReferenceProtocol`, `WalkReferenceCycle`, `RootWalkEncoding`, `RootCarrierWalk`, `RootCarrierCycle`, `WalkSpeed` | Exact FIFO retention, `live_at_site`/`clean_supply`/`open_orbit_forever`, and finite ring return. An indefinite source is not derived from closed finite-memory persistence (`OpenReferenceFlow`). |
 | Clock | `PMSubstrate.E8Values`, `ClockDynamics`, `ClockControlledRoot` | The period is the substrate `Δ = E8Values.Delta` (`PMSubstrate.E8Values.Delta`); the four-phase schedule is unitary on coherent clock amplitudes (`ClockDynamics`). Physical calibration and primitive prices remain inputs. |

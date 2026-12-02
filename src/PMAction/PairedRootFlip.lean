@@ -3,6 +3,9 @@ import PMKAutomaton.Machine.OrthogonalRootPhase
 import PMAction.StateIdentification
 
 /-!
+
+Internal-coordinate circuit certificates only: no spacetime Dirac placement or
+minimum physical event price follows from a word length.
 # A paired-root coherent flip with identity completion
 
 Root pulses with opposite phase times can cancel their scalar terms and their

@@ -1,5 +1,4 @@
 import PMKAutomaton.Machine.CarrierWeyl
-import PMKAutomaton.Machine.CarrierVacuumEvolution
 
 /-!
 # The four even modes of the actual vector-class carriers
@@ -93,27 +92,21 @@ theorem range_iff_even (ψ : C → ℂ) :
     rw [mulVec_mulVec, projector, smul_mulVec, add_mulVec, one_mulVec, h]
     module
 
-/-- The even register may sit on either wall of its separate record carrier. -/
-def wallState (s : Bool) (x : Fin 4 → ℂ) : CarrierVacuumSector.Labels 0 → ℂ :=
+/-- The even coordinate field may sit in either independent record-bank summand.
+No spacetime Dirac matrix acts on these internal record coordinates. -/
+def bankState (s : Bool) (x : Fin 4 → ℂ) : (C ⊕ C) → ℂ :=
   if s then Sum.elim (fun _ => 0) (embedding *ᵥ x)
   else Sum.elim (embedding *ᵥ x) (fun _ => 0)
 
-theorem wall_even (s : Bool) (x : Fin 4 → ℂ) :
-    CarrierVacuumSector.parity 0 *ᵥ wallState s x = wallState s x := by
+theorem bank_even (s : Bool) (x : Fin 4 → ℂ) :
+    fromBlocks ((CarrierParity.antipode 0).permMatrix ℂ) 0 0 ((CarrierParity.antipode 0).permMatrix ℂ) *ᵥ bankState s x = bankState s x := by
   have hz : (CarrierParity.antipode 0).permMatrix ℂ *ᵥ (fun _ : C => (0 : ℂ)) =
       (fun _ : C => (0 : ℂ)) := by
     ext v
     simp [mulVec, dotProduct]
-  cases s <;> simp only [wallState, Bool.false_eq_true, ↓reduceIte,
-    CarrierVacuumSector.parity, fromBlocks_mulVec, Sum.elim_comp_inl, Sum.elim_comp_inr,
+  cases s <;> simp only [bankState, Bool.false_eq_true, ↓reduceIte,
+     fromBlocks_mulVec, Sum.elim_comp_inl, Sum.elim_comp_inr,
     hz, zero_mulVec, add_zero, zero_add, even_image]
-
-/-- Inert under the existing odd-compressed wall generator. This uses that
-completion; admission and pricing of the controlled recording interaction remain open. -/
-theorem wall_stationary (p : ℝ) (k : Fin 3 → ℝ) (δ : ℝ)
-    (s : Bool) (x : Fin 4 → ℂ) :
-    CarrierVacuumSector.hamiltonian 0 p k δ *ᵥ wallState s x = 0 :=
-  CarrierVacuumEvolution.even_inert 0 p k δ _ (wall_even s x)
 
 /-- The record modes are orthogonal to all four carrier-coordinate contrasts. -/
 theorem odd_orthogonal : (CarrierParity.embedding 0)ᴴ * embedding = 0 := by

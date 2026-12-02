@@ -1,20 +1,12 @@
 import PMKAutomaton.Interface
 import PMKAutomaton.Values
+import PMKAutomaton.TypedModes
+import PMKAutomaton.Machine.RegisterPrograms
 import PMElementaryParticles.ProtocolInventory
 
-/-!
-# Conditional vacuum and packet-bank interface
-
-This module constructs stationary vacuum examples and independent occupied
-banks. It supplies no autonomous interacting particle rule. The stored labels
-and coherent vacuum modes are different typed objects. Their physical joint
-admission remains a decay/renewal question.
-
-The exhibited stationary family is not a unique preferred vacuum. The
-localized Boolean receiver tests live in IsolatedReceiverTrace. Those tests
-supply their controller fields; they do not derive particle masses. Current
-particle work consumes conserved-sector spectra of the PMAction amplitude walk.
--/
+/-! Occupied independent banks on canonical TypedModes basis labels and
+conditional reference supply. The former internal-axis vacuum modes are deleted.
+Bank occupation is a basis-label construction, not a selected physical vacuum. -/
 
 noncomputable section
 namespace PMElementaryParticles.IsolatedExcitation
@@ -27,29 +19,9 @@ open PMAction Matrix
 
 abbrev PacketLabel := Channels
 
-abbrev VacuumLabel (c : Fin 3) := PMAction.RegisterVacuum.Labels c
+abbrev VacuumLabel (c : Fin 3) := PMKAutomaton.TypedModes.Mode c
 
-abbrev OccupiedConfig (c : Fin 3) := PMAction.RegisterVacuum.Config (b := Channels) c
-
-/-- A normalized stationary rest mode of the native vacuum sector.  This is
-the carrier factor of the E8 vacuum.  There are twelve such modes (three
-carriers, two walls, two rest axes); `vacuum_nonunique` records that no
-single one is selected by stationarity. -/
-def vacuumMode (c : Fin 3) (wall record : Bool) : VacuumLabel c → ℂ :=
-  PMKAutomaton.OddReferenceSource.restMode c wall record
-
-theorem vacuum_stationary (c : Fin 3) (wall record : Bool) (p : ℝ)
-    (hp : 0 < p) (hp' : p < 1 / 2) :
-    (PMAction.NativeSector.nativeHamiltonian c p 0 0) *ᵥ vacuumMode c wall record = 0 :=
-  PMKAutomaton.OddReferenceSource.rest_stationary c wall record p hp hp'
-
-theorem vacuum_population (c : Fin 3) (wall record : Bool) :
-    CommonResponse.nsq (vacuumMode c wall record) = 1 :=
-  PMKAutomaton.OddReferenceSource.rest_population c wall record
-
-theorem vacuum_nonunique (c : Fin 3) (wall : Bool) :
-    vacuumMode c wall false ≠ vacuumMode c wall true :=
-  PMKAutomaton.OddReferenceSource.rest_modes_distinct c wall
+abbrev OccupiedConfig (c : Fin 3) := PMAction.IndependentRegisters.Configuration (PMKAutomaton.TypedModes.Mode c) Channels
 
 /-- The stationary two-stream background supplying the reference at every
 site.  Its value is the supplied reference `r`; the family is not a
@@ -119,17 +91,6 @@ theorem occupiedInput_acceptance {V : Type*} (s : PMKAutomaton.OpenHandoff.State
     (∀ j : Fin N, accepts (PMKAutomaton.OpenHandoff.run s (j.val + 1) 0).1) ↔
       (∀ j : Fin N, accepts (s (j.val + 1 : ℤ)).2) :=
   PMKAutomaton.OpenHandoff.acceptance_iff_supply s accepts N
-
-
-/-- Retained interface limit; this is not an autonomous-rule construction. -/
-theorem distinct_stationary_modes (c : Fin 3) (wall : Bool) (p : ℝ)
-    (hp : 0 < p) (hp' : p < 1/2) :
-    ∃ v w : VacuumLabel c → ℂ,
-      PMAction.NativeSector.nativeHamiltonian c p 0 0 *ᵥ v = 0 ∧
-      PMAction.NativeSector.nativeHamiltonian c p 0 0 *ᵥ w = 0 ∧ v ≠ w :=
-  ⟨vacuumMode c wall false, vacuumMode c wall true,
-    vacuum_stationary c wall false p hp hp', vacuum_stationary c wall true p hp hp',
-    vacuum_nonunique c wall⟩
 
 
 end PMElementaryParticles.IsolatedExcitation

@@ -1,11 +1,12 @@
 import PMAction.ClassBlindFlip
-import PMKAutomaton.Machine.CarrierVacuumSector
+import PMKAutomaton.Machine.CarrierWeyl
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 
 /-!
 # The shorter quarter-aligned class-blind flip
 
-A split of the signed block uses twelve forward root pulses. The exact
+This is an internal coordinate-word certificate, not a spacetime Dirac
+placement or a minimum-price theorem. A split of the signed block uses twelve forward root pulses. The exact
 finite carrier certificate uses Gaussian integers, with one factor of two
 per primitive pulse to clear its denominators.
 -/
@@ -103,17 +104,18 @@ private theorem word_complex (c : Fin 3) (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2)
 theorem pulse_completed (c : Fin 3) (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2) :
     pulse c p = IsometricDynamics.extend (embedding c) (Complex.I • ConcreteFermion.beta) := by
   classical
-  have hemb := CarrierVacuumSector.beta_intertwining c
-  have hb : CarrierVacuumSector.beta c * (embedding c * (embedding c)ᴴ) =
+  have hemb : (CarrierWeyl.lookup c 0).permMatrix ℂ * embedding c = embedding c * ConcreteFermion.beta := by
+    simpa [CarrierWeyl.beta_eq] using CarrierWeyl.intertwining c 0
+  have hb : (CarrierWeyl.lookup c 0).permMatrix ℂ * (embedding c * (embedding c)ᴴ) =
       embedding c * ConcreteFermion.beta * (embedding c)ᴴ := by
     rw [← Matrix.mul_assoc, hemb]
   have htarget :
       (2 : ℂ) • IsometricDynamics.extend (embedding c) (Complex.I • ConcreteFermion.beta) =
         1 + (antipode c).permMatrix ℂ +
-          Complex.I • (CarrierVacuumSector.beta c * (1 - (antipode c).permMatrix ℂ)) := by
+          Complex.I • ((CarrierWeyl.lookup c 0).permMatrix ℂ * (1 - (antipode c).permMatrix ℂ)) := by
     have hB : embedding c * (Complex.I • ConcreteFermion.beta) * (embedding c)ᴴ =
         (Complex.I * (1 / 2) : ℂ) •
-          (CarrierVacuumSector.beta c * (1 - (antipode c).permMatrix ℂ)) := by
+          ((CarrierWeyl.lookup c 0).permMatrix ℂ * (1 - (antipode c).permMatrix ℂ)) := by
       rw [Matrix.mul_smul, Matrix.smul_mul, ← hb, projector, Matrix.mul_smul, smul_smul]
     rw [IsometricDynamics.extend, IsometricDynamics.complement, hB, projector]
     module
@@ -131,11 +133,11 @@ theorem pulse_completed (c : Fin 3) (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2) :
       ((2 : ℂ) • IsometricDynamics.extend (embedding c) (Complex.I • ConcreteFermion.beta)) i j := by
     calc
       _ = ((1 + (antipode c).permMatrix ℂ +
-          Complex.I • (CarrierVacuumSector.beta c * (1 - (antipode c).permMatrix ℂ))) *ᵥ
+          Complex.I • ((CarrierWeyl.lookup c 0).permMatrix ℂ * (1 - (antipode c).permMatrix ℂ))) *ᵥ
           fun k => (v k : ℂ)) i := by
         simp only [add_mulVec, smul_mulVec, ← mulVec_mulVec, sub_mulVec, one_mulVec,
           permMatrix_mulVec, Function.comp_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply,
-          smul_eq_mul, CarrierVacuumSector.beta, target, GaussianInt.toComplex_add,
+          smul_eq_mul,  target, GaussianInt.toComplex_add,
           GaussianInt.toComplex_sub, GaussianInt.toComplex_mul, imag_complex]
       _ = _ := by rw [← htarget, hv, Matrix.mulVec_single_one]; rfl
   rw [hcheck, Matrix.smul_apply, smul_eq_mul] at hc

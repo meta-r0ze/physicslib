@@ -28,8 +28,7 @@ packet label.  This file records two embeddings.
 
 The phase, retained requests and probe bits are not read out of the packet;
 they are the open controller fields G/T and are named in `ReceiverFields`.
-`wall` and `record` index the certified vacuum family from
-`vacuum_nonunique`; both are carried, not selected.
+`wall` and `record` index the supplied record-bank coordinates; both are carried, not selected.
 -/
 
 noncomputable section
@@ -50,8 +49,7 @@ abbrev IsolatedRequests := LocalController.Requests
 abbrev IsolatedPorts := LocalController.Ports
 
 /-- Named open controller fields.  The phase, requests and probe are not read
-out of the packet.  `wall` and `record` index the certified vacuum family from
-`vacuum_nonunique`; both are carried, not selected. -/
+out of the packet.  `wall` and `record` index the supplied record-bank coordinates; both are carried, not selected. -/
 structure ReceiverFields where
   phase : Fin PMSubstrate.E8Values.Delta
   requests : IsolatedSite → IsolatedRequests

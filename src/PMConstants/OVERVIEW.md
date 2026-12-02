@@ -8,48 +8,11 @@ The electron Yukawa is a comparison label, not a premise, and is not scored.
 
 ## Carrier axes in the aligned typed model
 
-`CarrierRepresentation` reads **internal D4** axes and signs. They are not
-spacetime Dirac coordinates. KA `TypedModes` keeps the eight internal minimal
-vectors as a separate tensor factor from the spinor/wall Sites space. EP
-`TypedModesBridge` identifies its (2,0,0,0) reference with the existing aligned
-internal reference and proves that its placement has zero spacetime Clifford
-image. The charge table is unchanged. The old `CarrierVacuumSector` placement
-on the same axes is incompatible with conserved nontrivial colour
-(`ColourRegister.colour_not_on_axes`); migration remains open. Factor separation
-does not derive carrier rates, physical sector admission or a common flip law.
+The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in PMAction. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 
 ## Entry points
 
-- `Values`: single canonical façade for downstream papers — the current
-  dimensionless constants plus the derived electroweak values, mirroring
-  `PMSubstrate.E8Values`. Later papers should import this instead of reaching
-  into `CertifiedConstants`, `CurrentConstants`, `ElectroweakE8` or
-  `ElectroweakBounds` directly; `Values.current_snapshot` is the combined entry.
-- `CurrentConstants.current_snapshot`: the current manuscript values.
-- `Partition`: partition constants written directly from the E8 record.
-- `ElectroweakE8`: canonical electroweak constants written from the E8 record.
-- `FlavourDressing`: the reference deficit over the spatial outlets `1 − (1−η)/(D − 1) = 515/516`.
-- `TableConsequences.end_to_end`: the weak fraction from the derived requirement table.
-- `ChainCouplings.chain_couplings`: all three couplings from Paper II's D₄ gauge action.
-- `SectorObligations`: the reference/update contract (exact refresh, weak ownership, colour reads).
-- `ReadScale`, `OnShell`: the matching scales from persistence and frame independence.
-- `VevEntry`: how the vacuum value enters the wall-gap law (law A).
-- `GenerationEncoding`: exhaustive three-pair classification, the distinction between
-  pair types and independent physical generations, and exact retained-label storage.
-- `GenerationHistory`: an actual companion-carrier encoding, its coherent isometry,
-  and the generation-preserving action of native within-class root words.
-- `GenerationWalls`: a representation on two-wall carrier labels, its two balanced
-  incidence conventions, and the nontrivial action of wall exchange.
-- `GenerationVacuumChoice`: tests the pair contract against Paper II's actual
-  class-sector vacuum and its unbroken class degeneracy.
-- `CarrierPhaseComparison`: the exact marker-free root-phase circuit and supplied
-  two-cell comparison register applied to the actual packet permutations.
-- `CarrierRegisterModel`: separate occupied Boolean banks for actual vacuum and
-  packet labels; exact coherent readout for the beta word and packet operations.
-- `CarrierRegisterVacuum`: the full native vacuum generator lifted to those banks,
-  with unitary evolution and exact all-state readout.
-- `CarrierRegisterChirality`: tests of packet/wall/chirality matching against the
-  full vacuum, and the agreement of the matching rules on its zero kernel.
+- Derive physical typed-sector admission, its reference/current contract and event price. Generic record and transport identities alone do not supply these inputs.
 
 ## Nested rules and their applications
 
@@ -142,38 +105,17 @@ without borrowing the chirality wall. Admission, clean-cell preparation, clock
 matching and the total primitive ledger remain inputs; nine forward spectral
 calls are not priced as nine primitive events.
 
-The simpler generation candidate is Paper II's direct bundle of the actual
-class-sector vacua (`GenerationVacuumChoice`). It keeps a common wall action
+The abstract generation candidate is Paper II's direct bundle of supplied
+common spacetime generators (`GenerationVacuumChoice`). It keeps a common wall action
 independent of class and supplies exact generator/evolution observation. The
 unbroken copies are degenerate and allow arbitrary class superpositions. Physical
 generation/current identification and a breaking law are still required.
 
-`CarrierRegisterModel` now gives a configuration-space witness for independent
-spinor and payload labels. Two supplied banks use 32 Boolean registers in total;
-one occupied register in each gives 256 encoded label pairs. The vacuum coordinate
-embedding supplies an isometric 128-mode spinor–payload readout. The existing
-native beta word and all packet permutations (including weak and colour) act on
-separate banks and have exact all-state readout. Paper II owns the general
-encoding, occupation conservation and operator-expression/evolution proofs.
-The banks' allocation and preparation, full vacuum/current schedule, physical
-reference/comparison integration and prices are still required. This is an
-explicit representation candidate, not a selected physical state space.
+The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in PMAction. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 
-The extension `CarrierRegisterVacuum` now supplies the full generator for every
-momentum and detuning. Paper II's `RegisterHamiltonian` implements its entries as
-occupation-dependent register hops and Hermitian completion; evolution conserves
-total occupation and each payload bit on all sectors. The higher-occupation
-completion and coherent hopping admission are specified choices. The actual
-real-space split schedule, reference/current attachment and prices remain open.
+The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in PMAction. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 
-The generic vacuum/encoding proofs are now canonical in Paper II's
-`RegisterVacuum`; the Paper III modules retain their packet specializations and
-compatibility names. Paper II also supplies `RegisterSplit`, `RegisterInteraction`,
-`ChiralRegisterCurrent`, `RegisterReference` and `RegisterControl`: a shared finite
-spatial register/current/record construction, with explicit memory, exact readout,
-unitary evolution and a clock. Choosing and preparing that construction as the
-physical model, attaching the packet charges and pricing its admitted gates
-remain application/physical obligations.
+The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in PMAction. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 
 `CarrierRegisterChirality` rules out imposing naive packet/wall or packet/Dirac-
 chirality matching as a reducing sector of the complete vacuum Hamiltonian:
@@ -459,8 +401,8 @@ Generated from `PMConstants.lean`'s imports (in import order) and each module's 
 | `RootRepairRule` | The typed repair lengths from the gauge factors |
 | `SectorRepair` | Whether the gauge, scalar and fermion sectors share one repair length |
 | `WeakUniform` | Why the weak refresh acts uniformly on its sector |
-| `CarrierRegisterModel` | Independent occupied banks for actual vacuum and packet labels |
-| `CarrierRegisterVacuum` | Full native vacuum generator on those configuration banks |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
 | `CarrierRegisterChirality` | Full-state matching obstructions and zero-kernel agreement |
 
 The node handoff uses these constants in

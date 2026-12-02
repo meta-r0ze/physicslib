@@ -1,28 +1,15 @@
-import PMKAutomaton.Machine.CarrierClassBundle
+import PMAction.ConcreteFermion
 
-/-!
-# All three glue classes are admitted
+/-! Permutation-invariant class admission and a common abstract spacetime
+Hamiltonian. This does not identify internal carrier coordinates with spin.
+Nonempty admission and class-symmetric prices remain explicit premises. -/
 
-E8's carriers fall into three glue classes. `CarrierClassBundle` gives each class its own native
-amplitude space and the same observed vacuum Hamiltonian, as "a consistent representation route,
-rather than a selection of three physical generations". This file adds the selection.
-
-* `observed_class_symmetric`: the observed vacuum generator is unchanged when the classes are
-  permuted. No price built from it distinguishes one class from another.
-* Persistence selects by price (`PersistenceSelection`). Say a class is admitted when its carriers
-  occur in some most-persistent configuration. A class permutation maps configurations to
-  configurations of the same price, so it maps most-persistent ones to most-persistent ones, and
-  the admitted set `S` is invariant under every permutation.
-* `invariant_subsets`: the only permutation-invariant sets of classes are `∅` and all three.
-* `all_classes_admitted`: since carriers exist (`S` nonempty), all three classes are admitted.
-
-Premises: admission defined through most-persistent configurations, and prices that depend on
-the classes only through the observed generator. Whether each admitted class is one physical
-generation is Paper IV's identification.
--/
-
+noncomputable section
 namespace PMAction.ClassAdmission
-open Matrix CarrierClassBundle
+open Matrix
+abbrev Modes := Σ _ : Fin 3, ConcreteFermion.Sites
+def observedGenerator (k : Fin 3 → ℝ) (δ : ℝ) : Matrix Modes Modes ℂ :=
+ blockDiagonal' (fun _ : Fin 3 => ConcreteFermion.hamiltonian k δ)
 
 /-- **Class symmetry of the observed vacuum.** -/
 theorem observed_class_symmetric (σ : Equiv.Perm (Fin 3)) (k : Fin 3 → ℝ) (δ : ℝ)
@@ -38,7 +25,7 @@ theorem observed_class_symmetric (σ : Equiv.Perm (Fin 3)) (k : Fin 3 → ℝ) (
 theorem invariant_subsets :
     ∀ S : Finset (Fin 3), (∀ σ : Equiv.Perm (Fin 3), S.map σ.toEmbedding = S) →
       S = ∅ ∨ S = Finset.univ := by
-  decide
+  decide +kernel
 
 /-- **All three classes are admitted.** -/
 theorem all_classes_admitted (S : Finset (Fin 3))

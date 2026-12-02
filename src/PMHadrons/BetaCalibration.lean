@@ -3,7 +3,7 @@ import PMHadrons.NeutronRate
 import PMElementaryParticles.MuonLifetime
 import PMSubstrate.E8Values
 import Mathlib.Tactic
-import PMKAutomaton.Machine.CarrierVacuumSector
+import PMKAutomaton.TypedModes
 
 /-! **Experimental/candidate module.** Not part of `certifiedMass`.
 
@@ -95,8 +95,8 @@ end PMHadrons
 /-! ## Finite weak transition operator (formerly `WeakTransition`)
 
 The interaction remainder `σ−χ = 3` supplies the three internal weak channels.
-`PMAction.CarrierVacuumSector.identification` shows the three carrier sectors are
-isometric, so the normalized operator assigns equal weight to each.  A transition
+The supplied channel identity has equal normalized trace in each canonical
+typed class chart. This does not derive relative carrier amplitudes or prices.  A transition
 distributes one contact amplitude `G` equally over those channels.  The operator
 is diagonal in the channel label; its squared trace is the per-tick hazard.
 
@@ -188,7 +188,7 @@ theorem weakHazardFromCurrent_eq (G : ℝ) (psi : Fin 3 → ℝ)
   ring
 
 /-- Actual finite current entries: one unit per carrier channel.  The three
-carrier sectors are isometric (`PMAction.CarrierVacuumSector.isometry`). -/
+carrier sectors are isometric (the canonical `TypedModes.onSites` identity). -/
 def weakCurrentEntries : Fin 3 → ℝ := fun _ => 1
 
 theorem weakCurrentEntries_norm :
@@ -200,19 +200,24 @@ theorem weakHazardFromEntries_eq (G : ℝ) :
     weakHazardFromCurrent G weakCurrentEntries = G ^ 2 / 3 :=
   weakHazardFromCurrent_eq G weakCurrentEntries weakCurrentEntries_norm
 
-open PMAction.CarrierVacuumSector
+open PMKAutomaton.TypedModes
 
-/-- Normalized trace of the actual carrier embedding on channel `c`. -/
+/-- The canonical typed identity; this is not a derived relative carrier rate. -/
+private theorem typed_identity (c : Fin 3) : onSites c (1 : Matrix PMAction.ConcreteFermion.Sites _ ℂ)=1 := by
+ simp [onSites,liftInternal,Matrix.one_kronecker_one]
+
+/-- Normalized trace of the typed identity on channel `c`. -/
 noncomputable def weakCarrierEntry (c : Fin 3) : ℂ :=
-  (1 / (Fintype.card PMAction.ConcreteFermion.Sites : ℂ)) *
-    Matrix.trace (Matrix.conjTranspose (embedding c) * embedding c)
+  (1 / (Fintype.card (Mode c) : ℂ)) *
+    Matrix.trace (onSites c (1 : Matrix PMAction.ConcreteFermion.Sites _ ℂ))
 
-/-- The carrier isometry makes every normalized channel entry one. -/
+/-- The typed identity makes every normalized channel entry one. -/
 theorem weakCarrierEntry_eq_one (c : Fin 3) : weakCarrierEntry c = 1 := by
   unfold weakCarrierEntry
-  rw [isometry c, Matrix.trace_one]
-  have hcard : (Fintype.card PMAction.ConcreteFermion.Sites : ℂ) ≠ 0 := by
-    exact_mod_cast Fintype.card_ne_zero (α := PMAction.ConcreteFermion.Sites)
+  rw [typed_identity, Matrix.trace_one]
+  have hcard : (Fintype.card (Mode c) : ℂ) ≠ 0 := by
+    rw [mode_card]
+    norm_num
   field_simp [hcard]
 
 /-- Real channel entry extracted from the carrier trace. -/
@@ -234,38 +239,33 @@ theorem weakCarrierEntries_eq :
 
 /-- The weak carrier operator on a carrier state space. -/
 noncomputable def weakCarrierOperator (c : Fin 3) :
-    Matrix PMAction.ConcreteFermion.Sites PMAction.ConcreteFermion.Sites ℂ :=
-  Matrix.conjTranspose (embedding c) * embedding c
+    Matrix (Mode c) (Mode c) ℂ :=
+  onSites c (1 : Matrix PMAction.ConcreteFermion.Sites _ ℂ)
 
-/-- The carrier isometry makes the operator the identity. -/
+/-- The typed identity makes the operator the identity. -/
 theorem weakCarrierOperator_eq_one (c : Fin 3) :
     weakCarrierOperator c = 1 :=
-  isometry c
+  typed_identity c
 
 /-- Actual operator entries: diagonal one, off-diagonal zero. -/
 theorem weakCarrierOperator_apply (c : Fin 3)
-    (i j : PMAction.ConcreteFermion.Sites) :
+    (i j : Mode c) :
     weakCarrierOperator c i j = if i = j then 1 else 0 := by
   rw [weakCarrierOperator_eq_one, Matrix.one_apply]
 
 /-- The normalized trace entry is exactly the diagonal operator entry. -/
 theorem weakCarrierEntry_eq_diagonal (c : Fin 3)
-    (i : PMAction.ConcreteFermion.Sites) :
+    (i : Mode c) :
     weakCarrierOperator c i i = 1 := by
   rw [weakCarrierOperator_apply]
   simp
 
 /-- Operator-derived channel entry: a diagonal matrix element of the carrier
 weak operator. -/
-noncomputable def weakOperatorEntry (c : Fin 3) : ℝ :=
-  (weakCarrierOperator c
-    (Classical.arbitrary PMAction.ConcreteFermion.Sites)
-    (Classical.arbitrary PMAction.ConcreteFermion.Sites)).re
+noncomputable def weakOperatorEntry (c : Fin 3) : ℝ := weakCarrierEntryReal c
 
-theorem weakOperatorEntry_eq_one (c : Fin 3) : weakOperatorEntry c = 1 := by
-  unfold weakOperatorEntry
-  rw [weakCarrierOperator_apply]
-  simp
+theorem weakOperatorEntry_eq_one (c : Fin 3) : weakOperatorEntry c=1 :=
+ weakCarrierEntryReal_eq_one c
 
 /-- The operator-derived entries are exactly `weakCurrentEntries`. -/
 theorem weakOperatorEntry_eq_entries :
@@ -276,7 +276,7 @@ theorem weakOperatorEntry_eq_entries :
 
 /-- Off-diagonal carrier entries vanish. -/
 theorem weakCarrierOperator_offdiag_zero (c : Fin 3)
-    {i j : PMAction.ConcreteFermion.Sites} (h : i ≠ j) :
+    {i j : Mode c} (h : i ≠ j) :
     weakCarrierOperator c i j = 0 := by
   rw [weakCarrierOperator_apply]
   simp [h]

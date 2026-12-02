@@ -113,7 +113,7 @@ proved. It is not silently substituted for the CKM quartet invariant.
 | --- | --- | --- |
 | Universal charged generator in supplied sector frames | `FlavourCurrent.charged_in_mass_basis`, `lowering_in_mass_basis` | D Uu-adjoint Ud. Identifying the frames and current with physical catalogue modes is O. |
 | Neutral universal coefficient stays diagonal | `FlavourCurrent.neutral_in_mass_basis` | D for the stated complete unitary bases and common coefficients; not a radiative flavour-change amplitude theorem. |
-| Chiral current lift | `WeakCurrentBridge.modelCurrent_eq_PL`, `NativeFlavourCurrent.compressed` | D in the chosen four-component representation; attaching it to the selected interacting modes is O. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
 | Directed event J and completion | `EventTransfer.entry_of_class`, `corner_split`, `raw_isometry_iff`, `forward_completion` | The raw J is isometric only when all forward amplitudes vanish. FC is a supplied completion-order reading, not a selected full current. |
 | Weak refresh | `RefreshLabel.refresh_keeps_label` | D sign exchange keeps the paired-class label. It alone is not a flavour-changing event. |
 | In-cycle word | `InCycleEvent.generation_shift_encode`, `selected_encode`, `companion_decodes` | D on the encoded states with a supplied record/companion. Native preparation, firing and amplitude are O. |
@@ -143,14 +143,7 @@ family. Neither selects the physical generator or external modes.
 | `SpectralGapOrder` | `gap_chord` is exact for the defined diagonal exponential; monotone ordering follows in one chord branch. | Physical energy list and common elapsed time; chosen branch and invariant mode embedding. | No. It does not determine the energy list, branch or selected tick. |
 | `ChordBranch` | `branch_iff_tick_le`, `branch_at_tStar`; conditional Delta-count specialization. | Physical spread and time units. Delta is a frame count, not a derived physical duration. | No. The one-branch condition is a window, not an eliminated spectrum hypothesis. |
 
-For physical wall use, the missing bridge is an isometry P for the **selected**
-walk with `Uwalk P = P exp(-i Hwall dt)`, plus the admitted energy branch and
-common units. `NativeFlavourPropagation.evolution_intertwining` already proves
-the corresponding result for supplied native wall eigenmodes and generator.
-It does not identify them with the selected aligned tick. The selected
-workload/generator question remains in [PMAction](../PMAction/TODO.md#amplitude-spectrum-links).
-Physical mode admission and mass ordering remain in [EP](../PMElementaryParticles/TODO.md).
-None of the six files now gives an unconditional physical mixing prediction.
+The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in PMAction. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 
 ## Sweep: canonical sources and retained distinctions
 
@@ -179,7 +172,7 @@ No remaining module is an import/export-only shell.
 | Retained module group | Why it remains / why it is not a duplicate |
 | --- | --- |
 | `ReferenceSafeRestoration`, `AllRootRestoration`, `RootRepairSelection`, `RestorationBudget` | Three simple roots versus six reflection actions, with distinct charged-letter counts. Required loop repair is conditional; it is not a selected flavour law. |
-| `NativeMassBasis`, `NativeFlavourPropagation`, `LightFlavourPreparation`, `NativeFlavourStationarity` | Supplied wall-mode constructions and transport proofs; no identity to the selected aligned walk is assumed. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
 | `GenerationLink`, `GenerationBreaking`, `SubstrateLink`, `LinkKronComparison`, `ThirdGenerationMixing` | Incidence arithmetic, invariant-link spectra and no-go results remain useful. They do not define physical generation masses. |
 | `TickPlacement`, `FlavourCoherence`, `ClockRatioIdentity` | Conditional phase/branch or arithmetic results, retained as stated mathematical results. Their old physical timing/weak-fraction readings are not carried forward. |
 | `InclusiveWidth`, `FlavourConstants` | A physical-adapter specialization and mathematical constants/bounds; not re-export-only duplicates. |

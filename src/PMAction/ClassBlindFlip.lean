@@ -4,6 +4,9 @@ import PMAction.EvenRootPhase
 import PMSubstrate.E8Values
 
 /-!
+
+Internal-coordinate circuit certificates only: no spacetime Dirac placement or
+minimum physical event price follows from a word length.
 # A common root echo for all carrier classes
 
 A fixed signed root block has the desired beta action in every odd sector,

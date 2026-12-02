@@ -152,7 +152,6 @@ import PMAction.RelativisticPhase
 import PMAction.WallSpectrumLink
 import PMAction.WallLatticeSpectrum
 import PMAction.FlavourWallReduction
-import PMAction.NativeFlavourWall
 import PMAction.FlavourEvolution
 import PMAction.WallRanks
 import PMAction.WallEnergy

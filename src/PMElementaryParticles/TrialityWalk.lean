@@ -1,3 +1,5 @@
+import PMKAutomaton.TypedModes
+import PMAction.VacuumSplit
 import PMElementaryParticles.FullGenerationOrbits
 import PMKAutomaton.AlignedAmplitude
 import PMAction.CarrierFlip
@@ -162,85 +164,42 @@ theorem silent_root_counts : ∀ g : Fin 3,
       fun r => clockReading r = 0).length = (![2,8,0] : Fin 3 → ℕ) g := by
   decide +kernel
 
-/-- The native beta entry is one permutation entry within the same class. -/
-theorem beta_entry (c : Fin 3) (v w : Carrier c) :
-    CarrierVacuumSector.beta c v w =
-      if CarrierWeyl.lookup c 0 v = w then 1 else 0 := by
-  simp [CarrierVacuumSector.beta, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply]
+/-- Internal root-word coordinate certificate only; no spin placement or price. -/
+theorem coordinate_swap_entry (c : Fin 3) (v w : Carrier c) :
+ (CarrierWeyl.lookup c 0).permMatrix ℂ v w=
+   if CarrierWeyl.lookup c 0 v=w then 1 else 0 := by
+ simp [Equiv.Perm.permMatrix,PEquiv.toMatrix_apply]
 
 theorem beta_fixed_counts : ∀ c : Fin 3,
     ((Finset.univ : Finset (Carrier c)).filter
       fun v => CarrierWeyl.lookup c 0 v = v).card = (![0,4,0] : Fin 3 → ℕ) c := by
   decide +kernel
 
-/-- Display all three existing native flips in one matrix; no new coupling is added. -/
-def nativeWilson (r : ℂ) : Matrix GenerationEncoding.Native GenerationEncoding.Native ℂ :=
-  blockDiagonal' fun c => (-(r/2)) • CarrierVacuumSector.beta c
+/-- A family of typed class charts, not three new physical generation copies. -/
+abbrev TypedFamily := Σ c : Fin 3, PMKAutomaton.TypedModes.Mode c
 
-theorem wilson_cross_class_zero (r : ℂ) {c d : Fin 3} (h : c ≠ d)
-    (v : Carrier c) (w : Carrier d) : nativeWilson r ⟨c,v⟩ ⟨d,w⟩ = 0 :=
-  blockDiagonal'_apply_ne _ v w h
+def typedWilson (r : ℂ) : Matrix TypedFamily TypedFamily ℂ :=
+ blockDiagonal' fun c=>PMKAutomaton.TypedModes.onSites c ((-(r/2)) • PMAction.VacuumSplit.beta8)
 
-theorem wilson_same_class (r : ℂ) (c : Fin 3) (v w : Carrier c) :
-    nativeWilson r ⟨c,v⟩ ⟨c,w⟩ =
-      if CarrierWeyl.lookup c 0 v = w then -(r/2) else 0 := by
-  by_cases h : CarrierWeyl.lookup c 0 v = w <;>
-    simp [nativeWilson, beta_entry, smul_eq_mul, h]
+theorem wilson_cross_class_zero (r : ℂ) {c d : Fin 3} (h : c≠d)
+ (v : PMKAutomaton.TypedModes.Mode c) (w : PMKAutomaton.TypedModes.Mode d) :
+ typedWilson r ⟨c,v⟩ ⟨d,w⟩=0 := blockDiagonal'_apply_ne _ v w h
 
-def nativeLinks (p : ℝ) (j : Fin 3) :
-    Matrix GenerationEncoding.Native GenerationEncoding.Native ℂ :=
-  blockDiagonal' fun c => (1/2 : ℂ) • CarrierVacuumSector.beta c +
-    (Complex.I/2) • CarrierVacuumSector.alpha c p j
+theorem wilson_same_class (r : ℂ) (c : Fin 3) (v w : PMKAutomaton.TypedModes.Mode c) :
+ typedWilson r ⟨c,v⟩ ⟨c,w⟩=
+   PMKAutomaton.TypedModes.onSites c ((-(r/2)) • PMAction.VacuumSplit.beta8) v w := by
+ simp [typedWilson]
 
-theorem link_cross_class_zero (p : ℝ) (j : Fin 3) {c d : Fin 3} (h : c ≠ d)
-    (v : Carrier c) (w : Carrier d) : nativeLinks p j ⟨c,v⟩ ⟨d,w⟩ = 0 :=
-  blockDiagonal'_apply_ne _ v w h
+def typedLinks (j : Fin 3) : Matrix TypedFamily TypedFamily ℂ :=
+ blockDiagonal' fun c=>PMKAutomaton.TypedModes.onSites c (PMAction.SplitUpdate.coefficient j)
 
-theorem link_same_class (p : ℝ) (j c : Fin 3) (v w : Carrier c) :
-    nativeLinks p j ⟨c,v⟩ ⟨c,w⟩ =
-      (1/2 : ℂ) * (if CarrierWeyl.lookup c 0 v = w then 1 else 0) +
-        (Complex.I/2) * CarrierVacuumSector.alpha c p j v w := by
-  simp [nativeLinks, beta_entry, smul_eq_mul]
+theorem link_cross_class_zero (j : Fin 3) {c d : Fin 3} (h : c≠d)
+ (v : PMKAutomaton.TypedModes.Mode c) (w : PMKAutomaton.TypedModes.Mode d) :
+ typedLinks j ⟨c,v⟩ ⟨d,w⟩=0 := blockDiagonal'_apply_ne _ v w h
 
-/-- Two link directions use real root-word permutation entries. -/
-theorem alpha_real_entries (c : Fin 3) (p : ℝ) (v w : Carrier c) :
-    CarrierVacuumSector.alpha c p 0 v w =
-      (if CarrierWeyl.lookup c 2 v = w then 1 else 0) ∧
-    CarrierVacuumSector.alpha c p 2 v w =
-      (if CarrierWeyl.lookup c 3 v = w then 1 else 0) := by
-  simp [CarrierVacuumSector.alpha, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply]
-
-/-- The remaining direction uses the existing within-class coherent phase. -/
-theorem alpha_phase_entry (c : Fin 3) (p : ℝ) (v w : Carrier c) :
-    CarrierVacuumSector.alpha c p 1 v w =
-      ∑ u, OddCarrierPhase.phaseI c p v u *
-        (if CarrierWeyl.lookup c 4 u = w then 1 else 0) := by
-  simp [CarrierVacuumSector.alpha, OddCarrierPhase.alpha1, Matrix.mul_apply,
-    Equiv.Perm.permMatrix, PEquiv.toMatrix_apply]
-
-/-- Every odd-sector Wilson flip has the same coordinate matrix, at supplied r. -/
-theorem wilson_odd_restriction (r : ℂ) (c : Fin 3) :
-    ((-(r/2)) • CarrierVacuumSector.beta c) * CarrierParity.embedding c =
-      CarrierParity.embedding c * CarrierFlip.flip r := by
-  rw [Matrix.smul_mul, CarrierVacuumSector.beta_intertwining,
-    CarrierFlip.flip, Matrix.mul_smul]
-
-/-- The full eight-label root permutation has the same beta after odd readout. -/
-theorem beta_odd_readout (c : Fin 3) :
-    (CarrierParity.embedding c)ᴴ * CarrierVacuumSector.beta c *
-      CarrierParity.embedding c = ConcreteFermion.beta := by
-  rw [Matrix.mul_assoc, CarrierVacuumSector.beta_intertwining,
-    ← Matrix.mul_assoc, CarrierParity.isometry, one_mul]
-
-/-- The link readout is independent of carrier class, at the supplied phase input. -/
-theorem link_odd_readout (c : Fin 3) (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2)
-    (j : Fin 3) :
-    (CarrierParity.embedding c)ᴴ *
-      ((1/2 : ℂ) • CarrierVacuumSector.beta c +
-        (Complex.I/2) • CarrierVacuumSector.alpha c p j) *
-      CarrierParity.embedding c = LocalUnitary.coefficient j := by
-  rw [Matrix.mul_assoc, PMKAutomaton.AlignedAmplitude.native_coefficient_intertwining c p hp hp1 j,
-    ← Matrix.mul_assoc, CarrierParity.isometry, one_mul]
+theorem link_same_class (j c : Fin 3) (v w : PMKAutomaton.TypedModes.Mode c) :
+ typedLinks j ⟨c,v⟩ ⟨c,w⟩=PMKAutomaton.TypedModes.onSites c (PMAction.SplitUpdate.coefficient j) v w := by
+ simp [typedLinks]
 
 /-- The geometric lepton-axis sign flip is not a symmetry of the fixed beta word. -/
 theorem lepton_flip_beta_obstruction :

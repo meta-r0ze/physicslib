@@ -9,7 +9,7 @@ module finds what does: the reference itself.
 
 Setup. A wire state has a class index (`Fin 3`, the three nontrivial glue classes) and the two-wall
 Dirac components (`Sites`). Each class carries the wall Hamiltonian `hamiltonian 0 0`
-(`CarrierVacuumSector`: every class realizes the same Dirac structure). On the reference's wall
+(a supplied common spacetime Hamiltonian, independent of internal carrier coordinates). On the reference's wall
 (the second wall, `ChiralityConvention.physicalBackground`) a single-wall exchange moves class `a`
 to class `b` with a Dirac block `X a b`, conserving (it commutes with `Γ` and `Σⱼ`,
 `CarrierAdmittance.commutant_chiral`); the on-site part is the wall Hamiltonian, so `X a a = 0`.

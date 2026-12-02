@@ -41,7 +41,6 @@ import PMFlavor.NativeFlavourCurrent
 import PMFlavor.NativeMassBasis
 import PMFlavor.NativeFlavourPropagation
 import PMFlavor.LightFlavourPreparation
-import PMFlavor.NativeFlavourStationarity
 
 import PMFlavor.ReferenceSelection
 import PMFlavor.NativeReferenceFreedom

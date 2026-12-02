@@ -134,41 +134,5 @@ theorem conjugation_tie (A B : M) :
   intro j _
   exact Complex.normSq_conj _
 
-section Native
-variable (a : Fin 3) {f r : Type*} [Fintype f] [DecidableEq f] [Fintype r] [DecidableEq r]
 
-def wallStep (k : Fin 3 → ℝ) (δ : ℝ) (Y : Matrix f f ℂ) (t : ℝ) :
-    Matrix (PMAction.NativeFlavourWall.Modes (f := f) × r) (PMAction.NativeFlavourWall.Modes (f := f) × r) ℂ :=
-  NormedSpace.exp ((((-t:ℝ):ℂ)*Complex.I) •
-    (WallExchange.H (PMAction.NativeFlavourWall.momentum k) δ Y ⊗ₖ (1:Matrix r r ℂ)))
-
-theorem native_step_observed (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2)
-    (k : Fin 3 → ℝ) (δ : ℝ) (Y : Matrix f f ℂ) (t : ℝ) :
-    NativeObservation.Obs (PMAction.NativeFlavourWall.embedding (r := r) a)
-      (NativeFlavourPropagation.evolve (r := r) a p k δ Y t) (wallStep (r := r) k δ Y t) :=
-  NativeObservation.exp (PMAction.NativeFlavourWall.observed a p hp hp1 k δ Y) (((-t:ℝ):ℂ)*Complex.I)
-
-/-- Both full wall evolutions use one embedding; no separate three-mode identification
-is silently used to compose the native sectors. -/
-theorem native_wall_loop (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2)
-    (k : Fin 3 → ℝ) (δ : ℝ) (Y Z : Matrix f f ℂ) (s t : ℝ) :
-    NativeObservation.Obs (PMAction.NativeFlavourWall.embedding (r := r) a)
-      (OrderComparison.compareLoop
-        (NativeFlavourPropagation.evolve (r := r) a p k δ Y s)
-        (NativeFlavourPropagation.evolve (r := r) a p k δ Z t))
-      (OrderComparison.compareLoop (wallStep (r := r) k δ Y s) (wallStep (r := r) k δ Z t)) := by
-  exact OrderComparison.observed_loop _ _ _ _ _
-    (native_step_observed a p hp hp1 k δ Y s) (native_step_observed a p hp hp1 k δ Z t)
-
-theorem native_wall_flag (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2)
-    (k : Fin 3 → ℝ) (δ : ℝ) (Y Z : Matrix f f ℂ) (s t : ℝ)
-    (ψ : PMAction.NativeFlavourWall.Modes (f := f) × r → ℂ) :
-    OrderComparison.flag (NativeFlavourPropagation.evolve (r := r) a p k δ Y s)
-      (NativeFlavourPropagation.evolve (r := r) a p k δ Z t)
-      (PMAction.NativeFlavourWall.embedding a *ᵥ ψ) =
-    OrderComparison.flag (wallStep (r := r) k δ Y s) (wallStep (r := r) k δ Z t) ψ :=
-  OrderComparison.encoded_flag _ (PMAction.NativeFlavourWall.isometry a) _ _ _ _
-    (native_step_observed a p hp hp1 k δ Y s) (native_step_observed a p hp hp1 k δ Z t) ψ
-
-end Native
 end PMFlavor.LabelOrderComparison

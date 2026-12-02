@@ -41,20 +41,5 @@ theorem wall_reference_eigenstate (U : M) (hu : U * Uᴴ=1) (c s : ℝ)
     (mul_eq_one_comm.mp hb) hb m hd 1 v hv E he
   simpa only [wall_reference_fixed] using hh
 
-/-- One fixed configuration amplitude is an eigenstate for the whole family,
-not merely a family of different encodings with matching scalar energies. -/
-theorem native_reference_eigenstate {r : Type*} [Fintype r] [DecidableEq r]
-    (a : Fin 3) (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2)
-    (U : M) (hu : U * Uᴴ=1) (c s : ℝ) (h : c^2+s^2=1)
-    (m : Fin 3 → ℝ) (k : Fin 3 → ℝ) (δ : ℝ)
-    (v : WallDispersion.Ix → ℂ) (hv : v ≠ 0) (E : ℂ)
-    (he : WallDispersion.Hy (PMAction.NativeFlavourWall.momentum k) δ (m 1) *ᵥ v = E • v)
-    (ρ : r → ℂ) (hρ : ρ ≠ 0) :
-    let ψ := PMAction.NativeFlavourWall.encode a
-      (PMAction.FlavourWallReduction.basis U *ᵥ PMAction.FlavourWallReduction.inject 1 v) ρ
-    ψ ≠ 0 ∧ PMAction.NativeFlavourWall.generator a p k δ (PMAction.FlavourEvolution.hamiltonian (basis U c s) m) *ᵥ ψ = E • ψ := by
-  have hh := wall_reference_eigenstate U hu c s h m (PMAction.NativeFlavourWall.momentum k) δ v hv E he
-  exact ⟨PMAction.NativeFlavourWall.encode_ne_zero a _ hh.1 ρ hρ,
-    PMAction.NativeFlavourWall.encoded_eigenstate a p hp hp1 k δ _ E _ ρ hh.2⟩
 
 end PMFlavor.NativeReferenceFreedom

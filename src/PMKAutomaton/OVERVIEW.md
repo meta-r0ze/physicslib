@@ -39,7 +39,7 @@ on-site coin. This support match does not identify the two operators.
 | --- | --- | --- |
 | Forward and backward cubic support | `AlignedAmplitude.forward_cubic_neighbours`, `backward_cubic_neighbours` | Geometry, not matrix equality. |
 | Silent support and split corner | `silent_spatial_support`, `no_root_spatial_corner`, `split_triple_link_nonzero` | One-root events and split ticks have different stencils. |
-| Native Clifford coefficients | `native_coefficient_intertwining`, `split_coefficient_not_scalar` | Existing odd-carrier admission; spacetime assignment is open. |
+| Native Clifford coefficients | `TypedModes.onSites`, `split_coefficient_not_scalar` | Existing odd-carrier admission; spacetime assignment is open. |
 | Bare scalar mean fails unitarity | `scalar_average_parity_zero`, `scalar_average_not_unitary` | A matrix lift or generator is not excluded. |
 | Root-stencil generation conservation | `stencil_preserves_generation` | Holds for any matrix weights; does not select them. |
 | Payload conservation criterion | `stencil_payload_commutes`; PMAction `WallExchange.payload_symmetry_iff` | Physical charge needs both directed-link commutators. |
@@ -172,10 +172,10 @@ namespace; many files under Machine belong to `PMAction`.
 | Native reference exchange/parity | `ReferenceWalkParity.swapS`, `walk_parity`, `background_fixed` | The exchange fixes equal streams; parity also reverses the neighbour map. | A defined coordinate transformation, not a selected background event train. No aligned-key action or event cadence. |
 | Carrier reference clock cycle | `CarrierReferenceCycle.tick`, `reference_preserved`, `tick_gate_form`, `clock_closes` | Every supplied mask gives a closed cycle. Carrier gates occur at mask boundaries. The phase register, mask, gate implementation and clock price are model inputs. | The cycle acts on carrier × clock phase. It preserves its encoded reference. The mask is not selected and no aligned-key attachment is given. |
 | Uniform source candidates | `ReferenceSourceBoundary.uniformMixture`, `mixture_invariant`, `phase_fixes_uniform`, `no_closed_mixed_source` | Closed unitary control preserves the uniform mixture; reconstructed phases preserve the coherent uniform vector. Neither prepares the specified reference under those contracts. | Actual carrier actions are defined. No theorem selects either source as the physical background or maps it to an occupied aligned sector. |
-| Odd rest seeds | `OddReferenceSource.restMode`, `rest_stationary`, `rest_population`, `rest_modes_distinct` | Two exhibited unit-population zero modes per wall and native carrier class. No complete initial-state family or physical occupation is selected. | Stationarity is proved for the supplied native Hamiltonian. Carrier class c is not `GenerationClock.key c`. No imposed per-refresh loading. |
-| Odd-reference loader and source train | `OddReferenceSource.wallLoader`, `load_rest_mode`, `loading_pulse_stays_at_rest`, `odd_seed_train_restores` | The loader changes the displayed rest seed and stays in the rest kernel. Restoration requires the `loaded` supply hypothesis at every supplied visit. | Nontrivial action is defined on the rest modes. The call count, boundary source and aligned-key attachment remain inputs. |
-| Carrier vacuum operator | `PMAction.CarrierVacuumSector.hamiltonian`, `identification`, `full_intertwining` | Exact odd-sector Hamiltonian identification for supplied momentum, detuning and phase parameter. Sector preparation, coefficients and identity completion are model choices. | A Hamiltonian family on doubled carrier labels, not an automatic state-fixing background kick or its calendar. No aligned-key action is specified. |
-| Independent register vacuum | `PMAction.RegisterVacuum.generator`, `observed`, `evolution_readout`; `PMConstants.CarrierRegisterVacuum.generator`, `observed` | Constructed Hermitian generator and exact readout for supplied banks, payload and parameters. The constants adapter specializes carrier class zero. | No physical all-site preparation or primitive event schedule. `CarrierRegisterChirality.wall_matching_not_commute`, `chirality_matching_not_commute` show that proposed packet/wall masks need not commute with this vacuum. Those masks are not aligned-key projectors. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
 | Class-definite reference and exchange | `ReferenceClassHop.act`, `reference`, `stationary_iff`; `PersistenceSelections.robust_iff` | On the supplied reference wall, stationarity excludes exchanges out of the reference support; robustness is conditional on independent class phases. The exchange blocks and required phase threats are inputs. | An action on class × spinor modes exists. It is not a specified event sequence on aligned sector fields. Native class labels, omitted-class generations and aligned keys need their existing distinct conventions; no new transport is introduced here. |
 | Clock plane | `PMSubstrate.ClockPlane.cu`, `cv`, `e8_clock_plane`, `clock_glue`; `ClockRing.clockReading` | The plane and discriminant reading are derived for the displayed vectors. `GenerationClock.plane_key_table`: cu has key (0,1), cv has key zero, and both read zero. | Vectors and a readout are not background kicks. Neither vector is prescribed as a translation applied once per refresh. |
 | Clock sites and receiver | `ClockSites.site`, `site_add_forward`, `site_add_backward`; `RingReceiver.tick`, `LocalController.applyGuard` | A root tick advances the clock site; ring size is Δ. Identifying a receiver tick with a root event is a model premise. | Receiver actions exist on requests, probes and ports, with supplied guard and contents. Their physical attachment to an aligned occupied sector is not specified. The clock readout alone has no state action. |
@@ -244,7 +244,7 @@ are not interchangeable. The papers' names do not supply the missing vertex.
 | Actual domain-wall hop | `no_scalar_repairs_directed_hop` | The existing directed hop is −β(1+γ)/2. No scalar multiple of `wallLink` equals this hop on the same walls. This tests the existing operator, not every possible future scalar vertex. |
 | Exact operator map | `domainwall_hop_map` | The exact relation is H(0,0) = -beta8 * wallLink. The beta operator is required; scalar rescaling does not replace it. |
 | Chirality versus outer wall | PMAction `WallChiralCurrent.kernel_projector`, `WallRest.outer_wall_not_chiral_sector`; KA `LinkCrossing.wall_link_kills_zero_kernel` | The current projector selects the second outer wall only on the actual domain-wall zero kernel. Off that kernel it can retain a first-wall state. The canonical graded coefficient annihilates that kernel. This is not a no-go for a future mass-generating vertex. |
-| Existing carrier map | PMAction `CarrierVacuumSector.embedding`; `Matrix.fromBlocks_mulVec` | `CarrierVacuumSector.embedding` embeds the two spinor walls into odd modes of two copies of the same native carrier class and keeps their outer tags. It does not select distinct-class generation placement or a scalar coupling. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
 | Scalar charge contract | PMConstants `SectorLinks.links_iff_yukawa`, `standard_links`, `LinkMass.link_charge_one` | The four endpoint charge differences are (1,−1,−1,1). They are charges, not matrix elements or generation-dependent coupling amplitudes. `LinkMass.theta` acts on a scalar weak doublet; it is not a supplied scalar-dependent fermion vertex on Sites. |
 
 The unqualified step-1 identification therefore does not hold: common wall
@@ -547,19 +547,15 @@ do not fix the interacting carrier rates or the physical occupied mode.
 
 ## Sector charge
 
-The charge table labels raw carriers. The chosen odd light space is not
-closed under that charge action. The charge-attachment test stops at step 1.
+`SectorCharge` retains raw internal carrier readouts and antipodal geometry.
+The physical operator construction is now the separate-factor `TypedModes`.
 
-| Test | Result | Lean entry point |
+| Result | Lean entry point | Scope |
 | --- | --- | --- |
-| Carrier readout | Existing cyclic triality carries each class to the vector frame. Axis and sign give Q/L on the left and u/d/nu/e on the right, with electric charge T3 + (B-L)/2. | `SectorCharge.toVector`, `full_carrier_table`, `electric_from_carriers`; PMConstants `CarrierRepresentation.charges_from_carriers`. The frame does not select physical generation or carrier rates. |
-| Odd light modes | Antipodal partners have opposite amplitudes, the same axis and opposite signs. Their right types and charges differ. No nonzero embedded right mode is pure in one right type. | `embedding_odd`, `antipodal_readout`, `pure_type_odd_zero`, `fixed_mode_type_obstruction`. |
-| Charge closure | Raw diagonal charge sends every nonzero odd amplitude outside the odd subspace. | `charge_odd_iff_zero`, `fixed_mode_charge_obstruction`. An independent charge-compatible fibre would be additional physical data. |
-| Explicit cross-wall failure | The other-wall vector carrier is on the lepton axis with charge 0 and needs an L partner. In each convention the paired reference class has a carried colour-axis Q carrier with charge 2/3. Its cross-wall kernel entry is -1/4, so the induced DetunedWire entry is -d[g]*delta/4, nonzero iff both factors are nonzero. | `reference_pair`, `cross_kernel`, `wire_changes_axis`, `wire_entry_zero_iff`, `reference_incidence`. The embeddings use PMAction `WallSeesaw.ix` with opposite light chiralities. This tests the scalar generation-only mass block with its existing spectator spin, not a derived physical KA coin or every possible native completion. |
-| Economy and convention test | With nonzero reference carrier and cycle product, the resonant flip is nonzero and the displayed cross-wall entry changes the axis, the required partner type and charge in either incidence convention. | `economy_type_mixing`, `incidence_type_mixing`; PMAction `OtherWallStationary.flip_nonzero`. The existing class-admission premises include the vector class (`vector_class_admitted`). |
-| Per-sector zero modes | Not obtained: the requested carrier-type sectors fail the preceding test. The existing flavour determinant zero remains an untyped statement. | No per-type massless-generation or zero-mode charge theorem is inferred. Supply a charge-compatible native light space and its operator intertwiner first. |
-| Reserved axis and LightSplit | Axis zero is the lepton axis; its carriers read L or nu/e, while the others read Q or u/d. This geometry gives no carrier wall ratio or asymmetric flip rate. | `reserved_axis_table`; PMConstants `ReferenceAxis.axis_stabilizer`. PMAction `LightSplit.near_maximal` still needs its explicit ratios and inequality. |
-
+| Internal axis/sign readout | `SectorCharge.full_carrier_table`, `electric_from_carriers` | Triality carries each class to its vector chart; this selects no occupied carrier. |
+| Raw odd geometry | `antipodal_readout`, `pure_type_odd_zero`, `charge_odd_iff_zero` | Coordinate identities only; no Dirac realization on these axes remains. |
+| Canonical operator charge | `TypedModes.operator_preserves_charge_and_species`, `zeroMode_charge_and_type` | Spin/walls and internal type are independent factors; per-type Economy still has named incidence and event-law premises. |
+| Reserved axis | `SectorCharge.reserved_axis_table` | Internal axis zero is the lepton axis; no carrier amplitude or wall rate follows. |
 
 ## Typed modes
 
@@ -579,49 +575,14 @@ physical sector or derive its carrier rates.
 | Economy zero modes | Under `SameIncidence` and `EconomyPerType`, each occupied species restriction has determinant zero and a nonzero kernel. Zero is an attained lower bound of squared mass, so the lightest generation of each type is massless in this first-order model. | `per_type_economy`, `per_type_lowest_squared_mass`, `all_species_zero`; witnesses lie inside the type projector, not its excluded complement. `zeroMode_light_equation` places a witness on the other wall with positive chirality and independent internal charge. |
 | Charges of the zeros | u: 2/3; d: -1/3; nu: 0; e: -1. The assignment follows from internal type, not the generation amplitudes. | `charge_table`, `zeroMode_charge_and_type`, `typed_coherent_zero`. Rates stay symbolic. |
 | Flip and offset limits | Independent per-type Economy needs separate flip freedom and the stated stationary price contract. A shared flip requires equal cycle products. The real lazy branch needs a positive real product; an offset keeps an adjoint-null zero on the reference side, with the same charge. | `shared_flip_requires_equal_products`, `lazy_flip_value`, `typed_lazy_zero`; reuse `OtherWallFlipEvent`. No claim about the exact spectrum of the physical finite KA coin follows. |
-| Legacy conflict | The old embedding identifies Dirac components with carrier axes. Its displayed native mass entry is -d[g] delta/4 from lepton axis to colour axis and is not charge-equivariant. Nontrivial colour cannot commute with Dirac matrices on those same four axes. | `old_placement_conflict`, `old_placement_not_charge_equivariant`; canonical PMAction `ColourRegister.colour_not_on_axes`, `factor_commutes`, `readout_colour_free`. Old code is retained pending migration. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
 
-### Internal-axis Dirac retirement inventory
+### Canonical typed placement
 
-The grep inventory below includes all modules containing `CarrierVacuumSector`.
-Direct embedding consumers are distinguished from broader namespace/import/doc
-hits. This is an API migration list, not every transitive import dependency.
-`TypedModes` retains the old model only through the raw carrier table and its
-negative-control conflict proof; `TypedModesBridge` imports that record indirectly.
-
-| Module | Grep result |
-| --- | --- |
-| `PMAction.CarrierAdmittance` | Other API/import or documentation reference |
-| `PMAction.ColourRegister` | Other API/import or documentation reference |
-| `PMAction.EvenComplement` | Other API/import or documentation reference |
-| `PMAction.LocalIsometricDynamics` | Direct embedding use after open |
-| `PMAction.NativeDetuning` | Other API/import or documentation reference |
-| `PMAction.SplitClassBlindFlip` | Other API/import or documentation reference |
-| `PMAction.StateIdentification` | Direct named embedding use |
-| `PMConstants.CarrierRegisterModel` | Direct named embedding use |
-| `PMConstants.GenerationVacuumChoice` | Direct named embedding use |
-| `PMElementaryParticles.DoubletSign` | Other API/import or documentation reference |
-| `PMElementaryParticles.TrialityWalk` | Other API/import or documentation reference |
-| `PMFlavor.NativeFlavourCurrent` | Other API/import or documentation reference |
-| `PMHadrons.BetaCalibration` | Direct embedding use after open |
-| `PMKAutomaton.AlignedAmplitude` | Other API/import or documentation reference |
-| `PMKAutomaton.Components` | Other API/import or documentation reference |
-| `PMKAutomaton.LinkCrossing` | Other API/import or documentation reference |
-| `PMKAutomaton.Machine` | Other API/import or documentation reference |
-| `PMKAutomaton.Machine.CarrierClassBundle` | Direct named embedding use |
-| `PMKAutomaton.Machine.CarrierClifford` | Other API/import or documentation reference |
-| `PMKAutomaton.Machine.CarrierReadoutQuotient` | Direct embedding use after open |
-| `PMKAutomaton.Machine.CarrierVacuumEvolution` | Direct embedding use after open |
-| `PMKAutomaton.Machine.CarrierVacuumSector` | Owner; retained |
-| `PMKAutomaton.Machine.NativeLocalityBoundary` | Other API/import or documentation reference |
-| `PMKAutomaton.Machine.ReferenceClassHop` | Other API/import or documentation reference |
-| `PMKAutomaton.Machine.RegisterReference` | Other API/import or documentation reference |
-| `PMKAutomaton.Machine.RegisterSplit` | Other API/import or documentation reference |
-| `PMKAutomaton.Machine.RegisterVacuum` | Direct named embedding use |
-| `PMKAutomaton.Machine.VectorEvenFrame` | Other API/import or documentation reference |
-| `PMKAutomaton.NoGo` | Other API/import or documentation reference |
-| `PMKAutomaton.OddReferenceSource` | Direct named embedding use |
-| `PMKAutomaton.SectorCharge` | Direct named embedding use |
+The internal-axis Dirac placement has been retired. Spin and walls act on
+spacetime Sites; type and charge act on the independent internal carrier factor.
+The [retirement manifest](PLACEMENT_RETIREMENT.md) lists every removed declaration
+and each migration. Generic bank, observation and transport results remain.
 
 ## Shared flip test
 

@@ -1,5 +1,5 @@
 import PMAction.AlignedWalk
-import PMAction.NativeFlavourWall
+import PMAction.WallExchange
 import PMElementaryParticles.CarrierChannels
 import Mathlib.Data.Matrix.Basis
 
@@ -69,15 +69,6 @@ theorem free_links (j : Fin 3) :
       ((SplitUpdate.coefficient j)ᴴ ⊗ₖ (1 : Matrix Channels _ ℂ))*
         ((1 : Matrix PMAction.ConcreteFermion.Sites _ ℂ) ⊗ₖ charge) := by
   constructor <;> simp only [← mul_kronecker_mul, one_mul, mul_one]
-
-/-- The full native two-wall Hamiltonian has the instantiated payload conservation. -/
-theorem native_charge (c : Fin 3) (p : ℝ) (k : Fin 3 → ℝ) (d1 d2 : ℝ)
-    (Y : Matrix Channels Channels ℂ) (h : charge*Y=Y*charge) :
-    let B := (1 : Matrix (CarrierEvents.Carrier c) _ ℂ) ⊗ₖ charge
-    let P := fromBlocks B 0 0 B
-    P*NativeFlavourWall.nativeHamiltonian2 c p k d1 d2 Y =
-      NativeFlavourWall.nativeHamiltonian2 c p k d1 d2 Y*P :=
-  NativeFlavourWall.native_payload_symmetry c p k d1 d2 charge Y h (adjoint_charge Y h)
 
 def neutrino : Channels := .inr (.inr (.inl 0))
 def electron : Channels := .inr (.inr (.inl 1))

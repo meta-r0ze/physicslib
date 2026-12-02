@@ -6,7 +6,6 @@
 
 - carriers kappa per (class, wall, type) from the reference background. Derive physical admission of the separate TypedModes factor, the common-incidence light-operator identification, carrier/crossing rates and the per-type pricing/flip law. Derive the actual internal-register read execution, same-spectrum replacement family and non-read bills (`FlipReadPricing.type_spectrum_selection` is conditional); determine whether these select a species-blind primitive attempt law: KA `SharedFlip.not_type_blind` permits unequal admissible rates while preserving charge and reference-wall stationarity. Shared flip compatibility requires equal cycle products; tensor placement and the conditional Economy theorem do not supply that premise.
 
-- retire the internal-axis Dirac placement in favour of TypedModes. Migrate the complete grep inventory in [KA OVERVIEW](../PMKAutomaton/OVERVIEW.md#internal-axis-dirac-retirement-inventory), including the retained conflict record. Keep the old modules until their consumers and readout contracts have been replaced.
 
 
 
@@ -46,15 +45,7 @@ EP consumes those results for identification and comparison.
 
 ## Decay and renewal
 
-- Identify the background/packet split and gross consumption/restoration account (`JointSuccessorConstraints.net_debit_independent`).
-- Define locality and primitive root-event admission for joint successors (`RecordTransport.tick_local`, `ClockedRootTrials.quiet_trial_tick`).
-- Specify joint charge/label readouts, symmetry, no-packet embedding and the clamped-background restriction (`Components.joint_lift_iff`).
-- Construct the occupied successor and derive its requests and bank operation (`Components.jointTick`).
-- Identify each write/export/reset, its owner, source and readiness deadline (`RecordSupply.clean_supply`).
-- Prove within-period renewal and stationary-background return without an intermediate deficit (`OddReferenceSource.rest_stationary`, `BoundaryErasure.cycleErased`).
-- Identify export ownership, disposal and return connections (`BoundaryErasure.policy_cycle_counts_booked_exports`).
-- Derive the occupied reference and loaded seed at each renewal visit (`OddReferenceSource.odd_seed_train_restores`).
-- Derive disturbances and tolerance for the occupied orbit (`OpenHandoff.acceptance_iff_supply`).
+- Derive physical typed-sector admission, its reference/current contract and event price. Generic record and transport identities alone do not supply these inputs.
 
 ## Sector necessary response
 

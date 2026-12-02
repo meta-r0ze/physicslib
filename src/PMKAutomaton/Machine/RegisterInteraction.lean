@@ -1,15 +1,8 @@
-import PMKAutomaton.Machine.RegisterVacuum
+import PMKAutomaton.Machine.RegisterHamiltonian
 
-/-!
-# Two-bank coherent interactions and a native chiral-current construction
-
-Swapping the bank names supplies a genuine second-bank hopping generator.
-Hermitian products realize any supplied Hermitian tensor interaction, with
-exact all-state readout, unitary evolution and total-occupation conservation.
-The native gamma word supplies the spinor chiral projector; the payload charge
-is supplied separately. This constructs a current operator, not a constraint
-identifying the packet tag with the spinor wall, nor a physical charge selection.
--/
+/-! Generic number-conserving two-bank tensor interactions. The internal-axis
+Dirac chiral-current specialization is removed. Supplied typed spin operators
+can use this generic interface without identifying spin and internal axes. -/
 noncomputable section
 set_option synthInstance.maxSize 512
 set_option backward.isDefEq.respectTransparency false
@@ -128,23 +121,5 @@ theorem evolution_readout (A : Matrix a a ℂ) (B : Matrix b b ℂ)
       NormedSpace.exp (z • (A ⊗ₖ B)) *ᵥ (embeddingᴴ *ᵥ ψ) :=
   NativeObservation.readout (NativeObservation.exp (observed A B hA hB) z) ψ
 
-section Current
-variable (c : Fin 3)
 
-def current (B : Matrix b b ℂ) :
-    Matrix (RegisterVacuum.Config (b := b) c) (RegisterVacuum.Config (b := b) c) ℂ :=
-  interaction (RegisterVacuum.nativeProjector c) B
-
-theorem current_observed (B : Matrix b b ℂ) (hB : B.IsHermitian) :
-    Obs (RegisterVacuum.embedding (b := b) c) (current c B)
-      (WallChiralCurrent.projector ⊗ₖ B) := by
-  apply NativeObservation.compose (observed _ B (RegisterVacuum.projector_hermitian c) hB)
-  exact NativeObservation.tensor (RegisterVacuum.native_projector_observed c)
-    (show Obs (1 : Matrix b b ℂ) B B from ⟨by simp, by simp⟩)
-
-theorem current_unitary (B : Matrix b b ℂ) (t : ℝ) :
-    NormedSpace.exp ((-Complex.I * t) • current c B) ∈ unitary _ :=
-  evolution_unitary _ B t
-
-end Current
 end PMAction.RegisterInteraction

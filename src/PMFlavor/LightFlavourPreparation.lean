@@ -97,26 +97,5 @@ theorem light_frame_exists (k : Fin 3 → ℝ) (δ : ℝ) (Y : Matrix (Fin 3) (F
     exact (lift_eigenstate k δ Y U hl hr hY.eigenvalues hd j (w j)
       (normalized_ne_zero (v j) (hv j)) _ (hw j)).2
 
-/-- All preparation/eigenmode hypotheses of the native propagation bridge are
-satisfied on the regular light branches of a supplied Hermitian three-flavour link. -/
-theorem native_light_propagation_exists {r : Type*} [Fintype r] [DecidableEq r]
-    (c : Fin 3) (p : ℝ) (hp : 0 < p) (hp1 : p < 1/2) (k : Fin 3 → ℝ) (δ : ℝ)
-    (Y : Matrix (Fin 3) (Fin 3) ℂ) (hY : Y.IsHermitian)
-    (hy : ∀ j, hY.eigenvalues j ≠ 0)
-    (hM : ∀ j, 0 < WallDispersion.msq3 (PMAction.NativeFlavourWall.momentum k) +
-      WallDispersion.lightGapSq δ (hY.eigenvalues j)) (ρ : r → ℂ)
-    (hρ : ∑ j, star (ρ j) * ρ j = 1) :
-    ∃ Ψ : Matrix (Ix (Fin 3)) (Fin 3) ℂ, Ψᴴ * Ψ = 1 ∧
-      ∀ (U : FlavourCurrent.M), U * Uᴴ = 1 → ∀ t : ℝ,
-      (NativeFlavourPropagation.frame c Ψ ρ U)ᴴ *
-        NativeFlavourPropagation.evolve (r := r) c p k δ Y t *
-        NativeFlavourPropagation.frame c Ψ ρ U =
-      PMAction.FlavourEvolution.evolution U
-        (fun j => Real.sqrt (WallDispersion.msq3 (PMAction.NativeFlavourWall.momentum k) +
-          WallDispersion.lightGapSq δ (hY.eigenvalues j))) t := by
-  obtain ⟨Ψ,hΨ,he⟩ := light_frame_exists (PMAction.NativeFlavourWall.momentum k) δ Y hY hy hM
-  refine ⟨Ψ,hΨ,?_⟩
-  intro U hU t
-  exact NativeFlavourPropagation.compressed_evolution c p hp hp1 k δ Y Ψ ρ _ he hΨ hρ U hU t
 
 end PMFlavor.LightFlavourPreparation
