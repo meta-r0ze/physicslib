@@ -10,7 +10,7 @@ import tempfile
 
 def compose(repo):
     paths = ['src/PMKAutomaton/LightSpectrum.lean', 'src/PMKAutomaton/Values.lean',
-             'tools/e8p/LightSpectrumInput.lean']
+             'tools/diagnostics/light_spectrum/LightSpectrumInput.lean']
     sources = {p: (repo/p).read_text() for p in paths}
     marker = '/-- Computable one-type invariants for comparison tools.'
     values = sources[paths[1]]
@@ -36,7 +36,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True, help='successful Lean export log')
     args = parser.parse_args()
-    repo = Path(__file__).resolve().parents[2]
+    repo = Path(__file__).resolve().parents[3]
     source, hashes = compose(repo)
     with tempfile.TemporaryDirectory(prefix='pm-light-values-') as directory:
         path = Path(directory)/'LightValuesExport.lean'

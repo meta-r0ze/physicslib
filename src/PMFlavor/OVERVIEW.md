@@ -94,7 +94,7 @@ names/provenance live in [Catalog.lean](../../tools/e8p/E8PConstants/Catalog.lea
 | CKM J: `jarlskog` | `CKM.jarlskog_ckm`, `pm_jarlskog_matrix`; `Downstream.pmJ_pos`. | P four CKM formula inputs. A nonzero J of the supplied matrix is not a derived native CP source. |
 | Separate geometric J: `jarlskog_geo` | `CKM.pm3J_bounds`, `papers_disagree`; `JarlskogReview.ratio_window`. | P separate geometric proposal. It differs from the matrix invariant; these are not two equal definitions of physical J. |
 | Wolfenstein: `wolf_lambda`, `wolf_A`, `wolf_rho`, `wolf_eta` | `Wolfenstein` bounds; `WolfensteinBar.zbar_eq`, `rhoBar_bounds`, `etaBar_bounds`. | D coordinates of the same supplied CKM matrix. The rho/eta rows are barred; physical current/basis identification O. |
-| CKM phase / triangle: diagnostic leaf `ExperimentalPulls` | `CPPhases`, `TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`. | P arctan(sigma/chi) and input angles; O physical flux/orientation and sector frames. |
+| CKM phase / triangle: [e8p experimental-comparison leaf](../../tools/e8p/E8PConstants/PMFlavor/ExperimentalPulls.lean) | `CPPhases`, `TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`. | P arctan(sigma/chi) and input angles; O physical flux/orientation and sector frames. |
 | PMNS solar: `sin2_theta12` | `GoldenGeometry.pentagon_ratio_eq_phi`, `SixHundredCell`; `HalfTurnMixing.half_turn_golden`. | D golden ratio and sine identity. P solar function 1/(2phi); O why it differs from the aperture share pi/10. |
 | PMNS atmospheric: `sin2_theta23` | `FlavourInvariants.atmos_eq`, `PMNSGeometry.atmospheric_role_form`; `Theta23Wall.common_wall_cancels`. | P supplied strain formula. O generation-dependent current asymmetry; a common wall factor cancels. |
 | PMNS reactor: `sin2_theta13` | `FlavourInvariants.reactor_eq`, `PMNSGeometry.reactor_role_form`. | D count arithmetic sigma-chi. P conductance readout and outlet identification; O native current probability. |
@@ -162,11 +162,9 @@ The canonical placement is KA `TypedModes`: spacetime spin and walls are separat
 | PMNS angle outputs | `PMNS.sineSquared` | Duplicate seven-form ledger and two geometric output definitions deleted. Role/form identities remain theorems. |
 | Measured comparison checks | `E8PConstants.FlavourDressingBenchmarks` in Experimental.lean | CKM row/column and Z/W benchmark checks moved out of src. No e8p row or scoring change. |
 
-The initial 88 files are 85 Lean modules and three docs. `ReactorConductance`
-was the only duplicate-only leaf: its positivity lemma was unused, and its
-role notes now live beside `PMNSGeometry.reactor_role_form`.
-`SharedWeakMixing` is renamed `ClockRatioIdentity`, with the narrower
-`legacy_clock_ratio_identity` theorem. No current weak fraction is redefined.
+Reactor role notes are owned by `PMNSGeometry.reactor_role_form`.
+`ClockRatioIdentity.legacy_clock_ratio_identity` retains the narrower clock
+arithmetic result; it does not redefine a physical weak fraction.
 No remaining module is an import/export-only shell.
 
 | Retained module group | Why it remains / why it is not a duplicate |

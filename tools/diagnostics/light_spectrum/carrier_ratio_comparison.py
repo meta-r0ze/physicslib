@@ -128,7 +128,7 @@ def comparison(raw, mz):
               'rational sign brackets narrower than 1e-28. It checks reconstructed spectral ratios',
               'and the Koide quadratic. It does not assert uniqueness of the inverse fit.',
               'Frozen common-scale values and provenance are in `mz_running_benchmark.json`.',
-              'All measured and inferred numerical values stay in tools/e8p.']
+              'Measured inputs and inverse-fit outputs stay in the diagnostic/reference layers, never in src.']
     return '\n'.join(lines)+'\n'
 
 

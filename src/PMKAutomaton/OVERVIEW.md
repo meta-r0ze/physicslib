@@ -504,7 +504,7 @@ No classical census is identified with a conserved-sector spectrum.
 | Collision-only passing streams do not bind | `NoGo.Collision.no_confined_collision_only` | Infinite-cover localization fails for this Boolean occupation law. |
 | Radius-two densities cannot match all tested turn averages | `NoGo.Density.no_joint_turn_normalization`, `no_joint_at_rest_normalization` | Equal neighbourhood multisets, unequal averages; not a general no-energy theorem. |
 | Both affine clock trials fail at rest | `NoGo.AffineClock.no_at_rest_return` | Applies to t+site and t-site, not all geometry. |
-| Certified rest vectors are stationary | `NoGo.StationaryReference.rest_evolution_fixed`, `split_rest_fixed` | Exact evolution fixes the stated modes; no ticking clock follows. |
+| Supplied kernel vectors are stationary | `NoGo.StationaryReference.exponential_fixes_kernel` | The exponential fixes a supplied kernel vector; no ticking clock follows. |
 
 See [SCOPE](../../SCOPE.md#named-premises) for the remaining physical inputs.
 
@@ -635,7 +635,7 @@ read-count selection theorem.
 | Interface | Content | Scope |
 | --- | --- | --- |
 | KA `Values.lightPlusTraceQ`, `lightPlusProductQ`, `lightReverseTraceQ`, `lightReverseProductSqQ` | Exact rational evaluations of the proved invariant formulas. `light_invariants_degree` certifies their interpolation degree. | No fitted ratio or measured input is in these values. |
-| [e8p inverse report](../../tools/e8p/LightSpectrumComparison.md) | Per-type inverse ratios, both orientations, reciprocal forward branches and the conditional shared-flip comparison. | Comparison only. Cross-sector interpretation needs common scale, scheme, mass conversion and crossing normalization. Carrier ratios and per-type orientation remain open. |
+| [light-spectrum inverse diagnostic](../../tools/diagnostics/light_spectrum/LightSpectrumComparison.md) | Per-type inverse ratios, both orientations, reciprocal forward branches and the conditional shared-flip comparison. | Comparison only. Cross-sector interpretation needs common scale, scheme, mass conversion and crossing normalization. Carrier ratios and per-type orientation remain open. |
 
 ## Carrier ratio: what the tree supplies
 

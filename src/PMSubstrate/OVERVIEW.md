@@ -63,7 +63,7 @@ coordinating other transitions, subtract (`NetCost.removal_subtracts`, `NetIndex
 
 | Term | Value | Meaning | Main theorems |
 |---|---|---|---|
-| Capacity | 43π | largest boundary a causal cycle allows, any shape; only distinctions cost | `Capacity.capacity_is_max`, `Capacity.barbier`, `Distinctions.only_distinctions_cost` |
+| Capacity | 43π | largest boundary a causal cycle allows, any shape; only distinctions cost | `CapacityBarbier` owns `Capacity.capacity_is_max` and `Capacity.barbier`; `Distinctions.only_distinctions_cost` |
 | Map | 2 | full 2π turns of the boundary to close (Gauss–Bonnet) | `Descartes.descartes`, `Derived.boundary_sphere` |
 | Protocol | −1/167 | the one successor among the residual addresses | `PersistenceEvents.protocol_persistence`, `TollFilters.residual_card` |
 | Governor | −2/43 | the boundary's turns spread uniformly over the cycle | `ImpedanceTerms.governor_uniform` |
@@ -129,7 +129,7 @@ The share is signed and is given as a percent. A zero entry is exact.
 | `PMSubstrate/E8Values.lean` | canonical E8 record names `D, Δ, ν, σ, χ, R_M, N`, the derived loads, and `overhead`; exported by the `PMSubstrate` root |
 | `PMSubstrate/Pillars`, `Comparison`, `PhysicalBridge` | PM failure modes, Postulate R, and conditional physical bridge lemmas |
 | `PMSubstrate/SIUnits` | the single source for unit conversions (CODATA 2022 `m_e`, exact `ħc` and `c`); `m_e` is the mass unit by proof (`scale_no_unique_min`), not a prediction |
-| measured α comparisons | moved to the e8p layer (`E8PConstants.ExperimentalComparison`); not part of the axiom-checked tree |
+| measured α comparisons | moved to the e8p layer (`E8PConstants.PMSubstrate.ExperimentalComparison`); not part of the axiom-checked tree |
 | `PMSubstrate/Research/` | alternative routes, counterexamples and necessity tests (not on the main path) |
 | `../classification/` | vendored class-number-one proof (Peter W. Murphy, Apache-2.0) |
 | `../audits/` | scoped axiom audits for the research modules |

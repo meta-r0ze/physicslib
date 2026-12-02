@@ -279,7 +279,7 @@ in `src` and `tools`; imports through library roots also reach downstream users.
 | `GenerationOrbits` | Slice-generator actions fix glue keys. | These generators alone do not answer the full Closure question. |
 | `FullGenerationOrbits` | Full raw clock group exchanges a pair; class-respecting placed-channel subgroup has trivial generation action. | Physical cost invariance is conditional on its actual symmetry. |
 | PMKAutomaton `ClockSymmetry`, `ClockSymmetryGenerators` | Intrinsic stabilizers, exhaustive generators, induced glue action. | Full 43-state reading is additional data to the clock-root stabilizer. |
-| `TrialityWalk` | Clock/reference breaker classes; common odd coefficient readouts; flavour index transport. | A reference-ray condition fixes all keys; no forced mu/tau map or turn law. |
+| `TrialityWalk` | Clock/reference breaker classes; separate-factor coefficient placement and class-support/index transport. | A reference-ray condition fixes all keys; no forced mu/tau map or turn law. |
 
 ## Decay interfaces and premises
 
@@ -315,7 +315,7 @@ Retired approaches are not open tasks.
 | Classical autonomous-rule particle census | The Boolean receiver does not select the substrate amplitude generator. Full-cycle parity also excludes one turn per return. | `PMKAutomaton.ClassicalLimit.closed_cycle_even`, `NoGo.one_site_not_closed`; PMAction `RestPhaseBridge.exact_energy_conserved`. | `9df4480` |
 | Stored per-site particle clock | Supplied clock copies were not derived from the native walk. The conditional 86-tick cycle is a comparison result only. | `PMKAutomaton.NoGo.Reader.no_packet_reader`, `no_receiver_field_reader`; `ClassicalLimit.SingleGate.unit_cycle`. | `9df4480` |
 | Serialized carrier schedule as particle dynamics | Sector directions do not select native root events or a fixed full-symmetry serial word. | `PMKAutomaton.NoGo.CarrierDirections.no_integral_direction`, `SerialFrame.no_fixed_equivariant_frame`. | `9df4480` |
-| Triality vector plus an equivalent spinor pair | Keeping both clock and reference rays fixes all three generation keys. Equal native readouts still do not select sector inputs. | `TrialityWalk.reference_ray_fixes_generations`, `beta_odd_readout`, `link_odd_readout`. | `b2f73e0` |
+| Triality vector plus an equivalent spinor pair | Keeping both clock and reference rays fixes all three generation keys. Equal native readouts still do not select sector inputs. | `TrialityWalk.reference_ray_fixes_generations`; the former odd-readout certificates belong to the cited historical tree. | `b2f73e0` |
 | Flat generator cost minimization as a particle law | Selection requires the native workload and action. The classical turn account alone selects zero, or has no positive minimum. | PMAction `GeneratorSelection.unique_classical_minimum`, `positive_no_minimum`; scaling ties require an explicit invariant-cost hypothesis. | `9df4480` |
 
 ## Per-type light spectrum
@@ -355,7 +355,7 @@ read-count selection theorem.
 | Interface | Content | Scope |
 | --- | --- | --- |
 | KA `Values.lightPlusTraceQ`, `lightPlusProductQ`, `lightReverseTraceQ`, `lightReverseProductSqQ` | Exact rational evaluations of the proved invariant formulas. `light_invariants_degree` certifies their interpolation degree. | No fitted ratio or measured input is in these values. |
-| [e8p inverse report](../../tools/e8p/LightSpectrumComparison.md) | Per-type inverse ratios, both orientations, reciprocal forward branches and the conditional shared-flip comparison. | Comparison only. Cross-sector interpretation needs common scale, scheme, mass conversion and crossing normalization. Carrier ratios and per-type orientation remain open. |
+| [light-spectrum inverse diagnostic](../../tools/diagnostics/light_spectrum/LightSpectrumComparison.md) | Per-type inverse ratios, both orientations, reciprocal forward branches and the conditional shared-flip comparison. | Comparison only. Cross-sector interpretation needs common scale, scheme, mass conversion and crossing normalization. Carrier ratios and per-type orientation remain open. |
 
 ## Carrier ratio and reference accounts
 

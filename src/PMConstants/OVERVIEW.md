@@ -113,10 +113,6 @@ generation/current identification and a breaking law are still required.
 
 The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in PMAction. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 
-The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in PMAction. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
-
-The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in PMAction. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
-
 `CarrierRegisterChirality` rules out imposing naive packet/wall or packet/Dirac-
 chirality matching as a reducing sector of the complete vacuum Hamiltonian:
 gapped states cross both matchings already at zero momentum and detuning. The
@@ -295,7 +291,7 @@ Generated from `PMConstants.lean`'s imports (in import order) and each module's 
 | `FloorNeutrino` | Bare thermal tower and common-scale splitting obstruction |
 | `BetaUniversality` | The rank rule for the beta coefficient fails its own universality test |
 | `GravityAccounting` | Which channel count the gravitational coupling can persist with |
-| scalar accounting (measured G_F/m_H selection) | moved to the e8p comparison layer (`E8PConstants.ScalarAccounting`) |
+| scalar accounting (measured G_F/m_H selection) | moved to the e8p comparison layer (`E8PConstants.PMConstants.ScalarAccounting`) |
 | `ScalarLedger` | `scalarBudget = σ−χ = 3`, `scalarLabels = ν+σ+χ = 23`, `scalarGain`, `scalarGain_eq`, `twice_scalarGain_eq_stiffnessCost`, `scalarMassSq_eq`, `scalarBudget_eq_movedCount`; factorised scalar ledger. |
 | `BoundaryStorage` | The gravity residual's boundary-storage term |
 | `CarrierActions` | Actual finite carrier operations behind two representation columns. |
@@ -340,7 +336,7 @@ Generated from `PMConstants.lean`'s imports (in import order) and each module's 
 | `ReadoutScales` | Where each readout is matched |
 | `RunningLinks` | Paper III's running coefficients come from Paper II |
 | `MatterRunning` | Paper II's dynamics applied to Paper III's derived content |
-| hypercharge scope (measured W-mass selection) | moved to the e8p comparison layer (`E8PConstants.HyperScope`) |
+| hypercharge scope (measured W-mass selection) | moved to the e8p comparison layer (`E8PConstants.PMConstants.HyperScope`) |
 | `PreparationSelection` | The uniform preparation as an instance of law selection; `packet_preparation_uniform` is placement-free (any injective placement of the packet channels into the 32 substrate channels), with the placement supplied by EP (`ChannelPlacement.packetChannel`) |
 | `StableReadout` | Why the colour formula pairs `α(0)` with `α_s(M_Z)` |
 | `RegulatoryLabels` | The 23 regulatory labels are the coordinates of a link hop |

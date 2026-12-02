@@ -175,7 +175,8 @@ ratio, both CP-to-baryon windows, and `z_eq`.
 Caveat: the Paper 5 `*_mev` rows and `proton_radius` are enclosures of pull
 theorems (the interval already contains the reference), so their audit `σ` is not
 an independent prediction. The ratio rows (`proton_ratio`, `neutron_ratio`,
-`muon_ratio`, `tau_ratio`) are direct value bounds and can be read at face value. The review
+`muon_ratio`, `tau_ratio`) are direct ledger bounds. The muon and tau rows remain
+legacy tier ledgers; the light spectrum leaves one open carrier ratio for tau/mu. The review
 lists the values whose Lean theorems already exist (easy catalog additions), values
 still needing interval proofs, and the Python scripts each addition lets us retire.
 
@@ -199,56 +200,9 @@ Each program meets the six pillars on the 43-site ring (`spine_generations`). Ma
 The generation count has a catalog row, `light_generations`, compared with `N_ν` from the Z
 invisible width.
 
-## Inverse one-type light-spectrum comparison
+## Separate diagnostics
 
-This standalone diagnostic reads the proved `PMKAutomaton.LightSpectrum`
-invariants through `PMKAutomaton.Values`. It does not add a fitted value to the
-prediction catalog. With the usual import caches available, run only fast checks:
-
-```sh
-./build.sh lean tools/e8p/LightSpectrumInput.lean > /tmp/light-spectrum-input.log
-python3 tools/e8p/light_spectrum_comparison.py /tmp/light-spectrum-input.log
-```
-
-`LightSpectrumInput.lean` exports exact rational evaluations and existing frozen
-experimental inputs. `Values.light_invariants_degree` proves degree at most 14.
-The Python tool reconstructs each polynomial by exact rational interpolation,
-checks five additional exported samples, and brackets inverse roots using exact
-rational residual signs. It never reimplements the model coefficients. The
-normalization and radical evaluation use decimal arithmetic only for display.
-
-[The recorded report](LightSpectrumComparison.md) shows both orientations,
-forward reciprocal branches, input-endpoint sensitivities, the conditional
-shared-flip comparison, and separate-up-flip ratios. These are inverse fits on
-the displayed branch, not predictions or proved uniqueness of the inverse.
-Quark inputs use different scales/schemes; common-scale matching and common
-crossing normalization are needed for a physical universality test. No absolute
-neutrino mass ratio is supplied. The first-order zero remains distinct from the
-open next-order first-generation mass.
-
-## Carrier ratio, Koide and scale robustness
-
-[CarrierRatioComparison.md](CarrierRatioComparison.md) adds the inferred lepton
-carrier magnitude ratio and reciprocal, a conditional Koide projection, and
-forward/reversed t with their difference at headline and common M_Z conventions.
-The Full-SM running benchmark and source are frozen in
-[mz_running_benchmark.json](mz_running_benchmark.json). It has older published
-inputs than the headline set, so this is a convention/input-set diagnostic,
-not an RG evolution of identical data. No experimental or inferred values enter src.
-
-Fast reproduction without building the node-machine cache:
-
-```sh
-python3 tools/e8p/export_light_spectrum.py --output /tmp/light-values.log
-python3 tools/e8p/carrier_ratio_comparison.py --input /tmp/light-values.log --output /tmp/CarrierRatioComparison.md
-```
-
-The export helper copies the exact current LightSpectrum source, the canonical
-Values invariant-export section including its degree proof, and the existing
-LightSpectrumInput exporter into a temporary Lean file. It runs only
-`./build.sh lean <file>` with one worker and records source hashes. This avoids
-requiring OLeans for unrelated Interface/node modules; it substitutes no model
-definitions and writes no OLeans. The report tool checks exact interpolation,
-rational sign brackets, reconstructed ratios and the ordered Koide quadratic.
-Koide needs GenerationRecord and an identification of its values with masses;
-no free-t inverse fit becomes an independent prediction.
+Inverse light-spectrum fits and conditional Koide projections live in
+[tools/diagnostics/light_spectrum](../diagnostics/light_spectrum/README.md).
+They are outside this reporter and do not add fitted values to its catalog.
+e8p reads Values and compares the reported bounds with frozen references.
