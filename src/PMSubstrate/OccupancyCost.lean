@@ -1,4 +1,5 @@
 import PMSubstrate.Impedance
+import PMSubstrate.E8Values
 import Mathlib.Analysis.Real.Cardinality
 
 /-!
@@ -116,5 +117,33 @@ theorem exists_not_cost_at_residual (r : ℝ) :
   by_contra! h
   apply Set.not_countable_univ (α := ℝ)
   exact (countable_costs_at_residual r).mono (fun x _ => h x)
+
+/-- Canonical mass currency: additive principal rest radians per tick, in
+one-radian-per-refresh event units. This is a unit conversion, not a
+physical identification of an arbitrary resource footprint with a mode. -/
+def massEvents (phasePerTick : ℝ) : ℝ :=
+ (E8Values.Delta : ℝ)*phasePerTick / cost {events := 1}
+
+theorem massEvents_eq (phasePerTick : ℝ) :
+ massEvents phasePerTick=(E8Values.Delta : ℝ)*phasePerTick := by
+ rw [massEvents,cost_oneEvent,div_one]
+
+@[simp] theorem massEvents_zero : massEvents 0=0 := by simp [massEvents_eq]
+
+/-- A resource ledger is a mode's mass account only with this independent
+identification. The residual is not selected to manufacture that bridge. -/
+theorem ledger_mass_iff (f : Footprint) (phasePerTick : ℝ) :
+ cost f=massEvents phasePerTick ↔ cost f=(E8Values.Delta : ℝ)*phasePerTick := by
+ rw [massEvents_eq]
+
+/-- A zero first-order phase cannot itself realize the priced unit event. -/
+theorem zero_phase_not_unit : massEvents 0 ≠ cost {events := 1} := by
+ rw [massEvents_zero,cost_oneEvent]; norm_num
+
+/-- If an additive correction makes a zero first-order phase one priced
+unit, that correction must supply the full event. Its dynamics is not derived. -/
+theorem unit_requires_correction (correction : ℝ)
+ (h : massEvents 0+correction=cost {events := 1}) : correction=1 := by
+ simpa only [massEvents_zero,zero_add,cost_oneEvent] using h
 
 end PMSubstrate.OccupancyCost

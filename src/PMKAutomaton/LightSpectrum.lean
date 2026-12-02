@@ -1,3 +1,4 @@
+import PMAction.MassCurrency
 import PMAction.OtherWallFlipEvent
 import Mathlib.Analysis.Matrix.Spectrum
 
@@ -586,5 +587,46 @@ theorem reverse_spectrum (d K s c : ℂ) (k t x : ℝ) (hk : 0<k)
  rw [reverse_characteristic d K s c k t hk hs hc hdn hd]
  simp only [Polynomial.IsRoot,eval_mul,eval_X,eval_sub,eval_C,mul_eq_zero,
    sub_eq_zero,← Complex.ofReal_pow,Complex.ofReal_inj,Complex.ofReal_eq_zero,or_assoc]
+
+/-- The forward closed forms in the one canonical event currency. The
+positive principal branch is explicit; the coherent-tick and vacuum
+identification are not inferred from the singular-value calculation. -/
+theorem forward_event_invariants (k t : ℝ)
+ (hs : plusSmall k t≤Real.pi) (hl : plusLarge k t≤Real.pi) :
+ let a := PMSubstrate.OccupancyCost.massEvents (PMAction.TwoStreamDispersion.restPhase (plusSmall k t))
+ let b := PMSubstrate.OccupancyCost.massEvents (PMAction.TwoStreamDispersion.restPhase (plusLarge k t))
+ a*b=(PMSubstrate.E8Values.Delta:ℝ)^2*k^4*plusProduct t ∧
+ a^2+b^2=(PMSubstrate.E8Values.Delta:ℝ)^2*k^4*plusTrace t := by
+ obtain ⟨hn,ho,hp,hS⟩ := plus_masses k t
+ dsimp only
+ simp only [PMAction.TwoStreamDispersion.restPhase,Real.arccos_cos hn hs,
+  Real.arccos_cos (hn.trans ho) hl,PMSubstrate.OccupancyCost.massEvents_eq]
+ constructor
+ · calc
+    _ = (PMSubstrate.E8Values.Delta:ℝ)^2*(plusSmall k t*plusLarge k t) := by ring
+    _ = _ := by rw [hp];ring
+ · calc
+    _ = (PMSubstrate.E8Values.Delta:ℝ)^2*((plusSmall k t)^2+(plusLarge k t)^2) := by ring
+    _ = _ := by rw [hS];ring
+
+/-- The reversed orientation uses the same conversion and retains its own
+exact invariant polynomial. No orientation is selected by a unit convention. -/
+theorem reverse_event_invariants (k t : ℝ)
+ (hs : reverseSmall k t≤Real.pi) (hl : reverseLarge k t≤Real.pi) :
+ let a := PMSubstrate.OccupancyCost.massEvents (PMAction.TwoStreamDispersion.restPhase (reverseSmall k t))
+ let b := PMSubstrate.OccupancyCost.massEvents (PMAction.TwoStreamDispersion.restPhase (reverseLarge k t))
+ a^2*b^2=(PMSubstrate.E8Values.Delta:ℝ)^4*k^8*reverseProductSq t ∧
+ a^2+b^2=(PMSubstrate.E8Values.Delta:ℝ)^2*k^4*reverseTrace t := by
+ obtain ⟨hn,ho,hp,hS⟩ := reverse_masses k t
+ dsimp only
+ simp only [PMAction.TwoStreamDispersion.restPhase,Real.arccos_cos hn hs,
+  Real.arccos_cos (hn.trans ho) hl,PMSubstrate.OccupancyCost.massEvents_eq]
+ constructor
+ · calc
+    _ = (PMSubstrate.E8Values.Delta:ℝ)^4*((reverseSmall k t)^2*(reverseLarge k t)^2) := by ring
+    _ = _ := by rw [hp];ring
+ · calc
+    _ = (PMSubstrate.E8Values.Delta:ℝ)^2*((reverseSmall k t)^2+(reverseLarge k t)^2) := by ring
+    _ = _ := by rw [hS];ring
 
 end PMKAutomaton.LightSpectrum

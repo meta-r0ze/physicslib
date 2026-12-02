@@ -1,5 +1,7 @@
 # PMAction — open work
 
+- Derive the occupied footprint-to-phase identification and the physical unit calibration in [SCOPE](../../SCOPE.md#named-premises). The first-order charged Economy phase is zero; derive the next-order phase before using it as the electron unit. Keep the exact full-wall and effective singular operators distinct until their bridge is proved.
+
 - derive K/k (approximately 64 or 1/64) for leptons. These are comparison targets, not selected Lean values. Admit the class/wall-resolved carrier event and clock map; determine the physical branch.
 - Determine whether up-type needs its own flip or orientation. `SectorLinks.links_iff_yukawa` permits the conjugate up-type link; its effect on the typed event law is open.
 - Derive the first generation's next-order mass beyond the exactly singular first-order Economy operator.

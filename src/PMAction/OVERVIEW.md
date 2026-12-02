@@ -740,3 +740,12 @@ The [KA inventory](../PMKAutomaton/OVERVIEW.md#carrier-ratio-what-the-tree-suppl
 lists supplied amplitudes, coordinate counts, and boundary-conditioned admittances.
 None selects the physical carrier ratio without a class/wall-resolved event and
 clock map. Koide still needs its named GenerationRecord premise.
+
+## Mass currency
+
+| Result | Lean | Boundary |
+| --- | --- | --- |
+| Exact event conversion | `MassCurrency.energy_events` | Delta times the one-tick vacuum-relative principal phase. Physical tick duration, vacuum and factor order are inputs. |
+| Unwrapped energy | `principal_energy_events` | Requires energy difference in the positive principal branch. |
+| Full-wall light branch | `domain_wall_events`, `exact_gap_not_leading` | The exact gap uses the same units but is not identically delta squared or the effective flavour singular spectrum. |
+| Economy kernel | `kernel_currency`, `zero_principal_is_minimum` | A coherent zero remains fixed at every time and has zero event mass, distinct from the priced unit event. |

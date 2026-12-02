@@ -154,3 +154,11 @@ negative tests for the strict audit live under `tools/`.
 The class-number-one classification in `../classification/` is Peter W. Murphy's formalization
 (https://github.com/DrMurphyIsIn/tenth-discriminant), vendored unmodified; see its NOTICE and
 PROVENANCE. Built on mathlib.
+
+## Canonical phase mass currency
+
+`OccupancyCost.massEvents` is the single phase-to-event conversion: Delta times
+per-tick principal rest radians. `massEvents_eq`, `zero_phase_not_unit` and
+`unit_requires_correction` separate this unit definition from a physical mode
+and its correction. Resource cost equals mode mass only with the explicit
+`ledger_mass_iff` identification. Hadron and atom ledger values are unchanged.

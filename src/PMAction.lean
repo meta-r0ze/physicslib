@@ -361,5 +361,6 @@ import PMAction.AlignedRestPhase
 import PMAction.PinAction
 import PMAction.RootLinkSymbol
 import PMAction.WallRest
+import PMAction.MassCurrency
 import PMAction.CyclicSpectrum
 import PMAction.SectorBudget

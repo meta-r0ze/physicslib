@@ -686,3 +686,12 @@ Counts do not become amplitudes without a primitive event, sampling law, update
 map and common clock normalization. The conditional network alternatives above
 are reported together; none is selected or fitted here. Experimental comparison
 and the target ratio belong in tools/e8p and the open TODO, not in Lean statements.
+
+## One mass currency
+
+| Account | Lean | Result and input |
+| --- | --- | --- |
+| Principal rest phase | PMAction `MassCurrency.energy_events`; substrate `OccupancyCost.massEvents` | One canonical conversion to real event units. Energy unwrapping needs the stated branch and tick/vacuum identification. |
+| Closed-form light spectra | `LightSpectrum.forward_event_invariants`, `reverse_event_invariants` | Exact event-currency invariants on the positive principal branch; the orientations retain their own polynomials. |
+| Charged-lepton Economy zero | `TypedModes.charged_lepton_currency_tension` | Under typed per-species Economy, a nonzero charged mode is fixed for all times and has zero first-order event mass, not one priced event. |
+| Unit calibration | [SCOPE](../../SCOPE.md#named-premises) | A substrate unit does not compute a particle mass. An electron-next-order reading needs a physical correction and calibration; neither reading is selected. |

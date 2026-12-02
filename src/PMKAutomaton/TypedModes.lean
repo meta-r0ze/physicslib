@@ -1,3 +1,4 @@
+import PMAction.MassCurrency
 import PMKAutomaton.FixedWalk
 import PMAction.OtherWallFlipEvent
 import PMKAutomaton.SectorCharge
@@ -572,5 +573,26 @@ theorem zeroMode_light_equation (c : Fin 3) (M : Mat3) (z : Vec3)
  · exact he
  · exact Matrix.mulVec_zero _
 
+
+/-- Under per-type Economy the charged-lepton sector has a genuine nonzero
+coherent zero mode. Its first-order event mass is zero, not the unit event.
+The type and occupied-mode identification are the stated typed premises. -/
+theorem charged_lepton_currency_tension (c : Fin 3)
+ (d k : RequirementTable.Ty → Vec3) (delta : RequirementTable.Ty → ℂ)
+ (z : RequirementTable.Ty → Vec3) (h : EconomyPerType d k delta z) :
+ ∃ psi : (Fin 3 ⊕ Fin 3) × InternalCarrier c → ℂ,psi≠0 ∧
+ ((1 : Matrix (Fin 3 ⊕ Fin 3) _ ℂ) ⊗ₖ chargeOperator c)*ᵥpsi=
+   (typeCharge .e:ℂ) • psi ∧
+ (∀ time : ℝ, NormedSpace.exp ((-Complex.I*(time:ℂ)) •
+   (OtherWallStationary.lightBlock (DetunedWire.detunedWireOperator (delta .e) (d .e) (k .e))
+     ⊗ₖ typeProjector c .e))*ᵥpsi=psi) ∧
+ PMSubstrate.OccupancyCost.massEvents (AlignedRestPhase.eigenphase (1:ℂ))=0 ∧
+ PMSubstrate.OccupancyCost.massEvents (AlignedRestPhase.eigenphase (1:ℂ))≠
+   PMSubstrate.OccupancyCost.cost {events := 1} := by
+ have he : RightSpecies .e := by simp [RightSpecies]
+ obtain ⟨psi,hn,_,hz,hq⟩ := typed_coherent_zero c .e he _ _
+   (h.state_nonzero .e he) (economy_kernel h .e he).1
+ obtain ⟨hf,hp,hu⟩ := PMAction.MassCurrency.kernel_currency _ psi hz
+ exact ⟨psi,hn,hq,hf,hp,hu⟩
 
 end PMKAutomaton.TypedModes

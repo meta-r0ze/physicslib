@@ -1,5 +1,7 @@
 # PMSubstrate — open work (todo)
 
+- Derive the occupied footprint-to-phase identification and the physical unit calibration in [SCOPE](../../SCOPE.md#named-premises). The first-order charged Economy phase is zero; derive the next-order phase before using it as the electron unit. Keep the exact full-wall and effective singular operators distinct until their bridge is proved.
+
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
 Checked mathematics is in [`OVERVIEW.md`](OVERVIEW.md). This file lists what is still
