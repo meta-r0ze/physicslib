@@ -1,0 +1,19 @@
+{
+  "schema": "pm.running-masses.comparison.v1",
+  "source": "Huang and Zhou, Phys. Rev. D 103, 016010 (2021), arXiv:2009.04851v2",
+  "url": "https://arxiv.org/pdf/2009.04851",
+  "tables": "2 and 3, printed page 10 (PDF page 10)",
+  "scale_gev": "91.1876",
+  "theory": "Full SM, MSbar, effective m_f = y_f v_F / sqrt(2), fixed v_F = 246 GeV",
+  "input_vintage": "PDG2020-era published inputs; not an RG evolution of the repo's newer headline inputs",
+  "units": "MeV",
+  "masses": {
+    "e": ["0.48307", "0.00045"],
+    "mu": ["101.766", "0.023"],
+    "tau": ["1728.56", "0.28"],
+    "s": ["53.16", "4.61"],
+    "b": ["2839", "26"],
+    "c": ["620", "17"],
+    "t": ["168260", "750"]
+  }
+}
