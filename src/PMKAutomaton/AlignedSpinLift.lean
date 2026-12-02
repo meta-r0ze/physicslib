@@ -32,8 +32,7 @@ theorem clifford_smul (a : ℤ) (z : V) : clifford (a • z)=a • clifford z :=
   have hc : chart (a • z)=a • chart z := by simp only [chart,Matrix.mulVec_smul]
   simp only [clifford,hc]
   ext i j
-  simp [Matrix.add_apply,Matrix.smul_apply,Matrix.sum_apply,zsmul_eq_mul,
-    mul_add,Finset.mul_sum,mul_assoc]
+  simp [Matrix.add_apply,Matrix.smul_apply,Matrix.sum_apply,zsmul_eq_mul,Finset.mul_sum,mul_assoc]
 
 theorem clifford_sum {J : Type*} (s : Finset J) (f : J → V) :
     clifford (∑ j ∈ s, f j)=∑ j ∈ s, clifford (f j) := by
@@ -97,7 +96,7 @@ theorem generator_axis (g : Fin 7) (b : Fin 8) :
     generatorMatrix g*clifford (axis b)=
       clifford ((generatorWeyl g).val (axis b))*generatorMatrix g := by
   rw [generator_axes]
-  simp only [frameAxes,frameAxis,signed,clifford_neg,clifford_axis]
+  simp only [frameAxes,frameAxis,signed,clifford_axis]
   fin_cases g <;> fin_cases b <;> ext i j <;> fin_cases i <;> fin_cases j <;>
     norm_num [generatorMatrix,normal,PinAction.reflection,PinAction.spatial,
       ConcreteFermion.beta,gamma,alpha,Matrix.mul_apply,Fin.sum_univ_three,Fin.sum_univ_four,

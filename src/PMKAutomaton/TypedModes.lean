@@ -136,7 +136,7 @@ theorem basis_properties (c : Fin 3) (t : RequirementTable.Ty) (v : InternalCarr
  chargeOperator c*ᵥPi.single v 1=(typeCharge t:ℂ) • Pi.single v 1 := by
  have hq := charge_of_type c t v hv
  constructor <;> ext w <;> by_cases h : w=v <;>
-  simp [typeProjector,chargeOperator,Matrix.mulVec_diagonal,Pi.single_apply,h,hv,hq]
+  simp [typeProjector,chargeOperator,Matrix.mulVec_diagonal,h,hv,hq]
 
 def massType (c : Fin 3) (t : RequirementTable.Ty) (M : Mat3) := M ⊗ₖ typeProjector c t
 
@@ -172,7 +172,7 @@ theorem restricted_det_zero (c : Fin 3) (t : RequirementTable.Ty) (ht : RightSpe
  (M : Mat3) (z : Vec3) (hz : z≠0) (hM : M*ᵥz=0) : (restrictedMass c t M).det=0 := by
  obtain ⟨v,hv⟩ := type_nonempty c t ht
  let w : TypeCarrier c t := ⟨v,hv⟩
- letI : Nonempty (TypeCarrier c t) := ⟨w⟩
+ let : Nonempty (TypeCarrier c t) := ⟨w⟩
  apply Matrix.exists_mulVec_eq_zero_iff.mp
  have hb : (Pi.single w 1 : TypeCarrier c t → ℂ)≠0 := by
   intro h
@@ -245,7 +245,7 @@ theorem per_type_lowest_squared_mass (c : Fin 3) (L : RequirementTable.Ty → Ma
  ((restrictedMass c t (L t))ᴴ*restrictedMass c t (L t))*ᵥψ=0 := by
  intro t ht
  obtain ⟨v,hv⟩ := type_nonempty c t ht
- letI : Nonempty (TypeCarrier c t) := ⟨⟨v,hv⟩⟩
+ let : Nonempty (TypeCarrier c t) := ⟨⟨v,hv⟩⟩
  obtain ⟨ψ,hψ,hM⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr (per_type_economy c L d k δ z hchart h t ht).1
  refine ⟨Matrix.posSemidef_conjTranspose_mul_self _,ψ,hψ,?_⟩
  rw [← Matrix.mulVec_mulVec,hM,Matrix.mulVec_zero]
@@ -272,7 +272,7 @@ theorem typed_coherent_zero (c : Fin 3) (t : RequirementTable.Ty) (ht : RightSpe
 
 def rightTypes : Finset RequirementTable.Ty := {.u,.d,.n,.e}
 theorem mem_rightTypes (t : RequirementTable.Ty) : t∈rightTypes ↔ RightSpecies t := by
- simp [rightTypes,RightSpecies,or_assoc]
+ simp [rightTypes,RightSpecies]
 
 theorem projector_product (c : Fin 3) (s t : RequirementTable.Ty) :
  typeProjector c s*typeProjector c t=if s=t then typeProjector c t else 0 := by
@@ -292,8 +292,8 @@ theorem massType_commutes (c : Fin 3) (t s : RequirementTable.Ty) (M : Mat3) :
  · congr 1
    ext v w
    by_cases h:v=w
-   · subst w; simp [typeProjector,chargeOperator,diagonal_apply,mul_comm]
-   · simp [typeProjector,chargeOperator,diagonal_apply,h]
+   · subst w; simp [typeProjector,chargeOperator,mul_comm]
+   · simp [typeProjector,chargeOperator,h]
  · rw [projector_product,projector_product]
    by_cases h:t=s
    · subst s; simp
@@ -314,9 +314,9 @@ theorem controlled_on_type (c : Fin 3) (L : RequirementTable.Ty → Mat3)
  controlledMass c L*((1 : Mat3) ⊗ₖ typeProjector c t)=massType c t (L t) := by
  simp only [controlledMass,Finset.sum_mul,massType,← mul_kronecker_mul,mul_one]
  rw [Finset.sum_eq_single t]
- · rw [projector_product,if_pos rfl]
+ · rw [projector_product,ite_eq_left rfl]
  · intro s hs hst
-   rw [projector_product,if_neg hst]
+   rw [projector_product,ite_eq_right hst]
    simp
  · intro hnot
    exact False.elim (hnot ((mem_rightTypes t).mpr ht))

@@ -283,7 +283,15 @@ theorem class_species_inventory :
     (speciesChannels 3 .electron).card = 1 ∧ (speciesChannels 3 .neutrino).card = 1 ∧
     (speciesChannels 5 .electron).card = 1 ∧
     (∀ c ∈ ProgramClasses.visibleChannels, ∃ b, c ∈ speciesChannels (ProgramClasses.classOf c) b) := by
-  decide +kernel
+  have visible_species : ∀ c ∈ ProgramClasses.visibleChannels,
+      c ∈ speciesChannels (ProgramClasses.classOf c)
+        ((ProtocolInventory.baseProtocol c).getD .neutrino) := by
+    decide +kernel
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel,
+    by decide +kernel, by decide +kernel, by decide +kernel,
+    by decide +kernel, ?_⟩
+  intro c hc
+  exact ⟨_, visible_species c hc⟩
 
 /-- Two equal-key increments restore the original glue coset. -/
 theorem pair_returns (z r₁ r₂ : V) (k : Key)
@@ -393,7 +401,7 @@ theorem spatial_span_ker (g : Fin 3) : realSpan (spatialDisplacements g) = sumLi
       simpa [sumLinear, Fin.sum_univ_four, add_assoc] using hv
     have hexpr : v = ∑ i : Fin 3, (v i.castSucc / 8) • asReal (spaceFrame i) := by
       ext j
-      fin_cases j <;> norm_num [asReal, spaceFrame, Fin.sum_univ_three] <;> linarith
+      fin_cases j <;> norm_num [asReal, spaceFrame, Fin.sum_univ_three]; linarith
     rw [hexpr]
     exact (realSpan _).sum_mem fun i _ =>
       (realSpan _).smul_mem _ (mem_realSpan (spaceFrame_mem g i))

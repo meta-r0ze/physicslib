@@ -62,7 +62,7 @@ theorem determinant (U : M) (m : Fin 3 → ℝ) (hU : U*Uᴴ=1) :
     (PMAction.FlavourEvolution.hamiltonian U m).det = ((∏ i, m i : ℝ) : ℂ) := by
   have hd := congrArg Matrix.det hU
   rw [det_mul, det_one] at hd
-  simp only [PMAction.FlavourEvolution.hamiltonian,PMAction.LinkExpansion.genDiag, det_mul]
+  simp only [PMAction.FlavourEvolution.hamiltonian, det_mul]
   calc
     _ = (U.det * Uᴴ.det) * (PMAction.LinkExpansion.genDiag m).det  := by dsimp [PMAction.LinkExpansion.genDiag]; ring
     _ = _ := by rw [hd]; simp [PMAction.LinkExpansion.genDiag, det_diagonal]

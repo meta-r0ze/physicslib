@@ -607,7 +607,7 @@ private theorem sin_three_derivative (A B : ℝ) :
     iteratedDeriv 3 (fun t => A*Real.sin (B*t)) 0= -A*B^3 := by
   change iteratedDeriv 3 (fun t => A • Real.sin (B*t)) 0=_
   rw [iteratedDeriv_fun_const_smul_field,iteratedDeriv_comp_const_mul Real.contDiff_sin]
-  norm_num [show (3:ℕ)=2*1+1 by decide,Real.iteratedDeriv_odd_sin] <;> ring
+  norm_num [show (3:ℕ)=2*1+1 by decide,Real.iteratedDeriv_odd_sin]
 
 private theorem list_cos_contDiff (xs : List (ℝ × ℝ)) :
     ContDiff ℝ (4:ℕ) (fun t => (xs.map fun d => d.1*Real.cos (d.2*t)).sum) := by
@@ -714,7 +714,7 @@ theorem scalar_ray_bound (a k : Fin 3 → ℝ) (t : ℝ) :
         (|a d.1| *WilsonRoots.datumPhase d k^2/2)*t^2 := by
     rw [abs_mul]
     have h := mul_le_mul_of_nonneg_left (cosine_bound (WilsonRoots.datumPhase d k*t)) (abs_nonneg (a d.1))
-    convert h using 1 <;> ring
+    convert h using 1; ring
   have hs (xs : List WilsonRoots.Datum) :
       |(xs.map fun d => a d.1*(Real.cos (WilsonRoots.datumPhase d k*t)-1)).sum|≤
         (xs.map fun d => |a d.1| *WilsonRoots.datumPhase d k^2/2).sum*t^2 := by
@@ -743,7 +743,7 @@ theorem wilson_mass_ray_order_eight (a k : Fin 3 → ℝ) (t : ℝ) :
   have hg := PMAction.DetuningGap.gap_le d
   have hgap : PMAction.DetuningGap.lightGap d^2≤d^4 := by
     have h := pow_le_pow_left₀ hg.1 hg.2 2
-    convert h using 1 <;> ring
+    convert h using 1; ring
   have h := pow_le_pow_left₀ (abs_nonneg d) (scalar_ray_bound a k t) 4
   have ha : |d|^4=d^4 := by rw [show (4:ℕ)=2*2 by decide,pow_mul,sq_abs]; ring
   rw [ha] at h

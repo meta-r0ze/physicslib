@@ -204,7 +204,7 @@ open PMKAutomaton.TypedModes
 
 /-- The canonical typed identity; this is not a derived relative carrier rate. -/
 private theorem typed_identity (c : Fin 3) : onSites c (1 : Matrix PMAction.ConcreteFermion.Sites _ ℂ)=1 := by
- simp [onSites,liftInternal,Matrix.one_kronecker_one]
+ simp [onSites,liftInternal]
 
 /-- Normalized trace of the typed identity on channel `c`. -/
 noncomputable def weakCarrierEntry (c : Fin 3) : ℂ :=

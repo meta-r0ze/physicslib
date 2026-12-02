@@ -159,10 +159,10 @@ theorem walk_unitary (F : Family) (q : ℕ) [NeZero q] (rate : Root → ℝ)
     constructor
     · change ((1 : Matrix (AlignedRootWalk.Site q) _ ℂ) ⊗ₖ coin s)ᴴ*
         ((1 : Matrix (AlignedRootWalk.Site q) _ ℂ) ⊗ₖ coin s)=1
-      simp [conjTranspose_kronecker,← mul_kronecker_mul,hl,one_kronecker_one]
+      simp [conjTranspose_kronecker,← mul_kronecker_mul,hl]
     · change ((1 : Matrix (AlignedRootWalk.Site q) _ ℂ) ⊗ₖ coin s)*
         ((1 : Matrix (AlignedRootWalk.Site q) _ ℂ) ⊗ₖ coin s)ᴴ=1
-      simp [conjTranspose_kronecker,← mul_kronecker_mul,hr,one_kronecker_one]) t
+      simp [conjTranspose_kronecker,← mul_kronecker_mul,hr]) t
 
 
 /-- Momentum is a supplied lattice character; no physical time slice is chosen. -/
@@ -288,8 +288,7 @@ theorem rate_sum (a : Fin 3 → ℝ) :
     (AlignedRootWalk.order.map fun r => a (AlignedRootWalk.rootKind r)).sum=
       6*a 0+6*a 1+12*a 2 := by
   have h := congrArg (fun xs : List (Fin 3) => (xs.map a).sum) orbit_word
-  simp [List.map_map,List.map_append,List.sum_append,List.map_replicate,
-    List.sum_replicate,nsmul_eq_mul] at h
+  simp [List.map_map] at h
   change (AlignedRootWalk.order.map (a ∘ AlignedRootWalk.rootKind)).sum=_
   rw [h]
   ring
@@ -344,7 +343,7 @@ theorem line_word_covariant (F : Family) (hF : ReversalCompatible F)
     F.link (lineWordRoot t gs r)=lineWordMatrix t gs*F.link r*(lineWordMatrix t gs)ᴴ := by
   cases t
   · exact F.covariant (wordCover gs) r
-  · simp only [lineWordRoot,lineWordMatrix,Bool.true_eq,ite_true]
+  · simp only [lineWordRoot,lineWordMatrix,ite_true]
     rw [hF,F.covariant]
     simp only [conjugate,conjTranspose_mul,Matrix.mul_assoc]
 

@@ -58,7 +58,7 @@ theorem fixed_unique (a : Fin 3 → ℝ) (hR : a 0=a 1)
   exact (GenerationIndex.reversal_ratios a hR).1.mp hI
 
 theorem fixedWilsonPoint_eq : fixedWilsonPoint=1+Real.sqrt 2 := by
-  norm_num [fixedWilsonPoint,WilsonRoots.W,fixedRates] <;> ring
+  norm_num [fixedWilsonPoint,WilsonRoots.W,fixedRates]; ring
 
 theorem fixed_massless_iff (m0 : ℝ) :
     PMAction.DetuningGap.lightGap (WilsonRoots.W fixedRates-m0)=0 ↔ m0=1+Real.sqrt 2 := by
@@ -172,8 +172,8 @@ def s2 (G : Matrix (Fin 3) (Fin 3) ℂ) : ℂ :=
  G 0 0*G 1 1+G 0 0*G 2 2+G 1 1*G 2 2-G 0 1*G 1 0-G 0 2*G 2 0-G 1 2*G 2 1
 theorem poly (G : Matrix (Fin 3) (Fin 3) ℂ) :
  G.charpoly= Polynomial.X^3-C (G 0 0+G 1 1+G 2 2)*Polynomial.X^2+C (s2 G)*Polynomial.X-C G.det := by
- simp [Matrix.charpoly,Matrix.det_fin_three,Matrix.charmatrix, s2, Matrix.scalar,Matrix.diagonal_apply]
- <;> ring
+ simp [Matrix.charpoly,Matrix.det_fin_three,Matrix.charmatrix, s2, Matrix.scalar]
+; ring
 theorem coeff_one (G : Matrix (Fin 3) (Fin 3) ℂ) : G.charpoly.coeff 1=s2 G := by
  rw [poly]
  simp only [coeff_sub, coeff_add, coeff_X_pow, coeff_C_mul, coeff_X, coeff_C]
@@ -195,8 +195,7 @@ theorem mass_coefficient_difference (u v a b c d : ℝ) :
  ((d^2*v^2*(v^2-u^2)*(c^2-b^2):ℝ):ℂ) := by
  rw [massPolynomial,massPolynomial,GramCoefficient.coeff_one,GramCoefficient.coeff_one]
  simp [realForward,realReverse,GramCoefficient.s2,X,cyc,Matrix.mul_apply,
-  Fin.sum_univ_three,conjTranspose_apply,diagonal_apply]
- <;> push_cast <;> ring
+  Fin.sum_univ_three,conjTranspose_apply,diagonal_apply]; ring
 
 theorem same_order_masses_can_differ (u v a b c d : ℝ)
  (hu : 0<u) (huv : u<v) (ha : 0<a) (hb : 0<b) (hbc : b<c)

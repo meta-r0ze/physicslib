@@ -250,7 +250,7 @@ theorem directed_generator (R delta : ℝ) (hR : R ≠ 0) :
     exact_mod_cast (mul_div_cancel₀ delta hR)
   push_cast at hd
   simp [domainLink, fromBlocks_conjTranspose, hop_pair_admissible.2.1,
-    DomainWallSpectrum.H, VacuumSplit.beta8, smul_add, smul_smul, hd]
+    DomainWallSpectrum.H, VacuumSplit.beta8, smul_add]
   ext (i|i) (j|j) <;> simp [fromBlocks, ← mul_assoc, hd]
 
 /-- The conditional scaled Hamiltonian has the existing light eigenvalue.
@@ -279,9 +279,9 @@ theorem directed_seesaw_bounds (R delta : ℝ) (hR : 0 < R) :
     nlinarith
   constructor
   · have h := mul_le_mul_of_nonneg_left hq hR.le
-    convert h using 1 <;> field_simp <;> ring
+    convert h using 1; field_simp
   · have h := mul_le_mul_of_nonneg_left hg.2 hR.le
-    convert h using 1 <;> field_simp <;> ring
+    convert h using 1; field_simp
 
 /-- It is not a wall selector on all states: the first-wall coordinate 2
 is retained by the chiral projector while its second-wall restriction is zero. -/

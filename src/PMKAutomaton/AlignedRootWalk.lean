@@ -109,7 +109,7 @@ theorem slice_two_transitive : ∀ r ∈ sliceRoots, ∀ s ∈ sliceRoots,
 theorem orbit_hit (r : Root) : ∃ g : Gplus, rootAction g (seed (rootKind r))=r := by
   have hc := root_kind_membership r
   by_cases hf : clockReading r.val=1
-  · have hk : rootKind r=0 := by rw [rootKind, if_pos hf]
+  · have hk : rootKind r=0 := by rw [rootKind, ite_eq_left hf]
     obtain ⟨a,ha,b,hb,he⟩ := ClockTickWeights.forward_one_orbit r.val (hc.1 hk)
     refine ⟨slicePositive ⟨b,List.mem_toFinset.mpr hb⟩*slicePositive ⟨a,List.mem_toFinset.mpr ha⟩,?_⟩
     apply Subtype.ext
@@ -118,7 +118,7 @@ theorem orbit_hit (r : Root) : ∃ g : Gplus, rootAction g (seed (rootKind r))=r
     rw [hk]
     exact he
   · by_cases hb : clockReading r.val= -1
-    · have hk : rootKind r=1 := by rw [rootKind, if_neg hf, if_pos hb]
+    · have hk : rootKind r=1 := by rw [rootKind, ite_eq_right hf, ite_eq_left hb]
       obtain ⟨a,ha,b,hb',he⟩ := ClockTickWeights.backward_one_orbit r.val (hc.2.1 hk)
       refine ⟨slicePositive ⟨b,List.mem_toFinset.mpr hb'⟩*slicePositive ⟨a,List.mem_toFinset.mpr ha⟩,?_⟩
       apply Subtype.ext
@@ -126,7 +126,7 @@ theorem orbit_hit (r : Root) : ∃ g : Gplus, rootAction g (seed (rootKind r))=r
         (PMAction.SubstrateWeylRoots.reflectIn a (seed (rootKind r)).val)=r.val
       rw [hk]
       exact he
-    · have hk : rootKind r=2 := by rw [rootKind, if_neg hf, if_neg hb]
+    · have hk : rootKind r=2 := by rw [rootKind, ite_eq_right hf, ite_eq_right hb]
       have hs : sliceRoots.headD 0 ∈ sliceRoots := by decide +kernel
       obtain ⟨a,ha,b,hb',he⟩ := slice_two_transitive _ hs r.val (hc.2.2 hk)
       refine ⟨slicePositive ⟨b,List.mem_toFinset.mpr hb'⟩*slicePositive ⟨a,List.mem_toFinset.mpr ha⟩,?_⟩
@@ -209,7 +209,7 @@ def grade (q : ℕ) (hq : 2 ∣ q) (x : Site q) : ZMod 2 × ZMod 2 :=
 theorem grade_add (q : ℕ) (hq : 2 ∣ q) (x : Site q) (r : V) :
     grade q hq (x+reduce q r)=grade q hq x+glueKey r := by
   rw [key_coordinates]
-  ext <;> simp [grade, reduce, map_add] <;> ring
+  ext <;> simp [grade, reduce, map_add]; ring
 
 theorem grade_shift (q : ℕ) (hq : 2 ∣ q) (r : Root) (x : Site q) :
     grade q hq (shift q r.val x)=grade q hq x := by
@@ -237,6 +237,7 @@ theorem walk_unitary (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
     walk q c h0 h1 rate Q t ∈ unitary (Matrix (Site q × I) (Site q × I) ℂ) :=
   tick_unitary _ _ _ _ hQ t
 
+omit [NeZero q] in
 /-- Root shifts have no matrix entry between different generation readouts. -/
 theorem shift_support (hq : 2 ∣ q) (r : Root) (x y : Site q)
     (h : grade q hq x ≠ grade q hq y) : (shift q r.val).permMatrix ℂ x y=0 := by
@@ -293,6 +294,7 @@ theorem translation_unitary (v : V) :
   · change translation (I := I) q v*(translation q v)ᴴ=1
     simp [translation, conjTranspose_kronecker, ← mul_kronecker_mul, ← Matrix.permMatrix_mul]
 
+omit [NeZero q] in
 theorem shifts_commute (v w : V) : shift q v*shift q w=shift q w*shift q v := by
   ext x i
   simp [shift, add_assoc, add_comm, add_left_comm]
@@ -302,6 +304,7 @@ theorem shift_matrices_commute (v w : V) :
       (shift q w).permMatrix ℂ*(shift q v).permMatrix ℂ := by
   rw [← Matrix.permMatrix_mul, shifts_commute, Matrix.permMatrix_mul]
 
+omit [NeZero q] in
 theorem shift_inverse (v : V) : (shift q v)⁻¹=shift q (-v) := by
   ext x i
   simp [shift, reduce]
@@ -415,7 +418,7 @@ theorem run_plane [DecidableEq I] (chi : V → ℂ)
       ((rs.map fun r => PMAction.ConfinedCarrier.axisStep (characterSymbol chi (c r) r.val)
         (Real.cos (theta r)) (Complex.I*Real.sin (theta r))).prod *ᵥ v) := by
   induction rs with
-  | nil => simp [run,plane]
+  | nil => simp [run]
   | cons r rs ih =>
     simp only [run,List.foldr_cons] at *
     rw [ih,step_plane chi hc]
@@ -434,6 +437,7 @@ theorem translate_key (v z : V) : glueKey (z-v)=glueKey z-glueKey v := by
 
 def Supported (k : ZMod 2 × ZMod 2) (psi : Field I) : Prop := ∀ z, glueKey z ≠ k → psi z=0
 
+omit [Fintype I] in
 theorem translated_sector (k l : ZMod 2 × ZMod 2) (psi : Field I) (h : Supported k psi) :
     Supported l (translate (keyRepresentative (l-k)) psi) := by
   intro z hz

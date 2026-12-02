@@ -172,7 +172,11 @@ theorem bitRingEmbed_background_fixed {n : ℕ} (refBit : Bool) (x0 : Fin n)
   exact uniform_ports_iterate_N n either _ refBit
     (bitRingEmbed_uniform refBit refBit x0 requests rfl) k x
 
-noncomputable def dummyVacuum : VacuumLabel 0 := Classical.choice (by infer_instance)
+/-- An explicit unused typed address for the candidate port embedding.
+This selects no physical vacuum or occupied state. -/
+noncomputable def dummyVacuum : VacuumLabel 0 :=
+  ((Sum.inl 0, PMKAutomaton.GenerationClock.key 0),
+    ⟨![4,2,2,2], by decide +kernel⟩)
 
 theorem bitRingEmbed_false_true (vacuum : VacuumLabel 0) (x0 : IsolatedSite)
     (requests : IsolatedSite → IsolatedRequests) :

@@ -63,7 +63,7 @@ theorem time_axes {reverse : Bool} (w : fullGroup reverse) (t : Bool)
   · exact h0
   · change w.val.val (axis 4) = signed t (axis 4)
     rw [← clock_chart.2.2, map_sub, map_smul, ht, h0]
-    cases t <;> simp only [signed, Bool.false_eq_true, ite_false, ite_true, smul_neg] <;> abel
+    cases t <;> simp only [signed, Bool.false_eq_true, ite_false, ite_true, smul_neg]; abel
 
 theorem spatial_axis_image {reverse : Bool} (w : fullGroup reverse) (t : Bool)
     (ht : w.val.val PMSubstrate.ClockPlane.cu = signed t PMSubstrate.ClockPlane.cu)

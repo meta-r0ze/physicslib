@@ -23,6 +23,7 @@ def support (c : Matrix n n ℂ) := c*cᴴ+cᴴ*c
 
 def matrix (c : Matrix n n ℂ) (z : ℂ) := z • c+star z • cᴴ
 
+omit [Fintype n] [DecidableEq n] in
 theorem hermitian (c : Matrix n n ℂ) (z : ℂ) : (matrix c z).IsHermitian := by
   change (matrix c z)ᴴ=matrix c z
   simp [matrix,conjTranspose_smul,RCLike.star_def,add_comm]

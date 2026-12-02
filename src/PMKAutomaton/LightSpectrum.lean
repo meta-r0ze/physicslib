@@ -53,11 +53,11 @@ def e2 (G : Mat) := G 0 0*G 1 1+G 0 0*G 2 2+G 1 1*G 2 2-
 
 theorem polynomial (G : Mat) :
  G.charpoly=X^3-C (e1 G)*X^2+C (e2 G)*X-C G.det := by
- simp [Matrix.charpoly,Matrix.det_fin_three,Matrix.charmatrix,e1,e2,Matrix.scalar,Matrix.diagonal_apply]
- <;> ring
+ simp [Matrix.charpoly,Matrix.det_fin_three,Matrix.charmatrix,e1,e2,Matrix.scalar]
+; ring
 
 theorem norm_pair (z : ℂ) : star z*z=((‖z‖^2:ℝ):ℂ) := by
- simp [Complex.star_def,Complex.conj_mul']
+ simp [Complex.conj_mul']
 
 -- Universal formula: phase independence already holds in the first two coefficients.
 theorem invariants (rev : Bool) (d K s c : ℂ) :
@@ -87,8 +87,7 @@ theorem invariants (rev : Bool) (d K s c : ℂ) :
       (star c*c)*(star d*d)^2*(star s*s)) := by
  cases rev <;> constructor <;>
   simp [e1,e2,gram,wire,DetunedWire.detunedWireOperator,DetunedWire.shift,
-   ReferenceWallRotation.X,cyc,mul_apply,Fin.sum_univ_three,conjTranspose_apply,diagonal_apply,
-   map_mul,map_add,map_neg,map_ofNat] <;> ring
+   ReferenceWallRotation.X,cyc,mul_apply,Fin.sum_univ_three,conjTranspose_apply,diagonal_apply] <;> ring
 
 theorem determinant_zero (rev : Bool) (d K s c : ℂ) (hd : d^3= -(K*c*s)) :
  (wire rev d K s c).det=0 := by
@@ -96,7 +95,7 @@ theorem determinant_zero (rev : Bool) (d K s c : ℂ) (hd : d^3= -(K*c*s)) :
  · change (DetunedWire.detunedWireOperator d ![K,s,c] ![K,c,s]).det=0
    rw [DetunedWire.det_detunedWireOperator]
    simp [hd]
- · simp only [wire,if_true,det_mul,det_transpose]
+ · simp only [wire,ite_true,det_mul,det_transpose]
    have h : (ReferenceWallRotation.X d ![K,c,s]).det=0 := by
     simp [ReferenceWallRotation.X,cyc,Matrix.det_fin_three]
     linear_combination hd
@@ -127,7 +126,7 @@ theorem scaled_invariants (rev : Bool) (d K s c : ℂ) (k t : ℝ) (hk : 0<k)
  simp only [norm_pair,hs,hc,hdn,hK] at h
  cases rev <;> constructor
  all_goals first | rw [h.1] | rw [h.2]
- all_goals norm_num [plusTrace,plusProduct,reverseTrace,reverseProductSq] <;> push_cast <;> ring
+ all_goals norm_num [plusTrace,plusProduct,reverseTrace,reverseProductSq]; ring
 
 theorem gram_det_zero (rev : Bool) (d K s c : ℂ) (hd : d^3= -(K*c*s)) :
  (gram (wire rev d K s c)).det=0 := by
@@ -136,7 +135,7 @@ theorem gram_det_zero (rev : Bool) (d K s c : ℂ) (hd : d^3= -(K*c*s)) :
 /-- Positive solution of z(z+b)=p. -/
 def smallRoot (b p : ℝ) := (Real.sqrt (b^2+4*p)-b)/2
 
-theorem smallRoot_data (b p : ℝ) (hb : 0≤b) (hp : 0≤p) :
+theorem smallRoot_data (b p : ℝ) (_hb : 0≤b) (hp : 0≤p) :
  0≤smallRoot b p ∧ (smallRoot b p)^2+b*smallRoot b p=p := by
  have hr := Real.sq_sqrt (show 0≤b^2+4*p by positivity)
  have hn := Real.sqrt_nonneg (b^2+4*p)
@@ -222,12 +221,12 @@ theorem plus_bounds (k t : ℝ) (hk : 0<k) (ht : 2≤t) :
  have he1 : plusSmall k t/(t*k)^2=smallRoot (t^4-1) (plusProduct t)/t^2 := by
   unfold plusSmall
   rw [abs_of_nonneg (sub_nonneg.mpr (one_le_pow₀ (show 1≤t by linarith)))]
-  field_simp <;> ring
+  field_simp
  have he2 : plusLarge k t/(t*k)^2-(t^2+1)=
    (smallRoot (t^4-1) (plusProduct t)-t^2-1)/t^2 := by
   unfold plusLarge
   rw [abs_of_nonneg (sub_nonneg.mpr (one_le_pow₀ (show 1≤t by linarith)))]
-  field_simp <;> ring
+  field_simp; ring
  rw [he1,he2]
  have hp : 0<t^2 := sq_pos_of_pos ht0
  constructor
@@ -414,11 +413,11 @@ theorem reverse_bounds (k t : ℝ) (hk : 0<k) (ht : 2≤t) :
  have he1 : reverseSmall k t*t/(t*k)^2=Real.sqrt x*t/t^2 := by
   unfold reverseSmall
   dsimp [x]
-  field_simp <;> ring
+  field_simp
  have he2 : reverseLarge k t/((t*k)^2*t^4)=Real.sqrt y/t^6 := by
   unfold reverseLarge
   dsimp [y]
-  field_simp <;> ring
+  field_simp
  rw [he1,he2]
  have ht2 : 0<t^2 := by positivity
  have ht6 : 0<t^6 := by positivity
@@ -429,7 +428,7 @@ theorem reverse_bounds (k t : ℝ) (hk : 0<k) (ht : 2≤t) :
  constructor
  · rw [le_div_iff₀ ht6]; simpa using hyl
  · rw [div_le_iff₀ ht6]
-   have he : (1+1/t^4)*t^6=t^6+t^2 := by field_simp <;> ring
+   have he : (1+1/t^4)*t^6=t^6+t^2 := by field_simp
    rw [he]; exact hyh
 
 /-- This premise says exactly one complex flip serves the selected species.
@@ -523,7 +522,7 @@ theorem plus_large_scaled_limit (k : ℝ) (hk : 0<k) :
  apply hh.congr'
  filter_upwards [eventually_ge_atTop (2:ℝ)] with t ht
  have ht0 : 0<t := by linarith
- field_simp <;> ring
+ field_simp; ring
 
 /-- The two same-weight orientations have hierarchy exponents two and five.
 Whole-word transposition is a different operation and preserves the spectrum. -/
@@ -533,7 +532,7 @@ theorem hierarchy_laws (k : ℝ) (hk : 0<k) :
  constructor
  · have h := (plus_large_scaled_limit k hk).div (plus_small_limit k hk) (by norm_num)
    have hh : Tendsto (fun t=> (plusLarge k t/((t*k)^2*t^2))/(plusSmall k t/(t*k)^2)) atTop (𝓝 1)  := by
-    convert h using 1 <;> norm_num
+    convert h using 1; norm_num
    apply hh.congr'
    filter_upwards [eventually_ge_atTop (2:ℝ)] with t ht
    have ht0 : 0<t := by linarith
@@ -542,10 +541,10 @@ theorem hierarchy_laws (k : ℝ) (hk : 0<k) :
     have hb := (plus_bounds k t hk ht).1
     rw [hz,zero_div] at hb
     linarith
-   field_simp <;> ring
+   field_simp
  · have h := (reverse_large_limit k hk).div (reverse_small_limit k hk) (by norm_num)
    have hh : Tendsto (fun t=> (reverseLarge k t/((t*k)^2*t^4))/(reverseSmall k t*t/(t*k)^2)) atTop (𝓝 1)  := by
-    convert h using 1 <;> norm_num
+    convert h using 1; norm_num
    apply hh.congr'
    filter_upwards [eventually_ge_atTop (2:ℝ)] with t ht
    have ht0 : 0<t := by linarith
@@ -557,7 +556,7 @@ theorem hierarchy_laws (k : ℝ) (hk : 0<k) :
     have : 2<t^2 := by nlinarith
     have : 0<1-2/t^2 := by rw [sub_pos,div_lt_iff₀ ht2]; linarith
     linarith
-   field_simp <;> ring
+   field_simp
 
 /-- Compatibility with one flip and freely variable exchange-symmetric
 carriers, for the selected orientation. No measured spectrum is fixed here. -/
@@ -571,7 +570,7 @@ exchange order and resonance. Thus compatibility is not an arbitrary weight. -/
 theorem carriers_for_flip (d : ℂ) (k : ℝ) (hk : 0<k) :
  d^3= -((-d^3/(k:ℂ)^2)*(k:ℂ)*(k:ℂ)) := by
  have hk0 : (k:ℂ)≠0 := by exact_mod_cast hk.ne'
- field_simp <;> ring
+ field_simp
 
 /-- Forward t and 1/t have the same delta-normalized spectrum. Reporting a
 large-t fit does not select one of these carrier-ratio branches. -/

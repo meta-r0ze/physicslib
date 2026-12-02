@@ -177,8 +177,7 @@ theorem basis_sum (z : V) : ∑ i, z i • basis i = z := by
 /-- The quotient by the two D4 root lattices has exactly these two parity coordinates. -/
 theorem key_coordinates (z : V) : glueKey z = ((z 5 : ZMod 2), ((z 0 + z 5 : ℤ) : ZMod 2)) := by
   apply Prod.ext <;>
-    norm_num [glueKey, a, c, beta, ofCode, pairing, PMSubstrate.Lattices.gram, dotProduct, mulVec, Fin.sum_univ_succ] <;>
-    push_cast <;> ring_nf <;> simp [show (2 : ZMod 2) = 0 by decide +kernel]
+    norm_num [glueKey, a, c, beta, ofCode, pairing, PMSubstrate.Lattices.gram, dotProduct, mulVec, Fin.sum_univ_succ] <;> ring_nf <;> simp [show (2 : ZMod 2) = 0 by decide +kernel]
 
 /-- The annihilator of D4 plus D4 is two-dimensional. This is the explicit
 index-four discriminant calculation, not an assumed triality action. -/
@@ -491,8 +490,7 @@ theorem diagonal_glue (z : V) : internalClass (internalProjection z) = glueKey z
   rw [key_coordinates]
   apply Prod.ext <;>
     norm_num [internalClass, internalProjection, sectorProjection, projectorMatrix,
-      mulVec, dotProduct, Fin.sum_univ_succ] <;>
-    push_cast <;> simp only [sub_eq_add_neg, show ∀ x : ZMod 2, -x = x by decide +kernel] <;>
+      mulVec, dotProduct, Fin.sum_univ_succ] <;> simp only [sub_eq_add_neg, show ∀ x : ZMod 2, -x = x by decide +kernel] <;>
     ring_nf <;> simp [show (2 : ZMod 2) = 0 by decide +kernel]
 
 theorem internalProjection_commutes (w : Weyl) (hw : PreservesSectors w.val) (z : V) :

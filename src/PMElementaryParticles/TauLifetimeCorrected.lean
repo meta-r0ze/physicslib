@@ -109,7 +109,7 @@ theorem tau_running_div_pi_bounds :
   have hx := log_xTau_bounds
   have htpos : 0 < tau := by rw [tau_value]; norm_num
   have hlog : Real.log xTau = -2 * Real.log tau := by
-    simp [xTau, Real.log_div, Real.log_pow]
+    simp [xTau, Real.log_pow]
   rw [hlog] at hx
   have ha := PMSubstrate.geometricIndex_bounds
   have hp := Real.pi_gt_d20

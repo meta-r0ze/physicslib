@@ -32,21 +32,18 @@ theorem spatial_square (v : Fin 3 → ℝ) :
     spatial v*spatial v=((∑ j, v j^2 : ℝ) : ℂ) • (1 : Spin) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [spatial,alpha,Matrix.mul_apply,Fin.sum_univ_three,Fin.sum_univ_four] <;>
-    push_cast <;> ring_nf <;> simp [Complex.I_sq] <;> ring
+    simp [spatial,alpha,Matrix.mul_apply,Fin.sum_univ_three,Fin.sum_univ_four] <;> ring_nf <;> simp [Complex.I_sq]
 
 theorem spatial_hermitian (v : Fin 3 → ℝ) : (spatial v).IsHermitian := by
   change (spatial v)ᴴ=spatial v
-  simp [spatial,conjTranspose_sum,conjTranspose_smul,(alpha_hermitian _).eq,
-    RCLike.star_def]
+  simp [spatial,conjTranspose_sum,conjTranspose_smul,(alpha_hermitian _).eq]
 
 set_option maxHeartbeats 2000000 in
 theorem reflection_hermitian (v : Fin 3 → ℝ) : (reflection v).IsHermitian := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [reflection,spatial,beta,gamma,alpha,Matrix.mul_apply,Fin.sum_univ_three,
-      Fin.sum_univ_four,conjTranspose_apply,map_add,map_mul] <;> ring_nf <;>
-    simp [Complex.I_sq,map_ofNat]
+      Fin.sum_univ_four,conjTranspose_apply] <;> ring_nf
 
 set_option maxHeartbeats 2000000 in
 theorem reflection_square (v : Fin 3 → ℝ) :
@@ -54,7 +51,7 @@ theorem reflection_square (v : Fin 3 → ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [reflection,spatial,beta,gamma,alpha,Matrix.mul_apply,Fin.sum_univ_three,
-      Fin.sum_univ_four] <;> push_cast <;> ring_nf <;> simp [Complex.I_sq] <;> ring
+      Fin.sum_univ_four] <;> ring_nf <;> simp [Complex.I_sq]
 
 theorem reflection_unitary (v : Fin 3 → ℝ) (hv : ∑ j, v j^2=1) :
     reflection v ∈ unitary Spin := by
@@ -77,8 +74,8 @@ theorem reflection_commutator (v : Fin 3 → ℝ) (k : Fin 3) :
     reflection v*alpha k-alpha k*reflection v=(2*(v k : ℂ)) • (beta*gamma) := by
   ext i j
   fin_cases k <;> fin_cases i <;> fin_cases j <;>
-    simp [reflection,spatial,beta,gamma,alpha,Matrix.mul_apply,
-      Fin.sum_univ_three,Fin.sum_univ_four] <;> ring_nf <;> simp [Complex.I_sq] <;> ring
+    simp [reflection,spatial,beta,gamma,alpha,
+      Fin.sum_univ_three] <;> ring_nf <;> simp [Complex.I_sq]
 
 set_option maxHeartbeats 2000000 in
 theorem spatial_reflection (v : Fin 3 → ℝ) :
@@ -86,7 +83,7 @@ theorem spatial_reflection (v : Fin 3 → ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [reflection,spatial,beta,gamma,alpha,Matrix.mul_apply,
-      Fin.sum_univ_three,Fin.sum_univ_four] <;> push_cast <;> ring_nf <;> simp [Complex.I_sq] <;> ring
+      Fin.sum_univ_three,Fin.sum_univ_four] <;> ring_nf <;> simp [Complex.I_sq] <;> ring
 
 theorem reflects_alpha (v : Fin 3 → ℝ) (hv : ∑ j, v j^2=1) (k : Fin 3) :
     reflection v*alpha k=reflected v k*reflection v := by
@@ -134,50 +131,50 @@ theorem clifford_commutant (A : Spin) (hb : A*beta=beta*A)
   fin_cases i <;> fin_cases j
   · simp
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) ((1/2))*a0_0_0 + (((-1/2)*Complex.I))*a1_0_0
+    norm_num;
+    linear_combination (norm := (ring_nf; simp [Complex.I_sq])) ((1/2))*a0_0_0 + (((-1/2)*Complex.I))*a1_0_0
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) ((-1/2))*a2_0_2
+    norm_num;
+    linear_combination (norm := (ring_nf)) ((-1/2))*a2_0_2
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) ((-1/2))*a0_0_2 + (((-1/2)*Complex.I))*a1_0_2
+    norm_num;
+    linear_combination (norm := (ring_nf; simp [Complex.I_sq])) ((-1/2))*a0_0_2 + (((-1/2)*Complex.I))*a1_0_2
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) ((-1/2))*a0_0_0 + (((-1/2)*Complex.I))*a1_0_0
+    norm_num;
+    linear_combination (norm := (ring_nf; simp [Complex.I_sq])) ((-1/2))*a0_0_0 + (((-1/2)*Complex.I))*a1_0_0
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) (-1)*a0_0_1
+    norm_num;
+    linear_combination (norm := (ring_nf)) (-1)*a0_0_1
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) ((-1/2))*a0_0_2 + (((1/2)*Complex.I))*a1_0_2
+    norm_num;
+    linear_combination (norm := (ring_nf; simp [Complex.I_sq])) ((-1/2))*a0_0_2 + (((1/2)*Complex.I))*a1_0_2
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) (-1)*a0_0_3 + ((1/2))*a2_0_2
+    norm_num;
+    linear_combination (norm := (ring_nf)) (-1)*a0_0_3 + ((1/2))*a2_0_2
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) (-1)*b_0_0 + ((-1/2))*a2_0_2
+    norm_num;
+    linear_combination (norm := (ring_nf)) (-1)*b_0_0 + ((-1/2))*a2_0_2
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) (-1)*b_0_1 + ((-1/2))*a0_0_2 + (((-1/2)*Complex.I))*a1_0_2
+    norm_num;
+    linear_combination (norm := (ring_nf; simp [Complex.I_sq])) (-1)*b_0_1 + ((-1/2))*a0_0_2 + (((-1/2)*Complex.I))*a1_0_2
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) (-1)*b_0_2
+    norm_num;
+    linear_combination (norm := (ring_nf)) (-1)*b_0_2
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) (-1)*b_0_3 + ((1/2))*a0_0_0 + (((-1/2)*Complex.I))*a1_0_0
+    norm_num;
+    linear_combination (norm := (ring_nf; simp [Complex.I_sq])) (-1)*b_0_3 + ((1/2))*a0_0_0 + (((-1/2)*Complex.I))*a1_0_0
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) (-1)*b_1_0 + ((-1/2))*a0_0_2 + (((1/2)*Complex.I))*a1_0_2
+    norm_num;
+    linear_combination (norm := (ring_nf; simp [Complex.I_sq])) (-1)*b_1_0 + ((-1/2))*a0_0_2 + (((1/2)*Complex.I))*a1_0_2
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) (-1)*b_1_1 + (-1)*a0_0_3 + ((1/2))*a2_0_2
+    norm_num;
+    linear_combination (norm := (ring_nf)) (-1)*b_1_1 + (-1)*a0_0_3 + ((1/2))*a2_0_2
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) (-1)*b_1_2 + ((-1/2))*a0_0_0 + (((-1/2)*Complex.I))*a1_0_0
+    norm_num;
+    linear_combination (norm := (ring_nf; simp [Complex.I_sq])) (-1)*b_1_2 + ((-1/2))*a0_0_0 + (((-1/2)*Complex.I))*a1_0_0
   · simp only [Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    norm_num <;>
-    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) (-1)*b_1_3 + (-1)*a0_0_1
+    norm_num;
+    linear_combination (norm := (ring_nf)) (-1)*b_1_3 + (-1)*a0_0_1
 
 def reversal : Spin := Complex.I • (beta*gamma)
 

@@ -94,7 +94,7 @@ theorem along_relations (n : Fin 3 → ℝ) (hn : ∑ j, n j^2=1) :
   rw [hadj,along_formula]
   constructor <;> simp only [add_mul,mul_add,sub_mul,mul_sub,smul_mul_smul_comm,
     ConcreteFermion.beta_square,hA,ha,smul_neg] <;>
-    norm_num [div_mul_div_comm,Complex.I_sq] <;> module
+    norm_num [div_mul_div_comm,Complex.I_sq]; module
 
 /-- Spatial displacement in the existing cubic-neighbour units (chart/2). -/
 def displacement (r : Root) (j : Fin 3) : ℤ := chart r.val ⟨j.val+1,by omega⟩ / 2
@@ -356,8 +356,7 @@ theorem root_hamiltonian_eq (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) :
   simp_rw [hsym]
   ext (i|i) (j|j) <;>
     simp [hamiltonian,DomainWallSpectrum.H,onsite,kinetic,PinAction.spatial,vector,scalar,
-      rootData,Fin.sum_univ_three,Complex.real_smul,Matrix.sum_apply] <;>
-    push_cast <;> ring
+      rootData,Fin.sum_univ_three,Complex.real_smul] <;> ring
 
 /-- Coordinate-axis velocity and Wilson curvature are fixed by the supplied orbit rates. -/
 def velocity (a : Fin 3 → ℝ) : ℝ := 2*(a 0+a 1)+4*Real.sqrt 2*a 2
@@ -380,8 +379,7 @@ theorem vector_axis (a : Fin 3 → ℝ) (j : Fin 3) (t : ℝ) :
 
 private theorem kinetic_gamma (a : Fin 3 → ℝ) (k : Fin 3 → ℝ) :
     kinetic a k*gamma=gamma*kinetic a k := by
-  simp [kinetic,PinAction.spatial,Finset.sum_mul,Finset.mul_sum,smul_mul_assoc,
-    mul_smul_comm,alpha_gamma]
+  simp [kinetic,PinAction.spatial,Finset.sum_mul,Finset.mul_sum,alpha_gamma]
 
 /-- The exact Hamiltonian branches, without a finite-tick factor-order claim. -/
 theorem energy_branches (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ)
@@ -404,10 +402,10 @@ theorem axis_light_formula (a : Fin 3 → ℝ) (m0 : ℝ) (j : Fin 3) (t : ℝ) 
         DetuningGap.lightGap (W a-m0+curvature a*(Real.cos t-1))^2 := by
   rw [vector_axis,scalar_axis]
   have hs : (∑ i : Fin 3, (Pi.single j (-(velocity a*Real.sin t)) i)^2)=
-      (velocity a*Real.sin t)^2 := by fin_cases j <;> simp [Fin.sum_univ_three,Pi.single_apply]
+      (velocity a*Real.sin t)^2 := by fin_cases j <;> simp [Pi.single_apply]
   rw [hs]
   congr 2
-  ring
+  ring_nf
 
 private theorem sin_error (t : ℝ) : |Real.sin t^2-t^2|≤t^4/3 := by
   have he : |Real.sin t-t|≤|t|^3/6 := by simpa [abs_sub_comm] using Real.abs_sub_sin_le t
@@ -484,7 +482,7 @@ private theorem gap_sq_deriv (d : ℝ) :
   convert h using 1
   · funext x; rfl
   · dsimp [DetuningGap.lightGap]
-    field_simp <;> ring
+    field_simp
 
 private def defectEnergy (v b d u : ℝ) : ℝ := v^2*(2*u-u^2)+DetuningGap.lightGap (d-b*u)^2
 
@@ -498,8 +496,8 @@ private theorem defect_deriv (v b d : ℝ) :
   have hgap := hg.comp 0 hd
   have hk := (((hasDerivAt_id (0:ℝ)).const_mul 2).sub ((hasDerivAt_id (0:ℝ)).pow 2)).const_mul (v^2)
   convert hk.add hgap using 1
-  · funext u; dsimp [defectEnergy] <;> ring
-  · dsimp <;> ring
+  · funext u; dsimp [defectEnergy]
+  · dsimp; ring
 
 /-- The massive quadratic coefficient includes Wilson curvature as well as rates. -/
 def squaredSpeed (a : Fin 3 → ℝ) (m0 : ℝ) : ℝ :=
@@ -525,7 +523,7 @@ theorem axis_defect_formula (a : Fin 3 → ℝ) (m0 : ℝ) (j : Fin 3) (t : ℝ)
     linear_combination -(velocity a)^2*Real.sin_sq_add_cos_sq t
   rw [hk]
   congr 2
-  ring
+  ring_nf
 
 /-- Even reversal-symmetric axial rates do not give a mass-independent speed.
 This is a counterexample, not a selected rate or mass parameter. -/
@@ -576,7 +574,7 @@ private theorem gap_remainder (d h : ℝ) :
   have he : 2*DetuningGap.lightGap d*d/Real.sqrt (d^2+1/4)=
       2*d-d/Real.sqrt (d^2+1/4) := by
     unfold DetuningGap.lightGap
-    field_simp <;> ring
+    field_simp
   rw [he,WallRest.light_square_formula,WallRest.light_square_formula]
   rw [abs_le]
   constructor <;> nlinarith [hb.1,hb.2]
@@ -674,7 +672,7 @@ theorem corner_values (a : Fin 3 → ℝ) (b : Fin 3 → Bool) :
     cases x <;> cases y <;> cases z <;> fin_cases j <;>
       norm_num [vector,scalar,rootData,datumPhase,datumLength,corner,cornerCount,
         Fin.sum_univ_three,fin3_univ,Finset.filter_insert,Finset.filter_singleton,W,
-        Real.sin_add,Real.sin_neg,Real.cos_add,Real.cos_neg] <;> ring
+        Real.sin_add,Real.sin_neg,Real.cos_add,Real.cos_neg]
   · rw [bool_coordinates b]
     generalize b 0=x, b 1=y, b 2=z
     cases x <;> cases y <;> cases z <;>

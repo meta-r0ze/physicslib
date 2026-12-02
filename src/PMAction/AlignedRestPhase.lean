@@ -81,7 +81,7 @@ theorem rest_symbol_for_coin (direction : R → Fin 3) (rate : R → ℝ) (rs : 
       VacuumSplit.rotation (-((rs.map rate).sum*t/2))=1 := by
     unfold VacuumSplit.rotation
     rw [rotation_add _ VacuumSplit.beta8_square]
-    convert rotation_zero VacuumSplit.beta8 using 1 <;> ring
+    convert rotation_zero VacuumSplit.beta8 using 1; ring_nf
   have hi' : VacuumSplit.rotation (-((rs.map rate).sum*t/2)) *
       VacuumSplit.rotation ((rs.map rate).sum*(t/2))=1 := mul_eq_one_comm.mp hi
   calc

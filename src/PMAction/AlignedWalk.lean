@@ -215,7 +215,7 @@ theorem normalized_scale (B : Matrix n n ℂ) (hB : B*B=1) (hne : B ≠ 0) (s : 
     have he := h
     simp only [smul_mul_smul_comm, hB, one_mul] at he
     rw [← sub_eq_zero, ← sub_smul] at he
-    convert he using 1 <;> push_cast <;> ring
+    convert he using 1; push_cast; ring_nf
   have hz : s^3-s=0 := by
     rcases smul_eq_zero.mp he with hs | hb
     · exact_mod_cast hs

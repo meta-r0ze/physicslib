@@ -40,7 +40,7 @@ theorem muon_cohort_mem :
       (.neutrino, ⟨0, by decide⟩)} : Finset State)
       ∈ candidateCohorts (.electron, ⟨1, by decide⟩) := by
   simp [candidateCohorts, lowerStates, allStates, baseProtocols, cohortChargeF, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
-  norm_num <;> decide
+  norm_num; decide
 
 theorem electron_singleton_mem :
     ({(.electron, ⟨0, by decide⟩)} : Finset State)
@@ -67,7 +67,7 @@ theorem muon_cohort_weak :
       ∈ candidateCohortsWeak (.electron, ⟨1, by decide⟩) := by
   simp [candidateCohortsWeak, hasWeakPartner, weakPartner, candidateCohorts, lowerStates,
     allStates, baseProtocols, cohortChargeF, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
-  norm_num <;> decide
+  norm_num; decide
 
 theorem electron_singleton_not_weak :
     ({(.electron, ⟨0, by decide⟩)} : Finset State)

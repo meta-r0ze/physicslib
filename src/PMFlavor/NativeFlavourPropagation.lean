@@ -12,6 +12,7 @@ abbrev Modes := FlavourWallReduction.Ix f
 def preparation (Ψ : Matrix (Modes (f := f)) (Fin 3) ℂ) (ρ : r → ℂ) :
     Matrix (Modes (f := f) × r) (Fin 3) ℂ := fun q j => Ψ q.1 j * ρ q.2
 
+omit [DecidableEq f] [DecidableEq r] in
 theorem preparation_isometry (Ψ : Matrix (Modes (f := f)) (Fin 3) ℂ) (ρ : r → ℂ)
     (hΨ : Ψᴴ * Ψ = 1) (hρ : ∑ j, star (ρ j) * ρ j = 1) :
     (preparation Ψ ρ)ᴴ * preparation Ψ ρ = 1 := by
