@@ -127,3 +127,16 @@ These are unitary counterparts of the real replica `protocol_coheres` /
 `decoherence` and feedback `governor_bounds` / `runaway`. Phase winding does
 not imply unbounded Euclidean distance or loss of norm. The original generic
 real-state model and its six-mechanism necessity theorem are unchanged.
+
+## Economy-minimal Map correction and Margin
+
+| Result | Lean object | Scope |
+| --- | --- | --- |
+| Generic module moved upstream | `MinimumMargin.persists_of_margin` | One canonical copy; the former PMSubstrate module is deleted. The original strict viable-set sufficiency theorem is retained, without the old sector/comparison prose. |
+| Robust deviation radius | `response`, `Persistent`, `persistent_iff` | Relative record starts at zero; every disturbance history bounded by W is admitted; W>0 and gain 0<k<=1. Closed-radius persistence is exactly W/k<=R. Necessity uses the constant +W disturbance and the generic starvation failure theorem. One actual trajectory does not imply this lower bound. |
+| Economy | `minimum_iff`, `price_independent`, `cheapest_saturates` | With W<=R and positive correction price, cost is cKf with unit correction work and rate k. The unique cheapest persistent gain is W/R and W/k=R, independently of the positive price. |
+| Strict boundary distinction | `strict_radius_counterexample` | At W=R and k=1 a maximal disturbance reaches the boundary in one tick. Closed viability holds, open-radius viability fails. Saturation does not establish a uniformly positive metric margin along the trace. |
+
+Applications must identify their disturbance, dimensionless correction gain,
+paid correction rate, viable record metric and boundary. This model does not
+select those physical objects or force their radius.

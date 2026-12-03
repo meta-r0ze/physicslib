@@ -58,7 +58,7 @@ import PMSubstrate.MainTheorem
 import PMSubstrate.RequirementMap
 -- PM pillars and comparison with measurement
 import PersistenceMechanics.Pillars
-import PMSubstrate.MinimumMargin
+import PersistenceMechanics.MinimumMargin
 import PMSubstrate.Comparison
 import PMSubstrate.Address
 

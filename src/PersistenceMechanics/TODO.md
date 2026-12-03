@@ -35,3 +35,7 @@ mechanisms to derive, not additional premises or changes to numerical values.
 
 - Identify invariant scalar two-component sectors and their nonzero coupling before applying `UnitaryPillars.coupled_eigenmode_coherent` to a matrix-valued inter-component link. Derive any state-selection or relaxation law separately.
 - Identify the physical feedback observable with conserved amplitude norm, or derive its alternative recurrence, before applying `UnitaryPillars.feedback_governor`. Specify continuous observation or exclude tick aliasing when interpreting phase winding as observed decoherence.
+
+## Correction-model applications
+
+- Derive the application record, adversarial disturbance class, gain-to-paid-rate conversion and viable set before using `MinimumMargin.minimum_iff`. Determine whether its boundary is viable; prove the corresponding selection result if a strict or uniformly positive margin is required.

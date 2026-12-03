@@ -165,8 +165,9 @@ and its correction. Resource cost equals mode mass only with the explicit
 
 Generic pillar failure modes now live canonically in `PersistenceMechanics.Pillars`;
 the old source is deleted. `PillarNecessity.six_necessary` combines them under
-one explicit robust discrete model. `MinimumMargin` and the substrate clock
-applications import that upstream module. No substrate postulate is a premise
+one explicit robust discrete model. Generic `MinimumMargin` has also moved to
+PersistenceMechanics; the old substrate source is deleted. The substrate root
+imports the canonical upstream theorem. No substrate postulate is a premise
 of the generic necessity result.
 
 ## Six-pillar presence audit
