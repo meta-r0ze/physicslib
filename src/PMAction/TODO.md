@@ -1,6 +1,6 @@
 # PMAction — open work
 
-- Derive the charged-lepton and reference rest execution: complete primitive event counts, shared-resource ownership or parallelism, pulse durations, mandatory response and the amplitude-to-count map. `RestSchedule` proves the conditional slot window and no narrowing of carrier ratios from the current uncoupled equations; it does not supply this execution.
+- Derive the charged-lepton and reference rest execution: complete primitive event counts, shared-resource ownership or parallelism, pulse durations, mandatory response and the amplitude-to-count map. The downstream `SubstrateSchedule` fixes the substrate service totals and fits a supplied reference booking; it does not derive compulsory reference work or identify a channel service with a primitive transfer. `RestSchedule` retains the conditional general event budget.
 
 - Derive the occupied footprint-to-phase identification and the physical unit calibration in [SCOPE](../../SCOPE.md#named-premises). The first-order charged Economy phase is zero; derive the next-order phase before using it as the electron unit. Keep the exact full-wall and effective singular operators distinct until their bridge is proved.
 

@@ -1,3 +1,10 @@
+import PMAction.ReferenceDetuning
+import PMAction.PersistentBackground
+import PMAction.NativeDetuning
+import PMConstants.ReferenceEconomy
+import PMConstants.ReferenceFrames
+import PMConstants.ReferenceAxis
+import PMKAutomaton.TypedModes
 import PMKAutomaton.RestSchedule
 import PMSubstrate.ScheduleReconstruction
 import PMAction.GenerationEncoding
@@ -23,6 +30,14 @@ physical durations, resource ownership and parallel realization are absent.
 Neither a multi-slot serial tick nor a one-slot parallel tick is selected.
 The conditional rate conversion states its clock input explicitly. A
 positive timing annotation alone is not an admitted factor execution.
+
+The reference has internal vector class and axis zero. Its stationary
+reference-wall state has zero beta detuning. If that detuning uses the
+specified lazy beta law, its beta attempt probability is zero. Uniformity,
+reserved-frame accounting and cheapest-read pricing still supply no service
+ownership, primitive read count or maintenance cadence. A supplied reference
+booking fits inside the active slots, but that is conditional accounting,
+not a constructed physical reference execution.
 -/
 noncomputable section
 namespace PMKAutomaton.SubstrateSchedule
@@ -173,5 +188,86 @@ theorem serial_rate_bound (N : ℕ) (hN : 48≤N) (p : ℝ) (hp : 0≤p) :
  (Delta:ℝ)*p/(N:ℝ)≤(Delta:ℝ)*p/48 := by
  have hn : (48:ℝ)≤N := by exact_mod_cast hN
  exact div_le_div_of_nonneg_left (mul_nonneg (by norm_num [Delta_eq]) hp) (by norm_num) hn
+
+/-! ## Reference data and the missing execution ownership
+The internal vector-class reference and its lepton axis, zero reference-wall
+detuning, uniform background results and reserved-frame pricing do not assign
+a subset of these D4 channel services. D4 sectors and outer walls are different
+labels. Booking is the still-free service ownership input, not a derived
+maintenance schedule. A zero reserved-cell extra price is not zero read work.
+-/
+
+/-- A proposed set of already-active channel services owned by the reference.
+Physical interpretation, read/repair gates and durations are not supplied. -/
+abbrev Booking := Finset Service
+
+def bookedSlots (R : Refresh) (use : Booking) : Finset (Fin Delta) :=
+ use.image fun x => (R.label x).val
+
+theorem booked_card (R : Refresh) (use : Booking) :
+ (bookedSlots R use).card=use.card := by
+ have hi : Function.Injective (fun x : Service => (R.label x).val) :=
+   fun _ _ h => R.label.injective (Subtype.ext h)
+ exact Finset.card_image_of_injective _ hi
+
+/-- Any supplied booking fits within the existing active services. This is
+conditional resource allocation, not physical admission of that booking. -/
+theorem reference_fits (R : Refresh) (use : Booking) :
+ bookedSlots R use⊆R.active ∧ (bookedSlots R use).card≤32 := by
+ constructor
+ · intro s hs
+   obtain ⟨x,_,rfl⟩ := Finset.mem_image.mp hs
+   exact (R.label x).property
+ · rw [booked_card]
+   simpa [Service,Channels.channel_capacity.1] using Finset.card_le_univ use
+
+/-- The reference's internal carrier labels are already fixed by TypedModes. -/
+theorem reference_labels :
+ CarrierEvents.vector TypedModes.internalReference=![2,0,0,0] ∧
+ SectorCharge.axis 0 TypedModes.internalReference=0 ∧
+ PMConstants.ReferenceEconomy.servedCount .L=2 ∧
+ PMConstants.ReferenceEconomy.readCost true=0 := by
+ exact ⟨TypedModes.reference_axis.1,TypedModes.reference_axis.2,rfl,rfl⟩
+
+/-- The existing reference-wall stationarity result supplies delta_R=0,
+not a slot ownership or read/maintenance cadence. -/
+theorem reference_stationary (deltaO : ℝ) (a b : ℂ) (hn : a≠0 ∨ b≠0) :
+ ReferenceDetuning.Hw deltaO 0*ᵥ Sum.elim (fun _ => 0) ![0,0,a,b]=0 :=
+ (ReferenceDetuning.stationary_iff deltaO 0 a b hn).mpr rfl
+
+/-- If that detuning is identified with this particular lazy beta law,
+the reference beta attempt is zero. This says nothing about its other work. -/
+theorem reference_beta_zero (p : ℝ) (hp : p<1/2)
+ (hdelta : -RootTransferPhase.gap p/2=0) : p=0 := by
+ apply (NativeDetuning.gap_zero_iff p hp).mp
+ linarith
+
+/-- Neither the stationary-vector equations nor the extra read-price table
+select a booking. These are alternative accounting annotations, not claims
+that a physical reference can omit maintenance or own every service. -/
+theorem reference_booking_free (R : Refresh) :
+ (bookedSlots R ∅).card=0 ∧ (bookedSlots R Finset.univ).card=32 := by
+ rw [booked_card,booked_card]
+ simp [Service,Channels.channel_capacity.1]
+
+/-- Reuse the existing reserved-frame account on the actual booked slots.
+No map from its 172-cell reference example to these slots is inferred. -/
+theorem reference_frame_residual (R : Refresh) (use : Booking) :
+ (Finset.univ \ bookedSlots R use).card=43-use.card := by
+ rw [PMConstants.ReferenceFrames.payload_count,booked_card]
+
+/-- A nonempty reference booking confined to its vector class would require
+that class to be included. The ownership/nonemptiness contract is not derived. -/
+theorem reference_class_eligibility (R : Refresh) (o : Choice) (sector : Fin 2)
+ (use : Booking) (hn : use.Nonempty)
+ (hown : bookedSlots R use⊆classSlots R o sector 0) : o sector≠0 := by
+ intro ho
+ have hc : (classSlots R o sector 0).card=0 := by simpa [ho] using class_slots R o sector 0
+ have he := Finset.card_eq_zero.mp hc
+ obtain ⟨x,hx⟩ := hn
+ have hm := hown (Finset.mem_image.mpr ⟨x,hx,rfl⟩)
+ rw [he] at hm
+ simp at hm
+
 
 end PMKAutomaton.SubstrateSchedule

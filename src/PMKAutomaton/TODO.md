@@ -2,6 +2,8 @@
 
 - Admit the joint reference/charged-sector execution on `SubstrateSchedule`'s fixed 32-service base: service ownership, physical D4-sector/outer-wall/class map, mandatory response, primitive opportunities and tick durations. Derive whether the KA factor word is serial across slots or has an admitted parallel realization; the bare schedule selects neither.
 
+- Derive the reference's owned active services and compulsory read/repair execution on that base. `SubstrateSchedule.reference_fits` only allocates a supplied booking; zero reference-wall beta attempt and zero reserved-read extra price do not determine the other work. Relate the static reference frame to temporal service ownership rather than subtracting its cell overhead as a tick count.
+
 - Derive the occupied footprint-to-phase identification and the physical unit calibration in [SCOPE](../../SCOPE.md#named-premises). The first-order charged Economy phase is zero; derive the next-order phase before using it as the electron unit. Keep the exact full-wall and effective singular operators distinct until their bridge is proved.
 
 - derive K/k (approximately 64 or 1/64) for leptons. These are comparison targets, not selected Lean values. Admit the class/wall-resolved carrier event and clock map; determine the physical branch.
