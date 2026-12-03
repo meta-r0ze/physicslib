@@ -808,8 +808,8 @@ asserted. Stage 1 contains survival predicates only, with no mass assignment.
 | Protocol | Unitary relative-phase locking of occupied wall components | `SectorPillarsCPG.nonzero_energy_both_walls`, `nonzero_mode_locked`, `remove_hop_breaks_relative`; generic `UnitaryPillars` | Closed for nonzero-energy rest eigenmodes of the unequal-wall Hamiltonian. The stationary single-wall reference is an essential zero-mode exception; coherence of eigenmodes is not relaxation of arbitrary states. | 1 + unitary round 2 |
 | Governor | Unit norm gain, restricted forward crossings and gapped corner modes | `split_update_norm`, `split_update_governor`, `crossing_support`, `fixed_doubler_restriction`, `crossing_removal_cost` | Unitary amplitude norm is conserved. Generic Governor follows under the explicit norm-feedback reading; NetCost removal of forbidden events is the transition-restriction reading, with event admission still supplied. | 1 + unitary round 2 |
 | Toll | Positive registered-tick duration and expected transition persistence price | `SectorToll.duration_floor`, `registered_not_zeno`, `calibrated_leg_price`, `two_leg_readings` | Duration closed for strictly advancing registered tick transitions. Node-leg price is conditional on the existing calibrated current/event contract; primitive registration, paths and other transition prices remain open. | 2 |
-| Map | Later round | — | Not addressed in round 1 | 3 |
-| Margin | Later round | — | Not addressed in round 1 | 3 |
+| Map | Correction toward a retained record reference under bounded disturbances | `SectorMapMargin.Identifications`, `ratio_is_viable_radius`; generic `MinimumMargin.persistent_iff`, `minimum_iff` | Conditional physical reading: flip norm is disturbance, normalized carrier amplitude is correction gain and paid rate. The admitted record/readout dynamics remain to be derived. Gauge Map stays a separate weaker screen. | 3 |
+| Margin | Viable record radius bounds robust deviation W/k; Economy saturates the closed radius | `SectorMapMargin.ratio_is_viable_radius`, `disturbance_normalized_radius`, `carrier_ratio_of_radius` | Conditional t=R and K/k=R^3. No candidate selects a physical R per type. Closed-radius saturation does not prove uniformly positive pointwise metric Margin. | 3 |
 
 ### Capacity, Protocol and Governor: sector versus substrate
 
@@ -989,3 +989,40 @@ network identities while separating them from transition prices.
 annotations can take any value in [0,1]; this is underdetermination of accounting
 metadata, not admission of every physical bypass process. No price is fed into
 LightSpectrum or used to select a carrier rate. Map and Margin remain round 3.
+
+## Sector Map and Margin: viable-radius reading
+
+`SectorMapMargin.Identifications` names the physical bridges: W is the
+other-wall flip norm, the normalized small carrier is the dimensionless
+correction gain, its paid correction rate is that gain, and the viable record
+set is the closed radius R. The positive correction price is supplied by the
+existing price account, not selected here. These identifications are not
+consequences of coherent amplitudes or the light singular spectrum.
+
+`ratio_is_viable_radius` derives t=norm(delta)/k=R from robust persistence and
+Economy under those named bridges. `carrier_ratio_of_radius` reuses the existing
+Economy relation to give norm(K)/k=R^3. In these equations R and W use matched
+record units. If radius is instead normalized by one disturbance magnitude,
+`disturbance_normalized_radius` gives R/W=1/k; it is not a second t. The open
+boundary warning in `MinimumMargin.strict_radius_counterexample` remains:
+closed-radius saturation is not uniform positive distance along the trajectory.
+No numerical radius, physical failure set or correction instrument is chosen.
+
+### Viable-radius candidates (existing objects only)
+
+| Candidate non-viability reading | Existing Lean object / test | Lepton-axis radius (e, nu) | Colour-axis radius (u, d) | Does it give R_colour/R_lepton = sqrt(3)? |
+| --- | --- | --- | --- | --- |
+| Phase outside an admitted unwrapped principal branch, or excess additive line phase | PMAction `MassCurrency.principal_energy_events`, `AlignedRestPhase.line_phase_bound`; KA `LineCount.refresh_phase_le`, `additive_line_count`. Principal readings themselves always obey the bound; folding alone is not a persistence failure theorem. | No record-space R. Branch bound pi/tick, piDelta/refresh per line. Occupied independent lines per type, record-to-phase map and selected branch/reference are missing. | Same bounds; no type or up/down split, and no record-space R. | No. The common capacity numbers have ratio 1 (`common_aliasing_bound_not_sqrt_three`); equating capacity to record radius is not derived. |
+| Read as another generation key | `GenerationClock.histogram_table`, `silent_table`, `reading_fixes_keys`; `GenerationIndex.readout`, `no_unique_tick_survivor`. Keys/readouts distinguish discrete labels but do not price separation. | None: no admitted record metric, tolerance or failure boundary at a key change. | None; no lepton/colour or up/down radius map. | No radius law. Silent counts 2/8/0 are key counts, not distances or type radii. |
+| Outside reference correction reach | PMAction `ReferenceRouting.Direct`, `direct_iff`; KA `NodeCarriers.reference_class_direct`, `other_class_touches`, `other_wall_invisible`. Direct/touching class routes are not a distance-to-unreachable-set predicate. | None: physical restoring process, port path, record metric and reach threshold missing. | None; leg/network identities do not give a radius, and the opposite wall is not fixed by reference stationarity. | No radius law. One-/two-leg networks are not viable-radius bounds. |
+| Outside a supplied typed viable set / beyond its record tolerance | `SectorPillars.MetricMargin`, `MarginAdmission`; `ColourMap.ReferenceRecord` / generic `PillarNecessity.Model.viable`, `recordBound`. The failure set or tolerance is supplied by the application. | Free until V, record/readout and disturbance admission are derived. | Equally free; type-dependent V/tolerances are not selected. | No forced ratio. The predicates accept supplied sets; they do not construct a type-dependent boundary. |
+| Gauge-invisible total singlet | `ProgramClasses.invisible_iff`, `SectorPillars.map_observable_iff`, `total_singlet_iff`. This is a weaker finite gauge screen, separate from physical record Map. | No R: a Boolean label test, not radial correction failure. | No R; no isolated-colour failure follows from this screen. | No radius law. The isolated-colour premise is not removed. |
+| Internal carrier support / available axes | PMConstants `CarrierRepresentation.one_axis`, `lepton_axis_split`, `sign_split`; `ReferenceAxis.axis_stabilizer`. Each minimal vector carrier occupies ONE axis; there is one reserved axis and three colour-axis choices. | No failure radius follows from having one available axis. | No failure radius follows from three available axes; no theorem identifies those choices with a simultaneously filled radius ball. | No. A sqrt(number of axes) law needs an additional norm/occupation/disturbance and viable-boundary argument absent from these counts. |
+
+Thus every candidate leaves the physical R per type unselected, and none forces
+the proposed sqrt(3) relation. This is not a theorem excluding a future physical
+radius with that relation. `generic_radius_family` illustrates the generic
+freedom: the same disturbance and price permit each supplied radius >=1 with
+an adapted optimal gain. It is a model-family witness, not a sector admission.
+SCOPE relabels the open coordinate t as viable radius only conditionally; the
+number of free magnitude coordinates does not drop. Rounds 1-2 are reused.

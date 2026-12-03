@@ -1,5 +1,12 @@
 # PMKAutomaton — open work
 
+## Sector pillars, round 3: physical radius and correction
+
+- Derive the record/readout evolution and viable set that realize `SectorMapMargin.Identifications`: flip disturbance, common-clock carrier correction gain/rate, positive per-correction price and boundary convention. Do not infer a dissipative record gain from a coherent Hamiltonian coefficient alone.
+- Derive R per type from an admitted record-to-phase map, generation readout tolerance, or reference-correction reach boundary. None of the current candidate predicates supplies it. Establish any lepton/colour or up/down radius relation from that boundary; axis multiplicities alone do not give sqrt(3).
+- If strict or uniformly positive pointwise Margin is required, prove its own optimal-gain result; closed-radius saturation has an explicit strict-boundary counterexample. Keep gauge invisibility separate from physical Map and retain the isolated-colour premise until its failure mechanism is proved.
+
+
 ## Sector pillars, round 1: remaining execution inputs
 
 - Capacity: identify the admitted mode's principal phase demand with an actual per-refresh reserve/intake balance, and derive occupied independent lines before using `SectorPillarsCPG.capacity_sustains_mode` or the additive line count. Connect the phase intake to the geometric CapacityBarbier boundary if that physical equality is intended.
