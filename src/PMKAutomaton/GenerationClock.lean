@@ -1,5 +1,8 @@
 import PMKAutomaton.ClockSymmetry
 import PMKAutomaton.SpinRootFamily
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Tactic
 
 /-!
 # Generation keys and the full clock plane
@@ -21,6 +24,11 @@ pointwise is a sufficient clock condition with the same key image.
 Root clock histograms are natural discrete invariants. Their counts at
 readings (+1,-1,0) are (7,7,2), (4,4,8), (4,4,0); even the silent count
 separates all keys. Full-reading orbit sizes are all one and separate none.
+The reordered keys (1,1), (0,1), (1,0) have silent counts 0,2,8 = 2*n^2
+for n=0,1,2 (`silent_tier_square`). This suggests e, mu, tau ordering ONLY
+as an observation: no particle/key identification is imposed. Their silent
+root spans have rational ranks 0,1,4 (`silent_span_ranks`), so equating tier
+with silent-span dimension fails at n=2 (`tier_not_silent_dimension`).
 These data select no rate, occupied state or cost functional. In particular,
 the existing normalized wall family permits zero rates and the identity
 rest symbol at every key. This is a counterexample to a compulsory positive
@@ -300,5 +308,110 @@ theorem zero_case_not_exclusive :
       (fun _ => 0) (fun _ => 1) t = 1) ∧
     key 1 ≠ key 0 ∧ key 2 ≠ key 0 := by
   exact ⟨fun t => (zero_rate_at_every_key (key 0) t).2, by decide, by decide⟩
+
+end PMKAutomaton.GenerationClock
+
+noncomputable section
+namespace PMKAutomaton.GenerationClock
+open ClockRing ClockAlignment ClockSymmetry
+
+/-- Suggested tier order only: it is not a particle/key identification. -/
+def tierKey (n : Fin 3) : NonzeroKey := (![key 2,key 0,key 1] : Fin 3 → NonzeroKey) n
+
+theorem tier_key_table :
+ (tierKey 0).val=(1,1) ∧ (tierKey 1).val=(0,1) ∧ (tierKey 2).val=(1,0) := by
+ decide +kernel
+
+theorem silent_tier_square (n : Fin 3) : histogram (tierKey n) 0=2*n.val^2 := by
+ fin_cases n <;> simp [tierKey,silent_table]
+
+/-- The actual silent roots; rank is taken over Q in the lattice coordinate space. -/
+def silentVectors (k : NonzeroKey) : List (Fin 8 → ℚ) :=
+ ((rootList.filter fun r => glueKey r=k.val ∧ clockReading r=0).map fun r i => (r i : ℚ))
+
+def silentSpan (k : NonzeroKey) : Submodule ℚ (Fin 8 → ℚ) :=
+ Submodule.span ℚ {v | v ∈ silentVectors k}
+
+def silentBasisFour (i : Fin 4) : Fin 8 → ℚ :=
+ fun j => (ofCode ((![334225949,339885434,402633951,407460760] : Fin 4 → ℕ) i) j : ℚ)
+
+def silentBasisOne (_ : Fin 1) : Fin 8 → ℚ := fun j => (ofCode 407865361 j : ℚ)
+
+private theorem silent_vectors_table :
+ silentVectors (tierKey 0)=[] ∧
+ silentVectors (tierKey 1)=[-silentBasisOne 0,silentBasisOne 0] ∧
+ (silentVectors (tierKey 2)).toFinset=
+   ((List.ofFn silentBasisFour) ++ (List.ofFn fun i => -silentBasisFour i)).toFinset := by
+ decide +kernel
+
+private theorem span_signed {V : Type*} [AddCommGroup V] [Module ℚ V]
+    (l : List V) :
+    Submodule.span ℚ {v | v ∈ l ++ l.map Neg.neg} = Submodule.span ℚ {v | v ∈ l} := by
+ apply le_antisymm
+ · apply Submodule.span_le.2
+   intro v hv
+   simp only [List.mem_append,List.mem_map,Set.mem_ofPred_eq] at hv
+   rcases hv with hv | ⟨u,hu,rfl⟩
+   · exact Submodule.subset_span hv
+   · exact Submodule.neg_mem _ (Submodule.subset_span hu)
+ · exact Submodule.span_mono (by intro v hv; exact List.mem_append_left _ hv)
+
+private def fourProjection : (Fin 8 → ℚ) →ₗ[ℚ] (Fin 4 → ℚ) where
+ toFun v := fun i => v ((![0,1,6,7] : Fin 4 → Fin 8) i)
+ map_add' := by intros; rfl
+ map_smul' := by intros; rfl
+
+private theorem four_independent : LinearIndependent ℚ silentBasisFour := by
+ apply LinearIndependent.of_comp fourProjection
+ apply Matrix.linearIndependent_rows_of_det_ne_zero
+ decide +kernel
+
+private theorem one_independent : LinearIndependent ℚ silentBasisOne := by
+ apply linearIndependent_unique_iff.2
+ intro h
+ have := congrFun h 0
+ norm_num [silentBasisOne,ofCode] at this
+
+theorem silent_span_ranks :
+ Module.finrank ℚ (silentSpan (tierKey 0))=0 ∧
+ Module.finrank ℚ (silentSpan (tierKey 1))=1 ∧
+ Module.finrank ℚ (silentSpan (tierKey 2))=4 := by
+ have h0 := silent_vectors_table.1
+ have h1 := silent_vectors_table.2.1
+ have h2 := silent_vectors_table.2.2
+ have e0 : silentSpan (tierKey 0)=⊥ := by simp [silentSpan,h0]
+ have e1 : silentSpan (tierKey 1)=Submodule.span ℚ (Set.range silentBasisOne) := by
+   apply le_antisymm
+   · apply Submodule.span_le.2
+     intro v hv
+     change v ∈ silentVectors (tierKey 1) at hv
+     rw [h1] at hv
+     simp only [List.mem_cons,List.not_mem_nil,or_false] at hv
+     rcases hv with rfl | rfl
+     · exact Submodule.neg_mem _ (Submodule.subset_span (Set.mem_range_self 0))
+     · exact Submodule.subset_span (Set.mem_range_self 0)
+   · apply Submodule.span_mono
+     rintro v ⟨i,rfl⟩
+     fin_cases i
+     simp [h1]
+ have e2 : silentSpan (tierKey 2)=Submodule.span ℚ (Set.range silentBasisFour) := by
+   have sets : {v | v ∈ silentVectors (tierKey 2)} =
+       {v | v ∈ (List.ofFn silentBasisFour) ++ (List.ofFn fun i => -silentBasisFour i)} := by
+     ext v
+     simpa only [List.mem_toFinset,Set.mem_ofPred_eq] using iff_of_eq (congrArg (fun s => v∈s) h2)
+   rw [silentSpan,sets]
+   have lists : (List.ofFn fun i => -silentBasisFour i)=(List.ofFn silentBasisFour).map Neg.neg := by
+     simp
+   rw [lists,span_signed]
+   congr 1
+   ext v
+   simp only [List.mem_ofFn,Set.mem_ofPred_eq,Set.mem_range]
+ rw [e0,e1,e2,finrank_span_eq_card one_independent,finrank_span_eq_card four_independent]
+ simp
+
+/-- The proposed tier n=2 has rank four, not two. No tier=span-dimension law. -/
+theorem tier_not_silent_dimension : Module.finrank ℚ (silentSpan (tierKey 2))≠2 := by
+ rw [silent_span_ranks.2.2]
+ decide +kernel
 
 end PMKAutomaton.GenerationClock

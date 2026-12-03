@@ -1,5 +1,12 @@
 # PMKAutomaton — open work
 
+1. Derive TierLadder's occupied-cone reading and its F2 currency bridge; geometry alone selects neither a particle nor an event phase.
+2. Resolve tier 3 / up-type ladder, including the {0,2,3} skip and conjugate-link question; neither two-dimensional cone gives the legacy cubic target.
+3. Derive occupied sigma direction-line, chi boundary-cone and D anchor multiplicities.
+4. Derive later Map/Protocol/Toll/Margin corrections from executions, not tier labels or comparison fits.
+
+- Derive or refute the particle/key identification suggested by silent counts 0,2,8=2*n^2 at keys (1,1),(0,1),(1,0). Silent-span ranks 0,1,4 already refute tier=span dimension; the count pattern alone is not a physical premise.
+
 - Derive the physical viable/non-viable boundary and stochastic perturbation of the generation loop before selecting eps_loop as a Margin effect. Determinant criticality alone does not force zero metric Margin or a positive deficit.
 - Derive the nonzero singular-mode denominator bound for the admitted deficit path (including complex carrier phases) before upgrading `CriticalLoop.conditional_ratio_error_bound` to a full operator spectrum expansion. Retain the correct raw/normalized gain sign and the non-unit fixed-t product coefficient; derive any large-t approximation separately.
 

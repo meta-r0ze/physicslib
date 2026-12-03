@@ -1008,3 +1008,22 @@ zero metric Margin (`critical_positive_margin`) or select a positive deficit.
 `t` remains a free carrier coordinate. EP `CriticalSpectrum` relates the
 coefficient to the existing light spectrum; the complete operator perturbation
 estimate and physical deficit law remain open. No radius reading is restored.
+
+## Silent-root tier observation
+
+`GenerationClock.tierKey` reorders the existing keys for this observation.
+`tier_key_table` and `silent_tier_square` prove the count pattern;
+`silent_span_ranks` proves the dimension of the rational span of the actual
+silent roots, using a certified independent family and equality of spans.
+
+| Suggested tier n | Key | Silent roots = 2*n^2 | Silent-span rank over Q | Suggested particle (not an identification) |
+| --- | --- | ---: | ---: | --- |
+| 0 | (1,1) | 0 | 0 | e |
+| 1 | (0,1) | 2 | 1 | mu |
+| 2 | (1,0) | 8 | 4 | tau |
+
+`tier_not_silent_dimension` excludes tier=span dimension at n=2.
+This is an open geometric observation, not a new premise, dynamics or mass
+assignment. Derive a physical particle/key and held-cone relation before
+connecting it to EP's named `TierLedger.TierLadder`. The ranks do not
+repair the separate tier-3/up-type mismatch or select a conjugate-link law.
