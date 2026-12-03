@@ -541,3 +541,50 @@ skips the line (powers 0, 2, 3), with a top volume term. Coefficients, eta
 overhead, colour dilution and corrections prevent a universal generation
 exponent theorem. Residual comparisons are tools-only targets in
 `tools/diagnostics/ledger_residuals/`; they do not certify a mechanism.
+
+## Tier Ladder
+
+The organizing Capacity structure is the named F2 premise
+`TierLedger.TierLadder`: a tier-n fermion holds the full one-period causal cone
+with n-1 spatial dimensions, at one event price per held event. Tier zero
+holds one event instead. `tierConeCount` is geometry; physical occupation and
+pricing are not derived. `OccupancyCost.cost_oneEvent` fixes the unit price.
+This premise supplies the leading account only. Map, Protocol, Toll and Margin
+corrections remain later execution work, with baseline-relative signs.
+
+`leading_tiers` proves Capacity = 1, Delta, Delta^2 through tiers 0,1,2.
+The sigma interaction-direction register and chi boundary labels supply named
+multiplicity identifications (`LeptonMultiplicities`), not selected occupied
+lines. Under them, `lepton_leading` exactly reproduces `muonSweep` and
+`tauBoundary`. `AnchorMultiplicity` names D anchors; `quark_leading` reproduces
+D*Delta^n/eta for n=0,1,2. Eta overhead and charm's colour dilution remain
+separate declared factors, not consequences of cone geometry.
+
+| Particle | Tier | Multiplicity | Cone count | Leading Capacity / target | Full unchanged ledger | Data / leading |
+| --- | ---: | --- | --- | --- | --- | --- |
+| e | 0 | 1 (unit) | 1 | 1 | one event | tools only |
+| mu | 1 | sigma, one line per interaction direction | Delta | sigma*Delta | `SpeciesFootprints.Lepton.muon` | tools only |
+| tau | 2 | chi boundary labels | Delta^2 | chi*Delta^2 | `SpeciesFootprints.Lepton.tau` | tools only |
+| u | 0 | D/eta | 1 | D/eta | `SpeciesFootprints.Quark.up` | tools only |
+| d | 0 | D/eta | 1 | D/eta | `SpeciesFootprints.Quark.down` | tools only |
+| s | 1 | D/eta | Delta | D*Delta/eta | `SpeciesFootprints.Quark.strange` | tools only |
+| c | 2 | D/(eta*(sigma-chi)) | Delta^2 | D*Delta^2/(eta*(sigma-chi)) | `SpeciesFootprints.Quark.charm` | tools only |
+| b | 2 | D/eta | Delta^2 | D*Delta^2/eta | `SpeciesFootprints.Quark.bottom` | tools only |
+| t | 3 | D | 53019 (L1) or 105995 (box) | D*Delta^3 is the legacy target; neither cone gives it | `SpeciesFootprints.Quark.top` | tools only |
+
+The [tools comparison](../../tools/diagnostics/tier_ladder/Comparison.md) contains
+the numerical ledger enclosures and data-over-leading ratios. No measured
+value is used in the premise or its Lean consequences.
+
+**Tier 3 / up-type ladder remains open.** `tier_three_formulas`,
+`leading_three` and `top_ladder_mismatch` show that neither cone count equals
+Delta^3 or the top anchorVolume D*Delta^3; D copies of either cone also fail
+that volume. The legacy top ledger is unchanged. Explain this mismatch
+together with the up-family skip {0,2,3} and the conjugate-link question; do
+not choose a norm or change a coefficient to match a target.
+
+`TierLadder` belongs to SCOPE's F2 side of the unit fork. A held-site event
+count is not automatically rest phase. `tier_phase_bridge` states the exact
+additional bridge required by the existing `massEvents` currency: the cone
+count must equal Delta times the phase per tick. No occupied state or phase
+is supplied by the count. Neither F1 nor F2 is selected here.

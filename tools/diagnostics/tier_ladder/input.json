@@ -1,0 +1,123 @@
+{
+  "anchors": 4,
+  "boundary": 2,
+  "directions": 5,
+  "electron_mev": "51099895069/100000000000",
+  "period": 43,
+  "resolution": 172,
+  "rows": [
+    {
+      "model": {
+        "high": "1033841359/5000000",
+        "low": "516920679/2500000",
+        "theorem": "PMElementaryParticles.LeptonMasses.muon_value"
+      },
+      "particle": "muon",
+      "reference": {
+        "citation": "mohr_codata_2025",
+        "uncertainty": "23/5000000",
+        "value": "2067682827/10000000"
+      },
+      "unit": "events"
+    },
+    {
+      "model": {
+        "high": "3477/1",
+        "low": "3477/1",
+        "theorem": "PMElementaryParticles.LeptonMasses.tau_value"
+      },
+      "particle": "tau",
+      "reference": {
+        "citation": "pdg_2024",
+        "uncertainty": "9/50",
+        "value": "86934/25"
+      },
+      "unit": "events"
+    },
+    {
+      "model": {
+        "high": "1031/500",
+        "low": "411/200",
+        "theorem": "PMElementaryParticles.QuarkMasses.up_value"
+      },
+      "particle": "up",
+      "reference": {
+        "citation": "pdg_2024",
+        "uncertainty": "7/100",
+        "value": "54/25"
+      },
+      "unit": "MeV"
+    },
+    {
+      "model": {
+        "high": "463/100",
+        "low": "4623/1000",
+        "theorem": "PMElementaryParticles.QuarkMasses.down_value"
+      },
+      "particle": "down",
+      "reference": {
+        "citation": "pdg_2024",
+        "uncertainty": "7/100",
+        "value": "47/10"
+      },
+      "unit": "MeV"
+    },
+    {
+      "model": {
+        "high": "4679/50",
+        "low": "187/2",
+        "theorem": "PMElementaryParticles.QuarkMasses.strange_value"
+      },
+      "particle": "strange",
+      "reference": {
+        "citation": "pdg_2024",
+        "uncertainty": "4/5",
+        "value": "187/2"
+      },
+      "unit": "MeV"
+    },
+    {
+      "model": {
+        "high": "31687/25",
+        "low": "63351/50",
+        "theorem": "PMElementaryParticles.QuarkMasses.charm_value"
+      },
+      "particle": "charm",
+      "reference": {
+        "citation": "pdg_2024",
+        "uncertainty": "23/5",
+        "value": "1273/1"
+      },
+      "unit": "MeV"
+    },
+    {
+      "model": {
+        "high": "41823/10",
+        "low": "41809/10",
+        "theorem": "PMElementaryParticles.QuarkMasses.bottom_value"
+      },
+      "particle": "bottom",
+      "reference": {
+        "citation": "pdg_2024",
+        "uncertainty": "7/1",
+        "value": "4183/1"
+      },
+      "unit": "MeV"
+    },
+    {
+      "model": {
+        "high": "172686/1",
+        "low": "172657/1",
+        "theorem": "PMElementaryParticles.QuarkMasses.top_value"
+      },
+      "particle": "top",
+      "reference": {
+        "citation": "pdg_2024",
+        "uncertainty": "290/1",
+        "value": "172570/1"
+      },
+      "unit": "MeV"
+    }
+  ],
+  "schema": "pm.tier-ladder-comparison.v1"
+}

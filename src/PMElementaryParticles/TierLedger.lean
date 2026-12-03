@@ -1,8 +1,14 @@
 import PMElementaryParticles.ProtocolDynamics
+import PMSubstrate.PersistencePremises
+import PMSubstrate.SpeciesFootprints
+import PMConstants.CarrierDirectionRegister
 
 /-! **Tier ledger.**
 
-The four geometric tiers are `Δ⁰…Δ³`.  The declared [Premise] ledger assigns each base protocol a subset:
+The four declared tier labels are 0 through 3. The named `TierLadder` premise
+organizes their leading Capacity by held one-period cones. Their counts agree
+with `Delta^n` through tier 2; neither tier-3 cone is `Delta^3`.
+The declared [Premise] ledger assigns each base protocol a subset:
 
 ```
 up-type       0, 2, 3
@@ -109,5 +115,142 @@ def decayProvenance : State → Provenance
       else Provenance.notModeled
   | (.neutrino, _) => Provenance.blocked
 
+
+end PMElementaryParticles.TierLedger
+
+namespace PMElementaryParticles.TierLedger
+open PMElementaryParticles.ProtocolDynamics
+open PMSubstrate PMSubstrate.E8Values PMSubstrate.PersistencePremises
+open PMSubstrate.PersistencePremises.CausalCones
+
+/-- Geometric event count, not a selected mass or occupied particle state. -/
+def tierConeCount (shape : Shape) (tier : Tier) : ℕ :=
+ if tier.val=0 then 1 else (cone shape (tier.val-1) Delta).card
+
+theorem tier_count_succ (shape : Shape) (n : ℕ) (hn : n+1<4) :
+ tierConeCount shape ⟨n+1,hn⟩=(cone shape n Delta).card := by
+ unfold tierConeCount
+ simp only [Fin.val_mk,Nat.add_eq_zero_iff,Nat.one_ne_zero,and_false,ite_false]
+ exact congrArg (fun k => (cone shape k Delta).card) (by omega : n+1-1=n)
+
+theorem tier_count_one (shape : Shape) : tierConeCount shape t1=(cone shape 0 Delta).card := by
+ simpa only [t1] using tier_count_succ shape 0 (by decide +kernel)
+
+theorem tier_count_two (shape : Shape) : tierConeCount shape t2=(cone shape 1 Delta).card := by
+ simpa only [t2] using tier_count_succ shape 1 (by decide +kernel)
+
+theorem tier_count_three (shape : Shape) : tierConeCount shape t3=(cone shape 2 Delta).card := by
+ simpa only [t3] using tier_count_succ shape 2 (by decide +kernel)
+
+/-- [Named premise, F2] A tier's leading Capacity account holds its full
+one-period (tier-1)-spatial-dimensional cone, at one event price per held event.
+Tier zero instead holds one event. This is not the full corrected ledger and
+not a derivation of physical occupation or of the event-to-rest-phase bridge. -/
+def TierLadder (shape : Shape) (capacity : Tier → ℝ) : Prop :=
+ ∀ tier, capacity tier=(tierConeCount shape tier : ℝ)*OccupancyCost.cost {events := 1}
+
+/-!
+## Leading Capacity table (declared multiplicities)
+
+| Particle | Tier | Multiplicity | Cone count | Leading target | Full ledger |
+| --- | --- | --- | --- | --- | --- |
+| e | 0 | 1 (unit) | 1 | 1 | one event |
+| mu | 1 | sigma (direction register) | Delta | sigma*Delta | Lepton.muon |
+| tau | 2 | chi (boundary labels) | Delta^2 | chi*Delta^2 | Lepton.tau |
+| u | 0 | D/eta (anchors, overhead) | 1 | D/eta | Quark.up |
+| d | 0 | D/eta | 1 | D/eta | Quark.down |
+| s | 1 | D/eta | Delta | D*Delta/eta | Quark.strange |
+| c | 2 | D/(eta*(sigma-chi)) | Delta^2 | D*Delta^2/(eta*(sigma-chi)) | Quark.charm |
+| b | 2 | D/eta | Delta^2 | D*Delta^2/eta | Quark.bottom |
+| t | 3 | D | diamond or box (neither Delta^3) | legacy D*Delta^3 DOES NOT FOLLOW | Quark.top |
+
+Full ledger names above are in SpeciesFootprints. Eta overhead and charm
+colour dilution remain declared factors. Data-over-leading ratios belong only
+to tools/diagnostics/tier_ladder, not to the Lean model or this premise.
+Capacity's organizing powers Delta^n agree through tier 2; the tier-3/up-type
+mismatch is retained. Map/Protocol/Toll/Margin corrections are later work.
+-/
+
+/-- Consequences of the named premise, with no per-particle corrections. -/
+theorem leading_tiers {shape : Shape} {capacity : Tier → ℝ} (h : TierLadder shape capacity) :
+ capacity t0=1 ∧ capacity t1=Delta ∧ capacity t2=(Delta:ℝ)^2 := by
+ have h0 := h t0
+ have h1 := h t1
+ have h2 := h t2
+ rw [show tierConeCount shape t0=1 from rfl,Nat.cast_one] at h0
+ rw [tier_count_one shape] at h1
+ rw [tier_count_two shape] at h2
+ rw [OccupancyCost.cost_oneEvent,mul_one] at h0
+ rw [cone_zero,OccupancyCost.cost_oneEvent,mul_one] at h1
+ rw [cone_one,OccupancyCost.cost_oneEvent,mul_one,Nat.cast_pow] at h2
+ exact ⟨h0,h1,h2⟩
+
+/-- Named multiplicity identifications; the direction/boundary register
+cardinalities do not prove that a particle occupies one cone per label. -/
+structure LeptonMultiplicities (muonLines tauCones : ℕ) : Prop where
+ muon_directions : muonLines=(PMConstants.CarrierDirectionRegister.directionRegister true).card
+ tau_boundary : tauCones=chi
+
+/-- One line per interaction direction and one tier-2 cone per boundary label,
+IF those multiplicity identifications and TierLadder are admitted. -/
+theorem lepton_leading {shape : Shape} {capacity : Tier → ℝ}
+ (h : TierLadder shape capacity) {muonLines tauCones : ℕ}
+ (multiplicity : LeptonMultiplicities muonLines tauCones) :
+ (muonLines:ℝ)*capacity t1=SpeciesFootprints.Lepton.muonSweep ∧
+ (tauCones:ℝ)*capacity t2=SpeciesFootprints.Lepton.tauBoundary := by
+ have hm : muonLines=sigma := multiplicity.muon_directions.trans
+   PMConstants.CarrierDirectionRegister.line_register_card
+ rw [hm,multiplicity.tau_boundary,(leading_tiers h).2.1,(leading_tiers h).2.2]
+ exact ⟨by unfold SpeciesFootprints.Lepton.muonSweep; ring,rfl⟩
+
+/-- D anchors is a named multiplicity, not a selected quark occupation. -/
+def AnchorMultiplicity (anchors : ℕ) : Prop := anchors=D
+
+/-- The three undiluted quark leading regions are D anchors times the tier
+count over eta. Charm also has its separate declared colour dilution. -/
+theorem quark_leading {shape : Shape} {capacity : Tier → ℝ}
+ (h : TierLadder shape capacity) {anchors : ℕ} (ha : AnchorMultiplicity anchors) :
+ (anchors:ℝ)*capacity t0/SpeciesFootprints.Quark.η=SpeciesFootprints.Quark.anchorPoint/SpeciesFootprints.Quark.η ∧
+ (anchors:ℝ)*capacity t1/SpeciesFootprints.Quark.η=SpeciesFootprints.Quark.anchorLine/SpeciesFootprints.Quark.η ∧
+ (anchors:ℝ)*capacity t2/SpeciesFootprints.Quark.η=SpeciesFootprints.Quark.anchorArea/SpeciesFootprints.Quark.η := by
+ change anchors=D at ha
+ rw [ha,(leading_tiers h).1,(leading_tiers h).2.1,(leading_tiers h).2.2]
+ simp [SpeciesFootprints.Quark.anchorPoint,SpeciesFootprints.Quark.anchorLine,
+   SpeciesFootprints.Quark.anchorArea]
+
+theorem tier_three_formulas :
+ tierConeCount .diamond t3=(2*Delta^3+Delta)/3 ∧
+ tierConeCount .box t3=(4*Delta^3-Delta)/3 :=
+ by
+ rw [tier_count_three .diamond,tier_count_three .box]
+ exact ⟨cone_diamond_two Delta,cone_box_two Delta⟩
+
+theorem leading_three {shape : Shape} {capacity : Tier → ℝ} (h : TierLadder shape capacity) :
+ capacity t3= if shape=.diamond then (53019:ℝ) else 105995 := by
+ have hc := h t3
+ rw [tier_count_three shape] at hc
+ cases shape
+ · rw [(delta_counts .diamond).2.2.1,OccupancyCost.cost_oneEvent,mul_one] at hc
+   simpa using hc
+ · rw [(delta_counts .box).2.2.2,OccupancyCost.cost_oneEvent,mul_one] at hc
+   simpa using hc
+
+/-- Tier three fails both the plain Delta^3 count and the legacy D*Delta^3
+volume. D copies of either two-dimensional cone also fail the legacy volume.
+The up-family skip {0,2,3} and conjugate-link question remain open. -/
+theorem top_ladder_mismatch {shape : Shape} {capacity : Tier → ℝ} (h : TierLadder shape capacity) :
+ capacity t3≠(Delta:ℝ)^3 ∧ capacity t3≠SpeciesFootprints.Quark.anchorVolume ∧
+ (D:ℝ)*capacity t3≠SpeciesFootprints.Quark.anchorVolume := by
+ have hc := leading_three h
+ cases shape <;> simp at hc <;>
+   rw [hc,SpeciesFootprints.Quark.anchorVolume,D_eq,Delta_eq] <;> norm_num
+
+/-- An event-count Capacity premise still needs the F2 currency bridge.
+The existing massEvents definition alone selects no phase for the held cone. -/
+theorem tier_phase_bridge {shape : Shape} {capacity : Tier → ℝ} (h : TierLadder shape capacity)
+ (tier : Tier) (phasePerTick : ℝ) :
+ capacity tier=OccupancyCost.massEvents phasePerTick ↔
+ (tierConeCount shape tier:ℝ)=(Delta:ℝ)*phasePerTick := by
+ rw [h tier,OccupancyCost.cost_oneEvent,mul_one,OccupancyCost.massEvents_eq]
 
 end PMElementaryParticles.TierLedger

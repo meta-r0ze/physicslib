@@ -1,8 +1,9 @@
 # PMElementaryParticles — open work
 
-1. Derive the muon terms one at a time from executions with named baselines: independent occupied phase lines, actual spin/Protocol savings, physical sharing/removal for the Map anchor, and distinct leak/return events. A compatible sign is not a mechanism.
-2. Test whether the measured muon residual is one Toll event by deriving its execution and price; the tools/diagnostics comparison is a target, not a premise.
-3. Derive tau, then quark terms with the same grammar. Supply actual additive shared sets/cells before using inclusion-exclusion or Euler counts.
+1. Derive TierLadder: why a tier-n fermion holds the full (n-1)-spatial-dimensional cone, at the F2 held-event price. Derive the occupied-state and massEvents bridge; do not settle the unit fork by definition.
+2. Resolve tier 3 / up-type ladder: both lattice cone counts fail Delta^3 and the top volume; explain the {0,2,3} skip and the conjugate-link question without changing the ledger.
+3. Derive the sigma direction-line, chi boundary-cone and D anchor multiplicities; explain eta overhead and charm colour dilution as separate physical inputs.
+4. Derive corrections from Map/Protocol/Toll/Margin executions with named baselines: muon terms first, then the one-Toll residual target, tau and quarks. No correction follows just from the tier label.
 
 - Then derive the F1/F2 relation and the point-tier one-event calibration from admitted executions; keep their currencies explicit.
 
