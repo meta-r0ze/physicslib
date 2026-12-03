@@ -397,3 +397,31 @@ The `DecayLaw` module does not yet instantiate
 rate factors and routing constraints do not establish the six lifetime
 mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open)
 for the mechanism missing in each system. No numerical definition changes.
+
+## Operational light-mode Margin and Toll
+
+`SectorStability.CheaperGaps` is the set of positive energy releases to
+label-allowed destructive final lists. `Margin` certifies its least element
+when one exists; an empty set means no cheaper final, and is not assigned a
+fabricated zero gap. This matches the operational energy-release reading in
+PMHadrons PILLARS, independently of the generic corrected-record radius.
+
+| Mode | Stability statement | Hypotheses / Toll link |
+| --- | --- | --- |
+| Lightest charged lepton | No strictly cheaper final at the first-order zero mode (`lightest_stable`). A positive mass instead needs an all-final threshold. | Named `ModeIdentification` and nonnegative final energies. `threshold_no_cheaper` reuses `CatalogueSelection.ThresholdStable` / `threshold_forbids_decay` when that stronger threshold is supplied. Single-particle ordering alone does not prove many-body stability. |
+| Second charged lepton | A cheaper charge-conserving final exists (`heavy_positive_gaps`); any attained nearest gap is positive (`margin_positive`). | A weak final also needs its neutrino threshold (`charged_current_gap`). Only-charged-current decay is the named `ChargedCurrentOnly` operator hypothesis. `muon_lifetime_link` requires equality to the existing muon width; no new spectrum/legacy-width equality is assumed. |
+| Third charged lepton | Same positive-gap conclusion and channel qualification. | `tau_rate_link` reuses `TauLifetime.rate_ratio` for supplied mode energies. `tau_lifetime_link` uses an explicit total-rate calibration; total lifetime retains electronic branching and input-time premises (`tau_lifetime_tree`); no branching or rate is obtained from the gap. |
+| Lightest neutrino | No strictly cheaper final at the first-order zero mode (`lightest_stable`). | Mode identification and nonnegative final energies. A lifted first mass needs an admitted all-final threshold. |
+
+`forward_strict_order` derives the two nonzero forward modes' strict ordering
+for k>0 and t>=2 from the existing closed forms; degenerate parameter choices
+are excluded explicitly.
+
+Q/B/L conservation is precisely the `CatalogueSelection.Allowed` test.
+`radiative_cheaper` is an explicit obstruction to deriving charged-current
+exclusivity from those labels: a heavier charged lepton plus a lighter one and
+photon passes the label/energy tests. This does not assert a physical radiative
+vertex; excluding it requires dynamics. `Toll` records the admitted
+DecayChannel hazard, positive rate and supplied slow-rate ceiling, with
+`DecayLaw` supplying the exponential survival reading. A nearest cheaper gap
+and a physical slow channel are not inferred from an ordering alone.

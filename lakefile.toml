@@ -75,7 +75,6 @@ globs = [
   "PMKAutomaton.SectorPillars",
   "PMKAutomaton.SectorPillarsCPG",
   "PMKAutomaton.SectorToll",
-  "PMKAutomaton.SectorMapMargin",
   "PMKAutomaton.ColourMap",
   "PMKAutomaton.FlipReadPricing",
   "PMKAutomaton.GradedWalls",

@@ -133,3 +133,4 @@ import PMElementaryParticles.WalkSpinTransport
 import PMElementaryParticles.KoideSelection
 
 import PMElementaryParticles.TypedModesBridge
+import PMElementaryParticles.SectorStability
