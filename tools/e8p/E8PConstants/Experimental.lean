@@ -91,8 +91,30 @@ abbrev scalarHi {R : Type u} [OfScientific R] : R := 0.1300
 
 end GaugeReferences
 
+/- PDG 2024 quark summary, MSbar at 2 GeV, individual 90% intervals:
+https://pdgweb.lbl.gov/2024/tables/rpp2024-sum-quarks.pdf
+These are the same frozen light-quark inputs already used below. The ratio
+reference is constructed here, not quoted as an independent PDG average.
+The symmetric envelope is a conservative propagation of the two input
+intervals; it has no asserted Gaussian or joint confidence interpretation. -/
+namespace LightQuarkReferences
+def md : Rat := 4.7
+def mdSpread : Rat := 0.07
+def ms : Rat := 93.5
+def msSpread : Rat := 0.8
+def ratio : Rat := ms/md
+def ratioSpread : Rat := 0.48
+
+theorem ratio_envelope :
+ ratio-ratioSpread≤(ms-msSpread)/(md+mdSpread) ∧
+ (ms+msSpread)/(md-mdSpread)≤ratio+ratioSpread := by
+ norm_num [ratio,ratioSpread,md,mdSpread,ms,msSpread]
+end LightQuarkReferences
+
 /-- All experimental references recorded for a key (frozen comparison data). -/
 def expRefs : Key → List ExpRef
+  | .msOverMd => [⟨LightQuarkReferences.ratio, LightQuarkReferences.ratioSpread,
+      "pdg_2024_msbar_2gev_propagated_90pct_inputs"⟩]
   | .inverseAlpha => [
       ⟨137.035999177, 0.000000021, "mohr_codata_2025"⟩,
       ⟨137.035999206, 0.000000011, "morel_determination_2020"⟩,
@@ -162,8 +184,8 @@ def expRefs : Key → List ExpRef
   | .fKMeV => [⟨155.7, 0.3, "flag_2024"⟩]
   | .wRatio => [⟨0.881355, 0.000146, "pdg_2024"⟩]
   | .upMeV => [⟨2.16, 0.07, "pdg_2024"⟩]
-  | .downMeV => [⟨4.7, 0.07, "pdg_2024"⟩]
-  | .strangeMeV => [⟨93.5, 0.8, "pdg_2024"⟩]
+  | .downMeV => [⟨LightQuarkReferences.md, LightQuarkReferences.mdSpread, "pdg_2024"⟩]
+  | .strangeMeV => [⟨LightQuarkReferences.ms, LightQuarkReferences.msSpread, "pdg_2024"⟩]
   | .charmMeV => [⟨1273.0, 4.6, "pdg_2024"⟩]
   | .bottomMeV => [⟨4183, 7, "pdg_2024"⟩]
   | .topMeV => [⟨172570, 290, "pdg_2024"⟩]
@@ -184,6 +206,7 @@ def expRefs : Key → List ExpRef
 /-- Comparison-error provenance; tau already includes its supplied branching-input error. -/
 def comparisonNote (k : Key) : String :=
   match k with
+  | .msOverMd => "PDG mass-input interval envelope; individual inputs have 90% confidence, with no asserted joint confidence or Gaussian sigma; ratio is scheme-specified, and common QCD running cancels."
   | .tauLifetimeFs => "combined comparison uncertainty: 0.5 fs measured lifetime and about 0.65 fs propagated B_e input, rounded to 0.82 fs; not a 0.82 fs experimental lifetime error"
   | .pionLifetimePredicted => "partial reference = 26.033 ns / 0.9998770; uncertainty from 0.005 ns and BR error 0.0000004 in quadrature, rounded up; input correlations unavailable"
   | .kaonMuLifetimeSeconds => "partial reference = 12.380 ns / 0.6356; uncertainty from 0.020 ns and BR error 0.0011 in quadrature, rounded up; shares comparison inputs with the scored kaon/pion width ratio"
@@ -212,7 +235,7 @@ context, with `·` instead of a glyph:
   through two loops; the `G_F` it tests is already scored in `fermi_constant`. -/
 def scoredRef (k : Key) (r : ExpRef) : Bool :=
   match k with
-  | .electronYukawa | .electronClosure
+  | .msOverMd | .electronYukawa | .electronClosure
   | .wMassUnc | .zMassUnc | .darkRaw | .baryonPmJ | .muonLifetimeSeconds
   | .neutronLifetimeUnified | .kaonMuLifetimeSeconds | .kaonFiniteLifetimeSeconds => false
   | .hubbleLate | .clusteringLate => r.citation != "planck_2018" && r.citation != "abbott_des_y1_2018"

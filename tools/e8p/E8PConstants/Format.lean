@@ -56,7 +56,8 @@ def decayJson (k : Key) : Lean.Json :=
 
 /-- Signed σ with two decimals. -/
 def sigmaText (k : Key) (r : ExpRef) : String :=
-  if r.uncertainty = 0 then "n/a"
+  if k == .msOverMd then "n/a (non-Gaussian input interval)"
+  else if r.uncertainty = 0 then "n/a"
   else
     let s := sigmaRat k r
     let body := fixedDecimal ((s * 100).floor) 2

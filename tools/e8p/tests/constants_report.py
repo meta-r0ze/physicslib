@@ -42,7 +42,7 @@ EXPECTED = {
     "w_mass_uncorrected", "z_mass_uncorrected", "g_weak", "g_prime", "electron_closure",
     "b_res",
     # paper 4 extra
-    "jarlskog_geo", "cabibbo",
+    "jarlskog_geo", "cabibbo", "ms_over_md",
     # paper 5
     "proton_ratio", "neutron_ratio", "muon_ratio",
     "tau_ratio", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
@@ -157,6 +157,15 @@ def main():
     decay_latex = run(binary, "--latex", "--only=neutral_pion_finite_lifetime_s").stdout
     assert "Observable>inverse two-photon partial" in decay_latex and "ComparisonNote>partial reference" in decay_latex
 
+    # GST is a conditional angle readout, not an independently selected mass.
+    gst = json.loads(run(binary, "--json", "--only=ms_over_md").stdout)["constants"][0]
+    assert gst["id"] == "ms_over_md"
+    gst_text = run(binary, "--values", "--only=ms_over_md").stdout
+    assert "DownSectorCarriesCabibbo" in gst_text and "sine entry" in gst_text
+    assert "MSbar" in gst_text and "90%" in gst_text
+    assert gst["comparisons"][0]["scored"] is False
+    assert gst["comparisons"][0]["sigma"].startswith("n/a")
+
     # paper filtering
     def ids(paper):
         return {r["id"] for r in json.loads(run(binary, "--json", f"--paper={paper}").stdout)["constants"]}
@@ -166,7 +175,7 @@ def main():
                       "margin", "c_light", "von_klitzing", "planck_charge_attenuation",
                       "planck_charge_ratio", "planck_mass"}
     assert len(ids(3)) == 23
-    assert ids(4) == {"jarlskog", "jarlskog_geo", "cabibbo", "wolf_lambda", "wolf_A",
+    assert ids(4) == {"jarlskog", "jarlskog_geo", "cabibbo", "ms_over_md", "wolf_lambda", "wolf_A",
                       "wolf_rho", "wolf_eta", "sin2_theta12", "sin2_theta23",
                       "sin2_theta13", "pmns_jarlskog",
                       "pmns_e11", "pmns_e12", "pmns_e13", "pmns_e21", "pmns_e22",

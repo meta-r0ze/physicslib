@@ -92,6 +92,7 @@ def value : Key → ℝ
   | .nSites => (PMSubstrate.baseline.nodeCapacity : ℝ)
   | .rm => (PMSubstrate.baseline.resolution : ℝ)
   | .pm3J => PMFlavor.Values.jarlskogGeo
+  | .msOverMd => PMFlavor.Values.msOverMd
   | .cabibbo => PMFlavor.Values.cabibbo
   | .nc => ((PMSubstrate.baseline.embeddingDimension - PMSubstrate.baseline.eulerCharacteristic : ℕ) : ℝ)
   | .weinbergGut => ((PMSubstrate.baseline.embeddingDimension - PMSubstrate.baseline.eulerCharacteristic : ℕ) : ℝ) / (2 * (PMSubstrate.baseline.dimension : ℝ))
@@ -294,6 +295,10 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     have h := PMFlavor.Values.jarlskogGeo_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
+  | msOverMd =>
+    have h := PMFlavor.Values.msOverMd_bounds
+    norm_num [bounds, value]
+    constructor <;> linarith [h.1,h.2]
   | cabibbo =>
     have h := PMFlavor.Values.cabibbo_bounds
     norm_num [bounds, value] at ⊢

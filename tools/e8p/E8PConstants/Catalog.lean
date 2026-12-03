@@ -12,7 +12,7 @@ inductive Key where
   | protonRatio | neutronRatio | muonRatio | hubbleSigma | s8Sigma | omegaRatio
   | wolfLambda | wolfA | wolfRho | wolfEta | sin2Theta12 | sin2Theta23 | sin2Theta13 | pmnsJ
   | delta | nu | sigma | chi | dimD | cap | mapT | protocol | governor | toll | margin
-  | lIntrinsic | lEmbed | lSubstrate | nSites | rm | pm3J | cabibbo | nc | weinbergGut | alphaG | boundaryStorage | beta0
+  | lIntrinsic | lEmbed | lSubstrate | nSites | rm | pm3J | cabibbo | msOverMd | nc | weinbergGut | alphaG | boundaryStorage | beta0
   | pmnsE11 | pmnsE12 | pmnsE13 | pmnsE21 | pmnsE22 | pmnsE23 | pmnsE31 | pmnsE32 | pmnsE33
   | tauRatio | protonRadius | pion0MeV | kaon0MeV | kaonPlusMeV | baryonPmJ | baryonPm3J
   | upMeV | downMeV | strangeMeV | charmMeV | bottomMeV | topMeV
@@ -39,7 +39,7 @@ def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFract
   .protonRatio, .neutronRatio, .muonRatio, .hubbleSigma, .s8Sigma, .omegaRatio,
   .wolfLambda, .wolfA, .wolfRho, .wolfEta, .sin2Theta12, .sin2Theta23, .sin2Theta13, .pmnsJ,
   .delta, .nu, .sigma, .chi, .dimD, .cap, .mapT, .protocol, .governor, .toll, .margin,
-  .lIntrinsic, .lEmbed, .lSubstrate, .nSites, .rm, .pm3J, .cabibbo, .nc, .weinbergGut, .alphaG, .boundaryStorage, .beta0,
+  .lIntrinsic, .lEmbed, .lSubstrate, .nSites, .rm, .pm3J, .cabibbo, .msOverMd, .nc, .weinbergGut, .alphaG, .boundaryStorage, .beta0,
   .pmnsE11, .pmnsE12, .pmnsE13, .pmnsE21, .pmnsE22, .pmnsE23, .pmnsE31, .pmnsE32, .pmnsE33,
   .tauRatio, .protonRadius, .pion0MeV, .kaon0MeV, .kaonPlusMeV, .baryonPmJ, .baryonPm3J,
   .upMeV, .downMeV, .strangeMeV, .charmMeV, .bottomMeV, .topMeV,
@@ -77,7 +77,8 @@ def Key.id : Key → String
   | .toll => "toll" | .margin => "margin"
   | .lIntrinsic => "l_intrinsic" | .lEmbed => "l_embed" | .lSubstrate => "l_substrate"
   | .nSites => "n" | .rm => "rm"
-  | .pm3J => "jarlskog_geo" | .cabibbo => "cabibbo" | .nc => "nc"
+  | .pm3J => "jarlskog_geo" | .cabibbo => "cabibbo" | .msOverMd => "ms_over_md"
+  | .nc => "nc"
   | .weinbergGut => "weinberg_gut" | .alphaG => "alpha_G" | .boundaryStorage => "boundary_storage"
   | .beta0 => "beta_0"
   | .pmnsE11 => "pmns_e11"
@@ -195,6 +196,7 @@ def bounds : Key → Rat × Rat
   | .margin => (1/(31*6*43^2), 1/(31*6*43^2))
   | .lIntrinsic => (23, 23) | .lEmbed => (31, 31) | .lSubstrate => (188, 188)
   | .nSites => (32, 32) | .rm => (172, 172)
+  | .msOverMd => (19.195, 19.197)
   | .pm3J => (0.000030848, 0.000030850) | .cabibbo => (0.2243994, 0.2243995)
   | .nc => (3, 3) | .weinbergGut => (0.375, 0.375)
   | .alphaG => ((17517995 : Rat) / (10 : Rat)^52, (17517996 : Rat) / (10 : Rat)^52)
@@ -348,6 +350,7 @@ def Key.theoremName : Key → String
   | .protocol => "PMSubstrate.protocolTerm" | .governor => "PMSubstrate.governorTerm"
   | .toll => "PMSubstrate.tollTerm" | .margin => "PMSubstrate.marginTerm"
   | .lIntrinsic | .lEmbed | .lSubstrate | .nSites | .rm => "PMSubstrate.Derived.parameters_forced"
+  | .msOverMd => "PMFlavor.Values.msOverMd_bounds"
   | .pm3J => "PMFlavor.Values.jarlskogGeo_bounds" | .cabibbo => "PMFlavor.Values.cabibbo_bounds"
   | .nc | .weinbergGut | .boundaryStorage => "PMSubstrate.Derived.parameters_forced"
   | .alphaG => "PMConstants.GravityAccounting.channels_as_frame"
@@ -491,7 +494,7 @@ def Key.paper : Key → Nat
   | .charmMeV => 5
   | .bottomMeV => 5
   | .topMeV => 5
-  | .pm3J | .cabibbo => 4
+  | .msOverMd | .pm3J | .cabibbo => 4
   | .inverseAlpha | .alpha => 1
   | .jarlskog | .wolfLambda | .wolfA | .wolfRho | .wolfEta | .sin2Theta12 | .sin2Theta23 | .sin2Theta13 | .pmnsJ => 4
   | .protonRatio | .neutronRatio | .muonRatio => 5
@@ -547,6 +550,7 @@ def Key.formula : Key → String
   | .margin => "\\frac{1}{(2D+\\sigma+2\\chi)(\\sigma+1)\\Delta^2}"
   | .lIntrinsic => "\\chi+\\nu+\\sigma" | .lEmbed => "2D+\\chi+\\nu+\\sigma"
   | .lSubstrate => "D\\Delta+\\nu" | .nSites => "2\\nu" | .rm => "D\\Delta"
+  | .msOverMd => "\\cot^2(\\pi/(\\nu-\\chi))"
   | .pm3J => "\\phi^2 T_{geo}" | .cabibbo => "\\pi/(\\nu-\\chi)"
   | .nc => "\\sigma-\\chi" | .weinbergGut => "\\frac{N_c}{2D}"
   | .alphaG => "B_{res}\\,\\alpha^{\\Delta/2}" | .boundaryStorage => "\\chi/(\\sigma-\\chi)"
@@ -659,6 +663,7 @@ def Key.decayInfo : Key → Option DecayInfo
 
 /-- Known interpretation caveats shown alongside an audit row. -/
 def Key.caveat : Key → String
+  | .msOverMd => "conditional on TextureZeroReadout.DownSectorCarriesCabibbo and a physical single-pair texture frame; up rotation is zero at this order; literal aperture-as-angle premise (existing CKM.s12 is a sine entry). Scheme-dependent mass-input benchmark: MSbar at 2 GeV; common pure-QCD running cancels in the ratio. Reference spread is a conservative propagation of the quoted individual 90% input intervals, not a Gaussian sigma or a joint confidence interval; not scored."
   | .wMassUnc => "uncorrected (tree-level); not scored, compare w_ratio"
   | .zMassUnc => "uncorrected (tree-level); not scored, compare w_ratio"
   | .electronYukawa => "closure value; repeats the vev comparison; no direct measurement of y_e exists"
