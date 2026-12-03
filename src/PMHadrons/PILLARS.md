@@ -8,7 +8,7 @@ roles are not tuned to the numbers.
 
 ## Sources for the roles
 
-* **Mechanism of each pillar** (`PMSubstrate/Pillars`): Capacity = intake covers consumption;
+* **Mechanism of each pillar** (`PersistenceMechanics/Pillars`): Capacity = intake covers consumption;
   Margin = distance to the non-viable set; Map = correction toward a retained reference;
   Protocol = exchange between components keeps them coherent; Toll = a positive minimum cost per
   transition; Governor = a bound on feedback.

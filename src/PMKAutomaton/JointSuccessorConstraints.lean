@@ -1,5 +1,5 @@
 import PMKAutomaton.Components
-import PMSubstrate.Pillars
+import PersistenceMechanics.Pillars
 
 /-!
 # Decay and renewal: joint-successor interface limits
@@ -21,7 +21,7 @@ on a background reserve and an EXTRA, identified net-debit equation.
 debit when the algebraic zero-bank baseline has none. These hypotheses are visible;
 there is no assertion that the tree already supplies that account.
 
-The scalar Capacity mechanism in PMSubstrate.Pillars permits positive matched
+The scalar Capacity mechanism in PersistenceMechanics.Pillars permits positive matched
 consumption and intake with an unchanged reserve. `positive_matched_flows`
 certifies this arithmetic fact using that mechanism. It is not a derivation of
 an intake source. Further, the existing FIFO supplies a conservative one-way
@@ -100,7 +100,7 @@ theorem positive_matched_flows :
   refine ⟨fun _ => 1, fun _ => 1, 1, by norm_num, rfl, ?_, ?_, ?_, rfl⟩
   · intro t; norm_num
   · intro t; exact le_rfl
-  · exact PMSubstrate.Pillars.capacity_sustains (r := fun _ => 1)
+  · exact PersistenceMechanics.Pillars.capacity_sustains (r := fun _ => 1)
       (i := fun _ => 1) (d := 1) (by norm_num)
       (fun _ => le_rfl) (fun _ => by norm_num)
 

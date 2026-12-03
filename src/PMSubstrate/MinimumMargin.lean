@@ -1,4 +1,4 @@
-import PMSubstrate.Pillars
+import PersistenceMechanics.Pillars
 
 /-!
 # The minimum margin is the disturbance over the correction gain
@@ -21,7 +21,7 @@ open question; this module only fixes the form.
 -/
 
 namespace PMSubstrate.MinimumMargin
-open PMSubstrate.Pillars
+open PersistenceMechanics.Pillars
 
 /-- **A margin larger than the Map's deviation bound keeps the state viable.** -/
 theorem persists_of_margin {x w : ℕ → ℝ} {r k W m : ℝ} {V : Set ℝ}

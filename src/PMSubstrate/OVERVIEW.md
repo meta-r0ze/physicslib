@@ -127,7 +127,7 @@ The share is signed and is given as a percent. A zero entry is exact.
 | `PMSubstrate/SelfReadable`, `Parity`, `OrthogonalExchange`, `Sectors`, `Channels`, `ChannelSymmetry` | unimodularity, evenness, sectors, channels; the uniform channel measure from E8 symmetry |
 | `PMSubstrate/DerivedParameters`, `E8Invariants`, `CapacityBarbier`, `CapacityEnvelope`, `CauchyPolygon`, `CircleLength`, `Distinctions`, `Descartes`, `TollFilters`, `ClosureSymmetry`, `PersistenceEvents`, `PersistenceMaximin`, `PersistencePremises`, `FinalPremises`, `NetCost`, `NetIndex`, `Impedance*`, `ProtocolToll` | parameters and the six terms |
 | `PMSubstrate/E8Values.lean` | canonical E8 record names `D, Δ, ν, σ, χ, R_M, N`, the derived loads, and `overhead`; exported by the `PMSubstrate` root |
-| `PMSubstrate/Pillars`, `Comparison`, `PhysicalBridge` | PM failure modes, Postulate R, and conditional physical bridge lemmas |
+| `PersistenceMechanics/Pillars`, `Comparison`, `PhysicalBridge` | PM failure modes, Postulate R, and conditional physical bridge lemmas |
 | `PMSubstrate/SIUnits` | the single source for unit conversions (CODATA 2022 `m_e`, exact `ħc` and `c`); `m_e` is the mass unit by proof (`scale_no_unique_min`), not a prediction |
 | measured α comparisons | moved to the e8p layer (`E8PConstants.PMSubstrate.ExperimentalComparison`); not part of the axiom-checked tree |
 | `PMSubstrate/Research/` | alternative routes, counterexamples and necessity tests (not on the main path) |
@@ -162,3 +162,9 @@ per-tick principal rest radians. `massEvents_eq`, `zero_phase_not_unit` and
 `unit_requires_correction` separate this unit definition from a physical mode
 and its correction. Resource cost equals mode mass only with the explicit
 `ledger_mass_iff` identification. Hadron and atom ledger values are unchanged.
+
+Generic pillar failure modes now live canonically in `PersistenceMechanics.Pillars`;
+the old source is deleted. `PillarNecessity.six_necessary` combines them under
+one explicit robust discrete model. `MinimumMargin` and the substrate clock
+applications import that upstream module. No substrate postulate is a premise
+of the generic necessity result.

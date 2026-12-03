@@ -18,7 +18,7 @@ toll per transition, a bound on feedback). They do not prove the completeness co
 failures obtained are *finite* lifetimes or *admissible* collapses, not `τ → 0` in general.
 -/
 
-namespace PMSubstrate.Pillars
+namespace PersistenceMechanics.Pillars
 
 /-! ## Capacity (Finiteness, provision): starvation -/
 
@@ -207,4 +207,4 @@ theorem governor_bounds {x : ℕ → ℝ} {a B : ℝ} (h0 : x 0 ≤ B)
   | zero => exact h0
   | succ t => rw [h]; exact min_le_right _ _
 
-end PMSubstrate.Pillars
+end PersistenceMechanics.Pillars

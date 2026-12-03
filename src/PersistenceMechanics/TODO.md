@@ -15,3 +15,7 @@ resource floors remain the owning library's obligations (`Service`, `Hierarchy`)
 next-tick deadline model. Applications still owe its arrival law, deadline,
 service capacity and complete cost partition. It does not select a positive
 maintenance rate when there are no arrivals, or identify phase with cost.
+
+## Six-pillar applications
+
+- Admit a physical disturbance class and identify each state component and viable boundary before applying `PillarNecessity.six_necessary`. Extend necessity beyond this model class if needed; trajectory survival alone does not supply robust Margin, and one non-Zeno history does not force a uniform Toll floor.
