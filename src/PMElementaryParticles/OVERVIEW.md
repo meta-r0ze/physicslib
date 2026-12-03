@@ -50,7 +50,7 @@ particle still needs a mode admission and a vacuum reference.
 | Spin | The spacetime D4 and its graded spin lift act on Sites, independently of internal carrier axes. | KA `TypedModes.clifford_internal_zero`, `onSites_entry`, `spinLift`; EP `TypedModesBridge.internal_clifford_zero`, `reference_placement`. Existing `WalkSpinTransport.spin_rotation_word` and `CatalogueSpin.angular_casimir` retain their stated representation premises. Physical mode admission is still required. |
 | Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
 | Generation | The glue key labels the sector. A key-preserving walk keeps it. | `EPSpine.generation_card`; PMKAutomaton `AlignedRootWalk.walk_preserves_generation`; `GenerationIndexBridge.table` joins carrier, omitted-class and placed-key index maps. `GenerationIndex.root_survivors` leaves two balanced root-only incidence readings, related by wall names; the full Hamiltonian with the hop mixes incidence labels. For any exact tick the two conventions pass or fail conservation together (`GenerationIndex.no_unique_tick_survivor`). These support tests admit no physical mode map. A fixed generation still allows different catalogue charges (`same_generation_different_charge`). `FixedWalk.orientation_classes` leaves exactly two convention/reference-wall classes, with opposite cyclic steps. Generic Economy nulls have support on all three incidence labels and carrier classes (`orientation_nulls`, `carrier_support`); their amplitudes depend on kappa. The physical family map and Economy-mode charge remain open. |
-| Mass | The admitted rest-phase operator and its explicit carrier inputs; node routing alone is not a common carrier-rate law. | KA `LightSpectrum.plus_characteristic`, `CarrierRatio.economy_ratio`; `NodeCarriers.reference_wall_direct_zero`, `wall_asymmetry`. The reference constrains direct exchange on its own wall, while the opposite-wall block remains free. A normalized, clocked restoring-process bridge is still required before assigning the scalar node amplitudes to physical k/K or comparing species. |
+| Mass | The admitted rest-phase operator and its explicit carrier inputs; critical-loop lifting is a candidate next-order effect, not a selected Margin deficit. | KA `LightSpectrum.plus_characteristic`, `CarrierRatio.economy_ratio`; `NodeCarriers.reference_wall_direct_zero`, `wall_asymmetry`. The reference constrains direct exchange on its own wall, while the opposite-wall block remains free. A normalized, clocked restoring-process bridge is still required before assigning the scalar node amplitudes to physical k/K or comparing species. |
 | Occupancy | The moving amplitude carries the state. The unitary walk keeps its norm. | PMKAutomaton `SpinRootFamily.walk_unitary`; PMAction `SplitUpdate.update_population`. A physical occupancy readout is still needed. Nonzero momentum alone does not prove motion (`RestReversal.zero_rates_no_transport`). |
 | Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
 
@@ -425,3 +425,23 @@ vertex; excluding it requires dynamics. `Toll` records the admitted
 DecayChannel hazard, positive rate and supplied slow-rate ceiling, with
 `DecayLaw` supplying the exponential survival reading. A nearest cheaper gap
 and a physical slow channel are not inferred from an ordering alone.
+
+## Critical zero-mode lifting
+
+PMAction `CriticalLoop` owns the loop calculation. EP `CriticalSpectrum` only
+adapts its coefficient to KA's existing critical forward singular energies.
+`coefficient_matches` proves c(t)=t^6/(m2^2*m3) at unit small-carrier scale;
+`coefficient_four` certifies 0.05820<c(4)<0.05821. This is a coefficient
+identity, not a full proof of the perturbed physical mass law. The finite
+quadratic estimate requires the heavy-denominator variation hypothesis in
+`conditional_ratio_error_bound`; deriving it for the admitted complex operator
+remains open. Event-mass ratios also need the common principal-branch reading.
+`product_coefficient_four_lt_one` and `unit_product_limit_four_impossible` rule out treating the determinant's
+fixed-t product coefficient as exactly one at t=4.
+
+A determinant zero is not itself a non-viable particle state. The generic
+positive-Margin counterexample prevents deriving a required eps>0 from
+criticality alone. The energy-stability result above likewise retains a
+first-order zero mode under nonnegative final energies. The electron-unit fork
+therefore remains: an admitted next-order deficit effect could supply the
+first-generation phase, but its physical law and calibration are unproved.

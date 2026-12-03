@@ -998,3 +998,13 @@ least-gap certificate exists. Generic `PersistenceMechanics.MinimumMargin`
 remains a separate corrected-record theorem. Its application identification
 of the light-spectrum carrier ratio with viable radius is deleted. The free
 coordinate t and the existing spectrum are unchanged.
+
+## Critical loop re-export
+
+KA re-exports PMAction `CriticalLoop`; mass physics stays in PMAction.
+Economy is normalized loop gain +1, or raw signed gain -1. A deficit lifts the
+zero determinant on the stated forward path, but criticality does not force
+zero metric Margin (`critical_positive_margin`) or select a positive deficit.
+`t` remains a free carrier coordinate. EP `CriticalSpectrum` relates the
+coefficient to the existing light spectrum; the complete operator perturbation
+estimate and physical deficit law remain open. No radius reading is restored.

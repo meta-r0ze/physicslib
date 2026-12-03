@@ -1,5 +1,9 @@
 # PMAction — open work
 
+- Derive the physical viable/non-viable boundary and stochastic perturbation of the generation loop before selecting eps_loop as a Margin effect. Determinant criticality alone does not force zero metric Margin or a positive deficit.
+- Derive the nonzero singular-mode denominator bound for the admitted deficit path (including complex carrier phases) before upgrading `CriticalLoop.conditional_ratio_error_bound` to a full operator spectrum expansion. Retain the correct raw/normalized gain sign and the non-unit fixed-t product coefficient; derive any large-t approximation separately.
+
+
 - Derive the physical zero-mode texture frame and its next-order off-diagonal perturbation, including any third-state coupling. Prove an up-rotation error and the charged-current identification before applying `TextureZeroReadout.DownSectorCarriesCabibbo`; resolve whether the aperture is an angle or a sine entry for that readout.
 
 - Resolve the mass-unit fork in SCOPE: admit either the next-order electron phase and single-line conversion, or the occupied independent lines and additive phase account with a one-event electron. Test the unsuppressed-link scale as an alternative physical calibration; preserve the existing ledgers until its conversion is proved.

@@ -1,5 +1,9 @@
 # PMElementaryParticles — open work
 
+- Derive the physical viable/non-viable boundary and stochastic perturbation of the generation loop before selecting eps_loop as a Margin effect. Determinant criticality alone does not force zero metric Margin or a positive deficit.
+- Derive the nonzero singular-mode denominator bound for the admitted deficit path (including complex carrier phases) before upgrading `CriticalLoop.conditional_ratio_error_bound` to a full operator spectrum expansion. Retain the correct raw/normalized gain sign and the non-unit fixed-t product coefficient; derive any large-t approximation separately.
+
+
 - Derive the admitted light-mode energies/charges and all-many-body thresholds for lifted lightest states (`SectorStability`). Derive which cheaper final attains the nearest gap; do not replace this with a single-particle minimum.
 - Derive the charged-current-only decay operator/selection rule, neutrino thresholds, slow-rate ceiling and spectrum-to-muon/tau lifetime bridge. Q/B/L alone also allow the explicit radiative lower-generation final; branching fractions remain inputs.
 

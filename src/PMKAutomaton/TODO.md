@@ -1,5 +1,9 @@
 # PMKAutomaton — open work
 
+- Derive the physical viable/non-viable boundary and stochastic perturbation of the generation loop before selecting eps_loop as a Margin effect. Determinant criticality alone does not force zero metric Margin or a positive deficit.
+- Derive the nonzero singular-mode denominator bound for the admitted deficit path (including complex carrier phases) before upgrading `CriticalLoop.conditional_ratio_error_bound` to a full operator spectrum expansion. Retain the correct raw/normalized gain sign and the non-unit fixed-t product coefficient; derive any large-t approximation separately.
+
+
 ## Sector pillars, round 1: remaining execution inputs
 
 - Capacity: identify the admitted mode's principal phase demand with an actual per-refresh reserve/intake balance, and derive occupied independent lines before using `SectorPillarsCPG.capacity_sustains_mode` or the additive line count. Connect the phase intake to the geometric CapacityBarbier boundary if that physical equality is intended.

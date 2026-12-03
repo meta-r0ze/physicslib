@@ -367,3 +367,4 @@ import PMAction.SectorBudget
 import PMAction.NodeElimination
 import PMAction.ReferenceRouting
 import PMAction.TextureZero
+import PMAction.CriticalLoop
