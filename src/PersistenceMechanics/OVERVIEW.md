@@ -114,3 +114,16 @@ owning library's TODO records its mechanisms to derive. In particular, a Toll
 price or transition weight is not the uniform duration floor in this model;
 a cycle credit is not its feedback recurrence. `six_necessary` is presence
 necessity within its model class, not a derivation of six numerical weights.
+
+## Unitary Protocol and Governor
+
+| Mechanism | Lean object | Scope |
+| --- | --- | --- |
+| No scalar coupling | `UnitaryPillars.relative_winding`, `uncoupled_not_locked`, `uncoupled_no_mixed_eigenvector` | For unequal real drives the relative phase winds at angular rate -(a-b); a mixed state has no fixed component ratio for all real times. Norm is conserved. Tick-only observations can alias the winding. |
+| Coherent scalar-coupled modes | `generator_hermitian`, `coupled_both`, `coupled_eigenmode_coherent` | Nonzero coupling forces both entries of each nonzero eigenvector to be nonzero. Its common phase evolution locks the relative ratio. No attraction of arbitrary states to eigenmodes is asserted. A matrix-valued wall hop with a kernel needs a separate invariant-block test. |
+| Unitary Governor | `unitary_inner`, `norm_conserved`, `gain_exactly_one`, `no_runaway`, `feedback_governor` | A positive conserved norm has multiplicative gain exactly one. The generic Model Governor follows when feedback is that norm reading. Other feedback observables require their own dynamics. |
+
+These are unitary counterparts of the real replica `protocol_coheres` /
+`decoherence` and feedback `governor_bounds` / `runaway`. Phase winding does
+not imply unbounded Euclidean distance or loss of norm. The original generic
+real-state model and its six-mechanism necessity theorem are unchanged.

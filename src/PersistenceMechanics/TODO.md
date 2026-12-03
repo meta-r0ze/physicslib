@@ -30,3 +30,8 @@ mechanisms to derive, not additional premises or changes to numerical values.
 | System | Existing object | Open mechanism |
 | --- | --- | --- |
 | `DecayChannel` | `DecayChannel`, `rate_pos`: six scalar factors and a supplied exponential law. | Map: no drifting record, reference correction or admitted disturbance; Margin: no viable set. Capacity reserve, replica Protocol, duration-floor Toll and feedback Governor are also uninstantiated. |
+
+## Unitary application inputs
+
+- Identify invariant scalar two-component sectors and their nonzero coupling before applying `UnitaryPillars.coupled_eigenmode_coherent` to a matrix-valued inter-component link. Derive any state-selection or relaxation law separately.
+- Identify the physical feedback observable with conserved amplitude norm, or derive its alternative recurrence, before applying `UnitaryPillars.feedback_governor`. Specify continuous observation or exclude tick aliasing when interpreting phase winding as observed decoherence.
