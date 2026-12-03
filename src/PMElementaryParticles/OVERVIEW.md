@@ -583,8 +583,98 @@ that volume. The legacy top ledger is unchanged. Explain this mismatch
 together with the up-family skip {0,2,3} and the conjugate-link question; do
 not choose a norm or change a coefficient to match a target.
 
-`TierLadder` belongs to SCOPE's F2 side of the unit fork. A held-site event
-count is not automatically rest phase. `tier_phase_bridge` states the exact
+`TierLadder` is the named held-cone pricing premise. `SectorCapacity` now
+separates architecture from calibration: fixed demand above a single-loop
+budget requires parallel capacity under Rule 1. A held-site event count
+is not automatically rest phase. `tier_phase_bridge` states the exact
 additional bridge required by the existing `massEvents` currency: the cone
 count must equal Delta times the phase per tick. No occupied state or phase
-is supplied by the count. Neither F1 nor F2 is selected here.
+is supplied by the count. The conditional architecture theorem selects no physical workload, line
+admission or unit calibration.
+
+## Six pillars for the Tier Ladder: mechanism rounds
+
+**Method:** derive one pillar at a time, keep unknowns symbolic, and accept
+whatever its mechanism yields. Do not search for a numerical match. Assemble
+all six contributions before one comparison round. This round makes no
+comparison with data or existing particle formulas and changes no values.
+
+| Pillar | Nested rule | Mechanism | Proved | Open | Round |
+| --- | --- | --- | --- | --- | --- |
+| Capacity | Rule 1 Capacity Partitioning; Recursive Universality | Complete fixed demand within one refresh, with interface overhead, equal subsystem capacities and a uniform paid-level floor | `SectorCapacity.single_loop_iff`, `single_loop_overflow`, `refresh_global_budget`, `parallel_count`, `overflow_forces_parallel`; conditional cone/provision and depth results below | Physical demand, interface execution, independent line admission, held-cone/work/phase/pricing bridges, multiplicity, cone shape, budget and uniform floor | 1: mathematical bounds proved; physical inputs named |
+| Map | Rule 2 Reversible Encoding | Retain distinctions required by the sector record | Pending this round plan | Admit required distinctions, encoding and correction execution | 2 |
+| Margin | Rule 2 Reversible Encoding | Preserve viability of that record under the admitted disturbances | Pending this round plan | Derive disturbances, viability and correction tolerance from the mechanism | 2 |
+| Toll | Rule 3 Impedance Matching | Service transfer across the sector interface | Pending this round plan | Admit the transfer/resource law and derive its price | 3 |
+| Protocol | Rule 3 Impedance Matching | Coordinate exchange within that interface's resource budget | Pending this round plan | Derive the coherence/coordination execution and priced operations | 3 |
+| Governor | To be identified from its transition/feedback mechanism | Restrict transitions and bound gain | Pending this round plan | Identify the sector restriction and feedback execution | 4 |
+
+The round labels organize this mechanism derivation; they do not erase the
+older conditional results. None of the other five pillars is priced here.
+
+### Capacity: one refresh, one common currency
+
+The canonical line intake is C=pi*Delta phase events per refresh.
+`line_maximum` reuses LineCount's attained principal-phase bound; it does not
+force a line to run at that bound. `RefreshAllocation` is Rule 1's
+nonnegative divisible service model for one sector task and finite workers.
+All amounts refer to the same one-refresh deadline and resource currency.
+
+If w+h>C, `single_loop_overflow` excludes one loop. For any feasible
+allocation, `parallel_count` gives workers >= ceil((w+h)/C), where h is the
+SUM of worker interface overheads. `overflow_forces_parallel` gives at least
+two workers under overflow. Added workers must add capacity; splitting an
+unchanged insufficient budget cannot cure overload. The ceiling is necessary,
+not a constructed tick schedule, and does not select a split or saturation.
+`refresh_service_balance` states the necessary cycle-total balance for a
+repeating Delta-phase demand/service pattern with bounded backlog.
+
+`additive_line_reading` links the same aggregate budget to LineCount IF
+service plus overhead is the admitted additive phase of each independent line.
+This is the precise architectural replacement for the old unit-fork reading:
+fixed workload, currency and deadline make parallel capacity necessary under
+overflow. Unit calibration remains a separate input, not an architecture
+chosen to evade an overload.
+
+### Geometry, depth and the Capacity entry
+
+`labelled_cones_count` counts distinct subsystem-labelled cone copies.
+Under `TierLedger.TierLadder`, `tier_partition` gives the Capacity footprint
+
+    multiplicity * tierConeCount(shape,tier).
+
+`first_tier_partitions` gives symbolic multiplicity times 1, Delta, Delta^2.
+No multiplicity is selected. Physical disjoint/independent occupation and the
+held-event-to-service/phase bridge remain named identifications.
+`tier_workload_bridge` states the required phase equality;
+`partition_worker_count` uses the separate workload admission to apply Rule 1.
+
+`depth_le` reuses Hierarchy: a positive uniform per-paid-level floor and a
+branch budget imply depth <= floor(B/c_min). `floor_only_maximum` proves that
+this is the exact maximum in the floor-only budget model. Actual costs and
+deadline restrictions may lower it. If tier zero is the first paid level,
+`funded_tier_iff` gives label < floor(B/c_min); `maximum_funded_tier` gives
+largest label floor(B/c_min)-1 when that depth is positive, and
+`no_funded_tier` handles zero depth. That indexing convention is explicit.
+
+`UnsuppressedLinkBudget` names the optional y=1 input B=v/sqrt(2), expressed
+in the SAME resource currency. `unsuppressed_link_depth_in_Delta` substitutes
+the existing VEV expression, retaining Delta, the coupling, scale and floor
+symbolically. A VEV energy scale alone does not derive an available branch
+budget or its unit conversion. No numerical tier maximum is asserted.
+
+`provisionEntry` uses `LedgerSigns` with nonnegative expenditure and zero
+saving; `capacity_ledger_value` is named baseline plus provision.
+`tier_provision` instantiates that entry only under TierLadder's unit-pricing
+premise, with symbolic multiplicity. The aliasing ceiling is not an actual
+expenditure, and unused capacity does not create a saving by itself.
+
+| Named identification/input | Required meaning |
+| --- | --- |
+| `RefreshAllocation` interpretation | One fixed workload, one-refresh deadline, common resource/event currency, independent equal-capacity subsystems and all service/overhead booked |
+| LineCount phase reading | Subsystems are physical additive independent phase lines; service plus overhead fits their principal-phase intake |
+| `TierLedger.TierLadder` | Held (tier-1)-dimensional cones and unit price per held event; tier zero holds one event |
+| Cone/work/phase bridge (`hw`, `tier_workload_bridge`) | Occupied cone account is the required sector service demand in the same currency |
+| Multiplicity and shape | Arbitrary supplied copy count and cone norm; no particle-specific assignment |
+| Hierarchy inputs | Branch budget B, uniform floor c_min>0, actual per-level costs and a budget inequality; paid-level/tier-label indexing |
+| `UnsuppressedLinkBudget` (optional) | The y=1 VEV scale is admitted as an available resource budget with its conversion supplied |
+| `capacityLedger` baseline/pricing | Named nonnegative reference account and a nonnegative provision; physical expenditure is not inferred from available capacity |

@@ -1,11 +1,19 @@
 # PMElementaryParticles — open work
 
-1. Derive TierLadder: why a tier-n fermion holds the full (n-1)-spatial-dimensional cone, at the F2 held-event price. Derive the occupied-state and massEvents bridge; do not settle the unit fork by definition.
-2. Resolve tier 3 / up-type ladder: both lattice cone counts fail Delta^3 and the top volume; explain the {0,2,3} skip and the conjugate-link question without changing the ledger.
-3. Derive the sigma direction-line, chi boundary-cone and D anchor multiplicities; explain eta overhead and charm colour dilution as separate physical inputs.
-4. Derive corrections from Map/Protocol/Toll/Margin executions with named baselines: muon terms first, then the one-Toll residual target, tau and quarks. No correction follows just from the tier label.
+2. Map/Margin via Nested Rule 2 Reversible Encoding: identify the distinctions the sector must retain, its reversible/reference-relative record, admitted disturbances, viable set and correction execution. Derive whatever cost and reserve follow; keep unknowns symbolic.
+3. Toll/Protocol via Nested Rule 3 Impedance Matching: identify the interface transfer law, processing/reflected-load budget, coordination execution and priced operations. Derive the contributions before making any comparison.
+4. Governor: derive the sector's transition restriction and feedback mechanism, its admissible gain and priced execution.
+5. Assemble all six independently derived pillar entries with a named baseline and common currency, then perform the single comparison round. Do not choose any contribution by searching for agreement.
 
-- Then derive the F1/F2 relation and the point-tier one-event calibration from admitted executions; keep their currencies explicit.
+## Capacity application inputs still open
+
+- Derive the physical one-refresh workload, per-worker interface overhead and tick-level service schedule; identify workers with independent additive phase lines. The ceiling count is a necessary aggregate bound, not a schedule.
+- Derive TierLadder's occupied-cone and unit-pricing premise, variable multiplicities, cone shape and held-event/work/phase bridge. Register counts alone do not select physical occupation.
+- Derive the branch budget and uniform positive per-paid-tier floor in one resource currency. Admit or derive the VEV-scale-to-budget conversion before using the optional unsuppressed-link bound; determine the actual paid-level/tier-label convention.
+- Derive the physical mode and unit calibration for the common event currency without changing the fixed workload/deadline to evade the Capacity inequality.
+- Derive the up-type tier/geometry and conjugate-link relation from the mechanism; defer all formula and data comparisons until assembly.
+
+## Other execution inputs
 
 - Derive the physical viable/non-viable boundary and stochastic perturbation of the generation loop before selecting eps_loop as a Margin effect. Determinant criticality alone does not force zero metric Margin or a positive deficit.
 - Derive the nonzero singular-mode denominator bound for the admitted deficit path (including complex carrier phases) before upgrading `CriticalLoop.conditional_ratio_error_bound` to a full operator spectrum expansion. Retain the correct raw/normalized gain sign and the non-unit fixed-t product coefficient; derive any large-t approximation separately.
@@ -20,7 +28,7 @@
 
 - Derive whether e and u need an extra carrier factor relative to nu and d (candidates: charge-dependent dressing, wall asymmetry, conjugate link); derive, do not fit. First admit a wall-specific normalized, clocked node-restoring process: `NodeCarriers.wall_asymmetry` prevents inferring one common two-wall carrier law from reference stationarity. No node-law species spectrum is selected yet.
 
-- derive K/k (approximately 64 or 1/64) for leptons. These are comparison targets, not selected Lean values. Admit the class/wall-resolved carrier event and clock map; determine the physical branch.
+- Derive the class-resolved lepton carrier ratio from an admitted event mechanism and clock map; keep its reciprocal branch symbolic until physically resolved.
 - Determine whether up-type needs its own flip or orientation. `SectorLinks.links_iff_yukawa` permits the conjugate up-type link; its effect on the typed event law is open.
 - Derive the first generation's next-order mass beyond the exactly singular first-order Economy operator.
 
