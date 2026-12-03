@@ -1,8 +1,10 @@
 # PMElementaryParticles — open work
 
-3. Toll/Protocol via Nested Rule 3 Impedance Matching: identify the interface transfer law, processing/reflected-load budget, coordination execution and priced operations. Derive the contributions before making any comparison.
-4. Governor: derive the sector's transition restriction and feedback mechanism, its admissible gain and priced execution.
-5. Assemble all six independently derived pillar entries with a named baseline and common currency, then perform the single comparison round. Do not choose any contribution by searching for agreement.
+1. Subsystem C next (Rule 3): derive the mass-interface transfer law, reflected-load budget, reflection/return series and physical leg count from the admitted ports and paths. Derive its Toll/Protocol costs without targets, and identify the other four pillar mechanisms it needs.
+2. Subsystem B: derive the physical colour-record admission, grid/word/reference placement, uniform-mixture or actual availability law, and retained-cell readout/maintenance execution. Replace the unproved lifetime cutoff with a justified process/observation model; rate ordering alone does not select storage. Derive W and R from actual colour-record dynamics.
+3. Subsystem A: close the existing physical workload, held-cone, multiplicity, budget/floor and common-unit admissions without changing the already proved Rule 1 bounds.
+4. Governor and remaining pillars per subsystem: derive transition restrictions, gain bounds, priced operations and disjoint resource ownership. Open entries in the A/B/C table must not be set to zero by omission.
+5. Assemble A/B/C and all six pillars in one currency with no double-booking, then perform the single comparison round. Do not choose contributions by searching for agreement.
 
 ## Capacity application inputs still open
 
@@ -11,6 +13,14 @@
 - Derive the branch budget and uniform positive per-paid-tier floor in one resource currency. Admit or derive the VEV-scale-to-budget conversion before using the optional unsuppressed-link bound; determine the actual paid-level/tier-label convention.
 - Derive the physical mode and unit calibration for the common event currency without changing the fixed workload/deadline to evade the Capacity inequality.
 - Derive the up-type tier/geometry and conjugate-link relation from the mechanism; defer all formula and data comparisons until assembly.
+
+## Subsystem B colour-record inputs still open
+
+- Identify whether the actual record retains full absolute colour-axis field values, finite channel labels or a quotient. Preserve the other two-state fibre information and local-to-parent offsets; do not infer an external reference from a state count alone.
+- Derive the storage implementation, word width and reference address/value model behind ReferenceCellIdentification. Distinguish internal colour axes from phase-grid direction rows and static register count from time availability.
+- Derive birth phase, required readout times, survival process and reference allocation/retirement policy. A mean lifetime on either side of one refresh does not prove the proposed binary exemption; an absolute short-lived record may need a reference before the first refresh.
+- Derive the colour disturbance bound W, viable record radius R and correction process. Gauge transport/readouts and the vacuum margin scalar require a physical drift/viability/pricing bridge before supplying these inputs.
+- Derive the reference word's phase-event price, parent ownership/sharing and correction clock. Do not use the payload fraction itself as a mass price or charge the same maintenance to parent and sector.
 
 ## Map/Margin application inputs still open
 

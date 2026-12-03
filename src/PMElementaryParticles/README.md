@@ -14,3 +14,8 @@ state count; actual parent overlap saves reference maintenance; robust
 correction has symbolic gain W/R under the named dynamic/pricing model.
 Required references, disturbances, viable radii and sharing executions remain
 explicit application inputs. No comparison or per-particle amount is chosen.
+
+The nested-rule split is A: generation ladder (`SectorCapacity`), B: colour
+record (`ColourRecord`), C: mass interface (next). B proves the fibre and
+conditional reference-grid accounting. Decay-rate comparisons do not select
+a retained-cell flag; one-cell storage and its measure remain named inputs.

@@ -810,3 +810,121 @@ ownership across provision, reference maintenance and correction operations
 is still an additive-accounting contract; it must be implemented without
 counting the same operation in two entries. Toll, Protocol and Governor are
 not included. No numerical or ledger comparison is made in this round.
+
+## Three nested-rule subsystems of the sector
+
+The paper's Systems 4-6 suggest the organizing split below. This is a named
+sector interpretation, not a proof that each subsystem has only the pillar
+listed as its main mechanism. Open entries are not zero charges.
+
+| Subsystem / nested rule | Capacity | Map | Margin | Toll | Protocol | Governor |
+| --- | --- | --- | --- | --- | --- | --- |
+| A: generation ladder / Rule 1 | `SectorCapacity`: conditional loop count, depth and TierLadder footprint | Reference/work ownership still open | Disturbance/viability admission open | Access/interface prices open | Coordination execution open | Physical transition/gain restriction open |
+| B: colour record / Rule 2 | `ColourRecord`: fibre metadata floors and conditional grid register count; phase-price bridge open | Conditional one-cell reservation, parent sharing and fresh-reference bill | `colour_margin`: robust W/R correction under named dynamics; W,R not supplied | Read/access cost open | Record distribution/refresh implementation open | Admitted record-update restriction open |
+| C: mass interface / Rule 3 (next) | Interface budget open | Interface record/ownership open | Reflected-load reserve open | Derive transfer law and leg count | Derive coordination and reflection/return series | Interface restriction/gain open |
+
+### B: what the record fibres actually require
+
+`ColourRecord.fibre_counts` reuses `RecordEncoding.record_fibers`: each
+lepton record fibre has two states; each colour record fibre has 2*3.
+`lepton_no_colour_metadata` decodes the colour coordinate with Unit metadata,
+but `lepton_still_needs_metadata` keeps the full record's two-state floor.
+`colour_labels_present` and `colour_decoder_floor` prove that even a
+colour-only decoder requires three metadata states. `colour_metadata_floor`
+keeps the stronger six-state floor for full reversible channel metadata. No wall/other fibre distinction is
+discarded by calling the colour coordinate trivial.
+
+For an unrestricted field on three colour axes,
+`colour_axis_reference_chart` retains one reference value plus two nonself
+differences, preserving the state count. `colour_axes_need_reference` excludes
+differences alone. Identifying this absolute field with the physical record
+is an additional input: a finite colour label does not alone prove a variable
+three-axis field or an external reference device. Three colour labels plus
+a reference value are not four interchangeable states or four priced events.
+
+`reference_is_colour` reuses the internal-axis state
+`RecordEncoding.colourSymmetric`: zero lepton-axis component and positive
+colour components. `ReferenceCellIdentification` names storage of that state
+at one phase-grid cell. The internal axes and the grid's direction rows are
+different objects; their placement, preparation and word width are not derived.
+
+### B: one reference cell, payload and availability
+
+Under that one-cell allocation, `payload_count`, `place_enumerates` and
+`payload_fraction` reuse AvailabilityAudit's `card_others` and `place` to prove
+
+    payload fraction = (RM-1)/RM = overhead.
+
+This is a register-position count. `four_row_mixture` also obtains the same
+value as the existing uniform mixture over all four tick rows.
+`one_trajectory_is_not_overhead` proves a single reference trajectory does not
+have that availability fraction. Tick invariance alone does not select the
+four-row mixture or a physical throughput/event price.
+
+The one-cell reservation is not forced by the fibre count.
+`fixed_reference_need_not_reserve` reuses the static full-payload encoding
+with a fixed known reference. Conversely, `ternary_origin_not_one_slot` shows
+that an independent grid-origin address cannot fit in one ternary word while
+retaining all other full-width words. The alphabet/address model matters; this
+is not an assertion that the physical colour word is ternary.
+
+`reserved` is the named B-only booking rule: no colour distinction books no
+colour-reference cell; an actively retained colour record books the identified
+cell. `no_colour_cell` and `no_colour_map_cost` give fraction one and zero B
+reference-maintenance bill in the first case. Other metadata and A/C references
+are not removed. The retained flag remains an input, not a function selected
+by the decay-rate ordering.
+
+### B: the proposed lifetime cutoff does not follow
+
+For positive Gamma and refresh rate r, `mean_life_comparison` gives
+Gamma>r => mean life < 1/r and Gamma<r => mean life > 1/r.
+A mean life is not a hard individual lifetime. `survival_not_binary` proves
+that the existing exponential survival at time 1/r is strictly between zero
+and one in BOTH cases. `short_life_record_still_lossy` also shows that a short
+mean life does not remove the instantaneous reference-information requirement.
+Rule 2 does not say that reference information is required only after the
+first refresh; required readout times, actual lifetime and initialization must
+be specified before claiming such a storage exemption.
+
+As an explicit alternative, `expectedPayload` assumes uniform cell weighting
+and charges a reference only when alive at the first full refresh. Then
+
+    expected payload = 1 - exp(-Gamma/r)/RM.
+
+`expected_payload_intermediate`, `fast_rate_counterexample` and
+`slow_rate_counterexample` prove a value strictly between overhead and one,
+including above and below the refresh rate. This is a named pricing/availability
+model and counterexample to a universal hard cutoff, not a chosen physical
+retention law. No decay or refresh rate is selected.
+
+### B: Margin and same-baseline ledger
+
+`remainder_floor` preserves the symbolic retained-remainder capacity bound.
+`colour_margin` reuses MinimumMargin through SectorMargin: with 0<W<=R and
+positive price, the optimum is gain W/R. The refresh correction provision is
+tau*p*W/R under the existing gain-as-rate/clock/pricing contract.
+
+| Existing candidate object | Supplies | Still missing for B Margin |
+| --- | --- | --- |
+| `RecordEncoding.record_fibers`, `colourSymmetric` | Finite distinctions and a reference-state candidate | Admitted recurring disturbances, viable set/metric and repair law |
+| `AvailabilityAudit` | Grid counts, invariant mixtures and trajectory availability | A disturbance magnitude or viable radius; availability is neither |
+| PMAction `GaugeFluctuation.hess`, `CommonResponse.stateFlag` (see KA `ColourMap`) | Gauge fluctuations and transport comparisons | Their realization as bounded recurring colour-record drift and correction |
+| Substrate `Impedance.marginTerm` | Existing vacuum scalar; optional named correction price in SectorMargin | W, R and physical model tick; it is not a noise bound or radius by itself |
+
+`mapEntry` is reference provision minus SectorMap's actual parent sharing
+credit (`map_provision_and_sharing`); `map_is_fresh` is exactly the cost of
+references not maintained by the parent. `shared_cell_no_map_charge` eliminates
+the fresh cell bill when the same reference identity is already parent-owned.
+No duplicate parent/sector maintenance is charged.
+
+`ledger_value` and `corrected_ledger` preserve SectorCapacity's SAME named
+baseline and symbolic A provision, adding only
+
+    B Map = c(reference set minus parent references),
+    B Margin = tau*p*W/R.
+
+The phase-event price of a reserved word is a named cost, not the dimensionless
+overhead fraction itself. Primitive ownership, retention/readout execution and
+all common-unit conversions remain explicit. No C contribution, data or
+particle-ledger amount is used in this round.
