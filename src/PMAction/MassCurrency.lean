@@ -92,4 +92,25 @@ theorem kernel_currency {n : Type*} [Fintype n] [DecidableEq n]
  · rw [hz]
    exact zero_phase_not_unit
 
+/-- One principal-phase line has at most pi*Delta events per refresh. -/
+theorem line_events_le (z : ℂ) :
+ massEvents (AlignedRestPhase.eigenphase z)≤Real.pi*(PMSubstrate.E8Values.Delta:ℝ) := by
+ rw [massEvents_eq]
+ simpa [PMSubstrate.E8Values.Delta_eq,PMSubstrate.capacityTerm,PMSubstrate.baseline] using AlignedRestPhase.line_phase_bound z
+
+/-- If the electron is one event, a state above the line capacity in those
+same units cannot be a principal eigenmode of that single line. -/
+theorem single_line_unit_obstruction (z : ℂ) (heavy : ℝ)
+ (hh : Real.pi*(PMSubstrate.E8Values.Delta:ℝ)<heavy)
+ (hid : massEvents (AlignedRestPhase.eigenphase z)=heavy) : False := by
+ have hb := line_events_le z
+ linarith
+
+/-- Economy's first-order zero and the one-line upper bound use one currency.
+A later electron calibration must supply its own nonzero correction. -/
+theorem zero_and_line_capacity (z : ℂ) :
+ massEvents 0=0 ∧ massEvents 0≠cost {events := 1} ∧
+ massEvents (AlignedRestPhase.eigenphase z)≤Real.pi*(PMSubstrate.E8Values.Delta:ℝ) :=
+ ⟨massEvents_zero,zero_phase_not_unit,line_events_le z⟩
+
 end PMAction.MassCurrency

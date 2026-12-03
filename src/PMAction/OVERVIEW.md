@@ -757,3 +757,13 @@ reference-class incidence. The sources at the former PMFlavor paths are deleted.
 `NodeAmplitude` and `KronReduction` already own the generic equal-leg/Kron
 identities; the flavour-specific `KronSeries` remains downstream.
 These lemmas select no Hamiltonian carrier rate or wall-restoring execution.
+
+## Mass-unit fork
+
+`MassCurrency.line_events_le` bounds a single line by pi*Delta events;
+`single_line_unit_obstruction` excludes a heavier same-unit state on that line.
+The Economy first-order zero stays zero (`zero_and_line_capacity`,
+`kernel_currency`). The downstream `LineCount.event_unit_fork` keeps two
+resolutions explicit: a smaller next-order electron unit on one line, or
+multiple additive lines when the electron is one event. Neither is selected.
+The unsuppressed link/VEV scale is a separate unit candidate in SCOPE.

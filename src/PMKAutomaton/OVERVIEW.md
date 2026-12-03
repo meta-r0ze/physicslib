@@ -786,3 +786,33 @@ boundary conditions, direct-carrier normalization and common event clock.
 No equality of the two species pairs' spectral ratios follows from the node
 routing alone. The later spectrum, Values and e8p steps are deferred under
 the requested wall-specific stopping rule.
+
+## Mass-unit fork
+
+| Reading | Checked constraint | Open input |
+| --- | --- | --- |
+| F1: one principal-phase line | `LineCount.event_unit_fork`: a heavy/electron ratio above pi*Delta requires an electron phase below one event. Economy's first-order zero needs a next-order correction. | Physical electron phase and mode admission. Hadron/atom event ledgers need conversion to this electron unit. |
+| F2: electron is one event | `electron_unit_line_count`, `sector_needs_lines`: at least ceil(m/(pi*Delta)) independent additive lines; at least two above capacity. | Occupied lines, additivity and the next-order one-event electron correction. Existing electron-unit ledgers still need their phase identification. |
+| Unsuppressed link | Candidate y=1 at v/sqrt(2), using the existing VEV objects. | Physical scale and electron suppression. No values or unit convention are changed. |
+
+## Sector pillars
+
+This is an inventory of checked objects and candidate identifications, not a
+new sector mass ledger. Derived means the stated mathematical result only.
+
+| Pillar | Existing Lean object | Sector-price status |
+| --- | --- | --- |
+| Capacity | `LightSpectrum.plus_characteristic`, `reverse_characteristic` give conditional rest energies; PMAction `MassCurrency.line_events_le`, KA `LineCount.sector_needs_lines` give the principal-phase budget. | Derived spectra and line bound under their inputs. Occupied line count and saturation remain missing. |
+| Map | `BoundaryErasure.erasing_pays_one`; substrate `mapTerm`. | Candidate booked-bit account. A physical sector map, compulsory erased records and its identification with the Map coefficient are missing. |
+| Protocol | PMAction `EventAccounting.weighted_linear`, `TollAmplitude.weightedFlagCost`; substrate `protocolTerm`. | Candidate supplied-event account. The sector's compulsory protocol and its signed mass contribution are missing. |
+| Governor | Substrate `Scheduling`, `ScheduleReconstruction`; KA `SubstrateSchedule`; substrate `governorTerm`. | Derived conditional service constraints. A sector-level Governor price and its phase identification are missing. |
+| Toll | PMAction `NodeElimination.one_leg`, `two_legs`, `NodeAmplitude.node_series`, `TollAmplitude`; KA `NodeCarriers`. | Derived conditional network amplitudes/admittances and supplied-schedule accounting. Their identification with physical carrier rates and a sector Toll is candidate, not derived. |
+| Margin | PMConstants `VevNoise.noise_share`, `VevReadout.normalized_share`; substrate `marginTerm`. | Derived share under exact repair/symmetry premises. A sector feedback/phase bill is candidate; no general mass correction follows. |
+
+The retained `LeptonMasses.muon_ledger` reads as the target decomposition
+Capacity (sigma*Delta) - Map (chi) - Protocol (2*pi) + Margin feedback
+alpha*(chi+sigma)/(1-alpha). This is a legacy assigned ledger and a target
+for the multi-line branch F2, not a derived occupied-line execution. In
+particular its 2*pi label is not an established multiple of the substrate
+`protocolTerm`, and its feedback is not identified with the VEV noise share.
+The hadron/atom electron-unit readings still require SCOPE's calibration.

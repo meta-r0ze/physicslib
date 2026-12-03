@@ -1,5 +1,7 @@
 # PMKAutomaton — open work
 
+- Resolve the mass-unit fork in SCOPE: admit either the next-order electron phase and single-line conversion, or the occupied independent lines and additive phase account with a one-event electron. Test the unsuppressed-link scale as an alternative physical calibration; preserve the existing ledgers until its conversion is proved.
+
 - Derive whether e and u need an extra carrier factor relative to nu and d (candidates: charge-dependent dressing, wall asymmetry, conjugate link); derive, do not fit. First admit a wall-specific normalized, clocked node-restoring process: `NodeCarriers.wall_asymmetry` prevents inferring one common two-wall carrier law from reference stationarity. No node-law species spectrum is selected yet.
 
 - Admit the joint labelled stochastic reference/charged-sector execution on `SubstrateSchedule`'s fixed 32-service base: service ownership, physical D4-class/outer-wall/light-operator map, mandatory reference response, primitive opportunities, conditional attempts/reads and tick durations. Identify the primitive two-tick clock in `RootTransferPhase.heat_matches` with that execution before inferring carrier rates. `residual_does_not_fix_ratio` leaves every nonnegative scalar ratio and both positive reciprocal branches at any supplied booking. Derive whether the KA factor word is serial across slots or has an admitted parallel realization; the bare schedule selects neither.
@@ -81,3 +83,7 @@ EP consumes those results for identification and comparison.
 
 - Supply the occupied carrier/spin/address intertwiner and the physical conservation contract. C1-C4 leave two balanced incidence conventions for root-only conservation and no candidate for full Hamiltonian conservation (`GenerationIndex.root_survivors`, `no_full_survivor`). Derive an additional physical distinction before choosing an index or assigning the Economy kernel a reference/particle charge.
 - Derive the physical orientation transport and factor-order law. The two convention/reference-wall classes have opposite steps, but weighted arrow reversal in the same order need not preserve masses (`FixedWalk.same_order_masses_can_differ`). Whole-word transpose does preserve the squared singular spectrum. Admit the native carrier/spin/address/charge intertwiner before assigning the Economy superposition a physical identity; account separately for coherent right-null and lazy adjoint-null wall support.
+
+## Sector pillar execution
+
+- Derive occupied lines and physical Map/Protocol/Governor operations and their signed rest-phase account. Test the F2 legacy muon decomposition against that execution; do not infer its coefficients from pillar names or identify its feedback with VEV noise without a bridge.

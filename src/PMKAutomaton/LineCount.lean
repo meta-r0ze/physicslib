@@ -136,4 +136,36 @@ theorem geometric_lines_per_key :
     (geometricLines (rootsOfKey (1,1))).card=32 := by
   decide +kernel
 
+/-- Conditional unit fork. If a heavy/electron ratio exceeds one-line
+capacity, independent additive lines require either an electron below one
+event or at least two lines. This does not force unit calibration in the
+multi-line branch, nor exhaust other changes to the physical model. -/
+theorem event_unit_fork (n : ℕ) (electron ratio : ℝ) (phase : Fin n → ℝ)
+ (_he : 0<electron) (hr : capacityTerm baseline<ratio)
+ (hline : ∀ i,phase i≤capacityTerm baseline)
+ (hadd : ratio*electron=∑ i,phase i) : electron<1 ∨ 2≤n := by
+ by_cases hu : electron<1
+ · exact Or.inl hu
+ · right
+   have heu : 1≤electron := le_of_not_gt hu
+   have hsum : ratio*electron≤(n:ℝ)*capacityTerm baseline := by
+    rw [hadd]
+    simpa using Finset.sum_le_sum (fun i (_ : i∈Finset.univ) => hline i)
+   have hp := capacity_pos
+   have hrp : 0<ratio := lt_trans hp hr
+   have hmul : ratio≤ratio*electron := by nlinarith
+   by_contra hn
+   have hn1 : n≤1 := by omega
+   have hnr : (n:ℝ)≤1 := by exact_mod_cast hn1
+   nlinarith
+
+/-- F2: with the electron fixed to one event, heavy states need the existing
+ceiling line count, and a mass above capacity requires at least two lines. -/
+theorem electron_unit_line_count (n : ℕ) (m : ℝ) (phase : Fin n → ℝ)
+ (hm : capacityTerm baseline<m) (hline : ∀ i,phase i≤capacityTerm baseline)
+ (hadd : m=∑ i,phase i) : ⌈m/capacityTerm baseline⌉₊≤n ∧ 2≤n := by
+ refine ⟨additive_line_count n m phase hline hadd,?_⟩
+ have h := event_unit_fork n 1 m phase (by norm_num) hm hline (by simpa using hadd)
+ simpa using h
+
 end PMKAutomaton.LineCount
