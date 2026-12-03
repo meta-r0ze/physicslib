@@ -1,5 +1,13 @@
 # PMKAutomaton — open work
 
+## Sector pillars, round 1: remaining execution inputs
+
+- Capacity: identify the admitted mode's principal phase demand with an actual per-refresh reserve/intake balance, and derive occupied independent lines before using `SectorPillarsCPG.capacity_sustains_mode` or the additive line count. Connect the phase intake to the geometric CapacityBarbier boundary if that physical equality is intended.
+- Protocol: derive the two real wall-record recurrences, the bounded drives and a scalar gain in (0,1/2] from an admitted wall execution. The complex Hamiltonian hop is not that gain. Derive an event/readout instrument and its successor-trial cadence before pricing expected wall exchanges.
+- Governor: identify the feedback observable. If it is total amplitude norm, admit that interpretation of `unitary_norm_bounded`; otherwise derive a bounded recurrence for it. Do not infer a feedback cap from crossing support or the doubler gap. Derive which boundary visits trigger sector events and how many trials a refresh contains.
+- Toll: round 2. Map and Margin: round 3.
+
+
 - Admit the colour-record evolution, viable tolerance and reference-only correction algebra before applying `ColourMap.no_signal_not_persistent`. Connect `GaugeFluctuation`/transport to that evolution; prove all allowed correction signals are colour-invariant, rather than inferring this from the reference stabilizer. Derive singlet Map maintenance and the isolated-colour filter before removing `Catalogue.IsolatedColourPremise`.
 
 - Admit typed sector survival before deriving prices: physical non-viable set/disturbances, full reference readout, coin coherence, node-leg event prices and recurring cycles (`SectorPillars.RealizesGeneric`). Derive an isolated-colour failure, for example a robust Margin failure against colour-field disturbances, before replacing `Catalogue.IsolatedColourPremise`. No current label screen is confinement.

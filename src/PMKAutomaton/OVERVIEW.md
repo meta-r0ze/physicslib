@@ -802,14 +802,44 @@ its stated robust model class. `SectorPillars.RealizesGeneric` lists the six
 application bridges; `sector_necessary` needs them. No physical instance is
 asserted. Stage 1 contains survival predicates only, with no mass assignment.
 
-| Pillar | Mechanism to KA object | Checked fact and missing identification |
-| --- | --- | --- |
-| Capacity | Principal line phase, `SectorPillars.Capacity`; `LineCount.refresh_phase_le` | Derived principal-phase bound. Occupied lines, phase reading and intake/demand identification remain inputs; `LightSpectrum` does not supply a survival schedule. |
-| Margin | `MetricMargin` is positive distance of a typed state to an admitted non-viable set. | `MarginAdmission` is a named hypothesis. No physical non-viable set or colour-disturbance class is selected. This is not a chosen rest-energy gap. |
-| Map | `map_observable_iff`, `total_singlet_iff`; canonical PMConstants `ProgramClasses.invisible_iff` | Derived gauge-observability screen removes exactly the total gauge-singlet channel. `GaugeMapAdmission` is needed for a full reference/readout interpretation. `singlet_components_distinct` shows external typed labels can still differ. |
-| Protocol | `Locked`, `lock_is_kernel`; existing domain-wall zero kernel | Derived wall/gamma-chirality relation for the specified vacuum kernel. `VacuumProtocolAdmission` is required to identify it with a physical coin's coherence. General coin coherence remains named input. |
-| Toll | Generic uniform transition-time floor `LegToll`; PMAction `NodeElimination` leg identities | Leg amplitudes are not event prices. `NodeLegPriceAdmission` and physical leg durations/costs remain named hypotheses. |
-| Governor | Fixed Wilson corner gap plus a recurring/cycle restriction | `FixedWalk.fixed_doublers_gapped` is derived and common to all labels. The actual recurring-cycle predicate and feedback-controller identification remain inputs. |
+| Pillar | Mechanism | Lean object | Status | Round |
+| --- | --- | --- | --- | --- |
+| Capacity | Principal rest-phase demand <= line intake piDelta per refresh | `SectorPillarsCPG.capacity_is_generic`, `principal_mode_capacity`, `wall_light_capacity`, `effective_light_capacity`, `excess_needs_lines` | Derived phase-budget inequality. `capacity_sustains_mode` sustains a reserve under the stated balance recurrence; actual resource execution and occupied/additive lines remain inputs. | 1 |
+| Protocol | Two wall records with real averaging gain 0 < k <= 1/2 and bounded drives | `SectorPillarsCPG.wall_records_cohere`, `hop_negative_entry`, `wall_records_separate`; PMAction `DomainWallSpectrum.hop` | Conditional record bound. The Hamiltonian hop is a complex matrix amplitude, not an admitted scalar averaging gain. The two real update recurrences and drive bounds are missing. A light eigenvector or wall lock alone does not supply them. | 1 |
+| Governor | Restricted forward crossings and gapped corner modes; bounded feedback | `crossing_support`, `doubler_criterion`, `fixed_doubler_restriction`, `cyclic_feedback_counterexample`, `unitary_norm_bounded`, `unitary_feedback_governor`, `feedback_if_capped` in `SectorPillarsCPG` | Support and gap derived. Support alone admits amplifying nonunitary matrices. A unitary execution conserves total amplitude norm. `unitary_feedback_governor` derives generic Governor under the explicit identification of feedback with that norm; uncapped positive feedback then has gain <= 1. Another feedback observable needs its own bounded recurrence. | 1 |
+| Toll | Later round | — | Not addressed in round 1 | 2 |
+| Map | Later round | — | Not addressed in round 1 | 3 |
+| Margin | Later round | — | Not addressed in round 1 | 3 |
+
+### Capacity, Protocol and Governor: sector versus substrate
+
+`SectorPillarsCPG` compares mechanisms, not prices. It does not instantiate the
+full six-field lifetime model. Exact wall energies (`DetuningGap.lightGap`) and
+effective `LightSpectrum.plusSmall`/`plusLarge` use the canonical principal-phase
+conversion. An unwrapped effective energy is not automatically below pi. Excess
+single-line demand fails Capacity; independent additive lines obey LineCount's
+ceiling bound. `excess_depletes` is the failure theorem for a supplied reserve
+balance. `substrate_capacity` puts the same piDelta phase intake beside
+PMSubstrate `Capacity.capacity_is_max`'s maximal geometric boundary (module `CapacityBarbier`). Their physical
+identification is not inferred from equality of the numbers.
+
+| Mechanism | Sector result | Substrate counterpart | Per-refresh expected transitions |
+| --- | --- | --- | --- |
+| Capacity | Principal phase <= piDelta for one line | PMSubstrate `Capacity.capacity_is_max`, in `CapacityBarbier` | No transition count follows from a phase budget. Need primitive operation/phase and resource-execution identification. |
+| Protocol | Conditional coherence of two real wall records; Hamiltonian hop does not supply its recurrence | `PersistenceEvents`: one selected successor among 167, probability 1/167 | With N admitted successor trials per refresh, N/167. N is not derived; 43/167 would require one trial per clock slot. No sector hop-event count is selected. |
+| Governor | Forward h -> h+1 support (adjoint reverses it), fixed Wilson doubler gap; unitary total norm bounded | `PersistenceEvents`: two boundary slots out of 43, probability 2/43 | With N admitted trials, 2N/43. A complete clock traversal visits exactly two boundary slots; equating those visits to sector Governor events needs an event map. |
+
+`substrate_probabilities`, `substrate_expected_counts` and
+`substrate_boundary_count` prove these finite statements. The sums of marginal
+probabilities need no independence. They do not select a sector attempt cadence
+or a measurement instrument turning coherent amplitudes into counted events.
+`unitary_feedback_governor` closes the generic Governor for a model whose feedback
+is the norm of an admitted unitary execution. That feedback reading remains
+explicit; it is not inferred from a support mask or a gap.
+`cyclic_feedback_counterexample` concerns nonunitary cyclic matrices; it is not
+an unstable admitted quantum walk. Restriction of support and the doubler gap
+do not by themselves prove the generic capped-feedback law. No C/P/G event
+price or new physical rate is assigned here.
 
 ### Physical Map and the colour-filter obstruction
 

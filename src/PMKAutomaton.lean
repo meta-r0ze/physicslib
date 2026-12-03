@@ -63,3 +63,4 @@ import PMKAutomaton.FlipReadPricing
 import PMKAutomaton.NodeCarriers
 import PMKAutomaton.SectorPillars
 import PMKAutomaton.ColourMap
+import PMKAutomaton.SectorPillarsCPG

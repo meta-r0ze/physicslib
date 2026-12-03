@@ -1,0 +1,253 @@
+import PersistenceMechanics.PillarNecessity
+import PMKAutomaton.LineCount
+import PMKAutomaton.LightSpectrum
+import PMKAutomaton.FixedWalk
+import PMAction.DomainWallSpectrum
+import PMAction.CommonResponse
+import PMAction.GenerationParity
+import PMSubstrate.PersistenceEvents
+import PMSubstrate.CapacityBarbier
+
+/-!
+# Sector pillars, round 1: Capacity, Protocol, Governor
+
+Capacity is intake >= demand in PillarNecessity. In the phase currency the
+single-line intake is pi*Delta per refresh and demand is the principal rest
+phase of the mode, using the canonical OccupancyCost.massEvents conversion.
+The bound covers the exact wall branch and the LightSpectrum effective
+energies alike when read as principal tick phases. Unwrapped energies and
+independent-line additivity require their existing branch/admission inputs.
+CapacityBarbier attains the same numerical bound as a boundary measure; this
+is not an identification of a geometric boundary with an occupied phase line.
+A reserve trajectory is sustained only under the explicitly stated balance law.
+
+The two components of Protocol can be assigned to the two walls, but
+protocol_coheres requires REAL replica values with a convex averaging gain
+0 < k <= 1/2 and bounded additive disturbances. DomainWallSpectrum.hop is a
+complex Hamiltonian block, with a negative entry, not such a gain. No theorem
+in the supplied walk gives the required replica recurrences. The conditional
+wall-record result below states exactly the equations still needed. It does
+not infer those equations from unitary wall mixing or a light eigenvector.
+
+GenerationParity.crossing_entry and CyclicSeesaw.cyc_support restrict forward
+crossings to h -> h+1 (the adjoint hop has reverse support). FixedWalk proves
+the Wilson doubler gap. These are derived spectral/support restrictions, but
+the generic Governor is bounded feedback. Support alone admits arbitrarily
+amplifying nonunitary cyclic matrices, as the factor-two orbit shows, even with
+the independently fixed Wilson rates. Unitarity instead bounds total amplitude
+norm. unitary_feedback_governor derives generic Governor if feedback is
+identified with that norm. Another feedback reading needs its own recurrence.
+
+The substrate probabilities are 1/167 and 2/43. With N admitted trials their
+expected counts are N/167 and 2N/43; independence is not needed for this sum.
+A full traversal has exactly two boundary slots. There is no derived sector
+trial cadence, detector/instrument or amplitude-to-event law here. Principal
+phase budgets are radians, not numbers of transitions. Hence no sector C/P/G
+transition count is selected. Toll is round 2; Map and Margin are round 3.
+-/
+noncomputable section
+namespace PMKAutomaton.SectorPillarsCPG
+open Matrix PMAction PMSubstrate
+open PersistenceMechanics
+
+/-- The single-line intake in canonical event units, not an event frequency. -/
+abbrev lineIntake : ℝ := capacityTerm baseline
+
+/-- Capacity as a budget predicate, independent of the other five fields. -/
+def Capacity (demand : ℝ) : Prop := demand ≤ lineIntake
+
+/-- Identifies exactly the Capacity projection of an admitted generic model.
+This is not a construction of the other model mechanisms. -/
+theorem capacity_is_generic {E : Type*} [NormedAddCommGroup E]
+    (m : PillarNecessity.Model E) (d : ℝ)
+    (hi : m.intake = lineIntake) (hd : m.demand = d) :
+    PillarNecessity.Capacity m ↔ Capacity d := by
+ simp only [PillarNecessity.Capacity, Capacity, hi, hd]
+
+/-- Any principal line phase fits; a physical light eigenmode is a special case. -/
+theorem principal_mode_capacity (z : ℂ) :
+    Capacity (OccupancyCost.massEvents (AlignedRestPhase.eigenphase z)) := by
+ simpa [Capacity, OccupancyCost.massEvents_eq, PMSubstrate.E8Values.Delta_eq]
+   using AlignedRestPhase.line_phase_bound z
+
+/-- Applies to lightGap and to each effective LightSpectrum singular energy
+when that energy is admitted as the coherent tick energy relative to Evac. -/
+theorem light_energy_capacity (E Evac : ℝ) :
+    Capacity (OccupancyCost.massEvents (AlignedRestPhase.eigenphase
+      (Complex.exp (-Complex.I*(E:ℂ))*star (Complex.exp (-Complex.I*(Evac:ℂ)))))) :=
+ principal_mode_capacity _
+
+/-- The exact wall branch in the same principal-phase currency. -/
+theorem wall_light_capacity (delta Evac : ℝ) :
+    Capacity (OccupancyCost.massEvents (AlignedRestPhase.eigenphase
+      (Complex.exp (-Complex.I*(DetuningGap.lightGap delta:ℂ))*
+        star (Complex.exp (-Complex.I*(Evac:ℂ)))))) :=
+ light_energy_capacity _ _
+
+/-- The two effective forward light energies use the same reading; no
+identification of this effective operator with the exact wall coin is asserted. -/
+theorem effective_light_capacity (k t Evac : ℝ) :
+    (∀ E ∈ ({LightSpectrum.plusSmall k t, LightSpectrum.plusLarge k t} : Set ℝ),
+      Capacity (OccupancyCost.massEvents (AlignedRestPhase.eigenphase
+        (Complex.exp (-Complex.I*(E:ℂ))*star (Complex.exp (-Complex.I*(Evac:ℂ))))))) := by
+ intro E _
+ exact light_energy_capacity E Evac
+
+theorem excess_demand_fails (d : ℝ) (h : lineIntake < d) : ¬ Capacity d :=
+ not_le_of_gt h
+
+/-- LineCount's ceiling bound, with explicit independent-line additivity. -/
+theorem excess_needs_lines (n : ℕ) (d : ℝ) (phase : Fin n → ℝ)
+    (hd : lineIntake < d) (hl : ∀ i, phase i ≤ lineIntake)
+    (ha : d = ∑ i, phase i) : ⌈d / lineIntake⌉₊ ≤ n ∧ 2 ≤ n :=
+ LineCount.electron_unit_line_count n d phase hd hl ha
+
+/-- Conditional reserve execution: the phase inequality supplies hi in
+capacity_sustains; the resource balance recurrence remains an execution input. -/
+theorem capacity_sustains_mode (z : ℂ) (reserve : ℕ → ℝ)
+    (h0 : 0 ≤ reserve 0)
+    (hs : ∀ t, reserve (t+1) = reserve t -
+      OccupancyCost.massEvents (AlignedRestPhase.eigenphase z) + lineIntake) :
+    ∀ t, 0 ≤ reserve t :=
+ Pillars.capacity_sustains h0 (fun _ => principal_mode_capacity z) hs
+
+theorem excess_depletes (d : ℝ) (hd : lineIntake < d) (reserve : ℕ → ℝ)
+    (hs : ∀ t, reserve (t+1) = reserve t - d + lineIntake) :
+    ∃ t, reserve t < 0 := by
+ obtain ⟨t, _, ht⟩ := Pillars.starvation (r := reserve)
+   (show 0 < d-lineIntake from sub_pos.mpr hd)
+   (fun t => by rw [hs]; linarith)
+ exact ⟨t, ht⟩
+
+/-- Equal numerical capacities, with different geometrical/phase meanings. -/
+theorem substrate_capacity : lineIntake = Real.pi * 43 ∧
+    (∀ h : ℝ → ℝ, Continuous h →
+      (∀ θ, h θ + h (θ+Real.pi) ≤ (baseline.period:ℝ)) →
+      (∫ θ in (0)..(2*Real.pi), h θ) ≤ lineIntake) := by
+ refine ⟨by rfl, (PMSubstrate.Capacity.capacity_is_max baseline).1⟩
+
+/-- Conditional two-wall RECORD coherence, with every generic premise exposed.
+The Hamiltonian amplitude hop is not identified with the real gain k. -/
+theorem wall_records_cohere {left right u v : ℕ → ℝ} {k W : ℝ}
+    (hk : 0 < k) (hkhalf : k ≤ 1/2)
+    (hu : ∀ t, |u t| ≤ W) (hv : ∀ t, |v t| ≤ W)
+    (hl : ∀ t, left (t+1) = left t + k*(right t-left t)+u t)
+    (hr : ∀ t, right (t+1) = right t + k*(left t-right t)+v t) :
+    ∀ t, |left t-right t| ≤ max |left 0-right 0| (2*W/(2*k)) :=
+ Pillars.protocol_coheres hk hkhalf hu hv hl hr
+
+/-- The concrete Hamiltonian hop even has a negative real entry. It is
+not a scalar nonnegative exchange probability in the replica recurrence. -/
+theorem hop_negative_entry :
+    DomainWallSpectrum.hop ConcreteFermion.beta ConcreteFermion.gamma 2 0 = -1 := by
+ simp only [DomainWallSpectrum.hop, DomainWallSpectrum.plus, Matrix.neg_apply,
+   Matrix.mul_apply, Fin.sum_univ_four, Matrix.smul_apply, Matrix.add_apply,
+   Matrix.one_apply]
+ norm_num [ConcreteFermion.beta, ConcreteFermion.gamma]
+
+/-- Without the real wall-record exchange, different persistent drives decohere. -/
+theorem wall_records_separate {left right : ℕ → ℝ} {u v : ℝ} (h : v < u)
+    (hl : ∀ t, left (t+1) = left t+u) (hr : ∀ t, right (t+1) = right t+v) :
+    ∀ B, ∃ t, B < left t-right t := Pillars.decoherence h hl hr
+
+/-- The forward crossing in one incidence convention; the Hermitian reverse
+block is not required to have this same forward-only support. -/
+theorem crossing_support (y : Fin 3 → ℂ) :
+    (∀ c : Fin 3, GenerationWalls.omitted true c = GenerationWalls.omitted false c+1) ∧
+    (∀ i j : Fin 3, i ≠ j+1 → CyclicSeesaw.cyc y i j = 0) :=
+ ⟨GenerationParity.crossing_entry, CyclicSeesaw.cyc_support y⟩
+
+theorem fixed_doubler_restriction : GenerationIndex.CornersGapped FixedWalk.fixedRates :=
+ FixedWalk.fixed_doublers_gapped
+
+/-- The corner criterion requires the existing nonnegative-rate domain. -/
+theorem doubler_criterion (a : Fin 3 → ℝ) (hA : 0 ≤ a 0+a 1) (hS : 0 ≤ a 2) :
+    GenerationIndex.CornersGapped a ↔ 0 < a 0+a 1 :=
+ GenerationIndex.corner_gap_nonnegative a hA hS
+
+/-- An admitted unitary execution conserves its amplitude-norm readout.
+This is a bounded observable, independent of the crossing support and gap;
+identifying it with physical feedback remains a reading. -/
+theorem unitary_norm_bounded {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (U : ℕ → Matrix ι ι ℂ) (psi : ℕ → ι → ℂ)
+    (hu : ∀ t, U t ∈ unitary (Matrix ι ι ℂ))
+    (hs : ∀ t, psi (t+1) = U t *ᵥ psi t) :
+    ∀ t, CommonResponse.nsq (psi t) = CommonResponse.nsq (psi 0) := by
+ intro t
+ induction t with
+ | zero => rfl
+ | succ t ih =>
+   rw [hs]
+   unfold CommonResponse.nsq
+   rw [CommonResponse.unitary_nsq _ (hu t)]
+   exact ih
+
+/-- Generic Governor follows if the model's feedback is identified with the
+norm of an admitted unitary execution. In the uncapped case its positive
+feedback must have gain exactly one; the physical feedback reading is hf. -/
+theorem unitary_feedback_governor {E : Type*} [NormedAddCommGroup E]
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (m : PillarNecessity.Model E)
+    (U : ℕ → Matrix ι ι ℂ) (psi : ℕ → ι → ℂ)
+    (hu : ∀ t, U t ∈ unitary (Matrix ι ι ℂ))
+    (hs : ∀ t, psi (t+1) = U t *ᵥ psi t)
+    (hf : ∀ t, (m.trace t).feedback = CommonResponse.nsq (psi t)) :
+    PillarNecessity.Governor m := by
+ by_cases hc : m.capped = true
+ · exact Or.inl hc
+ · right
+   have hz : m.capped = false := Bool.eq_false_iff.mpr hc
+   have he : (m.trace 1).feedback = m.gain*(m.trace 0).feedback := by
+     simpa [hz] using m.feedback_step 0
+   have hn : (m.trace 1).feedback = (m.trace 0).feedback := by
+     rw [hf, hf]
+     exact unitary_norm_bounded U psi hu hs 1
+   by_contra hg
+   have hgt : 1 < m.gain := lt_of_not_ge hg
+   have hp := mul_lt_mul_of_pos_right hgt m.feedback_initial
+   linarith
+
+/-- Forward-only support does not bound feedback amplitude: the constant
+colour-independent weight 2 amplifies the uniform generation vector each step. -/
+theorem cyclic_feedback_counterexample :
+    (∀ i j : Fin 3, i ≠ j+1 → CyclicSeesaw.cyc (fun _ => 2) i j = 0) ∧
+    (∀ t : ℕ, CyclicSeesaw.cyc (fun _ => 2) *ᵥ (fun _ => (2:ℂ)^t) =
+      fun _ => (2:ℂ)^(t+1)) ∧
+    (∀ B : ℝ, ∃ t : ℕ, B < (2:ℝ)^t) := by
+ refine ⟨CyclicSeesaw.cyc_support _, ?_, ?_⟩
+ · intro t
+   ext i
+   fin_cases i <;> norm_num [CyclicSeesaw.cyc, Matrix.mulVec, dotProduct, Fin.sum_univ_three, pow_succ] <;> ring
+ · exact Pillars.runaway (a := 2) (x := fun t => (2:ℝ)^t) (by norm_num) (by norm_num)
+     (fun t => by rw [pow_succ]; ring)
+
+/-- A feedback cap would close the generic Governor; no such execution
+observable or cap law is inferred from a spectral gap or a support mask. -/
+theorem feedback_if_capped {x : ℕ → ℝ} {gain bound : ℝ} (h0 : x 0 ≤ bound)
+    (hstep : ∀ t, x (t+1) = min (gain*x t) bound) : ∀ t, x t ≤ bound :=
+ Pillars.governor_bounds h0 hstep
+
+/-- Substrate event probabilities only. These do not set a sector trial rate. -/
+theorem substrate_probabilities :
+    PersistenceEvents.uniformEventProbability ({0} : Finset (Fin 167)) = 1/167 ∧
+    PersistenceEvents.uniformEventProbability
+      (Finset.univ.filter fun i : Fin 43 => (i:ℕ)<2) = 2/43 :=
+ ⟨PersistenceEvents.corrections_as_probabilities.1,
+  PersistenceEvents.corrections_as_probabilities.2.1⟩
+
+/-- Sum of marginal event probabilities for supplied trial counts. No
+independence assumption, primitive cadence or sector event identification. -/
+theorem substrate_expected_counts (nP nG : ℕ) :
+    (∑ _ : Fin nP, PersistenceEvents.uniformEventProbability
+      ({0} : Finset (Fin 167))) = (nP:ℝ)/167 ∧
+    (∑ _ : Fin nG, PersistenceEvents.uniformEventProbability
+      (Finset.univ.filter fun i : Fin 43 => (i:ℕ)<2)) = (nG:ℝ)*2/43 := by
+ simp only [substrate_probabilities.1, substrate_probabilities.2,
+   Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+ constructor <;> ring
+
+/-- A full clock traversal visits exactly chi=2 boundary slots. Inferring two
+sector Governor events would require that each visit triggers that event. -/
+theorem substrate_boundary_count :
+    (Finset.univ.filter fun i : Fin 43 => (i:ℕ)<2).card = 2 := by decide +kernel
+
+end PMKAutomaton.SectorPillarsCPG
