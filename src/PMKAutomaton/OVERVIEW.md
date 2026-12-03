@@ -805,8 +805,8 @@ asserted. Stage 1 contains survival predicates only, with no mass assignment.
 | Pillar | Mechanism | Lean object | Status | Round |
 | --- | --- | --- | --- | --- |
 | Capacity | Principal rest-phase demand <= line intake piDelta per refresh | `SectorPillarsCPG.capacity_is_generic`, `principal_mode_capacity`, `wall_light_capacity`, `effective_light_capacity`, `excess_needs_lines` | Derived phase-budget inequality. `capacity_sustains_mode` sustains a reserve under the stated balance recurrence; actual resource execution and occupied/additive lines remain inputs. | 1 |
-| Protocol | Two wall records with real averaging gain 0 < k <= 1/2 and bounded drives | `SectorPillarsCPG.wall_records_cohere`, `hop_negative_entry`, `wall_records_separate`; PMAction `DomainWallSpectrum.hop` | Conditional record bound. The Hamiltonian hop is a complex matrix amplitude, not an admitted scalar averaging gain. The two real update recurrences and drive bounds are missing. A light eigenvector or wall lock alone does not supply them. | 1 |
-| Governor | Restricted forward crossings and gapped corner modes; bounded feedback | `crossing_support`, `doubler_criterion`, `fixed_doubler_restriction`, `cyclic_feedback_counterexample`, `unitary_norm_bounded`, `unitary_feedback_governor`, `feedback_if_capped` in `SectorPillarsCPG` | Support and gap derived. Support alone admits amplifying nonunitary matrices. A unitary execution conserves total amplitude norm. `unitary_feedback_governor` derives generic Governor under the explicit identification of feedback with that norm; uncapped positive feedback then has gain <= 1. Another feedback observable needs its own bounded recurrence. | 1 |
+| Protocol | Unitary relative-phase locking of occupied wall components | `SectorPillarsCPG.nonzero_energy_both_walls`, `nonzero_mode_locked`, `remove_hop_breaks_relative`; generic `UnitaryPillars` | Closed for nonzero-energy rest eigenmodes of the unequal-wall Hamiltonian. The stationary single-wall reference is an essential zero-mode exception; coherence of eigenmodes is not relaxation of arbitrary states. | 1 + unitary round 2 |
+| Governor | Unit norm gain, restricted forward crossings and gapped corner modes | `split_update_norm`, `split_update_governor`, `crossing_support`, `fixed_doubler_restriction`, `crossing_removal_cost` | Unitary amplitude norm is conserved. Generic Governor follows under the explicit norm-feedback reading; NetCost removal of forbidden events is the transition-restriction reading, with event admission still supplied. | 1 + unitary round 2 |
 | Toll | Later round | — | Not addressed in round 1 | 2 |
 | Map | Later round | — | Not addressed in round 1 | 3 |
 | Margin | Later round | — | Not addressed in round 1 | 3 |
@@ -923,3 +923,34 @@ supplies a zero first-order mode; it does not supply the required perturbation
 in that mode's physical current frame. PMFlavor `TextureZeroReadout` supplies
 the explicitly conditional literal-aperture comparison, exported through
 `PMFlavor.Values.msOverMd`. No KA copy of the mass physics is introduced.
+
+## Unitary sector Protocol and Governor
+
+`SectorPillarsCPG.nonzero_energy_both_walls` proves both walls are occupied by
+every nonzero-energy rest eigenmode of `ReferenceDetuning.Hw delta_O 0`.
+`nonzero_mode_locked` gives its fixed cross-wall relative ratio under common
+eigenmode phase. `remove_hop_breaks_relative` uses the existing beta rotation:
+without the hop, the other wall changes sign at pi/|delta_O| while the
+zero-detuning reference wall stays fixed, so an occupied cross-wall relative
+phase cannot remain fixed. This is continuous-time phase winding, not loss of
+norm; a sampled tick record can alias it.
+
+The zero-energy exception is proved, not discarded:
+`single_wall_reference_counterexample` is stationary on the reference wall
+alone for every delta_O, even when it is nonzero. `hop_has_kernel` explains why
+a nonzero matrix hop does not satisfy the scalar theorem's nonzero-coupling
+hypothesis for every spin polarization. Thus the unrestricted claim that ALL
+light modes must occupy both walls is false. Also `DomainWallSpectrum.H` has
+equal detunings on the two walls; the required unequal-detuning instance is
+`ReferenceDetuning.Hw` / `WallExchange.H2`. `economy_flip_nonzero` needs a
+nonzero carrier product; Economy alone also allows the zero-product case.
+
+`split_update_norm` supplies the actual `SplitUpdate.update_unitary` result to
+generic unitary norm conservation. `split_update_governor` derives generic
+Governor when feedback is that norm. Its gain is one for positive norm; no
+artificial cap or gain is inserted. `allowed_crossing_count` counts three
+forward support positions, not three executed transitions per refresh.
+`crossing_removal_cost` reuses NetCost's removal rule on supplied uniform event
+sets. Actual event histories and their probabilities are still inputs.
+The older real averaging adapters remain explicitly conditional; they are not
+the unitary coherence mechanism. No transition cadence or mass input changes.

@@ -3,8 +3,8 @@
 ## Sector pillars, round 1: remaining execution inputs
 
 - Capacity: identify the admitted mode's principal phase demand with an actual per-refresh reserve/intake balance, and derive occupied independent lines before using `SectorPillarsCPG.capacity_sustains_mode` or the additive line count. Connect the phase intake to the geometric CapacityBarbier boundary if that physical equality is intended.
-- Protocol: derive the two real wall-record recurrences, the bounded drives and a scalar gain in (0,1/2] from an admitted wall execution. The complex Hamiltonian hop is not that gain. Derive an event/readout instrument and its successor-trial cadence before pricing expected wall exchanges.
-- Governor: identify the feedback observable. If it is total amplitude norm, admit that interpretation of `unitary_norm_bounded`; otherwise derive a bounded recurrence for it. Do not infer a feedback cap from crossing support or the doubler gap. Derive which boundary visits trigger sector events and how many trials a refresh contains.
+- Protocol: derive any preparation or relaxation selecting the occupied rest eigenmode, and the instrument/cadence turning coherent wall exchange into counted events. Retain the protected single-wall zero modes; do not infer universal two-wall occupation from a nonzero matrix hop. If the separate real replica reading is needed, derive its averaging recurrences and bounded drives.
+- Governor: identify physical feedback with the unitary norm reading used by `split_update_governor`, or derive its alternative recurrence. Supply the event model for NetCost crossing removal and derive which boundary visits trigger sector events and how many trials a refresh contains.
 - Toll: round 2. Map and Margin: round 3.
 
 

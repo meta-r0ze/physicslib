@@ -1,3 +1,7 @@
+import PersistenceMechanics.UnitaryPillars
+import PMAction.ReferenceDetuning
+import PMAction.SplitUpdate
+import PMSubstrate.NetCost
 import PersistenceMechanics.PillarNecessity
 import PMKAutomaton.LineCount
 import PMKAutomaton.LightSpectrum
@@ -25,8 +29,10 @@ The two components of Protocol can be assigned to the two walls, but
 protocol_coheres requires REAL replica values with a convex averaging gain
 0 < k <= 1/2 and bounded additive disturbances. DomainWallSpectrum.hop is a
 complex Hamiltonian block, with a negative entry, not such a gain. No theorem
-in the supplied walk gives the required replica recurrences. The conditional
-wall-record result below states exactly the equations still needed. It does
+in the supplied walk gives the required replica recurrences. The real wall-record result below states exactly the averaging equations still needed.
+Round 2 adds the generic unitary alternative and the protected single-wall
+reference counterexample; a scalar nonzero-coupling theorem cannot apply to
+every polarization of the matrix-valued hop. It does
 not infer those equations from unitary wall mixing or a light eigenvector.
 
 GenerationParity.crossing_entry and CyclicSeesaw.cyc_support restrict forward
@@ -172,15 +178,8 @@ theorem unitary_norm_bounded {ι : Type*} [Fintype ι] [DecidableEq ι]
     (U : ℕ → Matrix ι ι ℂ) (psi : ℕ → ι → ℂ)
     (hu : ∀ t, U t ∈ unitary (Matrix ι ι ℂ))
     (hs : ∀ t, psi (t+1) = U t *ᵥ psi t) :
-    ∀ t, CommonResponse.nsq (psi t) = CommonResponse.nsq (psi 0) := by
- intro t
- induction t with
- | zero => rfl
- | succ t ih =>
-   rw [hs]
-   unfold CommonResponse.nsq
-   rw [CommonResponse.unitary_nsq _ (hu t)]
-   exact ih
+    ∀ t, CommonResponse.nsq (psi t) = CommonResponse.nsq (psi 0) :=
+ UnitaryPillars.norm_conserved U psi hu hs
 
 /-- Generic Governor follows if the model's feedback is identified with the
 norm of an admitted unitary execution. In the uncapped case its positive
@@ -191,20 +190,8 @@ theorem unitary_feedback_governor {E : Type*} [NormedAddCommGroup E]
     (hu : ∀ t, U t ∈ unitary (Matrix ι ι ℂ))
     (hs : ∀ t, psi (t+1) = U t *ᵥ psi t)
     (hf : ∀ t, (m.trace t).feedback = CommonResponse.nsq (psi t)) :
-    PillarNecessity.Governor m := by
- by_cases hc : m.capped = true
- · exact Or.inl hc
- · right
-   have hz : m.capped = false := Bool.eq_false_iff.mpr hc
-   have he : (m.trace 1).feedback = m.gain*(m.trace 0).feedback := by
-     simpa [hz] using m.feedback_step 0
-   have hn : (m.trace 1).feedback = (m.trace 0).feedback := by
-     rw [hf, hf]
-     exact unitary_norm_bounded U psi hu hs 1
-   by_contra hg
-   have hgt : 1 < m.gain := lt_of_not_ge hg
-   have hp := mul_lt_mul_of_pos_right hgt m.feedback_initial
-   linarith
+    PillarNecessity.Governor m :=
+ UnitaryPillars.feedback_governor m U psi hu hs hf
 
 /-- Forward-only support does not bound feedback amplitude: the constant
 colour-independent weight 2 amplifies the uniform generation vector each step. -/
@@ -249,5 +236,187 @@ theorem substrate_expected_counts (nP nG : ℕ) :
 sector Governor events would require that each visit triggers that event. -/
 theorem substrate_boundary_count :
     (Finset.univ.filter fun i : Fin 43 => (i:ℕ)<2).card = 2 := by decide +kernel
+
+
+/-! ## Round 2: scalar coherence and the matrix-hop obstruction -/
+
+/-- Nonzero flip follows from a nonzero Economy carrier product, not from
+Economy alone (the product-zero case is retained). -/
+theorem economy_flip_nonzero (d : ℝ) (product : ℂ) (hp : product ≠ 0)
+    (he : (d:ℂ)^3 = -product) : d ≠ 0 := by
+ intro hd
+ have hz : product=0 := by simpa [hd] using (congrArg Neg.neg he).symm
+ exact hp hz
+
+/-- On an admitted scalar two-wall block the generic unitary Protocol closes.
+The full spin-dependent wall Hamiltonian is not such a scalar block. -/
+theorem scalar_wall_protocol (d E : ℝ) (J : ℂ) (v : Fin 2 → ℂ)
+    (hJ : J ≠ 0) (hv : v ≠ 0)
+    (he : UnitaryPillars.generator d 0 J *ᵥ v = (E:ℂ) • v) :
+    (v 0 ≠ 0 ∧ v 1 ≠ 0) ∧ UnitaryPillars.LockedRatio (UnitaryPillars.eigenmode E v) :=
+ UnitaryPillars.coupled_eigenmode_coherent d 0 E J v hJ hv he
+
+/-- The actual unequal-detuning Hamiltonian has a stationary, single-wall
+reference mode for EVERY other-wall detuning, including nonzero detuning.
+The inter-wall hop is nonzero but kills this spin polarization. -/
+theorem single_wall_reference_counterexample (d : ℝ) :
+    ∃ v : ConcreteFermion.Sites → ℂ, v ≠ 0 ∧
+      ReferenceDetuning.Hw d 0 *ᵥ v = 0 ∧
+      (∀ i, v (Sum.inl i)=0) ∧ v (Sum.inr 2)=1 := by
+ refine ⟨Sum.elim (fun _ => 0) ![0,0,1,0], ?_, ?_, ?_, ?_⟩
+ · intro h
+   have := congrFun h (Sum.inr 2)
+   norm_num at this
+ · exact (ReferenceDetuning.stationary_iff d 0 1 0 (Or.inl one_ne_zero)).mpr rfl
+ · intro i; rfl
+ · rfl
+
+/-- Nonzero-energy eigenmodes of the actual unequal-wall rest Hamiltonian
+occupy both walls. Zero modes are excluded: the reference counterexample
+above shows that exclusion is essential. -/
+theorem nonzero_energy_both_walls (d : ℝ) (E : ℂ) (v : ConcreteFermion.Sites → ℂ)
+    (hE : E ≠ 0) (hv : v ≠ 0) (he : ReferenceDetuning.Hw d 0 *ᵥ v = E • v) :
+    (fun i => v (Sum.inl i)) ≠ 0 ∧ (fun i => v (Sum.inr i)) ≠ 0 := by
+ have hL0 := congrFun he (Sum.inl 0)
+ have hL1 := congrFun he (Sum.inl 1)
+ have hR0 := congrFun he (Sum.inr 0)
+ have hR1 := congrFun he (Sum.inr 1)
+ have hR2 := congrFun he (Sum.inr 2)
+ have hR3 := congrFun he (Sum.inr 3)
+ simp [ReferenceDetuning.Hw, ConcreteFermion.beta, ConcreteFermion.gamma,
+   DomainWallSpectrum.hop, DomainWallSpectrum.back, DomainWallSpectrum.plus,
+   DomainWallSpectrum.minus, Matrix.fromBlocks, Matrix.mulVec, Matrix.vecMul,
+   dotProduct, Fintype.sum_sum_type, Fin.sum_univ_four, Matrix.smul_apply,
+   Matrix.add_apply, Matrix.one_apply] at hL0 hL1 hR0 hR1 hR2 hR3
+ have hz2 : v (Sum.inr 2)=0 := hR2.resolve_left hE
+ have hz3 : v (Sum.inr 3)=0 := hR3.resolve_left hE
+ constructor
+ · intro hl
+   have hlv (i) : v (Sum.inl i)=0 := congrFun hl i
+   have hr0 : v (Sum.inr 0)=0 := (mul_eq_zero.mp (by simpa [hlv] using hR0.symm)).resolve_left hE
+   have hr1 : v (Sum.inr 1)=0 := (mul_eq_zero.mp (by simpa [hlv] using hR1.symm)).resolve_left hE
+   apply hv
+   ext i
+   rcases i with i | i
+   · exact hlv i
+   · fin_cases i <;> simp [hr0,hr1,hz2,hz3]
+ · intro hr
+   have hrv (i) : v (Sum.inr i)=0 := congrFun hr i
+   have hl2 : v (Sum.inl 2)=0 := by simpa [hrv] using hR0
+   have hl3 : v (Sum.inl 3)=0 := by simpa [hrv] using hR1
+   have hl0 : v (Sum.inl 0)=0 := (mul_eq_zero.mp (by simpa [hl2] using hL0.symm)).resolve_left hE
+   have hl1 : v (Sum.inl 1)=0 := (mul_eq_zero.mp (by simpa [hl3] using hL1.symm)).resolve_left hE
+   apply hv
+   ext i
+   rcases i with i | i
+   · fin_cases i <;> simp [hl0,hl1,hl2,hl3]
+   · exact hrv i
+
+/-- Nonzero-energy light eigenmodes have a well-defined locked relative
+phase across occupied walls under their common eigenmode phase. -/
+theorem nonzero_mode_locked (d E : ℝ) (v : ConcreteFermion.Sites → ℂ)
+    (hE : E ≠ 0) (hv : v ≠ 0) (he : ReferenceDetuning.Hw d 0 *ᵥ v = (E:ℂ) • v) :
+    ∃ i j : Fin 4, v (Sum.inl i) ≠ 0 ∧ v (Sum.inr j) ≠ 0 ∧
+      UnitaryPillars.LockedRatio (UnitaryPillars.eigenmode E ![v (Sum.inl i),v (Sum.inr j)]) := by
+ have hb := nonzero_energy_both_walls d E v (by exact_mod_cast hE) hv he
+ have hl : ∃ i, v (Sum.inl i) ≠ 0 := by
+  by_contra! h
+  exact hb.1 (funext h)
+ have hr : ∃ j, v (Sum.inr j) ≠ 0 := by
+  by_contra! h
+  exact hb.2 (funext h)
+ obtain ⟨i,hi⟩ := hl
+ obtain ⟨j,hj⟩ := hr
+ exact ⟨i,j,hi,hj,UnitaryPillars.eigenmode_locked _ _⟩
+
+/-- Removing the actual hop leaves a beta rotation on the other wall and
+identity on the zero-detuning reference wall. At pi/|d| the relative sign
+changes for every occupied cross-wall pair. Pure reference modes are exempt. -/
+theorem remove_hop_breaks_relative (d : ℝ) (hd : d ≠ 0)
+    (left right : Fin 4 → ℂ) (i j : Fin 4) (hi : left i ≠ 0) (hj : right j ≠ 0) :
+    ∃ t : ℝ,
+      ((Matrix.fromBlocks (LocalUnitary.rotation ConcreteFermion.beta (-d*t)) 0 0
+        (1 : ConcreteFermion.Spin)) *ᵥ Sum.elim left right) (Sum.inl i) * right j ≠
+      ((Matrix.fromBlocks (LocalUnitary.rotation ConcreteFermion.beta (-d*t)) 0 0
+        (1 : ConcreteFermion.Spin)) *ᵥ Sum.elim left right) (Sum.inr j) * left i := by
+ refine ⟨Real.pi/d, ?_⟩
+ have hp : -d*(Real.pi/d) = -Real.pi := by field_simp
+ have hf : (Matrix.fromBlocks (LocalUnitary.rotation ConcreteFermion.beta
+       (-d*(Real.pi/d))) 0 0 (1 : ConcreteFermion.Spin)) *ᵥ Sum.elim left right =
+       Sum.elim (-left) right := by
+  simp [hp, LocalUnitary.rotation, Matrix.fromBlocks_mulVec, Matrix.neg_mulVec]
+ rw [hf]
+ simp only [Sum.elim_inl, Sum.elim_inr, Pi.neg_apply]
+ intro h
+ apply mul_ne_zero hi hj
+ linear_combination -(1/2:ℂ)*h
+
+/-- A nonzero matrix hop need not couple each spin-polarized state. -/
+theorem hop_has_kernel :
+    DomainWallSpectrum.hop ConcreteFermion.beta ConcreteFermion.gamma ≠ 0 ∧
+    DomainWallSpectrum.hop ConcreteFermion.beta ConcreteFermion.gamma *ᵥ
+      (![0,0,1,0] : Fin 4 → ℂ) = 0 := by
+ constructor
+ · intro h
+   have he := congrFun (congrFun h 2) 0
+   rw [hop_negative_entry] at he
+   norm_num at he
+ · ext i
+   fin_cases i <;>
+     norm_num [DomainWallSpectrum.hop, DomainWallSpectrum.plus, ConcreteFermion.beta,
+       ConcreteFermion.gamma, Matrix.mulVec, Matrix.vecMul, Matrix.mul_apply, dotProduct, Fin.sum_univ_four,
+       Matrix.smul_apply, Matrix.add_apply, Matrix.one_apply]
+
+/-- Removing the hop decoheres a mixed scalar block with unequal drives.
+It does not decohere a pure protected reference state. -/
+theorem scalar_remove_hop_decoheres (d : ℝ) (hd : d ≠ 0) (v : Fin 2 → ℂ)
+    (h0 : v 0 ≠ 0) (h1 : v 1 ≠ 0) :
+    ¬ UnitaryPillars.LockedRatio (UnitaryPillars.uncoupled d 0 v) :=
+ UnitaryPillars.uncoupled_not_locked d 0 hd v h0 h1
+
+/-- An actual split-update execution has exactly conserved amplitude norm.
+No feedback cap, scalar gain choice or measurement cadence is needed. -/
+theorem split_update_norm {X : Type*} [Fintype X] [DecidableEq X]
+    (e : Fin 3 → Equiv.Perm X) (Q : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ)
+    (tau : ℝ) (hq : Q ∈ unitary (Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ))
+    (psi : ℕ → X × ConcreteFermion.Sites → ℂ)
+    (hs : ∀ t, psi (t+1)=SplitUpdate.update e Q tau *ᵥ psi t) :
+    ∀ t, CommonResponse.nsq (psi t)=CommonResponse.nsq (psi 0) :=
+ UnitaryPillars.norm_conserved (fun _ => SplitUpdate.update e Q tau) psi
+   (fun _ => SplitUpdate.update_unitary e Q tau hq) hs
+
+/-- The split walk supplies unitarity in the generic Governor bridge. The
+physical feedback-as-norm identification remains hf. -/
+theorem split_update_governor {E X : Type*} [NormedAddCommGroup E]
+    [Fintype X] [DecidableEq X] (m : PillarNecessity.Model E)
+    (e : Fin 3 → Equiv.Perm X) (Q : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ)
+    (tau : ℝ) (hq : Q ∈ unitary (Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ))
+    (psi : ℕ → X × ConcreteFermion.Sites → ℂ)
+    (hs : ∀ t, psi (t+1)=SplitUpdate.update e Q tau *ᵥ psi t)
+    (hf : ∀ t, (m.trace t).feedback=CommonResponse.nsq (psi t)) :
+    PillarNecessity.Governor m :=
+ UnitaryPillars.feedback_governor m (fun _ => SplitUpdate.update e Q tau) psi
+   (fun _ => SplitUpdate.update_unitary e Q tau hq) hs hf
+
+/-- Allowed forward positions; the adjoint reverse block is separate. -/
+def allowedCrossings : Finset (Fin 3 × Fin 3) :=
+ Finset.univ.filter fun ij => ij.1=ij.2+1
+
+theorem allowed_crossing_count : allowedCrossings.card=3 := by decide +kernel
+
+/-- Governor as removal of forbidden forward events, in NetCost's supplied
+uniform event model. This is a restriction reading, not a derived trial rate. -/
+theorem crossing_removal_cost (baselineEvents : Finset (Fin 3 × Fin 3)) :
+    NetCost.prob (baselineEvents ∩ allowedCrossings) = NetCost.prob baselineEvents -
+      NetCost.prob (baselineEvents \ allowedCrossings) := by
+ have h := NetCost.removal_subtracts (baselineEvents \ allowedCrossings)
+   baselineEvents Finset.sdiff_subset
+ have he : baselineEvents \ (baselineEvents \ allowedCrossings) =
+     baselineEvents ∩ allowedCrossings := by
+  ext x
+  simp only [Finset.mem_sdiff, Finset.mem_inter]
+  tauto
+ rw [he] at h
+ exact h
 
 end PMKAutomaton.SectorPillarsCPG
