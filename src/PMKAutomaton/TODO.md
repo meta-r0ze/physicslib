@@ -1,6 +1,6 @@
 # PMKAutomaton — open work
 
-- Admit the joint reference/charged-sector execution on `SubstrateSchedule`'s fixed 32-service base: service ownership, physical D4-sector/outer-wall/class map, mandatory response, primitive opportunities and tick durations. Derive whether the KA factor word is serial across slots or has an admitted parallel realization; the bare schedule selects neither.
+- Admit the joint labelled stochastic reference/charged-sector execution on `SubstrateSchedule`'s fixed 32-service base: service ownership, physical D4-class/outer-wall/light-operator map, mandatory reference response, primitive opportunities, conditional attempts/reads and tick durations. Identify the primitive two-tick clock in `RootTransferPhase.heat_matches` with that execution before inferring carrier rates. `residual_does_not_fix_ratio` leaves every nonnegative scalar ratio and both positive reciprocal branches at any supplied booking. Derive whether the KA factor word is serial across slots or has an admitted parallel realization; the bare schedule selects neither.
 
 - Derive the reference's owned active services and compulsory read/repair execution on that base. `SubstrateSchedule.reference_fits` only allocates a supplied booking; zero reference-wall beta attempt and zero reserved-read extra price do not determine the other work. Relate the static reference frame to temporal service ownership rather than subtracting its cell overhead as a tick count.
 

@@ -1,3 +1,4 @@
+import PMAction.OtherWallFlipEvent
 import PMAction.ReferenceDetuning
 import PMAction.PersistentBackground
 import PMAction.NativeDetuning
@@ -38,6 +39,15 @@ reserved-frame accounting and cheapest-read pricing still supply no service
 ownership, primitive read count or maintenance cadence. A supplied reference
 booking fits inside the active slots, but that is conditional accounting,
 not a constructed physical reference execution.
+
+The active residual has 32 minus the reference-booked services, with eight
+minus its bookings in each selected class. The eleven idle slots remain
+idle. Service opportunities do not determine primitive attempt probabilities.
+Even after the lazy gap law is imposed on a common clock, every nonnegative
+carrier magnitude ratio has scalar witnesses for the same booking; both
+positive reciprocal branches remain. This does not admit those witnesses as
+physical executions. The missing object is one admitted joint labelled
+stochastic execution of reference and sector on the fixed refresh.
 -/
 noncomputable section
 namespace PMKAutomaton.SubstrateSchedule
@@ -269,5 +279,96 @@ theorem reference_class_eligibility (R : Refresh) (o : Choice) (sector : Fin 2)
  rw [he] at hm
  simp at hm
 
+
+/-! ## Charged-sector residual and the lazy-transfer boundary
+A service reservation removes that many opportunities. It is not itself an
+attempt probability: a serviced channel may execute a lazy identity. The exact
+heat_matches theorem maps TWO primitive transfer ticks to one logarithmic heat
+unit; it does not identify either tick with a KA tick or a substrate slot.
+The common time scale matters for absolute coefficients, although a common
+factor cancels in their ratio.
+
+The single missing object is an admitted joint labelled stochastic execution
+of reference and sector on the forced refresh. It must give ownership,
+D4-class/outer-wall/operator identification, opportunities and their clock,
+conditional primitive attempts and the occupied reference response. Only that
+object could make a residual quota determine the p used in heat_matches.
+-/
+
+def remaining (use : Booking) : Finset Service := Finset.univ \ use
+
+theorem remaining_card (use : Booking) :
+ (remaining use).card=32-use.card := by
+ rw [remaining,Finset.card_sdiff_of_subset (Finset.subset_univ use)]
+ simp [Service,Channels.channel_capacity.1]
+
+/-- The eleven idle slots are not residual active channel opportunities. -/
+theorem residual_slots_split (R : Refresh) (use : Booking) :
+ (Finset.univ \ bookedSlots R use).card=11+(remaining use).card := by
+ rw [reference_frame_residual,remaining_card]
+ have hb := (reference_fits R use).2
+ rw [booked_card] at hb
+ omega
+
+/-- Exact per-class residual: eight minus the reference-owned services for
+an occupied class, zero for the omitted class. No probability is assigned. -/
+theorem class_residual (o : Choice) (sector : Fin 2) (c : Fin 3) (use : Booking) :
+ (classServices o sector c \ use).card+(classServices o sector c ∩ use).card=
+   if c=o sector then 0 else 8 := by
+ rw [Finset.card_sdiff_add_card_inter]
+ exact class_card o sector c
+
+/-- A busy channel census does not by itself require a nonzero attempt. -/
+theorem services_allow_lazy_identity (R : Refresh) {n : Type*}
+ [Fintype n] [DecidableEq n] (e : Equiv.Perm n) :
+ R.active.card=32 ∧ RootTransferPhase.transfer e 0=1 := by
+ refine ⟨(refresh_counts R).1,?_⟩
+ simp [RootTransferPhase.transfer_eq_sum]
+
+/-- Fix any reference booking and positive small-carrier scale. Every
+nonnegative magnitude ratio is still compatible with the scalar lazy law.
+This is not an admission theorem for a physical charged-lepton execution. -/
+theorem residual_does_not_fix_ratio (R : Refresh) (use : Booking)
+ (ratio k : ℝ) (hr : 0≤ratio) (hk : 0<k) :
+ ∃ pK pk : ℝ,0≤pK ∧ pK<1/2 ∧ 0<pk ∧ pk<1/2 ∧
+ (RootTransferPhase.gap pk/2)=k ∧
+ (RootTransferPhase.gap pK/2)/(RootTransferPhase.gap pk/2)=ratio ∧
+ (remaining use).card=32-use.card ∧ (bookedSlots R use).card≤32 := by
+ let pK := OtherWallFlipEvent.attempt (ratio*k)
+ let pk := OtherWallFlipEvent.attempt k
+ have hkr : 0≤ratio*k := mul_nonneg hr hk.le
+ have hbK : 0≤pK ∧ pK<1/2 := by
+  rcases hkr.eq_or_lt with he | he
+  · simp [pK,← he,OtherWallFlipEvent.attempt]
+  · exact ⟨(OtherWallFlipEvent.attempt_range he).1.le,
+      (OtherWallFlipEvent.attempt_range he).2⟩
+ have hbk : 0<pk ∧ pk<1/2 := OtherWallFlipEvent.attempt_range hk
+ have hK : RootTransferPhase.gap pK/2=ratio*k := by
+  have h := OtherWallFlipEvent.attempt_probability (ratio*k)
+  change -RootTransferPhase.gap pK/2= -(ratio*k) at h
+  linarith
+ have hsmall : RootTransferPhase.gap pk/2=k := by
+  have h := OtherWallFlipEvent.attempt_probability k
+  change -RootTransferPhase.gap pk/2= -k at h
+  linarith
+ refine ⟨pK,pk,hbK.1,hbK.2,hbk.1,hbk.2,hsmall,?_,remaining_card use,
+  (reference_fits R use).2⟩
+ rw [hK,hsmall]
+ exact mul_div_cancel_right₀ ratio hk.ne'
+
+/-- In the supplied scalar-rate identification a fixed nonnegative ratio
+is not a unique branch: positive reciprocals are both allowed. -/
+theorem residual_reciprocal_branches (R : Refresh) (use : Booking)
+ (ratio k : ℝ) (hr : 0<ratio) (hk : 0<k) :
+ (∃ pK pk : ℝ,0≤pK ∧ pK<1/2 ∧ 0<pk ∧ pk<1/2 ∧
+ (RootTransferPhase.gap pK/2)/(RootTransferPhase.gap pk/2)=ratio) ∧
+ (∃ pK pk : ℝ,0≤pK ∧ pK<1/2 ∧ 0<pk ∧ pk<1/2 ∧
+ (RootTransferPhase.gap pK/2)/(RootTransferPhase.gap pk/2)=1/ratio) := by
+ constructor
+ · obtain ⟨pK,pk,h0,h1,h2,h3,_,he,_,_⟩ := residual_does_not_fix_ratio R use ratio k hr.le hk
+   exact ⟨pK,pk,h0,h1,h2,h3,he⟩
+ · obtain ⟨pK,pk,h0,h1,h2,h3,_,he,_,_⟩ :=
+     residual_does_not_fix_ratio R use (1/ratio) k (by positivity) hk
+   exact ⟨pK,pk,h0,h1,h2,h3,he⟩
 
 end PMKAutomaton.SubstrateSchedule
