@@ -1,6 +1,6 @@
 # PMKAutomaton — open work
 
-- Derive the charged-lepton and reference rest execution: complete primitive event counts, shared-resource ownership or parallelism, pulse durations, mandatory response and the amplitude-to-count map. `RestSchedule` proves the conditional slot window and no narrowing of carrier ratios from the current uncoupled equations; it does not supply this execution.
+- Admit the joint reference/charged-sector execution on `SubstrateSchedule`'s fixed 32-service base: service ownership, physical D4-sector/outer-wall/class map, mandatory response, primitive opportunities and tick durations. Derive whether the KA factor word is serial across slots or has an admitted parallel realization; the bare schedule selects neither.
 
 - Derive the occupied footprint-to-phase identification and the physical unit calibration in [SCOPE](../../SCOPE.md#named-premises). The first-order charged Economy phase is zero; derive the next-order phase before using it as the electron unit. Keep the exact full-wall and effective singular operators distinct until their bridge is proved.
 

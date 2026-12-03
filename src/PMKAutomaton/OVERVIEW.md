@@ -732,3 +732,18 @@ reference's compulsory response, and a map from its amplitudes to those events.
 Without it the physical admissible ratio set is undetermined. The uncoupled
 mathematical constraints leave the nonnegative family, with a continuous positive interior, not a selected
 value or a finite narrowed interval. No count has been chosen to obtain a ratio.
+
+## Rest execution
+
+Start with the substrate clock postulate's channel serialization and gap-only
+reconstruction, then add reference ownership, then a physical sector update.
+The numerical refresh is fixed within those existing premises. Neither a
+specific active pattern nor a channel-to-primitive execution is thereby selected.
+
+| Layer | Existing or new checked result | What remains free |
+| --- | --- | --- |
+| Forced substrate refresh | `SubstrateSchedule.execution_base`, `forced_refresh`: 43 slots, 32 active channel services, 11 idle, no adjacent idle. `Refresh.label` assigns every service to one active slot. | Active pattern and service ordering; the physical validity of the existing observation/clock premises. |
+| Per-D4-sector channels | `service_card`, `carrier_addresses`, `direction_card`, `class_slots`: two distinct nonzero classes, eight services for each selected class and direction, zero for the omitted class. `GenerationEncoding` supplies the omitted-class pair convention. | Each D4 sector has three possible omitted classes (nine independent pairs of choices across two sectors); input/output names may be exchanged. The coding order selects no physical direction. D4 sectors are not KA outer walls. |
+| Pair symmetry | `pair_relabel`, `choice_count`; existing `GenerationEncoding.pair_types_three`. | All pairs are related by class-label permutations in the count model. This is not an assertion that the interacting clock group preserves every such relabelling. |
+| KA tick versus substrate slots | Existing `RestSchedule.root_factor_inventory`; `SubstrateSchedule.serial_duration`, `serial_rate_bound`. The symmetric tick has 48 root factors before its coin. If each has a distinct unit slot, its duration is at least 48 slots. | Neither that serial admission nor a parallel realization is supplied. No per-factor minimum price or one-slot parallel tick is derived. |
+| Rate conversion | `rate_conversion`: expected work p per KA tick gives 43 p / tau per refresh under a supplied positive tau slots per tick. `timing_free` exposes the unselected clock annotation. | Tau and its physical factor-order/resource realization. Timing metadata alone is not an admitted walk execution. |

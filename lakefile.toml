@@ -70,6 +70,7 @@ globs = [
   "PMKAutomaton.LightSpectrum",
   "PMKAutomaton.CarrierRatio",
   "PMKAutomaton.RestSchedule",
+  "PMKAutomaton.SubstrateSchedule",
   "PMKAutomaton.FlipReadPricing",
   "PMKAutomaton.GradedWalls",
   "PMKAutomaton.WallBridge",
