@@ -16,6 +16,12 @@ Required references, disturbances, viable radii and sharing executions remain
 explicit application inputs. No comparison or per-particle amount is chosen.
 
 The nested-rule split is A: generation ladder (`SectorCapacity`), B: colour
-record (`ColourRecord`), C: mass interface (next). B proves the fibre and
+record (`ColourRecord`), C: mass interface (`MassInterface`). B proves the fibre and
 conditional reference-grid accounting. Decay-rate comparisons do not select
 a retained-cell flag; one-cell storage and its measure remain named inputs.
+
+`MassInterface` gives positive-real amplitude transmission, reserve bounds
+and coherent bounce sums. Zero reserve derives unit coupling under the named
+readout/admissibility model. Resonance can defeat product suppression, and
+scalar-link conjugation does not by itself reverse an impedance. C pricing
+keeps retention weights, legs, coordination work and currency exchange symbolic.

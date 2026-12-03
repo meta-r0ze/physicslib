@@ -1,16 +1,22 @@
 # PMElementaryParticles — open work
 
-1. Subsystem C next (Rule 3): derive the mass-interface transfer law, reflected-load budget, reflection/return series and physical leg count from the admitted ports and paths. Derive its Toll/Protocol costs without targets, and identify the other four pillar mechanisms it needs.
-2. Subsystem B: derive the physical colour-record admission, grid/word/reference placement, uniform-mixture or actual availability law, and retained-cell readout/maintenance execution. Replace the unproved lifetime cutoff with a justified process/observation model; rate ordering alone does not select storage. Derive W and R from actual colour-record dynamics.
-3. Subsystem A: close the existing physical workload, held-cone, multiplicity, budget/floor and common-unit admissions without changing the already proved Rule 1 bounds.
-4. Governor and remaining pillars per subsystem: derive transition restrictions, gain bounds, priced operations and disjoint resource ownership. Open entries in the A/B/C table must not be set to zero by omission.
-5. Assemble A/B/C and all six pillars in one currency with no double-booking, then perform the single comparison round. Do not choose contributions by searching for agreement.
+1. Currency bridge next: derive one exchange account across phase events per refresh, held cells/words, reflected-load handling and node legs. Align physical clocks and retention measures across A/B/C; distinguish expected budgets from pathwise guarantees, provisions from paid draws and shared ownership from duplicate charges.
+2. Assembly next: combine A/B/C and all six pillars with that common currency and admitted physical executions, then make the single comparison. Resolve the remaining inputs below or retain them symbolically; do not choose them by searching for agreement.
+
+## Subsystem C physical inputs still open
+
+- Derive actual source/load impedances and the scalar-link amplitude readout from a microscopic interface. Supply admissibility and justify zero reflected-load reserve when claimed; matching alone selects no VEV scale or dimensional budget conversion.
+- Derive offered Margin funding after committed, retention-weighted record repair. Supply the full repeated-handling budget rather than applying a first-pass reflected-load bound to the entire series.
+- Derive propagation phase, round-trip duration, finite-refresh truncation/cadence, amplitude retention, coherent return factor, first reflected-load price, geometric return/price ratio and physical leg count. A causalCoupling identification is named, not a theorem that amplitudes, squared reflections, prices and legs are identical.
+- Derive the matrix scattering/impedance map for the graded two-wall Hamiltonian and test the detuning-cost versus detuning-amplitude readout. Do not infer product suppression from small interface transmissions; the resonant family refutes it.
+- Test whether scalar-link charge conjugation induces one impedance-orientation reversal. SectorLinks fixes charges only; real complex conjugation does not negate reflection. Keep the up-type skip and generation map open.
+- Derive actual coherence work, removed baseline transitions and their price. Coherent summation alone supplies no Protocol saving or compulsory cost. Admit any remaining Governor transition/gain execution before assembly.
 
 ## Capacity application inputs still open
 
 - Derive the physical one-refresh workload, per-worker interface overhead and tick-level service schedule; identify workers with independent additive phase lines. The ceiling count is a necessary aggregate bound, not a schedule.
 - Derive TierLadder's occupied-cone and unit-pricing premise, variable multiplicities, cone shape and held-event/work/phase bridge. Register counts alone do not select physical occupation.
-- Derive the branch budget and uniform positive per-paid-tier floor in one resource currency. Admit or derive the VEV-scale-to-budget conversion before using the optional unsuppressed-link bound; determine the actual paid-level/tier-label convention.
+- Derive the branch budget and uniform positive per-paid-tier floor in one resource currency. Admit or derive the VEV-scale-to-budget conversion before using the general link-budget or zero-reserve corollary; determine the actual paid-level/tier-label convention.
 - Derive the physical mode and unit calibration for the common event currency without changing the fixed workload/deadline to evade the Capacity inequality.
 - Derive the up-type tier/geometry and conjugate-link relation from the mechanism; defer all formula and data comparisons until assembly.
 

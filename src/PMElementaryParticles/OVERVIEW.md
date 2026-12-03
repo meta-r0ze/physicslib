@@ -657,11 +657,13 @@ deadline restrictions may lower it. If tier zero is the first paid level,
 largest label floor(B/c_min)-1 when that depth is positive, and
 `no_funded_tier` handles zero depth. That indexing convention is explicit.
 
-`UnsuppressedLinkBudget` names the optional y=1 input B=v/sqrt(2), expressed
-in the SAME resource currency. `unsuppressed_link_depth_in_Delta` substitutes
-the existing VEV expression, retaining Delta, the coupling, scale and floor
-symbolically. A VEV energy scale alone does not derive an available branch
-budget or its unit conversion. No numerical tier maximum is asserted.
+`LinkBudgetIdentification` names the general B=y*v/sqrt(2) resource-budget
+bridge. `link_budget_depth_in_Delta` retains the supplied coupling and the
+existing VEV factors symbolically. Unit coupling is now derived in
+`MassInterface.zero_reserve_depth` from admissible zero-reserve matching and
+the named amplitude readout. The positive-real law, zero reserve and the
+dimensional resource conversion remain application inputs. Impedance
+matching alone does not select an absolute VEV scale or a tier maximum.
 
 `provisionEntry` uses `LedgerSigns` with nonnegative expenditure and zero
 saving; `capacity_ledger_value` is named baseline plus provision.
@@ -677,7 +679,7 @@ expenditure, and unused capacity does not create a saving by itself.
 | Cone/work/phase bridge (`hw`, `tier_workload_bridge`) | Occupied cone account is the required sector service demand in the same currency |
 | Multiplicity and shape | Arbitrary supplied copy count and cone norm; no particle-specific assignment |
 | Hierarchy inputs | Branch budget B, uniform floor c_min>0, actual per-level costs and a budget inequality; paid-level/tier-label indexing |
-| `UnsuppressedLinkBudget` (optional) | The y=1 VEV scale is admitted as an available resource budget with its conversion supplied |
+| `LinkBudgetIdentification` | General coupling times VEV/sqrt(2) admitted as a branch budget with its resource conversion; unit coupling requires the separately named zero-reserve matching model |
 | `capacityLedger` baseline/pricing | Named nonnegative reference account and a nonnegative provision; physical expenditure is not inferred from available capacity |
 
 ## Round 2: Map and Margin from retained records
@@ -821,7 +823,7 @@ listed as its main mechanism. Open entries are not zero charges.
 | --- | --- | --- | --- | --- | --- | --- |
 | A: generation ladder / Rule 1 | `SectorCapacity`: conditional loop count, depth and TierLadder footprint | Reference/work ownership still open | Disturbance/viability admission open | Access/interface prices open | Coordination execution open | Physical transition/gain restriction open |
 | B: colour record / Rule 2 | `ColourRecord`: fibre metadata floors and conditional grid register count; phase-price bridge open | Conditional one-cell reservation, parent sharing and fresh-reference bill | `colour_margin`: robust W/R correction under named dynamics; W,R not supplied | Read/access cost open | Record distribution/refresh implementation open | Admitted record-update restriction open |
-| C: mass interface / Rule 3 (next) | Interface budget open | Interface record/ownership open | Reflected-load reserve open | Derive transfer law and leg count | Derive coordination and reflection/return series | Interface restriction/gain open |
+| C: mass interface / Rule 3 | General link-budget depth; positive-real incident/transmitted load budget | Scalar-link charge pattern; physical impedance/record map open | Reserve floor and unused reserve after the paid draw; physical funding open | Convergent reflected-load handling series with symbolic price and leg count | Coherent bounce sum proved; coordination work and actual savings still named | Lossless cavity gain bound proved; physical transition/execution admission open |
 
 ### B: what the record fibres actually require
 
@@ -928,3 +930,144 @@ The phase-event price of a reserved word is a named cost, not the dimensionless
 overhead fraction itself. Primitive ownership, retention/readout execution and
 all common-unit conversions remain explicit. No C contribution, data or
 particle-ledger amount is used in this round.
+
+## C: mass interface from Nested Rule 3
+
+The public entry point is `MassInterface`; its transmission, cavity and ledger
+files share that one namespace. This round derives symbolic constraints,
+not a particle coupling or a numerical partition.
+
+### Transmission, coupling and reserve
+
+`amplitude` is the power-normalized real amplitude
+
+    t = 2*sqrt(Zs*Zl)/(Zs+Zl).
+
+For positive impedances, `amplitude_sq`, `amplitude_bounds` and
+`amplitude_one_iff` prove t^2=transmission, 0<t<=1 and t=1 iff matched.
+`CouplingReadout` names y=t. For a positive incident load and an admissible reflected-load budget,
+`ZeroReserveIdentification` and `zero_reserve_readout` derive matching and
+y=1. Zero reserve is a physical premise, not an automatic Economy choice.
+
+SectorCapacity now uses general `LinkBudgetIdentification` and
+`link_budget_depth*` corollaries. The dimensional equality
+B_branch=y*v/sqrt(2) remains named; the unit-coupling specialization is now
+derived by `zero_reserve_depth`. The hierarchy branch budget and the interface
+reflection reserve are different quantities. This does not derive v or its
+conversion into an available resource budget.
+
+For b=B_reserve/P, `admissible_coupling` gives y>=sqrt(1-b).
+`least_coupling` and `least_attained` prove an attained minimum for 0<=b<1.
+When b>=1 there is no least positive coupling; zero is an unattained infimum
+(`no_least_when_full_reserve`, `full_reserve_infimum`, `realize_coupling`). This is a feasibility
+floor, not an objective selecting it. `reserve_deficit_bound` and
+`vanishing_coupling_reserve` show y->0 forces b->1 IF b<=1. Without that cap,
+`excess_reserve` permits arbitrarily small coupling at constant b>1. In
+general small coupling requires reserve approaching at least full incident
+load, not necessarily a fraction exactly one.
+
+`MarginReserveIdentification` names the available funding AFTER committed
+record correction:
+
+    B_reserve + q*(tau*p*W/R) = offered Margin budget.
+
+`coupling_from_margin` substitutes this expression in the coupling floor.
+The q weight may be identified with B's survival readout using
+`RetentionIdentification`; it is not a lifetime cutoff. All accounts must
+use the same clock and currency, and expectation budgets do not by themselves
+prove pathwise robustness. A provision already spent on correction is not
+also free reserve (`spent_margin_zero_reserve`, `weighted_margin_balance`).
+
+### Coherent bounces, leg prices and the two walls
+
+For real zero-extra-phase round-trip factor x=r1*r2 with |x|<1,
+`coherent_bounces` and `bounce_tsum` prove
+
+    sum_n t1*t2*x^n = t1*t2/(1-x).
+
+Propagation phase, coherence and this return-factor reading are named
+application conditions. These are infinite-return steady-state sums, not an
+execution fitting infinitely many bounces inside one refresh. Round-trip time,
+finite-duration truncation and event-to-refresh cadence remain open.
+`retained_bounces` includes a supplied per-return amplitude-retention weight;
+its relation to record survival probability is a separate identification. `per_leg_series` gives a/(1-a) for 0<=a<1, and
+`L_leg_series` keeps the leg count L symbolic. `SubstrateLegIdentification`
+optionally names a=causalCoupling; the existing bounds then give convergence.
+This does not derive the identification or a physical leg count. An amplitude,
+squared-reflection/load ratio and geometric price are distinct objects.
+
+**Small t1,t2 do not imply product suppression.** `weak_return_error` bounds
+the product approximation only with a small RETURN factor. `resonant_family`
+has t1=t2=epsilon but total amplitude one for any 0<epsilon<=1. A reversed
+interface instead gives epsilon^2/(2-epsilon^2) (`opposite_resonant_family`).
+`passive_cavity` bounds the gain by one under lossless interface normalization;
+it selects neither an occupied mode nor a coordination price.
+
+`TwoWallIdentification` names the actual generator as the existing unit-hop
+cutoff domain-wall Hamiltonian; this normalization is not selected physically. `named_wall_covariance` reuses GradedWalls' symmetry. WallBridge's
+`directed_not_root_member` and generator obstruction still prevent silently
+identifying an arbitrary E8 root family with that local Hamiltonian. A matrix
+scattering/impedance extraction and the physical cavity orientation are missing.
+
+The spectral equation in these cutoff units is the existing lightGap relation
+m*(m+1)=delta^2. `scaled_wall_relation` keeps the positive hop rate R_hop
+symbolic outside those units: m=R_hop*lightGap(delta/R_hop) obeys
+m*(m+R_hop)=delta^2. No physical rate is chosen to make the two models agree.
+`DetuningCostIdentification` names delta^2=effectiveCoupling*linkScale. ONLY
+under this extra test does `named_wall_readout` give m*(m+1)=y*linkScale and
+error |m-y*linkScale| <= (y*linkScale)^2. Scalar cavity amplitudes and the
+Hamiltonian gap are not automatically the same function. No mass, coupling
+value or orientation is chosen to supply that bridge.
+
+### Conjugate link: the test that remains
+
+`reflection_exchange` reverses reflection when source and load swap;
+`transmission_exchange` and `amplitude_exchange` leave transmission unchanged.
+One such reversal changes the cavity denominator from 1-x to 1+x.
+`orientation_difference` gives the exact difference 2*t1*t2*x/(1-x^2).
+
+`real_conjugation_not_reversal` proves that complex conjugation leaves real
+reflection coefficients unchanged; it negates them only at zero reflection.
+SectorLinks' `links_iff_yukawa` fixes the scalar/conjugate CHARGE pattern, not
+impedance orientation or coupling magnitude. `ConjugateOrientationTest` is
+the explicit hypothesis that the up-type link reverses one effective interface.
+`charge_pattern_and_test` states its conditional consequence. The charge
+theorem alone does not distinguish the two real cavity readouts.
+
+### C entries and reserve ownership
+
+`leak_draw_series` prices repeated handling of a supplied first reflected load
+over L legs; `ReflectedPriceIdentification` names its first-pass calibration.
+`priced_load_conservation` retains reflection in the conserved incident ledger;
+handling cost is not erasure. `first_pass_not_full_series` shows that a reserve
+covering one pass need not cover all returns. The full-series draw bound is an
+additional scheduling/pricing budget condition.
+
+`CoordinationPricingIdentification` retains actual coherence work and actual
+removed baseline operations. The geometric sum itself fixes neither price
+nor sign. Protocol provisions add, and only actual baseline savings subtract.
+
+`interfaceLedger` retains the EXACT baseline and entries of either
+SectorCapacity's or ColourRecord's ledger. C adds Toll handling, supplied
+Protocol work/savings and UNUSED Margin reserve. `priced_interface_value`
+proves their contribution is
+
+    retention * exchange * (allocated reserve + coordination - actual savings).
+
+Toll draw plus unused Margin equals the allocated reserve once. Charging both
+Toll and the full reserve would double-book the resource. The named exchange
+rate, retention/readout law, reserve funding, initial load, return ratio, leg
+count, coherence execution and baseline ownership remain physical inputs.
+
+## Tiers vs subsystems
+
+A tier belongs to A's held-capacity geometry and paid depth. B describes the
+colour record; C describes coupling and transfer at the mass interface. A
+subsystem is not a tier, and a tier is not a generation-key identification.
+These constructions do not derive a universal tier/generation correspondence.
+
+The up-type tier skip remains open. The scalar/conjugate charge pattern
+suggests testing `ConjugateOrientationTest`, but neither that hypothesis nor
+any tier assignment is selected from a mass or coupling value. Next derive
+one currency bridge across events, phases, cells and legs; then assemble and
+compare once after the remaining physical inputs are admitted.

@@ -37,9 +37,10 @@ floor(B/c_min) paid levels. It is the exact maximum of the FLOOR-ONLY budget
 model; actual costs/scheduling can permit fewer. If tier zero also costs one
 paid level, its label is depth-1; no level is funded when the bound is zero.
 
-The optional y=1 VEV corollary names B=vev(alpha,scale)/sqrt(2) in this SAME
+The link-budget corollary names B=y*vev(alpha,scale)/sqrt(2) in this SAME
 resource currency. It does not derive a resource budget from an energy scale,
-fix scale or the tier floor, or choose an actual maximum tier. Its formula
+fix coupling, scale or the tier floor, or choose an actual maximum tier.
+MassInterface derives unit coupling from its named zero-reserve interface model. Its formula
 retains Delta and all canonical VEV factors symbolically. No comparison or
 per-particle correction is made in this module.
 -/
@@ -233,31 +234,32 @@ theorem no_funded_tier {budget floor : ℝ} (hb : 0≤budget) (hf : 0<floor)
  rw [hz] at h
  omega
 
-/-- Named input: y=1 sets the unsuppressed scale to v/sqrt(2), and this
+/-- Named dimensional input: the scalar-link scale is y*v/sqrt(2), and this
 quantity is identified with B in the resource/event currency. No conversion
 or available branch budget follows from the VEV formula alone. -/
-def UnsuppressedLinkBudget (budget alpha scale : ℝ) : Prop :=
- budget=PMConstants.ElectroweakE8.vev alpha scale/Real.sqrt 2
+def LinkBudgetIdentification (budget alpha scale coupling : ℝ) : Prop :=
+ budget=coupling*PMConstants.ElectroweakE8.vev alpha scale/Real.sqrt 2
 
-theorem unsuppressed_link_depth {cost : ℕ → ℝ} {floor budget alpha scale : ℝ}
- {depth : ℕ} (hlink : UnsuppressedLinkBudget budget alpha scale)
+theorem link_budget_depth {cost : ℕ → ℝ} {floor budget alpha scale coupling : ℝ}
+ {depth : ℕ} (hlink : LinkBudgetIdentification budget alpha scale coupling)
  (hf : 0<floor) (hc : ∀ i<depth,floor≤cost i)
  (hb : ∑ i ∈ range depth,cost i≤budget) :
- depth≤maxPaidDepth (PMConstants.ElectroweakE8.vev alpha scale/Real.sqrt 2) floor := by
+ depth≤maxPaidDepth (coupling*PMConstants.ElectroweakE8.vev alpha scale/Real.sqrt 2) floor := by
  have hd := depth_le hf hc hb
- simpa only [UnsuppressedLinkBudget] using hlink ▸ hd
+ simpa only [LinkBudgetIdentification] using hlink ▸ hd
 
 /-- The same bound retains Delta symbolically in the EXISTING VEV factors.
 All scale, coupling and per-tier floor inputs remain unselected. -/
-theorem unsuppressed_link_depth_in_Delta {cost : ℕ → ℝ} {floor budget alpha scale : ℝ}
- {depth : ℕ} (hlink : UnsuppressedLinkBudget budget alpha scale)
+theorem link_budget_depth_in_Delta {cost : ℕ → ℝ} {floor budget alpha scale coupling : ℝ}
+ {depth : ℕ} (hlink : LinkBudgetIdentification budget alpha scale coupling)
  (hf : 0<floor) (hc : ∀ i<depth,floor≤cost i)
  (hb : ∑ i ∈ range depth,cost i≤budget) :
- depth≤⌊(((((chi:ℝ)*(Delta:ℝ)^2-((nu:ℝ)+(D:ℝ)*Delta))/alpha)*
-   (1+alpha/PMConstants.ElectroweakE8.effectiveDimension)*
-   (1-PMConstants.ElectroweakE8.bareYukawa/((sigma:ℝ)-chi))*scale/Real.sqrt 2)/floor)⌋₊ := by
- simpa only [maxPaidDepth,PMConstants.ElectroweakE8.vev,PMConstants.ElectroweakE8.vevRatio]
-   using unsuppressed_link_depth hlink hf hc hb
+ depth≤⌊(coupling *
+   ((((chi:ℝ)*(Delta:ℝ)^2-((nu:ℝ)+(D:ℝ)*Delta))/alpha)*
+     (1+alpha/PMConstants.ElectroweakE8.effectiveDimension)*
+     (1-PMConstants.ElectroweakE8.bareYukawa/((sigma:ℝ)-chi))*scale))/Real.sqrt 2/floor⌋₊ := by
+ simpa only [maxPaidDepth,PMConstants.ElectroweakE8.vev,PMConstants.ElectroweakE8.vevRatio,mul_assoc]
+   using link_budget_depth hlink hf hc hb
 
 /-- Positive provision relative to a named baseline; no saving is inferred
 from unused capacity. The paid amount is an explicit pricing input. -/
