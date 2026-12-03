@@ -1,8 +1,9 @@
 # PMSubstrate — open work (todo)
 
-1. Derive the muon terms one at a time from executions with named baselines: independent occupied phase lines, actual spin/Protocol savings, physical sharing/removal for the Map anchor, and distinct leak/return events. A compatible sign is not a mechanism.
-2. Test whether the measured muon residual is one Toll event by deriving its execution and price; the tools/diagnostics comparison is a target, not a premise.
-3. Derive tau, then quark terms with the same grammar. Supply actual additive shared sets/cells before using inclusion-exclusion or Euler counts.
+1. Derive TierLadder: why a tier-n fermion holds its full (n-1)-spatial-dimensional one-period cone, at a held-event unit price, on the F2 side of the unit fork.
+2. Resolve tier 3 / up-type ladder: neither two-dimensional cone is Delta^3; explain the up-family skip and its relation to the conjugate link without changing the target ledger.
+3. Derive the sigma, chi and D occupied-cone multiplicities; register cardinalities alone are not physical occupation.
+4. Derive corrections from Map/Protocol/Toll/Margin executions with named baselines, then test the muon residual as a Toll event; continue with tau and quarks.
 
 - Derive the occupied footprint-to-phase identification and the physical unit calibration in [SCOPE](../../SCOPE.md#named-premises). The first-order charged Economy phase is zero; derive the next-order phase before using it as the electron unit. Keep the exact full-wall and effective singular operators distinct until their bridge is proved.
 

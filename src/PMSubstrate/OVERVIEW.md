@@ -199,3 +199,26 @@ matches. The generic inclusion-exclusion/Euler results require actual shared
 sets/cells before they can supply a particle credit. Values compare with data;
 physical derivations remain open. Tools-only residual targets live in
 `tools/diagnostics/ledger_residuals/`.
+
+## One-period causal cones
+
+`PersistencePremises.causal_cone_card` remains the canonical one-dimensional
+Delta-squared theorem. The adjacent `CausalCones` namespace defines integer
+k-tuples, L1 (diamond) and L-infinity (box) balls, and the event set t<n with
+radius(x)<=t. `mem_ball` and `mem_cone` identify the counted sets.
+`cone_card` sums disjoint time slices; the two-dimensional polynomial identities
+are proved by induction for arbitrary period n, not by enumeration at 43.
+
+| Spatial dimensions | Shape | One-period count | At Delta=43 |
+| --- | --- | --- | ---: |
+| 0 | either | n | 43 |
+| 1 | either (same event set) | n^2 | 1849 |
+| 2 | L1 diamond | (2*n^3+n)/3 | 53019 |
+| 2 | L-infinity box | (4*n^3-n)/3 | 105995 |
+
+`cone_zero`, `cone_one`, `one_dimension_agrees`, `cone_diamond_two`,
+`cone_box_two` and `delta_counts` certify these rows.
+`two_dimensions_not_cube` excludes Delta^3 for both two-dimensional shapes.
+These are geometry theorems, not a proof that a fermion holds the cone or
+pays one event per held site; EP's named `TierLedger.TierLadder` supplies that
+separate F2 Capacity reading.
