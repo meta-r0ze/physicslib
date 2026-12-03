@@ -25,3 +25,10 @@ and coherent bounce sums. Zero reserve derives unit coupling under the named
 readout/admissibility model. Resonance can defeat product suppression, and
 scalar-link conjugation does not by itself reverse an impedance. C pricing
 keeps retention weights, legs, coordination work and currency exchange symbolic.
+
+`SectorCurrency`, `SectorMassReadings` and `SectorLedger` place A/B/C entries
+in tagged event units. The two mass readings agree only under their named
+consistency and mode admissions. Impedance inversion and its small-coupling
+tier limit are proved; no substrate reflector forces the conjugate test.
+All eighteen pillar entries and their physical execution inputs must be
+supplied before assembly and the single comparison in tools/e8p.

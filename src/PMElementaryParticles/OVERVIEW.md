@@ -821,9 +821,9 @@ listed as its main mechanism. Open entries are not zero charges.
 
 | Subsystem / nested rule | Capacity | Map | Margin | Toll | Protocol | Governor |
 | --- | --- | --- | --- | --- | --- | --- |
-| A: generation ladder / Rule 1 | `SectorCapacity`: conditional loop count, depth and TierLadder footprint | Reference/work ownership still open | Disturbance/viability admission open | Access/interface prices open | Coordination execution open | Physical transition/gain restriction open |
-| B: colour record / Rule 2 | `ColourRecord`: fibre metadata floors and conditional grid register count; phase-price bridge open | Conditional one-cell reservation, parent sharing and fresh-reference bill | `colour_margin`: robust W/R correction under named dynamics; W,R not supplied | Read/access cost open | Record distribution/refresh implementation open | Admitted record-update restriction open |
-| C: mass interface / Rule 3 | General link-budget depth; positive-real incident/transmitted load budget | Scalar-link charge pattern; physical impedance/record map open | Reserve floor and unused reserve after the paid draw; physical funding open | Convergent reflected-load handling series with symbolic price and leg count | Coherent bounce sum proved; coordination work and actual savings still named | Lossless cavity gain bound proved; physical transition/execution admission open |
+| A: generation ladder / Rule 1 | `SectorCapacity`: conditional loop count, depth and TierLadder footprint | Reference/work ownership still open | Disturbance/viability admission open | Access/interface prices open | Coordination execution open | `SectorCurrency.A_governor`: paid-depth bound proved; physical transition/gain execution open |
+| B: colour record / Rule 2 | `ColourRecord`: fibre metadata floors and conditional grid register count; phase-price bridge open | Conditional one-cell reservation, parent sharing and fresh-reference bill | `colour_margin`: robust W/R correction under named dynamics; W,R not supplied | Read/access cost open | Record distribution/refresh implementation open | Colour isolation and admitted record-update restriction open |
+| C: mass interface / Rule 3 | General link-budget depth; positive-real incident/transmitted load budget | Scalar-link charge pattern; physical impedance/record map open | Reserve floor and unused reserve after the paid draw; physical funding open | Convergent reflected-load handling series with symbolic price and leg count | Coherent bounce sum proved; coordination work and actual savings still named | `SectorCurrency.C_governor`: y<=1 proved, plus lossless cavity gain bound; physical transition/execution admission open |
 
 ### B: what the record fibres actually require
 
@@ -1068,6 +1068,103 @@ These constructions do not derive a universal tier/generation correspondence.
 
 The up-type tier skip remains open. The scalar/conjugate charge pattern
 suggests testing `ConjugateOrientationTest`, but neither that hypothesis nor
-any tier assignment is selected from a mass or coupling value. Next derive
-one currency bridge across events, phases, cells and legs; then assemble and
+any tier assignment is selected from a mass or coupling value. The tagged currency rules below prepare the common account. Next assemble and
 compare once after the remaining physical inputs are admitted.
+
+
+## One currency across A/B/C
+
+`SectorCurrency` owns unit tags and conversion rules; `SectorMassReadings`
+uses the same namespace for consistency and impedance inversion. `SectorLedger`
+provides the assembly type. The inventory in SectorCurrency's module docstring
+covers the native outputs of all three subsystems. An event is one additive
+radian per refresh by definition. Physical occupation, event pricing and the
+common refresh clock remain named admissions.
+
+| Entry type | Event rule / Lean theorem | Physical input still needed |
+| --- | --- | --- |
+| Principal radians per tick | Delta times phase; `tick_phase_add`, `coherent_phase_currency` reuse massEvents / energy_events | Physical coherent tick and vacuum; positive principal branch for unwrapped energy |
+| Additive radians per refresh | One radian is one event; `refresh_phase_events`, `refresh_phase_add` | Same refresh; this is not principal wrapping of a whole-refresh product |
+| Held cells | cells times alpha inverse; `cell_events`, `natural_cells` reuse cost_oneCell_eq_inverse_coupling | Actual cell occupation and the substrate resource-to-mode identification |
+| Payload fraction f | Delivering P events costs P/f; `payload_provision` gives positive overhead P*(1/f-1) | Uniform payload/time-availability admission and supplied event load |
+| Retained reference weight w | f_w=1-w/RM; `retained_payload_bounds`, `retained_payload_antitone`, `retained_payload_full`; paid cost increases with w | Storage, observation measure and survival readout; no cutoff |
+| Per-leg reflection fraction a | P*a/(1-a) per leg; `reflected_events`, `reflected_provision` | Carried event load, repeated handling, leg count, clock and price calibration |
+| Interface coupling t | t*B events; `coupling_event_reading` | `LinkEventBudget`: B=vevRatio(alpha)/sqrt(2) in event units; no absolute scale selected |
+| Reference maintenance, correction, coordination and savings | Already event-priced native execution, with retention weights if admitted | Actual operations, W/R, event prices, baseline ownership and shared vs independent execution |
+
+`Quantity unit` and `Entry unit` have no implicit cross-unit coercion.
+`eventSum` accepts only event entries. `dimensionless_not_events` proves the
+payload/reflection/coupling tags differ from events. Fractions acquire an
+event load or budget through the named rules. A caller can unpack a number
+and assert a new price; the type system cannot prove that physical assertion.
+Metadata cardinalities alone are not event costs.
+
+### Two mass readings, one event mass
+
+`MassConsistency` names M_A=y*B. In SectorLedger's readiness contract, M_A is
+A's event total including the original baseline once, not an independent
+fitted scalar. `ModeLedgerIdentification` names its equality to the occupied
+mode's canonical massEvents. `same_mass` then equates the two readings, and
+`consistent_coupling` proves y=M_A/B and y<=1 iff M_A<=B for B>0.
+This consistency is not automatic: a held-execution account and a scalar
+interface amplitude have different native constructions. The physical mode,
+clock and price admissions are still needed. `consistent_governor` combines
+this reading with C's bound; A's separate paid-depth bound is `A_governor`.
+
+On the branch 0<rho=Zs/Zl<=1, `invert_amplitude` and `inverse_formula` give
+
+    rho(t) = ((1-sqrt(1-t^2))/t)^2
+           = t^2/(1+sqrt(1-t^2))^2.
+
+`impedance_ratio_error` proves t^2/4 <= rho(t) <= t^2/4+t^4 for 0<t<=1.
+The branch is supplied; transmission alone does not choose a reciprocal
+impedance ratio. For the separately named symbolic leading term M_A=k*Delta^n,
+`tier_consistency` gives rho(n)=rho(k*Delta^n/B). This power law is not a new
+claim that all causal-cone shapes have that count. Let t=k*Delta^n/B and keep
+Delta*t<=1. `tier_ratio_error` proves the explicit bound
+
+    |rho(n+1)/rho(n)-Delta^2| <= 4*Delta^2*(Delta^2+1)*t^2.
+
+`tier_ratio_limit` sends the supplied coupling to zero at fixed Delta. It does
+not send the tier to infinity at a fixed finite budget. All multiplicities,
+workloads, event-to-mode admissions and impedance choices stay symbolic.
+
+### Conjugate test and existing-reflector audit
+
+`conjugate_tier_iff` proves (1+x)/(1-x)=Delta iff
+x=(Delta-1)/(Delta+1)=21/22, under |x|<1. This is `ConjugateTierTest`, a
+condition to test against a mechanism, not a reflector construction.
+`multiplicative_kernel` reuses MassCurrency.kernel_currency: multiplying a
+kernel operator by any scalar leaves the same zero event mass. A multiplicative
+conjugate factor cannot lift the first-generation kernel.
+
+| Existing object searched | Result |
+| --- | --- |
+| Generic ImpedanceMatching reflection / realize | Supplied impedances can realize reflection; no sector impedance selected |
+| PMConstants SurfaceBudget source/load | `existing_surface_not_test` excludes 21/22 for its reflection and its square; no sector identification follows |
+| PMConstants PersistentGain | Reflection depends on the supplied gain and pricing law; no return-factor identification or forced 21/22 |
+| Root/Pin/gauge reflections and clock-plane angles | These are operator/geometric objects, not the scalar round-trip factor; no conversion is present |
+
+**No existing substrate reflection mechanism forcing the test factor was
+found.** MassInterface's real-conjugation obstruction still applies. No
+impedance is constructed by solving backward from this test.
+
+### Assembly and the Governor audit
+
+`SectorLedger` requires all eighteen A/B/C x pillar entries, each with explicit
+`EventSource` provenance for its provision and saving. Native sources are
+already event-priced executions, not dimensionless shortcuts. No default
+zero fills an unknown entry. `capacity_once`, `capacity_baseline` and
+`subsystem_assembly` keep SectorCapacity's baseline and Capacity provision
+once; B and C are marginal accounts. `savings_funded` is an explicit admission
+and `ledger_nonnegative` proves its consequence.
+
+`assembly_requirements` lists the remaining application obligations: held-cone
+occupation; record execution and W/R; colour isolation; interface and conjugate
+execution; common clock and event pricing; disjoint primitive ownership;
+mode-ledger identification; mass consistency; and optional VEV event-budget
+calibration when that readiness contract is used. It is an audit equivalence,
+not a theorem that typed bookkeeping supplies physical persistence. Toll paid
+from C reserve must still leave only unused Margin, as proved in MassInterface.
+A's depth restriction and C's y<=1 are proved Governor constraints. B's isolated
+colour filter is open. No account is evaluated against data in this round.

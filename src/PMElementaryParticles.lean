@@ -47,6 +47,9 @@ import PMElementaryParticles.SectorMap
 import PMElementaryParticles.SectorMargin
 import PMElementaryParticles.ColourRecord
 import PMElementaryParticles.MassInterface
+import PMElementaryParticles.SectorCurrency
+import PMElementaryParticles.SectorMassReadings
+import PMElementaryParticles.SectorLedger
 import PMElementaryParticles.ChannelStatusLedger
 import PMElementaryParticles.CarrierAmplitude
 import PMElementaryParticles.ProtocolDynamics

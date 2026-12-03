@@ -1,7 +1,8 @@
 # PMElementaryParticles — open work
 
-1. Currency bridge next: derive one exchange account across phase events per refresh, held cells/words, reflected-load handling and node legs. Align physical clocks and retention measures across A/B/C; distinguish expected budgets from pathwise guarantees, provisions from paid draws and shared ownership from duplicate charges.
-2. Assembly next: combine A/B/C and all six pillars with that common currency and admitted physical executions, then make the single comparison. Resolve the remaining inputs below or retain them symbolically; do not choose them by searching for agreement.
+1. Assembly round next: supply A/B/C executions in SectorLedger's event-source slots, then make the single comparison in tools/e8p. Keep unknowns symbolic; do not search for values or set missing mechanisms to zero.
+2. Close the physical currency admissions: occupied held cone and mode, common tick/refresh clock, event-priced primitive executions, W/R and reference maintenance, optional VEV-to-event budget calibration, actual sharing and disjoint ownership. The conversion algebra does not prove those admissions.
+3. Derive B colour isolation and test the conjugate-interface mechanism. No existing substrate reflection forces ConjugateTierTest. Preserve the real-conjugation distinction; a multiplicative factor cannot lift an Economy kernel.
 
 ## Subsystem C physical inputs still open
 
