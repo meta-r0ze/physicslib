@@ -1,5 +1,7 @@
 # PMAction — open work
 
+- Derive the physical zero-mode texture frame and its next-order off-diagonal perturbation, including any third-state coupling. Prove an up-rotation error and the charged-current identification before applying `TextureZeroReadout.DownSectorCarriesCabibbo`; resolve whether the aperture is an angle or a sine entry for that readout.
+
 - Resolve the mass-unit fork in SCOPE: admit either the next-order electron phase and single-line conversion, or the occupied independent lines and additive phase account with a one-event electron. Test the unsuppressed-link scale as an alternative physical calibration; preserve the existing ledgers until its conversion is proved.
 
 - Derive whether e and u need an extra carrier factor relative to nu and d (candidates: charge-dependent dressing, wall asymmetry, conjugate link); derive, do not fit. First admit a wall-specific normalized, clocked node-restoring process: `NodeCarriers.wall_asymmetry` prevents inferring one common two-wall carrier law from reference stationarity. No node-law species spectrum is selected yet.

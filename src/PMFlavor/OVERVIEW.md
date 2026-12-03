@@ -201,3 +201,17 @@ internal-axis `ExchangeAxis` counts are in PMConstants. Imports and theorem
 references use those canonical locations. No duplicate PMFlavor sources remain.
 `KronSeries` retains its flavour-specific comparison; generic network identities
 remain in PMAction `KronReduction` and `NodeAmplitude`.
+
+## Conditional texture-zero mass ratio
+
+`TextureZeroReadout.DownSectorCarriesCabibbo` names the additional current
+reading: the down texture-frame angle minus a zero up angle is the literal
+aperture pi/(nu-chi). Under that premise `conditional_ratio` gives the exact
+heavy/light ratio cot(aperture)^2. `msOverMd_bounds` certifies 19.195 to 19.197;
+`Values.msOverMd` is the single export. No mass input enters that enclosure.
+
+The existing CKM convention sets the SIN entry s12 to pi/14. Treating that same
+number as the angle is an extra premise of this comparison; no existing CKM
+value changes. A physical three-state texture, its perturbation and a numerical
+bound on a nonzero up rotation remain open. Economy's determinant zero alone
+does not provide them (`TextureZero.arbitrary_basis_linear`).

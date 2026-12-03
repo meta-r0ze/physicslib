@@ -767,3 +767,17 @@ The Economy first-order zero stays zero (`zero_and_line_capacity`,
 resolutions explicit: a smaller next-order electron unit on one line, or
 multiple additive lines when the electron is one event. Neither is selected.
 The unsuppressed link/VEV scale is a separate unit candidate in SCOPE.
+
+## Texture zero and first-generation mixing
+
+| Result | Lean | Limit |
+| --- | --- | --- |
+| Exact two-state eigenvectors | `TextureZero.eigenvectors`, `hermitian`, `root_data` | H has entries (0,epsilon;epsilon,M), in a supplied zero-mode basis. The light eigenvalue is negative; its physical mass is its magnitude. |
+| Bounded onset | `epsilon_error` | For M>0 and epsilon>=0, 0<=epsilon^2/M-mLight<=epsilon^4/M^3 and 0<=epsilon/M-theta<=2epsilon^3/M^3. A sign rephasing treats negative real epsilon. These are generator energies; phase-event conversion remains `MassCurrency`. |
+| GST | `tangent_mass_ratio`, `inverse_ratio`, `gst_unperturbed_error` | tan(theta)^2=mLight/mHeavy exactly for the perturbed heavy eigenvalue. With unperturbed M the normalized error is at most (epsilon/M)^4. |
+| Three-state block | `three_state_zero`, `three_state_eigenvectors`, `ordered_three_masses`, `transport_frame` | Requires a decoupled spectator and an admitted texture frame. Its ordering is explicit. |
+| Counterexample to determinant-only inference | `arbitrary_basis_linear` | The Hermitian all-ones two-state matrix has determinant zero, but a symmetric off-diagonal epsilon gives eigenvalue -epsilon. Economy's zero alone does not select a GST perturbation. |
+
+The charged-current identification is downstream and conditional. In particular
+`ReferenceWallRotation` proves exact Gram-entry factors; its small-angle hierarchy
+estimate is a prose reading, not a Lean bound selecting a zero up rotation.

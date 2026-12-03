@@ -816,3 +816,12 @@ for the multi-line branch F2, not a derived occupied-line execution. In
 particular its 2*pi label is not an established multiple of the substrate
 `protocolTerm`, and its feedback is not identified with the VEV noise share.
 The hadron/atom electron-unit readings still require SCOPE's calibration.
+
+## Texture-zero bridge
+
+PMAction owns `TextureZero`: exact GST, bounded quadratic light mass and
+cubic angle error, with a decoupled-spectator extension. The KA Economy kernel
+supplies a zero first-order mode; it does not supply the required perturbation
+in that mode's physical current frame. PMFlavor `TextureZeroReadout` supplies
+the explicitly conditional literal-aperture comparison, exported through
+`PMFlavor.Values.msOverMd`. No KA copy of the mass physics is introduced.
