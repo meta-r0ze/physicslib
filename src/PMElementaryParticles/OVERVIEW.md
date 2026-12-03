@@ -275,7 +275,7 @@ in `src` and `tools`; imports through library roots also reach downstream users.
 | Module | What it defines | Downstream importers |
 | --- | --- | --- |
 | `PMElementaryParticles.TierLedger` | Declared protocol tier sets and per-tier mass/decay status. | `PMElementaryParticles`, `PMElementaryParticles.ChannelStatusLedger`, `PMElementaryParticles.GluedExcursions`, `PMHadrons.CompositeStates` |
-| `PMElementaryParticles.LeptonMasses` | Charged-lepton mass formulas and feedback identities in electron units. | `PMAtoms.SpectralMeasure`, `PMElementaryParticles`, `PMElementaryParticles.LeptonLifetime`, `PMElementaryParticles.LineCapacity`, `PMElementaryParticles.MuonLifetime`, `PMElementaryParticles.TauBranching`, `PMElementaryParticles.TauE8`, `PMElementaryParticles.TauLifetime`, `PMElementaryParticles.Values`, `PMHadrons.CompositePhaseSpace`, `PMHadrons.KaonWidth`, `PMHadrons.Particle`, `PMHadrons.PionWidth`, `PMHadrons.SpinFlavour` |
+| `PMElementaryParticles.LeptonMasses` | Charged-lepton legacy formulas and feedback identities. Muon F2 term test (`MuonPillars`) stops at currency/occupation gaps and the negative Map sign; muon remains declared, not derived. | `PMAtoms.SpectralMeasure`, `PMElementaryParticles`, `PMElementaryParticles.LeptonLifetime`, `PMElementaryParticles.LineCapacity`, `PMElementaryParticles.MuonLifetime`, `PMElementaryParticles.MuonPillars`, `PMElementaryParticles.TauBranching`, `PMElementaryParticles.TauE8`, `PMElementaryParticles.TauLifetime`, `PMElementaryParticles.Values`, `PMHadrons.CompositePhaseSpace`, `PMHadrons.KaonWidth`, `PMHadrons.Particle`, `PMHadrons.PionWidth`, `PMHadrons.SpinFlavour` |
 | `PMElementaryParticles.QuarkMasses` | Quark mass formulas and named tier costs in electron units. | `PMAtoms.ShellGaps`, `PMElementaryParticles`, `PMElementaryParticles.CarrierSpecies`, `PMElementaryParticles.Values`, `PMHadrons.MesonMasses` |
 | `PMElementaryParticles.MassScaling` | Contact-width dimensions and fifth-power mass scaling. | `PMElementaryParticles`, `PMElementaryParticles.MuonRate`, `PMElementaryParticles.SubstrateBridge`, `PMElementaryParticles.WeakMatching` |
 | `PMSubstrate.SpeciesFootprints` | Shared declared lepton and quark occupancy footprints. | `PMConstants.StrongRunning`, `PMElementaryParticles.LeptonMasses`, `PMElementaryParticles.LineCapacity`, `PMElementaryParticles.NoGo`, `PMElementaryParticles.QuarkMasses`, `PMElementaryParticles.SpacetimeProgram`, `PMElementaryParticles.Values`, `PMSubstrate` |
@@ -445,3 +445,27 @@ criticality alone. The energy-stability result above likewise retains a
 first-order zero mode under nonnegative final energies. The electron-unit fork
 therefore remains: an admitted next-order deficit effect could supply the
 first-generation phase, but its physical law and calibration are unproved.
+
+## Muon first: F2 pillar test
+
+`MuonPillars` tests the legacy target term by term. It derives no occupied muon
+footprint and changes no value. PMConstants `CarrierDirectionRegister` supplies
+the single canonical direction register; its physical occupation remains an
+admission. The target is never used as a physical premise.
+
+| Step / target | Proved fact | Remaining reading or failure |
+| --- | --- | --- |
+| Capacity sigma*Delta | `occupied_register_count`: whole-register occupation has sigma labels. `width_one_classical`: the sharp width-one workload is Delta turns. `capacity_if_unit_tick_phase`: one radian per tick on each of sigma independent lines would sum to sigma*Delta events. | No muon occupation/independent-line state is selected. Classical turns are not phase events. `width_one_phase_events` gives pi*Delta for the quantum width-one fundamental mode; all sigma such lines give sigma*pi*Delta (`width_one_register_events`). Hence the requested saturation-to-currency step is not derived. |
+| Protocol -2*pi | `full_phase_turn_events` prices a supplied uniformly distributed U(1) phase winding at 2*pi events. `regulator_sign` reuses NetCost removal. | No theorem selects one winding per refresh or a transition set removed by it. A spatial spin-half 2*pi turn gives pi phase events under the same cadence (`spatial_spin_turn_events`, `spatial_turn_is_not_two_pi_events`); `CarrierStatistics.two_pi_rotation` gives -1, not a paid 2*pi phase. |
+| Map -chi | `map_provision_conflict`: no nonnegative provisioning count gives -chi. `legacy_map_is_credit`: the footprint explicitly sets map=-1. `positive_map_shift` certifies that positive provisioning instead shifts the target by 2*chi. | SIGN CONFLICT. No muon boundary/anchor transition-removal mechanism supplies this credit. The sign is not flipped or relabelled by hand. |
+| Toll/Margin alpha(chi+sigma)/(1-alpha) | `feedback_fixed_iff`: unique fixed point of x=(chi+sigma)*alpha+alpha*x. `calibrated_feedback_seed`: the admitted calibrated through-leg services have the existing SectorToll alpha price. `boundary_direction_labels` counts chi+sigma labels. | Identifying those labels with mandatory leak events, fixing the number of legs and admitting the recursive return schedule are readings. Scalar label count and feedback algebra do not select that execution. |
+| Assembly | The sign obstruction already blocks the stated pillar decomposition. | STOP: no derived muon footprint; retain the declared legacy status. This is not a theorem that its arithmetic value is false. |
+| Point-tier check | `point_register_count` is one. `point_unit_definition` retains cost(oneEvent)=1. | A label is not an event. Extending the same per-line tick sweep gives Delta, not one (`point_sweep_not_one`). A point-specific phase/primitive execution and electron calibration remain missing. |
+
+For the feedback alpha is the calibrated THROUGH-event price at unit toll;
+it is not a Hamiltonian carrier amplitude. The chi boundary labels plus sigma
+direction labels are only a possible leak index set, not a derived set of
+seven distinct compulsory events. Sigma already includes boundary directions,
+so physical non-overlap and the additive leak decomposition also need proof. No leak rate or residual is fitted to the target.
+The existing multi-line arithmetic permits F2, but this test does not derive
+the muon or eliminate its named occupation, phase, regulator and leak inputs.

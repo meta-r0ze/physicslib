@@ -433,3 +433,12 @@ The `RequirementTable`, `RequirementComplement`, `BalancedAvailability` modules 
 rate factors and routing constraints do not establish the six lifetime
 mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open)
 for the mechanism missing in each system. No numerical definition changes.
+
+## Carrier direction register
+
+`CarrierDirectionRegister` is the canonical finite geometry moved from
+PMHadrons `StrangeCarrier`: directions=sigma, a point singleton and a whole
+line register, with `directionRegister_card` and `line_register_card`.
+Cardinality is derived from these definitions. Occupied independent lines,
+a particle's tier and its per-refresh phase execution are not selected.
+EP `MuonPillars` uses it without importing the downstream hadron library.

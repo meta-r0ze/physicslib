@@ -196,3 +196,4 @@ import PMConstants.PlanckReadout
 import PMConstants.ExchangeAxis
 import PMConstants.CarrierChannels
 import PMConstants.ProgramClasses
+import PMConstants.CarrierDirectionRegister

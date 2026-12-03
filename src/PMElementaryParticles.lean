@@ -135,3 +135,4 @@ import PMElementaryParticles.KoideSelection
 import PMElementaryParticles.TypedModesBridge
 import PMElementaryParticles.SectorStability
 import PMElementaryParticles.CriticalSpectrum
+import PMElementaryParticles.MuonPillars

@@ -1,5 +1,10 @@
 # PMElementaryParticles — open work
 
+- Resolve the muon F2 term failures (`MuonPillars`): derive its occupied independent lines and phase/turn currency, a per-refresh spin/Protocol schedule with actual suppressed events, the negative Map credit mechanism, and the mandatory leak/return execution. Do not replace a phase budget by classical turn counts or a signed credit by positive provisioning.
+- Next particle: test the tau ledger term by term after recording the muon obstructions, using the legacy value only as a target.
+- Then derive the F1/F2 relation and the point-tier one-event calibration from admitted executions; keep their currencies explicit.
+
+
 - Derive the physical viable/non-viable boundary and stochastic perturbation of the generation loop before selecting eps_loop as a Margin effect. Determinant criticality alone does not force zero metric Margin or a positive deficit.
 - Derive the nonzero singular-mode denominator bound for the admitted deficit path (including complex carrier phases) before upgrading `CriticalLoop.conditional_ratio_error_bound` to a full operator spectrum expansion. Retain the correct raw/normalized gain sign and the non-unit fixed-t product coefficient; derive any large-t approximation separately.
 
