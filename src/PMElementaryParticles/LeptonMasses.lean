@@ -37,7 +37,8 @@ functional over tier ledgers yet). The measured CODATA/PDG comparisons live in
 ## Feedback and pillar checks
 
 The feedback fixed point is certified for the supplied muon loop.
-No theorem derives the choice of that loop, the tau residual, or a common pillar sign rule.
+LedgerSigns derives the baseline-relative sign grammar. No theorem derives the
+choice of this loop, the tau residual or the physical role/baseline of each term.
 The measured residual audit is in the reporter's `LeptonMassPulls` docstring.
 -/
 

@@ -1,17 +1,16 @@
 # PMElementaryParticles — open work
 
-- Resolve the muon F2 term failures (`MuonPillars`): derive its occupied independent lines and phase/turn currency, a per-refresh spin/Protocol schedule with actual suppressed events, the negative Map credit mechanism, and the mandatory leak/return execution. Do not replace a phase budget by classical turn counts or a signed credit by positive provisioning.
-- Next particle: test the tau ledger term by term after recording the muon obstructions, using the legacy value only as a target.
-- Then derive the F1/F2 relation and the point-tier one-event calibration from admitted executions; keep their currencies explicit.
+1. Derive the muon terms one at a time from executions with named baselines: independent occupied phase lines, actual spin/Protocol savings, physical sharing/removal for the Map anchor, and distinct leak/return events. A compatible sign is not a mechanism.
+2. Test whether the measured muon residual is one Toll event by deriving its execution and price; the tools/diagnostics comparison is a target, not a premise.
+3. Derive tau, then quark terms with the same grammar. Supply actual additive shared sets/cells before using inclusion-exclusion or Euler counts.
 
+- Then derive the F1/F2 relation and the point-tier one-event calibration from admitted executions; keep their currencies explicit.
 
 - Derive the physical viable/non-viable boundary and stochastic perturbation of the generation loop before selecting eps_loop as a Margin effect. Determinant criticality alone does not force zero metric Margin or a positive deficit.
 - Derive the nonzero singular-mode denominator bound for the admitted deficit path (including complex carrier phases) before upgrading `CriticalLoop.conditional_ratio_error_bound` to a full operator spectrum expansion. Retain the correct raw/normalized gain sign and the non-unit fixed-t product coefficient; derive any large-t approximation separately.
 
-
 - Derive the admitted light-mode energies/charges and all-many-body thresholds for lifted lightest states (`SectorStability`). Derive which cheaper final attains the nearest gap; do not replace this with a single-particle minimum.
 - Derive the charged-current-only decay operator/selection rule, neutrino thresholds, slow-rate ceiling and spectrum-to-muon/tau lifetime bridge. Q/B/L alone also allow the explicit radiative lower-generation final; branching fractions remain inputs.
-
 
 - Admit the colour-record evolution, viable tolerance and reference-only correction algebra before applying `ColourMap.no_signal_not_persistent`. Connect `GaugeFluctuation`/transport to that evolution; prove all allowed correction signals are colour-invariant, rather than inferring this from the reference stabilizer. Derive singlet Map maintenance and the isolated-colour filter before removing `Catalogue.IsolatedColourPremise`.
 
@@ -25,7 +24,6 @@
 - Derive the first generation's next-order mass beyond the exactly singular first-order Economy operator.
 
 - carriers kappa per (class, wall, type) from the reference background. Derive physical admission of the separate TypedModes factor, the common-incidence light-operator identification, carrier/crossing rates and the per-type pricing/flip law. Shared flip compatibility requires equal cycle products. Derive the internal-read execution, compatible carrier realizations and common non-read bills needed by KA `FlipReadPricing.type_spectrum_selection`; its conditional read minimum does not supply these inputs.
-
 
 The catalogue is conditional on [SCOPE](../../SCOPE.md#named-premises).
 EP consumes [PMAction's amplitude results](../PMAction/TODO.md#amplitude-spectrum-links)

@@ -29,6 +29,8 @@ The Map term fails the provisioning sign test: any nonnegative Map count
 contributes nonnegatively, while the legacy anchor is -chi. The footprint's
 map=-1 is a declared credit. A boundary orientation count is not an event
 removal mechanism for this carrier. No such removal is supplied here.
+LedgerSigns permits baseline-relative sharing and removal credits; this theorem
+only excludes nonnegative provisioning, not every possible Map saving.
 
 The feedback fixed point is unique. Alpha is the calibrated node-through
 price per admitted leg at unit toll. The sum of chi boundary labels and

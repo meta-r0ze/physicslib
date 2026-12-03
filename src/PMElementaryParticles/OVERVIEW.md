@@ -457,9 +457,9 @@ admission. The target is never used as a physical premise.
 | --- | --- | --- |
 | Capacity sigma*Delta | `occupied_register_count`: whole-register occupation has sigma labels. `width_one_classical`: the sharp width-one workload is Delta turns. `capacity_if_unit_tick_phase`: one radian per tick on each of sigma independent lines would sum to sigma*Delta events. | No muon occupation/independent-line state is selected. Classical turns are not phase events. `width_one_phase_events` gives pi*Delta for the quantum width-one fundamental mode; all sigma such lines give sigma*pi*Delta (`width_one_register_events`). Hence the requested saturation-to-currency step is not derived. |
 | Protocol -2*pi | `full_phase_turn_events` prices a supplied uniformly distributed U(1) phase winding at 2*pi events. `regulator_sign` reuses NetCost removal. | No theorem selects one winding per refresh or a transition set removed by it. A spatial spin-half 2*pi turn gives pi phase events under the same cadence (`spatial_spin_turn_events`, `spatial_turn_is_not_two_pi_events`); `CarrierStatistics.two_pi_rotation` gives -1, not a paid 2*pi phase. |
-| Map -chi | `map_provision_conflict`: no nonnegative provisioning count gives -chi. `legacy_map_is_credit`: the footprint explicitly sets map=-1. `positive_map_shift` certifies that positive provisioning instead shifts the target by 2*chi. | SIGN CONFLICT. No muon boundary/anchor transition-removal mechanism supplies this credit. The sign is not flipped or relabelled by hand. |
+| Map -chi | `map_provision_conflict`: no nonnegative provisioning count gives -chi. `legacy_map_is_credit`: the footprint explicitly sets map=-1. `positive_map_shift` certifies that positive provisioning instead shifts the target by 2*chi. | Provision-only conflict. LedgerSigns allows baseline-relative sharing/removal credits, but no physical muon overlap or removed-transition mechanism supplies this credit. |
 | Toll/Margin alpha(chi+sigma)/(1-alpha) | `feedback_fixed_iff`: unique fixed point of x=(chi+sigma)*alpha+alpha*x. `calibrated_feedback_seed`: the admitted calibrated through-leg services have the existing SectorToll alpha price. `boundary_direction_labels` counts chi+sigma labels. | Identifying those labels with mandatory leak events, fixing the number of legs and admitting the recursive return schedule are readings. Scalar label count and feedback algebra do not select that execution. |
-| Assembly | The sign obstruction already blocks the stated pillar decomposition. | STOP: no derived muon footprint; retain the declared legacy status. This is not a theorem that its arithmetic value is false. |
+| Assembly | Nonnegative Map provisioning cannot supply this credit; a sharing/removal baseline has not been constructed. | STOP: no derived muon footprint; retain the declared legacy status. This is not a theorem that its arithmetic value is false. |
 | Point-tier check | `point_register_count` is one. `point_unit_definition` retains cost(oneEvent)=1. | A label is not an event. Extending the same per-line tick sweep gives Delta, not one (`point_sweep_not_one`). A point-specific phase/primitive execution and electron calibration remain missing. |
 
 For the feedback alpha is the calibrated THROUGH-event price at unit toll;
@@ -469,3 +469,75 @@ seven distinct compulsory events. Sigma already includes boundary directions,
 so physical non-overlap and the additive leak decomposition also need proof. No leak rate or residual is fitted to the target.
 The existing multi-line arithmetic permits F2, but this test does not derive
 the muon or eliminate its named occupation, phase, regulator and leak inputs.
+
+## One grammar for the nine legacy ledgers
+
+`PMSubstrate.SpeciesFootprints.Grammar` uses the baseline-relative rule in
+`PersistenceMechanics.LedgerSigns`. Every primitive magnitude is nonnegative
+(`magnitudes_nonnegative`); provisions and leaks add, shared and coordination
+savings subtract. A pillar name alone does not select a role or sign.
+`baselineName` names each declared leading-region reference. `baseline_form`
+proves the common grammar, and `values_unchanged` preserves all nine values exactly.
+These are annotations of declared ledgers, not executions selecting those ledgers.
+
+The table gives proposed physical readings. “No” means that the generic rule
+does not identify the physical pillar, role or baseline. The displayed sign
+follows conditionally from the proposed role, not from the pillar name.
+
+| Particle | Term (canonical name/formula) | Proposed pillar | Role | Sign | Physically assigned by rule? |
+| --- | --- | --- | --- | --- | --- |
+| electron | `unit`: `1` | Unit definition | provision | + | No |
+| muon | `sweep`: `Lepton.muonSweep` | Capacity | provision | + | No |
+| muon | `anchor`: `Lepton.muonAnchor` | Map | shared-saving | − | No |
+| muon | `spinLag`: `Lepton.muonSpinLag` | Protocol | coordination-saving | − | No |
+| muon | `feedback`: `Lepton.muonFeedback` | Toll/Margin unresolved | leak | + | No |
+| tau | `boundary`: `Lepton.tauBoundary` | Capacity | provision | + | No |
+| tau | `coreLatency`: `Lepton.tauCoreLatency` | Protocol | coordination-saving | − | No |
+| tau | `spacetimeAnchor`: `(D:ℝ)` | Map | shared-saving | − | No |
+| tau | `boundaryAnchor`: `(chi:ℝ)` | Map | shared-saving | − | No |
+| up | `anchorEta`: `Quark.anchorPoint/Quark.η` | Capacity | provision | + | No |
+| down | `anchorEta`: `Quark.anchorPoint/Quark.η` | Capacity | provision | + | No |
+| down | `symmetryEta`: `Quark.symWeight/Quark.η` | Map | provision | + | No |
+| strange | `anchorEta`: `Quark.anchorLine/Quark.η` | Capacity | provision | + | No |
+| strange | `dragEta`: `Quark.dragSym/Quark.η` | Protocol | provision | + | No |
+| charm | `anchorDilutedEta`: `Quark.anchorArea/(Quark.η*Quark.colourDim)` | Capacity | provision | + | No |
+| bottom | `anchorEta`: `Quark.anchorArea/Quark.η` | Capacity | provision | + | No |
+| bottom | `latencyEta`: `Quark.latencyTerm/Quark.η` | Toll | leak | + | No |
+| top | `volume`: `Quark.anchorVolume` | Capacity | provision | + | No |
+| top | `capLeak`: `Quark.capLeakTerm` | Capacity | leak | + | No |
+
+**Exception count:** 19 physical terms, 19 unproved physical assignments, and
+zero algebraic sign incompatibilities after the declared roles are supplied
+(`exception_counts`, `baseline_form`, `magnitudes_nonnegative`). This does not
+prove those roles occur in a persistent particle. In particular, strange
+coordination is a proposed expenditure, whereas a muon spin credit would need
+actual coordination savings. Feedback has no selected Toll/Margin allocation.
+
+Twelve implementation pieces remain in the original `Footprint.residual`.
+`residuals_exact` proves this list exhausts that field; fractional region
+remainders are accounting splits, not additional physical mechanisms:
+
+| Particle | Retained residual pieces |
+| --- | --- |
+| electron | none |
+| muon | negative spin lag; positive feedback |
+| tau | negative spacetime anchor |
+| up | fractional point/eta leading term |
+| down | fractional point/eta term; symmetry/eta |
+| strange | fractional line/eta term; drag/eta |
+| charm | fractional colour-diluted area/eta term |
+| bottom | fractional area/eta term; latency/eta |
+| top | fractional combined volume plus capacity-leak term |
+
+No residual term is promoted to a physical pillar field without a mechanism.
+The original footprint representation and all values remain unchanged.
+The generic finite inclusion-exclusion and Euler-count theorems justify savings
+only after actual shared sets or cells and their additive cost are supplied.
+They do not select a muon cell complex or derive its anchor credit.
+
+The tier pattern is an observation: charged leptons progress point, line, area;
+the down family has leading powers Delta^0, Delta^1, Delta^2. The up family
+skips the line (powers 0, 2, 3), with a top volume term. Coefficients, eta
+overhead, colour dilution and corrections prevent a universal generation
+exponent theorem. Residual comparisons are tools-only targets in
+`tools/diagnostics/ledger_residuals/`; they do not certify a mechanism.

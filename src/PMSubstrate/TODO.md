@@ -1,5 +1,9 @@
 # PMSubstrate — open work (todo)
 
+1. Derive the muon terms one at a time from executions with named baselines: independent occupied phase lines, actual spin/Protocol savings, physical sharing/removal for the Map anchor, and distinct leak/return events. A compatible sign is not a mechanism.
+2. Test whether the measured muon residual is one Toll event by deriving its execution and price; the tools/diagnostics comparison is a target, not a premise.
+3. Derive tau, then quark terms with the same grammar. Supply actual additive shared sets/cells before using inclusion-exclusion or Euler counts.
+
 - Derive the occupied footprint-to-phase identification and the physical unit calibration in [SCOPE](../../SCOPE.md#named-premises). The first-order charged Economy phase is zero; derive the next-order phase before using it as the electron unit. Keep the exact full-wall and effective singular operators distinct until their bridge is proved.
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
@@ -28,7 +32,6 @@ measured coupling.
 Specify the microscopic vacuum state, update, probe and physical operator sectors without
 mentioning E8, 43, the six-term expression or the target decimal. Then require each
 selection theorem to rule out alternatives within that explicitly stated class.
-
 
 The alternative routes and necessity tests are in `PMSubstrate/Research/`.
 

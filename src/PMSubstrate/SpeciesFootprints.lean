@@ -1,3 +1,5 @@
+import PersistenceMechanics.LedgerSigns
+import PersistenceMechanics.Requirements
 import PMSubstrate.OccupancyCost
 import PMSubstrate.E8Values
 
@@ -205,5 +207,157 @@ theorem top_ledger : top = anchorVolume + capLeakTerm := by
   simp [top, topFootprint, cost]
 
 end Quark
+
+
+namespace Grammar
+open PersistenceMechanics
+open LedgerSigns
+
+/-! Tags below are EXPLICIT LEGACY READINGS, not a mechanism derived from a
+sign. The generic rule validates a sign after a role is identified. It does
+not decide whether an anchor is shared, whether spin removes transitions,
+or which pillar pays a region/latency/noise cost. No unsupported real charge
+is moved out of residual merely to give it a pillar label. -/
+
+inductive Fermion | electron | muon | tau | up | down | strange | charm | bottom | top
+ deriving DecidableEq, Repr
+
+structure Term where
+ name : String
+ proposedPillar : Option Requirements.Pillar
+ role : LedgerSigns.Role
+ amount : ℝ
+ mechanismCertified : Bool := false
+
+def Term.value (t : Term) : ℝ := t.role.signed t.amount
+
+def terms : Fermion → List Term
+ | .electron => [⟨"unit",none,.provision,1,false⟩]
+ | .muon => [⟨"sweep",some .capacity,.provision,Lepton.muonSweep,false⟩, ⟨"anchor",some .map,.sharedSaving,Lepton.muonAnchor,false⟩, ⟨"spinLag",some .protocol,.coordinationSaving,Lepton.muonSpinLag,false⟩, ⟨"feedback",none,.leak,Lepton.muonFeedback,false⟩]
+ | .tau => [⟨"boundary",some .capacity,.provision,Lepton.tauBoundary,false⟩, ⟨"coreLatency",some .protocol,.coordinationSaving,Lepton.tauCoreLatency,false⟩, ⟨"spacetimeAnchor",some .map,.sharedSaving,(D:ℝ),false⟩, ⟨"boundaryAnchor",some .map,.sharedSaving,(chi:ℝ),false⟩]
+ | .up => [⟨"anchorEta",some .capacity,.provision,Quark.anchorPoint/Quark.η,false⟩]
+ | .down => [⟨"anchorEta",some .capacity,.provision,Quark.anchorPoint/Quark.η,false⟩, ⟨"symmetryEta",some .map,.provision,Quark.symWeight/Quark.η,false⟩]
+ | .strange => [⟨"anchorEta",some .capacity,.provision,Quark.anchorLine/Quark.η,false⟩, ⟨"dragEta",some .protocol,.provision,Quark.dragSym/Quark.η,false⟩]
+ | .charm => [⟨"anchorDilutedEta",some .capacity,.provision,Quark.anchorArea/(Quark.η*Quark.colourDim),false⟩]
+ | .bottom => [⟨"anchorEta",some .capacity,.provision,Quark.anchorArea/Quark.η,false⟩, ⟨"latencyEta",some .toll,.leak,Quark.latencyTerm/Quark.η,false⟩]
+ | .top => [⟨"volume",some .capacity,.provision,Quark.anchorVolume,false⟩, ⟨"capLeak",some .capacity,.leak,Quark.capLeakTerm,false⟩]
+
+def particles : List Fermion := [.electron,.muon,.tau,.up,.down,.strange,.charm,.bottom,.top]
+
+def annotatedCost (p : Fermion) : ℝ := ((terms p).map Term.value).sum
+
+/-- Named DECLARED region reference; physical baseline admission is open. -/
+def baselineName : Fermion → String
+ | .electron => "one-event unit reference"
+ | .muon => "full line sweep reference"
+ | .tau => "full areal boundary reference"
+ | .up | .down => "point anchor with eta overhead"
+ | .strange => "line anchor with eta overhead"
+ | .charm => "colour-diluted area anchor with eta overhead"
+ | .bottom => "area anchor with eta overhead"
+ | .top => "volume anchor reference"
+
+def baselineAmount (p : Fermion) : ℝ := ((terms p).head?.getD ⟨"empty",none,.provision,0,false⟩).amount
+
+def provisionAmount (t : Term) : ℝ := match t.role with
+ | .provision | .leak => t.amount
+ | _ => 0
+
+def savingAmount (t : Term) : ℝ := match t.role with
+ | .sharedSaving | .coordinationSaving => t.amount
+ | _ => 0
+
+/-- Every declared account has the same baseline+provisions-savings grammar.
+Its baseline/role choices are declared tags, not derived particle mechanisms. -/
+theorem baseline_form (p : Fermion) : annotatedCost p = baselineAmount p +
+    (((terms p).tail.map provisionAmount).sum) - (((terms p).tail.map savingAmount).sum) := by
+ cases p <;> simp [annotatedCost,baselineAmount,terms,provisionAmount,savingAmount,
+   Term.value,LedgerSigns.Role.signed] <;> ring
+
+def legacyCost : Fermion → ℝ
+ | .electron => OccupancyCost.cost {events := 1}
+ | .muon => Lepton.muon
+ | .tau => Lepton.tau
+ | .up => Quark.up
+ | .down => Quark.down
+ | .strange => Quark.strange
+ | .charm => Quark.charm
+ | .bottom => Quark.bottom
+ | .top => Quark.top
+
+/-- Exact preservation for all nine declared values. These equalities do not
+turn the proposed pillar/role tags into physical mechanism certificates. -/
+theorem values_unchanged (p : Fermion) : annotatedCost p=legacyCost p := by
+ cases p <;>
+   simp [annotatedCost,legacyCost,terms,Term.value,LedgerSigns.Role.signed,
+     Lepton.muon_ledger,Lepton.tau_ledger,Quark.up_ledger,Quark.down_ledger,
+     Quark.strange_ledger,Quark.charm_ledger,Quark.bottom_ledger,Quark.top_ledger,
+     Lepton.muonSweep,Lepton.muonAnchor,Lepton.muonSpinLag,Lepton.muonFeedback,
+     Lepton.tauBoundary,Lepton.tauCoreLatency,OccupancyCost.cost_oneEvent,add_div] <;> ring
+
+/-- Every magnitude is nonnegative; signs are comparisons, not negative
+primitive expenditure. Roles/pillars still need the physical baseline. -/
+theorem magnitudes_nonnegative (p : Fermion) : ∀ t∈terms p, 0≤t.amount := by
+ have hα := causalCoupling_bounds.1
+ have hd : 0<1-causalCoupling := sub_pos.mpr causalCoupling_bounds.2
+ cases p <;>
+   norm_num [terms,Lepton.muonSweep,Lepton.muonAnchor,Lepton.muonSpinLag,
+     Lepton.muonFeedback,Lepton.tauBoundary,Lepton.tauCoreLatency,
+     Quark.anchorPoint,Quark.anchorLine,Quark.anchorArea,Quark.anchorVolume,
+     Quark.η,Quark.symWeight,Quark.dragSym,Quark.colourDim,Quark.latencyTerm,
+     Quark.latencyRatio,Quark.capLeakTerm,Quark.capLeak,D_eq,Delta_eq,sigma_eq,
+     chi_eq,overhead_eq]
+ repeat' constructor
+ all_goals positivity
+
+/-- Twelve implementation residual pieces remain unassigned to mechanisms.
+Fractional leading remainders are accounting splits, not new physical costs. -/
+def legacyFootprint : Fermion → Footprint
+ | .electron => {events := 1}
+ | .muon => Lepton.muonFootprint
+ | .tau => Lepton.tauFootprint
+ | .up => Quark.upFootprint
+ | .down => Quark.downFootprint
+ | .strange => Quark.strangeFootprint
+ | .charm => Quark.charmFootprint
+ | .bottom => Quark.bottomFootprint
+ | .top => Quark.topFootprint
+
+def leadingFraction (x : ℝ) : ℝ := x-(⌊x⌋₊:ℝ)
+
+def residualPieces : Fermion → List (String × ℝ)
+ | .electron => []
+ | .muon => [("muon.spinLag",-Lepton.muonSpinLag),("muon.feedback",Lepton.muonFeedback)]
+ | .tau => [("tau.spacetimeAnchor",-(D:ℝ))]
+ | .up => [("up.leadingFraction",leadingFraction (Quark.anchorPoint/Quark.η))]
+ | .down => [("down.leadingFraction",leadingFraction (Quark.anchorPoint/Quark.η)),
+     ("down.symmetryEta",Quark.symWeight/Quark.η)]
+ | .strange => [("strange.leadingFraction",leadingFraction (Quark.anchorLine/Quark.η)),
+     ("strange.dragEta",Quark.dragSym/Quark.η)]
+ | .charm => [("charm.leadingFraction",leadingFraction (Quark.anchorArea/(Quark.η*Quark.colourDim)))]
+ | .bottom => [("bottom.leadingFraction",leadingFraction (Quark.anchorArea/Quark.η)),
+     ("bottom.latencyEta",Quark.latencyTerm/Quark.η)]
+ | .top => [("top.combinedLeadingFraction",leadingFraction (Quark.anchorVolume+Quark.capLeakTerm))]
+
+/-- The retained pieces exactly exhaust each original implementation residual. -/
+theorem residuals_exact (p : Fermion) : (legacyFootprint p).residual=
+    ((residualPieces p).map Prod.snd).sum := by
+ cases p <;>
+   dsimp only [legacyFootprint,residualPieces,leadingFraction,Lepton.muonFootprint,
+     Lepton.tauFootprint,Quark.upFootprint,Quark.downFootprint,Quark.strangeFootprint,
+     Quark.charmFootprint,Quark.bottomFootprint,Quark.topFootprint,
+     List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
+ all_goals simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,add_zero]
+
+def residualExceptions : List String := (particles.flatMap residualPieces).map Prod.fst
+
+def mechanismExceptions : ℕ :=
+ ((particles.flatMap terms).filter fun t => !t.mechanismCertified).length
+
+theorem exception_counts :
+    (particles.flatMap terms).length=19 ∧ mechanismExceptions=19 ∧
+      residualExceptions.length=12 := by decide +kernel
+
+end Grammar
 
 end PMSubstrate.SpeciesFootprints
