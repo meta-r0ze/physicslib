@@ -161,3 +161,11 @@ Values as e8p reports them (`tools/e8p/e8p_output.txt`); a `σ` is a comparison,
 
 The tau channel inventory takes its electronic branching fraction as an argument.
 `ParticleChannels.tauTotalRate` passes that input to EP; it defines no measured branch.
+
+## Six-pillar presence audit
+
+The `MesonMasses`, `TollGovernor`, `CompositeMasses`, `Occupancy` modules do not yet instantiate
+`PersistenceMechanics.PillarNecessity.Model` with their own dynamics. Named ledger terms,
+rate factors and routing constraints do not establish the six lifetime
+mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open)
+for the mechanism missing in each system. No numerical definition changes.

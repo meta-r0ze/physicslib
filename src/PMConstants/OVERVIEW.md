@@ -425,3 +425,11 @@ sources. The sixteen-channel axis/sign readout and weak/colour/hypercharge
 invisibility tests can now feed KA without a reverse paper import. These
 internal gauge tests leave fifteen labels; they do not exhaust the typed
 spacetime/key observables or prove isolated-colour confinement.
+
+## Six-pillar presence audit
+
+The `RequirementTable`, `RequirementComplement`, `BalancedAvailability` modules do not yet instantiate
+`PersistenceMechanics.PillarNecessity.Model` with their own dynamics. Named ledger terms,
+rate factors and routing constraints do not establish the six lifetime
+mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open)
+for the mechanism missing in each system. No numerical definition changes.

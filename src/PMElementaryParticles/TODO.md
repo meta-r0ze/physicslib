@@ -57,3 +57,14 @@ and the [node-machine interface](../PMKAutomaton/TODO.md#node-machine-roadmap).
 - Select the vacuum-relative energy basis and reference unit; the half-gap equality remains conditional (`AlignedRestPhase.half_gap_error`, `half_gap_match`).
 - Compare identified spectra with data using the shared positive tick-duration input; comparison ledgers are not spectrum derivations (`RestPhaseBridge.frame_kac_error`, `PMSubstrate.ClockScale.TickDuration`, `SpeciesFootprints`).
 - Identify interacting colour-composite sectors through their spectra; isolated quark components are not particles (`ConfinedWalk.cube_axisStep_unitary`, `RootCollisionCharge`).
+
+## Six-pillar necessity: execution bridges still open
+
+Instantiate `PersistenceMechanics.PillarNecessity.Model` from the system's own
+execution and prove its scoped `Persists` before using `six_necessary`. The
+audit found no complete instance in the modules below. These are missing
+mechanisms to derive, not additional premises or changes to numerical values.
+
+| System | Existing object | Open mechanism |
+| --- | --- | --- |
+| `DecayLaw` | `ticks_exact`, `ticks_are_survive`: homogeneous scalar survival probabilities; `rate_eq_pillars`: rate factorization. | Map and Margin: no corrected identity record or robust viable set. Positive rate factors do not instantiate reserve Capacity, replica Protocol, duration-floor Toll or feedback Governor. A finite decay lifetime is not generic infinite viable persistence. |

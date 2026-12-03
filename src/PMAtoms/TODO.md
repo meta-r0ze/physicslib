@@ -40,3 +40,17 @@ stable, `NuclearRegime`/`PersistenceSelection`) is a comparison, not a result.
 - Choose the alpha-attempt clock convention (capacity vs nested).
 
 - Calibrate the shared physical root-tick duration; the legacy E8Tick value counts whole 43-update blocks (`ClockScale.TickDuration`, `E8Tick`).
+
+## Six-pillar necessity: execution bridges still open
+
+Instantiate `PersistenceMechanics.PillarNecessity.Model` from the system's own
+execution and prove its scoped `Persists` before using `six_necessary`. The
+audit found no complete instance in the modules below. These are missing
+mechanisms to derive, not additional premises or changes to numerical values.
+
+| System | Existing object | Open mechanism |
+| --- | --- | --- |
+| `DecayInstantiation` | `betaPillarChannel`, `alphaPillarChannel`, `fissionPillarChannel`: rate-preserving template assignments. | Map: overlap/hindrance factors are not a corrected drifting record. Margin: yield weights are not distance to a non-viable set. Capacity, Protocol, Toll and Governor also require execution mechanisms, not their named scalar slots. |
+| `ShellSystem` | `orbital_capacity`, `protocol_deterministic`, shell/emission/background identities. | Margin: background coefficient is not a robust viable distance. Map: shell boundary is not reference-relative record correction. Ordered orbitals do not give replica Protocol; resource, duration-floor and feedback evolutions remain open. |
+| `System` | Unified level, mass, charge and binding dispatch. | Map and Margin: no record/reference dynamics or admitted viable set. The static sum type supplies no reserve, replica, duration-floor or feedback execution. |
+| `SystemTower` | `LevelBudget`, footprints and additive binding-budget identities. | Capacity: no reserve/intake/demand trajectory. Supplied binding amounts do not establish Margin, corrected-record Map, exchanging Protocol, duration-floor Toll or feedback Governor. |

@@ -245,3 +245,11 @@ The fraction is not a lifetime. It multiplies the unknown `β·c0`. The old `3³
 ### Decay labels
 
 `prediction`: an E8 value before comparison. `candidate`: an E8 form that data support. `calibrated`: uses a measured reference. `structural`: a channel or identity only. `blocked`: a missing E8 input.
+
+## Six-pillar presence audit
+
+The `DecayInstantiation`, `ShellSystem`, `System`, `SystemTower` modules do not yet instantiate
+`PersistenceMechanics.PillarNecessity.Model` with their own dynamics. Named ledger terms,
+rate factors and routing constraints do not establish the six lifetime
+mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open)
+for the mechanism missing in each system. No numerical definition changes.

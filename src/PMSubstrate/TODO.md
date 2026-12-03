@@ -41,3 +41,15 @@ The alternative routes and necessity tests are in `PMSubstrate/Research/`.
 ## Physical clock calibration
 
 - Derive or externally calibrate the physical root-update duration; Delta fixes a count, not kappa (`ClockScale.TickDuration`; [SCOPE](../../SCOPE.md#named-premises)).
+
+## Six-pillar necessity: execution bridges still open
+
+Instantiate `PersistenceMechanics.PillarNecessity.Model` from the system's own
+execution and prove its scoped `Persists` before using `six_necessary`. The
+audit found no complete instance in the modules below. These are missing
+mechanisms to derive, not additional premises or changes to numerical values.
+
+| System | Existing object | Open mechanism |
+| --- | --- | --- |
+| `Impedance` | `impedance`: signed sum of six scalar terms. | Capacity: no reserve/intake/demand trajectory. Margin, corrected-record Map, exchanging Protocol, duration-floor Toll and feedback Governor are not supplied by the scalar sum. Unit weights remain a model definition. |
+| `RequirementMap` | `geometric_reading`: finite cost levels and bijective update; `consequence_holds`: substrate consequences. | Map: no record with positive drift and reference repair. Margin: no robust viable boundary. The requirements instance is not the combined six-mechanism lifetime model; resource, replica, duration-floor and feedback dynamics remain to be identified. |

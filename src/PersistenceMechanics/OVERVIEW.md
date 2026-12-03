@@ -96,3 +96,21 @@ queue hypotheses for the canonical zero-drift and service-balance proofs.
 A mean traffic rate alone gives no deadline guarantee. The clock-gap rule,
 constant arrival model and one-unit update capacity are explicit premises.
 Applications must derive the actual threat, deadline, required work and toll.
+
+## Six-pillar presence audit
+
+The `DecayChannel` module does not yet instantiate
+`PersistenceMechanics.PillarNecessity.Model` with its own dynamics. Named ledger terms,
+rate factors and routing constraints do not establish the six lifetime
+mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open)
+for the mechanism missing in each system. No numerical definition changes.
+
+The application audit covers PMSubstrate Impedance/RequirementMap; EP DecayLaw;
+PMHadrons MesonMasses/TollGovernor/CompositeMasses/Occupancy; PMAtoms
+DecayInstantiation/ShellSystem/System/SystemTower; and PMConstants
+RequirementTable/RequirementComplement/BalancedAvailability, as well as the
+generic DecayChannel. None supplies the complete admitted model yet. Each
+owning library's TODO records its mechanisms to derive. In particular, a Toll
+price or transition weight is not the uniform duration floor in this model;
+a cycle credit is not its feedback recurrence. `six_necessary` is presence
+necessity within its model class, not a derivation of six numerical weights.

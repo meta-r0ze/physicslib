@@ -19,3 +19,14 @@ maintenance rate when there are no arrivals, or identify phase with cost.
 ## Six-pillar applications
 
 - Admit a physical disturbance class and identify each state component and viable boundary before applying `PillarNecessity.six_necessary`. Extend necessity beyond this model class if needed; trajectory survival alone does not supply robust Margin, and one non-Zeno history does not force a uniform Toll floor.
+
+## Six-pillar necessity: execution bridges still open
+
+Instantiate `PersistenceMechanics.PillarNecessity.Model` from the system's own
+execution and prove its scoped `Persists` before using `six_necessary`. The
+audit found no complete instance in the modules below. These are missing
+mechanisms to derive, not additional premises or changes to numerical values.
+
+| System | Existing object | Open mechanism |
+| --- | --- | --- |
+| `DecayChannel` | `DecayChannel`, `rate_pos`: six scalar factors and a supplied exponential law. | Map: no drifting record, reference correction or admitted disturbance; Margin: no viable set. Capacity reserve, replica Protocol, duration-floor Toll and feedback Governor are also uninstantiated. |

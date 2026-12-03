@@ -168,3 +168,11 @@ the old source is deleted. `PillarNecessity.six_necessary` combines them under
 one explicit robust discrete model. `MinimumMargin` and the substrate clock
 applications import that upstream module. No substrate postulate is a premise
 of the generic necessity result.
+
+## Six-pillar presence audit
+
+The `Impedance`, `RequirementMap` modules do not yet instantiate
+`PersistenceMechanics.PillarNecessity.Model` with their own dynamics. Named ledger terms,
+rate factors and routing constraints do not establish the six lifetime
+mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open)
+for the mechanism missing in each system. No numerical definition changes.

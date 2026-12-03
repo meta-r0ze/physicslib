@@ -389,3 +389,11 @@ does not force all readouts to be colour-blind (`stabilizer_not_readout_blind`);
 Gauge fluctuations and transport do not yet supply the typed record evolution,
 allowed corrections and viable tolerance. Thus the isolated-colour premise and
 the survivor table above are retained. No nine-label physical count is proved.
+
+## Six-pillar presence audit
+
+The `DecayLaw` module does not yet instantiate
+`PersistenceMechanics.PillarNecessity.Model` with its own dynamics. Named ledger terms,
+rate factors and routing constraints do not establish the six lifetime
+mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open)
+for the mechanism missing in each system. No numerical definition changes.
