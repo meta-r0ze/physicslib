@@ -64,3 +64,4 @@ import PMKAutomaton.NodeCarriers
 import PMKAutomaton.SectorPillars
 import PMKAutomaton.ColourMap
 import PMKAutomaton.SectorPillarsCPG
+import PMKAutomaton.SectorToll

@@ -807,7 +807,7 @@ asserted. Stage 1 contains survival predicates only, with no mass assignment.
 | Capacity | Principal rest-phase demand <= line intake piDelta per refresh | `SectorPillarsCPG.capacity_is_generic`, `principal_mode_capacity`, `wall_light_capacity`, `effective_light_capacity`, `excess_needs_lines` | Derived phase-budget inequality. `capacity_sustains_mode` sustains a reserve under the stated balance recurrence; actual resource execution and occupied/additive lines remain inputs. | 1 |
 | Protocol | Unitary relative-phase locking of occupied wall components | `SectorPillarsCPG.nonzero_energy_both_walls`, `nonzero_mode_locked`, `remove_hop_breaks_relative`; generic `UnitaryPillars` | Closed for nonzero-energy rest eigenmodes of the unequal-wall Hamiltonian. The stationary single-wall reference is an essential zero-mode exception; coherence of eigenmodes is not relaxation of arbitrary states. | 1 + unitary round 2 |
 | Governor | Unit norm gain, restricted forward crossings and gapped corner modes | `split_update_norm`, `split_update_governor`, `crossing_support`, `fixed_doubler_restriction`, `crossing_removal_cost` | Unitary amplitude norm is conserved. Generic Governor follows under the explicit norm-feedback reading; NetCost removal of forbidden events is the transition-restriction reading, with event admission still supplied. | 1 + unitary round 2 |
-| Toll | Later round | — | Not addressed in round 1 | 2 |
+| Toll | Positive registered-tick duration and expected transition persistence price | `SectorToll.duration_floor`, `registered_not_zeno`, `calibrated_leg_price`, `two_leg_readings` | Duration closed for strictly advancing registered tick transitions. Node-leg price is conditional on the existing calibrated current/event contract; primitive registration, paths and other transition prices remain open. | 2 |
 | Map | Later round | — | Not addressed in round 1 | 3 |
 | Margin | Later round | — | Not addressed in round 1 | 3 |
 
@@ -954,3 +954,38 @@ forward support positions, not three executed transitions per refresh.
 sets. Actual event histories and their probabilities are still inputs.
 The older real averaging adapters remain explicitly conditional; they are not
 the unitary coherence mechanism. No transition cadence or mass input changes.
+
+## Sector Toll: duration and transition price
+
+`SectorToll.RegisteredTransition` has strictly ordered integer tick endpoints.
+`walk_tick_duration` proves that the walk's integer-indexed n -> n+1 update takes
+exactly one tick. `duration_floor` proves at least one tick and `registered_not_zeno` reuses the
+generic Toll mechanism. `discrete_toll` identifies the generic model projection
+when its floor is one. These claims cover registered clock transitions; they
+do not prove that every primitive inside a split/root word occupies a separate
+tick. A physical primitive-to-clock registration is still required.
+
+With unit primitive toll, an event probability contributes itself to expected
+price, following `CommonResponse.responseCost` and the substrate's
+`PersistenceEvents.toll_persistence`. Probability, duration and Hamiltonian
+amplitude remain distinct quantities. `calibrated_leg_price` derives alpha
+from the supplied node-current law; `leg_service_price` prices an admitted
+number of such services linearly. No independence is needed for the sum.
+The calibrated alpha is a through-event weight; the complementary stream has
+weight 1-alpha. Routing alone does not identify a class exchange with either
+measured event, so that event identification remains explicit.
+
+| Transition type | Crosses reference node? | Legs | Transition-price status |
+| --- | --- | --- | --- |
+| Reference-wall spinor-class incidence exchange | Class incidence can touch the reference (`NodeCarriers.other_class_touches`); spinor displacements touch its axis. The measured passage still needs a path/event identification | Path/port dependent; one in an admitted one-leg passage | alpha per calibrated leg event at unit toll. Total path trials/leg count not selected. |
+| Admitted two-leg reference-node path | Yes under its supplied path contract | 2 | Two leg services: 2 alpha expected price. A unique product-amplitude passage has squared magnitude alpha^2; a floating equal-leg network has admittance alpha/2. Neither is a replacement for the per-leg service price. |
+| Vector-class direct incidence route on the reference wall | Direct in class routing | 0 node legs for that direct route | Zero contribution from these node-leg services; total bypass price is undetermined. This is not a claim that every vector displacement avoids the reference axis. |
+| Opposite-wall carrier exchange | Not determined by reference stationarity | Undetermined | Undetermined; `NodeCarriers.other_wall_invisible` / `wall_asymmetry` leave its restoring process free. |
+| Root kinetic factor, wall hop, or beta event without a node-passage identification | Not identified by the present routing theorem | Undetermined | No node-based price is derived. Supply its persistence event and trial count. |
+
+`one_leg_readings` and `two_leg_readings` retain the existing amplitude and
+network identities while separating them from transition prices.
+`bypass_probability_not_selected` shows constant label-invariant probability
+annotations can take any value in [0,1]; this is underdetermination of accounting
+metadata, not admission of every physical bypass process. No price is fed into
+LightSpectrum or used to select a carrier rate. Map and Margin remain round 3.
