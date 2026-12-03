@@ -1,5 +1,7 @@
 # PMKAutomaton — open work
 
+- Admit the colour-record evolution, viable tolerance and reference-only correction algebra before applying `ColourMap.no_signal_not_persistent`. Connect `GaugeFluctuation`/transport to that evolution; prove all allowed correction signals are colour-invariant, rather than inferring this from the reference stabilizer. Derive singlet Map maintenance and the isolated-colour filter before removing `Catalogue.IsolatedColourPremise`.
+
 - Admit typed sector survival before deriving prices: physical non-viable set/disturbances, full reference readout, coin coherence, node-leg event prices and recurring cycles (`SectorPillars.RealizesGeneric`). Derive an isolated-colour failure, for example a robust Margin failure against colour-field disturbances, before replacing `Catalogue.IsolatedColourPremise`. No current label screen is confinement.
 - Derive stage-two pillar counts from those executions. Keep the residual fixed (`OccupancyCost.countable_costs_at_residual`); a numerical ledger match is not an event-count derivation.
 

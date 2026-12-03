@@ -811,6 +811,29 @@ asserted. Stage 1 contains survival predicates only, with no mass assignment.
 | Toll | Generic uniform transition-time floor `LegToll`; PMAction `NodeElimination` leg identities | Leg amplitudes are not event prices. `NodeLegPriceAdmission` and physical leg durations/costs remain named hypotheses. |
 | Governor | Fixed Wilson corner gap plus a recurring/cycle restriction | `FixedWalk.fixed_doublers_gapped` is derived and common to all labels. The actual recurring-cycle predicate and feedback-controller identification remain inputs. |
 
+### Physical Map and the colour-filter obstruction
+
+`ColourMap.ReferenceRecord` attaches a candidate to the generic drifting-record
+model. Its repair is a function only of the supplied reference-relative signal.
+`PhysicalMap` is `PillarNecessity.Map`, separate from the weaker gauge screen.
+`physical_map_necessary` reuses generic necessity; `no_signal_not_persistent`
+reuses dissolution when every signal equals the reference's zero-correction
+signal. No typed candidate is asserted to realize this interface yet.
+
+| Proposed step | Existing result | Limit |
+| --- | --- | --- |
+| Reference stabilizer | PMConstants `ReferenceAxis.axis_stabilizer` | Characterizes Hermitian generators fixing the axis. It does not restrict every correction observable. `ColourMap.stabilizer_not_readout_blind` gives a traceless Hermitian stabilizer with different diagonal readings on two colour states. |
+| Colour-free readout | PMAction `ColourRegister.readout_colour_free`; `ColourMap.equal_norm_readouts` | A tensor readout A tensor 1 is independent of colour at fixed norm. No theorem says all reference-relative readouts have this form. |
+| Transport and fluctuations | PMAction `GaugeFluctuation.hess`, `CommonResponse.stateFlag`, `FlatPersistence.flag_zero_iff`; `ColourMap.transport_detects_moved` | Transport can be detected. The tree does not admit it as recurring drift of a typed record with only colour-blind correction. |
+| Physical colour Map | `ColourMap.no_signal_not_persistent` | Conditional failure of an uncorrected drifting record. A physical drift law, viable tolerance and allowed correction algebra are missing. Singlet colour invariance alone does not prove the other Map duties. |
+
+The derivation stops at this missing admitted colour-record evolution. A compact
+colour rotation is not itself an unbounded scalar drift. The isolated-colour
+premise is retained; nine locked colourless labels are not a derived survivor
+count. The existing 90/45 upper screens below remain unchanged. Colour-singlet
+composites have their separate many-carrier constructions in PMHadrons; this
+check does not prove that only such composites persist.
+
 ### Typed enumeration and survival limits
 
 `basisEquiv` identifies the 96 channel/key/outer-wall labels times two spin

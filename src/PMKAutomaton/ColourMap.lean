@@ -1,0 +1,110 @@
+import PMKAutomaton.SectorPillars
+import PMConstants.ReferenceAxis
+import PMAction.ColourRegister
+import PMAction.FlatPersistence
+
+/-!
+# Physical record Map and the limit of the colour argument
+
+Gauge Map (`SectorPillars.Map`) is a finite observability screen. Physical
+Map below is `PillarNecessity.Map` for an admitted drifting record. Its repair
+is obtained only from the supplied reference-relative readout. No physical
+record or disturbance is selected by this interface.
+
+`axis_stabilizer` concerns generators fixing the reference axis; it does not
+restrict all measurements to the reference axis. `stabilizer_not_readout_blind`
+exhibits a traceless Hermitian colour generator fixing that axis but reading
+two colour states differently. `readout_colour_free` applies to A tensor 1,
+and becomes independent of colour only at fixed colour norm.
+
+GaugeFluctuation.hess and CommonResponse.stateFlag provide fluctuations and
+transport comparisons, not an admitted recurring drift of a typed record.
+FlatPersistence.flag_zero_iff even detects a moved carrier. The missing object
+is an admitted colour-record evolution with its reference-only correction
+algebra and viable tolerance. Compact colour rotations alone do not establish
+unbounded real drift. Thus no isolated-colour filter or singlet persistence
+is derived here, and Catalogue.IsolatedColourPremise remains in force.
+-/
+noncomputable section
+namespace PMKAutomaton.ColourMap
+open Matrix
+open scoped Kronecker
+open PersistenceMechanics
+
+variable {E : Type*} [NormedAddCommGroup E]
+
+/-- A candidate's admitted record model and reference-relative repair channel.
+The interface does not assert that a gauge fluctuation realizes this model. -/
+structure ReferenceRecord (E Signal : Type*) [NormedAddCommGroup E] where
+ model : SectorPillars.Candidate → PillarNecessity.Model E
+ readout : SectorPillars.Candidate → ℕ → Signal
+ referenceSignal : Signal
+ correction : Signal → ℝ
+ correction_zero : correction referenceSignal = 0
+ correction_eq : ∀ p t, (model p).mapGain *
+   (((model p).trace t).record - (model p).reference) = correction (readout p t)
+
+/-- Physical Map is positive corrective gain in the admitted drifting record,
+separate from SectorPillars.Map's gauge-label screen. -/
+def PhysicalMap {Signal : Type*} (r : ReferenceRecord E Signal)
+    (p : SectorPillars.Candidate) : Prop := PillarNecessity.Map (r.model p)
+
+theorem physical_map_necessary {Signal : Type*} (r : ReferenceRecord E Signal)
+    (p : SectorPillars.Candidate) (hp : PillarNecessity.Persists (r.model p)) :
+    PhysicalMap r p := PillarNecessity.map_necessary _ hp
+
+/-- A genuinely drifting record with no correction signal cannot persist.
+Applying this to colour requires the missing admitted record evolution. -/
+theorem no_signal_not_persistent {Signal : Type*} (r : ReferenceRecord E Signal)
+    (p : SectorPillars.Candidate)
+    (hs : ∀ t, r.readout p t = r.referenceSignal) :
+    ¬ PillarNecessity.Persists (r.model p) := by
+ intro hp
+ have hc (t : ℕ) : (r.model p).mapGain *
+     (((r.model p).trace t).record - (r.model p).reference) = 0 := by
+  rw [r.correction_eq, hs, r.correction_zero]
+ obtain ⟨t, ht⟩ := Pillars.dissolution
+   (x := fun t => ((r.model p).trace t).record) (r.model p).drift_pos
+   (fun t => by rw [(r.model p).record_step, hc]; ring)
+   ((r.model p).reference + (r.model p).recordBound)
+ have hb := (abs_le.mp (PillarNecessity.viable_at _ hp t).2.2.1).2
+ linarith
+
+/-- The colour-free tensor readout has equal values for equal-norm colours.
+This is a theorem about the stated readout, not all admissible readouts. -/
+theorem equal_norm_readouts {m n : Type*} [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n] (A : Matrix m m ℂ) (ψ : m → ℂ) (χ η : n → ℂ)
+    (h : star χ ⬝ᵥ χ = star η ⬝ᵥ η) :
+    star (fun p : m × n => ψ p.1 * χ p.2) ⬝ᵥ
+      ((A ⊗ₖ (1 : Matrix n n ℂ)) *ᵥ fun p => ψ p.1 * χ p.2) =
+    star (fun p : m × n => ψ p.1 * η p.2) ⬝ᵥ
+      ((A ⊗ₖ (1 : Matrix n n ℂ)) *ᵥ fun p => ψ p.1 * η p.2) := by
+ rw [PMAction.ColourRegister.readout_colour_free,
+   PMAction.ColourRegister.readout_colour_free, h]
+
+/-- Fixing the reference axis does not make every colour readout constant.
+The witness lies in the traceless Hermitian stabilizer algebra. -/
+theorem stabilizer_not_readout_blind :
+    ∃ B : Matrix (Fin 4) (Fin 4) ℂ,
+      Bᴴ = B ∧ B.trace = 0 ∧ PMConstants.ReferenceAxis.FixesAxis B ∧
+      B 1 1 ≠ B 2 2 := by
+ refine ⟨PMConstants.ReferenceAxis.ext (Matrix.diagonal ![1,-1,0]), ?_, ?_, ?_, ?_⟩
+ · apply PMConstants.ReferenceAxis.ext_hermitian
+   ext i j
+   fin_cases i <;> fin_cases j <;> norm_num [Matrix.conjTranspose_apply, Matrix.diagonal]
+ · rw [PMConstants.ReferenceAxis.ext_trace]
+   norm_num [Matrix.trace, Fin.sum_univ_three, Matrix.diagonal]
+ · intro i
+   fin_cases i <;> rfl
+ · change (1 : ℂ) ≠ -1
+   norm_num
+
+/-- Existing transport readouts can detect colour motion; the colour-free
+flavour readout is not a universal no-readout theorem. -/
+theorem transport_detects_moved {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (U : Matrix ι ι ℂ) (χ : ι → ℂ) (hm : U *ᵥ χ ≠ χ) :
+    PMAction.CommonResponse.stateFlag U χ ≠ 0 := by
+ intro h
+ exact hm ((PMAction.FlatPersistence.flag_zero_iff U χ).mp h)
+
+end PMKAutomaton.ColourMap

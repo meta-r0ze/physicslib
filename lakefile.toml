@@ -73,6 +73,7 @@ globs = [
   "PMKAutomaton.SubstrateSchedule",
   "PMKAutomaton.NodeCarriers",
   "PMKAutomaton.SectorPillars",
+  "PMKAutomaton.ColourMap",
   "PMKAutomaton.FlipReadPricing",
   "PMKAutomaton.GradedWalls",
   "PMKAutomaton.WallBridge",

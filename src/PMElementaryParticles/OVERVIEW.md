@@ -378,3 +378,14 @@ The [KA inventory](../PMKAutomaton/OVERVIEW.md#carrier-ratio-what-the-tree-suppl
 lists supplied amplitudes, coordinate counts, and boundary-conditioned admittances.
 None selects the physical carrier ratio without a class/wall-resolved event and
 clock map. Koide still needs its named GenerationRecord premise.
+
+## Physical Map check
+
+KA `ColourMap.PhysicalMap` is the generic corrected-record requirement, separate
+from `SectorPillars.Map`'s gauge screen. `no_signal_not_persistent` proves failure
+for an admitted positive drift with zero correction. The reference stabilizer
+does not force all readouts to be colour-blind (`stabilizer_not_readout_blind`);
+`ColourRegister.readout_colour_free` concerns A tensor 1 at fixed colour norm.
+Gauge fluctuations and transport do not yet supply the typed record evolution,
+allowed corrections and viable tolerance. Thus the isolated-colour premise and
+the survivor table above are retained. No nine-label physical count is proved.
