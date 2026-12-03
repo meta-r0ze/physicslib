@@ -39,3 +39,5 @@ mechanisms to derive, not additional premises or changes to numerical values.
 ## Correction-model applications
 
 - Derive the application record, adversarial disturbance class, gain-to-paid-rate conversion and viable set before using `MinimumMargin.minimum_iff`. Determine whether its boundary is viable; prove the corresponding selection result if a strict or uniformly positive margin is required.
+
+- Identify each application's baseline, shared finite structure and coordination/removal events before assigning physical pillar roles with `LedgerSigns`. Derive the actual cell-complex interpretation before reading alternating graded counts as a particle Euler contribution.

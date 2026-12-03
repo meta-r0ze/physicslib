@@ -177,3 +177,11 @@ The `Impedance`, `RequirementMap` modules do not yet instantiate
 rate factors and routing constraints do not establish the six lifetime
 mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open)
 for the mechanism missing in each system. No numerical definition changes.
+
+## Vacuum ledger signs
+
+Generic signs live in `PersistenceMechanics.LedgerSigns`: provisions add and
+baseline-relative savings subtract. `NetCost` retains its event theorems and
+names the uncoordinated vacuum event set in `vacuumLedger`;
+`vacuum_ledger_value` recovers removal accounting. The vacuum Protocol/Governor
+savings do not impose a sign on every use of those pillar names in a particle.

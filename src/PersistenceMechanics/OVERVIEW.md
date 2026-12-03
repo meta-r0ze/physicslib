@@ -140,3 +140,18 @@ real-state model and its six-mechanism necessity theorem are unchanged.
 Applications must identify their disturbance, dimensionless correction gain,
 paid correction rate, viable record metric and boundary. This model does not
 select those physical objects or force their radius.
+
+## Baseline-relative ledger signs
+
+`LedgerSigns` formalizes PM-2's Candidate Additive Structure. Primitive provision
+and saving magnitudes are nonnegative; net entry=provision-saving, against a
+named baseline. `any_entry_sign` permits either net sign without a negative
+primitive expenditure. `primitive_total_nonneg` requires savings not to exceed
+the available baseline plus provisions.
+
+`additive_repr`, `union_cost` and `finite_inclusion_exclusion` prove finite
+sharing accounting for valuations additive on disjoint parts. `eulerCells`,
+`euler_union` and `euler_two_dimensional` give the alternating graded-cell
+reading. A topological/particle interpretation still needs the actual shared
+cell complex; these identities do not choose its cells or a fermion pillar.
+PMSubstrate `NetCost.vacuum_ledger_value` is the uncoordinated-vacuum instance.

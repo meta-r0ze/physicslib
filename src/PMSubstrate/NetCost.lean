@@ -1,3 +1,4 @@
+import PersistenceMechanics.LedgerSigns
 import PMSubstrate.PersistenceEvents
 import Mathlib.Analysis.SpecialFunctions.Exp
 
@@ -6,6 +7,11 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 
 PM defines the operational cost rate as toll × frequency of transitions (`Z ≈ c₀ f`), sums
 pillar costs (`Z_net = Σ Zᵢ`) and only then exponentiates for survival (`P = exp(−β S)`).
+This is the VACUUM instance of `PersistenceMechanics.LedgerSigns`: its named baseline
+is the uncoordinated transition set. It is not a universal pillar-name sign table.
+Coordination itself may incur positive expenditures; only savings relative to
+that baseline subtract.
+
 Read this way, every term of the index is an **expected number of transitions per cycle**:
 
 * `expected_count_linear`: the expected count of transitions from several indicator events is
@@ -58,5 +64,20 @@ theorem removal_subtracts (A B : Finset Ω) (h : A ⊆ B) :
 theorem survival_factorizes (β : ℝ) {k : ℕ} (Z : Fin k → ℝ) :
     Real.exp (-β * ∑ i, Z i) = ∏ i, Real.exp (-β * Z i) := by
   rw [Finset.mul_sum, ← Real.exp_sum]
+
+/-- The vacuum comparison names its uncoordinated event set as baseline.
+The subset premise in vacuum_ledger_value prevents an overdrawn saving. -/
+def vacuumLedger (removed baselineEvents : Finset Ω) :
+    PersistenceMechanics.LedgerSigns.Ledger Unit where
+ baselineName := "uncoordinated vacuum transitions"
+ baseline := prob baselineEvents
+ baseline_nonneg := by unfold prob PersistenceEvents.uniformEventProbability; positivity
+ entry := fun _ => ⟨0, prob removed, le_rfl, by
+   unfold prob PersistenceEvents.uniformEventProbability; positivity⟩
+
+/-- Existing event-removal arithmetic is the baseline-relative ledger instance. -/
+theorem vacuum_ledger_value (removed baselineEvents : Finset Ω) (h : removed⊆baselineEvents) :
+    (vacuumLedger removed baselineEvents).value=prob (baselineEvents \ removed) := by
+ simp [PersistenceMechanics.LedgerSigns.Ledger.value, vacuumLedger, removal_subtracts removed baselineEvents h]
 
 end PMSubstrate.NetCost
