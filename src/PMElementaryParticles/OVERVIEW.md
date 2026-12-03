@@ -602,14 +602,15 @@ comparison with data or existing particle formulas and changes no values.
 | Pillar | Nested rule | Mechanism | Proved | Open | Round |
 | --- | --- | --- | --- | --- | --- |
 | Capacity | Rule 1 Capacity Partitioning; Recursive Universality | Complete fixed demand within one refresh, with interface overhead, equal subsystem capacities and a uniform paid-level floor | `SectorCapacity.single_loop_iff`, `single_loop_overflow`, `refresh_global_budget`, `parallel_count`, `overflow_forces_parallel`; conditional cone/provision and depth results below | Physical demand, interface execution, independent line admission, held-cone/work/phase/pricing bridges, multiplicity, cone shape, budget and uniform floor | 1: mathematical bounds proved; physical inputs named |
-| Map | Rule 2 Reversible Encoding | Retain distinctions required by the sector record | Pending this round plan | Admit required distinctions, encoding and correction execution | 2 |
-| Margin | Rule 2 Reversible Encoding | Preserve viability of that record under the admitted disturbances | Pending this round plan | Derive disturbances, viability and correction tolerance from the mechanism | 2 |
+| Map | Rule 2 Reversible Encoding | Retain absolute/reference information; share actual parent-maintained provision | `SectorMap.relational_count`, `ReferenceCost.marginal_eq`, `zero_credit_iff`, `rule1_no_double_payment`, `shared_once`, `vacuum_credit_bound` | Physical reference sets/identity, additive maintenance prices, local-to-parent metadata, overlap and baseline admission; strictly positive prices for zero iff no overlap | 2: conditional mechanism proved |
+| Margin | Rule 2 metadata floor plus MinimumMargin robust correction | Retain required metadata and correct the admitted drifting record inside a closed viable radius | `SectorMargin.record_floor`, `independent_remainder_floor`, `shared_remainder_count`, `cheapest_gain_saturates`, `independent_minimum`, `corrected_ledger` | Physical coarse record, W, R, correction gain/rate/price/clock, and shared versus independent disturbance/correction execution | 2: conditional mechanism proved |
 | Toll | Rule 3 Impedance Matching | Service transfer across the sector interface | Pending this round plan | Admit the transfer/resource law and derive its price | 3 |
 | Protocol | Rule 3 Impedance Matching | Coordinate exchange within that interface's resource budget | Pending this round plan | Derive the coherence/coordination execution and priced operations | 3 |
 | Governor | To be identified from its transition/feedback mechanism | Restrict transitions and bound gain | Pending this round plan | Identify the sector restriction and feedback execution | 4 |
 
 The round labels organize this mechanism derivation; they do not erase the
-older conditional results. None of the other five pillars is priced here.
+older conditional results. Rounds 1 and 2 price Capacity, Map and Margin only;
+Toll, Protocol and Governor remain for the next mechanism rounds.
 
 ### Capacity: one refresh, one common currency
 
@@ -678,3 +679,134 @@ expenditure, and unused capacity does not create a saving by itself.
 | Hierarchy inputs | Branch budget B, uniform floor c_min>0, actual per-level costs and a budget inequality; paid-level/tier-label indexing |
 | `UnsuppressedLinkBudget` (optional) | The y=1 VEV scale is admitted as an available resource budget with its conversion supplied |
 | `capacityLedger` baseline/pricing | Named nonnegative reference account and a nonnegative provision; physical expenditure is not inferred from available capacity |
+
+## Round 2: Map and Margin from retained records
+
+### Map: neutrality, sharing and ownership
+
+`SectorMap.relational_count` reuses `relativeEquiv`: reference value plus
+nonself differences has exactly the absolute record's state count.
+`count_only_credit_zero` gives zero saving for any price depending only on
+that count. This does not determine a hardware/operation bill.
+`reference_value_floor` shows that unrestricted absolute constant shifts
+require at least a reference value's worth of metadata.
+`each_subsystem_needs_reference` excludes differences alone for every worker
+with nontrivial group-valued data. The information can be inside the packet;
+it need not be a separate external reference device.
+
+`parent_reference_encoding` retains each worker's local-reference-to-parent
+offset as well as local differences. One known parent reference then permits
+exact recovery. Sharing that reference does not permit dropping those offsets
+or the independent worker data. Quotient-only records or restricted states
+require a separately specified model.
+
+Let R_s be sector-required references, R_p parent-maintained references, and
+c an additive maintenance cost with nonnegative singleton expenditures.
+`ReferenceCost.marginal_eq` proves
+
+    c(R_s union R_p) - c(R_p) = c(R_s) - c(R_s intersection R_p).
+
+`map_shared_saving` gives the Map entry exactly -c(R_s intersection R_p).
+`fresh_cost` and `marginal_is_fresh` identify the paid remainder R_s minus R_p.
+`shared_not_sector_paid` makes the two ownership sets disjoint.
+`rule1_no_double_payment` applies Rule 1 service conservation: one positive
+reference-maintenance demand cannot be booked in full to both owners, under
+the common service/price reading. Separate read or access demands are not the
+same maintenance demand and are not priced here.
+
+**Zero iff no overlap needs positive prices.** `zero_credit_iff` supplies that
+result with strictly positive singleton costs. With only nonnegative prices,
+`zero_prices_counterexample` gives overlap at zero price and zero credit.
+The encoding rule alone does not prove positivity of a physical price.
+
+`shared_once` charges one maintained reference once for N>0 subscribers;
+`unshared_N_times` charges N separately labelled copies N*c. At N=0 no
+subscriber-required reference is inferred. Access/distribution costs and the
+parent's actual maintenance execution remain inputs. `family_union` reuses
+finite inclusion-exclusion. `euler_marginal` supplies the alternating-cell
+overlap identity only when actual graded cells are supplied; it neither
+selects a cone cell complex nor identifies an Euler number with a price.
+
+### Tier geometry and the named vacuum identification
+
+`cone_origin` proves that every one-period cone has its zero-time origin
+position in every spatial dimension. For held tier n>0 this applies at
+k=n-1; tier zero instead has its single event. The position is not a retained
+reference VALUE, frame or boundary maintenance set. No existing cone API
+assigns required record observables, allowed global shifts, a frame decoder
+or a reference-maintenance operation to its boundary. Thus `TierReferences`
+keeps R_s(n) and R_p as named inputs; no reference count as a function of tier
+is derived beyond the stated origin position and information requirement.
+
+`VacuumReferenceIdentification` names c(R_p)=`mapTerm baseline`. This is an
+identification of the existing vacuum Map provision with parent maintenance,
+not a theorem that the scalar expression constructs R_p.
+`vacuum_parent_nonempty` follows under it, and `vacuum_credit_bound` gives
+
+    -mapTerm baseline <= Map shared credit <= 0.
+
+The physical reference identities and sector overlap are still unknown.
+No particle anchor amount is used.
+
+### Margin: information floor and priced robust correction
+
+`record_floor` reuses `remainder_capacity`: a coarse label admitting r
+remainders needs at least r metadata states. If N records admit all independent
+combinations, `independent_remainder_floor` requires at least r^N joint states.
+For a common remainder, `shared_remainder_count` gives r states for N>0.
+These are state counts, not N physical devices or a correction frequency.
+`packet_record_floor` reuses RecordEncoding's six-state lower bound only for
+the actual `HeavyFlipControl.labelRecord` description, under its named sector
+record identification. It does not select that description for every sector.
+
+The additional `MinimumMargin` dynamic model admits ALL histories bounded by
+W per model tick, zero initial deviation and a scalar correction gain g in
+(0,1]. The viable radius is CLOSED. `persistence_criterion` is W/g<=R.
+For 0<W<=R and positive price p, `cheapest_record` and
+`cheapest_gain_saturates` prove g=W/R and W/g=R, independently of price.
+With supplied model ticks per refresh tau, the provision is
+
+    refreshCost = tau*p*W/R.
+
+It is positive under positive tau,p,W,R and strictly decreases as R grows
+(`cost_positive`, `cost_decreases_radius`). The gain-as-paid-rate and clock
+are pricing/physical contracts. Saturation of a closed viable radius does
+not prove strict positive distance from a non-viable set along every history.
+
+`independent_corrections` handles each admitted disturbance history separately;
+`independent_minimum` proves the N-fold minimum under componentwise correction
+and additive per-channel pricing. `shared_correction` permits one response
+state for identical histories with identical initialization and gain.
+`correction_bills` states the N-channel versus one-channel bills for active
+subscribers. `independent_not_common` exhibits two independent histories with
+different first responses, excluding their replacement by one common state.
+A coupled implementation could have a different price law; independence alone
+does not prove an N-fold hardware bill.
+
+`zero_disturbance` gives robust persistence with zero correction when W=0.
+This lies outside the positive-W/positive-gain regime, and shows why a Rule 2
+metadata floor alone does not supply a positive correction-cost floor.
+W, R, the remainder count and physical sharing mode stay symbolic unless
+an actual record or disturbance mechanism supplies them.
+
+`RefreshTickIdentification` optionally sets tau=Delta.
+`VacuumMarginPriceIdentification` optionally names p=`marginTerm baseline`
+as a per-correction price in the same currency; `vacuum_price_positive`
+then proves positivity. This is not an identification of that scalar with W,
+R or a correction frequency. No existing object here determines those inputs.
+
+### The same-baseline partial ledger
+
+`recordLedger` extends `SectorCapacity.capacityLedger` on the SAME named
+baseline with Map sharedSaving and Margin provision. `corrected_ledger` gives
+
+    Capacity ledger value - c(R_s intersection R_p) + tau*p*W/R.
+
+The named baseline admission is B=B_other+c(R_s). `ledger_fresh` then leaves
+B_other+Capacity+c(R_s minus R_p)+Margin; `ledger_nonnegative` proves a
+nonnegative physical total when these other provisions are nonnegative.
+Parent-owned maintenance is not paid again by the sector. Physical primitive
+ownership across provision, reference maintenance and correction operations
+is still an additive-accounting contract; it must be implemented without
+counting the same operation in two entries. Toll, Protocol and Governor are
+not included. No numerical or ledger comparison is made in this round.

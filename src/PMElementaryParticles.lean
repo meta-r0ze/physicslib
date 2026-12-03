@@ -43,6 +43,8 @@ import PMElementaryParticles.SubstrateFinalStates
 import PMElementaryParticles.ChannelParticleLedger
 import PMElementaryParticles.TierLedger
 import PMElementaryParticles.SectorCapacity
+import PMElementaryParticles.SectorMap
+import PMElementaryParticles.SectorMargin
 import PMElementaryParticles.ChannelStatusLedger
 import PMElementaryParticles.CarrierAmplitude
 import PMElementaryParticles.ProtocolDynamics

@@ -8,3 +8,9 @@ TierLadder's held-cone reading, multiplicities and unit/phase bridge remain
 named inputs. Workloads, overheads, budgets and tier floors stay symbolic.
 Derive each remaining pillar from its mechanism before assembling the sector
 account and making the single comparison round.
+
+`SectorMap` and `SectorMargin` add Rule 2: reversible coordinates preserve
+state count; actual parent overlap saves reference maintenance; robust
+correction has symbolic gain W/R under the named dynamic/pricing model.
+Required references, disturbances, viable radii and sharing executions remain
+explicit application inputs. No comparison or per-particle amount is chosen.

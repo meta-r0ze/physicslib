@@ -1,6 +1,5 @@
 # PMElementaryParticles — open work
 
-2. Map/Margin via Nested Rule 2 Reversible Encoding: identify the distinctions the sector must retain, its reversible/reference-relative record, admitted disturbances, viable set and correction execution. Derive whatever cost and reserve follow; keep unknowns symbolic.
 3. Toll/Protocol via Nested Rule 3 Impedance Matching: identify the interface transfer law, processing/reflected-load budget, coordination execution and priced operations. Derive the contributions before making any comparison.
 4. Governor: derive the sector's transition restriction and feedback mechanism, its admissible gain and priced execution.
 5. Assemble all six independently derived pillar entries with a named baseline and common currency, then perform the single comparison round. Do not choose any contribution by searching for agreement.
@@ -12,6 +11,15 @@
 - Derive the branch budget and uniform positive per-paid-tier floor in one resource currency. Admit or derive the VEV-scale-to-budget conversion before using the optional unsuppressed-link bound; determine the actual paid-level/tier-label convention.
 - Derive the physical mode and unit calibration for the common event currency without changing the fixed workload/deadline to evade the Capacity inequality.
 - Derive the up-type tier/geometry and conjugate-link relation from the mechanism; defer all formula and data comparisons until assembly.
+
+## Map/Margin application inputs still open
+
+- Derive the actual sector coarse description and required absolute distinctions, including local-reference-to-parent offsets and their readout/decoder. Identify when RecordEncoding.labelRecord applies instead of assuming it for every sector.
+- Derive the tier reference sets R_s(n), parent reference identities R_p, overlap and maintenance execution from the occupied cone record. The origin position alone does not select a frame or boundary reference set.
+- Justify the vacuum parent-cost identification with mapTerm, and derive primitive maintenance prices, strict positivity where needed, exact ownership and the standalone-reference baseline without double-booking service.
+- Derive the admitted disturbance bound W, closed viable radius R, physical correction mechanism, gain-as-paid-rate contract, price and model tick. Justify any marginTerm price or Delta-clock identification; an information floor supplies none of these dynamics.
+- Determine shared versus independent disturbances and metadata, identical-initial-state conditions and the actual componentwise or joint correction price law. Price local offsets, distribution and access in the appropriate later mechanism; do not infer free access from shared maintenance.
+- Prove disjoint primitive ownership across the Capacity provision, reference maintenance and correction bill before physical assembly. Do not assign one paid operation to two entries.
 
 ## Other execution inputs
 
