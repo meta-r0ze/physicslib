@@ -747,3 +747,13 @@ clock map. Koide still needs its named GenerationRecord premise.
 | Unwrapped energy | `principal_energy_events` | Requires energy difference in the positive principal branch. |
 | Full-wall light branch | `domain_wall_events`, `exact_gap_not_leading` | The exact gap uses the same units but is not identically delta squared or the effective flavour singular spectrum. |
 | Economy kernel | `kernel_currency`, `zero_principal_is_minimum` | A coherent zero remains fixed at every time and has zero event mass, distinct from the priced unit event. |
+
+## Shared node lemmas
+
+`NodeElimination` and `ReferenceRouting` now live in PMAction, with their
+canonical namespaces, so downstream KA can use them without importing PMFlavor.
+The former proves the scalar Schur and leg identities; the latter proves
+reference-class incidence. The sources at the former PMFlavor paths are deleted.
+`NodeAmplitude` and `KronReduction` already own the generic equal-leg/Kron
+identities; the flavour-specific `KronSeries` remains downstream.
+These lemmas select no Hamiltonian carrier rate or wall-restoring execution.

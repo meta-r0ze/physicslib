@@ -410,3 +410,10 @@ The generation-sector modules moved to [PMAction](../PMAction/OVERVIEW.md)
 (`GenerationEncoding`, `GenerationHistory`, `GenerationWalls`); `GenerationVacuumChoice` stays
 here. The constants reporter is `tools/e8p`, which reads this library through
 [`Values`](Values.lean) alone.
+
+## Internal carrier-axis counts
+
+`ExchangeAxis` is the canonical home of the six/two vector-axis counts and the
+all-touch spinor counts, moved from PMFlavor. These are internal displacement
+counts, not a placement of Dirac components or a physical carrier-amplitude law.
+The reference-wall class routing is separately owned by PMAction `ReferenceRouting`.

@@ -9,7 +9,7 @@ axes are its spinor components and protocol identity is a separate register
 (PMElementaryParticles `DoubletSign`, `PMAction.ColourRegister`). So `vector_free`, `vector_touch`,
 `spinor_touch`, `cospinor_touch` and `one_pair_through` stand as carrier counts, but the in-cycle/node
 split of generation transfers is not derived here. It is derived from the reference's class instead
-(`ReferenceRouting.direct_iff`, from `PMAction.ReferenceClassHop`), with the same outcome.
+(`PMAction.ReferenceRouting.direct_iff`, from `PMAction.ReferenceClassHop`), with the same outcome.
 
 # Which exchange classes avoid the reference axis
 
@@ -45,7 +45,7 @@ an orientation input; `ExchangeChirality` shows it is the weak current's parity 
 amplitude through `v`, are not derived here.
 -/
 
-namespace PMFlavor.ExchangeAxis
+namespace PMConstants.ExchangeAxis
 open PMAction.CarrierEvents
 
 theorem vector_free :
@@ -74,4 +74,4 @@ theorem one_pair_through : ∀ v : Glue, v ≠ 0 →
       p.1 ≠ 0 ∧ p.2 ≠ 0 ∧ p.1 ≠ p.2 ∧ p.1 + p.2 = v).card = 2 := by
   decide
 
-end PMFlavor.ExchangeAxis
+end PMConstants.ExchangeAxis

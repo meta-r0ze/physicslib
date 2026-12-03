@@ -763,3 +763,26 @@ response. A busy channel can still perform a lazy identity. Thus an opportunity
 quota and the exact heat formula do not together select a carrier rate. No
 carrier magnitude, reciprocal branch or incidence orientation has been removed
 from the free inputs; only the global substrate service totals are fixed.
+
+## Node carriers
+
+The existing node results distinguish the reference wall from the other wall.
+They therefore stop the proposed same-law derivation at step 1. They do not yet
+fix physical carrier ratios, select a forward orientation or supply new Values.
+
+| Test | Lean | Result and limit |
+| --- | --- | --- |
+| Class routing | `NodeCarriers.reference_class_direct`, `other_class_touches`; canonical `PMAction.ReferenceRouting.direct_iff` | The reference-class shift is direct on its wall. Every other nonzero shift has an admissible starting class touching the reference. These are class-incidence facts, not rates or event counts. |
+| Internal-axis counts | `internal_axis_counts`, `vector_axis_counterexample`; canonical `PMConstants.ExchangeAxis` | Six vector displacements avoid axis zero and two touch it. All spinor and conjugate-spinor displacements touch it. The universal claim that every vector displacement avoids the axis is false. This axis count is not the class-incidence rule. |
+| Typed reference | `reference_internal_axis` | The reference is vector class on internal axis zero. Spacetime Dirac components remain in Sites, separate from internal carrier axes. |
+| Reference-wall direct exchange | `reference_wall_direct_zero`, `reference_wall_kills_light`; existing `ReferenceClassHop.stationary_iff` | A stationary nonzero class-zero reference forbids direct exchanges to the other classes on its light chirality. A process restoring the reference can contribute beyond this direct term, but its size is not fixed here. |
+| Other wall | `other_wall_invisible`, `independent_other_wall_exchange`, `wall_asymmetry`, `unit_not_node_attenuation` | Every opposite-wall block annihilates the reference because it has no support there. A unit, conserving block is an explicit nonzero witness, different from both proposed node attenuations. This is a local algebra counterexample to imposing the reference-wall constraint on both walls; physical mode admission is not claimed. |
+| Conditional scalar node laws | `calibrated_weight`, `one_leg_magnitude`, `two_leg_admittance`; `PMAction.NodeElimination`, `NodeAmplitude.node_series` | Given the stated calibration, the through weight is alpha; a leg magnitude is sqrt(alpha); a floating equal-leg admittance is alpha/2. These do not identify a Hamiltonian carrier ratio k/K on either wall. |
+
+The missing bridge is the physical restoring process on each wall, its port
+boundary conditions, direct-carrier normalization and common event clock.
+`ReferenceWallFactorization` keeps the two walls' carrier inputs distinct;
+`LightSpectrum`'s swap/exchange carrier family is an extra identification.
+No equality of the two species pairs' spectral ratios follows from the node
+routing alone. The later spectrum, Values and e8p steps are deferred under
+the requested wall-specific stopping rule.

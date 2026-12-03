@@ -1,4 +1,4 @@
-import PMFlavor.ExchangeAxis
+import PMConstants.ExchangeAxis
 import PMAction.LabelInsertion
 import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 

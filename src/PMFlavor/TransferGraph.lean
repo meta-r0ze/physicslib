@@ -1,3 +1,4 @@
+import PMConstants.ExchangeAxis
 import PMFlavor.ExchangeConventions
 import PMFlavor.ExchangeChirality
 import PersistenceMechanics.InformationTransfer
@@ -19,7 +20,7 @@ reference-free label state.
 
 **What is derived.**
 * `inCycle_iff`: a class has an exchange displacement off the reference axis exactly when it is the
-  reference's class (`ExchangeAxis.vector_free`, `spinor_ne`). So exactly one transfer (through `0`,
+  reference's class (`PMConstants.ExchangeAxis.vector_free`, `spinor_ne`). So exactly one transfer (through `0`,
   label states `1` and `2`) stays inside the maintenance cycle; the other two change the channel type
   and cross the reference node, by two legs each (`LinkKronComparison.two_leg_from_incidence`).
 * `node_walls_opposite`, `reference_omitted_exchange_flips_wall`: the two node-crossing classes sit on opposite walls of the
@@ -72,10 +73,10 @@ theorem inCycle_iff (c : Fin 3) : InCycle c ↔ c = 0 := by
   constructor
   · rintro ⟨d, hd⟩
     by_contra h
-    exact ExchangeAxis.spinor_ne c h d hd
+    exact PMConstants.ExchangeAxis.spinor_ne c h d hd
   · rintro rfl
     have hpos : 0 < (Finset.univ.filter fun d : Carrier 0 => vector d 0 = 0).card := by
-      rw [ExchangeAxis.vector_free]; norm_num
+      rw [PMConstants.ExchangeAxis.vector_free]; norm_num
     obtain ⟨d, hd⟩ := Finset.card_pos.mp hpos
     exact ⟨d, (Finset.mem_filter.mp hd).2⟩
 

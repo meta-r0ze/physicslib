@@ -30,7 +30,7 @@ whose probability is its conductance (Landauer, `HandoffAdmittance.through_eq_co
 `√w` amplitude of `one_leg` is that statement read as an amplitude.
 -/
 
-namespace PMFlavor.NodeElimination
+namespace PMAction.NodeElimination
 
 theorem eliminate_node (a b c t₁ t₂ E e x₁ x₂ z : ℝ) (he : e ≠ E)
     (h₁ : a * x₁ + c * x₂ + t₁ * z = e * x₁)
@@ -57,4 +57,4 @@ theorem two_legs (t₁ t₂ w : ℝ) (hw : 0 ≤ w) (h₁ : t₁ ^ 2 = w) (h₂ 
 theorem one_leg (t w : ℝ) (h : t ^ 2 = w) : |t| = Real.sqrt w := by
   rw [← h, Real.sqrt_sq_eq_abs]
 
-end PMFlavor.NodeElimination
+end PMAction.NodeElimination

@@ -20,7 +20,7 @@ class, the class of the weak carriers (`CarrierRepresentation.V = Carrier 0`,
 So the charged current's own carrier (vector class) makes only the change between the two light
 generations, the Cabibbo transition. The changes involving the heavy generation need a spinor
 carrier, which the weak events do not supply; spinor displacements touch the reference axis
-(`PMFlavor.ExchangeAxis.spinor_touch`), so those carriers come through the reference node. That is
+(`PMConstants.ExchangeAxis.spinor_touch`), so those carriers come through the reference node. That is
 why `|V_ub|` and `|V_cb|` are node-suppressed and `|V_us|` is not: a structural reason, not an
 assignment.
 

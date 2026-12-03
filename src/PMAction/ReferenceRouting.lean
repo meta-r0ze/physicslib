@@ -28,7 +28,7 @@ vector class, `PMAction.ReferenceClassHop`), and the charged current acts on the
 How many legs a node crossing uses (`NodeAmplitude`) is separate.
 -/
 
-namespace PMFlavor.ReferenceRouting
+namespace PMAction.ReferenceRouting
 open PMAction.GenerationLabel
 
 /-- **A wall-class shift avoids the reference's class exactly when it is a shift by that class.** -/
@@ -53,4 +53,4 @@ theorem direct_pair : ∀ r m m' : Glue, r ≠ 0 → m ≠ 0 → m' ≠ 0 → m 
     (m + m' = r ↔ (m ≠ r ∧ m' ≠ r)) := by
   decide
 
-end PMFlavor.ReferenceRouting
+end PMAction.ReferenceRouting

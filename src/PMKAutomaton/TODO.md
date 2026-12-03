@@ -1,5 +1,7 @@
 # PMKAutomaton — open work
 
+- Derive whether e and u need an extra carrier factor relative to nu and d (candidates: charge-dependent dressing, wall asymmetry, conjugate link); derive, do not fit. First admit a wall-specific normalized, clocked node-restoring process: `NodeCarriers.wall_asymmetry` prevents inferring one common two-wall carrier law from reference stationarity. No node-law species spectrum is selected yet.
+
 - Admit the joint labelled stochastic reference/charged-sector execution on `SubstrateSchedule`'s fixed 32-service base: service ownership, physical D4-class/outer-wall/light-operator map, mandatory reference response, primitive opportunities, conditional attempts/reads and tick durations. Identify the primitive two-tick clock in `RootTransferPhase.heat_matches` with that execution before inferring carrier rates. `residual_does_not_fix_ratio` leaves every nonnegative scalar ratio and both positive reciprocal branches at any supplied booking. Derive whether the KA factor word is serial across slots or has an admitted parallel realization; the bare schedule selects neither.
 
 - Derive the reference's owned active services and compulsory read/repair execution on that base. `SubstrateSchedule.reference_fits` only allocates a supplied booking; zero reference-wall beta attempt and zero reserved-read extra price do not determine the other work. Relate the static reference frame to temporal service ownership rather than subtracting its cell overhead as a tick count.

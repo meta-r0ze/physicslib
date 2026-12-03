@@ -27,7 +27,7 @@ Step 3 of the generation sector (`PMAction/TODO.md`). Within one orientation con
 
 **Amplitudes (reading, with its sources).** The crossing is the inter-sector hop of
 `PMAction.DomainWall`, the same for every class, so it gives a common factor `y`. The carrier is a
-single-wall displacement, so `PMFlavor.ExchangeAxis` applies: six of eight vector-class
+single-wall displacement, so `PMConstants.ExchangeAxis` applies: six of eight vector-class
 displacements avoid the reference axis (in-cycle), every spinor-class displacement touches it (a
 node crossing). So `m_g ∝ y · κ_{label g}`, with `κ` unsuppressed for the label-`v` generation and
 node-suppressed for the two others: one heavy generation and two light ones, the heavy one being the

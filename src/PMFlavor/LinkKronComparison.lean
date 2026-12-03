@@ -7,7 +7,7 @@ import PMFlavor.KronSeries
 **The shared object.** A generation is a pair of glue classes (`PMAction.GenerationEncoding.occupiedClasses`),
 so there is a bipartite incidence graph: three generation vertices, three class vertices, and a
 leg from a generation to each of its two classes. Every class vertex has exactly two legs, the two
-generations that contain it (`ExchangeAxis.one_pair_through`).
+generations that contain it (`PMConstants.ExchangeAxis.one_pair_through`).
 
 * `linkOverlap_eq_gram`: `SubstrateLink`'s glue-class overlap is the Gram matrix `B Bᵀ` of the
   incidence `B`: each entry a sum over classes of a product of two legs with unit denominator.

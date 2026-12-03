@@ -1,5 +1,5 @@
 import PMKAutomaton.Interface
-import PMFlavor.ExchangeAxis
+import PMConstants.ExchangeAxis
 
 /-!
 # What separates the two node-crossing mixings: the wall a class sits on

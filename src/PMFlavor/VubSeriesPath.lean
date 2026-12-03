@@ -1,5 +1,5 @@
 import PMFlavor.CKM
-import PMFlavor.NodeElimination
+import PMAction.NodeElimination
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
@@ -10,7 +10,7 @@ degree of a class vertex in the generation–class incidence (`LinkKronCompariso
 not an independent count.
 
 **Construction.** The two node-crossing quark mixings pass the reference node (`ExchangeAxis`):
-in through the node and back out, two legs (`NodeElimination.two_legs`), each of impedance
+in through the node and back out, two legs (`PMAction.NodeElimination.two_legs`), each of impedance
 `Z_geo = α⁻¹` (`PMSubstrate.causalCoupling`). Impedances in series add (Ohm,
 `PMSubstrate.ProtocolToll`, as in `PMConstants.VevImpedance.series`), and a boundary of unit width
 adds its length `π` (Barbier, `PMSubstrate.Capacity.barbier`; the same boundary as

@@ -61,10 +61,10 @@ import PMFlavor.ChordBranch
 import PMFlavor.FlavourCoherence
 import PMFlavor.WolfensteinOctant
 import PMFlavor.CabibboDressing
-import PMFlavor.ExchangeAxis
+import PMConstants.ExchangeAxis
 import PMFlavor.ExchangeChirality
 import PMFlavor.TransferGraph
-import PMFlavor.ReferenceRouting
+import PMAction.ReferenceRouting
 import PMFlavor.OrientationDoublet
 import PMFlavor.EventTransfer
 import PMFlavor.RefreshLabel
@@ -72,7 +72,7 @@ import PMFlavor.InCycleEvent
 import PMFlavor.TransferAmplitude
 import PMFlavor.ConductionRule
 import PMFlavor.InclusiveWidth
-import PMFlavor.NodeElimination
+import PMAction.NodeElimination
 import PMFlavor.DressingChannels
 import PMFlavor.DressingEvent
 import PMFlavor.DressingInheritance

@@ -15,9 +15,9 @@ label `m = b + c`).
   equal-class crossing is the gap-zero case.
 * `label_is_reference_iff`: the generation whose label is the reference's class `v` is exactly the
   one containing neither copy of `v` (both of its classes are spinor). Its insertion is a vector
-  displacement, which can stay off the reference axis (`ExchangeAxis.vector_free`, in-cycle); the
+  displacement, which can stay off the reference axis (`PMConstants.ExchangeAxis.vector_free`, in-cycle); the
   other two generations' insertions are spinor displacements, which always touch it
-  (`ExchangeAxis.spinor_touch`, a node crossing).
+  (`PMConstants.ExchangeAxis.spinor_touch`, a node crossing).
 * `label_v_mixings_cross`, `other_has_in_cycle`: the same generation is the only one whose mixings with both others go
   through spinor classes (`GenerationLabel.transition_class`: generations `m, m'` mix through
   `m + m'`). So the generation with the unsuppressed mass insertion is the one with two

@@ -23,7 +23,7 @@ same orientation that sets the sign of any CP phase (`PMFlavor.LinkFlux`).
 
 `edge_carrier`: on wall `true` the change `g → g + 1` uses a carrier of class `e (g − 1)`. So the
 one edge whose carrier is the reference's class `v` joins the two generations other than the label-`v`
-one, and both edges at the label-`v` generation use spinor carriers. With `PMFlavor.ExchangeAxis`
+one, and both edges at the label-`v` generation use spinor carriers. With `PMConstants.ExchangeAxis`
 (vector displacements mostly in-cycle, spinor ones through the node), the edge between the two light
 generations is unsuppressed and both edges at the heavy generation are node-suppressed: the coarse
 CKM pattern (`|V_us|` large, `|V_ub|`, `|V_cb|` small). The mass composite (`GenerationDiagonal`) and the

@@ -1,5 +1,7 @@
 # PMAction — open work
 
+- Derive whether e and u need an extra carrier factor relative to nu and d (candidates: charge-dependent dressing, wall asymmetry, conjugate link); derive, do not fit. First admit a wall-specific normalized, clocked node-restoring process: `NodeCarriers.wall_asymmetry` prevents inferring one common two-wall carrier law from reference stationarity. No node-law species spectrum is selected yet.
+
 - Derive the charged-lepton and reference rest execution: complete primitive event counts, shared-resource ownership or parallelism, pulse durations, mandatory response and the amplitude-to-count map. The downstream `SubstrateSchedule` fixes the substrate service totals and fits a supplied reference booking; it does not derive compulsory reference work or identify a channel service with a primitive transfer. `RestSchedule` retains the conditional general event budget. Supply an admitted joint labelled stochastic execution and common primitive clock: `RootTransferPhase.heat_matches` matches two transfer ticks, not a service quota to an attempt count. The downstream residual scalar constraints still select no carrier ratio or branch.
 
 - Derive the occupied footprint-to-phase identification and the physical unit calibration in [SCOPE](../../SCOPE.md#named-premises). The first-order charged Economy phase is zero; derive the next-order phase before using it as the electron unit. Keep the exact full-wall and effective singular operators distinct until their bridge is proved.

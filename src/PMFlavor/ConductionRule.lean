@@ -14,7 +14,7 @@ How a conductance becomes a mixing observable is the rule the node crossings alr
 * a quark coupling is the admittance between the two generations, and that admittance is the mixing
   amplitude itself (`KronSeries`: the reduced coupling is the series admittance, no further function
   applied);
-* a lepton-axis coupling is a conductance read as a probability (`NodeElimination.one_leg`,
+* a lepton-axis coupling is a conductance read as a probability (`PMAction.NodeElimination.one_leg`,
   Landauer).
 
 Applied to the in-cycle share with no sine: `quark_rule`, `s₁₂ = π/14` (`= CKM.s12`), and

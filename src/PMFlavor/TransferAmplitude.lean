@@ -20,7 +20,7 @@ fitted.
 * `promoB`: the node is one end of the promotion (its hop starts inside the node's refresh), so the
   path is one leg and the boundary, `1/(Z + π)`. `promoB_ratio`: `promoB / jump` lies in
   `(1.97, 1.98)`.
-* `promoC`: one leg read as a probability, as for a lepton-axis state (`NodeElimination.one_leg`):
+* `promoC`: one leg read as a probability, as for a lepton-axis state (`PMAction.NodeElimination.one_leg`):
   amplitude `√α`. `promoC_sq`: `promoC² = α`; `promoC_ratio_sq`: `(promoC / jump)²` lies in
   `(560, 561)`.
 
