@@ -1,3 +1,4 @@
+import PMConstants.ProgramClasses
 import PMElementaryParticles.EPSpine
 import PMElementaryParticles.FootprintNoGo
 import PMSubstrate.SpeciesFootprints
@@ -175,7 +176,7 @@ theorem relevant_floor (p : EPSpine.Program) (h : p.Pillars) : 1 ≤ relevant p 
 This is a pillar witness, not a held-event minimum. -/
 theorem one_relevant_in_every_generation
     (g : EPSpine.Generation) (c : PMConstants.PacketGaugeActions.Channels)
-    (hc : PMElementaryParticles.ProgramClasses.classOf c ≠ 4) :
+    (hc : PMConstants.ProgramClasses.classOf c ≠ 4) :
     ∃ p : EPSpine.Program, p.generation = g ∧ p.label = c ∧ p.Pillars ∧ relevant p = 1 := by
   obtain ⟨r, hr, hk⟩ := EPSpine.exists_root_of_key g
   refine ⟨⟨c, g, leastRef c, fun _ => oneFiringN 43 0, r, hr, hk⟩,

@@ -1,3 +1,4 @@
+import PMConstants.CarrierChannels
 import PMElementaryParticles.Catalogue
 
 /-!
@@ -89,8 +90,8 @@ theorem lepton_permuteColour : ∀ (a b : Fin 3) (c : Channels),
 
 /-- Weak steps preserve B and L, but their electric change needs the charged gauge direction. -/
 theorem weak_not_electric :
-    CarrierChannels.electric (flipWeak (.inr (.inr (.inl 0)))) ≠
-      CarrierChannels.electric (.inr (.inr (.inl 0))) := by decide +kernel +revert
+    PMConstants.CarrierChannels.electric (flipWeak (.inr (.inr (.inl 0)))) ≠
+      PMConstants.CarrierChannels.electric (.inr (.inr (.inl 0))) := by decide +kernel +revert
 
 /-- A lightest single entry in an exact Q/B/L sector can have a lighter two-body final state.
 This rational toy energy is a logical counterexample, not a physical energy assignment. -/

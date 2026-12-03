@@ -1,5 +1,5 @@
 import PMElementaryParticles.RingSurvivors
-import PMElementaryParticles.ProgramClasses
+import PMConstants.ProgramClasses
 import PersistenceMechanics.Requirements
 
 /-!
@@ -47,7 +47,7 @@ open PMElementaryParticles.IsolatedExcitation
 open PMElementaryParticles.HeavyFlipControl
 open PMElementaryParticles.RingRates
 open PMElementaryParticles.RingSurvivors
-open PMElementaryParticles.ProgramClasses
+open PMConstants.ProgramClasses
 
 /-- A program on the 43-site clock ring. -/
 structure RingProgram where

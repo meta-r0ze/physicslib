@@ -1,3 +1,4 @@
+import PMConstants.ProgramClasses
 import PMKAutomaton.ClassicalLimit
 import PMSubstrate.ClockScale
 import PMElementaryParticles.ReversalEvents
@@ -119,7 +120,7 @@ def quietProgram (g : Generation) (c : Channels) : Program :=
 theorem quiet_x0 (g : Generation) (c : Channels) : (quietProgram g c).x0 = 1 :=
   (rootAtOne_spec g).2.2
 
-theorem quiet_program_pillars (g : Generation) (c : Channels) (hc : ProgramClasses.classOf c ≠ 4) :
+theorem quiet_program_pillars (g : Generation) (c : Channels) (hc : PMConstants.ProgramClasses.classOf c ≠ 4) :
     (quietProgram g c).Pillars := quiet_pillars c _ hc
 
 theorem quiet_program_total (g : Generation) (c : Channels) : total (quietProgram g c) = 1 := by
@@ -176,10 +177,10 @@ theorem readable_generation (read : RingObservation → RetainedReference) (p : 
 
 theorem readable_class_record (read : RingObservation → RetainedReference) (p : Program)
     (h : ReadableReference read p) (n : ℕ) :
-    ProgramClasses.classOf (read (observe p ((n+1)*43))).2.1 = ProgramClasses.classOf p.label ∧
+    PMConstants.ProgramClasses.classOf (read (observe p ((n+1)*43))).2.1 = PMConstants.ProgramClasses.classOf p.label ∧
     labelRecord (read (observe p ((n+1)*43))).2.1 = labelRecord p.label := by
   have hc := congrArg (fun x : RetainedReference => x.2.1) (h n)
-  exact ⟨congrArg ProgramClasses.classOf hc, congrArg labelRecord hc⟩
+  exact ⟨congrArg PMConstants.ProgramClasses.classOf hc, congrArg labelRecord hc⟩
 
 theorem readable_internal (read : RingObservation → RetainedReference) (p : Program)
     (h : ReadableReference read p) (n : ℕ) :
@@ -209,7 +210,7 @@ theorem no_uniform_quiet_decoder (c : Channels) :
   exact hne (congrArg Prod.fst (hg.symm.trans hk))
 
 /-- A shared faithful reader cannot simply be added as a consequence of the old pillars. -/
-theorem no_decoder_for_all_current_programs (c : Channels) (hc : ProgramClasses.classOf c ≠ 4) :
+theorem no_decoder_for_all_current_programs (c : Channels) (hc : PMConstants.ProgramClasses.classOf c ≠ 4) :
     ¬ ∃ read : RingObservation → RetainedReference,
       ∀ p : Program, p.Pillars → ReadableReference read p := by
   rintro ⟨read, h⟩
@@ -305,7 +306,7 @@ theorem coded_pillars (g : Generation) : (codedProgram g).Pillars := by
     rw [coded_count, ite_eq_left hd]
     decide
   · exact (leastRef_hamming exampleChannel).symm.le
-  · change ProgramClasses.classOf exampleChannel ≠ 4
+  · change PMConstants.ProgramClasses.classOf exampleChannel ≠ 4
     decide +kernel
   · intro b hd
     change bitOf (labelRecord exampleChannel) b ≠ bitOf (refRecord (leastRef exampleChannel)) b at hd
@@ -504,7 +505,7 @@ def explicitSlots (f : Footprint) : Finset Pillar :=
 
 /-- Current ring pillars do not imply six separately charged baseline prices. -/
 theorem ring_pillars_do_not_force_six_prices (g : EPSpine.Generation)
-    (c : PMConstants.PacketGaugeActions.Channels) (hc : ProgramClasses.classOf c ≠ 4) :
+    (c : PMConstants.PacketGaugeActions.Channels) (hc : PMConstants.ProgramClasses.classOf c ≠ 4) :
     (quietProgram g c).Pillars ∧
       explicitSlots (ReversalEvents.footprint (quietProgram g c)) = ∅ := by
   refine ⟨quiet_program_pillars g c hc,?_⟩

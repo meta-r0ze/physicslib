@@ -1,12 +1,12 @@
 import PMAction.AlignedWalk
 import PMAction.WallExchange
-import PMElementaryParticles.CarrierChannels
+import PMConstants.CarrierChannels
 import Mathlib.Data.Matrix.Basis
 
 /-!
 # Electric charge on an independent channel payload
 
-The diagonal reads CarrierChannels.electric. No literal charge table is
+The diagonal reads PMConstants.CarrierChannels.electric. No literal charge table is
 introduced. Free Clifford links act on spin and leave this payload fixed;
 both directed free links commute with electric charge. For a supplied wall
 link Y, the exact constraint is Y_ab=0 whenever Q_a differs from Q_b.
@@ -25,7 +25,7 @@ open Matrix PMAction PMConstants.PacketGaugeActions
 open scoped Kronecker
 
 /-- The canonical rational carrier charge, cast to the amplitude field. -/
-def charge : Matrix Channels Channels ℂ := diagonal fun c => (CarrierChannels.electric c : ℂ)
+def charge : Matrix Channels Channels ℂ := diagonal fun c => (PMConstants.CarrierChannels.electric c : ℂ)
 
 theorem charge_hermitian : charge.IsHermitian := by
   simp [Matrix.IsHermitian, charge, diagonal_conjTranspose]
@@ -33,7 +33,7 @@ theorem charge_hermitian : charge.IsHermitian := by
 /-- Exact family of allowed payload matrices, with no coefficient chosen. -/
 theorem charge_blocks (Y : Matrix Channels Channels ℂ) :
     charge*Y=Y*charge ↔
-      ∀ a b, ((CarrierChannels.electric a-CarrierChannels.electric b : ℚ) : ℂ)*Y a b=0 := by
+      ∀ a b, ((PMConstants.CarrierChannels.electric a-PMConstants.CarrierChannels.electric b : ℚ) : ℂ)*Y a b=0 := by
   constructor
   · intro h a b
     have he := congrArg (fun M : Matrix Channels Channels ℂ => M a b) h
@@ -79,8 +79,8 @@ def chargedEntry : Matrix Channels Channels ℂ := Matrix.single neutrino electr
 theorem charged_entry_obstruction :
     (charge*chargedEntry-chargedEntry*charge) neutrino electron=1 := by
   norm_num [charge, chargedEntry, Matrix.diagonal_mul, Matrix.mul_diagonal,
-    Matrix.single_apply, neutrino, electron, CarrierChannels.electric,
-    CarrierChannels.axis, CarrierChannels.positiveSign, PMConstants.Hypercharge.electric,
+    Matrix.single_apply, neutrino, electron, PMConstants.CarrierChannels.electric,
+    PMConstants.CarrierChannels.axis, PMConstants.CarrierChannels.positiveSign, PMConstants.Hypercharge.electric,
     PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
 
 theorem charged_entry_not_conserved : charge*chargedEntry ≠ chargedEntry*charge := by

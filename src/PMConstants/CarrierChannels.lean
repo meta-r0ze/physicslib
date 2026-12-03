@@ -3,7 +3,7 @@ import PMConstants.CarrierRepresentation
 import PMConstants.PacketGaugeActions
 
 /-!
-# The 16 channels as carriers: wall, axis and sign
+# The 16 channels as carriers: left/right role, internal axis and sign
 
 `PMConstants.CarrierRepresentation` builds the channel content from carriers. Each nontrivial
 D₄ glue class has eight minimal carriers, `±2eᵢ`: four axes, two signs. The reference holds one
@@ -17,7 +17,9 @@ This module reads every channel of `PacketGaugeActions.Channels` as a triple:
 * `axis`: `0` is the lepton axis; `1, 2, 3` are the colour axes.
 * `positiveSign`: the carrier's sign, the only move that keeps its axis.
 
-Each (wall, carrier) is exactly one channel (`carrier_exists`, `channel_carrier`,
+The channel wall is its left/right packet role; KA SectorPillars keeps an
+independent spacetime outer-wall label until the vacuum-lock screen is applied.
+Each (channel role, carrier) is exactly one channel (`carrier_exists`, `channel_carrier`,
 `channel_unique`). The charges come from the
 carriers: `bl` by axis and `t3` by sign (`CarrierRepresentation`). The wall charge is `bl` on the
 reference wall and `bl + 2 t3` on the other (`hyper_from_carriers`). The electric charge is
@@ -27,7 +29,7 @@ reference wall and `bl + 2 t3` on the other (`hyper_from_carriers`). The electri
 
 noncomputable section
 
-namespace PMElementaryParticles.CarrierChannels
+namespace PMConstants.CarrierChannels
 
 open PMConstants PacketGaugeActions CarrierRepresentation
 
@@ -71,7 +73,7 @@ theorem channel_carrier :
 theorem channel_unique :
     ∀ c c' : Channels, wall c = wall c' → axis c = axis c' → positiveSign c = positiveSign c' →
       c = c' := by
-  decide
+  decide +kernel
 
 theorem bl_t3_from_carriers :
     ∀ v : CarrierRepresentation.V, bl v = CarrierRepresentation.blAxis (decide (carrierAxis v = 0)) ∧ t3 v = t3Sign (positive v) := by
@@ -107,4 +109,4 @@ theorem electric_transport (c : Channels) :
     decide +kernel
   exact h _ c (channelEquiv_index c)
 
-end PMElementaryParticles.CarrierChannels
+end PMConstants.CarrierChannels

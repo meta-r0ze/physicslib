@@ -1,5 +1,8 @@
 # PMKAutomaton — open work
 
+- Admit typed sector survival before deriving prices: physical non-viable set/disturbances, full reference readout, coin coherence, node-leg event prices and recurring cycles (`SectorPillars.RealizesGeneric`). Derive an isolated-colour failure, for example a robust Margin failure against colour-field disturbances, before replacing `Catalogue.IsolatedColourPremise`. No current label screen is confinement.
+- Derive stage-two pillar counts from those executions. Keep the residual fixed (`OccupancyCost.countable_costs_at_residual`); a numerical ledger match is not an event-count derivation.
+
 - Derive the physical zero-mode texture frame and its next-order off-diagonal perturbation, including any third-state coupling. Prove an up-rotation error and the charged-current identification before applying `TextureZeroReadout.DownSectorCarriesCabibbo`; resolve whether the aperture is an angle or a sine entry for that readout.
 
 - Resolve the mass-unit fork in SCOPE: admit either the next-order electron phase and single-line conversion, or the occupied independent lines and additive phase account with a one-event electron. Test the unsuppressed-link scale as an alternative physical calibration; preserve the existing ledgers until its conversion is proved.

@@ -1,3 +1,4 @@
+import PMConstants.CarrierChannels
 import PMElementaryParticles.Catalogue
 import PMElementaryParticles.WalkCharge
 import PMConstants.PacketTraceForm
@@ -93,8 +94,8 @@ theorem charged_weak_grade (s : Fin 2) :
   simp only [WalkCharge.charge,diagonal_mul,mul_diagonal,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul]
   fin_cases s <;> fin_cases c <;> fin_cases d <;>
     norm_num [chargedWeak,PacketTraceForm.weakGen,block,Matrix.single,
-      Matrix.kroneckerMap_apply,CarrierChannels.electric,CarrierChannels.axis,
-      CarrierChannels.positiveSign,Hypercharge.electric,CarrierRepresentation.blAxis,
+      Matrix.kroneckerMap_apply,PMConstants.CarrierChannels.electric,PMConstants.CarrierChannels.axis,
+      PMConstants.CarrierChannels.positiveSign,Hypercharge.electric,CarrierRepresentation.blAxis,
       CarrierRepresentation.t3Sign]
 
 set_option maxHeartbeats 5000000 in
@@ -105,7 +106,7 @@ theorem colour_electric_neutral (A : Matrix (Fin 3) (Fin 3) ℂ) :
   simp only [WalkCharge.charge,diagonal_mul,mul_diagonal]
   fin_cases c <;> fin_cases d <;>
     norm_num [PacketTraceForm.colourGen,block,Matrix.kroneckerMap_apply,
-      CarrierChannels.electric,CarrierChannels.axis,CarrierChannels.positiveSign,
+      PMConstants.CarrierChannels.electric,PMConstants.CarrierChannels.axis,PMConstants.CarrierChannels.positiveSign,
       Hypercharge.electric,CarrierRepresentation.blAxis,CarrierRepresentation.t3Sign] <;> ring
 
 end PMElementaryParticles.CatalogueGauge

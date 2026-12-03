@@ -1,3 +1,4 @@
+import PMConstants.ProgramClasses
 import PMElementaryParticles.SpacetimeProgram
 
 /-!
@@ -185,7 +186,7 @@ theorem quiet_total (c : PMConstants.PacketGaugeActions.Channels) (x0 : Fin 43) 
   simpa [hamming, bitOf] using leastRef_hamming c
 
 theorem quiet_pillars (c : PMConstants.PacketGaugeActions.Channels) (x0 : Fin 43)
-    (hc : ProgramClasses.classOf c ≠ 4) :
+    (hc : PMConstants.ProgramClasses.classOf c ≠ 4) :
     ProgramWitness.Pillars ⟨c, leastRef c, quietEqualRing c, x0⟩ := by
   refine ⟨?_, ?_, ?_, hc, ?_, ?_⟩
   · exact (quiet_total c x0).le.trans (by decide)

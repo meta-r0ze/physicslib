@@ -119,10 +119,20 @@ The Higgs comparison row has no admitted scalar entry in this catalogue.
 
 ## Persistence filter
 
+The canonical typed sector predicates are KA `SectorPillars`, with the generic
+necessity theorem in `PersistenceMechanics.PillarNecessity`. Physical viable-set,
+readout, coin/coherence, leg-price and cycle identifications remain hypotheses.
+The gauge-Map screen has 90 channel/key/outer-wall labels, or 45 under the
+additional vacuum lock; these counts suppress spin polarization and are not a
+physical survivor census. The locked screen still has 36 colour components.
+`count_not_forced` proves there is no unique full six-predicate count yet.
+The receiver-only PMChecks pillar predicates and their private toy enumeration
+are deleted. No record-bit receiver reading is used to identify particles.
+
 | Filter | Certificate or input | Output | Limit |
 | --- | --- | --- | --- |
-| Matter Map | `Catalogue.map_observable_iff`; `ProgramClasses.invisible_iff` | 45 matter components, or 90 with conjugates (`visible_matter_count`, `visible_signed_count`). | Removes only class 4 under these observables. It does not exclude neutral gauge particles. |
-| Isolated colour | P `Catalogue.IsolatedColourPremise`, recorded once in SCOPE | 18 signed matter components and 4 electroweak directions (`isolated_counts`); total 22 (`isolated_total`). | Ring Margin does not prove confinement. Quark/gluon components remain available inside composite systems. |
+| Matter Map | `Catalogue.map_observable_iff`; `PMConstants.ProgramClasses.invisible_iff` | 45 matter components, or 90 with conjugates (`visible_matter_count`, `visible_signed_count`). | Removes only class 4 under these observables. It does not exclude neutral gauge particles. |
+| Isolated colour | P `Catalogue.IsolatedColourPremise`, recorded once in SCOPE | 18 signed matter components and 4 electroweak directions (`isolated_counts`); total 22 (`isolated_total`). | `SectorPillars.coloured_exclusion_needs_input` leaves confinement to a physical Margin/coherence/Toll/cycle law. Quark/gluon components remain available inside composite systems. |
 | Both conditions | `Catalogue.persistent_subset` | Any persistent entry satisfying these hypotheses is in `isolatedCandidates`. | Membership is necessary, not a recurrence certificate or proof of stability. |
 
 The 18 matter components are six per generation: charged-lepton left/right

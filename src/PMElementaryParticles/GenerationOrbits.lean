@@ -1,3 +1,4 @@
+import PMConstants.ProgramClasses
 import PMElementaryParticles.GluedExcursions
 import PMKAutomaton.ClockTickWeights
 import PMKAutomaton.Machine.SliceHop
@@ -57,7 +58,7 @@ namespace PMElementaryParticles.GenerationOrbits
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
 open PMKAutomaton.ClockTickWeights PMSubstrate.Lattices
 open PMElementaryParticles.EPSpine PMElementaryParticles.EPLabelGen
-open PMElementaryParticles.ProgramClasses PMConstants.PacketGaugeActions
+open PMConstants.ProgramClasses PMConstants.PacketGaugeActions
 open PMAction.SubstrateWeylRoots (reflectIn)
 
 private theorem pair_sub (x y z : V) : pairing (x-y) z = pairing x z - pairing y z := by
@@ -203,7 +204,7 @@ theorem sliceHop_swaps :
 existing weak/colour orbit; the image generation is the induced key action. -/
 def RespectsClass (s : sliceGroup) (k : Fin 6) : Prop :=
   ∀ (g : Generation) (c : Channels), classOf c = k →
-    ∃ d : Channels, classOf d = k ∧ ProgramClasses.Joined c d ∧
+    ∃ d : Channels, classOf d = k ∧ PMConstants.ProgramClasses.Joined c d ∧
       s.val (channelE8Gen (genIndex g) c) =
         channelE8Gen (genIndex (generationAction s g)) d
 

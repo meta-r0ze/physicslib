@@ -1,3 +1,4 @@
+import PMConstants.CarrierChannels
 import PMElementaryParticles.SubstrateFinalStates
 import PMElementaryParticles.CarrierSpecies
 import PMElementaryParticles.ChargeProtocols
@@ -19,7 +20,7 @@ open PMElementaryParticles.SubstrateFinalStates
 
 /-- Rational charge of a channel, read through its base protocol. -/
 def channelCharge (c : PMConstants.PacketGaugeActions.Channels) : ℚ :=
-  CarrierChannels.electric c
+  PMConstants.CarrierChannels.electric c
 
 /-- One row of the channel/particle ledger. -/
 structure ChannelRow where

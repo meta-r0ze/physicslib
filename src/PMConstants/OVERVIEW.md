@@ -417,3 +417,11 @@ here. The constants reporter is `tools/e8p`, which reads this library through
 all-touch spinor counts, moved from PMFlavor. These are internal displacement
 counts, not a placement of Dirac components or a physical carrier-amplitude law.
 The reference-wall class routing is separately owned by PMAction `ReferenceRouting`.
+
+## Canonical channel observability
+
+`CarrierChannels` and `ProgramClasses` moved here from EP, without duplicate
+sources. The sixteen-channel axis/sign readout and weak/colour/hypercharge
+invisibility tests can now feed KA without a reverse paper import. These
+internal gauge tests leave fifteen labels; they do not exhaust the typed
+spacetime/key observables or prove isolated-colour confinement.

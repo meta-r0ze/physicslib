@@ -1,3 +1,4 @@
+import PMConstants.ProgramClasses
 import PMSubstrate.SpeciesFootprints
 import PMElementaryParticles.SharedUnits
 import PMElementaryParticles.PhysicalUnits
@@ -67,7 +68,7 @@ export PMElementaryParticles.TauE8 (tauLifetimeE8_bounds)
 
 /-! ## Program spine -/
 
-export PMElementaryParticles.ProgramClasses
+export PMConstants.ProgramClasses
   (classOf visibleClasses visibleClasses_card visibleChannels visible_channels_card invisible_iff)
 export PMElementaryParticles.EPSpine
   (Generation generation_card Program programs_card singlet_no_program)

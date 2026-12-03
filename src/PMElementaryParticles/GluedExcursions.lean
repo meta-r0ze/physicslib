@@ -1,3 +1,5 @@
+import PMConstants.CarrierChannels
+import PMConstants.ProgramClasses
 import PMElementaryParticles.FootprintNoGo
 import PMElementaryParticles.TierLedger
 import PMKAutomaton.ClockPlaneProjection
@@ -65,7 +67,7 @@ All typed-compatible displacement sets and clock histograms are empty; both span
 All raw charge-conserving label-changing pair sets are empty, with zero spans and empty histograms.
 
 `ProtocolInventory.baseProtocol_carrier` derives the base-species names from
-`CarrierChannels.axis`, `positiveSign` and `wall`. Class 0 contains both up and
+`PMConstants.CarrierChannels.axis`, `positiveSign` and `wall`. Class 0 contains both up and
 down; class 3 contains both electron and neutrino. Thus there are seven visible
 class/species groups, and 21 report rows, covering 45 channel/generation indices.
 This does not change the 15 class/generation witnesses of `EPSpine.programs_card`.
@@ -138,7 +140,7 @@ def restoringPairs (g : Fin 3) : List (V × V) :=
 def partners (c : Channels) : Finset Channels :=
   (Finset.univ : Finset Channels).filter fun d =>
     d ≠ c ∧ (d = flipWeak c ∨ ∃ a b : Fin 3, d = permuteColour a b c) ∧
-      CarrierChannels.electric d = CarrierChannels.electric c
+      PMConstants.CarrierChannels.electric d = PMConstants.CarrierChannels.electric c
 
 def targetIncrements (g : Fin 3) (c : Channels) : Finset Wt :=
   (partners c).image fun d => internalContent (channelE8Gen g d) -
@@ -273,7 +275,7 @@ theorem relabelPairs_empty (g : Fin 3) (c : Channels) : relabelPairs g c = [] :=
 
 /-- The report groups channels by the existing carrier axis/sign species rule. -/
 def speciesChannels (k : Fin 6) (b : ProtocolInventory.BaseProtocol) : Finset Channels :=
-  Finset.univ.filter fun c => ProgramClasses.classOf c = k ∧
+  Finset.univ.filter fun c => PMConstants.ProgramClasses.classOf c = k ∧
     ProtocolInventory.baseProtocol c = some b
 
 /-- Multiplicities of the seven visible class/species groups. -/
@@ -282,9 +284,9 @@ theorem class_species_inventory :
     (speciesChannels 1 .up).card = 3 ∧ (speciesChannels 2 .down).card = 3 ∧
     (speciesChannels 3 .electron).card = 1 ∧ (speciesChannels 3 .neutrino).card = 1 ∧
     (speciesChannels 5 .electron).card = 1 ∧
-    (∀ c ∈ ProgramClasses.visibleChannels, ∃ b, c ∈ speciesChannels (ProgramClasses.classOf c) b) := by
-  have visible_species : ∀ c ∈ ProgramClasses.visibleChannels,
-      c ∈ speciesChannels (ProgramClasses.classOf c)
+    (∀ c ∈ PMConstants.ProgramClasses.visibleChannels, ∃ b, c ∈ speciesChannels (PMConstants.ProgramClasses.classOf c) b) := by
+  have visible_species : ∀ c ∈ PMConstants.ProgramClasses.visibleChannels,
+      c ∈ speciesChannels (PMConstants.ProgramClasses.classOf c)
         ((ProtocolInventory.baseProtocol c).getD .neutrino) := by
     decide +kernel
   refine ⟨by decide +kernel, by decide +kernel, by decide +kernel,
@@ -308,11 +310,11 @@ theorem restoringPairs_mem (g : Fin 3) (r₁ r₂ : V) :
 
 /-- A nontrivial weak flip changes electric charge. -/
 theorem weak_partner_charge_changes : ∀ c : Channels,
-    flipWeak c ≠ c → CarrierChannels.electric (flipWeak c) ≠ CarrierChannels.electric c := by
+    flipWeak c ≠ c → PMConstants.CarrierChannels.electric (flipWeak c) ≠ PMConstants.CarrierChannels.electric c := by
   decide +kernel
 
 theorem partner_counts : ∀ c : Channels,
-    (partners c).card = if CarrierChannels.axis c = 0 then 0 else 2 := by decide +kernel
+    (partners c).card = if PMConstants.CarrierChannels.axis c = 0 then 0 else 2 := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in

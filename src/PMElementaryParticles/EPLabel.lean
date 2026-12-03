@@ -1,3 +1,4 @@
+import PMConstants.ProgramClasses
 import PMElementaryParticles.EPSpine
 import PMElementaryParticles.ChannelPlacement
 
@@ -40,7 +41,7 @@ namespace PMElementaryParticles.EPLabel
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSites
 open PMConstants.PacketGaugeActions
 open PMElementaryParticles.ChannelPlacement
-open PMElementaryParticles.ProgramClasses PMElementaryParticles.EPSpine
+open PMConstants.ProgramClasses PMElementaryParticles.EPSpine
 
 /-- Internal content: the pairings with the internal simple roots. -/
 def internalContent (z : V) : Fin 4 → ℤ :=

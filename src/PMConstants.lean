@@ -194,3 +194,5 @@ import PMConstants.CarrierPhaseComparison
 import PMConstants.CarrierRegisterChirality
 import PMConstants.PlanckReadout
 import PMConstants.ExchangeAxis
+import PMConstants.CarrierChannels
+import PMConstants.ProgramClasses

@@ -2,12 +2,12 @@ import PMConstants.ChannelOccupancy
 import PMConstants.ReferenceLink
 import PMElementaryParticles.GappedGluedCrossing
 import PMKAutomaton.Interface
-import PMElementaryParticles.CarrierChannels
+import PMConstants.CarrierChannels
 
 /-!
 # The occupied light projection from the carrier wall charge
 
-The wall charge of the carriers (`CarrierChannels.hyper`, the hypercharge) as a diagonal
+The wall charge of the carriers (`PMConstants.CarrierChannels.hyper`, the hypercharge) as a diagonal
 operator, `wallCharge`, detects exactly the occupied directions of the glued protocol inventory,
 including coherent superpositions. Its range projection removes the single gauge-invisible static
 slot. The packet's charge generator is this operator (`charge_eq_wall`). Carried to the wall
@@ -23,7 +23,7 @@ open PMElementaryParticles.ProtocolInventory PMElementaryParticles.ControlledGlu
 open scoped Kronecker
 
 /-- The carrier wall charge as a diagonal operator. -/
-def wallCharge : M := diagonal fun c => (CarrierChannels.hyper c : ℂ)
+def wallCharge : M := diagonal fun c => (PMConstants.CarrierChannels.hyper c : ℂ)
 
 /-- The packet charge generator has no off-diagonal entries. -/
 theorem charge_offDiag {i j : Channels} (h : i ≠ j) : hyperchargeOperator i j = 0 := by
@@ -43,7 +43,7 @@ theorem charge_eq_wall : hyperchargeOperator = wallCharge := by
   rw [charge_eq_diag, wallCharge]
   congr 1
   funext c
-  exact CarrierChannels.packet_charge_eq c
+  exact PMConstants.CarrierChannels.packet_charge_eq c
 
 /-- The full hypercharge transport generator in the channel basis. -/
 theorem charge_diagonal :
@@ -77,7 +77,7 @@ theorem hypercharge_flag (t : ℝ) (c : Channels) :
   PMAction.DiagonalReadout.transport_flag charge_hermitian _ charge_real t c
 
 /-- The wall charge vanishes exactly on the inventory vacancy. -/
-theorem wall_zero_iff : ∀ c : Channels, CarrierChannels.hyper c = 0 ↔ baseProtocol c = none := by
+theorem wall_zero_iff : ∀ c : Channels, PMConstants.CarrierChannels.hyper c = 0 ↔ baseProtocol c = none := by
   decide +kernel
 
 theorem wall_entry_zero_iff (c : Channels) :

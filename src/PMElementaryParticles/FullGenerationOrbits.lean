@@ -1,3 +1,4 @@
+import PMConstants.ProgramClasses
 import PMKAutomaton.ClockSymmetry
 import PMElementaryParticles.GenerationOrbits
 
@@ -32,7 +33,7 @@ noncomputable section
 namespace PMElementaryParticles.FullGenerationOrbits
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
 open PMElementaryParticles.EPSpine PMElementaryParticles.EPLabelGen
-open PMElementaryParticles.ProgramClasses PMConstants.PacketGaugeActions
+open PMConstants.ProgramClasses PMConstants.PacketGaugeActions
 open PMKAutomaton.ClockSymmetry
 
 set_option maxRecDepth 100000 in
@@ -137,7 +138,7 @@ def classGroup (reverse : Bool) (k : Fin 6) : Subgroup (fullGroup reverse) :=
 /-- Setwise placement preservation has exactly the existing weak/colour class meaning. -/
 theorem classGroup_maps {reverse : Bool} {k : Fin 6} (w : classGroup reverse k)
     (g : NonzeroKey) (c : Channels) (hc : classOf c = k) :
-    ∃ d : Channels, classOf d = k ∧ ProgramClasses.Joined c d ∧
+    ∃ d : Channels, classOf d = k ∧ PMConstants.ProgramClasses.Joined c d ∧
       w.val.val.val (channelE8Gen (genIndex g) c) =
         channelE8Gen (genIndex (generationAction w.val g)) d := by
   have hp : InClass k (g, channelE8Gen (genIndex g) c) := ⟨c, hc, rfl⟩

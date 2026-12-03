@@ -1,5 +1,8 @@
 # PMElementaryParticles — open work
 
+- Admit typed sector survival before deriving prices: physical non-viable set/disturbances, full reference readout, coin coherence, node-leg event prices and recurring cycles (`SectorPillars.RealizesGeneric`). Derive an isolated-colour failure, for example a robust Margin failure against colour-field disturbances, before replacing `Catalogue.IsolatedColourPremise`. No current label screen is confinement.
+- Derive stage-two pillar counts from those executions. Keep the residual fixed (`OccupancyCost.countable_costs_at_residual`); a numerical ledger match is not an event-count derivation.
+
 - Derive whether e and u need an extra carrier factor relative to nu and d (candidates: charge-dependent dressing, wall asymmetry, conjugate link); derive, do not fit. First admit a wall-specific normalized, clocked node-restoring process: `NodeCarriers.wall_asymmetry` prevents inferring one common two-wall carrier law from reference stationarity. No node-law species spectrum is selected yet.
 
 - derive K/k (approximately 64 or 1/64) for leptons. These are comparison targets, not selected Lean values. Admit the class/wall-resolved carrier event and clock map; determine the physical branch.
@@ -25,7 +28,7 @@ and the [node-machine interface](../PMKAutomaton/TODO.md#node-machine-roadmap).
 
 - Derive exclusion of isolated colour non-singlets from the interacting pillars; remove the supplied colour filter (`Catalogue.IsolatedColourPremise`, SCOPE).
 - Derive recurrence and Margin for the candidate modes; Map/colour filtering alone does not prove persistence (`Catalogue.persistent_subset`).
-- Check physical observability of neutral modes separately from the matter-only invisible class (`ProgramClasses.invisible_iff`).
+- Check physical observability of neutral modes separately from the matter-only invisible class (`PMConstants.ProgramClasses.invisible_iff`).
 
 ## Conservation, stability and allowed decays
 

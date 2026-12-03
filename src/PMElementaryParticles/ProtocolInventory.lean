@@ -1,3 +1,4 @@
+import PMConstants.CarrierChannels
 import PMElementaryParticles.ChargeProtocols
 
 /-!
@@ -150,15 +151,15 @@ theorem colourBulk_false_iff_leptonic (c : Channels) :
     simp [colourBulk, ReferenceMasses.leptonic]
 
 /-- "Active" is the wall that carries the reference. -/
-theorem active_eq_wall : ∀ c : Channels, active c = CarrierChannels.wall c := by decide
+theorem active_eq_wall : ∀ c : Channels, active c = PMConstants.CarrierChannels.wall c := by decide
 
 /-- **The protocol labels are wall, carrier axis and sign.** -/
 theorem baseProtocol_carrier : ∀ c : Channels,
     baseProtocol c =
-      if CarrierChannels.axis c ≠ 0 then
-        some (if CarrierChannels.positiveSign c then .up else .down)
-      else if CarrierChannels.positiveSign c = false then some .electron
-      else if CarrierChannels.wall c then some .neutrino else none := by
+      if PMConstants.CarrierChannels.axis c ≠ 0 then
+        some (if PMConstants.CarrierChannels.positiveSign c then .up else .down)
+      else if PMConstants.CarrierChannels.positiveSign c = false then some .electron
+      else if PMConstants.CarrierChannels.wall c then some .neutrino else none := by
   decide
 
 /-- Axis and sign attached to each base protocol. -/

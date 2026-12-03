@@ -23,9 +23,10 @@ Each postulate reading is certified against the actual substrate theorem in
 The three requirements are also stated abstractly (`PMRequirements`), with the framework
 consequence that Conservation + Causality is reversibility.
 
-Concrete weakest predicates on the EP finite protocol are in
-`PMElementaryParticles.PillarPredicates`; each is linked back to this module's
-`Pillar.requirement`.
+Generic model-class necessity is in `PillarNecessity.six_necessary`.
+The downstream typed application is `PMKAutomaton.SectorPillars`, with named
+physical identifications. The former receiver-only pillar enumeration is
+retired; requirement names alone do not select a physical survivor set.
 -/
 
 namespace PersistenceMechanics.Requirements

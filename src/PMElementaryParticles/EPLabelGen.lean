@@ -1,5 +1,6 @@
+import PMConstants.ProgramClasses
 import PMElementaryParticles.EPLabel
-import PMElementaryParticles.CarrierChannels
+import PMConstants.CarrierChannels
 
 /-!
 # Channel placement per generation
@@ -27,7 +28,7 @@ the wall-rule class, and keeps generation and label on every ring walk.
 ## Per-wall symmetry
 
 The sixteen channels are two domain walls of eight carriers
-(`PMConstants.CarrierRepresentation`, read per channel by `CarrierChannels.wall`). Within one
+(`PMConstants.CarrierRepresentation`, read per channel by `PMConstants.CarrierChannels.wall`). Within one
 wall the colour exchanges and the weak flip are exact symmetries of this placement:
 
 * `colour_wall_invariant`, `weak_wall_invariant`: both moves keep a channel's wall.
@@ -48,7 +49,7 @@ open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSites
 open PMConstants.PacketGaugeActions
 open PMElementaryParticles.ChannelVectors PMElementaryParticles.ChannelPlacement
 open PMElementaryParticles.ProtocolInventory
-open PMElementaryParticles.ProgramClasses PMElementaryParticles.EPSpine
+open PMConstants.ProgramClasses PMElementaryParticles.EPSpine
 open PMElementaryParticles.EPLabel
 
 /-- Generation `g`'s channel coordinates: triality applied `g` times. -/
@@ -129,24 +130,24 @@ theorem spine_generations (g : Generation) (k : Fin 6) (hk : k ≠ 4) :
 
 /-- Colour exchange keeps a channel's wall. -/
 theorem colour_wall_invariant : ∀ (a b : Fin 3) (c : Channels),
-    CarrierChannels.wall (permuteColour a b c) = CarrierChannels.wall c := by decide
+    PMConstants.CarrierChannels.wall (permuteColour a b c) = PMConstants.CarrierChannels.wall c := by decide
 
 /-- The weak flip keeps a channel's wall. -/
 theorem weak_wall_invariant : ∀ c : Channels,
-    CarrierChannels.wall (flipWeak c) = CarrierChannels.wall c := by decide
+    PMConstants.CarrierChannels.wall (flipWeak c) = PMConstants.CarrierChannels.wall c := by decide
 
 /-- **Colour exchange is an exact symmetry within a wall.** For two channels on the same wall,
 the lattice pairing of their placed vectors is unchanged, in every generation. The
 transpositions generate the colour group, so this is invariance under the group. -/
 theorem colour_preserves_wall_pairs : ∀ (g : Fin 3) (a b : Fin 3) (c c' : Channels),
-    CarrierChannels.wall c = CarrierChannels.wall c' →
+    PMConstants.CarrierChannels.wall c = PMConstants.CarrierChannels.wall c' →
       PMSubstrate.Lattices.pairing (channelE8Gen g (permuteColour a b c)) (channelE8Gen g (permuteColour a b c'))
         = PMSubstrate.Lattices.pairing (channelE8Gen g c) (channelE8Gen g c') := by
   decide +kernel
 
 /-- **The weak flip is an exact symmetry within a wall.** -/
 theorem weak_preserves_wall_pairs : ∀ (g : Fin 3) (c c' : Channels),
-    CarrierChannels.wall c = CarrierChannels.wall c' →
+    PMConstants.CarrierChannels.wall c = PMConstants.CarrierChannels.wall c' →
       PMSubstrate.Lattices.pairing (channelE8Gen g (flipWeak c)) (channelE8Gen g (flipWeak c'))
         = PMSubstrate.Lattices.pairing (channelE8Gen g c) (channelE8Gen g c') := by
   decide +kernel

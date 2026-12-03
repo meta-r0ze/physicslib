@@ -797,25 +797,70 @@ the requested wall-specific stopping rule.
 
 ## Sector pillars
 
-This is an inventory of checked objects and candidate identifications, not a
-new sector mass ledger. Derived means the stated mathematical result only.
+Generic `PersistenceMechanics.PillarNecessity.six_necessary` applies within
+its stated robust model class. `SectorPillars.RealizesGeneric` lists the six
+application bridges; `sector_necessary` needs them. No physical instance is
+asserted. Stage 1 contains survival predicates only, with no mass assignment.
 
-| Pillar | Existing Lean object | Sector-price status |
+| Pillar | Mechanism to KA object | Checked fact and missing identification |
 | --- | --- | --- |
-| Capacity | `LightSpectrum.plus_characteristic`, `reverse_characteristic` give conditional rest energies; PMAction `MassCurrency.line_events_le`, KA `LineCount.sector_needs_lines` give the principal-phase budget. | Derived spectra and line bound under their inputs. Occupied line count and saturation remain missing. |
-| Map | `BoundaryErasure.erasing_pays_one`; substrate `mapTerm`. | Candidate booked-bit account. A physical sector map, compulsory erased records and its identification with the Map coefficient are missing. |
-| Protocol | PMAction `EventAccounting.weighted_linear`, `TollAmplitude.weightedFlagCost`; substrate `protocolTerm`. | Candidate supplied-event account. The sector's compulsory protocol and its signed mass contribution are missing. |
-| Governor | Substrate `Scheduling`, `ScheduleReconstruction`; KA `SubstrateSchedule`; substrate `governorTerm`. | Derived conditional service constraints. A sector-level Governor price and its phase identification are missing. |
-| Toll | PMAction `NodeElimination.one_leg`, `two_legs`, `NodeAmplitude.node_series`, `TollAmplitude`; KA `NodeCarriers`. | Derived conditional network amplitudes/admittances and supplied-schedule accounting. Their identification with physical carrier rates and a sector Toll is candidate, not derived. |
-| Margin | PMConstants `VevNoise.noise_share`, `VevReadout.normalized_share`; substrate `marginTerm`. | Derived share under exact repair/symmetry premises. A sector feedback/phase bill is candidate; no general mass correction follows. |
+| Capacity | Principal line phase, `SectorPillars.Capacity`; `LineCount.refresh_phase_le` | Derived principal-phase bound. Occupied lines, phase reading and intake/demand identification remain inputs; `LightSpectrum` does not supply a survival schedule. |
+| Margin | `MetricMargin` is positive distance of a typed state to an admitted non-viable set. | `MarginAdmission` is a named hypothesis. No physical non-viable set or colour-disturbance class is selected. This is not a chosen rest-energy gap. |
+| Map | `map_observable_iff`, `total_singlet_iff`; canonical PMConstants `ProgramClasses.invisible_iff` | Derived gauge-observability screen removes exactly the total gauge-singlet channel. `GaugeMapAdmission` is needed for a full reference/readout interpretation. `singlet_components_distinct` shows external typed labels can still differ. |
+| Protocol | `Locked`, `lock_is_kernel`; existing domain-wall zero kernel | Derived wall/gamma-chirality relation for the specified vacuum kernel. `VacuumProtocolAdmission` is required to identify it with a physical coin's coherence. General coin coherence remains named input. |
+| Toll | Generic uniform transition-time floor `LegToll`; PMAction `NodeElimination` leg identities | Leg amplitudes are not event prices. `NodeLegPriceAdmission` and physical leg durations/costs remain named hypotheses. |
+| Governor | Fixed Wilson corner gap plus a recurring/cycle restriction | `FixedWalk.fixed_doublers_gapped` is derived and common to all labels. The actual recurring-cycle predicate and feedback-controller identification remain inputs. |
 
-The retained `LeptonMasses.muon_ledger` reads as the target decomposition
-Capacity (sigma*Delta) - Map (chi) - Protocol (2*pi) + Margin feedback
-alpha*(chi+sigma)/(1-alpha). This is a legacy assigned ledger and a target
-for the multi-line branch F2, not a derived occupied-line execution. In
-particular its 2*pi label is not an established multiple of the substrate
-`protocolTerm`, and its feedback is not identified with the VEV noise share.
-The hadron/atom electron-unit readings still require SCOPE's calibration.
+### Typed enumeration and survival limits
+
+`basisEquiv` identifies the 96 channel/key/outer-wall labels times two spin
+polarizations with all 192 states of `TypedModes.Mode 0`. `carrierFrame`
+transports other internal triality frames; it adds no generation multiplicity.
+The sixteen channels already include colour multiplicities and a left/right
+role. The independent outer wall is retained until an admitted lock relates it
+to gamma chirality. `locked_type_agreement` proves the literal packet type
+agrees with the typed outer-wall readout on that subspace. Antiparticles are
+not an additional factor in this table.
+
+| Screen (spin polarization suppressed) | Total | Colour components | Per key |
+| --- | ---: | ---: | ---: |
+| Raw typed labels | 96 | 72 | 32 |
+| Declared gauge Map | 90 | 72 | 30 |
+| Gauge Map plus optional vacuum lock | 45 | 36 | 15 |
+| All six physical predicates | Not selected | Not selected | Not selected |
+
+`screen_counts`, `generation_counts`, `class_counts` certify the finite rows.
+The locked class multiplicities over all keys are 18,9,9,6,0,3; per key they
+are 6,3,3,2,0,1. The total gauge singlet has six raw label copies, or three
+under the lock, and is exactly what gauge Map removes. Restore the factor of
+two for the displayed spin-blind label screens; a physical survivor count
+additionally needs `SpinBlindAdmission`. It is not another species count.
+
+`count_not_forced` gives formal completions with 0, 90 or 45 survivors, for
+any supplied phase function. They witness logical underdetermination, not
+admitted physical histories. `admitted_locked_count` gives 45 only with all
+its named physical hypotheses. `survivor_upper_bound` gives 90; the additional
+lock identification reduces that upper bound to 45. No unique full count is
+forced by the current tree.
+
+`coloured_survives_completion` retains every Q colour component at every key.
+No checked screen excludes isolated colour. `coloured_exclusion_needs_input`
+shows exclusion must enter a still-free Margin, coherence, Toll or cycle law.
+A physical Margin against the disturbance of an isolated colour field is one
+candidate; no pillar is proved to realize it yet. Catalogue's
+`IsolatedColourPremise` is retained. The old receiver-only PMChecks predicates,
+survivor enumeration and private toy Protocol are deleted; its root re-exports
+the canonical typed layer.
+
+Stage 2 must derive pillar COUNTS from admitted executions, not search integers
+to match a target. `OccupancyCost.countable_costs_at_residual` proves a fixed
+residual permits only countably many ledger prices; allowing arbitrary real
+residuals or numerical matches does not establish an execution or its price.
+The retained F2 execution target is the legacy decomposition Capacity
+(sigma*Delta) - Map (chi) - Protocol (2*pi) + Margin feedback
+alpha*(chi+sigma)/(1-alpha). It is not a derived occupied-line execution;
+the pillar labels do not identify these terms with substrate coefficients.
+This task supplies no new mass ledger.
 
 ## Texture-zero bridge
 

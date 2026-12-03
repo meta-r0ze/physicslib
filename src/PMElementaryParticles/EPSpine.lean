@@ -1,3 +1,4 @@
+import PMConstants.ProgramClasses
 import PMKAutomaton.ClockAlignment
 import PMKAutomaton.ClockSites
 import PMElementaryParticles.ProgramWitness
@@ -38,7 +39,7 @@ open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSites
 open PMConstants.PacketGaugeActions
 open PMElementaryParticles.IsolatedExcitation
 open PMElementaryParticles.RingRates
-open PMElementaryParticles.ProgramClasses PMElementaryParticles.ProgramWitness
+open PMConstants.ProgramClasses PMElementaryParticles.ProgramWitness
 
 /-! ## Step 2: ring steps keep the generation -/
 
