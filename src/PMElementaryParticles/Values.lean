@@ -1,3 +1,4 @@
+import PMElementaryParticles.BoundaryAssembly
 import PMConstants.ProgramClasses
 import PMSubstrate.SpeciesFootprints
 import PMElementaryParticles.SharedUnits
@@ -73,5 +74,9 @@ export PMConstants.ProgramClasses
 export PMElementaryParticles.EPSpine
   (Generation generation_card Program programs_card singlet_no_program)
 export PMElementaryParticles.EPLabelGen (spine_generations)
+
+/-! Parameterized boundary-account intervals only. Finite price/symmetry/loss
+bounds and physical admissions are explicit; no default prediction is selected. -/
+export PMElementaryParticles.BoundaryCredits (boundaryIntervalLo boundaryIntervalHi)
 
 end PMElementaryParticles.Values

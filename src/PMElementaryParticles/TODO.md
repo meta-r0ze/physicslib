@@ -1,13 +1,13 @@
 # PMElementaryParticles — open work
 
-1. Derive the Map credit from actual shared reference execution and funded ownership (next). A universal chi saving makes the point account negative; boundary-only credit gives the tier-one record zero. Do not select from a target value.
-2. Decide Protocol from a physical phase-origin and removed-work baseline: projective versus signed readout, priced period/frequency, boundary covering/unwrapping and overlap. Preserve pi per wall refresh and 2*pi over two refreshes; do not turn the latter into 2*pi per refresh without a new clock/work bridge.
-3. Derive activation's converse, colour's record-axis-to-hop-leg map and actual path realizations. Only-if activation alone gives upper bounds; full-support seven legs cannot also apply at tier zero to the same execution. Keep reflection ownership, carried load and reserve funding explicit.
-4. Derive disturbance W=one event and viable radius=held provision rather than assuming these physical identifications. Fix correction owners/independence, model tick, price and retention; do not book one Margin three times.
-5. Derive the charm shift / conjugate-link mechanism; positive reserve alone permits matching. Derive the physical generation-to-family and generation-to-cone ordering, preserving the cone floor as a lower bound.
-6. Derive confinement, boundary ownership, locality and physical mode occupation. Construct the boundary covering/support realization before applying its phase formula to a held cone.
-7. Resolve the common raw-to-electron unit calibration including Margin and all dimensional rates/floors. Ratios normalize the electron algebraically but do not preserve unscaled raw event floors or prices.
-8. Assemble after these execution, ownership, phase and unit inputs are fixed, then perform the single comparison in tools/e8p. Keep eta/payload and weighted retention separate; no correction is selected by a declared ledger.
+1. Prepare the next e8p comparison as conditional interval diagnostics reading only EP Values; expose convention parameters and premise status. Derive finite extra-symmetry/residual prices before calling these physical prediction intervals; no zero defaults.
+2. Derive the nested-accounting mechanism and primitive payer/ownership. Distinguish full-record L=1+sigma*Delta from wire-only sigma*Delta, removing duplicate booking from parent credit, and account changes from an unchanged generation-cone floor.
+3. Derive actual boundary-reference attachment and vacuum ownership/unit reference price. Resolve structural Protocol origin, removed-work baseline, covering/overlap and colour symmetry exhaustiveness. Boundary ownership alone excludes neither arbitrary two-orbits nor all colour mergers.
+4. Derive Governor event prices and the remaining pillar executions. Gain/depth bounds price no transitions. Complete physical assembly needs those event sources, not a zero placeholder or an opaque readiness proposition.
+5. Derive the charm shift, first-generation floor and physical generation-to-family/cone map; u and c remain excluded. Derive confinement, boundary ownership and occupied mode admission.
+6. Fix activation's converse, colour axis-to-hop map, independent retention/load pricing, noise/radius correction identification and primitive funding. Derive the actual top rate/loss bound at its occupied mass, not just at B.
+7. Calibrate the whole raw account to the electron consistently, including floors and dimensionful rate/price inputs. Admit point closure and saturated TOTAL booking before interpreting normalized endpoints as masses.
+8. Assemble only after these execution, price and ownership inputs are fixed; then perform the comparison without selecting a declared ledger or measured target.
 
 ## Subsystem C physical inputs still open
 

@@ -74,3 +74,10 @@ point exception. Its Protocol tests retain the wall's one/two-refresh distinctio
 and the missing geometric-pricing/covering bridge. Named disturbance/radius
 and clock/price inputs give Margin=1/(7998*provision). Electron-normalized ratios
 still require a common calibration of prices and floors; Map remains open.
+
+`BoundaryCredits` gives conditional 0/2/2 shared-reference credits from two
+configuration coordinates, distinct from tier-two Euler labels. The boundary
+modules consolidate the Protocol clocks and expose parameterized interval
+accounts through Values. Colour symmetry exhaustiveness, Governor prices,
+nested ownership and physical phase/unit admissions still block unconditional
+all-six readiness; the interval functions supply no fitted defaults.

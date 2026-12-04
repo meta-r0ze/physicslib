@@ -1287,7 +1287,7 @@ bill. In particular a proved Governor bound prices no Governor transitions.
 | Subsystem | Pillar | Status | Proved / remaining input |
 | --- | --- | --- | --- |
 | A | Capacity | N | Localization counts coordinate-site services: owned point/line/area supports, or D times the whole colour cone. Locality, ownership, occupation/unit service and the generation-cone floor/map remain named; credits and saturation are separate |
-| A | Map | N | Actual parent sharing saves reference cost; identities and execution named |
+| A | Map | N | BoundaryCredits gives 0/2/2 for isolated reference sharing under BoundaryReferenceShared; the two configuration-reference coordinates, parent identities and unit event price are named. Other sharing remains open |
 | A | Margin | N | CorrectionsIIMargin derives Delta*marginTerm/provision under MarginQuantum, MarginRadius and clock/price contracts. Actual record owner/execution remains named |
 | A | Toll | S | Access/interface transition execution and price |
 | A | Protocol | S | Actual coordination operations and savings |
@@ -1867,3 +1867,136 @@ C Toll, Protocol and record Margin remain N under their listed contracts.
 The eighteen-slot mechanism scoreboard remains 2 D, 10 N and 6 S. Their new
 values are functions of the admitted active set, chosen phase execution and
 record provision/owner; there is no completed physical assembly or data test.
+
+
+## Boundary credits and conditional interval assembly
+
+### Map: configuration reference data versus Euler support
+
+`BoundaryCredits.configuration_split` gives configDim=(D-q)+2, q=1 and sigma=5.
+A finite coordinate split witnesses three position slots plus two extra slots;
+it does not select a physical chart or two actual sphere points.
+`BoundaryReferenceShared` names an injective attachment of two reference data
+to configuration coordinates, their vacuum parent ownership and unit event
+price. Every such coordinate is restored from tier one, under the existing
+support/restoration model. These reference data are distinct from the Euler
+labels in `regulatedBoundary`, which start at tier two.
+
+| Record | Boundary-reference credit | Reason / admission |
+| --- | --- | --- |
+| Isolated tier 0 | 0 | No attached configuration reference coordinate is restored |
+| Isolated tier >=1 | 2 | Two required reference identities already maintained by the parent |
+| Boundary-free colour | 0 from this mechanism | No owned boundary-reference attachment is admitted |
+
+`credit_bound` proves credit<=parent price=mapTerm; active sharing exhausts it.
+`one_reference_shared_once` reuses SectorMap.shared_once, so the same parent
+identity is not multiplied by the number of tiers/users. The point total stays
+positive, while tier-one credit is nonzero. Other colour references or parent
+sharing are not thereby zeroed.
+
+The sharing argument counts two reference-coordinate identities. Its general
+surface reading is a constant two under that same chart/coordinate contract,
+like intrinsic surface dimension; it is not the Euler valuation chi(S).
+An Euler reading instead gives chi(S), which is zero for a torus and can be
+negative, and therefore cannot generally be a count of positive-price shared
+references. BoundaryPostulate makes chi(S^2)=2, where the two readings agree.
+Their numerical equality on a sphere does not identify the mechanisms.
+
+### Protocol consolidation and the remaining admission
+
+P1's pi per refresh equals P2's 2*pi divided by TWO refreshes. This clock
+consolidation is proved, but the prior wall eigenphase still has no derived
+geometric-origin/removed-work pricing bridge. `BoundaryProtocolPricing` names
+that remaining admission. RegulationForcing certifies fresh Euler support at
+tier two. Adding its phase requires distinct, this-payer Protocol executions;
+retaining a lower record alone proves neither identity nor non-overlap.
+
+| Row type / accounting | Map | Protocol credit | Toll | Margin | Governor price |
+| --- | --- | --- | --- | --- | --- |
+| Isolated point | 0 | 0 by support | 0 by only-if activation | 1/7998 under named laws | Not derived; point closure is an extra account admission |
+| Isolated line | 2 shared | pi under structural pricing | sigma*a/(1-a) under complete activation | 1/(7998*held provision) | Residual event-price input |
+| Isolated tier 2, lower path kept | 2 shared | pi+pi*chi under distinct execution ownership | (sigma+chi)*a/(1-a) | Same held-radius law | Residual event-price input |
+| Isolated tier 2, parent-funded lower path | 2 shared | pi*chi; no duplicate parent path credit | Same active support price | Held radius, not signed net cost | Residual event-price input |
+| Colour | 0 from boundary sharing only | 0 only under BoundaryOnlyProtocol; otherwise bounded extra credit is an input | 0..D admitted axes, coupling map named | Held-radius law | Residual event-price input |
+| Saturated total | All corrections must already be allocated inside the total budget | No extra duplicate budget charge | Allocation open | Allocation open | Allocation open |
+
+`state_identity_card` is a generic two-orbit cardinality theorem. It does not
+say that its symmetry is boundary orientation, nor that this is the only
+invisible merger. `no_boundary_not_no_symmetry` exhibits a colour-label
+permutation with an invariant readout and a two-element orbit. Ownership plus
+`BoundaryOnlyProtocol` gives zero colour credit; ownership alone does not.
+No route in the current tree derives a nonzero priced colour Protocol either.
+Without a cap on other admitted symmetry prices there is no finite universal
+lower endpoint (`unbounded_unknown_credit`).
+
+### Nested accounts: three different widths
+
+Let U=1+sigma*Delta+chi*Delta^2 be the full upper regulation provision and
+L=1+sigma*Delta the full lower record. The existing Localization/NestedAccounting
+contracts prove the following distinct accounts:
+
+| Comparison | Capacity difference | Additional physical input |
+| --- | --- | --- |
+| U versus parent credit U-L | L | Genuine lower funding, not merely removing duplicate booking |
+| Separate lower copy U+L versus U-L | 2L=2*(1+sigma*Delta) | Separate execution versus parent-maintained lower execution |
+| Wire-only A+S versus A-S, A=1+chi*Delta^2, S=sigma*Delta | 2S | Additional unit-paid-once and wire-only lower billing convention |
+
+Thus 2*sigma*Delta is NOT the width of the existing full-record accounts.
+`wire_only_width` proves it only for the additional wire-only convention.
+A wire credit below U also conflicts with the uncompensated GenerationSharesCone
+floor unless other provisions or a different full-account reading compensate.
+The accounts remain consistent monetary comparisons, not simultaneous physical
+mass identities under that unchanged floor.
+
+### Interval convention and canonical endpoints
+
+`IntervalConvention` supplies a finite colour Protocol cap H, a top loss bound
+E, and residual price bounds r_lo(row), r_hi(row). Those bounds include unpriced
+Governor/other work and non-boundary sharing; they are not selected constants.
+Colour retention weights and active counts vary independently per row. The
+finite account hull includes wire-only keep/credit, full lower separate/credit,
+and same-payer U. The held radius used for Margin does not change with a credit.
+
+All raw endpoints below are divided by the SAME positive electronTotal.
+Floors and every price must use that same exchange, as normalized_floor proves.
+
+| Included row | Raw low / high | Unresolved widths |
+| --- | --- | --- |
+| e | electronTotal / electronTotal | Exact only under point-account closure; normalized endpoints are 1 |
+| mu | line total+r_lo / line total+r_hi | Residual prices; line total includes the named Map, Protocol, Toll and Margin |
+| tau | A-S-2-(pi+pi*chi)+T7+margin(U)+r_lo / U+L-2-pi*chi+T7+margin(U)+r_hi | Outer hull across all listed accounting contracts and path-credit ownership; capacity hull width=1+3*sigma*Delta, with an additional pi Protocol envelope |
+| d, s, b | P-H+margin(P)+r_lo / P/eta+T_D+margin(P)+r_hi, P=D,D*Delta,D*Delta^2 | Retention w in [0,1], 0..D active legs, 0..H extra Protocol, residual prices |
+| t | max(0,B-E) / B | Actual loss admission; Corrections requires rate/reserve/price/load hypotheses before supplying E |
+
+eta remains the derived full-retention payload endpoint, separate from P.
+No lifetime cutoff or full allocation is chosen. The budget rate evaluated
+at B does not prove a self-consistent top mass or fix its free correction-cost
+factor. The saturated row uses a TOTAL budget readout, not B plus another copy
+of the corrections. u and c have no included-row constructor: first-generation
+floor/charm shift and the physical generation-family map remain open.
+
+`every_choice_in_interval` proves closed-interval containment for EVERY choice
+in this explicitly bounded account family. EP Values exports ONLY the new
+`boundaryIntervalLo` and `boundaryIntervalHi` functions, with their convention
+parameters exposed. No defaults, measured values, point predictions or e8p
+changes are supplied this round.
+
+### Readiness limit and premise manifest
+
+BoundaryAssembly's module docstring collects the required physical admissions
+in one place: occupancy/family/isolation; reference sharing and parent funding;
+activation/coupling/cadence/ownership; structural Protocol/covering/overlap;
+Margin noise/radius/clock/price/owner; payload retention; bounded residual and
+extra symmetry prices; top rate/loss readout; common electron calibration.
+`SixPillarReading` additionally requires all six ACTUAL event sources and their
+net reading. `complete_reading_covered` transfers the interval theorem to such
+a supplied reading; it does not derive those sources.
+
+The requested unconditional all-six physical readiness is blocked:
+`five_fixed_do_not_price_governor` changes Governor by any nonnegative event
+price while leaving the other five slots fixed. The previous gain/depth
+mechanisms supply no such price or bound. Unbounded extra symmetry prices
+similarly block an unconditional finite colour interval. The financial
+scoreboard therefore remains conditional: 2 derived mechanisms, 10 under
+named inputs, 6 supplied; no absent execution is priced as zero. Comparison
+in e8p next round must expose these interval parameters and conditions.
