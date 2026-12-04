@@ -1,13 +1,13 @@
 # PMElementaryParticles — open work
 
-1. Derive Margin W/R and the actual retained correction execution, price, incident/event load P, and retention-law applicability. Check full Toll draw against its reserve; finite survival is never an exact zero. Admit physical budget-level and weak-only records before assigning the rate bounds to them.
-2. Derive Protocol spin lag from actual coordination/removed transitions, clocks and prices. Do not infer a bill from coherent amplitudes or from a spin identity alone.
-3. Derive the charm shift / conjugate-link mechanism. Positive reserve alone permits matching; it does not select a smaller mass.
-4. Derive the physical generation-to-family and generation-to-cone ordering; preserve GenerationSharesCone as a floor, not an equality at saturation.
-5. Derive confinement, boundary/frame ownership, locality, coordinate-site service occupation, and physical ChannelIsIdentity restoration support. Fix the physical channel indexing, primitive reflection ownership and cadence; bare identity and equal leg counts do not fix these.
-6. Resolve unit normalization before assembly: a common primitive-to-electron exchange or an explicit Toll-included decomposition, versus a physical tier-zero coupling exemption. Keep the all-tier seven-leg contract and already-normalized event currency consistent; do not select by a target value.
-7. Derive retention w from admitted decay channels at the actual mass (including daughters/radiative and channel factors as needed), rather than evaluating only at B. Preserve weighted storage and disjoint reserve/Toll funding.
-8. Assemble after these execution and unit inputs are fixed, then make the single comparison in tools/e8p. Keep eta/payload conversion separate from the raw floor; positive unaccompanied credits cannot lower the whole mass below it.
+1. Derive the Map credit from actual shared reference execution and funded ownership (next). A universal chi saving makes the point account negative; boundary-only credit gives the tier-one record zero. Do not select from a target value.
+2. Decide Protocol from a physical phase-origin and removed-work baseline: projective versus signed readout, priced period/frequency, boundary covering/unwrapping and overlap. Preserve pi per wall refresh and 2*pi over two refreshes; do not turn the latter into 2*pi per refresh without a new clock/work bridge.
+3. Derive activation's converse, colour's record-axis-to-hop-leg map and actual path realizations. Only-if activation alone gives upper bounds; full-support seven legs cannot also apply at tier zero to the same execution. Keep reflection ownership, carried load and reserve funding explicit.
+4. Derive disturbance W=one event and viable radius=held provision rather than assuming these physical identifications. Fix correction owners/independence, model tick, price and retention; do not book one Margin three times.
+5. Derive the charm shift / conjugate-link mechanism; positive reserve alone permits matching. Derive the physical generation-to-family and generation-to-cone ordering, preserving the cone floor as a lower bound.
+6. Derive confinement, boundary ownership, locality and physical mode occupation. Construct the boundary covering/support realization before applying its phase formula to a held cone.
+7. Resolve the common raw-to-electron unit calibration including Margin and all dimensional rates/floors. Ratios normalize the electron algebraically but do not preserve unscaled raw event floors or prices.
+8. Assemble after these execution, ownership, phase and unit inputs are fixed, then perform the single comparison in tools/e8p. Keep eta/payload and weighted retention separate; no correction is selected by a declared ledger.
 
 ## Subsystem C physical inputs still open
 

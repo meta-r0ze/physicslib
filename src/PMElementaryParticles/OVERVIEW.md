@@ -1288,7 +1288,7 @@ bill. In particular a proved Governor bound prices no Governor transitions.
 | --- | --- | --- | --- |
 | A | Capacity | N | Localization counts coordinate-site services: owned point/line/area supports, or D times the whole colour cone. Locality, ownership, occupation/unit service and the generation-cone floor/map remain named; credits and saturation are separate |
 | A | Map | N | Actual parent sharing saves reference cost; identities and execution named |
-| A | Margin | N | W/R correction under named disturbance, viability, gain/clock/price contracts |
+| A | Margin | N | CorrectionsIIMargin derives Delta*marginTerm/provision under MarginQuantum, MarginRadius and clock/price contracts. Actual record owner/execution remains named |
 | A | Toll | S | Access/interface transition execution and price |
 | A | Protocol | S | Actual coordination operations and savings |
 | A | Governor | D | Paid-depth bound; physical transition bill still supplied |
@@ -1301,8 +1301,8 @@ bill. In particular a proved Governor bound prices no Governor transitions.
 | C | Capacity | N | M=B under zero reserve/readouts/admissibility; exclusive mass booking named |
 | C | Map | S | Physical impedance/record/correction map |
 | C | Margin | N | Available reserve and unused funding; retention-reserve link is new and named |
-| C | Toll | N | CorrectionsToll fills the reflected-load event slot: seven legs under ChannelIsIdentity's full non-channel template, a=causalCoupling under SubstrateLegIdentification. Load, physical applicability, cadence and primitive ownership/funding remain named |
-| C | Protocol | N | Coherent bounce sum and supplied coordination/savings price; no compulsory bill derived |
+| C | Toll | N | CorrectionsII uses current restored coupling support: only-if gives upper bounds, CompleteLegActivation gives 0/sigma/(sigma+chi). Colour coupling map, activation converse, load, cadence and ownership/funding remain named; the constant seven-leg audit applies only at full support |
+| C | Protocol | N | Coherent bounce sum; CorrectionsIIProtocol tests P1/P2/P3 support and return clocks. No structural-phase baseline/ownership bridge or candidate/addition rule is selected |
 | C | Governor | D | y<=1 and passive gain bound; physical transition bill still supplied |
 
 Under the proposed budget-level organizing reading, the remaining up-type
@@ -1758,3 +1758,112 @@ that a unit already including Toll needs a remaining provision 1-T_e.
 No rescaling, compensating saving or tier-zero exception is selected by data
 or a target ledger. This physical unit/execution decision is required before
 assembly; neither reading follows from OccupancyCost alone.
+
+
+## Corrections II: active legs, Protocol tests and a conditional Margin
+
+| Item | Proved result | Named / open input |
+| --- | --- | --- |
+| Isolated active legs | LegActivation (only-if) gives L0=0, L1<=sigma, L2<=sigma+chi; CompleteLegActivation gives exactly 0,5,7 | The converse that every restored coupling coordinate activates a leg is extra, not hidden in “only if” |
+| C Toll | T(n)=L(n)*a/(1-a), per unit carried event load; tier zero is zero under only-if alone | Actual activation, SubstrateLegIdentification and the same primitive ownership/funding as round 10 |
+| Colour legs | Boundary-free D-axis record permits 0 through D active axes; full activation gives D at every tier | No existing map identifies those four record axes with the scalar-hop coupling labels. No count is selected |
+| Protocol | Wall fundamental mode has pi per refresh; full signed return is 2*pi over TWO refreshes | Phase origin, identity readout, priced cycle/frequency, baseline and actual removed work remain inputs |
+| Margin | margin(P)=Delta*marginTerm/P=1/(7998*P), positive and decreasing | MarginQuantum W=1 event, MarginRadius R=P, refresh model ticks=Delta and vacuum scalar as correction price |
+| Unit | Raw point total is 1+margin(1); ratios send that total to cost_oneEvent=1 | A common raw-to-electron exchange is named. Every floor, event price and dimensionful rate input must transform consistently |
+
+The held unit is not a hop label and channels remain parent-fixed in the
+forcing model. `restoredLegs` uses current retained support, not fresh admission:
+wire labels remain active at tier two. The single complete-support rule gives
+the row 0,sigma,sigma+chi, with no tier-zero exception. A logical limitation
+is recorded by `only_if_not_exact`: the requested implication alone admits
+both no reflections and full restoration reflections. The round-10 all-tier
+seven-leg contract cannot describe that same tier-zero execution
+(`old_all_tiers_not_active`). It remains a full-template mathematical audit,
+not a second canonical physical activation law.
+
+### Protocol candidates and their support checks
+
+`DynamicalPricing` is a named baseline decomposition: uncoordinated provision
+contains dynamical plus structural work; a coordination saving removes the
+structural part once. The resulting price is dynamical. Subtracting a geometric
+phase from an account already pricing dynamical work would need a different
+baseline. `merging_lowers` bounds attempt counts only; no number of radians,
+removed operation price or physical phase origin follows from that bound.
+
+| Candidate | Support | Clock / result | Status |
+| --- | --- | --- | --- |
+| P1: orientation/projective return | 1, with a realized held path | The 86-cycle fundamental mode gives pi in Delta ticks; its phase factor is -1. A projective readout may identify the sign | Conditional structural saving: wall eigenphase alone is not proved geometric |
+| P2: full signed/double-cover return | 1, with a realized held path | Full return gives 2*pi in TWO refreshes; its per-refresh average is pi. Charging 2*pi every one refresh contradicts that same mode/clock | A different removed-work cycle/price/frequency would need an explicit bridge |
+| P3: boundary covering | 2 and owned closed boundary | GaussBonnet plus degree-one curvature/solid-angle and SpinHalfHolonomy identifications gives phase pi*chi | Conditional on actual covering/support realization, unwrapping, baseline and event-price bridge |
+
+`identity_readouts` exhibits both projective and signed readouts of the same
+orientation orbit of two. `state_identity_card` selects neither readout.
+`phase_origin_not_identified` exhibits the same phase total with different
+origins. `funded_candidate_accounts` shows that zero, pi and 2*pi are consistent
+abstract credits under suitable priced decomposition; it does not identify
+them as the same one-refresh wall phase. No P1/P2 credit is forced.
+
+The scalar GaussBonnet and SpinHalfHolonomy equations alone do not encode a
+parameterized Gauss map or a dimension theorem (`scalar_data_do_not_force_dimension`).
+`CoveringSupportIdentification` names the link to an actual restored boundary
+coordinate. With SupportDimension.SupportRule it gives two held parameters
+and an owned surface, excluding tier one; tier two is support-eligible but no
+surface embedding is constructed from a finite cone. A spherical boundary
+has chi=2 under the existing BoundaryPostulate.
+
+Solid angle modulo 4*pi gives the same spin-half phase factor after a 2*pi
+phase shift (`angle_branch_ambiguity`) but a different unwrapped amount.
+MassCurrency sums per-tick principal readings on its admitted branch; it does
+not price arbitrary whole-loop winding or choose a geometric decomposition.
+An unwrapped, clocked execution/price bridge is needed for any such saving.
+
+Tier zero has no supported path/boundary candidate. Colour with no owned
+boundary has no P3; P1/P2 can be support-eligible from tier one only if an actual
+return path is admitted. Colour axes and a held cone alone supply no return
+path or structural phase. At tier two, addition versus replacement of path
+and boundary credits needs primitive overlap/ownership: neither is selected.
+`fillProtocol` therefore remains a conditional constructor, not a selected
+physical saving or a silently zeroed open slot.
+
+### Margin, event owners and ratio normalization
+
+`margin_reading` uses the four named inputs explicitly. The MinimumMargin
+optimal correction has gain 1/P for P>=1. `margin_bound` proves
+
+    0 < margin(P) <= Delta*marginTerm = 1/7998 < 0.00013 events.
+
+No finite record size proves W=1 or a viable radius equal to that size.
+`fillRecordMargin` assigns one correction to one supplied subsystem owner;
+it does not copy that same event into A, B and C. Independent records need
+their own disturbance/ownership admission.
+The proved Margin-versus-Toll inequality also forbids funding a unit-load
+positive Toll solely from a reserve no larger than this correction Margin.
+The correction-price and C-reserve identifications cannot be combined
+automatically; actual funding must be checked, as in round 10.
+
+`ratio_unit` sends the raw electron total 1+margin(1) to one and derives a
+common conversion q=1/(1+margin(1)). This is a named physical calibration,
+not an identity asserting that the original complete one-event price also
+includes an extra positive Margin. `raw_unit_still_differs` retains that
+conflict. Floors must scale too (`normalized_floor`); even a positive raw
+Margin can fall below an unscaled floor after division
+(`unscaled_floor_counterexample`). No price or raw definition is changed.
+
+### Open Map and the correction scoreboard
+
+A universal -chi credit makes the point account negative
+(`universal_chi_credit_negative`). A credit restricted to regulated boundary
+labels gives tier one zero and tier two chi. Neither sharing execution or
+funding policy follows from these tests; Map is the next open round.
+For admitted nonzero candidates, the order-one pi/chi credits exceed active
+Toll (about 0.037 at tier one, below 0.052 at full isolated support), which
+exceeds the conditional Margin bound. This is PM arithmetic, not particle
+data. A Protocol/Map candidate may be absent, so that hierarchy is not a
+universal ordering of actual corrections. At the point tier the strict
+ordering reverses: positive Margin exceeds zero Toll
+(`point_margin_exceeds_toll`).
+
+C Toll, Protocol and record Margin remain N under their listed contracts.
+The eighteen-slot mechanism scoreboard remains 2 D, 10 N and 6 S. Their new
+values are functions of the admitted active set, chosen phase execution and
+record provision/owner; there is no completed physical assembly or data test.

@@ -67,3 +67,10 @@ counts seven coupling legs under the explicit identity/restoration template and
 books reflection in C under named primitive ownership. `CorrectionsUnit` records
 the still-open raw-to-electron calibration or tier-zero execution exemption;
 adding a positive Toll to an already complete unit needs that resolution.
+
+`CorrectionsII` separates only-if activation from its full-activation converse:
+current isolated support gives conditional legs 0, sigma, sigma+chi with no
+point exception. Its Protocol tests retain the wall's one/two-refresh distinction
+and the missing geometric-pricing/covering bridge. Named disturbance/radius
+and clock/price inputs give Margin=1/(7998*provision). Electron-normalized ratios
+still require a common calibration of prices and floors; Map remains open.

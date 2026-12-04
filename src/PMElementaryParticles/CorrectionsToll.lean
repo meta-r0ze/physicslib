@@ -10,6 +10,9 @@ boundary labels. The second clause is explicit: fixing channel identity alone
 allows a constant hop and does NOT force seven independent repairs. A link's
 channel-coordinate deviation may still be nonzero; only this record's identity
 is fixed. No scalar link label or scalar first-order deviation is deleted.
+This is a FULL-SUPPORT template audit. CorrectionsII uses current restored
+support with LegActivation; this older all-tier contract is not a second
+physical law and cannot describe that same point-tier active execution.
 
 ReflectionOwnership interprets SectorLedger's otherwise opaque named Prop
 as disjoint primitive A/C executions, with reflection owned by C. Only booking
