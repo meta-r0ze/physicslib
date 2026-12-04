@@ -1,32 +1,19 @@
 # PMElementaryParticles
 
-EP catalogues the matter and gauge content of the E8 substrate, tests which
-labels operations conserve, and builds each elementary fermion as a six-pillar
-persistent system (the **Tier Ladder**). Measured values appear only in
+EP catalogues the matter and gauge content of the E8 substrate. It checks
+labels, symmetries, conservation and stability, and keeps older mass ledgers
+and decay results. [PMFermionConstants](../PMFermionConstants/README.md) owns
+the Tier Ladder and the fermion-sector partition coefficients. Data stay in
 `tools/e8p`.
 
-- [OVERVIEW](OVERVIEW.md): what is proved, what is a premise, what is open.
-- [TODO](TODO.md): open work, in order.
-- [SCOPE](../../SCOPE.md#named-premises): named premises.
-
-## Where to start
-
-| Topic | Modules |
+| Start here | Modules / guide |
 | --- | --- |
-| Catalogue and labels | `Catalogue`, `CatalogueSpin`, `CatalogueGauge`, `CatalogueSelection`, `EPSpine` |
+| Catalogue and labels | `Catalogue`, `CatalogueSpin`, `CatalogueGauge`, `CatalogueSelection`, `EPLabelGen` |
 | Stability and thresholds | `SectorStability`, `CatalogueSelection.ThresholdStable` |
-| Tier Ladder, Subsystem A (held cones) | `SectorCapacity`, `RegulationForcing`, `Localization`, `UnitSubsumption`, `SliceBoundary`, `TierTwoGap` |
-| Tier Ladder, Subsystem B (colour record) | `ColourRecord`, `RecordEncoding` |
-| Tier Ladder, Subsystem C (mass interface and boundary terms) | `MassInterface*`, `BoundaryInterface`, `BoundaryCredits`, `Corrections*` |
-| One currency and the ledger | `SectorCurrency`, `SectorMassReadings`, `SectorLedger` |
-| Partition coefficients | `Coefficients`, `CoefficientPremises` (premise classes and work list) |
-| Recorded comparisons (v1, v2) | `BoundaryConvention`, `BoundaryCertificates*`, `Values`; output in `tools/e8p` |
-| Decays (older ledgers) | `DecayLaw`, `MuonRate`, `MuonLifetime*`, `TauLifetime*`, `WeakMatching` |
-| Older declared ledgers | `TierLedger`, `LeptonMasses`, `QuarkMasses`, PMSubstrate `SpeciesFootprints` |
+| Legacy masses and decays | `TierLedger`, `LeptonMasses`, `QuarkMasses`, `MuonLifetime*`, `TauLifetime*` |
+| Public EP exports | [Values](Values.lean) |
+| Proof map and open work | [OVERVIEW](OVERVIEW.md), [TODO](TODO.md) |
+| Named inputs | [SCOPE](../../SCOPE.md#named-premises) |
 
-## Rules for changes
-
-- Derive each pillar from its mechanism. Do not choose terms by comparison with data.
-- Keep one canonical definition per quantity. Reference upstream definitions.
-- v1 and v2 comparison records are permanent. A changed mechanism is a new version.
-- Working notes go in module docstrings. Retired code is deleted; git keeps it.
+Use one canonical definition per quantity and reference upstream results.
+Keep working notes in Lean docstrings; delete retired code and use git history.

@@ -4,7 +4,7 @@ The convention in `TierLadderPredictions.lean` was registered before reference
 loading or evaluation. All 1,255 `src/` files and SCOPE were hash-frozen before
 loading these masses. The manifest is `tier_ladder_source_freeze.json`;
 `verify_tier_ladder_freeze.py` checks it. Predictions and premises come only
-from `PMElementaryParticles.Values.tierLadderBounds/tierLadderPremises`.
+from `PMFermionConstants.Values.tierLadderBounds/tierLadderPremises`.
 
 Reference edition: S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024).
 

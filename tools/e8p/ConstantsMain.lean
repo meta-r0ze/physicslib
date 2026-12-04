@@ -5,6 +5,7 @@ import E8PConstants.PMAtoms.Certified
 import E8PConstants.PMAtoms.Shells
 import E8PConstants.Summary
 import PMElementaryParticles.Values
+import PMFermionConstants.Values
 import E8PConstants.PMElementaryParticles.TierLadderPredictions
 import E8PConstants.PMElementaryParticles.TierLadderPredictionsV2
 

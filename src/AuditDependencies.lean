@@ -3,8 +3,9 @@ import PMSubstrate
 import PMAction
 import PMConstants
 import PMKAutomaton
-import PMFlavor
 import PMElementaryParticles
+import PMFermionConstants
+import PMFlavor
 import PMHadrons
 import PMAtoms
 import PMCosmology
@@ -24,7 +25,7 @@ run_cmd do
   -- Modules that make up the checked paper tree (the `src` libraries).
   let paperMod (n : Name) : Bool :=
     anyPrefix [`PersistenceMechanics, `PMSubstrate, `PMAction, `PMConstants, `PMKAutomaton, `PMFlavor,
-      `PMElementaryParticles, `PMHadrons, `PMAtoms, `PMCosmology] n
+      `PMElementaryParticles, `PMFermionConstants, `PMHadrons, `PMAtoms, `PMCosmology] n
   -- The `tools/e8p` value tool; it may import `src`, but `src` must not import it.
   let toolsMod (n : Name) : Bool :=
     anyPrefix [`E8PConstants, `E8PConstantsProof, `ConstantsMain] n
@@ -33,13 +34,15 @@ run_cmd do
       true
     else if (`PMAction).isPrefixOf mod || machine mod then
       transport dep ||
-        anyPrefix [`PMConstants, `PMFlavor, `PMElementaryParticles, `PMHadrons, `PMAtoms, `PMCosmology] dep
+        anyPrefix [`PMConstants, `PMFlavor, `PMElementaryParticles, `PMFermionConstants, `PMHadrons, `PMAtoms, `PMCosmology] dep
     else if (`PMConstants).isPrefixOf mod then
       transport dep ||
-        anyPrefix [`PMFlavor, `PMElementaryParticles, `PMHadrons, `PMAtoms, `PMCosmology] dep
+        anyPrefix [`PMFlavor, `PMElementaryParticles, `PMFermionConstants, `PMHadrons, `PMAtoms, `PMCosmology] dep
     else if transport mod then
-      anyPrefix [`PMFlavor, `PMElementaryParticles, `PMHadrons, `PMAtoms, `PMCosmology] dep
+      anyPrefix [`PMFlavor, `PMElementaryParticles, `PMFermionConstants, `PMHadrons, `PMAtoms, `PMCosmology] dep
     else if (`PMElementaryParticles).isPrefixOf mod then
+      anyPrefix [`PMFermionConstants, `PMFlavor, `PMHadrons, `PMAtoms, `PMCosmology] dep
+    else if (`PMFermionConstants).isPrefixOf mod then
       anyPrefix [`PMFlavor, `PMHadrons, `PMAtoms, `PMCosmology] dep
     else if (`PMFlavor).isPrefixOf mod then
       anyPrefix [`PMHadrons, `PMAtoms, `PMCosmology] dep
@@ -48,12 +51,12 @@ run_cmd do
     else if (`PMAtoms).isPrefixOf mod then
       (`PMCosmology).isPrefixOf dep
     else if (`PMSubstrate).isPrefixOf mod then
-      anyPrefix [`PMAction, `PMConstants, `PMKAutomaton, `PMFlavor, `PMElementaryParticles, `PMHadrons, `PMAtoms, `PMCosmology] dep
+      anyPrefix [`PMAction, `PMConstants, `PMKAutomaton, `PMFlavor, `PMElementaryParticles, `PMFermionConstants, `PMHadrons, `PMAtoms, `PMCosmology] dep
     else if (`PersistenceMechanics).isPrefixOf mod then
-      anyPrefix [`PMSubstrate, `PMAction, `PMConstants, `PMKAutomaton, `PMFlavor, `PMElementaryParticles, `PMHadrons, `PMAtoms, `PMCosmology] dep
+      anyPrefix [`PMSubstrate, `PMAction, `PMConstants, `PMKAutomaton, `PMFlavor, `PMElementaryParticles, `PMFermionConstants, `PMHadrons, `PMAtoms, `PMCosmology] dep
     else if (`Classification).isPrefixOf mod || (`CN1).isPrefixOf mod || (`ELEM).isPrefixOf mod then
       anyPrefix [`PersistenceMechanics, `PMSubstrate, `PMAction, `PMConstants, `PMKAutomaton, `PMFlavor,
-        `PMElementaryParticles, `PMHadrons, `PMAtoms, `PMCosmology] dep
+        `PMElementaryParticles, `PMFermionConstants, `PMHadrons, `PMAtoms, `PMCosmology] dep
     else
       false
   let mut checked : Nat := 0

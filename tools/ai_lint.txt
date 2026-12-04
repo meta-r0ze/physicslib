@@ -6,6 +6,7 @@ src/PMAction/
 src/PMConstants/
 src/PMKAutomaton/
 src/PMElementaryParticles/
+src/PMFermionConstants/
 src/PMFlavor/
 src/PMHadrons/
 src/PMAtoms/

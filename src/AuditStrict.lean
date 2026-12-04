@@ -3,8 +3,9 @@ import PMSubstrate
 import PMAction
 import PMConstants
 import PMKAutomaton
-import PMFlavor
 import PMElementaryParticles
+import PMFermionConstants
+import PMFlavor
 import PMHadrons
 import PMAtoms
 import PMCosmology
@@ -19,7 +20,7 @@ run_cmd do
   let env ← getEnv
   let prefixes : List Name :=
     [`PersistenceMechanics, `PMSubstrate, `PMAction, `PMConstants, `PMKAutomaton,
-     `PMFlavor, `PMElementaryParticles, `PMHadrons, `PMAtoms, `PMCosmology,
+     `PMFlavor, `PMElementaryParticles, `PMFermionConstants, `PMHadrons, `PMAtoms, `PMCosmology,
      `Classification, `CN1, `ELEM]
   let isProject (n : Name) : Bool := prefixes.any (fun p => p.isPrefixOf n)
   let mut checked : Nat := 0

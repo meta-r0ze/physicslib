@@ -1,3 +1,4 @@
+import PMAction.ControllerHamiltonian
 import PMFlavor.NativeFlavourPropagation
 
 /-!

@@ -27,6 +27,7 @@ src/PMAction.lean            + src/PMAction/
 src/PMConstants.lean         + src/PMConstants/
 src/PMKAutomaton.lean         + src/PMKAutomaton/
 src/PMElementaryParticles.lean + src/PMElementaryParticles/
+src/PMFermionConstants.lean  + src/PMFermionConstants/
 src/PMFlavor.lean            + src/PMFlavor/
 src/PMHadrons.lean           + src/PMHadrons/
 src/PMAtoms.lean             + src/PMAtoms/

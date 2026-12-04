@@ -231,14 +231,15 @@ No inverse fit or experimental datum enters the model enclosure.
 
 `e8p --tier-ladder` is an explicit opt-in report. It is separate from the legacy
 mass rows and is not run by the default catalog or audit. Model enclosures and
-premises come only from `PMElementaryParticles.Values`; measured masses occur
+premises come only from `PMFermionConstants.Values`; measured masses occur
 only in the tools module. The [reference record](TierLadderReferences.md)
 fixes PDG 2024, schemes, confidence levels and uncertainty propagation.
 
 Before measured references were loaded, all `src/` files and SCOPE were frozen
 in `tier_ladder_source_freeze.json`. The report runs
-`python3 tools/e8p/verify_tier_ladder_freeze.py` and rejects any source/premise
-drift. Build with `lake build e8p`, then run the flag from the repository root.
+`python3 tools/e8p/verify_tier_ladder_freeze.py`, which checks the manifest
+against commit `c0ff3d3`, including its SCOPE. Current source moves do not alter
+that historical check. Build with `lake build e8p`, then run the flag from the repository root.
 The single official saved output is [e8p_output.txt](e8p_output.txt).
 Do not change source values or premises after that run. A later mechanism
 round needs its own registered model and comparison record.
@@ -260,16 +261,20 @@ records the command, freeze/report/output hashes and run time.
 ## Tier Ladder v2 (separate record)
 
 `e8p --tier-ladder-v2` prints v1/v2 side by side with the same frozen PDG 2024
-references and reporting conventions. The original module, report, manifests
-and reference document remain byte-identical; private reference literals are
-copied to the new reporter and checked for exact equality. The new output is
+references and reporting conventions. The original recorded sources, report and manifests remain in git. Live
+modules use the new library paths; private reference literals and numeric
+expressions remain unchanged. The verifier checks their recorded equality. The new output is
 `e8p_output_v2.txt`; `tier_ladder_v2_run.json` records hashes. No v1 report is
-rewritten or appended. The original v1 flag requires its original source
-checkout because its permanent whole-source freeze correctly rejects v2 edits.
+rewritten or appended. The v1 manifest is verified against commit `c0ff3d3`; v2 uses `ff95d5b`.
+Neither verifier hashes the working tree.
 
 Provenance is explicit: the boundary reassignment was noticed with the v1
 muon miss in view; PM-3 System 5 supplies the proposed justification. It is not
 a blind prediction. Named execution/price and path-overlap premises remain.
 Tau is v2-excluded; u/d/c stay not derived. No inverse fits or endpoint choices.
-V2 source/premise hashes are frozen before comparison; no source values change
-after it. Build e8p only once, at the end of this round.
+V2 source/premise hashes identify the recorded comparison model. Later
+mechanisms need a separate model and comparison record.
+
+Freeze checks use recorded git trees: v1 `c0ff3d3`, v2 `ff95d5b`.
+Current Tier Ladder exports are in `PMFermionConstants.Values`; the historical
+manifests and saved v1/v2 outputs keep their original paths and bytes.

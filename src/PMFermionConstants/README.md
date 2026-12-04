@@ -1,0 +1,19 @@
+# PMFermionConstants
+
+Partition coefficients of the fermion sector, mirroring PMConstants for the
+vacuum. The Tier Ladder has three subsystems: A (held cones), B (colour record),
+C (mass interface). It consumes EP catalogue and label results; EP keeps its
+stability, older ledgers and decays. This library sits between EP and PMFlavor.
+
+| Start here | Purpose |
+| --- | --- |
+| [OVERVIEW](OVERVIEW.md) | Subsystems, coefficients, premises, rows and recorded comparisons |
+| [TODO](TODO.md) | Open mechanism work in order |
+| [Coefficients](Coefficients.lean), [CoefficientPremises](CoefficientPremises.lean) | Canonical partition registry and premise classes |
+| [Values](Values.lean) | Public Tier Ladder exports |
+| [SCOPE](../../SCOPE.md#named-premises) | Named physical inputs |
+
+Derive each term from its mechanism. Keep one canonical definition and reference
+upstream results. v1/v2 comparison records are permanent; changed mechanisms
+need a new version. Module notes belong in Lean docstrings. Retired code is
+deleted; git keeps it. This refactor adds no physics or numeric value.

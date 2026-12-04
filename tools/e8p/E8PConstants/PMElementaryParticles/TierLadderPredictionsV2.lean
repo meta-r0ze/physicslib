@@ -1,5 +1,5 @@
 import E8PConstants.PMElementaryParticles.TierLadderPredictions
-import PMElementaryParticles.Values
+import PMFermionConstants.Values
 
 /-!
 # Tier Ladder v2 comparison, preserving the v1 record
@@ -71,15 +71,15 @@ def comparisonLines : List String := Id.run do
    "", "| row | v1 prediction | v1 signed % | v1 sigma | v2 prediction | v2 signed % | v2 sigma | reference +/- quoted uncertainty | v2 interval | v2 change | scheme |",
    "|---|---|---|---|---|---|---|---|---|---|---|"]
  for r in measurements do
-   let a := cells (PMElementaryParticles.Values.tierLadderBounds r.row) r
-   let b := match PMElementaryParticles.Values.tierLadderBoundsV2 r.row with
+   let a := cells (PMFermionConstants.Values.tierLadderBounds r.row) r
+   let b := match PMFermionConstants.Values.tierLadderBoundsV2 r.row with
     | none => #["v2 excluded","","n/a","n/a","excluded"]
     | some q => cells q r
-   lines := lines ++ ["| " ++ String.intercalate " | " [r.label,a[0]!,a[2]!,a[3]!,b[0]!,b[2]!,b[3]!,a[1]!,b[4]!,PMElementaryParticles.Values.tierLadderChangesV2 r.row,r.scheme] ++ " |"]
+   lines := lines ++ ["| " ++ String.intercalate " | " [r.label,a[0]!,a[2]!,a[3]!,b[0]!,b[2]!,b[3]!,a[1]!,b[4]!,PMFermionConstants.Values.tierLadderChangesV2 r.row,r.scheme] ++ " |"]
  lines := lines ++ ["", "Not derived in either version: u,d (first-generation next-order mass); c (charm shift). Tau: v1 only; v2 leading term reopened.", "", "Per-row v1/v2 premise record:"]
  for r in measurements do
-   lines := lines ++ [r.label ++ " v1: " ++ String.intercalate "; " (PMElementaryParticles.Values.tierLadderPremises r.row),
-     r.label ++ " v2: " ++ String.intercalate "; " (PMElementaryParticles.Values.tierLadderPremisesV2 r.row)]
+   lines := lines ++ [r.label ++ " v1: " ++ String.intercalate "; " (PMFermionConstants.Values.tierLadderPremises r.row),
+     r.label ++ " v2: " ++ String.intercalate "; " (PMFermionConstants.Values.tierLadderPremisesV2 r.row)]
  return lines
 
 def report : IO Unit := do

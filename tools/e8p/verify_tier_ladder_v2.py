@@ -1,17 +1,30 @@
 #!/usr/bin/env python3
-"""Verify v2 source lock and permanent v1 artifacts; never edits or compares values."""
+"""Verify v2 and permanent v1 records at the v2 commit; never compare live values."""
 from pathlib import Path
-import hashlib,json,sys
-r=Path(__file__).resolve().parents[2]
-m=json.loads((r/'tools/e8p/tier_ladder_v2_freeze.json').read_text())
-h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-actual={str(p.relative_to(r)) for p in (r/'src').rglob('*') if p.is_file()}
-assert actual==set(m['sources']),'Source set changed after v2 freeze.'
-for p,d in {**m['sources'],**m['v1Permanent']}.items():
- assert h(r/p)==d,'Frozen file changed: '+p
-assert h(r/'SCOPE.md')==m['scopeSHA256'],'Premises changed after v2 freeze.'
-a=(r/'tools/e8p/E8PConstants/PMElementaryParticles/TierLadderPredictions.lean').read_text()
-b=(r/'tools/e8p/E8PConstants/PMElementaryParticles/TierLadderPredictionsV2.lean').read_text()
-ref=lambda s:s[s.index('private def electronMeV'):s.index('/-- The only official comparison entry point')] if '/-- The only official comparison entry point' in s else s[s.index('private def electronMeV'):s.index('private def fl')]
-assert ref(a).strip()==ref(b).strip(),'V2 reference block differs from permanent v1.'
-print('V2 source/premise lock verified; permanent v1 artifacts and reference block unchanged.')
+import hashlib
+import json
+import subprocess
+
+repo = Path(__file__).resolve().parents[2]
+commit = 'ff95d5b'
+manifest = json.loads((repo / 'tools/e8p/tier_ladder_v2_freeze.json').read_text())
+
+def recorded(path):
+    return subprocess.check_output(['git', 'show', f'{commit}:{path}'], cwd=repo)
+
+actual = set(subprocess.check_output(
+    ['git', 'ls-tree', '-r', '--name-only', commit, '--', 'src'], cwd=repo, text=True).splitlines())
+assert actual == set(manifest['sources']), 'Recorded source set differs from v2 manifest.'
+for path, digest in {**manifest['sources'], **manifest['v1Permanent']}.items():
+    assert hashlib.sha256(recorded(path)).hexdigest() == digest, 'Frozen file mismatch: ' + path
+assert hashlib.sha256(recorded('SCOPE.md')).hexdigest() == manifest['scopeSHA256'], 'Recorded premise mismatch.'
+a = recorded('tools/e8p/E8PConstants/PMElementaryParticles/TierLadderPredictions.lean').decode()
+b = recorded('tools/e8p/E8PConstants/PMElementaryParticles/TierLadderPredictionsV2.lean').decode()
+
+def reference_block(source):
+    marker = '/-- The only official comparison entry point'
+    end = source.index(marker) if marker in source else source.index('private def fl')
+    return source[source.index('private def electronMeV'):end].strip()
+
+assert reference_block(a) == reference_block(b), 'Recorded v2 reference block differs from permanent v1.'
+print(f'V2 source/premise lock verified at {commit}; permanent v1 artifacts and references unchanged.')

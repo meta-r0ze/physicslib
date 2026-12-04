@@ -1,4 +1,4 @@
-import PMElementaryParticles.Values
+import PMFermionConstants.Values
 import E8PConstants.Format
 
 /-!
@@ -28,7 +28,7 @@ and the final report accompany e8p_output.txt. No measured data enter src/.
 -/
 
 namespace E8PConstants.TierLadderPredictions
-open PMElementaryParticles.BoundaryClosures
+open PMFermionConstants.BoundaryClosures
 
 structure Measured where
  row : IncludedRow
@@ -59,7 +59,7 @@ def render (electronMeV electronSigmaMeV : Rat) (rows : List Measured) : List St
    "", "| row | prediction | reference ± uncertainty (electron units) | signed % difference | difference / measurement sigma | central inside interval? | scheme |",
    "|---|---|---|---|---|---|---|"]
  for r in rows do
-   let bounds := PMElementaryParticles.Values.tierLadderBounds r.row
+   let bounds := PMFermionConstants.Values.tierLadderBounds r.row
    let lo := fl bounds.1
    let hi := fl bounds.2
    let isElectron := decide (r.row = .e)
@@ -81,7 +81,7 @@ def render (electronMeV electronSigmaMeV : Rat) (rows : List Measured) : List St
    lines := lines ++ ["| " ++ r.label ++ " | " ++ pred ++ " | " ++ fmt central ++ " -" ++ fmt sigLo ++ "/+" ++ fmt sigHi ++ " | " ++ pct ++ " | " ++ sigma ++ " | " ++ inside ++ " | " ++ r.scheme ++ " |"]
  lines := lines ++ ["", "Not derived: u and d (first-order Economy kernel; next-order mass open); c (charm shift open).", "", "Per-row locked premises:"]
  for r in rows do
-   lines := lines ++ [r.label ++ ": " ++ String.intercalate "; " (PMElementaryParticles.Values.tierLadderPremises r.row)]
+   lines := lines ++ [r.label ++ ": " ++ String.intercalate "; " (PMFermionConstants.Values.tierLadderPremises r.row)]
  return lines
 
 -- Reference data and the report entry point are appended only AFTER src/ is frozen.
