@@ -1,13 +1,11 @@
 # PMElementaryParticles — open work
 
-1. Prepare the next e8p comparison as conditional interval diagnostics reading only EP Values; expose convention parameters and premise status. Derive finite extra-symmetry/residual prices before calling these physical prediction intervals; no zero defaults.
-2. Derive the nested-accounting mechanism and primitive payer/ownership. Distinguish full-record L=1+sigma*Delta from wire-only sigma*Delta, removing duplicate booking from parent credit, and account changes from an unchanged generation-cone floor.
-3. Derive actual boundary-reference attachment and vacuum ownership/unit reference price. Resolve structural Protocol origin, removed-work baseline, covering/overlap and colour symmetry exhaustiveness. Boundary ownership alone excludes neither arbitrary two-orbits nor all colour mergers.
-4. Derive Governor event prices and the remaining pillar executions. Gain/depth bounds price no transitions. Complete physical assembly needs those event sources, not a zero placeholder or an opaque readiness proposition.
-5. Derive the charm shift, first-generation floor and physical generation-to-family/cone map; u and c remain excluded. Derive confinement, boundary ownership and occupied mode admission.
-6. Fix activation's converse, colour axis-to-hop map, independent retention/load pricing, noise/radius correction identification and primitive funding. Derive the actual top rate/loss bound at its occupied mass, not just at B.
-7. Calibrate the whole raw account to the electron consistently, including floors and dimensionful rate/price inputs. Admit point closure and saturated TOTAL booking before interpreting normalized endpoints as masses.
-8. Assemble only after these execution, price and ownership inputs are fixed; then perform the comparison without selecting a declared ledger or measured target.
+1. Search for an actual maintaining holder of nested lower-tier defect regulation; test NoNestedFunder and the primitive execution/payer identification, rather than choosing an accounting term from a comparison.
+2. Determine whether the full double-cover return can complete in one physical refresh under a different admitted execution; keep the existing wall result 2*pi over two refreshes. Derive the structural phase/pricing and removed-work baseline.
+3. Derive the charm shift and first-generation next-order masses beyond the Economy kernel; d/u floors are not mass predictions. Derive the physical generation-to-family/cone map.
+4. Derive confinement and actual colour-record/wire support, weak-only channel admission and Protocol identification; do not choose the [0,pi] endpoint from the official results.
+5. Derive the primitive paid-service clock/minimality and complete six-role price reading, reference and lower-payer ownership, Margin noise/radius and physical rate/currency identifications. The locked comparisons remain conditional on these contracts.
+6. Preserve the official comparison lock: no source value or premise changes in response to its results. Any later mechanism change is a separately registered round with a new prediction/comparison record.
 
 ## Subsystem C physical inputs still open
 

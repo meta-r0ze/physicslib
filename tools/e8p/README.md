@@ -22,6 +22,7 @@ e8p [--paper=N] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [--per
   --audit     compare each value with its experimental reference (σ), per-paper χ² and total
   --digits N  0..50 (default 18); more digits do not narrow the intervals
   --periodic-table [N]  configuration, Hund 2S+1, E8 nuclear mass vs measured (default 20 rows)
+  --tier-ladder   explicit frozen Tier Ladder comparison; see TierLadderReferences.md
   --nuclear       typed nuclear-graph diagnostic (H-3/He-3/He-4)
   --summary       one Markdown page (scoreboard, comparisons by agreeing digits, tensions); `e8p --summary > PREDICTIONS.md`
   --shells        E8 Nilsson single-particle ladder (PMAtoms.nilssonE8CostQ), gaps, closures vs magic numbers
@@ -224,3 +225,33 @@ The displayed 0.48 spread conservatively envelopes propagation of the two
 individual quoted 90% intervals. It is neither a Gaussian standard deviation
 nor a joint confidence interval; this comparison is excluded from sigma scores.
 No inverse fit or experimental datum enters the model enclosure.
+
+
+## Frozen Tier Ladder comparison
+
+`e8p --tier-ladder` is an explicit opt-in report. It is separate from the legacy
+mass rows and is not run by the default catalog or audit. Model enclosures and
+premises come only from `PMElementaryParticles.Values`; measured masses occur
+only in the tools module. The [reference record](TierLadderReferences.md)
+fixes PDG 2024, schemes, confidence levels and uncertainty propagation.
+
+Before measured references were loaded, all `src/` files and SCOPE were frozen
+in `tier_ladder_source_freeze.json`. The report runs
+`python3 tools/e8p/verify_tier_ladder_freeze.py` and rejects any source/premise
+drift. Build with `lake build e8p`, then run the flag from the repository root.
+The single official saved output is [e8p_output.txt](e8p_output.txt).
+Do not change source values or premises after that run. A later mechanism
+round needs its own registered model and comparison record.
+
+Included rows: e, mu, tau, strange, bottom (MS-bar plus quoted pole estimate),
+and direct top. Up and down remain first-generation kernels, and charm's held
+tier is open; they have no predictions in this report. The report prints every
+row's conditional premises, signed differences and interval inclusion, with no
+fit, endpoint choice or aggregate interpretation. Quark schemes are explicit;
+90%-CL errors keep their quoted width and have separately labelled
+Gaussian-equivalent sigma pulls. The bottom pole estimate is not independent.
+
+The official Tier Ladder section is appended once to `e8p_output.txt`.
+The preceding legacy catalog snapshot is preserved without re-evaluation;
+it is not this round's official model comparison. `tier_ladder_run.json`
+records the command, freeze/report/output hashes and run time.

@@ -2000,3 +2000,84 @@ similarly block an unconditional finite colour interval. The financial
 scoreboard therefore remains conditional: 2 derived mechanisms, 10 under
 named inputs, 6 supplied; no absent execution is priced as zero. Comparison
 in e8p next round must expose these interval parameters and conditions.
+
+
+## Locked boundary convention and the one official comparison
+
+`BoundaryClosures`, `BoundaryRates`, `BoundaryTop`, `BoundaryConvention` and
+`BoundaryCertificates` define the conditional six-role execution model before
+any measured comparison. Earlier open interval functions remain generic audits;
+they are not competing official predictions. The new canonical Values interface
+is tierLadderBounds with its per-row tierLadderPremises metadata.
+
+### Mechanism closure status
+
+| Item | Formal result | Physical identification still needed |
+| --- | --- | --- |
+| Nested execution | Localization puts the lower services inside the upper service set. If these are the same primitive execution, disjoint separate booking fails; a duplicate lowers maximin margin. wireKeep already equals U. | SingleExecution / actual primitive identity. Geometry does not exclude a tagged second copy by itself |
+| Nested credit | NoNestedFunder plus nonempty credited services excludes a maintaining-holder subset, hence both credit cases | NoNestedFunder: vacuum reference storage is not defect sigma regulation. A scalar mapTerm does not prove the parent/other-holder absence |
+| Canonical tau | The admitted same-payer account has U=1+sigma*Delta+chi*Delta^2 and keeps its path | Structural Protocol baseline/ownership remains the earlier named admission |
+| Governor | Any viable restriction of an identified minimal required service provision is the identity; its additional removable-transition saving is zero, for every record type | MinimalRegulation: actual paid coordinate-site services equal required services; Governor is this removal-price reading in the six-role model, not an arbitrary unpriced controller. TierPersistence alone is not a clocked service-demand law |
+| Colour retention | Named nine-channel contact weak bound plus PM Fermi inputs gives Gamma<=0.0000004 for 0<=m<=7500; survival is at least exp(-0.0000004) | ThreeBodyWeakBound and RefreshRetention. No free coloured asymptotic state or weak-only channel admission is inferred |
+| Colour payload | Full eta endpoint with explicit error P*0.0000004/(RM*eta^2) | Uniform payload and event-load/currency identification; retention is not set exactly to one |
+| Colour Toll | Three position wires, sigma-chi=D-1; no boundary-point or Euler labels in this coupling set | WireLabelsAreConfiguration and complete position-wire activation; the independent cadence/time coordinate is not a scalar-hop wire |
+| Colour Protocol | Zero at tier zero; from tier one the only open structural credit is [0,pi], P3 absent | Physical P1 identification and the exhaustiveness of this admitted Protocol family. No endpoint is selected |
+| Top | Actual-mass bootstrap: small retained correction reserve puts the mass above threshold, then Gamma>=50 puts it within one event of B, then Gamma>=3000 gives loss<=50/2^400<1e-100 | Unit incident load, retained-Margin reserve, actual-mass TwoBodyWeakWidth, admissibility and MassConsistency, Gamma>=0, record radius>=1. Toll is separately funded, not also drawn from this tiny reserve |
+
+No ColourGovernorZero premise existed to retire. The general minimal-regulation
+restriction theorem supplies the zero saving in the specified model instead.
+It does not contradict the earlier arbitrary-Governor ledger counterexample,
+which lacks this execution/price identification. No additional unclassified
+sector expense is silently declared proved absent: six-role execution scope,
+disjoint ownership and complete price reading are listed premises.
+
+### Final pillar table in the locked model
+
+| Included row | Capacity account | Map saving | Protocol saving | Toll | Margin | Governor |
+| --- | --- | --- | --- | --- | --- | --- |
+| e | 1 | 0 | 0 | 0 | 1/7998 | 0 under minimal service reading |
+| mu | 1+sigma*Delta | 2 | pi | sigma*a/(1-a) | 1/(7998*held provision) | Same reading |
+| tau | U, same payer | 2 | pi+pi*chi | (sigma+chi)*a/(1-a) | Same law at U | Same reading |
+| s,b | P/eta with bounded retention error, P=D*Delta or D*Delta^2 | No owned-boundary credit | [0,pi] | 3a/(1-a) | Same law at P | Same reading |
+| t | Total budget reading B with the proved tiny loss | All corrections allocated inside total, not added again | Same total allocation | Separate funding required | Retained correction/reserve bridge | Minimal reading; no second budget credit |
+
+All raw totals are divided by electronTotal=7999/7998. This common physical
+calibration, including clocks and dimensionful rates, remains explicit. The
+strange and bottom upper endpoints certify the low-mass range needed by the
+weak-width law. The rational certificate rounding is not model uncertainty.
+
+### Locked predictions (electron units; no measured input)
+
+| Row | Certified enclosure | Structural status |
+| --- | --- | --- |
+| e | 1 | Defining normalized unit |
+| mu | [210.86879771, 210.86879772] | Point, certificate rounding only |
+| tau | [3902.13878971, 3902.13878972] | Point, certificate rounding only |
+| s | [169.86507016, 173.00627048] | Protocol interval plus certified finite-retention error |
+| b | [7435.20227224, 7438.34348955] | Same interval mechanism |
+| t | [340669.6039, 340669.6040] | Budget point with loss<1e-100; certificate precision limited by existing VEV/sqrt bounds |
+| d,u | Not derived | First-generation Economy kernel is zero at this order; the D/eta resource floor is not a mass prediction |
+| c | Not derived | Charm shift/held-tier identification remains open |
+
+These arithmetic results are unchanged if they differ from an approximate
+internal check. In particular the top enclosure is 340669.6039..6040 rather
+than the approximate integer 340669. No premise or value is tuned to it.
+
+### Premise manifest and comparison lock
+
+The per-row tierLadderPremises list is canonical metadata. It includes held-cone
+occupation/localization and family labels; single primitive execution and
+NoNestedFunder; minimal paid-service Governor pricing and six-role scope;
+BoundaryReferenceShared; structural Protocol/covering ownership; complete
+activation; MarginQuantum/MarginRadius/clock/vacuum price; common electron
+calibration; and row-specific colour wire/rate/payload or top rate/reserve/load
+admissions. Conditional predictions are not a proof of those physical premises.
+
+The official comparison uses the pre-registered PDG 2024 mass convention in
+[the e8p module](../../tools/e8p/E8PConstants/PMElementaryParticles/TierLadderPredictions.lean).
+Measured values and results live only in tools/e8p. Source hashes are frozen
+before references/evaluation, and no source value or premise may change after
+that comparison. The report is [e8p_output.txt](../../tools/e8p/e8p_output.txt).
+Every quark comparison is labelled scheme-dependent; the bottom pole estimate
+is printed alongside the prescribed running-mass comparison. No aggregate
+score or interpretation is assigned.

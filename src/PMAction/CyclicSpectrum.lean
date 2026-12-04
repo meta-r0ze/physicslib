@@ -21,7 +21,7 @@ private theorem rotate_iterate (n : ℕ) [NeZero n] (t : ℕ) (j : Fin n) :
     rw [Function.iterate_succ_apply',ih,finRotate_apply]
     simp [Nat.cast_add,add_assoc]
 
-private theorem rotate_value (n : ℕ) [NeZero n] (j : Fin n) :
+theorem rotate_value (n : ℕ) [NeZero n] (j : Fin n) :
     (finRotate n j).val = (j.val+1)%n := by
   have h : finRotate n j = ((j.val+1 : ℕ) : Fin n) := by
     rw [finRotate_apply]

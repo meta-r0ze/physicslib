@@ -1224,3 +1224,39 @@ configuration = PMAtoms.Aufbau.configuration: capacities 2(2ℓ+1) proved (PMAto
 E8 ledger = midpoint of the PMAtoms.certifiedMass enclosure (— for A ≤ 4); z = residual / 5.0 m_e (the ledger's stable-line scatter).
 cloud = hydrogenic electron binding Σ −R∞/n² (PMAtoms.ElectronCloud, certified R∞), no screening.
 measured = frozen isotope mass (comparison only).
+
+
+==================== Tier Ladder official comparison (frozen model) ====================
+
+Tier Ladder source freeze verified: 1255 files.
+References: PDG 2024, S. Navas et al., Phys. Rev. D 110, 030001.
+Leptons: https://pdg.lbl.gov/2024/tables/rpp2024-sum-leptons.pdf
+Quarks: https://pdg.lbl.gov/2024/tables/rpp2024-sum-quarks.pdf
+Bottom pole estimate: https://pdg.lbl.gov/2024/listings/rpp2024-list-b-quark.pdf
+Official Tier Ladder comparison — frozen conditional model; PDG 2024 convention
+Predictions: electron units. Signed differences = prediction - reference.
+Certificate rounding is not statistical model uncertainty. All quark rows are scheme-dependent.
+s and b MS-bar errors are quoted 90% CL; their sigma column uses Gaussian-equivalent sigma = quoted half-width / 1.6448536269514722 (a reporting assumption).
+Electron errors are propagated independently; no covariance matrix is supplied. Bottom pole is a converted scheme estimate, not an independent observation.
+Intervals: colour Protocol plus the certified finite-retention error. No interpretation or aggregate score.
+
+| row | prediction | reference ± uncertainty (electron units) | signed % difference | difference / measurement sigma | central inside interval? | scheme |
+|---|---|---|---|---|---|---|
+| e | 1.0000000000 (certificate [1.00000000, 1.00000000]) | 1.000000 -0.000000/+0.000000 | 0.000000 | n/a (defining unit) | n/a (point) | pole; defining unit |
+| mu | 210.8687977150 (certificate [210.86879771, 210.86879772]) | 206.768283 -4.501397e-6/+4.501397e-6 | 1.983145 | 910942.710340 | n/a (point) | pole |
+| tau | 3902.1387897150 (certificate [3902.13878971, 3902.13878972]) | 3477.365267 -0.176126/+0.176126 | 12.215384 | 2411.764714 | n/a (point) | pole |
+| s | [169.86507016, 173.00627048] | 182.974936 -1.565561/+1.565561 | [-7.164842, -5.448104] | [-13.773855, -10.473559] | outside | MS-bar 2 GeV; scheme-dependent; quoted 90% CL |
+| b MS-bar | [7435.20227224, 7438.34348955] | 8185.926801 -13.698658/+13.698658 | [-9.170917, -9.132543] | [-90.142548, -89.765369] | outside | MS-bar at mb; scheme-dependent; quoted 90% CL |
+| b pole | [7435.20227224, 7438.34348955] | 9354.226657 -117.417071/+117.417071 | [-20.515051, -20.481470] | [-16.343657, -16.316905] | outside | two-loop pole estimate; scheme-dependent; not independent |
+| t | 340669.6039500000 (certificate [340669.60390000, 340669.60400000]) | 337711.065747 -567.515843/+567.515843 | 0.876056 | 5.213138 | n/a (point) | direct reconstruction; pole interpretation; scheme-dependent |
+
+Not derived: u and d (first-order Economy kernel; next-order mass open); c (charm shift open).
+
+Per-row locked premises:
+e: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; isolated spherical boundary; CompleteLegActivation
+mu: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; isolated spherical boundary; CompleteLegActivation
+tau: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; isolated spherical boundary; CompleteLegActivation
+s: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; WireLabelsAreConfiguration; complete position-wire activation; ThreeBodyWeakBound, Gamma>=0, m<=7500; RefreshRetention; colour Protocol in [0,pi]; no P3; payload/currency identification
+b MS-bar: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; WireLabelsAreConfiguration; complete position-wire activation; ThreeBodyWeakBound, Gamma>=0, m<=7500; RefreshRetention; colour Protocol in [0,pi]; no P3; payload/currency identification
+b pole: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; WireLabelsAreConfiguration; complete position-wire activation; ThreeBodyWeakBound, Gamma>=0, m<=7500; RefreshRetention; colour Protocol in [0,pi]; no P3; payload/currency identification
+t: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; unit incident load; retained-Margin reserve; admissible interface and MassConsistency; TwoBodyWeakWidth at ACTUAL mass; Gamma>=0; reference refresh/currency; saturated total booking; all corrections already allocated inside the total

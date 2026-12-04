@@ -81,3 +81,10 @@ modules consolidate the Protocol clocks and expose parameterized interval
 accounts through Values. Colour symmetry exhaustiveness, Governor prices,
 nested ownership and physical phase/unit admissions still block unconditional
 all-six readiness; the interval functions supply no fitted defaults.
+
+The locked boundary convention restricts the priced model to single-payer,
+minimal required regulation and the listed six roles. It certifies conditional
+same-payer lepton points, colour Protocol intervals and the near-budget top
+point. Values exports the enclosures and their premise metadata. The one
+official comparison is in tools/e8p; source values and premises are frozen
+before it runs. First-generation d/u and charm remain not derived.

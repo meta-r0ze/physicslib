@@ -1,0 +1,16 @@
+{
+  "command": [
+    ".lake/build/bin/e8p",
+    "--tier-ladder"
+  ],
+  "startedAtUTC": "2026-12-04T08:18:28.333180+00:00",
+  "baseHEAD": "36f91978faa7a235e57c7fcd0ccaddc13698fc8a",
+  "sourceFreezeSHA256": "5bb9757d803a1a9aa9d3ba9cb1ce563dc54746704409dad758cde456c1db11b0",
+  "reportModuleSHA256": "36ed94c351a044b4d86c475a23c6599d5336eabc6b3b3dbd43981f7e4e2652bd",
+  "referencesSHA256": "86d85d0a85d1d653c368ce308baac5a8f0226970765bbb6d8f047d12d1a26381",
+  "binarySHA256": "9e38aca5a2c40ac921aa3104a36db9f876a4c76778c4b04da67c65ed31c12a35",
+  "previousLegacyOutputSHA256": "2b61ec106e27f80e0c159228e0f860bbfe9ca7c09237296ca12708be16dbb568",
+  "officialSectionSHA256": "6a68e4ccec6c56b525682a79e342181b8fe1aa65c38b3016469984cf2d6a1c93",
+  "savedOutputSHA256": "810a2265225b71f4e25f6a60413b72ccd50c62eed1f8829881300a5362e0af8c",
+  "statement": "One official comparison; no source value or premise changes afterwards."
+}

@@ -1,3 +1,4 @@
+import PMElementaryParticles.BoundaryCertificates
 import PMElementaryParticles.BoundaryAssembly
 import PMConstants.ProgramClasses
 import PMSubstrate.SpeciesFootprints
@@ -78,5 +79,9 @@ export PMElementaryParticles.EPLabelGen (spine_generations)
 /-! Parameterized boundary-account intervals only. Finite price/symmetry/loss
 bounds and physical admissions are explicit; no default prediction is selected. -/
 export PMElementaryParticles.BoundaryCredits (boundaryIntervalLo boundaryIntervalHi)
+
+/-! Locked pre-comparison enclosures and per-row premises. These are the only
+new numeric value API for the official Tier Ladder comparison. -/
+export PMElementaryParticles.BoundaryConvention (tierLadderBounds tierLadderPremises)
 
 end PMElementaryParticles.Values

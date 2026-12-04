@@ -2,6 +2,18 @@
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
+## Tier Ladder follow-up boundaries
+
+- Preserve the registered source freeze and official output. Any later mechanism
+  revision must be a separate pre-registered round, never a response that edits
+  the frozen source values or premises behind this comparison.
+- Follow EP's mechanism searches: a maintaining funder for nested lower tiers,
+  possible full spin return in one refresh, first-generation next order, charm
+  shift, family map and confinement. Do not infer these from residuals.
+- Replace independent reference-error propagation by a published covariance
+  model if one becomes available, keeping the original report intact.
+
+
 ## constants.txt parity — remaining values
 
 Not yet in `e8p`, compared against `PM-1-Arch/calculations/constants.txt`:

@@ -5,6 +5,7 @@ import E8PConstants.PMAtoms.Certified
 import E8PConstants.PMAtoms.Shells
 import E8PConstants.Summary
 import PMElementaryParticles.Values
+import E8PConstants.PMElementaryParticles.TierLadderPredictions
 
 open E8PConstants
 
@@ -21,6 +22,7 @@ private def usage : String :=
   "  --periodic-table [N]  configuration, Hund multiplicity, E8 nuclear mass vs measured (default 20)\n" ++
   "  --nuclear       typed nuclear-graph diagnostic (H-3/He-3/He-4)\n" ++
   "  --shells        E8 Nilsson single-particle ladder, gaps and closures vs the magic numbers\n" ++
+  "  --tier-ladder  frozen official Tier Ladder comparison (explicit opt-in)\n" ++
   "  --ep-spine    EP program spine: generations, visible classes, programs (exact counts)\n" ++
   "  --summary       one Markdown page: scoreboard, every comparison by agreeing digits, tensions\n" ++
   "  --masses        E8 nuclear ledger masses vs measured: residual and z in ledger-scatter units\n" ++
@@ -213,6 +215,9 @@ def main (args : List String) : IO UInt32 := do
     if a == "--derivation" then return ← derivation args.tail
     if a.startsWith "--derivation=" then
       return ← derivation ((a.drop 13).toString :: args.tail)
+  if args == ["--tier-ladder"] then
+    E8PConstants.TierLadderPredictions.report
+    return 0
   if args == ["--ep-spine"] then
     printEPSpine
     return 0
