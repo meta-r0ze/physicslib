@@ -89,13 +89,13 @@ theorem rotation_x (s : Bool) (v : Fin 2 → ℂ) :
     (alpha 1*alpha 2)*ᵥembed s v=embed s (rx*ᵥv) := by
   ext i
   cases s <;> fin_cases i <;>
-    simp [embed,rx,alpha,mulVec,Matrix.mul_apply,dotProduct,Fin.sum_univ_two,Fin.sum_univ_four] <;> ring
+    simp [embed,rx,alpha,mulVec,Matrix.mul_apply,dotProduct,Fin.sum_univ_two,Fin.sum_univ_four]
 
 theorem rotation_z (s : Bool) (v : Fin 2 → ℂ) :
     (alpha 0*alpha 1)*ᵥembed s v=embed s (rz*ᵥv) := by
   ext i
   cases s <;> fin_cases i <;>
-    simp [embed,rz,alpha,mulVec,Matrix.mul_apply,dotProduct,Fin.sum_univ_two,Fin.sum_univ_four] <;> ring
+    simp [embed,rz,alpha,mulVec,Matrix.mul_apply,dotProduct,Fin.sum_univ_two,Fin.sum_univ_four]
 
 /-- Infinitesimal rotation generators of the same Clifford representation. -/
 def angular (i : Fin 3) : Spin :=
@@ -125,7 +125,7 @@ theorem reversal_exchanges (s : Bool) (v : Fin 2 → ℂ) :
   ext i
   cases s <;> fin_cases i <;>
     simp [PMAction.PinAction.reversal,embed,beta,gamma,mulVec,dotProduct,
-      Matrix.mul_apply,Fin.sum_univ_four] <;> ring
+      Fin.sum_univ_four]
 
 /-- The certified little-group word really supplies the Q8 z rotation. -/
 theorem little_rotation_z : PMKAutomaton.AlignedSpinLift.wordMatrix [0,2]=alpha 0*alpha 1 := by
@@ -145,7 +145,7 @@ theorem little_rotation_x : PMKAutomaton.AlignedSpinLift.wordMatrix [0,1,0,2,1,0
     norm_num [PMKAutomaton.AlignedSpinLift.wordMatrix,PMKAutomaton.AlignedSpinLift.generatorMatrix,
       PMKAutomaton.AlignedSpinLift.normal,PMAction.PinAction.reflection,PMAction.PinAction.spatial,
       beta,gamma,alpha,Matrix.mul_apply,Fin.sum_univ_three,Fin.sum_univ_four] <;>
-    ring_nf <;> simp [hi,hi6,Complex.I_sq] <;> ring <;> simp
+    ring_nf <;> simp [hi6,Complex.I_sq] <;> ring_nf <;> simp
 
 /-- All positive clock generators preserve the two beta eigenspaces. -/
 theorem generator_beta (g : Fin 7) :
@@ -175,13 +175,15 @@ theorem quaternion_irreducible (W : Submodule ℂ (Fin 2 → ℂ))
     have ha := W.smul_mem (1/2 : ℂ) (W.add_mem hv hm)
     convert ha using 1
     ext i
-    fin_cases i <;> simp [rz,mulVec,dotProduct,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail] <;> ring_nf <;> simp [Complex.I_sq] <;> ring
+    fin_cases i <;> simp [rz,dotProduct,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail] <;> ring_nf <;> simp [Complex.I_sq]
+    ring
   have h1 : (![0,v 1] : Fin 2 → ℂ) ∈ W := by
     have hm := W.smul_mem (-(Complex.I)) (hz v hv)
     have ha := W.smul_mem (1/2 : ℂ) (W.sub_mem hv hm)
     convert ha using 1
     ext i
-    fin_cases i <;> simp [rz,mulVec,dotProduct,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail] <;> ring_nf <;> simp [Complex.I_sq] <;> ring
+    fin_cases i <;> simp [rz,dotProduct,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail] <;> ring_nf <;> simp [Complex.I_sq]
+    ring
   have he0 : (![1,0] : Fin 2 → ℂ) ∈ W := by
     by_cases hzero : v 0=0
     · have hn : v 1 ≠ 0 := by
@@ -192,14 +194,17 @@ theorem quaternion_irreducible (W : Submodule ℂ (Fin 2 → ℂ))
       have hm := W.smul_mem (-(Complex.I)*(v 1)⁻¹) (hx _ h1)
       convert hm using 1
       ext i
-      fin_cases i <;> simp [rx,mulVec,dotProduct,Fin.sum_univ_two,hn] <;> field_simp <;> ring_nf <;> simp [Complex.I_sq]
+      fin_cases i <;> simp [rx]
+      field_simp
+      ring_nf
+      simp [Complex.I_sq]
     · have hm := W.smul_mem ((v 0)⁻¹) h0
       simpa [hzero] using hm
   have he1 : (![0,1] : Fin 2 → ℂ) ∈ W := by
     have hm := W.smul_mem (-(Complex.I)) (hx _ he0)
     convert hm using 1
     ext i
-    fin_cases i <;> simp [rx,mulVec,dotProduct,Fin.sum_univ_two]
+    fin_cases i <;> simp [rx]
   apply top_unique
   intro w _
   have hm := W.add_mem (W.smul_mem (w 0) he0) (W.smul_mem (w 1) he1)

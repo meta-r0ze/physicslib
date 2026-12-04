@@ -30,6 +30,7 @@ theorem preserves_zero (B : Matrix b b ℂ) (ψ : Sites × b → ℂ)
 def referenceInput (r : Fin 2 → ℂ) (w : b → ℂ) : Sites × b → ℂ :=
   fun q => ChiralityConvention.physicalBackground r q.1 * w q.2
 
+omit [DecidableEq b] in
 theorem reference_action (B : Matrix b b ℂ) (r : Fin 2 → ℂ) (w : b → ℂ) :
     (projector ⊗ₖ B) *ᵥ referenceInput r w = referenceInput r (B *ᵥ w) := by
   ext ⟨i,j⟩

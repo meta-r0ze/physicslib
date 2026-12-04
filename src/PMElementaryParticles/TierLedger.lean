@@ -174,8 +174,7 @@ def TierLadder (shape : Shape) (capacity : Tier → ℝ) : Prop :=
 | t | 3 (declared label) | D (declared) | budget level needs no cone; old all-cone audit below | declared D*Delta^3 unchanged; B is a conditional budget readout | Quark.top |
 
 Full ledger names above are in SpeciesFootprints. Eta overhead and charm
-colour dilution remain declared factors. Data-over-leading ratios belong only
-to tools/diagnostics/tier_ladder, not to the Lean model or this premise.
+colour dilution remain declared factors.
 Capacity's held organizing powers Delta^n agree through tier 2. The physical
 tier-3 reading is interface budget B under the named conditions, not a volume
 replacement selected from this declared table. The old cone mismatch remains

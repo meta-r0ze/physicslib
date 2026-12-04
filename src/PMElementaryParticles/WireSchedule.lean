@@ -25,7 +25,7 @@ or a registration policy.
 ## Admissible candidates
 
 [Clock ledger](../PMKAutomaton/OVERVIEW.md#retained-classical-limits-and-counterexamples) records the available words.
-[Generations](OVERVIEW.md#generation-orbits) records their address and label support.
+[Generations](OVERVIEW.md#generations) records their address and label support.
 `WireSchedule.family` enumerates a bounded, serial, fresh-record
 template for one cycle at a supplied glue address. A candidate stores a
 start tick, live port and registration bit for each present block. It
@@ -308,7 +308,7 @@ replacement threshold `B − (E_C − E_L)`, with output flag threshold
 `B` and booked erase counts per input `E_C` and `E_L`. Equal erase
 counts leave `B`. The tagged receiver train does not supply the
 difference between the two writer counts. See the
-[boundary stopping point](../PMKAutomaton/TODO.md#decay-and-renewal).
+[boundary stopping point](../PMKAutomaton/TODO.md#node-machine-roadmap).
 
 | Common sampling policy | Output-bit gap `G` | Conditional reset contribution to `ΔR` | Colour wins with output flags and those resets if |
 | --- | ---: | ---: | ---: |
@@ -324,8 +324,8 @@ and `balanced_reset_gap_eq_values`. For any common booked population,
 `booked_balanced_reset_difference` gives
 `U + (3/2)(M_colourless − M_coloured)` under the separate balanced
 resets. See KAutomaton's
-[Admission](../PMKAutomaton/TODO.md#decay-and-renewal) and
-[Registration tariff](../PMKAutomaton/TODO.md#registration-and-records).
+[Admission](../PMKAutomaton/TODO.md#node-machine-roadmap) and
+[Registration tariff](../PMKAutomaton/TODO.md#node-machine-roadmap).
 The factor-pulse ledger by itself
 has gap `G/2` (`factor_flag_difference`). If the two reset
 comparisons are additionally paid and distinct from the writer

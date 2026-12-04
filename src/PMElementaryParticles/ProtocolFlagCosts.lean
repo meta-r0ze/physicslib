@@ -54,16 +54,7 @@ active neutrino in one. Here forward means nonnegative component on the
 reference axis. These exclusions use the substrate operations and the
 comparison order, with no mass values in the proof.
 
-Comparison diagnostics are in `tools/toll_forms_check.py` and
-`tools/readout_placement_check.py`. In the wire fit with `k = α/2`, the
-four inferred weights are about `0.030, 0.087, 0.26, 1.14` for `ν, e, d, u`.
-The neutrino target assumes a neutral mass mechanism. The fitted ladder
-has a typical step factor `3.2–3.4` and also appears when only the
-reference wall is weighted. Weighting only the other wall or scaling the
-detuning reaches the up comparison alone in the scans. A passive node load
-lowers the bare coupling (`PMAction.ReferenceNodeBoundary`), while the
-charged-lepton and down comparisons need a larger effective coupling.
-These are targets for a future substrate calculation of the flip coefficients.
+Fitted comparison scans were removed; derive the flip coefficients from the substrate.
 
 The static hypercharge comparison gives another exact test. Take the
 unchanged reference branch in `PMAction.CommonResponse` and use the

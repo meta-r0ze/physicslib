@@ -215,47 +215,24 @@ unit to that zero is excluded. A next-order derivation and its normalization
 remain a named premise, not a resolution by convention here.
 
 
-### Tier Ladder v2 admissions (v1 entries remain permanent)
+### Tier Ladder named premises (EP)
 
-| Named identification | Lean | Meaning / limit |
-|---|---|---|
-| ConfigurationImpliesExistence | EP UnitSubsumption | Configuration suffices for existence and the separate unit bill is zero; the point keeps one. Unit-factor state counting and duplicate-bill Economy do not supply the physical price admission; chi alone supplies no configuration |
-| ElectronIsMarginFloor | EP UnitSubsumption | PM-3 section 3's spectral/unit identification: the complete electron unit already includes its Margin floor. Other records' W/R and held-radius arguments remain the existing named laws |
-| BoundaryStabilizedByInterface | EP BoundaryInterface | PM-3 System 5 placement plus an explicitly named full configuration-boundary restoration execution from tier one. Activation, covering, cadence, currency, baseline pricing and sharing remain physical inputs; no held-cone dimension theorem proves them |
-| BoundaryHolonomyOwnsPath | EP BoundaryInterface | P1 primitives belong to the same full boundary holonomy, so no separate added path credit. Scalar phases do not establish overlap; disjoint and overlapping realizations both exist |
+`PMElementaryParticles.CoefficientPremises` classifies every premise behind the
+partition coefficients (upstream, definition, mathematics, model). The premises
+below are the ones added after the v1 comparison. v1 entries remain permanent.
 
-Provenance: the boundary reassignment was noticed with the v1 muon comparison
-in view. Its stated mechanism justification is System 5, not measured agreement.
-V2 excludes tau: no replacement A-side leading term is supplied. Empty fresh
-labels do not imply empty executed regulation; no new zero-mass tau is asserted.
-V1 source/premise/Values declarations and e8p_output.txt remain unchanged;
-v2 uses new exports, a new source lock and a separate saved comparison.
+| Premise | Lean | Status |
+| --- | --- | --- |
+| ConfigurationImpliesExistence | EP `UnitSubsumption` | model: configuration covers existence; the point record keeps its unit |
+| ElectronIsMarginFloor | EP `UnitSubsumption` | definition: PM-3 section 3, the electron unit includes its Margin floor |
+| BoundaryStabilizedByInterface | EP `BoundaryInterface` | definition: PM-3 System 5 places boundary terms in Subsystem C from tier 1 |
+| BoundaryHolonomyOwnsPath | EP `BoundaryInterface` | model: the one-flip phase is part of the full holonomy, not added |
+| HopBoundaryOrientationIdentification | EP `Coefficients` | open: native readout of the two orientations |
+| BoundaryChartAttachment | EP `SubsystemAudit` | open: shared references attach to boundary-point wires |
+| NerveReading | EP `SliceBoundary` | model: boundary net price is the cellular Euler count |
+| NoSelfRegulation | EP `TierTwoRegulation` | definition: PM-1 no self-aliasing; does not force complete comparisons |
+| RegulationPriceIdentification | EP `TierTwoRegulation` | model: proposed tier-2 area and line prices; underived |
 
-
-### Partition audit: unresolved identifications (not new asserted laws)
-
-| Audit input | Lean name | Status and limit |
-|---|---|---|
-| Hop boundary units are native orientations | EP `Coefficients.HopBoundaryOrientationIdentification` | Open physical readout. A supplied bijection Fin 2 -> Bool labels the two signs; it does not derive the native connected/orientable boundary, its chart or event clock. The audit assumes no such map |
-| Shared references attach to boundary-chart wires | EP `SubsystemAudit.BoundaryChartAttachment` | Open strengthening of BoundaryReferenceShared. The existing contract allows two POSITION wires instead (sharing_does_not_select_boundary_chart). No new credit or coefficient is selected |
-
-No new generation, mass, rate or physical persistence premise is adopted.
-The S^0 end tags are an A-side candidate typing only. Their paid regulation
-region, actual embedding/readout and generation mapping remain open. The audit
-marks v2's bottom certificate underived without changing its formula/export.
-The loss of the old tier-two layer also removes the claimed three-generation
-ladder derivation; it does not prove that only two physical generations exist.
-
-
-### Slice-boundary generation test (conditional, not new admitted physics)
-
-| Named input | Lean | Meaning and current status |
-|---|---|---|
-| NerveReading | EP SliceBoundary | Boundary reference NET price is cellular Euler: S⁰ gives two, a cycle zero. Named signed-net valuation/incidence bridge; not derived by inclusion-exclusion alone. The separate positive-unit coverage-union valuation is a countermodel to that automatic implication (`cycle_positive_union_reading_impossible`), not a contradiction of the named net-price premise |
-| ZeroNetNotPriced | EP GenerationCount | Zero net reference price excludes a fresh priced coordinate. Even this premise plus existing event-Economy does not imply no recurring paid execution (`zero_net_does_not_exclude_paid_execution`). No exact generation count is admitted |
-| NoSelfRegulation | EP TierTwoRegulation | A reference never targets itself. This only excludes self comparisons; empty execution and omitted endpoint events both satisfy it. Complete comparison execution is a separate missing input |
-| RegulationPriceIdentification | EP TierTwoRegulation | Names the proposed complete nonself area execution and midpoint-subsumed line price in event units. Arithmetic is proved conditionally; endpoint record/readout admission, completeness and midpoint coordinate pricing remain open. The existing ConfigurationImpliesExistence unit contract does not supply the last bridge |
-
-No new b/tau amount or top generation follows from this test. Registry area
-and line entries are underived physical candidates, not Values exports.
-Existing v1/v2 and electron-unit admissions remain unchanged.
+The v2 boundary reassignment was noticed with the v1 muon comparison in view;
+its justification is PM-3 System 5. Tau and b are underived in v2. The
+generation count is an upstream KA input (`GenerationClock`).

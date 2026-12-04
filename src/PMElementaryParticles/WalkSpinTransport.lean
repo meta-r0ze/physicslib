@@ -54,7 +54,7 @@ theorem fixed_root_resolved (A : Spin) :
   obtain ⟨z,hz⟩ := kernel_scalar U.val hu
   change U.val*A=A*U.val
   rw [hz]
-  simp [Matrix.smul_mul,Matrix.mul_smul]
+  simp
 
 /-- The existing odd-carrier isometry gives a unitary lift on actual label amplitudes. -/
 def carrierLift (c : Fin 3) (U : unitary Spin) :=

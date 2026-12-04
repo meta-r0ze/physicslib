@@ -478,13 +478,14 @@ theorem marker_balance_two {n : ℕ} (b : Bool) (s : OnePacket n) :
     markerTotal (packetStep (explicitRule 2 b) s).2 +
       2*(turnCount (explicitRule 2 b) s : ℤ) = markerTotal s.2+1 := by
   rw [turn_table,packet_formula,marker_update]
-  cases hm : s.2 s.1.1 <;> simp [turns,hm] <;> ring
+  cases _hm : s.2 s.1.1 <;> simp [turns]
+  ring
 
 theorem marker_balance_three {n : ℕ} (b : Bool) (s : OnePacket n) :
     -markerTotal (packetStep (explicitRule 3 b) s).2 +
       2*(turnCount (explicitRule 3 b) s : ℤ) = -markerTotal s.2+1 := by
   rw [turn_table,packet_formula,marker_update]
-  cases hm : s.2 s.1.1 <;> simp [turns,hm] <;> ring
+  cases _hm : s.2 s.1.1 <;> simp [turns] <;> ring
 
 theorem closed_half_rate_two {n : ℕ} (b : Bool) (s : OnePacket n) (t : ℕ)
     (hc : (packetStep (explicitRule 2 b))^[t] s = s) :
@@ -1055,7 +1056,7 @@ theorem step_translate {n : ℕ} [NeZero n] (a : Fin n) (s : Packet n) :
   · rfl
   · apply Prod.ext
     · simp [translated,rule,gate_packet_formula,move,finRotate_apply,finRotate_symm_apply,
-        apply_ite,ite_add,add_assoc,add_comm,add_left_comm,sub_eq_add_neg]
+        apply_ite,add_assoc,add_comm,sub_eq_add_neg]
     · funext y
       simp [translated,rule,gate_packet_formula,sub_eq_iff_eq_add]
 

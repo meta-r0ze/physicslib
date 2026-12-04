@@ -15,6 +15,12 @@ coordinate is allowed early, and it cannot be delayed past a tier that must
 already restore it. Raw increments may retain old coordinates: only the paid
 fresh representation is unique. Physical admission of this forcing model,
 its parent, surface and clock identifications remain named inputs.
+
+**Superseded in part.** The chi layer used here as the isolated tier-2
+increment is the defect boundary, which `BoundaryInterface` assigns to
+Subsystem C. So the tier-2 and termination results below no longer describe
+Subsystem A (`TierTwoGap`, `SubsystemAudit`). The generation count is an
+upstream input (KA `GenerationClock`), not derived here (`CoefficientPremises`).
 -/
 noncomputable section
 namespace PMElementaryParticles.RegulationForcing

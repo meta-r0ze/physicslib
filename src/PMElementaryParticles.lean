@@ -1,8 +1,8 @@
 import PMElementaryParticles.SliceBoundary
-import PMElementaryParticles.GenerationCount
 import PMElementaryParticles.TierTwoRegulation
 import PMElementaryParticles.SubsystemAudit
 import PMElementaryParticles.Coefficients
+import PMElementaryParticles.CoefficientPremises
 import PMElementaryParticles.BoundaryCertificatesV2
 import PMElementaryParticles.TierTwoGap
 import PMElementaryParticles.BoundaryInterface
@@ -163,7 +163,6 @@ import PMElementaryParticles.FullGenerationOrbits
 
 import PMElementaryParticles.NoGo
 
-import PMElementaryParticles.LineCapacity
 
 import PMElementaryParticles.TrialityWalk
 import PMElementaryParticles.GenerationIndexBridge
@@ -180,4 +179,3 @@ import PMElementaryParticles.KoideSelection
 import PMElementaryParticles.TypedModesBridge
 import PMElementaryParticles.SectorStability
 import PMElementaryParticles.CriticalSpectrum
-import PMElementaryParticles.MuonPillars

@@ -124,7 +124,7 @@ explored duration options span `1/8 ≤ r ≤ 1/2`. The two conditional
 six-reflection ratios above are above the preferred range under equal
 normalization. Neither number selects a pulse, a clock, or a record.
 See [first-row wall leakage](../PMFlavor/TODO.md#first-row-wall-leakage)
-and the [EP readout comparison](../PMElementaryParticles/OVERVIEW.md#programs-reversals-and-supplied-interfaces).
+and the [EP readout comparison](../PMKAutomaton/OVERVIEW.md#node-registration-records-and-decay).
 
 ### Per-instance rates
 

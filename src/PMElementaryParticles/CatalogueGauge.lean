@@ -44,7 +44,8 @@ theorem colour_matrix_inverse (A : Matrix (Fin 3) (Fin 3) ℂ) (h : A.trace=0) :
   ext i j
   by_cases hij : i=j
   · subst j
-    fin_cases i <;> simp [colourMatrix,colourCoordinates] <;> linear_combination -ht
+    fin_cases i <;> simp [colourMatrix,colourCoordinates]
+    linear_combination -ht
   · simp [colourMatrix,colourCoordinates,hij]
 
 /-- A complete coordinate equivalence, so the eight labels are neither missing nor redundant. -/
@@ -73,7 +74,8 @@ def weakCoordinatesEquiv : (Fin 3 → ℂ) ≃ {A : Matrix (Fin 2) (Fin 2) ℂ /
     apply Subtype.ext
     have ht : A.val 0 0+A.val 1 1=0 := by simpa [Matrix.trace,Fin.sum_univ_two] using A.property
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [weakMatrix] <;> linear_combination -ht
+    fin_cases i <;> fin_cases j <;> simp [weakMatrix]
+    linear_combination -ht
 
 /-- The packet colour action is faithful on its generator coordinates. -/
 theorem colour_generator_injective : Function.Injective PacketTraceForm.colourGen := by

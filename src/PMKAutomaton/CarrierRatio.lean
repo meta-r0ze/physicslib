@@ -42,19 +42,19 @@ theorem economy_real_ratio (d s c : ℂ) (K k : ℝ) (hK : 0≤K) (hk : 0<k)
 
 private theorem smallRoot_scale (b p a : ℝ) (hp : 0≤p) (ha : 0<a) :
  smallRoot (b/a) (p/a^2)=smallRoot b p/a := by
- have he : (b/a)^2+4*(p/a^2)=(b^2+4*p)/a^2 := by field_simp <;> ring
+ have he : (b/a)^2+4*(p/a^2)=(b^2+4*p)/a^2 := by field_simp
  unfold smallRoot
  rw [he,Real.sqrt_div (by positivity : 0≤b^2+4*p),Real.sqrt_sq ha.le]
- field_simp <;> ring
+ field_simp
 
 theorem reciprocal_masses (k t : ℝ) (ht : 0<t) :
  plusSmall k (1/t)=plusSmall k t/t^4 ∧ plusLarge k (1/t)=plusLarge k t/t^4 := by
  have ht4 : 0<t^4 := by positivity
  have hb : |(1/t)^4-1|=|t^4-1|/t^4 := by
-  have he : (1/t)^4-1= -(t^4-1)/t^4 := by field_simp <;> ring
+  have he : (1/t)^4-1= -(t^4-1)/t^4 := by field_simp; ring
   rw [he,abs_div,abs_neg,abs_of_pos ht4]
  have hp : plusProduct (1/t)=plusProduct t/(t^4)^2 := by
-  unfold plusProduct; field_simp <;> ring
+  unfold plusProduct; field_simp; ring
  have hroot : smallRoot |(1/t)^4-1| (plusProduct (1/t))=
    smallRoot |t^4-1| (plusProduct t)/t^4 := by
   rw [hb,hp]
@@ -88,7 +88,7 @@ theorem free_carrier_family (t : ℝ) (ht : 0<t) :
  (-(t:ℂ))^3= -(((t:ℂ)^3)*1*1) ∧
  ‖(1:ℂ)‖=1 ∧ ‖(-(t:ℂ))‖=t ∧ ‖((t:ℂ)^3)‖=t^3 := by
  simp [norm_pow,Complex.norm_real,abs_of_pos ht]
- <;> ring
+ ring
 
 /-- Two existing generating sets certify the same internal coordinate swap.
 Neither number is asserted to be a minimum or a physical price. -/
@@ -111,6 +111,6 @@ theorem reverse_reciprocal_invariants_differ :
 without a common event-duration and update law. -/
 theorem equal_leg_ratios (a : ℝ) (ha : 0<a) :
  (1:ℝ)/(a/2)=2/a ∧ (1:ℝ)/(a/3)=3/a := by
- constructor <;> field_simp <;> ring
+ constructor <;> field_simp
 
 end PMKAutomaton.CarrierRatio

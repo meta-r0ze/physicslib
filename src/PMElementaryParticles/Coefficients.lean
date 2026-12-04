@@ -40,7 +40,7 @@ def HopBoundaryOrientationIdentification (readout : Fin 2 → Bool) : Prop := Fu
 owner is required; it does not instantiate a price in all A/B/C slots. -/
 def entry : Kind → Entry
  | .lineCapacity => ⟨.fixed .A,.capacity,fun _ => capacityTerm baseline,
-   "PMSubstrate.capacityTerm baseline", "LineCapacity.lineBudget_capacity; AlignedRestPhase.line_phase_bound",
+   "PMSubstrate.capacityTerm baseline", "AlignedRestPhase.line_phase_bound; WallRestPhase.capacity_comparison",
    ["principal phase; independent additive lines for a sector"],.proved⟩
  | .configuration => ⟨.fixed .A,.capacity,fun _ => sigma,
    "PMSubstrate.E8Values.sigma", "SupportDimension.geometric_values; RegulationForcing.lepton_row",

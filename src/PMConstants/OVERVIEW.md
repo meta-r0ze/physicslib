@@ -441,4 +441,3 @@ PMHadrons `StrangeCarrier`: directions=sigma, a point singleton and a whole
 line register, with `directionRegister_card` and `line_register_card`.
 Cardinality is derived from these definitions. Occupied independent lines,
 a particle's tier and its per-refresh phase execution are not selected.
-EP `MuonPillars` uses it without importing the downstream hadron library.

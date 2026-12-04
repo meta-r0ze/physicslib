@@ -90,13 +90,13 @@ theorem directed_conjugation (p : AlignedSpinLift.PositiveCover) :
     simp only [DomainWallSpectrum.hop, mul_neg, ← Matrix.mul_assoc, hb]
     rw [Matrix.mul_assoc, hp]
     cases AlignedSpinLift.chiralityGrade p <;>
-      simp [DomainWallSpectrum.back, DomainWallSpectrum.hop, Matrix.mul_assoc]
+      simp [DomainWallSpectrum.back, Matrix.mul_assoc]
   have hr : p.val.2.val*p.val.2.valᴴ=1 := p.val.2.property.2
   change PMAction.WallRest.gradedMatrix (AlignedSpinLift.chiralityGrade p) p.val.2.val *
     WallRest.domainLink * (PMAction.WallRest.gradedMatrix (AlignedSpinLift.chiralityGrade p) p.val.2.val)ᴴ = _
   cases h : AlignedSpinLift.chiralityGrade p <;> simp [h] at hh <;>
     simp [PMAction.WallRest.gradedMatrix, WallRest.domainLink, fromBlocks_conjTranspose,
-      fromBlocks_multiply, ← Matrix.mul_assoc, hh, Matrix.mul_assoc, hr,
+      fromBlocks_multiply, hh, Matrix.mul_assoc, hr,
       WallRest.hop_pair_admissible.2.1]
 
 /-- The existing odd generator fixes every chosen root-orbit seed. -/

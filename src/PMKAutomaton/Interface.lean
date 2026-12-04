@@ -79,7 +79,7 @@ The [three reset-inclusive thresholds](../PMElementaryParticles/WireSchedule.lea
 are conditional cases of this account. The decisive missing inputs
 are the booked traffic and polarity traces from **Background occupancy
 and boundary supply** and the **Joint clocked controller**, followed
-by the signed remainder under the [Registration tariff](TODO.md#registration-and-records).
+by the signed remainder under the [Registration tariff](TODO.md#node-machine-roadmap).
 For this decision only, under a common population it suffices to give
 the signed sector mass difference and enough unmatched paid work to
 bound the total on one side of zero. If the two admitted polarities
@@ -123,7 +123,7 @@ and destination or its executed comparison and booked flag
 through the relevant read. The missing choice is which of these
 observations a writer or insertion consumes. It bears on writer
 population and on the Toll in the wire amplitude. The
-[admission contract](TODO.md#decay-and-renewal).
+[admission contract](TODO.md#node-machine-roadmap).
 
 **Derived.** The no-export ring's erasure weights give the
 normalized supplied prior. **Conditional.** For reset erasure

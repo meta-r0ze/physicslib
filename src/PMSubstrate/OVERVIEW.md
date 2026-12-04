@@ -196,9 +196,7 @@ with zero conditional algebraic sign conflicts; `exception_counts` counts
 12 retained implementation residual pieces. `residuals_exact` exhausts those
 fields. No residual is moved into a physical pillar merely because its sign
 matches. The generic inclusion-exclusion/Euler results require actual shared
-sets/cells before they can supply a particle credit. Values compare with data;
-physical derivations remain open. Tools-only residual targets live in
-`tools/diagnostics/ledger_residuals/`.
+sets/cells before they can supply a particle credit. Physical derivations remain open.
 
 ## One-period causal cones
 

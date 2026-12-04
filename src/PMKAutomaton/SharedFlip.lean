@@ -98,7 +98,7 @@ theorem rateMatrix_hermitian (a : ℝ) (c : Fin 3) : (rateMatrix a c).IsHermitia
  ext v w
  by_cases h:v=w
  · subst w; simp [rateMatrix,conjTranspose_apply]
- · simp [rateMatrix,conjTranspose_apply,diagonal_apply,h,Ne.symm h]
+ · simp [rateMatrix,conjTranspose_apply,h,Ne.symm h]
 
 theorem flip_hermitian (a : ℝ) (c : Fin 3) : (flip a c).IsHermitian := by
  change (flip a c)ᴴ=flip a c
@@ -167,9 +167,9 @@ theorem rateMatrix_decomposition (a : ℝ) (c : Fin 3) :
  · subst w
    by_cases he:TypedModes.species c v=.e
    · simp [rateMatrix,delta_eq,magnitude,TypedModes.typeProjector,he]
-     <;> push_cast <;> ring
+     ring
    · simp [rateMatrix,delta_eq,magnitude,TypedModes.typeProjector,he]
- · simp [rateMatrix,TypedModes.typeProjector,diagonal_apply,Matrix.one_apply,hv]
+ · simp [rateMatrix,TypedModes.typeProjector,hv]
 
 theorem flip_decomposition (a : ℝ) (c : Fin 3) :
  flip a c=(-a:ℂ) • TypedModes.onSites c betaOther+

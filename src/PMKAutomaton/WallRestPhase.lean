@@ -23,7 +23,7 @@ nonzero phase therefore contributes pi radians per unit classical workload,
 not one. At the wall the local turn probability is one, outside the Kac
 p<1/2 hypotheses. Averaging to p=1/43 satisfies the numeric bridge hypotheses,
 but its homogeneous centered phase is strictly below the wall mode phase.
-The existing upstream capacityTerm is the later EP lineBudget: pi*Delta.
+The upstream capacityTerm is the line budget pi*Delta.
 It is a maximum budget, Delta times this fundamental mode's period phase.
 
 Two markers separate the full walk into cycles of lengths 2w and 2(43-w).
@@ -399,8 +399,7 @@ theorem averaged_kac_disagrees :
   have h := averaged_kac_bounds.2.2.2
   linarith [Real.pi_gt_three]
 
-/-- The later EP LineCapacity.lineBudget_capacity identifies its lineBudget with this same
-upstream capacityTerm. KA cannot import that later EP module. This is a maximum budget,
+/-- The upstream capacityTerm is the canonical line budget. This is a maximum budget,
 43 times the fundamental mode's period phase, not its ground-mode value. -/
 theorem capacity_comparison :
     PMSubstrate.capacityTerm PMSubstrate.baseline = 43*periodPhase 43 ∧

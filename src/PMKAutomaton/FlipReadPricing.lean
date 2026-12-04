@@ -75,6 +75,7 @@ theorem shared_strictly_cheaper (baseline η : ℝ) (hη : 0<η) (L : List R) (h
      exact hL this)
  simpa [bill,RefreshSchedule.cost] using hs
 
+omit [DecidableEq R] in
 /-- Positive reads alone do not select a cheaper total implementation.
 This exact threshold states the additional non-read-cost comparison needed. -/
 theorem total_cost_threshold (blind other η : ℝ) (L : List R) :

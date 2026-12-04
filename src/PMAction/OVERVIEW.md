@@ -343,7 +343,7 @@ its branch and the packet’s electric charge for the controlled kick.
 The forward/reverse six-root activity ledger and the closed clock’s
 idle and excursion witnesses are checked there too.
 The application and its hypercharge record exclusion are in
-[PMElementaryParticles](../PMElementaryParticles/OVERVIEW.md#programs-reversals-and-supplied-interfaces).
+[PMElementaryParticles](../PMKAutomaton/OVERVIEW.md#node-registration-records-and-decay).
 
 `PersistenceSelection`, `PersistentBackground`, `CompletionSelection` give
 family-restricted selection with the real admissible family; `ReversibleStationarity`
