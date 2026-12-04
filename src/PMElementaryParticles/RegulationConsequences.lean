@@ -4,8 +4,10 @@ import PMElementaryParticles.RegulationForcing
 # Termination, retained records, colour counts and the A slot
 
 The forcing theorem fixes fresh regulation. Raw records can retain previously
-paid coordinates, so raw equality with earliest is false. Empty fresh sets
-have zero price only under the named Economy contract. A physical claim that
+paid coordinates, so raw equality with earliest is false. The Economy contract
+prices actual new event instances. An empty fresh
+coordinate set implies zero coordinate-ADMISSION price only; it does not
+imply zero periodic regulation over an expanding region. A physical claim that
 the only remaining branch is saturation also needs the two-branch placement
 admission; the theorem below states exactly the existing model scope.
 
@@ -79,10 +81,11 @@ theorem raw_equality_not_forced :
  rw [he] at hm
  exact hn hm
 
-/-- [Named Economy pricing premise] No fresh regulation means no held-
-increment charge. Storage/decay/reference prices are not inferred to vanish. -/
-def EconomyUnpricedEmpty (parent : Finset Coordinate) (record : Increment) (price : ℕ → ℝ) : Prop :=
- ∀ n,fresh parent record n=∅ → price n=0
+/-- [Named Economy pricing premise] An empty set of new executed events is
+not priced. Coordinate admission is one specialization; periodic regulation
+uses coordinate-site instances, not merely newly introduced names. -/
+def EconomyUnpricedEmpty {Event : Type*} (newEvents : ℕ → Finset Event) (price : ℕ → ℝ) : Prop :=
+ ∀ n,newEvents n=∅ → price n=0
 
 section Forced
 variable {dim : Invariant → ℕ} {held : ℕ → ℕ}
@@ -103,7 +106,10 @@ theorem all_nonparent_in_history {n : ℕ} (hn : 3≤n) {c : Coordinate} (hc : c
    simp [hc]
  exact mem_biUnion.2 ⟨_,mem_range.2 (by omega),(mem_sdiff.1 he).1⟩
 
-theorem no_paid_late_cone {price : ℕ → ℝ} (he : EconomyUnpricedEmpty channels increment price)
+/-- No later coordinate-ADMISSION charge. This does not rule out new
+regulation events on already-known coordinates or an enlarged held region. -/
+theorem no_paid_late_coordinate_admission {price : ℕ → ℝ}
+ (he : EconomyUnpricedEmpty (fun n => fresh channels increment n) price)
  {n : ℕ} (hn : 3≤n) : price n=0 := he n (regulation_terminated ht hd hs ha hp hn)
 end Forced
 
@@ -204,9 +210,10 @@ theorem colour_constant_fresh_impossible (record : ℕ → Finset (Fin D)) (h0 :
 
 theorem grid_consistency : RM=D*Delta := by norm_num [RM_eq,D_eq,Delta_eq]
 
-/-- A Capacity consumes the forced count through the existing event source,
-with held occupation/price and exclusive placement still named. -/
-theorem forced_A_slot {dim : Invariant → ℕ} {held : ℕ → ℕ}
+/-- Fresh-label ADMISSION consumes the forced count through the earlier event
+source. This does not price recurring regulation across an enlarged region;
+Localization.localized_A_value supplies that separate execution reading. -/
+theorem forced_fresh_admission_slot {dim : Invariant → ℕ} {held : ℕ → ℕ}
  {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface} {increment admitted : Increment}
  (ht : SupportTyping dim) (hd : ConeDimensionIdentification held) (hs : SupportRule dim held surface increment)
  (ha : SupportedDisplaceable dim held admitted) (hp : TierPersistence channels increment admitted)

@@ -1,10 +1,11 @@
 # PMElementaryParticles — open work
 
-1. Admit or derive SupportedDisplaceable and TierPersistence for physical records, including the parent/history regulator availability, support typing, clock and owned closed-surface realization. The fresh lepton row is conditional on these general premises; raw retained records need not equal earliest.
-2. Resolve colour's total-versus-fresh count: after all D identities are regulated at tier 0, nested new counts vanish. Derive the independent-axis frame, no-parent-time subtraction, restoration map and any tier-indexed identity/reset law or separate-record reading before using a per-tier D bill. Keep confinement and boundary ownership explicit.
-3. Select nested lower-tier provision versus shared credit from actual primitive execution/ownership and payer (NestedOwnershipIdentification / NestedFundingIdentification), including maintenance, access and coordination costs. Do not select using geometry or a preferred correction amount.
-4. Derive the physical two-branch placement and any positive saturated sector; zero held-increment price alone does not prove zero reserve, select B or exhaust all mass mechanisms. Keep the charm dilution/tier shift and conjugate-link mechanism open.
-5. Supply W/R, physical node legs L and retention weight w from executions. Preserve the expected/pathwise distinction, clocks, prices and disjoint ownership. Then assemble and perform the single comparison in tools/e8p without searching for matching values.
+1. Derive corrections from executions: physical node legs L (unit included or excluded), W/R, retention weight w, clock/price maps and disjoint primitive ownership. Keep eta/payload conversion separate from the raw cone provision.
+2. Derive the charm shift / conjugate-link mechanism and zero-reserve admission where claimed. Positive reserve alone permits matching; it does not select a smaller mass.
+3. Derive the physical generation-to-family and generation-to-cone ordering. Admit or derive GenerationSharesCone as a floor; do not replace it by equality for saturated records.
+4. Derive confinement, boundary/frame ownership, LocalizationByBoundary, coordinate-site service pricing and the physical occupied record. Keep parent clock/history availability and SupportedDisplaceable / TierPersistence explicit. Separate single-site reference storage from distributed regulation.
+5. Select nested accounting from actual execution and parent funding. A positive unaccompanied credit is incompatible with the uncredited mass floor; derive any compensating provision or full-account interpretation before selecting it.
+6. Assemble the full event ledger only after these inputs are fixed, then perform the single comparison in tools/e8p. Do not use a declared multiplier or target amount to choose an identification.
 
 ## Subsystem C physical inputs still open
 

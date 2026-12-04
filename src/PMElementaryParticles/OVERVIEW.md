@@ -1286,7 +1286,7 @@ bill. In particular a proved Governor bound prices no Governor transitions.
 
 | Subsystem | Pillar | Status | Proved / remaining input |
 | --- | --- | --- | --- |
-| A | Capacity | N | RegulationForcing fixes the fresh lepton row under SupportedDisplaceable + TierPersistence; occupation/price, parent, clock and branch remain named. Colour total versus fresh identity law remains open |
+| A | Capacity | N | Localization counts coordinate-site services: owned point/line/area supports, or D times the whole colour cone. Locality, ownership, occupation/unit service and the generation-cone floor/map remain named; credits and saturation are separate |
 | A | Map | N | Actual parent sharing saves reference cost; identities and execution named |
 | A | Margin | N | W/R correction under named disturbance, viability, gain/clock/price contracts |
 | A | Toll | S | Access/interface transition execution and price |
@@ -1419,7 +1419,7 @@ numeric multiplier is chosen.
 | Neutrino row equals electron row | Under SupportRule alone this needs the same-record identification. Under Round 8 forcing, each admitted record with the same typing and parent has the same fresh lepton_row; physical particle admission stays separate |
 | No colour chi term | `colour_no_chi`, conditional on supplied confinement, boundary ownership and record-to-own-boundary links |
 | No +2 colour boundary configuration | Conditional `colour_no_boundary_extension`; the actual wire-label decomposition is not supplied |
-| Lepton held ladder ends at tier 2 | Not forced by SupportRule alone. Round 8 derives empty later fresh sets under full displacement/restoration and zero held-increment price under Economy; the physical budget-branch admission stays separate |
+| Lepton held ladder ends at tier 2 | Not forced by SupportRule alone. Round 8 derives empty later fresh sets and zero coordinate-admission price under Economy; Localization allows new service events on larger cones; the physical budget-branch admission stays separate |
 | A Capacity | `capacity_identified` / `A_slot_value`: admitted fresh count times supplied held events in canonical event units |
 
 `fillA` reuses LeadingSlots' exclusive held-execution placement; the other
@@ -1481,7 +1481,8 @@ that tier in this full-support model; its physical realization remains input.
 **Only fresh regulation is unique.** `raw_equality_not_forced` supplies a raw
 record retaining all supported non-parent labels, including old ones. It
 satisfies full admission, SupportRule and TierPersistence but is not earliest.
-Those old labels do not become a second paid increment. The same theorem
+Those old labels do not become a second coordinate-admission increment. Their
+regulation on newly occupied events can still require execution (Localization). The same theorem
 therefore resolves fresh-row underdetermination without claiming raw-record
 uniqueness or removing valid tests of the weaker SupportRule alone.
 
@@ -1492,15 +1493,17 @@ held count adds the baseline unit. In this typed model every non-parent family
 has support dimension at most two. `all_nonparent_in_history` proves complete
 coverage by history for n>=3; `regulation_terminated` proves empty fresh sets.
 
-`EconomyUnpricedEmpty` is the named pricing contract: an empty fresh-regulation
-increment gets zero held-increment bill. `no_paid_late_cone` proves its
-consequence. This does not erase storage, reference maintenance, repeated
-service or correction bills. lateBoundary's proposed late fresh charge is
-already excluded by its tier-2 persistence failure.
+`EconomyUnpricedEmpty` now takes the set of new executed events. Empty
+coordinate admission is only one specialization.
+`no_paid_late_coordinate_admission` proves that specialization's consequence;
+it replaces the overbroad name `no_paid_late_cone`. Empty fresh names do not
+imply an empty execution on a larger region. `Localization.coordinate_price_conflict`
+proves the conflict if that admission-only rule is used for spatial service.
+lateBoundary's late fresh charge is still excluded by tier-2 restoration.
 
 `within_model_only_saturation` states the exact branch scope: in LeadingSlots'
 explicit held-execution/saturated-interface placement, a positive leading bill
-with zero held bill must use saturation, with the budget-level readout B.
+with a separately established zero held-execution bill must use saturation, with the budget-level readout B.
 Exhaustion of physical sector models by those two branches, a positive occupied
 mode and the zero-reserve saturation admission remain physical inputs. The
 regulation theorem alone neither selects B nor proves a saturated sector
@@ -1529,9 +1532,9 @@ nested identities. `colour_fresh_not_constant` proves that if all D axes are
 regulated at tier 0, new counts are D at zero and 0 thereafter.
 `colour_constant_fresh_impossible` states the contradiction with k=D for every
 tier. A constant D may describe total current regulation, independent records
-at each tier, or fresh tier-indexed execution identities. Which reading prices
-A is the missing physical execution/ownership input; no reset or new identity
-is inserted to obtain the constant row. RM=D*Delta (`grid_consistency`) is only
+at each tier, or fresh tier-indexed execution identities. Round 9 names the regulation-region and coordinate-site execution reading
+explicitly: total D coordinates recur on the whole held cone. Their fresh
+identities still end after zero; no coordinate reset is inserted. RM=D*Delta (`grid_consistency`) is only
 a grid consistency check, not a derivation of this record or its rate.
 
 ### Nested cone accounting remains a correction-level choice
@@ -1569,11 +1572,94 @@ No account or correction amount is selected from data or declared ledgers.
 
 ### A Capacity and the scoreboard
 
-`forced_A_slot` connects the forced fresh representation to the existing
-SupportIsolation.fillA event-source slot, times the supplied held-event count.
-A Capacity remains N in the eighteen-slot mechanism scoreboard: the lepton
-coordinate count is now derived UNDER the new general premises, while physical
-occupation/price, the parent clock/action, surface realization, branch and
-nested execution ownership remain named. Colour's total/fresh distinction is
-open. No other slot or numeric definition is changed. Mechanism status totals
-remain 2 derived, 10 conditional and 6 supplied, not fixed event bills.
+`forced_fresh_admission_slot` (renamed from `forced_A_slot`) is the earlier
+fresh-label admission calculation. It does not price the full recurring
+regulation domain. `Localization.localized_A_value` fills that domain's A
+Capacity slot under the named locality and service contract. A remains N;
+the other seventeen slots remain supplied to this constructor. The mechanism
+scoreboard still has 2 derived, 10 conditional and 6 supplied entries, with
+no change to a numeric ledger or to `slotStatus`.
+
+## Localization: when a coordinate starts versus where it is regulated
+
+`Localization` and its Provision/Economy/Floor companions use the existing
+point, worldline and one-spatial-dimensional area cone, embedded by x=0 in the
+same event space. The tier domain is the existing four-value Tier type. The
+hypothetical tier-3 full cone remains available for geometry tests; budget
+saturation does not require it.
+
+| Question | Mechanism / named input | Result |
+| --- | --- | --- |
+| When does a label start? | RegulationForcing's support + full displacement + restoration | Fresh dimension layer: unit, sigma, chi; none later |
+| Where is an owned-boundary label regulated? | `LocalizationByBoundary` | Its support sub-cone: point, x=0 worldline, area |
+| Where is a boundary-free label regulated? | Same named locality rule | Whole held cone, once admitted |
+| What is paid? | One occupied coordinate-site service at unit event price | `regulationEvents`, `provision`, `regulation_currency` |
+| Where is the reference stored? | ColourRecord's named reference cell / colourSymmetric value | One designated cell, separate from regulation location |
+
+`region_is_held` proves each supported region lies inside its held cone.
+`localized_card` and `delocalized_card` give its exact size.
+`single_site_storage_compatible` witnesses compatible fields for the existing
+reference-cell contract and the regulation-region contract. This is logical
+compatibility; it supplies no transport, read schedule, word width or signal
+propagation mechanism. Storing a reference does not make its correction domain
+single-site.
+
+| Record / tier | Raw provision (all current regulation) | Optional parent-funded lower credit |
+| --- | --- | --- |
+| Isolated, 0 | 1 | None |
+| Isolated, 1 | 1 + sigma Delta | Full tier-0 credit leaves sigma Delta |
+| Isolated, 2 | 1 + sigma Delta + chi Delta^2 | Full tier-1 credit leaves chi Delta^2 |
+| Boundary-free colour, 0 | D | Unselected |
+| Boundary-free colour, 1 | D Delta | Unselected |
+| Boundary-free colour, 2 | D Delta^2 | Unselected |
+
+`isolated_provisions`, `colour_row` and `isolated_credited_variant` prove these
+counts from event sets, with no declared particle multiplicity table. Boundary
+ownership, the earlier D-axis restoration contract, physical occupation and
+one service per coordinate-site remain named. A joint correction serving
+several coordinates needs its own sharing contract. eta/payload dilution and
+retention remain separate currency rules; no eta is inserted in this raw floor.
+
+`no_new_names_but_new_events` proves the colour line enlargement is nonempty
+even with zero fresh coordinate names. Thus event-based Economy permits its
+positive service price. This revises the earlier admission-only termination
+reading, rather than keeping two incompatible pricing rules.
+
+### Shared generation cone is a floor; saturation can sit above it
+
+`GenerationSharesCone` is the named lower bound M_A >= P on the generation's
+regulation cone. It takes a supplied generation-to-tier map. GenerationIndexBridge
+certifies index bijections but does not select a physical family ordering;
+that missing map is explicitly required here. No particle assignment is inferred.
+
+Under `LinkEventBudget` at the canonical causalCoupling, the existing PM-derived
+VEV-ratio and sqrt bounds prove
+
+    D Delta^2 < B,       46 < B / (D Delta^2) < 47.
+
+`pm_budget_ratio` uses JointConstants' geometric bounds; no measured scale or
+particle value enters. `zero_reserve_above_colour_area` combines this with
+LeadingSlots.zero_reserve_mass. A zero-reserve record mapped to the third
+(area) cone therefore lies strictly above its floor: saturation, not a second
+cone charge. `equality_incompatible_with_zero_reserve` excludes M=P whenever
+P<B. A positive reserve alone also permits matching (`positive_reserve_can_match`),
+so neither the charm shift nor a non-saturated charm coupling is determined.
+
+There is a second accounting conflict: `floor_credit_conflict` proves that
+M=P-credit with positive credit violates the uncredited floor M>=P. The
+credited variant remains a valid parent-funded account, but cannot by itself
+be the whole mass under GenerationSharesCone; compensating provisions or a
+different full-account interpretation would be needed. Neither is selected.
+
+### Leg probes and the A slot
+
+`leg_probes` records isolated active-coordinate counts with the unit
+(1, 1+sigma, 1+sigma+chi), and without it (0, sigma, sigma+chi).
+`colour_leg_probe` records D axes or 1+D if a separate held-unit tag is added;
+axis zero is not a unit to subtract. No probe is selected as a physical node
+leg count or Toll price.
+
+`Localization.fillA` replaces only A Capacity by the event provision.
+`other_slots_supplied` preserves the other seventeen entries. A stays
+**derived under named input**: locality, boundary/frame ownership, unit service,
+occupation/currency and generation-cone admission still require mechanisms.

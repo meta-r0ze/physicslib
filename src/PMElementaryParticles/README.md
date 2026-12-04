@@ -49,7 +49,14 @@ record displacement/occupation law; no declared multiplier is selected.
 
 `RegulationForcing` adds named full first-order displacement and tier restoration.
 These force the fresh lepton row (unit, sigma, chi) and exclude delayed repair;
-raw records can still retain old coordinates. With empty-increment Economy,
-new held regulation ends after tier 2. `RegulationConsequences` distinguishes
+raw records can still retain old coordinates. New coordinate admission ends after tier 2. Empty-execution Economy
+does not erase spatial service on an enlarged held region. `RegulationConsequences` distinguishes
 colour's total D regulation from fresh counts D,0,0,... on shared identities.
 `NestedAccounting` keeps separate versus shared lower-tier execution open.
+
+`Localization` separates first admission from the regulation domain. Under its
+named locality and unit-service contracts, owned coordinates use point/line/area
+supports and boundary-free D-axis records use the whole cone. The generation
+cone is a named mass floor, compatible with a larger saturated budget. Reference
+storage stays single-cell; the physical family map, credits and leg counts remain
+open. No particle data or declared ledger targets are used.
