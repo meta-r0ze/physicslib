@@ -245,3 +245,17 @@ region, actual embedding/readout and generation mapping remain open. The audit
 marks v2's bottom certificate underived without changing its formula/export.
 The loss of the old tier-two layer also removes the claimed three-generation
 ladder derivation; it does not prove that only two physical generations exist.
+
+
+### Slice-boundary generation test (conditional, not new admitted physics)
+
+| Named input | Lean | Meaning and current status |
+|---|---|---|
+| NerveReading | EP SliceBoundary | Boundary reference NET price is cellular Euler: S⁰ gives two, a cycle zero. Named signed-net valuation/incidence bridge; not derived by inclusion-exclusion alone. The separate positive-unit coverage-union valuation is a countermodel to that automatic implication (`cycle_positive_union_reading_impossible`), not a contradiction of the named net-price premise |
+| ZeroNetNotPriced | EP GenerationCount | Zero net reference price excludes a fresh priced coordinate. Even this premise plus existing event-Economy does not imply no recurring paid execution (`zero_net_does_not_exclude_paid_execution`). No exact generation count is admitted |
+| NoSelfRegulation | EP TierTwoRegulation | A reference never targets itself. This only excludes self comparisons; empty execution and omitted endpoint events both satisfy it. Complete comparison execution is a separate missing input |
+| RegulationPriceIdentification | EP TierTwoRegulation | Names the proposed complete nonself area execution and midpoint-subsumed line price in event units. Arithmetic is proved conditionally; endpoint record/readout admission, completeness and midpoint coordinate pricing remain open. The existing ConfigurationImpliesExistence unit contract does not supply the last bridge |
+
+No new b/tau amount or top generation follows from this test. Registry area
+and line entries are underived physical candidates, not Values exports.
+Existing v1/v2 and electron-unit admissions remain unchanged.

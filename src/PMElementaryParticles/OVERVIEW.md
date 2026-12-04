@@ -2377,3 +2377,101 @@ comes only after generation three. BoundaryHolonomyOwnsPath, colour Protocol,
 charm/conjugate link, physical key-to-family map, first-generation next-order
 mass and confinement remain open. No coefficient, report or ledger is changed
 in response to this inventory, and no e8p build/comparison is run.
+
+
+## Generation-three test: slice boundaries and regulation
+
+`SliceBoundary`, `GenerationCount` and `TierTwoRegulation` test the proposed
+chain without a particle amount as a target. The chain does **not** close.
+No permanent v1/v2 value or export changes; tau and bottom remain underived,
+and the top's generation remains open. The independently proved budget and
+comparison counts must not be read as a new generation or mass assignment.
+
+### Slice-boundary table
+
+Tier n uses `CausalCones.cone shape (n-1) Delta`; tier zero is the separate
+point event. `fixed_time_slice` identifies every admitted time slice with the
+existing ball, and `apex_is_point`/`apex_boundary` prove the apex convention.
+
+| Tier / spatial k | Slice / boundary | Euler | Components b0 | Facet normals | Fresh A price |
+|---|---|---|---|---|---|
+| 1 / 0 | Point, empty boundary | 0 | 0 | None | No endpoint object |
+| 2 / 1 | Interval; two ends for t>0 | 2, proved by `ends_euler` | Two isolated vertices | Two ends | Candidate, not physically admitted/priced |
+| 3 / 2 | Box shell 8t sites; diamond shell 4t sites | Abstract V=E polygon: 0, proved | Abstract polygon: one; geometric incidence/connectedness bridge not proved | Four supporting-normal indices for either shape | Euler zero is not a proved zero union-reference price |
+| 4 / 3 | Box/octahedral surface candidate | V-E+F=2 conditional on a sphere cellulation | Expected one, not formalized here | Six box vs eight diamond normal indices | Even multiplier two times cone count is over budget |
+
+`box_boundary_card` and `diamond_boundary_card` prove the actual shell counts;
+`polygon_euler` is explicitly an abstract cell complex, not an implicit proof
+that any selected ordering of shell sites gives the geometric boundary cycle.
+A diamond shell has no nearest-neighbour L1 edges: consecutive perimeter sites
+need diagonal polygon edges. The graph/incidence map, component counts and
+3D cellulation/facet identification are still topology work. `facet_counts`
+and `facets_shape_dependent` certify the normal-index counts, not that missing
+incidence theorem. The only existing shape equality reused as context is
+`CausalCones.one_dimension_agrees`; it does not equate higher-dimensional cones.
+The two ends have A/spacetime type; `SubsystemAudit.end_is_not_C_data` separates
+them from configuration-chart, defect Euler and orientation objects. k=0 has
+no spatial boundary (`no_spatial_boundary`).
+
+### NerveReading is a named net-price bridge, not inclusion-exclusion alone
+
+`NerveReading` states the requested Euler-valued NET reference price.
+`ends_net_two` and `cycle_net_zero` prove its conditional implications for S⁰
+and a polygon. It is a pricing premise, not a theorem forced by ordinary
+inclusion-exclusion: `finite_inclusion_exclusion` alternates **intersection
+costs**, while `eulerCells` alternates **cell dimensions**. A nerve/incidence
+and valuation identification is the named bridge.
+
+For contrast, `UnitReferenceUnionReading` is a DIFFERENT price: one unit per
+covered reference address. A nonempty coverage union then has strictly positive
+cost (`nonempty_coverage_positive`), so it cannot equal a cycle's Euler zero
+(`cycle_positive_union_reading_impossible`). This is a counterexample to deriving
+NerveReading from inclusion-exclusion alone, not a refutation of the named
+signed-net premise. Two disjoint singleton references give two under either
+reading (`two_disjoint_references`). `coverage_union_not_alternating_cells`
+exhibits ordinary sharing with positive union cost. Components and facet counts
+also differ from Euler: a nonempty abstract cycle has Euler zero and vertices,
+while the normal-index count is four. No positive-union price is silently
+substituted for the user's named net account.
+
+### Generation count: budget results and blocked implications
+
+| Requested step | Result / exact limit |
+|---|---|
+| 5: Euler-zero tier 3 is not paid | Does not follow. `ZeroNetNotPriced` addresses fresh coordinates; `zero_net_does_not_exclude_paid_execution` satisfies it and event-Economy while retaining positive recurring execution. The existing Economy law applies to empty executed EVENT sets, not zero net accounts |
+| 6: tier-4 cone exceeds budget | Proved for BOTH shapes: `cone_three_lower` gives at least 178456 events, from disjoint cubes at times 21..23 (radius 7), 24..35 (radius 8), 36..42 (radius 12). Multiplier two gives at least 356912, greater than `Corrections.link_budget_bounds`' upper bound 340715. `tier_four_over_budget`; `overbudget_depth_zero` is the uniform-floor exclusion, consistent with SectorCapacity's depth theorem |
+| 7: b0 multiplier one permits tier 3 | Proved budget comparison `component_one_funded`: either 2D cone fits below B. Actual admission and payment do not follow from fitting |
+| 8: exactly three paid levels plus top | Not derived: named net-price/incidence bridge, missing coordinate/execution bridge, no physical admission/exhaustive branch or generation-to-family map. `channel_number_only` proves sigma-chi=3 arithmetically; no link identifies those channels with boundary Euler/depth |
+
+Saturation still proves a budget mass under its existing premises; it does not
+choose a generation label (`SubsystemAudit.saturation_does_not_select_generation`).
+`GenerationSharesCone` is still a floor with supplied generationTier, not a
+map supplied by this boundary calculation. Consequently steps 14-15 do not
+restore the bottom derivation or assign the top's physical generation.
+
+### Tier-two regulation: exclusion versus complete execution
+
+| Step | Proved / named / blocked |
+|---|---|
+| 9: reject edge-only R1 by TierPersistence | Not established. `endpoint_information_independent` shows both bounds matter for an independently varying interval. Existing symmetric cone membership is already computable from t and x (`symmetric_membership_without_readouts`). No admitted independent endpoint disturbances/readout requirement links that record to TierPersistence |
+| 10: apex | Proved single point and empty boundary; `apex_no_area` gives zero for the conditional comparison account |
+| 11: end comparisons | `NoSelfRegulation` forbids self comparisons only. `no_self_does_not_force_comparisons` permits none, and `dropping_references_obeys_no_self` permits the reading that omits endpoint events. It excludes the fully closed self-comparison model (`closed_self_comparison_excluded`), but does NOT exclude both readings requested |
+| 11: complete comparison count | With the explicitly COMPLETE all-nonself execution, `complete_comparison_count` counts 4t actual event/reference pairs. `slice_price_two`, `area_formula` prove the symbolic sums; excluding all reference events would instead omit two comparisons per nondegenerate slice |
+| 12: midpoint and line | `midpoint` and `remaining_configuration_coordinates` give the algebra and 2+2 remaining coordinates. Pricing the implied position needs a new bridge: ConfigurationImpliesExistence controls the separate UNIT bill, not position maintenance. `unit_subsumption_does_not_price_midpoint` records its unconstrained price. End-reference and configuration labels are disjoint (`no_double_booking`) |
+| 13: conditional sum | Under `RegulationPriceIdentification`, `conditional_tier_two` gives chi*Delta*(Delta-1)+(chi-2)*(Delta-1)+sigma*Delta-Delta+1. At chi=2 the extra term vanishes. `muon_line_unchanged` retains tier-one sigma*Delta. No physical tau amount is derived |
+| 14: common C | `common_interface_kept` appends the SAME symbolic C account; its prior BoundaryInterface identifications remain required. No b/tau status upgrade |
+
+These candidate formulas settle arithmetic only. Area/line coordinate sharing
+beyond the midpoint is OPEN, together with comparison completeness, endpoint
+record admission and midpoint-price subsumption. They must precede physical
+assembly; no extra correction term is introduced.
+
+### New coefficient-registry candidates (not Values)
+
+| Kind | Owner / pillar | Reading / theorem | Status / remaining inputs |
+|---|---|---|---|
+| `tierTwoArea` | A / Capacity | chi*Delta*(Delta-1)+(chi-2)*(Delta-1); `area_delta`, `complete_comparison_count` | Underived physical application: complete nonself execution and event price, admitted endpoint record; NoSelfRegulation alone insufficient; named NerveReading net-price/incidence bridge |
+| `tierTwoLine` | A / Capacity | sigma*Delta-Delta+1; `line_formula`, `midpoint` | Underived physical application: occupied nested line and an inferred-position price bridge; unit subsumption alone insufficient |
+
+These entries record the partition expressions canonically without exporting
+new values or altering any existing registry coefficient.
