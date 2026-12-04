@@ -1286,7 +1286,7 @@ bill. In particular a proved Governor bound prices no Governor transitions.
 
 | Subsystem | Pillar | Status | Proved / remaining input |
 | --- | --- | --- | --- |
-| A | Capacity | N | SupportDimension excludes chi at tier 1; SupportIsolation fills admitted support counts. Earliest/full occupation, parent, clock, event price and branch remain named |
+| A | Capacity | N | RegulationForcing fixes the fresh lepton row under SupportedDisplaceable + TierPersistence; occupation/price, parent, clock and branch remain named. Colour total versus fresh identity law remains open |
 | A | Map | N | Actual parent sharing saves reference cost; identities and execution named |
 | A | Margin | N | W/R correction under named disturbance, viability, gain/clock/price contracts |
 | A | Toll | S | Access/interface transition execution and price |
@@ -1314,8 +1314,9 @@ identifications remain open; the declared tier sets choose none of them.
 ## Support dimension and isolation: Round 7 test
 
 The new `SupportDimension` and `SupportIsolation` modules test whether geometric
-typing closes the leading-slot choices. **It excludes the swapped boundary-first
-example, but does not fix the lepton row or colour multiplier.** No declared
+typing closes the leading-slot choices. **SupportRule alone excludes the swapped boundary-first
+example, but does not fix the lepton row or colour multiplier.** Round 8 below
+adds full displacement and restoration, which do force the fresh lepton row. No declared
 TierLedger multiplicity is used in a proof or selected as an output target.
 
 | Coordinate / account | Existing value proof | Named support dimension | Tier consequence of the upper-bound rule |
@@ -1357,9 +1358,9 @@ formal refutation of a forced row:
 
 Thus nesting and support dimension <= d do not force exact dimension d,
 nonzero displacement, every coordinate value, or first-eligible occupation.
-`not_forced_end_at_two` refutes termination from these premises. A rule requiring
-actual first-eligible, full occupation would be NEW dynamic input; it is not
-assumed to recover a desired row. The tier-3 budget reading of LeadingSlots
+`not_forced_end_at_two` refutes termination from these premises. The physical displacement/restoration admission is additional input. Round 8
+names it generally and derives first-eligible regulation; no separate desired
+row or first-eligible equality is assumed. The tier-3 budget reading of LeadingSlots
 remains a conditional alternative, not a topological successor theorem. The
 hop register contains no next-volume invariant that selects this transition.
 
@@ -1415,10 +1416,10 @@ numeric multiplier is chosen.
 
 | Requested consequence | Formal result / missing input |
 | --- | --- |
-| Neutrino row equals electron row | `same_lepton_rows` under SameLeptonRecordIdentification; `equal_rows_not_forced` shows the support rule alone does not give it |
+| Neutrino row equals electron row | Under SupportRule alone this needs the same-record identification. Under Round 8 forcing, each admitted record with the same typing and parent has the same fresh lepton_row; physical particle admission stays separate |
 | No colour chi term | `colour_no_chi`, conditional on supplied confinement, boundary ownership and record-to-own-boundary links |
 | No +2 colour boundary configuration | Conditional `colour_no_boundary_extension`; the actual wire-label decomposition is not supplied |
-| Lepton held ladder ends at tier 2 | Not forced; `not_forced_end_at_two` is a counterexample. First-eligible full occupation and the budget-branch map are missing |
+| Lepton held ladder ends at tier 2 | Not forced by SupportRule alone. Round 8 derives empty later fresh sets under full displacement/restoration and zero held-increment price under Economy; the physical budget-branch admission stays separate |
 | A Capacity | `capacity_identified` / `A_slot_value`: admitted fresh count times supplied held events in canonical event units |
 
 `fillA` reuses LeadingSlots' exclusive held-execution placement; the other
@@ -1428,3 +1429,151 @@ above is updated in place: A Capacity stays N (derived under named input),
 with no new slot promoted to unconditional derivation. The status counts stay
 2 derived mechanisms, 10 conditional mechanisms and 6 supplied mechanisms;
 none of these counts fixes a physical event bill.
+
+
+## Regulation forcing: may versus must (Round 8)
+
+`RegulationForcing` is the public mechanism; its consequences and nested
+accounting files use the same namespace. Two new application premises are
+stated once:
+
+- `SupportedDisplaceable`: every coordinate whose named support dimension is
+  at most the held-object dimension admits an independent first-order deviation.
+- `TierPersistence`: each tier restores every admitted deviation using its
+  parent, retained history and current regulation. The availability of that
+  parent/history regulation is part of this model admission.
+
+These are not count-fitting rules. Restores reuses RegulatoryLabels.regulate,
+deviation and missing_label_fails on the label part, plus the explicit independent
+held-unit readout. The unit is not a fourth scalar-hop coordinate.
+`restores_iff_coverage` proves that this first-order restoration is equivalent
+to coverage of the admitted labels. Full scalar label coverage specializes to
+the existing restores_iff logic. No price, physical particle, closed-surface
+realization or clock map is supplied by that logical equivalence.
+
+### Fresh forcing and lepton uniqueness
+
+`forced_fresh` combines restoration with the support upper bound and the
+existing nested history. A label cannot be regulated before its support can
+exist; it cannot be delayed past a tier already required to restore it. Thus
+
+    fresh(n) = {c outside parent | supportDimension(c) = n}.
+
+Under the named support typing, cone dimension and channel-fixed parent,
+`fresh_eq_earliest` proves equality with earliest; `lepton_row` gives:
+
+| Tier | Fresh coordinates forced under these premises | Count |
+| --- | --- | --- |
+| 0 | Independent held-unit readout | unit = 1 |
+| 1 | Configuration / wire labels | sigma |
+| 2 | Closed-boundary labels | chi |
+| n >= 3 | None of this model's non-parent labels remain fresh | 0 |
+
+The counts come from the existing coordinate sets, not TierLedger's declared
+table. `earliest_persists`, `full_admission` and the earlier support witness
+provide a consistent model. `delayed_fails_persistence` fails at tier 1 on a
+wire coordinate; `lateBoundary_fails_persistence` fails at tier 2 on a boundary
+coordinate. `missing_tier_witness` gives a residual deviation exactly one via
+missing_label_fails, so this is a failure of restoration, not a selected price.
+`boundary_required_at_two` also proves a closed-surface witness is required at
+that tier in this full-support model; its physical realization remains input.
+
+**Only fresh regulation is unique.** `raw_equality_not_forced` supplies a raw
+record retaining all supported non-parent labels, including old ones. It
+satisfies full admission, SupportRule and TierPersistence but is not earliest.
+Those old labels do not become a second paid increment. The same theorem
+therefore resolves fresh-row underdetermination without claiming raw-record
+uniqueness or removing valid tests of the weaker SupportRule alone.
+
+### Termination and the saturated branch
+
+The existing Label has three families (channel, wire, boundary); the separate
+held count adds the baseline unit. In this typed model every non-parent family
+has support dimension at most two. `all_nonparent_in_history` proves complete
+coverage by history for n>=3; `regulation_terminated` proves empty fresh sets.
+
+`EconomyUnpricedEmpty` is the named pricing contract: an empty fresh-regulation
+increment gets zero held-increment bill. `no_paid_late_cone` proves its
+consequence. This does not erase storage, reference maintenance, repeated
+service or correction bills. lateBoundary's proposed late fresh charge is
+already excluded by its tier-2 persistence failure.
+
+`within_model_only_saturation` states the exact branch scope: in LeadingSlots'
+explicit held-execution/saturated-interface placement, a positive leading bill
+with zero held bill must use saturation, with the budget-level readout B.
+Exhaustion of physical sector models by those two branches, a positive occupied
+mode and the zero-reserve saturation admission remain physical inputs. The
+regulation theorem alone neither selects B nor proves a saturated sector
+exists; it supplies no new volume invariant outside this admitted label model.
+
+### Colour: total regulated count versus fresh increments
+
+`OwnCadence` names inequality of actual sector and parent clock maps.
+`own_cadence_not_zero_subtraction` shows why inequality alone supplies no
+configuration-price dimension: a distinct clock can coexist with one accounted
+shared time direction. Zero SUBTRACTED parent time is an extra ownership
+identification; it is not a claim that the physical signature has q=0.
+
+`ColourConfigurationIdentification` names the configDim construction with a
+boundary-presence term. Given the earlier confinement/boundary-ownership links,
+no owned boundary, and zero parent-time subtraction, `confined_colour_configuration`
+proves D coordinates. These identifications remain named. `UnanchoredColourFrame`
+names an empty parent-fixed axis set. `unanchored_colour_count` and
+`colour_total_count` prove D TOTAL regulated labels if all D independent axes
+are covered by the admitted restoration/readout. A physical colour frame,
+all-axis displacement and restoration map still have to realize that condition;
+the scalar-hop labels and clock inequality alone do not provide that map.
+
+The requested constant FRESH count does not follow and is false for the SAME
+nested identities. `colour_fresh_not_constant` proves that if all D axes are
+regulated at tier 0, new counts are D at zero and 0 thereafter.
+`colour_constant_fresh_impossible` states the contradiction with k=D for every
+tier. A constant D may describe total current regulation, independent records
+at each tier, or fresh tier-indexed execution identities. Which reading prices
+A is the missing physical execution/ownership input; no reset or new identity
+is inserted to obtain the constant row. RM=D*Delta (`grid_consistency`) is only
+a grid consistency check, not a derivation of this record or its rate.
+
+### Nested cone accounting remains a correction-level choice
+
+`cone_events_nested` embeds the k-spatial-dimensional cone into the next one
+with the added coordinate x=0, for both existing shapes and every period.
+`nested_event_count` proves no lower events are lost by the embedding.
+LeadingSlots.cone_nesting already includes the point-to-time-line step.
+These are event-set inclusions, not identities of executed primitive work.
+
+Let U be the upper provision and L the lower record's admitted event-priced
+execution. All accounts below use the SAME baseline U:
+
+| Ownership / execution | Added provision | Saving relative to U | Net ledger |
+| --- | --- | --- | --- |
+| Separately executed lower copy | L | 0 | U + L |
+| Parent already maintains the lower execution | 0 | L | U - L |
+| Same execution, same payer, remove a duplicate booking | L | L | U |
+
+`nestedLedger` and `nested_ledger_values` prove the additive and same-payer
+accounts. `parentCreditLedger` and `parent_credit_value` give the genuine
+parent-funded credit. `nested_ledgers_consistent` and `parent_credit_consistent`
+prove funded savings with nonnegative primitives; the credit uses old subset
+new and the additive, nonnegative cost. `added_vs_credited` gives their exact
+difference 2L. Merely removing a duplicate lower provision leaves U, not U-L.
+
+`shared_union_account` reuses LedgerSigns.union_cost/inclusion-exclusion for
+actual nested structure. Distinct tagged executions and identical shared maps
+witness the two identity contracts. `NestedOwnershipIdentification` names
+actual primitive sharing; `NestedFundingIdentification` separately requires
+that parent-paid identities cover the lower execution. Geometry alone proves
+neither a payer nor free maintenance/coordination. Choosing which account
+represents the physical execution remains a correction-level assembly input.
+No account or correction amount is selected from data or declared ledgers.
+
+### A Capacity and the scoreboard
+
+`forced_A_slot` connects the forced fresh representation to the existing
+SupportIsolation.fillA event-source slot, times the supplied held-event count.
+A Capacity remains N in the eighteen-slot mechanism scoreboard: the lepton
+coordinate count is now derived UNDER the new general premises, while physical
+occupation/price, the parent clock/action, surface realization, branch and
+nested execution ownership remain named. Colour's total/fresh distinction is
+open. No other slot or numeric definition is changed. Mechanism status totals
+remain 2 derived, 10 conditional and 6 supplied, not fixed event bills.

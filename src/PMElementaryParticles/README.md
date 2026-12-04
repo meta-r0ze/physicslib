@@ -46,3 +46,10 @@ rule: no unique row or terminal held tier follows. `SupportIsolation` separates
 the catalogue's confinement premise from boundary ownership and grid cadence
 from counted execution. The A Capacity slot remains conditional on an actual
 record displacement/occupation law; no declared multiplier is selected.
+
+`RegulationForcing` adds named full first-order displacement and tier restoration.
+These force the fresh lepton row (unit, sigma, chi) and exclude delayed repair;
+raw records can still retain old coordinates. With empty-increment Economy,
+new held regulation ends after tier 2. `RegulationConsequences` distinguishes
+colour's total D regulation from fresh counts D,0,0,... on shared identities.
+`NestedAccounting` keeps separate versus shared lower-tier execution open.

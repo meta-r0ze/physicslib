@@ -1,10 +1,10 @@
 # PMElementaryParticles — open work
 
-1. Derive the actual first-eligible/full occupation and displacement law. SupportTyping plus SupportRule excludes chi at tier 1 but permits delayed configuration and boundary support. Fix the parent action and cone/record-to-support realization without selecting declared multiplicities; prove or refute equality of the two lepton records.
-2. Close the confinement and boundary-ownership gap: IsolatedColourPremise alone supplies no own-boundary map. Derive the ownership and record-to-own-boundary links before claiming no colour chi or boundary configuration. Derive a counted, tier-indexed colour cadence/row service law before claiming k=D or tier independence.
-3. Derive the charm dilution/held-tier shift and any physical budget-level sector admission; retain the conjugate-link test and mass/baseline ownership obligations. No first-eligible law or tier termination is selected by register dimensions alone.
-4. Supply W/R, physical node legs L and retained weight w from executions. Preserve the clock, expected-versus-pathwise distinction, event prices and disjoint primitive ownership. Retention remains a weight.
-5. Assembly round: supply A/B/C executions and their open inputs in SectorLedger, then make the single comparison in tools/e8p. Do not set missing mechanisms to zero or search for matching values.
+1. Admit or derive SupportedDisplaceable and TierPersistence for physical records, including the parent/history regulator availability, support typing, clock and owned closed-surface realization. The fresh lepton row is conditional on these general premises; raw retained records need not equal earliest.
+2. Resolve colour's total-versus-fresh count: after all D identities are regulated at tier 0, nested new counts vanish. Derive the independent-axis frame, no-parent-time subtraction, restoration map and any tier-indexed identity/reset law or separate-record reading before using a per-tier D bill. Keep confinement and boundary ownership explicit.
+3. Select nested lower-tier provision versus shared credit from actual primitive execution/ownership and payer (NestedOwnershipIdentification / NestedFundingIdentification), including maintenance, access and coordination costs. Do not select using geometry or a preferred correction amount.
+4. Derive the physical two-branch placement and any positive saturated sector; zero held-increment price alone does not prove zero reserve, select B or exhaust all mass mechanisms. Keep the charm dilution/tier shift and conjugate-link mechanism open.
+5. Supply W/R, physical node legs L and retention weight w from executions. Preserve the expected/pathwise distinction, clocks, prices and disjoint ownership. Then assemble and perform the single comparison in tools/e8p without searching for matching values.
 
 ## Subsystem C physical inputs still open
 
