@@ -88,3 +88,10 @@ same-payer lepton points, colour Protocol intervals and the near-budget top
 point. Values exports the enclosures and their premise metadata. The one
 official comparison is in tools/e8p; source values and premises are frozen
 before it runs. First-generation d/u and charm remain not derived.
+
+V2 places the defect's configuration-boundary work in C, separately from A's
+held spacetime cone (`BoundaryInterface`). `UnitSubsumption` admits existence
+within configuration and the electron as the complete Margin floor. Tau's
+leading term is reopened (`TierTwoGap`); empty fresh labels do not prove an
+empty execution. V1 remains permanent. New Values exports and a separate
+comparison report are versioned V2; the physical pricing premises stay named.

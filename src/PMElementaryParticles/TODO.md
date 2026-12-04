@@ -1,11 +1,14 @@
 # PMElementaryParticles — open work
 
-1. Search for an actual maintaining holder of nested lower-tier defect regulation; test NoNestedFunder and the primitive execution/payer identification, rather than choosing an accounting term from a comparison.
-2. Determine whether the full double-cover return can complete in one physical refresh under a different admitted execution; keep the existing wall result 2*pi over two refreshes. Derive the structural phase/pricing and removed-work baseline.
-3. Derive the charm shift and first-generation next-order masses beyond the Economy kernel; d/u floors are not mass predictions. Derive the physical generation-to-family/cone map.
-4. Derive confinement and actual colour-record/wire support, weak-only channel admission and Protocol identification; do not choose the [0,pi] endpoint from the official results.
-5. Derive the primitive paid-service clock/minimality and complete six-role price reading, reference and lower-payer ownership, Margin noise/radius and physical rate/currency identifications. The locked comparisons remain conditional on these contracts.
-6. Preserve the official comparison lock: no source value or premise changes in response to its results. Any later mechanism change is a separately registered round with a new prediction/comparison record.
+1. Derive tau from scratch: what an isolated record holds beyond the tier-one line. Required search constraints: A-side, fresh structure (not sigma regulated over more events), paid by a held object, and leaving mu unchanged. The current event-Economy theorem alone does not force these constraints.
+2. Derive quark mass-scheme matching and the physical clock/currency readout.
+3. Derive the charm shift and held-tier admission.
+4. Derive first-generation next-order mass beyond the Economy kernel.
+5. Derive confinement and boundary ownership rather than assuming the colour filter.
+
+- Derive ConfigurationImpliesExistence, the spectral ElectronIsMarginFloor reading, the actual System-5 support/refresh/pricing law and BoundaryHolonomyOwnsPath. Scalar holonomy does not identify primitive overlap.
+- Supply the actual cone topology and event execution if claiming disk/circle Euler values or a no-paid-tier-two-cone theorem. A cardinality and empty label layer do not supply them.
+- Preserve the v1 and v2 records; future corrections require another explicitly versioned mechanism round, never tuning the frozen values.
 
 ## Subsystem C physical inputs still open
 

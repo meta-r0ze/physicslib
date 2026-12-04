@@ -1,0 +1,13 @@
+{
+  "command": [
+    ".lake/build/bin/e8p",
+    "--tier-ladder-v2"
+  ],
+  "startedAtUTC": "2026-12-04T18:13:33.482395+00:00",
+  "baseHEAD": "c0ff3d341beaed4cb2c7a8aaa2e266a27ba9edee",
+  "sourceFreezeSHA256": "121f81a38d836fd158bb9d678ccbe90f2ea34af2a70d11e42c37e775580f8f1d",
+  "reportModuleSHA256": "0ae736853ab8157a2bc5de092cae2eea1be32f0c2af595f140278d9f8cdfc2bb",
+  "v1OutputSHA256": "810a2265225b71f4e25f6a60413b72ccd50c62eed1f8829881300a5362e0af8c",
+  "v2OutputSHA256": "08b8ae63a0900796f2a476f02d5329db68edfc85bdda33b33c5a60b53304ca08",
+  "provenance": "Error 1 noticed with v1 muon miss in view. Mechanism justification: PM-3 System 5. Not blind. No source values change after this comparison."
+}

@@ -1,3 +1,4 @@
+import PMElementaryParticles.BoundaryCertificatesV2
 import PMElementaryParticles.BoundaryCertificates
 import PMElementaryParticles.BoundaryAssembly
 import PMConstants.ProgramClasses
@@ -84,4 +85,9 @@ export PMElementaryParticles.BoundaryCredits (boundaryIntervalLo boundaryInterva
 new numeric value API for the official Tier Ladder comparison. -/
 export PMElementaryParticles.BoundaryConvention (tierLadderBounds tierLadderPremises)
 
+end PMElementaryParticles.Values
+
+namespace PMElementaryParticles.Values
+export PMElementaryParticles.BoundaryConventionV2
+ (tierLadderBoundsV2 tierLadderPremisesV2 tierLadderChangesV2)
 end PMElementaryParticles.Values

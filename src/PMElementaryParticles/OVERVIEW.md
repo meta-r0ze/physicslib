@@ -2081,3 +2081,72 @@ that comparison. The report is [e8p_output.txt](../../tools/e8p/e8p_output.txt).
 Every quark comparison is labelled scheme-dependent; the bottom pole estimate
 is printed alongside the prescribed running-mass comparison. No aggregate
 score or interpretation is assigned.
+
+
+## Tier Ladder v2: configuration boundary in Subsystem C
+
+V1 is permanent (commit c0ff3d3): its theorems, premises, Values exports and
+saved report are unchanged. V2 supersedes its physical interpretation in new
+modules. Provenance is explicit: Error 1 was noticed with the v1 muon miss in
+view. Its justification is PM-3 section 3, System 5's stabilization of local
+topological-defect boundaries, not the comparison. The paper itself calls the
+unit-floor interpretation a spectral hypothesis.
+
+| Subsystem | Object | Tier dependence | Status |
+|---|---|---|---|
+| A | Held spacetime cone, unit/configuration line | Held dimension and execution matter | Tier-one line conditional; no derived fresh isolated tier-two layer after reassignment |
+| B | Colour record and retained reference cell | Weighted survival/payload | V1 contracts retained |
+| C | Mass interface INCLUDING the defect's configuration-space S^2 | Owned-boundary terms from configuration restoration at tier >=1, once | Named BoundaryStabilizedByInterface, full activation, geometry/clock/pricing and overlap contracts |
+
+SupportRule is generic; its cone reading needs ConeDimensionIdentification.
+P3_not_tier_one also needs CoveringSupportIdentification attaching the cover
+to that cone's increment. Neither says a defect's own configuration boundary
+is a spacetime-path covering. BoundaryInterface keeps those spaces distinct.
+
+| Row | V1 account | V2 account/change |
+|---|---|---|
+| e | 1+Margin(1), used as divisor | ElectronIsMarginFloor: complete unit=1, no second Margin |
+| mu | Separate unit, five legs, path pi, v1 divisor | sigma*Delta-chi-pi*chi+seven-leg Toll+Margin(lowerRecord); no separate existence bill; divisor 1 |
+| tau | Same-payer upperRecord, kept path plus boundary | EXCLUDED: chi*Delta^2 used the boundary family now assigned to C; new A-side leading provision absent |
+| s,b | Raw colour account divided by v1 electronTotal | Same RAW account, bounded retention and [0,pi] Protocol; divisor 1 |
+| t | Total budget/tiny-loss divided by v1 electronTotal | Same total budget/tiny-loss; divisor 1 |
+| u,d,c | Not derived | Unchanged |
+
+UnitSubsumption proves the inconsistent separate unit bills in the old isolated
+and colour templates. An added Unit state factor adds no distinctions. The
+physical price consequence remains ConfigurationImpliesExistence, with Economy's
+strict duplicate-bill penalty; topology alone does not imply configuration.
+ElectronIsMarginFloor absorbs the electron correction. It does not determine
+other records' W/R. Their existing Margin law and held-radius arguments remain:
+removing a charge does not derive a different viable radius. The certified
+non-electron rows lie above 131 events, so Margin is less than 1e-6 relative.
+
+| Attempted reading | V2 status |
+|---|---|
+| Two walls give two independent 2*pi spin returns | Rejected: a single mode's two-wall vector acquires one overall minus sign under a 2*pi spin rotation (`two_walls_one_sign`), not a phase price per component. The existing wall fundamental mode still takes two refreshes for its signed return |
+| Tier-one legs restricted to sigma | Superseded: it applied the held-cone boundary support to C's configuration-boundary execution |
+| P1 alone at tier one | Superseded by admitted per-refresh boundary holonomy pi*chi. GaussBonnet, degree-one configuration cover, SpinHalfHolonomy and pricing remain named |
+| P1 added to the full holonomy | Not forced. BoundaryHolonomyOwnsPath is the explicit primitive overlap needed to count it once. Scalar phase prices admit overlapping and disjoint examples |
+| Tau chi*Delta^2 from the old fresh layer | Underived after the same boundary family moves to C |
+
+The boundary-reference credit remains chi once under BoundaryReferenceShared.
+Colour has zero OWNED-BOUNDARY contribution, retaining its separate three-wire
+node Toll and bounded non-boundary Protocol; no symmetry is silently removed.
+
+TierTwoGap proves A's reassigned fresh layer is empty and the old layer cannot
+simultaneously be disjointly owned by A and C. It proves zero ADMISSION price
+under the corresponding Economy contract. It also gives an execution-Economy
+counterexample: no fresh names need not mean no newly regulated events.
+Therefore the requested no-paid-tier-two-cone conclusion is blocked without
+an additional execution law; tau remains excluded rather than given zero mass.
+CausalCones has no disk/circle cell-complex realization. Triangle/boundary Euler
+arithmetic is checked, but Euler 1/0 for the actual held cone is not proved.
+causal_cone_card's docstring calls the region Margin's; its theorem type is only
+a cardinality equality, with no exclusive pillar type. C's two reference points
+can fund at most 2*Delta unit services, strictly less than sigma*Delta.
+
+New canonical exports: tierLadderBoundsV2 (Option: tau=None),
+tierLadderPremisesV2, tierLadderChangesV2. V1 exports are unchanged. The v2
+comparison is [e8p_output_v2.txt](../../tools/e8p/e8p_output_v2.txt), via
+`e8p --tier-ladder-v2`. It preserves the registered PDG 2024 conventions and
+prints v1/v2 side by side. No v2 source value changes after that run.

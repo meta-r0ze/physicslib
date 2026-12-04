@@ -255,3 +255,21 @@ The official Tier Ladder section is appended once to `e8p_output.txt`.
 The preceding legacy catalog snapshot is preserved without re-evaluation;
 it is not this round's official model comparison. `tier_ladder_run.json`
 records the command, freeze/report/output hashes and run time.
+
+
+## Tier Ladder v2 (separate record)
+
+`e8p --tier-ladder-v2` prints v1/v2 side by side with the same frozen PDG 2024
+references and reporting conventions. The original module, report, manifests
+and reference document remain byte-identical; private reference literals are
+copied to the new reporter and checked for exact equality. The new output is
+`e8p_output_v2.txt`; `tier_ladder_v2_run.json` records hashes. No v1 report is
+rewritten or appended. The original v1 flag requires its original source
+checkout because its permanent whole-source freeze correctly rejects v2 edits.
+
+Provenance is explicit: the boundary reassignment was noticed with the v1
+muon miss in view; PM-3 System 5 supplies the proposed justification. It is not
+a blind prediction. Named execution/price and path-overlap premises remain.
+Tau is v2-excluded; u/d/c stay not derived. No inverse fits or endpoint choices.
+V2 source/premise hashes are frozen before comparison; no source values change
+after it. Build e8p only once, at the end of this round.

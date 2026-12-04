@@ -213,3 +213,20 @@ calibration reading. None derives an electron next-order phase from Economy.
 The first-order typed charged zero is explicit; assigning the observed electron
 unit to that zero is excluded. A next-order derivation and its normalization
 remain a named premise, not a resolution by convention here.
+
+
+### Tier Ladder v2 admissions (v1 entries remain permanent)
+
+| Named identification | Lean | Meaning / limit |
+|---|---|---|
+| ConfigurationImpliesExistence | EP UnitSubsumption | Configuration suffices for existence and the separate unit bill is zero; the point keeps one. Unit-factor state counting and duplicate-bill Economy do not supply the physical price admission; chi alone supplies no configuration |
+| ElectronIsMarginFloor | EP UnitSubsumption | PM-3 section 3's spectral/unit identification: the complete electron unit already includes its Margin floor. Other records' W/R and held-radius arguments remain the existing named laws |
+| BoundaryStabilizedByInterface | EP BoundaryInterface | PM-3 System 5 placement plus an explicitly named full configuration-boundary restoration execution from tier one. Activation, covering, cadence, currency, baseline pricing and sharing remain physical inputs; no held-cone dimension theorem proves them |
+| BoundaryHolonomyOwnsPath | EP BoundaryInterface | P1 primitives belong to the same full boundary holonomy, so no separate added path credit. Scalar phases do not establish overlap; disjoint and overlapping realizations both exist |
+
+Provenance: the boundary reassignment was noticed with the v1 muon comparison
+in view. Its stated mechanism justification is System 5, not measured agreement.
+V2 excludes tau: no replacement A-side leading term is supplied. Empty fresh
+labels do not imply empty executed regulation; no new zero-mass tau is asserted.
+V1 source/premise/Values declarations and e8p_output.txt remain unchanged;
+v2 uses new exports, a new source lock and a separate saved comparison.

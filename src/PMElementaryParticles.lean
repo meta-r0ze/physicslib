@@ -1,3 +1,7 @@
+import PMElementaryParticles.BoundaryCertificatesV2
+import PMElementaryParticles.TierTwoGap
+import PMElementaryParticles.BoundaryInterface
+import PMElementaryParticles.UnitSubsumption
 import PMElementaryParticles.CatalogueGauge
 import PMElementaryParticles.CatalogueSpin
 import PMElementaryParticles.CatalogueSelection

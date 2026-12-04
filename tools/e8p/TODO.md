@@ -103,3 +103,12 @@ Still open: the other libraries. `E8PConstantsProof` imports internal modules of
 PMHadrons, PMSubstrate, PMCosmology and PMAtoms, and several proofs unfold internal definitions.
 `LeptonMassPulls` still reads pion and kaon names from `PMHadrons.MesonMasses`. For each library,
 export the bounds e8p needs from its Values module, then switch the import.
+
+
+## V2 follow-up
+
+- Preserve both reports and their locks. Derive a fresh A-side paid tau structure
+  leaving the muon unchanged; empty labels do not prohibit a larger execution.
+- Follow the EP TODO order: quark scheme matching, charm, first-generation mass,
+  confinement. Derive interface cadence/price and path overlap before promoting
+  conditional v2 readings to unconditional physics.
