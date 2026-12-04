@@ -2150,3 +2150,230 @@ tierLadderPremisesV2, tierLadderChangesV2. V1 exports are unchanged. The v2
 comparison is [e8p_output_v2.txt](../../tools/e8p/e8p_output_v2.txt), via
 `e8p --tier-ladder-v2`. It preserves the registered PDG 2024 conventions and
 prints v1/v2 side by side. No v2 source value changes after that run.
+
+
+## Tier Ladder system audit and canonical partition coefficients
+
+This audit supersedes DERIVATION STATUS, not the permanent v1/v2 values or
+reports. No value, rate, fit or comparison is added. `Coefficients.entry` is
+one typed registry of upstream references, owners, pillars, identity theorems,
+physical premises and status. It is deliberately not exported in Values.
+`SubsystemAudit.rowStatus` marks both tau and bottom UNDERIVED; top's generation
+is OPEN even when its conditional saturated C budget is admitted. A coefficient
+identity does not prove its physical application or a whole sector mechanism.
+
+### Partition-coefficient table
+
+P = proved identity/bound; N = named physical application. A record-owned entry
+has ONE supplied owner, not one copy in every subsystem. Eta is a payload
+fraction, not an event price to add directly. The registry references existing
+functions; it does not create a second set of scalar constants.
+
+| Coefficient | Canonical reference | Owner / pillar | Deriving theorem | Application premises / status |
+|---|---|---|---|---|
+| Line capacity pi*Delta | PMSubstrate.capacityTerm baseline | A / Capacity ceiling | LineCapacity.lineBudget_capacity; AlignedRestPhase.line_phase_bound | P, principal branch; additive independent lines needed for sector sum. A ceiling is not occupied workload |
+| Tier-one configuration count sigma | E8Values.sigma | A / Capacity | Derived.configDim; SupportDimension.geometric_values; RegulationForcing.lepton_row | N: signature/boundary, occupied line, full displacement/restoration/localization and event price |
+| Colour multiplier D | E8Values.D | A / Capacity, with frame supplied by B | RegulationForcing.colour_configuration_D; colour_total_count | N: own cadence, zero parent-time subtraction, no owned boundary, unanchored fully regulated frame. Does not supply a tier-two cone |
+| Payload eta | E8Values.overhead | B / Map overhead provision | ColourRecord.payload_fraction; four_row_mixture; retained_payload_full | N: physical cell/grid/word/measure; finite retention is weighted, full eta is an endpoint with error |
+| Link budget B | Corrections.linkBudget, an abbrev of ElectroweakE8.vevRatio causalCoupling / sqrt 2 | C / Capacity | LeadingSlots.zero_reserve_mass; Corrections.approximate_saturation | N: link/event calibration, physical mode, coupling/mass readout and actual reserve. Does not select generation |
+| Per-leg reflected price a/(1-a) | CorrectionsII.toll 1 causalCoupling | C / Toll | MassInterface.per_leg_series; toll_formula | N: SubstrateLegIdentification, carried event load, return/price law and clock |
+| Full leg count sigma+chi | Corrections.couplingLabels.card | C / Toll | coupling_label_count; BoundaryInterface.admitted_leg_count | N: full template, interface execution, CompleteLegActivation and hop-unit orientation readout |
+| Boundary holonomy pi*chi | BoundaryInterface.boundaryProtocol true 1 | C / Protocol | CorrectionsII.spherical_phase; BoundaryInterface.holonomy_reading | N: owned sphere, GaussBonnet, degree-one cover, SpinHalfHolonomy, priced refresh and path overlap |
+| Boundary reference credit | BoundaryCredits.referenceCost.value univ | C / Map | shared_credit; parent_price | N: chart/reference identity, parent maintenance, unit price, actual overlap and once-only funding; equals mapTerm baseline only in the admitted spherical model |
+| Margin law | CorrectionsII.margin (radius argument) | One record owner / Margin | SectorMargin.cheapest_record; margin_reading; margin_formula | N: disturbance, viable radius, clock, price, MarginQuantum/Radius. Electron floor already included; other radii remain admitted |
+| Governor price zero | Existing minimal-removal reading (governorEntry 0; BoundaryClosures.governor_zero) | One record owner / Governor | required_restriction_is_identity; Coefficients.governor_minimality | N: minimal paid services and viable restriction/removal price. Not zero controller work or derived colour isolation |
+
+The boundary credit is now filed under C: `Coefficients.bookBoundaryMap`
+reuses `BoundaryCredits.fillMap .C`; `owner_change_preserves_credit` proves its
+price unchanged. `map_component_transfer` additionally proves a pure A-to-C
+component move preserves the total when the background has no copy of that
+component in either Map slot. This is replacement, not an added credit.
+Historical A-Map labels are not current ownership. The generic
+fill function and frozen records are not rewritten. Other independently funded
+C credits must be combined, not overwritten or counted a second time.
+
+### Duplicate/alias inventory for later cleanup (not rewritten)
+
+| Quantity | Definitions or wrappers found by source search | Audit distinction |
+|---|---|---|
+| pi*Delta line budget | PMSubstrate.capacityTerm; EP LineCapacity.lineBudget | Equivalent scalar definitions (lineBudget_capacity). Keep capacityTerm canonical in cleanup |
+| Same line maximum | PMAction.AlignedRestPhase.line_phase_bound; MassCurrency.line_events_le; KA LineCount.line_maximum_in_events; WallRestPhase.capacity_comparison | Bounds/currency bridges, not four independent prices |
+| Refresh phase currency | PMSubstrate.OccupancyCost.massEvents; PMAction.MassCurrency.energy_events; EP SectorCurrency.tickPhase/refreshPhase | Existing conversions of different tagged inputs; compare branches and unwrapped/principal readings before retiring anything |
+| B | EP Corrections.linkBudget; SectorCurrency.LinkEventBudget; SectorCapacity.LinkBudgetIdentification; raw expression in LocalizationFloor | Abbrev versus identification predicates, not independent selected budgets. No separate KA B scalar was found |
+| Reflected load | EP SectorCurrency.reflectedCost; CorrectionsII.toll; MassInterface.leakDraw; Corrections.couplingToll; per_leg_series/L_leg_series | Same geometric-price factor with DIFFERENT load/leg inputs. Cavity amplitude is not its probability price |
+| Record Margin | EP SectorMargin.refreshCost; CorrectionsII.margin; BoundaryConvention.margin_exact | General law, admitted specialization, and equality theorem. KA has no surviving t-as-radius law; do not restore it |
+| Boundary credit | BoundaryCredits.credit/referenceCost; BoundaryInterface.boundaryMap; PMSubstrate.mapTerm | First counts references; second and third use chi. Equality is spherical, not a general-surface identity |
+| Boundary phase | CorrectionsII.boundary_phase/spherical_phase; BoundaryInterface.boundaryProtocol | General curvature/holonomy implication and fixed spherical account; per-refresh frequency remains admitted |
+| Zero Governor | BoundaryClosures.governor_zero; BoundaryAssembly.governorEntry 0; fixed ledger slots | Conditional removal theorem versus chosen monetary entry. Unitary gain alone does not identify the price |
+| NOT duplicates | KA SectorToll node price a; full reflected series a/(1-a); carrier amplitudes; WallRestPhase.gap/periodPhase | Different objects/units. Do not equate node price, amplitude, phase and total feedback by matching numbers |
+
+### Findings by error type (severity, evidence, smallest fix)
+
+| ID / error | Severity | Evidence / premise | Smallest fix, without a new value |
+|---|---|---|---|
+| L1: bottom inherits Error 2 | Leading term | Localization.GenerationSharesCone takes an admitted generationTier; TierTwoGap.old_layer_cannot_be_disjoint_A; bottom_export_is_only_a_certificate | Mark v2 b UNDERIVED. Rebuild an A-side third-generation object and map before using D*Delta^2; leave export untouched |
+| L2: depth/three-generation cascade | Leading term | no_A_layer_after_one; two_supported_admission_levels; zero_later_admission | Current template supports two fresh A admission levels, not three. Derive an additional object/execution and then a physical generation count |
+| L3: empty labels treated as no paid cone | Leading term | TierTwoGap.empty_labels_not_empty_execution; Localization.no_new_names_but_new_events | Restrict the zero conclusion to admission cost. A no-paid-cone theorem needs an actual event/execution law; this audit does not assume one |
+| L4: shared floor used as leading equality | Leading term | GenerationSharesCone is <=; cone_floor_not_equality; floor_does_not_select_generation_tier | Supply an occupied minimal execution and physical tier/family map. Applies to lower colour floors too; bottom additionally lacks tier two |
+| L5: saturation used as a generation label | Leading term | saturation_does_not_select_generation; LeadingSlots.BudgetLevel; saturation_does_not_exclude_geometry | Keep C matching/budget conditional; derive top's generation independently. Saturation neither labels a generation nor forbids geometry |
+| L6: held-event count versus phase capacity | Leading term | TierLadder admission; OccupancyCost; LineCount; MuonPillars.width_one_classical / width_one_phase_events | Derive the held-service/phase/currency map. pi*Delta is a bound, not automatically Delta occupied events or a sigma-line spectrum |
+| L7: one count of two typed as another | Leading term / correction | SupportDimension.boundaries is a Fin-2 HOP-label family; SupportTyping gives it dimension two; Derived.boundary_sphere supplies Euler two separately | Derive a typed geometric/readout map. A count equality is not an identification of Euler data, orientations or spacetime ends |
+| C1: references need not be boundary-chart data | Correction | sharing_does_not_select_boundary_chart supplies a position-wire attachment satisfying BoundaryReferenceShared | Add/derive BoundaryChartAttachment plus actual parent maintenance. Do not infer it from price two or the existing finite witness |
+| C2: P1 and full holonomy overlap | Correction | BoundaryHolonomyOwnsPath; phase_counts_do_not_select_overlap | Derive shared primitive execution; do not add or subtract another phase from scalar prices alone |
+| C3: colour Protocol cap/exhaustiveness | Correction | BoundaryProtocol.no_boundary_not_no_symmetry; unbounded_unknown_credit; v1/v2 [0,pi] contract | Admit/derive actual non-boundary symmetries and their prices; no owned S^2 does not prove zero Protocol |
+| C4: finite retention replaced by one/zero | Correction | positive_rate_not_full_retention; BoundaryRates.payload_error; BoundaryTop.top_self_consistent | Keep the proved error and actual-mass bootstrap. A positive finite rate gives 0<w<1, never exact endpoints |
+| C5: Margin size versus viable radius | Correction | MarginQuantum/Radius; UnitSubsumption; v2 retains lowerRecord radius | Keep the electron floor once and other laws conditional. A cheaper unit bill does not select a new physical radius or an operational decay gap |
+| C6: count/price mistaken for mechanism | Correction | five_fixed_do_not_price_governor; Coefficients.governor_minimality; Catalogue.IsolatedColourPremise | Provide viable dynamics, reference correction and actual admitted transitions; zero B Governor price does not prove confinement |
+| B1: boundary Map credit filed under A | Bookkeeping | Coefficients.boundary_credit_owner; map_booked_C; owner_change_preserves_credit | File the same funded entry in C, retaining independent A/B reference tasks and the same baseline |
+| B2: A/C label overlap mistaken for event disjointness | Correction / bookkeeping | Corrections.ReflectionOwnership; equal_counts_can_be_disjoint; SectorLedger ownership input | Assign primitive event identities. Capacity and Toll may use the same labels without being the same service, but disjoint execution must be established |
+| B3: normalizer/existence/Margin duplication | Bookkeeping / correction | UnitSubsumption.ConfigurationImpliesExistence and ElectronIsMarginFloor | V2 books electron once under these admissions; no extra Margin on it. Do not call either admission a state-count theorem |
+| B4: nested lower line funded twice or credited without holder | Correction | SingleExecution, NoNestedFunder; TierTwoGap.C_reference_cannot_fund_all_wires | Keep the once-only identity/holder conditions. A C reference chart funds at most its admitted two line services, not all sigma wires |
+| D1: positive electron fed to zero-mode stability theorem | Leading decay input | SectorStability.ModeIdentification.charged_zero; lightest_stable | Supply a positive-energy many-body threshold theorem for the event-unit reading; do not relabel the first-order zero mode as energy one |
+| D2: mass fifth power treated as A-only released energy | Leading decay input | MuonRate.muon_rate uses parent m with massless daughter; v2 mu includes C corrections | Use the full admitted parent mass and daughter phase space. Neither A-only Capacity nor (m_mu-m_e)^5 is this theorem |
+
+MuonLifetime.muonCoefficientE8_eq factors the contact denominator as an
+integer expression in architecture counts. That arithmetic identity is not a
+construction of the physical phase-space measure or a Protocol mechanism.
+This is a correction/application gap: derive the native measure rather than
+using the factorization as its proof.
+
+No assertion here proves exactly TWO physical generations. Existing three-key
+catalogues remain three labels. The current A-template explains only two fresh
+admission levels; neither its Economy theorem nor the independent C budget
+selects a physical family count. Tau, bottom and top's generation remain open.
+
+### Four different 2's and their general-surface forms
+
+The scalar-generalization mismatches below are correction-level findings;
+typing a C label as A's tier-two invariant is leading-term finding L7.
+
+| Term / object | Meaning of two | General form | Definition versus derivation |
+|---|---|---|---|
+| sigma=(D-q)+2 | Dimension/coordinate count of the defect boundary chart | (D-q)+dim(S), with dim(S)=2 for a closed surface | Derived.configDim adds two independently of Euler. No two distinguished points are constructed |
+| Map boundary credit | Two shared boundary-chart coordinates | unit reference price times shared chart-coordinate count (two if that chart is admitted) | BoundaryCredits counts references; boundaryMap/mapTerm use chi. Same on sphere, different on torus; actual chart attachment still missing |
+| Protocol boundary holonomy | Euler characteristic chi(S^2) | pi*chi(S) for the admitted degree-one spin-half cover | GaussBonnet includes 2*pi*chi curvature; spin half gives pi*chi. Not a count of orientations. For negative Euler this is negative, so the nonnegative-saving construction needs a new domain/pricing justification |
+| Toll boundary-unit labels | Two orientations of a connected orientable boundary | o(S)=2 given a nonempty coherent orientation; no such automatic pair on a nonorientable surface | RegulatoryLabels supplies Fin 2, not a native orientation map. PM-1 6_system2_impedance Toll explicitly distinguishes orientations from Euler |
+| Upstream vacuum tollTerm in a's definition | Two valid orientation configurations | o(S)*(RM-sigma)/(N^3*sigma*RM) under the stated measure | tollTerm uses the Euler field in Parameters; PM-1's Toll proof counts orientations. Restrict that equivalence to the spherical domain; do not generalize it to arbitrary genus |
+| Upstream vacuum governorTerm in a's definition | Turning/closure budget chi spread over the clock | -chi(S)/Delta only with its turning-budget interpretation | Not the two orientation choices, and not the sector's zero minimal-removal price. Do not remove a vacuum cost when a sector has no removable transitions |
+| Full Toll legs | sigma wires PLUS orientation labels | ((D-q)+dim(S))+o(S) | The two chart wires inside sigma and the two hop-unit labels are disjoint (chart_and_orientation_units_distinct). Writing sigma+chi uses spherical equality |
+| Colour position legs, sigma-chi | Three position wires after removing the chart coordinates | sigma-dim(S), not sigma-Euler(S) | BoundaryClosures derives the position subset; chi is only a spherical numerical shorthand |
+| Old fresh tier-two chi layer | Fin-2 hop labels assigned Euler support by a named typing | No derived spacetime form after reassignment | A finite label family is not the Euler invariant of a held cone; do not reuse it for spatial ends |
+| New candidate: slice ends | chi(S^0), two zero-cells at nonzero spatial extent | Two ends of a nondegenerate compact interval, independent of the defect's genus | slice_two_ends and ends_as_zero_sphere; absent on the time line, typed A. No Capacity or particle assignment |
+| Proposed sigma-chi generation channels | A proposed channel complement, not an established family map | Must first specify whether the subtracted object is chart dimension, orientations or Euler | The integer relation does not select generation count or the key-to-family identification |
+| Spin double-cover/sign factors | One overall sign on a single two-wall mode under a full spin turn | A representation phase, not another cardinality of boundary data | BoundaryInterface.two_walls_one_sign. No independent phase bill per component |
+
+The S^0 candidate is checked on the actual existing spatial cone at a
+nondegenerate slice, with both ends absent on the time line. Distinct tagged
+constructors separate it from chart data, defect Euler data and orientations.
+This is a TYPE/GEOMETRY candidate, not a new physical premise or coefficient.
+Its S^0 topological dimension is zero, but its existence requires a spatial
+interval. Do not feed dimension zero alone to the old dim-only forcing rule
+and infer admission at tier zero: the underlying-object existence condition
+is essential and has not been converted into a physical restoration law.
+The next round must decide (i) where its regulation occurs: edge histories
+versus a held area, with an actual paid execution; (ii) whether a depth theorem
+with tier 3 at LeadingSlots saturation, or the proposed sigma-minus-boundary
+channel mechanism, yields three physical generations. Neither is chosen.
+
+### Owner, double-count, space and equality audit
+
+| Pillar | A Ladder | B Colour Record | C Mass Interface |
+|---|---|---|---|
+| Capacity | Held-work/phase bridge and first two admission levels; generation three missing | Frame/metadata cardinalities do not alone allocate an occupied cone | B-event readout only under matching/reserve/mass contracts; do not add another A bill |
+| Map | Any independent A record/reference still needs its own execution | Colour reference storage/payload and actual parent sharing | Owned-boundary reference credit now filed here, once; boundary-chart readout remains open |
+| Protocol | No additional P1 bill if admitted inside C holonomy | Possible non-boundary symmetry and its price still open | Holonomy/readout/pricing and BoundaryHolonomyOwnsPath remain named |
+| Toll | No second charge for the SAME C reflection primitives; unrelated A transitions need pricing | Retention/storage weights do not supply decay width or coupling price | Per-leg series, active legs, carried load and node/clock identification are conditional |
+| Margin | One admitted record correction, not one per slot | Colour drift/viable radius/correction remain missing | Electron is the admitted floor; other correction owners and reserve links supplied, not copied |
+| Governor | Depth bound and restricted support are mathematical constraints, not a family selector | Zero removal price by minimality DOES NOT derive colour isolation | Unitary gain/matching bounds do not prove physical transition admission or no controller work |
+
+Only finite LABEL disjointness is unconditional here. Unit/existence, electron
+Margin floor, nested line, Map sharing, structural Protocol and reflection
+Toll are once-only only under their respective baseline, payer and primitive
+ownership contracts. A numerical sum cannot verify global non-overlap.
+SupportRule is generic: its held-spacetime interpretation requires the named
+cone/cover link. It must not be transferred to the configuration surface merely
+because both have two parameters. Conversely C's S^2 does not price A's S^0.
+The Delta^2 causal count is a Margin-region description in PersistencePremises;
+its TYPE is a cardinality, not a Capacity or Margin price. An occupied Capacity
+domain requires its own admission. Neither use licenses a second charge.
+
+| Inequality sometimes promoted to equality | What Lean actually proves | Missing condition / correct use |
+|---|---|---|
+| GenerationSharesCone <= mass | A supplied floor for a supplied generationTier | Minimal occupied execution and family/tier map; does not determine s or b equality |
+| Per-line phase <= pi / tick | Principal aliasing bound | An occupied saturated line/workload is extra |
+| Service capacity/depth inequalities | Necessary budgets and a bound on admitted paid levels | Feasible schedule, positive per-level floor and a physical branch; not exactly three generations |
+| Admissible coupling >= least coupling | Inequality from reserve | Economy/realization selecting the minimum is not automatic |
+| Zero-reserve saturation M=B | Equality is DERIVED when actual reserve=0 and all readouts/admissibility hold | Positive reserve can still match; finite short life does not imply reserve=0 |
+| Top approximate saturation | Explicit loss bound using width at ACTUAL mass | Gamma(B) alone is not the actual-mass bound; retain the nonzero-error enclosure |
+| Retention <=1 or exp(-epsilon)<=w | Survival weight bound | Positive Gamma gives w<1; full payload is only an endpoint with proved error |
+| Boundary credit <= parent cost | Sharing bound | Equality requires all admitted reference identities, parent maintenance and price; not a generic Map equality |
+| Supported/active labels subset | LegActivation only gives upper counts | CompleteLegActivation supplies the converse; a constant hop can have no deviations |
+
+Generic Capacity, reversible encoding/correction, unitary coherence/gain,
+positive transition duration and priced node paths are established in their
+stated model classes. No current coefficient table instantiates all six
+mechanisms for a physical sector. In particular Map lacks an admitted drifting
+record and actual reference correction, Margin lacks physical W/R/viability,
+Protocol lacks the structural-phase/baseline/refresh execution, Toll lacks the
+full clocked transition price law, and B Governor lacks confinement. Impedance's
+unit weights remain a model definition; no number is promoted into a mechanism.
+
+### Decay readiness inventory (findings only; no conversion)
+
+Mass/generation and zero-mode/positive-unit mismatches are leading decay-input
+findings (D1/D2); the other missing rate/current/clock/pillar bridges below are
+correction/application gaps. Proposed owner labels without execution are
+bookkeeping until their stated bridge is derived.
+
+None of the following is a completed six-pillar physical-sector instantiation.
+A parameterized DecayChannel with six positive factors is not six_necessary
+applied to a supplied sector persistence Model.
+
+| Module(s) | Ledger/mass input actually used | Established function / pillars | What Tier Ladder conversion still needs |
+|---|---|---|---|
+| DecayLaw | Generic per-tick cost or supplied DecayChannel; no selected mass ledger | Exponential/product/continuum and six-factor rate identities | Physical open channel, hazard/cost coefficient, time homogeneity and root-tick calibration |
+| MeanLife | Supplied cost rate and hazard coefficient; no ledger | Mean-life positivity; hazard-form implication | Clocked sector execution and nonzero cost/hazard; no six physical mechanisms follow |
+| Widths | Generic hbar/width, widths and supplied factors | Positive lifetime, order, total/branch algebra | Actual amplitudes/widths/normalization; no pillar identification by these identities |
+| MuonRate / MassScaling | Symbolic G and parent m; no legacy/v1/v2 value in the theorem | V-A/contact dimensions, amplitude-density contraction, flux/measure and integral | Native physical external states, decay rule and phase-space measure; denominator is not yet a Protocol price |
+| WeakMatching / WExchangeRate | Symbolic reference coupling/VEV and contact/on-shell states; no ledger | Reference mass/matching and spectrum moments; conditional W-exchange amplitude | Identify C interface with this vertex/current, state normalization, phase-space/probability law and event currency |
+| MuonLifetime | LeptonMasses.muon, exported from legacy SpeciesFootprints | Tree contact width, positive inverse lifetime | Substitute an admitted complete Tier Ladder mass symbolically, not an equality to the legacy mass; derive clock/current bridge |
+| MuonLifetimeCorrected | Same legacy mass plus PhysicalUnits; massive phase and supplied one-loop QED | Conditional phase/radiative correction | Reprice phase-space variable, full parent/daughter energies, running law, clock/unit and all error propagation |
+| MuonLifetimeHigherOrder / MuonQEDLoops | Legacy muon in phase and running logs; supplied loop coefficients | Fermi-theory radiative series | Same mass/current/unit bridge. Supplied higher-order coefficients include virtual tau/hadronic effects; precision work is not wholly independent of generation three |
+| LeptonLifetime | Legacy muon and minimal-cube BetaLattice cutoff | Candidate finite spectrum equals its continuum width at the old cutoff | Admit the spectrum/cutoff for the new mode and redo the opening statement; not a new mass law |
+| TauLifetime | Generic ratio theorem; tauLife uses legacy mu/tau plus supplied muon time and electronic branch | Shared-G cancellation and lifetime interval transport | Generation-three mass/mode first; then physical common-current and branch/hadronic admission |
+| TauLifetimeCorrected | Legacy mu/tau; finite-W and running-QED/phase corrections | Conditional corrected partial-width ratio and total transport | Generation three, same phase/clock/current readout and supplied branch; no direct v2 width |
+| TauBranching | Legacy mu/tau, colour count and supplied hadronic factor | Conditional electronic branch formula and phase bounds | Admitted hadronic channels, QCD factor, thresholds/confinement and generation-three mode |
+| TauE8 | Legacy mu/tau and MuonLifetime plus supplied electronic branch | Tree transport from the legacy natural muon lifetime | Generation three and branch/current normalization; not a new Tier Ladder prediction |
+| SectorStability | Symbolic Catalogue energy and F1 LightSpectrum mode hypotheses; lifetime links target LEGACY widths | Conditional threshold/ordering/radiative/charged-current gap and named Toll statements | Positive electron energy and all-many-body thresholds; ModeIdentification fixes charged_zero, so lightest_stable does NOT apply to the positive event unit |
+| Corrections / CorrectionsWeak | Symbolic mass or C budget, PM reference parameters; named two-body width and survival | Rate monotonicity, retention and reserve/matching inequalities | Actual decay/channel admission, dimensional clock and reserve/readout; no particle lifetime is selected |
+| BoundaryRates / BoundaryTop reused by v2 | Named weak-only bound or actual-mass budget bootstrap, not SpeciesFootprints | Conditional survival-error / near-saturation bounds | Keep these admissions and errors; neither supplies a general muon width or a generation label |
+
+PhysicalUnits/SharedUnits are existing unit/comparison support, not a derived
+root-refresh calibration or a new sector ledger. This audit adds no data and
+changes none of those modules. Their natural/SI conventions must be admitted
+consistently in a later conversion, not silently reused as a clock theorem.
+
+### Muon conversion map checked against Lean
+
+“Generation 1–2” means the algebra can be reused in a two-family attempt;
+it does not mark the physical conversion complete. Tau work waits for the
+missing generation-three leading term and mode. Higher-order muon loops may
+still need tau/hadronic inputs or retain them as explicit supplied coefficients.
+
+| Proposed map | What is proved | Gap / correct owner or reading | Generation scope |
+|---|---|---|---|
+| G_F -> C interface | WeakMatching.fermi_from_reference; WExchangeRate.exchange_rate_fermi | Reference/contact matching holds under stated inputs; no theorem identifies it with MassInterface.CouplingReadout or a sector execution | 1–2 reusable, C bridge open |
+| m^5 -> A released mass | MuonRate.muon_rate for the COMPLETE parent mass, massless daughter | V2 mu includes C corrections and Margin. A-only Capacity and m_mu-m_e are not the parent argument. MassiveWidth supplies the separate daughter correction | 1–2 algebra reusable; full mass/phase bridge open |
+| 192*pi^3 and spectrum -> Protocol | MuonRate amplitude/flux/measure integral; WeakMatching.spectrum_normalized/spectrum_mean | Normalization and moments are not a controller/coherence or pi*chi price theorem. Physical measure and Protocol reading remain open | 1–2 reusable, not an instantiated Protocol |
+| m_mu-m_e threshold -> Margin | SectorStability.heavy_positive_gaps gives a radiative cheaper final; charged_current_gap needs the neutrino threshold | Not the nearest gap or a charged-current-only proof. Need admitted positive energies, neutrinos and full finals | 1–2 attempt; positive-unit stability/threshold theorem missing |
+| Charged-current only -> Governor | ChargedCurrentOnly is an explicit hypothesis; radiative_template/radiative_cheaper show Q/B/L also allow radiation | Derive the actual restricted transition/operator set; unitarity or minimality price does not select it | 1–2 open operator admission |
+| Lepton-number identity -> Map | CatalogueSelection.leptonic_template, lepton_flipWeak preserve the relevant label | Conserved identity is not drifting-record readout/correction; physical Map mechanism still needed | Generation-independent algebra; 1–2 application open |
+| Retention near full -> Toll/retention | Corrections.weak_only_retention for a supplied weak rate bound and refresh law | A survival/booking weight, not a derivation of decay rate from the reflection Toll. Clock/current/hazard bridge still needed | 1–2 conditional after actual rate admission |
+| Electron stable -> Margin | SectorStability.lightest_stable for the FIRST-ORDER ZERO mode and nonnegative energies | Cannot feed it the positive unit. Need ThresholdStable/all many-body energies; ordering within one sector is insufficient | 1–2 attempt, full admitted spectrum needed; no positive-unit stability theorem yet |
+
+Next work is generation three (slice ends, regulation domain and count), then
+remaining leading-term findings, then the muon conversion. Tau decay conversion
+comes only after generation three. BoundaryHolonomyOwnsPath, colour Protocol,
+charm/conjugate link, physical key-to-family map, first-generation next-order
+mass and confinement remain open. No coefficient, report or ledger is changed
+in response to this inventory, and no e8p build/comparison is run.

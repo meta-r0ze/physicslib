@@ -1,14 +1,13 @@
 # PMElementaryParticles — open work
 
-1. Derive tau from scratch: what an isolated record holds beyond the tier-one line. Required search constraints: A-side, fresh structure (not sigma regulated over more events), paid by a held object, and leaving mu unchanged. The current event-Economy theorem alone does not force these constraints.
-2. Derive quark mass-scheme matching and the physical clock/currency readout.
-3. Derive the charm shift and held-tier admission.
-4. Derive first-generation next-order mass beyond the Economy kernel.
-5. Derive confinement and boundary ownership rather than assuming the colour filter.
+1. Generation 3: admit the two ends of a nondegenerate held spatial slice as an A-side object; derive where they are regulated (edge histories versus area), their actual execution and Capacity price. Then test a three-generation depth argument with tier 3 at the budget, versus the proposed sigma-minus-boundary generation channels. Reopen tau AND bottom; assign the top's generation independently of its C budget. Do not infer no paid execution from empty labels.
+2. Remaining leading-term findings: derive the occupied-cone/phase currency and generation-to-family map, explain the shared-cone floor versus an equality, the charm/conjugate-link shift, and first-generation next-order masses. Keep preserved v1/v2 certificates separate from derivation status.
+3. Muon decay conversion: first obtain a positive-electron many-body threshold/stability theorem and a two-generation mode/clock/current bridge. Use the complete parent mass and massive-daughter phase space, not an unproved A-only released-mass fifth power. Admit the physical measure, charged-current restriction and hazard/readout; propagate new inputs symbolically before recertifying any lifetime.
+4. Tau decays only after generation 3: derive the tau mass/mode, electronic branch and hadronic channels; then revisit the common-coupling, finite-W, phase-space and radiative hypotheses. Muon higher-order coefficients also contain supplied virtual tau/hadronic contributions.
+5. Remaining corrections/mechanisms: derive BoundaryHolonomyOwnsPath, colour Protocol, boundary-chart attachment and orientation readout, actual primitive A/B/C ownership, record W/R, and colour isolation/confinement. Zero minimal-removal price is not a B Governor mechanism.
 
-- Derive ConfigurationImpliesExistence, the spectral ElectronIsMarginFloor reading, the actual System-5 support/refresh/pricing law and BoundaryHolonomyOwnsPath. Scalar holonomy does not identify primitive overlap.
-- Supply the actual cone topology and event execution if claiming disk/circle Euler values or a no-paid-tier-two-cone theorem. A cardinality and empty label layer do not supply them.
-- Preserve the v1 and v2 records; future corrections require another explicitly versioned mechanism round, never tuning the frozen values.
+- Clean up the duplicate definitions/aliases listed in OVERVIEW in a separate task, retaining one canonical quantity and preserving versioned records.
+- Preserve v1/v2 source values, exports and comparison artifacts. Any later mechanism revision needs a separately authorized version; no builds or comparisons are part of this audit.
 
 ## Subsystem C physical inputs still open
 

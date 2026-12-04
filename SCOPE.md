@@ -230,3 +230,18 @@ V2 excludes tau: no replacement A-side leading term is supplied. Empty fresh
 labels do not imply empty executed regulation; no new zero-mass tau is asserted.
 V1 source/premise/Values declarations and e8p_output.txt remain unchanged;
 v2 uses new exports, a new source lock and a separate saved comparison.
+
+
+### Partition audit: unresolved identifications (not new asserted laws)
+
+| Audit input | Lean name | Status and limit |
+|---|---|---|
+| Hop boundary units are native orientations | EP `Coefficients.HopBoundaryOrientationIdentification` | Open physical readout. A supplied bijection Fin 2 -> Bool labels the two signs; it does not derive the native connected/orientable boundary, its chart or event clock. The audit assumes no such map |
+| Shared references attach to boundary-chart wires | EP `SubsystemAudit.BoundaryChartAttachment` | Open strengthening of BoundaryReferenceShared. The existing contract allows two POSITION wires instead (sharing_does_not_select_boundary_chart). No new credit or coefficient is selected |
+
+No new generation, mass, rate or physical persistence premise is adopted.
+The S^0 end tags are an A-side candidate typing only. Their paid regulation
+region, actual embedding/readout and generation mapping remain open. The audit
+marks v2's bottom certificate underived without changing its formula/export.
+The loss of the old tier-two layer also removes the claimed three-generation
+ladder derivation; it does not prove that only two physical generations exist.

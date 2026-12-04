@@ -95,3 +95,11 @@ within configuration and the electron as the complete Margin floor. Tau's
 leading term is reopened (`TierTwoGap`); empty fresh labels do not prove an
 empty execution. V1 remains permanent. New Values exports and a separate
 comparison report are versioned V2; the physical pricing premises stay named.
+
+The current system audit is `SubsystemAudit`, with upstream coefficient references
+in `Coefficients` (not Values). The preserved v2 bottom export is underived,
+like tau: the shared generation-cone map inherits the missing tier-two A layer.
+The present template supports only two fresh A admission levels, not a proof
+of two physical generations or of no later paid execution. Spatial-slice ends
+are a typed A-side candidate only. See the latest audit and decay-readiness
+tables in OVERVIEW; no rate conversion or new comparison is performed.
