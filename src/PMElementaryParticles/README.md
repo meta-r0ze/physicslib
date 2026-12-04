@@ -32,3 +32,10 @@ consistency and mode admissions. Impedance inversion and its small-coupling
 tier limit are proved; no substrate reflector forces the conjugate test.
 All eighteen pillar entries and their physical execution inputs must be
 supplied before assembly and the single comparison in tools/e8p.
+
+`LeadingSlots` composes zero-reserve matching with the mass reading to prove
+M=B. Its budget-level tier needs no cone count. `LeadingMultiplicity` counts
+new parent-unfixed hop labels, but the parent and cone-to-hop map remain
+named. Two equally consistent maps give different counts; no declared
+particle multiplier is used to select one. Leading A/C booking is exclusive
+when both readouts describe the same mass.

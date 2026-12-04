@@ -50,6 +50,8 @@ import PMElementaryParticles.MassInterface
 import PMElementaryParticles.SectorCurrency
 import PMElementaryParticles.SectorMassReadings
 import PMElementaryParticles.SectorLedger
+import PMElementaryParticles.LeadingMultiplicity
+import PMElementaryParticles.LeadingSlots
 import PMElementaryParticles.ChannelStatusLedger
 import PMElementaryParticles.CarrierAmplitude
 import PMElementaryParticles.ProtocolDynamics

@@ -544,13 +544,15 @@ exponent theorem. Residual comparisons are tools-only targets in
 
 ## Tier Ladder
 
-The organizing Capacity structure is the named F2 premise
-`TierLedger.TierLadder`: a tier-n fermion holds the full one-period causal cone
-with n-1 spatial dimensions, at one event price per held event. Tier zero
-holds one event instead. `tierConeCount` is geometry; physical occupation and
+The working lower held levels use a point, worldline and one-spatial-dimensional
+cone for tiers 0, 1, 2 under a named F2 occupation/price premise. Tier 3 is the
+conditional budget-level reading in LeadingSlots, not a held-cone count.
+The existing `TierLedger.TierLadder` predicate retains an all-cone extension
+as a hypothetical geometric audit; do not identify its tier-3 clause with the
+saturated budget branch. `tierConeCount` is geometry; physical occupation and
 pricing are not derived. `OccupancyCost.cost_oneEvent` fixes the unit price.
-This premise supplies the leading account only. Map, Protocol, Toll and Margin
-corrections remain later execution work, with baseline-relative signs.
+The following declared multiplicities are retained for provenance, not used
+as derivation targets. Remaining pillar bills still require executions.
 
 `leading_tiers` proves Capacity = 1, Delta, Delta^2 through tiers 0,1,2.
 The sigma interaction-direction register and chi boundary labels supply named
@@ -560,7 +562,7 @@ lines. Under them, `lepton_leading` exactly reproduces `muonSweep` and
 D*Delta^n/eta for n=0,1,2. Eta overhead and charm's colour dilution remain
 separate declared factors, not consequences of cone geometry.
 
-| Particle | Tier | Multiplicity | Cone count | Leading Capacity / target | Full unchanged ledger | Data / leading |
+| Particle | Tier | Multiplicity | Cone count | Declared leading expression | Full unchanged ledger | Data / leading |
 | --- | ---: | --- | --- | --- | --- | --- |
 | e | 0 | 1 (unit) | 1 | 1 | one event | tools only |
 | mu | 1 | sigma, one line per interaction direction | Delta | sigma*Delta | `SpeciesFootprints.Lepton.muon` | tools only |
@@ -570,20 +572,22 @@ separate declared factors, not consequences of cone geometry.
 | s | 1 | D/eta | Delta | D*Delta/eta | `SpeciesFootprints.Quark.strange` | tools only |
 | c | 2 | D/(eta*(sigma-chi)) | Delta^2 | D*Delta^2/(eta*(sigma-chi)) | `SpeciesFootprints.Quark.charm` | tools only |
 | b | 2 | D/eta | Delta^2 | D*Delta^2/eta | `SpeciesFootprints.Quark.bottom` | tools only |
-| t | 3 | D | 53019 (L1) or 105995 (box) | D*Delta^3 is the legacy target; neither cone gives it | `SpeciesFootprints.Quark.top` | tools only |
+| t | 3 (declared label) | D (declared) | budget reading needs no cone; old geometric audit retained | declared D*Delta^3 unchanged | `SpeciesFootprints.Quark.top` | tools only |
 
 The [tools comparison](../../tools/diagnostics/tier_ladder/Comparison.md) contains
 the numerical ledger enclosures and data-over-leading ratios. No measured
 value is used in the premise or its Lean consequences.
 
-**Tier 3 / up-type ladder remains open.** `tier_three_formulas`,
-`leading_three` and `top_ladder_mismatch` show that neither cone count equals
-Delta^3 or the top anchorVolume D*Delta^3; D copies of either cone also fail
-that volume. The legacy top ledger is unchanged. Explain this mismatch
-together with the up-family skip {0,2,3} and the conjugate-link question; do
-not choose a norm or change a coefficient to match a target.
+**Tier 3 is now tested as a budget level.** `tier_three_formulas`,
+`leading_three` and `top_ladder_mismatch` retain the conditional all-cone
+audit: neither cone has the declared volume expression. This is not a reason
+to select another cone. LeadingSlots derives M=B under saturation and its
+named readouts, without a cone count or a physical particle assignment.
+The declared top ledger is unchanged. In this organizing reading the remaining
+up-type held-tier skip is charm versus strange; its mechanism and the
+conjugate link remain open.
 
-`TierLadder` is the named held-cone pricing premise. `SectorCapacity` now
+`TierLadder` retains the hypothetical all-cone pricing test. `SectorCapacity` now
 separates architecture from calibration: fixed demand above a single-loop
 budget requires parallel capacity under Rule 1. A held-site event count
 is not automatically rest phase. `tier_phase_bridge` states the exact
@@ -675,7 +679,7 @@ expenditure, and unused capacity does not create a saving by itself.
 | --- | --- |
 | `RefreshAllocation` interpretation | One fixed workload, one-refresh deadline, common resource/event currency, independent equal-capacity subsystems and all service/overhead booked |
 | LineCount phase reading | Subsystems are physical additive independent phase lines; service plus overhead fits their principal-phase intake |
-| `TierLedger.TierLadder` | Held (tier-1)-dimensional cones and unit price per held event; tier zero holds one event |
+| `TierLedger.TierLadder` | Hypothetical all-cone pricing audit; lower-tier occupation remains named; tier-3 budget saturation is a separate conditional reading |
 | Cone/work/phase bridge (`hw`, `tier_workload_bridge`) | Occupied cone account is the required sector service demand in the same currency |
 | Multiplicity and shape | Arbitrary supplied copy count and cone norm; no particle-specific assignment |
 | Hierarchy inputs | Branch budget B, uniform floor c_min>0, actual per-level costs and a budget inequality; paid-level/tier-label indexing |
@@ -1066,7 +1070,8 @@ colour record; C describes coupling and transfer at the mass interface. A
 subsystem is not a tier, and a tier is not a generation-key identification.
 These constructions do not derive a universal tier/generation correspondence.
 
-The up-type tier skip remains open. The scalar/conjugate charge pattern
+In the proposed budget-level reading, the remaining up-type held-tier skip
+question is charm versus strange; its mechanism remains open. The scalar/conjugate charge pattern
 suggests testing `ConjugateOrientationTest`, but neither that hypothesis nor
 any tier assignment is selected from a mass or coupling value. The tagged currency rules below prepare the common account. Next assemble and
 compare once after the remaining physical inputs are admitted.
@@ -1168,3 +1173,139 @@ not a theorem that typed bookkeeping supplies physical persistence. Toll paid
 from C reserve must still leave only unused Margin, as proved in MassInterface.
 A's depth restriction and C's y<=1 are proved Governor constraints. B's isolated
 colour filter is open. No account is evaluated against data in this round.
+
+
+## Leading slots: saturation and incremental displacement
+
+`LeadingSlots.zero_reserve_mass` composes zero_reserve_readout with
+MassConsistency: positive incident load, positive impedances, the named
+coupling and mass readouts, admissibility and zero reserve imply M=B.
+The composition does not require a held-cone count or a selected B.
+
+`ReserveMarginIdentification` is a NEW resource identification:
+
+    reserve = w * SectorMargin.refreshCost(tau, price, W, R).
+
+Only with this link does `retention_zero_reserve` prove zero weighted Margin
+and zero reserve at w=0. SectorMargin.zero_disturbance independently supplies
+zero correction at W=0 (`no_disturbance_margin`). The earlier allocation law
+reserve + retained correction = offered funding does not imply zero reserve:
+`zero_retention_not_zero_allocation` gives a positive-reserve counterexample,
+and reuses weighted_margin_balance at zero weight. Expected weighting never
+becomes a lifetime cutoff or a pathwise persistence guarantee.
+
+### Tier 3 is a budget level
+
+The saturation reading of tier 3 is `BudgetLevel M B`, not a two-spatial-
+dimensional held cone. It needs no new cone to compute M. It also proves no
+absence of occupied geometry: `saturation_does_not_exclude_geometry` keeps
+saturation and a nonempty cone together. If an EXTRA held-cone charge shares
+the same exhausted budget, `saturation_no_extra_charge` proves it must be
+zero under M+extra<=B and extra>=0. That budget/ownership condition is named.
+
+TierLedger's numeric definitions, declared tier sets and multiplicity table
+are unchanged. Its all-cone TierLadder predicate and tier-3 mismatch theorems
+remain hypothetical geometric audits, explicitly separated from the budget
+reading. No B is compared with any particle or declared ledger value.
+
+### Which coordinates does an increment move?
+
+`LeadingMultiplicity` uses the existing RegulatoryLabels hop
+(channel, wire, boundary), its additive first-order deviation and the
+missing-label failure. With parent-fixed set P and admitted support S,
+`repairs_iff` proves correction succeeds exactly when S is covered by parent
+and paid labels. `minimum_paid_labels` and `residual_repairs` give the minimum
+coordinate count. For a nested record, prior-tier labels are also already
+paid, so the NEW count is
+
+    k(type,n) = card(S(type,n) minus (P union prior supports)).
+
+`nested_reference_cost` reuses LedgerSigns inclusion-exclusion: actual old
+structure is counted once. `cone_nesting` and `spatial_two_sides` embed the
+existing point, time-line and one-spatial-dimensional cone in one ambient
+space, with both spatial sides. Geometry supplies neither the stored record's
+displacement nor a map to wire or boundary labels.
+
+`ParentChannels` names the candidate that the vacuum fixes all channel
+labels. Impedance's scalar mapTerm and the gauge partition do not supply a
+parent action on hop-label deviations. `parent_not_selected` exhibits two
+parent choices allowed by the template. `ParentReferenceIdentification` names
+the missing hop-to-reference action; `parent_from_displacement` then reuses
+fixes_iff to characterize its fixed labels, without selecting that action.
+ReferenceDirections.fixes_iff and
+displacement_dim concern a neutral carrier and a three-real-dimensional
+repair space; they provide no cone-to-hop identification.
+
+| Conditional support model, same channel-fixed parent | New k at levels 0,1,2 | Status |
+| --- | --- | --- |
+| wireThenBoundary, for either record kind | 0, sigma, chi | Consistent countermodel; not selected |
+| boundaryThenWire, for either record kind | 0, chi, sigma | Equally consistent countermodel |
+| No admitted displaced labels | 0, 0, 0 | Also allowed by the template; does not infer a free physical record |
+| Reuse the same wire labels at all levels | sigma, 0, 0 | Old coordinates paid once; constant positive NEW count does not follow |
+
+`two_consistent_assignments`, `new_labels_repair` and `nested_supports`
+certify the models and their restoration/nesting. These are countermodels to
+a forced label assignment, not admitted physical executions. **No unique
+lepton k is derived.** Even the point's displacement count does not prove its
+physical occupation, baseline price or a one-event mass.
+
+For colour, RecordEncoding.Axes is `Fin 4 -> Q`, not four states.
+`record_axes` proves four coordinate directions; `reference_colour_support`
+shows the existing colourSymmetric reference has three nonzero components.
+Neither identifies axis directions with hop coordinates. `colour_not_forced`
+allows both a type-blind map and a different colour map. Its tier-dependent
+countermodel is not a derived colour law. Thus no physical contradiction with
+the declared constant colour table has been proved. Reusing identical labels
+at all nested tiers does fail to produce a constant positive NEW multiplier;
+a tier-indexed identity/action map would be needed to claim otherwise.
+No coordinate map is chosen to reproduce D, eta or any declared multiplier.
+
+### A/C source constructors and exclusive ownership
+
+`aCapacity` produces k times the supplied held-event count in event units
+under `LeadingCapacityIdentification`; `saturatedCapacity` supplies the
+B-event saturated readout. These statements do not derive occupation or a
+sector's branch. `duplicate_readout` proves that charging both readings of
+the SAME positive B mass adds 2B. `fillLeading` therefore offers a NAMED
+exclusive Capacity booking: (A,C)=(k*held,0) for held execution, or (0,B) for
+saturated interface. The zero is the excluded duplicate/extra charge under
+that ownership admission, not a default for an unknown mechanism.
+`other_slots_unchanged` keeps the other sixteen entries supplied;
+`assembleLeading` requires the exact original Capacity baseline and funded
+savings proofs. No physical sector is selected for either placement. The
+previous AssemblyReady contract reads A's total; it must not be silently
+applied to a different full-sector mass readout in the saturated placement.
+The mass/baseline ownership identification remains open before assembly.
+
+### Eighteen-slot mechanism scoreboard
+
+D = derived mechanism, N = derived under named input, S = supplied.
+This is the mechanism status (`slotStatus`), not a claim of a fixed event
+bill. In particular a proved Governor bound prices no Governor transitions.
+`scoreboard_size` verifies eighteen slots.
+
+| Subsystem | Pillar | Status | Proved / remaining input |
+| --- | --- | --- | --- |
+| A | Capacity | N | New-label count times held events; parent, support map, occupation, price and branch named |
+| A | Map | N | Actual parent sharing saves reference cost; identities and execution named |
+| A | Margin | N | W/R correction under named disturbance, viability, gain/clock/price contracts |
+| A | Toll | S | Access/interface transition execution and price |
+| A | Protocol | S | Actual coordination operations and savings |
+| A | Governor | D | Paid-depth bound; physical transition bill still supplied |
+| B | Capacity | N | Metadata floors / cell conversion; physical record/grid occupation named |
+| B | Map | N | Fresh reference minus actual sharing; parent ownership named |
+| B | Margin | N | Robust record correction under W/R and pricing admissions |
+| B | Toll | S | Read/access execution and price |
+| B | Protocol | S | Distribution and refresh coordination execution |
+| B | Governor | S | Physical colour isolation / record-update restriction open |
+| C | Capacity | N | M=B under zero reserve/readouts/admissibility; exclusive mass booking named |
+| C | Map | S | Physical impedance/record/correction map |
+| C | Margin | N | Available reserve and unused funding; retention-reserve link is new and named |
+| C | Toll | N | Reflected-load series; event load, price, legs and cadence named |
+| C | Protocol | N | Coherent bounce sum and supplied coordination/savings price; no compulsory bill derived |
+| C | Governor | D | y<=1 and passive gain bound; physical transition bill still supplied |
+
+Under the proposed budget-level organizing reading, the remaining up-type
+HELD-tier skip is charm versus strange. The tier-3 label is tested as budget
+saturation, not a top volume cone. Sector-to-branch, generation and conjugate
+identifications remain open; the declared tier sets choose none of them.

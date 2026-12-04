@@ -5,9 +5,17 @@ import PMConstants.CarrierDirectionRegister
 
 /-! **Tier ledger.**
 
-The four declared tier labels are 0 through 3. The named `TierLadder` premise
-organizes their leading Capacity by held one-period cones. Their counts agree
-with `Delta^n` through tier 2; neither tier-3 cone is `Delta^3`.
+The four declared tier labels are 0 through 3. The lower held levels 0, 1, 2
+use point, worldline and one-spatial-dimensional cone geometry under the named
+occupation/price premise. Tier 3 is the BUDGET LEVEL (interface saturation),
+not a held-cone count: LeadingSlots.zero_reserve_mass proves M=B from the
+admissible zero-reserve interface and mass readouts. No particle identification
+or absence of occupied geometry follows from that composition.
+
+The existing `TierLadder` all-cone predicate is retained as a HYPOTHETICAL
+geometric audit, including its rejected tier-3 extension. Its lower-tier
+consequences remain conditional; it is not the physical premise of the
+saturated budget branch. Neither two-spatial-dimensional cone equals Delta^3.
 The declared [Premise] ledger assigns each base protocol a subset:
 
 ```
@@ -142,17 +150,18 @@ theorem tier_count_two (shape : Shape) : tierConeCount shape t2=(cone shape 1 De
 theorem tier_count_three (shape : Shape) : tierConeCount shape t3=(cone shape 2 Delta).card := by
  simpa only [t3] using tier_count_succ shape 2 (by decide +kernel)
 
-/-- [Named premise, F2] A tier's leading Capacity account holds its full
+/-- [Hypothetical all-cone audit, F2] A tier's leading Capacity account holds its full
 one-period (tier-1)-spatial-dimensional cone, at one event price per held event.
 Tier zero instead holds one event. This is not the full corrected ledger and
-not a derivation of physical occupation or of the event-to-rest-phase bridge. -/
+not a derivation of physical occupation or of the event-to-rest-phase bridge.
+Do not apply its tier-3 cone clause to the saturated budget-level reading. -/
 def TierLadder (shape : Shape) (capacity : Tier → ℝ) : Prop :=
  ∀ tier, capacity tier=(tierConeCount shape tier : ℝ)*OccupancyCost.cost {events := 1}
 
 /-!
 ## Leading Capacity table (declared multiplicities)
 
-| Particle | Tier | Multiplicity | Cone count | Leading target | Full ledger |
+| Particle | Tier | Multiplicity | Cone count | Declared leading expression | Full ledger |
 | --- | --- | --- | --- | --- | --- |
 | e | 0 | 1 (unit) | 1 | 1 | one event |
 | mu | 1 | sigma (direction register) | Delta | sigma*Delta | Lepton.muon |
@@ -162,13 +171,17 @@ def TierLadder (shape : Shape) (capacity : Tier → ℝ) : Prop :=
 | s | 1 | D/eta | Delta | D*Delta/eta | Quark.strange |
 | c | 2 | D/(eta*(sigma-chi)) | Delta^2 | D*Delta^2/(eta*(sigma-chi)) | Quark.charm |
 | b | 2 | D/eta | Delta^2 | D*Delta^2/eta | Quark.bottom |
-| t | 3 | D | diamond or box (neither Delta^3) | legacy D*Delta^3 DOES NOT FOLLOW | Quark.top |
+| t | 3 (declared label) | D (declared) | budget level needs no cone; old all-cone audit below | declared D*Delta^3 unchanged; B is a conditional budget readout | Quark.top |
 
 Full ledger names above are in SpeciesFootprints. Eta overhead and charm
 colour dilution remain declared factors. Data-over-leading ratios belong only
 to tools/diagnostics/tier_ladder, not to the Lean model or this premise.
-Capacity's organizing powers Delta^n agree through tier 2; the tier-3/up-type
-mismatch is retained. Map/Protocol/Toll/Margin corrections are later work.
+Capacity's held organizing powers Delta^n agree through tier 2. The physical
+tier-3 reading is interface budget B under the named conditions, not a volume
+replacement selected from this declared table. The old cone mismatch remains
+a conditional audit. Within this organizing reading the remaining up-type
+held-tier skip question is charm versus strange. That identification and all
+multiplicities remain open; this table is not a derivation target.
 -/
 
 /-- Consequences of the named premise, with no per-particle corrections. -/
@@ -225,6 +238,8 @@ theorem tier_three_formulas :
  rw [tier_count_three .diamond,tier_count_three .box]
  exact ⟨cone_diamond_two Delta,cone_box_two Delta⟩
 
+/-- Consequence of the hypothetical ALL-CONE extension, not the tier-3
+budget-level reading. -/
 theorem leading_three {shape : Shape} {capacity : Tier → ℝ} (h : TierLadder shape capacity) :
  capacity t3= if shape=.diamond then (53019:ℝ) else 105995 := by
  have hc := h t3
@@ -237,7 +252,8 @@ theorem leading_three {shape : Shape} {capacity : Tier → ℝ} (h : TierLadder 
 
 /-- Tier three fails both the plain Delta^3 count and the legacy D*Delta^3
 volume. D copies of either two-dimensional cone also fail the legacy volume.
-The up-family skip {0,2,3} and conjugate-link question remain open. -/
+The all-cone extension is not the saturated tier-3 reading. The remaining
+held-tier skip (charm versus strange) and conjugate-link mechanism stay open. -/
 theorem top_ladder_mismatch {shape : Shape} {capacity : Tier → ℝ} (h : TierLadder shape capacity) :
  capacity t3≠(Delta:ℝ)^3 ∧ capacity t3≠SpeciesFootprints.Quark.anchorVolume ∧
  (D:ℝ)*capacity t3≠SpeciesFootprints.Quark.anchorVolume := by

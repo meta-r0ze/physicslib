@@ -1,8 +1,9 @@
 # PMElementaryParticles — open work
 
-1. Assembly round next: supply A/B/C executions in SectorLedger's event-source slots, then make the single comparison in tools/e8p. Keep unknowns symbolic; do not search for values or set missing mechanisms to zero.
-2. Close the physical currency admissions: occupied held cone and mode, common tick/refresh clock, event-priced primitive executions, W/R and reference maintenance, optional VEV-to-event budget calibration, actual sharing and disjoint ownership. The conversion algebra does not prove those admissions.
-3. Derive B colour isolation and test the conjugate-interface mechanism. No existing substrate reflection forces ConjugateTierTest. Preserve the real-conjugation distinction; a multiplicative factor cannot lift an Economy kernel.
+1. Derive the parent-fixed hop labels and the physical cone/record-to-displacement support map. The current template admits different lepton/colour k tables; do not select one from declared multiplicities. Admit the tier-3 budget branch and the reserve-to-retained-Margin link, or derive their physical mechanism.
+2. Assembly round next: supply A/B/C executions in SectorLedger's event-source slots, then make the single comparison in tools/e8p. Keep unknowns symbolic; do not search for values or set missing mechanisms to zero.
+3. Close the physical currency admissions: occupied held cone and mode, common tick/refresh clock, event-priced primitive executions, W/R and reference maintenance, optional VEV-to-event budget calibration, actual sharing and disjoint ownership. The conversion algebra does not prove those admissions.
+4. Derive B colour isolation and test the conjugate-interface mechanism. No existing substrate reflection forces ConjugateTierTest. Preserve the real-conjugation distinction; a multiplicative factor cannot lift an Economy kernel.
 
 ## Subsystem C physical inputs still open
 
@@ -10,16 +11,16 @@
 - Derive offered Margin funding after committed, retention-weighted record repair. Supply the full repeated-handling budget rather than applying a first-pass reflected-load bound to the entire series.
 - Derive propagation phase, round-trip duration, finite-refresh truncation/cadence, amplitude retention, coherent return factor, first reflected-load price, geometric return/price ratio and physical leg count. A causalCoupling identification is named, not a theorem that amplitudes, squared reflections, prices and legs are identical.
 - Derive the matrix scattering/impedance map for the graded two-wall Hamiltonian and test the detuning-cost versus detuning-amplitude readout. Do not infer product suppression from small interface transmissions; the resonant family refutes it.
-- Test whether scalar-link charge conjugation induces one impedance-orientation reversal. SectorLinks fixes charges only; real complex conjugation does not negate reflection. Keep the up-type skip and generation map open.
+- Test whether scalar-link charge conjugation induces one impedance-orientation reversal. SectorLinks fixes charges only; real complex conjugation does not negate reflection. Keep the charm-versus-strange held-tier skip, budget-branch and generation maps open.
 - Derive actual coherence work, removed baseline transitions and their price. Coherent summation alone supplies no Protocol saving or compulsory cost. Admit any remaining Governor transition/gain execution before assembly.
 
 ## Capacity application inputs still open
 
 - Derive the physical one-refresh workload, per-worker interface overhead and tick-level service schedule; identify workers with independent additive phase lines. The ceiling count is a necessary aggregate bound, not a schedule.
-- Derive TierLadder's occupied-cone and unit-pricing premise, variable multiplicities, cone shape and held-event/work/phase bridge. Register counts alone do not select physical occupation.
+- Derive lower-tier held-cone occupation, incremental label supports and unit pricing. Treat tier 3 as the conditional saturated budget reading, not the hypothetical all-cone extension. Supply exclusive A/C primitive ownership and its correct mass/baseline readout; register counts alone do not select physical occupation.
 - Derive the branch budget and uniform positive per-paid-tier floor in one resource currency. Admit or derive the VEV-scale-to-budget conversion before using the general link-budget or zero-reserve corollary; determine the actual paid-level/tier-label convention.
 - Derive the physical mode and unit calibration for the common event currency without changing the fixed workload/deadline to evade the Capacity inequality.
-- Derive the up-type tier/geometry and conjugate-link relation from the mechanism; defer all formula and data comparisons until assembly.
+- Derive the charm-versus-strange held-tier skip and conjugate-link relation, and the physical admission of any saturated budget-level sector; defer all formula and data comparisons until assembly.
 
 ## Subsystem B colour-record inputs still open
 
