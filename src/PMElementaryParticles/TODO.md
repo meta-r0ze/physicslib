@@ -1,11 +1,13 @@
 # PMElementaryParticles — open work
 
-1. Derive corrections from executions: physical node legs L (unit included or excluded), W/R, retention weight w, clock/price maps and disjoint primitive ownership. Keep eta/payload conversion separate from the raw cone provision.
-2. Derive the charm shift / conjugate-link mechanism and zero-reserve admission where claimed. Positive reserve alone permits matching; it does not select a smaller mass.
-3. Derive the physical generation-to-family and generation-to-cone ordering. Admit or derive GenerationSharesCone as a floor; do not replace it by equality for saturated records.
-4. Derive confinement, boundary/frame ownership, LocalizationByBoundary, coordinate-site service pricing and the physical occupied record. Keep parent clock/history availability and SupportedDisplaceable / TierPersistence explicit. Separate single-site reference storage from distributed regulation.
-5. Select nested accounting from actual execution and parent funding. A positive unaccompanied credit is incompatible with the uncredited mass floor; derive any compensating provision or full-account interpretation before selecting it.
-6. Assemble the full event ledger only after these inputs are fixed, then perform the single comparison in tools/e8p. Do not use a declared multiplier or target amount to choose an identification.
+1. Derive Margin W/R and the actual retained correction execution, price, incident/event load P, and retention-law applicability. Check full Toll draw against its reserve; finite survival is never an exact zero. Admit physical budget-level and weak-only records before assigning the rate bounds to them.
+2. Derive Protocol spin lag from actual coordination/removed transitions, clocks and prices. Do not infer a bill from coherent amplitudes or from a spin identity alone.
+3. Derive the charm shift / conjugate-link mechanism. Positive reserve alone permits matching; it does not select a smaller mass.
+4. Derive the physical generation-to-family and generation-to-cone ordering; preserve GenerationSharesCone as a floor, not an equality at saturation.
+5. Derive confinement, boundary/frame ownership, locality, coordinate-site service occupation, and physical ChannelIsIdentity restoration support. Fix the physical channel indexing, primitive reflection ownership and cadence; bare identity and equal leg counts do not fix these.
+6. Resolve unit normalization before assembly: a common primitive-to-electron exchange or an explicit Toll-included decomposition, versus a physical tier-zero coupling exemption. Keep the all-tier seven-leg contract and already-normalized event currency consistent; do not select by a target value.
+7. Derive retention w from admitted decay channels at the actual mass (including daughters/radiative and channel factors as needed), rather than evaluating only at B. Preserve weighted storage and disjoint reserve/Toll funding.
+8. Assemble after these execution and unit inputs are fixed, then make the single comparison in tools/e8p. Keep eta/payload conversion separate from the raw floor; positive unaccompanied credits cannot lower the whole mass below it.
 
 ## Subsystem C physical inputs still open
 

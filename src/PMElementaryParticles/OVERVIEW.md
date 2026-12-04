@@ -1301,7 +1301,7 @@ bill. In particular a proved Governor bound prices no Governor transitions.
 | C | Capacity | N | M=B under zero reserve/readouts/admissibility; exclusive mass booking named |
 | C | Map | S | Physical impedance/record/correction map |
 | C | Margin | N | Available reserve and unused funding; retention-reserve link is new and named |
-| C | Toll | N | Reflected-load series; event load, price, legs and cadence named |
+| C | Toll | N | CorrectionsToll fills the reflected-load event slot: seven legs under ChannelIsIdentity's full non-channel template, a=causalCoupling under SubstrateLegIdentification. Load, physical applicability, cadence and primitive ownership/funding remain named |
 | C | Protocol | N | Coherent bounce sum and supplied coordination/savings price; no compulsory bill derived |
 | C | Governor | D | y<=1 and passive gain bound; physical transition bill still supplied |
 
@@ -1663,3 +1663,98 @@ leg count or Toll price.
 `other_slots_supplied` preserves the other seventeen entries. A stays
 **derived under named input**: locality, boundary/frame ownership, unit service,
 occupation/currency and generation-cone admission still require mechanisms.
+
+
+## Corrections I: rates, coupling legs and the event unit
+
+The `Corrections` module and its Weak/Toll/Unit companions add no measured
+inputs and compare no declared particle ledger. Standard decay formulas enter
+through named rate laws, with the existing PM allocation formulas as inputs.
+
+| Correction / issue | Mechanism and proved result | Named / open input |
+| --- | --- | --- |
+| Refresh duration | Natural-unit phase law u*T=1 gives T=1/u; one refresh phase event has canonical cost one | `NaturalRefresh`: physical phase-clock/unit calibration, no clock in seconds derived |
+| Retention | `RefreshRetention`: w=exp(-Gamma); finite Gamma gives w>0 | Exponential survival model, Gamma in event units |
+| Above-threshold weak channel | Width strictly increases above M; Gamma(M+20000)>=50; all larger masses have w<=exp(-50) | `TwoBodyWeakWidth`: one massless daughter plus vector M, with PM fermi and wMassSquared at unit mass |
+| Budget-point rate test | Gamma(B)>=3000; w<=exp(-3000) | Named rate law and the same B=vevRatio/sqrt(2) event calibration; physical budget-level record still requires admission |
+| Approximate saturation | reserve/P<=exp(-c)*refreshCost/P and 0<=B-M<=B*reserve/P<=B*exp(-c)*refreshCost/P | ReserveMarginIdentification, nonnegative correction cost, positive incident load, admissibility and MassConsistency |
+| Weak-only record | Gamma<=eps gives w>=exp(-eps) | No rate assigned and no binary retained-cell rule |
+| C Toll | Per-unit carried load T=7a/(1-a); total P*T; fixed point T=7a+a*T | ChannelIsIdentity full template, SubstrateLegIdentification, event load and primitive ownership |
+| Nested account | Floor iff mass=provision+nonnegative correction | Full-regulation floor admission; a bare positive credit cannot lower the whole mass below it |
+
+### Retention, finite rates and funding
+
+`CorrectionsWeak.profile_derivative` proves the requested derivative
+3*(m^6+M^4*m^2-2*M^6)/m^4, positive for M>=0 and m>M. Certified rational
+bounds on the canonical alpha, PM VEV, pi and square roots prove the two rate
+thresholds. No experimental mass or width is used. The massless-daughter law
+is named and only asserted above threshold. The small massive-daughter
+estimate appears only as a diagnostic note under an additional named rate
+law, and is not a certified input to any retention theorem.
+
+`approximate_saturation` never sets a finite survival weight to zero. Its
+budget specialization is a rate evaluation at B, not a proof of existence or
+uniqueness of a self-consistent physical mass. For an actual mass below B the
+rate must be evaluated at that mass; `threshold_retention` gives the uniform
+exp(-50) bound when its threshold holds. A physical top identification is still
+input. Weak-only records receive a lower retention bound, without a chosen rate.
+
+Toll and reserve cannot silently use the same money twice. If C's full Toll
+is drawn from the SAME retained reserve for incident load P,
+`toll_reserve_constraint` requires
+
+    7a/(1-a) <= exp(-c) * refreshCost / P.
+
+Thus exponentially small retention does not excuse an already admitted
+positive Toll. Actual load/funding and correction cost must satisfy this
+constraint, or the purported same-reserve identification fails. Existing
+MassInterfaceLedger prices the paid draw and UNUSED reserve separately.
+
+### Seven coupling legs and the scalar's full template
+
+`ChannelIsIdentity` fixes a supplied record/channel indexing convention and
+its identity along the hop. It also explicitly identifies the coupling repair
+set with all wire and boundary template values. Under that contract,
+`fermion_legs` gives L=sigma+chi=7 for every tier. Bare identity alone permits
+a completely constant hop (`bare_identity_not_leg_count`); it does not derive
+full displacement or repair support. The seven-leg result is conditional on
+the admitted restoration template, not on an identity count alone.
+
+`scalar_fermion_consistency` proves nu+(sigma+chi)=23=label_count; Catalogue's
+existing channels_per_generation certifies the sixteen identity channels.
+This does NOT delete scalar channel labels or prove zero channel deviation
+on the link: `channel_link_deviation` exhibits a channel deviation of one.
+
+`ReflectionOwnership` interprets SectorLedger's named ownership Prop using
+actual disjoint A/C primitive execution sets and puts reflection in C.
+`assembly_A_booking_double_spends` forbids charging those SAME primitives to
+A as well. A regulated-coordinate probe is not itself an identity map; equal
+counts can describe disjoint operations. The physical interpretation remains
+named rather than inferred from an opaque Prop or a numerical coincidence.
+
+`fillCToll` fills only C Toll via the existing reflected-load event currency.
+`other_slots_preserved` retains every other supplied slot, including A's
+localized Capacity floor. C Toll remains N in the eighteen-slot mechanism
+scoreboard; the totals stay 2 D, 10 N and 6 S. Load P and the remaining
+Margin/Protocol bills are not silently set to zero.
+
+### Unit normalization before assembly
+
+OccupancyCost.cost_oneEvent=1 fixes the currency; the physical electron's
+microscopic decomposition is still a named unit calibration. With a provision
+ALREADY equal to one canonical event, adding positive Toll makes more than one
+event (`extra_toll_conflicts_with_unit`). Two readings remain conditional:
+
+| Reading | Consistency requirement | What is not forced |
+| --- | --- | --- |
+| A: electron's total defines the unit | Raw-to-event exchange q=1/(1+T_e), giving m_f=(provision_f+T_f)/(1+T_e) | The raw entries cannot simultaneously be those same already-normalized event entries. Derive a common primitive calibration or a unit decomposition that includes Toll; transform all dimensional inputs consistently |
+| B: no tier-zero coupling legs | `TierZeroNoCoupling`, or a separately justified execution exception | Contradicts the same all-tier ChannelIsIdentity contract if that coupling is required at zero. Neither currency nor tier label derives the exemption |
+
+`ratio_reading` proves A's algebra under `ElectronNormalization`.
+`no_zero_leg_exception_under_identity` gives B's conflict with the all-tier
+contract. `currency_does_not_choose_exemption` witnesses both occupancy policies
+with the same phase/event conversion. `included_toll_requires_split` states
+that a unit already including Toll needs a remaining provision 1-T_e.
+No rescaling, compensating saving or tier-zero exception is selected by data
+or a target ledger. This physical unit/execution decision is required before
+assembly; neither reading follows from OccupancyCost alone.

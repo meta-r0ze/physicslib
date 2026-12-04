@@ -60,3 +60,10 @@ supports and boundary-free D-axis records use the whole cone. The generation
 cone is a named mass floor, compatible with a larger saturated budget. Reference
 storage stays single-cell; the physical family map, credits and leg counts remain
 open. No particle data or declared ledger targets are used.
+
+`Corrections` adds named weak-width and survival laws with PM-derived inputs,
+certified retention bounds and finite-weight saturation errors. `CorrectionsToll`
+counts seven coupling legs under the explicit identity/restoration template and
+books reflection in C under named primitive ownership. `CorrectionsUnit` records
+the still-open raw-to-electron calibration or tier-zero execution exemption;
+adding a positive Toll to an already complete unit needs that resolution.
