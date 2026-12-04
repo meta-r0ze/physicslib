@@ -1286,7 +1286,7 @@ bill. In particular a proved Governor bound prices no Governor transitions.
 
 | Subsystem | Pillar | Status | Proved / remaining input |
 | --- | --- | --- | --- |
-| A | Capacity | N | New-label count times held events; parent, support map, occupation, price and branch named |
+| A | Capacity | N | SupportDimension excludes chi at tier 1; SupportIsolation fills admitted support counts. Earliest/full occupation, parent, clock, event price and branch remain named |
 | A | Map | N | Actual parent sharing saves reference cost; identities and execution named |
 | A | Margin | N | W/R correction under named disturbance, viability, gain/clock/price contracts |
 | A | Toll | S | Access/interface transition execution and price |
@@ -1297,7 +1297,7 @@ bill. In particular a proved Governor bound prices no Governor transitions.
 | B | Margin | N | Robust record correction under W/R and pricing admissions |
 | B | Toll | S | Read/access execution and price |
 | B | Protocol | S | Distribution and refresh coordination execution |
-| B | Governor | S | Physical colour isolation / record-update restriction open |
+| B | Governor | S | IsolatedColourPremise remains supplied; boundary ownership is an additional identification, not derived confinement |
 | C | Capacity | N | M=B under zero reserve/readouts/admissibility; exclusive mass booking named |
 | C | Map | S | Physical impedance/record/correction map |
 | C | Margin | N | Available reserve and unused funding; retention-reserve link is new and named |
@@ -1309,3 +1309,122 @@ Under the proposed budget-level organizing reading, the remaining up-type
 HELD-tier skip is charm versus strange. The tier-3 label is tested as budget
 saturation, not a top volume cone. Sector-to-branch, generation and conjugate
 identifications remain open; the declared tier sets choose none of them.
+
+
+## Support dimension and isolation: Round 7 test
+
+The new `SupportDimension` and `SupportIsolation` modules test whether geometric
+typing closes the leading-slot choices. **It excludes the swapped boundary-first
+example, but does not fix the lepton row or colour multiplier.** No declared
+TierLedger multiplicity is used in a proof or selected as an output target.
+
+| Coordinate / account | Existing value proof | Named support dimension | Tier consequence of the upper-bound rule |
+| --- | --- | --- | --- |
+| Held count / unit event | `unit_price`, OccupancyCost.cost_oneEvent; `family_counts` | 0 | May occur from tier 0; not a new RegulatoryLabels hop coordinate |
+| Channel values | Existing RegulatoryLabels channelLabels | 0, parent-fixed reading named | Parent action is still named, not forced by counting |
+| Isolated-defect configuration (wire family) | `geometric_values`: sigma=configDim(D,q)=(D-q)+2 | 1 | Forbidden below tier 1; occupation at tier 1 is not forced |
+| Own closed boundary (boundary family) | boundary_sphere / euler_eq_two_iff; chi is the sphere Euler characteristic | 2, and a supplied closed-surface witness | Forbidden at tier 1; may be delayed beyond tier 2 |
+
+`geometric_values` reuses one_time and boundary_sphere. The signature and
+boundary postulates remain premises of those geometric equalities.
+`SupportTyping` names the 0/1/2 support dimensions. It does not follow merely
+from finite register cardinalities. The existing RegulatoryLabels sum has
+channel, wire and boundary labels only; a held unit is represented separately,
+not silently inserted into that hop space.
+
+`SupportRule` is the requested GENERAL necessary condition: an admitted
+coordinate needs support dimension no greater than the held-object dimension;
+an Euler coordinate also needs a supplied ClosedSurface. A cone's spatial-plus-
+time dimension is a separate `ConeDimensionIdentification`: CausalCones counts
+lattice events and has no surface complex or topological dimension field.
+No actual cone-to-surface realization is derived from the count.
+
+### What the support rule does and does not select
+
+`chi_not_tier_one` proves exclusion at tier 1. `swapped_violates` applies it to
+LeadingMultiplicity.boundaryThenWire, ruling out that earlier countermodel.
+Fresh counts remove all parent and earlier labels; histories are nested.
+Even granting a unit at zero, a closed surface when allowed and the SAME
+complete final coordinate set, `examples_obey_support` and `support_not_unique`
+prove both examples below valid; `uniqueness_refuted` states the resulting
+formal refutation of a forced row:
+
+| Unselected example | New counts at tiers 0,1,2 | Support test |
+| --- | --- | --- |
+| earliest | 1, sigma, chi | Passes |
+| delayed | 1, 0, sigma+chi | Passes; configuration is delayed to tier 2 |
+| lateBoundary | 1, sigma, 0, chi at tiers 0..3 | Passes; a positive new boundary count remains at tier 3 |
+
+Thus nesting and support dimension <= d do not force exact dimension d,
+nonzero displacement, every coordinate value, or first-eligible occupation.
+`not_forced_end_at_two` refutes termination from these premises. A rule requiring
+actual first-eligible, full occupation would be NEW dynamic input; it is not
+assumed to recover a desired row. The tier-3 budget reading of LeadingSlots
+remains a conditional alternative, not a topological successor theorem. The
+hop register contains no next-volume invariant that selects this transition.
+
+`time_excluded` proves configDim already removes q=1 before adding the boundary
+configuration. `ParentClockIdentification` separately names equality of a
+lepton record's clock map and the parent's. The integer equality alone proves
+neither this physical clock admission nor a correction/event price.
+
+### Isolation is not boundary ownership
+
+Catalogue.IsolatedColourPremise constrains the supplied isolated-persistent
+predicate to singlets. `coloured_not_isolated` proves its actual contrapositive.
+BoundaryPostulate is a predicate on a ClosedSurface; it contains no object,
+isolation predicate or boundary-ownership map. Applying it to isolated defects
+is a forward physical reading, not its converse.
+
+`isolation_does_not_forbid_surface` exhibits the gap: the catalogue premise can
+hold while a non-singlet is supplied with a spherical, postulate-satisfying
+surface. To infer no OWN surface requires the explicit
+`BoundaryOwnershipIdentification` (only isolated-persistent objects own one).
+To exclude a record's Euler contribution additionally requires
+`EulerOwnershipIdentification` (that record's Euler support belongs to its
+own boundary). Under both, `colour_no_owned_boundary` and `colour_no_chi` prove
+the requested exclusions. `ConfigurationExtensionIdentification` likewise
+links an abstract boundary extension to ownership; `colour_no_boundary_extension`
+then excludes it conditionally. No two specific Fin-5 labels are identified
+as the +2 extension by the existing hop register.
+
+These links are admissions, not a derivation of confinement. No catalogue
+premise is removed, and no coloured-channel persistence or hadron filter is
+changed.
+
+### Own cadence and the colour count
+
+`ColourCadenceIdentification` names a clock on the existing D x Delta grid
+and the ColourRecord reference cell. Its physical independence from the
+parent clock is still an interpretation. The four-row mixture and one-cell
+storage count are reused unchanged; a single trajectory has different
+availability, as already proved in AvailabilityAudit.
+
+`row_service_card` counts D opportunities if ONE service per row is supplied.
+`cadence_not_count` keeps the same grid clock, reference and four-row mixture
+while exhibiting one or D service events. These are countermodels for an
+unspecified service law, not proposed physical carrier executions. Neither
+availability nor own cadence identifies these events with fresh displacement
+coordinates, fixes which rows are serviced or supplies their price. Thus
+k(colour,n)=D and its tier independence are **underdetermined**. The missing
+object is a counted, tier-indexed, parent-relative colour record execution,
+including its row/action map and ownership. No rate, retention cutoff or
+numeric multiplier is chosen.
+
+### Consequences and Capacity slot
+
+| Requested consequence | Formal result / missing input |
+| --- | --- |
+| Neutrino row equals electron row | `same_lepton_rows` under SameLeptonRecordIdentification; `equal_rows_not_forced` shows the support rule alone does not give it |
+| No colour chi term | `colour_no_chi`, conditional on supplied confinement, boundary ownership and record-to-own-boundary links |
+| No +2 colour boundary configuration | Conditional `colour_no_boundary_extension`; the actual wire-label decomposition is not supplied |
+| Lepton held ladder ends at tier 2 | Not forced; `not_forced_end_at_two` is a counterexample. First-eligible full occupation and the budget-branch map are missing |
+| A Capacity | `capacity_identified` / `A_slot_value`: admitted fresh count times supplied held events in canonical event units |
+
+`fillA` reuses LeadingSlots' exclusive held-execution placement; the other
+entries, baseline and physical ownership remain supplied. It does not choose
+which support example is a particle record. The eighteen-slot scoreboard
+above is updated in place: A Capacity stays N (derived under named input),
+with no new slot promoted to unconditional derivation. The status counts stay
+2 derived mechanisms, 10 conditional mechanisms and 6 supplied mechanisms;
+none of these counts fixes a physical event bill.

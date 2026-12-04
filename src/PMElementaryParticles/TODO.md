@@ -1,9 +1,10 @@
 # PMElementaryParticles — open work
 
-1. Derive the parent-fixed hop labels and the physical cone/record-to-displacement support map. The current template admits different lepton/colour k tables; do not select one from declared multiplicities. Admit the tier-3 budget branch and the reserve-to-retained-Margin link, or derive their physical mechanism.
-2. Assembly round next: supply A/B/C executions in SectorLedger's event-source slots, then make the single comparison in tools/e8p. Keep unknowns symbolic; do not search for values or set missing mechanisms to zero.
-3. Close the physical currency admissions: occupied held cone and mode, common tick/refresh clock, event-priced primitive executions, W/R and reference maintenance, optional VEV-to-event budget calibration, actual sharing and disjoint ownership. The conversion algebra does not prove those admissions.
-4. Derive B colour isolation and test the conjugate-interface mechanism. No existing substrate reflection forces ConjugateTierTest. Preserve the real-conjugation distinction; a multiplicative factor cannot lift an Economy kernel.
+1. Derive the actual first-eligible/full occupation and displacement law. SupportTyping plus SupportRule excludes chi at tier 1 but permits delayed configuration and boundary support. Fix the parent action and cone/record-to-support realization without selecting declared multiplicities; prove or refute equality of the two lepton records.
+2. Close the confinement and boundary-ownership gap: IsolatedColourPremise alone supplies no own-boundary map. Derive the ownership and record-to-own-boundary links before claiming no colour chi or boundary configuration. Derive a counted, tier-indexed colour cadence/row service law before claiming k=D or tier independence.
+3. Derive the charm dilution/held-tier shift and any physical budget-level sector admission; retain the conjugate-link test and mass/baseline ownership obligations. No first-eligible law or tier termination is selected by register dimensions alone.
+4. Supply W/R, physical node legs L and retained weight w from executions. Preserve the clock, expected-versus-pathwise distinction, event prices and disjoint primitive ownership. Retention remains a weight.
+5. Assembly round: supply A/B/C executions and their open inputs in SectorLedger, then make the single comparison in tools/e8p. Do not set missing mechanisms to zero or search for matching values.
 
 ## Subsystem C physical inputs still open
 

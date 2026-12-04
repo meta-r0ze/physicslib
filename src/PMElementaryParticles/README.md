@@ -39,3 +39,10 @@ new parent-unfixed hop labels, but the parent and cone-to-hop map remain
 named. Two equally consistent maps give different counts; no declared
 particle multiplier is used to select one. Leading A/C booking is exclusive
 when both readouts describe the same mass.
+
+`SupportDimension` tests named geometric support typing. It excludes a boundary
+increment at tier 1, but delayed configurations and boundaries still obey the
+rule: no unique row or terminal held tier follows. `SupportIsolation` separates
+the catalogue's confinement premise from boundary ownership and grid cadence
+from counted execution. The A Capacity slot remains conditional on an actual
+record displacement/occupation law; no declared multiplier is selected.
