@@ -1,5 +1,6 @@
 import PMElementaryParticles.EPLabelGen
 import PMKAutomaton.ClockSymmetry
+import PersistenceMechanics.BranchPricing
 
 /-!
 # The mass hop: the one generation-dependent step
@@ -13,7 +14,7 @@ right-handed partner does change the key: the two sit in different classes.
 carriers (right minus left) of generation `g`, sign `s`. They are exactly the roots that
 carry a left packet to a right packet (`hop_moves_packets`).
 
-| EP placed index | Hop key | Clock readings (s = 1) | In-phase hops per sign | Mean advance |
+| EP placed index | Hop key | Clock readings (s = 1, charged lepton) | In-phase hops per sign | Mean advance |
 | --- | --- | --- | --- | --- |
 | 0 | (0,1), clock | 0, 1 x6, 2 | 1 | 1 |
 | 1 | (1,0), reference | 0 x4, 1 x4 | 4 | 1/2 |
@@ -23,7 +24,13 @@ The hop key is EP's placed generation key (PMFlavor OVERVIEW). The in-phase hops
 both signs are 2, 8, 0: the silent-root counts of `GenerationClock.silent_tier_square`.
 Those counts are mass-hop facts. Each left packet has four hops (`hops_per_packet`). Only
 the reference generation has a rest packet, one whose four hops all stay in phase
-(`rest_packet_iff`, `in_phase_per_packet`). These are finite lattice facts; no rate, price or held
+(`rest_packet_iff`, `in_phase_per_packet`). Sign 0 (T3 = +1/2) and sign 1 (T3 = -1/2) have
+antipodal links (`isospin_links_antipodal`), so both have the same phase statistics.
+On a forward-only clock the reference generation's link always closes within a tick, the
+clock generation's has long and closing branches, the third generation's has only long ones
+(`long_round_trips`, `closing_pattern`). With per-tick firing and
+`PersistenceMechanics.BranchPricing`, this prices the three as none, at most `Delta` and at
+least `42 * Delta` counts per refresh (`refresh_pricing`). These are finite lattice facts; no rate, price or held
 region is selected here.
 -/
 namespace PMFermionConstants.MassHop
@@ -101,5 +108,61 @@ theorem rest_packet_iff : ∀ g s,
     ((packets g (leptonL s)).any fun p => (hopsFrom g s p).all fun r => clockReading r = 0) =
       decide (g = 1) := by
   decide +kernel
+
+/-- **The two isospin links are antipodal.** Sign 0 (T3 = +1/2: the neutrino, and the
+up quark on the colour axes) and sign 1 (T3 = -1/2: the electron, the down quark) have
+hop roots that are exact negatives: the same root lines, opposite orientation. This is
+`PMConstants.SectorLinks.hops` = (h, -h, -h, h) on the actual roots. -/
+theorem isospin_links_antipodal : ∀ g,
+    (hopRoots g 1).Perm ((hopRoots g 0).map fun r => -r) := by
+  decide +kernel
+
+/-- Return hops from a right packet `P` back to some left packet (charged-lepton sign). -/
+def returnsFrom (g : Fin 3) (P : V) : List V :=
+  (hopRoots g 1).filter fun r => P - r ∈ packets g (leptonL 1)
+
+/-- Shortest forward-clock round trip after the forward hop `r`: the forward reading plus
+the return reading, each taken in `0..42` (the clock only advances). -/
+def bestReturn (g : Fin 3) (p r : V) : ℕ :=
+  ((returnsFrom g (p + r)).map fun r' =>
+    (clockReading r).val + (-clockReading r').val).foldr min 99
+
+/-- Forward branches from a left packet whose shortest round trip takes most of a refresh. -/
+def longBranches (g : Fin 3) (p : V) : ℕ :=
+  (hopsFrom g 1 p).countP fun r => 42 ≤ bestReturn g p r
+
+/-- **None, some, all.** On a forward-only clock, the reference generation's mass link
+always closes within one tick; the clock generation has some branches (1 or 3 of 4) that
+need most of a refresh to close; the third generation needs most of a refresh on every
+branch. -/
+theorem long_round_trips :
+    ((packets 1 (leptonL 1)).map (longBranches 1)).Perm [0, 0, 0, 0, 0, 0, 0, 0] ∧
+    ((packets 0 (leptonL 1)).map (longBranches 0)).Perm [1, 1, 1, 1, 3, 3, 3, 3] ∧
+    ((packets 2 (leptonL 1)).map (longBranches 2)).Perm [4, 4, 4, 4, 4, 4, 4, 4] := by
+  decide +kernel
+
+/-- **Closing pattern by generation.** The reference generation has no long branch;
+every packet of the clock generation has a long branch and a closing one; every branch of
+the third generation is long and needs at least 42 ticks to close. -/
+theorem closing_pattern :
+    (∀ p ∈ packets 1 (leptonL 1), longBranches 1 p = 0) ∧
+    (∀ p ∈ packets 0 (leptonL 1),
+      0 < longBranches 0 p ∧ longBranches 0 p < (hopsFrom 0 1 p).length) ∧
+    (∀ p ∈ packets 2 (leptonL 1),
+      longBranches 2 p = (hopsFrom 2 1 p).length ∧ ∀ r ∈ hopsFrom 2 1 p, 42 ≤ bestReturn 2 p r) := by
+  decide +kernel
+
+/-- **Least admissible pricing per refresh** (`PersistenceMechanics.BranchPricing`).
+With the link firing every tick (`PMAction.MassCurrency.energy_events` sums per-tick
+phases) and one long branch per tick: when a closing branch exists (clock generation)
+Economy drops each long branch, at most `Delta` counts per refresh; when none exists
+(third generation) each is carried for its lifetime `L >= 42`, at least `42 * Delta`. -/
+theorem refresh_pricing (L : ℕ) (hL : 42 ≤ L) :
+    (∑ _t ∈ Finset.range PMSubstrate.E8Values.Delta,
+      PersistenceMechanics.BranchPricing.leastCost true 1 L) = PMSubstrate.E8Values.Delta ∧
+    42 * PMSubstrate.E8Values.Delta ≤ ∑ _t ∈ Finset.range PMSubstrate.E8Values.Delta,
+      PersistenceMechanics.BranchPricing.leastCost false 1 L := by
+  obtain ⟨h1, h2⟩ := PersistenceMechanics.BranchPricing.refresh_bounds PMSubstrate.E8Values.Delta L
+  exact ⟨h1, by rw [h2]; exact Nat.mul_le_mul_right _ hL⟩
 
 end PMFermionConstants.MassHop

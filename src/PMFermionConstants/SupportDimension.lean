@@ -118,6 +118,37 @@ def SupportRule (dimension : Invariant → ℕ) (heldDimension : ℕ → ℕ)
 no topological-dimension or closed-surface realization attached to the set. -/
 def ConeDimensionIdentification (heldDimension : ℕ → ℕ) : Prop := ∀ n,heldDimension n=n
 
+/-- [Economy reading] A tier holds the least dimension that supports what it
+regulates: no held dimension beyond the largest support dimension it needs. -/
+def MinimalHeld (dimension : Invariant → ℕ) (heldDimension : ℕ → ℕ) (increment : Increment) : Prop :=
+ ∀ n h,(∀ c∈increment n,dimension (kind c)≤h) → heldDimension n≤h
+
+/-- **The held dimension is the support dimension of what the tier regulates.**
+Under SupportRule and Economy minimality, a tier whose regulated coordinates reach
+support dimension exactly `m` holds dimension `m`. So `ConeDimensionIdentification`
+at tier `n` is the statement that tier `n` regulates a coordinate of support
+dimension `n` and none higher; the open item is which coordinate type each
+generation must regulate, not a cone rule. -/
+theorem held_is_support_dimension {dimension : Invariant → ℕ} {held : ℕ → ℕ}
+ {surface : ℕ → Option ClosedSurface} {increment : Increment}
+ (hs : SupportRule dimension held surface increment) (hm : MinimalHeld dimension held increment)
+ {n m : ℕ} (htop : ∃ c∈increment n,dimension (kind c)=m)
+ (hbound : ∀ c∈increment n,dimension (kind c)≤m) : held n=m := by
+ obtain ⟨c,hc,hd⟩ := htop
+ refine le_antisymm (hm n m hbound) ?_
+ rw [← hd]
+ exact (hs n c hc).1
+
+/-- With the support typing, three coordinate types have support dimensions
+0, 1 and 2 (count/channel, configuration, boundary); no type has dimension 3. So a
+tier above the boundary tier has no coordinate type to regulate: it is the budget
+level (EP `TierLedger`: tier 3 is interface saturation). -/
+theorem no_support_dimension_three {dimension : Invariant → ℕ} (ht : SupportTyping dimension) :
+ ∀ i : Invariant,dimension i≤2 := by
+ obtain ⟨h0,h1,h2,h3⟩ := ht
+ intro i
+ cases i <;> simp [h0,h1,h2,h3]
+
 def history (increment : Increment) (n : ℕ) : Finset Coordinate :=
  (range n).biUnion increment
 

@@ -17,7 +17,6 @@ approximation; it is not an exact fixed-t first-order identity.
 noncomputable section
 namespace PMFermionConstants.CriticalSpectrum
 open PMAction
-open PMAction PMKAutomaton
 
 /-- Match the explicit coefficient to the existing critical forward masses,
 using their product invariant; no duplicate mass definition is introduced. -/

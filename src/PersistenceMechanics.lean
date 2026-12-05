@@ -16,6 +16,7 @@ import PersistenceMechanics.ImpedanceMatching
 import PersistenceMechanics.ReversibleEncoding
 import PersistenceMechanics.CapacityPartitioning
 import PersistenceMechanics.Accounting
+import PersistenceMechanics.BranchPricing
 import PersistenceMechanics.Hierarchy
 import PersistenceMechanics.Service
 import PersistenceMechanics.TransferPersistence

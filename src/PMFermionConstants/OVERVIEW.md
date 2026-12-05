@@ -56,13 +56,12 @@ classifies every premise behind it.
 
 | Premise class | Meaning | Count |
 | --- | --- | --- |
-| upstream | Proved elsewhere | 23 |
-| definition | Cited reading of a PM definition | 35 |
+| upstream | Proved elsewhere | 24 |
+| definition | Cited reading of a PM definition | 36 |
 | mathematics | Standard maths or physics, not proved here | 5 |
-| model | Not forced. Open work (`CoefficientPremises.workList`) | 14 |
+| model | Not forced. Open work (`CoefficientPremises.workList`) | 13 |
 
-Leading-term `model` premises: configuration support typing,
-`ConeDimensionIdentification`, key-to-tier map, `LocalizationByBoundary` (sigma);
+Leading-term `model` premises: configuration support typing, key-to-tier map, `LocalizationByBoundary` (sigma);
 no owned colour boundary (D); `ReserveMarginIdentification`,
 `ZeroReserveIdentification` (B). The payload eta has no `model` premise left.
 
@@ -73,10 +72,13 @@ one reference cell (`ColourRecord.reference_cell_selected`), `CompleteLegActivat
 zero colour time subtraction (`RegulationForcing.colour_zero_subtraction`), unanchored colour
 frame and in-band reference (the vacuum reference has no colour response), and
 `ColourConfigurationIdentification` (a reading of `configDim`),
-`BoundaryReferenceShared` (`BoundaryCredits.credit_independent_of_chart`).
+`BoundaryReferenceShared` (`BoundaryCredits.credit_independent_of_chart`), and
+`ConeDimensionIdentification` (`SupportDimension.held_is_support_dimension`: a tier holds the
+support dimension of what it regulates).
 
-`ConeDimensionIdentification` sets the held dimension of tier n to n. KA `SilentFrame`
-agrees at tiers 0 and 1 (silent span rank 0, 1) and disagrees at tier 2 (rank 4).
+Held dimension equals the support dimension of the regulated coordinates; support
+dimensions stop at 2 (`no_support_dimension_three`), so the tier above boundary is the
+budget level. Which coordinate type each generation must newly regulate is the key-to-tier map.
 `GenerationSharesCone` is a row premise (shared-cone floor), not a coefficient premise.
 
 ### Generations
@@ -153,7 +155,8 @@ Lean docstrings; retired code stays in git history.
 | Generation count derived in A | Count is upstream (`GenerationClock`) | `CoefficientPremises` |
 | Generation tier from A-side geometry (lazy walk, cone over the silent span, tier = silent dimension, silent packets, breaker count) | The spacetime walk is generation-blind: key zero, same counts at every key | KA `LineCount.root_zero_key`, `root_counts_at_key`; `GenerationClock.tier_not_silent_dimension`; EP `TierLedger` |
 | Full silent span as the tier-2 holding | A held four-dimensional region exceeds the budget | `Localization.budget_between_volume_and_four` |
-| Hop lag statistics alone as the tier | Index 1 is a point (rest packet), but indices 0 and 2 scale alike (about Delta by final separation, Delta^2/2 by swept region) under both Economy and uniform branches | `MassHop.rest_packet_iff`, `in_phase_per_packet` |
+| Up shift from a conjugate-link orientation flip | The two isospin links are antipodal (`MassHop.isospin_links_antipodal`), orientation reversal is PM-1's invisible symmetry, and relative to the vacuum link it is the e/d link that is reversed, not u | `MassHop`, `PMConstants.LinkMass.link_charge_one` |
+| Hop lag statistics alone as the tier | Index 1 is a point (rest packet), but indices 0 and 2 scale alike (about Delta by final separation, Delta^2/2 by swept region) under both Economy and uniform branches. Nested repair also fails: the return half-step of a hop reads the negative, so an out-of-phase hop is always undone by the return and failures never nest | `MassHop.rest_packet_iff`, `in_phase_per_packet` |
 
 
 ## Generation chain
