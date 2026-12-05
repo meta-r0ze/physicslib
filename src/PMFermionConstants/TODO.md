@@ -20,4 +20,4 @@
 
 ## Boundary chain cleanup
 
-- `BoundaryIntervals` and `BoundaryAssembly` hold the retired v1 interval machinery (`IntervalConvention`, `rawLo`/`rawHi`, `includedTotal`, `boundaryIntervalLo`/`Hi`), and `CorrectionsIILedger` holds the v1 normalizer (`prediction`, `electronTotal`). Live uses: `governorEntry` (Coefficients) and `fiveSameGovernorFree`; `NestedCase`, `keptPath`, `tauCapacity` (BoundaryClosures); `colourProvision`, `colour_provisions` (UnitSubsumption). Move those to the modules that use them (or retire them if they only served v1), re-point `BoundaryClosures` to import `BoundaryProtocol`, then delete both files and the normalizer. Afterwards check `BoundaryRates` (`ThreeBodyWeakBound`, a model premise) and `BoundaryTop` (`topLoss`).
+- Review `BoundaryRates` (`ThreeBodyWeakBound`, a model premise) and `BoundaryTop` (`topLoss`) against the top row.

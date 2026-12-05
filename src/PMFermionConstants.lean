@@ -1,10 +1,8 @@
 import PMFermionConstants.SharedFlip
 import PMFermionConstants.GenerationDiagonal
-import PMFermionConstants.BoundaryAssembly
 import PMFermionConstants.BoundaryClosures
 import PMFermionConstants.BoundaryCredits
 import PMFermionConstants.BoundaryInterface
-import PMFermionConstants.BoundaryIntervals
 import PMFermionConstants.BoundaryProtocol
 import PMFermionConstants.BoundaryRates
 import PMFermionConstants.BoundaryTop

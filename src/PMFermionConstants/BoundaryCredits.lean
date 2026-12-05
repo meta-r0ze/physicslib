@@ -146,12 +146,6 @@ theorem two_references_shared_once (N : ℕ) (hN : 0<N) :
  simp_rw [one_reference_shared_once N hN]
  norm_num [referenceCost,Localization.unitEventCost]
 
-theorem point_positive_after_credit {attach : Reference → Coordinate} {required : ℕ → Finset Reference}
- {parent : Finset Reference} (h : BoundaryReferenceShared true attach required parent) :
- 0<electronTotal-credit (required 0) parent ∧ credit (required 1) parent≠0 := by
- rw [(shared_credit h).1,(shared_credit h).2 1 (by omega),sub_zero]
- exact ⟨electron_total_positive,by norm_num⟩
-
 theorem dimension_not_euler_for_all_surfaces :
  (2:ℤ)≠PMSubstrate.ImpedanceTerms.ClosedSurface.euler (.orientable 1) := by decide +kernel
 

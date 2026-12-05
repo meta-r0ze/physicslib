@@ -1,4 +1,4 @@
-import PMFermionConstants.BoundaryAssembly
+import PMFermionConstants.BoundaryProtocol
 import PMConstants.PersistenceClosures
 
 /-!
@@ -62,32 +62,6 @@ theorem repeated_label_costs_margin {B spent : ℝ} (h : spent<B) {N : ℕ} (hN 
 
 /-- Actual primitive identity must be supplied before this Economy comparison. -/
 theorem duplicate_execution_costs {upper lower : ℝ} (hL : 0<lower) : upper<upper+lower := by linarith
-
-/-- Kept-wire billing is the same U, not a second U+L execution. -/
-theorem kept_wire_is_same_payer : tauCapacity .wireKeep=tauCapacity .samePayer ∧
- tauCapacity .samePayer=upperRecord ∧ keptPath .samePayer=true := by
- simp [tauCapacity,areaBase,wireLower,upperRecord,keptPath]
- ring
-
-/-- Execution admissibility for the accounting cases: separate billing needs
-separate primitive ownership; either credit needs a maintaining holder for
-its sigma services. Neither is inferred from an enum constructor. -/
-def NestedAdmissible {Op : Type*} [DecidableEq Op]
- (lower upper maintained : Finset Op) : NestedCase → Prop
- | .fullSeparate => Disjoint lower upper
- | .fullCredit | .wireCredit => lower⊆maintained
- | .wireKeep | .samePayer => True
-
-theorem same_payer_selected {Op : Type*} [DecidableEq Op] {lower upper maintained : Finset Op}
- (h : SingleExecution lower upper) (hL : lower.Nonempty) (hf : NoNestedFunder lower maintained)
- (c : NestedCase) (hc : NestedAdmissible lower upper maintained c) :
- tauCapacity c=upperRecord ∧ keptPath c=true := by
- cases c
- · exact ⟨kept_wire_is_same_payer.1.trans kept_wire_is_same_payer.2.1,rfl⟩
- · exact False.elim (no_credit_without_funder hf hL hc)
- · exact False.elim (same_services_not_disjoint h hL hc)
- · exact False.elim (no_credit_without_funder hf hL hc)
- · exact ⟨rfl,rfl⟩
 
 /-- [Named primitive-service identification] Required and paid regulation
 are identical. Multipurpose repairs/temporal schedules need their own bridge. -/
@@ -153,6 +127,5 @@ theorem colour_protocol_range_nonempty (n : Fin 3) : (colourProtocolRange n).Non
 
 /-- Down and up are first-generation kernel labels, not floor predictions;
 charm's held tier is not derived. Only these six labels are admitted here. -/
-inductive IncludedRow | e | mu | tau | strange | bottom | top deriving DecidableEq, Repr
 
 end PMFermionConstants.BoundaryClosures

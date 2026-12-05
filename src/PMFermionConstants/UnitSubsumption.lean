@@ -1,20 +1,17 @@
 import PMFermionConstants.BoundaryTop
 
 /-!
-# v2: existence accounting and the electron Margin floor
+# Existence accounting and the electron Margin floor
 
-This supersedes no v1 declaration. ConfigurationImpliesExistence is a NAMED
-pricing admission: a restored configuration already certifies existence,
-and its separate existence bill is zero. The finite Unit factor carries no
-additional state distinction; repeat_lowers_margin penalizes duplicate bills,
-but neither result identifies the physical bill without this admission.
-Topological labels alone need not restore any configuration coordinate.
+ConfigurationImpliesExistence is a NAMED pricing admission: a restored configuration already
+certifies existence, so its separate existence bill is zero. The finite Unit factor carries no
+additional state distinction; repeat_lowers_margin penalizes duplicate bills, but neither result
+identifies the physical bill without this admission. Topological labels alone need not restore any
+configuration coordinate. In `RowTemplate` the unit is kept at tier 0 and subsumed above it.
 
-ElectronIsMarginFloor is PM-3 section 3's spectral/unit identification, not a
-consequence of metadata counting. It includes the floor in the unit. It does
-not select the other records' W/R or change their correction law. In v2 the
-muon keeps v1's held-radius argument lowerRecord (216); removing a separate
-bill does not prove a new physical viable radius of 215.
+ElectronIsMarginFloor is PM-3 section 3's spectral/unit identification, not a consequence of
+metadata counting. It includes the floor in the unit. The Margin radius of a row is its held
+provision (`RowTemplate.row`, `CorrectionsII.margin_radius_selected`).
 -/
 noncomputable section
 namespace PMFermionConstants.UnitSubsumption
@@ -35,14 +32,6 @@ theorem unit_bill_contract : ConfigurationImpliesExistence unitBillV2 := by
 
 theorem configured_has_no_separate_unit {bill : ℕ → ℝ}
  (h : ConfigurationImpliesExistence bill) {n : ℕ} (hn : 0<n) : bill n=0 := h.2 n hn
-
-theorem v1_separate_unit : lowerRecord-(sigma:ℝ)*Delta=1 ∧
- upperRecord-((sigma:ℝ)*Delta+(chi:ℝ)*Delta^2)=1 ∧
- colourProvision 1-(D:ℝ)*Delta=0 := by
- unfold lowerRecord upperRecord
- refine ⟨by ring,by ring,?_⟩
- rw [colour_provisions.2.1]
- ring
 
 theorem configured_rows_unit_bill {bill : ℕ → ℝ} (h : ConfigurationImpliesExistence bill) :
  bill sigma=0 ∧ bill D=0 ∧ bill 0=1 :=
@@ -65,14 +54,14 @@ theorem topology_not_configuration : boundaries.Nonempty ∧
 no second correction is billed on this same electron record. -/
 def ElectronIsMarginFloor (unit extra : ℝ) : Prop := unit=1 ∧ extra=0
 
-def electronTotal_v2 : ℝ := 1
+def electronTotal : ℝ := 1
 
 theorem electron_floor_total {unit extra : ℝ} (h : ElectronIsMarginFloor unit extra) :
- unit+extra=electronTotal_v2 := by simp [h.1,h.2,electronTotal_v2]
+ unit+extra=electronTotal := by simp [h.1,h.2,electronTotal]
 
-theorem extra_margin_double_bills : 1+margin 1≠electronTotal_v2 := by
+theorem extra_margin_double_bills : 1+margin 1≠electronTotal := by
  have hm := margin_positive (by norm_num : (0:ℝ)<1)
- unfold electronTotal_v2
+ unfold electronTotal
  linarith
 
 /-- A uniform relative bound, valid for all admitted non-electron rows whose
