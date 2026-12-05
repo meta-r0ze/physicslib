@@ -6,8 +6,6 @@ import PMSubstrate.PersistencePremises
 import PersistenceMechanics.ReversibleEncoding
 import PersistenceMechanics.ReturnCoordination
 import PMElementaryParticles.Catalogue
-import PMSubstrate.TollFilters
-import PMConstants.General.ReferenceCapacity
 
 /-!
 # The mass hop: the one generation-dependent step
@@ -117,59 +115,6 @@ theorem hop_frame : ∀ g s, ∀ p ∈ packets g (leptonL s), ∀ r ∈ hopsFrom
     PMSubstrate.Lattices.pairing (PMKAutomaton.ClockSymmetry.sectorProjection r)
         (PMKAutomaton.ClockSymmetry.sectorProjection r') = if r = r' then 4 else 0 := by
   decide +kernel
-
-/-! ## Coordinate-phase readout and the missing embedding
-
-The whole-stack address audit finds only abstract Toll placements
-(`ProtocolToll.placement`, `PhysicalBridge.embedTollBoundary`), the arbitrary injection
-in `TollFilters.residual_card`, and the existing coordinate-phase `ReferenceCapacity.Grid`.
-None maps a packet's five configuration coordinates to that grid. In particular,
-`BoundaryCredits.configuration_split` counts three position and two boundary-reference
-coordinates; it supplies neither their lattice events nor their phases.
-
-[Reading of PM-1, `paper/6_system2_impedance.tex`, Protocol and Toll: coordinate-phase
-addresses and exclusion of the defect's embedding.] `hopAddress` reads a hop as its
-packet-local frame index and its existing clock reading. `hop_frame` certifies the
-orthogonal frame; its enumeration here is inherited from `hopsFrom`, not a preferred
-physical orientation or a placement of configuration coordinates. The grid and phase
-conversion are reused, not redefined. This readout has no time evolution or orientation-copy
-transport. Those, the target-row inclusion, and the packet-derived sigma-address injection
-remain missing. No embedded addresses are selected here.
--/
-
-/-- A packet-local frame hop, indexed in the existing root-list order. -/
-def frameHop (g : Fin 3) (s : Fin 2) (p : V) (hp : p ∈ packets g (leptonL s))
-    (i : Fin PMSubstrate.E8Values.D) : V :=
-  (hopsFrom g s p).get ⟨i.val, by
-    rw [hops_per_packet g s p hp]
-    exact i.isLt⟩
-
-/-- [Reading of PM-1 Toll coordinate-phase addressing] Minimal frame/clock readout;
-not an embedding of the record's sigma configuration coordinates. -/
-def hopAddress (g : Fin 3) (s : Fin 2) (p : V) (hp : p ∈ packets g (leptonL s))
-    (i : Fin PMSubstrate.E8Values.D) : PMConstants.General.ReferenceCapacity.Grid :=
-  (i, toFin (clockReading (frameHop g s p hp i)))
-
-/-- The readout uses precisely the frame index and the existing clock phase. -/
-theorem hopAddress_readout (g : Fin 3) (s : Fin 2) (p : V)
-    (hp : p ∈ packets g (leptonL s)) (i : Fin PMSubstrate.E8Values.D) :
-    (hopAddress g s p hp i).1 = i ∧
-      (hopAddress g s p hp i).2 = toFin (clockReading (frameHop g s p hp i)) :=
-  ⟨rfl, rfl⟩
-
-/-- The existing grid has Toll's full address count, not one Delta-address row. -/
-theorem hop_address_space_card :
-    Fintype.card PMConstants.General.ReferenceCapacity.Grid = PMSubstrate.E8Values.RM := by
-  decide +kernel
-
-/-- The four frame directions alone cannot injectively place five configuration labels.
-This does not preclude an embedding into the full coordinate-phase grid. -/
-theorem frame_directions_insufficient :
-    ¬ ∃ e : Fin PMSubstrate.E8Values.sigma → Fin PMSubstrate.E8Values.D,
-      Function.Injective e := by
-  rintro ⟨e, he⟩
-  have h := Fintype.card_le_of_injective e he
-  norm_num at h
 
 /-- In-phase hops per left packet, by generation. -/
 theorem in_phase_per_packet : ∀ s,
@@ -319,34 +264,19 @@ theorem third_leading_term :
       PMSubstrate.E8Values.chi * PMSubstrate.E8Values.Delta ^ 2 := by
   rw [PMSubstrate.PersistencePremises.toll_identity.1, PMSubstrate.E8Values.chi_eq]
 
-/-- **Conditional row arithmetic, not a packet-containment theorem.**
-`e` already places all sigma labels injectively inside a supplied Delta-address row.
-Toll's `residual_card` then subtracts sigma once. The packet-derived embedding into the
-full coordinate-phase grid, the targeted row at each carried tick/orientation, and its
-containment are not defined in the tree. `hopAddress` supplies only the hop-frame/clock
-readout; it does not discharge this missing identification. Thus the theorem does not
-establish that every carried orientation copy excludes sigma addresses. -/
-theorem tau_tick_residual (e : Fin PMSubstrate.E8Values.sigma → Fin PMSubstrate.E8Values.Delta)
-    (he : Function.Injective e) :
-    (Finset.univ \ Finset.univ.image e).card = PMSubstrate.E8Values.Delta - PMSubstrate.E8Values.sigma :=
-  PMSubstrate.TollFilters.residual_card e he
-
-/-- **Carried count for any number of orientation copies.** `k` copies of a row of `r`
-addresses, each excluding the `e` embedded addresses, plus the one held line `e`, over `n`
-ticks. The line term is `-(k - 1) e n`: it vanishes for one copy. The colour record owns no
-boundary (`CoefficientPremises`, "colour record has no owned boundary"; its leading term has
-no `chi`), so it has one copy and sheds nothing, as in PM-5's v1 `b` and `s` rows. Charged
-leptons have `chi` copies. -/
+/-- **Carried count for any number of copies.** `k` carried copies of a row of `r` events per
+tick, each with `e` Governor-suppressed events (transitions onto the record's own coordinates),
+plus the one held line `e`, over `n` ticks. The line term is `-(k - 1) e n`. The count is
+`Localization.carried_suppression`: `k` is the number of boundary coordinates. A colour record
+owns no boundary, so it has no boundary coordinates and its Governor suppresses nothing. -/
 theorem carried_count (k r e n : ℤ) : n * (k * (r - e) + e) = k * n * r - (k - 1) * e * n := by
   ring
 
-/-- **The tau leading-count identity, conditional as a physical count.**
-The row-containment identification described at `tau_tick_residual` remains open.
-Per tick: `chi` orientation copies of the residual row plus A's
-held line (`sigma`, exactly as for mu). Over the `Delta`-tick lifetime (`third_lifetime_is_refresh`)
-this is `chi Delta^2 - (chi - 1) sigma Delta`. The boundary is a sphere (`chi = 2`), so the net
-line term is `-sigma Delta`: the "shed" line of PM-5's v1 tau row, now as Toll's exclusion
-applied per orientation minus the one line A holds. -/
+/-- **The tau leading count.** Per tick: `chi` boundary-coordinate copies of the carried row, each
+less the record's `sigma` coordinates its Governor suppresses (`Localization.carried_suppression`),
+plus A's held line (`sigma`, exactly as for mu). Over the `Delta`-tick lifetime
+(`third_lifetime_is_refresh`) this is `chi Delta^2 - (chi - 1) sigma Delta`; with `chi = 2` the
+net line term is `-sigma Delta`, the "shed" line of PM-5's v1 tau row. -/
 theorem tau_leading_count :
     (PMSubstrate.E8Values.Delta : ℤ) *
         (PMSubstrate.E8Values.chi * ((PMSubstrate.E8Values.Delta : ℤ) - PMSubstrate.E8Values.sigma) +

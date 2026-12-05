@@ -141,4 +141,45 @@ theorem other_slots_supplied {C : Type*} [DecidableEq C] (coordinates : Finset C
  (s : Subsystem) (p : Pillar) (h : ¬(s=.A ∧ p=.capacity)) :
  fillA coordinates reg n other s p=other s p := by simp [fillA,h]
 
+/-- **Governor of the carried subsystem: what it suppresses.** With an owned boundary, each
+boundary coordinate holds the area and each configuration coordinate the line inside it
+(`held_monotone`). A boundary-coordinate transition onto a configuration coordinate at one of its
+line events would overwrite the record's own configuration (self-aliasing), so the carried
+subsystem's Governor suppresses it (PM-1 Governor: restrict transitions that threaten viability;
+a restriction only lowers a count, `PersistencePremises.restriction_lowers`). These pairs number
+`chi * sigma * Delta`: per boundary coordinate, the record's `sigma` coordinates on each of the
+`Delta` line events. With A's line `sigma Delta` and the carried area `chi Delta^2`
+(`isolated_provisions`), the tier-two leading count is `chi Delta^2 - (chi - 1) sigma Delta`
+(`MassHop.carried_count`); `chi = 2` gives `chi Delta^2 - sigma Delta`. Without an owned boundary
+there are no boundary coordinates and nothing is suppressed. -/
+theorem carried_suppression {shape : Shape} {boundary : Option ClosedSurface}
+ {reg : Coordinate → Tier → Finset Event}
+ (h : LocalizationByBoundary shape boundary leptonSupport reg) (hb : boundary.isSome=true) :
+ (∀ b∈boundaries, ∀ c∈configurations, reg c 2⊆reg b 2) ∧
+ (∑ b∈boundaries, ∑ c∈configurations, (reg c 2∩reg b 2).card)=chi*sigma*Delta := by
+ have h12 : (1:Tier)≤2 := by decide
+ have hk : ∀ c∈configurations, leptonSupport c=1 := by decide +kernel
+ have hk2 : ∀ b∈boundaries, leptonSupport b=2 := by decide +kernel
+ have hregc : ∀ c∈configurations, reg c 2=held shape 1 := by
+  intro c hc
+  rw [h c 2]
+  simp [geometricRegion,hk c hc,hb,h12]
+ have hregb : ∀ b∈boundaries, reg b 2=held shape 2 := by
+  intro b hbm
+  rw [h b 2]
+  simp [geometricRegion,hk2 b hbm,hb]
+ have hsub : ∀ b∈boundaries, ∀ c∈configurations, reg c 2⊆reg b 2 := by
+  intro b hbm c hc
+  rw [hregc c hc,hregb b hbm]
+  exact held_monotone shape h12
+ have hcard : ∀ c∈configurations, (reg c 2).card=Delta := by
+  intro c hc
+  rw [hregc c hc,held_card,(cone_counts shape).2.1]
+ refine ⟨hsub,?_⟩
+ rw [sum_congr rfl fun b hbm => sum_congr rfl fun c hc => by
+   rw [inter_eq_left.2 (hsub b hbm c hc),hcard c hc]]
+ simp only [sum_const,smul_eq_mul]
+ rw [family_counts.2.2,family_counts.2.1]
+ ring
+
 end PMFermionConstants.Localization

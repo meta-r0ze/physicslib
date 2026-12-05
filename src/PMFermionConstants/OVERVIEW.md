@@ -97,7 +97,7 @@ the count inside A. They are superseded.
 | --- | --- | --- | --- | --- | --- |
 | e | 0 | 1 (unit, Margin floor) | none | none | Unit by definition |
 | mu | 1 | sigma * Delta | none | -chi, -pi*chi, (sigma+chi) a/(1-a) | Conditional (v2) |
-| tau | 2 | carried area chi Delta^2; A line sigma Delta (inside the area) | none | Map -chi, legs as mu; Protocol -D (`third_return_coordination`), no holonomy (`loop_within_refresh`); the -sigma Delta term must be a Governor restriction (Toll only adds), open | Hint (Governor term open) |
+| tau | 2 | carried area chi Delta^2; A line sigma Delta; carried-subsystem Governor -chi sigma Delta (`Localization.carried_suppression`) | none | Map -chi, legs as mu; Protocol -D (`third_return_coordination`), no holonomy (`loop_within_refresh`) | Conditional (pending registry) |
 | s | 1 | D * Delta / eta | colour record | colour Protocol in [0, pi] | Conditional (v1 interval) |
 | b | 2 | D * Delta^2 / eta via shared cone | colour record | as s | Underived (cone tier comes from tau's tier) |
 | t | saturation | budget level | weight ~0 | y = 1 | Conditional |
@@ -146,6 +146,8 @@ Lean docstrings; retired code stays in git history.
 
 | Approach | Why retired | Reference |
 | --- | --- | --- |
+| Toll non-aliasing as the source of tau's -sigma Delta | PM-1's sign rule: Toll spends, only Governor and Protocol lower a count; under Toll's uniform measure the exclusion is sigma Delta / D, not sigma Delta | `PersistencePremises.restriction_lowers`; now `Localization.carried_suppression` (Governor) |
+| Worldline double-count, per-tick exclusion, Margin-distinction and parent-funding readings of tau's line term | Inconsistent unit, wrong multiplicity, gives chi Delta^2, or no PM rule | FC TODO history in git |
 | Two-wall Protocol 2 pi | One eigenmode spans both chiralities; a 2 pi rotation gives one sign | Tier Ladder v2 review |
 | Tier-1 leg count sigma; one-flip Protocol pi | Wrong subsystem (A rule applied to C) | `BoundaryInterface` |
 | chi * Delta^2 as tau's tier-2 term | chi belongs to C | `TierTwoGap` |
