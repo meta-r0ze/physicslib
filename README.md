@@ -7,16 +7,25 @@ Persistence Mechanics describes the basic mechanics for any complex system that 
 Given the postulates from Persistence Mechanics that anything that persists has Finiteness, Conservation, and Causality and that the vacuum persists, we test that here.
 This output is an informational theoretic dual to the standard model. The Lean proofs are as followed, each building only on what comes before it.
 
+The core Lean proofs for persistence mechanics
  * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection
+
+PM applied to the Vacuum
  * [Substrate](src/PMSubstrate): PM to the vacuum to derive the E8 lattice with its split on D4, clock 43, invariants, etc.
  * [Action](src/PMAction) - PM dynamics on the substrate to get the Lagrangian and General Relativity and gauge/scalar transport.
  * [Constants](src/PMConstants) - The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
+
+PM applied to the E8 substrate
  * [KAutomaton](src/PMKAutomaton) - Aligned E8 geometry, clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
  * [Elementary Particles](src/PMElementaryParticles) - Carrier catalogue, labels and generation geometry; conditional particle/decay results and legacy mass ledgers. The Tier Ladder lives in PMFermionConstants.
  * [Fermion Constants](src/PMFermionConstants) - Fermion-sector partition coefficients: Tier Ladder subsystems, rows and permanent v1/v2 records.
  * [Flavor](src/PMFlavor) - Information transfer (flavor mixing, wall spectra, propagation)
+ 
+PM applied on top of the Tier Ladder
  * [Hadrons](src/PMHadrons) - Composites systems: proton, neutron, etc. Their mass and decays.
  * [Atoms](src/PMAtoms) - Further recursive systems: nucleus (the shape is sort of like chemistry), shell, atom (e8p has full periodic table list of particles that can persist)
+
+Looking at the E8 Substrate lifespan
  * [Cosmology](src/PMCosmology) - The lifetime of the substrate systems (expansion of the universe equations, etc)
 
 Todo: need to write a better overview, but as a placeholder here is my blog summary from April 2026 which walks through the layers at a high level.
