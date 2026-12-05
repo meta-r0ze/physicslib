@@ -797,3 +797,10 @@ Generic wall, Schur and response algebra stays here.
 Generic `LightSpectrum` and `CarrierRatio` now live here. They take symbolic
 coefficients, not clock keys or family names. FC supplies generation mass
 readings; KA and EP consume the generic bounds without an upward import.
+Modules that stay here because KA, PMConstants or EP import them: Generations,
+GenerationEncoding, GenerationLabel, GenerationSector, GenerationWalls,
+GenerationOrientation, GenerationParity, GenerationHistory (identity and encoding);
+InterWallDiagonal, CyclicSeesaw, CompositeSchur, NormalizedSchur, LightLeakage,
+ZeroModeCoupling, ReferenceDetuning, ChiralLightBand, DetunedWire,
+ReferenceWallFactorization, ReferenceWallRotation, UndetunedWall (generic algebra).
+Their generation-mass readings live in PMFermionConstants.
