@@ -34,6 +34,11 @@ clock generation's has long and closing branches, the third generation's has onl
 `PersistenceMechanics.BranchPricing`, this prices the three as none, at most `Delta` and at
 least `42 * Delta` counts per refresh (`refresh_pricing`). These are finite lattice facts; no rate, price or held
 region is selected here.
+
+All facts here use the certified placement of `PMKAutomaton.ClockAlignment`. KA lists ten
+aligned placements; `tools/mass_hop_placements.py` recomputes the hop data on all ten. They
+form two W(A4) orbits of five and give the same per-key closing patterns once the glue-key
+labels may permute. Tiers follow the patterns, not the labels.
 -/
 namespace PMFermionConstants.MassHop
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSymmetry

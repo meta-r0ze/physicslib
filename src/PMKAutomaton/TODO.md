@@ -3,7 +3,6 @@
 ## Generations
 
 - Supply the occupied carrier/spin/address intertwiner and the physical conservation contract (`GenerationIndex.no_unique_root_survivor`, `no_full_survivor`).
-- Derive a once-per-refresh re-sync obligation, its execution and price, if the pillars require it (`GenerationClock.zero_rate_at_every_key`).
 
 ## Fermion admission
 
