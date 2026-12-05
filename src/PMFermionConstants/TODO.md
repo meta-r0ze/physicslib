@@ -4,7 +4,11 @@
 
 1. Foundations: turn each `model` premise in `CoefficientPremises.workList` into an upstream theorem or a cited PM definition, or show it is a genuine choice. Settle a choice between readings by the Selection Principle and write the comparison as a theorem (pattern: `complete_of_persistence`, `margin_radius_selected`). Do not build rows, decays or composites on a coefficient whose leading premises are still `model`.
 2. Tau residual: the leading form gives 3477.05 against 3477.37 +- 0.18 (-1.8 sigma). Do not fit it; check first whether the leg series or Margin changes at tier two.
-3. Quark rows (d, s, b; u, c, t): combine the tiers (`declared_tier_sets`) with the colour record (D, eta); derive whether colour holds its own region per tier or shares A's.
+3. Quark rows, one record at a time, after the readout scale (item 5): every comparison mixes schemes until it is fixed (MS-bar at 2 GeV for u, d, s; at the own mass for c, b; pole for t). Structure to derive, in order:
+   - b (down tier 2): its link is the electron's (`EPLabelGen.links_follow_sector_links`), so it carries every branch like tau (`long_round_trips`). Derive whether it has a carried area and, with no owned colour boundary, no carried suppression (`Localization.carried_suppression` needs boundary coordinates). Hint only: over the colour cone D Delta^2 / eta the data leave about chi Delta^2 / (sigma eta).
+   - c (up tier 2): its link is the neutrino's; half its packets keep a closing branch (`up_pattern`). Derive what Economy keeps and whether holonomy applies (`loop_within_refresh` rule). Hint only: the data sit near D Delta^2 / (3 eta).
+   - s (down tier 1) and d, u (tier 0): derive the down-family extra over the colour cone (hint: sigma at d, chi sigma at s) and why u has none.
+   - t: budget level (`ZeroReserveIdentification` is still a model premise).
 4. Remaining mechanisms: `BoundaryHolonomyOwnsPath`, colour Protocol, boundary-chart attachment and orientation readout, primitive A/B/C ownership, record W and R, colour isolation (confinement). A zero minimal-removal price is not a B Governor mechanism.
 5. Readout scale: state at what scale a record's mass is read before any quark comparison (quark masses run).
 6. Neutrinos: derive a mass interface for neutral records. The charged interface does not read nu (`MassHop.neutrino_link_unread`).
