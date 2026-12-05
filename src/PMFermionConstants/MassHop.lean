@@ -208,6 +208,14 @@ theorem third_lifetime_is_refresh : ∀ p ∈ packets 2 (leptonL 1),
     ((hopsFrom 2 1 p).map (bestReturn 2 p)).foldr max 0 = PMSubstrate.E8Values.Delta := by
   decide +kernel
 
+/-- **Where the third generation's frame returns land.** In half the left packets all four
+frame branches (`hop_frame`) return exactly at the refresh (`Delta = 43` ticks); in the other
+half three return one tick early (42) and one at the refresh. -/
+theorem third_return_profile :
+    ((packets 2 (leptonL 1)).map fun p =>
+      (hopsFrom 2 1 p).countP fun r => bestReturn 2 p r = 43).Perm [4, 4, 4, 4, 1, 1, 1, 1] := by
+  decide +kernel
+
 theorem third_area :
     (∑ _t ∈ Finset.range PMSubstrate.E8Values.Delta,
       PersistenceMechanics.BranchPricing.leastCost false 1 PMSubstrate.E8Values.Delta) =
