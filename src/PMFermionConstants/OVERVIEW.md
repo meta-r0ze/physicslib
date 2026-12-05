@@ -96,6 +96,8 @@ the count inside A. They are superseded.
 
 ### Rows
 
+One template (`RowTemplate.row`): held provision less the unit, plus pillar terms switched on by the record (tier; closing branch or carried; owned boundary). e, mu and tau are instances (`row_e`, `row_mu`, `row_tau`; switches from `MassHop`, `lepton_switches`). Colour rows (`colourRow`) leave the carried slot as a parameter.
+
 | Row | Tier | A | B | C | Status |
 | --- | --- | --- | --- | --- | --- |
 | e | 0 | 1 (unit, Margin floor) | none | none | Unit by definition |
