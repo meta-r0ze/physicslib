@@ -125,7 +125,7 @@ names), `Experimental` (measured references), `Format` (text/JSON/LaTeX).
 |---|---|---|
 | `PMSubstrate/` | `ExperimentalComparison` (α⁻¹ against CODATA/Parker/Morel/Fan) | `src/PMSubstrate` |
 | `PMConstants/` | `WeakMassPulls`, `ReadoutPulls`, `ScalarAccounting`, `HyperScope` | `src/PMConstants` |
-| `PMElementaryParticles/` | `LeptonMassPulls`, `QuarkMassPulls`, `TauLifetimePulls`, `TauInputs`, `NeutrinoInputs` | `src/PMElementaryParticles` |
+| `PMElementaryParticles/` | `LeptonMassPulls`, `TauLifetimePulls`, `TauInputs`, `NeutrinoInputs` | `src/PMElementaryParticles` |
 | `PMFlavor/` | `FlavourPulls`, `ExperimentalPulls` (values only from `PMFlavor.Values`); `CandidateTests` (candidate formulas against data, not reported values) | `src/PMFlavor` |
 | `PMHadrons/` | `CompositeMassPulls` | `src/PMHadrons` |
 | `PMAtoms/` | `Certified` (`--masses`), `Periodic` (`--periodic-table`), `Shells` (`--shells`), `Nuclear` (`--nuclear`), `E8TickUnit` | `src/PMAtoms`, `src/PMAtoms/Values.lean` |

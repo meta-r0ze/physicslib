@@ -28,7 +28,6 @@ import PMElementaryParticles.TauLifetime
 import PMElementaryParticles.PhysicalUnits
 import PMElementaryParticles.MuonLifetimeCorrected
 import PMElementaryParticles.LeptonMasses
-import PMElementaryParticles.QuarkMasses
 import PMConstants.CarrierChannels
 import PMElementaryParticles.ChargeProtocols
 import PMElementaryParticles.ProtocolInventory

@@ -10,7 +10,6 @@ import PMCosmology.Tensions
 import PMCosmology.Primordial
 import E8PConstants.PMHadrons.CompositeMassPulls
 import E8PConstants.PMElementaryParticles.LeptonMassPulls
-import E8PConstants.PMElementaryParticles.QuarkMassPulls
 import E8PConstants.PMConstants.WeakMassPulls
 import E8PConstants.PMConstants.ReadoutPulls
 import E8PConstants.PMConstants.FermionLawPulls
@@ -116,12 +115,6 @@ def value : Key → ℝ
   | .kaonPlusMeV => PMHadrons.Values.kaonPlus * PMHadrons.CompositeMasses.me
   | .baryonPmJ => PMCosmology.Primordial.baryonRatio PMFlavor.Values.jarlskog
   | .baryonPm3J => PMCosmology.Primordial.baryonRatio PMFlavor.Values.jarlskogGeo
-  | .upMeV => PMElementaryParticles.Values.up * PMElementaryParticles.Values.me
-  | .downMeV => PMElementaryParticles.Values.down * PMElementaryParticles.Values.me
-  | .strangeMeV => PMElementaryParticles.Values.strange * PMElementaryParticles.Values.me
-  | .charmMeV => PMElementaryParticles.Values.charm * PMElementaryParticles.Values.me
-  | .bottomMeV => PMElementaryParticles.Values.bottom * PMElementaryParticles.Values.me
-  | .topMeV => PMElementaryParticles.Values.top * PMElementaryParticles.Values.me
   | .pionPlusMeV => PMHadrons.Values.pionPlus * PMHadrons.CompositeMasses.me
   | .fPiMeV => PMHadrons.Values.pionDecayConstantE8 * PMHadrons.CompositeMasses.me
   | .fKMeV => PMHadrons.Values.kaonDecayConstantE8 * PMHadrons.CompositeMasses.me
@@ -336,30 +329,6 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
   | pmnsE32 =>
     have h := PMFlavor.Values.pmnsEntry_bounds 2 1
     norm_num [bounds, value, PMFlavor.PMNSIntervals.lower, PMFlavor.PMNSIntervals.upper] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
-  | upMeV =>
-    have h := PMElementaryParticles.Values.up_value
-    norm_num [bounds, value] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
-  | downMeV =>
-    have h := PMElementaryParticles.Values.down_value
-    norm_num [bounds, value] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
-  | strangeMeV =>
-    have h := PMElementaryParticles.Values.strange_value
-    norm_num [bounds, value] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
-  | charmMeV =>
-    have h := PMElementaryParticles.Values.charm_value
-    norm_num [bounds, value] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
-  | bottomMeV =>
-    have h := PMElementaryParticles.Values.bottom_value
-    norm_num [bounds, value] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
-  | topMeV =>
-    have h := PMElementaryParticles.Values.top_value
-    norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | rydbergEV =>
     have h := PMAtoms.rydbergEV_bounds

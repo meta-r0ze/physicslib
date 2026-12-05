@@ -5,7 +5,6 @@ import PMElementaryParticles.ReversalEvents
 import PMElementaryParticles.GluedExcursions
 import PMElementaryParticles.RecordEncoding
 import PMElementaryParticles.RecordCoordinates
-import PMSubstrate.SpeciesFootprints
 import PMSubstrate.DerivedParameters
 import PersistenceMechanics.Requirements
 import Mathlib.InformationTheory.Hamming
@@ -51,7 +50,7 @@ open PMElementaryParticles.HeavyFlipControl PMElementaryParticles.RingRates
 open PMElementaryParticles.ReversalEvents PMConstants.PacketGaugeActions
 open PMElementaryParticles.ControlledGluedRegister
 open PMKAutomaton PMSubstrate.OccupancyCost PMSubstrate.E8Values
-open PMSubstrate.SpeciesFootprints PersistenceMechanics.Requirements
+open PersistenceMechanics.Requirements
 
 /-- A word may change direction arbitrarily; each increment must be an admitted ring root. -/
 theorem word_keeps_generation (z : V) (w : List V)
@@ -472,23 +471,6 @@ theorem phase_measure_not_event_count : ¬ ∃ n : ℕ, (n : ℝ) = 2*Real.pi :=
     linarith
   · have hc : (7 : ℝ) ≤ n := by exact_mod_cast (show 7 ≤ n by omega)
     linarith
-
-
-/-- The declared point footprints have four events, not the singleton ring event.
-This comparison changes neither footprint and derives no physical quark mass. -/
-theorem unit_is_not_declared_quark_footprint (g : Generation) (c : Channels) :
-    footprint (quietProgram g c) ≠ Quark.upFootprint ∧
-      footprint (quietProgram g c) ≠ Quark.downFootprint := by
-  have hu := SpacetimeProgram.declared_event_counts.2.2.1
-  have hd := SpacetimeProgram.declared_event_counts.2.2.2.1
-  rw [quiet_footprint_one]
-  constructor
-  · intro h; have he := congrArg Footprint.events h
-    change 1 = Quark.upFootprint.events at he
-    omega
-  · intro h; have he := congrArg Footprint.events h
-    change 1 = Quark.downFootprint.events at he
-    omega
 
 
 /-- Metadata about the existing six fields, not a new cost reading. -/

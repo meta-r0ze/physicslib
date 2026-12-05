@@ -3,7 +3,6 @@ import PMSubstrate.SpeciesFootprints
 import PMElementaryParticles.SharedUnits
 import PMElementaryParticles.PhysicalUnits
 import PMElementaryParticles.LeptonMasses
-import PMElementaryParticles.QuarkMasses
 import PMElementaryParticles.MuonLifetime
 import PMElementaryParticles.MuonLifetimeCorrected
 import PMElementaryParticles.TauE8
@@ -27,9 +26,7 @@ This module exports these names, and defines no new physical reading.
 * MuonLifetimeHigherOrder: `lifetime`, `lifetime_bounds`.
 * TauLifetimeCorrected: `tauLifeCorrected`, `tau_lifetime_corrected`.
 * LEGACY (to retire, see TODO): SpeciesFootprints.Lepton: `muon`, `tau`.
-* SpeciesFootprints.Quark: `up`, `down`, `strange`, `charm`, `bottom`, `top`.
 * LeptonMasses: `muon_value`, `tau_value`.
-* QuarkMasses: `up_value`, `down_value`, `strange_value`, `charm_value`, `bottom_value`, `top_value`.
 * TauLifetime: `tauLife`, `tau_lifetime_tree`.
 * LeptonLifetime: `muonFiniteLifetime`, `muonFiniteLifetime_bounds`.
 * TauE8: `tauLifetimeE8`, `tauLifetimeE8_bounds`.
@@ -58,10 +55,7 @@ export PMElementaryParticles.MuonLifetimeHigherOrder (lifetime lifetime_bounds)
 export PMElementaryParticles.TauLifetimeCorrected (tauLifeCorrected tau_lifetime_corrected)
 
 export PMSubstrate.SpeciesFootprints.Lepton (muon tau)
-export PMSubstrate.SpeciesFootprints.Quark (up down strange charm bottom top)
 export PMElementaryParticles.LeptonMasses (muon_value tau_value)
-export PMElementaryParticles.QuarkMasses
-  (up_value down_value strange_value charm_value bottom_value top_value)
 export PMElementaryParticles.TauLifetime (tauLife tau_lifetime_tree)
 export PMElementaryParticles (muonFiniteLifetime muonFiniteLifetime_bounds)
 export PMElementaryParticles.TauE8 (tauLifetimeE8_bounds)

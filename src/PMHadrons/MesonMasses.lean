@@ -1,6 +1,5 @@
 import PMSubstrate.OccupancyCost
 import PMElementaryParticles.SharedUnits
-import PMElementaryParticles.QuarkMasses
 import PMHadrons.CompositeMasses
 import PMSubstrate.E8Values
 
@@ -194,36 +193,5 @@ theorem pionPlus_mev_value : (139.570411 : ℝ) < pionPlus * me ∧ pionPlus * m
     PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.D_eq]
   unfold me PMSubstrate.SIUnits.electronMassMeV
   constructor <;> nlinarith [hg.1, hg.2, ha.1, ha.2]
-
-/-! ## Hadrons are not constituents minus a binding budget -/
-
-/-- `π⁺ = u d̄` is heavier than its current quarks. -/
-theorem pionPlus_gt_constituents :
-    PMElementaryParticles.QuarkMasses.up + PMElementaryParticles.QuarkMasses.down < pionPlus := by
-  have hu := PMElementaryParticles.QuarkMasses.up_value
-  have hd := PMElementaryParticles.QuarkMasses.down_value
-  have hp := pionPlus_value
-  unfold me PMSubstrate.SIUnits.electronMassMeV at hu hd
-  nlinarith [hu.2, hd.2, hp.1]
-
-/-- `K⁺ = u s̄` is heavier than its current quarks. -/
-theorem kaonPlus_gt_constituents :
-    PMElementaryParticles.QuarkMasses.up + PMElementaryParticles.QuarkMasses.strange <
-      PMHadrons.CompositeMasses.kaonPlus := by
-  have hu := PMElementaryParticles.QuarkMasses.up_value
-  have hs := PMElementaryParticles.QuarkMasses.strange_value
-  have hk := PMHadrons.CompositeMasses.kaonPlus_value
-  unfold me PMSubstrate.SIUnits.electronMassMeV at hu hs
-  nlinarith [hu.2, hs.2, hk.1]
-
-/-- The proton `uud` is heavier than its current quarks. -/
-theorem proton_gt_constituents :
-    2 * PMElementaryParticles.QuarkMasses.up + PMElementaryParticles.QuarkMasses.down <
-      PMHadrons.CompositeMasses.proton := by
-  have hu := PMElementaryParticles.QuarkMasses.up_value
-  have hd := PMElementaryParticles.QuarkMasses.down_value
-  have hp := PMHadrons.CompositeMasses.proton_value
-  unfold me PMSubstrate.SIUnits.electronMassMeV at hu hd
-  nlinarith [hu.2, hd.2, hp.1]
 
 end PMHadrons.MesonMasses

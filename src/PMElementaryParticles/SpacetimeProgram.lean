@@ -1,7 +1,6 @@
 import PMConstants.ProgramClasses
 import PMElementaryParticles.EPSpine
 import PMElementaryParticles.FootprintNoGo
-import PMSubstrate.SpeciesFootprints
 import PMSubstrate.PersistencePremises
 import PMKAutomaton.ClockSymmetry
 
@@ -319,50 +318,5 @@ theorem box_one (period : ℕ) : boxConeCount 1 period = period^2 := by
 theorem box_counts :
     boxConeCount 0 Delta = 43 ∧ boxConeCount 1 Delta = 1849 ∧
     boxConeCount 2 Delta = 105995 ∧ boxConeCount 3 Delta = 6835753 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 1000000 in
-/-- Integer event fields, not total costs or measured values. -/
-theorem declared_event_counts :
-    PMSubstrate.SpeciesFootprints.Lepton.muonFootprint.events = 215 ∧
-    PMSubstrate.SpeciesFootprints.Lepton.tauFootprint.events = 3483 ∧
-    PMSubstrate.SpeciesFootprints.Quark.upFootprint.events = 4 ∧
-    PMSubstrate.SpeciesFootprints.Quark.downFootprint.events = 4 ∧
-    PMSubstrate.SpeciesFootprints.Quark.strangeFootprint.events = 173 ∧
-    PMSubstrate.SpeciesFootprints.Quark.charmFootprint.events = 2479 ∧
-    PMSubstrate.SpeciesFootprints.Quark.bottomFootprint.events = 7439 ∧
-    PMSubstrate.SpeciesFootprints.Quark.topFootprint.events = 337904 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · change sigma * Delta = 215
-    norm_num [sigma_eq, Delta_eq]
-  · change chi * Delta ^ 2 - sigma * Delta = 3483
-    norm_num [chi_eq, sigma_eq, Delta_eq]
-  · change ⌊PMSubstrate.SpeciesFootprints.Quark.anchorPoint / PMSubstrate.SpeciesFootprints.Quark.η⌋₊ = 4
-    apply Nat.floor_eq_on_Ico
-    norm_num [Set.mem_Ico, PMSubstrate.SpeciesFootprints.Quark.anchorPoint,
-      PMSubstrate.SpeciesFootprints.Quark.η, overhead, D_eq, RM_eq]
-  · change ⌊PMSubstrate.SpeciesFootprints.Quark.anchorPoint / PMSubstrate.SpeciesFootprints.Quark.η⌋₊ = 4
-    apply Nat.floor_eq_on_Ico
-    norm_num [Set.mem_Ico, PMSubstrate.SpeciesFootprints.Quark.anchorPoint,
-      PMSubstrate.SpeciesFootprints.Quark.η, overhead, D_eq, RM_eq]
-  · change ⌊PMSubstrate.SpeciesFootprints.Quark.anchorLine / PMSubstrate.SpeciesFootprints.Quark.η⌋₊ = 173
-    apply Nat.floor_eq_on_Ico
-    norm_num [Set.mem_Ico, PMSubstrate.SpeciesFootprints.Quark.anchorLine,
-      PMSubstrate.SpeciesFootprints.Quark.η, overhead, D_eq, Delta_eq, RM_eq]
-  · change ⌊PMSubstrate.SpeciesFootprints.Quark.anchorArea /
-      (PMSubstrate.SpeciesFootprints.Quark.η * PMSubstrate.SpeciesFootprints.Quark.colourDim)⌋₊ = 2479
-    apply Nat.floor_eq_on_Ico
-    norm_num [Set.mem_Ico, PMSubstrate.SpeciesFootprints.Quark.anchorArea,
-      PMSubstrate.SpeciesFootprints.Quark.η, PMSubstrate.SpeciesFootprints.Quark.colourDim,
-      overhead, D_eq, Delta_eq, sigma_eq, chi_eq, RM_eq]
-  · change ⌊PMSubstrate.SpeciesFootprints.Quark.anchorArea / PMSubstrate.SpeciesFootprints.Quark.η⌋₊ = 7439
-    apply Nat.floor_eq_on_Ico
-    norm_num [Set.mem_Ico, PMSubstrate.SpeciesFootprints.Quark.anchorArea,
-      PMSubstrate.SpeciesFootprints.Quark.η, overhead, D_eq, Delta_eq, RM_eq]
-  · change ⌊PMSubstrate.SpeciesFootprints.Quark.anchorVolume + PMSubstrate.SpeciesFootprints.Quark.capLeakTerm⌋₊ = 337904
-    apply Nat.floor_eq_on_Ico
-    norm_num [Set.mem_Ico, PMSubstrate.SpeciesFootprints.Quark.anchorVolume,
-      PMSubstrate.SpeciesFootprints.Quark.capLeakTerm, PMSubstrate.SpeciesFootprints.Quark.capLeak,
-      D_eq, Delta_eq]
 
 end PMElementaryParticles.SpacetimeProgram

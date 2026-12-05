@@ -15,7 +15,6 @@ inductive Key where
   | lIntrinsic | lEmbed | lSubstrate | nSites | rm | pm3J | cabibbo | msOverMd | nc | weinbergGut | alphaG | boundaryStorage | beta0
   | pmnsE11 | pmnsE12 | pmnsE13 | pmnsE21 | pmnsE22 | pmnsE23 | pmnsE31 | pmnsE32 | pmnsE33
   | tauRatio | protonRadius | pion0MeV | kaon0MeV | kaonPlusMeV | baryonPmJ | baryonPm3J
-  | upMeV | downMeV | strangeMeV | charmMeV | bottomMeV | topMeV
   | pionPlusMeV | fPiMeV | fKMeV | wRatio
   | gaugeHyper | gaugeColour | zEq | darkRaw
   | cLight | vonKlitzing | planckChargeAtt | planckChargeRatio | planckMass | ckmS13 | ckmS23 | ckmVcb
@@ -42,7 +41,6 @@ def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFract
   .lIntrinsic, .lEmbed, .lSubstrate, .nSites, .rm, .pm3J, .cabibbo, .msOverMd, .nc, .weinbergGut, .alphaG, .boundaryStorage, .beta0,
   .pmnsE11, .pmnsE12, .pmnsE13, .pmnsE21, .pmnsE22, .pmnsE23, .pmnsE31, .pmnsE32, .pmnsE33,
   .tauRatio, .protonRadius, .pion0MeV, .kaon0MeV, .kaonPlusMeV, .baryonPmJ, .baryonPm3J,
-  .upMeV, .downMeV, .strangeMeV, .charmMeV, .bottomMeV, .topMeV,
   .pionPlusMeV, .fPiMeV, .fKMeV, .wRatio,
   .gaugeHyper, .gaugeColour, .zEq, .darkRaw,
   .cLight, .vonKlitzing, .planckChargeAtt, .planckChargeRatio, .planckMass, .ckmS13, .ckmS23, .ckmVcb,
@@ -97,12 +95,6 @@ def Key.id : Key → String
   | .kaonPlusMeV => "kaon_plus_mev"
   | .baryonPmJ => "baryon_pmJ"
   | .baryonPm3J => "baryon_pm3J"
-  | .upMeV => "up_mev"
-  | .downMeV => "down_mev"
-  | .strangeMeV => "strange_mev"
-  | .charmMeV => "charm_mev"
-  | .bottomMeV => "bottom_mev"
-  | .topMeV => "top_mev"
   | .pionPlusMeV => "pion_plus_mev"
   | .fPiMeV => "f_pi_mev"
   | .fKMeV => "f_k_mev"
@@ -218,12 +210,6 @@ def bounds : Key → Rat × Rat
   | .kaonPlusMeV => (493.676245, 493.676246)
   | .baryonPmJ => (5.94e-10, 5.97e-10)
   | .baryonPm3J => (6.07e-10, 6.08e-10)
-  | .upMeV => (2.055, 2.062)
-  | .downMeV => (4.623, 4.63)
-  | .strangeMeV => (93.5, 93.58)
-  | .charmMeV => (1267.02, 1267.48)
-  | .bottomMeV => (4180.9, 4182.3)
-  | .topMeV => (172657, 172686)
   | .pionPlusMeV => (139.570411, 139.570412)
   | .fPiMeV => (130.27, 130.28)
   | .fKMeV => (154.56, 154.57)
@@ -277,7 +263,7 @@ def bounds : Key → Rat × Rat
 
 def Key.unit : Key → String
   | .electronMassInput | .vev | .higgsMass => "GeV"
-  | .pion0MeV | .kaon0MeV | .kaonPlusMeV | .pionPlusMeV | .fPiMeV | .fKMeV | .upMeV | .downMeV | .strangeMeV | .charmMeV | .bottomMeV | .topMeV => "MeV"
+  | .pion0MeV | .kaon0MeV | .kaonPlusMeV | .pionPlusMeV | .fPiMeV | .fKMeV => "MeV"
   | .protonRadius => "fm"
   | .cLight => "10^7 m/s" | .vonKlitzing => "Ω" | .planckMass => "GeV"
   | .wMassUnc | .zMassUnc => "GeV"
@@ -303,7 +289,6 @@ def Key.inputs : Key → List String
   | .wMassUnc | .zMassUnc => ["electron_mass_input"]
   | .rydbergEV | .bohrRadius => ["electron_mass_input"]
   | .pion0MeV | .kaon0MeV | .kaonPlusMeV | .pionPlusMeV | .fPiMeV | .fKMeV => ["electron_mass_input"]
-  | .upMeV | .downMeV | .strangeMeV | .charmMeV | .bottomMeV | .topMeV => ["electron_mass_input"]
   | .protonRadius => ["electron_mass_input"]
   | .tauLifetimeFs => ["measured_muon_lifetime", "B_e"]
   | .tauLifetimeE8Natural => ["B_e"]
@@ -371,7 +356,6 @@ def Key.theoremName : Key → String
   | .kaonPlusMeV => "PMHadrons.CompositeMasses.kaonPlus_mev_value"
   | .baryonPmJ => "PMCosmology.Primordial.baryon_windows"
   | .baryonPm3J => "PMCosmology.Primordial.baryon_windows"
-  | .upMeV => "PMElementaryParticles.QuarkMasses.up_value"
   | .pionPlusMeV => "PMHadrons.MesonMasses.pionPlus_mev_value"
   | .fPiMeV => "PMHadrons.PionWidth.pionDecayConstantMeV_bounds"
   | .fKMeV => "PMHadrons.KaonWidth.kaonDecayConstantMeV_bounds"
@@ -422,11 +406,6 @@ def Key.theoremName : Key → String
   | .bohrRadius => "PMAtoms.bohrRadius_bounds"
   | .shell4 => "PMAtoms.shell_capacities"
   | .generations => "PMSubstrate.Generation.card"
-  | .downMeV => "PMElementaryParticles.QuarkMasses.down_value"
-  | .strangeMeV => "PMElementaryParticles.QuarkMasses.strange_value"
-  | .charmMeV => "PMElementaryParticles.QuarkMasses.charm_value"
-  | .bottomMeV => "PMElementaryParticles.QuarkMasses.bottom_value"
-  | .topMeV => "PMElementaryParticles.QuarkMasses.top_value"
 
 /-- The paper that derives the value (for `--paper=N` filtering). -/
 def Key.paper : Key → Nat
@@ -452,7 +431,6 @@ def Key.paper : Key → Nat
   | .kaonPlusMeV => 5
   | .baryonPmJ => 6
   | .baryonPm3J => 6
-  | .upMeV => 5
   | .pionPlusMeV => 5
   | .fPiMeV | .fKMeV => 5
   | .wRatio => 3
@@ -489,11 +467,6 @@ def Key.paper : Key → Nat
   | .bohrRadius => 5
   | .shell4 => 5
   | .generations => 5
-  | .downMeV => 5
-  | .strangeMeV => 5
-  | .charmMeV => 5
-  | .bottomMeV => 5
-  | .topMeV => 5
   | .msOverMd | .pm3J | .cabibbo => 4
   | .inverseAlpha | .alpha => 1
   | .jarlskog | .wolfLambda | .wolfA | .wolfRho | .wolfEta | .sin2Theta12 | .sin2Theta23 | .sin2Theta13 | .pmnsJ => 4
@@ -517,8 +490,7 @@ def Key.section (k : Key) : String :=
 
 /-- Within a section, the protocol (elementary-particle) masses come first. -/
 def Key.sectionRank : Key → Nat
-  | .muonRatio | .tauRatio | .upMeV | .downMeV | .strangeMeV | .charmMeV | .bottomMeV
-  | .topMeV | .neutrinoFloor => 0
+  | .muonRatio | .tauRatio | .neutrinoFloor => 0
   | _ => 1
 
 /-- A best-effort LaTeX formula for the value, for `--latex`. Empty if not recorded. -/
@@ -571,12 +543,6 @@ def Key.formula : Key → String
   | .kaonPlusMeV => "(\\sigma+\\chi)\\alpha^{-1}-\\sigma+D\\pi-1/\\sqrt2-\\alpha(\\sigma-\\chi)/\\chi"
   | .baryonPmJ => "B(\\mathrm{pm}J)"
   | .baryonPm3J => "B(\\mathrm{pm3}J)"
-  | .upMeV => "m_{u}"
-  | .downMeV => "m_{d}"
-  | .strangeMeV => "m_{s}"
-  | .charmMeV => "m_{c}"
-  | .bottomMeV => "m_{b}"
-  | .topMeV => "m_{t}"
   | .pionPlusMeV => "2\\alpha^{-1}-\\sigma\\chi+1/(\\nu-\\chi)+\\sigma+D-\\alpha(\\sigma-\\chi)/\\chi"
   | .fPiMeV => "f_\\pi=v/(\\Delta^2+\\Delta-\\chi)"
   | .fKMeV => "f_K=v/(\\Delta^2-\\nu^2)"
@@ -675,8 +641,6 @@ def Key.caveat : Key → String
   | .vud => "undressed; compare vud_dressed"
   | .muonRatio => "tier ledger (paper assignment, declared input; not yet read from the wire); documented ~2.4σ model tension; legacy tier ledger; the KA/PMAction light spectrum reduces tau/mu to one open carrier ratio (EP OVERVIEW, legacy ledgers)"
   | .tauRatio => "tier ledger (paper assignment, declared input; not yet read from the wire); documented ~2.1σ model tension; legacy tier ledger; the KA/PMAction light spectrum reduces tau/mu to one open carrier ratio (EP OVERVIEW, legacy ledgers)"
-  | .upMeV | .downMeV | .charmMeV => "tier ledger (paper assignment, declared input; not yet read from the wire); documented model tension"
-  | .strangeMeV | .bottomMeV | .topMeV => "tier ledger (paper assignment, declared input; not yet read from the wire)"
   | .fKMeV => "FLAG 2024 lattice ~3.8σ low; assigned fK formula"
   | .fPiMeV => "FLAG 2024 lattice agrees"
   | .tauLifetimeFs => "uses measured muon lifetime and B_e; 0.82 fs comparison uncertainty already combines 0.5 fs measurement and about 0.65 fs from B_e; partial-width ratio includes phase space (derived), W propagator (E8 M_W) and one-loop QED at each lepton scale (the same supplied leptonic running law at the tau scale)"

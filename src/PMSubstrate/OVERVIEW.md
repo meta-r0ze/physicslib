@@ -188,15 +188,7 @@ savings do not impose a sign on every use of those pillar names in a particle.
 
 ## Species ledger grammar
 
-`SpeciesFootprints.Grammar.baseline_form` and `values_unchanged` give one
-baseline/provision/savings grammar and exact preservation for all nine fermion
-ledgers. `magnitudes_nonnegative` certifies the primitive magnitudes. The EP
-OVERVIEW's full term table records 19 proposed physical assignments, all open,
-with zero conditional algebraic sign conflicts; `exception_counts` counts
-12 retained implementation residual pieces. `residuals_exact` exhausts those
-fields. No residual is moved into a physical pillar merely because its sign
-matches. The generic inclusion-exclusion/Euler results require actual shared
-sets/cells before they can supply a particle credit. Physical derivations remain open.
+`SpeciesFootprints` keeps only the legacy lepton ledgers, to retire (EP TODO).
 
 ## One-period causal cones
 
