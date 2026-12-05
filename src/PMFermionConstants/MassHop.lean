@@ -285,13 +285,16 @@ theorem third_return_coordination :
       [(4, 0), (4, 0), (4, 0), (4, 0), (3, 1), (3, 1), (3, 1), (3, 1)] := by
   decide +kernel
 
-/-- **Loops that close inside the refresh.** Every clock-generation (mu) packet has a branch
-whose round trip closes within one tick. In the third generation (tau) the packets Economy keeps
-(`third_return_coordination`) close every branch exactly at the refresh and none earlier
-(`third_return_profile`). Candidate holonomy rule: a covering phase is saved only along a loop
-that closes before the refresh; a return that coincides with the refresh is the refresh event
-itself (`PersistenceMechanics.ReturnCoordination`). Then mu saves the 2 pi covering phase and
-tau saves D instead. -/
+/-- **Closed loops for holonomy.** Every clock-generation (mu) packet has a closing branch: its
+round trip ends within one tick. No third-generation (tau) branch closes in any packet
+(`long_round_trips`); the packets Economy keeps return every branch exactly at the refresh
+(`third_return_coordination`). [Reading of PM-1 Toll with `PersistenceMechanics.BranchPricing`:
+a branch that does not return the configuration within its phase is not a valid transition,
+so it has no closed loop.] Holonomy rule: the 2 pi covering phase is saved only along a closing
+branch. mu saves it; tau has none, and its Protocol saving is the D coordinated returns. The
+rule must use closing branches, not "returns before the refresh": a tau packet with tick-42
+returns would otherwise gain the 2 pi saving and Economy would prefer it (-1 event saved less,
+-2 pi more), against `fewest_events`. -/
 theorem loop_within_refresh :
     (∀ p ∈ packets 0 (leptonL 1), ((hopsFrom 0 1 p).any fun r => decide (bestReturn 0 p r ≤ 1)) = true) ∧
     ((packets 2 (leptonL 1)).filter fun p =>

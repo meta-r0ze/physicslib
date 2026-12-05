@@ -147,6 +147,8 @@ def premisesOf : Kind → List Premise
       "PM-1-Arch/paper/6_system2_impedance.tex Map: chi full turns to close, one transition per closure (descartes, sphere_two_turns); CorrectionsII.DegreeOneBoundaryCovering"⟩,
     ⟨"DynamicalPricing", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex signs: Protocol merges equivalent attempts and creates none, so its saving is the merged structural part of the uncoordinated baseline (PMSubstrate.PersistencePremises.merging_lowers; LedgerSigns)"⟩,
+    ⟨"covering phase saved only along a closing branch (mu yes, tau none)", definition,
+      "PM-1-Arch/paper/6_system2_impedance.tex Toll: a branch that does not return the configuration within its phase is not a valid transition (PersistenceMechanics.BranchPricing); MassHop.loop_within_refresh, long_round_trips"⟩,
     ⟨"BoundaryHolonomyOwnsPath (P1 subsumed)", model, "BoundaryInterface"⟩]
  | .boundaryCredit =>
    [⟨"configuration chart (2 boundary-point coordinates)", upstream, "PMSubstrate.DerivedParameters.configDim"⟩,
