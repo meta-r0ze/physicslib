@@ -26,7 +26,7 @@ This module exports these names, and defines no new physical reading.
 * MuonLifetimeCorrected: `muonLifetimeCorrected`, `corrected_bounds`.
 * MuonLifetimeHigherOrder: `lifetime`, `lifetime_bounds`.
 * TauLifetimeCorrected: `tauLifeCorrected`, `tau_lifetime_corrected`.
-* SpeciesFootprints.Lepton: `muon`, `tau`.
+* LEGACY (to retire, see TODO): SpeciesFootprints.Lepton: `muon`, `tau`.
 * SpeciesFootprints.Quark: `up`, `down`, `strange`, `charm`, `bottom`, `top`.
 * LeptonMasses: `muon_value`, `tau_value`.
 * QuarkMasses: `up_value`, `down_value`, `strange_value`, `charm_value`, `bottom_value`, `top_value`.

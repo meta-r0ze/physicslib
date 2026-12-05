@@ -7,7 +7,7 @@ import PMAction.ReferenceDetuning
 `PMAction.ReferenceDetuning.stationary_iff`: the reference background, on the second wall, is a
 stationary zero mode exactly when that wall's on-site detuning vanishes. The second wall is the
 `D₂` slot of `CompositeSchur` (wall `false`; `Y` maps it to wall `true`). So `δ_F = 0`, and the
-light mass of `PMFermionConstants.LightSplit.composite_expansion2` factors:
+light mass of `PMFermionConstants.LightSplit.composite_expansion2` (retired; git history) factors:
 
 * `reference_wall_factorization`: `M = cyc κ_R · Y⁻¹ · (δ_O + cyc κ_O) = D_R · (δ_O + cyc κ_O)`,
   `D_R = diag(κ_R/y)` (shifted to the generation index as in `CompositeSchur.cyc_mul_cycInv`).
@@ -17,7 +17,7 @@ right factor `δ_O + cyc κ_O` carries the other wall's detuning and carriers. I
 `δ_O · 1` when `|κ_O| ≪ |δ_O|`, and then the masses are `δ_O |κ_R(e g)|/|y|` and the left rotation
 is small. The seesaw term `δ_F δ_T Y⁻¹` is absent.
 
-With the swap × exchange symmetry (`PMFermionConstants.LightSplit.light_split`), `κ_O(s) = κ_R(c)` and
+With the swap × exchange symmetry (`PMFermionConstants.LightSplit.light_split` (retired; git history)), `κ_O(s) = κ_R(c)` and
 `κ_O(c) = κ_R(s)`: the light ratio is `κ_R(s)/κ_R(c) = κ_R(s)/κ_O(s)`, one class's carrier on versus
 off the reference's wall.
 -/

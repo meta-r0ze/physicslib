@@ -1,9 +1,12 @@
 import PMAction.GenerationOrientation
 
 /-!
-# A generation-diagonal coupling from a crossing and a label-class carrier
+# Mass-operator structure for mixing: a generation-diagonal coupling
 
-Step 3 of the generation sector (`PMFermionConstants/TODO.md`). Within one orientation convention
+This module gives the STRUCTURE of the mass operator (which walls and classes a mass joins), used for
+flavour mixing (PMFlavor). Mass values come from the Tier Ladder (`RowTemplate`), not from here.
+
+Within one orientation convention
 (`GenerationWalls.side`: generation `g` carries class `g + 1` on wall `true`, `g − 1` on wall
 `false`), wall is chirality (`PMAction.DomainWall`), so a mass joins a generation's two walls.
 

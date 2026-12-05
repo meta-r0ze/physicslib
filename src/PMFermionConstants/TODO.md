@@ -18,13 +18,6 @@
 - Muon decay on the Tier Ladder: first prove a positive-electron many-body stability threshold and a two-generation mode/clock/current bridge. Use the total parent mass and massive-daughter phase space. Admit the measure, the charged-current restriction (`SectorStability`, named) and the hazard readout; then recertify the lifetime.
 - Tau decays after the tier-2 record: tau mode, electronic branch, hadronic channels; then the common-coupling, finite-W, phase-space and radiative hypotheses. Muon higher-order coefficients contain supplied virtual tau and hadronic terms.
 
-## Generation mass mechanisms
+## Boundary chain cleanup
 
-- Derive class/wall/type-resolved carriers, their normalized node-restoring process and the attempt-to-clock map. Determine K/k and its reciprocal branch; do not select from comparisons.
-- Derive whether e and u need an extra carrier factor relative to nu and d. Test charge-dependent dressing, wall asymmetry and the conjugate link; derive, do not fit. `NodeCarriers.wall_asymmetry` blocks one common wall law without an execution bridge.
-- Decide whether primitive attempts are species-blind; derive the internal-read schedule, same-spectrum replacement family and non-read bills before applying `FlipReadPricing`. Derive any type-dependent flip or orientation from the admitted link, not the supplied spectrum.
-- Derive the joint sector/reference rest execution: ownership, event counts, mandatory response, common primitive clock and amplitude-to-count map. Substrate service quotas do not determine carrier attempts.
-- Resolve the fermion mass-unit/occupied-phase calibration and full-wall/effective-operator bridge before interpreting the Economy kernel as an electron. Derive first-generation next-order masses.
-- Derive the viable/non-viable boundary and admitted disturbance of `PMFermionConstants.CriticalLoop` before selecting a loop deficit as Margin. Bound the varying nonzero singular denominator, including complex carrier phases, before using its conditional spectral error estimate.
-
-- Derive the fermion sector disturbance, deadline and mandatory response work before applying OperationalClock; use KA SectorDisturbance only for its geometric/background inventory, not a selected event rate.
+- `BoundaryIntervals` and `BoundaryAssembly` hold the retired v1 interval machinery (`IntervalConvention`, `rawLo`/`rawHi`, `includedTotal`, `boundaryIntervalLo`/`Hi`), and `CorrectionsIILedger` holds the v1 normalizer (`prediction`, `electronTotal`). Live uses: `governorEntry` (Coefficients) and `fiveSameGovernorFree`; `NestedCase`, `keptPath`, `tauCapacity` (BoundaryClosures); `colourProvision`, `colour_provisions` (UnitSubsumption). Move those to the modules that use them (or retire them if they only served v1), re-point `BoundaryClosures` to import `BoundaryProtocol`, then delete both files and the normalizer. Afterwards check `BoundaryRates` (`ThreeBodyWeakBound`, a model premise) and `BoundaryTop` (`topLoss`).

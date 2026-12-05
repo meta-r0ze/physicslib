@@ -12,7 +12,7 @@ identification; O = open. See [SCOPE](../../SCOPE.md#named-premises).
 | Layer | Input / owner |
 | --- | --- |
 | Upstream | PersistenceMechanics, PMSubstrate, PMAction, PMConstants, KA, EP |
-| This library | Tier Ladder subsystems, coefficients, rows, v1/v2 records |
+| This library | Tier Ladder subsystems, coefficients, rows (`RowTemplate`) |
 | Downstream | PMFlavor, PMHadrons, PMAtoms, PMCosmology |
 
 ## Tier Ladder
@@ -101,28 +101,17 @@ One template (`RowTemplate.row`): held provision less the unit, plus pillar term
 | Row | Tier | A | B | C | Status |
 | --- | --- | --- | --- | --- | --- |
 | e | 0 | 1 (unit, Margin floor) | none | none | Unit by definition |
-| mu | 1 | sigma * Delta | none | -chi, -pi*chi, (sigma+chi) a/(1-a) | Conditional (v2) |
+| mu | 1 | sigma * Delta | none | reference credit -chi, holonomy -pi chi, legs (sigma+chi) a/(1-a) | Conditional (`row_mu`) |
 | tau | 2 | carried area chi Delta^2; A line sigma Delta; carried suppression -chi sigma Delta (`Localization.carried_suppression`) | none | reference credit -chi, legs as mu; Protocol -D (`third_return_coordination`), no holonomy (`loop_within_refresh`) | Conditional (named premises) |
-| s | 1 | D * Delta / eta | colour record | colour Protocol in [0, pi] | Conditional (v1 interval) |
-| b | 2 | D * Delta^2 / eta via shared cone | colour record | as s | Underived (cone tier comes from tau's tier) |
-| t | saturation | budget level | weight ~0 | y = 1 | Conditional |
-| u, d, c | - | - | - | - | Not derived (first-generation kernel; charm shift) |
+| s, b | 1, 2 | colour cone D Delta^n / eta (`colourRow`) | colour record | carried slot open | Not derived |
+| t | saturation | budget level | weight ~0 | y = 1 | Conditional (`ZeroReserveIdentification`) |
+| u, d, c | 0, 0, 2 | colour cone (`colourRow`) | colour record | carried slot open | Not derived |
 
 Comparison scales (`ReadoutScale`): charged leptons and t on shell; c and b at their own mass; u, d, s only through composites.
 
-### Recorded comparisons (tools/e8p only; not inputs)
+### Exports
 
-| Row | v1 (Round 13) | v2 |
-| --- | --- | --- |
-| mu | 210.869, +1.98% | 206.768272, -5.5e-8 relative |
-| tau | 3902.14, +12.2% | excluded |
-| s | [169.87, 173.01], -7.2% to -5.4% (MS-bar) | normalization shift only |
-| b | [7435.2, 7438.3], -9.2% (MS-bar) | flagged underived |
-| t | 340,669.6, +0.88% | 340,712 |
-
-v1 and v2 records are permanent. Full output: `tools/e8p/e8p_output.txt`,
-`e8p_output_v2.txt`. The v2 boundary reassignment was noticed with the v1
-muon miss in view; its justification is PM-3 System 5.
+`Values` exports the lepton rows and their certified enclosures (`RowTemplate.rowBounds`, `row_bounds`); `tools/e8p --tier-ladder` renders them against PDG. Quark rows are exported when derived.
 
 ### Errors found and fixed
 
@@ -140,14 +129,12 @@ tau area), chi(S^0) (tier-2 slice ends, a retired A-side candidate).
 
 ## Source and record rules
 
-Use `Values` for public Tier Ladder exports. EP `Values` retains catalogue,
-legacy mass and lifetime exports. `Coefficients` is a source registry, not a
+Use `Values` for public Tier Ladder exports. EP `Values` retains catalogue
+and lifetime exports. `Coefficients` is a source registry, not a
 second numeric export API. The existing named premises and derivation limits
 move with their modules; this split does not close any open mechanism.
 
-The freeze verifiers read the original commits (v1 c0ff3d3, v2 ff95d5b).
-Manifests and saved comparison output remain permanent. Current module paths
-can change without rewriting the historical record. Working notes stay in
+Working notes stay in
 Lean docstrings; retired code stays in git history.
 
 ## Tried and retired
@@ -172,43 +159,4 @@ Lean docstrings; retired code stays in git history.
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Generation mass readings: Tier Ladder, MassHop, GenerationDiagonal, LightSplit and CriticalLoop/CriticalSpectrum | GenerationKeys; KA clock/typed walk; EP placement; PMAction generic spectra/Schur laws | PMFlavor consumes mass results; downstream composites consume the established ledger APIs | Check physical admission, carriers, detuning, held region and currency here. Clock geometry alone does not set these. |
-
-
-## Critical generation loop: determinant, Margin and the deficit
-
-| Result | Lean object | Scope |
-| --- | --- | --- |
-| Economy is a critical loop | `PMFermionConstants.CriticalLoop.critical_iff`, `economy_is_critical`, `zero_detuning_critical` | For delta nonzero, det(delta*1+cyc kappa)=0 iff prod(kappa)/(-delta)^3=1. At delta=0 use the product-zero test instead of division. |
-| Sign of a deficit | `gain_sign`, `deficit_determinant`, `raw_deficit_determinant`, `opposite_deficit_determinant`, `wrong_sign_no_zero_mode` | Normalized gain 1-eps, or RAW signed gain -(1-eps), gives det=eps*delta^3. A negative normalized gain gives det=(2-eps)*delta^3 and is not near a zero mode at eps=0. |
-| Criticality does not force zero metric Margin | `critical_positive_margin` | An explicit critical loop lies inside a viable interval with positive infDist to its complement. Spectral zero and a physical non-viable boundary are not identified by the tree. Generic fragility is applicable only after a boundary identification; it supplies arbitrarily small fatal perturbations, not failure under every nonzero perturbation. |
-| Deficit lifts the determinant | `forwardDeficit`, `forward_deficit_det`, `forward_deficit_nonsingular`, `deficit_nonsingular` | The specified real forward path has det M=-eps*(1-eps)*t^6*k^6. For k,t>0 and 0<eps<1 it is nonsingular. This is not a selection or persistence requirement for eps. |
-| Coefficient and finite error | `linearCoefficient`, `coefficient_four`, `ratio_error_identity`, `conditional_ratio_error_bound`, `coefficient_from_heavy`; PMFermionConstants `PMFermionConstants.CriticalSpectrum.coefficient_matches` | The critical determinant-response coefficient is c(t)=2t^4/[(t^4+t^2+1)(sqrt((t^4-1)^2+4t^2(t^4+t^2+1))-|t^4-1|)]. At t=4, 0.05820<c<0.05821. The operator's heavy-mode variation estimate is still needed to assert its full quadratic-error spectrum law. |
-
-The finite bound is explicit: for nonnegative eps,P,L, D0>0, D>=D0/2 and
-|D-D0|<=L*eps,
-
-`|eps*(1-eps)*P/D - eps*P/D0| <= 2P(L+D0)/D0^2 * eps^2`.
-
-For the real forward path P=t^6*k^6 and D=m2^2*m3. The critical denominator
-D0 supplies c=P/D0. This is a CONDITIONAL ratio bound: no unproved perturbation
-bound for the actual nonzero singular modes is silently supplied. The specified
-path is real; a general complex carrier perturbation needs its own invariants
-and spectral estimate. PMFermionConstants `PMFermionConstants.CriticalSpectrum.product_coefficient_four_lt_one` and
-`unit_product_limit_four_impossible` show that the determinant coefficient of m1*m3/(eps*m2^2) is below one at fixed
-t=4. Thus the proposed unit coefficient is not the exact fixed-t first-order
-coefficient; a large-t approximation would be an additional limit.
-
-### Existing deficit candidates (no candidate is selected)
-
-| Candidate | Existing Lean object | Derived eps_loop? | Implied m1/m2 |
-| --- | --- | --- | --- |
-| Substrate Margin term / noise floor | `PMSubstrate.marginTerm`, `PersistenceEvents.corrections_as_probabilities` | None: a substrate event weight is not a relative determinant deficit or a particle failure boundary. | None without the missing map. |
-| VEV axis shares | PMConstants `VevNoise.noise_share`, `VevReadout.normalized_share` | None: shares are Y/3 under the stated repair/symmetry premises, with a VEV readout; no generation-loop deficit identification follows. | None. Substituting Y or Y/3 for eps would be a new premise. |
-| Fixed walk rates / Wilson point | KA `FixedWalk.fixedRates`, `fixedWilsonPoint_eq` | None: the bare kinetic/Wilson cancellation is not the relative interacting carrier-cycle deficit. | None. |
-| Node legs and passage weights | PMAction `NodeElimination`; KA `NodeCarriers`, `SectorToll` | None: passage amplitudes, admittances and event prices are distinct from the loop's relative determinant deficit. | None. |
-| Physical non-viable set and disturbance / correction execution | Generic `Pillars.fragility`, `MinimumMargin`; KA `ColourMap.ReferenceRecord` | Not supplied for the generation loop. Criticality alone does not construct it. | None until that boundary and perturbation are derived. |
-
-First-generation mass as a Margin effect is therefore an open identification,
-not a theorem requiring a deficit for persistence. No eps value or measured
-comparison is introduced here.
+| Generation masses: the Tier Ladder (`RowTemplate`, `MassHop`); mass-operator structure for mixing (`GenerationDiagonal`) | GenerationKeys; KA clock/typed walk; EP placement | `Values` exports to e8p; PMFlavor uses `GenerationDiagonal` for mixing | Check the switches (`lepton_switches`) and the pillar terms here. |

@@ -13,25 +13,13 @@ The four uses of two are different objects: configuration chart dimension,
 defect Euler characteristic, orientation labels, and a spatial slice's S^0
 ends. The last candidate is type-checked only. Its endpoint locations, actual
 paid regulation region, physical admission and generation assignment remain
-open; no tau or bottom term is defined. No new physical premise is asserted.
+open. No new physical premise is asserted.
 -/
 noncomputable section
 namespace PMFermionConstants.SubsystemAudit
 open PMElementaryParticles
 open Finset PMSubstrate PMSubstrate.E8Values SupportDimension CorrectionsII BoundaryCredits
 open SectorCurrency
-
-/-- Current applicability assessment, not a mutation of preserved v2 exports. -/
-def rowStatus : BoundaryClosures.IncludedRow → Coefficients.Status
- | .tau | .bottom => .underived
- | .top => .open
- | _ => .namedPremise
-
-theorem bottom_and_tau_underived : rowStatus .bottom=.underived ∧ rowStatus .tau=.underived := ⟨rfl,rfl⟩
-
-theorem bottom_export_is_only_a_certificate :
- (∃ q,BoundaryConventionV2.tierLadderBoundsV2 .bottom=some q) ∧ rowStatus .bottom=.underived :=
- ⟨⟨_,rfl⟩,rfl⟩
 
 theorem no_A_layer_after_one {n : ℕ} (hn : 2≤n) :
  fresh channels TierTwoGap.AIncrement n=∅ := by

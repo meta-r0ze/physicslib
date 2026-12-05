@@ -1,4 +1,5 @@
-import PMFermionConstants.BoundaryCertificatesV2
+import PMFermionConstants.TierTwoGap
+import PMFermionConstants.BoundaryTop
 
 /-!
 # Canonical partition-coefficient references (no new mass values)

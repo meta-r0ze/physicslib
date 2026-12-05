@@ -398,7 +398,7 @@ shows closed injective updates cannot finitely prepare a stationary state.
   `δ₂ (a, b, 0, 0)` (`second_wall_action`), so it is a zero mode exactly when `δ₂ = 0`
   (`stationary_iff`); the other wall's detuning is free. If the reference persists as a stationary
   zero mode of the update the flavour fermions see, the on-site chirality flip lives only on the
-  wall without the reference: the maximal wall asymmetry `PMFermionConstants.LightSplit` needs, from a
+  wall without the reference: the maximal wall asymmetry `PMFermionConstants.LightSplit` (retired; git history) needs, from a
   structural source.
 - `ReferenceWallRotation`: with `M = D_R (δ_O + cyc κ_O)` (`ReferenceWallFactorization`), the reference-wall
   Gram matrix is `D_R (X Xᴴ) D_Rᴴ` (`left_gram`); `cyc κ (cyc κ)ᴴ` is diagonal (`cyc_gram_offdiag`), so

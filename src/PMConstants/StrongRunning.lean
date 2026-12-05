@@ -1,6 +1,5 @@
 import PMConstants.ScaleResponse
 import PMConstants.ElectroweakBounds
-import PMSubstrate.SpeciesFootprints
 
 /-!
 # The strong-coupling running test to the tau mass
@@ -8,10 +7,8 @@ import PMSubstrate.SpeciesFootprints
 The paper runs `α_s` from the Z mass to the tau mass with one-loop `β₀ = 9` (three flavours)
 across the whole interval, then multiplies by `15/16` ("sterile channel").
 
-* `flavour_order`: with Paper V's own quark masses (in electron units),
-  `m_c < m_τ < m_b < M_Z`. Under the species-additive, threshold response of
-  `ScaleResponse` (a species screens only above its mass), five flavours are active on
-  `[m_b, M_Z]` and four on `[m_τ, m_b]`.
+* Flavour thresholds (which quarks are active between `m_τ` and `M_Z`) need the derived masses,
+  which live above this library (Tier Ladder); see PMConstants TODO.
 * `three_flavours_inflate`: for any positive log intervals, using three flavours throughout
   gives a strictly smaller `α_s⁻¹` (larger `α_s`) at the tau mass than the threshold law.
   The excess is `(1/2π)((4/3)L₁ + (2/3)L₂)`.
@@ -27,36 +24,11 @@ noncomputable section
 namespace PMConstants.StrongRunning
 open PMConstants CertifiedConstants
 
-/-! ## Flavour thresholds from Paper V's masses (units of `m_e`) -/
-
-open PMSubstrate.SpeciesFootprints
-
 /-- Uncorrected E8 neutral heavy-branch gap in electron units. -/
 def mZ : ℝ :=
   Real.sqrt (GaugeSpectrum.zMassSquared PMSubstrate.causalCoupling ElectroweakBounds.electronGeV) /
     ElectroweakBounds.electronGeV
 
-theorem flavour_order : Quark.charm < Lepton.tau ∧ Lepton.tau < Quark.bottom ∧
-    Quark.bottom < mZ := by
-  rw [Quark.charm_ledger, Lepton.tau_ledger, Quark.bottom_ledger]
-  unfold Quark.anchorArea Quark.η Quark.colourDim Quark.latencyTerm Quark.latencyRatio
-  rw [PMSubstrate.E8Values.D_eq, PMSubstrate.E8Values.Delta_eq,
-    PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.overhead_eq]
-  have he : ElectroweakBounds.electronGeV ≠ 0 := by
-    norm_num [ElectroweakBounds.electronGeV, PMSubstrate.SIUnits.electronMassGeV,
-      PMSubstrate.SIUnits.electronMassMeV]
-  have hz : 89.57 < mZ * ElectroweakBounds.electronGeV := by
-    unfold mZ
-    rw [div_mul_cancel₀ _ he]
-    exact ElectroweakBounds.z_mass_bounds.1
-  norm_num [ElectroweakBounds.electronGeV, PMSubstrate.SIUnits.electronMassGeV] at hz
-  refine ⟨by norm_num, by norm_num, ?_⟩
-  norm_num
-  linarith
-
-/-! ## One-loop inverse coupling over two intervals -/
-
-/-- Threshold law: `L₁ = log(M_Z/m_b)` with five flavours, `L₂ = log(m_b/m_τ)` with four. -/
 def invThreshold (a L₁ L₂ : ℝ) : ℝ :=
   1/a - (11 - 2*5/3)/(2*Real.pi) * L₁ - (11 - 2*4/3)/(2*Real.pi) * L₂
 

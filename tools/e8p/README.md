@@ -22,7 +22,7 @@ e8p [--paper=N] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [--per
   --audit     compare each value with its experimental reference (σ), per-paper χ² and total
   --digits N  0..50 (default 18); more digits do not narrow the intervals
   --periodic-table [N]  configuration, Hund 2S+1, E8 nuclear mass vs measured (default 20 rows)
-  --tier-ladder   explicit frozen Tier Ladder comparison; see TierLadderReferences.md
+  --tier-ladder   Tier Ladder rows from PMFermionConstants.Values against PDG
   --nuclear       typed nuclear-graph diagnostic (H-3/He-3/He-4)
   --summary       one Markdown page (scoreboard, comparisons by agreeing digits, tensions); `e8p --summary > PREDICTIONS.md`
   --shells        E8 Nilsson single-particle ladder (PMAtoms.nilssonE8CostQ), gaps, closures vs magic numbers
@@ -227,54 +227,9 @@ nor a joint confidence interval; this comparison is excluded from sigma scores.
 No inverse fit or experimental datum enters the model enclosure.
 
 
-## Frozen Tier Ladder comparison
+## Tier Ladder
 
-`e8p --tier-ladder` is an explicit opt-in report. It is separate from the legacy
-mass rows and is not run by the default catalog or audit. Model enclosures and
-premises come only from `PMFermionConstants.Values`; measured masses occur
-only in the tools module. The [reference record](TierLadderReferences.md)
-fixes PDG 2024, schemes, confidence levels and uncertainty propagation.
+`e8p --tier-ladder` prints the charged-lepton rows from `PMFermionConstants.Values`
+(`RowTemplate` rows and their certified enclosures) against PDG pole masses. It renders only;
+no value is computed here. Quark rows are added when they are derived.
 
-Before measured references were loaded, all `src/` files and SCOPE were frozen
-in `tier_ladder_source_freeze.json`. The report runs
-`python3 tools/e8p/verify_tier_ladder_freeze.py`, which checks the manifest
-against commit `c0ff3d3`, including its SCOPE. Current source moves do not alter
-that historical check. Build with `lake build e8p`, then run the flag from the repository root.
-The single official saved output is [e8p_output.txt](e8p_output.txt).
-Do not change source values or premises after that run. A later mechanism
-round needs its own registered model and comparison record.
-
-Included rows: e, mu, tau, strange, bottom (MS-bar plus quoted pole estimate),
-and direct top. Up and down remain first-generation kernels, and charm's held
-tier is open; they have no predictions in this report. The report prints every
-row's conditional premises, signed differences and interval inclusion, with no
-fit, endpoint choice or aggregate interpretation. Quark schemes are explicit;
-90%-CL errors keep their quoted width and have separately labelled
-Gaussian-equivalent sigma pulls. The bottom pole estimate is not independent.
-
-The official Tier Ladder section is appended once to `e8p_output.txt`.
-The preceding legacy catalog snapshot is preserved without re-evaluation;
-it is not this round's official model comparison. `tier_ladder_run.json`
-records the command, freeze/report/output hashes and run time.
-
-
-## Tier Ladder v2 (separate record)
-
-`e8p --tier-ladder-v2` prints v1/v2 side by side with the same frozen PDG 2024
-references and reporting conventions. The original recorded sources, report and manifests remain in git. Live
-modules use the new library paths; private reference literals and numeric
-expressions remain unchanged. The verifier checks their recorded equality. The new output is
-`e8p_output_v2.txt`; `tier_ladder_v2_run.json` records hashes. No v1 report is
-rewritten or appended. The v1 manifest is verified against commit `c0ff3d3`; v2 uses `ff95d5b`.
-Neither verifier hashes the working tree.
-
-Provenance is explicit: the boundary reassignment was noticed with the v1
-muon miss in view; PM-3 System 5 supplies the proposed justification. It is not
-a blind prediction. Named execution/price and path-overlap premises remain.
-Tau is v2-excluded; u/d/c stay not derived. No inverse fits or endpoint choices.
-V2 source/premise hashes identify the recorded comparison model. Later
-mechanisms need a separate model and comparison record.
-
-Freeze checks use recorded git trees: v1 `c0ff3d3`, v2 `ff95d5b`.
-Current Tier Ladder exports are in `PMFermionConstants.Values`; the historical
-manifests and saved v1/v2 outputs keep their original paths and bytes.

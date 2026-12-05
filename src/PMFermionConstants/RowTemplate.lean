@@ -1,4 +1,4 @@
-import PMFermionConstants.BoundaryCertificatesV2
+import PMFermionConstants.Coefficients
 import PMFermionConstants.MassHop
 
 /-!
@@ -23,20 +23,21 @@ Charged leptons hold `1`, `1 + sigma Delta`, `1 + sigma Delta + chi Delta^2`
 (`lepton_switches`): the reference generation has no long branch, the clock generation has
 closing branches, the third generation carries every branch.
 
-* `row_e`, `row_mu`, `row_tau`: the three lepton rows. `row_mu` is the v2 muon
-  (`BoundaryConventionV2.muon`).
+* `row_e`, `row_mu`, `row_tau`: the three lepton rows.
+* `rowBounds`, `row_bounds`: certified rational enclosures (1e-8 grid), the exports `Values` gives
+  `tools/e8p`.
 * `colourRow`: a colour record (no owned boundary) holds `D Delta^n` over the payload `eta`. Its
   carried slot is an explicit parameter: the provision framework supplies no carried area for a
   record without boundary coordinates (FC TODO, quark rows). With the slot at zero this is the
   current colour cone.
 
-This is the canonical row definition. The v1/v2 records stay permanent records; legacy quark
-ledgers (`PMSubstrate.SpeciesFootprints.Quark`) are retired row by row as each quark row is derived.
+This is the canonical row definition and the only source of row values.
 -/
 
 noncomputable section
 namespace PMFermionConstants.RowTemplate
-open PMSubstrate PMSubstrate.E8Values CorrectionsII
+open PMElementaryParticles
+open PMSubstrate PMSubstrate.E8Values SectorCurrency CorrectionsII BoundaryCredits BoundaryClosures
 
 /-- Facts about a record that switch pillar terms on. -/
 structure Switches where
@@ -75,8 +76,10 @@ theorem lepton_switches :
 theorem row_e : row eSwitches (leptonProvision 0) = 1 := by
   simp [row, eSwitches, leptonProvision]
 
-theorem row_mu : row muSwitches (leptonProvision 1) = BoundaryConventionV2.muon := by
-  simp only [row, muSwitches, leptonProvision, BoundaryConventionV2.muon, BoundaryCredits.lowerRecord]
+theorem row_mu : row muSwitches (leptonProvision 1) =
+    (sigma : ℝ) * Delta - chi - Real.pi * chi + toll (sigma + chi) causalCoupling +
+      margin (1 + (sigma : ℝ) * Delta) := by
+  simp only [row, muSwitches, leptonProvision]
   norm_num <;> ring
 
 theorem row_tau : row tauSwitches (leptonProvision 2) =
@@ -91,5 +94,62 @@ def colourRow (n : ℕ) (carried : ℝ) : ℝ := ((D : ℝ) * Delta ^ n + carrie
 /-- With an empty carried slot the colour row is the bare colour cone. -/
 theorem colour_cone (n : ℕ) : colourRow n 0 = (D : ℝ) * Delta ^ n / overhead := by
   simp [colourRow]
+
+/-! ## Certified enclosures -/
+
+theorem margin_exact (P : ℝ) : margin P = (1 : ℝ) / (7998 * P) := by
+  have hc := margin_constant
+  simp only [margin_formula, div_one] at hc
+  rw [margin_formula, hc, div_div]
+
+theorem toll_monotone {a b : ℝ} (_ha : 0 ≤ a) (hab : a ≤ b) (hb : b < 1) (L : ℕ) :
+    toll L a ≤ toll L b := by
+  have hda : 0 < 1 - a := by linarith
+  have hdb : 0 < 1 - b := by linarith
+  rw [toll_formula, toll_formula]
+  apply (div_le_div_iff₀ hda hdb).2
+  nlinarith [mul_nonneg (Nat.cast_nonneg L) (sub_nonneg.2 hab)]
+
+theorem toll_cert (L : ℕ) :
+    toll L (0.007297352562 : ℝ) ≤ toll L causalCoupling ∧
+      toll L causalCoupling ≤ toll L (0.007297352563 : ℝ) := by
+  have ha := PMConstants.CertifiedConstants.alpha_bounds
+  exact ⟨toll_monotone (by norm_num) ha.1.le causalCoupling_bounds.2 L,
+    toll_monotone causalCoupling_bounds.1.le ha.2.le (by norm_num) L⟩
+
+lemma pi_cert : (3.14159265358979323846 : ℝ) < Real.pi ∧ Real.pi < (3.14159265358979323847 : ℝ) :=
+  ⟨Real.pi_gt_d20, Real.pi_lt_d20⟩
+
+inductive LeptonRow | e | mu | tau deriving DecidableEq, Repr
+
+/-- The lepton row values. -/
+def leptonRowValue : LeptonRow → ℝ
+  | .e => row eSwitches (leptonProvision 0)
+  | .mu => row muSwitches (leptonProvision 1)
+  | .tau => row tauSwitches (leptonProvision 2)
+
+/-- Certified enclosures, in electron units. -/
+def rowBounds : LeptonRow → ℚ × ℚ
+  | .e => (1, 1)
+  | .mu => (206.76827223, 206.76827224)
+  | .tau => (3477.05145699, 3477.05145700)
+
+theorem row_bounds (r : LeptonRow) :
+    ((rowBounds r).1 : ℝ) ≤ leptonRowValue r ∧ leptonRowValue r ≤ ((rowBounds r).2 : ℝ) := by
+  cases r
+  · simp [rowBounds, leptonRowValue, row_e]
+  · have ht := toll_cert 7
+    have hp := pi_cert
+    norm_num [toll_formula] at ht
+    simp only [leptonRowValue, rowBounds]
+    rw [row_mu]
+    norm_num [margin_exact, toll_formula, sigma_eq, chi_eq, Delta_eq] at *
+    constructor <;> linarith [ht.1, ht.2, hp.1, hp.2]
+  · have ht := toll_cert 7
+    norm_num [toll_formula] at ht
+    simp only [leptonRowValue, rowBounds]
+    rw [row_tau]
+    norm_num [margin_exact, toll_formula, sigma_eq, chi_eq, Delta_eq, D_eq] at *
+    constructor <;> linarith [ht.1, ht.2]
 
 end PMFermionConstants.RowTemplate

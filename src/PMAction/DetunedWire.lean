@@ -9,7 +9,7 @@ by label (row `g` carries `κ_R(e g)`), and `cyc c` puts `c h` at `(h + 1, h)` (
 right factor acts on the other wall's single-wall modes. On those modes (`GenerationWalls`: a
 wall-`true` mode of class `c` belongs to generation `c − 1`) the move joining generations `h` and
 `h + 1` changes the class by `e (h + 1) + e (h + 2) = e h` (`single_wall_class`). There is no other
-choice: the class at `(h + 1, h)` is `h`. This is the assignment of `PMFermionConstants.LightSplit.composite_expansion2`
+choice: the class at `(h + 1, h)` is `h`. This is the assignment of `PMFermionConstants.LightSplit.composite_expansion2` (retired; git history)
 and `PMFermionConstants.GenerationDiagonal.composite_shift_then_cross`.
 
 `PMFlavor.GenerationCurrent.edge_carrier`'s class `e (h − 1)` is the carrier of a two-wall label change, which

@@ -1,14 +1,7 @@
 import PMFermionConstants.SharedFlip
 import PMFermionConstants.GenerationDiagonal
-import PMFermionConstants.LightSplit
-import PMFermionConstants.CriticalLoop
-import PMFermionConstants.CriticalSpectrum
 import PMFermionConstants.BoundaryAssembly
-import PMFermionConstants.BoundaryCertificates
-import PMFermionConstants.BoundaryCertificatesV2
 import PMFermionConstants.BoundaryClosures
-import PMFermionConstants.BoundaryConvention
-import PMFermionConstants.BoundaryConventionV2
 import PMFermionConstants.BoundaryCredits
 import PMFermionConstants.BoundaryInterface
 import PMFermionConstants.BoundaryIntervals

@@ -21,8 +21,8 @@ the second wall, components `(0, 0, a, b)`. Allow a separate detuning on each wa
 **Reading.** If the reference persists as a stationary zero mode of the same update the flavour
 fermions see (Paper II's stationarity, the premise `ChiralityConvention` already uses), the on-site
 chirality flip vanishes on the reference's wall and lives only on the other one. That is the
-maximal asymmetry `δ_R = 0` that `PMFermionConstants.LightSplit.near_maximal` requires, from a structural
-source, not a perturbative one. Consequences in `PMFermionConstants.LightSplit` (`composite_expansion2` with
+maximal asymmetry `δ_R = 0` that `PMFermionConstants.LightSplit.near_maximal` (retired; git history) requires, from a structural
+source, not a perturbative one. Consequences in `PMFermionConstants.LightSplit` (retired; git history) (`composite_expansion2` with
 one `δ` zero): the seesaw term `δ_F δ_T Y⁻¹` vanishes, and every generation's composite mass uses
 its label-class carrier on the reference's wall.
 -/

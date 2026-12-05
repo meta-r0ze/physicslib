@@ -1,7 +1,7 @@
 import PMAtoms.ShellSystem
 import PMSubstrate.Channels
 import PMSubstrate.ChannelSymmetry
-import PMElementaryParticles.QuarkMasses
+import PMSubstrate.E8Values
 
 /-! **Experimental/candidate module.** Not part of `certifiedMass`.
 
@@ -64,7 +64,7 @@ substrate differently:
   `1/ν`. What stays a reading, not a theorem: that spin–orbit *is* a uniform coupling across the
   flow channels of the coordinate sector. `1/ν` is not one of the six pillar terms.
 * `μ = χ/σ` is the same ratio as the bottom-quark latency leak
-  (`QuarkMasses.latencyRatio`; `nilssonMu_eq_latency`): boundary `χ` over embedding `σ`.
+  (`nilssonMu_eq_latency`): boundary `χ` over embedding `σ`.
 
 So the substrate has a pillar for the spacing (Governor) and a channel count for spin–orbit, and
 the comparison picks the second for spin–orbit (§2). Measured comparison (outside Lean): the
@@ -187,9 +187,8 @@ theorem alpha_standard_gaps :
 theorem nilssonKappa_eq_channel : (1 / 16 : ℚ) = 1 / (PMSubstrate.Channels.nu : ℚ) := by
   rw [PMSubstrate.Channels.nu_eq]; norm_num
 
-/-- The Nilsson `l²` ratio `μ = 2/5` is the latency ratio `χ/σ` of the quark ledger. -/
-theorem nilssonMu_eq_latency : (2 / 5 : ℝ) = PMElementaryParticles.QuarkMasses.latencyRatio := by
-  unfold PMElementaryParticles.QuarkMasses.latencyRatio
+/-- The Nilsson `l²` ratio `μ = 2/5` is `χ/σ`. -/
+theorem nilssonMu_eq_latency : (2 / 5 : ℝ) = (PMSubstrate.E8Values.chi : ℝ) / PMSubstrate.E8Values.sigma := by
   norm_num [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq]
 
 /-- Channel indices reachable from channel `0` with the generators of one sector: the four

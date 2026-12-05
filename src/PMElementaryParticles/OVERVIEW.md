@@ -136,7 +136,7 @@ number from Map; retention from `Corrections`. Tau decays wait for tier 2.
 | `LeptonMasses`, `QuarkMasses` | Declared mass formulas | Imported by PMAtoms, PMHadrons, lifetimes |
 | PMSubstrate `SpeciesFootprints` | Declared footprints, sign grammar | Shared by the above |
 | `MassScaling` | Fifth-power mass scaling | `MuonRate`, `WeakMatching` |
-| PMAction `LightSpectrum`, `CarrierRatio`; `PMFermionConstants.CriticalSpectrum` | Light-operator spectrum, carrier ratio, loop coefficient | Inputs for first-generation and carrier questions |
+| PMAction `LightSpectrum`, `CarrierRatio`; `PMFermionConstants.CriticalSpectrum` (retired; git history) | Light-operator spectrum, carrier ratio, loop coefficient | Inputs for first-generation and carrier questions |
 
 These modules do not select physical spectra. They stay until the Tier Ladder
 replaces their importers.
