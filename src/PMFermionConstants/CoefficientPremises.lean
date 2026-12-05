@@ -176,6 +176,27 @@ def premisesOf : Kind → List Premise
     ⟨"removed transition lowers the count by its price", definition, "PM-1-Arch/paper/6_system2_impedance.tex, signs"⟩,
     ⟨"MinimalRegulation (provision is the required set)", definition,
       "Economy: positive extra cost lowers survival (PMAction.PersistenceSelection.survival_strictAnti); PM-1 Selection Principle"⟩]
+ | .carriedArea =>
+   [⟨"tier-two link has no closing branch; carried lifetime exactly one refresh", upstream,
+      "MassHop.long_round_trips, third_lifetime_is_refresh, third_area"⟩,
+    ⟨"drop priced once, carry priced per tick in flight", definition,
+      "PM-1-Arch/paper/6_system2_impedance.tex Toll (PersistenceMechanics.BranchPricing)"⟩,
+    ⟨"held region covers every admitted history", definition,
+      "PersistenceMechanics.MinimumMargin.Persistent quantifies over every admitted disturbance sequence"⟩,
+    ⟨"two valid configurations per carried transition", upstream,
+      "PMSubstrate.PersistencePremises.toll_identity; MassHop.third_leading_term"⟩]
+ | .carriedSuppression =>
+   [⟨"with an owned boundary, each configuration line lies in each boundary area", upstream,
+      "Localization.carried_suppression (under LocalizationByBoundary, counted at sigma)"⟩,
+    ⟨"self-aliasing onto the record's own configuration coordinate is suppressed by the carried subsystem's Governor", definition,
+      "PM-1-Arch/paper/6_system2_impedance.tex Governor restricts transitions that threaten viability; Toll filter Causality: no self-aliasing"⟩,
+    ⟨"restriction only lowers a count", upstream, "PMSubstrate.PersistencePremises.restriction_lowers"⟩]
+ | .returnCoordination =>
+   [⟨"each packet's hops form a D-direction frame", upstream, "MassHop.hop_frame"⟩,
+    ⟨"same-tick returns are one event; a return at the refresh is the refresh event", definition,
+      "PM-1-Arch/paper/6_system2_impedance.tex Protocol merges equivalent attempts (PersistenceMechanics.ReturnCoordination)"⟩,
+    ⟨"Economy keeps the packets with the fewest remaining events", upstream,
+      "PersistenceMechanics.ReturnCoordination.fewest_events; MassHop.third_return_coordination"⟩]
 
 /-- Every coefficient has at least one classified premise. -/
 theorem premises_nonempty (k : Kind) : premisesOf k ≠ [] := by
@@ -187,13 +208,13 @@ def modelPremises (k : Kind) : List Premise :=
 
 /-- What each coefficient carries. -/
 def weight : Kind → Weight
- | .configuration | .colourMultiplier | .payload | .budget => .leading
+ | .configuration | .colourMultiplier | .payload | .budget | .carriedArea | .carriedSuppression => .leading
  | _ => .correction
 
 /-- Order for open work: leading terms, then corrections. -/
 def workOrder : List Kind :=
- [.configuration, .colourMultiplier, .payload, .budget,
-  .lineCapacity, .legs, .perLeg, .holonomy, .boundaryCredit, .margin, .governor]
+ [.configuration, .colourMultiplier, .payload, .budget, .carriedArea, .carriedSuppression,
+  .lineCapacity, .returnCoordination, .legs, .perLeg, .holonomy, .boundaryCredit, .margin, .governor]
 
 theorem workOrder_complete (k : Kind) : k ∈ workOrder := by
  cases k <;> simp [workOrder]

@@ -51,11 +51,14 @@ classifies every premise behind it.
 | Boundary credit | C, Map | chi (two boundary-point coordinates) | Named premises |
 | Margin | record, Margin | Delta * marginTerm / provision | Named premises |
 | Governor | record, Governor | 0 (minimal provision) | Named premises |
+| Carried area | C, Capacity | chi per Delta^2 (tier-two carried link) | Named premises |
+| Carried suppression | C, Governor | sigma per line event per boundary coordinate | Named premises |
+| Return coordination | C, Protocol | D (tier-two carried returns) | Named premises |
 
 | Premise class | Meaning | Count |
 | --- | --- | --- |
-| upstream | Proved elsewhere | 27 |
-| definition | Cited reading of a PM definition | 40 |
+| upstream | Proved elsewhere | 33 |
+| definition | Cited reading of a PM definition | 44 |
 | mathematics | Standard maths or physics, not proved here | 5 |
 | model | Not forced. Open work (`CoefficientPremises.workList`) | 6 |
 
@@ -77,7 +80,7 @@ support dimension of what it regulates), and the family ladder
 
 Held dimension equals the support dimension of the regulated coordinates; support
 dimensions stop at 2 (`no_support_dimension_three`), so the tier above boundary is the
-budget level. Which tier each generation holds follows from its mass link: `MassHop.closing_pattern` (no, some or only long branches) priced by `PersistenceMechanics.BranchPricing` gives point, line, area (`refresh_pricing`, `ladder_order`). Quarks: after the EP chart fixes the up-quark link is the neutrino's and the down-quark link the electron's (`EPLabelGen.links_follow_sector_links`); with the rest rule (a record at rest sits on a pure time step; those exist only at the first generation, `MassHop.time_steps_first_generation`, `rest_on_time_steps`) and the family ladder (a family's generations need distinct levels by Reversible Encoding, `MassHop.distinct_levels`; Economy takes the least such levels, `ladder_least`) the patterns give leptons and down quarks 0, 1, 2 and up quarks 0, 2, 3 (`MassHop.down_pattern`, `up_pattern`, `declared_tier_sets`). The tier-1 coefficient is A's fresh count sigma per held event (`RegulationForcing.lepton_row`). A has no fresh tier-2 coordinate (`TierTwoGap.A_has_no_fresh_two`), so the tier-2 coefficient must come from the carried link itself (C side); it is open. The hop data is the same on all ten aligned clock placements up to glue-key labels (`tools/mass_hop_placements.py`); each is the certified placement moved by a word of clock-silent reflections, which keeps every clock reading (`ClockSymmetry.moveBy_preserves_clockReading`, `moved_placements_aligned`, `moved_placements_distinct`). The neutrino link ends on the map-invisible channel, so the charged interface gives nu no ladder (`MassHop.neutrino_link_unread`).
+budget level. Which tier each generation holds follows from its mass link: `MassHop.closing_pattern` (no, some or only long branches) priced by `PersistenceMechanics.BranchPricing` gives point, line, area (`refresh_pricing`, `ladder_order`). Quarks: after the EP chart fixes the up-quark link is the neutrino's and the down-quark link the electron's (`EPLabelGen.links_follow_sector_links`); with the rest rule (a record at rest sits on a pure time step; those exist only at the first generation, `MassHop.time_steps_first_generation`, `rest_on_time_steps`) and the family ladder (a family's generations need distinct levels by Reversible Encoding, `MassHop.distinct_levels`; Economy takes the least such levels, `ladder_least`) the patterns give leptons and down quarks 0, 1, 2 and up quarks 0, 2, 3 (`MassHop.down_pattern`, `up_pattern`, `declared_tier_sets`). The tier-1 coefficient is A's fresh count sigma per held event (`RegulationForcing.lepton_row`). A has no fresh tier-2 coordinate (`TierTwoGap.A_has_no_fresh_two`) but keeps its line (`Localization.line_inside_area`); the tier-2 area is C's carried subsystem: carried area chi Delta^2, Governor suppression of self-aliasing (`Localization.carried_suppression`) and coordinated returns D (`MassHop.third_return_coordination`). The hop data is the same on all ten aligned clock placements up to glue-key labels (`tools/mass_hop_placements.py`); each is the certified placement moved by a word of clock-silent reflections, which keeps every clock reading (`ClockSymmetry.moveBy_preserves_clockReading`, `moved_placements_aligned`, `moved_placements_distinct`). The neutrino link ends on the map-invisible channel, so the charged interface gives nu no ladder (`MassHop.neutrino_link_unread`).
 `GenerationSharesCone` is a row premise (shared-cone floor), not a coefficient premise.
 
 ### Generations
@@ -97,7 +100,7 @@ the count inside A. They are superseded.
 | --- | --- | --- | --- | --- | --- |
 | e | 0 | 1 (unit, Margin floor) | none | none | Unit by definition |
 | mu | 1 | sigma * Delta | none | -chi, -pi*chi, (sigma+chi) a/(1-a) | Conditional (v2) |
-| tau | 2 | carried area chi Delta^2; A line sigma Delta; carried-subsystem Governor -chi sigma Delta (`Localization.carried_suppression`) | none | Map -chi, legs as mu; Protocol -D (`third_return_coordination`), no holonomy (`loop_within_refresh`) | Conditional (pending registry) |
+| tau | 2 | carried area chi Delta^2; A line sigma Delta; carried suppression -chi sigma Delta (`Localization.carried_suppression`) | none | Map -chi, legs as mu; Protocol -D (`third_return_coordination`), no holonomy (`loop_within_refresh`) | Conditional (named premises) |
 | s | 1 | D * Delta / eta | colour record | colour Protocol in [0, pi] | Conditional (v1 interval) |
 | b | 2 | D * Delta^2 / eta via shared cone | colour record | as s | Underived (cone tier comes from tau's tier) |
 | t | saturation | budget level | weight ~0 | y = 1 | Conditional |
@@ -122,12 +125,13 @@ muon miss in view; its justification is PM-3 System 5.
 | Error | What went wrong | Fix |
 | --- | --- | --- |
 | Wrong owner | Boundary terms were built with A's tier rule | Moved to C (`BoundaryInterface`) |
-| Double duty | chi was both C's boundary and A's tier-2 increment | tau and b marked underived (`TierTwoGap`, `SubsystemAudit`) |
+| Double duty | chi was both C's boundary and A's tier-2 increment | A keeps no tier-2 coordinate (`TierTwoGap`); tau's area is C's carried subsystem (`MassHop.third_area`) |
+| Wrong pillar | tau's line term was sought in Toll, which only adds | Moved to the carried subsystem's Governor (`Localization.carried_suppression`) |
 | Double count | Unit billed for isolated rows only; Margin added on top of the electron floor | `UnitSubsumption` |
 
-The four meanings of 2 (`SubsystemAudit`): dim S^2 (Map credit), chi(S^2)
-(holonomy), two orientations (Toll boundary legs), chi(S^0) (tier-2 slice ends,
-a retired A-side candidate).
+The meanings of 2 (`SubsystemAudit`): dim S^2 (Map credit), chi(S^2)
+(holonomy), two orientations (Toll boundary legs; the two carried copies of the
+tau area), chi(S^0) (tier-2 slice ends, a retired A-side candidate).
 
 
 ## Source and record rules

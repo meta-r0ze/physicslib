@@ -19,6 +19,7 @@ open PMSubstrate PMSubstrate.E8Values SectorCurrency CorrectionsII BoundaryCredi
 inductive Kind
  | lineCapacity | configuration | colourMultiplier | payload | budget
  | perLeg | legs | holonomy | boundaryCredit | margin | governor
+ | carriedArea | carriedSuppression | returnCoordination
  deriving DecidableEq, Repr
 inductive Status | proved | namedPremise | open | underived deriving DecidableEq, Repr
 inductive Owner | fixed (subsystem : Subsystem) | record deriving DecidableEq
@@ -73,6 +74,18 @@ def entry : Kind → Entry
  | .governor => ⟨.record,.governor,fun _ => (governorEntry 0 le_rfl).events.net,
    "BoundaryClosures.governor_zero (minimal-removal price reading)", "BoundaryClosures.required_restriction_is_identity; governor_zero",
    ["MinimalRegulation; viable restriction; removal-price scope; not a proof of B colour isolation or controller cost"],.namedPremise⟩
+ | .carriedArea => ⟨.fixed .C,.capacity,fun _ => chi,
+   "PMSubstrate.E8Values.chi (Toll configurations) times Delta^2 (carried lifetime one refresh)",
+   "MassHop.third_area; third_leading_term; third_lifetime_is_refresh",
+   ["no closing branch (tier-two link); held region covers every history; two valid Toll configurations"],.namedPremise⟩
+ | .carriedSuppression => ⟨.fixed .C,.governor,fun _ => sigma,
+   "PMSubstrate.E8Values.sigma per line event per boundary coordinate",
+   "Localization.carried_suppression; MassHop.carried_count; tau_leading_count",
+   ["owned boundary; LocalizationByBoundary; self-aliasing onto the record's own configuration coordinate is suppressed"],.namedPremise⟩
+ | .returnCoordination => ⟨.fixed .C,.protocol,fun _ => D,
+   "PMSubstrate.E8Values.D (one coordinated return per frame direction)",
+   "MassHop.hop_frame; third_return_coordination; PersistenceMechanics.ReturnCoordination",
+   ["same-tick returns are one event; a return at the refresh is the refresh; Economy keeps the fewest-event packets"],.namedPremise⟩
 
 theorem capacity_reference (R : ℝ) : (entry .lineCapacity).reading R=Real.pi*(Delta:ℝ) := rfl
 

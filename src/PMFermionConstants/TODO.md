@@ -3,9 +3,7 @@
 ## Tier Ladder (in order)
 
 1. Foundations: turn each `model` premise in `CoefficientPremises.workList` into an upstream theorem or a cited PM definition, or show it is a genuine choice. Settle a choice between readings by the Selection Principle and write the comparison as a theorem (pattern: `complete_of_persistence`, `margin_radius_selected`). Do not build rows, decays or composites on a coefficient whose leading premises are still `model`.
-2. Tau row (pillar terms and status: OVERVIEW rows table). Open:
-   - Registry: add the tau coefficient with its premise classes, including the two new readings (a boundary-coordinate transition onto the record's own configuration coordinate is self-aliasing that the carried subsystem's Governor suppresses, `Localization.carried_suppression`; the covering phase is saved only along a closing branch, `MassHop.loop_within_refresh`). Check mu is unchanged.
-   - Residual: the leading form gives 3477.05 against 3477.37 +- 0.18 (-1.8 sigma). Look only after the registry entry; do not fit it.
+2. Tau residual: the leading form gives 3477.05 against 3477.37 +- 0.18 (-1.8 sigma). Do not fit it; check first whether the leg series or Margin changes at tier two.
 3. Quark rows (d, s, b; u, c, t): combine the tiers (`declared_tier_sets`) with the colour record (D, eta); derive whether colour holds its own region per tier or shares A's.
 4. Remaining mechanisms: `BoundaryHolonomyOwnsPath`, colour Protocol, boundary-chart attachment and orientation readout, primitive A/B/C ownership, record W and R, colour isolation (confinement). A zero minimal-removal price is not a B Governor mechanism.
 5. Readout scale: state at what scale a record's mass is read before any quark comparison (quark masses run).
