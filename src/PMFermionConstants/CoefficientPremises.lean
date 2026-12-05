@@ -9,15 +9,15 @@ Each premise behind a `Coefficients.entry` is put in one of four classes.
 | --- | --- | --- |
 | `upstream` | Proved elsewhere in the tree. | Cite the theorem. Not a premise of the Tier Ladder. |
 | `definition` | A reading of a pillar or rule definition in a PM paper. | Acceptable. Cite file and passage. |
-| `mathematics` | Standard mathematics or physics that the tree does not prove. | Acceptable as a named fact. |
+| `mathematics` | Standard mathematics that the tree does not prove. Physics laws do not qualify. | Acceptable as a named fact. |
+
+A Standard Model formula is never `mathematics`: the substrate is compared with physics, not built
+from it. Such a premise is `model` until its E8 counterpart is derived.
 | `model` | Not forced by any theorem or PM definition. | Open work. Listed in `workList`. |
 
-The generation count is an upstream input to Subsystem A. KA `GenerationClock` gives the three
-generation keys. `silent_tier_square` gives silent-root counts `0, 2, 8 = 2 n^2` at the reordered
-keys. Those silent roots are the in-phase lepton mass hops (`MassHop.in_phase_hops`), and the hop key
-is the generation key (`MassHop.hop_key`). The open item is the map from each generation key to the tier its
-records hold (`keyToTier`). The attempted derivations of the count in `RegulationForcing` (termination)
-and the deleted `GenerationCount` (git history) are superseded by this upstream input.
+The generation count is an upstream input to Subsystem A (KA `GenerationClock`). Which tier each
+generation holds follows from its mass link (`MassHop.closing_pattern`, `ladder_order`,
+`declared_tier_sets`).
 
 The registry records classes and citations. It proves no new physics. A `model` premise stays a named
 premise in every theorem that uses it.
@@ -105,7 +105,7 @@ def premisesOf : Kind → List Premise
       "ColourRecord.reference_cell_selected (Economy: maximal payload, as for eta upstream in PMConstants.ReferenceFrames.optimal_172_overhead)"⟩,
     ⟨"RefreshRetention (exponential survival per refresh)", definition,
       "DecayLaw.ticks_exact; PM-1 survival law; OccupancyCost unit"⟩,
-    ⟨"ThreeBodyWeakBound", mathematics, "standard three-body weak rate (MuonRate 192 pi^3 form); BoundaryClosures"⟩]
+    ⟨"ThreeBodyWeakBound", model, "Standard Model three-body weak rate (MuonRate 192 pi^3 form), used as a bound; BoundaryClosures. Physics, not substrate: derive the E8 rate or drop the bound"⟩]
  | .budget =>
    [⟨"vevRatio", upstream, "PMConstants.ElectroweakE8.vevRatio"⟩,
     ⟨"MassConsistency (one canonical mass)", definition, "OccupancyCost.massEvents; SectorMassReadings.MassConsistency"⟩,
@@ -119,7 +119,7 @@ def premisesOf : Kind → List Premise
     ⟨"ReserveMarginIdentification", model, "LeadingSlots.ReserveMarginIdentification"⟩,
     ⟨"ZeroReserveIdentification (top row only)", model,
       "MassInterface.ZeroReserveIdentification; PM-3 Capacity Partitioning: zero reserve is an added saturation condition"⟩,
-    ⟨"TwoBodyWeakWidth", mathematics, "standard two-body weak width; Corrections"⟩]
+    ⟨"TwoBodyWeakWidth", model, "Standard Model two-body weak width; Corrections. Physics, not substrate: derive the E8 width or drop the correction"⟩]
  | .perLeg =>
    [⟨"reflection ledger (Rule 3)", definition, "PM-3-Nested/paper/2_nested_persistence.tex; PersistenceMechanics.ImpedanceMatching.ledger"⟩,
     ⟨"bounce series L a/(1-a)", upstream, "MassInterfaceCavity.L_leg_series"⟩,
@@ -142,7 +142,7 @@ def premisesOf : Kind → List Premise
  | .holonomy =>
    [⟨"owned spherical boundary", upstream, "PMSubstrate.DerivedParameters.boundary_sphere"⟩,
     ⟨"GaussBonnet", mathematics, "total curvature 2 pi chi of a closed surface"⟩,
-    ⟨"SpinHalfHolonomy", mathematics, "spin-1/2 geometric phase = solid angle / 2"⟩,
+    ⟨"SpinHalfHolonomy", mathematics, "the half-angle phase of the spin-1/2 representation over a sphere; applies because EP certifies half-integral central-rotation parity (CatalogueSpin)"⟩,
     ⟨"DegreeOneBoundaryCovering (one closure per refresh)", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Map: chi full turns to close, one transition per closure (descartes, sphere_two_turns); CorrectionsII.DegreeOneBoundaryCovering"⟩,
     ⟨"DynamicalPricing", definition,

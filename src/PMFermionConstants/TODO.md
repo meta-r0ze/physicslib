@@ -2,7 +2,7 @@
 
 ## Tier Ladder (in order)
 
-1. Foundations: turn each `model` premise in `CoefficientPremises.workList` into an upstream theorem or a cited PM definition, or show it is a genuine choice. Settle a choice between readings by the Selection Principle and write the comparison as a theorem (pattern: `complete_of_persistence`, `margin_radius_selected`). Do not build rows, decays or composites on a coefficient whose leading premises are still `model`.
+1. Foundations: turn each `model` premise in `CoefficientPremises.workList` into an upstream theorem or a cited PM definition, or show it is a genuine choice. Settle a choice between readings by the Selection Principle and write the comparison as a theorem (pattern: `complete_of_persistence`, `margin_radius_selected`). Do not build rows, decays or composites on a coefficient whose leading premises are still `model`. Physics laws are not premises: `ThreeBodyWeakBound` (payload) and `TwoBodyWeakWidth` (budget) use Standard Model weak rates; derive the E8 rate/width or remove them.
 2. Tau residual: the leading form gives 3477.05 against 3477.37 +- 0.18 (-1.8 sigma). Do not fit it; check first whether the leg series or Margin changes at tier two.
 3. Readout scale: state at what scale a record's mass is read before any quark comparison (quark masses run).
 4. Quark rows, one record at a time, after the readout scale (item 3): every comparison mixes schemes until it is fixed (MS-bar at 2 GeV for u, d, s; at the own mass for c, b; pole for t). Structure to derive, in order:
