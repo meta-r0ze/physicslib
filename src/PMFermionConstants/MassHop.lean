@@ -107,6 +107,15 @@ def inPhaseFrom (g : Fin 3) (s : Fin 2) (p : V) : ℕ :=
 theorem hops_per_packet : ∀ g s, ∀ p ∈ packets g (leptonL s), (hopsFrom g s p).length = 4 := by
   decide +kernel
 
+/-- **Each packet's four hops are a spacetime frame.** The spacetime parts of the four hops
+from a left packet are mutually orthogonal with equal norm (`sectorProjection` is twice the
+spacetime part): one hop per spacetime direction, `D = 4`. This holds at every generation
+(a numerical check finds the same for the quark channels). -/
+theorem hop_frame : ∀ g s, ∀ p ∈ packets g (leptonL s), ∀ r ∈ hopsFrom g s p, ∀ r' ∈ hopsFrom g s p,
+    PMSubstrate.Lattices.pairing (PMKAutomaton.ClockSymmetry.sectorProjection r)
+        (PMKAutomaton.ClockSymmetry.sectorProjection r') = if r = r' then 4 else 0 := by
+  decide +kernel
+
 /-- In-phase hops per left packet, by generation. -/
 theorem in_phase_per_packet : ∀ s,
     ((packets 1 (leptonL s)).map (inPhaseFrom 1 s)).Perm [4, 2, 2, 2, 2, 2, 2, 0] ∧
