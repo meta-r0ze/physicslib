@@ -72,8 +72,10 @@ def premisesOf : Kind → List Premise
       "rest means no spatial motion; MassHop.isTimeStep"⟩,
     ⟨"rest packet kept", upstream,
       "MassHop.time_steps_first_generation (time steps exist only at the first generation), rest_on_time_steps, PersistenceMechanics.BranchPricing.rest_strictly_cheapest"⟩,
-    ⟨"family ladder strictly increasing (up quarks 0, 2, then budget)", model,
-      "MassHop.ladder, declared_tier_sets; candidate grounding: copies of one family cannot share one held level"⟩,
+    ⟨"mass interface reads a record by family and held level; Reversible Encoding makes it injective", definition,
+      "PM-3-Nested/paper/2_nested_persistence.tex Reversible Encoding (PersistenceMechanics.ReversibleEncoding.encode_injective_iff); MassHop.distinct_levels"⟩,
+    ⟨"family ladder: least strictly increasing levels above the tier floors (up quarks 0, 2, then budget)", upstream,
+      "MassHop.distinct_levels, ladder_admissible, ladder_least, declared_tier_sets; order from ladder_order and BranchPricing.least_cost"⟩,
     ⟨"LocalizationByBoundary", model, "Localization"⟩,
     ⟨"ConfigurationImpliesExistence (unit subsumed)", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Toll: a transition preserves the defect when its configuration returns to the reference (PersistencePremises.state_identity_card); Economy: coordinates suffice (RegulatoryLabels)"⟩]

@@ -4,6 +4,10 @@
 
 - Supply the occupied carrier/spin/address intertwiner and the physical conservation contract (`GenerationIndex.no_unique_root_survivor`, `no_full_survivor`).
 
+## Clock placement
+
+- Prove in Lean that no aligned placement exists beyond the ten moved copies (`ClockSymmetry.placementWords`); today this is `tools/clock_slice_alignment.py`.
+
 ## Fermion admission
 
 - Admit the interacting on-site coin and the occupied mode. `FixedWalk.fixed_unique` fixes rates and m0 only under reversal, unit speed and leading light isotropy.

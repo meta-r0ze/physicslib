@@ -29,9 +29,12 @@ are `vectorRoots_counts`, `spinorRoots_counts`, `conjugateSpinorRoots_counts`,
 and the total decompositions are `plus_total`, `minus_total`, `silent_total`.
 
 The equal-weight step orbit is certified in `PMKAutomaton.ClockTickWeights`.
-What remains numerical or an input: the robustness across the ten aligned
-placements and the choice of reference class. The alignment itself is one
-certified placement, not a proof that it is selected.
+The ten aligned placements are images of this one under words of clock-silent
+reflections, which keep every clock reading (`ClockSymmetry.placementWords`,
+`moveBy_preserves_clockReading`, `moved_placements_aligned`, `moved_placements_distinct`).
+Results built from pairings, roots and clock readings therefore hold on every placement.
+What remains an input: the choice of reference class. That there are no aligned placements
+beyond these ten is a numerical check (`tools/clock_slice_alignment.py`).
 -/
 
 namespace PMKAutomaton.ClockAlignment

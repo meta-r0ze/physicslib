@@ -54,12 +54,12 @@ classifies every premise behind it.
 
 | Premise class | Meaning | Count |
 | --- | --- | --- |
-| upstream | Proved elsewhere | 26 |
-| definition | Cited reading of a PM definition | 38 |
+| upstream | Proved elsewhere | 27 |
+| definition | Cited reading of a PM definition | 39 |
 | mathematics | Standard maths or physics, not proved here | 5 |
-| model | Not forced. Open work (`CoefficientPremises.workList`) | 7 |
+| model | Not forced. Open work (`CoefficientPremises.workList`) | 6 |
 
-Leading-term `model` premises: configuration support typing, family ladder strictly increasing, `LocalizationByBoundary` (sigma);
+Leading-term `model` premises: configuration support typing, `LocalizationByBoundary` (sigma);
 no owned colour boundary (D); `ReserveMarginIdentification`,
 `ZeroReserveIdentification` (B). The payload eta has no `model` premise left.
 
@@ -72,11 +72,12 @@ frame and in-band reference (the vacuum reference has no colour response), and
 `ColourConfigurationIdentification` (a reading of `configDim`),
 `BoundaryReferenceShared` (`BoundaryCredits.credit_independent_of_chart`), and
 `ConeDimensionIdentification` (`SupportDimension.held_is_support_dimension`: a tier holds the
-support dimension of what it regulates).
+support dimension of what it regulates), and the family ladder
+(`MassHop.distinct_levels`, `ladder_least`: Nested Rule 2 Reversible Encoding at the mass interface).
 
 Held dimension equals the support dimension of the regulated coordinates; support
 dimensions stop at 2 (`no_support_dimension_three`), so the tier above boundary is the
-budget level. Which tier each generation holds follows from its mass link: `MassHop.closing_pattern` (no, some or only long branches) priced by `PersistenceMechanics.BranchPricing` gives point, line, area (`refresh_pricing`, `ladder_order`). Quarks: after the EP chart fixes the up-quark link is the neutrino's and the down-quark link the electron's (`EPLabelGen.links_follow_sector_links`); with the rest rule (a record at rest sits on a pure time step; those exist only at the first generation, `MassHop.time_steps_first_generation`, `rest_on_time_steps`) and a strictly increasing family ladder the patterns give leptons and down quarks 0, 1, 2 and up quarks 0, 2, 3 (`MassHop.down_pattern`, `up_pattern`, `declared_tier_sets`). The tier-1 coefficient is A's fresh count sigma per held event (`RegulationForcing.lepton_row`). A has no fresh tier-2 coordinate (`TierTwoGap.A_has_no_fresh_two`), so the tier-2 coefficient must come from the carried link itself (C side); it is open. The hop data is the same on all ten aligned clock placements up to glue-key labels (`tools/mass_hop_placements.py`).
+budget level. Which tier each generation holds follows from its mass link: `MassHop.closing_pattern` (no, some or only long branches) priced by `PersistenceMechanics.BranchPricing` gives point, line, area (`refresh_pricing`, `ladder_order`). Quarks: after the EP chart fixes the up-quark link is the neutrino's and the down-quark link the electron's (`EPLabelGen.links_follow_sector_links`); with the rest rule (a record at rest sits on a pure time step; those exist only at the first generation, `MassHop.time_steps_first_generation`, `rest_on_time_steps`) and the family ladder (a family's generations need distinct levels by Reversible Encoding, `MassHop.distinct_levels`; Economy takes the least such levels, `ladder_least`) the patterns give leptons and down quarks 0, 1, 2 and up quarks 0, 2, 3 (`MassHop.down_pattern`, `up_pattern`, `declared_tier_sets`). The tier-1 coefficient is A's fresh count sigma per held event (`RegulationForcing.lepton_row`). A has no fresh tier-2 coordinate (`TierTwoGap.A_has_no_fresh_two`), so the tier-2 coefficient must come from the carried link itself (C side); it is open. The hop data is the same on all ten aligned clock placements up to glue-key labels (`tools/mass_hop_placements.py`); each is the certified placement moved by a word of clock-silent reflections, which keeps every clock reading (`ClockSymmetry.moveBy_preserves_clockReading`, `moved_placements_aligned`, `moved_placements_distinct`). The neutrino link ends on the map-invisible channel, so the charged interface gives nu no ladder (`MassHop.neutrino_link_unread`).
 `GenerationSharesCone` is a row premise (shared-cone floor), not a coefficient premise.
 
 ### Generations

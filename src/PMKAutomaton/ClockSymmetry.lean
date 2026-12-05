@@ -505,4 +505,73 @@ theorem internal_glue_action (w : Weyl) (hw : PreservesSectors w.val) (z : V) :
 theorem swap_changes_clockReading :
     clockReading (swapWeyl.val (basis 2)) ≠ clockReading (basis 2) := by decide +kernel
 
+/-- **Clock-silent reflections keep every clock reading.** Reflection in a root whose
+clock reading is zero changes no clock reading. Twenty-two roots read zero: the twenty
+of the clock-plane stabilizer A4 and two more that fix the reading but not `cu` and `cv`
+separately. `tools/mass_hop_placements.py`: the group they generate moves the certified
+aligned placement onto all ten, so every placement carries the same clock data. -/
+theorem reflection_preserves_clockReading (r z : V) (hr : clockReading r = 0) :
+    clockReading (reflectIn r z) = clockReading z := by
+  simp only [clockReading] at hr ⊢
+  rw [reflectIn, pair_sub, pair_sub, pair_smul_left, pair_smul_left]
+  push_cast at hr ⊢
+  linear_combination (-((pairing z r : ℤ) : ZMod 43)) * hr
+
+theorem clock_silent_root_count :
+    (rootList.filter fun r => clockReading r = 0).length = 22 := by decide +kernel
+
+/-! ## The ten aligned placements -/
+
+/-- The silent root outside A4: it reads zero (`<r,cu> = -2`, `<r,cv> = -1`) but does not
+fix `cu` and `cv` separately. With its negative it completes the 22 clock-silent roots. -/
+def offPlaneSilentRoot : V := ofCode 407865359
+
+/-- Four A4 roots whose reflections move the certified placement around its A4 orbit. -/
+def a4Moves : List V := [ofCode 334225949, ofCode 339885434, ofCode 402633951, ofCode 407460760]
+
+/-- One word per aligned placement: identity, one A4 reflection, the off-plane reflection,
+or one A4 reflection followed by the off-plane reflection. -/
+def placementWords : List (List V) :=
+  [[]] ++ a4Moves.map (fun r => [r]) ++ [[offPlaneSilentRoot]] ++
+    a4Moves.map (fun r => [r, offPlaneSilentRoot])
+
+/-- Apply the reflections of a word in order. -/
+def moveBy (w : List V) (z : V) : V := w.foldl (fun x u => reflectIn u x) z
+
+/-- The moved simple system of the spacetime D4. -/
+def movedPlacement (w : List V) : List V := [moveBy w a, moveBy w b, moveBy w c, moveBy w beta]
+
+/-- The internal D4 of a placement: roots orthogonal to its four simple roots. It
+identifies the placement. -/
+def internalOf (q : List V) : List V :=
+  rootList.filter fun r => q.all fun x => decide (pairing r x = 0)
+
+theorem placement_words_silent :
+    ∀ w ∈ placementWords, ∀ u ∈ w, u ∈ rootList ∧ clockReading u = 0 := by decide +kernel
+
+/-- **Words of silent reflections keep every clock reading.** -/
+theorem moveBy_preserves_clockReading (w : List V) (hw : ∀ u ∈ w, clockReading u = 0) (z : V) :
+    clockReading (moveBy w z) = clockReading z := by
+  induction w generalizing z with
+  | nil => rfl
+  | cons u w ih =>
+    have hu : clockReading u = 0 := hw u (by simp)
+    have hrest : ∀ v ∈ w, clockReading v = 0 := fun v hv => hw v (by simp [hv])
+    show clockReading (moveBy w (reflectIn u z)) = clockReading z
+    rw [ih hrest, reflection_preserves_clockReading u z hu]
+
+/-- **Every moved placement is aligned.** Its slice simple roots stay in the clock-plane
+stabilizer A4 (orthogonal to `cu` and `cv`); its clock words keep their readings
+(`moveBy_preserves_clockReading`). -/
+theorem moved_placements_aligned :
+    ∀ w ∈ placementWords, ∀ x ∈ (movedPlacement w).take 3,
+      pairing x PMSubstrate.ClockPlane.cu = 0 ∧ pairing x PMSubstrate.ClockPlane.cv = 0 := by
+  decide +kernel
+
+/-- **The ten placements are distinct.** -/
+theorem moved_placements_distinct :
+    placementWords.length = 10 ∧
+      (placementWords.map fun w => internalOf (movedPlacement w)).Nodup := by
+  decide +kernel
+
 end PMKAutomaton.ClockSymmetry

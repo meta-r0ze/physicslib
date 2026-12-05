@@ -3,6 +3,9 @@ import PMKAutomaton.ClockSymmetry
 import PersistenceMechanics.BranchPricing
 import PMKAutomaton.SilentFrame
 import PMSubstrate.PersistencePremises
+import PersistenceMechanics.ReversibleEncoding
+import PMElementaryParticles.Catalogue
+import PMSubstrate.TollFilters
 
 /-!
 # The mass hop: the one generation-dependent step
@@ -35,10 +38,12 @@ clock generation's has long and closing branches, the third generation's has onl
 least `42 * Delta` counts per refresh (`refresh_pricing`). These are finite lattice facts; no rate, price or held
 region is selected here.
 
-All facts here use the certified placement of `PMKAutomaton.ClockAlignment`. KA lists ten
-aligned placements; `tools/mass_hop_placements.py` recomputes the hop data on all ten. They
-form two W(A4) orbits of five and give the same per-key closing patterns once the glue-key
-labels may permute. Tiers follow the patterns, not the labels.
+All facts here use the certified placement of `PMKAutomaton.ClockAlignment`. They use only
+pairings, roots and clock readings. Each of the ten aligned placements is the image of the
+certified one under a word of clock-silent reflections: an isometry that keeps every clock
+reading (`ClockSymmetry.moveBy_preserves_clockReading`, `moved_placements_aligned`). So every
+fact here holds on every placement, with the carriers moved by the same word; only the names
+of the glue keys may permute. `tools/mass_hop_placements.py` recomputes the data directly.
 -/
 namespace PMFermionConstants.MassHop
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSymmetry
@@ -212,6 +217,39 @@ theorem third_leading_term :
       PMSubstrate.E8Values.chi * PMSubstrate.E8Values.Delta ^ 2 := by
   rw [PMSubstrate.PersistencePremises.toll_identity.1, PMSubstrate.E8Values.chi_eq]
 
+/-- **Per tick, a carried orientation copy avoids the record's own addresses.** [Reading of
+Toll's non-aliasing filter (Causality)] In each tick of the carried lifetime, each orientation
+copy of the link targets the `Delta` addresses of that tick's cone row, except the `sigma`
+addresses the record's embedding occupies there (A's held line, as for mu). Toll's valid events
+are a product of orientation and residual address (`PMSubstrate.ProtocolToll.placement`), so the
+exclusion applies once per orientation. -/
+theorem tau_tick_residual (e : Fin PMSubstrate.E8Values.sigma → Fin PMSubstrate.E8Values.Delta)
+    (he : Function.Injective e) :
+    (Finset.univ \ Finset.univ.image e).card = PMSubstrate.E8Values.Delta - PMSubstrate.E8Values.sigma :=
+  PMSubstrate.TollFilters.residual_card e he
+
+/-- **Carried count for any number of orientation copies.** `k` copies of a row of `r`
+addresses, each excluding the `e` embedded addresses, plus the one held line `e`, over `n`
+ticks. The line term is `-(k - 1) e n`: it vanishes for one copy. The colour record owns no
+boundary (`CoefficientPremises`, "colour record has no owned boundary"; its leading term has
+no `chi`), so it has one copy and sheds nothing, as in PM-5's v1 `b` and `s` rows. Charged
+leptons have `chi` copies. -/
+theorem carried_count (k r e n : ℤ) : n * (k * (r - e) + e) = k * n * r - (k - 1) * e * n := by
+  ring
+
+/-- **The tau leading count.** Per tick: `chi` orientation copies of the residual row plus A's
+held line (`sigma`, exactly as for mu). Over the `Delta`-tick lifetime (`third_lifetime_is_refresh`)
+this is `chi Delta^2 - (chi - 1) sigma Delta`. The boundary is a sphere (`chi = 2`), so the net
+line term is `-sigma Delta`: the "shed" line of PM-5's v1 tau row, now as Toll's exclusion
+applied per orientation minus the one line A holds. -/
+theorem tau_leading_count :
+    (PMSubstrate.E8Values.Delta : ℤ) *
+        (PMSubstrate.E8Values.chi * ((PMSubstrate.E8Values.Delta : ℤ) - PMSubstrate.E8Values.sigma) +
+          PMSubstrate.E8Values.sigma) =
+      PMSubstrate.E8Values.chi * PMSubstrate.E8Values.Delta ^ 2 -
+        PMSubstrate.E8Values.sigma * PMSubstrate.E8Values.Delta := by
+  norm_num [PMSubstrate.E8Values.Delta_eq, PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
+
 /-! ## Quarks and the tier rule
 
 The same construction for any left/right channel pair. By
@@ -287,12 +325,43 @@ branches are dropped: a line (1); if some packet has none, they are carried: an 
 def tierOf (pat : List ℕ) : ℕ :=
   if pat.contains 0 then 0 else if pat.all (· < 4) then 1 else 2
 
-/-- [Named family ladder] The generations of one family hold strictly increasing levels;
-a level above the area is the budget (`SupportDimension.no_support_dimension_three`). -/
+/-- The least strictly increasing levels above the floors `t` (mass order). A level above the
+area is the budget (`SupportDimension.no_support_dimension_three`). Why the levels must be
+distinct: `distinct_levels`; why this is the least such assignment: `ladder_least`. -/
 def ladder (t : Fin 3 → ℕ) : List ℕ :=
   let a := t 0
   let b := max (t 1) (a+1)
   [a, b, max (t 2) (b+1)]
+
+/-- **Distinct records need distinct levels.** [Reading of Nested Rule 2, Reversible
+Encoding, at the mass interface] One family's generations share every charge (coarse
+description `q`), and the mass interface reads a record by its held level (metadata). The
+generations are distinguishable (different hop keys, `hop_key`), so the combined encoding must
+be injective. With the pricing order (a generation whose packets close no branch costs at
+least as much at every packet, `ladder_order`, `BranchPricing.least_cost`), the levels rise
+strictly. -/
+theorem distinct_levels {Q : Type*} (q : Q) (l : Fin 3 → ℕ)
+    (h : Function.Injective (PersistenceMechanics.ReversibleEncoding.encode (fun _ : Fin 3 => q) l))
+    (hm : l 0 ≤ l 1 ∧ l 1 ≤ l 2) : l 0 < l 1 ∧ l 1 < l 2 := by
+  have hi : Function.Injective l := fun x y hxy => h (Prod.ext rfl hxy)
+  exact ⟨lt_of_le_of_ne hm.1 fun e => absurd (hi e) (by decide),
+    lt_of_le_of_ne hm.2 fun e => absurd (hi e) (by decide)⟩
+
+/-- `ladder t` is admissible: above every floor and strictly increasing. -/
+theorem ladder_admissible (t : Fin 3 → ℕ) :
+    ∃ a b c, ladder t = [a, b, c] ∧ t 0 ≤ a ∧ t 1 ≤ b ∧ t 2 ≤ c ∧ a < b ∧ b < c :=
+  ⟨t 0, max (t 1) (t 0 + 1), max (t 2) (max (t 1) (t 0 + 1) + 1), rfl,
+    le_rfl, by omega, by omega, by omega, by omega⟩
+
+/-- **Economy picks the ladder.** Every admissible assignment lies above `ladder t` at each
+generation, so the ladder is the least-cost one. -/
+theorem ladder_least (t l : Fin 3 → ℕ) (ht : ∀ i, t i ≤ l i) (h01 : l 0 < l 1) (h12 : l 1 < l 2) :
+    List.Forall₂ (· ≤ ·) (ladder t) [l 0, l 1, l 2] := by
+  have h0 := ht 0
+  have h1 := ht 1
+  have h2 := ht 2
+  simp only [ladder, List.forall₂_cons, List.Forall₂.nil, and_true]
+  refine ⟨h0, ?_, ?_⟩ <;> omega
 
 /-- **The declared tier sets follow.** In mass order (placed indices 1, 0, 2) the rule
 gives charged leptons and down quarks 0, 1, 2 and up quarks 0, 2, 3. -/
@@ -302,5 +371,18 @@ theorem declared_tier_sets :
     ladder ![tierOf [0, 2, 2, 2, 2, 2, 2, 4], tierOf [3, 3, 3, 3, 4, 4, 4, 4],
       tierOf [4, 4, 4, 4, 4, 4, 4, 4]] = [0, 2, 3] := by
   decide
+
+/-! ## Neutrinos -/
+
+/-- **The neutrino link has no charged readout.** The neutrino follows the up pattern
+(`closing_pattern`), but its right partner is the map-invisible channel (unmoved, zero
+hypercharge, `PMElementaryParticles.Catalogue.map_observable_iff`), while the charged
+lepton's is readable. The mass interface reads a record across its link, at the right
+partner (`distinct_levels` reads the level there), so the up pattern gives the neutrino no
+charged ladder. A neutral record needs its own mass interface. -/
+theorem neutrino_link_unread : ∀ (b : Bool) (g : PMSubstrate.Generation),
+    ¬ PMElementaryParticles.Catalogue.mapReadable (.inl (b, g, leptonR 0)) ∧
+      PMElementaryParticles.Catalogue.mapReadable (.inl (b, g, leptonR 1)) := by
+  decide +kernel
 
 end PMFermionConstants.MassHop
