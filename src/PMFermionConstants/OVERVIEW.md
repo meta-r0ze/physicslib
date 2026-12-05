@@ -51,17 +51,15 @@ classifies every premise behind it.
 | Boundary credit | C, Map | chi (two boundary-point coordinates) | Named premises |
 | Margin | record, Margin | Delta * marginTerm / provision | Named premises |
 | Governor | record, Governor | 0 (minimal provision) | Named premises |
-| Tier-2 area | A, Capacity | candidate only | Underived |
-| Tier-2 line | A, Capacity | candidate only | Underived |
 
 | Premise class | Meaning | Count |
 | --- | --- | --- |
-| upstream | Proved elsewhere | 24 |
-| definition | Cited reading of a PM definition | 36 |
+| upstream | Proved elsewhere | 25 |
+| definition | Cited reading of a PM definition | 37 |
 | mathematics | Standard maths or physics, not proved here | 5 |
-| model | Not forced. Open work (`CoefficientPremises.workList`) | 13 |
+| model | Not forced. Open work (`CoefficientPremises.workList`) | 7 |
 
-Leading-term `model` premises: configuration support typing, key-to-tier map, `LocalizationByBoundary` (sigma);
+Leading-term `model` premises: configuration support typing, up-type tier shift, `LocalizationByBoundary` (sigma);
 no owned colour boundary (D); `ReserveMarginIdentification`,
 `ZeroReserveIdentification` (B). The payload eta has no `model` premise left.
 
@@ -78,7 +76,7 @@ support dimension of what it regulates).
 
 Held dimension equals the support dimension of the regulated coordinates; support
 dimensions stop at 2 (`no_support_dimension_three`), so the tier above boundary is the
-budget level. Which coordinate type each generation must newly regulate is the key-to-tier map.
+budget level. Which tier each generation holds follows from its mass link: `MassHop.closing_pattern` (no, some or only long branches) priced by `PersistenceMechanics.BranchPricing` gives point, line, area (`refresh_pricing`, `ladder_order`). The tier-1 coefficient is A's fresh count sigma per held event (`RegulationForcing.lepton_row`). A has no fresh tier-2 coordinate (`TierTwoGap.A_has_no_fresh_two`), so the tier-2 coefficient must come from the carried link itself (C side); it is open.
 `GenerationSharesCone` is a row premise (shared-cone floor), not a coefficient premise.
 
 ### Generations
@@ -90,9 +88,7 @@ reordered keys (observation only). These silent roots are the in-phase lepton ma
 open item is the key-to-tier map.
 
 `RegulationForcing` termination and the deleted `GenerationCount` tried to derive
-the count inside A. They are superseded. `SliceBoundary` keeps the slice-boundary facts
-(tier 2 slice boundary S^0 with two ends; Euler-net prices under the named
-`NerveReading`).
+the count inside A. They are superseded.
 
 ### Rows
 
@@ -100,7 +96,7 @@ the count inside A. They are superseded. `SliceBoundary` keeps the slice-boundar
 | --- | --- | --- | --- | --- | --- |
 | e | 0 | 1 (unit, Margin floor) | none | none | Unit by definition |
 | mu | 1 | sigma * Delta | none | -chi, -pi*chi, (sigma+chi) a/(1-a) | Conditional (v2) |
-| tau | 2 | tier-2 object underived | none | as mu | Underived |
+| tau | 2 | carried mass-link round trips: lifetime exactly Delta over admitted histories, area Delta^2 (`MassHop.third_lifetime_is_refresh`, `third_area`); coefficient open | none | as mu | Underived |
 | s | 1 | D * Delta / eta | colour record | colour Protocol in [0, pi] | Conditional (v1 interval) |
 | b | 2 | D * Delta^2 / eta via shared cone | colour record | as s | Underived (cone tier comes from tau's tier) |
 | t | saturation | budget level | weight ~0 | y = 1 | Conditional |
@@ -130,7 +126,7 @@ muon miss in view; its justification is PM-3 System 5.
 
 The four meanings of 2 (`SubsystemAudit`): dim S^2 (Map credit), chi(S^2)
 (holonomy), two orientations (Toll boundary legs), chi(S^0) (tier-2 slice ends,
-A-side candidate).
+a retired A-side candidate).
 
 
 ## Source and record rules
@@ -156,6 +152,7 @@ Lean docstrings; retired code stays in git history.
 | Generation tier from A-side geometry (lazy walk, cone over the silent span, tier = silent dimension, silent packets, breaker count) | The spacetime walk is generation-blind: key zero, same counts at every key | KA `LineCount.root_zero_key`, `root_counts_at_key`; `GenerationClock.tier_not_silent_dimension`; EP `TierLedger` |
 | Full silent span as the tier-2 holding | A held four-dimensional region exceeds the budget | `Localization.budget_between_volume_and_four` |
 | Up shift from a conjugate-link orientation flip | The two isospin links are antipodal (`MassHop.isospin_links_antipodal`), orientation reversal is PM-1's invisible symmetry, and relative to the vacuum link it is the e/d link that is reversed, not u | `MassHop`, `PMConstants.LinkMass.link_charge_one` |
+| A-side tier-2 area from complete endpoint comparisons on cone slices (`TierTwoRegulation`, `SliceBoundary`, `NerveReading`) and its midpoint line price | A has no fresh tier-2 coordinate and the walk is generation-blind; the tier-2 area comes from carried mass-link round trips | `TierTwoGap.A_has_no_fresh_two`, `MassHop.refresh_pricing`; modules deleted, git history |
 | Hop lag statistics alone as the tier | Index 1 is a point (rest packet), but indices 0 and 2 scale alike (about Delta by final separation, Delta^2/2 by swept region) under both Economy and uniform branches. Nested repair also fails: the return half-step of a hop reads the negative, so an out-of-phase hop is always undone by the return and failures never nest | `MassHop.rest_packet_iff`, `in_phase_per_packet` |
 
 

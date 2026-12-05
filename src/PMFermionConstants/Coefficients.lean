@@ -19,7 +19,6 @@ open PMSubstrate PMSubstrate.E8Values SectorCurrency CorrectionsII BoundaryCredi
 inductive Kind
  | lineCapacity | configuration | colourMultiplier | payload | budget
  | perLeg | legs | holonomy | boundaryCredit | margin | governor
- | tierTwoArea | tierTwoLine
  deriving DecidableEq, Repr
 inductive Status | proved | namedPremise | open | underived deriving DecidableEq, Repr
 inductive Owner | fixed (subsystem : Subsystem) | record deriving DecidableEq
@@ -74,13 +73,6 @@ def entry : Kind → Entry
  | .governor => ⟨.record,.governor,fun _ => (governorEntry 0 le_rfl).events.net,
    "BoundaryClosures.governor_zero (minimal-removal price reading)", "BoundaryClosures.required_restriction_is_identity; governor_zero",
    ["MinimalRegulation; viable restriction; removal-price scope; not a proof of B colour isolation or controller cost"],.namedPremise⟩
- | .tierTwoArea => ⟨.fixed .A,.capacity,fun _ =>
-   (chi:ℝ)*Delta*(Delta-1)+(chi-2)*(Delta-1),
-   "TierTwoRegulation.areaPrice chi Delta (candidate)", "TierTwoRegulation.area_delta; complete_comparison_count",
-   ["complete nonself endpoint comparisons; event/phase price; admitted endpoint record; NerveReading net-price and incidence identification"],.underived⟩
- | .tierTwoLine => ⟨.fixed .A,.capacity,fun _ => (sigma:ℝ)*Delta-Delta+1,
-   "TierTwoRegulation.linePrice sigma Delta (candidate)", "TierTwoRegulation.line_formula; midpoint",
-   ["occupied nested line; midpoint coordinate subsumption/price; ConfigurationImpliesExistence alone is insufficient"],.underived⟩
 
 theorem capacity_reference (R : ℝ) : (entry .lineCapacity).reading R=Real.pi*(Delta:ℝ) := rfl
 

@@ -229,9 +229,6 @@ below are the ones added after the v1 comparison. v1 entries remain permanent.
 | BoundaryHolonomyOwnsPath | PMFermionConstants `BoundaryInterface` | model: the one-flip phase is part of the full holonomy, not added |
 | HopBoundaryOrientationIdentification | PMFermionConstants `Coefficients` | open: native readout of the two orientations |
 | BoundaryChartAttachment | PMFermionConstants `SubsystemAudit` | open: shared references attach to boundary-point wires |
-| NerveReading | PMFermionConstants `SliceBoundary` | model: boundary net price is the cellular Euler count |
-| NoSelfRegulation | PMFermionConstants `TierTwoRegulation` | definition: PM-1 no self-aliasing; does not force complete comparisons |
-| RegulationPriceIdentification | PMFermionConstants `TierTwoRegulation` | model: proposed tier-2 area and line prices; underived |
 
 The v2 boundary reassignment was noticed with the v1 muon comparison in view;
 its justification is PM-3 System 5. Tau and b are underived in v2. The

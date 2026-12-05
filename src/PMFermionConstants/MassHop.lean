@@ -165,4 +165,32 @@ theorem refresh_pricing (L : ℕ) (hL : 42 ≤ L) :
   obtain ⟨h1, h2⟩ := PersistenceMechanics.BranchPricing.refresh_bounds PMSubstrate.E8Values.Delta L
   exact ⟨h1, by rw [h2]; exact Nat.mul_le_mul_right _ hL⟩
 
+/-- **The ladder orders the generations.** Only placed index 1 has no long branch from any
+packet (least price, a point); only placed index 2 has only long branches (an area); index 0
+is between. So the lightest charged-lepton generation is the reference key (1,0), then the
+clock key (0,1), then (1,1). This uses no comparison and no PMFlavor reading. -/
+theorem ladder_order : ∀ g : Fin 3,
+    ((packets g (leptonL 1)).all fun p => longBranches g p = 0) = decide (g = 1) ∧
+    ((packets g (leptonL 1)).all fun p => longBranches g p = (hopsFrom g 1 p).length) =
+      decide (g = 2) := by
+  decide +kernel
+
+theorem ladder_keys :
+    (PMSubstrate.Generation.key 1).val = (1,0) ∧ (PMSubstrate.Generation.key 0).val = (0,1) ∧
+    (PMSubstrate.Generation.key 2).val = (1,1) := ⟨rfl, rfl, rfl⟩
+
+/-- **The third generation's carried lifetime is exactly one refresh.** Over every admitted
+branch from every packet, the longest shortest-closure is 43 ticks = `Delta`. A held region
+that covers every admitted history (`MinimumMargin.Persistent` quantifies the same way)
+therefore carries each branch for `Delta` ticks, and one branch per tick gives `Delta * Delta`. -/
+theorem third_lifetime_is_refresh : ∀ p ∈ packets 2 (leptonL 1),
+    ((hopsFrom 2 1 p).map (bestReturn 2 p)).foldr max 0 = PMSubstrate.E8Values.Delta := by
+  decide +kernel
+
+theorem third_area :
+    (∑ _t ∈ Finset.range PMSubstrate.E8Values.Delta,
+      PersistenceMechanics.BranchPricing.leastCost false 1 PMSubstrate.E8Values.Delta) =
+      PMSubstrate.E8Values.Delta ^ 2 := by
+  rw [(PersistenceMechanics.BranchPricing.refresh_bounds _ _).2, sq]
+
 end PMFermionConstants.MassHop

@@ -46,12 +46,10 @@ import PMFermionConstants.SectorLedger
 import PMFermionConstants.SectorMap
 import PMFermionConstants.SectorMargin
 import PMFermionConstants.SectorMassReadings
-import PMFermionConstants.SliceBoundary
 import PMFermionConstants.SubsystemAudit
 import PMFermionConstants.SupportDimension
 import PMFermionConstants.SupportIsolation
 import PMFermionConstants.TierTwoGap
-import PMFermionConstants.TierTwoRegulation
 import PMFermionConstants.UnitSubsumption
 import PMFermionConstants.Values
 

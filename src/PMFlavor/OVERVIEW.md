@@ -30,12 +30,14 @@ Its values are (2,0,1), certified by `TrialityWalk.placed_omission_unique` and
 
 | EP placed index | E8 key | Role | Omitted native class | Physical family |
 | --- | --- | --- | --- | --- |
-| 0 | (0,1) | clock | 2 | O |
-| 1 | (1,0) | reference | 0 | O |
-| 2 | (1,1) | neither | 1 | O |
+| 0 | (0,1) | clock | 2 | second |
+| 1 | (1,0) | reference | 0 | first |
+| 2 | (1,1) | neither | 1 | third |
 
 `ExchangeConventions.omitted_key_table` certifies the inverse key table.
-`TrialityWalk.key_index_table` certifies the EP index/key table.
+`TrialityWalk.key_index_table` certifies the EP index/key table. The family column is
+the charged-lepton mass order from PMFermionConstants `MassHop.ladder_order`: index 1
+holds a point, index 0 a line, index 2 an area. It uses no PMFlavor reading.
 
 | Canonical exchange | Omitted-class action | EP placed action | Key pair exchanged | Fixed key | Certificate |
 | --- | --- | --- | --- | --- | --- |

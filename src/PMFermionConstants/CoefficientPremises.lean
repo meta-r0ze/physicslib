@@ -36,7 +36,7 @@ structure Premise where
  deriving Repr
 
 /-- What a `model` premise carries. Leading terms come first in the work list. -/
-inductive Weight | leading | correction | tierTwo
+inductive Weight | leading | correction
  deriving DecidableEq, Repr
 
 open PremiseClass in
@@ -62,8 +62,13 @@ def premisesOf : Kind → List Premise
       "Economy: positive extra cost lowers survival (PMAction.PersistenceSelection.survival_strictAnti)"⟩,
     ⟨"ConeDimensionIdentification: tier n holds an n-dimensional region", upstream,
       "SupportDimension.held_is_support_dimension, given that tier n regulates a coordinate of support dimension n (keyToTier below)"⟩,
-    ⟨"keyToTier: generation key 2 holds the tier-1 line", model,
-      "TierLedger.TierLadder; no derived map yet (lead: MassHop clock readings)"⟩,
+    ⟨"keyToTier for charged leptons: reference key tier 0, clock key tier 1, third key tier 2", upstream,
+      "MassHop.closing_pattern, ladder_order, refresh_pricing with PersistenceMechanics.BranchPricing.least_cost (per-tick firing: PMAction.MassCurrency.energy_events)"⟩,
+    ⟨"drop priced once, carry priced per tick in flight", definition,
+      "PM-1-Arch/paper/6_system2_impedance.tex: each term is an expected count per cycle; Toll counts only transitions that return the configuration"⟩,
+    ⟨"held region covers every admitted history (a long branch may occur at any tick)", definition,
+      "PersistenceMechanics.MinimumMargin.Persistent quantifies over every admitted disturbance sequence"⟩,
+    ⟨"up-type tier shift {0,2,3}", model, "open: not from an orientation flip (MassHop.isospin_links_antipodal); candidate alignment with the vacuum link"⟩,
     ⟨"LocalizationByBoundary", model, "Localization"⟩,
     ⟨"ConfigurationImpliesExistence (unit subsumed)", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Toll: a transition preserves the defect when its configuration returns to the reference (PersistencePremises.state_identity_card); Economy: coordinates suffice (RegulatoryLabels)"⟩]
@@ -162,15 +167,6 @@ def premisesOf : Kind → List Premise
     ⟨"removed transition lowers the count by its price", definition, "PM-1-Arch/paper/6_system2_impedance.tex, signs"⟩,
     ⟨"MinimalRegulation (provision is the required set)", definition,
       "Economy: positive extra cost lowers survival (PMAction.PersistenceSelection.survival_strictAnti); PM-1 Selection Principle"⟩]
- | .tierTwoArea =>
-   [⟨"NerveReading", model, "SliceBoundary"⟩,
-    ⟨"NoSelfRegulation", definition, "PM-1 Causality, no self-aliasing (R_M - sigma residual)"⟩,
-    ⟨"complete nonself comparisons", model, "TierTwoRegulation.complete_comparison_count"⟩,
-    ⟨"endpoint disturbance and readout model", model, "TierTwoRegulation R1"⟩,
-    ⟨"ZeroNetNotPriced", model, "deleted GenerationCount (git history)"⟩]
- | .tierTwoLine =>
-   [⟨"occupied nested line", model, "TierTwoRegulation"⟩,
-    ⟨"midpoint coordinate subsumption and its price", model, "TierTwoRegulation.line_formula"⟩]
 
 /-- Every coefficient has at least one classified premise. -/
 theorem premises_nonempty (k : Kind) : premisesOf k ≠ [] := by
@@ -183,14 +179,12 @@ def modelPremises (k : Kind) : List Premise :=
 /-- What each coefficient carries. -/
 def weight : Kind → Weight
  | .configuration | .colourMultiplier | .payload | .budget => .leading
- | .tierTwoArea | .tierTwoLine => .tierTwo
  | _ => .correction
 
-/-- Order for open work: leading terms, then corrections, then tier two. -/
+/-- Order for open work: leading terms, then corrections. -/
 def workOrder : List Kind :=
  [.configuration, .colourMultiplier, .payload, .budget,
-  .lineCapacity, .legs, .perLeg, .holonomy, .boundaryCredit, .margin, .governor,
-  .tierTwoArea, .tierTwoLine]
+  .lineCapacity, .legs, .perLeg, .holonomy, .boundaryCredit, .margin, .governor]
 
 theorem workOrder_complete (k : Kind) : k ∈ workOrder := by
  cases k <;> simp [workOrder]
