@@ -76,7 +76,7 @@ construction added no general rule definitions; `PMElementaryParticles.NoGo` kee
 | --- | --- | --- |
 | `Accounting` | Supplied clock/work vectors and nonzero individual work | Aggregate ratios are work-weighted individual ratios; no physical readout is selected. |
 | `Hierarchy` | Uniform positive level-cost floor or discrete descent | Depth bound; positive real costs alone do not bound depth. |
-| `BranchPricing` | A branch that does not close is dropped (one count) or carried (one count per tick in flight); dropping needs a closing branch | Economy drops when a closing branch exists and carries otherwise (`least_cost`); per refresh: at most T against L*T (`refresh_bounds`). |
+| `BranchPricing` | A branch that does not close is dropped (one count) or carried (one count per tick in flight); dropping needs a closing branch | Economy drops when a closing branch exists and carries otherwise (`least_cost`); per refresh: at most T against L*T (`refresh_bounds`); a state with no long branch is strictly cheapest (`rest_strictly_cheapest`). |
 | `Service` | Supplied repeating demand/service and bounded queues | Cycle-total balance and normalized shares, using `CapacityPartitioning.service_balance`. |
 | `TransferPersistence` | Supplied transfer demand/service and bounded backlog | Starvation cannot persist; the physical work vector remains an input. |
 | `WorkSelection` | Supplied work and a fluid-queue feasible family | Capacity/rate bounds; no primitive workload is invented. |

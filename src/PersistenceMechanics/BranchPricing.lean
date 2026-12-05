@@ -18,6 +18,9 @@ refresh of `T` ticks with one long branch per tick, the least admissible total
 is at most `T` when a closing branch always exists and at least `L * T` when
 none ever does (`refresh_bounds`).
 
+A state with no long branch costs nothing, so Economy keeps it over any state with
+one (`rest_strictly_cheapest`).
+
 This is generic accounting. Which branches close, their lifetime and what each
 count weighs are inputs.
 -/
@@ -55,5 +58,25 @@ theorem refresh_bounds (T L : ℕ) :
   constructor
   · simp [leastCost]
   · simp [leastCost, Nat.mul_comm]
+
+/-- A state with no long branch costs nothing per tick. -/
+theorem rest_cost_zero (closing : Bool) (L : ℕ) : leastCost closing 0 L = 0 := by
+  cases closing <;> simp [leastCost]
+
+/-- A state with a long branch costs at least one count per tick. -/
+theorem long_cost_pos (closing : Bool) {n L : ℕ} (hn : 1 ≤ n) (hL : 1 ≤ L) :
+    1 ≤ leastCost closing n L := by
+  cases closing
+  · show 1 ≤ n * L; nlinarith
+  · exact hn
+
+/-- **Economy keeps a rest state.** Over a refresh of `T > 0` ticks, staying in a state with
+no long branch is strictly cheaper than staying in any state with one. -/
+theorem rest_strictly_cheapest (c c' : Bool) {n L T : ℕ} (hn : 1 ≤ n) (hL : 1 ≤ L) (hT : 0 < T) :
+    (∑ _t ∈ Finset.range T, leastCost c 0 L) < ∑ _t ∈ Finset.range T, leastCost c' n L := by
+  simp only [rest_cost_zero, Finset.sum_const_zero, Finset.sum_const, Finset.card_range,
+    smul_eq_mul]
+  have := long_cost_pos c' hn hL
+  nlinarith
 
 end PersistenceMechanics.BranchPricing

@@ -1,6 +1,7 @@
 import PMElementaryParticles.EPLabelGen
 import PMKAutomaton.ClockSymmetry
 import PersistenceMechanics.BranchPricing
+import PMKAutomaton.SilentFrame
 
 /-!
 # The mass hop: the one generation-dependent step
@@ -235,6 +236,31 @@ theorem lepton_pattern :
     (longPattern 1 (leptonL 1) (leptonR 1)).Perm [0, 0, 0, 0, 0, 0, 0, 0] ∧
     (longPattern 0 (leptonL 1) (leptonR 1)).Perm [1, 1, 1, 1, 3, 3, 3, 3] ∧
     (longPattern 2 (leptonL 1) (leptonR 1)).Perm [4, 4, 4, 4, 4, 4, 4, 4] := by
+  decide +kernel
+
+/-- A pure time step: the packet's spacetime part is the clock direction (either sign),
+with no spatial part. A record on such a packet is at rest. -/
+def isTimeStep (p : V) : Bool :=
+  decide (sectorProjection p = PMKAutomaton.SilentFrame.clockSpace) ||
+    decide (sectorProjection p = -PMKAutomaton.SilentFrame.clockSpace)
+
+/-- **Rest exists only in the first generation.** Every left channel has two pure time
+steps at placed index 1 and none at indices 0 and 2. -/
+theorem time_steps_first_generation : ∀ (g : Fin 3) (c : Channels),
+    PMConstants.CarrierChannels.wall c = true →
+    (packets g c).countP isTimeStep = if g = 1 then 2 else 0 := by
+  decide +kernel
+
+/-- **The rest packets are the time steps.** At placed index 1 the long-branch counts on
+the two time steps are 0 and 0 for the charged lepton and the down quark, and 0 and 4 for
+the up quark: each has a time step that closes every branch, so Economy keeps it
+(`PersistenceMechanics.BranchPricing.rest_strictly_cheapest`). -/
+theorem rest_on_time_steps : ∀ c : Fin 3,
+    (((packets 1 (leptonL 1)).filter isTimeStep).map (longBranchesC 1 (leptonL 1) (leptonR 1))).Perm [0, 0] ∧
+    (((packets 1 (.inl (c,1))).filter isTimeStep).map
+      (longBranchesC 1 (.inl (c,1)) (.inr (.inl (c,1))))).Perm [0, 0] ∧
+    (((packets 1 (.inl (c,0))).filter isTimeStep).map
+      (longBranchesC 1 (.inl (c,0)) (.inr (.inl (c,0))))).Perm [0, 4] := by
   decide +kernel
 
 /-- [Tier rule] A record with a rest packet (no long branch) keeps it: a point (0).
