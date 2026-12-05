@@ -97,7 +97,7 @@ the count inside A. They are superseded.
 | --- | --- | --- | --- | --- | --- |
 | e | 0 | 1 (unit, Margin floor) | none | none | Unit by definition |
 | mu | 1 | sigma * Delta | none | -chi, -pi*chi, (sigma+chi) a/(1-a) | Conditional (v2) |
-| tau | 2 | carried mass-link round trips: lifetime exactly Delta, area Delta^2 (`MassHop.third_lifetime_is_refresh`, `third_area`); leading chi Delta^2 under the Toll-orientation reading (`third_leading_term`) | none | as mu | Underived |
+| tau | 2 | carried area chi Delta^2 minus the shed line sigma Delta (`MassHop.tau_leading_count`) | none | -chi, -D (Protocol: carried frame returns coordinated at the refresh, `third_return_coordination`), (sigma+chi) a/(1-a); no holonomy (open) | Conditional |
 | s | 1 | D * Delta / eta | colour record | colour Protocol in [0, pi] | Conditional (v1 interval) |
 | b | 2 | D * Delta^2 / eta via shared cone | colour record | as s | Underived (cone tier comes from tau's tier) |
 | t | saturation | budget level | weight ~0 | y = 1 | Conditional |

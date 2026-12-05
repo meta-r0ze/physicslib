@@ -4,6 +4,7 @@ import PersistenceMechanics.BranchPricing
 import PMKAutomaton.SilentFrame
 import PMSubstrate.PersistencePremises
 import PersistenceMechanics.ReversibleEncoding
+import PersistenceMechanics.ReturnCoordination
 import PMElementaryParticles.Catalogue
 import PMSubstrate.TollFilters
 
@@ -214,6 +215,20 @@ half three return one tick early (42) and one at the refresh. -/
 theorem third_return_profile :
     ((packets 2 (leptonL 1)).map fun p =>
       (hopsFrom 2 1 p).countP fun r => bestReturn 2 p r = 43).Perm [4, 4, 4, 4, 1, 1, 1, 1] := by
+  decide +kernel
+
+/-- **Tau's Protocol saving is D.** Coordinating each third-generation packet's carried frame
+returns (`PersistenceMechanics.ReturnCoordination`, refresh tick `Delta = 43`): the packets whose
+four returns all land on the refresh save all four and leave no event; the others save three
+and leave one (the tick-42 return). Economy keeps the first kind (`fewest_events`), so the
+Protocol saving is one per frame direction, `D` (`hop_frame`). [Reading of PM-1 Protocol:
+returns at one tick are one attempt, and a return at the refresh is the refresh event.] -/
+theorem third_return_coordination :
+    ((packets 2 (leptonL 1)).map fun p =>
+      (PersistenceMechanics.ReturnCoordination.saving ((hopsFrom 2 1 p).map (bestReturn 2 p)) 43,
+        (PersistenceMechanics.ReturnCoordination.newEvents
+          ((hopsFrom 2 1 p).map (bestReturn 2 p)) 43).card)).Perm
+      [(4, 0), (4, 0), (4, 0), (4, 0), (3, 1), (3, 1), (3, 1), (3, 1)] := by
   decide +kernel
 
 theorem third_area :
