@@ -106,10 +106,10 @@ theorem pionWidthE8_bounds :
   have hF2hi : (PMConstants.Values.fermi 1) ^ 2 < (3.05e-12 : ℝ) ^ 2 := by nlinarith [hF.1, hF.2]
   have hf2lo : (254.94 : ℝ) ^ 2 < pionDecayConstantE8 ^ 2 := by nlinarith [hf.1, hf.2]
   have hf2hi : pionDecayConstantE8 ^ 2 < (254.95 : ℝ) ^ 2 := by nlinarith [hf.1, hf.2]
-  have hm2lo : (206.7682716 : ℝ) ^ 2 < muon ^ 2 := by nlinarith [hm.1, hm.2]
-  have hm2hi : muon ^ 2 < (206.7682718 : ℝ) ^ 2 := by nlinarith [hm.1, hm.2]
+  have hm2lo : (206.7682722 : ℝ) ^ 2 < muon ^ 2 := by nlinarith [hm.1, hm.2]
+  have hm2hi : muon ^ 2 < (206.7682723 : ℝ) ^ 2 := by nlinarith [hm.1, hm.2]
   have hprodlo :
-      (3.04e-12 : ℝ)^2 * (254.94:ℝ)^2 * 273.1 * (206.7682716:ℝ)^2 * 0.182 <
+      (3.04e-12 : ℝ)^2 * (254.94:ℝ)^2 * 273.1 * (206.7682722:ℝ)^2 * 0.182 <
         (PMConstants.Values.fermi 1)^2 * pionDecayConstantE8^2 * pionPlus * muon^2 *
           (1 - (muon / pionPlus)^2)^2 := by
     gcongr <;> first
@@ -118,7 +118,7 @@ theorem pionWidthE8_bounds :
   have hprodhi :
       (PMConstants.Values.fermi 1)^2 * pionDecayConstantE8^2 * pionPlus * muon^2 *
           (1 - (muon / pionPlus)^2)^2 <
-        (3.05e-12 : ℝ)^2 * (254.95:ℝ)^2 * 273.2 * (206.7682718:ℝ)^2 * 0.1826 := by
+        (3.05e-12 : ℝ)^2 * (254.95:ℝ)^2 * 273.2 * (206.7682723:ℝ)^2 * 0.1826 := by
     gcongr <;> first
       | exact hF2hi | exact hf2hi | exact hp.2 | exact hm2hi | exact hfac.2
       | exact hFpos | exact hfpos | exact hmpos | exact hppos | exact hfacpos

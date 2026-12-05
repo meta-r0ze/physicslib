@@ -126,12 +126,12 @@ theorem kaonWidthE8_bounds :
   have hF2hi : (PMConstants.Values.fermi 1) ^ 2 < (3.05e-12 : ℝ) ^ 2 := by nlinarith [hF.1, hF.2]
   have hf2lo : (302.47 : ℝ) ^ 2 < kaonDecayConstantE8 ^ 2 := by nlinarith [hf.1, hf.2]
   have hf2hi : kaonDecayConstantE8 ^ 2 < (302.48 : ℝ) ^ 2 := by nlinarith [hf.1, hf.2]
-  have hm2lo : (206.7682716 : ℝ) ^ 2 < muon ^ 2 := by nlinarith [hm.1, hm.2]
-  have hm2hi : muon ^ 2 < (206.7682718 : ℝ) ^ 2 := by nlinarith [hm.1, hm.2]
+  have hm2lo : (206.7682722 : ℝ) ^ 2 < muon ^ 2 := by nlinarith [hm.1, hm.2]
+  have hm2hi : muon ^ 2 < (206.7682723 : ℝ) ^ 2 := by nlinarith [hm.1, hm.2]
   have hV2lo : (0.2242 : ℝ) ^ 2 < vusE8 ^ 2 := by nlinarith [hV.1, hV.2]
   have hV2hi : vusE8 ^ 2 < (0.2245 : ℝ) ^ 2 := by nlinarith [hV.1, hV.2]
   have hprodlo :
-      (3.04e-12 : ℝ)^2 * (302.47:ℝ)^2 * 966 * (206.7682716:ℝ)^2 * 0.910 *
+      (3.04e-12 : ℝ)^2 * (302.47:ℝ)^2 * 966 * (206.7682722:ℝ)^2 * 0.910 *
           (0.2242:ℝ)^2 <
         (PMConstants.Values.fermi 1)^2 * kaonDecayConstantE8^2 * kaonPlus * muon^2 *
           (1 - (muon / kaonPlus)^2)^2 * vusE8^2 := by
@@ -141,7 +141,7 @@ theorem kaonWidthE8_bounds :
   have hprodhi :
       (PMConstants.Values.fermi 1)^2 * kaonDecayConstantE8^2 * kaonPlus * muon^2 *
           (1 - (muon / kaonPlus)^2)^2 * vusE8^2 <
-        (3.05e-12 : ℝ)^2 * (302.48:ℝ)^2 * 967 * (206.7682718:ℝ)^2 * 0.911 *
+        (3.05e-12 : ℝ)^2 * (302.48:ℝ)^2 * 967 * (206.7682723:ℝ)^2 * 0.911 *
           (0.2245:ℝ)^2 := by
     gcongr <;> first
       | exact hF2hi | exact hf2hi | exact hp.2 | exact hm2hi | exact hfac.2 | exact hV2hi

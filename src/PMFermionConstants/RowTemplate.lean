@@ -80,13 +80,15 @@ theorem row_mu : row muSwitches (leptonProvision 1) =
     (sigma : ℝ) * Delta - chi - Real.pi * chi + toll (sigma + chi) causalCoupling +
       margin (1 + (sigma : ℝ) * Delta) := by
   simp only [row, muSwitches, leptonProvision]
-  norm_num <;> ring
+  norm_num
+  ring
 
 theorem row_tau : row tauSwitches (leptonProvision 2) =
     (chi : ℝ) * Delta ^ 2 - (sigma : ℝ) * Delta - chi - D + toll (sigma + chi) causalCoupling +
       margin (1 + (sigma : ℝ) * Delta + chi * Delta ^ 2) := by
   simp only [row, tauSwitches, leptonProvision]
-  norm_num [chi_eq, sigma_eq, Delta_eq, D_eq] <;> ring
+  norm_num [chi_eq, sigma_eq, Delta_eq, D_eq]
+  ring
 
 /-- A colour record of tier `n` with its carried slot supplied explicitly. -/
 def colourRow (n : ℕ) (carried : ℝ) : ℝ := ((D : ℝ) * Delta ^ n + carried) / overhead

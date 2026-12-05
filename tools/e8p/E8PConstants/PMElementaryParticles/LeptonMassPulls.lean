@@ -32,10 +32,15 @@ theorem muon_tension : -2.3 < (PMFermionConstants.Values.muon - 206.7682827) / 0
 theorem tau_tension : -1.91 < (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 ∧
     (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 < -1.84 := by
   have h := PMFermionConstants.Values.tau_value
-  unfold me PMSubstrate.SIUnits.electronMassMeV
+  have hme : me = (0.51099895069 : ℝ) := by unfold me PMSubstrate.SIUnits.electronMassMeV; norm_num
+  rw [hme]
+  have hlo : (3477.05 : ℝ) * 0.51099895069 < PMFermionConstants.Values.tau * 0.51099895069 := by
+    nlinarith [h.1]
+  have hhi : PMFermionConstants.Values.tau * 0.51099895069 < (3477.06 : ℝ) * 0.51099895069 := by
+    nlinarith [h.2]
   constructor
-  · rw [lt_div_iff₀ (by norm_num)]; nlinarith [h.1, h.2]
-  · rw [div_lt_iff₀ (by norm_num)]; nlinarith [h.1, h.2]
+  · rw [lt_div_iff₀ (by norm_num)]; norm_num at hlo ⊢; linarith
+  · rw [div_lt_iff₀ (by norm_num)]; norm_num at hhi ⊢; linarith
 
 theorem pionPlus_mass : |(pionPlus * me - 139.57039) / 0.00018| < 0.2 := by
   have hg := g_b; have ha := a_b

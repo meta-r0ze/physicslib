@@ -321,7 +321,7 @@ theorem pionLifetimeCorrectedSeconds_bounds :
     linarith [hF1]
   -- the product `N = G² f² m_π m_μ² F`
   have hNlo : (3.0456453e-12 : ℝ) ^ 2 * (254.9416992 : ℝ) ^ 2 * 273.13236 *
-        (206.7682716 : ℝ) ^ 2 * 0.1822535 <
+        (206.7682722 : ℝ) ^ 2 * 0.1822535 <
       (PMConstants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
         MesonMasses.pionPlus * PMFermionConstants.Values.muon ^ 2 *
         (1 - (PMFermionConstants.Values.muon / MesonMasses.pionPlus) ^ 2) ^ 2 := by
@@ -331,7 +331,7 @@ theorem pionLifetimeCorrectedSeconds_bounds :
         MesonMasses.pionPlus * PMFermionConstants.Values.muon ^ 2 *
         (1 - (PMFermionConstants.Values.muon / MesonMasses.pionPlus) ^ 2) ^ 2 <
       (3.0456507e-12 : ℝ) ^ 2 * (254.9416993 : ℝ) ^ 2 * 273.13251 *
-        (206.7682718 : ℝ) ^ 2 * 0.1822544 := by
+        (206.7682723 : ℝ) ^ 2 * 0.1822544 := by
     gcongr <;> first | exact hG.2 | exact hf.2 | exact hmp.2 | exact hm.2
   have hNpos : (0 : ℝ) <
       (PMConstants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
@@ -350,7 +350,7 @@ theorem pionLifetimeCorrectedSeconds_bounds :
   · rw [lt_div_iff₀ hNpos]
     calc (2.60188e-8 : ℝ) * _
         < 2.60188e-8 * ((3.0456507e-12 : ℝ) ^ 2 * (254.9416993 : ℝ) ^ 2 * 273.13251 *
-            (206.7682718 : ℝ) ^ 2 * 0.1822544) := mul_lt_mul_of_pos_left hNhi (by norm_num)
+            (206.7682723 : ℝ) ^ 2 * 0.1822544) := mul_lt_mul_of_pos_left hNhi (by norm_num)
       _ < 33 / 4 * ((3.14159265358979 : ℝ) * 1.28808866e-21) := by norm_num
       _ < 33 / 4 * (Real.pi * PMElementaryParticles.PhysicalUnits.electronTime) :=
           mul_lt_mul_of_pos_left hAlo (by norm_num)
@@ -361,7 +361,7 @@ theorem pionLifetimeCorrectedSeconds_bounds :
       _ < 33 / 4 * ((3.14159265358980 : ℝ) * 1.28808867e-21) :=
           mul_lt_mul_of_pos_left hAhi (by norm_num)
       _ < 2.60192e-8 * ((3.0456453e-12 : ℝ) ^ 2 * (254.9416992 : ℝ) ^ 2 * 273.13236 *
-            (206.7682716 : ℝ) ^ 2 * 0.1822535) := by norm_num
+            (206.7682722 : ℝ) ^ 2 * 0.1822535) := by norm_num
       _ < 2.60192e-8 * _ := mul_lt_mul_of_pos_left hNlo (by norm_num)
 
 end PMHadrons
