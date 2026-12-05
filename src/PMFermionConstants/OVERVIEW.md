@@ -96,7 +96,7 @@ the count inside A. They are superseded.
 | --- | --- | --- | --- | --- | --- |
 | e | 0 | 1 (unit, Margin floor) | none | none | Unit by definition |
 | mu | 1 | sigma * Delta | none | -chi, -pi*chi, (sigma+chi) a/(1-a) | Conditional (v2) |
-| tau | 2 | carried mass-link round trips: lifetime exactly Delta over admitted histories, area Delta^2 (`MassHop.third_lifetime_is_refresh`, `third_area`); coefficient open | none | as mu | Underived |
+| tau | 2 | carried mass-link round trips: lifetime exactly Delta, area Delta^2 (`MassHop.third_lifetime_is_refresh`, `third_area`); leading chi Delta^2 under the Toll-orientation reading (`third_leading_term`) | none | as mu | Underived |
 | s | 1 | D * Delta / eta | colour record | colour Protocol in [0, pi] | Conditional (v1 interval) |
 | b | 2 | D * Delta^2 / eta via shared cone | colour record | as s | Underived (cone tier comes from tau's tier) |
 | t | saturation | budget level | weight ~0 | y = 1 | Conditional |
@@ -153,6 +153,7 @@ Lean docstrings; retired code stays in git history.
 | Full silent span as the tier-2 holding | A held four-dimensional region exceeds the budget | `Localization.budget_between_volume_and_four` |
 | Up shift from a conjugate-link orientation flip | The two isospin links are antipodal (`MassHop.isospin_links_antipodal`), orientation reversal is PM-1's invisible symmetry, and relative to the vacuum link it is the e/d link that is reversed, not u | `MassHop`, `PMConstants.LinkMass.link_charge_one` |
 | A-side tier-2 area from complete endpoint comparisons on cone slices (`TierTwoRegulation`, `SliceBoundary`, `NerveReading`) and its midpoint line price | A has no fresh tier-2 coordinate and the walk is generation-blind; the tier-2 area comes from carried mass-link round trips | `TierTwoGap.A_has_no_fresh_two`, `MassHop.refresh_pricing`; modules deleted, git history |
+| Top saturation from hop-leg reserve (short forward leg of the up third generation) | The left-right hop is the record's internal step, not Rule 3's bulk-to-boundary interface, so its legs carry no reserve meaning | `MassHop`; PM-3 System 5 |
 | Hop lag statistics alone as the tier | Index 1 is a point (rest packet), but indices 0 and 2 scale alike (about Delta by final separation, Delta^2/2 by swept region) under both Economy and uniform branches. Nested repair also fails: the return half-step of a hop reads the negative, so an out-of-phase hop is always undone by the return and failures never nest | `MassHop.rest_packet_iff`, `in_phase_per_packet` |
 
 

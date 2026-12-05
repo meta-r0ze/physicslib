@@ -2,6 +2,7 @@ import PMElementaryParticles.EPLabelGen
 import PMKAutomaton.ClockSymmetry
 import PersistenceMechanics.BranchPricing
 import PMKAutomaton.SilentFrame
+import PMSubstrate.PersistencePremises
 
 /-!
 # The mass hop: the one generation-dependent step
@@ -193,6 +194,18 @@ theorem third_area :
       PersistenceMechanics.BranchPricing.leastCost false 1 PMSubstrate.E8Values.Delta) =
       PMSubstrate.E8Values.Delta ^ 2 := by
   rw [(PersistenceMechanics.BranchPricing.refresh_bounds _ _).2, sq]
+
+/-- [Reading of PM-1 Toll] A carried branch has not returned the configuration, so it is
+held in each configuration a valid return may take: the reference and its orientation
+reversal, exactly two (`PMSubstrate.PersistencePremises.toll_identity`). With the carried
+area `Delta^2` (`third_area`) the leading term is `2 * Delta^2 = chi * Delta^2`. The 2 is
+Toll's orientation count, owned by C (it equals chi only because the boundary is a sphere),
+not an A-side tier-2 coordinate. -/
+theorem third_leading_term :
+    ({(0, 0, 0, 0), PMSubstrate.PersistencePremises.flipOrientation (0, 0, 0, 0)} :
+      Finset (Fin 32 × Fin 32 × Fin 32 × Fin 5)).card * PMSubstrate.E8Values.Delta ^ 2 =
+      PMSubstrate.E8Values.chi * PMSubstrate.E8Values.Delta ^ 2 := by
+  rw [PMSubstrate.PersistencePremises.toll_identity.1, PMSubstrate.E8Values.chi_eq]
 
 /-! ## Quarks and the tier rule
 
