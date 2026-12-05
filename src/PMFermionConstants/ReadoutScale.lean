@@ -23,13 +23,16 @@ Row assignment (comparison convention for `tools/e8p`, not a premise of any row)
 | t | on shell | the budget level is the link budget (zero reserve), not a colour count |
 | u, d, s | through a composite | `μ = m` is outside the range where a single-quark read is defined |
 
-`colour_count_read_at_own_mass`: a colour-record count is read through the payload, the same read
-as the colour coupling, so it runs at a nonzero multiple of colour's slope `b₀/2π`; colour never stops
-running (`PMConstants.StableReadout.colour_never_stationary`), so the count is read at its own mass.
-[Reading: the count's log-scale rate is a nonzero multiple of colour's.] The top row is the link
-budget (`Corrections.linkBudget`, a function of the reference alone): it carries no colour running,
-so it is read like a persistent record, on shell. [Reading: the budget level is read on the link;
-it rests on the `ZeroReserveIdentification` model premise.] No measured value enters here.
+`colour_count_read_at_own_mass`: a colour record is never read in isolation (colour isolation), only
+through the colour channel, so its count is a function of colour's read. If that function is
+injective (different colour reads give different counts), the count is read at its own mass: colour's
+one-loop read moves at every scale (`PMConstants.StableReadout.colour_never_stationary`), so no other
+scale returns the same count. No constant-slope assumption is needed. [Reading: the count is an
+injective function of colour's read. This is a comparison convention: a scale-free (invariant)
+normalisation would also be admissible, so `tools/e8p` compares c and b with `m(m)` by convention,
+and no row uses this.] The top row is the link budget (`Corrections.linkBudget`, a function of the
+reference alone): it has no colour read, so it is read like a persistent record, on shell. That
+reading is the t row's `ZeroReserveIdentification` model premise, not a separate open item. No measured value enters here.
 -/
 
 noncomputable section
@@ -49,14 +52,28 @@ theorem running_count_read_at_own_mass (f : ℝ → ℝ) (s : ℝ) (hs : s ≠ 0
     f (Real.log μ) = f (Real.log m) ↔ μ = m :=
   PMConstants.ReadScale.exact_read_iff_same_scale f s hs hf μ m hμ hm
 
-/-- **A colour-record count is read at its own mass.** If the count runs at a nonzero multiple `k`
-of colour's slope, it is read at `μ = m`: colour never stops running. -/
-theorem colour_count_read_at_own_mass (nf : ℕ) (k : ℝ) (hk : k ≠ 0) (f : ℝ → ℝ)
-    (hf : ∀ ℓ, HasDerivAt f (k * ((PMAction.RunningCoefficients.b0 3 nf 0 : ℝ) / (2 * Real.pi))) ℓ)
-    (μ m : ℝ) (hμ : 0 < μ) (hm : 0 < m) :
-    f (Real.log μ) = f (Real.log m) ↔ μ = m := by
-  have hb : (PMAction.RunningCoefficients.b0 3 nf 0 : ℝ) ≠ 0 := by
-    exact_mod_cast PMConstants.StableReadout.colour_never_stationary nf
-  exact running_count_read_at_own_mass f _ (mul_ne_zero hk (div_ne_zero hb (by positivity))) hf μ m hμ hm
+/-- **A colour-record count is read at its own mass.** If the count is an injective function `g` of
+colour's one-loop inverse coupling, it returns its own value only at `μ = m`: colour never stops
+running. -/
+theorem colour_count_read_at_own_mass (nf : ℕ) (inv0 μ0 : ℝ) (h0 : 0 < μ0) (g : ℝ → ℝ)
+    (hg : Function.Injective g) (μ m : ℝ) (hμ : 0 < μ) (hm : 0 < m) :
+    g (PMConstants.StableReadout.invRun inv0 (PMAction.RunningCoefficients.b0 3 nf 0) μ0 μ) =
+        g (PMConstants.StableReadout.invRun inv0 (PMAction.RunningCoefficients.b0 3 nf 0) μ0 m) ↔
+      μ = m := by
+  constructor
+  · intro h
+    have h1 := hg h
+    unfold PMConstants.StableReadout.invRun at h1
+    have hb : (PMAction.RunningCoefficients.b0 3 nf 0 : ℝ) ≠ 0 := by
+      exact_mod_cast PMConstants.StableReadout.colour_never_stationary nf
+    have hpi : (0 : ℝ) < 2 * Real.pi := by positivity
+    have hc : (PMAction.RunningCoefficients.b0 3 nf 0 : ℝ) / (2 * Real.pi) * Real.log (μ / μ0) =
+        (PMAction.RunningCoefficients.b0 3 nf 0 : ℝ) / (2 * Real.pi) * Real.log (m / μ0) := by
+      linarith
+    have hl := mul_left_cancel₀ (div_ne_zero hb hpi.ne') hc
+    have hq : μ / μ0 = m / μ0 :=
+      Real.log_injOn_pos (Set.mem_Ioi.mpr (div_pos hμ h0)) (Set.mem_Ioi.mpr (div_pos hm h0)) hl
+    exact (div_left_inj' h0.ne').mp hq
+  · rintro rfl; rfl
 
 end PMFermionConstants.ReadoutScale
