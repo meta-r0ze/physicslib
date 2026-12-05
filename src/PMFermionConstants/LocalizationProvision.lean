@@ -150,7 +150,7 @@ a restriction only lowers a count, `PersistencePremises.restriction_lowers`). Th
 `chi * sigma * Delta`: per boundary coordinate, the record's `sigma` coordinates on each of the
 `Delta` line events. With A's line `sigma Delta` and the carried area `chi Delta^2`
 (`isolated_provisions`), the tier-two leading count is `chi Delta^2 - (chi - 1) sigma Delta`
-(`MassHop.carried_count`); `chi = 2` gives `chi Delta^2 - sigma Delta`. Without an owned boundary
+(`RowTemplate.row_tau`); `chi = 2` gives `chi Delta^2 - sigma Delta`. Without an owned boundary
 there are no boundary coordinates and nothing is suppressed. -/
 theorem carried_suppression {shape : Shape} {boundary : Option ClosedSurface}
  {reg : Coordinate → Tier → Finset Event}

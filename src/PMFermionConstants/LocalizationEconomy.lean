@@ -97,42 +97,6 @@ def unitEventCost {E : Type*} [DecidableEq E] : SectorMap.ReferenceCost E where
  additive := by intro a b h; rw [card_union_of_disjoint h,Nat.cast_add]
  primitive_nonneg := by intro x; positivity
 
-/-- Existing parent-credit construction, in canonical event units. Actual
-physical use needs NestedFundingIdentification, not just this arithmetic. -/
-def creditedAccount {C : Type*} [DecidableEq C] (coordinates : Finset C)
- (reg : C → Tier → Finset Event) (i j : Tier) :=
- RegulationForcing.parentCreditLedger unitEventCost
-   (regulationEvents coordinates reg i) (regulationEvents coordinates reg j)
-
-theorem credited_value {C : Type*} [DecidableEq C] (coordinates : Finset C)
- (reg : C → Tier → Finset Event) (i j : Tier) :
- (creditedAccount coordinates reg i j).value=
- (provision coordinates reg j:ℝ)-(provision coordinates reg i:ℝ) := by
- rw [creditedAccount,RegulationForcing.parent_credit_value]
- simp only [unitEventCost,regulation_event_card]
-
-theorem credited_account_consistent {C : Type*} [DecidableEq C] {shape : Shape} {boundary : Option ClosedSurface}
- {support : C → Tier} {reg : C → Tier → Finset Event}
- (h : LocalizationByBoundary shape boundary support reg) (coordinates : Finset C)
- {i j : Tier} (hij : i≤j) : 0≤(creditedAccount coordinates reg i j).value :=
- RegulationForcing.parent_credit_nonnegative _ _ _ (executed_events_nested h coordinates hij)
-
-/-- Optional parent-funded lower-account credits, not the bare regulation
-floor. Choosing them as a physical ledger needs the ownership/funding contract. -/
-theorem isolated_credited_variant {shape : Shape} {boundary : Option ClosedSurface}
- {reg : Coordinate → Tier → Finset Event}
- (h : LocalizationByBoundary shape boundary leptonSupport reg) (hb : boundary.isSome=true) :
- (creditedAccount leptonCoordinates reg 0 1).value=(sigma:ℝ)*Delta ∧
- (creditedAccount leptonCoordinates reg 1 2).value=(chi:ℝ)*Delta^2 := by
- have hp := isolated_provisions h hb
- constructor
- · rw [credited_value,hp.2.1,hp.1]
-   push_cast
-   ring
- · rw [credited_value,hp.2.2,hp.2.1]
-   push_cast
-   ring
-
 /-- Pure net credit and an UNREDUCED physical mass floor cannot both be the
 whole mass without another provision compensating the credit. -/
 theorem floor_credit_conflict {mass raw credit : ℝ}

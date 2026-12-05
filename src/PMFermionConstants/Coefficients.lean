@@ -83,7 +83,7 @@ def entry : Kind → Entry
    ["no closing branch (tier-two link); held region covers every history; two valid Toll configurations"],.namedPremise⟩
  | .carriedSuppression => ⟨.fixed .C,.governor,fun _ => sigma,
    "PMSubstrate.E8Values.sigma per line event per boundary coordinate",
-   "Localization.carried_suppression; MassHop.carried_count; tau_leading_count",
+   "Localization.carried_suppression; RowTemplate.row_tau",
    ["owned boundary; LocalizationByBoundary; self-aliasing onto the record's own configuration coordinate is suppressed"],.namedPremise⟩
  | .returnCoordination => ⟨.fixed .C,.protocol,fun _ => D,
    "PMSubstrate.E8Values.D (one coordinated return per frame direction)",

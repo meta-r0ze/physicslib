@@ -264,27 +264,6 @@ theorem third_leading_term :
       PMSubstrate.E8Values.chi * PMSubstrate.E8Values.Delta ^ 2 := by
   rw [PMSubstrate.PersistencePremises.toll_identity.1, PMSubstrate.E8Values.chi_eq]
 
-/-- **Carried count for any number of copies.** `k` carried copies of a row of `r` events per
-tick, each with `e` Governor-suppressed events (transitions onto the record's own coordinates),
-plus the one held line `e`, over `n` ticks. The line term is `-(k - 1) e n`. The count is
-`Localization.carried_suppression`: `k` is the number of boundary coordinates. A colour record
-owns no boundary, so it has no boundary coordinates and its Governor suppresses nothing. -/
-theorem carried_count (k r e n : ℤ) : n * (k * (r - e) + e) = k * n * r - (k - 1) * e * n := by
-  ring
-
-/-- **The tau leading count.** Per tick: `chi` boundary-coordinate copies of the carried row, each
-less the record's `sigma` coordinates its Governor suppresses (`Localization.carried_suppression`),
-plus A's held line (`sigma`, exactly as for mu). Over the `Delta`-tick lifetime
-(`third_lifetime_is_refresh`) this is `chi Delta^2 - (chi - 1) sigma Delta`; with `chi = 2` the
-net line term is `-sigma Delta`, the "shed" line of PM-5's v1 tau row. -/
-theorem tau_leading_count :
-    (PMSubstrate.E8Values.Delta : ℤ) *
-        (PMSubstrate.E8Values.chi * ((PMSubstrate.E8Values.Delta : ℤ) - PMSubstrate.E8Values.sigma) +
-          PMSubstrate.E8Values.sigma) =
-      PMSubstrate.E8Values.chi * PMSubstrate.E8Values.Delta ^ 2 -
-        PMSubstrate.E8Values.sigma * PMSubstrate.E8Values.Delta := by
-  norm_num [PMSubstrate.E8Values.Delta_eq, PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
-
 /-! ## Quarks and the tier rule
 
 The same construction for any left/right channel pair. By

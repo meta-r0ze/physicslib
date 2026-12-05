@@ -14,7 +14,7 @@ alone does not choose a new W/R or radius. Colour and budget formulas are
 exactly v1's RAW formulas; only the common normalization changes. No boundary
 term is added to colour. This v2 convention gives no tau value: the old tier-two layer was the
 reassigned defect-boundary family. The tau row is built from C's carried
-subsystem instead (`MassHop.tau_leading_count`, `Localization.carried_suppression`).
+subsystem instead (`RowTemplate.row_tau`, `Localization.carried_suppression`).
 The correction's provenance includes knowledge of the v1 comparison; no claim
 of blind discovery is made. No measured input is used here.
 -/
