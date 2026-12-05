@@ -308,6 +308,33 @@ theorem lepton_pattern :
     (longPattern 2 (leptonL 1) (leptonR 1)).Perm [4, 4, 4, 4, 4, 4, 4, 4] := by
   decide +kernel
 
+/-- Shortest forward-clock round trip on the link `cL → cR` from left packet `p` after the
+forward root `r` (the colour-channel form of `bestReturn`). -/
+def bestReturnC (g : Fin 3) (cL cR : Channels) (p r : V) : ℕ :=
+  (((linkRoots g cL cR).filter fun r' => p + r - r' ∈ packets g cL).map fun r' =>
+    (clockReading r).val + (-clockReading r').val).foldr min 99
+
+/-- The forward link branches from left packet `p`. -/
+def branchesC (g : Fin 3) (cL cR : Channels) (p : V) : List V :=
+  (linkRoots g cL cR).filter fun r => p + r ∈ packets g cR
+
+/-- **Every third-generation quark link coordinates like tau's.** For both signs and every
+colour, the frame returns land as in `third_return_coordination`: four packets return all four
+branches at the refresh (save 4, no event) and four return three at tick 42 (save 3, one event).
+So the down and up third-generation records carry the same link subsystem as tau: area
+`Delta^2`, Protocol saving `D`. Whatever separates b from tau is on the record side, not in
+the link dynamics. -/
+theorem third_quark_coordination : ∀ c : Fin 3, ∀ s : Fin 2,
+    ((packets 2 (.inl (c, s))).map fun p =>
+      (PersistenceMechanics.ReturnCoordination.saving
+          ((branchesC 2 (.inl (c, s)) (.inr (.inl (c, s))) p).map
+            (bestReturnC 2 (.inl (c, s)) (.inr (.inl (c, s))) p)) 43,
+        (PersistenceMechanics.ReturnCoordination.newEvents
+          ((branchesC 2 (.inl (c, s)) (.inr (.inl (c, s))) p).map
+            (bestReturnC 2 (.inl (c, s)) (.inr (.inl (c, s))) p)) 43).card)).Perm
+      [(4, 0), (4, 0), (4, 0), (4, 0), (3, 1), (3, 1), (3, 1), (3, 1)] := by
+  decide +kernel
+
 /-- A pure time step: the packet's spacetime part is the clock direction (either sign),
 with no spatial part. A record on such a packet is at rest. -/
 def isTimeStep (p : V) : Bool :=
