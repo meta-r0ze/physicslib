@@ -19,18 +19,19 @@ Row assignment (comparison convention for `tools/e8p`, not a premise of any row)
 | Row | Read | Why |
 | --- | --- | --- |
 | e, mu, tau | on shell | isolated persistent records |
-| c, b | at `μ = m` | colour-record counts run through the payload |
+| u, d, s, c, b | ratios at one common scale | colour counts run; their ratios persist |
 | t | on shell | the budget level is the link budget (zero reserve), not a colour count |
-| u, d, s | through a composite | `μ = m` is outside the range where a single-quark read is defined |
 
 `colour_count_read_at_own_mass`: a colour record is never read in isolation (colour isolation), only
 through the colour channel, so its count is a function of colour's read. If that function is
 injective (different colour reads give different counts), the count is read at its own mass: colour's
 one-loop read moves at every scale (`PMConstants.StableReadout.colour_never_stationary`), so no other
 scale returns the same count. No constant-slope assumption is needed. [Reading: the count is an
-injective function of colour's read. This is a comparison convention: a scale-free (invariant)
-normalisation would also be admissible, so `tools/e8p` compares c and b with `m(m)` by convention,
-and no row uses this.] The top row is the link budget (`Corrections.linkBudget`, a function of the
+injective function of colour's read.] So a single colour count has no scale-free value: `m(m)` is
+one choice among many. What persists is a ratio of two colour counts read at the same scale: every
+colour count runs through the same channel, so the running factor cancels. [Reading: all colour
+counts run by one common factor.] Colour rows are therefore compared as ratios at one common scale,
+not one by one at their own masses. The top row is the link budget (`Corrections.linkBudget`, a function of the
 reference alone): it has no colour read, so it is read like a persistent record, on shell. That
 reading is the t row's `ZeroReserveIdentification` model premise, not a separate open item. No measured value enters here.
 -/

@@ -107,7 +107,7 @@ One template (`RowTemplate.row`): held provision less the unit, plus pillar term
 | t | saturation | budget level | weight ~0 | y = 1 | Conditional (`ZeroReserveIdentification`) |
 | u, d, c | 0, 0, 2 | colour cone (`colourRow`) | colour record | carried slot open | Not derived |
 
-Comparison scales (`ReadoutScale`): charged leptons and t on shell; c and b at their own mass; u, d, s only through composites.
+Comparison scales (`ReadoutScale`): charged leptons and t on shell; colour rows (u, d, s, c, b) only as ratios at one common scale, the part that persists.
 
 ### Exports
 
