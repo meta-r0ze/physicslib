@@ -97,7 +97,7 @@ the count inside A. They are superseded.
 | --- | --- | --- | --- | --- | --- |
 | e | 0 | 1 (unit, Margin floor) | none | none | Unit by definition |
 | mu | 1 | sigma * Delta | none | -chi, -pi*chi, (sigma+chi) a/(1-a) | Conditional (v2) |
-| tau | 2 | carried area chi Delta^2 minus the shed line sigma Delta (`MassHop.tau_leading_count`) | none | -chi, -D (Protocol: carried frame returns coordinated at the refresh, `third_return_coordination`), (sigma+chi) a/(1-a); no holonomy (open) | Conditional: packet embedding and tick/orientation row containment missing (`hopAddress_readout`, `frame_directions_insufficient`) |
+| tau | 2 | carried area chi Delta^2; A line sigma Delta (nested, as mu) | none | Map -chi, legs as mu; Toll exclusion and Protocol (-D, no holonomy) open | Hint (Toll and Protocol pillars open) |
 | s | 1 | D * Delta / eta | colour record | colour Protocol in [0, pi] | Conditional (v1 interval) |
 | b | 2 | D * Delta^2 / eta via shared cone | colour record | as s | Underived (cone tier comes from tau's tier) |
 | t | saturation | budget level | weight ~0 | y = 1 | Conditional |
