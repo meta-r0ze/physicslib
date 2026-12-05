@@ -1,5 +1,6 @@
 import PMFermionConstants.TierTwoGap
-import PMFermionConstants.BoundaryTop
+import PMFermionConstants.BoundaryClosures
+import PMElementaryParticles.MuonRate
 
 /-!
 # Canonical partition-coefficient references (no new mass values)

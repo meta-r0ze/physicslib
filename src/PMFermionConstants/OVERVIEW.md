@@ -60,11 +60,11 @@ classifies every premise behind it.
 | upstream | Proved elsewhere | 33 |
 | definition | Cited reading of a PM definition | 44 |
 | mathematics | Standard mathematics, not proved here (no physics laws) | 3 |
-| model | Not forced. Open work (`CoefficientPremises.workList`) | 8 |
+| model | Not forced. Open work (`CoefficientPremises.workList`) | 7 |
 
 Leading-term `model` premises: configuration support typing, `LocalizationByBoundary` (sigma);
 no owned colour boundary (D); `ReserveMarginIdentification`,
-`ZeroReserveIdentification` (B). Corrections: `ThreeBodyWeakBound` (payload retention) and `TwoBodyWeakWidth` (budget) are Standard Model formulas, reclassified from mathematics to model; `BoundaryHolonomyOwnsPath` (holonomy).
+`ZeroReserveIdentification` (B). Corrections: `TwoBodyWeakWidth` (budget) is a Standard Model formula, classed model; `BoundaryHolonomyOwnsPath` (holonomy).
 
 Settled by theorem: `CouplingReadout` (`MassInterface.coupling_from_response`),
 one reference cell (`ColourRecord.reference_cell_selected`), `CompleteLegActivation`

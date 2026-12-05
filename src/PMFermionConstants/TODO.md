@@ -2,7 +2,7 @@
 
 ## Tier Ladder (in order)
 
-1. Foundations: turn each `model` premise in `CoefficientPremises.workList` into an upstream theorem or a cited PM definition, or show it is a genuine choice. Settle a choice between readings by the Selection Principle and write the comparison as a theorem (pattern: `complete_of_persistence`, `margin_radius_selected`). Do not build rows, decays or composites on a coefficient whose leading premises are still `model`. Physics laws are not premises: `ThreeBodyWeakBound` (payload) and `TwoBodyWeakWidth` (budget) use Standard Model weak rates; derive the E8 rate/width or remove them.
+1. Foundations: turn each `model` premise in `CoefficientPremises.workList` into an upstream theorem or a cited PM definition, or show it is a genuine choice. Settle a choice between readings by the Selection Principle and write the comparison as a theorem (pattern: `complete_of_persistence`, `margin_radius_selected`). Do not build rows, decays or composites on a coefficient whose leading premises are still `model`. Physics laws are not premises: `TwoBodyWeakWidth` (budget) uses a Standard Model weak width; derive the E8 width or remove it.
 2. Tau residual: the leading form gives 3477.05 against 3477.37 +- 0.18 (-1.8 sigma). Do not fit it; check first whether the leg series or Margin changes at tier two.
 3. Readout scale: `ReadoutScale` states the two cases from the upstream rule (isolated persistent records on shell, `persistent_record_read_at_rest`; running counts at their own mass, `running_count_read_at_own_mass`) and the row assignment. Open: name and then derive the two readings it uses, that a colour-record count runs with nonzero slope and that the top row is read on the link (on shell), not as a colour count.
 4. Quark rows, one record at a time, compared at the scales in `ReadoutScale` (c, b at their own mass; t on shell; u, d, s through composites). Structure to derive, in order:
@@ -17,7 +17,3 @@
 
 - Muon decay on the Tier Ladder: first prove a positive-electron many-body stability threshold and a two-generation mode/clock/current bridge. Use the total parent mass and massive-daughter phase space. Admit the measure, the charged-current restriction (`SectorStability`, named) and the hazard readout; then recertify the lifetime.
 - Tau decays after the tier-2 record: tau mode, electronic branch, hadronic channels; then the common-coupling, finite-W, phase-space and radiative hypotheses. Muon higher-order coefficients contain supplied virtual tau and hadronic terms.
-
-## Boundary chain cleanup
-
-- Review `BoundaryRates` (`ThreeBodyWeakBound`, a model premise) and `BoundaryTop` (`topLoss`) against the top row.

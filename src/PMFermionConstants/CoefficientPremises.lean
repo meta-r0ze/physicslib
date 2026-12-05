@@ -104,8 +104,7 @@ def premisesOf : Kind → List Premise
     ⟨"one reference value occupies one grid cell", upstream,
       "ColourRecord.reference_cell_selected (Economy: maximal payload, as for eta upstream in PMConstants.ReferenceFrames.optimal_172_overhead)"⟩,
     ⟨"RefreshRetention (exponential survival per refresh)", definition,
-      "DecayLaw.ticks_exact; PM-1 survival law; OccupancyCost unit"⟩,
-    ⟨"ThreeBodyWeakBound", model, "Standard Model three-body weak rate (MuonRate 192 pi^3 form), used as a bound; BoundaryClosures. Physics, not substrate: derive the E8 rate or drop the bound"⟩]
+      "DecayLaw.ticks_exact; PM-1 survival law; OccupancyCost unit"⟩]
  | .budget =>
    [⟨"vevRatio", upstream, "PMConstants.ElectroweakE8.vevRatio"⟩,
     ⟨"MassConsistency (one canonical mass)", definition, "OccupancyCost.massEvents; SectorMassReadings.MassConsistency"⟩,

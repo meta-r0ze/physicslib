@@ -4,8 +4,6 @@ import PMFermionConstants.BoundaryClosures
 import PMFermionConstants.BoundaryCredits
 import PMFermionConstants.BoundaryInterface
 import PMFermionConstants.BoundaryProtocol
-import PMFermionConstants.BoundaryRates
-import PMFermionConstants.BoundaryTop
 import PMFermionConstants.CoefficientPremises
 import PMFermionConstants.Coefficients
 import PMFermionConstants.ColourRecord
