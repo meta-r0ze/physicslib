@@ -285,6 +285,19 @@ theorem third_return_coordination :
       [(4, 0), (4, 0), (4, 0), (4, 0), (3, 1), (3, 1), (3, 1), (3, 1)] := by
   decide +kernel
 
+/-- **Loops that close inside the refresh.** Every clock-generation (mu) packet has a branch
+whose round trip closes within one tick. In the third generation (tau) the packets Economy keeps
+(`third_return_coordination`) close every branch exactly at the refresh and none earlier
+(`third_return_profile`). Candidate holonomy rule: a covering phase is saved only along a loop
+that closes before the refresh; a return that coincides with the refresh is the refresh event
+itself (`PersistenceMechanics.ReturnCoordination`). Then mu saves the 2 pi covering phase and
+tau saves D instead. -/
+theorem loop_within_refresh :
+    (∀ p ∈ packets 0 (leptonL 1), ((hopsFrom 0 1 p).any fun r => decide (bestReturn 0 p r ≤ 1)) = true) ∧
+    ((packets 2 (leptonL 1)).filter fun p =>
+      (hopsFrom 2 1 p).all fun r => decide (bestReturn 2 p r = 43)).length = 4 := by
+  decide +kernel
+
 theorem third_area :
     (∑ _t ∈ Finset.range PMSubstrate.E8Values.Delta,
       PersistenceMechanics.BranchPricing.leastCost false 1 PMSubstrate.E8Values.Delta) =
