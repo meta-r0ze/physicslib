@@ -1,4 +1,5 @@
 import PMConstants.OnShell
+import PMConstants.StableReadout
 
 /-!
 # At what scale a record's mass is read
@@ -22,8 +23,13 @@ Row assignment (comparison convention for `tools/e8p`, not a premise of any row)
 | t | on shell | the budget level is the link budget (zero reserve), not a colour count |
 | u, d, s | through a composite | `μ = m` is outside the range where a single-quark read is defined |
 
-Open: that a colour-record count runs with a nonzero slope (named), and that the top row is read on
-the link rather than as a colour count (named). No measured value enters here.
+`colour_count_read_at_own_mass`: a colour-record count is read through the payload, the same read
+as the colour coupling, so it runs at a nonzero multiple of colour's slope `b₀/2π`; colour never stops
+running (`PMConstants.StableReadout.colour_never_stationary`), so the count is read at its own mass.
+[Reading: the count's log-scale rate is a nonzero multiple of colour's.] The top row is the link
+budget (`Corrections.linkBudget`, a function of the reference alone): it carries no colour running,
+so it is read like a persistent record, on shell. [Reading: the budget level is read on the link;
+it rests on the `ZeroReserveIdentification` model premise.] No measured value enters here.
 -/
 
 noncomputable section
@@ -42,5 +48,15 @@ theorem running_count_read_at_own_mass (f : ℝ → ℝ) (s : ℝ) (hs : s ≠ 0
     (hf : ∀ ℓ, HasDerivAt f s ℓ) (μ m : ℝ) (hμ : 0 < μ) (hm : 0 < m) :
     f (Real.log μ) = f (Real.log m) ↔ μ = m :=
   PMConstants.ReadScale.exact_read_iff_same_scale f s hs hf μ m hμ hm
+
+/-- **A colour-record count is read at its own mass.** If the count runs at a nonzero multiple `k`
+of colour's slope, it is read at `μ = m`: colour never stops running. -/
+theorem colour_count_read_at_own_mass (nf : ℕ) (k : ℝ) (hk : k ≠ 0) (f : ℝ → ℝ)
+    (hf : ∀ ℓ, HasDerivAt f (k * ((PMAction.RunningCoefficients.b0 3 nf 0 : ℝ) / (2 * Real.pi))) ℓ)
+    (μ m : ℝ) (hμ : 0 < μ) (hm : 0 < m) :
+    f (Real.log μ) = f (Real.log m) ↔ μ = m := by
+  have hb : (PMAction.RunningCoefficients.b0 3 nf 0 : ℝ) ≠ 0 := by
+    exact_mod_cast PMConstants.StableReadout.colour_never_stationary nf
+  exact running_count_read_at_own_mass f _ (mul_ne_zero hk (div_ne_zero hb (by positivity))) hf μ m hμ hm
 
 end PMFermionConstants.ReadoutScale
