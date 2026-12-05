@@ -27,7 +27,7 @@ six-pillar system built from their partition coefficients.
 | --- | --- | --- | --- |
 | A Ladder | 1 Capacity Partitioning | The held spacetime cone (point, line, area) | Yes (support dimension) |
 | B Colour Record | 2 Reversible Encoding | Colour record: D anchors, payload eta | Shares the generation cone |
-| C Mass Interface | 3 Impedance Matching (PM-3 System 5) | Coupling to the scalar link; boundary terms: Map credit, holonomy, Toll legs | No: on when a boundary is regulated (tier >= 1) |
+| C Mass Interface | 3 Impedance Matching (PM-3 System 5) | Coupling to the scalar link; boundary terms: reference credit (Rule 1), holonomy, Toll legs | No: on when a boundary is regulated (tier >= 1) |
 
 Main modules: `SectorCapacity`, `SectorMap`, `SectorMargin`, `ColourRecord`,
 `MassInterface*`, `SectorCurrency`, `SectorLedger`, `RegulationForcing`,
@@ -48,7 +48,7 @@ classifies every premise behind it.
 | Per-leg price | C, Toll | a / (1 - a), a = causalCoupling | Named premises |
 | Legs | C, Toll | sigma + chi = 7 | Named premises |
 | Holonomy | C, Protocol | pi * chi | Named premises |
-| Boundary credit | C, Map | chi (two boundary-point coordinates) | Named premises |
+| Boundary credit | C, Rule-1 credit against Map (parent's Map pays; not a negative Map term) | chi (two boundary-point coordinates) | Named premises |
 | Margin | record, Margin | Delta * marginTerm / provision | Named premises |
 | Governor | record, Governor | 0 (minimal provision) | Named premises |
 | Carried area | C, Capacity | chi per Delta^2 (tier-two carried link) | Named premises |
@@ -100,7 +100,7 @@ the count inside A. They are superseded.
 | --- | --- | --- | --- | --- | --- |
 | e | 0 | 1 (unit, Margin floor) | none | none | Unit by definition |
 | mu | 1 | sigma * Delta | none | -chi, -pi*chi, (sigma+chi) a/(1-a) | Conditional (v2) |
-| tau | 2 | carried area chi Delta^2; A line sigma Delta; carried suppression -chi sigma Delta (`Localization.carried_suppression`) | none | Map -chi, legs as mu; Protocol -D (`third_return_coordination`), no holonomy (`loop_within_refresh`) | Conditional (named premises) |
+| tau | 2 | carried area chi Delta^2; A line sigma Delta; carried suppression -chi sigma Delta (`Localization.carried_suppression`) | none | reference credit -chi, legs as mu; Protocol -D (`third_return_coordination`), no holonomy (`loop_within_refresh`) | Conditional (named premises) |
 | s | 1 | D * Delta / eta | colour record | colour Protocol in [0, pi] | Conditional (v1 interval) |
 | b | 2 | D * Delta^2 / eta via shared cone | colour record | as s | Underived (cone tier comes from tau's tier) |
 | t | saturation | budget level | weight ~0 | y = 1 | Conditional |
@@ -129,7 +129,7 @@ muon miss in view; its justification is PM-3 System 5.
 | Wrong pillar | tau's line term was sought in Toll, which only adds | Moved to the carried subsystem's Governor (`Localization.carried_suppression`) |
 | Double count | Unit billed for isolated rows only; Margin added on top of the electron floor | `UnitSubsumption` |
 
-The meanings of 2 (`SubsystemAudit`): dim S^2 (Map credit), chi(S^2)
+The meanings of 2 (`SubsystemAudit`): dim S^2 (reference credit), chi(S^2)
 (holonomy), two orientations (Toll boundary legs; the two carried copies of the
 tau area), chi(S^0) (tier-2 slice ends, a retired A-side candidate).
 

@@ -8,7 +8,10 @@ of scalar definitions. Its radius argument belongs only to the existing
 record Margin law. Proven identities and physical application status are
 separate: a number/series identity is not a sector execution mechanism.
 A record-owned entry has one supplied owner, not three simultaneous charges.
-The boundary Map credit is booked in C, not A; its upstream price is unchanged.
+The boundary credit is booked in C, not A; its upstream price is unchanged. It is a
+Rule-1 credit, not a negative Map term: the parent's Map maintains the two boundary
+references, so the record does not provision them a second time (`SectorMap.shared_once`).
+PM-1's sign rule (Capacity, Margin, Map and Toll add; Governor and Protocol subtract) holds.
 No registry entry is exported through Values, and no versioned model is edited.
 -/
 noncomputable section
