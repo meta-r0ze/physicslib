@@ -50,9 +50,15 @@ theorem vectorCoord_eq_carrier (c : PMConstants.PacketGaugeActions.Channels) :
   decide +kernel
 
 /-- The full channel coordinate: vector class when inactive, triality image
-when active. -/
+when active. Quark carriers (colour axes) are negated relative to the lepton axis.
+That orientation is forced by `PMConstants.SectorLinks.links_iff_yukawa`: the up and
+neutrino hops are carried by one link field and the down and electron hops by its
+conjugate, so the up-quark mass link must be the neutrino's E8 link and the down-quark
+link the electron's (`EPLabelGen.links_follow_sector_links`). Without the negation the
+up quark would share the electron's link. -/
 def channelCoord (c : PMConstants.PacketGaugeActions.Channels) : Fin 4 → ℤ :=
-  if active c then spinorCoord c else vectorCoord c
+  if axisIndex c = 0 then (if active c then spinorCoord c else vectorCoord c)
+  else -(if active c then spinorCoord c else vectorCoord c)
 
 theorem channelCoord_norm4 (c : PMConstants.PacketGaugeActions.Channels) :
     norm4 (channelCoord c) = 4 := by

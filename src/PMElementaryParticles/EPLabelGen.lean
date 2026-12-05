@@ -150,6 +150,15 @@ theorem colour_preserves_all_pairs : ∀ (g : Fin 3) (a b : Fin 3) (c c' : Chann
       = PMSubstrate.Lattices.pairing (channelE8Gen g c) (channelE8Gen g c') := by
   decide +kernel
 
+/-- **The mass links follow the one-link pattern.** In every generation and colour, the
+up-quark link (right minus left) equals the neutrino's and the down-quark link equals
+the electron's: one link field and its conjugate, as
+`PMConstants.SectorLinks.links_iff_yukawa` requires (hops `(h, -h, -h, h)`). -/
+theorem links_follow_sector_links : ∀ (g : Fin 3) (c : Fin 3) (s : Fin 2),
+    channelE8Gen g (.inr (.inl (c,s))) - channelE8Gen g (.inl (c,s)) =
+      channelE8Gen g (.inr (.inr (.inr s))) - channelE8Gen g (.inr (.inr (.inl s))) := by
+  decide +kernel
+
 /-- **The weak flip is an exact symmetry within a wall.** -/
 theorem weak_preserves_wall_pairs : ∀ (g : Fin 3) (c c' : Channels),
     PMConstants.CarrierChannels.wall c = PMConstants.CarrierChannels.wall c' →

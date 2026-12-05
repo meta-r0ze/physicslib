@@ -193,4 +193,70 @@ theorem third_area :
       PMSubstrate.E8Values.Delta ^ 2 := by
   rw [(PersistenceMechanics.BranchPricing.refresh_bounds _ _).2, sq]
 
+/-! ## Quarks and the tier rule
+
+The same construction for any left/right channel pair. By
+`EPLabelGen.links_follow_sector_links` the up-quark link roots are the neutrino's and
+the down-quark link roots the electron's; the packets differ by family. -/
+
+/-- Mass-link roots from left channel `cL` to right channel `cR`. -/
+def linkRoots (g : Fin 3) (cL cR : Channels) : List V :=
+  rootList.filter fun r => internalProjection r = channelE8Gen g cR - channelE8Gen g cL
+
+/-- For a left packet `p`: per forward branch, the shortest forward-clock round trip back
+to some left packet; then the number of branches that need at least 42 ticks. -/
+def longBranchesC (g : Fin 3) (cL cR : Channels) (p : V) : ℕ :=
+  let H := linkRoots g cL cR
+  let PL := packets g cL
+  let PR := packets g cR
+  ((H.filter fun r => p + r ∈ PR).map fun r =>
+    ((H.filter fun r' => p + r - r' ∈ PL).map fun r' =>
+      (clockReading r).val + (-clockReading r').val).foldr min 99).countP (42 ≤ ·)
+
+/-- Long-branch counts over the left packets. -/
+def longPattern (g : Fin 3) (cL cR : Channels) : List ℕ :=
+  (packets g cL).map (longBranchesC g cL cR)
+
+/-- Down quarks (sign 1, every colour) have the charged-lepton pattern. -/
+theorem down_pattern : ∀ c : Fin 3,
+    (longPattern 1 (.inl (c,1)) (.inr (.inl (c,1)))).Perm [0, 0, 0, 0, 0, 0, 0, 0] ∧
+    (longPattern 0 (.inl (c,1)) (.inr (.inl (c,1)))).Perm [1, 1, 1, 1, 3, 3, 3, 3] ∧
+    (longPattern 2 (.inl (c,1)) (.inr (.inl (c,1)))).Perm [4, 4, 4, 4, 4, 4, 4, 4] := by
+  decide +kernel
+
+/-- Up quarks (sign 0, every colour) have the neutrino's pattern. -/
+theorem up_pattern : ∀ c : Fin 3,
+    (longPattern 1 (.inl (c,0)) (.inr (.inl (c,0)))).Perm [0, 2, 2, 2, 2, 2, 2, 4] ∧
+    (longPattern 0 (.inl (c,0)) (.inr (.inl (c,0)))).Perm [3, 3, 3, 3, 4, 4, 4, 4] ∧
+    (longPattern 2 (.inl (c,0)) (.inr (.inl (c,0)))).Perm [4, 4, 4, 4, 4, 4, 4, 4] := by
+  decide +kernel
+
+theorem lepton_pattern :
+    (longPattern 1 (leptonL 1) (leptonR 1)).Perm [0, 0, 0, 0, 0, 0, 0, 0] ∧
+    (longPattern 0 (leptonL 1) (leptonR 1)).Perm [1, 1, 1, 1, 3, 3, 3, 3] ∧
+    (longPattern 2 (leptonL 1) (leptonR 1)).Perm [4, 4, 4, 4, 4, 4, 4, 4] := by
+  decide +kernel
+
+/-- [Tier rule] A record with a rest packet (no long branch) keeps it: a point (0).
+Otherwise it must cover every packet: if every packet has a closing branch, long
+branches are dropped: a line (1); if some packet has none, they are carried: an area (2). -/
+def tierOf (pat : List ℕ) : ℕ :=
+  if pat.contains 0 then 0 else if pat.all (· < 4) then 1 else 2
+
+/-- [Named family ladder] The generations of one family hold strictly increasing levels;
+a level above the area is the budget (`SupportDimension.no_support_dimension_three`). -/
+def ladder (t : Fin 3 → ℕ) : List ℕ :=
+  let a := t 0
+  let b := max (t 1) (a+1)
+  [a, b, max (t 2) (b+1)]
+
+/-- **The declared tier sets follow.** In mass order (placed indices 1, 0, 2) the rule
+gives charged leptons and down quarks 0, 1, 2 and up quarks 0, 2, 3. -/
+theorem declared_tier_sets :
+    ladder ![tierOf [0, 0, 0, 0, 0, 0, 0, 0], tierOf [1, 1, 1, 1, 3, 3, 3, 3],
+      tierOf [4, 4, 4, 4, 4, 4, 4, 4]] = [0, 1, 2] ∧
+    ladder ![tierOf [0, 2, 2, 2, 2, 2, 2, 4], tierOf [3, 3, 3, 3, 4, 4, 4, 4],
+      tierOf [4, 4, 4, 4, 4, 4, 4, 4]] = [0, 2, 3] := by
+  decide
+
 end PMFermionConstants.MassHop

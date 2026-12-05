@@ -55,11 +55,11 @@ classifies every premise behind it.
 | Premise class | Meaning | Count |
 | --- | --- | --- |
 | upstream | Proved elsewhere | 25 |
-| definition | Cited reading of a PM definition | 37 |
+| definition | Cited reading of a PM definition | 38 |
 | mathematics | Standard maths or physics, not proved here | 5 |
 | model | Not forced. Open work (`CoefficientPremises.workList`) | 7 |
 
-Leading-term `model` premises: configuration support typing, up-type tier shift, `LocalizationByBoundary` (sigma);
+Leading-term `model` premises: configuration support typing, family ladder strictly increasing, `LocalizationByBoundary` (sigma);
 no owned colour boundary (D); `ReserveMarginIdentification`,
 `ZeroReserveIdentification` (B). The payload eta has no `model` premise left.
 
@@ -76,7 +76,7 @@ support dimension of what it regulates).
 
 Held dimension equals the support dimension of the regulated coordinates; support
 dimensions stop at 2 (`no_support_dimension_three`), so the tier above boundary is the
-budget level. Which tier each generation holds follows from its mass link: `MassHop.closing_pattern` (no, some or only long branches) priced by `PersistenceMechanics.BranchPricing` gives point, line, area (`refresh_pricing`, `ladder_order`). The tier-1 coefficient is A's fresh count sigma per held event (`RegulationForcing.lepton_row`). A has no fresh tier-2 coordinate (`TierTwoGap.A_has_no_fresh_two`), so the tier-2 coefficient must come from the carried link itself (C side); it is open.
+budget level. Which tier each generation holds follows from its mass link: `MassHop.closing_pattern` (no, some or only long branches) priced by `PersistenceMechanics.BranchPricing` gives point, line, area (`refresh_pricing`, `ladder_order`). Quarks: after the EP chart fixes the up-quark link is the neutrino's and the down-quark link the electron's (`EPLabelGen.links_follow_sector_links`); with the rest-packet rule and a strictly increasing family ladder the patterns give leptons and down quarks 0, 1, 2 and up quarks 0, 2, 3 (`MassHop.down_pattern`, `up_pattern`, `declared_tier_sets`). The tier-1 coefficient is A's fresh count sigma per held event (`RegulationForcing.lepton_row`). A has no fresh tier-2 coordinate (`TierTwoGap.A_has_no_fresh_two`), so the tier-2 coefficient must come from the carried link itself (C side); it is open.
 `GenerationSharesCone` is a row premise (shared-cone floor), not a coefficient premise.
 
 ### Generations
