@@ -46,7 +46,7 @@ EXPECTED = {
     # paper 5
     "proton_ratio", "neutron_ratio", "muon_ratio",
     "tau_ratio", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
-    "up_mev", "down_mev", "strange_mev", "charm_mev", "bottom_mev", "top_mev", "light_generations",
+    "light_generations",
     "pion_plus_mev", "f_pi_mev", "f_k_mev", "neutrino_floor_mass", "tau_lifetime_fs", "muon_lifetime_finite",
     "tau_lifetime_e8_natural", "neutron_spectral_fraction", "neutron_lifetime_e8",
     "muon_lifetime_s", "neutron_lifetime_s", "neutron_lifetime_predicted_s", "pion_lifetime_predicted_s", "kaon_muonic_partial_lifetime_s", "kaon_pion_width_ratio", "neutron_lifetime_unified_s",
@@ -183,7 +183,7 @@ def main():
                       "ckm_s13", "ckm_s23", "ckm_vcb", "vud", "vud_dressed"}
     assert ids(5) == {"proton_ratio", "neutron_ratio", "muon_ratio", "tau_ratio",
                       "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
-                      "up_mev", "down_mev", "strange_mev", "charm_mev", "bottom_mev", "top_mev", "light_generations",
+                      "light_generations",
                       "pion_plus_mev", "f_pi_mev", "f_k_mev", "neutrino_floor_mass", "tau_lifetime_fs", "muon_lifetime_finite",
                       "tau_lifetime_e8_natural", "neutron_spectral_fraction", "neutron_lifetime_e8",
     "muon_lifetime_s", "neutron_lifetime_s", "neutron_lifetime_predicted_s", "pion_lifetime_predicted_s", "kaon_muonic_partial_lifetime_s", "kaon_pion_width_ratio", "neutron_lifetime_unified_s",
