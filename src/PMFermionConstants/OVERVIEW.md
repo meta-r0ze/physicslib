@@ -106,6 +106,8 @@ the count inside A. They are superseded.
 | t | saturation | budget level | weight ~0 | y = 1 | Conditional |
 | u, d, c | - | - | - | - | Not derived (first-generation kernel; charm shift) |
 
+Comparison scales (`ReadoutScale`): charged leptons and t on shell; c and b at their own mass; u, d, s only through composites.
+
 ### Recorded comparisons (tools/e8p only; not inputs)
 
 | Row | v1 (Round 13) | v2 |
