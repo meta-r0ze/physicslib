@@ -125,7 +125,4 @@ theorem colour_protocol_range_nonempty (n : Fin 3) : (colourProtocolRange n).Non
  · simp [colourProtocolRange,hn]
  · simp [colourProtocolRange,hn,Real.pi_pos.le]
 
-/-- Down and up are first-generation kernel labels, not floor predictions;
-charm's held tier is not derived. Only these six labels are admitted here. -/
-
 end PMFermionConstants.BoundaryClosures
