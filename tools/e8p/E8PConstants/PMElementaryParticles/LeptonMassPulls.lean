@@ -13,7 +13,7 @@ live here. No measured number enters a theorem statement used by the derivation.
 ## Residuals
 
 The canonical rows (`PMFermionConstants.Values`) read muon about -2.3 sigma and tau about
--1.9 sigma against CODATA 2022 / PDG 2024. Open items: FC TODO (tau residual).
+-1.8 sigma against CODATA 2022 / PDG 2024. Open items: FC TODO (tau residual).
 -/
 
 noncomputable section
@@ -29,8 +29,8 @@ theorem muon_tension : -2.3 < (PMFermionConstants.Values.muon - 206.7682827) / 0
   · rw [lt_div_iff₀ (by norm_num)]; linarith
   · rw [div_lt_iff₀ (by norm_num)]; linarith
 
-theorem tau_tension : -1.91 < (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 ∧
-    (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 < -1.84 := by
+theorem tau_tension : -1.79 < (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 ∧
+    (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 < -1.73 := by
   have h := PMFermionConstants.Values.tau_value
   have hme : me = (0.51099895069 : ℝ) := by unfold me PMSubstrate.SIUnits.electronMassMeV; norm_num
   rw [hme]
