@@ -1,3 +1,6 @@
+import PersistenceMechanics.LedgerSigns
+import PMSubstrate.OccupancyCost
+import PMSubstrate.E8Values
 import PMConstants.ProgramClasses
 import PMKAutomaton.ClassicalLimit
 import PMSubstrate.ClockScale

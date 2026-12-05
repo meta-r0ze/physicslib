@@ -1,3 +1,7 @@
+import PersistenceMechanics.LedgerSigns
+import PersistenceMechanics.Requirements
+import PMSubstrate.OccupancyCost
+import PMSubstrate.E8Values
 import PMElementaryParticles.ProtocolDynamics
 import PMSubstrate.PersistencePremises
 import PMConstants.CarrierDirectionRegister

@@ -1,3 +1,7 @@
+import PersistenceMechanics.LedgerSigns
+import PersistenceMechanics.Requirements
+import PMSubstrate.OccupancyCost
+import PMSubstrate.E8Values
 import PMConstants.ProgramClasses
 import PMElementaryParticles.EPSpine
 import PMElementaryParticles.FootprintNoGo
