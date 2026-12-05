@@ -97,7 +97,7 @@ the count inside A. They are superseded.
 | --- | --- | --- | --- | --- | --- |
 | e | 0 | 1 (unit, Margin floor) | none | none | Unit by definition |
 | mu | 1 | sigma * Delta | none | -chi, -pi*chi, (sigma+chi) a/(1-a) | Conditional (v2) |
-| tau | 2 | carried area chi Delta^2; A line sigma Delta (nested, as mu) | none | Map -chi, legs as mu; Protocol -D (`third_return_coordination`), no holonomy (no closing branch, `loop_within_refresh`); Toll exclusion open | Hint (Toll exclusion open) |
+| tau | 2 | carried area chi Delta^2; A line sigma Delta (inside the area) | none | Map -chi, legs as mu; Protocol -D (`third_return_coordination`), no holonomy (`loop_within_refresh`); the -sigma Delta term must be a Governor restriction (Toll only adds), open | Hint (Governor term open) |
 | s | 1 | D * Delta / eta | colour record | colour Protocol in [0, pi] | Conditional (v1 interval) |
 | b | 2 | D * Delta^2 / eta via shared cone | colour record | as s | Underived (cone tier comes from tau's tier) |
 | t | saturation | budget level | weight ~0 | y = 1 | Conditional |
