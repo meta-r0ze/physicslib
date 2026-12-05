@@ -32,10 +32,17 @@ def axisIndex (c : PMConstants.PacketGaugeActions.Channels) : Fin 4 :=
 def vectorCoord (c : PMConstants.PacketGaugeActions.Channels) : Fin 4 → ℤ :=
   fun i => if i = axisIndex c then (if signBit c then -2 else 2) else 0
 
-/-- The active-true class is the certified triality image of the vector
-coordinate, not a new choice. -/
+/-- The active-true class is the triality image of the vector coordinate, with the
+colour labels kept colour-covariant. Colour permutations act as one orthogonal map
+on the internal `D4` that both walls share, but triality does not commute with the
+swaps that move axis 3: its matrix has a `-1` in the axis-3 column. Taking the bare
+image would give the left colour-2 carrier the opposite isospin sign to colours 0
+and 1, so the left-right pair joined by an E8 root would be `(s, 1 - s)` for colour 2
+only. Negating the axis-3 image restores it (`EPLabelGen.colour_preserves_all_pairs`).
+The negation stays in the same spinor class. -/
 def spinorCoord (c : PMConstants.PacketGaugeActions.Channels) : Fin 4 → ℤ :=
-  PMElementaryParticles.GluedRegister.triality (vectorCoord c)
+  if axisIndex c = 3 then -PMElementaryParticles.GluedRegister.triality (vectorCoord c)
+  else PMElementaryParticles.GluedRegister.triality (vectorCoord c)
 
 theorem vectorCoord_eq_carrier (c : PMConstants.PacketGaugeActions.Channels) :
     vectorCoord c = PMElementaryParticles.GluedRegister.carrier 0 (labelIndex c) := by

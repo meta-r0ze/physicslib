@@ -7,7 +7,6 @@
 
 ## Catalogue and spin
 
-- Colour-2 isospin pairing in the channel chart: the left/right packet pairs joined by an E8 root are (s, s) for leptons and colours 0 and 1 but (s, 1 - s) for colour 2 at every generation (numerical check with `channelE8Gen` and the root list). `ChannelVectors.spinorCoord` applies `GluedRegister.triality`, whose matrix has a -1 in the axis-3 column, so the left colour-2 carrier's sign is reversed relative to the other colours. Decide whether this is a chart convention (fix `positiveSign` or the triality sign for axis 3) or a physical colour asymmetry; isospin pairing must be colour-blind. Blocks extending PMFermionConstants `MassHop` to quarks.
 - Admit the sixteen-channel representation as the physical mode content (`Catalogue.channels_per_generation`).
 - Certify the finite scalar kernel, full character labels, vector restriction and physical mode admission (`CatalogueSpin.positive_word_irreducible`, `restriction_intertwines`, `angular_casimir`).
 - Identify photon helicities and W/Z/gluon polarization spaces (`CatalogueGauge.colourCoordinatesEquiv`, `weakCoordinatesEquiv`).

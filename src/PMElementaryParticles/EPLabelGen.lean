@@ -142,6 +142,14 @@ theorem colour_preserves_wall_pairs : ∀ (g : Fin 3) (a b : Fin 3) (c c' : Chan
         = PMSubstrate.Lattices.pairing (channelE8Gen g c) (channelE8Gen g c') := by
   decide +kernel
 
+/-- **Colour exchange is an exact symmetry across both walls.** All pairings, including
+left-right pairs, are unchanged in every generation. This is the check that fixes the
+colour-2 sign in `ChannelVectors.spinorCoord`. -/
+theorem colour_preserves_all_pairs : ∀ (g : Fin 3) (a b : Fin 3) (c c' : Channels),
+    PMSubstrate.Lattices.pairing (channelE8Gen g (permuteColour a b c)) (channelE8Gen g (permuteColour a b c'))
+      = PMSubstrate.Lattices.pairing (channelE8Gen g c) (channelE8Gen g c') := by
+  decide +kernel
+
 /-- **The weak flip is an exact symmetry within a wall.** -/
 theorem weak_preserves_wall_pairs : ∀ (g : Fin 3) (c c' : Channels),
     PMConstants.CarrierChannels.wall c = PMConstants.CarrierChannels.wall c' →
