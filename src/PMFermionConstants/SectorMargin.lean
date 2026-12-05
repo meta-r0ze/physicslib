@@ -153,8 +153,8 @@ theorem zero_disturbance (R : ℝ) (hR : 0≤R) (price : ℝ) :
 /-- Optional named clock identification; the model need not be a walk tick. -/
 def RefreshTickIdentification (tau : ℝ) : Prop := tau=(E8Values.Delta:ℝ)
 
-/-- Optional named substrate-price identification, not a derived disturbance
-or viable radius. The vacuum scalar by itself supplies no correction model. -/
+/-- Substrate Margin price for a record: PM-1 states Margin for a localized
+defect, and a record is one. It is a price, not a disturbance or viable radius. The vacuum scalar by itself supplies no correction model. -/
 def VacuumMarginPriceIdentification (price : ℝ) : Prop := price=marginTerm baseline
 
 theorem vacuum_price_positive {price : ℝ} (hv : VacuumMarginPriceIdentification price) : 0<price := by

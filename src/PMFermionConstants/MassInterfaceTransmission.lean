@@ -2,6 +2,7 @@ import PMFermionConstants.SectorCapacity
 import PMFermionConstants.ColourRecord
 import PersistenceMechanics.ImpedanceMatching
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import PMAction.RestorationResponse
 
 /-! Positive-real amplitude transmission and reflected-load reserve. Coupling
 readout and dimensional budget conversion are named physical identifications.
@@ -36,8 +37,30 @@ theorem amplitude_one_iff {s l : ℝ} (hs : 0<s) (hl : 0<l) : amplitude s l=1 �
  · intro h; have := ht.1 (by rw [←hsq,h]; norm_num); exact this.symm
  · intro h; have := ht.2 h.symm; nlinarith
 
-/-- Named link-to-interface identification, not a Yukawa-value selector. -/
+/-- Link-to-interface readout. A consequence of the response law: see
+`coupling_from_response`. It selects no Yukawa value by itself. -/
 def CouplingReadout (y source load : ℝ) : Prop := y=amplitude source load
+
+/-- **The coupling is the amplitude that carries the transmitted power.** Rule 3 gives
+the transmitted power fraction `T`. Paper II's response scaling (`response_smul`, the
+same law `PMConstants.ReflectionCharge.reflected_response` uses for the reflected part)
+says a field `y * psi` has `y^2` times the response of `psi`. The mass law `m = y v / sqrt 2`
+makes `y` the amplitude factor. So a nonnegative `y` that carries exactly the transmitted
+response is `amplitude s l`: `CouplingReadout` is a consequence, not a premise. -/
+theorem coupling_from_response {ι : Type*} [Fintype ι] [DecidableEq ι]
+ (U : Matrix ι ι ℂ) (ψ : ι → ℂ) {y s l : ℝ} (hs : 0<s) (hl : 0<l) (hy0 : 0≤y)
+ (hψ : PMAction.CommonResponse.stateFlag U ψ≠0)
+ (hT : PMAction.CommonResponse.stateFlag U ((y:ℂ)•ψ)=transmission s l*PMAction.CommonResponse.stateFlag U ψ) :
+ CouplingReadout y s l := by
+ rw [PMAction.RestorationResponse.response_smul,Complex.normSq_ofReal] at hT
+ have hsq : y*y=transmission s l := mul_right_cancel₀ hψ hT
+ have ha := amplitude_bounds hs hl
+ have h2 := amplitude_sq hs hl
+ have h3 : (y-amplitude s l)*(y+amplitude s l)=0 := by linear_combination hsq-h2
+ change y=amplitude s l
+ rcases mul_eq_zero.1 h3 with h | h
+ · linarith
+ · exfalso; linarith [ha.1]
 
 theorem coupling_bounds {y s l : ℝ} (hs : 0<s) (hl : 0<l) (hy : CouplingReadout y s l) :
  0<y ∧ y≤1 ∧ (y=1 ↔ s=l) := by

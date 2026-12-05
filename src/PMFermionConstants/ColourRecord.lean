@@ -118,10 +118,25 @@ theorem colour_axes_need_reference {A : Type*} [AddGroup A] [Nontrivial A] :
  ¬Function.Injective (fun x : Fin 3 → A => fun i : {i : Fin 3 // i≠0} => x i-x 0) :=
  ReversibleEncoding.differences_without_reference_not_injective 0
 
-/-- [Named identification] Internal colour reference data are stored at this
-phase-grid cell; existence/preparation and the storage interpretation are inputs. -/
+/-- Internal colour reference data are stored at this phase-grid cell. That one
+cell is reserved is `reference_cell_selected`; existence and preparation are inputs. -/
 def ReferenceCellIdentification (cell : Grid) (record : Grid → RecordEncoding.Axes) : Prop :=
  record cell=RecordEncoding.colourSymmetric
+
+/-- **Economy places one reference cell.** If at least one in-band reference cell is
+required and the layout maximizes payload (Economy; the same selection that fixes eta
+upstream, `PMConstants.ReferenceFrames.optimal_172_overhead`), exactly one cell is
+reserved. The reference is in-band because no parent supplies the colour frame. -/
+theorem reference_cell_selected (R : Finset Grid) (hR : R.Nonempty)
+ (hopt : ∀ S : Finset Grid,S.Nonempty → (Finset.univ\S).card≤(Finset.univ\R).card) :
+ R.card=1 := by
+ obtain ⟨c,hc⟩ := hR
+ have h := hopt {c} ⟨c,Finset.mem_singleton_self c⟩
+ rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_sdiff_of_subset (Finset.subset_univ _),
+   Finset.card_singleton] at h
+ have hpos : 0<R.card := Finset.card_pos.2 ⟨c,hc⟩
+ have hle : R.card≤(Finset.univ : Finset Grid).card := Finset.card_le_card (Finset.subset_univ R)
+ omega
 
 theorem reference_is_colour : RecordEncoding.colourSymmetric 0=0 ∧
  ∀ j : Fin 4,j≠0 → 0<RecordEncoding.colourSymmetric j :=

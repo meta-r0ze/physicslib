@@ -14,7 +14,8 @@ Each premise behind a `Coefficients.entry` is put in one of four classes.
 
 The generation count is an upstream input to Subsystem A. KA `GenerationClock` gives the three
 generation keys. `silent_tier_square` gives silent-root counts `0, 2, 8 = 2 n^2` at the reordered
-keys. That is an observation only. The open item is the map from each generation key to the tier its
+keys. Those silent roots are the in-phase lepton mass hops (`MassHop.in_phase_hops`), and the hop key
+is the generation key (`MassHop.hop_key`). The open item is the map from each generation key to the tier its
 records hold (`keyToTier`). The attempted derivations of the count in `RegulationForcing` (termination)
 and the deleted `GenerationCount` (git history) are superseded by this upstream input.
 
@@ -43,7 +44,8 @@ open PremiseClass in
 def premisesOf : Kind → List Premise
  | .lineCapacity =>
    [⟨"principal phase per tick", upstream, "PMAction.AlignedRestPhase.line_phase_bound"⟩,
-    ⟨"independent additive lines for a sector", model, "SectorCapacity.additive_line_reading (conditional)"⟩]
+    ⟨"independent additive lines for a sector", definition,
+      "PM-3-Nested/paper/2_nested_persistence.tex Capacity Partitioning and Recursive Universality (a sector is a subsystem with a feasible allocation); SectorCapacity.additive_line_reading proves the additive budget from RefreshAllocation alone"⟩]
  | .configuration =>
    [⟨"signature and boundary postulates G, H", definition,
       "PM-1-Arch/paper/5_system1_projection.tex; PMSubstrate.DerivedParameters.one_time, boundary_sphere"⟩,
@@ -52,65 +54,112 @@ def premisesOf : Kind → List Premise
       "PM-3-Nested/paper/5_resonant_interface.tex (first-order hop deviation); PMConstants.RegulatoryLabels"⟩,
     ⟨"TierPersistence (restore every admitted displacement)", definition,
       "PMConstants.RegulatoryLabels.restores_iff, missing_label_fails; PM-1 Conservation"⟩,
+    ⟨"SupportTyping: boundary support is 2-dimensional", upstream, "PMSubstrate.DerivedParameters.boundary_sphere (S^2)"⟩,
+    ⟨"SupportTyping: count/channel 0, configuration 1", model, "SupportDimension.SupportTyping"⟩,
+    ⟨"SupportRule (coordinate dimension <= held dimension; boundary needs a closed surface)", mathematics,
+      "SupportDimension.SupportRule; a d-dimensional coordinate needs a region of dimension >= d"⟩,
+    ⟨"ConeDimensionIdentification: tier n holds an n-dimensional cone", model,
+      "SupportDimension.ConeDimensionIdentification; tiers 0 and 1 agree with KA SilentFrame (silent span rank 0, 1); tier 2 does not (rank 4, not 2)"⟩,
     ⟨"keyToTier: generation key 2 holds the tier-1 line", model,
-      "TierLedger.TierLadder; lead: PMKAutomaton.GenerationClock.silent_tier_square"⟩,
+      "TierLedger.TierLadder; no derived map yet (lead: MassHop clock readings)"⟩,
     ⟨"LocalizationByBoundary", model, "Localization"⟩,
-    ⟨"ConfigurationImpliesExistence (unit subsumed)", model, "UnitSubsumption"⟩]
+    ⟨"ConfigurationImpliesExistence (unit subsumed)", definition,
+      "PM-1-Arch/paper/6_system2_impedance.tex Toll: a transition preserves the defect when its configuration returns to the reference (PersistencePremises.state_identity_card); Economy: coordinates suffice (RegulatoryLabels)"⟩]
  | .colourMultiplier =>
-   [⟨"colour record has no owned boundary", model, "Catalogue.IsolatedColourPremise; SupportDimension ownership links"⟩,
-    ⟨"own colour cadence (time not subtracted)", model, "RegulationForcing colour configuration"⟩,
-    ⟨"colour frame not anchored to the parent", model, "RegulationForcing colour configuration"⟩,
-    ⟨"GenerationSharesCone (floor)", model, "Localization; presupposes keyToTier"⟩]
+   [⟨"ColourConfigurationIdentification (count = configDim - 2, plus 2 if owned boundary)", definition,
+      "configDim = (D - q) + 2 with the +2 the two boundary-point coordinates (PMSubstrate.DerivedParameters.configDim, boundary_sphere); no owned boundary, no +2"⟩,
+    ⟨"colour record has no owned boundary", model, "Catalogue.IsolatedColourPremise; SupportDimension ownership links"⟩,
+    ⟨"own colour cadence", upstream,
+      "RegulationForcing.colour_cadence_not_parent: the parent clock reads the colours apart (clock_reads_colours_apart) and colour is unbroken (PMConstants.ReferenceStabilizer.colour_unbroken)"⟩,
+    ⟨"colour record reading is colour-symmetric", upstream, "PMConstants.ReferenceStabilizer.colour_unbroken"⟩,
+    ⟨"TimeSubtractionByParent (subtract time iff the parent maintains it)", definition,
+      "PM-3 Capacity Partitioning, no double payment: SectorMap.shared_once, rule1_no_double_payment"⟩,
+    ⟨"zero time subtraction for the colour configuration", upstream,
+      "RegulationForcing.colour_zero_subtraction (own cadence alone is not enough: own_cadence_not_zero_subtraction)"⟩,
+    ⟨"colour frame not anchored to the parent", upstream,
+      "the parent's reference has no colour response (PMConstants.ReferenceStabilizer.colour_unbroken, ReferenceEconomy.economy_selects_lepton), and its clock is unusable by a colour record (RegulationForcing.colour_cadence_not_parent)"⟩]
  | .payload =>
    [⟨"D x Delta grid with 172 cells", upstream, "PMSubstrate.E8Values.RM; PMConstants.AvailabilityAudit.uniform_excluded"⟩,
     ⟨"four-row availability mixture", upstream, "PMConstants.AvailabilityAudit.row_excluded"⟩,
-    ⟨"one colour reference cell on the grid", model, "ColourRecord reference-cell identification"⟩,
+    ⟨"at least one reference value (relative encoding)", upstream,
+      "PersistenceMechanics.ReversibleEncoding.differences_without_reference_not_injective"⟩,
+    ⟨"exactly one reference value (Economy)", definition,
+      "PM-3 Economy; PMConstants.PersistenceClosures.repeat_lowers_margin"⟩,
+    ⟨"reference is in-band (stored in the record's own grid)", upstream,
+      "no parent supplies the colour frame (UnanchoredColourFrame, upstream above), so the record stores it"⟩,
+    ⟨"one reference value occupies one grid cell", upstream,
+      "ColourRecord.reference_cell_selected (Economy: maximal payload, as for eta upstream in PMConstants.ReferenceFrames.optimal_172_overhead)"⟩,
     ⟨"RefreshRetention (exponential survival per refresh)", definition,
       "DecayLaw.ticks_exact; PM-1 survival law; OccupancyCost unit"⟩,
     ⟨"ThreeBodyWeakBound", mathematics, "standard three-body weak rate (MuonRate 192 pi^3 form); BoundaryClosures"⟩]
  | .budget =>
    [⟨"vevRatio", upstream, "PMConstants.ElectroweakE8.vevRatio"⟩,
     ⟨"MassConsistency (one canonical mass)", definition, "OccupancyCost.massEvents; SectorMassReadings.MassConsistency"⟩,
-    ⟨"link/event budget calibration", model, "SectorCapacity.LinkBudgetIdentification"⟩,
-    ⟨"CouplingReadout y = amplitude", model, "MassInterfaceTransmission.CouplingReadout"⟩,
+    ⟨"link budget in events = vevRatio / sqrt 2", definition,
+      "PM-3-Nested/paper/0_abstract.tex m = y v / sqrt 2; PMConstants.ElectroweakE8.vev (vevRatio * me); OccupancyCost.cost_oneEvent (one event = m_e)"⟩,
+    ⟨"transmitted field carries the power fraction T", definition,
+      "PM-3-Nested/paper/2_nested_persistence.tex Rule 3 ledger (Pr^2 + PT = P)"⟩,
+    ⟨"y is the amplitude factor of the coupling", definition, "PM-3-Nested/paper/0_abstract.tex m = y v / sqrt 2 (linear in y)"⟩,
+    ⟨"CouplingReadout y = amplitude", upstream,
+      "MassInterface.coupling_from_response, from PMAction.RestorationResponse.response_smul"⟩,
     ⟨"ReserveMarginIdentification", model, "LeadingSlots.ReserveMarginIdentification"⟩,
+    ⟨"ZeroReserveIdentification (top row only)", model,
+      "MassInterface.ZeroReserveIdentification; PM-3 Capacity Partitioning: zero reserve is an added saturation condition"⟩,
     ⟨"TwoBodyWeakWidth", mathematics, "standard two-body weak width; Corrections"⟩]
  | .perLeg =>
    [⟨"reflection ledger (Rule 3)", definition, "PM-3-Nested/paper/2_nested_persistence.tex; PersistenceMechanics.ImpedanceMatching.ledger"⟩,
     ⟨"bounce series L a/(1-a)", upstream, "MassInterfaceCavity.L_leg_series"⟩,
-    ⟨"SubstrateLegIdentification (a = causalCoupling)", model, "MassInterfaceCavity.SubstrateLegIdentification"⟩,
-    ⟨"carried load is one event", model, "CorrectionsII.toll"⟩]
+    ⟨"SubstrateLegIdentification (a = causalCoupling)", definition,
+      "PM-2-Action/paper/4_appendix_impedance_power_transfer.tex: coupling-event probability scales as 1/Z_vac = alpha; PM-1 Closure c0 = 1 fixes the constant"⟩,
+    ⟨"carried load is one event", definition,
+      "PM-1-Arch/paper/6_system2_impedance.tex: each term is an expected count weighted by one toll c0, Closure c0 = 1; OccupancyCost.cost_oneEvent"⟩]
  | .legs =>
    [⟨"hop = (channel, wire, boundary unit)", definition,
       "PM-3-Nested/paper/5_resonant_interface.tex; PMConstants.RegulatoryLabels.label_count"⟩,
     ⟨"BoundaryStabilizedByInterface (System 5)", definition, "PM-3-Nested/paper/1_introduction.tex System 5"⟩,
     ⟨"hop boundary unit = boundary orientation", definition, "PM-1-Arch/paper/6_system2_impedance.tex Toll note"⟩,
-    ⟨"ChannelIsIdentity", model, "Corrections.ChannelIsIdentity"⟩,
-    ⟨"CompleteLegActivation", model, "CorrectionsII.CompleteLegActivation"⟩]
+    ⟨"ChannelIsIdentity", definition,
+      "EP catalogue: matter records are channels (Catalogue.channelLabels; representation premise in SCOPE)"⟩,
+    ⟨"every support coordinate is restored", definition, "TierPersistence; PM-1 Conservation"⟩,
+    ⟨"LegActivation (a leg exists only to restore)", definition,
+      "Economy: positive extra cost lowers survival (PMAction.PersistenceSelection.survival_strictAnti)"⟩,
+    ⟨"RestorationByLeg (interface restoration is reflection)", definition,
+      "PM-3-Nested/paper/1_introduction.tex System 5 with Rule 3; CorrectionsII.RestorationByLeg. CompleteLegActivation is now CorrectionsII.complete_of_persistence"⟩]
  | .holonomy =>
    [⟨"owned spherical boundary", upstream, "PMSubstrate.DerivedParameters.boundary_sphere"⟩,
     ⟨"GaussBonnet", mathematics, "total curvature 2 pi chi of a closed surface"⟩,
     ⟨"SpinHalfHolonomy", mathematics, "spin-1/2 geometric phase = solid angle / 2"⟩,
-    ⟨"degree-one cover per refresh", model, "CorrectionsII P3"⟩,
-    ⟨"DynamicalPricing", model, "CorrectionsIIProtocol.DynamicalPricing"⟩,
+    ⟨"DegreeOneBoundaryCovering (one closure per refresh)", definition,
+      "PM-1-Arch/paper/6_system2_impedance.tex Map: chi full turns to close, one transition per closure (descartes, sphere_two_turns); CorrectionsII.DegreeOneBoundaryCovering"⟩,
+    ⟨"DynamicalPricing", definition,
+      "PM-1-Arch/paper/6_system2_impedance.tex signs: Protocol merges equivalent attempts and creates none, so its saving is the merged structural part of the uncoordinated baseline (PMSubstrate.PersistencePremises.merging_lowers; LedgerSigns)"⟩,
     ⟨"BoundaryHolonomyOwnsPath (P1 subsumed)", model, "BoundaryInterface"⟩]
  | .boundaryCredit =>
    [⟨"configuration chart (2 boundary-point coordinates)", upstream, "PMSubstrate.DerivedParameters.configDim"⟩,
     ⟨"parent maintains the boundary reference", upstream, "PMSubstrate.mapTerm"⟩,
     ⟨"shared once, not per tier", upstream, "SectorMap.shared_once; SectorMap.rule1_no_double_payment"⟩,
     ⟨"unit event price", definition, "OccupancyCost.cost_oneEvent"⟩,
-    ⟨"BoundaryReferenceShared", model, "BoundaryCredits.BoundaryReferenceShared"⟩]
+    ⟨"reference required exactly when its coordinate is restored", definition,
+      "Rule 2: a restored relative coordinate needs its reference value (ReversibleEncoding.differences_without_reference_not_injective); Economy: none otherwise"⟩,
+    ⟨"BoundaryReferenceShared", upstream,
+      "assembled from the configuration chart, parent maintenance and sharing (above) and the requirement reading; the chart choice does not reach the credit (BoundaryCredits.credit_independent_of_chart)"⟩]
  | .margin =>
    [⟨"persistence iff W/k <= R", upstream, "PersistenceMechanics.MinimumMargin.persistent_iff"⟩,
     ⟨"refresh length Delta", definition, "SectorMargin.RefreshTickIdentification; OccupancyCost unit"⟩,
     ⟨"ElectronIsMarginFloor", definition, "PM-3-Nested/paper/3_physics_validation.tex, Note on Absolute Scale"⟩,
-    ⟨"MarginQuantum (W = 1 event)", model, "CorrectionsIIMargin.MarginQuantum"⟩,
-    ⟨"MarginRadius (R = held provision)", model, "CorrectionsIIMargin.MarginRadius"⟩,
-    ⟨"vacuum Margin price", model, "SectorMargin.VacuumMarginPriceIdentification"⟩]
+    ⟨"MarginQuantum (W = 1 event)", definition,
+      "PM-1-Arch/paper/6_system2_impedance.tex Margin: the resolution floor is one configuration; OccupancyCost.cost_oneEvent"⟩,
+    ⟨"radius within held provision (R <= provision)", definition,
+      "PM-1 Capacity: a record regulates only with what it holds"⟩,
+    ⟨"MarginRadius (R = held provision)", upstream,
+      "CorrectionsII.margin_radius_selected with the Selection Principle (survival_strictAnti)"⟩,
+    ⟨"vacuum Margin price", definition,
+      "PM-1-Arch/paper/6_system2_impedance.tex Margin is stated for a localized defect; a record is one (SectorMargin.VacuumMarginPriceIdentification)"⟩]
  | .governor =>
    [⟨"restriction keeps a subset", upstream, "PMSubstrate.PersistencePremises.restriction_lowers"⟩,
     ⟨"removed transition lowers the count by its price", definition, "PM-1-Arch/paper/6_system2_impedance.tex, signs"⟩,
-    ⟨"MinimalRegulation (provision is the required set)", model, "BoundaryClosures.MinimalRegulation"⟩]
+    ⟨"MinimalRegulation (provision is the required set)", definition,
+      "Economy: positive extra cost lowers survival (PMAction.PersistenceSelection.survival_strictAnti); PM-1 Selection Principle"⟩]
  | .tierTwoArea =>
    [⟨"NerveReading", model, "SliceBoundary"⟩,
     ⟨"NoSelfRegulation", definition, "PM-1 Causality, no self-aliasing (R_M - sigma residual)"⟩,

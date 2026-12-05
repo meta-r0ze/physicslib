@@ -101,6 +101,19 @@ theorem shared_credit {attach : Reference → Coordinate} {required : ℕ → Fi
    rw [(shared_requirements h).2 n hn,h.parent_all]
    norm_num [credit,referenceCost,Localization.unitEventCost]
 
+/-- **The credit does not depend on which configuration coordinates carry the
+references.** Any two admitted attachments give the same credit at every tier, so the
+open choice of boundary chart (`SubsystemAudit.sharing_does_not_select_boundary_chart`)
+does not reach the coefficient. -/
+theorem credit_independent_of_chart {attach attach' : Reference → Coordinate}
+ {required required' : ℕ → Finset Reference} {parent parent' : Finset Reference}
+ (h : BoundaryReferenceShared true attach required parent)
+ (h' : BoundaryReferenceShared true attach' required' parent') (n : ℕ) :
+ credit (required n) parent=credit (required' n) parent' := by
+ rcases Nat.eq_zero_or_pos n with rfl | hn
+ · rw [(shared_credit h).1,(shared_credit h').1]
+ · rw [(shared_credit h).2 n hn,(shared_credit h').2 n hn]
+
 theorem colour_credit {attach : Reference → Coordinate} {required : ℕ → Finset Reference}
  {parent : Finset Reference} (h : BoundaryReferenceShared false attach required parent) (n : ℕ) :
  credit (required n) parent=0 := by

@@ -154,9 +154,5 @@ Git keeps the former constructions. `NoGo` keeps counterexamples.
 | Classical autonomous-rule census | Does not select the amplitude generator | KA `ClassicalLimit.closed_cycle_even` |
 | Stored per-site clock | Not derived from the walk | KA `NoGo.Reader` |
 | Flat generator cost minimization | Selects zero or no minimum | PMAction `GeneratorSelection` |
-| Two-wall Protocol 2 pi | One eigenmode spans both chiralities; a 2 pi rotation gives one sign | Tier Ladder v2 review |
-| Tier-1 leg count sigma; one-flip Protocol pi | Wrong subsystem (A rule applied to C) | `BoundaryInterface` |
-| chi * Delta^2 as tau's tier-2 term | chi belongs to C | `TierTwoGap` |
-| Generation count derived in A | Count is upstream (`GenerationClock`) | `CoefficientPremises` |
 
 See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for premises.

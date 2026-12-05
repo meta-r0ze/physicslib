@@ -21,6 +21,7 @@
 - Derive the physical sector frames before interpreting J or comparing at U = I (`ReferenceSelection.invariant_cost_tie`, `NativeMassBasis.diagonalizes_link`).
 - Derive a positive required transfer workload and identify the operational price with the native action; balance alone does not fix the amount (`TransferWorkLaw.zero_weight_minimum`, `policyOf_balanced`).
 - Justify reference-cost invariance and uniqueness on the actual clock/reference background, plus the physical PMNS row/column map (`ReferenceFlavour.reference_omitted_pair_balance`; `ExchangeConventions.reference_not_raw_clock_orbit`).
+- Fill the physical family column of the placed-index table from below: PMFermionConstants `MassHop` proves that a generation's key is the key of its L-to-R mass hop (`hop_key`), whose clock advance is 1, 1/2, 3/2 ticks on average at placed indices 0, 1, 2 (`hop_readings`). If index 1 (reference) is the electron family, as the reference balance of indices 0 and 2 suggests, the order is e < clock < neither. A derived hop-to-mass rule in PMFermionConstants would fix the column and the PMNS row map without a supplied mu-tau reading.
 - Derive a CP flux and its orientation; squared-entry costs tie conjugate branches (`ReferenceFlavour.conjugate_cost_tie`, `LinkFlux.flux_cyclic`).
 
 ## Comparison forms and outlets

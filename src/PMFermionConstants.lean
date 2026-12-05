@@ -27,6 +27,7 @@ import PMFermionConstants.Localization
 import PMFermionConstants.LocalizationEconomy
 import PMFermionConstants.LocalizationFloor
 import PMFermionConstants.LocalizationProvision
+import PMFermionConstants.MassHop
 import PMFermionConstants.MassInterface
 import PMFermionConstants.MassInterfaceCavity
 import PMFermionConstants.MassInterfaceLedger

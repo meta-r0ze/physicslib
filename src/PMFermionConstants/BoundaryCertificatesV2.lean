@@ -86,7 +86,7 @@ def tierLadderPremisesV2 (r : Row) : List String :=
    "GaussBonnet; degree-one configuration-boundary cover; SpinHalfHolonomy per refresh",
    "DynamicalPricing/baseline; BoundaryHolonomyOwnsPath (overlap not derived)",
    "BoundaryReferenceShared once; node leg price and disjoint C ownership",
-   "held-radius argument lowerRecord retained; viable radius not inferred from cheaper bill"]
+   "held-radius argument lowerRecord retained; radius = held provision (CorrectionsII.margin_radius_selected)"]
  | .tau => ["EXCLUDED: no derived A-side tier-two leading provision"]
  | .strange | .bottom => ["v1 colour execution/rate/wire/payload and Protocol contracts retained",
    "no owned-boundary contribution; three position-wire legs; Protocol in [0,pi]",

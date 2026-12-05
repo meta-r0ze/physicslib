@@ -56,21 +56,36 @@ classifies every premise behind it.
 
 | Premise class | Meaning | Count |
 | --- | --- | --- |
-| upstream | Proved elsewhere | 12 |
-| definition | Cited reading of a PM definition | 14 |
-| mathematics | Standard maths or physics, not proved here | 4 |
-| model | Not forced. Open work (`CoefficientPremises.workList`) | 30 |
+| upstream | Proved elsewhere | 23 |
+| definition | Cited reading of a PM definition | 35 |
+| mathematics | Standard maths or physics, not proved here | 5 |
+| model | Not forced. Open work (`CoefficientPremises.workList`) | 14 |
 
-Leading-term `model` premises: key-to-tier map, `LocalizationByBoundary`,
-`ConfigurationImpliesExistence` (sigma); no owned colour boundary, own colour
-cadence, unanchored colour frame, `GenerationSharesCone` (D); reference cell
-(eta); link calibration, `CouplingReadout`, `ReserveMarginIdentification` (B).
+Leading-term `model` premises: configuration support typing,
+`ConeDimensionIdentification`, key-to-tier map, `LocalizationByBoundary` (sigma);
+no owned colour boundary (D); `ReserveMarginIdentification`,
+`ZeroReserveIdentification` (B). The payload eta has no `model` premise left.
+
+Settled by theorem: `CouplingReadout` (`MassInterface.coupling_from_response`),
+one reference cell (`ColourRecord.reference_cell_selected`), `CompleteLegActivation`
+(`CorrectionsII.complete_of_persistence`), `MarginRadius` (`CorrectionsII.margin_radius_selected`), own colour cadence
+(`RegulationForcing.colour_cadence_not_parent`: the parent clock reads the colours apart),
+zero colour time subtraction (`RegulationForcing.colour_zero_subtraction`), unanchored colour
+frame and in-band reference (the vacuum reference has no colour response), and
+`ColourConfigurationIdentification` (a reading of `configDim`),
+`BoundaryReferenceShared` (`BoundaryCredits.credit_independent_of_chart`).
+
+`ConeDimensionIdentification` sets the held dimension of tier n to n. KA `SilentFrame`
+agrees at tiers 0 and 1 (silent span rank 0, 1) and disagrees at tier 2 (rank 4).
+`GenerationSharesCone` is a row premise (shared-cone floor), not a coefficient premise.
 
 ### Generations
 
 The generation count is an upstream input: KA `GenerationClock` gives three
 keys. `silent_tier_square` gives silent-root counts 0, 2, 8 = 2 n^2 at the
-reordered keys (observation only). The open item is the key-to-tier map.
+reordered keys (observation only). These silent roots are the in-phase lepton mass hops
+(`MassHop.in_phase_hops`); the hop key is the generation key (`MassHop.hop_key`). The
+open item is the key-to-tier map.
 
 `RegulationForcing` termination and the deleted `GenerationCount` tried to derive
 the count inside A. They are superseded. `SliceBoundary` keeps the slice-boundary facts
@@ -127,3 +142,12 @@ The freeze verifiers read the original commits (v1 c0ff3d3, v2 ff95d5b).
 Manifests and saved comparison output remain permanent. Current module paths
 can change without rewriting the historical record. Working notes stay in
 Lean docstrings; retired code stays in git history.
+
+## Tried and retired
+
+| Approach | Why retired | Reference |
+| --- | --- | --- |
+| Two-wall Protocol 2 pi | One eigenmode spans both chiralities; a 2 pi rotation gives one sign | Tier Ladder v2 review |
+| Tier-1 leg count sigma; one-flip Protocol pi | Wrong subsystem (A rule applied to C) | `BoundaryInterface` |
+| chi * Delta^2 as tau's tier-2 term | chi belongs to C | `TierTwoGap` |
+| Generation count derived in A | Count is upstream (`GenerationClock`) | `CoefficientPremises` |

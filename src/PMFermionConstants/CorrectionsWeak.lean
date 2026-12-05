@@ -24,7 +24,9 @@ open PMSubstrate PMConstants PMConstants.ElectroweakE8
 
 abbrev alpha : ℝ := causalCoupling
 abbrev vectorMass : ℝ := Real.sqrt (GaugeSpectrum.wMassSquared alpha 1)
-abbrev linkBudget : ℝ := vevRatio alpha/Real.sqrt 2
+/-- Canonical unsuppressed-link budget in event units, for any coupling. -/
+abbrev linkScale (a : ℝ) : ℝ := vevRatio a/Real.sqrt 2
+abbrev linkBudget : ℝ := linkScale alpha
 
 def weakWidth (m : ℝ) : ℝ :=
  fermi alpha 1*m^3/(8*Real.pi*Real.sqrt 2)*

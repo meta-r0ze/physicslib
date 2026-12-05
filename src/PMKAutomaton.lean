@@ -31,6 +31,7 @@ import PMKAutomaton.SpinRootFamily
 import PMKAutomaton.RestReversal
 import PMKAutomaton.LineCount
 import PMKAutomaton.GenerationClock
+import PMKAutomaton.SilentFrame
 import PMKAutomaton.SectorBudget
 import PMKAutomaton.SectorDisturbance
 import PMKAutomaton.LinkCrossing

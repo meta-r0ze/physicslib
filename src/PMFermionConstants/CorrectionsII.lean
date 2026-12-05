@@ -34,14 +34,28 @@ def restoredLegs (n : ℕ) : Finset Coordinate := restored n∩(configurations�
 def LegActivation {C : Type*} (support active : ℕ → Finset C) : Prop :=
  ∀ n,active n⊆support n
 
-/-- [Additional named converse] Exact counts require all restored legs to
-activate. This is not a consequence of the only-if implication. -/
+/-- Exact counts require all restored legs to activate. Not a consequence of the
+only-if law alone; `complete_of_persistence` derives it with persistence. -/
 def CompleteLegActivation {C : Type*} (support active : ℕ → Finset C) : Prop :=
  ∀ n,active n=support n
 
 theorem complete_implies_activation {C : Type*} {support active : ℕ → Finset C}
  (h : CompleteLegActivation support active) : LegActivation support active := by
  intro n; rw [h n]
+
+/-- [Named interface identification] At the C interface a restored coordinate is
+restored by a reflecting leg. Reading of PM-3 System 5 (the interface stabilizes the
+boundary) with Rule 3 (the interface handles load only by transmission or reflection). -/
+def RestorationByLeg {C : Type*} (restoredBy active : ℕ → Finset C) : Prop :=
+ ∀ n,restoredBy n⊆active n
+
+/-- **Persistence forces complete activation.** The only-if law, the persistence
+requirement that every support coordinate is restored (`TierPersistence`), and
+restoration by reflection give the converse. A missing leg is a missing restoration. -/
+theorem complete_of_persistence {C : Type*} {support restoredBy active : ℕ → Finset C}
+ (hl : LegActivation support active) (hp : ∀ n,support n⊆restoredBy n)
+ (hr : RestorationByLeg restoredBy active) : CompleteLegActivation support active :=
+ fun n => Finset.Subset.antisymm (hl n) ((hp n).trans (hr n))
 
 theorem restored_leg_counts :
  (restoredLegs 0).card=0 ∧ (restoredLegs 1).card=sigma ∧ (restoredLegs 2).card=sigma+chi := by

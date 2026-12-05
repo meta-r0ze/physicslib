@@ -74,6 +74,11 @@ upstream input to the Tier Ladder (`CoefficientPremises`).
   counts are 0, 2, 8 = 2 n^2 (`silent_tier_square`); silent-span ranks are 0, 1, 4
   (`silent_span_ranks`, `tier_not_silent_dimension`). This is the lead for the
   key-to-tier map. It is an observation, not an identification.
+- `SilentFrame`: key (0,1)'s silent roots are the clock root +-cu
+  (`clock_key_silent_is_clock`). Key (1,0)'s are four roots, each half
+  spacetime and half internal; the spacetime parts are orthonormal
+  (`T_orthonormal`), share one internal direction (`frame_split`) and have
+  time component +-1/2 (`time_components`). Key (1,1) has none.
 
 | Index | KA key | Omitted class | Occupied classes |
 | --- | --- | --- | --- |
