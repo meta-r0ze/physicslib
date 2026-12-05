@@ -168,7 +168,7 @@ def bounds : Key → Rat × Rat
   | .hubbleLate => (502467/6880, 502467/6880)
   | .clusteringLate => (143104/186375, 143104/186375)
   | .protonRatio => (1836.152673444, 1836.152673445)
-  | .muonRatio => (206.7682716, 206.7682718)
+  | .muonRatio => (206.7682722, 206.7682723)
   | .neutronRatio => (1838.6836620, 1838.6836621)
   | .hubbleSigma => (1491/2752, 1491/2752)
   | .s8Sigma => (2236/186375, 2236/186375)
@@ -203,7 +203,7 @@ def bounds : Key → Rat × Rat
   | .pmnsE31 => (0.2352, 0.2353)
   | .pmnsE32 => (0.3488, 0.349)
   | .pmnsE33 => (0.4158, 0.416)
-  | .tauRatio => (3477, 3477)
+  | .tauRatio => (3477.05, 3477.06)
   | .protonRadius => (0.8412356, 0.8412357)
   | .pion0MeV => (134.977014, 134.977015)
   | .kaon0MeV => (497.612411, 497.612412)
@@ -319,7 +319,7 @@ def Key.theoremName : Key → String
   | .load => "PMCosmology.Scaling.exact_ratios"
   | .hubbleLate | .clusteringLate => "PMCosmology.SubstrateLoad.revised_numerical_outputs"
   | .protonRatio => "PMHadrons.CompositeMasses.proton_value"
-  | .muonRatio => "PMElementaryParticles.LeptonMasses.muon_value"
+  | .muonRatio => "PMFermionConstants.Values.muon_value"
   | .neutronRatio => "PMHadrons.CompositeMasses.neutron_value"
   | .hubbleSigma => "PMCosmology.Tensions.hubbleInputSigma_exact"
   | .s8Sigma => "PMCosmology.Tensions.s8InputSigma_exact"
@@ -349,7 +349,7 @@ def Key.theoremName : Key → String
   | .pmnsE31 => "PMFlavor.Values.pmnsEntry_bounds"
   | .pmnsE32 => "PMFlavor.Values.pmnsEntry_bounds"
   | .pmnsE33 => "PMFlavor.Values.pmnsEntry_bounds"
-  | .tauRatio => "PMElementaryParticles.LeptonMasses.tau_value"
+  | .tauRatio => "PMFermionConstants.Values.tau_value"
   | .protonRadius => "PMHadrons.CompositeMasses.protonRadius_value"
   | .pion0MeV => "PMHadrons.CompositeMasses.pion0_mev_value"
   | .kaon0MeV => "PMHadrons.CompositeMasses.kaon0_mev_value"
@@ -536,7 +536,7 @@ def Key.formula : Key → String
   | .pmnsE31 => "|U_{taue}|^2"
   | .pmnsE32 => "|U_{taumu}|^2"
   | .pmnsE33 => "|U_{tautau}|^2"
-  | .tauRatio => "\\Delta^2\\chi-\\Delta\\sigma-\\chi-D"
+  | .tauRatio => "\\chi\\Delta^2-\\sigma\\Delta-\\chi-D+\\frac{\\alpha(\\chi+\\sigma)}{1-\\alpha}+M"
   | .protonRadius => "4\\hbar/(m_p c)"
   | .pion0MeV => "2\\alpha^{-1}-\\sigma\\chi+1/(\\nu-\\chi)"
   | .kaon0MeV => "(\\sigma+\\chi)\\alpha^{-1}-\\sigma+D\\sigma-2\\pi/(\\nu-\\chi)"

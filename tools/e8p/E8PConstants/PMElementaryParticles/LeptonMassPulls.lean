@@ -1,3 +1,4 @@
+import PMFermionConstants.Values
 import PMHadrons.MesonMasses
 import PMHadrons.CompositeMasses
 import PMElementaryParticles.Values
@@ -9,21 +10,10 @@ The E8 lepton and pion formulas and their E8-only enclosures are read through
 `PMElementaryParticles.Values`; the CODATA 2022 / PDG measured comparisons
 live here. No measured number enters a theorem statement used by the derivation.
 
-## Residual audit
+## Residuals
 
-The muon ledger has a feedback term `(χ+σ)·α/(1−α)`;
-the tau ledger has none, and nothing derives either choice. The tau is low by
-`0.36(18) m_e` (−2.0σ). A feedback `k·α/(1−α)` brings it within 1σ for any
-`k` in `(24.5, 73.5)`, so `Δ`, `Δ+σ`, `Δ+χ+σ` all fit and the data cannot select one.
-The muon's own rule, applied to the tau (`χ+σ`, or all its non-`Δ` invariants),
-gives only −1.7σ to −1.5σ. The muon's remaining miss is `1.1×10⁻⁵ m_e ≈ 0.21 α²`,
-the size of a second-order term. Both residuals need a rule from the cost derivation.
-
-No common sign rule maps the ledger corrections to the `PMSubstrate.Impedance` pillars. With the `α⁻¹` signs,
-Capacity, Map and the regulator have the wrong sign. With all signs reversed they
-match, but Toll and Margin then give −5.6σ, and Protocol + Governor at `baseline`
-(`0.05250`) differ from the muon feedback (`0.05146`) by `+226σ`. The fit of
-baseline Toll to the muon residual (+0.18σ) is therefore withdrawn as a lead.
+The canonical rows (`PMFermionConstants.Values`) read muon about -2.3 sigma and tau about
+-1.9 sigma against CODATA 2022 / PDG 2024. Open items: FC TODO (tau residual).
 -/
 
 noncomputable section
@@ -32,15 +22,20 @@ open PMElementaryParticles.Values
 open PMHadrons.MesonMasses
 open PMHadrons.CompositeMasses
 
-theorem muon_tension : -2.5 < (muon - 206.7682827) / 0.0000046 ∧
-    (muon - 206.7682827) / 0.0000046 < -2.3 := by
-  have h := muon_value
+theorem muon_tension : -2.3 < (PMFermionConstants.Values.muon - 206.7682827) / 0.0000046 ∧
+    (PMFermionConstants.Values.muon - 206.7682827) / 0.0000046 < -2.2 := by
+  have h := PMFermionConstants.Values.muon_value
   constructor
   · rw [lt_div_iff₀ (by norm_num)]; linarith
   · rw [div_lt_iff₀ (by norm_num)]; linarith
 
-theorem tau_tension : -2.1 < (tau * me - 1776.93) / 0.09 ∧ (tau * me - 1776.93) / 0.09 < -2.0 := by
-  rw [tau_value]; unfold me PMSubstrate.SIUnits.electronMassMeV; constructor <;> norm_num
+theorem tau_tension : -1.91 < (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 ∧
+    (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 < -1.84 := by
+  have h := PMFermionConstants.Values.tau_value
+  unfold me PMSubstrate.SIUnits.electronMassMeV
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; nlinarith [h.1, h.2]
+  · rw [div_lt_iff₀ (by norm_num)]; nlinarith [h.1, h.2]
 
 theorem pionPlus_mass : |(pionPlus * me - 139.57039) / 0.00018| < 0.2 := by
   have hg := g_b; have ha := a_b

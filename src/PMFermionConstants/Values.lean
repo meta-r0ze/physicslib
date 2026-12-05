@@ -4,5 +4,5 @@ import PMFermionConstants.RowTemplate
 (`RowTemplate`). `tools/e8p` reads only these. -/
 
 namespace PMFermionConstants.Values
-export PMFermionConstants.RowTemplate (LeptonRow leptonRowValue rowBounds row_bounds)
+export PMFermionConstants.RowTemplate (LeptonRow leptonRowValue rowBounds row_bounds muon tau muon_value tau_value)
 end PMFermionConstants.Values

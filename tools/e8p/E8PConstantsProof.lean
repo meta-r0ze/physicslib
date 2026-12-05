@@ -63,7 +63,7 @@ def value : Key → ℝ
   | .clusteringLate => (832 : ℝ) / 1000 / PMCosmology.loadFactor
   | .protonRatio => PMHadrons.Values.proton
   | .neutronRatio => PMHadrons.Values.neutron
-  | .muonRatio => PMElementaryParticles.Values.muon
+  | .muonRatio => PMFermionConstants.Values.muon
   | .hubbleSigma => (1 / 2 : ℝ) * PMCosmology.loadFactor
   | .s8Sigma => ((13 : ℝ) / 1000) / PMCosmology.loadFactor
   | .omegaRatio => PMCosmology.Tensions.omegaRatio
@@ -108,7 +108,7 @@ def value : Key → ℝ
   | .pmnsE31 => PMFlavor.Values.pmnsEntry 2 0
   | .pmnsE32 => PMFlavor.Values.pmnsEntry 2 1
   | .pmnsE33 => PMFlavor.Values.pmnsEntry 2 2
-  | .tauRatio => PMElementaryParticles.Values.tau
+  | .tauRatio => PMFermionConstants.Values.tau
   | .protonRadius => 4 * PMHadrons.CompositeMasses.hbarc / (PMHadrons.Values.proton * PMHadrons.CompositeMasses.me)
   | .pion0MeV => PMHadrons.Values.pion0 * PMHadrons.CompositeMasses.me
   | .kaon0MeV => PMHadrons.Values.kaon0 * PMHadrons.CompositeMasses.me
@@ -214,7 +214,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | muonRatio =>
-    have h := PMElementaryParticles.Values.muon_value
+    have h := PMFermionConstants.Values.muon_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | omegaRatio =>
@@ -527,7 +527,10 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     have h := PMConstants.Values.ratio_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
-  | tauRatio => norm_num [bounds, value, PMElementaryParticles.Values.tau_value]
+  | tauRatio =>
+    have h := PMFermionConstants.Values.tau_value
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.1, h.2]
   | protonRadius =>
     have h := PMHadrons.Values.protonRadius_value
     norm_num [bounds, value] at h ⊢

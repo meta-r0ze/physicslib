@@ -152,4 +152,19 @@ theorem row_bounds (r : LeptonRow) :
     norm_num [margin_exact, toll_formula, sigma_eq, chi_eq, Delta_eq, D_eq] at *
     constructor <;> linarith [ht.1, ht.2]
 
+/-- The muon row (canonical muon mass, electron units). -/
+def muon : ℝ := leptonRowValue .mu
+/-- The tau row (canonical tau mass, electron units). -/
+def tau : ℝ := leptonRowValue .tau
+
+theorem muon_value : (206.7682722 : ℝ) < muon ∧ muon < 206.7682723 := by
+  have h := row_bounds .mu
+  norm_num [rowBounds] at h
+  exact ⟨by unfold muon; linarith [h.1], by unfold muon; linarith [h.2]⟩
+
+theorem tau_value : (3477.05 : ℝ) < tau ∧ tau < 3477.06 := by
+  have h := row_bounds .tau
+  norm_num [rowBounds] at h
+  exact ⟨by unfold tau; linarith [h.1], by unfold tau; linarith [h.2]⟩
+
 end PMFermionConstants.RowTemplate

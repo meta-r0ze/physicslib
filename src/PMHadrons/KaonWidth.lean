@@ -1,4 +1,4 @@
-import PMElementaryParticles.LeptonMasses
+import PMFermionConstants.Values
 import PMHadrons.CompositeMasses
 import PMHadrons.NeutronRate
 import PMFlavor.Values
@@ -24,7 +24,7 @@ noncomputable section
 namespace PMHadrons.KaonWidth
 open PMElementaryParticles
 
-open PMElementaryParticles.LeptonMasses
+open PMFermionConstants.Values
 open PMHadrons.CompositeMasses
 open PMHadrons.NeutronRate
 

@@ -1,6 +1,6 @@
+import PMFermionConstants.Values
 import PMHadrons.MesonMasses
 import PMHadrons.CompositeMasses
-import PMElementaryParticles.LeptonMasses
 import PMConstants.FloorNeutrino
 import Mathlib.Tactic
 
@@ -21,7 +21,7 @@ proton is a baryon-number statement, not a mass coincidence.
 noncomputable section
 namespace PMHadrons
 
-open PMHadrons.CompositeMasses PMElementaryParticles.LeptonMasses
+open PMHadrons.CompositeMasses PMFermionConstants.Values
 
 /-- Species with a certified mass in `m_e` units and the three conserved
 quantum numbers used by the substrate ledger. -/
@@ -40,9 +40,9 @@ def mass : Species → ℝ
   | .positron => 1
   | .neutrino => 0
   | .antineutrino => 0
-  | .muon => PMElementaryParticles.LeptonMasses.muon
-  | .antimuon => PMElementaryParticles.LeptonMasses.muon
-  | .tau => PMElementaryParticles.LeptonMasses.tau
+  | .muon => PMFermionConstants.Values.muon
+  | .antimuon => PMFermionConstants.Values.muon
+  | .tau => PMFermionConstants.Values.tau
   | .pion0 => PMHadrons.CompositeMasses.pion0
   | .pionPlus => PMHadrons.MesonMasses.pionPlus
   | .kaon0 => PMHadrons.CompositeMasses.kaon0
@@ -115,9 +115,9 @@ theorem mass_nonneg : ∀ s : Species, 0 ≤ s.mass
   | .positron => by norm_num [Species.mass]
   | .neutrino => by norm_num [Species.mass]
   | .antineutrino => by norm_num [Species.mass]
-  | .muon => le_of_lt (by simp [Species.mass]; linarith [PMElementaryParticles.LeptonMasses.muon_value.1])
-  | .antimuon => le_of_lt (by simp [Species.mass]; linarith [PMElementaryParticles.LeptonMasses.muon_value.1])
-  | .tau => by simp [Species.mass, PMElementaryParticles.LeptonMasses.tau_value]
+  | .muon => le_of_lt (by simp [Species.mass]; linarith [PMFermionConstants.Values.muon_value.1])
+  | .antimuon => le_of_lt (by simp [Species.mass]; linarith [PMFermionConstants.Values.muon_value.1])
+  | .tau => le_of_lt (by simp [Species.mass]; linarith [PMFermionConstants.Values.tau_value.1])
   | .pion0 => le_of_lt PMHadrons.CompositeMasses.pion0_pos
   | .pionPlus => le_of_lt (by simp [Species.mass]; linarith [PMHadrons.MesonMasses.pionPlus_value.1])
   | .kaon0 => le_of_lt PMHadrons.CompositeMasses.kaon0_pos
@@ -224,7 +224,7 @@ theorem neutron_beta :
 /-- **Muon decay is allowed**: `μ → e ν ν̄`. -/
 theorem muon_decay :
     ParticleDecay .muon [.electron, .neutrino, .antineutrino] := by
-  have hm := PMElementaryParticles.LeptonMasses.muon_value
+  have hm := PMFermionConstants.Values.muon_value
   refine ⟨by simp, ?_, ?_, ?_, ?_⟩
   · norm_num [pCharge, Species.charge]
   · norm_num [pBaryon, Species.baryon]
@@ -236,7 +236,7 @@ theorem muon_decay :
 theorem pionPlus_decay :
     ParticleDecay .pionPlus [.antimuon, .neutrino] := by
   have hp := PMHadrons.MesonMasses.pionPlus_value
-  have hm := PMElementaryParticles.LeptonMasses.muon_value
+  have hm := PMFermionConstants.Values.muon_value
   refine ⟨by simp, ?_, ?_, ?_, ?_⟩
   · norm_num [pCharge, Species.charge]
   · norm_num [pBaryon, Species.baryon]
@@ -247,15 +247,14 @@ theorem pionPlus_decay :
 /-- **Tau decay is allowed**: `τ → μ ν ν̄`. -/
 theorem tau_decay :
     ParticleDecay .tau [.muon, .neutrino, .antineutrino] := by
-  have ht := PMElementaryParticles.LeptonMasses.tau_value
-  have hm := PMElementaryParticles.LeptonMasses.muon_value
+  have ht := PMFermionConstants.Values.tau_value
+  have hm := PMFermionConstants.Values.muon_value
   refine ⟨by simp, ?_, ?_, ?_, ?_⟩
   · norm_num [pCharge, Species.charge]
   · norm_num [pBaryon, Species.baryon]
   · norm_num [pLepton, Species.lepton]
   · simp [pMass, Species.mass]
-    rw [ht]
-    linarith
+    linarith [ht.1, hm.2]
 
 /-! ## The massive-neutrino ledger (Review item A5)
 
@@ -296,12 +295,13 @@ noncomputable def pMassWith (mν : ℝ) (ds : List Species) : ℝ :=
 /-- **Every non-neutrino species weighs at least `1`** (`m_e`). -/
 theorem one_le_mass_of_neutrino_ne {s : Species} (h : s ≠ .neutrino) (h' : s ≠ .antineutrino) :
     1 ≤ Species.mass s := by
-  cases s <;> simp_all [Species.mass, PMElementaryParticles.LeptonMasses.tau_value]
+  cases s <;> simp_all [Species.mass]
   all_goals
     first
       | linarith [PMHadrons.CompositeMasses.proton_value.1]
       | linarith [PMHadrons.CompositeMasses.neutron_value.1]
-      | linarith [PMElementaryParticles.LeptonMasses.muon_value.1]
+      | linarith [PMFermionConstants.Values.muon_value.1]
+      | linarith [PMFermionConstants.Values.tau_value.1]
       | linarith [PMHadrons.CompositeMasses.pion0_value.1]
       | linarith [PMHadrons.MesonMasses.pionPlus_value.1]
       | linarith [PMHadrons.CompositeMasses.kaonPlus_value.1]

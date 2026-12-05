@@ -29,4 +29,4 @@
 
 ## Legacy mass ledgers (retire)
 
-- Quark ledgers are retired. The lepton ledger remains: `PMSubstrate.SpeciesFootprints.Lepton` and `LeptonMasses` (tau 3477.0 here, 3477.05 in `PMFermionConstants.RowTemplate`). Users above FC (PMHadrons, PMAtoms, tools/e8p) re-point to `PMFermionConstants.Values` (`leptonRowValue`, `row_bounds`). Users below FC (EP decays: `MuonLifetime*`, `TauLifetime*`, `TauBranching`, `TauE8`, `PhysicalUnits`, `LeptonLifetime`, `MuonQEDLoops`) take the lepton mass as a hypothesis or move above FC (FC TODO, Decays). Then delete both files and the EP `Values` exports.
+- Quark ledgers are retired; PMHadrons, PMAtoms and the e8p muon/tau rows read `PMFermionConstants.Values`. The lepton ledger (`PMSubstrate.SpeciesFootprints.Lepton`, `LeptonMasses`, tau 3477 exactly) remains only for the EP decay modules below FC (`MuonLifetime*`, `TauLifetime*`, `TauBranching`, `TauE8`, `PhysicalUnits`, `LeptonLifetime`, `MuonQEDLoops`) and e8p `TauInputs`. Give those modules the lepton masses as hypotheses or move them above FC (FC TODO, Decays); then delete both files and the EP `Values` lepton exports.

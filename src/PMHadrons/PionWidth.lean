@@ -1,5 +1,5 @@
+import PMFermionConstants.Values
 import PMHadrons.MesonMasses
-import PMElementaryParticles.LeptonMasses
 import PMHadrons.NeutronRate
 import PMConstants.Values
 import PMElementaryParticles.MuonLifetime
@@ -26,7 +26,7 @@ noncomputable section
 namespace PMHadrons.PionWidth
 open PMElementaryParticles
 
-open PMElementaryParticles.LeptonMasses
+open PMFermionConstants.Values
 open PMHadrons.MesonMasses
 open PMHadrons.NeutronRate
 

@@ -1,6 +1,6 @@
+import PMFermionConstants.Values
 import PMElementaryParticles.BetaLattice
 import PMHadrons.NeutronPrediction
-import PMElementaryParticles.LeptonMasses
 import PersistenceMechanics.ChannelMeasure
 import Mathlib.Tactic
 
@@ -42,7 +42,7 @@ theorem neutronSelectedProbability_nonneg : 0 ≤ neutronSelectedProbability :=
 
 /-- Probability of the muon-cutoff selected modes in the minimal cube. -/
 noncomputable def muonSelectedProbability : ℝ :=
-  betaSelectedProbability 3 PMElementaryParticles.LeptonMasses.muon
+  betaSelectedProbability 3 PMFermionConstants.Values.muon
 
 theorem muonSelectedProbability_nonneg : 0 ≤ muonSelectedProbability :=
   betaSelectedProbability_nonneg 3 _

@@ -1,3 +1,4 @@
+import PMFermionConstants.Values
 import PMHadrons.MesonMasses
 import PMHadrons.CompositePhaseSpace
 
@@ -20,7 +21,7 @@ open PMHadrons.CompositeStates
 open PMHadrons.CompositeTransition
 open PMHadrons.CompositePhaseSpace
 open PMHadrons.CompositeMasses
-open PMElementaryParticles.LeptonMasses
+open PMFermionConstants.Values
 open PMHadrons.MesonMasses
 
 /-- A supplied bound-state matrix element. -/

@@ -1,7 +1,7 @@
+import PMFermionConstants.Values
 import PMHadrons.MesonMasses
 import PMHadrons.CompositeTransition
 import PMHadrons.CompositeMasses
-import PMElementaryParticles.LeptonMasses
 
 /-! **Composite two-body phase space.**
 
@@ -23,7 +23,7 @@ open PMElementaryParticles
 open PMHadrons.CompositeStates
 open PMHadrons.CompositeTransition
 open PMHadrons.CompositeMasses
-open PMElementaryParticles.LeptonMasses
+open PMFermionConstants.Values
 open PMHadrons.MesonMasses
 
 /-- Two-body phase space for `M → m1 + m2`. -/

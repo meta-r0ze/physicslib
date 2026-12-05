@@ -1,3 +1,4 @@
+import PMFermionConstants.Values
 import PersistenceMechanics.DecayChannel
 import PMHadrons.PionWidth
 import PMHadrons.KaonWidth
@@ -59,8 +60,8 @@ open PersistenceMechanics.Decay
 
 /-- `π⁺ → μ⁺ν` as filled today: no `|V_ud|²` in map, `32/33` in margin. -/
 def pionChannel : DecayChannel :=
-  { capacity := MesonMasses.pionPlus * PMElementaryParticles.LeptonMasses.muon ^ 2 *
-      (1 - (PMElementaryParticles.LeptonMasses.muon / MesonMasses.pionPlus) ^ 2) ^ 2 /
+  { capacity := MesonMasses.pionPlus * PMFermionConstants.Values.muon ^ 2 *
+      (1 - (PMFermionConstants.Values.muon / MesonMasses.pionPlus) ^ 2) ^ 2 /
         (8 * Real.pi)
     map := PionWidth.pionDecayConstantE8 ^ 2
     protocol := 1
@@ -78,8 +79,8 @@ theorem pionChannel_rate :
 
 /-- `K⁺ → μ⁺ν`: `|V_us|²` in map, no margin. -/
 def kaonChannel : DecayChannel :=
-  { capacity := CompositeMasses.kaonPlus * PMElementaryParticles.LeptonMasses.muon ^ 2 *
-      (1 - (PMElementaryParticles.LeptonMasses.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
+  { capacity := CompositeMasses.kaonPlus * PMFermionConstants.Values.muon ^ 2 *
+      (1 - (PMFermionConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
         (8 * Real.pi)
     map := KaonWidth.kaonDecayConstantE8 ^ 2 * KaonWidth.vusE8 ^ 2
     protocol := 1
@@ -182,8 +183,8 @@ theorem pionChannelCKM_rate :
   simp only [neg_zero, Real.exp_zero]
   linear_combination
     ((PMConstants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
-      (MesonMasses.pionPlus * PMElementaryParticles.LeptonMasses.muon ^ 2 *
-        (1 - (PMElementaryParticles.LeptonMasses.muon / MesonMasses.pionPlus) ^ 2) ^ 2 /
+      (MesonMasses.pionPlus * PMFermionConstants.Values.muon ^ 2 *
+        (1 - (PMFermionConstants.Values.muon / MesonMasses.pionPlus) ^ 2) ^ 2 /
           (8 * Real.pi))) * key
 
 /-- K → μν with `|V_us|²` in map and the same margin. -/
