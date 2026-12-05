@@ -17,3 +17,6 @@ Derive each term from its mechanism. Keep one canonical definition and reference
 upstream results. v1/v2 comparison records are permanent; changed mechanisms
 need a new version. Module notes belong in Lean docstrings. Retired code is
 deleted; git keeps it. This refactor adds no physics or numeric value.
+
+Generation ownership and upstream/downstream failure lookup are in the
+[Generation chain](OVERVIEW.md#generation-chain) table.

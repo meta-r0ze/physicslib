@@ -17,7 +17,7 @@ coordinates (`channelE8Gen`).
   class the wall rule requires.
 * `channelGen_glueKey`, `channelGen_internalContent_injective`: the
   rotated vectors still carry no glue key and still separate the labels.
-* `genIndex`: the library index of a generation's glue coset
+* `PMSubstrate.Generation.index`: the library index of a generation's glue coset
   (`(0,1) ↦ 0`, the clock coset; `(1,0) ↦ 1`; `(1,1) ↦ 2`;
   `ChannelPlacement.library_table`).
 
@@ -44,6 +44,7 @@ happens to hold there.
 noncomputable section
 
 namespace PMElementaryParticles.EPLabelGen
+open PMSubstrate (Generation)
 
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSites
 open PMConstants.PacketGaugeActions
@@ -61,7 +62,7 @@ def channelE8Gen (g : Fin 3) (c : Channels) : V :=
   sector1Embed (d4FromEps (channelCoordGen g c))
 
 /-- The halved internal pairings: the channel's internal class. -/
-def channelKeyGen (g : Fin 3) (c : Channels) : Key :=
+def channelKeyGen (g : Fin 3) (c : Channels) : PMSubstrate.Glue :=
   ((((PMSubstrate.Lattices.pairing (channelE8Gen g c) PMKAutomaton.AlignedSectors.p +
       PMSubstrate.Lattices.pairing (channelE8Gen g c) t) / 2 : ℤ) : ZMod 2),
    (((PMSubstrate.Lattices.pairing (channelE8Gen g c) PMKAutomaton.AlignedSectors.p +
@@ -89,14 +90,10 @@ theorem channelGen_internalContent_injective : ∀ g : Fin 3,
     Function.Injective fun c : Channels => internalContent (channelE8Gen g c) := by
   decide +kernel
 
-/-- The library index of a generation's glue coset. -/
-def genIndex (g : Generation) : Fin 3 :=
-  if g.1 = (0, 1) then 0 else if g.1 = (1, 0) then 1 else 2
-
-theorem genIndex_bijective : Function.Bijective genIndex := by decide
+/- The library index of a generation's glue coset. -/
 
 /-- A coset root carrying its generation's channel vector. -/
-def genPacket (p : Program) : V := p.packet + channelE8Gen (genIndex p.generation) p.label
+def genPacket (p : Program) : V := p.packet + channelE8Gen (PMSubstrate.Generation.index p.generation) p.label
 
 theorem genPacket_key (p : Program) : glueKey (genPacket p) = p.generation.1 := by
   rw [genPacket, glueKey_add, channelGen_glueKey, add_zero, p.packet_key]
@@ -104,7 +101,7 @@ theorem genPacket_key (p : Program) : glueKey (genPacket p) = p.generation.1 := 
 /-- The label reads back from the packet on every walk. -/
 theorem genPacket_readout (p : Program) (f : V) (hf : f ∈ clockAxisRoots) (n : ℕ) :
     internalContent (genPacket p + n • f) - internalContent p.packet =
-      internalContent (channelE8Gen (genIndex p.generation) p.label) := by
+      internalContent (channelE8Gen (PMSubstrate.Generation.index p.generation) p.label) := by
   rw [walk_keeps_label _ f hf, genPacket, internalContent_add]
   abel
 
@@ -114,12 +111,12 @@ channel vector, in the wall-rule class, and keeps its generation and its label
 on every forward walk of the ring. -/
 theorem spine_generations (g : Generation) (k : Fin 6) (hk : k ≠ 4) :
     ∃ p : Program, p.generation = g ∧ classOf p.label = k ∧ p.Pillars ∧
-      libraryIndex (channelKeyGen (genIndex g) p.label) =
-        ControlledGluedRegister.wallClass (genIndex g) (active p.label) ∧
+      libraryIndex (channelKeyGen (PMSubstrate.Generation.index g) p.label) =
+        ControlledGluedRegister.wallClass (PMSubstrate.Generation.index g) (active p.label) ∧
       ∀ f ∈ clockAxisRoots, clockReading f = 1 → ∀ n : ℕ,
         glueKey (genPacket p + n • f) = g.1 ∧
         internalContent (genPacket p + n • f) - internalContent p.packet =
-          internalContent (channelE8Gen (genIndex g) p.label) := by
+          internalContent (channelE8Gen (PMSubstrate.Generation.index g) p.label) := by
   obtain ⟨p, hg, hc, hp⟩ := spine g k hk
   subst hg
   refine ⟨p, rfl, hc, hp, channelKeyGen_wallClass _ _, fun f hf h1 n => ⟨?_, ?_⟩⟩

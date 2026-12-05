@@ -1,5 +1,5 @@
 import PMFlavor.TransferGraph
-import PMConstants.GenerationWeak
+import PMFlavor.GenerationWeak
 import PMConstants.CarrierActions
 
 /-!
@@ -8,9 +8,9 @@ import PMConstants.CarrierActions
 A charged-current event changes the protocol (for example up into down). It acts on one wall, the
 reference's (`PMAction.WallChiralCurrent`, `PMConstants.CarrierActions.weak_chiral`), so it can also
 change the label state: on one wall every label change is one single-wall carrier plus one glue move,
-and the changes form a directed 3-cycle (`PMAction.GenerationCurrent`). On the reference's wall
+and the changes form a directed 3-cycle (`PMFlavor.GenerationCurrent`). On the reference's wall
 (`false`, the wall of the reference background) the change `g → g − 1` uses a carrier of class
-`g + 1` (`GenerationCurrent.shift_false_then_glue`).
+`g + 1` (`PMFlavor.GenerationCurrent.shift_false_then_glue`).
 
 `J κ` is the label-change matrix of one event (rows: label after, columns: label before), with
 amplitude `1` for no change and `κ c` for the change that uses a carrier of class `c`.
@@ -19,10 +19,10 @@ amplitude `1` for no change and `κ c` for the change that uses a carrier of cla
   these are the three transfers of `TransferGraph` (`ends c = (c + 1, c − 1)`).
 * `reverse_zero`: one event does not make the reverse change; that is the conjugate event (`Jᴴ`).
 * `weak_carrier_entry`: the change through the reference's class `0` (labels `2 → 1`) uses the weak
-  carrier itself (`PMConstants.GenerationWeak.weak_carrier_is_vector`, `weak_edge_false`), and it is
+  carrier itself (`PMFlavor.GenerationWeak.weak_carrier_is_vector`, `weak_edge_false`), and it is
   the in-cycle transfer (`TransferGraph.inCycle_iff`).
 * `node_entries`: the changes through classes `1` and `2` (`0 → 2` and `1 → 0`) need a spinor carrier
-  (`GenerationWeak.heavy_edges_spinor`), which only the reference node supplies (`TransferGraph`).
+  (`PMFlavor.GenerationWeak.heavy_edges_spinor`), which only the reference node supplies (`TransferGraph`).
 
 **The actual weak refresh.** `PMConstants.CarrierActions.weak` acts on packets `V ⊕ V`, both copies
 vector-class carriers (`V = Carrier 0`): it reverses the sign of every carrier in the reference's

@@ -215,3 +215,10 @@ number as the angle is an extra premise of this comparison; no existing CKM
 value changes. A physical three-state texture, its perturbation and a numerical
 bound on a nonzero up rotation remain open. Economy's determinant zero alone
 does not provide them (`TextureZero.arbitrary_basis_linear`).
+
+
+## Generation chain
+
+| This library supplies | Takes from below | Used above | If a result fails |
+| --- | --- | --- | --- |
+| Current/mixing rules and physical family assignment, including GenerationCurrent/GenerationWeak | GenerationKeys; EP identity; FC masses; PMAction generic identity/algebra | PMHadrons and later decay/mixing adapters | Check ExchangeConventions and the admitted current/basis. Do not redefine the key or infer family names from an index. |

@@ -1,3 +1,4 @@
+import PMSubstrate.GenerationKeys
 -- Lattice classification: rank divisibility, theta series, uniqueness of E8
 import PMSubstrate.Lattices
 import PMSubstrate.RankEight

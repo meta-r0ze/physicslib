@@ -421,7 +421,7 @@ def Key.theoremName : Key → String
   | .rydbergEV => "PMAtoms.rydbergEV_bounds"
   | .bohrRadius => "PMAtoms.bohrRadius_bounds"
   | .shell4 => "PMAtoms.shell_capacities"
-  | .generations => "PMElementaryParticles.EPSpine.generation_card"
+  | .generations => "PMSubstrate.Generation.card"
   | .downMeV => "PMElementaryParticles.QuarkMasses.down_value"
   | .strangeMeV => "PMElementaryParticles.QuarkMasses.strange_value"
   | .charmMeV => "PMElementaryParticles.QuarkMasses.charm_value"

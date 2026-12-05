@@ -34,6 +34,7 @@ packet stays in its coset and tracks the receiver ring under its own steps
 noncomputable section
 
 namespace PMElementaryParticles.EPSpine
+open PMSubstrate (Generation)
 
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSites
 open PMConstants.PacketGaugeActions
@@ -84,10 +85,7 @@ theorem backward_walk (z f : V) (hf : f ∈ clockAxisRoots) (h1 : clockReading f
 
 /-! ## Step 1: the program type -/
 
-/-- A generation: a nonzero glue key, one of the three glue cosets. -/
-abbrev Generation := {k : ZMod 2 × ZMod 2 // k ≠ 0}
-
-theorem generation_card : Fintype.card Generation = 3 := by decide
+/- A generation: a nonzero glue key, one of the three glue cosets. -/
 
 /-- An EP program on the node machinery. -/
 structure Program where

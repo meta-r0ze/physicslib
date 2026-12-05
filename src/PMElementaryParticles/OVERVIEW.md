@@ -35,7 +35,7 @@ premise or identification. O = open.
 | Colour | PMConstants `ReferenceAxis.axis_stabilizer` | D SU(3) stabilizer under carrier premises P |
 | Hypercharge | PMConstants `ReferenceAxis.bl_unique`, `CarrierRepresentation.charges_from_carriers` | D under carrier premises P |
 | Weak sign pair | PMConstants `CarrierActions.same_axis_iff` | D sign-pair moves. Continuous SU(2) P |
-| Generations | KA `GenerationClock` (three keys); `EPSpine.generation_card` | D: three keys. Key-to-family and key-to-tier maps O |
+| Generations | KA `GenerationClock` (three keys); `PMSubstrate.Generation.card` | D: three keys. Key-to-family and key-to-tier maps O |
 
 ## Catalogue
 
@@ -136,7 +136,7 @@ number from Map; retention from `Corrections`. Tau decays wait for tier 2.
 | `LeptonMasses`, `QuarkMasses` | Declared mass formulas | Imported by PMAtoms, PMHadrons, lifetimes |
 | PMSubstrate `SpeciesFootprints` | Declared footprints, sign grammar | Shared by the above |
 | `MassScaling` | Fifth-power mass scaling | `MuonRate`, `WeakMatching` |
-| KA `LightSpectrum`, `CarrierRatio`; `CriticalSpectrum` | Light-operator spectrum, carrier ratio, loop coefficient | Inputs for first-generation and carrier questions |
+| PMAction `LightSpectrum`, `CarrierRatio`; `PMFermionConstants.CriticalSpectrum` | Light-operator spectrum, carrier ratio, loop coefficient | Inputs for first-generation and carrier questions |
 
 These modules do not select physical spectra. They stay until the Tier Ladder
 replaces their importers.
@@ -156,3 +156,23 @@ Git keeps the former constructions. `NoGo` keeps counterexamples.
 | Flat generator cost minimization | Selects zero or no minimum | PMAction `GeneratorSelection` |
 
 See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for premises.
+
+
+## Generation chain
+
+| This library supplies | Takes from below | Used above | If a result fails |
+| --- | --- | --- | --- |
+| Catalogue generation identity and placed-channel/root tables; legacy comparisons stay separate | GenerationKeys; KA ClockAlignment/GenerationClock; PMAction.GenerationEncoding/Walls | FC MassHop and derived mass readings; PMFlavor family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
+
+
+### Legacy comparison ledgers retained in EP
+
+| Module | Why it stays | Interpretation |
+| --- | --- | --- |
+| TierLedger | Both v1/v2 source manifests; legacy declared tier sets | Declared comparison input, not a derived mass or physical family map |
+| LeptonMasses, QuarkMasses | Both manifests and e8p | Legacy ledger values and bounds, unchanged |
+| KoideSelection, KoideSplit | Both manifests | Conditional Koide premise; no generation dynamics selected |
+| SubstrateLedger | Both manifests | Legacy comparison ledger; not the FC generation mass mechanism |
+
+Derived generation mass readings live in PMFermionConstants. Catalogue identity,
+labels, stability and existing decay results remain here.

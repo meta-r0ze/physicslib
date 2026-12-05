@@ -35,7 +35,7 @@ theorem wall_reference_eigenstate (U : M) (hu : U * Uᴴ=1) (c s : ℝ)
   have hb := basis_unitary U hu c s h
   have hd : (basis U c s)ᴴ * PMAction.FlavourEvolution.hamiltonian (basis U c s) m * basis U c s =
       diagonal (fun j => (m j:ℂ)) := by
-    simp [PMAction.FlavourEvolution.hamiltonian,PMAction.LinkExpansion.genDiag, PMAction.LinkExpansion.genDiag, Matrix.mul_assoc,
+    simp [PMAction.FlavourEvolution.hamiltonian, Matrix.mul_assoc,
       ← Matrix.mul_assoc (basis U c s)ᴴ (basis U c s), mul_eq_one_comm.mp hb]
   have hh := PMAction.FlavourWallReduction.lift_eigenstate k δ _ (basis U c s)
     (mul_eq_one_comm.mp hb) hb m hd 1 v hv E he

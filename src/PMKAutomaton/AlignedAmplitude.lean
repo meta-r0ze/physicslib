@@ -106,7 +106,7 @@ theorem root_translate_key (z r : V) (hr : r ∈ spacetimeRoots) :
 
 /-- Generation conservation extends linearly, without selecting amplitudes. -/
 theorem stencil_preserves_generation {ι : Type*} [Fintype ι]
-    (A : V → Matrix ι ι ℂ) (ψ : V → ι → ℂ) (k : ZMod 2 × ZMod 2)
+    (A : V → Matrix ι ι ℂ) (ψ : V → ι → ℂ) (k : PMSubstrate.Glue)
     (hψ : ∀ z, glueKey z ≠ k → ψ z = 0) :
     ∀ z, glueKey z ≠ k → stencil A ψ z = 0 := by
   intro z hz

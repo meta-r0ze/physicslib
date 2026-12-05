@@ -71,19 +71,19 @@ namespace PMAction.LabelInsertion
 open GenerationLabel
 
 /-- **The class gap of a two-wall bilinear is the class sum**, zero exactly for equal classes. -/
-theorem bilinear_gap : ∀ b c : Glue, label b c = 0 ↔ b = c := by decide
+theorem bilinear_gap : ∀ b c : PMSubstrate.Glue, label b c = 0 ↔ b = c := by decide
 
 /-- **The label-`v` generation is the one without `v`.** For distinct nontrivial classes `b, c` and
 nontrivial `v`, `b + c = v` exactly when neither class is `v`. -/
-theorem label_is_reference_iff : ∀ b c v : Glue, b ≠ 0 → c ≠ 0 → v ≠ 0 → b ≠ c →
+theorem label_is_reference_iff : ∀ b c v : PMSubstrate.Glue, b ≠ 0 → c ≠ 0 → v ≠ 0 → b ≠ c →
     (label b c = v ↔ b ≠ v ∧ c ≠ v) := by decide
 
 /-- **The label-`v` generation mixes with each other generation through a class other than `v`.** -/
-theorem label_v_mixings_cross : ∀ v m' : Glue, v ≠ 0 → m' ≠ 0 → m' ≠ v → v + m' ≠ v := by decide
+theorem label_v_mixings_cross : ∀ v m' : PMSubstrate.Glue, v ≠ 0 → m' ≠ 0 → m' ≠ v → v + m' ≠ v := by decide
 
 /-- **Every other generation has one in-cycle mixing**: generation `m ≠ v` mixes with `m + v`
 through `v` itself. -/
-theorem other_has_in_cycle : ∀ m v : Glue, m ≠ 0 → v ≠ 0 → m ≠ v →
+theorem other_has_in_cycle : ∀ m v : PMSubstrate.Glue, m ≠ 0 → v ≠ 0 → m ≠ v →
     m + v ≠ 0 ∧ m + v ≠ m ∧ m + (m + v) = v := by decide
 
 /-- **The light block of a zero-diagonal link inverts to an off-diagonal block.** -/

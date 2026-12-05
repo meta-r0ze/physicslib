@@ -35,7 +35,7 @@ This module exports these names, and defines no new physical reading.
 * TauE8: `tauLifetimeE8`, `tauLifetimeE8_bounds`.
 * ProgramClasses: `classOf`, `visibleClasses`, `visibleClasses_card`, `visibleChannels`,
   `visible_channels_card`, `invisible_iff`.
-* EPSpine: `Generation`, `generation_card`, `Program`, `programs_card`, `singlet_no_program`.
+* EPSpine: `Program`, `programs_card`, `singlet_no_program`. Generation type/cardinality: PMSubstrate.Generation.
 * EPLabelGen: `spine_generations`.
 
 Tau lifetime APIs take their electronic branch, and where required muon time,
@@ -71,7 +71,7 @@ export PMElementaryParticles.TauE8 (tauLifetimeE8_bounds)
 export PMConstants.ProgramClasses
   (classOf visibleClasses visibleClasses_card visibleChannels visible_channels_card invisible_iff)
 export PMElementaryParticles.EPSpine
-  (Generation generation_card Program programs_card singlet_no_program)
+  (Program programs_card singlet_no_program)
 export PMElementaryParticles.EPLabelGen (spine_generations)
 
 end PMElementaryParticles.Values

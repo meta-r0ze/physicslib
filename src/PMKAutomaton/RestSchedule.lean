@@ -1,6 +1,6 @@
 import PMKAutomaton.FixedWalk
 import PMKAutomaton.TypedModes
-import PMKAutomaton.CarrierRatio
+import PMAction.CarrierRatio
 import PMSubstrate.ScheduleReconstruction
 import PMSubstrate.Channels
 import PersistenceMechanics.OperationalClock
@@ -170,15 +170,15 @@ theorem carrier_ratio_not_narrowed (counts : Kind → ℕ) (h : Fits counts)
   dsimp [t]
   rw [← Real.rpow_natCast,← Real.rpow_mul hrpos.le]
   norm_num
- obtain ⟨he,hn,hd,_⟩ := CarrierRatio.free_carrier_family t ht
+ obtain ⟨he,hn,hd,_⟩ := PMAction.CarrierRatio.free_carrier_family t ht
  exact ⟨t,ht.le,ht3,h,he,hn,hd⟩
 
 /-- The unchanged count profile also cannot select the forward reciprocal branch. -/
 theorem reciprocal_schedule (counts : Kind → ℕ) (h : Fits counts) (k t : ℝ) (ht : 0<t) :
  Fits counts ∧
- LightSpectrum.plusLarge k (1/t)/LightSpectrum.plusSmall k (1/t)=
- LightSpectrum.plusLarge k t/LightSpectrum.plusSmall k t :=
- ⟨h,CarrierRatio.reciprocal_spectrum_ratio k t ht⟩
+ PMAction.LightSpectrum.plusLarge k (1/t)/PMAction.LightSpectrum.plusSmall k (1/t)=
+ PMAction.LightSpectrum.plusLarge k t/PMAction.LightSpectrum.plusSmall k t :=
+ ⟨h,PMAction.CarrierRatio.reciprocal_spectrum_ratio k t ht⟩
 
 
 end PMKAutomaton.RestSchedule

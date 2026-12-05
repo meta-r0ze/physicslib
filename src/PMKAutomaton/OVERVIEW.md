@@ -251,7 +251,6 @@ mathematical comparisons, not physical premises.
 | `LinkCrossing`, `WallBridge` | `WallRest.directed_generator`, `WallChiralCurrent` | E8 coefficient map, seed-stabilizer obstruction |
 | `RestWorkload` | `GeneratorSelection.turnCost`, `RestPhaseBridge` | Receiver rules, return and marker workload |
 | `AlignedRootWalk`, `SpinRootFamily` | `AlignedWalk`, `RootLinkSymbol` | E8 roots, glue keys, orbits, seed transport |
-| `CriticalLoop` (re-export) | PMAction `CriticalLoop` | Nothing else |
 
 ## Retired
 
@@ -263,3 +262,14 @@ mathematical comparisons, not physical premises.
 | Light-spectrum carrier ratio as Margin radius | Wrong identification | EP `SectorStability` owns Margin |
 
 See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for premises.
+
+
+## Generation chain
+
+| This library supplies | Takes from below | Used above | If a result fails |
+| --- | --- | --- | --- |
+| Clock/key actions, aligned geometry, key-preserving walk and indexed mode placement | GenerationKeys; PMAction.GenerationEncoding/Walls; generic wall algebra | EP generation identity; FC MassHop; PMFlavor transport | Check GenerationClock/GenerationIndex, then the EP pairing bridge. A silent count is not a mass or family. |
+
+The former PMAction `LightSpectrum` and `CarrierRatio` sources are now generic
+PMAction algebra. `SharedFlip` is an FC mass-rate reading. KA keeps its
+geometry and clock instances, with imports from the canonical owners.

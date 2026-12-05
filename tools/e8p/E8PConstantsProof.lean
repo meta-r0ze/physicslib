@@ -171,7 +171,7 @@ def value : Key → ℝ
   | .rydbergEV => PMAtoms.rydbergEV
   | .bohrRadius => PMAtoms.bohrRadiusAngstrom
   | .shell4 => PMAtoms.shellCapacity 4
-  | .generations => (Fintype.card PMElementaryParticles.Values.Generation : ℝ)
+  | .generations => (Fintype.card PMSubstrate.Generation : ℝ)
 
 /-- Every runtime row is certified against the named current model definition. -/
 theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k ≤ ((bounds k).2 : ℝ) := by
@@ -373,7 +373,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     have h := PMAtoms.shell_capacities
     norm_num [bounds, value] at h ⊢
     exact ⟨h.2.2.2.le, h.2.2.2.le⟩
-  | generations => norm_num [bounds, value, PMElementaryParticles.Values.generation_card]
+  | generations => norm_num [bounds, value, PMSubstrate.Generation.card]
   | vud =>
     have h := PMFlavor.Values.vud_bounds
     norm_num [bounds, value] at h ⊢

@@ -45,12 +45,11 @@ def hopRoots (g : Fin 3) (s : Fin 2) : List V :=
   rootList.filter fun r => internalProjection r = channelE8Gen g (leptonR s) - channelE8Gen g (leptonL s)
 
 /-- EP's placed generation keys. -/
-def placedKey : Fin 3 → ZMod 2 × ZMod 2 := ![(0,1), (1,0), (1,1)]
 
 theorem hop_count : ∀ g s, (hopRoots g s).length = 8 := by decide +kernel
 
 /-- **The hop key is the generation key.** -/
-theorem hop_key : ∀ g s, ∀ r ∈ hopRoots g s, glueKey r = placedKey g := by decide +kernel
+theorem hop_key : ∀ g s, ∀ r ∈ hopRoots g s, glueKey r = (PMSubstrate.Generation.key g).val := by decide +kernel
 
 /-- Every hop root carries some left packet to a right packet. -/
 theorem hop_moves_packets : ∀ g s,

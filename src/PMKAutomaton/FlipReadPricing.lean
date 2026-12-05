@@ -1,4 +1,4 @@
-import PMKAutomaton.LightSpectrum
+import PMAction.LightSpectrum
 import PMKAutomaton.Machine.RefreshSchedule
 import PMConstants.VevEntry
 import PMConstants.ColourWallCrossing

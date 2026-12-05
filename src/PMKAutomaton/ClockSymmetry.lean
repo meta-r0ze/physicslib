@@ -163,7 +163,7 @@ def Gplus : Subgroup Weyl := fullGroup false
 
 def Gpm : Subgroup Weyl := fullGroup true
 
-private def keyHom : V →+ (ZMod 2 × ZMod 2) where
+private def keyHom : V →+ (PMSubstrate.Glue) where
   toFun := glueKey
   map_zero' := by decide +kernel
   map_add' := glueKey_add
@@ -260,7 +260,7 @@ theorem component_descent (w : Weyl) (hw : PreservesSectors w.val) (b : Bool) (z
     _ = _ := by simp [Fin.sum_univ_succ]
 
 /-- This is the induced linear map on the index-four quotient. -/
-def keyAction (w : Weyl) (k : ZMod 2 × ZMod 2) : ZMod 2 × ZMod 2 :=
+def keyAction (w : Weyl) (k : PMSubstrate.Glue) : PMSubstrate.Glue :=
   (k.1 + k.2) • glueKey (w.val (basis 0)) + k.1 • glueKey (w.val (basis 5))
 
 theorem keyAction_descent (w : Weyl) (hw : PreservesSectors w.val) (z : V) :
@@ -276,7 +276,7 @@ theorem keyAction_descent (w : Weyl) (hw : PreservesSectors w.val) (z : V) :
   · simpa [keyAction, Int.cast_add, hbit, smul_eq_mul] using h0.symm
   · simpa [keyAction, Int.cast_add, hbit, smul_eq_mul] using h1.symm
 
-def keyRepresentative (k : ZMod 2 × ZMod 2) : V :=
+def keyRepresentative (k : PMSubstrate.Glue) : V :=
   ((k.1 + k.2).val : ℤ) • basis 0 + (k.1.val : ℤ) • basis 5
 
 theorem representative_key : ∀ k, glueKey (keyRepresentative k) = k := by decide +kernel
@@ -289,7 +289,7 @@ theorem keyAction_one : ∀ k, keyAction 1 k = k := by
   rfl
 
 theorem keyAction_mul (w v : Weyl) (hw : PreservesSectors w.val)
-    (hv : PreservesSectors v.val) (k : ZMod 2 × ZMod 2) :
+    (hv : PreservesSectors v.val) (k : PMSubstrate.Glue) :
     keyAction (w*v) k = keyAction w (keyAction v k) := by
   have hcomp : PreservesSectors (w*v).val := by
     intro z; change w.val (v.val (sectorProjection z)) = _; rw [hv, hw]; rfl
@@ -297,7 +297,7 @@ theorem keyAction_mul (w v : Weyl) (hw : PreservesSectors w.val)
     keyAction_descent w hw]
   rfl
 
-def keyEquiv {reverse : Bool} (w : fullGroup reverse) : Equiv.Perm (ZMod 2 × ZMod 2) where
+def keyEquiv {reverse : Bool} (w : fullGroup reverse) : Equiv.Perm (PMSubstrate.Glue) where
   toFun := keyAction w.val
   invFun := keyAction w⁻¹.val
   left_inv := fun k => by
@@ -307,9 +307,8 @@ def keyEquiv {reverse : Bool} (w : fullGroup reverse) : Equiv.Perm (ZMod 2 × ZM
     rw [← keyAction_mul _ _ w.property.1 w⁻¹.property.1]
     simpa using keyAction_one k
 
-abbrev NonzeroKey := {k : ZMod 2 × ZMod 2 // k ≠ 0}
 
-def generationAction {reverse : Bool} (w : fullGroup reverse) : Equiv.Perm NonzeroKey where
+def generationAction {reverse : Bool} (w : fullGroup reverse) : Equiv.Perm PMSubstrate.Generation where
   toFun g := ⟨keyEquiv w g.val, fun h => g.property
     ((keyEquiv w).injective (h.trans (keyAction_zero w.val).symm))⟩
   invFun g := ⟨(keyEquiv w).symm g.val, fun h => g.property
@@ -325,18 +324,18 @@ theorem generationAction_mul {reverse : Bool} (w v : fullGroup reverse) :
   apply Equiv.ext; intro g; apply Subtype.ext
   exact keyAction_mul w.val v.val w.property.1 v.property.1 g.val
 
-def generationHom (reverse : Bool) : fullGroup reverse →* Equiv.Perm NonzeroKey where
+def generationHom (reverse : Bool) : fullGroup reverse →* Equiv.Perm PMSubstrate.Generation where
   toFun := generationAction
   map_one' := generationAction_one reverse
   map_mul' := generationAction_mul
 
 /-- The third key is fixed and the two spinor keys are exchanged. -/
-def spinorSwap : Equiv.Perm NonzeroKey where
+def spinorSwap : Equiv.Perm PMSubstrate.Generation where
   toFun g := ⟨(g.val.1, g.val.1 + g.val.2), by
-    have hn : ∀ k : ZMod 2 × ZMod 2, (k.1, k.1+k.2) = 0 ↔ k = 0 := by decide +kernel
+    have hn : ∀ k : PMSubstrate.Glue, (k.1, k.1+k.2) = 0 ↔ k = 0 := by decide +kernel
     exact fun h => g.property ((hn g.val).1 h)⟩
   invFun g := ⟨(g.val.1, g.val.1 + g.val.2), by
-    have hn : ∀ k : ZMod 2 × ZMod 2, (k.1, k.1+k.2) = 0 ↔ k = 0 := by decide +kernel
+    have hn : ∀ k : PMSubstrate.Glue, (k.1, k.1+k.2) = 0 ↔ k = 0 := by decide +kernel
     exact fun h => g.property ((hn g.val).1 h)⟩
   left_inv := by intro g; apply Subtype.ext; revert g; decide +kernel
   right_inv := by intro g; apply Subtype.ext; revert g; decide +kernel
@@ -351,17 +350,17 @@ theorem fixes_clock_key {reverse : Bool} (w : fullGroup reverse) :
   · rw [hw, neg_cu_key, cu_key]
 
 /-- A three-element permutation fixing the clock class has just two choices. -/
-theorem permutation_upper_bound : ∀ p : Equiv.Perm NonzeroKey,
+theorem permutation_upper_bound : ∀ p : Equiv.Perm PMSubstrate.Generation,
     p ⟨(0,1), by decide⟩ = ⟨(0,1), by decide⟩ → p = 1 ∨ p = spinorSwap := by
-  let k0 : NonzeroKey := ⟨(0,1), by decide⟩
-  let k1 : NonzeroKey := ⟨(1,0), by decide⟩
-  let k2 : NonzeroKey := ⟨(1,1), by decide⟩
+  let k0 : PMSubstrate.Generation := ⟨(0,1), by decide⟩
+  let k1 : PMSubstrate.Generation := ⟨(1,0), by decide⟩
+  let k2 : PMSubstrate.Generation := ⟨(1,1), by decide⟩
   have h01 : k1 ≠ k0 := by decide +kernel
   have h02 : k2 ≠ k0 := by decide +kernel
   have h12 : k1 ≠ k2 := by decide +kernel
-  have table : ∀ x y : NonzeroKey, x ≠ k0 → y ≠ k0 → x ≠ y →
+  have table : ∀ x y : PMSubstrate.Generation, x ≠ k0 → y ≠ k0 → x ≠ y →
       (x = k1 ∧ y = k2) ∨ (x = k2 ∧ y = k1) := by decide +kernel
-  have cases_table : ∀ x : NonzeroKey, x = k0 ∨ x = k1 ∨ x = k2 := by decide +kernel
+  have cases_table : ∀ x : PMSubstrate.Generation, x = k0 ∨ x = k1 ∨ x = k2 := by decide +kernel
   intro p hp
   have hx : p k1 ≠ k0 := fun h => h01 (p.injective (h.trans hp.symm))
   have hy : p k2 ≠ k0 := fun h => h02 (p.injective (h.trans hp.symm))
@@ -436,7 +435,7 @@ theorem swap_generation_check (reverse : Bool) : generationAction (swapElement r
 /-- Exhaustive induced group for BOTH intrinsic stabilizers, not merely the
 image of the displayed generators. -/
 theorem full_generation_image (reverse : Bool) :
-    ((generationHom reverse).range : Set (Equiv.Perm NonzeroKey)) = {1, spinorSwap} := by
+    ((generationHom reverse).range : Set (Equiv.Perm PMSubstrate.Generation)) = {1, spinorSwap} := by
   ext p
   constructor
   · rintro ⟨w, rfl⟩
@@ -482,7 +481,7 @@ theorem swap_orientations :
 def internalProjection (z : V) : V := (2 : ℤ) • z - sectorProjection z
 
 /-- The discriminant class read from a doubled internal weight. -/
-def internalClass (v : V) : ZMod 2 × ZMod 2 := ((v 2 : ZMod 2), (v 1 : ZMod 2))
+def internalClass (v : V) : PMSubstrate.Glue := ((v 2 : ZMod 2), (v 1 : ZMod 2))
 
 /-- Explicit diagonal glue: the two factor discriminants have the same key.
 This also proves that equal internal projections have equal E8 glue keys. -/

@@ -30,12 +30,12 @@ def referenceOmittedExchange : Equiv.Perm (Fin 3) := Equiv.swap 1 2
 
 /-- This equivalence packages the existing certified map, without a second placement rule. -/
 def indexTransport : Fin 3 ≃ Fin 3 where
-  toFun := TrialityWalk.placedOmittedIndex
+  toFun := PMSubstrate.Generation.omittedIndex
   invFun g := g+1
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-def keyOfOmitted (o : Fin 3) := (GluedExcursions.generationAt (indexTransport.symm o)).val
+def keyOfOmitted (o : Fin 3) := (PMSubstrate.Generation.key (indexTransport.symm o)).val
 
 theorem omitted_key_table : keyOfOmitted 0=(1,0) ∧ keyOfOmitted 1=(1,1) ∧
     keyOfOmitted 2=(0,1) := by decide +kernel

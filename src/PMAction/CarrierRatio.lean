@@ -1,4 +1,4 @@
-import PMKAutomaton.LightSpectrum
+import PMAction.LightSpectrum
 import PMAction.PairedRootFlip
 
 /-!
@@ -20,7 +20,7 @@ word and a two-root-reflection word implement the same internal coordinate swap.
 Their lengths are certificates in different generating sets, not minimum prices.
 -/
 noncomputable section
-namespace PMKAutomaton.CarrierRatio
+namespace PMAction.CarrierRatio
 open Matrix PMAction PMAction.CarrierEvents LightSpectrum
 
 /-- Economy fixes the magnitude ratio; it does not fix the phase of K. -/
@@ -113,4 +113,4 @@ theorem equal_leg_ratios (a : ℝ) (ha : 0<a) :
  (1:ℝ)/(a/2)=2/a ∧ (1:ℝ)/(a/3)=3/a := by
  constructor <;> field_simp
 
-end PMKAutomaton.CarrierRatio
+end PMAction.CarrierRatio

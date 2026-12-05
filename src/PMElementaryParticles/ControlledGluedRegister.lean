@@ -1,3 +1,4 @@
+import PMAction.GenerationWalls
 import PMKAutomaton.Interface
 import PMElementaryParticles.ProtocolInventory
 import PMConstants.ChannelOccupancy
@@ -122,8 +123,9 @@ theorem frame_injective : ∀ (x : Fin 3) (a b : Fin 8), frame x a = frame x b �
 theorem frame_class_unique : ∀ (x y : Fin 3) (a b : Fin 8),
     frame x a = frame y b → x = y := by decide +kernel
 
-/-- Wall F is active, wall T is static. -/
-def wallClass (g : Fin 3) (b : Bool) : Fin 3 := if b then g - 1 else g + 1
+/-- The EP wall/class readout is the canonical incidence chart with its
+arguments transposed. Its existing active/static convention is unchanged. -/
+def wallClass (g : Fin 3) (b : Bool) : Fin 3 := PMAction.GenerationWalls.omitted b g
 
 theorem wallClass_injective : ∀ g : Fin 3, Function.Injective (wallClass g) := by
   decide +kernel
@@ -270,7 +272,7 @@ theorem crossing_encode (g : Fin 3) (c : Channels) (amp : Fin 8) (hc : active c 
     crossing (encode g c amp) = encode g (opposite c) amp := by
   have hop : active (opposite c) = true := by rw [opposite_active, hc]; rfl
   have hx : g + 1 + 1 = g - 1 := by revert g; decide +kernel
-  simp [encode, place, crossing, hc, hop, wallClass, opposite_label, frame_succ, hx]
+  simp [encode, place, crossing, hc, hop, wallClass, PMAction.GenerationWalls.omitted, opposite_label, frame_succ, hx]
 
 theorem runCrossing_encode (g : Fin 3) (c : Channels) (amp : Fin 8)
     (hc : active c = false) :

@@ -1,5 +1,4 @@
 import PMAction.NodeAmplitude
-import PMAction.GenerationCurrent
 
 /-!
 # The other wall must be detuned
@@ -13,7 +12,7 @@ Wilson point (`δ_O = 0`, no departure from `r = 1`, `PMAction.ZeroModeCoupling`
   `|a_{h+1} c_h|`.
 * Bookkeeping: row `g` carries `κ_R(e g)`; the shift's entry at `(h + 1, h)` is the other wall's
   single-wall move between generations `h` and `h + 1`, of class `e h` (glue arithmetic,
-  `PMAction.DetunedWire.single_wall_class`). `PMAction.DetunedWire` states this as a definition.
+  `PMFermionConstants.GenerationDiagonal.single_wall_class`). `PMAction.DetunedWire` states this as a definition.
 * With the swap × exchange symmetry (`κ_O(v) = κ_R(v) = K`, `κ_O(s) = κ_R(c)`, `κ_O(c) = κ_R(s)`,
   `|κ_R(s)| = |κ_R(c)| = k`) the shift is `(K, κ_R(c), κ_R(s))` and `undetuned_operator` gives entries
   `κ_R(s) K`, `κ_R(c)²`, `K κ_R(s)`: masses `(kK, k², kK)`.

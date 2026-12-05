@@ -54,9 +54,9 @@ theorem mem_allowedFinals (n : ℕ) (p : Object) (final : Fin n → Object) :
 
 def photon : Object := .inr (.inl 0)
 def zDirection : Object := .inr (.inl 1)
-def chargedLepton (g : EPSpine.Generation) (anti : Bool := false) : Object :=
+def chargedLepton (g : PMSubstrate.Generation) (anti : Bool := false) : Object :=
   .inl (anti,g,.inr (.inr (.inl 1)))
-def neutrino (g : EPSpine.Generation) (anti : Bool := false) : Object :=
+def neutrino (g : PMSubstrate.Generation) (anti : Bool := false) : Object :=
   .inl (anti,g,.inr (.inr (.inl 0)))
 
 theorem photon_neutral : ∀ f, readLabel f photon=0 := by decide +kernel +revert
@@ -70,16 +70,16 @@ theorem append_photons (p : Object) (final : List Object) (h : Allowed p final) 
   · simpa [matterNumber,photon] using hp
 
 /-- No flavour ordering is used: this is a necessary-label template only. -/
-theorem leptonic_template (g h : EPSpine.Generation) :
+theorem leptonic_template (g h : PMSubstrate.Generation) :
     Allowed (chargedLepton g) [chargedLepton h,neutrino g,neutrino h true] := by
   decide +kernel +revert
 
 /-- Q/B/L alone do not suppress inter-generation radiative transitions. -/
-theorem radiative_template (g h : EPSpine.Generation) :
+theorem radiative_template (g h : PMSubstrate.Generation) :
     Allowed (chargedLepton g) [chargedLepton h,photon] := by decide +kernel +revert
 
 /-- The neutral gauge directions permit a conjugate charged-lepton pair by labels. -/
-theorem neutral_pair (g : EPSpine.Generation) :
+theorem neutral_pair (g : PMSubstrate.Generation) :
     Allowed zDirection [chargedLepton g,chargedLepton g true] := by decide +kernel +revert
 
 theorem lepton_flipWeak : ∀ c : Channels,
@@ -95,7 +95,7 @@ theorem weak_not_electric :
 
 /-- A lightest single entry in an exact Q/B/L sector can have a lighter two-body final state.
 This rational toy energy is a logical counterexample, not a physical energy assignment. -/
-theorem single_sector_minimum_insufficient (g : EPSpine.Generation) :
+theorem single_sector_minimum_insufficient (g : PMSubstrate.Generation) :
     let p := chargedLepton g
     let energy : Object → ℚ := fun o => if labels o=labels p then 3 else 1
     (∀ o, labels o=labels p → energy p ≤ energy o) ∧

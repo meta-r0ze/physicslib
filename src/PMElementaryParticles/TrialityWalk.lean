@@ -89,7 +89,7 @@ theorem reference_class_fixes_generations {reverse : Bool} (w : fullGroup revers
       rw [← diagonal_glue, referenceLift_correct]
     rw [hk, href, internal_classes.2.2.1] at ha
     have he := congrArg Subtype.val
-      (Equiv.congr_fun h (⟨(1,0), by decide⟩ : NonzeroKey))
+      (Equiv.congr_fun h (⟨(1,0), by decide⟩ : PMSubstrate.Generation))
     change keyAction w.val (1,0) = (1,1) at he
     rw [he] at ha
     exact False.elim (by simp at ha)
@@ -105,14 +105,14 @@ theorem reference_ray_fixes_generations {reverse : Bool} (w : fullGroup reverse)
 
 /-- The reference class itself distinguishes the raw spinor-key pair. -/
 theorem reference_distinguishes_pair :
-    (GluedExcursions.generationAt 1).val = internalClass referenceWeight ∧
-    (GluedExcursions.generationAt 2).val ≠ internalClass referenceWeight := by
+    (PMSubstrate.Generation.key 1).val = internalClass referenceWeight ∧
+    (PMSubstrate.Generation.key 2).val ≠ internalClass referenceWeight := by
   decide +kernel
 
 theorem key_index_table :
-    (GluedExcursions.generationAt 0).val = (0,1) ∧
-    (GluedExcursions.generationAt 1).val = (1,0) ∧
-    (GluedExcursions.generationAt 2).val = (1,1) ∧
+    (PMSubstrate.Generation.key 0).val = (0,1) ∧
+    (PMSubstrate.Generation.key 1).val = (1,0) ∧
+    (PMSubstrate.Generation.key 2).val = (1,1) ∧
     (∀ g : Fin 3, FullGenerationOrbits.swapIndex g = Equiv.swap 1 2 g) := by
   decide +kernel
 
@@ -132,35 +132,34 @@ theorem placed_class_table :
     placedCarrierClasses 2 = {1,3} := by decide +kernel
 
 /-- The omitted native class read from that table, not a particle assignment. -/
-def placedOmittedIndex (g : Fin 3) : Fin 3 := g - 1
 
 theorem placed_omission : ∀ g : Fin 3,
-    (GenerationEncoding.occupiedClasses (placedOmittedIndex g)).image classLabel =
+    (GenerationEncoding.occupiedClasses (PMSubstrate.Generation.omittedIndex g)).image classLabel =
       placedCarrierClasses g := by decide +kernel
 
 /-- The class-content map is forced by the placed sets, not a row-name choice. -/
 theorem placed_omission_unique : ∀ g o : Fin 3,
     (GenerationEncoding.occupiedClasses o).image classLabel = placedCarrierClasses g ↔
-      o = placedOmittedIndex g := by decide +kernel
+      o = PMSubstrate.Generation.omittedIndex g := by decide +kernel
 
 theorem placed_omission_table :
-    placedOmittedIndex 0 = 2 ∧ placedOmittedIndex 1 = 0 ∧ placedOmittedIndex 2 = 1 := by
+    PMSubstrate.Generation.omittedIndex 0 = 2 ∧ PMSubstrate.Generation.omittedIndex 1 = 0 ∧ PMSubstrate.Generation.omittedIndex 2 = 1 := by
   decide +kernel
 
 /-- The raw clock exchange fixes native omitted class 2, not class 0. -/
 theorem clock_exchange_transport : ∀ g : Fin 3,
-    placedOmittedIndex (FullGenerationOrbits.swapIndex g) =
-      Equiv.swap 0 1 (placedOmittedIndex g) := by decide +kernel
+    PMSubstrate.Generation.omittedIndex (FullGenerationOrbits.swapIndex g) =
+      Equiv.swap 0 1 (PMSubstrate.Generation.omittedIndex g) := by decide +kernel
 
 /-- The omitted-class exchange used by the flavour reference pulls back to 0 with 2. -/
 theorem reference_exchange_transport : ∀ g : Fin 3,
-    placedOmittedIndex (Equiv.swap 0 2 g) =
-      Equiv.swap 1 2 (placedOmittedIndex g) := by decide +kernel
+    PMSubstrate.Generation.omittedIndex (Equiv.swap 0 2 g) =
+      Equiv.swap 1 2 (PMSubstrate.Generation.omittedIndex g) := by decide +kernel
 
 /-- The full scalar clock reading already distinguishes the two spinor keys.
 Negating the time reading does not change silence. This is not a turn rate. -/
 theorem silent_root_counts : ∀ g : Fin 3,
-    ((rootsOfKey (GluedExcursions.generationAt g).val).filter
+    ((rootsOfKey (PMSubstrate.Generation.key g).val).filter
       fun r => clockReading r = 0).length = (![2,8,0] : Fin 3 → ℕ) g := by
   decide +kernel
 

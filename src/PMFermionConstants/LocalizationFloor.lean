@@ -25,8 +25,8 @@ open PMSubstrate.ImpedanceTerms PersistencePremises.CausalCones SectorCurrency
 
 /-- [Named generation-to-cone FLOOR] Requires the open occupied-sector and
 family ordering map. A reference/key bijection alone does not supply it. -/
-def GenerationSharesCone {R : Type*} (generation : R → EPSpine.Generation)
- (generationTier : EPSpine.Generation → Tier) (mass : R → ℝ) (regulationProvision : R → Tier → ℝ) : Prop :=
+def GenerationSharesCone {R : Type*} (generation : R → PMSubstrate.Generation)
+ (generationTier : PMSubstrate.Generation → Tier) (mass : R → ℝ) (regulationProvision : R → Tier → ℝ) : Prop :=
  ∀ r,regulationProvision r (generationTier (generation r))≤mass r
 
 theorem equality_incompatible_with_zero_reserve {P reserve y s l M B floor : ℝ}
@@ -89,7 +89,7 @@ theorem calibrated_budget_above_area {B : ℝ} (h : LinkEventBudget B causalCoup
 /-- No comparison with a particle mass: this concerns ANY colour record
 mapped to the third generation's area cone, conditional on saturation. -/
 theorem saturated_third_colour_above_floor {R : Type*} {shape : Shape}
- (generation : R → EPSpine.Generation) (generationTier : EPSpine.Generation → Tier)
+ (generation : R → PMSubstrate.Generation) (generationTier : PMSubstrate.Generation → Tier)
  (mass : R → ℝ) (reg : R → Fin D → Tier → Finset Event)
  (hLocal : ∀ r,LocalizationByBoundary shape none (fun _ => 0) (reg r))
  (hFloor : GenerationSharesCone generation generationTier mass (fun r n => (provision univ (reg r) n:ℝ)))

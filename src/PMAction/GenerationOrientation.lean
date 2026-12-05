@@ -33,29 +33,29 @@ namespace PMAction.GenerationOrientation
 open PMAction.GenerationSector
 
 /-- An identification of `Fin 3` with the three nontrivial glue classes. -/
-def Good (e : Fin 3 → Glue) : Prop :=
+def Good (e : Fin 3 → PMSubstrate.Glue) : Prop :=
   e 0 ≠ 0 ∧ e 1 ≠ 0 ∧ e 2 ≠ 0 ∧ e 0 ≠ e 1 ∧ e 0 ≠ e 2 ∧ e 1 ≠ e 2
 
-instance (e : Fin 3 → Glue) : Decidable (Good e) := by unfold Good; infer_instance
+instance (e : Fin 3 → PMSubstrate.Glue) : Decidable (Good e) := by unfold Good; infer_instance
 
 /-- The classes `side` puts on the two walls of generation `g`. -/
 theorem side_classes : ∀ g : Fin 3,
     GenerationWalls.side g (g + 1) = true ∧ GenerationWalls.side g (g - 1) = false := by decide
 
 /-- **`GenerationWalls`' generation `g` is a generation state.** -/
-theorem type_is_gen : ∀ e : Fin 3 → Glue, Good e → ∀ g : Fin 3, IsGen (e (g + 1)) (e (g - 1)) := by
+theorem type_is_gen : ∀ e : Fin 3 → PMSubstrate.Glue, Good e → ∀ g : Fin 3, IsGen (e (g + 1)) (e (g - 1)) := by
   decide +kernel
 
 /-- **Its label is `e g`**: the two indices agree. -/
-theorem type_label : ∀ e : Fin 3 → Glue, Good e → ∀ g : Fin 3, e (g + 1) + e (g - 1) = e g := by
+theorem type_label : ∀ e : Fin 3 → PMSubstrate.Glue, Good e → ∀ g : Fin 3, e (g + 1) + e (g - 1) = e g := by
   decide +kernel
 
 /-- **`side` picks one orientation per label**: no type is the reversal of another. -/
-theorem orientation_split : ∀ e : Fin 3 → Glue, Good e → ∀ g h : Fin 3,
+theorem orientation_split : ∀ e : Fin 3 → PMSubstrate.Glue, Good e → ∀ g h : Fin 3,
     (e (h + 1), e (h - 1)) ≠ (e (g - 1), e (g + 1)) := by decide +kernel
 
 /-- **Swapping the walls of a whole generation keeps its label.** -/
-theorem swap_keeps_label : ∀ e : Fin 3 → Glue, Good e → ∀ g : Fin 3,
+theorem swap_keeps_label : ∀ e : Fin 3 → PMSubstrate.Glue, Good e → ∀ g : Fin 3,
     e (g - 1) + e (g + 1) = e g := by decide +kernel
 
 /-- **The swapped type leaves the convention**: its wall-`true` class `e (g − 1)` belongs to
@@ -69,7 +69,7 @@ theorem swap_leaves_convention : ∀ g : Fin 3,
 (classes `e g`, `e (g + 1)`) goes to type `g + 1` (classes `e (g − 1)`, `e g`): wall `true` changes by
 `e g + e (g − 1) = e (g + 1)`, wall `false` by `e (g + 1) + e g = e (g − 1)`, both nontrivial and
 unequal. -/
-theorem single_crossing_unequal : ∀ e : Fin 3 → Glue, Good e → ∀ g : Fin 3,
+theorem single_crossing_unequal : ∀ e : Fin 3 → PMSubstrate.Glue, Good e → ∀ g : Fin 3,
     e g + e (g - 1) ≠ 0 ∧ e (g + 1) + e g ≠ 0 ∧ e g + e (g - 1) ≠ e (g + 1) + e g := by decide +kernel
 
 end PMAction.GenerationOrientation

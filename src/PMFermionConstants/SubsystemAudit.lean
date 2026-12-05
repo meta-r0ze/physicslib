@@ -57,7 +57,7 @@ theorem bottom_floor_cannot_recreate_old_layer {layer : Finset Coordinate}
  TierTwoGap.old_layer_cannot_be_disjoint_A h ownership
 
 /-- The shared-cone predicate cannot choose the tier map or supply equality. -/
-theorem floor_does_not_select_generation_tier (g : EPSpine.Generation) :
+theorem floor_does_not_select_generation_tier (g : PMSubstrate.Generation) :
  Localization.GenerationSharesCone (fun _ : Unit => g) (fun _ => 0) (fun _ => 0) (fun _ _ => 0) ∧
  Localization.GenerationSharesCone (fun _ : Unit => g) (fun _ => 2) (fun _ => 0) (fun _ _ => 0) ∧
  (0 : Localization.Tier)≠2 := by

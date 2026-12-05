@@ -9,7 +9,7 @@ import tempfile
 
 
 def compose(repo):
-    paths = ['src/PMKAutomaton/LightSpectrum.lean', 'src/PMKAutomaton/Values.lean',
+    paths = ['src/PMAction/LightSpectrum.lean', 'src/PMKAutomaton/Values.lean',
              'tools/diagnostics/light_spectrum/LightSpectrumInput.lean']
     sources = {p: (repo/p).read_text() for p in paths}
     marker = '/-- Computable one-type invariants for comparison tools.'

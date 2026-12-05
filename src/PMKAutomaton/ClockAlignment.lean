@@ -1,3 +1,4 @@
+import PMSubstrate.GenerationKeys
 import PMKAutomaton.Machine.ClockRing
 
 /-!
@@ -81,7 +82,7 @@ theorem internalRoots_not_silent : ∀ r ∈ internalRoots, clockReading r ≠ 0
   decide +kernel
 
 /-- The `D4` glue key: the two parity invariants of the four-root system. -/
-def glueKey (r : V) : ZMod 2 × ZMod 2 :=
+def glueKey (r : V) : PMSubstrate.Glue :=
   (((PMSubstrate.Lattices.pairing r a + PMSubstrate.Lattices.pairing r c : ℤ) : ZMod 2),
     ((PMSubstrate.Lattices.pairing r a + PMSubstrate.Lattices.pairing r beta : ℤ) : ZMod 2))
 
@@ -131,7 +132,7 @@ theorem clockAxisRoots_counts :
   decide +kernel
 
 /-- The roots of a fixed nonzero glue class. -/
-def rootsOfKey (k : ZMod 2 × ZMod 2) : List V :=
+def rootsOfKey (k : PMSubstrate.Glue) : List V :=
   rootList.filter fun r => glueKey r = k
 
 theorem vectorRoots_length : (rootsOfKey (0, 1)).length = 64 := by decide +kernel

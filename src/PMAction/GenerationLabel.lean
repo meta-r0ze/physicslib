@@ -1,3 +1,4 @@
+import PMSubstrate.GenerationKeys
 import Mathlib.Algebra.CharP.Two
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
@@ -47,33 +48,32 @@ the reference-free generation is the weakly mixed one. The CKM forms follow that
 
 namespace PMAction.GenerationLabel
 
-/-- The glue group `D₄*/D₄`. -/
-abbrev Glue := ZMod 2 × ZMod 2
+/- The glue group `D₄*/D₄`. -/
 
 /-- The generation label of a two-wall state: the class it omits. -/
-def label (b c : Glue) : Glue := b + c
+def label (b c : PMSubstrate.Glue) : PMSubstrate.Glue := b + c
 
-lemma add_self (a : Glue) : a + a = 0 := by
+lemma add_self (a : PMSubstrate.Glue) : a + a = 0 := by
   ext <;> simp [CharTwo.add_self_eq_zero]
 
 /-- **Root moves conserve the generation label.** -/
-theorem root_move_conserves (b c a : Glue) : label (b + a) (c + a) = label b c := by
+theorem root_move_conserves (b c a : PMSubstrate.Glue) : label (b + a) (c + a) = label b c := by
   unfold label
   rw [show b + a + (c + a) = b + c + (a + a) by abel, add_self, add_zero]
 
 /-- **A single-wall shift moves the label by its class.** -/
-theorem single_wall_shift (b c a : Glue) : label (b + a) c = label b c + a := by
+theorem single_wall_shift (b c a : PMSubstrate.Glue) : label (b + a) c = label b c + a := by
   unfold label; abel
 
 /-- **The class a transition needs.** -/
-theorem transition_class (b c m' : Glue) :
+theorem transition_class (b c m' : PMSubstrate.Glue) :
     label (b + (label b c + m')) c = m' := by
   unfold label
   rw [show b + (b + c + m') + c = (b + b) + (c + c) + m' by abel, add_self, add_self]
   simp
 
 /-- Two distinct nontrivial classes sum to the third. -/
-theorem third_class : ∀ m m' : Glue, m ≠ 0 → m' ≠ 0 → m ≠ m' →
+theorem third_class : ∀ m m' : PMSubstrate.Glue, m ≠ 0 → m' ≠ 0 → m ≠ m' →
     m + m' ≠ 0 ∧ m + m' ≠ m ∧ m + m' ≠ m' := by
   decide
 

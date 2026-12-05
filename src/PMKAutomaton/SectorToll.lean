@@ -103,7 +103,7 @@ theorem two_leg_readings (s t : ℝ) (hs : s^2=causalCoupling) (ht : t^2=causalC
  · simp [CommonResponse.responseCost]
 
 /-- Reference-wall incidence only; it does not count primitive passages. -/
-theorem reference_routing (r a : GenerationLabel.Glue) (hr : r≠0) (ha : a≠0) :
+theorem reference_routing (r a : PMSubstrate.Glue) (hr : r≠0) (ha : a≠0) :
     ReferenceRouting.Direct r a ↔ a=r := NodeCarriers.reference_class_direct r a hr ha
 
 /-- No-read bypass metadata is not calibrated by a node-current law. Even

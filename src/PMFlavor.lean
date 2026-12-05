@@ -1,3 +1,5 @@
+import PMFlavor.GenerationCurrent
+import PMFlavor.GenerationWeak
 import PMFlavor.ExchangeConventions
 import PMFlavor.Mixing
 import PMFlavor.CKM

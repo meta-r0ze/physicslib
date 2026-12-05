@@ -43,9 +43,8 @@ import PMKAutomaton.GenerationIndex
 import PMKAutomaton.FixedWalk
 import PMKAutomaton.SectorCharge
 import PMKAutomaton.TypedModes
-import PMKAutomaton.SharedFlip
-import PMKAutomaton.LightSpectrum
-import PMKAutomaton.CarrierRatio
+import PMAction.LightSpectrum
+import PMAction.CarrierRatio
 import PMKAutomaton.RestSchedule
 import PMKAutomaton.SubstrateSchedule
 import PMKAutomaton.FlipReadPricing
@@ -54,6 +53,5 @@ import PMKAutomaton.SectorPillars
 import PMKAutomaton.ColourMap
 import PMKAutomaton.SectorPillarsCPG
 import PMKAutomaton.SectorToll
-import PMAction.CriticalLoop
 
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/

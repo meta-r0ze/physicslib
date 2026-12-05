@@ -12,7 +12,7 @@ response contract attached to each aligned generation key. We therefore
 leave the three physical disturbance rates undefined. No new action of a
 reference, VEV value, clock vector or carrier-class index on those keys is
 introduced here. In particular, carrier class c : Fin 3 is not identified
-with `GenerationClock.key c`.
+with `PMSubstrate.Generation.key c`.
 
 The native reference protocol has a fixed common field, but also a moving
 one-carrier configuration. Adding its stationary field creates no extra
@@ -102,70 +102,70 @@ theorem odd_loader_changes (c : Fin 3) (wall record : Bool) :
  · exact OddReferenceSource.record_modes_distinct c wall
 
 /-- A filter on the existing root word, not a supplied disturbance process. -/
-def rootKeyChanges (k : NonzeroKey) : ℕ :=
+def rootKeyChanges (k : PMSubstrate.Generation) : ℕ :=
   (AlignedRootWalk.order.filter fun r => glueKey r.val + k.val ≠ k.val).length
 
 private theorem root_key_zero (r : AlignedRootWalk.Root) : glueKey r.val = 0 :=
   sector_root_keys.1 r.val (List.mem_toFinset.mp r.property)
 
-theorem root_key_changes_zero (k : NonzeroKey) : rootKeyChanges k = 0 := by
+theorem root_key_changes_zero (k : PMSubstrate.Generation) : rootKeyChanges k = 0 := by
   simp [rootKeyChanges, root_key_zero]
 
 /-- The same transfer diagnostic, split by its existing clock-reading tags.
 Update increments and nonzero-key root addresses are different inventories. -/
-def rootTransferHistogram (k : NonzeroKey) (t : ZMod 43) : ℕ :=
+def rootTransferHistogram (k : PMSubstrate.Generation) (t : ZMod 43) : ℕ :=
   (AlignedRootWalk.order.filter fun r =>
     glueKey r.val + k.val ≠ k.val ∧ clockReading r.val = t).length
 
-theorem root_transfer_histogram_zero (k : NonzeroKey) (t : ZMod 43) :
+theorem root_transfer_histogram_zero (k : PMSubstrate.Generation) (t : ZMod 43) :
     rootTransferHistogram k t = 0 := by
   simp [rootTransferHistogram, root_key_zero]
 
 /-- Every reading-tagged transfer subtotal is zero. The geometric root
 histograms are nonzero and cannot be identified with these event counts. -/
 theorem transfer_histogram_disagrees : ∀ i : Fin 3,
-    (rootTransferHistogram (GenerationClock.key i) 1,
-      rootTransferHistogram (GenerationClock.key i) (-1),
-      rootTransferHistogram (GenerationClock.key i) 0) ≠
-    (GenerationClock.histogram (GenerationClock.key i) 1,
-      GenerationClock.histogram (GenerationClock.key i) (-1),
-      GenerationClock.histogram (GenerationClock.key i) 0) := by
+    (rootTransferHistogram (PMSubstrate.Generation.key i) 1,
+      rootTransferHistogram (PMSubstrate.Generation.key i) (-1),
+      rootTransferHistogram (PMSubstrate.Generation.key i) 0) ≠
+    (GenerationClock.histogram (PMSubstrate.Generation.key i) 1,
+      GenerationClock.histogram (PMSubstrate.Generation.key i) (-1),
+      GenerationClock.histogram (PMSubstrate.Generation.key i) 0) := by
   intro i
   simp only [root_transfer_histogram_zero]
   rw [GenerationClock.histogram_table]
   fin_cases i <;> decide +kernel
 
 /-- Zero transfers per word remain zero under any supplied number of repetitions. -/
-theorem repeated_root_key_changes_zero (n : ℕ) (k : NonzeroKey) :
+theorem repeated_root_key_changes_zero (n : ℕ) (k : PMSubstrate.Generation) :
     n*rootKeyChanges k = 0 := by rw [root_key_changes_zero, mul_zero]
 
 /-- In particular there are zero key transfers over Delta ticks, not a derived lambda. -/
 theorem root_refresh_table : ∀ i : Fin 3,
-    PMSubstrate.E8Values.Delta * rootKeyChanges (GenerationClock.key i) = 0 := by
+    PMSubstrate.E8Values.Delta * rootKeyChanges (PMSubstrate.Generation.key i) = 0 := by
   intro i
   exact repeated_root_key_changes_zero _ _
 
 /-- Count only the already defined induced key action of a supplied symmetry word. -/
-def symmetryKeyChanges {N : ℕ} (events : Fin N → Gplus) (k : NonzeroKey) : ℕ :=
+def symmetryKeyChanges {N : ℕ} (events : Fin N → Gplus) (k : PMSubstrate.Generation) : ℕ :=
   (Finset.univ.filter fun t => generationAction (events t) k ≠ k).card
 
 theorem reading_key_changes_zero {N : ℕ} (events : Fin N → GenerationClock.readingGroup)
-    (k : NonzeroKey) : symmetryKeyChanges (fun t => (events t).val) k = 0 := by
+    (k : PMSubstrate.Generation) : symmetryKeyChanges (fun t => (events t).val) k = 0 := by
   have he : ∀ t, generationAction (events t).val = 1 := fun t =>
     GenerationClock.reading_fixes_keys (events t).val (events t).property
   simp [symmetryKeyChanges, he]
 
 /-- cu alone does not distinguish the two other key-change counts. -/
 theorem cu_key_change_table {N : ℕ} (events : Fin N → Gplus) :
-    symmetryKeyChanges events (GenerationClock.key 0) = 0 ∧
-    symmetryKeyChanges events (GenerationClock.key 1) =
-      symmetryKeyChanges events (GenerationClock.key 2) := by
+    symmetryKeyChanges events (PMSubstrate.Generation.key 0) = 0 ∧
+    symmetryKeyChanges events (PMSubstrate.Generation.key 1) =
+      symmetryKeyChanges events (PMSubstrate.Generation.key 2) := by
   constructor
-  · have he : ∀ t, generationAction (events t) (GenerationClock.key 0) = GenerationClock.key 0 :=
+  · have he : ∀ t, generationAction (events t) (PMSubstrate.Generation.key 0) = PMSubstrate.Generation.key 0 :=
       fun t => fixes_clock_key (events t)
     simp [symmetryKeyChanges, he]
-  · have he : ∀ t, (generationAction (events t) (GenerationClock.key 1) ≠ GenerationClock.key 1) ↔
-        (generationAction (events t) (GenerationClock.key 2) ≠ GenerationClock.key 2) := by
+  · have he : ∀ t, (generationAction (events t) (PMSubstrate.Generation.key 1) ≠ PMSubstrate.Generation.key 1) ↔
+        (generationAction (events t) (PMSubstrate.Generation.key 2) ≠ PMSubstrate.Generation.key 2) := by
       intro t
       rcases generation_image_upper_bound (events t) with h | h <;> rw [h] <;> decide +kernel
     unfold symmetryKeyChanges
@@ -175,16 +175,16 @@ theorem cu_key_change_table {N : ℕ} (events : Fin N → Gplus) :
 
 /-- Zero transfer counts match the silent histogram only at the third key. -/
 theorem silent_count_agreement : ∀ i : Fin 3,
-    (rootKeyChanges (GenerationClock.key i) = GenerationClock.histogram (GenerationClock.key i) 0) ↔ i = 2 := by
+    (rootKeyChanges (PMSubstrate.Generation.key i) = GenerationClock.histogram (PMSubstrate.Generation.key i) 0) ↔ i = 2 := by
   intro i
   rw [root_key_changes_zero, GenerationClock.silent_table]
   fin_cases i <;> norm_num
 
 /-- The zero diagnostic cannot encode the full-reading histogram separation. -/
 theorem zero_counts_do_not_separate :
-    rootKeyChanges (GenerationClock.key 0) = rootKeyChanges (GenerationClock.key 1) ∧
-    GenerationClock.histogram (GenerationClock.key 0) 0 ≠
-      GenerationClock.histogram (GenerationClock.key 1) 0 := by
+    rootKeyChanges (PMSubstrate.Generation.key 0) = rootKeyChanges (PMSubstrate.Generation.key 1) ∧
+    GenerationClock.histogram (PMSubstrate.Generation.key 0) 0 ≠
+      GenerationClock.histogram (PMSubstrate.Generation.key 1) 0 := by
   constructor
   · rw [root_key_changes_zero, root_key_changes_zero]
   · rw [GenerationClock.silent_table, GenerationClock.silent_table]
@@ -192,7 +192,7 @@ theorem zero_counts_do_not_separate :
 
 /-- Root translation preserves the existing full-field support predicate. -/
 theorem root_translation_preserves_support {I : Type*} [Fintype I]
-    (k : NonzeroKey) (r : AlignedRootWalk.Root) (psi : AlignedRootWalk.Field I)
+    (k : PMSubstrate.Generation) (r : AlignedRootWalk.Root) (psi : AlignedRootWalk.Field I)
     (hs : AlignedRootWalk.Supported k.val psi) :
     AlignedRootWalk.Supported k.val (AlignedRootWalk.translate r.val psi) := by
   intro z hz
@@ -202,7 +202,7 @@ theorem root_translation_preserves_support {I : Type*} [Fintype I]
 /-- At EVERY aligned key a point-supported field changes under an actual root
 translation, although its key support is retained. This is not a newly selected
 background event or a physical initial-state admission. -/
-theorem key_conservation_not_state_invariance (k : NonzeroKey) :
+theorem key_conservation_not_state_invariance (k : PMSubstrate.Generation) :
     ∃ psi : AlignedRootWalk.Field Unit,
       AlignedRootWalk.Supported k.val psi ∧
       AlignedRootWalk.Supported k.val (AlignedRootWalk.translate (AlignedRootWalk.seed 0).val psi) ∧

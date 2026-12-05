@@ -9,7 +9,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 # Generation-index constraints and Wilson-root rate diagnostics
 
 Carrier class c, omitted packet class o, and aligned address key are separate
-indices. In EP's placement order g, o=g-1 and the key is GenerationClock.key g.
+indices. In EP's placement order g, o=g-1 and the key is PMSubstrate.Generation.key g.
 The native-class internal-key map is key(c+1), so the omitted class has the
 packet key; an occupied component does not. A carrier lies in two packets
 (GenerationEncoding.fibre_card). Bijections of three-element index sets do
@@ -65,23 +65,20 @@ open Matrix PMAction ConcreteFermion
 open PMKAutomaton.ClockSymmetry
 
 /-- The placed packet omits native class g-1. This is a map of index sets. -/
-def omittedIndex (g : Fin 3) : Fin 3 := g-1
-
-def packetToKey (o : Fin 3) : NonzeroKey := GenerationClock.key (o+1)
 
 theorem index_table : ∀ g : Fin 3,
-    (GenerationClock.key g).val=(![(0,1),(1,0),(1,1)] : Fin 3 → ZMod 2 × ZMod 2) g ∧
-    omittedIndex g=(![2,0,1] : Fin 3 → Fin 3) g ∧
-    GenerationEncoding.occupiedClasses (omittedIndex g)=
+    (PMSubstrate.Generation.key g).val=(![(0,1),(1,0),(1,1)] : Fin 3 → PMSubstrate.Glue) g ∧
+    PMSubstrate.Generation.omittedIndex g=(![2,0,1] : Fin 3 → Fin 3) g ∧
+    GenerationEncoding.occupiedClasses (PMSubstrate.Generation.omittedIndex g)=
       (![({0,1}:Finset (Fin 3)),{1,2},{0,2}] : Fin 3 → Finset (Fin 3)) g ∧
-    packetToKey (omittedIndex g)=GenerationClock.key g := by decide +kernel
+    PMSubstrate.Generation.packetToKey (PMSubstrate.Generation.omittedIndex g)=PMSubstrate.Generation.key g := by decide +kernel
 
-theorem index_bijections : Function.Bijective omittedIndex ∧ Function.Bijective packetToKey := by
+theorem index_bijections : Function.Bijective PMSubstrate.Generation.omittedIndex ∧ Function.Bijective PMSubstrate.Generation.packetToKey := by
   decide +kernel
 
 /-- An occupied component has a different class from the packet's omitted class. -/
-theorem occupied_key_ne_packet (g c : Fin 3) (h : c≠omittedIndex g) :
-    packetToKey c≠GenerationClock.key g := by
+theorem occupied_key_ne_packet (g c : Fin 3) (h : c≠PMSubstrate.Generation.omittedIndex g) :
+    PMSubstrate.Generation.packetToKey c≠PMSubstrate.Generation.key g := by
   intro he
   exact h (index_bijections.2.1 (he.trans (index_table g).2.2.2.symm))
 

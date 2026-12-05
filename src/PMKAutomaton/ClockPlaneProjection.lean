@@ -224,7 +224,7 @@ theorem vector_self_closing :
 
 /-- A coset is *self-closing* when one of its clock-silent roots has a nonzero
 clock-plane projection; those are the roots that can cancel a lap drift. -/
-def selfClosing (k : ZMod 2 × ZMod 2) : Bool :=
+def selfClosing (k : PMSubstrate.Glue) : Bool :=
   (rootsOfKey k).any fun r => decide (clockReading r = 0 ∧ proj r ≠ (0,0))
 
 /-- **Only the vector coset `g = 0` is self-closing.**  The conjugate-spinor

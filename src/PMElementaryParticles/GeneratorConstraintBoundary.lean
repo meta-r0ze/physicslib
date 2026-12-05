@@ -20,16 +20,16 @@ open Matrix PMAction.GeneratorConstraints PMAction.ConcreteFermion
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSymmetry
 
 /-- Relation to the two existing retained keys, not a particle identity. -/
-def relation (k : ZMod 2 × ZMod 2) : BreakerRelation :=
+def relation (k : PMSubstrate.Glue) : BreakerRelation :=
   if k = glueKey PMSubstrate.ClockPlane.cu then .clock
   else if k = internalClass TrialityWalk.referenceWeight then .reference else .neither
 
 theorem relation_table : ∀ g : Fin 3,
-    relation (GluedExcursions.generationAt g).val =
+    relation (PMSubstrate.Generation.key g).val =
       (![BreakerRelation.clock, .reference, .neither] : Fin 3 → BreakerRelation) g := by
   decide +kernel
 
-theorem relation_injective_nonzero : ∀ k l : ZMod 2 × ZMod 2,
+theorem relation_injective_nonzero : ∀ k l : PMSubstrate.Glue,
     k ≠ 0 → l ≠ 0 → relation k = relation l → k = l := by decide +kernel
 
 theorem aligned_roots_norm : ∀ r ∈ spacetimeRoots.toFinset,

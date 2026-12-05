@@ -4,7 +4,7 @@ import PMAction.SplitUpdate
 import PMSubstrate.NetCost
 import PersistenceMechanics.PillarNecessity
 import PMKAutomaton.LineCount
-import PMKAutomaton.LightSpectrum
+import PMAction.LightSpectrum
 import PMKAutomaton.FixedWalk
 import PMAction.DomainWallSpectrum
 import PMAction.CommonResponse

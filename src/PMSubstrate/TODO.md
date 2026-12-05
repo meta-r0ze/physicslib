@@ -1,18 +1,6 @@
 # PMSubstrate — open work (todo)
 
-1. Derive TierLadder: why a tier-n fermion holds its full (n-1)-spatial-dimensional one-period cone, at a held-event unit price, on the F2 side of the unit fork.
-2. Resolve tier 3 / up-type ladder: neither two-dimensional cone is Delta^3; explain the up-family skip and its relation to the conjugate link without changing the target ledger.
-3. Derive the sigma, chi and D occupied-cone multiplicities; register cardinalities alone are not physical occupation.
-4. Derive corrections from Map/Protocol/Toll/Margin executions with named baselines, then test the muon residual as a Toll event; continue with tau and quarks.
 
-- Derive the occupied footprint-to-phase identification and the physical unit calibration in [SCOPE](../../SCOPE.md#named-premises). The first-order charged Economy phase is zero; derive the next-order phase before using it as the electron unit. Keep the exact full-wall and effective singular operators distinct until their bridge is proved.
-
-Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
-
-Checked mathematics is in [`OVERVIEW.md`](OVERVIEW.md). This file lists what is still
-missing. The main theorem is conditional on the postulates in `OVERVIEW.md`; the open
-items are the arrows from persistence to those postulates and from the substrate to the
-measured coupling.
 
 ## Missing implications
 
@@ -34,13 +22,6 @@ Specify the microscopic vacuum state, update, probe and physical operator sector
 mentioning E8, 43, the six-term expression or the target decimal. Then require each
 selection theorem to rule out alternatives within that explicitly stated class.
 
-The alternative routes and necessity tests are in `PMSubstrate/Research/`.
-
-## Downstream constants to repoint
-
-- Repoint `PMFlavor.CKM.αinv` to `geometricIndex`. Keep the separate cell-price reading and its equality.
-- Repoint the PMAtoms.Invariants.Δ alias to E8Values.Delta.
-  Use it for the receiver clock size when the type expresses the baseline ring.
 
 ## Physical clock calibration
 

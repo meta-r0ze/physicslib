@@ -96,11 +96,11 @@ theorem root_zero_key (r : AlignedRootWalk.Root) : glueKey r.val = 0 := by
     (List.mem_filter.mp (List.mem_toFinset.mp r.property)).2
   exact h.1
 
-theorem update_preserves_key (k : ZMod 2 × ZMod 2) (r : AlignedRootWalk.Root) :
+theorem update_preserves_key (k : PMSubstrate.Glue) (r : AlignedRootWalk.Root) :
     k+glueKey r.val=k := by rw [root_zero_key,add_zero]
 
 /-- The same 6/6/12 oriented update counts at every key, not 6/6/12 generations. -/
-theorem root_counts_at_key (k : ZMod 2 × ZMod 2) (i : Fin 3) :
+theorem root_counts_at_key (k : PMSubstrate.Glue) (i : Fin 3) :
     (Finset.univ.filter fun r : AlignedRootWalk.Root =>
       k+glueKey r.val=k ∧ AlignedRootWalk.rootKind r=i).card = (![6,6,12] : Fin 3 → ℕ) i := by
   simpa only [update_preserves_key,true_and] using AlignedRootWalk.root_kind_counts i

@@ -184,10 +184,10 @@ private def derivation (rest : List String) : IO UInt32 := do
 `light_generations`. -/
 private def printEPSpine : IO Unit := do
   let out ← IO.getStdout
-  let gens := Fintype.card PMElementaryParticles.Values.Generation
+  let gens := Fintype.card PMSubstrate.Generation
   let visible := PMElementaryParticles.Values.visibleClasses.card
   let channels := PMElementaryParticles.Values.visibleChannels.card
-  let programs := Fintype.card (PMElementaryParticles.Values.Generation × {k : Fin 6 // k ≠ 4})
+  let programs := Fintype.card (PMSubstrate.Generation × {k : Fin 6 // k ≠ 4})
   out.putStrLn "EP program spine (PMElementaryParticles.Values). Exact counts; no measured input."
   out.putStrLn s!"  generations (nonzero glue keys)              {gens}  [generation_card]"
   out.putStrLn  "  weak x colour classes of the 16 channels     6"

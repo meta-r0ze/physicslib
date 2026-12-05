@@ -1,5 +1,5 @@
-import PMAction.CriticalLoop
-import PMKAutomaton.LightSpectrum
+import PMFermionConstants.CriticalLoop
+import PMAction.LightSpectrum
 
 /-!
 # Critical-loop coefficient and the existing forward light spectrum
@@ -15,7 +15,8 @@ less than one. Thus the proposed unit coefficient needs an additional large-t
 approximation; it is not an exact fixed-t first-order identity.
 -/
 noncomputable section
-namespace PMElementaryParticles.CriticalSpectrum
+namespace PMFermionConstants.CriticalSpectrum
+open PMAction
 open PMAction PMKAutomaton
 
 /-- Match the explicit coefficient to the existing critical forward masses,
@@ -77,4 +78,4 @@ theorem unit_product_limit_four_impossible {ι : Type*} {F : Filter ι} [F.NeBot
  rw [hc,div_self hn] at hb
  exact lt_irrefl _ hb
 
-end PMElementaryParticles.CriticalSpectrum
+end PMFermionConstants.CriticalSpectrum

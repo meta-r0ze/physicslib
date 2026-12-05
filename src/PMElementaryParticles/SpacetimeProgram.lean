@@ -175,7 +175,7 @@ theorem relevant_floor (p : EPSpine.Program) (h : p.Pillars) : 1 ≤ relevant p 
 /-- Every generation and visible channel admits the same relevant minimum.
 This is a pillar witness, not a held-event minimum. -/
 theorem one_relevant_in_every_generation
-    (g : EPSpine.Generation) (c : PMConstants.PacketGaugeActions.Channels)
+    (g : PMSubstrate.Generation) (c : PMConstants.PacketGaugeActions.Channels)
     (hc : PMConstants.ProgramClasses.classOf c ≠ 4) :
     ∃ p : EPSpine.Program, p.generation = g ∧ p.label = c ∧ p.Pillars ∧ relevant p = 1 := by
   obtain ⟨r, hr, hk⟩ := EPSpine.exists_root_of_key g

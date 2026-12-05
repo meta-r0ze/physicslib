@@ -14,10 +14,10 @@ crossing amplitude `y h` per class.
 * `gram_cyc`: `Yᴴ Y` is diagonal with entries `|y h|²`. With `WallSeesaw.seesaw`
   (`seesaw_cyc`), the light Dirac masses are `δ² / |y h|`, one per class, and each pairs the
   generation `h` of one wall with `h + 1` of the other. The weak current acts on one wall
-  (`PMConstants.GenerationWeak`), so it sees only one of the two labels.
+  (`PMFlavor.GenerationWeak`), so it sees only one of the two labels.
 * `gram_equal`: a class-independent crossing (`DomainWall`'s one hop) gives `Yᴴ Y = |a|² · 1`, so
   the three seesaw masses are equal. The seesaw does not carry the hierarchy; the generation-diagonal
-  composite of `PMAction.GenerationDiagonal` must.
+  composite of `PMFermionConstants.GenerationDiagonal` must.
 * `det_cyc`: `det Y = y 0 · y 1 · y 2`, with sign `+` (the 3-cycle is even).
   `det_cyc_real`, `light_det_real`: for real amplitudes `det Y` and `det M` are real, so
   `arg det M ∈ {0, π}`. This bears only on the older Hermitian-mass route to `θ̄ = 0`

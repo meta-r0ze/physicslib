@@ -34,14 +34,14 @@ theorem two_leg_case (α : ℝ) (hα : 0 < α) : 0 - (-α) * (-α) / (2 * α) = 
 
 open PMAction.GenerationLabel in
 /-- **A move that touches the reference's class involves exactly two classes.** -/
-theorem restoring_two_classes : ∀ r f a : Glue, r ≠ 0 → f ≠ 0 → f + a ≠ 0 → a ≠ 0 →
-    (f = r ∨ f + a = r) → ({f, f + a, r} : Finset Glue).card = 2 := by
+theorem restoring_two_classes : ∀ r f a : PMSubstrate.Glue, r ≠ 0 → f ≠ 0 → f + a ≠ 0 → a ≠ 0 →
+    (f = r ∨ f + a = r) → ({f, f + a, r} : Finset PMSubstrate.Glue).card = 2 := by
   decide
 
 open PMAction.GenerationLabel in
 /-- **The direct move involves all three classes.** -/
-theorem direct_three_classes : ∀ r f : Glue, r ≠ 0 → f ≠ 0 → f + r ≠ 0 →
-    ({f, f + r, r} : Finset Glue).card = 3 := by
+theorem direct_three_classes : ∀ r f : PMSubstrate.Glue, r ≠ 0 → f ≠ 0 → f + r ≠ 0 →
+    ({f, f + r, r} : Finset PMSubstrate.Glue).card = 3 := by
   decide
 
 /-- **So a restoring crossing is the two-leg series, `k/K = α/2`.** -/

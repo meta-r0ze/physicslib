@@ -187,7 +187,7 @@ time coordinate; nothing is subtracted. This is the `subtractedTime = 0` input o
 theorem colour_zero_subtraction {read : PMConstants.PacketGaugeActions.Channels → ZMod 43}
  (hsym : ColourSymmetricReading read) {q : ℕ} (h : TimeSubtractionByParent q read) : q=0 := by
  rw [h]
- exact if_neg (colour_cadence_not_parent hsym)
+ simp only [colour_cadence_not_parent hsym, ite_false]
 
 /-- Distinct clocks are not, by themselves, a dimension-pricing contract. -/
 def OwnCadence (sectorClock parentClock : ℕ → ℕ) : Prop :=

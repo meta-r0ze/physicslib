@@ -736,7 +736,7 @@ theorem silent_corner_counterexample (u : ℝ) :
 /-- A Wilson family still preserves KA address keys for every on-site coin.
 This is not the flavour permutation in the separate cyclic light operator. -/
 theorem walk_preserves_keys (q : ℕ) [NeZero q] (hq : 2 ∣ q) (a : Fin 3 → ℝ)
-    (coin : ℝ → Mat) (t : ℝ) (key : ZMod 2 × ZMod 2) :
+    (coin : ℝ → Mat) (t : ℝ) (key : PMSubstrate.Glue) :
     AlignedRootWalk.projector q hq key *
       SpinRootFamily.walk family q (fun r => a (rootKind r)) coin t =
       SpinRootFamily.walk family q (fun r => a (rootKind r)) coin t *

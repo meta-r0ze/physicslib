@@ -30,3 +30,6 @@ The dependency direction is Paper I → Paper II → Paper III. Run
 `./build.sh PMAction` before this one. Only `propext`, `Classical.choice` and
 `Quot.sound` are permitted;
 no `sorry`, custom axioms or `native_decide`.
+
+Generation ownership and upstream/downstream failure lookup are in the
+[Generation chain](OVERVIEW.md#generation-chain) table.

@@ -45,7 +45,7 @@ open Matrix PMAction PMConstants
 
 structure Candidate where
  channel : PacketGaugeActions.Channels
- key : TypedModes.GenerationKey
+ key : PMSubstrate.Generation
  outerWall : Bool
  deriving DecidableEq,Fintype
 
@@ -157,7 +157,7 @@ theorem class_counts : ∀ c : Fin 6,
  (lockedScreen.filter fun p => ProgramClasses.classOf p.channel=c).card=
  (![18,9,9,6,0,3] : Fin 6 → ℕ) c := by decide +kernel
 
-theorem generation_counts : ∀ g : TypedModes.GenerationKey,
+theorem generation_counts : ∀ g : PMSubstrate.Generation,
  (mapScreen.filter fun p => p.key=g).card=30 ∧
  (lockedScreen.filter fun p => p.key=g).card=15 ∧
  (lockedScreen.filter fun p => p.key=g ∧ Coloured p).card=12 := by decide +kernel
@@ -167,7 +167,7 @@ theorem coloured_map : ∀ p : Candidate,Coloured p → Map p := by decide +kern
 /-- The declared gauge tests do not exhaust the typed state labels: two
 external wall components can have the same invisible gauge channel. Physical
 reference/readout admission is therefore separate from this Map screen. -/
-theorem singlet_components_distinct (g : TypedModes.GenerationKey) :
+theorem singlet_components_distinct (g : PMSubstrate.Generation) :
  let c : PacketGaugeActions.Channels := .inr (.inr (.inr 0))
  let p : Candidate := ⟨c,g,false⟩
  let q : Candidate := ⟨c,g,true⟩
@@ -320,7 +320,7 @@ theorem admitted_locked_count (h : Hypotheses) (hp : VacuumProtocolAdmission h)
 /-- Colour is already in the channel multiplicities. Even the locked
 screen retains every Q colour component at every key. No isolation test occurs. -/
 theorem coloured_survives_completion (phase : Candidate → ℂ)
- (g : TypedModes.GenerationKey) (colour : Fin 3) (sign : Fin 2) :
+ (g : PMSubstrate.Generation) (colour : Fin 3) (sign : Fin 2) :
  let p : Candidate := ⟨.inl (colour,sign),g,true⟩
  Coloured p ∧ p∈survivors (lockedCompletion phase) := by
  dsimp

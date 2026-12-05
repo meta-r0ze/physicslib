@@ -3,7 +3,7 @@ import PMAction.GenerationOrientation
 /-!
 # A generation-diagonal coupling from a crossing and a label-class carrier
 
-Step 3 of the generation sector (`PMAction/TODO.md`). Within one orientation convention
+Step 3 of the generation sector (`PMFermionConstants/TODO.md`). Within one orientation convention
 (`GenerationWalls.side`: generation `g` carries class `g + 1` on wall `true`, `g − 1` on wall
 `false`), wall is chirality (`PMAction.DomainWall`), so a mass joins a generation's two walls.
 
@@ -11,7 +11,7 @@ Step 3 of the generation sector (`PMAction/TODO.md`). Within one orientation con
 * `diagonal_flip_changes_class`: a generation's two wall classes differ, so a generation-diagonal
   chirality flip changes the class, by the label (`GenerationOrientation.type_label`). The gluing
   joins only equal classes, so this is not one move.
-* `crossing_changes_generation`: the equal-class crossing, the move the gluing does allow, lands in
+* `PMAction.InterWallDiagonal.crossing_changes_generation`: the equal-class crossing, the move the gluing does allow, lands in
   another generation (as `PMAction.InterWallDiagonal`).
 
 **Two allowed moves do.** An equal-class crossing and a single-wall carrier, in either order:
@@ -39,15 +39,12 @@ generations, which are degenerate at this order (their insertions are the two sp
 weak wall distinguishes them, `PMFlavor.ExchangeChirality`).
 -/
 
-namespace PMAction.GenerationDiagonal
+namespace PMFermionConstants.GenerationDiagonal
+open PMAction
 open PMAction.GenerationSector GenerationOrientation GenerationWalls
 
 /-- **A generation's two wall classes differ.** -/
 theorem diagonal_flip_changes_class : ∀ g : Fin 3, g + 1 ≠ g - 1 := by decide
-
-/-- **The equal-class crossing lands in another generation.** -/
-theorem crossing_changes_generation : ∀ (b : Bool) (c : Fin 3), omitted b c ≠ omitted (!b) c := by
-  decide
 
 /-- **Cross, then shift**: the crossing of class `g + 1` lands in generation `g + 2`; class `g − 1`
 on wall `false` is generation `g`. -/
@@ -60,8 +57,14 @@ theorem composite_shift_then_cross : ∀ g : Fin 3,
     omitted true (g - 1) = g + 1 ∧ g + 1 ≠ g ∧ omitted false (g - 1) = g := by decide
 
 /-- **The carrier's class is the generation's own label**, in either order. -/
-theorem composite_carrier_is_label : ∀ e : Fin 3 → Glue, Good e → ∀ g : Fin 3,
+theorem composite_carrier_is_label : ∀ e : Fin 3 → PMSubstrate.Glue, Good e → ∀ g : Fin 3,
     e (g + 1) + e (g - 1) = e g := by
   decide +kernel
 
-end PMAction.GenerationDiagonal
+/-- **Single-wall class arithmetic**: on wall `true` the modes of generations `h` and `h + 1` have
+classes `e (h + 1)` and `e (h + 2)`; the move between them changes the class by `e h`. -/
+theorem single_wall_class (e : Fin 3 → PMSubstrate.Glue) (he : GenerationOrientation.Good e)
+    (h : Fin 3) : e (h + 1) + e (h + 1 + 1) = e h := by
+  revert e h; decide +kernel
+
+end PMFermionConstants.GenerationDiagonal

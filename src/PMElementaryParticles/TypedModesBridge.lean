@@ -36,11 +36,8 @@ theorem reference_classes :
  exact ⟨TrialityWalk.internal_classes.1,TrialityWalk.internal_classes.2.2.1⟩
 
 theorem key_chart : ∀ g : Fin 3,
- (TypedModes.keyEquiv g).val=(GluedExcursions.generationAt g).val := by
+ (PMSubstrate.Generation.keyEquiv g).val=(PMSubstrate.Generation.key g).val := by
  intro g
- fin_cases g
- · simpa [TypedModes.keyEquiv,GenerationClock.key] using TrialityWalk.key_index_table.1.symm
- · simpa [TypedModes.keyEquiv,GenerationClock.key] using TrialityWalk.key_index_table.2.1.symm
- · simpa [TypedModes.keyEquiv,GenerationClock.key] using TrialityWalk.key_index_table.2.2.1.symm
+ rfl
 
 end PMElementaryParticles.TypedModesBridge

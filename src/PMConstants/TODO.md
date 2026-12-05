@@ -1,12 +1,5 @@
 # PMConstants — open work
 
-Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
-
-Checked results are in [OVERVIEW](OVERVIEW.md). `e8p` reads this library through
-[`Values`](Values.lean) alone; add a name there rather than importing an internal module.
-
-The electron Yukawa is a comparison label, not a premise, and is not scored.
-
 ## Nested-rule applications
 
 - Identify application workloads and causal schedules before applying the shared queue/rate bounds (`PersistenceMechanics.Service`, `WorkSelection`).
@@ -50,9 +43,6 @@ The electron Yukawa is a comparison label, not a premise, and is not scored.
   unit-transfer history. Strong-CP selection still rests on the anomaly relation plus least-cost
   selection among candidate vacua. Blocker: no substrate rule fixes these normalizations, and the
   unit-transfer certificate is external rather than formalized.
-- **Dressing outlets** (premise of `FlavourDressing`, `515/516`). The open question, whether the
-  CKM loss realizes `PMFlavor.DressingEvent.event_law_spatial`, is owned by
-  [PMFlavor](../PMFlavor/TODO.md); nothing to do here until it closes.
 
 - Absolute W and Z masses: the E8 values are uncorrected (z_mass_uncorrected −768σ); StrongRunning.mZ uses the uncorrected value.
 

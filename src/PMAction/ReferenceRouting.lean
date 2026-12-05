@@ -32,24 +32,24 @@ namespace PMAction.ReferenceRouting
 open PMAction.GenerationLabel
 
 /-- **A wall-class shift avoids the reference's class exactly when it is a shift by that class.** -/
-theorem avoids_reference_iff : ∀ r f a : Glue, r ≠ 0 → f ≠ 0 → f + a ≠ 0 → a ≠ 0 →
+theorem avoids_reference_iff : ∀ r f a : PMSubstrate.Glue, r ≠ 0 → f ≠ 0 → f + a ≠ 0 → a ≠ 0 →
     ((f ≠ r ∧ f + a ≠ r) ↔ a = r) := by
   decide
 
 /-- A transfer by class `a` is direct on the reference's wall: from every nontrivial class it can
 start at, neither end is the reference's class. -/
-def Direct (r a : Glue) : Prop := ∀ f : Glue, f ≠ 0 → f + a ≠ 0 → f ≠ r ∧ f + a ≠ r
+def Direct (r a : PMSubstrate.Glue) : Prop := ∀ f : PMSubstrate.Glue, f ≠ 0 → f + a ≠ 0 → f ≠ r ∧ f + a ≠ r
 
-instance (r a : Glue) : Decidable (Direct r a) := by unfold Direct; infer_instance
+instance (r a : PMSubstrate.Glue) : Decidable (Direct r a) := by unfold Direct; infer_instance
 
 /-- **Exactly the transfer through the reference's class is direct.** -/
-theorem direct_iff : ∀ r a : Glue, r ≠ 0 → a ≠ 0 → (Direct r a ↔ a = r) := by
+theorem direct_iff : ∀ r a : PMSubstrate.Glue, r ≠ 0 → a ≠ 0 → (Direct r a ↔ a = r) := by
   decide
 
 /-- The direct transfer joins the two generations that contain the reference's class: generations
 `m ≠ m'` transfer through `m + m'`, and `m + m' = r` leaves `m, m'` the two classes other than `r`,
 each of whose generations carries `r`. -/
-theorem direct_pair : ∀ r m m' : Glue, r ≠ 0 → m ≠ 0 → m' ≠ 0 → m ≠ m' →
+theorem direct_pair : ∀ r m m' : PMSubstrate.Glue, r ≠ 0 → m ≠ 0 → m' ≠ 0 → m ≠ m' →
     (m + m' = r ↔ (m ≠ r ∧ m' ≠ r)) := by
   decide
 

@@ -184,7 +184,7 @@ prepared in a prior period if their persistence is proved. If the Schur
 factorization is implemented literally as `R Y⁻¹ A` on a column, its
 block order is T, inverse gapped crossing, F. The factorization itself
 provides no chronological constraint. At the level of endpoint classes,
-`GenerationDiagonal.composite_cross_then_shift` and
+`PMFermionConstants.GenerationDiagonal.composite_cross_then_shift` and
 `composite_shift_then_cross` exhibit both orderings of a class shift and
 a fixed-class crossing. They do not implement a timed scheduler. To
 allow simultaneous intervals, supply the independently usable registers,

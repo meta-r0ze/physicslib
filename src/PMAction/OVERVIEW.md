@@ -381,9 +381,9 @@ shows closed injective updates cannot finitely prepare a stationary state.
   reversing the orientation (between the two conventions, not within one). Generation changes need a single-wall `D₄*`
   carrier equal to the other wall's class (`shift_keeps_iff`, `shift2_keeps_iff`).
   Built on it (generation-sector plan, done): `PMAction.GenerationOrientation` (the two encodings
-  agree; `GenerationWalls`' index is the label with the orientation frozen), `GenerationDiagonal` (the
+  agree; `GenerationWalls`' index is the label with the orientation frozen), `PMFermionConstants.GenerationDiagonal` (the
   diagonal mass is a composite: equal-class crossing plus a carrier of the label class),
-  `GenerationCurrent` and `GenerationWeak` (generation changes are a carrier plus a glue move; the
+  `PMFlavor.GenerationCurrent` and `PMFlavor.GenerationWeak` (generation changes are a carrier plus a glue move; the
   weak vector carrier makes only the light-pair change), `GenerationParity` (within one convention
   the crossing link is one-directional, never Hermitian), and `PMAction.CyclicSeesaw` (the seesaw on
   that link: masses `δ²/|y_h|`, equal for a class-independent crossing; `det Y` the product of the
@@ -398,7 +398,7 @@ shows closed injective updates cannot finitely prepare a stationary state.
   `δ₂ (a, b, 0, 0)` (`second_wall_action`), so it is a zero mode exactly when `δ₂ = 0`
   (`stationary_iff`); the other wall's detuning is free. If the reference persists as a stationary
   zero mode of the update the flavour fermions see, the on-site chirality flip lives only on the
-  wall without the reference: the maximal wall asymmetry `PMAction.LightSplit` needs, from a
+  wall without the reference: the maximal wall asymmetry `PMFermionConstants.LightSplit` needs, from a
   structural source.
 - `ReferenceWallRotation`: with `M = D_R (δ_O + cyc κ_O)` (`ReferenceWallFactorization`), the reference-wall
   Gram matrix is `D_R (X Xᴴ) D_Rᴴ` (`left_gram`); `cyc κ (cyc κ)ᴴ` is diagonal (`cyc_gram_offdiag`), so
@@ -637,8 +637,8 @@ Run `./build.sh PMAction` and `./build.sh audit`. No Paper III–VI imports; per
 ## Results of the 2026-11-16 review (the wire)
 
 - **Carrier placement.** The light mass's right factor acts on the other wall's single-wall modes; the
-  move between generations `h`, `h + 1` changes the class by `e h` (`DetunedWire.single_wall_class`). This
-  fixes the placement (`DetunedWire.shift`). A 2026-11 "correction" that used `GenerationCurrent`'s carrier
+  move between generations `h`, `h + 1` changes the class by `e h` (`PMFermionConstants.GenerationDiagonal.single_wall_class`). This
+  fixes the placement (`DetunedWire.shift`). A 2026-11 "correction" that used `PMFlavor.GenerationCurrent`'s carrier
   `e (h − 1)` (a two-wall label change with a glue move on both walls) mixed two state spaces and was
   withdrawn along with the light-pair placement, GST relation, margins and second-ratio fits.
 - **The weak refresh keeps the label** (`SignFlip`; `PMFlavor.RefreshLabel`).
@@ -693,7 +693,7 @@ to a physical sector, not an assumption removed by this source reorganization.
 
 | Test | Checked result | Lean source and limits |
 | --- | --- | --- |
-| Forward spectrum | Zero lightest mass. The two remaining masses have product k^4 t^2 (t^4+t^2+1) and squared sum k^4 (t^8+2t^6+2t^2+1). | KA `LightSpectrum.scaled_invariants`, `plus_masses`, `plus_characteristic`, `plus_spectrum`; existing PMAction `DetunedWire.detunedWireOperator`. |
+| Forward spectrum | Zero lightest mass. The two remaining masses have product k^4 t^2 (t^4+t^2+1) and squared sum k^4 (t^8+2t^6+2t^2+1). | PMAction `LightSpectrum.scaled_invariants`, `plus_masses`, `plus_characteristic`, `plus_spectrum`; existing PMAction `DetunedWire.detunedWireOperator`. |
 | Phase and root branch | Carrier phases and cube-root branches do not change the squared spectrum. | `phase_independent`, `cube_root_norm`. Equal carrier norms, swap/exchange order and Economy resonance are stated hypotheses; no reality premise is needed. |
 | Forward bounds | For t >= 2, m2/|delta|^2 lies in [1,1+1/t^2]. The error of m3/|delta|^2 from t^2+1 lies in [-1/t^2,0]. Both errors vanish. | `plus_bounds`, `plus_small_limit`, `plus_large_error_limit`. |
 | Same-order reverse | The proposed exact m3=|delta|^2(t^4+1/2) is false. The exact spectrum has trace k^4(t^12+t^8+2t^2+2) and product of squared masses k^8(t^14+2t^12+2t^10+t^8+t^4+t^2+1). | `reversed_exact_counterexample`, `reverse_characteristic`, `reverse_masses`. The t=2 witness satisfies resonance. |
@@ -730,7 +730,7 @@ read-count selection theorem.
 
 ## Carrier ratio and reference accounts
 
-KA `CarrierRatio.economy_ratio` gives t cubed equal to the heavy/small carrier
+PMAction `CarrierRatio.economy_ratio` gives t cubed equal to the heavy/small carrier
 magnitude ratio; `economy_real_ratio` gives K/k under nonnegative-real K. The
 forward ratio has reciprocal branches (`reciprocal_spectrum_ratio`). The reversed
 operator does not share this identity (`reverse_reciprocal_invariants_differ`).
@@ -782,40 +782,18 @@ The charged-current identification is downstream and conditional. In particular
 `ReferenceWallRotation` proves exact Gram-entry factors; its small-angle hierarchy
 estimate is a prose reading, not a Lean bound selecting a zero up rotation.
 
-## Critical generation loop: determinant, Margin and the deficit
+## Generation-loop mass reading
 
-| Result | Lean object | Scope |
-| --- | --- | --- |
-| Economy is a critical loop | `CriticalLoop.critical_iff`, `economy_is_critical`, `zero_detuning_critical` | For delta nonzero, det(delta*1+cyc kappa)=0 iff prod(kappa)/(-delta)^3=1. At delta=0 use the product-zero test instead of division. |
-| Sign of a deficit | `gain_sign`, `deficit_determinant`, `raw_deficit_determinant`, `opposite_deficit_determinant`, `wrong_sign_no_zero_mode` | Normalized gain 1-eps, or RAW signed gain -(1-eps), gives det=eps*delta^3. A negative normalized gain gives det=(2-eps)*delta^3 and is not near a zero mode at eps=0. |
-| Criticality does not force zero metric Margin | `critical_positive_margin` | An explicit critical loop lies inside a viable interval with positive infDist to its complement. Spectral zero and a physical non-viable boundary are not identified by the tree. Generic fragility is applicable only after a boundary identification; it supplies arbitrarily small fatal perturbations, not failure under every nonzero perturbation. |
-| Deficit lifts the determinant | `forwardDeficit`, `forward_deficit_det`, `forward_deficit_nonsingular`, `deficit_nonsingular` | The specified real forward path has det M=-eps*(1-eps)*t^6*k^6. For k,t>0 and 0<eps<1 it is nonsingular. This is not a selection or persistence requirement for eps. |
-| Coefficient and finite error | `linearCoefficient`, `coefficient_four`, `ratio_error_identity`, `conditional_ratio_error_bound`, `coefficient_from_heavy`; EP `CriticalSpectrum.coefficient_matches` | The critical determinant-response coefficient is c(t)=2t^4/[(t^4+t^2+1)(sqrt((t^4-1)^2+4t^2(t^4+t^2+1))-|t^4-1|)]. At t=4, 0.05820<c<0.05821. The operator's heavy-mode variation estimate is still needed to assert its full quadratic-error spectrum law. |
+The determinant/deficit reading is now in
+[PMFermionConstants](../PMFermionConstants/OVERVIEW.md#critical-generation-loop-determinant-margin-and-the-deficit).
+Generic wall, Schur and response algebra stays here.
 
-The finite bound is explicit: for nonnegative eps,P,L, D0>0, D>=D0/2 and
-|D-D0|<=L*eps,
+## Generation chain
 
-`|eps*(1-eps)*P/D - eps*P/D0| <= 2P(L+D0)/D0^2 * eps^2`.
-
-For the real forward path P=t^6*k^6 and D=m2^2*m3. The critical denominator
-D0 supplies c=P/D0. This is a CONDITIONAL ratio bound: no unproved perturbation
-bound for the actual nonzero singular modes is silently supplied. The specified
-path is real; a general complex carrier perturbation needs its own invariants
-and spectral estimate. EP `CriticalSpectrum.product_coefficient_four_lt_one` and
-`unit_product_limit_four_impossible` show that the determinant coefficient of m1*m3/(eps*m2^2) is below one at fixed
-t=4. Thus the proposed unit coefficient is not the exact fixed-t first-order
-coefficient; a large-t approximation would be an additional limit.
-
-### Existing deficit candidates (no candidate is selected)
-
-| Candidate | Existing Lean object | Derived eps_loop? | Implied m1/m2 |
+| This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Substrate Margin term / noise floor | `PMSubstrate.marginTerm`, `PersistenceEvents.corrections_as_probabilities` | None: a substrate event weight is not a relative determinant deficit or a particle failure boundary. | None without the missing map. |
-| VEV axis shares | PMConstants `VevNoise.noise_share`, `VevReadout.normalized_share` | None: shares are Y/3 under the stated repair/symmetry premises, with a VEV readout; no generation-loop deficit identification follows. | None. Substituting Y or Y/3 for eps would be a new premise. |
-| Fixed walk rates / Wilson point | KA `FixedWalk.fixedRates`, `fixedWilsonPoint_eq` | None: the bare kinetic/Wilson cancellation is not the relative interacting carrier-cycle deficit. | None. |
-| Node legs and passage weights | PMAction `NodeElimination`; KA `NodeCarriers`, `SectorToll` | None: passage amplitudes, admittances and event prices are distinct from the loop's relative determinant deficit. | None. |
-| Physical non-viable set and disturbance / correction execution | Generic `Pillars.fragility`, `MinimumMargin`; KA `ColourMap.ReferenceRecord` | Not supplied for the generation loop. Criticality alone does not construct it. | None until that boundary and perturbation are derived. |
+| Key-parametric identity/encoding and generic wall, Schur, response and spectrum algebra | PMSubstrate.GenerationKeys; Channels | KA and PMConstants for algebra; FC for mass readings; PMFlavor for currents | Check the generic input hypotheses. Do not add a clock/key/family premise here. |
 
-First-generation mass as a Margin effect is therefore an open identification,
-not a theorem requiring a deficit for persistence. No eps value or measured
-comparison is introduced here.
+Generic `LightSpectrum` and `CarrierRatio` now live here. They take symbolic
+coefficients, not clock keys or family names. FC supplies generation mass
+readings; KA and EP consume the generic bounds without an upward import.

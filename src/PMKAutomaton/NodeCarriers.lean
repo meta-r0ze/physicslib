@@ -36,15 +36,15 @@ open Matrix PMAction ConcreteFermion
 
 /-- Class-incidence routing on the reference wall, for nonzero glue classes.
 It does not classify each of the eight displacement vectors as a path. -/
-theorem reference_class_direct (r a : GenerationLabel.Glue)
+theorem reference_class_direct (r a : PMSubstrate.Glue)
  (hr : r≠0) (ha : a≠0) : ReferenceRouting.Direct r a ↔ a=r :=
  ReferenceRouting.direct_iff r a hr ha
 
 /-- Every other admissible shift has a starting class touching the reference.
 This is the negation of a universal direct route, not a count of node events. -/
-theorem other_class_touches (r a : GenerationLabel.Glue)
+theorem other_class_touches (r a : PMSubstrate.Glue)
  (hr : r≠0) (ha : a≠0) (har : a≠r) :
- ∃ f : GenerationLabel.Glue, f≠0 ∧ f+a≠0 ∧ (f=r ∨ f+a=r) := by
+ ∃ f : PMSubstrate.Glue, f≠0 ∧ f+a≠0 ∧ (f=r ∨ f+a=r) := by
  have hn : ¬ReferenceRouting.Direct r a := by
   rw [reference_class_direct r a hr ha]
   exact har

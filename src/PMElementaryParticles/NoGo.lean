@@ -43,6 +43,7 @@ nonclosure and conditional clock-scale counterexamples are retained below. See O
 -/
 noncomputable section
 namespace PMElementaryParticles.NoGo
+open PMSubstrate (Generation)
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSites
 open PMElementaryParticles.EPSpine PMElementaryParticles.EPLabelGen
 open PMElementaryParticles.IsolatedExcitation PMElementaryParticles.ProgramWitness
@@ -81,7 +82,7 @@ theorem program_identity_conserved (p : Program) (w : List V)
 theorem word_label_readout (p : Program) (w : List V)
     (h : ∀ r ∈ w, r ∈ clockAxisRoots) :
     EPLabel.internalContent (genPacket p+w.sum) - EPLabel.internalContent p.packet =
-      EPLabel.internalContent (channelE8Gen (genIndex p.generation) p.label) := by
+      EPLabel.internalContent (channelE8Gen (PMSubstrate.Generation.index p.generation) p.label) := by
   rw [word_keeps_internal _ w h, genPacket, EPLabel.internalContent_add]
   abel
 
@@ -89,8 +90,8 @@ theorem word_label_readout (p : Program) (w : List V)
 theorem word_label_unique (p : Program) (w : List V)
     (h : ∀ r ∈ w, r ∈ clockAxisRoots) (c : Channels)
     (hr : EPLabel.internalContent (genPacket p+w.sum) - EPLabel.internalContent p.packet =
-      EPLabel.internalContent (channelE8Gen (genIndex p.generation) c)) : c = p.label := by
-  apply channelGen_internalContent_injective (genIndex p.generation)
+      EPLabel.internalContent (channelE8Gen (PMSubstrate.Generation.index p.generation) c)) : c = p.label := by
+  apply channelGen_internalContent_injective (PMSubstrate.Generation.index p.generation)
   exact hr.symm.trans (word_label_readout p w h)
 
 /-- No generation input occurs in the old labelRecord. -/
@@ -247,12 +248,12 @@ theorem no_reader_equal_initial_states (p q : Program) (hne : p.generation ≠ q
 
 /-- Three distinct nonempty requests with the same OR exchange decision. -/
 def code (g : Generation) : IsolatedRequests :=
-  (![ (true,false), (false,true), (true,true)] : Fin 3 → IsolatedRequests) (genIndex g)
+  (![ (true,false), (false,true), (true,true)] : Fin 3 → IsolatedRequests) (PMSubstrate.Generation.index g)
 
 def decode (q : IsolatedRequests) : Generation :=
-  if q = (true,false) then GluedExcursions.generationAt 0
-  else if q = (false,true) then GluedExcursions.generationAt 1
-  else GluedExcursions.generationAt 2
+  if q = (true,false) then PMSubstrate.Generation.key 0
+  else if q = (false,true) then PMSubstrate.Generation.key 1
+  else PMSubstrate.Generation.key 2
 
 theorem decode_code : ∀ g : Generation, decode (code g) = g := by decide +kernel
 
@@ -362,7 +363,7 @@ theorem readable_with_ring_word (g : Generation) (w : List V)
   ⟨coded_strong g, program_identity_conserved (codedProgram g) w h⟩
 
 /-- Another nonzero key gives a returning route that does not visit zero. -/
-theorem other_key_avoids_zero : ∀ k h : GluedExcursions.Key,
+theorem other_key_avoids_zero : ∀ k h : PMSubstrate.Glue,
     k ≠ 0 → h ≠ 0 → h ≠ k →
       k+h ≠ 0 ∧ k+h ≠ k ∧ (k+h)+h = k := by decide +kernel
 
@@ -378,7 +379,7 @@ theorem negative_key (r : V) : glueKey (-r) = glueKey r := by
 It is a lattice identity, not an identification with a native stationary vacuum. -/
 theorem cancelling_first_hop (p : Program) :
     -p.packet ∈ rootList ∧ glueKey (-p.packet) = p.generation.val ∧
-      genPacket p+(-p.packet) = channelE8Gen (genIndex p.generation) p.label := by
+      genPacket p+(-p.packet) = channelE8Gen (PMSubstrate.Generation.index p.generation) p.label := by
   refine ⟨roots_closed_under_negation p.packet p.packet_root, ?_, ?_⟩
   · rw [negative_key, p.packet_key]
   · unfold genPacket
@@ -504,7 +505,7 @@ def explicitSlots (f : Footprint) : Finset Pillar :=
   Finset.univ.filter fun p => (f.cells : ℤ)+extraCount f p ≠ 0
 
 /-- Current ring pillars do not imply six separately charged baseline prices. -/
-theorem ring_pillars_do_not_force_six_prices (g : EPSpine.Generation)
+theorem ring_pillars_do_not_force_six_prices (g : PMSubstrate.Generation)
     (c : PMConstants.PacketGaugeActions.Channels) (hc : PMConstants.ProgramClasses.classOf c ≠ 4) :
     (quietProgram g c).Pillars ∧
       explicitSlots (ReversalEvents.footprint (quietProgram g c)) = ∅ := by

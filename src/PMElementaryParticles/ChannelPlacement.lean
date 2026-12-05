@@ -46,7 +46,6 @@ open PMSubstrate.Channels
 open PMElementaryParticles.ChannelVectors
 open PMElementaryParticles.ProtocolInventory
 
-abbrev Key := ZMod 2 × ZMod 2
 
 /-- The internal simple root named `r` in `AlignedSectors`, renamed here to
 avoid clashes with root variables. -/
@@ -54,7 +53,7 @@ def t : V := PMKAutomaton.AlignedSectors.r
 
 /-- The internal D4 class key: the two parity pairings with the internal
 simple system. -/
-def internalKey (z : V) : Key :=
+def internalKey (z : V) : PMSubstrate.Glue :=
   (((PMSubstrate.Lattices.pairing z p + PMSubstrate.Lattices.pairing z t : ℤ) : ZMod 2),
     ((PMSubstrate.Lattices.pairing z p + PMSubstrate.Lattices.pairing z s : ℤ) : ZMod 2))
 
@@ -76,7 +75,7 @@ def cosetRoots : List V := rootList.filter fun z => glueKey z ≠ 0
 theorem cosetRoots_length : cosetRoots.length = 192 := by decide +kernel
 
 /-- The inverse table from an internal key to its matching `glueKey` coset. -/
-def matchingGlueKey (k : Key) : Key :=
+def matchingGlueKey (k : PMSubstrate.Glue) : PMSubstrate.Glue :=
   if k = (1, 0) then (0, 1) else if k = (1, 1) then (1, 0) else (1, 1)
 
 /-- **The internal key is a fixed bijection of the glue key on the cosets.** -/
@@ -126,7 +125,7 @@ def channelE8 (c : PMConstants.PacketGaugeActions.Channels) : V :=
   sector1Embed (d4FromEps (channelCoord c))
 
 /-- The halved internal pairings define the channel's internal class. -/
-def channelKey (c : PMConstants.PacketGaugeActions.Channels) : Key :=
+def channelKey (c : PMConstants.PacketGaugeActions.Channels) : PMSubstrate.Glue :=
   ((((PMSubstrate.Lattices.pairing (channelE8 c) p + PMSubstrate.Lattices.pairing (channelE8 c) t) / 2 : ℤ) : ZMod 2),
    (((PMSubstrate.Lattices.pairing (channelE8 c) p + PMSubstrate.Lattices.pairing (channelE8 c) s) / 2 : ℤ) : ZMod 2))
 
@@ -146,13 +145,13 @@ theorem active_channelKey (c : PMConstants.PacketGaugeActions.Channels)
   decide +kernel
 
 theorem channel_keys_distinct :
-    ((1, 1) : Key) ≠ (0, 1) ∧ ((1, 1) : Key) ≠ 0 ∧ ((0, 1) : Key) ≠ 0 := by
+    ((1, 1) : PMSubstrate.Glue) ≠ (0, 1) ∧ ((1, 1) : PMSubstrate.Glue) ≠ 0 ∧ ((0, 1) : PMSubstrate.Glue) ≠ 0 := by
   decide
 
 /-- The library class index read from `wallClass` with the generation's own
 class the third key. -/
-def libraryIndex (k : Key) : Fin 3 :=
-  if k = (1, 0) then 0 else if k = (1, 1) then 1 else 2
+def libraryIndex (k : PMSubstrate.Glue) : Fin 3 :=
+  PMSubstrate.Generation.index ⟨matchingGlueKey k, by revert k; decide +kernel⟩
 
 /-- `ControlledGluedRegister.wallClass` says `false` is `g + 1` and `true` is
 `g - 1`. With `g = 0` (the reference class), `active = false` is class `1` and
@@ -231,5 +230,17 @@ theorem uniform_if_inherited_channelCoord
     (hsum : ∑ c, p c = 1) (c : PMConstants.PacketGaugeActions.Channels) : p c = 1 / 16 :=
   PMElementaryParticles.WireReferenceCost.uniform_if_inherited
     packetChannel packetChannel_injective packetChannel_mem P hP p k hp hsum c
+
+/-- The p/t/s internal-key chart and the a/c/beta clock-key chart
+assign the same canonical generation index to EVERY coset root. Their raw
+parity pairs differ by matchingGlueKey; they are not equated on arbitrary V. -/
+theorem generation_key_bridge (g : Fin 3) (z : V) (hz : z ∈ cosetRoots) :
+    libraryIndex (internalKey z) = g ↔ glueKey z = (PMSubstrate.Generation.key g).val := by
+  have chart : ∀ k : PMSubstrate.Glue,
+      matchingGlueKey k = (PMSubstrate.Generation.key (libraryIndex k)).val := by decide +kernel
+  have injective_chart : ∀ i j : Fin 3,
+      (PMSubstrate.Generation.key i).val = (PMSubstrate.Generation.key j).val ↔ i=j := by decide +kernel
+  rw [←matchingGlueKey_internal z hz,chart]
+  exact (injective_chart _ _).symm
 
 end PMElementaryParticles.ChannelPlacement

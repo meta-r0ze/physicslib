@@ -17,6 +17,7 @@ Absolute sets translated by different initial positions are not identified.
 -/
 
 namespace PMElementaryParticles.FootprintNoGo
+open PMSubstrate (Generation)
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
 open PMElementaryParticles.EPLabel PMElementaryParticles.EPLabelGen
 open PMElementaryParticles.EPSpine PMConstants.PacketGaugeActions
@@ -59,8 +60,8 @@ theorem norm_two_preserves_both_iff (z r : V)
 def singleSteps (g : Generation) (c : Channels) : List V :=
   rootList.filter fun r =>
     g.1 + glueKey r = g.1 ∧
-      internalContent (channelE8Gen (genIndex g) c + r) =
-        internalContent (channelE8Gen (genIndex g) c)
+      internalContent (channelE8Gen (PMSubstrate.Generation.index g) c + r) =
+        internalContent (channelE8Gen (PMSubstrate.Generation.index g) c)
 
 theorem singleSteps_eq (g : Generation) (c : Channels) :
     singleSteps g c = spacetimeRoots := by

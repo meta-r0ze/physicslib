@@ -29,7 +29,8 @@ closed-form spectrum, second-generation universality or comparison is claimed.
 -/
 
 noncomputable section
-namespace PMKAutomaton.SharedFlip
+namespace PMFermionConstants.SharedFlip
+open PMKAutomaton
 open Matrix PMAction PMConstants
 open scoped Kronecker
 
@@ -50,7 +51,7 @@ is a separate statement, refuted below for admissible controlled rates. -/
 theorem bare_beta_type_blind (c : Fin 3) :
  ∃ A : Matrix TypedModes.External TypedModes.External ℂ,
    TypedModes.onSites c betaOther=TypedModes.liftInternal c A :=
- ⟨betaOther ⊗ₖ (1 : Matrix TypedModes.GenerationKey _ ℂ),rfl⟩
+ ⟨betaOther ⊗ₖ (1 : Matrix PMSubstrate.Generation _ ℂ),rfl⟩
 
 /-- A symbolic counterprofile: electron rate is twice the rate of the other
 species. For positive a every attempt is strictly inside the admitted interval.
@@ -92,7 +93,7 @@ def rateMatrix (a : ℝ) (c : Fin 3) : Matrix (TypedModes.InternalCarrier c) (Ty
  diagonal (fun v=>(delta a c v:ℂ))
 
 def flip (a : ℝ) (c : Fin 3) : Matrix (TypedModes.Mode c) (TypedModes.Mode c) ℂ :=
- (betaOther ⊗ₖ (1 : Matrix TypedModes.GenerationKey TypedModes.GenerationKey ℂ)) ⊗ₖ rateMatrix a c
+ (betaOther ⊗ₖ (1 : Matrix PMSubstrate.Generation PMSubstrate.Generation ℂ)) ⊗ₖ rateMatrix a c
 
 theorem rateMatrix_hermitian (a : ℝ) (c : Fin 3) : (rateMatrix a c).IsHermitian := by
  ext v w
@@ -113,12 +114,12 @@ theorem commutes_charge_and_species (a : ℝ) (c : Fin 3) (t : RequirementTable.
  flip a c*((1 : Matrix TypedModes.External TypedModes.External ℂ) ⊗ₖ TypedModes.typeProjector c t)=
    ((1 : Matrix TypedModes.External TypedModes.External ℂ) ⊗ₖ TypedModes.typeProjector c t)*flip a c := by
  constructor <;> simp only [flip,← mul_kronecker_mul,mul_one,one_mul]
- · exact congrArg (fun B=>(betaOther ⊗ₖ (1 : Matrix TypedModes.GenerationKey _ ℂ)) ⊗ₖ B)
+ · exact congrArg (fun B=>(betaOther ⊗ₖ (1 : Matrix PMSubstrate.Generation _ ℂ)) ⊗ₖ B)
     (Matrix.commute_diagonal _ _).eq
- · exact congrArg (fun B=>(betaOther ⊗ₖ (1 : Matrix TypedModes.GenerationKey _ ℂ)) ⊗ₖ B)
+ · exact congrArg (fun B=>(betaOther ⊗ₖ (1 : Matrix PMSubstrate.Generation _ ℂ)) ⊗ₖ B)
     (Matrix.commute_diagonal _ _).eq
 
-theorem flip_entry (a : ℝ) (c : Fin 3) (g : TypedModes.GenerationKey)
+theorem flip_entry (a : ℝ) (c : Fin 3) (g : PMSubstrate.Generation)
  (v : TypedModes.InternalCarrier c) :
  flip a c (((Sum.inl 2),g),v) (((Sum.inl 0),g),v)=(delta a c v:ℂ) := by
  simp [flip,rateMatrix,betaOther_blocks,kroneckerMap_apply,ConcreteFermion.beta]
@@ -136,7 +137,7 @@ external matrix A tensor 1, even though it is Hermitian and charge-preserving. -
 theorem not_type_blind (a : ℝ) (ha : 0<a) :
  ¬∃ A : Matrix TypedModes.External TypedModes.External ℂ,flip a 0=TypedModes.liftInternal 0 A := by
  rintro ⟨A,hA⟩
- let g := TypedModes.keyEquiv 0
+ let g := PMSubstrate.Generation.keyEquiv 0
  have hn := congrArg (fun B=>B (((Sum.inl 2),g),SectorCharge.nu) (((Sum.inl 0),g),SectorCharge.nu)) hA
  have he := congrArg (fun B=>B (((Sum.inl 2),g),SectorCharge.electron) (((Sum.inl 0),g),SectorCharge.electron)) hA
  rw [flip_entry] at hn he
@@ -173,12 +174,12 @@ theorem rateMatrix_decomposition (a : ℝ) (c : Fin 3) :
 
 theorem flip_decomposition (a : ℝ) (c : Fin 3) :
  flip a c=(-a:ℂ) • TypedModes.onSites c betaOther+
-   (-a:ℂ) • ((betaOther ⊗ₖ (1 : Matrix TypedModes.GenerationKey _ ℂ)) ⊗ₖ TypedModes.typeProjector c .e) := by
+   (-a:ℂ) • ((betaOther ⊗ₖ (1 : Matrix PMSubstrate.Generation _ ℂ)) ⊗ₖ TypedModes.typeProjector c .e) := by
  rw [flip,rateMatrix_decomposition,kronecker_add,kronecker_smul,kronecker_smul]
  rfl
 
 local instance external_nonempty : Nonempty TypedModes.External :=
- ⟨(Sum.inl 0,TypedModes.keyEquiv 0)⟩
+ ⟨(Sum.inl 0,PMSubstrate.Generation.keyEquiv 0)⟩
 local instance internal_nonempty (c : Fin 3) : Nonempty (TypedModes.InternalCarrier c) := by
  obtain ⟨v,hv⟩ := TypedModes.type_nonempty c .n (by simp [TypedModes.RightSpecies])
  exact ⟨v⟩
@@ -205,7 +206,7 @@ theorem coherent_evolution_unitary (a t : ℝ) (c : Fin 3) :
 /-- The controlled coefficient is confined to the other wall. Even the
 reference-wall stationarity condition does not force the rates to be shared. -/
 theorem reference_wall_zero (a : ℝ) (c : Fin 3) (x : Fin 4 → ℂ)
- (u : TypedModes.GenerationKey → ℂ) (χ : TypedModes.InternalCarrier c → ℂ) :
+ (u : PMSubstrate.Generation → ℂ) (χ : TypedModes.InternalCarrier c → ℂ) :
  flip a c*ᵥTypedModes.tensor (TypedModes.tensor (Sum.elim (0 : Fin 4 → ℂ) x) u) χ=0 := by
  have hb : betaOther*ᵥ(Sum.elim (0 : Fin 4 → ℂ) x)=0 := by
   rw [betaOther_blocks,fromBlocks_mulVec]
@@ -214,4 +215,4 @@ theorem reference_wall_zero (a : ℝ) (c : Fin 3) (x : Fin 4 → ℂ)
  ext p
  simp [TypedModes.tensor]
 
-end PMKAutomaton.SharedFlip
+end PMFermionConstants.SharedFlip

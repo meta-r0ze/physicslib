@@ -32,7 +32,7 @@ noncomputable section
 namespace PMElementaryParticles.Catalogue
 open Matrix PMConstants PMConstants.PacketGaugeActions
 
-abbrev Matter := EPSpine.Generation × Channels
+abbrev Matter := PMSubstrate.Generation × Channels
 abbrev SignedMatter := Bool × Matter
 
 /-- Six off-diagonal colour matrix coordinates; diagonal traceless coordinates follow separately. -/
@@ -91,7 +91,7 @@ def weakContent : Object → WeakRep
   | .inr (.inr (.inl _)) => .adjointComponent
   | .inr (.inr (.inr _)) => .singlet
 
-def generation : Object → Option EPSpine.Generation
+def generation : Object → Option PMSubstrate.Generation
   | .inl m => some m.2.1
   | .inr _ => none
 
@@ -100,7 +100,7 @@ def rotationParity : Object → RotationParity
   | .inr _ => .integral
 
 theorem channels_per_generation : Fintype.card Channels=16 := by decide +kernel
-theorem generations : Fintype.card EPSpine.Generation=3 := EPSpine.generation_card
+theorem generations : Fintype.card PMSubstrate.Generation=3 := PMSubstrate.Generation.card
 theorem matter_count : Fintype.card Matter=48 := by decide +kernel
 theorem signed_matter_count : Fintype.card SignedMatter=96 := by decide +kernel
 

@@ -81,8 +81,8 @@ agrees at tiers 0 and 1 (silent span rank 0, 1) and disagrees at tier 2 (rank 4)
 
 ### Generations
 
-The generation count is an upstream input: KA `GenerationClock` gives three
-keys. `silent_tier_square` gives silent-root counts 0, 2, 8 = 2 n^2 at the
+The canonical upstream type has three keys (`PMSubstrate.Generation.card`).
+KA `GenerationClock` supplies their clock geometry. `silent_tier_square` gives silent-root counts 0, 2, 8 = 2 n^2 at the
 reordered keys (observation only). These silent roots are the in-phase lepton mass hops
 (`MassHop.in_phase_hops`); the hop key is the generation key (`MassHop.hop_key`). The
 open item is the key-to-tier map.
@@ -151,3 +151,134 @@ Lean docstrings; retired code stays in git history.
 | Tier-1 leg count sigma; one-flip Protocol pi | Wrong subsystem (A rule applied to C) | `BoundaryInterface` |
 | chi * Delta^2 as tau's tier-2 term | chi belongs to C | `TierTwoGap` |
 | Generation count derived in A | Count is upstream (`GenerationClock`) | `CoefficientPremises` |
+
+
+## Generation chain
+
+| This library supplies | Takes from below | Used above | If a result fails |
+| --- | --- | --- | --- |
+| Generation mass readings: Tier Ladder, MassHop, GenerationDiagonal, LightSplit and CriticalLoop/CriticalSpectrum | GenerationKeys; KA clock/typed walk; EP placement; PMAction generic spectra/Schur laws | PMFlavor consumes mass results; downstream composites consume the established ledger APIs | Check physical admission, carriers, detuning, held region and currency here. Clock geometry alone does not set these. |
+
+
+## Generation-chain move and exception inventory
+
+| Module | Old library | New library / status | Reason |
+| --- | --- | --- | --- |
+| GenerationKeys (new canonical home) | — | PMSubstrate | Existing types/charts/cardinality/equivalence moved here; no new physical index choice |
+| GenerationDiagonal | PMAction | PMFermionConstants | Mass reading; unused transitive imports removed below; duplicate crossing result cites InterWallDiagonal |
+| LightSplit | PMAction | PMFermionConstants | Mass split reading; ReferenceWallFactorization needs CompositeSchur, not this import |
+| CriticalLoop | PMAction | PMFermionConstants | Generation-loop mass/deficit reading |
+| CriticalSpectrum | PMElementaryParticles | PMFermionConstants | Only consumer of CriticalLoop; mass adapter, not catalogue identity |
+| GenerationCurrent | PMAction | PMFlavor | Mixing/current reading; unused imports removed from DetunedWire and UndetunedWall |
+| GenerationWeak | PMConstants | PMFlavor | Only EventTransfer consumes it; charged-current generation interpretation |
+| Generations | PMAction | kept | Lowest packet/omitted-class identity and reversible encoding; GenerationVacuumChoice and KA SubstrateSchedule use them |
+| GenerationEncoding | PMAction | kept | Lowest packet/omitted-class identity and reversible encoding; GenerationVacuumChoice and KA SubstrateSchedule use them |
+| GenerationLabel | PMAction | kept | Key-parametric label conservation; ReferenceRouting, SignFlip and ExchangeAxis use them. Glue copies removed; root_move_conserves is canonical |
+| GenerationSector | PMAction | kept | Key-parametric label conservation; ReferenceRouting, SignFlip and ExchangeAxis use them. Glue copies removed; root_move_conserves is canonical |
+| GenerationWalls | PMAction | kept | Canonical wall/class encoding and support; PMConstants/KA users prevent upward moves |
+| GenerationOrientation | PMAction | kept | Canonical wall/class encoding and support; PMConstants/KA users prevent upward moves |
+| GenerationParity | PMAction | kept | Canonical wall/class encoding and support; PMConstants/KA users prevent upward moves |
+| GenerationHistory | PMAction | kept | Packet identity/history encoding, no mass/key reading; InCycleEvent uses it |
+| InterWallDiagonal | PMAction | kept | Generic crossing/traceless algebra used by LabelInsertion; canonical crossing_changes_generation |
+| CyclicSeesaw | PMAction | kept | Generic cyclic matrix/Schur algebra used by ColourWallCrossing and CrossingScale |
+| CompositeSchur | PMAction | kept | Generic block Schur algebra used by ExactZeroMode and higher mass readings |
+| NormalizedSchur | PMAction | kept | Actual importer JointVacuumGap; the inventory no-user claim is false |
+| LightLeakage | PMAction | kept | Generic Hilbert residual and Clifford hop lemmas, no generation label/clock data; not duplicate readings |
+| ZeroModeCoupling | PMAction | kept | Generic Hilbert residual and Clifford hop lemmas, no generation label/clock data; not duplicate readings |
+| ReferenceDetuning | PMAction | kept | Generic eight-component stationary-wall algebra; WilsonRoots, SectorPillarsCPG and OtherWallStationary need it |
+| ChiralLightBand | PMAction | kept | Generic projected wall spectrum; WallCurrentWeights and GappedGluedCrossing need it |
+| DetunedWire | PMAction | kept / split | Matrix operator stays generic; single_wall_class interpretation moves to FC GenerationDiagonal |
+| ReferenceWallFactorization | PMAction | kept | Generic symbolic matrix identities: KA FixedWalk.forward_factorization uses the factorization; DetunedWire uses the rotation/undetuned operator algebra. Key-indexed physical masses are read in FC |
+| ReferenceWallRotation | PMAction | kept | Generic symbolic matrix identities: KA FixedWalk.forward_factorization uses the factorization; DetunedWire uses the rotation/undetuned operator algebra. Key-indexed physical masses are read in FC |
+| UndetunedWall | PMAction | kept | Generic symbolic matrix identities: KA FixedWalk.forward_factorization uses the factorization; DetunedWire uses the rotation/undetuned operator algebra. Key-indexed physical masses are read in FC |
+| GenerationClock | PMKAutomaton | kept | Clock/key geometry and generation-blind walk; local charts now use GenerationKeys |
+| GenerationIndex | PMKAutomaton | kept | Clock/key geometry and generation-blind walk; local charts now use GenerationKeys |
+| SilentFrame | PMKAutomaton | kept | Clock/key geometry and generation-blind walk; local charts now use GenerationKeys |
+| LineCount | PMKAutomaton | kept | Clock/key geometry and generation-blind walk; local charts now use GenerationKeys |
+| TypedModes | PMKAutomaton | kept | Geometry/placement retained; duplicate nonzero/raw key aliases deleted |
+| ClockSymmetry | PMKAutomaton | kept | Geometry/placement retained; duplicate nonzero/raw key aliases deleted |
+| WallCrossing | PMKAutomaton | kept | Geometry/placement retained; duplicate nonzero/raw key aliases deleted |
+| EPSpine | PMElementaryParticles | kept | Catalogue/placement retained; type, index and key tables moved to the substrate; bridge here; wallClass now cites the canonical incidence chart |
+| EPLabelGen | PMElementaryParticles | kept | Catalogue/placement retained; type, index and key tables moved to the substrate; bridge here; wallClass now cites the canonical incidence chart |
+| GluedExcursions | PMElementaryParticles | kept | Catalogue/placement retained; type, index and key tables moved to the substrate; bridge here; wallClass now cites the canonical incidence chart |
+| ChannelPlacement | PMElementaryParticles | kept | Catalogue/placement retained; type, index and key tables moved to the substrate; bridge here; wallClass now cites the canonical incidence chart |
+| ControlledGluedRegister | PMElementaryParticles | kept | Catalogue/placement retained; type, index and key tables moved to the substrate; bridge here; wallClass now cites the canonical incidence chart |
+| GenerationIndexBridge | PMElementaryParticles | kept | Identity, geometric adapters, conservation and placement; no physical family selected |
+| GenerationOrbits | PMElementaryParticles | kept | Identity, geometric adapters, conservation and placement; no physical family selected |
+| FullGenerationOrbits | PMElementaryParticles | kept | Identity, geometric adapters, conservation and placement; no physical family selected |
+| TrialityWalk | PMElementaryParticles | kept | Identity, geometric adapters, conservation and placement; no physical family selected |
+| FootprintNoGo | PMElementaryParticles | kept | Identity, geometric adapters, conservation and placement; no physical family selected |
+| TierLedger | PMElementaryParticles | kept | Both immutable manifests reference them; legacy comparison ledgers |
+| LeptonMasses | PMElementaryParticles | kept | Both immutable manifests reference them; legacy comparison ledgers |
+| QuarkMasses | PMElementaryParticles | kept | Both immutable manifests reference them; legacy comparison ledgers |
+| KoideSelection | PMElementaryParticles | kept | Both immutable manifests reference them; legacy comparison ledgers |
+| KoideSplit | PMElementaryParticles | kept | Both immutable manifests reference them; legacy comparison ledgers |
+| SubstrateLedger | PMElementaryParticles | kept | Both immutable manifests reference them; legacy comparison ledgers |
+| SpeciesFootprints | PMSubstrate | kept | Legacy resource ledger also used below FC by running constants and later composites |
+| MassHop | PMFermionConstants | kept | Mass-hop/held-record/partition readings; MassHop placedKey copy removed |
+| LocalizationFloor | PMFermionConstants | kept | Mass-hop/held-record/partition readings; MassHop placedKey copy removed |
+| CoefficientPremises | PMFermionConstants | kept | Mass-hop/held-record/partition readings; MassHop placedKey copy removed |
+| GenerationBreaking | PMFlavor | kept | Mixing and physical family assignment; consumes canonical identity instead of defining it |
+| GenerationLink | PMFlavor | kept | Mixing and physical family assignment; consumes canonical identity instead of defining it |
+| GenerationPersistence | PMFlavor | kept | Mixing and physical family assignment; consumes canonical identity instead of defining it |
+| ThirdGenerationMixing | PMFlavor | kept | Mixing and physical family assignment; consumes canonical identity instead of defining it |
+| ExchangeConventions | PMFlavor | kept | Mixing and physical family assignment; consumes canonical identity instead of defining it |
+| ReferenceFlavour | PMFlavor | kept | Mixing and physical family assignment; consumes canonical identity instead of defining it |
+| LightSpectrum | PMKAutomaton | PMAction | Generic parameterized matrix spectrum; only PMAction imports. KA SectorPillarsCPG/FlipReadPricing and EP SectorStability need it below FC |
+| CarrierRatio | PMKAutomaton | PMAction | Generic carrier/spectrum ratio identities; KA RestSchedule needs them below FC |
+| SharedFlip | PMKAutomaton | PMFermionConstants | Typed mass-rate counterexample; no lower-layer consumer, only the former KA root |
+
+### Key convention bridge
+
+`PMElementaryParticles.ChannelPlacement.generation_key_bridge g z hz` proves
+`libraryIndex (internalKey z) = g` iff
+`ClockAlignment.glueKey z = (PMSubstrate.Generation.key g).val`, for every
+coset root z. It relates the actual p/t/s and a/c/beta pairings through the
+existing matchingGlueKey chart. The internal libraryIndex now composes that
+chart with the canonical Generation.index, rather than copying its lookup table. It does not falsely equate raw parity pairs
+on arbitrary lattice vectors. `MassHop.hop_key` now uses the SAME canonical
+key as EP, with no local placedKey table. The tier-order and omitted-class
+indices are explicit cyclic reindexings of that chart, not new generations.
+
+The canonical source is `PMSubstrate.GenerationKeys`: `Glue`, `Generation`,
+`Generation.key`, `index`, `omittedIndex`, `packetToKey` and `keyEquiv`.
+No physical family, mass rate, hierarchy or numeric value changes in this split.
+
+
+## Critical generation loop: determinant, Margin and the deficit
+
+| Result | Lean object | Scope |
+| --- | --- | --- |
+| Economy is a critical loop | `PMFermionConstants.CriticalLoop.critical_iff`, `economy_is_critical`, `zero_detuning_critical` | For delta nonzero, det(delta*1+cyc kappa)=0 iff prod(kappa)/(-delta)^3=1. At delta=0 use the product-zero test instead of division. |
+| Sign of a deficit | `gain_sign`, `deficit_determinant`, `raw_deficit_determinant`, `opposite_deficit_determinant`, `wrong_sign_no_zero_mode` | Normalized gain 1-eps, or RAW signed gain -(1-eps), gives det=eps*delta^3. A negative normalized gain gives det=(2-eps)*delta^3 and is not near a zero mode at eps=0. |
+| Criticality does not force zero metric Margin | `critical_positive_margin` | An explicit critical loop lies inside a viable interval with positive infDist to its complement. Spectral zero and a physical non-viable boundary are not identified by the tree. Generic fragility is applicable only after a boundary identification; it supplies arbitrarily small fatal perturbations, not failure under every nonzero perturbation. |
+| Deficit lifts the determinant | `forwardDeficit`, `forward_deficit_det`, `forward_deficit_nonsingular`, `deficit_nonsingular` | The specified real forward path has det M=-eps*(1-eps)*t^6*k^6. For k,t>0 and 0<eps<1 it is nonsingular. This is not a selection or persistence requirement for eps. |
+| Coefficient and finite error | `linearCoefficient`, `coefficient_four`, `ratio_error_identity`, `conditional_ratio_error_bound`, `coefficient_from_heavy`; PMFermionConstants `PMFermionConstants.CriticalSpectrum.coefficient_matches` | The critical determinant-response coefficient is c(t)=2t^4/[(t^4+t^2+1)(sqrt((t^4-1)^2+4t^2(t^4+t^2+1))-|t^4-1|)]. At t=4, 0.05820<c<0.05821. The operator's heavy-mode variation estimate is still needed to assert its full quadratic-error spectrum law. |
+
+The finite bound is explicit: for nonnegative eps,P,L, D0>0, D>=D0/2 and
+|D-D0|<=L*eps,
+
+`|eps*(1-eps)*P/D - eps*P/D0| <= 2P(L+D0)/D0^2 * eps^2`.
+
+For the real forward path P=t^6*k^6 and D=m2^2*m3. The critical denominator
+D0 supplies c=P/D0. This is a CONDITIONAL ratio bound: no unproved perturbation
+bound for the actual nonzero singular modes is silently supplied. The specified
+path is real; a general complex carrier perturbation needs its own invariants
+and spectral estimate. PMFermionConstants `PMFermionConstants.CriticalSpectrum.product_coefficient_four_lt_one` and
+`unit_product_limit_four_impossible` show that the determinant coefficient of m1*m3/(eps*m2^2) is below one at fixed
+t=4. Thus the proposed unit coefficient is not the exact fixed-t first-order
+coefficient; a large-t approximation would be an additional limit.
+
+### Existing deficit candidates (no candidate is selected)
+
+| Candidate | Existing Lean object | Derived eps_loop? | Implied m1/m2 |
+| --- | --- | --- | --- |
+| Substrate Margin term / noise floor | `PMSubstrate.marginTerm`, `PersistenceEvents.corrections_as_probabilities` | None: a substrate event weight is not a relative determinant deficit or a particle failure boundary. | None without the missing map. |
+| VEV axis shares | PMConstants `VevNoise.noise_share`, `VevReadout.normalized_share` | None: shares are Y/3 under the stated repair/symmetry premises, with a VEV readout; no generation-loop deficit identification follows. | None. Substituting Y or Y/3 for eps would be a new premise. |
+| Fixed walk rates / Wilson point | KA `FixedWalk.fixedRates`, `fixedWilsonPoint_eq` | None: the bare kinetic/Wilson cancellation is not the relative interacting carrier-cycle deficit. | None. |
+| Node legs and passage weights | PMAction `NodeElimination`; KA `NodeCarriers`, `SectorToll` | None: passage amplitudes, admittances and event prices are distinct from the loop's relative determinant deficit. | None. |
+| Physical non-viable set and disturbance / correction execution | Generic `Pillars.fragility`, `MinimumMargin`; KA `ColourMap.ReferenceRecord` | Not supplied for the generation loop. Criticality alone does not construct it. | None until that boundary and perturbation are derived. |
+
+First-generation mass as a Margin effect is therefore an open identification,
+not a theorem requiring a deficit for persistence. No eps value or measured
+comparison is introduced here.

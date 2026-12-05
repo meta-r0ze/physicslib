@@ -2,11 +2,9 @@
 
 - Derive the physical zero-mode texture frame and its next-order off-diagonal perturbation, including any third-state coupling. Prove an up-rotation error and the charged-current identification before applying `TextureZeroReadout.DownSectorCarriesCabibbo`; resolve whether the aperture is an angle or a sine entry for that readout.
 
-[SCOPE](../../SCOPE.md#named-premises) records the inputs. The [EP catalogue](../PMElementaryParticles/OVERVIEW.md#catalogue) owns particle identification.
-
 ## Upstream inputs first
 
-- Derive physical typed-sector admission, its reference/current contract and event price. Generic record and transport identities alone do not supply these inputs.
+- Derive the native charged-current and external readout contract between admitted typed catalogue modes; consume EP identity and FC masses without redefining the generation chart.
 
 ## Native charged-current event
 

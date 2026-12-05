@@ -31,7 +31,8 @@ No deficit is selected, and first-generation mass as a Margin effect remains
 a candidate identification, not a consequence of determinant criticality.
 -/
 noncomputable section
-namespace PMAction.CriticalLoop
+namespace PMFermionConstants.CriticalLoop
+open PMAction
 open Matrix ReferenceWallRotation
 
 /-- Normalized loop gain, critical at +1 when delta is nonzero. -/
@@ -210,4 +211,4 @@ theorem coefficient_from_heavy (t a b : ℝ) (ha : a≠0) (hb : b≠0)
  field_simp
  linear_combination t^4*hprod
 
-end PMAction.CriticalLoop
+end PMFermionConstants.CriticalLoop

@@ -24,3 +24,6 @@ lake exe cache get
   for the sample and `tollTerm` for the price.
 - **Units.** SIUnits derives the real conversion factors from exact rational
   inputs. Electron time stays in the EP lifetime conversion.
+
+Generation ownership and upstream/downstream failure lookup are in the
+[Generation chain](OVERVIEW.md#generation-chain) table.

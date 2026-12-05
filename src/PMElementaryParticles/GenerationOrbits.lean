@@ -29,7 +29,7 @@ Each generation orbit is a singleton, for all five visible classes.
 | 3 | neutrino | {0}, {1}, {2} | {0,1,2} |
 | 5 | electron | {0}, {1}, {2} | {0,1,2} |
 
-Indices are EPLabelGen.genIndex: 0 = (0,1), 1 = (1,0), 2 = (1,1).
+Indices are PMSubstrate.Generation.index: 0 = (0,1), 1 = (1,0), 2 = (1,1).
 The tier lists are TierLedger.tiersFor, not assignments of those indices.
 GluedExcursions.class_species_inventory certifies the seven class/species
 rows using the carrier axis, sign and wall rule. No light/heavy index is derived.
@@ -55,6 +55,7 @@ using cv still impose different symmetry conditions.
 
 noncomputable section
 namespace PMElementaryParticles.GenerationOrbits
+open PMSubstrate (Generation)
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
 open PMKAutomaton.ClockTickWeights PMSubstrate.Lattices
 open PMElementaryParticles.EPSpine PMElementaryParticles.EPLabelGen
@@ -96,7 +97,7 @@ def sliceReflection (r : SliceRoot) : Equiv.Perm V :=
 def sliceGroup : Subgroup (Equiv.Perm V) :=
   Subgroup.closure (Set.range sliceReflection)
 
-private def keyHom : V →+ (ZMod 2 × ZMod 2) where
+private def keyHom : V →+ (PMSubstrate.Glue) where
   toFun := glueKey
   map_zero' := by decide +kernel
   map_add' := glueKey_add
@@ -167,7 +168,7 @@ theorem generationAction_range : generationAction.range = ⊥ := by
 
 /-- The finite action table is the identity on all three library indices. -/
 theorem generation_action_table : ∀ g : Fin 3,
-    genIndex (generationAction 1 (GluedExcursions.generationAt g)) = g := by
+    PMSubstrate.Generation.index (generationAction 1 (PMSubstrate.Generation.key g)) = g := by
   decide +kernel
 
 /-- All generation-specific channel placements are fixed, before taking classes. -/
@@ -205,8 +206,8 @@ existing weak/colour orbit; the image generation is the induced key action. -/
 def RespectsClass (s : sliceGroup) (k : Fin 6) : Prop :=
   ∀ (g : Generation) (c : Channels), classOf c = k →
     ∃ d : Channels, classOf d = k ∧ PMConstants.ProgramClasses.Joined c d ∧
-      s.val (channelE8Gen (genIndex g) c) =
-        channelE8Gen (genIndex (generationAction s g)) d
+      s.val (channelE8Gen (PMSubstrate.Generation.index g) c) =
+        channelE8Gen (PMSubstrate.Generation.index (generationAction s g)) d
 
 theorem respectsClass_all (s : sliceGroup) (k : Fin 6) : RespectsClass s k := by
   intro g c hc
@@ -226,7 +227,7 @@ theorem classGroup_eq_top (k : Fin 6) : classGroup k = ⊤ := by
 /-- Reachability of generation indices under the class-respecting group. -/
 def SameGenerationOrbit (k : Fin 6) (g h : Fin 3) : Prop :=
   ∃ s : classGroup k,
-    genIndex (generationAction s.val (GluedExcursions.generationAt g)) = h
+    PMSubstrate.Generation.index (generationAction s.val (PMSubstrate.Generation.key g)) = h
 
 /-- All five visible classes (indeed all six classes) have singleton orbits. -/
 theorem sameGenerationOrbit_iff (k : Fin 6) (g h : Fin 3) :
@@ -234,9 +235,9 @@ theorem sameGenerationOrbit_iff (k : Fin 6) (g h : Fin 3) :
   constructor
   · rintro ⟨s, hs⟩
     simpa only [generationAction, MonoidHom.one_apply, Equiv.Perm.one_apply,
-      GluedExcursions.generationAt_index] using hs
+      PMSubstrate.Generation.key_index] using hs
   · rintro rfl
-    exact ⟨1, GluedExcursions.generationAt_index g⟩
+    exact ⟨1, PMSubstrate.Generation.key_index g⟩
 
 /-- A finite orbit report, certified against actual group reachability below. -/
 def orbitPartition : Finset (Finset (Fin 3)) := Finset.univ.image (fun g => {g})
@@ -323,23 +324,23 @@ theorem sameProgramOrbit_generation (k : Fin 6) (p q : Program)
 /-- An arbitrary invariant diagnostic can separate generations. This supplies
 no physical cost definition. -/
 theorem generation_diagnostic_invariant (s : sliceGroup) (p : Program) :
-    genIndex (programAction s p).generation = genIndex p.generation := rfl
+    PMSubstrate.Generation.index (programAction s p).generation = PMSubstrate.Generation.index p.generation := rfl
 
 theorem generation_diagnostic_separates (p q : Program)
     (h : p.generation ≠ q.generation) :
-    genIndex p.generation ≠ genIndex q.generation :=
-  fun heq => h (genIndex_bijective.injective heq)
+    PMSubstrate.Generation.index p.generation ≠ PMSubstrate.Generation.index q.generation :=
+  fun heq => h (PMSubstrate.Generation.index_bijective.injective heq)
 
 /-- Even a real-valued invariant function need not tie distinct generations.
 This is a logical counterexample to a forced equality, not a mass proposal. -/
 theorem invariant_can_separate (p q : Program) (hne : p.generation ≠ q.generation) :
     ∃ f : Program → ℝ,
       (∀ (s : sliceGroup) (x : Program), f (programAction s x) = f x) ∧ f p ≠ f q := by
-  refine ⟨fun x => ((genIndex x.generation).val : ℝ), fun _ _ => rfl, ?_⟩
+  refine ⟨fun x => ((PMSubstrate.Generation.index x.generation).val : ℝ), fun _ _ => rfl, ?_⟩
   intro heq
   apply generation_diagnostic_separates p q hne
   apply Fin.ext
-  change ((genIndex p.generation).val : ℝ) = ((genIndex q.generation).val : ℝ) at heq
+  change ((PMSubstrate.Generation.index p.generation).val : ℝ) = ((PMSubstrate.Generation.index q.generation).val : ℝ) at heq
   exact_mod_cast heq
 
 /-! ## Checks against the raw two-root geometry -/
@@ -390,6 +391,6 @@ theorem two_tick_generation : ∀ g : Fin 3,
 
 /-- The generation carrying the ±2 excursions is fixed, as are the others. -/
 theorem two_tick_generation_fixed (s : sliceGroup) :
-    generationAction s (GluedExcursions.generationAt 0) = GluedExcursions.generationAt 0 := rfl
+    generationAction s (PMSubstrate.Generation.key 0) = PMSubstrate.Generation.key 0 := rfl
 
 end PMElementaryParticles.GenerationOrbits

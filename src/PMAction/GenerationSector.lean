@@ -1,3 +1,4 @@
+import PMAction.GenerationLabel
 import Mathlib.Algebra.CharP.Two
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
@@ -17,7 +18,7 @@ A generation state puts a nontrivial class `b` on wall 1 and a nontrivial class 
 relating the two state spaces is the next step (`TODO.md`).
 
 **E₈ moves (translations by `(a, a)`).**
-* `glue_conserves_label`: they conserve the label.
+* `PMAction.GenerationLabel.root_move_conserves`: they conserve the label.
 * `glue_keeps_iff`: on a generation state they give a generation state exactly for `a = 0` (a `D₄`
   root move, classes unchanged) or `a = b + c`, the label.
 * `label_glue_swaps`: translation by the label swaps the two classes between the walls,
@@ -45,42 +46,35 @@ can make; that, the orientation, and the relation to the wall-encoded modes are 
 
 namespace PMAction.GenerationSector
 
-/-- The glue group `D₄*/D₄`. -/
-abbrev Glue := ZMod 2 × ZMod 2
+/- The glue group `D₄*/D₄`. -/
 
 /-- A generation state: distinct nontrivial classes on the two walls. -/
-def IsGen (b c : Glue) : Prop := b ≠ 0 ∧ c ≠ 0 ∧ b ≠ c
+def IsGen (b c : PMSubstrate.Glue) : Prop := b ≠ 0 ∧ c ≠ 0 ∧ b ≠ c
 
-instance (b c : Glue) : Decidable (IsGen b c) := by unfold IsGen; infer_instance
+instance (b c : PMSubstrate.Glue) : Decidable (IsGen b c) := by unfold IsGen; infer_instance
 
 /-- **Six ordered pairs**, two orientations for each of the three labels. -/
 theorem gen_count :
-    (Finset.univ.filter (fun p : Glue × Glue => IsGen p.1 p.2)).card = 6 := by decide
-
-/-- `E₈` translations conserve the label. -/
-theorem glue_conserves_label (b c a : Glue) : (b + a) + (c + a) = b + c := by
-  have h : a + a = 0 := by revert a; decide
-  calc (b + a) + (c + a) = (b + c) + (a + a) := by abel
-    _ = b + c := by rw [h, add_zero]
+    (Finset.univ.filter (fun p : PMSubstrate.Glue × PMSubstrate.Glue => IsGen p.1 p.2)).card = 6 := by decide
 
 /-- **An `E₈` translation keeps a generation state exactly for `a = 0` or `a = label`.** -/
-theorem glue_keeps_iff : ∀ b c a : Glue, IsGen b c →
+theorem glue_keeps_iff : ∀ b c a : PMSubstrate.Glue, IsGen b c →
     (IsGen (b + a) (c + a) ↔ a = 0 ∨ a = b + c) := by decide
 
 /-- **Translation by the label swaps the classes between the walls.** -/
-theorem label_glue_swaps : ∀ b c : Glue, IsGen b c →
+theorem label_glue_swaps : ∀ b c : PMSubstrate.Glue, IsGen b c →
     b + (b + c) = c ∧ c + (b + c) = b := by decide
 
 /-- **A wall-1 shift keeps a generation state exactly when it is the other wall's class.** -/
-theorem shift_keeps_iff : ∀ b c a : Glue, IsGen b c → a ≠ 0 →
+theorem shift_keeps_iff : ∀ b c a : PMSubstrate.Glue, IsGen b c → a ≠ 0 →
     (IsGen (b + a) c ↔ a = c) := by decide
 
 /-- After the wall-1 shift by `c`, the label is `b`. -/
-theorem shift_new_label : ∀ b c : Glue, IsGen b c → (b + c) + c = b := by decide
+theorem shift_new_label : ∀ b c : PMSubstrate.Glue, IsGen b c → (b + c) + c = b := by decide
 
 /-- **The same on wall 2**: a shift by `a` keeps a generation state exactly when `a = b`, and the
 label becomes `c`. -/
-theorem shift2_keeps_iff : ∀ b c a : Glue, IsGen b c → a ≠ 0 →
+theorem shift2_keeps_iff : ∀ b c a : PMSubstrate.Glue, IsGen b c → a ≠ 0 →
     (IsGen b (c + a) ↔ a = b) ∧ (a = b → b + (c + a) = c) := by decide
 
 end PMAction.GenerationSector

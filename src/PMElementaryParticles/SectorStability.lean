@@ -2,7 +2,7 @@ import PMElementaryParticles.CatalogueSelection
 import PMElementaryParticles.MuonLifetime
 import PMElementaryParticles.TauLifetime
 import PMElementaryParticles.DecayLaw
-import PMKAutomaton.LightSpectrum
+import PMAction.LightSpectrum
 import PersistenceMechanics.DecayChannel
 
 /-!
@@ -75,28 +75,28 @@ theorem zero_mode_no_cheaper (energy : Object → ℝ) (p : Object)
 /-- The existing forward closed forms give a strict heavy ordering on this
 nondegenerate domain; no ordering is inferred at its degenerate points. -/
 theorem forward_strict_order (k t : ℝ) (hk : 0<k) (ht : 2≤t) :
-    0<PMKAutomaton.LightSpectrum.plusSmall k t ∧
-      PMKAutomaton.LightSpectrum.plusSmall k t<PMKAutomaton.LightSpectrum.plusLarge k t := by
- obtain ⟨ha,_,hp,_⟩ := PMKAutomaton.LightSpectrum.plus_masses k t
+    0<PMAction.LightSpectrum.plusSmall k t ∧
+      PMAction.LightSpectrum.plusSmall k t<PMAction.LightSpectrum.plusLarge k t := by
+ obtain ⟨ha,_,hp,_⟩ := PMAction.LightSpectrum.plus_masses k t
  have ht0 : 0<t := by linarith
- have hprod : 0<PMKAutomaton.LightSpectrum.plusSmall k t*
-     PMKAutomaton.LightSpectrum.plusLarge k t := by
+ have hprod : 0<PMAction.LightSpectrum.plusSmall k t*
+     PMAction.LightSpectrum.plusLarge k t := by
   rw [hp]
-  unfold PMKAutomaton.LightSpectrum.plusProduct
+  unfold PMAction.LightSpectrum.plusProduct
   positivity
- have hapos : 0<PMKAutomaton.LightSpectrum.plusSmall k t := by nlinarith
+ have hapos : 0<PMAction.LightSpectrum.plusSmall k t := by nlinarith
  have hsq : 4≤t^2 := by nlinarith
  have hfour : 1<t^4 := by nlinarith [sq_nonneg (t^2-4)]
  have hgap : 0<k^2*|t^4-1| :=
   mul_pos (sq_pos_of_pos hk) (abs_pos.mpr (by linarith))
  refine ⟨hapos,?_⟩
- dsimp [PMKAutomaton.LightSpectrum.plusSmall,PMKAutomaton.LightSpectrum.plusLarge]
+ dsimp [PMAction.LightSpectrum.plusSmall,PMAction.LightSpectrum.plusLarge]
  nlinarith
 
 /-- Strict charged-lepton and neutrino ordering is an admitted mode reading.
 LightSpectrum.plus_masses alone is non-strict and permits degeneracy. -/
 structure ModeIdentification (energy : Object → ℝ) where
- key : Fin 3 → EPSpine.Generation
+ key : Fin 3 → PMSubstrate.Generation
  charged : Fin 3 → ℝ
  neutral : Fin 3 → ℝ
  charged_energy : ∀ i, energy (chargedLepton (key i))=charged i
@@ -115,7 +115,7 @@ theorem lightest_stable (energy : Object → ℝ) (m : ModeIdentification energy
 
 /-- Q/B/L conserve the labels of a radiative lower-generation final. Hence
 those conservation laws cannot alone imply charged-current exclusivity. -/
-theorem radiative_cheaper (energy : Object → ℝ) (g h : EPSpine.Generation)
+theorem radiative_cheaper (energy : Object → ℝ) (g h : PMSubstrate.Generation)
     (hph : energy photon=0) (hE : energy (chargedLepton h)<energy (chargedLepton g)) :
     energy (chargedLepton g)-energy (chargedLepton h) ∈ CheaperGaps energy (chargedLepton g) := by
  have hne : chargedLepton g ≠ chargedLepton h := by
@@ -136,7 +136,7 @@ theorem heavy_positive_gaps (energy : Object → ℝ) (m : ModeIdentification en
  exact ⟨⟨_,radiative_cheaper energy _ _ hph h01⟩,⟨_,radiative_cheaper energy _ _ hph h02⟩⟩
 
 /-- The actual weak three-body final needs its own neutrino threshold. -/
-theorem charged_current_gap (energy : Object → ℝ) (g h : EPSpine.Generation)
+theorem charged_current_gap (energy : Object → ℝ) (g h : PMSubstrate.Generation)
     (hE : energy (chargedLepton h)+energy (neutrino g)+energy (neutrino h true)<
       energy (chargedLepton g)) (hne : chargedLepton g ≠ chargedLepton h) :
     energy (chargedLepton g)-(energy (chargedLepton h)+energy (neutrino g)+

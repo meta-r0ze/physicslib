@@ -220,3 +220,10 @@ are proved by induction for arbitrary period n, not by enumeration at 43.
 These are geometry theorems, not a proof that a fermion holds the cone or
 pays one event per held site; EP's named `TierLedger.TierLadder` supplies that
 separate F2 Capacity reading.
+
+
+## Generation chain
+
+| This library supplies | Takes from below | Used above | If a result fails |
+| --- | --- | --- | --- |
+| Canonical glue group, nonzero key type, placed-index chart and omitted-class conversion | GenerationKeys; Channels.glueClass | PMAction labels; KA clock; EP placement; FC and PMFlavor | Check Generation.key/index first. A chart is not a physical family assignment. |

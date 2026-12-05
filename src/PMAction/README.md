@@ -64,3 +64,6 @@ stated hypotheses; it does **not** select the physical inputs.
 ## Verification
 
 Run `./build.sh PMAction` and `./build.sh audit`. No Paper III–VI imports; permitted axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+Generation ownership and upstream/downstream failure lookup are in the
+[Generation chain](OVERVIEW.md#generation-chain) table.

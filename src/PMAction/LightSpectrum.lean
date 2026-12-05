@@ -36,7 +36,7 @@ remains open; the conjugate up-type link is a candidate reason they may differ.
 -/
 
 noncomputable section
-namespace PMKAutomaton.LightSpectrum
+namespace PMAction.LightSpectrum
 open Matrix PMAction PMAction.CyclicSeesaw Polynomial
 abbrev Mat := Matrix (Fin 3) (Fin 3) ℂ
 
@@ -628,4 +628,4 @@ theorem reverse_event_invariants (k t : ℝ)
     _ = (PMSubstrate.E8Values.Delta:ℝ)^2*((reverseSmall k t)^2+(reverseLarge k t)^2) := by ring
     _ = _ := by rw [hS];ring
 
-end PMKAutomaton.LightSpectrum
+end PMAction.LightSpectrum

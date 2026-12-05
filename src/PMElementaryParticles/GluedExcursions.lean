@@ -73,7 +73,7 @@ class/species groups, and 21 report rows, covering 45 channel/generation indices
 This does not change the 15 class/generation witnesses of `EPSpine.programs_card`.
 No generation is named electron/muon/tau or up/charm/top here.
 
-`generationAt_index` agrees with `EPLabelGen.genIndex`: index 0 is key (0,1),
+`PMSubstrate.Generation.key_index` agrees with `PMSubstrate.Generation.index`: index 0 is key (0,1),
 index 1 is (1,0), and index 2 is (1,1). This map comes from the channel placement,
 not the tier ledger. `TierLedger.tiersFor` supplies sets; `wireTier` takes a free
 `WireTierAssignment`. No derived map connects a generation index to an entry.
@@ -93,22 +93,15 @@ open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
 open PMElementaryParticles.EPSpine PMElementaryParticles.EPLabel
 open PMElementaryParticles.EPLabelGen PMConstants.PacketGaugeActions
 
-abbrev Key := ZMod 2 × ZMod 2
 abbrev Wt := Fin 4 → ℤ
 
 /-- The established library index, not a species tier assignment. -/
-def generationAt : Fin 3 → Generation
-  | 0 => ⟨(0, 1), by decide⟩
-  | 1 => ⟨(1, 0), by decide⟩
-  | 2 => ⟨(1, 1), by decide⟩
 
-theorem generationAt_index : ∀ g, genIndex (generationAt g) = g := by decide +kernel
-
-theorem key_double_zero : ∀ k : Key, k + k = 0 := by decide +kernel
+theorem key_double_zero : ∀ k : PMSubstrate.Glue, k + k = 0 := by decide +kernel
 
 /-- A returning pair need not use the starting key. Using that key kills the
 nonzero intermediate generation slot. -/
-theorem intermediate_key_nonzero_iff : ∀ k h : Key, k + h ≠ 0 ↔ h ≠ k := by
+theorem intermediate_key_nonzero_iff : ∀ k h : PMSubstrate.Glue, k + h ≠ 0 ↔ h ≠ k := by
   decide +kernel
 
 theorem first_hop_key_zero (p : Program) (r : V)
@@ -125,11 +118,11 @@ theorem no_typed_intermediate (p : Program) (r : V)
 
 /-- The 64 roots of the selected glue key, with content calculated once. -/
 def rootData (g : Fin 3) : List (V × Wt) :=
-  (rootsOfKey (generationAt g).1).map fun r => (r, internalContent r)
+  (rootsOfKey (PMSubstrate.Generation.key g).1).map fun r => (r, internalContent r)
 
 def rootPairs (g : Fin 3) : List (V × V) :=
-  (rootsOfKey (generationAt g).1).flatMap fun r =>
-    (rootsOfKey (generationAt g).1).map fun s => (r, s)
+  (rootsOfKey (PMSubstrate.Generation.key g).1).flatMap fun r =>
+    (rootsOfKey (PMSubstrate.Generation.key g).1).map fun s => (r, s)
 
 /-- Raw ordered pairs with internal content restored. No admission is asserted. -/
 def restoringPairs (g : Fin 3) : List (V × V) :=
@@ -147,7 +140,7 @@ def targetIncrements (g : Fin 3) (c : Channels) : Finset Wt :=
     internalContent (channelE8Gen g c)
 
 def rootContents (g : Fin 3) : Finset Wt :=
-  ((rootsOfKey (generationAt g).1).map internalContent).toFinset
+  ((rootsOfKey (PMSubstrate.Generation.key g).1).map internalContent).toFinset
 
 def internalIncrements (g : Fin 3) : Finset Wt :=
   (rootContents g).biUnion fun x => (rootContents g).image fun y => x + y
@@ -160,7 +153,7 @@ def relabelPairs (g : Fin 3) (c : Channels) : List (V × V) :=
 /-- Necessary condition for the intermediate state to be any typed EP program.
 It fails before any additional admission or traffic conditions can be tested. -/
 def programCompatiblePairs (g : Fin 3) (c : Channels) (changeLabel : Bool) : List (V × V) :=
-  ((rootData g).filter fun x => (generationAt g).1 + glueKey x.1 ≠ 0).flatMap fun x =>
+  ((rootData g).filter fun x => (PMSubstrate.Generation.key g).1 + glueKey x.1 ≠ 0).flatMap fun x =>
     ((rootData g).filter fun y =>
       if changeLabel then x.2 + y.2 ∈ targetIncrements g c else x.2 + y.2 = 0).map
         fun y => (x.1, y.1)
@@ -296,7 +289,7 @@ theorem class_species_inventory :
   exact ⟨_, visible_species c hc⟩
 
 /-- Two equal-key increments restore the original glue coset. -/
-theorem pair_returns (z r₁ r₂ : V) (k : Key)
+theorem pair_returns (z r₁ r₂ : V) (k : PMSubstrate.Glue)
     (h₁ : glueKey r₁ = k) (h₂ : glueKey r₂ = k) :
     glueKey ((z + r₁) + r₂) = glueKey z := by
   rw [glueKey_add, glueKey_add, h₁, h₂, add_assoc, key_double_zero, add_zero]
@@ -304,7 +297,7 @@ theorem pair_returns (z r₁ r₂ : V) (k : Key)
 /-- This condition is exactly restoration of the fixed-base EPLabel readout. -/
 theorem restoringPairs_mem (g : Fin 3) (r₁ r₂ : V) :
     (r₁, r₂) ∈ restoringPairs g ↔
-      r₁ ∈ rootsOfKey (generationAt g).1 ∧ r₂ ∈ rootsOfKey (generationAt g).1 ∧
+      r₁ ∈ rootsOfKey (PMSubstrate.Generation.key g).1 ∧ r₂ ∈ rootsOfKey (PMSubstrate.Generation.key g).1 ∧
         internalContent (r₁ + r₂) = 0 := by
   simp [restoringPairs, rootData, List.mem_flatMap, internalContent_add]
 

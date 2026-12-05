@@ -17,3 +17,6 @@ the Tier Ladder and the fermion-sector partition coefficients. Data stay in
 
 Use one canonical definition per quantity and reference upstream results.
 Keep working notes in Lean docstrings; delete retired code and use git history.
+
+Generation ownership and upstream/downstream failure lookup are in the
+[Generation chain](OVERVIEW.md#generation-chain) table.

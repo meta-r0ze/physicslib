@@ -37,6 +37,7 @@ the same channel vectors.
 noncomputable section
 
 namespace PMElementaryParticles.EPLabel
+open PMSubstrate (Generation)
 
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSites
 open PMConstants.PacketGaugeActions

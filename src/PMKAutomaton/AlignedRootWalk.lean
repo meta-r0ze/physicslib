@@ -203,7 +203,7 @@ def reduce (q : ℕ) (r : V) : Site q := fun i => (r i : ZMod q)
 
 def shift (q : ℕ) (r : V) : Equiv.Perm (Site q) := Equiv.addRight (reduce q r)
 
-def grade (q : ℕ) (hq : 2 ∣ q) (x : Site q) : ZMod 2 × ZMod 2 :=
+def grade (q : ℕ) (hq : 2 ∣ q) (x : Site q) : PMSubstrate.Glue :=
   (ZMod.castHom hq (ZMod 2) (x 5), ZMod.castHom hq (ZMod 2) (x 0+x 5))
 
 theorem grade_add (q : ℕ) (hq : 2 ∣ q) (x : Site q) (r : V) :
@@ -246,7 +246,7 @@ theorem shift_support (hq : 2 ∣ q) (r : Root) (x y : Site q)
     exact h ((grade_shift q hq r x).symm.trans (congrArg (grade q hq) he))
   simp [Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, hn]
 
-def projector (hq : 2 ∣ q) (k : ZMod 2 × ZMod 2) : Matrix (Site q × I) (Site q × I) ℂ :=
+def projector (hq : 2 ∣ q) (k : PMSubstrate.Glue) : Matrix (Site q × I) (Site q × I) ℂ :=
   diagonal fun x => if grade q hq x.1=k then 1 else 0
 
 theorem hop_support (hq : 2 ∣ q) (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
@@ -259,7 +259,7 @@ theorem hop_support (hq : 2 ∣ q) (c : Root → Matrix I I ℂ) (h0 : ∀ r, c 
   simp
 
 theorem hop_commutes (hq : 2 ∣ q) (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r)) (r : Root) (k : ZMod 2 × ZMod 2) :
+    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r)) (r : Root) (k : PMSubstrate.Glue) :
     projector (I := I) q hq k*(hop q c h0 h1 r).matrix =
       (hop q c h0 h1 r).matrix*projector q hq k := by
   ext ⟨x,i⟩ ⟨y,j⟩
@@ -270,7 +270,7 @@ theorem hop_commutes (hq : 2 ∣ q) (c : Root → Matrix I I ℂ) (h0 : ∀ r, c
 
 theorem walk_preserves_generation (hq : 2 ∣ q) (c : Root → Matrix I I ℂ)
     (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
-    (rate : Root → ℝ) (coin : ℝ → Matrix I I ℂ) (t : ℝ) (k : ZMod 2 × ZMod 2) :
+    (rate : Root → ℝ) (coin : ℝ → Matrix I I ℂ) (t : ℝ) (k : PMSubstrate.Glue) :
     projector q hq k * walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t =
       walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t * projector q hq k := by
   apply tick_commutes
@@ -327,7 +327,7 @@ theorem homogeneous_walk_commutes (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r
   · intro t
     simp only [translation, ← mul_kronecker_mul, one_mul, mul_one]
 
-theorem translation_sector (hq : 2 ∣ q) (k l : ZMod 2 × ZMod 2) (v : V)
+theorem translation_sector (hq : 2 ∣ q) (k l : PMSubstrate.Glue) (v : V)
     (hv : glueKey v=k-l) :
     projector (I := I) q hq l*translation q v=translation q v*projector q hq k := by
   ext ⟨x,i⟩ ⟨y,j⟩
@@ -425,7 +425,7 @@ theorem run_plane [DecidableEq I] (chi : V → ℂ)
     simp only [List.map_cons,List.prod_cons,Matrix.mulVec_mulVec]
 
 /-- Every key has an actual lattice representative in the existing integral basis. -/
-def keyRepresentative (k : ZMod 2 × ZMod 2) : V :=
+def keyRepresentative (k : PMSubstrate.Glue) : V :=
   ((k.1+k.2).val : ℤ) • basis 0 + (k.1.val : ℤ) • basis 5
 
 theorem representative_key : ∀ k, glueKey (keyRepresentative k)=k := by decide +kernel
@@ -435,10 +435,10 @@ theorem translate_key (v z : V) : glueKey (z-v)=glueKey z-glueKey v := by
   rw [sub_add_cancel] at h
   exact eq_sub_of_add_eq h.symm
 
-def Supported (k : ZMod 2 × ZMod 2) (psi : Field I) : Prop := ∀ z, glueKey z ≠ k → psi z=0
+def Supported (k : PMSubstrate.Glue) (psi : Field I) : Prop := ∀ z, glueKey z ≠ k → psi z=0
 
 omit [Fintype I] in
-theorem translated_sector (k l : ZMod 2 × ZMod 2) (psi : Field I) (h : Supported k psi) :
+theorem translated_sector (k l : PMSubstrate.Glue) (psi : Field I) (h : Supported k psi) :
     Supported l (translate (keyRepresentative (l-k)) psi) := by
   intro z hz
   apply h
@@ -449,7 +449,7 @@ theorem translated_sector (k l : ZMod 2 × ZMod 2) (psi : Field I) (h : Supporte
 
 /-- Eigenstates transport between homogeneous sectors, with no sector-dependent coefficients. -/
 theorem homogeneous_eigen_transport (c : Root → Matrix I I ℂ) (theta : Root → ℝ)
-    (rs : List Root) (k l : ZMod 2 × ZMod 2) (psi : Field I) (h : Supported k psi)
+    (rs : List Root) (k l : PMSubstrate.Glue) (psi : Field I) (h : Supported k psi)
     (lam : ℂ) (he : run c theta rs psi=lam • psi) :
     Supported l (translate (keyRepresentative (l-k)) psi) ∧
       run c theta rs (translate (keyRepresentative (l-k)) psi)=
@@ -467,7 +467,7 @@ It holds for all four keys, hence for the three nonzero generation keys. -/
 theorem unitary_sector_intertwiner (c : Root → Matrix J J ℂ)
     (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
     (rate : Root → ℝ) (coin : ℝ → Matrix J J ℂ) (t : ℝ)
-    (k l : ZMod 2 × ZMod 2) :
+    (k l : PMSubstrate.Glue) :
     let U := walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t
     ∃ T : unitary (Matrix (Site q × J) (Site q × J) ℂ),
       T.val*U=U*T.val ∧ projector q hq l*T.val=T.val*projector q hq k := by
@@ -480,7 +480,7 @@ The preceding theorem also identifies the sector projectors unitarily. -/
 theorem homogeneous_sector_charpoly (c : Root → Matrix J J ℂ)
     (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
     (rate : Root → ℝ) (coin : ℝ → Matrix J J ℂ) (t : ℝ)
-    (k l : ZMod 2 × ZMod 2) :
+    (k l : PMSubstrate.Glue) :
     let U := walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t
     (projector q hq k*U*projector q hq k).charpoly=
       (projector q hq l*U*projector q hq l).charpoly := by

@@ -188,7 +188,6 @@ import PMConstants.ReferenceMaintenance
 import PMConstants.ReferenceMaintenanceLedger
 
 import PMConstants.SectorCapabilities
-import PMConstants.GenerationWeak
 import PMConstants.GenerationVacuumChoice
 import PMConstants.CarrierPhaseComparison
 import PMConstants.CarrierRegisterChirality

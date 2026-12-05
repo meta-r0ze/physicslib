@@ -16,7 +16,7 @@ the other (`refresh_is_sign`, `refresh_fixes_other`).
 
 So the weak refresh changes the protocol (doublet position: up ↔ down, `ν ↔ e`) and never the
 label. In particular it does not supply `EventTransfer.J`'s in-cycle entry `κ₀` (labels `2 → 1`),
-which needs a single-wall shift by the nontrivial vector class (`GenerationCurrent`). Where that
+which needs a single-wall shift by the nontrivial vector class (`PMFlavor.GenerationCurrent`). Where that
 change comes from, if anywhere at the event level, is PMFlavor TODO (native event admission).
 -/
 
@@ -39,12 +39,12 @@ theorem refresh_same_axis (v : V) :
   (same_axis_iff v (signExchange v)).2 (Or.inr rfl)
 
 /-- **The refresh keeps the label**: a sign flip is a trivial-class glue move. -/
-theorem refresh_keeps_label : ∀ b c : Glue, IsGen b c →
+theorem refresh_keeps_label : ∀ b c : PMSubstrate.Glue, IsGen b c →
     PMAction.GenerationLabel.label (-b) c = PMAction.GenerationLabel.label b c :=
   fun b c h => (PMAction.SignFlip.flip_keeps_state b c h).2
 
 /-- **It is not a label change**: no nontrivial single-wall shift gives the flipped class. -/
-theorem refresh_not_label_change : ∀ b a : Glue, a ≠ 0 → b + a ≠ -b :=
+theorem refresh_not_label_change : ∀ b a : PMSubstrate.Glue, a ≠ 0 → b + a ≠ -b :=
   PMAction.SignFlip.flip_not_label_change
 
 end PMFlavor.RefreshLabel

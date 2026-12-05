@@ -12,7 +12,7 @@ Reflect one colour axis, `flip i` (`x_i ↦ −x_i`):
 * `flip_vector`: it maps the vector class to itself, and `flip_doublet`: on a colour carrier of
   axis `i` it reverses the doublet sign (`positive`): up ↔ down.
 * `flip_spinor`, `flip_cospinor`: it exchanges the spinor and cospinor classes, the `s ↔ c` swap
-  that the mass formula already treats as a symmetry (`LightSplit.light_split`,
+  that the mass formula already treats as a symmetry (`PMFermionConstants.LightSplit.light_split`,
   `ExchangeChirality.swap_with_exchange`).
 
 So any amplitude built from the `D₄` carrier geometry and the reference's axis, and invariant

@@ -12,7 +12,7 @@ incidence (`swap_with_exchange`), and only the weak current, on one wall, breaks
   carriers `κ` (wall `false`) and `κ'` (wall `true`) with the crossing's support,
   `M = δ_F δ_T Y⁻¹ + δ_F · diag(κ'/y) + δ_T · diag(κ/y) + (second order, cyclic)`. Generation `g`'s
   diagonal entry is `δ_T κ_F(e g) + δ_F κ_T(e g)` (over `y`): one term from each order of
-  `PMAction.GenerationDiagonal`, each with the label class `e g`.
+  `PMFermionConstants.GenerationDiagonal`, each with the label class `e g`.
 * `light_split`: if the carrier amplitudes keep the swap × exchange symmetry
   (`κ_F(s) = κ_T(c)`, `κ_T(s) = κ_F(c)`), the difference of the two light diagonal entries is
   `(δ_T − δ_F) · (κ_F(s) − κ_T(s))`.
@@ -52,7 +52,8 @@ sector, a test.
 -/
 
 noncomputable section
-namespace PMAction.LightSplit
+namespace PMFermionConstants.LightSplit
+open PMAction
 open Matrix PMAction.CyclicSeesaw PMAction.CompositeSchur
 
 /-- **The light mass with wall-dependent on-site flips and carriers.** -/
@@ -92,4 +93,4 @@ theorem one_wall_flip (δT kFs kTs kFc kTc : ℂ) (h2 : kTs = kFc) :
     δT * kFs + 0 * kTs = δT * kFs ∧ δT * kFc + 0 * kTc = δT * kTs := by
   subst h2; constructor <;> ring
 
-end PMAction.LightSplit
+end PMFermionConstants.LightSplit
