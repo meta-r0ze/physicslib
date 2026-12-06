@@ -3,7 +3,7 @@
 Next: the radiative factor (`DecayPremises.Factor.radiative`).
 
 Route (checked 2026-12-06, `tools/radiative_factorization_check.py`): the photon touches only the mu-e line, so the rate factorizes over the neutrino-pair mass y = q^2/m^2 (`PairTransport`: the pair average depends only on q). With the Fermi contact the y weight is uniform: tree F0(y) = 2(1-y)^2(1+2y), int F0 = 1 (the 192 pi^3 normalization). With the abelian heavy-to-light one-loop function F1(y) (vertex + self-energy + real photon at fixed q^2; Jezabek-Kuhn form), int_0^1 F1 = pi^2 - 25/4 to 30 digits: the muon's number. Work, in order:
-   a. Lean: the fixed-q^2 factorization of the rate (from `PairTransport.timelike_pair`, `MassiveDaughterSpectrum`) and int F0 = 1.
+   a. Done at tree level (`RadiativeFactor`): the rate in the pair-mass variable is `G^2 m^5/(192 pi^3) F0(y)` (`rate_in_pair_mass`) and int F0 = 1 (`F0_integral`).
    b. Derive F1 on the substrate: the virtual part from the conserved vertex and self-energy (`PMAction.SpinorVertex`, `LeadingLog`; no log survives, `MuonRadiativeLog`), the real part from one-photon emission at fixed q^2 (`RadiativeIntegrals.softAngular_average` is the soft piece), their infrared cancellation. This is the real derivation; until then F1 is supplied QED.
    c. Lean: int_0^1 F1 = pi^2 - 25/4 (polynomial, log and Li2 integrals; `RadiativeIntegrals.dilog_one`).
    d. Put (1 - (alpha/2 pi)(pi^2 - 25/4)) into `MuonDecay` (expect +5 sigma: the rest is two-loop, about 4e-5) and reclass the registry entry.

@@ -41,6 +41,7 @@ import PMElementaryParticlesDecay.LeptonLattice
 import PMElementaryParticlesDecay.SubstrateBridge
 import PMElementaryParticlesDecay.ScalingObligations
 import PMElementaryParticlesDecay.DecayPremises
+import PMElementaryParticlesDecay.RadiativeFactor
 import PMElementaryParticlesDecay.MuonDecay
 import PMElementaryParticlesDecay.TauLeptonic
 import PMElementaryParticlesDecay.Values
