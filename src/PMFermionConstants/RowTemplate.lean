@@ -262,4 +262,40 @@ theorem b_over_c :
   norm_num [margin_exact, toll_formula, sigma_eq, Delta_eq, D_eq] at *
   constructor <;> linarith [ht.1, ht.2]
 
+/-! ## Colour exports: rows and their scale-free ratios -/
+
+def strangeRow : ℝ := row sSwitches ((D : ℝ) * Delta)
+def charmRow : ℝ := row cSwitches ((Delta : ℝ) ^ 2 + D * Delta)
+def bottomRow : ℝ := row bSwitches ((sigma : ℝ) * Delta ^ 2)
+
+theorem strangeRow_pos : 0 < strangeRow := by
+  have ht := toll_cert 4
+  norm_num [toll_formula] at ht
+  unfold strangeRow
+  rw [row_s]
+  norm_num [margin_exact, toll_formula, Delta_eq, D_eq] at *
+  linarith [ht.1]
+
+theorem charmRow_pos : 0 < charmRow := by
+  have ht := toll_cert 4
+  norm_num [toll_formula] at ht
+  unfold charmRow
+  rw [row_c]
+  norm_num [margin_exact, toll_formula, Delta_eq, D_eq] at *
+  linarith [ht.1]
+
+/-- mb/ms, mc/ms, mb/mc: the only colour readings that persist (`ReadoutScale`). -/
+def bOverS : ℝ := bottomRow / strangeRow
+def cOverS : ℝ := charmRow / strangeRow
+def bOverC : ℝ := bottomRow / charmRow
+
+theorem bOverS_value : (54.025 : ℝ) < bOverS ∧ bOverS < 54.027 :=
+  ⟨(lt_div_iff₀ strangeRow_pos).2 b_over_s.1, (div_lt_iff₀ strangeRow_pos).2 b_over_s.2⟩
+
+theorem cOverS_value : (11.787 : ℝ) < cOverS ∧ cOverS < 11.789 :=
+  ⟨(lt_div_iff₀ strangeRow_pos).2 c_over_s.1, (div_lt_iff₀ strangeRow_pos).2 c_over_s.2⟩
+
+theorem bOverC_value : (4.583 : ℝ) < bOverC ∧ bOverC < 4.584 :=
+  ⟨(lt_div_iff₀ charmRow_pos).2 b_over_c.1, (div_lt_iff₀ charmRow_pos).2 b_over_c.2⟩
+
 end PMFermionConstants.RowTemplate

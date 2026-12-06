@@ -109,6 +109,9 @@ def value : Key → ℝ
   | .pmnsE32 => PMFlavor.Values.pmnsEntry 2 1
   | .pmnsE33 => PMFlavor.Values.pmnsEntry 2 2
   | .tauRatio => PMFermionConstants.Values.tau
+  | .bOverS => PMFermionConstants.Values.bOverS
+  | .cOverS => PMFermionConstants.Values.cOverS
+  | .bOverC => PMFermionConstants.Values.bOverC
   | .protonRadius => 4 * PMHadrons.CompositeMasses.hbarc / (PMHadrons.Values.proton * PMHadrons.CompositeMasses.me)
   | .pion0MeV => PMHadrons.Values.pion0 * PMHadrons.CompositeMasses.me
   | .kaon0MeV => PMHadrons.Values.kaon0 * PMHadrons.CompositeMasses.me
@@ -529,6 +532,18 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     exact ⟨h.1.le, h.2.le⟩
   | tauRatio =>
     have h := PMFermionConstants.Values.tau_value
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.1, h.2]
+  | bOverS =>
+    have h := PMFermionConstants.Values.bOverS_value
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.1, h.2]
+  | cOverS =>
+    have h := PMFermionConstants.Values.cOverS_value
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.1, h.2]
+  | bOverC =>
+    have h := PMFermionConstants.Values.bOverC_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | protonRadius =>

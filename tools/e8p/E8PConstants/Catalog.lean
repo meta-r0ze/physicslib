@@ -14,7 +14,7 @@ inductive Key where
   | delta | nu | sigma | chi | dimD | cap | mapT | protocol | governor | toll | margin
   | lIntrinsic | lEmbed | lSubstrate | nSites | rm | pm3J | cabibbo | msOverMd | nc | weinbergGut | alphaG | boundaryStorage | beta0
   | pmnsE11 | pmnsE12 | pmnsE13 | pmnsE21 | pmnsE22 | pmnsE23 | pmnsE31 | pmnsE32 | pmnsE33
-  | tauRatio | protonRadius | pion0MeV | kaon0MeV | kaonPlusMeV | baryonPmJ | baryonPm3J
+  | tauRatio | bOverS | cOverS | bOverC | protonRadius | pion0MeV | kaon0MeV | kaonPlusMeV | baryonPmJ | baryonPm3J
   | pionPlusMeV | fPiMeV | fKMeV | wRatio
   | gaugeHyper | gaugeColour | zEq | darkRaw
   | cLight | vonKlitzing | planckChargeAtt | planckChargeRatio | planckMass | ckmS13 | ckmS23 | ckmVcb
@@ -40,7 +40,7 @@ def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFract
   .delta, .nu, .sigma, .chi, .dimD, .cap, .mapT, .protocol, .governor, .toll, .margin,
   .lIntrinsic, .lEmbed, .lSubstrate, .nSites, .rm, .pm3J, .cabibbo, .msOverMd, .nc, .weinbergGut, .alphaG, .boundaryStorage, .beta0,
   .pmnsE11, .pmnsE12, .pmnsE13, .pmnsE21, .pmnsE22, .pmnsE23, .pmnsE31, .pmnsE32, .pmnsE33,
-  .tauRatio, .protonRadius, .pion0MeV, .kaon0MeV, .kaonPlusMeV, .baryonPmJ, .baryonPm3J,
+  .tauRatio, .bOverS, .cOverS, .bOverC, .protonRadius, .pion0MeV, .kaon0MeV, .kaonPlusMeV, .baryonPmJ, .baryonPm3J,
   .pionPlusMeV, .fPiMeV, .fKMeV, .wRatio,
   .gaugeHyper, .gaugeColour, .zEq, .darkRaw,
   .cLight, .vonKlitzing, .planckChargeAtt, .planckChargeRatio, .planckMass, .ckmS13, .ckmS23, .ckmVcb,
@@ -89,6 +89,7 @@ def Key.id : Key → String
   | .pmnsE32 => "pmns_e32"
   | .pmnsE33 => "pmns_e33"
   | .tauRatio => "tau_ratio"
+  | .bOverS => "mb_over_ms" | .cOverS => "mc_over_ms" | .bOverC => "mb_over_mc"
   | .protonRadius => "proton_radius"
   | .pion0MeV => "pion0_mev"
   | .kaon0MeV => "kaon0_mev"
@@ -204,6 +205,9 @@ def bounds : Key → Rat × Rat
   | .pmnsE32 => (0.3488, 0.349)
   | .pmnsE33 => (0.4158, 0.416)
   | .tauRatio => (3477.05, 3477.06)
+  | .bOverS => (54.025, 54.027)
+  | .cOverS => (11.787, 11.789)
+  | .bOverC => (4.583, 4.584)
   | .protonRadius => (0.8412356, 0.8412357)
   | .pion0MeV => (134.977014, 134.977015)
   | .kaon0MeV => (497.612411, 497.612412)
@@ -350,6 +354,9 @@ def Key.theoremName : Key → String
   | .pmnsE32 => "PMFlavor.Values.pmnsEntry_bounds"
   | .pmnsE33 => "PMFlavor.Values.pmnsEntry_bounds"
   | .tauRatio => "PMFermionConstants.Values.tau_value"
+  | .bOverS => "PMFermionConstants.Values.bOverS_value"
+  | .cOverS => "PMFermionConstants.Values.cOverS_value"
+  | .bOverC => "PMFermionConstants.Values.bOverC_value"
   | .protonRadius => "PMHadrons.CompositeMasses.protonRadius_value"
   | .pion0MeV => "PMHadrons.CompositeMasses.pion0_mev_value"
   | .kaon0MeV => "PMHadrons.CompositeMasses.kaon0_mev_value"
@@ -425,6 +432,7 @@ def Key.paper : Key → Nat
   | .pmnsE32 => 4
   | .pmnsE33 => 4
   | .tauRatio => 5
+  | .bOverS | .cOverS | .bOverC => 5
   | .protonRadius => 5
   | .pion0MeV => 5
   | .kaon0MeV => 5
@@ -490,7 +498,7 @@ def Key.section (k : Key) : String :=
 
 /-- Within a section, the protocol (elementary-particle) masses come first. -/
 def Key.sectionRank : Key → Nat
-  | .muonRatio | .tauRatio | .neutrinoFloor => 0
+  | .muonRatio | .tauRatio | .neutrinoFloor | .bOverS | .cOverS | .bOverC => 0
   | _ => 1
 
 /-- A best-effort LaTeX formula for the value, for `--latex`. Empty if not recorded. -/
@@ -537,6 +545,9 @@ def Key.formula : Key → String
   | .pmnsE32 => "|U_{taumu}|^2"
   | .pmnsE33 => "|U_{tautau}|^2"
   | .tauRatio => "\\chi\\Delta^2-\\sigma\\Delta-\\chi-D+\\frac{\\alpha(\\chi+\\sigma)}{1-\\alpha}+M"
+  | .bOverS => "\\frac{\\sigma\\Delta^2-1-D+L+M}{D\\Delta-1+L+M}"
+  | .cOverS => "\\frac{\\Delta^2+D\\Delta-1-D+L+M}{D\\Delta-1+L+M}"
+  | .bOverC => "\\frac{\\sigma\\Delta^2-1-D+L+M}{\\Delta^2+D\\Delta-1-D+L+M}"
   | .protonRadius => "4\\hbar/(m_p c)"
   | .pion0MeV => "2\\alpha^{-1}-\\sigma\\chi+1/(\\nu-\\chi)"
   | .kaon0MeV => "(\\sigma+\\chi)\\alpha^{-1}-\\sigma+D\\sigma-2\\pi/(\\nu-\\chi)"
@@ -639,8 +650,9 @@ def Key.caveat : Key → String
   | .hubbleLate => "late-universe value; the CMB and BBN-calibrated DES references show the Hubble tension and are not scored"
   | .clusteringLate => "late-universe value; the CMB reference shows the S8 tension and is not scored"
   | .vud => "undressed; compare vud_dressed"
-  | .muonRatio => "tier ledger (paper assignment, declared input; not yet read from the wire); documented ~2.4σ model tension; legacy tier ledger; the KA/PMAction light spectrum reduces tau/mu to one open carrier ratio (EP OVERVIEW, legacy ledgers)"
-  | .tauRatio => "tier ledger (paper assignment, declared input; not yet read from the wire); documented ~2.1σ model tension; legacy tier ledger; the KA/PMAction light spectrum reduces tau/mu to one open carrier ratio (EP OVERVIEW, legacy ledgers)"
+  | .muonRatio => "canonical row (RowTemplate); about -2.3σ against CODATA"
+  | .tauRatio => "canonical row (RowTemplate); about -1.8σ, residual open (FC TODO); not fitted"
+  | .bOverS | .cOverS | .bOverC => "colour rows compared only as ratios at one scale (ReadoutScale); c row uses two named readings (RowTemplate, FC TODO)"
   | .fKMeV => "FLAG 2024 lattice ~3.8σ low; assigned fK formula"
   | .fPiMeV => "FLAG 2024 lattice agrees"
   | .tauLifetimeFs => "uses measured muon lifetime and B_e; 0.82 fs comparison uncertainty already combines 0.5 fs measurement and about 0.65 fs from B_e; partial-width ratio includes phase space (derived), W propagator (E8 M_W) and one-loop QED at each lepton scale (the same supplied leptonic running law at the tau scale)"
