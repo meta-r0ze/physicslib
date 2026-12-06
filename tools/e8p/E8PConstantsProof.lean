@@ -626,6 +626,12 @@ def formulaHeads : List Name :=
    ``Real.sqrt, ``Real.log, ``Real.exp, ``OfNat.ofNat, ``OfScientific.ofScientific,
    ``Nat.cast, ``Int.cast, ``Rat.cast, ``ite, ``dite]
 
+/-- Namespaces whose definitions the walk may open. -/
+def ownRoots : List Name :=
+  [`PMSubstrate, `PMConstants, `PMFlavor, `PMHadrons, `PMElementaryParticles,
+   `PMElementaryParticlesDecay, `PMFermionConstants, `PMCosmology, `PMAtoms, `PMAction,
+   `PMKAutomaton, `PersistenceMechanics, `E8PConstants]
+
 /-- Compiler-generated matcher names (`foo.match_1`). -/
 def isMatcherName (n : Name) : Bool := (n.toString.splitOn "match_").length > 1
 
@@ -634,6 +640,9 @@ partial def formulaBody (e : Expr) (fuel : Nat := 12) : MetaM Expr := do
   let e := e.headBeta
   let f := e.getAppFn
   if fuel = 0 || !f.isConst || formulaHeads.contains f.constName! then return e
+  -- only the project's own definitions are opened; library constants (Matrix.vecCons,
+  -- DFunLike.coe, Multiset.sum, ...) stay as written
+  unless ownRoots.contains f.constName!.getRoot do return e
   if isMatcherName f.constName! then return e
   match ← unfoldDefinition? e with
   | some e' =>
