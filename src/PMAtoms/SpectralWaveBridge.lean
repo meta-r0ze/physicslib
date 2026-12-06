@@ -24,7 +24,7 @@ the unknown `β·c0`.
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles PMElementaryParticlesDecay
+open PMElementaryParticlesDecay
 
 open PersistenceMechanics
 open PersistenceMechanics.EffectiveAction

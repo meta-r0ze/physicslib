@@ -31,7 +31,7 @@ At one loop the weight becomes `F0 - (alpha/2 pi) F1` with the abelian heavy-to-
 
 noncomputable section
 namespace PMElementaryParticlesDecay.RadiativeFactor
-open PMElementaryParticles
+
 
 /-- Tree weight of `mu -> e + (vector of mass^2 y m^2)`, V-A, massless electron. -/
 def F0 (y : ℝ) : ℝ := 2 * (1 - y) ^ 2 * (1 + 2 * y)

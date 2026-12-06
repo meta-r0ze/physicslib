@@ -13,7 +13,7 @@ noncomputable section
 namespace PMKAutomaton.CarrierTriality
 
 open Matrix PMAction CarrierEvents
-open PMElementaryParticles
+
 
 private def transportedBox {c : Fin 3} (v : Carrier c) : Box :=
   fun i => ⟨((GluedRegister.triality (vector v) i + 2).toNat) % 5, Nat.mod_lt _ (by decide)⟩

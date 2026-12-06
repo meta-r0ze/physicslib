@@ -13,7 +13,7 @@ imports PMFlavor.)
 
 noncomputable section
 namespace PMFlavor.InclusiveWidth
-open PMElementaryParticles PMElementaryParticlesDecay PMElementaryParticlesDecay.InclusiveMixing
+open PMElementaryParticlesDecay PMElementaryParticlesDecay.InclusiveMixing
 
 /-- Apply the on-axis matrix to the inclusive muon width.
 The result uses unitarity only; the numerical angle formulas play no role. -/

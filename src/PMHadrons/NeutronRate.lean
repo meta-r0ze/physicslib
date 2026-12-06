@@ -153,7 +153,7 @@ theorem beamLifetime_eq (Vud : ℝ) :
 end PMHadrons.NeutronRate
 
 namespace PMHadrons.NeutronRate
-open PMElementaryParticles
+open PMElementaryParticles PMElementaryParticlesDecay
 
 open PMHadrons.CompositeMasses
 open PMElementaryParticlesDecay.Widths

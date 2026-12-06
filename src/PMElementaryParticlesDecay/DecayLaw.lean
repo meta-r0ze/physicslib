@@ -31,7 +31,7 @@ tick `τ`, and time homogeneity of the update.
 
 noncomputable section
 namespace PMElementaryParticlesDecay.DecayLaw
-open PMElementaryParticles
+
 open Filter Topology
 
 /-- **Survival over `n` homogeneous ticks is exactly exponential.** -/
