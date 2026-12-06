@@ -26,6 +26,8 @@ So the record is the two-component unitary generator `[[epsilon, m], [m, -epsilo
 * `movingProtocol`, `movingProtocol_coherent`, `movingProtocol_needs_exchange`: the moving record
   as a `UnitaryPillars.UnitaryProtocol`; coherent iff the exchange `m` is nonzero. This is the
   Protocol reading of `PillarNecessity.Model E UnitaryProtocol`.
+* `null_mode_decoheres`: with zero light mass (the wire's resonance null mode) the moving record has
+  no coherent Protocol, so the lightest generation's persistence needs a nonzero mass.
 * `lightRecord`, `lightRecord_six_pillars`: the light record in motion as an admitted execution
   (`ModeRecord.modeRecord` on `lightMode`, energy `sqrt(epsilon^2 + m^2)`).
 
@@ -156,5 +158,18 @@ theorem lightRecord_six_pillars (ε m : ℝ) (hε : ε ≠ 0) (hm : m ≠ 0) (τ
         PersistenceMechanics.PillarNecessity.Toll r ∧ PersistenceMechanics.PillarNecessity.Governor r :=
   ModeRecord.modeRecord_six_pillars _ _ _ (light_mode ε m) (lightMode_nsq_pos ε m hm) _
     (movingProtocol_coherent ε m _ hε _ _ hm) τ _ hπ
+
+/-! ## The lightest generation needs a mass
+
+At the economy-selected flip the wire's light mass has a null vector (`OtherWallStationary`), and
+it is an exact zero mode of the full two-wall Hamiltonian (`ExactZeroMode.exact_zero_mode`): on the
+wire the lightest generation has `m = 0`. In motion its walls are then uncoupled and its record
+winds apart (`null_mode_decoheres`). So a persisting lightest record (electron, `u`, `d`) needs a
+nonzero light mass from outside the wire at the resonance: Protocol forces it. -/
+
+/-- **A moving record with zero light mass has no coherent Protocol.** -/
+theorem null_mode_decoheres (ε E : ℝ) (hε : ε ≠ 0) (v : Fin 2 → ℂ) (hboth : v 0 ≠ 0 ∧ v 1 ≠ 0) :
+    ¬ (movingProtocol ε 0 E hε v hboth).Coherent :=
+  fun h => movingProtocol_needs_exchange ε 0 E hε v hboth h rfl
 
 end PMAction.MovingRecord

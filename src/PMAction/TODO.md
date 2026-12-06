@@ -100,9 +100,15 @@ Plan:
    spectrum `+-sqrt(d^2+1)` and `0`, so `restMode` is the gapped branch. The light record is
    `MovingRecord.lightRecord`: the light block `[[epsilon, m], [m, -epsilon]]` in motion (at rest both
    drives are `0` and Protocol is not forced; accepted: the light record's Protocol is the moving
-   case), eigenphase `sqrt(epsilon^2 + m^2) tau`, six pillars (`lightRecord_six_pillars`). Open: the
-   tick duration `tau`, and `m` as a singular value of `ReferenceWallFactorization`'s light block for
-   a given generation.
+   case), eigenphase `sqrt(epsilon^2 + m^2) tau`, six pillars (`lightRecord_six_pillars`). Light mass per
+   generation: `m_g` is a singular value of the wire `M = diag kappa_R (delta + cyc kappa_O)`
+   (`DetunedWire`, `ReferenceWallFactorization`). At the economy-selected flip `delta^3 = -prod kappa_O`
+   one singular value is exactly zero (`OtherWallStationary.light_zero_mode`,
+   `ExactZeroMode.exact_zero_mode`), and `MovingRecord.null_mode_decoheres` shows that generation's
+   moving record cannot keep its Protocol: persistence forces the lightest mass (`m_e`, `m_u`, `m_d`)
+   to come from outside the wire (the protocol register, KA `GluedRegister`). Open: that term; the
+   two heavier singular values need `k/K` (`tools/protocol_readout_scan.py`); the tick duration then
+   follows from one identification, `m_e tau = 1/Delta` (`RestExecution.electron_phase`), not a fit.
    Composites: `PMAction.CompositeExecution` (parts plus a binding Protocol; `pillars`,
    `unbound_not_persists`). Transitions: `PMAction.TransitionExecution` (before, handoff tick, carry,
    free products; `history_viable`, `not_persists_of_missing`). Each application owes which pillar
