@@ -161,7 +161,10 @@ not persist (`held_colour_not_persists`, `PillarNecessity.point_viable_not_persi
 drift. `symmetric_move_free`: under an update that commutes with colour, a colour rotation keeps
 the energy, so every orientation costs the same; a singlet is the state every colour generator fixes
 (`PMConstants.ReferenceStabilizer.Fixes`), a non-singlet is moved. Its reading: a non-singlet's
-record is its colour orientation. -/
+record is its colour orientation. Without that reading: an uncorrected colour angle with an
+irrational step per tick leaves any set of angles that misses an arc
+(`PersistenceMechanics.UncorrectedWander.uncorrected_angle_not_persists`); so either the record's
+viable set contains every orientation (its identity reads no colour) or it does not persist. -/
 
 /-- **An isolated record holding one colour orientation does not persist.** -/
 theorem held_colour_not_persists (m : PillarNecessity.Model ℝ P) (c : ℝ) (hv : m.viable = {c})
