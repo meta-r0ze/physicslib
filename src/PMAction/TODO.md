@@ -117,9 +117,11 @@ electron masses (`ModeRecord.single_line_iff`), so the electron is one line and 
 spans at least `ceil(m/(pi Delta))` lines (KA `LineCount.electron_unit_line_count`; muon 2, nucleon
 14 as in Hadrons `NucleonInterface`, tau 26). The electron's record is done (FC
 `RowRecord.electron_record_six_pillars`: its row as light mass, one line, six pillars at the physical
-tick). Open there: line additivity (KA `LineCount`, `hadd`); the muon (2 lines) and tau (26) as
-`CompositeExecution`s of their lines, with the binding between lines (FC `RowRecord.muon_lines`,
-`tau_lines`). The principal branch `pi` (Capacity's budget, Map's
+tick). The muon is a composite of five
+coordinate lines whose binding fits their slack, no cells of its own (FC `RowRecord.muonComposite`,
+`muon_persists`). Open there: line additivity (KA `LineCount`, `hadd`); the muon's binding Protocol;
+the row credits `-chi - pi chi` read as Reversible Encoding terms; the tau (26 lines at least: the
+muon's lines plus two `Delta^2` coordinates of fourteen lines each). The principal branch `pi` (Capacity's budget, Map's
 tolerance) is derived from the flag readout (`ModeRecord.principal_range`); Map's drift and gain
 bound and Margin's cell are derived. Next: a composite instance with a real overhead, labels and
 transfer law (a hadron cone; capacity step done, Hadrons `NucleonInterface`).

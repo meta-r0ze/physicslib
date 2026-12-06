@@ -1,5 +1,6 @@
 import PMFermionConstants.RowTemplate
 import PMAction.Execution.MovingRecord
+import PMAction.Execution.CompositeExecution
 import PMSubstrate.ClockScale
 import Mathlib.Analysis.Real.Pi.Bounds
 
@@ -19,15 +20,31 @@ A row of mass `m` (electron units) therefore needs at least `lines m = ceil(m/(p
 
 `electron_record_six_pillars`: the electron is one line. Its light record
 (`PMAction.Execution.MovingRecord.lightRecord`) with light mass its row, at the physical tick, has all
-six pillars while its energy stays within the line (`epsilon^2 + 1 <= (pi Delta)^2`). The muon and the
-tau are not one mode record: each is a composite of its lines (`PMAction.Execution.CompositeExecution`),
-open in PMAction TODO.
+six pillars while its energy stays within the line (`epsilon^2 + 1 <= (pi Delta)^2`).
+
+## The muon as a composite of its coordinate lines
+
+The muon is not one mode record. Its row is held provision less the unit, plus pillar terms
+(`row_mu`): `sigma Delta - chi - pi chi + toll + margin`. The provision `sigma Delta` is `Delta`
+events on each of `sigma = 5` coordinates (`LocalizationProvision.provision`); `Delta` events per
+refresh is a phase of `1` per tick, inside one line. Read each coordinate as one line (a part), so
+the coordinates stay separately readable. Then `muonComposite` is a `CompositeExecution` of five light
+records at the physical tick, and its interface overhead per tick is the row's toll and margin over
+`Delta` (`muonBinding`, `muonBinding_eq`), below `1/100` (`muonBinding_lt`).
+
+`muon_persists`: with each line within `2` per tick and a coherent binding, the muon persists with
+**no cells of its own** (interface capacity `0`): its binding is paid from its lines' slack. The
+nucleon cannot do this (Hadrons `NucleonInterface.nucleon_binding_capacity`: its overhead `Delta`
+needs more than `10 pi` of its own). Readings: one coordinate per line; no incident flux. Open: the
+binding Protocol itself; the credits `-chi - pi chi` as Reversible Encoding terms (the reference
+credit and the closing holonomy); the tau (two `Delta^2` coordinates, fourteen lines each).
 -/
 
 noncomputable section
 namespace PMFermionConstants.RowRecord
 open PMFermionConstants.RowTemplate PMAction.Execution PMAction.Execution.MovingRecord
-open PMSubstrate
+open PMElementaryParticles
+open PMSubstrate PMSubstrate.E8Values SectorCurrency CorrectionsII BoundaryCredits BoundaryClosures
 
 /-- Lines a row of mass `m` needs at the physical tick. -/
 def lines (m : ℝ) : ℕ := ⌈m / (Real.pi * (E8Values.Delta : ℝ))⌉₊
@@ -105,5 +122,94 @@ theorem electron_record_six_pillars (ε : ℝ) (hε : ε ≠ 0)
           Real.sqrt_le_sqrt (by linarith)
       _ = Real.pi * (E8Values.Delta : ℝ) := Real.sqrt_sq line_pos.le
   exact lightRecord_six_pillars ε _ hε electron_row_ne _ _ (ModeRecord.single_line_iff.mpr hle)
+
+/-! ## The muon -/
+
+/-- The muon's interface overhead per tick: the row's toll and margin, over `Delta` (`muonBinding_eq`). -/
+def muonBinding : ℝ :=
+  (leptonRowValue .mu - ((sigma : ℝ) * Delta - chi - Real.pi * chi)) / Delta
+
+theorem muonBinding_eq :
+    muonBinding = (toll (sigma + chi) causalCoupling + margin (1 + (sigma : ℝ) * Delta)) / Delta := by
+  have h : leptonRowValue .mu = _ := row_mu
+  unfold muonBinding
+  rw [h]
+  ring
+
+private theorem muon_terms :
+    0 ≤ leptonRowValue .mu - ((sigma : ℝ) * Delta - chi - Real.pi * chi) ∧
+      leptonRowValue .mu - ((sigma : ℝ) * Delta - chi - Real.pi * chi) < 43 / 100 := by
+  have hb := row_bounds .mu
+  norm_num [rowBounds] at hb
+  have hp1 := Real.pi_gt_d6
+  have hp2 := Real.pi_lt_d6
+  rw [sigma_eq, chi_eq, Delta_eq]
+  push_cast
+  constructor <;> linarith [hb.1, hb.2]
+
+theorem muonBinding_nonneg : 0 ≤ muonBinding := by
+  unfold muonBinding
+  exact div_nonneg muon_terms.1 (by positivity)
+
+theorem muonBinding_lt : muonBinding < 1 / 100 := by
+  have hD : (Delta : ℝ) = 43 := by rw [Delta_eq]; norm_num
+  have h := muon_terms.2
+  unfold muonBinding
+  rw [hD] at h ⊢
+  rw [div_lt_iff₀ (by norm_num)]
+  linarith
+
+/-- **The muon**: five coordinate lines (light records at the physical tick), a binding `b`, and an
+interface with overhead `muonBinding`, no cells of its own and no incident flux. -/
+def muonComposite {Q : Type*} (q : Fin 5 → LightParams) (b : Q) :
+    CompositeExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol Q 5 (Fin 5) where
+  part i := (q i).record ClockScale.recordTick.electronUnits ClockScale.recordTick.positive
+  binding := b
+  interface :=
+    { overhead := muonBinding
+      overhead_nonneg := muonBinding_nonneg
+      capacity := 0
+      label := id
+      ref := 0
+      incident := 0
+      reserve := 0
+      source := 1
+      load := 1 }
+
+/-- **The muon persists with no cells of its own**: each coordinate line within `2` per tick and a
+coherent binding; the overhead is paid from the lines' slack. -/
+theorem muon_persists {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
+    (q : Fin 5 → LightParams) (b : Q)
+    (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ 2 * (E8Values.Delta : ℝ)) :
+    (muonComposite q b).Persists := by
+  have hD : (0 : ℝ) < (E8Values.Delta : ℝ) := by rw [E8Values.Delta_eq]; norm_num
+  have hp1 := Real.pi_gt_d2
+  have hphase : ∀ i, lightEnergy (q i).ε (q i).m * ClockScale.recordTick.electronUnits ≤ 2 := by
+    intro i
+    show lightEnergy (q i).ε (q i).m * (1 / (E8Values.Delta : ℝ)) ≤ 2
+    rw [mul_one_div, div_le_iff₀ hD]
+    exact hq i
+  have hpart : ∀ i, ((muonComposite q b).part i).Persists := fun i =>
+    PMAction.Execution.RestExecution.restExecution_persists _
+      (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _
+      (by linarith [hphase i])
+  have hslack : 1 / 100 ≤ (muonComposite q b).slack := by
+    unfold CompositeExecution.slack
+    have hterm : ∀ i : Fin 5, (1 : ℝ) / 100 / 5 ≤
+        ((muonComposite q b).part i).model.intake - ((muonComposite q b).part i).model.demand := by
+      intro i
+      show (1 : ℝ) / 100 / 5 ≤
+        Real.pi - lightEnergy (q i).ε (q i).m * ClockScale.recordTick.electronUnits
+      linarith [hphase i]
+    calc (1 : ℝ) / 100 = ∑ _i : Fin 5, (1 : ℝ) / 100 / 5 := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; norm_num
+      _ ≤ _ := Finset.sum_le_sum fun i _ => hterm i
+  refine ⟨hpart, hb, ?_, ?_⟩
+  · show muonBinding ≤ 0 + _
+    linarith [muonBinding_lt]
+  · show PersistenceMechanics.ImpedanceMatching.reflected 0 1 1 ≤ 0
+    unfold PersistenceMechanics.ImpedanceMatching.reflected
+    simp
 
 end PMFermionConstants.RowRecord
