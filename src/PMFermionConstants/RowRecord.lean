@@ -32,8 +32,10 @@ the coordinates stay separately readable. Then `muonComposite` is a `CompositeEx
 records at the physical tick, and its interface overhead per tick is the row's toll and margin over
 `Delta` (`muonBinding`, `muonBinding_eq`), below `1/100` (`muonBinding_lt`).
 
-`muon_persists`: with each line within `2` per tick and a coherent binding, the muon persists with
-**no cells of its own** (interface capacity `0`): its binding is paid from its lines' slack. The
+`muon_binding_holds`: with each line within `2` per tick and a coherent binding, the muon's lines,
+binding and interface hold with **no cells of its own** (interface capacity `0`): its binding is
+paid from its lines' slack. Whether the muon persists is then its whole's question
+(`muon_persists_iff`); it decays, so its whole is viable only until a handoff. The
 nucleon cannot do this (Hadrons `NucleonInterface.nucleon_binding_capacity`: its overhead `Delta`
 needs more than `10 pi` of its own). Readings: one coordinate per line; no incident flux. Open: the
 binding Protocol itself; the credits `-chi - pi chi` as Reversible Encoding terms (the reference
@@ -161,10 +163,12 @@ theorem muonBinding_lt : muonBinding < 1 / 100 := by
 
 /-- **The muon**: five coordinate lines (light records at the physical tick), a binding `b`, and an
 interface with overhead `muonBinding`, no cells of its own and no incident flux. -/
-def muonComposite {Q : Type*} (q : Fin 5 → LightParams) (b : Q) :
+def muonComposite {Q : Type*} (q : Fin 5 → LightParams) (b : Q)
+    (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol) :
     CompositeExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol Q 5 (Fin 5) where
   part i := (q i).record ClockScale.recordTick.electronUnits ClockScale.recordTick.positive
   binding := b
+  whole := w
   interface :=
     { overhead := muonBinding
       overhead_nonneg := muonBinding_nonneg
@@ -176,13 +180,22 @@ def muonComposite {Q : Type*} (q : Fin 5 → LightParams) (b : Q) :
       source := 1
       load := 1 }
 
-/-- **The muon persists with no cells of its own**: each coordinate line within `2` per tick and a
-coherent binding; the overhead is paid from the lines' slack. -/
-theorem muon_persists {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
+/-- **The muon's lines and binding hold with no cells of its own**: each coordinate line within `2`
+per tick and a coherent binding; the overhead is paid from the lines' slack. Everything in
+`CompositeExecution.Persists` but the whole (the muon decays: its whole is viable only until the
+handoff, Decay `MuonTransition`). -/
+theorem muon_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
     (q : Fin 5 → LightParams) (b : Q)
+    (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
     (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ 2 * (E8Values.Delta : ℝ)) :
-    (muonComposite q b).Persists := by
+    (∀ i, ((muonComposite q b w).part i).Persists) ∧
+      PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent (muonComposite q b w).binding ∧
+      (muonComposite q b w).interface.overhead ≤
+        (muonComposite q b w).interface.capacity + (muonComposite q b w).slack ∧
+      PersistenceMechanics.ImpedanceMatching.Admissible (muonComposite q b w).interface.incident
+        (muonComposite q b w).interface.reserve (muonComposite q b w).interface.source
+        (muonComposite q b w).interface.load := by
   have hD : (0 : ℝ) < (E8Values.Delta : ℝ) := by rw [E8Values.Delta_eq]; norm_num
   have hp1 := Real.pi_gt_d2
   have hphase : ∀ i, lightEnergy (q i).ε (q i).m * ClockScale.recordTick.electronUnits ≤ 2 := by
@@ -190,14 +203,14 @@ theorem muon_persists {Q : Type*} [PersistenceMechanics.PillarNecessity.Protocol
     show lightEnergy (q i).ε (q i).m * (1 / (E8Values.Delta : ℝ)) ≤ 2
     rw [mul_one_div, div_le_iff₀ hD]
     exact hq i
-  have hpart : ∀ i, ((muonComposite q b).part i).Persists := fun i =>
+  have hpart : ∀ i, ((muonComposite q b w).part i).Persists := fun i =>
     PMAction.Execution.RestExecution.restExecution_persists _
       (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _
       (by linarith [hphase i])
-  have hslack : 1 / 100 ≤ (muonComposite q b).slack := by
+  have hslack : 1 / 100 ≤ (muonComposite q b w).slack := by
     unfold CompositeExecution.slack
     have hterm : ∀ i : Fin 5, (1 : ℝ) / 100 / 5 ≤
-        ((muonComposite q b).part i).model.intake - ((muonComposite q b).part i).model.demand := by
+        ((muonComposite q b w).part i).model.intake - ((muonComposite q b w).part i).model.demand := by
       intro i
       show (1 : ℝ) / 100 / 5 ≤
         Real.pi - lightEnergy (q i).ε (q i).m * ClockScale.recordTick.electronUnits
@@ -211,5 +224,15 @@ theorem muon_persists {Q : Type*} [PersistenceMechanics.PillarNecessity.Protocol
   · show PersistenceMechanics.ImpedanceMatching.reflected 0 1 1 ≤ 0
     unfold PersistenceMechanics.ImpedanceMatching.reflected
     simp
+
+/-- The muon composite persists exactly when its whole does (`muon_binding_holds`). -/
+theorem muon_persists_iff {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
+    (q : Fin 5 → LightParams) (b : Q)
+    (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
+    (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ 2 * (E8Values.Delta : ℝ)) :
+    (muonComposite q b w).Persists ↔ w.Persists := by
+  obtain ⟨h1, h2, h3, h4⟩ := muon_binding_holds q b w hb hq
+  exact ⟨fun hp => hp.2.2.2.2, fun hw => ⟨h1, h2, h3, h4, hw⟩⟩
 
 end PMFermionConstants.RowRecord

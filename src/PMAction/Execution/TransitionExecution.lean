@@ -24,7 +24,7 @@ state (`carry_start`). The products are free: a bound set of products is one
 Heavy objects are composites, not records: one mode record holds at most `pi Delta` electron masses
 at the physical tick (`ModeRecord.single_line_iff`), so the muon, the tau and the nucleon are
 `CompositeExecution`s of lines. `CompositeTransition` is the same shape with a composite `before`:
-every part is viable until the handoff (`CompositeExecution.ViableUntil`), and
+every part and the whole are viable until the handoff (`CompositeExecution.ViableUntil`), and
 `CompositeTransition.history_viable` joins every part's history to every product's.
 `CompositeExecution.not_persists_of_part`: a composite with a failing part does not persist.
 
@@ -105,9 +105,9 @@ namespace CompositeExecution
 
 variable {Q : Type*} {k : ℕ} {G : Type*}
 
-/-- Every part robustly viable for ticks `0 .. T`. -/
+/-- Every part and the whole robustly viable for ticks `0 .. T`. -/
 def ViableUntil (c : CompositeExecution E P Q k G) (T : ℕ) : Prop :=
-  ∀ i, (c.part i).ViableUntil T
+  (∀ i, (c.part i).ViableUntil T) ∧ c.whole.ViableUntil T
 
 /-- **A failing part sinks the composite.** -/
 theorem not_persists_of_part [ProtocolReading Q] (c : CompositeExecution E P Q k G) (i : Fin k)
@@ -117,7 +117,8 @@ theorem not_persists_of_part [ProtocolReading Q] (c : CompositeExecution E P Q k
 /-- A persisting composite is viable until every tick. -/
 theorem viableUntil_of_persists [ProtocolReading Q] (c : CompositeExecution E P Q k G)
     (hp : c.Persists) (T : ℕ) : c.ViableUntil T :=
-  fun i => (c.part i).viableUntil_of_persists (hp.1 i) T
+  ⟨fun i => (c.part i).viableUntil_of_persists (hp.1 i) T,
+    c.whole.viableUntil_of_persists hp.2.2.2.2 T⟩
 
 end CompositeExecution
 
@@ -144,7 +145,7 @@ theorem part_viable (x : CompositeTransition E P Q k G n) (h : x.Holds) (i : Fin
     Viable (x.before.part i).model
       ((x.before.part i).read ((x.before.tick^[t] x.before.start) i)) := by
   rw [CompositeExecution.tick_iterate, ← (x.before.part i).reads_trace t]
-  simpa [perturb] using h.1 i t ht 0 (by simpa using (x.before.part i).model.radius_pos)
+  simpa [perturb] using h.1.1 i t ht 0 (by simpa using (x.before.part i).model.radius_pos)
 
 /-- From the handoff on, each product reads as viable, starting at the carried state. -/
 theorem product_viable (x : CompositeTransition E P Q k G n) (h : x.Holds) (j : Fin n) (t : ℕ) :

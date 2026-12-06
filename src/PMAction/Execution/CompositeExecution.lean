@@ -10,7 +10,8 @@ neutron cones (Hadrons), meson cell budgets (Hadrons), `System` and `SystemTower
 module gives that shape once.
 
 A composite has `n` parts (each an `AdmittedExecution E P`), a binding Protocol reading
-`binding : Q`, and an `Interface` governed by Paper III's three nested rules:
+`binding : Q`, a record of the whole (`whole`), and an `Interface` governed by Paper III's three
+nested rules:
 
 * Capacity Partitioning: the interface's `overhead` per tick is paid from its own `capacity` (the
   cells it occupies) and the parts' slack (intake minus demand, `slack`); with one line per part
@@ -22,9 +23,17 @@ A composite has `n` parts (each an `AdmittedExecution E P`), a binding Protocol 
   (`single_part_reads_nothing`).
 * Impedance Matching: the load at the boundary is within reserve (`Admissible`).
 
+**The whole is a record too.** A composite with its own readout (the muon's mass and labels, the
+nucleon's) is a persisting object, so by `PillarNecessity.six_necessary` it needs six pillars as an
+object, not only in its parts. `whole` is that record: the composite's collective coordinates
+(relative positions, channel amplitudes). A decay is a failure there with every part intact: an
+open channel is a direction in which the whole has no room (Decay `MuonTransition`). Paper III's
+three rules constrain the interface; they do not give the whole's record, so it is a separate
+field (`not_persists_of_whole`, `whole_pillars`).
+
 The state is the tuple of part states and the tick is the parts' ticks side by side
 (`tick_iterate`). `Persists`: every part persists, the binding is coherent, the overhead fits the
-slack, and the boundary transfer is admissible. Then `pillars` (six pillars in every part and the
+slack, the boundary transfer is admissible, and the whole persists. Then `pillars` (six pillars in every part and the
 binding present), `part_viable`, `unbound_not_persists`, `unbounded_overhead_not_persists` (an
 overhead above every bound, such as an isolated source's field, `FluxShells`, sinks it) and
 `transfer_admissible`. An application owes the binding, the overhead, the labels and the transfer
@@ -56,6 +65,8 @@ structure CompositeExecution (E : Type*) [NormedAddCommGroup E] (P Q : Type*) (n
     (G : Type*) where
   part : Fin n → AdmittedExecution E P
   binding : Q
+  /-- The record of the whole: the composite's collective coordinates. -/
+  whole : AdmittedExecution E P
   interface : Interface n G
 
 namespace CompositeExecution
@@ -111,12 +122,23 @@ end Encoding
 variable [ProtocolReading P] [ProtocolReading Q]
 
 /-- Every part persists, the binding is coherent, the overhead is paid from the interface's own
-capacity and the parts' slack (Capacity Partitioning), and the boundary load is within reserve (Impedance Matching). -/
+capacity and the parts' slack (Capacity Partitioning), the boundary load is within reserve (Impedance Matching), and the whole persists. -/
 def Persists (c : CompositeExecution E P Q n G) : Prop :=
   (∀ i, (c.part i).Persists) ∧ ProtocolReading.Coherent c.binding ∧
     c.interface.overhead ≤ c.interface.capacity + c.slack ∧
       ImpedanceMatching.Admissible c.interface.incident c.interface.reserve c.interface.source
-        c.interface.load
+        c.interface.load ∧ c.whole.Persists
+
+/-- **The whole has six pillars** in a persisting composite. -/
+theorem whole_pillars (c : CompositeExecution E P Q n G) (hp : c.Persists) :
+    Capacity c.whole.model ∧ Margin c.whole.model ∧ Map c.whole.model ∧
+      Protocol c.whole.model ∧ Toll c.whole.model ∧ Governor c.whole.model :=
+  c.whole.six_pillars hp.2.2.2.2
+
+/-- **A whole that does not persist sinks the composite**, with every part intact (a decay). -/
+theorem not_persists_of_whole (c : CompositeExecution E P Q n G) (h : ¬ c.whole.Persists) :
+    ¬ c.Persists :=
+  fun hp => h hp.2.2.2.2
 
 /-- **A persisting composite:** six pillars in every part, and the binding present. -/
 theorem pillars (c : CompositeExecution E P Q n G) (hp : c.Persists) :
@@ -169,7 +191,7 @@ theorem own_capacity_needed (c : CompositeExecution E P Q n G) (hp : c.Persists)
 theorem transfer_admissible (c : CompositeExecution E P Q n G) (hp : c.Persists) :
     ImpedanceMatching.Admissible c.interface.incident c.interface.reserve c.interface.source
       c.interface.load :=
-  hp.2.2.2
+  hp.2.2.2.1
 
 end CompositeExecution
 end PMAction.Execution

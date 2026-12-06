@@ -41,6 +41,14 @@
   triangles (`k = 3`), D4 degree `Δ = 24` and 8 or more triangles per link needs a parameter near
   `1e-14`, about 13 orders below `u`. Options: a sharper strong-coupling bound adapted to D4
   triangles, or the area law as a named lattice input.
+- **Composite: the record of the whole.** A composite with its own readout is a persisting object,
+  so it needs six pillars as an object (`six_necessary`); Paper III's three rules constrain only the
+  interface. `CompositeExecution.whole` carries that record (`not_persists_of_whole`), and a decay is
+  a failure there with every part intact (Decay `MuonTransition`: the muon's lines and binding hold,
+  `RowRecord.muon_binding_holds`). Open: the whole's record from the parts' update (collective
+  coordinates, viable set); candidate for its Toll: an open channel as an impedance-matched port,
+  its transmitted fraction per tick the channel cost `c` of `DecayLaw` (Paper III's `Admissible`
+  limits reflected load only; a leak through a matched port is not counted).
 - **Composite interface (Paper III): shape done.** `Execution.CompositeExecution` carries an
   `Interface` (overhead paid from the parts' slack; labels read relative to a reference part,
   `reads_up_to_shift`, `single_part_reads_nothing`; boundary transfer `Admissible`) with
@@ -122,7 +130,7 @@ spans at least `ceil(m/(pi Delta))` lines (KA `LineCount.electron_unit_line_coun
 `RowRecord.electron_record_six_pillars`: its row as light mass, one line, six pillars at the physical
 tick). The muon is a composite of five
 coordinate lines whose binding fits their slack, no cells of its own (FC `RowRecord.muonComposite`,
-`muon_persists`). Open there: line additivity (KA `LineCount`, `hadd`); the muon's binding Protocol;
+`muon_binding_holds`). Open there: line additivity (KA `LineCount`, `hadd`); the muon's binding Protocol;
 the row credits `-chi - pi chi` read as Reversible Encoding terms; the tau (26 lines at least: the
 muon's lines plus two `Delta^2` coordinates of fourteen lines each). The principal branch `pi` (Capacity's budget, Map's
 tolerance) is derived from the flag readout (`ModeRecord.principal_range`); Map's drift and gain

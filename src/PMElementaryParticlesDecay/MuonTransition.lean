@@ -18,12 +18,14 @@ record (206.77 electron masses, above one line's `pi Delta`, `ModeRecord.single_
   (`PMSubstrate.ClockScale.recordTick`), each within one line;
 * `carry`: each product starts on its own mode at clock `0`.
 
-`muonTransition_holds`: with a coherent binding, lines within `2` per tick and products within one
-line, the transition holds for every handoff tick, so the joined history is viable at every tick
+`muonTransition_holds`: with a coherent binding, lines within `2` per tick, the muon's whole
+(`CompositeExecution.whole`, its collective coordinates) viable until the handoff and products within
+one line, the transition holds, so the joined history is viable at every tick
 (`CompositeTransition.history_viable`).
 
-**Which pillar the muon lacks.** (Read on one coordinate line; which part or interface term the
-channel opens in the composite is open.) An open decay channel is a direction in which the record has no
+**Which pillar the muon lacks.** Its whole's Margin (`CompositeExecution.not_persists_of_whole`): the
+lines and the binding hold (`RowRecord.muon_binding_holds`), so the channel is a coordinate of the
+whole. An open decay channel is a direction in which the record has no
 room: read the channel amplitude as a position coordinate whose viable set is `{0}` (the muon
 with no amplitude in the channel). Every disturbance off `0` leaves it, so the distance to the
 non-viable set is `0` (`open_channel_no_margin`) and the record does not persist
@@ -35,8 +37,8 @@ channel of per-tick cost `c` (`DecayLaw.ticks_exact`), positive hazard iff `c > 
 (`DecayLaw.hazard_pos_iff`).
 
 Open: the carry from the charged-current operator (`CarrierTransitionOperator.substrateOperator`)
-in place of the fixed starts; where the open channel sits in the composite (a line, the binding or
-the interface); the neutrino light masses; the channel cost `c` from the substrate.
+in place of the fixed starts; the whole's record itself (its collective coordinates and viable set);
+the neutrino light masses; the channel cost `c` from the substrate.
 -/
 
 noncomputable section
@@ -63,9 +65,9 @@ theorem open_channel_not_persists {P : Type*} [ProtocolReading P] (m : Model ℝ
 /-- **Muon decay**: the muon composite hands off at tick `n` to the electron and the two neutrinos,
 light records at the physical tick, each starting on its own mode. -/
 def muonTransition {Q : Type*} (lines : Fin 5 → LightParams) (b : Q)
-    (products : Fin 3 → LightParams) (n : ℕ) :
+    (w : AdmittedExecution ℝ UnitaryProtocol) (products : Fin 3 → LightParams) (n : ℕ) :
     CompositeTransition ℝ UnitaryProtocol Q 5 (Fin 5) 3 where
-  before := PMFermionConstants.RowRecord.muonComposite lines b
+  before := PMFermionConstants.RowRecord.muonComposite lines b w
   products := fun i => (products i).record PMSubstrate.ClockScale.recordTick.electronUnits
     PMSubstrate.ClockScale.recordTick.positive
   handoff := n
@@ -73,18 +75,22 @@ def muonTransition {Q : Type*} (lines : Fin 5 → LightParams) (b : Q)
     PMSubstrate.ClockScale.recordTick.positive).start
   carry_start := fun _ => rfl
 
-/-- **The transition holds** for every handoff tick: a coherent binding, the muon's lines within `2`
-per tick (`RowRecord.muon_persists`), and every product within one line (`single_line_iff`). -/
+/-- **The transition holds** at handoff tick `n`: a coherent binding, the muon's lines within `2`
+per tick (`RowRecord.muon_binding_holds`), its whole viable until `n` (the whole does not persist:
+the channel is open), and every product within one line (`single_line_iff`). -/
 theorem muonTransition_holds {Q : Type*} [ProtocolReading Q] (lines : Fin 5 → LightParams) (b : Q)
-    (products : Fin 3 → LightParams) (n : ℕ) (hb : ProtocolReading.Coherent b)
+    (w : AdmittedExecution ℝ UnitaryProtocol) (products : Fin 3 → LightParams) (n : ℕ)
+    (hb : ProtocolReading.Coherent b)
     (hl : ∀ i, lightEnergy (lines i).ε (lines i).m ≤ 2 * (PMSubstrate.E8Values.Delta : ℝ))
+    (hw : w.ViableUntil n)
     (hp : ∀ i, lightEnergy (products i).ε (products i).m ≤
       Real.pi * (PMSubstrate.E8Values.Delta : ℝ)) :
-    (muonTransition lines b products n).Holds :=
-  CompositeTransition.holds_of_persists _ (PMFermionConstants.RowRecord.muon_persists lines b hb hl)
+    (muonTransition lines b w products n).Holds :=
+  ⟨⟨fun i => ((muonTransition lines b w products n).before.part i).viableUntil_of_persists
+      ((PMFermionConstants.RowRecord.muon_binding_holds lines b w hb hl).1 i) n, hw⟩,
     fun i => RestExecution.restExecution_persists _
       (movingProtocol_coherent (products i).ε (products i).m _ (products i).hε _ _ (products i).hm)
-      _ _ (ModeRecord.single_line_iff.mpr (hp i))
+      _ _ (ModeRecord.single_line_iff.mpr (hp i))⟩
 
 /-! ## The carry is forced onto modes; its weight is the transition operator
 
