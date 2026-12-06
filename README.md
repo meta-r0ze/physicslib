@@ -2,11 +2,11 @@ This repository contains Lean proofs for the Physics application of Persistence 
 
 # Overview
 
-Persistence Mechanics describes the basic mechanics for any complex system that persists.  More about persistence mechanics can be found here: https://github.com/meta-r0ze/Persistence-Mechanics 
+Persistence Mechanics describes the basic mechanics for any complex system that persists.  More about Persistence Mechanics can be found here: https://github.com/meta-r0ze/Persistence-Mechanics 
 
-The premise is simple: if the universe persists, its substrate and dynamics must satisfy the structural and informational constraints of Persistence Mechanics without hand-inserted Standard Model constants, equations, free parameters, or searching over combinations.  We test that here using Lean.
+This repository tests the premise that the universe persists and thus its substrate and dynamics must satisfy the structural and informational constraints of Persistence Mechanics without inserting Standard Model constants, equations, free parameters, or searching over combinations. We formalize that here from the vacuum up using Lean and compare the output to experimental values.
 
-The result is an information-theoretic dual to the Standard Model and either a remarkably productive mathematical trick or an open hypothesis backed by inspectable Lean proofs and falsifiable predictions.
+The result is an information-theoretic dual to the Standard Model. This does not replace EFT, but is an open hypothesis addressing its unsolved areas, backed by inspectable Lean proofs and falsifiable predictions.
 
 ## Lean src/ overview
 
