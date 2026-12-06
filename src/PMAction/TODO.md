@@ -63,23 +63,33 @@
   216-dimensional operator and the spin-up rms radius in Lean. The existing exact subspace and radius
   calculations are in `tools/carrier_mode_exact.py` and `tools/carrier_rms_certificate.py`.
 
-## Admission (survey 2026-12-06)
+## Admission: records, interfaces, transitions (2026-12-06)
 
-About 30 items in ten TODOs ask for an "admitted", "occupied" or "executed" object. They are one
-missing piece: a complete instance of `PersistenceMechanics.PillarNecessity.Model` built from the
-object's own substrate execution, with `Persists` proved. Shapes: `AdmittedExecution`,
-`CompositeExecution`, `TransitionExecution`; record instances: `ModeRecord` (`RestProtocol.restRecord`,
-`MovingRecord.lightRecord`). Each item below is a field of an instance for one object.
+About 30 items in ten TODOs ask for an "admitted", "occupied" or "executed" object. They sort into
+three layers (shapes in `Execution/`, OVERVIEW "Admitted execution"):
 
-| Object | Items (library) | Model fields they supply |
-| --- | --- | --- |
-| Vacuum cell | phase-account footprints and cell ledgers (Substrate); `CommonResponse.bookedCapacity` (Action); scalar-interface reserve and service rates (Constants) | Capacity (intake, demand), Toll floor |
-| Fermion mode | on-site coin and occupied mode, `TypedModes`, carrier/spin/address intertwiner, rest-mode preparation, maintained reflector, covariant vacuum (KAutomaton); native admission, wall and wire inputs, Wilson-root Hamiltonian link (Action); sixteen-channel content, mode admission, scalar Higgs mode (EP) | trace (tick update on lattice states), Protocol (two-wall exchange), Governor (unitary norm), Map (held reference) |
-| Colour record | colour-record evolution and isolated-colour failure (KAutomaton); isolated colour non-singlets (EP); "colour record has no owned boundary" (FC) | Map and Margin: no viable set for an isolated non-singlet |
-| Currents and decays | Q/B/L at vertices (EP); external states and currents (Decay); charged-current contract (Flavor); typed-sector admission for decay (KAutomaton); `DecayChannel` (PersistenceMechanics) | the transition between two admitted instances |
-| Composites | occupied proton and neutron cones (Hadrons); `System` (Atoms) | an instance whose components are admitted instances |
+1. **Records.** One object's own execution read as a six-pillar `PillarNecessity.Model` with
+   `Persists` proved (`AdmittedExecution`, `ModeRecord`). Instances: `RestProtocol.restRecord`,
+   `MovingRecord.lightRecord`.
+2. **Interfaces.** Between a composite and its parts, or between subsystems, Paper III's three nested
+   rules (`PersistenceMechanics`): overhead within capacity (`CapacityPartitioning`), parts encoded
+   relative to a reference (`ReversibleEncoding`), transfer within reserve at the boundary
+   (`ImpedanceMatching`). An interface has no record of its own; it has an overhead, an encoding and
+   a transfer law. `CompositeExecution` holds only a Protocol reading today (Major item above).
+3. **Transitions.** One execution handing off to others (`TransitionExecution`): the pillar the
+   `before` record lacks, the carry, what it conserves. A transition that opens or closes a binding
+   is an interface change.
 
-Open, by object (the shapes and the record instances are in the OVERVIEW, "Admitted execution"):
+Running through all three: a selection or a bound needs a positive price floor
+(`FloorSelection`, `Hierarchy`, the Toll duration floor, `PersistingSelection`, the flux floor).
+
+| Object | Layer | Items (library) | What is open |
+| --- | --- | --- | --- |
+| Fermion mode | record | on-site coin and occupied mode, `TypedModes`, carrier/spin/address intertwiner, rest-mode preparation, maintained reflector, covariant vacuum (KAutomaton); native admission, wall and wire inputs, Wilson-root Hamiltonian link (Action); sixteen-channel content, mode admission, scalar Higgs mode (EP) | the calibration chain below; the preparation selecting the occupied mode |
+| Vacuum cell | record, with Capacity Partitioning for its budget | phase-account footprints and cell ledgers (Substrate); `CommonResponse.bookedCapacity` (Action); scalar-interface reserve and service rates (Constants) | the cell as an execution: intake, demand and Toll floor per tick; the toll per visit (`ModeRecord.recordBooking_eq` gives visits and flags for a record) |
+| Colour | interface | colour-record evolution and isolated-colour failure (KAutomaton); isolated colour non-singlets (EP); "colour record has no owned boundary" (FC) | not a record statement: colour is unreadable without a partner (Encoding) and an isolated source's overhead has no bound (Partitioning, `FluxShells`); open: Gauss's law in the links' representation basis, the area law at `β = 1/2` (Major item above) |
+| Composites | interface | occupied proton and neutron cones (Hadrons); `System`, `SystemTower` (Atoms) | the binding as interface data (overhead, relative encoding, boundary transfer) |
+| Currents and decays | transition | Q/B/L at vertices (EP); external states and currents (Decay); charged-current contract (Flavor); typed-sector admission for decay (KAutomaton); `DecayChannel` (PersistenceMechanics) | per transition: the missing pillar (the muon's is Margin, Decay `MuonTransition`), the carry from the charged-current operator, what it conserves |
 
 - **Fermion mode (the record).** Light mass per generation: the lightest moving mass is a price
   floor (`PersistingSelection`; the wire's resonance null mode cannot persist in motion,
@@ -102,8 +112,3 @@ Open, by object (the shapes and the record instances are in the OVERVIEW, "Admit
   `w2 = 4.43-4.46` (data, not derived; own-event accounting and Economy give one readout each,
   `EventRequirements.own_event_tolls`, so the extra readouts need a source). Then the floor and
   `tau`. Also open: the preparation selecting the occupied mode.
-- **Vacuum cell.** Capacity and Toll of the cell as an execution (`CommonResponse.bookedCapacity`).
-- **Colour record.** Map and Margin for an isolated non-singlet (KA `ColourMap`).
-- **Currents and decays.** Each transition owes the pillar `before` lacks, the carry from its own
-  update and what the carry conserves (first instance: Decay `MuonTransition`, carry open).
-- **Composites.** Parts and their binding Protocol (Hadrons cones, Atoms `System`).

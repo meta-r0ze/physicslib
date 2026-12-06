@@ -30,15 +30,15 @@ selection theorem to rule out alternatives within that explicitly stated class.
 
 ## Six-pillar necessity: execution bridges still open
 
-Instantiate `PersistenceMechanics.PillarNecessity.Model E P` from the system's own
-execution and prove its scoped `Persists` before using `six_necessary`. The shape is
-`PMAction.Execution.AdmittedExecution` (state, tick, start, reading); its first instance,
-`PMAction.Execution.RestExecution`, reads Toll, Governor, Map, Margin and Capacity for one record at
-rest, and Protocol as a `UnitaryPillars.UnitaryProtocol` (coherent forces the coupling). A
-row below is closed by an instance or a transition between instances
-(`PMAction.Execution.TransitionExecution`). The audit found no
-complete instance in the modules below. These are missing
-mechanisms to derive, not additional premises or changes to numerical values.
+Each row closes in one of three layers (PMAction TODO, "Admission: records, interfaces,
+transitions"): a record (the object's own execution as a six-pillar `PillarNecessity.Model`,
+`PMAction.Execution.AdmittedExecution`, `ModeRecord`), an interface between a composite and its
+parts (Paper III's three nested rules: overhead within capacity, encoding relative to a reference,
+transfer within reserve), or a transition (`PMAction.Execution.TransitionExecution`). The audit
+found no complete instance in the modules below. These are missing mechanisms to derive, not
+additional premises or changes to numerical values.
+
+Layers: `Impedance` is an interface (Paper III's Impedance Matching: reflected load within reserve); `RequirementMap` belongs to the vacuum cell's record.
 
 | System | Existing object | Open mechanism |
 | --- | --- | --- |
