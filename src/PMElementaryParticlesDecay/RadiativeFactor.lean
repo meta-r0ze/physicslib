@@ -154,7 +154,7 @@ theorem Phi_hasDerivAt {y : ℝ} (h0 : 0 < y) (h1 : y < 1) : HasDerivAt Phi (F1 
   unfold Phi
   convert h using 1
   · rfl
-  · simp only [sub_sub_cancel]
+  · simp only [Function.comp_apply, sub_sub_cancel]
     unfold F1 F0 quart
     field_simp
     ring

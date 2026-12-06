@@ -4,9 +4,9 @@ This repository contains Lean proofs for the Physics application of Persistence 
 
 Persistence Mechanics describes the basic mechanics for any complex system that persists.  More about persistence mechanics can be found here: https://github.com/meta-r0ze/Persistence-Mechanics 
 
-The premise is simple: if the universe persists, its substrate and dynamics must satisfy the structural and informational constraints of Persistence Mechanics without hand-inserted Standard Model parameters. We test that here.
+The premise is simple: if the universe persists, its substrate and dynamics must satisfy the structural and informational constraints of Persistence Mechanics without hand-inserted Standard Model constants, equations, or free parameters.  We test that here.
 
-The result is an informational theoretic dual to the standard model. The Lean proofs are as followed, each building on what comes before it.
+The result is an informational-theoretic dual to the Standard Model. The Lean proofs are as followed, each building on what comes before it.
 
 The core Lean proofs for persistence mechanics
  * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection
