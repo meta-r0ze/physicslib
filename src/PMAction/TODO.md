@@ -88,36 +88,27 @@ Running through all three: a selection or a bound needs a positive price floor
 
 | Object | Layer | Items (library) | What is open |
 | --- | --- | --- | --- |
-| Fermion mode | record | on-site coin and occupied mode, `TypedModes`, carrier/spin/address intertwiner, rest-mode preparation, maintained reflector, covariant vacuum (KAutomaton); native admission, wall and wire inputs, Wilson-root Hamiltonian link (Action); sixteen-channel content, mode admission, scalar Higgs mode (EP) | the calibration chain below; the preparation selecting the occupied mode |
+| Fermion mode | record | on-site coin and occupied mode, `TypedModes`, carrier/spin/address intertwiner, rest-mode preparation, maintained reflector, covariant vacuum (KAutomaton); native admission, wall and wire inputs, Wilson-root Hamiltonian link (Action); sixteen-channel content, mode admission, scalar Higgs mode (EP) | the wire's role against FC's canonical masses (below); the preparation selecting the occupied mode |
 | Vacuum cell | stationary record (no drift: `ModeRecord.stationary_fixed`; its model is `PersistenceMechanics.StationaryNecessity`: Capacity and Toll necessary, and sufficient with a tick floor), with Capacity Partitioning for its budget | phase-account footprints and cell ledgers (Substrate); `CommonResponse.bookedCapacity` (Action); scalar-interface reserve and service rates (Constants) | the cell's intake and demand per tick from its ledgers (Constants `RequirementTable`, `BalancedAvailability`; Substrate footprints and cell ledgers); the toll per visit (`ModeRecord.recordBooking_eq` gives visits and flags for a record) |
 | Colour | interface | colour-record evolution and isolated-colour failure (KAutomaton); isolated colour non-singlets (EP); "colour record has no owned boundary" (FC) | not a record statement: colour is unreadable without a partner (Encoding) and an isolated source's overhead has no bound (Partitioning, `FluxShells`); open: Gauss's law in the links' representation basis, the area law at `β = 1/2` (Major item above) |
 | Composites | interface | occupied proton and neutron cones (Hadrons); `System`, `SystemTower` (Atoms) | the binding as interface data (overhead, relative encoding, boundary transfer) |
 | Currents and decays | transition | Q/B/L at vertices (EP); external states and currents (Decay); charged-current contract (Flavor); typed-sector admission for decay (KAutomaton); `DecayChannel` (PersistenceMechanics) | per transition: the missing pillar (the muon's is Margin, Decay `MuonTransition`), the carry from the charged-current operator, what it conserves |
 
-- **Fermion mode (the record).** Light mass per generation: the lightest moving mass is a price
-  floor (`PersistingSelection`; the wire's resonance null mode cannot persist in motion,
-  `MovingRecord.null_mode_decoheres`). Open, one calibration chain: the floor's value per protocol
-  (candidate: FC's electron Margin floor, one event per refresh); `k/K` for the two heavier singular
-  values (`tools/protocol_readout_scan.py`); the tick duration `tau`, from `m_e tau = 1/Delta`
-  (`RestExecution.electron_phase`). A uniform one-leg lift fails (`tools/resonance_lift_scan.py`:
-  e `4.9/43`, d `19.1/43`, u `0.62/43`). Chain check (`tools/calibration_chain_check.py`): fitting
-  `s` to `m_mu/m_tau` and the lift to `m_e/m_tau` only re-expresses the lepton data (lift `x k` nearly
-  constant); it becomes a test once one of `s`, `k/K`, the floor is derived. Already derived:
-  `k/K = alpha/2` (`PersistenceSelections` 1, free spectator ports, equal legs), the coherent
-  reading (selection 2: masses are singular values), the class-blind other wall `kappa_O = 1`
-  (`CarrierAdmittance.uniform_hop`) and the resonance. Left: the heavy-label weight `s` per protocol
-  (a Toll on the node legs only, `EventRequirements.node_toll_raises_heavy`: `s = s_0 exp(T/2)`).
-  A Toll linear in signed `Y_R` has no mechanism: flag Tolls are even in the hypercharge
-  (`ProtocolFlagCosts`, flags `sin^2` of the hypercharge phase, `|Y|` in ratio d:u:e = 1:2:3), and no
-  function of `|Y|` alone orders e < d < u. The live form is EP `ProtocolFlagCosts.survival_ladder`:
-  `w1` lepton-only readouts (step `pi/2`) and `w2` full readouts (`3 pi/2`) per cycle give
-  `T_e - T_d = 3 w1/4`, `T_d - T_u = w2 - w1/2`. The fitted `s` need `w1 = 2.92-2.98`,
-  `w2 = 4.43-4.46` (data, not derived; own-event accounting and Economy give one readout each,
-  `EventRequirements.own_event_tolls`, so the extra readouts need a source). Then the floor and
-  `tau`. Also open: the preparation selecting the occupied mode.
+- **Fermion mode (the record).** The masses are already derived, in FC: the Tier Ladder (one
+  subsystem per Paper III rule: A Capacity Partitioning, B colour record, C mass interface) gives
+  `m_mu/m_e = 206.7683` (-2.3 sigma), `m_tau/m_e = 3477.36` (+0.02 sigma), `mb/ms`, `mc/ms`, `mb/mc`
+  within 1 sigma (e8p). The wire `M = diag(s,k,k)(delta + cyc kappa_O) diag(s,1,1)` is a second mass
+  model; its open `s` and floor (the "register" question, EP `ProtocolFlagCosts`,
+  `EventRequirements`) are what FC's rows imply, not inputs still to find
+  (`tools/calibration_chain_check.py`: the fitted `s` and lift have no structure). One canonical
+  mass: the light records take their light mass from FC's rows (downstream instances: Hadrons
+  `nucleon`, Decay `MuonTransition`); the floor is FC's electron unit (`UnitSubsumption`), which
+  `PersistingSelection` and `FloorSelection` explain (the lightest moving mass is a positive floor).
+  Open: decide the wire's role (mixing only, or derive FC's rows from it and retire one); the tick
+  duration `tau` from `m_e tau = 1/Delta` with FC's unit; the preparation selecting the occupied mode.
 
 Pillars of the record still resting on readings (OVERVIEW, "Execution"): "the record is its site"
 (Margin) and one line per record (Capacity). The principal branch `pi` (Capacity's budget, Map's
 tolerance) is derived from the flag readout (`ModeRecord.principal_range`); Map's drift and gain
 bound and Margin's cell are derived. Next, in order: (1) a composite instance with a real
-overhead, labels and transfer law (a hadron cone; capacity step done, Hadrons `NucleonInterface`); (2) the calibration chain (`s`, floor, `tau`).
+overhead, labels and transfer law (a hadron cone; capacity step done, Hadrons `NucleonInterface`); (2) the wire's role against FC's canonical masses.
