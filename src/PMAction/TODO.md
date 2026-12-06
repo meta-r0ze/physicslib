@@ -86,25 +86,16 @@ Plan:
    demand = theta; the electron's theta is 1/Delta, `electron_phase`) read; Protocol as the input
    `WallInputs`. `restExecution_persists`, `restExecution_six_pillars`. Open: the wall exchange
    ("wall and wire inputs" above).
-   Wall exchange, numerical look (2026-12-06, two-wall `DomainWallSpectrum.H` at k = 0, beta
-   off-diagonal, Gamma = diag(1,1,-1,-1)): with no detuning the zero modes sit on one wall each,
-   wall 1 Gamma = +1, wall 2 Gamma = -1, both at energy 0. With detuning delta the light modes
-   (+-0.083 at delta = 0.3) are equal mixtures of the two walls with locked relative phase. So at
-   rest the two walls have equal drives and the exchange is the detuning (the mass): the rest record
-   lies outside `PillarNecessity`'s class (it needs unequal drives), Protocol is present but not
-   forced. Moving (k != 0) the walls' chiral drives are opposite (K(k) on opposite chirality), so a
-   moving massive record needs the exchange. In Lean (`PMAction.WallDrives`): `rest_zero_modes` (one
-   zero mode per wall at rest, equal energy), `opposite_drives` (a momentum term anticommuting with
-   beta has opposite expectations on a vector and its beta partner), `partner_chirality`. `PMAction.MovingRecord`:
-   the record is the unitary two-wall generator `[[eps, m], [m, -eps]]` with drives `+-<u, K u>` and
-   exchange the light mass `m = delta^2/y` (`WallSeesaw`); moving without the exchange the walls wind
-   apart (`moving_without_exchange_winds`), at rest nothing winds (`rest_without_exchange_locked`),
-   with the exchange every eigenmode is coherent (`moving_with_exchange_coherent`). So the Protocol
-   source is the mass, and Protocol is forced exactly in motion. Open: carry this into the scalar
-   `PillarNecessity.Model` (`WallInputs` from `eps` and `m`; the scalar model's exchange is a
-   dissipative average, the substrate's is unitary, so the bridge is `UnitaryPillars`, not a
-   number), and the light-mass identification (`WallSeesaw`: leading order in `delta/y`). Then the substrate
-   state (packet and wall amplitudes) in place of the tick count, and the lepton identification
-   (rest packet, `MassHop.rest_on_time_steps`) in PMFermionConstants.
+   Existing (KA, above this library): `SectorPillarsCPG` already reads Capacity (line intake
+   `pi * Delta` per refresh against the principal rest phase), Governor (`unitary_feedback_governor`,
+   `split_update_governor`), Protocol on the actual rest Hamiltonian (`ReferenceDetuning.Hw d 0`:
+   unequal detunings, nonzero-energy modes on both walls, removing the hop decoheres; protected
+   single-wall reference modes exempt), and `SectorToll` reads Toll (`discrete_toll`). `RestExecution`
+   now uses the same Capacity reading. New here: the `AdmittedExecution` interface (trace equal to the
+   reading), the instance, Margin (`nearest_site`), and motion (`WallDrives`, `MovingRecord`: opposite
+   chiral drives, exchange the light mass `delta^2 / y`). Open: build `WallInputs` from
+   `ReferenceDetuning.Hw` (drives `d`, `0`; the hop's unitary coupling, bridged through
+   `UnitaryPillars` since the scalar model's exchange is a dissipative average), and the real substrate
+   state in place of the tick count.
 3. Then the other rows, each as an instance or a transition between instances. Most items above
    become one field each.

@@ -8,10 +8,12 @@ Hamiltonian `DomainWallSpectrum.H` (PMAction TODO, Admission; `RestExecution.Wal
 module gives the two facts that decide whether Protocol is forced.
 
 * `rest_zero_modes`: with no momentum and no detuning, a chirality `+1` vector on wall 1 and a
-  chirality `-1` vector on wall 2 are zero modes. At rest the two walls carry one zero mode each,
-  at the same energy: equal drives. The detuning couples them (the light modes are equal mixtures of
-  the two walls, `tools`-free check in the PMAction TODO), but `PillarNecessity`'s model class needs
-  unequal drives, so at rest Protocol is present and not forced.
+  chirality `-1` vector on wall 2 are zero modes: one zero mode per wall, at the same energy. With
+  EQUAL detunings on the two walls (`DomainWallSpectrum.H`) the walls' drives stay equal at rest. The
+  repo's rest Hamiltonian has unequal detunings (`ReferenceDetuning.Hw d 0`); there the drives
+  differ and KA `SectorPillarsCPG` already shows the hop is needed (`nonzero_energy_both_walls`,
+  `remove_hop_breaks_relative`), with protected single-wall reference modes exempt
+  (`single_wall_reference_counterexample`).
 * `opposite_drives`: a momentum term `K` that anticommutes with `beta` (`K beta = -beta K`) has
   opposite expectations on a vector and its `beta` partner: `<beta u, K beta u> = -<u, K u>`. The
   `beta` partner has the opposite chirality (`beta Gamma = -Gamma beta`). So in motion the two walls'

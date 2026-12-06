@@ -14,13 +14,15 @@ So the record is the two-component unitary generator `[[epsilon, m], [m, -epsilo
 
 * `moving_without_exchange_winds`: with `epsilon != 0` and no exchange, a state on both walls has no
   locked ratio: the walls wind apart (`UnitaryPillars.uncoupled_not_locked`).
-* `rest_without_exchange_locked`: at rest (`epsilon = 0`) nothing winds, exchange or not.
+* `rest_without_exchange_locked`: at rest with equal wall detunings (`epsilon = 0`, equal drives)
+  nothing winds. With the repo's unequal rest detunings (`ReferenceDetuning.Hw d 0`) the drives
+  differ at rest too, and KA `SectorPillarsCPG` shows the hop is needed there.
 * `moving_with_exchange_coherent`: with the exchange (`m != 0`) every eigenmode occupies both walls
   with a locked ratio (`UnitaryPillars.coupled_eigenmode_coherent`).
 
-So Protocol is forced exactly for a moving record, and its exchange is the mass: the wall coupling
-that `RestExecution.WallInputs` asked for is the light mass `delta^2 / y`, and the drives are the
-chiral kinetic terms. At rest the exchange is present but not needed for coherence.
+So motion forces Protocol on top of any rest detuning difference: the chiral kinetic terms are
+opposite on the two walls, and the coupling that keeps them together is the light mass
+`delta^2 / y`. This complements KA `SectorPillarsCPG` (rest, unequal detuning, exchange the hop).
 -/
 
 noncomputable section
