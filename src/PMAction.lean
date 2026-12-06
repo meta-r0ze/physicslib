@@ -369,5 +369,6 @@ import PMAction.ReferenceRouting
 import PMAction.TextureZero
 import PMAction.AdmittedExecution
 import PMAction.RestExecution
+import PMAction.CompositeExecution
 import PMAction.WallDrives
 import PMAction.MovingRecord

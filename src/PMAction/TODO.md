@@ -101,5 +101,7 @@ Plan:
    unitary application inputs); `nonzero_mode_locked` gives the locked pair, but the no-hop flow on
    that pair is a beta rotation, not `uncoupled`. Also the real substrate state in place of the tick
    count.
+   Composites: `PMAction.CompositeExecution` (parts plus a binding Protocol; `pillars`,
+   `unbound_not_persists`). Open: a transition between two admitted instances (decays, currents).
 3. Then the other rows, each as an instance or a transition between instances. Most items above
    become one field each.
