@@ -22,8 +22,9 @@ The following mass readings have different event premises.
 Checked numerically on the full two-wall Hamiltonian: with the offset the six light energies split
 into three near `c` and three far below the `c = 0` values. So the reading changes every mass ratio
 (squared), while `U` (the eigenvectors of `M Mᴴ`, `ReferenceWallRotation`) is the same in both.
-Which reading is native decides the mass formula; the library's current identification of `δ` with
-a lazy event (`NativeDetuning`) picks reading 1.
+Which reading is native decides the mass formula. `PersistenceSelections` (selection 2) settles it:
+the offset has positive squared-energy price and the coherent realization has none, so reading 2
+(singular values) is selected.
 -/
 
 namespace PMAction.WallOffset

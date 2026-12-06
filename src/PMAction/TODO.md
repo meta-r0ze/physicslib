@@ -75,8 +75,14 @@ Open, by object (the shapes and the record instances are in the OVERVIEW, "Admit
   (`RestExecution.electron_phase`). A uniform one-leg lift fails (`tools/resonance_lift_scan.py`:
   e `4.9/43`, d `19.1/43`, u `0.62/43`). Chain check (`tools/calibration_chain_check.py`): fitting
   `s` to `m_mu/m_tau` and the lift to `m_e/m_tau` only re-expresses the lepton data (lift `x k` nearly
-  constant); it becomes a test once one of `s`, `k/K`, the floor is derived. Also open: the
-  preparation selecting the occupied mode.
+  constant); it becomes a test once one of `s`, `k/K`, the floor is derived. Already derived:
+  `k/K = alpha/2` (`PersistenceSelections` 1, free spectator ports, equal legs), the coherent
+  reading (selection 2: masses are singular values), the class-blind other wall `kappa_O = 1`
+  (`CarrierAdmittance.uniform_hop`) and the resonance. Left: the heavy-label weight `s` per protocol
+  (a Toll on the node legs only, `EventRequirements.node_toll_raises_heavy`: `s = s_0 exp(T/2)`;
+  signed `Y_R` orders e, d, u as the data do; a Toll linear in `Y_R` predicts
+  `ln(s_u/s_e)/ln(s_d/s_e) = 5/2`, the fitted `s` give 2.33-2.36, quark ratios scale-dependent),
+  then the floor and `tau`. Also open: the preparation selecting the occupied mode.
 - **Vacuum cell.** Capacity and Toll of the cell as an execution (`CommonResponse.bookedCapacity`).
 - **Colour record.** Map and Margin for an isolated non-singlet (KA `ColourMap`).
 - **Currents and decays.** Each transition owes the pillar `before` lacks, the carry from its own
