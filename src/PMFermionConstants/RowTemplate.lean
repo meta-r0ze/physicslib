@@ -124,6 +124,17 @@ theorem colour_cone_inside_carried (shape : PMSubstrate.PersistencePremises.Caus
   rw [Finset.union_eq_left.2 (Finset.product_subset_product_left (Finset.subset_univ _)),
     Finset.card_product, Finset.card_univ, Fintype.card_fin, Localization.area_card, sigma_eq]
 
+/-- **The boundary wires are the two time orientations.** The configuration wires split as
+`(D - 1) + 2` (`BoundaryCredits.coordinate_split_counts`), the lattice interaction directions as
+three spatial lines and two time orientations (`MassHop.direction`). The position wires are the
+spatial lines, so the two boundary wires, where an owned boundary attaches its references, are
+`t+` and `t-`: a record with an owned boundary reads its time orientation. [Reading: position
+coordinates are the spatial directions; the rest is forced by the counts.] -/
+theorem boundary_wires_are_time :
+    BoundaryCredits.positionWires.card = (Finset.univ.filter fun d : Fin 5 => 2 ≤ d.val).card ∧
+      BoundaryCredits.boundaryWires.card = (Finset.univ.filter fun d : Fin 5 => d.val < 2).card := by
+  decide
+
 /-! ## Colour rows (down family)
 
 Switches from the lattice: s (placed index 0) has a closing branch in every packet, b (index 2)
