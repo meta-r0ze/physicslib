@@ -7,8 +7,10 @@ import PMConstants.ElectroweakBounds
 The paper runs `α_s` from the Z mass to the tau mass with one-loop `β₀ = 9` (three flavours)
 across the whole interval, then multiplies by `15/16` ("sterile channel").
 
-* Flavour thresholds (which quarks are active between `m_τ` and `M_Z`) need the derived masses,
-  which live above this library (Tier Ladder); see PMConstants TODO.
+* Flavour thresholds enter as hypotheses (positive log intervals `L₁`, `L₂`). A colour count has
+  no scale-free value of its own; only ratios of colour counts persist
+  (`PMFermionConstants.ReadoutScale`), so no absolute quark mass is available to place a threshold,
+  here or above.
 * `three_flavours_inflate`: for any positive log intervals, using three flavours throughout
   gives a strictly smaller `α_s⁻¹` (larger `α_s`) at the tau mass than the threshold law.
   The excess is `(1/2π)((4/3)L₁ + (2/3)L₂)`.
@@ -23,11 +25,6 @@ across the whole interval, then multiplies by `15/16` ("sterile channel").
 noncomputable section
 namespace PMConstants.StrongRunning
 open PMConstants CertifiedConstants
-
-/-- Uncorrected E8 neutral heavy-branch gap in electron units. -/
-def mZ : ℝ :=
-  Real.sqrt (GaugeSpectrum.zMassSquared PMSubstrate.causalCoupling ElectroweakBounds.electronGeV) /
-    ElectroweakBounds.electronGeV
 
 def invThreshold (a L₁ L₂ : ℝ) : ℝ :=
   1/a - (11 - 2*5/3)/(2*Real.pi) * L₁ - (11 - 2*4/3)/(2*Real.pi) * L₂

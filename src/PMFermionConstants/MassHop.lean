@@ -389,6 +389,22 @@ theorem charm_return_profile : ∀ c : Fin 3,
       [(1, 0, 3), (1, 0, 3), (1, 0, 3), (1, 0, 3), (0, 4, 0), (0, 4, 0), (0, 4, 0), (0, 4, 0)] := by
   decide +kernel
 
+/-- **c's Protocol saving is D - 1.** Coordinating each charm packet's frame returns
+(`PersistenceMechanics.ReturnCoordination`, refresh tick 43): packets with a closing branch return
+(0, 43, 43, 43), so the three refresh returns merge into the refresh and the closing return stays
+one event; packets without one return all four at tick 42, one attempt. Every packet saves 3 and
+leaves 1 event, so the saving is `D - 1 = 3`, not tau's `D` (`third_return_coordination`). -/
+theorem charm_return_coordination : ∀ c : Fin 3,
+    ((packets 0 (.inl (c, 0))).map fun p =>
+      (PersistenceMechanics.ReturnCoordination.saving
+          ((branchesC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p).map
+            (bestReturnC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p)) 43,
+        (PersistenceMechanics.ReturnCoordination.newEvents
+          ((branchesC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p).map
+            (bestReturnC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p)) 43).card)).Perm
+      [(3, 1), (3, 1), (3, 1), (3, 1), (3, 1), (3, 1), (3, 1), (3, 1)] := by
+  decide +kernel
+
 /-- A pure time step: the packet's spacetime part is the clock direction (either sign),
 with no spatial part. A record on such a packet is at rest. -/
 def isTimeStep (p : V) : Bool :=

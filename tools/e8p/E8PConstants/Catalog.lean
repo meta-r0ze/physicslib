@@ -206,8 +206,8 @@ def bounds : Key → Rat × Rat
   | .pmnsE33 => (0.4158, 0.416)
   | .tauRatio => (3477.36, 3477.37)
   | .bOverS => (54.027, 54.029)
-  | .cOverS => (11.789, 11.790)
-  | .bOverC => (4.582, 4.583)
+  | .cOverS => (11.795, 11.796)
+  | .bOverC => (4.580, 4.581)
   | .protonRadius => (0.8412356, 0.8412357)
   | .pion0MeV => (134.977014, 134.977015)
   | .kaon0MeV => (497.612411, 497.612412)
@@ -546,8 +546,8 @@ def Key.formula : Key → String
   | .pmnsE33 => "|U_{tautau}|^2"
   | .tauRatio => "\\chi\\Delta^2-\\sigma\\Delta-\\chi-D+\\frac{\\alpha(\\chi+\\sigma+\\Delta)}{1-\\alpha}+M"
   | .bOverS => "\\frac{\\sigma\\Delta^2-1-D+L+M}{D\\Delta-1+L+M}"
-  | .cOverS => "\\frac{\\Delta^2+D\\Delta-1-D+L+M}{D\\Delta-1+L+M}"
-  | .bOverC => "\\frac{\\sigma\\Delta^2-1-D+L+M}{\\Delta^2+D\\Delta-1-D+L+M}"
+  | .cOverS => "\\frac{\\Delta^2+D\\Delta-1-(D-1)+L+M}{D\\Delta-1+L+M}"
+  | .bOverC => "\\frac{\\sigma\\Delta^2-1-D+L+M}{\\Delta^2+D\\Delta-1-(D-1)+L+M}"
   | .protonRadius => "4\\hbar/(m_p c)"
   | .pion0MeV => "2\\alpha^{-1}-\\sigma\\chi+1/(\\nu-\\chi)"
   | .kaon0MeV => "(\\sigma+\\chi)\\alpha^{-1}-\\sigma+D\\sigma-2\\pi/(\\nu-\\chi)"

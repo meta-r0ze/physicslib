@@ -105,7 +105,7 @@ One template (`RowTemplate.row`): held provision less the unit, plus pillar term
 | tau | 2 | carried area chi Delta^2; A line sigma Delta; carried suppression -chi sigma Delta (`Localization.carried_suppression`) | none | reference credit -chi, legs as mu; Protocol -D (`third_return_coordination`), no holonomy (`loop_within_refresh`), carried legs Delta a/(1-a) | Conditional (named premises); 3477.3675 against 3477.37(18) |
 | s | 1 | colour line D Delta (`colour_row`) | colour record | legs D a/(1-a); no holonomy (no owned boundary) | Conditional (`row_s`) |
 | b | 2 | carried area held in sigma directions, cone inside it (`colour_carried_term`, `colour_cone_inside_carried`) | colour record | Protocol -D; no credit, no holonomy, no suppression (`colour_requires_nothing`) | Conditional (`row_b`) |
-| c | 2 | colour line D Delta plus carried area Delta^2 in one direction (`charm_return_profile`) | colour record | Protocol -D (c saves 3 per packet: open) | One named reading (`row_c`, `held_return_counts`, `colour_fixed_not_axis`) |
+| c | 2 | colour line D Delta plus carried area Delta^2 in one direction (`charm_return_profile`) | colour record | Protocol -(D - 1) (`charm_return_coordination`) | One named reading (`row_c`, `held_return_counts`, `colour_fixed_not_axis`) |
 | t | saturation | budget level | weight ~0 | y = 1 | Conditional (`ZeroReserveIdentification`) |
 | u, d | 0, 0 | not derived (read through composites) | colour record | open | Not derived |
 
@@ -113,7 +113,7 @@ Comparison scales (`ReadoutScale`): charged leptons and t on shell; colour rows 
 
 ### Exports
 
-`Values` exports the lepton rows and their certified enclosures (`RowTemplate.rowBounds`, `row_bounds`) and the scale-free colour ratios `bOverS`, `cOverS`, `bOverC` (54.028, 11.789, 4.583; lattice 53.93(12), 11.766(30), 4.577(8)). `tools/e8p` renders them.
+`Values` exports the lepton rows and their certified enclosures (`RowTemplate.rowBounds`, `row_bounds`) and the scale-free colour ratios `bOverS`, `cOverS`, `bOverC` (54.028, 11.795, 4.580; lattice 53.93(12), 11.766(30), 4.577(8)). `tools/e8p` renders them.
 
 ### Errors found and fixed
 

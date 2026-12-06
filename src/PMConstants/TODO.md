@@ -44,7 +44,7 @@
   selection among candidate vacua. Blocker: no substrate rule fixes these normalizations, and the
   unit-transfer certificate is external rather than formalized.
 
-- Absolute W and Z masses: the E8 values are uncorrected (z_mass_uncorrected −768σ); StrongRunning.mZ uses the uncorrected value.
+- Absolute W and Z masses: the E8 values are uncorrected (z_mass_uncorrected −768σ).
 
 ## Six-pillar necessity: execution bridges still open
 
@@ -60,4 +60,3 @@ mechanisms to derive, not additional premises or changes to numerical values.
 | `BalancedAvailability` | `balanced_payload_mean`, `required_work_cannot_be_skipped`: cycle service and a conditional bounded-backlog obstruction. | Capacity has a genuine service constraint, but no full reserve/viability model. Map: no drifting record/correction; Margin: no viable boundary. Replica Protocol, duration-floor Toll and feedback Governor are also absent from the service model. |
 
 - Derive physical full direction-register occupation and its independent-line/clock realization before using the canonical `CarrierDirectionRegister` count as a particle phase budget.
-- Flavour thresholds for `StrongRunning`: the order `m_c < m_τ < m_b < M_Z` needs derived masses, which live in the Tier Ladder above this library. Restate the test where the rows are available (or pass the masses in as hypotheses); `flavour_order` was removed with the legacy ledger.
