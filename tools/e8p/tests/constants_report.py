@@ -222,7 +222,7 @@ def main():
     audit = run(binary, "--audit").stdout
     assert "σ" in audit and "comparisons over" in audit and "✓" in audit
     assert "undressed; compare vud_dressed" in audit
-    assert "uses measured muon lifetime and B_e" in audit
+    assert "Tier Ladder muon: E8 G_F and muon row" in audit
     audit_only = run(binary, "--audit", "--only=wolf_rho").stdout
     assert "wolf_rho" in audit_only and "omega_ratio" not in audit_only
 
