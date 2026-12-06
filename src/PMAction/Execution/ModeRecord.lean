@@ -182,7 +182,7 @@ theorem principal_range (b : ℝ) (hb : 0 ≤ b) :
   constructor
   · intro hinj
     by_contra hgt
-    push_neg at hgt
+    push Not at hgt
     by_cases h2 : b ≤ 2 * Real.pi
     · have hmem1 : b ∈ Set.Icc 0 b := ⟨hb, le_rfl⟩
       have hmem2 : 2 * Real.pi - b ∈ Set.Icc 0 b := ⟨by linarith, by linarith⟩

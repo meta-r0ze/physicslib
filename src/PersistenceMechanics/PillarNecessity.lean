@@ -198,7 +198,7 @@ theorem six_necessary (m : Model E P) (hp : Persists m) :
 theorem drift_le_gain_bound (m : Model E P) (hp : Persists m) :
     m.drift ≤ m.mapGain * m.recordBound := by
   by_contra h
-  push_neg at h
+  push Not at h
   set e := m.drift - m.mapGain * m.recordBound with he
   have hepos : 0 < e := by rw [he]; linarith
   have hx (t : ℕ) : (m.trace t).record - m.reference ≤ m.recordBound :=

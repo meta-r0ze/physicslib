@@ -93,7 +93,7 @@ theorem viable_is_site_cell :
     Set.Ioo (-1 / 2 : ℝ) (1 / 2) = interior {δ : ℝ | round δ = 0} := by
   have h : {δ : ℝ | round δ = 0} = Set.Ico (-1 / 2) (1 / 2) := by
     ext δ
-    simp only [Set.mem_setOf_eq, Set.mem_Ico, round_eq, Int.floor_eq_zero_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_Ico, round_eq, Int.floor_eq_zero_iff]
     constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
   rw [h, interior_Ico]
 

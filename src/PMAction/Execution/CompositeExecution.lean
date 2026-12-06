@@ -147,6 +147,7 @@ theorem unbounded_overhead_not_persists (c : CompositeExecution E P Q n G) (k : 
   linarith [hp.2.2.1]
 
 
+omit [ProtocolReading P] [ProtocolReading Q] in
 /-- Parts with intake at most `pi` per tick (one line each) and nonnegative demand leave at most
 `n pi` of slack. -/
 theorem slack_le (c : CompositeExecution E P Q n G) (hin : ∀ i, (c.part i).model.intake ≤ Real.pi)
