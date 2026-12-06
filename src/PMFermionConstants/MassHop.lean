@@ -278,6 +278,31 @@ theorem colour_carried_term :
   rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.Delta_eq]
   decide
 
+/-- Candidate return configurations of a vertex near the reference `(0,0,0,0)`: the lowest bit
+of the third leg (the boundary-orientation bit, `flipOrientation`) and the interaction direction
+(`sigma = 5`) free, the other legs fixed. -/
+def returnCandidates : Finset (Fin 32 × Fin 32 × Fin 32 × Fin 5) :=
+  (Finset.univ : Finset (Fin 2 × Fin 5)).image fun p =>
+    ((0 : Fin 32), (0 : Fin 32), (⟨p.1.val, by have := p.1.isLt; omega⟩ : Fin 32), p.2)
+
+/-- **One rule for the carried hold count.** [Reading of PM-1 Toll with state identity
+(`PersistencePremises.state_identity_card`)] A valid return is a configuration that agrees with
+the reference on every datum the record holds; the carried area is held once per valid return.
+* tau holds its direction (its owned boundary requires references on configuration coordinates,
+  `BoundaryCredits.shared_requirements`) but not its boundary orientation: 2 = chi.
+* b holds no reference (`BoundaryCredits.colour_requires_nothing`) and no branch closes
+  (`third_quark_coordination`): it holds the leg bit (no boundary, so it is not an orientation)
+  but not the direction: 5 = sigma (`colour_carried_term`).
+* c has closing branches in half its packets (`charm_return_profile`): a closing branch returns
+  the exact configuration every tick, so c holds the direction too: 1.
+[Reading: a closing branch is a held reading of the whole configuration.] -/
+theorem held_return_counts :
+    (returnCandidates.filter fun c => (c.2.2.1.val / 2, c.2.2.2) = (0, 0)).card = 2 ∧
+    (returnCandidates.filter fun c => c.2.2.1 = 0).card = 5 ∧
+    (returnCandidates.filter fun c => c = (0, 0, 0, 0)).card = 1 ∧
+    PMSubstrate.PersistencePremises.flipOrientation (0, 0, 0, 0) ∈ returnCandidates := by
+  decide
+
 /-! ## Quarks and the tier rule
 
 The same construction for any left/right channel pair. By

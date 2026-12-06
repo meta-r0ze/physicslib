@@ -140,9 +140,9 @@ c (up, placed index 0, level 2 of the ladder [0, 2, 3]) has two kinds of packet
 (`MassHop.charm_return_profile`): with a closing branch, and without one. It must cover every
 packet (tier rule), so it holds both: the colour line `D Delta` where long branches are dropped
 (as s), and a carried area `Delta^2` where they are not.
-[Reading: a closing branch returns the configuration every tick, so the record holds its
-interaction direction; the carried area is then held in that one direction, not in all `sigma`
-(compare b, which has no closing branch, `MassHop.colour_carried_term`).]
+The carried area is held once (`MassHop.held_return_counts`: a closing branch holds the whole
+configuration, so one valid return; b, with none, has `sigma`). [Reading: a closing branch is a
+held reading of the whole configuration.]
 [Reading: that direction is the one outside the D colour axes (`sigma = 1 + D`), so the line and
 the area share no coordinate-event pair.]
 So c holds `Delta^2 + D Delta`. Protocol: the template's `-D`; c's own coordination (four returns
