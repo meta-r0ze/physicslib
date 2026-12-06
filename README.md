@@ -24,12 +24,12 @@ Draft paper write ups of these can be found here which provide a more narrative 
 
 PM applied to the E8 substrate action
  * [KAutomaton](src/PMKAutomaton): Each E8 node behaves like a reversible cellular automaton transferring information between nodes.(OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
+ * [Elementary Particles](src/PMElementaryParticles): Carrier catalogue, labels and generation geometry.
  * [Fermion Constants](src/PMFermionConstants): Fermion-sector partition coefficients: Tier Ladder subsystems, rows and permanent v1/v2 records.
- * [Elementary Particles](src/PMElementaryParticles): Carrier catalogue, labels and generation geometry; stability and the mass-free decay machinery. The Tier Ladder lives in PMFermionConstants.
 
-Status: Lean above this line is done, below this line is currently partially done or drafts.
+Status: Lean above this line has derivations in place with minor todos, below this line is currently partially done or drafts.
 
-* [Elementary Particle Decays](src/PMElementaryParticlesDecay): Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
+ * [Elementary Particle Decays](src/PMElementaryParticlesDecay): Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
  * [Flavor](src/PMFlavor): Information transfer (flavor mixing, wall spectra, propagation)
  
 PM applied on top of the Tier Ladder
