@@ -1,7 +1,6 @@
 import PersistenceMechanics.DecayChannel
-import PMElementaryParticles.MuonLifetimeHigherOrder
-import PMElementaryParticles.TauBranching
-import PMElementaryParticles.TauE8
+import PMElementaryParticles.PhysicalUnits
+import PMElementaryParticles.MassiveWidth
 import PMHadrons.PionWidth
 import PMHadrons.ChargedCurrentRate
 import PMHadrons.KaonSemileptonic
@@ -66,47 +65,7 @@ theorem seconds_of_rateFromSeconds {seconds : ℝ} (hs : 0 < seconds) :
   unfold rateFromSeconds
   field_simp [PhysicalUnits.electronTime_pos.ne', hs.ne']
 
-/-- Inclusive muon channel with the supplied Fermi-theory QED coefficients. -/
-def muonChannels : List ParticleChannel :=
-  [⟨"e ν ν̄ [γ]", rateFromSeconds MuonLifetimeHigherOrder.lifetime, .modelInput⟩]
-
-theorem muon_channel_seconds :
-    PhysicalUnits.electronTime / totalRate muonChannels = MuonLifetimeHigherOrder.lifetime := by
-  simpa [totalRate, muonChannels] using seconds_of_rateFromSeconds
-    (lt_trans (by norm_num) MuonLifetimeHigherOrder.lifetime_bounds.1)
-
-/-! Tau channels are conditional on the supplied electronic branching fraction. -/
-section Tau
-variable (electronicBranch : ℝ)
-
-noncomputable def tauTotalRate : ℝ := 1 / TauE8.tauLifetimeE8 electronicBranch
-
-def tauBmu : ℝ := electronicBranch * MassiveWidth.phase TauBranching.r
-def tauBhad : ℝ := 1 - electronicBranch - tauBmu electronicBranch
-def tauElectronChannel : ParticleChannel := ⟨"e ν ν̄", tauTotalRate electronicBranch * electronicBranch, .calibrated⟩
-def tauMuonChannel : ParticleChannel := ⟨"μ ν ν̄", tauTotalRate electronicBranch * tauBmu electronicBranch, .calibrated⟩
-def tauChannels : List ParticleChannel :=
-  [tauElectronChannel electronicBranch, tauMuonChannel electronicBranch,
-    ⟨"hadrons", tauTotalRate electronicBranch * tauBhad electronicBranch, .modelInput⟩]
-
-theorem tau_channel_sum : totalRate (tauChannels electronicBranch) = tauTotalRate electronicBranch := by
-  simp [totalRate, tauChannels, tauElectronChannel, tauMuonChannel, tauBhad]
-  ring
-
-theorem tau_leptonic_ratio (hb : 0 < electronicBranch) :
-    (tauMuonChannel electronicBranch).rate / (tauElectronChannel electronicBranch).rate =
-      MassiveWidth.phase TauBranching.r := by
-  have ht : tauTotalRate electronicBranch ≠ 0 :=
-    (one_div_pos.mpr (TauE8.tauLifetimeE8_pos hb)).ne'
-  simp only [tauMuonChannel, tauElectronChannel, tauBmu]
-  field_simp [ht, hb.ne']
-
-theorem tau_hadronic_fraction_pos (hb : 0 ≤ electronicBranch)
-    (hsmall : electronicBranch < 1 / 2) : 0 < tauBhad electronicBranch := by
-  unfold tauBhad tauBmu
-  nlinarith [mul_le_mul_of_nonneg_left TauBranching.phase_bounds.2.le hb]
-
-end Tau
+/-! Muon and tau channels are rebuilt on the Tier Ladder rows (FC TODO, Decays). -/
 
 def pionMuonChannel : ParticleChannel :=
   ⟨"μ⁺ ν [γ]", rateFromSeconds ChargedCurrentRate.pionMuLifetimeSeconds, .modelInput⟩

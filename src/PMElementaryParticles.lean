@@ -9,7 +9,6 @@ import PMElementaryParticles.RateModel
 import PMElementaryParticles.LatticeSpectral
 import PMElementaryParticles.BetaLattice
 import PMElementaryParticles.LeptonLattice
-import PMElementaryParticles.LeptonLifetime
 import PMElementaryParticles.Routing
 import PMElementaryParticles.Widths
 import PMElementaryParticles.MassScaling
@@ -17,17 +16,12 @@ import PMElementaryParticles.MassScaling
 import PMElementaryParticles.SubstrateBridge
 import PMElementaryParticles.WeakMatching
 import PMElementaryParticles.MuonRate
-import PMElementaryParticles.MuonLifetime
 import PMElementaryParticles.RadiativeCorrection
-import PMElementaryParticles.TauE8
 import PMElementaryParticles.MuonAmplitude
 import PMElementaryParticles.ScalingObligations
 import PMElementaryParticles.MassiveMuon
 import PMElementaryParticles.NeutrinoContext
-import PMElementaryParticles.TauLifetime
 import PMElementaryParticles.PhysicalUnits
-import PMElementaryParticles.MuonLifetimeCorrected
-import PMElementaryParticles.LeptonMasses
 import PMConstants.CarrierChannels
 import PMElementaryParticles.ChargeProtocols
 import PMElementaryParticles.ProtocolInventory
@@ -74,7 +68,6 @@ import PMElementaryParticles.ElectronMeasure
 import PMElementaryParticles.NullBoost
 import PMElementaryParticles.PairShell
 import PMElementaryParticles.PairSphere
-import PMElementaryParticles.TauBranching
 import PMElementaryParticles.ControlledGluedRegister
 import PMElementaryParticles.GappedGluedCrossing
 import PMElementaryParticles.VacancyProjection
@@ -101,9 +94,6 @@ import PMElementaryParticles.WireReferenceCost
 import PMElementaryParticles.FinalChannels
 import PMElementaryParticles.MuonRadiativeLog
 import PMElementaryParticles.RadiativeIntegrals
-import PMElementaryParticles.MuonLifetimeHigherOrder
-import PMElementaryParticles.TauLifetimeCorrected
-import PMElementaryParticles.MuonQEDLoops
 import PMElementaryParticles.ImpedanceLedger
 import PMElementaryParticles.RecordEncoding
 import PMElementaryParticles.CapacityLedger

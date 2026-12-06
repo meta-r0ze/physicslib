@@ -1,6 +1,5 @@
 import PMElementaryParticles.CatalogueSelection
-import PMElementaryParticles.MuonLifetime
-import PMElementaryParticles.TauLifetime
+import PMElementaryParticles.MuonRate
 import PMElementaryParticles.DecayLaw
 import PMAction.LightSpectrum
 import PersistenceMechanics.DecayChannel
@@ -162,26 +161,11 @@ theorem decay_through_toll (decays chargedCurrent : Object → List Object → P
     (ht : Toll decays chargedCurrent p channel beta hazard ceiling)
     (final : List Object) (hd : decays p final) : chargedCurrent p final := ht.1 final hd
 
-/-- Link an admitted second-generation rate to the existing muon lifetime;
-the equality of rates is the physical mode/legacy-width bridge. -/
-theorem muon_lifetime_link (channel : Decay.DecayChannel) (beta : ℝ)
-    (h : Decay.rate beta channel=MuonLifetime.muonWidth) :
-    1/Decay.rate beta channel=MuonLifetime.muonLifetime := by
- rw [h,MuonLifetime.muonLifetime_eq]
-
-/-- Total tau lifetime bridge with its existing supplied muon-time and
-branching inputs; no equality to a new light-spectrum hazard is assumed. -/
-theorem tau_lifetime_link (channel : Decay.DecayChannel) (beta muonTime branch : ℝ)
-    (h : Decay.rate beta channel=1/TauLifetime.tauLife muonTime branch) :
-    1/Decay.rate beta channel=TauLifetime.tauLife muonTime branch := by
- rw [h]
- simp
-
 /-- The tau contact-rate comparison works for supplied mode energies; its
 electronic branching fraction and total lifetime remain separate inputs. -/
 theorem tau_rate_link (G second third : ℝ) (hG : G≠0) (hm : second≠0) :
     (∫ E in (0:ℝ)..(third/2), MuonRate.rate G third E) /
       (∫ E in (0:ℝ)..(second/2), MuonRate.rate G second E)=(third/second)^5 :=
- TauLifetime.rate_ratio G second third hG hm
+ MuonRate.rate_ratio G second third hG hm
 
 end PMElementaryParticles.SectorStability

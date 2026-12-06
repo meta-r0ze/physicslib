@@ -3,7 +3,7 @@ import PMHadrons.CompositeMasses
 import PMHadrons.NeutronRate
 import PMFlavor.Values
 import PMConstants.Values
-import PMElementaryParticles.MuonLifetime
+import PMElementaryParticles.SharedUnits
 import PMSubstrate.E8Values
 import Mathlib.Tactic
 
@@ -109,7 +109,7 @@ theorem kaonWidthE8_bounds :
     (6.1e-14 : ℝ) < kaonWidthE8 ∧ kaonWidthE8 < (6.47e-14 : ℝ) := by
   have hf := kaonDecayConstantE8_bounds
   have hV := vusE8_bounds
-  have hF := PMElementaryParticles.MuonLifetime.fermiME_bounds_tight
+  have hF := PMElementaryParticles.SharedUnits.fermiME_bounds_tight
   have hp := kaonPlus_value
   have hm := muon_value
   have hfac := kaonPhaseSpaceFactor_bounds

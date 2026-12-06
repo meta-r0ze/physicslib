@@ -1,6 +1,6 @@
 import PMElementaryParticles.BetaLattice
 import PMHadrons.NeutronRate
-import PMElementaryParticles.MuonLifetime
+import PMElementaryParticles.SharedUnits
 import PMSubstrate.E8Values
 import Mathlib.Tactic
 import PMKAutomaton.TypedModes
@@ -71,7 +71,7 @@ theorem betaHazardE8_pos : 0 < betaHazardE8 := by
 theorem betaHazardE8_bounds :
     (2.8e-24 : ℝ) < betaHazardE8 ∧ betaHazardE8 < 3.42e-24 := by
   rw [betaHazardE8_eq]
-  have h := PMElementaryParticles.MuonLifetime.fermiME_bounds
+  have h := PMElementaryParticles.SharedUnits.fermiME_bounds
   constructor <;> nlinarith [h.1, h.2]
 
 /-- Lifetime from a hazard and a spectral fraction. -/

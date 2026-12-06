@@ -16,5 +16,10 @@
 
 ## Decays (new modules here; EP cannot import the Tier Ladder)
 
-- Muon decay on the Tier Ladder: first prove a positive-electron many-body stability threshold and a two-generation mode/clock/current bridge. Use the total parent mass and massive-daughter phase space. Admit the measure, the charged-current restriction (`SectorStability`, named) and the hazard readout; then recertify the lifetime.
-- Tau decays after the tier-2 record: tau mode, electronic branch, hadronic channels; then the common-coupling, finite-W, phase-space and radiative hypotheses. Muon higher-order coefficients contain supplied virtual tau and hadronic terms.
+Plan (2026-12-06). Steps 0 and 1 are done: the legacy lepton ledger and its decay adapters are retired (git history), the generic machinery stays in EP with masses as parameters, and `DecayPremises` lists every factor of the lepton widths with its pillar and premise class (`workList`: the open `model` premises).
+
+1. The muon, end to end, from the registry: rows, G_F, measure, amplitude, threshold, survival law; derive or label each `model` premise (`DecayPremises.workList`; the radiative series is the main one). Needs a positive-electron many-body stability threshold and a two-generation mode/clock/current bridge; use the total parent mass and the massive-daughter phase space. The muon's higher-order radiative terms contain virtual tau and hadronic loops. Compare with MuLan in e8p.
+2. Tau leptonic widths: the same machinery at tier 2, the tau/mu partial-width ratio (`MuonRate.rate_ratio`, `MassiveWidth.phase`).
+3. Tau hadronic widths: the colour record (colour rows are in place).
+4. Hadron decays (pi, K, neutron) checked against the same registry, in tower order.
+After each step, check for a common pattern (as `RowTemplate` did) before the next.

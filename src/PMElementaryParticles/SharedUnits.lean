@@ -48,4 +48,32 @@ theorem fermiME_tight : (3.0456453e-12 : ℝ) < (PMConstants.Values.fermi 1) ∧
   rw [← Values.fermi_electronUnit]
   constructor <;> nlinarith [h.1, h.2, he.1, he.2]
 
+/-- Broad enclosure of the Fermi constant in `m_e⁻²`. -/
+theorem fermiME_bounds : (2.9e-12 : ℝ) < (PMConstants.Values.fermi 1) ∧ (PMConstants.Values.fermi 1) < (3.2e-12 : ℝ) := by
+  have h := PMConstants.Values.fermi_bounds
+  have he : (2.6e-7 : ℝ) < PMConstants.Values.electronGeV ^ 2 ∧
+      PMConstants.Values.electronGeV ^ 2 < (2.62e-7 : ℝ) := by
+    unfold PMConstants.Values.electronGeV PMConstants.ElectroweakBounds.electronGeV PMSubstrate.SIUnits.electronMassGeV; norm_num
+  rw [← PMConstants.Values.fermi_electronUnit]
+  change (2.9e-12 : ℝ) <
+    PMConstants.Values.fermi PMConstants.Values.electronGeV *
+    PMConstants.Values.electronGeV ^ 2 ∧
+    PMConstants.Values.fermi PMConstants.Values.electronGeV *
+    PMConstants.Values.electronGeV ^ 2 < (3.2e-12 : ℝ)
+  constructor <;> nlinarith [h.1, h.2, he.1, he.2]
+
+/-- Tighter enclosure of the Fermi constant in `m_e⁻²`. -/
+theorem fermiME_bounds_tight : (3.04e-12 : ℝ) < (PMConstants.Values.fermi 1) ∧ (PMConstants.Values.fermi 1) < (3.05e-12 : ℝ) := by
+  have h := PMConstants.Values.fermi_bounds
+  have he : (2.6111e-7 : ℝ) < PMConstants.Values.electronGeV ^ 2 ∧
+      PMConstants.Values.electronGeV ^ 2 < (2.6113e-7 : ℝ) := by
+    unfold PMConstants.Values.electronGeV PMConstants.ElectroweakBounds.electronGeV PMSubstrate.SIUnits.electronMassGeV; norm_num
+  rw [← PMConstants.Values.fermi_electronUnit]
+  change (3.04e-12 : ℝ) <
+    PMConstants.Values.fermi PMConstants.Values.electronGeV *
+    PMConstants.Values.electronGeV ^ 2 ∧
+    PMConstants.Values.fermi PMConstants.Values.electronGeV *
+    PMConstants.Values.electronGeV ^ 2 < (3.05e-12 : ℝ)
+  constructor <;> nlinarith [h.1, h.2, he.1, he.2]
+
 end PMElementaryParticles.SharedUnits

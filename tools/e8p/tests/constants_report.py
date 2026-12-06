@@ -47,9 +47,9 @@ EXPECTED = {
     "proton_ratio", "neutron_ratio", "muon_ratio",
     "tau_ratio", "mb_over_ms", "mc_over_ms", "mb_over_mc", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
     "light_generations",
-    "pion_plus_mev", "f_pi_mev", "f_k_mev", "neutrino_floor_mass", "tau_lifetime_fs", "muon_lifetime_finite",
-    "tau_lifetime_e8_natural", "neutron_spectral_fraction", "neutron_lifetime_e8",
-    "muon_lifetime_s", "neutron_lifetime_s", "neutron_lifetime_predicted_s", "pion_lifetime_predicted_s", "kaon_muonic_partial_lifetime_s", "kaon_pion_width_ratio", "neutron_lifetime_unified_s",
+    "pion_plus_mev", "f_pi_mev", "f_k_mev", "neutrino_floor_mass",
+    "neutron_spectral_fraction", "neutron_lifetime_e8",
+    "neutron_lifetime_s", "neutron_lifetime_predicted_s", "pion_lifetime_predicted_s", "kaon_muonic_partial_lifetime_s", "kaon_pion_width_ratio", "neutron_lifetime_unified_s",
     "pion_finite_width", "pion_finite_lifetime",
     "kaon_finite_width", "kaon_finite_lifetime",
     "neutral_pion_finite_width", "neutral_pion_finite_lifetime",
@@ -134,10 +134,6 @@ def main():
     assert not kaon_partial["experimental"]["scored"]
     assert by_id["kaon_pion_width_ratio"]["experimental"]["scored"]
     assert not by_id["kaon_finite_lifetime_s"]["experimental"]["scored"]
-    assert not by_id["muon_lifetime_s"]["experimental"]["scored"]
-    assert Fraction(by_id["tau_lifetime_fs"]["experimental"]["uncertainty"]) == Fraction("0.82")
-    assert "already combines" in by_id["tau_lifetime_fs"]["caveat"]
-    assert "van Ritbergen-Stuart" in by_id["muon_lifetime_s"]["caveat"]
     assert by_id["alpha_inv"]["decay"] is None
     # Reporting changes must not change the physical formulas' certified intervals.
     for key, interval in {
@@ -145,13 +141,11 @@ def main():
         "kaon_muonic_partial_lifetime_s": ("1.99692e-8", "1.99700e-8"),
         "kaon_finite_lifetime_s": ("1.98e-8", "2.12e-8"),
         "neutral_pion_finite_lifetime_s": ("8.44e-17", "8.48e-17"),
-        "muon_lifetime_s": ("2.196974e-6", "2.196984e-6"),
     }.items():
         assert tuple(Fraction(by_id[key][field]) for field in ("rational_lower", "rational_upper")) == tuple(map(Fraction, interval))
     decay_text = run(binary, "--values", "--only=neutral_pion_finite_lifetime_s").stdout
     assert "two-photon partial" in decay_text and "quadrature" in decay_text
     assert re.search(r"exp.*[1-9][0-9.]*e-17", decay_text), decay_text
-    assert "van Ritbergen-Stuart" in run(binary, "--values", "--only=muon_lifetime_s").stdout
     decay_audit = run(binary, "--audit", "--only=kaon_finite_lifetime_s").stdout
     assert "· kaon_finite_lifetime_s" in decay_audit and "not total K lifetime" in decay_audit
     decay_latex = run(binary, "--latex", "--only=neutral_pion_finite_lifetime_s").stdout
@@ -184,16 +178,16 @@ def main():
     assert ids(5) == {"proton_ratio", "neutron_ratio", "muon_ratio", "tau_ratio",
                       "mb_over_ms", "mc_over_ms", "mb_over_mc", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
                       "light_generations",
-                      "pion_plus_mev", "f_pi_mev", "f_k_mev", "neutrino_floor_mass", "tau_lifetime_fs", "muon_lifetime_finite",
-                      "tau_lifetime_e8_natural", "neutron_spectral_fraction", "neutron_lifetime_e8",
-    "muon_lifetime_s", "neutron_lifetime_s", "neutron_lifetime_predicted_s", "pion_lifetime_predicted_s", "kaon_muonic_partial_lifetime_s", "kaon_pion_width_ratio", "neutron_lifetime_unified_s",
+                      "pion_plus_mev", "f_pi_mev", "f_k_mev", "neutrino_floor_mass",
+                      "neutron_spectral_fraction", "neutron_lifetime_e8",
+    "neutron_lifetime_s", "neutron_lifetime_predicted_s", "pion_lifetime_predicted_s", "kaon_muonic_partial_lifetime_s", "kaon_pion_width_ratio", "neutron_lifetime_unified_s",
     "pion_finite_width", "pion_finite_lifetime",
     "kaon_finite_width", "kaon_finite_lifetime",
     "neutral_pion_finite_width", "neutral_pion_finite_lifetime",
     "pion_finite_lifetime_s", "kaon_finite_lifetime_s",
     "neutral_pion_finite_lifetime_s",
-    "tau_lifetime_e8_natural", "neutron_spectral_fraction", "neutron_lifetime_e8",
-    "muon_lifetime_s", "neutron_lifetime_s", "neutron_lifetime_predicted_s", "pion_lifetime_predicted_s", "kaon_muonic_partial_lifetime_s", "kaon_pion_width_ratio", "neutron_lifetime_unified_s",
+    "neutron_spectral_fraction", "neutron_lifetime_e8",
+    "neutron_lifetime_s", "neutron_lifetime_predicted_s", "pion_lifetime_predicted_s", "kaon_muonic_partial_lifetime_s", "kaon_pion_width_ratio", "neutron_lifetime_unified_s",
     "pion_finite_width", "pion_finite_lifetime",
     "kaon_finite_width", "kaon_finite_lifetime",
     "neutral_pion_finite_width", "neutral_pion_finite_lifetime",

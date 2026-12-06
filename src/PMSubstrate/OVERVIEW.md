@@ -186,10 +186,6 @@ names the uncoordinated vacuum event set in `vacuumLedger`;
 `vacuum_ledger_value` recovers removal accounting. The vacuum Protocol/Governor
 savings do not impose a sign on every use of those pillar names in a particle.
 
-## Species ledger grammar
-
-`SpeciesFootprints` keeps only the legacy lepton ledgers, to retire (EP TODO).
-
 ## One-period causal cones
 
 `PersistencePremises.causal_cone_card` remains the canonical one-dimensional

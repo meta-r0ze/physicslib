@@ -112,6 +112,10 @@ One template (`RowTemplate.row`): held provision less the unit, plus pillar term
 
 Comparison scales (`ReadoutScale`): charged leptons and t on shell; colour rows (u, d, s, c, b) only as ratios at one common scale, the part that persists.
 
+### Decays
+
+`DecayPremises` lists every factor of the lepton widths (G_F, masses, survival law, amplitude, measure and flux, massive phase, threshold, charged-current restriction, lepton number, radiative series, running coupling, W propagator, tau hadronic channel) with its pillar and premise classes. Its `workList` is the open `model` premises. The decays are rebuilt from it one at a time (TODO, Decays).
+
 ### Exports
 
 `Values` exports the lepton rows and their certified enclosures (`RowTemplate.rowBounds`, `row_bounds`) and the scale-free colour ratios `bOverS`, `cOverS`, `bOverC` (54.028, 11.795, 4.580; lattice 53.93(12), 11.766(30), 4.577(8)). `tools/e8p` renders them.

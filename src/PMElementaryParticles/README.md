@@ -10,7 +10,7 @@ the Tier Ladder and the fermion-sector partition coefficients. Data stay in
 | --- | --- |
 | Catalogue and labels | `Catalogue`, `CatalogueSpin`, `CatalogueGauge`, `CatalogueSelection`, `EPLabelGen` |
 | Stability and thresholds | `SectorStability`, `CatalogueSelection.ThresholdStable` |
-| Legacy masses and decays | `TierLedger`, `LeptonMasses`, `QuarkMasses`, `MuonLifetime*`, `TauLifetime*` |
+| Decay machinery (masses as parameters) | `MuonRate`, `MassiveWidth`, `DecayLaw`, `RateModel`, `SectorStability` |
 | Public EP exports | [Values](Values.lean) |
 | Proof map and open work | [OVERVIEW](OVERVIEW.md), [TODO](TODO.md) |
 | Named inputs | [SCOPE](../../SCOPE.md#named-premises) |

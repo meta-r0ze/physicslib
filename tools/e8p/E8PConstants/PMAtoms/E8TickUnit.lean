@@ -1,4 +1,3 @@
-import E8PConstants.PMElementaryParticles.TauInputs
 import PMAtoms.Values
 import PMElementaryParticles.Values
 import PMHadrons.Values
@@ -34,10 +33,6 @@ theorem e8TickSeconds_pos : 0 < e8TickSeconds := by
   unfold e8TickSeconds
   exact mul_pos (by rw [PMAtoms.Values.e8Tick_eq]; norm_num) electronSecond_pos
 
-/-- Muon lifetime in E8 ticks. -/
-noncomputable def muonLifetimeTicks : ℝ :=
-  PMAtoms.Values.lifetimeTicks PMElementaryParticles.Values.muonLifetime
-
 /-- Pion lifetime in E8 ticks. -/
 noncomputable def pionLifetimeTicks : ℝ :=
   PMAtoms.Values.lifetimeTicks PMHadrons.Values.pionLifetimeE8
@@ -45,10 +40,6 @@ noncomputable def pionLifetimeTicks : ℝ :=
 /-- Kaon lifetime in E8 ticks. -/
 noncomputable def kaonLifetimeTicks : ℝ :=
   PMAtoms.Values.lifetimeTicks PMHadrons.Values.kaonLifetimeE8
-
-/-- Tau lifetime in E8 ticks. -/
-noncomputable def tauLifetimeTicks : ℝ :=
-  PMAtoms.Values.lifetimeTicks E8PConstants.TauValues.tauLifetimeE8
 
 /-- Neutral-pion lifetime in E8 ticks. -/
 noncomputable def neutralPionLifetimeTicks : ℝ :=

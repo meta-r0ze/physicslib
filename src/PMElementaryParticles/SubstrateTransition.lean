@@ -1,5 +1,4 @@
 import PMElementaryParticles.ProtocolDynamics
-import PMElementaryParticles.MuonLifetime
 
 /-! **General substrate transition form.**
 
@@ -95,13 +94,5 @@ def muonSystem (phase : ℝ) : TransitionSystem :=
 theorem muonSystem_totalWidth (phase : ℝ) :
     totalWidth (muonSystem phase) muonInitial = phase :=
   singleChannel_totalWidth muonInitial muonFinal muon_decay phase
-
-/-- The E8 muon width is an instance of the general single-cohort form. -/
-def muonSystemE8 : TransitionSystem :=
-  muonSystem PMElementaryParticles.MuonLifetime.muonWidth
-
-theorem muonSystemE8_totalWidth :
-    totalWidth muonSystemE8 muonInitial = PMElementaryParticles.MuonLifetime.muonWidth :=
-  muonSystem_totalWidth PMElementaryParticles.MuonLifetime.muonWidth
 
 end PMElementaryParticles.SubstrateTransition

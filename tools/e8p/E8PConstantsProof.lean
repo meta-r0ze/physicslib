@@ -1,5 +1,4 @@
 import E8PConstants.PMElementaryParticles.NeutrinoInputs
-import E8PConstants.PMElementaryParticles.TauInputs
 import PMConstants.Values
 import PMHadrons.Values
 import PMSubstrate.Impedance
@@ -15,7 +14,6 @@ import E8PConstants.PMConstants.ReadoutPulls
 import E8PConstants.PMConstants.FermionLawPulls
 import E8PConstants.PMConstants.StrongLedgerPulls
 import E8PConstants.PMConstants.VevFormPulls
-import E8PConstants.PMElementaryParticles.TauLifetimePulls
 import PMHadrons.MesonMasses
 import PMHadrons.PionWidth
 import PMHadrons.KaonWidth
@@ -141,12 +139,8 @@ def value : Key → ℝ
   | .electronClosure => PMConstants.Values.electronClosureRatio
   | .vud => PMFlavor.Values.vud
   | .vudDressed => PMFlavor.Values.vudDressed
-  | .tauLifetimeFs => E8PConstants.TauValues.tauLifeCorrected
-  | .muonLifetimeFinite => PMElementaryParticles.Values.muonFiniteLifetime
-  | .tauLifetimeE8Natural => E8PConstants.TauValues.tauLifetimeE8
   | .neutronSpectralFraction => PMHadrons.neutronSpectralFraction
   | .neutronLifetimeE8 => PMHadrons.neutronLifetimeE8
-  | .muonLifetimeSeconds => PMElementaryParticles.Values.lifetime
   | .neutronLifetimeSeconds => PMHadrons.neutronLifetimeSeconds
   | .neutronLifetimePredicted => PMHadrons.Values.neutronLifetimeContinuumCoulombSeconds
   | .pionLifetimePredicted => PMHadrons.Values.pionMuLifetimeSeconds
@@ -354,28 +348,12 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     have h := PMFlavor.Values.vudDressed_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
-  | tauLifetimeFs =>
-    have h := E8PConstants.TauValues.tau_lifetime_corrected
-    norm_num [bounds, value] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
-  | muonLifetimeFinite =>
-    have h := PMElementaryParticles.Values.muonFiniteLifetime_bounds
-    norm_num [bounds, value] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
-  | tauLifetimeE8Natural =>
-    have h := E8PConstants.TauValues.tauLifetimeE8_bounds
-    norm_num [bounds, value] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
   | neutronSpectralFraction =>
     have h := PMHadrons.neutronSpectralFraction_bounds_weighted
     norm_num [bounds, value] at h ⊢
     exact h
   | neutronLifetimeE8 =>
     have h := PMHadrons.neutronLifetimeE8_bounds
-    norm_num [bounds, value] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
-  | muonLifetimeSeconds =>
-    have h := PMElementaryParticles.Values.lifetime_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutronLifetimeSeconds =>

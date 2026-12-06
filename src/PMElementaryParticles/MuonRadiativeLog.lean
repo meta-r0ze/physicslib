@@ -12,7 +12,7 @@ the two charged legs share one bilinear with equal charges, a conserved current,
 bilinears.
 
 So the muon's radiative factor does not depend on the window between the W scale and the decay
-scale: it is a single number, `q = 1 − (α/2π)(π² − 25/4)` (`MuonLifetimeCorrected`, supplied), and
+scale: it is a single number, `q = 1 − (α/2π)(π² − 25/4)` (Kinoshita–Sirlin, supplied), and
 deriving it means computing the finite one-loop dressing of the `e–μ` current, not a log
 (EP REVIEW, radiative factor). Contrast the semileptonic case, `c = 3Q` (`contact_semileptonic`).
 -/

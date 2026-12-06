@@ -5,7 +5,7 @@ import PMElementaryParticles.SubstrateFinalStates
 
 In the register reading (OVERVIEW, "Protocol register"; `GluedRegister`) a protocol is a wire mode
 tensored with a label, a carrier of the other `D₄` factor. In the vector frame a label is an axis and
-a sign: axis `0` is the lepton axis, axes `1, 2, 3` are the colours (`TauBranching.colours_eq`), and the
+a sign: axis `0` is the lepton axis, axes `1, 2, 3` are the colours, and the
 sign is the doublet. The weak event acts on the label as its antipode, which keeps the axis and flips
 the sign (`GluedRegister.neg_class`, `neg_ne`); on the wire mode it acts as the native charged current
 (`PMAction.NativeExternal.native_current`). The label's charge is its base protocol's
@@ -18,7 +18,7 @@ the sign (`GluedRegister.neg_class`, `neg_ne`); on the wire mode it acts as the 
   parent's sign. So the emitted pairs of a down parent are `(down, anti up)` on one axis: on the
   lepton axis `e ν̄`, on each colour axis `d ū` of that colour.
 * `pairs_card`, `colour_pairs_card`: there are four such pairs, one leptonic and three coloured.
-  This is the channel count in `TauBranching.branching` (`1` per open lepton pair, `N_c = 3` for the
+  This is the parton channel count of a tau hadronic width (`1` per open lepton pair, `N_c = 3` for the
   quark pair), now from the label rather than stipulated.
 
 Which pairs are open is kinematic (masses, PMHadrons for quark pairs); generation changes at the

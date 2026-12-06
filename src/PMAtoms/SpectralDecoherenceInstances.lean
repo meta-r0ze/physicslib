@@ -1,6 +1,6 @@
 import PMFermionConstants.Values
 import PMAtoms.SpectralWaveBridge
-import PMElementaryParticles.LeptonLifetime
+import PMElementaryParticles.BetaLattice
 import PMHadrons.NeutronPrediction
 import PMHadrons.MesonFiniteChannels
 import Mathlib.Tactic

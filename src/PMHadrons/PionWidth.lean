@@ -2,7 +2,7 @@ import PMFermionConstants.Values
 import PMHadrons.MesonMasses
 import PMHadrons.NeutronRate
 import PMConstants.Values
-import PMElementaryParticles.MuonLifetime
+import PMElementaryParticles.SharedUnits
 import PMSubstrate.E8Values
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
@@ -90,7 +90,7 @@ set_option linter.unreachableTactic false in
 theorem pionWidthE8_bounds :
     (4.9e-14 : ℝ) < pionWidthE8 ∧ pionWidthE8 < (5.16e-14 : ℝ) := by
   have hf := pionDecayConstantE8_bounds
-  have hF := PMElementaryParticles.MuonLifetime.fermiME_bounds_tight
+  have hF := PMElementaryParticles.SharedUnits.fermiME_bounds_tight
   have hp := pionPlus_value
   have hm := muon_value
   have hfac := pionPhaseSpaceFactor_bounds

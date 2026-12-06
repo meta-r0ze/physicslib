@@ -113,14 +113,14 @@ and label inputs. This split changes no theorem, premise or value.
 
 ## Decays
 
-Decays are not yet converted to the Tier Ladder. Existing modules use older
-mass ledgers.
+Decays are rebuilt on the Tier Ladder rows in FC, one at a time (`PMFermionConstants.DecayPremises`).
+The generic machinery stays here with masses as parameters.
 
 | Topic | Modules | Status |
 | --- | --- | --- |
 | Survival | `DecayLaw`, `MeanLife`, `PersistenceMechanics.Rates` | Exact tick survival; hazard premises |
 | Weak widths | `MuonRate`, `MassiveWidth`, `WExchangeRate`, `WeakMatching` | 192 pi^3 coefficient proved; current and measure supplied |
-| Lifetimes | `MuonLifetime*`, `TauLifetime*`, `TauBranching`, `PhysicalUnits` | Older ledger masses; supplied corrections |
+| Lifetimes | rebuilt in FC on the Tier Ladder rows (`PMFermionConstants.DecayPremises`) | The ledger-based adapters were retired |
 | Stability | `SectorStability` | Thresholds; charged-current-only is named |
 
 Muon conversion map (to do): G_F from C (`WeakMatching.fermi_from_reference`);
@@ -133,8 +133,6 @@ number from Map; retention from `Corrections`. Tau decays wait for tier 2.
 | Module | Content | Use |
 | --- | --- | --- |
 | `TierLedger` | Declared tier sets and status | Provenance; `TierLadder` all-cone audit |
-| `LeptonMasses`, `QuarkMasses` | Declared mass formulas | Imported by PMAtoms, PMHadrons, lifetimes |
-| PMSubstrate `SpeciesFootprints` | Declared footprints, sign grammar | Shared by the above |
 | `MassScaling` | Fifth-power mass scaling | `MuonRate`, `WeakMatching` |
 | PMAction `LightSpectrum`, `CarrierRatio`; `PMFermionConstants.CriticalSpectrum` (retired; git history) | Light-operator spectrum, carrier ratio, loop coefficient | Inputs for first-generation and carrier questions |
 
@@ -170,7 +168,6 @@ See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for
 | Module | Why it stays | Interpretation |
 | --- | --- | --- |
 | TierLedger | Both v1/v2 source manifests; legacy declared tier sets | Declared comparison input, not a derived mass or physical family map |
-| LeptonMasses, QuarkMasses | Both manifests and e8p | Legacy ledger values and bounds, unchanged |
 | KoideSelection, KoideSplit | Both manifests | Conditional Koide premise; no generation dynamics selected |
 | SubstrateLedger | Both manifests | Legacy comparison ledger; not the FC generation mass mechanism |
 

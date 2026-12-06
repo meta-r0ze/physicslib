@@ -140,4 +140,13 @@ theorem spectrum_form (G m x : ℝ) :
   have : Real.pi ≠ 0 := Real.pi_ne_zero
   unfold rate MassScaling.spectrum; field_simp; ring
 
+/-- **Widths scale as the fifth power of the parent mass.** The ratio of two contact widths with
+one coupling `G` is `(m₂/m₁)⁵`. -/
+theorem rate_ratio (G m₁ m₂ : ℝ) (hG : G ≠ 0) (h₁ : m₁ ≠ 0) :
+    (∫ E in (0 : ℝ)..(m₂ / 2), rate G m₂ E) / (∫ E in (0 : ℝ)..(m₁ / 2), rate G m₁ E) =
+      (m₂ / m₁) ^ 5 := by
+  rw [muon_rate, muon_rate]
+  have : Real.pi ≠ 0 := Real.pi_ne_zero
+  field_simp
+
 end PMElementaryParticles.MuonRate

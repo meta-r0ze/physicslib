@@ -13,7 +13,7 @@ import Mathlib.Tactic
 
 # Finite spectral channels for the meson decays
 
-This is the minimal-cube analogue of `LeptonLifetime` and `NeutronPrediction`.
+This is the minimal-cube analogue of `NeutronPrediction`.
 The cutoff is set to the parent mass in `m_e` units.  For π⁺, K⁺ and π⁰ this
 cutoff is far above the universal bound `12`, so every `3×3×3` mode is open and
 the finite spectral fraction is exactly one.  The finite channel therefore

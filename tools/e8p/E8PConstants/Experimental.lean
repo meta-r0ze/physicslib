@@ -19,25 +19,6 @@ differs between them.
 -/
 namespace E8PConstants
 
-namespace TauInputs
-abbrev muonTimeFs : ℝ := 2.1969811e9
-abbrev electronicBranch : ℝ := 0.1782
-/-- Singleton enclosures select the central prediction; reference uncertainty stays in expRefs. -/
-theorem muonTime_point_interval : muonTimeFs ≤ muonTimeFs ∧ muonTimeFs ≤ muonTimeFs :=
-  ⟨le_rfl, le_rfl⟩
-theorem branch_point_interval : electronicBranch ≤ electronicBranch ∧ electronicBranch ≤ electronicBranch :=
-  ⟨le_rfl, le_rfl⟩
-abbrev muonTimeLoFs : ℝ := 2.1969789e9
-abbrev muonTimeHiFs : ℝ := 2.1969833e9
-abbrev branchLo : ℝ := 0.1778
-abbrev branchHi : ℝ := 0.1786
-
-theorem muonTime_interval : muonTimeLoFs ≤ muonTimeFs ∧ muonTimeFs ≤ muonTimeHiFs := by
-  norm_num [muonTimeLoFs, muonTimeHiFs, muonTimeFs]
-theorem branch_interval : branchLo ≤ electronicBranch ∧ electronicBranch ≤ branchHi := by
-  norm_num [branchLo, branchHi, electronicBranch]
-end TauInputs
-
 namespace OscillationInputs
 abbrev atmospheric {R : Type u} [OfScientific R] : R := 0.002534
 abbrev atmosphericSigma {R : Type u} [OfScientific R] : R := 0.000025
@@ -152,13 +133,11 @@ def expRefs : Key → List ExpRef
   -- (Janot and Jadach, PLB 803 (2020) 135319; PDG 2024 average). Light means m < m_Z/2.
   | .generations => [⟨2.9963, 0.0074, "janot_jadach_2020"⟩]
   | .vud | .vudDressed => [⟨0.97367, 0.00032, "pdg_2024"⟩]
-  | .tauLifetimeFs => [⟨290.3, 0.82, "pdg_2024"⟩]
   | .neutronLifetimePredicted => [⟨878.4, 0.5, "pdg_2024"⟩]
   | .pionLifetimePredicted => [⟨DecayReferences.pionMuonPartialLifetime, 5.001e-12, "pdg_2024_pi_mu2_inclusive_partial"⟩]
   | .kaonPionRatio => [⟨DecayReferences.muonicWidthRatio, 0.003176, "pdg_2024_inclusive_muonic_partial_ratio"⟩]
   | .kaonMuLifetimeSeconds | .kaonFiniteLifetimeSeconds => [⟨DecayReferences.kaonMuonPartialLifetime, 4.612e-11, "pdg_2024_k_mu2_inclusive_partial"⟩]
   | .neutronLifetimeUnified => [⟨878.4, 0.5, "pdg_2024"⟩]
-  | .muonLifetimeSeconds => [⟨2.1969811e-6, 0.0000022e-6, "pdg_2024"⟩]
   | .neutralPionFiniteLifetimeSeconds => [⟨DecayReferences.neutralPionPhotonPartialLifetime, 1.316e-18, "pdg_2024_pi0_gamma_gamma_partial"⟩]
   | .zEq => [⟨3387, 21, "planck_2018"⟩]
   | .ckmS13 => [⟨0.00382, 0.00020, "pdg_2024"⟩]
@@ -204,7 +183,6 @@ def expRefs : Key → List ExpRef
 def comparisonNote (k : Key) : String :=
   match k with
   | .msOverMd => "PDG mass-input interval envelope; individual inputs have 90% confidence, with no asserted joint confidence or Gaussian sigma; ratio is scheme-specified, and common QCD running cancels."
-  | .tauLifetimeFs => "combined comparison uncertainty: 0.5 fs measured lifetime and about 0.65 fs propagated B_e input, rounded to 0.82 fs; not a 0.82 fs experimental lifetime error"
   | .pionLifetimePredicted => "partial reference = 26.033 ns / 0.9998770; uncertainty from 0.005 ns and BR error 0.0000004 in quadrature, rounded up; input correlations unavailable"
   | .kaonMuLifetimeSeconds => "partial reference = 12.380 ns / 0.6356; uncertainty from 0.020 ns and BR error 0.0011 in quadrature, rounded up; shares comparison inputs with the scored kaon/pion width ratio"
   | .kaonFiniteLifetimeSeconds => "partial reference = 12.380 ns / 0.6356; uncertainty from 0.020 ns and BR error 0.0011 in quadrature, rounded up; raw model is context only"
@@ -227,13 +205,11 @@ context, with `·` instead of a glyph:
   neutron is `neutron_lifetime_predicted_s` (continuum route);
 * `kaon_finite_lifetime_s`: raw muonic partial channel;
 * `kaon_muonic_partial_lifetime_s`: normalized partial channel, sharing
-  comparison inputs with the scored kaon/pion width ratio;
-* `muon_lifetime_s`: E8 `G_F` with the derived phase factor and the supplied Fermi-theory QED series
-  through two loops; the `G_F` it tests is already scored in `fermi_constant`. -/
+  comparison inputs with the scored kaon/pion width ratio. -/
 def scoredRef (k : Key) (r : ExpRef) : Bool :=
   match k with
   | .msOverMd | .electronYukawa | .electronClosure
-  | .wMassUnc | .zMassUnc | .darkRaw | .baryonPmJ | .muonLifetimeSeconds
+  | .wMassUnc | .zMassUnc | .darkRaw | .baryonPmJ
   | .neutronLifetimeUnified | .kaonMuLifetimeSeconds | .kaonFiniteLifetimeSeconds => false
   | .hubbleLate | .clusteringLate => r.citation != "planck_2018" && r.citation != "abbott_des_y1_2018"
   | _ => true

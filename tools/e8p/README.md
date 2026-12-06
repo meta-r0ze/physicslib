@@ -98,22 +98,15 @@ Reference errors use first-order quadrature from the frozen lifetime and branchi
 errors, rounded up, assuming independent inputs where covariance is unavailable.
 Sources: [charged-meson review](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-pseudoscalar-meson-decay-cons.pdf)
 and [neutral-pion listing](https://pdg.lbl.gov/2024/listings/rpp2024-list-pi-zero.pdf).
-The tau's existing `0.82 fs` comparison error already combines `0.5 fs` lifetime
-measurement error and approximately `0.65 fs` propagated from its supplied `B_e`.
-It is not an additional experimental lifetime uncertainty and is not added twice.
-`E8PConstants.TauInputs` in `Experimental.lean` stores the muon time and electronic branch. The tau
-certificates apply the parameterized EP interval theorems. The displayed central
-row uses singleton input enclosures; a separate certificate transports their
-measurement intervals. `MuonQEDLoops.runningAlpha` supplies the same leptonic
-running law at both E8 lepton scales. There is no measured tau coupling anchor.
+The muon and tau lifetime rows were retired with the legacy lepton ledger; they return when the
+decays are rebuilt on the Tier Ladder rows (FC TODO, Decays).
 
 Small references, errors and residuals use scientific notation rather than printing
 as zero. Arithmetic enclosures certify the stated approximation, not theoretical
 uncertainty from omitted radiation or channels. The normalized kaon row reads
 `PMHadrons.ChargedCurrentRate.kaonMuLifetimeSeconds`. Its partial reference
 shares the same kaon inputs as the scored kaon/pion width ratio, so it is
-shown for context. The raw finite-kaon row is a tree-level intermediate. The muon remains context-only because `G_F` is already scored;
-its caveat identifies missing finite-mass one-loop radiation as well as higher orders.
+shown for context. The raw finite-kaon row is a tree-level intermediate.
 
 ## Layout
 
@@ -125,7 +118,7 @@ names), `Experimental` (measured references), `Format` (text/JSON/LaTeX).
 |---|---|---|
 | `PMSubstrate/` | `ExperimentalComparison` (α⁻¹ against CODATA/Parker/Morel/Fan) | `src/PMSubstrate` |
 | `PMConstants/` | `WeakMassPulls`, `ReadoutPulls`, `ScalarAccounting`, `HyperScope` | `src/PMConstants` |
-| `PMElementaryParticles/` | `LeptonMassPulls`, `TauLifetimePulls`, `TauInputs`, `NeutrinoInputs` | `src/PMElementaryParticles` |
+| `PMElementaryParticles/` | `LeptonMassPulls`, `NeutrinoInputs` | `src/PMElementaryParticles` |
 | `PMFlavor/` | `FlavourPulls`, `ExperimentalPulls` (values only from `PMFlavor.Values`); `CandidateTests` (candidate formulas against data, not reported values) | `src/PMFlavor` |
 | `PMHadrons/` | `CompositeMassPulls` | `src/PMHadrons` |
 | `PMAtoms/` | `Certified` (`--masses`), `Periodic` (`--periodic-table`), `Shells` (`--shells`), `Nuclear` (`--nuclear`), `E8TickUnit` | `src/PMAtoms`, `src/PMAtoms/Values.lean` |

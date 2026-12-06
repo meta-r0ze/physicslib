@@ -2,7 +2,6 @@
 
 ## Decays
 
-- Derive the radiative coefficients, running law and inclusive hadronic factors supplied to lifetime adapters (`MuonQEDLoops`, `TauBranching.branching`).
 - Instantiate `PersistenceMechanics.PillarNecessity.Model` for `DecayLaw` from its own execution: corrected identity record and robust viable set (Map, Margin), reserve Capacity, replica Protocol, duration-floor Toll and feedback Governor.
 
 ## Catalogue and spin
@@ -27,6 +26,3 @@
 - Bound glue/sector-breaking amplitudes before inferring long lifetimes (`FootprintNoGo.generation_preserved_iff`).
 - Bind external states and currents to admitted decay executions, then transport partial rates (`ExternalStates`, `CarrierTransitionOperator.substrateOperator`).
 
-## Legacy mass ledgers (retire)
-
-- Quark ledgers are retired; PMHadrons, PMAtoms and the e8p muon/tau rows read `PMFermionConstants.Values`. The lepton ledger (`PMSubstrate.SpeciesFootprints.Lepton`, `LeptonMasses`, tau 3477 exactly) remains only for the EP decay modules below FC (`MuonLifetime*`, `TauLifetime*`, `TauBranching`, `TauE8`, `PhysicalUnits`, `LeptonLifetime`, `MuonQEDLoops`) and e8p `TauInputs`. Give those modules the lepton masses as hypotheses or move them above FC (FC TODO, Decays); then delete both files and the EP `Values` lepton exports.

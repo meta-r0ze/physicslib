@@ -122,15 +122,14 @@ comparison.
 | Module | Checked result | Model inputs (E8 choices not yet derived) |
 | --- | --- | --- |
 | `Particle` | `Species` with certified masses and `Q/B/L`; `ParticleDecay` = conserved numbers + lighter products; **`proton_stable`** (baryon number forbids a lighter channel), `neutrino_stable`/`antineutrino_stable` (massless ledger; no lighter channel); allowed `neutron_beta`, `muon_decay`, `pionPlus_decay`, `tau_decay` | certified PM-5 mass enclosures; tree-level channels |
-| `ParticleChannels` | `ParticleChannel`, `RateStatus`, `totalRate`, `branching`, `totalLifetime`, `modeledLifetime`; concrete μ/τ/π/K inventories with provenance labels; `K_ℓ3` at E8 leading order (`e8LeadingOrder`); nonleptonic kaon modes blocked on the bound-state matrix element | hadronic matrix elements |
+| `ParticleChannels` | `ParticleChannel`, `RateStatus`, `totalRate`, `branching`, `totalLifetime`, `modeledLifetime`; concrete π/K inventories with provenance labels (μ/τ rebuilt in FC); `K_ℓ3` at E8 leading order (`e8LeadingOrder`); nonleptonic kaon modes blocked on the bound-state matrix element | hadronic matrix elements |
 | `CompositeTransition` | `compositeAmplitude`, `CompositeDecay`, `compositeOperator`; `K⁺ → π⁺ π⁰` charge/operator instance. |  |
 | `CompositePhaseSpace` | `twoBodyPhaseSpace`, `compositePartialWidth`, `kaonPionT`, `kaonPionPhase`, `kaonPionRate`; K⁺→π⁺π⁰ structural rate with positivity. |  |
 | `HadronicMatrixElement` | `BoundStateMatrixElement` with supplied `value`; `kaonPion`, `kaonPionRate`, `kaonPionRate_eq`, `kaonPionRate_nonneg`; explicit nonperturbative-input interface. |  |
 | `BoundStateOverlap` | finite constituent `Wavefunction`, `overlap`, `toMatrixElement`, `rate_eq`; overlap as inner product. |  |
 
-The muon inventory uses the inclusive rate from `MuonLifetimeHigherOrder`.
 The pion and kaon muonic entries use the photon-inclusive partial rates from
-`ChargedCurrentRate`. The three entries carry `.modelInput` because their
+`ChargedCurrentRate`. The two entries carry `.modelInput` because their
 radiative terms are supplied. Their natural-unit rates use
 `PhysicalUnits.electronTime / τ_seconds`, and the round-trip theorems recover
 the same lifetimes that e8p reports.
@@ -140,11 +139,8 @@ channel has an assigned rate. It returns `none` for the current kaon list
 because the nonleptonic entries are blocked. `totalRate` and `totalLifetime`
 retain the arithmetic of the listed rates for partial-sum calculations.
 
-The conditional tau inventory uses the supplied electronic fraction `B_e`,
-sets `B_μ = B_e · MassiveWidth.phase TauBranching.r`, and assigns the residual
-`1 − B_e − B_μ` to hadrons. `tau_leptonic_ratio` verifies the width ratio
-and `tau_channel_sum` verifies the total. The inclusive quark-current width
-needed to predict `B_e` is tracked in REVIEW.
+The muon and tau inventories were retired with the legacy lepton ledger; they are rebuilt on the
+Tier Ladder rows (FC TODO, Decays).
 
 ## E8 decay checks at this level
 

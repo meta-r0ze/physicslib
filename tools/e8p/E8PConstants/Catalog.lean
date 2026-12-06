@@ -19,9 +19,9 @@ inductive Key where
   | gaugeHyper | gaugeColour | zEq | darkRaw
   | cLight | vonKlitzing | planckChargeAtt | planckChargeRatio | planckMass | ckmS13 | ckmS23 | ckmVcb
   | wMassUnc | zMassUnc | gWeak | gPrime | electronClosure
-  | vud | vudDressed | bRes | neutrinoFloor | tauLifetimeFs
-  | muonLifetimeFinite | tauLifetimeE8Natural | neutronSpectralFraction
-  | neutronLifetimeE8 | muonLifetimeSeconds | neutronLifetimeSeconds | neutronLifetimePredicted
+  | vud | vudDressed | bRes | neutrinoFloor
+  | neutronSpectralFraction
+  | neutronLifetimeE8 | neutronLifetimeSeconds | neutronLifetimePredicted
   | pionLifetimePredicted | kaonMuLifetimeSeconds | kaonPionRatio | neutronLifetimeUnified
   | pionFiniteWidth | pionFiniteLifetime
   | kaonFiniteWidth | kaonFiniteLifetime
@@ -45,9 +45,9 @@ def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFract
   .gaugeHyper, .gaugeColour, .zEq, .darkRaw,
   .cLight, .vonKlitzing, .planckChargeAtt, .planckChargeRatio, .planckMass, .ckmS13, .ckmS23, .ckmVcb,
   .wMassUnc, .zMassUnc, .gWeak, .gPrime, .electronClosure,
-  .vud, .vudDressed, .bRes, .neutrinoFloor, .tauLifetimeFs, .muonLifetimeFinite,
-  .tauLifetimeE8Natural, .neutronSpectralFraction, .neutronLifetimeE8,
-  .muonLifetimeSeconds, .neutronLifetimeSeconds, .neutronLifetimePredicted,
+  .vud, .vudDressed, .bRes, .neutrinoFloor,
+  .neutronSpectralFraction, .neutronLifetimeE8,
+  .neutronLifetimeSeconds, .neutronLifetimePredicted,
   .pionLifetimePredicted, .kaonMuLifetimeSeconds, .kaonPionRatio, .neutronLifetimeUnified,
   .pionFiniteWidth, .pionFiniteLifetime,
   .kaonFiniteWidth, .kaonFiniteLifetime,
@@ -121,12 +121,8 @@ def Key.id : Key → String
   | .vudDressed => "vud_dressed"
   | .bRes => "b_res"
   | .neutrinoFloor => "neutrino_floor_mass"
-  | .tauLifetimeFs => "tau_lifetime_fs"
-  | .muonLifetimeFinite => "muon_lifetime_finite"
-  | .tauLifetimeE8Natural => "tau_lifetime_e8_natural"
   | .neutronSpectralFraction => "neutron_spectral_fraction"
   | .neutronLifetimeE8 => "neutron_lifetime_e8"
-  | .muonLifetimeSeconds => "muon_lifetime_s"
   | .neutronLifetimeSeconds => "neutron_lifetime_s"
   | .neutronLifetimePredicted => "neutron_lifetime_predicted_s"
   | .pionLifetimePredicted => "pion_lifetime_predicted_s"
@@ -239,12 +235,8 @@ def bounds : Key → Rat × Rat
   | .vudDressed => (0.97354, 0.97357)
   | .bRes => (15.3260359807, 15.3260359808)
   | .neutrinoFloor => (0.009208, 0.00921)
-  | .tauLifetimeFs => (291.01, 291.04)
-  | .muonLifetimeFinite => (1.25e15, 2.5e15)
-  | .tauLifetimeE8Natural => (1.6e8, 3.4e8)
   | .neutronSpectralFraction => (0.45, 1)
   | .neutronLifetimeE8 => (2.9e23, 8.0e23)
-  | .muonLifetimeSeconds => (2.196974e-6, 2.196984e-6)
   | .neutronLifetimeSeconds => (3.7e2, 1.04e3)
   | .neutronLifetimePredicted => (923.37, 923.39)
   | .pionLifetimePredicted => (2.61592e-8, 2.61602e-8)
@@ -272,10 +264,9 @@ def Key.unit : Key → String
   | .cLight => "10^7 m/s" | .vonKlitzing => "Ω" | .planckMass => "GeV"
   | .wMassUnc | .zMassUnc => "GeV"
   | .neutrinoFloor => "eV"
-  | .tauLifetimeFs => "fs"
-  | .muonLifetimeFinite | .tauLifetimeE8Natural | .neutronLifetimeE8 => "m_e^-1"
+  | .neutronLifetimeE8 => "m_e^-1"
   | .neutronSpectralFraction => "1"
-  | .muonLifetimeSeconds | .neutronLifetimeSeconds | .neutronLifetimePredicted
+  | .neutronLifetimeSeconds | .neutronLifetimePredicted
   | .pionLifetimePredicted | .kaonMuLifetimeSeconds | .neutronLifetimeUnified
   | .pionFiniteLifetimeSeconds | .kaonFiniteLifetimeSeconds
   | .neutralPionFiniteLifetimeSeconds => "s"
@@ -294,8 +285,6 @@ def Key.inputs : Key → List String
   | .rydbergEV | .bohrRadius => ["electron_mass_input"]
   | .pion0MeV | .kaon0MeV | .kaonPlusMeV | .pionPlusMeV | .fPiMeV | .fKMeV => ["electron_mass_input"]
   | .protonRadius => ["electron_mass_input"]
-  | .tauLifetimeFs => ["measured_muon_lifetime", "B_e"]
-  | .tauLifetimeE8Natural => ["B_e"]
   | .kaonMuLifetimeSeconds => ["electron_mass_input", "delta_K"]
   | .vonKlitzing => ["c_light"]
   | .hubbleLate => ["h0_anchor"]
@@ -387,12 +376,8 @@ def Key.theoremName : Key → String
   | .vud => "PMFlavor.Values.vud_bounds"
   | .vudDressed => "PMFlavor.Values.vudDressed_bounds"
   | .bRes => "PMConstants.GravityAccounting.residual_tight_bounds"
-  | .tauLifetimeFs => "E8PConstants.TauValues.tau_lifetime_corrected"
-  | .muonLifetimeFinite => "PMElementaryParticles.muonFiniteLifetime_bounds"
-  | .tauLifetimeE8Natural => "E8PConstants.TauValues.tauLifetimeE8_bounds"
   | .neutronSpectralFraction => "PMHadrons.neutronSpectralFraction_bounds"
   | .neutronLifetimeE8 => "PMHadrons.neutronLifetimeE8_bounds"
-  | .muonLifetimeSeconds => "PMElementaryParticles.Values.lifetime_bounds"
   | .neutronLifetimeSeconds => "PMHadrons.neutronLifetimeSeconds_bounds"
   | .neutronLifetimePredicted => "PMHadrons.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds"
   | .pionLifetimePredicted => "PMHadrons.ChargedCurrentRate.pionMuLifetimeSeconds_bounds"
@@ -462,9 +447,8 @@ def Key.paper : Key → Nat
   | .vud | .vudDressed => 4
   | .bRes => 3
   | .neutrinoFloor => 5
-  | .tauLifetimeFs | .muonLifetimeFinite | .tauLifetimeE8Natural
   | .neutronSpectralFraction | .neutronLifetimeE8
-  | .muonLifetimeSeconds | .neutronLifetimeSeconds | .neutronLifetimePredicted
+  | .neutronLifetimeSeconds | .neutronLifetimePredicted
   | .pionLifetimePredicted | .kaonMuLifetimeSeconds | .kaonPionRatio | .neutronLifetimeUnified => 5
   | .pionFiniteWidth | .pionFiniteLifetime
   | .kaonFiniteWidth | .kaonFiniteLifetime
@@ -582,7 +566,6 @@ def Key.formula : Key → String
   | .bohrRadius => "a_0=\\hbar c/(\\alpha m_e c^2)"
   | .shell4 => "\\sum_{\\ell=0}^{n-1}2(2\\ell+1)=2n^2"
   | .generations => "|(\\mathbb{Z}_2)^2\\setminus\\{0\\}|=3"
-  | .muonLifetimeSeconds => "\\tau_\\mu=192\\pi^3/(G_F^2 m_\\mu^5\\,(1+\\Delta q^{(0)}+\\Delta q^{(1)}+\\Delta q^{(2)}))"
   | .kaonPionRatio => "\\frac{\\Gamma_K}{\\Gamma_\\pi}=\\frac{\\pi^2}{196-\\pi^2}\\left(\\frac{70}{59}\\right)^2\\frac{m_K}{m_\\pi}\\frac{(1-m_\\mu^2/m_K^2)^2}{(1-m_\\mu^2/m_\\pi^2)^2}\\frac{1+\\delta_K}{1+\\delta_\\pi}"
   | .pionLifetimePredicted => "\\frac{8\\pi}{G_F^2\\,q^2|V_{ud}|^2 f_\\pi^2 m_\\pi m_\\mu^2(1-m_\\mu^2/m_\\pi^2)^2(1+\\delta_\\pi)}"
   | .kaonMuLifetimeSeconds => "\\frac{8\\pi}{G_F^2\\,q^2|V_{us}|^2 f_K^2 m_K m_\\mu^2(1-m_\\mu^2/m_K^2)^2(1+\\delta_K)}"
@@ -598,16 +581,6 @@ structure DecayInfo where
 
 /-- These describe the existing source formulas; they do not apply new corrections. -/
 def Key.decayInfo : Key → Option DecayInfo
-  | .muonLifetimeFinite => some ⟨"total lifetime at tree level", "mu -> e nu nubar",
-      "massless tree; finite-channel template", "E8 G_F; no radiative factor"⟩
-  | .muonLifetimeSeconds => some ⟨"inclusive total lifetime", "mu -> e nu nubar [gamma]",
-      "massive tree phase space plus the Fermi-theory QED series through two loops with electron-mass terms (van Ritbergen-Stuart)",
-      "E8 G_F, alpha and m_mu/m_e; alpha(m_mu) from E8 alpha; supplied series coefficients"⟩
-  | .tauLifetimeFs => some ⟨"conditional total lifetime", "tau, inferred from its electronic branch",
-      "m^5 scaling with the phase-space, W-propagator and one-loop QED partial-width ratio",
-      "measured muon lifetime and B_e; not an independent total-width prediction"⟩
-  | .tauLifetimeE8Natural => some ⟨"conditional total lifetime", "tau, inferred from its electronic branch",
-      "tree-level m^5 scaling; broad natural-unit enclosure", "E8 tree muon lifetime; supplied B_e"⟩
   | .neutronLifetimeE8 | .neutronLifetimeSeconds => some ⟨"total beta-channel lifetime", "n -> p e nubar",
       "finite-cube spectral template; no Coulomb or radiative dressing", "unmargined finite channel; comparison stage"⟩
   | .neutronLifetimeUnified => some ⟨"total beta-channel lifetime", "n -> p e nubar",
@@ -655,12 +628,8 @@ def Key.caveat : Key → String
   | .bOverS | .cOverS | .bOverC => "colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)"
   | .fKMeV => "FLAG 2024 lattice ~3.8σ low; assigned fK formula"
   | .fPiMeV => "FLAG 2024 lattice agrees"
-  | .tauLifetimeFs => "uses measured muon lifetime and B_e; 0.82 fs comparison uncertainty already combines 0.5 fs measurement and about 0.65 fs from B_e; partial-width ratio includes phase space (derived), W propagator (E8 M_W) and one-loop QED at each lepton scale (the same supplied leptonic running law at the tau scale)"
-  | .muonLifetimeFinite => "finite 3x3x3 channel; all modes open; broad natural-unit interval"
-  | .tauLifetimeE8Natural => "E8 muon input; broad natural-unit interval"
   | .neutronSpectralFraction => "finite 3x3x3 channel; only lowest mode open; crude bounds"
   | .neutronLifetimeE8 => "finite 3x3x3 channel; broad natural-unit interval"
-  | .muonLifetimeSeconds => "E8 G_F, m_mu/m_e and alpha; phase space f(r) derived (MassiveWidth.phase); the QED series 1 + dq0 + dq1 + dq2 of van Ritbergen-Stuart supplied (one-loop with electron-mass terms, two-loop 6.700, alpha(m_mu)^-1 = alpha^-1 - (2/3pi) ln(m_mu/m_e)); higher orders are below 1 ppm; G_F itself is scored in fermi_constant, so this reference is not scored"
   | .kaonPionRatio => "G_F, m_mu^2 and the dressing cancel; |V_us|^2/|V_ud|^2 and the supplied radiative difference (1 + delta_K)/(1 + delta_pi) = 0.9932 (arXiv:1509.02220); the residual is f_K/f_pi = 70/59 against FLAG 1.1934; compare like partial widths"
   | .pionLifetimePredicted => "one charged-current normalization (PMHadrons.ChargedCurrentRate): E8 G_F, f_pi = v/1890, dressed |V_ud| and the supplied full radiative correction delta_pi = 0.0176 (arXiv:1509.02220); replaces the fitted 32/33 factor; the residual is f_pi (the measurement implies 130.58(13) MeV against E8 130.275); comparison uses tau_pi/BR(mu nu [gamma])"
   | .kaonMuLifetimeSeconds => "E8 G_F, f_K = v/1593 and dressed |V_us|; supplied full radiative correction delta_K = 0.0107 (arXiv:1509.02220); shares comparison inputs with the scored kaon/pion width ratio"
