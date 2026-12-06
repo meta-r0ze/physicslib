@@ -76,7 +76,7 @@ def trace (w : WallInputs) (θ : ℝ) (t : ℕ) : State ℝ :=
     ((t : ℝ) * (w.driveA + w.driveB) - gap w) / 2, 1⟩
 
 /-- The read model of the record at rest. -/
-def model (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) : Model ℝ where
+def model (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) : Model ℝ where
   trace := trace w θ
   intake := Real.pi
   demand := θ
@@ -125,7 +125,7 @@ def model (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) : Mo
   feedback_step := by intro t; simp [trace]
 
 /-- **The record at rest persists**, given the walls and the refresh intake. -/
-theorem restExecution_persists (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) : Persists (model w θ hθ hπ) := by
+theorem restExecution_persists (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) : Persists (model w θ hθ) := by
   constructor
   · intro t delta hd
     have hb : |delta| < 1 / 2 := by simpa [model, Real.norm_eq_abs] using hd
@@ -145,17 +145,17 @@ theorem ticks (t : ℕ) : (fun n : ℕ => n + 1)^[t] 0 = t := by
   | succ k ih => rw [Function.iterate_succ_apply', ih]
 
 /-- **The record at rest as an admitted execution.** -/
-def restExecution (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) : AdmittedExecution ℝ where
+def restExecution (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) : AdmittedExecution ℝ where
   Sub := ℕ
   tick := fun n => n + 1
   start := 0
   read := trace w θ
-  model := model w θ hθ hπ
+  model := model w θ hθ
   reads_trace := by intro t; rw [ticks]; rfl
 
 theorem restExecution_six_pillars (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) :
-    Capacity (model w θ hθ hπ) ∧ Margin (model w θ hθ hπ) ∧ Map (model w θ hθ hπ) ∧ Protocol (model w θ hθ hπ) ∧
-      Toll (model w θ hθ hπ) ∧ Governor (model w θ hθ hπ) :=
-  (restExecution w θ hθ hπ).six_pillars (restExecution_persists w θ hθ hπ)
+    Capacity (model w θ hθ) ∧ Margin (model w θ hθ) ∧ Map (model w θ hθ) ∧ Protocol (model w θ hθ) ∧
+      Toll (model w θ hθ) ∧ Governor (model w θ hθ) :=
+  (restExecution w θ hθ).six_pillars (restExecution_persists w θ hθ hπ)
 
 end PMAction.RestExecution
