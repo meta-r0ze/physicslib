@@ -124,5 +124,8 @@ transfer law (a hadron cone; capacity step done, Hadrons `NucleonInterface`).
 Local pillar predicates that are not yet instances of `PersistenceMechanics.PillarNecessity`
 (each defines its own `Capacity`, `Margin`, `Toll`, `Governor`): EP `ProgramWitness` (ring
 programs), KA `SectorPillars` (supplied `Hypotheses` per candidate), Decay `SectorStability`
-(objects and decay relations). Each should become a record or transition instance from
-`Execution/`, or be retired.
+(objects and decay relations). They are screens, not competing definitions: KA's states its bridge
+to the generic model (`SectorPillars.RealizesGeneric`, `sector_necessary`). All three wait on the
+same missing map: catalogue entry to its record (line count from `single_line_iff`, light mass from
+FC's row, records above `pi Delta` as `CompositeExecution`s of lines). With that map each screen's
+supplied hypotheses become theorems of the entry's record, or the screen is retired.
