@@ -16,7 +16,8 @@ amplitude itself.
 
 `modeRecord` is the execution, read into `RestExecution.model` with a supplied `UnitaryProtocol`;
 `modeRecord_six_pillars`: with a coherent Protocol and `E tau <= pi`, all six pillars.
-Instances: `RestProtocol.restRecord` (the gapped rest branch), `MovingRecord.lightRecord` (the light
+`recordBooking_eq`: the capacity the record books over `T` ticks (`CommonResponse.bookedCapacity`,
+one visit per tick, the flag of the one-tick update). Instances: `RestProtocol.restRecord` (the gapped rest branch), `MovingRecord.lightRecord` (the light
 block in motion). The position is read in the record's own cell (`0`).
 -/
 
@@ -115,5 +116,46 @@ theorem modeRecord_six_pillars (H : Matrix ι ι ℂ) (v : ι → ℂ) (E : ℝ)
     Capacity m ∧ Margin m ∧ Map m ∧ Protocol m ∧ Toll m ∧ Governor m :=
   (modeRecord H v E hv hn p τ hθ).six_pillars
     (RestExecution.restExecution_persists p hc (E * τ) hθ hπ)
+
+/-! ## Booked capacity of the record
+
+`CommonResponse.bookedCapacity` sums a resource times a flag over visits. For a record the visits
+are its ticks and the flag of each visit is the state flag of the one-tick update on the occupied
+amplitude. That flag is the same at every tick (`mode_flag_const`) and equals
+`|1 - exp(-i E tau)|^2 nsq v / 4` (`mode_flag_value`, `= sin^2(E tau / 2) nsq v`). So `T` ticks book
+`toll * T` times that flag (`recordBooking_eq`). The toll per visit is the one remaining input. -/
+
+omit [DecidableEq ι] in
+theorem nsq_smul (c : ℂ) (v : ι → ℂ) : nsq (c • v) = Complex.normSq c * nsq v := by
+  unfold CommonResponse.nsq
+  rw [star_smul, smul_dotProduct, dotProduct_smul, smul_smul, smul_eq_mul, Complex.star_def,
+    ← Complex.normSq_eq_conj_mul_self, Complex.re_ofReal_mul]
+
+/-- **The record's flag is the same at every tick.** -/
+theorem mode_flag_const (H : Matrix ι ι ℂ) (v : ι → ℂ) (E τ : ℝ) (t : ℕ) :
+    CommonResponse.stateFlag (modeUpdate H τ) (amplitude v E τ t) =
+      CommonResponse.stateFlag (modeUpdate H τ) v := by
+  unfold CommonResponse.stateFlag amplitude
+  rw [Matrix.mulVec_smul, ← smul_sub, nsq_phase]
+
+/-- The flag's value: `|1 - exp(-i E tau)|^2 nsq v / 4`. -/
+theorem mode_flag_value (H : Matrix ι ι ℂ) (v : ι → ℂ) (E τ : ℝ) (hv : H *ᵥ v = (E : ℂ) • v) :
+    CommonResponse.stateFlag (modeUpdate H τ) v =
+      Complex.normSq (1 - Complex.exp (((-(E * τ) : ℝ) : ℂ) * Complex.I)) * nsq v / 4 := by
+  unfold CommonResponse.stateFlag
+  rw [modeUpdate_mode H v E τ hv, ← nsq_smul, sub_smul, one_smul]
+
+/-- The capacity booked by the record over `T` ticks at `toll` per visit. -/
+def recordBooking (H : Matrix ι ι ℂ) (v : ι → ℂ) (E τ : ℝ) (T : ℕ) (toll : ℝ) : ℝ :=
+  CommonResponse.bookedCapacity (Finset.range T) (fun _ => toll)
+    (fun t => CommonResponse.stateFlag (modeUpdate H τ) (amplitude v E τ t))
+
+/-- **The record books `toll * T * flag`.** -/
+theorem recordBooking_eq (H : Matrix ι ι ℂ) (v : ι → ℂ) (E τ : ℝ) (T : ℕ) (toll : ℝ) :
+    recordBooking H v E τ T toll = toll * T * CommonResponse.stateFlag (modeUpdate H τ) v := by
+  unfold recordBooking
+  rw [CommonResponse.booked_capacity_const]
+  simp only [mode_flag_const, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+  ring
 
 end PMAction.ModeRecord

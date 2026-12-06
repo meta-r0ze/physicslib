@@ -19,8 +19,9 @@
     finite ordered tick and occupied sector. Supply its Economy/flavour-to-wall/address intertwiner and
     downstream charge readout before using the cyclic zero mode as a physical reference or particle
     identification.
-  - Occupied program accounting: derive the recurring visits, physical resources and local valuations
-    for `CommonResponse.bookedCapacity` from an admitted generic execution.
+  - Occupied program accounting: for a record, visits and valuations are derived
+    (`ModeRecord.recordBooking_eq`: one visit per tick, flag `sin^2(E tau / 2)` of the one-tick
+    update). Open: the physical resource (toll) per visit, and programs other than a single record.
 - **Complex amplitude.** Derive the complex amplitude structure from substrate persistence instead of
   entering it as a modelling premise; the finite gauge measure has site-reflection positivity. Blocker:
   no selection principle fixes the complex structure, and the MassGap branch covers only the
