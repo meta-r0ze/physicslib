@@ -6,7 +6,7 @@ Persistence Mechanics describes the basic mechanics for any complex system that 
 
 The premise is simple: if the universe persists, its substrate and dynamics must satisfy the structural and informational constraints of Persistence Mechanics without hand-inserted Standard Model constants, equations, or free parameters.  We test that here.
 
-The result is an informational-theoretic dual to the Standard Model. The Lean proofs are as followed, each building on what comes before it.
+The result is an information-theoretic dual to the Standard Model. The Lean proofs are as follows, each building on what comes before it.
 
 The core Lean proofs for persistence mechanics
  * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection
@@ -16,11 +16,20 @@ PM applied to the Vacuum
  * [Action](src/PMAction): PM dynamics on the substrate to get the Lagrangian and General Relativity and gauge/scalar transport.
  * [Constants](src/PMConstants): The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
 
+Draft paper write ups of these can be found here which provide a more narrative walkthrough.  Note that the Lean corrects some errors that were in these earlier drafts.
+
+* https://github.com/meta-r0ze/PM_Quantum_Vacuum_I
+* https://github.com/meta-r0ze/PM_Quantum_Vacuum_II
+* https://github.com/meta-r0ze/PM_Quantum_Vacuum_III
+
 PM applied to the E8 substrate action
- * [KAutomaton](src/PMKAutomaton): Each E8 node behaves like a reversible cellular automaton transferring information between nodes.(they can do: OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
+ * [KAutomaton](src/PMKAutomaton): Each E8 node behaves like a reversible cellular automaton transferring information between nodes.(OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
  * [Fermion Constants](src/PMFermionConstants): Fermion-sector partition coefficients: Tier Ladder subsystems, rows and permanent v1/v2 records.
  * [Elementary Particles](src/PMElementaryParticles): Carrier catalogue, labels and generation geometry; stability and the mass-free decay machinery. The Tier Ladder lives in PMFermionConstants.
- * [Elementary Particle Decays](src/PMElementaryParticlesDecay): Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
+
+Status: Above this line is done, below this line is drafts.
+
+* [Elementary Particle Decays](src/PMElementaryParticlesDecay): Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
  * [Flavor](src/PMFlavor): Information transfer (flavor mixing, wall spectra, propagation)
  
 PM applied on top of the Tier Ladder
@@ -39,13 +48,9 @@ https://metamagic.substack.com/p/persistence-mechanics-and-the-quantum-vacuum
 
 Beyond the fact that applying PM recursively resulted in the same shape of physics, the Lean proofs generate values that can be compared against the Standard Model, known physics equations, and experimental constants. This can be seen via tools/e8p, which can output all or any specific Lean values alongside the matching experimental reference.
 
-The full list of values can be seen here: [e8p.txt](tools/e8p/e8p_output.txt)
+The output be viewed here: [e8p.txt](tools/e8p/e8p_output.txt)
 
-Example:
-- **1836.152673444–1836.152673445** The Lean proton/electron mass ratio
-- **1836.152673426 ± 0.000000032** The experimental reference 
-
-Every value has a Lean proof chain that can be outputted:
+Every value has a Lean proof chain that can also be outputted:
 
 ```sh
 ./build.sh e8p
@@ -94,12 +99,3 @@ TODO.md  what remains open from the paper conversions and roadmap for additions
 
 How a lattice gives continuum results, and when it does not, is explained in
 [`src/PMElementaryParticlesDecay/PolarMeasure.lean`](src/PMElementaryParticlesDecay/PolarMeasure.lean).
-
-For a more English background, it is helpful to clone the following older draft repositories and place them where the AI can access them.
-https://github.com/meta-r0ze/Persistence-Mechanics
-https://github.com/meta-r0ze/PM_Quantum_Vacuum_I
-https://github.com/meta-r0ze/PM_Quantum_Vacuum_II
-https://github.com/meta-r0ze/PM_Quantum_Vacuum_III
-https://github.com/meta-r0ze/PM_Quantum_Vacuum_IV
-https://github.com/meta-r0ze/PM_Quantum_Vacuum_V
-https://github.com/meta-r0ze/PM_Quantum_Vacuum_VI
