@@ -1,6 +1,7 @@
 import PMAction.RestExecution
 import PMAction.ReferenceDetuning
 import PMAction.LocalUnitary
+import PMAction.AlignedRestPhase
 
 /-!
 # The record's Protocol at rest, from the reference-detuning Hamiltonian
@@ -182,8 +183,9 @@ theorem rest_record_six_pillars (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < �
 /-! ## The record's substrate state
 
 The state is the clock and the occupied amplitude `(n, psi) : ℕ × (Sites → ℂ)`, starting at
-`(0, restMode d)`. One tick advances the clock and turns the mode by its eigenphase `theta`
-(`RestExecution.mode_phase_advance`): `psi -> exp(-i theta) psi`. The reading takes the reserve
+`(0, restMode d)`. One tick advances the clock and applies the full update
+`restUpdate d tau = exp(-i tau Hw d 0)`; on the mode it is the phase `exp(-i E tau)`
+(`restUpdate_mode`), so the eigenphase per tick is `theta = E tau`. The reading takes the reserve
 from the clock and the feedback from the amplitude norm, relative to the start. The norm is
 conserved (`nsq_phase`), so the feedback reads `1` at every tick: Governor is read from the
 amplitude itself (`restRecord`, `restRecord_six_pillars`). -/
@@ -216,21 +218,36 @@ theorem nsq_restMode_pos (d : ℝ) : 0 < nsq (restMode d) := by
   simp only [h2, Complex.normSq_one] at h
   linarith
 
+/-- The full one-tick update of duration `tau` on the actual rest Hamiltonian. -/
+def restUpdate (d τ : ℝ) : Matrix Sites Sites ℂ :=
+  NormedSpace.exp ((-Complex.I * (τ : ℂ)) • ReferenceDetuning.Hw d 0)
+
+/-- **On the occupied mode the full update is its phase** `exp(-i E tau)`
+(`AlignedRestPhase.exponential_eigenvector`). -/
+theorem restUpdate_mode (d τ : ℝ) :
+    restUpdate d τ *ᵥ restMode d =
+      Complex.exp (((-(restEnergy d * τ) : ℝ) : ℂ) * Complex.I) • restMode d := by
+  rw [restUpdate, AlignedRestPhase.exponential_eigenvector _ _ _ _ (rest_mode d)]
+  congr 2
+  push_cast
+  ring
+
 /-- The occupied amplitude after `t` ticks. -/
-def restAmplitude (d θ : ℝ) (t : ℕ) : Sites → ℂ :=
-  Complex.exp (((-θ * t : ℝ) : ℂ) * Complex.I) • restMode d
+def restAmplitude (d τ : ℝ) (t : ℕ) : Sites → ℂ :=
+  Complex.exp (((-(restEnergy d * τ * t)) : ℝ) * Complex.I) • restMode d
 
-/-- One tick: the clock advances, the mode turns by `theta`. -/
-def recordTick (θ : ℝ) (s : ℕ × (Sites → ℂ)) : ℕ × (Sites → ℂ) :=
-  (s.1 + 1, Complex.exp (((-θ : ℝ) : ℂ) * Complex.I) • s.2)
+/-- One tick: the clock advances and the full update acts on the amplitude. -/
+def recordTick (d τ : ℝ) (s : ℕ × (Sites → ℂ)) : ℕ × (Sites → ℂ) :=
+  (s.1 + 1, restUpdate d τ *ᵥ s.2)
 
-theorem recordTick_iterate (d θ : ℝ) (t : ℕ) :
-    (recordTick θ)^[t] (0, restMode d) = (t, restAmplitude d θ t) := by
+theorem recordTick_iterate (d τ : ℝ) (t : ℕ) :
+    (recordTick d τ)^[t] (0, restMode d) = (t, restAmplitude d τ t) := by
   induction t with
   | zero => simp [restAmplitude]
   | succ k ih =>
     rw [Function.iterate_succ_apply', ih]
-    simp only [recordTick, restAmplitude, smul_smul, ← Complex.exp_add, Nat.cast_succ]
+    simp only [recordTick, restAmplitude, Matrix.mulVec_smul, restUpdate_mode, smul_smul,
+      ← Complex.exp_add, Nat.cast_succ]
     congr 3
     push_cast
     ring
@@ -239,23 +256,27 @@ theorem recordTick_iterate (d θ : ℝ) (t : ℕ) :
 def recordRead (d θ : ℝ) (s : ℕ × (Sites → ℂ)) : State ℝ :=
   ⟨(s.1 : ℝ) * (Real.pi - θ), 0, θ, nsq s.2 / nsq (restMode d)⟩
 
-/-- **The record at rest on its substrate state** (clock and occupied amplitude). -/
-def restRecord (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :
+/-- **The record at rest on its substrate state**: clock and occupied amplitude under the full
+update of duration `tau`; the eigenphase per tick is `theta = E tau`, `E = sqrt(d^2 + 1)`. -/
+def restRecord (d : ℝ) (hd : d ≠ 0) (τ : ℝ) (hτ : 0 < τ) :
     AdmittedExecution ℝ UnitaryProtocol where
   Sub := ℕ × (Sites → ℂ)
-  tick := recordTick θ
+  tick := recordTick d τ
   start := (0, restMode d)
-  read := recordRead d θ
-  model := RestExecution.model (actualRestProtocol d hd) θ hθ
+  read := recordRead d (restEnergy d * τ)
+  model := RestExecution.model (actualRestProtocol d hd) (restEnergy d * τ)
+    (mul_pos (restEnergy_pos d) hτ)
   reads_trace := by
     intro t
     rw [recordTick_iterate]
     simp only [recordRead, restAmplitude, nsq_phase, div_self (nsq_restMode_pos d).ne']
     rfl
 
-theorem restRecord_six_pillars (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) :
-    let m := (restRecord d hd θ hθ).model
+/-- **The record at rest has all six pillars** when its eigenphase per tick is at most `pi`. -/
+theorem restRecord_six_pillars (d : ℝ) (hd : d ≠ 0) (τ : ℝ) (hτ : 0 < τ)
+    (hπ : restEnergy d * τ ≤ Real.pi) :
+    let m := (restRecord d hd τ hτ).model
     Capacity m ∧ Margin m ∧ Map m ∧ Protocol m ∧ Toll m ∧ Governor m :=
-  (restRecord d hd θ hθ).six_pillars (rest_record_persists d hd θ hθ hπ)
+  (restRecord d hd τ hτ).six_pillars (rest_record_persists d hd _ _ hπ)
 
 end PMAction.RestProtocol
