@@ -3,6 +3,9 @@ import PMElementaryParticlesDecay.DecayPremises
 import PMElementaryParticlesDecay.MuonRate
 import PMElementaryParticlesDecay.MassiveWidth
 import PMElementaryParticles.PhysicalUnits
+import PMElementaryParticlesDecay.RadiativeFactor
+import PMConstants.ElectroweakBounds
+import PMAction.RunningCoefficients
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
@@ -22,19 +25,13 @@ registry (`DecayPremises`) lists, each with its premises:
 `treeLifetimeSeconds = electronTime / width` reads it in seconds with the measured `m_e` and `hbar c`
 (a unit conversion, not an input of the width): `2.18775-2.18776 us`, `0.42%` below MuLan.
 
-**The one-loop radiative factor.** `radiativeFactor = 1 - (alpha/2pi)(pi^2 - 25/4)` with the
-canonical `alpha` (`PMConstants.Values.alpha`). The number `pi^2 - 25/4` is `int_0^1 F1` over the
-neutrino-pair mass (`RadiativeFactor`); the substrate's one-loop integrand is the continuum's up to
-`O(a^2)` (`PMAction.SpinorVertex`, `LeadingLog`, `FiniteKernel`), and
-`tools/radiative_f1_from_integrands.py` rebuilds `F1(y)` from those integrands alone (vertex,
-self-energies and real photon, photon-mass regulator) to `5e-4` at `y = 0.05, 0.3, 0.7`. The Lean
-proof of `int F1 = pi^2 - 25/4` is still open (decay TODO, step c).
-`muonLifetimeSeconds = treeLifetimeSeconds / radiativeFactor = 2.196987-2.196997 us`
-(`muonLifetimeSeconds_bounds`), against MuLan `2.1969811(22) us` (+5 sigma). Not included: the
-terms beyond one loop with `alpha` at zero momentum. Those are the photon's running to the muon mass
-in the one-loop term (about `-3.5e-5` on the width), the two-loop `6.743 (alpha/pi)^2` (about
-`+3.6e-5`), and the W propagator `(3/5) m^2/M_W^2` (`+1.0e-6`). Net about `+5e-6` on the width,
-`-0.011 ns` on the lifetime: with Standard Model inputs the same chain gives `2.196982 us`.
+**The radiative and W factors** (section below). `H1 = -(1/2) int F1`, and `int F1 = pi^2 - 25/4`
+is proved (`RadiativeFactor.F1_integral`). The substrate's one-loop integrand is the continuum's up
+to `O(a^2)` (`PMAction.SpinorVertex`, `LeadingLog`, `FiniteKernel`), and
+`tools/radiative_f1_from_integrands.py` rebuilds `F1(y)` from those integrands alone to `5e-4`.
+The coupling's running coefficient comes from `PMAction.RunningCoefficients`; the scheme constant,
+the two-loop number and the `3/5` of the W propagator are supplied.
+`muonLifetimeSeconds = 2.196977-2.196987 us` (`muonLifetimeSeconds_bounds`), MuLan `2.1969811(22) us`.
 -/
 
 noncomputable section
@@ -192,48 +189,201 @@ theorem treeLifetimeSeconds_bounds :
           mul_lt_mul'' hXhi he.2 hXpos.le (lt_trans (by norm_num) he.1).le
       _ < (2.187761e-6 : ℝ) := by norm_num
 
-/-- **The one-loop radiative factor** `1 - (alpha/2pi)(pi^2 - 25/4)`, canonical `alpha`. -/
-def radiativeFactor : ℝ :=
-  1 - PMConstants.Values.alpha / (2 * Real.pi) * (Real.pi ^ 2 - 25 / 4)
+/-! ## The radiative factor and the W propagator
 
-theorem radiativeFactor_bounds :
-    (0.9957961562 : ℝ) < radiativeFactor ∧ radiativeFactor < 0.9957961563 := by
+`Gamma = Gamma_tree * q * w`, in the form of van Ritbergen-Stuart:
+`q = 1 + H1 (alpha_r/pi) + H2 (alpha_r/pi)^2`, with the coupling read at the muon mass,
+`1/alpha_r = 1/alpha + (b/2pi) ln(m_mu/m_e) + 1/(6 pi)`, and `w = 1 + (3/5) m_mu^2/M_W^2`.
+
+* `H1 = 25/8 - pi^2/2 = -(1/2) int F1` (`one_loop_coefficient`, from `RadiativeFactor.F1_integral`).
+* `b = bContent 0 2 0 = -4/3`: one charged Dirac lepton (two Weyl) in `PMAction.RunningCoefficients`
+  (`running_coefficient`: `b/2pi = -2/(3 pi)`).
+* `1/(6 pi)` (the scheme constant of `alpha_r`) and `H2 = 6.743` (the two-loop number) are supplied
+  (van Ritbergen-Stuart hep-ph/9904240; `DecayPremises.Factor.radiative`, model).
+* `M_W` is the E8 W mass (`PMConstants.ElectroweakBounds.w_squared_bounds`); `3/5` is the first term
+  of the W propagator in the contact (supplied, `DecayPremises.Factor.wPropagator`).
+
+Result: `2.196977-2.196987 us` (`muonLifetimeSeconds_bounds`) against MuLan `2.1969811(22) us`. The
+window is set by the tree factors (G_F and the muon row), not by the radiative factor.
+-/
+
+theorem one_loop_coefficient :
+    (25 / 8 - Real.pi ^ 2 / 2 : ℝ) = -(1 / 2) * ∫ y in (0 : ℝ)..1, RadiativeFactor.F1 y := by
+  rw [RadiativeFactor.F1_integral]; ring
+
+theorem running_coefficient :
+    ((PMAction.RunningCoefficients.bContent 0 2 0 : ℚ) : ℝ) / (2 * Real.pi) = -(2 / (3 * Real.pi)) := by
+  rw [PMAction.RunningCoefficients.bContent_formula]
+  have hp : Real.pi ≠ 0 := Real.pi_ne_zero
+  push_cast
+  field_simp
+  ring
+
+theorem log_muon_bounds :
+    (5.331 : ℝ) < Real.log PMFermionConstants.RowTemplate.muon ∧
+      Real.log PMFermionConstants.RowTemplate.muon < 5.332 := by
+  have hm := PMFermionConstants.RowTemplate.muon_value
+  have hmpos : (0 : ℝ) < PMFermionConstants.RowTemplate.muon := by linarith [hm.1]
+  have e1 : (2.7182818283 : ℝ) < Real.exp 1 := Real.exp_one_gt_d9
+  have e2 : Real.exp 1 < (2.7182818286 : ℝ) := Real.exp_one_lt_d9
+  have hb1 := Real.exp_bound (x := 0.331) (by rw [abs_of_pos (by norm_num)]; norm_num)
+    (n := 5) (by norm_num)
+  have hb2 := Real.exp_bound (x := 0.332) (by rw [abs_of_pos (by norm_num)]; norm_num)
+    (n := 5) (by norm_num)
+  rw [abs_le] at hb1 hb2
+  have hx1 : Real.exp 0.331 ≤ 1.3925 := by
+    have h := hb1.2
+    generalize Real.exp 0.331 = E at h ⊢
+    norm_num [Finset.sum_range_succ, Nat.factorial] at h
+    linarith
+  have hx2 : 1.3937 ≤ Real.exp 0.332 := by
+    have h := hb2.1
+    generalize Real.exp 0.332 = E at h ⊢
+    norm_num [Finset.sum_range_succ, Nat.factorial] at h
+    linarith
+  have s1 : Real.exp 5.331 = Real.exp 1 ^ 5 * Real.exp 0.331 := by
+    rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+  have s2 : Real.exp 5.332 = Real.exp 1 ^ 5 * Real.exp 0.332 := by
+    rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+  have p1 : Real.exp 1 ^ 5 < (2.7182818286 : ℝ) ^ 5 :=
+    pow_lt_pow_left₀ e2 (Real.exp_pos 1).le (by norm_num)
+  have p2 : (2.7182818283 : ℝ) ^ 5 < Real.exp 1 ^ 5 :=
+    pow_lt_pow_left₀ e1 (by norm_num) (by norm_num)
+  constructor
+  · rw [Real.lt_log_iff_exp_lt hmpos, s1]
+    have := mul_lt_mul p1 hx1 (Real.exp_pos _) (by norm_num)
+    have h' : (2.7182818286 : ℝ) ^ 5 * 1.3925 < 206.7682722 := by norm_num
+    linarith [hm.1]
+  · rw [Real.log_lt_iff_lt_exp hmpos, s2]
+    have := mul_lt_mul p2 hx2 (by norm_num) (by positivity)
+    have h' : (206.7682723 : ℝ) < (2.7182818283 : ℝ) ^ 5 * 1.3937 := by norm_num
+    linarith [hm.2]
+
+/-- `1/alpha_r`, the coupling read at the muon mass. -/
+def runningAlphaInv : ℝ :=
+  1 / PMConstants.Values.alpha +
+    ((PMAction.RunningCoefficients.bContent 0 2 0 : ℚ) : ℝ) / (2 * Real.pi) *
+      Real.log PMFermionConstants.RowTemplate.muon + 1 / (6 * Real.pi)
+
+/-- `alpha_r/pi`. -/
+def aPi : ℝ := 1 / (Real.pi * runningAlphaInv)
+
+/-- The two-loop number `H2` (supplied). -/
+def twoLoop : ℝ := 6.743
+
+/-- **The radiative factor** `1 + H1 (alpha_r/pi) + H2 (alpha_r/pi)^2`. -/
+def radiativeFactor : ℝ := 1 + (25 / 8 - Real.pi ^ 2 / 2) * aPi + twoLoop * aPi ^ 2
+
+/-- **The W propagator factor** `1 + (3/5) m_mu^2/M_W^2`, E8 `M_W`. -/
+def wFactor : ℝ :=
+  1 + 3 / 5 * (PMFermionConstants.RowTemplate.muon * PMConstants.ElectroweakBounds.electronGeV) ^ 2 /
+    PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling PMConstants.ElectroweakBounds.electronGeV
+
+theorem runningAlphaInv_bounds : (135.9575 : ℝ) < runningAlphaInv ∧ runningAlphaInv < 135.9578 := by
   have ha1 : (0.007297352562 : ℝ) < PMConstants.Values.alpha := PMConstants.Values.alpha_bounds.1
   have ha2 : PMConstants.Values.alpha < (0.007297352563 : ℝ) := PMConstants.Values.alpha_bounds.2
   have hp1 : (3.14159265358979 : ℝ) < Real.pi := by linarith [Real.pi_gt_d20]
   have hp2 : Real.pi < (3.14159265358980 : ℝ) := by linarith [Real.pi_lt_d20]
-  have hppos : (0 : ℝ) < Real.pi := Real.pi_pos
-  have hP1 : (3.14159265358979 : ℝ) ^ 2 - 25 / 4 < Real.pi ^ 2 - 25 / 4 := by nlinarith
-  have hP2 : Real.pi ^ 2 - 25 / 4 < (3.14159265358980 : ℝ) ^ 2 - 25 / 4 := by nlinarith
-  have hlo : (0.007297352562 : ℝ) * ((3.14159265358979 : ℝ) ^ 2 - 25 / 4) <
-      PMConstants.Values.alpha * (Real.pi ^ 2 - 25 / 4) :=
-    mul_lt_mul'' ha1 hP1 (by norm_num) (by norm_num)
-  have hhi : PMConstants.Values.alpha * (Real.pi ^ 2 - 25 / 4) <
-      (0.007297352563 : ℝ) * ((3.14159265358980 : ℝ) ^ 2 - 25 / 4) :=
-    mul_lt_mul'' ha2 hP2 (by linarith) (by nlinarith)
-  have e : PMConstants.Values.alpha / (2 * Real.pi) * (Real.pi ^ 2 - 25 / 4) =
-      PMConstants.Values.alpha * (Real.pi ^ 2 - 25 / 4) / (2 * Real.pi) := by ring
-  have h2p : (0 : ℝ) < 2 * Real.pi := by positivity
-  norm_num at hlo hhi
-  have t1 : (0.0042038437 : ℝ) < PMConstants.Values.alpha / (2 * Real.pi) * (Real.pi ^ 2 - 25 / 4) := by
-    rw [e, lt_div_iff₀ h2p]; nlinarith
-  have t2 : PMConstants.Values.alpha / (2 * Real.pi) * (Real.pi ^ 2 - 25 / 4) < (0.0042038438 : ℝ) := by
-    rw [e, div_lt_iff₀ h2p]; nlinarith
-  unfold radiativeFactor
+  have hL := log_muon_bounds
+  have hapos : (0 : ℝ) < PMConstants.Values.alpha := by linarith
+  have hi1 : (137.035999 : ℝ) < 1 / PMConstants.Values.alpha := by
+    rw [lt_div_iff₀ hapos]; nlinarith
+  have hi2 : 1 / PMConstants.Values.alpha < (137.036 : ℝ) := by
+    rw [div_lt_iff₀ hapos]; nlinarith
+  have hp : (0 : ℝ) < Real.pi := Real.pi_pos
+  have c1 : (0.21220659 : ℝ) < 2 / (3 * Real.pi) := by rw [lt_div_iff₀ (by positivity)]; nlinarith
+  have c2 : 2 / (3 * Real.pi) < (0.212206591 : ℝ) := by rw [div_lt_iff₀ (by positivity)]; nlinarith
+  have d1 : (0.0530516 : ℝ) < 1 / (6 * Real.pi) := by rw [lt_div_iff₀ (by positivity)]; nlinarith
+  have d2 : 1 / (6 * Real.pi) < (0.0530517 : ℝ) := by rw [div_lt_iff₀ (by positivity)]; nlinarith
+  have hr : runningAlphaInv = 1 / PMConstants.Values.alpha -
+      2 / (3 * Real.pi) * Real.log PMFermionConstants.RowTemplate.muon + 1 / (6 * Real.pi) := by
+    unfold runningAlphaInv; rw [running_coefficient]; ring
+  have m1 : 2 / (3 * Real.pi) * Real.log PMFermionConstants.RowTemplate.muon < 0.212206591 * 5.332 :=
+    mul_lt_mul'' c2 hL.2 (by positivity) (by linarith [hL.1])
+  have m2 : (0.21220659 : ℝ) * 5.331 < 2 / (3 * Real.pi) * Real.log PMFermionConstants.RowTemplate.muon :=
+    mul_lt_mul'' c1 hL.1 (by norm_num) (by norm_num)
+  rw [hr]
   constructor <;> linarith
 
-/-- **The muon lifetime with the one-loop radiative factor.** -/
-def muonLifetimeSeconds : ℝ := treeLifetimeSeconds / radiativeFactor
+theorem aPi_bounds : (0.0023412403 : ℝ) < aPi ∧ aPi < 0.0023412456 := by
+  have hX := runningAlphaInv_bounds
+  have hp1 : (3.14159265358979 : ℝ) < Real.pi := by linarith [Real.pi_gt_d20]
+  have hp2 : Real.pi < (3.14159265358980 : ℝ) := by linarith [Real.pi_lt_d20]
+  have hXpos : (0 : ℝ) < runningAlphaInv := by linarith [hX.1]
+  have hP1 : (3.14159265358979 : ℝ) * 135.9575 < Real.pi * runningAlphaInv :=
+    mul_lt_mul'' hp1 hX.1 (by norm_num) (by norm_num)
+  have hP2 : Real.pi * runningAlphaInv < (3.14159265358980 : ℝ) * 135.9578 :=
+    mul_lt_mul'' hp2 hX.2 (Real.pi_pos.le) hXpos.le
+  have hPpos : (0 : ℝ) < Real.pi * runningAlphaInv := by linarith
+  unfold aPi
+  constructor
+  · rw [lt_div_iff₀ hPpos]; nlinarith
+  · rw [div_lt_iff₀ hPpos]; nlinarith
 
-/-- `2.196987-2.196997 us`, against MuLan `2.1969811(22) us`. -/
+theorem radiativeFactor_bounds :
+    (0.99579976 : ℝ) < radiativeFactor ∧ radiativeFactor < 0.99579979 := by
+  have hx := aPi_bounds
+  have hp1 : (3.14159265358979 : ℝ) < Real.pi := by linarith [Real.pi_gt_d20]
+  have hp2 : Real.pi < (3.14159265358980 : ℝ) := by linarith [Real.pi_lt_d20]
+  have hH1 : (-1.8098022006 : ℝ) < 25 / 8 - Real.pi ^ 2 / 2 := by nlinarith
+  have hH2 : 25 / 8 - Real.pi ^ 2 / 2 < (-1.8098022005 : ℝ) := by nlinarith
+  have hxpos : (0 : ℝ) < aPi := by linarith [hx.1]
+  -- H1 * x between the corner products
+  have l1 : (-1.8098022006 : ℝ) * 0.0023412456 < (25 / 8 - Real.pi ^ 2 / 2) * aPi := by
+    nlinarith [mul_lt_mul_of_pos_right hH1 hxpos]
+  have l2 : (25 / 8 - Real.pi ^ 2 / 2) * aPi < (-1.8098022005 : ℝ) * 0.0023412403 := by
+    nlinarith [mul_lt_mul_of_pos_right hH2 hxpos]
+  have s1 : (0.0023412403 : ℝ) ^ 2 < aPi ^ 2 := pow_lt_pow_left₀ hx.1 (by norm_num) (by norm_num)
+  have s2 : aPi ^ 2 < (0.0023412456 : ℝ) ^ 2 := pow_lt_pow_left₀ hx.2 hxpos.le (by norm_num)
+  unfold radiativeFactor twoLoop
+  constructor <;> linarith
+
+theorem wFactor_bounds : (1.000001074 : ℝ) < wFactor ∧ wFactor < 1.000001075 := by
+  have hm := PMFermionConstants.RowTemplate.muon_value
+  have hW := PMConstants.ElectroweakBounds.w_squared_bounds
+  have he : PMConstants.ElectroweakBounds.electronGeV = 0.00051099895069 := by
+    rw [PMConstants.ElectroweakBounds.electronGeV, PMSubstrate.SIUnits.electronMassGeV_eq,
+      ← PMSubstrate.SIUnits.electronMassMeVRat_cast]
+    norm_num [PMSubstrate.SIUnits.electronMassMeVRat]
+  have hWpos : (0 : ℝ) <
+      PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling PMConstants.ElectroweakBounds.electronGeV := by
+    linarith [hW.1, (by norm_num : (0 : ℝ) < 78.96 ^ 2)]
+  have hmpos : (0 : ℝ) < PMFermionConstants.RowTemplate.muon := by linarith [hm.1]
+  have q1 : ((206.7682722 : ℝ) * 0.00051099895069) ^ 2 <
+      (PMFermionConstants.RowTemplate.muon * 0.00051099895069) ^ 2 :=
+    pow_lt_pow_left₀ (by nlinarith) (by norm_num) (by norm_num)
+  have q2 : (PMFermionConstants.RowTemplate.muon * 0.00051099895069) ^ 2 <
+      ((206.7682723 : ℝ) * 0.00051099895069) ^ 2 :=
+    pow_lt_pow_left₀ (by nlinarith) (by positivity) (by norm_num)
+  unfold wFactor
+  rw [he] at hW hWpos ⊢
+  set W := PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling 0.00051099895069
+  set M := (PMFermionConstants.RowTemplate.muon * 0.00051099895069) ^ 2
+  constructor
+  · have : (1.074e-6 : ℝ) * W < 3 / 5 * M := by nlinarith [hW.2]
+    have h2 : (1.074e-6 : ℝ) < 3 / 5 * M / W := by rw [lt_div_iff₀ hWpos]; linarith
+    linarith
+  · have : 3 / 5 * M < (1.075e-6 : ℝ) * W := by nlinarith [hW.1]
+    have h2 : 3 / 5 * M / W < (1.075e-6 : ℝ) := by rw [div_lt_iff₀ hWpos]; linarith
+    linarith
+
+/-- **The muon lifetime**: tree width times the radiative factor and the W propagator factor. -/
+def muonLifetimeSeconds : ℝ := treeLifetimeSeconds / (radiativeFactor * wFactor)
+
+/-- `2.196977-2.196987 us`, against MuLan `2.1969811(22) us`. -/
 theorem muonLifetimeSeconds_bounds :
-    (2.196987e-6 : ℝ) < muonLifetimeSeconds ∧ muonLifetimeSeconds < 2.196997e-6 := by
+    (2.196977e-6 : ℝ) < muonLifetimeSeconds ∧ muonLifetimeSeconds < 2.196987e-6 := by
   obtain ⟨hq1, hq2⟩ := radiativeFactor_bounds
+  obtain ⟨hw1, hw2⟩ := wFactor_bounds
   obtain ⟨ht1, ht2⟩ := treeLifetimeSeconds_bounds
-  have hq : (0 : ℝ) < radiativeFactor := by linarith
+  have hqw1 : (0.99579976 : ℝ) * 1.000001074 < radiativeFactor * wFactor :=
+    mul_lt_mul'' hq1 hw1 (by norm_num) (by norm_num)
+  have hqw2 : radiativeFactor * wFactor < (0.99579979 : ℝ) * 1.000001075 :=
+    mul_lt_mul'' hq2 hw2 (by linarith) (by linarith)
+  have hpos : (0 : ℝ) < radiativeFactor * wFactor := by linarith
   unfold muonLifetimeSeconds
   constructor
-  · rw [lt_div_iff₀ hq]; nlinarith
-  · rw [div_lt_iff₀ hq]; nlinarith
+  · rw [lt_div_iff₀ hpos]; nlinarith
+  · rw [div_lt_iff₀ hpos]; nlinarith
 
 end PMElementaryParticlesDecay.MuonDecay
