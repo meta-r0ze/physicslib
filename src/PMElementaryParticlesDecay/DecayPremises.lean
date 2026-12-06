@@ -20,7 +20,7 @@ or the factor is dropped. The `model` premises form the decay work list (`workLi
 | threshold | Margin | nearest cheaper final derived; all-final threshold open |
 | charged-current only | Governor | named premise (`SectorStability.ChargedCurrentOnly`) |
 | lepton number | Map | label filter; vertex conservation open |
-| radiative (QED) factor | Toll | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`), F1 form cited and checked; H2 and the scheme constant supplied |
+| radiative (QED) factor | Toll | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`), F1 form cited and checked; H2 electron loops checked from the integrand, photonic part supplied |
 | running coupling at the parent mass | Map | coefficient from `PMAction.RunningCoefficients` (`MuonDecay.running_coefficient`) |
 | W propagator | C (link) | `MuonDecay.wFactor`: E8 M_W, the 3/5 supplied |
 | tau hadronic channel | B (colour) | parton count from E8; strong dressing supplied |
@@ -81,8 +81,10 @@ def premisesOf : Factor → List Premise
       "Jezabek-Kuhn hep-ph/9707321 eq. 1.66 (evaluation of a defined loop integral); rebuilt from the vertex, self-energy and real-photon integrands to 5e-4 (tools/radiative_f1_from_integrands.py); Lean form open"⟩,
     ⟨"the substrate's one-loop integrand is the continuum's", model,
       "bulk derived: SpinorVertex.ward_gap, propagator_ward; LeadingLog.leading_log; FiniteKernel.shell_finite (gap 4 (a mu)^2 ln(M/mu)). Open: continuum tail and the outer zone a^2|k|^2 > 6 (no doublers)"⟩,
-    ⟨"two-loop number H2 = 6.743 and the alpha_r scheme constant 1/(6 pi)", model,
-      "van Ritbergen-Stuart hep-ph/9904240 (Standard Model, supplied); in MuonDecay.radiativeFactor"⟩]
+    ⟨"two-loop electron loops H2e = 3.22034 (alpha_r = alpha_MSbar(m_mu))", mathematics,
+      "van Ritbergen-Stuart hep-ph/9812323 eq. 9; rebuilt from the substrate one-loop integrand with a massive photon and the electron-loop spectral density: 3.22016 as m_e -> 0 (tools/radiative_h2_electron_loop.py); this also fixes the alpha_r scheme (no 1/(6 pi))"⟩,
+    ⟨"two-loop photonic 3.55877 and muon loop -0.03649", model,
+      "van Ritbergen-Stuart hep-ph/9812323 (Standard Model, supplied); in MuonDecay.twoLoop = 6.743"⟩]
  | .runningCoupling =>
    [⟨"alpha_r^-1 = alpha^-1 + (b/2 pi) ln(m/m_e), b = -4/3", upstream,
       "PMAction.RunningCoefficients.bContent 0 2 0 (one charged Dirac lepton); MuonDecay.running_coefficient"⟩]

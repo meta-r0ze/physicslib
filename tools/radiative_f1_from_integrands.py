@@ -62,7 +62,7 @@ def virtual(Y, lam):
     vert = np.sum(W*2*((-np.log(Dl))*S0 - Nval/(2*Dl))) + (-2)*S0
     mp.mp.dps = 20
     Smu = mp.quad(lambda x: 2*(1-x)*mp.log(x**2+(1-x)*l2) + 2*(1-x)
-                  + 2*(2*(1-x)-4)*(x**2-x)/(x**2+(1-x)*l2), [0, lam, 10*lam, 0.01, 1])
+                  + 2*(2*(1-x)-4)*(x**2-x)/(x**2+(1-x)*l2), sorted(set([0.0, 1.0] + [p for p in (lam, 10*lam, 0.01) if 0 < p < 1])))
     Se = np.log(l2) + 0.5
     return (vert + 0.5*(float(Smu)+Se)*S0)/S0
 
