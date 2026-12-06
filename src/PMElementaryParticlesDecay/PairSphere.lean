@@ -6,7 +6,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # The pair tensor over the shell is the transported isotropic average
 
-The last link of the three-body factorization (PMElementaryParticles REVIEW, "Mathematical gap").
+The last link of the three-body factorization (PMElementaryParticles REVIEW (retired; git history), "Mathematical gap").
 `PairShell.shell_integral` writes the two-leg measure at fixed total momentum `P⃗ = b e₀` against the
 pair energy `E` with density `(sin ν/2)` in the rest-frame angles `(ν, φ)`; `PairTransport` uses an
 isotropic average of the rest pair, boosted. Here the continuum solid-angle integral is computed.

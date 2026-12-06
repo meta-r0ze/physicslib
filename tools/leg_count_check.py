@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Leg-count tests (PMAction REVIEW k/K; PMFlavor REVIEW node edges): leave/enter amplitude pairs against
+"""Leg-count tests (PMAction REVIEW (retired; git history) k/K; PMFlavor REVIEW (retired; git history) node edges): leave/enter amplitude pairs against
 |V_cb|/|V_ub|, and the same asymmetry on the wire light insertions against the charge-weight test."""
 import numpy as np, itertools
 from scipy.optimize import brentq

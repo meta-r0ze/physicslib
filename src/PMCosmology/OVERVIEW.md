@@ -80,7 +80,7 @@ persistence can rank anything.
   Selecting the closer number is not a resolution.
 - **Dark-ratio ambiguity.** `Scaling.darkRatio = 31/6`, but the draft also refers
   to a `25/6` count; which count (total vs inactive) is `Ω_DM/Ω_b` is unresolved
-  (see REVIEW).
+  (see REVIEW (retired; git history)).
 - **No expansion history, growth model, perturbation spectrum, metric, horizon or
   entropy normalization** is derived; those are model inputs (Part B).
 - **Neutrino factor-six** and any common-scale tower are excluded by the upstream

@@ -6,7 +6,7 @@ Wire (PMAction): M = diag(s, k, k) . (delta + cyc(1, 1, 1)) . diag(s, 1, 1).
   the other two need a reference-restoring process of amplitude k (PMAction.ReferenceClassHop).
 - Other wall kappa_O = (1, 1, 1): class-blind (PMAction.CarrierAdmittance.uniform_hop).
 - s = 1 is the bare wire; s scales the heavy label on both walls (the protocol weight w = s^2).
-- k/K is open (PMAction REVIEW): two legs give alpha/2, one leg alpha.
+- k/K is open (PMAction REVIEW (retired; git history)): two legs give alpha/2, one leg alpha.
 
 Prints:
 1. the cycle resonance delta^3 = -1 (PMAction.OtherWallStationary) and, for each cube root,

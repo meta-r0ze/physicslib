@@ -3,7 +3,7 @@ import PMKAutomaton.Machine.CarrierResponse
 /-!
 # The clock and event ledger: a factor costs its flags
 
-REVIEW B.4 noted that "four factor applications are not four primitive E8 events". In Persistence
+REVIEW (retired; git history) B.4 noted that "four factor applications are not four primitive E8 events". In Persistence
 Mechanics the priced event is a flag: a readout of change, repaired by `m` primitive events at
 the common toll (`CarrierResponse.repairCost`). So a factor application costs its expected
 flags, not one event:

@@ -148,7 +148,7 @@ Values as e8p reports them (`tools/e8p/e8p_output.txt`); a `σ` is a comparison,
 
 | decay | E8 model | comparison | status |
 |---|---:|---:|---|
-| n → p e ν̄ | 923.37–923.39 s (`NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds`: continuum route, E8 `G_F`, `|V_ud|²R = 32/33`, `g_A = 5/4`, `α`, `m_n − m_p`, leading Coulomb) | 878.4 ± 0.5 s (PDG 2024; +5.1%) | the electron's outer radiative correction (numerical, `tools/neutron_rc_certificate.py`) gives about 909 s; the rest is `g_A`'s electromagnetic matching (REVIEW) |
+| n → p e ν̄ | 923.37–923.39 s (`NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds`: continuum route, E8 `G_F`, `|V_ud|²R = 32/33`, `g_A = 5/4`, `α`, `m_n − m_p`, leading Coulomb) | 878.4 ± 0.5 s (PDG 2024; +5.1%) | the electron's outer radiative correction (numerical, `tools/neutron_rc_certificate.py`) gives about 909 s; the rest is `g_A`'s electromagnetic matching (REVIEW (retired; git history)) |
 | π⁺ → μ⁺ν | 2.61592–2.61602×10⁻⁸ s (`ChargedCurrentRate.pionMuLifetimeSeconds_bounds`: dressed `|V_ud|`, supplied `δ_π`) | 2.60362×10⁻⁸ s, the inclusive muonic partial (τ/BR); +0.47% | the residual is `f_π`: the measurement implies `130.58(13)` MeV against E8 `v/1890 = 130.275` (−0.24%) |
 | K⁺ → μ⁺ν(γ) | 1.99692–1.99700×10⁻⁸ s (`ChargedCurrentRate.kaonMuLifetimeSeconds_bounds`, e8p `kaon_muonic_partial_lifetime_s`) | 1.9478×10⁻⁸ s from τ/BR (+2.5%) | the residual is `f_K`: implied `156.6` MeV against E8 `v/1593 = 154.56` (−1.3%). e8p shows the lifetime for context alongside the scored K/π ratio, which shares its comparison inputs |
 | `Γ_K/Γ_π` | 1.309978–1.309980 (`kaonPionRatioRadiative_bounds`, with `(1+δ_K)/(1+δ_π)`) | 1.3367 ± 0.0032 (−2.0%) | `fK/fπ = 70/59` against FLAG `1.1934` |

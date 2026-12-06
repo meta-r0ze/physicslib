@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The confined carrier's ground mode in exact arithmetic (toward PMAction REVIEW A.1).
+"""The confined carrier's ground mode in exact arithmetic (toward PMAction REVIEW (retired; git history) A.1).
 
 H = I (x) H0 - sum_j N_j on the 3^3 cube (ConfinedCarrier, plain truncation) has entries in
 Q(i). The Krylov space of H from one spinor component on the centre site is 28-dimensional and

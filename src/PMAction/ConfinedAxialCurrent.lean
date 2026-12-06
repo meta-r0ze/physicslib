@@ -20,7 +20,7 @@ weak vertex is `u† J^μ P_L w` with `P_L = (1 − Γ)/2` (`native_current`). S
 cubes): the weak axial charge `⟨Σ_z⟩` is `0.826, 0.759, 0.717, 0.692` for `n = 3…6`, tending to about
 `0.65` (the MIT-bag value), while the slice current gives `0.22–0.40`. The pion source is the same
 operator (its divergence, through PCAC). The carrier's size, and so the value of `⟨Σ_z⟩`, is the
-carrier level and radius certificate (PMAction REVIEW) and PMHadrons' calculation.
+carrier level and radius certificate (PMAction REVIEW (retired; git history)) and PMHadrons' calculation.
 -/
 
 noncomputable section

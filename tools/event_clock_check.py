@@ -1,4 +1,4 @@
-"""Flip-to-crossing ratio, wall leakage, and the first-row deficit (EP REVIEW, PMAction extension).
+"""Flip-to-crossing ratio, wall leakage, and the first-row deficit (EP REVIEW (retired; git history), PMAction extension).
 
 Two-wall wire per WallSeesaw: components a, b (wall 1), c, d (wall 2); flips D1 = r diag(s, k, k)
 (reference wall) on a-b, D2 = r (delta + cyc) diag(s, 1, 1) (other wall) on c-d, crossing -y on b-c,

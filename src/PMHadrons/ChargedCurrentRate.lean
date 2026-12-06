@@ -21,7 +21,7 @@ Counting each factor once, the inclusive muonic width of a charged meson is
 This replaces the pion-channel factor `32/33` (`E8Margin.pionMargin`) and `DecayInstantiation`'s
 `sharedFactor`, which stood in for `|V_ud|²(1 + δ_π)` and fitted the pion by construction. In this
 convention the residuals are the emission counts behind `f_π` (`1890`) and `f_K` (`1593`):
-`tools/charged_current_normalization.py`, PMHadrons REVIEW.
+`tools/charged_current_normalization.py`, PMHadrons REVIEW (retired; git history).
 
 * `pionMuLifetimeSeconds_bounds`: `2.61592–2.61602 × 10⁻⁸ s` (measured `τ_π/BR(μν(γ)) = 2.60362`).
 * `kaonMuLifetimeSeconds_bounds`: `1.99692–1.99700 × 10⁻⁸ s` (measured `1.94777`).

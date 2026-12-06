@@ -10,7 +10,7 @@ the same class (`v`, `s` or `c`) in the two `D₄` factors, `8 × 8` per class. 
 so carriers are integer vectors: the vector class is `±2eᵢ`, the spinor classes are `(±1, ±1, ±1, ±1)`
 with an even (`s`) or odd (`c`) number of minus signs.
 
-Reading (EP REVIEW, protocol register): each wall of generation `g` is a glue class read through one
+Reading (EP REVIEW (retired; git history), protocol register): each wall of generation `g` is a glue class read through one
 factor. On wall T (class `g + 1`) the amplitude is the first factor's carrier and the protocol label
 is the second's; on wall F (class `g − 1`) the roles are exchanged. This module checks the finite facts
 the reading uses:

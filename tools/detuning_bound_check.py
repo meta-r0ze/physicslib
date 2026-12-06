@@ -5,7 +5,7 @@ Bare derived wire (s = 1, k = alpha/2; tools/protocol_readout_scan.py), any comp
 Result: m2/m3 never exceeds its resonance value sqrt(3/2) k = 0.00447; the maximum is at the
 cube roots delta^3 = -1. So no detuning reaches the larger ratios of the other protocols, and a
 protocol-dependent ratio of heavy to node coupling (s/k) is needed
-(EP REVIEW, heavy-label weight; EventRequirements.node_toll_raises_heavy).
+(EP REVIEW (retired; git history), heavy-label weight; EventRequirements.node_toll_raises_heavy).
 Also printed: the charged selector's eigenphases (ChargedInsertion, step 3pi/4) used as detuning
 phases, and, as a comparison only, the s/k factors the recorded ratios would need.
 """

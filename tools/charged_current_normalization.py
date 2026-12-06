@@ -1,4 +1,4 @@
-"""One charged-current normalization for the hadron rates (PMHadrons REVIEW, first item).
+"""One charged-current normalization for the hadron rates (PMHadrons REVIEW (retired; git history), first item).
 
 Convention, each factor once:
   Gamma(P -> mu nu (gamma)) = G_F^2 |V_eff|^2 f_P^2 m_P m_mu^2 (1 - m_mu^2/m_P^2)^2 / (8 pi) * (1 + delta_P)

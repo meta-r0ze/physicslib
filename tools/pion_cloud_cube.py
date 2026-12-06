@@ -12,7 +12,7 @@ Spin-flavour: three carriers in the common orbital span Sym^3(4) = N (4) + Delta
 splitting in the energy denominators. Degenerate limit: dg_A/g_A = -8c (double commutator = G on
 the full multiplet), Delta - N = 24 c2 from the self-energy -16 c2 sum G^2.
 
-Two premises for the pion's boundary (PMAction REVIEW A.3):
+Two premises for the pion's boundary (PMAction REVIEW (retired; git history) A.3):
   field confined:  pion modes = graph (Neumann, no link out) Laplacian on the cube sites;
   source confined: pion on the unbounded lattice at the same spacing (Brillouin-zone sum).
 

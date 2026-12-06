@@ -19,7 +19,7 @@ roles are not tuned to the numbers.
   register for mesons (`MesonMasses`, `StrangeCarrier`). The nucleon base counts the `Δ²`
   clock events of Margin's causal cone at unit price (`NucleonBase`). Toll is the emission
   boundary with weight `tollTerm`. Governor is per-slot persistence `χ/Δ` (`TollGovernor`).
-* **The carrier cube** (`PMAction` REVIEW A, Nov 2026): hard wall (no link out), three carriers in
+* **The carrier cube** (`PMAction` REVIEW (retired; git history) A, Nov 2026): hard wall (no link out), three carriers in
   one ground orbital, `Sym³(4) = N (4) + Δ (16)` at `3E₀`, colour singlet.
 
 ## Roles
@@ -279,7 +279,7 @@ for the Δ mass exists yet, so the N–Δ calibration stays a comparison.
 
 **Target corrected (Nov 2026).** The carrier computation gives the strong-interaction axial
 charge, so its target is lattice QCD's `1.246(28)`, not the measured `1.2754`, which carries a
-`1.4–2.6%` electromagnetic correction (PMHadrons REVIEW §0). E8's `5/4` sits on the lattice
+`1.4–2.6%` electromagnetic correction (PMHadrons REVIEW (retired; git history) §0). E8's `5/4` sits on the lattice
 value.
 
 **Boundary condition for the colour field (Nov 2026) — retracts the `1.27` above.** The

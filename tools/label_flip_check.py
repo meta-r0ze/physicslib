@@ -1,4 +1,4 @@
-"""Does the other wall's flip program disturb a protocol label? (EP REVIEW, Toll and register.)
+"""Does the other wall's flip program disturb a protocol label? (EP REVIEW (retired; git history), Toll and register.)
 
 In the register reading a wall's label is a carrier of the other wall's D4 factor. PMAction's flip
 program is class-blind: exp(i theta beta) on the odd sector and 1 on the even sector of every class of

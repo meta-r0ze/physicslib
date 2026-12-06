@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cheap tests of CKM sources on the derived wire (PMElementaryParticles REVIEW, Mixing).
+"""Cheap tests of CKM sources on the derived wire (PMElementaryParticles REVIEW (retired; git history), Mixing).
 Blocks: (1) one-parameter deformations fitted to |V_us|; (2) heavy-label weight placement, refit;
 (3) flip phase x light-class asymmetry fitted to |V_us|, |V_cb|; (4) k/K scan with weights refit."""
 

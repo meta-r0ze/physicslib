@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cheap structural tests for protocol-register candidates (PMAction REVIEW, Colour register).
+"""Cheap structural tests for protocol-register candidates (PMAction REVIEW (retired; git history), Colour register).
 T2: orbits of the reference stabilizer W(D3) (fixing +2e0) on each class's even labels.
 T5: root moves (b,c) -> (b+a,c+a) that keep a generation's two classes nontrivial."""
 import itertools, numpy as np

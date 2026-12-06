@@ -4,7 +4,7 @@ import PMAction.ClockLedger
 /-!
 # Admission of the coherent substrate dynamics
 
-REVIEW B.2 and B.5 come to one question: which local amplitude factors does the substrate
+REVIEW (retired; git history) B.2 and B.5 come to one question: which local amplitude factors does the substrate
 implement? The split update's factors are exponentials of native Hermitian generators
 (`SplitUpdate`, with an explicitly supplied observation). This file states the admission rule and checks the
 factors against it.
