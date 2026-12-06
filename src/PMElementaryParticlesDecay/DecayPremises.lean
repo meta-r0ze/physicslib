@@ -75,8 +75,9 @@ def premisesOf : Factor → List Premise
  | .leptonNumber =>
    [⟨"joint Q/B/L conservation at each vertex", model, "WalkCharge.wall_charge_iff; CatalogueSelection (EP TODO)"⟩]
  | .radiative =>
-   [⟨"one-loop integral int_0^1 F1 = pi^2 - 25/4 of the substrate's leading one-loop integrand", mathematics,
-      "Jezabek-Kuhn hep-ph/9707321 eq. 1.66 (evaluation of a defined integral); F1(y) rebuilt from the vertex, self-energy and real-photon integrands to 5e-4 (tools/radiative_f1_from_integrands.py); int F1 to 30 digits (tools/radiative_factorization_check.py); Lean proof open (TODO c)"⟩,
+   [⟨"int_0^1 F1 = pi^2 - 25/4", upstream, "proved: RadiativeFactor.F1_integral"⟩,
+    ⟨"F1(y) is the one-loop integral of the substrate's leading integrand", mathematics,
+      "Jezabek-Kuhn hep-ph/9707321 eq. 1.66 (evaluation of a defined loop integral); rebuilt from the vertex, self-energy and real-photon integrands to 5e-4 (tools/radiative_f1_from_integrands.py); Lean form open"⟩,
     ⟨"the substrate's one-loop integrand is the continuum's", model,
       "bulk derived: SpinorVertex.ward_gap, propagator_ward; LeadingLog.leading_log; FiniteKernel.shell_finite (gap 4 (a mu)^2 ln(M/mu)). Open: continuum tail and the outer zone a^2|k|^2 > 6 (no doublers)"⟩,
     ⟨"terms beyond one loop: alpha running to the muon mass, two-loop 6.743 (alpha/pi)^2, W propagator", model,

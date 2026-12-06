@@ -17,7 +17,7 @@ PM applied to the Vacuum
  * [Constants](src/PMConstants): The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
 
 PM applied to the E8 substrate action
- * [KAutomaton](src/PMKAutomaton): Reversible cellular automaton on the E8 substrate (has: OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
+ * [KAutomaton](src/PMKAutomaton): Each E8 node behaves like a reversible cellular automaton transferring information between nodes.(they can do: OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
  * [Fermion Constants](src/PMFermionConstants): Fermion-sector partition coefficients: Tier Ladder subsystems, rows and permanent v1/v2 records.
  * [Elementary Particles](src/PMElementaryParticles): Carrier catalogue, labels and generation geometry; stability and the mass-free decay machinery. The Tier Ladder lives in PMFermionConstants.
  * [Elementary Particle Decays](src/PMElementaryParticlesDecay): Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
