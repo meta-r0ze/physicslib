@@ -112,6 +112,19 @@ theorem colour_cone_inside_carried (shape : PMSubstrate.PersistencePremises.Caus
   rw [Finset.union_eq_left.2 (Finset.product_subset_product_left (Finset.subset_univ _)),
     Finset.card_product, Finset.card_univ, Fintype.card_fin, Localization.area_card, sigma_eq]
 
+/-- **A colour-blind direction is not a colour axis.** The reference has no colour response
+(`PMConstants.ReferenceStabilizer.colour_unbroken`), so the direction a closing branch holds (the
+reference's) is fixed by every colour swap. A colour axis is moved by some swap. So the held
+direction lies outside the D colour axes: c's line and area share no coordinate-event pair. -/
+theorem colour_fixed_not_axis (f : Fin 4 → Fin 5) (hf : Function.Injective f) (d0 : Fin 5)
+    (hfix : ∀ i j k : Fin 4, f k = d0 → f (Equiv.swap i j k) = d0) : d0 ∉ Set.range f := by
+  rintro ⟨k, rfl⟩
+  have hex : ∀ k : Fin 4, ∃ j : Fin 4, j ≠ k := by decide
+  obtain ⟨j, hj⟩ := hex k
+  have h := hfix k j k rfl
+  rw [Equiv.swap_apply_left] at h
+  exact hj (hf h)
+
 /-! ## Colour rows (down family)
 
 Switches from the lattice: s (placed index 0) has a closing branch in every packet, b (index 2)
@@ -143,8 +156,9 @@ packet (tier rule), so it holds both: the colour line `D Delta` where long branc
 The carried area is held once (`MassHop.held_return_counts`: a closing branch holds the whole
 configuration, so one valid return; b, with none, has `sigma`). [Reading: a closing branch is a
 held reading of the whole configuration.]
-[Reading: that direction is the one outside the D colour axes (`sigma = 1 + D`), so the line and
-the area share no coordinate-event pair.]
+That direction is the reference's, which no colour swap moves, so it is not a colour axis
+(`colour_fixed_not_axis`, from `PMConstants.ReferenceStabilizer.colour_unbroken`): the line and the
+area share no coordinate-event pair.
 So c holds `Delta^2 + D Delta`. Protocol: the template's `-D`; c's own coordination (four returns
 at tick 42, or one closing plus three at the refresh) saves 3 per packet, not 4. Open (FC TODO). -/
 

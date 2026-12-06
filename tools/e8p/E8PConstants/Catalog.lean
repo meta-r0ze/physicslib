@@ -652,7 +652,7 @@ def Key.caveat : Key → String
   | .vud => "undressed; compare vud_dressed"
   | .muonRatio => "canonical row (RowTemplate); about -2.3σ against CODATA"
   | .tauRatio => "canonical row (RowTemplate); about -1.8σ, residual open (FC TODO); not fitted"
-  | .bOverS | .cOverS | .bOverC => "colour rows compared only as ratios at one scale (ReadoutScale); c row uses two named readings (RowTemplate, FC TODO)"
+  | .bOverS | .cOverS | .bOverC => "colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)"
   | .fKMeV => "FLAG 2024 lattice ~3.8σ low; assigned fK formula"
   | .fPiMeV => "FLAG 2024 lattice agrees"
   | .tauLifetimeFs => "uses measured muon lifetime and B_e; 0.82 fs comparison uncertainty already combines 0.5 fs measurement and about 0.65 fs from B_e; partial-width ratio includes phase space (derived), W propagator (E8 M_W) and one-loop QED at each lepton scale (the same supplied leptonic running law at the tau scale)"
