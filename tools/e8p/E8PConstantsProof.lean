@@ -161,7 +161,7 @@ def value : Key → ℝ
   | .kaonFiniteLifetimeSeconds => PMHadrons.kaonFiniteLifetimeSeconds
   | .neutralPionFiniteLifetimeSeconds => PMHadrons.Values.neutralPionFiniteLifetimeSeconds
   | .bRes => PMConstants.residual PMConstants.Values.alpha
-  | .neutrinoFloor => PMConstants.Values.floorMass PMConstants.Values.alpha PMConstants.Values.meEV
+  | .neutrinoFloor => PMConstants.Values.floorMass PMConstants.Values.alpha PMSubstrate.SIUnits.electronMassEV
   | .rydbergEV => PMAtoms.rydbergEV
   | .bohrRadius => PMAtoms.bohrRadiusAngstrom
   | .shell4 => PMAtoms.shellCapacity 4

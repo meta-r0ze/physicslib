@@ -14,7 +14,7 @@ noncomputable section
 namespace PMElementaryParticles.NeutrinoContext
 open PMConstants FloorNeutrino
 
-def mRest : ℝ := Bulk.floorMass Values.alpha meEV
+def mRest : ℝ := Bulk.floorMass Values.alpha PMSubstrate.SIUnits.electronMassEV
 
 lemma sq_bounds : (0.009208 : ℝ) ^ 2 < mRest ^ 2 ∧ mRest ^ 2 < (0.009210 : ℝ) ^ 2 := by
   have hf := floor_bounds
