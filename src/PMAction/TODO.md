@@ -93,9 +93,11 @@ Plan:
    rest the two walls have equal drives and the exchange is the detuning (the mass): the rest record
    lies outside `PillarNecessity`'s class (it needs unequal drives), Protocol is present but not
    forced. Moving (k != 0) the walls' chiral drives are opposite (K(k) on opposite chirality), so a
-   moving massive record needs the exchange. Next: prove the k = 0 reduction (two zero modes,
-   equal energy, coupling from delta beta) in Lean, then the k != 0 drives, and use the moving record
-   as the instance that forces Protocol. Then the substrate
+   moving massive record needs the exchange. In Lean (`PMAction.WallDrives`): `rest_zero_modes` (one
+   zero mode per wall at rest, equal energy), `opposite_drives` (a momentum term anticommuting with
+   beta has opposite expectations on a vector and its beta partner), `partner_chirality`. Next: the
+   moving record as an `AdmittedExecution` whose drives are `+-<u, K u>` and whose exchange is the
+   detuning coupling; that instance forces Protocol and gives `WallInputs` its source. Then the substrate
    state (packet and wall amplitudes) in place of the tick count, and the lepton identification
    (rest packet, `MassHop.rest_on_time_steps`) in PMFermionConstants.
 3. Then the other rows, each as an instance or a transition between instances. Most items above
