@@ -33,9 +33,12 @@
 
 - **Cutoff remainder, outer zone.** `FiniteKernel.shell_finite` bounds the finite one-loop kernel in
   the ball `a^2|k|^2 <= 6`. Open: the continuum tail `|k| > M` (`pi^2 a^2/6` at the edge) and the
-  lattice's outer zone `a^2|k|^2 > 6` (a lower bound on `LeadingLog.symbol` away from the origin: the
-  photon kernel has no doublers; on the zone `Sum_r (1 - cos r.x) = 2 (12 + Sum c_i^2 - (Sum c_i)^2)`
-  with `c_i = cos x_i`, zero only at the origin). Both are `O(a^2)`.
+  lattice's outer zone `a^2|k|^2 > 6`: a lower bound on `LeadingLog.symbol` away from the origin,
+  with `Sum_r (1 - cos r.x) = 2 (12 + Sum c_i^2 - (Sum c_i)^2)`, `c_i = cos x_i` (checked
+  numerically). The zone must be D4's Brillouin zone (the 24-cell of the dual lattice), not the cube
+  `[-pi, pi]^4`: the sum vanishes at the cube's corners `(+-pi, +-pi, +-pi, +-pi)` (lattice-equivalent
+  to the origin), where `1/symbol^3` is not integrable. On the cube outside the ball and away from the
+  corners the sum is at least about `0.42`. Both remainders are `O(a^2)`.
 - **Polarization continuum matching.** Compare the normalized primitive-period response tensor
   (`PrimitivePolarization`) with the continuum shell through its transverse large-volume and regulator
   limits. Sharpen the lattice remainder bound enough to compare it with
