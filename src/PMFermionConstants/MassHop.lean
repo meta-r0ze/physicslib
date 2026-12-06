@@ -451,6 +451,21 @@ theorem charm_closing_is_time : ∀ c : Fin 3, ∀ p ∈ packets 0 (.inl (c, 0))
         direction r = some 0 ∧ clockReading r = 0 := by
   decide +kernel
 
+/-- **mu: the time branch is the odd one out.** mu's link reads all sigma directions (like c's).
+In every mu packet exactly one branch runs on a time orientation (`t+` or `t-`, the boundary
+wires, `RowTemplate.boundary_wires_are_time`) and three on the spatial lines; the time branch is
+long exactly when the spatial ones close. So a packet either closes on its three position wires and
+carries its boundary wire for a refresh, or closes on its boundary wire and carries the three
+position wires. Lattice fact for `BoundaryHolonomyOwnsPath` (FC TODO): which execution owns the
+closing path depends on the packet. -/
+theorem mu_time_branch_opposes_space : ∀ p ∈ packets 0 (leptonL 1),
+    ((hopsFrom 0 1 p).filter (fun r => direction r = some 0 ∨ direction r = some 1)).length = 1 ∧
+    ∀ r ∈ hopsFrom 0 1 p, ∀ r' ∈ hopsFrom 0 1 p,
+      (direction r = some 0 ∨ direction r = some 1) →
+      (direction r' = some 2 ∨ direction r' = some 3 ∨ direction r' = some 4) →
+      (42 ≤ bestReturn 0 p r ↔ bestReturn 0 p r' < 42) := by
+  decide +kernel
+
 /-- **The third-generation links read no direction.** Every root of tau's link and of b's (every
 colour) moves along all four spacetime axes at once, so no hop re-establishes an interaction
 direction. -/
