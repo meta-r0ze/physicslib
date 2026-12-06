@@ -50,7 +50,7 @@ Check the second vector before applying a root-stabilizer statement.
 | --- | --- | --- |
 | Ambient group | Root reflections act as lattice isometries | `ClockSymmetry.Weyl`, `weyl_norm` |
 | Clock-silent reflections | Reflection in a root that reads zero (22 roots) keeps every clock reading | `ClockSymmetry.reflection_preserves_clockReading`, `clock_silent_root_count` |
-| Ten aligned placements | Each is the certified placement moved by a word of silent reflections; all aligned and distinct | `ClockSymmetry.placementWords`, `moved_placements_aligned`, `moved_placements_distinct` |
+| Ten aligned placements | Each is the certified placement moved by a word of silent reflections; all aligned and distinct; no other aligned placement exists (all 960 aligned A3-chain + completing-root tuples have one of the ten internal D4s) | `ClockSymmetry.placementWords`, `moved_placements_aligned`, `moved_placements_distinct`, `aligned_placements_are_ten` |
 | G+ | Keep both D4 factors, fix `cu` | `Gplus`, `projector_sectors` |
 | G+- | Fix `cu` up to sign | `Gpm` |
 | Glue image | Identity and the spinor-key swap; clock key (0,1) fixed | `full_generation_image` |

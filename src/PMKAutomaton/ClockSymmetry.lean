@@ -574,4 +574,44 @@ theorem moved_placements_distinct :
       (placementWords.map fun w => internalOf (movedPlacement w)).Nodup := by
   decide +kernel
 
+
+/-! ## No other aligned placement
+
+`tools/clock_slice_alignment.py` searched every placement: an A3 chain `(a, b, c)` of slice roots
+in the clock-plane stabilizer A4 and a root `beta` completing it to a D4 at `b`. The slice reads
+zero; a clock word is `+-beta` plus slice roots, so all twelve read `+-clockReading beta` (the
+reading is additive). Aligned means they read `+-1`. 960 ordered tuples qualify, with ten internal
+D4s, the moved copies above. -/
+
+/-- The clock-plane stabilizer A4: roots orthogonal to `cu` and `cv`. -/
+def a4Roots : List V := rootList.filter fun r =>
+  decide (pairing r PMSubstrate.ClockPlane.cu = 0 ∧ pairing r PMSubstrate.ClockPlane.cv = 0)
+
+theorem a4Roots_length : a4Roots.length = 20 := by decide +kernel
+
+/-- The ten internal D4s, as root lists in `rootList` order. -/
+def tenInternal : List (List V) := [
+  [ofCode 407832223, ofCode 407834420, ofCode 407862981, ofCode 407834589, ofCode 407863150, ofCode 407865347, ofCode 407834433, ofCode 407862994, ofCode 407865191, ofCode 407834602, ofCode 407863163, ofCode 407836799, ofCode 407893921, ofCode 407867557, ofCode 407896118, ofCode 407865529, ofCode 407867726, ofCode 407896287, ofCode 407865373, ofCode 407867570, ofCode 407896131, ofCode 407867739, ofCode 407896300, ofCode 407898497],
+  [ofCode 407832222, ofCode 407834419, ofCode 407862980, ofCode 407834432, ofCode 407862993, ofCode 407865190, ofCode 407834589, ofCode 407863150, ofCode 407865347, ofCode 407834602, ofCode 407863163, ofCode 407836799, ofCode 407893921, ofCode 407867557, ofCode 407896118, ofCode 407865373, ofCode 407867570, ofCode 407896131, ofCode 407865530, ofCode 407867727, ofCode 407896288, ofCode 407867740, ofCode 407896301, ofCode 407898498],
+  [ofCode 407429989, ofCode 407430002, ofCode 407432199, ofCode 407832222, ofCode 407834419, ofCode 407834432, ofCode 407460930, ofCode 407463127, ofCode 407863150, ofCode 407865347, ofCode 407463140, ofCode 407863163, ofCode 407867557, ofCode 408267580, ofCode 407865373, ofCode 407867570, ofCode 408267593, ofCode 408269790, ofCode 407896288, ofCode 407896301, ofCode 407898498, ofCode 408298521, ofCode 408300718, ofCode 408300731],
+  [ofCode 407429989, ofCode 407430002, ofCode 407432199, ofCode 407460929, ofCode 407463126, ofCode 407463139, ofCode 407832223, ofCode 407834420, ofCode 407863150, ofCode 407865347, ofCode 407834433, ofCode 407863163, ofCode 407867557, ofCode 407896287, ofCode 407865373, ofCode 407867570, ofCode 407896300, ofCode 407898497, ofCode 408267581, ofCode 408267594, ofCode 408269791, ofCode 408298521, ofCode 408300718, ofCode 408300731],
+  [ofCode 402603180, ofCode 402603193, ofCode 402605390, ofCode 407832222, ofCode 407834419, ofCode 407834432, ofCode 402634121, ofCode 402636318, ofCode 407863150, ofCode 407865347, ofCode 402636331, ofCode 407863163, ofCode 407867557, ofCode 413094389, ofCode 407865373, ofCode 407867570, ofCode 413094402, ofCode 413096599, ofCode 407896288, ofCode 407896301, ofCode 407898498, ofCode 413125330, ofCode 413127527, ofCode 413127540],
+  [ofCode 402603180, ofCode 402603193, ofCode 402605390, ofCode 402634120, ofCode 402636317, ofCode 402636330, ofCode 407832223, ofCode 407834420, ofCode 407863150, ofCode 407865347, ofCode 407834433, ofCode 407863163, ofCode 407867557, ofCode 407896287, ofCode 407865373, ofCode 407867570, ofCode 407896300, ofCode 407898497, ofCode 413094390, ofCode 413094403, ofCode 413096600, ofCode 413125330, ofCode 413127527, ofCode 413127540],
+  [ofCode 339854663, ofCode 339854676, ofCode 339856873, ofCode 407832222, ofCode 407834419, ofCode 407834432, ofCode 339885604, ofCode 339887801, ofCode 407863150, ofCode 407865347, ofCode 339887814, ofCode 407863163, ofCode 407867557, ofCode 475842906, ofCode 407865373, ofCode 407867570, ofCode 475842919, ofCode 475845116, ofCode 407896288, ofCode 407896301, ofCode 407898498, ofCode 475873847, ofCode 475876044, ofCode 475876057],
+  [ofCode 339854663, ofCode 339854676, ofCode 339856873, ofCode 339885603, ofCode 339887800, ofCode 339887813, ofCode 407832223, ofCode 407834420, ofCode 407863150, ofCode 407865347, ofCode 407834433, ofCode 407863163, ofCode 407867557, ofCode 407896287, ofCode 407865373, ofCode 407867570, ofCode 407896300, ofCode 407898497, ofCode 475842907, ofCode 475842920, ofCode 475845117, ofCode 475873847, ofCode 475876044, ofCode 475876057],
+  [ofCode 334223570, ofCode 334223583, ofCode 334225780, ofCode 334254510, ofCode 334256707, ofCode 334256720, ofCode 407832223, ofCode 407834420, ofCode 407863150, ofCode 407865347, ofCode 407834433, ofCode 407863163, ofCode 407867557, ofCode 407896287, ofCode 407865373, ofCode 407867570, ofCode 407896300, ofCode 407898497, ofCode 481474000, ofCode 481474013, ofCode 481476210, ofCode 481504940, ofCode 481507137, ofCode 481507150],
+  [ofCode 334223569, ofCode 334223582, ofCode 334225779, ofCode 334254510, ofCode 334256707, ofCode 334256720, ofCode 407832222, ofCode 407834419, ofCode 407834432, ofCode 407863150, ofCode 407865347, ofCode 407863163, ofCode 407867557, ofCode 407865373, ofCode 407867570, ofCode 407896288, ofCode 407896301, ofCode 407898498, ofCode 481474000, ofCode 481474013, ofCode 481476210, ofCode 481504941, ofCode 481507138, ofCode 481507151]]
+
+theorem tenInternal_eq_moved :
+    tenInternal.Perm (placementWords.map fun w => internalOf (movedPlacement w)) := by
+  decide +kernel
+
+/-- **No aligned placement beyond the ten.** Every A3 chain in A4 with a D4-completing root that
+reads `+-1` has one of the ten internal D4s (the moved copies, `tenInternal_eq_moved`). -/
+theorem aligned_placements_are_ten :
+    ∀ a ∈ a4Roots, ∀ b ∈ a4Roots, pairing a b = -1 → ∀ c ∈ a4Roots, pairing b c = -1 →
+      pairing a c = 0 → ∀ β ∈ rootList, pairing β b = 1 → pairing β a = 0 → pairing β c = 0 →
+        (clockReading β = 1 ∨ clockReading β = -1) → internalOf [a, b, c, β] ∈ tenInternal := by
+  decide +kernel
+
 end PMKAutomaton.ClockSymmetry
