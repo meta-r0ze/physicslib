@@ -85,12 +85,10 @@ Plan:
    (the update advances its eigenmode by its eigenphase per tick, `mode_phase_advance`, so intake =
    demand = theta; the electron's theta is 1/Delta, `electron_phase`) read; Protocol as a coherent
    `UnitaryProtocol` input. `restExecution_persists`, `restExecution_six_pillars`.
-   Existing (KA, above this library): `SectorPillarsCPG` already reads Capacity (line intake
-   `pi * Delta` per refresh against the principal rest phase), Governor (`unitary_feedback_governor`,
-   `split_update_governor`), Protocol on the actual rest Hamiltonian (`ReferenceDetuning.Hw d 0`:
-   unequal detunings, nonzero-energy modes on both walls, removing the hop decoheres; protected
-   single-wall reference modes exempt), and `SectorToll` reads Toll (`discrete_toll`). `RestExecution`
-   now uses the same Capacity reading. New here: the `AdmittedExecution` interface (trace equal to the
+   KA (above this library): `SectorPillarsCPG` reads Capacity (line intake `pi * Delta` per refresh
+   against the principal rest phase) and `SectorToll` reads Toll (`discrete_toll`); `RestExecution`
+   uses the same Capacity reading. The rest Hamiltonian's wall facts and the split-update Governor
+   live in `RestProtocol`. New here: the `AdmittedExecution` interface (trace equal to the
    reading), the instance, Margin (`nearest_site`), and motion (`WallDrives`, `MovingRecord`: opposite
    chiral drives, exchange the light mass `delta^2 / y`). Protocol is a slot in
    `PillarNecessity.Model E P` (`ProtocolReading`); a unitary execution uses

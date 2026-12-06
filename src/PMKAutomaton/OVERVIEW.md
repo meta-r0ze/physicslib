@@ -22,7 +22,7 @@ module docstrings. Older round-by-round notes are in git history.
 | Generations | Three keys; the clock reading separates all three (`GenerationClock`) | Key-to-family and key-to-tier maps |
 | Light spectrum | Closed-form per-type spectrum under Economy (`LightSpectrum`) | Carrier ratio, flip law, mode map |
 | Mass and cost | Line bound pi*Delta per refresh (`LineCount`); one event currency (`MassCurrency`) | Occupied lines; next-order first-generation phase |
-| Sector pillars | Capacity, Protocol, Governor, Toll mechanisms (`SectorPillarsCPG`, `SectorToll`) | Map and Margin executions; physical instance |
+| Sector pillars | Capacity and Toll mechanisms (`SectorPillarsCPG`, `SectorToll`); Protocol and Governor at rest in PMAction `RestProtocol` | Map and Margin executions; physical instance |
 
 ## Aligned amplitude interface
 
@@ -177,8 +177,8 @@ No physical instance is asserted.
 | Pillar | Mechanism | Lean | Status |
 | --- | --- | --- | --- |
 | Capacity | Rest-phase demand <= pi*Delta per line | `SectorPillarsCPG.capacity_is_generic`, `excess_needs_lines` | Derived budget; occupied lines open |
-| Protocol | Unitary locking of both wall components | `nonzero_energy_both_walls`, `nonzero_mode_locked`, `remove_hop_breaks_relative` | Closed for nonzero-energy rest modes; `single_wall_reference_counterexample` at zero energy |
-| Governor | Unit norm gain; restricted crossings; gapped doublers | `split_update_governor`, `fixed_doubler_restriction` | Feedback reading explicit |
+| Protocol | Unitary locking of both wall components | PMAction `RestProtocol.restProtocol_coherent`, `nonzero_energy_both_walls`, `noHop_unlocks` | Closed at rest (`rest_record_persists`); `single_wall_reference_counterexample` at zero energy |
+| Governor | Unit norm gain; restricted crossings; gapped doublers | PMAction `RestProtocol.split_update_governor`, `restRecord`; `fixed_doubler_restriction` | Feedback read as the amplitude norm |
 | Toll | Registered tick duration; alpha per node leg | `SectorToll.duration_floor`, `registered_not_zeno`, `calibrated_leg_price` | Primitive-to-tick registration open |
 | Map | Record correction toward the reference | `ColourMap.physical_map_necessary`, `no_signal_not_persistent` | Colour-record evolution open; `stabilizer_not_readout_blind` |
 | Margin | Energy release to a cheaper final | EP `SectorStability` | Thresholds need identification |

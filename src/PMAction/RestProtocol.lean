@@ -2,13 +2,15 @@ import PMAction.RestExecution
 import PMAction.ReferenceDetuning
 import PMAction.LocalUnitary
 import PMAction.AlignedRestPhase
+import PMAction.SplitUpdate
+import PMAction.CommonResponse
 
 /-!
 # The record's Protocol at rest, from the reference-detuning Hamiltonian
 
 At rest the two walls carry detunings `d` (first wall) and `0` (the reference wall):
 `ReferenceDetuning.Hw d 0 = [[d beta, hop], [back, 0]]`. The hop is a 4x4 block with a kernel
-(KA `SectorPillarsCPG.hop_has_kernel`), so the walls are not one scalar pair. They contain one:
+(`hop_has_kernel` below), so the walls are not one scalar pair. They contain one:
 
 * the first wall's `beta = +1` state `e0 + e2` (`restPair` component 0) has energy `d` under
   `d beta`;
@@ -17,7 +19,7 @@ At rest the two walls carry detunings `d` (first wall) and `0` (the reference wa
 
 `Hs d s` scales the hop by `s` (`Hs_one`: `s = 1` is `Hw d 0`). With the hop removed the update
 is `noHop d t = [[rotation beta (-d t), 0], [0, 1]]` (the closed form of `exp(-i t d beta)`,
-`beta^2 = 1`; the same flow as KA `remove_hop_breaks_relative`), and on the pair it is exactly the
+`beta^2 = 1`; the same flow KA used for the removed hop), and on the pair it is exactly the
 uncoupled flow with drives `d`, `0` (`noHop_pair`). So the pair is a
 `UnitaryPillars.UnitaryProtocol` (`restProtocol`): coherent iff the hop is present
 (`restProtocol_coherent`, `restProtocol_needs_hop`).
@@ -27,12 +29,19 @@ components nonzero (`restMode_both`). With it the record at rest is a complete a
 `rest_record_persists`, `rest_record_six_pillars` (Protocol: the hop is present).
 
 `restRecord`: the same execution on its substrate state, the clock and the occupied amplitude;
-the feedback reading is the amplitude norm (conserved: `nsq_phase`).
+the feedback reading is the amplitude norm (`CommonResponse.nsq`, conserved: `nsq_phase`).
+
+Also here: `hop_negative_entry`, `hop_has_kernel`,
+`single_wall_reference_counterexample` (the reference wall keeps a single-wall zero mode),
+`nonzero_energy_both_walls` (every nonzero-energy mode occupies both walls), `noHop_unlocks`,
+`split_update_norm`, `split_update_governor`.
 -/
 
 noncomputable section
 namespace PMAction.RestProtocol
 open Matrix ConcreteFermion PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
+open PMAction.CommonResponse (nsq)
+open PersistenceMechanics
 
 /-- The rest Hamiltonian with the hop scaled by `s`. -/
 def Hs (d s : ℝ) : Matrix Sites Sites ℂ :=
@@ -190,9 +199,6 @@ from the clock and the feedback from the amplitude norm, relative to the start. 
 conserved (`nsq_phase`), so the feedback reads `1` at every tick: Governor is read from the
 amplitude itself (`restRecord`, `restRecord_six_pillars`). -/
 
-/-- The amplitude norm squared. -/
-def nsq (v : Sites → ℂ) : ℝ := (star v ⬝ᵥ v).re
-
 theorem phase_unit (x : ℝ) :
     star (Complex.exp ((x : ℂ) * Complex.I)) * Complex.exp ((x : ℂ) * Complex.I) = 1 := by
   rw [Complex.star_def, Complex.conj_mul', Complex.norm_exp_ofReal_mul_I]
@@ -201,11 +207,11 @@ theorem phase_unit (x : ℝ) :
 /-- **A phase keeps the norm.** -/
 theorem nsq_phase (x : ℝ) (v : Sites → ℂ) :
     nsq (Complex.exp ((x : ℂ) * Complex.I) • v) = nsq v := by
-  unfold nsq
+  unfold CommonResponse.nsq
   rw [star_smul, smul_dotProduct, dotProduct_smul, smul_smul, phase_unit, one_smul]
 
 theorem nsq_eq (v : Sites → ℂ) : nsq v = ∑ i, Complex.normSq (v i) := by
-  unfold nsq
+  unfold CommonResponse.nsq
   simp only [dotProduct, Pi.star_apply, Complex.re_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   simp [Complex.normSq_apply, Complex.mul_re] <;> ring
@@ -278,5 +284,125 @@ theorem restRecord_six_pillars (d : ℝ) (hd : d ≠ 0) (τ : ℝ) (hτ : 0 < τ
     let m := (restRecord d hd τ hτ).model
     Capacity m ∧ Margin m ∧ Map m ∧ Protocol m ∧ Toll m ∧ Governor m :=
   (restRecord d hd τ hτ).six_pillars (rest_record_persists d hd _ _ hπ)
+
+/-! ## The walls of the rest Hamiltonian
+
+Facts about `ReferenceDetuning.Hw d 0` and the split update that the record's Protocol and
+Governor use. -/
+
+/-- The concrete Hamiltonian hop has a negative real entry: it is a unitary coupling, not a
+scalar exchange gain (`PillarNecessity.Exchange`). -/
+theorem hop_negative_entry :
+    DomainWallSpectrum.hop ConcreteFermion.beta ConcreteFermion.gamma 2 0 = -1 := by
+ simp only [DomainWallSpectrum.hop, DomainWallSpectrum.plus, Matrix.neg_apply,
+   Matrix.mul_apply, Fin.sum_univ_four, Matrix.smul_apply, Matrix.add_apply,
+   Matrix.one_apply]
+ norm_num [ConcreteFermion.beta, ConcreteFermion.gamma]
+
+/-- A nonzero matrix hop need not couple each spin-polarized state. -/
+theorem hop_has_kernel :
+    DomainWallSpectrum.hop ConcreteFermion.beta ConcreteFermion.gamma ≠ 0 ∧
+    DomainWallSpectrum.hop ConcreteFermion.beta ConcreteFermion.gamma *ᵥ
+      (![0,0,1,0] : Fin 4 → ℂ) = 0 := by
+ constructor
+ · intro h
+   have he := congrFun (congrFun h 2) 0
+   rw [hop_negative_entry] at he
+   norm_num at he
+ · ext i
+   fin_cases i <;>
+     norm_num [DomainWallSpectrum.hop, DomainWallSpectrum.plus, ConcreteFermion.beta,
+       ConcreteFermion.gamma, Matrix.mulVec, Matrix.vecMul, Matrix.mul_apply, dotProduct, Fin.sum_univ_four,
+       Matrix.smul_apply, Matrix.add_apply, Matrix.one_apply]
+
+/-- The actual unequal-detuning Hamiltonian has a stationary, single-wall
+reference mode for EVERY other-wall detuning, including nonzero detuning.
+The inter-wall hop is nonzero but kills this spin polarization. -/
+theorem single_wall_reference_counterexample (d : ℝ) :
+    ∃ v : ConcreteFermion.Sites → ℂ, v ≠ 0 ∧
+      ReferenceDetuning.Hw d 0 *ᵥ v = 0 ∧
+      (∀ i, v (Sum.inl i)=0) ∧ v (Sum.inr 2)=1 := by
+ refine ⟨Sum.elim (fun _ => 0) ![0,0,1,0], ?_, ?_, ?_, ?_⟩
+ · intro h
+   have := congrFun h (Sum.inr 2)
+   norm_num at this
+ · exact (ReferenceDetuning.stationary_iff d 0 1 0 (Or.inl one_ne_zero)).mpr rfl
+ · intro i; rfl
+ · rfl
+
+/-- Nonzero-energy eigenmodes of the actual unequal-wall rest Hamiltonian
+occupy both walls. Zero modes are excluded: the reference counterexample
+above shows that exclusion is essential. -/
+theorem nonzero_energy_both_walls (d : ℝ) (E : ℂ) (v : ConcreteFermion.Sites → ℂ)
+    (hE : E ≠ 0) (hv : v ≠ 0) (he : ReferenceDetuning.Hw d 0 *ᵥ v = E • v) :
+    (fun i => v (Sum.inl i)) ≠ 0 ∧ (fun i => v (Sum.inr i)) ≠ 0 := by
+ have hL0 := congrFun he (Sum.inl 0)
+ have hL1 := congrFun he (Sum.inl 1)
+ have hR0 := congrFun he (Sum.inr 0)
+ have hR1 := congrFun he (Sum.inr 1)
+ have hR2 := congrFun he (Sum.inr 2)
+ have hR3 := congrFun he (Sum.inr 3)
+ simp [ReferenceDetuning.Hw, ConcreteFermion.beta, ConcreteFermion.gamma,
+   DomainWallSpectrum.hop, DomainWallSpectrum.back, DomainWallSpectrum.plus,
+   DomainWallSpectrum.minus, Matrix.fromBlocks, Matrix.mulVec, Matrix.vecMul,
+   dotProduct, Fintype.sum_sum_type, Fin.sum_univ_four, Matrix.smul_apply,
+   Matrix.add_apply, Matrix.one_apply] at hL0 hL1 hR0 hR1 hR2 hR3
+ have hz2 : v (Sum.inr 2)=0 := hR2.resolve_left hE
+ have hz3 : v (Sum.inr 3)=0 := hR3.resolve_left hE
+ constructor
+ · intro hl
+   have hlv (i) : v (Sum.inl i)=0 := congrFun hl i
+   have hr0 : v (Sum.inr 0)=0 := (mul_eq_zero.mp (by simpa [hlv] using hR0.symm)).resolve_left hE
+   have hr1 : v (Sum.inr 1)=0 := (mul_eq_zero.mp (by simpa [hlv] using hR1.symm)).resolve_left hE
+   apply hv
+   ext i
+   rcases i with i | i
+   · exact hlv i
+   · fin_cases i <;> simp [hr0,hr1,hz2,hz3]
+ · intro hr
+   have hrv (i) : v (Sum.inr i)=0 := congrFun hr i
+   have hl2 : v (Sum.inl 2)=0 := by simpa [hrv] using hR0
+   have hl3 : v (Sum.inl 3)=0 := by simpa [hrv] using hR1
+   have hl0 : v (Sum.inl 0)=0 := (mul_eq_zero.mp (by simpa [hl2] using hL0.symm)).resolve_left hE
+   have hl1 : v (Sum.inl 1)=0 := (mul_eq_zero.mp (by simpa [hl3] using hL1.symm)).resolve_left hE
+   apply hv
+   ext i
+   rcases i with i | i
+   · fin_cases i <;> simp [hl0,hl1,hl2,hl3]
+   · exact hrv i
+
+/-- An actual split-update execution has exactly conserved amplitude norm.
+No feedback cap, scalar gain choice or measurement cadence is needed. -/
+theorem split_update_norm {X : Type*} [Fintype X] [DecidableEq X]
+    (e : Fin 3 → Equiv.Perm X) (Q : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ)
+    (tau : ℝ) (hq : Q ∈ unitary (Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ))
+    (psi : ℕ → X × ConcreteFermion.Sites → ℂ)
+    (hs : ∀ t, psi (t+1)=SplitUpdate.update e Q tau *ᵥ psi t) :
+    ∀ t, CommonResponse.nsq (psi t)=CommonResponse.nsq (psi 0) :=
+ UnitaryPillars.norm_conserved (fun _ => SplitUpdate.update e Q tau) psi
+   (fun _ => SplitUpdate.update_unitary e Q tau hq) hs
+
+/-- The split walk supplies unitarity in the generic Governor bridge, for any execution whose
+feedback reads the amplitude norm (`hf`; `restRecord` is one). -/
+theorem split_update_governor {E X : Type*} [NormedAddCommGroup E]
+    [Fintype X] [DecidableEq X] {P : Type*} (m : PillarNecessity.Model E P)
+    (e : Fin 3 → Equiv.Perm X) (Q : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ)
+    (tau : ℝ) (hq : Q ∈ unitary (Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ))
+    (psi : ℕ → X × ConcreteFermion.Sites → ℂ)
+    (hs : ∀ t, psi (t+1)=SplitUpdate.update e Q tau *ᵥ psi t)
+    (hf : ∀ t, (m.trace t).feedback=CommonResponse.nsq (psi t)) :
+    PillarNecessity.Governor m :=
+ UnitaryPillars.feedback_governor m (fun _ => SplitUpdate.update e Q tau) psi
+   (fun _ => SplitUpdate.update_unitary e Q tau hq) hs hf
+
+/-- **With the hop removed the pair winds apart** (`noHop_pair`, `uncoupled_not_locked`). -/
+theorem noHop_unlocks (d : ℝ) (hd : d ≠ 0) (v : Sites → ℂ)
+    (hboth : restPair v 0 ≠ 0 ∧ restPair v 1 ≠ 0) :
+    ¬ LockedRatio (fun t => restPair (noHop d t *ᵥ v)) := by
+  have h : (fun t => restPair (noHop d t *ᵥ v)) = uncoupled d 0 (restPair v) := by
+    funext t
+    exact noHop_pair d t v
+  rw [h]
+  exact uncoupled_not_locked d 0 hd _ hboth.1 hboth.2
 
 end PMAction.RestProtocol

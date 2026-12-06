@@ -11,9 +11,8 @@ module gives the two facts that decide whether Protocol is forced.
   chirality `-1` vector on wall 2 are zero modes: one zero mode per wall, at the same energy. With
   EQUAL detunings on the two walls (`DomainWallSpectrum.H`) the walls' drives stay equal at rest. The
   repo's rest Hamiltonian has unequal detunings (`ReferenceDetuning.Hw d 0`); there the drives
-  differ and KA `SectorPillarsCPG` already shows the hop is needed (`nonzero_energy_both_walls`,
-  `remove_hop_breaks_relative`), with protected single-wall reference modes exempt
-  (`single_wall_reference_counterexample`).
+  differ and the hop is needed (`RestProtocol.nonzero_energy_both_walls`, `noHop_unlocks`), with
+  protected single-wall reference modes exempt (`RestProtocol.single_wall_reference_counterexample`).
 * `opposite_drives`: a momentum term `K` that anticommutes with `beta` (`K beta = -beta K`) has
   opposite expectations on a vector and its `beta` partner: `<beta u, K beta u> = -<u, K u>`. The
   `beta` partner has the opposite chirality (`beta Gamma = -Gamma beta`). So in motion the two walls'
