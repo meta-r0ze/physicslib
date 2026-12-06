@@ -12,8 +12,8 @@ site (a pure time step, no spatial motion), read pillar by pillar.
 | --- | --- | --- |
 | Toll | one tick: the update is discrete | `tollFloor = 1` |
 | Governor | the amplitude norm; the update's factors are unitary (`Admission.direction_admitted`, `coin_admitted`), so the gain is 1 (`UnitaryPillars.feedback_governor`) | `gain = 1`, norm 1 |
-| Map | the held reference phase; drift the mode's eigenphase `theta` per tick; restored every tick (TierPersistence) | `mapGain = 1`, `drift = theta` |
-| Margin | displacement from the site in link units; a displacement under half a link returns to the same site (`nearest_site`) | `viable = (-1/2, 1/2)`, radius `1/2` |
+| Map | the held reference phase; drift the mode's eigenphase `theta` per tick (from the update); tolerance `pi`, the principal phase branch; the gain must cover the drift, `theta <= mapGain * pi` (`map_gain_covers`, `PillarNecessity.drift_le_gain_bound`) | `mapGain = 1`, `drift = theta`, `recordBound = pi` |
+| Margin | displacement from the site in link units; the viable cell is the interior of the positions read as the record's own site (`viable_is_site_cell`, `nearest_site`) | `viable = (-1/2, 1/2)`, radius `1/2` |
 | Protocol | the two walls as a `UnitaryPillars.UnitaryProtocol`: unequal drives, coupling, locked ratio | an input `p` with `p.Coherent`; at rest `RestProtocol.actualRestProtocol` (the pair first-wall `beta = +1` / reference site 0 of `ReferenceDetuning.Hw d 0`, coupled by the hop; `rest_record_persists`); in motion `MovingRecord.movingProtocol` (coherent iff the light mass `m != 0`) |
 | Capacity | intake: the line's principal-phase budget, `pi` per tick (`AlignedRestPhase.line_phase_bound`; `pi * Delta` per refresh, KA `SectorPillarsCPG.lineIntake`); demand: the mode's eigenphase `theta` per tick, which the update advances (`ModeRecord.modeUpdate_mode`) | `intake = pi`, `demand = theta <= pi`; the reserve grows by `pi - theta` per tick |
 
@@ -54,7 +54,7 @@ def model (p : UnitaryProtocol) (θ : ℝ) (hθ : 0 < θ) : Model ℝ UnitaryPro
   radius := 1 / 2
   radius_pos := by norm_num
   reference := 0
-  recordBound := θ
+  recordBound := Real.pi
   mapGain := 1
   mapGain_nonneg := by norm_num
   mapGain_le_one := le_rfl
@@ -78,11 +78,31 @@ theorem restExecution_persists (p : UnitaryProtocol) (hc : p.Coherent) (θ : ℝ
     have hb : |delta| < 1 / 2 := by simpa [model, Real.norm_eq_abs] using hd
     obtain ⟨hl, hu⟩ := abs_lt.mp hb
     dsimp only [Viable, perturb, model, trace]
+    have hpi := Real.pi_pos
     refine ⟨mul_nonneg (Nat.cast_nonneg t) (by linarith), ⟨by linarith, by linarith⟩,
       abs_le.mpr ⟨by linarith, by linarith⟩, le_rfl⟩
   · intro dt hd T
     obtain ⟨N, hN⟩ := Pillars.toll_excludes_zeno (c := 1) (by norm_num) (fun k => (hd k).2) T
     exact ⟨N, hN N le_rfl⟩
+
+
+/-- **Margin: the viable cell is the set of positions read as the record's own site**, without its
+boundary. A displacement is read as the nearest site (`round`); the positions read as site `0` are
+`[-1/2, 1/2)`, and its interior is the viable set. -/
+theorem viable_is_site_cell :
+    Set.Ioo (-1 / 2 : ℝ) (1 / 2) = interior {δ : ℝ | round δ = 0} := by
+  have h : {δ : ℝ | round δ = 0} = Set.Ico (-1 / 2) (1 / 2) := by
+    ext δ
+    simp only [Set.mem_setOf_eq, Set.mem_Ico, round_eq, Int.floor_eq_zero_iff]
+    constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
+  rw [h, interior_Ico]
+
+/-- **Map: the gain must cover the drift.** The record drifts by its eigenphase `theta` per tick and
+its readout tolerates `pi` (the principal phase branch: a larger accumulated phase aliases,
+KA `RootClockCalibration.phase_alias_iff`). A persisting record needs `theta <= mapGain * pi`. -/
+theorem map_gain_covers (p : UnitaryProtocol) (θ : ℝ) (hθ : 0 < θ)
+    (hp : Persists (model p θ hθ)) : θ ≤ (model p θ hθ).mapGain * Real.pi :=
+  drift_le_gain_bound _ hp
 
 /-- The tick count after `t` ticks. -/
 theorem ticks (t : ℕ) : (fun n : ℕ => n + 1)^[t] 0 = t := by

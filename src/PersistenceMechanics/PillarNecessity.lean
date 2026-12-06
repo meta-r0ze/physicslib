@@ -192,6 +192,33 @@ theorem six_necessary (m : Model E P) (hp : Persists m) :
  ⟨capacity_necessary m hp,margin_necessary m hp,map_necessary m hp,
  protocol_necessary m hp,toll_necessary m hp,governor_necessary m hp⟩
 
+/-- **Map's gain covers the drift**: a persisting record drifts at most `gain * tolerance` per tick
+(`drift <= mapGain * recordBound`). Otherwise the record moves away from its reference by at least
+`drift - mapGain * recordBound > 0` every tick and leaves its tolerance. -/
+theorem drift_le_gain_bound (m : Model E P) (hp : Persists m) :
+    m.drift ≤ m.mapGain * m.recordBound := by
+  by_contra h
+  push_neg at h
+  set e := m.drift - m.mapGain * m.recordBound with he
+  have hepos : 0 < e := by rw [he]; linarith
+  have hx (t : ℕ) : (m.trace t).record - m.reference ≤ m.recordBound :=
+    (abs_le.mp (viable_at m hp t).2.2.1).2
+  have hlow : ∀ t : ℕ, (m.trace 0).record - m.reference + t * e ≤
+      (m.trace t).record - m.reference := by
+    intro t
+    induction t with
+    | zero => simp
+    | succ k ih =>
+      have hs := m.record_step k
+      have hk := mul_le_mul_of_nonneg_left (hx k) m.mapGain_nonneg
+      push_cast
+      linarith
+  obtain ⟨N, hN⟩ := exists_nat_gt ((m.recordBound - ((m.trace 0).record - m.reference)) / e)
+  rw [div_lt_iff₀ hepos] at hN
+  have := hlow N
+  have := hx N
+  linarith
+
 /-- **A single-point viable set in a line leaves no Margin.** If the viable set is `{c}` in `ℝ` and
 the record sits at `c`, every disturbance leaves it, so the record does not persist. -/
 theorem point_viable_not_persists (m : Model ℝ P) (c : ℝ) (hv : m.viable = {c})
