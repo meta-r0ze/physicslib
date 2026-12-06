@@ -610,4 +610,61 @@ theorem rounded_catalog_sound (k : Key) (digits : Nat) :
     exact_mod_cast rounded_upper (bounds k).2 digits
   exact ⟨hl.trans (catalog_sound k).1, (catalog_sound k).2.trans hu⟩
 
+
+/-! ## Lean formulas
+
+`Key.leanFormula` (Catalog) must equal the Lean definition behind `value k`, printed by Lean:
+the branch of `value`, followed through aliases (a definition whose body is another named
+definition) to the first body that is arithmetic, then pretty-printed on one line. A stale or empty
+line fails the build; the error lists the replacement lines. -/
+
+open Lean Meta Elab Command
+
+/-- Heads that end the alias walk: the body is a formula, not another name. -/
+def formulaHeads : List Name :=
+  [``HAdd.hAdd, ``HSub.hSub, ``HMul.hMul, ``HDiv.hDiv, ``HPow.hPow, ``Neg.neg, ``Inv.inv,
+   ``Real.sqrt, ``Real.log, ``Real.exp, ``OfNat.ofNat, ``OfScientific.ofScientific,
+   ``Nat.cast, ``Int.cast, ``Rat.cast, ``ite, ``dite]
+
+/-- Follow aliases to the first arithmetic body. -/
+partial def formulaBody (e : Expr) (fuel : Nat := 12) : MetaM Expr := do
+  let e := e.headBeta
+  let f := e.getAppFn
+  if fuel = 0 || !f.isConst || formulaHeads.contains f.constName! then return e
+  if (f.constName!.toString.splitOn "match_").length > 1 then return e
+  match ← unfoldDefinition? e with
+  | some e' =>
+    let e' := e'.headBeta
+    if (e'.getAppFn.constName?.map (·.toString.splitOn "match_" |>.length > 1)).getD false then
+      return e
+    formulaBody e' (fuel - 1)
+  | none => return e
+
+/-- The printed Lean formula for one key constructor. -/
+def leanFormulaOf (c : Name) : MetaM String := do
+  let e := mkApp (mkConst ``PMConstants.ConstantReport.value) (mkConst c)
+  let some e ← unfoldDefinition? e | throwError "cannot unfold value for {c}"
+  let e ← match ← Meta.reduceMatcher e with
+    | .reduced e' => pure e'
+    | _ => whnfR e
+  let body ← formulaBody e
+  let fmt ← withOptions (fun o => o.setNat `format.width 100000) (ppExpr body)
+  let str := (toString fmt).replace "\n" " "
+  return " ".intercalate ((str.splitOn " ").filter (· ≠ ""))
+
+elab "#check_lean_formulas" : command => liftTermElabM do
+  let ctors := (← getConstInfoInduct ``E8PConstants.Key).ctors
+  let mut bad : Array String := #[]
+  for c in ctors do
+    let want ← leanFormulaOf c
+    let cur ← whnf (mkApp (mkConst ``E8PConstants.Key.leanFormula) (mkConst c))
+    let have_ := match cur with | .lit (.strVal s) => s | _ => "<not a literal>"
+    if want ≠ have_ then
+      bad := bad.push s!"  | .{c.getString!} => {want.quote}"
+  unless bad.isEmpty do
+    throwError m!"Key.leanFormula is out of date for {bad.size} keys. Replace these lines in \
+      tools/e8p/E8PConstants/Catalog.lean:\n{"\n".intercalate bad.toList}"
+
+#check_lean_formulas
+
 end PMConstants.ConstantReport

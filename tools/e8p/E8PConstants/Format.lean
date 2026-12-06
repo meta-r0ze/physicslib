@@ -133,7 +133,7 @@ def rowJson (k : Key) (digits : Nat) : Lean.Json :=
     ("role", .str k.role), ("unit", .str k.unit),
     ("caveat", .str k.caveat), ("decay", decayJson k),
     ("inputs", .arr (k.inputs.map Lean.Json.str).toArray),
-    ("theorem", .str k.theoremName), ("formula", .str k.formula),
+    ("theorem", .str k.theoremName), ("formula", .str k.leanFormula), ("latex", .str k.formula),
     ("rational_lower", .str (fraction lo)), ("rational_upper", .str (fraction hi)),
     ("decimal_lower", .str (fixedDecimal (lowerScaled lo digits) digits)),
     ("decimal_upper", .str (fixedDecimal (upperScaled hi digits) digits)),
@@ -200,7 +200,7 @@ def latexRows (k : Key) (digits : Nat) : List String :=
 /-- Friendly multi-line detail for one key. -/
 def detailLines (k : Key) (digits : Nat) : List String :=
   let (lo, hi) := bounds k
-  let head := s!"  {k.id}  —  {Key.formula k}"
+  let head := s!"  {k.id}  —  {Key.leanFormula k}"
   let val := s!"    value   = [{fixedDecimal (lowerScaled lo digits) digits}, {fixedDecimal (upperScaled hi digits) digits}] {k.unit}"
       ++ (if lo = hi then s!"  (exact {fraction lo})" else "")
   let thm := s!"    theorem = {k.theoremName}"

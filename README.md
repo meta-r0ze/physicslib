@@ -27,7 +27,7 @@ PM applied to the E8 substrate action
  * [Fermion Constants](src/PMFermionConstants): Fermion-sector partition coefficients: Tier Ladder subsystems, rows and permanent v1/v2 records.
  * [Elementary Particles](src/PMElementaryParticles): Carrier catalogue, labels and generation geometry; stability and the mass-free decay machinery. The Tier Ladder lives in PMFermionConstants.
 
-Status: Above this line is done, below this line is drafts.
+Status: Lean above this line is done, below this line is currently partially done or drafts.
 
 * [Elementary Particle Decays](src/PMElementaryParticlesDecay): Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
  * [Flavor](src/PMFlavor): Information transfer (flavor mixing, wall spectra, propagation)
@@ -48,7 +48,7 @@ https://metamagic.substack.com/p/persistence-mechanics-and-the-quantum-vacuum
 
 Beyond the fact that applying PM recursively resulted in the same shape of physics, the Lean proofs generate values that can be compared against the Standard Model, known physics equations, and experimental constants. This can be seen via tools/e8p, which can output all or any specific Lean values alongside the matching experimental reference.
 
-The output be viewed here: [e8p.txt](tools/e8p/e8p_output.txt)
+The output can be viewed here: [e8p.txt](tools/e8p/e8p_output.txt)
 
 Every value has a Lean proof chain that can also be outputted:
 
@@ -67,7 +67,7 @@ e8p can also generate audits for some or all of the results with --audit
 
 ## Atoms
 
-The lean proofs go from quantum mechanics to classical mechanics and so you can output information about atoms.
+The Lean proofs go from quantum mechanics to classical mechanics and so you can output information about atoms.
 
 - `e8p --shells` prints the nuclear shell closures
 - `e8p --masses=6,6` outputs the carbon-12 mass ledger
@@ -84,7 +84,7 @@ You can point your AI at this repo without compiling the Lean and ask questions 
  * Why E8? Walk me through the substrate argument in `src/PMSubstrate/OVERVIEW.md` and the `Research/` alternatives. What is forced, and what is assumed?
  * Why does this substrate have three generations of matter?
  * How does the muon width and lifetime come out of `PMElementaryParticles`?
- * Can this make falsifiable prediction, how many?
+ * Can this make falsifiable predictions, how many?
  * Can you create a new proof to contribute back?
 
 # Documentation map
