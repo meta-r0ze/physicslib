@@ -175,4 +175,37 @@ theorem no_runaway {ι : Type*} [Fintype ι] [DecidableEq ι]
  rw [norm_conserved U v hu hs t] at ht
  exact (lt_irrefl _ ht)
 
+
+/-! ## Unitary Protocol as a pillar
+
+`PillarNecessity.Model` reads Protocol as a real averaging gain between two replicas. A unitary
+substrate couples its two components through a Hermitian generator instead. `UnitaryProtocol` is
+that reading: unequal drives, a coupling `J`, a state on both components, and its exact flow, which
+is the uncoupled flow when `J = 0`. Coherence is a locked ratio. `unitary_protocol_necessary`: a
+coherent unitary Protocol has `J != 0`. With `PillarNecessity`'s other five pillars this gives the
+six for a unitary execution (`PMAction.AdmittedExecution` reads the five from `Model`). -/
+
+/-- A two-component unitary Protocol reading. -/
+structure UnitaryProtocol where
+  a : ℝ
+  b : ℝ
+  different : a ≠ b
+  J : ℂ
+  v : Fin 2 → ℂ
+  both : v 0 ≠ 0 ∧ v 1 ≠ 0
+  flow : ℝ → Fin 2 → ℂ
+  flow_uncoupled : J = 0 → flow = uncoupled a b v
+
+/-- The components stay together: a locked ratio for all times. -/
+def UnitaryProtocol.Coherent (p : UnitaryProtocol) : Prop := LockedRatio p.flow
+
+/-- **Unitary Protocol is necessary.** Without coupling, unequal drives wind a two-component state
+apart. -/
+theorem unitary_protocol_necessary (p : UnitaryProtocol) (h : p.Coherent) : p.J ≠ 0 := by
+  intro hJ
+  have hf := p.flow_uncoupled hJ
+  unfold UnitaryProtocol.Coherent at h
+  rw [hf] at h
+  exact uncoupled_not_locked p.a p.b p.different p.v p.both.1 p.both.2 h
+
 end PersistenceMechanics.UnitaryPillars
