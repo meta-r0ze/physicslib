@@ -49,9 +49,8 @@ theorem mode_phase_advance {ι : Type*} [Fintype ι] [DecidableEq ι] (U : Matri
     rw [pow_succ, ← Matrix.mulVec_mulVec, h, Matrix.mulVec_smul, ih, smul_smul,
       ← Complex.exp_add]
     congr 1
-    congr 1
     push_cast
-    ring
+    ring_nf
 
 /-- The electron's eigenphase: one event, `1/Delta` per tick (`OccupancyCost.cost_oneEvent`). -/
 theorem electron_phase : PMSubstrate.OccupancyCost.massEvents (1 / (Delta : ℝ)) = 1 := by
