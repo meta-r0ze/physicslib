@@ -93,9 +93,13 @@ Plan:
    single-wall reference modes exempt), and `SectorToll` reads Toll (`discrete_toll`). `RestExecution`
    now uses the same Capacity reading. New here: the `AdmittedExecution` interface (trace equal to the
    reading), the instance, Margin (`nearest_site`), and motion (`WallDrives`, `MovingRecord`: opposite
-   chiral drives, exchange the light mass `delta^2 / y`). Open: build `WallInputs` from
-   `ReferenceDetuning.Hw` (drives `d`, `0`; the hop's unitary coupling, bridged through
-   `UnitaryPillars` since the scalar model's exchange is a dissipative average), and the real substrate
-   state in place of the tick count.
+   chiral drives, exchange the light mass `delta^2 / y`). Unitary Protocol: the scalar model's
+   exchange is a dissipative average, so `PersistenceMechanics.UnitaryNecessity.UnitaryModel` replaces
+   it with a `UnitaryPillars.UnitaryProtocol` (coherent forces `J != 0`); the moving record is one
+   (`MovingRecord.movingProtocol`, coherent iff `m != 0`). Open: a unitary `AdmittedExecution`
+   (reading into `UnitaryModel`) with the rest protocol from `ReferenceDetuning.Hw` (drives `d`, `0`,
+   coupling the hop) and the moving one from `movingProtocol`; then retire `WallInputs`. Also the real
+   substrate state in place of the tick count. Minor: `UnitaryModel` restates the five non-Protocol
+   fields of `PillarNecessity.Model`; a shared core structure would remove the copy (touches KA users).
 3. Then the other rows, each as an instance or a transition between instances. Most items above
    become one field each.

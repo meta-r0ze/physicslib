@@ -19,6 +19,9 @@ So the record is the two-component unitary generator `[[epsilon, m], [m, -epsilo
   differ at rest too, and KA `SectorPillarsCPG` shows the hop is needed there.
 * `moving_with_exchange_coherent`: with the exchange (`m != 0`) every eigenmode occupies both walls
   with a locked ratio (`UnitaryPillars.coupled_eigenmode_coherent`).
+* `movingProtocol`, `movingProtocol_coherent`, `movingProtocol_needs_exchange`: the moving record
+  as a `UnitaryPillars.UnitaryProtocol`; coherent iff the exchange `m` is nonzero. This is the
+  Protocol reading of `UnitaryNecessity.UnitaryModel`.
 
 So motion forces Protocol on top of any rest detuning difference: the chiral kinetic terms are
 opposite on the two walls, and the coupling that keeps them together is the light mass
@@ -47,5 +50,36 @@ theorem moving_with_exchange_coherent (ε m E : ℝ) (hm : m ≠ 0) (v : Fin 2 �
     (he : recordGenerator ε m *ᵥ v = (E : ℂ) • v) :
     (v 0 ≠ 0 ∧ v 1 ≠ 0) ∧ LockedRatio (eigenmode E v) :=
   coupled_eigenmode_coherent ε (-ε) E (m : ℂ) v (Complex.ofReal_ne_zero.mpr hm) hv he
+
+/-- The moving record as a `UnitaryProtocol`: drives `+-epsilon`, coupling `m`; with the exchange
+it flows as the eigenmode of energy `E`, without it as the uncoupled flow. -/
+def movingProtocol (ε m E : ℝ) (hε : ε ≠ 0) (v : Fin 2 → ℂ) (hboth : v 0 ≠ 0 ∧ v 1 ≠ 0) :
+    UnitaryProtocol where
+  a := ε
+  b := -ε
+  different := fun h => hε (by linarith)
+  J := (m : ℂ)
+  v := v
+  both := hboth
+  flow := if m = 0 then uncoupled ε (-ε) v else eigenmode E v
+  flow_uncoupled := by
+    intro hJ
+    have hm : m = 0 := Complex.ofReal_eq_zero.mp hJ
+    simp [hm]
+
+/-- With the exchange the moving record is a coherent unitary Protocol. -/
+theorem movingProtocol_coherent (ε m E : ℝ) (hε : ε ≠ 0) (v : Fin 2 → ℂ)
+    (hboth : v 0 ≠ 0 ∧ v 1 ≠ 0) (hm : m ≠ 0) :
+    (movingProtocol ε m E hε v hboth).Coherent := by
+  unfold UnitaryProtocol.Coherent movingProtocol
+  dsimp only
+  rw [if_neg hm]
+  exact eigenmode_locked E v
+
+/-- A coherent moving record has the exchange (`UnitaryPillars.unitary_protocol_necessary`). -/
+theorem movingProtocol_needs_exchange (ε m E : ℝ) (hε : ε ≠ 0) (v : Fin 2 → ℂ)
+    (hboth : v 0 ≠ 0 ∧ v 1 ≠ 0) (h : (movingProtocol ε m E hε v hboth).Coherent) : m ≠ 0 := by
+  intro hm
+  exact unitary_protocol_necessary _ h (by simp [movingProtocol, hm])
 
 end PMAction.MovingRecord
