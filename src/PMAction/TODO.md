@@ -37,8 +37,7 @@
   with `Sum_r (1 - cos r.x) = 2 (12 + Sum c_i^2 - (Sum c_i)^2)`, `c_i = cos x_i` (checked
   numerically). The zone must be D4's Brillouin zone (the 24-cell of the dual lattice), not the cube
   `[-pi, pi]^4`: the sum vanishes at the cube's corners `(+-pi, +-pi, +-pi, +-pi)` (lattice-equivalent
-  to the origin), where `1/symbol^3` is not integrable. On the cube outside the ball and away from the
-  corners the sum is at least about `0.42`. Both remainders are `O(a^2)`.
+  to the origin), where `1/symbol^3` is not integrable. Both remainders are `O(a^2)`.
 - **Polarization continuum matching.** Compare the normalized primitive-period response tensor
   (`PrimitivePolarization`) with the continuum shell through its transverse large-volume and regulator
   limits. Sharpen the lattice remainder bound enough to compare it with
