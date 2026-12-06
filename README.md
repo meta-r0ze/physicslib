@@ -1,45 +1,47 @@
-This repository contains Lean proofs for the Physics application of Persistence Mechanics.
+This repository contains Lean proofs for the Physics application of Persistence Mechanics, resulting in the E8-Persistence Theory.
 
 # Overview
 
 Persistence Mechanics describes the basic mechanics for any complex system that persists.  More about persistence mechanics can be found here: https://github.com/meta-r0ze/Persistence-Mechanics 
 
-The premise is simple: if the universe persists, its substrate and dynamics must satisfy the structural and informational constraints of Persistence Mechanics without hand-inserted Standard Model constants, equations, or free parameters.  We test that here.
+The premise is simple: if the universe persists, its substrate and dynamics must satisfy the structural and informational constraints of Persistence Mechanics without hand-inserted Standard Model constants, equations, free parameters, or searching over combinations.  We test that here using Lean.
 
-The result is an information-theoretic dual to the Standard Model. The Lean proofs are as follows, each building on what comes before it.
+The result is an information-theoretic dual to the Standard Model and either a remarkably productive mathematical trick or an open hypothesis backed by inspectable Lean proofs and falsifiable predictions.
 
-The core Lean proofs for persistence mechanics
+## Lean src/ overview
+
+The Lean proofs are as follows, each building on what comes before it.
+
+### Lean proofs for Persistence Mechanics
  * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection
 
-PM applied to the Vacuum
- * [Substrate](src/PMSubstrate): PM to the vacuum to derive the E8 lattice with its split on D4, clock 43, invariants, etc.
- * [Action](src/PMAction): PM dynamics on the substrate to get the Lagrangian and General Relativity and gauge/scalar transport.
+### PM applied to the Vacuum
+ * [Substrate](src/PMSubstrate): The E8 lattice with its split on D4, clock 43, invariants, etc.
+ * [Action](src/PMAction): Dynamics on the substrate resulting in both the Lagrangian and General Relativity and gauge/scalar transport.
  * [Constants](src/PMConstants): The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
 
-Draft paper write ups of these can be found here which provide a more narrative walkthrough.  Note that the Lean corrects some errors that were in these earlier drafts.
+Draft paper write ups of these can be found here which provide a more narrative walkthrough.  Note that the Lean is more complete (being lean) than the text.
 
 * https://github.com/meta-r0ze/PM_Quantum_Vacuum_I
 * https://github.com/meta-r0ze/PM_Quantum_Vacuum_II
 * https://github.com/meta-r0ze/PM_Quantum_Vacuum_III
 
-PM applied to the E8 substrate action
- * [KAutomaton](src/PMKAutomaton): Each E8 node behaves like a reversible cellular automaton transferring information between nodes.(OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
+### PM applied to the E8 substrate action
+ * [KAutomaton](src/PMKAutomaton): Each E8 node behaves like a reversible cellular automaton transferring information between nodes (OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
  * [Elementary Particles](src/PMElementaryParticles): Carrier catalogue, labels and generation geometry.
  * [Fermion Constants](src/PMFermionConstants): Fermion-sector partition coefficients: Tier Ladder subsystems, rows and permanent v1/v2 records.
 
-Status: Lean above this line has derivations in place with minor todos, below this line is currently partially done or drafts.
+*Status*: Lean above this line has derivations in place with minor todos, below this line is currently partially done or drafts.
 
  * [Elementary Particle Decays](src/PMElementaryParticlesDecay): Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
  * [Flavor](src/PMFlavor): Information transfer (flavor mixing, wall spectra, propagation)
  
-PM applied on top of the Tier Ladder
+### PM applied on top of the Tier Ladder
  * [Hadrons](src/PMHadrons): Composites systems: proton, neutron, etc. Their mass and decays.
  * [Atoms](src/PMAtoms): Further recursive systems: nucleus (the shape is sort of like chemistry), shell, atom (e8p has full periodic table list of particles that can persist)
 
-Looking at the E8 Substrate lifespan
+### Looking at the E8 Substrate lifespan
  * [Cosmology](src/PMCosmology): The lifetime of the substrate systems (expansion of the universe equations, etc)
-
-None of this came from searching over combinations or adjusting dials; it comes from following persistence, its constraints, and the geometry. Either this is onto something real or it is a remarkably productive mathematical trick. For now, treat it as an open hypothesis backed by inspectable Lean proofs and falsifiable predictions.
 
 Todo: need to write a better overview, but as a placeholder here is my blog summary from April 2026 which walks through the layers at a high level.
 https://metamagic.substack.com/p/persistence-mechanics-and-the-quantum-vacuum
@@ -48,7 +50,7 @@ https://metamagic.substack.com/p/persistence-mechanics-and-the-quantum-vacuum
 
 Beyond the fact that applying PM recursively resulted in the same shape of physics, the Lean proofs generate values that can be compared against the Standard Model, known physics equations, and experimental constants. This can be seen via tools/e8p, which can output all or any specific Lean values alongside the matching experimental reference.
 
-The output can be viewed here: [e8p.txt](tools/e8p/e8p_output.txt)
+A copy of the current output can be viewed here: [tools/e8p/e8p_output.txt](tools/e8p/e8p_output.txt)
 
 Every value has a Lean proof chain that can also be outputted:
 
@@ -59,7 +61,7 @@ Every value has a Lean proof chain that can also be outputted:
 ```
 
 ## Audit
-e8p can also generate audits for some or all of the results with --audit
+e8p can also generate audits for some or all of the results using --audit
 
 | Selection | Scored comparisons | χ² | Reduced χ² |
 |---|---:|---:|---:|
@@ -72,7 +74,6 @@ The Lean proofs go from quantum mechanics to classical mechanics and so you can 
 - `e8p --shells` prints the nuclear shell closures
 - `e8p --masses=6,6` outputs the carbon-12 mass ledger
 - `e8p --periodic-table` outputs the persistent atomic configurations.
-
 
 # Explore using your AI
 
@@ -99,3 +100,4 @@ TODO.md  what remains open from the paper conversions and roadmap for additions
 
 How a lattice gives continuum results, and when it does not, is explained in
 [`src/PMElementaryParticlesDecay/PolarMeasure.lean`](src/PMElementaryParticlesDecay/PolarMeasure.lean).
+
