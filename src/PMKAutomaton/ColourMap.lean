@@ -158,11 +158,24 @@ The substrate's gauge fluctuations rotate colour by arbitrarily small angles, an
 reference every orientation costs the same. An isolated record that holds one colour orientation
 (viable set `{c}` in the colour angle) is left by every such rotation: it has no Margin and does
 not persist (`held_colour_not_persists`, `PillarNecessity.point_viable_not_persists`). This uses no
-drift; its reading is that a non-singlet's record is its colour orientation. -/
+drift. `symmetric_move_free`: under an update that commutes with colour, a colour rotation keeps
+the energy, so every orientation costs the same; a singlet is the state every colour generator fixes
+(`PMConstants.ReferenceStabilizer.Fixes`), a non-singlet is moved. Its reading: a non-singlet's
+record is its colour orientation. -/
 
 /-- **An isolated record holding one colour orientation does not persist.** -/
 theorem held_colour_not_persists (m : PillarNecessity.Model ℝ P) (c : ℝ) (hv : m.viable = {c})
     (h0 : (m.trace 0).position = c) : ¬ PillarNecessity.Persists m :=
   PillarNecessity.point_viable_not_persists m c hv h0
+
+/-- **A symmetry move costs nothing**: for an update symmetric under a unitary `U` (colour is
+unbroken), the rotated state has the same energy. So with no colour reference every colour
+orientation of a record costs the same. -/
+theorem symmetric_move_free {ι : Type*} [Fintype ι] [DecidableEq ι] (H U : Matrix ι ι ℂ)
+    (hu : U ∈ unitary (Matrix ι ι ℂ)) (hc : H * U = U * H) (φ : ι → ℂ) :
+    star (U *ᵥ φ) ⬝ᵥ (H *ᵥ (U *ᵥ φ)) = star φ ⬝ᵥ (H *ᵥ φ) := by
+  have h : Uᴴ * U = 1 := hu.1
+  rw [mulVec_mulVec, hc, ← mulVec_mulVec, star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, h,
+    one_mulVec]
 
 end PMKAutomaton.ColourMap
