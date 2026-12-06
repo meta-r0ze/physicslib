@@ -1,4 +1,4 @@
-This repository contains Lean proofs for the Physics application of Persistence Mechanics, resulting in the E8-Persistence Theory.
+This repository contains Lean proofs for the Physics application of Persistence Mechanics.
 
 # Overview
 
@@ -48,7 +48,7 @@ https://metamagic.substack.com/p/persistence-mechanics-and-the-quantum-vacuum
 
 # Results
 
-Beyond the fact that applying PM recursively resulted in the same shape of physics, the Lean proofs generate values that can be compared against the Standard Model, known physics equations, and experimental constants. This can be seen via tools/e8p, which can output all or any specific Lean values alongside the matching experimental reference.
+Beyond the fact that applying PM recursively resulted in the same shape of physics, the Lean proofs generate values that can be compared against the Standard Model, known physics equations, and experimental constants. This can be seen via tools/e8p (aka E8-Persistence), which can output all or any specific Lean values alongside the matching experimental reference.
 
 A copy of the current output can be viewed here: [tools/e8p/e8p_output.txt](tools/e8p/e8p_output.txt)
 
