@@ -2,28 +2,31 @@
 
 ## Major
 
-- **Admission (shared with PMKAutomaton and PMElementaryParticles).** Four items ask the same thing:
-  tie an abstract operator to an admitted, occupied, persisting configuration. Survey and a shared
-  definition: see Execution below.
-  - Native admission: instantiate the root-kernel envelope with physical invariant features, the
-    clock/reference symmetry representation and a required occupied configuration
-    (`GeneratorConstraints.Data`, `Admissible`; downstream `GeneratorConstraintBoundary`).
-  - Wall and wire inputs: derive the detuning, carrier transfers and paid flag schedule that enter
-    `DetunedWire.detunedWireOperator` and `TollAmplitude.weightedFlagCost` for a specific persistent
-    configuration. Establish the physical generator/mode identification with `WallExchange.H2`:
-    `WallRest.directed_generator` proves the conditional scaled Hamiltonian identity, but downstream KA
-    `WallBridge.directed_not_root_seed` proves the existing odd root-seed obstruction. Derive the
-    beta-event execution and calibration before reading its attempt probability as classical turn
-    workload.
-  - Amplitude spectrum link: relate the downstream Wilson-root additive Hamiltonian to an admitted
-    finite ordered tick and occupied sector. Supply its Economy/flavour-to-wall/address intertwiner and
-    downstream charge readout before using the cyclic zero mode as a physical reference or particle
-    identification.
+- **Admission (shared with PMKAutomaton and PMElementaryParticles).** Records now come top-down: an
+  FC row gives a record with a derived tick and line count (`ModeRecord.tick_forced`,
+  `single_line_iff`; FC `RowRecord`: the electron one line, the muon a composite of five lines). What
+  is left of admission is two items; the KA, EP and PMAction admission items are sub-items of them.
+  - **(a) Preparation: which mode the substrate occupies.** The record's shape is proved (an eigenmode
+    of the walls' Hamiltonian, coherent, six pillars), but nothing selects that mode out of the
+    spectrum (`RestProtocol`: the gapped rest branch, two single-wall zero modes, two zero modes on
+    both walls). Sub-items: KA "on-site coin and occupied mode" (`FixedWalk.fixed_unique`), "maintained
+    reflector" (`WallRestPhase`), "occupied mode and vacuum in the covariant family" (`RestReversal`),
+    "occupied rest mode" (Sector pillars, Protocol), `TypedModes` as the occupied sector; native
+    admission here (`GeneratorConstraints.Data`, `Admissible`: a required occupied configuration).
+  - **(b) Bridge: the bottom-up operator to the top-down record.** The labels a record carries (charge,
+    generation, address) come from the walk; the mass from FC's row. Sub-items: KA carrier/spin/address
+    intertwiner (`GenerationIndex`), coordinate/address intertwiner (`GenerationOrientation`),
+    scalar-dependent fermion operator and mode intertwiner (`LinkCrossing`), `TypedModes` light
+    operator to the EP catalogue; the Wilson-root Hamiltonian's Economy/flavour-to-wall/address
+    intertwiner and charge readout here; the wall generator against the odd root-seed obstruction
+    (`WallRest.directed_generator`, KA `WallBridge.directed_not_root_seed`) and the beta-event
+    execution. Not needed for masses any more: the walk's mass spectrum and factor order (KA
+    `FixedWalk.same_order_masses_can_differ`) and the wire's diagonal weights (the wire carries only
+    mixing; its detuning and flag schedule are Flavor inputs, `DetunedWire.detunedWireOperator`).
   - Occupied program accounting: for a record, visits and valuations are derived
     (`ModeRecord.recordBooking_eq`: one visit per tick, flag `sin^2(E tau / 2)` of the one-tick
-    update); the resource per visit is one registration (`recordBooking_toll`: the booking is the
-    record's Toll in `TollAmplitude`'s unit scale). Open: programs other than a single record
-    (a composite's booking: its lines' Tolls plus the interface's).
+    update); the resource per visit is one registration (`recordBooking_toll`). Open: a composite's
+    booking (its lines' Tolls plus the interface's).
 - **Complex amplitude.** Derive the complex amplitude structure from substrate persistence instead of
   entering it as a modelling premise; the finite gauge measure has site-reflection positivity. Blocker:
   no selection principle fixes the complex structure, and the MassGap branch covers only the
