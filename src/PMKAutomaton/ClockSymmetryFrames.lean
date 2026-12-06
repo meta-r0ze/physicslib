@@ -70,6 +70,16 @@ theorem allFrames_complete : ∀ (p : Fin 3 → Fin 3) (n : Fin 3 → Bool),
 
 def signParity (f : SpatialFrame) : ℕ := (Finset.univ.filter fun i => f.2 i = true).card % 2
 
+/-- One entry of an 8 x 8 integer product, written out (the kernel evaluates this directly;
+`Matrix.mul` goes through a `Finset` sum). -/
+def mulEntry (M N : Matrix (Fin 8) (Fin 8) ℤ) (a b : Fin 8) : ℤ :=
+  M a 0 * N 0 b + M a 1 * N 1 b + M a 2 * N 2 b + M a 3 * N 3 b +
+    M a 4 * N 4 b + M a 5 * N 5 b + M a 6 * N 6 b + M a 7 * N 7 b
+
+theorem mulEntry_eq (M N : Matrix (Fin 8) (Fin 8) ℤ) (a b : Fin 8) :
+    (M * N) a b = mulEntry M N a b := by
+  simp [Matrix.mul_apply, Fin.sum_univ_eight, mulEntry]
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 /-- The diagonal glue forces the same outer sign in both D4 factors. -/
@@ -78,12 +88,12 @@ theorem integral_sign_parity : ∀ (t : Bool) (i j : Fin 48),
       signParity (allFrames i) = signParity (allFrames j) := by
   have table : ∀ (t : Bool) (i j : Fin 48),
       signParity (allFrames i) = signParity (allFrames j) ∨
-        ∃ a b, (frameMatrix t (allFrames i) (allFrames j) * chartMatrix) a b % 4 ≠ 0 := by
+        ∃ a b, mulEntry (frameMatrix t (allFrames i) (allFrames j)) chartMatrix a b % 4 ≠ 0 := by
     decide +kernel
   intro t i j h
   rcases table t i j with hp | ⟨a,b,hbad⟩
   · exact hp
-  · exact False.elim (hbad (h a b))
+  · exact False.elim (hbad (by rw [← mulEntry_eq]; exact h a b))
 
 abbrev FramePair := SpatialFrame × SpatialFrame
 
