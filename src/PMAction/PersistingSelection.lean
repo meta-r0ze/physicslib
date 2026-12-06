@@ -20,6 +20,7 @@ states (`MovingPersists`).
 * `floor_selects`: with a price floor `f` on persisting options, the options at the floor are
   selected.
 
+This is `PersistenceMechanics.FloorSelection` (`no_floor_no_selection`, `floor_selects`) on the wire.
 So a selection exists only if the substrate prices persisting options with a positive floor, and then
 the lightest moving mode sits at that floor. The floor is the lightest mass of the protocol. Its
 value (a discrete event price; FC's electron Margin floor is one event per refresh) is not derived

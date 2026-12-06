@@ -62,75 +62,17 @@ object's own substrate execution, with `Persists` proved. Shapes: `AdmittedExecu
 | Currents and decays | Q/B/L at vertices (EP); external states and currents (Decay); charged-current contract (Flavor); typed-sector admission for decay (KAutomaton); `DecayChannel` (PersistenceMechanics) | the transition between two admitted instances |
 | Composites | occupied proton and neutron cones (Hadrons); `System` (Atoms) | an instance whose components are admitted instances |
 
-Plan:
-1. One interface, here in PMAction (the lowest library with substrate dynamics): an admitted
-   execution is a lattice state type, a tick update, an occupied initial state and a projection to
-   `PillarNecessity.State` whose trace meets the `Model` step equations; it owes `Persists`.
-   Done: `PMAction.AdmittedExecution` with `six_pillars`, `trace_viable` (module `PMAction.AdmittedExecution`).
-2. A first complete instance, chosen as the simplest persisting object: the reference-generation
-   charged record at rest (`MassHop.rest_on_time_steps`: a pure time step, every branch closing
-   within the tick, no long branch). Field readings and their sources:
+Open, by object (the shapes and the record instances are in the OVERVIEW, "Admitted execution"):
 
-   | Field | Reading | Source | Status |
-   | --- | --- | --- | --- |
-   | state, tick, start | the record's packet under one link firing per tick; start on a rest packet | `MassHop.packets`, `isTimeStep`; `PMAction.MassCurrency.energy_events` | in place |
-   | Toll: `tollFloor` | one tick: the update is discrete | the tick count | forced |
-   | Governor: `gain`, `feedback` | the amplitude norm; the update is unitary, so gain 1 | `UnitaryPillars.feedback_governor`, `gain_exactly_one`; the update's factors are unitary (`PMAction.Admission.direction_admitted`, `coin_admitted`) | forced |
-   | Capacity: `intake`, `demand` | the rest eigenphase per tick, demanded and supplied by the update | `ModeRecord.modeUpdate_mode`, `OccupancyCost.massEvents` | in place |
-   | Map: `reference`, `drift`, `mapGain` | the held reference phase; drift the phase per tick; restored every refresh | `OccupancyCost` unit; `RegulatoryLabels.restores_iff` (TierPersistence) | in place as readings |
-   | Margin: `position`, `viable`, `radius` | displacement from the rest site in link units; viable the open half-link cell | `RestExecution.nearest_site` | in place |
-   | Protocol: `UnitaryProtocol` (drives `a`, `b`, coupling `J`, flow) | the two walls (chiral components) of the wall block; drives their phases (the detuning); coupling the wall exchange | `NativeExternal.wall_block`; moving: `MovingRecord.movingProtocol`; rest: `RestProtocol.actualRestProtocol` | in place |
-
-   In place (`PMAction.RestExecution`): Toll, Governor, Map, Margin (`nearest_site`) and Capacity
-   (the update advances its eigenmode by its eigenphase per tick, `ModeRecord.modeUpdate_mode`; the electron's theta is 1/Delta, `electron_phase`) read; Protocol as a coherent
-   `UnitaryProtocol` input. `restExecution_persists`, `restExecution_six_pillars`.
-   KA (above this library): `SectorPillarsCPG` reads Capacity (line intake `pi * Delta` per refresh
-   against the principal rest phase) and `SectorToll` reads Toll (`discrete_toll`); `RestExecution`
-   uses the same Capacity reading. The rest Hamiltonian's wall facts and the split-update Governor
-   live in `RestProtocol`. New here: the `AdmittedExecution` interface (trace equal to the
-   reading), the instance, Margin (`nearest_site`), and motion (`WallDrives`, `MovingRecord`: opposite
-   chiral drives, exchange the light mass `m`, a singular value of
-   `ReferenceWallFactorization`'s light block). Protocol is a slot in
-   `PillarNecessity.Model E P` (`ProtocolReading`); a unitary execution uses
-   `UnitaryPillars.UnitaryProtocol` (coherent forces `J != 0`); the moving record is one
-   (`MovingRecord.movingProtocol`, coherent iff `m != 0`). Rest: `RestProtocol` (scalar pair inside
-   `ReferenceDetuning.Hw d 0`; `rest_record_persists`, `rest_record_six_pillars`). Substrate state:
-   `RestProtocol.restRecord` (clock and occupied amplitude; feedback the conserved norm). The tick is
-   the full update `exp(-i tau Hw d 0)` (`ModeRecord.modeUpdate_mode`: on the mode, phase `E tau`). `Hw d 0` has
-   spectrum `+-sqrt(d^2+1)` and `0`, so `restMode` is the gapped branch. The light record is
-   `MovingRecord.lightRecord`: the light block `[[epsilon, m], [m, -epsilon]]` in motion (at rest both
-   drives are `0` and Protocol is not forced; accepted: the light record's Protocol is the moving
-   case), eigenphase `sqrt(epsilon^2 + m^2) tau`, six pillars (`lightRecord_six_pillars`). Light mass per
-   generation: `m_g` is a singular value of the wire `M = diag kappa_R (delta + cyc kappa_O)`
-   (`DetunedWire`, `ReferenceWallFactorization`). At the economy-selected flip `delta^3 = -prod kappa_O`
-   one singular value is exactly zero (`OtherWallStationary.light_zero_mode`,
-   `ExactZeroMode.exact_zero_mode`), and `MovingRecord.null_mode_decoheres` shows that generation's
-   moving record cannot keep its Protocol: persistence forces the lightest mass (`m_e`, `m_u`, `m_d`)
-   to come from outside the wire (the protocol register, KA `GluedRegister`). Tests (2026-12-06):
-   `economy_selects` ranges over every (flip, state) pair, including the massless null mode, so
-   Economy there is not restricted to persisting options; but the null mode is stationary, and a
-   stationary mode persists like the reference background (Protocol is forced only in motion), so
-   the restriction removes it only as a moving particle. A one-leg lift `eps` on the resonance
-   (`ResonanceLift.shifted`) gives `m1/m3` linear in `eps`; with `s` fitted to `m2/m3` the `eps`
-   each protocol needs is e `4.9/43`, d `19.1/43`, u `0.62/43` (`tools/resonance_lift_scan.py`):
-   one event (`1/43`) for every protocol fails. The needed ratios (u : e : d about 1 : 8 : 31) match no
-   register count (reference-stabilizer label orbits 1, 3 / 4 / 4, `tools/register_candidates_check.py`)
-   and rest on fitted `s`, `k = alpha/2` and scale-dependent quark ratios. Role of the null mode:
-   `economy_selects` uses it as the other wall's stationary background (the option that fixes the
-   flip), while `ExactZeroMode` and the readout scan use it as the lightest particle. It cannot be
-   both: as a background each protocol keeps only two massive wire modes; as the lightest particle it
-   must move and so needs a mass (`null_mode_decoheres`). Next: redo the flip selection with Economy
-   over persisting options (the flip, or a one-leg lift, sits at the smallest offset that gives the
-   lightest moving mode a mass), so the lift is that protocol's mass floor. Done in Lean:
-   `PersistingSelection` (`no_persisting_minimum`: over persisting options the energy price has no
-   minimum on a continuum, every option is undercut nearer the resonance; `floor_selects`: with a
-   positive price floor the floor options are selected). So selection needs a floor, and the
-   lightest moving mass is it. Open: the floor's value per protocol; the
-   two heavier singular values need `k/K` (`tools/protocol_readout_scan.py`); the tick duration then
-   follows from one identification, `m_e tau = 1/Delta` (`RestExecution.electron_phase`), not a fit.
-   Composites: `PMAction.CompositeExecution` (parts plus a binding Protocol; `pillars`,
-   `unbound_not_persists`). Transitions: `PMAction.TransitionExecution` (before, handoff tick, carry,
-   free products; `history_viable`, `not_persists_of_missing`). Each application owes which pillar
-   `before` lacks, the carry from its own update, and what the carry conserves.
-3. Then the other rows, each as an instance or a transition between instances. Most items above
-   become one field each.
+- **Fermion mode (the record).** Light mass per generation: the lightest moving mass is a price
+  floor (`PersistingSelection`; the wire's resonance null mode cannot persist in motion,
+  `MovingRecord.null_mode_decoheres`). Open, one calibration chain: the floor's value per protocol
+  (candidate: FC's electron Margin floor, one event per refresh); `k/K` for the two heavier singular
+  values (`tools/protocol_readout_scan.py`); the tick duration `tau`, from `m_e tau = 1/Delta`
+  (`RestExecution.electron_phase`). A uniform one-leg lift fails (`tools/resonance_lift_scan.py`:
+  e `4.9/43`, d `19.1/43`, u `0.62/43`). Also open: the preparation selecting the occupied mode.
+- **Vacuum cell.** Capacity and Toll of the cell as an execution (`CommonResponse.bookedCapacity`).
+- **Colour record.** Map and Margin for an isolated non-singlet (KA `ColourMap`).
+- **Currents and decays.** Each transition owes the pillar `before` lacks, the carry from its own
+  update and what the carry conserves (first instance: Decay `MuonTransition`, carry open).
+- **Composites.** Parts and their binding Protocol (Hadrons cones, Atoms `System`).
