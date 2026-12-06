@@ -153,10 +153,11 @@ theorem Phi_hasDerivAt {y : ℝ} (h0 : 0 < y) (h1 : y < 1) : HasDerivAt Phi (F1 
     (quart_hasDerivAt (3/2) (-5) 2 5 0 y))
   unfold Phi
   convert h using 1
-  simp only [Function.comp_def, sub_sub_cancel]
-  unfold F1 F0 quart
-  field_simp
-  ring
+  · rfl
+  · simp only [sub_sub_cancel]
+    unfold F1 F0 quart
+    field_simp
+    ring
 
 theorem F1_intervalIntegrable : IntervalIntegrable F1 volume 0 1 := by
   have hD1 : ContinuousOn (fun y : ℝ => dilog (1 - y)) (Icc 0 1) :=

@@ -4,40 +4,38 @@ This repository contains Lean proofs for the Physics application of Persistence 
 
 Persistence Mechanics describes the basic mechanics for any complex system that persists.  More about persistence mechanics can be found here: https://github.com/meta-r0ze/Persistence-Mechanics 
 
-Given the postulates from Persistence Mechanics that anything that persists has Finiteness, Conservation, and Causality and that the vacuum persists, we test that here.
-This output is an informational theoretic dual to the standard model. The Lean proofs are as followed, each building only on what comes before it.
+The premise is simple: if the universe persists, its substrate and dynamics must satisfy the structural and informational constraints of Persistence Mechanics without hand-inserted Standard Model parameters. We test that here.
+
+The result is an informational theoretic dual to the standard model. The Lean proofs are as followed, each building on what comes before it.
 
 The core Lean proofs for persistence mechanics
  * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection
 
 PM applied to the Vacuum
  * [Substrate](src/PMSubstrate): PM to the vacuum to derive the E8 lattice with its split on D4, clock 43, invariants, etc.
- * [Action](src/PMAction) - PM dynamics on the substrate to get the Lagrangian and General Relativity and gauge/scalar transport.
- * [Constants](src/PMConstants) - The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
+ * [Action](src/PMAction): PM dynamics on the substrate to get the Lagrangian and General Relativity and gauge/scalar transport.
+ * [Constants](src/PMConstants): The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
 
 PM applied to the E8 substrate action
- * [KAutomaton](src/PMKAutomaton) - Aligned E8 geometry, clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
- * [Fermion Constants](src/PMFermionConstants) - Fermion-sector partition coefficients: Tier Ladder subsystems, rows and permanent v1/v2 records.
- * [Elementary Particles](src/PMElementaryParticles) - Carrier catalogue, labels and generation geometry; stability and the mass-free decay machinery. The Tier Ladder lives in PMFermionConstants.
- * [Elementary Particle Decays](src/PMElementaryParticlesDecay) - Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
- * [Flavor](src/PMFlavor) - Information transfer (flavor mixing, wall spectra, propagation)
+ * [KAutomaton](src/PMKAutomaton): Reversible cellular automaton on the E8 substrate (has: OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
+ * [Fermion Constants](src/PMFermionConstants): Fermion-sector partition coefficients: Tier Ladder subsystems, rows and permanent v1/v2 records.
+ * [Elementary Particles](src/PMElementaryParticles): Carrier catalogue, labels and generation geometry; stability and the mass-free decay machinery. The Tier Ladder lives in PMFermionConstants.
+ * [Elementary Particle Decays](src/PMElementaryParticlesDecay): Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
+ * [Flavor](src/PMFlavor): Information transfer (flavor mixing, wall spectra, propagation)
  
 PM applied on top of the Tier Ladder
- * [Hadrons](src/PMHadrons) - Composites systems: proton, neutron, etc. Their mass and decays.
- * [Atoms](src/PMAtoms) - Further recursive systems: nucleus (the shape is sort of like chemistry), shell, atom (e8p has full periodic table list of particles that can persist)
+ * [Hadrons](src/PMHadrons): Composites systems: proton, neutron, etc. Their mass and decays.
+ * [Atoms](src/PMAtoms): Further recursive systems: nucleus (the shape is sort of like chemistry), shell, atom (e8p has full periodic table list of particles that can persist)
 
 Looking at the E8 Substrate lifespan
- * [Cosmology](src/PMCosmology) - The lifetime of the substrate systems (expansion of the universe equations, etc)
+ * [Cosmology](src/PMCosmology): The lifetime of the substrate systems (expansion of the universe equations, etc)
 
 Todo: need to write a better overview, but as a placeholder here is my blog summary from April 2026 which walks through the layers at a high level.
 https://metamagic.substack.com/p/persistence-mechanics-and-the-quantum-vacuum
 
-The Lean proofs are conversions and the goal is to only assume that some things persist without inserting anything from the Standard Model, known physics equations or constants.
-
-
 # Results
 
-tools/e8p can output all or any specific lean values and the matching experimental value.
+The Lean proofs generate values seen on this E8 substrate. Using tools/e8p one can print all or any specific lean values and the matching experimental value against the Standard Model, known physics equations or constants.  
 
 The full list of values can be seen here: [e8p.txt](tools/e8p/e8p_output.txt)
 
@@ -45,7 +43,7 @@ Example:
 - **1836.152673444–1836.152673445** The Lean proton/electron mass ratio
 - **1836.152673426 ± 0.000000032** The experimental reference 
 
-Every value has a Lean proof chain that can be outputed:
+Every value has a Lean proof chain that can be outputted:
 
 ```sh
 ./build.sh e8p
@@ -62,7 +60,7 @@ e8p can also generate audits for some or all of the results with --audit
 
 ## Atoms
 
-The lean proofs go from quantum mechanics to classical mechanics and so you can output information about atoms (no mass gap btw).
+The lean proofs go from quantum mechanics to classical mechanics and so you can output information about atoms.
 
 - `e8p --shells` prints the nuclear shell closures
 - `e8p --masses=6,6` outputs the carbon-12 mass ledger
@@ -91,6 +89,7 @@ README.md           build, layout and import boundary
 OVERVIEW.md         what is checked, with theorem entry points
 TODO.md  what remains open from the paper conversion
 ```
+
 How a lattice gives continuum results, and when it does not, is explained in
 [`src/PMElementaryParticlesDecay/PolarMeasure.lean`](src/PMElementaryParticlesDecay/PolarMeasure.lean).
 
