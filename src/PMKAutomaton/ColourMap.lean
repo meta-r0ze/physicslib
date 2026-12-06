@@ -181,4 +181,39 @@ theorem symmetric_move_free {ι : Type*} [Fintype ι] [DecidableEq ι] (H U : Ma
   rw [mulVec_mulVec, hc, ← mulVec_mulVec, star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, h,
     one_mulVec]
 
+/-! ## A lone colour vector has no invariant readout; a pair does
+
+Gauge invariance (PMAction `GaugeInvariance`: the action and its survival weight are invariant
+under a unitary at every site) leaves only invariant readouts. A linear readout `w . phi` of a lone
+colour vector that is unchanged by the colour rotations `diag(-1, -1, 1)` and `diag(1, -1, -1)` (both
+in `SU(3)`) is zero (`lone_colour_no_readout`). A partner gives one: `psi^dagger phi` is unchanged
+when the same unitary acts on both (`pair_readout_invariant`). So the colour of an isolated
+non-singlet is unreadable, and a colour reference must be a partner. -/
+
+/-- **A linear readout of a lone colour vector unchanged by two colour sign flips is zero.** -/
+theorem lone_colour_no_readout (w : Fin 3 → ℂ)
+    (h1 : ∀ φ : Fin 3 → ℂ, w ⬝ᵥ (Matrix.diagonal ![-1, -1, 1] *ᵥ φ) = w ⬝ᵥ φ)
+    (h2 : ∀ φ : Fin 3 → ℂ, w ⬝ᵥ (Matrix.diagonal ![1, -1, -1] *ᵥ φ) = w ⬝ᵥ φ) : w = 0 := by
+  have a0 := h1 (Pi.single 0 1)
+  have a1 := h1 (Pi.single 1 1)
+  have a2 := h2 (Pi.single 2 1)
+  simp [dotProduct, Matrix.mulVec, Matrix.diagonal, Fin.sum_univ_three, Pi.single_apply] at a0 a1 a2
+  ext i
+  fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Pi.zero_apply] <;>
+    first
+    | assumption
+    | linear_combination (-1 / 2 : ℂ) * a0
+    | linear_combination (1 / 2 : ℂ) * a0
+    | linear_combination (-1 / 2 : ℂ) * a1
+    | linear_combination (1 / 2 : ℂ) * a1
+    | linear_combination (-1 / 2 : ℂ) * a2
+    | linear_combination (1 / 2 : ℂ) * a2
+
+/-- **A pair readout is invariant** under any unitary acting on both. -/
+theorem pair_readout_invariant {n : Type*} [Fintype n] [DecidableEq n] (U : Matrix n n ℂ)
+    (hu : U ∈ unitary (Matrix n n ℂ)) (ψ φ : n → ℂ) :
+    star (U *ᵥ ψ) ⬝ᵥ (U *ᵥ φ) = star ψ ⬝ᵥ φ := by
+  have h : Uᴴ * U = 1 := hu.1
+  rw [star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, h, one_mulVec]
+
 end PMKAutomaton.ColourMap
