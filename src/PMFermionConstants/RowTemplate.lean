@@ -12,7 +12,7 @@ coefficients (`Coefficients`).
 | --- | --- | --- | --- |
 | held provision less the unit | Capacity | always (unit kept only at tier 0) | `P - 1` |
 | reference credit | Rule-1 credit | owned boundary, tier >= 1 | `-chi` |
-| Toll legs | Toll | tier >= 1 | `(sigma + chi) a/(1 - a)` |
+| Toll legs | Toll | tier >= 1 | `legs a/(1 - a)` (lepton `sigma + chi`, colour `D`) |
 | Margin | Margin | tier >= 1 | `margin P` |
 | holonomy | Protocol | a closing branch, owned boundary, tier >= 1 | `-pi chi` |
 | return coordination | Protocol | carried (no closing branch) | `-D` |
@@ -45,12 +45,15 @@ structure Switches where
   closing : Bool
   carried : Bool
   ownedBoundary : Bool
+  /-- Toll legs without the unit: `sigma + chi` for the charged-lepton rows
+  (`Localization.leg_probes`), `D` for a colour record (`Localization.colour_leg_probe`). -/
+  legs : ℕ
 
 /-- The row: held provision `P` less the unit, plus the switched pillar terms. -/
 def row (sw : Switches) (P : ℝ) : ℝ :=
   P - (if 1 ≤ sw.tier then 1 else 0)
   - (if sw.ownedBoundary = true ∧ 1 ≤ sw.tier then (chi : ℝ) else 0)
-  + (if 1 ≤ sw.tier then toll (sigma + chi) causalCoupling else 0)
+  + (if 1 ≤ sw.tier then toll sw.legs causalCoupling else 0)
   + (if 1 ≤ sw.tier then margin P else 0)
   - (if sw.closing = true ∧ sw.ownedBoundary = true ∧ 1 ≤ sw.tier then Real.pi * chi else 0)
   - (if sw.carried = true then (D : ℝ) else 0)
@@ -60,9 +63,9 @@ def row (sw : Switches) (P : ℝ) : ℝ :=
 def leptonProvision (n : ℕ) : ℝ :=
   1 + (if 1 ≤ n then (sigma : ℝ) * Delta else 0) + (if 2 ≤ n then (chi : ℝ) * Delta ^ 2 else 0)
 
-def eSwitches : Switches := ⟨0, true, false, true⟩
-def muSwitches : Switches := ⟨1, true, false, true⟩
-def tauSwitches : Switches := ⟨2, false, true, true⟩
+def eSwitches : Switches := ⟨0, true, false, true, sigma + chi⟩
+def muSwitches : Switches := ⟨1, true, false, true, sigma + chi⟩
+def tauSwitches : Switches := ⟨2, false, true, true, sigma + chi⟩
 
 /-- **The lepton switches are lattice facts.** Placed indices 1, 0, 2 (e, mu, tau): no long
 branch; long and closing branches in every packet; every branch long. -/
@@ -108,6 +111,28 @@ theorem colour_cone_inside_carried (shape : PMSubstrate.PersistencePremises.Caus
         ((Finset.univ.image f) ×ˢ Localization.areaCone shape Delta)).card = sigma * Delta ^ 2 := by
   rw [Finset.union_eq_left.2 (Finset.product_subset_product_left (Finset.subset_univ _)),
     Finset.card_product, Finset.card_univ, Fintype.card_fin, Localization.area_card, sigma_eq]
+
+/-! ## Colour rows (down family)
+
+Switches from the lattice: s (placed index 0) has a closing branch in every packet, b (index 2)
+carries every branch (`MassHop.down_pattern`, `third_quark_coordination`); a colour record owns no
+boundary (`BoundaryCredits.colour_requires_nothing`). Provisions: s holds the colour line
+`D Delta` (`Localization.colour_row`); b holds `sigma Delta^2` (`colour_cone_inside_carried`).
+Colour rows are compared only as ratios (`ReadoutScale`); the payload `eta` cancels. -/
+
+def sSwitches : Switches := ⟨1, true, false, false, D⟩
+def bSwitches : Switches := ⟨2, false, true, false, D⟩
+
+theorem row_s : row sSwitches ((D : ℝ) * Delta) =
+    (D : ℝ) * Delta - 1 + toll D causalCoupling + margin ((D : ℝ) * Delta) := by
+  simp only [row, sSwitches]
+  norm_num
+
+theorem row_b : row bSwitches ((sigma : ℝ) * Delta ^ 2) =
+    (sigma : ℝ) * Delta ^ 2 - 1 - D + toll D causalCoupling + margin ((sigma : ℝ) * Delta ^ 2) := by
+  simp only [row, bSwitches]
+  norm_num
+  ring
 
 /-! ## Certified enclosures -/
 
@@ -180,5 +205,16 @@ theorem tau_value : (3477.05 : ℝ) < tau ∧ tau < 3477.06 := by
   have h := row_bounds .tau
   norm_num [rowBounds] at h
   exact ⟨by unfold tau; linarith [h.1], by unfold tau; linarith [h.2]⟩
+
+/-- **b over s.** The down-family ratio at one scale: 54.026 (data: mb/ms = 53.93(12),
+FNAL/MILC/TUMQCD 2018). -/
+theorem b_over_s :
+    (54.025 : ℝ) * row sSwitches ((D : ℝ) * Delta) < row bSwitches ((sigma : ℝ) * Delta ^ 2) ∧
+      row bSwitches ((sigma : ℝ) * Delta ^ 2) < 54.027 * row sSwitches ((D : ℝ) * Delta) := by
+  have ht := toll_cert 4
+  norm_num [toll_formula] at ht
+  rw [row_s, row_b]
+  norm_num [margin_exact, toll_formula, sigma_eq, Delta_eq, D_eq] at *
+  constructor <;> linarith [ht.1, ht.2]
 
 end PMFermionConstants.RowTemplate
