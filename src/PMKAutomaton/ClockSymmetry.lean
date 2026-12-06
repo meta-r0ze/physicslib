@@ -619,6 +619,6 @@ theorem aligned_placements_are_ten :
             pairing r a = 0 ∧ pairing r b = 0 ∧ pairing r c = 0 ∧ pairing r β = 0 := by
   decide +kernel
 
-theorem tenInternal_sizes : tenInternal.all (fun I => I.length = 24) = true := by decide
+theorem tenInternal_sizes : tenInternal.all (fun I => I.length = 24) = true := by decide +kernel
 
 end PMKAutomaton.ClockSymmetry
