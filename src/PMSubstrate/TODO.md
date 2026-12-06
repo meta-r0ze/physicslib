@@ -33,9 +33,9 @@ transfer within reserve), or a transition (`PMAction.Execution.TransitionExecuti
 found no complete instance in the modules below. These are missing mechanisms to derive, not
 additional premises or changes to numerical values.
 
-Layers: `Impedance` is an interface (Paper III's Impedance Matching: reflected load within reserve); `RequirementMap` belongs to the vacuum cell's record, a stationary record (`PersistenceMechanics.StationaryNecessity`: only Capacity and Toll are owed).
+Layers: `RequirementMap` belongs to the vacuum cell's record, a stationary record (PMAction `Execution.VacuumCell`; only Capacity and Toll are owed, Toll is the physical tick). `Impedance` is an old reading and may be wrong: its six pillar terms do not fit a stationary cell, and the cell does not use it; its value is `alpha`'s comparison number and stays.
 
 | System | Existing object | Open mechanism |
 | --- | --- | --- |
-| `Impedance` | `impedance`: signed sum of six scalar terms. | Capacity: no reserve/intake/demand trajectory. Margin, corrected-record Map, Protocol reading, duration-floor Toll and feedback Governor are not supplied by the scalar sum. Unit weights remain a model definition. |
-| `RequirementMap` | `geometric_reading`: finite cost levels and bijective update; `consequence_holds`: substrate consequences. | Map: no record with positive drift and reference repair. Margin: no robust viable boundary. The requirements instance is not the combined six-mechanism lifetime model; resource, replica, duration-floor and feedback dynamics remain to be identified. |
+| `Impedance` | `impedance`: signed sum of six scalar terms (old reading, may be wrong). | Re-derive what the six terms price, or retire the pillar reading and keep the number; not the vacuum cell's model. |
+| `RequirementMap` | `geometric_reading`: finite cost levels and bijective update; `consequence_holds`: substrate consequences. | Capacity: the cell's demand per tick from its cost levels, for `VacuumCell.model`. |

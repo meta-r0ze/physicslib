@@ -55,12 +55,13 @@ transfer within reserve), or a transition (`PMAction.Execution.TransitionExecuti
 found no complete instance in the modules below. These are missing mechanisms to derive, not
 additional premises or changes to numerical values.
 
-Layers: `RequirementTable`, `RequirementComplement` and `BalancedAvailability` are the vacuum cell's budget (Capacity Partitioning: service within capacity, bounded backlog); the cell is a stationary record, so only Capacity and Toll are owed (`PersistenceMechanics.StationaryNecessity.persists_iff`).
+Done: `BalancedAvailability.vacuum_cell_serves` (the balanced payload workload, `16 * overhead` per tick, fits sixteen lines; reading: one payload operation is one event).
+
+Layers: `RequirementTable`, `RequirementComplement` and `BalancedAvailability` are the vacuum cell's budget (Capacity Partitioning: service within capacity, bounded backlog); the cell is a stationary record, so only Capacity and Toll are owed (`PersistenceMechanics.StationaryNecessity.persists_iff`). The record is PMAction `Execution.VacuumCell` (lines of intake `pi` per tick, the physical tick as its Toll); Map, Margin, Protocol and Governor are not owed by these rows.
 
 | System | Existing object | Open mechanism |
 | --- | --- | --- |
-| `RequirementTable` | `colour_column`, `active_column`, `hyper_column`: representation and routing requirements. | Map: no drifting identity record or correction signal; Margin: no robust viable set. Channel multiplicities do not give resource, replica, duration-floor or feedback dynamics. |
-| `RequirementComplement` | `hyper_is_complement`, `colour_requirement`: conditional refresh cover and moved-channel counts. | Map: a refresh allocation is not a correction recurrence. Margin, resource balance, Protocol reading, duration-floor Toll and feedback Governor remain to be supplied by a physical execution. |
-| `BalancedAvailability` | `balanced_payload_mean`, `required_work_cannot_be_skipped`: cycle service and a conditional bounded-backlog obstruction. | Capacity has a genuine service constraint, but no full reserve/viability model. Map: no drifting record/correction; Margin: no viable boundary. Replica Protocol, duration-floor Toll and feedback Governor are also absent from the service model. |
+| `RequirementTable` | `colour_column`, `active_column`, `hyper_column`: representation and routing requirements. | Capacity: the cell's demand per tick from these requirements (which channels the cell services each tick), for `VacuumCell.model`. |
+| `RequirementComplement` | `hyper_is_complement`, `colour_requirement`: conditional refresh cover and moved-channel counts. | Capacity: the refresh cover as demand per tick, for `VacuumCell.model`. |
 
 - Derive physical full direction-register occupation and its independent-line/clock realization before using the canonical `CarrierDirectionRegister` count as a particle phase budget.

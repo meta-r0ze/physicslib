@@ -1,10 +1,16 @@
 import PMConstants.AvailabilityAudit
 import PMConstants.WorkloadLedger
+import PMAction.Execution.VacuumCell
 
 /-! Collision semantics can give the aggregate payload count along each single
 43-cycle. Four targets per row suffice; uniform direction mixing and uniform
 per-channel availability are not required. The target map and collision rule
-remain operational premises. -/
+remain operational premises.
+
+`vacuum_cell_serves`: the balanced payload workload per tick (`16 * overhead`, about `15.9`) fits
+the vacuum cell's sixteen lines (PMAction `Execution.VacuumCell`: intake `pi` per tick per line, the
+physical tick), so the cell serving it persists. Reading: one payload operation is one event, a
+phase of `1` per tick in the cell's units (`OccupancyCost.massEvents`). -/
 noncomputable section
 namespace PMConstants.BalancedAvailability
 open Finset PMConstants.General.ReferenceCapacity PMConstants.AvailabilityAudit
@@ -90,5 +96,15 @@ theorem balanced_aggregate_share (tgt : Fin 16 → Grid) (hb : Balanced tgt) (o 
   simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
   norm_num only [Nat.cast_ofNat]
   norm_num [PMConstants.clockRatio, PMConstants.footprint, PMConstants.overhead]
+
+/-- **The vacuum cell serves the balanced workload and persists** on its sixteen lines. -/
+theorem vacuum_cell_serves (tgt : Fin 16 → Grid) (hb : Balanced tgt) (o : Grid) :
+    (PMAction.Execution.VacuumCell.model 16
+      ((∑ k : Fin PMSubstrate.E8Values.Delta, executed tgt (gridTick^[k.val] o))/43)).Persists := by
+  rw [balanced_payload_mean tgt hb o]
+  apply PMAction.Execution.VacuumCell.service_persists
+  have h1 : PMConstants.overhead ≤ 1 := by norm_num [PMConstants.overhead]
+  push_cast
+  linarith [Real.pi_gt_three]
 
 end PMConstants.BalancedAvailability
