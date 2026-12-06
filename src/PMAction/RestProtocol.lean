@@ -214,7 +214,7 @@ theorem nsq_eq (v : Sites → ℂ) : nsq v = ∑ i, Complex.normSq (v i) := by
   unfold CommonResponse.nsq
   simp only [dotProduct, Pi.star_apply, Complex.re_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp [Complex.normSq_apply, Complex.mul_re] <;> ring
+  simp [Complex.normSq_apply, Complex.mul_re]
 
 theorem nsq_restMode_pos (d : ℝ) : 0 < nsq (restMode d) := by
   rw [nsq_eq]
