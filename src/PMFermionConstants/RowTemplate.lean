@@ -124,19 +124,6 @@ theorem colour_cone_inside_carried (shape : PMSubstrate.PersistencePremises.Caus
   rw [Finset.union_eq_left.2 (Finset.product_subset_product_left (Finset.subset_univ _)),
     Finset.card_product, Finset.card_univ, Fintype.card_fin, Localization.area_card, sigma_eq]
 
-/-- **A colour-blind direction is not a colour axis.** The reference has no colour response
-(`PMConstants.ReferenceStabilizer.colour_unbroken`), so the direction a closing branch holds (the
-reference's) is fixed by every colour swap. A colour axis is moved by some swap. So the held
-direction lies outside the D colour axes: c's line and area share no coordinate-event pair. -/
-theorem colour_fixed_not_axis (f : Fin 4 → Fin 5) (hf : Function.Injective f) (d0 : Fin 5)
-    (hfix : ∀ i j k : Fin 4, f k = d0 → f (Equiv.swap i j k) = d0) : d0 ∉ Set.range f := by
-  rintro ⟨k, rfl⟩
-  have hex : ∀ k : Fin 4, ∃ j : Fin 4, j ≠ k := by decide
-  obtain ⟨j, hj⟩ := hex k
-  have h := hfix k j k rfl
-  rw [Equiv.swap_apply_left] at h
-  exact hj (hf h)
-
 /-! ## Colour rows (down family)
 
 Switches from the lattice: s (placed index 0) has a closing branch in every packet, b (index 2)
@@ -166,12 +153,13 @@ c (up, placed index 0, level 2 of the ladder [0, 2, 3]) has two kinds of packet
 (`MassHop.charm_return_profile`): with a closing branch, and without one. It must cover every
 packet (tier rule), so it holds both: the colour line `D Delta` where long branches are dropped
 (as s), and a carried area `Delta^2` where they are not.
-The carried area is held once (`MassHop.held_return_counts`: a closing branch holds the whole
-configuration, so one valid return; b, with none, has `sigma`). [Reading: a closing branch is a
-held reading of the whole configuration.]
-That direction is the reference's, which no colour swap moves, so it is not a colour axis
-(`colour_fixed_not_axis`, from `PMConstants.ReferenceStabilizer.colour_unbroken`): the line and the
-area share no coordinate-event pair.
+The carried area is held once (`MassHop.held_return_counts`): c's closing branch is the forward
+time step on the parent clock (`MassHop.charm_closing_is_time`: direction `t+`, clock reading 0),
+which re-establishes one direction every tick; b, whose hops read no direction, has `sigma`.
+The colour record's D coordinates are the three spatial lines and its own time
+(`RegulationConsequences.colour_configuration_D`), and its time is not the parent clock
+(`RegulationConsequences.colour_cadence_not_parent`). So the held direction is not a colour
+coordinate: the line and the area share no coordinate-event pair.
 So c holds `Delta^2 + D Delta`. Protocol: every c packet saves 3 and leaves one event
 (`MassHop.charm_return_coordination`), so c's saving is `D - 1 = 3`. -/
 

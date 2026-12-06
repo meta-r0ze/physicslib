@@ -289,16 +289,16 @@ def returnCandidates : Finset (Fin 32 × Fin 32 × Fin 32 × Fin 5) :=
 /-- **One rule for the carried hold count.** State identity
 (`PersistenceMechanics.StateIdentity.validReturns`): a valid return agrees with the reference on
 every reading the record holds; the carried area is held once per valid return.
-[Reading: what a record holds is what one of its persisting components re-establishes every
-refresh.]
 * tau holds its direction (its owned boundary requires references on configuration coordinates,
   `BoundaryCredits.shared_requirements`) but not its boundary orientation: 2 = chi.
-* b holds no reference (`BoundaryCredits.colour_requires_nothing`) and no branch closes
-  (`third_quark_coordination`): it holds the leg bit (no boundary, so it is not an orientation)
-  but not the direction: 5 = sigma (`colour_carried_term`).
-* c has closing branches in half its packets (`charm_return_profile`): a closing branch returns
-  the exact configuration every tick, so c holds the direction too: 1.
-[Reading: a closing branch is a held reading of the whole configuration.] -/
+* b holds no reference (`BoundaryCredits.colour_requires_nothing`), no branch closes
+  (`third_quark_coordination`) and no hop reads a direction (`third_links_read_no_direction`): it
+  holds the leg bit (no boundary, so it is not an orientation) but not the direction: 5 = sigma
+  (`colour_carried_term`).
+* c has closing branches in half its packets (`charm_return_profile`); each is the forward time
+  step (`charm_closing_is_time`), which re-establishes one direction every tick: 1.
+[Reading of state identity: what a record holds is what one of its persisting components
+re-establishes every refresh (`PersistenceMechanics.StateIdentity`).] -/
 theorem held_return_counts :
     (PersistenceMechanics.StateIdentity.validReturns (fun c => (c.2.2.1.val / 2, c.2.2.2))
       returnCandidates (0, 0, 0, 0)).card = 2 ∧
@@ -408,6 +408,51 @@ theorem charm_return_coordination : ∀ c : Fin 3,
           ((branchesC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p).map
             (bestReturnC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p)) 43).card)).Perm
       [(3, 1), (3, 1), (3, 1), (3, 1), (3, 1), (3, 1), (3, 1), (3, 1)] := by
+  decide +kernel
+
+/-! ## Interaction directions on the lattice
+
+The vertex configuration space of Toll has `sigma = 5` interaction directions
+(`PersistencePremises.flipOrientation`). On the lattice a hop root moves its packet in spacetime;
+read in the orthonormal chart (`ClockSymmetry.chart`, first four coordinates spacetime, the clock
+`cu` on axis 0), a root either moves along one spacetime axis or along all four at once.
+`direction`: along the time axis, the sign is kept (the clock only advances): `t+` is 0, `t-` is 1;
+along a spatial axis, the line is the direction (either sign returns along it): x, y, z are 2, 3, 4.
+A diagonal root reads no direction. So `sigma = (D - 1) + 2` counts three spatial lines and two
+time orientations (`BoundaryCredits.configuration_split`). -/
+
+/-- The interaction direction a hop root reads, if any. -/
+def direction (r : V) : Option (Fin 5) :=
+  let v := chart r
+  if v 1 = 0 ∧ v 2 = 0 ∧ v 3 = 0 ∧ v 0 ≠ 0 then some (if 0 < v 0 then 0 else 1)
+  else if v 0 = 0 ∧ v 2 = 0 ∧ v 3 = 0 ∧ v 1 ≠ 0 then some 2
+  else if v 0 = 0 ∧ v 1 = 0 ∧ v 3 = 0 ∧ v 2 ≠ 0 then some 3
+  else if v 0 = 0 ∧ v 1 = 0 ∧ v 2 = 0 ∧ v 3 ≠ 0 then some 4
+  else none
+
+/-- **The charm link reads all sigma directions.** Its eight roots lie on the spacetime axes:
+`t+`, `t-`, and both signs of each spatial line. -/
+theorem charm_link_directions : ∀ c : Fin 3,
+    ((linkRoots 0 (.inl (c, 0)) (.inr (.inl (c, 0)))).map direction).Perm
+      [some 0, some 1, some 2, some 2, some 3, some 3, some 4, some 4] := by
+  decide +kernel
+
+/-- **c's closing branch is the forward time step on the parent clock.** In every charm packet,
+a branch that returns within the tick is the `t+` root, read in phase (clock reading 0): the
+closing branch re-establishes one direction every tick. -/
+theorem charm_closing_is_time : ∀ c : Fin 3, ∀ p ∈ packets 0 (.inl (c, 0)),
+    ∀ r ∈ branchesC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p,
+      bestReturnC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p r = 0 →
+        direction r = some 0 ∧ clockReading r = 0 := by
+  decide +kernel
+
+/-- **The third-generation links read no direction.** Every root of tau's link and of b's (every
+colour) moves along all four spacetime axes at once, so no hop re-establishes an interaction
+direction. -/
+theorem third_links_read_no_direction :
+    (linkRoots 2 (leptonL 1) (leptonR 1)).all (fun r => direction r = none) = true ∧
+    ∀ c : Fin 3, (linkRoots 2 (.inl (c, 1)) (.inr (.inl (c, 1)))).all
+      (fun r => direction r = none) = true := by
   decide +kernel
 
 /-- A pure time step: the packet's spacetime part is the clock direction (either sign),
