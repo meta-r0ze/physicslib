@@ -1,7 +1,7 @@
 import PMAction.WallSeesaw
-import PMAction.WallDrives
+import PMAction.Execution.WallDrives
 import PersistenceMechanics.UnitaryPillars
-import PMAction.ModeRecord
+import PMAction.Execution.ModeRecord
 
 /-!
 # A moving record needs the wall exchange (Protocol)
@@ -37,7 +37,7 @@ On the light block at rest both drives are `0`: Protocol is forced by motion, no
 -/
 
 noncomputable section
-namespace PMAction.MovingRecord
+namespace PMAction.Execution.MovingRecord
 open Matrix PersistenceMechanics.UnitaryPillars
 
 /-- The record's two-wall generator: drives `+-epsilon`, exchange the light mass `m`. -/
@@ -172,4 +172,4 @@ theorem null_mode_decoheres (ε E : ℝ) (hε : ε ≠ 0) (v : Fin 2 → ℂ) (h
     ¬ (movingProtocol ε 0 E hε v hboth).Coherent :=
   fun h => movingProtocol_needs_exchange ε 0 E hε v hboth h rfl
 
-end PMAction.MovingRecord
+end PMAction.Execution.MovingRecord

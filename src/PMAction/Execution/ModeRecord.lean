@@ -1,4 +1,4 @@
-import PMAction.RestExecution
+import PMAction.Execution.RestExecution
 import PMAction.AlignedRestPhase
 import PMAction.CommonResponse
 
@@ -22,7 +22,7 @@ block in motion). The position is read in the record's own cell (`0`).
 -/
 
 noncomputable section
-namespace PMAction.ModeRecord
+namespace PMAction.Execution.ModeRecord
 open Matrix PersistenceMechanics PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
 open PMAction.CommonResponse (nsq)
 
@@ -158,4 +158,4 @@ theorem recordBooking_eq (H : Matrix ι ι ℂ) (v : ι → ℂ) (E τ : ℝ) (T
   simp only [mode_flag_const, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
   ring
 
-end PMAction.ModeRecord
+end PMAction.Execution.ModeRecord

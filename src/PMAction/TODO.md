@@ -29,6 +29,20 @@
   [MassGap/README.md](MassGap/README.md)). The Lorentzian signature is the Substrate premise
   `SignaturePostulate` (PMSubstrate TODO); Action inherits it.
 
+- **Gauge layer at its derived coupling.** `GaugePriceScale` fixes `β = 1/2` on `Re tr(1 − U)`
+  (`β_W = N/2`). Open: the area law (Wilson loops decay with area) at this `β` on the D4 triangle
+  lattice. This is the flux floor of `PersistenceMechanics.FluxShells` for colour (EP TODO,
+  confinement). Candidate tool: the polymer/contour machinery of `MassGap` (Dobrushin criterion,
+  `PolymerConvergence`); check whether `β = 1/2` is inside its convergence region.
+- **Composite interface (Paper III).** `Execution.CompositeExecution` binds parts by a Protocol
+  reading only. The interface between a composite and its parts is governed by the three nested
+  rules: overhead within capacity (`CapacityPartitioning`), parts encoded relative to a reference
+  (`ReversibleEncoding.relational`; a lone colour is the unrecoverable global shift,
+  `differences_without_reference_not_injective`, KA `ColourMap.lone_colour_no_readout`), and a
+  transfer law at the boundary (`ImpedanceMatching`). Give the binding that interface data; then
+  confinement reads as an isolated source with no reference and unbounded overhead
+  (`FluxShells.isolated_source_not_persists`).
+
 ## Minor
 
 - **Cutoff remainder, outer zone.** `FiniteKernel.shell_finite` bounds the finite one-loop kernel in

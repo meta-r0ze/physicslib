@@ -1,4 +1,4 @@
-import PMAction.ModeRecord
+import PMAction.Execution.ModeRecord
 import PMAction.LatticeGibbs
 
 /-!
@@ -48,7 +48,7 @@ theorem basis_flags (U : Matrix n n ℂ) (hu : U ∈ unitary (Matrix n n ℂ)) :
     simp [Pi.single_apply, Matrix.one_apply, Matrix.sub_apply]
   have hentry (a : n) : nsq (fun i => (1 - U) i a) =
       1 - 2 * (U a a).re + ∑ i, Complex.normSq (U i a) := by
-    rw [ModeRecord.nsq_eq]
+    rw [Execution.ModeRecord.nsq_eq]
     rw [show (fun i => Complex.normSq ((1 - U) i a)) = fun i =>
         (if i = a then 1 - 2 * (U a a).re else 0) + Complex.normSq (U i a) by
       funext i

@@ -8,8 +8,9 @@ mass gap. Lean source is the ground truth; this file is a map.
 **What this is not.** In PM the gauge field is a different object: continuous unitary links,
 generated coherently by the E8 root-response operators under smooth controls
 (`Machine/NativePacketUpdate`). Discrete root permutations cannot supply it
-(`NativePacketRouting.pure_permutation_refinement_trivial`). The Wilson action is not derived as a
-survival cost (`LatticeGibbs`), and the gauge group and `β` are not selected (`D4Gauge`,
+(`NativePacketRouting.pure_permutation_refinement_trivial`). The Wilson action is the survival
+cost of complete basis probing at the Toll unit, with `β = 1/2` on `Re tr(1 − U)`
+(`GaugePriceScale.survival_is_gibbs`); the gauge group is not selected (`D4Gauge`,
 `LinkConsistency`). So the gap of the gauge layer is the general quantum Yang–Mills problem, which
 is out of scope (`AGENTS.md`; see [PMAction open list](../TODO.md), scope premises). The gauge layer's classical continuum
 limit and finite-volume Euclidean setup live in `PMAction` proper (`LatticeGibbs`,

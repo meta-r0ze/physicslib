@@ -1,4 +1,4 @@
-import PMAction.AdmittedExecution
+import PMAction.Execution.AdmittedExecution
 
 /-!
 # Transition: one admitted execution handing off to its products
@@ -25,7 +25,7 @@ and the quantities the carry conserves (charge, energy, reserve).
 -/
 
 noncomputable section
-namespace PMAction
+namespace PMAction.Execution
 open PersistenceMechanics.PillarNecessity
 
 variable {E : Type*} [NormedAddCommGroup E] {P : Type*} [ProtocolReading P]
@@ -90,4 +90,4 @@ theorem product_pillars (x : TransitionExecution E P n) (h : x.Holds) (i : Fin n
   (x.products i).six_pillars (h.2 i)
 
 end TransitionExecution
-end PMAction
+end PMAction.Execution

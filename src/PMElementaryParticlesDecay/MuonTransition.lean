@@ -1,14 +1,14 @@
-import PMAction.TransitionExecution
-import PMAction.MovingRecord
+import PMAction.Execution.TransitionExecution
+import PMAction.Execution.MovingRecord
 import PMElementaryParticlesDecay.DecayLaw
 
 /-!
 # Muon decay as a transition between admitted executions
 
-The decay shape is `PMAction.TransitionExecution`: a `before` execution viable until a handoff
+The decay shape is `PMAction.Execution.TransitionExecution`: a `before` execution viable until a handoff
 tick, carried into free products that persist. For the muon:
 
-* `before`: the muon's light record (`PMAction.MovingRecord.lightRecord`, light mass `mMu`);
+* `before`: the muon's light record (`PMAction.Execution.MovingRecord.lightRecord`, light mass `mMu`);
 * products: the electron and the two neutrinos, each a light record with its own light mass;
 * `carry`: each product starts on its own mode at clock `0`.
 
@@ -35,7 +35,7 @@ channel cost `c` from the substrate.
 noncomputable section
 namespace PMElementaryParticlesDecay.MuonTransition
 open PersistenceMechanics PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
-open PMAction PMAction.MovingRecord
+open PMAction PMAction.Execution PMAction.Execution.MovingRecord
 
 /-! ## The open channel removes Margin -/
 

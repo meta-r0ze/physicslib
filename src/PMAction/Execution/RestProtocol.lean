@@ -1,4 +1,4 @@
-import PMAction.ModeRecord
+import PMAction.Execution.ModeRecord
 import PMAction.ReferenceDetuning
 import PMAction.LocalUnitary
 import PMAction.AlignedRestPhase
@@ -45,7 +45,7 @@ Also here: `hop_negative_entry`, `hop_has_kernel`,
 -/
 
 noncomputable section
-namespace PMAction.RestProtocol
+namespace PMAction.Execution.RestProtocol
 open Matrix ConcreteFermion PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
 open PMAction.CommonResponse (nsq)
 open PersistenceMechanics
@@ -338,4 +338,4 @@ theorem noHop_unlocks (d : ℝ) (hd : d ≠ 0) (v : Sites → ℂ)
   rw [h]
   exact uncoupled_not_locked d 0 hd _ hboth.1 hboth.2
 
-end PMAction.RestProtocol
+end PMAction.Execution.RestProtocol

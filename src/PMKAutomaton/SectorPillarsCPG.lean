@@ -25,7 +25,7 @@ CapacityBarbier attains the same numerical bound as a boundary measure; this
 is not an identification of a geometric boundary with an occupied phase line.
 A reserve trajectory is sustained only under the explicitly stated balance law.
 
-Protocol and the unitary Governor of the record at rest are PMAction's (`PMAction.RestProtocol`:
+Protocol and the unitary Governor of the record at rest are PMAction's (`PMAction.Execution.RestProtocol`:
 the scalar wall pair of `ReferenceDetuning.Hw d 0`, coherent iff the hop is present; the
 single-wall reference zero mode, `hop_has_kernel`, `nonzero_energy_both_walls`;
 `split_update_governor`). This module keeps the sector readings above PMAction.

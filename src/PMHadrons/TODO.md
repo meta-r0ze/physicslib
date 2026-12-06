@@ -71,12 +71,12 @@ In order: the normalization decision comes first because every rate below uses i
 
 Instantiate `PersistenceMechanics.PillarNecessity.Model E P` from the system's own
 execution and prove its scoped `Persists` before using `six_necessary`. The shape is
-`PMAction.AdmittedExecution` (state, tick, start, reading); its first instance,
-`PMAction.RestExecution`, reads Toll, Governor, Map, Margin and Capacity for one record at
+`PMAction.Execution.AdmittedExecution` (state, tick, start, reading); its first instance,
+`PMAction.Execution.RestExecution`, reads Toll, Governor, Map, Margin and Capacity for one record at
 rest, and Protocol as a `UnitaryPillars.UnitaryProtocol` (coherent forces the coupling). A
-row below is closed by an instance, a composite of instances (`PMAction.CompositeExecution`:
+row below is closed by an instance, a composite of instances (`PMAction.Execution.CompositeExecution`:
 parts plus a binding Protocol) or a transition between instances
-(`PMAction.TransitionExecution`). The audit found no
+(`PMAction.Execution.TransitionExecution`). The audit found no
 complete instance in the modules below. These are missing
 mechanisms to derive, not additional premises or changes to numerical values.
 

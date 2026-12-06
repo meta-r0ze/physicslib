@@ -1,4 +1,4 @@
-import PMAction.AdmittedExecution
+import PMAction.Execution.AdmittedExecution
 
 /-!
 # Composite execution: admitted parts held by a binding Protocol
@@ -24,7 +24,7 @@ own update. Substrate-independent apart from `AdmittedExecution`.
 -/
 
 noncomputable section
-namespace PMAction
+namespace PMAction.Execution
 open PersistenceMechanics.PillarNecessity
 
 /-- `n` admitted parts and the Protocol reading that binds them. -/
@@ -79,4 +79,4 @@ theorem unbound_not_persists (c : CompositeExecution E P Q n)
   fun hp => h (ProtocolReading.necessary _ hp.2)
 
 end CompositeExecution
-end PMAction
+end PMAction.Execution

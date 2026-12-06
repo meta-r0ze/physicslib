@@ -1,4 +1,4 @@
-import PMAction.AdmittedExecution
+import PMAction.Execution.AdmittedExecution
 import PersistenceMechanics.UnitaryPillars
 import PMSubstrate.OccupancyCost
 
@@ -23,7 +23,7 @@ it has all six pillars (`AdmittedExecution.six_pillars`); Protocol there is the 
 -/
 
 noncomputable section
-namespace PMAction.RestExecution
+namespace PMAction.Execution.RestExecution
 open Matrix PersistenceMechanics PersistenceMechanics.PillarNecessity PMSubstrate.E8Values
 open PersistenceMechanics.UnitaryPillars (UnitaryProtocol)
 
@@ -105,4 +105,4 @@ theorem restExecution_six_pillars (p : UnitaryProtocol) (hc : p.Coherent) (θ : 
       Toll (model p θ hθ) ∧ Governor (model p θ hθ) :=
   (restExecution p θ hθ).six_pillars (restExecution_persists p hc θ hθ hπ)
 
-end PMAction.RestExecution
+end PMAction.Execution.RestExecution

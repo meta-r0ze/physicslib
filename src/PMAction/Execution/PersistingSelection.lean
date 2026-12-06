@@ -1,5 +1,5 @@
 import PMAction.OtherWallStationary
-import PMAction.MovingRecord
+import PMAction.Execution.MovingRecord
 
 /-!
 # Economy over persisting options: the lightest mass is a floor
@@ -28,7 +28,7 @@ here.
 -/
 
 noncomputable section
-namespace PMAction.PersistingSelection
+namespace PMAction.Execution.PersistingSelection
 open Matrix PMAction.DetunedWire PMAction.ReferenceWallRotation PMAction.OtherWallStationary
 
 /-- An option persists as a moving record when its light state is not stationary. -/
@@ -110,4 +110,4 @@ theorem floor_selects (κR κO : Fin 3 → ℂ) (f : ℝ)
     ∀ δ' v', MovingPersists κR κO δ' v' → energyPrice κR κO δ v ≤ energyPrice κR κO δ' v' :=
   fun δ' v' h => hat ▸ hfloor δ' v' h
 
-end PMAction.PersistingSelection
+end PMAction.Execution.PersistingSelection

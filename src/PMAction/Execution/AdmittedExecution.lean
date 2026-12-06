@@ -27,7 +27,7 @@ Hermitian generator; coherence forces the coupling).
 -/
 
 noncomputable section
-namespace PMAction
+namespace PMAction.Execution
 open PersistenceMechanics.PillarNecessity
 
 /-- A substrate execution read as a six-pillar model. -/
@@ -63,4 +63,4 @@ theorem AdmittedExecution.trace_viable (x : AdmittedExecution E P) (hp : x.Persi
   rw [← x.reads_trace t]
   exact viable_at x.model hp t
 
-end PMAction
+end PMAction.Execution
