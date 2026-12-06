@@ -30,12 +30,14 @@ PM applied on top of the Tier Ladder
 Looking at the E8 Substrate lifespan
  * [Cosmology](src/PMCosmology): The lifetime of the substrate systems (expansion of the universe equations, etc)
 
+None of this came from searching over combinations or adjusting dials; it comes from following persistence, its constraints, and the geometry. Either this is onto something real or it is a remarkably productive mathematical trick. For now, treat it as an open hypothesis backed by inspectable Lean proofs and falsifiable predictions.
+
 Todo: need to write a better overview, but as a placeholder here is my blog summary from April 2026 which walks through the layers at a high level.
 https://metamagic.substack.com/p/persistence-mechanics-and-the-quantum-vacuum
 
 # Results
 
-The Lean proofs generate values seen on this E8 substrate. Using tools/e8p one can print all or any specific lean values and the matching experimental value against the Standard Model, known physics equations or constants.  
+Beyond the fact that applying PM recursively resulted in the same shape of physics, the Lean proofs generate values that can be compared against the Standard Model, known physics equations, and experimental constants. This can be seen via tools/e8p, which can output all or any specific Lean values alongside the matching experimental reference.
 
 The full list of values can be seen here: [e8p.txt](tools/e8p/e8p_output.txt)
 
@@ -87,7 +89,7 @@ Each module under `src/` has three documents with separate jobs:
 ```text
 README.md           build, layout and import boundary
 OVERVIEW.md         what is checked, with theorem entry points
-TODO.md  what remains open from the paper conversion
+TODO.md  what remains open from the paper conversions and roadmap for additions
 ```
 
 How a lattice gives continuum results, and when it does not, is explained in

@@ -283,6 +283,14 @@ Flavor
     exp  = 0.225010000000 ± 0.000680000000  (navas_review_2024)
     diff = -0.000610550000
     σ    = -0.90
+  ms_over_md  —  \cot^2(\pi/(\nu-\chi))
+    value   = [19.195000000000000000, 19.197000000000000000] dimensionless
+    theorem = PMFlavor.Values.msOverMd_bounds
+    note    = conditional on TextureZeroReadout.DownSectorCarriesCabibbo and a physical single-pair texture frame; up rotation is zero at this order; literal aperture-as-angle premise (existing CKM.s12 is a sine entry). Scheme-dependent mass-input benchmark: MSbar at 2 GeV; common pure-QCD running cancels in the ratio. Reference spread is a conservative propagation of the quoted individual 90% input intervals, not a Gaussian sigma or a joint confidence interval; not scored.
+    comparison = PDG mass-input interval envelope; individual inputs have 90% confidence, with no asserted joint confidence or Gaussian sigma; ratio is scheme-specified, and common QCD running cancels.
+    exp  = 19.893617021276 ± 0.480000000000  (pdg_2024_msbar_2gev_propagated_90pct_inputs)
+    diff = -0.697617021277
+    σ    = n/a (non-Gaussian input interval)
   pmns_e11  —  |U_{ee}|^2
     value   = [0.675800000000000000, 0.675900000000000000] dimensionless
     theorem = PMFlavor.Values.pmnsEntry_bounds
@@ -344,94 +352,75 @@ Flavor
 
 Elementary Particles
   muon_ratio  —  \Delta\sigma-\chi-2\pi+\frac{\alpha(\chi+\sigma)}{1-\alpha}
-    value   = [206.768271600000000000, 206.768271800000000000] dimensionless
-    theorem = PMElementaryParticles.LeptonMasses.muon_value
-    note    = tier ledger (paper assignment, declared input; not yet read from the wire); documented ~2.4σ model tension
+    value   = [206.768272200000000000, 206.768272300000000000] dimensionless
+    theorem = PMFermionConstants.Values.muon_value
+    note    = canonical row (RowTemplate); about -2.3σ against CODATA
     exp  = 206.768282700000 ± 0.000004600000  (mohr_codata_2025)
-    diff = -0.000011000000
-    σ    = -2.40
-  tau_ratio  —  \Delta^2\chi-\Delta\sigma-\chi-D
-    value   = [3477.000000000000000000, 3477.000000000000000000] dimensionless  (exact 3477)
-    theorem = PMElementaryParticles.LeptonMasses.tau_value
-    note    = tier ledger (paper assignment, declared input; not yet read from the wire); documented ~2.1σ model tension
+    diff = -0.000010450000
+    σ    = -2.28
+  tau_ratio  —  \chi\Delta^2-\sigma\Delta-\chi-D+\frac{\alpha(\chi+\sigma+\Delta)}{1-\alpha}+M
+    value   = [3477.360000000000000000, 3477.370000000000000000] dimensionless
+    theorem = PMFermionConstants.Values.tau_value
+    note    = canonical row (RowTemplate), carried legs included
     exp  = 3477.360000000000 ± 0.180000000000  (pdg_2024)
-    diff = -0.360000000000
-    σ    = -2.00
-  up_mev  —  m_{u}
-    value   = [2.055000000000000000, 2.062000000000000000] MeV
-    theorem = PMElementaryParticles.QuarkMasses.up_value
-    note    = tier ledger (paper assignment, declared input; not yet read from the wire); documented model tension
-    exp  = 2.160000000000 ± 0.070000000000  (pdg_2024)
-    diff = -0.101500000000
-    σ    = -1.45
-  down_mev  —  m_{d}
-    value   = [4.623000000000000000, 4.630000000000000000] MeV
-    theorem = PMElementaryParticles.QuarkMasses.down_value
-    note    = tier ledger (paper assignment, declared input; not yet read from the wire); documented model tension
-    exp  = 4.700000000000 ± 0.070000000000  (pdg_2024)
-    diff = -0.073500000000
-    σ    = -1.05
-  strange_mev  —  m_{s}
-    value   = [93.500000000000000000, 93.580000000000000000] MeV
-    theorem = PMElementaryParticles.QuarkMasses.strange_value
-    note    = tier ledger (paper assignment, declared input; not yet read from the wire)
-    exp  = 93.500000000000 ± 0.800000000000  (pdg_2024)
-    diff = 0.040000000000
-    σ    = +0.05
-  charm_mev  —  m_{c}
-    value   = [1267.020000000000000000, 1267.480000000000000000] MeV
-    theorem = PMElementaryParticles.QuarkMasses.charm_value
-    note    = tier ledger (paper assignment, declared input; not yet read from the wire); documented model tension
-    exp  = 1273.000000000000 ± 4.600000000000  (pdg_2024)
-    diff = -5.750000000000
-    σ    = -1.25
-  bottom_mev  —  m_{b}
-    value   = [4180.900000000000000000, 4182.300000000000000000] MeV
-    theorem = PMElementaryParticles.QuarkMasses.bottom_value
-    note    = tier ledger (paper assignment, declared input; not yet read from the wire)
-    exp  = 4183.000000000000 ± 7.000000000000  (pdg_2024)
-    diff = -1.400000000000
-    σ    = -0.20
-  top_mev  —  m_{t}
-    value   = [172657.000000000000000000, 172686.000000000000000000] MeV
-    theorem = PMElementaryParticles.QuarkMasses.top_value
-    note    = tier ledger (paper assignment, declared input; not yet read from the wire)
-    exp  = 172570.000000000000 ± 290.000000000000  (pdg_2024)
-    diff = 101.500000000000
-    σ    = +0.35
+    diff = 0.005000000000
+    σ    = +0.02
+  mb_over_ms  —  \frac{\sigma\Delta^2-1-D+L+M}{D\Delta-1+L+M}
+    value   = [54.027000000000000000, 54.029000000000000000] dimensionless
+    theorem = PMFermionConstants.Values.bOverS_value
+    note    = colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+    exp  = 53.930000000000 ± 0.120000000000  (fnal_milc_tumqcd_2018)
+    diff = 0.098000000000
+    σ    = +0.81
+  mc_over_ms  —  \frac{\Delta^2+D\Delta-1-(D-1)+L+M}{D\Delta-1+L+M}
+    value   = [11.795000000000000000, 11.796000000000000000] dimensionless
+    theorem = PMFermionConstants.Values.cOverS_value
+    note    = colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+    exp[1]  = 11.766000000000 ± 0.030000000000  (flag_2024)
+    diff[1] = 0.029500000000
+    σ[1]    = +0.98
+    exp[2]  = 11.784000000000 ± 0.022000000000  (fnal_milc_tumqcd_2018)
+    diff[2] = 0.011500000000
+    σ[2]    = +0.52
+  mb_over_mc  —  \frac{\sigma\Delta^2-1-D+L+M}{\Delta^2+D\Delta-1-(D-1)+L+M}
+    value   = [4.580000000000000000, 4.581000000000000000] dimensionless
+    theorem = PMFermionConstants.Values.bOverC_value
+    note    = colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+    exp[1]  = 4.577000000000 ± 0.008000000000  (fnal_milc_tumqcd_2018)
+    diff[1] = 0.003500000000
+    σ[1]    = +0.43
+    exp[2]  = 4.586000000000 ± 0.012000000000  (hpqcd_2021)
+    diff[2] = -0.005500000000
+    σ[2]    = -0.46
   neutrino_floor_mass  —  m_\nu^{floor}
     value   = [0.009208000000000000, 0.009210000000000000] eV
     theorem = PMConstants.FloorNeutrino.floor_bounds
-  tau_lifetime_fs  —  
-    value   = [291.010000000000000000, 291.040000000000000000] fs
-    theorem = E8PConstants.TauValues.tau_lifetime_corrected
-    decay   = conditional total lifetime; tau, inferred from its electronic branch; m^5 scaling with the phase-space, W-propagator and one-loop QED partial-width ratio; measured muon lifetime and B_e; not an independent total-width prediction
-    note    = uses measured muon lifetime and B_e; 0.82 fs comparison uncertainty already combines 0.5 fs measurement and about 0.65 fs from B_e; partial-width ratio includes phase space (derived), W propagator (E8 M_W) and one-loop QED at each lepton scale (the same supplied leptonic running law at the tau scale)
-    comparison = combined comparison uncertainty: 0.5 fs measured lifetime and about 0.65 fs propagated B_e input, rounded to 0.82 fs; not a 0.82 fs experimental lifetime error
-    exp  = 290.300000000000 ± 0.820000000000  (pdg_2024)
-    diff = 0.725000000000
-    σ    = +0.88
-  muon_lifetime_finite  —  
-    value   = [1250000000000000.000000000000000000, 2500000000000000.000000000000000000] m_e^-1
-    theorem = PMElementaryParticles.muonFiniteLifetime_bounds
-    decay   = total lifetime at tree level; mu -> e nu nubar; massless tree; finite-channel template; E8 G_F; no radiative factor
-    note    = finite 3x3x3 channel; all modes open; broad natural-unit interval
-  tau_lifetime_e8_natural  —  
-    value   = [160000000.000000000000000000, 340000000.000000000000000000] m_e^-1
-    theorem = E8PConstants.TauValues.tauLifetimeE8_bounds
-    decay   = conditional total lifetime; tau, inferred from its electronic branch; tree-level m^5 scaling; broad natural-unit enclosure; E8 tree muon lifetime; supplied B_e
-    note    = E8 muon input; broad natural-unit interval
-  muon_lifetime_s  —  \tau_\mu=192\pi^3/(G_F^2 m_\mu^5\,(1+\Delta q^{(0)}+\Delta q^{(1)}+\Delta q^{(2)}))
-    value   = [0.000002196974000000, 0.000002196984000000] s
-    theorem = PMElementaryParticles.Values.lifetime_bounds
-    decay   = inclusive total lifetime; mu -> e nu nubar [gamma]; massive tree phase space plus the Fermi-theory QED series through two loops with electron-mass terms (van Ritbergen-Stuart); E8 G_F, alpha and m_mu/m_e; alpha(m_mu) from E8 alpha; supplied series coefficients
-    note    = E8 G_F, m_mu/m_e and alpha; phase space f(r) derived (MassiveWidth.phase); the QED series 1 + dq0 + dq1 + dq2 of van Ritbergen-Stuart supplied (one-loop with electron-mass terms, two-loop 6.700, alpha(m_mu)^-1 = alpha^-1 - (2/3pi) ln(m_mu/m_e)); higher orders are below 1 ppm; G_F itself is scored in fermi_constant, so this reference is not scored
-    exp  = 0.000002196981 ± 2.200000e-12  (pdg_2024)
-    diff = -2.100000e-12
-    σ    = -0.96
+  tau_mu_over_e  —  f(m_\mu^2/m_\tau^2)/f(m_e^2/m_\tau^2)
+    value   = [0.972400000000000000, 0.972700000000000000] dimensionless
+    theorem = PMElementaryParticlesDecay.Values.muOverE_bounds
+    note    = tree contact widths at the canonical rows; the radiative factor cancels at leading order; W propagator and running not included (DecayPremises)
+    exp  = 0.976200000000 ± 0.002800000000  (pdg_2024)
+    diff = -0.003650000000
+    σ    = -1.31
+  tau_e_over_mu_width  —  (m_\tau/m_\mu)^5 f(m_e^2/m_\tau^2)/f(m_e^2/m_\mu^2)
+    value   = [1345500.000000000000000000, 1345700.000000000000000000] dimensionless
+    theorem = PMElementaryParticlesDecay.Values.universality_bounds
+    note    = tree contact widths at the canonical rows; the radiative factor cancels at leading order; W propagator and running not included (DecayPremises)
+    comparison = reference = tau_mu B_e / tau_tau with MuLan tau_mu, PDG 2024 tau_tau = 290.3(5) fs and B_e = 17.82(4)%; relative errors in quadrature
+    exp  = 1348610.000000000000 ± 3816.000000000000  (pdg_2024_mulan_2013)
+    diff = -3010.000000000000
+    σ    = -0.79
+  muon_lifetime_s  —  \tau_\mu=192\pi^3/(G_F^2 m_\mu^5 f(m_e^2/m_\mu^2)(1+H_1\alpha_r/\pi+H_2(\alpha_r/\pi)^2)(1+\frac{3}{5}m_\mu^2/M_W^2))
+    value   = [0.000002196977000000, 0.000002196987000000] s
+    theorem = PMElementaryParticlesDecay.Values.muonLifetimeSeconds_bounds
+    decay   = total lifetime; mu -> e nu nubar; contact width, massive electron phase factor, radiative factor to two loops (H1 proved, running from RunningCoefficients, H2 and scheme constant supplied), W propagator (E8 M_W); E8 G_F and the canonical muon row (PMElementaryParticlesDecay.MuonDecay)
+    note    = Tier Ladder muon: E8 G_F and muon row, H1 = -(1/2) int F1 (proved), alpha running coefficient from RunningCoefficients; H2 = 6.743, the 1/(6 pi) scheme constant and the 3/5 supplied (DecayPremises, model)
+    exp  = 0.000002196981 ± 2.200000e-12  (mulan_2013)
+    diff = 9.000000e-13
+    σ    = +0.40
   light_generations  —  |(\mathbb{Z}_2)^2\setminus\{0\}|=3
     value   = [3.000000000000000000, 3.000000000000000000] generations  (exact 3)
-    theorem = PMElementaryParticles.EPSpine.generation_card
+    theorem = PMSubstrate.Generation.card
     note    = nonzero glue cosets of the aligned D4+D4 placement (exact count, no input); the total singlet is invisible (ProgramClasses.invisible_iff); N_nu counts light neutrinos (m < m_Z/2) only
     exp  = 2.996300000000 ± 0.007400000000  (janot_jadach_2020)
     diff = 0.003700000000
@@ -693,6 +682,7 @@ Cosmology
     diff = -0.193333333334
     σ    = -3.87
 
+
 ==================== Audit (e8p --audit) ====================
 
 e8p audit — model value (proved enclosure) vs experimental reference (display σ is exact rational).
@@ -767,6 +757,10 @@ Flavor
       exp 0.000031200000 ± 0.000001200000 (navas_review_2024); diff -3.510000e-7; σ -0.30
   ✓ cabibbo: model [0.224399400000000000, 0.224399500000000000] dimensionless
       exp 0.225010000000 ± 0.000680000000 (navas_review_2024); diff -0.000610550000; σ -0.90
+  · ms_over_md: model [19.195000000000000000, 19.197000000000000000] dimensionless
+      exp 19.893617021276 ± 0.480000000000 (pdg_2024_msbar_2gev_propagated_90pct_inputs); diff -0.697617021277; σ n/a (non-Gaussian input interval)
+      note: conditional on TextureZeroReadout.DownSectorCarriesCabibbo and a physical single-pair texture frame; up rotation is zero at this order; literal aperture-as-angle premise (existing CKM.s12 is a sine entry). Scheme-dependent mass-input benchmark: MSbar at 2 GeV; common pure-QCD running cancels in the ratio. Reference spread is a conservative propagation of the quoted individual 90% input intervals, not a Gaussian sigma or a joint confidence interval; not scored.
+      comparison: PDG mass-input interval envelope; individual inputs have 90% confidence, with no asserted joint confidence or Gaussian sigma; ratio is scheme-specified, and common QCD running cancels.
   ~ ckm_s13: model [0.003607300000000000, 0.003607400000000000] dimensionless
       exp 0.003820000000 ± 0.000200000000 (pdg_2024); diff -0.000212650000; σ -1.07
   ✓ ckm_s23: model [0.041308000000000000, 0.041308400000000000] dimensionless
@@ -780,39 +774,38 @@ Flavor
       exp 0.973670000000 ± 0.000320000000 (pdg_2024); diff -0.000115000000; σ -0.36
 
 Elementary Particles
-  ! muon_ratio: model [206.768271600000000000, 206.768271800000000000] dimensionless
-      exp 206.768282700000 ± 0.000004600000 (mohr_codata_2025); diff -0.000011000000; σ -2.40
-      note: tier ledger (paper assignment, declared input; not yet read from the wire); documented ~2.4σ model tension
-  ~ tau_ratio: model [3477.000000000000000000, 3477.000000000000000000] dimensionless
-      exp 3477.360000000000 ± 0.180000000000 (pdg_2024); diff -0.360000000000; σ -2.00
-      note: tier ledger (paper assignment, declared input; not yet read from the wire); documented ~2.1σ model tension
-  ~ up_mev: model [2.055000000000000000, 2.062000000000000000] MeV
-      exp 2.160000000000 ± 0.070000000000 (pdg_2024); diff -0.101500000000; σ -1.45
-      note: tier ledger (paper assignment, declared input; not yet read from the wire); documented model tension
-  ~ down_mev: model [4.623000000000000000, 4.630000000000000000] MeV
-      exp 4.700000000000 ± 0.070000000000 (pdg_2024); diff -0.073500000000; σ -1.05
-      note: tier ledger (paper assignment, declared input; not yet read from the wire); documented model tension
-  ✓ strange_mev: model [93.500000000000000000, 93.580000000000000000] MeV
-      exp 93.500000000000 ± 0.800000000000 (pdg_2024); diff 0.040000000000; σ +0.05
-      note: tier ledger (paper assignment, declared input; not yet read from the wire)
-  ~ charm_mev: model [1267.020000000000000000, 1267.480000000000000000] MeV
-      exp 1273.000000000000 ± 4.600000000000 (pdg_2024); diff -5.750000000000; σ -1.25
-      note: tier ledger (paper assignment, declared input; not yet read from the wire); documented model tension
-  ✓ bottom_mev: model [4180.900000000000000000, 4182.300000000000000000] MeV
-      exp 4183.000000000000 ± 7.000000000000 (pdg_2024); diff -1.400000000000; σ -0.20
-      note: tier ledger (paper assignment, declared input; not yet read from the wire)
-  ✓ top_mev: model [172657.000000000000000000, 172686.000000000000000000] MeV
-      exp 172570.000000000000 ± 290.000000000000 (pdg_2024); diff 101.500000000000; σ +0.35
-      note: tier ledger (paper assignment, declared input; not yet read from the wire)
-  ✓ tau_lifetime_fs: model [291.010000000000000000, 291.040000000000000000] fs
-      exp 290.300000000000 ± 0.820000000000 (pdg_2024); diff 0.725000000000; σ +0.88
-      decay: conditional total lifetime; tau, inferred from its electronic branch; m^5 scaling with the phase-space, W-propagator and one-loop QED partial-width ratio; measured muon lifetime and B_e; not an independent total-width prediction
-      note: uses measured muon lifetime and B_e; 0.82 fs comparison uncertainty already combines 0.5 fs measurement and about 0.65 fs from B_e; partial-width ratio includes phase space (derived), W propagator (E8 M_W) and one-loop QED at each lepton scale (the same supplied leptonic running law at the tau scale)
-      comparison: combined comparison uncertainty: 0.5 fs measured lifetime and about 0.65 fs propagated B_e input, rounded to 0.82 fs; not a 0.82 fs experimental lifetime error
-  · muon_lifetime_s: model [0.000002196974000000, 0.000002196984000000] s
-      exp 0.000002196981 ± 2.200000e-12 (pdg_2024); diff -2.100000e-12; σ -0.96
-      decay: inclusive total lifetime; mu -> e nu nubar [gamma]; massive tree phase space plus the Fermi-theory QED series through two loops with electron-mass terms (van Ritbergen-Stuart); E8 G_F, alpha and m_mu/m_e; alpha(m_mu) from E8 alpha; supplied series coefficients
-      note: E8 G_F, m_mu/m_e and alpha; phase space f(r) derived (MassiveWidth.phase); the QED series 1 + dq0 + dq1 + dq2 of van Ritbergen-Stuart supplied (one-loop with electron-mass terms, two-loop 6.700, alpha(m_mu)^-1 = alpha^-1 - (2/3pi) ln(m_mu/m_e)); higher orders are below 1 ppm; G_F itself is scored in fermi_constant, so this reference is not scored
+  ! muon_ratio: model [206.768272200000000000, 206.768272300000000000] dimensionless
+      exp 206.768282700000 ± 0.000004600000 (mohr_codata_2025); diff -0.000010450000; σ -2.28
+      note: canonical row (RowTemplate); about -2.3σ against CODATA
+  ✓ tau_ratio: model [3477.360000000000000000, 3477.370000000000000000] dimensionless
+      exp 3477.360000000000 ± 0.180000000000 (pdg_2024); diff 0.005000000000; σ +0.02
+      note: canonical row (RowTemplate), carried legs included
+  ✓ mb_over_ms: model [54.027000000000000000, 54.029000000000000000] dimensionless
+      exp 53.930000000000 ± 0.120000000000 (fnal_milc_tumqcd_2018); diff 0.098000000000; σ +0.81
+      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+  ✓ mc_over_ms: model [11.795000000000000000, 11.796000000000000000] dimensionless
+      exp 11.766000000000 ± 0.030000000000 (flag_2024); diff 0.029500000000; σ +0.98
+      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+  ✓ mc_over_ms: model [11.795000000000000000, 11.796000000000000000] dimensionless
+      exp 11.784000000000 ± 0.022000000000 (fnal_milc_tumqcd_2018); diff 0.011500000000; σ +0.52
+      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+  ✓ mb_over_mc: model [4.580000000000000000, 4.581000000000000000] dimensionless
+      exp 4.577000000000 ± 0.008000000000 (fnal_milc_tumqcd_2018); diff 0.003500000000; σ +0.43
+      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+  ✓ mb_over_mc: model [4.580000000000000000, 4.581000000000000000] dimensionless
+      exp 4.586000000000 ± 0.012000000000 (hpqcd_2021); diff -0.005500000000; σ -0.46
+      note: colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)
+  ~ tau_mu_over_e: model [0.972400000000000000, 0.972700000000000000] dimensionless
+      exp 0.976200000000 ± 0.002800000000 (pdg_2024); diff -0.003650000000; σ -1.31
+      note: tree contact widths at the canonical rows; the radiative factor cancels at leading order; W propagator and running not included (DecayPremises)
+  ✓ tau_e_over_mu_width: model [1345500.000000000000000000, 1345700.000000000000000000] dimensionless
+      exp 1348610.000000000000 ± 3816.000000000000 (pdg_2024_mulan_2013); diff -3010.000000000000; σ -0.79
+      note: tree contact widths at the canonical rows; the radiative factor cancels at leading order; W propagator and running not included (DecayPremises)
+      comparison: reference = tau_mu B_e / tau_tau with MuLan tau_mu, PDG 2024 tau_tau = 290.3(5) fs and B_e = 17.82(4)%; relative errors in quadrature
+  ✓ muon_lifetime_s: model [0.000002196977000000, 0.000002196987000000] s
+      exp 0.000002196981 ± 2.200000e-12 (mulan_2013); diff 9.000000e-13; σ +0.40
+      decay: total lifetime; mu -> e nu nubar; contact width, massive electron phase factor, radiative factor to two loops (H1 proved, running from RunningCoefficients, H2 and scheme constant supplied), W propagator (E8 M_W); E8 G_F and the canonical muon row (PMElementaryParticlesDecay.MuonDecay)
+      note: Tier Ladder muon: E8 G_F and muon row, H1 = -(1/2) int F1 (proved), alpha running coefficient from RunningCoefficients; H2 = 6.743, the 1/(6 pi) scheme constant and the 3/5 supplied (DecayPremises, model)
   ✓ light_generations: model [3.000000000000000000, 3.000000000000000000] generations
       exp 2.996300000000 ± 0.007400000000 (janot_jadach_2020); diff 0.003700000000; σ +0.50
       note: nonzero glue cosets of the aligned D4+D4 placement (exact count, no input); the total singlet is invisible (ProgramClasses.invisible_iff); N_nu counts light neutrinos (m < m_Z/2) only
@@ -912,10 +905,10 @@ Cosmology
       exp 5.360000000000 ± 0.050000000000 (planck2018); diff -0.193333333334; σ -3.87
       note: raw ratio before correction; not scored, compare omega_ratio
 
-62 comparisons over 64 values:
-  |σ| ≤ 1: 39   |σ| ≤ 2: 53   |σ| ≤ 3: 55
+63 comparisons over 63 values:
+  |σ| ≤ 1: 43   |σ| ≤ 2: 54   |σ| ≤ 3: 56
   13 context references not scored (·): uncorrected intermediates, the superseded Jarlskog proposal, CMB references for late-universe values.
-  63 values have no experimental reference (proved intervals only).
+  61 values have no experimental reference (proved intervals only).
 
 χ² diagnostic by deriving paper (scored references only):
   χ² = Σ(pull²); reduced χ² = χ²/N; nominal dof = N, with no fitted parameters subtracted.
@@ -924,9 +917,9 @@ Cosmology
   Paper 1: N = 7; χ² = 59.859; reduced χ² = 8.551
   Paper 3: N = 6; χ² = 2.030; reduced χ² = 0.338
   Paper 4: N = 18; χ² = 52.768; reduced χ² = 2.931
-  Paper 5: N = 25; χ² = 8808.293; reduced χ² = 352.331
+  Paper 5: N = 26; χ² = 8802.819; reduced χ² = 338.569
   Paper 6: N = 6; χ² = 1.973; reduced χ² = 0.328
-  All selected: N = 62; χ² = 8924.924; reduced χ² = 143.950
+  All selected: N = 63; χ² = 8919.451; reduced χ² = 141.578
 
 ==================== Summary (e8p --summary) ====================
 
@@ -939,14 +932,13 @@ measurement errors unless noted. No parameter is fitted.
 **Inputs.** The E8 substrate integers `Δ = 43`, `ν = 16`, `σ = 5`, `χ = 2`, `D = 4`.
 **Unit inputs.** `m_e`, `ħc` and `c` (CODATA 2022), used only to express values in MeV, fm or s.
 **Measured anchors.** A few rows also take a measured number (the cosmology rescalings take the
-frozen `H₀`/`S₈` inputs; `tau_lifetime_fs` takes the measured muon lifetime); each such row
-names it in the `measured inputs` column. The tau pull already combines its lifetime and B_e input errors.
+frozen `H₀`/`S₈` inputs); each such row names it in the `measured inputs` column.
 
 ## Scoreboard
 
-- 127 values with proved enclosures; 64 have a measured reference.
-- 62 scored comparisons: |σ| ≤ 1: **39**, |σ| ≤ 2: **53**, |σ| ≤ 3: **55**.
-- Of these, 58 use no measured input beyond the units: |σ| ≤ 1: **35**, ≤ 2: **49**, ≤ 3: **51**. The rest name their measured anchor in the `measured inputs` column.
+- 124 values with proved enclosures; 63 have a measured reference.
+- 63 scored comparisons: |σ| ≤ 1: **43**, |σ| ≤ 2: **54**, |σ| ≤ 3: **56**.
+- Of these, 60 use no measured input beyond the units: |σ| ≤ 1: **40**, ≤ 2: **51**, ≤ 3: **53**. The rest name their measured anchor in the `measured inputs` column.
 - 13 references shown for context and not scored (see below).
 - Nuclear masses (`--masses`): 31 nuclei, |z| ≤ 1: 11, ≤ 2: 23, ≤ 3: 29 in units of the ledger's stable-line scatter (5.0 m_e).
 - Nuclear shell closures (`--shells`): [2, 8, 20, 28, 50, 82, 126]; measured magic numbers [2, 8, 20, 28, 50, 82, 126].
@@ -971,27 +963,27 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `alpha_inv` | 137.035999212 | 137.035999166 ± 1.5e-8 | dimensionless | 9 | +3.09 | — | fan_measurement_2023 | `PMSubstrate.geometricIndex_bounds` |
 | `alpha_inv` | 137.03599921 | 137.03599904 ± 2.7e-8 | dimensionless | 8 | +6.16 | — | parker_measurement_2018 | `PMSubstrate.geometricIndex_bounds` |
 | `vev` | 246.2196381 | 246.2196500 ± 6.0e-5 | GeV | 7 | -0.20 | — | navas_review_2024 | `PMConstants.ElectroweakBounds.vev_bounds` |
-| `muon_ratio` | 206.7682717 | 206.7682827 ± 4.6e-6 | dimensionless | 7 | -2.40 | — | mohr_codata_2025 | `PMElementaryParticles.LeptonMasses.muon_value` |
+| `muon_ratio` | 206.7682722 | 206.7682827 ± 4.6e-6 | dimensionless | 7 | -2.28 | — | mohr_codata_2025 | `PMFermionConstants.Values.muon_value` |
 | `pion_plus_mev` | 139.570411 | 139.570390 ± 1.8e-4 | MeV | 6 | +0.11 | — | pdg_2024 | `PMHadrons.MesonMasses.pionPlus_mev_value` |
 | `fermi_constant` | 1.16637900e-5 | 1.16637880e-5 ± 6.0e-12 | GeV^-2 | 6 | +0.33 | — | navas_review_2024 | `PMConstants.ElectroweakBounds.fermi_bounds` |
+| `muon_lifetime_s` | 2.19698200e-6 | 2.19698110e-6 ± 2.2e-12 | s | 6 | +0.40 | — | mulan_2013 | `PMElementaryParticlesDecay.Values.muonLifetimeSeconds_bounds` |
+| `tau_ratio` | 3477.3650 | 3477.3600 ± 0.18 | dimensionless | 5 | +0.02 | — | pdg_2024 | `PMFermionConstants.Values.tau_value` |
 | `kaon_plus_mev` | 493.67624 | 493.67700 ± 0.016 | MeV | 5 | -0.05 | — | pdg_2024 | `PMHadrons.CompositeMasses.kaonPlus_mev_value` |
 | `kaon0_mev` | 497.61241 | 497.61100 ± 0.013 | MeV | 5 | +0.10 | — | pdg_2024 | `PMHadrons.CompositeMasses.kaon0_mev_value` |
 | `pion0_mev` | 134.97701 | 134.97680 ± 5.0e-4 | MeV | 5 | +0.42 | — | pdg_2024 | `PMHadrons.CompositeMasses.pion0_mev_value` |
 | `planck_mass` | 1.220893e19 | 1.220910e19 ± 1.0e14 | GeV | 4 | -1.65 | — | mohr_codata_2025 | `PMConstants.PlanckReadout.planckMass_bounds` |
 | `wolf_eta` | 0.352250 | 0.352300 ± 0.0071 | dimensionless | 3 | -0.01 | — | navas_review_2024 | `PMFlavor.Values.wolfEta_bounds` |
 | `hubble_late` | 73.0329 | 73.0000 ± 1.0 | km/s/Mpc | 3 | +0.03 | h0_anchor | riess_sh0es_2022 | `PMCosmology.SubstrateLoad.revised_numerical_outputs` |
-| `strange_mev` | 93.5400 | 93.5000 ± 0.80 | MeV | 3 | +0.05 | — | pdg_2024 | `PMElementaryParticles.QuarkMasses.strange_value` |
 | `f_pi_mev` | 130.275 | 130.200 ± 0.80 | MeV | 3 | +0.09 | — | flag_2024 | `PMHadrons.PionWidth.pionDecayConstantMeV_bounds` |
 | `wolf_lambda` | 0.224395 | 0.224310 ± 8.5e-4 | dimensionless | 3 | +0.10 | — | navas_review_2024 | `PMFlavor.Values.wolfLambda_bounds` |
 | `alpha_s` | 0.117995 | 0.117900 ± 9.0e-4 | dimensionless | 3 | +0.10 | — | navas_review_2024 | `PMConstants.CurrentConstants.strong_bounds` |
-| `bottom_mev` | 4181.60 | 4183.00 ± 7.0 | MeV | 3 | -0.20 | — | pdg_2024 | `PMElementaryParticles.QuarkMasses.bottom_value` |
 | `alpha_G` | 1.75179e-45 | 1.75200e-45 ± 1.0e-48 | dimensionless | 3 | -0.21 | — | mohr_codata_2025 | `PMConstants.GravityAccounting.channels_as_frame` |
-| `top_mev` | 172671 | 172570 ± 290 | MeV | 3 | +0.35 | — | pdg_2024 | `PMElementaryParticles.QuarkMasses.top_value` |
 | `vud_dressed` | 0.973555 | 0.973670 ± 3.2e-4 | dimensionless | 3 | -0.36 | — | pdg_2024 | `PMFlavor.Values.vudDressed_bounds` |
+| `mb_over_mc` | 4.58050 | 4.57700 ± 0.0080 | dimensionless | 3 | +0.43 | — | fnal_milc_tumqcd_2018 | `PMFermionConstants.Values.bOverC_value` |
+| `mc_over_ms` | 11.7955 | 11.7840 ± 0.022 | dimensionless | 3 | +0.52 | — | fnal_milc_tumqcd_2018 | `PMFermionConstants.Values.cOverS_value` |
 | `higgs_mass` | 125.269 | 125.200 ± 0.11 | GeV | 3 | +0.62 | — | navas_review_2024 | `PMConstants.ElectroweakBounds.higgs_bounds` |
 | `proton_radius` | 0.841235 | 0.840750 ± 6.4e-4 | fm | 3 | +0.75 | — | codata_2022 | `PMHadrons.CompositeMasses.protonRadius_value` |
 | `w_ratio` | 0.881529 | 0.881355 ± 1.4e-4 | dimensionless | 3 | +1.19 | — | pdg_2024 | `PMConstants.WMassTest.ratio_bounds` |
-| `tau_ratio` | 3477.00 | 3477.36 ± 0.18 | dimensionless | 3 | -2.00 | — | pdg_2024 | `PMElementaryParticles.LeptonMasses.tau_value` |
 | `vud` | 0.974494 | 0.973670 ± 3.2e-4 | dimensionless | 3 | +2.57 | — | pdg_2024 | `PMFlavor.Values.vud_bounds` |
 | `sin2_theta12` | 0.30901 | 0.30800 ± 0.012 | dimensionless | 2 | +0.08 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
 | `sin2_theta13` | 0.021892 | 0.021950 ± 5.8e-4 | dimensionless | 2 | -0.10 | — | esteban_nufit-60_2024_no_ic19 | `PMFlavor.Values.pmnsSin2_bounds` |
@@ -1000,13 +992,16 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `ckm_s23` | 0.041308 | 0.041100 ± 0.0012 | dimensionless | 2 | +0.17 | — | pdg_2024 | `PMFlavor.Values.ckmS23_bounds` |
 | `omega_ratio` | 5.3775 | 5.3600 ± 0.050 | dimensionless | 2 | +0.35 | — | planck2018 | `PMCosmology.Tensions.omegaRatio_bounds` |
 | `wolf_A` | 0.82035 | 0.82600 ± 0.015 | dimensionless | 2 | -0.38 | — | navas_review_2024 | `PMFlavor.Values.wolfA_bounds` |
+| `mb_over_mc` | 4.5805 | 4.5860 ± 0.012 | dimensionless | 2 | -0.46 | — | hpqcd_2021 | `PMFermionConstants.Values.bOverC_value` |
 | `z_eq` | 3377.2 | 3387.0 ± 21 | dimensionless | 2 | -0.47 | — | planck_2018 | `PMCosmology.Background.z_eq_bounds` |
-| `light_generations` | 3.0000 | 2.9963 ± 0.0074 | generations | 2 | +0.50 | — | janot_jadach_2020 | `PMElementaryParticles.EPSpine.generation_card` |
+| `light_generations` | 3.0000 | 2.9963 ± 0.0074 | generations | 2 | +0.50 | — | janot_jadach_2020 | `PMSubstrate.Generation.card` |
 | `neutral_pion_finite_lifetime_s` | 8.4600e-17 | 8.5304e-17 ± 1.3e-18 | s | 2 | -0.54 | — | pdg_2024_pi0_gamma_gamma_partial | `PMHadrons.neutralPionFiniteLifetimeSeconds_bounds` |
-| `tau_lifetime_fs` | 291.02 | 290.30 ± 0.82 | fs | 2 | +0.88 | measured_muon_lifetime, B_e | pdg_2024 | `E8PConstants.TauValues.tau_lifetime_corrected` |
+| `tau_e_over_mu_width` | 1345600 | 1348610 ± 3816 | dimensionless | 2 | -0.79 | — | pdg_2024_mulan_2013 | `PMElementaryParticlesDecay.Values.universality_bounds` |
+| `mb_over_ms` | 54.028 | 53.930 ± 0.12 | dimensionless | 2 | +0.81 | — | fnal_milc_tumqcd_2018 | `PMFermionConstants.Values.bOverS_value` |
 | `cabibbo` | 0.22439 | 0.22501 ± 6.8e-4 | dimensionless | 2 | -0.90 | — | navas_review_2024 | `PMFlavor.Values.cabibbo_bounds` |
+| `mc_over_ms` | 11.795 | 11.766 ± 0.030 | dimensionless | 2 | +0.98 | — | flag_2024 | `PMFermionConstants.Values.cOverS_value` |
 | `baryon_pm3J` | 6.0750e-10 | 6.1200e-10 ± 4.0e-12 | dimensionless | 2 | -1.13 | — | planck_2018 | `PMCosmology.Primordial.baryon_windows` |
-| `charm_mev` | 1267.2 | 1273.0 ± 4.6 | MeV | 2 | -1.25 | — | pdg_2024 | `PMElementaryParticles.QuarkMasses.charm_value` |
+| `tau_mu_over_e` | 0.97255 | 0.97620 ± 0.0028 | dimensionless | 2 | -1.31 | — | pdg_2024 | `PMElementaryParticlesDecay.Values.muOverE_bounds` |
 | `f_k_mev` | 154.56 | 155.70 ± 0.30 | MeV | 2 | -3.79 | — | flag_2024 | `PMHadrons.KaonWidth.kaonDecayConstantMeV_bounds` |
 | `pion_lifetime_predicted_s` | 2.6159e-8 | 2.6036e-8 ± 5.0e-12 | s | 2 | +24.69 | — | pdg_2024_pi_mu2_inclusive_partial | `PMHadrons.ChargedCurrentRate.pionMuLifetimeSeconds_bounds` |
 | `jarlskog_geo` | 3.084e-5 | 3.120e-5 ± 1.2e-6 | dimensionless | 1 | -0.30 | — | navas_review_2024 | `PMFlavor.Values.jarlskogGeo_bounds` |
@@ -1014,10 +1009,8 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `sin2_theta13` | 0.02189 | 0.02215 ± 5.8e-4 | dimensionless | 1 | -0.45 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
 | `clustering_late` | 0.7678 | 0.7760 ± 0.017 | dimensionless | 1 | -0.49 | s8_anchor | abbott_des_2022 | `PMCosmology.SubstrateLoad.revised_numerical_outputs` |
 | `jarlskog` | 3.025e-5 | 3.120e-5 ± 1.2e-6 | dimensionless | 1 | -0.80 | — | navas_review_2024 | `PMFlavor.Values.jarlskog_bounds` |
-| `down_mev` | 4.626 | 4.700 ± 0.070 | MeV | 1 | -1.05 | — | pdg_2024 | `PMElementaryParticles.QuarkMasses.down_value` |
 | `ckm_s13` | 0.003607 | 0.003820 ± 2.0e-4 | dimensionless | 1 | -1.07 | — | pdg_2024 | `PMFlavor.Values.ckmS13_bounds` |
 | `sin2_theta23` | 0.5748 | 0.5610 ± 0.012 | dimensionless | 1 | +1.15 | — | esteban_nufit-60_2024_no_ic19 | `PMFlavor.Values.pmnsSin2_bounds` |
-| `up_mev` | 2.058 | 2.160 ± 0.070 | MeV | 1 | -1.45 | — | pdg_2024 | `PMElementaryParticles.QuarkMasses.up_value` |
 | `kaon_pion_width_ratio` | 1.309 | 1.336 ± 0.0031 | dimensionless | 1 | -8.43 | — | pdg_2024_inclusive_muonic_partial_ratio | `PMHadrons.ChargedCurrentRate.kaonPionRatioRadiative_bounds` |
 | `neutron_lifetime_predicted_s` | 923.3 | 878.4 ± 0.50 | s | 1 | +89.96 | — | pdg_2024 | `PMHadrons.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds` |
 | `wolf_rho` | 0.141 | 0.159 ± 0.0095 | dimensionless | 0 | -1.89 | — | navas_review_2024 | `PMFlavor.Values.wolfRho_bounds` |
@@ -1035,7 +1028,7 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `f_k_mev` | 154.56 | 155.70 ± 0.30 | MeV | 2 | -3.79 | — | flag_2024 | `PMHadrons.KaonWidth.kaonDecayConstantMeV_bounds` |
 | `alpha_inv` | 137.035999212 | 137.035999166 ± 1.5e-8 | dimensionless | 9 | +3.09 | — | fan_measurement_2023 | `PMSubstrate.geometricIndex_bounds` |
 | `vud` | 0.974494 | 0.973670 ± 3.2e-4 | dimensionless | 3 | +2.57 | — | pdg_2024 | `PMFlavor.Values.vud_bounds` |
-| `muon_ratio` | 206.7682717 | 206.7682827 ± 4.6e-6 | dimensionless | 7 | -2.40 | — | mohr_codata_2025 | `PMElementaryParticles.LeptonMasses.muon_value` |
+| `muon_ratio` | 206.7682722 | 206.7682827 ± 4.6e-6 | dimensionless | 7 | -2.28 | — | mohr_codata_2025 | `PMFermionConstants.Values.muon_value` |
 
 ## Decay conventions and comparison errors
 
@@ -1045,11 +1038,8 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 
 | quantity | observable / channel | correction order / normalization | comparison uncertainty |
 |---|---|---|---|
-| `tau_lifetime_fs` | conditional total lifetime; tau, inferred from its electronic branch | m^5 scaling with the phase-space, W-propagator and one-loop QED partial-width ratio; measured muon lifetime and B_e; not an independent total-width prediction | combined comparison uncertainty: 0.5 fs measured lifetime and about 0.65 fs propagated B_e input, rounded to 0.82 fs; not a 0.82 fs experimental lifetime error |
-| `muon_lifetime_finite` | total lifetime at tree level; mu -> e nu nubar | massless tree; finite-channel template; E8 G_F; no radiative factor |  |
-| `tau_lifetime_e8_natural` | conditional total lifetime; tau, inferred from its electronic branch | tree-level m^5 scaling; broad natural-unit enclosure; E8 tree muon lifetime; supplied B_e |  |
 | `neutron_lifetime_e8` | total beta-channel lifetime; n -> p e nubar | finite-cube spectral template; no Coulomb or radiative dressing; unmargined finite channel; comparison stage |  |
-| `muon_lifetime_s` | inclusive total lifetime; mu -> e nu nubar [gamma] | massive tree phase space plus the Fermi-theory QED series through two loops with electron-mass terms (van Ritbergen-Stuart); E8 G_F, alpha and m_mu/m_e; alpha(m_mu) from E8 alpha; supplied series coefficients |  |
+| `muon_lifetime_s` | total lifetime; mu -> e nu nubar | contact width, massive electron phase factor, radiative factor to two loops (H1 proved, running from RunningCoefficients, H2 and scheme constant supplied), W propagator (E8 M_W); E8 G_F and the canonical muon row (PMElementaryParticlesDecay.MuonDecay) |  |
 | `neutron_lifetime_s` | total beta-channel lifetime; n -> p e nubar | finite-cube spectral template; no Coulomb or radiative dressing; unmargined finite channel; comparison stage |  |
 | `neutron_lifetime_predicted_s` | inclusive beta-channel lifetime approximation; n -> p e nubar [gamma] | continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; raw V_ud squared times shared R = 32/33; g_A = 5/4 |  |
 | `pion_lifetime_predicted_s` | inverse muonic partial width; pi+ -> mu+ nu [gamma] comparison | two-body tree times the full radiative correction (supplied delta_pi = 0.0176); E8 G_F; dressed CKM q^2\|V_ud\|^2 (q^2 = 515/516); each factor counted once | partial reference = 26.033 ns / 0.9998770; uncertainty from 0.005 ns and BR error 0.0000004 in quadrature, rounded up; input correlations unavailable |
@@ -1074,17 +1064,17 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 | `hubble_late` | 73.032994 | 67.400000 ± 0.50 (planck_2018) | late-universe value; the CMB and BBN-calibrated DES references show the Hubble tension and are not scored |
 | `hubble_late` | 73.032994 | 67.400000 ± 1.2 (abbott_des_y1_2018) | late-universe value; the CMB and BBN-calibrated DES references show the Hubble tension and are not scored |
 | `clustering_late` | 0.76782830 | 0.83200000 ± 0.013 (planck_2018) | late-universe value; the CMB reference shows the S8 tension and is not scored |
+| `ms_over_md` | 19.196000 | 19.893617 ± 0.48 (pdg_2024_msbar_2gev_propagated_90pct_inputs) | conditional on TextureZeroReadout.DownSectorCarriesCabibbo and a physical single-pair texture frame; up rotation is zero at this order; literal aperture-as-angle premise (existing CKM.s12 is a sine entry). Scheme-dependent mass-input benchmark: MSbar at 2 GeV; common pure-QCD running cancels in the ratio. Reference spread is a conservative propagation of the quoted individual 90% input intervals, not a Gaussian sigma or a joint confidence interval; not scored. |
 | `baryon_pmJ` | 5.9550000e-10 | 6.1200000e-10 ± 4.0e-12 (planck_2018) | Paper IV J; disagrees with Paper III (papers_disagree); not scored, compare baryon_pm3J |
 | `dark_raw` | 5.1666666 | 5.3600000 ± 0.050 (planck2018) | raw ratio before correction; not scored, compare omega_ratio |
 | `w_mass_uncorrected` | 78.965000 | 80.369200 ± 0.013 (pdg_2024_world) | uncorrected (tree-level); not scored, compare w_ratio |
 | `w_mass_uncorrected` | 78.965000 | 80.433500 ± 0.0094 (cdf_2022) | uncorrected (tree-level); not scored, compare w_ratio |
 | `z_mass_uncorrected` | 89.575000 | 91.187600 ± 0.0021 (pdg_2024) | uncorrected (tree-level); not scored, compare w_ratio |
-| `muon_lifetime_s` | 2.1969790e-6 | 2.1969811e-6 ± 2.2e-12 (pdg_2024) | E8 G_F, m_mu/m_e and alpha; phase space f(r) derived (MassiveWidth.phase); the QED series 1 + dq0 + dq1 + dq2 of van Ritbergen-Stuart supplied (one-loop with electron-mass terms, two-loop 6.700, alpha(m_mu)^-1 = alpha^-1 - (2/3pi) ln(m_mu/m_e)); higher orders are below 1 ppm; G_F itself is scored in fermi_constant, so this reference is not scored |
 | `kaon_muonic_partial_lifetime_s` | 1.9969600e-8 | 1.9477658e-8 ± 4.6e-11 (pdg_2024_k_mu2_inclusive_partial) | E8 G_F, f_K = v/1593 and dressed \|V_us\|; supplied full radiative correction delta_K = 0.0107 (arXiv:1509.02220); shares comparison inputs with the scored kaon/pion width ratio |
 | `neutron_lifetime_unified_s` | 948.69500 | 878.40000 ± 0.50 (pdg_2024) | 3x3x3 spectral template (comparison): the continuum route without Coulomb to 0.6%; see neutron_lifetime_predicted_s |
 | `kaon_finite_lifetime_s` | 2.0500000e-8 | 1.9477658e-8 ± 4.6e-11 (pdg_2024_k_mu2_inclusive_partial) | raw muonic partial channel, not total K lifetime; tree-level intermediate for kaon_muonic_partial_lifetime_s |
 
-63 further values have proved enclosures and no measured reference (`e8p` lists them).
+61 further values have proved enclosures and no measured reference (`e8p` lists them).
 
 ==================== Nuclear graph (e8p --nuclear) ====================
 
@@ -1224,39 +1214,3 @@ configuration = PMAtoms.Aufbau.configuration: capacities 2(2ℓ+1) proved (PMAto
 E8 ledger = midpoint of the PMAtoms.certifiedMass enclosure (— for A ≤ 4); z = residual / 5.0 m_e (the ledger's stable-line scatter).
 cloud = hydrogenic electron binding Σ −R∞/n² (PMAtoms.ElectronCloud, certified R∞), no screening.
 measured = frozen isotope mass (comparison only).
-
-
-==================== Tier Ladder official comparison (frozen model) ====================
-
-Tier Ladder source freeze verified: 1255 files.
-References: PDG 2024, S. Navas et al., Phys. Rev. D 110, 030001.
-Leptons: https://pdg.lbl.gov/2024/tables/rpp2024-sum-leptons.pdf
-Quarks: https://pdg.lbl.gov/2024/tables/rpp2024-sum-quarks.pdf
-Bottom pole estimate: https://pdg.lbl.gov/2024/listings/rpp2024-list-b-quark.pdf
-Official Tier Ladder comparison — frozen conditional model; PDG 2024 convention
-Predictions: electron units. Signed differences = prediction - reference.
-Certificate rounding is not statistical model uncertainty. All quark rows are scheme-dependent.
-s and b MS-bar errors are quoted 90% CL; their sigma column uses Gaussian-equivalent sigma = quoted half-width / 1.6448536269514722 (a reporting assumption).
-Electron errors are propagated independently; no covariance matrix is supplied. Bottom pole is a converted scheme estimate, not an independent observation.
-Intervals: colour Protocol plus the certified finite-retention error. No interpretation or aggregate score.
-
-| row | prediction | reference ± uncertainty (electron units) | signed % difference | difference / measurement sigma | central inside interval? | scheme |
-|---|---|---|---|---|---|---|
-| e | 1.0000000000 (certificate [1.00000000, 1.00000000]) | 1.000000 -0.000000/+0.000000 | 0.000000 | n/a (defining unit) | n/a (point) | pole; defining unit |
-| mu | 210.8687977150 (certificate [210.86879771, 210.86879772]) | 206.768283 -4.501397e-6/+4.501397e-6 | 1.983145 | 910942.710340 | n/a (point) | pole |
-| tau | 3902.1387897150 (certificate [3902.13878971, 3902.13878972]) | 3477.365267 -0.176126/+0.176126 | 12.215384 | 2411.764714 | n/a (point) | pole |
-| s | [169.86507016, 173.00627048] | 182.974936 -1.565561/+1.565561 | [-7.164842, -5.448104] | [-13.773855, -10.473559] | outside | MS-bar 2 GeV; scheme-dependent; quoted 90% CL |
-| b MS-bar | [7435.20227224, 7438.34348955] | 8185.926801 -13.698658/+13.698658 | [-9.170917, -9.132543] | [-90.142548, -89.765369] | outside | MS-bar at mb; scheme-dependent; quoted 90% CL |
-| b pole | [7435.20227224, 7438.34348955] | 9354.226657 -117.417071/+117.417071 | [-20.515051, -20.481470] | [-16.343657, -16.316905] | outside | two-loop pole estimate; scheme-dependent; not independent |
-| t | 340669.6039500000 (certificate [340669.60390000, 340669.60400000]) | 337711.065747 -567.515843/+567.515843 | 0.876056 | 5.213138 | n/a (point) | direct reconstruction; pole interpretation; scheme-dependent |
-
-Not derived: u and d (first-order Economy kernel; next-order mass open); c (charm shift open).
-
-Per-row locked premises:
-e: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; isolated spherical boundary; CompleteLegActivation
-mu: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; isolated spherical boundary; CompleteLegActivation
-tau: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; isolated spherical boundary; CompleteLegActivation
-s: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; WireLabelsAreConfiguration; complete position-wire activation; ThreeBodyWeakBound, Gamma>=0, m<=7500; RefreshRetention; colour Protocol in [0,pi]; no P3; payload/currency identification
-b MS-bar: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; WireLabelsAreConfiguration; complete position-wire activation; ThreeBodyWeakBound, Gamma>=0, m<=7500; RefreshRetention; colour Protocol in [0,pi]; no P3; payload/currency identification
-b pole: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; WireLabelsAreConfiguration; complete position-wire activation; ThreeBodyWeakBound, Gamma>=0, m<=7500; RefreshRetention; colour Protocol in [0,pi]; no P3; payload/currency identification
-t: TierLadder/localization; family map; event/electron calibration; SingleExecution and NoNestedFunder; minimal paid-service Governor reading; BoundaryReferenceShared; structural Protocol pricing and ownership; MarginQuantum/MarginRadius; refresh clock and vacuum correction price; six-role execution scope, disjoint ownership and separate Toll funding; unit incident load; retained-Margin reserve; admissible interface and MassConsistency; TwoBodyWeakWidth at ACTUAL mass; Gamma>=0; reference refresh/currency; saturated total booking; all corrections already allocated inside the total
