@@ -264,6 +264,19 @@ theorem third_leading_term :
       PMSubstrate.E8Values.chi * PMSubstrate.E8Values.Delta ^ 2 := by
   rw [PMSubstrate.PersistencePremises.toll_identity.1, PMSubstrate.E8Values.chi_eq]
 
+/-- [Reading of PM-1 Toll, as in `third_leading_term`] A colour record has no owned boundary,
+so it has no boundary orientation to reverse (`flipOrientation` reverses the boundary
+orientation) and no boundary that fixes the interaction direction. A carried branch is then held
+in each interaction direction a valid return may take, one orientation: exactly `sigma`. With the
+carried area `Delta^2` (`third_area`) the carried term of a tier-2 colour record is
+`sigma * Delta^2`, where tau's is `chi * Delta^2`. -/
+theorem colour_carried_term :
+    ((Finset.univ : Finset (Fin 5)).image fun d =>
+        ((0 : Fin 32), (0 : Fin 32), (0 : Fin 32), d)).card * PMSubstrate.E8Values.Delta ^ 2 =
+      PMSubstrate.E8Values.sigma * PMSubstrate.E8Values.Delta ^ 2 := by
+  rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.Delta_eq]
+  decide
+
 /-! ## Quarks and the tier rule
 
 The same construction for any left/right channel pair. By
