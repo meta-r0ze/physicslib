@@ -192,6 +192,17 @@ theorem six_necessary (m : Model E P) (hp : Persists m) :
  ⟨capacity_necessary m hp,margin_necessary m hp,map_necessary m hp,
  protocol_necessary m hp,toll_necessary m hp,governor_necessary m hp⟩
 
+/-- **A single-point viable set in a line leaves no Margin.** If the viable set is `{c}` in `ℝ` and
+the record sits at `c`, every disturbance leaves it, so the record does not persist. -/
+theorem point_viable_not_persists (m : Model ℝ P) (c : ℝ) (hv : m.viable = {c})
+    (h0 : (m.trace 0).position = c) : ¬ Persists m := by
+  intro hp
+  have hm : 0 < Metric.infDist (m.trace 0).position m.viableᶜ := margin_necessary m hp 0
+  have hz : Metric.infDist c ({c}ᶜ : Set ℝ) = 0 :=
+    Metric.infDist_zero_of_mem_closure (by rw [closure_compl_singleton]; exact Set.mem_univ _)
+  rw [h0, hv, hz] at hm
+  exact lt_irrefl _ hm
+
 /-- A concrete robust witness: the combined model class is nonempty. The
 replicas can share a drift while their disagreement stays bounded. -/
 def witness : Model ℝ Exchange where

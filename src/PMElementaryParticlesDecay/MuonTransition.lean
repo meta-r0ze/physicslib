@@ -45,13 +45,11 @@ theorem open_channel_no_margin : Metric.infDist (0 : ℝ) ({0}ᶜ : Set ℝ) = 0
   rw [closure_compl_singleton]
   exact Set.mem_univ _
 
-/-- **A record whose viable set in the channel is `{0}` and which sits at `0` does not persist.** -/
+/-- **A record whose viable set in the channel is `{0}` and which sits at `0` does not persist**
+(`PillarNecessity.point_viable_not_persists`). -/
 theorem open_channel_not_persists {P : Type*} [ProtocolReading P] (m : Model ℝ P)
-    (hv : m.viable = {0}) (h0 : (m.trace 0).position = 0) : ¬ Persists m := by
-  intro hp
-  have hm : 0 < Metric.infDist (m.trace 0).position m.viableᶜ := margin_necessary m hp 0
-  rw [h0, hv, open_channel_no_margin] at hm
-  exact lt_irrefl _ hm
+    (hv : m.viable = {0}) (h0 : (m.trace 0).position = 0) : ¬ Persists m :=
+  point_viable_not_persists m 0 hv h0
 
 /-! ## The transition -/
 

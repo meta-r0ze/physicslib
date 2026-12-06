@@ -152,4 +152,17 @@ theorem vacuum_reference_not_persistent {Signal : Type*} (r : ReferenceRecord E 
   colour_blind_reference_not_persistent r p c
     (hc.trans ((PMConstants.ReferenceEconomy.colour_unbroken_iff .L).mpr (Or.inl rfl)))
 
+/-! ## Margin: a held colour has no room
+
+The substrate's gauge fluctuations rotate colour by arbitrarily small angles, and with no colour
+reference every orientation costs the same. An isolated record that holds one colour orientation
+(viable set `{c}` in the colour angle) is left by every such rotation: it has no Margin and does
+not persist (`held_colour_not_persists`, `PillarNecessity.point_viable_not_persists`). This uses no
+drift; its reading is that a non-singlet's record is its colour orientation. -/
+
+/-- **An isolated record holding one colour orientation does not persist.** -/
+theorem held_colour_not_persists (m : PillarNecessity.Model ℝ P) (c : ℝ) (hv : m.viable = {c})
+    (h0 : (m.trace 0).position = c) : ¬ PillarNecessity.Persists m :=
+  PillarNecessity.point_viable_not_persists m c hv h0
+
 end PMKAutomaton.ColourMap
