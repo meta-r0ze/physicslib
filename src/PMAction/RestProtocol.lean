@@ -1,0 +1,175 @@
+import PMAction.RestExecution
+import PMAction.ReferenceDetuning
+import PMAction.LocalUnitary
+
+/-!
+# The record's Protocol at rest, from the reference-detuning Hamiltonian
+
+At rest the two walls carry detunings `d` (first wall) and `0` (the reference wall):
+`ReferenceDetuning.Hw d 0 = [[d beta, hop], [back, 0]]`. The hop is a 4x4 block with a kernel
+(KA `SectorPillarsCPG.hop_has_kernel`), so the walls are not one scalar pair. They contain one:
+
+* the first wall's `beta = +1` state `e0 + e2` (`restPair` component 0) has energy `d` under
+  `d beta`;
+* the reference wall's site `0` (`restPair` component 1) is fixed with the hop removed;
+* the hop joins them: `hop` sends reference site 0 to first-wall site 2, `back` returns it.
+
+`Hs d s` scales the hop by `s` (`Hs_one`: `s = 1` is `Hw d 0`). With the hop removed the update
+is `noHop d t = [[rotation beta (-d t), 0], [0, 1]]` (the closed form of `exp(-i t d beta)`,
+`beta^2 = 1`; the same flow as KA `remove_hop_breaks_relative`), and on the pair it is exactly the
+uncoupled flow with drives `d`, `0` (`noHop_pair`). So the pair is a
+`UnitaryPillars.UnitaryProtocol` (`restProtocol`): coherent iff the hop is present
+(`restProtocol_coherent`, `restProtocol_needs_hop`).
+
+`restMode`: an actual eigenmode of `Hw d 0`, energy `sqrt(d^2 + 1)` (`rest_mode`), with both pair
+components nonzero (`restMode_both`). With it the record at rest is a complete admitted execution:
+`rest_record_persists`, `rest_record_six_pillars` (Protocol: the hop is present).
+-/
+
+noncomputable section
+namespace PMAction.RestProtocol
+open Matrix ConcreteFermion PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
+
+/-- The rest Hamiltonian with the hop scaled by `s`. -/
+def Hs (d s : ℝ) : Matrix Sites Sites ℂ :=
+  fromBlocks (d • beta) ((s : ℂ) • DomainWallSpectrum.hop beta gamma)
+    ((s : ℂ) • DomainWallSpectrum.back beta gamma) 0
+
+/-- `s = 1` is the actual rest Hamiltonian. -/
+theorem Hs_one (d : ℝ) : Hs d 1 = ReferenceDetuning.Hw d 0 := by
+  simp [Hs, ReferenceDetuning.Hw]
+
+/-- The update with the hop removed: the first wall turns under `d beta`, the reference wall is
+fixed. -/
+def noHop (d t : ℝ) : Matrix Sites Sites ℂ :=
+  fromBlocks (LocalUnitary.rotation beta (-d * t)) 0 0 1
+
+/-- The scalar pair: the first wall's `beta = +1` component and the reference wall's site 0. -/
+def restPair (v : Sites → ℂ) : Fin 2 → ℂ := ![v (Sum.inl 0) + v (Sum.inl 2), v (Sum.inr 0)]
+
+theorem exp_phase (d t : ℝ) :
+    Complex.exp (-Complex.I * ((d * t : ℝ) : ℂ)) =
+      (Real.cos (-d * t) : ℂ) + Complex.I * (Real.sin (-d * t) : ℂ) := by
+  rw [show -Complex.I * ((d * t : ℝ) : ℂ) = ((-d * t : ℝ) : ℂ) * Complex.I by push_cast; ring,
+    Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
+  ring
+
+theorem noHop_first (d t : ℝ) (v : Sites → ℂ) :
+    (noHop d t *ᵥ v) (Sum.inl 0) + (noHop d t *ᵥ v) (Sum.inl 2) =
+      Complex.exp (-Complex.I * ((d * t : ℝ) : ℂ)) * (v (Sum.inl 0) + v (Sum.inl 2)) := by
+  rw [exp_phase]
+  simp [noHop, LocalUnitary.rotation, beta, fromBlocks, Matrix.mulVec, dotProduct,
+    Fintype.sum_sum_type, Fin.sum_univ_four, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply]
+  ring
+
+theorem noHop_reference (d t : ℝ) (v : Sites → ℂ) :
+    (noHop d t *ᵥ v) (Sum.inr 0) = v (Sum.inr 0) := by
+  simp [noHop, fromBlocks, Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Fin.sum_univ_four,
+    Matrix.one_apply]
+
+/-- **With the hop removed the pair is uncoupled**, with drives `d` and `0`. -/
+theorem noHop_pair (d t : ℝ) (v : Sites → ℂ) :
+    restPair (noHop d t *ᵥ v) = uncoupled d 0 (restPair v) t := by
+  funext i
+  fin_cases i
+  · show restPair (noHop d t *ᵥ v) 0 = uncoupled d 0 (restPair v) t 0
+    simp only [restPair, uncoupled, Matrix.cons_val_zero]
+    exact noHop_first d t v
+  · show restPair (noHop d t *ᵥ v) 1 = uncoupled d 0 (restPair v) t 1
+    simp [restPair, uncoupled, noHop_reference]
+
+/-- The pair as a unitary Protocol: drives `d`, `0`, coupling the hop strength `s`. With the hop
+the state flows as an eigenmode of energy `E`; without it, as `noHop`. -/
+def restProtocol (d : ℝ) (hd : d ≠ 0) (s E : ℝ) (v : Sites → ℂ)
+    (hboth : restPair v 0 ≠ 0 ∧ restPair v 1 ≠ 0) : UnitaryProtocol where
+  a := d
+  b := 0
+  different := hd
+  J := (s : ℂ)
+  v := restPair v
+  both := hboth
+  flow := if s = 0 then fun t => restPair (noHop d t *ᵥ v) else eigenmode E (restPair v)
+  flow_uncoupled := by
+    intro hJ
+    have hs : s = 0 := Complex.ofReal_eq_zero.mp hJ
+    rw [ite_cond_eq_true _ _ (eq_true hs)]
+    funext t
+    exact noHop_pair d t v
+
+/-- **With the hop the rest Protocol is coherent.** -/
+theorem restProtocol_coherent (d : ℝ) (hd : d ≠ 0) (s E : ℝ) (v : Sites → ℂ)
+    (hboth : restPair v 0 ≠ 0 ∧ restPair v 1 ≠ 0) (hs : s ≠ 0) :
+    (restProtocol d hd s E v hboth).Coherent := by
+  unfold UnitaryProtocol.Coherent restProtocol
+  dsimp only
+  rw [ite_cond_eq_false _ _ (eq_false hs)]
+  exact eigenmode_locked E _
+
+/-- **A coherent rest Protocol has the hop.** -/
+theorem restProtocol_needs_hop (d : ℝ) (hd : d ≠ 0) (s E : ℝ) (v : Sites → ℂ)
+    (hboth : restPair v 0 ≠ 0 ∧ restPair v 1 ≠ 0) (h : (restProtocol d hd s E v hboth).Coherent) :
+    s ≠ 0 := by
+  intro hs
+  exact unitary_protocol_necessary _ h (by simp [restProtocol, hs])
+
+/-- The rest energy `sqrt(d^2 + 1)`. -/
+def restEnergy (d : ℝ) : ℝ := Real.sqrt (d ^ 2 + 1)
+
+theorem restEnergy_pos (d : ℝ) : 0 < restEnergy d := Real.sqrt_pos.mpr (by positivity)
+
+theorem restEnergy_sq (d : ℝ) : restEnergy d ^ 2 = d ^ 2 + 1 := Real.sq_sqrt (by positivity)
+
+/-- An eigenmode of `Hw d 0` on the pair's sector. -/
+def restMode (d : ℝ) : Sites → ℂ :=
+  Sum.elim ![(d : ℂ) / (restEnergy d : ℂ), 0, 1, 0] ![-1 / (restEnergy d : ℂ), 0, 0, 0]
+
+/-- **`restMode` is an eigenmode of the actual rest Hamiltonian**, energy `sqrt(d^2 + 1)`. -/
+theorem rest_mode (d : ℝ) :
+    ReferenceDetuning.Hw d 0 *ᵥ restMode d = (restEnergy d : ℂ) • restMode d := by
+  have hE : (restEnergy d : ℂ) ≠ 0 := by exact_mod_cast (restEnergy_pos d).ne'
+  have hE2 : (restEnergy d : ℂ) ^ 2 = (d : ℂ) ^ 2 + 1 := by exact_mod_cast restEnergy_sq d
+  ext x
+  rcases x with i | i <;> fin_cases i <;>
+    simp [restMode, ReferenceDetuning.Hw, beta, gamma, DomainWallSpectrum.hop,
+      DomainWallSpectrum.back, DomainWallSpectrum.plus, DomainWallSpectrum.minus, fromBlocks,
+      Matrix.mulVec, Matrix.vecMul, dotProduct, Fin.sum_univ_four, Fintype.sum_sum_type,
+      Matrix.smul_apply, Matrix.add_apply, Matrix.one_apply, Matrix.mul_apply, Matrix.sub_apply]
+  all_goals (try field_simp)
+  all_goals first | ring | linear_combination hE2 | linear_combination -hE2
+
+/-- Both pair components of `restMode` are nonzero. -/
+theorem restMode_both (d : ℝ) : restPair (restMode d) 0 ≠ 0 ∧ restPair (restMode d) 1 ≠ 0 := by
+  have hpos := restEnergy_pos d
+  have hlt : |d| < restEnergy d := by
+    rw [restEnergy, Real.lt_sqrt (abs_nonneg d), sq_abs]
+    linarith
+  have hsum : 0 < d / restEnergy d + 1 := by
+    rw [div_add_one hpos.ne']
+    exact div_pos (by linarith [neg_abs_le d]) hpos
+  have hE : (restEnergy d : ℂ) ≠ 0 := by exact_mod_cast hpos.ne'
+  have h0 : restPair (restMode d) 0 = ((d / restEnergy d + 1 : ℝ) : ℂ) := by
+    simp [restPair, restMode]
+  have h1 : restPair (restMode d) 1 = -1 / (restEnergy d : ℂ) := by
+    simp [restPair, restMode]
+  rw [h0, h1]
+  exact ⟨by exact_mod_cast hsum.ne', div_ne_zero (by norm_num) hE⟩
+
+/-- The actual rest Protocol: hop present (`s = 1`), the eigenmode `restMode`. -/
+def actualRestProtocol (d : ℝ) (hd : d ≠ 0) : UnitaryProtocol :=
+  restProtocol d hd 1 (restEnergy d) (restMode d) (restMode_both d)
+
+theorem actualRestProtocol_coherent (d : ℝ) (hd : d ≠ 0) : (actualRestProtocol d hd).Coherent :=
+  restProtocol_coherent d hd 1 _ _ _ one_ne_zero
+
+/-- **The record at rest persists** on the actual rest Hamiltonian. -/
+theorem rest_record_persists (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) :
+    Persists (RestExecution.model (actualRestProtocol d hd) θ hθ) :=
+  RestExecution.restExecution_persists _ (actualRestProtocol_coherent d hd) θ hθ hπ
+
+/-- **The record at rest has all six pillars**; Protocol is the hop. -/
+theorem rest_record_six_pillars (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) :
+    let m := RestExecution.model (actualRestProtocol d hd) θ hθ
+    Capacity m ∧ Margin m ∧ Map m ∧ Protocol m ∧ Toll m ∧ Governor m :=
+  RestExecution.restExecution_six_pillars _ (actualRestProtocol_coherent d hd) θ hθ hπ
+
+end PMAction.RestProtocol

@@ -79,7 +79,7 @@ Plan:
    | Capacity: `intake`, `demand` | the rest eigenphase per tick, demanded and supplied by the update | `RestExecution.mode_phase_advance`, `OccupancyCost.massEvents` | in place |
    | Map: `reference`, `drift`, `mapGain` | the held reference phase; drift the phase per tick; restored every refresh | `OccupancyCost` unit; `RegulatoryLabels.restores_iff` (TierPersistence) | in place as readings |
    | Margin: `position`, `viable`, `radius` | displacement from the rest site in link units; viable the open half-link cell | `RestExecution.nearest_site` | in place |
-   | Protocol: `UnitaryProtocol` (drives `a`, `b`, coupling `J`, flow) | the two walls (chiral components) of the wall block; drives their phases (the detuning); coupling the wall exchange | `NativeExternal.wall_block`; moving: `MovingRecord.movingProtocol`; rest: open (the hop is a matrix, see below) | moving in place; rest open |
+   | Protocol: `UnitaryProtocol` (drives `a`, `b`, coupling `J`, flow) | the two walls (chiral components) of the wall block; drives their phases (the detuning); coupling the wall exchange | `NativeExternal.wall_block`; moving: `MovingRecord.movingProtocol`; rest: `RestProtocol.actualRestProtocol` | in place |
 
    In place (`PMAction.RestExecution`): Toll, Governor, Map, Margin (`nearest_site`) and Capacity
    (the update advances its eigenmode by its eigenphase per tick, `mode_phase_advance`, so intake =
@@ -95,12 +95,9 @@ Plan:
    chiral drives, exchange the light mass `delta^2 / y`). Protocol is a slot in
    `PillarNecessity.Model E P` (`ProtocolReading`); a unitary execution uses
    `UnitaryPillars.UnitaryProtocol` (coherent forces `J != 0`); the moving record is one
-   (`MovingRecord.movingProtocol`, coherent iff `m != 0`). Open: the rest Protocol from
-   `ReferenceDetuning.Hw d 0`. Its hop is a 4x4 block with a kernel (`SectorPillarsCPG.hop_has_kernel`),
-   so a two-component `UnitaryProtocol` needs an invariant scalar pair (PersistenceMechanics TODO,
-   unitary application inputs); `nonzero_mode_locked` gives the locked pair, but the no-hop flow on
-   that pair is a beta rotation, not `uncoupled`. Also the real substrate state in place of the tick
-   count.
+   (`MovingRecord.movingProtocol`, coherent iff `m != 0`). Rest: `RestProtocol` (scalar pair inside
+   `ReferenceDetuning.Hw d 0`; `rest_record_persists`, `rest_record_six_pillars`). Open: the real
+   substrate state in place of the tick count.
    Composites: `PMAction.CompositeExecution` (parts plus a binding Protocol; `pillars`,
    `unbound_not_persists`). Transitions: `PMAction.TransitionExecution` (before, handoff tick, carry,
    free products; `history_viable`, `not_persists_of_missing`). Each application owes which pillar
