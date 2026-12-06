@@ -177,6 +177,7 @@ def expRefs : Key → List ExpRef
       ⟨GaugeReferences.wMassGeV, GaugeReferences.wMassSigmaGeV, "pdg_2024_world"⟩,
       ⟨80.4335, 0.0094, "cdf_2022"⟩]
   | .zMassUnc => [⟨GaugeReferences.zMassGeV, 0.0021, "pdg_2024"⟩]
+  | .muonLifetimeSeconds => [⟨2.1969811e-6, 0.0000022e-6, "mulan_2013"⟩]
   | _ => []
 
 /-- Comparison-error provenance; tau already includes its supplied branching-input error. -/
@@ -205,11 +206,12 @@ context, with `·` instead of a glyph:
   neutron is `neutron_lifetime_predicted_s` (continuum route);
 * `kaon_finite_lifetime_s`: raw muonic partial channel;
 * `kaon_muonic_partial_lifetime_s`: normalized partial channel, sharing
-  comparison inputs with the scored kaon/pion width ratio. -/
+  comparison inputs with the scored kaon/pion width ratio;
+* `muon_lifetime_s`: the Tier Ladder muon without a radiative factor (open), so not scored. -/
 def scoredRef (k : Key) (r : ExpRef) : Bool :=
   match k with
   | .msOverMd | .electronYukawa | .electronClosure
-  | .wMassUnc | .zMassUnc | .darkRaw | .baryonPmJ
+  | .wMassUnc | .zMassUnc | .darkRaw | .baryonPmJ | .muonLifetimeSeconds
   | .neutronLifetimeUnified | .kaonMuLifetimeSeconds | .kaonFiniteLifetimeSeconds => false
   | .hubbleLate | .clusteringLate => r.citation != "planck_2018" && r.citation != "abbott_des_y1_2018"
   | _ => true

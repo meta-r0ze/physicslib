@@ -21,7 +21,7 @@ inductive Key where
   | wMassUnc | zMassUnc | gWeak | gPrime | electronClosure
   | vud | vudDressed | bRes | neutrinoFloor
   | neutronSpectralFraction
-  | neutronLifetimeE8 | neutronLifetimeSeconds | neutronLifetimePredicted
+  | neutronLifetimeE8 | muonLifetimeSeconds | neutronLifetimeSeconds | neutronLifetimePredicted
   | pionLifetimePredicted | kaonMuLifetimeSeconds | kaonPionRatio | neutronLifetimeUnified
   | pionFiniteWidth | pionFiniteLifetime
   | kaonFiniteWidth | kaonFiniteLifetime
@@ -47,7 +47,7 @@ def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFract
   .wMassUnc, .zMassUnc, .gWeak, .gPrime, .electronClosure,
   .vud, .vudDressed, .bRes, .neutrinoFloor,
   .neutronSpectralFraction, .neutronLifetimeE8,
-  .neutronLifetimeSeconds, .neutronLifetimePredicted,
+  .muonLifetimeSeconds, .neutronLifetimeSeconds, .neutronLifetimePredicted,
   .pionLifetimePredicted, .kaonMuLifetimeSeconds, .kaonPionRatio, .neutronLifetimeUnified,
   .pionFiniteWidth, .pionFiniteLifetime,
   .kaonFiniteWidth, .kaonFiniteLifetime,
@@ -123,6 +123,7 @@ def Key.id : Key → String
   | .neutrinoFloor => "neutrino_floor_mass"
   | .neutronSpectralFraction => "neutron_spectral_fraction"
   | .neutronLifetimeE8 => "neutron_lifetime_e8"
+  | .muonLifetimeSeconds => "muon_lifetime_s"
   | .neutronLifetimeSeconds => "neutron_lifetime_s"
   | .neutronLifetimePredicted => "neutron_lifetime_predicted_s"
   | .pionLifetimePredicted => "pion_lifetime_predicted_s"
@@ -237,6 +238,7 @@ def bounds : Key → Rat × Rat
   | .neutrinoFloor => (0.009208, 0.00921)
   | .neutronSpectralFraction => (0.45, 1)
   | .neutronLifetimeE8 => (2.9e23, 8.0e23)
+  | .muonLifetimeSeconds => (2.187752e-6, 2.187761e-6)
   | .neutronLifetimeSeconds => (3.7e2, 1.04e3)
   | .neutronLifetimePredicted => (923.37, 923.39)
   | .pionLifetimePredicted => (2.61592e-8, 2.61602e-8)
@@ -266,7 +268,7 @@ def Key.unit : Key → String
   | .neutrinoFloor => "eV"
   | .neutronLifetimeE8 => "m_e^-1"
   | .neutronSpectralFraction => "1"
-  | .neutronLifetimeSeconds | .neutronLifetimePredicted
+  | .muonLifetimeSeconds | .neutronLifetimeSeconds | .neutronLifetimePredicted
   | .pionLifetimePredicted | .kaonMuLifetimeSeconds | .neutronLifetimeUnified
   | .pionFiniteLifetimeSeconds | .kaonFiniteLifetimeSeconds
   | .neutralPionFiniteLifetimeSeconds => "s"
@@ -378,6 +380,7 @@ def Key.theoremName : Key → String
   | .bRes => "PMConstants.GravityAccounting.residual_tight_bounds"
   | .neutronSpectralFraction => "PMHadrons.neutronSpectralFraction_bounds"
   | .neutronLifetimeE8 => "PMHadrons.neutronLifetimeE8_bounds"
+  | .muonLifetimeSeconds => "PMFermionConstants.Values.muonLifetimeSeconds_bounds"
   | .neutronLifetimeSeconds => "PMHadrons.neutronLifetimeSeconds_bounds"
   | .neutronLifetimePredicted => "PMHadrons.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds"
   | .pionLifetimePredicted => "PMHadrons.ChargedCurrentRate.pionMuLifetimeSeconds_bounds"
@@ -448,7 +451,7 @@ def Key.paper : Key → Nat
   | .bRes => 3
   | .neutrinoFloor => 5
   | .neutronSpectralFraction | .neutronLifetimeE8
-  | .neutronLifetimeSeconds | .neutronLifetimePredicted
+  | .muonLifetimeSeconds | .neutronLifetimeSeconds | .neutronLifetimePredicted
   | .pionLifetimePredicted | .kaonMuLifetimeSeconds | .kaonPionRatio | .neutronLifetimeUnified => 5
   | .pionFiniteWidth | .pionFiniteLifetime
   | .kaonFiniteWidth | .kaonFiniteLifetime
@@ -570,6 +573,7 @@ def Key.formula : Key → String
   | .pionLifetimePredicted => "\\frac{8\\pi}{G_F^2\\,q^2|V_{ud}|^2 f_\\pi^2 m_\\pi m_\\mu^2(1-m_\\mu^2/m_\\pi^2)^2(1+\\delta_\\pi)}"
   | .kaonMuLifetimeSeconds => "\\frac{8\\pi}{G_F^2\\,q^2|V_{us}|^2 f_K^2 m_K m_\\mu^2(1-m_\\mu^2/m_K^2)^2(1+\\delta_K)}"
   | .neutronLifetimePredicted => "\\frac{2\\pi^3}{G_F^2 |V_{ud}|^2 R\\,(1+3g_A^2)\\,(f_0+\\pi\\alpha P)},\\ g_A=5/4"
+  | .muonLifetimeSeconds => "\\tau_\\mu=192\\pi^3/(G_F^2 m_\\mu^5 f(m_e^2/m_\\mu^2))"
   | _ => ""
 
 /-- Decay observable identity and approximation, separate from certified arithmetic bounds. -/
@@ -581,6 +585,9 @@ structure DecayInfo where
 
 /-- These describe the existing source formulas; they do not apply new corrections. -/
 def Key.decayInfo : Key → Option DecayInfo
+  | .muonLifetimeSeconds => some ⟨"total lifetime at tree level", "mu -> e nu nubar",
+      "contact width with the massive electron phase factor; no radiative factor",
+      "E8 G_F and the canonical muon row (PMFermionConstants.MuonDecay)"⟩
   | .neutronLifetimeE8 | .neutronLifetimeSeconds => some ⟨"total beta-channel lifetime", "n -> p e nubar",
       "finite-cube spectral template; no Coulomb or radiative dressing", "unmargined finite channel; comparison stage"⟩
   | .neutronLifetimeUnified => some ⟨"total beta-channel lifetime", "n -> p e nubar",
@@ -633,6 +640,7 @@ def Key.caveat : Key → String
   | .kaonPionRatio => "G_F, m_mu^2 and the dressing cancel; |V_us|^2/|V_ud|^2 and the supplied radiative difference (1 + delta_K)/(1 + delta_pi) = 0.9932 (arXiv:1509.02220); the residual is f_K/f_pi = 70/59 against FLAG 1.1934; compare like partial widths"
   | .pionLifetimePredicted => "one charged-current normalization (PMHadrons.ChargedCurrentRate): E8 G_F, f_pi = v/1890, dressed |V_ud| and the supplied full radiative correction delta_pi = 0.0176 (arXiv:1509.02220); replaces the fitted 32/33 factor; the residual is f_pi (the measurement implies 130.58(13) MeV against E8 130.275); comparison uses tau_pi/BR(mu nu [gamma])"
   | .kaonMuLifetimeSeconds => "E8 G_F, f_K = v/1593 and dressed |V_us|; supplied full radiative correction delta_K = 0.0107 (arXiv:1509.02220); shares comparison inputs with the scored kaon/pion width ratio"
+  | .muonLifetimeSeconds => "Tier Ladder muon without a radiative factor (DecayPremises.radiative is open): about 0.42% below MuLan; not scored"
   | .neutronLifetimeSeconds => "unmargined finite channel; unit conversion using measured m_e and hbar c; broad interval (see neutron_lifetime_predicted_s)"
   | .neutronLifetimePredicted => "continuum route: the emitted electron is not confined, so its modes are the continuum limit of the lattice; phase space as for the muon, Fermi factor to first order (full factor 922.9 s); remaining gap: g_A (5/4 vs 1.2754) and the low-energy radiative correction"
   | .neutronLifetimeUnified => "3x3x3 spectral template (comparison): the continuum route without Coulomb to 0.6%; see neutron_lifetime_predicted_s"

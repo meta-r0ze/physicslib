@@ -141,6 +141,7 @@ def value : Key → ℝ
   | .vudDressed => PMFlavor.Values.vudDressed
   | .neutronSpectralFraction => PMHadrons.neutronSpectralFraction
   | .neutronLifetimeE8 => PMHadrons.neutronLifetimeE8
+  | .muonLifetimeSeconds => PMFermionConstants.Values.muonLifetimeSeconds
   | .neutronLifetimeSeconds => PMHadrons.neutronLifetimeSeconds
   | .neutronLifetimePredicted => PMHadrons.Values.neutronLifetimeContinuumCoulombSeconds
   | .pionLifetimePredicted => PMHadrons.Values.pionMuLifetimeSeconds
@@ -354,6 +355,10 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     exact h
   | neutronLifetimeE8 =>
     have h := PMHadrons.neutronLifetimeE8_bounds
+    norm_num [bounds, value] at h ⊢
+    exact ⟨h.1.le, h.2.le⟩
+  | muonLifetimeSeconds =>
+    have h := PMFermionConstants.Values.muonLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutronLifetimeSeconds =>
