@@ -15,7 +15,7 @@ site (a pure time step, no spatial motion), read pillar by pillar.
 | Map | the held reference phase; drift the mode's eigenphase `theta` per tick; restored every tick (TierPersistence) | `mapGain = 1`, `drift = theta` |
 | Margin | displacement from the site in link units; a displacement under half a link returns to the same site (`nearest_site`) | `viable = (-1/2, 1/2)`, radius `1/2` |
 | Protocol | the two walls as a `UnitaryPillars.UnitaryProtocol`: unequal drives, coupling, locked ratio | an input `p` with `p.Coherent`; at rest `RestProtocol.actualRestProtocol` (the pair first-wall `beta = +1` / reference site 0 of `ReferenceDetuning.Hw d 0`, coupled by the hop; `rest_record_persists`); in motion `MovingRecord.movingProtocol` (coherent iff the light mass `m != 0`) |
-| Capacity | intake: the line's principal-phase budget, `pi` per tick (`AlignedRestPhase.line_phase_bound`; `pi * Delta` per refresh, KA `SectorPillarsCPG.lineIntake`); demand: the mode's eigenphase `theta` per tick, which the update advances (`mode_phase_advance`) | `intake = pi`, `demand = theta <= pi`; the reserve grows by `pi - theta` per tick |
+| Capacity | intake: the line's principal-phase budget, `pi` per tick (`AlignedRestPhase.line_phase_bound`; `pi * Delta` per refresh, KA `SectorPillarsCPG.lineIntake`); demand: the mode's eigenphase `theta` per tick, which the update advances (`RestProtocol.restUpdate_mode`) | `intake = pi`, `demand = theta <= pi`; the reserve grows by `pi - theta` per tick |
 
 The substrate state here is the tick count; `RestProtocol.restRecord` is the same execution on the
 clock and the occupied amplitude, with feedback read from the amplitude norm. Given a coherent unitary wall Protocol, the record persists (`restExecution_persists`), so
@@ -26,21 +26,6 @@ noncomputable section
 namespace PMAction.RestExecution
 open Matrix PersistenceMechanics PersistenceMechanics.PillarNecessity PMSubstrate.E8Values
 open PersistenceMechanics.UnitaryPillars (UnitaryProtocol)
-
-/-- **The update supplies its mode's phase.** If one tick multiplies the occupied mode by
-`exp(-i theta)`, then `t` ticks multiply it by `exp(-i theta t)`: the intake per tick is the
-eigenphase `theta`: the mode's demand per tick. Capacity compares it with the line's budget. -/
-theorem mode_phase_advance {ι : Type*} [Fintype ι] [DecidableEq ι] (U : Matrix ι ι ℂ)
-    (v : ι → ℂ) (θ : ℝ) (h : U *ᵥ v = Complex.exp (-(θ : ℂ) * Complex.I) • v) (t : ℕ) :
-    (U ^ t) *ᵥ v = Complex.exp (-((θ * t : ℝ) : ℂ) * Complex.I) • v := by
-  induction t with
-  | zero => simp
-  | succ k ih =>
-    rw [pow_succ, ← Matrix.mulVec_mulVec, h, Matrix.mulVec_smul, ih, smul_smul,
-      ← Complex.exp_add]
-    congr 1
-    push_cast
-    ring_nf
 
 /-- The electron's eigenphase: one event, `1/Delta` per tick (`OccupancyCost.cost_oneEvent`). -/
 theorem electron_phase : PMSubstrate.OccupancyCost.massEvents (1 / (Delta : ℝ)) = 1 := by

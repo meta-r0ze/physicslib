@@ -76,14 +76,13 @@ Plan:
    | state, tick, start | the record's packet under one link firing per tick; start on a rest packet | `MassHop.packets`, `isTimeStep`; `PMAction.MassCurrency.energy_events` | in place |
    | Toll: `tollFloor` | one tick: the update is discrete | the tick count | forced |
    | Governor: `gain`, `feedback` | the amplitude norm; the update is unitary, so gain 1 | `UnitaryPillars.feedback_governor`, `gain_exactly_one`; the update's factors are unitary (`PMAction.Admission.direction_admitted`, `coin_admitted`) | forced |
-   | Capacity: `intake`, `demand` | the rest eigenphase per tick, demanded and supplied by the update | `RestExecution.mode_phase_advance`, `OccupancyCost.massEvents` | in place |
+   | Capacity: `intake`, `demand` | the rest eigenphase per tick, demanded and supplied by the update | `RestProtocol.restUpdate_mode`, `OccupancyCost.massEvents` | in place |
    | Map: `reference`, `drift`, `mapGain` | the held reference phase; drift the phase per tick; restored every refresh | `OccupancyCost` unit; `RegulatoryLabels.restores_iff` (TierPersistence) | in place as readings |
    | Margin: `position`, `viable`, `radius` | displacement from the rest site in link units; viable the open half-link cell | `RestExecution.nearest_site` | in place |
    | Protocol: `UnitaryProtocol` (drives `a`, `b`, coupling `J`, flow) | the two walls (chiral components) of the wall block; drives their phases (the detuning); coupling the wall exchange | `NativeExternal.wall_block`; moving: `MovingRecord.movingProtocol`; rest: `RestProtocol.actualRestProtocol` | in place |
 
    In place (`PMAction.RestExecution`): Toll, Governor, Map, Margin (`nearest_site`) and Capacity
-   (the update advances its eigenmode by its eigenphase per tick, `mode_phase_advance`, so intake =
-   demand = theta; the electron's theta is 1/Delta, `electron_phase`) read; Protocol as a coherent
+   (the update advances its eigenmode by its eigenphase per tick, `RestProtocol.restUpdate_mode`; the electron's theta is 1/Delta, `electron_phase`) read; Protocol as a coherent
    `UnitaryProtocol` input. `restExecution_persists`, `restExecution_six_pillars`.
    KA (above this library): `SectorPillarsCPG` reads Capacity (line intake `pi * Delta` per refresh
    against the principal rest phase) and `SectorToll` reads Toll (`discrete_toll`); `RestExecution`
