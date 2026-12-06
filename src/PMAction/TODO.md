@@ -49,10 +49,10 @@
 ## Admission (survey 2026-12-06)
 
 About 30 items in ten TODOs ask for an "admitted", "occupied" or "executed" object. They are one
-missing piece: no system in the tower has a complete instance of
-`PersistenceMechanics.PillarNecessity.Model` built from its own substrate execution, with `Persists`
-proved (the PersistenceMechanics TODO already records this for `DecayChannel`). Each item is a
-field of that instance for one object.
+missing piece: a complete instance of `PersistenceMechanics.PillarNecessity.Model` built from the
+object's own substrate execution, with `Persists` proved. Shapes: `AdmittedExecution`,
+`CompositeExecution`, `TransitionExecution`; record instances: `ModeRecord` (`RestProtocol.restRecord`,
+`MovingRecord.lightRecord`). Each item below is a field of an instance for one object.
 
 | Object | Items (library) | Model fields they supply |
 | --- | --- | --- |
