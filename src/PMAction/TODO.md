@@ -85,7 +85,17 @@ Plan:
    (the update advances its eigenmode by its eigenphase per tick, `mode_phase_advance`, so intake =
    demand = theta; the electron's theta is 1/Delta, `electron_phase`) read; Protocol as the input
    `WallInputs`. `restExecution_persists`, `restExecution_six_pillars`. Open: the wall exchange
-   ("wall and wire inputs" above). Then the substrate
+   ("wall and wire inputs" above).
+   Wall exchange, numerical look (2026-12-06, two-wall `DomainWallSpectrum.H` at k = 0, beta
+   off-diagonal, Gamma = diag(1,1,-1,-1)): with no detuning the zero modes sit on one wall each,
+   wall 1 Gamma = +1, wall 2 Gamma = -1, both at energy 0. With detuning delta the light modes
+   (+-0.083 at delta = 0.3) are equal mixtures of the two walls with locked relative phase. So at
+   rest the two walls have equal drives and the exchange is the detuning (the mass): the rest record
+   lies outside `PillarNecessity`'s class (it needs unequal drives), Protocol is present but not
+   forced. Moving (k != 0) the walls' chiral drives are opposite (K(k) on opposite chirality), so a
+   moving massive record needs the exchange. Next: prove the k = 0 reduction (two zero modes,
+   equal energy, coupling from delta beta) in Lean, then the k != 0 drives, and use the moving record
+   as the instance that forces Protocol. Then the substrate
    state (packet and wall amplitudes) in place of the tick count, and the lepton identification
    (rest packet, `MassHop.rest_on_time_steps`) in PMFermionConstants.
 3. Then the other rows, each as an instance or a transition between instances. Most items above
