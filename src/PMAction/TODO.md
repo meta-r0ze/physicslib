@@ -106,7 +106,14 @@ Plan:
    one singular value is exactly zero (`OtherWallStationary.light_zero_mode`,
    `ExactZeroMode.exact_zero_mode`), and `MovingRecord.null_mode_decoheres` shows that generation's
    moving record cannot keep its Protocol: persistence forces the lightest mass (`m_e`, `m_u`, `m_d`)
-   to come from outside the wire (the protocol register, KA `GluedRegister`). Open: that term; the
+   to come from outside the wire (the protocol register, KA `GluedRegister`). Tests (2026-12-06):
+   `economy_selects` ranges over every (flip, state) pair, including the massless null mode, so
+   Economy there is not restricted to persisting options; but the null mode is stationary, and a
+   stationary mode persists like the reference background (Protocol is forced only in motion), so
+   the restriction removes it only as a moving particle. A one-leg lift `eps` on the resonance
+   (`ResonanceLift.shifted`) gives `m1/m3` linear in `eps`; with `s` fitted to `m2/m3` the `eps`
+   each protocol needs is e `4.9/43`, d `19.1/43`, u `0.62/43` (`tools/resonance_lift_scan.py`):
+   one event (`1/43`) for every protocol fails. Open: that term; the
    two heavier singular values need `k/K` (`tools/protocol_readout_scan.py`); the tick duration then
    follows from one identification, `m_e tau = 1/Delta` (`RestExecution.electron_phase`), not a fit.
    Composites: `PMAction.CompositeExecution` (parts plus a binding Protocol; `pillars`,
