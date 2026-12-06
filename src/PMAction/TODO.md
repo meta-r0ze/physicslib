@@ -113,7 +113,15 @@ Plan:
    the restriction removes it only as a moving particle. A one-leg lift `eps` on the resonance
    (`ResonanceLift.shifted`) gives `m1/m3` linear in `eps`; with `s` fitted to `m2/m3` the `eps`
    each protocol needs is e `4.9/43`, d `19.1/43`, u `0.62/43` (`tools/resonance_lift_scan.py`):
-   one event (`1/43`) for every protocol fails. Open: that term; the
+   one event (`1/43`) for every protocol fails. The needed ratios (u : e : d about 1 : 8 : 31) match no
+   register count (reference-stabilizer label orbits 1, 3 / 4 / 4, `tools/register_candidates_check.py`)
+   and rest on fitted `s`, `k = alpha/2` and scale-dependent quark ratios. Role of the null mode:
+   `economy_selects` uses it as the other wall's stationary background (the option that fixes the
+   flip), while `ExactZeroMode` and the readout scan use it as the lightest particle. It cannot be
+   both: as a background each protocol keeps only two massive wire modes; as the lightest particle it
+   must move and so needs a mass (`null_mode_decoheres`). Next: redo the flip selection with Economy
+   over persisting options (the flip, or a one-leg lift, sits at the smallest offset that gives the
+   lightest moving mode a mass), so the lift is that protocol's mass floor. Open: that term; the
    two heavier singular values need `k/K` (`tools/protocol_readout_scan.py`); the tick duration then
    follows from one identification, `m_e tau = 1/Delta` (`RestExecution.electron_phase`), not a fit.
    Composites: `PMAction.CompositeExecution` (parts plus a binding Protocol; `pillars`,
