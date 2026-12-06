@@ -70,7 +70,10 @@ Open, by object (the shapes and the record instances are in the OVERVIEW, "Admit
   (candidate: FC's electron Margin floor, one event per refresh); `k/K` for the two heavier singular
   values (`tools/protocol_readout_scan.py`); the tick duration `tau`, from `m_e tau = 1/Delta`
   (`RestExecution.electron_phase`). A uniform one-leg lift fails (`tools/resonance_lift_scan.py`:
-  e `4.9/43`, d `19.1/43`, u `0.62/43`). Also open: the preparation selecting the occupied mode.
+  e `4.9/43`, d `19.1/43`, u `0.62/43`). Chain check (`tools/calibration_chain_check.py`): fitting
+  `s` to `m_mu/m_tau` and the lift to `m_e/m_tau` only re-expresses the lepton data (lift `x k` nearly
+  constant); it becomes a test once one of `s`, `k/K`, the floor is derived. Also open: the
+  preparation selecting the occupied mode.
 - **Vacuum cell.** Capacity and Toll of the cell as an execution (`CommonResponse.bookedCapacity`).
 - **Colour record.** Map and Margin for an isolated non-singlet (KA `ColourMap`).
 - **Currents and decays.** Each transition owes the pillar `before` lacks, the carry from its own
