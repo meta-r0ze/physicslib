@@ -2,8 +2,8 @@
 
 Partition coefficients of the fermion sector, mirroring PMConstants for the
 vacuum. The Tier Ladder has three subsystems: A (held cones), B (colour record),
-C (mass interface). It consumes EP catalogue and label results; EP keeps its
-stability, older ledgers and decays. This library sits between EP and PMFlavor.
+C (mass interface). It consumes EP catalogue and label results. Decays on these rows are in
+PMElementaryParticlesDecay. This library sits between EP and PMFlavor.
 
 | Start here | Purpose |
 | --- | --- |

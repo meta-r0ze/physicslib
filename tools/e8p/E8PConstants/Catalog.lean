@@ -351,8 +351,8 @@ def Key.theoremName : Key → String
   | .bOverS => "PMFermionConstants.Values.bOverS_value"
   | .cOverS => "PMFermionConstants.Values.cOverS_value"
   | .bOverC => "PMFermionConstants.Values.bOverC_value"
-  | .tauMuOverE => "PMFermionConstants.Values.muOverE_bounds"
-  | .tauUniversality => "PMFermionConstants.Values.universality_bounds"
+  | .tauMuOverE => "PMElementaryParticlesDecay.Values.muOverE_bounds"
+  | .tauUniversality => "PMElementaryParticlesDecay.Values.universality_bounds"
   | .protonRadius => "PMHadrons.CompositeMasses.protonRadius_value"
   | .pion0MeV => "PMHadrons.CompositeMasses.pion0_mev_value"
   | .kaon0MeV => "PMHadrons.CompositeMasses.kaon0_mev_value"
@@ -385,7 +385,7 @@ def Key.theoremName : Key → String
   | .bRes => "PMConstants.GravityAccounting.residual_tight_bounds"
   | .neutronSpectralFraction => "PMHadrons.neutronSpectralFraction_bounds"
   | .neutronLifetimeE8 => "PMHadrons.neutronLifetimeE8_bounds"
-  | .muonLifetimeSeconds => "PMFermionConstants.Values.muonLifetimeSeconds_bounds"
+  | .muonLifetimeSeconds => "PMElementaryParticlesDecay.Values.muonLifetimeSeconds_bounds"
   | .neutronLifetimeSeconds => "PMHadrons.neutronLifetimeSeconds_bounds"
   | .neutronLifetimePredicted => "PMHadrons.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds"
   | .pionLifetimePredicted => "PMHadrons.ChargedCurrentRate.pionMuLifetimeSeconds_bounds"
@@ -595,7 +595,7 @@ structure DecayInfo where
 def Key.decayInfo : Key → Option DecayInfo
   | .muonLifetimeSeconds => some ⟨"total lifetime at tree level", "mu -> e nu nubar",
       "contact width with the massive electron phase factor; no radiative factor",
-      "E8 G_F and the canonical muon row (PMFermionConstants.MuonDecay)"⟩
+      "E8 G_F and the canonical muon row (PMElementaryParticlesDecay.MuonDecay)"⟩
   | .neutronLifetimeE8 | .neutronLifetimeSeconds => some ⟨"total beta-channel lifetime", "n -> p e nubar",
       "finite-cube spectral template; no Coulomb or radiative dressing", "unmargined finite channel; comparison stage"⟩
   | .neutronLifetimeUnified => some ⟨"total beta-channel lifetime", "n -> p e nubar",

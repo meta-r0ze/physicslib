@@ -29,6 +29,7 @@ src/PMKAutomaton.lean         + src/PMKAutomaton/
 src/PMElementaryParticles.lean + src/PMElementaryParticles/
 src/PMFermionConstants.lean  + src/PMFermionConstants/
 src/PMFlavor.lean            + src/PMFlavor/
+src/PMElementaryParticlesDecay.lean + src/PMElementaryParticlesDecay/
 src/PMHadrons.lean           + src/PMHadrons/
 src/PMAtoms.lean             + src/PMAtoms/
 src/PMCosmology.lean         + src/PMCosmology/

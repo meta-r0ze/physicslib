@@ -29,8 +29,8 @@ The legacy lepton ledger and the decay adapters built on it were retired (git hi
 generic machinery stays in EP with masses as parameters (`MuonRate`, `MassiveWidth`,
 `MassiveDaughterSpectrum`, `ElectronMeasure`, `DecayLaw`, `RateModel`, `SectorStability`).
 -/
-namespace PMFermionConstants.DecayPremises
-open CoefficientPremises
+namespace PMElementaryParticlesDecay.DecayPremises
+open PMFermionConstants.CoefficientPremises
 
 inductive Factor
  | fermi | masses | survival | amplitude | measure | massivePhase | threshold
@@ -102,4 +102,4 @@ def workList : List (Factor × Premise) :=
  workOrder.flatMap fun f =>
   ((premisesOf f).filter fun p => decide (p.cls = PremiseClass.model)).map fun p => (f, p)
 
-end PMFermionConstants.DecayPremises
+end PMElementaryParticlesDecay.DecayPremises

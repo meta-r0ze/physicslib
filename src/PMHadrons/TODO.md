@@ -82,3 +82,7 @@ mechanisms to derive, not additional premises or changes to numerical values.
 | `Occupancy` | `minOccupancy_le`: arbitrary supplied persistence predicate P; colour-neutral cohort lower bound. | Capacity: a placement cardinality is not an intake/demand evolution. Derive P from dynamics with Margin, reference-repair Map, replica Protocol, duration-floor Toll and feedback Governor before using six_necessary. |
 
 - Derive the physical line-carrier occupation and execution underlying `StrangeCarrier`'s use of PMConstants `CarrierDirectionRegister`; the whole-register cardinality alone does not identify a mass or a refresh duty.
+
+## Hadron decays
+
+- Rebuild the pi, K and neutron decays on the same factor registry as the leptons (`PMElementaryParticlesDecay.DecayPremises`), in their own library (PMHadronDecay) after the Hadrons mass sweep.

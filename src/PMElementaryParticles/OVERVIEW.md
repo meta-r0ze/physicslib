@@ -113,14 +113,14 @@ and label inputs. This split changes no theorem, premise or value.
 
 ## Decays
 
-Decays are rebuilt on the Tier Ladder rows in FC, one at a time (`PMFermionConstants.DecayPremises`).
+Decays are rebuilt on the Tier Ladder rows in PMElementaryParticlesDecay, one at a time (`DecayPremises`).
 The generic machinery stays here with masses as parameters.
 
 | Topic | Modules | Status |
 | --- | --- | --- |
 | Survival | `DecayLaw`, `MeanLife`, `PersistenceMechanics.Rates` | Exact tick survival; hazard premises |
 | Weak widths | `MuonRate`, `MassiveWidth`, `WExchangeRate`, `WeakMatching` | 192 pi^3 coefficient proved; current and measure supplied |
-| Lifetimes | rebuilt in FC on the Tier Ladder rows (`PMFermionConstants.DecayPremises`) | The ledger-based adapters were retired |
+| Lifetimes | rebuilt in PMElementaryParticlesDecay on the Tier Ladder rows | The ledger-based adapters were retired |
 | Stability | `SectorStability` | Thresholds; charged-current-only is named |
 
 Muon conversion map (to do): G_F from C (`WeakMatching.fermi_from_reference`);

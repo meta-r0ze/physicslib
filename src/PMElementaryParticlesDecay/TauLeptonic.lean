@@ -1,10 +1,10 @@
-import PMFermionConstants.MuonDecay
+import PMElementaryParticlesDecay.MuonDecay
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # The tau's leptonic widths on the Tier Ladder rows
 
-Step 2 of the decay plan (TODO, Decays). The same contact width as the muon (`MuonDecay`), at the
+Step 2 of the decay plan (TODO). The same contact width as the muon (`MuonDecay`), at the
 tau row: `Gamma(tau -> l nu nubar) = G_F^2 m_tau^5 f(r_l) / (192 pi^3)` with `r_l = (m_l/m_tau)^2`.
 Two comparisons need no radiative factor at leading order, because it is common to the widths
 compared (`DecayPremises.Factor.radiative` stays open):
@@ -19,55 +19,55 @@ The W propagator and the running of the radiative factor between the two masses 
 -/
 
 noncomputable section
-namespace PMFermionConstants.TauLeptonic
+namespace PMElementaryParticlesDecay.TauLeptonic
 open PMElementaryParticles
 
 /-- `(m_mu/m_tau)^2` at the canonical rows. -/
-def rMu : ℝ := (RowTemplate.muon / RowTemplate.tau) ^ 2
+def rMu : ℝ := (PMFermionConstants.RowTemplate.muon / PMFermionConstants.RowTemplate.tau) ^ 2
 /-- `(m_e/m_tau)^2`. -/
-def rE : ℝ := 1 / RowTemplate.tau ^ 2
+def rE : ℝ := 1 / PMFermionConstants.RowTemplate.tau ^ 2
 
 /-- `Gamma(tau -> mu nu nubar) / Gamma(tau -> e nu nubar)`. -/
 def muOverE : ℝ := MassiveWidth.phase rMu / MassiveWidth.phase rE
 
 /-- `Gamma(tau -> e nu nubar) / Gamma(mu -> e nu nubar)`. -/
 def universality : ℝ :=
-  (RowTemplate.tau / RowTemplate.muon) ^ 5 * MassiveWidth.phase rE / MuonDecay.phaseFactor
+  (PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon) ^ 5 * MassiveWidth.phase rE / MuonDecay.phaseFactor
 
 /-- The ratios are ratios of the contact widths: `G_F` and `192 pi^3` cancel. -/
 theorem muOverE_eq_widths (G : ℝ) (hG : G ≠ 0) :
-    (G ^ 2 * RowTemplate.tau ^ 5 / (192 * Real.pi ^ 3) * MassiveWidth.phase rMu) /
-      (G ^ 2 * RowTemplate.tau ^ 5 / (192 * Real.pi ^ 3) * MassiveWidth.phase rE) = muOverE := by
-  have ht : RowTemplate.tau ≠ 0 := by linarith [RowTemplate.tau_value.1]
+    (G ^ 2 * PMFermionConstants.RowTemplate.tau ^ 5 / (192 * Real.pi ^ 3) * MassiveWidth.phase rMu) /
+      (G ^ 2 * PMFermionConstants.RowTemplate.tau ^ 5 / (192 * Real.pi ^ 3) * MassiveWidth.phase rE) = muOverE := by
+  have ht : PMFermionConstants.RowTemplate.tau ≠ 0 := by linarith [PMFermionConstants.RowTemplate.tau_value.1]
   have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
   unfold muOverE
   rw [mul_div_mul_left _ _ (div_ne_zero (mul_ne_zero (pow_ne_zero 2 hG) (pow_ne_zero 5 ht))
     (mul_ne_zero (by norm_num) (pow_ne_zero 3 hpi)))]
 
 theorem tau_ratio_bounds :
-    (16.8176 : ℝ) < RowTemplate.tau / RowTemplate.muon ∧
-      RowTemplate.tau / RowTemplate.muon < 16.8178 := by
-  have ht := RowTemplate.tau_value
-  have hm := RowTemplate.muon_value
-  have hmpos : (0 : ℝ) < RowTemplate.muon := by linarith [hm.1]
+    (16.8176 : ℝ) < PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon ∧
+      PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon < 16.8178 := by
+  have ht := PMFermionConstants.RowTemplate.tau_value
+  have hm := PMFermionConstants.RowTemplate.muon_value
+  have hmpos : (0 : ℝ) < PMFermionConstants.RowTemplate.muon := by linarith [hm.1]
   constructor
   · rw [lt_div_iff₀ hmpos]; nlinarith
   · rw [div_lt_iff₀ hmpos]; nlinarith
 
 theorem rMu_bounds : (0.0035356 : ℝ) < rMu ∧ rMu < 0.0035357 := by
-  have ht := RowTemplate.tau_value
-  have hm := RowTemplate.muon_value
-  have htpos : (0 : ℝ) < RowTemplate.tau := by linarith [ht.1]
-  have hmpos : (0 : ℝ) < RowTemplate.muon := by linarith [hm.1]
-  have hm2lo : (206.7682722 : ℝ) ^ 2 < RowTemplate.muon ^ 2 :=
+  have ht := PMFermionConstants.RowTemplate.tau_value
+  have hm := PMFermionConstants.RowTemplate.muon_value
+  have htpos : (0 : ℝ) < PMFermionConstants.RowTemplate.tau := by linarith [ht.1]
+  have hmpos : (0 : ℝ) < PMFermionConstants.RowTemplate.muon := by linarith [hm.1]
+  have hm2lo : (206.7682722 : ℝ) ^ 2 < PMFermionConstants.RowTemplate.muon ^ 2 :=
     pow_lt_pow_left₀ hm.1 (by norm_num) (by norm_num)
-  have hm2hi : RowTemplate.muon ^ 2 < (206.7682723 : ℝ) ^ 2 :=
+  have hm2hi : PMFermionConstants.RowTemplate.muon ^ 2 < (206.7682723 : ℝ) ^ 2 :=
     pow_lt_pow_left₀ hm.2 hmpos.le (by norm_num)
-  have ht2lo : (3477.36 : ℝ) ^ 2 < RowTemplate.tau ^ 2 :=
+  have ht2lo : (3477.36 : ℝ) ^ 2 < PMFermionConstants.RowTemplate.tau ^ 2 :=
     pow_lt_pow_left₀ ht.1 (by norm_num) (by norm_num)
-  have ht2hi : RowTemplate.tau ^ 2 < (3477.37 : ℝ) ^ 2 :=
+  have ht2hi : PMFermionConstants.RowTemplate.tau ^ 2 < (3477.37 : ℝ) ^ 2 :=
     pow_lt_pow_left₀ ht.2 htpos.le (by norm_num)
-  have ht2 : (0 : ℝ) < RowTemplate.tau ^ 2 := by positivity
+  have ht2 : (0 : ℝ) < PMFermionConstants.RowTemplate.tau ^ 2 := by positivity
   unfold rMu
   rw [div_pow]
   constructor
@@ -75,13 +75,13 @@ theorem rMu_bounds : (0.0035356 : ℝ) < rMu ∧ rMu < 0.0035357 := by
   · rw [div_lt_iff₀ ht2]; nlinarith
 
 theorem rE_bounds : (8.2698e-8 : ℝ) < rE ∧ rE < 8.2700e-8 := by
-  have ht := RowTemplate.tau_value
-  have htpos : (0 : ℝ) < RowTemplate.tau := by linarith [ht.1]
-  have ht2lo : (3477.36 : ℝ) ^ 2 < RowTemplate.tau ^ 2 :=
+  have ht := PMFermionConstants.RowTemplate.tau_value
+  have htpos : (0 : ℝ) < PMFermionConstants.RowTemplate.tau := by linarith [ht.1]
+  have ht2lo : (3477.36 : ℝ) ^ 2 < PMFermionConstants.RowTemplate.tau ^ 2 :=
     pow_lt_pow_left₀ ht.1 (by norm_num) (by norm_num)
-  have ht2hi : RowTemplate.tau ^ 2 < (3477.37 : ℝ) ^ 2 :=
+  have ht2hi : PMFermionConstants.RowTemplate.tau ^ 2 < (3477.37 : ℝ) ^ 2 :=
     pow_lt_pow_left₀ ht.2 htpos.le (by norm_num)
-  have ht2 : (0 : ℝ) < RowTemplate.tau ^ 2 := by positivity
+  have ht2 : (0 : ℝ) < PMFermionConstants.RowTemplate.tau ^ 2 := by positivity
   unfold rE
   constructor
   · rw [lt_div_iff₀ ht2]; nlinarith
@@ -195,17 +195,17 @@ theorem universality_bounds : (1.3455e6 : ℝ) < universality ∧ universality <
   have hq := tau_ratio_bounds
   have he := phase_rE_bounds
   have hf := MuonDecay.phase_bounds
-  have hqpos : (0 : ℝ) < RowTemplate.tau / RowTemplate.muon := by linarith [hq.1]
-  have hq5lo : (16.8176 : ℝ) ^ 5 < (RowTemplate.tau / RowTemplate.muon) ^ 5 :=
+  have hqpos : (0 : ℝ) < PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon := by linarith [hq.1]
+  have hq5lo : (16.8176 : ℝ) ^ 5 < (PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon) ^ 5 :=
     pow_lt_pow_left₀ hq.1 (by norm_num) (by norm_num)
-  have hq5hi : (RowTemplate.tau / RowTemplate.muon) ^ 5 < (16.8178 : ℝ) ^ 5 :=
+  have hq5hi : (PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon) ^ 5 < (16.8178 : ℝ) ^ 5 :=
     pow_lt_pow_left₀ hq.2 hqpos.le (by norm_num)
   have hfpos : (0 : ℝ) < MuonDecay.phaseFactor := by linarith [hf.1]
   have hepos : (0 : ℝ) < MassiveWidth.phase rE := by linarith [he.1]
   have hNlo : (16.8176 : ℝ) ^ 5 * 0.99999933 <
-      (RowTemplate.tau / RowTemplate.muon) ^ 5 * MassiveWidth.phase rE :=
+      (PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon) ^ 5 * MassiveWidth.phase rE :=
     mul_lt_mul'' hq5lo he.1 (by norm_num) (by norm_num)
-  have hNhi : (RowTemplate.tau / RowTemplate.muon) ^ 5 * MassiveWidth.phase rE <
+  have hNhi : (PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon) ^ 5 * MassiveWidth.phase rE <
       (16.8178 : ℝ) ^ 5 * 0.99999934 :=
     mul_lt_mul'' hq5hi he.2 (pow_pos hqpos 5).le hepos.le
   unfold universality
@@ -219,4 +219,4 @@ theorem universality_bounds : (1.3455e6 : ℝ) < universality ∧ universality <
       _ < 1.3457e6 * 0.99981294 := by norm_num
       _ < (1.3457e6 : ℝ) * MuonDecay.phaseFactor := by nlinarith [hf.1]
 
-end PMFermionConstants.TauLeptonic
+end PMElementaryParticlesDecay.TauLeptonic

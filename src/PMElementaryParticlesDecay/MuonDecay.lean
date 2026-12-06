@@ -1,5 +1,5 @@
 import PMFermionConstants.RowTemplate
-import PMFermionConstants.DecayPremises
+import PMElementaryParticlesDecay.DecayPremises
 import PMElementaryParticles.MuonRate
 import PMElementaryParticles.MassiveWidth
 import PMElementaryParticles.PhysicalUnits
@@ -8,11 +8,11 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # The muon decay on the Tier Ladder rows
 
-Step 1 of the decay plan (TODO, Decays). The width is assembled only from factors the decay
+Step 1 of the decay plan (TODO). The width is assembled only from factors the decay
 registry (`DecayPremises`) lists, each with its premises:
 
 * `G_F` from the reference (`DecayPremises.Factor.fermi`), in electron units;
-* the parent mass, the canonical muon row (`Values.muon`, `.masses`);
+* the parent mass, the canonical muon row (`PMFermionConstants.Values.muon`, `.masses`);
 * `192 pi^3` from the contact amplitude, the pair average and the measure (`MuonRate.muon_rate`,
   `.amplitude`, `.measure`);
 * the electron's phase factor `f(r)`, `r = (m_e/m_mu)^2 = 1/muon^2` (`MassiveWidth.phase`,
@@ -29,7 +29,7 @@ factor (or its substrate counterpart) is the open item of this step.
 -/
 
 noncomputable section
-namespace PMFermionConstants.MuonDecay
+namespace PMElementaryParticlesDecay.MuonDecay
 open PMElementaryParticles
 
 /-- `r = (m_e/m_mu)^2` at the canonical muon row. -/
@@ -183,4 +183,4 @@ theorem muonLifetimeSeconds_bounds :
           mul_lt_mul'' hXhi he.2 hXpos.le (lt_trans (by norm_num) he.1).le
       _ < (2.187761e-6 : ℝ) := by norm_num
 
-end PMFermionConstants.MuonDecay
+end PMElementaryParticlesDecay.MuonDecay

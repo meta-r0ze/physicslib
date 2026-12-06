@@ -21,6 +21,7 @@ import PMHadrons.KaonPionRatio
 import PMHadrons.DecayInstantiation
 import PMElementaryParticles.Values
 import PMFermionConstants.Values
+import PMElementaryParticlesDecay.Values
 import PMCosmology.Background
 import PMSubstrate.Readouts
 import E8PConstants.PMSubstrate.ExperimentalComparison
@@ -110,8 +111,8 @@ def value : Key → ℝ
   | .bOverS => PMFermionConstants.Values.bOverS
   | .cOverS => PMFermionConstants.Values.cOverS
   | .bOverC => PMFermionConstants.Values.bOverC
-  | .tauMuOverE => PMFermionConstants.Values.muOverE
-  | .tauUniversality => PMFermionConstants.Values.universality
+  | .tauMuOverE => PMElementaryParticlesDecay.Values.muOverE
+  | .tauUniversality => PMElementaryParticlesDecay.Values.universality
   | .protonRadius => 4 * PMHadrons.CompositeMasses.hbarc / (PMHadrons.Values.proton * PMHadrons.CompositeMasses.me)
   | .pion0MeV => PMHadrons.Values.pion0 * PMHadrons.CompositeMasses.me
   | .kaon0MeV => PMHadrons.Values.kaon0 * PMHadrons.CompositeMasses.me
@@ -143,7 +144,7 @@ def value : Key → ℝ
   | .vudDressed => PMFlavor.Values.vudDressed
   | .neutronSpectralFraction => PMHadrons.neutronSpectralFraction
   | .neutronLifetimeE8 => PMHadrons.neutronLifetimeE8
-  | .muonLifetimeSeconds => PMFermionConstants.Values.muonLifetimeSeconds
+  | .muonLifetimeSeconds => PMElementaryParticlesDecay.Values.muonLifetimeSeconds
   | .neutronLifetimeSeconds => PMHadrons.neutronLifetimeSeconds
   | .neutronLifetimePredicted => PMHadrons.Values.neutronLifetimeContinuumCoulombSeconds
   | .pionLifetimePredicted => PMHadrons.Values.pionMuLifetimeSeconds
@@ -360,7 +361,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | muonLifetimeSeconds =>
-    have h := PMFermionConstants.Values.muonLifetimeSeconds_bounds
+    have h := PMElementaryParticlesDecay.Values.muonLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutronLifetimeSeconds =>
@@ -528,11 +529,11 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | tauMuOverE =>
-    have h := PMFermionConstants.Values.muOverE_bounds
+    have h := PMElementaryParticlesDecay.Values.muOverE_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | tauUniversality =>
-    have h := PMFermionConstants.Values.universality_bounds
+    have h := PMElementaryParticlesDecay.Values.universality_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | bOverC =>

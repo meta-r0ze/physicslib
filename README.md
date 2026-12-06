@@ -17,11 +17,12 @@ PM applied to the Vacuum
 
 PM applied to the E8 substrate
  * [KAutomaton](src/PMKAutomaton) - Aligned E8 geometry, clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
- * [Elementary Particles](src/PMElementaryParticles) - Carrier catalogue, labels and generation geometry; conditional particle/decay results and legacy mass ledgers. The Tier Ladder lives in PMFermionConstants.
+ * [Elementary Particles](src/PMElementaryParticles) - Carrier catalogue, labels and generation geometry; stability and the mass-free decay machinery. The Tier Ladder lives in PMFermionConstants.
  * [Fermion Constants](src/PMFermionConstants) - Fermion-sector partition coefficients: Tier Ladder subsystems, rows and permanent v1/v2 records.
  * [Flavor](src/PMFlavor) - Information transfer (flavor mixing, wall spectra, propagation)
  
 PM applied on top of the Tier Ladder
+ * [Elementary Particle Decays](src/PMElementaryParticlesDecay) - Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths.
  * [Hadrons](src/PMHadrons) - Composites systems: proton, neutron, etc. Their mass and decays.
  * [Atoms](src/PMAtoms) - Further recursive systems: nucleus (the shape is sort of like chemistry), shell, atom (e8p has full periodic table list of particles that can persist)
 

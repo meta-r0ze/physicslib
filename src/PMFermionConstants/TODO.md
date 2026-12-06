@@ -13,13 +13,3 @@
 3. Remaining mechanisms: `BoundaryHolonomyOwnsPath`, colour Protocol, boundary-chart attachment and orientation readout, primitive A/B/C ownership, record W and R, colour isolation (confinement). A zero minimal-removal price is not a B Governor mechanism.
 4. mu at -2.3 sigma: the row is 206.76827225 against 206.7682827(46) (CODATA 2022), about 1.05(46)e-5 low. Checked (2026-12-06): the existing small terms are the wrong size (Margin 5.8e-7; one more leg 7.4e-3); carried legs do not apply (mu drops its long branches). No principled term of this size yet; do not fit.
 5. Neutrinos: derive a mass interface for neutral records. The charged interface does not read nu (`MassHop.neutrino_link_unread`).
-
-## Decays (new modules here; EP cannot import the Tier Ladder)
-
-Plan (2026-12-06). Steps 0 and 1 are done: the legacy lepton ledger and its decay adapters are retired (git history), the generic machinery stays in EP with masses as parameters, and `DecayPremises` lists every factor of the lepton widths with its pillar and premise class (`workList`: the open `model` premises).
-
-1. The muon, end to end, from the registry. In place: `MuonDecay` assembles the width from registry factors only (G_F, canonical row, `192 pi^3` from `MuonRate`, the electron's phase factor) and gives 2.18775-2.18776 us without a radiative factor, 0.42% below MuLan 2.1969811(22) us (e8p `muon_lifetime_s`, not scored). Open: the radiative factor (`DecayPremises.Factor.radiative`) and the other `model` premises: rows, G_F, measure, amplitude, threshold, survival law; derive or label each `model` premise (`DecayPremises.workList`; the radiative series is the main one). Needs a positive-electron many-body stability threshold and a two-generation mode/clock/current bridge; use the total parent mass and the massive-daughter phase space. The muon's higher-order radiative terms contain virtual tau and hadronic loops. Compare with MuLan in e8p.
-2. Tau leptonic widths. In place (`TauLeptonic`): B_mu/B_e = f(r_mu)/f(r_e) = 0.9724-0.9727 against PDG 0.9762(28) (-1.3 sigma); Gamma(tau -> e)/Gamma(mu -> e) = 1.3455e6-1.3457e6 against tau_mu B_e/tau_tau = 1.3486(38)e6 (-0.8 sigma); the radiative factor cancels at leading order. Open: the W propagator and the running between the two masses (`DecayPremises`, model), a few 1e-4 each.
-3. Tau hadronic widths: the colour record (colour rows are in place).
-4. Hadron decays (pi, K, neutron) checked against the same registry, in tower order.
-After each step, check for a common pattern (as `RowTemplate` did) before the next.
