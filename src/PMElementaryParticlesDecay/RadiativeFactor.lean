@@ -34,7 +34,8 @@ theorem rate_in_pair_mass (G m y : ℝ) :
       G ^ 2 * m ^ 5 / (192 * Real.pi ^ 3) * F0 y := by
   have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
   unfold MuonRate.rate F0
-  first | (field_simp; ring) | field_simp | ring
+  field_simp
+  ring
 
 /-- **The tree weight integrates to one.** -/
 theorem F0_integral : ∫ y in (0 : ℝ)..1, F0 y = 1 := by
@@ -45,7 +46,7 @@ theorem F0_integral : ∫ y in (0 : ℝ)..1, F0 y = 1 := by
       (hasDerivAt_pow 4 x)
     convert h using 1
     unfold F0
-    first | ring | (norm_num; ring) | norm_num | (simp; ring)
+    ring
   have hc : Continuous F0 := by unfold F0; fun_prop
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd (hc.intervalIntegrable 0 1)]
   norm_num

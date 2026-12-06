@@ -58,6 +58,7 @@ import PMAction.ContactRunning
 import PMAction.ContactFierz
 import PMAction.LoopMeasure
 import PMAction.LeadingLog
+import PMAction.FiniteKernel
 import PMAction.PolarizationAverage
 import PMAction.ShellMoments
 import PMAction.PolarizationRemainder
