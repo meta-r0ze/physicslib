@@ -182,8 +182,14 @@ def premisesOf : Kind → List Premise
       "PM-1-Arch/paper/6_system2_impedance.tex Toll (PersistenceMechanics.BranchPricing)"⟩,
     ⟨"held region covers every admitted history", definition,
       "PersistenceMechanics.MinimumMargin.Persistent quantifies over every admitted disturbance sequence"⟩,
-    ⟨"two valid configurations per carried transition", upstream,
-      "PMSubstrate.PersistencePremises.toll_identity; MassHop.third_leading_term"⟩]
+    ⟨"valid returns agree with the reference on every held reading", upstream,
+      "PersistenceMechanics.StateIdentity.validReturns; MassHop.held_return_counts"⟩,
+    ⟨"what a record holds is what a persisting component re-establishes every refresh", definition,
+      "PM-1-Arch/paper/6_system2_impedance.tex Toll: a transition preserves the defect when it returns the configuration up to what the defect cannot see (PersistenceMechanics.StateIdentity)"⟩,
+    ⟨"hop roots read interaction directions; boundary wires are the time orientations", upstream,
+      "MassHop.direction, charm_link_directions, charm_closing_is_time, third_links_read_no_direction; RowTemplate.boundary_wires_are_time"⟩,
+    ⟨"tau's boundary-orientation reversal is invisible", upstream, "PMSubstrate.PersistencePremises.toll_identity"⟩,
+    ⟨"a colour record's carried hold contains its cone (Rule 1)", upstream, "RowTemplate.colour_cone_inside_carried"⟩]
  | .carriedSuppression =>
    [⟨"with an owned boundary, each configuration line lies in each boundary area", upstream,
       "Localization.carried_suppression (under LocalizationByBoundary, counted at sigma)"⟩,
@@ -195,7 +201,18 @@ def premisesOf : Kind → List Premise
     ⟨"same-tick returns are one event; a return at the refresh is the refresh event", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Protocol merges equivalent attempts (PersistenceMechanics.ReturnCoordination)"⟩,
     ⟨"Economy keeps the packets with the fewest remaining events", upstream,
-      "PersistenceMechanics.ReturnCoordination.fewest_events; MassHop.third_return_coordination"⟩]
+      "PersistenceMechanics.ReturnCoordination.fewest_events; MassHop.third_return_coordination, third_quark_coordination"⟩,
+    ⟨"every c packet saves D - 1", upstream, "MassHop.charm_return_coordination"⟩]
+ | .carriedLegs =>
+   [⟨"a carried branch is an open hop at the interface", definition,
+      "PM-3-Nested/paper/1_introduction.tex System 5 with Rule 3: interface restoration is reflection (CorrectionsII.RestorationByLeg); a branch that has not returned is still reflecting"⟩,
+    ⟨"Delta branches open at once (one per tick, lifetime Delta)", upstream,
+      "MassHop.third_lifetime_is_refresh; PersistenceMechanics.BranchPricing"⟩,
+    ⟨"bounce series a/(1-a) per open leg", upstream, "MassInterfaceCavity.per_leg_series"⟩,
+    ⟨"SubstrateLegIdentification (a = causalCoupling)", definition,
+      "PM-2-Action/paper/4_appendix_impedance_power_transfer.tex: coupling-event probability scales as 1/Z_vac = alpha; PM-1 Closure c0 = 1 fixes the constant"⟩,
+    ⟨"carried load is one event", definition,
+      "PM-1-Arch/paper/6_system2_impedance.tex: each term is an expected count weighted by one toll c0, Closure c0 = 1; OccupancyCost.cost_oneEvent"⟩]
 
 /-- Every coefficient has at least one classified premise. -/
 theorem premises_nonempty (k : Kind) : premisesOf k ≠ [] := by
@@ -213,7 +230,7 @@ def weight : Kind → Weight
 /-- Order for open work: leading terms, then corrections. -/
 def workOrder : List Kind :=
  [.configuration, .colourMultiplier, .payload, .budget, .carriedArea, .carriedSuppression,
-  .lineCapacity, .returnCoordination, .legs, .perLeg, .holonomy, .boundaryCredit, .margin, .governor]
+  .lineCapacity, .returnCoordination, .legs, .perLeg, .carriedLegs, .holonomy, .boundaryCredit, .margin, .governor]
 
 theorem workOrder_complete (k : Kind) : k ∈ workOrder := by
  cases k <;> simp [workOrder]

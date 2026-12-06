@@ -15,6 +15,8 @@ Rule-1 credit, not a negative Map term: the parent's Map maintains the two bound
 references, so the record does not provision them a second time (`SectorMap.shared_once`).
 PM-1's sign rule (Capacity, Margin, Map and Toll add; Governor and Protocol subtract) holds.
 No registry entry is exported through Values, and no versioned model is edited.
+Record-dependent entries (`carriedArea`, `returnCoordination`) give tau's value as the reading and
+name the other records' values in `source`; the rows take them from `RowTemplate.Switches`.
 -/
 noncomputable section
 namespace PMFermionConstants.Coefficients
@@ -24,7 +26,7 @@ open PMSubstrate PMSubstrate.E8Values SectorCurrency CorrectionsII BoundaryCredi
 inductive Kind
  | lineCapacity | configuration | colourMultiplier | payload | budget
  | perLeg | legs | holonomy | boundaryCredit | margin | governor
- | carriedArea | carriedSuppression | returnCoordination
+ | carriedArea | carriedSuppression | returnCoordination | carriedLegs
  deriving DecidableEq, Repr
 inductive Status | proved | namedPremise | open | underived deriving DecidableEq, Repr
 inductive Owner | fixed (subsystem : Subsystem) | record deriving DecidableEq
@@ -80,17 +82,21 @@ def entry : Kind → Entry
    "BoundaryClosures.governor_zero (minimal-removal price reading)", "BoundaryClosures.required_restriction_is_identity; governor_zero",
    ["MinimalRegulation; viable restriction; removal-price scope; not a proof of B colour isolation or controller cost"],.namedPremise⟩
  | .carriedArea => ⟨.fixed .C,.capacity,fun _ => chi,
-   "PMSubstrate.E8Values.chi (Toll configurations) times Delta^2 (carried lifetime one refresh)",
-   "MassHop.third_area; third_leading_term; third_lifetime_is_refresh",
-   ["no closing branch (tier-two link); held region covers every history; two valid Toll configurations"],.namedPremise⟩
+   "valid returns times Delta^2 (carried lifetime one refresh): tau chi, b sigma, c 1",
+   "MassHop.third_area; third_lifetime_is_refresh; held_return_counts; RowTemplate.colour_cone_inside_carried",
+   ["carried branches; held region covers every history; valid returns agree on every held reading (state identity)"],.namedPremise⟩
  | .carriedSuppression => ⟨.fixed .C,.governor,fun _ => sigma,
    "PMSubstrate.E8Values.sigma per line event per boundary coordinate",
    "Localization.carried_suppression; RowTemplate.row_tau",
    ["owned boundary; LocalizationByBoundary; self-aliasing onto the record's own configuration coordinate is suppressed"],.namedPremise⟩
  | .returnCoordination => ⟨.fixed .C,.protocol,fun _ => D,
-   "PMSubstrate.E8Values.D (one coordinated return per frame direction)",
-   "MassHop.hop_frame; third_return_coordination; PersistenceMechanics.ReturnCoordination",
+   "coordinated returns per packet: D for tau and b, D - 1 for c (RowTemplate.Switches.saving)",
+   "MassHop.hop_frame; third_return_coordination; third_quark_coordination; charm_return_coordination; PersistenceMechanics.ReturnCoordination",
    ["same-tick returns are one event; a return at the refresh is the refresh; Economy keeps the fewest-event packets"],.namedPremise⟩
+ | .carriedLegs => ⟨.fixed .C,.toll,fun _ => toll Delta causalCoupling,
+   "CorrectionsII.toll Delta PMSubstrate.causalCoupling (Delta open carried branches)",
+   "MassInterface.per_leg_series; MassHop.third_lifetime_is_refresh; RowTemplate.row",
+   ["a carried branch is an open hop; one per tick, lifetime Delta; SubstrateLegIdentification; carried load is one event"],.namedPremise⟩
 
 theorem capacity_reference (R : ℝ) : (entry .lineCapacity).reading R=Real.pi*(Delta:ℝ) := rfl
 

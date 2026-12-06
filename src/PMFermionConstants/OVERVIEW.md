@@ -46,19 +46,20 @@ classifies every premise behind it.
 | Payload | B, Map | eta = 171/172 | Named premises |
 | Budget | C, Capacity | B = vevRatio / sqrt 2 | Named premises |
 | Per-leg price | C, Toll | a / (1 - a), a = causalCoupling | Named premises |
-| Legs | C, Toll | sigma + chi = 7 | Named premises |
+| Legs | C, Toll | sigma + chi = 7 (lepton), D (colour) | Named premises |
 | Holonomy | C, Protocol | pi * chi | Named premises |
 | Boundary credit | C, Rule-1 credit against Map (parent's Map pays; not a negative Map term) | chi (two boundary-point coordinates) | Named premises |
 | Margin | record, Margin | Delta * marginTerm / provision | Named premises |
 | Governor | record, Governor | 0 (minimal provision) | Named premises |
-| Carried area | C, Capacity | chi per Delta^2 (tier-two carried link) | Named premises |
+| Carried area | C, Capacity | valid returns per Delta^2: tau chi, b sigma, c 1 (`MassHop.held_return_counts`) | Named premises |
 | Carried suppression | C, Governor | sigma per line event per boundary coordinate | Named premises |
-| Return coordination | C, Protocol | D (tier-two carried returns) | Named premises |
+| Return coordination | C, Protocol | D (tau, b), D - 1 (c) | Named premises |
+| Carried legs | C, Toll | Delta a / (1 - a) (Delta open carried branches) | Named premises |
 
 | Premise class | Meaning | Count |
 | --- | --- | --- |
-| upstream | Proved elsewhere | 33 |
-| definition | Cited reading of a PM definition | 44 |
+| upstream | Proved elsewhere | 39 |
+| definition | Cited reading of a PM definition | 48 |
 | mathematics | Standard mathematics, not proved here (no physics laws) | 3 |
 | model | Not forced. Open work (`CoefficientPremises.workList`) | 7 |
 
@@ -80,7 +81,7 @@ support dimension of what it regulates), and the family ladder
 
 Held dimension equals the support dimension of the regulated coordinates; support
 dimensions stop at 2 (`no_support_dimension_three`), so the tier above boundary is the
-budget level. Which tier each generation holds follows from its mass link: `MassHop.closing_pattern` (no, some or only long branches) priced by `PersistenceMechanics.BranchPricing` gives point, line, area (`refresh_pricing`, `ladder_order`). Quarks: after the EP chart fixes the up-quark link is the neutrino's and the down-quark link the electron's (`EPLabelGen.links_follow_sector_links`); with the rest rule (a record at rest sits on a pure time step; those exist only at the first generation, `MassHop.time_steps_first_generation`, `rest_on_time_steps`) and the family ladder (a family's generations need distinct levels by Reversible Encoding, `MassHop.distinct_levels`; Economy takes the least such levels, `ladder_least`) the patterns give leptons and down quarks 0, 1, 2 and up quarks 0, 2, 3 (`MassHop.down_pattern`, `up_pattern`, `declared_tier_sets`). The tier-1 coefficient is A's fresh count sigma per held event (`RegulationForcing.lepton_row`). A has no fresh tier-2 coordinate (`TierTwoGap.A_has_no_fresh_two`) but keeps its line (`Localization.line_inside_area`); the tier-2 area is C's carried subsystem: carried area chi Delta^2, Governor suppression of self-aliasing (`Localization.carried_suppression`) and coordinated returns D (`MassHop.third_return_coordination`). The hop data is the same on all ten aligned clock placements up to glue-key labels (`tools/mass_hop_placements.py`); each is the certified placement moved by a word of clock-silent reflections, which keeps every clock reading (`ClockSymmetry.moveBy_preserves_clockReading`, `moved_placements_aligned`, `moved_placements_distinct`). The neutrino link ends on the map-invisible channel, so the charged interface gives nu no ladder (`MassHop.neutrino_link_unread`).
+budget level. Which tier each generation holds follows from its mass link: `MassHop.closing_pattern` (no, some or only long branches) priced by `PersistenceMechanics.BranchPricing` gives point, line, area (`refresh_pricing`, `ladder_order`). Quarks: after the EP chart fixes the up-quark link is the neutrino's and the down-quark link the electron's (`EPLabelGen.links_follow_sector_links`); with the rest rule (a record at rest sits on a pure time step; those exist only at the first generation, `MassHop.time_steps_first_generation`, `rest_on_time_steps`) and the family ladder (a family's generations need distinct levels by Reversible Encoding, `MassHop.distinct_levels`; Economy takes the least such levels, `ladder_least`) the patterns give leptons and down quarks 0, 1, 2 and up quarks 0, 2, 3 (`MassHop.down_pattern`, `up_pattern`, `declared_tier_sets`). The tier-1 coefficient is A's fresh count sigma per held event (`RegulationForcing.lepton_row`). A has no fresh tier-2 coordinate (`TierTwoGap.A_has_no_fresh_two`) but keeps its line (`Localization.line_inside_area`); the tier-2 area is C's carried subsystem: carried area (Delta^2 per valid return: chi for tau, `MassHop.held_return_counts`), Governor suppression of self-aliasing (`Localization.carried_suppression`), coordinated returns D (`MassHop.third_return_coordination`) and carried legs Delta a/(1-a). The hop data is the same on all ten aligned clock placements up to glue-key labels (`tools/mass_hop_placements.py`); each is the certified placement moved by a word of clock-silent reflections, which keeps every clock reading (`ClockSymmetry.moveBy_preserves_clockReading`, `moved_placements_aligned`, `moved_placements_distinct`). The neutrino link ends on the map-invisible channel, so the charged interface gives nu no ladder (`MassHop.neutrino_link_unread`).
 `GenerationSharesCone` is a row premise (shared-cone floor), not a coefficient premise.
 
 ### Generations
@@ -104,8 +105,8 @@ One template (`RowTemplate.row`): held provision less the unit, plus pillar term
 | mu | 1 | sigma * Delta | none | reference credit -chi, holonomy -pi chi, legs (sigma+chi) a/(1-a) | Conditional (`row_mu`) |
 | tau | 2 | carried area chi Delta^2; A line sigma Delta; carried suppression -chi sigma Delta (`Localization.carried_suppression`) | none | reference credit -chi, legs as mu; Protocol -D (`third_return_coordination`), no holonomy (`loop_within_refresh`), carried legs Delta a/(1-a) | Conditional (named premises); 3477.3675 against 3477.37(18) |
 | s | 1 | colour line D Delta (`colour_row`) | colour record | legs D a/(1-a); no holonomy (no owned boundary) | Conditional (`row_s`) |
-| b | 2 | carried area held in sigma directions, cone inside it (`colour_carried_term`, `colour_cone_inside_carried`) | colour record | Protocol -D; no credit, no holonomy, no suppression (`colour_requires_nothing`) | Conditional (`row_b`) |
-| c | 2 | colour line D Delta plus carried area Delta^2 in one direction (`charm_return_profile`) | colour record | Protocol -(D - 1) (`charm_return_coordination`) | One named reading (`row_c`, `held_return_counts`, `charm_closing_is_time`) |
+| b | 2 | carried area held in sigma directions, cone inside it (`colour_carried_term`, `colour_cone_inside_carried`) | colour record | Protocol -D, carried legs; no credit, no holonomy, no suppression (`colour_requires_nothing`) | Conditional (`row_b`) |
+| c | 2 | colour line D Delta plus carried area Delta^2 in one direction (`charm_return_profile`) | colour record | Protocol -(D - 1) (`charm_return_coordination`), carried legs | Conditional (`row_c`, `held_return_counts`, `charm_closing_is_time`) |
 | t | saturation | budget level | weight ~0 | y = 1 | Conditional (`ZeroReserveIdentification`) |
 | u, d | 0, 0 | not derived (read through composites) | colour record | open | Not derived |
 
