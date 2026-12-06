@@ -26,10 +26,10 @@ closing branches, the third generation carries every branch.
 * `row_e`, `row_mu`, `row_tau`: the three lepton rows.
 * `rowBounds`, `row_bounds`: certified rational enclosures (1e-8 grid), the exports `Values` gives
   `tools/e8p`.
-* `colourRow`: a colour record (no owned boundary) holds `D Delta^n` over the payload `eta`. Its
-  carried slot is an explicit parameter: the provision framework supplies no carried area for a
-  record without boundary coordinates (FC TODO, quark rows). With the slot at zero this is the
-  current colour cone.
+* `colourRow`: a colour record (no owned boundary) holds `D Delta^n` over the payload `eta`, with
+  an explicit carried slot. `colour_cone_inside_carried`: at tier 2 the carried hold is
+  `sigma Delta^2` and contains the cone (Rule 1), so b's leading term is `sigma Delta^2`, not
+  cone plus carried. Colour rows are compared only as ratios (`ReadoutScale`).
 
 This is the canonical row definition and the only source of row values.
 -/
@@ -96,6 +96,18 @@ def colourRow (n : ℕ) (carried : ℝ) : ℝ := ((D : ℝ) * Delta ^ n + carrie
 /-- With an empty carried slot the colour row is the bare colour cone. -/
 theorem colour_cone (n : ℕ) : colourRow n 0 = (D : ℝ) * Delta ^ n / overhead := by
   simp [colourRow]
+
+/-- **The colour cone lies inside b's carried hold (Rule 1).** A tier-2 colour record holds its
+carried area in every interaction direction (`MassHop.colour_carried_term`). Its D colour axes are
+interaction directions (any placement `f`; `sigma = 1 + D`), so the colour cone's
+coordinate-event pairs are already among the carried pairs and are not paid twice. The union is
+`sigma * Delta^2`: b's leading term. -/
+theorem colour_cone_inside_carried (shape : PMSubstrate.PersistencePremises.CausalCones.Shape)
+    (f : Fin D → Fin 5) :
+    (((Finset.univ : Finset (Fin 5)) ×ˢ Localization.areaCone shape Delta) ∪
+        ((Finset.univ.image f) ×ˢ Localization.areaCone shape Delta)).card = sigma * Delta ^ 2 := by
+  rw [Finset.union_eq_left.2 (Finset.product_subset_product_left (Finset.subset_univ _)),
+    Finset.card_product, Finset.card_univ, Fintype.card_fin, Localization.area_card, sigma_eq]
 
 /-! ## Certified enclosures -/
 
