@@ -66,7 +66,7 @@ Plan:
 1. One interface, here in PMAction (the lowest library with substrate dynamics): an admitted
    execution is a lattice state type, a tick update, an occupied initial state and a projection to
    `PillarNecessity.State` whose trace meets the `Model` step equations; it owes `Persists`.
-   Done: `PMAction.AdmittedExecution` (`AdmittedExecution`, `six_pillars`, `trace_viable`).
+   Done: `PMAction.AdmittedExecution` with `six_pillars`, `trace_viable` (module `PMAction.AdmittedExecution`).
 2. A first complete instance, chosen as the simplest persisting object: the reference-generation
    charged record at rest (`MassHop.rest_on_time_steps`: a pure time step, every branch closing
    within the tick, no long branch). Field readings and their sources:
@@ -81,7 +81,11 @@ Plan:
    | Margin: `position`, `viable`, `radius` | displacement from the rest site in link units; viable the open half-link cell (a smaller displacement returns to the same site) | a nearest-site lemma on the lattice | open, small |
    | Protocol: `first`, `second`, `exchange`, drives | the two walls (chiral components) of the wall block; drives their phases per tick (the detuning); exchange the wall coupling | `NativeExternal.wall_block`; wall exchange | open: this is "wall and wire inputs" above |
 
-   So the instance reduces Action's admission items to two: the wall exchange (Protocol) and the
-   refresh intake (Capacity), plus the small nearest-site lemma.
+   In place (`PMAction.RestExecution`): the instance with Toll, Governor, Map and Margin read
+   (`nearest_site` done) and Protocol and Capacity as inputs (`WallInputs`, `CapacityInputs`);
+   `restExecution_persists`, `restExecution_six_pillars`. Open: the two inputs. The wall exchange
+   is "wall and wire inputs" above; the refresh intake is the Capacity source. Then the substrate
+   state (packet and wall amplitudes) in place of the tick count, and the lepton identification
+   (rest packet, `MassHop.rest_on_time_steps`) in PMFermionConstants.
 3. Then the other rows, each as an instance or a transition between instances. Most items above
    become one field each.

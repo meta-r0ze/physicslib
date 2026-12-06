@@ -25,7 +25,7 @@ is then a reading of a substrate quantity that the application owes a source for
 -/
 
 noncomputable section
-namespace PMAction.AdmittedExecution
+namespace PMAction
 open PersistenceMechanics.PillarNecessity
 
 /-- A substrate execution read as a six-pillar model. -/
@@ -50,15 +50,15 @@ def AdmittedExecution.Persists (x : AdmittedExecution E) : Prop :=
   PersistenceMechanics.PillarNecessity.Persists x.model
 
 /-- **A persisting admitted execution has all six pillars.** -/
-theorem six_pillars (x : AdmittedExecution E) (hp : x.Persists) :
+theorem AdmittedExecution.six_pillars (x : AdmittedExecution E) (hp : x.Persists) :
     Capacity x.model ∧ Margin x.model ∧ Map x.model ∧ Protocol x.model ∧ Toll x.model ∧
       Governor x.model :=
   six_necessary x.model hp
 
 /-- Every state the execution reaches reads as viable. -/
-theorem trace_viable (x : AdmittedExecution E) (hp : x.Persists) (t : ℕ) :
+theorem AdmittedExecution.trace_viable (x : AdmittedExecution E) (hp : x.Persists) (t : ℕ) :
     Viable x.model (x.read (x.tick^[t] x.start)) := by
   rw [← x.reads_trace t]
   exact viable_at x.model hp t
 
-end PMAction.AdmittedExecution
+end PMAction
