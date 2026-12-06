@@ -96,7 +96,13 @@ Plan:
    `ReferenceDetuning.Hw d 0`; `rest_record_persists`, `rest_record_six_pillars`). Substrate state:
    `RestProtocol.restRecord` (clock and occupied amplitude; feedback the conserved norm). The tick is
    the full update `exp(-i tau Hw d 0)` (`restUpdate_mode`: on the mode, phase `E tau`). Open: the
-   tick duration `tau` (and so `theta = E tau <= pi`).
+   tick duration `tau` (and so `theta = E tau <= pi`), and which mode is the light record. `Hw d 0`
+   has spectrum `+-sqrt(d^2+1)` and `0` (four zero modes, two of them on both walls); `restMode` is
+   the gapped branch. If `d` is the per-tick lazy-transfer coefficient (`NativeDetuning.generator_split`:
+   `gap p / 2`) and the hop is also per tick, `tau = 1` and the gapped branch has `theta >= 1`, far
+   above the electron's `1/Delta`; the both-wall zero modes have `theta = 0`, which Map's positive
+   drift excludes. So the light record needs the wall and wire inputs above (momentum, the seesaw
+   light block `WallSeesaw`), not the bare `k = 0` rest Hamiltonian.
    Composites: `PMAction.CompositeExecution` (parts plus a binding Protocol; `pillars`,
    `unbound_not_persists`). Transitions: `PMAction.TransitionExecution` (before, handoff tick, carry,
    free products; `history_viable`, `not_persists_of_missing`). Each application owes which pillar

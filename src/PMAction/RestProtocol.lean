@@ -28,6 +28,13 @@ uncoupled flow with drives `d`, `0` (`noHop_pair`). So the pair is a
 components nonzero (`restMode_both`). With it the record at rest is a complete admitted execution:
 `rest_record_persists`, `rest_record_six_pillars` (Protocol: the hop is present).
 
+Spectrum of `Hw d 0` (checked numerically): `+-sqrt(d^2 + 1)` twice each and `0` four times (the
+two single-wall reference modes and two zero modes on both walls). So `restMode` is the gapped
+branch: in hop units its eigenphase per tick is at least `tau`. Which mode is the light record, and
+the tick duration `tau` that converts hop units to ticks, are the calibration in PMAction TODO
+("wall and wire inputs"); with `tau = 1` the gapped branch has `theta >= 1`, far above the
+electron's `1/Delta`.
+
 `restRecord`: the same execution on its substrate state, the clock and the occupied amplitude;
 the feedback reading is the amplitude norm (`CommonResponse.nsq`, conserved: `nsq_phase`).
 
