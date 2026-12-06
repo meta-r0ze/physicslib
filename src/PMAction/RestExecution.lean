@@ -25,7 +25,7 @@ record persists (`restExecution_persists`), so it has all six pillars
 
 noncomputable section
 namespace PMAction.RestExecution
-open PersistenceMechanics PersistenceMechanics.PillarNecessity PMSubstrate.E8Values
+open Matrix PersistenceMechanics PersistenceMechanics.PillarNecessity PMSubstrate.E8Values
 
 /-- What the walls supply (Protocol). Open: PMAction TODO, wall and wire inputs. -/
 structure WallInputs where
@@ -157,6 +157,6 @@ def restExecution (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) : AdmittedExecution
 theorem restExecution_six_pillars (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) :
     Capacity (model w θ hθ) ∧ Margin (model w θ hθ) ∧ Map (model w θ hθ) ∧ Protocol (model w θ hθ) ∧
       Toll (model w θ hθ) ∧ Governor (model w θ hθ) :=
-  (restExecution w θ hθ).six_pillars (restExecution_persists w c)
+  (restExecution w θ hθ).six_pillars (restExecution_persists w θ hθ)
 
 end PMAction.RestExecution
