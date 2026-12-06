@@ -2,6 +2,7 @@ import PMAction.Execution.RestExecution
 import PMAction.AlignedRestPhase
 import PMAction.CommonResponse
 import PMSubstrate.ClockScale
+import PMAction.TollAmplitude
 
 /-!
 # A record on an eigenmode: the admitted execution on its substrate state
@@ -21,7 +22,8 @@ amplitude itself.
 `modeRecord` is the execution, read into `RestExecution.model` with a supplied `UnitaryProtocol`;
 `modeRecord_six_pillars`: with a coherent Protocol and `E tau <= pi`, all six pillars.
 `recordBooking_eq`: the capacity the record books over `T` ticks (`CommonResponse.bookedCapacity`,
-one visit per tick, the flag of the one-tick update). Instances: `RestProtocol.restRecord` (the gapped rest branch), `MovingRecord.lightRecord` (the light
+one visit per tick, the flag of the one-tick update); `recordBooking_toll`: one registration per
+visit, so the booking is the record's Toll in `TollAmplitude`'s unit. Instances: `RestProtocol.restRecord` (the gapped rest branch), `MovingRecord.lightRecord` (the light
 block in motion). The position is read in the record's own cell (`0`).
 -/
 
@@ -191,6 +193,20 @@ The record reads its phase per tick through the flag of the one-tick update,
 phases apart exactly on `[0, pi]`: `principal_range` (`[0, b]` is read injectively iff `b <= pi`;
 past `pi`, `x` and `2 pi - x` give the same flag). So the tolerance of a phase record and the
 phase budget of a line are both `pi`: the range the native readout can distinguish. -/
+
+/-- **The resource per visit is one registration.** The record is visited once per tick by its own
+one-tick update; the visit registers with probability its state flag, and a registration counts
+once at the unit scale (`TollAmplitude.unflagged_scale`: `k = 1`, the Toll is counted in expected
+registrations). So the booking at toll `1` is the record's scheduled Toll over `T` ticks: no floor,
+unit weights (`TollAmplitude.weightedFlagCost`), and its wire amplitude is
+`attenuationWeight 1` of it (`TollAmplitude.schedule_factorizes`). -/
+theorem recordBooking_toll (H : Matrix ι ι ℂ) (v : ι → ℂ) (E τ : ℝ) (T : ℕ) :
+    recordBooking H v E τ T 1 =
+      TollAmplitude.weightedFlagCost 0 (fun _ : Fin T => (1 : ℝ))
+        (fun _ => CommonResponse.stateFlag (modeUpdate H τ) v) := by
+  rw [recordBooking_eq]
+  unfold TollAmplitude.weightedFlagCost
+  simp
 
 /-- The flag of a phase `x`: `|1 - exp(-i x)|^2 = 4 sin^2(x/2)`. -/
 theorem flag_eq_sin_sq (x : ℝ) :

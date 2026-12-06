@@ -21,7 +21,9 @@
     identification.
   - Occupied program accounting: for a record, visits and valuations are derived
     (`ModeRecord.recordBooking_eq`: one visit per tick, flag `sin^2(E tau / 2)` of the one-tick
-    update). Open: the physical resource (toll) per visit, and programs other than a single record.
+    update); the resource per visit is one registration (`recordBooking_toll`: the booking is the
+    record's Toll in `TollAmplitude`'s unit scale). Open: programs other than a single record
+    (a composite's booking: its lines' Tolls plus the interface's).
 - **Complex amplitude.** Derive the complex amplitude structure from substrate persistence instead of
   entering it as a modelling premise; the finite gauge measure has site-reflection positivity. Blocker:
   no selection principle fixes the complex structure, and the MassGap branch covers only the
