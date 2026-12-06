@@ -1,6 +1,6 @@
-import PMElementaryParticles.MassiveWidth
-import PMElementaryParticles.MassiveVolume
-import PMElementaryParticles.MassivePair
+import PMElementaryParticlesDecay.MassiveWidth
+import PMElementaryParticlesDecay.MassiveVolume
+import PMElementaryParticlesDecay.MassivePair
 
 /-!
 # Tree contact spectrum in the pair invariant `q²`

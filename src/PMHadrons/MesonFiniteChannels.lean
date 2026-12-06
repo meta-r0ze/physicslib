@@ -1,6 +1,6 @@
 import PMFermionConstants.Values
 import PMHadrons.MesonMasses
-import PMElementaryParticles.BetaLattice
+import PMElementaryParticlesDecay.BetaLattice
 import PMHadrons.PionWidth
 import PMHadrons.KaonWidth
 import PMHadrons.NeutralPionWidth

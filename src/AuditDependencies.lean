@@ -5,8 +5,8 @@ import PMConstants
 import PMKAutomaton
 import PMElementaryParticles
 import PMFermionConstants
-import PMFlavor
 import PMElementaryParticlesDecay
+import PMFlavor
 import PMHadrons
 import PMAtoms
 import PMCosmology
@@ -45,9 +45,9 @@ run_cmd do
       anyPrefix [`PMFermionConstants, `PMFlavor, `PMElementaryParticlesDecay, `PMHadrons, `PMAtoms, `PMCosmology] dep
     else if (`PMFermionConstants).isPrefixOf mod then
       anyPrefix [`PMFlavor, `PMElementaryParticlesDecay, `PMHadrons, `PMAtoms, `PMCosmology] dep
-    else if (`PMFlavor).isPrefixOf mod then
-      anyPrefix [`PMElementaryParticlesDecay, `PMHadrons, `PMAtoms, `PMCosmology] dep
     else if (`PMElementaryParticlesDecay).isPrefixOf mod then
+      anyPrefix [`PMFlavor, `PMHadrons, `PMAtoms, `PMCosmology] dep
+    else if (`PMFlavor).isPrefixOf mod then
       anyPrefix [`PMHadrons, `PMAtoms, `PMCosmology] dep
     else if (`PMHadrons).isPrefixOf mod then
       anyPrefix [`PMAtoms, `PMCosmology] dep

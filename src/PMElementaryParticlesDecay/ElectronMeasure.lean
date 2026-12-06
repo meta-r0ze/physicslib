@@ -1,6 +1,6 @@
-import PMElementaryParticles.PolarMeasure
-import PMElementaryParticles.MassiveVolume
-import PMElementaryParticles.MassiveDaughterSpectrum
+import PMElementaryParticlesDecay.PolarMeasure
+import PMElementaryParticlesDecay.MassiveVolume
+import PMElementaryParticlesDecay.MassiveDaughterSpectrum
 
 /-!
 # The massive charged daughter's measure, from the `ℝ³` Lebesgue integral

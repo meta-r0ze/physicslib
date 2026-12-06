@@ -1,4 +1,4 @@
-import PMElementaryParticles.BetaLattice
+import PMElementaryParticlesDecay.BetaLattice
 import PMAtoms.CollectiveRate
 import Mathlib.Tactic
 

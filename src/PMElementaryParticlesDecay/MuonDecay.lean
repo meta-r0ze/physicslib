@@ -1,7 +1,7 @@
 import PMFermionConstants.RowTemplate
 import PMElementaryParticlesDecay.DecayPremises
-import PMElementaryParticles.MuonRate
-import PMElementaryParticles.MassiveWidth
+import PMElementaryParticlesDecay.MuonRate
+import PMElementaryParticlesDecay.MassiveWidth
 import PMElementaryParticles.PhysicalUnits
 import Mathlib.Analysis.Complex.ExponentialBounds
 

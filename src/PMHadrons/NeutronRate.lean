@@ -1,5 +1,5 @@
 import PMHadrons.CompositeMasses
-import PMElementaryParticles.Widths
+import PMElementaryParticlesDecay.Widths
 import PMConstants.Values
 import PMSubstrate.E8Values
 import Mathlib.Analysis.SpecialFunctions.Sqrt

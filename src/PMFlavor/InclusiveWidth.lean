@@ -1,4 +1,4 @@
-import PMElementaryParticles.InclusiveMixing
+import PMElementaryParticlesDecay.InclusiveMixing
 import PMFlavor.PMNS
 
 /-!

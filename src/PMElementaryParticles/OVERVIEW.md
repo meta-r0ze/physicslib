@@ -113,20 +113,10 @@ and label inputs. This split changes no theorem, premise or value.
 
 ## Decays
 
-Decays are rebuilt on the Tier Ladder rows in PMElementaryParticlesDecay, one at a time (`DecayPremises`).
-The generic machinery stays here with masses as parameters.
-
-| Topic | Modules | Status |
-| --- | --- | --- |
-| Survival | `DecayLaw`, `MeanLife`, `PersistenceMechanics.Rates` | Exact tick survival; hazard premises |
-| Weak widths | `MuonRate`, `MassiveWidth`, `WExchangeRate`, `WeakMatching` | 192 pi^3 coefficient proved; current and measure supplied |
-| Lifetimes | rebuilt in PMElementaryParticlesDecay on the Tier Ladder rows | The ledger-based adapters were retired |
-| Stability | `SectorStability` | Thresholds; charged-current-only is named |
-
-Muon conversion map (to do): G_F from C (`WeakMatching.fermi_from_reference`);
-m^5 from the total mass; 192 pi^3 from the measure (Protocol); threshold from
-Margin (`SectorStability`); charged-current only from Governor (named); lepton
-number from Map; retention from `Corrections`. Tau decays wait for tier 2.
+Decay machinery and widths are in PMElementaryParticlesDecay (contact widths, phase factors,
+measures, survival law, transitions, the lepton widths on the Tier Ladder rows). EP keeps the
+catalogue final states it counts (`FinalChannels`, `SubstrateFinalStates`) and the units
+(`PhysicalUnits`, `SharedUnits`).
 
 ## Older ledgers and inputs still in use
 

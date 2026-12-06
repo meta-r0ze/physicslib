@@ -1,5 +1,19 @@
 # PMElementaryParticlesDecay — overview
 
+## Machinery (masses as parameters)
+
+| Topic | Modules |
+| --- | --- |
+| Contact width and the `192 pi^3` | `MuonRate`, `MassScaling`, `WeakMatching`, `SpinorRateBridge`, `MuonAmplitude` |
+| Massive daughter | `MassiveWidth`, `MassiveDaughterSpectrum`, `MassiveExternalAmplitude`, `MassiveMuon`, `MassivePair`, `MassiveVolume` |
+| Measure | `ElectronMeasure`, `PolarMeasure`, `PhaseSpace`, `PairTransport`, `PairIsotropy`, `PairShell`, `PairSphere`, `ContinuumPair`, `PairInvariantSpectrum`, `NullBoost` |
+| Radiative and W | `MuonRadiativeLog`, `RadiativeCorrection`, `RadiativeIntegrals`, `WExchangeRate` |
+| Survival and rate | `DecayLaw`, `MeanLife`, `RateModel`, `Widths`, `SectorStability` |
+| Transitions and channels | `SubstrateTransition`, `CarrierTransitionOperator`, `ExternalStates`, `FinalStateBridge`, `TopTransition`, `InclusiveMixing`, `ChargedRowReadout` |
+| Finite spectral channel | `BetaLattice`, `LatticeSpectral`, `LeptonLattice`, `SubstrateBridge`, `ScalingObligations` |
+
+These modules keep their `PMElementaryParticles.*` namespaces for now (TODO).
+
 ## Registry
 
 `DecayPremises` lists every factor of the lepton widths with its pillar (EP conversion map) and

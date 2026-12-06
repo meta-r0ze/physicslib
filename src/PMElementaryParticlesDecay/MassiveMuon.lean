@@ -1,5 +1,5 @@
 import PMAction.VATrace
-import PMElementaryParticles.MuonAmplitude
+import PMElementaryParticlesDecay.MuonAmplitude
 
 /-!
 # The muon's mass drops out of the V−A trace

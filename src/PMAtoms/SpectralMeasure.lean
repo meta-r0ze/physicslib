@@ -1,5 +1,5 @@
 import PMFermionConstants.Values
-import PMElementaryParticles.BetaLattice
+import PMElementaryParticlesDecay.BetaLattice
 import PMHadrons.NeutronPrediction
 import PersistenceMechanics.ChannelMeasure
 import Mathlib.Tactic

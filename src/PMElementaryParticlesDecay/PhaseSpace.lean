@@ -1,4 +1,4 @@
-import PMElementaryParticles.ContinuumPair
+import PMElementaryParticlesDecay.ContinuumPair
 
 /-!
 # First step of the phase-space construction: the angular surface area

@@ -1,4 +1,4 @@
-import PMElementaryParticles.RateModel
+import PMElementaryParticlesDecay.RateModel
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic
 

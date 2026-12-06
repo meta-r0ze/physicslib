@@ -1,4 +1,4 @@
-import PMElementaryParticles.MassiveDaughterSpectrum
+import PMElementaryParticlesDecay.MassiveDaughterSpectrum
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 

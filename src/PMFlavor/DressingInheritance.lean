@@ -1,4 +1,4 @@
-import PMElementaryParticles.ChargedRowReadout
+import PMElementaryParticlesDecay.ChargedRowReadout
 import PMConstants.CarrierActions
 import PMFlavor.CKMClosure
 import PMFlavor.DressingEvent

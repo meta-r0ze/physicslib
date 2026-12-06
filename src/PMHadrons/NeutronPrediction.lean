@@ -1,6 +1,6 @@
 import PMHadrons.BetaCalibration
 import PMAction.MinimalCube
-import PMElementaryParticles.BetaLattice
+import PMElementaryParticlesDecay.BetaLattice
 import PMSubstrate.E8Margin
 import PMHadrons.CompositeMasses
 import PMElementaryParticles.PhysicalUnits

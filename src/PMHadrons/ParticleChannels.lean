@@ -1,6 +1,6 @@
 import PersistenceMechanics.DecayChannel
 import PMElementaryParticles.PhysicalUnits
-import PMElementaryParticles.MassiveWidth
+import PMElementaryParticlesDecay.MassiveWidth
 import PMHadrons.PionWidth
 import PMHadrons.ChargedCurrentRate
 import PMHadrons.KaonSemileptonic

@@ -1,5 +1,5 @@
 import PMAction.VATrace
-import PMElementaryParticles.MuonRate
+import PMElementaryParticlesDecay.MuonRate
 
 /-!
 # The muon amplitude from the V−A trace

@@ -1,6 +1,6 @@
 import PMAction.WallExchange
-import PMElementaryParticles.SubstrateBridge
-import PMElementaryParticles.MuonRate
+import PMElementaryParticlesDecay.SubstrateBridge
+import PMElementaryParticlesDecay.MuonRate
 
 /-!
 # The three scaling relations of the `M⁵` bridge, from derived formulas

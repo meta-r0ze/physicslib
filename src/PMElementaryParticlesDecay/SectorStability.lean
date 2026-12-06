@@ -1,6 +1,6 @@
 import PMElementaryParticles.CatalogueSelection
-import PMElementaryParticles.MuonRate
-import PMElementaryParticles.DecayLaw
+import PMElementaryParticlesDecay.MuonRate
+import PMElementaryParticlesDecay.DecayLaw
 import PMAction.LightSpectrum
 import PersistenceMechanics.DecayChannel
 

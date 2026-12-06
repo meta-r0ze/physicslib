@@ -1,4 +1,4 @@
-import PMElementaryParticles.MuonRate
+import PMElementaryParticlesDecay.MuonRate
 
 /-! Derive the rest-frame pair moments from an explicitly invariant angular
 average, rather than assuming the tensor coefficients. Only sign flips and

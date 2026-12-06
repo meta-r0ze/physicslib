@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import PMElementaryParticles.PhaseSpace
+import PMElementaryParticlesDecay.PhaseSpace
 
 /-!
 # The polar-coordinate decomposition of the 3D momentum measure (Review Part A1–A3)

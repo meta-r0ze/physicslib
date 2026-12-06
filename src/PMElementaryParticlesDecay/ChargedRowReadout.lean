@@ -1,5 +1,5 @@
 import PMAction.WallRestChirality
-import PMElementaryParticles.MassiveWidth
+import PMElementaryParticlesDecay.MassiveWidth
 
 /-!
 # Charged density readout on normalized two-wall modes

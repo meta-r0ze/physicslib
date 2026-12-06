@@ -1,5 +1,5 @@
 import PersistenceMechanics.DecayChannel
-import PMElementaryParticles.BetaLattice
+import PMElementaryParticlesDecay.BetaLattice
 import PMAtoms.AlphaFinite
 import PMAtoms.FissionYield
 import Mathlib.Tactic

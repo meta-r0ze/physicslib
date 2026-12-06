@@ -1,5 +1,5 @@
-import PMElementaryParticles.PairShell
-import PMElementaryParticles.PairTransport
+import PMElementaryParticlesDecay.PairShell
+import PMElementaryParticlesDecay.PairTransport
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 

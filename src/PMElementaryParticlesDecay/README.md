@@ -1,8 +1,8 @@
 # PMElementaryParticlesDecay
 
-Elementary-particle decays on the Tier Ladder rows. Masses come from `PMFermionConstants.Values`;
-the mass-free rate machinery (contact width, phase factors, measure, survival law) is in
-PMElementaryParticles. Hadron decays will get their own library (PMHadronDecay) later.
+Elementary-particle decays: the mass-free rate machinery and the widths on the Tier Ladder rows.
+Masses come from `PMFermionConstants.Values`. Sits above PMFermionConstants and below PMFlavor.
+Hadron decays will get their own library (PMHadronDecay) later.
 
 | Start here | Purpose |
 | --- | --- |

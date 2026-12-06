@@ -1,5 +1,5 @@
 import PMAction.AmplitudeTrace
-import PMElementaryParticles.MuonAmplitude
+import PMElementaryParticlesDecay.MuonAmplitude
 
 /-!
 # V−A spin sums with all four external masses retained

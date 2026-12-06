@@ -1,4 +1,4 @@
-import PMElementaryParticles.MassScaling
+import PMElementaryParticlesDecay.MassScaling
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!

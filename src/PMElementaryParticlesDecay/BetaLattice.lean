@@ -1,5 +1,5 @@
-import PMElementaryParticles.RateModel
-import PMElementaryParticles.LatticeSpectral
+import PMElementaryParticlesDecay.RateModel
+import PMElementaryParticlesDecay.LatticeSpectral
 import Mathlib.Tactic
 
 /-! **Experimental/candidate module.** Not part of `certifiedMass`.

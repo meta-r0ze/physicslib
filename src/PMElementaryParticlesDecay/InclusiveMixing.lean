@@ -1,4 +1,4 @@
-import PMElementaryParticles.MuonRate
+import PMElementaryParticlesDecay.MuonRate
 
 /-! Inclusive widths for unresolved, orthogonal neutrino mass channels.
 The exclusive width is assumed to factor into two mixing probabilities times

@@ -1,5 +1,5 @@
 import PMHadrons.TollGovernor
-import PMElementaryParticles.RateModel
+import PMElementaryParticlesDecay.RateModel
 import PMAtoms.CollectiveRate
 import PMAtoms.NuclearExitWaveBridge
 import Mathlib.Tactic

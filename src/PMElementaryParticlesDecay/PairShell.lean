@@ -1,4 +1,4 @@
-import PMElementaryParticles.NullBoost
+import PMElementaryParticlesDecay.NullBoost
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar

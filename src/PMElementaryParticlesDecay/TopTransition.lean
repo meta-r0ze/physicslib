@@ -1,4 +1,4 @@
-import PMElementaryParticles.CarrierTransitionOperator
+import PMElementaryParticlesDecay.CarrierTransitionOperator
 
 /-! **Top transition interface.**
 

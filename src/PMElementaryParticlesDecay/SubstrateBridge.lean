@@ -1,4 +1,4 @@
-import PMElementaryParticles.MassScaling
+import PMElementaryParticlesDecay.MassScaling
 import PMSubstrate.Lattices
 import PMSubstrate.Impedance
 

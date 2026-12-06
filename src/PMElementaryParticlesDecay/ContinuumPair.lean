@@ -1,4 +1,4 @@
-import PMElementaryParticles.MassiveDaughterSpectrum
+import PMElementaryParticlesDecay.MassiveDaughterSpectrum
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-!

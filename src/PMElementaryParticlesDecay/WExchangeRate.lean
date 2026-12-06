@@ -1,5 +1,5 @@
 import PMAction.WeakVertex
-import PMElementaryParticles.MuonRate
+import PMElementaryParticlesDecay.MuonRate
 
 /-!
 # The rate's amplitude from W exchange

@@ -1,4 +1,4 @@
-import PMElementaryParticles.BetaLattice
+import PMElementaryParticlesDecay.BetaLattice
 import PersistenceMechanics.DecayChannel
 import PersistenceMechanics.EffectiveAction
 import Mathlib.Basic.Complex.Basic

@@ -1,4 +1,4 @@
-import PMElementaryParticles.SubstrateTransition
+import PMElementaryParticlesDecay.SubstrateTransition
 import PMElementaryParticles.CarrierAmplitude
 
 /-! **Carrier-product transition operator.**

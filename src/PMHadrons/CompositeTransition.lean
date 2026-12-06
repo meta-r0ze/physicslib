@@ -1,5 +1,5 @@
 import PMHadrons.CompositeStates
-import PMElementaryParticles.CarrierTransitionOperator
+import PMElementaryParticlesDecay.CarrierTransitionOperator
 
 /-! **Composite transition operator.**
 

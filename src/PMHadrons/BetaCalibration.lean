@@ -1,4 +1,4 @@
-import PMElementaryParticles.BetaLattice
+import PMElementaryParticlesDecay.BetaLattice
 import PMHadrons.NeutronRate
 import PMElementaryParticles.SharedUnits
 import PMSubstrate.E8Values

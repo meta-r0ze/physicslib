@@ -1,7 +1,50 @@
+import PMElementaryParticlesDecay.MuonRate
+import PMElementaryParticlesDecay.MassScaling
+import PMElementaryParticlesDecay.WeakMatching
+import PMElementaryParticlesDecay.MassiveWidth
+import PMElementaryParticlesDecay.MassiveDaughterSpectrum
+import PMElementaryParticlesDecay.MassiveExternalAmplitude
+import PMElementaryParticlesDecay.MassiveMuon
+import PMElementaryParticlesDecay.MassivePair
+import PMElementaryParticlesDecay.MassiveVolume
+import PMElementaryParticlesDecay.ElectronMeasure
+import PMElementaryParticlesDecay.PolarMeasure
+import PMElementaryParticlesDecay.PairTransport
+import PMElementaryParticlesDecay.PairIsotropy
+import PMElementaryParticlesDecay.PairShell
+import PMElementaryParticlesDecay.PairSphere
+import PMElementaryParticlesDecay.ContinuumPair
+import PMElementaryParticlesDecay.PairInvariantSpectrum
+import PMElementaryParticlesDecay.PhaseSpace
+import PMElementaryParticlesDecay.NullBoost
+import PMElementaryParticlesDecay.SpinorRateBridge
+import PMElementaryParticlesDecay.MuonAmplitude
+import PMElementaryParticlesDecay.MuonRadiativeLog
+import PMElementaryParticlesDecay.RadiativeCorrection
+import PMElementaryParticlesDecay.RadiativeIntegrals
+import PMElementaryParticlesDecay.WExchangeRate
+import PMElementaryParticlesDecay.DecayLaw
+import PMElementaryParticlesDecay.MeanLife
+import PMElementaryParticlesDecay.RateModel
+import PMElementaryParticlesDecay.Widths
+import PMElementaryParticlesDecay.SectorStability
+import PMElementaryParticlesDecay.SubstrateTransition
+import PMElementaryParticlesDecay.CarrierTransitionOperator
+import PMElementaryParticlesDecay.ExternalStates
+import PMElementaryParticlesDecay.FinalStateBridge
+import PMElementaryParticlesDecay.TopTransition
+import PMElementaryParticlesDecay.InclusiveMixing
+import PMElementaryParticlesDecay.ChargedRowReadout
+import PMElementaryParticlesDecay.BetaLattice
+import PMElementaryParticlesDecay.LatticeSpectral
+import PMElementaryParticlesDecay.LeptonLattice
+import PMElementaryParticlesDecay.SubstrateBridge
+import PMElementaryParticlesDecay.ScalingObligations
 import PMElementaryParticlesDecay.DecayPremises
 import PMElementaryParticlesDecay.MuonDecay
 import PMElementaryParticlesDecay.TauLeptonic
 import PMElementaryParticlesDecay.Values
 
-/-! Elementary-particle decays on the Tier Ladder rows: the decay registry, the muon width and the
-tau leptonic widths. Sits above PMFermionConstants. -/
+/-! Elementary-particle decays: the mass-free rate machinery (contact widths, phase factors,
+measures, survival law, transitions) and the widths on the Tier Ladder rows (registry, muon, tau
+leptonic). Sits above PMFermionConstants and below PMFlavor. -/

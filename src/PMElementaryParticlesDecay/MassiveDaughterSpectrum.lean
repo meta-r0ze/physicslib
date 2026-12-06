@@ -1,5 +1,5 @@
-import PMElementaryParticles.PairTransport
-import PMElementaryParticles.MassiveExternalAmplitude
+import PMElementaryParticlesDecay.PairTransport
+import PMElementaryParticlesDecay.MassiveExternalAmplitude
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!

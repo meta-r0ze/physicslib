@@ -1,4 +1,4 @@
-import PMElementaryParticles.PairIsotropy
+import PMElementaryParticlesDecay.PairIsotropy
 
 /-! # The two-neutrino pair: an actual average, frame transport, and the muon density
 

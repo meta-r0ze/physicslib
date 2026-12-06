@@ -1,5 +1,5 @@
 import PMAction.AmplitudeTrace
-import PMElementaryParticles.MuonAmplitude
+import PMElementaryParticlesDecay.MuonAmplitude
 
 /-! Paper II's actual bilinear amplitude in Paper V's real momentum conventions.
 The vertex, on-shell external states and complete orthonormal kernel bases are

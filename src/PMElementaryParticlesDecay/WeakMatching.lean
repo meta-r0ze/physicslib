@@ -1,7 +1,7 @@
 import PMConstants.MatterRunning
 import PMAction.ContactMatching
 import PMAction.ChargedCurrent
-import PMElementaryParticles.MassScaling
+import PMElementaryParticlesDecay.MassScaling
 
 /-!
 # Paper V's weak matching from Papers II and III

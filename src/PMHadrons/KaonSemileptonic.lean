@@ -1,6 +1,6 @@
 import PMHadrons.KaonWidth
 import PMHadrons.MesonMasses
-import PMElementaryParticles.MassiveWidth
+import PMElementaryParticlesDecay.MassiveWidth
 import Mathlib.Tactic
 
 /-!
