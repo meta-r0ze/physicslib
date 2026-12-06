@@ -32,8 +32,13 @@
 - **Gauge layer at its derived coupling.** `GaugePriceScale` fixes `β = 1/2` on `Re tr(1 − U)`
   (`β_W = N/2`). Open: the area law (Wilson loops decay with area) at this `β` on the D4 triangle
   lattice. This is the flux floor of `PersistenceMechanics.FluxShells` for colour (EP TODO,
-  confinement). Candidate tool: the polymer/contour machinery of `MassGap` (Dobrushin criterion,
-  `PolymerConvergence`); check whether `β = 1/2` is inside its convergence region.
+  confinement). Feasibility (2026-12-06): at `β = 1/2` the fundamental character coefficient of
+  `exp(β Re tr U)` on SU(3) is `u = 0.093` (Haar Monte Carlo), so the leading-order string tension
+  `-ln u ≈ 2.4` per plaquette is positive. A proof is out of reach of the existing machinery:
+  `MassGap`'s polymer criterion (`SlabGap`, `√q ≤ 1/(16 (D+1)^2)`, `D = max(k,4)(m + 8Δ)`) with
+  triangles (`k = 3`), D4 degree `Δ = 24` and 8 or more triangles per link needs a parameter near
+  `1e-14`, about 13 orders below `u`. Options: a sharper strong-coupling bound adapted to D4
+  triangles, or the area law as a named lattice input.
 - **Composite interface (Paper III): shape done.** `Execution.CompositeExecution` carries an
   `Interface` (overhead paid from the parts' slack; labels read relative to a reference part,
   `reads_up_to_shift`, `single_part_reads_nothing`; boundary transfer `Admissible`) with
