@@ -1,0 +1,49 @@
+import PMAction.WallSeesaw
+import PMAction.WallDrives
+import PersistenceMechanics.UnitaryPillars
+
+/-!
+# A moving record needs the wall exchange (Protocol)
+
+The record's two light components are wall 1's `Gamma = +1` mode and wall 2's `Gamma = -1` mode
+(`WallDrives.rest_zero_modes`). In motion they are driven oppositely, `+-epsilon` with
+`epsilon = <u, K u>` (`WallDrives.opposite_drives`, `partner_chirality`); the walls are joined only by
+the light mass `m` (one flavour: `delta^2 / y`, `WallSeesaw.effective_light_block`, `light_heavy`).
+So the record is the two-component unitary generator `[[epsilon, m], [m, -epsilon]]`
+(`UnitaryPillars.generator`).
+
+* `moving_without_exchange_winds`: with `epsilon != 0` and no exchange, a state on both walls has no
+  locked ratio: the walls wind apart (`UnitaryPillars.uncoupled_not_locked`).
+* `rest_without_exchange_locked`: at rest (`epsilon = 0`) nothing winds, exchange or not.
+* `moving_with_exchange_coherent`: with the exchange (`m != 0`) every eigenmode occupies both walls
+  with a locked ratio (`UnitaryPillars.coupled_eigenmode_coherent`).
+
+So Protocol is forced exactly for a moving record, and its exchange is the mass: the wall coupling
+that `RestExecution.WallInputs` asked for is the light mass `delta^2 / y`, and the drives are the
+chiral kinetic terms. At rest the exchange is present but not needed for coherence.
+-/
+
+noncomputable section
+namespace PMAction.MovingRecord
+open Matrix PersistenceMechanics.UnitaryPillars
+
+/-- The record's two-wall generator: drives `+-epsilon`, exchange the light mass `m`. -/
+def recordGenerator (ε m : ℝ) : Matrix (Fin 2) (Fin 2) ℂ := generator ε (-ε) (m : ℂ)
+
+/-- **Moving without the exchange, the walls wind apart.** -/
+theorem moving_without_exchange_winds (ε : ℝ) (hε : ε ≠ 0) (v : Fin 2 → ℂ) (h0 : v 0 ≠ 0)
+    (h1 : v 1 ≠ 0) : ¬ LockedRatio (uncoupled ε (-ε) v) :=
+  uncoupled_not_locked ε (-ε) (fun h => hε (by linarith)) v h0 h1
+
+/-- **At rest nothing winds**, with or without the exchange. -/
+theorem rest_without_exchange_locked (v : Fin 2 → ℂ) : LockedRatio (uncoupled 0 0 v) := by
+  intro t
+  simp [uncoupled, mul_comm]
+
+/-- **Moving with the exchange, the record is coherent.** -/
+theorem moving_with_exchange_coherent (ε m E : ℝ) (hm : m ≠ 0) (v : Fin 2 → ℂ) (hv : v ≠ 0)
+    (he : recordGenerator ε m *ᵥ v = (E : ℂ) • v) :
+    (v 0 ≠ 0 ∧ v 1 ≠ 0) ∧ LockedRatio (eigenmode E v) :=
+  coupled_eigenmode_coherent ε (-ε) E (m : ℂ) v (Complex.ofReal_ne_zero.mpr hm) hv he
+
+end PMAction.MovingRecord
