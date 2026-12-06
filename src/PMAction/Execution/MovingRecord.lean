@@ -149,6 +149,17 @@ def lightRecord (ε m : ℝ) (hε : ε ≠ 0) (hm : m ≠ 0) (τ : ℝ) (hτ : 0
     (movingProtocol ε m (lightEnergy ε m) hε (lightMode ε m) (lightMode_both ε m hm)) τ
     (mul_pos (lightEnergy_pos ε m hm) hτ)
 
+/-- Light-record parameters: velocity term `epsilon`, light mass `m`, tick `tau`. -/
+structure LightParams where
+  ε : ℝ
+  m : ℝ
+  hε : ε ≠ 0
+  hm : m ≠ 0
+
+/-- A light record from its parameters. -/
+def LightParams.record (p : LightParams) (τ : ℝ) (hτ : 0 < τ) : AdmittedExecution ℝ UnitaryProtocol :=
+  lightRecord p.ε p.m p.hε p.hm τ hτ
+
 /-- **The light record in motion has all six pillars**; Protocol is the light mass. -/
 theorem lightRecord_six_pillars (ε m : ℝ) (hε : ε ≠ 0) (hm : m ≠ 0) (τ : ℝ) (hτ : 0 < τ)
     (hπ : lightEnergy ε m * τ ≤ Real.pi) :

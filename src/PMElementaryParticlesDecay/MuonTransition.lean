@@ -53,17 +53,6 @@ theorem open_channel_not_persists {P : Type*} [ProtocolReading P] (m : Model ℝ
 
 /-! ## The transition -/
 
-/-- Light-record parameters: velocity term `epsilon`, light mass `m`, tick `tau`. -/
-structure LightParams where
-  ε : ℝ
-  m : ℝ
-  hε : ε ≠ 0
-  hm : m ≠ 0
-
-/-- A light record from its parameters. -/
-def LightParams.record (p : LightParams) (τ : ℝ) (hτ : 0 < τ) : AdmittedExecution ℝ UnitaryProtocol :=
-  lightRecord p.ε p.m p.hε p.hm τ hτ
-
 /-- **Muon decay**: the muon's light record hands off at tick `n` to the electron and the two
 neutrinos, each starting on its own mode. -/
 def muonTransition (mu : LightParams) (products : Fin 3 → LightParams) (τ : ℝ) (hτ : 0 < τ)

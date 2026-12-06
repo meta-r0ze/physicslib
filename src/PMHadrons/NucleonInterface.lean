@@ -1,5 +1,6 @@
 import PMHadrons.NucleonBase
 import PMAction.Execution.CompositeExecution
+import PMAction.Execution.MovingRecord
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
@@ -88,5 +89,51 @@ theorem no_flux_admissible (reserve source load : ℝ) (hr : 0 ≤ reserve) :
   unfold PersistenceMechanics.ImpedanceMatching.Admissible
     PersistenceMechanics.ImpedanceMatching.reflected
   simpa using hr
+
+/-! ## The nucleon assembled
+
+Three light records (`MovingRecord.LightParams.record`: light mass `m`, motion `epsilon`), a
+binding Protocol `b`, and the interface: overhead the cone's phase `Delta`, capacity `cap`, colour
+labels `0, 1, 2` relative to part `0`, no incident flux. `nucleon_persists`: with each part's
+eigenphase within `pi`, a coherent binding, `Delta <= cap` and a nonnegative reserve, the nucleon
+persists. With `nucleon_binding_capacity` (any persisting nucleon has `cap > 10 pi`) this brackets
+the binding's capacity. Inputs: the light masses (PMAction TODO, calibration chain), the binding
+Protocol, the capacity value. -/
+
+open PMAction.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
+/-- The nucleon as a composite execution. -/
+def nucleon {Q : Type*} (q : Fin 3 → LightParams) (τ : ℝ) (hτ : 0 < τ) (b : Q) (cap reserve : ℝ) :
+    CompositeExecution ℝ UnitaryProtocol Q 3 (ZMod 3) where
+  part i := (q i).record τ hτ
+  binding := b
+  interface :=
+    { overhead := Delta
+      overhead_nonneg := by positivity
+      capacity := cap
+      label := ![0, 1, 2]
+      ref := 0
+      incident := 0
+      reserve := reserve
+      source := 1
+      load := 1 }
+
+open PMAction.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
+/-- **The nucleon persists** given its parts, a coherent binding and enough capacity. -/
+theorem nucleon_persists {Q : Type*} [ProtocolReading Q] (q : Fin 3 → LightParams) (τ : ℝ)
+    (hτ : 0 < τ) (b : Q) (cap reserve : ℝ) (hb : ProtocolReading.Coherent b)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap)
+    (hr : 0 ≤ reserve) : (nucleon q τ hτ b cap reserve).Persists := by
+  have hpart : ∀ i, ((nucleon q τ hτ b cap reserve).part i).Persists := fun i =>
+    PMAction.Execution.RestExecution.restExecution_persists _
+      (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _ (hq i)
+  have hslack : 0 ≤ (nucleon q τ hτ b cap reserve).slack := by
+    unfold CompositeExecution.slack
+    refine Finset.sum_nonneg fun i _ => ?_
+    have := hq i
+    show 0 ≤ Real.pi - lightEnergy (q i).ε (q i).m * τ
+    linarith
+  refine ⟨hpart, hb, ?_, no_flux_admissible reserve 1 1 hr⟩
+  show (Delta : ℝ) ≤ cap + _
+  linarith
 
 end PMHadrons.NucleonInterface
