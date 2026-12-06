@@ -140,9 +140,10 @@ theorem localized_of_support_and_economy {C : Type*} {S : ClosedSurface} (shape 
  by_cases hs : support c ≤ n
  · obtain ⟨k, hk, he⟩ := hrule c n hs
    have h2 : held shape (support c) ⊆ reg c n := by rw [he]; exact held_monotone shape hk
-   rw [geometricRegion, if_pos hs, if_pos rfl]
+   simp only [geometricRegion, hs, Option.isSome_some, ↓reduceIte]
    exact Finset.Subset.antisymm (hmin c n hs) h2
- · rw [geometricRegion, if_neg hs, hpre c n hs]
+ · simp only [geometricRegion, hs, ↓reduceIte]
+   exact hpre c n hs
 
 theorem region_is_held {C : Type*} {shape : Shape} {boundary : Option ClosedSurface}
  {support : C → Tier} {reg : C → Tier → Finset Event}
