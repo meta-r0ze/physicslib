@@ -1,5 +1,5 @@
 import PMAction.AdmittedExecution
-import PMSubstrate.E8Values
+import PMSubstrate.OccupancyCost
 
 /-!
 # The record at rest as an admitted execution
@@ -11,14 +11,14 @@ site (a pure time step, no spatial motion), read pillar by pillar.
 | --- | --- | --- |
 | Toll | one tick: the update is discrete | `tollFloor = 1` |
 | Governor | the amplitude norm; the update's factors are unitary (`Admission.direction_admitted`, `coin_admitted`), so the gain is 1 (`UnitaryPillars.feedback_governor`) | `gain = 1`, norm 1 |
-| Map | the held reference phase; drift one radian per refresh, `1/Delta` per tick (the `OccupancyCost` unit); restored every tick (TierPersistence) | `mapGain = 1`, `drift = 1/Delta` |
+| Map | the held reference phase; drift the mode's eigenphase `theta` per tick; restored every tick (TierPersistence) | `mapGain = 1`, `drift = theta` |
 | Margin | displacement from the site in link units; a displacement under half a link returns to the same site (`nearest_site`) | `viable = (-1/2, 1/2)`, radius `1/2` |
 | Protocol | the two walls: exchange and per-tick drives | `WallInputs` (open: PMAction TODO, wall and wire inputs) |
-| Capacity | intake per tick from the refresh, equal to the demand | `CapacityInputs` (open: the refresh intake) |
+| Capacity | demand: the rest phase `theta` per tick (`OccupancyCost.massEvents`); intake: the update advances its eigenmode by exactly `theta` per tick (`mode_phase_advance`) | `intake = demand = theta` |
 
 The two walls start at their stationary difference `(driveA - driveB) / (2 exchange)` and keep it;
 their sum advances by `driveA + driveB` per tick. The substrate state here is the tick count; the
-packet and the wall amplitudes enter through the readings. With the two open inputs supplied, the
+packet and the wall amplitudes enter through the readings. With the wall input supplied, the
 record persists (`restExecution_persists`), so it has all six pillars
 (`AdmittedExecution.six_pillars`).
 -/
@@ -36,10 +36,26 @@ structure WallInputs where
   driveB : ℝ
   different : driveB < driveA
 
-/-- What the refresh supplies per tick (Capacity), equal to the demand. Open: the refresh intake. -/
-structure CapacityInputs where
-  rate : ℝ
-  rate_nonneg : 0 ≤ rate
+/-- **The update supplies its mode's phase.** If one tick multiplies the occupied mode by
+`exp(-i theta)`, then `t` ticks multiply it by `exp(-i theta t)`: the intake per tick is the
+eigenphase `theta`, which is the mode's rest-phase demand per tick. So Capacity is met by the update
+itself, with no separate supply. -/
+theorem mode_phase_advance {ι : Type*} [Fintype ι] [DecidableEq ι] (U : Matrix ι ι ℂ)
+    (v : ι → ℂ) (θ : ℝ) (h : U *ᵥ v = Complex.exp (-(θ : ℂ) * Complex.I) • v) (t : ℕ) :
+    (U ^ t) *ᵥ v = Complex.exp (-((θ * t : ℝ) : ℂ) * Complex.I) • v := by
+  induction t with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, ← Matrix.mulVec_mulVec, h, Matrix.mulVec_smul, ih, smul_smul,
+      ← Complex.exp_add]
+    congr 1
+    congr 1
+    push_cast
+    ring
+
+/-- The electron's eigenphase: one event, `1/Delta` per tick (`OccupancyCost.cost_oneEvent`). -/
+theorem electron_phase : PMSubstrate.OccupancyCost.massEvents (1 / (Delta : ℝ)) = 1 := by
+  rw [PMSubstrate.OccupancyCost.massEvents_eq, Delta_eq]; norm_num
 
 /-- **Nearest site.** A displacement under half a link rounds to the same site. -/
 theorem nearest_site {δ : ℝ} (h : |δ| < 1 / 2) : round δ = 0 := by
@@ -56,35 +72,30 @@ theorem gap_pos (w : WallInputs) : 0 < gap w := by
   have := w.different
   apply div_pos <;> linarith
 
-/-- The drift per tick: one radian per refresh. -/
-def drift : ℝ := 1 / (Delta : ℝ)
-
-theorem drift_pos : 0 < drift := by unfold drift; rw [Delta_eq]; norm_num
-
 /-- The reading at tick `t`. -/
-def trace (w : WallInputs) (c : CapacityInputs) (t : ℕ) : State ℝ :=
-  ⟨c.rate, 0, drift, ((t : ℝ) * (w.driveA + w.driveB) + gap w) / 2,
+def trace (w : WallInputs) (θ : ℝ) (t : ℕ) : State ℝ :=
+  ⟨θ, 0, θ, ((t : ℝ) * (w.driveA + w.driveB) + gap w) / 2,
     ((t : ℝ) * (w.driveA + w.driveB) - gap w) / 2, 1⟩
 
 /-- The read model of the record at rest. -/
-def model (w : WallInputs) (c : CapacityInputs) : Model ℝ where
-  trace := trace w c
-  intake := c.rate
-  demand := c.rate
-  intake_nonneg := c.rate_nonneg
-  demand_nonneg := c.rate_nonneg
+def model (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) : Model ℝ where
+  trace := trace w θ
+  intake := θ
+  demand := θ
+  intake_nonneg := hθ.le
+  demand_nonneg := hθ.le
   reserve_step := by intro t; simp [trace]
   viable := Set.Ioo (-1 / 2) (1 / 2)
   nonviable := ⟨1, by norm_num [Set.mem_compl_iff, Set.mem_Ioo]⟩
   radius := 1 / 2
   radius_pos := by norm_num
   reference := 0
-  recordBound := drift
+  recordBound := θ
   mapGain := 1
   mapGain_nonneg := by norm_num
   mapGain_le_one := le_rfl
-  drift := drift
-  drift_pos := drift_pos
+  drift := θ
+  drift_pos := hθ
   record_step := by intro t; simp [trace]
   exchange := w.exchange
   coherenceBound := gap w
@@ -116,15 +127,14 @@ def model (w : WallInputs) (c : CapacityInputs) : Model ℝ where
   feedback_step := by intro t; simp [trace]
 
 /-- **The record at rest persists**, given the walls and the refresh intake. -/
-theorem restExecution_persists (w : WallInputs) (c : CapacityInputs) : Persists (model w c) := by
+theorem restExecution_persists (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) : Persists (model w θ hθ) := by
   constructor
   · intro t delta hd
     have hb : |delta| < 1 / 2 := by simpa [model, Real.norm_eq_abs] using hd
     obtain ⟨hl, hu⟩ := abs_lt.mp hb
     have hg := gap_pos w
-    have hdr := drift_pos
     dsimp only [Viable, perturb, model, trace]
-    refine ⟨c.rate_nonneg, ⟨by linarith, by linarith⟩, abs_le.mpr ⟨by linarith, by linarith⟩,
+    refine ⟨hθ.le, ⟨by linarith, by linarith⟩, abs_le.mpr ⟨by linarith, by linarith⟩,
       abs_le.mpr ⟨by linarith, by linarith⟩, le_rfl⟩
   · intro dt hd T
     obtain ⟨N, hN⟩ := Pillars.toll_excludes_zeno (c := 1) (by norm_num) (fun k => (hd k).2) T
@@ -137,17 +147,17 @@ theorem ticks (t : ℕ) : (fun n : ℕ => n + 1)^[t] 0 = t := by
   | succ k ih => rw [Function.iterate_succ_apply', ih]
 
 /-- **The record at rest as an admitted execution.** -/
-def restExecution (w : WallInputs) (c : CapacityInputs) : AdmittedExecution ℝ where
+def restExecution (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) : AdmittedExecution ℝ where
   Sub := ℕ
   tick := fun n => n + 1
   start := 0
-  read := trace w c
-  model := model w c
+  read := trace w θ
+  model := model w θ hθ
   reads_trace := by intro t; rw [ticks]; rfl
 
-theorem restExecution_six_pillars (w : WallInputs) (c : CapacityInputs) :
-    Capacity (model w c) ∧ Margin (model w c) ∧ Map (model w c) ∧ Protocol (model w c) ∧
-      Toll (model w c) ∧ Governor (model w c) :=
-  (restExecution w c).six_pillars (restExecution_persists w c)
+theorem restExecution_six_pillars (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) :
+    Capacity (model w θ hθ) ∧ Margin (model w θ hθ) ∧ Map (model w θ hθ) ∧ Protocol (model w θ hθ) ∧
+      Toll (model w θ hθ) ∧ Governor (model w θ hθ) :=
+  (restExecution w θ hθ).six_pillars (restExecution_persists w c)
 
 end PMAction.RestExecution
