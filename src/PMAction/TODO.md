@@ -111,8 +111,12 @@ Running through all three: a selection or a bound needs a positive price floor
   (`ModeRecord.tick_forced`, `PMSubstrate.ClockScale.recordTick`). Open: the preparation selecting
   the occupied mode.
 
-Pillars of the record still resting on readings (OVERVIEW, "Execution"): "the record is its site"
-(Margin) and one line per record (Capacity). The principal branch `pi` (Capacity's budget, Map's
+Pillar of the record still resting on a reading (OVERVIEW, "Execution"): "the record is its site"
+(Margin). Lines are derived: at the forced tick one mode record holds at most `pi Delta` (about 135)
+electron masses (`ModeRecord.single_line_iff`), so the electron is one line and a heavier object
+spans at least `ceil(m/(pi Delta))` lines (KA `LineCount.electron_unit_line_count`; muon 2, nucleon
+14 as in Hadrons `NucleonInterface`, tau 26). Open there: line additivity (KA `LineCount`, `hadd`),
+and the light records for the muon and tau as multi-line objects. The principal branch `pi` (Capacity's budget, Map's
 tolerance) is derived from the flag readout (`ModeRecord.principal_range`); Map's drift and gain
 bound and Margin's cell are derived. Next: a composite instance with a real overhead, labels and
 transfer law (a hadron cone; capacity step done, Hadrons `NucleonInterface`).

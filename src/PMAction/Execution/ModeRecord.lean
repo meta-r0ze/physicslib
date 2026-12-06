@@ -12,7 +12,8 @@ advances the clock and applies the full update `modeUpdate H tau = exp(-i tau H)
 the phase `exp(-i E tau)` (`modeUpdate_mode`, from `AlignedRestPhase.exponential_eigenvector`), so
 the eigenphase per tick is `theta = E tau`. The tick is forced: the canonical conversion
 `OccupancyCost.massEvents` reads `theta` as the record's mass `E` exactly at
-`tau = 1/Delta` electron time units (`tick_forced`, `PMSubstrate.ClockScale.recordTick`). The reading takes the reserve from the clock and the
+`tau = 1/Delta` electron time units (`tick_forced`, `PMSubstrate.ClockScale.recordTick`), so a
+single mode record carries at most `pi Delta` electron masses (`single_line_iff`). The reading takes the reserve from the clock and the
 feedback from the amplitude norm relative to the start (`CommonResponse.nsq`); the norm is
 conserved (`nsq_phase`), so the feedback reads `1` at every tick and Governor is read from the
 amplitude itself.
@@ -80,6 +81,18 @@ theorem tick_forced (H : Matrix ι ι ℂ) (v : ι → ℂ) {E τ : ℝ} (hv : H
       (PMSubstrate.OccupancyCost.massEvents (E * τ) = E ↔
         τ = PMSubstrate.ClockScale.recordTick.electronUnits) :=
   ⟨modeUpdate_mode H v E τ hv, PMSubstrate.ClockScale.mass_reading_iff hE⟩
+
+/-- **One line holds at most `pi Delta` electron masses.** At the physical tick a mode's per-tick
+phase `E/Delta` is inside the principal branch (`principal_range`) exactly when `E ≤ pi Delta`
+(`PMSubstrate.capacityTerm`, about `135` electron masses). A heavier object is not one mode record:
+it spans at least `ceil(m/(pi Delta))` lines (KA `LineCount.electron_unit_line_count`). -/
+theorem single_line_iff {E : ℝ} :
+    E * PMSubstrate.ClockScale.recordTick.electronUnits ≤ Real.pi ↔
+      E ≤ Real.pi * (PMSubstrate.E8Values.Delta : ℝ) := by
+  have hD : (0 : ℝ) < (PMSubstrate.E8Values.Delta : ℝ) := by
+    rw [PMSubstrate.E8Values.Delta_eq]; norm_num
+  show E * (1 / (PMSubstrate.E8Values.Delta : ℝ)) ≤ Real.pi ↔ _
+  rw [mul_one_div, div_le_iff₀ hD]
 
 /-- The occupied amplitude after `t` ticks. -/
 def amplitude (v : ι → ℂ) (E τ : ℝ) (t : ℕ) : ι → ℂ :=
