@@ -134,6 +134,29 @@ theorem row_b : row bSwitches ((sigma : ℝ) * Delta ^ 2) =
   norm_num
   ring
 
+/-! ## Colour row (up family, c)
+
+c (up, placed index 0, level 2 of the ladder [0, 2, 3]) has two kinds of packet
+(`MassHop.charm_return_profile`): with a closing branch, and without one. It must cover every
+packet (tier rule), so it holds both: the colour line `D Delta` where long branches are dropped
+(as s), and a carried area `Delta^2` where they are not.
+[Reading: a closing branch returns the configuration every tick, so the record holds its
+interaction direction; the carried area is then held in that one direction, not in all `sigma`
+(compare b, which has no closing branch, `MassHop.colour_carried_term`).]
+[Reading: that direction is the one outside the D colour axes (`sigma = 1 + D`), so the line and
+the area share no coordinate-event pair.]
+So c holds `Delta^2 + D Delta`. Protocol: the template's `-D`; c's own coordination (four returns
+at tick 42, or one closing plus three at the refresh) saves 3 per packet, not 4. Open (FC TODO). -/
+
+def cSwitches : Switches := ⟨2, true, true, false, D⟩
+
+theorem row_c : row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) =
+    (Delta : ℝ) ^ 2 + D * Delta - 1 - D + toll D causalCoupling +
+      margin ((Delta : ℝ) ^ 2 + D * Delta) := by
+  simp only [row, cSwitches]
+  norm_num
+  ring
+
 /-! ## Certified enclosures -/
 
 theorem margin_exact (P : ℝ) : margin P = (1 : ℝ) / (7998 * P) := by
@@ -214,6 +237,28 @@ theorem b_over_s :
   have ht := toll_cert 4
   norm_num [toll_formula] at ht
   rw [row_s, row_b]
+  norm_num [margin_exact, toll_formula, sigma_eq, Delta_eq, D_eq] at *
+  constructor <;> linarith [ht.1, ht.2]
+
+/-- **c over s.** 11.7876 (data: mc/ms = 11.766(30) FLAG 2024, 11.784(22) FNAL/MILC/TUMQCD). -/
+theorem c_over_s :
+    (11.787 : ℝ) * row sSwitches ((D : ℝ) * Delta) < row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) ∧
+      row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) < 11.789 * row sSwitches ((D : ℝ) * Delta) := by
+  have ht := toll_cert 4
+  norm_num [toll_formula] at ht
+  rw [row_s, row_c]
+  norm_num [margin_exact, toll_formula, Delta_eq, D_eq] at *
+  constructor <;> linarith [ht.1, ht.2]
+
+/-- **b over c.** 4.5833 (data: mb/mc = 4.577(8) FNAL/MILC/TUMQCD, 4.586(12) HPQCD). -/
+theorem b_over_c :
+    (4.583 : ℝ) * row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) <
+        row bSwitches ((sigma : ℝ) * Delta ^ 2) ∧
+      row bSwitches ((sigma : ℝ) * Delta ^ 2) <
+        4.584 * row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) := by
+  have ht := toll_cert 4
+  norm_num [toll_formula] at ht
+  rw [row_c, row_b]
   norm_num [margin_exact, toll_formula, sigma_eq, Delta_eq, D_eq] at *
   constructor <;> linarith [ht.1, ht.2]
 

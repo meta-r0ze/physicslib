@@ -349,6 +349,21 @@ theorem third_quark_coordination : ∀ c : Fin 3, ∀ s : Fin 2,
       [(4, 0), (4, 0), (4, 0), (4, 0), (3, 1), (3, 1), (3, 1), (3, 1)] := by
   decide +kernel
 
+/-- **The charm link has two kinds of packet.** For every colour, four left packets have one
+closing branch (round trip 0) and three that return at the refresh (43); four have no closing
+branch and return all four branches together at tick 42. (Same profile as the neutrino at
+placed index 0.) -/
+theorem charm_return_profile : ∀ c : Fin 3,
+    ((packets 0 (.inl (c, 0))).map fun p =>
+      (((branchesC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p).map
+          (bestReturnC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p)).count 0,
+        ((branchesC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p).map
+          (bestReturnC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p)).count 42,
+        ((branchesC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p).map
+          (bestReturnC 0 (.inl (c, 0)) (.inr (.inl (c, 0))) p)).count 43)).Perm
+      [(1, 0, 3), (1, 0, 3), (1, 0, 3), (1, 0, 3), (0, 4, 0), (0, 4, 0), (0, 4, 0), (0, 4, 0)] := by
+  decide +kernel
+
 /-- A pure time step: the packet's spacetime part is the clock direction (either sign),
 with no spatial part. A record on such a packet is at rest. -/
 def isTimeStep (p : V) : Bool :=
