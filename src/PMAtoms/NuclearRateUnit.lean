@@ -8,7 +8,7 @@ import Mathlib.Tactic
 
 # The nuclear rate unit from the Governor
 
-The per-channel rate is `β · c0 · Σ prob` (`PMElementaryParticles.channelRate`), with `c0 = 1` the
+The per-channel rate is `β · c0 · Σ prob` (`PMElementaryParticlesDecay.channelRate`), with `c0 = 1` the
 toll (`PMSubstrate.NetCost`) and `β` the hazard. The one input named by the review is the *absolute
 attempt frequency* `β · c0`. On E8 the per-slot share that keeps a system going is the **Governor**
 credit `χ/Δ = 2/43` (`PMHadrons.TollGovernor.governorPerSlot`, from
@@ -40,8 +40,8 @@ noncomputable def governorChannelRate {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
 /-- **It is the general `RateModel.channelRate` with `β · c0 = χ/Δ`** (`c0 = 1`). -/
 theorem governorChannelRate_eq {Ω : Type*} [Fintype Ω] [DecidableEq Ω] {k : ℕ}
     (E : Fin k → Finset Ω) :
-    governorChannelRate E = PMElementaryParticles.channelRate attemptFrequency 1 E := by
-  rw [PMElementaryParticles.channelRate_eq]
+    governorChannelRate E = PMElementaryParticlesDecay.channelRate attemptFrequency 1 E := by
+  rw [PMElementaryParticlesDecay.channelRate_eq]
   unfold governorChannelRate
   ring
 

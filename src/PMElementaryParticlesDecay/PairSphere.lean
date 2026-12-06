@@ -28,7 +28,7 @@ isotropic average of the rest pair, boosted. Here the continuum solid-angle inte
 noncomputable section
 open MeasureTheory Set Real Matrix
 
-namespace PMElementaryParticles.PairSphere
+namespace PMElementaryParticlesDecay.PairSphere
 set_option linter.unnecessarySeqFocus false
 
 /-- The angle rectangle `(0, π] × (−π, π]`. -/
@@ -299,4 +299,4 @@ theorem shell_tensor_normalized {b E : ℝ} (hb : 0 < b) (hE : b < E) (μ ν : F
   field_simp
   ring
 
-end PMElementaryParticles.PairSphere
+end PMElementaryParticlesDecay.PairSphere

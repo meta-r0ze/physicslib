@@ -55,11 +55,11 @@ quark channel, arbitrary contact phase-space weights preserve the exact
 calibrated dressing formula. The muon strength is undressed. -/
 theorem calibrated_contact_deficit {ι : Type*} [Fintype ι] (G m muon : ℝ) (μ : ι → ℝ)
     (a : ι → ℂ) (q : ℂ) (hq : Complex.normSq q = CKMDressing.q2) :
-    let quark := PMElementaryParticles.ChargedRowReadout.contactStrength G m μ a
-    1 - PMElementaryParticles.ChargedRowReadout.contactStrength G m μ (fun i => q * a i) / muon =
+    let quark := PMElementaryParticlesDecay.ChargedRowReadout.contactStrength G m μ a
+    1 - PMElementaryParticlesDecay.ChargedRowReadout.contactStrength G m μ (fun i => q * a i) / muon =
       1 / 516 + CKMDressing.q2 * (1 - quark / muon) := by
   dsimp only
-  rw [PMElementaryParticles.ChargedRowReadout.contactStrength_scale, hq]
+  rw [PMElementaryParticlesDecay.ChargedRowReadout.contactStrength_scale, hq]
   exact calibrated_wall_deficit _ _
 
 end PMFlavor.DressingInheritance

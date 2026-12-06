@@ -29,7 +29,7 @@ phase-loss channel.
 
 noncomputable section
 namespace PMHadrons
-open PMElementaryParticles
+open PMElementaryParticles PMElementaryParticlesDecay
 
 open PMElementaryParticles
 open PMHadrons

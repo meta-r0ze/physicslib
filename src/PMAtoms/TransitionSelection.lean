@@ -26,7 +26,7 @@ measured rate.
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles
+open PMElementaryParticles PMElementaryParticlesDecay
 
 open PMSubstrate.NetCost
 

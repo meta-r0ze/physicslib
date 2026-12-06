@@ -10,7 +10,7 @@ interface for comparison/radiative factors; it does not derive `R`.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.RadiativeCorrection
+namespace PMElementaryParticlesDecay.RadiativeCorrection
 
 open PersistenceMechanics.Decay
 
@@ -26,4 +26,4 @@ theorem correctedLifetime_pos {R rate : ℝ} (hR : 0 < R) (hr : 0 < rate) :
   unfold correctedLifetime
   exact one_div_pos.mpr (correctedRate_pos hR hr)
 
-end PMElementaryParticles.RadiativeCorrection
+end PMElementaryParticlesDecay.RadiativeCorrection

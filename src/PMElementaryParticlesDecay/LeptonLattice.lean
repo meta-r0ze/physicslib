@@ -12,7 +12,7 @@ eigenvalue input; the structural rate and lifetime are shared with `BetaLattice`
 -/
 
 noncomputable section
-namespace PMElementaryParticles
+namespace PMElementaryParticlesDecay
 
 /-- A lepton spectral channel is a finite `BetaLatticeChannel`. -/
 abbrev LeptonLatticeChannel := BetaLatticeChannel
@@ -39,4 +39,4 @@ theorem leptonLatticeRate_pos (β c0 : ℝ) (c : LeptonLatticeChannel)
     0 < leptonLatticeRate β c0 c :=
   betaLatticeRate_pos β c0 c hβ hc0 hactive
 
-end PMElementaryParticles
+end PMElementaryParticlesDecay

@@ -30,7 +30,7 @@ Each factor found for the chains sits in its own pillar slot:
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles PMHadrons
+open PMElementaryParticles PMElementaryParticlesDecay PMHadrons
 
 open PersistenceMechanics.Decay
 

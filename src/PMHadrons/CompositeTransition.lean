@@ -14,7 +14,7 @@ namespace PMHadrons.CompositeTransition
 open PMElementaryParticles
 
 open PMHadrons.CompositeStates
-open PMElementaryParticles.CarrierTransitionOperator
+open PMElementaryParticlesDecay.CarrierTransitionOperator
 open PMElementaryParticles.CarrierBridge
 
 /-- Leading weak amplitude of a composite cohort. -/

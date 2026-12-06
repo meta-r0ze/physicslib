@@ -7,7 +7,7 @@ a finite angular quadrature. A continuum integral needs an appropriate integrabl
 test-function domain; that construction is not included. Existence, positivity,
 Lorentz covariance and physical measure normalization are not asserted here. -/
 noncomputable section
-namespace PMElementaryParticles.PairIsotropy
+namespace PMElementaryParticlesDecay.PairIsotropy
 
 /-- A linear angular average of unit spatial directions. Symmetries act on
 samples, and the average is invariant under those actions. -/
@@ -155,4 +155,4 @@ theorem normalized_rest (Q : ℝ) (hΦ : A.volume = 1/(8*Real.pi)) (μ ν : Fin 
   rw [A.rest_covariant, hΦ, MuonRate.pair_coeffs.1, MuonRate.pair_coeffs.2]
 
 end AngularAverage
-end PMElementaryParticles.PairIsotropy
+end PMElementaryParticlesDecay.PairIsotropy

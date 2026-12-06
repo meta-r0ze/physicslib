@@ -20,7 +20,7 @@ Boltzmann weight ratio, and the lifetime follows from `betaHazardE8`.
 
 noncomputable section
 namespace PMHadrons
-open PMElementaryParticles
+open PMElementaryParticles PMElementaryParticlesDecay
 open PMAction.MinimalCube
 
 /-- Minimal volume-persistent cube. -/

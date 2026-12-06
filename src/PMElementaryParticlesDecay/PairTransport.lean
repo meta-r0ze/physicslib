@@ -30,8 +30,8 @@ integrable test functions; for the quadratic pair tensor the two agree.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.PairTransport
-open Matrix PMElementaryParticles.PairIsotropy PMElementaryParticles.PairIsotropy.AngularAverage
+namespace PMElementaryParticlesDecay.PairTransport
+open Matrix PMElementaryParticlesDecay.PairIsotropy PMElementaryParticlesDecay.PairIsotropy.AngularAverage
 
 /-! ## 1. An actual angular average -/
 
@@ -334,4 +334,4 @@ theorem axis_muon_density (G m E : ℝ) (hE : 0 < E) (hEm : E < m / 2) :
         MuonRate.rate G m E :=
   muon_density _ (axis_volume _) G m E hE hEm
 
-end PMElementaryParticles.PairTransport
+end PMElementaryParticlesDecay.PairTransport

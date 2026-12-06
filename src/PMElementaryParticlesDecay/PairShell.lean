@@ -30,8 +30,8 @@ and `MassiveDaughterSpectrum.pair_density` use.
 
 noncomputable section
 open MeasureTheory Set Real
-namespace PMElementaryParticles.PairShell
-open PMElementaryParticles.NullBoost
+namespace PMElementaryParticlesDecay.PairShell
+open PMElementaryParticlesDecay.NullBoost
 
 variable {b : ℝ}
 
@@ -374,4 +374,4 @@ theorem Ψ_eq_boost (hb : 0 < b) {p : Fin 3 → ℝ} (hp : b < p 0) :
   · simp [Ψ, boost, restLeg]
   · simp [Ψ, boost, restLeg]
 
-end PMElementaryParticles.PairShell
+end PMElementaryParticlesDecay.PairShell

@@ -13,7 +13,7 @@ The emitted electron is not a resource of any persistent volume: it leaves throu
 boundary (`TollGovernor`). Only a persistent volume's own sites are refreshed, so nothing confines
 the electron, and its modes are those of the unbounded lattice at its own spacing, whose low-energy
 limit is the continuum (`PMHadrons/TODO.md` §2, `tools/beta_channel_modes.py`). The
-rate is then the same phase-space construction as the muon's (`PMElementaryParticles.MuonRate`,
+rate is then the same phase-space construction as the muon's (`PMElementaryParticlesDecay.MuonRate`,
 `PolarMeasure`):
 
 `Γ = G_F² |V_ud|² R (1 + 3 g_A²) f / (2π³)`,  `f = ∫₁^{E₀} √(E²−1) E (E₀−E)² dE`,
@@ -38,7 +38,7 @@ Coulomb to `0.6%`; it is kept as a comparison. What remains between `923 s` and 
 noncomputable section
 namespace PMHadrons.NeutronContinuum
 open Real Set
-open PMElementaryParticles
+open PMElementaryParticles PMElementaryParticlesDecay
 
 /-! ## The phase-space integral -/
 

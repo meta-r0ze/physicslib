@@ -19,7 +19,7 @@ This is a tree-level contact spectrum with massless neutrinos, not a radiative
 correction.
 -/
 noncomputable section
-namespace PMElementaryParticles.MassiveDaughterSpectrum
+namespace PMElementaryParticlesDecay.MassiveDaughterSpectrum
 open Matrix PairIsotropy PairIsotropy.AngularAverage PairTransport
 
 def endpoint (m μ : ℝ) : ℝ := (m ^ 2 + μ ^ 2) / (2 * m)
@@ -226,4 +226,4 @@ theorem pair_density {Ω : Type*} (A : AngularAverage Ω)
   rw [hcoef.1, hcoef.2, hc]
   exact density G m μ E hm0.ne'
 
-end PMElementaryParticles.MassiveDaughterSpectrum
+end PMElementaryParticlesDecay.MassiveDaughterSpectrum

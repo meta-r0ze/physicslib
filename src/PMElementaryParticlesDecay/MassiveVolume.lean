@@ -21,7 +21,7 @@ cumulative `(1/(4π)) ∫₀^P r²/(E₁E₂) dr` up to the shell at momentum `P
 -/
 
 noncomputable section
-namespace PMElementaryParticles.MassiveVolume
+namespace PMElementaryParticlesDecay.MassiveVolume
 
 /-- Energy of a leg of mass `m` at momentum `r`. -/
 def E (m r : ℝ) : ℝ := Real.sqrt (r ^ 2 + m ^ 2)
@@ -230,4 +230,4 @@ theorem massless_case {P : ℝ} (hP : 0 < P) : 2 * P / Q 0 0 P = 1 := by
     unfold Q E; simp [Real.sqrt_sq hP.le]; ring
   rw [this]; field_simp
 
-end PMElementaryParticles.MassiveVolume
+end PMElementaryParticlesDecay.MassiveVolume

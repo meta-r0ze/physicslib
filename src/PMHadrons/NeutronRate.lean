@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-/-! **Continuum comparison.** This follows the usual continuum treatment; it is not an E8 assumption. The E8-native route is `PMElementaryParticles.BetaLattice`.
+/-! **Continuum comparison.** This follows the usual continuum treatment; it is not an E8 assumption. The E8-native route is `PMElementaryParticlesDecay.BetaLattice`.
 
 
 # Neutron beta width with a massive electron
@@ -37,10 +37,10 @@ theorem input.
 
 noncomputable section
 namespace PMHadrons.NeutronRate
-open PMElementaryParticles
+open PMElementaryParticles PMElementaryParticlesDecay
 
 open PMHadrons.CompositeMasses
-open PMElementaryParticles.Widths
+open PMElementaryParticlesDecay.Widths
 open PMConstants
 export PMElementaryParticles.SharedUnits (fermiME_pos)
 
@@ -156,7 +156,7 @@ namespace PMHadrons.NeutronRate
 open PMElementaryParticles
 
 open PMHadrons.CompositeMasses
-open PMElementaryParticles.Widths
+open PMElementaryParticlesDecay.Widths
 open PMConstants
 
 /-! ## Proton-recoil endpoint correction

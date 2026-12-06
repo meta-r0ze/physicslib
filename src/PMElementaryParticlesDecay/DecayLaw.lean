@@ -30,7 +30,8 @@ tick `τ`, and time homogeneity of the update.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.DecayLaw
+namespace PMElementaryParticlesDecay.DecayLaw
+open PMElementaryParticles
 open Filter Topology
 
 /-- **Survival over `n` homogeneous ticks is exactly exponential.** -/
@@ -110,4 +111,4 @@ theorem physicalLifetime_eq_tick_mul (tick β : ℝ)
     PersistenceMechanics.Decay.physicalLifetime tick β c h =
       tick * PersistenceMechanics.Decay.lifetime β c h := rfl
 
-end PMElementaryParticles.DecayLaw
+end PMElementaryParticlesDecay.DecayLaw

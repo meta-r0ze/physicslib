@@ -11,7 +11,7 @@ antiderivative of the proved spectrum, not inserted as a numerical factor.
 The vertex, flux and phase-space normalization retain their existing scope.
 -/
 noncomputable section
-namespace PMElementaryParticles.MassiveWidth
+namespace PMElementaryParticlesDecay.MassiveWidth
 open MassiveDaughterSpectrum
 
 def kernel (m μ E : ℝ) : ℝ := momentum μ E *
@@ -160,4 +160,4 @@ theorem threshold_width (G m : ℝ) (hm : 0 < m) : width G m m = 0 := by
   rw [closed_width G m m hm hm.le le_rfl]
   simp [div_self hm.ne', phase_one]
 
-end PMElementaryParticles.MassiveWidth
+end PMElementaryParticlesDecay.MassiveWidth

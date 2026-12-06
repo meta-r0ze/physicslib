@@ -13,12 +13,12 @@ per-particle amplitude from the muon example.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.CarrierTransitionOperator
+namespace PMElementaryParticlesDecay.CarrierTransitionOperator
 
 open PMElementaryParticles.ProtocolDynamics
 open PMElementaryParticles.CarrierBridge
 open PMElementaryParticles.CarrierCouplings
-open PMElementaryParticles.SubstrateTransition
+open PMElementaryParticlesDecay.SubstrateTransition
 
 /-- Weak coupling of a carrier species as a complex amplitude. -/
 def weakOf (s : CarrierSpecies) : ℂ := ((amplitude s).weak : ℂ)
@@ -50,7 +50,7 @@ theorem muonOperatorSystem_totalWidth (phase : ℝ) :
       Complex.normSq (substrateOperator muonInitial muonFinal) * phase := by
   unfold totalWidth muonOperatorSystem partialWidth
   rw [Finset.sum_singleton]
-  simp [PMElementaryParticles.SubstrateTransition.muon_decay]
+  simp [PMElementaryParticlesDecay.SubstrateTransition.muon_decay]
 
 /-- Tau initial state: electron protocol at tier 2. -/
 def tauInitial : State := (.electron, ⟨2, by decide⟩)
@@ -76,4 +76,4 @@ theorem tauOperatorSystem_totalWidth (phase : ℝ) :
   rw [Finset.sum_singleton]
   simp [tau_decay]
 
-end PMElementaryParticles.CarrierTransitionOperator
+end PMElementaryParticlesDecay.CarrierTransitionOperator

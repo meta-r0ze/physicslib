@@ -15,7 +15,7 @@ masses retained as inputs.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.PairInvariantSpectrum
+namespace PMElementaryParticlesDecay.PairInvariantSpectrum
 
 open MassiveDaughterSpectrum (endpoint width kinematics)
 open scoped Interval
@@ -335,4 +335,4 @@ theorem massless_normalized_rate (G m z : ℝ) (hm : 0 < m) (hz : z ≤ 1) :
       field_simp
     _ = _ := by rw [MuonRate.spectrum_form]; unfold MassScaling.spectrum; ring
 
-end PMElementaryParticles.PairInvariantSpectrum
+end PMElementaryParticlesDecay.PairInvariantSpectrum

@@ -38,7 +38,7 @@ amplitude normalization `64`.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.MuonRate
+namespace PMElementaryParticlesDecay.MuonRate
 open intervalIntegral
 
 /-- Minkowski product, signature `(+,−,−,−)`. -/
@@ -149,4 +149,4 @@ theorem rate_ratio (G m₁ m₂ : ℝ) (hG : G ≠ 0) (h₁ : m₁ ≠ 0) :
   have : Real.pi ≠ 0 := Real.pi_ne_zero
   field_simp
 
-end PMElementaryParticles.MuonRate
+end PMElementaryParticlesDecay.MuonRate

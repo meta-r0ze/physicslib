@@ -18,7 +18,7 @@ flavour-symmetric value `f₊(0) = 1` (the corrections start at second order in 
 
 where `z = (m_π⁰/m_K⁺)²` uses the neutral-pion and charged-kaon substrate
 masses. Here `phase` is the muon-decay phase-space function
-(`PMElementaryParticles.MassiveWidth.phase`): the `λ^{3/2}` Dalitz integral equals
+(`PMElementaryParticlesDecay.MassiveWidth.phase`): the `λ^{3/2}` Dalitz integral equals
 `phase(z)/4` exactly.
 
 The inventory records this as a leading-order rate. Finite charged-lepton
@@ -28,7 +28,7 @@ phase space, form factors, and radiative and isospin corrections are open.
 noncomputable section
 namespace PMHadrons.KaonSemileptonic
 open PMHadrons.CompositeMasses PMHadrons.KaonWidth PMHadrons.MesonMasses
-open PMElementaryParticles
+open PMElementaryParticles PMElementaryParticlesDecay
 
 /-- The mass-squared ratio for the neutral pion in this channel. -/
 noncomputable def l3Z : ℝ := (pion0 / kaonPlus) ^ 2

@@ -67,7 +67,7 @@ requires rechecking against the new spectrum.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.ExternalStates
+namespace PMElementaryParticlesDecay.ExternalStates
 open Complex
 
 /-- **Persisting states are on shell with one mass and one energy.** -/
@@ -89,4 +89,4 @@ theorem branches_do_not_persist (E1 E2 : ℝ) (c1 c2 : ℂ) (h1 : c1 ≠ 0) (h2 
   rw [PMConstants.OnShell.beats c1 c2 E1 E2 hne]
   tauto
 
-end PMElementaryParticles.ExternalStates
+end PMElementaryParticlesDecay.ExternalStates

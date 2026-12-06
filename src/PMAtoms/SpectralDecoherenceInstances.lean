@@ -15,7 +15,7 @@ decoherence rate as separate objects.
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles PMHadrons
+open PMElementaryParticles PMElementaryParticlesDecay PMHadrons
 
 open PersistenceMechanics
 open PersistenceMechanics.EffectiveAction

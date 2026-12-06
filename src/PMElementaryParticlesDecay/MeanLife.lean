@@ -9,7 +9,7 @@ A positive hazard gives a finite mean life.
 -/
 
 noncomputable section
-namespace PMElementaryParticles
+namespace PMElementaryParticlesDecay
 
 open PersistenceMechanics
 
@@ -37,4 +37,4 @@ theorem survival_from_persistence (F : ℝ → ℝ)
   congr 1
   ring
 
-end PMElementaryParticles
+end PMElementaryParticlesDecay

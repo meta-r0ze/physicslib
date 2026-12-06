@@ -7,7 +7,7 @@ import PMElementaryParticlesDecay.ContinuumPair
 integral over the direction sphere in the `(z = cos θ, φ)` coordinates, and shows
 the normalized uniform average of a constant is one. It is the first concrete
 step toward constructing the phase-space measure (Review Part A1). The
-genuine spherical change of variables is now in `PMElementaryParticles.PolarMeasure`
+genuine spherical change of variables is now in `PMElementaryParticlesDecay.PolarMeasure`
 (`integral_radial_three`, `sphere_area_three`), using Mathlib's polar decomposition
 `MeasureTheory.integral_fun_norm_addHaar`; the energy-shell reduction and the three-body
 factorization are now `PairShell.shell_integral` and `PairSphere.shell_tensor_normalized`.
@@ -19,7 +19,7 @@ factorization are now `PairShell.shell_integral` and `PairSphere.shell_tensor_no
 -/
 
 noncomputable section
-namespace PMElementaryParticles.PhaseSpace
+namespace PMElementaryParticlesDecay.PhaseSpace
 open intervalIntegral
 
 /-- **The unit direction sphere has area `4π`** in the `(z, φ)` coordinates. -/
@@ -40,4 +40,4 @@ theorem electron_measure_radial (E : ℝ) (hE : E ≠ 0) :
     4 * Real.pi * E ^ 2 / ((2 * Real.pi) ^ 3 * (2 * E)) = E / (4 * Real.pi ^ 2) :=
   MuonRate.electron_measure E hE
 
-end PMElementaryParticles.PhaseSpace
+end PMElementaryParticlesDecay.PhaseSpace

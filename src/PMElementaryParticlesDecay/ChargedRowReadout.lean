@@ -11,7 +11,7 @@ unweighted sum over both signs is twice the sum over positive energies.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.ChargedRowReadout
+namespace PMElementaryParticlesDecay.ChargedRowReadout
 open Matrix PMAction.WallRestChirality
 
 export PMAction.WallRestChirality
@@ -105,4 +105,4 @@ theorem contactStrength_scale {ι : Type*} [Fintype ι] (G m : ℝ)
   intro i _
   ring
 
-end PMElementaryParticles.ChargedRowReadout
+end PMElementaryParticlesDecay.ChargedRowReadout

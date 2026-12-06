@@ -6,7 +6,7 @@ its kinematic width. Equal kinematics (in particular the massless limit) makes
 unitary mixing cancel. This is an incoherent inclusive sum, not an oscillation
 amplitude and not a derivation of the decay vertex or the Born rule. -/
 noncomputable section
-namespace PMElementaryParticles.InclusiveMixing
+namespace PMElementaryParticlesDecay.InclusiveMixing
 open Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
@@ -64,4 +64,4 @@ theorem kinematic_bounds (U : Matrix n n ℂ) (hU : U * Uᴴ = 1) (a b : n)
     exact mul_le_mul_of_nonneg_left (hf i j).2 (weight_nonnegative U a b i j)
   simpa only [equal_kinematics U hU] using And.intro hl hh
 
-end PMElementaryParticles.InclusiveMixing
+end PMElementaryParticlesDecay.InclusiveMixing

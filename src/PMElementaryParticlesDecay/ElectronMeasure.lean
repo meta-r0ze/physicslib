@@ -25,7 +25,7 @@ of the three-body measure into daughter measure × pair two-body average is deri
 
 noncomputable section
 open MeasureTheory Set
-namespace PMElementaryParticles.ElectronMeasure
+namespace PMElementaryParticlesDecay.ElectronMeasure
 open MassiveVolume
 
 lemma E_hasDerivAt' {μ : ℝ} (hμ : μ ≠ 0) (r : ℝ) : HasDerivAt (E μ) (r / E μ r) r := by
@@ -136,4 +136,4 @@ theorem width_from_lebesgue (G m μ : ℝ) (hμ : 0 < μ) (hm : μ < m) :
   simp only [he.2, ↓reduceIte, rate_eq_measure_mul]
   ring
 
-end PMElementaryParticles.ElectronMeasure
+end PMElementaryParticlesDecay.ElectronMeasure

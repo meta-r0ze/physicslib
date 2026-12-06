@@ -12,7 +12,7 @@
 | Transitions and channels | `SubstrateTransition`, `CarrierTransitionOperator`, `ExternalStates`, `FinalStateBridge`, `TopTransition`, `InclusiveMixing`, `ChargedRowReadout` |
 | Finite spectral channel | `BetaLattice`, `LatticeSpectral`, `LeptonLattice`, `SubstrateBridge`, `ScalingObligations` |
 
-These modules keep their `PMElementaryParticles.*` namespaces for now (TODO).
+All modules are in `PMElementaryParticlesDecay.*`.
 
 ## Registry
 

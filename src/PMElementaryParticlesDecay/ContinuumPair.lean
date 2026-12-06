@@ -16,7 +16,7 @@ The reduced angular density 1/(32π²) is grounded in `PolarMeasure`
 substrate state count remains open.
 -/
 noncomputable section
-namespace PMElementaryParticles.ContinuumPair
+namespace PMElementaryParticlesDecay.ContinuumPair
 open Matrix intervalIntegral PairIsotropy PairIsotropy.AngularAverage
 
 def solidAngle (f : ℝ → ℝ → ℝ) : ℝ :=
@@ -395,4 +395,4 @@ theorem average_reflect_polar (f : ℝ → ℝ → ℝ) :
     (fun z => ∫ φ in (0 : ℝ)..(2 * Real.pi), f z φ)
   simpa using h
 
-end PMElementaryParticles.ContinuumPair
+end PMElementaryParticlesDecay.ContinuumPair

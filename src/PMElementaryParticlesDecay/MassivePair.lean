@@ -23,9 +23,9 @@ give the tensor in the parent frame and its V–A contraction.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.MassivePair
+namespace PMElementaryParticlesDecay.MassivePair
 open Matrix
-open PMElementaryParticles.PairIsotropy PMElementaryParticles.PairIsotropy.AngularAverage
+open PMElementaryParticlesDecay.PairIsotropy PMElementaryParticlesDecay.PairIsotropy.AngularAverage
 
 variable {Ω : Type*} (A : AngularAverage Ω)
 
@@ -158,4 +158,4 @@ theorem pair_contraction {Λ : Matrix (Fin 4) (Fin 4) ℝ} (hΛ : PairTransport.
   simp [Fin.sum_univ_four, metric, MuonRate.mdot]
   ring
 
-end PMElementaryParticles.MassivePair
+end PMElementaryParticlesDecay.MassivePair

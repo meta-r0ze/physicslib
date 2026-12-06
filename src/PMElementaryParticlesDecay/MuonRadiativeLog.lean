@@ -17,7 +17,7 @@ deriving it means computing the finite one-loop dressing of the `e–μ` current
 (EP REVIEW, radiative factor). Contrast the semileptonic case, `c = 3Q` (`contact_semileptonic`).
 -/
 
-namespace PMElementaryParticles.MuonRadiativeLog
+namespace PMElementaryParticlesDecay.MuonRadiativeLog
 open PMAction.ContactRunning
 
 theorem leptonic_no_log : contactCoefficient 0 (-1) (-1) 0 = 0 := by
@@ -33,4 +33,4 @@ theorem rate_factor_one (α L : ℝ) :
     1 + 2 * contactCoefficient 0 (-1) (-1) 0 * (α / (4 * Real.pi)) * L = 1 := by
   rw [leptonic_no_log]; ring
 
-end PMElementaryParticles.MuonRadiativeLog
+end PMElementaryParticlesDecay.MuonRadiativeLog

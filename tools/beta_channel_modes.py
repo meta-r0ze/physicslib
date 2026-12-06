@@ -8,7 +8,7 @@ is not a resource of any persistent volume (it leaves through the Toll boundary)
 it, and its modes are those of the unbounded lattice at its own spacing (n -> infinity).
 
 1. f_B as the cube grows, for the neutron and for tritium (two cutoff conventions);
-2. the continuum route, the same phase space as the muon (PMElementaryParticles.MuonRate, PolarMeasure):
+2. the continuum route, the same phase space as the muon (PMElementaryParticlesDecay.MuonRate, PolarMeasure):
    rate = G_F^2 |V_ud|^2 (1 + 3 g_A^2) R f / (2 pi^3),  f = int F(E) p E (E0 - E)^2 dE,
    with E8 inputs: G_F m_e^2 = 3.0457e-12, |V_ud| = 0.974495, R = 1.021179 (ShortDistanceRunning),
    E0 = m_n - m_p = 2.530989 m_e, alpha; g_A = 5/4 (E8) or 1.2754 (measured, comparison).

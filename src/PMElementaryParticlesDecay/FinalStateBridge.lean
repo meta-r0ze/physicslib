@@ -9,7 +9,7 @@ charge grading is conserved.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.FinalStateBridge
+namespace PMElementaryParticlesDecay.FinalStateBridge
 
 open PMElementaryParticles.CarrierBridge
 
@@ -49,11 +49,11 @@ theorem betaMinus_charge :
     betaMinus.initial.charge = chargeSum betaMinus.final :=
   betaMinus.charge_conserved
 
-end PMElementaryParticles.FinalStateBridge
+end PMElementaryParticlesDecay.FinalStateBridge
 
 /-! ## Richer particle final-state ledger -/
 
-namespace PMElementaryParticles.FinalStateBridge.ParticleFinalStates
+namespace PMElementaryParticlesDecay.FinalStateBridge.ParticleFinalStates
 
 /-- Species used by the actual μ, τ, π, K channel inventory. -/
 inductive DecaySpecies
@@ -131,4 +131,4 @@ def kaonPiPi0 : ParticleFinalStateChannel where
 def particleFinalStates : List ParticleFinalStateChannel :=
   [muonDecay, tauElectron, pionMuon, pionElectron, kaonMuon, kaonPiPi0]
 
-end PMElementaryParticles.FinalStateBridge.ParticleFinalStates
+end PMElementaryParticlesDecay.FinalStateBridge.ParticleFinalStates

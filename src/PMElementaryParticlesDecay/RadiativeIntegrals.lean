@@ -13,7 +13,7 @@ which justifies integrating the series through the endpoint.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.RadiativeIntegrals
+namespace PMElementaryParticlesDecay.RadiativeIntegrals
 
 open MeasureTheory Set
 open scoped Interval
@@ -137,4 +137,4 @@ theorem softAngular_average {β : ℝ} (hβ : 0 < β) (hβ₁ : β < 1) :
   simp only [mul_one, mul_neg_one, sub_neg_eq_add]
   linear_combination hrat / 2
 
-end PMElementaryParticles.RadiativeIntegrals
+end PMElementaryParticlesDecay.RadiativeIntegrals

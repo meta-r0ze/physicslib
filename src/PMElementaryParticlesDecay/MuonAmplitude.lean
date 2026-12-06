@@ -28,7 +28,7 @@ Identifying that exchange with the substrate's physical decay interaction remain
 -/
 
 noncomputable section
-namespace PMElementaryParticles.MuonAmplitude
+namespace PMElementaryParticlesDecay.MuonAmplitude
 open PMAction Matrix
 
 lemma mdot_cast (a b : Fin 4 → ℝ) :
@@ -72,4 +72,4 @@ theorem spin_solutions (p : Fin 4 → ℝ) (h : p 0 ^ 2 = p 1 ^ 2 + p 2 ^ 2 + p 
 theorem spin_trace (p : Fin 4 → ℝ) : (VATrace.sl (cplx p) * VATrace.g 0).trace = 4 * (p 0 : ℂ) := by
   simp [VATrace.sl, VATrace.g, cplx, Matrix.trace, Fin.sum_univ_four]; ring
 
-end PMElementaryParticles.MuonAmplitude
+end PMElementaryParticlesDecay.MuonAmplitude

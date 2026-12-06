@@ -5,7 +5,7 @@ import PMElementaryParticlesDecay.MuonAmplitude
 The vertex, on-shell external states and complete orthonormal kernel bases are
 hypotheses. No phase-space measure or physical identification is inferred. -/
 noncomputable section
-namespace PMElementaryParticles.SpinorRateBridge
+namespace PMElementaryParticlesDecay.SpinorRateBridge
 open PMAction
 
 variable {ιk ιp ιe ιb : Type*} [Fintype ιk] [Fintype ιp] [Fintype ιe] [Fintype ιb]
@@ -33,4 +33,4 @@ theorem spin_averaged (G m mb : ℝ) (pk pp pe pb : Fin 4 → ℝ)
   rw [hdot, hdot] at h
   exact_mod_cast h
 
-end PMElementaryParticles.SpinorRateBridge
+end PMElementaryParticlesDecay.SpinorRateBridge

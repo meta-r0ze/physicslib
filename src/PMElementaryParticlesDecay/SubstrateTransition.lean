@@ -17,7 +17,7 @@ bespoke rate definitions.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.SubstrateTransition
+namespace PMElementaryParticlesDecay.SubstrateTransition
 
 open PMElementaryParticles.ProtocolDynamics
 
@@ -95,4 +95,4 @@ theorem muonSystem_totalWidth (phase : ℝ) :
     totalWidth (muonSystem phase) muonInitial = phase :=
   singleChannel_totalWidth muonInitial muonFinal muon_decay phase
 
-end PMElementaryParticles.SubstrateTransition
+end PMElementaryParticlesDecay.SubstrateTransition

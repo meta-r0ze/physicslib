@@ -2,7 +2,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic
 
 noncomputable section
-namespace PMElementaryParticles.Widths
+namespace PMElementaryParticlesDecay.Widths
 open Finset
 
 def lifetime (hbar width : ℝ) : ℝ := hbar/width
@@ -55,4 +55,4 @@ theorem smaller_phase_longer_life {hbar base ratio mixing channels F G : ℝ}
   unfold referenceWidth
   exact mul_le_mul_of_nonneg_left hfg (by positivity)
 
-end PMElementaryParticles.Widths
+end PMElementaryParticlesDecay.Widths

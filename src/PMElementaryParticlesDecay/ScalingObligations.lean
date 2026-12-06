@@ -27,7 +27,7 @@ benchmark ansatz.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.ScalingObligations
+namespace PMElementaryParticlesDecay.ScalingObligations
 open Matrix PMAction ConcreteFermion
 
 /-- **The momentum term is linear in `k`.** -/
@@ -75,4 +75,4 @@ theorem obligations_met :
         (by norm_num [PMSubstrate.baseline]) (by norm_num) = ⟨rfl, rfl, rfl⟩ := by
   refine ⟨by norm_num [PMSubstrate.baseline], by norm_num [PMSubstrate.baseline], by norm_num, rfl⟩
 
-end PMElementaryParticles.ScalingObligations
+end PMElementaryParticlesDecay.ScalingObligations

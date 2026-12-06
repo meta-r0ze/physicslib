@@ -62,7 +62,7 @@ theorem F0_integral : ∫ y in (0 : ℝ)..1, F0 y = 1 := by
 /-! ## The one-loop function and its integral -/
 
 open Set MeasureTheory
-open PMElementaryParticles.RadiativeIntegrals (dilog dilog_one dilog_eq_integral
+open PMElementaryParticlesDecay.RadiativeIntegrals (dilog dilog_one dilog_eq_integral
   intervalIntegrable_neg_log_one_sub_div)
 
 theorem dilog_zero : dilog 0 = 0 := by simp [dilog]

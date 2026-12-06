@@ -20,7 +20,7 @@ remaining binding/rate input, not an outside numerical rate.
 -/
 
 noncomputable section
-namespace PMElementaryParticles
+namespace PMElementaryParticlesDecay
 
 open PMSubstrate.NetCost
 
@@ -76,4 +76,4 @@ theorem channelMeanLife_pos (β c0 : ℝ) {k : ℕ} (E : Fin k → Finset Ω)
     (h : 0 < channelRate β c0 E) : 0 < channelMeanLife β c0 E h :=
   PersistenceMechanics.Rates.meanLife_pos h
 
-end PMElementaryParticles
+end PMElementaryParticlesDecay

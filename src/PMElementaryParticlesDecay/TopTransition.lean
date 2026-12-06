@@ -9,10 +9,10 @@ structural: `|T|² · phase`.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.TopTransition
+namespace PMElementaryParticlesDecay.TopTransition
 
 open PMElementaryParticles.ProtocolDynamics
-open PMElementaryParticles.CarrierTransitionOperator
+open PMElementaryParticlesDecay.CarrierTransitionOperator
 
 /-- Charged/neutral vector modes appearing in top decay. -/
 inductive Boson
@@ -53,4 +53,4 @@ theorem topRate_nonneg (phase : ℝ) (h : 0 ≤ phase) : 0 ≤ topRate phase := 
   unfold topRate
   exact mul_nonneg (Complex.normSq_nonneg _) h
 
-end PMElementaryParticles.TopTransition
+end PMElementaryParticlesDecay.TopTransition

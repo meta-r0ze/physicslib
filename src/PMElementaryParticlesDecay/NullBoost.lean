@@ -23,7 +23,7 @@ pair's momentum, which is the frame transport `PairTransport` and
 
 noncomputable section
 open MeasureTheory Set
-namespace PMElementaryParticles.NullBoost
+namespace PMElementaryParticlesDecay.NullBoost
 
 /-- Euclidean length on `Fin 3 → ℝ`. -/
 def nrm (v : Fin 3 → ℝ) : ℝ := Real.sqrt (v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2)
@@ -169,4 +169,4 @@ theorem pair_invariant (hγ : 0 < γ) (hβ : |β| < 1) (h : γ ^ 2 * (1 - β ^ 2
   simp only [hin]
   exact measure_invariant hγ hβ h (fun x => ∫ kb, F x kb / nrm kb)
 
-end PMElementaryParticles.NullBoost
+end PMElementaryParticlesDecay.NullBoost

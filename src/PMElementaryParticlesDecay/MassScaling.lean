@@ -4,7 +4,7 @@ import Mathlib.Tactic
 /-! Dimensional bookkeeping and algebra for a stipulated local four-fermion
 amplitude. No spinor amplitude or phase-space integral is asserted here. -/
 noncomputable section
-namespace PMElementaryParticles.MassScaling
+namespace PMElementaryParticlesDecay.MassScaling
 
 def phaseSpaceExponent (n : ℤ) : ℤ := 2*n-4
 def kinematicDimension (n : ℤ) : ℤ := 3*n-4
@@ -61,4 +61,4 @@ theorem spectrum_nonnegative {x : ℝ} (_h0 : 0 ≤ x) (h1 : x ≤ 1) : 0 ≤ sp
   have : 0 ≤ 3-2*x := by linarith
   positivity
 
-end PMElementaryParticles.MassScaling
+end PMElementaryParticlesDecay.MassScaling

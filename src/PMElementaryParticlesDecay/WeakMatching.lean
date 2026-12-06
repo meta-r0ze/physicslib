@@ -26,7 +26,7 @@ the physical three-body phase-space measure from substrate counting remains open
 -/
 
 noncomputable section
-namespace PMElementaryParticles.WeakMatching
+namespace PMElementaryParticlesDecay.WeakMatching
 open PMConstants MatterRunning MassScaling intervalIntegral
 
 theorem mediator_mass_derived (g v : ℝ) : mWsq g v = g ^ 2 * v ^ 2 / 4 := mWsq_eq g v
@@ -60,4 +60,4 @@ theorem spectrum_mean : ∫ x in (0 : ℝ)..1, x * MassScaling.spectrum x = 7 / 
     apply Continuous.intervalIntegrable
     fun_prop
 
-end PMElementaryParticles.WeakMatching
+end PMElementaryParticlesDecay.WeakMatching

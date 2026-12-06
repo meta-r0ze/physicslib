@@ -14,7 +14,7 @@ The vertex, positive on-shell energies, complete kernel bases, and the initial
 spin average remain explicit inputs. No substrate interaction is selected here.
 -/
 noncomputable section
-namespace PMElementaryParticles.MassiveExternalAmplitude
+namespace PMElementaryParticlesDecay.MassiveExternalAmplitude
 open Matrix PMAction ConcreteFermion VATrace SpinorCompleteness AmplitudeTrace
 
 /-- The terminal chiral factor can be cycled to kill a first-slot scalar mass. -/
@@ -86,4 +86,4 @@ theorem rate_input (G mk mp me mb : ℝ) (pk pp pe pb : Fin 4 → ℝ)
   rw [hdot, hdot] at h
   exact_mod_cast h
 
-end PMElementaryParticles.MassiveExternalAmplitude
+end PMElementaryParticlesDecay.MassiveExternalAmplitude

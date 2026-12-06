@@ -18,7 +18,7 @@ the decay probability rule and phase-space measure.
 -/
 
 noncomputable section
-namespace PMElementaryParticles.WExchangeRate
+namespace PMElementaryParticlesDecay.WExchangeRate
 open PMAction
 
 lemma mdot_cast (a b : Fin 4 → ℝ) :
@@ -52,4 +52,4 @@ theorem bases_exist (p : Fin 4 → ℝ) (m : ℝ) :
     ∃ (k : ℕ) (e : Fin k → Fin 4 → ℂ), AmplitudeTrace.Basis p m e :=
   WeakVertex.basis_exists p m
 
-end PMElementaryParticles.WExchangeRate
+end PMElementaryParticlesDecay.WExchangeRate

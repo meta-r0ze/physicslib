@@ -30,6 +30,7 @@ generic machinery stays in EP with masses as parameters (`MuonRate`, `MassiveWid
 `MassiveDaughterSpectrum`, `ElectronMeasure`, `DecayLaw`, `RateModel`, `SectorStability`).
 -/
 namespace PMElementaryParticlesDecay.DecayPremises
+open PMElementaryParticles
 open PMFermionConstants.CoefficientPremises
 
 inductive Factor
@@ -41,37 +42,37 @@ open PremiseClass in
 /-- Premises behind each factor, with their classes. -/
 def premisesOf : Factor → List Premise
  | .fermi =>
-   [⟨"G_F = 1/(sqrt 2 v^2)", upstream, "PMElementaryParticles.WeakMatching.fermi_from_reference; PMConstants.Values.fermi"⟩,
+   [⟨"G_F = 1/(sqrt 2 v^2)", upstream, "PMElementaryParticlesDecay.WeakMatching.fermi_from_reference; PMConstants.Values.fermi"⟩,
     ⟨"contact limit and vertex factor g/(2 sqrt 2)", upstream,
       "PMAction.ContactMatching.contact_limit; PMAction.ChargedCurrent.vertex_coefficient"⟩]
  | .masses =>
    [⟨"parent and daughter masses are the canonical rows", upstream, "PMFermionConstants.Values (RowTemplate)"⟩]
  | .survival =>
    [⟨"exact tick survival exp(-beta c n)", upstream,
-      "PMElementaryParticles.DecayLaw.ticks_exact; PMSubstrate.NetCost.survival_factorizes"⟩,
-    ⟨"rate = beta x cost rate on the channel's event family", upstream, "PMElementaryParticles.RateModel.channelRate_eq"⟩,
-    ⟨"which transition family a decay channel uses", model, "PMElementaryParticles.RateModel"⟩]
+      "PMElementaryParticlesDecay.DecayLaw.ticks_exact; PMSubstrate.NetCost.survival_factorizes"⟩,
+    ⟨"rate = beta x cost rate on the channel's event family", upstream, "PMElementaryParticlesDecay.RateModel.channelRate_eq"⟩,
+    ⟨"which transition family a decay channel uses", model, "PMElementaryParticlesDecay.RateModel"⟩]
  | .amplitude =>
    [⟨"spin-averaged contact amplitude 64 G^2 (p.kbar)(p_e.k)", upstream,
-      "PMElementaryParticles.SpinorRateBridge (bilinear spin sum); MuonRate.rest_frame"⟩,
+      "PMElementaryParticlesDecay.SpinorRateBridge (bilinear spin sum); MuonRate.rest_frame"⟩,
     ⟨"on-shell external states and complete kernel bases bound to the decay execution", model,
-      "PMElementaryParticles.SpinorRateBridge hypotheses; ExternalStates (EP TODO)"⟩]
+      "PMElementaryParticlesDecay.SpinorRateBridge hypotheses; ExternalStates (EP TODO)"⟩]
  | .measure =>
    [⟨"daughter measure d^3p/((2 pi)^3 2E) from the R^3 Lebesgue integral", upstream,
-      "PMElementaryParticles.ElectronMeasure.width_from_lebesgue; PolarMeasure; PairShell.shell_integral"⟩,
-    ⟨"pair average transported to every timelike q", upstream, "PMElementaryParticles.PairTransport.timelike_pair"⟩,
+      "PMElementaryParticlesDecay.ElectronMeasure.width_from_lebesgue; PolarMeasure; PairShell.shell_integral"⟩,
+    ⟨"pair average transported to every timelike q", upstream, "PMElementaryParticlesDecay.PairTransport.timelike_pair"⟩,
     ⟨"the Lorentz-invariant measure counts substrate final states", model,
-      "PMElementaryParticles.WeakMatching; ContinuumPair (density from a substrate state count open)"⟩,
-    ⟨"flux 1/(2m) (definition of a rate)", model, "PMElementaryParticles.MassiveDaughterSpectrum (supplied)"⟩]
+      "PMElementaryParticlesDecay.WeakMatching; ContinuumPair (density from a substrate state count open)"⟩,
+    ⟨"flux 1/(2m) (definition of a rate)", model, "PMElementaryParticlesDecay.MassiveDaughterSpectrum (supplied)"⟩]
  | .massivePhase =>
-   [⟨"f(r) = 1 - 8r + 8r^3 - r^4 - 12 r^2 log r", upstream, "PMElementaryParticles.MassiveWidth.closed_width, phase"⟩]
+   [⟨"f(r) = 1 - 8r + 8r^3 - r^4 - 12 r^2 log r", upstream, "PMElementaryParticlesDecay.MassiveWidth.closed_width, phase"⟩]
  | .threshold =>
    [⟨"nearest cheaper final with the same Q/B/L (Margin)", upstream,
-      "PMElementaryParticles.SectorStability; CatalogueSelection.threshold_forbids_decay"⟩,
+      "PMElementaryParticlesDecay.SectorStability; CatalogueSelection.threshold_forbids_decay"⟩,
     ⟨"all-final threshold over many-body states", model, "CatalogueSelection.ThresholdStable (EP TODO)"⟩]
  | .chargedCurrentOnly =>
    [⟨"ChargedCurrentOnly decay operator", model,
-      "PMElementaryParticles.SectorStability (named; radiative_cheaper shows labels alone do not force it)"⟩]
+      "PMElementaryParticlesDecay.SectorStability (named; radiative_cheaper shows labels alone do not force it)"⟩]
  | .leptonNumber =>
    [⟨"joint Q/B/L conservation at each vertex", model, "WalkCharge.wall_charge_iff; CatalogueSelection (EP TODO)"⟩]
  | .radiative =>

@@ -40,7 +40,7 @@ own definition rather than chosen.
 
 noncomputable section
 namespace PMHadrons.CubeScales
-open PMElementaryParticles
+open PMElementaryParticles PMElementaryParticlesDecay
 
 /-- The lowest Dirichlet eigenvalue of the `3×3×3` cube exceeds `1.75`. -/
 theorem lambda_min_gt : (1.75 : ℝ) < dirichletEigenvalue 3 1 1 1 := by

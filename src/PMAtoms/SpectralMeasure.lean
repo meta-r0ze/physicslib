@@ -13,7 +13,7 @@ The finite beta spectral weights as a `ChannelMeasure`.
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles PMHadrons
+open PMElementaryParticles PMElementaryParticlesDecay PMHadrons
 
 open PersistenceMechanics.ChannelCounting
 

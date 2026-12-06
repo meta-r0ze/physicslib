@@ -13,7 +13,7 @@ finite family; no continuum phase space is inserted.
 -/
 
 noncomputable section
-namespace PMElementaryParticles
+namespace PMElementaryParticlesDecay
 open scoped BigOperators
 
 /-- A finite beta channel: total label count `modes+1`, with `active` active modes. -/
@@ -390,4 +390,4 @@ theorem betaSpectralRateCutoff_mono (β c0 : ℝ) (n : Nat) {E E' : ℝ}
   exact betaWeightedRate_mono β c0 _ (betaOpenModes_mono h) hβ hc0
     (fun p => betaSpectralWeight_pos n _ _ _)
 
-end PMElementaryParticles
+end PMElementaryParticlesDecay

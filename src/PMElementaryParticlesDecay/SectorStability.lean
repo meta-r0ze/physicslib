@@ -31,7 +31,8 @@ links retain the existing lifetime/rate premises; no legacy mass is identified
 with a light-spectrum eigenmode without the supplied mode map.
 -/
 noncomputable section
-namespace PMElementaryParticles.SectorStability
+namespace PMElementaryParticlesDecay.SectorStability
+open PMElementaryParticles
 open Catalogue CatalogueSelection
 open PersistenceMechanics
 
@@ -168,4 +169,4 @@ theorem tau_rate_link (G second third : ℝ) (hG : G≠0) (hm : second≠0) :
       (∫ E in (0:ℝ)..(second/2), MuonRate.rate G second E)=(third/second)^5 :=
  MuonRate.rate_ratio G second third hG hm
 
-end PMElementaryParticles.SectorStability
+end PMElementaryParticlesDecay.SectorStability

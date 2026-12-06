@@ -5,7 +5,7 @@ import PMSubstrate.Impedance
 /-! An explicit dependency bridge and an E8-internal independence witness.
 The arithmetic bridge does not assert its operator/scaling premises follow from E8. -/
 noncomputable section
-namespace PMElementaryParticles.SubstrateBridge
+namespace PMElementaryParticlesDecay.SubstrateBridge
 open PMSubstrate
 
 /-- If the earlier action model supplies these three scaling relations, D=4
@@ -50,4 +50,4 @@ theorem symmetry_and_reference_do_not_select_fifth :
   norm_num [widthCandidate, normMass, root, doubledRoot, Lattices.pairing,
     Lattices.gram, dotProduct, Matrix.mulVec, Fin.sum_univ_succ]
 
-end PMElementaryParticles.SubstrateBridge
+end PMElementaryParticlesDecay.SubstrateBridge

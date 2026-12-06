@@ -17,7 +17,7 @@ is killed there by chirality:
 -/
 
 noncomputable section
-namespace PMElementaryParticles.MassiveMuon
+namespace PMElementaryParticlesDecay.MassiveMuon
 open Matrix PMAction VATrace ConcreteFermion
 
 theorem chiral_sandwich (ν : Fin 4) : L * g ν * L = 0 := by
@@ -42,4 +42,4 @@ theorem massive_amplitude (G m : ℂ) (p pe k kbar : Fin 4 → ℂ) :
   simp only [massive_trace]
   exact (muon_amplitude G p pe k kbar).1
 
-end PMElementaryParticles.MassiveMuon
+end PMElementaryParticlesDecay.MassiveMuon
