@@ -4,7 +4,7 @@
 
 - **Admission (shared with PMKAutomaton and PMElementaryParticles).** Four items ask the same thing:
   tie an abstract operator to an admitted, occupied, persisting configuration. Survey and a shared
-  definition: see the admission note below.
+  definition: see Admission below.
   - Native admission: instantiate the root-kernel envelope with physical invariant features, the
     clock/reference symmetry representation and a required occupied configuration
     (`GeneratorConstraints.Data`, `Admissible`; downstream `GeneratorConstraintBoundary`).
@@ -45,3 +45,30 @@
 - **Carrier spectrum and radius certificate.** Certify the lowest positive level of the full
   216-dimensional operator and the spin-up rms radius in Lean. The existing exact subspace and radius
   calculations are in `tools/carrier_mode_exact.py` and `tools/carrier_rms_certificate.py`.
+
+## Admission (survey 2026-12-06)
+
+About 30 items in ten TODOs ask for an "admitted", "occupied" or "executed" object. They are one
+missing piece: no system in the tower has a complete instance of
+`PersistenceMechanics.PillarNecessity.Model` built from its own substrate execution, with `Persists`
+proved (the PersistenceMechanics TODO already records this for `DecayChannel`). Each item is a
+field of that instance for one object.
+
+| Object | Items (library) | Model fields they supply |
+| --- | --- | --- |
+| Vacuum cell | phase-account footprints and cell ledgers (Substrate); `CommonResponse.bookedCapacity` (Action); scalar-interface reserve and service rates (Constants) | Capacity (intake, demand), Toll floor |
+| Fermion mode | on-site coin and occupied mode, `TypedModes`, carrier/spin/address intertwiner, rest-mode preparation, maintained reflector, covariant vacuum (KAutomaton); native admission, wall and wire inputs, Wilson-root Hamiltonian link (Action); sixteen-channel content, mode admission, scalar Higgs mode (EP) | trace (tick update on lattice states), Protocol (two-wall exchange), Governor (unitary norm), Map (held reference) |
+| Colour record | colour-record evolution and isolated-colour failure (KAutomaton); isolated colour non-singlets (EP); "colour record has no owned boundary" (FC) | Map and Margin: no viable set for an isolated non-singlet |
+| Currents and decays | Q/B/L at vertices (EP); external states and currents (Decay); charged-current contract (Flavor); typed-sector admission for decay (KAutomaton); `DecayChannel` (PersistenceMechanics) | the transition between two admitted instances |
+| Composites | occupied proton and neutron cones (Hadrons); `System` (Atoms) | an instance whose components are admitted instances |
+
+Plan:
+1. One interface, here in PMAction (the lowest library with substrate dynamics): an admitted
+   execution is a lattice state type, a tick update, an occupied initial state and a projection to
+   `PillarNecessity.State` whose trace meets the `Model` step equations; it owes `Persists`.
+2. A first complete instance, chosen as the simplest persisting object: the reference-generation
+   charged record at rest (`MassHop.rest_on_time_steps`: a pure time step, every branch closing
+   within the tick, no long branch). Its fields should be nearly forced (Capacity one event per
+   refresh, Toll one tick, Governor the unitary norm).
+3. Then the other rows, each as an instance or a transition between instances. Most items above
+   become one field each.

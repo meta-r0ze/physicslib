@@ -1,5 +1,7 @@
 # PMKAutomaton — open work
 
+The admission items below are fields of one shared instance; see the PMAction TODO, Admission.
+
 ## Generations
 
 - Supply the occupied carrier/spin/address intertwiner and the physical conservation contract (`GenerationIndex.no_unique_root_survivor`, `no_full_survivor`).

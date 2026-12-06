@@ -1,5 +1,7 @@
 # PMElementaryParticles — open work
 
+The admission items below are fields of one shared instance; see the PMAction TODO, Admission.
+
 ## Catalogue and spin
 
 - Admit the sixteen-channel representation as the physical mode content (`Catalogue.channels_per_generation`).
