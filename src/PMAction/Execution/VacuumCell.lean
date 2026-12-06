@@ -43,19 +43,20 @@ def model (lines : ℕ) (w : ℝ) : StationaryNecessity.Model where
 
 /-- **The vacuum cell persists exactly when its demand fits its lines.** -/
 theorem persists_iff (lines : ℕ) (w : ℝ) :
-    (model lines w).Persists ↔ w ≤ (lines : ℝ) * Real.pi :=
-  StationaryNecessity.persists_iff _ (by simp [model]) PMSubstrate.ClockScale.recordTick.positive
+    PersistenceMechanics.StationaryNecessity.Persists (model lines w) ↔ w ≤ (lines : ℝ) * Real.pi :=
+  StationaryNecessity.persists_iff _ (by show (0 : ℝ) ≤ ((0 : ℕ) : ℝ) * _; simp)
+    PMSubstrate.ClockScale.recordTick.positive
 
 /-- **The reference background persists**: one line, no demand (a zero mode). -/
-theorem reference_persists : (model 1 0).Persists :=
+theorem reference_persists : PersistenceMechanics.StationaryNecessity.Persists (model 1 0) :=
   (persists_iff 1 0).mpr (by positivity)
 
 /-- A cell that serves `w` per tick on `n` lines persists when `w <= n pi`. -/
-theorem service_persists (n : ℕ) (w : ℝ) (h : w ≤ (n : ℝ) * Real.pi) : (model n w).Persists :=
+theorem service_persists (n : ℕ) (w : ℝ) (h : w ≤ (n : ℝ) * Real.pi) : PersistenceMechanics.StationaryNecessity.Persists (model n w) :=
   (persists_iff n w).mpr h
 
 /-- A persisting cell has Capacity and Toll (`StationaryNecessity.two_necessary`). -/
-theorem two_pillars (n : ℕ) (w : ℝ) (hp : (model n w).Persists) :
+theorem two_pillars (n : ℕ) (w : ℝ) (hp : PersistenceMechanics.StationaryNecessity.Persists (model n w)) :
     StationaryNecessity.Capacity (model n w) ∧ StationaryNecessity.Toll (model n w) :=
   StationaryNecessity.two_necessary _ hp
 

@@ -99,8 +99,8 @@ theorem balanced_aggregate_share (tgt : Fin 16 → Grid) (hb : Balanced tgt) (o 
 
 /-- **The vacuum cell serves the balanced workload and persists** on its sixteen lines. -/
 theorem vacuum_cell_serves (tgt : Fin 16 → Grid) (hb : Balanced tgt) (o : Grid) :
-    (PMAction.Execution.VacuumCell.model 16
-      ((∑ k : Fin PMSubstrate.E8Values.Delta, executed tgt (gridTick^[k.val] o))/43)).Persists := by
+    PersistenceMechanics.StationaryNecessity.Persists (PMAction.Execution.VacuumCell.model 16
+      ((∑ k : Fin PMSubstrate.E8Values.Delta, executed tgt (gridTick^[k.val] o))/43)) := by
   rw [balanced_payload_mean tgt hb o]
   apply PMAction.Execution.VacuumCell.service_persists
   have h1 : PMConstants.overhead ≤ 1 := by norm_num [PMConstants.overhead]
