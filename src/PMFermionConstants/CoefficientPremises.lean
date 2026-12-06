@@ -78,7 +78,7 @@ def premisesOf : Kind → List Premise
       "MassHop.distinct_levels, ladder_admissible, ladder_least, declared_tier_sets; order from ladder_order and BranchPricing.least_cost"⟩,
     ⟨"LocalizationByBoundary", model, "Localization"⟩,
     ⟨"ConfigurationImpliesExistence (unit subsumed)", definition,
-      "PM-1-Arch/paper/6_system2_impedance.tex Toll: a transition preserves the defect when its configuration returns to the reference (PersistencePremises.state_identity_card); Economy: coordinates suffice (RegulatoryLabels)"⟩]
+      "PM-1-Arch/paper/6_system2_impedance.tex Toll: a transition preserves the defect when its configuration returns to the reference (PersistenceMechanics.StateIdentity.validReturns, involution_orbit_card); Economy: coordinates suffice (RegulatoryLabels)"⟩]
  | .colourMultiplier =>
    [⟨"ColourConfigurationIdentification (count = configDim - 2, plus 2 if owned boundary)", definition,
       "configDim = (D - q) + 2 with the +2 the two boundary-point coordinates (PMSubstrate.DerivedParameters.configDim, boundary_sphere); no owned boundary, no +2"⟩,

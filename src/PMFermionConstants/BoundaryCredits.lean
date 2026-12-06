@@ -123,7 +123,7 @@ theorem colour_credit {attach : Reference → Coordinate} {required : ℕ → Fi
 /-- **Which records hold their interaction direction.** An owned boundary requires its two
 references on configuration coordinates from tier one on (`shared_requirements`): the record
 regulates them, so its interaction direction is a held datum and Toll's valid returns keep it
-fixed (only the orientation reversal is invisible, `PersistencePremises.state_identity_card`).
+fixed (only the orientation reversal is invisible, `PersistenceMechanics.StateIdentity.involution_orbit_card`).
 A record without an owned boundary (colour) requires no reference at any tier: nothing it holds
 reads the direction, so every interaction direction is a valid return
 (`MassHop.colour_carried_term`). -/

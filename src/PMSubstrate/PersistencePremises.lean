@@ -4,14 +4,15 @@ import PMSubstrate.Channels
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic
+import PersistenceMechanics.StateIdentity
 
 /-!
 # Remaining premises as persistence statements
 
-* **State identity** (`state_identity_card`). A transition preserves the defect when its internal
-  configuration returns to the reference up to the defect's own invisible symmetry, the reversal of
-  its boundary orientation (`Orientation.two_orientations`). Those configurations are the orbit of
-  the reference under that involution: exactly two. Toll's valid count `2` and its `1/(32³·5)`
+* **State identity** (`PersistenceMechanics.StateIdentity`). A transition preserves the defect when
+  its internal configuration returns to the reference up to what the defect does not hold; for a
+  boundary defect that is the reversal of its boundary orientation (`Orientation.two_orientations`),
+  one involution, so exactly two (`involution_orbit_card`). Toll's valid count `2` and its `1/(32³·5)`
   are this orbit in the internal configuration space.
 * **Causal cone** (`causal_cone_card`). In one spatial direction at speed one, the events reachable
   from an origin within one cycle, `{(t, x) : t < Δ, |x| ≤ t}`, number exactly `Δ²`. This is
@@ -30,12 +31,6 @@ open Finset
 
 /-! ## State identity -/
 
-/-- The configurations indistinguishable from `r` under an involutive symmetry `ι` with no fixed
-point at `r` are exactly two. -/
-theorem state_identity_card {C : Type*} [DecidableEq C] (ι : C → C) (r : C) (hr : ι r ≠ r) :
-    ({r, ι r} : Finset C).card = 2 := by
-  rw [card_pair hr.symm]
-
 /-- The internal configuration space of a vertex: three legs and an interaction direction.
 Reversing the boundary orientation flips the lowest bit of the third leg. -/
 def flipOrientation (c : Fin 32 × Fin 32 × Fin 32 × Fin 5) : Fin 32 × Fin 32 × Fin 32 × Fin 5 :=
@@ -45,7 +40,7 @@ def flipOrientation (c : Fin 32 × Fin 32 × Fin 32 × Fin 5) : Fin 32 × Fin 32
 theorem toll_identity :
     ({(0, 0, 0, 0), flipOrientation (0, 0, 0, 0)} : Finset (Fin 32 × Fin 32 × Fin 32 × Fin 5)).card = 2 ∧
       Fintype.card (Fin 32 × Fin 32 × Fin 32 × Fin 5) = 32 ^ 3 * 5 := by
-  exact ⟨state_identity_card _ _ (by decide), by simp⟩
+  exact ⟨PersistenceMechanics.StateIdentity.involution_orbit_card _ _ (by decide), by simp⟩
 
 /-! ## Causal cone -/
 

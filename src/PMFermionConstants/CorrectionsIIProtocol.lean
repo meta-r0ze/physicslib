@@ -49,7 +49,7 @@ theorem merged_saving_nonnegative {T U : Type*} [DecidableEq U]
  exact mul_nonneg hp (sub_nonneg.2 hr)
 
 theorem orientation_identity : ({false,!false} : Finset Bool).card=2 :=
- PersistencePremises.state_identity_card not false (by decide +kernel)
+ PersistenceMechanics.StateIdentity.involution_orbit_card not false (by decide +kernel)
 
 theorem identity_readouts :
  (fun _ : Bool => ()) (!false)=(fun _ : Bool => ()) false ∧

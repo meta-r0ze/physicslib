@@ -5,6 +5,7 @@ import PMKAutomaton.SilentFrame
 import PMSubstrate.PersistencePremises
 import PersistenceMechanics.ReversibleEncoding
 import PersistenceMechanics.ReturnCoordination
+import PersistenceMechanics.StateIdentity
 import PMElementaryParticles.Catalogue
 
 /-!
@@ -285,9 +286,11 @@ def returnCandidates : Finset (Fin 32 × Fin 32 × Fin 32 × Fin 5) :=
   (Finset.univ : Finset (Fin 2 × Fin 5)).image fun p =>
     ((0 : Fin 32), (0 : Fin 32), (⟨p.1.val, by have := p.1.isLt; omega⟩ : Fin 32), p.2)
 
-/-- **One rule for the carried hold count.** [Reading of PM-1 Toll with state identity
-(`PersistencePremises.state_identity_card`)] A valid return is a configuration that agrees with
-the reference on every datum the record holds; the carried area is held once per valid return.
+/-- **One rule for the carried hold count.** State identity
+(`PersistenceMechanics.StateIdentity.validReturns`): a valid return agrees with the reference on
+every reading the record holds; the carried area is held once per valid return.
+[Reading: what a record holds is what one of its persisting components re-establishes every
+refresh.]
 * tau holds its direction (its owned boundary requires references on configuration coordinates,
   `BoundaryCredits.shared_requirements`) but not its boundary orientation: 2 = chi.
 * b holds no reference (`BoundaryCredits.colour_requires_nothing`) and no branch closes
@@ -297,9 +300,11 @@ the reference on every datum the record holds; the carried area is held once per
   the exact configuration every tick, so c holds the direction too: 1.
 [Reading: a closing branch is a held reading of the whole configuration.] -/
 theorem held_return_counts :
-    (returnCandidates.filter fun c => (c.2.2.1.val / 2, c.2.2.2) = (0, 0)).card = 2 ∧
-    (returnCandidates.filter fun c => c.2.2.1 = 0).card = 5 ∧
-    (returnCandidates.filter fun c => c = (0, 0, 0, 0)).card = 1 ∧
+    (PersistenceMechanics.StateIdentity.validReturns (fun c => (c.2.2.1.val / 2, c.2.2.2))
+      returnCandidates (0, 0, 0, 0)).card = 2 ∧
+    (PersistenceMechanics.StateIdentity.validReturns (fun c => c.2.2.1)
+      returnCandidates (0, 0, 0, 0)).card = 5 ∧
+    (PersistenceMechanics.StateIdentity.validReturns id returnCandidates (0, 0, 0, 0)).card = 1 ∧
     PMSubstrate.PersistencePremises.flipOrientation (0, 0, 0, 0) ∈ returnCandidates := by
   decide
 
