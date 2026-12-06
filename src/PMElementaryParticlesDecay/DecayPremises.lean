@@ -20,7 +20,7 @@ or the factor is dropped. The `model` premises form the decay work list (`workLi
 | threshold | Margin | nearest cheaper final derived; all-final threshold open |
 | charged-current only | Governor | named premise (`SectorStability.ChargedCurrentOnly`) |
 | lepton number | Map | label filter; vertex conservation open |
-| radiative (QED) factor | Toll | supplied Standard Model series |
+| radiative (QED) factor | Toll | one loop in `MuonDecay` (integrand from the substrate, integral cited and checked); higher orders supplied |
 | running coupling at the parent mass | Map | supplied law; its coefficient may follow from `PMAction.RunningCoefficients` |
 | W propagator | C (link) | supplied Standard Model factor |
 | tau hadronic channel | B (colour) | parton count from E8; strong dressing supplied |
@@ -75,8 +75,12 @@ def premisesOf : Factor → List Premise
  | .leptonNumber =>
    [⟨"joint Q/B/L conservation at each vertex", model, "WalkCharge.wall_charge_iff; CatalogueSelection (EP TODO)"⟩]
  | .radiative =>
-   [⟨"one-loop factor 1 - (alpha/2 pi)(pi^2 - 25/4) and the higher Delta q terms", model,
-      "Kinoshita-Sirlin; van Ritbergen-Stuart hep-ph/9904240 (Standard Model, supplied; retired MuonQEDLoops). Reduced to the fixed-q^2 heavy-to-light function F1: int_0^1 F1 = pi^2 - 25/4 (tools/radiative_factorization_check.py); F1 still to derive (TODO)"⟩]
+   [⟨"one-loop integral int_0^1 F1 = pi^2 - 25/4 of the substrate's leading one-loop integrand", mathematics,
+      "Jezabek-Kuhn hep-ph/9707321 eq. 1.66 (evaluation of a defined integral); F1(y) rebuilt from the vertex, self-energy and real-photon integrands to 5e-4 (tools/radiative_f1_from_integrands.py); int F1 to 30 digits (tools/radiative_factorization_check.py); Lean proof open (TODO c)"⟩,
+    ⟨"the substrate's one-loop integrand is the continuum's", model,
+      "bulk derived: SpinorVertex.ward_gap, propagator_ward; LeadingLog.leading_log; FiniteKernel.shell_finite (gap 4 (a mu)^2 ln(M/mu)). Open: continuum tail and the outer zone a^2|k|^2 > 6 (no doublers)"⟩,
+    ⟨"terms beyond one loop: alpha running to the muon mass, two-loop 6.743 (alpha/pi)^2, W propagator", model,
+      "van Ritbergen-Stuart hep-ph/9904240 (Standard Model, supplied); net about +5e-6 on the width"⟩]
  | .runningCoupling =>
    [⟨"alpha_r^-1 = alpha^-1 - (2/3 pi) ln(m/m_e)", model,
       "leptonic vacuum polarization (Standard Model, supplied); check PMAction.RunningCoefficients.bContent for one charged Dirac lepton"⟩]

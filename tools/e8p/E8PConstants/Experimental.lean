@@ -210,7 +210,7 @@ context, with `·` instead of a glyph:
 * `kaon_finite_lifetime_s`: raw muonic partial channel;
 * `kaon_muonic_partial_lifetime_s`: normalized partial channel, sharing
   comparison inputs with the scored kaon/pion width ratio;
-* `muon_lifetime_s`: the Tier Ladder muon without a radiative factor (open), so not scored. -/
+* `muon_lifetime_s`: the Tier Ladder muon at one loop; higher orders not in yet, so not scored. -/
 def scoredRef (k : Key) (r : ExpRef) : Bool :=
   match k with
   | .msOverMd | .electronYukawa | .electronClosure
