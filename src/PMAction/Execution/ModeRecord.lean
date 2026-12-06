@@ -158,4 +158,57 @@ theorem recordBooking_eq (H : Matrix ι ι ℂ) (v : ι → ℂ) (E τ : ℝ) (T
   simp only [mode_flag_const, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
   ring
 
+/-! ## The principal branch: where the flag readout tells phases apart
+
+The record reads its phase per tick through the flag of the one-tick update,
+`|1 - exp(-i x)|^2 / 4 = sin^2(x/2)` (`flag_eq_sin_sq`, with `mode_flag_value`). That readout tells
+phases apart exactly on `[0, pi]`: `principal_range` (`[0, b]` is read injectively iff `b <= pi`;
+past `pi`, `x` and `2 pi - x` give the same flag). So the tolerance of a phase record and the
+phase budget of a line are both `pi`: the range the native readout can distinguish. -/
+
+/-- The flag of a phase `x`: `|1 - exp(-i x)|^2 = 4 sin^2(x/2)`. -/
+theorem flag_eq_sin_sq (x : ℝ) :
+    Complex.normSq (1 - Complex.exp (((-x : ℝ) : ℂ) * Complex.I)) = 4 * Real.sin (x / 2) ^ 2 := by
+  rw [Complex.normSq_apply]
+  simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im,
+    Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg, Real.sin_neg]
+  have h := Real.sin_sq_eq_half_sub (x / 2)
+  rw [show 2 * (x / 2) = x by ring] at h
+  linear_combination Real.sin_sq_add_cos_sq x - 4 * h
+
+/-- **The flag readout tells phases apart exactly on `[0, pi]`.** -/
+theorem principal_range (b : ℝ) (hb : 0 ≤ b) :
+    Set.InjOn (fun x : ℝ => Real.sin (x / 2) ^ 2) (Set.Icc 0 b) ↔ b ≤ Real.pi := by
+  constructor
+  · intro hinj
+    by_contra hgt
+    push_neg at hgt
+    by_cases h2 : b ≤ 2 * Real.pi
+    · have hmem1 : b ∈ Set.Icc 0 b := ⟨hb, le_rfl⟩
+      have hmem2 : 2 * Real.pi - b ∈ Set.Icc 0 b := ⟨by linarith, by linarith⟩
+      have heq : Real.sin (b / 2) ^ 2 = Real.sin ((2 * Real.pi - b) / 2) ^ 2 := by
+        rw [show (2 * Real.pi - b) / 2 = Real.pi - b / 2 by ring, Real.sin_pi_sub]
+      have := hinj hmem1 hmem2 heq
+      linarith
+    · push_neg at h2
+      have hmem1 : (0 : ℝ) ∈ Set.Icc 0 b := ⟨le_rfl, hb⟩
+      have hmem2 : 2 * Real.pi ∈ Set.Icc 0 b := ⟨by positivity, h2.le⟩
+      have heq : Real.sin (0 / 2) ^ 2 = Real.sin (2 * Real.pi / 2) ^ 2 := by
+        rw [show 2 * Real.pi / 2 = Real.pi by ring, Real.sin_pi]; simp
+      have := hinj hmem1 hmem2 heq
+      linarith [Real.pi_pos]
+  · intro hπ x hx y hy hxy
+    have hx2 : x / 2 ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) :=
+      ⟨by linarith [hx.1, Real.pi_pos], by linarith [hx.2]⟩
+    have hy2 : y / 2 ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) :=
+      ⟨by linarith [hy.1, Real.pi_pos], by linarith [hy.2]⟩
+    have hsx : 0 ≤ Real.sin (x / 2) :=
+      Real.sin_nonneg_of_nonneg_of_le_pi (by linarith [hx.1]) (by linarith [hx.2])
+    have hsy : 0 ≤ Real.sin (y / 2) :=
+      Real.sin_nonneg_of_nonneg_of_le_pi (by linarith [hy.1]) (by linarith [hy.2])
+    have hs : Real.sin (x / 2) = Real.sin (y / 2) :=
+      (pow_left_inj₀ hsx hsy two_ne_zero).mp hxy
+    have := Real.strictMonoOn_sin.injOn hx2 hy2 hs
+    linarith
+
 end PMAction.Execution.ModeRecord

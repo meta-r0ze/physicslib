@@ -12,7 +12,7 @@ site (a pure time step, no spatial motion), read pillar by pillar.
 | --- | --- | --- |
 | Toll | one tick: the update is discrete | `tollFloor = 1` |
 | Governor | the amplitude norm; the update's factors are unitary (`Admission.direction_admitted`, `coin_admitted`), so the gain is 1 (`UnitaryPillars.feedback_governor`) | `gain = 1`, norm 1 |
-| Map | the held reference phase; drift the mode's eigenphase `theta` per tick (from the update); tolerance `pi`, the principal phase branch; the gain must cover the drift, `theta <= mapGain * pi` (`map_gain_covers`, `PillarNecessity.drift_le_gain_bound`) | `mapGain = 1`, `drift = theta`, `recordBound = pi` |
+| Map | the held reference phase; drift the mode's eigenphase `theta` per tick (from the update); tolerance `pi`, the principal phase branch (the range the flag readout tells apart, `ModeRecord.principal_range`); the gain must cover the drift, `theta <= mapGain * pi` (`map_gain_covers`, `PillarNecessity.drift_le_gain_bound`) | `mapGain = 1`, `drift = theta`, `recordBound = pi` |
 | Margin | displacement from the site in link units; the viable cell is the interior of the positions read as the record's own site (`viable_is_site_cell`, `nearest_site`) | `viable = (-1/2, 1/2)`, radius `1/2` |
 | Protocol | the two walls as a `UnitaryPillars.UnitaryProtocol`: unequal drives, coupling, locked ratio | an input `p` with `p.Coherent`; at rest `RestProtocol.actualRestProtocol` (the pair first-wall `beta = +1` / reference site 0 of `ReferenceDetuning.Hw d 0`, coupled by the hop; `rest_record_persists`); in motion `MovingRecord.movingProtocol` (coherent iff the light mass `m != 0`) |
 | Capacity | intake: the line's principal-phase budget, `pi` per tick (`AlignedRestPhase.line_phase_bound`; `pi * Delta` per refresh, KA `SectorPillarsCPG.lineIntake`); demand: the mode's eigenphase `theta` per tick, which the update advances (`ModeRecord.modeUpdate_mode`) | `intake = pi`, `demand = theta <= pi`; the reserve grows by `pi - theta` per tick |
@@ -98,8 +98,8 @@ theorem viable_is_site_cell :
   rw [h, interior_Ico]
 
 /-- **Map: the gain must cover the drift.** The record drifts by its eigenphase `theta` per tick and
-its readout tolerates `pi` (the principal phase branch: a larger accumulated phase aliases,
-KA `RootClockCalibration.phase_alias_iff`). A persisting record needs `theta <= mapGain * pi`. -/
+its readout tolerates `pi`: the flag readout tells phases apart exactly on `[0, pi]`
+(`ModeRecord.principal_range`; past `pi` a phase aliases). A persisting record needs `theta <= mapGain * pi`. -/
 theorem map_gain_covers (p : UnitaryProtocol) (θ : ℝ) (hθ : 0 < θ)
     (hp : Persists (model p θ hθ)) : θ ≤ (model p θ hθ).mapGain * Real.pi :=
   drift_le_gain_bound _ hp

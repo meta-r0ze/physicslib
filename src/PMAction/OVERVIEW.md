@@ -341,8 +341,8 @@ three nested rules), **transitions** (one execution handing off to others). Open
 | Toll | one tick per update, `tollFloor = 1` | forced (discrete update) |
 | Governor | feedback is the amplitude norm, conserved by the unitary update | derived (`nsq_phase`, `split_update_governor`) |
 | Protocol | two walls as a `UnitaryProtocol`; coupling the hop at rest (gapped branch), the light mass in motion | derived (`restProtocol_coherent`, `movingProtocol_coherent`; necessity `unitary_protocol_necessary`) |
-| Capacity | demand the eigenphase per tick (derived from the update); intake the line budget `pi` per tick | demand derived; intake a reading (KA `SectorPillarsCPG.lineIntake`) |
-| Map | reference phase held; drift `theta` per tick from the update; tolerance `pi` (principal branch, the same `pi` as Capacity's intake) | drift derived; the gain bound `theta <= mapGain * pi` derived (`map_gain_covers`, `PillarNecessity.drift_le_gain_bound`); tolerance a reading (phase aliasing beyond `pi`); `mapGain = 1` is one admissible gain |
+| Capacity | demand the eigenphase per tick (derived from the update); intake the line budget `pi` per tick | demand derived; the budget `pi` is the readout's principal range (`principal_range`; KA `SectorPillarsCPG.lineIntake`, `AlignedRestPhase.line_phase_bound`); one line per record is a reading (more demand needs more lines, `LineCount`) |
+| Map | reference phase held; drift `theta` per tick from the update; tolerance `pi` (principal branch, the same `pi` as Capacity's intake) | drift derived; the gain bound `theta <= mapGain * pi` derived (`map_gain_covers`, `PillarNecessity.drift_le_gain_bound`); tolerance `pi` derived from the readout (`ModeRecord.principal_range`: the flag `sin^2(x/2)` tells phases apart exactly on `[0, pi]`); `mapGain = 1` is one admissible gain |
 | Margin | displacement from the site; viable the interior of the positions read as the record's site | derived from the site readout (`viable_is_site_cell`); reading: the record is its site |
 
 ## Shared state/controller and register layer

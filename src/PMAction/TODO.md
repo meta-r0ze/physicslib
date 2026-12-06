@@ -116,9 +116,8 @@ Running through all three: a selection or a bound needs a positive price floor
   `EventRequirements.own_event_tolls`, so the extra readouts need a source). Then the floor and
   `tau`. Also open: the preparation selecting the occupied mode.
 
-Pillars of the record still resting on readings (OVERVIEW, "Execution"): the principal phase branch
-`pi` (Capacity's intake and Map's tolerance), and "the record is its site" (Margin). Map's drift
-and gain bound and Margin's cell are derived. Next, in order: (1) the principal branch `pi` from
-the readout (phase aliasing, KA `RootClockCalibration.phase_alias_iff`, `AlignedRestPhase.line_phase_bound`);
-(2) a composite instance with a real overhead, labels and transfer law (a hadron cone); (3) the
-calibration chain (`s`, floor, `tau`).
+Pillars of the record still resting on readings (OVERVIEW, "Execution"): "the record is its site"
+(Margin) and one line per record (Capacity). The principal branch `pi` (Capacity's budget, Map's
+tolerance) is derived from the flag readout (`ModeRecord.principal_range`); Map's drift and gain
+bound and Margin's cell are derived. Next, in order: (1) a composite instance with a real
+overhead, labels and transfer law (a hadron cone); (2) the calibration chain (`s`, floor, `tau`).
