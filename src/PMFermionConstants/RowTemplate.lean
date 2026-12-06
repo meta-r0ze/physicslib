@@ -15,8 +15,15 @@ coefficients (`Coefficients`).
 | Toll legs | Toll | tier >= 1 | `legs a/(1 - a)` (lepton `sigma + chi`, colour `D`) |
 | Margin | Margin | tier >= 1 | `margin P` |
 | holonomy | Protocol | a closing branch, owned boundary, tier >= 1 | `-pi chi` |
+| carried legs | Toll | carried | `Delta a/(1 - a)` |
 | return coordination | Protocol | carried (no closing branch) | `-D` |
 | carried suppression | Governor | carried, owned boundary | `-chi sigma Delta` |
+
+Carried legs: a carried branch has not returned, so it is an open hop at the interface and pays
+the per-leg bounce series `a/(1 - a)` (`MassInterface.per_leg_series`; the `perLeg` premises,
+including "carried load is one event"). With one branch per tick and lifetime `Delta`
+(`MassHop.third_lifetime_is_refresh`), `Delta` branches are open at once: `Delta a/(1 - a)`.
+Closing records drop their long branches and pay none.
 
 Charged leptons hold `1`, `1 + sigma Delta`, `1 + sigma Delta + chi Delta^2`
 (`Localization.isolated_provisions`). Their switches come from `MassHop.long_round_trips`
@@ -54,6 +61,7 @@ def row (sw : Switches) (P : ℝ) : ℝ :=
   P - (if 1 ≤ sw.tier then 1 else 0)
   - (if sw.ownedBoundary = true ∧ 1 ≤ sw.tier then (chi : ℝ) else 0)
   + (if 1 ≤ sw.tier then toll sw.legs causalCoupling else 0)
+  + (if sw.carried = true then toll Delta causalCoupling else 0)
   + (if 1 ≤ sw.tier then margin P else 0)
   - (if sw.closing = true ∧ sw.ownedBoundary = true ∧ 1 ≤ sw.tier then Real.pi * chi else 0)
   - (if sw.carried = true then (D : ℝ) else 0)
@@ -88,7 +96,7 @@ theorem row_mu : row muSwitches (leptonProvision 1) =
 
 theorem row_tau : row tauSwitches (leptonProvision 2) =
     (chi : ℝ) * Delta ^ 2 - (sigma : ℝ) * Delta - chi - D + toll (sigma + chi) causalCoupling +
-      margin (1 + (sigma : ℝ) * Delta + chi * Delta ^ 2) := by
+      toll Delta causalCoupling + margin (1 + (sigma : ℝ) * Delta + chi * Delta ^ 2) := by
   simp only [row, tauSwitches, leptonProvision]
   norm_num [chi_eq, sigma_eq, Delta_eq, D_eq]
   ring
@@ -142,7 +150,8 @@ theorem row_s : row sSwitches ((D : ℝ) * Delta) =
   norm_num
 
 theorem row_b : row bSwitches ((sigma : ℝ) * Delta ^ 2) =
-    (sigma : ℝ) * Delta ^ 2 - 1 - D + toll D causalCoupling + margin ((sigma : ℝ) * Delta ^ 2) := by
+    (sigma : ℝ) * Delta ^ 2 - 1 - D + toll D causalCoupling + toll Delta causalCoupling +
+      margin ((sigma : ℝ) * Delta ^ 2) := by
   simp only [row, bSwitches]
   norm_num
   ring
@@ -165,7 +174,7 @@ at tick 42, or one closing plus three at the refresh) saves 3 per packet, not 4.
 def cSwitches : Switches := ⟨2, true, true, false, D⟩
 
 theorem row_c : row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) =
-    (Delta : ℝ) ^ 2 + D * Delta - 1 - D + toll D causalCoupling +
+    (Delta : ℝ) ^ 2 + D * Delta - 1 - D + toll D causalCoupling + toll Delta causalCoupling +
       margin ((Delta : ℝ) ^ 2 + D * Delta) := by
   simp only [row, cSwitches]
   norm_num
@@ -208,7 +217,7 @@ def leptonRowValue : LeptonRow → ℝ
 def rowBounds : LeptonRow → ℚ × ℚ
   | .e => (1, 1)
   | .mu => (206.76827223, 206.76827224)
-  | .tau => (3477.05145699, 3477.05145700)
+  | .tau => (3477.36754979, 3477.36754981)
 
 theorem row_bounds (r : LeptonRow) :
     ((rowBounds r).1 : ℝ) ≤ leptonRowValue r ∧ leptonRowValue r ≤ ((rowBounds r).2 : ℝ) := by
@@ -222,11 +231,12 @@ theorem row_bounds (r : LeptonRow) :
     norm_num [margin_exact, toll_formula, sigma_eq, chi_eq, Delta_eq] at *
     constructor <;> linarith [ht.1, ht.2, hp.1, hp.2]
   · have ht := toll_cert 7
-    norm_num [toll_formula] at ht
+    have hc := toll_cert 43
+    norm_num [toll_formula] at ht hc
     simp only [leptonRowValue, rowBounds]
     rw [row_tau]
     norm_num [margin_exact, toll_formula, sigma_eq, chi_eq, Delta_eq, D_eq] at *
-    constructor <;> linarith [ht.1, ht.2]
+    constructor <;> linarith [ht.1, ht.2, hc.1, hc.2]
 
 /-- The muon row (canonical muon mass, electron units). -/
 def muon : ℝ := leptonRowValue .mu
@@ -238,43 +248,46 @@ theorem muon_value : (206.7682722 : ℝ) < muon ∧ muon < 206.7682723 := by
   norm_num [rowBounds] at h
   exact ⟨by unfold muon; linarith [h.1], by unfold muon; linarith [h.2]⟩
 
-theorem tau_value : (3477.05 : ℝ) < tau ∧ tau < 3477.06 := by
+theorem tau_value : (3477.36 : ℝ) < tau ∧ tau < 3477.37 := by
   have h := row_bounds .tau
   norm_num [rowBounds] at h
   exact ⟨by unfold tau; linarith [h.1], by unfold tau; linarith [h.2]⟩
 
-/-- **b over s.** The down-family ratio at one scale: 54.026 (data: mb/ms = 53.93(12),
+/-- **b over s.** The down-family ratio at one scale: 54.028 (data: mb/ms = 53.93(12),
 FNAL/MILC/TUMQCD 2018). -/
 theorem b_over_s :
-    (54.025 : ℝ) * row sSwitches ((D : ℝ) * Delta) < row bSwitches ((sigma : ℝ) * Delta ^ 2) ∧
-      row bSwitches ((sigma : ℝ) * Delta ^ 2) < 54.027 * row sSwitches ((D : ℝ) * Delta) := by
+    (54.027 : ℝ) * row sSwitches ((D : ℝ) * Delta) < row bSwitches ((sigma : ℝ) * Delta ^ 2) ∧
+      row bSwitches ((sigma : ℝ) * Delta ^ 2) < 54.029 * row sSwitches ((D : ℝ) * Delta) := by
   have ht := toll_cert 4
-  norm_num [toll_formula] at ht
+  have hc := toll_cert 43
+  norm_num [toll_formula] at ht hc
   rw [row_s, row_b]
   norm_num [margin_exact, toll_formula, sigma_eq, Delta_eq, D_eq] at *
-  constructor <;> linarith [ht.1, ht.2]
+  constructor <;> linarith [ht.1, ht.2, hc.1, hc.2]
 
-/-- **c over s.** 11.7876 (data: mc/ms = 11.766(30) FLAG 2024, 11.784(22) FNAL/MILC/TUMQCD). -/
+/-- **c over s.** 11.7895 (data: mc/ms = 11.766(30) FLAG 2024, 11.784(22) FNAL/MILC/TUMQCD). -/
 theorem c_over_s :
-    (11.787 : ℝ) * row sSwitches ((D : ℝ) * Delta) < row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) ∧
-      row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) < 11.789 * row sSwitches ((D : ℝ) * Delta) := by
+    (11.789 : ℝ) * row sSwitches ((D : ℝ) * Delta) < row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) ∧
+      row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) < 11.790 * row sSwitches ((D : ℝ) * Delta) := by
   have ht := toll_cert 4
-  norm_num [toll_formula] at ht
+  have hc := toll_cert 43
+  norm_num [toll_formula] at ht hc
   rw [row_s, row_c]
   norm_num [margin_exact, toll_formula, Delta_eq, D_eq] at *
-  constructor <;> linarith [ht.1, ht.2]
+  constructor <;> linarith [ht.1, ht.2, hc.1, hc.2]
 
-/-- **b over c.** 4.5833 (data: mb/mc = 4.577(8) FNAL/MILC/TUMQCD, 4.586(12) HPQCD). -/
+/-- **b over c.** 4.5827 (data: mb/mc = 4.577(8) FNAL/MILC/TUMQCD, 4.586(12) HPQCD). -/
 theorem b_over_c :
-    (4.583 : ℝ) * row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) <
+    (4.582 : ℝ) * row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) <
         row bSwitches ((sigma : ℝ) * Delta ^ 2) ∧
       row bSwitches ((sigma : ℝ) * Delta ^ 2) <
-        4.584 * row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) := by
+        4.583 * row cSwitches ((Delta : ℝ) ^ 2 + D * Delta) := by
   have ht := toll_cert 4
-  norm_num [toll_formula] at ht
+  have hc := toll_cert 43
+  norm_num [toll_formula] at ht hc
   rw [row_c, row_b]
   norm_num [margin_exact, toll_formula, sigma_eq, Delta_eq, D_eq] at *
-  constructor <;> linarith [ht.1, ht.2]
+  constructor <;> linarith [ht.1, ht.2, hc.1, hc.2]
 
 /-! ## Colour exports: rows and their scale-free ratios -/
 
@@ -292,24 +305,25 @@ theorem strangeRow_pos : 0 < strangeRow := by
 
 theorem charmRow_pos : 0 < charmRow := by
   have ht := toll_cert 4
-  norm_num [toll_formula] at ht
+  have hc := toll_cert 43
+  norm_num [toll_formula] at ht hc
   unfold charmRow
   rw [row_c]
   norm_num [margin_exact, toll_formula, Delta_eq, D_eq] at *
-  linarith [ht.1]
+  linarith [ht.1, hc.1]
 
 /-- mb/ms, mc/ms, mb/mc: the only colour readings that persist (`ReadoutScale`). -/
 def bOverS : ℝ := bottomRow / strangeRow
 def cOverS : ℝ := charmRow / strangeRow
 def bOverC : ℝ := bottomRow / charmRow
 
-theorem bOverS_value : (54.025 : ℝ) < bOverS ∧ bOverS < 54.027 :=
+theorem bOverS_value : (54.027 : ℝ) < bOverS ∧ bOverS < 54.029 :=
   ⟨(lt_div_iff₀ strangeRow_pos).2 b_over_s.1, (div_lt_iff₀ strangeRow_pos).2 b_over_s.2⟩
 
-theorem cOverS_value : (11.787 : ℝ) < cOverS ∧ cOverS < 11.789 :=
+theorem cOverS_value : (11.789 : ℝ) < cOverS ∧ cOverS < 11.790 :=
   ⟨(lt_div_iff₀ strangeRow_pos).2 c_over_s.1, (div_lt_iff₀ strangeRow_pos).2 c_over_s.2⟩
 
-theorem bOverC_value : (4.583 : ℝ) < bOverC ∧ bOverC < 4.584 :=
+theorem bOverC_value : (4.582 : ℝ) < bOverC ∧ bOverC < 4.583 :=
   ⟨(lt_div_iff₀ charmRow_pos).2 b_over_c.1, (div_lt_iff₀ charmRow_pos).2 b_over_c.2⟩
 
 end PMFermionConstants.RowTemplate

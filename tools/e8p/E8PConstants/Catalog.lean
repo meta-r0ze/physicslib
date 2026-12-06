@@ -204,10 +204,10 @@ def bounds : Key → Rat × Rat
   | .pmnsE31 => (0.2352, 0.2353)
   | .pmnsE32 => (0.3488, 0.349)
   | .pmnsE33 => (0.4158, 0.416)
-  | .tauRatio => (3477.05, 3477.06)
-  | .bOverS => (54.025, 54.027)
-  | .cOverS => (11.787, 11.789)
-  | .bOverC => (4.583, 4.584)
+  | .tauRatio => (3477.36, 3477.37)
+  | .bOverS => (54.027, 54.029)
+  | .cOverS => (11.789, 11.790)
+  | .bOverC => (4.582, 4.583)
   | .protonRadius => (0.8412356, 0.8412357)
   | .pion0MeV => (134.977014, 134.977015)
   | .kaon0MeV => (497.612411, 497.612412)
@@ -544,7 +544,7 @@ def Key.formula : Key → String
   | .pmnsE31 => "|U_{taue}|^2"
   | .pmnsE32 => "|U_{taumu}|^2"
   | .pmnsE33 => "|U_{tautau}|^2"
-  | .tauRatio => "\\chi\\Delta^2-\\sigma\\Delta-\\chi-D+\\frac{\\alpha(\\chi+\\sigma)}{1-\\alpha}+M"
+  | .tauRatio => "\\chi\\Delta^2-\\sigma\\Delta-\\chi-D+\\frac{\\alpha(\\chi+\\sigma+\\Delta)}{1-\\alpha}+M"
   | .bOverS => "\\frac{\\sigma\\Delta^2-1-D+L+M}{D\\Delta-1+L+M}"
   | .cOverS => "\\frac{\\Delta^2+D\\Delta-1-D+L+M}{D\\Delta-1+L+M}"
   | .bOverC => "\\frac{\\sigma\\Delta^2-1-D+L+M}{\\Delta^2+D\\Delta-1-D+L+M}"
@@ -651,7 +651,7 @@ def Key.caveat : Key → String
   | .clusteringLate => "late-universe value; the CMB reference shows the S8 tension and is not scored"
   | .vud => "undressed; compare vud_dressed"
   | .muonRatio => "canonical row (RowTemplate); about -2.3σ against CODATA"
-  | .tauRatio => "canonical row (RowTemplate); about -1.8σ, residual open (FC TODO); not fitted"
+  | .tauRatio => "canonical row (RowTemplate), carried legs included"
   | .bOverS | .cOverS | .bOverC => "colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)"
   | .fKMeV => "FLAG 2024 lattice ~3.8σ low; assigned fK formula"
   | .fPiMeV => "FLAG 2024 lattice agrees"

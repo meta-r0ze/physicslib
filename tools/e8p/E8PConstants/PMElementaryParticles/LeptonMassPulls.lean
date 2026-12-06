@@ -12,8 +12,8 @@ live here. No measured number enters a theorem statement used by the derivation.
 
 ## Residuals
 
-The canonical rows (`PMFermionConstants.Values`) read muon about -2.3 sigma and tau about
--1.8 sigma against CODATA 2022 / PDG 2024. Open items: FC TODO (tau residual).
+The canonical rows (`PMFermionConstants.Values`) read muon about -2.3 sigma and tau within
+0.1 sigma against CODATA 2022 / PDG 2024 (carried legs, `RowTemplate`).
 -/
 
 noncomputable section
@@ -29,14 +29,14 @@ theorem muon_tension : -2.3 < (PMFermionConstants.Values.muon - 206.7682827) / 0
   · rw [lt_div_iff₀ (by norm_num)]; linarith
   · rw [div_lt_iff₀ (by norm_num)]; linarith
 
-theorem tau_tension : -1.79 < (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 ∧
-    (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 < -1.73 := by
+theorem tau_tension : -0.03 < (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 ∧
+    (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 < 0.03 := by
   have h := PMFermionConstants.Values.tau_value
   have hme : me = (0.51099895069 : ℝ) := by unfold me PMSubstrate.SIUnits.electronMassMeV; norm_num
   rw [hme]
-  have hlo : (3477.05 : ℝ) * 0.51099895069 < PMFermionConstants.Values.tau * 0.51099895069 := by
+  have hlo : (3477.36 : ℝ) * 0.51099895069 < PMFermionConstants.Values.tau * 0.51099895069 := by
     nlinarith [h.1]
-  have hhi : PMFermionConstants.Values.tau * 0.51099895069 < (3477.06 : ℝ) * 0.51099895069 := by
+  have hhi : PMFermionConstants.Values.tau * 0.51099895069 < (3477.37 : ℝ) * 0.51099895069 := by
     nlinarith [h.2]
   constructor
   · rw [lt_div_iff₀ (by norm_num)]; norm_num at hlo ⊢; linarith
