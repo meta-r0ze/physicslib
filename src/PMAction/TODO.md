@@ -89,7 +89,8 @@ Plan:
    uses the same Capacity reading. The rest Hamiltonian's wall facts and the split-update Governor
    live in `RestProtocol`. New here: the `AdmittedExecution` interface (trace equal to the
    reading), the instance, Margin (`nearest_site`), and motion (`WallDrives`, `MovingRecord`: opposite
-   chiral drives, exchange the light mass `delta^2 / y`). Protocol is a slot in
+   chiral drives, exchange the light mass `m`, a singular value of
+   `ReferenceWallFactorization`'s light block). Protocol is a slot in
    `PillarNecessity.Model E P` (`ProtocolReading`); a unitary execution uses
    `UnitaryPillars.UnitaryProtocol` (coherent forces `J != 0`); the moving record is one
    (`MovingRecord.movingProtocol`, coherent iff `m != 0`). Rest: `RestProtocol` (scalar pair inside

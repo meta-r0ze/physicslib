@@ -8,7 +8,10 @@ import PersistenceMechanics.UnitaryPillars
 The record's two light components are wall 1's `Gamma = +1` mode and wall 2's `Gamma = -1` mode
 (`WallDrives.rest_zero_modes`). In motion they are driven oppositely, `+-epsilon` with
 `epsilon = <u, K u>` (`WallDrives.opposite_drives`, `partner_chirality`); the walls are joined only by
-the light mass `m` (one flavour: `delta^2 / y`, `WallSeesaw.effective_light_block`, `light_heavy`).
+the light mass `m`: a singular value of the light block. With the reference wall undetuned
+(`ReferenceDetuning`, `delta_R = 0`) the equal-detuning seesaw `delta^2 / y`
+(`WallSeesaw.effective_light_block`) is absent and the light block is
+`M = D_R (delta_O + cyc kappa_O)` (`ReferenceWallFactorization.reference_wall_factorization`).
 So the record is the two-component unitary generator `[[epsilon, m], [m, -epsilon]]`
 (`UnitaryPillars.generator`).
 
@@ -24,8 +27,8 @@ So the record is the two-component unitary generator `[[epsilon, m], [m, -epsilo
   Protocol reading of `PillarNecessity.Model E UnitaryProtocol`.
 
 So motion forces Protocol on top of any rest detuning difference: the chiral kinetic terms are
-opposite on the two walls, and the coupling that keeps them together is the light mass
-`delta^2 / y`. This complements `RestProtocol` (rest, unequal detuning, exchange the hop).
+opposite on the two walls, and the coupling that keeps them together is the light mass `m`.
+On the light block at rest both drives are `0`: Protocol is forced by motion, not at rest. This complements `RestProtocol` (rest, unequal detuning, exchange the hop).
 -/
 
 noncomputable section
