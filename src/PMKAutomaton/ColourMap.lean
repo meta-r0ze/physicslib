@@ -31,12 +31,12 @@ open Matrix
 open scoped Kronecker
 open PersistenceMechanics
 
-variable {E : Type*} [NormedAddCommGroup E]
+variable {E : Type*} [NormedAddCommGroup E] {P : Type*} [PillarNecessity.ProtocolReading P]
 
 /-- A candidate's admitted record model and reference-relative repair channel.
 The interface does not assert that a gauge fluctuation realizes this model. -/
-structure ReferenceRecord (E Signal : Type*) [NormedAddCommGroup E] where
- model : SectorPillars.Candidate → PillarNecessity.Model E
+structure ReferenceRecord (E Signal P : Type*) [NormedAddCommGroup E] where
+ model : SectorPillars.Candidate → PillarNecessity.Model E P
  readout : SectorPillars.Candidate → ℕ → Signal
  referenceSignal : Signal
  correction : Signal → ℝ
@@ -46,16 +46,16 @@ structure ReferenceRecord (E Signal : Type*) [NormedAddCommGroup E] where
 
 /-- Physical Map is positive corrective gain in the admitted drifting record,
 separate from SectorPillars.Map's gauge-label screen. -/
-def PhysicalMap {Signal : Type*} (r : ReferenceRecord E Signal)
+def PhysicalMap {Signal : Type*} (r : ReferenceRecord E Signal P)
     (p : SectorPillars.Candidate) : Prop := PillarNecessity.Map (r.model p)
 
-theorem physical_map_necessary {Signal : Type*} (r : ReferenceRecord E Signal)
+theorem physical_map_necessary {Signal : Type*} (r : ReferenceRecord E Signal P)
     (p : SectorPillars.Candidate) (hp : PillarNecessity.Persists (r.model p)) :
     PhysicalMap r p := PillarNecessity.map_necessary _ hp
 
 /-- A genuinely drifting record with no correction signal cannot persist.
 Applying this to colour requires the missing admitted record evolution. -/
-theorem no_signal_not_persistent {Signal : Type*} (r : ReferenceRecord E Signal)
+theorem no_signal_not_persistent {Signal : Type*} (r : ReferenceRecord E Signal P)
     (p : SectorPillars.Candidate)
     (hs : ∀ t, r.readout p t = r.referenceSignal) :
     ¬ PillarNecessity.Persists (r.model p) := by

@@ -1,4 +1,5 @@
 import PMAction.AdmittedExecution
+import PersistenceMechanics.UnitaryPillars
 import PMSubstrate.OccupancyCost
 
 /-!
@@ -13,28 +14,18 @@ site (a pure time step, no spatial motion), read pillar by pillar.
 | Governor | the amplitude norm; the update's factors are unitary (`Admission.direction_admitted`, `coin_admitted`), so the gain is 1 (`UnitaryPillars.feedback_governor`) | `gain = 1`, norm 1 |
 | Map | the held reference phase; drift the mode's eigenphase `theta` per tick; restored every tick (TierPersistence) | `mapGain = 1`, `drift = theta` |
 | Margin | displacement from the site in link units; a displacement under half a link returns to the same site (`nearest_site`) | `viable = (-1/2, 1/2)`, radius `1/2` |
-| Protocol | the two walls: exchange and per-tick drives | `WallInputs`; on the actual rest Hamiltonian (reference detuning: drives `d` and `0`, exchange the inter-wall hop) KA `SectorPillarsCPG.nonzero_energy_both_walls`, `nonzero_mode_locked`, `remove_hop_breaks_relative` |
+| Protocol | the two walls as a `UnitaryPillars.UnitaryProtocol`: unequal drives, coupling, locked ratio | an input `p` with `p.Coherent`; in motion `MovingRecord.movingProtocol` (coherent iff the light mass `m != 0`); on the rest Hamiltonian (reference detuning: drives `d` and `0`, coupling the inter-wall hop) KA `SectorPillarsCPG.nonzero_energy_both_walls`, `nonzero_mode_locked`, `remove_hop_breaks_relative` |
 | Capacity | intake: the line's principal-phase budget, `pi` per tick (`AlignedRestPhase.line_phase_bound`; `pi * Delta` per refresh, KA `SectorPillarsCPG.lineIntake`); demand: the mode's eigenphase `theta` per tick, which the update advances (`mode_phase_advance`) | `intake = pi`, `demand = theta <= pi`; the reserve grows by `pi - theta` per tick |
 
-The two walls start at their stationary difference `(driveA - driveB) / (2 exchange)` and keep it;
-their sum advances by `driveA + driveB` per tick. The substrate state here is the tick count; the
-packet and the wall amplitudes enter through the readings. With the wall input supplied, the
-record persists (`restExecution_persists`), so it has all six pillars
-(`AdmittedExecution.six_pillars`).
+The substrate state here is the tick count; the packet and the wall amplitudes enter through the
+readings. Given a coherent unitary wall Protocol, the record persists (`restExecution_persists`), so
+it has all six pillars (`AdmittedExecution.six_pillars`); Protocol there is the coupling `J != 0`.
 -/
 
 noncomputable section
 namespace PMAction.RestExecution
 open Matrix PersistenceMechanics PersistenceMechanics.PillarNecessity PMSubstrate.E8Values
-
-/-- What the walls supply (Protocol). Open: PMAction TODO, wall and wire inputs. -/
-structure WallInputs where
-  exchange : ℝ
-  exchange_pos : 0 < exchange
-  exchange_le_half : exchange ≤ 1 / 2
-  driveA : ℝ
-  driveB : ℝ
-  different : driveB < driveA
+open PersistenceMechanics.UnitaryPillars (UnitaryProtocol)
 
 /-- **The update supplies its mode's phase.** If one tick multiplies the occupied mode by
 `exp(-i theta)`, then `t` ticks multiply it by `exp(-i theta t)`: the intake per tick is the
@@ -61,23 +52,13 @@ theorem nearest_site {δ : ℝ} (h : |δ| < 1 / 2) : round δ = 0 := by
   rw [round_eq, Int.floor_eq_zero_iff, Set.mem_Ico]
   constructor <;> linarith
 
-/-- The walls' stationary difference. -/
-def gap (w : WallInputs) : ℝ := (w.driveA - w.driveB) / (2 * w.exchange)
-
-theorem gap_pos (w : WallInputs) : 0 < gap w := by
-  unfold gap
-  have := w.exchange_pos
-  have := w.different
-  apply div_pos <;> linarith
-
 /-- The reading at tick `t`. -/
-def trace (w : WallInputs) (θ : ℝ) (t : ℕ) : State ℝ :=
-  ⟨(t : ℝ) * (Real.pi - θ), 0, θ, ((t : ℝ) * (w.driveA + w.driveB) + gap w) / 2,
-    ((t : ℝ) * (w.driveA + w.driveB) - gap w) / 2, 1⟩
+def trace (θ : ℝ) (t : ℕ) : State ℝ :=
+  ⟨(t : ℝ) * (Real.pi - θ), 0, θ, 1⟩
 
 /-- The read model of the record at rest. -/
-def model (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) : Model ℝ where
-  trace := trace w θ
+def model (p : UnitaryProtocol) (θ : ℝ) (hθ : 0 < θ) : Model ℝ UnitaryProtocol where
+  trace := trace θ
   intake := Real.pi
   demand := θ
   intake_nonneg := Real.pi_pos.le
@@ -95,27 +76,7 @@ def model (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) : Model ℝ where
   drift := θ
   drift_pos := hθ
   record_step := by intro t; simp [trace]
-  exchange := w.exchange
-  coherenceBound := gap w
-  exchange_nonneg := w.exchange_pos.le
-  exchange_le_half := w.exchange_le_half
-  driveA := w.driveA
-  driveB := w.driveB
-  different_drives := w.different
-  first_step := by
-    intro t
-    have he : w.exchange ≠ 0 := w.exchange_pos.ne'
-    simp only [trace, gap]
-    push_cast
-    field_simp
-    ring
-  second_step := by
-    intro t
-    have he : w.exchange ≠ 0 := w.exchange_pos.ne'
-    simp only [trace, gap]
-    push_cast
-    field_simp
-    ring
+  protocol := p
   tollFloor := 1
   toll_nonneg := by norm_num
   gain := 1
@@ -125,14 +86,14 @@ def model (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) : Model ℝ where
   feedback_step := by intro t; simp [trace]
 
 /-- **The record at rest persists**, given the walls and the refresh intake. -/
-theorem restExecution_persists (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) : Persists (model w θ hθ) := by
-  constructor
+theorem restExecution_persists (p : UnitaryProtocol) (hc : p.Coherent) (θ : ℝ) (hθ : 0 < θ)
+    (hπ : θ ≤ Real.pi) : Persists (model p θ hθ) := by
+  refine ⟨?_, ?_, hc⟩
   · intro t delta hd
     have hb : |delta| < 1 / 2 := by simpa [model, Real.norm_eq_abs] using hd
     obtain ⟨hl, hu⟩ := abs_lt.mp hb
-    have hg := gap_pos w
     dsimp only [Viable, perturb, model, trace]
-    refine ⟨mul_nonneg (Nat.cast_nonneg t) (by linarith), ⟨by linarith, by linarith⟩, abs_le.mpr ⟨by linarith, by linarith⟩,
+    refine ⟨mul_nonneg (Nat.cast_nonneg t) (by linarith), ⟨by linarith, by linarith⟩,
       abs_le.mpr ⟨by linarith, by linarith⟩, le_rfl⟩
   · intro dt hd T
     obtain ⟨N, hN⟩ := Pillars.toll_excludes_zeno (c := 1) (by norm_num) (fun k => (hd k).2) T
@@ -145,17 +106,18 @@ theorem ticks (t : ℕ) : (fun n : ℕ => n + 1)^[t] 0 = t := by
   | succ k ih => rw [Function.iterate_succ_apply', ih]
 
 /-- **The record at rest as an admitted execution.** -/
-def restExecution (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) : AdmittedExecution ℝ where
+def restExecution (p : UnitaryProtocol) (θ : ℝ) (hθ : 0 < θ) : AdmittedExecution ℝ UnitaryProtocol where
   Sub := ℕ
   tick := fun n => n + 1
   start := 0
-  read := trace w θ
-  model := model w θ hθ
+  read := trace θ
+  model := model p θ hθ
   reads_trace := by intro t; rw [ticks]; rfl
 
-theorem restExecution_six_pillars (w : WallInputs) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) :
-    Capacity (model w θ hθ) ∧ Margin (model w θ hθ) ∧ Map (model w θ hθ) ∧ Protocol (model w θ hθ) ∧
-      Toll (model w θ hθ) ∧ Governor (model w θ hθ) :=
-  (restExecution w θ hθ).six_pillars (restExecution_persists w θ hθ hπ)
+theorem restExecution_six_pillars (p : UnitaryProtocol) (hc : p.Coherent) (θ : ℝ) (hθ : 0 < θ)
+    (hπ : θ ≤ Real.pi) :
+    Capacity (model p θ hθ) ∧ Margin (model p θ hθ) ∧ Map (model p θ hθ) ∧ Protocol (model p θ hθ) ∧
+      Toll (model p θ hθ) ∧ Governor (model p θ hθ) :=
+  (restExecution p θ hθ).six_pillars (restExecution_persists p hc θ hθ hπ)
 
 end PMAction.RestExecution

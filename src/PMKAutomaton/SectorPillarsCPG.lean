@@ -65,7 +65,7 @@ def Capacity (demand : ℝ) : Prop := demand ≤ lineIntake
 /-- Identifies exactly the Capacity projection of an admitted generic model.
 This is not a construction of the other model mechanisms. -/
 theorem capacity_is_generic {E : Type*} [NormedAddCommGroup E]
-    (m : PillarNecessity.Model E) (d : ℝ)
+    {P : Type*} (m : PillarNecessity.Model E P) (d : ℝ)
     (hi : m.intake = lineIntake) (hd : m.demand = d) :
     PillarNecessity.Capacity m ↔ Capacity d := by
  simp only [PillarNecessity.Capacity, Capacity, hi, hd]
@@ -185,7 +185,7 @@ theorem unitary_norm_bounded {ι : Type*} [Fintype ι] [DecidableEq ι]
 norm of an admitted unitary execution. In the uncapped case its positive
 feedback must have gain exactly one; the physical feedback reading is hf. -/
 theorem unitary_feedback_governor {E : Type*} [NormedAddCommGroup E]
-    {ι : Type*} [Fintype ι] [DecidableEq ι] (m : PillarNecessity.Model E)
+    {ι : Type*} [Fintype ι] [DecidableEq ι] {P : Type*} (m : PillarNecessity.Model E P)
     (U : ℕ → Matrix ι ι ℂ) (psi : ℕ → ι → ℂ)
     (hu : ∀ t, U t ∈ unitary (Matrix ι ι ℂ))
     (hs : ∀ t, psi (t+1) = U t *ᵥ psi t)
@@ -388,7 +388,7 @@ theorem split_update_norm {X : Type*} [Fintype X] [DecidableEq X]
 /-- The split walk supplies unitarity in the generic Governor bridge. The
 physical feedback-as-norm identification remains hf. -/
 theorem split_update_governor {E X : Type*} [NormedAddCommGroup E]
-    [Fintype X] [DecidableEq X] (m : PillarNecessity.Model E)
+    [Fintype X] [DecidableEq X] {P : Type*} (m : PillarNecessity.Model E P)
     (e : Fin 3 → Equiv.Perm X) (Q : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ)
     (tau : ℝ) (hq : Q ∈ unitary (Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ))
     (psi : ℕ → X × ConcreteFermion.Sites → ℂ)

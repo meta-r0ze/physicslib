@@ -223,7 +223,8 @@ def Survives (h : Hypotheses) (p : Candidate) : Prop :=
 /-- Six application bridges still owed before generic persistence implies
 these sector screens. No physical instance is asserted. -/
 structure RealizesGeneric {E : Type*} [NormedAddCommGroup E]
- (h : Hypotheses) (p : Candidate) (m : PersistenceMechanics.PillarNecessity.Model E) : Prop where
+ {P : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading P]
+ (h : Hypotheses) (p : Candidate) (m : PersistenceMechanics.PillarNecessity.Model E P) : Prop where
  capacity : PersistenceMechanics.PillarNecessity.Capacity m → Capacity h p
  margin : PersistenceMechanics.PillarNecessity.Margin m → Margin h p
  map : PersistenceMechanics.PillarNecessity.Map m → Map p
@@ -232,7 +233,8 @@ structure RealizesGeneric {E : Type*} [NormedAddCommGroup E]
  governor : PersistenceMechanics.PillarNecessity.Governor m → Governor h p
 
 theorem sector_necessary {E : Type*} [NormedAddCommGroup E]
- (h : Hypotheses) (p : Candidate) (m : PersistenceMechanics.PillarNecessity.Model E)
+ {P : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading P]
+ (h : Hypotheses) (p : Candidate) (m : PersistenceMechanics.PillarNecessity.Model E P)
  (bridge : RealizesGeneric h p m) (hp : PersistenceMechanics.PillarNecessity.Persists m) :
  Survives h p := by
  obtain ⟨hc,hm,hmap,hp,ht,hg⟩ := PersistenceMechanics.PillarNecessity.six_necessary m hp

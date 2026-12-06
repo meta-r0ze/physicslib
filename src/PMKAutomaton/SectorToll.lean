@@ -59,7 +59,7 @@ theorem duration_floor (e : RegisteredTransition) : 1 ≤ e.duration := by
  exact_mod_cast hn
 
 theorem discrete_toll {E : Type*} [NormedAddCommGroup E]
-    (m : PillarNecessity.Model E) (h : m.tollFloor=1) : PillarNecessity.Toll m := by
+    {P : Type*} (m : PillarNecessity.Model E P) (h : m.tollFloor=1) : PillarNecessity.Toll m := by
  unfold PillarNecessity.Toll
  rw [h]
  norm_num

@@ -146,8 +146,8 @@ theorem gain_exactly_one (q gain : ℝ) (hq : 0 < q) (h : q = gain*q) : gain=1 :
 
 /-- Norm-conserving feedback closes generic Governor; the feedback reading
 is hf. This does not modify the generic real drift model's other fields. -/
-theorem feedback_governor {E : Type*} [NormedAddCommGroup E]
-    {ι : Type*} [Fintype ι] [DecidableEq ι] (m : PillarNecessity.Model E)
+theorem feedback_governor {E : Type*} [NormedAddCommGroup E] {P : Type*}
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (m : PillarNecessity.Model E P)
     (U : ℕ → Matrix ι ι ℂ) (v : ℕ → ι → ℂ)
     (hu : ∀ t, U t ∈ unitary (Matrix ι ι ℂ))
     (hs : ∀ t, v (t+1)=U t *ᵥ v t)
@@ -178,12 +178,12 @@ theorem no_runaway {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ## Unitary Protocol as a pillar
 
-`PillarNecessity.Model` reads Protocol as a real averaging gain between two replicas. A unitary
+`PillarNecessity.Exchange` reads Protocol as a real averaging gain between two replicas. A unitary
 substrate couples its two components through a Hermitian generator instead. `UnitaryProtocol` is
 that reading: unequal drives, a coupling `J`, a state on both components, and its exact flow, which
 is the uncoupled flow when `J = 0`. Coherence is a locked ratio. `unitary_protocol_necessary`: a
-coherent unitary Protocol has `J != 0`. With `PillarNecessity`'s other five pillars this gives the
-six for a unitary execution (`PMAction.AdmittedExecution` reads the five from `Model`). -/
+coherent unitary Protocol has `J != 0`. It is a `PillarNecessity.ProtocolReading`, so
+`PillarNecessity.six_necessary` applies to `Model E UnitaryProtocol` unchanged. -/
 
 /-- A two-component unitary Protocol reading. -/
 structure UnitaryProtocol where
@@ -207,5 +207,10 @@ theorem unitary_protocol_necessary (p : UnitaryProtocol) (h : p.Coherent) : p.J 
   unfold UnitaryProtocol.Coherent at h
   rw [hf] at h
   exact uncoupled_not_locked p.a p.b p.different p.v p.both.1 p.both.2 h
+
+instance : PillarNecessity.ProtocolReading UnitaryProtocol where
+  Coherent := UnitaryProtocol.Coherent
+  Present p := p.J ≠ 0
+  necessary := unitary_protocol_necessary
 
 end PersistenceMechanics.UnitaryPillars

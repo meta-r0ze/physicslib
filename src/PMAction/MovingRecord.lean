@@ -21,7 +21,7 @@ So the record is the two-component unitary generator `[[epsilon, m], [m, -epsilo
   with a locked ratio (`UnitaryPillars.coupled_eigenmode_coherent`).
 * `movingProtocol`, `movingProtocol_coherent`, `movingProtocol_needs_exchange`: the moving record
   as a `UnitaryPillars.UnitaryProtocol`; coherent iff the exchange `m` is nonzero. This is the
-  Protocol reading of `UnitaryNecessity.UnitaryModel`.
+  Protocol reading of `PillarNecessity.Model E UnitaryProtocol`.
 
 So motion forces Protocol on top of any rest detuning difference: the chiral kinetic terms are
 opposite on the two walls, and the coupling that keeps them together is the light mass

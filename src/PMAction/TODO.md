@@ -79,13 +79,12 @@ Plan:
    | Capacity: `intake`, `demand` | the rest eigenphase per tick, demanded and supplied by the update | `RestExecution.mode_phase_advance`, `OccupancyCost.massEvents` | in place |
    | Map: `reference`, `drift`, `mapGain` | the held reference phase; drift the phase per tick; restored every refresh | `OccupancyCost` unit; `RegulatoryLabels.restores_iff` (TierPersistence) | in place as readings |
    | Margin: `position`, `viable`, `radius` | displacement from the rest site in link units; viable the open half-link cell | `RestExecution.nearest_site` | in place |
-   | Protocol: `first`, `second`, `exchange`, drives | the two walls (chiral components) of the wall block; drives their phases per tick (the detuning); exchange the wall coupling | `NativeExternal.wall_block`; wall exchange | open: this is "wall and wire inputs" above |
+   | Protocol: `UnitaryProtocol` (drives `a`, `b`, coupling `J`, flow) | the two walls (chiral components) of the wall block; drives their phases (the detuning); coupling the wall exchange | `NativeExternal.wall_block`; moving: `MovingRecord.movingProtocol`; rest: open (the hop is a matrix, see below) | moving in place; rest open |
 
    In place (`PMAction.RestExecution`): Toll, Governor, Map, Margin (`nearest_site`) and Capacity
    (the update advances its eigenmode by its eigenphase per tick, `mode_phase_advance`, so intake =
-   demand = theta; the electron's theta is 1/Delta, `electron_phase`) read; Protocol as the input
-   `WallInputs`. `restExecution_persists`, `restExecution_six_pillars`. Open: the wall exchange
-   ("wall and wire inputs" above).
+   demand = theta; the electron's theta is 1/Delta, `electron_phase`) read; Protocol as a coherent
+   `UnitaryProtocol` input. `restExecution_persists`, `restExecution_six_pillars`.
    Existing (KA, above this library): `SectorPillarsCPG` already reads Capacity (line intake
    `pi * Delta` per refresh against the principal rest phase), Governor (`unitary_feedback_governor`,
    `split_update_governor`), Protocol on the actual rest Hamiltonian (`ReferenceDetuning.Hw d 0`:
@@ -93,13 +92,14 @@ Plan:
    single-wall reference modes exempt), and `SectorToll` reads Toll (`discrete_toll`). `RestExecution`
    now uses the same Capacity reading. New here: the `AdmittedExecution` interface (trace equal to the
    reading), the instance, Margin (`nearest_site`), and motion (`WallDrives`, `MovingRecord`: opposite
-   chiral drives, exchange the light mass `delta^2 / y`). Unitary Protocol: the scalar model's
-   exchange is a dissipative average, so `PersistenceMechanics.UnitaryNecessity.UnitaryModel` replaces
-   it with a `UnitaryPillars.UnitaryProtocol` (coherent forces `J != 0`); the moving record is one
-   (`MovingRecord.movingProtocol`, coherent iff `m != 0`). Open: a unitary `AdmittedExecution`
-   (reading into `UnitaryModel`) with the rest protocol from `ReferenceDetuning.Hw` (drives `d`, `0`,
-   coupling the hop) and the moving one from `movingProtocol`; then retire `WallInputs`. Also the real
-   substrate state in place of the tick count. Minor: `UnitaryModel` restates the five non-Protocol
-   fields of `PillarNecessity.Model`; a shared core structure would remove the copy (touches KA users).
+   chiral drives, exchange the light mass `delta^2 / y`). Protocol is a slot in
+   `PillarNecessity.Model E P` (`ProtocolReading`); a unitary execution uses
+   `UnitaryPillars.UnitaryProtocol` (coherent forces `J != 0`); the moving record is one
+   (`MovingRecord.movingProtocol`, coherent iff `m != 0`). Open: the rest Protocol from
+   `ReferenceDetuning.Hw d 0`. Its hop is a 4x4 block with a kernel (`SectorPillarsCPG.hop_has_kernel`),
+   so a two-component `UnitaryProtocol` needs an invariant scalar pair (PersistenceMechanics TODO,
+   unitary application inputs); `nonzero_mode_locked` gives the locked pair, but the no-hop flow on
+   that pair is a beta rotation, not `uncoupled`. Also the real substrate state in place of the tick
+   count.
 3. Then the other rows, each as an instance or a transition between instances. Most items above
    become one field each.
