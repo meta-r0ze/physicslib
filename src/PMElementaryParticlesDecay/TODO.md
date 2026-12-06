@@ -14,7 +14,7 @@ After each step, check for a common pattern (as `RowTemplate` did) before the ne
 
 ## From EP (decay items)
 
-- Muon decay as a transition: in place (`MuonTransition`: the muon's light record hands off to three light records, `muonTransition_holds`; the open channel removes Margin, `open_channel_not_persists`; handoff law `DecayLaw.ticks_exact`). Open: the carry from the charged-current operator (`CarrierTransitionOperator.substrateOperator`) in place of the fixed product starts; the channel's per-tick cost `c` from the substrate; the light masses (PMAction TODO).
+- Muon decay as a transition: in place (`MuonTransition`: the muon's light record hands off to three light records, `muonTransition_holds`; the open channel removes Margin, `open_channel_not_persists`; handoff law `DecayLaw.ticks_exact`). The carry's form is forced: a persisting product has one frequency, so it starts on one branch of its record (`carry_lands_on_a_branch`, `ExternalStates.persistent_on_shell`); the weight of each final cohort is the squared carrier-product amplitude (`handoffWeight`). Open: the map from catalogue states (protocol, tier) to light records (their light masses); the channel's per-tick cost `c` from the substrate; the light masses (PMAction TODO).
 - Derive which cheaper final attains the nearest gap (`SectorStability`).
 - Derive the charged-current-only decay rule and neutrino thresholds; Q/B/L alone allow the radiative final (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`). Consume PMFlavor's radiative suppression result.
 - Bind external states and currents to admitted decay executions, then transport partial rates (`ExternalStates`, `CarrierTransitionOperator.substrateOperator`).

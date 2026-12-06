@@ -1,6 +1,8 @@
 import PMAction.Execution.TransitionExecution
 import PMAction.Execution.MovingRecord
 import PMElementaryParticlesDecay.DecayLaw
+import PMElementaryParticlesDecay.ExternalStates
+import PMElementaryParticlesDecay.CarrierTransitionOperator
 
 /-!
 # Muon decay as a transition between admitted executions
@@ -75,5 +77,32 @@ theorem muonTransition_holds (mu : LightParams) (products : Fin 3 → LightParam
   · exact RestExecution.restExecution_persists _
       (movingProtocol_coherent (products i).ε (products i).m _ (products i).hε _ _
         (products i).hm) _ _ (hp i)
+
+/-! ## The carry is forced onto modes; its weight is the transition operator
+
+A product that persists stays on its ray, so it has one frequency (`ExternalStates.persistent_on_shell`).
+A light record's two branches have energies `E` and `-E`; a start with weight on both beats and
+does not persist (`carry_lands_on_a_branch`). So the carry must start each product on one branch,
+an eigenmode of its record, as `muonTransition` does: the carry's form is forced, up to the phase
+and the branch sign. What the substrate supplies is the weight of each final cohort: the squared
+carrier-product amplitude (`handoffWeight`, `CarrierTransitionOperator.substrateOperator`, zero
+unless the cohort is an allowed decay). -/
+
+/-- **A product start on both branches does not persist.** -/
+theorem carry_lands_on_a_branch (E : ℝ) (hE : E ≠ 0) (c1 c2 : ℂ) (h1 : c1 ≠ 0) (h2 : c2 ≠ 0) :
+    ¬ ∀ t : ℝ, ∃ k : ℂ, c1 * Complex.exp (-((E * t : ℝ) : ℂ) * Complex.I) = k * c1 ∧
+      c2 * Complex.exp (-((-E * t : ℝ) : ℂ) * Complex.I) = k * c2 :=
+  ExternalStates.branches_do_not_persist E (-E) c1 c2 h1 h2 (fun h => hE (by linarith))
+
+/-- The weight of handing off to a final cohort: the squared carrier-product amplitude. -/
+def handoffWeight (i : PMElementaryParticles.ProtocolDynamics.State)
+    (f : List PMElementaryParticles.ProtocolDynamics.State) : ℝ :=
+  Complex.normSq (CarrierTransitionOperator.substrateOperator i f)
+
+/-- A cohort that is not an allowed decay has weight zero. -/
+theorem handoffWeight_zero (i : PMElementaryParticles.ProtocolDynamics.State)
+    (f : List PMElementaryParticles.ProtocolDynamics.State)
+    (h : ¬ PMElementaryParticles.ProtocolDynamics.Decay i f) : handoffWeight i f = 0 := by
+  simp [handoffWeight, CarrierTransitionOperator.substrateOperator_zero_of_not_decay h]
 
 end PMElementaryParticlesDecay.MuonTransition
