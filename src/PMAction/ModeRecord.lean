@@ -32,12 +32,14 @@ theorem phase_unit (x : ℝ) :
   rw [Complex.star_def, Complex.conj_mul', Complex.norm_exp_ofReal_mul_I]
   norm_num
 
+omit [DecidableEq ι] in
 /-- **A phase keeps the norm.** -/
 theorem nsq_phase (x : ℝ) (v : ι → ℂ) :
     nsq (Complex.exp ((x : ℂ) * Complex.I) • v) = nsq v := by
   unfold CommonResponse.nsq
   rw [star_smul, smul_dotProduct, dotProduct_smul, smul_smul, phase_unit, one_smul]
 
+omit [DecidableEq ι] in
 theorem nsq_eq (v : ι → ℂ) : nsq v = ∑ i, Complex.normSq (v i) := by
   unfold CommonResponse.nsq
   simp only [dotProduct, Pi.star_apply, Complex.re_sum]

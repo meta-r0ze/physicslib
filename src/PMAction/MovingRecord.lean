@@ -118,7 +118,6 @@ theorem light_mode (ε m : ℝ) :
   all_goals first
     | linear_combination (0 : ℂ) * hE2
     | linear_combination (-1 : ℂ) * hE2
-    | linear_combination hE2
 
 theorem lightMode_both (ε m : ℝ) (hm : m ≠ 0) : lightMode ε m 0 ≠ 0 ∧ lightMode ε m 1 ≠ 0 := by
   have hlt : |ε| < lightEnergy ε m := by
