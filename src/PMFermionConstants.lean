@@ -31,6 +31,7 @@ import PMFermionConstants.ReadoutScale
 import PMFermionConstants.RegulationConsequences
 import PMFermionConstants.RegulationForcing
 import PMFermionConstants.RowTemplate
+import PMFermionConstants.RowRecord
 import PMFermionConstants.SectorCapacity
 import PMFermionConstants.SectorCurrency
 import PMFermionConstants.SectorLedger

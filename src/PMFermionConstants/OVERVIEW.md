@@ -118,6 +118,8 @@ Lepton decays are in PMElementaryParticlesDecay, which reads these rows.
 
 ### Exports
 
+Rows to records (`RowRecord`): at the physical tick one mode record holds at most `pi Delta` (about 135) electron masses (PMAction `ModeRecord.single_line_iff`), so a row needs `lines m = ceil(m/(pi Delta))` lines: e 1, mu 2, tau 26 (`electron_lines`, `muon_lines`, `tau_lines`). The electron is one line: its light record with the row as light mass has all six pillars at the physical tick (`electron_record_six_pillars`). The muon and tau are composites of their lines (PMAction TODO).
+
 `Values` exports the lepton rows and their certified enclosures (`RowTemplate.rowBounds`, `row_bounds`) and the scale-free colour ratios `bOverS`, `cOverS`, `bOverC` (54.028, 11.795, 4.580; lattice 53.93(12), 11.766(30), 4.577(8)). `tools/e8p` renders them.
 
 ### Errors found and fixed

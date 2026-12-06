@@ -115,8 +115,11 @@ Pillar of the record still resting on a reading (OVERVIEW, "Execution"): "the re
 (Margin). Lines are derived: at the forced tick one mode record holds at most `pi Delta` (about 135)
 electron masses (`ModeRecord.single_line_iff`), so the electron is one line and a heavier object
 spans at least `ceil(m/(pi Delta))` lines (KA `LineCount.electron_unit_line_count`; muon 2, nucleon
-14 as in Hadrons `NucleonInterface`, tau 26). Open there: line additivity (KA `LineCount`, `hadd`),
-and the light records for the muon and tau as multi-line objects. The principal branch `pi` (Capacity's budget, Map's
+14 as in Hadrons `NucleonInterface`, tau 26). The electron's record is done (FC
+`RowRecord.electron_record_six_pillars`: its row as light mass, one line, six pillars at the physical
+tick). Open there: line additivity (KA `LineCount`, `hadd`); the muon (2 lines) and tau (26) as
+`CompositeExecution`s of their lines, with the binding between lines (FC `RowRecord.muon_lines`,
+`tau_lines`). The principal branch `pi` (Capacity's budget, Map's
 tolerance) is derived from the flag readout (`ModeRecord.principal_range`); Map's drift and gain
 bound and Margin's cell are derived. Next: a composite instance with a real overhead, labels and
 transfer law (a hadron cone; capacity step done, Hadrons `NucleonInterface`).
@@ -126,6 +129,6 @@ Local pillar predicates that are not yet instances of `PersistenceMechanics.Pill
 programs), KA `SectorPillars` (supplied `Hypotheses` per candidate), Decay `SectorStability`
 (objects and decay relations). They are screens, not competing definitions: KA's states its bridge
 to the generic model (`SectorPillars.RealizesGeneric`, `sector_necessary`). All three wait on the
-same missing map: catalogue entry to its record (line count from `single_line_iff`, light mass from
-FC's row, records above `pi Delta` as `CompositeExecution`s of lines). With that map each screen's
+same missing map: catalogue entry to its record (FC `RowRecord`: line count `lines`, light mass from
+the row; done for the electron; records above `pi Delta` as `CompositeExecution`s of lines). With that map each screen's
 supplied hypotheses become theorems of the entry's record, or the screen is retired.
