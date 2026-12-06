@@ -128,8 +128,10 @@ theorem colour_cone_inside_carried (shape : PMSubstrate.PersistencePremises.Caus
 `(D - 1) + 2` (`BoundaryCredits.coordinate_split_counts`), the lattice interaction directions as
 three spatial lines and two time orientations (`MassHop.direction`). The position wires are the
 spatial lines, so the two boundary wires, where an owned boundary attaches its references, are
-`t+` and `t-`: a record with an owned boundary reads its time orientation. [Reading: position
-coordinates are the spatial directions; the rest is forced by the counts.] -/
+`t+` and `t-`: a record with an owned boundary reads its time orientation. The position wires
+are the `(D - q)` term of `Derived.configDim` with one time coordinate subtracted
+(`BoundaryCredits.configuration_split`): the spacetime coordinates less time, the spatial lines
+by definition. The rest follows from the counts. -/
 theorem boundary_wires_are_time :
     BoundaryCredits.positionWires.card = (Finset.univ.filter fun d : Fin 5 => 2 ≤ d.val).card ∧
       BoundaryCredits.boundaryWires.card = (Finset.univ.filter fun d : Fin 5 => d.val < 2).card := by
