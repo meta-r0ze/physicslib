@@ -30,10 +30,10 @@ theorem rest_zero_modes (β Γ : Matrix n n ℂ) (u w : n → ℂ) (hu : Γ *ᵥ
     DomainWallSpectrum.H 0 β Γ 0 *ᵥ Sum.elim u 0 = 0 ∧
       DomainWallSpectrum.H 0 β Γ 0 *ᵥ Sum.elim 0 w = 0 := by
   have hm : DomainWallSpectrum.minus Γ *ᵥ u = 0 := by
-    rw [DomainWallSpectrum.minus, Matrix.smul_mulVec_assoc, Matrix.sub_mulVec, Matrix.one_mulVec,
+    rw [DomainWallSpectrum.minus, Matrix.smul_mulVec, Matrix.sub_mulVec, Matrix.one_mulVec,
       hu, sub_self, smul_zero]
   have hp : DomainWallSpectrum.plus Γ *ᵥ w = 0 := by
-    rw [DomainWallSpectrum.plus, Matrix.smul_mulVec_assoc, Matrix.add_mulVec, Matrix.one_mulVec,
+    rw [DomainWallSpectrum.plus, Matrix.smul_mulVec, Matrix.add_mulVec, Matrix.one_mulVec,
       hw, add_neg_cancel, smul_zero]
   have hm' : (β * DomainWallSpectrum.minus Γ) *ᵥ u = 0 := by
     rw [← Matrix.mulVec_mulVec, hm, Matrix.mulVec_zero]
@@ -57,6 +57,7 @@ theorem opposite_drives (K β : Matrix n n ℂ) (hβ : β * β = 1) (hh : βᴴ 
       Matrix.vecMul_one]
   rw [h1, dotProduct_neg, h2]
 
+omit [DecidableEq n] in
 /-- The `beta` partner has the opposite chirality. -/
 theorem partner_chirality (β Γ : Matrix n n ℂ) (hac : β * Γ = -(Γ * β)) (u : n → ℂ)
     (hu : Γ *ᵥ u = u) : Γ *ᵥ (β *ᵥ u) = -(β *ᵥ u) := by
