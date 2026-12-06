@@ -371,6 +371,7 @@ import PMAction.AdmittedExecution
 import PMAction.RestExecution
 import PMAction.ModeRecord
 import PMAction.PersistingSelection
+import PMAction.GaugePriceScale
 import PMAction.RestProtocol
 import PMAction.CompositeExecution
 import PMAction.TransitionExecution
