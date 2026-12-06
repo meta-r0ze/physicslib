@@ -646,11 +646,9 @@ partial def formulaBody (e : Expr) (fuel : Nat := 12) : MetaM Expr := do
 def leanFormulaOf (c : Name) : MetaM String := do
   let e := mkApp (mkConst ``PMConstants.ConstantReport.value) (mkConst c)
   let some e ← unfoldDefinition? e | throwError "cannot unfold value for {c}"
-  let e ← match ← Meta.reduceMatcher e with
-    | .reduced e' => pure e'
-    | _ => whnfR e
+  let e ← whnfCore e
   let body ← formulaBody e
-  let fmt ← withOptions (fun o => o.setNat `format.width 100000) (ppExpr body)
+  let fmt ← ppExpr body
   let str := (toString fmt).replace "\n" " "
   return " ".intercalate ((str.splitOn " ").filter (· ≠ ""))
 
