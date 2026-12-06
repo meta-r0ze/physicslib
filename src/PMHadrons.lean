@@ -14,6 +14,7 @@ import PMHadrons.MesonMasses
 import PMHadrons.Occupancy
 import PMHadrons.StrangeCarrier
 import PMHadrons.NucleonBase
+import PMHadrons.NucleonInterface
 import PMHadrons.TollGovernor
 import PMHadrons.Emission
 import PMHadrons.EmissionScale

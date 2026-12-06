@@ -12,8 +12,10 @@ module gives that shape once.
 A composite has `n` parts (each an `AdmittedExecution E P`), a binding Protocol reading
 `binding : Q`, and an `Interface` governed by Paper III's three nested rules:
 
-* Capacity Partitioning: the interface's `overhead` per tick is paid from the parts' slack
-  (intake minus demand, `slack`).
+* Capacity Partitioning: the interface's `overhead` per tick is paid from its own `capacity` (the
+  cells it occupies) and the parts' slack (intake minus demand, `slack`); with one line per part
+  the slack is at most `n pi` (`slack_le`), so a larger overhead needs the interface's own capacity
+  (`own_capacity_needed`).
 * Reversible Encoding: the composite reads its parts' labels relative to a reference part
   (`differences`), so only up to one global shift (`reads_up_to_shift`,
   `ReversibleEncoding.differences_eq_iff`); a single part reads no label
@@ -34,12 +36,14 @@ namespace PMAction.Execution
 open PersistenceMechanics PersistenceMechanics.PillarNecessity
 
 /-- The interface between a composite and its `n` parts (Paper III's three nested rules): the
-overhead it adds per tick (Capacity Partitioning), the parts' labels and a reference part
+overhead it adds per tick and its own capacity, the cells it occupies (Capacity Partitioning:
+`sum w + sum h <= sum C` over every subsystem, the interface included), the parts' labels and a reference part
 (Reversible Encoding: the composite reads labels relative to the reference), and the load at its
 boundary with its transfer law (Impedance Matching). -/
 structure Interface (n : ℕ) (G : Type*) where
   overhead : ℝ
   overhead_nonneg : 0 ≤ overhead
+  capacity : ℝ
   label : Fin n → G
   ref : Fin n
   incident : ℝ
@@ -106,11 +110,11 @@ end Encoding
 
 variable [ProtocolReading P] [ProtocolReading Q]
 
-/-- Every part persists, the binding is coherent, the overhead is paid from the parts' slack
-(Capacity Partitioning), and the boundary load is within reserve (Impedance Matching). -/
+/-- Every part persists, the binding is coherent, the overhead is paid from the interface's own
+capacity and the parts' slack (Capacity Partitioning), and the boundary load is within reserve (Impedance Matching). -/
 def Persists (c : CompositeExecution E P Q n G) : Prop :=
   (∀ i, (c.part i).Persists) ∧ ProtocolReading.Coherent c.binding ∧
-    c.interface.overhead ≤ c.slack ∧
+    c.interface.overhead ≤ c.interface.capacity + c.slack ∧
       ImpedanceMatching.Admissible c.interface.incident c.interface.reserve c.interface.source
         c.interface.load
 
@@ -137,9 +141,27 @@ isolated source is the field it must hold, `PersistenceMechanics.FluxShells`). -
 theorem unbounded_overhead_not_persists (c : CompositeExecution E P Q n G) (k : ℝ) (hk : 0 < k)
     (h : ∀ N : ℕ, k * N ≤ c.interface.overhead) : ¬ c.Persists := by
   intro hp
-  obtain ⟨N, hN⟩ := exists_nat_gt (c.slack / k)
+  obtain ⟨N, hN⟩ := exists_nat_gt ((c.interface.capacity + c.slack) / k)
   rw [div_lt_iff₀ hk] at hN
   have := h N
+  linarith [hp.2.2.1]
+
+
+/-- Parts with intake at most `pi` per tick (one line each) and nonnegative demand leave at most
+`n pi` of slack. -/
+theorem slack_le (c : CompositeExecution E P Q n G) (hin : ∀ i, (c.part i).model.intake ≤ Real.pi)
+    (hd : ∀ i, 0 ≤ (c.part i).model.demand) : c.slack ≤ n * Real.pi := by
+  unfold slack
+  calc ∑ i, ((c.part i).model.intake - (c.part i).model.demand) ≤ ∑ _i : Fin n, Real.pi :=
+        Finset.sum_le_sum fun i _ => by linarith [hin i, hd i]
+    _ = n * Real.pi := by simp
+
+/-- **An overhead above the parts' lines needs the interface's own capacity**: with one line per
+part, a persisting composite has `capacity >= overhead - n pi`. -/
+theorem own_capacity_needed (c : CompositeExecution E P Q n G) (hp : c.Persists)
+    (hin : ∀ i, (c.part i).model.intake ≤ Real.pi) (hd : ∀ i, 0 ≤ (c.part i).model.demand) :
+    c.interface.overhead - n * Real.pi ≤ c.interface.capacity := by
+  have := c.slack_le hin hd
   linarith [hp.2.2.1]
 
 /-- The boundary transfer of a persisting composite is within its reserve. -/

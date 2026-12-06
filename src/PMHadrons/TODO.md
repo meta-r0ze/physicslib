@@ -11,7 +11,7 @@ Results are in [OVERVIEW](OVERVIEW.md); the pillar calculations and their log ar
 
 - Derive the persistent pion placement that attains the χ-cell lower bound and price its neutral and charged residuals (`MesonMasses.pion0Footprint`, `pionPlusFootprint`).
 - Derive why the kaon holds χ cells plus the full σ-direction register and price its neutral and charged residuals (`MesonMasses.kaon0Footprint`, `kaonPlusFootprint`).
-- Attach the proved cone to the occupied proton and derive its Map, Toll, Margin and residual charges (`NucleonBase.protonFootprint`).
+- Attach the proved cone to the occupied proton and derive its Map, Toll, Margin and residual charges (`NucleonBase.protonFootprint`). Interface step in place: `NucleonInterface.nucleon_binding_capacity` (the binding holds more than ten lines of its own). Open: the parts as records (quark light records), the labels (colour, relative to a reference part) and the boundary transfer (no colour flux out, PMAction `ColourSinglet`).
 - Attach the proved cone to the occupied neutron and derive its Map, Toll, Margin and boundary charges (`NucleonBase.neutronFootprint`).
 
 ## Weak widths and meson emission (first)

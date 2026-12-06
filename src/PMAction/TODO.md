@@ -120,4 +120,4 @@ Pillars of the record still resting on readings (OVERVIEW, "Execution"): "the re
 (Margin) and one line per record (Capacity). The principal branch `pi` (Capacity's budget, Map's
 tolerance) is derived from the flag readout (`ModeRecord.principal_range`); Map's drift and gain
 bound and Margin's cell are derived. Next, in order: (1) a composite instance with a real
-overhead, labels and transfer law (a hadron cone); (2) the calibration chain (`s`, floor, `tau`).
+overhead, labels and transfer law (a hadron cone; capacity step done, Hadrons `NucleonInterface`); (2) the calibration chain (`s`, floor, `tau`).
