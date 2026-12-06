@@ -9,9 +9,10 @@ space. Tier zero is a point, one is a worldline, two a time/space area; tier
 three uses the existing two-spatial-dimensional cone, never Delta cubed by
 assumption. The generation-floor map below is a separate physical input.
 
-LocalizationByBoundary is NAMED: an active coordinate of an owned defect is
-regulated on its support-dimensional sub-cone; without an owned boundary it
-is regulated over the whole held cone. Support typing and WHEN a coordinate
+LocalizationByBoundary: an active coordinate of an owned defect is regulated on
+its support-dimensional sub-cone (forced: `localized_of_support_and_economy`);
+without an owned boundary it is regulated over the whole held cone (named, colour
+only). Support typing and WHEN a coordinate
 is admitted remain the earlier forcing model. Colour uses its admitted D-axis
 frame, all active from zero, not fresh labels at every tier. Storage of the
 reference is a separate single-cell state (proved compatible downstream).
@@ -122,6 +123,26 @@ def LocalizationByBoundary {C : Type*} (shape : Shape) (boundary : Option Closed
 
 theorem geometric_localization {C : Type*} (shape : Shape) (boundary : Option ClosedSurface) (support : C → Tier) :
  LocalizationByBoundary shape boundary support (geometricRegion shape boundary support) := fun _ _ => rfl
+
+/-- **Localization with an owned boundary is forced.** Three readings, each already in the registry:
+a coordinate not yet admitted is not regulated (`hpre`); once admitted, its region is a held cone
+that holds its support dimension (`hrule`: held regions are the cones, `SupportRule`); and it is no
+larger than the cone of its support dimension (`hmin`: `MinimalHeld`, Economy). Then the region is
+exactly the support-dimensional cone, which is `LocalizationByBoundary` with a boundary. The case
+without an owned boundary (colour) is not covered here. -/
+theorem localized_of_support_and_economy {C : Type*} {S : ClosedSurface} (shape : Shape)
+    (support : C → Tier) (reg : C → Tier → Finset Event)
+    (hpre : ∀ c n, ¬ support c ≤ n → reg c n = ∅)
+    (hrule : ∀ c n, support c ≤ n → ∃ k, support c ≤ k ∧ reg c n = held shape k)
+    (hmin : ∀ c n, support c ≤ n → reg c n ⊆ held shape (support c)) :
+    LocalizationByBoundary shape (some S) support reg := by
+ intro c n
+ by_cases hs : support c ≤ n
+ · obtain ⟨k, hk, he⟩ := hrule c n hs
+   have h2 : held shape (support c) ⊆ reg c n := by rw [he]; exact held_monotone shape hk
+   rw [geometricRegion, if_pos hs, if_pos rfl]
+   exact Finset.Subset.antisymm (hmin c n hs) h2
+ · rw [geometricRegion, if_neg hs, hpre c n hs]
 
 theorem region_is_held {C : Type*} {shape : Shape} {boundary : Option ClosedSurface}
  {support : C → Tier} {reg : C → Tier → Finset Event}

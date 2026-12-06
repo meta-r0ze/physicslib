@@ -105,6 +105,24 @@ theorem typing_witness : SupportTyping geometricDimension := by
  unfold SupportTyping
  decide +kernel
 
+/-- **The support typing from the counts.** A count or a channel is a finite label: it takes no
+region (a finite set has dimension 0). The configuration coordinates together span the
+configuration space, whose dimension is `configDim D 1 = (D - 1) + 2` (`DerivedParameters.configDim`:
+the spatial directions plus the two dimensions of the boundary surface), and there are `sigma` of
+them (`family_counts`); so each spans one dimension. The boundary is the sphere (`boundary_sphere`),
+dimension 2. So `SupportTyping` is forced, not chosen. -/
+theorem support_typing_of_counts (dimension : Invariant → ℕ)
+    (hlabel : dimension .count = 0 ∧ dimension .channel = 0)
+    (hconf : configurations.card * dimension .configuration = Derived.configDim D 1)
+    (hbdry : dimension .boundary = 2) : SupportTyping dimension := by
+ have hcard : configurations.card = sigma := family_counts.2.1
+ have hcd : Derived.configDim D 1 = sigma := by norm_num [Derived.configDim, D_eq, sigma_eq]
+ rw [hcard, hcd] at hconf
+ have h1 : sigma * dimension .configuration = sigma * 1 := by rw [hconf, mul_one]
+ have hc : dimension .configuration = 1 :=
+  Nat.eq_of_mul_eq_mul_left (by rw [sigma_eq]; norm_num) h1
+ exact ⟨hlabel.1, hlabel.2, hc, hbdry⟩
+
 abbrev Increment := ℕ → Finset Coordinate
 
 /-- [Named support rule] A supplied surface is closed by its existing type.

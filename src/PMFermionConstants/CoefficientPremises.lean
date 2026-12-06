@@ -55,7 +55,10 @@ def premisesOf : Kind → List Premise
     ⟨"TierPersistence (restore every admitted displacement)", definition,
       "PMConstants.RegulatoryLabels.restores_iff, missing_label_fails; PM-1 Conservation"⟩,
     ⟨"SupportTyping: boundary support is 2-dimensional", upstream, "PMSubstrate.DerivedParameters.boundary_sphere (S^2)"⟩,
-    ⟨"SupportTyping: count/channel 0, configuration 1", model, "SupportDimension.SupportTyping"⟩,
+    ⟨"SupportTyping: count/channel 0 (a finite label takes no region)", mathematics,
+      "a finite set has dimension 0; SupportDimension.support_typing_of_counts"⟩,
+    ⟨"SupportTyping: configuration 1 (sigma coordinates span configDim D 1 = sigma)", upstream,
+      "SupportDimension.support_typing_of_counts from family_counts and PMSubstrate.DerivedParameters.configDim (a sum of single dimensions)"⟩,
     ⟨"SupportRule (coordinate dimension <= held dimension; boundary needs a closed surface)", mathematics,
       "SupportDimension.SupportRule; a d-dimensional coordinate needs a region of dimension >= d"⟩,
     ⟨"MinimalHeld (a tier holds no more dimension than it must support)", definition,
@@ -76,7 +79,9 @@ def premisesOf : Kind → List Premise
       "PM-3-Nested/paper/2_nested_persistence.tex Reversible Encoding (PersistenceMechanics.ReversibleEncoding.encode_injective_iff); MassHop.distinct_levels"⟩,
     ⟨"family ladder: least strictly increasing levels above the tier floors (up quarks 0, 2, then budget)", upstream,
       "MassHop.distinct_levels, ladder_admissible, ladder_least, declared_tier_sets; order from ladder_order and BranchPricing.least_cost"⟩,
-    ⟨"LocalizationByBoundary", model, "Localization"⟩,
+    ⟨"LocalizationByBoundary, owned boundary: the support-dimensional cone", upstream,
+      "Localization.localized_of_support_and_economy (admission, SupportRule, MinimalHeld)"⟩,
+    ⟨"LocalizationByBoundary, no owned boundary: the whole held cone (colour only)", model, "Localization; LocalizationEconomy"⟩,
     ⟨"ConfigurationImpliesExistence (unit subsumed)", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Toll: a transition preserves the defect when its configuration returns to the reference (PersistenceMechanics.StateIdentity.validReturns, involution_orbit_card); Economy: coordinates suffice (RegulatoryLabels)"⟩]
  | .colourMultiplier =>
