@@ -53,7 +53,8 @@ execution and prove its scoped `Persists` before using `six_necessary`. The shap
 `PMAction.AdmittedExecution` (state, tick, start, reading); its first instance,
 `PMAction.RestExecution`, reads Toll, Governor, Map, Margin and Capacity for one record at
 rest, and Protocol as a `UnitaryPillars.UnitaryProtocol` (coherent forces the coupling). A
-row below is closed by an instance or a transition between instances. The audit found no
+row below is closed by an instance or a transition between instances
+(`PMAction.TransitionExecution`). The audit found no
 complete instance in the modules below. These are missing
 mechanisms to derive, not additional premises or changes to numerical values.
 

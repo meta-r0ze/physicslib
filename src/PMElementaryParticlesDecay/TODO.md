@@ -14,7 +14,7 @@ After each step, check for a common pattern (as `RowTemplate` did) before the ne
 
 ## From EP (decay items)
 
-- Instantiate `PersistenceMechanics.PillarNecessity.Model E P` for `DecayLaw` from its own execution, as a `PMAction.AdmittedExecution` (template: `PMAction.RestExecution`): corrected identity record and robust viable set (Map, Margin), reserve Capacity, a Protocol reading, duration-floor Toll and feedback Governor. A decay is a transition between two admitted instances.
+- Instantiate `PersistenceMechanics.PillarNecessity.Model E P` for `DecayLaw` from its own execution, as a `PMAction.AdmittedExecution` (template: `PMAction.RestExecution`): corrected identity record and robust viable set (Map, Margin), reserve Capacity, a Protocol reading, duration-floor Toll and feedback Governor. A decay is a `PMAction.TransitionExecution`: `before` viable until the handoff, products that persist.
 - Derive which cheaper final attains the nearest gap (`SectorStability`).
 - Derive the charged-current-only decay rule and neutrino thresholds; Q/B/L alone allow the radiative final (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`). Consume PMFlavor's radiative suppression result.
 - Bind external states and currents to admitted decay executions, then transport partial rates (`ExternalStates`, `CarrierTransitionOperator.substrateOperator`).
