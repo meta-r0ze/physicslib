@@ -27,7 +27,7 @@ representation, state/readout contract or primitive implementation.
 
 Shared results also include the **conservation → continuity** derivation
 (`Continuity`) and the **gravitational weak-field reconstruction** from the
-capacity ledger (`WeakField`, with `channelCapacity = ν = 16`): `g_00 = −(1+2Φ)` for
+capacity ledger (`WeakField`, with `ν = PMSubstrate.E8Values.nu = 16`): `g_00 = −(1+2Φ)` for
 both the paper's linearized pair and the exact clock-squared pair, with
 `Φ = −K/ν + K²/(2ν²)`. The **discrete causal structure** (`DiscreteCausal`) and the
 **discrete response law** (`ResponseLaw`: Laplacian source-neutrality) and the

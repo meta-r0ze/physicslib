@@ -30,22 +30,22 @@ theorem mediator_matching (g v : ℝ) (hg : g ≠ 0) (hv : v ≠ 0) :
 
 theorem fermi_dimension_fixes_fifth (k : ℤ) : 2*(-2)+k = 1 ↔ k = 5 := by omega
 
-def weakWidth (coefficient coupling mass : ℝ) : ℝ := coefficient*coupling^2*mass^5
+def contactWidth (coefficient coupling mass : ℝ) : ℝ := coefficient*coupling^2*mass^5
 
-theorem mass_rescaling (c g m r : ℝ) : weakWidth c g (r*m) = r^5*weakWidth c g m := by
-  unfold weakWidth
+theorem mass_rescaling (c g m r : ℝ) : contactWidth c g (r*m) = r^5*contactWidth c g m := by
+  unfold contactWidth
   ring
 
 theorem units_covariance (c g m r : ℝ) (hr : r ≠ 0) :
-    weakWidth c (g/r^2) (r*m) = r*weakWidth c g m := by
-  unfold weakWidth
+    contactWidth c (g/r^2) (r*m) = r*contactWidth c g m := by
+  unfold contactWidth
   field_simp
  
 
 /-- Scalar scaling factors from parent normalization, squared amplitude and measure. -/
 theorem combined_scaling (c g m : ℝ) (hm : m ≠ 0) :
-    (1/m)*(c*g^2*m^4)*m^2 = weakWidth c g m := by
-  unfold weakWidth
+    (1/m)*(c*g^2*m^4)*m^2 = contactWidth c g m := by
+  unfold contactWidth
   field_simp
  
 

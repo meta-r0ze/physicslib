@@ -7,7 +7,7 @@
 | Contact width and the `192 pi^3` | `MuonRate`, `MassScaling`, `WeakMatching`, `SpinorRateBridge`, `MuonAmplitude` |
 | Massive daughter | `MassiveWidth`, `MassiveDaughterSpectrum`, `MassiveExternalAmplitude`, `MassiveMuon`, `MassivePair`, `MassiveVolume` |
 | Measure | `ElectronMeasure`, `PolarMeasure`, `PhaseSpace`, `PairTransport`, `PairIsotropy`, `PairShell`, `PairSphere`, `ContinuumPair`, `PairInvariantSpectrum`, `NullBoost` |
-| Radiative and W | `MuonRadiativeLog`, `RadiativeCorrection`, `RadiativeIntegrals`, `WExchangeRate` |
+| Radiative and W | `MuonRadiativeLog`, `RadiativeIntegrals`, `WExchangeRate` |
 | Survival and rate | `DecayLaw`, `MeanLife`, `RateModel`, `Widths`, `SectorStability` |
 | Transitions and channels | `SubstrateTransition`, `CarrierTransitionOperator`, `ExternalStates`, `FinalStateBridge`, `TopTransition`, `InclusiveMixing`, `ChargedRowReadout` |
 | Finite spectral channel | `BetaLattice`, `LatticeSpectral`, `LeptonLattice`, `SubstrateBridge`, `ScalingObligations` |

@@ -34,11 +34,8 @@ noncomputable section
 namespace PMAction.WeakField
 open PMSubstrate
 
-/-- Paper I's derived channel capacity `ν = 16`. -/
-def channelCapacity : ℝ := (PMSubstrate.baseline.sectorChannels : ℝ)
-
-theorem channelCapacity_eq : channelCapacity = 16 := by
-  norm_num [channelCapacity, PMSubstrate.baseline]
+/-! `ν` is `PMSubstrate.E8Values.nu = 16` (`PMSubstrate.Channels.nu_eq`); the ledger below takes it
+as an argument. -/
 
 /-- Available capacity `C(x) = ν − K`. -/
 def available (nu K : ℝ) : ℝ := nu - K

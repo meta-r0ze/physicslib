@@ -27,12 +27,14 @@ structure CarrierAmplitude where
   weak : ℝ
   strong : ℝ
 
-def strongCoupling : ℝ := Real.sqrt PMConstants.Values.strong
+/-- Strong charge `g_s = sqrt(Values.strong)` (not `PMConstants.Partition.strongCoupling`, the
+coupling formula). -/
+def strongCharge : ℝ := Real.sqrt PMConstants.Values.strong
 
 /-- E8 amplitude assignment for each base species. -/
 def amplitude (species : CarrierSpecies) : CarrierAmplitude :=
   ⟨(species.charge : ℝ) * Real.sqrt PMConstants.Values.alpha, (PMConstants.Values.fermi 1),
-    match species with | .up | .down => strongCoupling | _ => 0⟩
+    match species with | .up | .down => strongCharge | _ => 0⟩
 
 theorem neutrino_em_zero : (amplitude .neutrino).em = 0 := by
   norm_num [amplitude, CarrierSpecies.charge, CarrierSpecies.baseProtocol,

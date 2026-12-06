@@ -187,6 +187,11 @@ input.
 
 ## Mass currency and downstream ledger dependence
 
+Fermion masses have one definition: the Tier Ladder rows of PMFermionConstants (`RowTemplate.row`,
+`Values`), in electron units; `PMSubstrate.SIUnits` is the one SI anchor. The ledgers below are
+resource accounts and phase conversions, not competing mass definitions (AGENTS.md, "Where things
+live").
+
 `PMSubstrate.OccupancyCost.massEvents` is the canonical phase-to-event conversion.
 It adds per-tick principal phase over a refresh; it does not take the principal
 argument after all refresh ticks. `MassCurrency.domain_wall_events` uses the exact

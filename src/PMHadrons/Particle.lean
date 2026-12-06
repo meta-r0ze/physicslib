@@ -361,13 +361,13 @@ theorem antineutrino_stable_massive (mν : ℝ) (h0 : 0 ≤ mν) (h1 : mν ≤ 1
 
 /-- The E8 floor mass in `m_e` units (`≈ 1.8×10⁻⁸`). -/
 noncomputable def floorMassME : ℝ :=
-  PMConstants.Bulk.floorMass PMSubstrate.causalCoupling PMConstants.FloorNeutrino.meEV /
-    PMConstants.FloorNeutrino.meEV
+  PMConstants.Bulk.floorMass PMSubstrate.causalCoupling PMSubstrate.SIUnits.electronMassEV /
+    PMSubstrate.SIUnits.electronMassEV
 
 theorem floorMassME_bounds : 0 ≤ floorMassME ∧ floorMassME ≤ 1 := by
   have hb := PMConstants.FloorNeutrino.floor_bounds
-  have hme : PMConstants.FloorNeutrino.meEV = 510998.95069 := rfl
-  have hm : (0 : ℝ) < PMConstants.FloorNeutrino.meEV := by rw [hme]; norm_num
+  have hme : PMSubstrate.SIUnits.electronMassEV = 510998.95069 := rfl
+  have hm : (0 : ℝ) < PMSubstrate.SIUnits.electronMassEV := by rw [hme]; norm_num
   refine ⟨?_, ?_⟩
   · unfold floorMassME; exact div_nonneg (by linarith [hb.1]) hm.le
   · rw [floorMassME, div_le_one hm]; rw [hme] at hb ⊢; linarith [hb.2]

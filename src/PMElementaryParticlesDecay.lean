@@ -20,7 +20,6 @@ import PMElementaryParticlesDecay.NullBoost
 import PMElementaryParticlesDecay.SpinorRateBridge
 import PMElementaryParticlesDecay.MuonAmplitude
 import PMElementaryParticlesDecay.MuonRadiativeLog
-import PMElementaryParticlesDecay.RadiativeCorrection
 import PMElementaryParticlesDecay.RadiativeIntegrals
 import PMElementaryParticlesDecay.WExchangeRate
 import PMElementaryParticlesDecay.DecayLaw

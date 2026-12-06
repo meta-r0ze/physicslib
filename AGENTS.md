@@ -95,6 +95,39 @@ Under the hood this is one Lake package with one `.lake` cache. The e8p binary i
   proof find an error the papers will be updated to match the proofs derived here.
 - Run `./build.sh` on the appropriate change before finishing.
 
+## Where things live
+
+One canonical definition per concept. Search the owning library first; other libraries read it.
+Tower order (each layer imports only layers above it; `src/AuditDependencies.lean` enforces it):
+PersistenceMechanics, PMSubstrate, PMAction with `PMKAutomaton.Machine`, PMConstants, the rest of
+PMKAutomaton (transport), PMElementaryParticles, PMFermionConstants, PMElementaryParticlesDecay,
+PMFlavor, PMHadrons, PMAtoms, PMCosmology.
+
+| Concept | Owner | Canonical names |
+| --- | --- | --- |
+| Six pillars, persistence, selection, floors (substrate-free) | PersistenceMechanics | `PillarNecessity` (`Model`, `Persists`), `UnitaryPillars`, `StationaryNecessity`, `FloorSelection`, `DecayChannel` |
+| Paper III interface rules (substrate-free) | PersistenceMechanics | `CapacityPartitioning`, `ReversibleEncoding`, `ImpedanceMatching` |
+| E8 numbers (`D`, `Delta`, `sigma`, `chi`, `nu`), `alpha` | PMSubstrate | `E8Values`, `causalCoupling` (`Impedance`) |
+| SI units, electron mass in eV/MeV/GeV/u | PMSubstrate | `SIUnits` (exports: `PMConstants.Values.electronGeV`, PMAtoms `Hydrogen.electronMassEV`) |
+| Generic dynamics, lattice gauge action, mass gap, `beta` | PMAction | `LatticeGibbs`, `GaugePriceScale`, `MassGap/` |
+| Execution: records, interfaces, transitions (pillars applied to E8 objects) | PMAction | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
+| Vacuum constants: couplings, VEV, Higgs, gravity, running | PMConstants | `Values` |
+| Root walk, node machine, typed modes, colour readout | PMKAutomaton | `TypedModes`, `ColourMap`, `Values` |
+| Particle catalogue, labels, conservation, thresholds | PMElementaryParticles | `Catalogue`, `CatalogueSelection`, `Values` |
+| Fermion masses (Tier Ladder rows) | PMFermionConstants | `RowTemplate.row`, `Values` (`muon`, `tau`, quark ratios). The only mass definition. |
+| Decay widths and lifetimes, decay transitions | PMElementaryParticlesDecay | `Values`, `MuonDecay`, `MuonTransition` |
+| Generation change, CKM/mixing | PMFlavor | `CKM`, `FlavourCurrent`, `Values` |
+| Composite masses, nucleon interface | PMHadrons | `CompositeMasses`, `NucleonInterface`, `Particle.mass` |
+| Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |
+| Cosmology readouts | PMCosmology | `Scaling`, `Thermodynamics` |
+| Experimental values and comparisons | `tools/e8p` | never in `src/` |
+
+Names reused with a different meaning in another library are local helpers, not competing
+definitions. Examples: `PMSubstrate.Channels.channelCapacity = 8` (per glue class) vs
+`E8Values.nu = 16`; `PMConstants.Partition.strongCoupling` (the coupling formula) vs EP
+`CarrierAmplitude.strongCharge` (`g_s`); FC `Corrections.weakWidth` (two-body weak width law) vs
+Decay `MassScaling.contactWidth` (`G^2 m^5` scaling).
+
 ## Finding things
 
 - `source ~/.elan/env` if `lake` is not on `PATH`.

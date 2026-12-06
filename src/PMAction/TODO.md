@@ -88,7 +88,7 @@ Running through all three: a selection or a bound needs a positive price floor
 
 | Object | Layer | Items (library) | What is open |
 | --- | --- | --- | --- |
-| Fermion mode | record | on-site coin and occupied mode, `TypedModes`, carrier/spin/address intertwiner, rest-mode preparation, maintained reflector, covariant vacuum (KAutomaton); native admission, wall and wire inputs, Wilson-root Hamiltonian link (Action); sixteen-channel content, mode admission, scalar Higgs mode (EP) | the wire's role against FC's canonical masses (below); the preparation selecting the occupied mode |
+| Fermion mode | record | on-site coin and occupied mode, `TypedModes`, carrier/spin/address intertwiner, rest-mode preparation, maintained reflector, covariant vacuum (KAutomaton); native admission, wall and wire inputs, Wilson-root Hamiltonian link (Action); sixteen-channel content, mode admission, scalar Higgs mode (EP) | the preparation selecting the occupied mode; the tick duration `tau` (below) |
 | Vacuum cell | stationary record (no drift: `ModeRecord.stationary_fixed`; its model is `PersistenceMechanics.StationaryNecessity`: Capacity and Toll necessary, and sufficient with a tick floor), with Capacity Partitioning for its budget | phase-account footprints and cell ledgers (Substrate); `CommonResponse.bookedCapacity` (Action); scalar-interface reserve and service rates (Constants) | the cell's intake and demand per tick from its ledgers (Constants `RequirementTable`, `BalancedAvailability`; Substrate footprints and cell ledgers); the toll per visit (`ModeRecord.recordBooking_eq` gives visits and flags for a record) |
 | Colour | interface | colour-record evolution and isolated-colour failure (KAutomaton); isolated colour non-singlets (EP); "colour record has no owned boundary" (FC) | not a record statement: colour is unreadable without a partner (Encoding) and an isolated source's overhead has no bound (Partitioning, `FluxShells`); open: Gauss's law in the links' representation basis, the area law at `β = 1/2` (Major item above) |
 | Composites | interface | occupied proton and neutron cones (Hadrons); `System`, `SystemTower` (Atoms) | the binding as interface data (overhead, relative encoding, boundary transfer) |
@@ -113,5 +113,11 @@ Running through all three: a selection or a bound needs a positive price floor
 Pillars of the record still resting on readings (OVERVIEW, "Execution"): "the record is its site"
 (Margin) and one line per record (Capacity). The principal branch `pi` (Capacity's budget, Map's
 tolerance) is derived from the flag readout (`ModeRecord.principal_range`); Map's drift and gain
-bound and Margin's cell are derived. Next, in order: (1) a composite instance with a real
-overhead, labels and transfer law (a hadron cone; capacity step done, Hadrons `NucleonInterface`); (2) the wire's role against FC's canonical masses.
+bound and Margin's cell are derived. Next: a composite instance with a real overhead, labels and
+transfer law (a hadron cone; capacity step done, Hadrons `NucleonInterface`).
+
+Local pillar predicates that are not yet instances of `PersistenceMechanics.PillarNecessity`
+(each defines its own `Capacity`, `Margin`, `Toll`, `Governor`): EP `ProgramWitness` (ring
+programs), KA `SectorPillars` (supplied `Hypotheses` per candidate), Decay `SectorStability`
+(objects and decay relations). Each should become a record or transition instance from
+`Execution/`, or be retired.
