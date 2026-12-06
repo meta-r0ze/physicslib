@@ -16,7 +16,13 @@ fourteen lines in all (`43 > 13 pi`). So the nucleon's mass is not its parts': i
 binding occupies, as `PMHadrons.Occupancy` and `NucleonBase` state (the occupancy, not the
 constituent list, sets the mass).
 
-Readings: the nucleon's overhead per tick is its cone (`hov`); each part has one line.
+Labels and boundary (below): a baryon's total colour triality is readable, a lone quark's is not
+(`three_parts_total_readable`, `one_part_total_unreadable`); no colour flux crosses a singlet's
+boundary (`no_flux_admissible`).
+
+Readings: the nucleon's overhead per tick is its cone (`hov`); each part has one line; colour
+labels in the triality group `ZMod 3`. Paper III's three rules are the frame being tested here, not
+an authority: the capacity term came from this instance, not from the paper.
 -/
 
 noncomputable section
@@ -40,5 +46,47 @@ theorem nucleon_binding_capacity {E : Type*} [NormedAddCommGroup E] {P Q G : Typ
   rw [hov, Delta_eq] at h
   push_cast at h
   linarith [Real.pi_lt_d2]
+
+/-! ## Labels and boundary
+
+The composite reads its parts' labels up to one global shift (`CompositeExecution.reads_up_to_shift`).
+Take colour labels in the triality group `ZMod 3` (D4's three carrier classes). The total label of
+`n` parts moves by `n g` under a shift `g` (`total_shift`), so it is readable exactly when `n g = 0`
+for every `g`: for three parts, every shift (`three_parts_total_readable`); for one part, no nonzero
+shift (`one_part_total_unreadable`). A baryon's total colour is readable; a lone quark's is not.
+
+Boundary: a colour singlet sends no mean colour flux across its boundary (PMAction `ColourSinglet`),
+so the incident load is zero and the transfer is admissible for any nonnegative reserve
+(`no_flux_admissible`). -/
+
+/-- The total label moves by `n g` under a global shift `g`. -/
+theorem total_shift {n : ℕ} (label : Fin n → ZMod 3) (g : ZMod 3) :
+    ∑ i, (label i + g) = ∑ i, label i + n • g := by
+  rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+
+/-- **Three parts: the total colour is unchanged by every shift.** -/
+theorem three_parts_total_readable (label : Fin 3 → ZMod 3) (g : ZMod 3) :
+    ∑ i, (label i + g) = ∑ i, label i := by
+  rw [total_shift]
+  have : (3 : ℕ) • g = 0 := by
+    rw [nsmul_eq_mul]
+    have h3 : ((3 : ℕ) : ZMod 3) = 0 := by decide
+    rw [h3, zero_mul]
+  rw [this, add_zero]
+
+/-- **One part: a nonzero shift changes the total**, so a lone label is not readable. -/
+theorem one_part_total_unreadable (label : Fin 1 → ZMod 3) (g : ZMod 3) (hg : g ≠ 0) :
+    ∑ i, (label i + g) ≠ ∑ i, label i := by
+  rw [total_shift]
+  intro h
+  apply hg
+  simpa using h
+
+/-- **No colour flux out: the boundary transfer is admissible.** -/
+theorem no_flux_admissible (reserve source load : ℝ) (hr : 0 ≤ reserve) :
+    PersistenceMechanics.ImpedanceMatching.Admissible 0 reserve source load := by
+  unfold PersistenceMechanics.ImpedanceMatching.Admissible
+    PersistenceMechanics.ImpedanceMatching.reflected
+  simpa using hr
 
 end PMHadrons.NucleonInterface
