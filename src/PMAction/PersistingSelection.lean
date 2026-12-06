@@ -97,7 +97,7 @@ theorem no_persisting_minimum (κR κO : Fin 3 → ℂ) (hR : ∀ i, κR i ≠ 0
   have hs0 : s ≠ 0 := (Real.sqrt_pos.mpr hq).ne'
   have hmove := near_resonance_moving δc κR κO hR hδ0 hδ (s : ℂ) (by exact_mod_cast hs0)
   have hle := hmin _ _ hmove
-  rw [near_resonance_price δc κR κO hδ0 hδ s, ← hCdef, hs2, ← hpdef] at hle
+  rw [near_resonance_price δc κR κO hδ0 hδ s, ← hCdef, hs2] at hle
   have hhalf : p / (2 * C) * C = p / 2 := by
     rw [div_mul_eq_mul_div, mul_div_mul_right _ _ hCne]
   linarith
