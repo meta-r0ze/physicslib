@@ -266,7 +266,8 @@ theorem third_leading_term :
 
 /-- [Reading of PM-1 Toll, as in `third_leading_term`] A colour record has no owned boundary,
 so it has no boundary orientation to reverse (`flipOrientation` reverses the boundary
-orientation) and no boundary that fixes the interaction direction. A carried branch is then held
+orientation) and holds no reference that reads the interaction direction
+(`BoundaryCredits.colour_requires_nothing`; an owned boundary does, `shared_requirements`). A carried branch is then held
 in each interaction direction a valid return may take, one orientation: exactly `sigma`. With the
 carried area `Delta^2` (`third_area`) the carried term of a tier-2 colour record is
 `sigma * Delta^2`, where tau's is `chi * Delta^2`. -/
