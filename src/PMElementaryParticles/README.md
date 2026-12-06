@@ -1,16 +1,16 @@
 # PMElementaryParticles
 
 EP catalogues the matter and gauge content of the E8 substrate. It checks
-labels, symmetries, conservation and stability, and keeps older mass ledgers
-and decay results. [PMFermionConstants](../PMFermionConstants/README.md) owns
-the Tier Ladder and the fermion-sector partition coefficients. Data stay in
-`tools/e8p`.
+labels, symmetries, conservation and stability thresholds.
+[PMFermionConstants](../PMFermionConstants/README.md) owns the Tier Ladder;
+[PMElementaryParticlesDecay](../PMElementaryParticlesDecay/README.md) owns decays.
+Data stay in `tools/e8p`.
 
 | Start here | Modules / guide |
 | --- | --- |
 | Catalogue and labels | `Catalogue`, `CatalogueSpin`, `CatalogueGauge`, `CatalogueSelection`, `EPLabelGen` |
-| Stability and thresholds | `SectorStability`, `CatalogueSelection.ThresholdStable` |
-| Decays | moved to [PMElementaryParticlesDecay](../PMElementaryParticlesDecay) |
+| Stability thresholds | `CatalogueSelection.ThresholdStable`, `threshold_forbids_decay` |
+| Units | `SharedUnits`, `PhysicalUnits` |
 | Public EP exports | [Values](Values.lean) |
 | Proof map and open work | [OVERVIEW](OVERVIEW.md), [TODO](TODO.md) |
 | Named inputs | [SCOPE](../../SCOPE.md#named-premises) |

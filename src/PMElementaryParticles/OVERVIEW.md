@@ -3,9 +3,9 @@
 ## What EP is
 
 EP catalogues the matter and gauge content that the E8 substrate supplies. It
-states which labels each operation conserves and keeps particle stability,
-older ledgers and decay results. PMFermionConstants owns the Tier Ladder.
-Comparisons with data live only in `tools/e8p`.
+states which labels each operation conserves and which states are below every
+decay threshold. PMFermionConstants owns the Tier Ladder; PMElementaryParticlesDecay
+owns decays. Comparisons with data live only in `tools/e8p`.
 
 The Lean source is the ground truth. This file is a map. Working notes are in
 module docstrings. Older round-by-round notes are in git history.
@@ -14,10 +14,9 @@ module docstrings. Older round-by-round notes are in git history.
 | --- | --- | --- |
 | Substrate inputs | E8 integers, the 43-state clock, three generation keys, causal cones, the vacuum ledger | Proved upstream (PMSubstrate, PMAction, KA, PMConstants) |
 | Catalogue | 16 channels per generation, gauge directions, Q/B/L, spin fibre | Proved for the supplied representation (premises in SCOPE) |
-| Tier Ladder subsystems A, B, C | 13 partition coefficients | [PMFermionConstants](../PMFermionConstants/OVERVIEW.md) |
-| Tier Ladder rows | PMFermionConstants: one six-pillar system per fermion | e, mu, t conditional; others open |
-| Transitions | Decays between rows | Not converted to the Tier Ladder |
-| Composites | Hadrons, atoms | PMHadrons, PMAtoms (older ledgers) |
+| Tier Ladder | Partition coefficients and fermion rows | [PMFermionConstants](../PMFermionConstants/OVERVIEW.md) |
+| Decays | Widths and lifetimes on the rows | [PMElementaryParticlesDecay](../PMElementaryParticlesDecay/OVERVIEW.md) |
+| Composites | Hadrons, atoms | PMHadrons, PMAtoms |
 
 Status letters in tables: D = proved for the stated objects. P = supplied
 premise or identification. O = open.
@@ -88,9 +87,8 @@ helicities and W/Z/gluon polarizations are O.
 `CatalogueSelection.ThresholdStable` tests all destructive final lists.
 `threshold_forbids_decay` forbids decay below threshold.
 `single_sector_minimum_insufficient` shows a lowest one-particle energy is not
-enough. `SectorStability` gives the operational Margin (least energy release to
-a cheaper final): `lightest_stable`, `heavy_positive_gaps`, `margin_positive`.
-`radiative_cheaper` shows labels alone do not force charged-current decays.
+enough. The operational Margin of a decay (least energy release to a cheaper
+final) is `SectorStability` in PMElementaryParticlesDecay.
 
 ## Label selection rules
 
@@ -107,9 +105,8 @@ no vertex or rate. `neutral_radiation_unbounded`: no finite complete final list.
 ## Tier Ladder layer
 
 [PMFermionConstants](../PMFermionConstants/OVERVIEW.md) owns the Tier Ladder:
-held cones, the colour record, mass interfaces, partition coefficients,
-fermion rows and permanent v1/v2 comparison records. EP supplies its catalogue
-and label inputs. This split changes no theorem, premise or value.
+held cones, the colour record, mass interfaces, partition coefficients and
+fermion rows. EP supplies its catalogue and label inputs.
 
 ## Decays
 
@@ -117,17 +114,6 @@ Decay machinery and widths are in PMElementaryParticlesDecay (contact widths, ph
 measures, survival law, transitions, the lepton widths on the Tier Ladder rows). EP keeps the
 catalogue final states it counts (`FinalChannels`, `SubstrateFinalStates`) and the units
 (`PhysicalUnits`, `SharedUnits`).
-
-## Older ledgers and inputs still in use
-
-| Module | Content | Use |
-| --- | --- | --- |
-| `TierLedger` | Declared tier sets and status | Provenance; `TierLadder` all-cone audit |
-| `MassScaling` | Fifth-power mass scaling | `MuonRate`, `WeakMatching` |
-| PMAction `LightSpectrum`, `CarrierRatio`; `PMFermionConstants.CriticalSpectrum` (retired; git history) | Light-operator spectrum, carrier ratio, loop coefficient | Inputs for first-generation and carrier questions |
-
-These modules do not select physical spectra. They stay until the Tier Ladder
-replaces their importers.
 
 ## Tried and retired
 
@@ -150,16 +136,14 @@ See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Catalogue generation identity and placed-channel/root tables; legacy comparisons stay separate | GenerationKeys; KA ClockAlignment/GenerationClock; PMAction.GenerationEncoding/Walls | FC MassHop and derived mass readings; PMFlavor family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
+| Catalogue generation identity and placed-channel/root tables | GenerationKeys; KA ClockAlignment/GenerationClock; PMAction.GenerationEncoding/Walls | FC MassHop and derived mass readings; PMFlavor family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
 
 
-### Legacy comparison ledgers retained in EP
+### Older ledgers still imported
 
-| Module | Why it stays | Interpretation |
+| Module | Used by | Interpretation |
 | --- | --- | --- |
-| TierLedger | Both v1/v2 source manifests; legacy declared tier sets | Declared comparison input, not a derived mass or physical family map |
-| KoideSelection, KoideSplit | Both manifests | Conditional Koide premise; no generation dynamics selected |
-| SubstrateLedger | Both manifests | Legacy comparison ledger; not the FC generation mass mechanism |
+| `TierLedger` | FC `SectorCapacity`, `Localization`, `SupportDimension`; Hadrons `CompositeStates` | Declared tier sets; a comparison input, not a derived mass |
+| `SubstrateLedger` | Hadrons `Nucleon` | Declared comparison ledger; not the FC mass mechanism |
 
-Derived generation mass readings live in PMFermionConstants. Catalogue identity,
-labels, stability and existing decay results remain here.
+Retire each when its importers read the Tier Ladder instead.

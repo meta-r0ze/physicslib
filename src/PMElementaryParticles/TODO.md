@@ -1,9 +1,5 @@
 # PMElementaryParticles — open work
 
-## Decays
-
-- Instantiate `PersistenceMechanics.PillarNecessity.Model` for `DecayLaw` from its own execution: corrected identity record and robust viable set (Map, Margin), reserve Capacity, replica Protocol, duration-floor Toll and feedback Governor.
-
 ## Catalogue and spin
 
 - Admit the sixteen-channel representation as the physical mode content (`Catalogue.channels_per_generation`).
@@ -17,12 +13,10 @@
 - Derive recurrence and Margin for the candidate modes (`Catalogue.persistent_subset`).
 - Check physical observability of neutral modes separately from the invisible class (`PMConstants.ProgramClasses.invisible_iff`).
 
-## Conservation, stability and allowed decays
+## Conservation and stability
 
 - Prove joint interacting Q/B/L conservation for admitted external states and each vertex (`WalkCharge.wall_charge_iff`, `CatalogueSelection.lepton_flipWeak`).
 - Add spin/colour tensor contractions and nonzero native vertices to the label filter (`CatalogueSelection.Allowed`, `allowedFinals`).
-- Derive thresholds over all many-body final states and stable multiplets (`CatalogueSelection.ThresholdStable`, `threshold_forbids_decay`); derive which cheaper final attains the nearest gap (`SectorStability`).
-- Derive the charged-current-only decay rule and neutrino thresholds; Q/B/L alone allow the radiative final (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`). Consume PMFlavor's radiative suppression result.
-- Bound glue/sector-breaking amplitudes before inferring long lifetimes (`FootprintNoGo.generation_preserved_iff`).
-- Bind external states and currents to admitted decay executions, then transport partial rates (`ExternalStates`, `CarrierTransitionOperator.substrateOperator`).
+- Derive thresholds over all many-body final states and stable multiplets (`CatalogueSelection.ThresholdStable`, `threshold_forbids_decay`).
+- Bound glue/sector-breaking amplitudes (`FootprintNoGo.generation_preserved_iff`); PMElementaryParticlesDecay needs the bound before it infers long lifetimes.
 

@@ -7,3 +7,10 @@ Next: the radiative factor (`DecayPremises.Factor.radiative`): what the emitted 
 3. Tau hadronic widths: the colour record (colour rows are in place).
 4. Rename the moved machinery's namespaces from `PMElementaryParticles.*` to `PMElementaryParticlesDecay.*` (with every qualified use and `open` in PMFlavor, PMHadrons, PMAtoms, PMCosmology and e8p).
 After each step, check for a common pattern (as `RowTemplate` did) before the next.
+
+## From EP (decay items)
+
+- Instantiate `PersistenceMechanics.PillarNecessity.Model` for `DecayLaw` from its own execution: corrected identity record and robust viable set (Map, Margin), reserve Capacity, replica Protocol, duration-floor Toll and feedback Governor.
+- Derive which cheaper final attains the nearest gap (`SectorStability`).
+- Derive the charged-current-only decay rule and neutrino thresholds; Q/B/L alone allow the radiative final (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`). Consume PMFlavor's radiative suppression result.
+- Bind external states and currents to admitted decay executions, then transport partial rates (`ExternalStates`, `CarrierTransitionOperator.substrateOperator`).
