@@ -55,7 +55,7 @@ transfer within reserve), or a transition (`PMAction.Execution.TransitionExecuti
 found no complete instance in the modules below. These are missing mechanisms to derive, not
 additional premises or changes to numerical values.
 
-Layers: `RequirementTable`, `RequirementComplement` and `BalancedAvailability` are the vacuum cell's budget (Capacity Partitioning: service within capacity, bounded backlog).
+Layers: `RequirementTable`, `RequirementComplement` and `BalancedAvailability` are the vacuum cell's budget (Capacity Partitioning: service within capacity, bounded backlog); the cell is a stationary record, so only Capacity and Toll are owed (`PersistenceMechanics.StationaryNecessity.persists_iff`).
 
 | System | Existing object | Open mechanism |
 | --- | --- | --- |

@@ -37,7 +37,7 @@ transfer within reserve), or a transition (`PMAction.Execution.TransitionExecuti
 found no complete instance in the modules below. These are missing mechanisms to derive, not
 additional premises or changes to numerical values.
 
-Layers: `Impedance` is an interface (Paper III's Impedance Matching: reflected load within reserve); `RequirementMap` belongs to the vacuum cell's record.
+Layers: `Impedance` is an interface (Paper III's Impedance Matching: reflected load within reserve); `RequirementMap` belongs to the vacuum cell's record, a stationary record (`PersistenceMechanics.StationaryNecessity`: only Capacity and Toll are owed).
 
 | System | Existing object | Open mechanism |
 | --- | --- | --- |

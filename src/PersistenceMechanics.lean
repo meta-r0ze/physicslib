@@ -31,5 +31,6 @@ import PersistenceMechanics.UnitaryPillars
 import PersistenceMechanics.FloorSelection
 import PersistenceMechanics.UncorrectedWander
 import PersistenceMechanics.FluxShells
+import PersistenceMechanics.StationaryNecessity
 import PersistenceMechanics.MinimumMargin
 import PersistenceMechanics.LedgerSigns
