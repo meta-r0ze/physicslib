@@ -34,6 +34,10 @@ charged protocol's light-ratio fit within a few percent of the real root
 (`tools/protocol_readout_scan.py`); the light masses are then corrections to an exactly massless wire
 mode. Inputs: the flip is free to take the value persistence selects (it is part of the option), and
 `κ_O` is fixed. As the lazy `β` event it is the real root (`OtherWallFlipEvent`).
+
+**Scope.** The ranked options include the stationary (massless) null mode. That fixes the flip as a
+background option; as a moving record the null mode cannot persist (`MovingRecord.null_mode_decoheres`),
+and over persisting options alone the price has no minimum (`PersistingSelection`).
 -/
 
 noncomputable section

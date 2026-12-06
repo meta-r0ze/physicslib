@@ -370,6 +370,7 @@ import PMAction.TextureZero
 import PMAction.AdmittedExecution
 import PMAction.RestExecution
 import PMAction.ModeRecord
+import PMAction.PersistingSelection
 import PMAction.RestProtocol
 import PMAction.CompositeExecution
 import PMAction.TransitionExecution

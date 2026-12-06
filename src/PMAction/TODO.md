@@ -121,7 +121,11 @@ Plan:
    both: as a background each protocol keeps only two massive wire modes; as the lightest particle it
    must move and so needs a mass (`null_mode_decoheres`). Next: redo the flip selection with Economy
    over persisting options (the flip, or a one-leg lift, sits at the smallest offset that gives the
-   lightest moving mode a mass), so the lift is that protocol's mass floor. Open: that term; the
+   lightest moving mode a mass), so the lift is that protocol's mass floor. Done in Lean:
+   `PersistingSelection` (`no_persisting_minimum`: over persisting options the energy price has no
+   minimum on a continuum, every option is undercut nearer the resonance; `floor_selects`: with a
+   positive price floor the floor options are selected). So selection needs a floor, and the
+   lightest moving mass is it. Open: the floor's value per protocol; the
    two heavier singular values need `k/K` (`tools/protocol_readout_scan.py`); the tick duration then
    follows from one identification, `m_e tau = 1/Delta` (`RestExecution.electron_phase`), not a fit.
    Composites: `PMAction.CompositeExecution` (parts plus a binding Protocol; `pillars`,
