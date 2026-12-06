@@ -46,6 +46,7 @@ theorem nsq_eq (v : ι → ℂ) : nsq v = ∑ i, Complex.normSq (v i) := by
   refine Finset.sum_congr rfl fun i _ => ?_
   simp [Complex.normSq_apply, Complex.mul_re]
 
+omit [DecidableEq ι] in
 /-- A vector with a unit component has positive norm. -/
 theorem nsq_pos_of_unit (v : ι → ℂ) (i : ι) (h : v i = 1) : 0 < nsq v := by
   rw [nsq_eq]

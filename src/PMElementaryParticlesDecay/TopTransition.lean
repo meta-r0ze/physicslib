@@ -44,7 +44,7 @@ theorem top_charge_conserved : PMElementaryParticles.ProtocolInventory.BaseProto
   norm_num [PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign, Boson.charge]
 
 /-- Leading carrier-product top amplitude. -/
-def topT : ℂ := weakOf (CarrierBridge.ofBaseProtocol .up) * weakOf (CarrierBridge.ofBaseProtocol .down)
+def topT : ℂ := weakOf (PMElementaryParticles.CarrierBridge.ofBaseProtocol .up) * weakOf (PMElementaryParticles.CarrierBridge.ofBaseProtocol .down)
 
 /-- Structural top width with a supplied phase-space factor. -/
 def topRate (phase : ℝ) : ℝ := Complex.normSq topT * phase
