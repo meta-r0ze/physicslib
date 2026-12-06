@@ -180,7 +180,7 @@ No physical instance is asserted.
 | Protocol | Unitary locking of both wall components | PMAction `RestProtocol.restProtocol_coherent`, `nonzero_energy_both_walls`, `noHop_unlocks` | Closed at rest (`rest_record_persists`); `single_wall_reference_counterexample` at zero energy |
 | Governor | Unit norm gain; restricted crossings; gapped doublers | PMAction `RestProtocol.split_update_governor`, `restRecord`; `fixed_doubler_restriction` | Feedback read as the amplitude norm |
 | Toll | Registered tick duration; alpha per node leg | `SectorToll.duration_floor`, `registered_not_zeno`, `calibrated_leg_price` | Primitive-to-tick registration open |
-| Map | Record correction toward the reference | `ColourMap.physical_map_necessary`, `no_signal_not_persistent` | Colour-record evolution open; `stabilizer_not_readout_blind` |
+| Map | Record correction toward the reference | `ColourMap.physical_map_necessary`, `no_signal_not_persistent`, `vacuum_reference_not_persistent` | The vacuum's reference has no colour response, so an isolated drifting colour record has no signal; the drift and the colour-through-reference readout are readings; `stabilizer_not_readout_blind` |
 | Margin | Energy release to a cheaper final | EP `SectorStability` | Thresholds need identification |
 
 Typed enumeration (spin suppressed): 96 raw labels, 90 after gauge Map, 45 with

@@ -23,7 +23,7 @@ The admission items below are fields of one shared instance; see the PMAction TO
 - Capacity: the demand side is in place for the record at rest: the actual update `exp(-i tau Hw d 0)` advances the occupied mode by `E tau` per tick (PMAction `ModeRecord.modeUpdate_mode`, `restRecord`). Open: the tick duration `tau`, and occupied independent lines (`LineCount.sector_needs_lines`).
 - Protocol: coherence on the actual rest Hamiltonian is in place: the first wall's `beta = +1` state and reference site 0 form a scalar pair coupled by the hop, coherent iff the hop is present (PMAction `RestProtocol.restProtocol_coherent`, `restProtocol_needs_hop`, eigenmode `restMode`). Open: the preparation selecting the occupied rest mode and the instrument turning coherent wall exchange into counted events. Keep the single-wall zero modes.
 - Toll: derive the primitive-to-tick registration and the mandatory leg services before using alpha per leg as a price.
-- Map: admit the colour-record evolution, viable tolerance and correction algebra before applying `ColourMap.no_signal_not_persistent`.
+- Map: `ColourMap.vacuum_reference_not_persistent`: read through the vacuum's reference (`L`, zero colour response) an isolated drifting colour record has no signal. Open: admit the colour-record evolution (drift) and that colour is read only through the reference; viable tolerance.
 - Survival: admit typed sector survival (`SectorPillars.RealizesGeneric`); derive an isolated-colour failure. Keep the residual fixed (`OccupancyCost.countable_costs_at_residual`).
 
 ## Node-machine roadmap

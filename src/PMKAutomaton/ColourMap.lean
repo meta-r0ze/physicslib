@@ -2,6 +2,7 @@ import PMKAutomaton.SectorPillars
 import PMConstants.ReferenceAxis
 import PMAction.ColourRegister
 import PMAction.FlatPersistence
+import PMConstants.ReferenceEconomy
 
 /-!
 # Physical record Map and the limit of the colour argument
@@ -22,8 +23,9 @@ transport comparisons, not an admitted recurring drift of a typed record.
 FlatPersistence.flag_zero_iff even detects a moved carrier. The missing object
 is an admitted colour-record evolution with its reference-only correction
 algebra and viable tolerance. Compact colour rotations alone do not establish
-unbounded real drift. Thus no isolated-colour filter or singlet persistence
-is derived here, and Catalogue.IsolatedColourPremise remains in force.
+unbounded real drift. The last section derives the filter from Map given two
+readings (a drifting colour record; colour read only through the reference):
+the vacuum's reference has no colour response (`vacuum_reference_not_persistent`).
 -/
 noncomputable section
 namespace PMKAutomaton.ColourMap
@@ -106,5 +108,48 @@ theorem transport_detects_moved {ι : Type*} [Fintype ι] [DecidableEq ι]
     PMAction.CommonResponse.stateFlag U χ ≠ 0 := by
  intro h
  exact hm ((PMAction.FlatPersistence.flag_zero_iff U χ).mp h)
+
+/-! ## An isolated colour record has no reference to read
+
+Map corrects a drifting record toward a retained reference, through a readout. The reference an
+isolated object can read is the vacuum's reserved one, and Economy with unbroken colour makes it
+the lepton doublet `L` (`PMConstants.ReferenceEconomy.economy_selects_lepton`), whose colour
+response is zero (`colour_unbroken_iff`). A colour record read through that reference reads
+`response * deviation = 0`: the reference signal at every tick. So a drifting colour record of an
+isolated object has no correction signal and does not persist (`no_signal_not_persistent`).
+
+`ColourReadout`: the record's readout reads the colour deviation only through the reference's
+colour response. `colour_blind_reference_not_persistent`: with zero response, no persistence.
+`vacuum_reference_not_persistent`: the vacuum's reference `L` has zero response.
+
+What this replaces in `Catalogue.IsolatedColourPremise`: two readings, (a) a non-singlet's colour
+record drifts (it has a `ReferenceRecord` model), and (b) its readout reads colour only through its
+reference. A singlet has no colour record to drift; in a bound state the partners can supply the
+colour reference (`PMAction.CompositeExecution`, the binding). A coloured payload reference would
+itself be an isolated non-singlet. -/
+
+/-- The record's readout reads the colour deviation only through the reference's colour response. -/
+structure ColourReadout {Signal : Type*} (r : ReferenceRecord E Signal P)
+    (p : SectorPillars.Candidate) where
+  response : ℝ
+  deviation : ℕ → ℝ
+  read : ℝ → Signal
+  read_zero : read 0 = r.referenceSignal
+  readout_eq : ∀ t, r.readout p t = read (response * deviation t)
+
+/-- **A colour-blind reference leaves a drifting colour record without a signal.** -/
+theorem colour_blind_reference_not_persistent {Signal : Type*} (r : ReferenceRecord E Signal P)
+    (p : SectorPillars.Candidate) (c : ColourReadout r p) (h0 : c.response = 0) :
+    ¬ PillarNecessity.Persists (r.model p) :=
+  no_signal_not_persistent r p fun t => by rw [c.readout_eq, h0, zero_mul, c.read_zero]
+
+/-- **Read through the vacuum's reference `L`, an isolated colour record does not persist.** -/
+theorem vacuum_reference_not_persistent {Signal : Type*} (r : ReferenceRecord E Signal P)
+    (p : SectorPillars.Candidate) (c : ColourReadout r p)
+    (hc : c.response = PMConstants.GaugeReadoutWeights.colourIndex
+      (PMConstants.ReferenceCharge.ref .L)) :
+    ¬ PillarNecessity.Persists (r.model p) :=
+  colour_blind_reference_not_persistent r p c
+    (hc.trans ((PMConstants.ReferenceEconomy.colour_unbroken_iff .L).mpr (Or.inl rfl)))
 
 end PMKAutomaton.ColourMap

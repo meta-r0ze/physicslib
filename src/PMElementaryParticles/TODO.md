@@ -11,7 +11,7 @@ The admission items below are fields of one shared instance; see the PMAction TO
 
 ## Persistence filter
 
-- Derive exclusion of isolated colour non-singlets from the interacting pillars; then remove `Catalogue.IsolatedColourPremise`.
+- Derive exclusion of isolated colour non-singlets from the interacting pillars; then remove `Catalogue.IsolatedColourPremise`. From Map: KA `ColourMap.vacuum_reference_not_persistent` (an isolated colour record read through the vacuum's reference `L`, which has no colour response, has no correction signal). Open: its two readings, (a) a non-singlet's colour record drifts, (b) colour is read only through the reference.
 - Derive recurrence and Margin for the candidate modes (`Catalogue.persistent_subset`).
 - Check physical observability of neutral modes separately from the invisible class (`PMConstants.ProgramClasses.invisible_iff`).
 
