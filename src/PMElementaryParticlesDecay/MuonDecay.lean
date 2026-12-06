@@ -236,7 +236,7 @@ theorem log_muon_bounds :
     generalize Real.exp 0.331 = E at h ⊢
     norm_num [Finset.sum_range_succ, Nat.factorial] at h
     linarith
-  have hx2 : 1.3937 ≤ Real.exp 0.332 := by
+  have hx2 : 1.39367 ≤ Real.exp 0.332 := by
     have h := hb2.1
     generalize Real.exp 0.332 = E at h ⊢
     norm_num [Finset.sum_range_succ, Nat.factorial] at h
@@ -256,7 +256,7 @@ theorem log_muon_bounds :
     linarith [hm.1]
   · rw [Real.log_lt_iff_lt_exp hmpos, s2]
     have := mul_lt_mul p2 hx2 (by norm_num) (by positivity)
-    have h' : (206.7682723 : ℝ) < (2.7182818283 : ℝ) ^ 5 * 1.3937 := by norm_num
+    have h' : (206.7682723 : ℝ) < (2.7182818283 : ℝ) ^ 5 * 1.39367 := by norm_num
     linarith [hm.2]
 
 /-- `1/alpha_r`, the coupling read at the muon mass. -/
