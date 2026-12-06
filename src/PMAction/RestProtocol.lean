@@ -24,6 +24,9 @@ uncoupled flow with drives `d`, `0` (`noHop_pair`). So the pair is a
 `restMode`: an actual eigenmode of `Hw d 0`, energy `sqrt(d^2 + 1)` (`rest_mode`), with both pair
 components nonzero (`restMode_both`). With it the record at rest is a complete admitted execution:
 `rest_record_persists`, `rest_record_six_pillars` (Protocol: the hop is present).
+
+`restRecord`: the same execution on its substrate state, the clock and the occupied amplitude;
+the feedback reading is the amplitude norm (conserved: `nsq_phase`).
 -/
 
 noncomputable section
@@ -175,5 +178,84 @@ theorem rest_record_six_pillars (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < �
     let m := RestExecution.model (actualRestProtocol d hd) θ hθ
     Capacity m ∧ Margin m ∧ Map m ∧ Protocol m ∧ Toll m ∧ Governor m :=
   RestExecution.restExecution_six_pillars _ (actualRestProtocol_coherent d hd) θ hθ hπ
+
+/-! ## The record's substrate state
+
+The state is the clock and the occupied amplitude `(n, psi) : ℕ × (Sites → ℂ)`, starting at
+`(0, restMode d)`. One tick advances the clock and turns the mode by its eigenphase `theta`
+(`RestExecution.mode_phase_advance`): `psi -> exp(-i theta) psi`. The reading takes the reserve
+from the clock and the feedback from the amplitude norm, relative to the start. The norm is
+conserved (`nsq_phase`), so the feedback reads `1` at every tick: Governor is read from the
+amplitude itself (`restRecord`, `restRecord_six_pillars`). -/
+
+/-- The amplitude norm squared. -/
+def nsq (v : Sites → ℂ) : ℝ := (star v ⬝ᵥ v).re
+
+theorem phase_unit (x : ℝ) :
+    star (Complex.exp ((x : ℂ) * Complex.I)) * Complex.exp ((x : ℂ) * Complex.I) = 1 := by
+  rw [Complex.star_def, Complex.conj_mul', Complex.norm_exp_ofReal_mul_I]
+  norm_num
+
+/-- **A phase keeps the norm.** -/
+theorem nsq_phase (x : ℝ) (v : Sites → ℂ) :
+    nsq (Complex.exp ((x : ℂ) * Complex.I) • v) = nsq v := by
+  unfold nsq
+  rw [star_smul, smul_dotProduct, dotProduct_smul, smul_smul, phase_unit, one_smul]
+
+theorem nsq_eq (v : Sites → ℂ) : nsq v = ∑ i, Complex.normSq (v i) := by
+  unfold nsq
+  simp only [dotProduct, Pi.star_apply, Complex.re_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp [Complex.normSq_apply, Complex.mul_re] <;> ring
+
+theorem nsq_restMode_pos (d : ℝ) : 0 < nsq (restMode d) := by
+  rw [nsq_eq]
+  have h := Finset.single_le_sum (f := fun i => Complex.normSq (restMode d i))
+    (fun i _ => Complex.normSq_nonneg _) (Finset.mem_univ (Sum.inl 2))
+  have h2 : restMode d (Sum.inl 2) = 1 := by simp [restMode]
+  simp only [h2, Complex.normSq_one] at h
+  linarith
+
+/-- The occupied amplitude after `t` ticks. -/
+def restAmplitude (d θ : ℝ) (t : ℕ) : Sites → ℂ :=
+  Complex.exp (((-θ * t : ℝ) : ℂ) * Complex.I) • restMode d
+
+/-- One tick: the clock advances, the mode turns by `theta`. -/
+def recordTick (θ : ℝ) (s : ℕ × (Sites → ℂ)) : ℕ × (Sites → ℂ) :=
+  (s.1 + 1, Complex.exp (((-θ : ℝ) : ℂ) * Complex.I) • s.2)
+
+theorem recordTick_iterate (d θ : ℝ) (t : ℕ) :
+    (recordTick θ)^[t] (0, restMode d) = (t, restAmplitude d θ t) := by
+  induction t with
+  | zero => simp [restAmplitude]
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', ih]
+    simp only [recordTick, restAmplitude, smul_smul, ← Complex.exp_add, Nat.cast_succ]
+    congr 3
+    push_cast
+    ring
+
+/-- The reading: reserve from the clock, feedback the norm relative to the start. -/
+def recordRead (d θ : ℝ) (s : ℕ × (Sites → ℂ)) : State ℝ :=
+  ⟨(s.1 : ℝ) * (Real.pi - θ), 0, θ, nsq s.2 / nsq (restMode d)⟩
+
+/-- **The record at rest on its substrate state** (clock and occupied amplitude). -/
+def restRecord (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) :
+    AdmittedExecution ℝ UnitaryProtocol where
+  Sub := ℕ × (Sites → ℂ)
+  tick := recordTick θ
+  start := (0, restMode d)
+  read := recordRead d θ
+  model := RestExecution.model (actualRestProtocol d hd) θ hθ
+  reads_trace := by
+    intro t
+    rw [recordTick_iterate]
+    simp only [recordRead, restAmplitude, nsq_phase, div_self (nsq_restMode_pos d).ne']
+    rfl
+
+theorem restRecord_six_pillars (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < θ) (hπ : θ ≤ Real.pi) :
+    let m := (restRecord d hd θ hθ).model
+    Capacity m ∧ Margin m ∧ Map m ∧ Protocol m ∧ Toll m ∧ Governor m :=
+  (restRecord d hd θ hθ).six_pillars (rest_record_persists d hd θ hθ hπ)
 
 end PMAction.RestProtocol

@@ -96,8 +96,10 @@ Plan:
    `PillarNecessity.Model E P` (`ProtocolReading`); a unitary execution uses
    `UnitaryPillars.UnitaryProtocol` (coherent forces `J != 0`); the moving record is one
    (`MovingRecord.movingProtocol`, coherent iff `m != 0`). Rest: `RestProtocol` (scalar pair inside
-   `ReferenceDetuning.Hw d 0`; `rest_record_persists`, `rest_record_six_pillars`). Open: the real
-   substrate state in place of the tick count.
+   `ReferenceDetuning.Hw d 0`; `rest_record_persists`, `rest_record_six_pillars`). Substrate state:
+   `RestProtocol.restRecord` (clock and occupied amplitude; feedback the conserved norm). Open: the
+   tick is the mode's phase `exp(-i theta)`; derive it as the full one-tick update restricted to the
+   mode, and `theta` from `restEnergy` times the tick duration.
    Composites: `PMAction.CompositeExecution` (parts plus a binding Protocol; `pillars`,
    `unbound_not_persists`). Transitions: `PMAction.TransitionExecution` (before, handoff tick, carry,
    free products; `history_viable`, `not_persists_of_missing`). Each application owes which pillar

@@ -17,8 +17,8 @@ site (a pure time step, no spatial motion), read pillar by pillar.
 | Protocol | the two walls as a `UnitaryPillars.UnitaryProtocol`: unequal drives, coupling, locked ratio | an input `p` with `p.Coherent`; at rest `RestProtocol.actualRestProtocol` (the pair first-wall `beta = +1` / reference site 0 of `ReferenceDetuning.Hw d 0`, coupled by the hop; `rest_record_persists`); in motion `MovingRecord.movingProtocol` (coherent iff the light mass `m != 0`); on the rest Hamiltonian (reference detuning: drives `d` and `0`, coupling the inter-wall hop) KA `SectorPillarsCPG.nonzero_energy_both_walls`, `nonzero_mode_locked`, `remove_hop_breaks_relative` |
 | Capacity | intake: the line's principal-phase budget, `pi` per tick (`AlignedRestPhase.line_phase_bound`; `pi * Delta` per refresh, KA `SectorPillarsCPG.lineIntake`); demand: the mode's eigenphase `theta` per tick, which the update advances (`mode_phase_advance`) | `intake = pi`, `demand = theta <= pi`; the reserve grows by `pi - theta` per tick |
 
-The substrate state here is the tick count; the packet and the wall amplitudes enter through the
-readings. Given a coherent unitary wall Protocol, the record persists (`restExecution_persists`), so
+The substrate state here is the tick count; `RestProtocol.restRecord` is the same execution on the
+clock and the occupied amplitude, with feedback read from the amplitude norm. Given a coherent unitary wall Protocol, the record persists (`restExecution_persists`), so
 it has all six pillars (`AdmittedExecution.six_pillars`); Protocol there is the coupling `J != 0`.
 -/
 
