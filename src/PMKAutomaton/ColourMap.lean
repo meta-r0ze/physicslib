@@ -197,7 +197,7 @@ theorem lone_colour_no_readout (w : Fin 3 → ℂ)
   have a0 := h1 (Pi.single 0 1)
   have a1 := h1 (Pi.single 1 1)
   have a2 := h2 (Pi.single 2 1)
-  simp [dotProduct, Matrix.mulVec, Matrix.diagonal, Fin.sum_univ_three, Pi.single_apply] at a0 a1 a2
+  simp [dotProduct, Matrix.mulVec, Matrix.diagonal, Pi.single_apply] at a0 a1 a2
   ext i
   fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Pi.zero_apply] <;>
     first
@@ -207,7 +207,6 @@ theorem lone_colour_no_readout (w : Fin 3 → ℂ)
     | linear_combination (-1 / 2 : ℂ) * a1
     | linear_combination (1 / 2 : ℂ) * a1
     | linear_combination (-1 / 2 : ℂ) * a2
-    | linear_combination (1 / 2 : ℂ) * a2
 
 /-- **A pair readout is invariant** under any unitary acting on both. -/
 theorem pair_readout_invariant {n : Type*} [Fintype n] [DecidableEq n] (U : Matrix n n ℂ)

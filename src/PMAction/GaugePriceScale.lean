@@ -45,8 +45,7 @@ theorem basis_flags (U : Matrix n n ℂ) (hu : U ∈ unitary (Matrix n n ℂ)) :
     ∑ a, stateFlag U (Pi.single a 1) = (trace (1 - U)).re / 2 := by
   have hcol (a : n) : (Pi.single a 1 : n → ℂ) - U *ᵥ Pi.single a 1 = fun i => (1 - U) i a := by
     funext i
-    simp [Matrix.mulVec_single_one, Matrix.transpose_apply, Pi.single_apply, Matrix.one_apply,
-      Matrix.sub_apply]
+    simp [Pi.single_apply, Matrix.one_apply, Matrix.sub_apply]
   have hentry (a : n) : nsq (fun i => (1 - U) i a) =
       1 - 2 * (U a a).re + ∑ i, Complex.normSq (U i a) := by
     rw [ModeRecord.nsq_eq]
@@ -58,7 +57,7 @@ theorem basis_flags (U : Matrix n n ℂ) (hu : U ∈ unitary (Matrix n n ℂ)) :
         simp only [Matrix.sub_apply, Matrix.one_apply_eq, Complex.normSq_apply, Complex.sub_re,
           Complex.sub_im, Complex.one_re, Complex.one_im, ↓reduceIte]
         ring
-      · simp [Matrix.sub_apply, Matrix.one_apply, h]]
+      · simp [Matrix.sub_apply, h]]
     rw [Finset.sum_add_distrib, Finset.sum_ite_eq']
     simp
   have ht : (trace (1 - U)).re = ∑ a, (1 - (U a a).re) := by
