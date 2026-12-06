@@ -190,7 +190,7 @@ theorem principal_range (b : ℝ) (hb : 0 ≤ b) :
         rw [show (2 * Real.pi - b) / 2 = Real.pi - b / 2 by ring, Real.sin_pi_sub]
       have := hinj hmem1 hmem2 heq
       linarith
-    · push_neg at h2
+    · push Not at h2
       have hmem1 : (0 : ℝ) ∈ Set.Icc 0 b := ⟨le_rfl, hb⟩
       have hmem2 : 2 * Real.pi ∈ Set.Icc 0 b := ⟨by positivity, h2.le⟩
       have heq : Real.sin (0 / 2) ^ 2 = Real.sin (2 * Real.pi / 2) ^ 2 := by
