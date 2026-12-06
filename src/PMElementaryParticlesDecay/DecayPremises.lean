@@ -76,7 +76,7 @@ def premisesOf : Factor → List Premise
    [⟨"joint Q/B/L conservation at each vertex", model, "WalkCharge.wall_charge_iff; CatalogueSelection (EP TODO)"⟩]
  | .radiative =>
    [⟨"one-loop factor 1 - (alpha/2 pi)(pi^2 - 25/4) and the higher Delta q terms", model,
-      "Kinoshita-Sirlin; van Ritbergen-Stuart hep-ph/9904240 (Standard Model, supplied; retired MuonQEDLoops)"⟩]
+      "Kinoshita-Sirlin; van Ritbergen-Stuart hep-ph/9904240 (Standard Model, supplied; retired MuonQEDLoops). Reduced to the fixed-q^2 heavy-to-light function F1: int_0^1 F1 = pi^2 - 25/4 (tools/radiative_factorization_check.py); F1 still to derive (TODO)"⟩]
  | .runningCoupling =>
    [⟨"alpha_r^-1 = alpha^-1 - (2/3 pi) ln(m/m_e)", model,
       "leptonic vacuum polarization (Standard Model, supplied); check PMAction.RunningCoefficients.bContent for one charged Dirac lepton"⟩]
