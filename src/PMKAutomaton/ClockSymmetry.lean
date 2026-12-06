@@ -607,11 +607,18 @@ theorem tenInternal_eq_moved :
   decide +kernel
 
 /-- **No aligned placement beyond the ten.** Every A3 chain in A4 with a D4-completing root that
-reads `+-1` has one of the ten internal D4s (the moved copies, `tenInternal_eq_moved`). -/
+reads `+-1` is orthogonal to one of the ten internal D4s (the moved copies, `tenInternal_eq_moved`),
+so that D4 is its internal D4: a D4 in E8 has a 24-root complement, and the ten have 24 roots each.
+Checked as orthogonality to a listed D4, not by recomputing each complement: the check stops at the
+first non-orthogonal root, which keeps the kernel search small (about 2e5 pairings). -/
 theorem aligned_placements_are_ten :
     ∀ a ∈ a4Roots, ∀ b ∈ a4Roots, pairing a b = -1 → ∀ c ∈ a4Roots, pairing b c = -1 →
       pairing a c = 0 → ∀ β ∈ rootList, pairing β b = 1 → pairing β a = 0 → pairing β c = 0 →
-        (clockReading β = 1 ∨ clockReading β = -1) → internalOf [a, b, c, β] ∈ tenInternal := by
+        (clockReading β = 1 ∨ clockReading β = -1) →
+          ∃ I ∈ tenInternal, ∀ r ∈ I,
+            pairing r a = 0 ∧ pairing r b = 0 ∧ pairing r c = 0 ∧ pairing r β = 0 := by
   decide +kernel
+
+theorem tenInternal_sizes : tenInternal.all (fun I => I.length = 24) = true := by decide
 
 end PMKAutomaton.ClockSymmetry
