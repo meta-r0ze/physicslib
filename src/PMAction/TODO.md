@@ -4,7 +4,7 @@
 
 - **Admission (shared with PMKAutomaton and PMElementaryParticles).** Four items ask the same thing:
   tie an abstract operator to an admitted, occupied, persisting configuration. Survey and a shared
-  definition: see Admission below.
+  definition: see Execution below.
   - Native admission: instantiate the root-kernel envelope with physical invariant features, the
     clock/reference symmetry representation and a required occupied configuration
     (`GeneratorConstraints.Data`, `Admissible`; downstream `GeneratorConstraintBoundary`).
@@ -66,10 +66,10 @@
   216-dimensional operator and the spin-up rms radius in Lean. The existing exact subspace and radius
   calculations are in `tools/carrier_mode_exact.py` and `tools/carrier_rms_certificate.py`.
 
-## Admission: records, interfaces, transitions (2026-12-06)
+## Execution (`Execution/`): records, interfaces, transitions
 
 About 30 items in ten TODOs ask for an "admitted", "occupied" or "executed" object. They sort into
-three layers (shapes in `Execution/`, OVERVIEW "Admitted execution"):
+three layers (checked results: OVERVIEW, "Execution"):
 
 1. **Records.** One object's own execution read as a six-pillar `PillarNecessity.Model` with
    `Persists` proved (`AdmittedExecution`, `ModeRecord`). Instances: `RestProtocol.restRecord`,
@@ -115,3 +115,8 @@ Running through all three: a selection or a bound needs a positive price floor
   `w2 = 4.43-4.46` (data, not derived; own-event accounting and Economy give one readout each,
   `EventRequirements.own_event_tolls`, so the extra readouts need a source). Then the floor and
   `tau`. Also open: the preparation selecting the occupied mode.
+
+Pillars of the record still read rather than derived (OVERVIEW, "Execution"): Capacity's intake (the
+line budget), Map (reference, drift, `mapGain = 1`), Margin (the half-link viable cell). Next, in
+order: (1) a composite instance with a real overhead, labels and transfer law (a hadron cone);
+(2) Map and Margin of the record from its own update; (3) the calibration chain (`s`, floor, `tau`).
