@@ -104,8 +104,11 @@ Running through all three: a selection or a bound needs a positive price floor
   mass: the light records take their light mass from FC's rows (downstream instances: Hadrons
   `nucleon`, Decay `MuonTransition`); the floor is FC's electron unit (`UnitSubsumption`), which
   `PersistingSelection` and `FloorSelection` explain (the lightest moving mass is a positive floor).
-  Open: decide the wire's role (mixing only, or derive FC's rows from it and retire one); the tick
-  duration `tau` from `m_e tau = 1/Delta` with FC's unit; the preparation selecting the occupied mode.
+  The wire's role is mixing only (`tools/wire_tier_check.py`): on the resonance its spectrum is
+  (0, ~sqrt(2) k, ~s), so its three slots are FC's three tiers, but slot 0 is a zero mode (FC's
+  tier-0 unit fills it) and `s` is FC's tau/mu row ratio, which no tier provision gives. Its
+  diagonal weights come from FC's rows. Open: the tick duration `tau` from `m_e tau = 1/Delta` with
+  FC's unit; the preparation selecting the occupied mode.
 
 Pillars of the record still resting on readings (OVERVIEW, "Execution"): "the record is its site"
 (Margin) and one line per record (Capacity). The principal branch `pi` (Capacity's budget, Map's
