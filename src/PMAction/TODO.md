@@ -66,7 +66,7 @@ Plan:
 1. One interface, here in PMAction (the lowest library with substrate dynamics): an admitted
    execution is a lattice state type, a tick update, an occupied initial state and a projection to
    `PillarNecessity.State` whose trace meets the `Model` step equations; it owes `Persists`.
-   Done: `PMAction.Admission.AdmittedExecution`, `six_pillars`, `trace_viable`.
+   Done: `PMAction.AdmittedExecution` (`AdmittedExecution`, `six_pillars`, `trace_viable`).
 2. A first complete instance, chosen as the simplest persisting object: the reference-generation
    charged record at rest (`MassHop.rest_on_time_steps`: a pure time step, every branch closing
    within the tick, no long branch). Field readings and their sources:
@@ -75,7 +75,7 @@ Plan:
    | --- | --- | --- | --- |
    | state, tick, start | the record's packet under one link firing per tick; start on a rest packet | `MassHop.packets`, `isTimeStep`; `PMAction.MassCurrency.energy_events` | in place |
    | Toll: `tollFloor` | one tick: the update is discrete | the tick count | forced |
-   | Governor: `gain`, `feedback` | the amplitude norm; the update is unitary, so gain 1 | `UnitaryPillars.feedback_governor`, `gain_exactly_one`; the reversible automaton | forced once the update's unitarity is cited |
+   | Governor: `gain`, `feedback` | the amplitude norm; the update is unitary, so gain 1 | `UnitaryPillars.feedback_governor`, `gain_exactly_one`; the update's factors are unitary (`PMAction.Admission.direction_admitted`, `coin_admitted`) | forced |
    | Capacity: `intake`, `demand` | one event per refresh demanded (rest phase, one radian per refresh); intake the refresh itself | `OccupancyCost.cost_oneEvent` | demand in place; intake open |
    | Map: `reference`, `drift`, `mapGain` | the held reference phase; drift the phase per tick; restored every refresh | `OccupancyCost` unit; `RegulatoryLabels.restores_iff` (TierPersistence) | in place as readings |
    | Margin: `position`, `viable`, `radius` | displacement from the rest site in link units; viable the open half-link cell (a smaller displacement returns to the same site) | a nearest-site lemma on the lattice | open, small |
