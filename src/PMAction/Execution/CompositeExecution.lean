@@ -1,52 +1,74 @@
 import PMAction.Execution.AdmittedExecution
+import PersistenceMechanics.ReversibleEncoding
+import PersistenceMechanics.ImpedanceMatching
 
 /-!
-# Composite execution: admitted parts held by a binding Protocol
+# Composite execution: admitted parts, a binding, and their interface
 
 Several TODO rows ask for "an instance whose components are admitted instances": the proton and
 neutron cones (Hadrons), meson cell budgets (Hadrons), `System` and `SystemTower` (Atoms). This
 module gives that shape once.
 
-A composite has `n` parts, each an `AdmittedExecution E P`, and one binding Protocol reading
-`binding : Q` (for example a `UnitaryPillars.UnitaryProtocol` between two parts). Its substrate
-state is the tuple of part states and its tick is the parts' ticks side by side (`tick_iterate`).
+A composite has `n` parts (each an `AdmittedExecution E P`), a binding Protocol reading
+`binding : Q`, and an `Interface` governed by Paper III's three nested rules:
 
-`Persists`: every part persists and the binding is coherent. Then:
+* Capacity Partitioning: the interface's `overhead` per tick is paid from the parts' slack
+  (intake minus demand, `slack`).
+* Reversible Encoding: the composite reads its parts' labels relative to a reference part
+  (`differences`), so only up to one global shift (`reads_up_to_shift`,
+  `ReversibleEncoding.differences_eq_iff`); a single part reads no label
+  (`single_part_reads_nothing`).
+* Impedance Matching: the load at the boundary is within reserve (`Admissible`).
 
-* `pillars`: every part has its six pillars and the binding is present (for a unitary binding: its
-  coupling is nonzero). A bound composite needs the exchange between its parts.
-* `part_viable`: every part reads as viable at every tick of the composite.
-* `unbound_not_persists`: a binding that is not present cannot hold the composite.
-
-The binding acts on the parts' relative phase, not on their own readings: the part models are
-unchanged. An application owes the binding reading (its drives and coupling) from the parts'
-own update. Substrate-independent apart from `AdmittedExecution`.
+The state is the tuple of part states and the tick is the parts' ticks side by side
+(`tick_iterate`). `Persists`: every part persists, the binding is coherent, the overhead fits the
+slack, and the boundary transfer is admissible. Then `pillars` (six pillars in every part and the
+binding present), `part_viable`, `unbound_not_persists`, `unbounded_overhead_not_persists` (an
+overhead above every bound, such as an isolated source's field, `FluxShells`, sinks it) and
+`transfer_admissible`. An application owes the binding, the overhead, the labels and the transfer
+law from its own update.
 -/
 
 noncomputable section
 namespace PMAction.Execution
-open PersistenceMechanics.PillarNecessity
+open PersistenceMechanics PersistenceMechanics.PillarNecessity
 
-/-- `n` admitted parts and the Protocol reading that binds them. -/
-structure CompositeExecution (E : Type*) [NormedAddCommGroup E] (P Q : Type*) (n : ℕ) where
+/-- The interface between a composite and its `n` parts (Paper III's three nested rules): the
+overhead it adds per tick (Capacity Partitioning), the parts' labels and a reference part
+(Reversible Encoding: the composite reads labels relative to the reference), and the load at its
+boundary with its transfer law (Impedance Matching). -/
+structure Interface (n : ℕ) (G : Type*) where
+  overhead : ℝ
+  overhead_nonneg : 0 ≤ overhead
+  label : Fin n → G
+  ref : Fin n
+  incident : ℝ
+  reserve : ℝ
+  source : ℝ
+  load : ℝ
+
+/-- `n` admitted parts, the Protocol reading that binds them, and their interface. -/
+structure CompositeExecution (E : Type*) [NormedAddCommGroup E] (P Q : Type*) (n : ℕ)
+    (G : Type*) where
   part : Fin n → AdmittedExecution E P
   binding : Q
+  interface : Interface n G
 
 namespace CompositeExecution
 
-variable {E : Type*} [NormedAddCommGroup E] {P Q : Type*} {n : ℕ}
+variable {E : Type*} [NormedAddCommGroup E] {P Q : Type*} {n : ℕ} {G : Type*}
 
 /-- The composite substrate state: one state per part. -/
-abbrev Sub (c : CompositeExecution E P Q n) : Type := ∀ i, (c.part i).Sub
+abbrev Sub (c : CompositeExecution E P Q n G) : Type := ∀ i, (c.part i).Sub
 
 /-- One composite tick: every part ticks. -/
-def tick (c : CompositeExecution E P Q n) : c.Sub → c.Sub := fun s i => (c.part i).tick (s i)
+def tick (c : CompositeExecution E P Q n G) : c.Sub → c.Sub := fun s i => (c.part i).tick (s i)
 
 /-- The composite start: every part at its start. -/
-def start (c : CompositeExecution E P Q n) : c.Sub := fun i => (c.part i).start
+def start (c : CompositeExecution E P Q n G) : c.Sub := fun i => (c.part i).start
 
 /-- The composite trace is the parts' traces side by side. -/
-theorem tick_iterate (c : CompositeExecution E P Q n) (t : ℕ) (i : Fin n) :
+theorem tick_iterate (c : CompositeExecution E P Q n G) (t : ℕ) (i : Fin n) :
     (c.tick^[t] c.start) i = (c.part i).tick^[t] (c.part i).start := by
   induction t with
   | zero => rfl
@@ -54,29 +76,77 @@ theorem tick_iterate (c : CompositeExecution E P Q n) (t : ℕ) (i : Fin n) :
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ← ih]
     rfl
 
+/-- The parts' slack: intake minus demand, summed. The interface's overhead is paid from it. -/
+def slack (c : CompositeExecution E P Q n G) : ℝ :=
+  ∑ i, ((c.part i).model.intake - (c.part i).model.demand)
+
+/-! ## Encoding: the composite reads its parts' labels relative to the reference -/
+
+section Encoding
+variable [AddCommGroup G]
+
+/-- The labels the composite reads: each part's label relative to the reference part's. -/
+def differences (c : CompositeExecution E P Q n G) : Fin n → G :=
+  fun i => c.interface.label i - c.interface.label c.interface.ref
+
+/-- **The composite reads its labels up to one global shift** (`ReversibleEncoding.differences_eq_iff`). -/
+theorem reads_up_to_shift (c d : CompositeExecution E P Q n G)
+    (href : c.interface.ref = d.interface.ref) :
+    c.differences = d.differences ↔ ∃ g : G, ∀ i, c.interface.label i = d.interface.label i + g := by
+  unfold differences
+  rw [href]
+  exact ReversibleEncoding.differences_eq_iff d.interface.ref _ _
+
+/-- **A single part reads no label**: with no partner, the only difference is its own, zero. -/
+theorem single_part_reads_nothing (c : CompositeExecution E P Q 1 G) : c.differences = 0 := by
+  funext i
+  simp [differences, Subsingleton.elim i c.interface.ref]
+
+end Encoding
+
 variable [ProtocolReading P] [ProtocolReading Q]
 
-/-- Every part persists and the binding is coherent. -/
-def Persists (c : CompositeExecution E P Q n) : Prop :=
-  (∀ i, (c.part i).Persists) ∧ ProtocolReading.Coherent c.binding
+/-- Every part persists, the binding is coherent, the overhead is paid from the parts' slack
+(Capacity Partitioning), and the boundary load is within reserve (Impedance Matching). -/
+def Persists (c : CompositeExecution E P Q n G) : Prop :=
+  (∀ i, (c.part i).Persists) ∧ ProtocolReading.Coherent c.binding ∧
+    c.interface.overhead ≤ c.slack ∧
+      ImpedanceMatching.Admissible c.interface.incident c.interface.reserve c.interface.source
+        c.interface.load
 
 /-- **A persisting composite:** six pillars in every part, and the binding present. -/
-theorem pillars (c : CompositeExecution E P Q n) (hp : c.Persists) :
+theorem pillars (c : CompositeExecution E P Q n G) (hp : c.Persists) :
     (∀ i, Capacity (c.part i).model ∧ Margin (c.part i).model ∧ Map (c.part i).model ∧
       Protocol (c.part i).model ∧ Toll (c.part i).model ∧ Governor (c.part i).model) ∧
       ProtocolReading.Present c.binding :=
-  ⟨fun i => (c.part i).six_pillars (hp.1 i), ProtocolReading.necessary _ hp.2⟩
+  ⟨fun i => (c.part i).six_pillars (hp.1 i), ProtocolReading.necessary _ hp.2.1⟩
 
 /-- Every part reads as viable at every composite tick. -/
-theorem part_viable (c : CompositeExecution E P Q n) (hp : c.Persists) (i : Fin n) (t : ℕ) :
+theorem part_viable (c : CompositeExecution E P Q n G) (hp : c.Persists) (i : Fin n) (t : ℕ) :
     Viable (c.part i).model ((c.part i).read ((c.tick^[t] c.start) i)) := by
   rw [tick_iterate]
   exact (c.part i).trace_viable (hp.1 i) t
 
 /-- **No binding, no composite.** -/
-theorem unbound_not_persists (c : CompositeExecution E P Q n)
+theorem unbound_not_persists (c : CompositeExecution E P Q n G)
     (h : ¬ ProtocolReading.Present c.binding) : ¬ c.Persists :=
-  fun hp => h (ProtocolReading.necessary _ hp.2)
+  fun hp => h (ProtocolReading.necessary _ hp.2.1)
+
+/-- **An overhead with no bound sinks the composite** (Capacity Partitioning; the overhead of an
+isolated source is the field it must hold, `PersistenceMechanics.FluxShells`). -/
+theorem unbounded_overhead_not_persists (c : CompositeExecution E P Q n G) (k : ℝ) (hk : 0 < k)
+    (h : ∀ N : ℕ, k * N ≤ c.interface.overhead) : ¬ c.Persists := by
+  intro hp
+  obtain ⟨N, hN⟩ := exists_nat_gt (c.slack / k)
+  rw [div_lt_iff₀ hk] at hN
+  have := h N
+  linarith [hp.2.2.1]
+
+/-- The boundary transfer of a persisting composite is within its reserve. -/
+theorem transfer_admissible (c : CompositeExecution E P Q n G) (hp : c.Persists) :
+    ImpedanceMatching.Admissible c.interface.incident c.interface.reserve c.interface.source
+      c.interface.load :=
+  hp.2.2.2
 
 end CompositeExecution
 end PMAction.Execution

@@ -34,14 +34,12 @@
   lattice. This is the flux floor of `PersistenceMechanics.FluxShells` for colour (EP TODO,
   confinement). Candidate tool: the polymer/contour machinery of `MassGap` (Dobrushin criterion,
   `PolymerConvergence`); check whether `β = 1/2` is inside its convergence region.
-- **Composite interface (Paper III).** `Execution.CompositeExecution` binds parts by a Protocol
-  reading only. The interface between a composite and its parts is governed by the three nested
-  rules: overhead within capacity (`CapacityPartitioning`), parts encoded relative to a reference
-  (`ReversibleEncoding.relational`; a lone colour is the unrecoverable global shift,
-  `differences_without_reference_not_injective`, KA `ColourMap.lone_colour_no_readout`), and a
-  transfer law at the boundary (`ImpedanceMatching`). Give the binding that interface data; then
-  confinement reads as an isolated source with no reference and unbounded overhead
-  (`FluxShells.isolated_source_not_persists`).
+- **Composite interface (Paper III): shape done.** `Execution.CompositeExecution` carries an
+  `Interface` (overhead paid from the parts' slack; labels read relative to a reference part,
+  `reads_up_to_shift`, `single_part_reads_nothing`; boundary transfer `Admissible`) with
+  `unbounded_overhead_not_persists`. Open: instances (Hadrons cones and meson budgets, Atoms
+  `System`), each owing its overhead, labels and transfer law from its own update; for colour the
+  overhead's bound is the area-law item above.
 
 ## Minor
 
@@ -75,7 +73,7 @@ three layers (shapes in `Execution/`, OVERVIEW "Admitted execution"):
    rules (`PersistenceMechanics`): overhead within capacity (`CapacityPartitioning`), parts encoded
    relative to a reference (`ReversibleEncoding`), transfer within reserve at the boundary
    (`ImpedanceMatching`). An interface has no record of its own; it has an overhead, an encoding and
-   a transfer law. `CompositeExecution` holds only a Protocol reading today (Major item above).
+   a transfer law. `CompositeExecution` carries this as an `Interface`.
 3. **Transitions.** One execution handing off to others (`TransitionExecution`): the pillar the
    `before` record lacks, the carry, what it conserves. A transition that opens or closes a binding
    is an interface change.
