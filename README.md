@@ -15,14 +15,14 @@ PM applied to the Vacuum
  * [Action](src/PMAction) - PM dynamics on the substrate to get the Lagrangian and General Relativity and gauge/scalar transport.
  * [Constants](src/PMConstants) - The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
 
-PM applied to the E8 substrate
+PM applied to the E8 substrate action
  * [KAutomaton](src/PMKAutomaton) - Aligned E8 geometry, clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
- * [Elementary Particles](src/PMElementaryParticles) - Carrier catalogue, labels and generation geometry; stability and the mass-free decay machinery. The Tier Ladder lives in PMFermionConstants.
  * [Fermion Constants](src/PMFermionConstants) - Fermion-sector partition coefficients: Tier Ladder subsystems, rows and permanent v1/v2 records.
+ * [Elementary Particles](src/PMElementaryParticles) - Carrier catalogue, labels and generation geometry; stability and the mass-free decay machinery. The Tier Ladder lives in PMFermionConstants.
+ * [Elementary Particle Decays](src/PMElementaryParticlesDecay) - Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
  * [Flavor](src/PMFlavor) - Information transfer (flavor mixing, wall spectra, propagation)
  
 PM applied on top of the Tier Ladder
- * [Elementary Particle Decays](src/PMElementaryParticlesDecay) - Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths.
  * [Hadrons](src/PMHadrons) - Composites systems: proton, neutron, etc. Their mass and decays.
  * [Atoms](src/PMAtoms) - Further recursive systems: nucleus (the shape is sort of like chemistry), shell, atom (e8p has full periodic table list of particles that can persist)
 
