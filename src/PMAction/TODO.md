@@ -79,10 +79,15 @@ Open, by object (the shapes and the record instances are in the OVERVIEW, "Admit
   `k/K = alpha/2` (`PersistenceSelections` 1, free spectator ports, equal legs), the coherent
   reading (selection 2: masses are singular values), the class-blind other wall `kappa_O = 1`
   (`CarrierAdmittance.uniform_hop`) and the resonance. Left: the heavy-label weight `s` per protocol
-  (a Toll on the node legs only, `EventRequirements.node_toll_raises_heavy`: `s = s_0 exp(T/2)`;
-  signed `Y_R` orders e, d, u as the data do; a Toll linear in `Y_R` predicts
-  `ln(s_u/s_e)/ln(s_d/s_e) = 5/2`, the fitted `s` give 2.33-2.36, quark ratios scale-dependent),
-  then the floor and `tau`. Also open: the preparation selecting the occupied mode.
+  (a Toll on the node legs only, `EventRequirements.node_toll_raises_heavy`: `s = s_0 exp(T/2)`).
+  A Toll linear in signed `Y_R` has no mechanism: flag Tolls are even in the hypercharge
+  (`ProtocolFlagCosts`, flags `sin^2` of the hypercharge phase, `|Y|` in ratio d:u:e = 1:2:3), and no
+  function of `|Y|` alone orders e < d < u. The live form is EP `ProtocolFlagCosts.survival_ladder`:
+  `w1` lepton-only readouts (step `pi/2`) and `w2` full readouts (`3 pi/2`) per cycle give
+  `T_e - T_d = 3 w1/4`, `T_d - T_u = w2 - w1/2`. The fitted `s` need `w1 = 2.92-2.98`,
+  `w2 = 4.43-4.46` (data, not derived; own-event accounting and Economy give one readout each,
+  `EventRequirements.own_event_tolls`, so the extra readouts need a source). Then the floor and
+  `tau`. Also open: the preparation selecting the occupied mode.
 - **Vacuum cell.** Capacity and Toll of the cell as an execution (`CommonResponse.bookedCapacity`).
 - **Colour record.** Map and Margin for an isolated non-singlet (KA `ColourMap`).
 - **Currents and decays.** Each transition owes the pillar `before` lacks, the carry from its own
