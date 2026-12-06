@@ -626,17 +626,19 @@ def formulaHeads : List Name :=
    ``Real.sqrt, ``Real.log, ``Real.exp, ``OfNat.ofNat, ``OfScientific.ofScientific,
    ``Nat.cast, ``Int.cast, ``Rat.cast, ``ite, ``dite]
 
+/-- Compiler-generated matcher names (`foo.match_1`). -/
+def isMatcherName (n : Name) : Bool := (n.toString.splitOn "match_").length > 1
+
 /-- Follow aliases to the first arithmetic body. -/
 partial def formulaBody (e : Expr) (fuel : Nat := 12) : MetaM Expr := do
   let e := e.headBeta
   let f := e.getAppFn
   if fuel = 0 || !f.isConst || formulaHeads.contains f.constName! then return e
-  if (f.constName!.toString.splitOn "match_").length > 1 then return e
+  if isMatcherName f.constName! then return e
   match ← unfoldDefinition? e with
   | some e' =>
     let e' := e'.headBeta
-    if (e'.getAppFn.constName?.map (·.toString.splitOn "match_" |>.length > 1)).getD false then
-      return e
+    if (e'.getAppFn.constName?.map isMatcherName).getD false then return e
     formulaBody e' (fuel - 1)
   | none => return e
 
