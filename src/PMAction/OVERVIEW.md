@@ -737,7 +737,7 @@ operator does not share this identity (`reverse_reciprocal_invariants_differ`).
 The [KA inventory](../PMKAutomaton/OVERVIEW.md#carrier-ratio-what-the-tree-supplies)
 lists supplied amplitudes, coordinate counts, and boundary-conditioned admittances.
 None selects the physical carrier ratio without a class/wall-resolved event and
-clock map. Koide still needs its named GenerationRecord premise.
+clock map. (The Koide premise module was retired; git history.)
 
 ## Mass currency
 

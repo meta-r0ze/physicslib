@@ -33,6 +33,6 @@ unique inverse fit. Physical branch, orientation and normalization remain inputs
 - [Common-scale benchmark](mz_running_benchmark.json): published Full-SM M_Z
   values and provenance. Its older input vintage is stated explicitly.
 
-Koide requires the named GenerationRecord and mass-identification premises.
+Koide requires the GenerationRecord and mass-identification premises (the EP Koide modules were retired; git history).
 An inverse tau/mu fit is not an independent mass prediction. The reporter in
 [tools/e8p](../../e8p/README.md) only reads Values and makes forward comparisons.

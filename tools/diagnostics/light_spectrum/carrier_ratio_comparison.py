@@ -85,7 +85,7 @@ def comparison(raw, mz):
                   'A class/wall-resolved carrier-amplitude readout would distinguish the branches.', '',
                   '## Conditional Koide projection', '',
                   'For R = m_tau/m_mu supplied by the free-t spectrum, set y = sqrt(R) and',
-                  'x = sqrt(m_e/m_mu). The named GenerationRecord premise in EP `KoideSelection`',
+                  'x = sqrt(m_e/m_mu). The GenerationRecord premise (retired EP `KoideSelection`, git history)',
                   'gives Q = 2/3. Then x^2 - 4(1+y)x + 1+y^2-4y = 0.',
                   'The ordered light-electron branch is x = 2(1+y)-sqrt(3(1+4y+y^2)).',
                   'The other quadratic root does not have x^2 < 1. No GenerationRecord selection',
