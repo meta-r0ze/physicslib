@@ -73,7 +73,7 @@ theorem movingProtocol_coherent (ε m E : ℝ) (hε : ε ≠ 0) (v : Fin 2 → �
     (movingProtocol ε m E hε v hboth).Coherent := by
   unfold UnitaryProtocol.Coherent movingProtocol
   dsimp only
-  rw [ite_cond_eq_false _ _ (eq_false hm)]
+  simp only [hm, ↓reduceIte]
   exact eigenmode_locked E v
 
 /-- A coherent moving record has the exchange (`UnitaryPillars.unitary_protocol_necessary`). -/

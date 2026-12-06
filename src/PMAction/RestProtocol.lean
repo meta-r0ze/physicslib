@@ -64,8 +64,7 @@ theorem noHop_first (d t : ℝ) (v : Sites → ℂ) :
 
 theorem noHop_reference (d t : ℝ) (v : Sites → ℂ) :
     (noHop d t *ᵥ v) (Sum.inr 0) = v (Sum.inr 0) := by
-  simp [noHop, fromBlocks, Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Fin.sum_univ_four,
-    Matrix.one_apply]
+  simp [noHop, fromBlocks, Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Matrix.one_apply]
 
 /-- **With the hop removed the pair is uncoupled**, with drives `d` and `0`. -/
 theorem noHop_pair (d t : ℝ) (v : Sites → ℂ) :
@@ -92,7 +91,7 @@ def restProtocol (d : ℝ) (hd : d ≠ 0) (s E : ℝ) (v : Sites → ℂ)
   flow_uncoupled := by
     intro hJ
     have hs : s = 0 := Complex.ofReal_eq_zero.mp hJ
-    rw [ite_cond_eq_true _ _ (eq_true hs)]
+    simp only [hs, eq_self, ↓reduceIte]
     funext t
     exact noHop_pair d t v
 
@@ -102,7 +101,7 @@ theorem restProtocol_coherent (d : ℝ) (hd : d ≠ 0) (s E : ℝ) (v : Sites �
     (restProtocol d hd s E v hboth).Coherent := by
   unfold UnitaryProtocol.Coherent restProtocol
   dsimp only
-  rw [ite_cond_eq_false _ _ (eq_false hs)]
+  simp only [hs, ↓reduceIte]
   exact eigenmode_locked E _
 
 /-- **A coherent rest Protocol has the hop.** -/
@@ -133,9 +132,14 @@ theorem rest_mode (d : ℝ) :
     simp [restMode, ReferenceDetuning.Hw, beta, gamma, DomainWallSpectrum.hop,
       DomainWallSpectrum.back, DomainWallSpectrum.plus, DomainWallSpectrum.minus, fromBlocks,
       Matrix.mulVec, Matrix.vecMul, dotProduct, Fin.sum_univ_four, Fintype.sum_sum_type,
-      Matrix.smul_apply, Matrix.add_apply, Matrix.one_apply, Matrix.mul_apply, Matrix.sub_apply]
+      Matrix.smul_apply, Matrix.add_apply, Matrix.one_apply, Matrix.sub_apply]
   all_goals (try field_simp)
-  all_goals first | ring | linear_combination hE2 | linear_combination -hE2
+  all_goals first
+    | linear_combination hE2
+    | linear_combination (-1 : ℂ) * hE2
+    | linear_combination (-2 : ℂ) * hE2
+    | linear_combination (2 : ℂ) * hE2
+    | linear_combination (0 : ℂ) * hE2
 
 /-- Both pair components of `restMode` are nonzero. -/
 theorem restMode_both (d : ℝ) : restPair (restMode d) 0 ≠ 0 ∧ restPair (restMode d) 1 ≠ 0 := by
