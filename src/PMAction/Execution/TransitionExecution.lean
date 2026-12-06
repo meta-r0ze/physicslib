@@ -1,4 +1,5 @@
 import PMAction.Execution.AdmittedExecution
+import PMAction.Execution.CompositeExecution
 
 /-!
 # Transition: one admitted execution handing off to its products
@@ -20,8 +21,16 @@ state (`carry_start`). The products are free: a bound set of products is one
 * `history_viable`: then the joined history reads as viable at every tick: `before` up to the
   handoff, each product from it on.
 
-Open (owed by each application): which pillar `before` lacks, the carry map from its own update,
-and the quantities the carry conserves (charge, energy, reserve).
+Heavy objects are composites, not records: one mode record holds at most `pi Delta` electron masses
+at the physical tick (`ModeRecord.single_line_iff`), so the muon, the tau and the nucleon are
+`CompositeExecution`s of lines. `CompositeTransition` is the same shape with a composite `before`:
+every part is viable until the handoff (`CompositeExecution.ViableUntil`), and
+`CompositeTransition.history_viable` joins every part's history to every product's.
+`CompositeExecution.not_persists_of_part`: a composite with a failing part does not persist.
+
+Open (owed by each application): which pillar `before` lacks (for a composite: which part, or the
+binding or the interface), the carry map from its own update, and the quantities the carry conserves
+(charge, energy, reserve).
 -/
 
 noncomputable section
@@ -90,4 +99,73 @@ theorem product_pillars (x : TransitionExecution E P n) (h : x.Holds) (i : Fin n
   (x.products i).six_pillars (h.2 i)
 
 end TransitionExecution
+/-! ## Transitions from a composite -/
+
+namespace CompositeExecution
+
+variable {Q : Type*} {k : ℕ} {G : Type*}
+
+/-- Every part robustly viable for ticks `0 .. T`. -/
+def ViableUntil (c : CompositeExecution E P Q k G) (T : ℕ) : Prop :=
+  ∀ i, (c.part i).ViableUntil T
+
+/-- **A failing part sinks the composite.** -/
+theorem not_persists_of_part [ProtocolReading Q] (c : CompositeExecution E P Q k G) (i : Fin k)
+    (h : ¬ (c.part i).Persists) : ¬ c.Persists :=
+  fun hp => h (hp.1 i)
+
+/-- A persisting composite is viable until every tick. -/
+theorem viableUntil_of_persists [ProtocolReading Q] (c : CompositeExecution E P Q k G)
+    (hp : c.Persists) (T : ℕ) : c.ViableUntil T :=
+  fun i => (c.part i).viableUntil_of_persists (hp.1 i) T
+
+end CompositeExecution
+
+/-- A composite `before` handing off to `n` free products at tick `handoff`. -/
+structure CompositeTransition (E : Type*) [NormedAddCommGroup E] (P Q : Type*) (k : ℕ) (G : Type*)
+    (n : ℕ) where
+  before : CompositeExecution E P Q k G
+  products : Fin n → AdmittedExecution E P
+  handoff : ℕ
+  carry : before.Sub → ∀ j, (products j).Sub
+  carry_start : ∀ j, (products j).start = carry (before.tick^[handoff] before.start) j
+
+namespace CompositeTransition
+
+variable {Q : Type*} {k : ℕ} {G : Type*} {n : ℕ}
+
+/-- Every part of `before` is viable until the handoff and every product persists. -/
+def Holds (x : CompositeTransition E P Q k G n) : Prop :=
+  x.before.ViableUntil x.handoff ∧ ∀ j, (x.products j).Persists
+
+/-- Before the handoff, every part reads as viable on the composite trace. -/
+theorem part_viable (x : CompositeTransition E P Q k G n) (h : x.Holds) (i : Fin k) (t : ℕ)
+    (ht : t ≤ x.handoff) :
+    Viable (x.before.part i).model
+      ((x.before.part i).read ((x.before.tick^[t] x.before.start) i)) := by
+  rw [CompositeExecution.tick_iterate, ← (x.before.part i).reads_trace t]
+  simpa [perturb] using h.1 i t ht 0 (by simpa using (x.before.part i).model.radius_pos)
+
+/-- From the handoff on, each product reads as viable, starting at the carried state. -/
+theorem product_viable (x : CompositeTransition E P Q k G n) (h : x.Holds) (j : Fin n) (t : ℕ) :
+    Viable (x.products j).model ((x.products j).read
+      ((x.products j).tick^[t] (x.carry (x.before.tick^[x.handoff] x.before.start) j))) := by
+  rw [← x.carry_start j]
+  exact (x.products j).trace_viable (h.2 j) t
+
+/-- **The joined history is viable at every tick**: every part of `before` up to the handoff,
+every product from it on. -/
+theorem history_viable (x : CompositeTransition E P Q k G n) (h : x.Holds) (t : ℕ) :
+    (t ≤ x.handoff → ∀ i, Viable (x.before.part i).model
+      ((x.before.part i).read ((x.before.tick^[t] x.before.start) i))) ∧
+      (x.handoff ≤ t → ∀ j, Viable (x.products j).model ((x.products j).read
+        ((x.products j).tick^[t - x.handoff] (x.carry (x.before.tick^[x.handoff] x.before.start) j)))) :=
+  ⟨fun ht i => x.part_viable h i t ht, fun _ j => x.product_viable h j (t - x.handoff)⟩
+
+/-- A persisting composite and persisting products give a holding transition. -/
+theorem holds_of_persists [ProtocolReading Q] (x : CompositeTransition E P Q k G n)
+    (hb : x.before.Persists) (hp : ∀ j, (x.products j).Persists) : x.Holds :=
+  ⟨x.before.viableUntil_of_persists hb x.handoff, hp⟩
+
+end CompositeTransition
 end PMAction.Execution

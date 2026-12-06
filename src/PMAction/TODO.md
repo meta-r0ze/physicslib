@@ -79,8 +79,9 @@ three layers (checked results: OVERVIEW, "Execution"):
    relative to a reference (`ReversibleEncoding`), transfer within reserve at the boundary
    (`ImpedanceMatching`). An interface has no record of its own; it has an overhead, an encoding and
    a transfer law. `CompositeExecution` carries this as an `Interface`.
-3. **Transitions.** One execution handing off to others (`TransitionExecution`): the pillar the
-   `before` record lacks, the carry, what it conserves. A transition that opens or closes a binding
+3. **Transitions.** One execution handing off to others (`TransitionExecution`; from a composite,
+   `CompositeTransition`): the pillar the `before` record lacks (for a composite: which part, the
+   binding or the interface), the carry, what it conserves. A transition that opens or closes a binding
    is an interface change.
 
 Running through all three: a selection or a bound needs a positive price floor
