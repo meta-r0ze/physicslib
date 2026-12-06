@@ -3,7 +3,7 @@
 Next: the radiative factor (`DecayPremises.Factor.radiative`).
 
 Route: the rate factorizes over the neutrino-pair mass y (`RadiativeFactor`: tree weight F0, int F0 = 1). The one-loop weight is F0 - (alpha/2 pi) F1. The substrate's one-loop integrand is the continuum's in the bulk (`PMAction.SpinorVertex`, `LeadingLog`, `FiniteKernel`). F1(y) is rebuilt from that integrand (vertex, self-energies, real photon; photon-mass regulator) to 5e-4 at y = 0.05, 0.3, 0.7 (`tools/radiative_f1_from_integrands.py`). `RadiativeFactor.F1_integral` proves int F1 = pi^2 - 25/4. `MuonDecay` carries the full factor (g). Open, in order:
-   f. Cutoff remainder, rest: the continuum tail |k| > M (pi^2 a^2/6 at a^2 M^2 = 6) and the outer zone a^2|k|^2 > 6 (lower bound on `LeadingLog.symbol` away from the origin, no doublers).
+   f. Cutoff remainder outer zone: moved to the PMAction TODO (minor, O(a^2)).
    g. In place: `MuonDecay` carries the radiative factor to two loops and the W propagator: 2.196980-2.196991 us, MuLan inside (scored). The two-loop electron-loop part (3.22034) is rebuilt from the one-loop integrand with a massive photon and the electron loop's spectral density (`tools/radiative_h2_electron_loop.py`: 3.22016 as m_e -> 0); that also fixed the scheme of alpha_r (no 1/(6 pi)). Open: the photonic two-loop part 3.55877 (supplied); the Lean form of the electron-loop integral; at physical m_e the electron-loop part is 3.1617 (a few 1e-7 on the width, not used: 6.743 is the m_e -> 0 sum).
    e. Same pass for the tau ratios: the factor at the tau mass and the W propagator (E8 M_W).
 
