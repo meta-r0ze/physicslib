@@ -45,7 +45,7 @@ EXPECTED = {
     "jarlskog_geo", "cabibbo", "ms_over_md",
     # paper 5
     "proton_ratio", "neutron_ratio", "muon_ratio",
-    "tau_ratio", "mb_over_ms", "mc_over_ms", "mb_over_mc", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
+    "tau_ratio", "mb_over_ms", "mc_over_ms", "mb_over_mc", "tau_mu_over_e", "tau_e_over_mu_width", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
     "light_generations",
     "pion_plus_mev", "f_pi_mev", "f_k_mev", "neutrino_floor_mass",
     "neutron_spectral_fraction", "neutron_lifetime_e8",
@@ -176,7 +176,7 @@ def main():
                       "pmns_e23", "pmns_e31", "pmns_e32", "pmns_e33",
                       "ckm_s13", "ckm_s23", "ckm_vcb", "vud", "vud_dressed"}
     assert ids(5) == {"proton_ratio", "neutron_ratio", "muon_ratio", "tau_ratio",
-                      "mb_over_ms", "mc_over_ms", "mb_over_mc", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
+                      "mb_over_ms", "mc_over_ms", "mb_over_mc", "tau_mu_over_e", "tau_e_over_mu_width", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
                       "light_generations",
                       "pion_plus_mev", "f_pi_mev", "f_k_mev", "neutrino_floor_mass",
                       "neutron_spectral_fraction", "neutron_lifetime_e8",

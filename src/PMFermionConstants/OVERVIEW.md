@@ -114,7 +114,7 @@ Comparison scales (`ReadoutScale`): charged leptons and t on shell; colour rows 
 
 ### Decays
 
-`DecayPremises` lists every factor of the lepton widths (G_F, masses, survival law, amplitude, measure and flux, massive phase, threshold, charged-current restriction, lepton number, radiative series, running coupling, W propagator, tau hadronic channel) with its pillar and premise classes. Its `workList` is the open `model` premises. The decays are rebuilt from it one at a time (TODO, Decays). `MuonDecay`: the muon width from registry factors only (G_F, canonical row, `192 pi^3`, the electron's phase factor); 2.18776 us without a radiative factor, 0.42% below MuLan.
+`DecayPremises` lists every factor of the lepton widths (G_F, masses, survival law, amplitude, measure and flux, massive phase, threshold, charged-current restriction, lepton number, radiative series, running coupling, W propagator, tau hadronic channel) with its pillar and premise classes. Its `workList` is the open `model` premises. The decays are rebuilt from it one at a time (TODO, Decays). `MuonDecay`: the muon width from registry factors only (G_F, canonical row, `192 pi^3`, the electron's phase factor); 2.18776 us without a radiative factor, 0.42% below MuLan. `TauLeptonic`: B_mu/B_e 0.9725 (PDG 0.9762(28)) and Gamma(tau -> e)/Gamma(mu -> e) 1.3456e6 (measured 1.3486(38)e6), ratios in which the radiative factor cancels at leading order.
 
 ### Exports
 

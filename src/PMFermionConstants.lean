@@ -7,6 +7,7 @@ import PMFermionConstants.BoundaryProtocol
 import PMFermionConstants.CoefficientPremises
 import PMFermionConstants.DecayPremises
 import PMFermionConstants.MuonDecay
+import PMFermionConstants.TauLeptonic
 import PMFermionConstants.Coefficients
 import PMFermionConstants.ColourRecord
 import PMFermionConstants.Corrections

@@ -14,7 +14,7 @@ inductive Key where
   | delta | nu | sigma | chi | dimD | cap | mapT | protocol | governor | toll | margin
   | lIntrinsic | lEmbed | lSubstrate | nSites | rm | pm3J | cabibbo | msOverMd | nc | weinbergGut | alphaG | boundaryStorage | beta0
   | pmnsE11 | pmnsE12 | pmnsE13 | pmnsE21 | pmnsE22 | pmnsE23 | pmnsE31 | pmnsE32 | pmnsE33
-  | tauRatio | bOverS | cOverS | bOverC | protonRadius | pion0MeV | kaon0MeV | kaonPlusMeV | baryonPmJ | baryonPm3J
+  | tauRatio | bOverS | cOverS | bOverC | tauMuOverE | tauUniversality | protonRadius | pion0MeV | kaon0MeV | kaonPlusMeV | baryonPmJ | baryonPm3J
   | pionPlusMeV | fPiMeV | fKMeV | wRatio
   | gaugeHyper | gaugeColour | zEq | darkRaw
   | cLight | vonKlitzing | planckChargeAtt | planckChargeRatio | planckMass | ckmS13 | ckmS23 | ckmVcb
@@ -40,7 +40,7 @@ def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFract
   .delta, .nu, .sigma, .chi, .dimD, .cap, .mapT, .protocol, .governor, .toll, .margin,
   .lIntrinsic, .lEmbed, .lSubstrate, .nSites, .rm, .pm3J, .cabibbo, .msOverMd, .nc, .weinbergGut, .alphaG, .boundaryStorage, .beta0,
   .pmnsE11, .pmnsE12, .pmnsE13, .pmnsE21, .pmnsE22, .pmnsE23, .pmnsE31, .pmnsE32, .pmnsE33,
-  .tauRatio, .bOverS, .cOverS, .bOverC, .protonRadius, .pion0MeV, .kaon0MeV, .kaonPlusMeV, .baryonPmJ, .baryonPm3J,
+  .tauRatio, .bOverS, .cOverS, .bOverC, .tauMuOverE, .tauUniversality, .protonRadius, .pion0MeV, .kaon0MeV, .kaonPlusMeV, .baryonPmJ, .baryonPm3J,
   .pionPlusMeV, .fPiMeV, .fKMeV, .wRatio,
   .gaugeHyper, .gaugeColour, .zEq, .darkRaw,
   .cLight, .vonKlitzing, .planckChargeAtt, .planckChargeRatio, .planckMass, .ckmS13, .ckmS23, .ckmVcb,
@@ -90,6 +90,7 @@ def Key.id : Key → String
   | .pmnsE33 => "pmns_e33"
   | .tauRatio => "tau_ratio"
   | .bOverS => "mb_over_ms" | .cOverS => "mc_over_ms" | .bOverC => "mb_over_mc"
+  | .tauMuOverE => "tau_mu_over_e" | .tauUniversality => "tau_e_over_mu_width"
   | .protonRadius => "proton_radius"
   | .pion0MeV => "pion0_mev"
   | .kaon0MeV => "kaon0_mev"
@@ -205,6 +206,8 @@ def bounds : Key → Rat × Rat
   | .bOverS => (54.027, 54.029)
   | .cOverS => (11.795, 11.796)
   | .bOverC => (4.580, 4.581)
+  | .tauMuOverE => (0.9724, 0.9727)
+  | .tauUniversality => (1.3455e6, 1.3457e6)
   | .protonRadius => (0.8412356, 0.8412357)
   | .pion0MeV => (134.977014, 134.977015)
   | .kaon0MeV => (497.612411, 497.612412)
@@ -348,6 +351,8 @@ def Key.theoremName : Key → String
   | .bOverS => "PMFermionConstants.Values.bOverS_value"
   | .cOverS => "PMFermionConstants.Values.cOverS_value"
   | .bOverC => "PMFermionConstants.Values.bOverC_value"
+  | .tauMuOverE => "PMFermionConstants.Values.muOverE_bounds"
+  | .tauUniversality => "PMFermionConstants.Values.universality_bounds"
   | .protonRadius => "PMHadrons.CompositeMasses.protonRadius_value"
   | .pion0MeV => "PMHadrons.CompositeMasses.pion0_mev_value"
   | .kaon0MeV => "PMHadrons.CompositeMasses.kaon0_mev_value"
@@ -421,6 +426,7 @@ def Key.paper : Key → Nat
   | .pmnsE33 => 4
   | .tauRatio => 5
   | .bOverS | .cOverS | .bOverC => 5
+  | .tauMuOverE | .tauUniversality => 5
   | .protonRadius => 5
   | .pion0MeV => 5
   | .kaon0MeV => 5
@@ -532,6 +538,8 @@ def Key.formula : Key → String
   | .pmnsE32 => "|U_{taumu}|^2"
   | .pmnsE33 => "|U_{tautau}|^2"
   | .tauRatio => "\\chi\\Delta^2-\\sigma\\Delta-\\chi-D+\\frac{\\alpha(\\chi+\\sigma+\\Delta)}{1-\\alpha}+M"
+  | .tauMuOverE => "f(m_\\mu^2/m_\\tau^2)/f(m_e^2/m_\\tau^2)"
+  | .tauUniversality => "(m_\\tau/m_\\mu)^5 f(m_e^2/m_\\tau^2)/f(m_e^2/m_\\mu^2)"
   | .bOverS => "\\frac{\\sigma\\Delta^2-1-D+L+M}{D\\Delta-1+L+M}"
   | .cOverS => "\\frac{\\Delta^2+D\\Delta-1-(D-1)+L+M}{D\\Delta-1+L+M}"
   | .bOverC => "\\frac{\\sigma\\Delta^2-1-D+L+M}{\\Delta^2+D\\Delta-1-(D-1)+L+M}"
@@ -632,6 +640,7 @@ def Key.caveat : Key → String
   | .vud => "undressed; compare vud_dressed"
   | .muonRatio => "canonical row (RowTemplate); about -2.3σ against CODATA"
   | .tauRatio => "canonical row (RowTemplate), carried legs included"
+  | .tauMuOverE | .tauUniversality => "tree contact widths at the canonical rows; the radiative factor cancels at leading order; W propagator and running not included (DecayPremises)"
   | .bOverS | .cOverS | .bOverC => "colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)"
   | .fKMeV => "FLAG 2024 lattice ~3.8σ low; assigned fK formula"
   | .fPiMeV => "FLAG 2024 lattice agrees"

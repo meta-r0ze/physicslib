@@ -165,6 +165,8 @@ def expRefs : Key → List ExpRef
   | .tauRatio => [⟨3477.36, 0.18, "pdg_2024"⟩]
   | .bOverS => [⟨53.93, 0.12, "fnal_milc_tumqcd_2018"⟩]
   | .cOverS => [⟨11.766, 0.030, "flag_2024"⟩, ⟨11.784, 0.022, "fnal_milc_tumqcd_2018"⟩]
+  | .tauMuOverE => [⟨0.9762, 0.0028, "pdg_2024"⟩]
+  | .tauUniversality => [⟨1.34861e6, 3816, "pdg_2024_mulan_2013"⟩]
   | .bOverC => [⟨4.577, 0.008, "fnal_milc_tumqcd_2018"⟩, ⟨4.586, 0.012, "hpqcd_2021"⟩]
   | .protonRadius => [⟨0.84075, 0.00064, "codata_2022"⟩]
   | .pion0MeV => [⟨134.9768, 0.0005, "pdg_2024"⟩]
@@ -189,6 +191,7 @@ def comparisonNote (k : Key) : String :=
   | .kaonFiniteLifetimeSeconds => "partial reference = 12.380 ns / 0.6356; uncertainty from 0.020 ns and BR error 0.0011 in quadrature, rounded up; raw model is context only"
   | .kaonPionRatio => "ratio uses both muonic branching fractions; uncertainty propagated from frozen lifetimes/branches in quadrature, rounded up; input correlations unavailable"
   | .neutralPionFiniteLifetimeSeconds => "partial reference = 8.43e-17 s / 0.98823; uncertainty from 0.13e-17 s and BR error 0.00034 in quadrature, rounded up; input correlations unavailable"
+  | .tauUniversality => "reference = tau_mu B_e / tau_tau with MuLan tau_mu, PDG 2024 tau_tau = 290.3(5) fs and B_e = 17.82(4)%; relative errors in quadrature"
   | _ => ""
 
 /-- Whether a reference is **scored** in the audit summary. Unscored references are shown for
