@@ -158,7 +158,7 @@ theorem muonLifetimeSeconds_bounds :
     have h2 : PMFermionConstants.RowTemplate.muon ^ 5 ≠ 0 := (pow_pos hmpos 5).ne'
     have h3 : phaseFactor ≠ 0 := hphpos.ne'
     have h4 : Real.pi ^ 3 ≠ 0 := (pow_pos hppos 3).ne'
-    first | (field_simp; ring) | field_simp
+    field_simp
   have hXlo : 192 * (3.14159265358979 : ℝ) ^ 3 /
       ((3.0456507e-12 : ℝ) ^ 2 * (206.7682723 : ℝ) ^ 5 * 0.99981296) < 192 * Real.pi ^ 3 / N := by
     rw [div_lt_div_iff₀ (by norm_num) hNpos]

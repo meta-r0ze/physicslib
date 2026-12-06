@@ -141,7 +141,7 @@ theorem log_rE_bounds : (-17 : ℝ) < Real.log rE ∧ Real.log rE < -16 := by
     have := Real.log_lt_log hrpos he
     rwa [Real.log_exp] at this
 
-theorem phase_rMu_bounds : (0.9724 : ℝ) < MassiveWidth.phase rMu ∧ MassiveWidth.phase rMu < 0.9727 := by
+theorem phase_rMu_bounds : (0.9724 : ℝ) < MassiveWidth.phase rMu ∧ MassiveWidth.phase rMu < 0.97263 := by
   have hr := rMu_bounds
   have hl := log_rMu_bounds
   have hrpos : 0 < rMu := by linarith [hr.1]
