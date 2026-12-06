@@ -42,8 +42,14 @@
   `-ln u ≈ 2.4` per plaquette is positive. A proof is out of reach of the existing machinery:
   `MassGap`'s polymer criterion (`SlabGap`, `√q ≤ 1/(16 (D+1)^2)`, `D = max(k,4)(m + 8Δ)`) with
   triangles (`k = 3`), D4 degree `Δ = 24` and 8 or more triangles per link needs a parameter near
-  `1e-14`, about 13 orders below `u`. Options: a sharper strong-coupling bound adapted to D4
-  triangles, or the area law as a named lattice input.
+  `1e-14`, about 13 orders below `u`. A plain surface-counting bound also fails
+  (`tools/area_law_surface_count.py`): surface-like triangle sets grow by about 20 per triangle
+  (1, 21, 423, 8524, 174510), so `u * 20 ~ 1.9 > 1`; counting would need `beta` below about 0.27.
+  The expansion itself is far from its edge (smallest closed surfaces, tetrahedra, weigh
+  `9 u^4 ~ 7e-4`). Decision (2026-12-06): the area law at `beta = 1/2` is a **named lattice input**
+  (`AreaLawInput`: Wilson loops on the D4 triangle lattice decay with area at `beta = 1/2`), stated
+  where the flux floor uses it (EP confinement, `FluxShells` input 2); a proof needs a method sharper
+  than counting (correlation inequalities or a renormalization step), not more of the existing one.
 - **Composite: the record of the whole.** A composite with its own readout is a persisting object,
   so it needs six pillars as an object (`six_necessary`); Paper III's three rules constrain only the
   interface. `CompositeExecution.whole` carries that record (`not_persists_of_whole`), and a decay is
