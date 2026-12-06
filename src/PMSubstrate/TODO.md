@@ -24,10 +24,6 @@ mentioning E8, 43, the six-term expression or the target decimal. Then require e
 selection theorem to rule out alternatives within that explicitly stated class.
 
 
-## Physical clock calibration
-
-- Derive or externally calibrate the physical root-update duration; Delta fixes a count, not kappa (`ClockScale.TickDuration`; [SCOPE](../../SCOPE.md#named-premises)).
-
 ## Six-pillar necessity: execution bridges still open
 
 Each row closes in one of three layers (PMAction TODO, "Execution"): a record (the object's own execution as a six-pillar `PillarNecessity.Model`,

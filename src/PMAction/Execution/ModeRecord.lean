@@ -1,6 +1,7 @@
 import PMAction.Execution.RestExecution
 import PMAction.AlignedRestPhase
 import PMAction.CommonResponse
+import PMSubstrate.ClockScale
 
 /-!
 # A record on an eigenmode: the admitted execution on its substrate state
@@ -9,7 +10,9 @@ One shape for every record that occupies an eigenmode `v` (energy `E`) of a Hami
 The state is the clock and the occupied amplitude `(n, psi)`, starting at `(0, v)`. One tick
 advances the clock and applies the full update `modeUpdate H tau = exp(-i tau H)`; on the mode it is
 the phase `exp(-i E tau)` (`modeUpdate_mode`, from `AlignedRestPhase.exponential_eigenvector`), so
-the eigenphase per tick is `theta = E tau`. The reading takes the reserve from the clock and the
+the eigenphase per tick is `theta = E tau`. The tick is forced: the canonical conversion
+`OccupancyCost.massEvents` reads `theta` as the record's mass `E` exactly at
+`tau = 1/Delta` electron time units (`tick_forced`, `PMSubstrate.ClockScale.recordTick`). The reading takes the reserve from the clock and the
 feedback from the amplitude norm relative to the start (`CommonResponse.nsq`); the norm is
 conserved (`nsq_phase`), so the feedback reads `1` at every tick and Governor is read from the
 amplitude itself.
@@ -67,6 +70,16 @@ theorem modeUpdate_mode (H : Matrix ι ι ℂ) (v : ι → ℂ) (E τ : ℝ) (hv
   congr 2
   push_cast
   ring
+
+/-- **The tick of a record.** The update advances the mode by `E τ` per tick, and the canonical
+conversion reads that phase as the mass `E` exactly at the physical tick `ClockScale.recordTick`
+(`1/Delta` electron time units). -/
+theorem tick_forced (H : Matrix ι ι ℂ) (v : ι → ℂ) {E τ : ℝ} (hv : H *ᵥ v = (E : ℂ) • v)
+    (hE : E ≠ 0) :
+    modeUpdate H τ *ᵥ v = Complex.exp (((-(E * τ) : ℝ) : ℂ) * Complex.I) • v ∧
+      (PMSubstrate.OccupancyCost.massEvents (E * τ) = E ↔
+        τ = PMSubstrate.ClockScale.recordTick.electronUnits) :=
+  ⟨modeUpdate_mode H v E τ hv, PMSubstrate.ClockScale.mass_reading_iff hE⟩
 
 /-- The occupied amplitude after `t` ticks. -/
 def amplitude (v : ι → ℂ) (E τ : ℝ) (t : ℕ) : ι → ℂ :=

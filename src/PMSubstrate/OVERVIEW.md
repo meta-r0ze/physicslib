@@ -30,7 +30,7 @@ satisfies every postulate, so the set is consistent. Comparison with measured α
 | Toll price | `PMSubstrate.tollTerm` | Parametric impedance term. |
 | Toll boundary | `TollSampleSpace`, `TollBoundaryWitness`, `embedTollBoundary`, `tollBoundaryEvent` | Baseline sample, witness, embedding and event. `uniform_toll` proves the baseline probability equals the price. |
 | General Toll event | `ProtocolToll.protocolTollSuccessEvent` | Parametric finite sample. |
-| Physical root-tick duration | `ClockScale.TickDuration` | Supplied positive kappa; no calibration theorem. `legacyUnitTick` is the old candidate, not a selected physical scale. |
+| Physical root-tick duration | `ClockScale.recordTick`, `mass_reading_iff`, `recordTick_period` | kappa = 1/Delta electron time units: the only tick at which `OccupancyCost.massEvents` reads a record's per-tick phase `E kappa` as its mass `E`; one period lasts one electron time unit. `legacyUnitTick` (kappa = 1) fails the reading (`legacy_fails_reading`). |
 | SI conversions | `SIUnits` | One rational source for each family. `electronMassMeVRat_cast` relates the two MeV types. The EP lifetime module computes electron time from these units. |
 
 ## Postulates

@@ -77,9 +77,8 @@ length Delta. Its use as a physical clock is the legacy kappa=1 candidate:
 a step in this formula is a WHOLE 43-update block. The tool E8TickUnit calls
 that block an E8 tick. It is not a single RingReceiver update.
 
-The one positive tick-duration input is ClockScale.TickDuration in SCOPE.
-PhysicalUnits and PMAtoms.E8Tick use the same input. The SI electron time
-anchor does not derive it. No physical calibration follows from this
+The physical tick is ClockScale.recordTick (1/Delta electron time units,
+`mass_reading_iff`); the legacy kappa = 1 block fails that reading. No physical calibration follows from this
 exponential identity, and no existing numerical value is changed.
 -/
 

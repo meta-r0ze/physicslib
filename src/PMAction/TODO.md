@@ -88,7 +88,7 @@ Running through all three: a selection or a bound needs a positive price floor
 
 | Object | Layer | Items (library) | What is open |
 | --- | --- | --- | --- |
-| Fermion mode | record | on-site coin and occupied mode, `TypedModes`, carrier/spin/address intertwiner, rest-mode preparation, maintained reflector, covariant vacuum (KAutomaton); native admission, wall and wire inputs, Wilson-root Hamiltonian link (Action); sixteen-channel content, mode admission, scalar Higgs mode (EP) | the preparation selecting the occupied mode; the tick duration `tau` (below) |
+| Fermion mode | record | on-site coin and occupied mode, `TypedModes`, carrier/spin/address intertwiner, rest-mode preparation, maintained reflector, covariant vacuum (KAutomaton); native admission, wall and wire inputs, Wilson-root Hamiltonian link (Action); sixteen-channel content, mode admission, scalar Higgs mode (EP) | the preparation selecting the occupied mode (below) |
 | Vacuum cell | stationary record (no drift: `ModeRecord.stationary_fixed`; its model is `PersistenceMechanics.StationaryNecessity`: Capacity and Toll necessary, and sufficient with a tick floor), with Capacity Partitioning for its budget | phase-account footprints and cell ledgers (Substrate); `CommonResponse.bookedCapacity` (Action); scalar-interface reserve and service rates (Constants) | the cell's intake and demand per tick from its ledgers (Constants `RequirementTable`, `BalancedAvailability`; Substrate footprints and cell ledgers); the toll per visit (`ModeRecord.recordBooking_eq` gives visits and flags for a record) |
 | Colour | interface | colour-record evolution and isolated-colour failure (KAutomaton); isolated colour non-singlets (EP); "colour record has no owned boundary" (FC) | not a record statement: colour is unreadable without a partner (Encoding) and an isolated source's overhead has no bound (Partitioning, `FluxShells`); open: Gauss's law in the links' representation basis, the area law at `β = 1/2` (Major item above) |
 | Composites | interface | occupied proton and neutron cones (Hadrons); `System`, `SystemTower` (Atoms) | the binding as interface data (overhead, relative encoding, boundary transfer) |
@@ -107,8 +107,9 @@ Running through all three: a selection or a bound needs a positive price floor
   The wire's role is mixing only (`tools/wire_tier_check.py`): on the resonance its spectrum is
   (0, ~sqrt(2) k, ~s), so its three slots are FC's three tiers, but slot 0 is a zero mode (FC's
   tier-0 unit fills it) and `s` is FC's tau/mu row ratio, which no tier provision gives. Its
-  diagonal weights come from FC's rows. Open: the tick duration `tau` from `m_e tau = 1/Delta` with
-  FC's unit; the preparation selecting the occupied mode.
+  diagonal weights come from FC's rows. The tick is forced: `tau = 1/Delta` electron time units
+  (`ModeRecord.tick_forced`, `PMSubstrate.ClockScale.recordTick`). Open: the preparation selecting
+  the occupied mode.
 
 Pillars of the record still resting on readings (OVERVIEW, "Execution"): "the record is its site"
 (Margin) and one line per record (Capacity). The principal branch `pi` (Capacity's budget, Map's
