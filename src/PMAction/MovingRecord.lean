@@ -1,6 +1,7 @@
 import PMAction.WallSeesaw
 import PMAction.WallDrives
 import PersistenceMechanics.UnitaryPillars
+import PMAction.ModeRecord
 
 /-!
 # A moving record needs the wall exchange (Protocol)
@@ -25,6 +26,8 @@ So the record is the two-component unitary generator `[[epsilon, m], [m, -epsilo
 * `movingProtocol`, `movingProtocol_coherent`, `movingProtocol_needs_exchange`: the moving record
   as a `UnitaryPillars.UnitaryProtocol`; coherent iff the exchange `m` is nonzero. This is the
   Protocol reading of `PillarNecessity.Model E UnitaryProtocol`.
+* `lightRecord`, `lightRecord_six_pillars`: the light record in motion as an admitted execution
+  (`ModeRecord.modeRecord` on `lightMode`, energy `sqrt(epsilon^2 + m^2)`).
 
 So motion forces Protocol on top of any rest detuning difference: the chiral kinetic terms are
 opposite on the two walls, and the coupling that keeps them together is the light mass `m`.
@@ -84,5 +87,75 @@ theorem movingProtocol_needs_exchange (ε m E : ℝ) (hε : ε ≠ 0) (v : Fin 2
     (hboth : v 0 ≠ 0 ∧ v 1 ≠ 0) (h : (movingProtocol ε m E hε v hboth).Coherent) : m ≠ 0 := by
   intro hm
   exact unitary_protocol_necessary _ h (by simp [movingProtocol, hm])
+
+/-! ## The light record in motion
+
+On the light block the walls are joined by the light mass `m`; at rest both drives are `0`, so
+Protocol is forced by motion (`+-epsilon`). `lightMode` is the eigenmode of energy
+`sqrt(epsilon^2 + m^2)`; `lightRecord` is the admitted execution on it (`ModeRecord.modeRecord`),
+Protocol `movingProtocol`. Its eigenphase per tick is `sqrt(epsilon^2 + m^2) tau`, near `m tau`
+for slow motion. -/
+
+/-- The light record's energy. -/
+def lightEnergy (ε m : ℝ) : ℝ := Real.sqrt (ε ^ 2 + m ^ 2)
+
+theorem lightEnergy_pos (ε m : ℝ) (hm : m ≠ 0) : 0 < lightEnergy ε m :=
+  Real.sqrt_pos.mpr (by positivity)
+
+theorem lightEnergy_sq (ε m : ℝ) : lightEnergy ε m ^ 2 = ε ^ 2 + m ^ 2 :=
+  Real.sq_sqrt (by positivity)
+
+/-- The light eigenmode `(m, E - epsilon)`. -/
+def lightMode (ε m : ℝ) : Fin 2 → ℂ := ![(m : ℂ), (lightEnergy ε m : ℂ) - ε]
+
+theorem light_mode (ε m : ℝ) :
+    recordGenerator ε m *ᵥ lightMode ε m = (lightEnergy ε m : ℂ) • lightMode ε m := by
+  have hE2 : (lightEnergy ε m : ℂ) ^ 2 = (ε : ℂ) ^ 2 + (m : ℂ) ^ 2 := by
+    exact_mod_cast lightEnergy_sq ε m
+  ext i
+  fin_cases i <;>
+    simp [recordGenerator, generator, lightMode, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  all_goals first
+    | linear_combination (0 : ℂ) * hE2
+    | linear_combination (-1 : ℂ) * hE2
+    | linear_combination hE2
+
+theorem lightMode_both (ε m : ℝ) (hm : m ≠ 0) : lightMode ε m 0 ≠ 0 ∧ lightMode ε m 1 ≠ 0 := by
+  have hlt : |ε| < lightEnergy ε m := by
+    rw [lightEnergy, Real.lt_sqrt (abs_nonneg ε), sq_abs]
+    have : 0 < m ^ 2 := by positivity
+    linarith
+  have hgt : ε < lightEnergy ε m := lt_of_le_of_lt (le_abs_self ε) hlt
+  have h1 : lightMode ε m 1 = ((lightEnergy ε m - ε : ℝ) : ℂ) := by simp [lightMode]
+  have h0 : lightMode ε m 0 = (m : ℂ) := by simp [lightMode]
+  rw [h0, h1]
+  exact ⟨by exact_mod_cast hm, by exact_mod_cast (sub_pos.mpr hgt).ne'⟩
+
+theorem lightMode_nsq_pos (ε m : ℝ) (hm : m ≠ 0) : 0 < CommonResponse.nsq (lightMode ε m) := by
+  rw [ModeRecord.nsq_eq]
+  have hs := Finset.single_le_sum (f := fun j => Complex.normSq (lightMode ε m j))
+    (fun j _ => Complex.normSq_nonneg _) (Finset.mem_univ 0)
+  have h0 : Complex.normSq (lightMode ε m 0) = m * m := by simp [lightMode]
+  have hp : 0 < m * m := mul_self_pos.mpr hm
+  simp only [h0] at hs
+  linarith
+
+/-- **The light record in motion** as an admitted execution. -/
+def lightRecord (ε m : ℝ) (hε : ε ≠ 0) (hm : m ≠ 0) (τ : ℝ) (hτ : 0 < τ) :
+    AdmittedExecution ℝ UnitaryProtocol :=
+  ModeRecord.modeRecord (recordGenerator ε m) (lightMode ε m) (lightEnergy ε m) (light_mode ε m)
+    (lightMode_nsq_pos ε m hm)
+    (movingProtocol ε m (lightEnergy ε m) hε (lightMode ε m) (lightMode_both ε m hm)) τ
+    (mul_pos (lightEnergy_pos ε m hm) hτ)
+
+/-- **The light record in motion has all six pillars**; Protocol is the light mass. -/
+theorem lightRecord_six_pillars (ε m : ℝ) (hε : ε ≠ 0) (hm : m ≠ 0) (τ : ℝ) (hτ : 0 < τ)
+    (hπ : lightEnergy ε m * τ ≤ Real.pi) :
+    let r := (lightRecord ε m hε hm τ hτ).model
+    PersistenceMechanics.PillarNecessity.Capacity r ∧ PersistenceMechanics.PillarNecessity.Margin r ∧
+      PersistenceMechanics.PillarNecessity.Map r ∧ PersistenceMechanics.PillarNecessity.Protocol r ∧
+        PersistenceMechanics.PillarNecessity.Toll r ∧ PersistenceMechanics.PillarNecessity.Governor r :=
+  ModeRecord.modeRecord_six_pillars _ _ _ (light_mode ε m) (lightMode_nsq_pos ε m hm) _
+    (movingProtocol_coherent ε m _ hε _ _ hm) τ _ hπ
 
 end PMAction.MovingRecord

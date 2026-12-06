@@ -1,4 +1,4 @@
-import PMAction.RestExecution
+import PMAction.ModeRecord
 import PMAction.ReferenceDetuning
 import PMAction.LocalUnitary
 import PMAction.AlignedRestPhase
@@ -35,8 +35,8 @@ the tick duration `tau` that converts hop units to ticks, are the calibration in
 ("wall and wire inputs"); with `tau = 1` the gapped branch has `theta >= 1`, far above the
 electron's `1/Delta`.
 
-`restRecord`: the same execution on its substrate state, the clock and the occupied amplitude;
-the feedback reading is the amplitude norm (`CommonResponse.nsq`, conserved: `nsq_phase`).
+`restRecord`: the same execution on its substrate state (`ModeRecord.modeRecord`: the clock and
+the occupied amplitude under the full update; feedback the conserved amplitude norm).
 
 Also here: `hop_negative_entry`, `hop_has_kernel`,
 `single_wall_reference_counterexample` (the reference wall keeps a single-wall zero mode),
@@ -198,99 +198,25 @@ theorem rest_record_six_pillars (d : ℝ) (hd : d ≠ 0) (θ : ℝ) (hθ : 0 < �
 
 /-! ## The record's substrate state
 
-The state is the clock and the occupied amplitude `(n, psi) : ℕ × (Sites → ℂ)`, starting at
-`(0, restMode d)`. One tick advances the clock and applies the full update
-`restUpdate d tau = exp(-i tau Hw d 0)`; on the mode it is the phase `exp(-i E tau)`
-(`restUpdate_mode`), so the eigenphase per tick is `theta = E tau`. The reading takes the reserve
-from the clock and the feedback from the amplitude norm, relative to the start. The norm is
-conserved (`nsq_phase`), so the feedback reads `1` at every tick: Governor is read from the
-amplitude itself (`restRecord`, `restRecord_six_pillars`). -/
+`restRecord`: `ModeRecord.modeRecord` on `Hw d 0`, mode `restMode d`, energy `restEnergy d`: the
+clock and the occupied amplitude under the full update `exp(-i tau Hw d 0)`, eigenphase per tick
+`theta = E tau`, feedback the conserved norm. -/
 
-theorem phase_unit (x : ℝ) :
-    star (Complex.exp ((x : ℂ) * Complex.I)) * Complex.exp ((x : ℂ) * Complex.I) = 1 := by
-  rw [Complex.star_def, Complex.conj_mul', Complex.norm_exp_ofReal_mul_I]
-  norm_num
+theorem nsq_restMode_pos (d : ℝ) : 0 < nsq (restMode d) :=
+  ModeRecord.nsq_pos_of_unit _ (Sum.inl 2) (by simp [restMode])
 
-/-- **A phase keeps the norm.** -/
-theorem nsq_phase (x : ℝ) (v : Sites → ℂ) :
-    nsq (Complex.exp ((x : ℂ) * Complex.I) • v) = nsq v := by
-  unfold CommonResponse.nsq
-  rw [star_smul, smul_dotProduct, dotProduct_smul, smul_smul, phase_unit, one_smul]
-
-theorem nsq_eq (v : Sites → ℂ) : nsq v = ∑ i, Complex.normSq (v i) := by
-  unfold CommonResponse.nsq
-  simp only [dotProduct, Pi.star_apply, Complex.re_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp [Complex.normSq_apply, Complex.mul_re]
-
-theorem nsq_restMode_pos (d : ℝ) : 0 < nsq (restMode d) := by
-  rw [nsq_eq]
-  have h := Finset.single_le_sum (f := fun i => Complex.normSq (restMode d i))
-    (fun i _ => Complex.normSq_nonneg _) (Finset.mem_univ (Sum.inl 2))
-  have h2 : restMode d (Sum.inl 2) = 1 := by simp [restMode]
-  simp only [h2, Complex.normSq_one] at h
-  linarith
-
-/-- The full one-tick update of duration `tau` on the actual rest Hamiltonian. -/
-def restUpdate (d τ : ℝ) : Matrix Sites Sites ℂ :=
-  NormedSpace.exp ((-Complex.I * (τ : ℂ)) • ReferenceDetuning.Hw d 0)
-
-/-- **On the occupied mode the full update is its phase** `exp(-i E tau)`
-(`AlignedRestPhase.exponential_eigenvector`). -/
-theorem restUpdate_mode (d τ : ℝ) :
-    restUpdate d τ *ᵥ restMode d =
-      Complex.exp (((-(restEnergy d * τ) : ℝ) : ℂ) * Complex.I) • restMode d := by
-  rw [restUpdate, AlignedRestPhase.exponential_eigenvector _ _ _ _ (rest_mode d)]
-  congr 2
-  push_cast
-  ring
-
-/-- The occupied amplitude after `t` ticks. -/
-def restAmplitude (d τ : ℝ) (t : ℕ) : Sites → ℂ :=
-  Complex.exp (((-(restEnergy d * τ * t)) : ℝ) * Complex.I) • restMode d
-
-/-- One tick: the clock advances and the full update acts on the amplitude. -/
-def recordTick (d τ : ℝ) (s : ℕ × (Sites → ℂ)) : ℕ × (Sites → ℂ) :=
-  (s.1 + 1, restUpdate d τ *ᵥ s.2)
-
-theorem recordTick_iterate (d τ : ℝ) (t : ℕ) :
-    (recordTick d τ)^[t] (0, restMode d) = (t, restAmplitude d τ t) := by
-  induction t with
-  | zero => simp [restAmplitude]
-  | succ k ih =>
-    rw [Function.iterate_succ_apply', ih]
-    simp only [recordTick, restAmplitude, Matrix.mulVec_smul, restUpdate_mode, smul_smul,
-      ← Complex.exp_add, Nat.cast_succ]
-    congr 3
-    push_cast
-    ring
-
-/-- The reading: reserve from the clock, feedback the norm relative to the start. -/
-def recordRead (d θ : ℝ) (s : ℕ × (Sites → ℂ)) : State ℝ :=
-  ⟨(s.1 : ℝ) * (Real.pi - θ), 0, θ, nsq s.2 / nsq (restMode d)⟩
-
-/-- **The record at rest on its substrate state**: clock and occupied amplitude under the full
-update of duration `tau`; the eigenphase per tick is `theta = E tau`, `E = sqrt(d^2 + 1)`. -/
-def restRecord (d : ℝ) (hd : d ≠ 0) (τ : ℝ) (hτ : 0 < τ) :
-    AdmittedExecution ℝ UnitaryProtocol where
-  Sub := ℕ × (Sites → ℂ)
-  tick := recordTick d τ
-  start := (0, restMode d)
-  read := recordRead d (restEnergy d * τ)
-  model := RestExecution.model (actualRestProtocol d hd) (restEnergy d * τ)
-    (mul_pos (restEnergy_pos d) hτ)
-  reads_trace := by
-    intro t
-    rw [recordTick_iterate]
-    simp only [recordRead, restAmplitude, nsq_phase, div_self (nsq_restMode_pos d).ne']
-    rfl
+/-- **The record at rest on its substrate state.** -/
+def restRecord (d : ℝ) (hd : d ≠ 0) (τ : ℝ) (hτ : 0 < τ) : AdmittedExecution ℝ UnitaryProtocol :=
+  ModeRecord.modeRecord (ReferenceDetuning.Hw d 0) (restMode d) (restEnergy d) (rest_mode d)
+    (nsq_restMode_pos d) (actualRestProtocol d hd) τ (mul_pos (restEnergy_pos d) hτ)
 
 /-- **The record at rest has all six pillars** when its eigenphase per tick is at most `pi`. -/
 theorem restRecord_six_pillars (d : ℝ) (hd : d ≠ 0) (τ : ℝ) (hτ : 0 < τ)
     (hπ : restEnergy d * τ ≤ Real.pi) :
     let m := (restRecord d hd τ hτ).model
     Capacity m ∧ Margin m ∧ Map m ∧ Protocol m ∧ Toll m ∧ Governor m :=
-  (restRecord d hd τ hτ).six_pillars (rest_record_persists d hd _ _ hπ)
+  ModeRecord.modeRecord_six_pillars _ _ _ (rest_mode d) (nsq_restMode_pos d) _
+    (actualRestProtocol_coherent d hd) τ _ hπ
 
 /-! ## The walls of the rest Hamiltonian
 
