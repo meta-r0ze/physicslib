@@ -83,6 +83,13 @@ theorem one_part_total_unreadable (label : Fin 1 → ZMod 3) (g : ZMod 3) (hg : 
   apply hg
   simpa using h
 
+
+/-- **A quark–antiquark pair: the total colour is unchanged by every shift.** The antiquark's label
+moves the opposite way (`-g`), so a meson's total label is readable for any colour group; a lone
+quark's is not (`one_part_total_unreadable`). -/
+theorem pair_total_readable {G : Type*} [AddCommGroup G] (a b g : G) : (a + g) + (b - g) = a + b := by
+  abel
+
 /-- **No colour flux out: the boundary transfer is admissible.** -/
 theorem no_flux_admissible (reserve source load : ℝ) (hr : 0 ≤ reserve) :
     PersistenceMechanics.ImpedanceMatching.Admissible 0 reserve source load := by

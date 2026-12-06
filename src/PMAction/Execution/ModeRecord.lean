@@ -211,4 +211,19 @@ theorem principal_range (b : ℝ) (hb : 0 ≤ b) :
     have := Real.strictMonoOn_sin.injOn hx2 hy2 hs
     linarith
 
+/-! ## A stationary record does not drift
+
+A zero mode (`H v = 0`, the reference background) is fixed by the full update
+(`stationary_fixed`): its eigenphase per tick is `0`. The six-pillar model class has positive drift
+(`PillarNecessity.Model.drift_pos`), so a stationary record lies outside it: Map and Protocol are
+not forced on it; its budget (Capacity) and the tick floor (Toll) remain. This is the vacuum cell's
+record. -/
+
+/-- **A zero mode is fixed by the full update.** -/
+theorem stationary_fixed (H : Matrix ι ι ℂ) (v : ι → ℂ) (hv : H *ᵥ v = 0) (τ : ℝ) :
+    modeUpdate H τ *ᵥ v = v := by
+  have h : H *ᵥ v = ((0 : ℝ) : ℂ) • v := by rw [hv]; simp
+  rw [modeUpdate_mode H v 0 τ h]
+  simp
+
 end PMAction.Execution.ModeRecord
