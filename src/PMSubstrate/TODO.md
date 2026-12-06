@@ -30,12 +30,16 @@ selection theorem to rule out alternatives within that explicitly stated class.
 
 ## Six-pillar necessity: execution bridges still open
 
-Instantiate `PersistenceMechanics.PillarNecessity.Model` from the system's own
-execution and prove its scoped `Persists` before using `six_necessary`. The
-audit found no complete instance in the modules below. These are missing
+Instantiate `PersistenceMechanics.PillarNecessity.Model E P` from the system's own
+execution and prove its scoped `Persists` before using `six_necessary`. The shape is
+`PMAction.AdmittedExecution` (state, tick, start, reading); its first instance,
+`PMAction.RestExecution`, reads Toll, Governor, Map, Margin and Capacity for one record at
+rest, and Protocol as a `UnitaryPillars.UnitaryProtocol` (coherent forces the coupling). A
+row below is closed by an instance or a transition between instances. The audit found no
+complete instance in the modules below. These are missing
 mechanisms to derive, not additional premises or changes to numerical values.
 
 | System | Existing object | Open mechanism |
 | --- | --- | --- |
-| `Impedance` | `impedance`: signed sum of six scalar terms. | Capacity: no reserve/intake/demand trajectory. Margin, corrected-record Map, exchanging Protocol, duration-floor Toll and feedback Governor are not supplied by the scalar sum. Unit weights remain a model definition. |
+| `Impedance` | `impedance`: signed sum of six scalar terms. | Capacity: no reserve/intake/demand trajectory. Margin, corrected-record Map, Protocol reading, duration-floor Toll and feedback Governor are not supplied by the scalar sum. Unit weights remain a model definition. |
 | `RequirementMap` | `geometric_reading`: finite cost levels and bijective update; `consequence_holds`: substrate consequences. | Map: no record with positive drift and reference repair. Margin: no robust viable boundary. The requirements instance is not the combined six-mechanism lifetime model; resource, replica, duration-floor and feedback dynamics remain to be identified. |

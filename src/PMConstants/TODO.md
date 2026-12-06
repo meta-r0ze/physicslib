@@ -48,15 +48,19 @@
 
 ## Six-pillar necessity: execution bridges still open
 
-Instantiate `PersistenceMechanics.PillarNecessity.Model` from the system's own
-execution and prove its scoped `Persists` before using `six_necessary`. The
-audit found no complete instance in the modules below. These are missing
+Instantiate `PersistenceMechanics.PillarNecessity.Model E P` from the system's own
+execution and prove its scoped `Persists` before using `six_necessary`. The shape is
+`PMAction.AdmittedExecution` (state, tick, start, reading); its first instance,
+`PMAction.RestExecution`, reads Toll, Governor, Map, Margin and Capacity for one record at
+rest, and Protocol as a `UnitaryPillars.UnitaryProtocol` (coherent forces the coupling). A
+row below is closed by an instance or a transition between instances. The audit found no
+complete instance in the modules below. These are missing
 mechanisms to derive, not additional premises or changes to numerical values.
 
 | System | Existing object | Open mechanism |
 | --- | --- | --- |
 | `RequirementTable` | `colour_column`, `active_column`, `hyper_column`: representation and routing requirements. | Map: no drifting identity record or correction signal; Margin: no robust viable set. Channel multiplicities do not give resource, replica, duration-floor or feedback dynamics. |
-| `RequirementComplement` | `hyper_is_complement`, `colour_requirement`: conditional refresh cover and moved-channel counts. | Map: a refresh allocation is not a correction recurrence. Margin, resource balance, replica Protocol, duration-floor Toll and feedback Governor remain to be supplied by a physical execution. |
+| `RequirementComplement` | `hyper_is_complement`, `colour_requirement`: conditional refresh cover and moved-channel counts. | Map: a refresh allocation is not a correction recurrence. Margin, resource balance, Protocol reading, duration-floor Toll and feedback Governor remain to be supplied by a physical execution. |
 | `BalancedAvailability` | `balanced_payload_mean`, `required_work_cannot_be_skipped`: cycle service and a conditional bounded-backlog obstruction. | Capacity has a genuine service constraint, but no full reserve/viability model. Map: no drifting record/correction; Margin: no viable boundary. Replica Protocol, duration-floor Toll and feedback Governor are also absent from the service model. |
 
 - Derive physical full direction-register occupation and its independent-line/clock realization before using the canonical `CarrierDirectionRegister` count as a particle phase budget.

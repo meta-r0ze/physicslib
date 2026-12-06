@@ -69,17 +69,21 @@ In order: the normalization decision comes first because every rate below uses i
 
 ## Six-pillar necessity: execution bridges still open
 
-Instantiate `PersistenceMechanics.PillarNecessity.Model` from the system's own
-execution and prove its scoped `Persists` before using `six_necessary`. The
-audit found no complete instance in the modules below. These are missing
+Instantiate `PersistenceMechanics.PillarNecessity.Model E P` from the system's own
+execution and prove its scoped `Persists` before using `six_necessary`. The shape is
+`PMAction.AdmittedExecution` (state, tick, start, reading); its first instance,
+`PMAction.RestExecution`, reads Toll, Governor, Map, Margin and Capacity for one record at
+rest, and Protocol as a `UnitaryPillars.UnitaryProtocol` (coherent forces the coupling). A
+row below is closed by an instance or a transition between instances. The audit found no
+complete instance in the modules below. These are missing
 mechanisms to derive, not additional premises or changes to numerical values.
 
 | System | Existing object | Open mechanism |
 | --- | --- | --- |
-| `MesonMasses` | `cellBudget_pillars`, meson footprints and residual ledgers. | Capacity: no resource balance trajectory. A mass decomposition does not provide metric Margin, reference-repair Map, replica Protocol, duration-floor Toll or feedback Governor. |
-| `TollGovernor` | `emissionWeight_eq_toll`, emission boundary and uniform cycle credit; `cellBudget_pillars`. | Toll: boundary probability/weight is not a uniform elapsed-time floor. Governor: cycle credit is not a bounded-feedback recurrence. Resource balance, metric Margin, corrected-record Map and exchanging Protocol remain to be identified. |
+| `MesonMasses` | `cellBudget_pillars`, meson footprints and residual ledgers. | Capacity: no resource balance trajectory. A mass decomposition does not provide metric Margin, reference-repair Map, Protocol reading, duration-floor Toll or feedback Governor. |
+| `TollGovernor` | `emissionWeight_eq_toll`, emission boundary and uniform cycle credit; `cellBudget_pillars`. | Toll: boundary probability/weight is not a uniform elapsed-time floor. Governor: cycle credit is not a bounded-feedback recurrence. Resource balance, metric Margin, corrected-record Map and Protocol reading remain to be identified. |
 | `CompositeMasses` | Nucleon/meson scalar ledgers and certified enclosures. | Map: no corrected identity record; Margin: no robust viable boundary. Capacity, Protocol, Toll and Governor have no combined lifetime execution in this ledger. |
-| `Occupancy` | `minOccupancy_le`: arbitrary supplied persistence predicate P; colour-neutral cohort lower bound. | Capacity: a placement cardinality is not an intake/demand evolution. Derive P from dynamics with Margin, reference-repair Map, replica Protocol, duration-floor Toll and feedback Governor before using six_necessary. |
+| `Occupancy` | `minOccupancy_le`: arbitrary supplied persistence predicate P; colour-neutral cohort lower bound. | Capacity: a placement cardinality is not an intake/demand evolution. Derive P from dynamics with Margin, reference-repair Map, Protocol reading, duration-floor Toll and feedback Governor before using six_necessary. |
 
 - Derive the physical line-carrier occupation and execution underlying `StrangeCarrier`'s use of PMConstants `CarrierDirectionRegister`; the whole-register cardinality alone does not identify a mass or a refresh duty.
 
