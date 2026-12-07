@@ -28,7 +28,7 @@ noncomputable section
 namespace PMAtoms
 open PMElementaryParticlesDecay
 
-open PMSubstrate.NetCost
+open PersistenceMechanics.EventCount
 
 variable {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
 
@@ -44,7 +44,7 @@ def familyCost (c0 : ℝ) (F : TransitionFamily Ω) : ℝ :=
 theorem familyCost_nonneg (c0 : ℝ) (F : TransitionFamily Ω) (hc0 : 0 ≤ c0) :
     0 ≤ familyCost c0 F := by
   unfold familyCost
-  exact Finset.sum_nonneg (fun E _ => mul_nonneg hc0 (by unfold PMSubstrate.NetCost.prob PMSubstrate.PersistenceEvents.uniformEventProbability; positivity))
+  exact Finset.sum_nonneg (fun E _ => mul_nonneg hc0 (by unfold PersistenceMechanics.EventCount.prob; positivity))
 
 /-- **Persistence selects a least-cost family.** -/
 theorem exists_least_cost (c0 : ℝ) (cands : Finset (TransitionFamily Ω))

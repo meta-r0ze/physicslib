@@ -19,23 +19,23 @@ abbrev Sample := Fin 172
 
 def available : Finset Sample := univ.erase 0
 
-theorem available_probability : PMSubstrate.NetCost.prob available = overhead := by
-  norm_num [PMSubstrate.NetCost.prob, PMSubstrate.PersistenceEvents.uniformEventProbability, available, overhead]
+theorem available_probability : PersistenceMechanics.EventCount.prob available = overhead := by
+  norm_num [PersistenceMechanics.EventCount.prob, available, overhead]
 
 /-- An always-occurring macro operation with m primitive transitions. -/
 def macroCost (c : ℝ) (m : ℕ) : ℝ :=
-  PMSubstrate.NetCost.expectedCost c (fun _ : Fin m => (univ : Finset Sample))
+  PersistenceMechanics.EventCount.expectedCost c (fun _ : Fin m => (univ : Finset Sample))
 
 /-- The same m primitive events, all gated by the specified availability event. -/
 def gatedCost (c : ℝ) (m : ℕ) : ℝ :=
-  PMSubstrate.NetCost.expectedCost c (fun _ : Fin m => available)
+  PersistenceMechanics.EventCount.expectedCost c (fun _ : Fin m => available)
 
 theorem macro_cost (c : ℝ) (m : ℕ) : macroCost c m = c*m := by
-  rw [macroCost, PMSubstrate.NetCost.expected_count_linear]
-  simp [PMSubstrate.NetCost.prob, PMSubstrate.PersistenceEvents.uniformEventProbability]
+  rw [macroCost, PersistenceMechanics.EventCount.expected_count_linear]
+  simp [PersistenceMechanics.EventCount.prob]
 
 theorem gated_cost (c : ℝ) (m : ℕ) : gatedCost c m = c*m*overhead := by
-  rw [gatedCost, PMSubstrate.NetCost.expected_count_linear]
+  rw [gatedCost, PersistenceMechanics.EventCount.expected_count_linear]
   simp only [available_probability, sum_const, card_univ, Fintype.card_fin,
     nsmul_eq_mul]
   ring

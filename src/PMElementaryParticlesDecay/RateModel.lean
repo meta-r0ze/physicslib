@@ -22,7 +22,7 @@ remaining binding/rate input, not an outside numerical rate.
 noncomputable section
 namespace PMElementaryParticlesDecay
 
-open PMSubstrate.NetCost
+open PersistenceMechanics.EventCount
 
 variable {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
 

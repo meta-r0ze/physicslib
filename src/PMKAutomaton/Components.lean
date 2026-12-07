@@ -65,7 +65,7 @@ shares the namespace of the preceding theorem in that cell.
 | L | Links | `NativePacketLinks`, `NativeCoherentLinks`, `NativePacketRouting`, `NativeLocalityBoundary`, `AxisHop`, `SliceHop`, `EdgeLocality`, `FiniteConfigurationControls`, `OpenReferenceFlow`, `HandoffAdmittance`, `ReferenceNode` | `OpenHandoff.address_step` and `OpenReferenceFlow.exchange_reflects`/`bypass_transmits` specify the line and streams. `HandoffAdmittance.through_eq_conductance` uses the two-stream current premise. `FiniteConfigurationControls.d4_configuration_realized` realizes supplied link controls. |
 | M | Carrier and payload | `CarrierEvents`, `CarrierParity`, `CarrierWeyl`, `VectorEvenFrame`, `CarrierTriality`, `NativeCarrierState`, `NativeCarrierProtocol`, `GluedRegister`, `GenerationWalls`, `PacketGaugeActions` | `CarrierParity.isometry` (internal coordinates only) certifies internal-coordinate odd parity and `VectorEvenFrame.range_iff_even` the even frame. `GluedRegister.crossing_word_glued` preserves the glued encoding through the crossing. `PacketGaugeActions.channel_index_bijective` indexes the packet. |
 | R | Reference and preparation | `RootReferencePreparation`, `ReferenceSourceBoundary`, `OddReferenceSource`, `NativeReferenceBackground`, `CoherentPreparation`, `SharedReference`, `ColourReference`, `ReferenceClassHop`, `ReferenceEconomy` | `NativeReferenceBackground.stationary_iff` classifies backgrounds in its supplied update. `OddReferenceSource.record_modes_distinct` and `load_record_coordinate` give distinct seeds and a loader. |
-| D | Readout and flag account | `CarrierReadoutQuotient`, `CarrierResponse`, `CarrierProbe`, `MatchedLatticeProbe`, `ReadoutGateBoundary`, `ParityReadoutCircuit`, `InBandRootReadout`, `ScheduledReadout`, `InterferenceReadout`, `DiagonalReadout`, `NetCost`, `TollAmplitude` | `DiagonalReadout.state_flag` computes the weighted phase flag. `NetCost.expected_count_linear` adds expected registrations under its measure. `EffectiveAction.attenuationWeight` at unit scale evaluates survival amplitude for a supplied Toll. |
+| D | Readout and flag account | `CarrierReadoutQuotient`, `CarrierResponse`, `CarrierProbe`, `MatchedLatticeProbe`, `ReadoutGateBoundary`, `ParityReadoutCircuit`, `InBandRootReadout`, `ScheduledReadout`, `InterferenceReadout`, `DiagonalReadout`, `NetCost`, `TollAmplitude` | `DiagonalReadout.state_flag` computes the weighted phase flag. `PersistenceMechanics.EventCount.expected_count_linear` adds expected registrations under its measure. `EffectiveAction.attenuationWeight` at unit scale evaluates survival amplitude for a supplied Toll. |
 | F | Record path | `CoherentGate`, `CoherentRecordRestoration`, `RecordTransport`, `WalkRecordTransport`, `WalkReferenceCoupling`, `WalkReferenceProtocol`, `WalkReferenceCycle`, `RecordSupply`, `RecordFeedbackBoundary`, `PrimitiveRecordBoundary` | `CoherentGate.unequal_needs_orthogonal` distinguishes unequal writes. `RecordTransport.tick_fifo` moves records and `OpenHandoff.sum_exported` preserves exported population. |
 | B | Boundary and sink | `BoundaryErasure`, `OpenHandoff`, `NativeLocalityBoundary`, `HomogeneousRouting` | `BoundaryErasure.identity_bijective` concerns protected registers. `erasing_pays_one` concerns a booked exported bit. `ring_cycle_erasure` is zero in the retained ring. |
 | A | Maintenance and job coordination | `RefreshSchedule`, `CoherentRefresh`, `ReferenceMaintenance`, `RootMaintenance`, `FactorRepair`, `PersistenceSelection` | `RootMaintenance.event_is_root` realizes the given job. `CoherentRefresh.minimum_once` gives the once-per-item optimum at positive prices. `PersistenceSelection.within_family_iff_cheapest` compares supplied candidates. |
@@ -151,7 +151,7 @@ component appears in that component's row.
 | L | unspecified · E0 | `TwoSiteHandoff.step_trace` [live, record] | `LocalController.radius_one` | unspecified · E0 | `TwoSiteHandoff.arrivals_observed` [live, record] | `OpenHandoff.address_step`, `EdgeLocality.edge_local_native` | `GluedRegister.crossing_word_glued` | `OpenHandoff.acceptance_iff_supply` [record] | `HandoffAdmittance.node_current`, `TwoSiteHandoff.hop_flag` | `OpenHandoff.export_trace` [record] | unspecified · B | unspecified · E0 | unspecified · L |
 | M | unspecified · E0 | `CarrierParity.isometry` (internal coordinates only) | unspecified · G | `CarrierEvents.active_card` | unspecified · U | `GluedRegister.crossing_word_glued` | `GenerationWalls.one_class_per_wall` | `ReferenceClassHop.touches_reference_class` | `DiagonalReadout.state_flag`, `EventRequirements.massive_flag` | `CoherentGate.unequal_needs_orthogonal` | unspecified · E0 | `EventRequirements.full_reads_both` · J | `PacketGaugeActions.channel_index_bijective`, `EventRequirements.massive_flag` · O |
 | R | unspecified · E0 | `OddReferenceSource.first_wall_ports` · O | unspecified · Q | `OddReferenceSource.load_record_coordinate` | `OpenHandoff.acceptance_iff_supply` [record] | `ReferenceClassHop.stationary_iff` | unspecified · O | `NativeReferenceBackground.stationary_iff` | `OpenHandoff.balanced_basis_repair_flag` [flag] | `RecordSupply.clean_supply` · Q | unspecified · B [reset baseline] | `SharedReference.shared` · J | `ElectricHeavyRecord.colour_reference_toll` / `lepton_reference_toll` · J |
-| D | unspecified · E0 | unspecified · E0 | unspecified · D | unspecified · E0 | unspecified · E0 | unspecified · E0 | unspecified · E0 | unspecified · E0 | `DiagonalReadout.flag_bounds`, `TollAmplitude.wireAmplitude_sq` | unspecified · W [flag versus stored bit] | unspecified · B [flag versus booked export] | `NetCost.expected_count_linear`, `Components.booked_registration_and_erasure_sum` · K | unspecified · W [executed comparison + booked flag] |
+| D | unspecified · E0 | unspecified · E0 | unspecified · D | unspecified · E0 | unspecified · E0 | unspecified · E0 | unspecified · E0 | unspecified · E0 | `DiagonalReadout.flag_bounds`, `TollAmplitude.wireAmplitude_sq` | unspecified · W [flag versus stored bit] | unspecified · B [flag versus booked export] | `PersistenceMechanics.EventCount.expected_count_linear`, `Components.booked_registration_and_erasure_sum` · K | unspecified · W [executed comparison + booked flag] |
 | F | unspecified · E0 | `CoherentRecordRestoration.unitary_reset_factorization` [record] | unspecified · G [retained record feedback] | unspecified · G | `RecordSupply.live_at_site`, `OpenHandoff.receiver_trace` [record] | `OpenHandoff.export_trace` [record] | unspecified · U | `RecordSupply.ring_returns`, `CoherentRecordRestoration.twice_undoes` | `OpenHandoff.receiver_flag` [flag] · D | `RecordTransport.tick_fifo`, `stream_conserved`, `Components.joint_fifo_restriction` · T | `BoundaryErasure.open_export_source`, `BoundaryErasure.erasing_pays_one` · B [booked export] | unspecified · J | unspecified · W [retained/exported record port] |
 | B | unspecified · E0 | `BoundaryErasure.identity_bijective`, `Components.joint_boundary_identity` | unspecified · B | unspecified · E0 | unspecified · E0 | unspecified · B | unspecified · E0 | unspecified · Q [physical ready state] | `BoundaryErasure.erasing_pays_one`, `ring_erasure_survivor_eq` · H | `BoundaryErasure.kept_bit_injective` / `recycled_bit_injective` · B [return wiring] | `BoundaryErasure.erased_bit_merges` | `BoundaryErasure.policy_cycle_counts_booked_exports` · K | `WireReferenceCost.reference_threshold_with_erasure` · B |
 | A | unspecified · T | unspecified · J | unspecified · J | `RootMaintenance.canonical_is_root` | unspecified · J | unspecified · J | unspecified · E0 | `CoherentRefresh.minimum_once`, `WireReferenceCost.shared_maintenance_free` · J | `RefreshSchedule.minimal_is_ledger` · K | unspecified · J | unspecified · B | `PersistenceSelection.within_family_iff_cheapest` · H | `WireReferenceCost.shared_maintenance_free` · J |
@@ -394,7 +394,7 @@ structure RootPulses (n : Type*) [Fintype n] [DecidableEq n]
   protocol : ∀ U : Matrix n n ℂ,
     (BranchPulseContract.program.map (BranchPulseContract.decode U)).prod =
       CoherentComparisonRepair.compare U
-  toll : (∀ c, PMSubstrate.NetCost.prob (CarrierEvents.active c) = 1 / 2) ∧ wordTariff
+  toll : (∀ c, PersistenceMechanics.EventCount.prob (CarrierEvents.active c) = 1 / 2) ∧ wordTariff
   governor : pulseGuard
 
 theorem rootPulses (n : Type*) [Fintype n] [DecidableEq n] {wordTariff pulseGuard : Prop}
@@ -893,11 +893,11 @@ theorem booked_registration_and_erasure_sum {Ω C : Type*} [Fintype Ω] [Decidab
     [Fintype C] [DecidableEq C] {k : ℕ} (owner : Fin k → C) (events : Fin k → Finset Ω)
     (disposition : Fin PMSubstrate.E8Values.Delta → BoundaryErasure.Disposition) (exported : Fin PMSubstrate.E8Values.Delta → Option Bool) :
     (∑ c : C, ∑ i ∈ Finset.univ.filter (fun i => owner i = c),
-      PMSubstrate.NetCost.prob (events i)) +
+      PersistenceMechanics.EventCount.prob (events i)) +
       (BoundaryErasure.cycleErased disposition exported : ℝ) =
-    PMSubstrate.NetCost.expectedCost 1 events +
+    PersistenceMechanics.EventCount.expectedCost 1 events +
       (BoundaryErasure.cycleErased disposition exported : ℝ) := by
-  rw [PMSubstrate.NetCost.expected_count_linear, one_mul, Finset.sum_fiberwise]
+  rw [PersistenceMechanics.EventCount.expected_count_linear, one_mul, Finset.sum_fiberwise]
 
 /-- The tagged open symmetry lifts if the two rules use the same
 packet-bank action on the common core trace. -/
@@ -1613,9 +1613,9 @@ theorem shifted_excursion_boundaries :
   decide +kernel
 
 theorem shifted_excursion_same_cost (c : Fin 3) (toll : ℝ) :
-    PMSubstrate.NetCost.expectedCost toll
+    PersistenceMechanics.EventCount.expectedCost toll
         (CarrierReferenceCycle.carrierEvents c (fun t => decide (t = (2 : Fin PMSubstrate.E8Values.Delta)))) =
-      PMSubstrate.NetCost.expectedCost toll
+      PersistenceMechanics.EventCount.expectedCost toll
         (CarrierReferenceCycle.carrierEvents c CarrierReferenceCycle.excursionMask) := by
   rw [CarrierReferenceCycle.carrier_cost_for_mask, shifted_excursion_boundaries,
     CarrierReferenceCycle.carrier_cycle_cost]

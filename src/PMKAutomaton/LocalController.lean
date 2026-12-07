@@ -85,7 +85,7 @@ exchange output flags over a supplied finite set of visits. An exchange
 compares its arriving values with flag `‖L − R‖²/2`
 (`TwoSiteHandoff.exchange_flag`, `exchange_flag_realisation`).
 Bypass contributes zero to this receiver account. The visit weights
-come from the paid sampling law. `NetCost.expected_count_linear`
+come from the paid sampling law. `PersistenceMechanics.EventCount.expected_count_linear`
 justifies adding expected registrations. The resulting amplitude
 with total Toll `T` is `exp(−T/2)` (`EffectiveAction.attenuationWeight` at unit scale).
 

@@ -163,3 +163,9 @@ sharing accounting for valuations additive on disjoint parts. `eulerCells`,
 reading. A topological/particle interpretation still needs the actual shared
 cell complex; these identities do not choose its cells or a fermion pillar.
 PMSubstrate `NetCost.vacuum_ledger_value` is the uncoordinated-vacuum instance.
+
+`EventCount` gives the event arithmetic on any finite label space. `prob` is the
+uniform probability. `expected_count_linear`: expected transitions add with unit
+weight `c₀`. `removal_subtracts`: removing transitions from a baseline lowers the
+count by their probability. `survival_factorizes`: survival is the product of
+per-pillar factors, so the exponential sits outside the sum.

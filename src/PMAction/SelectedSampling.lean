@@ -24,7 +24,7 @@ open Finset PersistenceMechanics.LawSelection
 
 theorem selected_recovers_netCost {Ω : Type*} [Fintype Ω] [DecidableEq Ω] [Nonempty Ω]
     (toll : ℝ) {n : ℕ} (E : Fin n → Finset Ω) :
-    EventAccounting.cost toll uniform E = PMSubstrate.NetCost.expectedCost toll E :=
+    EventAccounting.cost toll uniform E = PersistenceMechanics.EventCount.expectedCost toll E :=
   EventAccounting.uniform_recovers_netCost toll E
 
 instance (c : Fin 3) : Nonempty (CarrierEvents.Carrier c) :=
@@ -33,7 +33,7 @@ instance (c : Fin 3) : Nonempty (CarrierEvents.Carrier c) :=
 theorem selected_activation (c : Fin 3) :
     EventAccounting.eventWeight uniform (CarrierEvents.active c) = 1 / 2 := by
   calc
-    _ = PMSubstrate.NetCost.prob (CarrierEvents.active c) := EventAccounting.uniform_eventWeight _
+    _ = PersistenceMechanics.EventCount.prob (CarrierEvents.active c) := EventAccounting.uniform_eventWeight _
     _ = 1 / 2 := CarrierEvents.uniform_activation c
 
 theorem selected_primitive_cost (c : Fin 3) (toll : ℝ) :

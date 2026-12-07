@@ -35,7 +35,7 @@ theorem attemptFrequency_eq : attemptFrequency = 2 / 43 := by
 /-- The per-slot channel rate with the attempt frequency fixed by the Governor. -/
 noncomputable def governorChannelRate {Ω : Type*} [Fintype Ω] [DecidableEq Ω] {k : ℕ}
     (E : Fin k → Finset Ω) : ℝ :=
-  attemptFrequency * ∑ i, PMSubstrate.NetCost.prob (E i)
+  attemptFrequency * ∑ i, PersistenceMechanics.EventCount.prob (E i)
 
 /-- **It is the general `RateModel.channelRate` with `β · c0 = χ/Δ`** (`c0 = 1`). -/
 theorem governorChannelRate_eq {Ω : Type*} [Fintype Ω] [DecidableEq Ω] {k : ℕ}

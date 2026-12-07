@@ -58,7 +58,7 @@ A mixed-request advantage requires the missing export contract.
 
 `Components.booked_registration_and_erasure_sum` partitions supplied booked unit
 registrations by component owner. It equals
-`NetCost.expectedCost` on the same events, plus the separately booked
+`PersistenceMechanics.EventCount.expectedCost` on the same events, plus the separately booked
 boundary erasures. Each registration must be a single event in that
 list. Multiple readers do not prove multiple executed writes. The
 identity uses the uniform law on the supplied sample space of

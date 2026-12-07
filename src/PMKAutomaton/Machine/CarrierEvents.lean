@@ -89,14 +89,14 @@ def active (c : Fin 3) : Finset (Carrier c) := univ.filter (fun v => reflect c v
 theorem active_card (c : Fin 3) : (active c).card=4 := by
   fin_cases c <;> decide +kernel
 
-theorem uniform_activation (c : Fin 3) : PMSubstrate.NetCost.prob (active c)=1/2 := by
-  rw [PMSubstrate.NetCost.prob, PMSubstrate.PersistenceEvents.uniformEventProbability, active_card, carrier_card]
+theorem uniform_activation (c : Fin 3) : PersistenceMechanics.EventCount.prob (active c)=1/2 := by
+  rw [PersistenceMechanics.EventCount.prob, active_card, carrier_card]
   norm_num
 
 /-- Cost of one explicitly identified primitive reflection event under uniform input. -/
 theorem uniform_primitive_cost (c : Fin 3) (toll : ℝ) :
-    PMSubstrate.NetCost.expectedCost toll (fun _ : Fin 1 => active c)=toll/2 := by
-  rw [PMSubstrate.NetCost.expected_count_linear]
+    PersistenceMechanics.EventCount.expectedCost toll (fun _ : Fin 1 => active c)=toll/2 := by
+  rw [PersistenceMechanics.EventCount.expected_count_linear]
   simp [uniform_activation, div_eq_mul_inv]
 
 end PMAction.CarrierEvents

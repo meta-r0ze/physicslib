@@ -37,14 +37,13 @@ theorem weighted_linear (toll : ℝ) (law : Ω → ℝ) {n : ℕ} (E : Fin n →
 omit [DecidableEq Ω] in
 /-- The weight of a uniformly sampled event is the substrate probability. -/
 theorem uniform_eventWeight (E : Finset Ω) :
-    eventWeight (fun _ => 1 / (Fintype.card Ω : ℝ)) E = PMSubstrate.NetCost.prob E := by
-  simp [eventWeight, PMSubstrate.NetCost.prob,
-    PMSubstrate.PersistenceEvents.uniformEventProbability, nsmul_eq_mul, div_eq_mul_inv]
+    eventWeight (fun _ => 1 / (Fintype.card Ω : ℝ)) E = PersistenceMechanics.EventCount.prob E := by
+  simp [eventWeight, PersistenceMechanics.EventCount.prob, nsmul_eq_mul, div_eq_mul_inv]
 
 /-- Uniform sampling specializes the weighted account to the substrate cost. -/
 theorem uniform_recovers_netCost (toll : ℝ) {n : ℕ} (E : Fin n → Finset Ω) :
-    cost toll (fun _ => 1/(Fintype.card Ω : ℝ)) E=PMSubstrate.NetCost.expectedCost toll E := by
-  rw [weighted_linear, PMSubstrate.NetCost.expected_count_linear]
+    cost toll (fun _ => 1/(Fintype.card Ω : ℝ)) E=PersistenceMechanics.EventCount.expectedCost toll E := by
+  rw [weighted_linear, PersistenceMechanics.EventCount.expected_count_linear]
   simp only [uniform_eventWeight]
 
 def binaryPMF (p : ℝ) (b : Bool) : ℝ := if b then p else 1-p

@@ -26,7 +26,7 @@ satisfies every postulate, so the set is consistent. Comparison with measured α
 | α | `PMSubstrate.causalCoupling` | Reciprocal of the baseline index. |
 | α⁻¹ | `PMSubstrate.geometricIndex` | Impedance at the baseline parameters. |
 | Δ | `PMSubstrate.E8Values.Delta` | Baseline clock period. |
-| Uniform event probability | `PMSubstrate.PersistenceEvents.uniformEventProbability` | Event cardinality divided by the sample-space cardinality. `NetCost.prob` delegates to it. |
+| Uniform event probability | `PersistenceMechanics.EventCount.prob` | Event cardinality divided by the sample-space cardinality. Closure makes the measure uniform (`ClosureSymmetry`). |
 | Toll price | `PMSubstrate.tollTerm` | Parametric impedance term. |
 | Toll boundary | `TollSampleSpace`, `TollBoundaryWitness`, `embedTollBoundary`, `tollBoundaryEvent` | Baseline sample, witness, embedding and event. `uniform_toll` proves the baseline probability equals the price. |
 | General Toll event | `ProtocolToll.protocolTollSuccessEvent` | Parametric finite sample. |
@@ -57,9 +57,9 @@ every other one but not that one (hyperbolic plane, D4, A2, ℤ, E8 ⊕ E8).
 
 ## The six terms
 
-Each term is an expected number of transitions per cycle (`NetCost.expected_count_linear`,
+Each term is an expected number of transitions per cycle (`EventCount.expected_count_linear`,
 unit toll by Closure). Provisioning pillars add; Protocol and Governor, defined by restricting and
-coordinating other transitions, subtract (`NetCost.removal_subtracts`, `NetIndex.signs`).
+coordinating other transitions, subtract (`EventCount.removal_subtracts`, `NetIndex.signs`).
 
 | Term | Value | Meaning | Main theorems |
 |---|---|---|---|
@@ -180,8 +180,8 @@ theorems, not a system.
 ## Vacuum ledger signs
 
 Generic signs live in `PersistenceMechanics.LedgerSigns`: provisions add and
-baseline-relative savings subtract. `NetCost` retains its event theorems and
-names the uncoordinated vacuum event set in `vacuumLedger`;
+baseline-relative savings subtract. The event theorems are substrate-free
+(`PersistenceMechanics.EventCount`). `NetCost` names the uncoordinated vacuum event set in `vacuumLedger`;
 `vacuum_ledger_value` recovers removal accounting. The vacuum Protocol/Governor
 savings do not impose a sign on every use of those pillar names in a particle.
 

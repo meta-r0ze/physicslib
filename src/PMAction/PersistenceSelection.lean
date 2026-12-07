@@ -9,11 +9,11 @@ Paper III's remaining selections (single ownership, fewest insertions) use **Eco
 positive price per event**. Both parts follow from Paper I.
 
 * `survival_strictAnti`, `most_persistent_iff_cheapest`: Paper I prices persistence as survival
-  `P = exp(−β · cost)` with hazard `β > 0` (`NetCost.survival_factorizes`). Then the option that
+  `P = exp(−β · cost)` with hazard `β > 0` (`PersistenceMechanics.EventCount.survival_factorizes`). Then the option that
   persists best is exactly the cheapest one. Economy is the persistence postulate, read through
   the survival law, and not a separate rule.
 * `event_price_pos`: the cost of an event is its expected number of transitions times the toll
-  `c₀` (`NetCost.expected_count_linear`). Closure sets `c₀ = 1`. So any event that occurs with
+  `c₀` (`PersistenceMechanics.EventCount.expected_count_linear`). Closure sets `c₀ = 1`. So any event that occurs with
   positive probability has a strictly positive price.
 * `toll_pos`: Paper I's derived Toll is itself positive.
 

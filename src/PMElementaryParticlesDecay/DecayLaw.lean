@@ -12,7 +12,7 @@ updates from a continuum limit. `Rates` proves consequences of a supplied expone
 
 **Exact on the tick lattice.** Paper I prices persistence per cycle: surviving a cycle of net cost
 `c` has probability `exp(−β c)`, and survival factorizes over pillars and cycles
-(`PMSubstrate.NetCost.survival_factorizes`).
+(`PersistenceMechanics.EventCount.survival_factorizes`).
 
 * `ticks_exact`: with the same per-tick cost `c` on every tick (a time-homogeneous update),
   survival after `n` ticks is exactly `exp(−β c n)`. This is `PersistenceMechanics.Rates.survive Γ (n τ)` with
@@ -37,7 +37,7 @@ open Filter Topology
 /-- **Survival over `n` homogeneous ticks is exactly exponential.** -/
 theorem ticks_exact (β c : ℝ) (n : ℕ) :
     ∏ _i : Fin n, Real.exp (-β * c) = Real.exp (-β * (c * n)) := by
-  have h := (PMSubstrate.NetCost.survival_factorizes β (fun _ : Fin n => c)).symm
+  have h := (PersistenceMechanics.EventCount.survival_factorizes β (fun _ : Fin n => c)).symm
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h
   rw [h]
   ring_nf

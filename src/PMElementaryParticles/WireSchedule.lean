@@ -75,7 +75,7 @@ to the full Toll for the persisting unflagged readout.
 
 ## Which population is charged
 
-`NetCost.prob` assigns the uniform measure once the cycle sample space
+`PersistenceMechanics.EventCount.prob` assigns the uniform measure once the cycle sample space
 `Ω` has been specified. `expected_count_linear` adds event probabilities.
 `TollAmplitude` converts a given label's expected registrations to an
 amplitude. It supplies no rule for choosing the inputs to a shared
@@ -197,7 +197,7 @@ colour reference. This concerns the relative electric comparison.
 A bare vacancy hypercharge flag is zero.
 
 `expectedRecordCost_eq_mean` identifies the exact bit flags with
-the two indicator events in `NetCost.expectedCost`. The position
+the two indicator events in `PersistenceMechanics.EventCount.expectedCost`. The position
 event contains eight slots. The sector event contains twelve for
 lepton and either four or three for colour, depending on whether
 the vacancy is probed. Unit registration costs follow from

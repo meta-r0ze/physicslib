@@ -12,8 +12,8 @@ register on it, `T = floor + Σᵢ wᵢ fᵢ` with flag probabilities `fᵢ`
 how that Toll sets the amplitude the label keeps on the wire.
 
 **The form.** Paper I fixes it. Costs add as expected transition counts, so a probability enters
-as itself (`PMSubstrate.NetCost.expected_count_linear`), and survival exponentiates the sum once
-(`NetCost.survival_factorizes`, `PersistenceMechanics.HazardForm`). The amplitude carries half
+as itself (`PersistenceMechanics.EventCount.expected_count_linear`), and survival exponentiates the sum once
+(`PersistenceMechanics.EventCount.survival_factorizes`, `PersistenceMechanics.HazardForm`). The amplitude carries half
 the attenuation (`PersistenceMechanics.EffectiveAction.amplitude_normSq`). So the weight is
 `exp(−k T)` and the amplitude `exp(−k T/2)` for one scale `k = β c₀`.
 

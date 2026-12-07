@@ -20,7 +20,7 @@ unit (Closure). Provisioning pillars add transitions; regulating pillars remove 
 * **Map** — `χ` boundary closures per cycle (unit weight).
 * **Toll, Margin** — probabilities of a valid transition / one configuration (incurred, `+`).
 * **Protocol, Governor** — probabilities of a transition removed by coordination / restriction
-  (`−`, `NetCost.removal_subtracts`).
+  (`−`, `PersistenceMechanics.EventCount.removal_subtracts`).
 -/
 
 noncomputable section

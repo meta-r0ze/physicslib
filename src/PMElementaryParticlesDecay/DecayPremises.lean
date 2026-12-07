@@ -49,7 +49,7 @@ def premisesOf : Factor → List Premise
    [⟨"parent and daughter masses are the canonical rows", upstream, "PMFermionConstants.Values (RowTemplate)"⟩]
  | .survival =>
    [⟨"exact tick survival exp(-beta c n)", upstream,
-      "PMElementaryParticlesDecay.DecayLaw.ticks_exact; PMSubstrate.NetCost.survival_factorizes"⟩,
+      "PMElementaryParticlesDecay.DecayLaw.ticks_exact; PersistenceMechanics.EventCount.survival_factorizes"⟩,
     ⟨"rate = beta x cost rate on the channel's event family", upstream, "PMElementaryParticlesDecay.RateModel.channelRate_eq"⟩,
     ⟨"which transition family a decay channel uses", model, "PMElementaryParticlesDecay.RateModel"⟩]
  | .amplitude =>

@@ -85,11 +85,11 @@ def event (sample : Bool → State) : Finset Bool :=
   univ.filter fun w => (sample w).1 ≠ (sample w).2
 
 def expectedPrimitiveCost (sample : Bool → State) : ℝ :=
-  PMSubstrate.NetCost.expectedCost 1 (fun _ : Fin 1 => event sample)
+  PersistenceMechanics.EventCount.expectedCost 1 (fun _ : Fin 1 => event sample)
 
 theorem event_cost (sample : Bool → State) :
-    expectedPrimitiveCost sample = PMSubstrate.NetCost.prob (event sample) := by
-  rw [expectedPrimitiveCost, PMSubstrate.NetCost.expected_count_linear]
+    expectedPrimitiveCost sample = PersistenceMechanics.EventCount.prob (event sample) := by
+  rw [expectedPrimitiveCost, PersistenceMechanics.EventCount.expected_count_linear]
   simp
 
 def aligned (b : Bool) : State := (b,b)
@@ -119,7 +119,7 @@ theorem different_costs : expectedPrimitiveCost aligned = 0 ∧ expectedPrimitiv
   rw [event_cost, event_cost]
   have ha : (event aligned).card = 0 := by decide +kernel
   have ho : (event opposed).card = 2 := by decide +kernel
-  simp [PMSubstrate.NetCost.prob, PMSubstrate.PersistenceEvents.uniformEventProbability, ha, ho]
+  simp [PersistenceMechanics.EventCount.prob, ha, ho]
 
 /-! The ambiguity need not be attributed to different total particle counts.
 Two pairs suffice to fix the total population while retaining correlation freedom.
@@ -155,7 +155,7 @@ theorem four_same_marginals : ∀ i : Bool × Bool,
 
 /-- Total pair-activation events at a unit toll. -/
 def fourExpectedCost (sample : (Bool × Bool) → FourState) : ℝ :=
-  PMSubstrate.NetCost.expectedCost 1 (fun i : Fin 2 =>
+  PersistenceMechanics.EventCount.expectedCost 1 (fun i : Fin 2 =>
     univ.filter fun b => if i = 0 then (sample b).1.1 ≠ (sample b).1.2
       else (sample b).2.1 ≠ (sample b).2.2)
 
@@ -167,7 +167,7 @@ theorem fixed_population_different_costs :
   have ho : ∀ i : Fin 2,
       (univ.filter fun b => if i = 0 then (opposedFour b).1.1 ≠ (opposedFour b).1.2
         else (opposedFour b).2.1 ≠ (opposedFour b).2.2).card = 4 := by decide +kernel
-  simp only [fourExpectedCost, PMSubstrate.NetCost.expected_count_linear, PMSubstrate.NetCost.prob, PMSubstrate.PersistenceEvents.uniformEventProbability,
+  simp only [fourExpectedCost, PersistenceMechanics.EventCount.expected_count_linear, PersistenceMechanics.EventCount.prob,
     ha, ho, Nat.cast_zero, Fintype.card_prod, Fintype.card_bool, one_mul]
   norm_num
 

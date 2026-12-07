@@ -76,21 +76,21 @@ lemma trace_fixed (e : Equiv.Perm ι) : (e.permMatrix ℂ).trace = ((fixed e).ca
 
 /-- Under uniform sampling, a changed-state event has normalized trace cost. -/
 theorem changed_probability [Nonempty ι] (e : Equiv.Perm ι) :
-    PMSubstrate.NetCost.prob (changed e) = 1-(e.permMatrix ℂ).trace.re/Fintype.card ι := by
+    PersistenceMechanics.EventCount.prob (changed e) = 1-(e.permMatrix ℂ).trace.re/Fintype.card ι := by
   have hc : (fixed e).card+(changed e).card=Fintype.card ι := by
     simpa [fixed, changed] using card_filter_add_card_filter_not (s := (univ : Finset ι)) (fun x => e x=x)
   have hr : ((fixed e).card : ℝ)+((changed e).card : ℝ)=Fintype.card ι := by exact_mod_cast hc
   have hn : (Fintype.card ι : ℝ) ≠ 0 := by exact_mod_cast (Fintype.card_ne_zero : Fintype.card ι ≠ 0)
-  rw [PMSubstrate.NetCost.prob, PMSubstrate.PersistenceEvents.uniformEventProbability, trace_fixed]
+  rw [PersistenceMechanics.EventCount.prob, trace_fixed]
   simp only [Complex.natCast_re]
   field_simp
   linarith
 
 /-- The common primitive toll prices the derived event, rather than a separately chosen score. -/
 theorem primitive_trace_cost [Nonempty ι] (e : Equiv.Perm ι) (toll : ℝ) :
-    PMSubstrate.NetCost.expectedCost toll (fun _ : Fin 1 => changed e) =
+    PersistenceMechanics.EventCount.expectedCost toll (fun _ : Fin 1 => changed e) =
       toll*(1-(e.permMatrix ℂ).trace.re/Fintype.card ι) := by
-  rw [PMSubstrate.NetCost.expected_count_linear]
+  rw [PersistenceMechanics.EventCount.expected_count_linear]
   simp [changed_probability]
 
 end PMAction.CarrierCost

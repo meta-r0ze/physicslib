@@ -157,8 +157,8 @@ theorem cyclic_feedback_counterexample :
 
 /-- Substrate event probabilities only. These do not set a sector trial rate. -/
 theorem substrate_probabilities :
-    PersistenceEvents.uniformEventProbability ({0} : Finset (Fin 167)) = 1/167 ∧
-    PersistenceEvents.uniformEventProbability
+    PersistenceMechanics.EventCount.prob ({0} : Finset (Fin 167)) = 1/167 ∧
+    PersistenceMechanics.EventCount.prob
       (Finset.univ.filter fun i : Fin 43 => (i:ℕ)<2) = 2/43 :=
  ⟨PersistenceEvents.corrections_as_probabilities.1,
   PersistenceEvents.corrections_as_probabilities.2.1⟩
@@ -166,9 +166,9 @@ theorem substrate_probabilities :
 /-- Sum of marginal event probabilities for supplied trial counts. No
 independence assumption, primitive cadence or sector event identification. -/
 theorem substrate_expected_counts (nP nG : ℕ) :
-    (∑ _ : Fin nP, PersistenceEvents.uniformEventProbability
+    (∑ _ : Fin nP, PersistenceMechanics.EventCount.prob
       ({0} : Finset (Fin 167))) = (nP:ℝ)/167 ∧
-    (∑ _ : Fin nG, PersistenceEvents.uniformEventProbability
+    (∑ _ : Fin nG, PersistenceMechanics.EventCount.prob
       (Finset.univ.filter fun i : Fin 43 => (i:ℕ)<2)) = (nG:ℝ)*2/43 := by
  simp only [substrate_probabilities.1, substrate_probabilities.2,
    Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
@@ -196,9 +196,9 @@ theorem allowed_crossing_count : allowedCrossings.card=3 := by decide +kernel
 /-- Governor as removal of forbidden forward events, in NetCost's supplied
 uniform event model. This is a restriction reading, not a derived trial rate. -/
 theorem crossing_removal_cost (baselineEvents : Finset (Fin 3 × Fin 3)) :
-    NetCost.prob (baselineEvents ∩ allowedCrossings) = NetCost.prob baselineEvents -
-      NetCost.prob (baselineEvents \ allowedCrossings) := by
- have h := NetCost.removal_subtracts (baselineEvents \ allowedCrossings)
+    PersistenceMechanics.EventCount.prob (baselineEvents ∩ allowedCrossings) = PersistenceMechanics.EventCount.prob baselineEvents -
+      PersistenceMechanics.EventCount.prob (baselineEvents \ allowedCrossings) := by
+ have h := PersistenceMechanics.EventCount.removal_subtracts (baselineEvents \ allowedCrossings)
    baselineEvents Finset.sdiff_subset
  have he : baselineEvents \ (baselineEvents \ allowedCrossings) =
      baselineEvents ∩ allowedCrossings := by

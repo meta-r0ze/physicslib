@@ -39,8 +39,8 @@ theorem event_card (c : BetaLatticeChannel) : c.event.card = c.active := by
   simp [event]
 
 theorem prob_event (c : BetaLatticeChannel) :
-    PMSubstrate.NetCost.prob c.event = (c.active : ℝ) / (c.size : ℝ) := by
-  unfold PMSubstrate.NetCost.prob PMSubstrate.PersistenceEvents.uniformEventProbability
+    PersistenceMechanics.EventCount.prob c.event = (c.active : ℝ) / (c.size : ℝ) := by
+  unfold PersistenceMechanics.EventCount.prob
   rw [event_card]
   have hsize : (Fintype.card (Fin c.size) : ℝ) = (c.modes + 1 : ℝ) := by
     rw [BetaLatticeChannel.size, Fintype.card_fin]

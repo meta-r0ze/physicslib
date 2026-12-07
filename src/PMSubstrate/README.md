@@ -19,8 +19,8 @@ lake exe cache get
 
 - **E8Margin.** Substrate phase margin `(Δ−χ)/Δ = 41/43` and its application to channel weights.
 
-- **Event probability and Toll.** PersistenceEvents defines uniform event
-  probability. NetCost uses it for expected cost. Use the Toll boundary names
+- **Event probability and Toll.** `PersistenceMechanics.EventCount` defines
+  uniform event probability and expected cost. NetCost keeps the vacuum ledger. Use the Toll boundary names
   for the sample and `tollTerm` for the price.
 - **Units.** SIUnits derives the real conversion factors from exact rational
   inputs. Electron time stays in the EP lifetime conversion.
