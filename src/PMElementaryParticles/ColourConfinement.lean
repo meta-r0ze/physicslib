@@ -77,7 +77,7 @@ theorem fundamental_no_fixed (v : Fin 3 → ℂ) (hD : D *ᵥ v = v) (hP : P *�
   have h2 := congrFun hD 2
   have h0 := congrFun hP 0
   simp only [D, mulVec_diagonal, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
-    Matrix.tail_cons] at h1 h2
+    Matrix.tail_cons, Matrix.cons_val_zero] at h1 h2
   simp [P, mulVec, dotProduct, Fin.sum_univ_three] at h0
   have e1 : (ω - 1) * v 1 = 0 := by linear_combination h1
   have e2 : (ω ^ 2 - 1) * v 2 = 0 := by linear_combination h2
@@ -97,7 +97,7 @@ theorem conjugate_no_fixed (v : Fin 3 → ℂ) (hD : (diagonal ![1, ω ^ 2, ω])
   have h2 := congrFun hD 2
   have h0 := congrFun hP 0
   simp only [mulVec_diagonal, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
-    Matrix.tail_cons] at h1 h2
+    Matrix.tail_cons, Matrix.cons_val_zero] at h1 h2
   simp [P, mulVec, dotProduct, Fin.sum_univ_three] at h0
   have e1 : (ω ^ 2 - 1) * v 1 = 0 := by linear_combination h1
   have e2 : (ω - 1) * v 2 = 0 := by linear_combination h2
@@ -122,15 +122,16 @@ theorem adjoint_no_fixed (X : Matrix (Fin 3) (Fin 3) ℂ) (htr : X.trace = 0) (h
   have off : ∀ i j, i ≠ j → X i j = 0 := by
     intro i j hij
     refine (mul_eq_zero.mp (hd i j)).resolve_left ?_
-    rw [sub_ne_zero]
-    fin_cases i <;> fin_cases j <;> simp [D] at hij ⊢
+    intro h
+    have h' : D i i = D j j := sub_eq_zero.mp h
+    fin_cases i <;> fin_cases j <;> simp [D] at hij h'
     all_goals first
-      | exact fun h => ω_ne_one h.symm
-      | exact fun h => ω_sq_ne_one h.symm
-      | exact ω_ne_one
-      | exact ω_sq_ne_one
-      | exact ω_ne_sq
-      | exact fun h => ω_ne_sq h.symm
+      | exact ω_ne_one h'
+      | exact ω_ne_one h'.symm
+      | exact ω_sq_ne_one h'
+      | exact ω_sq_ne_one h'.symm
+      | exact ω_ne_sq h'
+      | exact ω_ne_sq h'.symm
   have p01 := congrFun₂ hP 0 1
   have p12 := congrFun₂ hP 1 2
   simp [P, mul_apply, Fin.sum_univ_three] at p01 p12
@@ -212,8 +213,8 @@ theorem isolated_colour {E : Type*} [NormedAddCommGroup E] {Q : Type*}
   intro o ho
   by_contra hs
   let F := hfield o hs
-  letI := F.decEq
-  letI := F.decCarries
+  let _ := F.decEq
+  let _ := F.decCarries
   exact coloured_source_not_persists (rec o) F.shell F.disjoint F.carries F.gauss F.field (hrec o ho)
 
 end PMElementaryParticles.ColourConfinement
