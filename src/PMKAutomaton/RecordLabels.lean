@@ -25,6 +25,10 @@ commutes with the record's update. So the bridge for the internal labels is the 
   internal label `w`: one tick returns it to itself up to its phase, so both labels are kept, and it
   carries charge `typeCharge t`. A labelled record returns to itself every tick, so every label it
   carries is kept, internal or not.
+* Spin (`rest_spin`): the spin generators act the same on both walls (`siteSpin`, `(1/2) σ_k` on each
+  wall's two-component blocks). The rest Hamiltonian commutes with all three (`Hw_spin`; it reduces
+  to `beta` and `gamma` commuting with them, `beta_spin`, `gamma_spin`), and `restMode` has
+  `S_z = +1/2`. So the record at rest carries a definite, conserved spin `1/2`.
 
 Which label is occupied is not selected here: the creating transition's carry sets it, with
 conservation at the vertex (EP, joint Q/B/L). Labels that live on the walls (the wall-dependent
@@ -132,5 +136,65 @@ theorem rest_record_labels (c : Fin 3) (t : RequirementTable.Ty) (d τ : ℝ) (g
     simp only [tensor, Pi.smul_apply, smul_eq_mul]
     ring
   exact ⟨lifted_mode c _ _ _ τ hv _, lifted_charge c t _ w hw⟩
+
+/-! ## Spin -/
+
+open ConcreteFermion in
+/-- The spin generators on one wall: `(1/2) σ_k` on each two-component block. -/
+def spinGen : Fin 3 → Spin := ![
+  !![0, 1/2, 0, 0; 1/2, 0, 0, 0; 0, 0, 0, 1/2; 0, 0, 1/2, 0],
+  !![0, -Complex.I/2, 0, 0; Complex.I/2, 0, 0, 0; 0, 0, 0, -Complex.I/2; 0, 0, Complex.I/2, 0],
+  !![1/2, 0, 0, 0; 0, -1/2, 0, 0; 0, 0, 1/2, 0; 0, 0, 0, -1/2]]
+
+open ConcreteFermion in
+/-- The spin generators on both walls. -/
+def siteSpin (k : Fin 3) : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ :=
+  fromBlocks (spinGen k) 0 0 (spinGen k)
+
+open ConcreteFermion in
+theorem beta_spin (k : Fin 3) : Commute beta (spinGen k) := by
+  unfold Commute SemiconjBy
+  fin_cases k <;> (ext i j; fin_cases i <;> fin_cases j <;>
+    simp [beta, spinGen, Matrix.mul_apply, Fin.sum_univ_four])
+
+open ConcreteFermion in
+theorem gamma_spin (k : Fin 3) : Commute gamma (spinGen k) := by
+  unfold Commute SemiconjBy
+  fin_cases k <;> (ext i j; fin_cases i <;> fin_cases j <;>
+    simp [gamma, spinGen, Matrix.mul_apply, Fin.sum_univ_four])
+
+open ConcreteFermion in
+/-- **The rest Hamiltonian commutes with spin.** -/
+theorem Hw_spin (d : ℝ) (k : Fin 3) : Commute (ReferenceDetuning.Hw d 0) (siteSpin k) := by
+  have hb := beta_spin k
+  have hg := gamma_spin k
+  have hp : Commute (DomainWallSpectrum.plus gamma) (spinGen k) := by
+    unfold DomainWallSpectrum.plus
+    exact ((Commute.one_left _).add_left hg).smul_left _
+  have hm : Commute (DomainWallSpectrum.minus gamma) (spinGen k) := by
+    unfold DomainWallSpectrum.minus
+    exact ((Commute.one_left _).sub_left hg).smul_left _
+  have hhop : Commute (DomainWallSpectrum.hop beta gamma) (spinGen k) := by
+    unfold DomainWallSpectrum.hop
+    exact (hb.mul_left hp).neg_left
+  have hback : Commute (DomainWallSpectrum.back beta gamma) (spinGen k) := by
+    unfold DomainWallSpectrum.back
+    exact (hb.mul_left hm).neg_left
+  unfold Commute SemiconjBy ReferenceDetuning.Hw siteSpin
+  rw [fromBlocks_multiply, fromBlocks_multiply]
+  simp only [mul_zero, zero_mul, add_zero, zero_add, zero_smul, smul_mul_assoc, mul_smul_comm,
+    hb.eq, hhop.eq, hback.eq]
+
+open ConcreteFermion in
+/-- **The record at rest has `S_z = +1/2`**, and its spin is conserved. -/
+theorem rest_spin (d : ℝ) :
+    (∀ k, Commute (ReferenceDetuning.Hw d 0) (siteSpin k)) ∧
+      siteSpin 2 *ᵥ PMAction.Execution.RestProtocol.restMode d =
+        (1/2 : ℂ) • PMAction.Execution.RestProtocol.restMode d := by
+  refine ⟨Hw_spin d, ?_⟩
+  ext x
+  rcases x with i | i <;> fin_cases i <;>
+    simp [siteSpin, spinGen, PMAction.Execution.RestProtocol.restMode, fromBlocks, Matrix.mulVec,
+      dotProduct, Fin.sum_univ_four, Fintype.sum_sum_type] <;> ring
 
 end PMKAutomaton.RecordLabels
