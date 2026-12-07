@@ -5,7 +5,7 @@
 ## Upstream inputs first
 
 - **The charged current is a transition between records.** The leptons are records (FC `RowRecord`) and a decay is a PMAction `CompositeTransition` (Decay `MuonTransition`): the carry is forced onto one branch of each product's record, weighted by the squared transition operator (`handoffWeight`, `CarrierTransitionOperator.substrateOperator`). So the native charged current is that operator's matrix between records: derive it there, once, for both Decay and Flavor (Decay TODO, "the carry from the transition operator"; PMAction TODO, Admission (b)). The quark records wait on FC's colour rows (ratios at one scale).
-- **The wire carries only mixing.** Its diagonal weights are FC's rows (`tools/wire_tier_check.py`); its slot 0 is a zero mode lifted by FC's tier-0 unit. Cheap test before any Lean: the up- and down-sector wires with FC's colour-row ratios on the diagonal, `V = U_u^dagger U_d`, against the CKM magnitudes; the light slot's lift is the open input.
+- **The wire carries only mixing.** Its diagonal weights are FC's rows (`tools/wire_tier_check.py`); its slot 0 is a zero mode lifted by FC's tier-0 unit. Cheap test (2026-12-06): the same wire in both sectors with FC's ratios on the diagonal (down `b/s = 54.03`, up `t/c` about 136 as a hint) gives `|V|` near the identity: `|Vus| = 0`, `|Vcb| = 0.0065` against `0.041`, `|Vub| = 0.0054` against `0.0038`. The diagonal weights do not make the mixing; it has to come from what differs between the sectors: the lift of slot 0 (the zero mode) and the sector's own wire (`kappa_O`, orientation, the coherent reading). Open: derive those per sector.
 
 ## Native charged-current event
 
