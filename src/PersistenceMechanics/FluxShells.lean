@@ -1,5 +1,6 @@
 import PersistenceMechanics.PillarNecessity
 import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # An isolated source pays for every shell around it
@@ -7,7 +8,9 @@ import Mathlib.Algebra.Order.Archimedean.Basic
 Gauss's law, read on a lattice: every closed surface around a charge is crossed by flux. Take
 disjoint shells of links around a source (`shell n`), and suppose:
 
-* (Gauss) every shell has a link carrying flux (`hgauss`);
+* (Gauss) every shell has a link carrying flux (`hgauss`). This follows from the centre charge
+  (`gauss_center`): inside a shell the interior links cancel, so a source of nonzero centre charge
+  (a quark's triality) forces a shell link of nonzero charge;
 * (floor) a link carrying flux costs at least `c > 0` more than the vacuum (`hfloor`), and no link
   costs less than the vacuum (`hnn`).
 
@@ -66,5 +69,19 @@ theorem isolated_source_not_persists {E : Type*} [NormedAddCommGroup E] {P : Typ
   have := hdemand N
   unfold PillarNecessity.Capacity at hcap
   linarith
+
+/-- **Gauss's law from the centre charge.** Inside a closed shell, a gauge-invariant state has
+total centre charge zero. Each interior link has both ends inside and contributes `a - a = 0`; the
+shell's links contribute their charges `bdry l`. So a source of nonzero charge forces a shell link
+of nonzero charge, i.e. one carrying a nontrivial representation. -/
+theorem gauss_center {G : Type*} [AddCommGroup G] {ι κ : Type*} (s : Finset ι) (b : Finset κ)
+    (src : G) (inner : ι → G) (bdry : κ → G)
+    (hinv : src + ∑ i ∈ s, (inner i - inner i) + ∑ l ∈ b, bdry l = 0) (hsrc : src ≠ 0) :
+    ∃ l ∈ b, bdry l ≠ 0 := by
+  simp only [sub_self, Finset.sum_const_zero, add_zero] at hinv
+  by_contra h
+  push Not at h
+  rw [Finset.sum_eq_zero h, add_zero] at hinv
+  exact hsrc hinv
 
 end PersistenceMechanics.FluxShells

@@ -24,9 +24,10 @@ record (FC `RowRecord`).
 The Capacity route replaces the premise by `PersistenceMechanics.FluxShells.isolated_source_not_persists`
 (the Map and Margin routes cannot: OVERVIEW, "Persistence filter"). Its inputs:
 
-- **Gauss's law on the substrate.** Every closed shell around a colour source has a link carrying
-  colour flux. Needs the electric (representation) basis of the D4 gauge links; the gauge layer is
-  Euclidean (`GaugeInvariance`).
+- **Centre charge of the gauge links.** Gauss's law is `PersistenceMechanics.FluxShells.gauss_center`
+  (interior links cancel; a source of nonzero centre charge forces a charged shell link). Open: that
+  the D4 gauge links carry a `ZMod 3` centre charge, with a quark's triality nonzero (colour labels
+  are `ZMod 3` in Hadrons `NucleonInterface`); the gauge layer is Euclidean (`GaugeInvariance`).
 - **The flux floor.** A link carrying a nontrivial representation costs at least `c > 0` over the
   vacuum (electric Casimir, discrete units as in `FloorSelection`). At the derived coupling
   (`PMAction.GaugePriceScale`, `beta = 1/2`) this is the named lattice input `AreaLawInput` (SCOPE).
