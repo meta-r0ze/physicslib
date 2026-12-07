@@ -97,14 +97,26 @@ and P1, one stream's half-turn, is a subset of them (`path_is_one_stream`). This
 executions per refresh (price times frequency), not the phase of one mode: one mode gains `pi` per
 refresh, and it occupies both streams.
 
-The reading that remains named: the owned boundary execution of a lepton record is these two
-streams. -/
+Each refresh reverses every port's direction (`refresh_is_orientation_reversal`), so a refresh
+is one orientation reversal per stream, and the streams are the ring's two orientations. The
+reading that remains named: a lepton's owned boundary is the ring it runs on (it has no colour
+bulk; PM-5 draft: "routing 100% of its flux through the chi = 2 boundary"). -/
 
 /-- The direction streams of the wall walk. -/
 abbrev Stream := Bool
 
 theorem streams_count_chi : Fintype.card Stream = chi := by
  rw [Fintype.card_bool, chi_eq]
+
+/-- **Each refresh is one orientation reversal of every stream.** After one refresh every port runs
+in the opposite direction (`PMKAutomaton.WallRestPhase.refresh_reverses`); the directions are an
+orbit of two under that reversal, as many as the boundary's orientations (`chi`). -/
+theorem refresh_is_orientation_reversal :
+ (∀ p : PMKAutomaton.WallRestPhase.Ports,
+   ((PMKAutomaton.WallRestPhase.step (PMKAutomaton.RestWorkload.arcMarkers 43))^[43] p).2 = !p.2) ∧
+ ({false, !false} : Finset Stream).card = chi := by
+ refine ⟨PMKAutomaton.WallRestPhase.refresh_reverses, ?_⟩
+ rw [chi_eq]; decide
 
 /-- One stream's traversal per refresh: half the double cover. -/
 def streamPrice (_ : Stream) : ℝ := Real.pi

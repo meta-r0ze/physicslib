@@ -18,6 +18,8 @@ conjugate to the 86-cycle. Its exact eigenphases are 2*pi*k/86. The smallest
 nonzero principal magnitude is pi/43 per tick and pi per Delta ticks.
 The zero-phase uniform mode remains; no physical nonzero mode is selected.
 
+`refresh_reverses`: after one refresh (`43` ticks) every port runs in the opposite direction.
+
 The classical static marker has one turn per Delta updates. The fundamental
 nonzero phase therefore contributes pi radians per unit classical workload,
 not one. At the wall the local turn probability is one, outside the Kac
@@ -174,6 +176,28 @@ theorem one_reflection (d : Bool) :
     step (arcMarkers 43) (0,d) = (move 0 (!d),!d) := by
   rw [step_apply,one_marker_word]
   simp [oneMarker]
+
+private instance neZero86 : NeZero (2*43) := ⟨by norm_num⟩
+
+private theorem forward_iterate (k : ℕ) (t : Fin (2*43)) :
+    (step (arcMarkers 43))^[k] (forwardPath 43 t) = forwardPath 43 (t + (k : Fin (2*43))) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', ih, forward_step 43 (by norm_num) le_rfl]
+    simp only [finRotate_apply, Nat.cast_succ, add_assoc]
+
+private theorem arc_direction_shift : ∀ t : Fin (2*43),
+    arcDirection 43 (t + ((43 : ℕ) : Fin (2*43))).val = !arcDirection 43 t.val := by
+  decide +kernel
+
+/-- **One refresh reverses every port's direction.** After `43` ticks every port of the one-marker
+wall walk runs in the opposite direction: one refresh is one reversal of orientation. -/
+theorem refresh_reverses (p : Ports) : ((step (arcMarkers 43))^[43] p).2 = !p.2 := by
+  obtain ⟨s, hs⟩ := one_path_bijective.2 p
+  have hp : forwardPath 43 (-s) = p := hs
+  rw [← hp, forward_iterate]
+  exact arc_direction_shift (-s)
 
 /-- Genuine similarity by a permutation basis, not just equality of eigenvalue counts. -/
 theorem one_conjugacy : Matrix.reindex oneChart.symm oneChart.symm oneWall = cycleMatrix 86 := by
