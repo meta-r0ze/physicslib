@@ -20,9 +20,9 @@ remainder is `‖exp X − 1 − X‖ ≤ ‖X‖²(‖X‖ e^{‖X‖} + 1/2)`,
 `tick_second_order`: for `0 ≤ τ`,
 `‖momentumUpdate k τ − modeUpdate H τ‖ ≤ C(τ) τ²`, where `C(τ) = prodRem τ + facRem τ` is the
 explicit crude constant defined above. `tick_remainder_at_record_tick` evaluates this at
-`ClockScale.recordTick = 1/43`. The constant is crude: at `1/43` the bound is about `31.8`, more than
-the trivial bound on a difference of two unitaries, so it gives the order in `τ` but no content at the
-physical tick. Numerically the error is about `13 τ² ≈ 0.007` there (PMAction TODO).
+`ClockScale.recordTick = 1/43`. That constant is crude (about `31.8` at `1/43`, no content there).
+With per-factor constants and one factor at a time (`mul_step`), `tick_remainder_physical` gives
+`<= 1/10` at `1/43` for every momentum; numerically the error is about `13 τ² ≈ 0.007`.
 -/
 
 set_option backward.isDefEq.respectTransparency false
@@ -635,6 +635,160 @@ theorem tick_remainder_at_record_tick (k : Fin 3 → ℝ) :
   have h := tick_second_order k PMSubstrate.ClockScale.recordTick.positive.le
   rw [show PMSubstrate.ClockScale.recordTick.electronUnits = (1 / 43 : ℝ) by rfl] at h
   exact h
+
+
+/-! ### The remainder at the physical tick, with per-factor constants
+
+The bound above uses one generator bound `S = 10` for every factor and is vacuous at `1/43`. Here
+each factor keeps its own norm (`‖H_0‖ <= 4`, `‖D_j‖ <= 2`, `‖H(k)‖ <= 10`) and the product is
+combined one factor at a time (`mul_step`). At `tau = 1/43` the remainder is below `1/10`
+(`tick_remainder_physical`); numerically it is about `0.007`. -/
+
+/-- Exponential remainder with an explicit radius. -/
+lemma exp_rem (z : M) {r : ℝ} (hz : ‖z‖ ≤ r) :
+    ‖exp z - (1 + z)‖ ≤ r ^ 3 * Real.exp r + r ^ 2 / 2 := by
+  have hr : 0 ≤ r := (norm_nonneg z).trans hz
+  have h := VaryingFields.exp_second (R := M) z
+  have e : exp z - (1 + z) = (exp z - (1 + z + (1 / 2 : ℝ) • z ^ 2)) + (1 / 2 : ℝ) • z ^ 2 := by
+    abel
+  rw [e]
+  refine (norm_add_le _ _).trans ?_
+  have h1 : ‖exp z - (1 + z + (1 / 2 : ℝ) • z ^ 2)‖ ≤ r ^ 3 * Real.exp r :=
+    h.trans (mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) hz 3) (Real.exp_le_exp.2 hz)
+      (Real.exp_pos _).le (pow_nonneg hr 3))
+  have h2 : ‖(1 / 2 : ℝ) • z ^ 2‖ ≤ r ^ 2 / 2 := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
+    have hp : ‖z ^ 2‖ ≤ ‖z‖ ^ 2 := norm_pow_le' z (by norm_num)
+    have hq : ‖z‖ ^ 2 ≤ r ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hz 2
+    linarith
+  linarith
+
+/-- Rotation remainder with its own norm bound. -/
+lemma rot_rem (B : M) (hB : ‖B‖ ≤ 2) {τ : ℝ} (hτ : 0 ≤ τ) :
+    ‖LocalUnitary.rotation B τ - (1 + τ • (Complex.I • B))‖ ≤ τ ^ 2 / 2 + τ ^ 3 / 3 := by
+  have hcos1 : ‖(Real.cos τ - 1 : ℂ) • (1 : M)‖ ≤ τ ^ 2 / 2 := by
+    have hcos : 1 - τ ^ 2 / 2 ≤ Real.cos τ := Real.one_sub_sq_div_two_le_cos
+    have hle : Real.cos τ ≤ 1 := Real.cos_le_one τ
+    have habs : |Real.cos τ - 1| = 1 - Real.cos τ := by
+      rw [abs_of_nonpos (by linarith)]
+      ring
+    rw [norm_smul]
+    have hcast : (Real.cos τ : ℂ) - 1 = ((Real.cos τ - 1 : ℝ) : ℂ) := by norm_num
+    rw [hcast, Complex.norm_real, Real.norm_eq_abs, habs, norm_one]
+    linarith
+  have hsin : ‖(Complex.I * (Real.sin τ - τ : ℂ)) • B‖ ≤ τ ^ 3 / 6 * 2 := by
+    rw [norm_smul, norm_mul, Complex.norm_I, one_mul]
+    have hcast : (Real.sin τ : ℂ) - τ = ((Real.sin τ - τ : ℝ) : ℂ) := by norm_num
+    rw [hcast, Complex.norm_real, Real.norm_eq_abs]
+    have hs : |Real.sin τ - τ| ≤ |τ| ^ 3 / 6 := by
+      have := Real.abs_sub_sin_le τ
+      simpa [abs_sub_comm] using this
+    rw [abs_of_nonneg hτ] at hs
+    exact mul_le_mul hs hB (norm_nonneg _) (div_nonneg (pow_nonneg hτ 3) (by norm_num))
+  have heq : LocalUnitary.rotation B τ - (1 + τ • (Complex.I • B)) =
+      (Real.cos τ - 1 : ℂ) • (1 : M) + (Complex.I * (Real.sin τ - τ : ℂ)) • B := by
+    simp only [LocalUnitary.rotation]
+    module
+  rw [heq]
+  linarith [norm_add_le ((Real.cos τ - 1 : ℂ) • (1 : M)) ((Complex.I * (Real.sin τ - τ : ℂ)) • B)]
+
+/-- **One factor at a time.** If `A = 1 + a + R_A` and `B = 1 + b + R_B`, then
+`AB = 1 + (a + b) + R` with `‖R‖ <= ‖a‖‖b‖ + ‖R_A‖ ‖B‖ + ‖1 + a‖ ‖R_B‖`. -/
+lemma mul_step {A B a b : M} {ρa ρb α β : ℝ} (hA : ‖A - (1 + a)‖ ≤ ρa) (hB : ‖B - (1 + b)‖ ≤ ρb)
+    (ha : ‖a‖ ≤ α) (hb : ‖b‖ ≤ β) :
+    ‖A * B - (1 + (a + b))‖ ≤ α * β + ρa * (1 + β + ρb) + (1 + α) * ρb := by
+  have e : A * B - (1 + (a + b)) = a * b + (A - (1 + a)) * B + (1 + a) * (B - (1 + b)) := by
+    noncomm_ring
+  have hα : 0 ≤ α := (norm_nonneg _).trans ha
+  have hρa : 0 ≤ ρa := (norm_nonneg _).trans hA
+  have hBn : ‖B‖ ≤ 1 + β + ρb := by
+    have : B = (1 + b) + (B - (1 + b)) := by abel
+    rw [this]
+    have h1b : ‖1 + b‖ ≤ 1 + β := (norm_add_le (1 : M) b).trans (by rw [norm_one]; linarith)
+    linarith [norm_add_le (1 + b) (B - (1 + b))]
+  have h1a : ‖1 + a‖ ≤ 1 + α := (norm_add_le (1 : M) a).trans (by rw [norm_one]; linarith)
+  rw [e]
+  refine (norm_add_le _ _).trans ?_
+  refine add_le_add ((norm_add_le _ _).trans (add_le_add ?_ ?_)) ?_
+  · exact (norm_mul_le _ _).trans (mul_le_mul ha hb (norm_nonneg _) hα)
+  · exact (norm_mul_le _ _).trans (mul_le_mul hA hBn (norm_nonneg _) hρa)
+  · exact (norm_mul_le _ _).trans (mul_le_mul h1a hB (norm_nonneg _) (by linarith))
+
+private lemma exp_43 {x : ℝ} (hx : x ≤ 1) : Real.exp x ≤ 2.7182818286 :=
+  (Real.exp_le_exp.2 hx).trans Real.exp_one_lt_d9.le
+
+set_option maxHeartbeats 2000000 in
+/-- **The ordered tick is the record's update at the physical tick**, within `1/10` for every
+momentum. -/
+theorem tick_remainder_physical (k : Fin 3 → ℝ) :
+    ‖WilsonSplit.momentumUpdate k (1 / 43) -
+        ModeRecord.modeUpdate (hamiltonian k (DomainWallSpectrum.wilson k)) (1 / 43)‖ ≤ 1 / 10 := by
+  set τ : ℝ := 1 / 43 with hτdef
+  have hτ : 0 ≤ τ := by norm_num [hτdef]
+  -- generator norms
+  have hg0 : ‖τ • onsiteGen‖ ≤ 4 / 43 := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hτ, onsiteGen, norm_smul, norm_neg,
+      Complex.norm_I, one_mul, hτdef]
+    linarith [onsite_norm_le]
+  have hgj : ∀ j, ‖τ • directionGen j (k j)‖ ≤ 2 / 43 := by
+    intro j
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hτ, directionGen, norm_smul, Complex.norm_I,
+      one_mul, hτdef]
+    linarith [direction_norm_le j (k j)]
+  have hgm : ‖τ • exactGen k‖ ≤ 10 / 43 := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hτ, exactGen, norm_smul, norm_neg,
+      Complex.norm_I, one_mul, hτdef]
+    linarith [hamiltonian_norm_le k]
+  -- factor remainders
+  have h0 : ‖WilsonSplit.onsiteCoin τ - (1 + τ • onsiteGen)‖ ≤ 7 / 1000 := by
+    rw [WilsonSplit.onsiteCoin_eq,
+      show τ • ((-Complex.I) • WilsonSplit.onsiteHamiltonian) = τ • onsiteGen by rfl]
+    refine (exp_rem _ hg0).trans ?_
+    have he := exp_43 (x := 4 / 43) (by norm_num)
+    nlinarith
+  have hj : ∀ j, ‖LocalUnitary.rotation (WilsonSplit.directionSymbol j (k j)) τ -
+      (1 + τ • directionGen j (k j))‖ ≤ 3 / 10000 := by
+    intro j
+    refine (rot_rem _ (direction_norm_le j (k j)) hτ).trans ?_
+    rw [hτdef]; norm_num
+  have hm : ‖ModeRecord.modeUpdate (hamiltonian k (DomainWallSpectrum.wilson k)) τ -
+      (1 + τ • exactGen k)‖ ≤ 62 / 1000 := by
+    have he : ModeRecord.modeUpdate (hamiltonian k (DomainWallSpectrum.wilson k)) τ =
+        exp (τ • exactGen k) := by
+      unfold ModeRecord.modeUpdate exactGen
+      rw [RCLike.real_smul_eq_coe_smul (K := ℂ), smul_smul]
+      congr 1
+      have hc : (-Complex.I) * (τ : ℂ) = (τ : ℂ) * (-Complex.I) := mul_comm _ _
+      exact congrArg (fun c : ℂ => c • hamiltonian k (DomainWallSpectrum.wilson k)) hc
+    rw [he]
+    refine (exp_rem _ hgm).trans ?_
+    have he := exp_43 (x := 10 / 43) (by norm_num)
+    nlinarith
+  -- combine the four factors
+  have s1 := mul_step h0 (hj 0) hg0 (hgj 0)
+  have hn1 : ‖τ • onsiteGen + τ • directionGen 0 (k 0)‖ ≤ 6 / 43 :=
+    (norm_add_le _ _).trans (by linarith [hgj 0])
+  have s2 := mul_step s1 (hj 1) hn1 (hgj 1)
+  have hn2 : ‖τ • onsiteGen + τ • directionGen 0 (k 0) + τ • directionGen 1 (k 1)‖ ≤ 8 / 43 :=
+    (norm_add_le _ _).trans (by linarith [hgj 1])
+  have s3 := mul_step s2 (hj 2) hn2 (hgj 2)
+  have hsum : τ • onsiteGen + τ • directionGen 0 (k 0) + τ • directionGen 1 (k 1) +
+      τ • directionGen 2 (k 2) = τ • exactGen k := by
+    rw [← generator_sum k]; simp only [smul_add]
+  rw [hsum] at s3
+  have hmom : WilsonSplit.momentumUpdate k τ =
+      WilsonSplit.onsiteCoin τ * LocalUnitary.rotation (WilsonSplit.directionSymbol 0 (k 0)) τ *
+        LocalUnitary.rotation (WilsonSplit.directionSymbol 1 (k 1)) τ *
+        LocalUnitary.rotation (WilsonSplit.directionSymbol 2 (k 2)) τ := rfl
+  have hdiff : WilsonSplit.momentumUpdate k τ -
+        ModeRecord.modeUpdate (hamiltonian k (DomainWallSpectrum.wilson k)) τ =
+      (WilsonSplit.momentumUpdate k τ - (1 + τ • exactGen k)) -
+        (ModeRecord.modeUpdate (hamiltonian k (DomainWallSpectrum.wilson k)) τ -
+          (1 + τ • exactGen k)) := by abel
+  rw [hdiff]
+  refine (norm_sub_le _ _).trans ?_
+  rw [hmom]
+  linarith [s3, hm]
 
 
 end PMAction.Execution.TickSplit

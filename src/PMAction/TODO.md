@@ -15,11 +15,6 @@ Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are list
   `VertexTicks.record_toll`: legs = active-tick services, uniform for every labelling; target =
   axis × tick cell). Open: the record update acting on these configurations, so that the keeping
   filter and the Protocol successor come from the update, not from System 2's filter.
-- **Finite-tick remainder at the physical tick.** `Execution.TickSplit.tick_second_order` proves
-  the `O(tau^2)` remainder, but its constant is crude: at `tau = 1/43` the bound is about `31.8`,
-  above the trivial bound on a difference of two unitaries, so it says nothing at the physical tick.
-  Numerically the remainder is about `13 tau^2 = 0.007`. Open: per-factor constants (`‖H_0‖ <= 4`,
-  `‖D_j‖ <= 2`, second-order terms `Sum_{i<j} ‖X_i‖‖X_j‖`) giving a bound well below `1` at `1/43`.
 
 ## Records
 
