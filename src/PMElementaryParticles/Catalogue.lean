@@ -161,12 +161,13 @@ theorem isolated_counts :
 
 theorem isolated_total : isolatedCandidates.card=22 := by decide +kernel
 
-/-- The only new physical filter input, explicitly supplied as a predicate on persistence. -/
-def IsolatedColourPremise (persists : Object → Prop) : Prop :=
+/-- Every persisting object is a colour singlet. A property of a persistence predicate; for the
+catalogue's persistence it is a theorem (`ColourConfinement.isolated_colour_records`). -/
+def IsolatedColour (persists : Object → Prop) : Prop :=
   ∀ o, persists o → colourSinglet o
 
 theorem persistent_subset (persists : Object → Prop)
-    (hMap : ∀ o, persists o → mapReadable o) (hColour : IsolatedColourPremise persists) :
+    (hMap : ∀ o, persists o → mapReadable o) (hColour : IsolatedColour persists) :
     ∀ o, persists o → o ∈ isolatedCandidates := by
   intro o ho
   simp only [isolatedCandidates,visible,Finset.mem_filter,Finset.mem_univ,true_and]

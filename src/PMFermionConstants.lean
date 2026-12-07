@@ -21,6 +21,7 @@ import PMFermionConstants.Localization
 import PMFermionConstants.LocalizationEconomy
 import PMFermionConstants.LocalizationFloor
 import PMFermionConstants.LocalizationProvision
+import PMFermionConstants.ColourLocalization
 import PMFermionConstants.MassHop
 import PMFermionConstants.MassInterface
 import PMFermionConstants.MassInterfaceCavity
@@ -41,7 +42,6 @@ import PMFermionConstants.SectorMargin
 import PMFermionConstants.SectorMassReadings
 import PMFermionConstants.SubsystemAudit
 import PMFermionConstants.SupportDimension
-import PMFermionConstants.SupportIsolation
 import PMFermionConstants.TierTwoGap
 import PMFermionConstants.UnitSubsumption
 import PMFermionConstants.Values

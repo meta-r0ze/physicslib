@@ -5,11 +5,6 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 ## `model` premises (`CoefficientPremises.workList`)
 
-- **Quark rows: localization without an owned boundary.** "A colour record has no owned boundary" is
-  derived (EP `ColourConfinement.coloured_support_unbounded`, `isolated_colour_records`), and with no
-  owned boundary the region is the whole held cone once nothing confines it
-  (`Localization.delocalized_of_unconfined`). Left: the spread link `hspread`, from the colour
-  field on every D4 shell to the held cones of the Tier ladder.
 - **t row (budget level).** `ReserveMarginIdentification`, `ZeroReserveIdentification`,
   `TwoBodyWeakWidth` (`LeadingSlots`, `Corrections`, `CorrectionsWeak`). No canonical row uses them:
   derive the E8 width or drop the correction when the t row is done.

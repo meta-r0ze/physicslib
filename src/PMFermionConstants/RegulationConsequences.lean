@@ -13,8 +13,8 @@ the only remaining branch is saturation also needs the two-branch placement
 admission; the theorem below states exactly the existing model scope.
 
 For colour, unequal clock maps alone do not prove zero time subtraction.
-Removing a boundary term and subtracting no parent time gives D by the named
-configuration reading. A fully displaceable unanchored D-coordinate frame
+With no owned boundary (EP `ColourConfinement.coloured_support_unbounded`) and no parent time
+subtracted, the configuration reading gives D (`colour_configuration_D`). A fully displaceable unanchored D-coordinate frame
 needs D regulated coordinates, but if they are all regulated at tier zero,
 NESTED fresh counts are D,0,0,..., not D at every tier. A per-tier D law must
 mean total regulation, or use distinct tier-indexed records/identities. The
@@ -207,15 +207,6 @@ theorem colour_configuration_D {count subtractedTime : ℕ}
  (hb : boundary=none) (ht : subtractedTime=0) : count=D := by
  simpa [ColourConfigurationIdentification,Derived.configDim,hb,ht] using h
 
-theorem confined_colour_configuration {count subtractedTime : ℕ}
- {isolated : Catalogue.Object → Prop}
- {boundary : Catalogue.Object → Option PMSubstrate.ImpedanceTerms.ClosedSurface}
- (hc : Catalogue.IsolatedColourPremise isolated)
- (ho : SupportIsolation.BoundaryOwnershipIdentification isolated boundary)
- {o : Catalogue.Object} (hcol : ¬Catalogue.colourSinglet o)
- (hcfg : ColourConfigurationIdentification count subtractedTime (boundary o)) (ht : subtractedTime=0) : count=D :=
- colour_configuration_D hcfg (SupportIsolation.colour_no_owned_boundary hc ho hcol) ht
-
 /-- No colour direction is supplied by the parent: its reference has no colour
 response (PMConstants `ReferenceStabilizer.colour_unbroken`) and its clock is not
 usable by a colour record (`colour_cadence_not_parent`). This does not yet construct
@@ -267,17 +258,5 @@ theorem colour_constant_fresh_impossible (record : ℕ → Finset (Fin D)) (h0 :
  norm_num [D_eq] at he
 
 theorem grid_consistency : RM=D*Delta := by norm_num [RM_eq,D_eq,Delta_eq]
-
-/-- Fresh-label ADMISSION consumes the forced count through the earlier event
-source. This does not price recurring regulation across an enlarged region;
-Localization.localized_A_value supplies that separate execution reading. -/
-theorem forced_fresh_admission_slot {dim : Invariant → ℕ} {held : ℕ → ℕ}
- {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface} {increment admitted : Increment}
- (ht : SupportTyping dim) (hd : ConeDimensionIdentification held) (hs : SupportRule dim held surface increment)
- (ha : SupportedDisplaceable dim held admitted) (hp : TierPersistence channels increment admitted)
- (n heldEvents : ℕ) (B : ℝ) (hB : 0≤B) (other : Subsystem → Pillar → SourcedEntry) :
- (SupportIsolation.fillA channels increment n heldEvents B hB other .A .capacity).events.net=
- ((earliest n).card:ℝ)*(heldEvents:ℝ) := by
- rw [SupportIsolation.A_slot_value,k,fresh_eq_earliest ht hd hs ha hp]
 
 end PMFermionConstants.RegulationForcing

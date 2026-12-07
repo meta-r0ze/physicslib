@@ -12,7 +12,9 @@ assumption. The generation-floor map below is a separate physical input.
 LocalizationByBoundary: an active coordinate of an owned defect is regulated on
 its support-dimensional sub-cone (forced: `localized_of_support_and_economy`);
 without an owned boundary it is regulated over the whole held cone once nothing confines it
-(`delocalized_of_unconfined`; colour, whose field reaches every shell). Support typing and WHEN a coordinate
+(`delocalized_of_unconfined`; for colour this is `ColourLocalization.colour_localization`).
+The held cones are spacetime cones of one cycle; `ColourLocalization.embed` places them in the D4
+lattice. Support typing and WHEN a coordinate
 is admitted remain the earlier forcing model. Colour uses its admitted D-axis
 frame, all active from zero, not fresh labels at every tier. Storage of the
 reference is a separate single-cell state (proved compatible downstream).
@@ -148,7 +150,8 @@ theorem localized_of_support_and_economy {C : Type*} {S : ClosedSurface} (shape 
 /-- **Localization without an owned boundary.** If nothing confines a coordinate (`hspread`: its
 regulation reaches every held event at its tier) and its region is a held cone no later than its
 tier (`hrule`), the region is the whole held cone: `LocalizationByBoundary` with no boundary. For
-colour the spread is the field on every shell (EP `ColourConfinement.coloured_support_unbounded`). -/
+colour the spread is derived in `ColourLocalization.colour_localization` (the field on every shell,
+EP `ColourConfinement.coloured_support_unbounded`). -/
 theorem delocalized_of_unconfined {C : Type*} (shape : Shape) (support : C → Tier)
     (reg : C → Tier → Finset Event)
     (hpre : ∀ c n, ¬ support c ≤ n → reg c n = ∅)

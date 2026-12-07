@@ -26,12 +26,17 @@ six-pillar system built from their partition coefficients.
 | Subsystem | Rule | Decides | Tier dependence |
 | --- | --- | --- | --- |
 | A Ladder | 1 Capacity Partitioning | The held spacetime cone (point, line, area) | Yes (support dimension) |
-| B Colour Record | 2 Reversible Encoding | Colour record: D anchors, payload eta | Shares the generation cone |
+| B Colour Record | 2 Reversible Encoding | Colour record: D anchors, payload eta | Shares the generation cone: its D x Delta grid is A's tier-1 provision D Delta (`Localization.colour_row`) |
 | C Mass Interface | 3 Impedance Matching (PM-3 System 5) | Coupling to the scalar link; boundary terms: reference credit (Rule 1), holonomy, Toll legs | No: on when a boundary is regulated (tier >= 1) |
 
 Main modules: `SectorCapacity`, `SectorMap`, `SectorMargin`, `ColourRecord`,
 `MassInterface*`, `SectorCurrency`, `SectorLedger`, `RegulationForcing`,
-`Localization`, `BoundaryInterface`, `UnitSubsumption`.
+`Localization`, `ColourLocalization`, `BoundaryInterface`, `UnitSubsumption`.
+
+Charts. A's held cones are sets of `Event` (tick, two space coordinates). B's grid is the D axes
+times A's tier-1 cone. C's chart is the owned boundary S^2. `ColourLocalization.embed` places A's
+events in the D4 sites of EP `ColourConfinement`. There a coloured record has flux on every shell
+and owns no boundary, so its localization is the whole held cone (`colour_localization`).
 
 ### Partition coefficients
 
@@ -58,14 +63,14 @@ classifies every premise behind it.
 
 | Premise class | Meaning | Count |
 | --- | --- | --- |
-| upstream | Proved elsewhere | 39 |
-| definition | Cited reading of a PM definition | 48 |
-| mathematics | Standard mathematics, not proved here (no physics laws) | 3 |
-| model | Not forced. Open work (`CoefficientPremises.workList`) | 7 |
+| upstream | Proved elsewhere | 43 |
+| definition | Cited reading of a PM definition | 49 |
+| mathematics | Standard mathematics, not proved here (no physics laws) | 4 |
+| model | Not forced. Open work (`CoefficientPremises.workList`) | 3 |
 
-Leading-term `model` premises: configuration support typing, `LocalizationByBoundary` (sigma);
-no owned colour boundary (D); `ReserveMarginIdentification`,
-`ZeroReserveIdentification` (B). Corrections: `TwoBodyWeakWidth` (budget) is a Standard Model formula, classed model; `BoundaryHolonomyOwnsPath` (holonomy).
+Remaining `model` premises, all on the t row: `ReserveMarginIdentification`,
+`ZeroReserveIdentification` (B) and the correction `TwoBodyWeakWidth` (a Standard Model formula).
+No canonical row uses them.
 
 Settled by theorem: `CouplingReadout` (`MassInterface.coupling_from_response`),
 one reference cell (`ColourRecord.reference_cell_selected`), `CompleteLegActivation`
@@ -76,7 +81,9 @@ frame and in-band reference (the vacuum reference has no colour response), and
 `ColourConfigurationIdentification` (a reading of `configDim`),
 `BoundaryReferenceShared` (`BoundaryCredits.credit_independent_of_chart`), and
 `ConeDimensionIdentification` (`SupportDimension.held_is_support_dimension`: a tier holds the
-support dimension of what it regulates), and the family ladder
+support dimension of what it regulates), no owned colour boundary
+(EP `ColourConfinement.coloured_support_unbounded`), colour localization over the whole held cone
+(`ColourLocalization.colour_localization`), and the family ladder
 (`MassHop.distinct_levels`, `ladder_least`: Nested Rule 2 Reversible Encoding at the mass interface).
 
 Held dimension equals the support dimension of the regulated coordinates; support

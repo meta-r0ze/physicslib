@@ -10,10 +10,10 @@ Each premise behind a `Coefficients.entry` is put in one of four classes.
 | `upstream` | Proved elsewhere in the tree. | Cite the theorem. Not a premise of the Tier Ladder. |
 | `definition` | A reading of a pillar or rule definition in a PM paper. | Acceptable. Cite file and passage. |
 | `mathematics` | Standard mathematics that the tree does not prove. Physics laws do not qualify. | Acceptable as a named fact. |
+| `model` | Not forced by any theorem or PM definition. | Open work. Listed in `workList`. |
 
 A Standard Model formula is never `mathematics`: the substrate is compared with physics, not built
 from it. Such a premise is `model` until its E8 counterpart is derived.
-| `model` | Not forced by any theorem or PM definition. | Open work. Listed in `workList`. |
 
 The generation count is an upstream input to Subsystem A (KA `GenerationClock`). Which tier each
 generation holds follows from its mass link (`MassHop.closing_pattern`, `ladder_order`,
@@ -81,7 +81,7 @@ def premisesOf : Kind → List Premise
       "MassHop.distinct_levels, ladder_admissible, ladder_least, declared_tier_sets; order from ladder_order and BranchPricing.least_cost"⟩,
     ⟨"LocalizationByBoundary, owned boundary: the support-dimensional cone", upstream,
       "Localization.localized_of_support_and_economy (admission, SupportRule, MinimalHeld)"⟩,
-    ⟨"LocalizationByBoundary, no owned boundary: the whole held cone (colour only)", model, "Localization; LocalizationEconomy"⟩,
+    ⟨"LocalizationByBoundary, no owned boundary: the whole held cone (colour only)", upstream, "ColourLocalization.colour_localization (Gauss on the D4 shells: every site lies in an admissible field; the field's position is not held, PersistenceMechanics.StateIdentity, KA ColourMap)"⟩,
     ⟨"ConfigurationImpliesExistence (unit subsumed)", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Toll: a transition preserves the defect when its configuration returns to the reference (PersistenceMechanics.StateIdentity.validReturns, involution_orbit_card); Economy: coordinates suffice (RegulatoryLabels)"⟩]
  | .colourMultiplier =>

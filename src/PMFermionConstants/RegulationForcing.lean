@@ -1,4 +1,5 @@
-import PMFermionConstants.SupportIsolation
+import PMFermionConstants.SupportDimension
+import PMElementaryParticles.Catalogue
 
 /-!
 # Regulation forces fresh support at its first eligible tier

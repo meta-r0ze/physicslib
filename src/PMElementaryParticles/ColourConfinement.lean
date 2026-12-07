@@ -27,11 +27,11 @@ three inputs hold. Each is read here from the substrate and PM, with no added ch
   refresh, `fluxFloor = η/Δ` per tick (`fluxFloor_pos`). Costs are event counts, never negative
   (`colourCost_nonneg`). The record pays for its whole field each tick: that is its demand.
 * **The catalogue.** `isolated_colour_records`: with the catalogue's persistence (`RecordPersists`:
-  a persisting record, holding its colour source on the D4 shells), the premise is a theorem;
+  a persisting record, holding its colour source on the D4 shells), `Catalogue.IsolatedColour` is a theorem;
   `persistent_subset_records` is the persistence filter with it.
 * **Assembly.** `coloured_source_not_persists`: a record whose demand covers its field, around a
   source with flux on every shell, does not persist. `isolated_colour`: so
-  `Catalogue.IsolatedColourPremise` holds for any persistence whose non-singlet objects keep their
+  `Catalogue.IsolatedColour` holds for any persistence whose non-singlet objects keep their
   colour field (`ColourField`).
 -/
 
@@ -215,14 +215,14 @@ structure ColourField {E : Type*} [NormedAddCommGroup E] {Q : Type*}
       (@colourCost L carries decCarries) ≤ m.demand
 
 /-- **Isolated colour does not persist.** If every non-singlet object's record keeps its colour
-field, every persisting object is a colour singlet: `Catalogue.IsolatedColourPremise`. -/
+field, every persisting object is a colour singlet: `Catalogue.IsolatedColour`. -/
 theorem isolated_colour {E : Type*} [NormedAddCommGroup E] {Q : Type*}
     [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
     (persists : Catalogue.Object → Prop)
     (rec : Catalogue.Object → PersistenceMechanics.PillarNecessity.Model E Q)
     (hrec : ∀ o, persists o → PersistenceMechanics.PillarNecessity.Persists (rec o))
     (hfield : ∀ o, ¬ Catalogue.colourSinglet o → ColourField (rec o)) :
-    Catalogue.IsolatedColourPremise persists := by
+    Catalogue.IsolatedColour persists := by
   intro o ho
   by_contra hs
   let F := hfield o hs
@@ -245,7 +245,7 @@ D4 lattice (`ColouredRecord`):
 
 The shells are the sup-norm shells of the D4 lattice (`shell`): links between level `n` and level
 `n + 1` along a D4 root, pairwise disjoint (`shell_disjoint`). `isolated_colour_records`: with this
-persistence, `Catalogue.IsolatedColourPremise` holds. -/
+persistence, `Catalogue.IsolatedColour` holds. -/
 
 /-- Lattice sites. -/
 abbrev Site := Fin 4 → ℤ
@@ -318,7 +318,7 @@ def RecordPersists (o : Catalogue.Object) : Prop :=
       (¬ Catalogue.colourSinglet o → Nonempty (ColouredRecord o m))
 
 /-- **Confinement for the catalogue.** -/
-theorem isolated_colour_records : Catalogue.IsolatedColourPremise RecordPersists := by
+theorem isolated_colour_records : Catalogue.IsolatedColour RecordPersists := by
   intro o ⟨m, hp, hc⟩
   by_contra hs
   obtain ⟨R⟩ := hc hs

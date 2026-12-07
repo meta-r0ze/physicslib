@@ -122,7 +122,7 @@ isolated object has no correction signal and does not persist (`no_signal_not_pe
 colour response. `colour_blind_reference_not_persistent`: with zero response, no persistence.
 `vacuum_reference_not_persistent`: the vacuum's reference `L` has zero response.
 
-What this replaces in `Catalogue.IsolatedColourPremise`: two readings, (a) a non-singlet's colour
+What this gives `Catalogue.IsolatedColour` (proved in EP `ColourConfinement.isolated_colour_records`): two readings, (a) a non-singlet's colour
 record drifts (it has a `ReferenceRecord` model), and (b) its readout reads colour only through its
 reference. A singlet has no colour record to drift; in a bound state the partners can supply the
 colour reference (`PMAction.Execution.CompositeExecution`, the binding). A coloured payload reference would
