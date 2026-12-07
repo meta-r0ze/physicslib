@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic
 
 /-!
 # Expected transition counts on a finite cycle
