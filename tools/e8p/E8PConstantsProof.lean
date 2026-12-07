@@ -629,7 +629,7 @@ def formulaHeads : List Name :=
 
 /-- Namespaces whose definitions the walk may open. -/
 def ownRoots : List Name :=
-  [`PMSubstrate, `PMConstants, `PMFlavor, `PMHadrons, `PMElementaryParticles,
+  [`PMSubstrate, `PMConstants, `PMFlavor, `PMHadrons, `PMHadronsDecay, `PMElementaryParticles,
    `PMElementaryParticlesDecay, `PMFermionConstants, `PMCosmology, `PMAtoms, `PMAction,
    `PMKAutomaton, `PersistenceMechanics, `E8PConstants]
 
