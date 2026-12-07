@@ -235,4 +235,146 @@ theorem muon_persists_iff {Q : Type*} [PersistenceMechanics.PillarNecessity.Prot
   obtain ⟨h1, h2, h3, h4⟩ := muon_binding_holds q b w hb hq
   exact ⟨fun hp => hp.2.2.2.2, fun hw => ⟨h1, h2, h3, h4, hw⟩⟩
 
+/-! ## The general row composite, and the tau
+
+A row above one line is a composite of lines at the physical tick whose binding overhead (the row's
+toll and margin, per tick) is paid from the lines' slack. `linesComposite`, `lines_binding_holds`:
+with every line within `beta` per tick (`beta <= pi`) and an overhead at most
+`(n + 1)(pi - beta)`, the lines, binding and interface hold with no cells of its own.
+
+The tau: its row is `chi Delta^2 - sigma Delta - chi - D + toll + margin` (`row_tau`). The carried
+suppression `chi sigma Delta` leaves the two area coordinates (`chi Delta^2`) less `sigma Delta`:
+about `1741` events each, thirteen lines each, `26` lines in all, the minimum (`tau_lines`). Its
+overhead per tick is the row's two tolls and margin over `Delta` (`tauBinding`), under `1/100`
+(`tauBinding_lt`); `tau_binding_holds` with each line within `3.14` per tick. Like the muon, it
+decays: whether it persists is its whole's question (`tau_persists_iff`). -/
+
+/-- A row composite: `n + 1` lines at the physical tick, a binding, a whole, and an interface with
+overhead `ov`, no cells of its own and no incident flux. -/
+def linesComposite {Q : Type*} {n : ℕ} (q : Fin (n + 1) → LightParams) (b : Q)
+    (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol) (ov : ℝ)
+    (hov : 0 ≤ ov) :
+    CompositeExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol Q (n + 1) (Fin (n + 1)) where
+  part i := (q i).record ClockScale.recordTick.electronUnits ClockScale.recordTick.positive
+  binding := b
+  whole := w
+  interface :=
+    { overhead := ov
+      overhead_nonneg := hov
+      capacity := 0
+      label := id
+      ref := 0
+      incident := 0
+      reserve := 0
+      source := 1
+      load := 1 }
+
+/-- **A row composite's lines, binding and interface hold with no cells of its own** when every
+line is within `beta <= pi` per tick and the overhead fits the slack `(n + 1)(pi - beta)`. -/
+theorem lines_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
+    {n : ℕ} (q : Fin (n + 1) → LightParams) (b : Q)
+    (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol) (ov : ℝ)
+    (hov : 0 ≤ ov) (β : ℝ) (hβ : β ≤ Real.pi)
+    (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ β * (E8Values.Delta : ℝ))
+    (hfit : ov ≤ ((n : ℝ) + 1) * (Real.pi - β)) :
+    (∀ i, ((linesComposite q b w ov hov).part i).Persists) ∧
+      PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent
+        (linesComposite q b w ov hov).binding ∧
+      (linesComposite q b w ov hov).interface.overhead ≤
+        (linesComposite q b w ov hov).interface.capacity + (linesComposite q b w ov hov).slack ∧
+      PersistenceMechanics.ImpedanceMatching.Admissible
+        (linesComposite q b w ov hov).interface.incident
+        (linesComposite q b w ov hov).interface.reserve
+        (linesComposite q b w ov hov).interface.source
+        (linesComposite q b w ov hov).interface.load := by
+  have hD : (0 : ℝ) < (E8Values.Delta : ℝ) := by rw [E8Values.Delta_eq]; norm_num
+  have hphase : ∀ i, lightEnergy (q i).ε (q i).m * ClockScale.recordTick.electronUnits ≤ β := by
+    intro i
+    show lightEnergy (q i).ε (q i).m * (1 / (E8Values.Delta : ℝ)) ≤ β
+    rw [mul_one_div, div_le_iff₀ hD]
+    exact hq i
+  have hpart : ∀ i, ((linesComposite q b w ov hov).part i).Persists := fun i =>
+    PMAction.Execution.RestExecution.restExecution_persists _
+      (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _
+      (le_trans (hphase i) hβ)
+  have hslack : ((n : ℝ) + 1) * (Real.pi - β) ≤ (linesComposite q b w ov hov).slack := by
+    unfold CompositeExecution.slack
+    have hterm : ∀ i : Fin (n + 1), Real.pi - β ≤
+        ((linesComposite q b w ov hov).part i).model.intake -
+          ((linesComposite q b w ov hov).part i).model.demand := by
+      intro i
+      show Real.pi - β ≤
+        Real.pi - lightEnergy (q i).ε (q i).m * ClockScale.recordTick.electronUnits
+      linarith [hphase i]
+    calc ((n : ℝ) + 1) * (Real.pi - β) = ∑ _i : Fin (n + 1), (Real.pi - β) := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_add,
+            Nat.cast_one]
+      _ ≤ _ := Finset.sum_le_sum fun i _ => hterm i
+  refine ⟨hpart, hb, ?_, ?_⟩
+  · show ov ≤ 0 + _
+    linarith
+  · show PersistenceMechanics.ImpedanceMatching.reflected 0 1 1 ≤ 0
+    unfold PersistenceMechanics.ImpedanceMatching.reflected
+    simp
+
+/-- The tau's interface overhead per tick: the row's two tolls and margin, over `Delta`. -/
+def tauBinding : ℝ :=
+  (leptonRowValue .tau - ((chi : ℝ) * Delta ^ 2 - (sigma : ℝ) * Delta - chi - D)) / Delta
+
+theorem tauBinding_eq :
+    tauBinding = (toll (sigma + chi) causalCoupling + toll Delta causalCoupling +
+      margin (1 + (sigma : ℝ) * Delta + chi * Delta ^ 2)) / Delta := by
+  have h : leptonRowValue .tau = _ := row_tau
+  unfold tauBinding
+  rw [h]
+  ring
+
+private theorem tau_terms :
+    0 ≤ leptonRowValue .tau - ((chi : ℝ) * Delta ^ 2 - (sigma : ℝ) * Delta - chi - D) ∧
+      leptonRowValue .tau - ((chi : ℝ) * Delta ^ 2 - (sigma : ℝ) * Delta - chi - D) < 43 / 100 := by
+  have hb := row_bounds .tau
+  norm_num [rowBounds] at hb
+  rw [sigma_eq, chi_eq, Delta_eq, D_eq]
+  push_cast
+  constructor <;> linarith [hb.1, hb.2]
+
+theorem tauBinding_nonneg : 0 ≤ tauBinding := by
+  unfold tauBinding
+  exact div_nonneg tau_terms.1 (by positivity)
+
+theorem tauBinding_lt : tauBinding < 1 / 100 := by
+  have hD : (Delta : ℝ) = 43 := by rw [Delta_eq]; norm_num
+  have h := tau_terms.2
+  unfold tauBinding
+  rw [hD] at h ⊢
+  rw [div_lt_iff₀ (by norm_num)]
+  linarith
+
+/-- **The tau**: twenty-six lines (its two area coordinates, thirteen lines each), its binding paid
+from their slack with no cells of its own, each line within `3.14` per tick. -/
+theorem tau_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
+    (q : Fin 26 → LightParams) (b : Q)
+    (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
+    (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ 3.14 * (E8Values.Delta : ℝ)) :
+    let c := linesComposite (n := 25) q b w tauBinding tauBinding_nonneg
+    (∀ i, (c.part i).Persists) ∧
+      PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent c.binding ∧
+      c.interface.overhead ≤ c.interface.capacity + c.slack ∧
+      PersistenceMechanics.ImpedanceMatching.Admissible c.interface.incident c.interface.reserve
+        c.interface.source c.interface.load :=
+  lines_binding_holds q b w tauBinding tauBinding_nonneg 3.14 Real.pi_gt_d2.le hb hq
+    (by have := tauBinding_lt; have := Real.pi_gt_d6; push_cast; linarith)
+
+/-- The tau composite persists exactly when its whole does. -/
+theorem tau_persists_iff {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
+    (q : Fin 26 → LightParams) (b : Q)
+    (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
+    (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ 3.14 * (E8Values.Delta : ℝ)) :
+    (linesComposite (n := 25) q b w tauBinding tauBinding_nonneg).Persists ↔ w.Persists := by
+  obtain ⟨h1, h2, h3, h4⟩ := tau_binding_holds q b w hb hq
+  exact ⟨fun hp => hp.2.2.2.2, fun hw => ⟨h1, h2, h3, h4, hw⟩⟩
+
 end PMFermionConstants.RowRecord
