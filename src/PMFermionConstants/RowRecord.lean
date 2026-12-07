@@ -1,6 +1,7 @@
 import PMFermionConstants.RowTemplate
 import PMAction.Execution.MovingRecord
 import PMAction.Execution.CompositeExecution
+import PMConstants.LinkGapLaw
 import PMSubstrate.ClockScale
 import Mathlib.Analysis.Real.Pi.Bounds
 
@@ -376,5 +377,19 @@ theorem tau_persists_iff {Q : Type*} [PersistenceMechanics.PillarNecessity.Proto
     (linesComposite (n := 25) q b w tauBinding tauBinding_nonneg).Persists ↔ w.Persists := by
   obtain ⟨h1, h2, h3, h4⟩ := tau_binding_holds q b w hb hq
   exact ⟨fun hp => hp.2.2.2.2, fun hw => ⟨h1, h2, h3, h4, hw⟩⟩
+
+/-! ## The Higgs coupling of a row
+
+A row's mass is the row times the electron unit, and the vacuum value is a fixed multiple of the
+same unit (`ElectroweakE8.vev = vevRatio * me`), so a row's mass is proportional to `v`. Its coupling
+modifier `kappa = (v/m) dm/dv` (`PMConstants.LinkGapLaw.kappa`) is then exactly `1` for every row
+(`row_kappa`). The wall-gap laws of `LinkGapLaw` (`kappa_cost`, `kappa_amp`) belong to the wall/wire
+mechanism, which no longer sets masses (the wire carries only mixing). -/
+
+/-- **Every row has `kappa = 1`**: mass `(r/R) v` with `r` the row and `R = vevRatio`. -/
+theorem row_kappa (r R v : ℝ) (hr : r ≠ 0) (hR : R ≠ 0) (hv : v ≠ 0) :
+    PMConstants.LinkGapLaw.kappa v (r / R * v) (r / R) = 1 := by
+  unfold PMConstants.LinkGapLaw.kappa
+  field_simp
 
 end PMFermionConstants.RowRecord
