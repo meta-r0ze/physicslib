@@ -134,14 +134,14 @@ theorem streams_price {n : ℕ} (hn : 1≤n) : ∑ s : Stream, streamPrice s = b
  push_cast
  ring
 
+/-- [Named primitive overlap] The path saving is already inside the same
+boundary execution; its phase must not be billed as a second saving. -/
+def BoundaryHolonomyOwnsPath {Op : Type*} (path boundary : Finset Op) : Prop := path⊆boundary
+
 /-- **P1 is one stream's half-turn**, so it is inside the boundary execution. -/
 theorem path_is_one_stream (s : Stream) :
  BoundaryHolonomyOwnsPath ({s} : Finset Stream) Finset.univ :=
  Finset.subset_univ _
-
-/-- [Named primitive overlap] The path saving is already inside the same
-boundary execution; its phase must not be billed as a second saving. -/
-def BoundaryHolonomyOwnsPath {Op : Type*} (path boundary : Finset Op) : Prop := path⊆boundary
 
 theorem path_subsumed {Op : Type*} [DecidableEq Op] {path boundary : Finset Op}
  (h : BoundaryHolonomyOwnsPath path boundary) : path∪boundary=boundary := union_eq_right.2 h
