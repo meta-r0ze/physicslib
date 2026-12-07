@@ -454,20 +454,40 @@ theorem hop_electric : ∀ v : PMConstants.CarrierRepresentation.V,
 /-! ### Reversal of a record -/
 
 open ConcreteFermion in
+private theorem plus_gamma : DomainWallSpectrum.plus gamma = !![1,0,0,0; 0,1,0,0; 0,0,0,0; 0,0,0,0] := by
+  ext i j; fin_cases i <;> fin_cases j <;> norm_num [DomainWallSpectrum.plus, gamma, Matrix.one_apply]
+
+open ConcreteFermion in
+private theorem minus_gamma : DomainWallSpectrum.minus gamma = !![0,0,0,0; 0,0,0,0; 0,0,1,0; 0,0,0,1] := by
+  ext i j; fin_cases i <;> fin_cases j <;> norm_num [DomainWallSpectrum.minus, gamma, Matrix.one_apply]
+
+open ConcreteFermion in
+private theorem hop_eq : DomainWallSpectrum.hop beta gamma = !![0,0,0,0; 0,0,0,0; -1,0,0,0; 0,-1,0,0] := by
+  rw [DomainWallSpectrum.hop, plus_gamma]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [beta, Matrix.mul_apply, Fin.sum_univ_four]
+
+open ConcreteFermion in
+private theorem back_eq : DomainWallSpectrum.back beta gamma = !![0,0,-1,0; 0,0,0,-1; 0,0,0,0; 0,0,0,0] := by
+  rw [DomainWallSpectrum.back, minus_gamma]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [beta, Matrix.mul_apply, Fin.sum_univ_four]
+
+open ConcreteFermion in
+private theorem reversal_eq : PinAction.reversal =
+    !![0,0,-Complex.I,0; 0,0,0,-Complex.I; Complex.I,0,0,0; 0,Complex.I,0,0] := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [PinAction.reversal, beta, gamma, Matrix.mul_apply, Fin.sum_univ_four]
+
+open ConcreteFermion in
 private theorem rev_back : PinAction.reversal * DomainWallSpectrum.back beta gamma =
     -(DomainWallSpectrum.hop beta gamma * PinAction.reversal) := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [PinAction.reversal, DomainWallSpectrum.hop, DomainWallSpectrum.back,
-      DomainWallSpectrum.plus, DomainWallSpectrum.minus, beta, gamma, Matrix.mul_apply,
-      Fin.sum_univ_four, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply, Matrix.one_apply]
+  rw [reversal_eq, hop_eq, back_eq]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_four]
 
 open ConcreteFermion in
 private theorem rev_hop : PinAction.reversal * DomainWallSpectrum.hop beta gamma =
     -(DomainWallSpectrum.back beta gamma * PinAction.reversal) := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [PinAction.reversal, DomainWallSpectrum.hop, DomainWallSpectrum.back,
-      DomainWallSpectrum.plus, DomainWallSpectrum.minus, beta, gamma, Matrix.mul_apply,
-      Fin.sum_univ_four, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply, Matrix.one_apply]
+  rw [reversal_eq, hop_eq, back_eq]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_four]
 
 theorem reversal_sq : SpinRootFamily.reversalMatrix * SpinRootFamily.reversalMatrix = 1 := by
   change fromBlocks 0 PinAction.reversal PinAction.reversal 0 *
@@ -486,8 +506,7 @@ theorem reversal_hw (a b : ℝ) :
     -(fromBlocks (b • beta) (DomainWallSpectrum.hop beta gamma) (DomainWallSpectrum.back beta gamma)
         (a • beta) * fromBlocks 0 PinAction.reversal PinAction.reversal 0)
   rw [fromBlocks_multiply, fromBlocks_multiply, fromBlocks_neg]
-  congr 1 <;>
-    simp [Matrix.mul_smul, Matrix.smul_mul, PinAction.reversal_relations.2.2.1, rev_back, rev_hop]
+  congr 1 <;> simp [PinAction.reversal_relations.2.2.1, rev_back, rev_hop]
 
 /-- **Reversal of the record's update**: the update at `tau` goes to the update with the walls'
 detunings exchanged at `-tau`. -/
@@ -561,16 +580,14 @@ private theorem gamma_beta : gamma * beta = -(beta * gamma) := by
 open ConcreteFermion in
 private theorem gamma_hop : gamma * DomainWallSpectrum.hop beta gamma =
     -(DomainWallSpectrum.hop beta gamma * gamma) := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [gamma, beta, DomainWallSpectrum.hop, DomainWallSpectrum.plus, Matrix.mul_apply,
-      Fin.sum_univ_four, Matrix.smul_apply, Matrix.add_apply, Matrix.one_apply]
+  rw [hop_eq]
+  ext a b; fin_cases a <;> fin_cases b <;> simp [gamma, Matrix.mul_apply, Fin.sum_univ_four]
 
 open ConcreteFermion in
 private theorem gamma_back : gamma * DomainWallSpectrum.back beta gamma =
     -(DomainWallSpectrum.back beta gamma * gamma) := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [gamma, beta, DomainWallSpectrum.back, DomainWallSpectrum.minus, Matrix.mul_apply,
-      Fin.sum_univ_four, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply]
+  rw [back_eq]
+  ext a b; fin_cases a <;> fin_cases b <;> simp [gamma, Matrix.mul_apply, Fin.sum_univ_four]
 
 open ConcreteFermion in
 /-- The kinetic part: `sin k_j alpha_j` on each wall. -/
@@ -601,7 +618,7 @@ theorem flip_chirality (a b : ℝ) :
       -(ReferenceDetuning.Hw a b * WallChiralCurrent.chirality) := by
   unfold WallChiralCurrent.chirality ReferenceDetuning.Hw
   rw [fromBlocks_multiply, fromBlocks_multiply, fromBlocks_neg]
-  congr 1 <;> simp [Matrix.mul_smul, Matrix.smul_mul, gamma_beta, gamma_hop, gamma_back]
+  congr 1 <;> simp [gamma_beta, gamma_hop, gamma_back]
 
 /-- **The kinetic part keeps the left label.** -/
 theorem kinetic_keeps_left (k : Fin 3 → ℝ) :

@@ -7,9 +7,8 @@ import PMAction.Execution.ModeRecord
 A record's update is `exp(-i tau H)` (`ModeRecord.modeUpdate`). KA's tick is an ordered product: the
 on-site coin and the three direction rotations (`WilsonSplit.momentumUpdate`). Both start at the
 identity, and both have derivative `-i H(k)` at `tau = 0` (`WilsonSplit.momentumUpdate_deriv`,
-`modeUpdate_deriv`), with `H(k)` the Wilson-detuned domain-wall Hamiltonian. So their difference has
-zero derivative at `0` (`tick_first_order`): the ordered tick is the record's update to first order in
-the tick. This is the first-order (Lie–Trotter) statement; a bound on the second-order remainder
+`modeUpdate_deriv`), with `H(k)` the Wilson-detuned domain-wall Hamiltonian (`tick_first_order`): the
+ordered tick is the record's update to first order in the tick. This is the first-order (Lie–Trotter) statement; a bound on the second-order remainder
 (the commutators of the factors) is not proved here.
 -/
 
@@ -35,13 +34,14 @@ theorem modeUpdate_deriv (H : Matrix Sites Sites ℂ) :
   have h := hasDerivAt_exp_smul_const ((-Complex.I) • H) (0 : ℝ)
   simpa only [zero_smul, NormedSpace.exp_zero, one_mul] using h
 
-/-- **The ordered tick is the record's update to first order.** -/
+/-- **The ordered tick is the record's update to first order**: both have the same derivative
+`-i H(k)` at `tau = 0`. -/
 theorem tick_first_order (k : Fin 3 → ℝ) :
-    HasDerivAt (fun τ : ℝ => WilsonSplit.momentumUpdate k τ -
-        ModeRecord.modeUpdate (hamiltonian k (DomainWallSpectrum.wilson k)) τ) 0 (0 : ℝ) := by
-  have h := (WilsonSplit.momentumUpdate_deriv k).sub 
-    (modeUpdate_deriv (hamiltonian k (DomainWallSpectrum.wilson k)))
-  simpa using h
+    HasDerivAt (WilsonSplit.momentumUpdate k)
+        ((-Complex.I) • hamiltonian k (DomainWallSpectrum.wilson k)) (0 : ℝ) ∧
+      HasDerivAt (ModeRecord.modeUpdate (hamiltonian k (DomainWallSpectrum.wilson k)))
+        ((-Complex.I) • hamiltonian k (DomainWallSpectrum.wilson k)) (0 : ℝ) :=
+  ⟨WilsonSplit.momentumUpdate_deriv k, modeUpdate_deriv _⟩
 
 /-- Both start at the identity. -/
 theorem tick_at_zero (k : Fin 3 → ℝ) :
