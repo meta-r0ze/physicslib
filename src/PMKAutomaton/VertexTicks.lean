@@ -165,29 +165,45 @@ theorem refreshAct_ne (v : Vertex) : refreshAct v ≠ v := by
   generalize v.1.2.1 = a
   fin_cases a <;> decide
 
-/-- The reading the record holds: a configuration up to the refresh. -/
-def heldReading (v : Vertex) : Finset Vertex := {v, refreshAct v}
+/-- The reading the record holds: a configuration up to the refresh, as its representative with
+the first leg's address `0`. -/
+def heldReading (v : Vertex) : Vertex := if v.1.2.1 = 0 then v else refreshAct v
 
 /-- The record's valid returns of a reference: the reference and its reversed orientation. -/
 def recordKeep (r : Vertex) : Finset Vertex := {r, refreshAct r}
 
-open Classical in
+theorem held_cases (v : Vertex) : heldReading v = v ∨ heldReading v = refreshAct v := by
+  unfold heldReading
+  split_ifs <;> simp
+
+theorem held_refresh (v : Vertex) : heldReading (refreshAct v) = heldReading v := by
+  unfold heldReading
+  have h : (refreshAct v).1.2.1 = Fin.rev v.1.2.1 := rfl
+  rw [h, refreshAct_invol]
+  generalize v.1.2.1 = a
+  fin_cases a <;> first | rfl | simp
+
 /-- **The keeping filter is the record's valid returns** (`StateIdentity.validReturns`). -/
 theorem valid_returns_eq (r : Vertex) :
     PersistenceMechanics.StateIdentity.validReturns heldReading Finset.univ r = recordKeep r := by
   ext c
-  simp only [PersistenceMechanics.StateIdentity.validReturns, Finset.mem_filter, Finset.mem_univ,
-    true_and, recordKeep, heldReading, Finset.mem_insert, Finset.mem_singleton]
+  rw [PersistenceMechanics.StateIdentity.validReturns, Finset.mem_filter]
+  simp only [Finset.mem_univ, true_and, recordKeep, Finset.mem_insert, Finset.mem_singleton]
   constructor
   · intro h
-    have hr : r ∈ ({c, refreshAct c} : Finset Vertex) := by rw [h]; simp
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hr
-    rcases hr with rfl | rfl
-    · left; rfl
-    · right; rw [refreshAct_invol]
+    rcases held_cases c with hc | hc <;> rcases held_cases r with hr | hr
+    · exact Or.inl (hc.symm.trans (h.trans hr))
+    · exact Or.inr (hc.symm.trans (h.trans hr))
+    · have e : refreshAct c = r := hc.symm.trans (h.trans hr)
+      right
+      rw [← e, refreshAct_invol]
+    · have e : refreshAct c = refreshAct r := hc.symm.trans (h.trans hr)
+      left
+      have e2 := congrArg refreshAct e
+      rwa [refreshAct_invol, refreshAct_invol] at e2
   · rintro (rfl | rfl)
     · rfl
-    · rw [refreshAct_invol, Finset.pair_comm]
+    · exact held_refresh r
 
 theorem recordKeep_card (r : Vertex) : (recordKeep r).card = 2 :=
   PersistenceMechanics.StateIdentity.involution_orbit_card refreshAct r (refreshAct_ne r)
