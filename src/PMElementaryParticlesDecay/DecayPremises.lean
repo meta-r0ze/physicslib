@@ -84,7 +84,7 @@ def premisesOf : Factor → List Premise
     ⟨"the substrate's one-loop integrand is the continuum's", model,
       "bulk derived: SpinorVertex.ward_gap, propagator_ward; LeadingLog.leading_log; FiniteKernel.shell_finite (gap 4 (a mu)^2 ln(M/mu)). Open: continuum tail and the outer zone a^2|k|^2 > 6 (no doublers)"⟩,
     ⟨"two-loop electron loops H2e = 3.22034 (alpha_r = alpha_MSbar(m_mu))", model,
-      "van Ritbergen-Stuart hep-ph/9812323 eq. 9; rebuilt from the substrate one-loop integrand with a massive photon and the electron-loop spectral density: 3.22016 as m_e -> 0 (tools/radiative_h2_electron_loop.py); numerical scheme check (no 1/(6 pi)); spectral-density identification and certified integral bounds remain open"⟩,
+      "van Ritbergen-Stuart hep-ph/9812323 eq. 9; rebuilt from the substrate one-loop integrand with a massive photon and the electron-loop spectral density: 3.22016 as m_e -> 0 (tools/radiative_h2_electron_loop.py); numerical scheme check (no 1/(6 pi)); RadiativeDispersion defines the integral and proves spectral bounds/conditional convergence; spectral-density identification, absolute massive-rate envelope and scored enclosure remain open"⟩,
     ⟨"two-loop photonic 3.55877 and muon loop -0.03649", model,
       "van Ritbergen-Stuart hep-ph/9812323 (Standard Model, supplied); in MuonDecay.twoLoop = 6.743"⟩]
  | .runningCoupling =>
