@@ -1,6 +1,7 @@
 import PMFermionConstants.Values
 import PMHadrons.MesonMasses
 import PMHadronsDecay.CompositePhaseSpace
+import PMHadrons.CompositeStates
 
 /-! **Hadronic matrix-element interface.**
 
