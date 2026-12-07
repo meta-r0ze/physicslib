@@ -53,7 +53,7 @@ a 4-site cube (`1.265`), a soft wall (`M_out ≈ 0.7`), a finite tick (`τ ≈ 0
 and the ratio `25/27`. The `8%` is what a single free carrier leaves out. Candidates still to
 investigate, each something that touches spin or position: the three carriers' mutual
 interaction beyond pure colour routing (which leaves spin and position unchanged), and the pion
-emission space (`PMHadrons.EmissionSpace`). This value is not used in the neutron rate.
+emission space (`PMHadronsDecay.EmissionSpace`). This value is not used in the neutron rate.
 
 **Numerical result** (`tools/confined_carrier.py`, `M = r = 1`):
 

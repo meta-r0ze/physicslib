@@ -18,7 +18,7 @@ stable, `NuclearRegime`/`PersistenceSelection`) is a comparison, not a result.
 - Derive the odd-A alpha hindrance scale. The two-level mixing `σχ/(χ·gap+1)` fixes U-235 and
   Pu-239, but the Nilsson level scheme and the scale are candidates.
 - Derive the fragment overlap for α/fission hindrance, using the composite configuration required
-  by `PMHadrons.Emission`. Compare the odd-A α cases in `OVERVIEW.md` §Comparison.
+  by `PMHadronsDecay.Emission`. Compare the odd-A α cases in `OVERVIEW.md` §Comparison.
 - Derive the fragment-resolved fission barrier and collective inertia. The one-shot yield scale
   `Δ²/(D+σ)` is a candidate, not a universal law; the superheavy No/Rf entries need a nonlinear
   barrier.

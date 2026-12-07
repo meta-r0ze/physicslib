@@ -240,7 +240,7 @@ The finite `n×n×n` Dirichlet cube gives the mode weight `w = exp(−λ)`, with
 | 8 | 0.552289 | 0.878052 | 0.985674 | 0.999947 |
 | 10 | 0.570565 | 0.882195 | 0.985418 | 0.999949 |
 
-The fraction is not a lifetime. It multiplies the unknown `β·c0`. The old `3³` neutron template with the `41/43` margin (`877 s`) is retired. The current neutron is the PMHadrons continuum route (`923.37–923.39 s`, `PMHadrons.NeutronContinuum`).
+The fraction is not a lifetime. It multiplies the unknown `β·c0`. The old `3³` neutron template with the `41/43` margin (`877 s`) is retired. The current neutron is the PMHadrons continuum route (`923.37–923.39 s`, `PMHadronsDecay.NeutronContinuum`).
 
 ### Decay labels
 

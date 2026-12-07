@@ -31,7 +31,7 @@ blocks in `ContactFierz.triple_blk`.
   `(3/2)(1 + 2Q̄)` with `Q̄ = (Q₁ + Q₂)/2`. The constant parts cancel exactly.
 * `contact_neutron`: with Paper V's carrier charges `2/3`, `−1/3`, `c = 2`.
 * `rate_factor`: the rate gets `1 + 2c(α/4π)ln(M²/μ²) = 1 + (3α/4π)(1 + 2Q̄)ln(M²/μ²)`, the form
-  `PMHadrons.ShortDistanceRunning` uses.
+  `PMHadronsDecay.ShortDistanceRunning` uses.
 
 **The `¼` is the substrate's.** Averaging the loop momentum's `k^ρk^σ` over directions gives
 `¼ δ^{ρσ} k²`. On the substrate the directions are the 24 D₄ link roots, and their second moment

@@ -21,7 +21,7 @@ run_cmd do
   let env ← getEnv
   let prefixes : List Name :=
     [`PersistenceMechanics, `PMSubstrate, `PMAction, `PMConstants, `PMKAutomaton,
-     `PMFlavor, `PMElementaryParticles, `PMFermionConstants, `PMHadrons, `PMAtoms, `PMCosmology,
+     `PMFlavor, `PMElementaryParticles, `PMFermionConstants, `PMElementaryParticlesDecay, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology,
      `Classification, `CN1, `ELEM]
   let isProject (n : Name) : Bool := prefixes.any (fun p => p.isPrefixOf n)
   let mut checked : Nat := 0

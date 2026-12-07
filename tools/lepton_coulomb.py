@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The proton's Coulomb pull on the emitted electron: lattice cube vs continuum (comparison tool).
 
-Lepton cube (PMHadrons.CubeScales): 3^3 Dirichlet Laplacian in units of m_e, hop = m_e, so
+Lepton cube (PMHadronsDecay.CubeScales): 3^3 Dirichlet Laplacian in units of m_e, hop = m_e, so
 a_e = 1/(sqrt2 m_e) and the potential is -kappa alpha G(., centre) with kappa = 4 pi sqrt2
 (`lepton_hop`). The rate goes as the electron density at the proton, so the Coulomb factor is
 |psi(centre)|^2 with the potential over |psi(centre)|^2 without it.

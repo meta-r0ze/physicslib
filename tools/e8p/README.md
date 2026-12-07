@@ -104,7 +104,7 @@ decays are rebuilt on the Tier Ladder rows (FC TODO, Decays).
 Small references, errors and residuals use scientific notation rather than printing
 as zero. Arithmetic enclosures certify the stated approximation, not theoretical
 uncertainty from omitted radiation or channels. The normalized kaon row reads
-`PMHadrons.ChargedCurrentRate.kaonMuLifetimeSeconds`. Its partial reference
+`PMHadronsDecay.ChargedCurrentRate.kaonMuLifetimeSeconds`. Its partial reference
 shares the same kaon inputs as the scored kaon/pion width ratio, so it is
 shown for context. The raw finite-kaon row is a tree-level intermediate.
 

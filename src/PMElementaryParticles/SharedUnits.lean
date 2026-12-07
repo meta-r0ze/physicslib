@@ -8,7 +8,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 Constants used at every particle level (leptons, quarks, hadrons): the electron mass and `ħc`
 unit inputs (CODATA 2022), Paper I's `α` and `α⁻¹` with their certified bounds, and `G_F` in
-`m_e⁻²`. Split out of `PMHadrons.CompositeMasses` and `PMHadrons.NeutronRate` so the
+`m_e⁻²`. Split out of `PMHadrons.CompositeMasses` and `PMHadronsDecay.NeutronRate` so the
 elementary-particle level does not import the hadron level; those modules re-export them.
 -/
 

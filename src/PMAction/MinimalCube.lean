@@ -6,7 +6,7 @@ import Mathlib.Tactic
 An `n × n × n` cubic block persists as a volume only if some vertex has a full 3D
 neighbourhood. `cube_interior_iff`: that first happens at `n = 3`. This selects the `3×3×3`
 cube used for the confined carrier (`ConfinedCarrier`), the neutron's finite spectral channel
-(`PMHadrons.NeutronPrediction`) and the nuclear packing and charge lattices
+(`PMHadronsDecay.NeutronPrediction`) and the nuclear packing and charge lattices
 (`PMAtoms.NuclearPacking3D`, `PMAtoms.LatticeCharge3`). Moved from `PMHadrons` (Nov 2026).
 -/
 
