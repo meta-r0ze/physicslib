@@ -20,8 +20,9 @@ remainder is `‖exp X − 1 − X‖ ≤ ‖X‖²(‖X‖ e^{‖X‖} + 1/2)`,
 `tick_second_order`: for `0 ≤ τ`,
 `‖momentumUpdate k τ − modeUpdate H τ‖ ≤ C(τ) τ²`, where `C(τ) = prodRem τ + facRem τ` is the
 explicit crude constant defined above. `tick_remainder_at_record_tick` evaluates this at
-`ClockScale.recordTick = 1/43`. Numerically the error itself is about `13 τ²` at that tick, so the
-constant is very crude.
+`ClockScale.recordTick = 1/43`. The constant is crude: at `1/43` the bound is about `31.8`, more than
+the trivial bound on a difference of two unitaries, so it gives the order in `τ` but no content at the
+physical tick. Numerically the error is about `13 τ² ≈ 0.007` there (PMAction TODO).
 -/
 
 set_option backward.isDefEq.respectTransparency false
