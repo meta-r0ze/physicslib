@@ -16,8 +16,8 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   (`MesonLines.pionPlus_binding_holds`, `kaonPlus_binding_holds`: full lines plus one binding line),
   `π⁰` (`pion0_binding_holds`: two lines not full, binding paid from their slack).
   Open: the mesons' binding Protocol and
-  labels, and the nucleon's whole (the proton's persists, the neutron's is viable only until its
-  handoff).
+  labels. The nucleon's whole is PMAction `Execution.HandoffUpdate`: the proton's is `closed`
+  (`closed_persists`), the neutron's `ofWidth` with its beta width (`ofWidth_survival`).
 
 ## Occupancy counts
 

@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import PMSubstrate.ClockScale
 
 /-!
 # The whole's record from the joint update
@@ -14,7 +15,10 @@ back: each tick writes a new slot.
 * `whole_survival`: with `|a|^2 = exp(-c)` the parent's weight after `n` ticks is `exp(-c n)`, the
   decay law's survival at cost `c` per tick (Decay `DecayLaw.ticks_exact`).
 * `ofCost`: for every cost `c >= 0` there is such a split, `a = exp(-c/2)`,
-  `b = sqrt(1 - exp(-c))`.
+  `b = sqrt(1 - exp(-c))`; `ofWidth`: the cost of a width `Gamma` at the physical tick,
+  `c = Gamma / Delta` (`ofWidth_survival`).
+* `closed`: with no open channel (`b = 0`) the whole keeps its weight (`closed_persists`). The
+  proton is this case; the neutron is `ofWidth` with its beta width (Hadrons Decay `NeutronRate`).
 
 So the whole's record is the parent component of the joint update: it carries the composite's
 phase while its weight falls as the survival law, and the handed-off slots are the products' start.
@@ -82,5 +86,26 @@ theorem ofCost_survival (c : ℝ) (hc : 0 ≤ c) :
   show Complex.normSq (Real.exp (-c / 2) : ℂ) = Real.exp (-c)
   rw [Complex.normSq_ofReal, ← Real.exp_add]
   ring_nf
+
+/-- The split of a channel of width `Γ` (electron units) at the physical tick. -/
+def ofWidth (Γ : ℝ) (hΓ : 0 ≤ Γ) : Split :=
+  ofCost (Γ * PMSubstrate.ClockScale.recordTick.electronUnits)
+    (mul_nonneg hΓ PMSubstrate.ClockScale.recordTick.positive.le)
+
+/-- **A whole with width `Γ` survives `n` ticks with weight `exp(-Γ n/Delta)`.** -/
+theorem ofWidth_survival (Γ : ℝ) (hΓ : 0 ≤ Γ) (n : ℕ) :
+    Complex.normSq ((ofWidth Γ hΓ).parent n) =
+      Real.exp (-(Γ * PMSubstrate.ClockScale.recordTick.electronUnits * n)) :=
+  Split.whole_survival _ (ofCost_survival _ _) n
+
+/-- No open channel: the parent keeps everything. -/
+def closed : Split where
+  a := 1
+  b := 0
+  isometry := by simp
+
+/-- **A whole with no open channel persists** with its full weight. -/
+theorem closed_persists (n : ℕ) : Complex.normSq (closed.parent n) = 1 := by
+  simp [Split.parent, closed]
 
 end PMAction.Execution.HandoffUpdate

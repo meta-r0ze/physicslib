@@ -31,7 +31,8 @@ cell as one minimal defect (`MesonLines.cell_is_minimal_defect`), the booking
 (`ModeRecord.compositeBooking_eq`), the whole as the parent component of the joint update
 (`Execution.HandoffUpdate`).
 
-- **Remaining instances.** The nucleon's whole, Atoms `System`. Each owes its overhead, labels and transfer law from its own update. For
+- **Remaining instances.** Atoms `System`; the nucleon's labels (its whole is
+  `HandoffUpdate.closed` for the proton and `ofWidth` with the beta width for the neutron). Each owes its overhead, labels and transfer law from its own update. For
   colour, the overhead's bound is `AreaLawInput`.
 
 ## Minor
