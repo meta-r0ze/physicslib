@@ -16,6 +16,12 @@ that is a phase per tick of
 
 * `vacuum_cell_gauge_service`: on two lines (intake `2 pi`) the cell serving it persists.
 * `gauge_service_needs_two_lines`: on one line it does not (`4.76 > pi`).
+* `gauge_lines_least`: the cell persists on `n` lines exactly when `n ≥ 2`, so Economy gives two.
+
+The payload is different: a line keeps its internal label (KA `RecordLabels.species_conserved`,
+`charge_conserved`), so a line serves one channel and the sixteen channels need sixteen lines, each
+with demand `overhead < pi` per tick (`BalancedAvailability.vacuum_cell_serves`). The gauge ledgers
+carry no channel label, so their lines are fixed by Economy alone.
 
 The ledgers' refreshes are the cell's demand: every resource of the phase is refreshed once per
 refresh (`RequirementComplement`: Conservation and Economy), one event per resource refresh in the
@@ -53,5 +59,20 @@ theorem gauge_service_needs_two_lines :
   intro h
   push_cast at h
   linarith [Real.pi_le_four]
+
+/-- **Two lines is the least gauge service** (Economy): the cell serving the gauge ledgers on `n`
+lines persists exactly when `n ≥ 2`. -/
+theorem gauge_lines_least (n : ℕ) :
+    PersistenceMechanics.StationaryNecessity.Persists
+      (PMAction.Execution.VacuumCell.model n gaugeService) ↔ 2 ≤ n := by
+  rw [PMAction.Execution.VacuumCell.persists_iff, gaugeService_eq]
+  constructor
+  · intro h
+    by_contra hn
+    have h1 : (n : ℝ) ≤ 1 := by exact_mod_cast (show n ≤ 1 by omega)
+    nlinarith [Real.pi_le_four, Real.pi_pos]
+  · intro hn
+    have h2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+    nlinarith [Real.pi_gt_three]
 
 end PMConstants.VacuumCellService

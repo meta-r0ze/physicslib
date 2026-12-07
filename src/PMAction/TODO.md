@@ -24,8 +24,6 @@ Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are list
 
 ## Records
 
-- **Vacuum cell line count.** From the substrate: two lines for the gauge service
-  (Constants `VacuumCellService`), sixteen channels for the payload (`BalancedAvailability`).
 - **Local pillar screens.** EP `ProgramWitness`, KA `SectorPillars`, Decay `SectorStability` define
   their own pillars. With the catalogue-to-record map (FC `RowRecord`; done for the leptons), turn
   each screen's supplied hypotheses into theorems of the entry's record, or retire the screen.
