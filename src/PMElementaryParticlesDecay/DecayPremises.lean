@@ -22,7 +22,7 @@ or the factor is dropped. The `model` premises form the decay work list (`workLi
 | lepton number | Map | label filter; vertex conservation open |
 | radiative (QED) factor | Toll | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`), F1 identification is model, numerically checked only; H2 electron loops checked from the integrand, photonic part supplied |
 | running coupling at the parent mass | Map | coefficient from `PMAction.RunningCoefficients` (`MuonDecay.running_coefficient`) |
-| W propagator | C (link) | `MuonDecay.wFactor`: E8 M_W, the 3/5 supplied |
+| W propagator | C (link) | `MuonDecay.wFactor`: E8 M_W; massless scalar coefficient 3/5 proved, truncation/application named |
 | tau hadronic channel | B (colour) | parton count from E8; strong dressing supplied |
 
 The legacy lepton ledger and the decay adapters built on it were retired (git history); the
@@ -91,7 +91,10 @@ def premisesOf : Factor → List Premise
    [⟨"alpha_r^-1 = alpha^-1 + (b/2 pi) ln(m/m_e), b = -4/3", upstream,
       "PMAction.RunningCoefficients.bContent 0 2 0 (one charged Dirac lepton); MuonDecay.running_coefficient"⟩]
  | .wPropagator =>
-   [⟨"r_W = 1 + 3 m^2/(5 M_W^2)", model, "Marciano-Sirlin (Standard Model, supplied); in MuonDecay.wFactor with E8 M_W (ElectroweakBounds.w_squared_bounds), +1.07e-6"⟩]
+   [⟨"massless scalar propagator coefficient = 3/5", upstream,
+      "WPropagator.recoil_exchange, momentum_transfer, coefficient, integrated_first_order; MuonAmplitude.amplitude_matches and the existing contact measure"⟩,
+    ⟨"use the first-order massless scalar propagator factor with the massive-daughter width", model,
+      "MuonDecay.wFactor; WPropagator.squared_remainder is exact, but no integrated higher-order/longitudinal/massive-daughter error bound is supplied; E8 M_W: ElectroweakBounds.w_squared_bounds"⟩]
  | .tauHadronic =>
    [⟨"parton channel count: one contact process per colour", upstream, "PMSubstrate.E8Values (colour axes); FinalChannels"⟩,
     ⟨"strong dressing h of a quark pair at the tau mass", model, "supplied (about 1.213); belongs with PMHadrons"⟩]

@@ -3,7 +3,7 @@ import PMElementaryParticlesDecay.DecayPremises
 import PMElementaryParticlesDecay.MuonRate
 import PMElementaryParticlesDecay.MassiveWidth
 import PMElementaryParticles.PhysicalUnits
-import PMElementaryParticlesDecay.RadiativeFactor
+import PMElementaryParticlesDecay.WPropagator
 import PMConstants.ElectroweakBounds
 import PMAction.RunningCoefficients
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -33,7 +33,8 @@ regulator or quadrature bound. The inclusive-integral identification remains a m
 `RadiativeIntegrals` formalizes the regulated muon self-energy piece only.
 The coupling's running coefficient comes from `PMAction.RunningCoefficients`; the two-loop
 electron-loop part is checked from the substrate integrand; the photonic two-loop part and the
-`3/5` of the W propagator are supplied.
+massless scalar-propagator coefficient `3/5` is proved in `WPropagator`; its truncation
+and application with a massive daughter remain named.
 `muonLifetimeSeconds = 2.196980-2.196991 us` (`muonLifetimeSeconds_bounds`), MuLan `2.1969811(22) us`.
 -/
 
@@ -208,8 +209,9 @@ theorem treeLifetimeSeconds_bounds :
   (`tools/radiative_h2_electron_loop.py`). That fixes the scheme: `alpha_r` has no constant beyond
   the log (a `+1/(6 pi)` would give `3.5218`). The photonic and muon-loop parts are supplied
   (`DecayPremises.Factor.radiative`, model).
-* `M_W` is the E8 W mass (`PMConstants.ElectroweakBounds.w_squared_bounds`); `3/5` is the first term
-  of the W propagator in the contact (supplied, `DecayPremises.Factor.wPropagator`).
+* `M_W` is the E8 W mass (`PMConstants.ElectroweakBounds.w_squared_bounds`); `3/5` is twice the normalized recoil-invariant moment
+  (`WPropagator.coefficient`, `integrated_first_order`); the scalar, massless first-order
+  approximation is retained in `DecayPremises.Factor.wPropagator`.
 
 Result: `2.196980-2.196991 us` (`muonLifetimeSeconds_bounds`) against MuLan `2.1969811(22) us`. The
 window is set by the tree factors (G_F and the muon row), not by the radiative factor.

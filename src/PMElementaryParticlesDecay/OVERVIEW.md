@@ -37,7 +37,7 @@ hadronic channel. `workList` is the open `model` premises.
 | Closed-form F1 | `RadiativeFactor.F1_integral` | Equality to the regulated inclusive diagram sum |
 | Regulated muon self-energy | `RadiativeIntegrals.muonSelfEnergyDenominator_pos`, `muonSelfEnergyKernel_eq`, `muonSelfEnergyKernel_continuousOn`, `muonSelfEnergyKernel_intervalIntegrable`; `muonSelfEnergy_local_integral` = 1 | Full integral evaluation and combination with the vertex and real photon |
 | Vertex, electron self-energy, real photon | Existing soft angular average (`RadiativeIntegrals.softAngular_average`) | Full Lean traces/measure, photon-mass cancellation and inclusive regulator limit |
-| W propagator | E8 W-mass bounds | First-order coefficient 3/5 remains supplied |
+| W propagator | `WPropagator.coefficient`, `integrated_first_order`: 3/5 from the W-recoil moment; exact `squared_remainder` | Integrated truncation, massive-daughter and longitudinal corrections |
 | Two loops | Numerical electron-loop check only | Certified dispersive integral; photonic and muon-loop constants remain supplied |
 | Tau radiative/W update | Existing contact-only ratio bounds | Deferred at the blocking F1 task; no new pulls |
 
