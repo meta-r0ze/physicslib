@@ -148,7 +148,7 @@ theorem address_follows_refresh (p : WallRestPhase.Ports) (s : Service) (h : add
       ((WallRestPhase.step (RestWorkload.arcMarkers 43))^[43] p).2 := by
   obtain ⟨s1, a, c⟩ := s
   rw [WallRestPhase.refresh_reverses, ← h]
-  fin_cases a <;> first | rfl | decide
+  fin_cases a <;> rfl
 
 /-- The refresh on a vertex: every leg's address flips; the direction is untouched. -/
 def refreshAct (v : Vertex) : Vertex :=
@@ -171,6 +171,7 @@ def heldReading (v : Vertex) : Finset Vertex := {v, refreshAct v}
 /-- The record's valid returns of a reference: the reference and its reversed orientation. -/
 def recordKeep (r : Vertex) : Finset Vertex := {r, refreshAct r}
 
+open Classical in
 /-- **The keeping filter is the record's valid returns** (`StateIdentity.validReturns`). -/
 theorem valid_returns_eq (r : Vertex) :
     PersistenceMechanics.StateIdentity.validReturns heldReading Finset.univ r = recordKeep r := by
@@ -208,7 +209,6 @@ theorem toll_from_update (r : Vertex) (e : Fin baseline.embeddingDimension → T
 coordinates. -/
 theorem direction_card : Fintype.card (Fin 3 ⊕ Fin 2) = baseline.embeddingDimension := by
   rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_fin]
-  rfl
 
 /-- The residual target cells: those the record's `σ` embedded addresses leave free. -/
 abbrev Residual (e : Fin baseline.embeddingDimension → Target) :=
