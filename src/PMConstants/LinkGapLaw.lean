@@ -1,5 +1,4 @@
 import PMAction.DetuningGap
-import PMSubstrate.ClockScale
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -7,12 +6,8 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 /-!
 # The link sets the wall gap in cutoff units
 
-The particle mass is `PMSubstrate.OccupancyCost.cost`. **The bridge from the cutoff-unit wall gap
-to an occupancy cost** (`cutoff_gap_events`): the lattice cutoff unit is the tick (one walk update
-per tick, so an energy in cutoff units is a phase per tick), and at the physical tick
-(`PMSubstrate.ClockScale.recordTick`, `1/Delta` electron time units) a gap `m` in cutoff units is
-`Delta m` events, the mass `Delta m` in electron units (`OccupancyCost.massEvents`,
-`ClockScale.mass_reading_iff`). The cutoff energy is `Delta` electron masses.
+The particle mass is `PMSubstrate.OccupancyCost.cost`. The bridge from the cutoff-unit
+wall gap to an occupancy cost is open.
 
 Paper II's detuned domain wall gives a light wall branch of gap `m` with `m(m + 1) = δ²`
 (`PMAction.DetuningGap.gap_relation`), in units of the lattice cutoff. The link vacuum value
@@ -176,15 +171,5 @@ theorem law_cost {y v : ℝ} (hyv : 0 < y * v) :
 theorem law_amp {y v : ℝ} (hyv : y * v ≠ 0) :
     ∃ d, HasDerivAt (gapB y) d v ∧ kappa v (gapB y v) d = 2 * (gapB y v + 1) / (2 * gapB y v + 1) :=
   ⟨_, deriv_B, kappa_amp hyv⟩
-
-/-- **Cutoff-unit gap to occupancy cost.** A gap `m` in cutoff units (a phase per tick) is
-`Delta m` events; equivalently a record of mass `E` (electron units) has gap `E / Delta` in cutoff
-units at the physical tick, and its events are `E`. -/
-theorem cutoff_gap_events (m : ℝ) :
-    PMSubstrate.OccupancyCost.massEvents m = (PMSubstrate.E8Values.Delta : ℝ) * m ∧
-      ∀ E : ℝ, E ≠ 0 →
-        PMSubstrate.OccupancyCost.massEvents (E * PMSubstrate.ClockScale.recordTick.electronUnits) = E :=
-  ⟨PMSubstrate.OccupancyCost.massEvents_eq m,
-    fun _ hE => (PMSubstrate.ClockScale.mass_reading_iff hE).mpr rfl⟩
 
 end PMConstants.LinkGapLaw
