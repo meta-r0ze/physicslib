@@ -66,10 +66,14 @@
   a failure there with every part intact (Decay `MuonTransition`). In place for the muon: the open
   channel's cost per tick (Decay `MuonDecay.tickCost`, full width times the derived tick;
   `lifetime_from_ticks`). Out: the whole as one record at its own mass (the muon turns about
-  `4.8 > π` per tick, so `single_line_iff` fails; that is why it has lines). Open: which collective
-  coordinate is the whole's record. Candidates: the summed phase of the lines; the interface with the
-  binding as its viable set; the reference line (labels are read relative to it,
-  `reads_up_to_shift`).
+  `4.8 > π` per tick, so `single_line_iff` fails; that is why it has lines). Which collective coordinate is
+  the whole's record (cheap test 2026-12-06, against "the whole fails with every part and the binding
+  intact"): the summed phase of the lines aliases like the single record (out); the interface with
+  the binding as viable set never fails, since the binding holds (out); the reference line would fail
+  with a part (out). Survives: the parent's survival amplitude, the part of the joint state not yet
+  handed off. Its viable set along the channel is a point (Decay `MuonTransition.open_channel_not_persists`)
+  and its hazard is `tickCost`. Open: that coordinate from the joint update of the lines and the
+  channel, which needs the transition amplitude (Decay, "bind external states and currents").
 - **Composite interface (Paper III): shape done.** `Execution.CompositeExecution` carries an
   `Interface` (overhead paid from the parts' slack; labels read relative to a reference part,
   `reads_up_to_shift`, `single_part_reads_nothing`; boundary transfer `Admissible`) with
