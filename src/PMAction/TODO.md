@@ -2,6 +2,13 @@
 
 ## Major
 
+- **Defect price from the record (`Execution/DefectPrice`).** Capacity agrees two ways
+  (`capacity_two_ways`: Barbier `πΔ` = one line's largest booking per cycle at the record tick).
+  Map, Margin and Governor are shared objects. Open: **Toll** (System 2: the probability a
+  transition preserves the defect, `PersistenceEvents.toll_persistence`; record: one flag per
+  tick, `ModeRecord.recordBooking_toll`) and **Protocol** (one residual address in `R_M − σ`
+  against the walls' coherent exchange). Each needs a theorem that the record's booking per
+  cycle equals the System-2 term, or a proof that they price different things.
 - **Admission (shared with PMKAutomaton and PMElementaryParticles).** Records now come top-down: an
   FC row gives a record with a derived tick and line count (`ModeRecord.tick_forced`,
   `single_line_iff`; FC `RowRecord`: the electron one line, the muon a composite of five lines). What

@@ -19,7 +19,7 @@ The six terms are derived (OVERVIEW, "Six terms": `NetIndex`, `PersistenceEvents
 `CapacityBarbier`, `Descartes`, `TollFilters`, `PersistenceMaximin`, `MainTheorem`) as the expected
 transitions per cycle of a minimal defect, under the postulates and PM-1's stated readings. Open:
 the same defect as a record of PMAction `Execution/` (comparison in PMAction OVERVIEW, "Necessity
-and price"): Capacity agrees exactly; Toll and Protocol are different notions there (a tick floor
+and price"): Capacity agrees exactly (PMAction `DefectPrice.capacity_two_ways`); Toll and Protocol are different notions there (a tick floor
 and coherent exchange) and need their bridge.
 
 ## Occupancy cost
