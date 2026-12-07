@@ -15,13 +15,11 @@ gives `mW = 80.23`, `mZ = 91.01`).
 
 ## Premises to name or derive
 
-- **Stiffness per unit of conserved charge.** Derive from the event law that refresh stiffness is
-  counted per unit of conserved charge: the `(g/2)`, `(g′/2)` normalization
-  (`GeneratorNormalization`; next to `PMAction.CommonResponse`, `LinkFromEvents`).
 - **The carrier premises.** `CarrierRepresentation` rests on three: both sectors carried to the vector
   class by triality, the sign as the doublet index, and the reserved (lepton) axis. Named in SCOPE.
   The reserved-axis premise carries every charge in the tower and the colour subgroup; nothing else
-  would catch it being wrong.
+  would catch it being wrong. It also carries the charge-unit stiffness: `ReferenceCharge` derives it
+  from one shared electroweak reference untouched by colour, which is the reserved axis.
 - **The wall's hop amplitude in electron units.** For the mixing operator only (bridge (b)); masses
   are FC's rows with `kappa = 1` (FC `RowRecord.row_kappa`).
 

@@ -35,8 +35,11 @@ unit generators exactly in charge units (`plain_sum_iff`). In trace-form units i
 (`trace_units_not_plain_sum`). So the selected normalization is the one in which every sector's
 unit contributes to the conserved charge with coefficient one, one currency for charge.
 
-What remains is a derivation, from the event law, that refresh stiffness is counted per unit of
-that conserved charge rather than per unit of the packet trace form.
+That derivation is `ReferenceCharge`: a refresh's stiffness is the response of its reference
+carrier, not of the uniformly sampled packet; the shared electroweak reference that persists under
+colour is the lepton doublet (`shared_colourless_reference_iff`), whose weak and hypercharge indices
+are equal (`equal_response_iff`), which is the charge-unit result (`lepton_reference_mixing`). The
+W mass (`normalization_decided`, e8p) is then a check, not the selector.
 -/
 
 noncomputable section
