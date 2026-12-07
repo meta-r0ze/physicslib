@@ -248,6 +248,7 @@ Generated from `PMConstants.lean`'s imports (in import order) and each module's 
 | `ChiralAnomalies` | Gauge anomalies of the two-sector assignment |
 | `BaryonNumber` | Baryon number from the axis ledger (`1/3` on colour, `0` on the lepton axis, matching `ReferenceAxis.bl`); native reversible gates preserve it, so a reversible update cannot create a baryon asymmetry (`no_asymmetry_from_reversible`) |
 | `LinkMass` | W and Z masses from the inter-sector link |
+| `WeakPair` | The weak action on the sign pair: its two moves (exchange, relative phase) close on the Pauli matrices, `su(2)` (`comm_is_third`); every Hermitian generator on the pair is `W·σ` plus a phase (`pair_generator`), so `LinkMass.thetaY`'s transport form is derived for any normalization (`transport_form`) |
 | `LinkCustodial` | The opposite-sign interface term as custodial breaking of the link |
 | `WMassTest` | The W mass as a parameter-free test of the clock ratio |
 | `StrongLedgerTest` | Only one integer strong ledger survives |

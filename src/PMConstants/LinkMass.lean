@@ -9,7 +9,9 @@ import PMConstants.CarrierRepresentation
 The scalar doublet is the link between the two D₄ sectors (`SectorLinks`). Weak links act only
 on the left-handed sector, so moving the link field along a direction transports it by
 `U = exp(iθ)` with `θ = (g/2)(W₁σ₁ + W₂σ₂ + W₃σ₃) + (g'/2) Y B`. For a link of
-fixed length the cost `|(1 − U)φ|²` is, to second order, `|θ φ|²`.
+fixed length the cost `|(1 − U)φ|²` is, to second order, `|θ φ|²`. The form of `θ` is derived:
+every Hermitian generator on the sign pair is of this form (`WeakPair.transport_form`); the
+normalizations `g/2`, `g'/2` are the stiffness per unit charge.
 
 * The link's hypercharge is `Y = 1`, and that is derived, not inserted (`link_charge_one`,
   `thetaY_one`). The right wall differs from the left by the link's own charge

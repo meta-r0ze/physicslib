@@ -40,6 +40,7 @@ import PMConstants.StiffnessIndices
 import PMConstants.SectorLinks
 import PMConstants.ChiralAnomalies
 import PMConstants.LinkMass
+import PMConstants.WeakPair
 import PMConstants.LinkCustodial
 import PMConstants.InterfaceCorrection
 import PMConstants.InterfaceSpectralCandidate

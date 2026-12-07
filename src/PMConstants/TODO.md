@@ -15,12 +15,6 @@ gives `mW = 80.23`, `mZ = 91.01`).
 
 ## Premises to name or derive
 
-- **The weak `SU(2)` on the sign pair.** Colour is the reference axis's stabilizer
-  (`ReferenceAxis.axis_stabilizer`) and `bl` is the unique axis charge (`bl_unique`). Left: that the
-  action on the sign pair (`CarrierActions.same_axis_iff`) is the continuous `SU(2)`. Named in SCOPE.
-- **The link transport form.** The link's unit charge is derived (`LinkMass.link_charge_one`,
-  `thetaY_one`); the transport `θ = (g/2)W·σ + (g′/2)Y B` is put in by hand. Closes with the weak
-  factor above (`link_quadratic` is already the event law's second-order price).
 - **Stiffness per unit of conserved charge.** Derive from the event law that refresh stiffness is
   counted per unit of conserved charge: the `(g/2)`, `(g′/2)` normalization
   (`GeneratorNormalization`; next to `PMAction.CommonResponse`, `LinkFromEvents`).
