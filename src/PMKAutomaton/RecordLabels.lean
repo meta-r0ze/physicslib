@@ -464,18 +464,18 @@ private theorem minus_gamma : DomainWallSpectrum.minus gamma = !![0,0,0,0; 0,0,0
 open ConcreteFermion in
 private theorem hop_eq : DomainWallSpectrum.hop beta gamma = !![0,0,0,0; 0,0,0,0; -1,0,0,0; 0,-1,0,0] := by
   rw [DomainWallSpectrum.hop, plus_gamma]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [beta, Matrix.mul_apply, Fin.sum_univ_four]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [beta]
 
 open ConcreteFermion in
 private theorem back_eq : DomainWallSpectrum.back beta gamma = !![0,0,-1,0; 0,0,0,-1; 0,0,0,0; 0,0,0,0] := by
   rw [DomainWallSpectrum.back, minus_gamma]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [beta, Matrix.mul_apply, Fin.sum_univ_four]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [beta]
 
 open ConcreteFermion in
 private theorem reversal_eq : PinAction.reversal =
     !![0,0,-Complex.I,0; 0,0,0,-Complex.I; Complex.I,0,0,0; 0,Complex.I,0,0] := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [PinAction.reversal, beta, gamma, Matrix.mul_apply, Fin.sum_univ_four]
+    simp [PinAction.reversal, beta, gamma]
 
 open ConcreteFermion in
 private theorem rev_back : PinAction.reversal * DomainWallSpectrum.back beta gamma =

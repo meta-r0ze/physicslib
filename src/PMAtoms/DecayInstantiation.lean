@@ -45,7 +45,7 @@ theorem betaDecayChannel_rate_eq (β c0 : ℝ) (c : BetaLatticeChannel) :
     rate β (betaDecayChannel c0 c) = betaLatticeRate β c0 c := by
   rw [betaLatticeRate_eq]
   unfold betaDecayChannel rate
-  norm_num <;> ring
+  norm_num; ring
 
 /-- Alpha: workload × flux is capacity × toll; closure hindrance is map; preformation is
 protocol; the Geiger barrier is the action. -/
