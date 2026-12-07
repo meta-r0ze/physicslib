@@ -30,7 +30,9 @@ commutes with the record's update. So the bridge for the internal labels is the 
 * Spin (`rest_spin`): the spin generators act the same on both walls (`siteSpin`, `(1/2) σ_k` on each
   wall's two-component blocks). The rest Hamiltonian commutes with all three (`Hw_spin`; it reduces
   to `beta` and `gamma` commuting with them, `beta_spin`, `gamma_spin`), and `restMode` has
-  `S_z = +1/2`. So the record at rest carries a definite, conserved spin `1/2`.
+  `S_z = +1/2`. So the record at rest carries a definite, conserved spin `1/2`. `spin_casimir`:
+  `S^2 = 3/4` on all of `Sites`, so the spin is `j = 1/2` (the finite little group of
+  `EP.CatalogueSpin` could not fix `j`; the continuous generators do).
 * The moving record on `Sites` (`moving_on_sites`): with momentum along `z` (`sin kappa = epsilon`)
   and the mass coupling `massLink m` (a `beta`-graded wall swap: it joins wall 1's `Gamma = +1`
   component to wall 2's `Gamma = -1` one, a chirality flip), the pair `(wall 1, e0)`, `(wall 2, e2)` is
@@ -230,6 +232,28 @@ theorem Hw_spin (d : ℝ) (k : Fin 3) : Commute (ReferenceDetuning.Hw d 0) (site
   rw [fromBlocks_multiply, fromBlocks_multiply]
   simp only [mul_zero, zero_mul, add_zero, zero_add, zero_smul, smul_zero, smul_mul_assoc,
     mul_smul_comm, hb.eq, hhop.eq, hback.eq]
+
+open ConcreteFermion in
+theorem spinGen_sq (k : Fin 3) : spinGen k * spinGen k = (1/4 : ℂ) • (1 : Spin) := by
+  fin_cases k <;> (ext i j; fin_cases i <;> fin_cases j <;>
+    simp [spinGen, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply])
+  all_goals (try ring_nf)
+  all_goals (try simp [Complex.I_sq])
+  all_goals (try ring_nf)
+
+open ConcreteFermion in
+theorem siteSpin_sq (k : Fin 3) :
+    siteSpin k * siteSpin k = (1/4 : ℂ) • (1 : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ) := by
+  unfold siteSpin
+  rw [fromBlocks_multiply, spinGen_sq, ← Matrix.fromBlocks_one, Matrix.fromBlocks_smul]
+  simp
+
+/-- **Spin one half.** `S^2 = 3/4` on `Sites`. -/
+theorem spin_casimir :
+    ∑ k, siteSpin k * siteSpin k =
+      (3/4 : ℂ) • (1 : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ) := by
+  rw [Fin.sum_univ_three, siteSpin_sq, siteSpin_sq, siteSpin_sq, ← add_smul, ← add_smul]
+  norm_num
 
 open ConcreteFermion in
 /-- **The record at rest has `S_z = +1/2`**, and its spin is conserved. -/
