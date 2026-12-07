@@ -5,10 +5,9 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 ## `model` premises (`CoefficientPremises.workList`)
 
-- **Quark rows: confinement.** "A colour record has no owned boundary" is
-  `IsolatedColourPremise` (EP TODO, confinement) plus `SupportIsolation.BoundaryOwnershipIdentification`
-  (owning a boundary means isolated persistence), and localization without an owned boundary
-  (`Localization`, colour only).
+- **Quark rows: localization without an owned boundary.** "A colour record has no owned boundary" is
+  derived (EP `ColourConfinement.coloured_support_unbounded`, `isolated_colour_records`). Left:
+  `LocalizationByBoundary` with no owned boundary, the whole held cone (`Localization`, colour only).
 - **t row (budget level).** `ReserveMarginIdentification`, `ZeroReserveIdentification`,
   `TwoBodyWeakWidth` (`LeadingSlots`, `Corrections`, `CorrectionsWeak`). No canonical row uses them:
   derive the E8 width or drop the correction when the t row is done.
@@ -33,5 +32,3 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 - **Boundary-chart attachment** (`SubsystemAudit.BoundaryChartAttachment`).
 - **Primitive A/B/C ownership.**
 - **Record W and R.**
-- **Colour isolation** (confinement; EP TODO). A zero minimal-removal price is not a B Governor
-  mechanism.

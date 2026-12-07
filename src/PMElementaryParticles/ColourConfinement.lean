@@ -25,6 +25,9 @@ three inputs hold. Each is read here from the substrate and PM, with no added ch
   colour state is restored each refresh; the record that keeps it pays one payload refresh per
   refresh, `fluxFloor = η/Δ` per tick (`fluxFloor_pos`). Costs are event counts, never negative
   (`colourCost_nonneg`). The record pays for its whole field each tick: that is its demand.
+* **The catalogue.** `isolated_colour_records`: with the catalogue's persistence (`RecordPersists`:
+  a persisting record, holding its colour source on the D4 shells), the premise is a theorem;
+  `persistent_subset_records` is the persistence filter with it.
 * **Assembly.** `coloured_source_not_persists`: a record whose demand covers its field, around a
   source with flux on every shell, does not persist. `isolated_colour`: so
   `Catalogue.IsolatedColourPremise` holds for any persistence whose non-singlet objects keep their
@@ -226,5 +229,116 @@ theorem isolated_colour {E : Type*} [NormedAddCommGroup E] {Q : Type*}
   let _ := F.decEq
   let _ := F.decCarries
   exact coloured_source_not_persists (rec o) F.shell F.disjoint F.carries F.gauss F.field (hrec o ho)
+
+/-! ## The catalogue's persistence
+
+The record notion of the library, applied to catalogue objects: an object persists when it has a
+persisting record (`RecordPersists`). A non-singlet object's record holds its colour source on the
+D4 lattice (`ColouredRecord`):
+
+* its links carry representations (`rep`);
+* the state is gauge invariant: inside a shell whose links are all trivial, the constant rotations
+  act through the source alone, so the source has a state fixed by `D` and `P` (`invariant`);
+* it pays for its field each tick (`field`): the vacuum restores every coloured channel each
+  refresh (`RequirementComplement.colour_requirement`), so every flux link it keeps costs
+  `fluxFloor`.
+
+The shells are the sup-norm shells of the D4 lattice (`shell`): links between level `n` and level
+`n + 1` along a D4 root, pairwise disjoint (`shell_disjoint`). `isolated_colour_records`: with this
+persistence, `Catalogue.IsolatedColourPremise` holds. -/
+
+/-- Lattice sites. -/
+abbrev Site := Fin 4 → ℤ
+
+/-- Sup norm of a site. -/
+def supNorm (x : Site) : ℕ := Finset.univ.sup fun i => (x i).natAbs
+
+/-- A D4 root step: squared length two. -/
+def IsRootStep (d : Site) : Prop := ∑ i, d i ^ 2 = 2
+
+instance (d : Site) : Decidable (IsRootStep d) := inferInstanceAs (Decidable (_ = _))
+
+/-- The `n`-th shell: D4 links from sup-norm level `n` to level `n + 1`. -/
+def shell (n : ℕ) : Finset (Site × Site) :=
+  ((Fintype.piFinset fun _ => Finset.Icc (-(n + 1 : ℤ)) (n + 1)) ×ˢ
+      (Fintype.piFinset fun _ => Finset.Icc (-(n + 1 : ℤ)) (n + 1))).filter
+    fun p => supNorm p.1 = n ∧ supNorm p.2 = n + 1 ∧ IsRootStep (p.2 - p.1)
+
+theorem shell_disjoint : Pairwise (Function.onFun Disjoint shell) := by
+  intro n m hnm
+  show Disjoint (shell n) (shell m)
+  rw [Finset.disjoint_left]
+  intro p hp hq
+  simp only [shell, Finset.mem_filter] at hp hq
+  exact hnm (hp.2.1.symm.trans hq.2.1)
+
+/-- A representation has a nonzero state fixed by `D` and `P`. -/
+def HasFixedState : Catalogue.ColourRep → Prop
+  | .singlet => True
+  | .fundamental => ∃ v : Fin 3 → ℂ, v ≠ 0 ∧ D *ᵥ v = v ∧ P *ᵥ v = v
+  | .conjugateFundamental =>
+      ∃ v : Fin 3 → ℂ, v ≠ 0 ∧ diagonal ![1, ω ^ 2, ω] *ᵥ v = v ∧ P *ᵥ v = v
+  | .adjoint => ∃ X : Matrix (Fin 3) (Fin 3) ℂ, X ≠ 0 ∧ X.trace = 0 ∧ D * X = X * D ∧ P * X = X * P
+
+/-- **Only the singlet has a fixed state.** -/
+theorem no_fixed_state (r : Catalogue.ColourRep) (h : r ≠ .singlet) : ¬ HasFixedState r := by
+  cases r with
+  | singlet => exact absurd rfl h
+  | fundamental =>
+      rintro ⟨v, hv, h1, h2⟩
+      exact hv (fundamental_no_fixed v h1 h2)
+  | conjugateFundamental =>
+      rintro ⟨v, hv, h1, h2⟩
+      exact hv (conjugate_no_fixed v h1 h2)
+  | adjoint =>
+      rintro ⟨X, hX, ht, h1, h2⟩
+      exact hX (adjoint_no_fixed X ht h1 h2)
+
+/-- The record of a non-singlet object on the D4 lattice. -/
+structure ColouredRecord (o : Catalogue.Object)
+    (m : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol) where
+  rep : Site × Site → Catalogue.ColourRep
+  invariant : ∀ n, (∀ l ∈ shell n, rep l = .singlet) → HasFixedState (Catalogue.colourRep o)
+  field : ∀ N : ℕ, ∑ l ∈ (Finset.range N).biUnion shell,
+    colourCost (fun l => rep l ≠ .singlet) l ≤ m.demand
+
+/-- **Gauss on the D4 shells.** A non-singlet record has a flux link on every shell. -/
+theorem coloured_gauss {o : Catalogue.Object}
+    {m : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol}
+    (R : ColouredRecord o m) (ho : ¬ Catalogue.colourSinglet o) (n : ℕ) :
+    ∃ l ∈ shell n, R.rep l ≠ .singlet := by
+  by_contra h
+  push Not at h
+  exact no_fixed_state _ ho (R.invariant n h)
+
+/-- Catalogue persistence: a persisting record, which for a non-singlet object holds its colour. -/
+def RecordPersists (o : Catalogue.Object) : Prop :=
+  ∃ m : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol,
+    PersistenceMechanics.PillarNecessity.Persists m ∧
+      (¬ Catalogue.colourSinglet o → Nonempty (ColouredRecord o m))
+
+/-- **Confinement for the catalogue.** -/
+theorem isolated_colour_records : Catalogue.IsolatedColourPremise RecordPersists := by
+  intro o ⟨m, hp, hc⟩
+  by_contra hs
+  obtain ⟨R⟩ := hc hs
+  exact coloured_source_not_persists m shell shell_disjoint (fun l => R.rep l ≠ .singlet)
+    (coloured_gauss R hs) R.field hp
+
+/-- **The persistence filter for the catalogue**, with confinement derived. -/
+theorem persistent_subset_records (hMap : ∀ o, RecordPersists o → Catalogue.mapReadable o) :
+    ∀ o, RecordPersists o → o ∈ Catalogue.isolatedCandidates :=
+  Catalogue.persistent_subset RecordPersists hMap isolated_colour_records
+
+/-- **A coloured record's support closes inside no surface.** Its flux links meet every shell, so
+no sup-norm sphere encloses them: a coloured record owns no boundary (PM-5: an owned boundary closes
+the record's support). -/
+theorem coloured_support_unbounded {o : Catalogue.Object}
+    {m : PersistenceMechanics.PillarNecessity.Model ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol}
+    (R : ColouredRecord o m) (ho : ¬ Catalogue.colourSinglet o) :
+    ¬ ∃ N : ℕ, ∀ n, N ≤ n → ∀ l ∈ shell n, R.rep l = .singlet := by
+  rintro ⟨N, hN⟩
+  obtain ⟨l, hl, hne⟩ := coloured_gauss R ho N
+  exact hne (hN N le_rfl l hl)
 
 end PMElementaryParticles.ColourConfinement

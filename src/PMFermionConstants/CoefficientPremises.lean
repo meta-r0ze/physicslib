@@ -87,7 +87,7 @@ def premisesOf : Kind → List Premise
  | .colourMultiplier =>
    [⟨"ColourConfigurationIdentification (count = configDim - 2, plus 2 if owned boundary)", definition,
       "configDim = (D - q) + 2 with the +2 the two boundary-point coordinates (PMSubstrate.DerivedParameters.configDim, boundary_sphere); no owned boundary, no +2"⟩,
-    ⟨"colour record has no owned boundary", model, "Catalogue.IsolatedColourPremise; SupportDimension ownership links"⟩,
+    ⟨"colour record has no owned boundary", upstream, "EP ColourConfinement.coloured_support_unbounded (flux on every D4 shell; PM-5: an owned boundary closes the record's support), isolated_colour_records"⟩,
     ⟨"own colour cadence", upstream,
       "RegulationForcing.colour_cadence_not_parent: the parent clock reads the colours apart (clock_reads_colours_apart) and colour is unbroken (PMConstants.ReferenceStabilizer.colour_unbroken)"⟩,
     ⟨"colour record reading is colour-symmetric", upstream, "PMConstants.ReferenceStabilizer.colour_unbroken"⟩,

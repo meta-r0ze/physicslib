@@ -70,8 +70,8 @@ helicities and W/Z/gluon polarizations are O.
 | Filter | Certificate | Output | Limit |
 | --- | --- | --- | --- |
 | Matter Map | `Catalogue.map_observable_iff`; PMConstants `ProgramClasses.invisible_iff` | 45 matter components (90 with conjugates) | Removes the sterile class only |
-| Isolated colour | `ColourConfinement.isolated_colour` (from `Catalogue.IsolatedColourPremise`'s Capacity route) | 18 matter components + 4 electroweak directions | Needs each non-singlet object's record with its colour field |
-| Both | `Catalogue.persistent_subset` | Necessary membership | Not a recurrence or stability proof |
+| Isolated colour | `ColourConfinement.isolated_colour_records` (`Catalogue.IsolatedColourPremise` for the catalogue's persistence `RecordPersists`) | 18 matter components + 4 electroweak directions | Derived: Gauss on the D4 shells, the vacuum's colour restoration as the floor |
+| Both | `Catalogue.persistent_subset`, `ColourConfinement.persistent_subset_records` | Necessary membership | Not a recurrence or stability proof |
 
 **Confinement is not a record statement.** The Map and Margin routes (KA `ColourMap`:
 `vacuum_reference_not_persistent`, `held_colour_not_persists`, `symmetric_move_free`;

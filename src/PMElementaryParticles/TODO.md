@@ -19,21 +19,8 @@ record (FC `RowRecord`).
 - **Scalar mode.** A scalar Higgs mode and its spin action (`PMConstants.Values.higgsMass`; no EP
   scalar-mode bridge).
 
-## Confinement (`Catalogue.IsolatedColourPremise`)
-
-`ColourConfinement.isolated_colour` derives the premise for any persistence whose non-singlet
-objects keep their colour field (`ColourField`); Gauss (`fundamental_no_fixed`,
-`conjugate_no_fixed`, `adjoint_no_fixed`) and the floor (`fluxFloor`, from
-`RequirementComplement.colour_requirement`) are in place.
-
-- **Coloured records.** Give each non-singlet catalogue object its record with its `ColourField`
-  (shells, flux links, demand). This is the quark-record item below.
-
 ## Persistence filter
 
-- **Quark records.** Recurrence and Margin for the quark entries (`Catalogue.persistent_subset`;
-  rows are ratios at one scale, `ReadoutScale`; colour records have no owned boundary). The
-  charged leptons are done (FC `RowRecord`).
 - **Neutrino records.** Need a mass interface for neutral records (FC TODO).
 - **Neutral observability.** Check physical observability of neutral modes separately from the
   invisible class (`PMConstants.ProgramClasses.invisible_iff`).
