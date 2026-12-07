@@ -13,6 +13,26 @@
 | E8 -> clock/sectors/costs | Derive the physical sector choice, clock interpretation, events, weights, signs, saturation and normalizations | Existence of these objects in E8 does not prove that the vacuum dynamics selects or uses them. |
 | Geometric index -> electromagnetic response | Compute the normalized infrared electromagnetic response from that same dynamics; re-derive what `Impedance`'s six terms price (an old pillar reading, may be wrong; the vacuum cell does not use it) | Defining a reciprocal index or assuming the Maxwell matching coefficient does not compute the physical coupling. |
 
+## What the six `Impedance` terms price (cross-cutting)
+
+`alpha^-1 = geometricIndex` is used as a full line plus its upkeep (PMHadrons `MesonLines`:
+`alpha^-1 = pi Delta + u`, `u` about `1.947`), by the meson ledgers, and as `alpha`. Each term
+already has a reading somewhere in the tower; none is yet derived from one line's pillars at the
+physical tick. Term map (2026-12-06):
+
+| Term | Value | Existing reading | Status |
+| --- | --- | --- | --- |
+| Capacity `pi Delta` | 135.09 | one line's capacity per refresh (KA `LineCount.line_maximum_in_events`, PMAction `ModeRecord.single_line_iff`) | derived |
+| Map `chi` | 2 | the two boundary-reference coordinates (FC `BoundaryCredits`, `configDim = (D - q) + 2`); sign `+` here, `-` (credit) in the lepton rows | reading |
+| Protocol `-1/(D Delta - sigma)` | -1/167 | one slot's share of the resolution less the embedding | none |
+| Governor `-chi/Delta` | -2/43 | per-slot persistence (PMHadrons `TollGovernor`) | reading |
+| Toll `chi(D Delta - sigma)/(N^3 sigma D Delta)` | 1.2e-5 | the emission weight (PMHadrons `TollGovernor.emissionWeight`) | reading |
+| Margin `1/(L_emb (sigma + 1) Delta^2)` | 2.9e-6 | FC's `margin P` at provision `P = Delta` (`CorrectionsIIMargin.margin_formula`) | shared with FC |
+
+Next: derive each from a line at the physical tick with its references (Map), its slot share
+(Protocol, Governor), its emission boundary (Toll) and its refresh (Margin); or show which term is
+wrong. This decides `alpha`, the meson masses and the hadron upkeep together.
+
 ## Occupancy cost
 
 - Connect admitted configurations to their phase-account footprints and cell ledgers. One event is one radian per refresh; for a record this is now its update phase at the physical tick (`ClockScale.mass_reading_iff`, PMAction `ModeRecord.tick_forced`), so a record's events are its mass. Open: the footprint-to-record bridge for the composite ledgers (Hadrons `Occupancy`, `NucleonBase`: their cell counts as a composite's lines, PMAction `CompositeExecution`). Do not identify classical reversal counts with phase units without a bridge.
