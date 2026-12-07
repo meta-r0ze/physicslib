@@ -26,7 +26,7 @@ provision is `D·Δ` (`Localization.colour_row`), which is the frame grid `R_M =
 
 noncomputable section
 namespace PMFermionConstants.ColourLocalization
-open PMFermionConstants.Localization PersistencePremises.CausalCones
+open PMFermionConstants.Localization PMSubstrate.PersistencePremises.CausalCones
 open PMElementaryParticles.ColourConfinement
 
 /-- A held-cone event as a D4 lattice site: time on the first axis, the cone's two coordinates on
@@ -40,13 +40,15 @@ def Admissible (S : Set Site) : Prop := ∀ n : ℕ, ∃ s ∈ S, supNorm s = n
 def axisLine : Set Site := Set.range fun k : ℕ => fun i : Fin 4 => if i = 3 then (k : ℤ) else 0
 
 theorem supNorm_axis (k : ℕ) : supNorm (fun i : Fin 4 => if i = 3 then (k : ℤ) else 0) = k := by
+  unfold supNorm
   apply le_antisymm
   · apply Finset.sup_le
     intro i _
-    split_ifs <;> simp
+    by_cases h : i = 3 <;> simp [h]
   · have h := Finset.le_sup (f := fun i : Fin 4 => (if i = 3 then (k : ℤ) else 0).natAbs)
-      (Finset.mem_univ 3)
-    simpa using h
+      (Finset.mem_univ (3 : Fin 4))
+    refine le_trans ?_ h
+    simp
 
 theorem axisLine_admissible : Admissible axisLine := fun n => ⟨_, ⟨n, rfl⟩, supNorm_axis n⟩
 
@@ -71,7 +73,7 @@ theorem colour_localization {C : Type*} (shape : Shape) (reg : C → Tier → Fi
     (hcover : ∀ c n (S : Set Site), Admissible S → ∀ e ∈ held shape n, embed e ∈ S → e ∈ reg c n) :
     LocalizationByBoundary shape none (fun _ : C => 0) reg :=
   delocalized_of_unconfined shape (fun _ => 0) reg
-    (fun c n h => absurd (by simp : (0 : Tier) ≤ n) h)
+    (fun _ n h => absurd (by simp : (0 : Tier) ≤ n) h)
     (fun c n _ => hrule c n)
     (fun c n _ => colour_spread shape reg hcover c n)
 
