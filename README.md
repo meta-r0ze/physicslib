@@ -31,7 +31,7 @@ Draft paper write ups of these can be found here which provide a more narrative 
  * [Elementary Particles](src/PMElementaryParticles): Carrier catalogue, labels and generation geometry.
  * [Fermion Constants](src/PMFermionConstants): Fermion-sector partition coefficients: Tier Ladder subsystems.
 
-*Status*: Lean above this line has derivations in place with minor todos, below this line is currently partially done or drafts.
+*Status*: Lean above this line has derivations in place with minor todos or work to support what comes below, below this line is currently partially done or drafts.
 
  * [Elementary Particle Decays](src/PMElementaryParticlesDecay): Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
  * [Flavor](src/PMFlavor): Information transfer (flavor mixing, wall spectra, propagation)
