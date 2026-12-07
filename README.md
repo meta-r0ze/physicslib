@@ -95,7 +95,7 @@ Each module under `src/` has three documents with separate jobs:
 ```text
 README.md           build, layout and import boundary
 OVERVIEW.md         what is checked, with theorem entry points
-TODO.md  what remains open from the paper conversions and roadmap for additions
+TODO.md  what remains open and roadmap for additions
 ```
 
 How a lattice gives continuum results, and when it does not, is explained in
