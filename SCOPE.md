@@ -149,7 +149,8 @@ Three former rows are now narrower or derived. The link's unit hypercharge is a 
 carriers (`CarrierRepresentation.carrierCharges_yukawa` with `carrierCharges_eq_standard`, read as
 hops by `SectorLinks.standard_links`), and the subgroup selection of the packet action is a
 consequence of the reserved axis (`ReferenceAxis.axis_stabilizer` for colour, `bl_unique` for the
-hypercharge direction), leaving only the weak `SU(2)` on the sign pair.
+hypercharge direction). The weak `SU(2)` on the sign pair and the link transport form are now
+derived too (`PMConstants.WeakPair.comm_is_third`, `transport_form`).
 
 Two former rows are fully derived. `PMElementaryParticles.ChannelPlacement.channelE8`
 places the sixteen channels in the aligned internal D4. Its class table and
