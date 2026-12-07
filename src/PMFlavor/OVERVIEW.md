@@ -9,12 +9,17 @@ entry is not yet a physical mode. PMFlavor supplies transport, current and
 mixing identities, conditional selection tests, and comparison readouts.
 It adds no dynamics in this sweep.
 
-Masses are open. They must come from conserved-sector rest phases of the
-PMAction aligned amplitude walk. Its degeneracy audit forces neither a
-sector dependence nor unconditional equality. Common inputs give equal
-spectra conditionally. Key-zero root steps preserve generation; nonzero glue
-steps change it (`FootprintNoGo.generation_preserved_iff`). No rarity or decay
-rate follows from that distinction.
+Masses are PMFermionConstants' Tier Ladder rows (the one mass definition; AGENTS.md, "Where
+things live"); PMFlavor defines none. The charged leptons are records (FC `RowRecord`: the
+electron one line, the muon and tau composites of lines), and the family order is FC's
+`MassHop.ladder_order` (index 1 a point, 0 a line, 2 an area). The PMAction wire
+`diag(s,k,k)(delta + cyc kappa_O)diag(s,1,1)` carries only mixing: its three slots are FC's three
+tiers and its diagonal weights come from FC's rows (`tools/wire_tier_check.py`, PMAction TODO).
+A charged current is a transition between records (PMAction `Execution.TransitionExecution`,
+`CompositeTransition`; Decay `MuonTransition`): the carry lands each product on one branch of its
+record (`MuonTransition.carry_lands_on_a_branch`), weighted by the squared transition operator
+(`handoffWeight`). Key-zero root steps preserve generation; nonzero glue steps change it
+(`FootprintNoGo.generation_preserved_iff`). No rarity or decay rate follows from that distinction.
 
 D = proved mathematics under the displayed hypotheses. P = supplied formula,
 identification or application input. O = missing physical construction.
@@ -75,11 +80,10 @@ The following is conditional bookkeeping only; that mass naming is not adopted.
 Thus equal bare Fin-3 digits cannot identify the two conventions. The phased
 column/basis hypothesis in `balanced_rows_of_reference_pair` is substantive.
 
-No existing theorem fixes first/second/third observed families from the keys.
-A bijection alone does not select names (`coordinate_bijection_does_not_select_names`).
-Reference-label arguments constrain geometry or a supplied matrix. Wall-gap
-order is not an order of physical sector rest phases. The catalogue key
-cells remain O, pending sector energies and current/basis admission.
+The family order comes from FC's rows (`MassHop.ladder_order`), not from the keys: a bijection
+alone does not select names (`coordinate_bijection_does_not_select_names`). Reference-label
+arguments constrain geometry or a supplied matrix. Wall-gap order is not a mass order (masses are
+FC's rows). The catalogue key cells remain O for the current/basis admission (the carry, above).
 
 ## Derived identities and e8p comparison rows
 
@@ -210,7 +214,8 @@ remain in PMAction `KronReduction` and `NodeAmplitude`.
 reading: the down texture-frame angle minus a zero up angle is the literal
 aperture pi/(nu-chi). Under that premise `conditional_ratio` gives the exact
 heavy/light ratio cot(aperture)^2. `msOverMd_bounds` certifies 19.195 to 19.197;
-`Values.msOverMd` is the single export. No mass input enters that enclosure.
+`Values.msOverMd` is the single export. No mass input enters that enclosure. It is a cross-check
+on FC's rows, not a second mass definition: FC's d and u rows are open (FC TODO cites it).
 
 The existing CKM convention sets the SIN entry s12 to pi/14. Treating that same
 number as the angle is an extra premise of this comparison; no existing CKM

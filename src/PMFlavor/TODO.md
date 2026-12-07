@@ -4,19 +4,20 @@
 
 ## Upstream inputs first
 
-- Derive the native charged-current and external readout contract between admitted typed catalogue modes; consume EP identity and FC masses without redefining the generation chart.
+- **The charged current is a transition between records.** The leptons are records (FC `RowRecord`) and a decay is a PMAction `CompositeTransition` (Decay `MuonTransition`): the carry is forced onto one branch of each product's record, weighted by the squared transition operator (`handoffWeight`, `CarrierTransitionOperator.substrateOperator`). So the native charged current is that operator's matrix between records: derive it there, once, for both Decay and Flavor (Decay TODO, "the carry from the transition operator"; PMAction TODO, Admission (b)). The quark records wait on FC's colour rows (ratios at one scale).
+- **The wire carries only mixing.** Its diagonal weights are FC's rows (`tools/wire_tier_check.py`); its slot 0 is a zero mode lifted by FC's tier-0 unit. Cheap test before any Lean: the up- and down-sector wires with FC's colour-row ratios on the diagonal, `V = U_u^dagger U_d`, against the CKM magnitudes; the light slot's lift is the open input.
 
 ## Native charged-current event
 
 - Admit the current between catalogue modes and derive its label-change operator (`FlavourCurrent.charged_in_mass_basis`, `WeakCurrentBridge.modelCurrent_eq_PL`).
-- Derive the wall-record preparation, companion update and directed firing amplitude for the in-cycle word (`InCycleEvent.selected_encode`, `companion_decodes`).
+- Derive the companion update and directed firing amplitude for the in-cycle word (`InCycleEvent.selected_encode`, `companion_decodes`); the record's preparation is derived up to the carry (PMAction `RayPersistence`: one eigenspace per persisting record, PMAction TODO, Admission (a)).
 - Derive the two node-edge amplitudes and their wall dependence; path admittance alone selects no physical matrix entry (`TransferAmplitude`, `VubSeriesPath.vub_is_path`).
 - Derive a complete current readout or unitary completion; a nontrivial raw directed J is not an isometry (`EventTransfer.raw_isometry_iff`, `forward_completion`).
 - Derive or eliminate the aperture and forward-composition inputs (`HalfTurnAperture.aperture_share`, `EventTransfer.forward_corner`).
 
 ## Selection, frames and phases
 
-- Derive the physical sector frames before interpreting J or comparing at U = I (`ReferenceSelection.invariant_cost_tie`, `NativeMassBasis.diagonalizes_link`).
+- Derive the physical sector frames before interpreting J or comparing at U = I (`ReferenceSelection.invariant_cost_tie`, `NativeMassBasis.diagonalizes_link`). The sector energies are FC's rows; what is open is the frame (the record basis the current acts in).
 - Derive a positive required transfer workload and identify the operational price with the native action; balance alone does not fix the amount (`TransferWorkLaw.zero_weight_minimum`, `policyOf_balanced`).
 - Justify reference-cost invariance and uniqueness on the actual clock/reference background, plus the physical PMNS row/column map (the family order is now supplied by PMFermionConstants `MassHop.ladder_order`: index 1 first, 0 second, 2 third; check the mu-tau balance of indices 0 and 2 against it) (`ReferenceFlavour.reference_omitted_pair_balance`; `ExchangeConventions.reference_not_raw_clock_orbit`).
 - Derive a CP flux and its orientation; squared-entry costs tie conjugate branches (`ReferenceFlavour.conjugate_cost_tie`, `LinkFlux.flux_cyclic`).
@@ -31,4 +32,4 @@
 
 ## Radiative flavour change
 
-- Derive μ → eγ suppression from the native current, mixing and loop kernel; [EP labels permit it](../PMElementaryParticles/OVERVIEW.md#label-selection-rules), while `CatalogueSelection.radiative_template` supplies no amplitude or suppression.
+- Derive μ → eγ suppression from the native current, mixing and loop kernel (the muon is a composite of five lines, FC `RowRecord.muonComposite`; its decay shape is `CompositeTransition`); [EP labels permit it](../PMElementaryParticles/OVERVIEW.md#label-selection-rules), while `CatalogueSelection.radiative_template` supplies no amplitude or suppression.
