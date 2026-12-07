@@ -676,7 +676,5 @@ theorem coupling_transport (U : Matrix (Fin 2) (Fin 2) ℂ) (φ : Fin 2 → ℂ)
   unfold coupling
   rw [← Matrix.mul_kronecker_mul, Matrix.one_mul]
   congr 1
-  ext i j
-  simp [Matrix.mul_apply, Matrix.mulVec, dotProduct]
 
 end PMKAutomaton.RecordLabels

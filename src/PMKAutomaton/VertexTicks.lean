@@ -181,7 +181,7 @@ theorem held_refresh (v : Vertex) : heldReading (refreshAct v) = heldReading v :
   have h : (refreshAct v).1.2.1 = Fin.rev v.1.2.1 := rfl
   rw [h, refreshAct_invol]
   generalize v.1.2.1 = a
-  fin_cases a <;> first | rfl | simp
+  fin_cases a <;> rfl
 
 /-- **The keeping filter is the record's valid returns** (`StateIdentity.validReturns`). -/
 theorem valid_returns_eq (r : Vertex) :
