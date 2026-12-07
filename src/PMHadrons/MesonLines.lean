@@ -15,7 +15,7 @@ At the physical tick one line holds at most `pi Delta` (about `135.09`) electron
 | `π⁰` | 264.1 .. 264.2 | 2 (`pion0_lines`) | `χ = 2` |
 | `π⁺` | 273.1 .. 273.2 | 3 (`pionPlus_lines`) | `χ = 2` |
 | `K⁺` | 966 .. 967 | 8 (`kaonPlus_lines`) | `σ + χ = 7` |
-| `p`, `n` | 1836.15, 1838.68 | 14 (`proton_lines`, `neutron_lines`) | `Δ²` cone, 14 lines (`NucleonInterface`) |
+| `p`, `n` | 1836.15, 1838.68 | 14 (`proton_lines`, `neutron_lines`) | `Δ²` cone: 3 part lines + 11 binding lines (`nucleon_binding_lines`) |
 
 **The cell budget is a full line plus its upkeep** (`cellBudget_split`): `α⁻¹ = pi Delta + u` with
 `u = χ − 1/167 − 2/43 + toll + margin` between `1.947` and `1.948` (`upkeep_bounds`). So the meson
@@ -93,5 +93,29 @@ theorem upkeep_bounds : 1.947 < upkeep ∧ upkeep < 1.948 := by
   unfold upkeep PMSubstrate.capacityTerm
   rw [PMSubstrate.geometricIndex_exact, h]
   constructor <;> linarith [Real.pi_pos]
+
+/-- **The nucleon's line count two ways.** Its interface carries the cone's phase `Delta` per tick;
+three part lines leave at most `3 pi` of slack, so the binding needs `ceil((Delta - 3 pi)/pi) = 11`
+lines of its own (`NucleonInterface.nucleon_binding_capacity`): `3 + 11 = 14`, the line count of
+its mass (`proton_lines`). -/
+theorem nucleon_binding_lines :
+    ⌈((PMSubstrate.E8Values.Delta : ℝ) - 3 * Real.pi) / Real.pi⌉₊ = 11 ∧
+      3 + 11 = lines CompositeMasses.proton := by
+  refine ⟨?_, by rw [proton_lines]⟩
+  rw [delta_real]
+  have hp1 := Real.pi_gt_d2
+  have hp2 := Real.pi_lt_d2
+  have hp : 0 < Real.pi := Real.pi_pos
+  apply le_antisymm
+  · apply Nat.ceil_le.mpr
+    rw [div_le_iff₀ hp]
+    push_cast
+    linarith
+  · have h : ((10 : ℕ) : ℝ) < (43 - 3 * Real.pi) / Real.pi := by
+      rw [lt_div_iff₀ hp]
+      push_cast
+      linarith
+    have := Nat.lt_ceil.mpr h
+    omega
 
 end PMHadrons.MesonLines
