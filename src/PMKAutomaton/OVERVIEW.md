@@ -115,6 +115,7 @@ internal carrier factor. The generation key is a third factor.
 | Result | Lean | Scope |
 | --- | --- | --- |
 | Factor construction | `TypedModes.onSites`, `liftInternal`, `clifford_internal_zero`, `mode_card` (192 labels per class chart) | Constructed mode space |
+| Record labels (bridge (b)) | `RecordLabels.record_labels`, `lifted_mode`, `lifted_charge`, `charge_conserved`, `species_conserved`, `electron_label` | A PMAction record lifted as `A ⊗ 1` keeps its phase, carries its label's charge and conserves charge and species |
 | Charge and species conserved | `operator_preserves_charge_and_species`, `controlled_commutes` | Per-type carrier data allowed |
 | Economy zero modes | `zeroMode_charge_and_type`, `charge_table` (u 2/3, d -1/3, nu 0, e -1) | Under `SameIncidence`, `EconomyPerType` |
 | Shared flip | `SharedFlip.not_type_blind`, `arbitrarily_small_counter`; `TypedModes.shared_flip_requires_equal_products` | Shared rates are a premise |

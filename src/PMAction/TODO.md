@@ -6,7 +6,8 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
 
 ## Bridge (b): the bottom-up operator to the top-down record
 
-A record's mass is FC's row (done). Its labels (charge, generation, address) come from the walk.
+A record's mass is FC's row (done). Its labels (charge, generation, address) come from the walk;
+the internal labels (charge, species) are in place (KA `RecordLabels.record_labels`).
 Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are listed in the
 [KA TODO](../PMKAutomaton/TODO.md#bridge-b-the-walks-labels-onto-a-record). Owned here:
 

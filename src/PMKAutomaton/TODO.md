@@ -5,13 +5,19 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
 
 ## Bridge (b): the walk's labels onto a record
 
-- **Carrier/spin/address intertwiner** and its conservation contract
+In place: internal labels (`RecordLabels.record_labels`). A record's update lifted as `A ⊗ 1` turns a
+labelled record by the record's own phase, the label of species `t` gives charge `typeCharge t`, and
+the update conserves charge and species. Open below: the labels that are not internal (spin,
+address/generation, the wall-dependent species before refinement) and which label is occupied.
+
+- **Spin and address intertwiner** and its conservation contract
   (`GenerationIndex.no_unique_root_survivor`, `no_full_survivor`).
 - **Generation-chart intertwiner.** Decide whether `GenerationOrientation.single_crossing_unequal` is
   an actual transport.
 - **Scalar-dependent fermion operator**, its charge covariance and mode intertwiner (`LinkCrossing`
   stops at the common wall space).
-- **`TypedModes`' light operator** to the EP catalogue.
+- **Catalogue entries to labelled records.** Each EP catalogue entry as a record with its internal
+  label (`RecordLabels`); `TypedModes`' light operator to the catalogue.
 - **The operators the records sit in:** the coin (`FixedWalk.fixed_unique`), the reflector
   (`WallRestPhase`), the covariant split (`RestReversal.wall_phase`).
 - **Orientation transport and factor-order law** (`FixedWalk.same_order_masses_can_differ`); for the

@@ -43,6 +43,7 @@ import PMKAutomaton.GenerationIndex
 import PMKAutomaton.FixedWalk
 import PMKAutomaton.SectorCharge
 import PMKAutomaton.TypedModes
+import PMKAutomaton.RecordLabels
 import PMAction.LightSpectrum
 import PMAction.CarrierRatio
 import PMKAutomaton.RestSchedule

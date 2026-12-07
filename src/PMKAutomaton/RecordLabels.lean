@@ -1,0 +1,104 @@
+import PMKAutomaton.TypedModes
+import PMAction.Execution.ModeRecord
+
+/-!
+# Bridge (b): a record carries an internal label
+
+A record's mass is FC's row and its update acts on its own sites (the walls; PMAction
+`Execution.ModeRecord`). The walk's labels sit in a separate factor: `TypedModes` puts a mode in
+`Sites × Generation × InternalCarrier c`, and the internal carrier carries species and charge
+(`species`, `chargeOperator`, `charge_of_type`). A label is a joint eigenvalue of an operator that
+commutes with the record's update. So the bridge for the internal labels is the lift `A ⊗ 1`
+(`TypedModes.liftInternal`):
+
+* `lifted_mode`: the lifted update turns a labelled record by the record's own phase. The labelled
+  record is an eigenmode with the same energy, so its tick, lines and persistence are the record's
+  (`ModeRecord.tick_forced`, `single_line_iff`, `RayPersistence.persists_iff_single_energy`).
+* `lifted_charge`: with an internal basis label of species `t`, the record carries charge
+  `typeCharge t` (`u 2/3`, `d -1/3`, `n 0`, `e -1`; `TypedModes.charge_table`).
+* `charge_conserved`, `species_conserved`: the lifted update commutes with the charge and every
+  species projector (`TypedModes.lift_commutes`), so the label is kept at every tick.
+* `record_labels`: the three together, for a record on an eigenmode.
+
+Which label is occupied is not selected here: the creating transition's carry sets it, with
+conservation at the vertex (EP, joint Q/B/L). Labels that live on the walls (the wall-dependent
+`Q/L/u/d/nu/e` species before refinement; `TypedModes`) and the generation (the address; glue
+steps change it, PMFlavor) are not internal labels and are not covered by this lift.
+-/
+
+noncomputable section
+namespace PMKAutomaton.RecordLabels
+open Matrix PMKAutomaton.TypedModes PMAction PMConstants
+open scoped Kronecker
+
+variable {X : Type} [Fintype X] [DecidableEq X]
+
+/-- **The lifted update turns a labelled record by the record's own phase.** -/
+theorem lifted_mode (c : Fin 3) (H : Matrix X X ℂ) (v : X → ℂ) (E τ : ℝ)
+    (hv : H *ᵥ v = (E : ℂ) • v) (χ : InternalCarrier c → ℂ) :
+    liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) *ᵥ tensor v χ =
+      Complex.exp (((-(E * τ) : ℝ) : ℂ) * Complex.I) • tensor v χ := by
+  unfold liftInternal
+  rw [tensor_action, PMAction.Execution.ModeRecord.modeUpdate_mode H v E τ hv, Matrix.one_mulVec]
+  ext p
+  simp only [tensor, Pi.smul_apply, smul_eq_mul]
+  ring
+
+/-- **A record with a label of species `t` carries charge `typeCharge t`.** -/
+theorem lifted_charge (c : Fin 3) (t : RequirementTable.Ty) (v : X → ℂ) (w : InternalCarrier c)
+    (hw : species c w = t) :
+    ((1 : Matrix X X ℂ) ⊗ₖ chargeOperator c) *ᵥ tensor v (Pi.single w 1) =
+      (typeCharge t : ℂ) • tensor v (Pi.single w 1) := by
+  rw [tensor_action, Matrix.one_mulVec, (basis_properties c t w hw).2]
+  ext p
+  simp only [tensor, Pi.smul_apply, smul_eq_mul]
+  ring
+
+/-- **Charge is conserved by the record's update.** -/
+theorem charge_conserved (c : Fin 3) (H : Matrix X X ℂ) (τ : ℝ) :
+    liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) *
+        ((1 : Matrix X X ℂ) ⊗ₖ chargeOperator c) =
+      ((1 : Matrix X X ℂ) ⊗ₖ chargeOperator c) *
+        liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) :=
+  lift_commutes c _ _
+
+/-- **Species is conserved by the record's update.** -/
+theorem species_conserved (c : Fin 3) (t : RequirementTable.Ty) (H : Matrix X X ℂ) (τ : ℝ) :
+    liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) *
+        ((1 : Matrix X X ℂ) ⊗ₖ typeProjector c t) =
+      ((1 : Matrix X X ℂ) ⊗ₖ typeProjector c t) *
+        liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) :=
+  lift_commutes c _ _
+
+/-- **A record carries an internal label.** A record on an eigenmode `v` of energy `E`, labelled by
+an internal carrier `w` of species `t`: the lifted update turns it by the record's phase, it carries
+charge `typeCharge t`, and the update keeps its charge and species. -/
+theorem record_labels (c : Fin 3) (t : RequirementTable.Ty) (H : Matrix X X ℂ) (v : X → ℂ)
+    (E τ : ℝ) (hv : H *ᵥ v = (E : ℂ) • v) (w : InternalCarrier c) (hw : species c w = t) :
+    liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) *ᵥ tensor v (Pi.single w 1) =
+        Complex.exp (((-(E * τ) : ℝ) : ℂ) * Complex.I) • tensor v (Pi.single w 1) ∧
+      ((1 : Matrix X X ℂ) ⊗ₖ chargeOperator c) *ᵥ tensor v (Pi.single w 1) =
+        (typeCharge t : ℂ) • tensor v (Pi.single w 1) ∧
+      liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) *
+          ((1 : Matrix X X ℂ) ⊗ₖ chargeOperator c) =
+        ((1 : Matrix X X ℂ) ⊗ₖ chargeOperator c) *
+          liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) ∧
+      liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) *
+          ((1 : Matrix X X ℂ) ⊗ₖ typeProjector c t) =
+        ((1 : Matrix X X ℂ) ⊗ₖ typeProjector c t) *
+          liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) :=
+  ⟨lifted_mode c H v E τ hv _, lifted_charge c t v w hw, charge_conserved c H τ,
+    species_conserved c t H τ⟩
+
+/-- **Every right species has a record label** (`TypedModes.type_nonempty`): an electron record
+can carry charge `-1`, a neutrino record `0`. -/
+theorem electron_label (c : Fin 3) (v : X → ℂ) :
+    ∃ w : InternalCarrier c, species c w = .e ∧
+      ((1 : Matrix X X ℂ) ⊗ₖ chargeOperator c) *ᵥ tensor v (Pi.single w 1) =
+        (-1 : ℂ) • tensor v (Pi.single w 1) := by
+  obtain ⟨w, hw⟩ := type_nonempty c .e (Or.inr (Or.inr (Or.inr rfl)))
+  refine ⟨w, hw, ?_⟩
+  rw [lifted_charge c .e v w hw, charge_table.2.2.2]
+  norm_num
+
+end PMKAutomaton.RecordLabels
