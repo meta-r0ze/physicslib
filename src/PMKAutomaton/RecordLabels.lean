@@ -1,5 +1,6 @@
 import PMKAutomaton.TypedModes
 import PMAction.Execution.ModeRecord
+import PMAction.Execution.RestProtocol
 
 /-!
 # Bridge (b): a record carries an internal label
@@ -19,6 +20,11 @@ commutes with the record's update. So the bridge for the internal labels is the 
 * `charge_conserved`, `species_conserved`: the lifted update commutes with the charge and every
   species projector (`TypedModes.lift_commutes`), so the label is kept at every tick.
 * `record_labels`: the three together, for a record on an eigenmode.
+* `rest_record_labels`: the record at rest (`RestProtocol.restMode`, on the same eight-component
+  `Sites` as `TypedModes`) placed in the typed-mode space `Mode c` with a generation label `g` and an
+  internal label `w`: one tick returns it to itself up to its phase, so both labels are kept, and it
+  carries charge `typeCharge t`. A labelled record returns to itself every tick, so every label it
+  carries is kept, internal or not.
 
 Which label is occupied is not selected here: the creating transition's carry sets it, with
 conservation at the vertex (EP, joint Q/B/L). Labels that live on the walls (the wall-dependent
@@ -100,5 +106,31 @@ theorem electron_label (c : Fin 3) (v : X → ℂ) :
   refine ⟨w, hw, ?_⟩
   rw [lifted_charge c .e v w hw, charge_table.2.2.2]
   norm_num
+
+/-- **The record at rest in the typed-mode space.** `restMode d` on `Sites`, generation `g`,
+internal carrier `w` of species `t`: an eigenmode of the lifted rest Hamiltonian
+(`ReferenceDetuning.Hw d 0 ⊗ 1` on `Sites × Generation`, `⊗ 1` on the internal factor) with the
+record's energy, so it returns to itself up to its phase every tick and keeps both labels; its
+charge is `typeCharge t`. -/
+theorem rest_record_labels (c : Fin 3) (t : RequirementTable.Ty) (d τ : ℝ) (g : PMSubstrate.Generation)
+    (w : InternalCarrier c) (hw : species c w = t) :
+    liftInternal c (PMAction.Execution.ModeRecord.modeUpdate
+        (ReferenceDetuning.Hw d 0 ⊗ₖ (1 : Matrix PMSubstrate.Generation PMSubstrate.Generation ℂ)) τ) *ᵥ
+        tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) =
+      Complex.exp (((-(PMAction.Execution.RestProtocol.restEnergy d * τ) : ℝ) : ℂ) * Complex.I) •
+        tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) ∧
+    ((1 : Matrix External External ℂ) ⊗ₖ chargeOperator c) *ᵥ
+        tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) =
+      (typeCharge t : ℂ) •
+        tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) := by
+  have hv : (ReferenceDetuning.Hw d 0 ⊗ₖ (1 : Matrix PMSubstrate.Generation PMSubstrate.Generation ℂ)) *ᵥ
+      tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1) =
+      ((PMAction.Execution.RestProtocol.restEnergy d : ℝ) : ℂ) •
+        tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1) := by
+    rw [tensor_action, PMAction.Execution.RestProtocol.rest_mode, Matrix.one_mulVec]
+    ext p
+    simp only [tensor, Pi.smul_apply, smul_eq_mul]
+    ring
+  exact ⟨lifted_mode c _ _ _ τ hv _, lifted_charge c t _ w hw⟩
 
 end PMKAutomaton.RecordLabels
