@@ -1,6 +1,7 @@
 import PMHadrons.CompositeMasses
 import PMHadrons.MesonMasses
 import PMFermionConstants.RowRecord
+import PMAction.Execution.DefectPrice
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
@@ -24,8 +25,10 @@ carried by the binding. Where the overhead is positive (`π⁺`, `K⁺`) the lin
 paid from cells of the binding's own (as the nucleon's is, `NucleonInterface`), one line more than
 the ledger's cells; for `π⁰` the residual `−σχ` makes it negative and two lines are not full.
 Leptons differ: their bindings fit their lines' slack (FC `RowRecord.muon_binding_holds`,
-`tau_binding_holds`). Reading: one ledger cell is one minimal defect, whose cost per cycle is
-PMSubstrate's derived `Z_geo` (Capacity the saturated causal boundary `pi Delta`, a full line).
+`tau_binding_holds`). One ledger cell is one minimal defect (`cell_is_minimal_defect`): its Capacity
+is one line's largest booking per cycle and its upkeep the defect's other five terms. The charged
+mesons are composites of full lines with one binding line of their own (`pionPlus_binding_holds`,
+`kaonPlus_binding_holds`).
 -/
 
 noncomputable section
@@ -92,6 +95,105 @@ theorem upkeep_bounds : 1.947 < upkeep ∧ upkeep < 1.948 := by
   unfold upkeep PMSubstrate.capacityTerm
   rw [PMSubstrate.geometricIndex_exact, h]
   constructor <;> linarith [Real.pi_pos]
+
+/-- **One cell is one minimal defect.** A ledger cell's budget `α⁻¹` is the defect's six terms
+(`PMSubstrate.impedance`): its Capacity `capacityTerm baseline = pi Delta` is one line's largest
+booking per cycle (PMAction `DefectPrice.line_capacity`, which also equals the Barbier maximum,
+`DefectPrice.capacity_two_ways`), and its upkeep is the defect's other five terms (Map `chi`,
+Protocol, Governor, Toll, Margin). -/
+theorem cell_is_minimal_defect :
+    PMSubstrate.geometricIndex = PMSubstrate.capacityTerm PMSubstrate.baseline + upkeep ∧
+    upkeep = PMSubstrate.mapTerm PMSubstrate.baseline + PMSubstrate.protocolTerm PMSubstrate.baseline +
+      PMSubstrate.governorTerm PMSubstrate.baseline + PMSubstrate.tollTerm PMSubstrate.baseline +
+      PMSubstrate.marginTerm PMSubstrate.baseline ∧
+    IsGreatest {m : ℝ | ∃ E, 0 ≤ E ∧
+        E * PMSubstrate.ClockScale.recordTick.electronUnits ≤ Real.pi ∧
+        m = PMAction.Execution.DefectPrice.lineEvents E}
+      (PMSubstrate.capacityTerm PMSubstrate.baseline) := by
+  refine ⟨by unfold upkeep; ring, ?_, PMAction.Execution.DefectPrice.line_capacity⟩
+  unfold upkeep PMSubstrate.geometricIndex PMSubstrate.impedance
+  ring
+
+/-! ## Mesons as composites of full lines
+
+A charged meson's ledger cells are full lines (`cellBudget_split`); its overhead per tick is the rest
+of its mass over `Delta`. With its cells' lines full there is no slack, so the binding pays the
+overhead from one line of its own (`pi` per tick): `π⁺` is 2 + 1 lines, `K⁺` 7 + 1, as `lines` gives
+(`pionPlus_lines`, `kaonPlus_lines`). The nucleon is 3 + 11 (`nucleon_binding_lines`). `π⁰` differs:
+its residual `-sigma chi` leaves its two lines not full, so its binding fits their slack, as the
+leptons' do. -/
+
+/-- `π⁺`'s overhead per tick: its mass less two full lines, over `Delta`. -/
+def pionPlusOverhead : ℝ :=
+  (MesonMasses.pionPlus - 2 * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ))) /
+    (PMSubstrate.E8Values.Delta : ℝ)
+
+theorem pionPlusOverhead_nonneg : 0 ≤ pionPlusOverhead := by
+  unfold pionPlusOverhead
+  rw [delta_real]
+  have h := MesonMasses.pionPlus_value
+  have hp := Real.pi_lt_d2
+  refine div_nonneg ?_ (by norm_num)
+  linarith [h.1]
+
+theorem pionPlusOverhead_le : pionPlusOverhead ≤ Real.pi := by
+  unfold pionPlusOverhead
+  rw [delta_real, div_le_iff₀ (by norm_num)]
+  have h := MesonMasses.pionPlus_value
+  have hp := Real.pi_gt_d2
+  linarith [h.2]
+
+/-- `K⁺`'s overhead per tick: its mass less seven full lines, over `Delta`. -/
+def kaonPlusOverhead : ℝ :=
+  (CompositeMasses.kaonPlus - 7 * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ))) /
+    (PMSubstrate.E8Values.Delta : ℝ)
+
+theorem kaonPlusOverhead_nonneg : 0 ≤ kaonPlusOverhead := by
+  unfold kaonPlusOverhead
+  rw [delta_real]
+  have h := CompositeMasses.kaonPlus_value
+  have hp := Real.pi_lt_d2
+  refine div_nonneg ?_ (by norm_num)
+  linarith [h.1]
+
+theorem kaonPlusOverhead_le : kaonPlusOverhead ≤ Real.pi := by
+  unfold kaonPlusOverhead
+  rw [delta_real, div_le_iff₀ (by norm_num)]
+  have h := CompositeMasses.kaonPlus_value
+  have hp := Real.pi_gt_d2
+  linarith [h.2]
+
+open PMAction.Execution PMAction.Execution.MovingRecord in
+/-- **`π⁺` as a composite:** two full lines and one binding line of its own. -/
+theorem pionPlus_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
+    (q : Fin 2 → LightParams) (b : Q)
+    (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
+    (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ Real.pi * (PMSubstrate.E8Values.Delta : ℝ)) :
+    let c := linesComposite (n := 1) q b w pionPlusOverhead pionPlusOverhead_nonneg Real.pi
+    (∀ i, (c.part i).Persists) ∧
+      PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent c.binding ∧
+      c.interface.overhead ≤ c.interface.capacity + c.slack ∧
+      PersistenceMechanics.ImpedanceMatching.Admissible c.interface.incident c.interface.reserve
+        c.interface.source c.interface.load :=
+  lines_binding_holds q b w _ pionPlusOverhead_nonneg Real.pi Real.pi le_rfl hb hq
+    (by rw [sub_self, mul_zero, add_zero]; exact pionPlusOverhead_le)
+
+open PMAction.Execution PMAction.Execution.MovingRecord in
+/-- **`K⁺` as a composite:** seven full lines and one binding line of its own. -/
+theorem kaonPlus_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
+    (q : Fin 7 → LightParams) (b : Q)
+    (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
+    (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ Real.pi * (PMSubstrate.E8Values.Delta : ℝ)) :
+    let c := linesComposite (n := 6) q b w kaonPlusOverhead kaonPlusOverhead_nonneg Real.pi
+    (∀ i, (c.part i).Persists) ∧
+      PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent c.binding ∧
+      c.interface.overhead ≤ c.interface.capacity + c.slack ∧
+      PersistenceMechanics.ImpedanceMatching.Admissible c.interface.incident c.interface.reserve
+        c.interface.source c.interface.load :=
+  lines_binding_holds q b w _ kaonPlusOverhead_nonneg Real.pi Real.pi le_rfl hb hq
+    (by rw [sub_self, mul_zero, add_zero]; exact kaonPlusOverhead_le)
 
 /-- **The nucleon's line count two ways.** Its interface carries the cone's phase `Delta` per tick;
 three part lines leave at most `3 pi` of slack, so the binding needs `ceil((Delta - 3 pi)/pi) = 11`

@@ -47,11 +47,13 @@ Its two orientation streams are coupled by the marker's reflection
 `BoundaryInterface.streams_price`); without it every port returns (`no_marker_returns`). So the
 binding is coherent exactly through that coupling, and its price is the row's Protocol term
 `-pi chi`. Reading: the binding of a boundary-coupled row is its owned boundary's coupling (PM-5
-Protocol 1).
+Protocol 1). The tau has no closing branch, so no holonomy; its binding is its return coordination
+(`tau_return_binding`, `PersistenceMechanics.ReturnCoordination.ReturnBinding`), whose saving is its
+row's `-D`.
 
 **The reference credit `-chi`** (`BoundaryCredits.credit_is_parent_metadata`): Reversible Encoding.
 The lines' configuration is a reference value plus differences; the two boundary references are held
-by the vacuum parent, so the muon keeps only differences and is credited `2 = chi`. Open: the tau.
+by the vacuum parent, so the muon keeps only differences and is credited `2 = chi`.
 -/
 
 noncomputable section
@@ -278,10 +280,11 @@ overhead per tick is the row's two tolls and margin over `Delta` (`tauBinding`),
 decays: whether it persists is its whole's question (`tau_persists_iff`). -/
 
 /-- A row composite: `n + 1` lines at the physical tick, a binding, a whole, and an interface with
-overhead `ov`, no cells of its own and no incident flux. -/
+overhead `ov`, own capacity `cap` per tick (the binding's own lines; `0` for the leptons) and no
+incident flux. -/
 def linesComposite {Q : Type*} {n : ℕ} (q : Fin (n + 1) → LightParams) (b : Q)
     (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol) (ov : ℝ)
-    (hov : 0 ≤ ov) :
+    (hov : 0 ≤ ov) (cap : ℝ) :
     CompositeExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol Q (n + 1) (Fin (n + 1)) where
   part i := (q i).record ClockScale.recordTick.electronUnits ClockScale.recordTick.positive
   binding := b
@@ -289,7 +292,7 @@ def linesComposite {Q : Type*} {n : ℕ} (q : Fin (n + 1) → LightParams) (b : 
   interface :=
     { overhead := ov
       overhead_nonneg := hov
-      capacity := 0
+      capacity := cap
       label := id
       ref := 0
       incident := 0
@@ -297,40 +300,40 @@ def linesComposite {Q : Type*} {n : ℕ} (q : Fin (n + 1) → LightParams) (b : 
       source := 1
       load := 1 }
 
-/-- **A row composite's lines, binding and interface hold with no cells of its own** when every
-line is within `beta <= pi` per tick and the overhead fits the slack `(n + 1)(pi - beta)`. -/
+/-- **A row composite's lines, binding and interface hold** when every line is within `beta <= pi`
+per tick and the overhead fits the own capacity plus the slack `(n + 1)(pi - beta)`. -/
 theorem lines_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
     {n : ℕ} (q : Fin (n + 1) → LightParams) (b : Q)
     (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol) (ov : ℝ)
-    (hov : 0 ≤ ov) (β : ℝ) (hβ : β ≤ Real.pi)
+    (hov : 0 ≤ ov) (cap : ℝ) (β : ℝ) (hβ : β ≤ Real.pi)
     (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ β * (E8Values.Delta : ℝ))
-    (hfit : ov ≤ ((n : ℝ) + 1) * (Real.pi - β)) :
-    (∀ i, ((linesComposite q b w ov hov).part i).Persists) ∧
+    (hfit : ov ≤ cap + ((n : ℝ) + 1) * (Real.pi - β)) :
+    (∀ i, ((linesComposite q b w ov hov cap).part i).Persists) ∧
       PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent
-        (linesComposite q b w ov hov).binding ∧
-      (linesComposite q b w ov hov).interface.overhead ≤
-        (linesComposite q b w ov hov).interface.capacity + (linesComposite q b w ov hov).slack ∧
+        (linesComposite q b w ov hov cap).binding ∧
+      (linesComposite q b w ov hov cap).interface.overhead ≤
+        (linesComposite q b w ov hov cap).interface.capacity + (linesComposite q b w ov hov cap).slack ∧
       PersistenceMechanics.ImpedanceMatching.Admissible
-        (linesComposite q b w ov hov).interface.incident
-        (linesComposite q b w ov hov).interface.reserve
-        (linesComposite q b w ov hov).interface.source
-        (linesComposite q b w ov hov).interface.load := by
+        (linesComposite q b w ov hov cap).interface.incident
+        (linesComposite q b w ov hov cap).interface.reserve
+        (linesComposite q b w ov hov cap).interface.source
+        (linesComposite q b w ov hov cap).interface.load := by
   have hD : (0 : ℝ) < (E8Values.Delta : ℝ) := by rw [E8Values.Delta_eq]; norm_num
   have hphase : ∀ i, lightEnergy (q i).ε (q i).m * ClockScale.recordTick.electronUnits ≤ β := by
     intro i
     show lightEnergy (q i).ε (q i).m * (1 / (E8Values.Delta : ℝ)) ≤ β
     rw [mul_one_div, div_le_iff₀ hD]
     exact hq i
-  have hpart : ∀ i, ((linesComposite q b w ov hov).part i).Persists := fun i =>
+  have hpart : ∀ i, ((linesComposite q b w ov hov cap).part i).Persists := fun i =>
     PMAction.Execution.RestExecution.restExecution_persists _
       (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _
       (le_trans (hphase i) hβ)
-  have hslack : ((n : ℝ) + 1) * (Real.pi - β) ≤ (linesComposite q b w ov hov).slack := by
+  have hslack : ((n : ℝ) + 1) * (Real.pi - β) ≤ (linesComposite q b w ov hov cap).slack := by
     unfold CompositeExecution.slack
     have hterm : ∀ i : Fin (n + 1), Real.pi - β ≤
-        ((linesComposite q b w ov hov).part i).model.intake -
-          ((linesComposite q b w ov hov).part i).model.demand := by
+        ((linesComposite q b w ov hov cap).part i).model.intake -
+          ((linesComposite q b w ov hov cap).part i).model.demand := by
       intro i
       show Real.pi - β ≤
         Real.pi - lightEnergy (q i).ε (q i).m * ClockScale.recordTick.electronUnits
@@ -340,7 +343,7 @@ theorem lines_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.Pr
             Nat.cast_one]
       _ ≤ _ := Finset.sum_le_sum fun i _ => hterm i
   refine ⟨hpart, hb, ?_, ?_⟩
-  · show ov ≤ 0 + _
+  · show ov ≤ cap + _
     linarith
   · show PersistenceMechanics.ImpedanceMatching.reflected 0 1 1 ≤ 0
     unfold PersistenceMechanics.ImpedanceMatching.reflected
@@ -386,14 +389,46 @@ theorem tau_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.Prot
     (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
     (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ 3.14 * (E8Values.Delta : ℝ)) :
-    let c := linesComposite (n := 25) q b w tauBinding tauBinding_nonneg
+    let c := linesComposite (n := 25) q b w tauBinding tauBinding_nonneg 0
     (∀ i, (c.part i).Persists) ∧
       PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent c.binding ∧
       c.interface.overhead ≤ c.interface.capacity + c.slack ∧
       PersistenceMechanics.ImpedanceMatching.Admissible c.interface.incident c.interface.reserve
         c.interface.source c.interface.load :=
-  lines_binding_holds q b w tauBinding tauBinding_nonneg 3.14 Real.pi_gt_d2.le hb hq
+  lines_binding_holds q b w tauBinding tauBinding_nonneg 0 3.14 Real.pi_gt_d2.le hb hq
     (by have := tauBinding_lt; have := Real.pi_gt_d6; push_cast; linarith)
+
+/-- **The tau's binding is its return coordination.** On the lattice some kept tau packet has
+branches that all return exactly at the refresh (`MassHop.loop_within_refresh`): coordinating them
+is a coherent `ReturnBinding`, which saves every return (`ReturnBinding.saves_all`). Its saving is
+the row's Protocol term `-D` (`MassHop.third_return_coordination`). Reading: the binding of a row
+with no closing branch is its return coordination (PM-1 Protocol). -/
+theorem tau_return_binding :
+    ∃ b : PersistenceMechanics.ReturnCoordination.ReturnBinding, b.refresh = 43 ∧ b.Coherent := by
+  have h : ∃ p ∈ MassHop.packets 2 (MassHop.leptonL 1), MassHop.hopsFrom 2 1 p ≠ [] ∧
+      ∀ r ∈ MassHop.hopsFrom 2 1 p, MassHop.bestReturn 2 p r = 43 := by
+    decide +kernel
+  obtain ⟨p, -, hne, hall⟩ := h
+  refine ⟨⟨(MassHop.hopsFrom 2 1 p).map (MassHop.bestReturn 2 p), 43⟩, rfl, ?_, ?_⟩
+  · simpa using hne
+  · intro r hr
+    obtain ⟨x, hx, rfl⟩ := List.mem_map.1 hr
+    exact hall x hx
+
+/-- **The tau's lines, binding and interface hold** with its return binding; no coherence is
+assumed. -/
+theorem tau_return_binding_holds (q : Fin 26 → LightParams)
+    (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ 3.14 * (E8Values.Delta : ℝ)) :
+    ∃ b : PersistenceMechanics.ReturnCoordination.ReturnBinding,
+      let c := linesComposite (n := 25) q b w tauBinding tauBinding_nonneg 0
+      (∀ i, (c.part i).Persists) ∧
+        PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent c.binding ∧
+        c.interface.overhead ≤ c.interface.capacity + c.slack ∧
+        PersistenceMechanics.ImpedanceMatching.Admissible c.interface.incident c.interface.reserve
+          c.interface.source c.interface.load := by
+  obtain ⟨b, -, hb⟩ := tau_return_binding
+  exact ⟨b, tau_binding_holds q b w hb hq⟩
 
 /-- The tau composite persists exactly when its whole does. -/
 theorem tau_persists_iff {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
@@ -401,7 +436,7 @@ theorem tau_persists_iff {Q : Type*} [PersistenceMechanics.PillarNecessity.Proto
     (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
     (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ 3.14 * (E8Values.Delta : ℝ)) :
-    (linesComposite (n := 25) q b w tauBinding tauBinding_nonneg).Persists ↔ w.Persists := by
+    (linesComposite (n := 25) q b w tauBinding tauBinding_nonneg 0).Persists ↔ w.Persists := by
   obtain ⟨h1, h2, h3, h4⟩ := tau_binding_holds q b w hb hq
   exact ⟨fun hp => hp.2.2.2.2, fun hw => ⟨h1, h2, h3, h4, hw⟩⟩
 

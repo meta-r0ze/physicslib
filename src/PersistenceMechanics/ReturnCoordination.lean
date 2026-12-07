@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import PersistenceMechanics.PillarNecessity
 
 /-!
 # Coordinating carried returns at the refresh
@@ -16,6 +17,10 @@ pays. What remains is one event per distinct return tick other than `T` (`newEve
   when it is available.
 
 Generic accounting: which branches exist and when they return are inputs.
+
+`ReturnBinding`: return coordination as a Protocol reading. It is present when there are returns
+to coordinate and coherent when every return lands on the refresh (so no event remains,
+`no_new_events_iff`). A composite whose lines carry returns can be bound this way.
 -/
 namespace PersistenceMechanics.ReturnCoordination
 open Finset
@@ -53,5 +58,27 @@ theorem fewest_events (h : ∀ x ∈ l, x = T) (l' : List ℕ) :
     (newEvents l T).card ≤ (newEvents l' T).card := by
   rw [(no_new_events_iff l T).2 h, card_empty]
   exact Nat.zero_le _
+
+/-- Return coordination as a Protocol reading. -/
+structure ReturnBinding where
+  returns : List ℕ
+  refresh : ℕ
+
+/-- Coherent: there are returns and every one lands on the refresh. -/
+def ReturnBinding.Coherent (b : ReturnBinding) : Prop :=
+  b.returns ≠ [] ∧ ∀ x ∈ b.returns, x = b.refresh
+
+/-- Present: there are returns to coordinate. -/
+def ReturnBinding.Present (b : ReturnBinding) : Prop := b.returns ≠ []
+
+instance : PillarNecessity.ProtocolReading ReturnBinding where
+  Coherent := ReturnBinding.Coherent
+  Present := ReturnBinding.Present
+  necessary _ h := h.1
+
+/-- A coherent return binding leaves no event and saves every return. -/
+theorem ReturnBinding.saves_all (b : ReturnBinding) (h : b.Coherent) :
+    newEvents b.returns b.refresh = ∅ ∧ saving b.returns b.refresh = b.returns.length :=
+  ⟨(no_new_events_iff _ _).2 h.2, saving_all_at_refresh _ _ h.2⟩
 
 end PersistenceMechanics.ReturnCoordination

@@ -5,30 +5,18 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 ## Connect to the rest of the tower (first)
 
-- **The cell budget.** The meson ledgers (`MesonMasses`, `CompositeMasses`) price `n` cells at
-  `α⁻¹` each, reading the six-term `PMSubstrate.Impedance` as one cell's six-pillar budget
-  (`cellBudget_pillars`): one cell is one minimal defect (PMSubstrate's derivation of `Z_geo`).
-  Derive that identification and the residuals, or re-derive the
-  meson masses on the footing the nucleon, muon and tau now use: a composite of lines at the
-  physical tick (PMAction `Execution.CompositeExecution`; one line holds at most `pi Delta`, about
-  135 electron masses, `ModeRecord.single_line_iff`). Cheap test done (`MesonLines`): `α⁻¹ = pi Delta
-  + u` with upkeep `u` about `1.947` (`cellBudget_split`, `upkeep_bounds`), so a ledger cell reads as
-  one full line plus its upkeep; lines `π⁰` 2, `π⁺` 3, `K⁺` 8, `p`/`n` 14 (`*_lines`). The charged
-  mesons need one line more than their ledger cells: their overhead `n u + residual` is paid from
-  the binding's own cells, as the nucleon's is; leptons' bindings fit their slack. The upkeep's terms
-  are the other five of PMSubstrate's derived `Z_geo` (Map `chi` closures, Protocol `-1/167`,
-  Governor `-chi/Delta`, Toll, Margin; PMSubstrate OVERVIEW, "Six terms"). Open: derive "one cell is
-  one minimal defect" and the residuals, and build the composites. The sign of `chi`: the defect
-  pays `+chi` closures; the lepton rows carry `-chi`, the credit of an owned boundary whose
-  references are shared with the vacuum (FC `BoundaryCredits`). Margin is shared: FC's
-  `margin P = Delta marginTerm / P` at `P = Delta` is the defect's (`CorrectionsIIMargin.margin_formula`).
+- **The cell budget's residuals.** One cell is one minimal defect (`MesonLines.cell_is_minimal_defect`:
+  Capacity one line's largest booking per cycle, upkeep the defect's other five terms). The meson
+  ledgers' residuals (`MesonMasses`, `CompositeMasses`) are not yet derived from the composite: derive
+  each residual as part of its binding's overhead.
 - **The quark rows.** FC's colour rows (`RowTemplate.row_s`, `row_c`, `row_b`; ratios at one scale,
   `ReadoutScale`) are not used here: the hadron ledgers count quarks as `η` and integers. Reconcile
   the two (the light quarks are FC TODO, d and u).
-- **Composite instances.** The nucleon is a `CompositeExecution` (`NucleonInterface`) with its
-  whole as an input. Build the pion and kaon the same way (parts, binding, overhead from their own
-  update, labels, a record of the whole), and state the nucleon's whole (the proton's persists, the
-  neutron's is viable only until its handoff).
+- **Composite instances.** In place: the nucleon (`NucleonInterface`), `π⁺` and `K⁺`
+  (`MesonLines.pionPlus_binding_holds`, `kaonPlus_binding_holds`: full lines plus one binding line).
+  Open: `π⁰` (its lines are not full; its binding fits their slack), the mesons' binding Protocol and
+  labels, and the nucleon's whole (the proton's persists, the neutron's is viable only until its
+  handoff).
 
 ## Occupancy counts
 

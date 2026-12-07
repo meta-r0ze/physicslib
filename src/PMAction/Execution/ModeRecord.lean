@@ -275,4 +275,18 @@ theorem flag_branch_symm (x : ℝ) :
       Complex.normSq (1 - Complex.exp (((-(-x) : ℝ) : ℂ) * Complex.I)) := by
   rw [flag_eq_sin_sq, flag_eq_sin_sq, neg_div, Real.sin_neg, neg_sq]
 
+/-- **A composite's booking**: its lines' record bookings plus its interface overhead over `T`
+ticks. Costs add as expected counts (`PersistenceMechanics.EventCount.expected_count_linear`). -/
+def compositeBooking {n : ℕ} (H : Fin n → Matrix ι ι ℂ) (v : Fin n → ι → ℂ) (E : Fin n → ℝ)
+    (τ : ℝ) (T : ℕ) (toll overhead : ℝ) : ℝ :=
+  ∑ i, recordBooking (H i) (v i) (E i) τ T toll + T * overhead
+
+/-- The composite books `toll · T` times its lines' flags, plus `T` times its overhead. -/
+theorem compositeBooking_eq {n : ℕ} (H : Fin n → Matrix ι ι ℂ) (v : Fin n → ι → ℂ)
+    (E : Fin n → ℝ) (τ : ℝ) (T : ℕ) (toll overhead : ℝ) :
+    compositeBooking H v E τ T toll overhead =
+      toll * T * ∑ i, CommonResponse.stateFlag (modeUpdate (H i) τ) (v i) + T * overhead := by
+  unfold compositeBooking
+  simp only [recordBooking_eq, Finset.mul_sum]
+
 end PMAction.Execution.ModeRecord

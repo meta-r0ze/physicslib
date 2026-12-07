@@ -31,18 +31,17 @@ Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are list
 
 ## Composites
 
-Line additivity, which the muon and tau composites need, is in the KA TODO (`LineCount`, `hadd`).
+Line additivity, which the composites need, is in the KA TODO (`LineCount`, `hadd`). In place:
+the muon and tau with their bindings and credits (FC `RowRecord`), `π⁺` and `K⁺` as full lines plus
+one binding line (Hadrons `MesonLines`), one cell as one minimal defect
+(`MesonLines.cell_is_minimal_defect`), the booking (`ModeRecord.compositeBooking_eq`).
 
-
-- **The tau composite.** At least 26 lines: the muon's lines plus two `Delta^2` coordinates of
-  fourteen lines each (FC `RowRecord.tau_binding_holds` has the binding).
-- **A composite's booking.** Its lines' Tolls plus the interface's (`ModeRecord.recordBooking_toll`
-  is the one-record case).
 - **The whole's record from the joint update.** The surviving candidate is the parent's survival
   amplitude (the part of the joint state not yet handed off; hazard Decay `MuonDecay.tickCost`). Derive it
   from the joint update of the lines and the open channel.
-- **Interface instances.** Hadrons cones and meson budgets, Atoms `System`: each owes its overhead,
-  labels and transfer law from its own update. For colour, the overhead's bound is `AreaLawInput`.
+- **Remaining instances.** `π⁰` (two lines not full: its binding fits their slack), the nucleon's
+  whole, Atoms `System`. Each owes its overhead, labels and transfer law from its own update. For
+  colour, the overhead's bound is `AreaLawInput`.
 
 ## Minor
 
