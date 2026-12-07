@@ -1,4 +1,5 @@
 import PMFermionConstants.CorrectionsIILedger
+import PersistenceMechanics.ReversibleEncoding
 
 /-!
 # Shared boundary-reference coordinates, not Euler-support labels
@@ -100,6 +101,22 @@ theorem shared_credit {attach : Reference → Coordinate} {required : ℕ → Fi
  · intro n hn
    rw [(shared_requirements h).2 n hn,h.parent_all]
    norm_num [credit,referenceCost,Localization.unitEventCost]
+
+/-- **The reference credit is Reversible Encoding metadata held by the parent.** A record's
+configuration is its reference value plus the differences from it (`relational_injective`); the
+differences alone do not determine it (`differences_without_reference_not_injective`), so the
+reference data must be held somewhere. An owned boundary requires both references from tier one
+(`shared_requirements`) and the vacuum parent holds both (`parent_all`): the record keeps only
+differences and is credited one unit per reference the parent holds, `2` (`= chi` on the sphere). -/
+theorem credit_is_parent_metadata {attach : Reference → Coordinate} {required : ℕ → Finset Reference}
+ {parent : Finset Reference} (h : BoundaryReferenceShared true attach required parent)
+ {G : Type*} [AddGroup G] [Nontrivial G] (o : Fin 5) {n : ℕ} (hn : 1 ≤ n) :
+ Function.Injective (ReversibleEncoding.relational (G := G) o) ∧
+ ¬ Function.Injective (fun x : Fin 5 → G => fun i : {i : Fin 5 // i ≠ o} => x i - x o) ∧
+ required n ∩ parent = univ ∧ credit (required n) parent = 2 := by
+ refine ⟨ReversibleEncoding.relational_injective o,
+   ReversibleEncoding.differences_without_reference_not_injective o, ?_, (shared_credit h).2 n hn⟩
+ rw [(shared_requirements h).2 n hn, h.parent_all, inter_self]
 
 /-- **The credit does not depend on which configuration coordinates carry the
 references.** Any two admitted attachments give the same credit at every tier, so the

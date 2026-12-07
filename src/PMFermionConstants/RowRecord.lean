@@ -47,7 +47,11 @@ Its two orientation streams are coupled by the marker's reflection
 `BoundaryInterface.streams_price`); without it every port returns (`no_marker_returns`). So the
 binding is coherent exactly through that coupling, and its price is the row's Protocol term
 `-pi chi`. Reading: the binding of a boundary-coupled row is its owned boundary's coupling (PM-5
-Protocol 1). Open: the reference credit `-chi` as a Reversible Encoding term; the tau.
+Protocol 1).
+
+**The reference credit `-chi`** (`BoundaryCredits.credit_is_parent_metadata`): Reversible Encoding.
+The lines' configuration is a reference value plus differences; the two boundary references are held
+by the vacuum parent, so the muon keeps only differences and is credited `2 = chi`. Open: the tau.
 -/
 
 noncomputable section
