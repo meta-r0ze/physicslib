@@ -16,7 +16,12 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   mesons need one line more than their ledger cells: their overhead `n u + residual` is paid from
   the binding's own cells, as the nucleon's is; leptons' bindings fit their slack. Open: derive the
   upkeep terms from a line's own pillars (this is the `Impedance` question, PMSubstrate TODO) and
-  build the composites.
+  build the composites. Hint (cheap check, 2026-12-06): the upkeep's Map term is `+chi` (`u = chi -
+  1/167 - 2/43 + toll + margin`), while the lepton rows carry `-chi` (FC `RowTemplate`: the
+  reference credit of an owned boundary, its two references shared with the vacuum parent,
+  `BoundaryCredits`). A colour record has no owned boundary (FC TODO), so it pays its references
+  itself: the sign of `chi` is the owned-boundary distinction. Test it term by term: the lepton
+  toll and margin against the upkeep's (`tollTerm`, `marginTerm`, `CorrectionsIIMargin.margin`).
 - **The quark rows.** FC's colour rows (`RowTemplate.row_s`, `row_c`, `row_b`; ratios at one scale,
   `ReadoutScale`) are not used here: the hadron ledgers count quarks as `η` and integers. Reconcile
   the two (the light quarks are FC TODO, d and u).
