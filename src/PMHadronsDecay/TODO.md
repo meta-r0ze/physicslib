@@ -12,7 +12,7 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 - **The W.** The W propagator and the short-distance running (`ShortDistanceRunning`) use the W
   mass; the canonical relation is PMConstants `WZOnShell` (`mW` at `Delta r`; the tree value is
   `Delta r = 0`). `ShortDistanceRunning.mZ` is the tree `mZ` (89.57 against the on-shell 91.19):
-  its log moves by about `0.018`, so `R` by a few `1e-5`, the same size as the `7e-5` agreement
+  its log moves by about `0.018`, so `R` by about `8e-5`, the same size as the `7e-5` agreement
   with `sharedFactor`; recheck once `Delta r` is E8.
 
 ## Hadron decays
