@@ -5,8 +5,10 @@ record (FC `RowRecord`).
 
 ## Catalogue and spin
 
-- **Mode content.** Admit the sixteen-channel representation as the physical mode content
-  (`Catalogue.channels_per_generation`).
+- **Mode content.** The sixteen channels are the 8 internal carriers on the 2 walls, and a massive
+  fermion is one record spanning a left and a right channel (KA `RecordLabels.sixteen_channels`,
+  `moving_on_sites`, `catalogue_records`). Open: the record of a neutral right channel `n` with no
+  mass interface (FC TODO, neutrinos), and the map from `Catalogue.Channels` to these records.
 - **Spin certificates.** The finite scalar kernel, full character labels, vector restriction and
   physical mode admission (`CatalogueSpin.positive_word_irreducible`, `restriction_intertwines`,
   `angular_casimir`).

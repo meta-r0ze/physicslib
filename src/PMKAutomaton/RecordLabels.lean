@@ -56,6 +56,11 @@ commutes with the record's update. So the bridge for the internal labels is the 
   domain-wall link plus its adjoint plus the `beta` detuning. So the wall hop is on-site, not a root
   link, and `WallBridge.directed_not_root_seed` (it cannot be a covariant root link) does not
   obstruct it.
+* The sixteen channels (`sixteen_channels`): the 8 internal carriers on the 2 walls. One wall reads
+  the left types (`Q` 6, `L` 2), the other the right types (`u` 3, `d` 3, `e` 1, `n` 1)
+  (`PMConstants.CarrierRepresentation.multiplicities_from_carriers`). A moving record occupies both
+  walls, joined by `massLink` (`moving_on_sites`), so each massive fermion is one record spanning a
+  left and a right channel: a generation is 8 records.
 * `catalogue_records`: every right species `t` (`u`, `d`, `n`, `e`) in every generation `g` has a
   labelled record at rest: an eigenmode with the record's energy, charge `typeCharge t`, spin
   `S_z = +1/2` on its sites. The conserved species are the internal right-species refinement
@@ -340,5 +345,22 @@ theorem onsite_is_domain_link (m0 : ℝ) :
   rw [h]
   unfold WilsonRoots.onsite DomainWallSpectrum.H
   congr 1 <;> simp
+
+/-- **Sixteen channels: 8 carriers on 2 walls**, with the left and right multiplicities. -/
+theorem sixteen_channels :
+    Fintype.card (Bool × PMConstants.CarrierRepresentation.V) = 16 ∧
+    (Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
+        PMConstants.CarrierRepresentation.leftType v = .Q).card = 6 ∧
+    (Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
+        PMConstants.CarrierRepresentation.rightType v = .u).card = 3 ∧
+    (Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
+        PMConstants.CarrierRepresentation.rightType v = .d).card = 3 ∧
+    (Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
+        PMConstants.CarrierRepresentation.leftType v = .L).card = 2 ∧
+    (Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
+        PMConstants.CarrierRepresentation.rightType v = .e).card = 1 ∧
+    (Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
+        PMConstants.CarrierRepresentation.rightType v = .n).card = 1 :=
+  ⟨by decide +kernel, PMConstants.CarrierRepresentation.multiplicities_from_carriers⟩
 
 end PMKAutomaton.RecordLabels

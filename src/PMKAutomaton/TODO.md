@@ -24,10 +24,9 @@ every right species in every generation is such a labelled record (`catalogue_re
   mass coupling `massLink` a chirality flip between the walls. Open: the wall-dependent `Q/L` labels
   (they change under a wall hop: the chirality mixing of the mass term) and the mass coupling's
   charge covariance (below, `LinkCrossing`).
-- **The operators the records sit in:** the coin (`FixedWalk.fixed_unique`), the reflector
-  (`WallRestPhase`), the covariant split (`RestReversal.wall_phase`).
-- **Orientation transport and factor-order law** (`FixedWalk.same_order_masses_can_differ`); for the
-  labels only, not the masses.
+- **Covariant split.** The records sit in the Wilson-root Hamiltonian (`RecordLabels.rest_record_from_wilson`;
+  the reflector is the boundary binding, `WallRestPhase.StreamBinding`). Open: the rest reversal's
+  wall phase (`RestReversal.wall_phase`) as the record's reversal.
 - **`SubstrateSchedule` execution map.** The primitive tick/slot and root-factor map (the tick's
   duration is derived, `PMSubstrate.ClockScale.recordTick`; sector rates stay in FC).
 
