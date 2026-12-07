@@ -16,29 +16,20 @@ next-tick deadline model. Applications still owe its arrival law, deadline,
 service capacity and complete cost partition. It does not select a positive
 maintenance rate when there are no arrivals, or identify phase with cost.
 
-## Six-pillar applications
+## Applications (owned downstream)
 
-- Admit a physical disturbance class and identify each state component and viable boundary before applying `PillarNecessity.six_necessary`. Extend necessity beyond this model class if needed; trajectory survival alone does not supply robust Margin, and one non-Zeno history does not force a uniform Toll floor.
+PersistenceMechanics has no open mathematics of its own. Its results are applied, and their
+premises owned, by the libraries that use them:
 
-## Six-pillar necessity: execution bridges still open
-
-Instantiate `PersistenceMechanics.PillarNecessity.Model E P` from the system's own
-execution and prove its scoped `Persists` before using `six_necessary`. Protocol is a
-`ProtocolReading P`: scalar `Exchange` replicas or `UnitaryPillars.UnitaryProtocol`. The
-audit found no complete instance in the modules below. These are missing
-mechanisms to derive, not additional premises or changes to numerical values.
-
-| System | Existing object | Open mechanism |
-| --- | --- | --- |
-| `DecayChannel` | `DecayChannel`, `rate_pos`: six scalar factors and a supplied exponential law. | Map: no drifting record, reference correction or admitted disturbance; Margin: no viable set. Capacity reserve, Protocol reading, duration-floor Toll and feedback Governor are also uninstantiated. |
-
-## Unitary application inputs
-
-- Identify invariant scalar two-component sectors and their nonzero coupling before applying `UnitaryPillars.coupled_eigenmode_coherent` to a matrix-valued inter-component link. Derive any state-selection or relaxation law separately.
-- Identify the physical feedback observable with conserved amplitude norm, or derive its alternative recurrence, before applying `UnitaryPillars.feedback_governor`. Specify continuous observation or exclude tick aliasing when interpreting phase winding as observed decoherence.
-
-## Correction-model applications
-
-- Derive the application record, adversarial disturbance class, gain-to-paid-rate conversion and viable set before using `MinimumMargin.minimum_iff`. Determine whether its boundary is viable; prove the corresponding selection result if a strict or uniformly positive margin is required.
-
-- Identify each application's baseline, shared finite structure and coordination/removal events before assigning physical pillar roles with `LedgerSigns`. Derive the actual cell-complex interpretation before reading alternating graded counts as a particle Euler contribution.
+- `PillarNecessity`, `UnitaryPillars`: instances in PMAction `Execution/` (`RestExecution.model`:
+  displacement within a radius, viable set the site cell; `RestProtocol.restRecord`,
+  `MovingRecord.lightRecord`; FC `RowRecord.electron_record_six_pillars`). The two-component sectors
+  are the walls (`RestProtocol`, `MovingRecord.movingProtocol`); the feedback observable is the
+  conserved amplitude norm (`ModeRecord.nsq_phase`); tick aliasing is excluded within one line
+  (`RayPersistence.one_tick_iff_of_band`, `ModeRecord.single_line_iff`). Open there: the composite
+  whole's record (PMAction TODO).
+- `StationaryNecessity`: PMAction `Execution.VacuumCell`, PMConstants `VacuumCellService`.
+- `DecayChannel`: the handoff law of a transition (PMAction `CompositeTransition`, Decay
+  `MuonTransition`, `DecayLaw`); its per-tick cost from the substrate is open in the Decay TODO.
+- `MinimumMargin`, `LedgerSigns`: applied in PMFermionConstants (`SectorMargin`, `SectorLedger`,
+  `CorrectionsIIMargin`, ...); their application premises are FC's (`CoefficientPremises.workList`).
