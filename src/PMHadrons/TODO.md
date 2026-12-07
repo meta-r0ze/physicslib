@@ -20,8 +20,12 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   1/167 - 2/43 + toll + margin`), while the lepton rows carry `-chi` (FC `RowTemplate`: the
   reference credit of an owned boundary, its two references shared with the vacuum parent,
   `BoundaryCredits`). A colour record has no owned boundary (FC TODO), so it pays its references
-  itself: the sign of `chi` is the owned-boundary distinction. Test it term by term: the lepton
-  toll and margin against the upkeep's (`tollTerm`, `marginTerm`, `CorrectionsIIMargin.margin`).
+  itself: the sign of `chi` is the owned-boundary distinction. Term by term: the upkeep's Margin
+  `marginTerm` is exactly FC's `margin P = Delta marginTerm / P` at provision `P = Delta`
+  (`CorrectionsIIMargin.margin_formula`); its Toll `chi(RM - sigma)/(N^3 sigma RM)` (about
+  `1.2e-5`) has no lepton counterpart (lepton legs are `a/(1 - a)` each, about `7.4e-3`); its
+  Protocol `-1/167` and Governor `-chi/Delta` have none either. Open: what provision `Delta` and
+  these three terms are for a line.
 - **The quark rows.** FC's colour rows (`RowTemplate.row_s`, `row_c`, `row_b`; ratios at one scale,
   `ReadoutScale`) are not used here: the hadron ledgers count quarks as `η` and integers. Reconcile
   the two (the light quarks are FC TODO, d and u).
