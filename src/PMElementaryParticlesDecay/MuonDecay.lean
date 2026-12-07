@@ -1,5 +1,7 @@
 import PMFermionConstants.RowTemplate
 import PMElementaryParticlesDecay.DecayPremises
+import PMElementaryParticlesDecay.DecayLaw
+import PMSubstrate.ClockScale
 import PMElementaryParticlesDecay.MuonRate
 import PMElementaryParticlesDecay.MassiveWidth
 import PMElementaryParticles.PhysicalUnits
@@ -394,5 +396,33 @@ theorem muonLifetimeSeconds_bounds :
   constructor
   · rw [lt_div_iff₀ hpos]; nlinarith
   · rw [div_lt_iff₀ hpos]; nlinarith
+
+/-! ## The open channel's cost per tick
+
+`DecayLaw` takes a per-tick cost `c` and a tick `τ`. The tick is derived
+(`PMSubstrate.ClockScale.recordTick`, `1/Δ` electron time units). The muon's open channel then
+costs `c = Γ τ` per tick, with `Γ` the full width in electron units (`fullWidth`). Numerically
+`Γ ≈ 5.86e-16`, so `c ≈ 1.36e-17` per tick. This is the whole's Toll leak in PMAction's composite
+picture: its Margin fails once the channel hands off (`MuonTransition`), and `c` is the hazard. -/
+
+/-- The full width in electron units: tree width, radiative factor, W propagator. -/
+def fullWidth : ℝ := width * radiativeFactor * wFactor
+
+/-- The open channel's cost per physical tick. -/
+def tickCost : ℝ := fullWidth * PMSubstrate.ClockScale.recordTick.electronUnits
+
+/-- Cost per tick divided by the tick is the width. -/
+theorem tick_hazard : tickCost / PMSubstrate.ClockScale.recordTick.electronUnits = fullWidth :=
+  mul_div_cancel_right₀ _ (ne_of_gt PMSubstrate.ClockScale.recordTick.positive)
+
+/-- **The lifetime is the tick law's.** Survival over `n` ticks is `exp(-c n)` (`DecayLaw.ticks_exact`
+at `β = 1`), and the mean life in seconds is the electron time over `c / τ`. -/
+theorem lifetime_from_ticks :
+    muonLifetimeSeconds =
+      PhysicalUnits.electronTime / (tickCost / PMSubstrate.ClockScale.recordTick.electronUnits) ∧
+    ∀ n : ℕ, ∏ _i : Fin n, Real.exp (-1 * tickCost) = Real.exp (-1 * (tickCost * n)) := by
+  refine ⟨?_, fun n => DecayLaw.ticks_exact 1 tickCost n⟩
+  rw [tick_hazard, muonLifetimeSeconds, treeLifetimeSeconds, fullWidth, div_div]
+  ring
 
 end PMElementaryParticlesDecay.MuonDecay

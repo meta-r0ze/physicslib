@@ -63,11 +63,13 @@
 - **Composite: the record of the whole.** A composite with its own readout is a persisting object,
   so it needs six pillars as an object (`six_necessary`); Paper III's three rules constrain only the
   interface. `CompositeExecution.whole` carries that record (`not_persists_of_whole`), and a decay is
-  a failure there with every part intact (Decay `MuonTransition`: the muon's lines and binding hold,
-  `RowRecord.muon_binding_holds`). Open: the whole's record from the parts' update (collective
-  coordinates, viable set); candidate for its Toll: an open channel as an impedance-matched port,
-  its transmitted fraction per tick the channel cost `c` of `DecayLaw` (Paper III's `Admissible`
-  limits reflected load only; a leak through a matched port is not counted).
+  a failure there with every part intact (Decay `MuonTransition`). In place for the muon: the open
+  channel's cost per tick (Decay `MuonDecay.tickCost`, full width times the derived tick;
+  `lifetime_from_ticks`). Out: the whole as one record at its own mass (the muon turns about
+  `4.8 > π` per tick, so `single_line_iff` fails; that is why it has lines). Open: which collective
+  coordinate is the whole's record. Candidates: the summed phase of the lines; the interface with the
+  binding as its viable set; the reference line (labels are read relative to it,
+  `reads_up_to_shift`).
 - **Composite interface (Paper III): shape done.** `Execution.CompositeExecution` carries an
   `Interface` (overhead paid from the parts' slack; labels read relative to a reference part,
   `reads_up_to_shift`, `single_part_reads_nothing`; boundary transfer `Admissible`) with

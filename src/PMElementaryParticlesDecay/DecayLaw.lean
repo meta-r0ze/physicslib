@@ -25,8 +25,9 @@ ticks of total time `t`, survival tends to `exp(−Γ t)` as the tick shrinks (`
 Exact geometric survival on finite ticks and the exponential law are therefore distinct
 statements, related by this limit.
 
-Still inputs: the per-tick cost of the open channel (related to the width by `Γ = width/ħ`), the
-tick `τ`, and time homogeneity of the update.
+The tick `τ` is derived (`PMSubstrate.ClockScale.recordTick`). For the muon the per-tick cost is
+`MuonDecay.tickCost` (full width times the tick; `lifetime_from_ticks`). Still inputs: time
+homogeneity of the update, and the cost per tick of other channels.
 -/
 
 noncomputable section
