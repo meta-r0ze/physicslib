@@ -106,9 +106,9 @@ def premisesOf : Factor → List Premise
 theorem premises_nonempty (f : Factor) : premisesOf f ≠ [] := by
  cases f <;> simp [premisesOf]
 
-/-- Radiative rebuild first, then the propagator and remaining decay premises. -/
+/-- Independent propagator/running tasks, radiative gaps, then the remaining premises. -/
 def workOrder : List Factor :=
- [.radiative, .wPropagator, .runningCoupling, .fermi, .masses, .survival, .amplitude,
+ [.wPropagator, .runningCoupling, .radiative, .fermi, .masses, .survival, .amplitude,
   .measure, .massivePhase, .threshold, .chargedCurrentOnly, .leptonNumber, .tauHadronic]
 
 theorem workOrder_complete (f : Factor) : f ∈ workOrder := by

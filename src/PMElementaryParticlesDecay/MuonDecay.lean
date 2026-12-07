@@ -4,6 +4,7 @@ import PMElementaryParticlesDecay.MuonRate
 import PMElementaryParticlesDecay.MassiveWidth
 import PMElementaryParticles.PhysicalUnits
 import PMElementaryParticlesDecay.WPropagator
+import PMElementaryParticlesDecay.RadiativeDiagrams
 import PMConstants.ElectroweakBounds
 import PMAction.RunningCoefficients
 import Mathlib.Analysis.Complex.ExponentialBounds

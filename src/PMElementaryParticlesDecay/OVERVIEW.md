@@ -42,7 +42,10 @@ hadronic channel. `workList` is the open `model` premises.
 | Tau radiative/W update | `TauLeptonic.universality_bounds`, `common_parent_cancels` | Threshold running and daughter-dependent corrections named |
 
 The F1 identification is included in `DecayPremises.workList` as `model`.
-The tau inter-parent ratio now includes common one-loop running and the first-order W correction; the muon lifetime value is unchanged.
+The tau inter-parent ratio now includes common one-loop running and the first-order W correction.
+The muon lifetime is unchanged: its enclosure contains the MuLan central value; e8p
+reports the enclosure midpoint at +2.00 sigma, so an inside-one-sigma claim does not follow.
+The new symbolic diagram and dispersive integrals do not replace the scored H2 input.
 
 ## Exports
 
