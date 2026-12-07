@@ -108,7 +108,7 @@ ties (`reflect`; Closure: no preferred direction), and reads each site from one 
 structure SiteReadout where
   r : ℝ → ℤ
   shift : ∀ x, r (x + 1) = r x + 1
-  reflect : ∀ x, (∀ n : ℤ, x ≠ n + 1 / 2) → r (-x) = -r x
+  reflect : ∀ x : ℝ, (∀ n : ℤ, x ≠ n + 1 / 2) → r (-x) = -r x
   cell : (r ⁻¹' {0}).OrdConnected
 
 namespace SiteReadout
@@ -150,7 +150,7 @@ lemma not_half {x : ℝ} {m : ℤ} (h1 : (m : ℝ) < x - 1 / 2) (h2 : x - 1 / 2 
   omega
 
 lemma zero : R.r 0 = 0 := by
-  have h := R.reflect 0 (R.not_half (m := -1) (by norm_num) (by norm_num))
+  have h := R.reflect 0 (SiteReadout.not_half (m := -1) (by norm_num) (by norm_num))
   rw [neg_zero] at h
   omega
 
@@ -160,7 +160,7 @@ lemma inner {x : ℝ} (hx : |x| < 1 / 2) : R.r x = 0 := by
   by_cases h0 : x = 0
   · rw [h0]; exact R.zero
   obtain ⟨n, hn⟩ : ∃ n, R.r x = n := ⟨_, rfl⟩
-  have hrefl := R.reflect x (R.not_half (m := -1) (by push_cast; linarith) (by push_cast; linarith))
+  have hrefl := R.reflect x (SiteReadout.not_half (m := -1) (by push_cast; linarith) (by push_cast; linarith))
   have ha : R.r (x - n) = 0 := by rw [R.sub_int, hn, sub_self]
   have hb : R.r (-x - ((-n : ℤ) : ℝ)) = 0 := by rw [R.sub_int, hrefl, hn]; ring
   have hb' : -x - ((-n : ℤ) : ℝ) = n - x := by push_cast; ring
@@ -176,15 +176,15 @@ lemma inner {x : ℝ} (hx : |x| < 1 / 2) : R.r x = 0 := by
 /-- Nothing past half a link is read as the site. -/
 lemma outer {y : ℝ} (hy : R.r y = 0) : |y| ≤ 1 / 2 := by
   rw [abs_le]
-  constructor <;> by_contra hc <;> push_neg at hc
+  constructor <;> by_contra hc <;> rw [not_le] at hc
   · by_cases h1 : y ≤ -1
     · exact R.no_unit_gap hy R.zero (by linarith)
-    · have hr := R.reflect y (R.not_half (m := -2) (by push_cast; linarith) (by push_cast; linarith))
+    · have hr := R.reflect y (SiteReadout.not_half (m := -2) (by push_cast; linarith) (by push_cast; linarith))
       rw [hy, neg_zero] at hr
       exact R.no_unit_gap hy hr (by linarith)
   · by_cases h1 : 1 ≤ y
     · exact R.no_unit_gap R.zero hy (by linarith)
-    · have hr := R.reflect y (R.not_half (m := 0) (by push_cast; linarith) (by push_cast; linarith))
+    · have hr := R.reflect y (SiteReadout.not_half (m := 0) (by push_cast; linarith) (by push_cast; linarith))
       rw [hy, neg_zero] at hr
       exact R.no_unit_gap hr hy (by linarith)
 
