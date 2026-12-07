@@ -31,8 +31,8 @@ addresses. This module puts the same count on the labels of one record refresh
 Readings: a vertex leg is the service of an active tick; the target address is an axis × tick
 cell. The orientation is not a reading: the refresh reverses every port, and the service's address
 follows it (`address_follows_refresh`). The keeping filter is then a theorem about the update
-(below, `toll_from_update`), and so is Protocol (`record_protocol`). The three legs are the
-substrate's (`PMSubstrate.Arity`).
+(below, `toll_from_update`), and so is Protocol (`record_protocol`). The record's legs are one bit
+(slot served or not, `record_leg_binary`), so the arity argument gives three (`record_three_legs`).
 -/
 
 noncomputable section
@@ -246,5 +246,36 @@ theorem record_protocol (e : Fin baseline.embeddingDimension → Target) (he : F
     -protocolTerm baseline = prob ({succ x} : Finset (Residual e)) := by
   simp only [prob, Finset.card_singleton, residual_card e he]
   norm_num [protocolTerm, baseline, Parameters.resolution]
+
+/-! ### Three legs
+
+A leg is the service of an active tick; what the record observes locally about it is whether its
+slot is served (`legObs`). That is one bit, and both values occur in every refresh (32 active, 11
+idle; `record_leg_binary`). On one-bit legs a symmetric reversible two-leg update cannot couple the
+legs and a three-leg update can (`PMSubstrate.Arity`); Economy takes three (`record_three_legs`). -/
+
+/-- The record's local observation of a leg: is its slot served. -/
+def legObs (R : Refresh) (t : Fin Delta) : Bool := decide (t ∈ R.active)
+
+theorem record_leg_binary (R : Refresh) :
+    (∃ t, legObs R t = true) ∧ (∃ t, legObs R t = false) := by
+  obtain ⟨h1, h2, -⟩ := refresh_counts R
+  obtain ⟨s, hs⟩ : R.active.Nonempty := Finset.card_pos.1 (by rw [h1]; norm_num)
+  obtain ⟨t, ht⟩ : (Finset.univ \ R.active).Nonempty := Finset.card_pos.1 (by rw [h2]; norm_num)
+  exact ⟨⟨s, by simp [legObs, hs]⟩, ⟨t, by simpa [legObs] using ht⟩⟩
+
+/-- **A record transition has three legs.** The record's legs are one bit; two such legs cannot
+interact under a symmetric reversible update, three can. -/
+theorem record_three_legs (R : Refresh) :
+    ((∃ t, legObs R t = true) ∧ (∃ t, legObs R t = false)) ∧
+    (∀ f : Equiv.Perm (Bool × Bool), (∀ x, f (Arity.swap2 x) = Arity.swap2 (f x)) →
+      ∃ g : Equiv.Perm Bool, (∀ a b, f (a, b) = (g a, g b)) ∨ (∀ a b, f (a, b) = (g b, g a))) ∧
+    ((∀ x, Arity.vertex (Arity.s12 x) = Arity.s12 (Arity.vertex x)) ∧
+      (∀ x, Arity.vertex (Arity.s23 x) = Arity.s23 (Arity.vertex x)) ∧
+      ∀ g : Equiv.Perm Bool, ∀ π : Equiv.Perm (Fin 3), ¬ ∀ x : Fin 3 → Bool,
+        (Arity.vertex (x 0, x 1, x 2)).1 = g (x (π 0)) ∧
+        (Arity.vertex (x 0, x 1, x 2)).2.1 = g (x (π 1)) ∧
+        (Arity.vertex (x 0, x 1, x 2)).2.2 = g (x (π 2))) :=
+  ⟨record_leg_binary R, Arity.two_legs_separable, Arity.three_legs_interact⟩
 
 end PMKAutomaton.VertexTicks

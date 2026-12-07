@@ -57,7 +57,8 @@ target an axis × tick cell. The keeping filter comes from the record's update: 
 every port, so it holds everything except the global orientation, and its valid returns
 (`StateIdentity.validReturns`) are a reference and its reversal (`valid_returns_eq`);
 `toll_from_update` recovers `tollTerm`. Protocol: one successor among the `167` residual cells,
-`record_protocol`. The one input is the vertex's three legs (PMSubstrate `Arity`; PMAction TODO).
+`record_protocol`. The three legs: the record's legs are one bit, so `Arity` gives three
+(`record_three_legs`).
 -/
 
 noncomputable section

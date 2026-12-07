@@ -9,12 +9,8 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
 A record's mass is FC's row (done). Its labels (charge, generation, address) come from the walk;
 the internal labels (charge, species) are in place (KA `RecordLabels.record_labels`).
 Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are listed in the
-[KA TODO](../PMKAutomaton/TODO.md#bridge-b-the-walks-labels-onto-a-record). Owned here:
-
-- **Three legs per record transition.** Toll and Protocol come from the record (KA `VertexTicks`:
-  `toll_from_update`, `record_protocol`). The vertex's three legs are still the substrate's
-  (`PMSubstrate.Arity.three_legs_interact`): show a record transition spans three active ticks of
-  the refresh.
+[KA TODO](../PMKAutomaton/TODO.md#bridge-b-the-walks-labels-onto-a-record). PMAction owns no open
+bridge item.
 
 ## Records
 
