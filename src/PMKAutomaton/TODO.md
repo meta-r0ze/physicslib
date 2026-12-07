@@ -15,15 +15,14 @@ every right species in every generation is such a labelled record (`catalogue_re
   generation (`RecordLabels.onSites_keeps_generation`; the single wall crossing is decided: it is the
   mass coupling and reverses orientation, not a transport). Open: the glue steps that change it,
   which are PMFlavor's Map.
-- **Scalar-dependent fermion operator.** Candidate: `RecordLabels.massLink` (a `beta`-graded wall
-  swap; on the moving pair it is exactly the light mass, `moving_on_sites`; it keeps electric charge
-  and generation, `onSites_keeps_charge`, `onSites_keeps_generation`). Open: its hypercharge
-  covariance with the scalar doublet (PMConstants, link transport form) and its strength from the
-  scalar (`LinkCrossing`).
-- **Left-handed labels.** The moving record is on `Sites` (`RecordLabels.moving_on_sites`), with the
-  mass coupling `massLink` a chirality flip between the walls. Open: the wall-dependent `Q/L` labels
-  (they change under a wall hop: the chirality mixing of the mass term) and the mass coupling's
-  charge covariance (below, `LinkCrossing`).
+- **The scalar's strength in the coupling.** `RecordLabels.massLink` is the light pair's mass coupling
+  (`moving_on_sites`); on the light pair the walls are the D4 sectors (PM-2 reading), so it carries
+  the link's hypercharge and keeps electric charge (`hop_hypercharge`, `hop_electric`). Its strength is
+  the row (FC). Open: the coupling as `phi` times the inter-sector hop on full `Sites` (not only the
+  light pair), with the scalar's transport (PMConstants, link transport form).
+- **Left-handed labels on full `Sites`.** On the light pair wall 1 reads the left types and wall 2 the
+  right types (`RecordLabels.light_wall_type`). Open: the same off the light pair, where wall,
+  chirality and sector are distinct labels (`LinkCrossing`).
 - **Covariant split.** The records sit in the Wilson-root Hamiltonian (`RecordLabels.rest_record_from_wilson`;
   the reflector is the boundary binding, `WallRestPhase.StreamBinding`). Open: the rest reversal's
   wall phase (`RestReversal.wall_phase`) as the record's reversal.

@@ -22,7 +22,9 @@ not a derivation of its observation model from an unspecified dynamics.
 Each of the two D4 sectors has two distinct eight-carrier classes. The
 omitted class and the input/output order are free. Service uses finite
 addresses for those carriers; the omitted-class coding is exactly
-GenerationEncoding. No D4-sector label is identified with a KA outer wall.
+GenerationEncoding. No D4-sector label is identified with a KA outer wall on full
+`Sites`; on the light pair PM-2's two-slice reading identifies them
+(`RecordLabels.light_wall_type`, `hop_hypercharge`).
 Class permutations below are symmetries of this counting/label model,
 not asserted clock-preserving symmetries of the interacting walk.
 

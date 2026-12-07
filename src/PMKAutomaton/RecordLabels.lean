@@ -61,6 +61,16 @@ commutes with the record's update. So the bridge for the internal labels is the 
   (`PMConstants.CarrierRepresentation.multiplicities_from_carriers`). A moving record occupies both
   walls, joined by `massLink` (`moving_on_sites`), so each massive fermion is one record spanning a
   left and a right channel: a generation is 8 records.
+* Walls and sectors (`light_wall_type`, `hop_hypercharge`, `hop_electric`). Reading (PM-2
+  `4_cap_map_dirac.tex`: "the two sectors as two slices of a Wilson/domain-wall Hamiltonian"): on the
+  light sector the walls are the two D4 sectors. Wall 1 carries `Gamma = +1` (`WallDrives.rest_zero_modes`)
+  and reads the left types, wall 2 carries `Gamma = -1` and reads the right types. On full `Sites`
+  wall, chirality and sector stay distinct labels (`LinkCrossing`); they lock only on the light pair.
+  Then `massLink` moves a carrier `v` from `leftType v` to `rightType v`: its hypercharge changes by
+  the link's charge, `+1` for a positive carrier and `-1` otherwise (`hop_hypercharge`; the scalar
+  doublet and its conjugate, `SectorLinks.standard_links`), and its electric charge is kept, with
+  `T_3 = +-1/2` on the left wall and `0` on the right (`hop_electric`). The coupling's strength is
+  the row (FC), not an input.
 * `catalogue_records`: every right species `t` (`u`, `d`, `n`, `e`) in every generation `g` has a
   labelled record at rest: an eigenmode with the record's energy, charge `typeCharge t`, spin
   `S_z = +1/2` on its sites. The conserved species are the internal right-species refinement
@@ -363,5 +373,40 @@ theorem sixteen_channels :
     (Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
         PMConstants.CarrierRepresentation.rightType v = .n).card = 1 :=
   ⟨by decide +kernel, PMConstants.CarrierRepresentation.multiplicities_from_carriers⟩
+
+/-! ## Walls as sectors on the light pair -/
+
+/-- The type a carrier reads on a light wall: the left type on wall 1 (`false`), the right type on
+wall 2 (`true`). Reading of PM-2's two-slice domain wall. -/
+def lightWallType (w : Bool) (v : PMConstants.CarrierRepresentation.V) : RequirementTable.Ty :=
+  if w then PMConstants.CarrierRepresentation.rightType v else PMConstants.CarrierRepresentation.leftType v
+
+/-- The weak isospin a carrier carries on a light wall: `+-1/2` on the left wall, `0` on the right. -/
+def lightWallIsospin (w : Bool) (v : PMConstants.CarrierRepresentation.V) : ℚ :=
+  if w then 0 else if PMConstants.CarrierRepresentation.positive v then 1/2 else -1/2
+
+/-- The wall swap reads the left type on one wall and the right type on the other. -/
+theorem light_wall_type (v : PMConstants.CarrierRepresentation.V) :
+    lightWallType false v = PMConstants.CarrierRepresentation.leftType v ∧
+      lightWallType true v = PMConstants.CarrierRepresentation.rightType v := ⟨rfl, rfl⟩
+
+/-- **The hop carries the link's hypercharge**: `+1` for a positive carrier, `-1` otherwise. -/
+theorem hop_hypercharge : ∀ v : PMConstants.CarrierRepresentation.V,
+    RequirementTable.packetHypercharge PMConstants.CarrierRepresentation.carrierStandard
+        (lightWallType true v) -
+      RequirementTable.packetHypercharge PMConstants.CarrierRepresentation.carrierStandard
+        (lightWallType false v) =
+      if PMConstants.CarrierRepresentation.positive v then 1 else -1 := by
+  decide +kernel
+
+/-- **The hop keeps electric charge**, `Q = T_3 + Y/2`, on both walls. -/
+theorem hop_electric : ∀ v : PMConstants.CarrierRepresentation.V,
+    lightWallIsospin false v +
+        RequirementTable.packetHypercharge PMConstants.CarrierRepresentation.carrierStandard
+          (lightWallType false v) / 2 =
+      lightWallIsospin true v +
+        RequirementTable.packetHypercharge PMConstants.CarrierRepresentation.carrierStandard
+          (lightWallType true v) / 2 := by
+  decide +kernel
 
 end PMKAutomaton.RecordLabels
