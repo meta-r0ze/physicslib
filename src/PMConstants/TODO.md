@@ -9,8 +9,6 @@
 
 ## Premises to name or derive
 
-- Derive the bridge from the cutoff-unit wall gap (`LinkGapLaw.gapA`) to the particle occupancy cost (`PMSubstrate.OccupancyCost.cost`).
-
 - **The weak `SU(2)` on the sign pair.** Two thirds of the old subgroup premise are now derived in
   `ReferenceAxis`: colour is the stabilizer of the reference axis (`axis_stabilizer`, already
   there), and `bl` is the only axis charge that commutes with colour, is traceless and reads `−1`
