@@ -4,6 +4,7 @@ import PMAction.Execution.RestProtocol
 import PMAction.Execution.MovingRecord
 import PMKAutomaton.WilsonRoots
 import PMKAutomaton.RestReversal
+import PMAction.WallChiralCurrent
 
 /-!
 # Bridge (b): a record carries an internal label
@@ -66,14 +67,22 @@ commutes with the record's update. So the bridge for the internal labels is the 
   left and a right channel: a generation is 8 records.
 * Walls and sectors (`light_wall_type`, `hop_hypercharge`, `hop_electric`). Reading (PM-2
   `4_cap_map_dirac.tex`: "the two sectors as two slices of a Wilson/domain-wall Hamiltonian"): on the
-  light sector the walls are the two D4 sectors. Wall 1 carries `Gamma = +1` (`WallDrives.rest_zero_modes`)
-  and reads the left types, wall 2 carries `Gamma = -1` and reads the right types. On full `Sites`
-  wall, chirality and sector stay distinct labels (`LinkCrossing`); they lock only on the light pair.
+  light sector the walls are the two D4 sectors. Wall 1 carries `Gamma = +1` and wall 2
+  `Gamma = -1` (`WallDrives.rest_zero_modes`). Which wall reads the left types is not a choice: the
+  charged current acts on the left types, and on the zero kernel its projector `(1 - Gamma)/2` is
+  wall 2 (`WallChiralCurrent.kernel_projector`). So wall 2 reads the left types and wall 1 the right
+  types. On full `Sites` the left label is chirality, not the wall (`chiral_split`, below).
   Then `massLink` moves a carrier `v` from `leftType v` to `rightType v`: its hypercharge changes by
   the link's charge, `+1` for a positive carrier and `-1` otherwise (`hop_hypercharge`; the scalar
   doublet and its conjugate, `SectorLinks.standard_links`), and its electric charge is kept, with
   `T_3 = +-1/2` on the left wall and `0` on the right (`hop_electric`). The coupling's strength is
   the row (FC), not an input.
+* Left label on full `Sites` (`chiral_split`, `kinetic_keeps_left`, `flip_moves_left`). The left
+  label is the charged-current projector `(1 - Gamma)/2` on all of `Sites`. The Hamiltonian splits
+  into the kinetic part (`sin k_j alpha_j` on each wall), which keeps it, and the `beta` part
+  (detunings and wall hop, `Hw`), which moves the left label to the right one. So every change of
+  the left/right type is a `beta` term, and each carries the link's hypercharge (`hop_hypercharge`).
+  On the zero kernel the left label is wall 2; off it a mode carries both.
 * Reversal (`reversal_hw`, `reversal_update`, `reversed_record_phase`). The graded reversal
   (`SpinRootFamily.reversalMatrix`, the one that exchanges the outer walls, `RestReversal`) maps the
   record's Hamiltonian `Hw a b` to `-Hw b a`. So it maps the record's update at `tau` to the update
@@ -409,8 +418,8 @@ theorem sixteen_channels :
 
 /-! ## Walls as sectors on the light pair -/
 
-/-- The type a carrier reads on a light wall: the left type on wall 1 (`false`), the right type on
-wall 2 (`true`). Reading of PM-2's two-slice domain wall. -/
+/-- The type a carrier reads on a light wall: the left type on the charged-current wall
+(`false`; wall 2, `WallChiralCurrent.kernel_projector`), the right type on the other (`true`). -/
 def lightWallType (w : Bool) (v : PMConstants.CarrierRepresentation.V) : RequirementTable.Ty :=
   if w then PMConstants.CarrierRepresentation.rightType v else PMConstants.CarrierRepresentation.leftType v
 
@@ -537,5 +546,75 @@ theorem wall_rate_is_detuning (a : Fin 3 → ℝ) (m0 : ℝ) :
     PMAction.Execution.RestProtocol.restEnergy (RestReversal.rateTotal a - m0) ^ 2 =
       (RestReversal.rateTotal a - m0) ^ 2 + 1 :=
   ⟨rfl, PMAction.Execution.RestProtocol.rest_mode _, PMAction.Execution.RestProtocol.restEnergy_sq _⟩
+
+/-! ### The left label on full `Sites` -/
+
+open ConcreteFermion in
+private theorem gamma_alpha (j : Fin 3) : gamma * alpha j = alpha j * gamma := by
+  fin_cases j <;> ext a b <;> fin_cases a <;> fin_cases b <;>
+    simp [gamma, alpha, Matrix.mul_apply, Fin.sum_univ_four]
+
+open ConcreteFermion in
+private theorem gamma_beta : gamma * beta = -(beta * gamma) := by
+  ext a b; fin_cases a <;> fin_cases b <;> simp [gamma, beta, Matrix.mul_apply, Fin.sum_univ_four]
+
+open ConcreteFermion in
+private theorem gamma_hop : gamma * DomainWallSpectrum.hop beta gamma =
+    -(DomainWallSpectrum.hop beta gamma * gamma) := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [gamma, beta, DomainWallSpectrum.hop, DomainWallSpectrum.plus, Matrix.mul_apply,
+      Fin.sum_univ_four, Matrix.smul_apply, Matrix.add_apply, Matrix.one_apply]
+
+open ConcreteFermion in
+private theorem gamma_back : gamma * DomainWallSpectrum.back beta gamma =
+    -(DomainWallSpectrum.back beta gamma * gamma) := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [gamma, beta, DomainWallSpectrum.back, DomainWallSpectrum.minus, Matrix.mul_apply,
+      Fin.sum_univ_four, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply]
+
+open ConcreteFermion in
+/-- The kinetic part: `sin k_j alpha_j` on each wall. -/
+def kineticPart (k : Fin 3 → ℝ) : SpinRootFamily.Mat :=
+  fromBlocks (DomainWallSpectrum.momentum alpha k) 0 0 (DomainWallSpectrum.momentum alpha k)
+
+/-- **The Hamiltonian splits** into the kinetic part and the `beta` part `Hw δ δ`. -/
+theorem chiral_split (k : Fin 3 → ℝ) (δ : ℝ) :
+    ConcreteFermion.hamiltonian k δ = kineticPart k + ReferenceDetuning.Hw δ δ := by
+  unfold ConcreteFermion.hamiltonian DomainWallSpectrum.H kineticPart ReferenceDetuning.Hw
+  rw [fromBlocks_add]
+  simp
+
+open ConcreteFermion in
+theorem kinetic_chirality (k : Fin 3 → ℝ) :
+    WallChiralCurrent.chirality * kineticPart k = kineticPart k * WallChiralCurrent.chirality := by
+  have hm : gamma * DomainWallSpectrum.momentum alpha k =
+      DomainWallSpectrum.momentum alpha k * gamma := by
+    simp only [DomainWallSpectrum.momentum, Finset.mul_sum, Finset.sum_mul, Matrix.mul_smul,
+      Matrix.smul_mul, gamma_alpha]
+  unfold WallChiralCurrent.chirality kineticPart
+  rw [fromBlocks_multiply, fromBlocks_multiply]
+  simp [hm]
+
+open ConcreteFermion in
+theorem flip_chirality (a b : ℝ) :
+    WallChiralCurrent.chirality * ReferenceDetuning.Hw a b =
+      -(ReferenceDetuning.Hw a b * WallChiralCurrent.chirality) := by
+  unfold WallChiralCurrent.chirality ReferenceDetuning.Hw
+  rw [fromBlocks_multiply, fromBlocks_multiply, fromBlocks_neg]
+  congr 1 <;> simp [Matrix.mul_smul, Matrix.smul_mul, gamma_beta, gamma_hop, gamma_back]
+
+/-- **The kinetic part keeps the left label.** -/
+theorem kinetic_keeps_left (k : Fin 3 → ℝ) :
+    WallChiralCurrent.projector * kineticPart k = kineticPart k * WallChiralCurrent.projector := by
+  simp only [WallChiralCurrent.projector, Matrix.smul_mul, Matrix.mul_smul, Matrix.sub_mul,
+    Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, kinetic_chirality]
+
+/-- **The `beta` part moves the left label to the right one.** -/
+theorem flip_moves_left (a b : ℝ) :
+    WallChiralCurrent.projector * ReferenceDetuning.Hw a b =
+      ReferenceDetuning.Hw a b * (1 - WallChiralCurrent.projector) := by
+  simp only [WallChiralCurrent.projector, Matrix.smul_mul, Matrix.mul_smul, Matrix.sub_mul,
+    Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, flip_chirality]
+  module
 
 end PMKAutomaton.RecordLabels

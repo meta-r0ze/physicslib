@@ -20,9 +20,6 @@ every right species in every generation is such a labelled record (`catalogue_re
   the link's hypercharge and keeps electric charge (`hop_hypercharge`, `hop_electric`). Its strength is
   the row (FC). Open: the coupling as `phi` times the inter-sector hop on full `Sites` (not only the
   light pair), with the scalar's transport (PMConstants, link transport form).
-- **Left-handed labels on full `Sites`.** On the light pair wall 1 reads the left types and wall 2 the
-  right types (`RecordLabels.light_wall_type`). Open: the same off the light pair, where wall,
-  chirality and sector are distinct labels (`LinkCrossing`).
 - **`SubstrateSchedule` execution map.** The primitive tick/slot and root-factor map (the tick's
   duration is derived, `PMSubstrate.ClockScale.recordTick`; sector rates stay in FC).
 
