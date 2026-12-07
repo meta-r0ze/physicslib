@@ -15,11 +15,6 @@ every right species in every generation is such a labelled record (`catalogue_re
   generation (`RecordLabels.onSites_keeps_generation`; the single wall crossing is decided: it is the
   mass coupling and reverses orientation, not a transport). Open: the glue steps that change it,
   which are PMFlavor's Map.
-- **The scalar's strength in the coupling.** `RecordLabels.massLink` is the light pair's mass coupling
-  (`moving_on_sites`); on the light pair the walls are the D4 sectors (PM-2 reading), so it carries
-  the link's hypercharge and keeps electric charge (`hop_hypercharge`, `hop_electric`). Its strength is
-  the row (FC). Open: the coupling as `phi` times the inter-sector hop on full `Sites` (not only the
-  light pair), with the scalar's transport (PMConstants, link transport form).
 - **`SubstrateSchedule` execution map.** The primitive tick/slot and root-factor map (the tick's
   duration is derived, `PMSubstrate.ClockScale.recordTick`; sector rates stay in FC).
 

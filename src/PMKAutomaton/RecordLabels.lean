@@ -634,4 +634,49 @@ theorem flip_moves_left (a b : ℝ) :
     Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, flip_chirality]
   module
 
+/-! ### The scalar coupling on full `Sites`
+
+`massLink m` is the inter-wall hop weighted by `beta`, scaled by the strength `m`
+(`massLink_scale`). On full `Sites` it is a `beta` term: it flips chirality and moves the left label
+to the right one (`massLink_flips`, `massLink_moves_left`), so it carries the link's hypercharge
+(`hop_hypercharge`) everywhere, not only on the light pair. With the left doublet's pair index, the
+coupling is `phi` times the hop (`coupling`); transporting the left doublet by a pair transport `U`
+(`PMConstants.WeakPair`) is transporting `phi` by `U` (`coupling_transport`). The strength `|phi|`
+is the row (FC). -/
+
+theorem massLink_scale (m : ℝ) : massLink m = (m : ℂ) • massLink 1 := by
+  unfold massLink
+  rw [fromBlocks_smul]
+  simp
+
+open ConcreteFermion in
+theorem massLink_flips (m : ℝ) :
+    WallChiralCurrent.chirality * massLink m = -(massLink m * WallChiralCurrent.chirality) := by
+  unfold WallChiralCurrent.chirality massLink
+  rw [fromBlocks_multiply, fromBlocks_multiply, fromBlocks_neg]
+  congr 1 <;> simp [gamma_beta]
+
+/-- **The mass coupling moves the left label to the right one** on all of `Sites`. -/
+theorem massLink_moves_left (m : ℝ) :
+    WallChiralCurrent.projector * massLink m = massLink m * (1 - WallChiralCurrent.projector) := by
+  simp only [WallChiralCurrent.projector, Matrix.smul_mul, Matrix.mul_smul, Matrix.sub_mul,
+    Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, massLink_flips]
+  module
+
+/-- The coupling: the scalar `phi` (a pair vector) times the inter-wall hop, from the right singlet
+to the left doublet. -/
+def coupling (φ : Fin 2 → ℂ) :
+    Matrix (Fin 2 × ConcreteFermion.Sites) (Fin 1 × ConcreteFermion.Sites) ℂ :=
+  (Matrix.of fun i (_ : Fin 1) => φ i) ⊗ₖ massLink 1
+
+/-- **The scalar's transport.** Transporting the left doublet by `U` is transporting `phi` by `U`. -/
+theorem coupling_transport (U : Matrix (Fin 2) (Fin 2) ℂ) (φ : Fin 2 → ℂ) :
+    (U ⊗ₖ (1 : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ)) * coupling φ =
+      coupling (U *ᵥ φ) := by
+  unfold coupling
+  rw [← Matrix.mul_kronecker_mul, Matrix.one_mul]
+  congr 1
+  ext i j
+  simp [Matrix.mul_apply, Matrix.mulVec, dotProduct]
+
 end PMKAutomaton.RecordLabels
