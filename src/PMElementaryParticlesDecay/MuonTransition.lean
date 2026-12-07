@@ -100,7 +100,16 @@ does not persist (`carry_lands_on_a_branch`). So the carry must start each produ
 an eigenmode of its record, as `muonTransition` does: the carry's form is forced, up to the phase
 and the branch sign. What the substrate supplies is the weight of each final cohort: the squared
 carrier-product amplitude (`handoffWeight`, `CarrierTransitionOperator.substrateOperator`, zero
-unless the cohort is an allowed decay). -/
+unless the cohort is an allowed decay).
+
+The carry has three parts. Each is now placed:
+
+| Part | Status |
+| --- | --- |
+| Overall phase | Free and not observable: persistence is a ray property (`PMAction.RayPersistence.persists_smul`). |
+| Branch sign (`E` or `-E`) | Not selected by the record: its booking is the same on both branches (`ModeRecord.flag_branch_symm`). It is a conjugation label (particle or antiparticle). Lepton-number conservation at the vertex fixes it. `ProtocolDynamics.State` has no conjugation label (`ν` and `ν̄` are the same state); that is the EP item "joint Q/B/L conservation". |
+| Weight | The squared transition amplitude (`handoffWeight`). The amplitude itself is the Decay item "bind external states and currents". |
+-/
 
 /-- **A product start on both branches does not persist.** -/
 theorem carry_lands_on_a_branch (E : ℝ) (hE : E ≠ 0) (c1 c2 : ℂ) (h1 : c1 ≠ 0) (h2 : c2 ≠ 0) :

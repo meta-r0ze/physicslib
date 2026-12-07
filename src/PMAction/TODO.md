@@ -11,16 +11,18 @@
   FC row gives a record with a derived tick and line count (`ModeRecord.tick_forced`,
   `single_line_iff`; FC `RowRecord`: the electron one line, the muon a composite of five lines). What
   is left of admission is two items; the KA, EP and PMAction admission items are sub-items of them.
-  - **(a) Preparation: derived up to the carry.** Persistence forces one eigenspace and one energy
-    (`RayPersistence.persists_iff_single_energy`; at the physical tick a record within one line is
-    in the principal band, so one tick of persistence is enough, `one_tick_iff_of_band`,
-    `ModeRecord.single_line_iff`); zero modes are the vacuum cell's background
-    (`ModeRecord.stationary_fixed`, `VacuumCell.reference_persists`); a moving record needs a
-    nonzero light mass (`MovingRecord.null_mode_decoheres`); its mass is FC's row. Which nonzero
-    eigenspace is occupied is not a persistence selection: the creating transition's carry lands it
-    (Decay `MuonTransition.carry_lands_on_a_branch`). Open: the carry from the transition operator
-    (Decay TODO). The KA items "on-site coin", "maintained reflector", "covariant vacuum",
-    "occupied rest mode" and `TypedModes` as the occupied sector reduce to this and to (b).
+  - **(a) Preparation: derived.** Persistence forces one eigenspace and one energy
+    (`RayPersistence.persists_iff_single_energy`; within one line one tick is enough,
+    `one_tick_iff_of_band`, `ModeRecord.single_line_iff`); zero modes are the vacuum cell's background
+    (`ModeRecord.stationary_fixed`, `VacuumCell.reference_persists`); a moving record needs a nonzero
+    light mass (`MovingRecord.null_mode_decoheres`); its mass is FC's row. The creating transition's
+    carry lands the product on one branch (Decay `MuonTransition.carry_lands_on_a_branch`); its overall
+    phase is free (`RayPersistence.persists_smul`); its branch sign is not seen by the record
+    (`ModeRecord.flag_branch_symm`) and is the conjugation label. Left outside this library: that
+    label from lepton-number conservation (EP, "joint Q/B/L conservation") and the transition
+    amplitude (Decay, "bind external states and currents"). The KA items "on-site coin", "maintained
+    reflector", "covariant vacuum", "occupied rest mode" and `TypedModes` as the occupied sector reduce
+    to (b).
   - **(b) Bridge: the bottom-up operator to the top-down record.** The labels a record carries (charge,
     generation, address) come from the walk; the mass from FC's row. Sub-items: KA carrier/spin/address
     intertwiner (`GenerationIndex`), coordinate/address intertwiner (`GenerationOrientation`),

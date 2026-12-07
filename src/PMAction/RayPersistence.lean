@@ -24,6 +24,9 @@ vacuum cell's background (`ModeRecord.stationary_fixed`, `VacuumCell.reference_p
 moving record needs a nonzero light mass (`MovingRecord.null_mode_decoheres`). Which nonzero
 eigenspace is occupied is not selected by persistence; the creating transition's carry lands it
 (Decay `MuonTransition.carry_lands_on_a_branch`).
+
+`persists_smul`: persistence is a property of the ray, so the carry's overall phase (and scale) is
+not selected and is not observable.
 -/
 noncomputable section
 namespace PMAction.RayPersistence
@@ -180,5 +183,15 @@ theorem sampled_aliasing :
       (![0, 2 * Real.pi] : Fin 2 → ℝ) (fun _ => (1 : ℂ)) h 0 1 one_ne_zero one_ne_zero
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at he
     linarith [Real.pi_pos]
+
+/-- **The overall phase is free.** A persisting start persists after any scalar factor. -/
+theorem persists_smul {n : Type*} (energy : n → ℝ) (v : n → ℂ) (a : ℂ)
+    (h : Persists energy v) : Persists energy (a • v) := by
+  intro t
+  obtain ⟨c, hc⟩ := h t
+  refine ⟨c, fun i => ?_⟩
+  simp only [Pi.smul_apply, smul_eq_mul]
+  rw [mul_assoc, hc i]
+  ring
 
 end PMAction.RayPersistence

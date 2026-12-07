@@ -19,7 +19,7 @@ Admission is two items in the PMAction TODO ("Admission"): (a) preparation, (b) 
 
 ## Conservation and stability
 
-- Prove joint interacting Q/B/L conservation for admitted external states and each vertex (`WalkCharge.wall_charge_iff`, `CatalogueSelection.lepton_flipWeak`).
+- Prove joint interacting Q/B/L conservation for admitted external states and each vertex (`WalkCharge.wall_charge_iff`, `CatalogueSelection.lepton_flipWeak`). This also fixes a decay product's branch sign (the conjugation label; Decay `MuonTransition`, `ModeRecord.flag_branch_symm`): `ProtocolDynamics.State` has no such label, so `ν` and `ν̄` are the same state there.
 - Add spin/colour tensor contractions and nonzero native vertices to the label filter (`CatalogueSelection.Allowed`, `allowedFinals`).
 - Derive thresholds over all many-body final states and stable multiplets (`CatalogueSelection.ThresholdStable`, `threshold_forbids_decay`).
 - Bound glue/sector-breaking amplitudes (`FootprintNoGo.generation_preserved_iff`); PMElementaryParticlesDecay needs the bound before it infers long lifetimes.

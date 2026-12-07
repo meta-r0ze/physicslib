@@ -268,4 +268,11 @@ theorem stationary_fixed (H : Matrix ι ι ℂ) (v : ι → ℂ) (hv : H *ᵥ v 
   rw [modeUpdate_mode H v 0 τ h]
   simp
 
+/-- **The flag does not see the branch sign.** A phase `x` and its opposite give the same flag,
+so the record's booking (`recordBooking_eq`) is the same on the `E` and `-E` branches. -/
+theorem flag_branch_symm (x : ℝ) :
+    Complex.normSq (1 - Complex.exp (((-x : ℝ) : ℂ) * Complex.I)) =
+      Complex.normSq (1 - Complex.exp (((-(-x) : ℝ) : ℂ) * Complex.I)) := by
+  rw [flag_eq_sin_sq, flag_eq_sin_sq, neg_div, Real.sin_neg, neg_sq]
+
 end PMAction.Execution.ModeRecord
