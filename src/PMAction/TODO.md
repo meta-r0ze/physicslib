@@ -24,8 +24,6 @@ Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are list
 
 ## Records
 
-- **Margin reading.** "The record is its site" (`RestExecution.viable_is_site_cell`) is the one
-  pillar of the record still resting on a reading.
 - **Vacuum cell line count.** From the substrate: two lines for the gauge service
   (Constants `VacuumCellService`), sixteen channels for the payload (`BalancedAvailability`).
 - **Local pillar screens.** EP `ProgramWitness`, KA `SectorPillars`, Decay `SectorStability` define

@@ -13,7 +13,7 @@ site (a pure time step, no spatial motion), read pillar by pillar.
 | Toll | one tick: the update is discrete | `tollFloor = 1` |
 | Governor | the amplitude norm; the update's factors are unitary (`Admission.direction_admitted`, `coin_admitted`), so the gain is 1 (`UnitaryPillars.feedback_governor`) | `gain = 1`, norm 1 |
 | Map | the held reference phase; drift the mode's eigenphase `theta` per tick (from the update); tolerance `pi`, the principal phase branch (the range the flag readout tells apart, `ModeRecord.principal_range`); the gain must cover the drift, `theta <= mapGain * pi` (`map_gain_covers`, `PillarNecessity.drift_le_gain_bound`) | `mapGain = 1`, `drift = theta`, `recordBound = pi` |
-| Margin | displacement from the site in link units; the viable cell is the interior of the positions read as the record's own site (`viable_is_site_cell`, `nearest_site`) | `viable = (-1/2, 1/2)`, radius `1/2` |
+| Margin | displacement from the site in link units; the viable cell is the interior of the positions read as the record's own site. It is the same for every readout that respects lattice translation, reflection (Closure) and reads a site from one cell (`SiteReadout.site_cell`); `round` is one (`viable_is_site_cell`) | `viable = (-1/2, 1/2)`, radius `1/2` |
 | Protocol | the two walls as a `UnitaryPillars.UnitaryProtocol`: unequal drives, coupling, locked ratio | an input `p` with `p.Coherent`; at rest `RestProtocol.actualRestProtocol` (the pair first-wall `beta = +1` / reference site 0 of `ReferenceDetuning.Hw d 0`, coupled by the hop; `rest_record_persists`); in motion `MovingRecord.movingProtocol` (coherent iff the light mass `m != 0`) |
 | Capacity | intake: the line's principal-phase budget, `pi` per tick (`AlignedRestPhase.line_phase_bound`; `pi * Delta` per refresh, KA `SectorPillarsCPG.lineIntake`); demand: the mode's eigenphase `theta` per tick, which the update advances (`ModeRecord.modeUpdate_mode`) | `intake = pi`, `demand = theta <= pi`; the reserve grows by `pi - theta` per tick |
 
@@ -96,6 +96,112 @@ theorem viable_is_site_cell :
     simp only [Set.mem_ofPred_eq, Set.mem_Ico, round_eq, Int.floor_eq_zero_iff]
     constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
   rw [h, interior_Ico]
+
+/-! ### The site cell from the readout's symmetries
+
+`viable_is_site_cell` reads a displacement with `round`. That choice is not needed. Any site readout
+that respects the lattice translation (`shift`), the reflection through the site away from the
+ties (`reflect`; Closure: no preferred direction), and reads each site from one connected cell
+(`cell`) has the same viable cell (`site_cell`). -/
+
+/-- A readout of which site a displacement is read as. -/
+structure SiteReadout where
+  r : ℝ → ℤ
+  shift : ∀ x, r (x + 1) = r x + 1
+  reflect : ∀ x, (∀ n : ℤ, x ≠ n + 1 / 2) → r (-x) = -r x
+  cell : (r ⁻¹' {0}).OrdConnected
+
+namespace SiteReadout
+variable (R : SiteReadout)
+
+lemma shift_nat (x : ℝ) (n : ℕ) : R.r (x + n) = R.r x + n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    push_cast
+    rw [← add_assoc, R.shift, ih]
+    ring
+
+lemma sub_int (x : ℝ) (n : ℤ) : R.r (x - n) = R.r x - n := by
+  rcases Int.eq_nat_or_neg n with ⟨m, rfl | rfl⟩
+  · have h := R.shift_nat (x - m) m
+    simp only [sub_add_cancel] at h
+    simp only [Int.cast_natCast]
+    linarith
+  · have h := R.shift_nat x m
+    simp only [Int.cast_neg, Int.cast_natCast, sub_neg_eq_add]
+    exact h
+
+lemma mem_iff (x : ℝ) : x ∈ R.r ⁻¹' {0} ↔ R.r x = 0 := by simp
+
+lemma no_unit_gap {p q : ℝ} (hp : R.r p = 0) (hq : R.r q = 0) (hpq : p + 1 ≤ q) : False := by
+  have hm : p + 1 ∈ R.r ⁻¹' {0} :=
+    R.cell.out ((R.mem_iff p).2 hp) ((R.mem_iff q).2 hq) ⟨by linarith, hpq⟩
+  rw [R.mem_iff, R.shift, hp] at hm
+  norm_num at hm
+
+lemma not_half {x : ℝ} {m : ℤ} (h1 : (m : ℝ) < x - 1 / 2) (h2 : x - 1 / 2 < m + 1) :
+    ∀ n : ℤ, x ≠ n + 1 / 2 := by
+  intro n hn
+  have a : (m : ℝ) < n := by linarith
+  have b : (n : ℝ) < m + 1 := by linarith
+  have a' : m < n := by exact_mod_cast a
+  have b' : n < m + 1 := by exact_mod_cast b
+  omega
+
+lemma zero : R.r 0 = 0 := by
+  have h := R.reflect 0 (R.not_half (m := -1) (by norm_num) (by norm_num))
+  rw [neg_zero] at h
+  omega
+
+/-- The open half-link around the site is read as the site. -/
+lemma inner {x : ℝ} (hx : |x| < 1 / 2) : R.r x = 0 := by
+  obtain ⟨h1, h2⟩ := abs_lt.mp hx
+  by_cases h0 : x = 0
+  · rw [h0]; exact R.zero
+  obtain ⟨n, hn⟩ : ∃ n, R.r x = n := ⟨_, rfl⟩
+  have hrefl := R.reflect x (R.not_half (m := -1) (by push_cast; linarith) (by push_cast; linarith))
+  have ha : R.r (x - n) = 0 := by rw [R.sub_int, hn, sub_self]
+  have hb : R.r (-x - ((-n : ℤ) : ℝ)) = 0 := by rw [R.sub_int, hrefl, hn]; ring
+  have hb' : -x - ((-n : ℤ) : ℝ) = n - x := by push_cast; ring
+  rw [hb'] at hb
+  by_contra hne
+  rw [hn] at hne
+  rcases lt_or_gt_of_ne hne with hneg | hpos
+  · have hn1 : (n : ℝ) ≤ -1 := by exact_mod_cast (show n ≤ -1 by omega)
+    exact R.no_unit_gap hb ha (by linarith)
+  · have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast (show 1 ≤ n by omega)
+    exact R.no_unit_gap ha hb (by linarith)
+
+/-- Nothing past half a link is read as the site. -/
+lemma outer {y : ℝ} (hy : R.r y = 0) : |y| ≤ 1 / 2 := by
+  rw [abs_le]
+  constructor <;> by_contra hc <;> push_neg at hc
+  · by_cases h1 : y ≤ -1
+    · exact R.no_unit_gap hy R.zero (by linarith)
+    · have hr := R.reflect y (R.not_half (m := -2) (by push_cast; linarith) (by push_cast; linarith))
+      rw [hy, neg_zero] at hr
+      exact R.no_unit_gap hy hr (by linarith)
+  · by_cases h1 : 1 ≤ y
+    · exact R.no_unit_gap R.zero hy (by linarith)
+    · have hr := R.reflect y (R.not_half (m := 0) (by push_cast; linarith) (by push_cast; linarith))
+      rw [hy, neg_zero] at hr
+      exact R.no_unit_gap hr hy (by linarith)
+
+/-- **The viable cell is forced by the readout's symmetries**: for every site readout, the interior
+of the positions read as the site is the open half-link `(-1/2, 1/2)`. -/
+theorem site_cell : interior (R.r ⁻¹' {0}) = Set.Ioo (-1 / 2 : ℝ) (1 / 2) := by
+  apply le_antisymm
+  · have hsub : R.r ⁻¹' {0} ⊆ Set.Icc (-1 / 2 : ℝ) (1 / 2) := by
+      intro y hy
+      have h := abs_le.mp (R.outer ((R.mem_iff y).1 hy))
+      exact ⟨by linarith [h.1], h.2⟩
+    exact (interior_mono hsub).trans interior_Icc.subset
+  · apply interior_maximal _ isOpen_Ioo
+    intro x hx
+    exact (R.mem_iff x).2 (R.inner (abs_lt.mpr ⟨by linarith [hx.1], hx.2⟩))
+
+end SiteReadout
 
 /-- **Map: the gain must cover the drift.** The record drifts by its eigenphase `theta` per tick and
 its readout tolerates `pi`: the flag readout tells phases apart exactly on `[0, pi]`
