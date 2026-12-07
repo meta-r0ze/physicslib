@@ -57,6 +57,7 @@ import PMConstants.ColourChannels
 import PMConstants.ResourceLedger
 import PMConstants.GaugeLedgers
 import PMConstants.VacuumCellService
+import PMConstants.WZOnShell
 import PMConstants.MinimalRefresh
 import PMConstants.RequirementTable
 import PMConstants.StrongLedgerBounds
