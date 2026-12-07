@@ -3,6 +3,7 @@ import PMAction.Execution.ModeRecord
 import PMAction.Execution.RestProtocol
 import PMAction.Execution.MovingRecord
 import PMKAutomaton.WilsonRoots
+import PMKAutomaton.RestReversal
 
 /-!
 # Bridge (b): a record carries an internal label
@@ -79,7 +80,9 @@ commutes with the record's update. So the bridge for the internal labels is the 
   with the walls' detunings exchanged at `-tau`: reversal is wall exchange and time reversal together.
   The record at rest (detuning on the reference wall only) goes to a mode with energy `-E` on the
   other wall's detuning, phase `exp(+i E tau)`. With equal detunings it is the record's own update run
-  backward.
+  backward. The wall family's rest phase rate is the Wilson scalar `W`, the scalar part of the
+  record's detuning `W - m0`; the energy adds the wall hop, `E^2 = (W - m0)^2 + 1`
+  (`wall_rate_is_detuning`).
 * `catalogue_records`: every right species `t` (`u`, `d`, `n`, `e`) in every generation `g` has a
   labelled record at rest: an eigenmode with the record's energy, charge `typeCharge t`, spin
   `S_z = +1/2` on its sites. The conserved species are the internal right-species refinement
@@ -520,5 +523,19 @@ theorem reversed_record_phase (d τ : ℝ) :
   congr 2
   push_cast
   ring
+
+/-- **The wall family's rest rate is the record's Wilson scalar.** The rest phase rate of the wall
+family (`RestReversal.wall_phase`) is `W` (`WilsonRoots.W`). The record's detuning is `W - m0`
+(`rest_record_from_wilson`), and its energy is `E` with `E^2 = (W - m0)^2 + 1`: the rate is the
+scalar part of the detuning, and the wall hop adds the `1`. -/
+theorem wall_rate_is_detuning (a : Fin 3 → ℝ) (m0 : ℝ) :
+    RestReversal.rateTotal a = WilsonRoots.W a ∧
+    ReferenceDetuning.Hw (RestReversal.rateTotal a - m0) 0 *ᵥ
+        PMAction.Execution.RestProtocol.restMode (RestReversal.rateTotal a - m0) =
+      (PMAction.Execution.RestProtocol.restEnergy (RestReversal.rateTotal a - m0) : ℂ) •
+        PMAction.Execution.RestProtocol.restMode (RestReversal.rateTotal a - m0) ∧
+    PMAction.Execution.RestProtocol.restEnergy (RestReversal.rateTotal a - m0) ^ 2 =
+      (RestReversal.rateTotal a - m0) ^ 2 + 1 :=
+  ⟨rfl, PMAction.Execution.RestProtocol.rest_mode _, PMAction.Execution.RestProtocol.restEnergy_sq _⟩
 
 end PMKAutomaton.RecordLabels

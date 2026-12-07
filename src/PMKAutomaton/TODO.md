@@ -23,11 +23,6 @@ every right species in every generation is such a labelled record (`catalogue_re
 - **Left-handed labels on full `Sites`.** On the light pair wall 1 reads the left types and wall 2 the
   right types (`RecordLabels.light_wall_type`). Open: the same off the light pair, where wall,
   chirality and sector are distinct labels (`LinkCrossing`).
-- **Covariant split.** The records sit in the Wilson-root Hamiltonian (`RecordLabels.rest_record_from_wilson`;
-  the reflector is the boundary binding, `WallRestPhase.StreamBinding`). The graded reversal acts
-  on a record as wall exchange with time reversal (`RecordLabels.reversal_update`,
-  `reversed_record_phase`). Open: the wall family's rest phase rate (`RestReversal.wall_phase`,
-  `rateTotal`) as the record's energy `E`.
 - **`SubstrateSchedule` execution map.** The primitive tick/slot and root-factor map (the tick's
   duration is derived, `PMSubstrate.ClockScale.recordTick`; sector rates stay in FC).
 
