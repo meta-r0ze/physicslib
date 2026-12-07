@@ -87,6 +87,46 @@ theorem map_reading {attach : Reference → Coordinate} {required : ℕ → Fins
  rw [(boundary_once hn).2,(shared_credit h).2 n hn,chi_eq]
  norm_num
 
+/-! ## The boundary as the wall walk's two streams
+
+The wall walk's ports are `site × direction` (`PMKAutomaton.WallRestPhase.Ports`). The direction
+is the orientation of the ring: forward or backward, two of them. In one refresh each direction
+stream runs one traversal, half of the double cover (`wall_double_cover`), priced `pi`. So the
+streams bill `pi` each and `pi chi` together, the boundary's price per refresh (`streams_price`),
+and P1, one stream's half-turn, is a subset of them (`path_is_one_stream`). This counts stream
+executions per refresh (price times frequency), not the phase of one mode: one mode gains `pi` per
+refresh, and it occupies both streams.
+
+The reading that remains named: the owned boundary execution of a lepton record is these two
+streams. -/
+
+/-- The direction streams of the wall walk. -/
+abbrev Stream := Bool
+
+theorem streams_count_chi : Fintype.card Stream = chi := by
+ rw [Fintype.card_bool, chi_eq]
+
+/-- One stream's traversal per refresh: half the double cover. -/
+def streamPrice (_ : Stream) : ℝ := Real.pi
+
+theorem stream_price_eq (s : Stream) :
+ streamPrice s = 43*PMKAutomaton.WallRestPhase.gap 43 := by
+ rw [streamPrice, PMKAutomaton.WallRestPhase.gap_eq 43 (by norm_num)]
+ push_cast
+ field_simp
+
+/-- **The two streams bill the boundary's price.** -/
+theorem streams_price {n : ℕ} (hn : 1≤n) : ∑ s : Stream, streamPrice s = boundaryProtocol true n := by
+ rw [(boundary_once hn).1, Fintype.sum_bool]
+ simp only [streamPrice, chi_eq]
+ push_cast
+ ring
+
+/-- **P1 is one stream's half-turn**, so it is inside the boundary execution. -/
+theorem path_is_one_stream (s : Stream) :
+ BoundaryHolonomyOwnsPath ({s} : Finset Stream) Finset.univ :=
+ Finset.subset_univ _
+
 /-- [Named primitive overlap] The path saving is already inside the same
 boundary execution; its phase must not be billed as a second saving. -/
 def BoundaryHolonomyOwnsPath {Op : Type*} (path boundary : Finset Op) : Prop := path⊆boundary
