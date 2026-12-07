@@ -6,6 +6,7 @@ import PMHadrons.Occupancy
 import PMHadrons.StrangeCarrier
 import PMHadrons.NucleonBase
 import PMHadrons.NucleonInterface
+import PMHadrons.MesonLines
 import PMHadrons.TollGovernor
 import PMHadrons.CompositeStates
 import PMHadrons.Values

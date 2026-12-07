@@ -10,8 +10,13 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   (`cellBudget_pillars`). That reading is old and may be wrong (PMSubstrate TODO). Re-derive the
   meson masses on the footing the nucleon, muon and tau now use: a composite of lines at the
   physical tick (PMAction `Execution.CompositeExecution`; one line holds at most `pi Delta`, about
-  135 electron masses, `ModeRecord.single_line_iff`): the pions need at least 2 lines, the kaons
-  at least 8. Or find what `α⁻¹` per cell counts.
+  135 electron masses, `ModeRecord.single_line_iff`). Cheap test done (`MesonLines`): `α⁻¹ = pi Delta
+  + u` with upkeep `u` about `1.947` (`cellBudget_split`, `upkeep_bounds`), so a ledger cell reads as
+  one full line plus its upkeep; lines `π⁰` 2, `π⁺` 3, `K⁺` 8, `p`/`n` 14 (`*_lines`). The charged
+  mesons need one line more than their ledger cells: their overhead `n u + residual` is paid from
+  the binding's own cells, as the nucleon's is; leptons' bindings fit their slack. Open: derive the
+  upkeep terms from a line's own pillars (this is the `Impedance` question, PMSubstrate TODO) and
+  build the composites.
 - **The quark rows.** FC's colour rows (`RowTemplate.row_s`, `row_c`, `row_b`; ratios at one scale,
   `ReadoutScale`) are not used here: the hadron ledgers count quarks as `η` and integers. Reconcile
   the two (the light quarks are FC TODO, d and u).
