@@ -13,12 +13,12 @@ open E8PConstants
 private def usage : String :=
   "Usage: e8p            every report below, in order (values, audit, summary, nuclear, shells, masses, periodic table)\n" ++
   "       e8p --values   the value list only (the other filters below also select one report)\n" ++
-  "       e8p [--paper=N] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [--periodic-table]\n" ++
-  "  --paper=N     only values derived in Paper N (0 = substrate invariants)\n" ++
+  "       e8p [--module=NAME] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [--periodic-table]\n" ++
+  "  --module=NAME     only values owned by the named top-level module (e.g. PMFermionConstants)\n" ++
   "  --only=IDS    comma-separated ids (e.g. --only=wolf_rho,omega_ratio)\n" ++
-  "  --json        machine-readable report (schema pm.e8p.v1)\n" ++
+  "  --json        machine-readable report (schema pm.e8p.v2)\n" ++
   "  --latex       %<*tag>...%</tag> blocks for the manuscript\n" ++
-  "  --audit       compare each value with its experimental reference (σ), with status glyphs and per-paper χ²\n" ++
+  "  --audit       compare each value with its experimental reference (σ), with status glyphs and per-module χ²\n" ++
   "  --digits N    0..50 (default 18); more digits do not narrow the intervals\n" ++
   "  --periodic-table [N]  configuration, Hund multiplicity, E8 nuclear mass vs measured (default 20)\n" ++
   "  --nuclear       typed nuclear-graph diagnostic (H-3/He-3/He-4)\n" ++
@@ -43,14 +43,13 @@ structure Opts where
   values : Bool := false
   certified : Bool := false
   certifiedNuc : Option (Nat × Nat) := none
-  paper : Option Nat := none
+  moduleFilter : Option String := none
   only : Option (List String) := none
   digits : Nat := 18
 
-private def parsePaper (s : String) : Except String Nat :=
-  match s.toNat? with
-  | some p => if p ≤ 6 then .ok p else .error "unknown paper (0..6)"
-  | none => .error "--paper requires an integer"
+private def parseModule (s : String) : Except String String :=
+  if keys.any (fun k => k.moduleName == s) then .ok s
+  else .error s!"unknown module: {s}"
 
 private def splitIds (s : String) : List String :=
   (s.splitOn ",").filter (fun x => x ≠ "")
@@ -78,15 +77,15 @@ private def parse : List String → Except String Opts
       | some d => if d ≤ 50 then do let o ← parse rest; .ok { o with digits := d }
         else .error "--digits must be 0..50"
       | none => .error "--digits requires an integer 0..50"
-  | "--paper" :: n :: rest => do
-      let p ← parsePaper n
-      let o ← parse rest; .ok { o with paper := some p }
+  | "--module" :: n :: rest => do
+      let p ← parseModule n
+      let o ← parse rest; .ok { o with moduleFilter := some p }
   | "--only" :: ids :: rest => do
       let o ← parse rest; .ok { o with only := some (splitIds ids) }
   | s :: rest =>
-      if s.startsWith "--paper=" then do
-        let p ← parsePaper (s.drop 8).toString
-        let o ← parse rest; .ok { o with paper := some p }
+      if s.startsWith "--module=" then do
+        let p ← parseModule (s.drop 9).toString
+        let o ← parse rest; .ok { o with moduleFilter := some p }
       else if s.startsWith "--only=" then do
         let o ← parse rest; .ok { o with only := some (splitIds (s.drop 7).toString) }
       else if s.startsWith "--certified=" || s.startsWith "--masses=" then
@@ -107,25 +106,23 @@ private def parse : List String → Except String Opts
 private def absRat (q : Rat) : Rat := if q ≥ 0 then q else -q
 
 private def keysFor (o : Opts) : List Key :=
-  let ks := match o.paper with
-    | some p => keys.filter (fun k => Key.paper k = p)
+  let ks := match o.moduleFilter with
+    | some p => keys.filter (fun k => Key.moduleName k = p)
     | none => keys
   match o.only with
   | some ids => ks.filter (fun k => ids.contains k.id)
   | none => ks
 
-private def sectionOrder : List String :=
-  ["Substrate", "Constants", "Flavor", "Elementary Particles", "Hadrons", "Atoms", "Cosmology"]
-
-/-- The keys of one section, protocol masses first. -/
+/-- The keys of one owning module, mass readouts first. -/
 private def inSection (ks : List Key) (s : String) : List Key :=
-  let g := ks.filter (fun k => k.section = s)
-  g.filter (fun k => k.sectionRank = 0) ++ g.filter (fun k => k.sectionRank ≠ 0)
+  let g := ks.filter (fun k => k.moduleName = s)
+  g.filter (fun k => k.moduleRank = 0) ++ g.filter (fun k => k.moduleRank ≠ 0)
 
 private def sections (ks : List Key) : List String :=
-  sectionOrder.filter (fun s => ks.any (fun k => k.section = s))
+  (ks.map Key.moduleName).eraseDups.mergeSort
+    (fun a b => moduleOrder.idxOf a ≤ moduleOrder.idxOf b)
 
-/-- Print the selected keys grouped by paper, friendly detail per value. -/
+/-- Print the selected keys grouped by owning module, friendly detail per value. -/
 private def printText (ks : List Key) (o : Opts) : IO Unit := do
   let out ← IO.getStdout
   if ks.isEmpty then
@@ -163,7 +160,7 @@ private def printAudit (ks : List Key) (o : Opts) : IO Unit := do
   let noRef := ks.filter (fun k => (expRefs k).isEmpty)
   if !noRef.isEmpty then
     out.putStrLn s!"  {noRef.length} values have no experimental reference (proved intervals only)."
-  out.putStrLn "\nχ² diagnostic by deriving paper (scored references only):"
+  out.putStrLn "\nχ² diagnostic by owning module (scored references only):"
   out.putStrLn "  χ² = Σ(pull²); reduced χ² = χ²/N; nominal dof = N, with no fitted parameters subtracted."
   out.putStrLn "  Correlated quantities and alternative measurements are counted separately; this is not an independent goodness-of-fit test."
   for line in auditScoreLines ks do out.putStrLn s!"  {line}"
@@ -248,7 +245,7 @@ def main (args : List String) : IO UInt32 := do
     else if let some n := o.periodic then
       for line in periodicTable n do out.putStrLn line
     else if o.json then
-      out.putStrLn ((reportJson o.digits o.paper ks).compress)
+      out.putStrLn ((reportJson o.digits o.moduleFilter ks).compress)
     else if o.latex then
       for k in ks do
         for line in latexRows k o.digits do out.putStrLn line

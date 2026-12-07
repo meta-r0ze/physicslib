@@ -407,90 +407,17 @@ def Key.theoremName : Key → String
   | .shell4 => "PMAtoms.shell_capacities"
   | .generations => "PMSubstrate.Generation.card"
 
-/-- The paper that derives the value (for `--paper=N` filtering). -/
-def Key.paper : Key → Nat
-  | .delta | .nu | .sigma | .chi | .dimD => 0
-  | .cap | .mapT | .protocol | .governor | .toll | .margin => 1
-  | .lIntrinsic | .lEmbed | .lSubstrate | .nSites | .rm => 0
-  | .nc | .weinbergGut | .boundaryStorage => 0
-  | .alphaG => 3
-  | .beta0 => 3
-  | .pmnsE11 => 4
-  | .pmnsE12 => 4
-  | .pmnsE13 => 4
-  | .pmnsE21 => 4
-  | .pmnsE22 => 4
-  | .pmnsE23 => 4
-  | .pmnsE31 => 4
-  | .pmnsE32 => 4
-  | .pmnsE33 => 4
-  | .tauRatio => 5
-  | .bOverS | .cOverS | .bOverC => 5
-  | .tauMuOverE | .tauUniversality => 5
-  | .protonRadius => 5
-  | .pion0MeV => 5
-  | .kaon0MeV => 5
-  | .kaonPlusMeV => 5
-  | .baryonPmJ => 6
-  | .baryonPm3J => 6
-  | .pionPlusMeV => 5
-  | .fPiMeV | .fKMeV => 5
-  | .wRatio => 3
-  | .gaugeHyper => 3
-  | .gaugeColour => 3
-  | .zEq => 6
-  | .darkRaw => 6
-  | .cLight => 1
-  | .vonKlitzing => 1
-  | .planckChargeAtt => 1
-  | .planckChargeRatio => 1
-  | .planckMass => 1
-  | .ckmS13 => 4
-  | .ckmS23 => 4
-  | .ckmVcb => 4
-  | .wMassUnc => 3
-  | .zMassUnc => 3
-  | .gWeak => 3
-  | .gPrime => 3
-  | .electronClosure => 3
-  | .vud | .vudDressed => 4
-  | .bRes => 3
-  | .neutrinoFloor => 5
-  | .neutronSpectralFraction | .neutronLifetimeE8
-  | .muonLifetimeSeconds | .neutronLifetimeSeconds | .neutronLifetimePredicted
-  | .pionLifetimePredicted | .kaonMuLifetimeSeconds | .kaonPionRatio | .neutronLifetimeUnified => 5
-  | .pionFiniteWidth | .pionFiniteLifetime
-  | .kaonFiniteWidth | .kaonFiniteLifetime
-  | .neutralPionFiniteWidth | .neutralPionFiniteLifetime => 5
-  | .pionFiniteLifetimeSeconds | .kaonFiniteLifetimeSeconds
-  | .neutralPionFiniteLifetimeSeconds => 5
-  | .rydbergEV => 5
-  | .bohrRadius => 5
-  | .shell4 => 5
-  | .generations => 5
-  | .msOverMd | .pm3J | .cabibbo => 4
-  | .inverseAlpha | .alpha => 1
-  | .jarlskog | .wolfLambda | .wolfA | .wolfRho | .wolfEta | .sin2Theta12 | .sin2Theta23 | .sin2Theta13 | .pmnsJ => 4
-  | .protonRatio | .neutronRatio | .muonRatio => 5
-  | .load | .hubbleLate | .clusteringLate | .hubbleSigma | .s8Sigma | .omegaRatio => 6
-  | _ => 3
+/-- Owning top-level module, read from the canonical theorem citation. -/
+def Key.moduleName (k : Key) : String := (k.theoremName.splitOn ".").headD "Unknown"
 
-/-- Display section names, independent of the paper number. -/
-def Key.section (k : Key) : String :=
-  match k with
-  | .rydbergEV | .bohrRadius | .shell4 => "Atoms"
-  | _ =>
-    if k.theoremName.startsWith "PMHadrons." then "Hadrons" else
-    match k.paper with
-    | 0 | 1 => "Substrate"
-    | 3 => "Constants"
-    | 4 => "Flavor"
-    | 5 => "Elementary Particles"
-    | 6 => "Cosmology"
-    | _ => s!"Paper {k.paper}"
+/-- Library-tower display order; new owners are still included by the reporter. -/
+def moduleOrder : List String :=
+  ["PersistenceMechanics", "PMSubstrate", "PMAction", "PMConstants", "PMKAutomaton",
+   "PMElementaryParticles", "PMFermionConstants", "PMElementaryParticlesDecay", "PMFlavor",
+   "PMHadrons", "PMHadronsDecay", "PMAtoms", "PMCosmology"]
 
-/-- Within a section, the protocol (elementary-particle) masses come first. -/
-def Key.sectionRank : Key → Nat
+/-- Within a module, fermion mass readouts come first. -/
+def Key.moduleRank : Key → Nat
   | .muonRatio | .tauRatio | .neutrinoFloor | .bOverS | .cOverS | .bOverC => 0
   | _ => 1
 
@@ -674,7 +601,7 @@ def Key.caveat : Key → String
   | .kaonPionRatio => "G_F, m_mu^2 and the dressing cancel; |V_us|^2/|V_ud|^2 and the supplied radiative difference (1 + delta_K)/(1 + delta_pi) = 0.9932 (arXiv:1509.02220); the residual is f_K/f_pi = 70/59 against FLAG 1.1934; compare like partial widths"
   | .pionLifetimePredicted => "one charged-current normalization (PMHadronsDecay.ChargedCurrentRate): E8 G_F, f_pi = v/1890, dressed |V_ud| and the supplied full radiative correction delta_pi = 0.0176 (arXiv:1509.02220); replaces the fitted 32/33 factor; the residual is f_pi (the measurement implies 130.58(13) MeV against E8 130.275); comparison uses tau_pi/BR(mu nu [gamma])"
   | .kaonMuLifetimeSeconds => "E8 G_F, f_K = v/1593 and dressed |V_us|; supplied full radiative correction delta_K = 0.0107 (arXiv:1509.02220); shares comparison inputs with the scored kaon/pion width ratio"
-  | .muonLifetimeSeconds => "Tier Ladder muon: E8 G_F and muon row, H1 = -(1/2) int F1 (proved), alpha running coefficient from RunningCoefficients; H2 electron loops checked from the integrand; the photonic two-loop part and the 3/5 supplied (DecayPremises, model)"
+  | .muonLifetimeSeconds => "Tier Ladder muon: E8 G_F and muon row, H1 = -(1/2) int F1 (proved), alpha running coefficient from RunningCoefficients; H2 electron loops checked from the integrand; the photonic two-loop part supplied; massless W coefficient 3/5 proved, finite-W/massive-daughter remainder named (DecayPremises)"
   | .neutronLifetimeSeconds => "unmargined finite channel; unit conversion using measured m_e and hbar c; broad interval (see neutron_lifetime_predicted_s)"
   | .neutronLifetimePredicted => "continuum route: the emitted electron is not confined, so its modes are the continuum limit of the lattice; phase space as for the muon, Fermi factor to first order (full factor 922.9 s); remaining gap: g_A (5/4 vs 1.2754) and the low-energy radiative correction"
   | .neutronLifetimeUnified => "3x3x3 spectral template (comparison): the continuum route without Coulomb to 0.6%; see neutron_lifetime_predicted_s"

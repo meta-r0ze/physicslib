@@ -2,7 +2,7 @@
 
 One Lean-compiled executable that reports every value the paper series has *proved*,
 as exact-rational enclosures, and compares it with a frozen experimental reference.
-It generalises the old per-paper Python calculators (and `pm-constants`): the model
+It replaces the older Python calculators (and `pm-constants`): the model
 values come from the actual Lean theorems, not from re-implemented floating point.
 
 Binary: **`e8p`** (E8-Persistence). Directory: `e8p`.
@@ -13,13 +13,13 @@ Binary: **`e8p`** (E8-Persistence). Directory: `e8p`.
 e8p            (no options) every report in one output: values, audit, summary, nuclear,
                shells, masses, periodic table; check this in to keep everything
 e8p --values   the value list alone
-e8p [--paper=N] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [--periodic-table [N]] [--nuclear] [--shells] [--summary] [--masses[=Z,N]]
+e8p [--module=NAME] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [--periodic-table [N]] [--nuclear] [--shells] [--summary] [--masses[=Z,N]]
 
-  --paper=N     only values derived in Paper N (0 = substrate invariants)
+  --module=NAME     only values owned by a top-level module (e.g. PMFermionConstants)
   --only=IDS    comma-separated ids (cheap debugging), e.g. --only=wolf_rho,omega_ratio
-  --json      machine-readable report (schema pm.e8p.v1)
+  --json      machine-readable report (schema pm.e8p.v2)
   --latex     %<*tag>...%</tag> blocks for the manuscript
-  --audit     compare each value with its experimental reference (σ), per-paper χ² and total
+  --audit     compare each value with its experimental reference (σ), per-module χ² and total
   --digits N  0..50 (default 18); more digits do not narrow the intervals
   --periodic-table [N]  configuration, Hund 2S+1, E8 nuclear mass vs measured (default 20 rows)
   --tier-ladder   Tier Ladder rows from PMFermionConstants.Values against PDG
@@ -36,9 +36,9 @@ Examples:
 ```
 e8p                          # everything: values, audit, summary, nuclear, shells, masses, periodic table
 e8p --values                 # grouped, friendly detail: formula, value, theorem, exp, diff, σ
-e8p --paper=0                # the five substrate invariants Δ, ν, σ, χ, D
-e8p --paper=5                # elementary particles + atoms
-e8p --audit                  # per-value σ with ✓ / ~ / ! status, grouped by paper
+e8p --module=PMSubstrate     # substrate invariants and pillar terms
+e8p --module=PMElementaryParticlesDecay  # elementary-particle widths and lifetimes
+e8p --audit                  # per-value σ with ✓ / ~ / ! status, grouped by owning module
 e8p --audit --only=wolf_rho  # debug a single value cheaply
 e8p --latex                  # tags for \CatchFileBetweenTags
 e8p --periodic-table 20      # configuration, Hund 2S+1, E8 nuclear mass (certifiedMass) vs measured
@@ -65,9 +65,9 @@ the leaves of a value are where its chain stops. The footer gives the axioms the
 Hypotheses of a conditional theorem appear in its printed statement.
 
 
-`--audit` ends with χ² and reduced χ² for each selected deriving paper and for all
+`--audit` ends with χ² and reduced χ² for each selected owning module and for all
 selected rows. It sums **unrounded** midpoint pulls squared over scored references with
-positive uncertainties; `--paper` and `--only` apply before aggregation. The nominal
+positive uncertainties; `--module` and `--only` apply before aggregation. The nominal
 degrees of freedom are `N` scored references, with no fitted parameters subtracted, so
 reduced χ² is χ²/N (`n/a` at N = 0). Context-only references contribute nothing.
 Correlated quantities, repeated readouts and alternative measurements are counted
@@ -81,7 +81,7 @@ Decay rows identify their observable, channel, correction order and normalizatio
 Text/audit output and the summary show those conventions; JSON adds a nullable `decay`
 object (`observable`, `channel`, `correction_order`, `normalization`) and each comparison
 has an `uncertainty_note`. LaTeX includes optional `Observable`, `CorrectionOrder` and
-`ComparisonNote` tags. These are additive fields in `pm.e8p.v1`; certified model bounds
+`ComparisonNote` tags. These are additive fields in `pm.e8p.v2`; certified model bounds
 and their source formulas are unchanged.
 
 An inverse partial width is compared with `tau_total / branching_fraction`, not with
@@ -98,8 +98,9 @@ Reference errors use first-order quadrature from the frozen lifetime and branchi
 errors, rounded up, assuming independent inputs where covariance is unavailable.
 Sources: [charged-meson review](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-pseudoscalar-meson-decay-cons.pdf)
 and [neutral-pion listing](https://pdg.lbl.gov/2024/listings/rpp2024-list-pi-zero.pdf).
-The muon and tau lifetime rows were retired with the legacy lepton ledger; they return when the
-decays are rebuilt on the Tier Ladder rows (FC TODO, Decays).
+The muon lifetime is reported from the canonical Tier Ladder row in
+`PMElementaryParticlesDecay.MuonDecay`. Tau leptonic ratios are reported by
+`TauLeptonic`; a total tau lifetime still needs the hadronic channels.
 
 Small references, errors and residuals use scientific notation rather than printing
 as zero. Arithmetic enclosures certify the stated approximation, not theoretical
@@ -128,7 +129,7 @@ catalog do not depend on the folder.
 ## Architecture
 
 - `E8PConstants/Catalog.lean` — computable `Key` catalog: exact rational `bounds`,
-  unit, inputs, role, deriving-paper, theorem name, LaTeX formula. No `Real`
+  unit, inputs, role, owning module, theorem name, LaTeX formula. No `Real`
   evaluation.
 - `E8PConstants/Experimental.lean` — frozen references (value, uncertainty, citation)
   as exact `Rat`, mirroring `PM-1-Arch/calculations/experimental_values.py`.
@@ -145,38 +146,30 @@ catalog do not depend on the folder.
 ./check.sh    # lake build + kernel formatter fixtures + tests/constants_report.py
 ```
 
-`tests/constants_report.py` independently re-checks the JSON/rounding/CLI, paper
+`tests/constants_report.py` independently re-checks the JSON/rounding/CLI, module
 filtering, audit, and LaTeX blocks; it does not duplicate any formula.
 
 ## Coverage and next work
 
-See **[TODO.md](TODO.md)**. Current coverage: 98 values, matched against `PM-1-Arch/calculations/constants.txt`.
-Paper 0: the substrate invariants `Δ, ν, σ, χ, D`, the derived loads
-`L_intrinsic, L_embed, L_substrate, N, RM`, plus `N_c`, the GUT Weinberg angle and
-the boundary-storage ratio. Paper 1: `alpha_inv`, `alpha`, and the six α⁻¹ pillars
-`cap, map, protocol, governor, toll, margin`, plus `c_light`, `von_klitzing`,
-the Planck-charge readouts and `planck_mass`. Paper 3: the partition/electroweak
-constants, `alpha_G`, `beta_0`, `w_ratio`, the uncorrected W/Z masses, `g_weak`/`g_prime`
-and `electron_closure`. The closure row tests the geometry-repaired Yukawa against the
-VEV ratio in electron units. Its gap/Yukawa reading is about 0.99973. The
-`electron_yukawa` row gives the Yukawa fixed by exact closure. Paper 4: CKM Jarlskog + geometric Jarlskog,
-Cabibbo, the CKM `s13/s23/vcb`, Wolfenstein λ/A/ρ̄/η̄, three PMNS sines and
-leptonic Jarlskog. Paper 5:
-proton/neutron/muon/tau mass ratios, proton radius, pion and kaon masses, the six
-quark masses, the pion-plus mass, and the tau lifetime. Paper 6: load, `H_late`, `S8`, propagated uncertainties, dark
-ratio, both CP-to-baryon windows, and `z_eq`.
+See **[TODO.md](TODO.md)**. Current coverage: 124 values, matched against `PM-1-Arch/calculations/constants.txt`.
+Reports group values by the top-level module in the cited theorem: `PMSubstrate`,
+`PMConstants`, `PMFermionConstants`, `PMElementaryParticlesDecay`, `PMFlavor`,
+`PMHadrons`, `PMHadronsDecay`, `PMAtoms` and `PMCosmology` as applicable.
+This follows refactors automatically. `--module=NAME` filters the same ownership;
+`--paper` has been retired. JSON schema `pm.e8p.v2` uses a `module` field at report
+and row level; the old `paper` and display `section` fields are removed.
 
-Caveat: the Paper 5 `*_mev` rows and `proton_radius` are enclosures of pull
+Caveat: the composite-mass `*_mev` rows and `proton_radius` are enclosures of pull
 theorems (the interval already contains the reference), so their audit `σ` is not
 an independent prediction. The ratio rows (`proton_ratio`, `neutron_ratio`,
-`muon_ratio`, `tau_ratio`) are direct ledger bounds. The muon and tau rows remain
-legacy tier ledgers; the light spectrum leaves one open carrier ratio for tau/mu. The review
+`muon_ratio`, `tau_ratio`) are direct ledger bounds. The muon and tau rows read the canonical conditional Tier Ladder in
+`PMFermionConstants.RowTemplate`; the separate light-spectrum route retains open carrier inputs. The review
 lists the values whose Lean theorems already exist (easy catalog additions), values
 still needing interval proofs, and the Python scripts each addition lets us retire.
 
 ## Adding a value
 
-1. Add a `Key` in `Catalog.lean` with `bounds`, `paper`, `theoremName`, `unit`, `formula`.
+1. Add a `Key` in `Catalog.lean` with `bounds`, `theoremName`, `unit`, `formula`.
 2. Add the reference in `Experimental.lean` (or leave `none`).
 3. Add one case in `E8PConstantsProof.lean` (`value` + `catalog_sound`), using the
    existing bounds theorem.

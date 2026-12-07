@@ -90,10 +90,11 @@ def auditScoreText (label : String) (ks : List Key) : String :=
     | none => "n/a"
   s!"{label}: N = {s.comparisons}; χ² = {ratDecimal s.chiSquared 3}; reduced χ² = {reduced}"
 
-/-- Group by the catalog's deriving-paper number, even when display sections combine papers. -/
+/-- Aggregate only within the module owning the cited theorem. -/
 def auditScoreLines (ks : List Key) : List String :=
-  let papers := (ks.map Key.paper).eraseDups.mergeSort (· ≤ ·)
-  papers.map (fun p => auditScoreText s!"Paper {p}" (ks.filter (fun k => k.paper = p))) ++
+  let owners := (ks.map Key.moduleName).eraseDups.mergeSort
+    (fun a b => moduleOrder.idxOf a ≤ moduleOrder.idxOf b)
+  owners.map (fun owner => auditScoreText owner (ks.filter (fun k => k.moduleName = owner))) ++
     [auditScoreText "All selected" ks]
 
 def diffText (k : Key) (r : ExpRef) : String :=
@@ -129,7 +130,7 @@ def rowJson (k : Key) (digits : Nat) : Lean.Json :=
     | some r => comparisonJson k r
     | none => Lean.Json.null
   Lean.Json.mkObj [
-    ("id", .str k.id), ("paper", .str (toString k.paper)), ("section", .str k.section),
+    ("id", .str k.id), ("module", .str k.moduleName),
     ("role", .str k.role), ("unit", .str k.unit),
     ("caveat", .str k.caveat), ("decay", decayJson k),
     ("inputs", .arr (k.inputs.map Lean.Json.str).toArray),
@@ -141,17 +142,17 @@ def rowJson (k : Key) (digits : Nat) : Lean.Json :=
     ("experimental", exp),
     ("comparisons", .arr ((expRefs k).map (comparisonJson k) |>.toArray))]
 
-def reportJson (digits : Nat) (paper : Option Nat) (ks : List Key) : Lean.Json :=
+def reportJson (digits : Nat) (moduleFilter : Option String) (ks : List Key) : Lean.Json :=
   Lean.Json.mkObj [
-    ("schema", .str "pm.e8p.v1"), ("digits", Lean.toJson digits),
-    ("paper", match paper with | some p => Lean.toJson p | none => .str "all"),
+    ("schema", .str "pm.e8p.v2"), ("digits", Lean.toJson digits),
+    ("module", match moduleFilter with | some owner => .str owner | none => .str "all"),
     ("scope", .str "Conditional model values; supplied experimental inputs are labelled."),
     ("rounding", .str "Closed bounds rounded outward with exact rational arithmetic."),
     ("constants", .arr (ks.map (fun k => rowJson k digits)).toArray)]
 
 def rowText (k : Key) (digits : Nat) : String :=
   let (lo, hi) := bounds k
-  let text := s!"[{Key.paper k}] {k.id} [{k.unit}]: [{fixedDecimal (lowerScaled lo digits) digits}, {fixedDecimal (upperScaled hi digits) digits}]"
+  let text := s!"[{Key.moduleName k}] {k.id} [{k.unit}]: [{fixedDecimal (lowerScaled lo digits) digits}, {fixedDecimal (upperScaled hi digits) digits}]"
   let exact := if lo = hi then s!"  exact {fraction lo}" else ""
   let input := if k.role == "external_input" then "  [supplied input]" else
     if k.inputs.isEmpty then "" else s!"  [uses {String.intercalate ", " k.inputs}]"

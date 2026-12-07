@@ -1,7 +1,7 @@
 """Exercise the compiled e8p reporter with an independent exact-rational parser.
 
 Physics formulas are certified by PMConstantsProof. These checks cover CLI,
-serialization, outward formatting, paper/only filtering, audit, and LaTeX blocks.
+serialization, outward formatting, module/only filtering, audit, and LaTeX blocks.
 """
 import json
 import re
@@ -16,34 +16,25 @@ def run(binary, *args):
 
 
 EXPECTED = {
-    # paper 0: substrate invariants
     "delta", "nu", "sigma", "chi", "D",
-    # paper 1
     "alpha_inv", "alpha",
-    # paper 1 pillars of alpha^-1
     "cap", "map", "protocol", "governor", "toll", "margin",
     "c_light", "von_klitzing", "planck_charge_attenuation", "planck_charge_ratio",
     "planck_mass",
-    # paper 3
     "eta", "footprint", "weak_fraction", "lambda", "scalar_toll",
     "electron_yukawa", "alpha_s", "vev_over_me", "electron_mass_input",
     "vev", "higgs_mass", "fermi_constant",
-    # paper 4
     "jarlskog", "wolf_lambda", "wolf_A", "wolf_rho", "wolf_eta",
     "sin2_theta12", "sin2_theta23", "sin2_theta13", "pmns_jarlskog",
     "pmns_e11", "pmns_e12", "pmns_e13", "pmns_e21", "pmns_e22", "pmns_e23",
     "pmns_e31", "pmns_e32", "pmns_e33",
     "ckm_s13", "ckm_s23", "ckm_vcb", "vud", "vud_dressed",
-    # paper 0 derived loads + structure
     "l_intrinsic", "l_embed", "l_substrate", "n", "rm",
     "nc", "weinberg_gut", "boundary_storage", "beta_0",
-    # paper 3 gravity
     "alpha_G", "w_ratio", "gauge_hyper", "gauge_colour",
     "w_mass_uncorrected", "z_mass_uncorrected", "g_weak", "g_prime", "electron_closure",
     "b_res",
-    # paper 4 extra
     "jarlskog_geo", "cabibbo", "ms_over_md",
-    # paper 5
     "proton_ratio", "neutron_ratio", "muon_ratio",
     "tau_ratio", "mb_over_ms", "mc_over_ms", "mb_over_mc", "tau_mu_over_e", "tau_e_over_mu_width", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
     "light_generations",
@@ -56,7 +47,6 @@ EXPECTED = {
     "pion_finite_lifetime_s", "kaon_finite_lifetime_s",
     "neutral_pion_finite_lifetime_s",
     "rydberg_ev", "bohr_radius", "shell_capacity_n4",
-    # paper 6
     "load", "hubble_late", "clustering_late", "hubble_sigma", "s8_sigma",
     "omega_ratio", "baryon_pmJ", "baryon_pm3J", "z_eq", "dark_raw",
 }
@@ -68,13 +58,14 @@ def main():
         out = run(binary, "--json", "--digits", str(digits))
         assert out.returncode == 0, out.stderr
         report = json.loads(out.stdout)
-        assert report["schema"] == "pm.e8p.v1"
+        assert report["schema"] == "pm.e8p.v2"
         assert report["digits"] == digits
         rows = report["constants"]
         assert len(rows) == len(EXPECTED)
         assert {r["id"] for r in rows} == EXPECTED
         for row in rows:
-            assert row["paper"] in {"0", "1", "3", "4", "5", "6"}
+            assert row["module"] == row["theorem"].split(".")[0]
+            assert "paper" not in row and "section" not in row
             lo, hi = Fraction(row["rational_lower"]), Fraction(row["rational_upper"])
             dlo, dhi = Fraction(row["decimal_lower"]), Fraction(row["decimal_upper"])
             assert dlo <= lo <= hi <= dhi, (digits, row)
@@ -160,42 +151,22 @@ def main():
     assert gst["comparisons"][0]["scored"] is False
     assert gst["comparisons"][0]["sigma"].startswith("n/a")
 
-    # paper filtering
-    def ids(paper):
-        return {r["id"] for r in json.loads(run(binary, "--json", f"--paper={paper}").stdout)["constants"]}
-    assert ids(0) == {"delta", "nu", "sigma", "chi", "D", "l_intrinsic", "l_embed",
-                      "l_substrate", "n", "rm", "nc", "weinberg_gut", "boundary_storage"}
-    assert ids(1) == {"alpha_inv", "alpha", "cap", "map", "protocol", "governor", "toll",
-                      "margin", "c_light", "von_klitzing", "planck_charge_attenuation",
-                      "planck_charge_ratio", "planck_mass"}
-    assert len(ids(3)) == 23
-    assert ids(4) == {"jarlskog", "jarlskog_geo", "cabibbo", "ms_over_md", "wolf_lambda", "wolf_A",
-                      "wolf_rho", "wolf_eta", "sin2_theta12", "sin2_theta23",
-                      "sin2_theta13", "pmns_jarlskog",
-                      "pmns_e11", "pmns_e12", "pmns_e13", "pmns_e21", "pmns_e22",
-                      "pmns_e23", "pmns_e31", "pmns_e32", "pmns_e33",
-                      "ckm_s13", "ckm_s23", "ckm_vcb", "vud", "vud_dressed"}
-    assert ids(5) == {"proton_ratio", "neutron_ratio", "muon_ratio", "tau_ratio",
-                      "mb_over_ms", "mc_over_ms", "mb_over_mc", "tau_mu_over_e", "tau_e_over_mu_width", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
-                      "light_generations",
-                      "pion_plus_mev", "f_pi_mev", "f_k_mev", "neutrino_floor_mass",
-                      "neutron_spectral_fraction", "neutron_lifetime_e8",
-    "muon_lifetime_s", "neutron_lifetime_s", "neutron_lifetime_predicted_s", "pion_lifetime_predicted_s", "kaon_muonic_partial_lifetime_s", "kaon_pion_width_ratio", "neutron_lifetime_unified_s",
-    "pion_finite_width", "pion_finite_lifetime",
-    "kaon_finite_width", "kaon_finite_lifetime",
-    "neutral_pion_finite_width", "neutral_pion_finite_lifetime",
-    "pion_finite_lifetime_s", "kaon_finite_lifetime_s",
-    "neutral_pion_finite_lifetime_s",
-    "neutron_spectral_fraction", "neutron_lifetime_e8",
-    "muon_lifetime_s", "neutron_lifetime_s", "neutron_lifetime_predicted_s", "pion_lifetime_predicted_s", "kaon_muonic_partial_lifetime_s", "kaon_pion_width_ratio", "neutron_lifetime_unified_s",
-    "pion_finite_width", "pion_finite_lifetime",
-    "kaon_finite_width", "kaon_finite_lifetime",
-    "neutral_pion_finite_width", "neutral_pion_finite_lifetime",
-    "pion_finite_lifetime_s", "kaon_finite_lifetime_s",
-    "neutral_pion_finite_lifetime_s",
-                      "rydberg_ev", "bohr_radius", "shell_capacity_n4"}
-    assert ids(6) == {"load", "hubble_late", "clustering_late", "hubble_sigma", "s8_sigma",
-                      "omega_ratio", "baryon_pmJ", "baryon_pm3J", "z_eq", "dark_raw"}
+    # Module filtering follows actual theorem ownership, including the split libraries.
+    def ids(owner, equals=True):
+        args = [f"--module={owner}"] if equals else ["--module", owner]
+        payload = json.loads(run(binary, "--json", *args).stdout)
+        assert payload["module"] == owner
+        return {r["id"] for r in payload["constants"]}
+    owners = {r["module"] for r in rows}
+    for owner in owners:
+        expected = {r["id"] for r in rows if r["theorem"].split(".")[0] == owner}
+        assert ids(owner) == expected
+        assert ids(owner, False) == expected
+    assert {"muon_ratio", "tau_ratio"} <= ids("PMFermionConstants")
+    assert {"muon_lifetime_s", "tau_mu_over_e", "tau_e_over_mu_width"} <= ids("PMElementaryParticlesDecay")
+    assert "neutron_lifetime_predicted_s" in ids("PMHadronsDecay")
+    assert "light_generations" in ids("PMSubstrate")
+    assert not (ids("PMElementaryParticlesDecay") & ids("PMFermionConstants"))
 
     # --only filter (space and equals forms)
     only = json.loads(run(binary, "--json", "--only=wolf_rho,omega_ratio").stdout)
@@ -203,10 +174,10 @@ def main():
     only2 = json.loads(run(binary, "--json", "--only", "delta,cap").stdout)
     assert {r["id"] for r in only2["constants"]} == {"delta", "cap"}
 
-    assert by_id["rydberg_ev"]["section"] == "Atoms"
-    assert by_id["alpha_inv"]["section"] == "Substrate"
-    assert by_id["wolf_rho"]["section"] == "Flavor"
-    assert by_id["hubble_late"]["section"] == "Cosmology"
+    assert by_id["rydberg_ev"]["module"] == "PMAtoms"
+    assert by_id["alpha_inv"]["module"] == "PMSubstrate"
+    assert by_id["wolf_rho"]["module"] == "PMFlavor"
+    assert by_id["hubble_late"]["module"] == "PMCosmology"
     assert by_id["hubble_late"]["inputs"] == ["h0_anchor"]
     assert by_id["clustering_late"]["inputs"] == ["s8_anchor"]
 
@@ -227,12 +198,12 @@ def main():
     assert "wolf_rho" in audit_only and "omega_ratio" not in audit_only
 
     # Independently sum unrounded pulls from the exact JSON enclosure midpoints.
-    # This also tests deriving-paper groups (Substrate combines papers 0 and 1),
+    # This also tests module groups (including split fermion and decay modules),
     # alternative references, context exclusions, filtering and the N=0 case.
     def check_chi(args, selected):
         text = run(binary, "--audit", *args).stdout
         parsed = dict((label, (int(n), Fraction(chi), red)) for label, n, chi, red in
-                      re.findall(r"(Paper [0-9]+|All selected): N = ([0-9]+); χ² = ([0-9.]+); reduced χ² = ([0-9.]+|n/a)", text))
+                      re.findall(r"(PM[A-Za-z]+|PersistenceMechanics|All selected): N = ([0-9]+); χ² = ([0-9.]+); reduced χ² = ([0-9.]+|n/a)", text))
         def expected(rs):
             pulls = []
             for row in rs:
@@ -241,8 +212,8 @@ def main():
                     if ref["scored"]:
                         pulls.append((mid - Fraction(ref["value"])) / Fraction(ref["uncertainty"]))
             return len(pulls), sum((p*p for p in pulls), Fraction(0))
-        groups = {f"Paper {p}": [r for r in selected if r["paper"] == p]
-                  for p in {r["paper"] for r in selected}}
+        groups = {owner: [r for r in selected if r["module"] == owner]
+                  for owner in {r["module"] for r in selected}}
         groups["All selected"] = selected
         assert set(parsed) == set(groups), (args, text)
         for label, rs in groups.items():
@@ -255,7 +226,7 @@ def main():
                 assert pc == 0 and pr == "n/a"
     check_chi([], rows)
     check_chi(["--digits", "0"], rows)
-    check_chi(["--paper=1"], [r for r in rows if r["paper"] == "1"])
+    check_chi(["--module=PMSubstrate"], [r for r in rows if r["module"] == "PMSubstrate"])
     for key in ("wolf_rho", "alpha_inv", "w_mass_uncorrected", "delta"):
         check_chi([f"--only={key}"], [by_id[key]])
     check_chi(["--only=not_a_key"], [])
@@ -265,7 +236,7 @@ def main():
     assert "%<*capVal>" in latex and "%<*deltaEq>" in latex
 
     for args in (["--digits"], ["--digits", "-1"], ["--digits", "51"],
-                 ["--digits", "no"], ["--unknown"], ["--paper=9"], ["--only"]):
+                 ["--digits", "no"], ["--unknown"], ["--module=Unknown"], ["--module"], ["--paper=1"], ["--only"]):
         out = run(binary, *args)
         assert out.returncode == 2 and out.stderr and not out.stdout, args
     table = run(binary, "--periodic-table")
@@ -308,7 +279,7 @@ def main():
     assert "visible channels per generation              15" in ep.stdout
     assert "programs (generation x visible class)        15" in ep.stdout
     assert run(binary, "--help").returncode == 0
-    print(f"e8p reporter checks passed: {len(EXPECTED)} rows, five precisions, paper/only filters, audit, latex, CLI")
+    print(f"e8p reporter checks passed: {len(EXPECTED)} rows, five precisions, module/only filters, audit, latex, CLI")
 
 
 if __name__ == "__main__":
