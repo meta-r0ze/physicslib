@@ -89,7 +89,11 @@ def premisesOf : Factor → List Premise
       "van Ritbergen-Stuart hep-ph/9812323 (Standard Model, supplied); in MuonDecay.twoLoop = 6.743"⟩]
  | .runningCoupling =>
    [⟨"alpha_r^-1 = alpha^-1 + (b/2 pi) ln(m/m_e), b = -4/3", upstream,
-      "PMAction.RunningCoefficients.bContent 0 2 0 (one charged Dirac lepton); MuonDecay.running_coefficient"⟩]
+      "PMAction.RunningCoefficients.bContent 0 2 0 (one charged Dirac lepton); MuonDecay.running_coefficient"⟩,
+    ⟨"tau threshold running: continuous match at mu, two charged Dirac leptons up to tau", model,
+      "TauLeptonic.tauAlphaInv; bContent 0 4 0 = -8/3 proved by tau_running_coefficient; threshold matching and leading-log validity are named, not implied by LeptonScreening.deltaAlphaLept"⟩,
+    ⟨"common massless one-loop and first-order W parent factors for the two tau daughters", model,
+      "TauLeptonic.parentCorrection, common_parent_cancels; massive-daughter dependent radiative/W effects and higher orders not included"⟩]
  | .wPropagator =>
    [⟨"massless scalar propagator coefficient = 3/5", upstream,
       "WPropagator.recoil_exchange, momentum_transfer, coefficient, integrated_first_order; MuonAmplitude.amplitude_matches and the existing contact measure"⟩,

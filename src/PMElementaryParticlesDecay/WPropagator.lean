@@ -67,4 +67,7 @@ theorem integrated_first_order (r : ℝ) :
   · ring
   all_goals apply Continuous.intervalIntegrable; unfold F0; fun_prop
 
+/-- Canonical first-order scalar-propagator factor for mass m and squared mediator mass. -/
+def firstOrder (m W2 : ℝ) : ℝ := 1 + (3/5)*m^2/W2
+
 end PMElementaryParticlesDecay.WPropagator

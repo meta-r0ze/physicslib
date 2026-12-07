@@ -207,7 +207,7 @@ def bounds : Key → Rat × Rat
   | .cOverS => (11.795, 11.796)
   | .bOverC => (4.580, 4.581)
   | .tauMuOverE => (0.9724, 0.9727)
-  | .tauUniversality => (1.3455e6, 1.3457e6)
+  | .tauUniversality => (1.3458e6, 1.3461e6)
   | .protonRadius => (0.8412356, 0.8412357)
   | .pion0MeV => (134.977014, 134.977015)
   | .kaon0MeV => (497.612411, 497.612412)
@@ -548,7 +548,7 @@ def Key.formula : Key → String
   | .pmnsE33 => "|U_{tautau}|^2"
   | .tauRatio => "\\chi\\Delta^2-\\sigma\\Delta-\\chi-D+\\frac{\\alpha(\\chi+\\sigma+\\Delta)}{1-\\alpha}+M"
   | .tauMuOverE => "f(m_\\mu^2/m_\\tau^2)/f(m_e^2/m_\\tau^2)"
-  | .tauUniversality => "(m_\\tau/m_\\mu)^5 f(m_e^2/m_\\tau^2)/f(m_e^2/m_\\mu^2)"
+  | .tauUniversality => "(m_\\tau/m_\\mu)^5 f(r_e,\\tau)/f(r_e,\\mu) (q_\\tau/q_\\mu) (w_\\tau/w_\\mu)"
   | .bOverS => "\\frac{\\sigma\\Delta^2-1-D+L+M}{D\\Delta-1+L+M}"
   | .cOverS => "\\frac{\\Delta^2+D\\Delta-1-(D-1)+L+M}{D\\Delta-1+L+M}"
   | .bOverC => "\\frac{\\sigma\\Delta^2-1-D+L+M}{\\Delta^2+D\\Delta-1-(D-1)+L+M}"
@@ -664,7 +664,8 @@ def Key.caveat : Key → String
   | .vud => "undressed; compare vud_dressed"
   | .muonRatio => "canonical row (RowTemplate); the residual against CODATA is open (FC TODO)"
   | .tauRatio => "canonical row (RowTemplate), carried legs included"
-  | .tauMuOverE | .tauUniversality => "tree contact widths at the canonical rows; the radiative factor cancels at leading order; W propagator and running not included (DecayPremises)"
+  | .tauMuOverE => "common parent one-loop radiative/W factors cancel; daughter-dependent corrections open (DecayPremises)"
+  | .tauUniversality => "common one-loop radiative order with named two-lepton threshold running, first-order W factor; daughter-dependent/higher-order corrections open (DecayPremises)"
   | .bOverS | .cOverS | .bOverC => "colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)"
   | .fKMeV => "FLAG 2024 lattice ~3.8σ low; assigned fK formula"
   | .fPiMeV => "FLAG 2024 lattice agrees"
@@ -762,7 +763,7 @@ def Key.leanFormula : Key → String
   | .cOverS => "PMFermionConstants.RowTemplate.charmRow / PMFermionConstants.RowTemplate.strangeRow"
   | .bOverC => "PMFermionConstants.RowTemplate.bottomRow / PMFermionConstants.RowTemplate.charmRow"
   | .tauMuOverE => "PMElementaryParticlesDecay.MassiveWidth.phase PMElementaryParticlesDecay.TauLeptonic.rMu / PMElementaryParticlesDecay.MassiveWidth.phase PMElementaryParticlesDecay.TauLeptonic.rE"
-  | .tauUniversality => "(PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon) ^ 5 * PMElementaryParticlesDecay.MassiveWidth.phase PMElementaryParticlesDecay.TauLeptonic.rE / PMElementaryParticlesDecay.MuonDecay.phaseFactor"
+  | .tauUniversality => "PMElementaryParticlesDecay.TauLeptonic.contactUniversality * PMElementaryParticlesDecay.TauLeptonic.parentCorrection"
   | .protonRadius => "4 * PMElementaryParticles.SharedUnits.hbarc / (PMHadrons.CompositeMasses.proton * PMElementaryParticles.SharedUnits.me)"
   | .pion0MeV => "PMHadrons.CompositeMasses.pion0 * PMElementaryParticles.SharedUnits.me"
   | .kaon0MeV => "PMHadrons.CompositeMasses.kaon0 * PMElementaryParticles.SharedUnits.me"

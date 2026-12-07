@@ -282,12 +282,12 @@ def aPi : ℝ := 1 / (Real.pi * runningAlphaInv)
 def twoLoop : ℝ := 6.743
 
 /-- **The radiative factor** `1 + H1 (alpha_r/pi) + H2 (alpha_r/pi)^2`. -/
-def radiativeFactor : ℝ := 1 + (25 / 8 - Real.pi ^ 2 / 2) * aPi + twoLoop * aPi ^ 2
+def radiativeFactor : ℝ := RadiativeFactor.oneLoop aPi + twoLoop * aPi ^ 2
 
 /-- **The W propagator factor** `1 + (3/5) m_mu^2/M_W^2`, E8 `M_W`. -/
 def wFactor : ℝ :=
-  1 + 3 / 5 * (PMFermionConstants.RowTemplate.muon * PMConstants.ElectroweakBounds.electronGeV) ^ 2 /
-    PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling PMConstants.ElectroweakBounds.electronGeV
+  WPropagator.firstOrder (PMFermionConstants.RowTemplate.muon * PMConstants.ElectroweakBounds.electronGeV)
+    (PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling PMConstants.ElectroweakBounds.electronGeV)
 
 theorem runningAlphaInv_bounds : (135.9044 : ℝ) < runningAlphaInv ∧ runningAlphaInv < 135.9048 := by
   have ha1 : (0.007297352562 : ℝ) < PMConstants.Values.alpha := PMConstants.Values.alpha_bounds.1
@@ -343,7 +343,7 @@ theorem radiativeFactor_bounds :
     nlinarith [mul_lt_mul_of_pos_right hH2 hxpos]
   have s1 : (0.0023421533 : ℝ) ^ 2 < aPi ^ 2 := pow_lt_pow_left₀ hx.1 (by norm_num) (by norm_num)
   have s2 : aPi ^ 2 < (0.0023421603 : ℝ) ^ 2 := pow_lt_pow_left₀ hx.2 hxpos.le (by norm_num)
-  unfold radiativeFactor twoLoop
+  unfold radiativeFactor RadiativeFactor.oneLoop twoLoop
   constructor <;> linarith
 
 theorem wFactor_bounds : (1.000001074 : ℝ) < wFactor ∧ wFactor < 1.000001075 := by
@@ -363,7 +363,7 @@ theorem wFactor_bounds : (1.000001074 : ℝ) < wFactor ∧ wFactor < 1.000001075
   have q2 : (PMFermionConstants.RowTemplate.muon * 0.00051099895069) ^ 2 <
       ((206.7682723 : ℝ) * 0.00051099895069) ^ 2 :=
     pow_lt_pow_left₀ (by nlinarith) (by positivity) (by norm_num)
-  unfold wFactor
+  unfold wFactor WPropagator.firstOrder
   rw [he] at hW hWpos ⊢
   set W := PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling 0.00051099895069
   set M := (PMFermionConstants.RowTemplate.muon * 0.00051099895069) ^ 2
