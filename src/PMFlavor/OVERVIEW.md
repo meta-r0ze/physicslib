@@ -17,8 +17,10 @@ electron one line, the muon and tau composites of lines), and the family order i
 tiers and its diagonal weights come from FC's rows (`tools/wire_tier_check.py`, PMAction TODO).
 A charged current is a transition between records (PMAction `Execution.TransitionExecution`,
 `CompositeTransition`; Decay `MuonTransition`): the carry lands each product on one branch of its
-record (`MuonTransition.carry_lands_on_a_branch`), weighted by the squared transition operator
-(`handoffWeight`). Key-zero root steps preserve generation; nonzero glue steps change it
+record (`MuonTransition.carry_lands_on_a_branch`). Each decay is a six-pillar channel
+(`PersistenceMechanics.Decay.DecayChannel`) and a cohort's weight is its channel's share of the total
+rate (`handoffWeight`). The flavour-changing part is the channel's Map: the identity overlap of
+source and target records, PM-4's mismatch `K`. Key-zero root steps preserve generation; nonzero glue steps change it
 (`FootprintNoGo.generation_preserved_iff`). No rarity or decay rate follows from that distinction.
 
 D = proved mathematics under the displayed hypotheses. P = supplied formula,

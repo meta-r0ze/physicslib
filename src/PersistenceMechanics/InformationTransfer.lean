@@ -1,11 +1,12 @@
 import PersistenceMechanics.EffectiveAction
 import Mathlib.Tactic
 
-/-! **Experimental/candidate module.**
+/-!
 
 # Three information-transfer modes
 
-Paper IV's transfer classification, stated substrate-generally:
+PM-4's transfer classification (PM-4-InfoTransfer `2_ie_dynamics.tex`: boundary leak, capacity
+promotion, coordinate jump; the three exhaust the stable transitions), stated substrate-generally:
 
 ```
 Boundary Conduction : adjacent, continuous, interface-limited

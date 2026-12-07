@@ -9,14 +9,15 @@
 | Measure | `ElectronMeasure`, `PolarMeasure`, `PhaseSpace`, `PairTransport`, `PairIsotropy`, `PairShell`, `PairSphere`, `ContinuumPair`, `PairInvariantSpectrum`, `NullBoost` |
 | Radiative and W | `MuonRadiativeLog`, `RadiativeIntegrals`, `RadiativeFactor`, `WExchangeRate` |
 | Survival and rate | `DecayLaw`, `MeanLife`, `RateModel`, `Widths`, `SectorStability` |
-| Transitions and channels | `SubstrateTransition`, `CarrierTransitionOperator`, `ExternalStates`, `FinalStateBridge`, `TopTransition`, `InclusiveMixing`, `ChargedRowReadout` |
+| Transitions and channels | `MuonTransition`, `ExternalStates`, `FinalStateBridge`, `InclusiveMixing`, `ChargedRowReadout` |
 | Finite spectral channel | `BetaLattice`, `LatticeSpectral`, `LeptonLattice`, `SubstrateBridge`, `ScalingObligations` |
 
 All modules are in `PMElementaryParticlesDecay.*`.
 
 ## Registry
 
-`DecayPremises` lists every factor of the lepton widths with its pillar (EP conversion map) and
+`DecayPremises` lists every factor of the lepton widths with its slot in the six-pillar channel
+(`PersistenceMechanics.Decay.DecayChannel`; the muon is `MuonDecay.muonChannel`, rate = full width) and
 premise classes: G_F, masses, survival law, amplitude, measure and flux, massive phase, threshold,
 charged-current restriction, lepton number, radiative series, running coupling, W propagator, tau
 hadronic channel. `workList` is the open `model` premises.

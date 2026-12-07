@@ -408,6 +408,28 @@ picture: its Margin fails once the channel hands off (`MuonTransition`), and `c`
 /-- The full width in electron units: tree width, radiative factor, W propagator. -/
 def fullWidth : ℝ := width * radiativeFactor * wFactor
 
+/-- **The muon channel in the six-pillar form** (`PersistenceMechanics.Decay.DecayChannel`, one slot
+convention for every library). Toll: `c0 = 1`. Capacity: the final states, phase space with the
+massive electron, `m^5 f(r)/(192 pi^3)` (the spin sum is folded into this integral, `MuonRate`).
+Map: `1`, a same-generation lepton current (lepton universality; tested by `TauLeptonic`).
+Protocol: the coupling joining the two currents, `G_F^2` with the W propagator. Governor: `1`, the
+charged current is open. Margin: the radiative dressing. -/
+def muonChannel : PersistenceMechanics.Decay.DecayChannel :=
+  { capacity := PMFermionConstants.RowTemplate.muon ^ 5 / (192 * Real.pi ^ 3) * phaseFactor
+    map := 1
+    protocol := (PMConstants.Values.fermi 1) ^ 2 * wFactor
+    governor := 1
+    toll := 1
+    margin := radiativeFactor
+    action := 0 }
+
+/-- The channel's rate is the full width. -/
+theorem muonChannel_rate : PersistenceMechanics.Decay.rate 1 muonChannel = fullWidth := by
+  unfold PersistenceMechanics.Decay.rate muonChannel fullWidth width
+  dsimp only
+  simp only [neg_zero, Real.exp_zero]
+  ring
+
 /-- The open channel's cost per physical tick. -/
 def tickCost : ℝ := fullWidth * PMSubstrate.ClockScale.recordTick.electronUnits
 

@@ -5,8 +5,7 @@ import PMHadronsDecay.CompositePhaseSpace
 /-! **Hadronic matrix-element interface.**
 
 The bound-state matrix element `⟨π⁺π⁰|T|K⁺⟩` is genuinely nonperturbative: the
-current E8 library supplies the composite states, the carrier-product operator
-form and the two-body phase space, but not the bound-state wavefunction overlap.
+current E8 library supplies the composite states and the two-body phase space, but not the bound-state wavefunction overlap.
 This module makes the missing object explicit instead of hiding it in a rate.
 
 `HadronicMatrixElement.value` is a supplied complex input.  The rate consequence
@@ -19,11 +18,14 @@ open PMHadrons
 open PMElementaryParticles
 
 open PMHadrons.CompositeStates
-open PMHadronsDecay.CompositeTransition
 open PMHadronsDecay.CompositePhaseSpace
 open PMHadrons.CompositeMasses
 open PMFermionConstants.Values
 open PMHadrons.MesonMasses
+
+/-- `K⁺ → π⁺ π⁰` as a composite cohort. -/
+def kaonPionFinal : List CompositeState :=
+  [PMHadrons.CompositeStates.pionPlus, PMHadrons.CompositeStates.pionZero]
 
 /-- A supplied bound-state matrix element. -/
 structure BoundStateMatrixElement where

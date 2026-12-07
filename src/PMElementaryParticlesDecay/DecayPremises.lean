@@ -4,25 +4,25 @@ import PMFermionConstants.CoefficientPremises
 # The decay registry: every factor of a lepton width and what it rests on
 
 Decays are rebuilt on the Tier Ladder rows one at a time (FC TODO, Decays). This registry lists
-each factor of the muon width and of the tau leptonic widths, the pillar the EP conversion map
-gives it, and the premises behind it in the four classes of `CoefficientPremises`. A Standard
+each factor of the muon width and of the tau leptonic widths, its slot in the six-pillar channel
+(`MuonDecay.muonChannel`, one slot convention for every library), and the premises behind it in the four classes of `CoefficientPremises`. A Standard
 Model formula is never `mathematics`: it stays `model` until its substrate counterpart is derived
 or the factor is dropped. The `model` premises form the decay work list (`workList`).
 
-| Factor | Pillar (conversion map) | State |
+| Factor | Slot (`PersistenceMechanics.Decay.DecayChannel`), subsystem | State |
 | --- | --- | --- |
-| Fermi coupling `G_F` | C (link) | derived from the reference (`WeakMatching.fermi_from_reference`) |
+| Fermi coupling `G_F` | Protocol, C (link) | derived from the reference (`WeakMatching.fermi_from_reference`) |
 | parent and daughter masses | Capacity (rows) | `PMFermionConstants.Values` |
 | survival law and rate | all pillars (cost ledger) | tick survival derived (`DecayLaw`); channel family named |
-| contact amplitude | Toll | spin sum derived; external states named |
-| phase-space measure and flux | Protocol | measure from the Lebesgue integral; substrate state count open; flux supplied |
-| massive daughter phase `f(r)` | Protocol | derived (`MassiveWidth`) |
+| contact amplitude | Capacity (the spin sum is folded into the phase-space integral) | spin sum derived; external states named |
+| phase-space measure and flux | Capacity | measure from the Lebesgue integral; substrate state count open; flux supplied |
+| massive daughter phase `f(r)` | Capacity | derived (`MassiveWidth`) |
 | threshold | Margin | nearest cheaper final derived; all-final threshold open |
 | charged-current only | Governor | named premise (`SectorStability.ChargedCurrentOnly`) |
 | lepton number | Map | label filter; vertex conservation open |
-| radiative (QED) factor | Toll | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`), F1 identification is model, numerically checked only; H2 electron loops checked from the integrand, photonic part supplied |
-| running coupling at the parent mass | Map | coefficient from `PMAction.RunningCoefficients` (`MuonDecay.running_coefficient`) |
-| W propagator | C (link) | `MuonDecay.wFactor`: E8 M_W; massless scalar coefficient 3/5 proved, truncation/application named |
+| radiative (QED) factor | Margin | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`), F1 identification is model, numerically checked only; H2 electron loops checked from the integrand, photonic part supplied |
+| running coupling at the parent mass | Margin (inside the radiative factor) | coefficient from `PMAction.RunningCoefficients` (`MuonDecay.running_coefficient`) |
+| W propagator | Protocol, C (link) | `MuonDecay.wFactor`: E8 M_W; massless scalar coefficient 3/5 proved, truncation/application named |
 | tau hadronic channel | B (colour) | parton count from E8; strong dressing supplied |
 
 The legacy lepton ledger and the decay adapters built on it were retired (git history); the

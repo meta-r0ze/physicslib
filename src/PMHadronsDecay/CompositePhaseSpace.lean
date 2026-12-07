@@ -1,6 +1,5 @@
 import PMFermionConstants.Values
 import PMHadrons.MesonMasses
-import PMHadronsDecay.CompositeTransition
 import PMHadrons.CompositeMasses
 
 /-! **Composite two-body phase space.**
@@ -11,9 +10,8 @@ Standard two-body phase space for masses `M → m1 + m2`:
 Φ₂ = √((M² − (m1+m2)²)(M² − (m1−m2)²)) / (8π M²).
 ```
 
-The composite rate is `|T|² · Φ₂`.  The masses used for the kaon/pion instance are
-the E8 composite-mass formulas; this is a structural rate instance, not a
-numerical hadronic matrix element.
+The masses used for the kaon/pion instance are the E8 composite-mass formulas. The rate with a
+matrix element is `HadronicMatrixElement.rate`.
 -/
 
 noncomputable section
@@ -22,7 +20,6 @@ open PMHadrons
 open PMElementaryParticles
 
 open PMHadrons.CompositeStates
-open PMHadronsDecay.CompositeTransition
 open PMHadrons.CompositeMasses
 open PMFermionConstants.Values
 open PMHadrons.MesonMasses
@@ -40,23 +37,9 @@ theorem twoBodyPhaseSpace_pos {M m1 m2 : ℝ}
   unfold twoBodyPhaseSpace
   positivity
 
-/-- Composite partial width from an operator entry and two-body phase space. -/
-def compositePartialWidth (T : ℂ) (M m1 m2 : ℝ) : ℝ :=
-  Complex.normSq T * twoBodyPhaseSpace M m1 m2
-
-/-- `K⁺ → π⁺ π⁰` operator entry. -/
-def kaonPionT : ℂ :=
-  compositeOperator kaonPlus kaonPionFinal
-
 /-- `K⁺ → π⁺ π⁰` phase space from the E8 composite masses. -/
 def kaonPionPhase : ℝ :=
   twoBodyPhaseSpace kaonPlus pionPlus pion0
-
-/-- `K⁺ → π⁺ π⁰` structural partial width. -/
-def kaonPionRate : ℝ := compositePartialWidth kaonPionT kaonPlus pionPlus pion0
-
-theorem kaonPionRate_eq :
-    kaonPionRate = Complex.normSq kaonPionT * kaonPionPhase := rfl
 
 /-- The E8 composite masses put the kaon above the pion-pair threshold. -/
 theorem kaonPionPhase_pos : 0 < kaonPionPhase := by
@@ -69,9 +52,5 @@ theorem kaonPionPhase_pos : 0 < kaonPionPhase := by
   · linarith [h1.1]
   · linarith [h2.1]
   · linarith [h1.2, h2.2, h3.1]
-
-theorem kaonPionRate_nonneg : 0 ≤ kaonPionRate := by
-  rw [kaonPionRate_eq]
-  exact mul_nonneg (Complex.normSq_nonneg _) kaonPionPhase_pos.le
 
 end PMHadronsDecay.CompositePhaseSpace

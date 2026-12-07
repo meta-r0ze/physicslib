@@ -3,7 +3,7 @@ import PMAction.Execution.MovingRecord
 import PMFermionConstants.RowRecord
 import PMElementaryParticlesDecay.DecayLaw
 import PMElementaryParticlesDecay.ExternalStates
-import PMElementaryParticlesDecay.CarrierTransitionOperator
+import PersistenceMechanics.DecayChannel
 
 /-!
 # Muon decay as a transition between admitted executions
@@ -36,9 +36,9 @@ coherent (Protocol) but its Margin fails in the channel direction.
 channel of per-tick cost `c` (`DecayLaw.ticks_exact`), positive hazard iff `c > 0`
 (`DecayLaw.hazard_pos_iff`).
 
-Open: the carry from the charged-current operator (`CarrierTransitionOperator.substrateOperator`)
-in place of the fixed starts; the whole's record itself (its collective coordinates and viable set);
-the neutrino light masses; the channel cost `c` from the substrate.
+The channel cost per tick is `MuonDecay.tickCost`; the channel itself is `MuonDecay.muonChannel`
+(six pillars, `PersistenceMechanics.Decay.DecayChannel`). Open: the whole's record from the joint
+update of the lines and the channel (PMAction TODO); the neutrino light masses.
 -/
 
 noncomputable section
@@ -98,9 +98,8 @@ A product that persists stays on its ray, so it has one frequency (`ExternalStat
 A light record's two branches have energies `E` and `-E`; a start with weight on both beats and
 does not persist (`carry_lands_on_a_branch`). So the carry must start each product on one branch,
 an eigenmode of its record, as `muonTransition` does: the carry's form is forced, up to the phase
-and the branch sign. What the substrate supplies is the weight of each final cohort: the squared
-carrier-product amplitude (`handoffWeight`, `CarrierTransitionOperator.substrateOperator`, zero
-unless the cohort is an allowed decay).
+and the branch sign. What the substrate supplies is the weight of each final cohort: its channel's share of the total
+rate (`handoffWeight`; zero when the channel's Governor gate is closed).
 
 The carry has three parts. Each is now placed:
 
@@ -108,7 +107,7 @@ The carry has three parts. Each is now placed:
 | --- | --- |
 | Overall phase | Free and not observable: persistence is a ray property (`PMAction.RayPersistence.persists_smul`). |
 | Branch sign (`E` or `-E`) | Not selected by the record: its booking is the same on both branches (`ModeRecord.flag_branch_symm`). It is a conjugation label (particle or antiparticle). Lepton-number conservation at the vertex fixes it. `ProtocolDynamics.State` has no conjugation label (`ν` and `ν̄` are the same state); that is the EP item "joint Q/B/L conservation". |
-| Weight | The squared transition amplitude (`handoffWeight`). The amplitude itself is the Decay item "bind external states and currents". |
+| Weight | The channel's share of the total rate (`handoffWeight`). The muon has one channel, so its weight is one. |
 -/
 
 /-- **A product start on both branches does not persist.** -/
@@ -117,15 +116,16 @@ theorem carry_lands_on_a_branch (E : ℝ) (hE : E ≠ 0) (c1 c2 : ℂ) (h1 : c1 
       c2 * Complex.exp (-((-E * t : ℝ) : ℂ) * Complex.I) = k * c2 :=
   ExternalStates.branches_do_not_persist E (-E) c1 c2 h1 h2 (fun h => hE (by linarith))
 
-/-- The weight of handing off to a final cohort: the squared carrier-product amplitude. -/
-def handoffWeight (i : PMElementaryParticles.ProtocolDynamics.State)
-    (f : List PMElementaryParticles.ProtocolDynamics.State) : ℝ :=
-  Complex.normSq (CarrierTransitionOperator.substrateOperator i f)
+/-- The weight of handing off through channel `c` of a family `cs`: its share of the total rate
+(`PersistenceMechanics.Decay`). -/
+def handoffWeight (β : ℝ) (cs : List PersistenceMechanics.Decay.DecayChannel)
+    (c : PersistenceMechanics.Decay.DecayChannel) : ℝ :=
+  PersistenceMechanics.Decay.rate β c / PersistenceMechanics.Decay.totalRate β cs
 
-/-- A cohort that is not an allowed decay has weight zero. -/
-theorem handoffWeight_zero (i : PMElementaryParticles.ProtocolDynamics.State)
-    (f : List PMElementaryParticles.ProtocolDynamics.State)
-    (h : ¬ PMElementaryParticles.ProtocolDynamics.Decay i f) : handoffWeight i f = 0 := by
-  simp [handoffWeight, CarrierTransitionOperator.substrateOperator_zero_of_not_decay h]
+/-- A channel whose Governor gate is closed has weight zero. -/
+theorem handoffWeight_closed (β : ℝ) (cs : List PersistenceMechanics.Decay.DecayChannel)
+    (c : PersistenceMechanics.Decay.DecayChannel) (h : c.governor = 0) :
+    handoffWeight β cs c = 0 := by
+  simp [handoffWeight, PersistenceMechanics.Decay.rate, h]
 
 end PMElementaryParticlesDecay.MuonTransition

@@ -1,9 +1,10 @@
 import PersistenceMechanics.Rates
 import Mathlib.Tactic
 
-/-! **Experimental/candidate module.**
+/-!
+# Six-pillar transition channel
 
-# Generic six-pillar decay channel
+A transition is a persisting object of its own: one channel per final cohort, one slot per pillar.
 
 The fields mirror the six persistence pillars:
 
@@ -18,8 +19,22 @@ pillar.  The rate is
 rate = β · toll · capacity · map · protocol · governor · margin · exp(−action).
 ```
 
-`governor` is a gate factor (typically `0` or `1`); `map` is the conserved-identity
-overlap; `toll` is the per-transition `c0`; `margin` is the noise/attempt weight.
+What goes in each slot (one convention for every library):
+
+| slot | meaning | examples |
+| --- | --- | --- |
+| `toll` | the price of one transition, `c0` (one by Closure) | `1`, a supplied `c0` |
+| `capacity` | the final states available: phase space, open-mode fraction, workload | `m^5 f(r)/(192 pi^3)`, two-body phase space |
+| `map` | the overlap of the conserved identity between parent and products | `|V|^2`, a decay constant squared, closure hindrance; `1` for a same-generation lepton current |
+| `protocol` | the coupling that joins the two sectors at the vertex | `G_F^2` with the W propagator, alpha preformation |
+| `governor` | a gate or restriction, at most one | `0`/`1` selection rule, `41/43` |
+| `margin` | dressing and noise around the bare transition | the radiative factor, a yield weight |
+| `action` | the barrier in the exponent (not a pillar) | Geiger barrier |
+
+PM-4's crossing cost `D = c · K · f` (PM-4-InfoTransfer `2_ie_dynamics.tex`) is the same object:
+`c` is the toll, the mismatch `K` is what `map` measures from the other side (a perfect identity
+overlap is zero mismatch), and `f` is the rate. PM-4's three transition types (boundary leak,
+capacity promotion, coordinate jump) are `InformationTransfer.TransferMode`.
 -/
 
 noncomputable section

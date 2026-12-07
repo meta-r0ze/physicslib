@@ -9,7 +9,6 @@ import PMHadronsDecay.NeutralPionWidth
 import PMHadronsDecay.ParticleChannels
 import PMHadronsDecay.Emission
 import PMHadronsDecay.EmissionScale
-import PMHadronsDecay.CompositeTransition
 import PMHadronsDecay.CompositePhaseSpace
 import PMHadronsDecay.HadronicMatrixElement
 import PMHadronsDecay.BoundStateOverlap

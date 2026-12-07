@@ -59,6 +59,13 @@ In order: the normalization decision comes first because every rate below uses i
 
 ## Lean organization (from the 2026-11-17 review)
 
+- **Channel slots.** `DecayInstantiation` puts `G_F²` in Toll and the spectral open-mode fraction in
+  Protocol. The canonical slots (`PersistenceMechanics.Decay.DecayChannel`) are Toll `c0 = 1`, the
+  coupling `G_F²` in Protocol, final states in Capacity (as `MuonDecay.muonChannel`). Refill the
+  pion, kaon and neutron channels that way (rates unchanged), and keep one set: the `*CKM` channels
+  are the unified ones, so the "as filled today" `pionChannel`, `kaonChannel`, `neutronChannel` can go
+  once their comparison is written into the docstring.
+
 - **Neutron routes.** After the normalization decision, decide whether e8p keeps
   the finite-cube rows as labelled intermediates.
 - **Meson-width conventions.** The normalization item above decides which of the

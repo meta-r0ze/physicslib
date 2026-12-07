@@ -14,7 +14,7 @@ execution record, with the forced record tick `κ = 1/Δ`, book the same price?
 |---|---|
 | Capacity `πΔ` | Agrees two ways (`capacity_two_ways`). |
 | Map `χ`, Margin, Governor | Same objects on both sides (shared definitions). |
-| Toll | Two factors of one price (`toll_price_pos_iff`). The record's Toll is the price `c₀` of one transition; System 2's Toll is the frequency `f` of transitions that keep the defect. |
+| Toll | Two factors of one price `c₀ f`. System 2's Toll is the frequency `f` of transitions that keep the defect. The record's Toll is a positive floor per transition (a duration); reading it as `c₀` is a reading, not a theorem (`toll_price_pos_iff` needs only positivity). |
 | Protocol | Same split. The record's Protocol is the coherent exchange that must be present; System 2's Protocol is the frequency `1/167` of the one coordinated successor, removed. |
 
 ## Capacity two ways
@@ -36,10 +36,13 @@ PM prices a pillar as toll times frequency, `Z = c₀ f`
 `0 < tollFloor`, Protocol is `Present`. It does not count transitions. System 2 counts them: its
 six terms are the frequencies `f`. So the two layers give the two factors.
 
-* Toll. The record's floor is `c₀`, the price of one transition. Closure sets it to one
-  (`TollAmplitude.unflagged_scale`). System 2's `tollTerm` is the frequency of transitions that
-  keep the defect (`PersistenceEvents.toll_persistence`). `toll_price_pos_iff`: the Toll price is
-  positive exactly when the record has its Toll pillar.
+* Toll. System 2's `tollTerm` is the frequency of transitions that keep the defect
+  (`PersistenceEvents.toll_persistence`). The record's Toll is `0 < tollFloor`, a minimum duration
+  per transition. Both are per-transition and positive; reading the floor as the price `c₀` (one by
+  Closure, `TollAmplitude.unflagged_scale`) is a reading. PersistenceMechanics OVERVIEW warns that a
+  Toll price is not the duration floor of the necessity model, so this stays a reading.
+  `toll_price_pos_iff` uses only positivity: with `c₀` positive exactly when the record has its
+  Toll pillar, the price `c₀ · tollTerm` is positive exactly then.
 * The flag booking (`ModeRecord.recordBooking_eq`: `c₀ · T · flag`) has the same form with a
   different frequency: registrations of the record's phase readout. It is not the Toll term. For
   the electron, one cycle books `Δ sin²(1/(2Δ)) ≈ 1/(4Δ) ≈ 5.8e-3`, about 490 times `tollTerm`.

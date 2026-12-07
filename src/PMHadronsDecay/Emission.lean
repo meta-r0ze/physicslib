@@ -1,7 +1,6 @@
 import PMHadrons.TollGovernor
 import PMHadronsDecay.BoundStateOverlap
 import PMHadrons.CompositeStates
-import PMElementaryParticlesDecay.SubstrateTransition
 import Mathlib.Tactic
 
 /-!
@@ -22,9 +21,8 @@ boundary. The rate factorises into the three pieces the framework already names:
   constant `fπ`/`fK`;
 * the **phase space** is the two-body factor (`CompositePhaseSpace`).
 
-`emissionWidth_eq_partialWidth` writes `Γ` in the general `SubstrateTransition` form
-`|T|²·phaseSpace` with `T = √emissionWeight · overlap`, so the composite decay is an instance of
-the generic rate. The absolute `fπ` needs the composite's configuration (the overlap value) — the
+`emissionWidth_eq_partialWidth` writes `Γ` as `|T|²·phaseSpace` with
+`T = √emissionWeight · overlap`. The absolute `fπ` needs the composite's configuration (the overlap value) — the
 remaining open piece of item 2.
 -/
 
@@ -54,7 +52,7 @@ theorem emissionWidth_nonneg {ι : Type*} [Fintype ι] (ψ φ : Wavefunction ι)
     (mul_nonneg PMHadrons.TollGovernor.emissionWeight_pos.le (Complex.normSq_nonneg _)) hphase
 
 /-- **The composite decay is the general rate form.** `Γ = |T|²·phaseSpace` with the operator
-`T = √emissionWeight · overlap` (`SubstrateTransition.partialWidth`). -/
+`T = √emissionWeight · overlap`. -/
 theorem emissionWidth_eq_partialWidth {ι : Type*} [Fintype ι] (ψ φ : Wavefunction ι) (phase : ℝ) :
     emissionWidth ψ φ phase =
       Complex.normSq ((Real.sqrt PMHadrons.TollGovernor.emissionWeight : ℂ) * emissionOverlap ψ φ) *
