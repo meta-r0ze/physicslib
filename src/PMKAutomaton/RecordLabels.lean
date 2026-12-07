@@ -2,6 +2,7 @@ import PMKAutomaton.TypedModes
 import PMAction.Execution.ModeRecord
 import PMAction.Execution.RestProtocol
 import PMAction.Execution.MovingRecord
+import PMKAutomaton.WilsonRoots
 
 /-!
 # Bridge (b): a record carries an internal label
@@ -45,6 +46,12 @@ commutes with the record's update. So the bridge for the internal labels is the 
 * Electric charge (`onSites_keeps_charge`): the same for the internal charge, so the mass coupling
   conserves it. Hypercharge needs the scalar doublet's transport (PMConstants, the link transport
   form).
+* The walk (`rest_record_from_wilson`): the Wilson-root Hamiltonian at rest is the domain-wall
+  Hamiltonian with detuning `W - m0` on both walls (`WilsonRoots.hamiltonian_rest`); the record's
+  rest Hamiltonian `Hw (W - m0) 0` is it with the reference wall's detuning removed, which
+  `ReferenceDetuning.stationary_iff` forces when the reference persists stationary. The
+  Wilson-root Hamiltonian is on-site (`TypedModes.wilsonHamiltonian`), so it keeps charge and
+  generation (`onSites_keeps_charge`, `onSites_keeps_generation`).
 * `catalogue_records`: every right species `t` (`u`, `d`, `n`, `e`) in every generation `g` has a
   labelled record at rest: an eigenmode with the record's energy, charge `typeCharge t`, spin
   `S_z = +1/2` on its sites. The conserved species are the internal right-species refinement
@@ -304,5 +311,19 @@ theorem onSites_keeps_charge (c : Fin 3) (A : Matrix ConcreteFermion.Sites Concr
       ((1 : Matrix External External ℂ) ⊗ₖ chargeOperator c) * onSites c A := by
   unfold onSites
   exact lift_commutes c _ _
+
+/-! ## The walk and the record -/
+
+open ConcreteFermion in
+/-- **The record's rest Hamiltonian is the Wilson-root Hamiltonian at rest with the reference
+wall's detuning removed.** -/
+theorem rest_record_from_wilson (a : Fin 3 → ℝ) (m0 : ℝ) :
+    ReferenceDetuning.Hw (WilsonRoots.W a - m0) 0 =
+      WilsonRoots.rootHamiltonian a m0 0 -
+        fromBlocks 0 0 0 ((WilsonRoots.W a - m0) • ConcreteFermion.beta) := by
+  rw [WilsonRoots.root_hamiltonian_eq, WilsonRoots.hamiltonian_rest]
+  unfold ReferenceDetuning.Hw DomainWallSpectrum.H
+  rw [fromBlocks_sub]
+  congr 1 <;> simp
 
 end PMKAutomaton.RecordLabels

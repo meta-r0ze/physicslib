@@ -17,6 +17,7 @@
 
 ## Selection, frames and phases
 
+- Identify the wire's three coordinates (the Economy light operator, `OtherWallFlipEvent`/`CyclicSeesaw`) with the generation keys (`PMSubstrate.Generation`); the record side is done (KA `RecordLabels`: records carry a generation label that every on-site operator keeps). This is part of the frame item below.
 - Derive the physical sector frames before interpreting J or comparing at U = I (`ReferenceSelection.invariant_cost_tie`, `NativeMassBasis.diagonalizes_link`). The sector energies are FC's rows; what is open is the frame (the record basis the current acts in).
 - Derive a positive required transfer workload and identify the operational price with the native action; balance alone does not fix the amount (`TransferWorkLaw.zero_weight_minimum`, `policyOf_balanced`).
 - Justify reference-cost invariance and uniqueness on the actual clock/reference background, plus the physical PMNS row/column map (the family order is now supplied by PMFermionConstants `MassHop.ladder_order`: index 1 first, 0 second, 2 third; check the mu-tau balance of indices 0 and 2 against it) (`ReferenceFlavour.reference_omitted_pair_balance`; `ExchangeConventions.reference_not_raw_clock_orbit`).

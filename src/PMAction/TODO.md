@@ -11,8 +11,6 @@ the internal labels (charge, species) are in place (KA `RecordLabels.record_labe
 Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are listed in the
 [KA TODO](../PMKAutomaton/TODO.md#bridge-b-the-walks-labels-onto-a-record). Owned here:
 
-- **Wilson-root Hamiltonian.** Its Economy, flavour-to-wall and address intertwiner, and the charge
-  readout.
 - **Wall generator.** The directed generator against the odd root-seed obstruction
   (`WallRest.directed_generator`, KA `WallBridge.directed_not_root_seed`), and the beta-event
   execution.
