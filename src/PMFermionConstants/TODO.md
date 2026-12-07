@@ -1,20 +1,37 @@
 # PMFermionConstants — open work
 
-## Tier Ladder (in order)
+Rows and their status are in [OVERVIEW](OVERVIEW.md) ("Rows"). The lepton rows have no `model`
+premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder named premises).
 
-1. Foundations: the `model` premises in `CoefficientPremises.workList`, by where they reach (2026-12-06):
-   - Quark rows: "colour record has no owned boundary" = `IsolatedColourPremise` (only colour singlets persist isolated; derivation status in the EP TODO, confinement) plus `SupportIsolation.BoundaryOwnershipIdentification` (owning a boundary means isolated persistence); and localization without an owned boundary (`Localization`, colour only). This is confinement.
-   - t row only (budget level): `ReserveMarginIdentification`, `ZeroReserveIdentification`, `TwoBodyWeakWidth` (`LeadingSlots`, `Corrections`, `CorrectionsWeak`). No canonical row uses them. Derive the E8 width or drop the correction when the t row is done.
-   - Lepton rows: no `model` premise left. `BoundaryHolonomyOwnsPath` is a cited reading (PM-5 Protocol 1) with the rest proved (`BoundaryInterface`; SCOPE, Tier Ladder named premises).
-   - Done 2026-12-06: `SupportTyping` (`SupportDimension.support_typing_of_counts`), localization with an owned boundary (`Localization.localized_of_support_and_economy`).
+## `model` premises (`CoefficientPremises.workList`)
 
-2. Quark rows, compared only as ratios at one common scale (`ReadoutScale`: colour counts run, their ratios persist; t on shell). Data: lattice ratios, scale-free: ms/mud 27.23(10), mc/ms 11.766(30) (FLAG 2024, Nf = 2+1+1); mb/ms 53.93(12), mb/mc 4.577(8) (FNAL/MILC/TUMQCD 2018); mb/mc 4.586(12) (HPQCD 2021). The colour cone `D Delta^n` fails (mb/ms = 43); the old per-record hints were tuned to mixed-scale `m(m)` values and are dropped.
-   - Leading forms (2026-12-05) and pulls, leading order: s = `D Delta` (tier 1, closing: the D colour axes over the line, `colour_row`); b = `sigma Delta^2` (tier 2, carried); c = `Delta (Delta + D)` (hint). mc/ms 47/4 = 11.75 (-0.5 FLAG, -1.5 FNAL), mb/ms 215/4 = 53.75 (-1.5), mb/mc 215/47 = 4.574 (-0.3, -1.0). With the template's small terms (unit, -D, legs): 11.81, 54.03, 4.574, all within 1.5 sigma.
-   - b: in place. `MassHop.colour_carried_term`: with no owned boundary there is no orientation to reverse and no fixed interaction direction, so a carried branch is held in sigma directions (tau: chi orientations, `third_leading_term`). (i) in place as a reading: an owned boundary requires its references on configuration coordinates (`shared_requirements`), a colour record requires none (`BoundaryCredits.colour_requires_nothing`); held references read the direction, so tau keeps it fixed and colour does not. [Reading: a required reference reads the interaction direction.] (ii) done: `RowTemplate.colour_cone_inside_carried` (the cone's pairs lie inside the carried pairs). The b and s rows are in `RowTemplate` (`row_b`, `row_s`, colour legs D) and `b_over_s` gives 54.026 against mb/ms = 53.93(12) (+0.8 sigma).
-   - s: in place (`row_s`: `colour_row` at tier 1, closing, no carried term, no holonomy without an owned boundary).
-   - c: in place (`RowTemplate.row_c`). c covers its two packet kinds (`MassHop.charm_return_profile`): the colour line `D Delta` (packets with a closing branch) and a carried area `Delta^2` held in one direction (packets without). Bridge (2026-12-06): hop roots read interaction directions on the lattice (`MassHop.direction`: t+, t-, and the three spatial lines, `sigma = 5`); c's link reads all five (`charm_link_directions`), its closing branch is `t+` on the parent clock (`charm_closing_is_time`), tau's and b's links read none (`third_links_read_no_direction`). With state identity (`PersistenceMechanics.StateIdentity`) this gives 1 for c and sigma for b. The held direction is the parent clock's, which the colour record does not read (`colour_cadence_not_parent`), so line and area do not overlap. Protocol saving D - 1 (`charm_return_coordination`). Ratios: b/s 54.028, c/s 11.795 (+1.0 FLAG, +0.5 FNAL), b/c 4.580 (+0.4 FNAL, -0.5 HPQCD). tau: its hops read no direction; its owned boundary requires both references, which sit on the boundary wires, and those are the two time orientations (`RowTemplate.boundary_wires_are_time`): tau reads its time orientation, so 2 = chi with the orientation bit invisible. Reading left (cited, state identity): what a record holds is what a persisting component re-establishes every refresh. Position wires are the spatial lines by `configDim`'s definition (spacetime less time), so the boundary-wire identification follows from the counts.
-   - d, u (tier 0): read through composites; ms/mud gives d + u of about 12.6 in s-row units, so not the bare cone D. Cross-check already in the tower: PMFlavor's ms/md = 19.196 (`PMFlavor.Values.msOverMd_bounds`, Cabibbo texture) puts d near 8.9 in the same units. Lattice lead (not a mechanism): at rest the down record has two time steps that close every branch, the up record one (`MassHop.rest_on_time_steps`: [0, 0] against [0, 4]); two valid rest configurations against one would give mu/md = 1/2 (data about 0.47). No simple form yet fits ms/mud = 27.23(10) (it needs u + d of about 12.56 in s-row units). Open.
-   - t: budget level (`ZeroReserveIdentification`, model premise).
-3. Remaining mechanisms: colour Protocol, boundary-chart attachment, primitive A/B/C ownership, record W and R, colour isolation (confinement). A zero minimal-removal price is not a B Governor mechanism.
-4. mu at -2.3 sigma: the row is 206.76827225 against 206.7682827(46) (CODATA 2022), about 1.05(46)e-5 low. Checked (2026-12-06): the existing small terms are the wrong size (Margin 5.8e-7; one more leg 7.4e-3); carried legs do not apply (mu drops its long branches). No principled term of this size yet; do not fit.
-5. Neutrinos: derive a mass interface for neutral records. The charged interface does not read nu (`MassHop.neutrino_link_unread`).
+- **Quark rows: confinement.** "A colour record has no owned boundary" is
+  `IsolatedColourPremise` (EP TODO, confinement) plus `SupportIsolation.BoundaryOwnershipIdentification`
+  (owning a boundary means isolated persistence), and localization without an owned boundary
+  (`Localization`, colour only).
+- **t row (budget level).** `ReserveMarginIdentification`, `ZeroReserveIdentification`,
+  `TwoBodyWeakWidth` (`LeadingSlots`, `Corrections`, `CorrectionsWeak`). No canonical row uses them:
+  derive the E8 width or drop the correction when the t row is done.
+
+## Rows
+
+- **d and u (tier 0).** Read through composites. ms/mud = 27.23(10) (FLAG 2024) needs u + d of about
+  12.56 in s-row units, so not the bare cone D; PMFlavor's ms/md = 19.196
+  (`PMFlavor.Values.msOverMd_bounds`) puts d near 8.9. Lattice lead, not a mechanism: at rest the down
+  record has two time steps that close every branch, the up record one (`MassHop.rest_on_time_steps`),
+  which would give mu/md = 1/2 (data about 0.47). No form yet.
+- **t row.** At budget level (`ZeroReserveIdentification`).
+- **The muon at -2.3 sigma.** The row is 206.76827225 against 206.7682827(46) (CODATA 2022), about
+  1.05(46)e-5 low. The existing small terms are the wrong size (Margin 5.8e-7; one more leg 7.4e-3);
+  carried legs do not apply. No principled term of this size yet; do not fit.
+- **Neutrinos.** A mass interface for neutral records; the charged interface does not read ν
+  (`MassHop.neutrino_link_unread`).
+
+## Mechanisms
+
+- **Colour Protocol.**
+- **Boundary-chart attachment** (`SubsystemAudit.BoundaryChartAttachment`).
+- **Primitive A/B/C ownership.**
+- **Record W and R.**
+- **Colour isolation** (confinement; EP TODO). A zero minimal-removal price is not a B Governor
+  mechanism.

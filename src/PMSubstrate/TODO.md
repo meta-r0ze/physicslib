@@ -1,8 +1,19 @@
-# PMSubstrate — open work (todo)
+# PMSubstrate — open work
 
+The six terms are derived (OVERVIEW, "Six terms"). Their link to the Execution records is in
+PMAction OVERVIEW ("Necessity and price"); what is open there is PMAction's (bridge (b)).
 
+## Occupancy cost
 
-## Missing implications
+- **Composite footprints.** Connect admitted configurations to their phase-account footprints and cell
+  ledgers. For a record, events are its mass at the physical tick (`ClockScale.mass_reading_iff`,
+  PMAction `ModeRecord.tick_forced`). Open: the footprint-to-record bridge for the composite ledgers
+  (Hadrons `Occupancy`, `NucleonBase`: their cell counts as a composite's lines, PMAction
+  `CompositeExecution`). Do not identify classical reversal counts with phase units without a bridge.
+
+## Postulates: missing implications
+
+Not on the work path: these are the substrate's postulates (SCOPE), listed so each stays visible.
 
 | Intended step | What is needed | Why the current premise is insufficient |
 | --- | --- | --- |
@@ -13,22 +24,6 @@
 | E8 -> clock/sectors/costs | Derive the physical sector choice, clock interpretation, events, weights, signs, saturation and normalizations | Existence of these objects in E8 does not prove that the vacuum dynamics selects or uses them. |
 | Geometric index -> electromagnetic response | Compute the normalized infrared electromagnetic response from that same dynamics; the six terms price a minimal defect (OVERVIEW, "Six terms"); `alpha = 1/Z_geo` is its admittance per cycle | Defining a reciprocal index or assuming the Maxwell matching coefficient does not compute the physical coupling. |
 
-## The six terms and the Execution layer
-
-The six terms are derived (OVERVIEW, "Six terms": `NetIndex`, `PersistenceEvents`,
-`CapacityBarbier`, `Descartes`, `TollFilters`, `PersistenceMaximin`, `MainTheorem`) as the expected
-transitions per cycle of a minimal defect, under the postulates and PM-1's stated readings. Open:
-the same defect as a record of PMAction `Execution/` (comparison in PMAction OVERVIEW, "Necessity
-and price"): Capacity agrees exactly (PMAction `DefectPrice.capacity_two_ways`). Toll and Protocol: the record gives
-the price `c₀` and presence, System 2 the frequencies (`DefectPrice.toll_price_pos_iff`). Open: those
-frequencies computed from a record acting on vertex configurations (PMAction TODO, bridge (b)).
-
-## Occupancy cost
-
-- Connect admitted configurations to their phase-account footprints and cell ledgers. One event is one radian per refresh; for a record this is now its update phase at the physical tick (`ClockScale.mass_reading_iff`, PMAction `ModeRecord.tick_forced`), so a record's events are its mass. Open: the footprint-to-record bridge for the composite ledgers (Hadrons `Occupancy`, `NucleonBase`: their cell counts as a composite's lines, PMAction `CompositeExecution`). Do not identify classical reversal counts with phase units without a bridge.
-
-## Current priority
-
-Specify the microscopic vacuum state, update, probe and physical operator sectors without
-mentioning E8, 43, the six-term expression or the target decimal. Then require each
+Route for all six: specify the microscopic vacuum state, update, probe and physical operator sectors
+without mentioning E8, 43, the six-term expression or the target decimal; then require each
 selection theorem to rule out alternatives within that explicitly stated class.

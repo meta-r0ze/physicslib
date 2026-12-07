@@ -5,7 +5,7 @@ import PMSubstrate.OccupancyCost
 /-!
 # The record at rest as an admitted execution
 
-The first instance of `AdmittedExecution` (PMAction TODO, Admission): a record that sits on its
+The first instance of `AdmittedExecution` (PMAction OVERVIEW, "Execution"): a record that sits on its
 site (a pure time step, no spatial motion), read pillar by pillar.
 
 | Pillar | Reading | Here |

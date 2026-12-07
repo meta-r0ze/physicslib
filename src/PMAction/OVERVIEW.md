@@ -320,8 +320,7 @@ Hermitian `H`, unitary transport of a normalized `φ`, with two-branch response
 
 An object's own substrate execution read as a six-pillar `PersistenceMechanics.PillarNecessity.Model`,
 in three layers: **records** (one object), **interfaces** (a composite and its parts, Paper III's
-three nested rules), **transitions** (one execution handing off to others). Open work: TODO,
-"Execution".
+three nested rules), **transitions** (one execution handing off to others). Open work: TODO.
 
 | Module | Layer | Checked results |
 | --- | --- | --- |
@@ -526,6 +525,16 @@ shows closed injective updates cannot finitely prepare a stationary state.
   `E U E† + I − E E†` (unitary on all labels, same readout, no extra labels).
 
 ## Gauge, Yang–Mills and limits
+
+**Area law at the derived coupling (named input `AreaLawInput`).** `GaugePriceScale` fixes
+`β = 1/2` on `Re tr(1 − U)` (`β_W = N/2`). At `β = 1/2` the fundamental character coefficient of
+`exp(β Re tr U)` on SU(3) is `u = 0.093` (Haar Monte Carlo), so the leading-order string tension
+`-ln u ≈ 2.4` per plaquette is positive. Proof routes checked (2026-12-06): `MassGap`'s polymer
+criterion (`SlabGap`, `√q ≤ 1/(16 (D+1)^2)`) needs a parameter near `1e-14`, 13 orders below `u`;
+plain surface counting (`tools/area_law_surface_count.py`: 1, 21, 423, 8524, 174510, growth about
+20) gives `u · 20 ≈ 1.9 > 1`. The expansion is far from its edge (tetrahedra weigh `9 u^4 ≈ 7e-4`).
+So the area law is a named lattice input (SCOPE); a proof needs correlation inequalities or a
+renormalization step (see `4D_Wilson_Loop_RG` in the shared folder).
 
 `GeometricGauge`, `ReciprocalLinks`, `ReciprocalReflection` give the geometric
 configuration-space gauge action and Gibbs invariance, with one reciprocal-link

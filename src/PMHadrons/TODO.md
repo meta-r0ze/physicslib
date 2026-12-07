@@ -47,7 +47,7 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 ## Six-pillar necessity: execution bridges still open
 
-Each row closes in one of three layers (PMAction TODO, "Execution"): a record (the object's own execution as a six-pillar `PillarNecessity.Model`,
+Each row closes in one of three layers (PMAction OVERVIEW, "Execution"): a record (the object's own execution as a six-pillar `PillarNecessity.Model`,
 `PMAction.Execution.AdmittedExecution`, `ModeRecord`), an interface between a composite and its
 parts (Paper III's three nested rules: overhead within capacity, encoding relative to a reference,
 transfer within reserve), or a transition (`PMAction.Execution.TransitionExecution`, `CompositeTransition`). The audit

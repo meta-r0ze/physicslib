@@ -30,10 +30,9 @@ components nonzero (`restMode_both`). With it the record at rest is a complete a
 
 Spectrum of `Hw d 0` (checked numerically): `+-sqrt(d^2 + 1)` twice each and `0` four times (the
 two single-wall reference modes and two zero modes on both walls). So `restMode` is the gapped
-branch: in hop units its eigenphase per tick is at least `tau`. Which mode is the light record, and
-the tick duration `tau` that converts hop units to ticks, are the calibration in PMAction TODO
-("wall and wire inputs"); with `tau = 1` the gapped branch has `theta >= 1`, far above the
-electron's `1/Delta`.
+branch: in hop units its eigenphase per tick is at least `tau`; with `tau = 1` it has `theta >= 1`,
+far above the electron's `1/Delta`. The light record is `MovingRecord.lightRecord` with FC's row as
+its mass, and the tick is derived (`PMSubstrate.ClockScale.recordTick`, `1/Delta` electron units).
 
 `restRecord`: the same execution on its substrate state (`ModeRecord.modeRecord`: the clock and
 the occupied amplitude under the full update; feedback the conserved amplitude norm).

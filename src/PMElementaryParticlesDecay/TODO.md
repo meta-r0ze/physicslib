@@ -1,17 +1,44 @@
 # PMElementaryParticlesDecay — open work
 
-## Remaining radiative and propagator work
+Each decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; the muon is
+`MuonDecay.muonChannel`, rate = full width); results are in [OVERVIEW](OVERVIEW.md).
 
-1. **F1 inclusive cancellation and identification.** `RadiativeDiagrams` now defines the vertex numerator/kernel on the Feynman simplex, both external-emission diagrams, their trace/Jacobian, the virtual/real regulated rates and `massivePhotonRate`. The same photon mass is used throughout; the existing self-energy and Dirac matrices are reused. `vertexDenominator_pos` proves interior non-singularity; `electron_half_log` extracts the exact log contribution. Still open: basis transport from the tool, physical continuum/UV-subtraction/real-measure identification, convergence at singular boundaries, cancellation of all regulator-dependent logs in the inclusive sum, and the zero-regulator pointwise limit equal to `RadiativeFactor.F1`. Its closed-form integral is already proved, not this identification. Numerical samples have no certified regulator/quadrature error. The dispersive input can be written `RadiativeDispersion.runningElectronLoop me RadiativeDiagrams.massivePhotonRate`, but is not yet certified. Bulk-to-continuum tail/outer-zone estimates remain PMAction work.
-2. **W propagator remainder.** `WPropagator` derives 3/5 as twice the normalized first moment 3/10 of F0. The W transfer is p-k = pe+kbar, justified by contact recoil exchange, not the neutral neutrino pair p-pe. Bound the integrated higher-order remainder and the massive-daughter/longitudinal corrections before replacing the named first-order approximation.
-3. **Two-loop electron-loop enclosure.** `RadiativeDispersion.electronLoop` and `runningElectronLoop` define the exact dispersive functional with 1/6 normalization and no extra 1/(6 pi) scheme constant. `spectralDensity_bounds` gives 0 <= rho <= 3/2; `electronKernel_integrable` proves convergence conditional on a measurable kernel and an integrable absolute massive-rate envelope. Derive that envelope for the actual inclusive Gamma1, certify its tails, quadrature and regulator error, and enclose the scored coefficient. No certified 3.22034 or physical-electron-mass replacement follows yet.
-4. **Photonic two-loop part.** Rebuild or derive it; the supplied photonic and muon-loop constants remain named model premises. Do not change the value to match a numerical check.
-5. **Tau corrections beyond common parent factors.** Derive threshold matching in `tauAlphaInv` and bound massive-daughter radiative/W effects and higher orders. Common one-loop radiative and first-order W factors are applied: `universality_bounds` = 1.3458e6–1.3461e6 (pull -0.737 to -0.657 against 1.3486(38)e6). They cancel in B_mu/B_e (`common_parent_cancels`): 0.9724–0.9727 (pull -1.358 to -1.250 against 0.9762(28)). No tau two-loop coefficient is supplied.
-6. **Remaining registry inputs.** Derive the mass-row, measure, external-amplitude, all-final threshold and survival-family identifications. Tighten the unchanged muon lifetime enclosure before claiming its central prediction lies inside the one-sigma MuLan band: the current interval contains MuLan's central value, while its e8p midpoint is +2.00 sigma. Tau hadronic channels need the colour record and strong dressing.
+## Radiative factor and W propagator
 
-## From EP (decay items)
+- **F1 inclusive cancellation and identification.** `RadiativeDiagrams` defines the vertex kernel on
+  the Feynman simplex, both external-emission diagrams, their trace/Jacobian, the regulated virtual
+  and real rates and `massivePhotonRate` (one photon mass throughout); `vertexDenominator_pos`,
+  `electron_half_log`. Open: basis transport from the tool; the continuum, UV-subtraction and
+  real-measure identification; convergence at singular boundaries; cancellation of the
+  regulator-dependent logs in the inclusive sum; the zero-regulator pointwise limit equal to
+  `RadiativeFactor.F1` (its integral is proved, not this identification).
+- **W propagator remainder.** `WPropagator` derives 3/5 as twice the normalized first moment 3/10 of
+  F0 (W transfer `p - k = pe + kbar`). Bound the integrated higher-order remainder and the
+  massive-daughter/longitudinal corrections.
+- **Two-loop electron-loop enclosure.** `RadiativeDispersion.electronLoop`, `runningElectronLoop`
+  (1/6 normalization, no extra 1/(6 pi)); `spectralDensity_bounds`; `electronKernel_integrable`
+  (conditional). Derive the integrable envelope for the actual inclusive Gamma1, certify tails,
+  quadrature and regulator error, and enclose the scored coefficient 3.22034.
+- **Photonic two-loop part.** Rebuild or derive it; the photonic and muon-loop constants stay named
+  `model` premises. Do not change the value to match a numerical check.
+- **Tau beyond common parent factors.** Threshold matching in `tauAlphaInv`; bound massive-daughter
+  radiative and W effects and higher orders. No tau two-loop coefficient is supplied.
+- **Muon lifetime enclosure.** Tighten it: the interval contains MuLan's central value, but its e8p
+  midpoint is +2.00 sigma because the interval is about 5 sigma wide.
+- **Registry identifications.** The mass-row, measure, external-amplitude, all-final threshold and
+  survival-family identifications (`DecayPremises.workList`).
 
-- Muon decay as a transition: in place (`MuonTransition`: the muon composite, five coordinate lines at the physical tick (FC `RowRecord.muonComposite`), hands off to three light records, `muonTransition_holds` via `PMAction.Execution.CompositeTransition`; handoff law `DecayLaw.ticks_exact`). The carry's form is forced: a persisting product has one frequency, so it starts on one branch of its record (`carry_lands_on_a_branch`, `ExternalStates.persistent_on_shell`); its overall phase is free (`PMAction.RayPersistence.persists_smul`); its branch sign is the conjugation label, not seen by the record (`ModeRecord.flag_branch_symm`), fixed by lepton number at the vertex (EP); the weight of each final cohort is the squared carrier-product amplitude (`handoffWeight`). Open: where the open channel sits in the composite (`open_channel_not_persists` is a one-line statement: a line, the binding or the interface); the map from catalogue states (protocol, tier) to records for the other rows (FC `RowRecord`: electron and muon done); the neutrino light masses. The channel's per-tick cost is in place for the muon (`MuonDecay.tickCost`: full width times the derived tick, about `1.36e-17`; `lifetime_from_ticks`); for other channels it follows the same way once their widths are in place.
-- Derive which cheaper final attains the nearest gap (`SectorStability`).
-- Derive the charged-current-only decay rule and neutrino thresholds; Q/B/L alone allow the radiative final (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`). Consume PMFlavor's radiative suppression result.
-- Bind external states to admitted decay executions (`ExternalStates`). Each decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; the muon is `MuonDecay.muonChannel`); partial rates and handoff weights are channel shares (`MuonTransition.handoffWeight`). For a same-generation lepton current Map is `1`; a generation-changing current needs its Map (PMFlavor).
+## Channels and transitions
+
+- **Where the open channel sits in the composite.** `MuonTransition.open_channel_not_persists` is a
+  one-line statement; place it in a line, the binding or the interface (PMAction TODO, the whole's
+  record).
+- **Catalogue states to records** for the rows beyond the leptons (FC `RowRecord`).
+- **Neutrino light masses** for the products (FC TODO, neutrinos).
+- **External states.** Bind external states to admitted decay executions (`ExternalStates`). A
+  generation-changing current needs its Map (PMFlavor).
+- **Nearest cheaper final** (`SectorStability`).
+- **Charged-current-only rule and neutrino thresholds.** Q/B/L alone allow the radiative final
+  (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`); consume PMFlavor's
+  radiative suppression result.
+- **Tau hadronic channels.** Need the colour record and strong dressing.

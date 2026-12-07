@@ -4,7 +4,7 @@ import PMAction.DomainWallSpectrum
 # The walls' drives at rest and in motion
 
 The record's Protocol pillar reads its two components as the two walls of the domain-wall
-Hamiltonian `DomainWallSpectrum.H` (PMAction TODO, Admission; the `UnitaryProtocol` input of `RestExecution`). This
+Hamiltonian `DomainWallSpectrum.H` (PMAction OVERVIEW, "Execution"; the `UnitaryProtocol` input of `RestExecution`). This
 module gives the two facts that decide whether Protocol is forced.
 
 * `rest_zero_modes`: with no momentum and no detuning, a chirality `+1` vector on wall 1 and a

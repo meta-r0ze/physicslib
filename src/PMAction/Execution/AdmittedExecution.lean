@@ -5,7 +5,7 @@ import PersistenceMechanics.PillarNecessity
 
 Across the tower, items that ask for an "admitted", "occupied" or "executed" object all ask for
 the same thing: an instance of `PersistenceMechanics.PillarNecessity.Model` built from the
-system's own substrate execution, with `Persists` proved (PMAction TODO, Admission). This module
+system's own substrate execution, with `Persists` proved (PMAction OVERVIEW, "Execution"). This module
 fixes the shape of such an instance. The local admission rule for the update's factors (unitary,
 local, priced) is `PMAction.Admission`; a unitary update is what closes Governor
 (`PersistenceMechanics.UnitaryPillars.feedback_governor`).

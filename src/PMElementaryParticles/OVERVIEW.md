@@ -73,6 +73,14 @@ helicities and W/Z/gluon polarizations are O.
 | Isolated colour | P `Catalogue.IsolatedColourPremise` | 18 matter components + 4 electroweak directions | Confinement is not derived |
 | Both | `Catalogue.persistent_subset` | Necessary membership | Not a recurrence or stability proof |
 
+**Confinement is not a record statement.** The Map and Margin routes (KA `ColourMap`:
+`vacuum_reference_not_persistent`, `held_colour_not_persists`, `symmetric_move_free`;
+`UncorrectedWander.robust_set_component`, `robust_set_path`; `lone_colour_no_readout`,
+`pair_readout_invariant`) show that an isolated non-singlet's colour is unreadable and cannot be part
+of a persisting record. They do not exclude the object: a record that reads "this object, any
+colour" is untouched. The Capacity route (`PersistenceMechanics.FluxShells.isolated_source_not_persists`:
+an isolated source pays for every shell around it) can; its inputs are in the TODO.
+
 ## Conservation and stability
 
 | Quantity | Certificate | Open |
