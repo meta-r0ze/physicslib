@@ -48,6 +48,7 @@ import PMAction.LightSpectrum
 import PMAction.CarrierRatio
 import PMKAutomaton.RestSchedule
 import PMKAutomaton.SubstrateSchedule
+import PMKAutomaton.VertexTicks
 import PMKAutomaton.FlipReadPricing
 import PMKAutomaton.NodeCarriers
 import PMKAutomaton.SectorPillars

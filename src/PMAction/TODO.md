@@ -15,9 +15,10 @@ Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are list
   `exp(-i tau H)` to first order (`Execution.TickSplit.tick_first_order`; the wall hop is on-site, KA
   `RecordLabels.onsite_is_domain_link`). Open: a bound on the second-order remainder (the factors'
   commutators) at the physical tick `1/Delta`.
-- **Toll and Protocol frequencies from a record.** System 2's `f_TOL` and the Protocol successor's
-  address set, from the record's update acting on vertex configurations (legs, interaction
-  direction, target address). A record has no vertex label space yet (`Execution/DefectPrice`).
+- **Toll and Protocol frequencies from a record.** The label spaces are on the refresh (KA
+  `VertexTicks.record_toll`: legs = active-tick services, uniform for every labelling; target =
+  axis × tick cell). Open: the record update acting on these configurations, so that the keeping
+  filter and the Protocol successor come from the update, not from System 2's filter.
 
 ## Records
 
