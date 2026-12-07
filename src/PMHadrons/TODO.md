@@ -13,8 +13,9 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   `ReadoutScale`) are not used here: the hadron ledgers count quarks as `η` and integers. Reconcile
   the two (the light quarks are FC TODO, d and u).
 - **Composite instances.** In place: the nucleon (`NucleonInterface`), `π⁺` and `K⁺`
-  (`MesonLines.pionPlus_binding_holds`, `kaonPlus_binding_holds`: full lines plus one binding line).
-  Open: `π⁰` (its lines are not full; its binding fits their slack), the mesons' binding Protocol and
+  (`MesonLines.pionPlus_binding_holds`, `kaonPlus_binding_holds`: full lines plus one binding line),
+  `π⁰` (`pion0_binding_holds`: two lines not full, binding paid from their slack).
+  Open: the mesons' binding Protocol and
   labels, and the nucleon's whole (the proton's persists, the neutron's is viable only until its
   handoff).
 

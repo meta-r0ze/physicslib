@@ -28,7 +28,8 @@ Leptons differ: their bindings fit their lines' slack (FC `RowRecord.muon_bindin
 `tau_binding_holds`). One ledger cell is one minimal defect (`cell_is_minimal_defect`): its Capacity
 is one line's largest booking per cycle and its upkeep the defect's other five terms. The charged
 mesons are composites of full lines with one binding line of their own (`pionPlus_binding_holds`,
-`kaonPlus_binding_holds`).
+`kaonPlus_binding_holds`). `π⁰` is two lines, not full, whose binding (the two cells' upkeep,
+`2u/Delta` per tick) fits their slack, with no cells of its own (`pion0_binding_holds`).
 -/
 
 noncomputable section
@@ -194,6 +195,56 @@ theorem kaonPlus_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity
         c.interface.source c.interface.load :=
   lines_binding_holds q b w _ kaonPlusOverhead_nonneg Real.pi Real.pi le_rfl hb hq
     (by rw [sub_self, mul_zero, add_zero]; exact kaonPlusOverhead_le)
+
+/-- `π⁰`'s overhead per tick: the two cells' upkeep (the binding's work, `cell_is_minimal_defect`)
+over `Delta`. -/
+def pion0Overhead : ℝ := 2 * upkeep / (PMSubstrate.E8Values.Delta : ℝ)
+
+theorem pion0Overhead_nonneg : 0 ≤ pion0Overhead := by
+  unfold pion0Overhead
+  rw [delta_real]
+  have h := upkeep_bounds
+  exact div_nonneg (by linarith [h.1]) (by norm_num)
+
+/-- Each of `π⁰`'s two lines carries half its mass: phase `pion0/(2 Delta)` per tick. -/
+def pion0Beta : ℝ := CompositeMasses.pion0 / (2 * (PMSubstrate.E8Values.Delta : ℝ))
+
+theorem pion0Beta_le : pion0Beta ≤ Real.pi := by
+  unfold pion0Beta
+  rw [delta_real, div_le_iff₀ (by norm_num)]
+  have h := CompositeMasses.pion0_value
+  have hp := Real.pi_gt_d2
+  linarith [h.2]
+
+private theorem pion0_eq : CompositeMasses.pion0 = 2 * (Real.pi * 43 + upkeep) - 10 + 1 / 14 := by
+  unfold CompositeMasses.pion0
+  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.nu_eq,
+    cellBudget_split, delta_real]
+  norm_num
+
+/-- **`π⁰`'s binding fits its lines' slack**: the two cells' upkeep is at most `2(pi - beta)`. -/
+theorem pion0_fit : pion0Overhead ≤ 0 + (((1 : ℕ) : ℝ) + 1) * (Real.pi - pion0Beta) := by
+  unfold pion0Overhead pion0Beta
+  rw [pion0_eq, delta_real]
+  have h := upkeep_bounds
+  push_cast
+  linarith [h.2]
+
+open PMAction.Execution PMAction.Execution.MovingRecord in
+/-- **`π⁰` as a composite:** two lines, not full, and a binding paid from their slack (no cells of
+its own), as the leptons' are. -/
+theorem pion0_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
+    (q : Fin 2 → LightParams) (b : Q)
+    (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
+    (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ pion0Beta * (PMSubstrate.E8Values.Delta : ℝ)) :
+    let c := linesComposite (n := 1) q b w pion0Overhead pion0Overhead_nonneg 0
+    (∀ i, (c.part i).Persists) ∧
+      PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent c.binding ∧
+      c.interface.overhead ≤ c.interface.capacity + c.slack ∧
+      PersistenceMechanics.ImpedanceMatching.Admissible c.interface.incident c.interface.reserve
+        c.interface.source c.interface.load :=
+  lines_binding_holds q b w _ pion0Overhead_nonneg 0 pion0Beta pion0Beta_le hb hq pion0_fit
 
 /-- **The nucleon's line count two ways.** Its interface carries the cone's phase `Delta` per tick;
 three part lines leave at most `3 pi` of slack, so the binding needs `ceil((Delta - 3 pi)/pi) = 11`
