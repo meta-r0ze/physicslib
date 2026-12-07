@@ -11,10 +11,10 @@ the internal labels (charge, species) are in place (KA `RecordLabels.record_labe
 Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are listed in the
 [KA TODO](../PMKAutomaton/TODO.md#bridge-b-the-walks-labels-onto-a-record). Owned here:
 
-- **Finite-tick coin.** The wall hop is on-site (KA `RecordLabels.onsite_is_domain_link`), so the
-  root-seed obstruction (`WallBridge.directed_not_root_seed`) does not apply. Open: KA's ordered coin
-  product (`VacuumSplit.onsiteCoin`) against the record's update `exp(-i tau H)`, i.e. the beta-event
-  execution of one tick.
+- **Finite-tick remainder.** The ordered tick (`WilsonSplit.momentumUpdate`) is the record's update
+  `exp(-i tau H)` to first order (`Execution.TickSplit.tick_first_order`; the wall hop is on-site, KA
+  `RecordLabels.onsite_is_domain_link`). Open: a bound on the second-order remainder (the factors'
+  commutators) at the physical tick `1/Delta`.
 - **Toll and Protocol frequencies from a record.** System 2's `f_TOL` and the Protocol successor's
   address set, from the record's update acting on vertex configurations (legs, interaction
   direction, target address). A record has no vertex label space yet (`Execution/DefectPrice`).
