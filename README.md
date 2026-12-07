@@ -61,11 +61,11 @@ Every value has a Lean proof chain that can also be outputted:
 ```
 
 ## Audit
-e8p can also generate audits for some or all of the results using --audit
+e8p can also generate only the audits for some or all of the results using --audit
 
 | Selection | Scored comparisons | χ² | Reduced χ² |
 |---|---:|---:|---:|
-| Constants | 7 | 2.031 | 0.290 |
+| PMConstants | 7 | 2.031 | 0.290 |
 
 ## Atoms
 
@@ -82,9 +82,9 @@ You can point your AI at this repo without compiling the Lean and ask questions 
  * Does this cross the "too many coincidences and requires further investigation" line?
  * Give me an overview of how the systems stack from persistence through the E8 system followed by elementary particles, hadrons, nucleus, shell, and atoms
  * Give me a dependency-ordered map of the Lean libraries and `e8p`, and say in one sentence what each one owns.
- * Why E8? Walk me through the substrate argument in `src/PMSubstrate/OVERVIEW.md` and the `Research/` alternatives. What is forced, and what is assumed?
+ * Why E8? Walk me through the substrate argument in `src/PMSubstrate/OVERVIEW.md`. What is forced, and what is assumed?
  * Why does this substrate have three generations of matter?
- * How does the muon width and lifetime come out of `PMElementaryParticles`?
+ * How does the muon width and lifetime come out of `PMElementaryParticlesDecay`?
  * Can this make falsifiable predictions, how many?
  * Can you create a new proof to contribute back?
 
@@ -100,4 +100,3 @@ TODO.md  what remains open and roadmap for additions
 
 How a lattice gives continuum results, and when it does not, is explained in
 [`src/PMElementaryParticlesDecay/PolarMeasure.lean`](src/PMElementaryParticlesDecay/PolarMeasure.lean).
-
