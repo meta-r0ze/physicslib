@@ -20,7 +20,7 @@ bridge item.
 
 ## Composites
 
-Line additivity, which the composites need, is in the KA TODO (`LineCount`, `hadd`). In place:
+Line additivity is KA `LineCount.independent_lines_add`. In place:
 the muon and tau with their bindings and credits (FC `RowRecord`), `π⁺` and `K⁺` as full lines plus
 one binding line and `π⁰` as two lines whose binding fits their slack (Hadrons `MesonLines`), one
 cell as one minimal defect (`MesonLines.cell_is_minimal_defect`), the booking

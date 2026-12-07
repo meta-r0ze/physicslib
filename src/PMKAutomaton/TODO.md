@@ -20,8 +20,6 @@ every right species in every generation is such a labelled record (`catalogue_re
 
 ## Sector pillars
 
-- **Capacity: line additivity.** Additivity and occupation of independent lines
-  (`LineCount.sector_needs_lines`, `hadd`). The muon and tau composites need it (FC `RowRecord`).
 - **Protocol: counted events.** The instrument turning coherent wall exchange
   (`PMAction.RestProtocol.restProtocol_coherent`) into counted events.
 - **Toll: per-leg price.** The primitive-to-tick registration and the mandatory leg services, before

@@ -13,10 +13,11 @@ is capacityTerm baseline = pi*Delta events. This is an aliasing bound and
 an attained maximum of the phase reading, not a selected physical state.
 A classical trajectory reversal is not identified with one such phase unit.
 
-The line-count theorem explicitly assumes independent lines whose chosen
-real rest phases add to the sector phase m. This additivity is an input:
-it is not inferred from roots, channel counts, or the principal argument
-of a product. Each line's per-tick principal phase is at most pi, so
+The line-count theorem assumes independent lines whose real rest phases add
+to the sector phase m. For lines that do not interact this is a theorem:
+under the Kronecker sum of their Hamiltonians the product mode's eigenvalue
+is the sum (`independent_lines_add`); interaction is the binding, priced as
+the interface overhead. Each line's per-tick principal phase is at most pi, so
 n lines have total at most n*pi*Delta and n >= ceil(m/(pi*Delta)).
 No occupied line count, tensor factorization or physical phase branch is
 selected by this arithmetic.
@@ -167,5 +168,40 @@ theorem electron_unit_line_count (n : ℕ) (m : ℝ) (phase : Fin n → ℝ)
  refine ⟨additive_line_count n m phase hline hadd,?_⟩
  have h := event_unit_fork n 1 m phase (by norm_num) hm hline (by simpa using hadd)
  simpa using h
+
+/-! ### Additivity from independent lines
+
+`hadd` above is an input there. It holds for lines that do not interact: two such lines run under
+the Kronecker sum of their Hamiltonians (each acts on its own factor), and on the product of their
+modes the eigenvalue is the sum (`independent_lines_add`). The phase per tick is the eigenvalue
+times the tick (`PMAction.Execution.ModeRecord.modeUpdate_mode`), so the phases add. Interaction
+between the lines is the binding, priced separately as the interface overhead
+(`PMAction.Execution.CompositeExecution`). -/
+
+open scoped Kronecker in
+private theorem kron_action {X Y : Type*} [Fintype X] [Fintype Y]
+    (A : Matrix X X ℂ) (B : Matrix Y Y ℂ) (ψ : X → ℂ) (χ : Y → ℂ) :
+    (A ⊗ₖ B) *ᵥ (fun p : X × Y => ψ p.1 * χ p.2) = fun p => (A *ᵥ ψ) p.1 * (B *ᵥ χ) p.2 := by
+  ext ⟨i, j⟩
+  simp only [Matrix.mulVec, dotProduct, kroneckerMap_apply, Fintype.sum_prod_type]
+  rw [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro l _
+  ring
+
+open scoped Kronecker in
+/-- **Independent lines add their energies.** -/
+theorem independent_lines_add {X Y : Type*} [Fintype X] [Fintype Y] [DecidableEq X]
+    [DecidableEq Y] (H₁ : Matrix X X ℂ) (H₂ : Matrix Y Y ℂ) (v : X → ℂ) (w : Y → ℂ) (E₁ E₂ : ℂ)
+    (h₁ : H₁ *ᵥ v = E₁ • v) (h₂ : H₂ *ᵥ w = E₂ • w) :
+    (H₁ ⊗ₖ (1 : Matrix Y Y ℂ) + (1 : Matrix X X ℂ) ⊗ₖ H₂) *ᵥ (fun p : X × Y => v p.1 * w p.2) =
+      (E₁ + E₂) • (fun p : X × Y => v p.1 * w p.2) := by
+  rw [Matrix.add_mulVec, kron_action, kron_action, h₁, h₂, Matrix.one_mulVec, Matrix.one_mulVec]
+  ext p
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  ring
 
 end PMKAutomaton.LineCount
