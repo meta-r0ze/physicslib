@@ -55,27 +55,27 @@ private theorem lines_eq {m : ℝ} (n : ℕ) (h1 : ((n : ℝ) - 1) * (Real.pi * 
 theorem pion0_lines : lines CompositeMasses.pion0 = 2 := by
   have h := CompositeMasses.pion0_value
   have hp1 := Real.pi_gt_d2; have hp2 := Real.pi_lt_d2
-  exact lines_eq 2 (by push_cast; nlinarith) (by push_cast; nlinarith) (by norm_num)
+  exact lines_eq 2 (by push_cast; linarith [h.1]) (by push_cast; linarith [h.2]) (by norm_num)
 
 theorem pionPlus_lines : lines MesonMasses.pionPlus = 3 := by
   have h := MesonMasses.pionPlus_value
   have hp1 := Real.pi_gt_d2; have hp2 := Real.pi_lt_d2
-  exact lines_eq 3 (by push_cast; nlinarith) (by push_cast; nlinarith) (by norm_num)
+  exact lines_eq 3 (by push_cast; linarith [h.1]) (by push_cast; linarith [h.2]) (by norm_num)
 
 theorem kaonPlus_lines : lines CompositeMasses.kaonPlus = 8 := by
   have h := CompositeMasses.kaonPlus_value
   have hp1 := Real.pi_gt_d2; have hp2 := Real.pi_lt_d2
-  exact lines_eq 8 (by push_cast; nlinarith) (by push_cast; nlinarith) (by norm_num)
+  exact lines_eq 8 (by push_cast; linarith [h.1]) (by push_cast; linarith [h.2]) (by norm_num)
 
 theorem proton_lines : lines CompositeMasses.proton = 14 := by
   have h := CompositeMasses.proton_value
   have hp1 := Real.pi_gt_d2; have hp2 := Real.pi_lt_d2
-  exact lines_eq 14 (by push_cast; nlinarith) (by push_cast; nlinarith) (by norm_num)
+  exact lines_eq 14 (by push_cast; linarith [h.1]) (by push_cast; linarith [h.2]) (by norm_num)
 
 theorem neutron_lines : lines CompositeMasses.neutron = 14 := by
   have h := CompositeMasses.neutron_value
   have hp1 := Real.pi_gt_d2; have hp2 := Real.pi_lt_d2
-  exact lines_eq 14 (by push_cast; nlinarith) (by push_cast; nlinarith) (by norm_num)
+  exact lines_eq 14 (by push_cast; linarith [h.1]) (by push_cast; linarith [h.2]) (by norm_num)
 
 /-- One cell's upkeep beyond its full line: `α⁻¹ - pi Delta`. -/
 def upkeep : ℝ := PMSubstrate.geometricIndex - PMSubstrate.capacityTerm PMSubstrate.baseline
@@ -89,8 +89,9 @@ theorem cellBudget_split :
   ring
 
 theorem upkeep_bounds : 1.947 < upkeep ∧ upkeep < 1.948 := by
+  have h : ((PMSubstrate.baseline.period : ℕ) : ℝ) = 43 := by norm_num [PMSubstrate.baseline]
   unfold upkeep PMSubstrate.capacityTerm
-  rw [PMSubstrate.geometricIndex_exact]
-  norm_num [PMSubstrate.baseline]
+  rw [PMSubstrate.geometricIndex_exact, h]
+  constructor <;> linarith [Real.pi_pos]
 
 end PMHadrons.MesonLines
