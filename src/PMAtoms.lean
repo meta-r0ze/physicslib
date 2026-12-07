@@ -1,4 +1,5 @@
 import PMHadrons
+import PMHadronsDecay
 import PMAtoms.Invariants
 import PMAtoms.E8AtomValues
 import PMAtoms.NuclearShells

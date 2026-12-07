@@ -7,6 +7,7 @@ import PMElementaryParticles
 import PMFermionConstants
 import PMFlavor
 import PMHadrons
+import PMHadronsDecay
 import PMAtoms
 import PMCosmology
 import Classification

@@ -1,7 +1,7 @@
-import PMHadrons.Emission
+import PMHadronsDecay.Emission
 import PMHadrons.NucleonBase
-import PMHadrons.PionWidth
-import PMHadrons.KaonWidth
+import PMHadronsDecay.PionWidth
+import PMHadronsDecay.KaonWidth
 import PersistenceMechanics.LawSelection
 import Mathlib.Tactic
 
@@ -33,8 +33,8 @@ mode space is the strongest lead; but since `fπ = v/(Δ²+Δ−χ)` is assigned
 coincidence.
 -/
 
-namespace PMHadrons.EmissionScale
-
+namespace PMHadronsDecay.EmissionScale
+open PMHadrons
 open PMSubstrate.E8Values
 
 /-- The composite's emission configuration is the persistence-selected uniform law over its
@@ -46,17 +46,17 @@ theorem emission_configuration_uniform {Ω : Type*} [Fintype Ω] [Nonempty Ω] :
 
 /-- **The decay-constant comparison ratio is above one** (from the E8 enclosures). -/
 theorem fK_over_fPi_gt_one :
-    1 < PMHadrons.KaonWidth.kaonDecayConstantE8 / PMHadrons.PionWidth.pionDecayConstantE8 := by
-  have hk := PMHadrons.KaonWidth.kaonDecayConstantE8_bounds
-  have hp := PMHadrons.PionWidth.pionDecayConstantE8_bounds
-  have hp0 : 0 < PMHadrons.PionWidth.pionDecayConstantE8 := lt_trans (by norm_num) hp.1
+    1 < PMHadronsDecay.KaonWidth.kaonDecayConstantE8 / PMHadronsDecay.PionWidth.pionDecayConstantE8 := by
+  have hk := PMHadronsDecay.KaonWidth.kaonDecayConstantE8_bounds
+  have hp := PMHadronsDecay.PionWidth.pionDecayConstantE8_bounds
+  have hp0 : 0 < PMHadronsDecay.PionWidth.pionDecayConstantE8 := lt_trans (by norm_num) hp.1
   rw [one_lt_div hp0]
   nlinarith [hk.1, hp.2]
 
 /-- **The emission mode count is not the occupancy.** If it were, `fK/fπ = χ/(σ+χ) = 2/7 < 1`,
 but it is `> 1`. So the emission space is separate. -/
 theorem occupancy_reading_excluded :
-    PMHadrons.KaonWidth.kaonDecayConstantE8 / PMHadrons.PionWidth.pionDecayConstantE8 ≠
+    PMHadronsDecay.KaonWidth.kaonDecayConstantE8 / PMHadronsDecay.PionWidth.pionDecayConstantE8 ≠
       (chi : ℝ) / ((sigma : ℝ) + (chi : ℝ)) := by
   intro h
   have h1 := fK_over_fPi_gt_one
@@ -82,4 +82,4 @@ theorem pionModes_eq_causalCone :
   unfold pionModes
   rw [PMHadrons.NucleonBase.causalCone_eq_sq]
 
-end PMHadrons.EmissionScale
+end PMHadronsDecay.EmissionScale

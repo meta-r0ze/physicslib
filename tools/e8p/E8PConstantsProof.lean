@@ -1,6 +1,7 @@
 import E8PConstants.PMElementaryParticles.NeutrinoInputs
 import PMConstants.Values
 import PMHadrons.Values
+import PMHadronsDecay.Values
 import PMSubstrate.Impedance
 import PMFlavor.Values
 import PMCosmology.Scaling
@@ -15,10 +16,10 @@ import E8PConstants.PMConstants.FermionLawPulls
 import E8PConstants.PMConstants.StrongLedgerPulls
 import E8PConstants.PMConstants.VevFormPulls
 import PMHadrons.MesonMasses
-import PMHadrons.PionWidth
-import PMHadrons.KaonWidth
-import PMHadrons.KaonPionRatio
-import PMHadrons.DecayInstantiation
+import PMHadronsDecay.PionWidth
+import PMHadronsDecay.KaonWidth
+import PMHadronsDecay.KaonPionRatio
+import PMHadronsDecay.DecayInstantiation
 import PMElementaryParticles.Values
 import PMFermionConstants.Values
 import PMElementaryParticlesDecay.Values
@@ -120,8 +121,8 @@ def value : Key → ℝ
   | .baryonPmJ => PMCosmology.Primordial.baryonRatio PMFlavor.Values.jarlskog
   | .baryonPm3J => PMCosmology.Primordial.baryonRatio PMFlavor.Values.jarlskogGeo
   | .pionPlusMeV => PMHadrons.Values.pionPlus * PMHadrons.CompositeMasses.me
-  | .fPiMeV => PMHadrons.Values.pionDecayConstantE8 * PMHadrons.CompositeMasses.me
-  | .fKMeV => PMHadrons.Values.kaonDecayConstantE8 * PMHadrons.CompositeMasses.me
+  | .fPiMeV => PMHadronsDecay.Values.pionDecayConstantE8 * PMHadrons.CompositeMasses.me
+  | .fKMeV => PMHadronsDecay.Values.kaonDecayConstantE8 * PMHadrons.CompositeMasses.me
   | .wRatio => Real.sqrt (1 - PMConstants.clockRatio)
   | .gaugeHyper => PMConstants.Values.ledger PMConstants.Values.reqY
   | .gaugeColour => PMConstants.Values.colourLedger
@@ -142,24 +143,24 @@ def value : Key → ℝ
   | .electronClosure => PMConstants.Values.electronClosureRatio
   | .vud => PMFlavor.Values.vud
   | .vudDressed => PMFlavor.Values.vudDressed
-  | .neutronSpectralFraction => PMHadrons.neutronSpectralFraction
-  | .neutronLifetimeE8 => PMHadrons.neutronLifetimeE8
+  | .neutronSpectralFraction => PMHadronsDecay.neutronSpectralFraction
+  | .neutronLifetimeE8 => PMHadronsDecay.neutronLifetimeE8
   | .muonLifetimeSeconds => PMElementaryParticlesDecay.Values.muonLifetimeSeconds
-  | .neutronLifetimeSeconds => PMHadrons.neutronLifetimeSeconds
-  | .neutronLifetimePredicted => PMHadrons.Values.neutronLifetimeContinuumCoulombSeconds
-  | .pionLifetimePredicted => PMHadrons.Values.pionMuLifetimeSeconds
-  | .kaonMuLifetimeSeconds => PMHadrons.Values.kaonMuLifetimeSeconds
-  | .kaonPionRatio => PMHadrons.Values.kaonPionRatioRadiative
-  | .neutronLifetimeUnified => PMHadrons.Values.neutronLifetimeUnifiedSeconds
-  | .pionFiniteWidth => PMHadrons.pionFiniteWidth
-  | .pionFiniteLifetime => PMHadrons.pionFiniteLifetime
-  | .kaonFiniteWidth => PMHadrons.kaonFiniteWidth
-  | .kaonFiniteLifetime => PMHadrons.kaonFiniteLifetime
-  | .neutralPionFiniteWidth => PMHadrons.neutralPionFiniteWidth
-  | .neutralPionFiniteLifetime => PMHadrons.neutralPionFiniteLifetime
-  | .pionFiniteLifetimeSeconds => PMHadrons.pionFiniteLifetimeSeconds
-  | .kaonFiniteLifetimeSeconds => PMHadrons.kaonFiniteLifetimeSeconds
-  | .neutralPionFiniteLifetimeSeconds => PMHadrons.Values.neutralPionFiniteLifetimeSeconds
+  | .neutronLifetimeSeconds => PMHadronsDecay.neutronLifetimeSeconds
+  | .neutronLifetimePredicted => PMHadronsDecay.Values.neutronLifetimeContinuumCoulombSeconds
+  | .pionLifetimePredicted => PMHadronsDecay.Values.pionMuLifetimeSeconds
+  | .kaonMuLifetimeSeconds => PMHadronsDecay.Values.kaonMuLifetimeSeconds
+  | .kaonPionRatio => PMHadronsDecay.Values.kaonPionRatioRadiative
+  | .neutronLifetimeUnified => PMHadronsDecay.Values.neutronLifetimeUnifiedSeconds
+  | .pionFiniteWidth => PMHadronsDecay.pionFiniteWidth
+  | .pionFiniteLifetime => PMHadronsDecay.pionFiniteLifetime
+  | .kaonFiniteWidth => PMHadronsDecay.kaonFiniteWidth
+  | .kaonFiniteLifetime => PMHadronsDecay.kaonFiniteLifetime
+  | .neutralPionFiniteWidth => PMHadronsDecay.neutralPionFiniteWidth
+  | .neutralPionFiniteLifetime => PMHadronsDecay.neutralPionFiniteLifetime
+  | .pionFiniteLifetimeSeconds => PMHadronsDecay.pionFiniteLifetimeSeconds
+  | .kaonFiniteLifetimeSeconds => PMHadronsDecay.kaonFiniteLifetimeSeconds
+  | .neutralPionFiniteLifetimeSeconds => PMHadronsDecay.Values.neutralPionFiniteLifetimeSeconds
   | .bRes => PMConstants.residual PMConstants.Values.alpha
   | .neutrinoFloor => PMConstants.Values.floorMass PMConstants.Values.alpha PMSubstrate.SIUnits.electronMassEV
   | .rydbergEV => PMAtoms.rydbergEV
@@ -353,11 +354,11 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutronSpectralFraction =>
-    have h := PMHadrons.neutronSpectralFraction_bounds_weighted
+    have h := PMHadronsDecay.neutronSpectralFraction_bounds_weighted
     norm_num [bounds, value] at h ⊢
     exact h
   | neutronLifetimeE8 =>
-    have h := PMHadrons.neutronLifetimeE8_bounds
+    have h := PMHadronsDecay.neutronLifetimeE8_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | muonLifetimeSeconds =>
@@ -365,63 +366,63 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutronLifetimeSeconds =>
-    have h := PMHadrons.neutronLifetimeSeconds_bounds
+    have h := PMHadronsDecay.neutronLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutronLifetimePredicted =>
-    have h := PMHadrons.Values.neutronLifetimeContinuumCoulombSeconds_bounds
+    have h := PMHadronsDecay.Values.neutronLifetimeContinuumCoulombSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pionLifetimePredicted =>
-    have h := PMHadrons.Values.pionMuLifetimeSeconds_bounds
+    have h := PMHadronsDecay.Values.pionMuLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | kaonMuLifetimeSeconds =>
-    have h := PMHadrons.Values.kaonMuLifetimeSeconds_bounds
+    have h := PMHadronsDecay.Values.kaonMuLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | kaonPionRatio =>
-    have h := PMHadrons.Values.kaonPionRatioRadiative_bounds
+    have h := PMHadronsDecay.Values.kaonPionRatioRadiative_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutronLifetimeUnified =>
-    have h := PMHadrons.Values.neutronLifetimeUnifiedSeconds_bounds
+    have h := PMHadronsDecay.Values.neutronLifetimeUnifiedSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pionFiniteWidth =>
-    have h := PMHadrons.pionFiniteWidth_bounds
+    have h := PMHadronsDecay.pionFiniteWidth_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pionFiniteLifetime =>
-    have h := PMHadrons.pionFiniteLifetime_bounds
+    have h := PMHadronsDecay.pionFiniteLifetime_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | kaonFiniteWidth =>
-    have h := PMHadrons.kaonFiniteWidth_bounds
+    have h := PMHadronsDecay.kaonFiniteWidth_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | kaonFiniteLifetime =>
-    have h := PMHadrons.kaonFiniteLifetime_bounds
+    have h := PMHadronsDecay.kaonFiniteLifetime_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutralPionFiniteWidth =>
-    have h := PMHadrons.neutralPionFiniteWidth_bounds
+    have h := PMHadronsDecay.neutralPionFiniteWidth_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutralPionFiniteLifetime =>
-    have h := PMHadrons.neutralPionFiniteLifetime_bounds
+    have h := PMHadronsDecay.neutralPionFiniteLifetime_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pionFiniteLifetimeSeconds =>
-    have h := PMHadrons.pionFiniteLifetimeSeconds_bounds
+    have h := PMHadronsDecay.pionFiniteLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | kaonFiniteLifetimeSeconds =>
-    have h := PMHadrons.kaonFiniteLifetimeSeconds_bounds
+    have h := PMHadronsDecay.kaonFiniteLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutralPionFiniteLifetimeSeconds =>
-    have h := PMHadrons.Values.neutralPionFiniteLifetimeSeconds_bounds
+    have h := PMHadronsDecay.Values.neutralPionFiniteLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | bRes =>
@@ -505,11 +506,11 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
       PMHadrons.CompositeMasses.me, PMSubstrate.SIUnits.electronMassMeV] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | fPiMeV =>
-    have h := PMHadrons.Values.pionDecayConstantMeV_bounds
+    have h := PMHadronsDecay.Values.pionDecayConstantMeV_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | fKMeV =>
-    have h := PMHadrons.Values.kaonDecayConstantMeV_bounds
+    have h := PMHadronsDecay.Values.kaonDecayConstantMeV_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | wRatio =>

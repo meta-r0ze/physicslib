@@ -1,6 +1,6 @@
 import PMFermionConstants.Values
-import PMHadrons.PionWidth
-import PMHadrons.KaonWidth
+import PMHadronsDecay.PionWidth
+import PMHadronsDecay.KaonWidth
 import PMHadrons.MesonMasses
 import PMFlavor.Values
 import Mathlib.Tactic
@@ -22,7 +22,8 @@ On E8, `|V_us|/|V_ud| = s₁₂/c₁₂` (`c₁₃` cancels) with `s₁₂ = π/
 -/
 
 noncomputable section
-namespace PMHadrons.KaonPionRatio
+namespace PMHadronsDecay.KaonPionRatio
+open PMHadrons
 open PMElementaryParticles
 
 /-- `Γ(K⁺→μ⁺ν)/Γ(π⁺→μ⁺ν)` with `|V_us|²` on the kaon and `|V_ud|²` on the pion. -/
@@ -176,4 +177,4 @@ theorem kaonPionWidthRatio_bounds :
     norm_num
   constructor <;> nlinarith [l2, u2, nlo, nhi]
 
-end PMHadrons.KaonPionRatio
+end PMHadronsDecay.KaonPionRatio

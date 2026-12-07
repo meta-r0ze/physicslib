@@ -1,6 +1,6 @@
 import PMFermionConstants.Values
 import PMElementaryParticlesDecay.BetaLattice
-import PMHadrons.NeutronPrediction
+import PMHadronsDecay.NeutronPrediction
 import PersistenceMechanics.ChannelMeasure
 import Mathlib.Tactic
 
@@ -13,7 +13,7 @@ The finite beta spectral weights as a `ChannelMeasure`.
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles PMElementaryParticlesDecay PMHadrons
+open PMElementaryParticles PMElementaryParticlesDecay PMHadrons PMHadronsDecay
 
 open PersistenceMechanics.ChannelCounting
 

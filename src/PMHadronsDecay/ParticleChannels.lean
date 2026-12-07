@@ -1,9 +1,9 @@
 import PersistenceMechanics.DecayChannel
 import PMElementaryParticles.PhysicalUnits
 import PMElementaryParticlesDecay.MassiveWidth
-import PMHadrons.PionWidth
-import PMHadrons.ChargedCurrentRate
-import PMHadrons.KaonSemileptonic
+import PMHadronsDecay.PionWidth
+import PMHadronsDecay.ChargedCurrentRate
+import PMHadronsDecay.KaonSemileptonic
 import Mathlib.Tactic
 
 /-! **Experimental/candidate module.**
@@ -16,7 +16,8 @@ sum and a rate for every listed channel.
 -/
 
 noncomputable section
-namespace PMHadrons.ParticleChannels
+namespace PMHadronsDecay.ParticleChannels
+open PMHadrons
 open PMElementaryParticles
 
 open PersistenceMechanics.Decay
@@ -77,7 +78,7 @@ theorem pion_muon_channel_seconds :
 /-- The inclusive muonic partial width and the tree-level electronic channel. -/
 noncomputable def pionChannels : List ParticleChannel :=
   [pionMuonChannel
-  , ⟨"e⁺ ν", PMHadrons.PionWidth.pionElectronWidthE8, .e8⟩
+  , ⟨"e⁺ ν", PMHadronsDecay.PionWidth.pionElectronWidthE8, .e8⟩
   ]
 
 def kaonMuonChannel : ParticleChannel :=
@@ -95,11 +96,11 @@ noncomputable def kaonChannels : List ParticleChannel :=
   [kaonMuonChannel
   , ⟨"π⁺ π⁰", 0, .blocked⟩
   , ⟨"π⁺ π⁺ π⁻", 0, .blocked⟩
-  , ⟨"π⁰ e⁺ ν", PMHadrons.KaonSemileptonic.kaonL3Width, .e8LeadingOrder⟩
-  , ⟨"π⁰ μ⁺ ν", PMHadrons.KaonSemileptonic.kaonL3Width, .e8LeadingOrder⟩
+  , ⟨"π⁰ e⁺ ν", PMHadronsDecay.KaonSemileptonic.kaonL3Width, .e8LeadingOrder⟩
+  , ⟨"π⁰ μ⁺ ν", PMHadronsDecay.KaonSemileptonic.kaonL3Width, .e8LeadingOrder⟩
   ]
 
 theorem kaon_modeled_lifetime_eq_none : modeledLifetime kaonChannels = none := by
   simp [modeledLifetime, kaonChannels, kaonMuonChannel]
 
-end PMHadrons.ParticleChannels
+end PMHadronsDecay.ParticleChannels

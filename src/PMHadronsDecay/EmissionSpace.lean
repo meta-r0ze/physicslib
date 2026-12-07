@@ -1,4 +1,4 @@
-import PMHadrons.EmissionScale
+import PMHadronsDecay.EmissionScale
 import PMSubstrate.PersistencePremises
 import Mathlib.Tactic
 
@@ -42,7 +42,8 @@ one-cycle cone; the cone here is one spatial direction (`causal_cone_card`), so 
 the carrier's `σ` directions probably needs the cone in more than one direction.
 -/
 
-namespace PMHadrons.EmissionSpace
+namespace PMHadronsDecay.EmissionSpace
+open PMHadrons
 open Finset PMSubstrate.E8Values
 
 /-- The one-cycle causal cone: events `(t, x)` with `t < Δ`, `|x| ≤ t`. -/
@@ -75,4 +76,4 @@ theorem pionEmission_card : pionEmission.card = EmissionScale.pionModes := by
 theorem pionEmission_card_eq : pionEmission.card = 1890 := by
   rw [pionEmission_card, EmissionScale.pionModes_eq]
 
-end PMHadrons.EmissionSpace
+end PMHadronsDecay.EmissionSpace

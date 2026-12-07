@@ -1,9 +1,9 @@
 import PMFermionConstants.Values
 import PMHadrons.MesonMasses
 import PMElementaryParticlesDecay.BetaLattice
-import PMHadrons.PionWidth
-import PMHadrons.KaonWidth
-import PMHadrons.NeutralPionWidth
+import PMHadronsDecay.PionWidth
+import PMHadronsDecay.KaonWidth
+import PMHadronsDecay.NeutralPionWidth
 import PMElementaryParticles.PhysicalUnits
 import PMElementaryParticles.Values
 import PMSubstrate.E8Margin
@@ -28,7 +28,8 @@ phase-loss channel.
 -/
 
 noncomputable section
-namespace PMHadrons
+namespace PMHadronsDecay
+open PMHadrons
 open PMElementaryParticles PMElementaryParticlesDecay
 
 open PMElementaryParticles
@@ -177,13 +178,13 @@ theorem kaonFiniteLifetime_bounds :
 theorem neutralPionFiniteWidth_bounds :
     (1.52e-5 : ℝ) < neutralPionFiniteWidth ∧ neutralPionFiniteWidth < (1.523e-5 : ℝ) := by
   rw [neutralPionFiniteWidth_eq_continuum]
-  exact PMHadrons.NeutralPionWidth.neutralPionWidthE8_bounds
+  exact PMHadronsDecay.NeutralPionWidth.neutralPionWidthE8_bounds
 
 /-- Certified finite-channel neutral-pion lifetime enclosure. -/
 theorem neutralPionFiniteLifetime_bounds :
     (6.56e4 : ℝ) < neutralPionFiniteLifetime ∧ neutralPionFiniteLifetime < (6.58e4 : ℝ) := by
   rw [neutralPionFiniteLifetime_eq_continuum]
-  exact PMHadrons.NeutralPionWidth.neutralPionLifetimeE8_bounds
+  exact PMHadronsDecay.NeutralPionWidth.neutralPionLifetimeE8_bounds
 
 /-- Finite-channel pion lifetime in seconds. -/
 def pionFiniteLifetimeSeconds : ℝ :=
@@ -364,4 +365,4 @@ theorem pionLifetimeCorrectedSeconds_bounds :
             (206.7682722 : ℝ) ^ 2 * 0.1822535) := by norm_num
       _ < 2.60192e-8 * _ := mul_lt_mul_of_pos_left hNlo (by norm_num)
 
-end PMHadrons
+end PMHadronsDecay

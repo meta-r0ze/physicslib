@@ -1,5 +1,5 @@
 import PMHadrons.TollGovernor
-import PMHadrons.BoundStateOverlap
+import PMHadronsDecay.BoundStateOverlap
 import PMHadrons.CompositeStates
 import PMElementaryParticlesDecay.SubstrateTransition
 import Mathlib.Tactic
@@ -28,9 +28,9 @@ the generic rate. The absolute `fπ` needs the composite's configuration (the ov
 remaining open piece of item 2.
 -/
 
-namespace PMHadrons.Emission
-
-open PMHadrons.BoundStateOverlap
+namespace PMHadronsDecay.Emission
+open PMHadrons
+open PMHadronsDecay.BoundStateOverlap
 
 /-- The composite–carrier emission overlap: the composite's configuration against the outgoing
 single carrier. The SM comparison reads the overlap as the decay constant `fπ`/`fK`. -/
@@ -63,4 +63,4 @@ theorem emissionWidth_eq_partialWidth {ι : Type*} [Fintype ι] (ψ φ : Wavefun
   rw [Complex.normSq_mul, Complex.normSq_ofReal,
     Real.mul_self_sqrt PMHadrons.TollGovernor.emissionWeight_pos.le]
 
-end PMHadrons.Emission
+end PMHadronsDecay.Emission

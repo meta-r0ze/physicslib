@@ -1,5 +1,5 @@
-import PMHadrons.MesonFiniteChannels
-import PMHadrons.KaonPionRatio
+import PMHadronsDecay.MesonFiniteChannels
+import PMHadronsDecay.KaonPionRatio
 import PMFlavor.Values
 
 /-!
@@ -30,8 +30,8 @@ convention the residuals are the emission counts behind `f_π` (`1890`) and `f_K
 -/
 
 noncomputable section
-namespace PMHadrons.ChargedCurrentRate
-
+namespace PMHadronsDecay.ChargedCurrentRate
+open PMHadrons
 open PMElementaryParticles
 
 /-- Supplied full radiative corrections (arXiv:1509.02220). -/
@@ -122,4 +122,4 @@ theorem kaonPionRatioRadiative_bounds :
   unfold kaonPionRatioRadiative deltaK deltaPi
   constructor <;> nlinarith
 
-end PMHadrons.ChargedCurrentRate
+end PMHadronsDecay.ChargedCurrentRate

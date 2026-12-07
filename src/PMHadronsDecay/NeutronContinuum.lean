@@ -1,5 +1,5 @@
-import PMHadrons.DecayInstantiation
-import PMHadrons.NeutronRate
+import PMHadronsDecay.DecayInstantiation
+import PMHadronsDecay.NeutronRate
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -36,7 +36,8 @@ Coulomb to `0.6%`; it is kept as a comparison. What remains between `923 s` and 
 -/
 
 noncomputable section
-namespace PMHadrons.NeutronContinuum
+namespace PMHadronsDecay.NeutronContinuum
+open PMHadrons
 open Real Set
 open PMElementaryParticles PMElementaryParticlesDecay
 
@@ -333,4 +334,4 @@ theorem neutronLifetimeContinuumCoulombSeconds_bounds :
     (hi := 1.6360997 + 3.14159265358979323847 * 0.007297352563 * 2.3922145)
     (by linarith) (by linarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-end PMHadrons.NeutronContinuum
+end PMHadronsDecay.NeutronContinuum

@@ -1,4 +1,4 @@
-import PMHadrons.PionWidth
+import PMHadronsDecay.PionWidth
 import PMHadrons.Nucleon
 import PMHadrons.CompositeMasses
 import PMConstants.Values
@@ -25,10 +25,11 @@ two-photon normalization; that loop factor is the one model input left in this f
 -/
 
 noncomputable section
-namespace PMHadrons.NeutralPionWidth
+namespace PMHadronsDecay.NeutralPionWidth
+open PMHadrons
 open PMElementaryParticles
 
-open PMHadrons.PionWidth
+open PMHadronsDecay.PionWidth
 open PMHadrons.CompositeMasses
 
 /-- `π⁰ → γγ` anomaly coefficient: colour axes × `(Q_u² − Q_d²)`. -/
@@ -132,4 +133,4 @@ theorem neutralPionLifetimeE8_bounds :
   · rw [div_lt_iff₀ hwpos]
     nlinarith [hw.1]
 
-end PMHadrons.NeutralPionWidth
+end PMHadronsDecay.NeutralPionWidth

@@ -1,4 +1,4 @@
-import PMHadrons.BetaCalibration
+import PMHadronsDecay.BetaCalibration
 import PMAction.MinimalCube
 import PMElementaryParticlesDecay.BetaLattice
 import PMSubstrate.E8Margin
@@ -19,7 +19,8 @@ Boltzmann weight ratio, and the lifetime follows from `betaHazardE8`.
 -/
 
 noncomputable section
-namespace PMHadrons
+namespace PMHadronsDecay
+open PMHadrons
 open PMElementaryParticles PMElementaryParticlesDecay
 open PMAction.MinimalCube
 
@@ -650,4 +651,4 @@ lemma betaHazardE8_tight :
   have hf := PMElementaryParticles.Values.fermiME_tight
   constructor <;> nlinarith [hf.1, hf.2]
 
-end PMHadrons
+end PMHadronsDecay

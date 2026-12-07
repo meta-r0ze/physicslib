@@ -1,4 +1,4 @@
-import PMHadrons.KaonWidth
+import PMHadronsDecay.KaonWidth
 import PMHadrons.MesonMasses
 import PMElementaryParticlesDecay.MassiveWidth
 import Mathlib.Tactic
@@ -26,8 +26,9 @@ phase space, form factors, and radiative and isospin corrections are open.
 -/
 
 noncomputable section
-namespace PMHadrons.KaonSemileptonic
-open PMHadrons.CompositeMasses PMHadrons.KaonWidth PMHadrons.MesonMasses
+namespace PMHadronsDecay.KaonSemileptonic
+open PMHadrons
+open PMHadrons.CompositeMasses PMHadronsDecay.KaonWidth PMHadrons.MesonMasses
 open PMElementaryParticles PMElementaryParticlesDecay
 
 /-- The mass-squared ratio for the neutral pion in this channel. -/
@@ -75,4 +76,4 @@ theorem kaonL3Width_pos : 0 < kaonL3Width := by
       (pow_pos hk0 5)) (by norm_num)) l3PhaseSpace_pos
   · positivity
 
-end PMHadrons.KaonSemileptonic
+end PMHadronsDecay.KaonSemileptonic

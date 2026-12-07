@@ -1,6 +1,6 @@
 import PMFermionConstants.Values
 import PMHadrons.MesonMasses
-import PMHadrons.CompositePhaseSpace
+import PMHadronsDecay.CompositePhaseSpace
 
 /-! **Hadronic matrix-element interface.**
 
@@ -14,12 +14,13 @@ is proved, but the value itself is not derived here.
 -/
 
 noncomputable section
-namespace PMHadrons.HadronicMatrixElement
+namespace PMHadronsDecay.HadronicMatrixElement
+open PMHadrons
 open PMElementaryParticles
 
 open PMHadrons.CompositeStates
-open PMHadrons.CompositeTransition
-open PMHadrons.CompositePhaseSpace
+open PMHadronsDecay.CompositeTransition
+open PMHadronsDecay.CompositePhaseSpace
 open PMHadrons.CompositeMasses
 open PMFermionConstants.Values
 open PMHadrons.MesonMasses
@@ -54,4 +55,4 @@ theorem kaonPionRate_nonneg (value : ℂ) : 0 ≤ kaonPionRate value := by
   rw [kaonPionRate_eq]
   exact mul_nonneg (Complex.normSq_nonneg _) kaonPionPhase_pos.le
 
-end PMHadrons.HadronicMatrixElement
+end PMHadronsDecay.HadronicMatrixElement

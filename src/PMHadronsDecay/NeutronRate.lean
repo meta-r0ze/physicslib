@@ -36,7 +36,8 @@ theorem input.
 -/
 
 noncomputable section
-namespace PMHadrons.NeutronRate
+namespace PMHadronsDecay.NeutronRate
+open PMHadrons
 open PMElementaryParticles PMElementaryParticlesDecay
 
 open PMHadrons.CompositeMasses
@@ -150,9 +151,10 @@ def beamLifetime (Vud : ℝ) : ℝ := environmentFactor * neutronLifetime Vud
 theorem beamLifetime_eq (Vud : ℝ) :
     beamLifetime Vud = environmentFactor * neutronLifetime Vud := rfl
 
-end PMHadrons.NeutronRate
+end PMHadronsDecay.NeutronRate
 
-namespace PMHadrons.NeutronRate
+namespace PMHadronsDecay.NeutronRate
+open PMHadrons
 open PMElementaryParticles PMElementaryParticlesDecay
 
 open PMHadrons.CompositeMasses
@@ -258,4 +260,4 @@ theorem neutronLifetimeRecoil_pos (Vud R : ℝ)
 def beamLifetimeRecoil (Vud R : ℝ) : ℝ :=
   environmentFactor * neutronLifetimeRecoil Vud R
 
-end PMHadrons.NeutronRate
+end PMHadronsDecay.NeutronRate

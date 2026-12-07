@@ -1,6 +1,6 @@
 import PMFermionConstants.Values
 import PMHadrons.MesonMasses
-import PMHadrons.NeutronRate
+import PMHadronsDecay.NeutronRate
 import PMConstants.Values
 import PMElementaryParticles.SharedUnits
 import PMSubstrate.E8Values
@@ -23,12 +23,13 @@ Computing the overlap from the composite configuration is the open construction
 -/
 
 noncomputable section
-namespace PMHadrons.PionWidth
+namespace PMHadronsDecay.PionWidth
+open PMHadrons
 open PMElementaryParticles
 
 open PMFermionConstants.Values
 open PMHadrons.MesonMasses
-open PMHadrons.NeutronRate
+open PMHadronsDecay.NeutronRate
 
 def pionWidth (fPi : ℝ) : ℝ :=
   (PMConstants.Values.fermi 1) ^ 2 * fPi ^ 2 * pionPlus * muon ^ 2 *
@@ -168,4 +169,4 @@ theorem pionDecayConstantMeV_bounds :
   rw [hm]
   constructor <;> nlinarith [h.1, h.2]
 
-end PMHadrons.PionWidth
+end PMHadronsDecay.PionWidth

@@ -1,4 +1,4 @@
-import PMHadrons.HadronicMatrixElement
+import PMHadronsDecay.HadronicMatrixElement
 
 /-! **Bound-state overlap interface.**
 
@@ -8,7 +8,8 @@ overlap) without pretending that the wavefunction itself is derived.
 -/
 
 noncomputable section
-namespace PMHadrons.BoundStateOverlap
+namespace PMHadronsDecay.BoundStateOverlap
+open PMHadrons
 open PMElementaryParticles
 
 open PMHadrons.CompositeStates
@@ -32,7 +33,7 @@ def toMatrixElement {ι : Type*} [Fintype ι] (initial : CompositeState)
 theorem rate_eq {ι : Type*} [Fintype ι] (initial : CompositeState)
     (final : List CompositeState) (ψ φ : Wavefunction ι) (parent m1 m2 : ℝ) :
     HadronicMatrixElement.rate (toMatrixElement initial final ψ φ) parent m1 m2 =
-      Complex.normSq (overlap ψ φ) * PMHadrons.CompositePhaseSpace.twoBodyPhaseSpace parent m1 m2 :=
+      Complex.normSq (overlap ψ φ) * PMHadronsDecay.CompositePhaseSpace.twoBodyPhaseSpace parent m1 m2 :=
   rfl
 
-end PMHadrons.BoundStateOverlap
+end PMHadronsDecay.BoundStateOverlap

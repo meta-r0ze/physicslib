@@ -1,5 +1,5 @@
 import PMElementaryParticlesDecay.BetaLattice
-import PMHadrons.NeutronRate
+import PMHadronsDecay.NeutronRate
 import PMElementaryParticles.SharedUnits
 import PMSubstrate.E8Values
 import Mathlib.Tactic
@@ -27,10 +27,11 @@ remainder.  This is a candidate, not a fitted number.
 -/
 
 noncomputable section
-namespace PMHadrons
+namespace PMHadronsDecay
+open PMHadrons
 open PMElementaryParticles
 
-open PMHadrons.NeutronRate
+open PMHadronsDecay.NeutronRate
 open PMSubstrate
 
 /-- Squared weak contact amplitude, in `m_e⁻⁴`. -/
@@ -90,8 +91,7 @@ theorem betaNeutronLifetimeE8_pos {f : ℝ} (hf : 0 < f) :
     0 < betaNeutronLifetimeE8 f :=
   betaLifetimeFromFraction_pos betaHazardE8_pos hf
 
-end PMHadrons
-
+end PMHadronsDecay
 /-! ## Finite weak transition operator (formerly `WeakTransition`)
 
 The interaction remainder `σ−χ = 3` supplies the three internal weak channels.
@@ -104,7 +104,8 @@ This is the finite operator model behind `BetaCalibration.betaHazardE8`.
 -/
 
 noncomputable section
-namespace PMHadrons
+namespace PMHadronsDecay
+open PMHadrons
 open PMElementaryParticles
 
 /-- The `σ−χ = 3` internal weak channels. -/
@@ -281,4 +282,4 @@ theorem weakCarrierOperator_offdiag_zero (c : Fin 3)
   rw [weakCarrierOperator_apply]
   simp [h]
 
-end PMHadrons
+end PMHadronsDecay

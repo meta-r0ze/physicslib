@@ -1,8 +1,8 @@
 import PMFermionConstants.Values
 import PersistenceMechanics.DecayChannel
-import PMHadrons.PionWidth
-import PMHadrons.KaonWidth
-import PMHadrons.NeutronPrediction
+import PMHadronsDecay.PionWidth
+import PMHadronsDecay.KaonWidth
+import PMHadronsDecay.NeutronPrediction
 import PMSubstrate.E8Margin
 import PMFlavor.Values
 import PMElementaryParticles.Values
@@ -55,7 +55,8 @@ which is why it lands near `878 s`.
 -/
 
 noncomputable section
-namespace PMHadrons.DecayInstantiation
+namespace PMHadronsDecay.DecayInstantiation
+open PMHadrons
 open PersistenceMechanics.Decay
 
 /-- `π⁺ → μ⁺ν` as filled today: no `|V_ud|²` in map, `32/33` in margin. -/
@@ -269,4 +270,4 @@ theorem neutronLifetimeUnifiedSeconds_bounds :
   · have := mul_lt_mul'' hXhi he.2 hXpos.le (lt_trans (by norm_num) he.1).le
     nlinarith
 
-end PMHadrons.DecayInstantiation
+end PMHadronsDecay.DecayInstantiation

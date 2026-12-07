@@ -1,6 +1,6 @@
 import PMFermionConstants.Values
 import PMHadrons.MesonMasses
-import PMHadrons.CompositeTransition
+import PMHadronsDecay.CompositeTransition
 import PMHadrons.CompositeMasses
 
 /-! **Composite two-body phase space.**
@@ -17,11 +17,12 @@ numerical hadronic matrix element.
 -/
 
 noncomputable section
-namespace PMHadrons.CompositePhaseSpace
+namespace PMHadronsDecay.CompositePhaseSpace
+open PMHadrons
 open PMElementaryParticles
 
 open PMHadrons.CompositeStates
-open PMHadrons.CompositeTransition
+open PMHadronsDecay.CompositeTransition
 open PMHadrons.CompositeMasses
 open PMFermionConstants.Values
 open PMHadrons.MesonMasses
@@ -73,4 +74,4 @@ theorem kaonPionRate_nonneg : 0 ≤ kaonPionRate := by
   rw [kaonPionRate_eq]
   exact mul_nonneg (Complex.normSq_nonneg _) kaonPionPhase_pos.le
 
-end PMHadrons.CompositePhaseSpace
+end PMHadronsDecay.CompositePhaseSpace

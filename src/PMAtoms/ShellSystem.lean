@@ -1,7 +1,7 @@
 import PMAtoms.NuclearShells
 import PMAtoms.SingleParticle
 import PMHadrons.MesonMasses
-import PMHadrons.Emission
+import PMHadronsDecay.Emission
 import Mathlib.Tactic
 
 /-!
@@ -293,13 +293,13 @@ theorem protocol_credit :
 /-! ## Toll: the shell emission boundary
 
 A single-particle **de-excitation** (a nucleon dropping between orbitals) is a boundary
-transition, exactly as in `PMHadrons.Emission`: `Γ = Toll × |overlap|² × phase space`, with the
+transition, exactly as in `PMHadronsDecay.Emission`: `Γ = Toll × |overlap|² × phase space`, with the
 Toll boundary weight `tollTerm` (`χ = 2` exposed-leg orientations × the `R_M − σ = 167` non-aliased
 addresses, card 334). -/
 
 /-- The shell emission overlap: the initial and final single-particle configurations. -/
-def shellEmissionOverlap {ι : Type*} [Fintype ι] (ψ φ : PMHadrons.BoundStateOverlap.Wavefunction ι) : ℂ :=
-  PMHadrons.BoundStateOverlap.overlap ψ φ
+def shellEmissionOverlap {ι : Type*} [Fintype ι] (ψ φ : PMHadronsDecay.BoundStateOverlap.Wavefunction ι) : ℂ :=
+  PMHadronsDecay.BoundStateOverlap.overlap ψ φ
 
 /-- **The shell emission boundary is the Toll**: weight `emissionWeight = tollTerm`. -/
 theorem shellEmissionWeight_eq :
@@ -314,11 +314,11 @@ theorem shellEmissionBoundary_card :
 
 /-- The shell emission width: `Toll × |overlap|² × phase` — a single-particle de-excitation. -/
 noncomputable def shellEmissionWidth {ι : Type*} [Fintype ι]
-    (ψ φ : PMHadrons.BoundStateOverlap.Wavefunction ι) (phase : ℝ) : ℝ :=
+    (ψ φ : PMHadronsDecay.BoundStateOverlap.Wavefunction ι) (phase : ℝ) : ℝ :=
   PMHadrons.TollGovernor.emissionWeight * Complex.normSq (shellEmissionOverlap ψ φ) * phase
 
 theorem shellEmissionWidth_nonneg {ι : Type*} [Fintype ι]
-    (ψ φ : PMHadrons.BoundStateOverlap.Wavefunction ι) {phase : ℝ} (hphase : 0 ≤ phase) :
+    (ψ φ : PMHadronsDecay.BoundStateOverlap.Wavefunction ι) {phase : ℝ} (hphase : 0 ≤ phase) :
     0 ≤ shellEmissionWidth ψ φ phase := by
   unfold shellEmissionWidth shellEmissionOverlap
   exact mul_nonneg
@@ -326,7 +326,7 @@ theorem shellEmissionWidth_nonneg {ι : Type*} [Fintype ι]
 
 /-- **The shell de-excitation is the general rate form** `|T|²·phase` with `T = √Toll · overlap`. -/
 theorem shellEmissionWidth_eq_partialWidth {ι : Type*} [Fintype ι]
-    (ψ φ : PMHadrons.BoundStateOverlap.Wavefunction ι) (phase : ℝ) :
+    (ψ φ : PMHadronsDecay.BoundStateOverlap.Wavefunction ι) (phase : ℝ) :
     shellEmissionWidth ψ φ phase =
       Complex.normSq ((Real.sqrt PMHadrons.TollGovernor.emissionWeight : ℂ) *
         shellEmissionOverlap ψ φ) * phase := by

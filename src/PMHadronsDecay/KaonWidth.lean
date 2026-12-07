@@ -1,6 +1,6 @@
 import PMFermionConstants.Values
 import PMHadrons.CompositeMasses
-import PMHadrons.NeutronRate
+import PMHadronsDecay.NeutronRate
 import PMFlavor.Values
 import PMConstants.Values
 import PMElementaryParticles.SharedUnits
@@ -21,12 +21,13 @@ The E8 width uses `f_K = v/(Δ²−ν²)` (an assigned formula, a model input) a
 -/
 
 noncomputable section
-namespace PMHadrons.KaonWidth
+namespace PMHadronsDecay.KaonWidth
+open PMHadrons
 open PMElementaryParticles
 
 open PMFermionConstants.Values
 open PMHadrons.CompositeMasses
-open PMHadrons.NeutronRate
+open PMHadronsDecay.NeutronRate
 
 def kaonWidth (fK : ℝ) : ℝ :=
   (PMConstants.Values.fermi 1) ^ 2 * fK ^ 2 * kaonPlus * muon ^ 2 *
@@ -179,4 +180,4 @@ theorem kaonDecayConstantMeV_bounds :
   rw [hm]
   constructor <;> nlinarith [h.1, h.2]
 
-end PMHadrons.KaonWidth
+end PMHadronsDecay.KaonWidth

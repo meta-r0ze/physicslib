@@ -1,4 +1,4 @@
-import PMHadrons.NeutronPrediction
+import PMHadronsDecay.NeutronPrediction
 
 /-!
 # Two `3×3×3` cubes: the carrier cube and the lepton cube
@@ -39,7 +39,8 @@ own definition rather than chosen.
 -/
 
 noncomputable section
-namespace PMHadrons.CubeScales
+namespace PMHadronsDecay.CubeScales
+open PMHadrons
 open PMElementaryParticles PMElementaryParticlesDecay
 
 /-- The lowest Dirichlet eigenvalue of the `3×3×3` cube exceeds `1.75`. -/
@@ -106,4 +107,4 @@ the channel's unit fixes its spacing. -/
 theorem lepton_hop : 1 / (2 * 1 * leptonSpacing ^ 2) = 1 := by
   rw [leptonSpacing_sq]; norm_num
 
-end PMHadrons.CubeScales
+end PMHadronsDecay.CubeScales

@@ -1,4 +1,4 @@
-import PMHadrons.DecayInstantiation
+import PMHadronsDecay.DecayInstantiation
 import PMAction.ContactRunning
 import PMConstants.ElectroweakBounds
 import PMConstants.Values
@@ -31,7 +31,8 @@ running, not a free factor.
 -/
 
 noncomputable section
-namespace PMHadrons.ShortDistanceRunning
+namespace PMHadronsDecay.ShortDistanceRunning
+open PMHadrons
 open Real
 
 /-- E8 tree-level `m_Z` in GeV. -/
@@ -157,4 +158,4 @@ theorem runningFactor_sub_shared :
   have h2 := sharedFactor_bounds
   constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
 
-end PMHadrons.ShortDistanceRunning
+end PMHadronsDecay.ShortDistanceRunning

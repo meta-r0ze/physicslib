@@ -10,7 +10,8 @@ carrier-product operator, not a full bound-state calculation.
 -/
 
 noncomputable section
-namespace PMHadrons.CompositeTransition
+namespace PMHadronsDecay.CompositeTransition
+open PMHadrons
 open PMElementaryParticles
 
 open PMHadrons.CompositeStates
@@ -56,4 +57,4 @@ theorem kaonPion_operator :
   rw [ite_eq_left kaonPion_decay]
   simp [kaonPionFinal, List.prod_cons]
 
-end PMHadrons.CompositeTransition
+end PMHadronsDecay.CompositeTransition

@@ -1,6 +1,7 @@
 import PMAtoms.Values
 import PMElementaryParticles.Values
 import PMHadrons.Values
+import PMHadronsDecay.Values
 import Mathlib.Tactic
 
 /-! **Comparison / unit conversion.** Not an E8 prediction.
@@ -35,20 +36,20 @@ theorem e8TickSeconds_pos : 0 < e8TickSeconds := by
 
 /-- Pion lifetime in E8 ticks. -/
 noncomputable def pionLifetimeTicks : ℝ :=
-  PMAtoms.Values.lifetimeTicks PMHadrons.Values.pionLifetimeE8
+  PMAtoms.Values.lifetimeTicks PMHadronsDecay.Values.pionLifetimeE8
 
 /-- Kaon lifetime in E8 ticks. -/
 noncomputable def kaonLifetimeTicks : ℝ :=
-  PMAtoms.Values.lifetimeTicks PMHadrons.Values.kaonLifetimeE8
+  PMAtoms.Values.lifetimeTicks PMHadronsDecay.Values.kaonLifetimeE8
 
 /-- Neutral-pion lifetime in E8 ticks. -/
 noncomputable def neutralPionLifetimeTicks : ℝ :=
-  PMAtoms.Values.lifetimeTicks PMHadrons.Values.neutralPionLifetimeE8
+  PMAtoms.Values.lifetimeTicks PMHadronsDecay.Values.neutralPionLifetimeE8
 
 /-- Pion lifetime after the pion-channel margin, in ticks. -/
 noncomputable def pionLifetimeCorrectedTicks : ℝ :=
-  PMAtoms.Values.lifetimeTicks (PMHadrons.Values.pionCorrectedLifetime
-    PMHadrons.Values.pionLifetimeE8)
+  PMAtoms.Values.lifetimeTicks (PMHadronsDecay.Values.pionCorrectedLifetime
+    PMHadronsDecay.Values.pionLifetimeE8)
 
 /-- Fission tick scales for the test nuclei. -/
 noncomputable def u238FissionTicks : ℝ := PMAtoms.Values.lifetimeTicks (PMAtoms.Values.fissionFullLifetime PMAtoms.Values.u238)
