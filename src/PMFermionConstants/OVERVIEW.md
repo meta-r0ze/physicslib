@@ -66,11 +66,11 @@ classifies every premise behind it.
 | upstream | Proved elsewhere | 43 |
 | definition | Cited reading of a PM definition | 49 |
 | mathematics | Standard mathematics, not proved here (no physics laws) | 4 |
-| model | Not forced. Open work (`CoefficientPremises.workList`) | 3 |
+| model | Not forced. Open work (`CoefficientPremises.workList`) | 2 |
 
-Remaining `model` premises, all on the t row: `ReserveMarginIdentification`,
-`ZeroReserveIdentification` (B) and the correction `TwoBodyWeakWidth` (a Standard Model formula).
-No canonical row uses them.
+Remaining `model` premises, both on the t row: `ReserveMarginIdentification` and
+`ZeroReserveIdentification` (B). No canonical row uses them. The Standard Model two-body weak width
+that once priced the t row's correction is deleted; the E8 width is open (TODO).
 
 Settled by theorem: `CouplingReadout` (`MassInterface.coupling_from_response`),
 one reference cell (`ColourRecord.reference_cell_selected`), `CompleteLegActivation`

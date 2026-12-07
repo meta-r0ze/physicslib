@@ -5,9 +5,9 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 ## `model` premises (`CoefficientPremises.workList`)
 
-- **t row (budget level).** `ReserveMarginIdentification`, `ZeroReserveIdentification`,
-  `TwoBodyWeakWidth` (`LeadingSlots`, `Corrections`, `CorrectionsWeak`). No canonical row uses them:
-  derive the E8 width or drop the correction when the t row is done.
+- **t row (budget level).** `ReserveMarginIdentification`, `ZeroReserveIdentification`
+  (`LeadingSlots`, `Corrections`). No canonical row uses them. The t row's correction needs the E8
+  width at the budget level (the Standard Model width law is deleted).
 
 ## Rows
 

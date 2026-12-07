@@ -1,6 +1,6 @@
 import PMFermionConstants.MassInterface
 import PMAction.MassCurrency
-import PMFermionConstants.CorrectionsWeak
+import PMFermionConstants.LinkBudget
 
 /-!
 # Currency inventory for the three subsystems
@@ -135,14 +135,14 @@ def couplingMass (t : Quantity .coupling) (budget : Quantity .events) : Quantity
 /-- Named calibration of the unsuppressed link in EVENT units. No numerical
 Yukawa, absolute scale, occupied mode or electron calibration is selected. -/
 def LinkEventBudget (B alpha : ℝ) : Prop :=
- B=Corrections.linkScale alpha
+ B=LinkBudget.linkScale alpha
 
 theorem link_budget_positive {B alpha : ℝ} (h : LinkEventBudget B alpha) (ha : 0<alpha) : 0<B := by
  rw [h]
  exact div_pos (PMConstants.ElectroweakE8.ratio_pos ha) (Real.sqrt_pos.2 (by norm_num))
 
 theorem coupling_event_reading (t B alpha : ℝ) (h : LinkEventBudget B alpha) :
- (couplingMass ⟨t⟩ ⟨B⟩).amount=t*Corrections.linkScale alpha := by
+ (couplingMass ⟨t⟩ ⟨B⟩).amount=t*LinkBudget.linkScale alpha := by
  change t*B=_
  rw [h]
 

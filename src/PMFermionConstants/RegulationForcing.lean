@@ -14,14 +14,16 @@ Together with SupportRule and ConeDimensionIdentification these premises
 force FRESH support to be exactly the non-parent dimension-n layer. No
 coordinate is allowed early, and it cannot be delayed past a tier that must
 already restore it. Raw increments may retain old coordinates: only the paid
-fresh representation is unique. Physical admission of this forcing model,
-its parent, surface and clock identifications remain named inputs.
+fresh representation is unique. The premises are cited readings of PM
+definitions (`CoefficientPremises`).
 
-**Superseded in part.** The chi layer used here as the isolated tier-2
-increment is the defect boundary, which `BoundaryInterface` assigns to
-Subsystem C. So the tier-2 and termination results below no longer describe
-Subsystem A (`TierTwoGap`, `SubsystemAudit`). The generation count is an
-upstream input (KA `GenerationClock`), not derived here (`CoefficientPremises`).
+Scope. The forcing is stated on the full coordinate set. Its tier-2 layer chi is
+the defect boundary, which `BoundaryInterface` assigns to Subsystem C, so A's
+rows read only tiers 0 and 1 from here (`lepton_row`; tier 2: `TierTwoGap`).
+`delayed_fails_persistence` and `lateBoundary_fails_persistence` show that
+TierPersistence excludes the delayed counter-increments that SupportRule alone
+admits (`SupportDimension.examples_obey_support`). The generation count is an
+upstream input (KA `GenerationClock`).
 -/
 noncomputable section
 namespace PMFermionConstants.RegulationForcing
@@ -175,16 +177,6 @@ theorem fresh_eq_earliest {dim : Invariant → ℕ} {held : ℕ → ℕ}
  have h := forced_fresh hd hs ha hp n
  rw [typing_unique ht,dimension_layer] at h
  exact h
-
-theorem boundary_required_at_two {dim : Invariant → ℕ} {held : ℕ → ℕ}
- {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface} {increment admitted : Increment}
- (ht : SupportTyping dim) (hd : ConeDimensionIdentification held) (hs : SupportRule dim held surface increment)
- (ha : SupportedDisplaceable dim held admitted) (hp : TierPersistence channels increment admitted) :
- (surface 2).isSome=true := by
- let c : Coordinate := Sum.inr (Sum.inr (Sum.inr (0 : Fin 2)))
- have hc : c∈earliest 2 := by decide +kernel
- rw [←fresh_eq_earliest ht hd hs ha hp] at hc
- exact ((hs 2 c (mem_sdiff.1 hc).1).2 rfl).1
 
 theorem lepton_row {dim : Invariant → ℕ} {held : ℕ → ℕ}
  {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface} {increment admitted : Increment}

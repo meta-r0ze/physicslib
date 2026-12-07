@@ -14,7 +14,7 @@ import PMFermionConstants.CorrectionsIIMargin
 import PMFermionConstants.CorrectionsIIProtocol
 import PMFermionConstants.CorrectionsToll
 import PMFermionConstants.CorrectionsUnit
-import PMFermionConstants.CorrectionsWeak
+import PMFermionConstants.LinkBudget
 import PMFermionConstants.LeadingMultiplicity
 import PMFermionConstants.LeadingSlots
 import PMFermionConstants.Localization

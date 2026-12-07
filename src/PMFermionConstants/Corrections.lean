@@ -1,5 +1,4 @@
 import PMFermionConstants.LocalizationFloor
-import PMFermionConstants.CorrectionsWeak
 
 /-!
 # Corrections I: retention is a weight, not a zero-reserve cutoff
@@ -14,9 +13,8 @@ consequence of a ledger count.
 ReserveMarginIdentification is the existing retained correction allocation.
 Under nonnegative correction cost and interface admissibility, exponentially
 small retention bounds the mass deficit. Finite widths never give w=0, so
-zero_retention_saturation is not applied to a finite weak width. The bound
-on a width at B is a conditional self-consistency test, not an existence or
-uniqueness theorem for an occupied mass.
+zero_retention_saturation is not applied to a finite width. No width law is
+assumed here: the E8 width at the budget level is open (TODO, t row).
 -/
 noncomputable section
 namespace PMFermionConstants.Corrections
@@ -100,33 +98,5 @@ theorem approximate_saturation {reserve w tau price W R P y s l M B Gamma c : �
  have hdef : 0≤B-M := by rw [hm]; nlinarith
  have hdefb : B-M≤B*(reserve/P) := by rw [hm]; nlinarith
  exact ⟨hbound,hfrac,hlow,hdef,hdefb,hdefb.trans (mul_le_mul_of_nonneg_left hfrac hB)⟩
-
-theorem budget_retention {Gamma : ℝ → ℝ} {w : ℝ}
- (law : TwoBodyWeakWidth Gamma) (hw : RefreshRetention w (Gamma linkBudget)) :
- 0<w ∧ w≤Real.exp (-3000) := by
- refine ⟨?_,retention_upper hw (rate_at_budget law)⟩
- rw [hw]
- exact Real.exp_pos _
-
-theorem threshold_retention {Gamma : ℝ → ℝ} {m w : ℝ}
- (law : TwoBodyWeakWidth Gamma) (hw : RefreshRetention w (Gamma m))
- (hm : vectorMass+20000≤m) : w≤Real.exp (-50) :=
- retention_upper hw (rate_above_threshold law hm)
-
-/-- Conditional budget-point test only: the rate is evaluated at B. A
-self-consistent mass below B requires its OWN width or the threshold theorem;
-no continuity/existence assertion for the coupled mass equation is hidden. -/
-theorem budget_saturation_error {Gamma : ℝ → ℝ} {reserve w tau price W R P y s l M : ℝ}
- (law : TwoBodyWeakWidth Gamma) (hw : RefreshRetention w (Gamma linkBudget))
- (hP : 0<P) (hs : 0<s) (hl : 0<l) (hy : MassInterface.CouplingReadout y s l)
- (hm : MassConsistency M y linkBudget) (ha : ImpedanceMatching.Admissible P reserve s l)
- (hi : LeadingSlots.ReserveMarginIdentification reserve w tau price W R)
- (hcost : 0≤SectorMargin.refreshCost tau price W R) :
- (3000:ℝ)≤Gamma linkBudget ∧
- 0≤linkBudget-M ∧ linkBudget-M≤linkBudget*
-   (Real.exp (-3000)*SectorMargin.refreshCost tau price W R/P) := by
- have hb : 0≤linkBudget := by linarith [link_budget_bounds.1]
- have he := approximate_saturation hP hb hs hl hy hm ha hi hcost hw (rate_at_budget law)
- exact ⟨rate_at_budget law,he.2.2.2.1,he.2.2.2.2.2⟩
 
 end PMFermionConstants.Corrections

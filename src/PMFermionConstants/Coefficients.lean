@@ -70,8 +70,8 @@ def entry : Kind → Entry
  | .payload => ⟨.fixed .B,.map,fun _ => overhead,
    "PMSubstrate.E8Values.overhead", "ColourRecord.payload_fraction; ColourRecord.four_row_mixture; SectorCurrency.retained_payload_full",
    ["reference-cell/grid/measure/word admission; finite retention is a weight, not exactly one"],.namedPremise⟩
- | .budget => ⟨.fixed .C,.capacity,fun _ => Corrections.linkBudget,
-   "Corrections.linkBudget (abbrev ElectroweakE8.vevRatio causalCoupling / sqrt 2)",
+ | .budget => ⟨.fixed .C,.capacity,fun _ => LinkBudget.linkBudget,
+   "LinkBudget.linkBudget (abbrev ElectroweakE8.vevRatio causalCoupling / sqrt 2)",
    "LeadingSlots.zero_reserve_mass; Corrections.approximate_saturation",
    ["link/event budget calibration; mass/coupling readout; actual reserve and physical mode"],.namedPremise⟩
  | .perLeg => ⟨.fixed .C,.toll,fun _ => toll 1 causalCoupling,

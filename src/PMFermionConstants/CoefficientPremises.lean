@@ -122,8 +122,7 @@ def premisesOf : Kind → List Premise
       "MassInterface.coupling_from_response, from PMAction.RestorationResponse.response_smul"⟩,
     ⟨"ReserveMarginIdentification (t row only; no canonical row uses it)", model, "LeadingSlots.ReserveMarginIdentification"⟩,
     ⟨"ZeroReserveIdentification (top row only)", model,
-      "MassInterface.ZeroReserveIdentification; PM-3 Capacity Partitioning: zero reserve is an added saturation condition"⟩,
-    ⟨"TwoBodyWeakWidth (t row only; no canonical row uses it)", model, "Standard Model two-body weak width; Corrections. Physics, not substrate: derive the E8 width or drop the correction"⟩]
+      "MassInterface.ZeroReserveIdentification; PM-3 Capacity Partitioning: zero reserve is an added saturation condition"⟩]
  | .perLeg =>
    [⟨"reflection ledger (Rule 3)", definition, "PM-3-Nested/paper/2_nested_persistence.tex; PersistenceMechanics.ImpedanceMatching.ledger"⟩,
     ⟨"bounce series L a/(1-a)", upstream, "MassInterfaceCavity.L_leg_series"⟩,

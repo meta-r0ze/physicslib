@@ -1,7 +1,7 @@
 import PMFermionConstants.LocalizationEconomy
 import PMElementaryParticles.GenerationIndexBridge
 import PMConstants.JointConstants
-import PMFermionConstants.CorrectionsWeak
+import PMFermionConstants.LinkBudget
 
 /-!
 # Generation-cone floor and the saturated budget
@@ -37,9 +37,9 @@ theorem equality_incompatible_with_zero_reserve {P reserve y s l M B floor : ℝ
  linarith
 
 theorem pm_budget_ratio :
- 46<Corrections.linkBudget/((D:ℝ)*Delta^2) ∧
- Corrections.linkBudget/((D:ℝ)*Delta^2)<47 := by
- rw [show Corrections.linkBudget=PMConstants.ElectroweakE8.vevRatio causalCoupling/Real.sqrt 2 from rfl]
+ 46<LinkBudget.linkBudget/((D:ℝ)*Delta^2) ∧
+ LinkBudget.linkBudget/((D:ℝ)*Delta^2)<47 := by
+ rw [show LinkBudget.linkBudget=PMConstants.ElectroweakE8.vevRatio causalCoupling/Real.sqrt 2 from rfl]
  have hv := PMConstants.JointConstants.vev_ratio_bounds
  have hs := PMConstants.JointConstants.sqrt_two_bounds
  have hc : (D:ℝ)*Delta^2=(7396:ℝ) := by norm_num [D_eq,Delta_eq]
@@ -53,7 +53,7 @@ theorem pm_budget_ratio :
    apply (div_lt_iff₀ hd).2
    nlinarith [hv.2,hs.1]
 
-theorem pm_budget_above_area : (D:ℝ)*Delta^2<Corrections.linkBudget := by
+theorem pm_budget_above_area : (D:ℝ)*Delta^2<LinkBudget.linkBudget := by
  have hc : 0<(D:ℝ)*Delta^2 := by norm_num [D_eq,Delta_eq]
  have h := (lt_div_iff₀ hc).1 pm_budget_ratio.1
  nlinarith
@@ -63,7 +63,7 @@ A record that would hold a full four-dimensional standing wave (Delta^4 events) 
 fit the link budget; a volume (Delta^3) fits. PM-5 (Protocol Resonance Tiers) states this
 capacity ceiling; here it follows from the PM budget bounds. -/
 theorem budget_between_volume_and_four :
- (Delta:ℝ)^3<Corrections.linkBudget ∧ Corrections.linkBudget<(Delta:ℝ)^4 := by
+ (Delta:ℝ)^3<LinkBudget.linkBudget ∧ LinkBudget.linkBudget<(Delta:ℝ)^4 := by
  have h := pm_budget_ratio
  have hc : (0:ℝ)<(D:ℝ)*Delta^2 := by norm_num [D_eq,Delta_eq]
  have h1 := (lt_div_iff₀ hc).1 h.1
@@ -77,12 +77,12 @@ theorem budget_between_volume_and_four :
 
 theorem calibrated_budget_ratio {B : ℝ} (h : LinkEventBudget B causalCoupling) :
  46<B/((D:ℝ)*Delta^2) ∧ B/((D:ℝ)*Delta^2)<47 := by
- change B=Corrections.linkBudget at h
+ change B=LinkBudget.linkBudget at h
  rw [h]
  exact pm_budget_ratio
 
 theorem calibrated_budget_above_area {B : ℝ} (h : LinkEventBudget B causalCoupling) : (D:ℝ)*Delta^2<B := by
- change B=Corrections.linkBudget at h
+ change B=LinkBudget.linkBudget at h
  rw [h]
  exact pm_budget_above_area
 
