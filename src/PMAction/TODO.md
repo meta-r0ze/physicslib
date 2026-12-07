@@ -11,10 +11,6 @@ the internal labels (charge, species) are in place (KA `RecordLabels.record_labe
 Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are listed in the
 [KA TODO](../PMKAutomaton/TODO.md#bridge-b-the-walks-labels-onto-a-record). Owned here:
 
-- **Finite-tick remainder.** The ordered tick (`WilsonSplit.momentumUpdate`) is the record's update
-  `exp(-i tau H)` to first order (`Execution.TickSplit.tick_first_order`; the wall hop is on-site, KA
-  `RecordLabels.onsite_is_domain_link`). Open: a bound on the second-order remainder (the factors'
-  commutators) at the physical tick `1/Delta`.
 - **Toll and Protocol frequencies from a record.** The label spaces are on the refresh (KA
   `VertexTicks.record_toll`: legs = active-tick services, uniform for every labelling; target =
   axis × tick cell). Open: the record update acting on these configurations, so that the keeping
