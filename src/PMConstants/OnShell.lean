@@ -9,7 +9,7 @@ import Mathlib.Analysis.SpecialFunctions.Arsinh
 executing mode's own scale. This module derives that from persistence and frame independence. It
 uses no separate notion of a "real particle".
 
-* **Persistence selects normal modes.** `beats`: a superposition of two neutral directions with
+* **Persistence selects normal modes.** `PMAction.RayPersistence.beats`: a superposition of two neutral directions with
   different frequencies does not stay on one ray. It returns to it only if one amplitude is zero.
   `mixed_not_persistent` applies this to the photon (`ω = |k|`) and the `Z`
   (`ω = √(k² + m²)`, `m > 0`). A direction that persists as itself, and so can execute a repeated
@@ -37,22 +37,6 @@ open Matrix Complex
 
 /-! ## Persistence selects normal modes -/
 
-/-- **Two frequencies beat.** -/
-theorem beats (a b : ℂ) (ω₁ ω₂ : ℝ) (hω : ω₁ ≠ ω₂) :
-    (∀ t : ℝ, ∃ c : ℂ, a * exp (-((ω₁ * t : ℝ) : ℂ) * I) = c * a ∧
-        b * exp (-((ω₂ * t : ℝ) : ℂ) * I) = c * b) ↔ a = 0 ∨ b = 0 :=
-  PMAction.RayPersistence.beats a b ω₁ ω₂ hω
-
-/-- **A persisting state has one frequency.** A state evolving by diagonal phases stays on its
-ray for all times only if all its nonzero components share one frequency (`beats`). -/
-theorem persistent_single_frequency {n : Type*} (ω : n → ℝ) (v : n → ℂ)
-    (h : ∀ t : ℝ, ∃ c : ℂ, ∀ i, v i * exp (-((ω i * t : ℝ) : ℂ) * I) = c * v i)
-    (i j : n) (hi : v i ≠ 0) (hj : v j ≠ 0) : ω i = ω j := by
-  by_contra hne
-  have := (beats (v i) (v j) (ω i) (ω j) hne).mp
-    (fun t => let ⟨c, hc⟩ := h t; ⟨c, hc i, hc j⟩)
-  tauto
-
 /-- **A photon–Z mixture does not persist.** For a massive `Z` (`m > 0`), a neutral state with
 both a photon amplitude `a` and a `Z` amplitude `b` leaves its ray. -/
 theorem mixed_not_persistent (a b : ℂ) (k m : ℝ) (hm : 0 < m) (ha : a ≠ 0) (hb : b ≠ 0) :
@@ -63,7 +47,7 @@ theorem mixed_not_persistent (a b : ℂ) (k m : ℝ) (hm : 0 < m) (ha : a ≠ 0)
     have := congrArg (· ^ 2) h
     simp only [Real.sq_sqrt (sq_nonneg k), Real.sq_sqrt (by positivity : 0 ≤ k ^ 2 + m ^ 2)] at this
     nlinarith
-  rw [beats a b _ _ hne]
+  rw [PMAction.RayPersistence.beats a b _ _ hne]
   tauto
 
 /-! ## Normal modes carry the form's masses -/

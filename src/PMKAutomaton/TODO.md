@@ -7,11 +7,12 @@ listed there and here.
 
 ## Admission (a): preparation
 
-- The occupied mode: the on-site coin (`FixedWalk.fixed_unique` fixes rates and m0 only under
-  reversal, unit speed and leading light isotropy), the maintained reflector (`WallRestPhase.one_spectrum`,
-  `two_wall_spectrum`), the kinetic/crossing split and vacuum in the covariant family
-  (`RestReversal.wall_phase`), the occupied rest mode (PMAction `RestProtocol.restMode`; keep the
-  single-wall zero modes), `TypedModes` as the occupied carrier/spin/address sector.
+- Derived up to the carry (PMAction TODO, Admission (a); `PMAction.RayPersistence`): one eigenspace
+  and one energy per persisting record, zero modes are the vacuum background, a moving record needs a
+  nonzero light mass, the occupied nonzero eigenspace is the one the creating transition's carry
+  lands. What remains here is (b): the coin (`FixedWalk.fixed_unique`), the reflector
+  (`WallRestPhase`), the covariant split (`RestReversal.wall_phase`) and `TypedModes` as the
+  operators whose spectra these records sit in.
 
 ## Admission (b): bridge to the record
 
