@@ -29,7 +29,7 @@ premises owned, by the libraries that use them:
   (`RayPersistence.one_tick_iff_of_band`, `ModeRecord.single_line_iff`). Open there: the composite
   whole's record (PMAction TODO).
 - `StationaryNecessity`: PMAction `Execution.VacuumCell`, PMConstants `VacuumCellService`.
-- `DecayChannel`: the handoff law of a transition (PMAction `CompositeTransition`, Decay
+- `DecayChannel`: the handoff law of a transition (PMAction `CompositeTransition`, `HandoffUpdate`, Decay
   `MuonTransition`, `DecayLaw`); its per-tick cost from the substrate is open in the Decay TODO.
 - `MinimumMargin`, `LedgerSigns`: applied in PMFermionConstants (`SectorMargin`, `SectorLedger`,
   `CorrectionsIIMargin`, ...); their application premises are FC's (`CoefficientPremises.workList`).
