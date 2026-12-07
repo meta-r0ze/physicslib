@@ -51,10 +51,13 @@ six terms are the frequencies `f`. So the two layers give the two factors.
   often that successor is the coordinated one among the residual addresses: `1/167`, removed
   (`PersistenceEvents.protocol_persistence`).
 
-The label spaces of `f_TOL` sit on the refresh: KA `VertexTicks.record_toll` reads the legs as
-active-tick services (each booked once per refresh, so uniform for every labelling) and the target
-as an axis × tick cell, and recovers `tollTerm`. Open: the record update acting on these vertex
-configurations, so the keeping filter comes from the update (PMAction TODO).
+Both frequencies come from a record (KA `VertexTicks`). The label spaces sit on the refresh: the
+legs are active-tick services (each booked once per refresh, so uniform for every labelling), the
+target an axis × tick cell. The keeping filter comes from the record's update: its refresh reverses
+every port, so it holds everything except the global orientation, and its valid returns
+(`StateIdentity.validReturns`) are a reference and its reversal (`valid_returns_eq`);
+`toll_from_update` recovers `tollTerm`. Protocol: one successor among the `167` residual cells,
+`record_protocol`. The one input is the vertex's three legs (PMSubstrate `Arity`; PMAction TODO).
 -/
 
 noncomputable section

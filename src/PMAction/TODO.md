@@ -11,10 +11,10 @@ the internal labels (charge, species) are in place (KA `RecordLabels.record_labe
 Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are listed in the
 [KA TODO](../PMKAutomaton/TODO.md#bridge-b-the-walks-labels-onto-a-record). Owned here:
 
-- **Toll and Protocol frequencies from a record.** The label spaces are on the refresh (KA
-  `VertexTicks.record_toll`: legs = active-tick services, uniform for every labelling; target =
-  axis × tick cell). Open: the record update acting on these configurations, so that the keeping
-  filter and the Protocol successor come from the update, not from System 2's filter.
+- **Three legs per record transition.** Toll and Protocol come from the record (KA `VertexTicks`:
+  `toll_from_update`, `record_protocol`). The vertex's three legs are still the substrate's
+  (`PMSubstrate.Arity.three_legs_interact`): show a record transition spans three active ticks of
+  the refresh.
 
 ## Records
 

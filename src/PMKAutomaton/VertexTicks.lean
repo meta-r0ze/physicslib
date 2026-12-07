@@ -1,4 +1,6 @@
 import PMKAutomaton.SubstrateSchedule
+import PMKAutomaton.WallRestPhase
+import PersistenceMechanics.StateIdentity
 import PMSubstrate.PersistenceEvents
 import PersistenceMechanics.EventCount
 
@@ -26,11 +28,11 @@ addresses. This module puts the same count on the labels of one record refresh
   directions into the target cells, `tollTerm baseline` is the probability of the keeping filter
   times the non-aliased fraction.
 
-Readings, not derivations: a vertex leg is the service of an active tick; the flux orientation is
-the input/output address (the refresh leaves that order free, and both orientations persist,
-`Orientation.two_orientations`); the target address is an axis × tick cell. Open: the record
-update acting on these vertex configurations (which successor a configuration has). With it,
-the keeping filter would be a theorem about the update instead of System 2's filter on labels.
+Readings: a vertex leg is the service of an active tick; the target address is an axis × tick
+cell. The orientation is not a reading: the refresh reverses every port, and the service's address
+follows it (`address_follows_refresh`). The keeping filter is then a theorem about the update
+(below, `toll_from_update`), and so is Protocol (`record_protocol`). The three legs are the
+substrate's (`PMSubstrate.Arity`).
 -/
 
 noncomputable section
@@ -112,5 +114,121 @@ theorem record_toll (r : Vertex) (e : Fin baseline.embeddingDimension → Target
   rw [keep_prob]
   simp only [prob, hs, target_card]
   norm_num [tollTerm, baseline, Parameters.nodeCapacity, Parameters.resolution]
+
+/-! ### The keeping filter from the record's update
+
+System 2's filter fixes two legs and lets the third leg's orientation be either. On the record the
+filter comes from its own update and `PersistenceMechanics.StateIdentity`: a transition keeps the
+record when it agrees with the reference on every reading the record holds, and the record holds
+what its refresh re-establishes. The refresh reverses every port (`WallRestPhase.refresh_reverses`):
+on the leg services it flips every input/output address at once (`address_follows_refresh`) and
+changes nothing else. So the reading it does not hold is the global orientation, an involution
+with no fixed point (`refreshAct`, `refreshAct_ne`), and the valid returns of a reference are its
+two orientations (`valid_returns_eq`, `recordKeep_card`), the same count as System 2's filter.
+
+The interaction direction: `σ = (D − q) + 2` (`DerivedParameters`), positions in space and points
+of the boundary sphere. On the record these are the tick's three direction factors
+(`WilsonSplit.momentumUpdate`) and the two coordinates of the boundary sphere: `Fin 3 ⊕ Fin 2`
+(`direction_card`). The refresh does not act on them.
+
+Protocol: the update is a function, so a configuration has one successor among the residual target
+cells, the cells the record's `σ` embedded addresses leave free (`residual_card`: `167`); its
+frequency is `1/167` (`record_protocol`), Toll's non-aliasing set (`TollFilters`: one set). -/
+
+/-- The refresh on a leg's service: flip the input/output address. -/
+def flipAddr (s : Service) : Service := (s.1, Fin.rev s.2.1, s.2.2)
+
+/-- A service's address read as a port direction (`true`: backward). -/
+def addrDir (a : Fin 2) : Bool := decide (a = 1)
+
+/-- **The address follows the refresh.** A service whose address reads a port's direction reads
+that port's direction after one refresh once flipped (`WallRestPhase.refresh_reverses`). -/
+theorem address_follows_refresh (p : WallRestPhase.Ports) (s : Service) (h : addrDir s.2.1 = p.2) :
+    addrDir (flipAddr s).2.1 =
+      ((WallRestPhase.step (RestWorkload.arcMarkers 43))^[43] p).2 := by
+  obtain ⟨s1, a, c⟩ := s
+  rw [WallRestPhase.refresh_reverses, ← h]
+  fin_cases a <;> first | rfl | decide
+
+/-- The refresh on a vertex: every leg's address flips; the direction is untouched. -/
+def refreshAct (v : Vertex) : Vertex :=
+  (flipAddr v.1, flipAddr v.2.1, flipAddr v.2.2.1, v.2.2.2)
+
+theorem refreshAct_invol (v : Vertex) : refreshAct (refreshAct v) = v := by
+  simp [refreshAct, flipAddr]
+
+theorem refreshAct_ne (v : Vertex) : refreshAct v ≠ v := by
+  intro h
+  have h1 := congrArg (fun w : Vertex => w.1.2.1) h
+  simp only [refreshAct, flipAddr] at h1
+  revert h1
+  generalize v.1.2.1 = a
+  fin_cases a <;> decide
+
+/-- The reading the record holds: a configuration up to the refresh. -/
+def heldReading (v : Vertex) : Finset Vertex := {v, refreshAct v}
+
+/-- The record's valid returns of a reference: the reference and its reversed orientation. -/
+def recordKeep (r : Vertex) : Finset Vertex := {r, refreshAct r}
+
+/-- **The keeping filter is the record's valid returns** (`StateIdentity.validReturns`). -/
+theorem valid_returns_eq (r : Vertex) :
+    PersistenceMechanics.StateIdentity.validReturns heldReading Finset.univ r = recordKeep r := by
+  ext c
+  simp only [PersistenceMechanics.StateIdentity.validReturns, Finset.mem_filter, Finset.mem_univ,
+    true_and, recordKeep, heldReading, Finset.mem_insert, Finset.mem_singleton]
+  constructor
+  · intro h
+    have hr : r ∈ ({c, refreshAct c} : Finset Vertex) := by rw [h]; simp
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hr
+    rcases hr with rfl | rfl
+    · left; rfl
+    · right; rw [refreshAct_invol]
+  · rintro (rfl | rfl)
+    · rfl
+    · rw [refreshAct_invol, Finset.pair_comm]
+
+theorem recordKeep_card (r : Vertex) : (recordKeep r).card = 2 :=
+  PersistenceMechanics.StateIdentity.involution_orbit_card refreshAct r (refreshAct_ne r)
+
+theorem recordKeep_prob (r : Vertex) : prob (recordKeep r) = 2 / ((32 : ℝ) ^ 3 * 5) := by
+  have hv : Fintype.card Vertex = 32 ^ 3 * 5 := by rw [vertex_card]; simp
+  simp only [prob, recordKeep_card, hv]
+  norm_num
+
+/-- **Toll from the record's update.** `tollTerm` is the probability of the record's valid returns
+times the non-aliased fraction. -/
+theorem toll_from_update (r : Vertex) (e : Fin baseline.embeddingDimension → Target)
+    (he : Function.Injective e) :
+    tollTerm baseline = prob (recordKeep r) * prob (Finset.univ \ Finset.univ.image e) := by
+  rw [recordKeep_prob, ← keep_prob r]
+  exact record_toll r e he
+
+/-- The interaction directions: the tick's three direction factors and the boundary sphere's two
+coordinates. -/
+theorem direction_card : Fintype.card (Fin 3 ⊕ Fin 2) = baseline.embeddingDimension := by
+  rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_fin]
+  rfl
+
+/-- The residual target cells: those the record's `σ` embedded addresses leave free. -/
+abbrev Residual (e : Fin baseline.embeddingDimension → Target) :=
+  {t : Target // t ∉ Finset.univ.image e}
+
+theorem residual_card (e : Fin baseline.embeddingDimension → Target) (he : Function.Injective e) :
+    Fintype.card (Residual e) = 167 := by
+  rw [Fintype.card_subtype]
+  have h : (Finset.univ.filter fun t : Target => t ∉ Finset.univ.image e) =
+      Finset.univ \ Finset.univ.image e := by
+    ext t; simp
+  rw [h, Finset.card_univ_sdiff, Finset.card_image_of_injective _ he, target_card]
+  rfl
+
+/-- **Protocol from the record's update.** The update is a function: a configuration has one
+successor among the residual cells, and its frequency is `1/167 = −protocolTerm`. -/
+theorem record_protocol (e : Fin baseline.embeddingDimension → Target) (he : Function.Injective e)
+    {X : Type*} (succ : X → Residual e) (x : X) :
+    -protocolTerm baseline = prob ({succ x} : Finset (Residual e)) := by
+  simp only [prob, Finset.card_singleton, residual_card e he]
+  norm_num [protocolTerm, baseline, Parameters.resolution]
 
 end PMKAutomaton.VertexTicks
