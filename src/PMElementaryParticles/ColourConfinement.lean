@@ -1,5 +1,6 @@
 import PMElementaryParticles.Catalogue
 import PersistenceMechanics.FluxShells
+import PersistenceMechanics.UnitaryPillars
 import PMConstants.RequirementComplement
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -144,14 +145,13 @@ theorem adjoint_no_fixed (X : Matrix (Fin 3) (Fin 3) ℂ) (htr : X.trace = 0) (h
       | exact ω_ne_sq h'
       | exact ω_ne_sq h'.symm
       | exact ω_bad h'
-      | exact ω_bad h'.symm
   have p01 := congrFun₂ hP 0 1
   have p12 := congrFun₂ hP 1 2
   simp [P, mul_apply, Fin.sum_univ_three] at p01 p12
   have htr' : X 0 0 + X 1 1 + X 2 2 = 0 := by
     simpa [trace, Fin.sum_univ_three] using htr
-  have a : X 1 1 = X 0 0 := by first | exact p01 | exact p01.symm
-  have b : X 2 2 = X 1 1 := by first | exact p12 | exact p12.symm
+  have a : X 1 1 = X 0 0 := p01
+  have b : X 2 2 = X 1 1 := p12
   have x0 : X 0 0 = 0 := by
     have : (3 : ℂ) * X 0 0 = 0 := by linear_combination htr' - a - b - a
     simpa using this
