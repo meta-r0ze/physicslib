@@ -20,7 +20,7 @@ enters only at `(am)² ln(1/(am))`.
 
 The substrate's outer zone `a²|k|² > 6` is now controlled inside the D₄ Brillouin zone (the
 24-cell, not the cube) by `ZoneBound.symbol_zone_lower`: `symbol a w ≥ (κ/6)|w|²` with the explicit
-constant `κ = 6/π²` (the sharp `16/π²` remains open). The continuum tail `|k| > M`, which is
+constant `κ = 6/π²` (any positive constant serves; the sharp one is `16/π²`). The continuum tail `|k| > M`, which is
 `π²/M² = π² a²/6` at the edge `a²M² = 6`, still stays open (decay TODO, radiative step 3); it is
 `O(a²)` by power counting. The bound is for the scalar kernel; numerators and external momenta
 multiply it by bounded factors on the shell.
