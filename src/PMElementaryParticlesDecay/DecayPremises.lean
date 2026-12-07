@@ -80,7 +80,7 @@ def premisesOf : Factor → List Premise
     ⟨"defined regulated muon self-energy kernel is integrable; local term integrates to 1", upstream,
       "RadiativeIntegrals.muonSelfEnergyKernel_intervalIntegrable; muonSelfEnergy_local_integral (physical diagram identification remains model)"⟩,
     ⟨"F1(y) is the one-loop integral of the substrate's leading integrand", model,
-      "Closed-form candidate: Jezabek-Kuhn hep-ph/9707321 eq. 1.66. Tool samples only, no certified error or regulator limit. Partial Lean: RadiativeIntegrals.muonSelfEnergyKernel_intervalIntegrable, muonSelfEnergy_local_integral. Missing: regulated vertex and real-photon traces/measure, inclusive photon-mass cancellation, limit equality to RadiativeFactor.F1"⟩,
+      "Closed-form candidate: Jezabek-Kuhn hep-ph/9707321 eq. 1.66. Tool samples only, no certified error or regulator limit. Partial Lean: RadiativeIntegrals.muonSelfEnergyKernel_intervalIntegrable, muonSelfEnergy_local_integral. RadiativeDiagrams now defines vertex/real traces, the regulated inclusive rate and its y integral; vertexDenominator_pos and electron_half_log are proved. Missing: basis/continuum identification, convergence of the diagrams with the supplied real-emission measure and finite UV subtraction, inclusive photon-mass cancellation, limit equality to RadiativeFactor.F1"⟩,
     ⟨"the substrate's one-loop integrand is the continuum's", model,
       "bulk derived: SpinorVertex.ward_gap, propagator_ward; LeadingLog.leading_log; FiniteKernel.shell_finite (gap 4 (a mu)^2 ln(M/mu)). Open: continuum tail and the outer zone a^2|k|^2 > 6 (no doublers)"⟩,
     ⟨"two-loop electron loops H2e = 3.22034 (alpha_r = alpha_MSbar(m_mu))", model,
