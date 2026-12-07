@@ -137,4 +137,83 @@ theorem softAngular_average {β : ℝ} (hβ : 0 < β) (hβ₁ : β < 1) :
   simp only [mul_one, mul_neg_one, sub_neg_eq_add]
   linear_combination hrat / 2
 
+/-! ## Regulated self-energy piece of the F1 rebuild
+
+These scalar kernels transcribe `virtual` in `tools/radiative_f1_from_integrands.py`
+(parent mass one, Feynman gauge, photon mass `lam`). They are definitions of the
+numerical tool's continuum integrands, not a derivation of their physical use from E8.
+The tool's muon kernel includes the finite local term `2 (1-x)`; the electron
+self-energy is `log(lam^2) + 1/2`. The virtual correction uses half the sum of the
+two self-energies. Only the muon piece is integrated here.
+
+At every positive regulator the muon denominator is positive on the closed
+parameter interval, and the kernel is continuous and integrable. Its local
+term contributes exactly one. This does NOT establish photon-mass cancellation:
+the vertex trace, the real-photon trace and measure, their inclusive sum, the
+`lam -> 0` limit and its equality to `RadiativeFactor.F1` remain open. In
+particular no separate limit of the divergent pieces is asserted and no
+uncertified quadrature error is promoted to a bound.
+-/
+
+/-- Photon-mass-regulated denominator in the tool's muon self-energy. -/
+def muonSelfEnergyDenominator (lam x : ℝ) : ℝ := x ^ 2 + (1 - x) * lam ^ 2
+
+/-- The exact muon self-energy integrand used by the numerical rebuild. -/
+def muonSelfEnergyKernel (lam x : ℝ) : ℝ :=
+  2 * (1 - x) * Real.log (muonSelfEnergyDenominator lam x) + 2 * (1 - x) +
+    2 * (2 * (1 - x) - 4) * (x ^ 2 - x) / muonSelfEnergyDenominator lam x
+
+/-- Regulated muon self-energy, before combining it with the other diagrams. -/
+def muonSelfEnergy (lam : ℝ) : ℝ := ∫ x in (0 : ℝ)..1, muonSelfEnergyKernel lam x
+
+/-- No pole occurs on the muon Feynman-parameter interval at positive photon mass. -/
+theorem muonSelfEnergyDenominator_pos {lam x : ℝ} (hlam : 0 < lam)
+    (hx : x ∈ Icc (0 : ℝ) 1) : 0 < muonSelfEnergyDenominator lam x := by
+  unfold muonSelfEnergyDenominator
+  by_cases h : x = 0
+  · subst x
+    simpa using sq_pos_of_pos hlam
+  · have hxpos : 0 < x := lt_of_le_of_ne hx.1 (Ne.symm h)
+    exact add_pos_of_pos_of_nonneg (sq_pos_of_pos hxpos)
+      (mul_nonneg (sub_nonneg.mpr hx.2) (sq_nonneg lam))
+
+/-- The tool's numerator can be written without a subtraction of two negative factors. -/
+theorem muonSelfEnergyKernel_eq (lam x : ℝ) :
+    muonSelfEnergyKernel lam x =
+      2 * (1 - x) * Real.log (muonSelfEnergyDenominator lam x) + 2 * (1 - x) +
+        4 * x * (1 - x) * (1 + x) / muonSelfEnergyDenominator lam x := by
+  unfold muonSelfEnergyKernel
+  ring
+
+/-- Positive regulator makes the full muon self-energy integrand continuous. -/
+theorem muonSelfEnergyKernel_continuousOn {lam : ℝ} (hlam : 0 < lam) :
+    ContinuousOn (muonSelfEnergyKernel lam) (Icc 0 1) := by
+  have hd : ContinuousOn (muonSelfEnergyDenominator lam) (Icc 0 1) := by
+    unfold muonSelfEnergyDenominator
+    fun_prop
+  have hn : ∀ x ∈ Icc (0 : ℝ) 1, muonSelfEnergyDenominator lam x ≠ 0 :=
+    fun x hx => (muonSelfEnergyDenominator_pos hlam hx).ne'
+  have hc : ContinuousOn (fun x : ℝ => 2 * (1 - x)) (Icc 0 1) := by fun_prop
+  have hr : ContinuousOn (fun x : ℝ => 2 * (2 * (1 - x) - 4) * (x ^ 2 - x))
+      (Icc 0 1) := by fun_prop
+  exact ((hc.mul (hd.log hn)).add hc).add (hr.div hd hn)
+
+/-- The regulated self-energy is an actual interval-integrable kernel. -/
+theorem muonSelfEnergyKernel_intervalIntegrable {lam : ℝ} (hlam : 0 < lam) :
+    IntervalIntegrable (muonSelfEnergyKernel lam) volume 0 1 := by
+  apply ContinuousOn.intervalIntegrable
+  simpa only [uIcc_of_le zero_le_one] using muonSelfEnergyKernel_continuousOn hlam
+
+/-- Exact contribution of the muon self-energy's finite local term. -/
+theorem muonSelfEnergy_local_integral :
+    (∫ x in (0 : ℝ)..1, 2 * (1 - x)) = 1 := by
+  have hd : ∀ x ∈ uIcc (0 : ℝ) 1,
+      HasDerivAt (fun x : ℝ => 2 * x - x ^ 2) (2 * (1 - x)) x := by
+    intro x _
+    convert ((hasDerivAt_id' x).const_mul 2).sub (hasDerivAt_pow 2 x) using 1
+    ring
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
+    ((by fun_prop : Continuous (fun x : ℝ => 2 * (1 - x))).intervalIntegrable 0 1)]
+  norm_num
+
 end PMElementaryParticlesDecay.RadiativeIntegrals

@@ -19,7 +19,10 @@ With `y = q^2/m^2` and a massless electron, `q^2 = m^2 - 2 m E`, so `E = m (1 - 
 * `F0_integral`: `int_0^1 F0 = 1`, the `192 pi^3` normalization in the new variable.
 
 At one loop the weight becomes `F0 - (alpha/2 pi) F1` with the abelian heavy-to-light function
-`F1` (`tools/radiative_f1_from_integrands.py` rebuilds it from the one-loop integrands).
+`F1`, defined below by a closed form. The numerical rebuild in
+`tools/radiative_f1_from_integrands.py` is not a Lean derivation of that form.
+`RadiativeIntegrals.muonSelfEnergyKernel_intervalIntegrable` formalizes one regulated
+piece; the inclusive regulator limit and identification with `F1` remain model premises.
 
 * `F1_integral`: `int_0^1 F1 = pi^2 - 25/4`. Proof: one antiderivative `Phi` on `[0, 1]`. The
   dilogarithm terms enter as `Q0(y) Li2(y) + Q1(y) Li2(1 - y)` with `Q0' = 2 F0`, `Q0(0) = 0` and
@@ -107,7 +110,9 @@ lemma quart_hasDerivAt (a b c d e y : ℝ) :
 lemma quart_continuous (a b c d e : ℝ) : Continuous (quart a b c d e) := by
   unfold quart; fun_prop
 
-/-- **The one-loop function** (abelian heavy-to-light, V-A, massless daughter, at pair mass `y`). -/
+/-- Closed-form candidate for the one-loop weight (massless daughter, pair mass `y`).
+Its integral is proved below; its equality to the regulated inclusive diagram sum is
+the separate, open model premise in `DecayPremises.premisesOf .radiative`. -/
 def F1 (y : ℝ) : ℝ :=
   F0 y * (Real.pi ^ 2 + 2 * dilog y - 2 * dilog (1 - y)) + 4 * y * (1 - y - 2 * y ^ 2) * Real.log y +
     2 * (1 - y) ^ 2 * (5 + 4 * y) * Real.log (1 - y) - (1 - y) * (5 + 9 * y - 6 * y ^ 2)

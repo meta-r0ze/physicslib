@@ -28,7 +28,9 @@ registry (`DecayPremises`) lists, each with its premises:
 **The radiative and W factors** (section below). `H1 = -(1/2) int F1`, and `int F1 = pi^2 - 25/4`
 is proved (`RadiativeFactor.F1_integral`). The substrate's one-loop integrand is the continuum's up
 to `O(a^2)` (`PMAction.SpinorVertex`, `LeadingLog`, `FiniteKernel`), and
-`tools/radiative_f1_from_integrands.py` rebuilds `F1(y)` from those integrands alone to `5e-4`.
+`tools/radiative_f1_from_integrands.py` checks sampled agreement numerically, without a certified
+regulator or quadrature bound. The inclusive-integral identification remains a model premise;
+`RadiativeIntegrals` formalizes the regulated muon self-energy piece only.
 The coupling's running coefficient comes from `PMAction.RunningCoefficients`; the two-loop
 electron-loop part is checked from the substrate integrand; the photonic two-loop part and the
 `3/5` of the W propagator are supplied.

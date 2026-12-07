@@ -20,13 +20,13 @@ or the factor is dropped. The `model` premises form the decay work list (`workLi
 | threshold | Margin | nearest cheaper final derived; all-final threshold open |
 | charged-current only | Governor | named premise (`SectorStability.ChargedCurrentOnly`) |
 | lepton number | Map | label filter; vertex conservation open |
-| radiative (QED) factor | Toll | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`), F1 form cited and checked; H2 electron loops checked from the integrand, photonic part supplied |
+| radiative (QED) factor | Toll | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`), F1 identification is model, numerically checked only; H2 electron loops checked from the integrand, photonic part supplied |
 | running coupling at the parent mass | Map | coefficient from `PMAction.RunningCoefficients` (`MuonDecay.running_coefficient`) |
 | W propagator | C (link) | `MuonDecay.wFactor`: E8 M_W, the 3/5 supplied |
 | tau hadronic channel | B (colour) | parton count from E8; strong dressing supplied |
 
 The legacy lepton ledger and the decay adapters built on it were retired (git history); the
-generic machinery stays in EP with masses as parameters (`MuonRate`, `MassiveWidth`,
+generic machinery stays in EP-Decay with masses as parameters (`MuonRate`, `MassiveWidth`,
 `MassiveDaughterSpectrum`, `ElectronMeasure`, `DecayLaw`, `RateModel`, `SectorStability`).
 -/
 namespace PMElementaryParticlesDecay.DecayPremises
@@ -76,13 +76,15 @@ def premisesOf : Factor → List Premise
  | .leptonNumber =>
    [⟨"joint Q/B/L conservation at each vertex", model, "WalkCharge.wall_charge_iff; CatalogueSelection (EP TODO)"⟩]
  | .radiative =>
-   [⟨"int_0^1 F1 = pi^2 - 25/4", upstream, "proved: RadiativeFactor.F1_integral"⟩,
-    ⟨"F1(y) is the one-loop integral of the substrate's leading integrand", mathematics,
-      "Jezabek-Kuhn hep-ph/9707321 eq. 1.66 (evaluation of a defined loop integral); rebuilt from the vertex, self-energy and real-photon integrands to 5e-4 (tools/radiative_f1_from_integrands.py); Lean form open"⟩,
+   [⟨"int_0^1 F1 = pi^2 - 25/4 for the closed-form candidate", upstream, "proved: RadiativeFactor.F1_integral"⟩,
+    ⟨"defined regulated muon self-energy kernel is integrable; local term integrates to 1", upstream,
+      "RadiativeIntegrals.muonSelfEnergyKernel_intervalIntegrable; muonSelfEnergy_local_integral (physical diagram identification remains model)"⟩,
+    ⟨"F1(y) is the one-loop integral of the substrate's leading integrand", model,
+      "Closed-form candidate: Jezabek-Kuhn hep-ph/9707321 eq. 1.66. Tool samples only, no certified error or regulator limit. Partial Lean: RadiativeIntegrals.muonSelfEnergyKernel_intervalIntegrable, muonSelfEnergy_local_integral. Missing: regulated vertex and real-photon traces/measure, inclusive photon-mass cancellation, limit equality to RadiativeFactor.F1"⟩,
     ⟨"the substrate's one-loop integrand is the continuum's", model,
       "bulk derived: SpinorVertex.ward_gap, propagator_ward; LeadingLog.leading_log; FiniteKernel.shell_finite (gap 4 (a mu)^2 ln(M/mu)). Open: continuum tail and the outer zone a^2|k|^2 > 6 (no doublers)"⟩,
-    ⟨"two-loop electron loops H2e = 3.22034 (alpha_r = alpha_MSbar(m_mu))", mathematics,
-      "van Ritbergen-Stuart hep-ph/9812323 eq. 9; rebuilt from the substrate one-loop integrand with a massive photon and the electron-loop spectral density: 3.22016 as m_e -> 0 (tools/radiative_h2_electron_loop.py); this also fixes the alpha_r scheme (no 1/(6 pi))"⟩,
+    ⟨"two-loop electron loops H2e = 3.22034 (alpha_r = alpha_MSbar(m_mu))", model,
+      "van Ritbergen-Stuart hep-ph/9812323 eq. 9; rebuilt from the substrate one-loop integrand with a massive photon and the electron-loop spectral density: 3.22016 as m_e -> 0 (tools/radiative_h2_electron_loop.py); numerical scheme check (no 1/(6 pi)); spectral-density identification and certified integral bounds remain open"⟩,
     ⟨"two-loop photonic 3.55877 and muon loop -0.03649", model,
       "van Ritbergen-Stuart hep-ph/9812323 (Standard Model, supplied); in MuonDecay.twoLoop = 6.743"⟩]
  | .runningCoupling =>
@@ -97,10 +99,10 @@ def premisesOf : Factor → List Premise
 theorem premises_nonempty (f : Factor) : premisesOf f ≠ [] := by
  cases f <;> simp [premisesOf]
 
-/-- Order of the decay work: the muon first, then what the tau adds. -/
+/-- Radiative rebuild first, then the propagator and remaining decay premises. -/
 def workOrder : List Factor :=
- [.fermi, .masses, .survival, .amplitude, .measure, .massivePhase, .threshold,
-  .chargedCurrentOnly, .leptonNumber, .radiative, .runningCoupling, .wPropagator, .tauHadronic]
+ [.radiative, .wPropagator, .runningCoupling, .fermi, .masses, .survival, .amplitude,
+  .measure, .massivePhase, .threshold, .chargedCurrentOnly, .leptonNumber, .tauHadronic]
 
 theorem workOrder_complete (f : Factor) : f ∈ workOrder := by
  cases f <;> simp [workOrder]
