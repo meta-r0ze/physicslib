@@ -35,9 +35,6 @@ the muon and tau with their bindings and credits (FC `RowRecord`), `π⁺` and `
 one binding line and `π⁰` as two lines whose binding fits their slack (Hadrons `MesonLines`), one cell as one minimal defect
 (`MesonLines.cell_is_minimal_defect`), the booking (`ModeRecord.compositeBooking_eq`).
 
-- **The whole's record from the joint update.** The surviving candidate is the parent's survival
-  amplitude (the part of the joint state not yet handed off; hazard Decay `MuonDecay.tickCost`). Derive it
-  from the joint update of the lines and the open channel.
 - **Remaining instances.** The nucleon's
   whole, Atoms `System`. Each owes its overhead, labels and transfer law from its own update. For
   colour, the overhead's bound is `AreaLawInput`.

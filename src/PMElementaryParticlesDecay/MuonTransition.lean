@@ -37,8 +37,10 @@ channel of per-tick cost `c` (`DecayLaw.ticks_exact`), positive hazard iff `c > 
 (`DecayLaw.hazard_pos_iff`).
 
 The channel cost per tick is `MuonDecay.tickCost`; the channel itself is `MuonDecay.muonChannel`
-(six pillars, `PersistenceMechanics.Decay.DecayChannel`). Open: the whole's record from the joint
-update of the lines and the channel (PMAction TODO); the neutrino light masses.
+(six pillars, `PersistenceMechanics.Decay.DecayChannel`). The whole's record is the parent component
+of the joint update of the lines and the channel (PMAction `Execution.HandoffUpdate`): with
+`|a|^2 = exp(-tickCost)` its weight after `n` ticks is `exp(-tickCost n)` (`whole_survival`), the
+law above. Open: the neutrino light masses.
 -/
 
 noncomputable section
