@@ -105,6 +105,33 @@ theorem two_walls_one_sign {n : Type*} [Fintype n] [DecidableEq n]
  (PMAction.CarrierStatistics.spinRotation S (2*Real.pi)).mulVec v= -v := by
  rw [PMAction.CarrierStatistics.two_pi_rotation,Matrix.neg_mulVec,Matrix.one_mulVec]
 
+/-- **The wall fundamental mode is the spin double cover.** The one-marker wall walk is an
+86-cycle (`PMKAutomaton.WallRestPhase.one_conjugacy`), a double cover of the 43-tick refresh. Its
+fundamental mode returns with sign `-1` after one refresh and with `+1` after two. This is P1's
+`pi` per refresh and P2's `2 pi` per two refreshes. -/
+theorem wall_double_cover :
+ Complex.exp ((PMKAutomaton.WallRestPhase.gap 43 : ℂ)*Complex.I)^43 = -1 ∧
+ Complex.exp ((PMKAutomaton.WallRestPhase.gap 43 : ℂ)*Complex.I)^86 = 1 := by
+ have h43 : Complex.exp ((PMKAutomaton.WallRestPhase.gap 43 : ℂ)*Complex.I)^43 = -1 := by
+  rw [← Complex.exp_nat_mul, PMKAutomaton.WallRestPhase.gap_eq 43 (by norm_num)]
+  have h : ((43:ℕ):ℂ)*(((Real.pi/((43:ℕ):ℝ):ℝ):ℂ)*Complex.I) = Real.pi*Complex.I := by
+   push_cast; field_simp
+  rw [h, Complex.exp_pi_mul_I]
+ refine ⟨h43, ?_⟩
+ rw [show (86:ℕ) = 43*2 by norm_num, pow_mul, h43]
+ norm_num
+
+/-- **P1 is a spin rotation of the record.** One refresh of the wall fundamental mode is the
+record's spin rotation by `2 pi` (sign `-1`); two refreshes are the rotation by `4 pi`. -/
+theorem wall_mode_is_spin_rotation {n : Type*} [Fintype n] [DecidableEq n] (S : Matrix n n ℂ) :
+ PMAction.CarrierStatistics.spinRotation S (2*Real.pi) =
+   Complex.exp ((PMKAutomaton.WallRestPhase.gap 43 : ℂ)*Complex.I)^43 • (1 : Matrix n n ℂ) ∧
+ PMAction.CarrierStatistics.spinRotation S (4*Real.pi) =
+   Complex.exp ((PMKAutomaton.WallRestPhase.gap 43 : ℂ)*Complex.I)^86 • (1 : Matrix n n ℂ) := by
+ rw [wall_double_cover.1, wall_double_cover.2, PMAction.CarrierStatistics.two_pi_rotation,
+  PMAction.CarrierStatistics.four_pi_rotation]
+ simp
+
 theorem no_boundary_or_point (n : ℕ) :
  interfaceSupport false n=∅ ∧ boundaryProtocol false n=0 ∧ boundaryMap false n=0 ∧
  interfaceSupport true 0=∅ ∧ boundaryProtocol true 0=0 ∧ boundaryMap true 0=0 := by
