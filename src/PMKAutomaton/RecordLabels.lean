@@ -1,6 +1,7 @@
 import PMKAutomaton.TypedModes
 import PMAction.Execution.ModeRecord
 import PMAction.Execution.RestProtocol
+import PMAction.Execution.MovingRecord
 
 /-!
 # Bridge (b): a record carries an internal label
@@ -29,6 +30,12 @@ commutes with the record's update. So the bridge for the internal labels is the 
   wall's two-component blocks). The rest Hamiltonian commutes with all three (`Hw_spin`; it reduces
   to `beta` and `gamma` commuting with them, `beta_spin`, `gamma_spin`), and `restMode` has
   `S_z = +1/2`. So the record at rest carries a definite, conserved spin `1/2`.
+* The moving record on `Sites` (`moving_on_sites`): with momentum along `z` (`sin kappa = epsilon`)
+  and the mass coupling `massLink m` (a `beta`-graded wall swap: it joins wall 1's `Gamma = +1`
+  component to wall 2's `Gamma = -1` one, a chirality flip), the pair `(wall 1, e0)`, `(wall 2, e2)` is
+  invariant and the Hamiltonian acts on it exactly as `MovingRecord.recordGenerator epsilon m`. So
+  `lightRecord` is a record on `Sites` (`moving_record_on_sites`: its mode is an eigenmode there with
+  the same energy), both components have `S_z = +1/2`, and the RecordLabels lift applies.
 * `catalogue_records`: every right species `t` (`u`, `d`, `n`, `e`) in every generation `g` has a
   labelled record at rest: an eigenmode with the record's energy, charge `typeCharge t`, spin
   `S_z = +1/2` on its sites. The conserved species are the internal right-species refinement
@@ -221,5 +228,54 @@ theorem catalogue_records (c : Fin 3) (t : RequirementTable.Ty) (ht : RightSpeci
   obtain ⟨w, hw⟩ := type_nonempty c t ht
   obtain ⟨h1, h2⟩ := rest_record_labels c t d τ g w hw
   exact ⟨w, hw, h1, h2, (rest_spin d).2⟩
+
+/-! ## The moving record on `Sites` -/
+
+open ConcreteFermion in
+/-- The mass coupling on `Sites`: a `beta`-graded wall swap of strength `m`. -/
+def massLink (m : ℝ) : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ :=
+  fromBlocks 0 ((m : ℂ) • beta) ((m : ℂ) • beta) 0
+
+open ConcreteFermion in
+/-- The moving Hamiltonian on `Sites`: the domain-wall Hamiltonian with momentum `kappa` along `z`
+and no detuning, plus the mass coupling. -/
+def movingHamiltonian (κ m : ℝ) : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ :=
+  hamiltonian ![0, 0, κ] 0 + massLink m
+
+/-- The two-wall pair inside `Sites`: wall 1's `e0`, wall 2's `e2`. -/
+def pairEmbed (v : Fin 2 → ℂ) : ConcreteFermion.Sites → ℂ :=
+  Sum.elim ![v 0, 0, 0, 0] ![0, 0, v 1, 0]
+
+open ConcreteFermion in
+/-- **The moving record is the moving Hamiltonian on the pair.** -/
+theorem moving_on_sites (κ m : ℝ) (v : Fin 2 → ℂ) :
+    movingHamiltonian κ m *ᵥ pairEmbed v =
+      pairEmbed (PMAction.Execution.MovingRecord.recordGenerator (Real.sin κ) m *ᵥ v) := by
+  ext x
+  rcases x with i | i <;> fin_cases i <;>
+    simp [movingHamiltonian, massLink, hamiltonian, DomainWallSpectrum.H, DomainWallSpectrum.momentum,
+      DomainWallSpectrum.hop, DomainWallSpectrum.back, DomainWallSpectrum.plus,
+      DomainWallSpectrum.minus, pairEmbed, PMAction.Execution.MovingRecord.recordGenerator,
+      PersistenceMechanics.UnitaryPillars.generator, alpha, beta, gamma, fromBlocks, Matrix.mulVec,
+      dotProduct, Fin.sum_univ_four, Fin.sum_univ_three, Fin.sum_univ_two, Fintype.sum_sum_type,
+      Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.sub_apply, Real.sin_zero] <;> ring
+
+/-- **The light record lives on `Sites`.** Its mode, embedded, is an eigenmode of the moving
+Hamiltonian with the same energy, so it is a record there and the RecordLabels lift applies. -/
+theorem moving_record_on_sites (κ m : ℝ) :
+    movingHamiltonian κ m *ᵥ pairEmbed (PMAction.Execution.MovingRecord.lightMode (Real.sin κ) m) =
+      ((PMAction.Execution.MovingRecord.lightEnergy (Real.sin κ) m : ℝ) : ℂ) •
+        pairEmbed (PMAction.Execution.MovingRecord.lightMode (Real.sin κ) m) := by
+  rw [moving_on_sites, PMAction.Execution.MovingRecord.light_mode]
+  ext x
+  rcases x with i | i <;> fin_cases i <;> simp [pairEmbed]
+
+/-- **The moving pair has `S_z = +1/2`.** -/
+theorem moving_spin (v : Fin 2 → ℂ) :
+    siteSpin 2 *ᵥ pairEmbed v = (1/2 : ℂ) • pairEmbed v := by
+  ext x
+  rcases x with i | i <;> fin_cases i <;>
+    simp [siteSpin, spinGen, pairEmbed, fromBlocks, Matrix.mulVec, dotProduct, Fin.sum_univ_four,
+      Fintype.sum_sum_type] <;> ring
 
 end PMKAutomaton.RecordLabels

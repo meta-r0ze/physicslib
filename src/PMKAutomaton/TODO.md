@@ -15,11 +15,14 @@ every right species in every generation is such a labelled record (`catalogue_re
   kept by its own update (`rest_record_labels`); which root/glue steps change it is PMFlavor's Map.
 - **Generation-chart intertwiner.** Decide whether `GenerationOrientation.single_crossing_unequal` is
   an actual transport.
-- **Scalar-dependent fermion operator**, its charge covariance and mode intertwiner (`LinkCrossing`
-  stops at the common wall space).
-- **Moving and left-handed records.** `catalogue_records` covers the right species at rest. Open:
-  the moving record (`MovingRecord`, a 2×2 reduction) on `Sites`, and the wall-dependent `Q/L`
-  labels (they change under a wall hop: the chirality mixing of the mass term).
+- **Scalar-dependent fermion operator.** Candidate: `RecordLabels.massLink` (a `beta`-graded wall
+  swap; on the moving pair it is exactly the light mass, `moving_on_sites`). Open: its charge
+  covariance against `PMConstants.SectorLinks` and its strength from the scalar (`LinkCrossing` stops
+  at the common wall space).
+- **Left-handed labels.** The moving record is on `Sites` (`RecordLabels.moving_on_sites`), with the
+  mass coupling `massLink` a chirality flip between the walls. Open: the wall-dependent `Q/L` labels
+  (they change under a wall hop: the chirality mixing of the mass term) and the mass coupling's
+  charge covariance (below, `LinkCrossing`).
 - **The operators the records sit in:** the coin (`FixedWalk.fixed_unique`), the reflector
   (`WallRestPhase`), the covariant split (`RestReversal.wall_phase`).
 - **Orientation transport and factor-order law** (`FixedWalk.same_order_masses_can_differ`); for the
