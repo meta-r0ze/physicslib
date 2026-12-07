@@ -9,7 +9,7 @@
 
 ## Premises to name or derive
 
-- Derive the bridge from the cutoff-unit wall gap (`LinkGapLaw.gapA`) to the particle occupancy cost (`PMSubstrate.OccupancyCost.cost`).
+- Derive the bridge from the cutoff-unit wall gap (`LinkGapLaw.gapA`) to the particle occupancy cost (`PMSubstrate.OccupancyCost.cost`). The tick is derived in electron units (`PMSubstrate.ClockScale.recordTick`, `1/Delta`), so what is missing is the wall's hop amplitude in electron units, i.e. the tick in hop units `tau_hop`: a record of mass `E` (electron units) has gap `(E/Delta)/tau_hop` in cutoff units. Taking the cutoff unit to be the tick (`tau_hop = 1`) puts the tau at `80.9` cutoff units and law A's `kappa_tau` near `0.5`, against `0.92(8)`; law A at the measured `kappa_tau` needs `m_tau <= 0.24` cutoff units, `tau_hop >= 340` (cheap check, 2026-12-06). So the cutoff is not the tick; derive `tau_hop`. The e8p comparison `FermionLawPulls.tau_pull` assumes `m <= 1/100`.
 
 - **The weak `SU(2)` on the sign pair.** Two thirds of the old subgroup premise are now derived in
   `ReferenceAxis`: colour is the stabilizer of the reference axis (`axis_stabilizer`, already
