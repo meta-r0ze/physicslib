@@ -356,8 +356,8 @@ OVERVIEW, "Six terms"). `Execution/DefectPrice` holds the bridge theorems. Term 
 | Map | `chi` closures of the boundary per cycle (`Descartes.descartes`) | reference held, drift corrected (`map_gain_covers`) | the defect's closures; the lepton rows carry `-chi`, an owned boundary's shared references (FC) |
 | Margin | one configuration among description, local tree and cone (`PersistencePremises.causal_cone_card`) | robust distance to the site cell (`viable_is_site_cell`) | the cone `Delta^2` is shared with the nucleon base (PMHadrons `NucleonBase`) and FC's margin at provision `Delta` |
 | Governor | `chi/Delta` per slot, removed (`ImpedanceTerms.governor_uniform`) | feedback bounded (conserved norm) | the defect's turning credit per slot; PMHadrons `TollGovernor.governorPerSlot` |
-| Toll | the probability a transition preserves the defect (`PersistenceEvents.toll_persistence`) | a positive tick floor (`ClockScale.recordTick`) | different notions: a per-transition survival weight against a duration floor; bridge open |
-| Protocol | the coordinated successor among `R_M - sigma` addresses, removed (`PersistenceEvents.protocol_persistence`) | coherent exchange between the walls (`UnitaryProtocol`) | different notions: an address coordination against a two-component coherence; bridge open |
+| Toll | the probability a transition preserves the defect (`PersistenceEvents.toll_persistence`) | a positive tick floor (`ClockScale.recordTick`) | two factors of one price `c₀ f`: the record's floor is `c₀`, System 2's term is `f` (`DefectPrice.toll_price_pos_iff`); `f` from a record needs the bridge (b) |
+| Protocol | the coordinated successor among `R_M - sigma` addresses, removed (`PersistenceEvents.protocol_persistence`) | coherent exchange between the walls (`UnitaryProtocol`) | same split: the record's Protocol must be present (its update is a function, one successor); System 2 prices how often that successor is the coordinated one (`1/167`, removed) |
 
 ## Shared state/controller and register layer
 

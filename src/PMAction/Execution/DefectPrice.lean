@@ -14,8 +14,8 @@ execution record, with the forced record tick `κ = 1/Δ`, book the same price?
 |---|---|
 | Capacity `πΔ` | Agrees two ways (`capacity_two_ways`). |
 | Map `χ`, Margin, Governor | Same objects on both sides (shared definitions). |
-| Toll | Open. System 2: probability of a valid transition. Record: one flag per tick (`ModeRecord.recordBooking_toll`). The bridge between them is not proved. |
-| Protocol | Open. System 2: one residual address in `167`. Record: the readout protocol. Different notions; no bridge yet. |
+| Toll | Two factors of one price (`toll_price_pos_iff`). The record's Toll is the price `c₀` of one transition; System 2's Toll is the frequency `f` of transitions that keep the defect. |
+| Protocol | Same split. The record's Protocol is the coherent exchange that must be present; System 2's Protocol is the frequency `1/167` of the one coordinated successor, removed. |
 
 ## Capacity two ways
 
@@ -27,6 +27,30 @@ execution record, with the forced record tick `κ = 1/Δ`, book the same price?
 
 Both are the same number for the same reason: phase per tick is bounded by `π`, and a
 cycle has `Δ` ticks.
+
+## Toll and Protocol: price and frequency
+
+PM prices a pillar as toll times frequency, `Z = c₀ f`
+(`PersistenceMechanics.EventCount.expected_count_linear`). The necessity layer
+(`PersistenceMechanics.PillarNecessity`) states each pillar as a sign or a presence: Toll is
+`0 < tollFloor`, Protocol is `Present`. It does not count transitions. System 2 counts them: its
+six terms are the frequencies `f`. So the two layers give the two factors.
+
+* Toll. The record's floor is `c₀`, the price of one transition. Closure sets it to one
+  (`TollAmplitude.unflagged_scale`). System 2's `tollTerm` is the frequency of transitions that
+  keep the defect (`PersistenceEvents.toll_persistence`). `toll_price_pos_iff`: the Toll price is
+  positive exactly when the record has its Toll pillar.
+* The flag booking (`ModeRecord.recordBooking_eq`: `c₀ · T · flag`) has the same form with a
+  different frequency: registrations of the record's phase readout. It is not the Toll term. For
+  the electron, one cycle books `Δ sin²(1/(2Δ)) ≈ 1/(4Δ) ≈ 5.8e-3`, about 490 times `tollTerm`.
+* Protocol. The record's Protocol is present (coherent exchange between the walls,
+  `UnitaryProtocol`). Its update is a function, so a state has one successor. System 2 prices how
+  often that successor is the coordinated one among the residual addresses: `1/167`, removed
+  (`PersistenceEvents.protocol_persistence`).
+
+Open: the frequency `f_TOL` from a record. A record has no vertex label space (legs, interaction
+direction, target address). That needs the record's update acting on vertex configurations, which is
+the bridge (b) of the PMAction TODO.
 -/
 
 noncomputable section
@@ -72,5 +96,18 @@ theorem capacity_two_ways :
         E * ClockScale.recordTick.electronUnits ≤ Real.pi ∧ m = lineEvents E}
       (capacityTerm baseline) :=
   ⟨Capacity.capacity_is_max baseline, line_capacity⟩
+
+theorem tollTerm_pos : 0 < tollTerm baseline := by
+  norm_num [tollTerm, baseline, Parameters.nodeCapacity, Parameters.resolution]
+
+/-- **Toll: the price is positive exactly when the record has its Toll pillar.** The price of the
+System-2 Toll term is `c₀ · f_TOL` with `c₀` the record's floor. -/
+theorem toll_price_pos_iff {E P : Type*} [NormedAddCommGroup E]
+    (m : PersistenceMechanics.PillarNecessity.Model E P) :
+    0 < m.tollFloor * tollTerm baseline ↔ PersistenceMechanics.PillarNecessity.Toll m := by
+  unfold PersistenceMechanics.PillarNecessity.Toll
+  constructor
+  · intro h; exact (pos_iff_pos_of_mul_pos h).2 tollTerm_pos
+  · intro h; exact mul_pos h tollTerm_pos
 
 end PMAction.Execution.DefectPrice

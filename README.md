@@ -27,7 +27,7 @@ Draft paper write ups of these can be found here which provide a more narrative 
 * https://github.com/meta-r0ze/PM_Quantum_Vacuum_III
 
 ### PM applied to the E8 substrate action
- * [KAutomaton](src/PMKAutomaton): Each E8 node behaves like a reversible cellular automaton transferring information between nodes (OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
+ * [KAutomaton](src/PMKAutomaton): Each E8 node is a reversible cellular automaton transferring information between nodes (OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
  * [Elementary Particles](src/PMElementaryParticles): Carrier catalogue, labels and generation geometry.
  * [Fermion Constants](src/PMFermionConstants): Fermion-sector partition coefficients: Tier Ladder subsystems.
 
