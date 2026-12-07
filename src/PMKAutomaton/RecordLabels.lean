@@ -73,6 +73,13 @@ commutes with the record's update. So the bridge for the internal labels is the 
   doublet and its conjugate, `SectorLinks.standard_links`), and its electric charge is kept, with
   `T_3 = +-1/2` on the left wall and `0` on the right (`hop_electric`). The coupling's strength is
   the row (FC), not an input.
+* Reversal (`reversal_hw`, `reversal_update`, `reversed_record_phase`). The graded reversal
+  (`SpinRootFamily.reversalMatrix`, the one that exchanges the outer walls, `RestReversal`) maps the
+  record's Hamiltonian `Hw a b` to `-Hw b a`. So it maps the record's update at `tau` to the update
+  with the walls' detunings exchanged at `-tau`: reversal is wall exchange and time reversal together.
+  The record at rest (detuning on the reference wall only) goes to a mode with energy `-E` on the
+  other wall's detuning, phase `exp(+i E tau)`. With equal detunings it is the record's own update run
+  backward.
 * `catalogue_records`: every right species `t` (`u`, `d`, `n`, `e`) in every generation `g` has a
   labelled record at rest: an eigenmode with the record's energy, charge `typeCharge t`, spin
   `S_z = +1/2` on its sites. The conserved species are the internal right-species refinement
@@ -431,5 +438,87 @@ theorem hop_electric : ∀ v : PMConstants.CarrierRepresentation.V,
         RequirementTable.packetHypercharge PMConstants.CarrierRepresentation.carrierStandard
           (lightWallType true v) / 2 := by
   decide +kernel
+
+/-! ### Reversal of a record -/
+
+open ConcreteFermion in
+private theorem rev_back : PinAction.reversal * DomainWallSpectrum.back beta gamma =
+    -(DomainWallSpectrum.hop beta gamma * PinAction.reversal) := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [PinAction.reversal, DomainWallSpectrum.hop, DomainWallSpectrum.back,
+      DomainWallSpectrum.plus, DomainWallSpectrum.minus, beta, gamma, Matrix.mul_apply,
+      Fin.sum_univ_four, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply, Matrix.one_apply]
+
+open ConcreteFermion in
+private theorem rev_hop : PinAction.reversal * DomainWallSpectrum.hop beta gamma =
+    -(DomainWallSpectrum.back beta gamma * PinAction.reversal) := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [PinAction.reversal, DomainWallSpectrum.hop, DomainWallSpectrum.back,
+      DomainWallSpectrum.plus, DomainWallSpectrum.minus, beta, gamma, Matrix.mul_apply,
+      Fin.sum_univ_four, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply, Matrix.one_apply]
+
+theorem reversal_sq : SpinRootFamily.reversalMatrix * SpinRootFamily.reversalMatrix = 1 := by
+  change fromBlocks 0 PinAction.reversal PinAction.reversal 0 *
+    fromBlocks 0 PinAction.reversal PinAction.reversal 0 = 1
+  rw [fromBlocks_multiply, ← fromBlocks_one]
+  simp [PinAction.reversal_relations.2.1]
+
+open ConcreteFermion in
+/-- **Reversal exchanges the walls' detunings and flips the sign of the record's Hamiltonian.** -/
+theorem reversal_hw (a b : ℝ) :
+    SpinRootFamily.reversalMatrix * ReferenceDetuning.Hw a b =
+      -(ReferenceDetuning.Hw b a * SpinRootFamily.reversalMatrix) := by
+  change fromBlocks 0 PinAction.reversal PinAction.reversal 0 *
+      fromBlocks (a • beta) (DomainWallSpectrum.hop beta gamma) (DomainWallSpectrum.back beta gamma)
+        (b • beta) =
+    -(fromBlocks (b • beta) (DomainWallSpectrum.hop beta gamma) (DomainWallSpectrum.back beta gamma)
+        (a • beta) * fromBlocks 0 PinAction.reversal PinAction.reversal 0)
+  rw [fromBlocks_multiply, fromBlocks_multiply, fromBlocks_neg]
+  congr 1 <;>
+    simp [Matrix.mul_smul, Matrix.smul_mul, PinAction.reversal_relations.2.2.1, rev_back, rev_hop]
+
+/-- **Reversal of the record's update**: the update at `tau` goes to the update with the walls'
+detunings exchanged at `-tau`. -/
+theorem reversal_update (a b τ : ℝ) :
+    SpinRootFamily.reversalMatrix * PMAction.Execution.ModeRecord.modeUpdate (ReferenceDetuning.Hw a b) τ =
+      PMAction.Execution.ModeRecord.modeUpdate (ReferenceDetuning.Hw b a) (-τ) *
+        SpinRootFamily.reversalMatrix := by
+  have hRR := reversal_sq
+  have hc := Matrix.exp_units_conj
+    (⟨SpinRootFamily.reversalMatrix, SpinRootFamily.reversalMatrix, hRR, hRR⟩ :
+      (SpinRootFamily.Mat)ˣ) ((-Complex.I * (τ : ℂ)) • ReferenceDetuning.Hw a b)
+  simp only [Units.inv_mk, Units.val_mk] at hc
+  have hconj : SpinRootFamily.reversalMatrix * ((-Complex.I * (τ : ℂ)) • ReferenceDetuning.Hw a b) *
+      SpinRootFamily.reversalMatrix = (-Complex.I * ((-τ : ℝ) : ℂ)) • ReferenceDetuning.Hw b a := by
+    rw [Matrix.mul_smul, Matrix.smul_mul, reversal_hw, Matrix.neg_mul, Matrix.mul_assoc, hRR,
+      Matrix.mul_one, smul_neg, ← neg_smul]
+    congr 1
+    push_cast
+    ring
+  unfold PMAction.Execution.ModeRecord.modeUpdate
+  rw [← hconj, hc, Matrix.mul_assoc _ SpinRootFamily.reversalMatrix SpinRootFamily.reversalMatrix,
+    hRR, Matrix.mul_one]
+
+/-- The reversed rest record is a mode of the exchanged Hamiltonian with energy `-E`. -/
+theorem reversed_rest_mode (d : ℝ) :
+    ReferenceDetuning.Hw 0 d *ᵥ (SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d) =
+      ((-PMAction.Execution.RestProtocol.restEnergy d : ℝ) : ℂ) •
+        (SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d) := by
+  have h := congrArg (fun M => M *ᵥ PMAction.Execution.RestProtocol.restMode d) (reversal_hw d 0)
+  simp only [← Matrix.mulVec_mulVec, Matrix.neg_mulVec, PMAction.Execution.RestProtocol.rest_mode,
+    Matrix.mulVec_smul] at h
+  push_cast
+  rw [neg_smul, h, neg_neg]
+
+/-- **The reversed record's phase** runs backward: `exp(+i E tau)`. -/
+theorem reversed_record_phase (d τ : ℝ) :
+    PMAction.Execution.ModeRecord.modeUpdate (ReferenceDetuning.Hw 0 d) τ *ᵥ
+        (SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d) =
+      Complex.exp (((PMAction.Execution.RestProtocol.restEnergy d * τ : ℝ) : ℂ) * Complex.I) •
+        (SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d) := by
+  rw [PMAction.Execution.ModeRecord.modeUpdate_mode _ _ _ _ (reversed_rest_mode d)]
+  congr 2
+  push_cast
+  ring
 
 end PMKAutomaton.RecordLabels
