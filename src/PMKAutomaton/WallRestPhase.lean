@@ -8,6 +8,7 @@ import Mathlib.Data.Fin.Basic
 import Mathlib.Tactic
 import PMKAutomaton.Machine.CarrierResponse
 import Mathlib.Logic.Equiv.Bool
+import PersistenceMechanics.PillarNecessity
 import Mathlib.Data.Fintype.EquivFin
 /-!
 # Static reflecting walls: exact phase and turn normalizations
@@ -19,6 +20,9 @@ nonzero principal magnitude is pi/43 per tick and pi per Delta ticks.
 The zero-phase uniform mode remains; no physical nonzero mode is selected.
 
 `refresh_reverses`: after one refresh (`43` ticks) every port runs in the opposite direction.
+`no_marker_returns`: without the marker a refresh returns every port. So the marker's reflection is
+what couples the two direction streams into one double cover: `StreamBinding` is that coupling as a
+Protocol reading (coherent needs present, `stream_binding_necessary`).
 
 The classical static marker has one turn per Delta updates. The fundamental
 nonzero phase therefore contributes pi radians per unit classical workload,
@@ -198,6 +202,57 @@ theorem refresh_reverses (p : Ports) : ((step (arcMarkers 43))^[43] p).2 = !p.2 
   have hp : forwardPath 43 (-s) = p := hs
   rw [← hp, forward_iterate]
   exact arc_direction_shift (-s)
+
+private theorem free_forward (k : ℕ) (x : Fin 43) :
+    (step (fun _ => false))^[k] (x, false) = (x + (k : Fin 43), false) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', ih, step_apply]
+    simp [move, finRotate_succ_apply, Nat.cast_succ, add_assoc]
+
+private theorem free_backward (k : ℕ) (x : Fin 43) :
+    (step (fun _ => false))^[k] (x, true) = (x - (k : Fin 43), true) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', ih, step_apply]
+    simp [move, finRotate_symm_apply, Nat.cast_succ, sub_sub]
+
+/-- **Without the marker a refresh returns every port.** The two direction streams are then two
+uncoupled 43-cycles: no port reverses, so no half-turn (compare `refresh_reverses`). -/
+theorem no_marker_returns (p : Ports) : (step (fun _ => false))^[43] p = p := by
+  obtain ⟨x, d⟩ := p
+  have h0 : ((43 : ℕ) : Fin 43) = 0 := by decide
+  cases d
+  · rw [free_forward, h0, add_zero]
+  · rw [free_backward, h0, sub_zero]
+
+/-- **The stream binding.** A marker word couples the two direction streams by reflection. It is a
+Protocol reading: coherent when one refresh reverses every port (the streams locked into one double
+cover), present when some site carries the marker. Coherence needs presence (`no_marker_returns`). -/
+structure StreamBinding where
+  marker : Fin 43 → Bool
+
+def StreamBinding.Coherent (b : StreamBinding) : Prop :=
+  ∀ p : Ports, ((step b.marker)^[43] p).2 = !p.2
+
+def StreamBinding.Present (b : StreamBinding) : Prop := b.marker ≠ fun _ => false
+
+theorem stream_binding_necessary (b : StreamBinding) (h : b.Coherent) : b.Present := by
+  intro hm
+  have h1 := h (0, false)
+  rw [hm, no_marker_returns] at h1
+  exact absurd h1 (by decide)
+
+instance : PersistenceMechanics.PillarNecessity.ProtocolReading StreamBinding where
+  Coherent := StreamBinding.Coherent
+  Present := StreamBinding.Present
+  necessary := stream_binding_necessary
+
+/-- The one-marker binding is coherent: one refresh reverses every port. -/
+theorem one_marker_binding_coherent : (StreamBinding.mk (arcMarkers 43)).Coherent :=
+  refresh_reverses
 
 /-- Genuine similarity by a permutation basis, not just equality of eigenvalue counts. -/
 theorem one_conjugacy : Matrix.reindex oneChart.symm oneChart.symm oneWall = cycleMatrix 86 := by

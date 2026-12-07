@@ -38,9 +38,16 @@ binding and interface hold with **no cells of its own** (interface capacity `0`)
 paid from its lines' slack. Whether the muon persists is then its whole's question
 (`muon_persists_iff`); it decays, so its whole is viable only until a handoff. The
 nucleon cannot do this (Hadrons `NucleonInterface.nucleon_binding_capacity`: its overhead `Delta`
-needs more than `10 pi` of its own). Readings: one coordinate per line; no incident flux. Open: the
-binding Protocol itself; the credits `-chi - pi chi` as Reversible Encoding terms (the reference
-credit and the closing holonomy); the tau (two `Delta^2` coordinates, fourteen lines each).
+needs more than `10 pi` of its own). Readings: one coordinate per line; no incident flux.
+
+**The binding Protocol** (`muon_stream_binding_holds`). The muon's lines share one owned boundary.
+Its two orientation streams are coupled by the marker's reflection
+(`PMKAutomaton.WallRestPhase.StreamBinding`): with it one refresh reverses every port
+(`refresh_reverses`, the spin double cover, priced `pi chi` per refresh,
+`BoundaryInterface.streams_price`); without it every port returns (`no_marker_returns`). So the
+binding is coherent exactly through that coupling, and its price is the row's Protocol term
+`-pi chi`. Reading: the binding of a boundary-coupled row is its owned boundary's coupling (PM-5
+Protocol 1). Open: the reference credit `-chi` as a Reversible Encoding term; the tau.
 -/
 
 noncomputable section
@@ -225,6 +232,22 @@ theorem muon_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.Pro
   · show PersistenceMechanics.ImpedanceMatching.reflected 0 1 1 ≤ 0
     unfold PersistenceMechanics.ImpedanceMatching.reflected
     simp
+
+/-- **The muon's binding is its boundary's stream coupling.** With the one-marker binding
+(coherent, `PMKAutomaton.WallRestPhase.one_marker_binding_coherent`) the muon's lines, binding and
+interface hold; no coherence is assumed. -/
+theorem muon_stream_binding_holds (q : Fin 5 → LightParams)
+    (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ 2 * (E8Values.Delta : ℝ)) :
+    let b := PMKAutomaton.WallRestPhase.StreamBinding.mk (PMKAutomaton.RestWorkload.arcMarkers 43)
+    (∀ i, ((muonComposite q b w).part i).Persists) ∧
+      PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent (muonComposite q b w).binding ∧
+      (muonComposite q b w).interface.overhead ≤
+        (muonComposite q b w).interface.capacity + (muonComposite q b w).slack ∧
+      PersistenceMechanics.ImpedanceMatching.Admissible (muonComposite q b w).interface.incident
+        (muonComposite q b w).interface.reserve (muonComposite q b w).interface.source
+        (muonComposite q b w).interface.load :=
+  muon_binding_holds q _ w PMKAutomaton.WallRestPhase.one_marker_binding_coherent hq
 
 /-- The muon composite persists exactly when its whole does (`muon_binding_holds`). -/
 theorem muon_persists_iff {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]

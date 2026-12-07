@@ -34,8 +34,8 @@ Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are list
 Line additivity, which the muon and tau composites need, is in the KA TODO (`LineCount`, `hadd`).
 
 
-- **The muon's binding Protocol** (FC `RowRecord.muonComposite`).
-- **The row credits `-chi - pi chi` as Reversible Encoding terms** of the muon composite.
+- **The reference credit `-chi` as a Reversible Encoding term** of the muon composite. (The
+  binding Protocol and its `-pi chi` are in place: FC `RowRecord.muon_stream_binding_holds`.)
 - **The tau composite.** At least 26 lines: the muon's lines plus two `Delta^2` coordinates of
   fourteen lines each (FC `RowRecord.tau_binding_holds` has the binding).
 - **A composite's booking.** Its lines' Tolls plus the interface's (`ModeRecord.recordBooking_toll`
