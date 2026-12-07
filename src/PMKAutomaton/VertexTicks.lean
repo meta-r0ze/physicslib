@@ -70,7 +70,6 @@ abbrev Target := Fin baseline.dimension × Fin Delta
 theorem vertex_card : Fintype.card Vertex =
     Fintype.card (Fin 32 × Fin 32 × Fin 32 × Fin 5) := by
   simp only [Vertex, Service, Fintype.card_prod, Fintype.card_fin, Channels.channel_capacity.1]
-  rfl
 
 theorem target_card : Fintype.card Target = baseline.resolution := by
   simp only [Target, Fintype.card_prod, Fintype.card_fin]
@@ -86,7 +85,6 @@ theorem orient_card (s : Service) : (orient s).card = baseline.eulerCharacterist
     intro a b h
     exact congrArg (fun x : Service => x.2.1) h
   rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin]
-  rfl
 
 /-- Configurations that keep the defect relative to a reference: two legs and the direction
 return, the third leg carries either orientation. -/
@@ -97,7 +95,7 @@ theorem keep_prob (r : Vertex) :
     prob (keep r) = 2 / ((32 : ℝ) ^ 3 * 5) := by
   have hk : (keep r).card = 2 := by
     simp only [keep, Finset.card_product, Finset.card_singleton, orient_card, one_mul,
-      mul_one] <;> rfl
+      mul_one]
   have hv : Fintype.card Vertex = 32 ^ 3 * 5 := by rw [vertex_card]; simp
   simp only [prob, hk, hv]
   norm_num
@@ -109,9 +107,10 @@ theorem record_toll (r : Vertex) (e : Fin baseline.embeddingDimension → Target
     (he : Function.Injective e) :
     tollTerm baseline = prob (keep r) * prob (Finset.univ \ Finset.univ.image e) := by
   have hs : (Finset.univ \ Finset.univ.image e).card = 167 := by
-    rw [Finset.card_univ_diff, Finset.card_image_of_injective _ he, target_card]
+    rw [Finset.card_univ_sdiff, Finset.card_image_of_injective _ he, target_card]
     rfl
-  simp only [keep_prob, prob, hs, target_card]
+  rw [keep_prob]
+  simp only [prob, hs, target_card]
   norm_num [tollTerm, baseline, Parameters.nodeCapacity, Parameters.resolution]
 
 end PMKAutomaton.VertexTicks

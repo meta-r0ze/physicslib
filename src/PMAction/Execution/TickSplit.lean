@@ -27,7 +27,10 @@ theorem modeUpdate_deriv (H : Matrix Sites Sites ℂ) :
   have he : ModeRecord.modeUpdate H = fun τ : ℝ => exp (τ • ((-Complex.I) • H)) := by
     funext τ
     unfold ModeRecord.modeUpdate
-    rw [RCLike.real_smul_eq_coe_smul (K := ℂ), smul_smul, mul_comm]
+    rw [RCLike.real_smul_eq_coe_smul (K := ℂ), smul_smul]
+    apply congrArg exp
+    have hc : (-Complex.I) * (τ : ℂ) = (τ : ℂ) * (-Complex.I) := mul_comm _ _
+    exact congrArg (fun c : ℂ => c • H) hc
   rw [he]
   have h := hasDerivAt_exp_smul_const ((-Complex.I) • H) (0 : ℝ)
   simpa only [zero_smul, NormedSpace.exp_zero, one_mul] using h
@@ -36,7 +39,8 @@ theorem modeUpdate_deriv (H : Matrix Sites Sites ℂ) :
 theorem tick_first_order (k : Fin 3 → ℝ) :
     HasDerivAt (fun τ : ℝ => WilsonSplit.momentumUpdate k τ -
         ModeRecord.modeUpdate (hamiltonian k (DomainWallSpectrum.wilson k)) τ) 0 (0 : ℝ) := by
-  have h := (WilsonSplit.momentumUpdate_deriv k).sub (modeUpdate_deriv _)
+  have h := (WilsonSplit.momentumUpdate_deriv k).sub 
+    (modeUpdate_deriv (hamiltonian k (DomainWallSpectrum.wilson k)))
   simpa using h
 
 /-- Both start at the identity. -/

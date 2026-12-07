@@ -236,7 +236,7 @@ theorem Hw_spin (d : ℝ) (k : Fin 3) : Commute (ReferenceDetuning.Hw d 0) (site
 open ConcreteFermion in
 theorem spinGen_sq (k : Fin 3) : spinGen k * spinGen k = (1/4 : ℂ) • (1 : Spin) := by
   fin_cases k <;> (ext i j; fin_cases i <;> fin_cases j <;>
-    simp [spinGen, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply])
+    simp [spinGen, Matrix.mul_apply, Fin.sum_univ_four])
   all_goals (try ring_nf)
   all_goals (try simp [Complex.I_sq])
   all_goals (try ring_nf)
@@ -316,10 +316,9 @@ theorem moving_on_sites (κ m : ℝ) (v : Fin 2 → ℂ) :
       DomainWallSpectrum.hop, DomainWallSpectrum.back, DomainWallSpectrum.plus,
       DomainWallSpectrum.minus, pairEmbed, PMAction.Execution.MovingRecord.recordGenerator,
       PersistenceMechanics.UnitaryPillars.generator, alpha, beta, gamma, fromBlocks, Matrix.mulVec,
-      Matrix.vecMul, Matrix.mul_apply, dotProduct, Fin.sum_univ_four, Fin.sum_univ_three,
+      Matrix.vecMul, dotProduct, Fin.sum_univ_four, Fin.sum_univ_three,
       Fin.sum_univ_two, Fintype.sum_sum_type, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply,
       Matrix.sub_apply, Complex.real_smul, Real.sin_zero]
-  all_goals (try ring)
 
 /-- **The light record lives on `Sites`.** Its mode, embedded, is an eigenmode of the moving
 Hamiltonian with the same energy, so it is a record there and the RecordLabels lift applies. -/
