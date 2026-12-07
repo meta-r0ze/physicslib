@@ -7,7 +7,7 @@ import Mathlib.Combinatorics.SimpleGraph.Basic
 /-!
 # The index as net transitions per cycle
 
-Every term is an expected number of transitions per cycle (`NetCost`), with one transition as the
+Every term is an expected number of transitions per cycle (`EventCount`), with one transition as the
 unit (Closure). Provisioning pillars add transitions; regulating pillars remove them.
 
 * **Capacity** — boundary transitions. The defect's identity is its distinctions from the vacuum

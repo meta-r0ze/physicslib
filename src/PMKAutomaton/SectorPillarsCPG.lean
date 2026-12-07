@@ -193,7 +193,7 @@ def allowedCrossings : Finset (Fin 3 × Fin 3) :=
 
 theorem allowed_crossing_count : allowedCrossings.card=3 := by decide +kernel
 
-/-- Governor as removal of forbidden forward events, in NetCost's supplied
+/-- Governor as removal of forbidden forward events, in EventCount's supplied
 uniform event model. This is a restriction reading, not a derived trial rate. -/
 theorem crossing_removal_cost (baselineEvents : Finset (Fin 3 × Fin 3)) :
     PersistenceMechanics.EventCount.prob (baselineEvents ∩ allowedCrossings) = PersistenceMechanics.EventCount.prob baselineEvents -

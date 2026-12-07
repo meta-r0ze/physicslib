@@ -62,7 +62,7 @@ registrations by component owner. It equals
 boundary erasures. Each registration must be a single event in that
 list. Multiple readers do not prove multiple executed writes. The
 identity uses the uniform law on the supplied sample space of
-`NetCost`. A nonuniform law still needs its supplied masses and the
+`EventCount`. A nonuniform law still needs its supplied masses and the
 weighted accounting rule (`EventAccounting.weighted_linear`).
 
 | Component | Certifiable account | Stage still missing |
@@ -83,7 +83,7 @@ weighted accounting rule (`EventAccounting.weighted_linear`).
 
 `NetIndex.index_as_net_transitions` is the substrate's six-term
 baseline. The partition identity checks equality to the supplied
-`NetCost` event total. There is no identification of these machine
+`EventCount` event total. There is no identification of these machine
 visits and erasures with the baseline provisioning and removed-event
 sets. An equality to that global index remains an event-identification
 input under K, rather than another rate or scalar tariff.

@@ -14,7 +14,7 @@ The argument:
 
 1. The available families are the substrate transition families that realize the
    channel payload (the protocol/channel constraints).
-2. Each family has the `NetCost` toll cost (`RateModel.channelCost`).
+2. Each family has the `EventCount` toll cost (`RateModel.channelCost`).
 3. Persistence selects a least-cost family: `exists_least_cost`, and the
    selected family's rate is `β · cost`.
 
@@ -37,7 +37,7 @@ structure TransitionFamily (Ω : Type*) [Fintype Ω] [DecidableEq Ω] where
   events : Finset (Finset Ω)
   toll : ℝ
 
-/-- `NetCost` cost of a transition family. -/
+/-- `EventCount` cost of a transition family. -/
 def familyCost (c0 : ℝ) (F : TransitionFamily Ω) : ℝ :=
   F.events.sum (fun E => c0 * prob E)
 

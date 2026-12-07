@@ -37,7 +37,7 @@ the reference repair's `3` and the clock's one direction per cycle.
 Premises, with where each comes from:
 * linear, frame-independent readout: additivity of independent repairs and Covariance;
 * unit = one restored direction: by Closure there is no external unit, and the smallest nonzero
-  exact repair is one direction, the same choice as `PMSubstrate.NetCost`'s toll `c₀ = 1` per
+  exact repair is one direction, the same choice as `PersistenceMechanics.EventCount`'s toll `c₀ = 1` per
   transition;
 * the clock resynchronized once per cycle: skipped maintenance does not persist
   (`ReferenceAxis.skipped_maintenance_fails`), so at least once, and Economy takes the least count

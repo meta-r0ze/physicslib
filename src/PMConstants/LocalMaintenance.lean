@@ -13,7 +13,7 @@ the binary state model, its occupation statistics, or a global vacuum update.
 
 Paper I's ordered boundary count is twice the activation indicator of the
 single undirected swap event. Its expected primitive cost is then computed with
-NetCost, with no fitted coefficient. Symmetric invariant ensembles with the
+EventCount, with no fitted coefficient. Symmetric invariant ensembles with the
 same one-site marginals can still have different activation frequencies.
 -/
 noncomputable section

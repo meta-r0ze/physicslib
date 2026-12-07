@@ -78,7 +78,7 @@ theorem allEqual_controller_least :
 The physical cost of a controller candidate is `c₀ · count` for a positive toll `c₀` (the *price
 scale*). Because `c₀ > 0`, comparing physical costs is exactly comparing counts, so the least-cost
 controller — baseline `15`, gauge `21`, all-equal `43` — does not depend on the price scale. The
-scale is therefore a **unit** (the toll `c₀ = 1` transition; `PMSubstrate.NetCost`, "set to one by
+scale is therefore a **unit** (the toll `c₀ = 1` transition; `PersistenceMechanics.EventCount`, "set to one by
 Closure, no external unit"), not a physical selection input: only the relative counts (E8-derived
 by `activeBudget`) and the toll-free readout weights (`TypedRepairWork.weights = count / 16`, hence
 `ControllerIdentification.gaugeController_mixing`) carry content. -/

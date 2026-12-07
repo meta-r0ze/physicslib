@@ -25,7 +25,7 @@ rule the library considers.
 The two rules disagree only for hypercharge (abelian: `3/5`), which the W mass decides. For colour
 both give `1/2`, so `colour_limit`'s normalization hypothesis is not an open choice. Why roots
 share one normalization: primitive events are E8 root hops, all of norm 2 (`ThetaE8.e8_card_roots`
-counts the norm-2 vectors), priced at one toll (`PMSubstrate.NetCost`).
+counts the norm-2 vectors), priced at one toll (`PersistenceMechanics.EventCount`).
 -/
 
 noncomputable section

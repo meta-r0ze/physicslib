@@ -5,7 +5,7 @@ import Mathlib.Tactic
 /-!
 # Per-channel rate from the E8 cost ledger
 
-`PMSubstrate.NetCost` defines the operational cost of persistence as
+`PersistenceMechanics.EventCount` defines the operational cost of persistence as
 `toll × expected number of transitions`, with the toll `c₀` set to one by
 Closure. This module reads that ledger for a decay channel: a channel is a finite
 family of transition events, its cost rate is `c₀ · Σ probability(event)`, and

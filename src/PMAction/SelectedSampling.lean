@@ -13,7 +13,7 @@ class it is also forced by symmetry, since the `D₄` Weyl reflections act trans
 minimal vectors (Paper I, `ChannelSymmetry`).
 
 * `selected_recovers_netCost`: with the selected law, weighted event accounting is Paper I's
-  `NetCost`.
+  `EventCount`.
 * `selected_activation`, `selected_primitive_cost`: the E8 root reflection moves a carrier with
   probability `1/2` under the selected law, at cost `toll/2`.
 -/

@@ -39,7 +39,7 @@ unit.
 * `retained_below_survival`: a single retained no-flag port keeps weight `1 − f`, strictly below
   `exp(−f)` for `f ≠ 0`. The port product counts `−log(1 − f)` per comparison, not `f`; it agrees
   with the survival form only for rare registrations (`rare_registration_limit` at `N = 1` versus
-  `N → ∞`). NetCost's linearity selects the survival form.
+  `N → ∞`). EventCount's linearity selects the survival form.
 
 Premise: the wire amplitude of a label is the amplitude of its unflagged branch. Not derived
 here: the schedule (which comparisons, steps and counts act on which labels).

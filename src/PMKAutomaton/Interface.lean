@@ -488,7 +488,7 @@ survival account. Persistence compares a supplied family and cost.
 
 namespace Cost
 
-export PMSubstrate.NetCost (prob expectedCost expected_count_linear)
+export PersistenceMechanics.EventCount (prob expectedCost expected_count_linear)
 export PMAction.DiagonalReadout (flag flag_bounds transport_eq_diagonal transport_flag state_flag)
 export PMAction.TollAmplitude (weightedFlagCost rare_registration_limit unflagged_scale
   wireAmplitude_sq wireAmplitude_lt_iff amplitude_ratio

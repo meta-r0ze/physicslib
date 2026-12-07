@@ -27,7 +27,7 @@ shows both normalization rules give that value). Then:
   multiplied by `3/2`; the electroweak mixing is unchanged. So the current strong formula
   selects the summed read.
 
-Premises (not derived; the common toll is PM's cost definition, `PMSubstrate.NetCost`, so
+Premises (not derived; the common toll is PM's cost definition, `PersistenceMechanics.EventCount`, so
 the open part of the pricing is the common repair length `m`):
 pricing by the common readout event, summed reads of charge-unit
 references (`L` for both electroweak refreshes, a colour triplet for colour), the ledgers

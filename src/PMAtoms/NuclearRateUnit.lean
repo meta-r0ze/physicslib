@@ -9,7 +9,7 @@ import Mathlib.Tactic
 # The nuclear rate unit from the Governor
 
 The per-channel rate is `β · c0 · Σ prob` (`PMElementaryParticlesDecay.channelRate`), with `c0 = 1` the
-toll (`PMSubstrate.NetCost`) and `β` the hazard. The one input named by the review is the *absolute
+toll (`PersistenceMechanics.EventCount`) and `β` the hazard. The one input named by the review is the *absolute
 attempt frequency* `β · c0`. On E8 the per-slot share that keeps a system going is the **Governor**
 credit `χ/Δ = 2/43` (`PMHadrons.TollGovernor.governorPerSlot`, from
 `PMSubstrate.ImpedanceTerms.governor_uniform`); it already appears as the phase margin

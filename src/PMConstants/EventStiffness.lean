@@ -23,7 +23,7 @@ squared-amplitude readout and common repair-length contracts
   plaquette (`CommonResponse.responseCost`, same toll and repair length `m`), both have prefactor
   `toll·m/4` and the scalar normalization follows from the same calibration. The shared prefactor
   is that pricing premise (`CommonResponse.common_normalization` only factors it out). Its toll
-  half is PM's cost definition (one toll per transition, `PMSubstrate.NetCost`); the common repair
+  half is PM's cost definition (one toll per transition, `PersistenceMechanics.EventCount`); the common repair
   length `m` is not derived from the carrier events.
 
 What remains outside this chain: the repair length `m` as a Paper II input (only its product
