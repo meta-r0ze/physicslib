@@ -28,10 +28,10 @@ property of the gauge coupling (strong coupling: yes). Substrate-independent.
 
 namespace PersistenceMechanics.FluxShells
 
-variable {L : Type*}
+variable {L : Type*} [DecidableEq L]
 
 /-- **The first `N` shells cost at least `c N`.** -/
-theorem shells_cost (cost : L → ℝ) (shell : ℕ → Finset L) (hdisj : Pairwise (Disjoint on shell))
+theorem shells_cost (cost : L → ℝ) (shell : ℕ → Finset L) (hdisj : Pairwise (Function.onFun Disjoint shell))
     (carries : L → Prop) (hgauss : ∀ n, ∃ l ∈ shell n, carries l) (c : ℝ)
     (hfloor : ∀ l, carries l → c ≤ cost l) (hnn : ∀ l, 0 ≤ cost l) (N : ℕ) :
     c * N ≤ ∑ l ∈ (Finset.range N).biUnion shell, cost l := by
@@ -48,7 +48,7 @@ theorem shells_cost (cost : L → ℝ) (shell : ℕ → Finset L) (hdisj : Pairw
 
 /-- **An isolated source's field costs more than any bound.** -/
 theorem shells_unbounded (cost : L → ℝ) (shell : ℕ → Finset L)
-    (hdisj : Pairwise (Disjoint on shell)) (carries : L → Prop)
+    (hdisj : Pairwise (Function.onFun Disjoint shell)) (carries : L → Prop)
     (hgauss : ∀ n, ∃ l ∈ shell n, carries l) (c : ℝ) (hc : 0 < c)
     (hfloor : ∀ l, carries l → c ≤ cost l) (hnn : ∀ l, 0 ≤ cost l) (B : ℝ) :
     ∃ N : ℕ, B < ∑ l ∈ (Finset.range N).biUnion shell, cost l := by

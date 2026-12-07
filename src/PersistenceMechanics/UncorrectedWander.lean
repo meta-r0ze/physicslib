@@ -2,6 +2,7 @@ import PersistenceMechanics.PillarNecessity
 import Mathlib.NumberTheory.DiophantineApproximation.Basic
 import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Topology.Connected.Clopen
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # An uncorrected angle leaves every proper set of directions
@@ -44,7 +45,7 @@ theorem forward_orbit_near (ξ : ℝ) (hξ : Irrational ξ) (x ε : ℝ) (hε : 
     have hk' : (k : ℝ) ≠ 0 := by exact_mod_cast hk0.ne'
     apply (irrational_iff_ne_rational ξ).mp hξ (round ((k : ℝ) * ξ)) k (by exact_mod_cast hk0.ne')
     push_cast
-    field_simp
+    rw [eq_div_iff hk']
     linarith
   set r : ℤ := round ((k : ℝ) * ξ)
   rcases lt_or_gt_of_ne hne with hneg | hpos

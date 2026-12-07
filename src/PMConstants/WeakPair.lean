@@ -40,7 +40,7 @@ def sigY : Pair := !![0, -Complex.I; Complex.I, 0]
 /-- **The two moves close on a third.** `[phase, exch] = 2i sigY`. -/
 theorem comm_is_third : phase * exch - exch * phase = (2 * Complex.I) • sigY := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [phase, exch, sigY, Matrix.mul_apply, Fin.sum_univ_two, Complex.ext_iff] <;>
+    simp [phase, exch, sigY, Complex.ext_iff] <;>
     (try norm_num)
 
 /-- **Every Hermitian generator on the pair** is a real combination of the three moves and the
@@ -63,14 +63,24 @@ theorem pair_generator (H : Pair) (hH : H.IsHermitian) :
   fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
     simp [exch, sigY, phase, ← h01] <;> linarith [r00, r11]
 
+theorem thetaY_pauli (g gp Y W₁ W₂ W₃ B : ℝ) :
+    LinkMass.thetaY g gp Y W₁ W₂ W₃ B =
+      ((g/2 * W₁ : ℝ) : ℂ) • !![0, 1; 1, 0] + ((g/2 * W₂ : ℝ) : ℂ) • !![0, -Complex.I; Complex.I, 0] +
+      ((g/2 * W₃ : ℝ) : ℂ) • !![1, 0; 0, -1] + ((gp/2 * Y * B : ℝ) : ℂ) • (1 : Pair) := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [LinkMass.thetaY] <;> ring
+
 /-- **The transport form.** For any nonzero normalizations, every Hermitian generator on the pair
 is `LinkMass.thetaY` for some fields `W₁, W₂, W₃, B`. -/
 theorem transport_form (g gp Y : ℝ) (hg : g ≠ 0) (hgp : gp ≠ 0) (hY : Y ≠ 0) (H : Pair)
     (hH : H.IsHermitian) : ∃ W₁ W₂ W₃ B : ℝ, H = LinkMass.thetaY g gp Y W₁ W₂ W₃ B := by
   obtain ⟨x, y, z, w, rfl⟩ := pair_generator H hH
   refine ⟨2 * x / g, 2 * y / g, 2 * z / g, 2 * w / (gp * Y), ?_⟩
-  ext i j
-  fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
-    simp [LinkMass.thetaY, exch, sigY, phase] <;> (try field_simp) <;> (try ring)
+  have e : ∀ u : ℝ, g / 2 * (2 * u / g) = u := fun u => by
+    rw [show g / 2 * (2 * u / g) = u * (g / g) by ring, div_self hg, mul_one]
+  have eB : gp / 2 * Y * (2 * w / (gp * Y)) = w := by
+    rw [show gp / 2 * Y * (2 * w / (gp * Y)) = w * ((gp * Y) / (gp * Y)) by ring,
+      div_self (mul_ne_zero hgp hY), mul_one]
+  rw [thetaY_pauli, e, e, e, eB]
+  rfl
 
 end PMConstants.WeakPair
