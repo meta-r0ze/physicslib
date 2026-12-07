@@ -18,7 +18,7 @@ spin ⊗ label (`AxialCount`), span the nucleon (`S = I = ½`) and the Δ (`S = 
 
 * `neutron_margin_pos`, `pion_margin_pos`: the neutron lies above `p + e` and the charged pion
   above the muon (E8 masses, `m_e` units), so both persist against strong decay and decay only
-  through the Toll boundary (`PMHadrons/PILLARS.md`).
+  through the Toll boundary (`PMHadrons` OVERVIEW, "Six pillars at the hadron level").
 -/
 
 namespace PMHadrons.SpinFlavour

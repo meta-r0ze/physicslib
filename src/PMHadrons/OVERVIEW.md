@@ -1,11 +1,12 @@
 # PMHadrons — overview of checked results
 
-The map of what the composite level of the E8 substrate proves. Open work is in
-[`TODO.md`](TODO.md); build instructions are in [`README.md`](README.md).
+The map of what the composite level of the E8 substrate proves: the hadrons as persisting
+composites, their masses, occupancy and interfaces. Their decays are in
+[`PMHadronsDecay`](../PMHadronsDecay/OVERVIEW.md). Open work is in [`TODO.md`](TODO.md); build
+instructions are in [`README.md`](README.md).
 
-Downstream code (`PMAtoms`, `e8p`) imports `PMHadrons.Values`: nucleon and meson masses,
-decay constants, the corrected lifetimes and their bounds, the K/π ratio, the neutron margin and
-the Toll/Governor emission names (same pattern as `PMElementaryParticles.Values`).
+Downstream code (`PMHadronsDecay`, `PMAtoms`, `e8p`) imports `PMHadrons.Values`: nucleon and
+meson masses, the proton radius, the cell budget and the Toll/Governor emission names.
 
 ## Place in the tower
 
@@ -39,16 +40,20 @@ Shared units and couplings (`me`, `ħc`, `α`, `α⁻¹`, their bounds, `G_F` in
 
 ## Mass-formula pillar audit
 
+The charged leptons are no longer in this table: their masses are FC's Tier Ladder rows, each a sum
+of pillar terms (`PMFermionConstants.RowTemplate`), and their records are FC `RowRecord` (the
+electron one line, the muon and tau composites of lines).
+
 | particle | formula terms | TOL/MAR counted? | all six pillars? |
 | --- | --- | --- | --- |
 | proton | `Δ², πD, 1/D, α(D+1/D), Z_TOL, Z_MAR` | yes | **yes** |
 | neutron | same + `σ/2` | yes | **yes** |
-| muon | `Δσ, χ, π, α` | no | no |
-| tau | `Δ²χ, Δσ, χ, D` | no | no |
 | π⁰, π⁺ | `χ·α⁻¹` + residual `−σχ + 1/(ν−χ) (+ σ + D − α(σ−χ)/χ)` | yes, `χ` times via `α⁻¹` | **yes** (`pion0_cells`, `pionPlus_cells`) |
 | K⁰, K⁺ | `(σ+χ)·α⁻¹` + residual `−σ + Dσ − 2π/(ν−χ)` / `−σ + Dπ − 1/√2 − α(σ−χ)/χ` | yes, `σ+χ` times via `α⁻¹` | **yes** (`kaon0_cells`, `kaonPlus_cells`) |
 | quarks | `η` and integer counts | no | no |
-| electron | supplied `m_e` | no | no |
+
+**Open (TODO):** the meson rows below read `α⁻¹` as one cell's six-pillar budget, i.e. the six-term
+`PMSubstrate.Impedance` as a pillar sum. That reading is old and may be wrong (PMSubstrate TODO).
 
 `α⁻¹` is, by definition, one substrate cell's six-pillar budget
 (`PMSubstrate.impedance`; `MesonMasses.cellBudget_pillars`): a cell "has all six components"
@@ -59,18 +64,14 @@ base minus pillar costs, the mesons as `n` whole cell budgets plus a residual. T
 `n` (how many cells the persistent configuration holds) and the residuals are the model inputs
 under study. The lepton and quark ledgers use the same footprint cost. Their tier assignments remain open.
 
+
 ## Occupancy footprints
 
 See the [whole-count occupancy table](../PMSubstrate/OVERVIEW.md#occupancy-footprints) for the counts, residuals and their shares.
 
 ## Modules
 
-Grouped by topic. `MinimalCube` moved to `PMAction.MinimalCube` (Nov 2026). Several decay modules are
-labelled candidate or comparison in their headers; the neutron has one scored route
-(`NeutronContinuum`); `NeutronRate` holds its formulas and `NeutronPrediction` the finite-cube
-comparison.
-
-### Composites and their masses
+### Composites, masses and interfaces
 
 | Module | Checked result | Model inputs (E8 choices not yet derived) |
 | --- | --- | --- |
@@ -83,81 +84,28 @@ comparison.
 | `NucleonBase` | the nucleon base `Δ²` charges the causal cone as whole events: `causalCone_eq_sq` (`causal_cone_card`), `causalCone_eq = 1849`, `base_eq_causalCone`, `proton_eq_causalCone` | — (a pillar count, derived) |
 | `NucleonInterface` | the nucleon as a `PMAction.Execution.CompositeExecution`: its cone is a phase of `Delta` per tick (`nucleon_phase`); with one line per part, a persisting nucleon's binding has capacity above `10 pi` (`nucleon_binding_capacity`): the binding holds its own lines, so the occupancy, not the constituents, sets the mass; three parts' total colour triality is readable, one part's is not (`three_parts_total_readable`, `one_part_total_unreadable`); no flux out is admissible (`no_flux_admissible`); assembled from three light records with `nucleon_persists` | readings: overhead = the cone; one line per part; labels in `ZMod 3` |
 | `AxialCount` | `g_A` step 1, the nucleon's spin-flip count on the 64 three-carrier states: vector `1` (`vector_count`), axial `5/3` (`axial_count`, `axial_ratio`), `5/3 = σ/(σ−χ)` (`axial_ratio_eq_invariants`); the measured `1.2754` is `0.765` of it | step 2, the reduction from confined motion |
-| `SpinFlavour` | the SU(6) spin-flavour algebra on three quarks with literal vectors: `sumG2` (`ΣG²`), `sumG2_proton = 57/16`, `sumG2_delta = 33/16`, `neutron_margin_pos`, `pion_margin_pos`; the double-commutator checks are in `tools/slow/SpinFlavourDC.lean` (outside the build) | the nucleon/Δ split used by `PILLARS.md` |
-| `CubeScales` | the lepton cube (neutron final state, units `m_e`) and the carrier cube (confined carrier, units `ħc/a`) cannot share one spacing: `single_unit_rms_bound`, `two_units` (the carrier unit exceeds the lepton unit by more than `300`) | the carrier rms radius `ρ = 1.354` (numerical) |
-
-### Pillars of emission
-
-| Module | Checked result | Model inputs (E8 choices not yet derived) |
-| --- | --- | --- |
+| `SpinFlavour` | the SU(6) spin-flavour algebra on three quarks with literal vectors: `sumG2` (`ΣG²`), `sumG2_proton = 57/16`, `sumG2_delta = 33/16`, `neutron_margin_pos`, `pion_margin_pos`; the double-commutator checks are in `tools/slow/SpinFlavourDC.lean` (outside the build) | the nucleon/Δ split (OVERVIEW, "Six pillars at the hadron level") |
 | `TollGovernor` | the two transition pillars at the composite level: **Toll** is the emission boundary (`TollBoundaryWitness`/`tollBoundaryEvent`; `emissionBoundary_card = 334`, `emissionWeight = tollTerm` via `uniform_toll`, non-aliasing `167/172` `emission_nonaliasing`, self-aliasing `σ/R_M` `emission_self_aliasing`); **Governor** is cycle persistence (`governorPerSlot` = `χ/Δ = 2/43`, `governorCycleTotal` = `χ`, `governor_restricts`); `cellBudget_eq_six` | the composite configuration still needed for the absolute emission amplitude |
-| `Emission` | the composite emission overlap and width: `emissionOverlap` (composite configuration vs outgoing carrier — the SM comparison's `fπ`/`fK`), `emissionWidth = emissionWeight · |overlap|² · phaseSpace`, `emissionWidth_eq_partialWidth` (`= |T|²·phaseSpace` with `T = √emissionWeight·overlap`), positivity | the composite configuration (the overlap value) |
-| `EmissionScale` | the emission configuration is the persistence-selected **uniform** law (`emission_configuration_uniform`), so `fπ = v/|Ω_π|`; **no-go**: the emission mode count is **not** the occupancy (`occupancy_reading_excluded` — `fK/fπ > 1` while `χ/(σ+χ) = 2/7 < 1`); `pionModes = 1890 = causalCone + (Δ−χ)`, `kaonModes = 1593` | the emission mode space (separate from the occupancy) |
-| `EmissionSpace` | the pion's emission space as a set: Margin's one-cycle cone plus the Governor's surviving phases, `pionEmission_card = 1890`; six candidate kaon rules (enumerated outside Lean) all miss FLAG `fK/fπ` | the kaon's rule (open) |
-
-### Weak decays: charged current and normalization
-
-| Module | Checked result | Model inputs (E8 choices not yet derived) |
-| --- | --- | --- |
-| `ChargedCurrentRate` | one charged-current normalization, each factor once: `Γ(P → μν(γ)) = G_F² |qV|² f_P² m_P m_μ²(1 − m_μ²/m_P²)²/(8π)·(1 + δ_P)` with PMFlavor's dressing `q² = 515/516` and the supplied full radiative correction (`δ_π = 0.0176`, `δ_K = 0.0107`); `pionMuLifetimeSeconds_bounds` `2.61592–2.61602×10⁻⁸ s`, `kaonMuLifetimeSeconds_bounds` `1.99692–1.99700×10⁻⁸ s`, `kaonPionRatioRadiative_bounds` `1.309978–1.309980`; replaces the fitted `32/33` and `sharedFactor` | `δ_P` (its short-distance part is `ShortDistanceRunning`'s `R`) |
-| `ShortDistanceRunning` | the one-loop photon running of the weak contact from the E8 W scale to the E8 proton, `R = 1 + (3α/4π)(1+2Q̄) ln(m_Z²/m_p²)`: `runningFactor_bounds` `1.021178–1.021180`; it matches `sharedFactor = (32/33)/|V_ud|²` to `< 7·10⁻⁵` (`runningFactor_sub_shared`), not exactly | matching and finite parts |
-| `DecayInstantiation` | (earlier stage, superseded for the mesons by `ChargedCurrentRate`) pion, kaon and neutron in `PersistenceMechanics.DecayChannel`'s slots (toll, capacity, map, protocol, governor, margin); one shared margin `R = (32/33)/|V_ud|²` for all three (`pionChannelCKM_rate`, `kaonChannelCKM_rate`, `neutronChannelCKM_lifetime`); an earlier `41/43` neutron correction amounted to a Governor above one and was removed | `R` not derived (see `ShortDistanceRunning`) |
-| `KaonPionRatio` | `Γ_K/Γ_π` with `|V_us|²` and `|V_ud|²` on the two widths, common factors cancelling: `1.318922…` (`kaonPionWidthRatio_bounds`), `fK/fπ = 1890/1593 = 70/59` | `fK` count |
-| `PionWidth` | two-body `pionWidth(fπ)`, `pionLifetime(fπ)`; `pionDecayConstantE8 = v/(Δ²+Δ−χ)`, `pionWidthTo`, `pionWidthE8`, `pionElectronWidthE8`, `pionLifetimeE8` | `fπ` placeholder `v/(Δ²+Δ−χ)` until the carrier-emission overlap is computed |
-| `KaonWidth` | `kaonWidthCKM`, `kaonDecayConstantE8=v/(Δ²−ν²)`, `vusE8=s₁₂c₁₃` (the `(u,s)` entry of `PMFlavor.CKM.ckm`: `vusE8_eq_ckm`), `kaonWidthE8`, `kaonLifetimeE8` | `fK` placeholder `v/(Δ²−ν²)` until the carrier-emission overlap is computed |
-| `NeutralPionWidth` | `neutralPionWidthE8 = α²mπ⁰³/(32π³fπ²)`, `neutralPionLifetimeE8`; anomaly coefficient `A = N_c(Q_u²−Q_d²) = 1` from the three colour axes and the protocol charges (`anomalyCoefficient_eq_one`, `neutralPionWidthE8_anomaly`) | triangle-loop normalization `1/(32π³)` |
-| `KaonSemileptonic` | leading-order `K_ℓ3` width `G_F²|V_us|² m_K⁵·½·(phase(z)/4)/(192π³)`, `z=(m_π⁰/m_K⁺)²` from the E8 mass ledgers, `f₊(0)=1`, `m_ℓ→0`; positivity (`kaonL3Width_pos`), with `l3Z_lt_charged_ratio` verifying the kinematic change | form factor `f₊(t)`, lepton masses, EW/isospin corrections |
-| `MesonFiniteChannels` | minimal-cube finite channels for π⁺, K⁺, π⁰; `pion/kaon/neutralPion_openModes`, `*SpectralFraction_eq_one`, `*FiniteWidth`, `*FiniteLifetime`, `*FiniteLifetimeSeconds`, certified bounds; `pionLifetimeCorrectedSeconds` (`32/33` margin, tight bounds) | all modes open; finite equals continuum |
-
-### Weak decays: the neutron
-
-| Module | Checked result | Model inputs (E8 choices not yet derived) |
-| --- | --- | --- |
-| `NeutronContinuum` | the neutron on the continuum route (the emitted electron is not confined, so its modes are the lattice's continuum limit): `phase_integral` (closed-form `f`, proved as the integral), `coulomb_linear_integral`, `neutronContinuum_rate` (`Γ = G_F²|V_ud|²R(1+3g_A²)f/(2π³)`), lifetime bounds without and with the Fermi factor's leading term | the E8 neutron lifetime; see `src/PMElementaryParticles/PolarMeasure.lean` |
-| `NeutronRate` | Massive-electron phase space `phaseSpace = ∫ E√(E²−1)(m_n−m_p−E)²`; `g_A = σ/D = 5/4`, `axialFactor = 91/16`; `neutronWidth`, `neutronLifetime`, `beamLifetime`; recoil endpoint `recoilEndpoint`, `phaseSpaceRecoil`, `neutronWidthRecoil`, `neutronLifetimeRecoil` with supplied radiative factor `R` | full Dalitz angular density and derived radiative correction |
-| `NeutronPrediction` | the finite `3×3×3` neutron channel (comparison; PMAtoms' finite-cube instances use it): `neutronCube = 3`, `neutronCutoff`, `neutronCutoffExact`, `neutronSpectralFractionExact`, `neutronLifetimeExactCutoff`, `neutron_openModes`, `neutronMarginFactor = E8Margin.phaseMargin = 41/43` (used by PMAtoms), exact-cutoff enclosures for `DecayInstantiation`; the earlier `41/43` corrected lifetime is removed | numerical fraction is external comparison |
-| `BetaCalibration` | `weakAmplitudeSquared = G_F²`, `weakChannelCost = 1/(σ−χ) = 1/3`, `betaHazardE8 = weakAmplitudeSquared · weakChannelCost`, positivity; the three weak channels behind `/3` (`WeakChannel = Fin (σ−χ)`, `weakTransitionHazard_eq = G²/3`, the equal-weight carrier operator; formerly `WeakTransition`); `betaLifetimeFromFraction`, `betaNeutronLifetimeE8` | independent derivation/validation of the hazard |
-
-### Channel inventory and interfaces
-
-| Module | Checked result | Model inputs (E8 choices not yet derived) |
-| --- | --- | --- |
 | `Particle` | `Species` with certified masses and `Q/B/L`; `ParticleDecay` = conserved numbers + lighter products; **`proton_stable`** (baryon number forbids a lighter channel), `neutrino_stable`/`antineutrino_stable` (massless ledger; no lighter channel); allowed `neutron_beta`, `muon_decay`, `pionPlus_decay`, `tau_decay` | certified PM-5 mass enclosures; tree-level channels |
-| `ParticleChannels` | `ParticleChannel`, `RateStatus`, `totalRate`, `branching`, `totalLifetime`, `modeledLifetime`; concrete π/K inventories with provenance labels (μ/τ rebuilt in FC); `K_ℓ3` at E8 leading order (`e8LeadingOrder`); nonleptonic kaon modes blocked on the bound-state matrix element | hadronic matrix elements |
-| `CompositeTransition` | `compositeAmplitude`, `CompositeDecay`, `compositeOperator`; `K⁺ → π⁺ π⁰` charge/operator instance. |  |
-| `CompositePhaseSpace` | `twoBodyPhaseSpace`, `compositePartialWidth`, `kaonPionT`, `kaonPionPhase`, `kaonPionRate`; K⁺→π⁺π⁰ structural rate with positivity. |  |
-| `HadronicMatrixElement` | `BoundStateMatrixElement` with supplied `value`; `kaonPion`, `kaonPionRate`, `kaonPionRate_eq`, `kaonPionRate_nonneg`; explicit nonperturbative-input interface. |  |
-| `BoundStateOverlap` | finite constituent `Wavefunction`, `overlap`, `toMatrixElement`, `rate_eq`; overlap as inner product. |  |
 
-The pion and kaon muonic entries use the photon-inclusive partial rates from
-`ChargedCurrentRate`. The two entries carry `.modelInput` because their
-radiative terms are supplied. Their natural-unit rates use
-`PhysicalUnits.electronTime / τ_seconds`, and the round-trip theorems recover
-the same lifetimes that e8p reports.
+## Six pillars at the hadron level
 
-`modeledLifetime` returns a value for a positive sum when every listed
-channel has an assigned rate. It returns `none` for the current kaon list
-because the nonleptonic entries are blocked. `totalRate` and `totalLifetime`
-retain the arithmetic of the listed rates for partial-sum calculations.
+Roles from the pillar mechanisms (`PersistenceMechanics.Pillars`) and the shell level
+(`PMAtoms.ShellSystem`); a persisting composite is a `PMAction.Execution.CompositeExecution`
+(parts, binding, a record of the whole, an interface), as the nucleon is (`NucleonInterface`).
 
-The muon and tau inventories were retired with the legacy lepton ledger; they are rebuilt on the
-Tier Ladder rows (FC TODO, Decays).
+| Pillar | Nucleon | Pion (`π±`) | Δ, virtual pion |
+| --- | --- | --- | --- |
+| Capacity | its own lines: the binding holds more than ten (`NucleonInterface.nucleon_binding_capacity`); the cube's 27 sites, 20-state ground cohort | `χ = 2` cells (`pion*_cells`) | the virtual pion draws on its host |
+| Map | the colour-singlet reference held inside the wall (`ColourSinglet`) | its own pair singlet | its own pair singlet, not the host's closure |
+| Protocol | exchange among the three carriers keeping the symmetric spin–flavour state (`AxialCount`: the `5/3` count) | quark–antiquark exchange | one exchange event between host carriers; N–Δ is a Protocol value |
+| Toll | emission at the boundary (`TollGovernor`, weight `tollTerm`) | its weak decay | open: does a pion that leaves and returns pay Toll? |
+| Governor | per-slot persistence `χ/Δ` | per-slot `χ/Δ` | — |
+| Margin | the causal cone `Δ²` (`NucleonBase`); no cheaper state with its charges | positive (lightest hadron) | negative: `N + π` lies 153 MeV below the Δ, so the Δ does not persist |
 
-## E8 decay checks at this level
-
-Values as e8p reports them (`tools/e8p/e8p_output.txt`); a `σ` is a comparison, not an input.
-
-| decay | E8 model | comparison | status |
-|---|---:|---:|---|
-| n → p e ν̄ | 923.37–923.39 s (`NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds`: continuum route, E8 `G_F`, `|V_ud|²R = 32/33`, `g_A = 5/4`, `α`, `m_n − m_p`, leading Coulomb) | 878.4 ± 0.5 s (PDG 2024; +5.1%) | the electron's outer radiative correction (numerical, `tools/neutron_rc_certificate.py`) gives about 909 s; the rest is `g_A`'s electromagnetic matching (REVIEW (retired; git history)) |
-| π⁺ → μ⁺ν | 2.61592–2.61602×10⁻⁸ s (`ChargedCurrentRate.pionMuLifetimeSeconds_bounds`: dressed `|V_ud|`, supplied `δ_π`) | 2.60362×10⁻⁸ s, the inclusive muonic partial (τ/BR); +0.47% | the residual is `f_π`: the measurement implies `130.58(13)` MeV against E8 `v/1890 = 130.275` (−0.24%) |
-| K⁺ → μ⁺ν(γ) | 1.99692–1.99700×10⁻⁸ s (`ChargedCurrentRate.kaonMuLifetimeSeconds_bounds`, e8p `kaon_muonic_partial_lifetime_s`) | 1.9478×10⁻⁸ s from τ/BR (+2.5%) | the residual is `f_K`: implied `156.6` MeV against E8 `v/1593 = 154.56` (−1.3%). e8p shows the lifetime for context alongside the scored K/π ratio, which shares its comparison inputs |
-| `Γ_K/Γ_π` | 1.309978–1.309980 (`kaonPionRatioRadiative_bounds`, with `(1+δ_K)/(1+δ_π)`) | 1.3367 ± 0.0032 (−2.0%) | `fK/fπ = 70/59` against FLAG `1.1934` |
-| π⁰ → γγ | 8.44–8.48×10⁻¹⁷ s (two-photon partial) | 8.530×10⁻¹⁷ s (τ/BR(γγ); −0.5σ) | E8 `fπ`; anomaly `A = 1` derived; triangle normalization supplied |
-| K⁺ → π⁰ ℓ⁺ν | leading order (`kaonL3Width`) with E8 `m_π⁰` | — | numerical check: the neutral-pion assignment raises the massless phase factor by about 3.7% relative to the previous charged-pion assignment |
-
-The tau channel inventory takes its electronic branching fraction as an argument.
-`ParticleChannels.tauTotalRate` passes that input to EP; it defines no measured branch.
+Scope: this library is a study of what persists. Resonances (the Δ, the virtual pion) are hosted
+transients; their masses and widths are not targets here. The earlier working notes and the
+calculation log of this table are in git history (`PILLARS.md`).
 
 ## Six-pillar presence audit
 

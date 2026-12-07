@@ -31,6 +31,7 @@ src/PMFermionConstants.lean  + src/PMFermionConstants/
 src/PMFlavor.lean            + src/PMFlavor/
 src/PMElementaryParticlesDecay.lean + src/PMElementaryParticlesDecay/
 src/PMHadrons.lean           + src/PMHadrons/
+src/PMHadronsDecay.lean      + src/PMHadronsDecay/
 src/PMAtoms.lean             + src/PMAtoms/
 src/PMCosmology.lean         + src/PMCosmology/
 
@@ -101,7 +102,7 @@ One canonical definition per concept. Search the owning library first; other lib
 Tower order (each layer imports only layers above it; `src/AuditDependencies.lean` enforces it):
 PersistenceMechanics, PMSubstrate, PMAction with `PMKAutomaton.Machine`, PMConstants, the rest of
 PMKAutomaton (transport), PMElementaryParticles, PMFermionConstants, PMElementaryParticlesDecay,
-PMFlavor, PMHadrons, PMAtoms, PMCosmology.
+PMFlavor, PMHadrons, PMHadronsDecay, PMAtoms, PMCosmology.
 
 | Concept | Owner | Canonical names |
 | --- | --- | --- |
@@ -117,7 +118,8 @@ PMFlavor, PMHadrons, PMAtoms, PMCosmology.
 | Fermion masses (Tier Ladder rows) | PMFermionConstants | `RowTemplate.row`, `Values` (`muon`, `tau`, quark ratios). The only mass definition. |
 | Decay widths and lifetimes, decay transitions | PMElementaryParticlesDecay | `Values`, `MuonDecay`, `MuonTransition` |
 | Generation change, CKM/mixing | PMFlavor | `CKM`, `FlavourCurrent`, `Values` |
-| Composite masses, nucleon interface | PMHadrons | `CompositeMasses`, `NucleonInterface`, `Particle.mass` |
+| Composite masses, nucleon interface | PMHadrons | `CompositeMasses`, `NucleonInterface`, `Particle.mass`, `Values` |
+| Hadron decays (neutron, pion, kaon widths and lifetimes) | PMHadronsDecay | `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |
 | Cosmology readouts | PMCosmology | `Scaling`, `Thermodynamics` |
 | Experimental values and comparisons | `tools/e8p` | never in `src/` |

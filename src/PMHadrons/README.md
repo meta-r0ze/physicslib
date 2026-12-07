@@ -6,9 +6,9 @@ together as a bound many-carrier configuration. It sits between
 [`PMAtoms`](../PMAtoms/README.md) (the larger systems built from composites).
 
 ```
-PMElementaryParticles  →  PMHadrons  →  PMAtoms
- carriers                 composite      nuclei,
- (protocols, leptons)      systems        atoms
+PMElementaryParticles  →  PMHadrons  →  PMHadronsDecay  →  PMAtoms
+ carriers                 composite      their decays        nuclei,
+ (protocols, leptons)      systems                           atoms
 ```
 
 ## The frame
@@ -41,23 +41,16 @@ comparison, not a derivation.
   `χ + σ·ℓ` cells (Map base + Protocol direction count per line-tier carrier,
   `StrangeCarrier`). A nucleon holds the `Δ²` clock events of the causal cone at unit
   price (`NucleonBase`).
-- **Rearrangement and emission.** `Particle` (what persists, what rearranges),
-  `ParticleChannels` (the channel inventory), `CompositeTransition`,
-  `HadronicMatrixElement` / `BoundStateOverlap` (the missing emission overlap made explicit),
-  and the widths `NeutronRate`, `PionWidth`, `KaonWidth`, `NeutralPionWidth`,
-  `KaonSemileptonic`.
-- **Weak decays.** Pion, kaon and neutron share one charged-current template
-  (`DecayInstantiation`); the neutron's scored route is the continuum one (`NeutronContinuum`,
-  `923 s` against `878 s`, the gap being the electron's radiative correction and `g_A`'s
-  electromagnetic matching). The `3³` minimal-cube route (`NeutronPrediction`) is kept as a
-  comparison; its `41/43` correction is retired.
+- **Composites as executions.** The nucleon is a `PMAction.Execution.CompositeExecution`
+  (`NucleonInterface`): its binding holds more than ten lines of its own.
+- **Decays** (neutron, pion, kaon widths and lifetimes, channels, emission) are in
+  [`PMHadronsDecay`](../PMHadronsDecay/README.md).
 
 ## Where to look
 
 - **[OVERVIEW.md](OVERVIEW.md)**: what is proved, module by module, the six-pillar occupancy
-  account, and the E8 decay checks.
-- **[TODO.md](TODO.md)**: open work, weak-width normalization first.
-- **[PILLARS.md](PILLARS.md)**: the six pillars at the hadron level, values and calculation log.
+  account and the pillars at the hadron level.
+- **[TODO.md](TODO.md)**: open work, connecting to the rest of the tower first.
 
 ## Build and audit
 
@@ -66,5 +59,5 @@ comparison, not a derivation.
 ```
 
 `AuditDependencies` enforces the layering: `PMElementaryParticles` may not import `PMHadrons`,
-and `PMHadrons` may not import `PMAtoms` or `PMCosmology`. Permitted axioms: `propext`,
+and `PMHadrons` may not import `PMHadronsDecay`, `PMAtoms` or `PMCosmology`. Permitted axioms: `propext`,
 `Classical.choice`, `Quot.sound`.

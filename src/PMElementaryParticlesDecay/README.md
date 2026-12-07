@@ -2,7 +2,7 @@
 
 Elementary-particle decays: the mass-free rate machinery and the widths on the Tier Ladder rows.
 Masses come from `PMFermionConstants.Values`. Sits above PMFermionConstants and below PMFlavor.
-Hadron decays will get their own library (PMHadronDecay) later.
+Hadron decays are in [PMHadronsDecay](../PMHadronsDecay/README.md).
 
 | Start here | Purpose |
 | --- | --- |
