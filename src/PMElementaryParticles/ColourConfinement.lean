@@ -1,0 +1,219 @@
+import PMElementaryParticles.Catalogue
+import PersistenceMechanics.FluxShells
+import PMConstants.RequirementComplement
+import Mathlib.RingTheory.RootsOfUnity.Complex
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
+/-!
+# Confinement as a Capacity statement
+
+`PersistenceMechanics.FluxShells.isolated_source_not_persists` excludes an isolated source once
+three inputs hold. Each is read here from the substrate and PM, with no added choice.
+
+* **Gauss.** A physical state is gauge invariant (the gauge layer, `GaugeInvariance`; colour has
+  no invariant readout off the singlet, KA `ColourMap`). Inside a closed shell whose links all
+  carry the trivial representation, the constant gauge rotations act on the region through the
+  source alone, so the source's state must be fixed by all of `SU(3)`. Neither the fundamental
+  (`fundamental_no_fixed`), its conjugate (`conjugate_no_fixed`) nor the adjoint
+  (`adjoint_no_fixed`) has a nonzero fixed vector: two elements of `SU(3)` (`D`, `P`, with
+  `D_special`, `P_special`) already fix nothing. So a bare non-singlet source has a link carrying
+  colour flux on every shell around it. This covers the adjoint, which the centre charge
+  (`FluxShells.gauss_center`) does not.
+* **Floor and maintained field.** Colour has no frame-stored reference, so the vacuum restores
+  every coloured channel's colour on that channel, once per refresh, at one payload refresh `η`
+  each (PMConstants `RequirementComplement.colour_requirement`). A link held in a non-trivial
+  colour state is restored each refresh; the record that keeps it pays one payload refresh per
+  refresh, `fluxFloor = η/Δ` per tick (`fluxFloor_pos`). Costs are event counts, never negative
+  (`colourCost_nonneg`). The record pays for its whole field each tick: that is its demand.
+* **Assembly.** `coloured_source_not_persists`: a record whose demand covers its field, around a
+  source with flux on every shell, does not persist. `isolated_colour`: so
+  `Catalogue.IsolatedColourPremise` holds for any persistence whose non-singlet objects keep their
+  colour field (`ColourField`).
+-/
+
+noncomputable section
+namespace PMElementaryParticles.ColourConfinement
+open Matrix
+
+/-! ## Gauss: no non-singlet source is fixed by `SU(3)` -/
+
+/-- A primitive cube root of unity. -/
+def ω : ℂ := Complex.exp (2 * Real.pi * Complex.I / 3)
+
+theorem ω_prim : IsPrimitiveRoot ω 3 := Complex.isPrimitiveRoot_exp 3 (by norm_num)
+
+theorem ω_cube : ω ^ 3 = 1 := ω_prim.pow_eq_one
+
+theorem ω_ne_one : ω ≠ 1 := ω_prim.ne_one (by norm_num)
+
+theorem ω_sq_ne_one : ω ^ 2 ≠ 1 := ω_prim.pow_ne_one_of_pos_of_lt (by norm_num) (by norm_num)
+
+theorem ω_ne_zero : ω ≠ 0 := ω_prim.ne_zero (by norm_num)
+
+theorem ω_ne_sq : ω ≠ ω ^ 2 := by
+  intro h
+  apply ω_ne_one
+  have h2 : ω * 1 = ω * ω := by rw [mul_one, ← sq]; exact h
+  exact (mul_left_cancel₀ ω_ne_zero h2).symm
+
+/-- The diagonal element `diag(1, ω, ω²)`. -/
+def D : Matrix (Fin 3) (Fin 3) ℂ := diagonal ![1, ω, ω ^ 2]
+
+/-- The cyclic permutation of the three colours. -/
+def P : Matrix (Fin 3) (Fin 3) ℂ := !![0, 1, 0; 0, 0, 1; 1, 0, 0]
+
+theorem D_special : D.det = 1 := by
+  rw [D, det_diagonal, Fin.prod_univ_three]
+  simp
+  linear_combination ω_cube
+
+theorem P_special : P.det = 1 := by
+  rw [P, det_fin_three]
+  simp
+
+/-- **The fundamental has no fixed vector.** -/
+theorem fundamental_no_fixed (v : Fin 3 → ℂ) (hD : D *ᵥ v = v) (hP : P *ᵥ v = v) : v = 0 := by
+  have h1 := congrFun hD 1
+  have h2 := congrFun hD 2
+  have h0 := congrFun hP 0
+  simp only [D, mulVec_diagonal, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+    Matrix.tail_cons] at h1 h2
+  simp [P, mulVec, dotProduct, Fin.sum_univ_three] at h0
+  have e1 : (ω - 1) * v 1 = 0 := by linear_combination h1
+  have e2 : (ω ^ 2 - 1) * v 2 = 0 := by linear_combination h2
+  have v1 : v 1 = 0 := (mul_eq_zero.mp e1).resolve_left (sub_ne_zero.mpr ω_ne_one)
+  have v2 : v 2 = 0 := (mul_eq_zero.mp e2).resolve_left (sub_ne_zero.mpr ω_sq_ne_one)
+  have v0 : v 0 = 0 := by
+    rw [v1] at h0
+    first | exact h0 | exact h0.symm
+  funext i
+  fin_cases i <;> simp [v0, v1, v2]
+
+/-- **The conjugate fundamental has no fixed vector** (it transforms by the conjugates, which fix
+exactly what the originals fix: `star D` swaps `ω` and `ω²`). -/
+theorem conjugate_no_fixed (v : Fin 3 → ℂ) (hD : (diagonal ![1, ω ^ 2, ω]) *ᵥ v = v)
+    (hP : P *ᵥ v = v) : v = 0 := by
+  have h1 := congrFun hD 1
+  have h2 := congrFun hD 2
+  have h0 := congrFun hP 0
+  simp only [mulVec_diagonal, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+    Matrix.tail_cons] at h1 h2
+  simp [P, mulVec, dotProduct, Fin.sum_univ_three] at h0
+  have e1 : (ω ^ 2 - 1) * v 1 = 0 := by linear_combination h1
+  have e2 : (ω - 1) * v 2 = 0 := by linear_combination h2
+  have v1 : v 1 = 0 := (mul_eq_zero.mp e1).resolve_left (sub_ne_zero.mpr ω_sq_ne_one)
+  have v2 : v 2 = 0 := (mul_eq_zero.mp e2).resolve_left (sub_ne_zero.mpr ω_ne_one)
+  have v0 : v 0 = 0 := by
+    rw [v1] at h0
+    first | exact h0 | exact h0.symm
+  funext i
+  fin_cases i <;> simp [v0, v1, v2]
+
+/-- **The adjoint has no fixed vector.** A traceless matrix that commutes with `D` and `P` is
+zero. -/
+theorem adjoint_no_fixed (X : Matrix (Fin 3) (Fin 3) ℂ) (htr : X.trace = 0) (hD : D * X = X * D)
+    (hP : P * X = X * P) : X = 0 := by
+  have hd : ∀ i j, (D i i - D j j) * X i j = 0 := by
+    intro i j
+    have h := congrFun₂ hD i j
+    simp only [D, diagonal_mul, mul_diagonal] at h
+    simp only [D, diagonal_apply_eq]
+    linear_combination h
+  have off : ∀ i j, i ≠ j → X i j = 0 := by
+    intro i j hij
+    refine (mul_eq_zero.mp (hd i j)).resolve_left ?_
+    rw [sub_ne_zero]
+    fin_cases i <;> fin_cases j <;> simp [D] at hij ⊢
+    all_goals first
+      | exact fun h => ω_ne_one h.symm
+      | exact fun h => ω_sq_ne_one h.symm
+      | exact ω_ne_one
+      | exact ω_sq_ne_one
+      | exact ω_ne_sq
+      | exact fun h => ω_ne_sq h.symm
+  have p01 := congrFun₂ hP 0 1
+  have p12 := congrFun₂ hP 1 2
+  simp [P, mul_apply, Fin.sum_univ_three] at p01 p12
+  have htr' : X 0 0 + X 1 1 + X 2 2 = 0 := by
+    simpa [trace, Fin.sum_univ_three] using htr
+  have a : X 1 1 = X 0 0 := by first | exact p01 | exact p01.symm
+  have b : X 2 2 = X 1 1 := by first | exact p12 | exact p12.symm
+  have x0 : X 0 0 = 0 := by
+    have : (3 : ℂ) * X 0 0 = 0 := by linear_combination htr' - a - b - a
+    simpa using this
+  ext i j
+  by_cases hij : i = j
+  · subst hij
+    fin_cases i <;> simp [x0, a, b]
+  · simp [off i j hij]
+
+/-! ## The floor and the field -/
+
+/-- The colour flux floor per tick: one payload refresh `η` per refresh of `Δ` ticks. -/
+def fluxFloor : ℝ := PMConstants.overhead / (PMSubstrate.E8Values.Delta : ℝ)
+
+theorem fluxFloor_pos : 0 < fluxFloor := by
+  unfold fluxFloor
+  rw [PMSubstrate.E8Values.Delta_eq]
+  rw [PMConstants.overhead, PMSubstrate.E8Values.overhead_eq]
+  norm_num
+
+/-- A link's colour cost per tick: the floor if it carries colour flux, nothing otherwise. -/
+def colourCost {L : Type*} (carries : L → Prop) [DecidablePred carries] (l : L) : ℝ :=
+  if carries l then fluxFloor else 0
+
+theorem colourCost_nonneg {L : Type*} (carries : L → Prop) [DecidablePred carries] (l : L) :
+    0 ≤ colourCost carries l := by
+  unfold colourCost
+  split_ifs
+  · exact fluxFloor_pos.le
+  · exact le_rfl
+
+/-- **A coloured source does not persist.** Flux on every shell (Gauss), a record whose demand
+covers its field, and the floor: the demand exceeds any intake. -/
+theorem coloured_source_not_persists {E : Type*} [NormedAddCommGroup E] {Q : Type*}
+    [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
+    (m : PersistenceMechanics.PillarNecessity.Model E Q) {L : Type*} [DecidableEq L]
+    (shell : ℕ → Finset L) (hdisj : Pairwise (Function.onFun Disjoint shell))
+    (carries : L → Prop) [DecidablePred carries] (hgauss : ∀ n, ∃ l ∈ shell n, carries l)
+    (hfield : ∀ N : ℕ,
+      ∑ l ∈ (Finset.range N).biUnion shell, colourCost carries l ≤ m.demand) :
+    ¬ PersistenceMechanics.PillarNecessity.Persists m :=
+  PersistenceMechanics.FluxShells.isolated_source_not_persists m fluxFloor fluxFloor_pos
+    fun N => (PersistenceMechanics.FluxShells.shells_cost (colourCost carries) shell hdisj carries
+      hgauss fluxFloor (fun l hl => by simp [colourCost, hl]) (colourCost_nonneg carries) N).trans
+      (hfield N)
+
+/-- The field a coloured record keeps: shells of links around its source, flux on every shell
+(Gauss, from `fundamental_no_fixed`, `conjugate_no_fixed`, `adjoint_no_fixed`), and a demand that
+covers the field each tick (the vacuum restores every coloured channel each refresh). -/
+structure ColourField {E : Type*} [NormedAddCommGroup E] {Q : Type*}
+    (m : PersistenceMechanics.PillarNecessity.Model E Q) where
+  L : Type
+  decEq : DecidableEq L
+  shell : ℕ → Finset L
+  disjoint : Pairwise (Function.onFun Disjoint shell)
+  carries : L → Prop
+  decCarries : DecidablePred carries
+  gauss : ∀ n, ∃ l ∈ shell n, carries l
+  field : ∀ N : ℕ,
+    @Finset.sum L ℝ _ (@Finset.biUnion ℕ L decEq (Finset.range N) shell)
+      (@colourCost L carries decCarries) ≤ m.demand
+
+/-- **Isolated colour does not persist.** If every non-singlet object's record keeps its colour
+field, every persisting object is a colour singlet: `Catalogue.IsolatedColourPremise`. -/
+theorem isolated_colour {E : Type*} [NormedAddCommGroup E] {Q : Type*}
+    [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
+    (persists : Catalogue.Object → Prop)
+    (rec : Catalogue.Object → PersistenceMechanics.PillarNecessity.Model E Q)
+    (hrec : ∀ o, persists o → PersistenceMechanics.PillarNecessity.Persists (rec o))
+    (hfield : ∀ o, ¬ Catalogue.colourSinglet o → ColourField (rec o)) :
+    Catalogue.IsolatedColourPremise persists := by
+  intro o ho
+  by_contra hs
+  let F := hfield o hs
+  letI := F.decEq
+  letI := F.decCarries
+  exact coloured_source_not_persists (rec o) F.shell F.disjoint F.carries F.gauss F.field (hrec o ho)
+
+end PMElementaryParticles.ColourConfinement

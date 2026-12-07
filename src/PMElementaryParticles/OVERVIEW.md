@@ -70,7 +70,7 @@ helicities and W/Z/gluon polarizations are O.
 | Filter | Certificate | Output | Limit |
 | --- | --- | --- | --- |
 | Matter Map | `Catalogue.map_observable_iff`; PMConstants `ProgramClasses.invisible_iff` | 45 matter components (90 with conjugates) | Removes the sterile class only |
-| Isolated colour | P `Catalogue.IsolatedColourPremise` | 18 matter components + 4 electroweak directions | Confinement is not derived |
+| Isolated colour | `ColourConfinement.isolated_colour` (from `Catalogue.IsolatedColourPremise`'s Capacity route) | 18 matter components + 4 electroweak directions | Needs each non-singlet object's record with its colour field |
 | Both | `Catalogue.persistent_subset` | Necessary membership | Not a recurrence or stability proof |
 
 **Confinement is not a record statement.** The Map and Margin routes (KA `ColourMap`:
@@ -79,7 +79,12 @@ helicities and W/Z/gluon polarizations are O.
 `pair_readout_invariant`) show that an isolated non-singlet's colour is unreadable and cannot be part
 of a persisting record. They do not exclude the object: a record that reads "this object, any
 colour" is untouched. The Capacity route (`PersistenceMechanics.FluxShells.isolated_source_not_persists`:
-an isolated source pays for every shell around it) can; its inputs are in the TODO.
+an isolated source pays for every shell around it) can, and does (`ColourConfinement`). Gauss: a
+bare non-singlet source (fundamental, conjugate or adjoint) is fixed by no nonzero vector of `SU(3)`,
+so every shell around it carries flux. Floor: colour has no frame-stored reference, so the vacuum
+restores every coloured channel once per refresh (`RequirementComplement.colour_requirement`); a
+record that keeps a flux link pays `η/Δ` per tick for it. Costs are event counts, never negative,
+so no area law is needed.
 
 ## Conservation and stability
 
