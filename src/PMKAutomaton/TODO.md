@@ -5,19 +5,21 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
 
 ## Bridge (b): the walk's labels onto a record
 
-In place: internal labels (`RecordLabels.record_labels`). A record's update lifted as `A ⊗ 1` turns a
-labelled record by the record's own phase, the label of species `t` gives charge `typeCharge t`, and
-the update conserves charge and species. Open below: the labels that are not internal (spin,
-address/generation, the wall-dependent species before refinement) and which label is occupied.
+In place (`RecordLabels`): a record lifted as `A ⊗ 1` keeps its phase and conserves charge and
+species (`record_labels`); the record at rest sits on `TypedModes`' `Sites` with a generation and an
+internal label (`rest_record_labels`), has a conserved spin with `S_z = +1/2` (`rest_spin`), and
+every right species in every generation is such a labelled record (`catalogue_records`). Open below.
 
-- **Spin and address intertwiner** and its conservation contract
-  (`GenerationIndex.no_unique_root_survivor`, `no_full_survivor`).
+- **Address intertwiner** and its conservation contract
+  (`GenerationIndex.no_unique_root_survivor`, `no_full_survivor`): the generation a record carries is
+  kept by its own update (`rest_record_labels`); which root/glue steps change it is PMFlavor's Map.
 - **Generation-chart intertwiner.** Decide whether `GenerationOrientation.single_crossing_unequal` is
   an actual transport.
 - **Scalar-dependent fermion operator**, its charge covariance and mode intertwiner (`LinkCrossing`
   stops at the common wall space).
-- **Catalogue entries to labelled records.** Each EP catalogue entry as a record with its internal
-  label (`RecordLabels`); `TypedModes`' light operator to the catalogue.
+- **Moving and left-handed records.** `catalogue_records` covers the right species at rest. Open:
+  the moving record (`MovingRecord`, a 2×2 reduction) on `Sites`, and the wall-dependent `Q/L`
+  labels (they change under a wall hop: the chirality mixing of the mass term).
 - **The operators the records sit in:** the coin (`FixedWalk.fixed_unique`), the reflector
   (`WallRestPhase`), the covariant split (`RestReversal.wall_phase`).
 - **Orientation transport and factor-order law** (`FixedWalk.same_order_masses_can_differ`); for the

@@ -29,6 +29,10 @@ commutes with the record's update. So the bridge for the internal labels is the 
   wall's two-component blocks). The rest Hamiltonian commutes with all three (`Hw_spin`; it reduces
   to `beta` and `gamma` commuting with them, `beta_spin`, `gamma_spin`), and `restMode` has
   `S_z = +1/2`. So the record at rest carries a definite, conserved spin `1/2`.
+* `catalogue_records`: every right species `t` (`u`, `d`, `n`, `e`) in every generation `g` has a
+  labelled record at rest: an eigenmode with the record's energy, charge `typeCharge t`, spin
+  `S_z = +1/2` on its sites. The conserved species are the internal right-species refinement
+  (`TypedModes`: wall-dependent `Q/L` labels change under a wall hop, the refinement does not).
 
 Which label is occupied is not selected here: the creating transition's carry sets it, with
 conservation at the vertex (EP, joint Q/B/L). Labels that live on the walls (the wall-dependent
@@ -196,5 +200,26 @@ theorem rest_spin (d : ℝ) :
   rcases x with i | i <;> fin_cases i <;>
     simp [siteSpin, spinGen, PMAction.Execution.RestProtocol.restMode, fromBlocks, Matrix.mulVec,
       dotProduct, Fin.sum_univ_four, Fintype.sum_sum_type] <;> ring
+
+/-! ## Catalogue entries as records -/
+
+/-- **Every right species, in every generation, is a labelled record at rest.** -/
+theorem catalogue_records (c : Fin 3) (t : RequirementTable.Ty) (ht : RightSpecies t) (d τ : ℝ)
+    (g : PMSubstrate.Generation) :
+    ∃ w : InternalCarrier c, species c w = t ∧
+      liftInternal c (PMAction.Execution.ModeRecord.modeUpdate
+          (ReferenceDetuning.Hw d 0 ⊗ₖ (1 : Matrix PMSubstrate.Generation PMSubstrate.Generation ℂ)) τ) *ᵥ
+          tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) =
+        Complex.exp (((-(PMAction.Execution.RestProtocol.restEnergy d * τ) : ℝ) : ℂ) * Complex.I) •
+          tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) ∧
+      ((1 : Matrix External External ℂ) ⊗ₖ chargeOperator c) *ᵥ
+          tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) =
+        (typeCharge t : ℂ) •
+          tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) ∧
+      siteSpin 2 *ᵥ PMAction.Execution.RestProtocol.restMode d =
+        (1/2 : ℂ) • PMAction.Execution.RestProtocol.restMode d := by
+  obtain ⟨w, hw⟩ := type_nonempty c t ht
+  obtain ⟨h1, h2⟩ := rest_record_labels c t d τ g w hw
+  exact ⟨w, hw, h1, h2, (rest_spin d).2⟩
 
 end PMKAutomaton.RecordLabels
