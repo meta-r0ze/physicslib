@@ -15,7 +15,6 @@ Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are list
   `VertexTicks.record_toll`: legs = active-tick services, uniform for every labelling; target =
   axis × tick cell). Open: the record update acting on these configurations, so that the keeping
   filter and the Protocol successor come from the update, not from System 2's filter.
-
 - **Finite-tick remainder at the physical tick.** `Execution.TickSplit.tick_second_order` proves
   the `O(tau^2)` remainder, but its constant is crude: at `tau = 1/43` the bound is about `31.8`,
   above the trivial bound on a difference of two unitaries, so it says nothing at the physical tick.
@@ -32,11 +31,12 @@ Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are list
 
 Line additivity, which the composites need, is in the KA TODO (`LineCount`, `hadd`). In place:
 the muon and tau with their bindings and credits (FC `RowRecord`), `π⁺` and `K⁺` as full lines plus
-one binding line and `π⁰` as two lines whose binding fits their slack (Hadrons `MesonLines`), one cell as one minimal defect
-(`MesonLines.cell_is_minimal_defect`), the booking (`ModeRecord.compositeBooking_eq`).
+one binding line and `π⁰` as two lines whose binding fits their slack (Hadrons `MesonLines`), one
+cell as one minimal defect (`MesonLines.cell_is_minimal_defect`), the booking
+(`ModeRecord.compositeBooking_eq`), the whole as the parent component of the joint update
+(`Execution.HandoffUpdate`).
 
-- **Remaining instances.** The nucleon's
-  whole, Atoms `System`. Each owes its overhead, labels and transfer law from its own update. For
+- **Remaining instances.** The nucleon's whole, Atoms `System`. Each owes its overhead, labels and transfer law from its own update. For
   colour, the overhead's bound is `AreaLawInput`.
 
 ## Minor
