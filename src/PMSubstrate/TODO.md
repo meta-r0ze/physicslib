@@ -23,11 +23,11 @@ physical tick. Term map (2026-12-06):
 | Term | Value | Existing reading | Status |
 | --- | --- | --- | --- |
 | Capacity `pi Delta` | 135.09 | one line's capacity per refresh (KA `LineCount.line_maximum_in_events`, PMAction `ModeRecord.single_line_iff`) | derived |
-| Map `chi` | 2 | the two boundary-reference coordinates (FC `BoundaryCredits`, `configDim = (D - q) + 2`); sign `+` here, `-` (credit) in the lepton rows | reading |
+| Map `chi` | 2 | the sphere's Euler characteristic, the maximum over closed surfaces (`ImpedanceTerms.euler_eq_two_iff`); the two boundary-reference coordinates (FC `BoundaryCredits`); sign `+` here, `-` (credit) in the lepton rows | value derived; sign and role readings |
 | Protocol `-1/(D Delta - sigma)` | -1/167 | one slot's share of the resolution less the embedding | none |
-| Governor `-chi/Delta` | -2/43 | per-slot persistence (PMHadrons `TollGovernor`) | reading |
-| Toll `chi(D Delta - sigma)/(N^3 sigma D Delta)` | 1.2e-5 | the emission weight (PMHadrons `TollGovernor.emissionWeight`) | reading |
-| Margin `1/(L_emb (sigma + 1) Delta^2)` | 2.9e-6 | FC's `margin P` at provision `P = Delta` (`CorrectionsIIMargin.margin_formula`) | shared with FC |
+| Governor `-chi/Delta` | -2/43 | a credit `chi` spread over the clock's `Delta` slots, uniform by homogeneity (`ImpedanceTerms.governor_uniform`; PMHadrons `TollGovernor.governorPerSlot`) | uniformity derived; the credit `chi` and its sign are readings |
+| Toll `chi(D Delta - sigma)/(N^3 sigma D Delta)` | 1.2e-5 | product counting (`ImpedanceTerms.product_count`); the emission weight (PMHadrons `TollGovernor.emissionWeight`) | counting derived; reading |
+| Margin `1/(L_emb (sigma + 1) Delta^2)` | 2.9e-6 | the star tree's `sigma + 1` vertices (`ImpedanceTerms.radius_one_star`, `margin_volume`); FC's `margin P` at provision `P = Delta` (`CorrectionsIIMargin.margin_formula`) | counts derived; shared with FC |
 
 Next: derive each from a line at the physical tick with its references (Map), its slot share
 (Protocol, Governor), its emission boundary (Toll) and its refresh (Margin); or show which term is
