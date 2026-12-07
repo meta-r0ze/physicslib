@@ -52,6 +52,10 @@ commutes with the record's update. So the bridge for the internal labels is the 
   `ReferenceDetuning.stationary_iff` forces when the reference persists stationary. The
   Wilson-root Hamiltonian is on-site (`TypedModes.wilsonHamiltonian`), so it keeps charge and
   generation (`onSites_keeps_charge`, `onSites_keeps_generation`).
+* The wall link (`onsite_is_domain_link`): the Wilson-root Hamiltonian's on-site term is the directed
+  domain-wall link plus its adjoint plus the `beta` detuning. So the wall hop is on-site, not a root
+  link, and `WallBridge.directed_not_root_seed` (it cannot be a covariant root link) does not
+  obstruct it.
 * `catalogue_records`: every right species `t` (`u`, `d`, `n`, `e`) in every generation `g` has a
   labelled record at rest: an eigenmode with the record's energy, charge `typeCharge t`, spin
   `S_z = +1/2` on its sites. The conserved species are the internal right-species refinement
@@ -324,6 +328,17 @@ theorem rest_record_from_wilson (a : Fin 3 → ℝ) (m0 : ℝ) :
   rw [WilsonRoots.root_hamiltonian_eq, WilsonRoots.hamiltonian_rest]
   unfold ReferenceDetuning.Hw DomainWallSpectrum.H
   rw [fromBlocks_sub]
+  congr 1 <;> simp
+
+/-- **The wall hop is the on-site term.** The Wilson-root Hamiltonian's on-site term is the directed
+domain-wall link plus its adjoint, plus the detuning `-m0 beta8`. -/
+theorem onsite_is_domain_link (m0 : ℝ) :
+    WilsonRoots.onsite m0 =
+      WallRest.domainLink + WallRest.domainLinkᴴ + ((-m0 : ℝ) : ℂ) • VacuumSplit.beta8 := by
+  have h := WallRest.directed_generator 1 (-m0) one_ne_zero
+  simp only [one_smul, div_one, Complex.ofReal_one] at h
+  rw [h]
+  unfold WilsonRoots.onsite DomainWallSpectrum.H
   congr 1 <;> simp
 
 end PMKAutomaton.RecordLabels

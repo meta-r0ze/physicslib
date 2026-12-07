@@ -11,9 +11,10 @@ the internal labels (charge, species) are in place (KA `RecordLabels.record_labe
 Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are listed in the
 [KA TODO](../PMKAutomaton/TODO.md#bridge-b-the-walks-labels-onto-a-record). Owned here:
 
-- **Wall generator.** The directed generator against the odd root-seed obstruction
-  (`WallRest.directed_generator`, KA `WallBridge.directed_not_root_seed`), and the beta-event
-  execution.
+- **Finite-tick coin.** The wall hop is on-site (KA `RecordLabels.onsite_is_domain_link`), so the
+  root-seed obstruction (`WallBridge.directed_not_root_seed`) does not apply. Open: KA's ordered coin
+  product (`VacuumSplit.onsiteCoin`) against the record's update `exp(-i tau H)`, i.e. the beta-event
+  execution of one tick.
 - **Toll and Protocol frequencies from a record.** System 2's `f_TOL` and the Protocol successor's
   address set, from the record's update acting on vertex configurations (legs, interaction
   direction, target address). A record has no vertex label space yet (`Execution/DefectPrice`).
