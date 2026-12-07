@@ -50,6 +50,12 @@ theorem ω_sq_ne_one : ω ^ 2 ≠ 1 := ω_prim.pow_ne_one_of_pos_of_lt (by norm_
 
 theorem ω_ne_zero : ω ≠ 0 := ω_prim.ne_zero (by norm_num)
 
+theorem ω_ne_neg_one : ω ≠ -1 := by
+  intro h
+  have h3 := ω_cube
+  rw [h] at h3
+  norm_num at h3
+
 theorem ω_ne_sq : ω ≠ ω ^ 2 := by
   intro h
   apply ω_ne_one
@@ -132,6 +138,9 @@ theorem adjoint_no_fixed (X : Matrix (Fin 3) (Fin 3) ℂ) (htr : X.trace = 0) (h
       | exact ω_sq_ne_one h'.symm
       | exact ω_ne_sq h'
       | exact ω_ne_sq h'.symm
+      | (rcases h' with h | h <;>
+          first | exact ω_ne_one h | exact ω_ne_neg_one h | exact ω_ne_zero h
+            | exact ω_ne_one h.symm | exact ω_ne_neg_one h.symm | exact ω_ne_zero h.symm)
   have p01 := congrFun₂ hP 0 1
   have p12 := congrFun₂ hP 1 2
   simp [P, mul_apply, Fin.sum_univ_three] at p01 p12
