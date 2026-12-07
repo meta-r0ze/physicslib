@@ -46,14 +46,6 @@ one binding line (Hadrons `MesonLines`), one cell as one minimal defect
 
 ## Minor
 
-- **Cutoff remainder, outer zone.** `FiniteKernel.shell_finite` bounds the finite one-loop kernel in
-  the ball `a^2|k|^2 <= 6`. The outer-zone lower bound is now `ZoneBound.zone_lower` and
-  `ZoneBound.symbol_zone_lower`: on the D4 Brillouin zone (the 24-cell `|x_i| <= pi`,
-  `Sum|x_i| <= 2pi`, not the cube), `Sum_r (1 - cos r.x) >= kappa |x|^2` and
-  `symbol a w >= (kappa/6)|w|^2` with `kappa = 6/pi^2`, using `root_cos_sum` and
-  `root_sum_s_form`. Open:
-  the continuum tail `|k| > M` (`pi^2 a^2/6` at the edge) and integrating `1/symbol^3` over the
-  zone minus the ball. Both remainders are `O(a^2)`.
 - **Polarization continuum matching.** Compare the normalized primitive-period response tensor
   (`PrimitivePolarization`) with the continuum shell through its transverse large-volume and regulator
   limits. Sharpen the lattice remainder bound enough to compare it with
