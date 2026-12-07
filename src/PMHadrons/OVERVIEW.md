@@ -52,8 +52,9 @@ electron one line, the muon and tau composites of lines).
 | K⁰, K⁺ | `(σ+χ)·α⁻¹` + residual `−σ + Dσ − 2π/(ν−χ)` / `−σ + Dπ − 1/√2 − α(σ−χ)/χ` | yes, `σ+χ` times via `α⁻¹` | **yes** (`kaon0_cells`, `kaonPlus_cells`) |
 | quarks | `η` and integer counts | no | no |
 
-**Open (TODO):** the meson rows below read `α⁻¹` as one cell's six-pillar budget, i.e. the six-term
-`PMSubstrate.Impedance` as a pillar sum. That reading is old and may be wrong (PMSubstrate TODO).
+The meson rows read one cell as one minimal defect: `α⁻¹ = Z_geo` is a minimal defect's cost per
+cycle, derived in PMSubstrate (OVERVIEW, "Six terms"), its Capacity the saturated causal boundary
+`pi Delta`, a full line at the physical tick (`MesonLines.cellBudget_split`).
 
 `α⁻¹` is, by definition, one substrate cell's six-pillar budget
 (`PMSubstrate.impedance`; `MesonMasses.cellBudget_pillars`): a cell "has all six components"

@@ -2,8 +2,11 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic
 
 /-!
-The paper's six-term expression is a definition, not a proved consequence of
-closure, lattice geometry, or independent pillars. All divisions are in ℝ.
+The six-term index `impedance`: the expected transitions per cycle of a minimal defect, one term
+per pillar. This module defines the sum; each term is derived elsewhere (`NetIndex`,
+`PersistenceEvents`, `CapacityBarbier`, `Descartes`, `TollFilters`, `PersistenceMaximin`;
+`MainTheorem.persistence_selects`), under the postulates and PM-1's stated readings (OVERVIEW,
+"Six terms"). All divisions are in ℝ.
 -/
 noncomputable section
 

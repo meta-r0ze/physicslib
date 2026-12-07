@@ -21,8 +21,8 @@ of `1/Delta` per tick, `OccupancyCost.massEvents`), tick floor the physical tick
   `w <= n pi`. PMConstants `BalancedAvailability.vacuum_cell_serves` instantiates it with the
   sixteen-channel payload workload (`16 * overhead` per tick, about `15.9`, on `nu = 16` lines).
 
-Not used: the six-term `PMSubstrate.Impedance` sum (an old reading of the vacuum's cost; its
-pillar terms do not fit a stationary record).
+Not used: the six-term `PMSubstrate.Impedance` sum, which prices a minimal defect (a record with a
+boundary), not the stationary vacuum.
 -/
 
 noncomputable section

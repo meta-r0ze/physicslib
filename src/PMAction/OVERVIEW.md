@@ -346,6 +346,19 @@ three nested rules), **transitions** (one execution handing off to others). Open
 | Map | reference phase held; drift `theta` per tick from the update; tolerance `pi` (principal branch, the same `pi` as Capacity's intake) | drift derived; the gain bound `theta <= mapGain * pi` derived (`map_gain_covers`, `PillarNecessity.drift_le_gain_bound`); tolerance `pi` derived from the readout (`ModeRecord.principal_range`: the flag `sin^2(x/2)` tells phases apart exactly on `[0, pi]`); `mapGain = 1` is one admissible gain |
 | Margin | displacement from the site; viable the interior of the positions read as the record's site | derived from the site readout (`viable_is_site_cell`); reading: the record is its site |
 
+**Necessity and price.** `Execution/` proves which pillars a record must have; PMSubstrate's
+six-term index prices a minimal defect's pillars per cycle (`Z_geo = 1/alpha`; PMSubstrate
+OVERVIEW, "Six terms"). Term by term:
+
+| Pillar | Price per cycle (PMSubstrate) | Record (here) | Relation |
+| --- | --- | --- | --- |
+| Capacity | `pi Delta`: the largest causal boundary, one transition per boundary edge (`CapacityBarbier.capacity_is_max`) | intake `pi` per tick, `pi Delta` per refresh (KA `LineCount.line_maximum_in_events`, `ModeRecord.single_line_iff`) | **the same number two ways**; a minimal defect saturates one line |
+| Map | `chi` closures of the boundary per cycle (`Descartes.descartes`) | reference held, drift corrected (`map_gain_covers`) | the defect's closures; the lepton rows carry `-chi`, an owned boundary's shared references (FC) |
+| Margin | one configuration among description, local tree and cone (`PersistencePremises.causal_cone_card`) | robust distance to the site cell (`viable_is_site_cell`) | the cone `Delta^2` is shared with the nucleon base (PMHadrons `NucleonBase`) and FC's margin at provision `Delta` |
+| Governor | `chi/Delta` per slot, removed (`ImpedanceTerms.governor_uniform`) | feedback bounded (conserved norm) | the defect's turning credit per slot; PMHadrons `TollGovernor.governorPerSlot` |
+| Toll | the probability a transition preserves the defect (`PersistenceEvents.toll_persistence`) | a positive tick floor (`ClockScale.recordTick`) | different notions: a per-transition survival weight against a duration floor; bridge open |
+| Protocol | the coordinated successor among `R_M - sigma` addresses, removed (`PersistenceEvents.protocol_persistence`) | coherent exchange between the walls (`UnitaryProtocol`) | different notions: an address coordination against a two-component coherence; bridge open |
+
 ## Shared state/controller and register layer
 
 The native machine files are in [PMKAutomaton/Machine](../PMKAutomaton/OVERVIEW.md#node-registration-records-and-decay).

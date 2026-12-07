@@ -172,11 +172,10 @@ of the generic necessity result.
 
 ## Six-pillar presence audit
 
-The `Impedance`, `RequirementMap` modules do not yet instantiate
-`PersistenceMechanics.PillarNecessity.Model` with their own dynamics. Named ledger terms,
-rate factors and routing constraints do not establish the six lifetime
-mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open)
-for the mechanism missing in each system. No numerical definition changes.
+`Impedance` prices a minimal defect's pillars per cycle; the necessity of those pillars for a
+record is PMAction `Execution/`. The two meet in PMAction OVERVIEW, "Necessity and price"
+(Capacity: `pi Delta` two ways). `RequirementMap` is the bridge from PM's requirements to these
+theorems, not a system.
 
 ## Vacuum ledger signs
 

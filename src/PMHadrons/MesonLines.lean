@@ -24,9 +24,8 @@ carried by the binding. Where the overhead is positive (`π⁺`, `K⁺`) the lin
 paid from cells of the binding's own (as the nucleon's is, `NucleonInterface`), one line more than
 the ledger's cells; for `π⁰` the residual `−σχ` makes it negative and two lines are not full.
 Leptons differ: their bindings fit their lines' slack (FC `RowRecord.muon_binding_holds`,
-`tau_binding_holds`). Reading: one ledger cell is one line; the six-term sum is a full line's cost
-per refresh with its upkeep (the old `Impedance` pillar reading, here as a line's cost, PMSubstrate
-TODO).
+`tau_binding_holds`). Reading: one ledger cell is one minimal defect, whose cost per cycle is
+PMSubstrate's derived `Z_geo` (Capacity the saturated causal boundary `pi Delta`, a full line).
 -/
 
 noncomputable section

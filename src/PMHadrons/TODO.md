@@ -7,25 +7,21 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 - **The cell budget.** The meson ledgers (`MesonMasses`, `CompositeMasses`) price `n` cells at
   `α⁻¹` each, reading the six-term `PMSubstrate.Impedance` as one cell's six-pillar budget
-  (`cellBudget_pillars`). That reading is old and may be wrong (PMSubstrate TODO). Re-derive the
+  (`cellBudget_pillars`): one cell is one minimal defect (PMSubstrate's derivation of `Z_geo`).
+  Derive that identification and the residuals, or re-derive the
   meson masses on the footing the nucleon, muon and tau now use: a composite of lines at the
   physical tick (PMAction `Execution.CompositeExecution`; one line holds at most `pi Delta`, about
   135 electron masses, `ModeRecord.single_line_iff`). Cheap test done (`MesonLines`): `α⁻¹ = pi Delta
   + u` with upkeep `u` about `1.947` (`cellBudget_split`, `upkeep_bounds`), so a ledger cell reads as
   one full line plus its upkeep; lines `π⁰` 2, `π⁺` 3, `K⁺` 8, `p`/`n` 14 (`*_lines`). The charged
   mesons need one line more than their ledger cells: their overhead `n u + residual` is paid from
-  the binding's own cells, as the nucleon's is; leptons' bindings fit their slack. Open: derive the
-  upkeep terms from a line's own pillars (this is the `Impedance` question, PMSubstrate TODO) and
-  build the composites. Hint (cheap check, 2026-12-06): the upkeep's Map term is `+chi` (`u = chi -
-  1/167 - 2/43 + toll + margin`), while the lepton rows carry `-chi` (FC `RowTemplate`: the
-  reference credit of an owned boundary, its two references shared with the vacuum parent,
-  `BoundaryCredits`). A colour record has no owned boundary (FC TODO), so it pays its references
-  itself: the sign of `chi` is the owned-boundary distinction. Term by term: the upkeep's Margin
-  `marginTerm` is exactly FC's `margin P = Delta marginTerm / P` at provision `P = Delta`
-  (`CorrectionsIIMargin.margin_formula`); its Toll `chi(RM - sigma)/(N^3 sigma RM)` (about
-  `1.2e-5`) has no lepton counterpart (lepton legs are `a/(1 - a)` each, about `7.4e-3`); its
-  Protocol `-1/167` and Governor `-chi/Delta` have none either. Open: what provision `Delta` and
-  these three terms are for a line.
+  the binding's own cells, as the nucleon's is; leptons' bindings fit their slack. The upkeep's terms
+  are the other five of PMSubstrate's derived `Z_geo` (Map `chi` closures, Protocol `-1/167`,
+  Governor `-chi/Delta`, Toll, Margin; PMSubstrate OVERVIEW, "Six terms"). Open: derive "one cell is
+  one minimal defect" and the residuals, and build the composites. The sign of `chi`: the defect
+  pays `+chi` closures; the lepton rows carry `-chi`, the credit of an owned boundary whose
+  references are shared with the vacuum (FC `BoundaryCredits`). Margin is shared: FC's
+  `margin P = Delta marginTerm / P` at `P = Delta` is the defect's (`CorrectionsIIMargin.margin_formula`).
 - **The quark rows.** FC's colour rows (`RowTemplate.row_s`, `row_c`, `row_b`; ratios at one scale,
   `ReadoutScale`) are not used here: the hadron ledgers count quarks as `η` and integers. Reconcile
   the two (the light quarks are FC TODO, d and u).
