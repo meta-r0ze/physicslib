@@ -209,7 +209,7 @@ private theorem free_forward (k : ℕ) (x : Fin 43) :
   | zero => simp
   | succ k ih =>
     rw [Function.iterate_succ_apply', ih, step_apply]
-    simp [move, finRotate_succ_apply, Nat.cast_succ, add_assoc]
+    simp [move, Nat.cast_succ, add_assoc]
 
 private theorem free_backward (k : ℕ) (x : Fin 43) :
     (step (fun _ => false))^[k] (x, true) = (x - (k : Fin 43), true) := by

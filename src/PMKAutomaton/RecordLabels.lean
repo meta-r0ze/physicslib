@@ -218,8 +218,8 @@ theorem Hw_spin (d : ℝ) (k : Fin 3) : Commute (ReferenceDetuning.Hw d 0) (site
     exact (hb.mul_left hm).neg_left
   unfold Commute SemiconjBy ReferenceDetuning.Hw siteSpin
   rw [fromBlocks_multiply, fromBlocks_multiply]
-  simp only [mul_zero, zero_mul, add_zero, zero_add, zero_smul, smul_mul_assoc, mul_smul_comm,
-    hb.eq, hhop.eq, hback.eq]
+  simp only [mul_zero, zero_mul, add_zero, zero_add, zero_smul, smul_zero, smul_mul_assoc,
+    mul_smul_comm, hb.eq, hhop.eq, hback.eq]
 
 open ConcreteFermion in
 /-- **The record at rest has `S_z = +1/2`**, and its spin is conserved. -/
@@ -231,7 +231,7 @@ theorem rest_spin (d : ℝ) :
   ext x
   rcases x with i | i <;> fin_cases i <;>
     simp [siteSpin, spinGen, PMAction.Execution.RestProtocol.restMode, fromBlocks, Matrix.mulVec,
-      dotProduct, Fin.sum_univ_four, Fintype.sum_sum_type] <;> ring
+      dotProduct, Fin.sum_univ_four, Fintype.sum_sum_type]
 
 /-! ## Catalogue entries as records -/
 
@@ -282,8 +282,10 @@ theorem moving_on_sites (κ m : ℝ) (v : Fin 2 → ℂ) :
       DomainWallSpectrum.hop, DomainWallSpectrum.back, DomainWallSpectrum.plus,
       DomainWallSpectrum.minus, pairEmbed, PMAction.Execution.MovingRecord.recordGenerator,
       PersistenceMechanics.UnitaryPillars.generator, alpha, beta, gamma, fromBlocks, Matrix.mulVec,
-      dotProduct, Fin.sum_univ_four, Fin.sum_univ_three, Fin.sum_univ_two, Fintype.sum_sum_type,
-      Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.sub_apply, Real.sin_zero] <;> ring
+      Matrix.vecMul, Matrix.mul_apply, dotProduct, Fin.sum_univ_four, Fin.sum_univ_three,
+      Fin.sum_univ_two, Fintype.sum_sum_type, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply,
+      Matrix.sub_apply, Complex.real_smul, Real.sin_zero]
+  all_goals (try ring)
 
 /-- **The light record lives on `Sites`.** Its mode, embedded, is an eigenmode of the moving
 Hamiltonian with the same energy, so it is a record there and the RecordLabels lift applies. -/
@@ -301,7 +303,7 @@ theorem moving_spin (v : Fin 2 → ℂ) :
   ext x
   rcases x with i | i <;> fin_cases i <;>
     simp [siteSpin, spinGen, pairEmbed, fromBlocks, Matrix.mulVec, dotProduct, Fin.sum_univ_four,
-      Fintype.sum_sum_type] <;> ring
+      Fintype.sum_sum_type]
 
 /-! ## What an on-site operator keeps -/
 
@@ -312,7 +314,7 @@ theorem onSites_keeps_generation (c : Fin 3)
     onSites c A * liftInternal c ((1 : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ) ⊗ₖ P) =
       liftInternal c ((1 : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ) ⊗ₖ P) * onSites c A := by
   unfold onSites liftInternal
-  rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul, ColourRegister.factor_commutes]
+  simp only [← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul]
 
 /-- **An on-site operator keeps the internal charge.** -/
 theorem onSites_keeps_charge (c : Fin 3) (A : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ) :
@@ -332,8 +334,7 @@ theorem rest_record_from_wilson (a : Fin 3 → ℝ) (m0 : ℝ) :
         fromBlocks 0 0 0 ((WilsonRoots.W a - m0) • ConcreteFermion.beta) := by
   rw [WilsonRoots.root_hamiltonian_eq, WilsonRoots.hamiltonian_rest]
   unfold ReferenceDetuning.Hw DomainWallSpectrum.H
-  rw [fromBlocks_sub]
-  congr 1 <;> simp
+  ext (i | i) (j | j) <;> simp [Matrix.sub_apply]
 
 /-- **The wall hop is the on-site term.** The Wilson-root Hamiltonian's on-site term is the directed
 domain-wall link plus its adjoint, plus the detuning `-m0 beta8`. -/
