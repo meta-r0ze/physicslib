@@ -39,9 +39,21 @@ structure Entry where
  premises : List String
  status : Status
 
-/-- [Open physical identification] Supply the actual orientation readout.
-A bijection between two finite labels alone does not identify native geometry. -/
-def HopBoundaryOrientationIdentification (readout : Fin 2 → Bool) : Prop := Function.Bijective readout
+/-- The orientation readout: a bijection from the boundary's two orientations to the wall walk's
+direction labels that carries orientation reversal to the native refresh. A bijection alone does not
+identify native geometry; the second clause is the native part. -/
+def HopBoundaryOrientationIdentification (readout : Fin 2 → Bool) : Prop :=
+ Function.Bijective readout ∧
+ ∀ (i : Fin 2) (p : PMKAutomaton.WallRestPhase.Ports), p.2 = readout i →
+   ((PMKAutomaton.WallRestPhase.step (PMKAutomaton.RestWorkload.arcMarkers 43))^[43] p).2 =
+     readout (Fin.rev i)
+
+/-- **The native orientation readout.** The walk's direction label reads the orientation, and one
+refresh reverses it (`PMKAutomaton.WallRestPhase.refresh_reverses`). -/
+theorem hop_orientation_native : HopBoundaryOrientationIdentification (fun i => decide (i = 1)) := by
+ refine ⟨by decide, fun i p hp => ?_⟩
+ rw [PMKAutomaton.WallRestPhase.refresh_reverses, hp]
+ fin_cases i <;> decide
 
 /-- One entry per coefficient. `record` means an explicit once-only physical
 owner is required; it does not instantiate a price in all A/B/C slots. -/

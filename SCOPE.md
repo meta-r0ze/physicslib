@@ -230,8 +230,8 @@ below are the ones added after the v1 comparison. v1 entries remain permanent.
 | ConfigurationImpliesExistence | PMFermionConstants `UnitSubsumption` | definition: PM-1 Toll reads persistence as return of the configuration; the point record keeps its unit |
 | ElectronIsMarginFloor | PMFermionConstants `UnitSubsumption` | definition: PM-3 section 3, the electron unit includes its Margin floor |
 | BoundaryStabilizedByInterface | PMFermionConstants `BoundaryInterface` | definition: PM-3 System 5 places boundary terms in Subsystem C from tier 1 |
-| BoundaryHolonomyOwnsPath | PMFermionConstants `BoundaryInterface` | model: the one-flip phase is part of the full holonomy, not added |
-| HopBoundaryOrientationIdentification | PMFermionConstants `Coefficients` | open: native readout of the two orientations |
+| BoundaryHolonomyOwnsPath | PMFermionConstants `BoundaryInterface` | definition: PM-5 6_protocol_ledger, a boundary-coupled protocol routes all its flux through the chi = 2 boundary (its owned boundary is its ring). From that reading P1 is one of the two orientation streams of the boundary (`streams_price`, `path_is_one_stream`, `refresh_is_orientation_reversal`) |
+| HopBoundaryOrientationIdentification | PMFermionConstants `Coefficients` | proved: the walk's direction label reads the orientation and one refresh reverses it (`hop_orientation_native`) |
 | BoundaryChartAttachment | PMFermionConstants `SubsystemAudit` | open: shared references attach to boundary-point wires |
 
 The v2 boundary reassignment was noticed with the v1 muon comparison in view;

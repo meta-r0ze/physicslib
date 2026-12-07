@@ -153,7 +153,8 @@ def premisesOf : Kind → List Premise
       "PM-1-Arch/paper/6_system2_impedance.tex signs: Protocol merges equivalent attempts and creates none, so its saving is the merged structural part of the uncoordinated baseline (PMSubstrate.PersistencePremises.merging_lowers; LedgerSigns)"⟩,
     ⟨"covering phase saved only along a closing branch (mu yes, tau none)", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Toll: a branch that does not return the configuration within its phase is not a valid transition (PersistenceMechanics.BranchPricing); MassHop.loop_within_refresh, long_round_trips"⟩,
-    ⟨"BoundaryHolonomyOwnsPath (P1 subsumed): reduced to the reading that a lepton's owned boundary is the ring it runs on (PM-5 draft: all flux through the chi = 2 boundary)", model, "BoundaryInterface.wall_double_cover, refresh_is_orientation_reversal, streams_price, path_is_one_stream"⟩]
+    ⟨"BoundaryHolonomyOwnsPath (P1 subsumed)", definition,
+      "PM-5-Decay/paper/6_protocol_ledger.tex Protocol 1: boundary-coupled protocols route 100% of their flux through the chi = 2 boundary, so a lepton's owned boundary is the ring it runs on; the muon pays one 'double-cover spin phase lag (2pi)'. Proved from that reading: BoundaryInterface.wall_double_cover, refresh_is_orientation_reversal, streams_price, path_is_one_stream"⟩]
  | .boundaryCredit =>
    [⟨"configuration chart (2 boundary-point coordinates)", upstream, "PMSubstrate.DerivedParameters.configDim"⟩,
     ⟨"parent maintains the boundary reference", upstream, "PMSubstrate.mapTerm"⟩,
