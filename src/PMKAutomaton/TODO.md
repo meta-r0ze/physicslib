@@ -11,14 +11,15 @@ internal label (`rest_record_labels`), has a conserved spin with `S_z = +1/2` (`
 every right species in every generation is such a labelled record (`catalogue_records`). Open below.
 
 - **Address intertwiner** and its conservation contract
-  (`GenerationIndex.no_unique_root_survivor`, `no_full_survivor`): the generation a record carries is
-  kept by its own update (`rest_record_labels`); which root/glue steps change it is PMFlavor's Map.
-- **Generation-chart intertwiner.** Decide whether `GenerationOrientation.single_crossing_unequal` is
-  an actual transport.
+  (`GenerationIndex.no_unique_root_survivor`, `no_full_survivor`). Every on-site operator keeps the
+  generation (`RecordLabels.onSites_keeps_generation`; the single wall crossing is decided: it is the
+  mass coupling and reverses orientation, not a transport). Open: the glue steps that change it,
+  which are PMFlavor's Map.
 - **Scalar-dependent fermion operator.** Candidate: `RecordLabels.massLink` (a `beta`-graded wall
-  swap; on the moving pair it is exactly the light mass, `moving_on_sites`). Open: its charge
-  covariance against `PMConstants.SectorLinks` and its strength from the scalar (`LinkCrossing` stops
-  at the common wall space).
+  swap; on the moving pair it is exactly the light mass, `moving_on_sites`; it keeps electric charge
+  and generation, `onSites_keeps_charge`, `onSites_keeps_generation`). Open: its hypercharge
+  covariance with the scalar doublet (PMConstants, link transport form) and its strength from the
+  scalar (`LinkCrossing`).
 - **Left-handed labels.** The moving record is on `Sites` (`RecordLabels.moving_on_sites`), with the
   mass coupling `massLink` a chirality flip between the walls. Open: the wall-dependent `Q/L` labels
   (they change under a wall hop: the chirality mixing of the mass term) and the mass coupling's

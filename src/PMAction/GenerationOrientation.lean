@@ -25,8 +25,10 @@ nontrivial classes (`Good e`), so no identification is chosen.
   (`GenerationWalls.exchange`) takes type `g − 1` to type `g + 1`, which changes the two walls'
   classes by **different** nontrivial amounts (`e (g + 1)` on one wall, `e (g − 1)` on the other). That
   is neither an `E₈` translation (equal amounts) nor a single-wall shift (one wall), so it is not one
-  of the moves `GenerationSector` allows. Whether it is a physical move is open (chirality, step 3 in
-  `PMAction/TODO.md`).
+  of the moves `GenerationSector` allows. It is not a physical transport: the physical wall crossing
+  is the mass coupling (KA `RecordLabels.massLink`, a chirality flip), which acts on the sites alone
+  and keeps the generation label (`RecordLabels.onSites_keeps_generation`), i.e. it reverses the
+  orientation (`swap_keeps_label`).
 -/
 
 namespace PMAction.GenerationOrientation

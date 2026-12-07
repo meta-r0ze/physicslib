@@ -36,6 +36,15 @@ commutes with the record's update. So the bridge for the internal labels is the 
   invariant and the Hamiltonian acts on it exactly as `MovingRecord.recordGenerator epsilon m`. So
   `lightRecord` is a record on `Sites` (`moving_record_on_sites`: its mode is an eigenmode there with
   the same energy), both components have `S_z = +1/2`, and the RecordLabels lift applies.
+* Generation (`onSites_keeps_generation`): every operator on the sites alone (the rest and moving
+  Hamiltonians, the mass coupling) keeps the generation label; only an operator on the generation
+  factor (a glue step: PMFlavor's Map) changes it. So the mass coupling, the single wall crossing,
+  is not a generation transport: it reverses the orientation and keeps the label
+  (`PMAction.GenerationOrientation.swap_keeps_label`); `single_crossing_unequal` concerns
+  `GenerationWalls`' index, whose orientation is frozen.
+* Electric charge (`onSites_keeps_charge`): the same for the internal charge, so the mass coupling
+  conserves it. Hypercharge needs the scalar doublet's transport (PMConstants, the link transport
+  form).
 * `catalogue_records`: every right species `t` (`u`, `d`, `n`, `e`) in every generation `g` has a
   labelled record at rest: an eigenmode with the record's energy, charge `typeCharge t`, spin
   `S_z = +1/2` on its sites. The conserved species are the internal right-species refinement
@@ -277,5 +286,23 @@ theorem moving_spin (v : Fin 2 → ℂ) :
   rcases x with i | i <;> fin_cases i <;>
     simp [siteSpin, spinGen, pairEmbed, fromBlocks, Matrix.mulVec, dotProduct, Fin.sum_univ_four,
       Fintype.sum_sum_type] <;> ring
+
+/-! ## What an on-site operator keeps -/
+
+/-- **An on-site operator keeps the generation label.** -/
+theorem onSites_keeps_generation (c : Fin 3)
+    (A : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ)
+    (P : Matrix PMSubstrate.Generation PMSubstrate.Generation ℂ) :
+    onSites c A * liftInternal c ((1 : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ) ⊗ₖ P) =
+      liftInternal c ((1 : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ) ⊗ₖ P) * onSites c A := by
+  unfold onSites liftInternal
+  rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul, ColourRegister.factor_commutes]
+
+/-- **An on-site operator keeps the internal charge.** -/
+theorem onSites_keeps_charge (c : Fin 3) (A : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ) :
+    onSites c A * ((1 : Matrix External External ℂ) ⊗ₖ chargeOperator c) =
+      ((1 : Matrix External External ℂ) ⊗ₖ chargeOperator c) * onSites c A := by
+  unfold onSites
+  exact lift_commutes c _ _
 
 end PMKAutomaton.RecordLabels
