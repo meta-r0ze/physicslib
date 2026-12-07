@@ -120,6 +120,8 @@ Lepton decays are in PMElementaryParticlesDecay, which reads these rows.
 
 Rows to records (`RowRecord`): at the physical tick one mode record holds at most `pi Delta` (about 135) electron masses (PMAction `ModeRecord.single_line_iff`), so a row needs `lines m = ceil(m/(pi Delta))` lines: e 1, mu 2, tau 26 (`electron_lines`, `muon_lines`, `tau_lines`). The electron is one line: its light record with the row as light mass has all six pillars at the physical tick (`electron_record_six_pillars`). The muon is a composite of its coordinate lines (`muonComposite`): its provision `sigma Delta` is `Delta` events on each of five coordinates, one line each (a phase of `1` per tick); the row's toll and margin are the interface overhead, under `1/100` per tick (`muonBinding_lt`); with a coherent binding its lines, binding and interface hold with no cells of its own (`muon_binding_holds`); whether it persists is its whole's question (`muon_persists_iff`), unlike the nucleon (Hadrons `nucleon_binding_capacity`). The tau is open (two `Delta^2` coordinates, fourteen lines each).
 
+Leptonic screening (`LeptonScreening`): the W and Z read the electric coupling at their own mass, screened by the lighter charged records. From the lepton rows, the substrate's `alpha` and the tree Z, `deltaAlphaE8` lies in `0.0312 .. 0.0315` (`deltaAlphaE8_bounds`; standard leptonic value `0.0315`): the leptonic part of `Delta r` in PMConstants `WZOnShell`.
+
 `Values` exports the lepton rows and their certified enclosures (`RowTemplate.rowBounds`, `row_bounds`) and the scale-free colour ratios `bOverS`, `cOverS`, `bOverC` (54.028, 11.795, 4.580; lattice 53.93(12), 11.766(30), 4.577(8)). `tools/e8p` renders them.
 
 ### Errors found and fixed

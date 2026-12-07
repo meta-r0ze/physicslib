@@ -50,14 +50,16 @@
   `mW = sqrt(pi alpha(0)/(sqrt2 G_F sin^2)) = 78.96`, `mZ = 89.57`: the tree-level on-shell relation.
   The pole masses obey the same relation divided by `1 - Delta r`; the needed `Delta r` is `0.0347`
   (W) and `0.0351` (Z), one common factor. So `v`, `alpha(0)` and the ratio are not the error; the
-  missing piece is `Delta r`. By this library's own rule (`ReadScale`: a read is evaluated at the
+  missing piece is `Delta r`. In Lean: `WZOnShell.on_shell_relation`
+  (`mW^2 sin^2 (1 - Delta r) = pi alpha v^2`; `tree_at_zero`: the old values are `Delta r = 0`;
+  `ratio_kept`), and the leptonic part from the rows, FC `LeptonScreening.deltaAlphaE8_bounds`
+  (`0.0312 .. 0.0315`). By this library's own rule (`ReadScale`: a read is evaluated at the
   mass of the direction that executes it) the W and Z masses are read at `mW`, `mZ`, not at `0`;
   `weakSquared`'s `alpha(0)` contradicts that (`alpha(0)` is the photon's read). Target: the E8
   `Delta r = Delta alpha - (c^2/s^2) Delta rho + remainder`. In hand: leptonic `Delta alpha = 0.0313`
   from FC's lepton rows (gives `mW = 80.23`, `mZ = 91.01` alone). Missing: hadronic `Delta alpha`
   (about `0.028`, needs the hadron spectral function), the top `Delta rho` (about `-0.033` in
-  `Delta r`, needs FC's t row), the remainder (about `+0.009`). Next: state the target relation in
-  Lean and compute the leptonic `Delta alpha` from the rows.
+  `Delta r`, needs FC's t row), the remainder (about `+0.009`).
 
 ## Carrier register
 
