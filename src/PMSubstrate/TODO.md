@@ -33,9 +33,8 @@ transfer within reserve), or a transition (`PMAction.Execution.TransitionExecuti
 found no complete instance in the modules below. These are missing mechanisms to derive, not
 additional premises or changes to numerical values.
 
-Layers: `RequirementMap` belongs to the vacuum cell's record, a stationary record (PMAction `Execution.VacuumCell`; only Capacity and Toll are owed, Toll is the physical tick). `Impedance` is an old reading and may be wrong: its six pillar terms do not fit a stationary cell, and the cell does not use it; its value is `alpha`'s comparison number and stays.
+Layers: `RequirementMap` is not a system: it is the bridge from PM's requirements to the substrate theorems (readings to postulates), so it has no execution to supply. The vacuum cell is PMAction `Execution.VacuumCell` (only Capacity and Toll owed; demand from PMConstants `VacuumCellService`). `Impedance` is an old reading and may be wrong: its six pillar terms do not fit a stationary cell, and the cell does not use it; its value is `alpha`'s comparison number and stays.
 
 | System | Existing object | Open mechanism |
 | --- | --- | --- |
 | `Impedance` | `impedance`: signed sum of six scalar terms (old reading, may be wrong). | Re-derive what the six terms price, or retire the pillar reading and keep the number; not the vacuum cell's model. |
-| `RequirementMap` | `geometric_reading`: finite cost levels and bijective update; `consequence_holds`: substrate consequences. | Capacity: the cell's demand per tick from its cost levels, for `VacuumCell.model`. |

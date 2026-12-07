@@ -46,22 +46,6 @@
 
 - Absolute W and Z masses: the E8 values are uncorrected (z_mass_uncorrected −768σ).
 
-## Six-pillar necessity: execution bridges still open
-
-Each row closes in one of three layers (PMAction TODO, "Execution"): a record (the object's own execution as a six-pillar `PillarNecessity.Model`,
-`PMAction.Execution.AdmittedExecution`, `ModeRecord`), an interface between a composite and its
-parts (Paper III's three nested rules: overhead within capacity, encoding relative to a reference,
-transfer within reserve), or a transition (`PMAction.Execution.TransitionExecution`). The audit
-found no complete instance in the modules below. These are missing mechanisms to derive, not
-additional premises or changes to numerical values.
-
-Done: `BalancedAvailability.vacuum_cell_serves` (the balanced payload workload, `16 * overhead` per tick, fits sixteen lines; reading: one payload operation is one event).
-
-Layers: `RequirementTable`, `RequirementComplement` and `BalancedAvailability` are the vacuum cell's budget (Capacity Partitioning: service within capacity, bounded backlog); the cell is a stationary record, so only Capacity and Toll are owed (`PersistenceMechanics.StationaryNecessity.persists_iff`). The record is PMAction `Execution.VacuumCell` (lines of intake `pi` per tick, the physical tick as its Toll); Map, Margin, Protocol and Governor are not owed by these rows.
-
-| System | Existing object | Open mechanism |
-| --- | --- | --- |
-| `RequirementTable` | `colour_column`, `active_column`, `hyper_column`: representation and routing requirements. | Capacity: the cell's demand per tick from these requirements (which channels the cell services each tick), for `VacuumCell.model`. |
-| `RequirementComplement` | `hyper_is_complement`, `colour_requirement`: conditional refresh cover and moved-channel counts. | Capacity: the refresh cover as demand per tick, for `VacuumCell.model`. |
+## Carrier register
 
 - Derive physical full direction-register occupation and its independent-line/clock realization before using the canonical `CarrierDirectionRegister` count as a particle phase budget.
