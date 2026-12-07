@@ -19,7 +19,6 @@ namespace PMHadronsDecay.CompositePhaseSpace
 open PMHadrons
 open PMElementaryParticles
 
-open PMHadrons.CompositeStates
 open PMHadrons.CompositeMasses
 open PMFermionConstants.Values
 open PMHadrons.MesonMasses
