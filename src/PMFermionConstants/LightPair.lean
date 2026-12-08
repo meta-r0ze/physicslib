@@ -21,7 +21,14 @@ record that covers it:
 
 The reading leaves every existing row unchanged. Its one sharp consequence is the isospin-symmetric
 ratio: with `(u + d)/2 = pi chi`, `s_over_mud` gives `ms/mud = 27.220` (FLAG 2024: `27.23(10)`).
-The split between u and d is open (FC TODO, d row).
+
+**The split (reading `ClosureByDown`, not proved).** Closing a sphere takes `chi` full turns
+(`2 pi chi`; the registry's "chi full turns to close"). d's two time steps both close every branch,
+u's only one (`MassHop.rest_on_time_steps`), so d is the record with `chi = 2` closing time
+orientations: one full turn on each closes the sphere. u holds its tier-0 cone `D` (`row_u`). The
+closure is booked once for the pair, so d holds what u does not: `downPair = 2 pi chi - D`. Then
+`u_over_d`: `mu/md = 1/(pi - 1) = 0.4669` (FLAG 2024 0.465(24), BMW 0.485(19)) and `s_over_d`:
+`ms/md = 19.965` (19.89(48)).
 -/
 
 noncomputable section
@@ -56,5 +63,37 @@ theorem s_over_mud :
   have hpos : 0 < pairCovering / 2 := by rw [hc]; positivity
   rw [lt_div_iff₀ hpos, div_lt_iff₀ hpos, hc]
   constructor <;> nlinarith
+
+/-- d under `ClosureByDown`: the closure less u's cone. -/
+def downPair : ℝ := pairCovering - D
+
+theorem pair_sum : upRow + downPair = pairCovering := by
+  unfold downPair upRow
+  rw [row_u]
+  ring
+
+theorem downPair_bounds : (8.5663 : ℝ) < downPair ∧ downPair < 8.5664 := by
+  have hp1 := Real.pi_gt_d6
+  have hp2 := Real.pi_lt_d6
+  unfold downPair
+  rw [pairCovering_eq, D_eq]
+  push_cast
+  constructor <;> linarith
+
+/-- **mu/md = 1/(pi - 1) = 0.4669.** -/
+theorem u_over_d : (0.4669 : ℝ) < upRow / downPair ∧ upRow / downPair < 0.4670 := by
+  have hd := downPair_bounds
+  have hpos : 0 < downPair := by linarith [hd.1]
+  have hu : upRow = 4 := by unfold upRow; rw [row_u, D_eq]; norm_num
+  rw [lt_div_iff₀ hpos, div_lt_iff₀ hpos, hu]
+  constructor <;> linarith [hd.1, hd.2]
+
+/-- **ms/md = 19.965** (19.89(48)). -/
+theorem s_over_d : (19.964 : ℝ) < strangeRow / downPair ∧ strangeRow / downPair < 19.966 := by
+  have hd := downPair_bounds
+  have hs := strangeRow_bounds
+  have hpos : 0 < downPair := by linarith [hd.1]
+  rw [lt_div_iff₀ hpos, div_lt_iff₀ hpos]
+  constructor <;> nlinarith [hd.1, hd.2, hs.1, hs.2]
 
 end PMFermionConstants.LightPair
