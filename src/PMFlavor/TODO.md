@@ -27,8 +27,10 @@ colour line's partner, the hadron's other closing record.
 
 ## 1. The readout rule (highest leverage: fixes the reading of five of the six entries)
 
-- Derive why a quark transition is two passages and a lepton transition one (table above). This
-  replaces the per-entry readings in `ConductionRule`, `NodeElimination` and `PMNSGeometry`.
+- Derive the sector readout (`ConductionRule.readout`: colour amplitude `G`, lepton-axis
+  probability `G`). It is now one definition, and the four entries with identified paths follow from
+  it (`readout_quark_12`, `readout_lepton_12`, `readout_quark_13`, `readout_lepton_13`). Open: why a
+  quark transition is two passages and a lepton transition one.
 - **The in-cycle amplitude κ₀.** `ConductionRule`: κ₀ = π/N over the type-preserving channels
   (N = 14 for quarks, 10 for leptons; counts proved, `HalfTurnMixing`). The quark data fix the
   generator reading (π/14 = 0.22440 against |Vus| = 0.22434(29); sin(π/14) is -6 sigma), and the one
@@ -41,8 +43,16 @@ colour line's partner, the hadron's other closing record.
 ## 2. The 23 pair (the least understood entries)
 
 - Identify |Vcb|'s path: `(π + χ)/(Z − Dπ)` is not a series or parallel path of the node pieces
-  (`E8PConstants.CandidateTests.vcb_not_two_leg`, `promo_rules_excluded`).
+  (`E8PConstants.CandidateTests.vcb_not_two_leg`, `promo_rules_excluded`). Cheap test (2026-12-08):
+  `Z = πT + χ + (small terms)` with period `T = 43` (`PMSubstrate.geometricIndex_exact`), so the
+  form is, to 0.05 %, `Z_p(1)/Z_p(T − D)` with `Z_p(p) = πp + χ` the capacity and map terms at
+  period `p`: a ratio of two node impedances (a divider), not a path conductance. Under the readout
+  rule a quark amplitude is a conductance; a divider ratio is one if the promotion's two nodes
+  share one current. Candidate only; the data (0.0411(12)) do not separate it from nearby forms
+  (`(π+χ)/(Z − Dπ − χ)` is +0.7 sigma).
 - Derive the two node-edge amplitudes and their wall dependence; path admittance alone selects no physical matrix entry (`TransferAmplitude`, `VubSeriesPath.vub_is_path`).
+- The lepton 23 share `π/42` has two E8 readings, `2(ν + σ) = 42` (`PMNSGeometry.capacityBasin`)
+  and `T − 1 = 42` (period minus one); nothing selects one yet.
 - Derive the atmospheric asymmetry from actual current strengths, not a common wall multiplier (`Theta23Wall.common_wall_cancels`, `wall_only`).
 
 ## 3. Phases
@@ -50,7 +60,12 @@ colour line's partner, the hadron's other closing record.
 - Derive a CP flux and its orientation (with KA's orientation transport and factor-order law, `FixedWalk.same_order_masses_can_differ`: reversing each arrow can change spectra, reversing a whole word cannot); squared-entry costs tie conjugate branches (`ReferenceFlavour.conjugate_cost_tie`, `LinkFlux.flux_cyclic`).
 - The CKM phase `δ = arctan(σ/χ)` (`CKM`) and the PMNS sum-rule phase (`ReferenceFlavour`) are
   separate readings; the native event has one phase, the cycle phase `Φ` (`EventTransfer`). Derive
-  both from `Φ`.
+  both from `Φ`. Cheap tests (2026-12-08): `fc_corner` is the standard `|V_td|` law with `Φ = δ`,
+  so the CKM `δ` is the quark cycle phase at leading order. `δ = arctan(5/2) = 68.20°` gives the
+  triangle angle `α = 89.54°`; a right triangle (`α = 90°`) would give `δ = 67.73°`. The γ data
+  (±3°) do not separate them. No CKM entry equality (all 36 pairs, `δ ∈ [0, π]`) plays the role of
+  the PMNS sum rule `|U_μ2| = |U_τ2|`: none has a solution with the PM angles. So the quark phase
+  needs its own constraint.
 
 ## 4. The native event and its frames
 
@@ -83,13 +98,19 @@ colour line's partner, the hadron's other closing record.
 
 ## 5. The charged current as a record transition
 
+- With the readout rule, the Map of a generation-changing current is `|V|² = G²` for quarks and
+  `|U|² = G` for leptons, where `G` is the path conductance. The record overlap `K` below has to
+  reproduce that.
+
 - **The charged current is a transition between records; its Map is the open piece.** A decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; the muon is `MuonDecay.muonChannel`, whose rate is the full width) and the handoff weight is a channel's share of the total rate (`MuonTransition.handoffWeight`). A same-generation lepton current has Map `1` (lepton universality; `TauLeptonic` tests it). A generation-changing current needs its Map: the overlap of source and target records, PM-4's mismatch `K` (`2_ie_dynamics.tex`: `D = c K f`), under one of PM-4's three transfer types (`PersistenceMechanics.InformationTransfer.TransferMode`: boundary leak, capacity promotion, coordinate jump; |Vus|, |Vcb|, |Vub|). The records are in place (FC `RowRecord`); the quark records wait on FC's colour rows (ratios at one scale).
 - Justify reference-cost invariance and uniqueness on the actual clock/reference background, plus the physical PMNS row/column map (the family order is now supplied by PMFermionConstants `MassHop.ladder_order`: index 1 first, 0 second, 2 third; check the mu-tau balance of indices 0 and 2 against it) (`ReferenceFlavour.reference_omitted_pair_balance`; `ExchangeConventions.reference_not_raw_clock_orbit`).
 - Derive a positive required transfer workload and identify the operational price with the native action; balance alone does not fix the amount (`TransferWorkLaw.zero_weight_minimum`, `policyOf_balanced`).
 
 ## 6. Outlets and comparison forms
 
-- Identify the reactor and dressing outlets as one physical channel count, then derive their readout (`PMNSGeometry.reactor_role_form`, `DressingChannels.dilation_three`).
+- The reactor and the dressing share one outlet law (`PMNSGeometry.reactor_event_outlets`, from
+  `DressingEvent.event_law_spatial`). The shared premise: a transfer out of the three-generation
+  block is a registered event. Derive it once (it is also the VEV's, `PMConstants.VevEvent`).
 - Derive the common outlet scalar on the admitted quark channels and its muon calibration (`DressingInheritance.calibrated_contact_deficit`); the spectral/chiral scales come from the selected PMAction generator.
 - Identify which comparison formulas equal native outputs before treating CKM, Wolfenstein or PMNS rows as physical predictions (`FlavourInvariants`, `Values`).
 

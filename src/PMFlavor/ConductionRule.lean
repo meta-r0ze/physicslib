@@ -2,6 +2,7 @@ import PMFlavor.HalfTurnAperture
 import PMFlavor.TransferGraph
 import PMFlavor.CKM
 import PMFlavor.PMNS
+import PMFlavor.VubSeriesPath
 
 /-!
 # One rule for the in-cycle transfer in both sectors
@@ -26,6 +27,16 @@ gave the earlier solar form `sin(π/10) = 1/(2φ) = 0.3090`) is retired: on the 
 (`E8PConstants.CandidateTests.quark_share_fits`, `rotation_excluded`). One rule for both sectors
 then fixes `sin²θ₁₂ = π/10 = 0.3142` (JUNO first data `0.3092 ± 0.0087`, `+0.6σ`).
 
+**One readout for both sectors (`readout`).** Every mixing input that is a path conductance `G` is
+read the same way within a sector: a colour (off-axis) transfer has amplitude `G`, a lepton-axis
+transfer has probability `G`, so amplitude `√G`. The rule fixes four entries from their paths:
+`readout_quark_12` (in-cycle share, `π/14`), `readout_lepton_12` (`π/10`), `readout_quark_13` (two
+node legs and the boundary in series, `VubSeriesPath`), `readout_lepton_13` (three one-leg channels in
+parallel, `3α`). The split does not follow the node's leg count: the quark 13 path has two legs and
+the lepton 13 path one, yet both read `G` directly. Open: derive the readout from the axis (a
+lepton-axis state passes through the reference's conductor, Landauer; a colour state is coupled to
+its partner by a link admittance, `KronSeries`).
+
 Premises: Closure's equal share and PM-4's interface-limited conduction across the unit boundary
 (`HalfTurnAperture`, both cited readings; `in_cycle_share`). Open: that the quark/lepton
 amplitude-versus-probability split of the node crossings applies to the in-cycle transfer. The
@@ -48,5 +59,32 @@ theorem quark_rule : share 14 = CKM.s12 := by
 /-- **Lepton rule: the share is the mixing probability, `sin²θ₁₂ = π/10`.** -/
 theorem lepton_rule : share 10 = PMNS.sineSquared 0 := by
   unfold share; norm_num [PMNS.sineSquared]
+
+/-- **The sector readout.** A path conductance `G` as a mixing amplitude: `G` itself for a colour
+(off-axis) transfer, `√G` for a lepton-axis transfer (whose probability is `G`). -/
+noncomputable def readout (onAxis : Bool) (G : ℝ) : ℝ := if onAxis then Real.sqrt G else G
+
+theorem readout_quark_12 : readout false (share 14) = CKM.s12 := by
+  simp [readout, quark_rule]
+
+theorem readout_lepton_12 : readout true (share 10) = PMNS.sine 0 := by
+  simp only [readout, ↓reduceIte]
+  rw [lepton_rule]; rfl
+
+theorem readout_quark_13 :
+    readout false (VubSeriesPath.seriesAdmittance
+      [PMSubstrate.geometricIndex, PMSubstrate.geometricIndex, Real.pi]) = CKM.s13 := by
+  simp only [readout, Bool.false_eq_true, ↓reduceIte]
+  exact VubSeriesPath.vub_is_path
+
+/-- Three one-leg channels in parallel, each of admittance `α = 1/Z`. -/
+theorem parallel_three :
+    (∑ _i : Fin 3, 1 / PMSubstrate.geometricIndex) = PMNS.sineSquared 2 := by
+  simp [PMNS.sineSquared, div_eq_mul_inv]
+
+theorem readout_lepton_13 :
+    readout true (∑ _i : Fin 3, 1 / PMSubstrate.geometricIndex) = PMNS.sine 2 := by
+  simp only [readout, ↓reduceIte]
+  rw [parallel_three]; rfl
 
 end PMFlavor.ConductionRule

@@ -1,6 +1,7 @@
 import PMFlavor.PMNS
 import PMFlavor.FlavourInvariants
 import PMAction.ChiralityConvention
+import PMFlavor.DressingEvent
 
 /-! **PMNS geometry as chamber/capacity statements.**
 
@@ -27,8 +28,10 @@ labels, and the mixing probability is read as a conductance (Landauer). A transf
 into those channels in parallel (admittances add, `PMSubstrate.ProtocolToll`) then has probability
 `(D − 1)/Z_geo`. A lepton-axis state is the node passage itself (`NodeElimination`, Landauer), so its
 path has no boundary to cross, unlike the quark path of `VubSeriesPath`, which enters and leaves the
-node. The outlet count is the dressing's (`DressingChannels`: three spatial axes); deriving both from
-one count is open (PMFlavor TODO). The comparison with data is in e8p (`E8PConstants.FlavourPulls.reactor_pull`).
+node. The outlet count is the dressing's, from the same event law (`reactor_event_outlets`): the
+reactor transfer leaves the block through the node, a registered transfer, so as for the dressing
+(`DressingEvent.event_law_spatial`) the time axis carries none of it and the three spatial axes
+share it equally. The one premise for both outlets is that a transfer out of the block is an event. The comparison with data is in e8p (`E8PConstants.FlavourPulls.reactor_pull`).
 -/
 
 noncomputable section
@@ -108,5 +111,23 @@ def selectedCPBranch : CPBranch :=
 theorem selectedCPBranch_eq : selectedCPBranch = .negativeSin := by
   simp only [selectedCPBranch,
     PMAction.ChiralityConvention.Orientation.referenceOrientation]
+
+/-- **The reactor outlets are the dressing's.** With the event law of the dressing (no weight on the
+time axis, the spatial axes equivalent; `DressingEvent.event_law_spatial`), each spatial outlet takes
+`1/3` of the transfer; with each outlet passing the node admittance `α` in parallel the reactor
+probability is `(D − 1) α`. -/
+theorem reactor_event_outlets (w f : Fin 4 → ℝ) (hf0 : f 0 = 0) (hZ : 0 < ∑ j, w j * f j)
+    (h12 : w 1 * f 1 = w 2 * f 2) (h13 : w 1 * f 1 = w 3 * f 3) :
+    (Finset.univ.filter fun i : Fin 4 => w i * f i / (∑ j, w j * f j) ≠ 0).card =
+        PMSubstrate.E8Values.D - 1 ∧
+      PMNS.sineSquared 2 = ((PMSubstrate.E8Values.D : ℝ) - 1) * (1 / PMSubstrate.geometricIndex) := by
+  obtain ⟨h0, h1, h2, h3⟩ := DressingEvent.event_law_spatial w f hf0 hZ h12 h13
+  refine ⟨?_, ?_⟩
+  · have : (Finset.univ.filter fun i : Fin 4 => w i * f i / (∑ j, w j * f j) ≠ 0) =
+        {1, 2, 3} := by
+      ext i; fin_cases i <;> simp [h0, h1, h2, h3]
+    rw [this, PMSubstrate.E8Values.D_eq]; decide
+  · rw [PMSubstrate.E8Values.D_eq]
+    norm_num [PMNS.sineSquared, div_eq_mul_inv]
 
 end PMFlavor.PMNSGeometry
