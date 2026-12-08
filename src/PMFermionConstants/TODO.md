@@ -20,11 +20,23 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   * once per closing time orientation: d = 2D, u + d = 3D = 12, excluded by ms/mud (28.50 against
     27.23(10)), although ms/md 21.4 alone is only +3 sigma.
   Hint from data, not a mechanism: u + d = 4 pi = 12.566 gives ms/mud = 27.220, and with u = D,
-  d = 4 pi - D: mu/md = 0.467, ms/md = 19.97 (19.89(48)), Q = 22.6 (eta -> 3 pi: 22.3(8)). The library's 4 pi is `2 pi chi`, the total curvature of the owned sphere
-  (`CorrectionsII.GaussBonnet`; the lepton holonomy `-pi chi` is its spin-half half). A single
-  colour record owns no boundary, so if this is the reading it belongs to the light pair or its
-  composite (nucleon and pion own boundaries), not to one record. Also look at a turn 2 pi per
-  closing time orientation (`PMAction.Execution.RestProtocol`, `ModeRecord`). Do not write it until derived. PMFlavor's texture route gives
+  d = 4 pi - D: mu/md = 0.467, ms/md = 19.97 (19.89(48)), Q = 22.6 (eta -> 3 pi: 22.3(8)). The library's 4 pi is `2 pi chi`, the total curvature of an owned sphere (`CorrectionsII.GaussBonnet`);
+  one spin-half degree-one cover of it carries `pi chi` (`CorrectionsII.boundary_phase`,
+  `spherical_phase`), the size of the lepton holonomy term. Review (2026-12-07) of the three open
+  points:
+  * Ownership: a lone colour record owns no boundary (EP `ColourConfinement.coloured_support_unbounded`);
+    its composites do (Hadrons `NucleonInterface.no_flux_admissible`, `ColourSinglet`). If each light
+    record covers the composite's sphere once, each carries `pi chi`: the pair `2 pi chi`.
+  * Sign: open. The holonomy is only ever a lag subtracted (`row_mu`; PM-5 `6_protocol_ledger.tex`,
+    the muon "minus ... the double-cover spin phase lag (2 pi)"; tau has none). A holonomy that adds to
+    a provision has no precedent in the library or the papers.
+  * Split: symmetric `pi chi` each gives mu/md = 1, excluded, so the pair splits unevenly. Two lattice
+    readings: u = D (template cone) gives mu/md = 1/(pi - 1) = 0.467; 1 : 2 by closing time
+    orientations (`rest_on_time_steps`) gives 0.5 (BMW 0.8 sigma, FLAG 1.5 sigma). The mu/md data
+    cannot separate them; only u + d is sharp. PM-3 `5_appendix_hypercharge.tex` types u_R as
+    manifold (`D`) and d_R and e_R as reflection (`chi`), which matches u = D and a d built on the
+    boundary (2 pi chi - D = chi (2 pi - chi), since D = chi^2 here). If adopted, the pair reading
+    replaces `row_u` (one mass definition). Do not write it until derived. PMFlavor's texture route gives
   d = 8.91 (`PMFlavor.Values.msOverMd_bounds`, conditional on `DownSectorCarriesCabibbo`).
   e8p: add `ms_over_mu` once a sourced FLAG reference is in `Experimental`.
 - **t row.** Read on shell (`TopReading`; width bound Decay `TopWidth.top_width_bound`). At budget
