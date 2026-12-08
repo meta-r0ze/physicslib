@@ -67,6 +67,26 @@ theorem integrated_first_order (r : ℝ) :
   · ring
   all_goals apply Continuous.intervalIntegrable; unfold F0; fun_prop
 
+/-- **The truncation is second order and small** (bridge task B5): for `0 ≤ z ≤ 1/2` the squared
+propagator beyond its first order lies in `[0, 12 z²]`. With `z = q²/M_W² ≤ m²/M_W²` and the tree
+spectrum normalized (`F0_integral`, `F0 ≥ 0`), the integrated remainder of the rate factor is at most
+`12 (m/M_W)⁴`: about `3.5e-11` for the muon, far inside the lifetime enclosure. -/
+theorem remainder_bounds (z : ℝ) (h0 : 0 ≤ z) (h1 : z ≤ 1 / 2) :
+    0 ≤ (1 / (1 - z)) ^ 2 - (1 + 2 * z) ∧ (1 / (1 - z)) ^ 2 - (1 + 2 * z) ≤ 12 * z ^ 2 := by
+  have hz : z ≠ 1 := by intro h; linarith
+  rw [squared_remainder z hz]
+  have hd : 0 < (1 - z) ^ 2 := by positivity
+  have hd4 : 1 / 4 ≤ (1 - z) ^ 2 := by
+    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 - z - 1 / 2) (by linarith : (0:ℝ) ≤ 1 - z + 1 / 2)]
+  have hn : 0 ≤ z ^ 2 * (3 - 2 * z) := mul_nonneg (sq_nonneg z) (by linarith)
+  constructor
+  · have := div_nonneg hn hd.le
+    linarith
+  · have hle : z ^ 2 * (3 - 2 * z) / (1 - z) ^ 2 ≤ 12 * z ^ 2 := by
+      rw [div_le_iff₀ hd]
+      nlinarith [mul_le_mul_of_nonneg_left hd4 (sq_nonneg z), mul_nonneg h0 (sq_nonneg z)]
+    linarith
+
 /-- Canonical first-order scalar-propagator factor for mass m and squared mediator mass. -/
 def firstOrder (m W2 : ℝ) : ℝ := 1 + (3/5)*m^2/W2
 

@@ -15,7 +15,7 @@ or the factor is dropped. The `model` premises form the decay work list (`workLi
 | parent and daughter masses | Capacity (rows) | `PMFermionConstants.Values` |
 | survival law and rate | all pillars (cost ledger) | tick survival derived (`DecayLaw`); channel family named |
 | contact amplitude | Capacity (the spin sum is folded into the phase-space integral) | spin sum derived; external states named |
-| phase-space measure and flux | Capacity | measure from the Lebesgue integral; substrate state count open; flux supplied |
+| phase-space measure and flux | Capacity | measure from the Lebesgue integral; state count from the torus (`PMAction.StateCounting`); flux and `1/(2E)` are the records' normalization (`RecordNormalization`) |
 | massive daughter phase `f(r)` | Capacity | derived (`MassiveWidth`) |
 | threshold | Margin | nearest cheaper final derived; record threshold derived for the electron (`ElectronThreshold`) |
 | charged-current only | Governor | named premise (`SectorStability.ChargedCurrentOnly`) |
@@ -57,15 +57,17 @@ def premisesOf : Factor → List Premise
       "PMElementaryParticlesDecay.SpinorRateBridge (bilinear spin sum); MuonRate.rest_frame"⟩,
     ⟨"on-shell external states: the products are mode records, on their ray every tick", upstream,
       "ExternalStates.mode_record_on_ray, persistent_on_shell; MuonTransition (products are MovingRecord.lightRecord)"⟩,
-    ⟨"complete spinor kernel bases bound to the decay execution", model,
-      "PMElementaryParticlesDecay.SpinorRateBridge hypotheses"⟩]
+    ⟨"the external spinors are the native wall eigenmodes", upstream,
+      "PMAction.NativeExternal.kernel_iff_eigen (ker(p-slash - m) = the wall block's p0 eigenmodes), wall_block, native_current"⟩,
+    ⟨"an orthonormal basis of a finite-dimensional eigenspace exists", mathematics,
+      "standard linear algebra; AmplitudeTrace.Basis; the spin sum does not depend on the basis (SpinorCompleteness.completeness)"⟩]
  | .measure =>
    [⟨"daughter measure d^3p/((2 pi)^3 2E) from the R^3 Lebesgue integral", upstream,
       "PMElementaryParticlesDecay.ElectronMeasure.width_from_lebesgue; PolarMeasure; PairShell.shell_integral"⟩,
     ⟨"pair average transported to every timelike q", upstream, "PMElementaryParticlesDecay.PairTransport.timelike_pair"⟩,
-    ⟨"the Lorentz-invariant measure counts substrate final states", model,
-      "PMElementaryParticlesDecay.WeakMatching; ContinuumPair (density from a substrate state count open)"⟩,
-    ⟨"flux 1/(2m) (definition of a rate)", model, "PMElementaryParticlesDecay.MassiveDaughterSpectrum (supplied)"⟩]
+    ⟨"the Lorentz-invariant measure counts substrate final states", upstream,
+      "PMAction.StateCounting.boxDensity_tendsto (d^3p/(2pi)^3 from torus modes); RecordNormalization.rate_in_records (the 1/(2E))"⟩,
+    ⟨"flux 1/(2m)", upstream, "RecordNormalization.rate_in_records (undoes the parent's 2E spinor normalization)"⟩]
  | .massivePhase =>
    [⟨"f(r) = 1 - 8r + 8r^3 - r^4 - 12 r^2 log r", upstream, "PMElementaryParticlesDecay.MassiveWidth.closed_width, phase"⟩]
  | .threshold =>
@@ -101,6 +103,8 @@ def premisesOf : Factor → List Premise
  | .wPropagator =>
    [⟨"massless scalar propagator coefficient = 3/5", upstream,
       "WPropagator.recoil_exchange, momentum_transfer, coefficient, integrated_first_order; MuonAmplitude.amplitude_matches and the existing contact measure"⟩,
+    ⟨"truncation of the squared propagator: second order, at most 12 (m/M_W)^4", upstream,
+      "WPropagator.remainder_bounds (pointwise; integrated with F0 >= 0, int F0 = 1)"⟩,
     ⟨"use the first-order massless scalar propagator factor with the massive-daughter width", model,
       "MuonDecay.wFactor; WPropagator.squared_remainder is exact, but no integrated higher-order/longitudinal/massive-daughter error bound is supplied; E8 M_W: ElectroweakBounds.w_squared_bounds"⟩]
  | .tauHadronic =>
