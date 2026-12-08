@@ -55,8 +55,10 @@ def premisesOf : Factor → List Premise
  | .amplitude =>
    [⟨"spin-averaged contact amplitude 64 G^2 (p.kbar)(p_e.k)", upstream,
       "PMElementaryParticlesDecay.SpinorRateBridge (bilinear spin sum); MuonRate.rest_frame"⟩,
-    ⟨"on-shell external states and complete kernel bases bound to the decay execution", model,
-      "PMElementaryParticlesDecay.SpinorRateBridge hypotheses; ExternalStates (EP TODO)"⟩]
+    ⟨"on-shell external states: the products are mode records, on their ray every tick", upstream,
+      "ExternalStates.mode_record_on_ray, persistent_on_shell; MuonTransition (products are MovingRecord.lightRecord)"⟩,
+    ⟨"complete spinor kernel bases bound to the decay execution", model,
+      "PMElementaryParticlesDecay.SpinorRateBridge hypotheses"⟩]
  | .measure =>
    [⟨"daughter measure d^3p/((2 pi)^3 2E) from the R^3 Lebesgue integral", upstream,
       "PMElementaryParticlesDecay.ElectronMeasure.width_from_lebesgue; PolarMeasure; PairShell.shell_integral"⟩,

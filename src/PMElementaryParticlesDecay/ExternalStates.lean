@@ -1,4 +1,5 @@
 import PMConstants.OnShell
+import PMAction.Execution.ModeRecord
 
 /-!
 # External states are on-shell mass eigenstates, from persistence
@@ -16,9 +17,12 @@ support (`PMAction.RayPersistence.persistent_single_frequency`, the beats argume
   superpositions of `+E` and `−E` beat. A persisting external particle has one sign of energy and
   one mass.
 
-Still inputs: which sign is called the particle (positive energy is a convention once the sign is
-single), and the identification of the external particle with a persisting state of the
-substrate.
+The identification of the external particle with a persisting state is the decay's own: its
+products are mode records (Decay `MuonTransition`: each product is `MovingRecord.lightRecord`, a
+`PMAction.Execution.ModeRecord` instance), and a mode record stays on its ray at every tick
+(`mode_record_on_ray`), so `persistent_on_shell` applies to it. Still input: which sign is called the
+particle (positive energy is a convention once the sign is single), and the complete spinor kernel
+bases of the amplitude (`SpinorRateBridge`).
 
 ### Charged density and wall leakage
 
@@ -88,5 +92,14 @@ theorem branches_do_not_persist (E1 E2 : ℝ) (c1 c2 : ℂ) (h1 : c1 ≠ 0) (h2 
       c2 * exp (-((E2 * t : ℝ) : ℂ) * I) = k * c2 := by
   rw [PMAction.RayPersistence.beats c1 c2 E1 E2 hne]
   tauto
+
+/-- **A mode record stays on its ray at every tick**: the decay products, which are mode records,
+are persisting states in the sense of `persistent_on_shell`. -/
+theorem mode_record_on_ray {ι : Type} [Fintype ι] [DecidableEq ι] (H : Matrix ι ι ℂ) (v : ι → ℂ)
+    (E τ : ℝ) (hv : H *ᵥ v = (E : ℂ) • v) (t : ℕ) :
+    Submodule.span ℂ {((PMAction.Execution.ModeRecord.modeTick H τ)^[t] (0, v)).2} =
+      Submodule.span ℂ {v} := by
+  rw [PMAction.Execution.ModeRecord.modeTick_iterate H v E τ hv t]
+  exact Submodule.span_singleton_smul_eq (Complex.exp_ne_zero _).isUnit v
 
 end PMElementaryParticlesDecay.ExternalStates
