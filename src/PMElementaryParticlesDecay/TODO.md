@@ -35,7 +35,7 @@ Each decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; t
   record).
 - **Catalogue states to records** for the rows beyond the leptons (FC `RowRecord`).
 - **External states.** Bind external states to admitted decay executions (`ExternalStates`). A
-  generation-changing current needs its Map (PMFlavor).
+  generation-changing current's Map is `G ^ n` (PMHadrons `EventPassages`; PMFlavor `ConductionRule.readout`).
 - **Nearest cheaper final** (`SectorStability.NearestGap`): a least gap for the mu and tau records.
 - **Charged-current-only rule and neutrino thresholds.** Q/B/L alone allow the radiative final
   (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`); consume PMFlavor's
