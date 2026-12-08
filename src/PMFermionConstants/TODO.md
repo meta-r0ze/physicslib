@@ -20,10 +20,11 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   * once per closing time orientation: d = 2D, u + d = 3D = 12, excluded by ms/mud (28.50 against
     27.23(10)), although ms/md 21.4 alone is only +3 sigma.
   Hint from data, not a mechanism: u + d = 4 pi = 12.566 gives ms/mud = 27.220, and with u = D,
-  d = 4 pi - D: mu/md = 0.467, ms/md = 19.97 (19.89(48)), Q = 22.6 (eta -> 3 pi: 22.3(8)). Look for
-  an E8 reason for a full phase turn per light record (a turn 2 pi per closing time orientation;
-  the principal phase per tick, `PMAction.AlignedRestPhase.line_phase_bound`; the rest phase,
-  `PMAction.Execution.RestProtocol`). Do not write it until derived. PMFlavor's texture route gives
+  d = 4 pi - D: mu/md = 0.467, ms/md = 19.97 (19.89(48)), Q = 22.6 (eta -> 3 pi: 22.3(8)). The library's 4 pi is `2 pi chi`, the total curvature of the owned sphere
+  (`CorrectionsII.GaussBonnet`; the lepton holonomy `-pi chi` is its spin-half half). A single
+  colour record owns no boundary, so if this is the reading it belongs to the light pair or its
+  composite (nucleon and pion own boundaries), not to one record. Also look at a turn 2 pi per
+  closing time orientation (`PMAction.Execution.RestProtocol`, `ModeRecord`). Do not write it until derived. PMFlavor's texture route gives
   d = 8.91 (`PMFlavor.Values.msOverMd_bounds`, conditional on `DownSectorCarriesCabibbo`).
   e8p: add `ms_over_mu` once a sourced FLAG reference is in `Experimental`.
 - **t row.** Read on shell (`TopReading`; width bound Decay `TopWidth.top_width_bound`). At budget
