@@ -25,7 +25,8 @@ event. The same principle applies.
 * `per_direction_needs_time`: the per-direction share `(1 − η)/4 = 1/688` is the uniform four-axis
   law, which needs weight `1/4` on the time axis, i.e. the time comparison firing.
 
-Premise: the dressing loss is registered (an event), as the VEV readout is. The comparison with the
+Premise (cited, PM-1 Toll): every transition is one counted event (`PersistenceMechanics.EventCount`);
+the dressing loss is a transition out of the block, so it is an event, as the VEV readout is. The comparison with the
 measured first-row sum is in e8p (`E8PConstants.FlavourPulls.first_row_deficit_test`).
 The library's dressing is now `q² = 515/516` (`CKMDressing.q2`, `Mixing.dressing`, `Values`); the
 earlier `687/688` was the four-axis share.

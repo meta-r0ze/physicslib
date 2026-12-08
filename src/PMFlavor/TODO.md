@@ -36,10 +36,6 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
   nothing selects one; a common wall multiplier cancels, `Theta23Wall.common_wall_cancels`). The quark 23 has no balance (FC's second and third rows are hierarchical).
 - **The 13 leg reading.** `readout_quark_13` reads the series path `[Z, Z, π]` as `G`; derive why the
   other-wall jump has two node legs and one boundary (`TransferAmplitude`, `VubSeriesPath`).
-- **The outlet event premise.** The reactor and the dressing share one outlet law
-  (`PMNSGeometry.reactor_event_outlets`, `DressingEvent.event_law_spatial`): a transfer out of the
-  three-generation block is a registered event. Derive it once (it is also the VEV's,
-  `PMConstants.VevEvent`).
 - **Decay channel Map.** State `PersistenceMechanics.Decay.DecayChannel`'s Map for a
   generation-changing current as `G ^ n` (`EventPassages.event_probability`) and check the muon and
   tau channels (`n = 1`, Map `1` same-generation, `TauLeptonic`).

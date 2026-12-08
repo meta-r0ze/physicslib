@@ -31,7 +31,8 @@ path has no boundary to cross, unlike the quark path of `VubSeriesPath`, which e
 node. The outlet count is the dressing's, from the same event law (`reactor_event_outlets`): the
 reactor transfer leaves the block through the node, a registered transfer, so as for the dressing
 (`DressingEvent.event_law_spatial`) the time axis carries none of it and the three spatial axes
-share it equally. The one premise for both outlets is that a transfer out of the block is an event. The comparison with data is in e8p (`E8PConstants.FlavourPulls.reactor_pull`).
+share it equally. Both rest on Toll's count (PM-1, `PersistenceMechanics.EventCount`): a transfer out of the block
+is a transition, so it is one counted event. The comparison with data is in e8p (`E8PConstants.FlavourPulls.reactor_pull`).
 -/
 
 noncomputable section
