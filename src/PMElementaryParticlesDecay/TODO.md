@@ -30,11 +30,17 @@ Each decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; t
 
 ## Channels and transitions
 
-- **Catalogue states to records** for the rows beyond the leptons (FC `RowRecord`).
+- **Catalogue states to records** for the rows beyond the leptons (FC `RowRecord`). The quarks are
+  records only inside composites (PMHadrons `EventPassages`); the t is read on its own (FC
+  `TopReserve`, `TopReading`).
 - **External states.** On shell is done (`ExternalStates.mode_record_on_ray`: the products are mode
   records). Open: the complete spinor kernel bases of the amplitude (`SpinorRateBridge`). A
   generation-changing current's Map is `G ^ n` (PMHadrons `EventPassages`; PMFlavor `ConductionRule.readout`).
 - **Nearest cheaper final** (`SectorStability.NearestGap`): a least gap for the mu and tau records.
+  Blocked on the neutrino energies: `ElectronThreshold.catalogueEnergy` leaves unread entries
+  (neutrinos) at any nonnegative energy, and there is no E8 neutrino mass row (FC `MassHop`). With
+  massless neutrinos the label-level least gap is a many-electron final (mu: `m_mu - 205 m_e`), a
+  label artifact; the physical nearest final is the charged-current three-body.
 - **Charged-current-only rule and neutrino thresholds.** Q/B/L alone allow the radiative final
   (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`); consume PMFlavor's
   radiative suppression result.
