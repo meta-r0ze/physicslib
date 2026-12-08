@@ -36,6 +36,14 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
   nothing selects one; a common wall multiplier cancels, `Theta23Wall.common_wall_cancels`). The quark 23 has no balance (FC's second and third rows are hierarchical).
 - **The 13 leg reading.** `readout_quark_13` reads the series path `[Z, Z, π]` as `G`; derive why the
   other-wall jump has two node legs and one boundary (`TransferAmplitude`, `VubSeriesPath`).
+- **Frames** (no longer blocked: the address tie is the wall-name convention, the glue steps are
+  `GenerationCurrent`, the family order is FC `MassHop.ladder_order`). Whether the observed matrix is `J` or `U_uᴴ J U_d`
+  (`ReferenceSelection.invariant_cost_tie`, `NativeMassBasis.diagonalizes_link`); the wire's three
+  coordinates as generation keys (`OtherWallFlipEvent`, `CyclicSeesaw`); the PMNS row/column map
+  (`ReferenceFlavour.reference_omitted_pair_balance`, FC `MassHop.ladder_order`). Tests so far:
+  the frames alone do not give the CKM (|Vub/Vcb| = sqrt(mu/mc) = 0.045 against 0.093); the same
+  wire in both sectors gives |V| near the identity (`tools/wire_tier_check.py`); GST matches
+  `CKM.s12` at a relative phase 85.1 degrees.
 - **Decay channel Map.** State `PersistenceMechanics.Decay.DecayChannel`'s Map for a
   generation-changing current as `G ^ n` (`EventPassages.event_probability`) and check the muon and
   tau channels (`n = 1`, Map `1` same-generation, `TauLeptonic`).
@@ -51,20 +59,13 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
 
 Each item names the KA work it waits on (KA TODO, "What Flavor needs").
 
-- **The phase** (KA: orientation transport and factor order, `FixedWalk.orientation_classes`,
+- **The phase** (KA item 2, the joint reference-sector execution; orientation transport, `FixedWalk.orientation_classes`,
   `same_order_masses_can_differ`). The event has one phase, the cycle holonomy `Φ`; `fc_corner` is
   the standard |Vtd| law with `Φ = δ`. The CKM `δ = arctan(σ/χ)` and the right-triangle reading
   (`α = 90°`, `δ = 67.73°`) both fit (γ 68.2 or 67.7 against 65.9(3.4); sin 2β 0.702; J 3.02e-5).
   No CKM entry equality plays the PMNS sum rule's role. Derive `Φ` and its CP orientation (CP flux,
   `ReferenceFlavour.conjugate_cost_tie`, `LinkFlux.flux_cyclic`); then the PMNS sum-rule phase
   from the same `Φ`.
-- **Frames** (KA: key-to-family map). Whether the observed matrix is `J` or `U_uᴴ J U_d`
-  (`ReferenceSelection.invariant_cost_tie`, `NativeMassBasis.diagonalizes_link`); the wire's three
-  coordinates as generation keys (`OtherWallFlipEvent`, `CyclicSeesaw`); the PMNS row/column map
-  (`ReferenceFlavour.reference_omitted_pair_balance`, FC `MassHop.ladder_order`). Tests so far:
-  the frames alone do not give the CKM (|Vub/Vcb| = sqrt(mu/mc) = 0.045 against 0.093); the same
-  wire in both sectors gives |V| near the identity (`tools/wire_tier_check.py`); GST matches
-  `CKM.s12` at a relative phase 85.1 degrees.
 - **The current's Map as a record overlap** (KA: the Map pillar, colour evolution). PM-4's mismatch
   `K` (`D = c K f`) must equal `G ^ n`; the records are FC `RowRecord`.
 - **Admission and completion** (KA: sector admission, receiver contract). Admit the current between

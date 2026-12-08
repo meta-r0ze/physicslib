@@ -9,17 +9,34 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    inside one event is done from Toll's count alone (`PersistenceMechanics.RouteCount`, PMFlavor
    `EventTransfer.counted_event_corner`: a backward change is a conjugate event, so one event has
    only forward routes, `w = 0`). Left: the instrument itself (below).
-2. **`SubstrateSchedule` factor order.** Whatever item 1 leaves of the order inside one event and
-   the cycle phase's orientation (`FactorRepair` already orders a repair as colour then weak).
-3. **Address intertwiner.** The glue steps that change the generation: the charged-current event
-   itself, and its frame (which basis the current acts in).
-4. **Map: colour evolution.** The current's Map (`G ^ n`) as a record overlap; the pillar subset a
-   promotion pays (|Vcb|).
-5. **Toll: per-leg price.** The price per node leg before `α` is used per leg (Flavor's 13 path:
-   two legs and a boundary).
-6. **Survival: isolated colour.** EP confinement; feeds Hadrons, not Flavor.
-7. **Node machine** (workload and width, receiver contract, register ownership, typed-sector decay
+2. **The cycle phase (`SubstrateSchedule`).** Item 1 settled the order inside one event; what is
+   left for Flavor is the phase `Φ` of the label cycle and its CP orientation. Zoom-out
+   (2026-12-08): the three amplitudes are path conductances, real and positive, so `Φ` cannot come
+   from them; it has to come from the carriers' own phases on the cycle (one vector change, two
+   spinor changes through the node). Under forward composition a right unitarity triangle is
+   `cos Φ = κ₁/(κ₀κ₂)`, i.e. `|Vub|² + |Vtd|² = |Vus Vcb|²` (the two corners split the two-step
+   amplitude as cos and sin; `δ = 67.73°`); the supplied `arctan(σ/χ)` gives `α = 89.54°`. The data
+   (±3°) do not choose, and the PMNS triangle has no right angle (all 18 angles checked), so it is
+   not a cross-sector rule. Blocked on the object `SubstrateSchedule` names as missing: one admitted
+   joint execution of reference and sector on the fixed refresh. The orientation (sign) follows
+   the wall the current acts on (PMFlavor `GenerationCurrent`).
+3. **Map: colour evolution.** The current's Map (`G ^ n`) as a record overlap; the pillar subset a
+   promotion pays (|Vcb| reads the capacity and map pillars).
+4. **Toll: per-leg price, primitive registration.** The per-leg price is `α` (a through event of
+   probability `α`, `HandoffAdmittance.handoff_from_conductance`, entering the expected count as
+   itself, `PersistenceMechanics.EventCount`). How legs combine is selected by Flavor's data: the
+   two-leg path is the series (Kron) admittance `1/(2Z + π)` (PMFlavor `readout_quark_13`, -1.1
+   sigma), not `2α` or `α²` (`SectorToll` docs). Open: the primitive-to-tick registration (which
+   primitives are registered transitions; `RouteCount` covers routes once that is fixed).
+5. **Survival: isolated colour.** EP confinement; feeds Hadrons, not Flavor.
+6. **Node machine** (workload and width, receiver contract, register ownership, typed-sector decay
    contract): last; each needs 1 to 4.
+
+Resolved in this review: the address intertwiner's tie (readouts 2 and 3) is the wall-name exchange
+(`GenerationIndex` docs), fixed by naming the reference background's wall (PMFlavor
+`TransferGraph.refWall`); the glue steps that change the generation are PMFlavor
+`GenerationCurrent` (one single-wall carrier plus one glue move, a directed cycle per wall); the
+family order is FC `MassHop.ladder_order`.
 
 ## What Flavor needs (2026-12-08)
 
@@ -29,8 +46,7 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 
 | Flavor item | KA item (below) | What Flavor already knows |
 |---|---|---|
-| The phase `Φ` and CP orientation | `SubstrateSchedule` (factor order), orientation classes (`FixedWalk`) | One phase, the cycle holonomy; `Φ = δ` at leading order; `δ = 68.2°` (or the right-triangle `67.7°`) fits |
-| Frames, PMNS row/column map | Address intertwiner (key-to-family) | Frames alone do not give the CKM; identity wire in both sectors gives \|V\| near 1 |
+| The phase `Φ` and CP orientation | item 2 | One phase, the cycle holonomy; `Φ = δ` at leading order; `δ = 68.2°` (or the right-triangle `67.7°`) fits |
 | The current's Map (record overlap `K`) | Map pillar (colour evolution) | Map is `G ^ n` (`EventPassages`); \|Vcb\| reads the capacity and map pillars (`(π + χ)/(Z − Dπ)` is `Z_p(1)/Z_p(T − D)`), so each transfer type may pay a subset of the six pillars |
 | Admission and completion | Receiver contract, Register ownership | Completion is unitary; forward composition is one |
 | Transfer workload | Workload and width | Balance alone fixes no amount |
@@ -42,11 +58,6 @@ species (`record_labels`); the record at rest sits on `TypedModes`' `Sites` with
 internal label (`rest_record_labels`), has a conserved spin with `S_z = +1/2` (`rest_spin`), and
 every right species in every generation is such a labelled record (`catalogue_records`). Open below.
 
-- **Address intertwiner** and its conservation contract
-  (`GenerationIndex.no_unique_root_survivor`, `no_full_survivor`). Every on-site operator keeps the
-  generation (`RecordLabels.onSites_keeps_generation`; the single wall crossing is decided: it is the
-  mass coupling and reverses orientation, not a transport). Open: the glue steps that change it,
-  which are PMFlavor's Map.
 - **`SubstrateSchedule` execution map.** The primitive tick/slot and root-factor map (the tick's
   duration is derived, `PMSubstrate.ClockScale.recordTick`; sector rates stay in FC). This is the
   factor order (scorecard): Flavor needs the order of the changes inside one event, and the data
