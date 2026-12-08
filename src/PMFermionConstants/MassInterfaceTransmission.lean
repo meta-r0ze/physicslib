@@ -8,8 +8,7 @@ import PMAction.RestorationResponse
 
 `amplitude`, `amplitude_sq`, `amplitude_bounds`: the power-normalized transmission amplitude of the
 Rule 3 ledger (`Pr^2 + PT = P`). `CouplingReadout`, `coupling_from_response`: the coupling `y` is
-that amplitude. `ZeroReserveIdentification`, `zero_reserve_unit`, `zero_reserve_readout`: a zero
-reserve gives `y = 1` (a t-row `model` premise). `admissible_coupling`, `coupling_bounds`: `0 < y <= 1`.
+that amplitude. `admissible_coupling`, `coupling_bounds`: `0 < y <= 1`.
 -/
 noncomputable section
 namespace PMFermionConstants.MassInterface
@@ -71,21 +70,6 @@ theorem coupling_bounds {y s l : ℝ} (hs : 0<s) (hl : 0<l) (hy : CouplingReadou
  change y=amplitude s l at hy
  rw [hy]
  exact ⟨(amplitude_bounds hs hl).1,(amplitude_bounds hs hl).2,amplitude_one_iff hs hl⟩
-
-theorem zero_reserve_unit {P y s l : ℝ} (hP : 0<P) (hs : 0<s) (hl : 0<l)
- (hy : CouplingReadout y s l) (had : Admissible P 0 s l) : s=l ∧ y=1 := by
- have hm := zero_reserve_matched hP hs hl had
- exact ⟨hm.symm,(coupling_bounds hs hl hy).2.2.2 hm.symm⟩
-
-/-- Named physical premise: no resource is reserved for reflected load. -/
-def ZeroReserveIdentification (reserve : ℝ) : Prop := reserve=0
-
-theorem zero_reserve_readout {P reserve y s l : ℝ} (hP : 0<P) (hs : 0<s) (hl : 0<l)
- (hy : CouplingReadout y s l) (hz : ZeroReserveIdentification reserve)
- (had : Admissible P reserve s l) : s=l ∧ y=1 := by
- change reserve=0 at hz
- rw [hz] at had
- exact zero_reserve_unit hP hs hl hy had
 
 theorem admissible_coupling {P B y s l : ℝ} (hP : 0<P) (hs : 0<s) (hl : 0<l)
  (hy : CouplingReadout y s l) : Admissible P B s l ↔ Real.sqrt (1-B/P)≤y := by

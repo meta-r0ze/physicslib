@@ -71,8 +71,8 @@ def entry : Kind → Entry
    ["reference-cell/grid/measure/word admission; finite retention is a weight, not exactly one"],.namedPremise⟩
  | .budget => ⟨.fixed .C,.capacity,fun _ => LinkBudget.linkBudget,
    "LinkBudget.linkBudget (abbrev ElectroweakE8.vevRatio causalCoupling / sqrt 2)",
-   "LeadingSlots.zero_reserve_mass; Corrections.approximate_saturation",
-   ["link/event budget calibration; mass/coupling readout; actual reserve and physical mode"],.namedPremise⟩
+   "TopReserve.top, top_value (t row: budget times 13/sqrt 172)",
+   ["link/event budget calibration; mass/coupling readout"],.namedPremise⟩
  | .perLeg => ⟨.fixed .C,.toll,fun _ => toll 1 causalCoupling,
    "CorrectionsII.toll 1 PMSubstrate.causalCoupling", "MassInterface.per_leg_series; CorrectionsII.toll_formula",
    ["SubstrateLegIdentification; carried load; reflection/return law and event price"],.namedPremise⟩

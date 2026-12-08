@@ -1,4 +1,4 @@
-import PMFermionConstants.Corrections
+import PMFermionConstants.LocalizationFloor
 import PMElementaryParticles.Catalogue
 /-!
 # Subsystem C: the coupling legs

@@ -36,7 +36,7 @@ EXPECTED = {
     "b_res",
     "jarlskog_geo", "cabibbo", "ms_over_md", "ms_over_mud", "mu_over_md",
     "proton_ratio", "neutron_ratio", "muon_ratio",
-    "tau_ratio", "mb_over_ms", "mc_over_ms", "mb_over_mc", "tau_mu_over_e", "tau_e_over_mu_width", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
+    "tau_ratio", "top_ratio", "mb_over_ms", "mc_over_ms", "mb_over_mc", "tau_mu_over_e", "tau_e_over_mu_width", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
     "light_generations",
     "pion_plus_mev", "f_pi_mev", "f_k_mev",
     "neutron_spectral_fraction", "neutron_lifetime_e8",
@@ -162,7 +162,7 @@ def main():
         expected = {r["id"] for r in rows if r["theorem"].split(".")[0] == owner}
         assert ids(owner) == expected
         assert ids(owner, False) == expected
-    assert {"muon_ratio", "tau_ratio"} <= ids("PMFermionConstants")
+    assert {"muon_ratio", "tau_ratio", "top_ratio"} <= ids("PMFermionConstants")
     assert {"muon_lifetime_s", "tau_mu_over_e", "tau_e_over_mu_width"} <= ids("PMElementaryParticlesDecay")
     assert "neutron_lifetime_predicted_s" in ids("PMHadronsDecay")
     assert "light_generations" in ids("PMSubstrate")

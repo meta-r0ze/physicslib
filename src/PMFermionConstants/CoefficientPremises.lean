@@ -107,7 +107,7 @@ def premisesOf : Kind → List Premise
       "no parent supplies the colour frame (UnanchoredColourFrame, upstream above), so the record stores it"⟩,
     ⟨"one reference value occupies one grid cell", upstream,
       "ColourRecord.reference_cell_selected (Economy: maximal payload, as for eta upstream in PMConstants.ReferenceFrames.optimal_172_overhead)"⟩,
-    ⟨"RefreshRetention (exponential survival per refresh)", definition,
+    ⟨"finite retention is a weight (exponential survival per refresh)", definition,
       "DecayLaw.ticks_exact; PM-1 survival law; OccupancyCost unit"⟩]
  | .budget =>
    [⟨"vevRatio", upstream, "PMConstants.ElectroweakE8.vevRatio"⟩,
@@ -119,9 +119,8 @@ def premisesOf : Kind → List Premise
     ⟨"y is the amplitude factor of the coupling", definition, "PM-3-Nested/paper/0_abstract.tex m = y v / sqrt 2 (linear in y)"⟩,
     ⟨"CouplingReadout y = amplitude", upstream,
       "MassInterface.coupling_from_response, from PMAction.RestorationResponse.response_smul"⟩,
-    ⟨"ReserveMarginIdentification (t row only; no canonical row uses it)", model, "LeadingSlots.ReserveMarginIdentification"⟩,
-    ⟨"ZeroReserveIdentification (top row only)", model,
-      "MassInterface.ZeroReserveIdentification; PM-3 Capacity Partitioning: zero reserve is an added saturation condition"⟩]
+    ⟨"t row reserve: the unfired colour-read cells reflect (3/172)", upstream,
+      "TopReserve.top_reflects_three (even load, Toll's events, Rule 3 ledger); TopReading.top_unread"⟩]
  | .perLeg =>
    [⟨"reflection ledger (Rule 3)", definition, "PM-3-Nested/paper/2_nested_persistence.tex; PersistenceMechanics.ImpedanceMatching.ledger"⟩,
     ⟨"bounce series L a/(1-a)", upstream, "MassInterfaceCavity.L_leg_series"⟩,

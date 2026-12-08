@@ -1,5 +1,6 @@
 import PMFermionConstants.ColourRecord
 import PMFermionConstants.TopReading
+import PMFermionConstants.LinkBudget
 
 /-!
 # The t row's reserve: the cells of the colour read that never completes (candidate)
@@ -27,6 +28,10 @@ keeps every load (`PersistenceMechanics.ImpedanceMatching.ledger`: reflection is
 an allocated cell whose event never fires is reflected (`ledger`). A coloured record allocates its
 read tick's spatial cells to the colour read; a read row fires them (`read_row_reflects_none`); the
 t never fires them (`unfired_of_unread`), so it reflects exactly three (`top_reflects_three`).
+
+**The t row** (`top`, `top_value`): the link budget `v/√2` (`LinkBudget.linkBudget`) times the
+transmitted amplitude `√(169/172) = 13/√172` (`MassInterface.coupling_from_response`: `y² = T`).
+About 337728 electron masses, 172.578 GeV.
 
 Premises (cited): Closure's even load, Toll's events, Rule 3's ledger, and the event law for the
 time cell. The decay reading (`2Γ/m`) is ruled out by the substrate's clock (FC TODO).
@@ -109,5 +114,24 @@ theorem top_reflects_three (t : Fin Delta) :
   have hl := ledger (spatialReadCells t) (firedCells false t)
   rw [hr] at hl
   linarith
+
+/-! ## The t row -/
+
+/-- **The t row**, in electron masses: the link budget times `13/√172` (`y² = 169/172`). -/
+noncomputable def top : ℝ := LinkBudget.linkBudget * 13 / Real.sqrt 172
+
+/-- The transmitted amplitude squares to the transmitted share. -/
+theorem top_amplitude_sq : (13 / Real.sqrt 172) ^ 2 = 169 / 172 := by
+  rw [div_pow, Real.sq_sqrt (by norm_num)]; norm_num
+
+theorem top_value : (337725 : ℝ) < top ∧ top < 337731 := by
+  have hb := LinkBudget.link_budget_bounds
+  have hq : 0 < Real.sqrt 172 := by positivity
+  have hl : (13.114877 : ℝ) < Real.sqrt 172 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+  have hu : Real.sqrt 172 < 13.114878 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  unfold top
+  constructor
+  · rw [lt_div_iff₀ hq]; nlinarith [hb.1]
+  · rw [div_lt_iff₀ hq]; nlinarith [hb.2]
 
 end PMFermionConstants.TopReserve

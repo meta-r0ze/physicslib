@@ -11,8 +11,8 @@ import PMConstants.CarrierDirectionRegister
 The four declared tier labels are 0 through 3. The lower held levels 0, 1, 2
 use point, worldline and one-spatial-dimensional cone geometry under the named
 occupation/price premise. Tier 3 is the BUDGET LEVEL (interface saturation),
-not a held-cone count: LeadingSlots.zero_reserve_mass proves M=B from the
-admissible zero-reserve interface and mass readouts. No particle identification
+not a held-cone count: the mass is the budget times the transmitted amplitude
+(PMFermionConstants TopReserve, downstream). No particle identification
 or absence of occupied geometry follows from that composition.
 
 The existing `TierLadder` all-cone predicate is retained as a HYPOTHETICAL

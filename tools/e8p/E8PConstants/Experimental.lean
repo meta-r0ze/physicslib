@@ -163,6 +163,8 @@ def expRefs : Key → List ExpRef
   | .fKMeV => [⟨155.7, 0.3, "flag_2024"⟩]
   | .wRatio => [⟨0.881355, 0.000146, "pdg_2024"⟩]
   | .tauRatio => [⟨3477.36, 0.18, "pdg_2024"⟩]
+  | .topRatio => [⟨337711, 568, "pdg_2024"⟩,
+      ⟨337613, 646, "atlas_cms_combination_2024"⟩]
   | .bOverS => [⟨53.93, 0.12, "fnal_milc_tumqcd_2018"⟩]
   | .cOverS => [⟨11.766, 0.030, "flag_2024"⟩, ⟨11.784, 0.022, "fnal_milc_tumqcd_2018"⟩]
   | .tauMuOverE => [⟨0.9762, 0.0028, "pdg_2024"⟩]

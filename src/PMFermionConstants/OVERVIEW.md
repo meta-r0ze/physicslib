@@ -63,14 +63,13 @@ classifies every premise behind it.
 
 | Premise class | Meaning | Count |
 | --- | --- | --- |
-| upstream | Proved elsewhere | 43 |
+| upstream | Proved elsewhere | 44 |
 | definition | Cited reading of a PM definition | 49 |
 | mathematics | Standard mathematics, not proved here (no physics laws) | 4 |
-| model | Not forced. Open work (`CoefficientPremises.workList`) | 2 |
+| model | Not forced. Open work (`CoefficientPremises.workList`) | 0 |
 
-Remaining `model` premises, both on the t row: `ReserveMarginIdentification` and
-`ZeroReserveIdentification` (B). No canonical row uses them. The Standard Model two-body weak width
-that once priced the t row's correction is deleted; the E8 width is open (TODO).
+No `model` premise remains. The t row's zero reserve (`y = 1`, 174.10 GeV) was excluded by the data
+and retired; its reserve is the three unfired colour-read cells (`TopReserve`).
 
 Settled by theorem: `CouplingReadout` (`MassInterface.coupling_from_response`),
 one reference cell (`ColourRecord.reference_cell_selected`), `CompleteLegActivation`
@@ -119,7 +118,7 @@ its own. Protocol: the owner of a sphere saves its covering on a closing path (m
 | s | 1 | colour line D Delta (`colour_row`) | colour record | legs D a/(1-a); no holonomy (no owned boundary) | Conditional (`row_s`) |
 | b | 2 | carried area held in sigma directions, cone inside it (`colour_carried_term`, `colour_cone_inside_carried`) | colour record | Protocol -D, carried legs; no credit, no holonomy, no suppression (`colour_requires_nothing`) | Conditional (`row_b`) |
 | c | 2 | colour line D Delta plus carried area Delta^2 in one direction (`charm_return_profile`) | colour record | Protocol -(D - 1) (`charm_return_coordination`), carried legs | Conditional (`row_c`, `held_return_counts`, `charm_closing_is_time`) |
-| t | saturation | budget level | not read by colour (`TopReading.top_unread`: decays before one colour read) | y = 1 | Conditional (`ZeroReserveIdentification`); reading from Decay `TopWidth.top_width_bound` |
+| t | saturation | budget level `v/√2` | not read by colour (`TopReading.top_unread`: decays before one colour read) | `y² = 169/172`: the three unfired colour-read cells reflect (`TopReserve.top_reflects_three`) | `TopReserve.top`: 172.578 GeV against 172.57(29), +0.03 sigma; reading from Decay `TopWidth.top_width_bound` |
 | u | 0 | colour cone D at rest (one closing time step, `MassHop.rest_on_time_steps`) | colour record | none at tier 0 | `row_u`; ms/mu = 42.757 (`sOverU_value`; data about 42.9) |
 | d | 0 | the closure 2 pi chi (runs every boundary stream, `LightPair.down_runs_every_stream`) less u's cone D, booked by u (Rule 1) | colour record | none at tier 0 | `row_d`, `downRow`; ms/mud = 27.220 (`s_over_mud`; FLAG 27.23(10)), mu/md = 0.4669 (`u_over_d`), ms/md = 19.965 (`s_over_d`). Rests on `CoveringAtRest` (runner includes, owner saves) and `BoundaryHolonomyOwnsPath` |
 | nu | none | no ladder (read at the map-invisible right partner) | none (colour singlet) | none (`neutrino_link_unread`) | No E8 mass row (`MassHop.neutrino_unread_by_all`); mixing only (PMFlavor `PMNS`) |

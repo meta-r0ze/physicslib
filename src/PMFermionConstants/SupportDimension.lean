@@ -1,4 +1,5 @@
-import PMFermionConstants.LeadingSlots
+import PMFermionConstants.LeadingMultiplicity
+import PMFermionConstants.SectorLedger
 import PMSubstrate.DerivedParameters
 /-!
 # Geometric support typing: exclusions are not occupation laws

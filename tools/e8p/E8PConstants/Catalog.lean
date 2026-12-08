@@ -14,7 +14,7 @@ inductive Key where
   | delta | nu | sigma | chi | dimD | cap | mapT | protocol | governor | toll | margin
   | lIntrinsic | lEmbed | lSubstrate | nSites | rm | pm3J | cabibbo | msOverMd | msOverMud | muOverMd | nc | weinbergGut | alphaG | boundaryStorage | beta0
   | pmnsE11 | pmnsE12 | pmnsE13 | pmnsE21 | pmnsE22 | pmnsE23 | pmnsE31 | pmnsE32 | pmnsE33
-  | tauRatio | bOverS | cOverS | bOverC | tauMuOverE | tauUniversality | protonRadius | pion0MeV | kaon0MeV | kaonPlusMeV | baryonPmJ | baryonPm3J
+  | tauRatio | topRatio | bOverS | cOverS | bOverC | tauMuOverE | tauUniversality | protonRadius | pion0MeV | kaon0MeV | kaonPlusMeV | baryonPmJ | baryonPm3J
   | pionPlusMeV | fPiMeV | fKMeV | wRatio
   | gaugeHyper | gaugeColour | zEq | darkRaw
   | cLight | vonKlitzing | planckChargeAtt | planckChargeRatio | planckMass | ckmS13 | ckmS23 | ckmVcb
@@ -40,7 +40,7 @@ def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFract
   .delta, .nu, .sigma, .chi, .dimD, .cap, .mapT, .protocol, .governor, .toll, .margin,
   .lIntrinsic, .lEmbed, .lSubstrate, .nSites, .rm, .pm3J, .cabibbo, .msOverMd, .msOverMud, .muOverMd, .nc, .weinbergGut, .alphaG, .boundaryStorage, .beta0,
   .pmnsE11, .pmnsE12, .pmnsE13, .pmnsE21, .pmnsE22, .pmnsE23, .pmnsE31, .pmnsE32, .pmnsE33,
-  .tauRatio, .bOverS, .cOverS, .bOverC, .tauMuOverE, .tauUniversality, .protonRadius, .pion0MeV, .kaon0MeV, .kaonPlusMeV, .baryonPmJ, .baryonPm3J,
+  .tauRatio, .topRatio, .bOverS, .cOverS, .bOverC, .tauMuOverE, .tauUniversality, .protonRadius, .pion0MeV, .kaon0MeV, .kaonPlusMeV, .baryonPmJ, .baryonPm3J,
   .pionPlusMeV, .fPiMeV, .fKMeV, .wRatio,
   .gaugeHyper, .gaugeColour, .zEq, .darkRaw,
   .cLight, .vonKlitzing, .planckChargeAtt, .planckChargeRatio, .planckMass, .ckmS13, .ckmS23, .ckmVcb,
@@ -89,6 +89,7 @@ def Key.id : Key → String
   | .pmnsE32 => "pmns_e32"
   | .pmnsE33 => "pmns_e33"
   | .tauRatio => "tau_ratio"
+  | .topRatio => "top_ratio"
   | .bOverS => "mb_over_ms" | .cOverS => "mc_over_ms" | .bOverC => "mb_over_mc"
   | .tauMuOverE => "tau_mu_over_e" | .tauUniversality => "tau_e_over_mu_width"
   | .protonRadius => "proton_radius"
@@ -204,6 +205,7 @@ def bounds : Key → Rat × Rat
   | .pmnsE32 => (0.3463, 0.3464)
   | .pmnsE33 => (0.4158, 0.416)
   | .tauRatio => (3477.36, 3477.37)
+  | .topRatio => (337725, 337731)
   | .bOverS => (54.027, 54.029)
   | .cOverS => (11.795, 11.796)
   | .bOverC => (4.580, 4.581)
@@ -349,6 +351,7 @@ def Key.theoremName : Key → String
   | .pmnsE32 => "PMFlavor.Values.pmnsEntry_bounds"
   | .pmnsE33 => "PMFlavor.Values.pmnsEntry_bounds"
   | .tauRatio => "PMFermionConstants.Values.tau_value"
+  | .topRatio => "PMFermionConstants.Values.top_value"
   | .bOverS => "PMFermionConstants.Values.bOverS_value"
   | .cOverS => "PMFermionConstants.Values.cOverS_value"
   | .bOverC => "PMFermionConstants.Values.bOverC_value"
@@ -418,7 +421,7 @@ def moduleOrder : List String :=
 
 /-- Within a module, fermion mass readouts come first. -/
 def Key.moduleRank : Key → Nat
-  | .muonRatio | .tauRatio | .bOverS | .cOverS | .bOverC | .msOverMd | .msOverMud | .muOverMd => 0
+  | .muonRatio | .tauRatio | .topRatio | .bOverS | .cOverS | .bOverC | .msOverMd | .msOverMud | .muOverMd => 0
   | _ => 1
 
 /-- The LaTeX formula for `--latex` (hand-written; every key must have one). The text and JSON
@@ -475,6 +478,7 @@ def Key.formula : Key → String
   | .pmnsE31 => "|U_{taue}|^2"
   | .pmnsE32 => "|U_{taumu}|^2"
   | .pmnsE33 => "|U_{tautau}|^2"
+  | .topRatio => "\\frac{v}{\\sqrt{2}}\\sqrt{\\frac{D\\Delta-(D-1)}{D\\Delta}}"
   | .tauRatio => "\\chi\\Delta^2-\\sigma\\Delta-\\chi-D+\\frac{\\alpha(\\chi+\\sigma+\\Delta)}{1-\\alpha}+M"
   | .tauMuOverE => "f(m_\\mu^2/m_\\tau^2)/f(m_e^2/m_\\tau^2)"
   | .tauUniversality => "(m_\\tau/m_\\mu)^5 f(r_e,\\tau)/f(r_e,\\mu) (q_\\tau/q_\\mu) (w_\\tau/w_\\mu)"
@@ -590,8 +594,9 @@ def Key.caveat : Key → String
   | .hubbleLate => "late-universe value; the CMB and BBN-calibrated DES references show the Hubble tension and are not scored"
   | .clusteringLate => "late-universe value; the CMB reference shows the S8 tension and is not scored"
   | .vud => "undressed; compare vud_dressed"
-  | .muonRatio => "canonical row (RowTemplate); the residual against CODATA is open (FC TODO)"
+  | .muonRatio => "canonical row (RowTemplate); -2.3 sigma against CODATA (HFS with bound-state QED theory error, disputed), -0.2 sigma against the direct moment-ratio route (FC TODO)"
   | .tauRatio => "canonical row (RowTemplate), carried legs included"
+  | .topRatio => "budget level v/sqrt2 times sqrt(169/172): the t reflects its three unfired colour-read cells (TopReserve); direct mass, pole ambiguity about 0.5 GeV"
   | .tauMuOverE => "common parent one-loop radiative/W factors cancel; daughter-dependent corrections open (DecayPremises)"
   | .tauUniversality => "common one-loop radiative order with named two-lepton threshold running, first-order W factor; daughter-dependent/higher-order corrections open (DecayPremises)"
   | .bOverS | .cOverS | .bOverC => "colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)"
@@ -689,6 +694,7 @@ def Key.leanFormula : Key → String
   | .pmnsE32 => "Complex.normSq (PMFlavor.PMNS.matrix 2 1)"
   | .pmnsE33 => "Complex.normSq (PMFlavor.PMNS.matrix 2 2)"
   | .tauRatio => "PMFermionConstants.RowTemplate.leptonRowValue PMFermionConstants.RowTemplate.LeptonRow.tau"
+  | .topRatio => "PMFermionConstants.LinkBudget.linkBudget * 13 / √172"
   | .bOverS => "PMFermionConstants.RowTemplate.bottomRow / PMFermionConstants.RowTemplate.strangeRow"
   | .cOverS => "PMFermionConstants.RowTemplate.charmRow / PMFermionConstants.RowTemplate.strangeRow"
   | .bOverC => "PMFermionConstants.RowTemplate.bottomRow / PMFermionConstants.RowTemplate.charmRow"

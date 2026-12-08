@@ -7,14 +7,12 @@ import PMFermionConstants.BoundaryProtocol
 import PMFermionConstants.CoefficientPremises
 import PMFermionConstants.Coefficients
 import PMFermionConstants.ColourRecord
-import PMFermionConstants.Corrections
 import PMFermionConstants.CorrectionsII
 import PMFermionConstants.CorrectionsIIMargin
 import PMFermionConstants.CorrectionsIIProtocol
 import PMFermionConstants.CorrectionsToll
 import PMFermionConstants.LinkBudget
 import PMFermionConstants.LeadingMultiplicity
-import PMFermionConstants.LeadingSlots
 import PMFermionConstants.Localization
 import PMFermionConstants.LocalizationEconomy
 import PMFermionConstants.LocalizationFloor

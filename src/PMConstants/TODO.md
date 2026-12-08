@@ -8,7 +8,7 @@ need `Delta r ≈ 0.035`, one common factor (`on_shell_relation`, `ratio_kept`).
 gives `mW = 80.23`, `mZ = 91.01`).
 
 - **Hadronic `Delta alpha`** (about `0.028`): needs the hadron spectral function.
-- **Top `Delta rho`** (about `-0.033` in `Delta r`): needs FC's t row.
+- **Top `Delta rho`** (about `-0.033` in `Delta r`): FC's t row is in place (`TopReserve.top`, 172.578 GeV); compute `Delta rho` from it.
 - **The remainder** (about `+0.009`).
 - **Read scale.** By `ReadScale` the W and Z masses are read at `mW`, `mZ`; `weakSquared`'s
   `alpha(0)` is the photon's read. State the relation at the read scale.

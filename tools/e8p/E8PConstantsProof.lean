@@ -110,6 +110,7 @@ def value : Key → ℝ
   | .pmnsE32 => PMFlavor.Values.pmnsEntry 2 1
   | .pmnsE33 => PMFlavor.Values.pmnsEntry 2 2
   | .tauRatio => PMFermionConstants.Values.tau
+  | .topRatio => PMFermionConstants.Values.top
   | .bOverS => PMFermionConstants.Values.bOverS
   | .cOverS => PMFermionConstants.Values.cOverS
   | .bOverC => PMFermionConstants.Values.bOverC
@@ -523,6 +524,10 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     exact ⟨h.1.le, h.2.le⟩
   | tauRatio =>
     have h := PMFermionConstants.Values.tau_value
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.1, h.2]
+  | topRatio =>
+    have h := PMFermionConstants.Values.top_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | bOverS =>
