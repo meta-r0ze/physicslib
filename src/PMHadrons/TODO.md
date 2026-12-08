@@ -18,8 +18,8 @@ tests of other results.
   causal cone (Margin's cone, `causal_cone_card`).
 - **Charge load.** One switch (`HadronForm.charged_switches`), two coefficients: baryon
   `alpha (D + 1/D)`, meson `alpha (sigma - chi)/chi`. Derive the coefficient.
-- **Template.** `hold + switched terms`, checked against each proposed ledger. Then derive what is
-  left, one composite at a time, as part of each binding's overhead (one cell is one minimal defect,
+- **The rests.** In place: `HadronForm.template` (hold + covering) and every proposed ledger as
+  template + rest (`*_template`). Derive the rests, one composite at a time, as part of each binding's overhead (one cell is one minimal defect,
   `MesonLines.cell_is_minimal_defect`): the pions (`pion0Footprint`, `pionPlusFootprint`), the kaons
   (`kaon0Footprint`, `kaonPlusFootprint`), the nucleons (`protonFootprint`, `neutronFootprint`, and
   the base's `-1/D`).

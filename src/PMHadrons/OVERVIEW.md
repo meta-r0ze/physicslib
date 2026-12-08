@@ -101,8 +101,9 @@ What holds across all six proposed ledgers:
 * **the charge load** is present exactly when the composite is charged (its coefficient differs
   between baryon and meson).
 
-Left over: `K⁺`'s `+Dπ`, the charge-load coefficient, why a closed composite's hold is the cone, and
-every "other residual" entry.
+In Lean: `HadronForm.template` (hold plus covering) with every proposed ledger written as template
+plus a rest (`*_template`). Left over: the rests (`K⁺`'s `+Dπ`, the charge load and its coefficient,
+`-1/D`, the meson residuals), and why a closed composite's hold is the cone.
 
 ## Modules
 
@@ -112,7 +113,7 @@ every "other residual" entry.
 | --- | --- | --- |
 | `Nucleon` | three colour-axis protocols (`slotChannel`); `ChargeProtocols.Q` on the actual channel equals the quark charge (`Q_slotChannel`, `charge_eq_channels`); three colour axes give `B=1` (`baryon_from_three_colours`); proton `uud` `Q=+1`, neutron `udd` `Q=0`, spin `2`, isospin gap `1` | spin-1/2, one protocol per colour axis |
 | `Composite` | a composite is a list of EP catalogue objects (`Composite`); labels are sums of `Catalogue.labels` (`electric`, `baryon`, `lepton`); `ColourNeutral` (equal colour counts); `proton`, `neutron`, `pionPlus`, `pion0`, `kaonPlus`, `kaon0` with their labels and colour neutrality (`*_labels`, `*_neutral`, by `decide`). `Nucleon.toComposite`, `labels_eq_composite`; `Particle.Species.constituents` |  |
-| `HadronForm` | the template's switches read from the composite: `lineParts` (strange-key down-family parts), `Charged`; the meson hold `χ + σℓ` from the parts (`pion_cells_from_parts`, `kaon_cells_from_parts`); the charge-load switch (`charged_switches`) | the closure switch and the baryon hold are not read yet |
+| `HadronForm` | the template's switches read from the composite: `lineParts`, `Charged` (`charged_switches`), `Closes` (`cover`, `netCover`; `proton_closes`, `neutron_closes`, `pion0_open`, `pionPlus_open`, `kaonPlus_open`, `kaon0_open`); `template` = `hold` (closed: `Δ²` cone, open: `χ + σℓ` cells) + `covering` (closed: `-πD`); every proposed ledger = template + rest (`*_template`, `protonRest`, `neutronRest`) | the rests; why a closed hold is the cone |
 | `CompositeMasses` | occupancy-cost formulas for the nucleon/meson composites (E8 values), compared with CODATA 2022 / PDG |  |
 | `MesonMasses` | `π⁺` tier ledger (`pionPlus_ledger`, `pionPlus_value`, `pionPlus_mev_value`); `α⁻¹` = six-pillar `cellBudget` (`cellBudget_pillars`; Toll/Margin = `Z_TOL`/`Z_MAR`); every meson = `n·cellBudget + residual` (`*_cells`); `π⁺`, `K⁺`, proton heavier than their current quarks (`*_gt_constituents`) | cell counts `n = χ, σ+χ`; residual terms |
 | `Occupancy` | minimum-room principle (`minOccupancy_le`, `not_persistent_of_card_lt`); meson ledgers as the occupancy form `occupancyMass` (`pionPlus_eq_occupancyMass`, `kaonPlus_eq_occupancyMass`); colour neutrality ⇒ ≥ `χ = 2` carriers (`two_le_length_of_colourNeutral`, `occupancy_ge_two_of_colourNeutral`); derived-or-tied (`tied_minimal_of_moved`) | the persistence predicate; the kaon's extra `σ` |
