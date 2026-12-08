@@ -96,7 +96,7 @@ theorem branches_do_not_persist (E1 E2 : ℝ) (c1 c2 : ℂ) (h1 : c1 ≠ 0) (h2 
 /-- **A mode record stays on its ray at every tick**: the decay products, which are mode records,
 are persisting states in the sense of `persistent_on_shell`. -/
 theorem mode_record_on_ray {ι : Type} [Fintype ι] [DecidableEq ι] (H : Matrix ι ι ℂ) (v : ι → ℂ)
-    (E τ : ℝ) (hv : H *ᵥ v = (E : ℂ) • v) (t : ℕ) :
+    (E τ : ℝ) (hv : H.mulVec v = (E : ℂ) • v) (t : ℕ) :
     Submodule.span ℂ {((PMAction.Execution.ModeRecord.modeTick H τ)^[t] (0, v)).2} =
       Submodule.span ℂ {v} := by
   rw [PMAction.Execution.ModeRecord.modeTick_iterate H v E τ hv t]
