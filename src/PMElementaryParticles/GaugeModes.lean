@@ -56,12 +56,12 @@ def transverse (k : Vec) : Submodule ℝ Vec where
   carrier := {ε | mdot k ε = 0}
   add_mem' := by
     intro a b ha hb
-    simp only [Set.mem_setOf_eq, mdot, Pi.add_apply] at *
+    simp only [Set.mem_ofPred_eq, mdot, Pi.add_apply] at *
     linear_combination ha + hb
   zero_mem' := by simp [mdot]
   smul_mem' := by
     intro c a ha
-    simp only [Set.mem_setOf_eq, mdot, Pi.smul_apply, smul_eq_mul] at *
+    simp only [Set.mem_ofPred_eq, mdot, Pi.smul_apply, smul_eq_mul] at *
     linear_combination c * ha
 
 /-- A mode of mass `m` at rest. -/
@@ -137,9 +137,10 @@ def masslessEquiv : transverse light ≃ₗ[ℝ] (Fin 2 → ℝ) × ℝ where
 
 /-- The frame-change direction `k` is the second factor: it carries no physical polarization. -/
 theorem light_is_gauge : masslessEquiv ⟨light, light_transverse⟩ = (0, 1) := by
+  show ((![light 1, light 2], light 0) : (Fin 2 → ℝ) × ℝ) = (0, 1)
   ext i
-  · fin_cases i <;> simp [masslessEquiv, light]
-  · simp [masslessEquiv, light]
+  · fin_cases i <;> simp [light]
+  · simp [light]
 
 theorem massless_polarizations :
     Module.finrank ℝ (transverse light) = 2 + 1 := by
@@ -160,14 +161,14 @@ theorem vector_spin_algebra :
   all_goals
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [L1, L2, L3, Matrix.mul_apply, Matrix.sub_apply, Fin.sum_univ_three]
+      simp [L1, L2, L3, Matrix.sub_apply]
 
 /-- **Spin one.** `L1² + L2² + L3² = 2 = j(j+1)` with `j = 1`. -/
 theorem vector_casimir :
     L1 * L1 + L2 * L2 + L3 * L3 = (2 : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [L1, L2, L3, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;> norm_num
+    simp [L1, L2, L3] <;> norm_num
 
 /-- Helicity `+1` along the motion. -/
 theorem helicity_plus : L3 *ᵥ ![1, Complex.I, 0] = ![1, Complex.I, 0] := by
