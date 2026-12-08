@@ -33,7 +33,6 @@ theorem fermi_mass_sq (v y : ℝ) (hv : v ≠ 0) :
   have hs : Real.sqrt 2 ≠ 0 := by positivity
   rw [div_pow, mul_pow, h2]
   field_simp
-  ring
 
 /-- **The VEV cancels**: with `G = 1/(√2 v²)` and `m = y v/√2`, `Δρ = 3 y²/(32 π²)`. -/
 theorem deltaRho_budget (v y : ℝ) (hv : v ≠ 0) :
