@@ -27,9 +27,13 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   * Ownership: a lone colour record owns no boundary (EP `ColourConfinement.coloured_support_unbounded`);
     its composites do (Hadrons `NucleonInterface.no_flux_admissible`, `ColourSinglet`). If each light
     record covers the composite's sphere once, each carries `pi chi`: the pair `2 pi chi`.
-  * Sign: open. The holonomy is only ever a lag subtracted (`row_mu`; PM-5 `6_protocol_ledger.tex`,
-    the muon "minus ... the double-cover spin phase lag (2 pi)"; tau has none). A holonomy that adds to
-    a provision has no precedent in the library or the papers.
+  * Sign: proposed reading `CoveringAtRest` (`LightPair`): the covering phase is booked once, by
+    the record that covers the sphere. An owner holds it in its provision and saves it on a closing
+    branch (mu: `-pi chi`; tau: none); a moving colour record carries it in its line (s, c, b: none);
+    a record at rest covering a boundary it does not own books it as provision (u, d: `+pi chi`
+    each). Every existing row is unchanged; `s_over_mud` gives 27.220. To prove: that a record at
+    rest cannot carry the covering in a line or save it, from `rest_on_time_steps` and
+    `BoundaryHolonomyOwnsPath`.
   * Split: symmetric `pi chi` each gives mu/md = 1, excluded, so the pair splits unevenly. Two lattice
     readings: u = D (template cone) gives mu/md = 1/(pi - 1) = 0.467; 1 : 2 by closing time
     orientations (`rest_on_time_steps`) gives 0.5 (BMW 0.8 sigma, FLAG 1.5 sigma). The mu/md data
