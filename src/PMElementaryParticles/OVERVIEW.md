@@ -65,6 +65,15 @@ Source: `Catalogue.class_counts`, `channelLabels`, `weak_from_wall`,
 Spin: `rotation_x`, `rotation_z`, `angular_casimir` (3/4) give a j = 1/2
 module on the constructed fibre. Physical mode admission is O.
 
+### Channels as records (`CatalogueRecords`)
+
+| Result | Certificate |
+| --- | --- |
+| A channel's record label is its internal carrier; the record's charge is the catalogue's electric label | `channel_charge`, `channel_record` |
+| Q/B/L at the weak vertex (one charged W) | `weak_vertex_allowed` |
+| Q/B/L at the colour vertex (a gluon) | `colour_vertex_allowed` |
+| Q/B/L at the mass link (left to right channel, same carrier, the scalar) | `scalar_vertex_allowed` |
+
 ### Gauge and scalar modes (`GaugeModes`)
 
 Gauge modes live on links (PMAction `GaugeTransport`); a link mode of momentum k has a polarization

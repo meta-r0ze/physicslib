@@ -8,7 +8,8 @@ record (FC `RowRecord`).
 - **Mode content.** The sixteen channels are the 8 internal carriers on the 2 walls, and a massive
   fermion is one record spanning a left and a right channel (KA `RecordLabels.sixteen_channels`,
   `moving_on_sites`, `catalogue_records`). The neutral right channel `n` has no mass row (FC
-  `MassHop.neutrino_unread_by_all`). Open: the map from `Catalogue.Channels` to these records.
+  `MassHop.neutrino_unread_by_all`). Channels map to records by their carrier
+  (`CatalogueRecords.channelCarrier`, `channel_record`).
 - **Spin certificates.** For the fermions the spin is fixed on the records: the continuous spin
   generators commute with the record's Hamiltonian, `S^2 = 3/4` and `S_z = +1/2` (KA
   `RecordLabels.rest_spin`, `spin_casimir`, `moving_spin`), which the finite little group
@@ -22,10 +23,13 @@ record (FC `RowRecord`).
 
 ## Conservation and stability
 
-- **Joint Q/B/L conservation** for admitted external states and each vertex
-  (`WalkCharge.wall_charge_iff`, `CatalogueSelection.lepton_flipWeak`). This also fixes a decay
-  product's branch sign, its conjugation label (Decay `MuonTransition`, `ModeRecord.flag_branch_symm`):
-  `ProtocolDynamics.State` has no such label, so `ν` and `ν̄` are the same state there.
+- **Conjugation label on records.** Q/B/L hold at the weak, colour and scalar vertices
+  (`CatalogueRecords.weak_vertex_allowed`, `colour_vertex_allowed`, `scalar_vertex_allowed`) and along
+  each record (`RecordLabels.charge_conserved`, `species_conserved`). Open: the record side of the
+  catalogue's conjugation flag (`SignedMatter`), which fixes a decay product's branch sign (Decay
+  `MuonTransition`, `ModeRecord.flag_branch_symm`): `ProtocolDynamics.State` has no such label, so
+  `ν` and `ν̄` are the same state there. Lead: the record reversal maps a record to the energy `-E`
+  mode (`RecordLabels.reversed_rest_mode`).
 - **Vertex contractions.** Spin/colour tensor contractions and nonzero native vertices in the label
   filter (`CatalogueSelection.Allowed`, `allowedFinals`).
 - **Thresholds.** Over all many-body final states and stable multiplets
