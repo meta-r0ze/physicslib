@@ -29,6 +29,16 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   * excluded: reflected power alpha (y = sqrt(1 - alpha)), 173.47 GeV, +3.1 sigma.
   The data error (0.29 GeV) and the pole-mass ambiguity (about 0.5 GeV) do not separate the first
   two; a mechanism must.
-- **The muon at -2.3 sigma.** The row is 206.76827225 against 206.7682827(46) (CODATA 2022), about
-  1.05(46)e-5 low. The existing small terms are the wrong size (Margin 5.8e-7; one more leg 7.4e-3);
-  carried legs do not apply. No principled term of this size yet; do not fit.
+- **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
+  206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct
+  measurement: it comes from the muonium hyperfine splitting (LAMPF 1999) through the bound-state
+  QED prediction, and its 2.2e-8 uncertainty assumes the theory error CODATA quotes. Eides
+  (arXiv:2510.07281, 2026) argues the theory uncertainty is about ten times larger (515 Hz against
+  CODATA's 51 Hz). The direct route, the muon magnetic moment ratio (Liu et al., LAMPF 1999), gives
+  206.768277(24): the row is -0.2 sigma against it (e8p now lists both). So the tension rests on
+  the QED theory error, not on a measurement; MuSEUM (J-PARC) will settle it. Do not add a term.
+  If MuSEUM confirms the CODATA value: the row is the only place PM is tested at 5e-8, and the
+  six-pillar audit of the row is the place to look (the row books Capacity, a Rule-1 credit,
+  Protocol, Toll legs and Margin; it books no registration toll, and the node's own toll pillar,
+  `PMSubstrate.tollTerm` = 1.19e-5, is the same size as the gap; that is a reading to test against
+  KA's open primitive registration, not a fit).

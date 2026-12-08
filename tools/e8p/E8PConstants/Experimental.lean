@@ -115,7 +115,8 @@ def expRefs : Key → List ExpRef
       ⟨0.759, 0.024, "kids_1000_2021"⟩]
   | .protonRatio => [⟨1836.152673426, 0.000000032, "mohr_codata_2025"⟩]
   | .neutronRatio => [⟨1838.68366200, 0.00000074, "mohr_codata_2025"⟩]
-  | .muonRatio => [⟨206.7682827, 0.0000046, "mohr_codata_2025"⟩]
+  | .muonRatio => [⟨206.7682827, 0.0000046, "mohr_codata_2025"⟩,
+      ⟨206.768277, 0.000024, "liu_lampf_1999_moment_ratio"⟩]
   | .omegaRatio => [⟨5.36, 0.05, "planck2018"⟩]
   | .darkRaw => [⟨5.36, 0.05, "planck2018"⟩]
   | .vonKlitzing => [⟨25812.80745, 0.00001, "mohr_codata_2025"⟩]
