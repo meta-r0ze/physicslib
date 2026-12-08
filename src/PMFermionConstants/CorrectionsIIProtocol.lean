@@ -89,6 +89,31 @@ theorem full_return_not_one_refresh :
  rw [PMKAutomaton.WallRestPhase.one_period_phase]
  linarith [Real.pi_pos]
 
+/-- [Named split pricing] `DynamicalPricing` across two levels: the structural phase is included
+in the parts' entry (the records that cover) and saved in the whole's entry (the composite that owns
+the path, `BoundaryHolonomyOwnsPath`). -/
+def SplitPricing (dPart dWhole structural : ℝ) (part whole : LedgerSigns.Entry) : Prop :=
+ part.provision=dPart+structural ∧ part.saving=0 ∧ whole.provision=dWhole ∧ whole.saving=structural
+
+/-- Two entries booked as one. -/
+def mergeEntries (a b : LedgerSigns.Entry) : LedgerSigns.Entry :=
+ ⟨a.provision+b.provision,a.saving+b.saving,add_nonneg a.provision_nonneg b.provision_nonneg,
+  add_nonneg a.saving_nonneg b.saving_nonneg⟩
+
+/-- **Split pricing is `DynamicalPricing` of the merged ledger**: the structural phase is still
+included once and saved once. -/
+theorem split_merges {dP dW g : ℝ} {part whole : LedgerSigns.Entry}
+ (h : SplitPricing dP dW g part whole) : DynamicalPricing (dP+dW) g (mergeEntries part whole) := by
+ obtain ⟨h1,h2,h3,h4⟩ := h
+ refine ⟨?_,?_⟩ <;> simp only [mergeEntries,h1,h2,h3,h4] <;> ring
+
+/-- The parts carry the structural phase; the whole saves it. -/
+theorem split_nets {dP dW g : ℝ} {part whole : LedgerSigns.Entry}
+ (h : SplitPricing dP dW g part whole) : part.net=dP+g ∧ whole.net=dW-g := by
+ obtain ⟨h1,h2,h3,h4⟩ := h
+ simp only [LedgerSigns.Entry.net,h1,h2,h3,h4]
+ constructor <;> ring
+
 /-- Endpoint phase does not specify its dynamical/geometric decomposition. -/
 theorem phase_origin_not_identified :
  Real.pi+0=Real.pi ∧ 0+Real.pi=Real.pi ∧ (Real.pi:ℝ)≠0 := by

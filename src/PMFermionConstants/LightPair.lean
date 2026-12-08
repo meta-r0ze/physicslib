@@ -21,8 +21,9 @@ record that covers it:
 
 Composite side: the nucleon base `Delta^2 - pi D - 1/D` (Hadrons `NucleonBase.base_eq_causalCone`)
 subtracts the same `pi D = 2 pi chi` (`NucleonBase.base_residual_pair_covering`). Under
-`CorrectionsII.DynamicalPricing` (a structural phase is included once and saved once) the inclusion
-sits in the light pair and the saving in the composite that owns the sphere, as the muon, which has no
+`CorrectionsII.SplitPricing` (`DynamicalPricing` across two levels, `split_merges`) the inclusion
+sits in the light pair and the saving in the composite that owns the sphere (`pair_split`; the two
+spin-half covers, `two_spin_half_covers`), as the muon, which has no
 parts, holds and saves its own `pi chi`. Both nucleons contain one `ud` pair, so the term is in their
 shared base; the pion (`q qbar`) has no `ud` pair and no such term.
 
@@ -102,5 +103,25 @@ theorem s_over_d : (19.964 : ℝ) < strangeRow / downPair ∧ strangeRow / downP
   have hpos : 0 < downPair := by linarith [hd.1]
   rw [lt_div_iff₀ hpos, div_lt_iff₀ hpos]
   constructor <;> nlinarith [hd.1, hd.2, hs.1, hs.2]
+
+/-! ## Two spin-half covers, split between the pair and its composite -/
+
+/-- **Two spin-half degree-one covers of the owned sphere carry `2 pi chi`.** -/
+theorem two_spin_half_covers {surface : ImpedanceTerms.ClosedSurface} {curvature a₁ a₂ φ₁ φ₂ : ℝ}
+    {d₁ d₂ : ℤ} (hb : Derived.BoundaryPostulate surface) (hg : GaussBonnet surface curvature)
+    (hc₁ : DegreeOneBoundaryCovering d₁ a₁ curvature) (hs₁ : SpinHalfHolonomy a₁ φ₁)
+    (hc₂ : DegreeOneBoundaryCovering d₂ a₂ curvature) (hs₂ : SpinHalfHolonomy a₂ φ₂) :
+    φ₁ + φ₂ = pairCovering := by
+  rw [spherical_phase hb hg hc₁ hs₁, spherical_phase hb hg hc₂ hs₂]
+  unfold pairCovering
+  ring
+
+/-- **The pair holds the covering, the composite saves it** (`SplitPricing`): the pair's net carries
+`+2 pi chi`, the composite's `-2 pi chi`, and the merged ledger is `DynamicalPricing`. -/
+theorem pair_split {dPair dWhole : ℝ} {pair whole : PersistenceMechanics.LedgerSigns.Entry}
+    (h : SplitPricing dPair dWhole pairCovering pair whole) :
+    pair.net = dPair + pairCovering ∧ whole.net = dWhole - pairCovering ∧
+      DynamicalPricing (dPair + dWhole) pairCovering (mergeEntries pair whole) :=
+  ⟨(split_nets h).1, (split_nets h).2, split_merges h⟩
 
 end PMFermionConstants.LightPair
