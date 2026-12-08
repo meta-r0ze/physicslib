@@ -16,9 +16,9 @@ then not read by colour. `top_unread`: under `TopWidthBound` (the top's width ex
 read like an isolated persistent record, on shell (`ReadoutScale.persistent_record_read_at_rest`),
 and the t row is compared on shell while the other colour rows are compared as ratios.
 
-`TopWidthBound` is the one input. It is a width bound for Decay `TopWidth` (two-body `t -> b W`
-with the E8 Fermi constant, the tree W mass and `GaugeModes` polarizations; about `1.5 GeV`,
-`Γ / Delta ≈ 68`). Importing it will be a Particles back-edge (`AuditDependencies.backEdges`).
+`TopWidthBound` is the one input. Decay `TopWidth.top_width_bound` proves it for the E8 width
+(two-body `t -> q W` with the E8 Fermi constant, the tree W mass and the massive polarizations;
+about `1.5 GeV`, `Γ / Delta ≈ 70`).
 -/
 
 noncomputable section

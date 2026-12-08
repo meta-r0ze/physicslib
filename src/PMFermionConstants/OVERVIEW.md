@@ -114,7 +114,7 @@ One template (`RowTemplate.row`): held provision less the unit, plus pillar term
 | s | 1 | colour line D Delta (`colour_row`) | colour record | legs D a/(1-a); no holonomy (no owned boundary) | Conditional (`row_s`) |
 | b | 2 | carried area held in sigma directions, cone inside it (`colour_carried_term`, `colour_cone_inside_carried`) | colour record | Protocol -D, carried legs; no credit, no holonomy, no suppression (`colour_requires_nothing`) | Conditional (`row_b`) |
 | c | 2 | colour line D Delta plus carried area Delta^2 in one direction (`charm_return_profile`) | colour record | Protocol -(D - 1) (`charm_return_coordination`), carried legs | Conditional (`row_c`, `held_return_counts`, `charm_closing_is_time`) |
-| t | saturation | budget level | not read by colour (`TopReading.top_unread`: decays before one colour read) | y = 1 | Conditional (`ZeroReserveIdentification`; `TopWidthBound`) |
+| t | saturation | budget level | not read by colour (`TopReading.top_unread`: decays before one colour read) | y = 1 | Conditional (`ZeroReserveIdentification`); reading from Decay `TopWidth.top_width_bound` |
 | u, d | 0, 0 | not derived (read through composites) | colour record | open | Not derived |
 
 Comparison scales (`ReadoutScale`): charged leptons and t on shell (t because colour never reads it,
