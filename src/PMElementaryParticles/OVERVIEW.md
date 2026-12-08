@@ -189,7 +189,7 @@ See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for
 
 | Module | Used by | Interpretation |
 | --- | --- | --- |
-| `TierLedger` | FC `SectorCapacity`, `Localization`, `SupportDimension`; Hadrons `CompositeStates` | Declared tier sets; a comparison input, not a derived mass |
+| `TierLedger` | FC `SectorCapacity`, `Localization`, `SupportDimension`; Hadrons-Decay `Emission`, `HadronicMatrixElement` (import only) | Declared tier sets; a comparison input, not a derived mass |
 | `SubstrateLedger` | Hadrons `Nucleon` | Declared comparison ledger; not the FC mass mechanism |
 
 Retire each when its importers read the Tier Ladder instead.

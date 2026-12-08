@@ -1,6 +1,7 @@
 import PMHadrons.TollGovernor
 import PMHadronsDecay.BoundStateOverlap
-import PMHadrons.CompositeStates
+import PMHadrons.Composite
+import PMElementaryParticles.TierLedger
 import Mathlib.Tactic
 
 /-!

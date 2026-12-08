@@ -39,7 +39,7 @@ def anomalyCoefficient : ℚ :=
 theorem anomalyCoefficient_eq_one : anomalyCoefficient = 1 := by
   unfold anomalyCoefficient
   rw [Nucleon.colour_length]
-  norm_num [Quark.charge]
+  norm_num [Quark.charge_up, Quark.charge_down]
 
 /-- E8-input neutral-pion width. -/
 noncomputable def neutralPionWidthE8 : ℝ :=

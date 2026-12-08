@@ -1,7 +1,8 @@
 import PMFermionConstants.Values
 import PMHadrons.MesonMasses
 import PMHadronsDecay.CompositePhaseSpace
-import PMHadrons.CompositeStates
+import PMHadrons.Composite
+import PMElementaryParticles.TierLedger
 
 /-! **Hadronic matrix-element interface.**
 
@@ -18,20 +19,19 @@ namespace PMHadronsDecay.HadronicMatrixElement
 open PMHadrons
 open PMElementaryParticles
 
-open PMHadrons.CompositeStates
 open PMHadronsDecay.CompositePhaseSpace
 open PMHadrons.CompositeMasses
 open PMFermionConstants.Values
 open PMHadrons.MesonMasses
 
 /-- `K⁺ → π⁺ π⁰` as a composite cohort. -/
-def kaonPionFinal : List CompositeState :=
-  [PMHadrons.CompositeStates.pionPlus, PMHadrons.CompositeStates.pionZero]
+def kaonPionFinal : List Composite :=
+  [PMHadrons.Composite.pionPlus, PMHadrons.Composite.pion0]
 
 /-- A supplied bound-state matrix element. -/
 structure BoundStateMatrixElement where
-  initial : CompositeState
-  final : List CompositeState
+  initial : Composite
+  final : List Composite
   value : ℂ
   provenance : String
 
@@ -41,7 +41,7 @@ def rate (M : BoundStateMatrixElement) (parent m1 m2 : ℝ) : ℝ :=
 
 /-- The kaon/pion matrix element as an explicit input. -/
 def kaonPion (value : ℂ) : BoundStateMatrixElement where
-  initial := kaonPlus
+  initial := PMHadrons.Composite.kaonPlus
   final := kaonPionFinal
   value := value
   provenance := "supplied bound-state overlap"

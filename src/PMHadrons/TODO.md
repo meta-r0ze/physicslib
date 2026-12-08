@@ -5,12 +5,11 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 ## Align with EP and FC (this round)
 
-- **One composite type on the EP catalogue.** `Nucleon` (own `Quark`/`Colour`, `slotChannel`),
-  `CompositeStates` (`ProtocolInventory.BaseProtocol` × `Tier`) and `Particle` (`Species` with
-  hand-written Q/B/L) are three descriptions of the same thing. Replace them with one: a composite is a
-  list of EP `Catalogue.Object` constituents, its labels the sum of `Catalogue.labels`, colour
-  singlet a theorem about its constituents. Users: Decay `Emission`, `HadronicMatrixElement`,
-  `NeutralPionWidth`; Atoms `Nucleus`, `SystemTower`, `System`.
+- **One composite type on the EP catalogue.** Done (2026-12-08): `Composite` (catalogue objects,
+  labels summed, `ColourNeutral`); `CompositeStates` deleted; `Nucleon`'s quark charge and baryon
+  number read the catalogue (`Quark.object`, `labels_eq_composite`); `Particle`'s Q/B/L are its
+  constituents' (`Species.constituents`). Left: `Nucleon` keeps its own `Quark`/`Colour` slot types
+  over the same channels (`slotChannel`); fold them into `Composite` if a second user appears.
 - **Stability on EP's threshold.** `Particle.Stable`/`ParticleDecay` duplicate EP's `Allowed` and
   `ThresholdStable`. Restate them on EP, and state the proton's stability as EP's record-level
   threshold over colour-singlet finals (the hadronic part of EP's threshold).

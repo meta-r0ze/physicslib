@@ -2,6 +2,7 @@ import Mathlib.Tactic
 import PMElementaryParticles.SubstrateLedger
 import PMAction.WeakVertex
 import PMConstants.BaryonNumber
+import PMHadrons.Composite
 
 /-!
 # What a proton system and a neutron system are
@@ -41,12 +42,24 @@ inductive Quark
 
 namespace Quark
 
-def charge : Quark → ℚ
-  | .up => 2 / 3
-  | .down => -1 / 3
+/-- The weak sign of the flavour's channel: `0` up, `1` down. -/
+def sign : Quark → Fin 2
+  | .up => 0
+  | .down => 1
 
-def baryon : Quark → ℚ
-  | _ => 1 / 3
+/-- The flavour as a first-generation catalogue constituent on colour axis `c` (`Composite`). -/
+def object (q : Quark) (c : Fin 3) : PMElementaryParticles.Catalogue.Object :=
+  Composite.quark Composite.light q.sign c
+
+/-- Charge from the EP catalogue labels (`Catalogue.labels`), not a table. -/
+def charge (q : Quark) : ℚ := (PMElementaryParticles.Catalogue.labels (q.object 0)).electric
+
+/-- Baryon number from the EP catalogue labels. -/
+def baryon (q : Quark) : ℚ := (PMElementaryParticles.Catalogue.labels (q.object 0)).baryon
+
+@[simp] theorem charge_up : charge .up = 2 / 3 := by decide +kernel
+@[simp] theorem charge_down : charge .down = -1 / 3 := by decide +kernel
+@[simp] theorem baryon_eq (q : Quark) : baryon q = 1 / 3 := by cases q <;> decide +kernel
 
 /-- The Paper V protocol corresponding to a quark flavour. -/
 def toProtocol : Quark → PMElementaryParticles.ProtocolInventory.BaseProtocol
@@ -56,7 +69,7 @@ def toProtocol : Quark → PMElementaryParticles.ProtocolInventory.BaseProtocol
 /-- The quark charge is exactly Paper V's protocol charge. -/
 theorem charge_eq_protocol (q : Quark) :
     charge q = PMElementaryParticles.ProtocolInventory.BaseProtocol.charge (toProtocol q) := by
-  cases q <;> norm_num [charge, toProtocol, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
+  cases q <;> norm_num [charge_up, charge_down, toProtocol, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
 
 end Quark
 
@@ -91,7 +104,8 @@ def slotChannel (i : Fin 3) (q : Quark) : PMConstants.PacketGaugeActions.Channel
 /-- **The substrate charge generator agrees with the quark charge on each slot.** -/
 theorem Q_slotChannel (i : Fin 3) (q : Quark) :
     PMElementaryParticles.ChargeProtocols.Q (slotChannel i q) = (Quark.charge q : ℂ) := by
-  cases q <;> simp [slotChannel, PMElementaryParticles.ChargeProtocols.Q_eval, Quark.charge]
+  cases q <;> simp [slotChannel, PMElementaryParticles.ChargeProtocols.Q_eval, Quark.charge_up,
+    Quark.charge_down]
 
 /-- **A nucleon's charge is the sum of three actual substrate channel charges.** -/
 theorem charge_eq_channels (n : Nucleon) :
@@ -132,15 +146,29 @@ theorem neutron_quarks : contentList .neutron = [.up, .down, .down] := by
   simp [contentList, content]
 
 theorem proton_charge : charge .proton = 1 := by
-  simp [charge, content, Quark.charge, Fin.sum_univ_three]
+  simp [charge, content, Fin.sum_univ_three]
   norm_num
 
 theorem neutron_charge : charge .neutron = 0 := by
-  simp [charge, content, Quark.charge, Fin.sum_univ_three]
+  simp [charge, content, Fin.sum_univ_three]
   norm_num
 
 theorem baryon_one (n : Nucleon) : baryon n = 1 := by
-  cases n <;> simp [baryon, Quark.baryon]
+  cases n <;> simp [baryon, Fin.sum_univ_three] <;> norm_num
+
+/-- The nucleon as a composite of catalogue objects (`Composite`). -/
+def toComposite : Nucleon → Composite
+  | .proton => Composite.proton
+  | .neutron => Composite.neutron
+
+/-- **The nucleon's labels are its composite's.** -/
+theorem labels_eq_composite (n : Nucleon) :
+    charge n = (toComposite n).electric ∧ baryon n = (toComposite n).baryon := by
+  cases n
+  · exact ⟨proton_charge.trans Composite.proton_labels.1.symm,
+      (baryon_one _).trans Composite.proton_labels.2.1.symm⟩
+  · exact ⟨neutron_charge.trans Composite.neutron_labels.1.symm,
+      (baryon_one _).trans Composite.neutron_labels.2.1.symm⟩
 
 theorem colour_length : colourContent.length = 3 := rfl
 

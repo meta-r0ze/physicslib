@@ -8,7 +8,7 @@ import PMHadrons.NucleonBase
 import PMHadrons.NucleonInterface
 import PMHadrons.MesonLines
 import PMHadrons.TollGovernor
-import PMHadrons.CompositeStates
+import PMHadrons.Composite
 import PMHadrons.Values
 import PMHadrons.AxialCount
 import PMHadrons.SpinFlavour

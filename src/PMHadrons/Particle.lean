@@ -1,14 +1,16 @@
 import PMFermionConstants.Values
 import PMHadrons.MesonMasses
 import PMHadrons.CompositeMasses
+import PMHadrons.Composite
 import Mathlib.Tactic
 
 /-!
 # Composite particles: what persists, and what decays
 
 This is the generic decay ledger above `Nucleon`/`Nucleus`/`Atom`. A species has
-a certified mass (in electron-mass units), charge, baryon number and lepton
-number. A decay is a nonempty product list with conserved `Q`, `B`, `L` and a
+a certified mass (in electron-mass units) and its constituents as EP catalogue
+objects (`constituents`); its charge, baryon and lepton numbers are the sums of
+their catalogue labels. A decay is a nonempty product list with conserved `Q`, `B`, `L` and a
 strictly smaller total mass. `Stable` means no such channel exists.
 
 The interesting content is not the definition but the mass comparisons: `β⁻`
@@ -47,35 +49,30 @@ def mass : Species → ℝ
   | .kaon0 => PMHadrons.CompositeMasses.kaon0
   | .kaonPlus => PMHadrons.CompositeMasses.kaonPlus
 
-def charge : Species → ℚ
-  | .proton => 1
-  | .neutron => 0
-  | .electron => -1
-  | .positron => 1
-  | .neutrino => 0
-  | .antineutrino => 0
-  | .muon => -1
-  | .antimuon => 1
-  | .tau => -1
-  | .pion0 => 0
-  | .pionPlus => 1
-  | .kaon0 => 0
-  | .kaonPlus => 1
+/-- The species as catalogue objects: a lepton is one EP catalogue entry, a hadron its composite
+(`Composite`). Leptons: first generation key 1, muon key 0, tau key 2 (FC `MassHop.ladder_order`). -/
+def constituents : Species → Composite
+  | .proton => Composite.proton
+  | .neutron => Composite.neutron
+  | .electron => [PMElementaryParticles.CatalogueSelection.chargedLepton Composite.light]
+  | .positron => [PMElementaryParticles.CatalogueSelection.chargedLepton Composite.light true]
+  | .neutrino => [PMElementaryParticles.CatalogueSelection.neutrino Composite.light]
+  | .antineutrino => [PMElementaryParticles.CatalogueSelection.neutrino Composite.light true]
+  | .muon => [PMElementaryParticles.CatalogueSelection.chargedLepton (PMSubstrate.Generation.key 0)]
+  | .antimuon =>
+      [PMElementaryParticles.CatalogueSelection.chargedLepton (PMSubstrate.Generation.key 0) true]
+  | .tau => [PMElementaryParticles.CatalogueSelection.chargedLepton (PMSubstrate.Generation.key 2)]
+  | .pion0 => Composite.pion0
+  | .pionPlus => Composite.pionPlus
+  | .kaon0 => Composite.kaon0
+  | .kaonPlus => Composite.kaonPlus
 
-def baryon : Species → ℚ
-  | .proton => 1
-  | .neutron => 1
-  | _ => 0
-
-def lepton : Species → ℚ
-  | .electron => 1
-  | .positron => -1
-  | .neutrino => 1
-  | .antineutrino => -1
-  | .muon => 1
-  | .antimuon => -1
-  | .tau => 1
-  | _ => 0
+/-- Charge from the EP catalogue labels of the constituents. -/
+def charge (s : Species) : ℚ := (constituents s).electric
+/-- Baryon number from the EP catalogue labels of the constituents. -/
+def baryon (s : Species) : ℚ := (constituents s).baryon
+/-- Lepton number from the EP catalogue labels of the constituents. -/
+def lepton (s : Species) : ℚ := (constituents s).lepton
 
 end Species
 
@@ -123,11 +120,12 @@ theorem mass_nonneg : ∀ s : Species, 0 ≤ s.mass
   | .kaonPlus => le_of_lt PMHadrons.CompositeMasses.kaonPlus_pos
 
 theorem baryon_nonneg (s : Species) : 0 ≤ s.baryon := by
-  cases s <;> norm_num [Species.baryon]
+  cases s <;> decide +kernel
 
 theorem baryon_pos_cases {s : Species} (h : 0 < s.baryon) :
     s = .proton ∨ s = .neutron := by
-  cases s <;> simp [Species.baryon] at h ⊢
+  revert h
+  cases s <;> decide +kernel
 
 lemma exists_pos_of_sum_pos : ∀ (ds : List Species),
     0 < pBaryon ds → ∃ d ∈ ds, 0 < Species.baryon d
@@ -165,7 +163,7 @@ theorem proton_stable : Stable .proton := by
   intro ds hdec
   have hB : pBaryon ds = 1 := by
     rw [decay_baryon hdec]
-    norm_num [Species.baryon]
+    decide +kernel
   have hpos : 0 < pBaryon ds := by rw [hB]; norm_num
   obtain ⟨d, hd, hdpos⟩ := exists_pos_of_sum_pos ds hpos
   have hdcase := baryon_pos_cases hdpos
@@ -214,9 +212,9 @@ theorem neutron_beta :
   have hp := PMHadrons.CompositeMasses.proton_value
   have hn := PMHadrons.CompositeMasses.neutron_value
   refine ⟨by simp, ?_, ?_, ?_, ?_⟩
-  · norm_num [pCharge, Species.charge]
-  · norm_num [pBaryon, Species.baryon]
-  · norm_num [pLepton, Species.lepton]
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
   · simp [pMass, Species.mass]
     linarith
 
@@ -225,9 +223,9 @@ theorem muon_decay :
     ParticleDecay .muon [.electron, .neutrino, .antineutrino] := by
   have hm := PMFermionConstants.Values.muon_value
   refine ⟨by simp, ?_, ?_, ?_, ?_⟩
-  · norm_num [pCharge, Species.charge]
-  · norm_num [pBaryon, Species.baryon]
-  · norm_num [pLepton, Species.lepton]
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
   · simp [pMass, Species.mass]
     linarith
 
@@ -237,9 +235,9 @@ theorem pionPlus_decay :
   have hp := PMHadrons.MesonMasses.pionPlus_value
   have hm := PMFermionConstants.Values.muon_value
   refine ⟨by simp, ?_, ?_, ?_, ?_⟩
-  · norm_num [pCharge, Species.charge]
-  · norm_num [pBaryon, Species.baryon]
-  · norm_num [pLepton, Species.lepton]
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
   · simp [pMass, Species.mass]
     linarith
 
@@ -249,9 +247,9 @@ theorem tau_decay :
   have ht := PMFermionConstants.Values.tau_value
   have hm := PMFermionConstants.Values.muon_value
   refine ⟨by simp, ?_, ?_, ?_, ?_⟩
-  · norm_num [pCharge, Species.charge]
-  · norm_num [pBaryon, Species.baryon]
-  · norm_num [pLepton, Species.lepton]
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
   · simp [pMass, Species.mass]
     linarith [ht.1, hm.2]
 

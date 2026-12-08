@@ -31,8 +31,8 @@ comparison, not a derivation.
 
 - **Composites assembled from carriers.** `Nucleon` builds the proton/neutron configurations
   from three colour-axis carrier slots — charge and baryon number are sums of substrate
-  quantities, not assertions. `CompositeStates` builds meson/baryon cohorts (signed constituent
-  lists).
+  quantities, not assertions. `Composite` is the one composite type: a list of EP catalogue objects whose
+  labels are the sums of the catalogue labels.
 - **Composite mass = occupancy cost.** `CompositeMasses` and `MesonMasses`: a composite costs a
   whole number of substrate cells (`n·α⁻¹ + residual`), or the `Δ²`-based nucleon account. The
   values are certified; the residual terms are the paper's proposed ledgers (status `M`), to be
