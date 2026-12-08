@@ -40,10 +40,12 @@ theorem vub_pull :
   · rw [lt_div_iff₀ (by norm_num)]; linarith [h.1]
   · rw [div_lt_iff₀ (by norm_num)]; linarith [h.2]
 
-theorem solar_pull : |(PMFlavor.Values.pmnsSin2 0 - 0.307) / 0.012| < 0.2 := by
+/-- The solar value `π/10` against NuFIT 6.0 `0.307(12)`: `+0.6σ`. -/
+theorem solar_pull : 0.59 < (PMFlavor.Values.pmnsSin2 0 - 0.307) / 0.012 ∧
+    (PMFlavor.Values.pmnsSin2 0 - 0.307) / 0.012 < 0.60 := by
   have h := PMFlavor.Values.pmnsSin2_bounds 0
   simp only [Matrix.cons_val_zero] at h
-  rw [abs_lt]; constructor
+  constructor
   · rw [lt_div_iff₀ (by norm_num)]; linarith [h.1]
   · rw [div_lt_iff₀ (by norm_num)]; linarith [h.2]
 
