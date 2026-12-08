@@ -33,8 +33,8 @@ at most `12 (m/M_W)⁴`, about `3.5e-11`).
 
 **Open, in order** (B4 is the critical path; B6 to B9 need its integrand):
 1. **B4 F1 on the substrate.**
-   (a) Basis transport: write `RadiativeDiagrams`' tool-basis kernels in `VATrace.g` with the native
-   identification (`NativeExternal.g_eq`); (b) the virtual part from the substrate kernels: vertex and
+   (a) Basis: done. `RadiativeDiagrams` is written in `VATrace.g`, which is the native gamma set
+   (`NativeExternal.g_eq`); the tool's basis matters only for its numerical checks. (b) the virtual part from the substrate kernels: vertex and
    self-energies with `SpinorVertex.propagator_ward` cancelling the UV log, finite parts by
    `FiniteKernel.zone_finite` (error `O(a² M²)`); (c) the real-emission rate with the measure of B1 and
    B2; (d) IR: with the torus cutoff `2π/L` in place of the photon mass, the virtual and real logs
