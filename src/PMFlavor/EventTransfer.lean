@@ -58,7 +58,11 @@ FC is a unitary completion (`forward_completion`). The two forward steps `2 → 
 `0 ← 2` with `κ₂ κ₀` (`forward_two_step`), and the class-`1` entry `2 ← 0` gets nothing
 (`forward_corner`): FC is `w = 0`. Any power series in `A` (exponential, Cayley) uses
 reverse-reverse routes (`Nᴴ²/2` in `A²/2`), so it is not FC. FC is not derived: it reads
-`reverse_zero` as a statement about all routes inside one event.
+`reverse_zero` as a statement about all routes inside one event. The data select it given the PM
+amplitudes (`κ₀ = π/14`, `κ₂ = |V_cb|`, `κ₁ = s₁₃`, `Φ = 68.2°`): `w = 0` gives `|V_ub| = 0.00361`,
+`|V_td| = 0.00861` (data `0.00382(20)`, `0.00860(20)`); the exponential `w = ½` gives `0.0047` for
+both (`+4σ`, `−19σ`); `w = 1` swaps the two. So the class-`0` change (the refresh's own) comes
+first inside the event; deriving that order is open (PMFlavor TODO).
 
 **The cycle phase.** Rephasing the label states leaves only the product of the three changes round
 the cycle, `κ₀κ₁κ₂` (`cycle_invariant`); its argument `Φ` is the holonomy of the directed 3-cycle,
@@ -66,9 +70,9 @@ the only place a phase of `J` can sit. Under FC the class-`1` entry is `κ₁` a
 `|κ₁ − conj(κ₀κ₂)|`, with `|·|² = |κ₁|² + |κ₀κ₂|² − 2|κ₀κ₁κ₂| cos Φ` (`fc_corner`). So under FC a flat
 holonomy (`Φ = 0` or `π`) makes the three sizes collinear.
 
-The amplitudes `κ c` depend on where the carriers sit relative to the reference axis (off the axis:
-two legs, amplitude; on the axis: one leg, probability; `NodeElimination`): `ConductionRule` gives the
-in-cycle one, `TransferAmplitude` the other-wall node one; the reference-wall node one is open. So
+The amplitudes `κ c` are path conductances read by the sector readout (`ConductionRule.readout`:
+amplitude `G` for a coloured record, probability `G` for a lepton; the count of records an event
+moves, `PMHadrons.EventPassages`): `ConductionRule` gives the in-cycle one, `TransferAmplitude` the other-wall node one; the reference-wall node one is open. So
 there are two matrices, `J` for carriers off the axis and for carriers on it. If the persisting states
 are the label states, the observed matrix is `J` (normalized, with the dressing); otherwise it is
 `U_uᴴ J U_d`, with `U` the persistence rotation of each protocol (PMAction's wire; protocols from
