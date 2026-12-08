@@ -52,8 +52,9 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
       `2Γ/m`. With the E8 width (`TopWidth`, about 1.5 GeV at the budget mass) it is
       `f/(16π) = 0.0176` (`f = (1 − g²/2)²(1 + g²)`), giving 172.565 GeV, -0.02 sigma. Uses the
       same fact that makes the t special (it decays before colour reads it). Needs: the Rule 3
-      ledger with an open channel, and why the cycle is `2/m`; nothing in E8 supplies the `2/m`
-      yet. Neither reading can be tested against the other: they differ by 13 MeV in the mass.
+      ledger with an open channel, and why the cycle is `2/m`; the substrate rules it out: its
+      clock is the tick, and over one tick the t's decay is `Γ/Δ ≈ 70` (`TopReading`), not a small
+      share; `2/m` is the record's Compton period, which is no substrate object. Neither reading can be tested against the other: they differ by 13 MeV in the mass.
     - *One coupling event*, `y = 1 − α`: 172.83 GeV, +0.9 sigma. Excluded: reflected power `α`,
       `y = √(1 − α)`, 173.47 GeV, +3.1 sigma.
     The two leading candidates differ by 0.7 % in the reserve; the data cannot separate them, and
