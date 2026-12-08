@@ -25,7 +25,7 @@ Each decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; t
   radiative and W effects and higher orders. No tau two-loop coefficient is supplied.
 - **Muon lifetime enclosure.** Tighten it: the interval contains MuLan's central value, but its e8p
   midpoint is +2.00 sigma because the interval is about 5 sigma wide.
-- **Registry identifications.** The mass-row, measure, external-amplitude, all-final threshold and
+- **Registry identifications.** The mass-row, measure, external-amplitude and
   survival-family identifications (`DecayPremises.workList`).
 
 ## Channels and transitions
@@ -36,7 +36,7 @@ Each decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; t
 - **Catalogue states to records** for the rows beyond the leptons (FC `RowRecord`).
 - **External states.** Bind external states to admitted decay executions (`ExternalStates`). A
   generation-changing current needs its Map (PMFlavor).
-- **Nearest cheaper final** (`SectorStability`).
+- **Nearest cheaper final** (`SectorStability.NearestGap`): a least gap for the mu and tau records.
 - **Charged-current-only rule and neutrino thresholds.** Q/B/L alone allow the radiative final
   (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`); consume PMFlavor's
   radiative suppression result.

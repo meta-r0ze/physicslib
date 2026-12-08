@@ -9,6 +9,7 @@
 | Measure | `ElectronMeasure`, `PolarMeasure`, `PhaseSpace`, `PairTransport`, `PairIsotropy`, `PairShell`, `PairSphere`, `ContinuumPair`, `PairInvariantSpectrum`, `NullBoost` |
 | Radiative and W | `MuonRadiativeLog`, `RadiativeIntegrals`, `RadiativeFactor`, `WExchangeRate` |
 | Survival and rate | `DecayLaw`, `MeanLife`, `RateModel`, `Widths`, `SectorStability` |
+| Stability | `ElectronThreshold`: the electron record is `ThresholdStable` from the FC rows (`e = 1 < mu, tau`, key from `leptonRowOf`) and the E8 W mass; unread entries keep any nonnegative energy |
 | Transitions and channels | `MuonTransition`, `ExternalStates`, `FinalStateBridge`, `InclusiveMixing`, `ChargedRowReadout` |
 | Finite spectral channel | `BetaLattice`, `LatticeSpectral`, `LeptonLattice`, `SubstrateBridge`, `ScalingObligations` |
 

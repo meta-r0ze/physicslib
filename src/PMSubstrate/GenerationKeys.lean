@@ -3,7 +3,9 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
 
 /-! Canonical D4 glue group, nonzero generation keys and their existing index chart.
-The chart is the former EP/KA placed order, not a physical family assignment.
+The chart is the EP/KA placed order. Which key is which charged-lepton row is a lattice
+fact, not a chart choice: FC `MassHop.ladder_order` (key `(1,0)` = e, `(0,1)` = mu, `(1,1)` = tau;
+`RowTemplate.leptonRowOf`).
 Omitted-class indices are a cyclic reindexing, not a second generation type. -/
 namespace PMSubstrate
 abbrev Glue := ZMod 2 × ZMod 2

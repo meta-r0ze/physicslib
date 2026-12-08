@@ -212,6 +212,11 @@ lemma pi_cert : (3.14159265358979323846 : ℝ) < Real.pi ∧ Real.pi < (3.141592
 
 inductive LeptonRow | e | mu | tau deriving DecidableEq, Repr
 
+/-- **The placed-index to lepton-row map is a lattice fact.** Placed index 1 (key `(1,0)`) has no
+long branch (e), index 0 has long and closing branches (mu), index 2 has only long branches (tau)
+(`lepton_switches`, `MassHop.ladder_order`, `MassHop.ladder_keys`). -/
+def leptonRowOf : Fin 3 → LeptonRow := ![.mu, .e, .tau]
+
 /-- The lepton row values. -/
 def leptonRowValue : LeptonRow → ℝ
   | .e => row eSwitches (leptonProvision 0)

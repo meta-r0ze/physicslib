@@ -17,9 +17,9 @@ or the factor is dropped. The `model` premises form the decay work list (`workLi
 | contact amplitude | Capacity (the spin sum is folded into the phase-space integral) | spin sum derived; external states named |
 | phase-space measure and flux | Capacity | measure from the Lebesgue integral; substrate state count open; flux supplied |
 | massive daughter phase `f(r)` | Capacity | derived (`MassiveWidth`) |
-| threshold | Margin | nearest cheaper final derived; all-final threshold open |
+| threshold | Margin | nearest cheaper final derived; record threshold derived for the electron (`ElectronThreshold`) |
 | charged-current only | Governor | named premise (`SectorStability.ChargedCurrentOnly`) |
-| lepton number | Map | label filter; vertex conservation open |
+| lepton number | Map | label filter; vertex conservation derived (EP `CatalogueRecords`) |
 | radiative (QED) factor | Margin | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`), F1 identification is model, numerically checked only; H2 electron loops checked from the integrand, photonic part supplied |
 | running coupling at the parent mass | Margin (inside the radiative factor) | coefficient from `PMAction.RunningCoefficients` (`MuonDecay.running_coefficient`) |
 | W propagator | Protocol, C (link) | `MuonDecay.wFactor`: E8 M_W; massless scalar coefficient 3/5 proved, truncation/application named |
@@ -68,13 +68,15 @@ def premisesOf : Factor → List Premise
    [⟨"f(r) = 1 - 8r + 8r^3 - r^4 - 12 r^2 log r", upstream, "PMElementaryParticlesDecay.MassiveWidth.closed_width, phase"⟩]
  | .threshold =>
    [⟨"nearest cheaper final with the same Q/B/L (Margin)", upstream,
-      "PMElementaryParticlesDecay.SectorStability; CatalogueSelection.threshold_forbids_decay"⟩,
-    ⟨"all-final threshold over many-body states", model, "EP CatalogueVertices.negative_threshold (record-level: a record spans its left and right channel, so CatalogueSelection.ThresholdStable on a chiral entry fails at e_L -> e_R); the electron instance is EP TODO"⟩]
+      "PMElementaryParticlesDecay.SectorStability.NearestGap; CatalogueSelection.threshold_forbids_decay"⟩,
+    ⟨"all-final threshold over many-body states", upstream,
+      "EP CatalogueSelection.negative_threshold (record level: a record spans its left and right channel); electron: PMElementaryParticlesDecay.ElectronThreshold.electron_threshold_stable (FC rows, E8 W)"⟩]
  | .chargedCurrentOnly =>
    [⟨"ChargedCurrentOnly decay operator", model,
       "PMElementaryParticlesDecay.SectorStability (named; radiative_cheaper shows labels alone do not force it)"⟩]
  | .leptonNumber =>
-   [⟨"joint Q/B/L conservation at each vertex", model, "WalkCharge.wall_charge_iff; CatalogueSelection (EP TODO)"⟩]
+   [⟨"joint Q/B/L conservation at each vertex", upstream,
+      "WalkCharge.wall_charge_iff; EP CatalogueRecords.weak_vertex_allowed, colour_vertex_allowed, scalar_vertex_allowed"⟩]
  | .radiative =>
    [⟨"int_0^1 F1 = pi^2 - 25/4 for the closed-form candidate", upstream, "proved: RadiativeFactor.F1_integral"⟩,
     ⟨"defined regulated muon self-energy kernel is integrable; local term integrates to 1", upstream,

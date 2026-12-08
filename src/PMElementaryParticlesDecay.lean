@@ -27,6 +27,7 @@ import PMElementaryParticlesDecay.MeanLife
 import PMElementaryParticlesDecay.RateModel
 import PMElementaryParticlesDecay.Widths
 import PMElementaryParticlesDecay.SectorStability
+import PMElementaryParticlesDecay.ElectronThreshold
 import PMElementaryParticlesDecay.ExternalStates
 import PMElementaryParticlesDecay.FinalStateBridge
 import PMElementaryParticlesDecay.MuonTransition

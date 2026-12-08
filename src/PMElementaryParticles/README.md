@@ -9,7 +9,7 @@ Data stay in `tools/e8p`.
 | Start here | Modules / guide |
 | --- | --- |
 | Catalogue and labels | `Catalogue`, `CatalogueSpin`, `CatalogueGauge`, `CatalogueSelection`, `EPLabelGen` |
-| Stability thresholds | `CatalogueSelection.ThresholdStable`, `threshold_forbids_decay` |
+| Stability thresholds | `CatalogueSelection.ThresholdStable`, `threshold_forbids_decay`, `negative_threshold` |
 | Units | `SharedUnits`, `PhysicalUnits` |
 | Public EP exports | [Values](Values.lean) |
 | Proof map and open work | [OVERVIEW](OVERVIEW.md), [TODO](TODO.md) |

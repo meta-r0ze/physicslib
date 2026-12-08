@@ -77,7 +77,7 @@ module on the constructed fibre. Physical mode admission is O.
 | The weak vertex acts: a charged weak generator takes each moved channel to its partner | `CatalogueVertices.weak_vertex_nonzero` |
 | The colour vertex acts: a traceless off-diagonal generator recolours a quark channel | `CatalogueVertices.colour_vertex_nonzero` |
 | Every neutral matter channel but the total singlet has a charged weak partner; `ν_R`'s only vertex is the unread mass link | `CatalogueVertices.neutral_matter_observable` |
-| A record spans its left and right channel (`sameRecord`), so stability is over finals without the parent's record; the lightest negative colour-singlet record is stable against every such final | `CatalogueVertices.negative_threshold` |
+| A record spans its left and right channel (`sameRecord`), so stability is over finals without the parent's record; the lightest negative colour-singlet record is stable against every such final; the electron is (FC rows, E8 W) | `CatalogueSelection.negative_threshold`; Decay `ElectronThreshold.electron_threshold_stable` |
 
 ### Gauge and scalar modes (`GaugeModes`)
 
@@ -125,14 +125,16 @@ so no area law is needed.
 | Electric Q | `WalkCharge.free_links`, `wall_charge_iff`; `CatalogueGauge.charged_weak_grade` | Joint charged-vertex conservation |
 | B | PMConstants `BaryonNumber.baryon_flipWeak`, `totalB_perm` | Interacting law |
 | L | `CatalogueSelection.lepton_flipWeak` | Interacting law; neutrino assignment |
-| Energy | PMAction `RestPhaseBridge.exact_energy_conserved` | Many-body thresholds |
+| Energy | PMAction `RestPhaseBridge.exact_energy_conserved`; `CatalogueSelection.negative_threshold` | Thresholds of finals with coloured objects (Hadrons) |
 | Fermion parity | `CatalogueSelection.Allowed` (condition) | P until transported to all vertices |
 
-`CatalogueSelection.ThresholdStable` tests all destructive final lists.
-`threshold_forbids_decay` forbids decay below threshold.
-`single_sector_minimum_insufficient` shows a lowest one-particle energy is not
-enough. The operational Margin of a decay (least energy release to a cheaper
-final) is `SectorStability` in PMElementaryParticlesDecay.
+`CatalogueSelection.ThresholdStable` tests every allowed isolated final that does not contain the
+parent's record (`sameRecord`). It is a record condition: at component level `e_L -> e_R` is
+allowed, so no energy satisfies it. `threshold_forbids_decay` forbids decay below threshold.
+`single_sector_minimum_insufficient` shows a lowest one-particle energy is not enough.
+`negative_threshold` gives it for a negative record below every other negative colour-singlet
+record. The electron instance (`ElectronThreshold`) and the nearest cheaper final of a decay
+(`SectorStability.NearestGap`) are in PMElementaryParticlesDecay.
 
 ## Label selection rules
 

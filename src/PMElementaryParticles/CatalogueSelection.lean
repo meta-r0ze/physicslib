@@ -22,6 +22,16 @@ Stability requires energy conservation and a threshold against all destructive
 final states. Being lightest among single-particle entries of one sector is
 insufficient when a many-body state can have smaller energy. ThresholdStable
 states the missing condition without a mass ordering or measured input.
+
+ThresholdStable is stated for a record, not a chiral component. A catalogue
+entry is one chiral component; a record spans its left and right channel,
+which share the carrier (`sameRecord`). At component level `e_L -> e_R` is
+allowed by labels, so a component condition would need `m(e_L) < m(e_R)` and
+the reverse: it holds for no energy. The finals are isolated objects (colour
+singlets): a persisting object is a colour singlet (`IsolatedColour`,
+ColourConfinement), so coloured finals are composites (Hadrons).
+`negative_threshold`: a negatively charged record below every other negative
+colour-singlet record is ThresholdStable.
 -/
 noncomputable section
 namespace PMElementaryParticles.CatalogueSelection
@@ -106,9 +116,26 @@ theorem single_sector_minimum_insufficient (g : PMSubstrate.Generation) :
 def finalRestEnergy (energy : Object → ℝ) (final : List Object) : ℝ :=
   (final.map energy).sum
 
-/-- A condition on all allowed final lists, not just on the single-particle ordering. -/
+/-- Two catalogue entries belong to one record: same conjugation, generation and carrier (axis and
+sign); a record spans its left and right channel. -/
+def sameRecord : Object → Object → Prop
+  | .inl (b, g, c), .inl (b', g', c') =>
+      b = b' ∧ g = g' ∧ CarrierChannels.axis c = CarrierChannels.axis c' ∧
+        CarrierChannels.positiveSign c = CarrierChannels.positiveSign c'
+  | _, _ => False
+
+instance instDecidableSameRecord : (a b : Object) → Decidable (sameRecord a b)
+  | .inl (b, g, c), .inl (b', g', c') =>
+      inferInstanceAs (Decidable (b = b' ∧ g = g' ∧ CarrierChannels.axis c = CarrierChannels.axis c' ∧
+        CarrierChannels.positiveSign c = CarrierChannels.positiveSign c'))
+  | .inl _, .inr _ => isFalse fun h => h
+  | .inr _, _ => isFalse fun h => h
+
+/-- **Record threshold**: every allowed isolated final that does not contain the parent's record
+weighs more than the parent. A condition on all final lists, not on a single-particle ordering. -/
 def ThresholdStable (energy : Object → ℝ) (p : Object) : Prop :=
-  ∀ final, Allowed p final → p ∉ final → energy p < finalRestEnergy energy final
+  ∀ final, Allowed p final → (∀ o ∈ final, colourSinglet o) → (∀ o ∈ final, ¬ sameRecord o p) →
+    energy p < finalRestEnergy energy final
 
 /-- The stable set is a function of an unselected energy assignment. -/
 def stableCandidates (energy : Object → ℝ) : Set Object :=
@@ -121,8 +148,40 @@ def longLivedCandidates (hazard : Object → ℝ) (maximumRate : ℝ) : Set Obje
 /-- The energy inequality allows kinetic energy in the final state. -/
 theorem threshold_forbids_decay (energy : Object → ℝ) (p : Object)
     (hs : ThresholdStable energy p) (final : List Object) (ha : Allowed p final)
-    (hd : p ∉ final) (he : finalRestEnergy energy final ≤ energy p) : False :=
-  (not_lt_of_ge he) (hs final ha hd)
+    (hcol : ∀ o ∈ final, colourSinglet o) (hrec : ∀ o ∈ final, ¬ sameRecord o p)
+    (he : finalRestEnergy energy final ≤ energy p) : False :=
+  (not_lt_of_ge he) (hs final ha hcol hrec)
+
+/-- **A negatively charged record below every other negative colour-singlet record is
+ThresholdStable**: `Allowed` conserves charge, so some final object is negative; it is heavier than
+the parent and the rest weigh nonnegatively. -/
+theorem negative_threshold (energy : Object → ℝ) (p : Object) (hp : (labels p).electric < 0)
+    (hnn : ∀ o, 0 ≤ energy o)
+    (hlight : ∀ o, colourSinglet o → (labels o).electric < 0 → ¬ sameRecord o p → energy p < energy o) :
+    ThresholdStable energy p := by
+  intro final ha hcol hrec
+  have hsum : (final.map (readLabel .electric)).sum < 0 := by
+    rw [ha.1 .electric]
+    exact hp
+  have hneg : ∃ o ∈ final, (labels o).electric < 0 := by
+    by_contra hno
+    push Not at hno
+    have : 0 ≤ (final.map (readLabel .electric)).sum := by
+      apply List.sum_nonneg
+      intro x hx
+      obtain ⟨o, ho, rfl⟩ := List.mem_map.mp hx
+      exact hno o ho
+    linarith
+  obtain ⟨o, ho, hoq⟩ := hneg
+  have h1 := hlight o (hcol o ho) hoq (hrec o ho)
+  have h2 : energy o ≤ finalRestEnergy energy final := by
+    unfold finalRestEnergy
+    apply List.single_le_sum
+    · intro x hx
+      obtain ⟨o', _, rfl⟩ := List.mem_map.mp hx
+      exact hnn o'
+    · exact List.mem_map_of_mem ho
+  linarith
 
 /-- A counterexample to inferring stability from a single-particle minimum alone. -/
 theorem neutral_radiation_unbounded (p : Object) (n : ℕ) :
