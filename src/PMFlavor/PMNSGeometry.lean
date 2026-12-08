@@ -118,16 +118,18 @@ time axis, the spatial axes equivalent; `DressingEvent.event_law_spatial`), each
 probability is `(D − 1) α`. -/
 theorem reactor_event_outlets (w f : Fin 4 → ℝ) (hf0 : f 0 = 0) (hZ : 0 < ∑ j, w j * f j)
     (h12 : w 1 * f 1 = w 2 * f 2) (h13 : w 1 * f 1 = w 3 * f 3) :
-    (Finset.univ.filter fun i : Fin 4 => w i * f i / (∑ j, w j * f j) ≠ 0).card =
-        PMSubstrate.E8Values.D - 1 ∧
+    w 0 * f 0 / (∑ j, w j * f j) = 0 ∧
+      w 1 * f 1 / (∑ j, w j * f j) = 1 / ((PMSubstrate.E8Values.D : ℝ) - 1) ∧
+      w 2 * f 2 / (∑ j, w j * f j) = 1 / ((PMSubstrate.E8Values.D : ℝ) - 1) ∧
+      w 3 * f 3 / (∑ j, w j * f j) = 1 / ((PMSubstrate.E8Values.D : ℝ) - 1) ∧
       PMNS.sineSquared 2 = ((PMSubstrate.E8Values.D : ℝ) - 1) * (1 / PMSubstrate.geometricIndex) := by
   obtain ⟨h0, h1, h2, h3⟩ := DressingEvent.event_law_spatial w f hf0 hZ h12 h13
-  refine ⟨?_, ?_⟩
-  · have : (Finset.univ.filter fun i : Fin 4 => w i * f i / (∑ j, w j * f j) ≠ 0) =
-        {1, 2, 3} := by
-      ext i; fin_cases i <;> simp [h0, h1, h2, h3]
-    rw [this, PMSubstrate.E8Values.D_eq]; decide
-  · rw [PMSubstrate.E8Values.D_eq]
-    norm_num [PMNS.sineSquared, div_eq_mul_inv]
+  have hD : ((PMSubstrate.E8Values.D : ℝ) - 1) = 3 := by
+    rw [PMSubstrate.E8Values.D_eq]; norm_num
+  refine ⟨h0, ?_, ?_, ?_, ?_⟩
+  · rw [h1, hD]
+  · rw [h2, hD]
+  · rw [h3, hD]
+  · rw [hD]; norm_num [PMNS.sineSquared, div_eq_mul_inv]
 
 end PMFlavor.PMNSGeometry
