@@ -8,7 +8,7 @@ interface (FC `MassInterface.coupling_bounds`: `y = 1` exactly when the interfac
 `v` is the E8 VEV (`PMConstants.ElectroweakBounds.vev_bounds`). Against the measured top mass
 172.57(29) GeV (PDG; ATLAS + CMS 172.52(33)):
 
-* `zero_reserve_excluded`: `y = 1` (FC `ZeroReserveIdentification`, the named B-only reservation
+* `zero_reserve_excluded`: `y = 1` (the retired zero reserve; the B-only reservation
   policy `ColourRecord.reserved` for an unread record) gives `v/√2 = 174.10`, more than `5σ` high.
 * `three_cells_fit`: a reserve of three of the `D × Δ = 172` grid cells, `y² = 169/172`, gives
   `172.578`, inside `1σ`. A candidate reading, not adopted (FC TODO).
