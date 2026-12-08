@@ -500,6 +500,25 @@ theorem rest_on_time_steps : ∀ c : Fin 3,
       (longBranchesC 1 (.inl (c,0)) (.inr (.inl (c,0))))).Perm [0, 4] := by
   decide +kernel
 
+/-- Closing time orientations at rest: time steps whose long-branch count is zero. -/
+def closingTimeSteps (g : Fin 3) (cL cR : Channels) : ℕ :=
+  (((packets g cL).filter isTimeStep).map (longBranchesC g cL cR)).count 0
+
+/-- **d (and the electron) close on both time orientations, `chi` of them; u on one.** -/
+theorem closing_time_steps : ∀ c : Fin 3,
+    closingTimeSteps 1 (leptonL 1) (leptonR 1) = PMSubstrate.E8Values.chi ∧
+      closingTimeSteps 1 (.inl (c,1)) (.inr (.inl (c,1))) = PMSubstrate.E8Values.chi ∧
+      closingTimeSteps 1 (.inl (c,0)) (.inr (.inl (c,0))) = 1 := by
+  intro c
+  obtain ⟨he, hd, hu⟩ := rest_on_time_steps c
+  refine ⟨?_, ?_, ?_⟩
+  · rw [closingTimeSteps, he.count_eq]
+    all_goals simp [PMSubstrate.E8Values.chi_eq]
+  · rw [closingTimeSteps, hd.count_eq]
+    all_goals simp [PMSubstrate.E8Values.chi_eq]
+  · rw [closingTimeSteps, hu.count_eq]
+    all_goals simp
+
 /-- [Tier rule] A record with a rest packet (no long branch) keeps it: a point (0).
 Otherwise it must cover every packet: if every packet has a closing branch, long
 branches are dropped: a line (1); if some packet has none, they are carried: an area (2). -/

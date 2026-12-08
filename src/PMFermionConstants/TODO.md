@@ -25,15 +25,18 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
     (`s_over_mud`). No existing row changes. In place: the composite-level pricing
     (`CorrectionsII.SplitPricing`, `split_merges`: merged it is `DynamicalPricing`), the two
     spin-half covers (`LightPair.two_spin_half_covers`), the split (`pair_split`) and the nucleon's
-    `-pi D` (Hadrons `NucleonBase.base_residual_pair_covering`). Left: the instance itself, that the
-    covering records include the phase and only the owner saves it (`BoundaryHolonomyOwnsPath`), from
-    the nucleon's `CompositeExecution` (`NucleonInterface`).
+    `-pi D` (Hadrons `NucleonBase.base_residual_pair_covering`). Left: the nucleon instance. It
+    reduces to two readings: only the path owner saves (`BoundaryHolonomyOwnsPath`, already a cited
+    definition) and the record whose state accrues a holonomy includes it (new). A colour part owns
+    no path (EP `coloured_support_unbounded`); the nucleon owns its sphere (`no_flux_admissible`).
   * `ClosureByDown` (the split): closing a sphere takes chi full turns; d has chi = 2 closing time
     orientations, u one, so d closes it; u keeps its cone D (`row_u`) and the closure is booked once:
     d = 2 pi chi - D, mu/md = 1/(pi - 1) = 0.4669 (`u_over_d`), ms/md = 19.965 (`s_over_d`; 19.89(48)),
     Q = 22.6 (eta -> 3 pi: 22.3(8)). Alternative 1 : 2 by orientations gives 0.5. PM-3's hypercharge
-    table types u_R as manifold (D) and d_R as reflection (chi), as this reading does. To prove: one
-    full turn per closing time orientation, and why u's cone lies inside the closure.
+    table types u_R as manifold (D) and d_R as reflection (chi), as this reading does. In place: d's closing
+    orientations equal the sphere's turns (`MassHop.closing_time_steps`,
+    `LightPair.down_orientations_are_turns`). Left: one turn per orientation as an execution fact,
+    and why u's cone D lies inside the closure (booked once).
   * Composite side (review 2026-12-07): the nucleon base is `Delta^2 - pi D - 1/D` (Hadrons
     `NucleonBase.base_eq_causalCone`), and `pi D = 2 pi chi` (D = 2 chi): the same 4 pi, subtracted,
     in the same event units as the rows. Its `-pi D` is still an unexplained residual

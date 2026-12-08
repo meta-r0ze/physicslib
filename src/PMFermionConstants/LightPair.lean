@@ -1,5 +1,6 @@
 import PMFermionConstants.RowTemplate
 import Mathlib.Analysis.Real.Pi.Bounds
+import PMSubstrate.Descartes
 
 /-!
 # The light pair holds its composite's boundary covering
@@ -30,10 +31,10 @@ shared base; the pion (`q qbar`) has no `ud` pair and no such term.
 The reading leaves every existing row unchanged. Its one sharp consequence is the isospin-symmetric
 ratio: with `(u + d)/2 = pi chi`, `s_over_mud` gives `ms/mud = 27.220` (FLAG 2024: `27.23(10)`).
 
-**The split (reading `ClosureByDown`, not proved).** Closing a sphere takes `chi` full turns
-(`2 pi chi`; the registry's "chi full turns to close"). d's two time steps both close every branch,
-u's only one (`MassHop.rest_on_time_steps`), so d is the record with `chi = 2` closing time
-orientations: one full turn on each closes the sphere. u holds its tier-0 cone `D` (`row_u`). The
+**The split (reading `ClosureByDown`).** Closing a sphere takes `chi` full turns
+(`PMSubstrate.Descartes.sphere_two_turns`). d closes on both time orientations, `chi` of them; u on
+one (`MassHop.closing_time_steps`). The counts agree (`down_orientations_are_turns`); the reading is
+one full turn per closing orientation, so d closes the sphere. u holds its tier-0 cone `D` (`row_u`). The
 closure is booked once for the pair, so d holds what u does not: `downPair = 2 pi chi - D`. Then
 `u_over_d`: `mu/md = 1/(pi - 1) = 0.4669` (FLAG 2024 0.465(24), BMW 0.485(19)) and `s_over_d`:
 `ms/md = 19.965` (19.89(48)).
@@ -123,5 +124,18 @@ theorem pair_split {dPair dWhole : ℝ} {pair whole : PersistenceMechanics.Ledge
     pair.net = dPair + pairCovering ∧ whole.net = dWhole - pairCovering ∧
       DynamicalPricing (dPair + dWhole) pairCovering (mergeEntries pair whole) :=
   ⟨(split_nets h).1, (split_nets h).2, split_merges h⟩
+
+/-! ## d's closing orientations are the sphere's turns -/
+
+/-- **d has as many closing time orientations as the sphere has full turns to close.** Closing a
+`chi = 2` surface takes two full turns for any triangulation (`PMSubstrate.Descartes.sphere_two_turns`);
+d closes on both time orientations, `chi` of them (`MassHop.closing_time_steps`). `ClosureByDown`
+reads this equality of counts as one turn per orientation. -/
+theorem down_orientations_are_turns {V F E : ℕ} (T : PMSubstrate.Descartes.Triangulation V F)
+    (hE : 3 * F = 2 * E) (hχ : (V : ℝ) - E + F = 2) (c : Fin 3) :
+    (∑ v, PMSubstrate.Descartes.defect T v) / (2 * Real.pi) =
+      (MassHop.closingTimeSteps 1 (.inl (c, 1)) (.inr (.inl (c, 1))) : ℝ) := by
+  rw [PMSubstrate.Descartes.sphere_two_turns T hE hχ, (MassHop.closing_time_steps c).2.1, chi_eq]
+  norm_num
 
 end PMFermionConstants.LightPair
