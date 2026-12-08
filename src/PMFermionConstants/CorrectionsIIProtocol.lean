@@ -112,8 +112,7 @@ theorem split_merges {dP dW g : ℝ} {part whole : LedgerSigns.Entry}
 theorem split_nets {dP dW g : ℝ} {part whole : LedgerSigns.Entry}
  (h : SplitPricing dP dW g part whole) : part.net=dP+g ∧ whole.net=dW-g := by
  obtain ⟨h1,h2,h3,h4⟩ := h
- simp only [LedgerSigns.Entry.net,h1,h2,h3,h4]
- constructor <;> ring
+ exact ⟨by simp [LedgerSigns.Entry.net,h1,h2],by simp [LedgerSigns.Entry.net,h3,h4]⟩
 
 /-- Endpoint phase does not specify its dynamical/geometric decomposition. -/
 theorem phase_origin_not_identified :
