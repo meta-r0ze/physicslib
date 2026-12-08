@@ -26,9 +26,13 @@ gave the earlier solar form `sin(π/10) = 1/(2φ) = 0.3090`) is retired: on the 
 (`E8PConstants.CandidateTests.quark_share_fits`, `rotation_excluded`). One rule for both sectors
 then fixes `sin²θ₁₂ = π/10 = 0.3142` (JUNO first data `0.3092 ± 0.0087`, `+0.6σ`).
 
-Premises inherited: the aperture reading and its normalization (`HalfTurnAperture`), and that the
-quark/lepton amplitude-versus-probability split of the node crossings applies to the in-cycle
-transfer as well.
+Premises: Closure's equal share and PM-4's interface-limited conduction across the unit boundary
+(`HalfTurnAperture`, both cited readings; `in_cycle_share`). Open: that the quark/lepton
+amplitude-versus-probability split of the node crossings applies to the in-cycle transfer. The
+node rule splits by leg count (`NodeElimination`); the in-cycle transfer has no node, so the split
+would have to come from the axis: a lepton-axis state passes through the reference's own conductor
+(Landauer: probability), a colour state couples to its partner through a link admittance
+(`KronSeries`: amplitude).
 -/
 
 noncomputable section

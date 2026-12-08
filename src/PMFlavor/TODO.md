@@ -14,10 +14,12 @@ comparison formula (A) from them.
   (N = 14 for quarks, 10 for leptons; counts proved, `HalfTurnMixing`). The quark data fix the
   generator reading (π/14 = 0.22440 against |Vus| = 0.22434(29); sin(π/14) is -6 sigma), and the one
   rule for both sectors gives the solar angle `PMNS.sineSquared 0 = π/10` (adopted 2026-12-08;
-  +0.6 sigma to JUNO first data, +0.8 sigma to the post-JUNO global fit). Open: derive the three
-  readings it rests on (`HalfTurnAperture`: equal share across the vector and spinor orbits, the
-  normalization that the channels carry the whole half-turn, the aperture crossing), and the
-  amplitude-versus-probability split for the in-cycle transfer.
+  +0.6 sigma to JUNO first data, +0.8 sigma to the post-JUNO global fit). The three candidate readings
+  now reduce to two cited ones (`HalfTurnAperture.in_cycle_share`): Closure's equal share, and PM-4's
+  interface-limited boundary conduction across the unit boundary (the boundary the node paths run
+  along, `across_along_dual`). Open: the amplitude-versus-probability split for the in-cycle
+  transfer (`ConductionRule`): derive that a colour state's in-cycle coupling is a link admittance
+  and a lepton-axis state's is a passage through the reference's conductor.
 
 - **Zoom-out (2026-12-08): the event's shape is in place; three inputs are open.** `EventTransfer`
   has one event's label-change matrix `J κ` (three entries, one per carrier class), its unitary

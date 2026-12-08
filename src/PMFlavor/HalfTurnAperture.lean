@@ -1,5 +1,6 @@
 import PMFlavor.HalfTurnMixing
 import PMFlavor.KronSeries
+import PMFlavor.TransferGraph
 import PMSubstrate.CapacityBarbier
 import PMKAutomaton.Interface
 
@@ -35,15 +36,24 @@ The `π` in both roles is one quantity, the measure of Barbier's half-turn of di
 (`half_turn_measure`): a boundary is that measure times a width (`boundary_is_measure_times_width`),
 and the refresh, a half-turn, sweeps the same measure as its aperture (`aperture_share`).
 
-Premises, listed separately (status: candidate):
-1. cross-orbit label-blindness: `equal_share_from_closure` assumes invariance under **every**
-   permutation of the channels; the physical type-preserving symmetries keep vector and spinor
-   channels in separate orbits, so the equal share across orbits is Closure's label-blind pricing,
-   not a symmetry;
-2. conductance normalization: the channels together carry the whole half-turn measure `π` as
-   conductance (Barbier gives the measure, not that the transport exhausts it);
-3. the aperture reading: the transfer crosses the refresh through its half-turn of directions,
-   rather than along it.
+Premises (cited PM readings; the normalization and aperture readings of the earlier candidate
+follow from the second):
+1. **Equal share across orbits: Closure.** `equal_share_from_closure` uses invariance under every
+   permutation of the channels, Closure's label-blind price (`HandoffAdmittance.closure_one_price`,
+   the same reading that gives the gravitational handoff `α`). The lattice symmetry alone does not
+   give it: in the automorphisms of one `D₄` sector that keep its vector and spinor carriers
+   (`W(D₄)` with the Hadamard map of `PMSubstrate.ChannelSymmetry`, order 384), the stabilizer of the
+   lepton axis (order 48) has two orbits on the 14 quark channels, sizes 6 and 8.
+2. **Interface-limited conduction: PM-4.** The in-cycle transfer is the continuous, adjacent mode
+   (`in_cycle_is_boundary_conduction`, from `TransferGraph.mode_continuous_iff`), PM-4's boundary
+   conduction, which is interface-limited (`PersistenceMechanics.InformationTransfer`): its
+   conductance is the interface measure over the thickness (`interfaceConductance`). The interface
+   is the unit-width boundary, Barbier length `π`, the same boundary the node paths run along
+   (`across_along_dual`: along it `1/π`, across it `π`); its thickness is one cell. So the channels
+   together carry `π` (the old normalization reading), through the half-turn (the old aperture
+   reading), and each gets `π/N` (`in_cycle_share`).
+
+Open: why a quark in-cycle share is an amplitude and a lepton one a probability (`ConductionRule`).
 -/
 
 namespace PMFlavor.HalfTurnAperture
@@ -107,5 +117,34 @@ theorem equal_share_from_closure (N : ℕ) (hN : 0 < N) (share : Fin N → ℝ)
     Fintype.card_fin, nsmul_eq_mul] at htot
   field_simp
   linarith
+
+/-- **The in-cycle transfer is PM-4's boundary conduction**: adjacent, continuous, and it does not
+expand capacity. -/
+theorem in_cycle_is_boundary_conduction :
+    TransferGraph.mode 0 = .inCycle ∧ (TransferGraph.mode 0).continuous = true ∧
+      (TransferGraph.mode 0).adjacent = true ∧ (TransferGraph.mode 0).expandsCapacity = false := by
+  decide
+
+/-- **Interface-limited conduction.** The conductance of a transfer limited by an interface is the
+interface measure over its thickness (PM-4, Ohm's geometric law). -/
+noncomputable def interfaceConductance (measure thickness : ℝ) : ℝ := ohmic measure thickness
+
+/-- **The unit boundary, run along and crossed.** Along it the conductance is `1/π` (the node
+paths); across it, at unit thickness, `π` (the in-cycle transfer). -/
+theorem across_along_dual :
+    ohmic 1 (Real.pi * 1) * interfaceConductance (Real.pi * 1) 1 = 1 := by
+  have := Real.pi_pos
+  unfold interfaceConductance ohmic
+  field_simp
+
+/-- **The in-cycle share.** Channels in parallel add; if together they carry the interface-limited
+conductance of the half-turn boundary at unit thickness, and Closure prices them alike, each
+carries `π/N`. -/
+theorem in_cycle_share (N : ℕ) (hN : 0 < N) (share : Fin N → ℝ)
+    (hsym : ∀ σ : Equiv.Perm (Fin N), ∀ a, share (σ a) = share a)
+    (htot : ∑ i, share i = interfaceConductance (∫ _θ in (0 : ℝ)..Real.pi, (1 : ℝ)) 1)
+    (i : Fin N) : share i = Real.pi / N := by
+  refine equal_share_from_closure N hN share hsym ?_ i
+  rw [htot, interfaceConductance, half_turn_measure, ohmic, div_one]
 
 end PMFlavor.HalfTurnAperture
