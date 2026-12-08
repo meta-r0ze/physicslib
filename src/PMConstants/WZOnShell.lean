@@ -19,8 +19,11 @@ direction that executes it; `alpha(0)` is the photon's read):
 * `ratio_kept`: `Delta r` scales W and Z together, so the pole ratio stays `1 - clockRatio`.
 
 `Delta r = Delta alpha - (c^2/s^2) Delta rho + remainder`. The leptonic `Delta alpha` from the
-lepton rows is PMFermionConstants `LeptonScreening.deltaAlphaE8` (`0.0312 .. 0.0315`); the hadronic
-`Delta alpha`, the top `Delta rho` and the remainder are open (TODO). `tools/wz_delta_r_check.py`.
+lepton rows is PMFermionConstants `LeptonScreening.deltaAlphaE8` (`0.0312 .. 0.0315`); the top
+`Delta rho` from the t row is PMFermionConstants `TopScreening.deltaRhoE8` (`507/(5504 pi^2)`,
+`0.00933 .. 0.00934`); the hadronic `Delta alpha` and the remainder are open (TODO).
+`read_scale_relation`: the same relation with the screening moved into the coupling read at the
+W's mass. `tools/wz_delta_r_check.py`.
 -/
 
 noncomputable section
@@ -58,5 +61,20 @@ theorem ratio_kept (a me Δr : ℝ) :
   unfold wOnShellSq zOnShellSq
   rw [mass_split]
   ring
+
+/-- **The relation at the read scale.** Splitting `1 − Δr = (1 − Δα)(1 − Δr')`, the screening
+`Δα` moves into the coupling read at the W's mass, `α_read = α(0)/(1 − Δα)` (`ReadScale`: a read is
+evaluated at the mass of the direction that executes it), and the remainder `Δr'` stays:
+`mW² sin² (1 − Δr') = π α_read v²`. -/
+theorem read_scale_relation (a me Δα Δr' : ℝ) (h1 : Δα ≠ 1) (h2 : Δr' ≠ 1) :
+    wOnShellSq a me (1 - (1 - Δα) * (1 - Δr')) * clockRatio * (1 - Δr') =
+      Real.pi * (a / (1 - Δα)) * (vev a me) ^ 2 := by
+  have hα : (1 - Δα) ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
+  have hr : (1 - Δr') ≠ 0 := sub_ne_zero.mpr (Ne.symm h2)
+  have hm := w_mass_law a me
+  unfold wOnShellSq
+  rw [show 1 - (1 - (1 - Δα) * (1 - Δr')) = (1 - Δα) * (1 - Δr') by ring,
+    show Real.pi * (a / (1 - Δα)) * vev a me ^ 2 = Real.pi * a * vev a me ^ 2 / (1 - Δα) by ring, ← hm]
+  field_simp
 
 end PMConstants.WZOnShell

@@ -1,17 +1,16 @@
 # PMConstants — open work
 
-## W and Z masses (`WZOnShell`; review 2026-12-06, `tools/wz_delta_r_check.py`)
+## W and Z masses (`WZOnShell`; review 2026-12-08, `tools/wz_delta_r_check.py`)
 
 The tree on-shell relation is in place (`mW = 78.96`, `mZ = 89.57` at `Delta r = 0`); the pole masses
-need `Delta r ≈ 0.035`, one common factor (`on_shell_relation`, `ratio_kept`). The leptonic
-`Delta alpha = 0.0312 .. 0.0315` is in place (FC `LeptonScreening.deltaAlphaE8_bounds`; alone it
-gives `mW = 80.23`, `mZ = 91.01`).
+need `Delta r ≈ 0.035`, one common factor (`on_shell_relation`, `ratio_kept`; at the read scale,
+`read_scale_relation`). In place from the E8 rows: the leptonic `Delta alpha = 0.0312 .. 0.0315`
+(FC `LeptonScreening`) and the top `Delta rho = 507/(5504 pi^2) = 0.00933` (FC `TopScreening`, from
+the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data hadronic `Delta alpha`
+(0.0277) these give `mW = 80.03`; the SM remainder (about `+0.009`) brings it to 80.40.
 
-- **Hadronic `Delta alpha`** (about `0.028`): needs the hadron spectral function.
-- **Top `Delta rho`** (about `-0.033` in `Delta r`): FC's t row is in place (`TopReserve.top`, 172.578 GeV); compute `Delta rho` from it.
-- **The remainder** (about `+0.009`).
-- **Read scale.** By `ReadScale` the W and Z masses are read at `mW`, `mZ`; `weakSquared`'s
-  `alpha(0)` is the photon's read. State the relation at the read scale.
+- **Hadronic `Delta alpha`** (about `0.028`): needs the hadron spectral function (Hadrons).
+- **The remainder** (about `+0.009`): vertex, box, Higgs and subleading top terms.
 
 ## Premises to name or derive
 
