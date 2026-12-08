@@ -1,6 +1,7 @@
 import PMHadrons.Composite
 import PMHadrons.StrangeCarrier
 import PMFermionConstants.MassHop
+import PMHadrons.NucleonBase
 
 /-!
 # The hadron template's switches, read from the composite
@@ -28,7 +29,11 @@ composite (`Composite`), so they are decided, not declared.
   `-1`). So exactly the baryons close, and exactly the baryons hold the cone and carry `-pi D`
   in the proposed ledgers; the mesons hold cells. One proposed term is left over: `K+`'s `+D pi`.
 
-The hold rule for baryons (the cone) is not read here yet (TODO).
+* `template`: hold (closed: the `Δ²` cone; open: `χ + σℓ` cells) plus the covering term (closed:
+  `-πD`). Every proposed ledger is the template plus a rest: `proton_template`,
+  `neutron_template`, `pionPlus_template`, `pion0_template`, `kaonPlus_template`,
+  `kaon0_template`. The rests (`protonRest`, `neutronRest`, the meson residuals) are what is still
+  to derive.
 -/
 
 noncomputable section
@@ -159,5 +164,79 @@ theorem kaon0_open : ¬ Closes kaon0 := by
   simp only [Closes, netCover, kaon0, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
     cover_d, cover_sbar]
   norm_num
+
+/-! ## The template: hold plus switched terms -/
+
+instance (x : Composite) : Decidable (Closes x) :=
+  inferInstanceAs (Decidable ((0 < netCover x true ∧ 0 < netCover x false) ∨
+    (netCover x true < 0 ∧ netCover x false < 0)))
+
+open PMSubstrate.E8Values in
+/-- **The hold.** A closed composite holds the one-cycle causal cone, `Δ²` events
+(`NucleonBase.causalCone_eq_sq`); an open one holds `χ + σℓ` cells, each a minimal defect
+(`MesonMasses.cellBudget`). -/
+def hold (x : Composite) : ℝ :=
+  if Closes x then (NucleonBase.causalCone : ℝ)
+  else (StrangeCarrier.mesonOccupancy (lineParts x) : ℝ) * MesonMasses.cellBudget
+
+open PMSubstrate.E8Values in
+/-- **The covering term.** A closed composite saves its sphere's covering, `-πD` (FC `LightPair`). -/
+def covering (x : Composite) : ℝ := if Closes x then -(Real.pi * (D : ℝ)) else 0
+
+/-- The template: hold plus the covering term. The charge load and the other residual terms are not
+in it yet. -/
+def template (x : Composite) : ℝ := hold x + covering x
+
+open PMSubstrate.E8Values in
+/-- What the proton's proposed ledger has beyond the template. -/
+def protonRest : ℝ := -(1 / (D : ℝ)) + (sigma : ℝ) * CompositeMasses.zTol -
+  CompositeMasses.zMar / (chi : ℝ) - PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))
+
+open PMSubstrate.E8Values in
+/-- What the neutron's proposed ledger has beyond the template. -/
+def neutronRest : ℝ := -(1 / (D : ℝ)) + (sigma : ℝ) / 2 +
+  ((sigma : ℝ) - (chi : ℝ)) * CompositeMasses.zTol - CompositeMasses.zMar
+
+theorem proton_template : CompositeMasses.proton = template proton + protonRest := by
+  simp only [template, hold, covering, proton_closes, ↓reduceIte, NucleonBase.causalCone_eq_sq]
+  unfold CompositeMasses.proton CompositeMasses.base protonRest
+  push_cast
+  ring
+
+theorem neutron_template : CompositeMasses.neutron = template neutron + neutronRest := by
+  simp only [template, hold, covering, neutron_closes, ↓reduceIte, NucleonBase.causalCone_eq_sq]
+  unfold CompositeMasses.neutron CompositeMasses.base neutronRest
+  push_cast
+  ring
+
+theorem pionPlus_template :
+    MesonMasses.pionPlus = template pionPlus + MesonMasses.pionPlusResidual := by
+  rw [MesonMasses.pionPlus_cells]
+  simp only [template, hold, covering, pionPlus_open, ↓reduceIte, pion_cells_from_parts.1,
+    MesonMasses.pionCells, PMSubstrate.E8Values.chi_eq, Nat.cast_ofNat, add_zero]
+  all_goals ring
+
+theorem pion0_template :
+    CompositeMasses.pion0 = template pion0 + MesonMasses.pion0Residual := by
+  rw [MesonMasses.pion0_cells]
+  simp only [template, hold, covering, pion0_open, ↓reduceIte, pion_cells_from_parts.2,
+    MesonMasses.pionCells, PMSubstrate.E8Values.chi_eq, Nat.cast_ofNat, add_zero]
+  all_goals ring
+
+theorem kaonPlus_template :
+    CompositeMasses.kaonPlus = template kaonPlus + MesonMasses.kaonPlusResidual := by
+  rw [MesonMasses.kaonPlus_cells]
+  simp only [template, hold, covering, kaonPlus_open, ↓reduceIte, kaon_cells_from_parts.1,
+    MesonMasses.kaonCells, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
+    Nat.cast_ofNat, add_zero]
+  all_goals ring
+
+theorem kaon0_template :
+    CompositeMasses.kaon0 = template kaon0 + MesonMasses.kaon0Residual := by
+  rw [MesonMasses.kaon0_cells]
+  simp only [template, hold, covering, kaon0_open, ↓reduceIte, kaon_cells_from_parts.2,
+    MesonMasses.kaonCells, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
+    Nat.cast_ofNat, add_zero]
+  all_goals ring
 
 end PMHadrons.HadronForm
