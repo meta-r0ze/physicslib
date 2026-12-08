@@ -177,3 +177,8 @@ backward change (`eventCount`). A route inside one counted event has no backward
 change (`one_event_iff`), so its operator is a power of the event's change
 (`one_event_route`, `one_event_second_order`). PMFlavor uses it for the order
 inside a charged-current event (`EventTransfer.counted_event_corner`).
+
+`TickRegistration` says what one tick counts: its distinct (type, landing) steps other than the
+refresh (`registered`). Equivalent attempts merge (`steps_merge`), a tick that only returns
+counts nothing (`return_free`), internal factors with one outcome are one event
+(`one_outcome_one_event`), and a decay tick's events are its distinct finals (`channel_events`).

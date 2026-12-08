@@ -8,7 +8,11 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
 1. **Protocol: counted events.** Turns coherent exchange into registered events. Flavor's order
    inside one event is done from Toll's count alone (`PersistenceMechanics.RouteCount`, PMFlavor
    `EventTransfer.counted_event_corner`: a backward change is a conjugate event, so one event has
-   only forward routes, `w = 0`). Left: the instrument itself (below).
+   only forward routes, `w = 0`). The instrument is `PersistenceMechanics.TickRegistration`: a
+   tick's events are its distinct (type, landing) steps other than the refresh, so a coherent
+   exchange that returns to the refresh registers nothing (`return_free`) and a tick's internal
+   factors with one outcome are one event (`one_outcome_one_event`). Left: apply it to
+   `RestProtocol`'s exchange (its locked eigenmode returns each tick).
 2. **The cycle phase (`SubstrateSchedule`).** Item 1 settled the order inside one event; what is
    left for Flavor is the phase `Φ` of the label cycle and its CP orientation. Zoom-out
    (2026-12-08): the three amplitudes are path conductances, real and positive, so `Φ` cannot come
@@ -34,8 +38,8 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    probability `α`, `HandoffAdmittance.handoff_from_conductance`, entering the expected count as
    itself, `PersistenceMechanics.EventCount`). How legs combine is selected by Flavor's data: the
    two-leg path is the series (Kron) admittance `1/(2Z + π)` (PMFlavor `readout_quark_13`, -1.1
-   sigma), not `2α` or `α²` (`SectorToll` docs). Open: the primitive-to-tick registration (which
-   primitives are registered transitions; `RouteCount` covers routes once that is fixed).
+   sigma), not `2α` or `α²` (`SectorToll` docs). Registration is
+   `PersistenceMechanics.TickRegistration` (internal factors with one outcome are one event).
 5. **Node machine** (workload and width, receiver contract, register ownership, typed-sector decay
    contract): last; each needs 1 to 4.
 
@@ -71,9 +75,7 @@ every right species in every generation is such a labelled record (`catalogue_re
 
 ## Sector pillars
 
-- **Protocol: counted events.** The instrument turning coherent wall exchange
-  (`PMAction.RestProtocol.restProtocol_coherent`) into counted events.
-- **Toll: per-leg price.** Work order item 4.
+- **Protocol: counted events.** Work order item 1 (apply `TickRegistration` to `RestProtocol`).
 - **Map: colour evolution.** Work order item 3.
 
 ## Node machine

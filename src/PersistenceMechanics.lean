@@ -36,4 +36,5 @@ import PersistenceMechanics.MinimumMargin
 import PersistenceMechanics.LedgerSigns
 import PersistenceMechanics.EventCount
 import PersistenceMechanics.RouteCount
+import PersistenceMechanics.TickRegistration
 import PersistenceMechanics.ReadSurvival

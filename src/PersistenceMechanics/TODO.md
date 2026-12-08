@@ -30,6 +30,6 @@ premises owned, by the libraries that use them:
   whole's record (PMAction TODO).
 - `StationaryNecessity`: PMAction `Execution.VacuumCell`, PMConstants `VacuumCellService`.
 - `DecayChannel`: the handoff law of a transition (PMAction `CompositeTransition`, `HandoffUpdate`, Decay
-  `MuonTransition`, `DecayLaw`); its per-tick cost from the substrate is open in the Decay TODO.
+  `MuonTransition`, `DecayLaw`); its event family is the final cohorts (`TickRegistration.channel_events`); each cohort's probability is the channel's input (Decay TODO).
 - `MinimumMargin`, `LedgerSigns`: applied in PMFermionConstants (`SectorMargin`, `SectorLedger`,
   `CorrectionsIIMargin`, ...); their application premises are FC's (`CoefficientPremises.workList`).

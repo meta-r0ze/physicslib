@@ -14,9 +14,10 @@ the persistence hazard makes the decay rate `β · costRate`. The lifetime is th
 
 This is the bridge the review asked for: `channelRate_eq` proves
 `rate = β · costRate` on the actual event families, and the cost comes from the
-substrate transition ledger, not from a measured lifetime. What is still a model
-choice is **which transition family a given nuclear channel uses**; that is the
-remaining binding/rate input, not an outside numerical rate.
+substrate transition ledger, not from a measured lifetime. The family is the channel's
+final cohorts: one registered event per distinct final per tick
+(`PersistenceMechanics.TickRegistration.channel_events`; Protocol merges equivalent attempts).
+What stays input for a given channel is the probability of each cohort.
 -/
 
 noncomputable section

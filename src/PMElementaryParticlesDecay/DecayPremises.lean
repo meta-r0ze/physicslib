@@ -51,7 +51,7 @@ def premisesOf : Factor → List Premise
    [⟨"exact tick survival exp(-beta c n)", upstream,
       "PMElementaryParticlesDecay.DecayLaw.ticks_exact; PersistenceMechanics.EventCount.survival_factorizes"⟩,
     ⟨"rate = beta x cost rate on the channel's event family", upstream, "PMElementaryParticlesDecay.RateModel.channelRate_eq"⟩,
-    ⟨"which transition family a decay channel uses", model, "PMElementaryParticlesDecay.RateModel"⟩]
+    ⟨"which transition family a decay channel uses: its final cohorts, one registered event per distinct final per tick", upstream, "PersistenceMechanics.TickRegistration.channel_events; RateModel"⟩]
  | .amplitude =>
    [⟨"spin-averaged contact amplitude 64 G^2 (p.kbar)(p_e.k)", upstream,
       "PMElementaryParticlesDecay.SpinorRateBridge (bilinear spin sum); MuonRate.rest_frame"⟩,

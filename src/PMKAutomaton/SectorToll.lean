@@ -10,8 +10,10 @@ A RegisteredTransition has strictly ordered integer tick endpoints. Its
 duration is therefore at least one tick, and such a transition schedule
 satisfies the generic positive duration-floor / no-Zeno mechanism. This scope
 is explicit: a root word's internal factors or multiple simultaneous changes
-are not thereby distinct one-tick transitions. A physical primitive-to-clock
-registration must be supplied before claiming this floor for all primitives.
+are not thereby distinct one-tick transitions. Which primitives are registered is
+`PersistenceMechanics.TickRegistration`: inside one tick, steps of one type landing on one state
+are one event (Protocol), steps returning to the refresh are none, and a different type (a
+conjugate change) is its own event.
 
 The other Toll reading is a transition's persistence probability, as in
 PersistenceEvents.toll_persistence. With unit primitive toll a marginal event
