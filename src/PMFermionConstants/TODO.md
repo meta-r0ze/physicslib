@@ -43,13 +43,17 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
     - *Unread colour cells*: the three colour-label cells of the `D × Δ = 172` grid are not
       transmitted because colour never reads the t (read colour rows hold one reference cell,
       payload 171/172, `ColourRecord.payload_fraction`). `y² = 169/172`: 172.578 GeV, +0.03 sigma
-      (e8p `TopReserve.three_cells_fit`). Needs: why three cells reflect and the reference cell is
-      not held. Integer cell counts `k = 2` (+0.9 sigma) and `k = 4` (-1.7 sigma) are the neighbours.
+      (e8p `TopReserve.three_cells_fit`). Written in E8 terms (`TopReserve`): a colour read takes one tick
+      (`TopReading`), uses one cell per direction at that tick, and its events are the `D − 1`
+      spatial cells (the time direction carries none, the event law the dressing and reactor
+      use), so the reserve is `(D − 1)/(D Δ) = 3/172`. Needs: that a read that never completes
+      reflects its cells (one premise). Integer cell counts `k = 2` (+0.9 sigma) and `k = 4` (-1.7 sigma) are the neighbours.
     - *Decay reserve*: the reserve is the power the record spends on its own open decay channel,
       `2Γ/m`. With the E8 width (`TopWidth`, about 1.5 GeV at the budget mass) it is
       `f/(16π) = 0.0176` (`f = (1 − g²/2)²(1 + g²)`), giving 172.565 GeV, -0.02 sigma. Uses the
       same fact that makes the t special (it decays before colour reads it). Needs: the Rule 3
-      ledger with an open channel, and why the cycle is `2/m`.
+      ledger with an open channel, and why the cycle is `2/m`; nothing in E8 supplies the `2/m`
+      yet. Neither reading can be tested against the other: they differ by 13 MeV in the mass.
     - *One coupling event*, `y = 1 − α`: 172.83 GeV, +0.9 sigma. Excluded: reflected power `α`,
       `y = √(1 − α)`, 173.47 GeV, +3.1 sigma.
     The two leading candidates differ by 0.7 % in the reserve; the data cannot separate them, and
