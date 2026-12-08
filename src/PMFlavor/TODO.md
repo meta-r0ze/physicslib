@@ -3,7 +3,9 @@
 - **GST check with FC's rows.** FC gives sqrt(md/ms) = 0.2238 and sqrt(mu/mc) = 0.0445; the form
   |Vus| = |sqrt(md/ms) - e^{i phi} sqrt(mu/mc)| matches `CKM.s12` = pi/14 at phi = 85.1 degrees.
   Derive phi (the relative phase of the two sectors' light mixings) from the wire, or show the form
-  does not apply. The retired route (`TextureZeroReadout`, up rotation zero) gave ms/md = 19.196.
+  does not apply. Data point: the CKM triangle's own alpha = 180 - beta - gamma = 89.5 degrees
+  (`TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`) gives |Vus| = 0.2278, 1.5 % above
+  `CKM.s12`; the leading form is not exact at that level. The retired route (`TextureZeroReadout`, up rotation zero) gave ms/md = 19.196.
 
 ## Upstream inputs first
 
