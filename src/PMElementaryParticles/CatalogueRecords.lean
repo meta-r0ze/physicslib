@@ -30,7 +30,7 @@ conjugation flag; the catalogue carries it (`SignedMatter`), and its record side
 
 noncomputable section
 namespace PMElementaryParticles.CatalogueRecords
-open PMConstants PMConstants.PacketGaugeActions Catalogue CatalogueSelection
+open Matrix PMConstants PMConstants.PacketGaugeActions Catalogue CatalogueSelection
 open PMKAutomaton.TypedModes
 open scoped Kronecker
 
@@ -77,10 +77,11 @@ theorem colour_vertex_allowed : ∀ (b : Bool) (g : PMSubstrate.Generation) (c :
   decide +kernel
 
 /-- **The mass link conserves Q/B/L with the scalar**: from a left channel to the right channel with
-the same carrier. -/
+the same carrier (the same axis and sign, `SectorPillars.carrier_readout`). -/
 theorem scalar_vertex_allowed : ∀ (b : Bool) (g : PMSubstrate.Generation) (c : Channels),
     CarrierChannels.wall c = true →
-      ∃ c' : Channels, CarrierChannels.wall c' = false ∧ channelCarrier c' = channelCarrier c ∧
+      ∃ c' : Channels, CarrierChannels.wall c' = false ∧ CarrierChannels.axis c' = CarrierChannels.axis c ∧
+        CarrierChannels.positiveSign c' = CarrierChannels.positiveSign c ∧
         Allowed (.inl (b, g, c)) [.inl (b, g, c'), .inr (.inr ())] := by
   decide +kernel
 
