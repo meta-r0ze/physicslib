@@ -48,8 +48,7 @@ theorem spatialReadCells_card (t : Fin Delta) : (spatialReadCells t).card = 3 :=
 theorem reserve_eq (t : Fin Delta) :
     ((spatialReadCells t).card : ℝ) / (Fintype.card Grid : ℝ) = 3 / 172 := by
   rw [spatialReadCells_card]
-  simp [Grid, PMConstants.General.ReferenceCapacity.Grid, Delta_eq]
-  norm_num
+  norm_num [Grid, PMConstants.General.ReferenceCapacity.Grid, Delta_eq]
 
 /-- **The transmitted share is `169/172`.** -/
 theorem transmitted_eq (t : Fin Delta) :
