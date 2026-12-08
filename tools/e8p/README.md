@@ -194,14 +194,14 @@ Inverse light-spectrum fits and conditional Koide projections live in
 They are outside this reporter and do not add fitted values to its catalog.
 e8p reads Values and compares the reported bounds with frozen references.
 
-## Conditional texture-zero ratio
+## Light-quark ratios
 
-`ms_over_md` reads `PMFlavor.Values.msOverMd`, certified in [19.195, 19.197].
-The named premise `TextureZeroReadout.DownSectorCarriesCabibbo` identifies the
-down texture angle with the literal aperture and sets the up rotation to zero
-at this order. The physical texture frame and perturbation remain inputs.
-Existing CKM.s12 uses pi/14 as a sine entry; this row's angle reading is an
-additional premise and changes no legacy mass or CKM value.
+`ms_over_md`, `ms_over_mud` and `mu_over_md` read FC's row ratios
+(`PMFermionConstants.Values.sOverD`, `sOverMud`, `uOverD`; u and d are template
+rows, `LightPair`). `ms_over_mud` and `mu_over_md` compare with FLAG 2024
+(Nf = 2+1+1: 27.227(81), 0.465(24)); `ms_over_md` keeps the PDG input envelope as
+unscored context. The former texture-zero route (`TextureZeroReadout`, up rotation
+set to zero, 19.196) is retired.
 
 The comparison is the ratio of the existing PDG 2024 frozen inputs,
 93.5/4.70 = 19.893617..., in MSbar at 2 GeV. The input masses are

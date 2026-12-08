@@ -12,7 +12,7 @@ inductive Key where
   | protonRatio | neutronRatio | muonRatio | hubbleSigma | s8Sigma | omegaRatio
   | wolfLambda | wolfA | wolfRho | wolfEta | sin2Theta12 | sin2Theta23 | sin2Theta13 | pmnsJ
   | delta | nu | sigma | chi | dimD | cap | mapT | protocol | governor | toll | margin
-  | lIntrinsic | lEmbed | lSubstrate | nSites | rm | pm3J | cabibbo | msOverMd | nc | weinbergGut | alphaG | boundaryStorage | beta0
+  | lIntrinsic | lEmbed | lSubstrate | nSites | rm | pm3J | cabibbo | msOverMd | msOverMud | muOverMd | nc | weinbergGut | alphaG | boundaryStorage | beta0
   | pmnsE11 | pmnsE12 | pmnsE13 | pmnsE21 | pmnsE22 | pmnsE23 | pmnsE31 | pmnsE32 | pmnsE33
   | tauRatio | bOverS | cOverS | bOverC | tauMuOverE | tauUniversality | protonRadius | pion0MeV | kaon0MeV | kaonPlusMeV | baryonPmJ | baryonPm3J
   | pionPlusMeV | fPiMeV | fKMeV | wRatio
@@ -38,7 +38,7 @@ def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFract
   .protonRatio, .neutronRatio, .muonRatio, .hubbleSigma, .s8Sigma, .omegaRatio,
   .wolfLambda, .wolfA, .wolfRho, .wolfEta, .sin2Theta12, .sin2Theta23, .sin2Theta13, .pmnsJ,
   .delta, .nu, .sigma, .chi, .dimD, .cap, .mapT, .protocol, .governor, .toll, .margin,
-  .lIntrinsic, .lEmbed, .lSubstrate, .nSites, .rm, .pm3J, .cabibbo, .msOverMd, .nc, .weinbergGut, .alphaG, .boundaryStorage, .beta0,
+  .lIntrinsic, .lEmbed, .lSubstrate, .nSites, .rm, .pm3J, .cabibbo, .msOverMd, .msOverMud, .muOverMd, .nc, .weinbergGut, .alphaG, .boundaryStorage, .beta0,
   .pmnsE11, .pmnsE12, .pmnsE13, .pmnsE21, .pmnsE22, .pmnsE23, .pmnsE31, .pmnsE32, .pmnsE33,
   .tauRatio, .bOverS, .cOverS, .bOverC, .tauMuOverE, .tauUniversality, .protonRadius, .pion0MeV, .kaon0MeV, .kaonPlusMeV, .baryonPmJ, .baryonPm3J,
   .pionPlusMeV, .fPiMeV, .fKMeV, .wRatio,
@@ -75,7 +75,7 @@ def Key.id : Key → String
   | .toll => "toll" | .margin => "margin"
   | .lIntrinsic => "l_intrinsic" | .lEmbed => "l_embed" | .lSubstrate => "l_substrate"
   | .nSites => "n" | .rm => "rm"
-  | .pm3J => "jarlskog_geo" | .cabibbo => "cabibbo" | .msOverMd => "ms_over_md"
+  | .pm3J => "jarlskog_geo" | .cabibbo => "cabibbo" | .msOverMd => "ms_over_md" | .msOverMud => "ms_over_mud" | .muOverMd => "mu_over_md"
   | .nc => "nc"
   | .weinbergGut => "weinberg_gut" | .alphaG => "alpha_G" | .boundaryStorage => "boundary_storage"
   | .beta0 => "beta_0"
@@ -186,7 +186,9 @@ def bounds : Key → Rat × Rat
   | .margin => (1/(31*6*43^2), 1/(31*6*43^2))
   | .lIntrinsic => (23, 23) | .lEmbed => (31, 31) | .lSubstrate => (188, 188)
   | .nSites => (32, 32) | .rm => (172, 172)
-  | .msOverMd => (19.195, 19.197)
+  | .msOverMd => (19.964, 19.966)
+  | .msOverMud => (27.219, 27.221)
+  | .muOverMd => (0.4669, 0.4670)
   | .pm3J => (0.000030848, 0.000030850) | .cabibbo => (0.2243994, 0.2243995)
   | .nc => (3, 3) | .weinbergGut => (0.375, 0.375)
   | .alphaG => ((17517995 : Rat) / (10 : Rat)^52, (17517996 : Rat) / (10 : Rat)^52)
@@ -330,7 +332,9 @@ def Key.theoremName : Key → String
   | .protocol => "PMSubstrate.protocolTerm" | .governor => "PMSubstrate.governorTerm"
   | .toll => "PMSubstrate.tollTerm" | .margin => "PMSubstrate.marginTerm"
   | .lIntrinsic | .lEmbed | .lSubstrate | .nSites | .rm => "PMSubstrate.Derived.parameters_forced"
-  | .msOverMd => "PMFlavor.Values.msOverMd_bounds"
+  | .msOverMd => "PMFermionConstants.Values.sOverD_value"
+  | .msOverMud => "PMFermionConstants.Values.sOverMud_value"
+  | .muOverMd => "PMFermionConstants.Values.uOverD_value"
   | .pm3J => "PMFlavor.Values.jarlskogGeo_bounds" | .cabibbo => "PMFlavor.Values.cabibbo_bounds"
   | .nc | .weinbergGut | .boundaryStorage => "PMSubstrate.Derived.parameters_forced"
   | .alphaG => "PMConstants.GravityAccounting.channels_as_frame"
@@ -414,7 +418,7 @@ def moduleOrder : List String :=
 
 /-- Within a module, fermion mass readouts come first. -/
 def Key.moduleRank : Key → Nat
-  | .muonRatio | .tauRatio | .bOverS | .cOverS | .bOverC => 0
+  | .muonRatio | .tauRatio | .bOverS | .cOverS | .bOverC | .msOverMd | .msOverMud | .muOverMd => 0
   | _ => 1
 
 /-- The LaTeX formula for `--latex` (hand-written; every key must have one). The text and JSON
@@ -455,7 +459,9 @@ def Key.formula : Key → String
   | .margin => "\\frac{1}{(2D+\\sigma+2\\chi)(\\sigma+1)\\Delta^2}"
   | .lIntrinsic => "\\chi+\\nu+\\sigma" | .lEmbed => "2D+\\chi+\\nu+\\sigma"
   | .lSubstrate => "D\\Delta+\\nu" | .nSites => "2\\nu" | .rm => "D\\Delta"
-  | .msOverMd => "\\cot^2(\\pi/(\\nu-\\chi))"
+  | .msOverMd => "\\frac{D\\Delta-1+L+M}{2\\pi\\chi-D}"
+  | .msOverMud => "\\frac{D\\Delta-1+L+M}{\\pi\\chi}"
+  | .muOverMd => "\\frac{D}{2\\pi\\chi-D}"
   | .pm3J => "\\phi^2 T_{geo}" | .cabibbo => "\\pi/(\\nu-\\chi)"
   | .nc => "\\sigma-\\chi" | .weinbergGut => "\\frac{N_c}{2D}"
   | .alphaG => "B_{res}\\,\\alpha^{\\Delta/2}" | .boundaryStorage => "\\chi/(\\sigma-\\chi)"
@@ -574,7 +580,7 @@ def Key.decayInfo : Key → Option DecayInfo
 
 /-- Known interpretation caveats shown alongside an audit row. -/
 def Key.caveat : Key → String
-  | .msOverMd => "conditional on TextureZeroReadout.DownSectorCarriesCabibbo and a physical single-pair texture frame; up rotation is zero at this order; literal aperture-as-angle premise (existing CKM.s12 is a sine entry). Scheme-dependent mass-input benchmark: MSbar at 2 GeV; common pure-QCD running cancels in the ratio. Reference spread is a conservative propagation of the quoted individual 90% input intervals, not a Gaussian sigma or a joint confidence interval; not scored."
+  | .msOverMd | .msOverMud | .muOverMd => "colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)"
   | .wMassUnc => "uncorrected (tree-level); not scored, compare w_ratio"
   | .zMassUnc => "uncorrected (tree-level); not scored, compare w_ratio"
   | .electronYukawa => "closure value; repeats the vev comparison; no direct measurement of y_e exists"
@@ -665,7 +671,9 @@ def Key.leanFormula : Key → String
   | .rm => "↑PMSubstrate.baseline.resolution"
   | .pm3J => "PMFlavor.FlavourConstants.φ ^ 2 * (2 * (172 - 5) / (32 ^ 3 * 5 * 172)) * (171 / 172)"
   | .cabibbo => "Real.pi / 14"
-  | .msOverMd => "1 / Real.tan PMFlavor.CKM.s12 ^ 2"
+  | .msOverMd => "PMFermionConstants.RowTemplate.strangeRow / PMFermionConstants.RowTemplate.downRow"
+  | .msOverMud => "PMFermionConstants.RowTemplate.strangeRow / ((PMFermionConstants.RowTemplate.upRow + PMFermionConstants.RowTemplate.downRow) / 2)"
+  | .muOverMd => "PMFermionConstants.RowTemplate.upRow / PMFermionConstants.RowTemplate.downRow"
   | .nc => "↑(PMSubstrate.baseline.embeddingDimension - PMSubstrate.baseline.eulerCharacteristic)"
   | .weinbergGut => "↑(PMSubstrate.baseline.embeddingDimension - PMSubstrate.baseline.eulerCharacteristic) / (2 * ↑PMSubstrate.baseline.dimension)"
   | .alphaG => "residual Values.alpha * Values.alpha ^ (↑PMSubstrate.E8Values.Delta / ↑PMSubstrate.E8Values.chi)"

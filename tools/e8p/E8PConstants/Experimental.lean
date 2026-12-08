@@ -91,6 +91,8 @@ end LightQuarkReferences
 def expRefs : Key → List ExpRef
   | .msOverMd => [⟨LightQuarkReferences.ratio, LightQuarkReferences.ratioSpread,
       "pdg_2024_msbar_2gev_propagated_90pct_inputs"⟩]
+  | .msOverMud => [⟨27.227, 0.081, "flag_2024"⟩]
+  | .muOverMd => [⟨0.465, 0.024, "flag_2024"⟩]
   | .inverseAlpha => [
       ⟨137.035999177, 0.000000021, "mohr_codata_2025"⟩,
       ⟨137.035999206, 0.000000011, "morel_determination_2020"⟩,

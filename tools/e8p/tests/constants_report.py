@@ -34,7 +34,7 @@ EXPECTED = {
     "alpha_G", "w_ratio", "gauge_hyper", "gauge_colour",
     "w_mass_uncorrected", "z_mass_uncorrected", "g_weak", "g_prime", "electron_closure",
     "b_res",
-    "jarlskog_geo", "cabibbo", "ms_over_md",
+    "jarlskog_geo", "cabibbo", "ms_over_md", "ms_over_mud", "mu_over_md",
     "proton_ratio", "neutron_ratio", "muon_ratio",
     "tau_ratio", "mb_over_ms", "mc_over_ms", "mb_over_mc", "tau_mu_over_e", "tau_e_over_mu_width", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
     "light_generations",
@@ -142,14 +142,14 @@ def main():
     decay_latex = run(binary, "--latex", "--only=neutral_pion_finite_lifetime_s").stdout
     assert "Observable>inverse two-photon partial" in decay_latex and "ComparisonNote>partial reference" in decay_latex
 
-    # GST is a conditional angle readout, not an independently selected mass.
-    gst = json.loads(run(binary, "--json", "--only=ms_over_md").stdout)["constants"][0]
-    assert gst["id"] == "ms_over_md"
-    gst_text = run(binary, "--values", "--only=ms_over_md").stdout
-    assert "DownSectorCarriesCabibbo" in gst_text and "sine entry" in gst_text
-    assert "MSbar" in gst_text and "90%" in gst_text
-    assert gst["comparisons"][0]["scored"] is False
-    assert gst["comparisons"][0]["sigma"].startswith("n/a")
+    # ms/md is FC's row ratio; its PDG envelope reference is unscored context.
+    msd = json.loads(run(binary, "--json", "--only=ms_over_md").stdout)["constants"][0]
+    assert msd["id"] == "ms_over_md"
+    assert msd["theorem"] == "PMFermionConstants.Values.sOverD_value"
+    msd_text = run(binary, "--values", "--only=ms_over_md").stdout
+    assert "90%" in msd_text
+    assert msd["comparisons"][0]["scored"] is False
+    assert msd["comparisons"][0]["sigma"].startswith("n/a")
 
     # Module filtering follows actual theorem ownership, including the split libraries.
     def ids(owner, equals=True):
