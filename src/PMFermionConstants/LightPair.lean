@@ -37,7 +37,7 @@ one full turn per closing orientation, so d closes the sphere. This is proved fr
 d's closing orientations are both time orientations, so d runs every boundary stream, and each run
 stream turns `2 pi` per double cover (`down_runs_every_stream`, `down_streams_close`). u runs one
 stream, inside d's, so its part is booked once (`BoundaryHolonomyOwnsPath`). u holds its tier-0
-cone `D` (`row_u`); d holds what u does not: `downPair = 2 pi chi - D`. Then
+cone `D` (`row_u`); d holds what u does not: `downRow = 2 pi chi - D`. Then
 `u_over_d`: `mu/md = 1/(pi - 1) = 0.4669` (FLAG 2024 0.465(24), BMW 0.485(19)) and `s_over_d`:
 `ms/md = 19.965` (19.89(48)).
 -/
@@ -75,35 +75,36 @@ theorem s_over_mud :
   rw [lt_div_iff₀ hpos, div_lt_iff₀ hpos, hc]
   constructor <;> nlinarith
 
-/-- d under `ClosureByDown`: the closure less u's cone. -/
-def downPair : ℝ := pairCovering - D
+/-- The d row (`RowTemplate.downRow`) is the closure less u's cone. -/
+theorem downRow_eq : downRow = pairCovering - D := by
+  simp only [downRow, pairCovering, row_d, downProvision]
 
-theorem pair_sum : upRow + downPair = pairCovering := by
-  unfold downPair upRow
+theorem pair_sum : upRow + downRow = pairCovering := by
+  rw [downRow_eq]
+  unfold upRow
   rw [row_u]
   ring
 
-theorem downPair_bounds : (8.5663 : ℝ) < downPair ∧ downPair < 8.5664 := by
+theorem downRow_bounds : (8.5663 : ℝ) < downRow ∧ downRow < 8.5664 := by
   have hp1 := Real.pi_gt_d6
   have hp2 := Real.pi_lt_d6
-  unfold downPair
-  rw [pairCovering_eq, D_eq]
+  rw [downRow_eq, pairCovering_eq, D_eq]
   push_cast
   constructor <;> linarith
 
 /-- **mu/md = 1/(pi - 1) = 0.4669.** -/
-theorem u_over_d : (0.4669 : ℝ) < upRow / downPair ∧ upRow / downPair < 0.4670 := by
-  have hd := downPair_bounds
-  have hpos : 0 < downPair := by linarith [hd.1]
+theorem u_over_d : (0.4669 : ℝ) < upRow / downRow ∧ upRow / downRow < 0.4670 := by
+  have hd := downRow_bounds
+  have hpos : 0 < downRow := by linarith [hd.1]
   have hu : upRow = 4 := by unfold upRow; rw [row_u, D_eq]; norm_num
   rw [lt_div_iff₀ hpos, div_lt_iff₀ hpos, hu]
   constructor <;> linarith [hd.1, hd.2]
 
 /-- **ms/md = 19.965** (19.89(48)). -/
-theorem s_over_d : (19.964 : ℝ) < strangeRow / downPair ∧ strangeRow / downPair < 19.966 := by
-  have hd := downPair_bounds
+theorem s_over_d : (19.964 : ℝ) < strangeRow / downRow ∧ strangeRow / downRow < 19.966 := by
+  have hd := downRow_bounds
   have hs := strangeRow_bounds
-  have hpos : 0 < downPair := by linarith [hd.1]
+  have hpos : 0 < downRow := by linarith [hd.1]
   rw [lt_div_iff₀ hpos, div_lt_iff₀ hpos]
   constructor <;> nlinarith [hd.1, hd.2, hs.1, hs.2]
 

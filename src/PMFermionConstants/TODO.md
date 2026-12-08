@@ -11,8 +11,9 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 ## Rows
 
-- **u and d rows (tier 0).** Candidate in `LightPair` under two readings, both now reduced to
-  cited definitions and lattice facts (2026-12-08); the composite checks below remain.
+- **u and d rows (tier 0).** Both are template rows (`row_u`, `row_d`, `downRow`). The two readings
+  below are reduced to cited definitions and lattice facts (2026-12-08); the composite checks below
+  remain (Hadrons).
   Data in s-row units (s = 171.029): ms/mud = 27.23(10) (FLAG 2024, isospin-symmetric, sharp) gives
   u + d = 12.562(46); mu/md is scheme-dependent through QED (BMW 0.485(19), MILC about 0.458, FLAG
   0.465(24)). Lattice: d's two time steps (t+, t-) both close every branch, u's only one

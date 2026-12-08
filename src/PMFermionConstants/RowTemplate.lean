@@ -306,13 +306,26 @@ every branch (`MassHop.rest_on_time_steps`: long-branch counts 0 and 4), which E
 tier 0 the template keeps the provision whole (no unit removed, no Toll, no Margin), and the colour
 provision at tier 0 is the cone `D Delta^0 = D` (`colour_cone`). So u is `D`.
 
-d is not written: its two time steps both close (counts 0 and 0, as the electron's). Whether a
-colour record counts the two closing time orientations once or twice is open (TODO, d row). -/
+d has the same switches. Its two time steps both close (counts 0 and 0, as the electron's), so it
+runs every boundary stream and its hold is the closure of the sphere, `2 pi chi`
+(`LightPair.down_runs_every_stream`, `down_streams_close`). The closure contains d's cone and u's
+(u runs one of d's streams), and u books its own cone, so d's provision is `2 pi chi - D`: the
+largest hold it runs, less what another record books (Rule 1, `SectorMap.shared_once`), as b's
+carried hold contains its cone (`colour_cone_inside_carried`). -/
 
 def uSwitches : Switches := ⟨0, true, false, false, D, 0⟩
 
 theorem row_u : row uSwitches (D : ℝ) = D := by
   simp only [row, uSwitches]
+  norm_num
+
+/-- d's provision: the closure `2 pi chi` less u's cone `D`. -/
+def downProvision : ℝ := 2 * Real.pi * chi - D
+
+def dSwitches : Switches := ⟨0, true, false, false, D, 0⟩
+
+theorem row_d : row dSwitches downProvision = downProvision := by
+  simp only [row, dSwitches]
   norm_num
 
 /-- **s over u.** 42.757 (data: ms/mu about 42.9, from FLAG 2024 ms/mud = 27.23(10) and
@@ -332,6 +345,7 @@ def strangeRow : ℝ := row sSwitches ((D : ℝ) * Delta)
 def charmRow : ℝ := row cSwitches ((Delta : ℝ) ^ 2 + D * Delta)
 def bottomRow : ℝ := row bSwitches ((sigma : ℝ) * Delta ^ 2)
 def upRow : ℝ := row uSwitches (D : ℝ)
+def downRow : ℝ := row dSwitches downProvision
 
 theorem strangeRow_pos : 0 < strangeRow := by
   have ht := toll_cert 4
