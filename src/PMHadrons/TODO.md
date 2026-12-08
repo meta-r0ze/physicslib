@@ -9,9 +9,12 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   Capacity one line's largest booking per cycle, upkeep the defect's other five terms). The meson
   ledgers' residuals (`MesonMasses`, `CompositeMasses`) are not yet derived from the composite: derive
   each residual as part of its binding's overhead.
-- **The quark rows.** FC's colour rows (`RowTemplate.row_s`, `row_c`, `row_b`; ratios at one scale,
-  `ReadoutScale`) are not used here: the hadron ledgers count quarks as `η` and integers. Reconcile
-  the two (the light quarks are FC TODO, d and u).
+- **The quark rows.** FC's colour rows (`RowTemplate.row_s`, `row_c`, `row_b`, `row_u`; ratios at one
+  scale, `ReadoutScale`) are not used here: the hadron ledgers count quarks as `η` and integers.
+  Reconcile the two. First link found: FC `LightPair` (candidate u + d = `2 pi chi`, FLAG ms/mud to
+  0.1 sigma) and the nucleon base's unexplained `-pi D` are the same `2 pi chi`; the pion ledger has
+  no pi term and the kaons have `+D pi` (K+) and `-chi pi/(nu - chi)` (K0), so the meson ledgers do
+  not yet show the same pattern. Work the composites one at a time: nucleon, then pion, then kaons.
 - **Composite instances.** In place: the nucleon (`NucleonInterface`), `π⁺` and `K⁺`
   (`MesonLines.pionPlus_binding_holds`, `kaonPlus_binding_holds`: full lines plus one binding line),
   `π⁰` (`pion0_binding_holds`: two lines not full, binding paid from their slack).
