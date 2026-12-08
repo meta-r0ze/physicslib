@@ -99,10 +99,16 @@ Under the hood this is one Lake package with one `.lake` cache. The e8p binary i
 ## Where things live
 
 One canonical definition per concept. Search the owning library first; other libraries read it.
-Tower order (each layer imports only layers above it; `src/AuditDependencies.lean` enforces it):
-PersistenceMechanics, PMSubstrate, PMAction with `PMKAutomaton.Machine`, PMConstants, the rest of
-PMKAutomaton (transport), PMElementaryParticles, PMFermionConstants, PMElementaryParticlesDecay,
-PMFlavor, PMHadrons, PMHadronsDecay, PMAtoms, PMCosmology.
+Three groups (`src/AuditDependencies.lean` enforces them):
+
+| Group | Libraries, in default order | May import |
+| --- | --- | --- |
+| Foundation | PersistenceMechanics, PMSubstrate, PMAction with `PMKAutomaton.Machine`, PMConstants | Only earlier Foundation libraries |
+| Particles | the rest of PMKAutomaton (transport), PMElementaryParticles, PMFermionConstants, PMElementaryParticlesDecay, PMFlavor | Foundation and each other. An import against the default order is a back-edge: list it in the audit's `backEdges` and in the importing library's OVERVIEW |
+| Composites | PMHadrons, PMHadronsDecay, PMAtoms, PMCosmology | Everything earlier, one way |
+
+A record's mass and its lifetime are readings of one system, so the Particles libraries may read
+each other. One canonical definition still holds: a back-edge reads a concept, it never redefines it.
 
 | Concept | Owner | Canonical names |
 | --- | --- | --- |
