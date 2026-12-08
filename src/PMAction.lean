@@ -60,6 +60,7 @@ import PMAction.LoopMeasure
 import PMAction.LeadingLog
 import PMAction.FiniteKernel
 import PMAction.MassiveKernel
+import PMAction.ShiftedKernel
 import PMAction.ZoneBound
 import PMAction.PolarizationAverage
 import PMAction.ShellMoments

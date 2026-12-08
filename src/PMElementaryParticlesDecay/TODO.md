@@ -38,8 +38,11 @@ at most `12 (m/M_W)⁴`, about `3.5e-11`).
    finite term's master integral `∫ d⁴ℓ/(ℓ² + Δ)³ = π²/(2Δ)` holds on the substrate over the whole
    zone, gap `2a²π² ln((6/a² + Δ)/Δ) + O(a²)` (PMAction `MassiveKernel.zone_massive`); Feynman
    combination is algebraic, so it holds for the substrate's propagator values
-   (`MassiveKernel.feynman_two`). Open: the shift `ℓ = k + x p` on the substrate (the shifted
-   symbol differs by `LeadingLog.symbol_gap`), and the UV log between vertex and self-energies
+   (`MassiveKernel.feynman_two`; the weights are a proved rewriting of the substrate product, not
+   an imported continuum step). The shift `ℓ = k + u p + v q` holds on the substrate pointwise up to
+   `(16a²|ℓ|⁴ + 64a²(|p|² + |q|²)²)/(|ℓ|² + Δ)⁴` (PMAction `ShiftedKernel.shifted_gap`). Open: the
+   three-factor combination identity (same algebra as `feynman_two`); the shifted gap integrated
+   over the zone (a translation by `u p + v q`); the UV log between vertex and self-energies
    (`SpinorVertex.propagator_ward`, `LeadingLog.leading_log`); (c) the real-emission rate with the measure of B1 and
    B2; (d) IR: with the torus cutoff `2π/L` in place of the photon mass, the virtual and real logs
    cancel in the inclusive rate (Bloch-Nordsieck; state it for the substrate cutoff, then take

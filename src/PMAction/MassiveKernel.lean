@@ -3,11 +3,15 @@ import PMAction.FiniteKernel
 /-!
 # The massive one-loop master kernel on the D₄ substrate
 
-The decay's virtual one-loop part (`PMElementaryParticlesDecay.RadiativeDiagrams.vertexKernel`)
-is written with Feynman parameters. After the parameters combine the denominators, its finite
-term is one master integral, `∫ d⁴ℓ / (ℓ² + Δ)³ = π²/(2Δ)`, with `Δ > 0` set by the masses and the
-parameters (the `1/(2D)` term of `vertexKernel`). This module shows that the substrate gives the
-same master integral, with an explicit bound on the spacing's contribution.
+The substrate's one-loop vertex is a zone sum of a product of substrate propagators
+`1/(symbol + mass²)`. A product of positive reciprocals is an average of one combined reciprocal
+(`feynman_two`, a theorem about positive numbers, so it applies to the substrate's own values; the
+weights coincide with what the continuum calls Feynman parameters). After that rewriting and the
+shift (`ShiftedKernel`), the finite term is one master integral, `∫ d⁴ℓ / (ℓ² + Δ)³ = π²/(2Δ)`,
+with `Δ > 0` set by the masses and the weights (the `1/(2D)` term of
+`PMElementaryParticlesDecay.RadiativeDiagrams.vertexKernel`, the continuum reference). This module
+shows that the substrate's kernel gives the same master integral, with an explicit bound on the
+spacing's contribution.
 
 * `feynman_two`: `∫₀¹ dx / (xA + (1 − x)B)² = 1/(AB)` for any `A, B > 0`. The combination is
   algebraic: it needs no quadratic form, so it holds for the substrate's own propagator values.
