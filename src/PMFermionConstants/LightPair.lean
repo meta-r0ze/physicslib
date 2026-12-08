@@ -77,7 +77,8 @@ theorem s_over_mud :
 
 /-- The d row (`RowTemplate.downRow`) is the closure less u's cone. -/
 theorem downRow_eq : downRow = pairCovering - D := by
-  simp only [downRow, pairCovering, row_d, downProvision]
+  rw [show downRow = downProvision from row_d]
+  simp only [downProvision, pairCovering]
 
 theorem pair_sum : upRow + downRow = pairCovering := by
   rw [downRow_eq]

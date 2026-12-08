@@ -154,7 +154,7 @@ theorem neutron_charge : charge .neutron = 0 := by
   norm_num
 
 theorem baryon_one (n : Nucleon) : baryon n = 1 := by
-  cases n <;> simp [baryon, Fin.sum_univ_three] <;> norm_num
+  cases n <;> simp [baryon]
 
 /-- The nucleon as a composite of catalogue objects (`Composite`). -/
 def toComposite : Nucleon → Composite
