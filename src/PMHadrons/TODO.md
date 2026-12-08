@@ -19,10 +19,11 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 ## Masses
 
-- **The general form** (OVERVIEW, "General form"): build `HadronSwitches` from `Composite` (line-tier
-  parts, charged, closure, baryon) and a hadron template `hold + switched terms`, as FC's
-  `RowTemplate`. Check each proposed ledger against it; derive the hold rule (cone vs cells) and the
-  charge-load coefficient.
+- **The general form** (OVERVIEW, "General form"). In place: `HadronForm` reads the line parts and
+  the charge switch from the composite (meson hold `χ + σℓ`, `charged_switches`). Left: the closure
+  switch (FC's covering rule, with conjugate covers), the baryon hold (why the cone, not cells), the
+  charge-load coefficient (baryon `α(D+1/D)`, meson `α(σ-χ)/χ`), then a template `hold + switched
+  terms` checked against each proposed ledger.
 - **Two colour-neutrality definitions.** `Occupancy.ColourNeutral` (every colour net zero) holds only
   for mesons: a baryon `rgb` fails it. `Composite.ColourNeutral` (equal counts) holds for both. Keep
   `Composite`'s and restate `occupancy_ge_two_of_colourNeutral` on it (carriers that are quarks).
