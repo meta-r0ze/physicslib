@@ -58,7 +58,10 @@ colour line's partner, the hadron's other closing record.
   carrier is never its own colour-neutral record, so its owner is a separate record;
   `eventPassages_eq_passages`). (a) is Closure (cited): the node prices no internal label, so the owner
   crosses at the runner's weight, and independent crossings give `G²`
-  (`EventPassages.event_probability`, `coloured_event_probability`). Left: the top check below. Test: t is not read by colour
+  (`EventPassages.event_probability`, `coloured_event_probability`). Left: the top check. t is not read by colour (FC
+  `TopReading.top_unread`), so a t event has no owner and `n = 1`: |Vtb|² = G_tb, and t-row
+  entries measured in top decays read as probabilities. Current data (|Vtb| from single top, about
+  1.0(0.04)) cannot test it; |Vtd|, |Vts| come from B mixing (b composites, `n = 2`). Test: t is not read by colour
   (FC `TopReading.top_unread`), so a top event has no owner and the reading predicts `n = 1`
   for t-row transitions measured in top decays (single top, `t → b W`); |Vtd|, |Vts| come from
   B mixing (b composites) and keep `n = 2`.
@@ -71,7 +74,15 @@ colour line's partner, the hadron's other closing record.
   interface-limited boundary conduction across the unit boundary (the boundary the node paths run
   along, `across_along_dual`). Open: the readout rule (item above).
 
-## 2. The 23 pair (the least understood entries)
+## 2. The 23 entries (the least understood)
+
+- **Zoom-out (2026-12-08): the 23 entries are not a pair.** The 12 and 13 entries are one path
+  read two ways (passages). The 23 entries differ in kind: the lepton one is a balance, maximal
+  `1/2 = 1/χ` (`PMNSGeometry.bareBisection`, the same μ-τ balance as the sum rule
+  `ReferenceFlavour.paper_on_rule`) plus a share `π/42`; the quark one is a small conductance-shaped
+  number with no balance (the quark second and third rows are FC-hierarchical). So |Vcb| belongs
+  with the conductance family (find its path, read it with `G`), and the lepton 23 belongs with the
+  balance (derive why the μ-τ pair balances, then the `π/42` strain).
 
 - Identify |Vcb|'s path: `(π + χ)/(Z − Dπ)` is not a series or parallel path of the node pieces
   (`E8PConstants.CandidateTests.vcb_not_two_leg`, `promo_rules_excluded`). Cheap test (2026-12-08):
@@ -96,7 +107,10 @@ colour line's partner, the hadron's other closing record.
   triangle angle `α = 89.54°`; a right triangle (`α = 90°`) would give `δ = 67.73°`. The γ data
   (±3°) do not separate them. No CKM entry equality (all 36 pairs, `δ ∈ [0, π]`) plays the role of
   the PMNS sum rule `|U_μ2| = |U_τ2|`: none has a solution with the PM angles. So the quark phase
-  needs its own constraint.
+  needs its own constraint. The right-triangle candidate is a magnitude relation, like the PMNS
+  sum rule (`cos δ ≈ R_b = |Vub|/(λ|Vcb|)` at leading order); both candidates give sin 2β = 0.702
+  (-0.6 sigma), J = 3.02e-5 (-0.8 sigma), γ = 68.2 or 67.7 degrees (data 65.9(3.4)). The data do
+  not choose; a PM reason must.
 
 ## 4. The native event and its frames
 
@@ -129,9 +143,10 @@ colour line's partner, the hadron's other closing record.
 
 ## 5. The charged current as a record transition
 
-- With the readout rule, the Map of a generation-changing current is `|V|² = G²` for quarks and
-  `|U|² = G` for leptons, where `G` is the path conductance. The record overlap `K` below has to
-  reproduce that.
+- The Map of a generation-changing current is now `G ^ n` (`PMHadrons.EventPassages.event_probability`,
+  `n` the records the event moves: `G²` for a coloured constituent, `G` for a lepton). The record
+  overlap `K` of PM-4 below must equal it; state the Decay channel's Map as `G ^ n` and check the
+  muon and tau channels (`n = 1`, Map `1` for same-generation) against `TauLeptonic`.
 
 - **The charged current is a transition between records; its Map is the open piece.** A decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; the muon is `MuonDecay.muonChannel`, whose rate is the full width) and the handoff weight is a channel's share of the total rate (`MuonTransition.handoffWeight`). A same-generation lepton current has Map `1` (lepton universality; `TauLeptonic` tests it). A generation-changing current needs its Map: the overlap of source and target records, PM-4's mismatch `K` (`2_ie_dynamics.tex`: `D = c K f`), under one of PM-4's three transfer types (`PersistenceMechanics.InformationTransfer.TransferMode`: boundary leak, capacity promotion, coordinate jump; |Vus|, |Vcb|, |Vub|). The records are in place (FC `RowRecord`); the quark records wait on FC's colour rows (ratios at one scale).
 - Justify reference-cost invariance and uniqueness on the actual clock/reference background, plus the physical PMNS row/column map (the family order is now supplied by PMFermionConstants `MassHop.ladder_order`: index 1 first, 0 second, 2 third; check the mu-tau balance of indices 0 and 2 against it) (`ReferenceFlavour.reference_omitted_pair_balance`; `ExchangeConventions.reference_not_raw_clock_orbit`).
