@@ -35,7 +35,8 @@ theorem amp_norm (G : ℝ) (pk pp pe pb : Fin 4 → ℝ) (ek : ιk → Fin 4 →
     (ee : ιe → Fin 4 → ℂ) (eb : ιb → Fin 4 → ℂ) (x : (ιk × ιp) × (ιe × ιb)) :
     amp G (norm pk ek) (norm pp ep) (norm pe ee) (norm pb eb) x =
       (scale pk pp pe pb : ℂ) * amp G ek ep ee eb x := by
-  simp only [amp, norm, bar, scale, star_smul, Complex.star_def, Complex.conj_ofReal,
+  unfold amp AmplitudeTrace.norm bar scale
+  simp only [star_smul, Complex.star_def, Complex.conj_ofReal,
     Matrix.smul_vecMul, Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul,
     Finset.mul_sum]
   refine Finset.sum_congr rfl fun μ _ => ?_
