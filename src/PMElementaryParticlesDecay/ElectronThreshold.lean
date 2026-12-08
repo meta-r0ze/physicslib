@@ -103,28 +103,29 @@ theorem electron_energy (other : Object → ℝ) : catalogueEnergy other electro
   have h : sameRecord electron (chargedLepton electronKey false) := by decide +kernel
   show (if sameRecord electron (chargedLepton electronKey false) then leptonMass electronKey
     else other electron) = 1
-  rw [if_pos h, electron_mass]
+  simp only [h, ↓reduceIte, electron_mass]
 
 /-- **The negative colour-singlet matter entries outside the electron's record are mu and tau
 records.** -/
-theorem negative_matter : ∀ m : SignedMatter, colourSinglet (.inl m) →
-    (labels (.inl m)).electric < 0 → ¬ sameRecord (.inl m) electron →
-      sameRecord (.inl m) (chargedLepton m.2.1 m.1) ∧ m.2.1 ≠ electronKey := by
+theorem negative_matter : ∀ (b : Bool) (g : Generation) (c : PMConstants.PacketGaugeActions.Channels),
+    colourSinglet (.inl (b, g, c)) → (labels (.inl (b, g, c))).electric < 0 →
+      ¬ sameRecord (.inl (b, g, c)) electron →
+        sameRecord (.inl (b, g, c)) (chargedLepton g b) ∧ g ≠ electronKey := by
   decide +kernel
 
 /-- **Every other negative colour-singlet object is heavier than the electron.** -/
 theorem electron_lightest (other : Object → ℝ) : ∀ o, colourSinglet o →
     (labels o).electric < 0 → ¬ sameRecord o electron →
       catalogueEnergy other electron < catalogueEnergy other o := by
-  rintro (m | b) hc hq hr <;> rw [electron_energy]
-  · obtain ⟨hs, hg⟩ := negative_matter m hc hq hr
-    show 1 < (if sameRecord (.inl m) (chargedLepton m.2.1 m.1) then leptonMass m.2.1
-      else other (.inl m))
-    rw [if_pos hs]
+  rintro (⟨b, g, c⟩ | b) hc hq hr <;> rw [electron_energy]
+  · obtain ⟨hs, hg⟩ := negative_matter b g c hc hq hr
+    show 1 < (if sameRecord (.inl (b, g, c)) (chargedLepton g b) then leptonMass g
+      else other (.inl (b, g, c)))
+    simp only [hs, ↓reduceIte]
     exact heavy_mass _ hg
   · have hb : (bosonLabels b).electric ≠ 0 := ne_of_lt hq
     show 1 < (if (bosonLabels b).electric ≠ 0 then wMass else other (.inr b))
-    rw [if_pos hb]
+    simp only [hb, ne_eq, not_false_eq_true, ↓reduceIte]
     exact one_lt_wMass
 
 /-- **The electron record is threshold stable**: every allowed isolated final without the electron's
