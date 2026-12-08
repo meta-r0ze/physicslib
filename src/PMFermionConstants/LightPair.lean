@@ -20,8 +20,11 @@ record that covers it:
   owned path, so it books it as provision: the light pair, one spin-half cover each, holds `2 pi chi`.
 
 Composite side: the nucleon base `Delta^2 - pi D - 1/D` (Hadrons `NucleonBase.base_eq_causalCone`)
-subtracts the same `pi D = 2 pi chi`, an unexplained residual there: candidate for the same covering,
-held by the light pair instead of the composite.
+subtracts the same `pi D = 2 pi chi` (`NucleonBase.base_residual_pair_covering`). Under
+`CorrectionsII.DynamicalPricing` (a structural phase is included once and saved once) the inclusion
+sits in the light pair and the saving in the composite that owns the sphere, as the muon, which has no
+parts, holds and saves its own `pi chi`. Both nucleons contain one `ud` pair, so the term is in their
+shared base; the pion (`q qbar`) has no `ud` pair and no such term.
 
 The reading leaves every existing row unchanged. Its one sharp consequence is the isospin-symmetric
 ratio: with `(u + d)/2 = pi chi`, `s_over_mud` gives `ms/mud = 27.220` (FLAG 2024: `27.23(10)`).

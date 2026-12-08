@@ -1,5 +1,6 @@
 import PMHadrons.MesonMasses
 import PMSubstrate.PersistencePremises
+import PMFermionConstants.LightPair
 import Mathlib.Tactic
 
 /-!
@@ -18,6 +19,15 @@ The two composite bases are both **pillar counts**, not fitted numbers:
 `CompositeMasses.base = Δ² − πD − 1/D`, so the leading `Δ²` is the cone, not an independent
 integer. This is the pillar-consistent answer to "why the nucleons and the mesons use different
 bases". Nucleons count the cone events. Mesons count whole cells.
+
+**The `-πD` residual** (`base_residual_pair_covering`): `πD = 2πχ` (`D = 2χ`), the full curvature of
+the owned sphere, two spin-half covers (FC `LightPair.pairCovering`). Candidate reading
+(`CoveringAtRest`, FC TODO u and d rows): the composite owns the sphere and saves its covering, as
+the muon saves its `πχ` (`CorrectionsII.DynamicalPricing`: the structural phase is included once and
+saved once); here the inclusion sits in the light pair (`u + d = 2πχ`) and the saving in the
+composite (`-πD`). Both nucleons contain exactly one `ud` pair (`uud`, `udd`), so the term is in the
+shared base. The pion (`q q̄`) has no `ud` pair and its ledger has no such term. The nucleus link
+weight is the same `πD` (PMAtoms `LinkWeights.mapWeight`).
 -/
 
 noncomputable section
@@ -34,6 +44,14 @@ def causalCone : ℕ :=
 /-- **The causal cone of one cycle has `Δ²` events** — Margin's count. -/
 theorem causalCone_eq_sq : causalCone = Delta ^ 2 :=
   PMSubstrate.PersistencePremises.causal_cone_card Delta
+
+/-- **The base residual's `πD` is the light pair's covering `2πχ`.** -/
+theorem base_residual_pair_covering :
+    Real.pi * (D : ℝ) = PMFermionConstants.LightPair.pairCovering := by
+  unfold PMFermionConstants.LightPair.pairCovering
+  rw [D_eq, chi_eq]
+  push_cast
+  ring
 
 theorem causalCone_eq : causalCone = 1849 := by
   rw [causalCone_eq_sq, PMSubstrate.E8Values.Delta_eq]
