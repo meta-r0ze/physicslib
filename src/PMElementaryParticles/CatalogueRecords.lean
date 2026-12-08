@@ -24,8 +24,9 @@ initial record's (`CatalogueSelection.Allowed`):
 * `scalar_vertex_allowed`: the mass link, from a left channel to the right channel with the same
   carrier, with the scalar (`Catalogue.Scalar`).
 
-Not covered: a nonzero vertex amplitude, and the conjugation label. `ProtocolDynamics.State` has no
-conjugation flag; the catalogue carries it (`SignedMatter`), and its record side is open (TODO).
+**The conjugate entry** (`conjugate_record`): the record on the `-E` branch (the reversal), with the
+same internal charge; the catalogue's conjugate charge is the branch sign times it. Not covered: a
+nonzero vertex amplitude.
 -/
 
 noncomputable section
@@ -84,5 +85,37 @@ theorem scalar_vertex_allowed : ∀ (b : Bool) (g : PMSubstrate.Generation) (c :
         CarrierChannels.positiveSign c' = CarrierChannels.positiveSign c ∧
         Allowed (.inl (b, g, c)) [.inl (b, g, c'), .inr (.inr ())] := by
   decide +kernel
+
+/-! ## The conjugate entry -/
+
+/-- **The conjugate entry is the record on the `-E` branch.** The record reversal (wall exchange and
+time reversal, KA `RecordLabels.reversal_update`) maps the rest record to the energy `-E` mode
+(`reversed_rest_mode`): its phase runs backward, and its internal label, so its internal charge
+`q`, is unchanged. The catalogue's conjugate entry carries `-q` (`Catalogue.conjugateLabels`). So
+the conjugation flag is the branch sign, and the conjugate's charge is the branch sign times the
+internal charge. The record booking does not see the branch (`ModeRecord.flag_branch_symm`); the
+phase direction does. Reading: a charge is read with its branch sign. -/
+theorem conjugate_record (g : PMSubstrate.Generation) (ch : Channels) (d τ : ℝ) :
+    liftInternal 0 (PMAction.Execution.ModeRecord.modeUpdate (PMAction.ReferenceDetuning.Hw 0 d) τ) *ᵥ
+        tensor (PMKAutomaton.SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d)
+          (Pi.single (channelCarrier ch) 1) =
+      Complex.exp (((-((-PMAction.Execution.RestProtocol.restEnergy d) * τ)) : ℝ) : ℂ) * Complex.I) •
+        tensor (PMKAutomaton.SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d)
+          (Pi.single (channelCarrier ch) 1) ∧
+    ((1 : Matrix PMAction.ConcreteFermion.Sites PMAction.ConcreteFermion.Sites ℂ) ⊗ₖ chargeOperator 0) *ᵥ
+        tensor (PMKAutomaton.SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d)
+          (Pi.single (channelCarrier ch) 1) =
+      (CarrierChannels.electric ch : ℂ) •
+        tensor (PMKAutomaton.SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d)
+          (Pi.single (channelCarrier ch) 1) ∧
+    (labels (.inl (true, g, ch))).electric = -(labels (.inl (false, g, ch))).electric := by
+  obtain ⟨h1, h2, -⟩ := PMKAutomaton.RecordLabels.record_labels 0 (species 0 (channelCarrier ch))
+    (PMAction.ReferenceDetuning.Hw 0 d)
+    (PMKAutomaton.SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d)
+    (-PMAction.Execution.RestProtocol.restEnergy d) τ
+    (PMKAutomaton.RecordLabels.reversed_rest_mode d) (channelCarrier ch) rfl
+  refine ⟨h1, ?_, ?_⟩
+  · rw [h2, ← charge_of_type 0 _ (channelCarrier ch) rfl, channel_charge]
+  · simp [labels, matterLabels, conjugateLabels]
 
 end PMElementaryParticles.CatalogueRecords

@@ -23,13 +23,10 @@ record (FC `RowRecord`).
 
 ## Conservation and stability
 
-- **Conjugation label on records.** Q/B/L hold at the weak, colour and scalar vertices
-  (`CatalogueRecords.weak_vertex_allowed`, `colour_vertex_allowed`, `scalar_vertex_allowed`) and along
-  each record (`RecordLabels.charge_conserved`, `species_conserved`). Open: the record side of the
-  catalogue's conjugation flag (`SignedMatter`), which fixes a decay product's branch sign (Decay
-  `MuonTransition`, `ModeRecord.flag_branch_symm`): `ProtocolDynamics.State` has no such label, so
-  `ν` and `ν̄` are the same state there. Lead: the record reversal maps a record to the energy `-E`
-  mode (`RecordLabels.reversed_rest_mode`).
+- **Branch sign in decay states.** The conjugate entry is the record on the `-E` branch
+  (`CatalogueRecords.conjugate_record`; reading: a charge is read with its branch sign). Open: carry
+  the branch into `ProtocolDynamics.State`, which has no such label, so `ν` and `ν̄` are the same
+  state there (Decay `MuonTransition`).
 - **Vertex contractions.** Spin/colour tensor contractions and nonzero native vertices in the label
   filter (`CatalogueSelection.Allowed`, `allowedFinals`).
 - **Thresholds.** Over all many-body final states and stable multiplets

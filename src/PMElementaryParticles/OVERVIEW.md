@@ -73,6 +73,7 @@ module on the constructed fibre. Physical mode admission is O.
 | Q/B/L at the weak vertex (one charged W) | `weak_vertex_allowed` |
 | Q/B/L at the colour vertex (a gluon) | `colour_vertex_allowed` |
 | Q/B/L at the mass link (left to right channel, same carrier, the scalar) | `scalar_vertex_allowed` |
+| The conjugate entry is the record on the `-E` branch, same internal charge; its catalogue charge is the branch sign times it (reading) | `conjugate_record` |
 
 ### Gauge and scalar modes (`GaugeModes`)
 
