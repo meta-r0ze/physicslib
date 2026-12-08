@@ -24,27 +24,30 @@ regulators (layer 3): PM-native, it replaces the photon-mass regulator. (d) A ce
 kit (layer 4): interval bounds for one-dimensional integrals and tails, generalizing the
 `log_between` certificates.
 
-**Tasks, in order.**
-1. **B1 State counting.** PMAction: for continuous compactly supported `f` on `ℝ³`, the torus sum
-   over `kOf` momenta, weighted by the inverse torus volume, tends to `∫ f d³p/(2π)³` as the
-   torus grows. Closes "the Lorentz-invariant measure counts substrate final states" (with B2) and
-   `ContinuumPair`'s density.
-2. **B2 Normalization.** PMAction/Decay: a unit-norm mode record and the `2E` spinor
-   (`AmplitudeTrace.norm`) differ by `√(2E)`; so each product carries `1/(2E)` (the invariant measure
-   `d³p/((2π)³ 2E)`) and the parent `1/(2m)` (the flux). Closes "flux 1/(2m)".
-3. **B3 Kernel bases.** Decay: the wall-mode spinors of the products (`MovingRecord.lightRecord`,
-   `NativeExternal`) form an `AmplitudeTrace.Basis`. Closes the last external-state premise.
-4. **B4 F1 on the substrate.** Decay, in four steps: (a) the virtual vertex plus self-energies with
-   the substrate kernels (`SpinorVertex`, `LeadingLog`, `FiniteKernel`): the UV log cancels by the
-   Ward identity; (b) the real-emission measure (B1, B2); (c) the IR logs, with the torus cutoff,
-   cancel in the inclusive sum; (d) the limit is `RadiativeFactor.F1`. Closes the F1 premises.
-5. **B5 W propagator remainder.** Decay: bound the integrated higher orders and the massive-daughter
-   and longitudinal corrections (pure analysis).
-6. **B6 Quadrature kit and the electron loop.** Decay: certified one-dimensional enclosures; then
-   the `Gamma1` envelope, tails and the coefficient 3.22034.
-7. **B7 Photonic two loop.** Rebuild from the substrate one-loop integrand (after B4). Do not tune.
-8. **B8 Tau thresholds.** `tauAlphaInv` threshold matching and massive-daughter corrections (after B5, B6).
-9. **B9 Muon lifetime enclosure.** Follows from B4 to B7; its width is set by them.
+**Done (2026-12-08):** B1 state counting (`PMAction.StateCounting.boxDensity_tendsto`: the torus
+modes give `d³p/(2π)³`); B2 normalization (`RecordNormalization.rate_in_records`: the flux and the
+daughters' `1/(2E)` undo the `2E` spinor normalization); B3 kernel bases (`NativeExternal.kernel_iff_eigen`:
+the external spinors are the native wall eigenmodes; an orthonormal eigenbasis is standard linear
+algebra, and the spin sum does not depend on it); B5 W truncation (`WPropagator.remainder_bounds`:
+at most `12 (m/M_W)⁴`, about `3.5e-11`).
+
+**Open, in order** (B4 is the critical path; B6 to B9 need its integrand):
+1. **B4 F1 on the substrate.**
+   (a) Basis transport: write `RadiativeDiagrams`' tool-basis kernels in `VATrace.g` with the native
+   identification (`NativeExternal.g_eq`); (b) the virtual part from the substrate kernels: vertex and
+   self-energies with `SpinorVertex.propagator_ward` cancelling the UV log, finite parts by
+   `FiniteKernel.zone_finite` (error `O(a² M²)`); (c) the real-emission rate with the measure of B1 and
+   B2; (d) IR: with the torus cutoff `2π/L` in place of the photon mass, the virtual and real logs
+   cancel in the inclusive rate (Bloch-Nordsieck; state it for the substrate cutoff, then take
+   `L → ∞`); (e) the inclusive limit equals `RadiativeFactor.F1` pointwise in `y` (its integral is
+   proved). A first certified step is a one-dimensional kit (B6a) for the endpoint integrals.
+2. **B6 Quadrature kit and the electron loop.** (a) Enclosures of `∫ f` for monotone pieces from
+   left and right sums (Mathlib `AntitoneOn.integral_le_sum`, `sum_le_integral`), tails by explicit
+   majorants; (b) the `Gamma1` envelope from B4's inclusive kernel, then 3.22034.
+3. **B7 Photonic two loop**, from B4's integrand. Do not tune.
+4. **B8 Tau thresholds.** Running is additive over scale intervals (`LoopMeasure.log_shell`); state
+   decoupling (a lepton runs only above its mass) and the massive-daughter corrections.
+5. **B9 Muon lifetime enclosure**, from B4 to B7.
 
 Related outside Decay: PMAction's polarization continuum matching (uses B1 and B6), PMConstants'
 W/Z remainder (about +0.009 in `Delta r`: vertex, box and Higgs terms, the same machinery at one
