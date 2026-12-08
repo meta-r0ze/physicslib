@@ -101,9 +101,6 @@ PMSubstrate
     σ    = +0.50
 
 PMConstants
-  neutrino_floor_mass  —  PMSubstrate.SIUnits.electronMassEV * Bulk.floorRatio Values.alpha
-    value   = [0.009208000000000000, 0.009210000000000000] eV
-    theorem = PMConstants.FloorNeutrino.floor_bounds
   alpha  —  1 / PMSubstrate.geometricIndex
     value   = [0.007297352562000000, 0.007297352563000000] dimensionless
     theorem = PMConstants.CertifiedConstants.alpha_bounds
@@ -225,9 +222,34 @@ PMFermionConstants
     value   = [206.768272200000000000, 206.768272300000000000] dimensionless
     theorem = PMFermionConstants.Values.muon_value
     note    = canonical row (RowTemplate); the residual against CODATA is open (FC TODO)
-    exp  = 206.768282700000 ± 0.000004600000  (mohr_codata_2025)
-    diff = -0.000010450000
-    σ    = -2.28
+    exp[1]  = 206.768282700000 ± 0.000004600000  (mohr_codata_2025)
+    diff[1] = -0.000010450000
+    σ[1]    = -2.28
+    exp[2]  = 206.768277000000 ± 0.000024000000  (liu_lampf_1999_moment_ratio)
+    diff[2] = -0.000004750000
+    σ[2]    = -0.20
+  ms_over_md  —  PMFermionConstants.RowTemplate.strangeRow / PMFermionConstants.RowTemplate.downRow
+    value   = [19.964000000000000000, 19.966000000000000000] dimensionless
+    theorem = PMFermionConstants.Values.sOverD_value
+    note    = colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)
+    comparison = PDG mass-input interval envelope; individual inputs have 90% confidence, with no asserted joint confidence or Gaussian sigma; ratio is scheme-specified, and common QCD running cancels.
+    exp  = 19.893617021276 ± 0.480000000000  (pdg_2024_msbar_2gev_propagated_90pct_inputs)
+    diff = 0.071382978723
+    σ    = n/a (non-Gaussian input interval)
+  ms_over_mud  —  PMFermionConstants.RowTemplate.strangeRow / ((PMFermionConstants.RowTemplate.upRow + PMFermionConstants.RowTemplate.downRow) / 2)
+    value   = [27.219000000000000000, 27.221000000000000000] dimensionless
+    theorem = PMFermionConstants.Values.sOverMud_value
+    note    = colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)
+    exp  = 27.227000000000 ± 0.081000000000  (flag_2024)
+    diff = -0.007000000000
+    σ    = -0.09
+  mu_over_md  —  PMFermionConstants.RowTemplate.upRow / PMFermionConstants.RowTemplate.downRow
+    value   = [0.466900000000000000, 0.467000000000000000] dimensionless
+    theorem = PMFermionConstants.Values.uOverD_value
+    note    = colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)
+    exp  = 0.465000000000 ± 0.024000000000  (flag_2024)
+    diff = 0.001950000000
+    σ    = +0.08
   tau_ratio  —  PMFermionConstants.RowTemplate.leptonRowValue PMFermionConstants.RowTemplate.LeptonRow.tau
     value   = [3477.360000000000000000, 3477.370000000000000000] dimensionless
     theorem = PMFermionConstants.Values.tau_value
@@ -319,16 +341,22 @@ PMFlavor
     exp  = 0.352300000000 ± 0.007100000000  (navas_review_2024)
     diff = -0.000050000000
     σ    = -0.01
-  sin2_theta12  —  ![1 / (2 * PMFlavor.FlavourConstants.φ), (1 + Real.pi / 21) / 2, 3 / PMSubstrate.geometricIndex] 0
-    value   = [0.309010000000000000, 0.309020000000000000] dimensionless
+  sin2_theta12  —  ![Real.pi / 10, (1 + Real.pi / 21) / 2, 3 / PMSubstrate.geometricIndex] 0
+    value   = [0.314159000000000000, 0.314160000000000000] dimensionless
     theorem = PMFlavor.Values.pmnsSin2_bounds
     exp[1]  = 0.307000000000 ± 0.012000000000  (esteban_nufit-60_2024_no_ic19)
-    diff[1] = 0.002015000000
-    σ[1]    = +0.16
+    diff[1] = 0.007159500000
+    σ[1]    = +0.59
     exp[2]  = 0.308000000000 ± 0.012000000000  (esteban_nufit-60_2024_no_ic24_sk)
-    diff[2] = 0.001015000000
-    σ[2]    = +0.08
-  sin2_theta23  —  ![1 / (2 * PMFlavor.FlavourConstants.φ), (1 + Real.pi / 21) / 2, 3 / PMSubstrate.geometricIndex] 1
+    diff[2] = 0.006159500000
+    σ[2]    = +0.51
+    exp[3]  = 0.309200000000 ± 0.008700000000  (juno_first_2026)
+    diff[3] = 0.004959500000
+    σ[3]    = +0.57
+    exp[4]  = 0.308500000000 ± 0.007300000000  (capozzi_post_juno_2025)
+    diff[4] = 0.005659500000
+    σ[4]    = +0.77
+  sin2_theta23  —  ![Real.pi / 10, (1 + Real.pi / 21) / 2, 3 / PMSubstrate.geometricIndex] 1
     value   = [0.574790000000000000, 0.574810000000000000] dimensionless
     theorem = PMFlavor.Values.pmnsSin2_bounds
     exp[1]  = 0.561000000000 ± 0.012000000000  (esteban_nufit-60_2024_no_ic19)
@@ -337,7 +365,7 @@ PMFlavor
     exp[2]  = 0.470000000000 ± 0.017000000000  (esteban_nufit-60_2024_no_ic24_sk)
     diff[2] = 0.104800000000
     σ[2]    = +6.16
-  sin2_theta13  —  ![1 / (2 * PMFlavor.FlavourConstants.φ), (1 + Real.pi / 21) / 2, 3 / PMSubstrate.geometricIndex] 2
+  sin2_theta13  —  ![Real.pi / 10, (1 + Real.pi / 21) / 2, 3 / PMSubstrate.geometricIndex] 2
     value   = [0.021892000000000000, 0.021892100000000000] dimensionless
     theorem = PMFlavor.Values.pmnsSin2_bounds
     exp[1]  = 0.021950000000 ± 0.000580000000  (esteban_nufit-60_2024_no_ic19)
@@ -347,7 +375,7 @@ PMFlavor
     diff[2] = -0.000257950000
     σ[2]    = -0.45
   pmns_jarlskog  —  (PMFlavor.PMNS.matrix 0 0 * PMFlavor.PMNS.matrix 1 1 * (starRingEnd ℂ) (PMFlavor.PMNS.matrix 0 1) * (starRingEnd ℂ) (PMFlavor.PMNS.matrix 1 0)).im
-    value   = [-0.021700000000000000, -0.021500000000000000] dimensionless
+    value   = [-0.022200000000000000, -0.021900000000000000] dimensionless
     theorem = PMFlavor.Values.pmnsJarlskog_bounds
   jarlskog_geo  —  PMFlavor.FlavourConstants.φ ^ 2 * (2 * (172 - 5) / (32 ^ 3 * 5 * 172)) * (171 / 172)
     value   = [0.000030848000000000, 0.000030850000000000] dimensionless
@@ -361,37 +389,29 @@ PMFlavor
     exp  = 0.225010000000 ± 0.000680000000  (navas_review_2024)
     diff = -0.000610550000
     σ    = -0.90
-  ms_over_md  —  1 / Real.tan PMFlavor.CKM.s12 ^ 2
-    value   = [19.195000000000000000, 19.197000000000000000] dimensionless
-    theorem = PMFlavor.Values.msOverMd_bounds
-    note    = conditional on TextureZeroReadout.DownSectorCarriesCabibbo and a physical single-pair texture frame; up rotation is zero at this order; literal aperture-as-angle premise (existing CKM.s12 is a sine entry). Scheme-dependent mass-input benchmark: MSbar at 2 GeV; common pure-QCD running cancels in the ratio. Reference spread is a conservative propagation of the quoted individual 90% input intervals, not a Gaussian sigma or a joint confidence interval; not scored.
-    comparison = PDG mass-input interval envelope; individual inputs have 90% confidence, with no asserted joint confidence or Gaussian sigma; ratio is scheme-specified, and common QCD running cancels.
-    exp  = 19.893617021276 ± 0.480000000000  (pdg_2024_msbar_2gev_propagated_90pct_inputs)
-    diff = -0.697617021277
-    σ    = n/a (non-Gaussian input interval)
   pmns_e11  —  Complex.normSq (PMFlavor.PMNS.matrix 0 0)
-    value   = [0.675800000000000000, 0.675900000000000000] dimensionless
+    value   = [0.670800000000000000, 0.670900000000000000] dimensionless
     theorem = PMFlavor.Values.pmnsEntry_bounds
   pmns_e12  —  Complex.normSq (PMFlavor.PMNS.matrix 0 1)
-    value   = [0.302200000000000000, 0.302300000000000000] dimensionless
+    value   = [0.307200000000000000, 0.307300000000000000] dimensionless
     theorem = PMFlavor.Values.pmnsEntry_bounds
   pmns_e13  —  Complex.normSq (PMFlavor.PMNS.matrix 0 2)
     value   = [0.021800000000000000, 0.021900000000000000] dimensionless
     theorem = PMFlavor.Values.pmnsEntry_bounds
   pmns_e21  —  Complex.normSq (PMFlavor.PMNS.matrix 1 0)
-    value   = [0.088800000000000000, 0.089000000000000000] dimensionless
+    value   = [0.091400000000000000, 0.091500000000000000] dimensionless
     theorem = PMFlavor.Values.pmnsEntry_bounds
   pmns_e22  —  Complex.normSq (PMFlavor.PMNS.matrix 1 1)
-    value   = [0.348800000000000000, 0.349000000000000000] dimensionless
+    value   = [0.346300000000000000, 0.346400000000000000] dimensionless
     theorem = PMFlavor.Values.pmnsEntry_bounds
   pmns_e23  —  Complex.normSq (PMFlavor.PMNS.matrix 1 2)
     value   = [0.562200000000000000, 0.562300000000000000] dimensionless
     theorem = PMFlavor.Values.pmnsEntry_bounds
   pmns_e31  —  Complex.normSq (PMFlavor.PMNS.matrix 2 0)
-    value   = [0.235200000000000000, 0.235300000000000000] dimensionless
+    value   = [0.237700000000000000, 0.237800000000000000] dimensionless
     theorem = PMFlavor.Values.pmnsEntry_bounds
   pmns_e32  —  Complex.normSq (PMFlavor.PMNS.matrix 2 1)
-    value   = [0.348800000000000000, 0.349000000000000000] dimensionless
+    value   = [0.346300000000000000, 0.346400000000000000] dimensionless
     theorem = PMFlavor.Values.pmnsEntry_bounds
   pmns_e33  —  Complex.normSq (PMFlavor.PMNS.matrix 2 2)
     value   = [0.415800000000000000, 0.416000000000000000] dimensionless
@@ -741,6 +761,19 @@ PMFermionConstants
   ! muon_ratio: model [206.768272200000000000, 206.768272300000000000] dimensionless
       exp 206.768282700000 ± 0.000004600000 (mohr_codata_2025); diff -0.000010450000; σ -2.28
       note: canonical row (RowTemplate); the residual against CODATA is open (FC TODO)
+  ✓ muon_ratio: model [206.768272200000000000, 206.768272300000000000] dimensionless
+      exp 206.768277000000 ± 0.000024000000 (liu_lampf_1999_moment_ratio); diff -0.000004750000; σ -0.20
+      note: canonical row (RowTemplate); the residual against CODATA is open (FC TODO)
+  · ms_over_md: model [19.964000000000000000, 19.966000000000000000] dimensionless
+      exp 19.893617021276 ± 0.480000000000 (pdg_2024_msbar_2gev_propagated_90pct_inputs); diff 0.071382978723; σ n/a (non-Gaussian input interval)
+      note: colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)
+      comparison: PDG mass-input interval envelope; individual inputs have 90% confidence, with no asserted joint confidence or Gaussian sigma; ratio is scheme-specified, and common QCD running cancels.
+  ✓ ms_over_mud: model [27.219000000000000000, 27.221000000000000000] dimensionless
+      exp 27.227000000000 ± 0.081000000000 (flag_2024); diff -0.007000000000; σ -0.09
+      note: colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)
+  ✓ mu_over_md: model [0.466900000000000000, 0.467000000000000000] dimensionless
+      exp 0.465000000000 ± 0.024000000000 (flag_2024); diff 0.001950000000; σ +0.08
+      note: colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair)
   ✓ tau_ratio: model [3477.360000000000000000, 3477.370000000000000000] dimensionless
       exp 3477.360000000000 ± 0.180000000000 (pdg_2024); diff 0.005000000000; σ +0.02
       note: canonical row (RowTemplate), carried legs included
@@ -784,10 +817,14 @@ PMFlavor
       exp 0.159100000000 ± 0.009500000000 (navas_review_2024); diff -0.017950000000; σ -1.89
   ✓ wolf_eta: model [0.352200000000000000, 0.352300000000000000] dimensionless
       exp 0.352300000000 ± 0.007100000000 (navas_review_2024); diff -0.000050000000; σ -0.01
-  ✓ sin2_theta12: model [0.309010000000000000, 0.309020000000000000] dimensionless
-      exp 0.307000000000 ± 0.012000000000 (esteban_nufit-60_2024_no_ic19); diff 0.002015000000; σ +0.16
-  ✓ sin2_theta12: model [0.309010000000000000, 0.309020000000000000] dimensionless
-      exp 0.308000000000 ± 0.012000000000 (esteban_nufit-60_2024_no_ic24_sk); diff 0.001015000000; σ +0.08
+  ✓ sin2_theta12: model [0.314159000000000000, 0.314160000000000000] dimensionless
+      exp 0.307000000000 ± 0.012000000000 (esteban_nufit-60_2024_no_ic19); diff 0.007159500000; σ +0.59
+  ✓ sin2_theta12: model [0.314159000000000000, 0.314160000000000000] dimensionless
+      exp 0.308000000000 ± 0.012000000000 (esteban_nufit-60_2024_no_ic24_sk); diff 0.006159500000; σ +0.51
+  ✓ sin2_theta12: model [0.314159000000000000, 0.314160000000000000] dimensionless
+      exp 0.309200000000 ± 0.008700000000 (juno_first_2026); diff 0.004959500000; σ +0.57
+  ✓ sin2_theta12: model [0.314159000000000000, 0.314160000000000000] dimensionless
+      exp 0.308500000000 ± 0.007300000000 (capozzi_post_juno_2025); diff 0.005659500000; σ +0.77
   ~ sin2_theta23: model [0.574790000000000000, 0.574810000000000000] dimensionless
       exp 0.561000000000 ± 0.012000000000 (esteban_nufit-60_2024_no_ic19); diff 0.013800000000; σ +1.15
   ! sin2_theta23: model [0.574790000000000000, 0.574810000000000000] dimensionless
@@ -800,10 +837,6 @@ PMFlavor
       exp 0.000031200000 ± 0.000001200000 (navas_review_2024); diff -3.510000e-7; σ -0.30
   ✓ cabibbo: model [0.224399400000000000, 0.224399500000000000] dimensionless
       exp 0.225010000000 ± 0.000680000000 (navas_review_2024); diff -0.000610550000; σ -0.90
-  · ms_over_md: model [19.195000000000000000, 19.197000000000000000] dimensionless
-      exp 19.893617021276 ± 0.480000000000 (pdg_2024_msbar_2gev_propagated_90pct_inputs); diff -0.697617021277; σ n/a (non-Gaussian input interval)
-      note: conditional on TextureZeroReadout.DownSectorCarriesCabibbo and a physical single-pair texture frame; up rotation is zero at this order; literal aperture-as-angle premise (existing CKM.s12 is a sine entry). Scheme-dependent mass-input benchmark: MSbar at 2 GeV; common pure-QCD running cancels in the ratio. Reference spread is a conservative propagation of the quoted individual 90% input intervals, not a Gaussian sigma or a joint confidence interval; not scored.
-      comparison: PDG mass-input interval envelope; individual inputs have 90% confidence, with no asserted joint confidence or Gaussian sigma; ratio is scheme-specified, and common QCD running cancels.
   ~ ckm_s13: model [0.003607300000000000, 0.003607400000000000] dimensionless
       exp 0.003820000000 ± 0.000200000000 (pdg_2024); diff -0.000212650000; σ -1.07
   ✓ ckm_s23: model [0.041308000000000000, 0.041308400000000000] dimensionless
@@ -913,24 +946,24 @@ PMCosmology
       exp 5.360000000000 ± 0.050000000000 (planck2018); diff -0.193333333334; σ -3.87
       note: raw ratio before correction; not scored, compare omega_ratio
 
-63 comparisons over 63 values:
-  |σ| ≤ 1: 42   |σ| ≤ 2: 54   |σ| ≤ 3: 56
+68 comparisons over 65 values:
+  |σ| ≤ 1: 47   |σ| ≤ 2: 59   |σ| ≤ 3: 61
   13 context references not scored (·): uncorrected intermediates, the superseded Jarlskog proposal, CMB references for late-universe values.
-  61 values have no experimental reference (proved intervals only).
+  60 values have no experimental reference (proved intervals only).
 
 χ² diagnostic by owning module (scored references only):
   χ² = Σ(pull²); reduced χ² = χ²/N; nominal dof = N, with no fitted parameters subtracted.
   Correlated quantities and alternative measurements are counted separately; this is not an independent goodness-of-fit test.
   PMSubstrate: N = 6; χ² = 54.728; reduced χ² = 9.121
   PMConstants: N = 8; χ² = 7.411; reduced χ² = 0.926
-  PMFermionConstants: N = 7; χ² = 7.470; reduced χ² = 1.067
+  PMFermionConstants: N = 10; χ² = 7.523; reduced χ² = 0.752
   PMElementaryParticlesDecay: N = 3; χ² = 6.185; reduced χ² = 2.061
-  PMFlavor: N = 18; χ² = 52.768; reduced χ² = 2.931
+  PMFlavor: N = 20; χ² = 54.278; reduced χ² = 2.713
   PMHadrons: N = 7; χ² = 1.126; reduced χ² = 0.160
   PMHadronsDecay: N = 6; χ² = 8788.130; reduced χ² = 1464.688
   PMAtoms: N = 2; χ² = 3.353; reduced χ² = 1.676
   PMCosmology: N = 6; χ² = 1.973; reduced χ² = 0.328
-  All selected: N = 63; χ² = 8923.147; reduced χ² = 141.637
+  All selected: N = 68; χ² = 8924.710; reduced χ² = 131.245
 
 ==================== Summary (e8p --summary) ====================
 
@@ -947,9 +980,9 @@ frozen `H₀`/`S₈` inputs); each such row names it in the `measured inputs` co
 
 ## Scoreboard
 
-- 124 values with proved enclosures; 63 have a measured reference.
-- 63 scored comparisons: |σ| ≤ 1: **42**, |σ| ≤ 2: **54**, |σ| ≤ 3: **56**.
-- Of these, 60 use no measured input beyond the units: |σ| ≤ 1: **39**, ≤ 2: **51**, ≤ 3: **53**. The rest name their measured anchor in the `measured inputs` column.
+- 125 values with proved enclosures; 65 have a measured reference.
+- 68 scored comparisons: |σ| ≤ 1: **47**, |σ| ≤ 2: **59**, |σ| ≤ 3: **61**.
+- Of these, 65 use no measured input beyond the units: |σ| ≤ 1: **44**, ≤ 2: **56**, ≤ 3: **58**. The rest name their measured anchor in the `measured inputs` column.
 - 13 references shown for context and not scored (see below).
 - Nuclear masses (`--masses`): 31 nuclei, |z| ≤ 1: 11, ≤ 2: 23, ≤ 3: 29 in units of the ledger's stable-line scatter (5.0 m_e).
 - Nuclear shell closures (`--shells`): [2, 8, 20, 28, 50, 82, 126]; measured magic numbers [2, 8, 20, 28, 50, 82, 126].
@@ -974,6 +1007,7 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `alpha_inv` | 137.035999212 | 137.035999166 ± 1.5e-8 | dimensionless | 9 | +3.09 | — | fan_measurement_2023 | `PMSubstrate.geometricIndex_bounds` |
 | `alpha_inv` | 137.03599921 | 137.03599904 ± 2.7e-8 | dimensionless | 8 | +6.16 | — | parker_measurement_2018 | `PMSubstrate.geometricIndex_bounds` |
 | `vev` | 246.2196381 | 246.2196500 ± 6.0e-5 | GeV | 7 | -0.20 | — | navas_review_2024 | `PMConstants.ElectroweakBounds.vev_bounds` |
+| `muon_ratio` | 206.7682722 | 206.7682770 ± 2.4e-5 | dimensionless | 7 | -0.20 | — | liu_lampf_1999_moment_ratio | `PMFermionConstants.Values.muon_value` |
 | `muon_ratio` | 206.7682722 | 206.7682827 ± 4.6e-6 | dimensionless | 7 | -2.28 | — | mohr_codata_2025 | `PMFermionConstants.Values.muon_value` |
 | `pion_plus_mev` | 139.570411 | 139.570390 ± 1.8e-4 | MeV | 6 | +0.11 | — | pdg_2024 | `PMHadrons.MesonMasses.pionPlus_mev_value` |
 | `fermi_constant` | 1.16637900e-5 | 1.16637880e-5 ± 6.0e-12 | GeV^-2 | 6 | +0.33 | — | navas_review_2024 | `PMConstants.ElectroweakBounds.fermi_bounds` |
@@ -985,6 +1019,7 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `planck_mass` | 1.220893e19 | 1.220910e19 ± 1.0e14 | GeV | 4 | -1.65 | — | mohr_codata_2025 | `PMConstants.PlanckReadout.planckMass_bounds` |
 | `wolf_eta` | 0.352250 | 0.352300 ± 0.0071 | dimensionless | 3 | -0.01 | — | navas_review_2024 | `PMFlavor.Values.wolfEta_bounds` |
 | `hubble_late` | 73.0329 | 73.0000 ± 1.0 | km/s/Mpc | 3 | +0.03 | h0_anchor | riess_sh0es_2022 | `PMCosmology.SubstrateLoad.revised_numerical_outputs` |
+| `ms_over_mud` | 27.2200 | 27.2270 ± 0.081 | dimensionless | 3 | -0.09 | — | flag_2024 | `PMFermionConstants.Values.sOverMud_value` |
 | `f_pi_mev` | 130.275 | 130.200 ± 0.80 | MeV | 3 | +0.09 | — | flag_2024 | `PMHadronsDecay.PionWidth.pionDecayConstantMeV_bounds` |
 | `wolf_lambda` | 0.224395 | 0.224310 ± 8.5e-4 | dimensionless | 3 | +0.10 | — | navas_review_2024 | `PMFlavor.Values.wolfLambda_bounds` |
 | `alpha_s` | 0.117995 | 0.117900 ± 9.0e-4 | dimensionless | 3 | +0.10 | — | navas_review_2024 | `PMConstants.CurrentConstants.strong_bounds` |
@@ -996,9 +1031,8 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `proton_radius` | 0.841235 | 0.840750 ± 6.4e-4 | fm | 3 | +0.75 | — | codata_2022 | `PMHadrons.CompositeMasses.protonRadius_value` |
 | `w_ratio` | 0.881529 | 0.881355 ± 1.4e-4 | dimensionless | 3 | +1.19 | — | pdg_2024 | `PMConstants.WMassTest.ratio_bounds` |
 | `vud` | 0.974494 | 0.973670 ± 3.2e-4 | dimensionless | 3 | +2.57 | — | pdg_2024 | `PMFlavor.Values.vud_bounds` |
-| `sin2_theta12` | 0.30901 | 0.30800 ± 0.012 | dimensionless | 2 | +0.08 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
+| `mu_over_md` | 0.46695 | 0.46500 ± 0.024 | dimensionless | 2 | +0.08 | — | flag_2024 | `PMFermionConstants.Values.uOverD_value` |
 | `sin2_theta13` | 0.021892 | 0.021950 ± 5.8e-4 | dimensionless | 2 | -0.10 | — | esteban_nufit-60_2024_no_ic19 | `PMFlavor.Values.pmnsSin2_bounds` |
-| `sin2_theta12` | 0.30901 | 0.30700 ± 0.012 | dimensionless | 2 | +0.16 | — | esteban_nufit-60_2024_no_ic19 | `PMFlavor.Values.pmnsSin2_bounds` |
 | `ckm_vcb` | 0.041308 | 0.041100 ± 0.0012 | dimensionless | 2 | +0.17 | — | pdg_2024 | `PMFlavor.Values.vcb_bounds` |
 | `ckm_s23` | 0.041308 | 0.041100 ± 0.0012 | dimensionless | 2 | +0.17 | — | pdg_2024 | `PMFlavor.Values.ckmS23_bounds` |
 | `omega_ratio` | 5.3775 | 5.3600 ± 0.050 | dimensionless | 2 | +0.35 | — | planck2018 | `PMCosmology.Tensions.omegaRatio_bounds` |
@@ -1019,6 +1053,10 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `clustering_late` | 0.7678 | 0.7590 ± 0.024 | dimensionless | 1 | +0.36 | s8_anchor | kids_1000_2021 | `PMCosmology.SubstrateLoad.revised_numerical_outputs` |
 | `sin2_theta13` | 0.02189 | 0.02215 ± 5.8e-4 | dimensionless | 1 | -0.45 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
 | `clustering_late` | 0.7678 | 0.7760 ± 0.017 | dimensionless | 1 | -0.49 | s8_anchor | abbott_des_2022 | `PMCosmology.SubstrateLoad.revised_numerical_outputs` |
+| `sin2_theta12` | 0.3141 | 0.3080 ± 0.012 | dimensionless | 1 | +0.51 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
+| `sin2_theta12` | 0.3141 | 0.3092 ± 0.0087 | dimensionless | 1 | +0.57 | — | juno_first_2026 | `PMFlavor.Values.pmnsSin2_bounds` |
+| `sin2_theta12` | 0.3141 | 0.3070 ± 0.012 | dimensionless | 1 | +0.59 | — | esteban_nufit-60_2024_no_ic19 | `PMFlavor.Values.pmnsSin2_bounds` |
+| `sin2_theta12` | 0.3141 | 0.3085 ± 0.0073 | dimensionless | 1 | +0.77 | — | capozzi_post_juno_2025 | `PMFlavor.Values.pmnsSin2_bounds` |
 | `jarlskog` | 3.025e-5 | 3.120e-5 ± 1.2e-6 | dimensionless | 1 | -0.80 | — | navas_review_2024 | `PMFlavor.Values.jarlskog_bounds` |
 | `ckm_s13` | 0.003607 | 0.003820 ± 2.0e-4 | dimensionless | 1 | -1.07 | — | pdg_2024 | `PMFlavor.Values.ckmS13_bounds` |
 | `sin2_theta23` | 0.5748 | 0.5610 ± 0.012 | dimensionless | 1 | +1.15 | — | esteban_nufit-60_2024_no_ic19 | `PMFlavor.Values.pmnsSin2_bounds` |
@@ -1075,7 +1113,7 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 | `hubble_late` | 73.032994 | 67.400000 ± 0.50 (planck_2018) | late-universe value; the CMB and BBN-calibrated DES references show the Hubble tension and are not scored |
 | `hubble_late` | 73.032994 | 67.400000 ± 1.2 (abbott_des_y1_2018) | late-universe value; the CMB and BBN-calibrated DES references show the Hubble tension and are not scored |
 | `clustering_late` | 0.76782830 | 0.83200000 ± 0.013 (planck_2018) | late-universe value; the CMB reference shows the S8 tension and is not scored |
-| `ms_over_md` | 19.196000 | 19.893617 ± 0.48 (pdg_2024_msbar_2gev_propagated_90pct_inputs) | conditional on TextureZeroReadout.DownSectorCarriesCabibbo and a physical single-pair texture frame; up rotation is zero at this order; literal aperture-as-angle premise (existing CKM.s12 is a sine entry). Scheme-dependent mass-input benchmark: MSbar at 2 GeV; common pure-QCD running cancels in the ratio. Reference spread is a conservative propagation of the quoted individual 90% input intervals, not a Gaussian sigma or a joint confidence interval; not scored. |
+| `ms_over_md` | 19.965000 | 19.893617 ± 0.48 (pdg_2024_msbar_2gev_propagated_90pct_inputs) | colour rows compared only as ratios at one scale (ReadoutScale); u and d are template rows, d under the cited readings CoveringAtRest and ClosureByDown (FC LightPair) |
 | `baryon_pmJ` | 5.9550000e-10 | 6.1200000e-10 ± 4.0e-12 (planck_2018) | Paper IV J; disagrees with Paper III (papers_disagree); not scored, compare baryon_pm3J |
 | `dark_raw` | 5.1666666 | 5.3600000 ± 0.050 (planck2018) | raw ratio before correction; not scored, compare omega_ratio |
 | `w_mass_uncorrected` | 78.965000 | 80.369200 ± 0.013 (pdg_2024_world) | uncorrected (tree-level); not scored, compare w_ratio |
@@ -1085,7 +1123,7 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 | `neutron_lifetime_unified_s` | 948.69500 | 878.40000 ± 0.50 (pdg_2024) | 3x3x3 spectral template (comparison): the continuum route without Coulomb to 0.6%; see neutron_lifetime_predicted_s |
 | `kaon_finite_lifetime_s` | 2.0500000e-8 | 1.9477658e-8 ± 4.6e-11 (pdg_2024_k_mu2_inclusive_partial) | raw muonic partial channel, not total K lifetime; tree-level intermediate for kaon_muonic_partial_lifetime_s |
 
-61 further values have proved enclosures and no measured reference (`e8p` lists them).
+60 further values have proved enclosures and no measured reference (`e8p` lists them).
 
 ==================== Nuclear graph (e8p --nuclear) ====================
 
