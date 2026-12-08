@@ -1,4 +1,5 @@
 import PMHadrons.MesonMasses
+import PMHadrons.Composite
 import PersistenceMechanics.SelectionSymmetry
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.List.Basic
@@ -19,7 +20,7 @@ configuration holds. This module makes the "minimum room" reading precise, all E
 * `two_le_length_of_colourNeutral` / `occupancy_ge_two_of_colourNeutral` — a colour-neutral
   composite needs at least two carriers, so under one cell per carrier it needs at least
   `χ = 2` cells. This derives the pion's occupancy **lower bound**; the kaon's extra `σ` is the
-  remaining input (`TODO.md` item 1).
+  remaining input (`StrangeCarrier`).
 * `tied_minimal_of_moved` — a relabeling that preserves persistence and occupancy and moves a
   least-occupancy placement produces a *second* one, so occupancy alone does not select a
   placement and `n` stays an input until the persistence predicate forces a unique minimizer.
@@ -111,45 +112,33 @@ theorem kaon0_eq_occupancyMass :
 
 /-! ## Colour neutrality forces at least two carriers
 
-A carrier carries one of the `σ − χ = 3` colours or its anticolour. A colour-neutral composite
-must balance every colour against its anticolour, so a nonempty neutral cohort needs at least two
-carriers. Under one cell per carrier, that is an occupancy lower bound of `χ = 2`. -/
+A coloured carrier has unequal colour counts on some two axes (`IsColoured`: a quark or an
+antiquark). A colour-neutral composite (`Composite.ColourNeutral`: equal counts on every axis, so
+`rgb` and `c cbar` both qualify) of coloured carriers cannot have one carrier, so a nonempty one has
+at least two. Under one cell per carrier, that is an occupancy lower bound of `χ = 2`. -/
 
-/-- A carrier colour charge: one of the three colours, or its anticolour. -/
-inductive ColourCharge where
-  | colour (i : Fin 3)
-  | anticolour (i : Fin 3)
-  deriving DecidableEq, Repr
+/-- A coloured carrier: its colour counts differ on some two axes. -/
+def IsColoured (o : PMElementaryParticles.Catalogue.Object) : Prop :=
+  ∃ k k' : Fin 3, Composite.colourOn k o ≠ Composite.colourOn k' o
 
-/-- Net colour content of a cohort on one colour type: colours minus anticolours. -/
-def netColour (c : List ColourCharge) (i : Fin 3) : ℤ :=
-  (c.filter (fun x => x = .colour i)).length - (c.filter (fun x => x = .anticolour i)).length
-
-/-- A cohort is colour-neutral when every colour is balanced by its anticolour. -/
-def ColourNeutral (c : List ColourCharge) : Prop := ∀ i, netColour c i = 0
-
-/-- **A colour-neutral nonempty cohort has at least two carriers.** One carrier cannot balance its
-own colour, so it is never neutral. -/
-theorem two_le_length_of_colourNeutral {c : List ColourCharge}
-    (h : ColourNeutral c) (hne : c ≠ []) : 2 ≤ c.length := by
-  rcases Nat.lt_or_ge c.length 2 with hlt | hge
-  · exfalso
-    have h0 : c.length ≠ 0 := fun h0 => hne (List.eq_nil_of_length_eq_zero h0)
-    have h1 : c.length ≠ 1 := by
-      intro h1
-      obtain ⟨x, rfl⟩ := List.length_eq_one_iff.mp h1
-      cases x with
-      | colour i => exact absurd (h i) (by simp [netColour])
-      | anticolour i => exact absurd (h i) (by simp [netColour])
-    omega
-  · exact hge
+/-- **A colour-neutral nonempty composite of coloured carriers has at least two.** -/
+theorem two_le_length_of_colourNeutral {x : Composite} (h : Composite.ColourNeutral x)
+    (hq : ∀ o ∈ x, IsColoured o) (hne : x ≠ []) : 2 ≤ x.length := by
+  rcases x with _ | ⟨o, _ | ⟨o', rest⟩⟩
+  · exact absurd rfl hne
+  · obtain ⟨k, k', hkk⟩ := hq o (List.mem_singleton_self o)
+    have he : Composite.colourOn k o = Composite.colourOn k' o := by
+      simpa [Composite.colourCount] using h k k'
+    exact absurd he hkk
+  · simp
 
 omit [Fintype Cell] [DecidableEq Cell] in
-/-- **Occupancy lower bound `χ`.** A colour-neutral nonempty cohort placed with one cell per
-carrier holds at least `χ = 2` cells. -/
-theorem occupancy_ge_two_of_colourNeutral {c : List ColourCharge} (h : ColourNeutral c)
-    (hne : c ≠ []) (p : Placement Cell) (hp : c.length ≤ occupancy p) : 2 ≤ occupancy p :=
-  le_trans (two_le_length_of_colourNeutral h hne) hp
+/-- **Occupancy lower bound `χ`.** A colour-neutral nonempty composite of coloured carriers, placed
+with one cell per carrier, holds at least `χ = 2` cells. -/
+theorem occupancy_ge_two_of_colourNeutral {x : Composite} (h : Composite.ColourNeutral x)
+    (hq : ∀ o ∈ x, IsColoured o) (hne : x ≠ []) (p : Placement Cell) (hp : x.length ≤ occupancy p) :
+    2 ≤ occupancy p :=
+  le_trans (two_le_length_of_colourNeutral h hq hne) hp
 
 /-! ## Derived or tied -/
 

@@ -24,7 +24,8 @@ the constituent list.
 The **occupancy** is the least number of cells a *persistent* placement holds (`Occupancy`):
 every persistent placement holds at least `n`, and a placement below `n` has nowhere to stand and
 rearranges (`minOccupancy_le`, `not_persistent_of_card_lt`). A colour-neutral composite needs at
-least two carriers, hence at least `χ = 2` cells (`occupancy_ge_two_of_colourNeutral`).
+least two carriers, hence at least `χ = 2` cells (`occupancy_ge_two_of_colourNeutral`, on
+`Composite.ColourNeutral`: equal colour counts, so baryons and mesons both qualify).
 
 A meson holds `χ + σ·ℓ` whole cells. This is the Map base `χ` plus the Protocol direction
 count `σ` per line-tier carrier (`StrangeCarrier`). A nucleon holds the `Δ²` clock events of
