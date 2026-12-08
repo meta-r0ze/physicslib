@@ -28,6 +28,22 @@ identification or application input. O = missing physical construction.
 A D identity can evaluate a P formula. It need not derive that formula.
 [SCOPE](../../SCOPE.md#named-premises) owns the premises; [TODO](TODO.md) lists open work.
 
+## Module map (2026-12-08)
+
+| Group | Status | Modules |
+| --- | --- | --- |
+| A. Comparison formulas and certified values | D bounds on P formulas; read by `Values` and e8p | `CKM`, `CPPhases`, `FlavourConstants`, `FlavourInvariants`, `Wolfenstein`, `WolfensteinBar`, `WolfensteinOctant`, `TriangleAngles`, `TriangleGamma`, `UnitarityTriangle`, `JarlskogReview`, `Downstream`, `PMNS`, `PMNSIntervals`, `PMNSGeometry`, `GoldenGeometry`, `SixHundredCell`, `Mixing`, `CabibboDressing`, `CKMDressing`, `DressingChannels`, `DressingEvent`, `DressingInheritance`, `CKMClosure`, `FalsifiablePredictions`, `Values` |
+| B. The charged-current event | D label and current identities; the native event (amplitude, firing, completion) is O | `EventTransfer`, `InCycleEvent`, `OrientationDoublet`, `RefreshLabel`, `GenerationCurrent`, `GenerationWeak`, `TransferGraph`, `ExchangeConventions`, `ExchangeChirality`, `FlavourCurrent`, `NativeFlavourCurrent`, `WeakCurrentBridge`, `NativeMassBasis`, `InclusiveWidth` |
+| C. Node amplitudes and mixing networks | D network identities and no-go results; physical vertex identification O | `TransferAmplitude`, `VubSeriesPath`, `KronSeries`, `LinkKronComparison`, `LinkFlux`, `SubstrateLink`, `ThirdGenerationMixing`, `HalfTurnAperture`, `HalfTurnMixing`, `ConductionRule`, `Theta23Wall`, `GenerationLink`, `GenerationBreaking`, `TickPlacement` (its lepton-axis reading is withdrawn; the carrier counts stand) |
+| D. Selection and sector frames | D selection tests for supplied costs and spectra; the physical frames O | `ReferenceSelection`, `ReferenceFlavour`, `ReferenceSpectrum`, `NativeReferenceFreedom`, `RelativeFrameCost`, `SelectionSymmetry`, `LabelOrderComparison`, `LabelResponseSelection`, `LabelStationarity`, `SpectralVariance`, `SpectralGapOrder`, `ChordBranch`, `MassMixing`, `NativeFlavourPropagation`, `LightFlavourPreparation`, `TransferWorkLaw`, `TransferAmount`, `TransitionSelection`, `GenerationPersistence`, `FlavourCoherence` |
+| E. Reference-safe restoration and neutrino mass terms | D repair ledgers and mass-term bookkeeping | `ReferenceSafeRestoration`, `AllRootRestoration`, `RootRepairSelection`, `RestorationBudget`, `LeptonAxisRestriction`, `MassTermLaw` |
+| F. Retired (deleted 2026-12-08, git history) | self-declared retired or legacy; nothing imported them | `TransferGenerator` (excluded route), `ClockRatioIdentity` (legacy arithmetic), `CPQuarterTurn` (trial algebra; selected no phase) |
+
+What finishes the library: the native event (B) as a PMAction `CompositeTransition` whose Map is the
+source/target record overlap, the sector frames (D) on FC's rows, then each P formula in A re-derived
+from them (TODO). FC supplies the rows, the records (`RowRecord`) and the family order
+(`MassHop.ladder_order`).
+
 ## Coordinate map and exchanges
 
 The indices below are library coordinates, not observed mass-ordered families.
@@ -69,18 +85,6 @@ reference column as nu2, are physical inputs. `paper_on_rule` checks the
 defined PMNS matrix in its comparison row convention; it does not prove the
 physical key map. It matches EP's reference-exchange transport as a coordinate statement, not
 the raw-clock pair. No EP sector-cost equality follows from that transport.
-
-The retired wall-readout naming used omitted classes 2,1,0 for e,mu,tau.
-It was a different row convention from the printed PMNS rows 0,1,2.
-The following is conditional bookkeeping only; that mass naming is not adopted.
-
-| Exchange | Under the retired omitted-class naming | Under a derived physical family map |
-| --- | --- | --- |
-| Raw clock (omitted 0 with 1) | mu with tau | O |
-| Reference (omitted 1 with 2) | e with mu | O |
-
-Thus equal bare Fin-3 digits cannot identify the two conventions. The phased
-column/basis hypothesis in `balanced_rows_of_reference_pair` is substantive.
 
 The family order comes from FC's rows (`MassHop.ladder_order`), not from the keys: a bijection
 alone does not select names (`coordinate_bijection_does_not_select_names`). Reference-label
@@ -153,7 +157,7 @@ family. Neither selects the physical generator or external modes.
 
 The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in PMAction. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 
-## Sweep: canonical sources and retained distinctions
+## Canonical sources
 
 | Concept | Canonical source / change | Meaning |
 | --- | --- | --- |
@@ -171,18 +175,6 @@ The canonical placement is KA `TypedModes`: spacetime spin and walls are separat
 | Measured comparison checks | `E8PConstants.FlavourDressingBenchmarks` in Experimental.lean | CKM row/column and Z/W benchmark checks moved out of src. No e8p row or scoring change. |
 
 Reactor role notes are owned by `PMNSGeometry.reactor_role_form`.
-`ClockRatioIdentity.legacy_clock_ratio_identity` retains the narrower clock
-arithmetic result; it does not redefine a physical weak fraction.
-No remaining module is an import/export-only shell.
-
-| Retained module group | Why it remains / why it is not a duplicate |
-| --- | --- |
-| `ReferenceSafeRestoration`, `AllRootRestoration`, `RootRepairSelection`, `RestorationBudget` | Three simple roots versus six reflection actions, with distinct charged-letter counts. Required loop repair is conditional; it is not a selected flavour law. |
-| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
-| `GenerationLink`, `GenerationBreaking`, `SubstrateLink`, `LinkKronComparison`, `ThirdGenerationMixing` | Incidence arithmetic, invariant-link spectra and no-go results remain useful. They do not define physical generation masses. |
-| `TickPlacement`, `FlavourCoherence`, `ClockRatioIdentity` | Conditional phase/branch or arithmetic results, retained as stated mathematical results. Their old physical timing/weak-fraction readings are not carried forward. |
-| `InclusiveWidth`, `FlavourConstants` | A physical-adapter specialization and mathematical constants/bounds; not re-export-only duplicates. |
-| Local M, basis, Balanced, residual names | Different typed spaces or predicates. Norm/variance and native-mode relations have explicit bridge theorems; charge balance is not population balance. |
 
 ## Tried and retired
 
@@ -196,7 +188,8 @@ Git hash `f0a511e` preserves the pre-sweep text and code.
 | Pick angles by flat zero-work minimization | Zero transfer is a minimum; balance adds no nonzero workload. | `TransferWorkLaw.zero_weight_minimum`, `policyOf_balanced`. | `f0a511e` |
 | Equate pair orientation with the weak partner | The current bank and weak sign are separate retained data. | `OrientationDoublet.classOrder_orientation`, `weak_classOrder`. | `f0a511e` |
 | Derive mixing from a fully symmetric incidence link | The doublet basis stays free; a shared protected state forces mixing zeros. | `GenerationLink.light_mixing_free`, `GenerationBreaking.pmns_no_shared_state`. | `f0a511e` |
-| Shared weak-fraction reading of the old clock-ratio formula | It is an algebraic identity, not the current weak-fraction output. | `ClockRatioIdentity.legacy_clock_ratio_identity`. | `f0a511e` |
+| Shared weak-fraction reading of the old clock-ratio formula | It is an algebraic identity, not the current weak-fraction output. | `ClockRatioIdentity` (deleted 2026-12-08). | `f0a511e` |
+| Omitted-class names 2, 1, 0 for e, mu, tau (wall readout) | A different row convention from the PMNS rows; the family order is FC's rows. | `ExchangeConventions`; FC `MassHop.ladder_order`. | `f0a511e` |
 
 Working details and conditional hypotheses stay in Lean module docstrings.
 The source is the ground truth. Build changed modules with `./build.sh fast`,
@@ -224,4 +217,4 @@ stays. With both FC terms, the GST form |Vus| = |sqrt(md/ms) - e^{i phi} sqrt(mu
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Current/mixing rules and physical family assignment, including GenerationCurrent/GenerationWeak | GenerationKeys; EP identity; FC masses; PMAction generic identity/algebra | PMHadrons and later decay/mixing adapters | Check ExchangeConventions and the admitted current/basis. Do not redefine the key or infer family names from an index. |
+| Current/mixing rules, including GenerationCurrent/GenerationWeak (the family order is FC's) | GenerationKeys; EP identity; FC masses; PMAction generic identity/algebra | PMHadrons and later decay/mixing adapters | Check ExchangeConventions and the admitted current/basis. Do not redefine the key or infer family names from an index. |

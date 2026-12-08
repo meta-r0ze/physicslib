@@ -24,7 +24,7 @@ label `m = b + c`).
   node-suppressed mixings, and the other two mix with each other in-cycle.
 
 Names used below: `Y_gap` is the inter-wall link of `WallSeesaw`; `M_direct` a term joining the two
-light modes directly; `K_cc` the charged-current transfer network of the retired `TransferGenerator` route.
+light modes directly; `K_cc` the charged-current transfer network of the retired transfer-generator route (PMFlavor, git history).
 
 **The data fix which way the insertion acts** (ordering only, no fitted numbers). If the insertion
 enters the mass directly (larger amplitude, heavier), the label-`v` generation is the heaviest and

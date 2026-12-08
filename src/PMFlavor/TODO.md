@@ -1,11 +1,7 @@
 # PMFlavor — open work
 
-- **GST check with FC's rows.** FC gives sqrt(md/ms) = 0.2238 and sqrt(mu/mc) = 0.0445; the form
-  |Vus| = |sqrt(md/ms) - e^{i phi} sqrt(mu/mc)| matches `CKM.s12` = pi/14 at phi = 85.1 degrees.
-  Derive phi (the relative phase of the two sectors' light mixings) from the wire, or show the form
-  does not apply. Data point: the CKM triangle's own alpha = 180 - beta - gamma = 89.5 degrees
-  (`TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`) gives |Vus| = 0.2278, 1.5 % above
-  `CKM.s12`; the leading form is not exact at that level. The retired route (`TextureZeroReadout`, up rotation zero) gave ms/md = 19.196.
+Order (OVERVIEW, Module map): the native event (B), then the sector frames (D), then re-derive each
+comparison formula (A) from them.
 
 ## Upstream inputs first
 
@@ -32,6 +28,13 @@
 - Derive a CP flux and its orientation (with KA's orientation transport and factor-order law, `FixedWalk.same_order_masses_can_differ`: reversing each arrow can change spectra, reversing a whole word cannot); squared-entry costs tie conjugate branches (`ReferenceFlavour.conjugate_cost_tie`, `LinkFlux.flux_cyclic`).
 
 ## Comparison forms and outlets
+
+- **GST check with FC's rows.** FC gives sqrt(md/ms) = 0.2238 and sqrt(mu/mc) = 0.0445; the form
+  |Vus| = |sqrt(md/ms) - e^{i phi} sqrt(mu/mc)| matches `CKM.s12` = pi/14 at phi = 85.1 degrees.
+  Derive phi (the relative phase of the two sectors' light mixings) from the wire, or show the form
+  does not apply. Data point: the CKM triangle's own alpha = 180 - beta - gamma = 89.5 degrees
+  (`TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`) gives |Vus| = 0.2278, 1.5 % above
+  `CKM.s12`; the leading form is not exact at that level. The retired route (`TextureZeroReadout`, up rotation zero) gave ms/md = 19.196.
 
 - Derive one on/off-axis in-cycle readout law; the supplied solar sine differs from the aperture share (`ConductionRule.sine_reading_differs`).
 - Derive the atmospheric asymmetry from actual current strengths, not a common wall multiplier (`Theta23Wall.common_wall_cancels`, `wall_only`).

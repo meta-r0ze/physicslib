@@ -12,7 +12,6 @@ import PMFlavor.FlavourConstants
 import PMFlavor.GoldenGeometry
 import PMFlavor.SixHundredCell
 import PMFlavor.PMNSGeometry
-import PMFlavor.ClockRatioIdentity
 import PMFlavor.UnitarityTriangle
 import PMFlavor.JarlskogReview
 import PMFlavor.CPPhases
@@ -82,13 +81,11 @@ import PMFlavor.HalfTurnMixing
 import PMFlavor.VubSeriesPath
 import PMFlavor.KronSeries
 import PMFlavor.HalfTurnAperture
-import PMFlavor.CPQuarterTurn
 import PMFlavor.Theta23Wall
 import PMFlavor.TransferAmount
 import PMFlavor.LinkKronComparison
 import PMFlavor.LinkFlux
 import PMFlavor.ThirdGenerationMixing
-import PMFlavor.TransferGenerator
 import PMFlavor.TickPlacement
 import PMFlavor.WeakCurrentBridge
 import PMFlavor.FalsifiablePredictions
