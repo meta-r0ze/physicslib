@@ -20,6 +20,11 @@ back: each tick writes a new slot.
 * `closed`: with no open channel (`b = 0`) the whole keeps its weight (`closed_persists`). The
   proton is this case; the neutron is `ofWidth` with its beta width (Hadrons Decay `NeutronRate`).
 
+* `open_channel_drains`: with `b ≠ 0` the whole's weight falls every tick with the parts unchanged,
+  so an open channel is a coordinate of the whole (Decay `MuonTransition.open_channel_not_persists`
+  reads the same fact as a Margin failure). Each tick's handoff lands on a fresh slot, one registered
+  event per tick (`PersistenceMechanics.TickRegistration.channel_events`).
+
 So the whole's record is the parent component of the joint update: it carries the composite's
 phase while its weight falls as the survival law, and the handed-off slots are the products' start.
 The cost `c` itself is the channel's (Decay `MuonDecay.tickCost` for the muon).
@@ -68,6 +73,20 @@ theorem whole_survival {c : ℝ} (hc : Complex.normSq s.a = Real.exp (-c)) (n : 
   rw [parent_weight, hc, ← Real.exp_nat_mul]
   congr 1
   ring
+
+/-- **The open channel sits in the whole.** With a nonzero handoff `b` (and a nonzero parent
+amplitude) the whole's weight falls every tick, while nothing in the parts changes: the channel is
+the whole's coordinate, not a line's or the binding's. -/
+theorem open_channel_drains (ha : s.a ≠ 0) (hb : s.b ≠ 0) (n : ℕ) :
+    Complex.normSq (s.parent (n + 1)) < Complex.normSq (s.parent n) := by
+  have hb' : 0 < Complex.normSq s.b := Complex.normSq_pos.2 hb
+  have hp : 0 < Complex.normSq (s.parent n) := by
+    rw [parent_weight]; exact pow_pos (Complex.normSq_pos.2 ha) n
+  have h1 : Complex.normSq (s.parent (n + 1)) = Complex.normSq s.a * Complex.normSq (s.parent n) := by
+    simp only [parent, map_pow]; ring
+  rw [h1]
+  have := s.isometry
+  nlinarith
 
 end Split
 

@@ -30,9 +30,6 @@ Each decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; t
 
 ## Channels and transitions
 
-- **Where the open channel sits in the composite.** `MuonTransition.open_channel_not_persists` is a
-  one-line statement; place it in a line, the binding or the interface (PMAction TODO, the whole's
-  record).
 - **Catalogue states to records** for the rows beyond the leptons (FC `RowRecord`).
 - **External states.** Bind external states to admitted decay executions (`ExternalStates`). A
   generation-changing current's Map is `G ^ n` (PMHadrons `EventPassages`; PMFlavor `ConductionRule.readout`).

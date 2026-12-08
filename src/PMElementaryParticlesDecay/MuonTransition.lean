@@ -30,7 +30,9 @@ room: read the channel amplitude as a position coordinate whose viable set is `{
 with no amplitude in the channel). Every disturbance off `0` leaves it, so the distance to the
 non-viable set is `0` (`open_channel_no_margin`) and the record does not persist
 (`open_channel_not_persists`, via `PillarNecessity.margin_necessary`). The muon's record is
-coherent (Protocol) but its Margin fails in the channel direction.
+coherent (Protocol) but its Margin fails in the channel direction. The channel sits in the
+whole, not in a line or the binding: in the joint update the whole's weight falls each tick while
+the parts are unchanged (PMAction `HandoffUpdate.Split.open_channel_drains`).
 
 **Handoff law.** The handoff tick is not fixed: survival to tick `n` is `exp(-beta c n)` for a
 channel of per-tick cost `c` (`DecayLaw.ticks_exact`), positive hazard iff `c > 0`
