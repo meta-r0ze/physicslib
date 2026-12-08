@@ -36,7 +36,9 @@ parallel, `3α`). The split does not follow the node's leg count: the quark 13 p
 the lepton 13 path one, yet both read `G` directly. Candidate (`passages`, `readout_sq_passages`):
 the readout is the number of records the event moves across the interface, each with probability
 `G`. A lepton record is its own owner (one passage); a colour record runs inside a composite that
-owns its closing path (two passages: runner and owner). Status: candidate; see PMFlavor TODO.
+owns its closing path (two passages: runner and owner). The count itself is derived above, in
+`PMHadrons.EventPassages.eventPassages_eq_passages` (colour neutrality); that the owner's passage
+has the runner's `G` is the open premise (PMFlavor TODO).
 
 Premises: Closure's equal share and PM-4's interface-limited conduction across the unit boundary
 (`HalfTurnAperture`, both cited readings; `in_cycle_share`). Open: that the quark/lepton
