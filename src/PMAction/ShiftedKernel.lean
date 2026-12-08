@@ -12,7 +12,7 @@ is an average of one combined reciprocal (`MassiveKernel.feynman_two` for two fa
 for the substrate's own propagator values, so the weights `u, v, w = 1 − u − v` are a proved
 rewriting of the substrate product; they coincide with what the continuum calls Feynman
 parameters, and that is the only reason for the name. The three-factor identity
-`1/(ABC) = 2 ∫_simplex (uA + vB + wC)⁻³` is the same algebra and is open.
+is `feynman_three`, in nested weights `u = xy, v = (1 − x)y, w = 1 − y` (`combined_nested`).
 
 **The one continuum step is the shift.** In the continuum the combined denominator is a quadratic
 form, so `ℓ = k + u p + v q` completes the square: `|ℓ|² + Δ` (`combinedC_eq`, exact). On the
@@ -37,7 +37,7 @@ own gap (`MassiveKernel.zone_massive`). The integrated statement (the zone trans
 
 noncomputable section
 namespace PMAction.ShiftedKernel
-open Real PMAction.LeadingLog PMAction.ZoneBound
+open Real Set PMAction.LeadingLog PMAction.ZoneBound
 
 /-- **Cube perturbation.** If `B/2 ≤ A ≤ B`, then `|1/A³ − 1/B³| ≤ 24 (B − A)/B⁴`. -/
 theorem cube_perturb {A B : ℝ} (hB : 0 < B) (hA2 : B / 2 ≤ A) (hAB : A ≤ B) :
@@ -197,5 +197,72 @@ theorem shifted_gap {a u v m1 m2 l2 : ℝ} (ha : 0 < a) (hu : 0 ≤ u) (hv : 0 �
   rw [div_le_div_iff_of_pos_right (pow_pos hB 4)]
   have hn := numer_bound hu hv huv k p q
   nlinarith [mul_le_mul_of_nonneg_left hn (by positivity : (0 : ℝ) ≤ 2 * a ^ 2)]
+
+/-! ## Combining three substrate propagators -/
+
+/-- **Two factors, one squared.** For `C, D > 0`, `∫₀¹ 2y dy / (yD + (1 − y)C)³ = 1/(D²C)`. -/
+theorem feynman_sq {C D : ℝ} (hC : 0 < C) (hD : 0 < D) :
+    ∫ y in (0 : ℝ)..1, 2 * y / (y * D + (1 - y) * C) ^ 3 = 1 / (D ^ 2 * C) := by
+  have hE : ∀ y ∈ uIcc (0 : ℝ) 1, 0 < y * D + (1 - y) * C := by
+    intro y hy
+    rw [uIcc_of_le zero_le_one] at hy
+    have hm : 0 < min D C := lt_min hD hC
+    nlinarith [mul_le_mul_of_nonneg_left (min_le_left D C) hy.1,
+      mul_le_mul_of_nonneg_left (min_le_right D C) (sub_nonneg.2 hy.2)]
+  have hd : ∀ x ∈ uIcc (0 : ℝ) 1,
+      HasDerivAt (fun y : ℝ => y ^ 2 / (C * ((y * D + (1 - y) * C) * (y * D + (1 - y) * C))))
+        (2 * x / (x * D + (1 - x) * C) ^ 3) x := by
+    intro x hx
+    have hEx := hE x hx
+    have hlin : HasDerivAt (fun y : ℝ => y * D + (1 - y) * C) (1 * D + (0 - 1) * C) x :=
+      ((hasDerivAt_id' x).mul_const D).add
+        (((hasDerivAt_const x (1 : ℝ)).sub (hasDerivAt_id' x)).mul_const C)
+    have hne : C * ((x * D + (1 - x) * C) * (x * D + (1 - x) * C)) ≠ 0 :=
+      mul_ne_zero hC.ne' (mul_pos hEx hEx).ne'
+    have h := (hasDerivAt_pow 2 x).div ((hlin.mul hlin).const_mul C) hne
+    have := hEx.ne'
+    have := hC.ne'
+    convert h using 1
+    field_simp
+    ring
+  have hc : ContinuousOn (fun y : ℝ => 2 * y / (y * D + (1 - y) * C) ^ 3) (uIcc 0 1) :=
+    (by fun_prop : Continuous fun y : ℝ => 2 * y).continuousOn.div
+      (by fun_prop : Continuous fun y : ℝ => (y * D + (1 - y) * C) ^ 3).continuousOn
+      (fun y hy => (pow_pos (hE y hy) 3).ne')
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd hc.intervalIntegrable]
+  have := hC.ne'
+  have := hD.ne'
+  first
+    | (field_simp; ring)
+    | field_simp
+
+/-- **Three substrate propagators combined.** For `A, B, C > 0`,
+`1/(ABC) = ∫₀¹ dx ∫₀¹ dy 2y / (y(xA + (1 − x)B) + (1 − y)C)³`. The weights `u = xy`,
+`v = (1 − x)y`, `w = 1 − y` cover the simplex (`combined_nested`). A theorem about positive
+numbers: it applies to the substrate's own propagator values. -/
+theorem feynman_three {A B C : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) :
+    ∫ x in (0 : ℝ)..1, ∫ y in (0 : ℝ)..1,
+        2 * y / (y * (x * A + (1 - x) * B) + (1 - y) * C) ^ 3 = 1 / (A * B * C) := by
+  have hD : ∀ x ∈ uIcc (0 : ℝ) 1, 0 < x * A + (1 - x) * B := by
+    intro x hx
+    rw [uIcc_of_le zero_le_one] at hx
+    have hm : 0 < min A B := lt_min hA hB
+    nlinarith [mul_le_mul_of_nonneg_left (min_le_left A B) hx.1,
+      mul_le_mul_of_nonneg_left (min_le_right A B) (sub_nonneg.2 hx.2)]
+  have h : ∀ x ∈ uIcc (0 : ℝ) 1,
+      (∫ y in (0 : ℝ)..1, 2 * y / (y * (x * A + (1 - x) * B) + (1 - y) * C) ^ 3) =
+        1 / (x * A + (1 - x) * B) ^ 2 * (1 / C) := by
+    intro x hx
+    rw [feynman_sq hC (hD x hx), one_div_mul_one_div]
+  rw [intervalIntegral.integral_congr (g := fun x => 1 / (x * A + (1 - x) * B) ^ 2 * (1 / C)) h,
+    intervalIntegral.integral_mul_const, MassiveKernel.feynman_two hA hB, one_div_mul_one_div]
+
+/-- The nested weights are the vertex's: `u = xy`, `v = (1 − x)y`, `w = 1 − y`. -/
+theorem combined_nested (a x y m1 m2 l2 : ℝ) (k p q : Fin 4 → ℝ) :
+    combined a (x * y) ((1 - x) * y) m1 m2 l2 k p q =
+      y * (x * (symbol a (fun i => k i + p i) + m1) +
+          (1 - x) * (symbol a (fun i => k i + q i) + m2)) + (1 - y) * (symbol a k + l2) := by
+  unfold combined
+  ring
 
 end PMAction.ShiftedKernel
