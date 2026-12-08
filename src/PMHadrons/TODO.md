@@ -10,9 +10,12 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   number read the catalogue (`Quark.object`, `labels_eq_composite`); `Particle`'s Q/B/L are its
   constituents' (`Species.constituents`). Left: `Nucleon` keeps its own `Quark`/`Colour` slot types
   over the same channels (`slotChannel`); fold them into `Composite` if a second user appears.
-- **Stability on EP's threshold.** `Particle.Stable`/`ParticleDecay` duplicate EP's `Allowed` and
-  `ThresholdStable`. Restate them on EP, and state the proton's stability as EP's record-level
-  threshold over colour-singlet finals (the hadronic part of EP's threshold).
+- **Stability on EP's threshold.** `Particle.ParticleDecay` now conserves the catalogue labels of the
+  constituents, as EP's `Allowed` does; its finals are species, all colour singlets, as EP's
+  `ThresholdStable` finals are. So `Particle.Stable` is the composite form of EP's threshold, and
+  `proton_stable` its proton instance (baryon number), as `ElectronThreshold` is the electron's.
+  Left: one statement that covers both (finals mixing catalogue objects and composites), and EP's
+  fermion-parity condition, which `ParticleDecay` does not check.
 
 ## Masses
 

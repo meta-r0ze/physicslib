@@ -11,7 +11,8 @@ This is the generic decay ledger above `Nucleon`/`Nucleus`/`Atom`. A species has
 a certified mass (in electron-mass units) and its constituents as EP catalogue
 objects (`constituents`); its charge, baryon and lepton numbers are the sums of
 their catalogue labels. A decay is a nonempty product list with conserved `Q`, `B`, `L` and a
-strictly smaller total mass. `Stable` means no such channel exists.
+strictly smaller total mass. `Stable` means no such channel exists: the composite form of EP's
+`CatalogueSelection.ThresholdStable` (labels from the catalogue, colour-singlet finals).
 
 The interesting content is not the definition but the mass comparisons: `β⁻`
 decay of the neutron, muon decay, charged-pion decay and tau decay are all
