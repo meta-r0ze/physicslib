@@ -52,8 +52,8 @@ def allowedFinals (arity : ℕ) (p : Object) : Finset (Fin arity → Object) :=
 theorem mem_allowedFinals (n : ℕ) (p : Object) (final : Fin n → Object) :
     final ∈ allowedFinals n p ↔ Allowed p (List.ofFn final) := by simp [allowedFinals]
 
-def photon : Object := .inr (.inl 0)
-def zDirection : Object := .inr (.inl 1)
+def photon : Object := .inr (.inl (.inl 0))
+def zDirection : Object := .inr (.inl (.inl 1))
 def chargedLepton (g : PMSubstrate.Generation) (anti : Bool := false) : Object :=
   .inl (anti,g,.inr (.inr (.inl 1)))
 def neutrino (g : PMSubstrate.Generation) (anti : Bool := false) : Object :=
@@ -99,8 +99,8 @@ theorem single_sector_minimum_insufficient (g : PMSubstrate.Generation) :
     let p := chargedLepton g
     let energy : Object → ℚ := fun o => if labels o=labels p then 3 else 1
     (∀ o, labels o=labels p → energy p ≤ energy o) ∧
-      Allowed p [neutrino g,.inr (.inr (.inl 1))] ∧
-      energy (neutrino g)+energy (.inr (.inr (.inl 1))) < energy p := by
+      Allowed p [neutrino g,.inr (.inl (.inr (.inl 1)))] ∧
+      energy (neutrino g)+energy (.inr (.inl (.inr (.inl 1)))) < energy p := by
   decide +kernel +revert
 
 def finalRestEnergy (energy : Object → ℝ) (final : List Object) : ℝ :=
