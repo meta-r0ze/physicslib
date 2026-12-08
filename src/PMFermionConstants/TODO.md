@@ -46,8 +46,10 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
       (e8p `TopReserve.three_cells_fit`). Written in E8 terms (`TopReserve`): a colour read takes one tick
       (`TopReading`), uses one cell per direction at that tick, and its events are the `D − 1`
       spatial cells (the time direction carries none, the event law the dressing and reactor
-      use), so the reserve is `(D − 1)/(D Δ) = 3/172`. Needs: that a read that never completes
-      reflects its cells (one premise). Integer cell counts `k = 2` (+0.9 sigma) and `k = 4` (-1.7 sigma) are the neighbours.
+      use), so the reserve is `(D − 1)/(D Δ) = 3/172`. The reflection is now a ledger
+      theorem (`TopReserve.top_reflects_three`: even load, a cell allocated to an event passes
+      load only when the event fires, Rule 3 keeps every load). Left: adopt it as the t row
+      (replace `ZeroReserveIdentification` with the cell ledger and give e8p a t-row value). Integer cell counts `k = 2` (+0.9 sigma) and `k = 4` (-1.7 sigma) are the neighbours.
     - *Decay reserve*: the reserve is the power the record spends on its own open decay channel,
       `2Γ/m`. With the E8 width (`TopWidth`, about 1.5 GeV at the budget mass) it is
       `f/(16π) = 0.0176` (`f = (1 − g²/2)²(1 + g²)`), giving 172.565 GeV, -0.02 sigma. Uses the

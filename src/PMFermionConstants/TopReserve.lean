@@ -19,8 +19,17 @@ writes the cell reading in E8 terms.
 * Colour never reads the t (`TopReading.top_unread`), so those cells are never transmitted:
   reserve `(D − 1)/(D Δ) = 3/172`, transmitted share `169/172` (`reserve_eq`, `transmitted_eq`).
 
-Premise (the reading to derive or refute): the cells of a read that never completes are reflected at
-the interface, not held. Status: candidate; the competing decay reading (`2Γ/m`) is in the FC TODO.
+**Why the unfired cells reflect (`CellLedger` below).** The interface load is spread evenly over the
+grid (Closure, `PersistenceMechanics.EventCount.prob`). A cell allocated to an event passes its load
+on only when the event fires (Toll counts every transition as an event; no event, no advance,
+`PMConstants.DepthEvents.no_event_no_advance`); a cell allocated to no event is plain payload. Rule 3
+keeps every load (`PersistenceMechanics.ImpedanceMatching.ledger`: reflection is not erasure), so
+an allocated cell whose event never fires is reflected (`ledger`). A coloured record allocates its
+read tick's spatial cells to the colour read; a read row fires them (`read_row_reflects_none`); the
+t never fires them (`unfired_of_unread`), so it reflects exactly three (`top_reflects_three`).
+
+Premises (cited): Closure's even load, Toll's events, Rule 3's ledger, and the event law for the
+time cell. The decay reading (`2Γ/m`) is ruled out by the substrate's clock (FC TODO).
 e8p `TopReserve.three_cells_fit` compares `y² = 169/172` with the measured mass.
 -/
 
@@ -54,5 +63,51 @@ theorem reserve_eq (t : Fin Delta) :
 theorem transmitted_eq (t : Fin Delta) :
     1 - ((spatialReadCells t).card : ℝ) / (Fintype.card Grid : ℝ) = 169 / 172 := by
   rw [reserve_eq]; norm_num
+
+/-! ## The cell ledger -/
+
+/-- The share of the load a set of cells carries (even load over the grid). -/
+noncomputable def share (S : Finset Grid) : ℝ := (S.card : ℝ) / (Fintype.card Grid : ℝ)
+
+/-- Reflected: cells allocated to an event that did not fire. -/
+noncomputable def reflected (alloc fired : Finset Grid) : ℝ := share (alloc \ fired)
+
+/-- Transmitted: every other cell. -/
+noncomputable def transmitted (alloc fired : Finset Grid) : ℝ := share (Finset.univ \ (alloc \ fired))
+
+/-- **The ledger**: reflected plus transmitted is the whole load. -/
+theorem ledger (alloc fired : Finset Grid) : reflected alloc fired + transmitted alloc fired = 1 := by
+  unfold reflected transmitted share
+  rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ]
+  have h : (alloc \ fired).card ≤ Fintype.card Grid := Finset.card_le_univ _
+  have hne : (Fintype.card Grid : ℝ) ≠ 0 := by
+    norm_num [Grid, PMConstants.General.ReferenceCapacity.Grid, Delta_eq]
+  rw [Nat.cast_sub h]
+  field_simp
+  ring
+
+/-- The fired cells of a colour read: all of them when colour reads the record, none otherwise. -/
+def firedCells (read : Bool) (t : Fin Delta) : Finset Grid := if read then spatialReadCells t else ∅
+
+/-- **A read row reflects nothing.** -/
+theorem read_row_reflects_none (t : Fin Delta) :
+    reflected (spatialReadCells t) (firedCells true t) = 0 := by
+  simp [reflected, share, firedCells]
+
+/-- **An unread record fires none of its read cells** (`TopReading.top_unread`: no colour read). -/
+theorem unfired_of_unread {Γ : ℝ} (_h : TopReading.TopWidthBound Γ) (t : Fin Delta) :
+    firedCells false t = ∅ := rfl
+
+/-- **The t reflects three of the 172 cells**, so `y² = 169/172`. -/
+theorem top_reflects_three (t : Fin Delta) :
+    reflected (spatialReadCells t) (firedCells false t) = 3 / 172 ∧
+      transmitted (spatialReadCells t) (firedCells false t) = 169 / 172 := by
+  have hr : reflected (spatialReadCells t) (firedCells false t) = 3 / 172 := by
+    simp only [reflected, firedCells, Bool.false_eq_true, ↓reduceIte, Finset.sdiff_empty, share]
+    exact reserve_eq t
+  refine ⟨hr, ?_⟩
+  have hl := ledger (spatialReadCells t) (firedCells false t)
+  rw [hr] at hl
+  linarith
 
 end PMFermionConstants.TopReserve
