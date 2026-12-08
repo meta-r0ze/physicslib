@@ -89,7 +89,7 @@ parts enter only through structural facts. This is why no ledger is "constituent
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | hold | meson `χ + σℓ` cells (`ℓ` line-tier parts, `StrangeCarrier`); baryon `Δ²` cone (`NucleonBase`) | `Δ²` | `Δ²` | `2α⁻¹` | `2α⁻¹` | `7α⁻¹` | `7α⁻¹` |
 | charged (`electric ≠ 0`) | a charge load `-α x` | `-α(D+1/D)` | none | `-α(σ-χ)/χ` | none | `-α(σ-χ)/χ` | none |
-| closure (an at-rest part runs every stream, net of conjugate covers; FC rule) | `-πD` | yes | yes | none | none | none (rule: none) | rule: `-πD`; ledger: none |
+| closure (`HadronForm.Closes`: both time orientations covered with one sign; FC rule) | `-πD` | yes (`proton_closes`) | yes | none (`pionPlus_open`) | none (`pion0_open`) | none (`kaonPlus_open`) | closes (`kaon0_closes`); ledger: none |
 | other residual | not derived | `-1/D`, Toll, Margin | `-1/D`, `σ/2`, Toll, Margin | `-σχ + 1/(ν-χ) + σ + D` | `-σχ + 1/(ν-χ)` | `-σ + Dπ - 1/√2` | `-σ + Dσ - 2π/(ν-χ)` |
 
 What holds across all six proposed ledgers: the hold rule (meson cells, baryon cone), and the charge

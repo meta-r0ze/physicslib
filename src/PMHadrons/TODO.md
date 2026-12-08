@@ -9,11 +9,9 @@ tests of other results.
 
 ## The hadron template (OVERVIEW, "General form")
 
-- **Closure switch.** Read FC's covering rule from the composite: an at-rest part that runs every
-  boundary stream, with a quark and an antiquark covering in opposite orientation
-  (`LightPair.conjugate_covers_cancel`). Settle the mixed case `u dbar` (u runs one stream, `dbar`
-  both, reversed). Nucleon: the switch gives its `-pi D` (`NucleonBase.residual_is_pair_run`); to
-  prove, its `CompositeExecution` satisfies `CorrectionsII.SplitPricing`.
+- **Closure switch.** Read from the parts (`HadronForm.Closes`, 2026-12-08): nucleons and `K0` close,
+  pions and `K+` do not. Left: the nucleon's `CompositeExecution` satisfies
+  `CorrectionsII.SplitPricing` (the saving in the whole, the inclusion in the pair).
 - **Baryon hold.** Why a baryon holds the `Delta^2` cone (`NucleonBase`) and a meson `chi + sigma l`
   cells (`HadronForm`), when both own a sphere. Candidate: a baryon's colour total is readable only
   for the whole (`NucleonInterface.three_parts_total_readable`).
