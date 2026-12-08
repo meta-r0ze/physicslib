@@ -44,6 +44,7 @@ import PMElementaryParticlesDecay.MuonDecay
 import PMElementaryParticlesDecay.TauLeptonic
 import PMElementaryParticlesDecay.Values
 import PMElementaryParticlesDecay.TopWidth
+import PMElementaryParticlesDecay.RecordNormalization
 
 /-! Elementary-particle decays: the mass-free rate machinery (contact widths, phase factors,
 measures, survival law, transitions) and the widths on the Tier Ladder rows (registry, muon, tau
