@@ -6,8 +6,8 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 ## `model` premises (`CoefficientPremises.workList`)
 
 - **t row (budget level).** `ReserveMarginIdentification`, `ZeroReserveIdentification`
-  (`LeadingSlots`, `Corrections`). No canonical row uses them. The t row's correction needs the E8
-  width at the budget level (the Standard Model width law is deleted).
+  (`LeadingSlots`, `Corrections`). No canonical row uses them; the zero reserve is excluded by the
+  data (t row below).
 
 ## Rows
 
@@ -16,19 +16,39 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   (`LightPair.runStreams`: a closing time orientation runs a boundary stream) is a definition over
   any bijection. Composite checks (kaon residuals, nucleon `-1/D`) are Hadrons items. The PMFlavor
   texture route (ms/md 19.196) is retired: it set the up rotation to zero (PMFlavor OVERVIEW).
-- **t row.** Read on shell (`TopReading`; width bound Decay `TopWidth.top_width_bound`). At budget
-  level, y = 1 gives 174.10 GeV against 172.57(29): data y = 0.99119(170), reserve 1 - y^2 =
-  0.0175(34) (`ZeroReserveIdentification`, `ReserveMarginIdentification`). Candidates (2026-12-08;
-  not adopted, each needs a mechanism):
-  * transmitted power `T = (R_M - (sigma - chi))/R_M = 169/172` (y = 13/sqrt 172): 172.579 GeV,
-    +0.03 sigma. Reading to test: the three colour labels hold three of the `D x Delta = 172` grid
-    cells (`ColourRecord`: colour metadata needs three states, the reference one more), and colour
-    never reads the t (`TopReading.top_unread`), so those cells are reflected at the interface, not
-    transmitted. Check: why three cells and not the reference cell (eta = 171/172 for the read rows);
-  * one coupling event of amplitude, y = 1 - alpha: 172.83 GeV, +0.9 sigma;
-  * excluded: reflected power alpha (y = sqrt(1 - alpha)), 173.47 GeV, +3.1 sigma.
-  The data error (0.29 GeV) and the pole-mass ambiguity (about 0.5 GeV) do not separate the first
-  two; a mechanism must.
+- **t row (zoom-out 2026-12-08).** The t row is the only row at the budget level:
+  `m_t = y v/√2`, with `v` the E8 VEV and `y` the interface's transmission amplitude
+  (`MassInterface.coupling_bounds`: `y = 1` iff the interface is matched, `y² = T`, the transmitted
+  power share, Rule 3). It is read on shell because colour never reads the t (`TopReading`, with
+  the E8 width from Decay `TopWidth`). The open number is the reserve `1 − y²`.
+  * **Where the `y = 1` premise comes from.** `ZeroReserveIdentification`, and behind it the named
+    B-only reservation policy `ColourRecord.reserved`: a record that colour does not retain
+    reserves no cell. For the t that gives `v/√2 = 174.10 GeV`, more than `5σ` above 172.57(29)
+    (e8p `TopReserve.zero_reserve_excluded`). So the policy is wrong for an unread coloured record,
+    or the reserve has another source.
+  * **Data.** PDG 172.57(29); ATLAS + CMS combination 172.52(33); single-channel results to 172.95(53).
+    These are direct (Monte Carlo) masses; their relation to the pole mass is debated at about
+    0.5 GeV. The reserve is `0.0175(34)` from the PDG value alone; with the pole ambiguity it is
+    known to about `±0.007`.
+  * **Outside work.** `y_t ≈ 1` is long noted: the infrared quasi-fixed point (Pendleton-Ross, Hill
+    1981) pulls `y_t` toward order one; multiple-point criticality (Froggatt-Nielsen 1996)
+    predicted 173(5) GeV; asymptotic-safety arguments give about 171 GeV. None derives the
+    percent-level reserve.
+  * **Candidates (each fits; none derived).**
+    - *Unread colour cells*: the three colour-label cells of the `D × Δ = 172` grid are not
+      transmitted because colour never reads the t (read colour rows hold one reference cell,
+      payload 171/172, `ColourRecord.payload_fraction`). `y² = 169/172`: 172.578 GeV, +0.03 sigma
+      (e8p `TopReserve.three_cells_fit`). Needs: why three cells reflect and the reference cell is
+      not held. Integer cell counts `k = 2` (+0.9 sigma) and `k = 4` (-1.7 sigma) are the neighbours.
+    - *Decay reserve*: the reserve is the power the record spends on its own open decay channel,
+      `2Γ/m`. With the E8 width (`TopWidth`, about 1.5 GeV at the budget mass) it is
+      `f/(16π) = 0.0176` (`f = (1 − g²/2)²(1 + g²)`), giving 172.565 GeV, -0.02 sigma. Uses the
+      same fact that makes the t special (it decays before colour reads it). Needs: the Rule 3
+      ledger with an open channel, and why the cycle is `2/m`.
+    - *One coupling event*, `y = 1 − α`: 172.83 GeV, +0.9 sigma. Excluded: reflected power `α`,
+      `y = √(1 − α)`, 173.47 GeV, +3.1 sigma.
+    The two leading candidates differ by 0.7 % in the reserve; the data cannot separate them, and
+    a mechanism must. Each predicts nothing else (only the t is at the budget level and unread).
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct
   measurement: it comes from the muonium hyperfine splitting (LAMPF 1999) through the bound-state
