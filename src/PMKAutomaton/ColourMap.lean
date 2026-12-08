@@ -215,4 +215,19 @@ theorem pair_readout_invariant {n : Type*} [Fintype n] [DecidableEq n] (U : Matr
   have h : Uᴴ * U = 1 := hu.1
   rw [star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, h, one_mulVec]
 
+/-- **A lone colour record has no Map.** If an isolated record's readout is linear in its own
+colour vector (`w ⬝ φ t`, read through `read` with `read 0` the reference signal) and gauge
+invariance holds for the two colour sign flips, the readout is the reference signal at every tick
+(`lone_colour_no_readout`), so the drifting record has no correction and does not persist
+(`no_signal_not_persistent`). This joins the two readings of `vacuum_reference_not_persistent`:
+with no partner there is no colour readout at all. -/
+theorem lone_colour_not_persistent {Signal : Type*} (r : ReferenceRecord E Signal P)
+    (p : SectorPillars.Candidate) (read : ℂ → Signal) (hread : read 0 = r.referenceSignal)
+    (w : Fin 3 → ℂ) (φ : ℕ → Fin 3 → ℂ) (hout : ∀ t, r.readout p t = read (w ⬝ᵥ φ t))
+    (h1 : ∀ ψ : Fin 3 → ℂ, w ⬝ᵥ (Matrix.diagonal ![-1, -1, 1] *ᵥ ψ) = w ⬝ᵥ ψ)
+    (h2 : ∀ ψ : Fin 3 → ℂ, w ⬝ᵥ (Matrix.diagonal ![1, -1, -1] *ᵥ ψ) = w ⬝ᵥ ψ) :
+    ¬ PillarNecessity.Persists (r.model p) := by
+  have hw := lone_colour_no_readout w h1 h2
+  exact no_signal_not_persistent r p fun t => by rw [hout, hw, zero_dotProduct, hread]
+
 end PMKAutomaton.ColourMap

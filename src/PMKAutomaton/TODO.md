@@ -24,9 +24,10 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    read only through a partner (`ColourMap.lone_colour_no_readout`: gauge invariance leaves no
    readout of a lone colour vector; `pair_readout_invariant`), and (a) an uncorrected colour
    orientation drifts (`PersistenceMechanics.UncorrectedWander.robust_set_is_univ`: a record robust
-   to every small uncorrected move on a connected group reads no label of it). Open: state the
-   chain as one theorem (isolated colour record: no partner, no readout, no Map) and its viable
-   tolerance (`held_colour_not_persists` gives the Margin side). The confinement result itself is
+   to every small uncorrected move on a connected group reads no label of it). The chain is one
+   theorem: `ColourMap.lone_colour_not_persistent` (no partner, no gauge-invariant readout, no
+   Map). Open: admit the drift itself as a `ReferenceRecord` (the drift premise is
+   `UncorrectedWander`'s, for an irrational step). The confinement result itself is
    EP `ColourConfinement.isolated_colour_records`. (The charged current's Map is Flavor's, not
    this pillar: `G ^ n`, PMHadrons `EventPassages`.)
 4. **Toll: per-leg price, primitive registration.** The per-leg price is `α` (a through event of
@@ -72,10 +73,8 @@ every right species in every generation is such a labelled record (`catalogue_re
 
 - **Protocol: counted events.** The instrument turning coherent wall exchange
   (`PMAction.RestProtocol.restProtocol_coherent`) into counted events.
-- **Toll: per-leg price.** The primitive-to-tick registration and the mandatory leg services, before
-  alpha per leg is used as a price.
-- **Map: colour evolution.** Admit the colour record's drift and that colour is read only through the
-  reference (`ColourMap.vacuum_reference_not_persistent`); its viable tolerance.
+- **Toll: per-leg price.** Work order item 4.
+- **Map: colour evolution.** Work order item 3.
 
 ## Node machine
 
