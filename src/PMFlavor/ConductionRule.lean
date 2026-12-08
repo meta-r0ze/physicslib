@@ -33,9 +33,10 @@ transfer has probability `G`, so amplitude `√G`. The rule fixes four entries f
 `readout_quark_12` (in-cycle share, `π/14`), `readout_lepton_12` (`π/10`), `readout_quark_13` (two
 node legs and the boundary in series, `VubSeriesPath`), `readout_lepton_13` (three one-leg channels in
 parallel, `3α`). The split does not follow the node's leg count: the quark 13 path has two legs and
-the lepton 13 path one, yet both read `G` directly. Open: derive the readout from the axis (a
-lepton-axis state passes through the reference's conductor, Landauer; a colour state is coupled to
-its partner by a link admittance, `KronSeries`).
+the lepton 13 path one, yet both read `G` directly. Candidate (`passages`, `readout_sq_passages`):
+the readout is the number of records the event moves across the interface, each with probability
+`G`. A lepton record is its own owner (one passage); a colour record runs inside a composite that
+owns its closing path (two passages: runner and owner). Status: candidate; see PMFlavor TODO.
 
 Premises: Closure's equal share and PM-4's interface-limited conduction across the unit boundary
 (`HalfTurnAperture`, both cited readings; `in_cycle_share`). Open: that the quark/lepton
@@ -86,5 +87,19 @@ theorem readout_lepton_13 :
     readout true (∑ _i : Fin 3, 1 / PMSubstrate.geometricIndex) = PMNS.sine 2 := by
   simp only [readout, ↓reduceIte]
   rw [parallel_three]; rfl
+
+/-- **Passages per event (candidate reading of the readout).** The records an event moves across
+the interface: a lepton-axis record is its own owner, one passage; a colour record runs inside a
+composite that owns its closing path (FC `BoundaryHolonomyOwnsPath`, `CoveringAtRest`: the runner
+includes, the owner saves), so the event moves the runner and the owner, two passages. -/
+def passages (onAxis : Bool) : ℕ := if onAxis then 1 else 2
+
+/-- **The readout is the passage count.** With each passage of probability `G`, the event's
+probability `G ^ passages` is the square of `readout`. -/
+theorem readout_sq_passages (onAxis : Bool) {G : ℝ} (hG : 0 ≤ G) :
+    readout onAxis G ^ 2 = G ^ passages onAxis := by
+  cases onAxis
+  · simp [readout, passages]
+  · simp [readout, passages, Real.sq_sqrt hG]
 
 end PMFlavor.ConductionRule

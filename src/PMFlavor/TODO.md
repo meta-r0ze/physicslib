@@ -28,9 +28,38 @@ colour line's partner, the hadron's other closing record.
 ## 1. The readout rule (highest leverage: fixes the reading of five of the six entries)
 
 - Derive the sector readout (`ConductionRule.readout`: colour amplitude `G`, lepton-axis
-  probability `G`). It is now one definition, and the four entries with identified paths follow from
-  it (`readout_quark_12`, `readout_lepton_12`, `readout_quark_13`, `readout_lepton_13`). Open: why a
-  quark transition is two passages and a lepton transition one.
+  probability `G`). It is one definition, and the four entries with identified paths follow from
+  it (`readout_quark_12`, `readout_lepton_12`, `readout_quark_13`, `readout_lepton_13`).
+
+  **Zoom-out (2026-12-08).** The question is why a quark event has probability `G²` and a lepton
+  event `G`. The data force the split for these `G`s (all-amplitude gives sin²θ₁₂ = 0.099;
+  all-probability gives |Vus| = 0.474). Candidates, with what each needs:
+  * *Channel property* (on-axis passage vs off-axis link). Fails as stated: both sectors share the
+    8 spinor channels, and the share π/N is over all channels, so the readout cannot be a property
+    of the channel. It has to be a property of the record.
+  * *Node leg count* (`NodeElimination`). Fails: the Kron series rule gives π/28, and the quark 13
+    and lepton 13 paths have different leg counts yet read the same way within a sector.
+  * *Time orientations.* Fails: the electron closes on both orientations, as d does.
+  * *Colour restoration* (the refresh flips colour). Fails: the refresh is the doublet sign on
+    every axis (`RefreshLabel.refresh_same_axis`), the same for both sectors.
+  * *Gap regime* (hierarchical spectrum: amplitude = coupling/gap; degenerate: probability = share).
+    Needs a neutrino spectrum, which the library does not have; the charged leptons are as
+    hierarchical as the quarks. Weak.
+  * *GST* (|Vus| = sqrt(md/ms)): would make the quark probability a hold ratio, (π/14)² = md/ms,
+    so ms/md = 196/π² = 19.86 against FC's 19.965 (both inside FLAG 19.89(48)). It relocates the
+    square, it does not explain it.
+  * **Passages per event (adopted as the candidate, `ConductionRule.passages`,
+    `readout_sq_passages`).** Probability `G ^ n` with `n` the records the event moves across the
+    interface. A lepton is its own owner, `n = 1`. A colour record runs inside a composite that owns
+    its closing path (FC `CoveringAtRest`, `BoundaryHolonomyOwnsPath`: the runner includes, the
+    owner saves), so the event moves runner and owner, `n = 2`. It uses only cited FC readings,
+    it is a property of the record (as required), and it gives the Map of item 5 directly.
+  Open, to make it a derivation: (a) show the owner's passage has the same `G` as the runner's
+  (same channel, same share); (b) the owner is the composite's record, so state the event on a
+  composite (`PMHadrons.HadronForm`) and show it moves both. Test: t is not read by colour
+  (FC `TopReading.top_unread`), so a top event has no owner and the reading predicts `n = 1`
+  for t-row transitions measured in top decays (single top, `t → b W`); |Vtd|, |Vts| come from
+  B mixing (b composites) and keep `n = 2`.
 - **The in-cycle amplitude κ₀.** `ConductionRule`: κ₀ = π/N over the type-preserving channels
   (N = 14 for quarks, 10 for leptons; counts proved, `HalfTurnMixing`). The quark data fix the
   generator reading (π/14 = 0.22440 against |Vus| = 0.22434(29); sin(π/14) is -6 sigma), and the one
