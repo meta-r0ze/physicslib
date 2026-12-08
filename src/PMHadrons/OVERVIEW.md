@@ -73,6 +73,31 @@ under study. The lepton and quark ledgers use the same footprint cost. Their tie
 
 See the [whole-count occupancy table](../PMSubstrate/OVERVIEW.md#occupancy-footprints) for the counts, residuals and their shares.
 
+## General form (proposal, 2026-12-08)
+
+The hadron masses should follow one template, as FC's rows do (`RowTemplate`): a hold plus terms
+switched on by facts about the parts. The facts come from the composite (`Composite`), so the
+template is checkable by `decide`.
+
+**Parts' masses do not enter.** Colour rows are read only as ratios (FC `ReadoutScale`) and a lone
+colour record is never read (EP `ColourConfinement`). So a composite's mass is its own hold, and its
+parts enter only through structural facts. This is why no ledger is "constituents minus binding"
+(`MesonMasses.*_gt_constituents`).
+
+| Switch (from `Composite`) | Term | p | n | π⁺ | π⁰ | K⁺ | K⁰ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| hold | meson `χ + σℓ` cells (`ℓ` line-tier parts, `StrangeCarrier`); baryon `Δ²` cone (`NucleonBase`) | `Δ²` | `Δ²` | `2α⁻¹` | `2α⁻¹` | `7α⁻¹` | `7α⁻¹` |
+| charged (`electric ≠ 0`) | a charge load `-α x` | `-α(D+1/D)` | none | `-α(σ-χ)/χ` | none | `-α(σ-χ)/χ` | none |
+| closure (an at-rest part runs every stream, net of conjugate covers; FC rule) | `-πD` | yes | yes | none | none | none (rule: none) | rule: `-πD`; ledger: none |
+| other residual | not derived | `-1/D`, Toll, Margin | `-1/D`, `σ/2`, Toll, Margin | `-σχ + 1/(ν-χ) + σ + D` | `-σχ + 1/(ν-χ)` | `-σ + Dπ - 1/√2` | `-σ + Dσ - 2π/(ν-χ)` |
+
+What holds across all six proposed ledgers: the hold rule (meson cells, baryon cone), and the charge
+load, present exactly when the composite is charged (its coefficient differs between baryon and
+meson). The covering switch holds for the nucleons and the pions; the kaons match only in their
+difference (K⁺ − K⁰ contains `+Dπ`). Open: why a baryon holds the cone and a meson cells (both own a
+sphere; candidate: a baryon's colour total is readable only for the whole, `NucleonInterface`), the
+charge-load coefficient, and every "other residual" entry.
+
 ## Modules
 
 ### Composites, masses and interfaces
