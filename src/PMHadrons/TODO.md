@@ -14,9 +14,12 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   Reconcile the two. First link found: FC `LightPair` (candidate u + d = `2 pi chi`, FLAG ms/mud to
   0.1 sigma) and the nucleon base's unexplained `-pi D` are the same `2 pi chi`; the pion ledger has
   no pi term and the kaons have `+D pi` (K+) and `-chi pi/(nu - chi)` (K0), so the meson ledgers do
-  not yet show the same pattern. Nucleon: linked (`NucleonBase.base_residual_pair_covering`). Pion:
-  `q qbar`, no `ud` pair, so no covering term, as its ledger has none. Kaons: no `ud` pair either;
-  their `+D pi` (K+) and `-chi pi/(nu - chi)` (K0) are other terms, still open with their residuals.
+  not yet show the same pattern. Nucleon: linked (`NucleonBase.base_residual_pair_covering`,
+  `residual_is_pair_run`: the `ud` pair runs every boundary stream; FC rule: the runner includes, the
+  owner saves). Pion: candidate, the `q qbar` covers have opposite degree and cancel, so no term, as
+  its ledger has none (to prove: a conjugate cover has degree `-1`). Kaons: u runs one stream and
+  closes nothing, d closes; the signs of `+D pi` (K+) and `-chi pi/(nu - chi)` (K0) follow that,
+  the magnitudes are still open with their residuals.
 - **Composite instances.** In place: the nucleon (`NucleonInterface`), `π⁺` and `K⁺`
   (`MesonLines.pionPlus_binding_holds`, `kaonPlus_binding_holds`: full lines plus one binding line),
   `π⁰` (`pion0_binding_holds`: two lines not full, binding paid from their slack).
@@ -34,7 +37,7 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 - Derive the persistent pion placement that attains the χ-cell lower bound and price its neutral and charged residuals (`MesonMasses.pion0Footprint`, `pionPlusFootprint`).
 - Derive why the kaon holds χ cells plus the full σ-direction register and price its neutral and charged residuals (`MesonMasses.kaon0Footprint`, `kaonPlusFootprint`).
-- Attach the proved cone to the occupied proton and derive its Map, Toll, Margin and residual charges (`NucleonBase.protonFootprint`). The base residual `-pi D` is `-2 pi chi` (`base_residual_pair_covering`): candidate, the nucleon saves its sphere's covering and its one `ud` pair holds it (FC `LightPair`, `DynamicalPricing`). In place: `CorrectionsII.SplitPricing` and `LightPair.pair_split`, `two_spin_half_covers`. To prove: the nucleon's `CompositeExecution` satisfies `SplitPricing` (its interface owns the path, its light pair covers). The `-1/D` is still open. Interface step in place: `NucleonInterface.nucleon_binding_capacity` (the binding holds more than ten lines of its own). Labels and boundary in place: three parts' total triality is readable, one part's is not (`three_parts_total_readable`, `one_part_total_unreadable`); no flux out is admissible (`no_flux_admissible`). Assembled: `nucleon`, `nucleon_persists` (three light records, overhead the cone, labels `0, 1, 2`, no flux out). Open: the light masses of the parts (PMAction TODO, calibration chain), the binding Protocol, and the capacity value (bracketed below by `10 pi`, `nucleon_binding_capacity`; sufficient at `Delta`).
+- Attach the proved cone to the occupied proton and derive its Map, Toll, Margin and residual charges (`NucleonBase.protonFootprint`). The base residual `-pi D` is `-2 pi chi` (`base_residual_pair_covering`): the nucleon saves its sphere's covering and its one `ud` pair, which runs every boundary stream, holds it (FC `LightPair.pair_runs_closure`, `NucleonBase.residual_is_pair_run`, `DynamicalPricing`). In place: `CorrectionsII.SplitPricing` and `LightPair.pair_split`, `two_spin_half_covers`. To prove: the nucleon's `CompositeExecution` satisfies `SplitPricing` (its interface owns the path, its light pair covers). The `-1/D` is still open. Interface step in place: `NucleonInterface.nucleon_binding_capacity` (the binding holds more than ten lines of its own). Labels and boundary in place: three parts' total triality is readable, one part's is not (`three_parts_total_readable`, `one_part_total_unreadable`); no flux out is admissible (`no_flux_admissible`). Assembled: `nucleon`, `nucleon_persists` (three light records, overhead the cone, labels `0, 1, 2`, no flux out). Open: the light masses of the parts (PMAction TODO, calibration chain), the binding Protocol, and the capacity value (bracketed below by `10 pi`, `nucleon_binding_capacity`; sufficient at `Delta`).
 - Attach the proved cone to the occupied neutron and derive its Map, Toll, Margin and boundary charges (`NucleonBase.neutronFootprint`).
 
 ## Nucleon and pion dressing (after the weak widths)

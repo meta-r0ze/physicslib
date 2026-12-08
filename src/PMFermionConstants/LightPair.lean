@@ -180,4 +180,22 @@ theorem down_streams_close (e : Bool ≃ BoundaryInterface.Stream) (c : Fin 3) :
   simp only [BoundaryInterface.streamPrice]
   ring
 
+/-- **The light pair runs every stream of the sphere and carries its closure.** u's stream lies in
+d's (`down_runs_every_stream`), so together they run every boundary stream, carrying `2 pi chi`.
+Under `CoveringAtRest` the runner books what it runs (Capacity: a record pays its own executions)
+and the sphere's owner saves it (`DynamicalPricing`, `BoundaryHolonomyOwnsPath`). -/
+theorem pair_runs_closure (e : Bool ≃ BoundaryInterface.Stream) (c : Fin 3) :
+    runStreams e (.inl (c,0)) (.inr (.inl (c,0))) ∪ runStreams e (.inl (c,1)) (.inr (.inl (c,1))) =
+        Finset.univ ∧
+      ∑ s ∈ runStreams e (.inl (c,0)) (.inr (.inl (c,0))) ∪
+          runStreams e (.inl (c,1)) (.inr (.inl (c,1))), 2 * BoundaryInterface.streamPrice s =
+        pairCovering := by
+  obtain ⟨hd, _, hsub⟩ := down_runs_every_stream e c
+  have hU : runStreams e (.inl (c,0)) (.inr (.inl (c,0))) ∪
+      runStreams e (.inl (c,1)) (.inr (.inl (c,1))) = Finset.univ := by
+    rw [Finset.union_eq_right.mpr hsub, hd]
+  refine ⟨hU, ?_⟩
+  rw [hU, ← hd]
+  exact down_streams_close e c
+
 end PMFermionConstants.LightPair

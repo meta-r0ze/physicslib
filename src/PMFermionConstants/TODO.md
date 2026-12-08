@@ -11,7 +11,8 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 ## Rows
 
-- **u and d rows (tier 0).** Candidate in `LightPair` under two readings, both still to prove.
+- **u and d rows (tier 0).** Candidate in `LightPair` under two readings, both now reduced to
+  cited definitions and lattice facts (2026-12-08); the composite checks below remain.
   Data in s-row units (s = 171.029): ms/mud = 27.23(10) (FLAG 2024, isospin-symmetric, sharp) gives
   u + d = 12.562(46); mu/md is scheme-dependent through QED (BMW 0.485(19), MILC about 0.458, FLAG
   0.465(24)). Lattice: d's two time steps (t+, t-) both close every branch, u's only one
@@ -25,10 +26,14 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
     (`s_over_mud`). No existing row changes. In place: the composite-level pricing
     (`CorrectionsII.SplitPricing`, `split_merges`: merged it is `DynamicalPricing`), the two
     spin-half covers (`LightPair.two_spin_half_covers`), the split (`pair_split`) and the nucleon's
-    `-pi D` (Hadrons `NucleonBase.base_residual_pair_covering`). Left: the nucleon instance. It
-    reduces to two readings: only the path owner saves (`BoundaryHolonomyOwnsPath`, already a cited
-    definition) and the record whose state accrues a holonomy includes it (new). A colour part owns
-    no path (EP `coloured_support_unbounded`); the nucleon owns its sphere (`no_flux_admissible`).
+    `-pi D` (Hadrons `NucleonBase.base_residual_pair_covering`). Nucleon instance (2026-12-08): the
+    `ud` pair runs every boundary stream of the sphere (`LightPair.pair_runs_closure`), carrying
+    `pi D` (Hadrons `NucleonBase.residual_is_pair_run`). The rule: the runner of a stream includes
+    it (Capacity: a record pays its own executions), the owner saves it on a closing path
+    (`BoundaryHolonomyOwnsPath`, cited). mu runs and owns: `-pi chi`; tau runs, no closing path:
+    none; s, c, b are never at rest: none; the pair runs, the nucleon owns
+    (`no_flux_admissible`): `+2 pi chi` in the pair, `-pi D` in the nucleon. A colour part owns no
+    path (EP `coloured_support_unbounded`). Left: nothing beyond the composite checks below.
   * `ClosureByDown` (the split): closing a sphere takes chi full turns; d has chi = 2 closing time
     orientations, u one, so d closes it; u keeps its cone D (`row_u`) and the closure is booked once:
     d = 2 pi chi - D, mu/md = 1/(pi - 1) = 0.4669 (`u_over_d`), ms/md = 19.965 (`s_over_d`; 19.89(48)),
@@ -42,12 +47,12 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
     (`runStreams`, any bijection).
   * Composite side (review 2026-12-07): the nucleon base is `Delta^2 - pi D - 1/D` (Hadrons
     `NucleonBase.base_eq_causalCone`), and `pi D = 2 pi chi` (D = 2 chi): the same 4 pi, subtracted,
-    in the same event units as the rows. Its `-pi D` is still an unexplained residual
-    (`baseFootprint`). Candidate: the covering is booked once; the nucleon does not hold its boundary
-    covering because its light pair does (+2 pi chi), so the record-level sign problem becomes a
-    transfer between composite and parts. The pion ledger (`pion0 = 2 alpha^-1 - chi sigma +
-    1/(nu - chi)`) has no pi term, and K+ has `+D pi` where K0 has `-chi pi/(nu - chi)`: both still to
-    check against this reading. A record-level rule fails: `covering_requires_two` lets no colour record
+    in the same event units as the rows. Its `-pi D` is the saving of what its pair runs (above).
+    To check against the rule: the pion ledger (`pion0 = 2 alpha^-1 - chi sigma + 1/(nu - chi)`) has
+    no pi term. Candidate: in `q qbar` the two covers have opposite degree, so the covering cancels
+    (to prove: a conjugate cover has degree `-1`). K+ (`u sbar`) has `+D pi`, K0 (`d sbar`)
+    `-chi pi/(nu - chi)`: u runs one stream and closes nothing (no saving), d closes (a saving), so the
+    signs follow the rule; the magnitudes are still to check (Hadrons TODO). A record-level rule fails: `covering_requires_two` lets no colour record
     hold a cover, and owner-and-closing cancelling for the electron contradicts the muon's `-pi chi`.
   PMFlavor's texture route gives d = 8.91 (`PMFlavor.Values.msOverMd_bounds`, conditional on
   `DownSectorCarriesCabibbo`); against this candidate it is 4 % high. e8p: add `ms_over_mu`,

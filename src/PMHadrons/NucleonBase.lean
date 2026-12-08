@@ -22,7 +22,8 @@ bases". Nucleons count the cone events. Mesons count whole cells.
 
 **The `-πD` residual** (`base_residual_pair_covering`): `πD = 2πχ` (`D = 2χ`), the full curvature of
 the owned sphere, two spin-half covers (FC `LightPair.pairCovering`). Candidate reading
-(`CoveringAtRest`, FC TODO u and d rows): the composite owns the sphere and saves its covering, as
+(`CoveringAtRest`, FC TODO u and d rows; `residual_is_pair_run`: the pair runs every boundary
+stream of the sphere): the composite owns the sphere and saves its covering, as
 the muon saves its `πχ` (`CorrectionsII.DynamicalPricing`: the structural phase is included once and
 saved once); here the inclusion sits in the light pair (`u + d = 2πχ`) and the saving in the
 composite (`-πD`). Both nucleons contain exactly one `ud` pair (`uud`, `udd`), so the term is in the
@@ -52,6 +53,15 @@ theorem base_residual_pair_covering :
   rw [D_eq, chi_eq]
   push_cast
   ring
+
+/-- **The base residual is what the nucleon's light pair runs.** The `ud` pair runs every boundary
+stream of the nucleon's sphere (FC `LightPair.pair_runs_closure`), carrying `2 pi chi = pi D`. The
+nucleon owns the sphere and saves it: its `-pi D`. -/
+theorem residual_is_pair_run (e : Bool ≃ PMFermionConstants.BoundaryInterface.Stream) (c : Fin 3) :
+    ∑ s ∈ PMFermionConstants.LightPair.runStreams e (.inl (c,0)) (.inr (.inl (c,0))) ∪
+        PMFermionConstants.LightPair.runStreams e (.inl (c,1)) (.inr (.inl (c,1))),
+        2 * PMFermionConstants.BoundaryInterface.streamPrice s = Real.pi * (D : ℝ) :=
+  (PMFermionConstants.LightPair.pair_runs_closure e c).2.trans base_residual_pair_covering.symm
 
 theorem causalCone_eq : causalCone = 1849 := by
   rw [causalCone_eq_sq, PMSubstrate.E8Values.Delta_eq]
