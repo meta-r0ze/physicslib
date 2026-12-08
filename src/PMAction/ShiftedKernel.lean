@@ -233,9 +233,8 @@ theorem feynman_sq {C D : ℝ} (hC : 0 < C) (hD : 0 < D) :
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd hc.intervalIntegrable]
   have := hC.ne'
   have := hD.ne'
-  first
-    | (field_simp; ring)
-    | field_simp
+  field_simp
+  ring
 
 /-- **Three substrate propagators combined.** For `A, B, C > 0`,
 `1/(ABC) = ∫₀¹ dx ∫₀¹ dy 2y / (y(xA + (1 − x)B) + (1 − y)C)³`. The weights `u = xy`,

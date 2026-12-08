@@ -100,9 +100,7 @@ theorem symbol_shift_lower {a : ℝ} (ha : 0 < a) (w d : Fin 4 → ℝ) :
         ((∑ r ∈ roots, (1 - cos (a * rk r w))) - 6 * a ^ 2 * sq4 d -
           a * ∑ r ∈ roots, |rk r d|) / (6 * a ^ 2) := by
       have := ha.ne'
-      first
-        | (field_simp; ring)
-        | field_simp
+      field_simp
     rw [e]
     exact div_le_div_of_nonneg_right hsum h6.le
   have hb := sum_abs_rk_le d
@@ -161,8 +159,6 @@ lemma integral_ball_shell (g : Mom → ℝ) (M : ℝ) :
 lemma sq4_add_norm (x y : Mom) : sq4 (fun i => x i + y i) = ‖x + y‖ ^ 2 := by
   rw [← sq4_norm (x + y)]
   congr 1
-  funext i
-  rw [PiLp.add_apply]
 
 /-! ## The zone integral -/
 
@@ -170,6 +166,7 @@ lemma sq4_add_norm (x y : Mom) : sq4 (fun i => x i + y i) = ‖x + y‖ ^ 2 := b
 def combinedKernel (a u v m1 m2 l2 : ℝ) (p q : Mom) (k : Mom) : ℝ :=
   1 / combined a u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) ^ 3
 
+set_option maxHeartbeats 1600000 in
 /-- **The vertex's combined kernel over the zone.** For weights on the simplex, a positive mass
 part, and external momenta with `20 a (|p| + |q|) ≤ 1`, the substrate's zone integral is the
 continuum's `π²/(2Δ)` up to
@@ -293,8 +290,15 @@ theorem zone_shifted {a u v m1 m2 l2 : ℝ} {p q : Mom} (ha : 0 < a) (hu : 0 ≤
     have h1 := symbol_nonneg a (fun i => k i + p i)
     have h2 := symbol_nonneg a (fun i => k i + q i)
     have h0 := symbol_nonneg a (fun i => k i)
-    unfold combined
-    nlinarith [mul_nonneg hu h1, mul_nonneg hv h2, mul_nonneg hw h0]
+    have e : combined a u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) =
+        u * symbol a (fun i => k i + p i) + v * symbol a (fun i => k i + q i) +
+          (1 - u - v) * symbol a (fun i => k i) + (u * m1 + v * m2 + (1 - u - v) * l2) := by
+      simp only [combined]; ring
+    rw [e, hΔ0def]
+    have := mul_nonneg hu h1
+    have := mul_nonneg hv h2
+    have := mul_nonneg hw h0
+    linarith
   have hfs_nonneg : ∀ k : Mom, 0 ≤ combinedKernel a u v m1 m2 l2 p q k := fun k =>
     div_nonneg zero_le_one (pow_pos (lt_of_lt_of_le hΔ0 (hcomb_low k)) 3).le
   have hfs_le : ∀ k : Mom, combinedKernel a u v m1 m2 l2 p q k ≤ 1 / Δ0 ^ 3 := fun k =>
@@ -494,9 +498,20 @@ theorem zone_shifted {a u v m1 m2 l2 : ℝ} {p q : Mom} (ha : 0 < a) (hu : 0 ≤
       have : ‖k‖ ^ 2 / (2 * π ^ 2) ≤ ‖k‖ ^ 2 / π ^ 2 :=
         div_le_div_of_nonneg_left (sq_nonneg _) (by positivity) (by nlinarith [sq_nonneg π])
       linarith
-    unfold combined
-    nlinarith [mul_le_mul_of_nonneg_left h1 hu, mul_le_mul_of_nonneg_left h2 hv,
-      mul_le_mul_of_nonneg_left h0 hw, mul_nonneg hu hm1, mul_nonneg hv hm2, mul_nonneg hw hl]
+    have e : combined a u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) =
+        u * symbol a (fun i => k i + p i) + v * symbol a (fun i => k i + q i) +
+          (1 - u - v) * symbol a (fun i => k i) + (u * m1 + v * m2 + (1 - u - v) * l2) := by
+      simp only [combined]; ring
+    rw [e]
+    have := mul_le_mul_of_nonneg_left h1 hu
+    have := mul_le_mul_of_nonneg_left h2 hv
+    have := mul_le_mul_of_nonneg_left h0 hw
+    have := mul_nonneg hu hm1
+    have := mul_nonneg hv hm2
+    have := mul_nonneg hw hl
+    have hsum : u * (‖k‖ ^ 2 / (2 * π ^ 2)) + v * (‖k‖ ^ 2 / (2 * π ^ 2)) +
+        (1 - u - v) * (‖k‖ ^ 2 / (2 * π ^ 2)) = ‖k‖ ^ 2 / (2 * π ^ 2) := by ring
+    linarith
   have hfO : ∀ k ∈ O, combinedKernel a u v m1 m2 l2 p q k ≤ 8 * π ^ 6 * ‖k‖⁻¹ ^ 6 := by
     intro k hk
     have hc := hcomb_O k hk
