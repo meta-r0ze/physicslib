@@ -2,6 +2,7 @@ import PMAction.VATrace
 import PMConstants.ElectroweakBounds
 import PMFermionConstants.LinkBudget
 import PMFermionConstants.TopReading
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # The top's width: `t → q W`
@@ -69,7 +70,7 @@ def kW (m M : ℂ) : Fin 4 → ℂ :=
 
 theorem momentum_conservation (m M : ℂ) : pt m = pb m M + kW m M := by
   funext i
-  fin_cases i <;> simp [pt, pb, kW] <;> ring
+  fin_cases i <;> simp [pt, pb, kW]
 
 theorem kW_mass (m M : ℂ) (hm : m ≠ 0) : mdot (kW m M) (kW m M) = M ^ 2 := by
   simp [mdot, kW]
@@ -151,7 +152,6 @@ lemma fermi_top_cube : fermiE * topMass ^ 3 = vevRatio causalCoupling / 4 := by
       (vevRatio causalCoupling ^ 2 / 2 * (vevRatio causalCoupling / Real.sqrt 2)) = _
     unfold vev
     field_simp
-    ring
   rw [h, sqrt2_sq]
   ring
 
