@@ -1,6 +1,9 @@
 # PMFlavor — open work
 
-- Derive the physical zero-mode texture frame and its next-order off-diagonal perturbation, including any third-state coupling. Prove an up-rotation error and the charged-current identification before applying `TextureZeroReadout.DownSectorCarriesCabibbo`; resolve whether the aperture is an angle or a sine entry for that readout.
+- **GST check with FC's rows.** FC gives sqrt(md/ms) = 0.2238 and sqrt(mu/mc) = 0.0445; the form
+  |Vus| = |sqrt(md/ms) - e^{i phi} sqrt(mu/mc)| matches `CKM.s12` = pi/14 at phi = 85.1 degrees.
+  Derive phi (the relative phase of the two sectors' light mixings) from the wire, or show the form
+  does not apply. The retired route (`TextureZeroReadout`, up rotation zero) gave ms/md = 19.196.
 
 ## Upstream inputs first
 

@@ -11,15 +11,11 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 ## Rows
 
-- **u and d rows (tier 0).** Template rows (`row_u`, `row_d`, `downRow`; OVERVIEW, Rows; the
-  derivation is in `LightPair`). ms/mud = 27.220 (FLAG 2024 27.23(10)), mu/md = 0.4669, ms/md =
-  19.965. Open:
-  * the stream map (`LightPair.runStreams`: a closing time orientation runs a boundary stream) is a
-    definition over any bijection; nothing else in either reading is open;
-  * PMFlavor's texture route gives d = 8.91 (`PMFlavor.Values.msOverMd_bounds`, conditional on
-    `DownSectorCarriesCabibbo`), 4 % above `downRow` = 8.566: one route is wrong;
-  * e8p rows `ms_over_mu`, `ms_over_mud`, `mu_over_md` (sourced FLAG references in `Experimental`).
-  Composite checks (kaon residuals, nucleon `-1/D`) are Hadrons items.
+- **u and d rows (tier 0).** Template rows (`row_u`, `row_d`, `downRow`; derivation in
+  `LightPair`; e8p rows `ms_over_mud`, `mu_over_md`, `ms_over_md`). Open only: the stream map
+  (`LightPair.runStreams`: a closing time orientation runs a boundary stream) is a definition over
+  any bijection. Composite checks (kaon residuals, nucleon `-1/D`) are Hadrons items. The PMFlavor
+  texture route (ms/md 19.196) is retired: it set the up rotation to zero (PMFlavor OVERVIEW).
 - **t row.** Read on shell (`TopReading`; width bound Decay `TopWidth.top_width_bound`). At budget
   level, y = 1 gives 174.10 GeV against 172.57(29): a 0.9% (about 3000 event) reserve is open
   (`ZeroReserveIdentification`).

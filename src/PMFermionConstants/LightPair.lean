@@ -220,4 +220,22 @@ theorem conjugate_covers_cancel {curvature a₁ a₂ φ₁ φ₂ : ℝ} {d₁ : 
   rw [hs₁, hs₂, hc₁.2, hc₂]
   ring
 
+/-! ## Exports: the light-quark ratios -/
+
+/-- ms / mud, mud the isospin average `(u + d)/2`. -/
+def sOverMud : ℝ := strangeRow / ((upRow + downRow) / 2)
+/-- mu / md. -/
+def uOverD : ℝ := upRow / downRow
+/-- ms / md. -/
+def sOverD : ℝ := strangeRow / downRow
+
+theorem sOverMud_value : (27.219 : ℝ) < sOverMud ∧ sOverMud < 27.221 := by
+  unfold sOverMud
+  rw [pair_sum]
+  exact s_over_mud
+
+theorem uOverD_value : (0.4669 : ℝ) < uOverD ∧ uOverD < 0.4670 := u_over_d
+
+theorem sOverD_value : (19.964 : ℝ) < sOverD ∧ sOverD < 19.966 := s_over_d
+
 end PMFermionConstants.LightPair

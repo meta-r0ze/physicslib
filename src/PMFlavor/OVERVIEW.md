@@ -210,21 +210,15 @@ references use those canonical locations. No duplicate PMFlavor sources remain.
 `KronSeries` retains its flavour-specific comparison; generic network identities
 remain in PMAction `KronReduction` and `NodeAmplitude`.
 
-## Conditional texture-zero mass ratio
+## Texture-zero mass ratio (retired 2026-12-08)
 
-`TextureZeroReadout.DownSectorCarriesCabibbo` names the additional current
-reading: the down texture-frame angle minus a zero up angle is the literal
-aperture pi/(nu-chi). Under that premise `conditional_ratio` gives the exact
-heavy/light ratio cot(aperture)^2. `msOverMd_bounds` certifies 19.195 to 19.197;
-`Values.msOverMd` is the single export. No mass input enters that enclosure. It is a cross-check
-on FC's rows, not a second mass definition: FC's d and u rows are open (FC TODO cites it).
-
-The existing CKM convention sets the SIN entry s12 to pi/14. Treating that same
-number as the angle is an extra premise of this comparison; no existing CKM
-value changes. A physical three-state texture, its perturbation and a numerical
-bound on a nonzero up rotation remain open. Economy's determinant zero alone
-does not provide them (`TextureZero.arbitrary_basis_linear`).
-
+`TextureZeroReadout` read ms/md = cot(pi/14)^2 = 19.196 from the Gatto-Sartori-Tonin relation, with
+the up-side rotation set to zero (`DownSectorCarriesCabibbo.negligible_up`) and the CKM sine entry
+pi/14 read as an angle. FC derives ms/md = 19.965 (`LightPair.s_over_d`; FLAG-based 19.89(48)),
+and FC's rows put the up rotation at sqrt(mu/mc) = 0.0445, not zero: the omitted term is the 4 %
+gap. The module is deleted (git history); e8p's `ms_over_md` reads FC. `TextureZero` (PMAction)
+stays. With both FC terms, the GST form |Vus| = |sqrt(md/ms) - e^{i phi} sqrt(mu/mc)| matches
+`CKM.s12` at phi = 85.1 degrees (PMFlavor TODO).
 
 ## Generation chain
 

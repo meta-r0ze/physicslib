@@ -1,4 +1,6 @@
-import PMFlavor.TextureZeroReadout
+import PMSubstrate.E8Values
+import PMAction.TextureZero
+import PMFlavor.CKM
 import PMFlavor.Wolfenstein
 import PMFlavor.CabibboDressing
 import PMFlavor.PMNSIntervals
@@ -133,12 +135,5 @@ theorem pmnsEntry_bounds (i j : Fin 3) :
 theorem pmnsJarlskog_bounds : (-0.0217 : ℝ) < pmnsJarlskog ∧ pmnsJarlskog < -0.0215 :=
   PMNSIntervals.jarlskog_bounds
 theorem q2_eq : q2 = 515 / 516 := rfl
-
-/-- Literal-aperture-angle GST candidate, conditional on
-TextureZeroReadout.DownSectorCarriesCabibbo and a physical texture frame. -/
-abbrev msOverMd : ℝ := TextureZeroReadout.msOverMd
-
-theorem msOverMd_bounds : (19.195:ℝ)<msOverMd ∧ msOverMd<19.197 :=
- TextureZeroReadout.msOverMd_bounds
 
 end PMFlavor.Values
