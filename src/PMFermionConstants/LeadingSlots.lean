@@ -27,8 +27,4 @@ It is NOT derived from retention or from the amplitude readout. -/
 def ReserveMarginIdentification (reserve w tau price W R : ℝ) : Prop :=
  reserve=w*SectorMargin.refreshCost tau price W R
 
-/-! Common ambient representation of the EXISTING cones, so the following
-countermodels use the same point/worldline/spatial nesting. No new cone count. -/
-open PersistencePremises.CausalCones
-
 end PMFermionConstants.LeadingSlots
