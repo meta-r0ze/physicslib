@@ -12,12 +12,10 @@ record (FC `RowRecord`).
 - **Spin certificates.** For the fermions the spin is fixed on the records: the continuous spin
   generators commute with the record's Hamiltonian, `S^2 = 3/4` and `S_z = +1/2` (KA
   `RecordLabels.rest_spin`, `spin_casimir`, `moving_spin`), which the finite little group
-  (`CatalogueSpin`) could not do. Open: the vector restriction for the gauge modes (needs the gauge
-  records) and the finite scalar kernel.
-- **Gauge polarizations.** Photon helicities and W/Z/gluon polarization spaces
-  (`CatalogueGauge.colourCoordinatesEquiv`, `weakCoordinatesEquiv`).
-- **Scalar mode.** A scalar Higgs mode and its spin action (`PMConstants.Values.higgsMass`; no EP
-  scalar-mode bridge).
+  (`CatalogueSpin`) could not do. Gauge modes have spin 1 and the scalar spin 0 (`GaugeModes`).
+  Open: the finite scalar kernel.
+- **Higgs in the inventory.** `GaugeModes.scalar_mode_count` gives one scalar mode; it is not yet an
+  entry of `Catalogue.Object` (`object_count` 108).
 
 ## Persistence filter
 

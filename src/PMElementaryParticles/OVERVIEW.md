@@ -62,8 +62,24 @@ Source: `Catalogue.class_counts`, `channelLabels`, `weak_from_wall`,
 | Full finite inventory | 108 | `Catalogue.object_count` (no Higgs, no composites) |
 
 Spin: `rotation_x`, `rotation_z`, `angular_casimir` (3/4) give a j = 1/2
-module on the constructed fibre. Physical mode admission is O. Photon
-helicities and W/Z/gluon polarizations are O.
+module on the constructed fibre. Physical mode admission is O.
+
+### Gauge and scalar modes (`GaugeModes`)
+
+Gauge modes live on links (PMAction `GaugeTransport`); a link mode of momentum k has a polarization
+in the four D4 directions, transverse to k. The scalar is the one doublet direction that no
+generator moves.
+
+| Mode | Polarizations | Spin | Certificate |
+| --- | --- | --- | --- |
+| Massive vector (W+, W-, Z: the 3 directions that move the reference) | 3 spatial | 1 (`vector_casimir` = 2) | `massive_polarizations`, `rest_not_transverse` |
+| Massless vector (photon, 8 gluons) | 2, helicity +1 and -1; the third transverse direction is k, a frame change | 1 | `massless_polarizations`, `light_is_gauge`, `helicity_plus`, `helicity_minus` |
+| Scalar | 1: the radial doublet direction | 0 | `doublet_decomposition`, `tangent_not_radial`, `scalar_mode_count` |
+| Electroweak count | 4 x 2 + 4 = 3 x 3 + 1 x 2 + 1 = 12 | | `electroweak_mode_count` |
+
+The three moved doublet directions are the scalar budget (`ScalarLedger.scalarBudget_eq_movedCount`).
+The W mass is `PMConstants.GaugeSpectrum.wMassSquared` (tree; `WZOnShell` for Delta r). The Higgs is
+not yet an entry of the `Catalogue` inventory (TODO).
 
 ## Persistence filter
 
