@@ -100,6 +100,7 @@ theorem mode_record_on_ray {ι : Type} [Fintype ι] [DecidableEq ι] (H : Matrix
     Submodule.span ℂ {((PMAction.Execution.ModeRecord.modeTick H τ)^[t] (0, v)).2} =
       Submodule.span ℂ {v} := by
   rw [PMAction.Execution.ModeRecord.modeTick_iterate H v E τ hv t]
+  simp only [PMAction.Execution.ModeRecord.amplitude]
   exact Submodule.span_singleton_smul_eq (Complex.exp_ne_zero _).isUnit v
 
 end PMElementaryParticlesDecay.ExternalStates
