@@ -36,7 +36,14 @@ parallel, `3α`). The split does not follow the node's leg count: the quark 13 p
 the lepton 13 path one, yet both read `G` directly. Candidate (`passages`, `readout_sq_passages`):
 the readout is the number of records the event moves across the interface, each with probability
 `G`. A lepton record is its own owner (one passage); a colour record runs inside a composite that
-owns its closing path (two passages: runner and owner). The count itself is derived above, in
+owns its closing path (two passages: runner and owner). Candidates tested for the split (2026-12-08), kept here as working notes. The data force it
+(all-amplitude gives `sin²θ₁₂ = 0.099`, all-probability `|V_us| = 0.474`). It cannot be a channel
+property (both sectors share the eight spinor channels), nor the node's leg count (the Kron series
+rule gives `π/28`; the quark and lepton 13 paths have different leg counts yet each reads `G`
+directly), nor the time-orientation count (the electron closes on both orientations, as d does), nor
+a colour flip by the refresh (the refresh is the doublet sign on every axis). A gap-regime reading
+needs a neutrino spectrum; GST (`|V_us| = √(m_d/m_s)`) moves the square into `m_d/m_s = (π/14)²`
+without explaining it. The count itself is derived above, in
 `PMHadrons.EventPassages.eventPassages_eq_passages` (colour neutrality); the owner's
 passage has the runner's `G` by Closure (`EventPassages.event_probability`).
 

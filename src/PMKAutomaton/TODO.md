@@ -3,6 +3,21 @@
 Masses are FC's rows and the record's preparation is derived (PMAction OVERVIEW). KA's open work is
 the labels a record carries (bridge (b), shared with PMAction and EP) and the node machine.
 
+## What Flavor needs (2026-12-08)
+
+PMFlavor is the charged-current event on this node network: its weights are path conductances
+from the node pieces (`α = 1/Z`, the half-turn aperture `π`, unit boundaries), read by the passage
+count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open items are KA's:
+
+| Flavor item | KA item (below) | What Flavor already knows |
+|---|---|---|
+| Order inside one event (`EventTransfer.forward_corner`, split `w`) | `SubstrateSchedule` (factor order) | Data select `w = 0`: the refresh's own (class-0) change first. `w = ½` (exponential) is `+4σ`/`−19σ` on \|Vub\|/\|Vtd\| |
+| The phase `Φ` and CP orientation | `SubstrateSchedule` (factor order), orientation classes (`FixedWalk`) | One phase, the cycle holonomy; `Φ = δ` at leading order; `δ = 68.2°` (or the right-triangle `67.7°`) fits |
+| Frames, PMNS row/column map | Address intertwiner (key-to-family) | Frames alone do not give the CKM; identity wire in both sectors gives \|V\| near 1 |
+| The current's Map (record overlap `K`) | Map pillar (colour evolution) | Map is `G ^ n` (`EventPassages`); \|Vcb\| reads the capacity and map pillars (`(π + χ)/(Z − Dπ)` is `Z_p(1)/Z_p(T − D)`), so each transfer type may pay a subset of the six pillars |
+| Admission and completion | Receiver contract, Register ownership | Completion is unitary; forward composition is one |
+| Transfer workload | Workload and width | Balance alone fixes no amount |
+
 ## Bridge (b): the walk's labels onto a record
 
 In place (`RecordLabels`): a record lifted as `A ⊗ 1` keeps its phase and conserves charge and
@@ -16,7 +31,9 @@ every right species in every generation is such a labelled record (`catalogue_re
   mass coupling and reverses orientation, not a transport). Open: the glue steps that change it,
   which are PMFlavor's Map.
 - **`SubstrateSchedule` execution map.** The primitive tick/slot and root-factor map (the tick's
-  duration is derived, `PMSubstrate.ClockScale.recordTick`; sector rates stay in FC).
+  duration is derived, `PMSubstrate.ClockScale.recordTick`; sector rates stay in FC). This is the
+  factor order (scorecard): Flavor needs the order of the changes inside one event, and the data
+  select the refresh's own change first.
 
 ## Sector pillars
 
