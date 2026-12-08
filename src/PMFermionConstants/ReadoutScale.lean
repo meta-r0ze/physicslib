@@ -32,8 +32,8 @@ one choice among many. What persists is a ratio of two colour counts read at the
 colour count runs through the same channel, so the running factor cancels. [Reading: all colour
 counts run by one common factor.] Colour rows are therefore compared as ratios at one common scale,
 not one by one at their own masses. The top row is the link budget (`LinkBudget.linkBudget`, a function of the
-reference alone): it has no colour read, so it is read like a persistent record, on shell. That
-reading is the t row's `ZeroReserveIdentification` model premise, not a separate open item. No measured value enters here.
+reference alone): colour never reads it, because it decays before one colour read completes
+(`TopReading.top_unread`), so it is read like a persistent record, on shell. No measured value enters here.
 -/
 
 noncomputable section

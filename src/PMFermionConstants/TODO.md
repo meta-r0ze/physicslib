@@ -16,7 +16,9 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   (`PMFlavor.Values.msOverMd_bounds`) puts d near 8.9. Lattice lead, not a mechanism: at rest the down
   record has two time steps that close every branch, the up record one (`MassHop.rest_on_time_steps`),
   which would give mu/md = 1/2 (data about 0.47). No form yet.
-- **t row.** At budget level (`ZeroReserveIdentification`).
+- **t row.** Read on shell (`TopReading`), given `TopWidthBound` from Decay `TopWidth`. At budget
+  level, y = 1 gives 174.10 GeV against 172.57(29): a 0.9% (about 3000 event) reserve is open
+  (`ZeroReserveIdentification`).
 - **The muon at -2.3 sigma.** The row is 206.76827225 against 206.7682827(46) (CODATA 2022), about
   1.05(46)e-5 low. The existing small terms are the wrong size (Margin 5.8e-7; one more leg 7.4e-3);
   carried legs do not apply. No principled term of this size yet; do not fit.
