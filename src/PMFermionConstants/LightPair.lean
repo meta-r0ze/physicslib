@@ -33,8 +33,11 @@ ratio: with `(u + d)/2 = pi chi`, `s_over_mud` gives `ms/mud = 27.220` (FLAG 202
 **The split (reading `ClosureByDown`).** Closing a sphere takes `chi` full turns
 (`PMSubstrate.Descartes.sphere_two_turns`). d closes on both time orientations, `chi` of them; u on
 one (`MassHop.closing_time_steps`). The counts agree (`down_orientations_are_turns`); the reading is
-one full turn per closing orientation, so d closes the sphere. u holds its tier-0 cone `D` (`row_u`). The
-closure is booked once for the pair, so d holds what u does not: `downPair = 2 pi chi - D`. Then
+one full turn per closing orientation, so d closes the sphere. This is proved from the lattice:
+d's closing orientations are both time orientations, so d runs every boundary stream, and each run
+stream turns `2 pi` per double cover (`down_runs_every_stream`, `down_streams_close`). u runs one
+stream, inside d's, so its part is booked once (`BoundaryHolonomyOwnsPath`). u holds its tier-0
+cone `D` (`row_u`); d holds what u does not: `downPair = 2 pi chi - D`. Then
 `u_over_d`: `mu/md = 1/(pi - 1) = 0.4669` (FLAG 2024 0.465(24), BMW 0.485(19)) and `s_over_d`:
 `ms/md = 19.965` (19.89(48)).
 -/
@@ -136,5 +139,45 @@ theorem down_orientations_are_turns {V F E : ℕ} (T : PMSubstrate.Descartes.Tri
       (MassHop.closingTimeSteps 1 (.inl (c, 1)) (.inr (.inl (c, 1))) : ℝ) := by
   rw [PMSubstrate.Descartes.sphere_two_turns T hE hχ, (MassHop.closing_time_steps c).2.1, chi_eq]
   norm_num
+
+/-! ## d runs every boundary stream; u runs one inside it -/
+
+/-- The boundary streams a record at rest runs: its closing time orientations
+(`MassHop.closingOrientations`), carried to the wall walk's streams by a bijection `e`. The time
+orientations are the boundary wires (`RowTemplate.boundary_wires_are_time`), whose orientations the
+walk's direction reads (`Coefficients.hop_orientation_native`). Every result below holds for every
+such `e`. -/
+def runStreams (e : Bool ≃ BoundaryInterface.Stream) (cL cR : PMConstants.PacketGaugeActions.Channels) :
+    Finset BoundaryInterface.Stream :=
+  (MassHop.closingOrientations 1 cL cR).map e.toEmbedding
+
+/-- **`ClosureByDown` from the lattice.** d closes on both time orientations, so it runs every
+boundary stream; u closes on one, so it runs one stream, and that stream lies inside d's: u's part
+is booked once, inside the closure (`BoundaryInterface.BoundaryHolonomyOwnsPath`, the cited reading
+that also puts the muon's path inside its boundary). -/
+theorem down_runs_every_stream (e : Bool ≃ BoundaryInterface.Stream) (c : Fin 3) :
+    runStreams e (.inl (c,1)) (.inr (.inl (c,1))) = Finset.univ ∧
+      (∃ s, runStreams e (.inl (c,0)) (.inr (.inl (c,0))) = {s}) ∧
+      BoundaryInterface.BoundaryHolonomyOwnsPath (runStreams e (.inl (c,0)) (.inr (.inl (c,0))))
+        (runStreams e (.inl (c,1)) (.inr (.inl (c,1)))) := by
+  obtain ⟨_, hd, hu⟩ := MassHop.closing_orientations c
+  have hd' : runStreams e (.inl (c,1)) (.inr (.inl (c,1))) = Finset.univ := by
+    simp only [runStreams, hd, Finset.map_univ_equiv]
+  obtain ⟨a, ha⟩ := Finset.card_eq_one.mp hu
+  refine ⟨hd', ⟨e a, ?_⟩, ?_⟩
+  · simp [runStreams, ha]
+  · rw [hd']
+    exact Finset.subset_univ _
+
+/-- **d's streams close the sphere.** A run stream turns once, `2 pi`, per double cover (two
+refreshes: `BoundaryInterface.wall_double_cover`, `streamPrice` per refresh). d runs every stream,
+so it carries `chi` full turns: the closure of the sphere (`PMSubstrate.Descartes.sphere_two_turns`,
+`down_orientations_are_turns`), `2 pi chi`, the pair covering. -/
+theorem down_streams_close (e : Bool ≃ BoundaryInterface.Stream) (c : Fin 3) :
+    ∑ s ∈ runStreams e (.inl (c,1)) (.inr (.inl (c,1))), 2 * BoundaryInterface.streamPrice s =
+      pairCovering := by
+  rw [(down_runs_every_stream e c).1, Fintype.sum_bool, pairCovering_eq]
+  simp only [BoundaryInterface.streamPrice]
+  ring
 
 end PMFermionConstants.LightPair

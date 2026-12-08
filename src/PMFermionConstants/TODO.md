@@ -33,10 +33,13 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
     orientations, u one, so d closes it; u keeps its cone D (`row_u`) and the closure is booked once:
     d = 2 pi chi - D, mu/md = 1/(pi - 1) = 0.4669 (`u_over_d`), ms/md = 19.965 (`s_over_d`; 19.89(48)),
     Q = 22.6 (eta -> 3 pi: 22.3(8)). Alternative 1 : 2 by orientations gives 0.5. PM-3's hypercharge
-    table types u_R as manifold (D) and d_R as reflection (chi), as this reading does. In place: d's closing
-    orientations equal the sphere's turns (`MassHop.closing_time_steps`,
-    `LightPair.down_orientations_are_turns`). Left: one turn per orientation as an execution fact,
-    and why u's cone D lies inside the closure (booked once).
+    table types u_R as manifold (D) and d_R as reflection (chi), as this reading does. Proved from the
+    lattice (2026-12-08): d closes on both time orientations, u on one (`MassHop.closing_orientations`),
+    so d runs every boundary stream and u one stream inside d's (`LightPair.down_runs_every_stream`);
+    each run stream turns `2 pi` per double cover, so d's streams carry the closure `2 pi chi`
+    (`down_streams_close`). u's part is booked once by `BoundaryHolonomyOwnsPath` (cited). Left: only
+    the stream map itself (closing time orientation = run boundary stream), stated as a definition
+    (`runStreams`, any bijection).
   * Composite side (review 2026-12-07): the nucleon base is `Delta^2 - pi D - 1/D` (Hadrons
     `NucleonBase.base_eq_causalCone`), and `pi D = 2 pi chi` (D = 2 chi): the same 4 pi, subtracted,
     in the same event units as the rows. Its `-pi D` is still an unexplained residual

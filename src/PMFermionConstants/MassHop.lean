@@ -518,6 +518,23 @@ theorem closing_time_steps : ∀ c : Fin 3,
   · rw [closingTimeSteps, hu.count_eq]
     all_goals simp
 
+/-- The time orientation of a packet: `true` on `t+` (the clock direction). -/
+def timeOrientation (p : V) : Bool :=
+  decide (sectorProjection p = PMKAutomaton.SilentFrame.clockSpace)
+
+/-- The time orientations on which a record at rest closes every branch within the refresh. -/
+def closingOrientations (g : Fin 3) (cL cR : Channels) : Finset Bool :=
+  (((packets g cL).filter fun p => isTimeStep p && decide (longBranchesC g cL cR p = 0)).map
+    timeOrientation).toFinset
+
+/-- **d (and the electron) close on both time orientations; u on exactly one.** The orientation
+form of `closing_time_steps`: d's two closing time steps are `t+` and `t-`. -/
+theorem closing_orientations : ∀ c : Fin 3,
+    closingOrientations 1 (leptonL 1) (leptonR 1) = Finset.univ ∧
+      closingOrientations 1 (.inl (c,1)) (.inr (.inl (c,1))) = Finset.univ ∧
+      (closingOrientations 1 (.inl (c,0)) (.inr (.inl (c,0)))).card = 1 := by
+  decide +kernel
+
 /-- [Tier rule] A record with a rest packet (no long branch) keeps it: a point (0).
 Otherwise it must cover every packet: if every packet has a closing branch, long
 branches are dropped: a line (1); if some packet has none, they are carried: an area (2). -/
