@@ -40,6 +40,15 @@ stream, inside d's, so its part is booked once (`BoundaryHolonomyOwnsPath`). u h
 cone `D` (`row_u`); d holds what u does not: `downRow = 2 pi chi - D`. Then
 `u_over_d`: `mu/md = 1/(pi - 1) = 0.4669` (FLAG 2024 0.465(24), BMW 0.485(19)) and `s_over_d`:
 `ms/md = 19.965` (19.89(48)).
+
+**Checks and retired readings.** Data in s-row units (s = 171.029): FLAG 2024 ms/mud = 27.23(10)
+gives u + d = 12.562(46); mu/md is scheme-dependent through QED (BMW 0.485(19), MILC about 0.458,
+FLAG 0.465(24)); Q = 22.6 against 22.3(8) (eta -> 3 pi). Excluded: d = D (u + d = 8), d = 2D
+(u + d = 12, ms/mud 28.50), and a 1 : 2 split by orientations (mu/md 0.5). PM-3's hypercharge table
+types u_R as manifold (D) and d_R as reflection (chi), as `ClosureByDown` does. A record-level
+covering rule fails: `covering_requires_two` lets no colour record hold a cover, and owner and
+closing cancelling for the electron contradicts the muon's `-pi chi`; the rule is split between
+the runner and the owner (`CorrectionsII.SplitPricing`).
 -/
 
 noncomputable section
