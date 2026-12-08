@@ -1,7 +1,6 @@
 import PMFermionConstants.Values
 import PMHadrons.MesonMasses
 import PMHadrons.CompositeMasses
-import PMConstants.FloorNeutrino
 import Mathlib.Tactic
 
 /-!
@@ -258,13 +257,12 @@ theorem tau_decay :
 
 /-! ## The massive-neutrino ledger (Review item A5)
 
-`Species.mass` gives the neutrino mass **zero**, so `neutrino_stable` is almost trivial. A
-*physical* neutrino is not massless: the E8 floor mass is `Bulk.floorMass α PMSubstrate.SIUnits.electronMassEV ≈ 9.2 meV ≈
-1.8×10⁻⁸ m_e` (`PMConstants.FloorNeutrino.floor_bounds`). We record the one-parameter **massive
+`Species.mass` gives the neutrino mass **zero**, so `neutrino_stable` is almost trivial. E8 gives
+the neutrino no mass row (FC `MassHop.neutrino_unread_by_all`), but a physical neutrino may be
+massive. We record the one-parameter **massive
 ledger** `Species.massWith mν` (neutrino/antineutrino carry `mν`; every other species keeps its
 certified mass) and prove that for any `mν ∈ [0,1]` the neutrino stays **stable**: it remains the
-lightest species, so no channel's products can be lighter. In particular `neutrino_stable_floor`
-applies at the E8 floor mass.
+lightest species, so no channel's products can be lighter.
 
 The content is exactly what A5 asked for — a *new mass ledger*. With `mν > 0` the old massless
 argument (`pMass ds ≥ 0 = mν`) is unavailable; the bound `pMass ds ≥ mν` now needs every species'
@@ -358,23 +356,5 @@ theorem antineutrino_stable_massive (mν : ℝ) (h0 : 0 ≤ mν) (h1 : mν ≤ 1
   rw [Species.massWith_antineutrino] at hlt
   have hge : mν ≤ pMassWith mν ds := pMassWith_ge_of_ne_nil mν h0 h1 hdec.1
   linarith
-
-/-- The E8 floor mass in `m_e` units (`≈ 1.8×10⁻⁸`). -/
-noncomputable def floorMassME : ℝ :=
-  PMConstants.Bulk.floorMass PMSubstrate.causalCoupling PMSubstrate.SIUnits.electronMassEV /
-    PMSubstrate.SIUnits.electronMassEV
-
-theorem floorMassME_bounds : 0 ≤ floorMassME ∧ floorMassME ≤ 1 := by
-  have hb := PMConstants.FloorNeutrino.floor_bounds
-  have hme : PMSubstrate.SIUnits.electronMassEV = 510998.95069 := rfl
-  have hm : (0 : ℝ) < PMSubstrate.SIUnits.electronMassEV := by rw [hme]; norm_num
-  refine ⟨?_, ?_⟩
-  · unfold floorMassME; exact div_nonneg (by linarith [hb.1]) hm.le
-  · rw [floorMassME, div_le_one hm]; rw [hme] at hb ⊢; linarith [hb.2]
-
-/-- **The neutrino with the E8 floor mass is stable.** A5's "new mass ledger" is instantiated at
-the floor mass, whose E8 origin is `PMConstants.FloorNeutrino.floor_bounds`. -/
-theorem neutrino_stable_floor : StableWith floorMassME .neutrino :=
-  neutrino_stable_massive floorMassME floorMassME_bounds.1 floorMassME_bounds.2
 
 end PMHadrons

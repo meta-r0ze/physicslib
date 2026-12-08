@@ -24,7 +24,6 @@ This is the most draft-stage paper, so the "risks" section is as important as th
 | `Continuity` (PM-2) | Reused: a conserved comoving charge gives `matter_continuity` (`aρ'+3ρ=0`) and `w=0,1/3,−1` for matter/radiation/vacuum | Which per-particle scaling holds; the expansion |
 | `Thermodynamics` | Entropy derivative, first-law temperature, conditional `1/(8πM)` comparison, cell-area normalization | Geometry, entropy coefficient, energy law |
 | `Primordial` | Tilt/channel link, 32→16 non-injectivity, retained binary record, two CP-to-baryon windows, baryon-label conservation, source-free oscillator counterexample | A baryon-changing law and dilution |
-| `NeutrinoCompatibility` | No common-scale/relabeling tower fits both fixed windows; factor-six excluded upstream | A derived nonuniform propagation law |
 
 ## The certified numbers
 
@@ -83,8 +82,6 @@ persistence can rank anything.
   (see REVIEW (retired; git history)).
 - **No expansion history, growth model, perturbation spectrum, metric, horizon or
   entropy normalization** is derived; those are model inputs (Part B).
-- **Neutrino factor-six** and any common-scale tower are excluded by the upstream
-  oscillation windows; a nonuniform derived propagation law is not excluded.
 - `check_load_consistency.py` evaluates the displays in floating point; only the
   quantities in `SubstrateLoad`/`Primordial` are Lean-certified.
 
@@ -92,5 +89,4 @@ persistence can rank anything.
 
 Run `./build.sh PMCosmology`. Permitted axioms `propext`, `Classical.choice`, `Quot.sound`.
 
-`NeutrinoCompatibility.small_sum_and_bad_splittings` takes a comparison center,
-positive uncertainty and exclusion-window hypothesis. Experimental inputs live in e8p.
+Experimental inputs live in e8p.

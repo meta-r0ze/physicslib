@@ -85,7 +85,6 @@ import PMConstants.VevPremises
 import PMConstants.DepthEvents
 import PMConstants.CarrierRepresentation
 import PMConstants.BaryonNumber
-import PMConstants.FloorNeutrino
 import PMConstants.BetaUniversality
 import PMConstants.GravityAccounting
 import PMConstants.ScalarLedger

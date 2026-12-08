@@ -12,4 +12,3 @@ import PMCosmology.Saturation
 import PMCosmology.Background
 import PMCosmology.Primordial
 import PMCosmology.Thermodynamics
-import PMCosmology.NeutrinoCompatibility

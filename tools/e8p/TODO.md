@@ -37,8 +37,6 @@ enter the catalog:
 - Paper 3: the scalar VEV step formulas.
 - Paper 4: the remaining CKM matrix entries `|V_td|`, `|V_ts|`, and the CP
   invariants `ε_K`, `sin2β`.
-- Paper 6: the neutrino mass sum (only the one-sided `FloorNeutrino.tower_sum`
-  bound exists).
 
 
 ## Experimental comparison backlog

@@ -8,7 +8,6 @@ import PMElementaryParticles.SpacetimeProgram
 import PMElementaryParticles.SharedUnits
 import PMElementaryParticles.Routing
 
-import PMElementaryParticles.NeutrinoContext
 import PMElementaryParticles.PhysicalUnits
 import PMConstants.CarrierChannels
 import PMElementaryParticles.ChargeProtocols
@@ -25,7 +24,6 @@ import PMElementaryParticles.TierLedger
 import PMElementaryParticles.ChannelStatusLedger
 import PMElementaryParticles.CarrierAmplitude
 import PMElementaryParticles.ProtocolDynamics
-import PMElementaryParticles.NeutrinoPropagation
 import PMElementaryParticles.ProtocolCaveats
 import PMElementaryParticles.SubstrateLedger
 

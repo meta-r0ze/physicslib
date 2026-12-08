@@ -19,11 +19,6 @@ differs between them.
 -/
 namespace E8PConstants
 
-namespace OscillationInputs
-abbrev atmospheric {R : Type u} [OfScientific R] : R := 0.002534
-abbrev atmosphericSigma {R : Type u} [OfScientific R] : R := 0.000025
-end OscillationInputs
-
 structure ExpRef where
   value : Rat
   uncertainty : Rat

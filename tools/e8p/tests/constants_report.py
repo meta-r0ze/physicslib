@@ -38,7 +38,7 @@ EXPECTED = {
     "proton_ratio", "neutron_ratio", "muon_ratio",
     "tau_ratio", "mb_over_ms", "mc_over_ms", "mb_over_mc", "tau_mu_over_e", "tau_e_over_mu_width", "proton_radius", "pion0_mev", "kaon0_mev", "kaon_plus_mev",
     "light_generations",
-    "pion_plus_mev", "f_pi_mev", "f_k_mev", "neutrino_floor_mass",
+    "pion_plus_mev", "f_pi_mev", "f_k_mev",
     "neutron_spectral_fraction", "neutron_lifetime_e8",
     "muon_lifetime_s", "neutron_lifetime_s", "neutron_lifetime_predicted_s", "pion_lifetime_predicted_s", "kaon_muonic_partial_lifetime_s", "kaon_pion_width_ratio", "neutron_lifetime_unified_s",
     "pion_finite_width", "pion_finite_lifetime",

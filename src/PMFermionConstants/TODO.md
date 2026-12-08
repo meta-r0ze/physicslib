@@ -22,8 +22,6 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 - **The muon at -2.3 sigma.** The row is 206.76827225 against 206.7682827(46) (CODATA 2022), about
   1.05(46)e-5 low. The existing small terms are the wrong size (Margin 5.8e-7; one more leg 7.4e-3);
   carried legs do not apply. No principled term of this size yet; do not fit.
-- **Neutrinos.** A mass interface for neutral records; the charged interface does not read ν
-  (`MassHop.neutrino_link_unread`).
 
 ## Mechanisms
 

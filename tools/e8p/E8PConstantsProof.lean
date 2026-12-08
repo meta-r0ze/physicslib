@@ -1,4 +1,3 @@
-import E8PConstants.PMElementaryParticles.NeutrinoInputs
 import PMConstants.Values
 import PMHadrons.Values
 import PMHadronsDecay.Values
@@ -162,7 +161,6 @@ def value : Key → ℝ
   | .kaonFiniteLifetimeSeconds => PMHadronsDecay.kaonFiniteLifetimeSeconds
   | .neutralPionFiniteLifetimeSeconds => PMHadronsDecay.Values.neutralPionFiniteLifetimeSeconds
   | .bRes => PMConstants.residual PMConstants.Values.alpha
-  | .neutrinoFloor => PMConstants.Values.floorMass PMConstants.Values.alpha PMSubstrate.SIUnits.electronMassEV
   | .rydbergEV => PMAtoms.rydbergEV
   | .bohrRadius => PMAtoms.bohrRadiusAngstrom
   | .shell4 => PMAtoms.shellCapacity 4
@@ -427,10 +425,6 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     exact ⟨h.1.le, h.2.le⟩
   | bRes =>
     have h := PMConstants.Values.residual_tight_bounds
-    norm_num [bounds, value] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
-  | neutrinoFloor =>
-    have h := PMConstants.Values.floor_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | wMassUnc =>

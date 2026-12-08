@@ -19,7 +19,7 @@ inductive Key where
   | gaugeHyper | gaugeColour | zEq | darkRaw
   | cLight | vonKlitzing | planckChargeAtt | planckChargeRatio | planckMass | ckmS13 | ckmS23 | ckmVcb
   | wMassUnc | zMassUnc | gWeak | gPrime | electronClosure
-  | vud | vudDressed | bRes | neutrinoFloor
+  | vud | vudDressed | bRes
   | neutronSpectralFraction
   | neutronLifetimeE8 | muonLifetimeSeconds | neutronLifetimeSeconds | neutronLifetimePredicted
   | pionLifetimePredicted | kaonMuLifetimeSeconds | kaonPionRatio | neutronLifetimeUnified
@@ -45,7 +45,7 @@ def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFract
   .gaugeHyper, .gaugeColour, .zEq, .darkRaw,
   .cLight, .vonKlitzing, .planckChargeAtt, .planckChargeRatio, .planckMass, .ckmS13, .ckmS23, .ckmVcb,
   .wMassUnc, .zMassUnc, .gWeak, .gPrime, .electronClosure,
-  .vud, .vudDressed, .bRes, .neutrinoFloor,
+  .vud, .vudDressed, .bRes,
   .neutronSpectralFraction, .neutronLifetimeE8,
   .muonLifetimeSeconds, .neutronLifetimeSeconds, .neutronLifetimePredicted,
   .pionLifetimePredicted, .kaonMuLifetimeSeconds, .kaonPionRatio, .neutronLifetimeUnified,
@@ -121,7 +121,6 @@ def Key.id : Key → String
   | .vud => "vud"
   | .vudDressed => "vud_dressed"
   | .bRes => "b_res"
-  | .neutrinoFloor => "neutrino_floor_mass"
   | .neutronSpectralFraction => "neutron_spectral_fraction"
   | .neutronLifetimeE8 => "neutron_lifetime_e8"
   | .muonLifetimeSeconds => "muon_lifetime_s"
@@ -238,7 +237,6 @@ def bounds : Key → Rat × Rat
   | .vud => (0.97449, 0.974499)
   | .vudDressed => (0.97354, 0.97357)
   | .bRes => (15.3260359807, 15.3260359808)
-  | .neutrinoFloor => (0.009208, 0.00921)
   | .neutronSpectralFraction => (0.45, 1)
   | .neutronLifetimeE8 => (2.9e23, 8.0e23)
   | .muonLifetimeSeconds => (2.196980e-6, 2.196991e-6)
@@ -268,7 +266,6 @@ def Key.unit : Key → String
   | .protonRadius => "fm"
   | .cLight => "10^7 m/s" | .vonKlitzing => "Ω" | .planckMass => "GeV"
   | .wMassUnc | .zMassUnc => "GeV"
-  | .neutrinoFloor => "eV"
   | .neutronLifetimeE8 => "m_e^-1"
   | .neutronSpectralFraction => "1"
   | .muonLifetimeSeconds | .neutronLifetimeSeconds | .neutronLifetimePredicted
@@ -401,7 +398,6 @@ def Key.theoremName : Key → String
   | .pionFiniteLifetimeSeconds => "PMHadronsDecay.pionFiniteLifetimeSeconds_bounds"
   | .kaonFiniteLifetimeSeconds => "PMHadronsDecay.kaonFiniteLifetimeSeconds_bounds"
   | .neutralPionFiniteLifetimeSeconds => "PMHadronsDecay.neutralPionFiniteLifetimeSeconds_bounds"
-  | .neutrinoFloor => "PMConstants.FloorNeutrino.floor_bounds"
   | .rydbergEV => "PMAtoms.rydbergEV_bounds"
   | .bohrRadius => "PMAtoms.bohrRadius_bounds"
   | .shell4 => "PMAtoms.shell_capacities"
@@ -418,7 +414,7 @@ def moduleOrder : List String :=
 
 /-- Within a module, fermion mass readouts come first. -/
 def Key.moduleRank : Key → Nat
-  | .muonRatio | .tauRatio | .neutrinoFloor | .bOverS | .cOverS | .bOverC => 0
+  | .muonRatio | .tauRatio | .bOverS | .cOverS | .bOverC => 0
   | _ => 1
 
 /-- The LaTeX formula for `--latex` (hand-written; every key must have one). The text and JSON
@@ -508,7 +504,6 @@ def Key.formula : Key → String
   | .electronClosure => "y_e v/(\\sqrt2\\,m_e)"
   | .vud => "|V_{ud}|=c_{12}c_{13}"
   | .bRes => "B_{res}=\\nu-\\chi/(\\sigma-\\chi)-\\alpha"
-  | .neutrinoFloor => "PMSubstrate.SIUnits.electronMassEV * Bulk.floorRatio Values.alpha"
   | .rydbergEV => "R_\\infty=\\alpha^2 m_e c^2/2"
   | .bohrRadius => "a_0=\\hbar c/(\\alpha m_e c^2)"
   | .shell4 => "\\sum_{\\ell=0}^{n-1}2(2\\ell+1)=2n^2"
@@ -721,7 +716,6 @@ def Key.leanFormula : Key → String
   | .vud => "PMFlavor.CKM.c12 * PMFlavor.CKM.c13"
   | .vudDressed => "√PMFlavor.CKMDressing.q2 * (PMFlavor.CKM.c12 * PMFlavor.CKM.c13)"
   | .bRes => "↑PMSubstrate.E8Values.nu - ↑PMSubstrate.E8Values.chi / (↑PMSubstrate.E8Values.sigma - ↑PMSubstrate.E8Values.chi) - Values.alpha"
-  | .neutrinoFloor => "PMSubstrate.SIUnits.electronMassEV * Bulk.floorRatio Values.alpha"
   | .neutronSpectralFraction => "(1 * 1 * ∑ p ∈ PMElementaryParticlesDecay.betaOpenModes PMHadronsDecay.neutronCube PMHadronsDecay.neutronCutoff, PMElementaryParticlesDecay.betaSpectralWeight PMHadronsDecay.neutronCube (↑p.1 + 1) (↑p.2.1 + 1) (↑p.2.2 + 1)) / ∑ p, PMElementaryParticlesDecay.betaSpectralWeight PMHadronsDecay.neutronCube (↑p.1 + 1) (↑p.2.1 + 1) (↑p.2.2 + 1)"
   | .neutronLifetimeE8 => "1 / (PMHadronsDecay.betaHazardE8 * PMHadronsDecay.neutronSpectralFraction)"
   | .muonLifetimeSeconds => "PMElementaryParticlesDecay.MuonDecay.treeLifetimeSeconds / (PMElementaryParticlesDecay.MuonDecay.radiativeFactor * PMElementaryParticlesDecay.MuonDecay.wFactor)"

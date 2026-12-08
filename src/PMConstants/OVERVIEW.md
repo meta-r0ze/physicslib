@@ -289,7 +289,6 @@ Generated from `PMConstants.lean`'s imports (in import order) and each module's 
 | `Generations` | Three unordered distinct-class pair types under the vector-faithful packet contract |
 | `GenerationVacuumChoice` | Native class-sector vacuum as an alternative readout contract; no selected masses or generations |
 | `CarrierPhaseComparison` | Exact comparison on packet involutions, with controlled phases and supplied spatial cells |
-| `FloorNeutrino` | Bare thermal tower and common-scale splitting obstruction |
 | `BetaUniversality` | The rank rule for the beta coefficient fails its own universality test |
 | `GravityAccounting` | Which channel count the gravitational coupling can persist with |
 | scalar accounting (measured G_F/m_H selection) | moved to the e8p comparison layer (`E8PConstants.PMConstants.ScalarAccounting`) |

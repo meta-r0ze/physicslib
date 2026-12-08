@@ -566,4 +566,14 @@ theorem neutrino_link_unread : ∀ (b : Bool) (g : PMSubstrate.Generation),
       PMElementaryParticles.Catalogue.mapReadable (.inl (b, g, leptonR 1)) := by
   decide +kernel
 
+/-- **E8 gives the neutrino no mass row.** A row's terms come from three readers: A's ladder and
+C's interface both read the record at its right partner (`distinct_levels`, `neutrino_link_unread`),
+which for the neutrino is the map-invisible channel; B is the colour record, and the neutrino is a
+colour singlet. So no subsystem reads a neutrino mass. The neutrino keeps its mixing (PMFlavor
+`PMNS`); its mass is not an E8 row. -/
+theorem neutrino_unread_by_all : ∀ (b : Bool) (g : PMSubstrate.Generation),
+    ¬ PMElementaryParticles.Catalogue.mapReadable (.inl (b, g, leptonR 0)) ∧
+      PMElementaryParticles.Catalogue.colourSinglet (.inl (b, g, leptonR 0)) := by
+  decide +kernel
+
 end PMFermionConstants.MassHop

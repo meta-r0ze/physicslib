@@ -34,8 +34,6 @@ saturation, thermodynamic and primordial arguments. It builds on Papers I–V.
 - **Primordial.** `Primordial`: the 32→16 relabeling obstruction, a retained
   binary record, two CP-to-baryon estimates with certified windows, and
   baryon-label conservation under iteration (CP alone gives no asymmetry).
-- **Neutrino compatibility.** `NeutrinoCompatibility`: no common-scale tower fits
-  the fixed oscillation windows; the factor-six proposal is excluded upstream.
 
 ## Where to look
 

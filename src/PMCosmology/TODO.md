@@ -12,7 +12,7 @@ Does the PM update admit independent inputs at successive ticks, and which later
 
 1. Specify the expansion history, pressure and energy readout, the scalings of each sector and energy exchange between sectors. Derive how observers infer H₀ and S₈; absolute Hubble units require a clock.
 2. Specify the primordial source or initial state that fixes mode amplitudes and power. A spectral tilt needs a spectrum.
-3. Derive a baryon-changing event, its initialization and dilution, and resolve the unequal CP prescriptions. A neutrino floor depends on a nonuniform propagation law and particle spectrum.
+3. Derive a baryon-changing event, its initialization and dilution, and resolve the unequal CP prescriptions.
 4. Determine the response selecting the metric readout, spatial metric, field equation and global causal structure.
 5. Fix cell area and entropy normalization, and distinguish total from inactive substrate counts and their occupations before using them as abundances.
 6. With background, perturbations and observational readout specified, compare their joint likelihood. H₀ and S₈ rescalings share one load parameter.

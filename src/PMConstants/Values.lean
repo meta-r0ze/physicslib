@@ -9,7 +9,6 @@ import PMConstants.GaugeTraceNormalization
 import PMConstants.GeneratorNormalization
 import PMConstants.PlanckReadout
 import PMConstants.GravityAccounting
-import PMConstants.FloorNeutrino
 import PMConstants.ColourChannels
 import PMConstants.ContentWeight
 import PMConstants.Depth
@@ -132,8 +131,6 @@ export PMConstants.PlanckReadout (planckMass planckMass_bounds)
 export PMConstants.JointConstants (electronClosureRatio electron_closure_bounds sqrt_two_bounds)
 export PMConstants.GravityAccounting (residual_tight_bounds channels_as_frame)
 export PMConstants.Depth (gravity)
-export PMConstants.FloorNeutrino (floor_bounds)
-export PMConstants.Bulk (floorMass)
 export PMConstants.ColourChannels (colourLedger colour_ledger strong_from_channels)
 export PMConstants.ColourCount (root_count positive_roots link_triangles)
 export PMConstants.GaugeStiffness (strongWorkload)
