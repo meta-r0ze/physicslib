@@ -198,4 +198,15 @@ theorem pair_runs_closure (e : Bool ≃ BoundaryInterface.Stream) (c : Fin 3) :
   rw [hU, ← hd]
   exact down_streams_close e c
 
+/-- **A quark and an antiquark cover the sphere with opposite orientation, so their phases
+cancel.** The conjugate record runs on the `-E` branch (EP `CatalogueRecords.conjugate_record`),
+which reverses its cover: solid angle `-curvature`. With a degree-one cover for the quark, the two
+spin-half phases sum to zero. This is the candidate reason the pion ledger (`q qbar`) has no
+covering term. -/
+theorem conjugate_covers_cancel {curvature a₁ a₂ φ₁ φ₂ : ℝ} {d₁ : ℤ}
+    (hc₁ : DegreeOneBoundaryCovering d₁ a₁ curvature) (hs₁ : SpinHalfHolonomy a₁ φ₁)
+    (hc₂ : a₂ = -curvature) (hs₂ : SpinHalfHolonomy a₂ φ₂) : φ₁ + φ₂ = 0 := by
+  rw [hs₁, hs₂, hc₁.2, hc₂]
+  ring
+
 end PMFermionConstants.LightPair

@@ -49,10 +49,12 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
     `NucleonBase.base_eq_causalCone`), and `pi D = 2 pi chi` (D = 2 chi): the same 4 pi, subtracted,
     in the same event units as the rows. Its `-pi D` is the saving of what its pair runs (above).
     To check against the rule: the pion ledger (`pion0 = 2 alpha^-1 - chi sigma + 1/(nu - chi)`) has
-    no pi term. Candidate: in `q qbar` the two covers have opposite degree, so the covering cancels
-    (to prove: a conjugate cover has degree `-1`). K+ (`u sbar`) has `+D pi`, K0 (`d sbar`)
-    `-chi pi/(nu - chi)`: u runs one stream and closes nothing (no saving), d closes (a saving), so the
-    signs follow the rule; the magnitudes are still to check (Hadrons TODO). A record-level rule fails: `covering_requires_two` lets no colour record
+    no pi term: in `q qbar` the two covers have opposite orientation and cancel
+    (`LightPair.conjugate_covers_cancel`; the reversal is the conjugate's `-E` branch, EP
+    `conjugate_record`). Kaons do NOT match: the rule gives K+ (`u sbar`: u runs one stream, closes
+    nothing) no ledger term and K0 (`d sbar`: d closes) a saving `-pi D`, but the ledgers have `+D pi`
+    (K+) and `-chi pi/(nu - chi) = -pi/7` (K0). Either the kaon residuals (`MesonMasses`, still open)
+    are not covering terms, or the rule misses something with a moving antiquark. Hadrons TODO. A record-level rule fails: `covering_requires_two` lets no colour record
     hold a cover, and owner-and-closing cancelling for the electron contradicts the muon's `-pi chi`.
   PMFlavor's texture route gives d = 8.91 (`PMFlavor.Values.msOverMd_bounds`, conditional on
   `DownSectorCarriesCabibbo`); against this candidate it is 4 % high. e8p: add `ms_over_mu`,

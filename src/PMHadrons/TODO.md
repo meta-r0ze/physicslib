@@ -16,10 +16,10 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   no pi term and the kaons have `+D pi` (K+) and `-chi pi/(nu - chi)` (K0), so the meson ledgers do
   not yet show the same pattern. Nucleon: linked (`NucleonBase.base_residual_pair_covering`,
   `residual_is_pair_run`: the `ud` pair runs every boundary stream; FC rule: the runner includes, the
-  owner saves). Pion: candidate, the `q qbar` covers have opposite degree and cancel, so no term, as
-  its ledger has none (to prove: a conjugate cover has degree `-1`). Kaons: u runs one stream and
-  closes nothing, d closes; the signs of `+D pi` (K+) and `-chi pi/(nu - chi)` (K0) follow that,
-  the magnitudes are still open with their residuals.
+  owner saves). Pion: the `q qbar` covers have opposite orientation and cancel
+  (FC `LightPair.conjugate_covers_cancel`), so no term, as its ledger has none. Kaons: the rule gives
+  K+ no term and K0 `-pi D`; the ledgers have `+D pi` and `-chi pi/(nu - chi) = -pi/7`. They do not
+  match: re-derive the kaon residuals, or find what the rule misses for a moving antiquark.
 - **Composite instances.** In place: the nucleon (`NucleonInterface`), `π⁺` and `K⁺`
   (`MesonLines.pionPlus_binding_holds`, `kaonPlus_binding_holds`: full lines plus one binding line),
   `π⁰` (`pion0_binding_holds`: two lines not full, binding paid from their slack).
