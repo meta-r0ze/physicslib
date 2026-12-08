@@ -1,5 +1,4 @@
 import PMAction.GenerationOrientation
-
 /-!
 # Mass-operator structure for mixing: a generation-diagonal coupling
 

@@ -1,6 +1,5 @@
 import PMFermionConstants.Localization
 import PMElementaryParticles.ColourConfinement
-
 /-!
 # Colour's regulation fills its held cone
 

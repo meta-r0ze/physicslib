@@ -1,6 +1,5 @@
 import PMFermionConstants.TierTwoGap
 import PMFermionConstants.BoundaryClosures
-
 /-!
 # Canonical partition-coefficient references (no new mass values)
 

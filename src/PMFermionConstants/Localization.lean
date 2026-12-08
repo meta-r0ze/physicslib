@@ -1,5 +1,4 @@
 import PMFermionConstants.NestedAccounting
-
 /-!
 # Where an already-admitted deviation is regulated
 
@@ -123,9 +122,6 @@ def LocalizationByBoundary {C : Type*} (shape : Shape) (boundary : Option Closed
  (support : C → Tier) (reg : C → Tier → Finset Event) : Prop :=
  ∀ c n,reg c n=geometricRegion shape boundary support c n
 
-theorem geometric_localization {C : Type*} (shape : Shape) (boundary : Option ClosedSurface) (support : C → Tier) :
- LocalizationByBoundary shape boundary support (geometricRegion shape boundary support) := fun _ _ => rfl
-
 /-- **Localization with an owned boundary is forced.** Three readings, each already in the registry:
 a coordinate not yet admitted is not regulated (`hpre`); once admitted, its region is a held cone
 that holds its support dimension (`hrule`: held regions are the cones, `SupportRule`); and it is no
@@ -167,17 +163,6 @@ theorem delocalized_of_unconfined {C : Type*} (shape : Shape) (support : C → T
  · simp only [geometricRegion, hs, ↓reduceIte]
    exact hpre c n hs
 
-
-theorem region_is_held {C : Type*} {shape : Shape} {boundary : Option ClosedSurface}
- {support : C → Tier} {reg : C → Tier → Finset Event}
- (h : LocalizationByBoundary shape boundary support reg) (c : C) (n : Tier) : reg c n⊆held shape n := by
- rw [h c n]
- by_cases hs : support c≤n
- · cases hb : boundary.isSome
-   · simp [geometricRegion,hs,hb]
-   · simpa [geometricRegion,hs,hb] using held_monotone shape hs
- · simp [geometricRegion,hs]
-
 theorem localized_card {C : Type*} {shape : Shape} {boundary : Option ClosedSurface}
  {support : C → Tier} {reg : C → Tier → Finset Event}
  (h : LocalizationByBoundary shape boundary support reg) (hb : boundary.isSome=true) (c : C) (n : Tier) :
@@ -194,21 +179,6 @@ theorem delocalized_card {C : Type*} {shape : Shape} {support : C → Tier}
  rw [h c n]
  have hs : support c≤n := by rw [hzero c]; exact Fin.zero_le _
  simpa [geometricRegion,hs] using held_card shape n
-
-theorem held_nonempty (shape : Shape) (n : Tier) : (held shape n).Nonempty := by
- have hs := held_monotone shape (Fin.zero_le n)
- exact ⟨origin,hs (by simp [held,heldAt])⟩
-
-theorem region_nonempty_iff {C : Type*} {shape : Shape} {boundary : Option ClosedSurface}
- {support : C → Tier} {reg : C → Tier → Finset Event}
- (h : LocalizationByBoundary shape boundary support reg) (c : C) (n : Tier) :
- (reg c n).Nonempty ↔ support c≤n := by
- rw [h c n]
- by_cases hs : support c≤n
- · cases hb : boundary.isSome
-   · simpa [geometricRegion,hs,hb] using held_nonempty shape n
-   · simpa [geometricRegion,hs,hb] using held_nonempty shape (support c)
- · simp [geometricRegion,hs]
 
 def leptonSupport (c : Coordinate) : Tier :=
  ⟨geometricDimension (kind c),by cases kind c <;> decide +kernel⟩

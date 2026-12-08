@@ -1,67 +1,23 @@
 import PMFermionConstants.LocalizationFloor
-
 /-!
 # Corrections I: retention is a weight, not a zero-reserve cutoff
 
-NaturalRefresh names the natural-unit phase law: unitMass * refreshTime = 1
-radian. Together with OccupancyCost's event convention it fixes the duration
-as 1/unitMass; the convention alone supplies no clock in seconds.
-RefreshRetention names exponential survival over that duration, with Gamma
-already expressed in event units. It is a rate-law identification, not a
-consequence of a ledger count.
-
-ReserveMarginIdentification is the existing retained correction allocation.
-Under nonnegative correction cost and interface admissibility, exponentially
-small retention bounds the mass deficit. Finite widths never give w=0, so
-zero_retention_saturation is not applied to a finite width. No width law is
-assumed here: the E8 width at the budget level is open (TODO, t row).
+`RefreshRetention`: exponential survival over one refresh, with the width in event units.
+`approximate_saturation`: under `ReserveMarginIdentification` and interface admissibility, small
+retention bounds the mass deficit `B - M`. Finite widths never give `w = 0`. No width law is assumed
+here: the t row's budget-level correction is open (FC TODO, t row).
 -/
 noncomputable section
 namespace PMFermionConstants.Corrections
 open PMElementaryParticles
 open PMSubstrate PMSubstrate.E8Values SectorCurrency PersistenceMechanics
 
-/-- [Named natural-unit phase identification] Unit mass accumulates one
-radian over this refresh. No physical duration is derived from lattice data. -/
-def NaturalRefresh (unitMass duration : ℝ) : Prop := unitMass*duration=1
-
-theorem refresh_duration {unitMass duration : ℝ} (hu : 0<unitMass)
- (h : NaturalRefresh unitMass duration) : duration=1/unitMass := by
- apply (eq_div_iff hu.ne').2
- simpa [NaturalRefresh,mul_comm] using h
-
-theorem refresh_unit_phase {u t : ℝ} (h : NaturalRefresh u t) :
- OccupancyCost.massEvents (u*t/(Delta:ℝ))=OccupancyCost.cost {events := 1} := by
- rw [OccupancyCost.massEvents_eq,OccupancyCost.cost_oneEvent]
- change u*t=1 at h
- rw [h,Delta_eq]
- norm_num
-
 /-- [Named survival rate law] Width Gamma is in event units, so physical
 width Gamma*unitMass times refresh duration is Gamma. -/
 def RefreshRetention (w Gamma : ℝ) : Prop := w=Real.exp (-Gamma)
 
-theorem natural_survival {u t Gamma : ℝ} (h : NaturalRefresh u t) :
- Rates.survive (Gamma*u) t=Real.exp (-Gamma) := by
- rw [Rates.survive_eq]
- change u*t=1 at h
- congr 1
- calc
-  -(Gamma*u)*t= -Gamma*(u*t) := by ring
-  _ = -Gamma := by rw [h,mul_one]
-
-theorem retention_bounds {w Gamma : ℝ} (h : RefreshRetention w Gamma) (hG : 0≤Gamma) :
- 0<w ∧ w≤1 := by
- rw [h]
- exact ⟨Real.exp_pos _,Real.exp_le_one_iff.2 (by linarith)⟩
-
 theorem retention_upper {w Gamma c : ℝ} (h : RefreshRetention w Gamma) (hc : c≤Gamma) :
  w≤Real.exp (-c) := by
- rw [h]
- exact Real.exp_le_exp.2 (by linarith)
-
-theorem weak_only_retention {w Gamma eps : ℝ} (h : RefreshRetention w Gamma) (hg : Gamma≤eps) :
- Real.exp (-eps)≤w := by
  rw [h]
  exact Real.exp_le_exp.2 (by linarith)
 

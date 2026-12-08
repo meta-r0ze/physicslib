@@ -1,7 +1,6 @@
 import PMFermionConstants.RowTemplate
 import Mathlib.Analysis.Real.Pi.Bounds
 import PMSubstrate.Descartes
-
 /-!
 # The light pair holds its composite's boundary covering
 

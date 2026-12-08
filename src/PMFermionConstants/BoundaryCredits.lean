@@ -1,21 +1,14 @@
-import PMFermionConstants.CorrectionsIILedger
+import PMFermionConstants.CorrectionsIIMargin
 import PersistenceMechanics.ReversibleEncoding
-
 /-!
-# Shared boundary-reference coordinates, not Euler-support labels
+# Subsystem C: the boundary reference credit
 
-configDim=(D-q)+2 is a numerical split. Interpreting the two extra wire
-coordinates as owned boundary reference data is NAMED; no two actual points
-of a sphere or canonical wire-to-surface chart follows from that equation.
-BoundaryReferenceShared supplies the reference-coordinate attachment, its
-unit event price and vacuum parent ownership. The references are a subset
-of dimension-one configuration coordinates, distinct from dimension-two
-Euler/boundary labels. Thus their sharing can start at tier one.
-
-The argument counts TWO reference coordinates. It is dimension-like, constant
-two for any surface with that admitted chart, not an Euler valuation for all
-surfaces. Equality with chi uses the spherical BoundaryPostulate. A torus
-separates these readings. The Map scalar alone supplies no reference identity.
+The configuration chart has five wires: three position wires and two boundary wires
+(`configuration_split`, `coordinate_split_counts`). The two boundary references are held by the
+vacuum parent (`BoundaryReferenceShared`), so a record that restores them is credited `chi`
+(`shared_credit`, `parent_price`, `credit_is_parent_metadata`). The credit does not depend on which
+coordinates carry the references (`credit_independent_of_chart`). A colour record restores no
+boundary reference (`colour_requires_nothing`). `mapEntry`, `fillMap`: the credit as a C Map entry.
 -/
 noncomputable section
 namespace PMFermionConstants.BoundaryCredits
@@ -51,15 +44,6 @@ structure BoundaryReferenceShared (owned : Bool) (attach : Reference → Coordin
 /-- Finite chart witness only; no physical pair of boundary data is chosen. -/
 def attachment (i : Reference) : Coordinate :=
  .inr (.inr (.inl ⟨3+i.val,by have hi := i.isLt; omega⟩))
-
-theorem attachment_valid : Function.Injective attachment ∧ ∀ i,attachment i∈configurations := by
- decide +kernel
-
-theorem sharing_contract_consistent (owned : Bool) :
- ∃ attach required parent,BoundaryReferenceShared owned attach required parent := by
- refine ⟨attachment,(fun n => if owned=true then
-   univ.filter (fun i => attachment i∈restored n) else ∅),univ,?_⟩
- exact ⟨attachment_valid.1,attachment_valid.2,rfl,fun _ => rfl⟩
 
 def referenceCost : SectorMap.ReferenceCost Reference := Localization.unitEventCost
 
@@ -119,9 +103,9 @@ theorem credit_is_parent_metadata {attach : Reference → Coordinate} {required 
  rw [(shared_requirements h).2 n hn, h.parent_all, inter_self]
 
 /-- **The credit does not depend on which configuration coordinates carry the
-references.** Any two admitted attachments give the same credit at every tier, so the
-open choice of boundary chart (`SubsystemAudit.sharing_does_not_select_boundary_chart`)
-does not reach the coefficient. -/
+references.** Any two admitted attachments give the same credit at every tier, so which
+configuration coordinates carry the two references (the boundary chart) does not reach the
+coefficient. -/
 theorem credit_independent_of_chart {attach attach' : Reference → Coordinate}
  {required required' : ℕ → Finset Reference} {parent parent' : Finset Reference}
  (h : BoundaryReferenceShared true attach required parent)
@@ -130,12 +114,6 @@ theorem credit_independent_of_chart {attach attach' : Reference → Coordinate}
  rcases Nat.eq_zero_or_pos n with rfl | hn
  · rw [(shared_credit h).1,(shared_credit h').1]
  · rw [(shared_credit h).2 n hn,(shared_credit h').2 n hn]
-
-theorem colour_credit {attach : Reference → Coordinate} {required : ℕ → Finset Reference}
- {parent : Finset Reference} (h : BoundaryReferenceShared false attach required parent) (n : ℕ) :
- credit (required n) parent=0 := by
- rw [h.requirement]
- simp [credit,referenceCost,Localization.unitEventCost]
 
 /-- **Which records hold their interaction direction.** An owned boundary requires its two
 references on configuration coordinates from tier one on (`shared_requirements`): the record
@@ -149,35 +127,6 @@ theorem colour_requires_nothing {attach : Reference → Coordinate} {required : 
  required n=∅ := by
  rw [h.requirement]
  simp
-
-theorem credit_bound {owned : Bool} {attach : Reference → Coordinate}
- {required : ℕ → Finset Reference} {parent : Finset Reference}
- (h : BoundaryReferenceShared owned attach required parent) (n : ℕ) :
- 0≤ credit (required n) parent ∧ credit (required n) parent≤ mapTerm baseline := by
- refine ⟨referenceCost.nonneg _,?_⟩
- calc
-  credit (required n) parent≤ referenceCost.value parent := referenceCost.mono (inter_subset_right (s₁ := required n) (s₂ := parent))
-  _ = mapTerm baseline := by rw [h.parent_all,parent_price]
-
-theorem active_credit_exhausts_parent {attach : Reference → Coordinate} {required : ℕ → Finset Reference}
- {parent : Finset Reference} (h : BoundaryReferenceShared true attach required parent) {n : ℕ} (hn : 1≤ n) :
- credit (required n) parent=referenceCost.value parent ∧ referenceCost.value parent=mapTerm baseline := by
- have hp : referenceCost.value parent=mapTerm baseline := by rw [h.parent_all,parent_price]
- refine ⟨?_,hp⟩
- rw [hp,(shared_credit h).2 n hn]
- norm_num [mapTerm,baseline]
-
-theorem one_reference_shared_once (N : ℕ) (hN : 0<N) (r : Reference) :
- referenceCost.value ((univ : Finset (Fin N)).biUnion fun _ => {r})=referenceCost.value {r} :=
- SectorMap.shared_once N hN referenceCost r
-
-theorem two_references_shared_once (N : ℕ) (hN : 0<N) :
- (∑ r : Reference,referenceCost.value ((univ : Finset (Fin N)).biUnion fun _ => {r}))=2 := by
- simp_rw [one_reference_shared_once N hN]
- norm_num [referenceCost,Localization.unitEventCost]
-
-theorem dimension_not_euler_for_all_surfaces :
- (2:ℤ)≠PMSubstrate.ImpedanceTerms.ClosedSurface.euler (.orientable 1) := by decide +kernel
 
 def mapEntry (required parent : Finset Reference) : SourcedEntry :=
  ⟨.native ⟨0⟩,.native ⟨credit required parent⟩,le_rfl,referenceCost.nonneg _⟩

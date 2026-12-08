@@ -5,7 +5,6 @@ import PMConstants.CertifiedConstants
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Real.Pi.Bounds
-
 /-!
 # Leptonic screening of the electric read, from the lepton rows
 

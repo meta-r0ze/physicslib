@@ -1,6 +1,5 @@
 import PMFermionConstants.RegulationForcing
 import PMElementaryParticles.ChannelPlacement
-
 /-!
 # Termination, retained records, colour counts and the A slot
 
@@ -26,68 +25,8 @@ open PMElementaryParticles
 open Finset PMSubstrate PMSubstrate.E8Values SupportDimension
 open SectorCurrency PMConstants.RegulatoryLabels
 
-theorem coordinate_inventory : Fintype.card Label=nu+sigma+chi ∧
- Fintype.card Coordinate=1+Fintype.card Label := by
- constructor
- · simpa only [nu_eq,sigma_eq,chi_eq] using label_count.1
- · simp only [Coordinate,Fintype.card_sum,Fintype.card_unit]
-
-/-- An explicit canonical model exists; the forcing theorem is nonvacuous. -/
-theorem earliest_persists : TierPersistence channels earliest (eligible geometricDimension id) := by
- intro n
- apply (restores_iff_coverage _ _).2
- intro c hc
- have hn : geometricDimension (kind c)≤n := by simpa [eligible] using hc
- by_cases hp : c∈channels
- · exact mem_union_left _ (mem_union_left _ hp)
- · have he : c∈earliest (geometricDimension (kind c)) := by
-     rw [←dimension_layer]
-     simp [hp]
-   by_cases heq : geometricDimension (kind c)=n
-   · rw [heq] at he
-     exact mem_union_right _ he
-   · have hlt : geometricDimension (kind c)<n := by omega
-     exact mem_union_left _ (mem_union_right _ (mem_biUnion.2 ⟨_,mem_range.2 hlt,he⟩))
-
-theorem full_admission : SupportedDisplaceable geometricDimension id (eligible geometricDimension id) :=
- fun _ => subset_rfl
-
 /-- Retain every eligible non-parent coordinate, including already paid ones. -/
 def retained : Increment := fun n => eligible geometricDimension id n\channels
-
-theorem retained_support : SupportRule geometricDimension id testSurface retained := by
- intro n c hc
- have hm := (mem_sdiff.1 hc).1
- have hdim : geometricDimension (kind c)≤n := by simpa [eligible] using hm
- refine ⟨hdim,?_⟩
- intro hb
- have hn : 2≤n := by simpa [hb,geometricDimension] using hdim
- simp [testSurface,hn]
-
-theorem retained_persists : TierPersistence channels retained (eligible geometricDimension id) := by
- intro n
- apply (restores_iff_coverage _ _).2
- intro c hc
- by_cases hp : c∈channels
- · exact mem_union_left _ (mem_union_left _ hp)
- · exact mem_union_right _ (mem_sdiff.2 ⟨hc,hp⟩)
-
-theorem raw_equality_not_forced :
- SupportRule geometricDimension id testSurface retained ∧
- SupportedDisplaceable geometricDimension id (eligible geometricDimension id) ∧
- TierPersistence channels retained (eligible geometricDimension id) ∧ retained≠earliest := by
- refine ⟨retained_support,full_admission,retained_persists,?_⟩
- intro he
- have hm : Sum.inl ()∈retained 1 := by decide +kernel
- have hn : Sum.inl ()∉earliest 1 := by decide +kernel
- rw [he] at hm
- exact hn hm
-
-/-- [Named Economy pricing premise] An empty set of new executed events is
-not priced. Coordinate admission is one specialization; periodic regulation
-uses coordinate-site instances, not merely newly introduced names. -/
-def EconomyUnpricedEmpty {Event : Type*} (newEvents : ℕ → Finset Event) (price : ℕ → ℝ) : Prop :=
- ∀ n,newEvents n=∅ → price n=0
 
 section Forced
 variable {dim : Invariant → ℕ} {held : ℕ → ℕ}
@@ -96,45 +35,7 @@ variable {dim : Invariant → ℕ} {held : ℕ → ℕ}
  (ha : SupportedDisplaceable dim held admitted) (hp : TierPersistence channels increment admitted)
 include ht hd hs ha hp
 
-theorem regulation_terminated {n : ℕ} (hn : 3≤n) : fresh channels increment n=∅ := by
- rw [fresh_eq_earliest ht hd hs ha hp]
- simp [earliest,show n≠0 by omega,show n≠1 by omega,show n≠2 by omega]
-
-theorem all_nonparent_in_history {n : ℕ} (hn : 3≤n) {c : Coordinate} (hc : c∉channels) :
- c∈history increment n := by
- have hb : geometricDimension (kind c)≤2 := by cases kind c <;> norm_num [geometricDimension]
- have he : c∈fresh channels increment (geometricDimension (kind c)) := by
-   rw [fresh_eq_earliest ht hd hs ha hp,←dimension_layer]
-   simp [hc]
- exact mem_biUnion.2 ⟨_,mem_range.2 (by omega),(mem_sdiff.1 he).1⟩
-
-/-- No later coordinate-ADMISSION charge. This does not rule out new
-regulation events on already-known coordinates or an enlarged held region. -/
-theorem no_paid_late_coordinate_admission {price : ℕ → ℝ}
- (he : EconomyUnpricedEmpty (fun n => fresh channels increment n) price)
- {n : ℕ} (hn : 3≤n) : price n=0 := he n (regulation_terminated ht hd hs ha hp hn)
 end Forced
-
-/-- Within LeadingSlots' explicit TWO-BRANCH model a positive leading charge
-with zero held bill must use its saturated branch. This is not a proof that
-all physical sectors are exhausted by that model or that zero reserve holds. -/
-theorem within_model_only_saturation (placement : LeadingSlots.CapacityPlacement)
- (a : SourcedEntry) (B : ℝ) (hB : 0≤B) (other : Subsystem → Pillar → SourcedEntry)
- (hz : a.events.net=0)
- (hpaid : 0<(LeadingSlots.fillLeading placement a B hB other .A .capacity).events.net+
-   (LeadingSlots.fillLeading placement a B hB other .C .capacity).events.net) :
- placement=.saturatedInterface ∧
- LeadingSlots.BudgetLevel
-  ((LeadingSlots.fillLeading placement a B hB other .A .capacity).events.net+
-   (LeadingSlots.fillLeading placement a B hB other .C .capacity).events.net) B := by
- cases placement
- · have hv := (LeadingSlots.filled_leading_values a B hB other).1
-   have hx := congrArg (fun p : ℝ × ℝ => p.1+p.2) hv
-   simp only [hz,add_zero] at hx
-   linarith
- · refine ⟨rfl,?_⟩
-   have hv := (LeadingSlots.filled_leading_values a B hB other).2
-   simpa [LeadingSlots.BudgetLevel] using congrArg (fun p : ℝ × ℝ => p.1+p.2) hv
 
 /-- A record reading that treats the three colours alike, for each sign and wall. -/
 def ColourSymmetricReading (read : PMConstants.PacketGaugeActions.Channels → ZMod 43) : Prop :=
@@ -228,35 +129,5 @@ theorem colour_total_count (regulated : ℕ → Finset (Fin D))
  (h : ∀ n,(univ : Finset (Fin D))⊆regulated n) (n : ℕ) : (regulated n).card=D := by
  have he : regulated n=univ := eq_univ_of_forall (fun x => h n (mem_univ x))
  rw [he,card_univ,Fintype.card_fin]
-
-theorem unanchored_colour_count {parent regulated : Finset (Fin D)}
- (hp : UnanchoredColourFrame parent) (hc : (univ : Finset (Fin D))⊆parent∪regulated) : regulated.card=D := by
- change parent=∅ at hp
- have hr : (univ : Finset (Fin D))⊆regulated := by rw [hp,empty_union] at hc; exact hc
- have he : regulated=univ := eq_univ_of_forall (fun x => hr (mem_univ x))
- rw [he,card_univ,Fintype.card_fin]
-
-/-- If all D identities are regulated at zero, later NESTED fresh sets are
-empty. Constant per-tier D requires a different ownership/reset/identity law. -/
-theorem colour_fresh_not_constant (record : ℕ → Finset (Fin D)) (h0 : record 0=univ) :
- (record 0\(range 0).biUnion record).card=D ∧
- ∀ n,0<n → (record n\(range n).biUnion record).card=0 := by
- constructor
- · simp only [range_zero,biUnion_empty,sdiff_empty,h0,card_univ,Fintype.card_fin]
- · intro n hn
-   apply card_eq_zero.2
-   apply sdiff_eq_empty_iff_subset.2
-   intro c hc
-   exact mem_biUnion.2 ⟨0,mem_range.2 hn,by rw [h0]; exact mem_univ c⟩
-
-theorem colour_constant_fresh_impossible (record : ℕ → Finset (Fin D)) (h0 : record 0=univ) :
- ¬∀ n,(record n\(range n).biUnion record).card=D := by
- intro h
- have hz := (colour_fresh_not_constant record h0).2 1 (by norm_num)
- have he := h 1
- rw [hz] at he
- norm_num [D_eq] at he
-
-theorem grid_consistency : RM=D*Delta := by norm_num [RM_eq,D_eq,Delta_eq]
 
 end PMFermionConstants.RegulationForcing

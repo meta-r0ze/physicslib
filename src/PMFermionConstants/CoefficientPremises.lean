@@ -1,5 +1,4 @@
 import PMFermionConstants.Coefficients
-
 /-!
 # Premise classes behind the partition coefficients
 

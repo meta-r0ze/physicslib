@@ -1,7 +1,6 @@
 import PMKAutomaton.TypedModes
 import PMAction.NativeDetuning
 import PMAction.OtherWallFlipEvent
-
 /-!
 # Shared flip: the typed placement does not force a shared rate
 
@@ -145,7 +144,6 @@ theorem not_type_blind (a : ℝ) (ha : 0<a) :
  apply unequal_rates a ha
  exact_mod_cast hn.trans he.symm
 
-
 /-- The rate difference can be arbitrarily small. A small-rate or principal-
 phase bound cannot force equality of rates from the tensor placement alone. -/
 theorem arbitrarily_small_counter (ε : ℝ) (hε : 0<ε) :
@@ -201,7 +199,6 @@ theorem coherent_evolution_unitary (a t : ℝ) (c : Fin 3) :
  · change NormedSpace.exp _*(NormedSpace.exp _)ᴴ=1
    rw [he,← Matrix.exp_add_of_commute _ _ (Commute.refl ((-Complex.I*(t:ℂ)) • flip a c)).neg_right]
    simp
-
 
 /-- The controlled coefficient is confined to the other wall. Even the
 reference-wall stationarity condition does not force the rates to be shared. -/

@@ -4,7 +4,6 @@ import PMAction.Execution.CompositeExecution
 import PMConstants.LinkGapLaw
 import PMSubstrate.ClockScale
 import Mathlib.Analysis.Real.Pi.Bounds
-
 /-!
 # Rows to records: line counts, and the electron's record
 

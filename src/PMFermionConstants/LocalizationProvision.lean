@@ -1,13 +1,13 @@
 import PMFermionConstants.Localization
-
 /-!
-# Regulation provision counts coordinate-event pairs
+# Held provisions by tier
 
-One service per regulated coordinate and site, at the canonical unit event
-price, is the named pricing reading. A single primitive jointly restoring
-several coordinates would need its own sharing/coordination contract.
-The full regulation provision is not the fresh-coordinate admission bill.
-Parent-funded credits are separate baseline-relative accounts, unselected.
+`provision`, `isolated_provisions`: an isolated charged lepton holds `1`, `1 + sigma Delta`,
+`1 + sigma Delta + chi Delta^2` at tiers 0, 1, 2 (`RowTemplate.leptonProvision`). `colour_provision`,
+`colour_row`: a colour record holds `D Delta^n` (its whole cone; `ColourLocalization`).
+`leptonLegs`, `leg_probes`, `colour_leg_probe`: the legs that probe each coordinate.
+`carried_suppression`: with an owned boundary, the carried subsystem's Governor suppresses
+self-aliasing at `sigma` per line event per boundary coordinate.
 -/
 noncomputable section
 namespace PMFermionConstants.Localization
@@ -16,22 +16,8 @@ open Finset PMSubstrate PMSubstrate.E8Values
 open PersistencePremises.CausalCones PMSubstrate.ImpedanceTerms
 open SupportDimension SectorCurrency
 
-/-- Explicit execution identities: coordinate x regulated held event. -/
-def regulationEvents {C : Type*} [DecidableEq C] (coordinates : Finset C)
- (reg : C → Tier → Finset Event) (n : Tier) : Finset (Σ _ : C, Event) :=
- coordinates.sigma fun c => reg c n
-
 def provision {C : Type*} [DecidableEq C] (coordinates : Finset C)
  (reg : C → Tier → Finset Event) (n : Tier) : ℕ := ∑ c∈coordinates,(reg c n).card
-
-theorem regulation_event_card {C : Type*} [DecidableEq C] (coordinates : Finset C)
- (reg : C → Tier → Finset Event) (n : Tier) :
- (regulationEvents coordinates reg n).card=provision coordinates reg n := card_sigma _ _
-
-theorem regulation_currency {C : Type*} [DecidableEq C] (coordinates : Finset C)
- (reg : C → Tier → Finset Event) (n : Tier) :
- (provision coordinates reg n:ℝ)*OccupancyCost.cost {events := 1}=(provision coordinates reg n:ℝ) := by
- rw [OccupancyCost.cost_oneEvent,mul_one]
 
 def leptonCoordinates : Finset Coordinate := univ\channels
 
@@ -67,31 +53,6 @@ theorem colour_row {shape : Shape} {reg : Fin D → Tier → Finset Event}
    (cone_counts shape).1,(cone_counts shape).2.1,(cone_counts shape).2.2,mul_one]
  exact ⟨rfl,rfl,rfl⟩
 
-/-- The colour reference is STILL stored in one named cell. Localization is
-another field: no premise identifies its entire regulation domain with storage. -/
-theorem single_site_storage_compatible {C : Type*} (shape : Shape)
- (boundary : Option ClosedSurface) (support : C → Tier)
- (cell : PMConstants.General.ReferenceCapacity.Grid) :
- ∃ stored : PMConstants.General.ReferenceCapacity.Grid → RecordEncoding.Axes,
- ∃ reg : C → Tier → Finset Event,
- ColourRecord.ReferenceCellIdentification cell stored ∧
- ({cell} : Finset PMConstants.General.ReferenceCapacity.Grid).card=1 ∧
- LocalizationByBoundary shape boundary support reg := by
- exact ⟨fun _ => RecordEncoding.colourSymmetric,geometricRegion shape boundary support,rfl,
-   card_singleton _,geometric_localization shape boundary support⟩
-
-/-- Actual nonempty regulation regions, independent of their site counts. -/
-def regulatedCoordinates {C : Type*} [DecidableEq C] (coordinates : Finset C)
- (reg : C → Tier → Finset Event) (n : Tier) : Finset C :=
- coordinates.filter fun c => (reg c n).Nonempty
-
-theorem regulated_coordinates {C : Type*} [DecidableEq C] {shape : Shape} {boundary : Option ClosedSurface}
- {support : C → Tier} {reg : C → Tier → Finset Event}
- (h : LocalizationByBoundary shape boundary support reg) (coordinates : Finset C) (n : Tier) :
- regulatedCoordinates coordinates reg n=coordinates.filter (fun c => support c≤n) := by
- ext c
- simp only [regulatedCoordinates,mem_filter,region_nonempty_iff h]
-
 def leptonLegs (n : Tier) : ℕ :=
  (leptonCoordinates.filter fun c => leptonSupport c≤n).card
 
@@ -111,35 +72,6 @@ def colourLegCoordinates : Finset (Unit ⊕ Fin D) := univ.image Sum.inr
 theorem colour_leg_probe :
  (({Sum.inl ()} : Finset (Unit ⊕ Fin D))∪colourLegCoordinates).card=1+D ∧
  colourLegCoordinates.card=D := by decide +kernel
-
-/-- Quantity is an event provision only under the coordinate-site service
-and occupied-mode/phase currency admission. No second mass is defined. -/
-def regulationSlot {C : Type*} [DecidableEq C] (coordinates : Finset C)
- (reg : C → Tier → Finset Event) (n : Tier) : SourcedEntry :=
- ⟨.native ⟨provision coordinates reg n⟩,.native ⟨0⟩,by simp only [EventSource.events]; positivity,le_rfl⟩
-
-theorem slot_value {C : Type*} [DecidableEq C] (coordinates : Finset C)
- (reg : C → Tier → Finset Event) (n : Tier) :
- (regulationSlot coordinates reg n).events.net=(provision coordinates reg n:ℝ) := by
- simp [regulationSlot,SourcedEntry.events,Entry.net,EventSource.events]
-
-/-- Replace ONLY A Capacity. The other seventeen entries remain supplied;
-the coupling readout is not automatically a second expenditure. -/
-def fillA {C : Type*} [DecidableEq C] (coordinates : Finset C)
- (reg : C → Tier → Finset Event) (n : Tier)
- (other : Subsystem → Pillar → SourcedEntry) : Subsystem → Pillar → SourcedEntry :=
- fun subsystem pillar => if subsystem=.A ∧ pillar=.capacity then regulationSlot coordinates reg n else other subsystem pillar
-
-theorem localized_A_value {C : Type*} [DecidableEq C] (coordinates : Finset C)
- (reg : C → Tier → Finset Event) (n : Tier)
- (other : Subsystem → Pillar → SourcedEntry) :
- (fillA coordinates reg n other .A .capacity).events.net=(provision coordinates reg n:ℝ) := by
- simpa [fillA] using slot_value coordinates reg n
-
-theorem other_slots_supplied {C : Type*} [DecidableEq C] (coordinates : Finset C)
- (reg : C → Tier → Finset Event) (n : Tier) (other : Subsystem → Pillar → SourcedEntry)
- (s : Subsystem) (p : Pillar) (h : ¬(s=.A ∧ p=.capacity)) :
- fillA coordinates reg n other s p=other s p := by simp [fillA,h]
 
 /-- **Governor of the carried subsystem: what it suppresses.** With an owned boundary, each
 boundary coordinate holds the area and each configuration coordinate the line inside it

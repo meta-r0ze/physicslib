@@ -1,6 +1,5 @@
 import PMFermionConstants.SupportDimension
 import PMElementaryParticles.Catalogue
-
 /-!
 # Regulation forces fresh support at its first eligible tier
 
@@ -19,10 +18,7 @@ definitions (`CoefficientPremises`).
 
 Scope. The forcing is stated on the full coordinate set. Its tier-2 layer chi is
 the defect boundary, which `BoundaryInterface` assigns to Subsystem C, so A's
-rows read only tiers 0 and 1 from here (`lepton_row`; tier 2: `TierTwoGap`).
-`delayed_fails_persistence` and `lateBoundary_fails_persistence` show that
-TierPersistence excludes the delayed counter-increments that SupportRule alone
-admits (`SupportDimension.examples_obey_support`). The generation count is an
+rows read only tiers 0 and 1 from here (`lepton_row`; tier 2: `TierTwoGap`). The generation count is an
 upstream input (KA `GenerationClock`).
 -/
 noncomputable section
@@ -92,14 +88,6 @@ def covered (parent : Finset Coordinate) (increment : Increment) (n : ℕ) : Fin
  displacement; parent/history maintenance is already available to that tier. -/
 def TierPersistence (parent : Finset Coordinate) (increment admitted : Increment) : Prop :=
  ∀ n,Restores (covered parent increment n) (admitted n)
-
-theorem missing_tier_witness {parent : Finset Coordinate} {increment admitted : Increment}
- (n : ℕ) (x : Label) (ha : Sum.inr x∈admitted n) (hm : Sum.inr x∉covered parent increment n) :
- deviation (regulate (labelRegulation (covered parent increment n)) (fun y => if y=x then 1 else 0)) (hopThrough x)=1 ∧
- ¬TierPersistence parent increment admitted := by
- refine ⟨missing_label_fails _ _ (by simpa [labelRegulation] using hm),?_⟩
- intro h
- exact hm ((restores_iff_coverage _ _).1 (h n) ha)
 
 /-- Exact fresh-set forcing. History is the existing nested union; repeated
 old coordinates do not constitute new regulation or a second payment. -/
@@ -187,15 +175,5 @@ theorem lepton_row {dim : Invariant → ℕ} {held : ℕ → ℕ}
    intro n; rw [k,fresh_eq_earliest ht hd hs ha hp]
  simp only [he]
  decide +kernel
-
-theorem delayed_fails_persistence : ¬TierPersistence channels delayed (eligible geometricDimension id) := by
- apply (missing_tier_witness 1 (Sum.inr (Sum.inl (0 : Fin 5))) ?_ ?_).2
- · decide +kernel
- · decide +kernel
-
-theorem lateBoundary_fails_persistence : ¬TierPersistence channels lateBoundary (eligible geometricDimension id) := by
- apply (missing_tier_witness 2 (Sum.inr (Sum.inr (0 : Fin 2))) ?_ ?_).2
- · decide +kernel
- · decide +kernel
 
 end PMFermionConstants.RegulationForcing

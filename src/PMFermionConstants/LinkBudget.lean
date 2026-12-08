@@ -1,6 +1,5 @@
 import PMConstants.GaugeSpectrum
 import PMConstants.JointConstants
-
 /-!
 # The link budget in event units
 

@@ -1,6 +1,5 @@
 import PMFermionConstants.Coefficients
 import PMFermionConstants.MassHop
-
 /-!
 # One template for every fermion row
 

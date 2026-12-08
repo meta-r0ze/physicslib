@@ -143,7 +143,7 @@ Leptonic screening (`LeptonScreening`): the W and Z read the electric coupling a
 | Wrong pillar | tau's line term was sought in Toll, which only adds | Moved to the carried subsystem's Governor (`Localization.carried_suppression`) |
 | Double count | Unit billed for isolated rows only; Margin added on top of the electron floor | `UnitSubsumption` |
 
-The meanings of 2 (`SubsystemAudit`): dim S^2 (reference credit), chi(S^2)
+The meanings of 2: dim S^2 (reference credit), chi(S^2)
 (holonomy), two orientations (Toll boundary legs; the two carried copies of the
 tau area), chi(S^0) (tier-2 slice ends, a retired A-side candidate).
 
@@ -156,7 +156,19 @@ second numeric export API. The existing named premises and derivation limits
 move with their modules; this split does not close any open mechanism.
 
 Working notes stay in
-Lean docstrings; retired code stays in git history.
+Lean docstrings; retired code stays in git history. The A/B/C assembly layer's unused results
+(audits, typed candidates, no-go examples; about 500 declarations and five modules) were deleted on
+2026-12-07; what remains is cited by `RowTemplate`, `Coefficients`, `CoefficientPremises`, this
+OVERVIEW or another library.
+
+### Closed mechanism questions
+
+| Question | Answer | Reference |
+| --- | --- | --- |
+| Which chart carries the boundary references | It does not reach any value | `BoundaryCredits.credit_independent_of_chart` |
+| Record W and R | W = one event, R = the held provision | `CoefficientPremises` (`margin`: `MarginQuantum`, `MarginRadius`) |
+| Primitive A/B/C ownership | Every coefficient has one fixed owner | `Coefficients.entry` (owner field) |
+| Colour Protocol | A moving colour record carries its covering in its line (s, c, b book none); a colour pair at rest books it | FC TODO, u and d rows (`CoveringAtRest`) |
 
 ## Tried and retired
 

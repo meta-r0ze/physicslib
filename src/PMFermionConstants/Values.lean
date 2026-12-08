@@ -1,5 +1,4 @@
 import PMFermionConstants.RowTemplate
-
 /-! Public Tier Ladder exports: the canonical rows and their certified enclosures
 (`RowTemplate`). `tools/e8p` reads only these. -/
 

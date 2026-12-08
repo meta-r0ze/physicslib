@@ -7,7 +7,6 @@ import PersistenceMechanics.ReversibleEncoding
 import PersistenceMechanics.ReturnCoordination
 import PersistenceMechanics.StateIdentity
 import PMElementaryParticles.Catalogue
-
 /-!
 # The mass hop: the one generation-dependent step
 

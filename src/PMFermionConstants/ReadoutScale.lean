@@ -1,6 +1,5 @@
 import PMConstants.OnShell
 import PMConstants.StableReadout
-
 /-!
 # At what scale a record's mass is read
 

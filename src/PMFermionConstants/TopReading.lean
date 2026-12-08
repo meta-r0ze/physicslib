@@ -1,6 +1,5 @@
 import PersistenceMechanics.ReadSurvival
 import PMSubstrate.ClockScale
-
 /-!
 # The top is read on its own, not through colour
 
