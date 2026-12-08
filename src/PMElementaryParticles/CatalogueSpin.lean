@@ -5,6 +5,10 @@ import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 /-!
 # A finite little-group restriction
 
+Superseded for the spin value: the continuous generators fix `j` on the records (KA
+`RecordLabels.spin_casimir`: `j = 1/2`; `GaugeModes.vector_casimir`: `j = 1`; the scalar `j = 0`).
+This module keeps the finite occurrence certificate and the rotation parities.
+
 The two perpendicular pi rotations generate Q8. Its displayed two-dimensional
 complex module is irreducible. The four-component Clifford module restricts
 to two copies of it, in the positive and negative beta subspaces. This is an

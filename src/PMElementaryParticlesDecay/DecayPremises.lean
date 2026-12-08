@@ -69,7 +69,7 @@ def premisesOf : Factor → List Premise
  | .threshold =>
    [⟨"nearest cheaper final with the same Q/B/L (Margin)", upstream,
       "PMElementaryParticlesDecay.SectorStability; CatalogueSelection.threshold_forbids_decay"⟩,
-    ⟨"all-final threshold over many-body states", model, "CatalogueSelection.ThresholdStable (EP TODO)"⟩]
+    ⟨"all-final threshold over many-body states", model, "EP CatalogueVertices.negative_threshold (record-level: a record spans its left and right channel, so CatalogueSelection.ThresholdStable on a chiral entry fails at e_L -> e_R); the electron instance is EP TODO"⟩]
  | .chargedCurrentOnly =>
    [⟨"ChargedCurrentOnly decay operator", model,
       "PMElementaryParticlesDecay.SectorStability (named; radiative_cheaper shows labels alone do not force it)"⟩]

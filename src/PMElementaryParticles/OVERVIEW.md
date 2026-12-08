@@ -74,6 +74,10 @@ module on the constructed fibre. Physical mode admission is O.
 | Q/B/L at the colour vertex (a gluon) | `colour_vertex_allowed` |
 | Q/B/L at the mass link (left to right channel, same carrier, the scalar) | `scalar_vertex_allowed` |
 | The conjugate entry is the record on the `-E` branch, same internal charge; its catalogue charge is the branch sign times it (reading) | `conjugate_record` |
+| The weak vertex acts: a charged weak generator takes each moved channel to its partner | `CatalogueVertices.weak_vertex_nonzero` |
+| The colour vertex acts: a traceless off-diagonal generator recolours a quark channel | `CatalogueVertices.colour_vertex_nonzero` |
+| Every neutral matter channel but the total singlet has a charged weak partner; `ν_R`'s only vertex is the unread mass link | `CatalogueVertices.neutral_matter_observable` |
+| A record spans its left and right channel (`sameRecord`), so stability is over finals without the parent's record; the lightest negative colour-singlet record is stable against every such final | `CatalogueVertices.negative_threshold` |
 
 ### Gauge and scalar modes (`GaugeModes`)
 

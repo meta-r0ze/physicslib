@@ -1,6 +1,7 @@
 import PMElementaryParticles.CatalogueGauge
 import PMElementaryParticles.GaugeModes
 import PMElementaryParticles.CatalogueRecords
+import PMElementaryParticles.CatalogueVertices
 import PMElementaryParticles.CatalogueSpin
 import PMElementaryParticles.CatalogueSelection
 import PMElementaryParticles.ColourConfinement

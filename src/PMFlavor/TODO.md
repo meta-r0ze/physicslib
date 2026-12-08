@@ -9,6 +9,9 @@
 
 ## Native charged-current event
 
+- Bound the glue (generation-changing) amplitudes once the native event exists (from EP:
+  `FootprintNoGo.generation_preserved_iff`); Decay needs the bound before inferring long lifetimes.
+
 - Admit the current between catalogue modes and derive its label-change operator (`FlavourCurrent.charged_in_mass_basis`, `WeakCurrentBridge.modelCurrent_eq_PL`).
 - Derive the companion update and directed firing amplitude for the in-cycle word (`InCycleEvent.selected_encode`, `companion_decodes`); the record's preparation is derived up to the carry (PMAction `RayPersistence`: one eigenspace per persisting record, PMAction TODO, Admission (a)).
 - Derive the two node-edge amplitudes and their wall dependence; path admittance alone selects no physical matrix entry (`TransferAmplitude`, `VubSeriesPath.vub_is_path`).

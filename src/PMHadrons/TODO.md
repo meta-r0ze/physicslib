@@ -26,6 +26,10 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 ## Occupancy counts
 
+- Thresholds with coloured finals: stability of the composites (the proton) over colour-singlet
+  finals, the hadronic part of EP's threshold (`CatalogueVertices.negative_threshold` covers
+  colour-singlet finals of the elementary catalogue).
+
 - Hadron ledgers are not built from elementary footprints (`MesonMasses`: not constituents minus a budget); in E8 hadrons are systems of elementary protocols; reconcile in the Hadrons sweep.
 
 - Derive the persistent pion placement that attains the χ-cell lower bound and price its neutral and charged residuals (`MesonMasses.pion0Footprint`, `pionPlusFootprint`).
