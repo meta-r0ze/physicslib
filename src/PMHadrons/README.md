@@ -35,7 +35,9 @@ comparison, not a derivation.
   lists).
 - **Composite mass = occupancy cost.** `CompositeMasses` and `MesonMasses`: a composite costs a
   whole number of substrate cells (`n·α⁻¹ + residual`), or the `Δ²`-based nucleon account. The
-  E8 value is derived; the measured mass is only the comparison. `Occupancy` formalizes the
+  values are certified; the residual terms are still assigned, and are being derived one composite at
+  a time (TODO). The nucleon's `−πD` is the light pair's boundary covering `2πχ`
+  (`NucleonBase.base_residual_pair_covering`, candidate). `Occupancy` formalizes the
   **minimum-room principle** (a persistent placement holds at least `n` cells; below `n` it
   rearranges) and derives the pion's lower bound `≥ χ` from colour neutrality. A meson holds
   `χ + σ·ℓ` cells (Map base + Protocol direction count per line-tier carrier,
@@ -58,6 +60,6 @@ comparison, not a derivation.
 ./build.sh PMHadrons
 ```
 
-`AuditDependencies` enforces the layering: `PMElementaryParticles` may not import `PMHadrons`,
-and `PMHadrons` may not import `PMHadronsDecay`, `PMAtoms` or `PMCosmology`. Permitted axioms: `propext`,
+`AuditDependencies` enforces the layering: PMHadrons is in the Composites group, so no Particles
+library may import it, and it may not import `PMHadronsDecay`, `PMAtoms` or `PMCosmology`. Permitted axioms: `propext`,
 `Classical.choice`, `Quot.sound`.
