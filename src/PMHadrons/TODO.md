@@ -20,6 +20,13 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   (FC `LightPair.conjugate_covers_cancel`), so no term, as its ledger has none. Kaons: the rule gives
   K+ no term and K0 `-pi D`; the ledgers have `+D pi` and `-chi pi/(nu - chi) = -pi/7`. They do not
   match: re-derive the kaon residuals, or find what the rule misses for a moving antiquark.
+  Pattern (2026-12-08, a hint, not evidence): the `2 pi chi`-sized terms are N `-4 pi`, K0 `0`,
+  K+ `+4 pi`, pion `0`. The rule's differences hold (K+ - K0 = `+4 pi`: u cannot close, d can), but
+  both kaons sit `+4 pi` above it. One extra term, `+2 pi chi` per strange antiquark, fits all four;
+  it has no mechanism, and it would put a part's inclusion in the composite's ledger, which the
+  nucleon does not do. Two features for four numbers: do not adopt. The meson residuals are the
+  paper's proposed ledgers (`CompositeMasses`, status `M`), so derive them from the composite first.
+  K0's `-2 pi/(nu - chi)` is a separate term.
 - **Composite instances.** In place: the nucleon (`NucleonInterface`), `π⁺` and `K⁺`
   (`MesonLines.pionPlus_binding_holds`, `kaonPlus_binding_holds`: full lines plus one binding line),
   `π⁰` (`pion0_binding_holds`: two lines not full, binding paid from their slack).
