@@ -5,17 +5,7 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
 
 ## Work order (reviewed 2026-12-08)
 
-1. **Protocol: counted events.** Turns coherent exchange into registered events. Flavor's order
-   inside one event is done from Toll's count alone (`PersistenceMechanics.RouteCount`, PMFlavor
-   `EventTransfer.counted_event_corner`: a backward change is a conjugate event, so one event has
-   only forward routes, `w = 0`). The instrument is `PersistenceMechanics.TickRegistration`: a
-   tick's events are its distinct (type, landing) steps other than the refresh, so a coherent
-   exchange that returns to the refresh registers nothing (`return_free`) and a tick's internal
-   factors with one outcome are one event (`one_outcome_one_event`). Applied to the
-   record: `PMAction.Execution.ModeRecord.mode_tick_registers_nothing` (a locked eigenmode lands on its
-   own ray each tick, `mode_lands_on_its_ray`), so `RestProtocol`'s coherent exchange is no counted
-   transition.
-2. **The cycle phase (`SubstrateSchedule`).** Item 1 settled the order inside one event; what is
+1. **The cycle phase (`SubstrateSchedule`).** The order inside one event is settled (`RouteCount`, Flavor `counted_event_corner`); what is
    left for Flavor is the phase `Φ` of the label cycle and its CP orientation. Zoom-out
    (2026-12-08): the three amplitudes are path conductances, real and positive, so `Φ` cannot come
    from them; it has to come from the carriers' own phases on the cycle (one vector change, two
@@ -26,7 +16,7 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    not a cross-sector rule. Blocked on the object `SubstrateSchedule` names as missing: one admitted
    joint execution of reference and sector on the fixed refresh. The orientation (sign) follows
    the wall the current acts on (PMFlavor `GenerationCurrent`).
-3. **Map: colour evolution.** The two readings `ColourMap` uses now have support: (b) colour is
+2. **Map: colour evolution.** The two readings `ColourMap` uses now have support: (b) colour is
    read only through a partner (`ColourMap.lone_colour_no_readout`: gauge invariance leaves no
    readout of a lone colour vector; `pair_readout_invariant`), and (a) an uncorrected colour
    orientation drifts (`PersistenceMechanics.UncorrectedWander.robust_set_is_univ`: a record robust
@@ -36,14 +26,8 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    `UncorrectedWander`'s, for an irrational step). The confinement result itself is
    EP `ColourConfinement.isolated_colour_records`. (The charged current's Map is Flavor's, not
    this pillar: `G ^ n`, PMHadrons `EventPassages`.)
-4. **Toll: per-leg price, primitive registration.** The per-leg price is `α` (a through event of
-   probability `α`, `HandoffAdmittance.handoff_from_conductance`, entering the expected count as
-   itself, `PersistenceMechanics.EventCount`). How legs combine is selected by Flavor's data: the
-   two-leg path is the series (Kron) admittance `1/(2Z + π)` (PMFlavor `readout_quark_13`, -1.1
-   sigma), not `2α` or `α²` (`SectorToll` docs). Registration is
-   `PersistenceMechanics.TickRegistration` (internal factors with one outcome are one event).
-5. **Node machine** (workload and width, receiver contract, register ownership, typed-sector decay
-   contract): last; each needs 1 to 4.
+3. **Node machine** (workload and width, receiver contract, register ownership, typed-sector decay
+   contract): last.
 
 Resolved in this review: the address intertwiner's tie (readouts 2 and 3) is the wall-name exchange
 (`GenerationIndex` docs), fixed by naming the reference background's wall (PMFlavor

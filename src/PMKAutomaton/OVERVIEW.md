@@ -23,6 +23,7 @@ module docstrings. Older round-by-round notes are in git history.
 | Light spectrum | Closed-form per-type spectrum under Economy (`LightSpectrum`) | Carrier ratio, flip law, mode map |
 | Mass and cost | Line bound pi*Delta per refresh (`LineCount`); one event currency (`MassCurrency`) | Occupied lines; next-order first-generation phase |
 | Sector pillars | Capacity and Toll mechanisms (`SectorPillarsCPG`, `SectorToll`); Protocol and Governor at rest in PMAction `RestProtocol` | Map and Margin executions; physical instance |
+| Registration | What a tick counts: distinct (type, landing) steps other than the refresh (`PersistenceMechanics.TickRegistration`); a locked mode registers nothing beyond its refresh (PMAction `ModeRecord.mode_tick_registers_nothing`); one event has only forward routes (`PersistenceMechanics.RouteCount`); per-leg price `α`, two legs combine in series (`SectorToll`, PMFlavor `readout_quark_13`) | Applying it to multi-record events (composite wholes, PMAction TODO) |
 
 ## Aligned amplitude interface
 
