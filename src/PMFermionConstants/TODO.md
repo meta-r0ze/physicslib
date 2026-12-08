@@ -22,8 +22,12 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
     not own books it as provision. The composites own the boundary (Hadrons `no_flux_admissible`,
     `ColourSinglet`), a lone colour record does not (EP `coloured_support_unbounded`). So the pair
     holds `2 pi chi` (`CorrectionsII.spherical_phase`, `GaussBonnet`): ms/mud = 27.220
-    (`s_over_mud`). No existing row changes. To prove: a record at rest cannot carry the covering in
-    a line or save it (`rest_on_time_steps`, `BoundaryHolonomyOwnsPath`).
+    (`s_over_mud`). No existing row changes. In place: the composite-level pricing
+    (`CorrectionsII.SplitPricing`, `split_merges`: merged it is `DynamicalPricing`), the two
+    spin-half covers (`LightPair.two_spin_half_covers`), the split (`pair_split`) and the nucleon's
+    `-pi D` (Hadrons `NucleonBase.base_residual_pair_covering`). Left: the instance itself, that the
+    covering records include the phase and only the owner saves it (`BoundaryHolonomyOwnsPath`), from
+    the nucleon's `CompositeExecution` (`NucleonInterface`).
   * `ClosureByDown` (the split): closing a sphere takes chi full turns; d has chi = 2 closing time
     orientations, u one, so d closes it; u keeps its cone D (`row_u`) and the closure is booked once:
     d = 2 pi chi - D, mu/md = 1/(pi - 1) = 0.4669 (`u_over_d`), ms/md = 19.965 (`s_over_d`; 19.89(48)),
