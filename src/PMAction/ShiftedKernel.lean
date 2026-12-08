@@ -84,7 +84,7 @@ theorem combinedC_eq (u v m1 m2 l2 : ℝ) (k p q : Fin 4 → ℝ) :
   simp only [Fin.sum_univ_four]
   ring
 
-lemma sq4_nonneg (w : Fin 4 → ℝ) : 0 ≤ sq4 w := Finset.sum_nonneg fun i _ => sq_nonneg _
+lemma sq4_nonneg (w : Fin 4 → ℝ) : 0 ≤ sq4 w := Finset.sum_nonneg fun _ _ => sq_nonneg _
 
 /-- **The combined gap.** Inside the ball, the substrate's combined denominator is the
 continuum's up to `(a²/12)(u|k+p|⁴ + v|k+q|⁴ + w|k|⁴)`, and the cubes differ accordingly. -/
@@ -223,6 +223,7 @@ theorem feynman_sq {C D : ℝ} (hC : 0 < C) (hD : 0 < D) :
     have := hEx.ne'
     have := hC.ne'
     convert h using 1
+    simp only [Pi.mul_apply]
     field_simp
     ring
   have hc : ContinuousOn (fun y : ℝ => 2 * y / (y * D + (1 - y) * C) ^ 3) (uIcc 0 1) :=

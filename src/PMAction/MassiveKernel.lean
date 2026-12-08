@@ -175,7 +175,8 @@ theorem shell_master {Δ M : ℝ} (hΔ : 0 < Δ) (hM : 0 ≤ M) :
   have := hΔ.ne'
   simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_add]
   unfold master
-  field_simp <;> ring
+  field_simp
+  ring
 
 /-- The error kernel's ball: `∫_{|k|<M} 2a²/(|k|² + Δ)² = 2a²π² (ln((M² + Δ)/Δ) + Δ/(M² + Δ) − 1)`. -/
 theorem shell_mass_error {a Δ M : ℝ} (hΔ : 0 < Δ) (hM : 0 ≤ M) :
