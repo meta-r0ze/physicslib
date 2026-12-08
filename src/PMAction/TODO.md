@@ -14,9 +14,10 @@ bridge item.
 
 ## Records
 
-- **Local pillar screens.** EP `ProgramWitness`, KA `SectorPillars`, Decay `SectorStability` define
-  their own pillars. With the catalogue-to-record map (FC `RowRecord`; done for the leptons), turn
-  each screen's supplied hypotheses into theorems of the entry's record, or retire the screen.
+- **EP's ring-program screen.** EP `ProgramWitness` and `EPSpine` state pillar conditions on a
+  supplied firing ring. With the catalogue-to-record map (FC `RowRecord`, done for the leptons),
+  replace them by the record's execution theorems or retire them. (KA `SectorPillars`' survival screen
+  is retired; Decay `SectorStability` is a threshold ledger, not a pillar screen.)
 
 ## Composites
 

@@ -178,7 +178,7 @@ The F1/F2 mass-unit fork is resolved in EP by Rule 1 partitioning
 ## Sector pillars
 
 `PersistenceMechanics.PillarNecessity.six_necessary` applies within its robust
-model class. `SectorPillars.RealizesGeneric` lists the six application bridges.
+model class. The record's six pillars are theorems of its execution (PMAction `Execution`, FC `RowRecord`); `SectorPillars` keeps the label facts and the gauge-Map screen.
 No physical instance is asserted.
 
 | Pillar | Mechanism | Lean | Status |
