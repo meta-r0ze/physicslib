@@ -31,7 +31,7 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
     table types u_R as manifold (D) and d_R as reflection (chi), as this reading does. To prove: one
     full turn per closing time orientation, and why u's cone lies inside the closure.
   PMFlavor's texture route gives d = 8.91 (`PMFlavor.Values.msOverMd_bounds`, conditional on
-  `DownSectorCarriesCabibbo`); against this candidate it is 0.4 % high. e8p: add `ms_over_mu`,
+  `DownSectorCarriesCabibbo`); against this candidate it is 4 % high. e8p: add `ms_over_mu`,
   `ms_over_mud`, `mu_over_md` once sourced FLAG references are in `Experimental`.
 - **t row.** Read on shell (`TopReading`; width bound Decay `TopWidth.top_width_bound`). At budget
   level, y = 1 gives 174.10 GeV against 172.57(29): a 0.9% (about 3000 event) reserve is open
