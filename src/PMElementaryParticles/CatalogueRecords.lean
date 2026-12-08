@@ -99,7 +99,7 @@ theorem conjugate_record (g : PMSubstrate.Generation) (ch : Channels) (d τ : �
     liftInternal 0 (PMAction.Execution.ModeRecord.modeUpdate (PMAction.ReferenceDetuning.Hw 0 d) τ) *ᵥ
         tensor (PMKAutomaton.SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d)
           (Pi.single (channelCarrier ch) 1) =
-      Complex.exp (((-((-PMAction.Execution.RestProtocol.restEnergy d) * τ)) : ℝ) : ℂ) * Complex.I) •
+      Complex.exp (((-(-PMAction.Execution.RestProtocol.restEnergy d * τ) : ℝ) : ℂ) * Complex.I) •
         tensor (PMKAutomaton.SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d)
           (Pi.single (channelCarrier ch) 1) ∧
     ((1 : Matrix PMAction.ConcreteFermion.Sites PMAction.ConcreteFermion.Sites ℂ) ⊗ₖ chargeOperator 0) *ᵥ
