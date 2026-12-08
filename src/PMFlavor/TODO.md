@@ -56,9 +56,9 @@ colour line's partner, the hadron's other closing record.
     it is a property of the record (as required), and it gives the Map of item 5 directly.
   Done (b): `PMHadrons.EventPassages` derives the count from colour neutrality (a coloured
   carrier is never its own colour-neutral record, so its owner is a separate record;
-  `eventPassages_eq_passages`). Open (a): show the owner's passage has the runner's `G` (same
-  channel, same share); the cited reading is that the owner's covering rides in the runner's line
-  (`HadronForm.cover`). Test: t is not read by colour
+  `eventPassages_eq_passages`). (a) is Closure (cited): the node prices no internal label, so the owner
+  crosses at the runner's weight, and independent crossings give `G²`
+  (`EventPassages.event_probability`, `coloured_event_probability`). Left: the top check below. Test: t is not read by colour
   (FC `TopReading.top_unread`), so a top event has no owner and the reading predicts `n = 1`
   for t-row transitions measured in top decays (single top, `t → b W`); |Vtd|, |Vts| come from
   B mixing (b composites) and keep `n = 2`.

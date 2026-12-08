@@ -1,5 +1,6 @@
 import PMHadrons.Occupancy
 import PMFlavor.ConductionRule
+import PMKAutomaton.HandoffAdmittance
 
 /-!
 # An event on a coloured constituent moves two records
@@ -20,10 +21,15 @@ composite, the level where owners exist.
   its own colour-neutral record. `eventPassages_eq_passages`: this is `ConductionRule.passages` with
   "own record" in the place of "on the lepton axis". `quark_two`, `antiquark_two`, `lepton_one`.
 
-Premise (cited FC reading): an event on a constituent moves its owner's record with it, through the
-same channel, so the owner's passage has the same `G`. Open: derive that from the covering (the
-owner's covering term is carried in the runner's line, `HadronForm.cover`), and check the top: t
-is not read by colour (FC `TopReading.top_unread`), so a top event has no owner and reads `n = 1`.
+* `event_probability`: the owner crosses at the runner's weight. The node prices a crossing by no
+  internal label (Closure, `PMConstants.HandoffAdmittance.closure_one_price`), so every record the
+  event moves crosses with one weight `G`; the crossings are independent (as in
+  `HandoffAdmittance.direct_crossing_prob`), so the event has probability `G ^ n`.
+  `coloured_event_probability`: `G²` for a coloured constituent, `colourless_event_probability`: `G`.
+
+Premises (cited): Closure's one price, and independent crossings (the survival law's form). Check
+left: t is not read by colour (FC `TopReading.top_unread`), so a top event has no owner and reads
+`n = 1` (PMFlavor TODO).
 -/
 
 namespace PMHadrons.EventPassages
@@ -83,5 +89,30 @@ theorem lepton_one (anti : Bool) (g : PMSubstrate.Generation) (s : Fin 2) :
   constructor <;>
     simp [eventPassages, ownerPassage, Composite.ColourNeutral, Composite.colourCount,
       Composite.colourOn]
+
+/-- **Every record an event moves crosses at one weight (Closure), independently.** -/
+theorem event_probability {L : Type*} [DecidableEq L] (weight : L → ℝ)
+    (hsym : ∀ σ : Equiv.Perm L, ∀ a, weight (σ a) = weight a) (runner : L) (crossers : List L) :
+    (crossers.map weight).prod = weight runner ^ crossers.length := by
+  induction crossers with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.prod_cons, List.length_cons, pow_succ]
+    rw [PMConstants.HandoffAdmittance.closure_one_price weight hsym x runner, ih]
+    ring
+
+/-- **A coloured constituent's event has probability `G²`.** -/
+theorem coloured_event_probability {L : Type*} [DecidableEq L] (weight : L → ℝ)
+    (hsym : ∀ σ : Equiv.Perm L, ∀ a, weight (σ a) = weight a) (runner : L) (crossers : List L)
+    {o : Object} (ho : Occupancy.IsColoured o) (hn : crossers.length = eventPassages o) :
+    (crossers.map weight).prod = weight runner ^ 2 := by
+  rw [event_probability weight hsym runner crossers, hn, coloured_two ho]
+
+/-- **A colourless object's event has probability `G`.** -/
+theorem colourless_event_probability {L : Type*} [DecidableEq L] (weight : L → ℝ)
+    (hsym : ∀ σ : Equiv.Perm L, ∀ a, weight (σ a) = weight a) (runner : L) (crossers : List L)
+    {o : Object} (ho : ¬ Occupancy.IsColoured o) (hn : crossers.length = eventPassages o) :
+    (crossers.map weight).prod = weight runner := by
+  rw [event_probability weight hsym runner crossers, hn, colourless_one ho, pow_one]
 
 end PMHadrons.EventPassages
