@@ -11,8 +11,10 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    only forward routes, `w = 0`). The instrument is `PersistenceMechanics.TickRegistration`: a
    tick's events are its distinct (type, landing) steps other than the refresh, so a coherent
    exchange that returns to the refresh registers nothing (`return_free`) and a tick's internal
-   factors with one outcome are one event (`one_outcome_one_event`). Left: apply it to
-   `RestProtocol`'s exchange (its locked eigenmode returns each tick).
+   factors with one outcome are one event (`one_outcome_one_event`). Applied to the
+   record: `PMAction.Execution.ModeRecord.mode_tick_registers_nothing` (a locked eigenmode lands on its
+   own ray each tick, `mode_lands_on_its_ray`), so `RestProtocol`'s coherent exchange is no counted
+   transition.
 2. **The cycle phase (`SubstrateSchedule`).** Item 1 settled the order inside one event; what is
    left for Flavor is the phase `Φ` of the label cycle and its CP orientation. Zoom-out
    (2026-12-08): the three amplitudes are path conductances, real and positive, so `Φ` cannot come
@@ -75,7 +77,6 @@ every right species in every generation is such a labelled record (`catalogue_re
 
 ## Sector pillars
 
-- **Protocol: counted events.** Work order item 1 (apply `TickRegistration` to `RestProtocol`).
 - **Map: colour evolution.** Work order item 3.
 
 ## Node machine

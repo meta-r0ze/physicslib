@@ -3,6 +3,7 @@ import PMAction.AlignedRestPhase
 import PMAction.CommonResponse
 import PMSubstrate.ClockScale
 import PMAction.TollAmplitude
+import PersistenceMechanics.TickRegistration
 
 /-!
 # A record on an eigenmode: the admitted execution on its substrate state
@@ -73,6 +74,23 @@ theorem modeUpdate_mode (H : Matrix ι ι ℂ) (v : ι → ℂ) (E τ : ℝ) (hv
   congr 2
   push_cast
   ring
+
+/-- **The mode lands on its own ray each tick**: the update is a phase on it. -/
+theorem mode_lands_on_its_ray (H : Matrix ι ι ℂ) (v : ι → ℂ) (E τ : ℝ)
+    (hv : H *ᵥ v = (E : ℂ) • v) :
+    Submodule.span ℂ {modeUpdate H τ *ᵥ v} = Submodule.span ℂ {v} := by
+  rw [modeUpdate_mode H v E τ hv]
+  exact Submodule.span_singleton_smul_eq (Complex.exp_ne_zero _).isUnit v
+
+open Classical in
+/-- **A coherent mode registers nothing beyond its refresh** (`TickRegistration.return_free`): its
+step lands on its own ray, the refresh state. This is the Protocol instrument's reading of a locked
+exchange: coherent exchange is not a counted transition; only a landing on another state is. -/
+theorem mode_tick_registers_nothing {τ' : Type*} (t : τ') (H : Matrix ι ι ℂ) (v : ι → ℂ) (E τ : ℝ)
+    (hv : H *ᵥ v = (E : ℂ) • v) :
+    TickRegistration.registered (Submodule.span ℂ {v})
+      [(t, Submodule.span ℂ {modeUpdate H τ *ᵥ v})] = ∅ :=
+  TickRegistration.return_free _ _ (by simp [mode_lands_on_its_ray H v E τ hv])
 
 /-- **The tick of a record.** The update advances the mode by `E τ` per tick, and the canonical
 conversion reads that phase as the mass `E` exactly at the physical tick `ClockScale.recordTick`
