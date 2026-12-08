@@ -32,11 +32,9 @@ with `n = χ` for the pions and `n = σ + χ` for the kaons (`pion0_cells`, `pio
 included, `n` times. The residuals are short E8 expressions; the charge load `α(σ−χ)/χ` appears
 in both charged mesons and in neither neutral one.
 
-**Not constituents minus a budget.** With the current-quark ledger, every hadron is far heavier
-than its quarks (`pionPlus_gt_constituents`, `kaonPlus_gt_constituents`,
-`proton_gt_constituents`), so a "constituents minus binding" reading would need a negative
-binding. Neither the nucleons nor the mesons use it. The nucleons use a different base (`Δ²`)
-instead of whole cell budgets.
+**Not constituents minus a budget.** The parts' masses do not enter: colour rows are read only as
+ratios (FC `ReadoutScale`), so a composite's mass is its own hold (`HadronForm.template`). The
+nucleons use a different hold (`Δ²`) instead of whole cell budgets.
 
 **Model inputs.** The cell counts `n` and the residual terms are the paper's assignments; no
 cost functional selects them. The measured comparison lives in

@@ -10,8 +10,8 @@ import Mathlib.Tactic
 This is the generic decay ledger above `Nucleon`/`Nucleus`/`Atom`. A species has
 a certified mass (in electron-mass units) and its constituents as EP catalogue
 objects (`constituents`); its charge, baryon and lepton numbers are the sums of
-their catalogue labels. A decay is a nonempty product list with conserved `Q`, `B`, `L` and a
-strictly smaller total mass. `Stable` means no such channel exists: the composite form of EP's
+their catalogue labels. A decay is a nonempty product list with conserved `Q`, `B`, `L`, fermion parity
+and a strictly smaller total mass. `Stable` means no such channel exists: the composite form of EP's
 `CatalogueSelection.ThresholdStable` (labels from the catalogue, colour-singlet finals).
 
 The interesting content is not the definition but the mass comparisons: `β⁻`
@@ -74,6 +74,8 @@ def charge (s : Species) : ℚ := (constituents s).electric
 def baryon (s : Species) : ℚ := (constituents s).baryon
 /-- Lepton number from the EP catalogue labels of the constituents. -/
 def lepton (s : Species) : ℚ := (constituents s).lepton
+/-- Fermion count: the matter entries among the constituents (EP `CatalogueSelection.matterNumber`). -/
+def fermions (s : Species) : ℕ := (constituents s).countP Sum.isLeft
 
 end Species
 
@@ -81,12 +83,13 @@ def pCharge (ds : List Species) : ℚ := (ds.map Species.charge).sum
 def pBaryon (ds : List Species) : ℚ := (ds.map Species.baryon).sum
 def pLepton (ds : List Species) : ℚ := (ds.map Species.lepton).sum
 def pMass (ds : List Species) : ℝ := (ds.map Species.mass).sum
+def pFermions (ds : List Species) : ℕ := (ds.map Species.fermions).sum
 
 /-- A decay is kinematically allowed when charge, baryon and lepton number are
 conserved and the products are lighter than the parent. -/
 def ParticleDecay (p : Species) (ds : List Species) : Prop :=
   ds ≠ [] ∧ pCharge ds = p.charge ∧ pBaryon ds = p.baryon ∧
-    pLepton ds = p.lepton ∧ pMass ds < p.mass
+    pLepton ds = p.lepton ∧ pFermions ds % 2 = p.fermions % 2 ∧ pMass ds < p.mass
 
 /-- A species persists when no allowed decay channel exists. -/
 def Stable (p : Species) : Prop := ∀ ds, ¬ ParticleDecay p ds
@@ -102,8 +105,11 @@ theorem decay_baryon {p : Species} {ds : List Species} (h : ParticleDecay p ds) 
 theorem decay_lepton {p : Species} {ds : List Species} (h : ParticleDecay p ds) :
     pLepton ds = p.lepton := h.2.2.2.1
 
+theorem decay_parity {p : Species} {ds : List Species} (h : ParticleDecay p ds) :
+    pFermions ds % 2 = p.fermions % 2 := h.2.2.2.2.1
+
 theorem decay_lighter {p : Species} {ds : List Species} (h : ParticleDecay p ds) :
-    pMass ds < p.mass := h.2.2.2.2
+    pMass ds < p.mass := h.2.2.2.2.2
 
 theorem mass_nonneg : ∀ s : Species, 0 ≤ s.mass
   | .proton => le_of_lt (by simp [Species.mass]; linarith [PMHadrons.CompositeMasses.proton_value.1])
@@ -212,7 +218,8 @@ theorem neutron_beta :
     ParticleDecay .neutron [.proton, .electron, .antineutrino] := by
   have hp := PMHadrons.CompositeMasses.proton_value
   have hn := PMHadrons.CompositeMasses.neutron_value
-  refine ⟨by simp, ?_, ?_, ?_, ?_⟩
+  refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
+  · decide +kernel
   · decide +kernel
   · decide +kernel
   · decide +kernel
@@ -223,7 +230,8 @@ theorem neutron_beta :
 theorem muon_decay :
     ParticleDecay .muon [.electron, .neutrino, .antineutrino] := by
   have hm := PMFermionConstants.Values.muon_value
-  refine ⟨by simp, ?_, ?_, ?_, ?_⟩
+  refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
+  · decide +kernel
   · decide +kernel
   · decide +kernel
   · decide +kernel
@@ -235,7 +243,8 @@ theorem pionPlus_decay :
     ParticleDecay .pionPlus [.antimuon, .neutrino] := by
   have hp := PMHadrons.MesonMasses.pionPlus_value
   have hm := PMFermionConstants.Values.muon_value
-  refine ⟨by simp, ?_, ?_, ?_, ?_⟩
+  refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
+  · decide +kernel
   · decide +kernel
   · decide +kernel
   · decide +kernel
@@ -247,7 +256,8 @@ theorem tau_decay :
     ParticleDecay .tau [.muon, .neutrino, .antineutrino] := by
   have ht := PMFermionConstants.Values.tau_value
   have hm := PMFermionConstants.Values.muon_value
-  refine ⟨by simp, ?_, ?_, ?_, ?_⟩
+  refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
+  · decide +kernel
   · decide +kernel
   · decide +kernel
   · decide +kernel

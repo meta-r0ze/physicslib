@@ -28,17 +28,13 @@ tests of other results.
 - **K+'s `+D pi`.** With a moving part covering its line, the rule gives neither kaon a covering
   term, matching K0; K+'s proposed `+D pi` is the one left over. Decide it with the derived kaon
   residuals.
-- **Quark rows.** Parts' masses do not enter a hadron's mass (colour rows are ratios only, FC
-  `ReadoutScale`). Check that no hadron result uses a quark mass, and remove the `eta`-and-integer
-  quark counts from the ledgers once the template replaces them.
 
 ## Composites and stability
 
 - `Nucleon` keeps its own `Quark`/`Colour` slot types over the same channels as `Composite`
   (`slotChannel`, `Quark.object`). Fold them into `Composite` if a second user appears.
 - One threshold statement for finals that mix catalogue objects and composites (EP `ThresholdStable`
-  covers catalogue objects, `Particle.Stable` species), with EP's fermion-parity condition, which
-  `Particle.ParticleDecay` does not check.
+  covers catalogue objects, `Particle.Stable` species; both now check Q/B/L and fermion parity).
 
 ## Composite executions
 

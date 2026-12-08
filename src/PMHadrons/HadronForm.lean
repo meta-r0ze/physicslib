@@ -215,14 +215,12 @@ theorem pionPlus_template :
   rw [MesonMasses.pionPlus_cells]
   simp only [template, hold, covering, pionPlus_open, ↓reduceIte, pion_cells_from_parts.1,
     MesonMasses.pionCells, PMSubstrate.E8Values.chi_eq, Nat.cast_ofNat, add_zero]
-  all_goals ring
 
 theorem pion0_template :
     CompositeMasses.pion0 = template pion0 + MesonMasses.pion0Residual := by
   rw [MesonMasses.pion0_cells]
   simp only [template, hold, covering, pion0_open, ↓reduceIte, pion_cells_from_parts.2,
     MesonMasses.pionCells, PMSubstrate.E8Values.chi_eq, Nat.cast_ofNat, add_zero]
-  all_goals ring
 
 theorem kaonPlus_template :
     CompositeMasses.kaonPlus = template kaonPlus + MesonMasses.kaonPlusResidual := by
