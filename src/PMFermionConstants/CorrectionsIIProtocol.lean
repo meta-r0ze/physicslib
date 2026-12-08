@@ -105,6 +105,7 @@ included once and saved once. -/
 theorem split_merges {dP dW g : ℝ} {part whole : LedgerSigns.Entry}
  (h : SplitPricing dP dW g part whole) : DynamicalPricing (dP+dW) g (mergeEntries part whole) := by
  obtain ⟨h1,h2,h3,h4⟩ := h
+ unfold DynamicalPricing
  refine ⟨?_,?_⟩ <;> simp only [mergeEntries,h1,h2,h3,h4] <;> ring
 
 /-- The parts carry the structural phase; the whole saves it. -/
