@@ -10,6 +10,20 @@ comparison formula (A) from them.
 
 ## Native charged-current event
 
+- **Zoom-out (2026-12-08): the event's shape is in place; three inputs are open.** `EventTransfer`
+  has one event's label-change matrix `J κ` (three entries, one per carrier class), its unitary
+  completion, and the cycle phase `Φ` (the only phase `J` can carry; `fc_corner`). The decay shape is
+  PMAction `CompositeTransition` with Map `|V|^2` (`DecayChannel`). Open: the three amplitudes `κ c`
+  (in-cycle: `ConductionRule`, a supplied aperture; other-wall node: `TransferAmplitude`;
+  reference-wall node: none), the phase `Φ`, and the frames (whether the observed matrix is `J` or
+  `U_uᴴ J U_d`). Two routes, to be decided by a constraint, not chosen:
+  * amplitudes route: `V = J`, the `κ c` from carrier geometry;
+  * frames route: `V = U_uᴴ U_d` from FC's rows. Its leading relations: |Vus| from sqrt(md/ms) =
+    0.2238 and sqrt(mu/mc) = 0.0445 (matches `CKM.s12` at phi = 85.1 degrees); |Vtd/Vts| =
+    sqrt(md/ms) = 0.224 against 0.207 (8 % high); |Vub/Vcb| = sqrt(mu/mc) = 0.045 against 0.093
+    (factor 2 low). So the frames alone do not give the CKM at leading order; the event's own
+    amplitudes are needed at least for the heavy entries.
+
 - Bound the glue (generation-changing) amplitudes once the native event exists (from EP:
   `FootprintNoGo.generation_preserved_iff`); Decay needs the bound before inferring long lifetimes.
 
