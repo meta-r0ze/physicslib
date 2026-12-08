@@ -103,7 +103,9 @@ What holds across all six proposed ledgers:
 
 In Lean: `HadronForm.template` (hold plus covering) with every proposed ledger written as template
 plus a rest (`*_template`). Left over: the rests (`K⁺`'s `+Dπ`, the charge load and its coefficient,
-`-1/D`, the meson residuals), and why a closed composite's hold is the cone.
+`-1/D`, the meson residuals), and the instance step for the hold: FC's support rule gives dimension 2 for a regulated boundary
+and 1 for configuration alone (`closed_holds_area`, `open_holds_line`), so a closed composite holds an
+area (`Δ²` over one cycle) and an open one lines (cells).
 
 ## Modules
 

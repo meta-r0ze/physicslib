@@ -2,6 +2,7 @@ import PMHadrons.Composite
 import PMHadrons.StrangeCarrier
 import PMFermionConstants.MassHop
 import PMHadrons.NucleonBase
+import PMFermionConstants.SupportDimension
 
 /-!
 # The hadron template's switches, read from the composite
@@ -238,5 +239,45 @@ theorem kaon0_template :
     MesonMasses.kaonCells, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
     Nat.cast_ofNat, add_zero]
   all_goals ring
+
+/-! ## Why a closed composite holds an area and an open one lines
+
+FC's support rule (`SupportDimension`): a held region has at least the dimension of what it
+regulates, a boundary needs a closed surface and dimension 2, and Economy holds no more
+(`MinimalHeld`, `held_is_support_dimension`); no coordinate has support dimension above 2
+(`no_support_dimension_three`). A closed composite owns its sphere, so it regulates a boundary
+coordinate and holds dimension 2: a region of time and one space over one cycle, `Δ²` events
+(`NucleonBase.causalCone_eq_sq`). An open composite regulates configuration coordinates and no
+boundary, so it holds dimension 1: lines, one per cell (`MesonLines.cell_is_minimal_defect`). -/
+
+open PMFermionConstants.SupportDimension in
+/-- **A composite that regulates a boundary holds dimension 2.** -/
+theorem closed_holds_area {dimension : Invariant → ℕ} {held : ℕ → ℕ}
+    {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface} {increment : Increment}
+    (ht : SupportTyping dimension) (hs : SupportRule dimension held surface increment)
+    (hm : MinimalHeld dimension held increment) {n : ℕ}
+    (hb : ∃ c ∈ increment n, kind c = .boundary) : held n = 2 := by
+  obtain ⟨c, hc, hk⟩ := hb
+  exact held_is_support_dimension hs hm ⟨c, hc, by rw [hk]; exact ht.2.2.2⟩
+    (fun c _ => no_support_dimension_three ht _)
+
+open PMFermionConstants.SupportDimension in
+/-- **A composite that regulates configuration and no boundary holds dimension 1.** -/
+theorem open_holds_line {dimension : Invariant → ℕ} {held : ℕ → ℕ}
+    {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface} {increment : Increment}
+    (ht : SupportTyping dimension) (hs : SupportRule dimension held surface increment)
+    (hm : MinimalHeld dimension held increment) {n : ℕ}
+    (hcfg : ∃ c ∈ increment n, kind c = .configuration)
+    (hnb : ∀ c ∈ increment n, kind c ≠ .boundary) : held n = 1 := by
+  obtain ⟨c, hc, hk⟩ := hcfg
+  obtain ⟨h0, h1, h2, _⟩ := ht
+  refine held_is_support_dimension hs hm ⟨c, hc, by rw [hk]; exact h2⟩ ?_
+  intro c' hc'
+  have hb' := hnb c' hc'
+  cases hk' : kind c' with
+  | count => simp [h0]
+  | channel => simp [h1]
+  | configuration => simp [h2]
+  | boundary => exact absurd hk' hb'
 
 end PMHadrons.HadronForm
