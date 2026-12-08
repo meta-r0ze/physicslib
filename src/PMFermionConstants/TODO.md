@@ -24,8 +24,13 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   * **Where the `y = 1` premise comes from.** `ZeroReserveIdentification`, and behind it the named
     B-only reservation policy `ColourRecord.reserved`: a record that colour does not retain
     reserves no cell. For the t that gives `v/√2 = 174.10 GeV`, more than `5σ` above 172.57(29)
-    (e8p `TopReserve.zero_reserve_excluded`). So the policy is wrong for an unread coloured record,
-    or the reserve has another source.
+    (e8p `TopReserve.zero_reserve_excluded`). The policy's other value (`retained = true`, one
+    reference cell, `y² = 171/172`) gives 173.59 GeV, +3.5 sigma. Both settings of the B reservation
+    are excluded, so the t's reserve does not come from the B reservation at all.
+  * **Not an impedance mismatch.** Rule 3 (`PersistenceMechanics.ImpedanceMatching`) gives
+    `r² = ((Z_l − Z_s)/(Z_l + Z_s))²`; a reserve of `0.0175` needs `Z_l/Z_s = 1.30` (or its inverse),
+    no E8 ratio near it, and a lossy (decaying) load changes `r²` only at order `(Γ/m)²`. Both
+    candidates below are partitions of the transmitted power, not impedance ratios.
   * **Data.** PDG 172.57(29); ATLAS + CMS combination 172.52(33); single-channel results to 172.95(53).
     These are direct (Monte Carlo) masses; their relation to the pole mass is debated at about
     0.5 GeV. The reserve is `0.0175(34)` from the PDG value alone; with the pole ambiguity it is
