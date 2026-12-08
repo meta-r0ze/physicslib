@@ -71,7 +71,7 @@ theorem colour_vertex_nonzero (k k' : Fin 3) (t : Fin 2) (h : k' ≠ k) :
       PacketTraceForm.colourGen (Matrix.single k' k 1) (.inl (k', t)) (.inl (k, t)) = 1 ∧
       PacketTraceForm.colourGen (Matrix.single k' k 1) (.inr (.inl (k', t))) (.inr (.inl (k, t))) = 1 := by
   refine ⟨?_, ?_, ?_⟩
-  · exact Matrix.trace_single_eq_of_ne h
+  · exact Matrix.trace_single_eq_of_ne k' k (1 : ℂ) h
   · simp [PacketTraceForm.colourGen, block, Matrix.kroneckerMap_apply, Matrix.single_apply_same]
   · simp [PacketTraceForm.colourGen, block, Matrix.kroneckerMap_apply, Matrix.single_apply_same]
 
@@ -106,7 +106,7 @@ theorem negative_threshold (energy : Object → ℝ) (p : Object) (hp : (labels 
     exact hp
   have hneg : ∃ o ∈ final, (labels o).electric < 0 := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have : 0 ≤ (final.map (readLabel .electric)).sum := by
       apply List.sum_nonneg
       intro x hx
