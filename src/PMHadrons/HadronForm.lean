@@ -118,18 +118,18 @@ theorem proton_closes : Closes proton := by
   have h1 := fun t => (hb t).1
   left
   constructor <;>
-  · simp only [netCover, proton, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0, h1,
+  (simp only [netCover, proton, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0, h1,
       cover_d]
-    split_ifs <;> norm_num
+   split_ifs <;> norm_num)
 
 theorem neutron_closes : Closes neutron := by
   obtain ⟨a, ha⟩ := cover_u 0
   have h0 := fun t => (ha t).1
   left
   constructor <;>
-  · simp only [netCover, neutron, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0,
+  (simp only [netCover, neutron, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0,
       cover_d]
-    split_ifs <;> norm_num
+   split_ifs <;> norm_num)
 
 theorem pion0_open : ¬ Closes pion0 := by
   obtain ⟨a, ha⟩ := cover_u 0
@@ -156,8 +156,8 @@ theorem kaonPlus_open : ¬ Closes kaonPlus := by
 theorem kaon0_closes : Closes kaon0 := by
   left
   constructor <;>
-  · simp only [netCover, kaon0, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, cover_d,
+  (simp only [netCover, kaon0, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, cover_d,
       cover_sbar]
-    norm_num
+   norm_num)
 
 end PMHadrons.HadronForm
