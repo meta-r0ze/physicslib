@@ -14,8 +14,6 @@ record (FC `RowRecord`).
   `RecordLabels.rest_spin`, `spin_casimir`, `moving_spin`), which the finite little group
   (`CatalogueSpin`) could not do. Gauge modes have spin 1 and the scalar spin 0 (`GaugeModes`).
   Open: the finite scalar kernel.
-- **Higgs in the inventory.** `GaugeModes.scalar_mode_count` gives one scalar mode; it is not yet an
-  entry of `Catalogue.Object` (`object_count` 108).
 
 ## Persistence filter
 

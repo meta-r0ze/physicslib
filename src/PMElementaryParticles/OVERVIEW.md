@@ -59,7 +59,8 @@ Source: `Catalogue.class_counts`, `channelLabels`, `weak_from_wall`,
 | Colour generator directions | 8 | `CatalogueGauge.colourCoordinatesEquiv` |
 | Weak generator directions | 3 | `CatalogueGauge.weakCoordinatesEquiv` |
 | Gauge directions | 12 | `Catalogue.gauge_count` |
-| Full finite inventory | 108 | `Catalogue.object_count` (no Higgs, no composites) |
+| Bosons (12 gauge directions + the scalar) | 13 | `Catalogue.boson_count` |
+| Full finite inventory | 109 | `Catalogue.object_count` (no composites) |
 
 Spin: `rotation_x`, `rotation_z`, `angular_casimir` (3/4) give a j = 1/2
 module on the constructed fibre. Physical mode admission is O.
@@ -78,15 +79,15 @@ generator moves.
 | Electroweak count | 4 x 2 + 4 = 3 x 3 + 1 x 2 + 1 = 12 | | `electroweak_mode_count` |
 
 The three moved doublet directions are the scalar budget (`ScalarLedger.scalarBudget_eq_movedCount`).
-The W mass is `PMConstants.GaugeSpectrum.wMassSquared` (tree; `WZOnShell` for Delta r). The Higgs is
-not yet an entry of the `Catalogue` inventory (TODO).
+The W mass is `PMConstants.GaugeSpectrum.wMassSquared` (tree; `WZOnShell` for Delta r). The scalar is the
+`Catalogue` entry `Scalar` (`WeakRep.radial`).
 
 ## Persistence filter
 
 | Filter | Certificate | Output | Limit |
 | --- | --- | --- | --- |
 | Matter Map | `Catalogue.map_observable_iff`; PMConstants `ProgramClasses.invisible_iff` | 45 matter components (90 with conjugates) | Removes the sterile class only |
-| Isolated colour | `ColourConfinement.isolated_colour_records` (`Catalogue.IsolatedColour` for the catalogue's persistence `RecordPersists`) | 18 matter components + 4 electroweak directions | Derived: Gauss on the D4 shells, the vacuum's colour restoration as the floor |
+| Isolated colour | `ColourConfinement.isolated_colour_records` (`Catalogue.IsolatedColour` for the catalogue's persistence `RecordPersists`) | 18 matter components + 4 electroweak directions + the scalar (`isolated_counts`, `isolated_total` 23) | Derived: Gauss on the D4 shells, the vacuum's colour restoration as the floor |
 | Both | `Catalogue.persistent_subset`, `ColourConfinement.persistent_subset_records` | Necessary membership | Not a recurrence or stability proof |
 
 **Confinement is not a record statement.** The Map and Margin routes (KA `ColourMap`:

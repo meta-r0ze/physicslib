@@ -18,7 +18,9 @@ families is a comparison convention, not a mass theorem.
 
 Antiparticles are the conjugate label inventory. Gauge entries are generator
 components: two neutral electroweak directions, two charged directions and
-colour directions. Particle/polarization admission is separate. Map removes
+colour directions. Their polarizations and spin are in `GaugeModes`. The scalar
+entry is the reference doublet's radial direction, the one direction no generator
+moves (`GaugeModes.scalar_mode_count`): neutral, colour singlet, integral parity. Map removes
 only the invisible MATTER channel under ProgramClasses' stated observables.
 The isolated-colour filter is conditional: ring Margin is not a confinement
 proof. Passing this filter is not a recurrence certificate.
@@ -40,11 +42,16 @@ abbrev ColourOffDiagonal := {p : Fin 3 × Fin 3 // p.1 ≠ p.2}
 abbrev ColourDirection := ColourOffDiagonal ⊕ Fin 2
 /-- Neutral directions (photon/Z comparison names), W pair, and colour adjoint. -/
 abbrev Gauge := Fin 2 ⊕ (Fin 2 ⊕ ColourDirection)
-abbrev Object := SignedMatter ⊕ Gauge
+/-- The scalar: the doublet's radial direction (`GaugeModes.doublet_decomposition`). -/
+abbrev Scalar := Unit
+abbrev Boson := Gauge ⊕ Scalar
+abbrev Object := SignedMatter ⊕ Boson
 
 inductive ColourRep | singlet | fundamental | conjugateFundamental | adjoint
   deriving DecidableEq, Repr
-inductive WeakRep | singlet | doublet | adjointComponent | neutralMixture
+/-- `radial`: the doublet's radial direction, fixed by the unbroken charge and moved by no
+generator (`GaugeModes.tangent_not_radial`). -/
+inductive WeakRep | singlet | doublet | adjointComponent | neutralMixture | radial
   deriving DecidableEq, Repr
 inductive RotationParity | integral | halfIntegral
   deriving DecidableEq, Repr
@@ -73,7 +80,12 @@ def gaugeLabels : Gauge → AdditiveLabels
       ⟨if s=0 then d else -d,0,0⟩
   | .inr (.inr _) => ⟨0,0,0⟩
 
-def labels : Object → AdditiveLabels := Sum.elim matterLabels gaugeLabels
+/-- The scalar is the reference's own (neutral) direction: no additive charge. -/
+def bosonLabels : Boson → AdditiveLabels
+  | .inl g => gaugeLabels g
+  | .inr _ => ⟨0,0,0⟩
+
+def labels : Object → AdditiveLabels := Sum.elim matterLabels bosonLabels
 
 def weakRep (c : Channels) : WeakRep :=
   if RequirementTable.isoDim (RequirementTable.ty (channelIndex c))=2 then .doublet else .singlet
@@ -81,15 +93,16 @@ def weakRep (c : Channels) : WeakRep :=
 def colourRep : Object → ColourRep
   | .inl m => if RequirementTable.colourDim (RequirementTable.ty (channelIndex m.2.2))=1 then .singlet
       else if m.1 then .conjugateFundamental else .fundamental
-  | .inr (.inr (.inr _)) => .adjoint
+  | .inr (.inl (.inr (.inr _))) => .adjoint
   | .inr _ => .singlet
 
 /-- After the reference restriction, neutral electroweak directions are mixtures, not extra doublets. -/
 def weakContent : Object → WeakRep
   | .inl m => weakRep m.2.2
-  | .inr (.inl _) => .neutralMixture
-  | .inr (.inr (.inl _)) => .adjointComponent
-  | .inr (.inr (.inr _)) => .singlet
+  | .inr (.inl (.inl _)) => .neutralMixture
+  | .inr (.inl (.inr (.inl _))) => .adjointComponent
+  | .inr (.inl (.inr (.inr _))) => .singlet
+  | .inr (.inr _) => .radial
 
 def generation : Object → Option PMSubstrate.Generation
   | .inl m => some m.2.1
@@ -107,7 +120,8 @@ theorem signed_matter_count : Fintype.card SignedMatter=96 := by decide +kernel
 theorem colour_off_diagonal_count : Fintype.card ColourOffDiagonal=6 := by decide +kernel
 theorem colour_direction_count : Fintype.card ColourDirection=8 := by decide +kernel
 theorem gauge_count : Fintype.card Gauge=12 := by decide +kernel
-theorem object_count : Fintype.card Object=108 := by decide +kernel
+theorem boson_count : Fintype.card Boson=13 := by decide +kernel
+theorem object_count : Fintype.card Object=109 := by decide +kernel
 
 /-- The six representation multiplicities of the selected sixteen-channel inventory. -/
 theorem class_counts :
@@ -157,9 +171,9 @@ theorem visible_signed_count : (visible.filter fun o => o.isLeft=true).card=90 :
 /-- These are conditional candidate counts, not a proof of isolated recurrence. -/
 theorem isolated_counts :
     (isolatedCandidates.filter fun o => o.isLeft=true).card=18 ∧
-      (isolatedCandidates.filter fun o => o.isRight=true).card=4 := by decide +kernel
+      (isolatedCandidates.filter fun o => o.isRight=true).card=5 := by decide +kernel
 
-theorem isolated_total : isolatedCandidates.card=22 := by decide +kernel
+theorem isolated_total : isolatedCandidates.card=23 := by decide +kernel
 
 /-- Every persisting object is a colour singlet. A property of a persistence predicate; for the
 catalogue's persistence it is a theorem (`ColourConfinement.isolated_colour_records`). -/
