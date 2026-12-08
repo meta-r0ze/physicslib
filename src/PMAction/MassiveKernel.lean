@@ -57,7 +57,8 @@ theorem feynman_two {A B : ℝ} (hA : 0 < A) (hB : 0 < B) :
     have := hDx.ne'
     have := hB.ne'
     convert h using 1
-    field_simp <;> ring
+    field_simp
+    ring
   have hc : ContinuousOn (fun x : ℝ => 1 / (x * A + (1 - x) * B) ^ 2) (uIcc 0 1) :=
     continuousOn_const.div
       (by fun_prop : Continuous fun x : ℝ => (x * A + (1 - x) * B) ^ 2).continuousOn
@@ -65,7 +66,8 @@ theorem feynman_two {A B : ℝ} (hA : 0 < A) (hB : 0 < B) :
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd hc.intervalIntegrable]
   have := hA.ne'
   have := hB.ne'
-  field_simp <;> ring
+  field_simp
+  ring
 
 /-! ## The pointwise gap -/
 
@@ -157,7 +159,9 @@ theorem shell_master {Δ M : ℝ} (hΔ : 0 < Δ) (hM : 0 ≤ M) :
     have h := ((hi.neg).add ((hi.mul hi).const_mul (Δ / 2))).div_const 2
     convert h using 1
     have := (hpos x).ne'
-    field_simp <;> ring
+    simp only [Pi.inv_apply]
+    field_simp
+    ring
   have hc : Continuous fun y : ℝ => y ^ 3 * (1 / (y ^ 2 + Δ) ^ 3) :=
     (continuous_pow 3).mul (continuous_const.div (by fun_prop)
       (fun y => (pow_pos (hpos y) 3).ne'))
@@ -185,7 +189,8 @@ theorem shell_mass_error {a Δ M : ℝ} (hΔ : 0 < Δ) (hM : 0 ≤ M) :
     have h := ((hu.log (hpos x).ne').add ((hu.inv (hpos x).ne').const_mul Δ)).const_mul (a ^ 2)
     convert h using 1
     have := (hpos x).ne'
-    field_simp <;> ring
+    field_simp
+    ring
   have hc : Continuous fun y : ℝ => y ^ 3 * (2 * a ^ 2 / (y ^ 2 + Δ) ^ 2) :=
     (continuous_pow 3).mul (continuous_const.div (by fun_prop)
       (fun y => (pow_pos (hpos y) 2).ne'))
@@ -194,7 +199,8 @@ theorem shell_mass_error {a Δ M : ℝ} (hΔ : 0 < Δ) (hM : 0 ≤ M) :
   have := (hpos M).ne'
   have := hΔ.ne'
   simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_add]
-  field_simp <;> ring
+  field_simp
+  ring
 
 /-- **The substrate's master ball.** For `a²M² ≤ 6`, the ball integral of the substrate's
 massive kernel is `master Δ M` up to `2a²π² (ln((M² + Δ)/Δ) + Δ/(M² + Δ) − 1)`. -/
@@ -430,14 +436,15 @@ theorem zone_massive {a Δ : ℝ} (ha : 0 < a) (hΔ : 0 < Δ) :
     have e : master Δ M - π ^ 2 / (2 * Δ) =
         -(π ^ 2 * (2 * M ^ 2 + Δ) / (2 * (M ^ 2 + Δ) ^ 2)) := by
       unfold master
-      field_simp <;> ring
+      field_simp
+      ring
     have ha2 : a ^ 2 = 6 / M ^ 2 := by
-      rw [hMsq]; field_simp <;> ring
+      rw [hMsq]; field_simp
     rw [e, abs_neg, abs_of_nonneg (by positivity), ha2,
       div_le_iff₀ (by positivity : (0 : ℝ) < 2 * (M ^ 2 + Δ) ^ 2)]
     have h3 : π ^ 2 * (6 / M ^ 2) / 6 * (2 * (M ^ 2 + Δ) ^ 2) =
         π ^ 2 * (2 * (M ^ 2 + Δ) ^ 2) / M ^ 2 := by
-      field_simp <;> ring
+      field_simp
     rw [h3, le_div_iff₀ (by positivity)]
     have : 0 ≤ π ^ 2 * (3 * Δ * M ^ 2 + 2 * Δ ^ 2) := by positivity
     nlinarith [this]
