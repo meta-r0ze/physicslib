@@ -30,6 +30,15 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
     Q = 22.6 (eta -> 3 pi: 22.3(8)). Alternative 1 : 2 by orientations gives 0.5. PM-3's hypercharge
     table types u_R as manifold (D) and d_R as reflection (chi), as this reading does. To prove: one
     full turn per closing time orientation, and why u's cone lies inside the closure.
+  * Composite side (review 2026-12-07): the nucleon base is `Delta^2 - pi D - 1/D` (Hadrons
+    `NucleonBase.base_eq_causalCone`), and `pi D = 2 pi chi` (D = 2 chi): the same 4 pi, subtracted,
+    in the same event units as the rows. Its `-pi D` is still an unexplained residual
+    (`baseFootprint`). Candidate: the covering is booked once; the nucleon does not hold its boundary
+    covering because its light pair does (+2 pi chi), so the record-level sign problem becomes a
+    transfer between composite and parts. The pion ledger (`pion0 = 2 alpha^-1 - chi sigma +
+    1/(nu - chi)`) has no pi term, and K+ has `+D pi` where K0 has `-chi pi/(nu - chi)`: both still to
+    check against this reading. A record-level rule fails: `covering_requires_two` lets no colour record
+    hold a cover, and owner-and-closing cancelling for the electron contradicts the muon's `-pi chi`.
   PMFlavor's texture route gives d = 8.91 (`PMFlavor.Values.msOverMd_bounds`, conditional on
   `DownSectorCarriesCabibbo`); against this candidate it is 4 % high. e8p: add `ms_over_mu`,
   `ms_over_mud`, `mu_over_md` once sourced FLAG references are in `Experimental`.

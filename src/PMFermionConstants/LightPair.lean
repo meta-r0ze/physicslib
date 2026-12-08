@@ -19,6 +19,10 @@ record that covers it:
 * a record at rest that covers a boundary it does not own cannot hold it in a line or save it on an
   owned path, so it books it as provision: the light pair, one spin-half cover each, holds `2 pi chi`.
 
+Composite side: the nucleon base `Delta^2 - pi D - 1/D` (Hadrons `NucleonBase.base_eq_causalCone`)
+subtracts the same `pi D = 2 pi chi`, an unexplained residual there: candidate for the same covering,
+held by the light pair instead of the composite.
+
 The reading leaves every existing row unchanged. Its one sharp consequence is the isospin-symmetric
 ratio: with `(u + d)/2 = pi chi`, `s_over_mud` gives `ms/mud = 27.220` (FLAG 2024: `27.23(10)`).
 
