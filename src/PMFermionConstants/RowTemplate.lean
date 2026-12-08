@@ -294,11 +294,40 @@ theorem b_over_c :
   norm_num [margin_exact, toll_formula, sigma_eq, Delta_eq, D_eq] at *
   constructor <;> linarith [ht.1, ht.2, hc.1, hc.2]
 
+/-! ## Colour row (up family, u)
+
+u (up, placed index 1, level 0 of the ladder [0, 2, 3]) is a record at rest: rest exists only at
+the first generation (`MassHop.time_steps_first_generation`), and of its two time steps one closes
+every branch (`MassHop.rest_on_time_steps`: long-branch counts 0 and 4), which Economy keeps. At
+tier 0 the template keeps the provision whole (no unit removed, no Toll, no Margin), and the colour
+provision at tier 0 is the cone `D Delta^0 = D` (`colour_cone`). So u is `D`.
+
+d is not written: its two time steps both close (counts 0 and 0, as the electron's). Whether a
+colour record counts the two closing time orientations once or twice is open (TODO, d row). -/
+
+def uSwitches : Switches := ⟨0, true, false, false, D, 0⟩
+
+theorem row_u : row uSwitches (D : ℝ) = D := by
+  simp only [row, uSwitches]
+  norm_num
+
+/-- **s over u.** 42.757 (data: ms/mu about 42.9, from FLAG 2024 ms/mud = 27.23(10) and
+mu/md = 0.465(24)). -/
+theorem s_over_u :
+    (42.757 : ℝ) * row uSwitches (D : ℝ) < row sSwitches ((D : ℝ) * Delta) ∧
+      row sSwitches ((D : ℝ) * Delta) < 42.758 * row uSwitches (D : ℝ) := by
+  have ht := toll_cert 4
+  norm_num [toll_formula] at ht
+  rw [row_s, row_u]
+  norm_num [margin_exact, toll_formula, Delta_eq, D_eq] at *
+  constructor <;> linarith [ht.1, ht.2]
+
 /-! ## Colour exports: rows and their scale-free ratios -/
 
 def strangeRow : ℝ := row sSwitches ((D : ℝ) * Delta)
 def charmRow : ℝ := row cSwitches ((Delta : ℝ) ^ 2 + D * Delta)
 def bottomRow : ℝ := row bSwitches ((sigma : ℝ) * Delta ^ 2)
+def upRow : ℝ := row uSwitches (D : ℝ)
 
 theorem strangeRow_pos : 0 < strangeRow := by
   have ht := toll_cert 4
@@ -321,6 +350,7 @@ theorem charmRow_pos : 0 < charmRow := by
 def bOverS : ℝ := bottomRow / strangeRow
 def cOverS : ℝ := charmRow / strangeRow
 def bOverC : ℝ := bottomRow / charmRow
+def sOverU : ℝ := strangeRow / upRow
 
 theorem bOverS_value : (54.027 : ℝ) < bOverS ∧ bOverS < 54.029 :=
   ⟨(lt_div_iff₀ strangeRow_pos).2 b_over_s.1, (div_lt_iff₀ strangeRow_pos).2 b_over_s.2⟩
@@ -330,5 +360,13 @@ theorem cOverS_value : (11.795 : ℝ) < cOverS ∧ cOverS < 11.796 :=
 
 theorem bOverC_value : (4.580 : ℝ) < bOverC ∧ bOverC < 4.581 :=
   ⟨(lt_div_iff₀ charmRow_pos).2 b_over_c.1, (div_lt_iff₀ charmRow_pos).2 b_over_c.2⟩
+
+theorem upRow_pos : 0 < upRow := by
+  unfold upRow
+  rw [row_u, D_eq]
+  norm_num
+
+theorem sOverU_value : (42.757 : ℝ) < sOverU ∧ sOverU < 42.758 :=
+  ⟨(lt_div_iff₀ upRow_pos).2 s_over_u.1, (div_lt_iff₀ upRow_pos).2 s_over_u.2⟩
 
 end PMFermionConstants.RowTemplate

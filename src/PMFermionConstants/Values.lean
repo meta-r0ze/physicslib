@@ -5,5 +5,5 @@ import PMFermionConstants.RowTemplate
 
 namespace PMFermionConstants.Values
 export PMFermionConstants.RowTemplate (LeptonRow leptonRowValue rowBounds row_bounds muon tau muon_value tau_value
-  bOverS cOverS bOverC bOverS_value cOverS_value bOverC_value)
+  bOverS cOverS bOverC bOverS_value cOverS_value bOverC_value sOverU sOverU_value)
 end PMFermionConstants.Values

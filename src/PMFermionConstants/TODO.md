@@ -11,11 +11,19 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 ## Rows
 
-- **d and u (tier 0).** Read through composites. ms/mud = 27.23(10) (FLAG 2024) needs u + d of about
-  12.56 in s-row units, so not the bare cone D; PMFlavor's ms/md = 19.196
-  (`PMFlavor.Values.msOverMd_bounds`) puts d near 8.9. Lattice lead, not a mechanism: at rest the down
-  record has two time steps that close every branch, the up record one (`MassHop.rest_on_time_steps`),
-  which would give mu/md = 1/2 (data about 0.47). No form yet.
+- **d row (tier 0).** u is the cone D (`row_u`). Data in s-row units (FLAG 2024 ms/mud = 27.23(10),
+  mu/md = 0.465(24)): u 3.99(13), d 8.57(20). The lattice difference: d's two time steps (t+, t-)
+  both close every branch, u's only one (`MassHop.rest_on_time_steps`). Two readings:
+  * once per record (as the electron, whose two time steps also both close and whose row is the
+    unit): d = D, ms/md 42.8 against 19.89(48), excluded;
+  * once per closing time orientation: d = 2D = 8, ms/md 21.4 (+3 sigma). Lead for why colour
+    differs from the electron: a lepton's configuration subtracts the parent's time
+    (`configDim`), a colour record subtracts none and keeps its own time
+    (`RegulationConsequences.colour_zero_subtraction`, `colour_cadence_not_parent`), so its two
+    time orientations may be two coordinates. Not proved.
+  The rest, about 0.57 (7%), is open; do not fit. PMFlavor's texture route gives d = 8.91
+  (`PMFlavor.Values.msOverMd_bounds`, conditional on `DownSectorCarriesCabibbo`); a d row also tests
+  that premise. e8p: add `ms_over_mu` once a sourced FLAG reference is in `Experimental`.
 - **t row.** Read on shell (`TopReading`; width bound Decay `TopWidth.top_width_bound`). At budget
   level, y = 1 gives 174.10 GeV against 172.57(29): a 0.9% (about 3000 event) reserve is open
   (`ZeroReserveIdentification`).
