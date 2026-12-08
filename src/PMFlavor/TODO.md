@@ -44,7 +44,8 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
   the frames alone do not give the CKM (|Vub/Vcb| = sqrt(mu/mc) = 0.045 against 0.093); the same
   wire in both sectors gives |V| near the identity (`tools/wire_tier_check.py`); GST matches
   `CKM.s12` at a relative phase 85.1 degrees.
-- **Decay channel Map.** State `PersistenceMechanics.Decay.DecayChannel`'s Map for a
+- **Decay channel Map.** The current's Map is `G ^ n` (PMHadrons `EventPassages`); PM-4's
+  mismatch `K` (`D = c K f`) is that number. State `PersistenceMechanics.Decay.DecayChannel`'s Map for a
   generation-changing current as `G ^ n` (`EventPassages.event_probability`) and check the muon and
   tau channels (`n = 1`, Map `1` same-generation, `TauLeptonic`).
 - **Top check.** t is not read by colour (FC `TopReading.top_unread`), so a t event has no owner and
@@ -66,8 +67,6 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
   No CKM entry equality plays the PMNS sum rule's role. Derive `Φ` and its CP orientation (CP flux,
   `ReferenceFlavour.conjugate_cost_tie`, `LinkFlux.flux_cyclic`); then the PMNS sum-rule phase
   from the same `Φ`.
-- **The current's Map as a record overlap** (KA: the Map pillar, colour evolution). PM-4's mismatch
-  `K` (`D = c K f`) must equal `G ^ n`; the records are FC `RowRecord`.
 - **Admission and completion** (KA: sector admission, receiver contract). Admit the current between
   catalogue modes (`FlavourCurrent.charged_in_mass_basis`, `WeakCurrentBridge.modelCurrent_eq_PL`);
   a complete readout or unitary completion (`EventTransfer.raw_isometry_iff`,

@@ -20,16 +20,22 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    not a cross-sector rule. Blocked on the object `SubstrateSchedule` names as missing: one admitted
    joint execution of reference and sector on the fixed refresh. The orientation (sign) follows
    the wall the current acts on (PMFlavor `GenerationCurrent`).
-3. **Map: colour evolution.** The current's Map (`G ^ n`) as a record overlap; the pillar subset a
-   promotion pays (|Vcb| reads the capacity and map pillars).
+3. **Map: colour evolution.** The two readings `ColourMap` uses now have support: (b) colour is
+   read only through a partner (`ColourMap.lone_colour_no_readout`: gauge invariance leaves no
+   readout of a lone colour vector; `pair_readout_invariant`), and (a) an uncorrected colour
+   orientation drifts (`PersistenceMechanics.UncorrectedWander.robust_set_is_univ`: a record robust
+   to every small uncorrected move on a connected group reads no label of it). Open: state the
+   chain as one theorem (isolated colour record: no partner, no readout, no Map) and its viable
+   tolerance (`held_colour_not_persists` gives the Margin side). The confinement result itself is
+   EP `ColourConfinement.isolated_colour_records`. (The charged current's Map is Flavor's, not
+   this pillar: `G ^ n`, PMHadrons `EventPassages`.)
 4. **Toll: per-leg price, primitive registration.** The per-leg price is `α` (a through event of
    probability `α`, `HandoffAdmittance.handoff_from_conductance`, entering the expected count as
    itself, `PersistenceMechanics.EventCount`). How legs combine is selected by Flavor's data: the
    two-leg path is the series (Kron) admittance `1/(2Z + π)` (PMFlavor `readout_quark_13`, -1.1
    sigma), not `2α` or `α²` (`SectorToll` docs). Open: the primitive-to-tick registration (which
    primitives are registered transitions; `RouteCount` covers routes once that is fixed).
-5. **Survival: isolated colour.** EP confinement; feeds Hadrons, not Flavor.
-6. **Node machine** (workload and width, receiver contract, register ownership, typed-sector decay
+5. **Node machine** (workload and width, receiver contract, register ownership, typed-sector decay
    contract): last; each needs 1 to 4.
 
 Resolved in this review: the address intertwiner's tie (readouts 2 and 3) is the wall-name exchange
@@ -47,7 +53,6 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 | Flavor item | KA item (below) | What Flavor already knows |
 |---|---|---|
 | The phase `Φ` and CP orientation | item 2 | One phase, the cycle holonomy; `Φ = δ` at leading order; `δ = 68.2°` (or the right-triangle `67.7°`) fits |
-| The current's Map (record overlap `K`) | Map pillar (colour evolution) | Map is `G ^ n` (`EventPassages`); \|Vcb\| reads the capacity and map pillars (`(π + χ)/(Z − Dπ)` is `Z_p(1)/Z_p(T − D)`), so each transfer type may pay a subset of the six pillars |
 | Admission and completion | Receiver contract, Register ownership | Completion is unitary; forward composition is one |
 | Transfer workload | Workload and width | Balance alone fixes no amount |
 
@@ -71,9 +76,6 @@ every right species in every generation is such a labelled record (`catalogue_re
   alpha per leg is used as a price.
 - **Map: colour evolution.** Admit the colour record's drift and that colour is read only through the
   reference (`ColourMap.vacuum_reference_not_persistent`); its viable tolerance.
-- **Survival: isolated colour.** An isolated-colour failure for typed sector survival
-  (`SectorPillars.RealizesGeneric`; EP TODO, confinement). Keep the residual fixed
-  (`OccupancyCost.countable_costs_at_residual`).
 
 ## Node machine
 
