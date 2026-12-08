@@ -146,7 +146,9 @@ def expRefs : Key → List ExpRef
   | .wolfEta => [⟨0.3523, 0.0071, "navas_review_2024"⟩]
   | .sin2Theta12 => [
       ⟨0.307, 0.012, "esteban_nufit-60_2024_no_ic19"⟩,
-      ⟨0.308, 0.012, "esteban_nufit-60_2024_no_ic24_sk"⟩]
+      ⟨0.308, 0.012, "esteban_nufit-60_2024_no_ic24_sk"⟩,
+      ⟨0.3092, 0.0087, "juno_first_2026"⟩,
+      ⟨0.3085, 0.0073, "capozzi_post_juno_2025"⟩]
   | .sin2Theta23 => [
       ⟨0.561, 0.012, "esteban_nufit-60_2024_no_ic19"⟩,
       ⟨0.470, 0.017, "esteban_nufit-60_2024_no_ic24_sk"⟩]

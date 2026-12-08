@@ -10,6 +10,19 @@ comparison formula (A) from them.
 
 ## Native charged-current event
 
+- **The in-cycle amplitude κ₀ (2026-12-08).** `ConductionRule`: κ₀ = π/N over the N = 14
+  type-preserving channels (6 colour vector carriers + 8 spinor; the count is proved,
+  `HalfTurnMixing.quark_channels`). It rests on three readings (`HalfTurnAperture`): equal share
+  across the vector and spinor orbits (Closure's one price, cited), the channels together carry the
+  whole half-turn (normalization), and the transfer crosses the refresh through its half-turn
+  (aperture). Data: |Vus| = 0.22434(29) (global average) against π/14 = 0.22440 (+0.2 sigma) and
+  the finite-rotation reading sin(π/14) = 0.22252 (-6 sigma). So the generator reading holds for
+  quarks. One rule for both sectors then gives sin²θ₁₂ = π/10 = 0.3142, not the supplied
+  1/(2φ) = 0.3090: post-JUNO global 0.3085(73) puts π/10 at +0.8 sigma and 1/(2φ) at +0.1 sigma (JUNO
+  first data 0.3092(87); e8p references added). Open: derive the normalization and aperture readings,
+  and the quark/lepton amplitude-versus-probability split for the in-cycle transfer; then decide
+  whether `PMNS.sineSquared 0` becomes π/10 (it changes `PMNSIntervals` and the PMNS e8p rows).
+
 - **Zoom-out (2026-12-08): the event's shape is in place; three inputs are open.** `EventTransfer`
   has one event's label-change matrix `J κ` (three entries, one per carrier class), its unitary
   completion, and the cycle phase `Φ` (the only phase `J` can carry; `fc_corner`). The decay shape is
