@@ -30,6 +30,7 @@ variable {ιk ιp ιe ιb : Type*} [Fintype ιk] [Fintype ιp] [Fintype ιe] [Fi
 def scale (pk pp pe pb : Fin 4 → ℝ) : ℝ :=
   Real.sqrt (2 * pk 0) * Real.sqrt (2 * pp 0) * Real.sqrt (2 * pe 0) * Real.sqrt (2 * pb 0)
 
+omit [Fintype ιk] [Fintype ιp] [Fintype ιe] [Fintype ιb] in
 /-- **The `2E` amplitude is the record amplitude times the four normalizations.** -/
 theorem amp_norm (G : ℝ) (pk pp pe pb : Fin 4 → ℝ) (ek : ιk → Fin 4 → ℂ) (ep : ιp → Fin 4 → ℂ)
     (ee : ιe → Fin 4 → ℂ) (eb : ιb → Fin 4 → ℂ) (x : (ιk × ιp) × (ιe × ιb)) :
@@ -43,6 +44,7 @@ theorem amp_norm (G : ℝ) (pk pp pe pb : Fin 4 → ℝ) (ek : ιk → Fin 4 →
   push_cast
   ring
 
+omit [Fintype ιk] [Fintype ιp] [Fintype ιe] [Fintype ιb] in
 /-- **The square carries `(2E_k)(2E_p)(2E_e)(2E_b)`.** -/
 theorem normSq_amp_norm (G : ℝ) (pk pp pe pb : Fin 4 → ℝ) (hk : 0 ≤ pk 0) (hp : 0 ≤ pp 0)
     (he : 0 ≤ pe 0) (hb : 0 ≤ pb 0) (ek : ιk → Fin 4 → ℂ) (ep : ιp → Fin 4 → ℂ)
