@@ -3,6 +3,25 @@
 Masses are FC's rows and the record's preparation is derived (PMAction OVERVIEW). KA's open work is
 the labels a record carries (bridge (b), shared with PMAction and EP) and the node machine.
 
+## Work order (reviewed 2026-12-08)
+
+1. **Protocol: counted events.** Turns coherent exchange into registered events. Flavor leans on
+   "a transfer is a registered event" three times (the reactor and dressing outlets, the VEV
+   readout, and the forward-only order inside an event: a registered change is not undone, so no
+   route uses two reverse changes, `w = 0`). Doing it first may settle the factor-order question
+   Flavor needs without a full schedule.
+2. **`SubstrateSchedule` factor order.** Whatever item 1 leaves of the order inside one event and
+   the cycle phase's orientation (`FactorRepair` already orders a repair as colour then weak).
+3. **Address intertwiner.** The glue steps that change the generation: the charged-current event
+   itself, and its frame (which basis the current acts in).
+4. **Map: colour evolution.** The current's Map (`G ^ n`) as a record overlap; the pillar subset a
+   promotion pays (|Vcb|).
+5. **Toll: per-leg price.** The price per node leg before `α` is used per leg (Flavor's 13 path:
+   two legs and a boundary).
+6. **Survival: isolated colour.** EP confinement; feeds Hadrons, not Flavor.
+7. **Node machine** (workload and width, receiver contract, register ownership, typed-sector decay
+   contract): last; each needs 1 to 4.
+
 ## What Flavor needs (2026-12-08)
 
 PMFlavor is the charged-current event on this node network: its weights are path conductances

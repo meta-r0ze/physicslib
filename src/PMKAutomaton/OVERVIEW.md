@@ -19,7 +19,7 @@ module docstrings. Older round-by-round notes are in git history.
 | --- | --- | --- |
 | Amplitude propagation | Local unitary split, conserved norm (`SplitUpdate.update_unitary`, `update_population`) | Physical seeds, coin, factor order, sector admission |
 | Fermion on aligned roots | Exact Wilson domain-wall Hamiltonian; bare rates fixed; doublers gapped (`WilsonRoots`, `FixedWalk`) | Interacting coin, occupied mode |
-| Generations | Three keys; the clock reading separates all three (`GenerationClock`) | Key-to-family and key-to-tier maps |
+| Generations | Three keys; the clock reading separates all three (`GenerationClock`) | Key-to-tier and the family order are in FC (`MassHop.ladder_order`, `tierOf`); the frame map for the current is open (TODO, address intertwiner) |
 | Light spectrum | Closed-form per-type spectrum under Economy (`LightSpectrum`) | Carrier ratio, flip law, mode map |
 | Mass and cost | Line bound pi*Delta per refresh (`LineCount`); one event currency (`MassCurrency`) | Occupied lines; next-order first-generation phase |
 | Sector pillars | Capacity and Toll mechanisms (`SectorPillarsCPG`, `SectorToll`); Protocol and Governor at rest in PMAction `RestProtocol` | Map and Margin executions; physical instance |
