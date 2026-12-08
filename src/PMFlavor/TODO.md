@@ -19,7 +19,11 @@ comparison formula (A) from them.
   interface-limited boundary conduction across the unit boundary (the boundary the node paths run
   along, `across_along_dual`). Open: the amplitude-versus-probability split for the in-cycle
   transfer (`ConductionRule`): derive that a colour state's in-cycle coupling is a link admittance
-  and a lepton-axis state's is a passage through the reference's conductor.
+  and a lepton-axis state's is a passage through the reference's conductor. Tried (2026-12-08):
+  reading the refresh as the node, colour states reach it by two legs and lepton-axis states by one
+  (`NodeElimination`). The bare leg product gives amplitude π/14 (fits), but the Kron series rule the
+  node crossings use (`KronSeries`: two legs in series give w/2) gives π/28 (fails). So the split is
+  not the node's leg count; it needs its own reason.
 
 - **Zoom-out (2026-12-08): the event's shape is in place; three inputs are open.** `EventTransfer`
   has one event's label-change matrix `J κ` (three entries, one per carrier class), its unitary
