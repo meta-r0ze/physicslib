@@ -170,3 +170,10 @@ uniform probability. `expected_count_linear`: expected transitions add with unit
 weight `c₀`. `removal_subtracts`: removing transitions from a baseline lowers the
 count by their probability. `survival_factorizes`: survival is the product of
 per-pillar factors, so the exponential sits outside the sum.
+
+`RouteCount` applies Toll's count to routes inside one event. An event and its
+conjugate are separate transitions, so a route counts one extra event per
+backward change (`eventCount`). A route inside one counted event has no backward
+change (`one_event_iff`), so its operator is a power of the event's change
+(`one_event_route`, `one_event_second_order`). PMFlavor uses it for the order
+inside a charged-current event (`EventTransfer.counted_event_corner`).

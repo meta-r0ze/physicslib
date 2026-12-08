@@ -1,6 +1,7 @@
 import PMFlavor.TransferGraph
 import PMFlavor.GenerationWeak
 import PMConstants.CarrierActions
+import PersistenceMechanics.RouteCount
 
 /-!
 # The label changes of one charged-current event
@@ -57,12 +58,16 @@ Premise FC: the second-order term of one event is two successive forward changes
 FC is a unitary completion (`forward_completion`). The two forward steps `2 → 1 → 0` land on
 `0 ← 2` with `κ₂ κ₀` (`forward_two_step`), and the class-`1` entry `2 ← 0` gets nothing
 (`forward_corner`): FC is `w = 0`. Any power series in `A` (exponential, Cayley) uses
-reverse-reverse routes (`Nᴴ²/2` in `A²/2`), so it is not FC. FC is not derived: it reads
-`reverse_zero` as a statement about all routes inside one event. The data select it given the PM
+reverse-reverse routes (`Nᴴ²/2` in `A²/2`), so it is not FC. FC follows from Toll's count
+(`counted_event_corner`): a backward change is a change of the conjugate event, a separate counted
+transition (`reverse_zero`; `PersistenceMechanics.RouteCount.eventCount`), so a route inside one
+counted event has none (`one_event_iff`) and the only second-order route is `N * N`
+(`one_event_second_order`); the conjugate event's amplitude enters only as the depletion unitarity
+forces. Premise (cited, PM-1 Toll, `PersistenceMechanics.EventCount`): every transition is one
+counted event. The data select it given the PM
 amplitudes (`κ₀ = π/14`, `κ₂ = |V_cb|`, `κ₁ = s₁₃`, `Φ = 68.2°`): `w = 0` gives `|V_ub| = 0.00361`,
 `|V_td| = 0.00861` (data `0.00382(20)`, `0.00860(20)`); the exponential `w = ½` gives `0.0047` for
-both (`+4σ`, `−19σ`); `w = 1` swaps the two. So the class-`0` change (the refresh's own) comes
-first inside the event; deriving that order is open (PMFlavor TODO).
+both (`+4σ`, `−19σ`); `w = 1` swaps the two. So the data agree with the count.
 
 **The cycle phase.** Rephasing the label states leaves only the product of the three changes round
 the cycle, `κ₀κ₁κ₂` (`cycle_invariant`); its argument `Φ` is the holonomy of the directed 3-cycle,
@@ -242,6 +247,16 @@ theorem forward_corner (κ : Fin 3 → ℂ) (D : Matrix (Fin 3) (Fin 3) ℂ)
   simp only [Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_three, N_diag, N_10, N_21, mul_zero,
     zero_mul, add_zero]
   linear_combination (-(1 : ℂ) / 2) * h
+
+/-- **Forward composition from Toll's count.** Any second-order route inside one counted event
+(no conjugate-event step) is `N * N`, so with the forced depletion its class-`1` entry `2 ← 0` is
+zero: `w = 0`. -/
+theorem counted_event_corner (κ : Fin 3 → ℂ) (D : Matrix (Fin 3) (Fin 3) ℂ)
+    (hD2 : D + D = N κ * (N κ)ᴴ + (N κ)ᴴ * N κ) (r : PersistenceMechanics.RouteCount.Route)
+    (hl : r.length = 2) (h1 : PersistenceMechanics.RouteCount.eventCount r = 1) :
+    (PersistenceMechanics.RouteCount.routeOp (N κ) (N κ)ᴴ r - D) 2 0 = 0 := by
+  rw [PersistenceMechanics.RouteCount.one_event_second_order _ _ r hl h1]
+  exact forward_corner κ D hD2
 
 /-! ## The cycle phase -/
 

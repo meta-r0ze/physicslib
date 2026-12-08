@@ -5,11 +5,10 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
 
 ## Work order (reviewed 2026-12-08)
 
-1. **Protocol: counted events.** Turns coherent exchange into registered events. Flavor leans on
-   "a transfer is a registered event" three times (the reactor and dressing outlets, the VEV
-   readout, and the forward-only order inside an event: a registered change is not undone, so no
-   route uses two reverse changes, `w = 0`). Doing it first may settle the factor-order question
-   Flavor needs without a full schedule.
+1. **Protocol: counted events.** Turns coherent exchange into registered events. Flavor's order
+   inside one event is done from Toll's count alone (`PersistenceMechanics.RouteCount`, PMFlavor
+   `EventTransfer.counted_event_corner`: a backward change is a conjugate event, so one event has
+   only forward routes, `w = 0`). Left: the instrument itself (below).
 2. **`SubstrateSchedule` factor order.** Whatever item 1 leaves of the order inside one event and
    the cycle phase's orientation (`FactorRepair` already orders a repair as colour then weak).
 3. **Address intertwiner.** The glue steps that change the generation: the charged-current event
@@ -30,7 +29,6 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 
 | Flavor item | KA item (below) | What Flavor already knows |
 |---|---|---|
-| Order inside one event (`EventTransfer.forward_corner`, split `w`) | `SubstrateSchedule` (factor order) | Data select `w = 0`: the refresh's own (class-0) change first. `w = ½` (exponential) is `+4σ`/`−19σ` on \|Vub\|/\|Vtd\| |
 | The phase `Φ` and CP orientation | `SubstrateSchedule` (factor order), orientation classes (`FixedWalk`) | One phase, the cycle holonomy; `Φ = δ` at leading order; `δ = 68.2°` (or the right-triangle `67.7°`) fits |
 | Frames, PMNS row/column map | Address intertwiner (key-to-family) | Frames alone do not give the CKM; identity wire in both sectors gives \|V\| near 1 |
 | The current's Map (record overlap `K`) | Map pillar (colour evolution) | Map is `G ^ n` (`EventPassages`); \|Vcb\| reads the capacity and map pillars (`(π + χ)/(Z − Dπ)` is `Z_p(1)/Z_p(T − D)`), so each transfer type may pay a subset of the six pillars |

@@ -55,11 +55,6 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
 
 Each item names the KA work it waits on (KA TODO, "What Flavor needs").
 
-- **Order inside one event** (KA: factor order, `SubstrateSchedule`). `EventTransfer.forward_corner`:
-  the two-step amplitude splits between |Vub| and |Vtd| by `w`. With the PM amplitudes and
-  `Φ = 68.2°`, `w = 0` (the refresh's own class-`0` change first) fits both (0.00361, 0.00861 against
-  0.00382(20), 0.00860(20)); `w = ½` is `+4σ` and `−19σ`; `w = 1` swaps them. Derive `w = 0` from the
-  tick's factor order.
 - **The phase** (KA: orientation transport and factor order, `FixedWalk.orientation_classes`,
   `same_order_masses_can_differ`). The event has one phase, the cycle holonomy `Φ`; `fc_corner` is
   the standard |Vtd| law with `Φ = δ`. The CKM `δ = arctan(σ/χ)` and the right-triangle reading
