@@ -35,7 +35,7 @@ def expectedReads (r τ : ℝ) : ℝ := Real.exp (-(r * τ)) / (1 - Real.exp (-(
 theorem expected_reads_eq {r τ : ℝ} (h : 0 < r * τ) :
     ∑' n : ℕ, survival r ((n + 1) * τ) = expectedReads r τ := by
   have hq0 : 0 ≤ Real.exp (-(r * τ)) := (Real.exp_pos _).le
-  have hq1 : Real.exp (-(r * τ)) < 1 := Real.exp_lt_one.mpr (by linarith)
+  have hq1 : Real.exp (-(r * τ)) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
   have hs : ∀ n : ℕ, survival r ((n + 1) * τ) =
       Real.exp (-(r * τ)) * Real.exp (-(r * τ)) ^ n := by
     intro n
