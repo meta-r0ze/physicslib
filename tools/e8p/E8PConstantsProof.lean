@@ -241,8 +241,8 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     constructor <;> linarith [h.1, h.2]
   | sin2Theta12 =>
     have h := PMFlavor.Values.pmnsSin2_bounds (0 : Fin 3)
-    have h1 : (0.30901 : ℝ) < PMFlavor.Values.pmnsSin2 (0 : Fin 3) := by simpa using h.1
-    have h2 : PMFlavor.Values.pmnsSin2 (0 : Fin 3) < (0.30902 : ℝ) := by simpa using h.2
+    have h1 : (0.314159 : ℝ) < PMFlavor.Values.pmnsSin2 (0 : Fin 3) := by simpa using h.1
+    have h2 : PMFlavor.Values.pmnsSin2 (0 : Fin 3) < (0.314160 : ℝ) := by simpa using h.2
     norm_num [bounds, value]
     exact ⟨by linarith, by linarith⟩
   | sin2Theta23 =>

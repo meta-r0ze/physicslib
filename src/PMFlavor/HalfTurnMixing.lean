@@ -20,14 +20,13 @@ type. So the type-preserving channels are the sector's own vector carriers plus 
 * `lepton_channels`: `2` lepton-axis carriers + `8` spinor = `10`.
 
 **Values.** Quarks, amplitude: `s₁₂ = π/14`. Leptons, probability: the share `π/10`.
-`half_turn_golden`: the supplied solar value `1/(2φ)` is exactly `sin(π/10)`, the same half-turn over
-ten channels read as a finite rotation. One rule must cover both sectors: the generator `π/N` for both
-(solar `π/10`) or the finite rotation for both (Cabibbo `sin(π/14)`), unless the difference is derived
-(PMFlavor TODO). The comparisons with data are in `E8PConstants.CandidateTests`.
+One rule covers both sectors. The finite rotation `sin(π/N)` is excluded on the quark side
+(`sin(π/14)` is several sigma below `|V_us|`; `E8PConstants.CandidateTests`), so the share is the
+generator element `π/N` in both: `s₁₂ = π/14`, `sin²θ₁₂ = π/10` (`ConductionRule`).
 
 The amplitude-versus-probability split matches `NodeElimination` (quarks reach the reference node
-by two legs, lepton-axis states by one). Open: why the in-cycle share reads the generator element
-`π/N` (which would make the solar prediction `π/10`, `0.005` above `1/(2φ)`, resolvable by JUNO).
+by two legs, lepton-axis states by one). The generator reading is fixed by the quark data; its
+derivation from the refresh is open (PMFlavor TODO).
 -/
 
 namespace PMFlavor.HalfTurnMixing
@@ -44,18 +43,5 @@ theorem quark_channels :
 theorem lepton_channels :
     (Finset.univ.filter fun v : V => onLepton v = true).card + Fintype.card (Carrier 1) = 10 := by
   rw [lepton_axis_split.2, carrier_card]
-
-theorem half_turn_sine : Real.sin (Real.pi / 10) = (Real.sqrt 5 - 1) / 4 := by
-  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
-  rw [← Real.cos_pi_div_two_sub, show Real.pi / 2 - Real.pi / 10 = 2 * (Real.pi / 5) by ring,
-    Real.cos_two_mul, Real.cos_pi_div_five]
-  linear_combination (1 / 8) * h5
-
-theorem half_turn_golden :
-    Real.sin (Real.pi / 10) = 1 / (2 * ((1 + Real.sqrt 5) / 2)) := by
-  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
-  have hpos : 0 < 2 * ((1 + Real.sqrt 5) / 2) := by positivity
-  rw [half_turn_sine, eq_div_iff hpos.ne']
-  linear_combination (1 / 4) * h5
 
 end PMFlavor.HalfTurnMixing

@@ -9,8 +9,8 @@ enclosures for `π` and `√5`. These enclosures are proved, not measured inputs
 Measured PDG/NuFIT comparisons live in `E8PConstants.FlavourPulls`, which is **not**
 imported by the CKM/PMNS derivation modules.
 
-`φ` itself is now derived (`GoldenGeometry.pentagon_ratio_eq_phi`, `SixHundredCell`); the solar
-form `1/(2φ)` that uses it is still supplied.
+`φ` itself is derived (`GoldenGeometry.pentagon_ratio_eq_phi`, `SixHundredCell`). It enters the
+geometric Jarlskog comparison (`CKM.pm3J`); the solar angle no longer uses it (`ConductionRule`).
 -/
 
 noncomputable section

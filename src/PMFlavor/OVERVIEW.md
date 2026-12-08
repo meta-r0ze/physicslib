@@ -107,7 +107,7 @@ names/provenance live in [Catalog.lean](../../tools/e8p/E8PConstants/Catalog.lea
 | Separate geometric J: `jarlskog_geo` | `CKM.pm3J_bounds`, `papers_disagree`; `JarlskogReview.ratio_window`. | P separate geometric proposal. It differs from the matrix invariant; these are not two equal definitions of physical J. |
 | Wolfenstein: `wolf_lambda`, `wolf_A`, `wolf_rho`, `wolf_eta` | `Wolfenstein` bounds; `WolfensteinBar.zbar_eq`, `rhoBar_bounds`, `etaBar_bounds`. | D coordinates of the same supplied CKM matrix. The rho/eta rows are barred; physical current/basis identification O. |
 | CKM phase / triangle: [e8p experimental-comparison leaf](../../tools/e8p/E8PConstants/PMFlavor/ExperimentalPulls.lean) | `CPPhases`, `TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`. | P arctan(sigma/chi) and input angles; O physical flux/orientation and sector frames. |
-| PMNS solar: `sin2_theta12` | `GoldenGeometry.pentagon_ratio_eq_phi`, `SixHundredCell`; `HalfTurnMixing.half_turn_golden`. | D golden ratio and sine identity. P solar function 1/(2phi); O why it differs from the aperture share pi/10. |
+| PMNS solar: `sin2_theta12` | `ConductionRule.lepton_rule`, `HalfTurnMixing.lepton_channels`, `HalfTurnAperture.in_cycle_lepton`. | D channel count 10 and sin^2 theta12 = pi/10. P aperture readings (shared with the quark pi/14). |
 | PMNS atmospheric: `sin2_theta23` | `FlavourInvariants.atmos_eq`, `PMNSGeometry.atmospheric_role_form`; `Theta23Wall.common_wall_cancels`. | P supplied strain formula. O generation-dependent current asymmetry; a common wall factor cancels. |
 | PMNS reactor: `sin2_theta13` | `FlavourInvariants.reactor_eq`, `PMNSGeometry.reactor_role_form`. | D count arithmetic sigma-chi. P conductance readout and outlet identification; O native current probability. |
 | PMNS entries / J: `pmns_e11` through `pmns_e33`, `pmns_jarlskog` | `PMNS` exact unitarity; `PMNSIntervals.squared_entry_bounds`, `jarlskog_bounds`; `ReferenceFlavour.paper_on_rule`. | P angle formulas, reference-column/basis reading and CP orientation branch. O physical mass eigenstates and key/family map. |
@@ -163,7 +163,7 @@ The canonical placement is KA `TypedModes`: spacetime spin and walls are separat
 | --- | --- | --- |
 | Alpha inverse | `PMSubstrate.geometricIndex`; CKM wrapper deleted. | Same value. Model bounds are computed certificates, not measured inputs. |
 | D, nu, sigma, chi, Delta | `PMSubstrate.E8Values`; local aliases deleted. | `ChordBranch` reads a count explicitly. `WolfensteinBar.apexDenominator` is a different scalar. |
-| Golden ratio | `FlavourConstants.φ` | CKM and geometric-J comparison read the same constant. Its solar functional use is still P. |
+| Golden ratio | `FlavourConstants.φ` | Read by the geometric-J comparison (`CKM.pm3J`). The solar angle does not use it. |
 | Hypercharge | `CarrierRepresentation.carrierStandard.l/n`; local YL/Yn deleted. | `MassTermLaw` retains bilinear/insertion bookkeeping under its explicit event contract. |
 | Omitted-class set | `PMAction.GenerationEncoding.occupiedClasses` | Local pair-of-missing copy deleted; incidence proofs use this set. |
 | Spectral frames | `PMAction.FlavourEvolution.hamiltonian`, `LinkExpansion.genDiag` | `MassMixing` keeps frame-freedom theorems; duplicate matrix definitions deleted. These are not scalar particle masses. |

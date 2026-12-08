@@ -10,24 +10,20 @@ comparison formula (A) from them.
 
 ## Native charged-current event
 
-- **The in-cycle amplitude κ₀ (2026-12-08).** `ConductionRule`: κ₀ = π/N over the N = 14
-  type-preserving channels (6 colour vector carriers + 8 spinor; the count is proved,
-  `HalfTurnMixing.quark_channels`). It rests on three readings (`HalfTurnAperture`): equal share
-  across the vector and spinor orbits (Closure's one price, cited), the channels together carry the
-  whole half-turn (normalization), and the transfer crosses the refresh through its half-turn
-  (aperture). Data: |Vus| = 0.22434(29) (global average) against π/14 = 0.22440 (+0.2 sigma) and
-  the finite-rotation reading sin(π/14) = 0.22252 (-6 sigma). So the generator reading holds for
-  quarks. One rule for both sectors then gives sin²θ₁₂ = π/10 = 0.3142, not the supplied
-  1/(2φ) = 0.3090: post-JUNO global 0.3085(73) puts π/10 at +0.8 sigma and 1/(2φ) at +0.1 sigma (JUNO
-  first data 0.3092(87); e8p references added). Open: derive the normalization and aperture readings,
-  and the quark/lepton amplitude-versus-probability split for the in-cycle transfer; then decide
-  whether `PMNS.sineSquared 0` becomes π/10 (it changes `PMNSIntervals` and the PMNS e8p rows).
+- **The in-cycle amplitude κ₀.** `ConductionRule`: κ₀ = π/N over the type-preserving channels
+  (N = 14 for quarks, 10 for leptons; counts proved, `HalfTurnMixing`). The quark data fix the
+  generator reading (π/14 = 0.22440 against |Vus| = 0.22434(29); sin(π/14) is -6 sigma), and the one
+  rule for both sectors gives the solar angle `PMNS.sineSquared 0 = π/10` (adopted 2026-12-08;
+  +0.6 sigma to JUNO first data, +0.8 sigma to the post-JUNO global fit). Open: derive the three
+  readings it rests on (`HalfTurnAperture`: equal share across the vector and spinor orbits, the
+  normalization that the channels carry the whole half-turn, the aperture crossing), and the
+  amplitude-versus-probability split for the in-cycle transfer.
 
 - **Zoom-out (2026-12-08): the event's shape is in place; three inputs are open.** `EventTransfer`
   has one event's label-change matrix `J κ` (three entries, one per carrier class), its unitary
   completion, and the cycle phase `Φ` (the only phase `J` can carry; `fc_corner`). The decay shape is
   PMAction `CompositeTransition` with Map `|V|^2` (`DecayChannel`). Open: the three amplitudes `κ c`
-  (in-cycle: `ConductionRule`, a supplied aperture; other-wall node: `TransferAmplitude`;
+  (in-cycle: `ConductionRule`, π/N, readings open; other-wall node: `TransferAmplitude`;
   reference-wall node: none), the phase `Φ`, and the frames (whether the observed matrix is `J` or
   `U_uᴴ J U_d`). Two routes, to be decided by a constraint, not chosen:
   * amplitudes route: `V = J`, the `κ c` from carrier geometry;
@@ -63,7 +59,6 @@ comparison formula (A) from them.
   (`TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`) gives |Vus| = 0.2278, 1.5 % above
   `CKM.s12`; the leading form is not exact at that level. The retired route (`TextureZeroReadout`, up rotation zero) gave ms/md = 19.196.
 
-- Derive one on/off-axis in-cycle readout law; the supplied solar sine differs from the aperture share (`ConductionRule.sine_reading_differs`).
 - Derive the atmospheric asymmetry from actual current strengths, not a common wall multiplier (`Theta23Wall.common_wall_cancels`, `wall_only`).
 - Identify the reactor and dressing outlets as one physical channel count, then derive their readout (`PMNSGeometry.reactor_role_form`, `DressingChannels.dilation_three`).
 - Derive the common outlet scalar on the admitted quark channels and its muon calibration (`DressingInheritance.calibrated_contact_deficit`); the spectral/chiral scales come from the selected PMAction generator.

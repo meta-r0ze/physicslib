@@ -1,4 +1,4 @@
-import PMFlavor.PMNS
+import PMFlavor.FlavourConstants
 
 /-! **Geometric golden ratio.**
 
@@ -10,7 +10,8 @@ d * d = 1 * 1 + 1 * d,
 ```
 
 i.e. `d² = 1 + d`.  The root above one is the golden ratio.  The 600-cell
-contains pentagons, so this is the 5-fold aperture used by the solar angle.
+contains pentagons (`SixHundredCell`).  The solar angle does not use it: it is the
+in-cycle share `π/10` (`ConductionRule`).
 -/
 
 noncomputable section
@@ -29,12 +30,6 @@ theorem pentagon_ratio_eq_phi {d : ℝ} (hd : 1 < d) (h : d ^ 2 = 1 + d) :
       _ = Real.sqrt 5 := by rw [hsq]
   unfold FlavourConstants.φ
   linarith
-
-/-- The pentagon aperture gives the solar squared sine. -/
-theorem solar_sineSq_eq {d : ℝ} (hd : 1 < d) (h : d ^ 2 = 1 + d) :
-    1 / (2 * d) = PMNS.sineSquared 0 := by
-  rw [pentagon_ratio_eq_phi hd h]
-  simp [PMNS.sineSquared]
 
 
 end PMFlavor.GoldenGeometry

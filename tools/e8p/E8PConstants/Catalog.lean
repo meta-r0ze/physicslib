@@ -175,10 +175,10 @@ def bounds : Key → Rat × Rat
   | .wolfA => (0.8200, 0.8207)
   | .wolfRho => (0.1411, 0.1412)
   | .wolfEta => (0.3522, 0.3523)
-  | .sin2Theta12 => (0.30901, 0.30902)
+  | .sin2Theta12 => (0.314159, 0.31416)
   | .sin2Theta23 => (0.57479, 0.57481)
   | .sin2Theta13 => (0.0218920, 0.0218921)
-  | .pmnsJ => (-0.0217, -0.0215)
+  | .pmnsJ => (-0.0222, -0.0219)
   | .delta => (43, 43) | .nu => (16, 16) | .sigma => (5, 5) | .chi => (2, 2) | .dimD => (4, 4)
   | .cap => (135.0884, 135.0885)
   | .mapT => (2, 2) | .protocol => (-1/167, -1/167) | .governor => (-2/43, -2/43)
@@ -194,14 +194,14 @@ def bounds : Key → Rat × Rat
   | .alphaG => ((17517995 : Rat) / (10 : Rat)^52, (17517996 : Rat) / (10 : Rat)^52)
   | .boundaryStorage => (2/3, 2/3)
   | .beta0 => (9, 9)
-  | .pmnsE11 => (0.6758, 0.6759)
-  | .pmnsE12 => (0.3022, 0.3023)
+  | .pmnsE11 => (0.6708, 0.6709)
+  | .pmnsE12 => (0.3072, 0.3073)
   | .pmnsE13 => (0.0218, 0.0219)
-  | .pmnsE21 => (0.0888, 0.089)
-  | .pmnsE22 => (0.3488, 0.349)
+  | .pmnsE21 => (0.0914, 0.0915)
+  | .pmnsE22 => (0.3463, 0.3464)
   | .pmnsE23 => (0.5622, 0.5623)
-  | .pmnsE31 => (0.2352, 0.2353)
-  | .pmnsE32 => (0.3488, 0.349)
+  | .pmnsE31 => (0.2377, 0.2378)
+  | .pmnsE32 => (0.3463, 0.3464)
   | .pmnsE33 => (0.4158, 0.416)
   | .tauRatio => (3477.36, 3477.37)
   | .bOverS => (54.027, 54.029)
@@ -649,9 +649,9 @@ def Key.leanFormula : Key → String
   | .wolfA => "PMFlavor.Wolfenstein.mag PMFlavor.Wolfenstein.matrix 1 2 / PMFlavor.Wolfenstein.wLam ^ 2"
   | .wolfRho => "PMFlavor.CKM.c12 * PMFlavor.CKM.s13 * (PMFlavor.WolfensteinBar.P * Real.cos PMFlavor.CKM.δ + PMFlavor.WolfensteinBar.R) / (PMFlavor.CKM.s23 * PMFlavor.WolfensteinBar.apexDenominator)"
   | .wolfEta => "PMFlavor.CKM.c12 * PMFlavor.CKM.s13 * PMFlavor.WolfensteinBar.P * Real.sin PMFlavor.CKM.δ / (PMFlavor.CKM.s23 * PMFlavor.WolfensteinBar.apexDenominator)"
-  | .sin2Theta12 => "![1 / (2 * PMFlavor.FlavourConstants.φ), (1 + Real.pi / 21) / 2, 3 / PMSubstrate.geometricIndex] 0"
-  | .sin2Theta23 => "![1 / (2 * PMFlavor.FlavourConstants.φ), (1 + Real.pi / 21) / 2, 3 / PMSubstrate.geometricIndex] 1"
-  | .sin2Theta13 => "![1 / (2 * PMFlavor.FlavourConstants.φ), (1 + Real.pi / 21) / 2, 3 / PMSubstrate.geometricIndex] 2"
+  | .sin2Theta12 => "![Real.pi / 10, (1 + Real.pi / 21) / 2, 3 / PMSubstrate.geometricIndex] 0"
+  | .sin2Theta23 => "![Real.pi / 10, (1 + Real.pi / 21) / 2, 3 / PMSubstrate.geometricIndex] 1"
+  | .sin2Theta13 => "![Real.pi / 10, (1 + Real.pi / 21) / 2, 3 / PMSubstrate.geometricIndex] 2"
   | .pmnsJ => "(PMFlavor.PMNS.matrix 0 0 * PMFlavor.PMNS.matrix 1 1 * (starRingEnd ℂ) (PMFlavor.PMNS.matrix 0 1) * (starRingEnd ℂ) (PMFlavor.PMNS.matrix 1 0)).im"
   | .delta => "↑PMSubstrate.baseline.period"
   | .nu => "↑PMSubstrate.baseline.sectorChannels"

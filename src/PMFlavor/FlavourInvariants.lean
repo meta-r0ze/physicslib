@@ -10,8 +10,8 @@ CKM and PMNS own the formula definitions. E8Values owns D, nu, sigma and chi.
 This module contains arithmetic identities only: no second formula ledger and
 no local constant aliases. The identities do not derive the functional forms.
 The aperture, transfer readout, atmospheric strain, phase and CP branch still
-need their stated application inputs. The golden ratio is derived by
-GoldenGeometry/SixHundredCell; choosing the solar function of it is supplied.
+need their stated application inputs. The solar angle is the in-cycle share
+`π/10` over the ten type-preserving lepton channels (`ConductionRule.lepton_rule`).
 The reference outlet deficit is upstream in PMConstants.FlavourDressing;
 its physical charged-current inheritance remains conditional. Comparisons
 with measured entries live in tools/e8p, not here.
@@ -28,7 +28,7 @@ theorem vcb_eq_ : CKM.vcb = (Real.pi+chi) / (PMSubstrate.geometricIndex-(D : ℝ
   rw [chi_eq,D_eq]; rfl
 theorem delta_eq_ : CKM.δ = Real.arctan ((sigma : ℝ)/chi) := by
   rw [sigma_eq,chi_eq]; rfl
-theorem solar_eq : PMNS.sineSquared 0 = 1 / (2*FlavourConstants.φ) := rfl
+theorem solar_eq : PMNS.sineSquared 0 = Real.pi / 10 := rfl
 theorem atmos_eq : PMNS.sineSquared 1 = (1/(chi : ℝ))*(1+Real.pi/((nu : ℝ)+sigma)) := by
   rw [nu_eq,sigma_eq,chi_eq]
   norm_num [PMNS.sineSquared]; ring

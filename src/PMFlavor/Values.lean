@@ -127,12 +127,12 @@ theorem sin2Beta_bounds : (0.7019 : ℝ) < sin2Beta ∧ sin2Beta < 0.7023 :=
   TriangleAngles.sin2β_bounds
 theorem gammaDeg_bounds : (68.16 : ℝ) < gammaDeg ∧ gammaDeg < 68.17 := TriangleGamma.gamma_degrees
 theorem pmnsSin2_bounds (j : Fin 3) :
-    ![0.30901, 0.57479, 0.0218920] j < pmnsSin2 j ∧ pmnsSin2 j < ![0.30902, 0.57481, 0.0218921] j :=
+    ![0.314159, 0.57479, 0.0218920] j < pmnsSin2 j ∧ pmnsSin2 j < ![0.314160, 0.57481, 0.0218921] j :=
   PMNSIntervals.input_bounds j
 theorem pmnsEntry_bounds (i j : Fin 3) :
     PMNSIntervals.lower i j < pmnsEntry i j ∧ pmnsEntry i j < PMNSIntervals.upper i j :=
   PMNSIntervals.squared_entry_bounds i j
-theorem pmnsJarlskog_bounds : (-0.0217 : ℝ) < pmnsJarlskog ∧ pmnsJarlskog < -0.0215 :=
+theorem pmnsJarlskog_bounds : (-0.0222 : ℝ) < pmnsJarlskog ∧ pmnsJarlskog < -0.0219 :=
   PMNSIntervals.jarlskog_bounds
 theorem q2_eq : q2 = 515 / 516 := rfl
 

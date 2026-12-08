@@ -2,7 +2,9 @@ import PMFlavor.CKMDressing
 import PMFlavor.FlavourConstants
 
 /-! The complete proposed Dirac-PMNS matrix, not only its four input numbers.
-The three angles are supplied formulas. The phase is not: it is fixed by the
+The solar angle is the in-cycle share `π/10` over the ten type-preserving lepton channels
+(`ConductionRule.lepton_rule`); the atmospheric and reactor angles are supplied formulas. The phase is
+not supplied: it is fixed by the
 persistence sum rule `|U_μ2| = |U_τ2|` (`ReferenceFlavour`), on the `sin δ < 0`
 branch. All unitarity and CP statements are conditional on the angle formulas. No generation selection, neutrino mass spectrum or Dirac-only law
 is obtained by inserting them in a standard parametrization. -/
@@ -10,22 +12,17 @@ noncomputable section
 namespace PMFlavor.PMNS
 open Matrix
 
-/-- The three supplied squared sines, in 12, 23, 13 order. -/
+/-- The three squared sines, in 12, 23, 13 order. Solar: the in-cycle share `π/10`
+(`ConductionRule.lepton_rule`). Atmospheric and reactor: supplied. -/
 def sineSquared : Fin 3 → ℝ :=
-  ![1/(2*FlavourConstants.φ), (1+Real.pi/21)/2, 3/PMSubstrate.geometricIndex]
+  ![Real.pi/10, (1+Real.pi/21)/2, 3/PMSubstrate.geometricIndex]
 
 theorem sineSquared_range (j : Fin 3) : 0<sineSquared j ∧ sineSquared j<1 := by
-  have hφ : 1<FlavourConstants.φ := by
-    have h:=FlavourConstants.sqrt5_b
-    unfold FlavourConstants.φ
-    linarith
   have hai := CKM.ai_bounds
   have hp := FlavourConstants.pi_b
   fin_cases j
-  · change 0<1/(2*FlavourConstants.φ) ∧ 1/(2*FlavourConstants.φ)<1
-    constructor
-    · positivity
-    · rw [div_lt_one (by positivity)]; linarith
+  · change 0<Real.pi/10 ∧ Real.pi/10<1
+    constructor <;> linarith [hp.1,hp.2]
   · change 0<(1+Real.pi/21)/2 ∧ (1+Real.pi/21)/2<1
     constructor <;> linarith
   · change 0<3/PMSubstrate.geometricIndex ∧ 3/PMSubstrate.geometricIndex<1

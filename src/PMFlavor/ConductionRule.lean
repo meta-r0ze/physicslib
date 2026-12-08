@@ -1,7 +1,7 @@
 import PMFlavor.HalfTurnAperture
 import PMFlavor.TransferGraph
-import PMFlavor.FlavourConstants
 import PMFlavor.CKM
+import PMFlavor.PMNS
 
 /-!
 # One rule for the in-cycle transfer in both sectors
@@ -20,12 +20,11 @@ How a conductance becomes a mixing observable is the rule the node crossings alr
 Applied to the in-cycle share with no sine: `quark_rule`, `s₁₂ = π/14` (`= CKM.s12`), and
 `lepton_rule`, `sin²θ₁₂ = π/10`.
 
-The supplied solar value `1/(2φ)` is `sin(π/10)` (`HalfTurnMixing.half_turn_golden`): it applies a
-sine to the share, which the quark side does not do (`sine_reading_differs`: `π/10 − sin(π/10)` lies
-in `(0.005, 0.006)`). So with one rule for both sectors the in-cycle transfer predicts
-`sin²θ₁₂ = π/10 = 0.3142`, not `1/(2φ) = 0.3090`. The pentagon source of `φ` (`GoldenGeometry`,
-`SixHundredCell`) is geometry without a transfer mechanism. Falsification: a measured `sin²θ₁₂`
-resolved below `π/10` (JUNO's full precision separates the two values).
+`PMNS.sineSquared 0` is this share (`lepton_rule`). The finite-rotation reading `sin(π/N)` (which
+gave the earlier solar form `sin(π/10) = 1/(2φ) = 0.3090`) is retired: on the quark side it gives
+`sin(π/14) = 0.22252`, several sigma below `|V_us|`, while `π/14 = 0.22440` fits
+(`E8PConstants.CandidateTests.quark_share_fits`, `rotation_excluded`). One rule for both sectors
+then fixes `sin²θ₁₂ = π/10 = 0.3142` (JUNO first data `0.3092 ± 0.0087`, `+0.6σ`).
 
 Premises inherited: the aperture reading and its normalization (`HalfTurnAperture`), and that the
 quark/lepton amplitude-versus-probability split of the node crossings applies to the in-cycle
@@ -43,18 +42,7 @@ theorem quark_rule : share 14 = CKM.s12 := by
   unfold share CKM.s12; norm_num
 
 /-- **Lepton rule: the share is the mixing probability, `sin²θ₁₂ = π/10`.** -/
-theorem lepton_rule : share 10 = Real.pi / 10 := by
-  unfold share; norm_num
-
-/-- **The supplied solar value applies a sine to the share.** -/
-theorem sine_reading_differs :
-    Real.sin (Real.pi / 10) = 1 / (2 * FlavourConstants.φ) ∧
-      0.005 < Real.pi / 10 - Real.sin (Real.pi / 10) ∧
-      Real.pi / 10 - Real.sin (Real.pi / 10) < 0.006 := by
-  have hg := HalfTurnMixing.half_turn_golden
-  have hs := HalfTurnMixing.half_turn_sine
-  have h5 := FlavourConstants.sqrt5_b
-  have hp1 := Real.pi_gt_d4; have hp2 := Real.pi_lt_d4
-  refine ⟨by rw [hg]; rfl, ?_, ?_⟩ <;> rw [hs] <;> linarith
+theorem lepton_rule : share 10 = PMNS.sineSquared 0 := by
+  unfold share; norm_num [PMNS.sineSquared]
 
 end PMFlavor.ConductionRule

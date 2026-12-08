@@ -16,8 +16,9 @@ framework actually makes, each with its proof, so a fit can be run against them.
 This module is that ledger. Every claim below is a theorem with no measured input;
 each is stated so that a future measurement can refute it.
 
-**Unconditional relative to the supplied model inputs** — the six angle
-ansätze, the supplied solar function of the derived golden ratio `φ`, and the Cabibbo dressing `q² = 515/516`. These
+**Unconditional relative to the supplied model inputs** — the angle
+ansätze (the solar and Cabibbo angles are the in-cycle share `π/N`, `ConductionRule`, on readings
+still open), and the Cabibbo dressing `q² = 515/516`. These
 are not unconditional consequences of E8.
 
 * `wEta_gt_wRho` — `ρ̄ < η̄`: the CKM unitarity-triangle apex lies above the `ρ̄`
