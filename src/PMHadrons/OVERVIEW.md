@@ -89,15 +89,20 @@ parts enter only through structural facts. This is why no ledger is "constituent
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | hold | meson `χ + σℓ` cells (`ℓ` line-tier parts, `StrangeCarrier`); baryon `Δ²` cone (`NucleonBase`) | `Δ²` | `Δ²` | `2α⁻¹` | `2α⁻¹` | `7α⁻¹` | `7α⁻¹` |
 | charged (`electric ≠ 0`) | a charge load `-α x` | `-α(D+1/D)` | none | `-α(σ-χ)/χ` | none | `-α(σ-χ)/χ` | none |
-| closure (`HadronForm.Closes`: both time orientations covered with one sign; FC rule) | `-πD` | yes (`proton_closes`) | yes | none (`pionPlus_open`) | none (`pion0_open`) | none (`kaonPlus_open`) | closes (`kaon0_closes`); ledger: none |
+| closure (`HadronForm.Closes`: both time orientations covered with one sign; FC rule) | `-πD` | yes (`proton_closes`) | yes | none (`pionPlus_open`) | none (`pion0_open`) | none (`kaonPlus_open`) | none (`kaon0_open`) |
 | other residual | not derived | `-1/D`, Toll, Margin | `-1/D`, `σ/2`, Toll, Margin | `-σχ + 1/(ν-χ) + σ + D` | `-σχ + 1/(ν-χ)` | `-σ + Dπ - 1/√2` | `-σ + Dσ - 2π/(ν-χ)` |
 
-What holds across all six proposed ledgers: the hold rule (meson cells, baryon cone), and the charge
-load, present exactly when the composite is charged (its coefficient differs between baryon and
-meson). The covering switch holds for the nucleons and the pions; the kaons match only in their
-difference (K⁺ − K⁰ contains `+Dπ`). Open: why a baryon holds the cone and a meson cells (both own a
-sphere; candidate: a baryon's colour total is readable only for the whole, `NucleonInterface`), the
-charge-load coefficient, and every "other residual" entry.
+What holds across all six proposed ledgers:
+
+* **closure decides the hold.** A part at rest covers its closing time orientations, a moving part
+  its whole line, a conjugate with the opposite sign (`HadronForm.cover`). Exactly the baryons close
+  (all parts one sign); exactly the baryons hold the `Δ²` cone and carry `-πD`; the mesons (a part
+  and a conjugate) stay open and hold `χ + σℓ` cells;
+* **the charge load** is present exactly when the composite is charged (its coefficient differs
+  between baryon and meson).
+
+Left over: `K⁺`'s `+Dπ`, the charge-load coefficient, why a closed composite's hold is the cone, and
+every "other residual" entry.
 
 ## Modules
 

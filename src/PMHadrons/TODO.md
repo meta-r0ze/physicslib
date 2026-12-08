@@ -9,12 +9,13 @@ tests of other results.
 
 ## The hadron template (OVERVIEW, "General form")
 
-- **Closure switch.** Read from the parts (`HadronForm.Closes`, 2026-12-08): nucleons and `K0` close,
-  pions and `K+` do not. Left: the nucleon's `CompositeExecution` satisfies
-  `CorrectionsII.SplitPricing` (the saving in the whole, the inclusion in the pair).
-- **Baryon hold.** Why a baryon holds the `Delta^2` cone (`NucleonBase`) and a meson `chi + sigma l`
-  cells (`HadronForm`), when both own a sphere. Candidate: a baryon's colour total is readable only
-  for the whole (`NucleonInterface.three_parts_total_readable`).
+- **Closure switch.** Read from the parts (`HadronForm.Closes`, 2026-12-08): exactly the nucleons
+  close; pions and kaons do not (a moving part covers its whole line, a conjugate with `-1`). Left:
+  the nucleon's `CompositeExecution` satisfies `CorrectionsII.SplitPricing` (the saving in the whole,
+  the inclusion in the pair).
+- **Closed hold.** Exactly the closed composites hold the `Delta^2` cone (`NucleonBase`), the open
+  ones `chi + sigma l` cells (`HadronForm`). Derive why a closed sphere's hold is the one-cycle
+  causal cone (Margin's cone, `causal_cone_card`).
 - **Charge load.** One switch (`HadronForm.charged_switches`), two coefficients: baryon
   `alpha (D + 1/D)`, meson `alpha (sigma - chi)/chi`. Derive the coefficient.
 - **Template.** `hold + switched terms`, checked against each proposed ledger. Then derive what is
@@ -22,8 +23,8 @@ tests of other results.
   `MesonLines.cell_is_minimal_defect`): the pions (`pion0Footprint`, `pionPlusFootprint`), the kaons
   (`kaon0Footprint`, `kaonPlusFootprint`), the nucleons (`protonFootprint`, `neutronFootprint`, and
   the base's `-1/D`).
-- **Kaon test of FC's covering rule.** The rule gives K+ (`u sbar`) no term and K0 (`d sbar`)
-  `-pi D`; the proposed ledgers have `+D pi` and `-2 pi/(nu - chi)`. Decide it with the derived kaon
+- **K+'s `+D pi`.** With a moving part covering its line, the rule gives neither kaon a covering
+  term, matching K0; K+'s proposed `+D pi` is the one left over. Decide it with the derived kaon
   residuals.
 - **Quark rows.** Parts' masses do not enter a hadron's mass (colour rows are ratios only, FC
   `ReadoutScale`). Check that no hadron result uses a quark mass, and remove the `eta`-and-integer

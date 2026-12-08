@@ -24,8 +24,9 @@ composite (`Composite`), so they are decided, not declared.
   nothing. The composite closes its sphere when both orientations are covered with the same sign.
   `proton_closes`, `neutron_closes`; the pions do not close (`pion0_open`: `u ubar` covers the two
   orientations with opposite signs; `pionPlus_open`: `u dbar` leaves one orientation uncovered);
-  `kaonPlus_open`; `kaon0_closes`. The nucleons and pions match their proposed ledgers (`-pi D` only
-  in the nucleons); the kaons are the known mismatch (TODO, kaon test).
+  the kaons do not (`kaonPlus_open`, `kaon0_open`: the moving `sbar` covers both orientations with
+  `-1`). So exactly the baryons close, and exactly the baryons hold the cone and carry `-pi D`
+  in the proposed ledgers; the mesons hold cells. One proposed term is left over: `K+`'s `+D pi`.
 
 The hold rule for baryons (the cone) is not read here yet (TODO).
 -/
@@ -70,8 +71,9 @@ theorem charged_switches :
 
 /-- A constituent's signed cover of time orientation `t`. A first-generation quark at rest covers
 the orientations on which it closes every branch (`MassHop.closingOrientations`) with `+1`; its
-conjugate runs on the `-E` branch, reversing the orientation, with `-1`. Other constituents cover
-nothing: a moving record books no covering. -/
+conjugate runs on the `-E` branch, reversing the orientation, with `-1`. A moving quark (any other
+key) carries the whole covering in its line (FC `LightPair`, `CoveringAtRest`: no row term, but a
+cover): both orientations, `+1`, or `-1` for its conjugate. Leptons and bosons cover nothing. -/
 def cover (o : Object) (t : Bool) : ℤ :=
   match o with
   | .inl (anti, g, .inl (c, s)) =>
@@ -82,7 +84,7 @@ def cover (o : Object) (t : Bool) : ℤ :=
         else
           (if t ∈ PMFermionConstants.MassHop.closingOrientations 1 (.inl (c, s))
               (.inr (.inl (c, s))) then 1 else 0)
-      else 0
+      else if anti then -1 else 1
   | _ => 0
 
 /-- The net cover of orientation `t`. -/
@@ -100,7 +102,7 @@ theorem cover_d (c : Fin 3) (t : Bool) : cover (d c) t = 1 := by
 theorem cover_dbar (c : Fin 3) (t : Bool) : cover (dbar c) t = -1 := by
   simp [cover, dbar, quark, (PMFermionConstants.MassHop.closing_orientations c).2.1]
 
-theorem cover_sbar (c : Fin 3) (t : Bool) : cover (sbar c) t = 0 := by
+theorem cover_sbar (c : Fin 3) (t : Bool) : cover (sbar c) t = -1 := by
   simp [cover, sbar, quark, strange_ne_light]
 
 /-- u covers one orientation `a`; its conjugate covers the reversed one with `-1`. -/
@@ -153,11 +155,9 @@ theorem kaonPlus_open : ¬ Closes kaonPlus := by
     h0, cover_sbar]
   cases a <;> norm_num
 
-theorem kaon0_closes : Closes kaon0 := by
-  left
-  constructor <;>
-  (simp only [netCover, kaon0, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, cover_d,
-      cover_sbar]
-   norm_num)
+theorem kaon0_open : ¬ Closes kaon0 := by
+  simp only [Closes, netCover, kaon0, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+    cover_d, cover_sbar]
+  norm_num
 
 end PMHadrons.HadronForm
