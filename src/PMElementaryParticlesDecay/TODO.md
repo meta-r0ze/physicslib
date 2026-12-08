@@ -34,9 +34,13 @@ at most `12 (m/M_W)⁴`, about `3.5e-11`).
 **Open, in order** (B4 is the critical path; B6 to B9 need its integrand):
 1. **B4 F1 on the substrate.**
    (a) Basis: done. `RadiativeDiagrams` is written in `VATrace.g`, which is the native gamma set
-   (`NativeExternal.g_eq`); the tool's basis matters only for its numerical checks. (b) the virtual part from the substrate kernels: vertex and
-   self-energies with `SpinorVertex.propagator_ward` cancelling the UV log, finite parts by
-   `FiniteKernel.zone_finite` (error `O(a² M²)`); (c) the real-emission rate with the measure of B1 and
+   (`NativeExternal.g_eq`); the tool's basis matters only for its numerical checks. (b) the virtual part from the substrate kernels. Done: the
+   finite term's master integral `∫ d⁴ℓ/(ℓ² + Δ)³ = π²/(2Δ)` holds on the substrate over the whole
+   zone, gap `2a²π² ln((6/a² + Δ)/Δ) + O(a²)` (PMAction `MassiveKernel.zone_massive`); Feynman
+   combination is algebraic, so it holds for the substrate's propagator values
+   (`MassiveKernel.feynman_two`). Open: the shift `ℓ = k + x p` on the substrate (the shifted
+   symbol differs by `LeadingLog.symbol_gap`), and the UV log between vertex and self-energies
+   (`SpinorVertex.propagator_ward`, `LeadingLog.leading_log`); (c) the real-emission rate with the measure of B1 and
    B2; (d) IR: with the torus cutoff `2π/L` in place of the photon mass, the virtual and real logs
    cancel in the inclusive rate (Bloch-Nordsieck; state it for the substrate cutoff, then take
    `L → ∞`); (e) the inclusive limit equals `RadiativeFactor.F1` pointwise in `y` (its integral is
