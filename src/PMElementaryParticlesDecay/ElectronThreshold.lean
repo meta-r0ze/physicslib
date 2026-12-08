@@ -106,7 +106,9 @@ theorem electron_energy (other : Object → ℝ) : catalogueEnergy other electro
   simp only [h, ↓reduceIte, electron_mass]
 
 /-- **The negative colour-singlet matter entries outside the electron's record are mu and tau
-records.** -/
+records.** (The decision procedure is large: raise the instance size bound.) -/
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 400000 in
 theorem negative_matter : ∀ (b : Bool) (g : Generation) (c : PMConstants.PacketGaugeActions.Channels),
     colourSinglet (.inl (b, g, c)) → (labels (.inl (b, g, c))).electric < 0 →
       ¬ sameRecord (.inl (b, g, c)) electron →
