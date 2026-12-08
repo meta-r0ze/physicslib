@@ -23,5 +23,9 @@ abbrev Tier := Fin 4
 
 theorem tier_card : Fintype.card Tier = 4 := by decide
 
+/-- A base protocol at a tier, the row key of the status ledgers (`TierLedger`,
+`ChannelStatusLedger`). It carries no conjugation label; decay labels are on the signed catalogue. -/
+abbrev State := BaseProtocol × Tier
+
 
 end PMElementaryParticles.ProtocolDynamics
