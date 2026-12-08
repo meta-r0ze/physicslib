@@ -7,6 +7,10 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 # Composite masses: the occupancy cost of a persistent carrier cohort
 
+**Status: proposed ledgers (`M`).** The formulas below are the paper's proposed ledgers. Their values
+match data; no term is derived from the composite yet (TODO, Masses). They are comparison records for
+downstream use (`Values`), not tests of other results.
+
 The mass of an E8 composite is what its persistent configuration costs on the
 substrate. Masses are in `m_e` unless stated. Every numeral is the canonical
 `PMSubstrate.E8Values` invariant (`D = 4`, `Δ = 43`, `ν = 16`, `σ = 5`, `χ = 2`,

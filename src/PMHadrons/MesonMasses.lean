@@ -6,6 +6,9 @@ import PMSubstrate.E8Values
 /-!
 # Meson masses as E8 tier ledgers and as six-pillar cell budgets
 
+**Status: proposed ledgers (`M`)**, as in `CompositeMasses`: the cell-budget form is proved, the
+residual terms are not derived.
+
 The mass of a meson composite is its **occupancy cost**: `n` substrate cells, each paying the
 full six-pillar budget `α⁻¹`, plus a short E8 residual. `n` is the room the persistent
 configuration holds. Units of `m_e`; `α`, `α⁻¹` from `PMElementaryParticles.SharedUnits`.

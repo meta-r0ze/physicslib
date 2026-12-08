@@ -35,9 +35,9 @@ comparison, not a derivation.
   lists).
 - **Composite mass = occupancy cost.** `CompositeMasses` and `MesonMasses`: a composite costs a
   whole number of substrate cells (`n·α⁻¹ + residual`), or the `Δ²`-based nucleon account. The
-  values are certified; the residual terms are still assigned, and are being derived one composite at
-  a time (TODO). The nucleon's `−πD` is the light pair's boundary covering `2πχ`
-  (`NucleonBase.base_residual_pair_covering`, candidate). `Occupancy` formalizes the
+  values are certified; the residual terms are the paper's proposed ledgers (status `M`), to be
+  derived one composite at a time (TODO). The nucleon's `−πD` is the covering its `ud` pair runs
+  (`NucleonBase.residual_is_pair_run`, FC `LightPair`). `Occupancy` formalizes the
   **minimum-room principle** (a persistent placement holds at least `n` cells; below `n` it
   rearranges) and derives the pion's lower bound `≥ χ` from colour neutrality. A meson holds
   `χ + σ·ℓ` cells (Map base + Protocol direction count per line-tier carrier,
