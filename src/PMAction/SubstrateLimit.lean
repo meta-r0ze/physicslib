@@ -197,7 +197,7 @@ lemma bound_near {c Δ0 R x X W : ℝ} (hc : 0 ≤ c) (hΔ0 : 0 < Δ0) (hx0 : 0 
     W / X ^ 3 ≤ c * (1 + R) ^ 6 / Δ0 ^ 3 / (1 + x) ^ 5 := by
   have hX0 : 0 < X := lt_of_lt_of_le hΔ0 hX
   have h1 : W / X ^ 3 ≤ c * (1 + x) / Δ0 ^ 3 := by
-    rcases le_or_lt W 0 with hW0 | hW0
+    rcases le_or_gt W 0 with hW0 | hW0
     · exact (div_nonpos_of_nonpos_of_nonneg hW0 (by positivity)).trans (by positivity)
     · calc W / X ^ 3 ≤ W / Δ0 ^ 3 :=
             div_le_div_of_nonneg_left hW0.le (by positivity) (pow_le_pow_left₀ hΔ0.le hX 3)
@@ -218,7 +218,7 @@ lemma bound_far {c x X W : ℝ} (hc : 0 ≤ c) (hx1 : 1 ≤ x) (hX : x ^ 2 / (4 
   have hY : 0 < x ^ 2 / (4 * π ^ 2) := by positivity
   have hX0 : 0 < X := lt_of_lt_of_le hY hX
   have h1 : W / X ^ 3 ≤ c * (1 + x) / (x ^ 2 / (4 * π ^ 2)) ^ 3 := by
-    rcases le_or_lt W 0 with hW0 | hW0
+    rcases le_or_gt W 0 with hW0 | hW0
     · exact (div_nonpos_of_nonpos_of_nonneg hW0 (by positivity)).trans (by positivity)
     · calc W / X ^ 3 ≤ W / (x ^ 2 / (4 * π ^ 2)) ^ 3 :=
             div_le_div_of_nonneg_left hW0.le (pow_pos hY 3) (pow_le_pow_left₀ hY.le hX 3)
@@ -318,7 +318,7 @@ theorem vertex_tendsto {u v m1 m2 l2 c : ℝ} {p q : Mom} (hu : 0 ≤ u) (hv : 0
       have hW := hwb a k
       have hx0 := norm_nonneg k
       have hinv : 0 ≤ ((1 + ‖k‖) ^ 5)⁻¹ := by positivity
-      rcases le_or_lt ‖k‖ R with hkR | hkR
+      rcases le_or_gt ‖k‖ R with hkR | hkR
       · have h := bound_near hc hΔ0 hx0 hkR (hlow a k) hW
         calc |w a k| / _ ≤ c * (1 + R) ^ 6 / Δ0 ^ 3 / (1 + ‖k‖) ^ 5 := h
           _ = c * (1 + R) ^ 6 / Δ0 ^ 3 * ((1 + ‖k‖) ^ 5)⁻¹ := by rw [div_eq_mul_inv]
@@ -353,8 +353,8 @@ theorem vertex_tendsto {u v m1 m2 l2 c : ℝ} {p q : Mom} (hu : 0 ≤ u) (hv : 0
       show a ^ 2 * ‖k‖ ^ 2 ≤ 6
       have h1 : a * (‖k‖ + 1) < 2 := by
         rw [lt_div_iff₀ (by positivity)] at hab; linarith
-      have h2 : a * ‖k‖ ≤ 2 := by nlinarith [norm_nonneg k, ha.le]
-      have h3 : 0 ≤ a * ‖k‖ := mul_nonneg ha.le (norm_nonneg k)
+      have h2 : a * ‖k‖ ≤ 2 := by nlinarith [norm_nonneg k, (show (0:ℝ) < a from ha).le]
+      have h3 : 0 ≤ a * ‖k‖ := mul_nonneg (show (0:ℝ) < a from ha).le (norm_nonneg k)
       nlinarith
     simp only [hFdef]
     rw [Set.indicator_of_mem hzone]
