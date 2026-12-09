@@ -60,30 +60,30 @@ fixed-mass energy reading (`detuneFor`, `lightGap_detuneFor`, `charged_energy_un
    | `PMAction/ChiralLightBand` | G | `hamiltonian k 0`, `momentum alpha k`, `kinetic_relations`, `PZ`, `hop`, `back` | done (`_line`) |
    | `PMAction/ChiralityConvention` | G | `exchange_hamiltonian`, `background_kernel`, `momentum alpha` | done (`_line`) |
    | `PMAction/ClassAdmission` | G | `observedGenerator`, `blockDiagonal' hamiltonian` | done (`_line`) |
-   | `PMAction/CompactSplitGap` | T | `VacuumIteration.generator`, `momentumUpdate`, `wilson` | move to `RootTick` |
+   | `PMAction/CompactSplitGap` | T | `VacuumIteration.generator`, `momentumUpdate`, `wilson` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
    | `PMAction/ConcreteSpectrum` | S | `square_blocks`, `square_charpoly`, `kineticNorm`, `momentum alpha` | move to root line with `|v|²` |
    | `PMAction/DomainWallSpectrum` | G | `H`, `hamiltonian_square`, `energy_branches`; sine wrappers `momentum`, `wilson`, `kineticNorm` | keep `H` generic; isolate sine wrappers |
    | `PMAction/EnergyCounts` | S | `light_energy_square`, `heavy_energy_square`, multiplicities, `kineticNorm` | move to root line with `|v|²` |
-   | `PMAction/Execution/TickSplit` | T | `momentumUpdate`, `onsiteHamiltonian`, `modeUpdate`, `generator_identity` | move to `RootTick` |
-   | `PMAction/GlobalTickInterval` | T | `momentumUpdate`, `hamiltonian k (wilson k)`, `SplitGap` | move to `RootTick` |
-   | `PMAction/JointSpaceTime` | T | `curve`, `decomposition`, `wilson`, `VacuumSplit.update` | move to `RootTick` |
+   | `PMAction/Execution/TickSplit` | T | `momentumUpdate`, `onsiteHamiltonian`, `modeUpdate`, `generator_identity` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
+   | `PMAction/GlobalTickInterval` | T | `momentumUpdate`, `hamiltonian k (wilson k)`, `SplitGap` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
+   | `PMAction/JointSpaceTime` | T | `curve`, `decomposition`, `wilson`, `VacuumSplit.update` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
    | `PMAction/MassCurrency` | G | `domain_wall_events`, `kernel_currency`, `line_events_le`, `hamiltonian 0 δ` | done (rest bridge) |
-   | `PMAction/NormalizedSchur` | T | `generator`, `kinetic8`, `block_deriv_zero_tick`, `S_momentum_deriv` | move to `RootTick` |
-   | `PMAction/RealSpaceFourier` | T | `SplitUpdate.axisShift`, `cubicUpdate`, `update_acts`, `hat_update` | move to `RootTick` |
+   | `PMAction/NormalizedSchur` | T | `generator`, `kinetic8`, `block_deriv_zero_tick`, `S_momentum_deriv` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
+   | `PMAction/RealSpaceFourier` | T | `SplitUpdate.axisShift`, `cubicUpdate`, `update_acts`, `hat_update` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
    | `PMAction/RestPhaseBridge` | T | `exactStep`, `exact_generator_commutes`, `exact_energy_conserved`, `hamiltonian k (wilson k)` | blocked; generic conservation can be restated |
    | `PMAction/SignedSpectrum` | S | `pairing`, `signed_charpoly`, `signed_multiplicity`, `lightEnergy`, `heavyEnergy`, `kineticNorm` | move to root line with `|v|²` |
    | `PMAction/SoftRegion` | S | `SpatialContinuum.psq`, `photon_speed`, soft-share lemmas | keep: continuum/photon, no fermion-line dependency |
    | `PMAction/SpatialContinuum` | S | `branches`, `kineticNorm`, `wilson`, `momentum`, `light_continuum`, `light_tendsto` | move to root line; keep `psq` |
-   | `PMAction/SplitClockBoundary` | T | `momentumUpdate`, `update_pi`, `no_hamiltonian_time`, `hamiltonian` | move to `RootTick` |
+   | `PMAction/SplitClockBoundary` | T | `momentumUpdate`, `update_pi`, `no_hamiltonian_time`, `hamiltonian` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
    | `PMAction/SplitCovariance` | T | `P8`, `hamiltonian_conjugates`, `momentumUpdate_conjugates`, `directionSymbol` | blocked; spatial `v ↦ -v` part can be restated |
-   | `PMAction/SplitGap` | T | `hamiltonian_isUnit`, `generator`, `safeRadius`, `momentumUpdate` | move to `RootTick` |
-   | `PMAction/SplitGenerator` | T | `momentumUpdate`, `momentumUpdate_deriv`, `onsiteCoin` | move to `RootTick` |
-   | `PMAction/VacuumErrorRate` | T | `splitPath`, `speedBound`, `generator_norm_bound`, `one_step_error` | move to `RootTick` |
-   | `PMAction/VacuumFixedSpace` | T | `eigenphase_bound`, `exact_fixed_iff`, `momentumUpdate`, `hamiltonian k (wilson k)` | move to `RootTick` |
-   | `PMAction/VacuumGenerator` | T | `onsite_decomposition`, `momentumUpdate_deriv`, `hamiltonian`, `wilson` | move to `RootTick` |
-   | `PMAction/VacuumIteration` | T | `generator`, `exactStep`, fixed-time convergence lemmas | move to `RootTick` |
+   | `PMAction/SplitGap` | T | `hamiltonian_isUnit`, `generator`, `safeRadius`, `momentumUpdate` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
+   | `PMAction/SplitGenerator` | T | `momentumUpdate`, `momentumUpdate_deriv`, `onsiteCoin` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
+   | `PMAction/VacuumErrorRate` | T | `splitPath`, `speedBound`, `generator_norm_bound`, `one_step_error` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
+   | `PMAction/VacuumFixedSpace` | T | `eigenphase_bound`, `exact_fixed_iff`, `momentumUpdate`, `hamiltonian k (wilson k)` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
+   | `PMAction/VacuumGenerator` | T | `onsite_decomposition`, `momentumUpdate_deriv`, `hamiltonian`, `wilson` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
+   | `PMAction/VacuumIteration` | T | `generator`, `exactStep`, fixed-time convergence lemmas | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
    | `PMAction/WallLatticeSpectrum` | S | `latticeMomentum`, `concrete_hamiltonian`, `lattice_branches`, `lightGapSq` | keep as named cubic restriction |
-   | `PMAction/WilsonSplit` | T | `onsiteHamiltonian`, `directionSymbol`, `generator_identity`, `cubicUpdate` | move to `RootTick` |
+   | `PMAction/WilsonSplit` | T | `onsiteHamiltonian`, `directionSymbol`, `generator_identity`, `cubicUpdate` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
    | `PMConstants/CarrierRegisterChirality` | G | `vacuum = hamiltonian 0 0 ⊗ 1`, `kernel_coordinates`, `matching_agrees_on_zero` | done (rest bridge) |
    | `PMConstants/GenerationVacuumChoice` | G | `hamiltonian k δ` linearity, `vector_readout_fails`, `unbroken_class_freedom` | done (`_line`) |
    | `PMElementaryParticles/ElectricChiralKick` | G | `hamiltonian 0 0`, `kernel_coordinates`, `clean_first_seed_at_rest` | done (rest bridge) |
@@ -134,8 +134,9 @@ theorem root_tick_propagator_reisz (a m0 : ℝ) (k : Fin 3 → ℝ) :
 -- new: sums the root tick and compares with the Reisz-form 4D propagator.
 ```
 
-The T-class consumers in the table above can now move to `RootTick` (the tick part is closed); only
-results that need the 4D propagator stay blocked.
+The T-class rows are no longer blocked on the tick, but they cannot import `RootTick`: it is in
+PMKAutomaton, above PMAction. Each T result must be restated on the root line in PMKAutomaton or
+deleted. First step: list which T results reach files outside the cubic split cluster.
 
 ## Minor
 
