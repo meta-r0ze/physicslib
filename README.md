@@ -80,11 +80,11 @@ The Lean proofs go from quantum mechanics to classical mechanics and so you can 
 You can point your AI at this repo without compiling the Lean and ask questions like:
 
  * Does this cross the "too many coincidences and requires further investigation" line?
- * Give me an overview of how the systems stack from persistence through the E8 system followed by elementary particles, hadrons, nucleus, shell, and atoms
- * Give me a dependency-ordered map of the Lean libraries and `e8p`, and say in one sentence what each one owns.
- * Why E8? Walk me through the substrate argument in `src/PMSubstrate/OVERVIEW.md`. What is forced, and what is assumed?
+ * Give me an overview of how the systems stack from persistence.
+ * Explain how KAutomaton is a valid solution for the Wolfram Physics cellular automata project
+ * Why E8? Walk me through the substrate argument in `src/PMSubstrate/OVERVIEW.md` at a college freshman level.
  * Why does this substrate have three generations of matter?
- * How does the muon width and lifetime come out of `PMElementaryParticlesDecay`?
+ * What are the six pillars and cKf in persistence mechanics?
  * Can this make falsifiable predictions, how many?
  * Can you create a new proof to contribute back?
 
