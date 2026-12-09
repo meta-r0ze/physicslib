@@ -308,8 +308,9 @@ theorem fermion_energy_sq {a m0 : ℝ} (ha : 0 < a) (p : Fin 3 → ℝ) (hp : �
         3 / 4 * x j ^ 4 + x j ^ 2 * (a ^ 2 * P) / 3 := by
       intro j
       rw [hF j, neg_sq]
-      have hone := Finset.single_le_sum (f := fun l => 1 - Real.cos (x l)) (fun l _ => (hgap l).1)
-        (Finset.mem_univ j)
+      have hone : 1 - Real.cos (x j) ≤ ∑ l, (1 - Real.cos (x l)) :=
+        Finset.single_le_sum (f := fun l => 1 - Real.cos (x l)) (fun l _ => (hgap l).1)
+          (Finset.mem_univ j)
       have hcj := Real.cos_le_one (x j)
       apply term_bound (SpatialContinuum.sin_sq_close (x j) (hp j)) (hx1 j)
       all_goals linarith
