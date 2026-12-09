@@ -246,6 +246,8 @@ import PMAction.StateCounting
 import PMAction.SpatialContinuum
 import PMAction.RealEmission
 import PMAction.SoftRegion
+import PMAction.SpectralForm
+import PMAction.Decoupling
 
 import PMAction.VaryingFields
 

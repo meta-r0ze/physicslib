@@ -41,13 +41,15 @@ continuum inclusive integral (`= F1`, integral `π² − 25/4`) is mathematics (
 
 **Open, in order** (B6 to B9 use B4's integrand):
 1. **B6 The electron loop.** (a) Tails by explicit majorants (the monotone brackets are
-   `Quadrature.antitone_bracket`, `monotone_bracket`); (b) the electron loop's dispersive form as a
-   theorem: the dressed photon's spectral weight is a substrate quantity, and the inclusive rate with
-   it is one forward quantity (`InclusiveRate.optical`), so `∫ ρ(λ²) Gamma1(λ)` follows; (c) the
+   `Quadrature.antitone_bracket`, `monotone_bracket`); (b) the dispersive form is a theorem on the
+   substrate (PMAction `SpectralForm.dispersive_rate`: weights `|⟪bᵢ, v⟫|² ≥ 0`); left: the
+   substrate weights tend to `RadiativeDispersion.spectralDensity` (a pair phase-space limit, B1); (c) the
    `Gamma1` envelope, then 3.22034.
 2. **B7 Photonic two loop**, from B4's integrand. Do not tune.
-3. **B8 Tau thresholds.** Running is additive over scale intervals (`LoopMeasure.log_shell`); state
-   decoupling (a lepton runs only above its mass) and the massive-daughter corrections.
+3. **B8 Tau thresholds.** Decoupling is proved (PMAction `Decoupling`: a lepton runs with the log
+   above its mass, `light_runs`, and not below, `heavy_frozen`). Left: the muon's threshold piece
+   (`massive_shell` from `m_μ`, in place of the continuous match at `μ`) and the massive-daughter
+   corrections.
 4. **B9 Muon lifetime enclosure**, from B4 to B7.
 
 Related outside Decay: PMAction's polarization continuum matching (uses B1 and B6), PMConstants'

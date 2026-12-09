@@ -104,7 +104,7 @@ def premisesOf : Factor → List Premise
    [⟨"alpha_r^-1 = alpha^-1 + (b/2 pi) ln(m/m_e), b = -4/3", upstream,
       "PMAction.RunningCoefficients.bContent 0 2 0 (one charged Dirac lepton); MuonDecay.running_coefficient"⟩,
     ⟨"tau threshold running: continuous match at mu, two charged Dirac leptons up to tau", model,
-      "TauLeptonic.tauAlphaInv; bContent 0 4 0 = -8/3 proved by tau_running_coefficient; threshold matching and leading-log validity are named, not implied by LeptonScreening.deltaAlphaLept"⟩,
+      "TauLeptonic.tauAlphaInv; bContent 0 4 0 = -8/3 proved by tau_running_coefficient; decoupling proved (PMAction Decoupling.light_runs, heavy_frozen: a lepton runs above its mass, not below); the muon's threshold piece (massive_shell from m_mu) replaces the continuous match, open"⟩,
     ⟨"common massless one-loop and first-order W parent factors for the two tau daughters", model,
       "TauLeptonic.parentCorrection, common_parent_cancels; massive-daughter dependent radiative/W effects and higher orders not included"⟩]
  | .wPropagator =>
