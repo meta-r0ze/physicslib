@@ -71,7 +71,7 @@ theorem symbol_periodic {a : ℝ} (ha : a ≠ 0) (w : Fin 4 → ℝ) {m : Fin 4 
           rw [show a * ((vec r i : ℝ) * (π / a * (m i : ℝ))) =
             (a * (π / a)) * ((vec r i : ℝ) * (m i : ℝ)) by ring, hc]
       _ = (t : ℝ) * (2 * π) := by rw [hs]; ring
-  rw [rk_add, mul_add, hd, Real.cos_add_int_mul_two_pi]
+  rw [ShiftedZone.rk_add, mul_add, hd, Real.cos_add_int_mul_two_pi]
 
 /-- **Every point reduces into the zone**, by a reciprocal vector with entries at most
 `|xᵢ|/π + 2`. -/
@@ -152,7 +152,7 @@ theorem zone_reduce (x : Fin 4 → ℝ) :
         simp only [hy]; push_cast; ring
       beta_reduce
       refine ⟨fun i => ?_, ?_⟩
-      · rw [e, hsy]; linarith [abs_nonneg (y i)]
+      · simp only [e, hsy]; linarith [abs_nonneg (y i)]
       · simp only [e, hsy]
         push Not at hsum
         rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
@@ -174,10 +174,7 @@ theorem symbol_reduce {a : ℝ} (ha : 0 < a) (w : Fin 4 → ℝ) :
     have e : (fun i => a * (w i - π / a * m i)) = fun i => a * w i - π * m i := by
       funext i; rw [mul_sub, ← mul_assoc, hc]
     rw [e]; exact hz
-  · have hm' : D4Star (fun i => -m i) := fun i => by
-      obtain ⟨t, ht⟩ := hm i
-      exact ⟨-t, by show -m i - -m 0 = -t + -t; linarith⟩
-    have := symbol_periodic ha.ne' (fun i => w i - π / a * m i) hm'
+  · have := symbol_periodic ha.ne' (fun i => w i - π / a * m i) hm
     rw [← this]
     congr 1
     funext i
