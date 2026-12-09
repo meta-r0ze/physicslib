@@ -23,6 +23,13 @@ The bridge is done ([OVERVIEW](OVERVIEW.md#substrate-to-continuum-bridge)). Open
 2. **Strong dressing** (`tauHadronic`): `h` at the tau mass, a PMHadrons item.
 3. **Optional Lean proofs** of the cited mathematics: Reisz's theorem, F1, the two-loop values, the W
    moments and longitudinal terms (W2, W3), the massive-daughter one-loop shift.
+4. **Orders four to six** (`model`: `|c_n| ≤ 1000`). Each `c_n` is the value of a defined continuum
+   integral (the bridge carries every order), so it is `mathematics` that nobody has computed, not a
+   modelling choice. The substrate gives no cheaper route: a finite-lattice `LoopSeries.amplitudeCoeff`
+   carries `O(a²)` artifacts and needs the same extrapolation. Effect `(α/π)⁴ ≈ 3e-11`. Low priority:
+   reclassify once a published bound exists.
+5. **`c3` error.** `−15.3 ± 2.3` is a numerical uncertainty of a defined integral; the integral has
+   one value. Tighten from a newer evaluation if one appears; no E8 work.
 
 Related outside Decay: PMAction's polarization continuum matching (uses B1 and B6), PMConstants'
 W/Z remainder (about +0.009 in `Delta r`: vertex, box and Higgs terms, the same machinery at one

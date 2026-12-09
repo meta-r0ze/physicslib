@@ -11,6 +11,17 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   binding Protocol and capacity value are Hadrons items. For colour, the overhead's bound is
   `AreaLawInput`.
 
+## Open in the continuum, finite on the substrate
+
+- **Area law at `β = 1/2`** (`AreaLawInput`, a named input). On the D4 triangle lattice at the
+  derived `β` the Wilson-loop decay is a statement about a finite transfer matrix per torus, not the
+  continuum confinement problem. Compute or bound it (strong-coupling character expansion, or a
+  certified finite-volume evaluation); plain surface counting misses by about 2
+  (`tools/area_law_surface_count.py`). Removes the named input and bounds the colour overheads.
+- **Mass gap of the substrate gauge field.** The continuum Yang-Mills gap is open; the substrate's
+  transfer matrix on each finite torus has a spectral gap. The PM question is a lower bound uniform
+  in the volume at the fixed spacing. Same machinery as the area law; do after it.
+
 ## Minor
 
 - **Polarization continuum matching.** Compare the normalized primitive-period response tensor

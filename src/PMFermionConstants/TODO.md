@@ -5,6 +5,10 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 ## Rows
 
+- **Neutrino rows.** No E8 mass row (`MassHop` reads the charged rows). Physics has only
+  mass-squared differences and bounds; the substrate should give the rows (or show they are zero).
+  Blocks Decay's nearest cheaper final (`SectorStability.NearestGap`).
+
 - **u and d rows (tier 0).** Template rows (`row_u`, `row_d`, `downRow`; derivation in
   `LightPair`; e8p rows `ms_over_mud`, `mu_over_md`, `ms_over_md`). Open only: the stream map
   (`LightPair.runStreams`: a closing time orientation runs a boundary stream) is a definition over

@@ -50,6 +50,15 @@ tests of other results.
 - `StrangeCarrier`: derive the line carrier's occupation of PMConstants `CarrierDirectionRegister`;
   the register's cardinality alone is not a mass or a refresh duty.
 
+## Hadron spectral function (feeds three items downstream)
+
+Physics takes `R(s)` from `e+e-` data (or lattice QCD). PM has the hadron spectrum, so the spectral
+function of the vector current is a substrate quantity: a positive sum of poles on each torus
+(`PMAction.SpectralForm.dispersive_rate`). It gives:
+- hadronic `Delta alpha` (PMConstants W/Z, about `0.028`);
+- the muon's hadronic two-loop term, `−0.042 (α/π)²` (Decay);
+- the strong dressing `h` of a quark pair at the tau mass (Decay `tauHadronic`, about 1.213).
+
 ## Dressing (after the weak widths)
 
 - Magnetic moments from the resolved, centre-of-mass-projected carrier, with recoil; the axial and
