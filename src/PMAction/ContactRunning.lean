@@ -14,7 +14,9 @@ as input (see below).
 **The three kinds of photon exchange.**
 * Within one bilinear (legs `1,2` or `3,4`): the vertex exchange and the two legs' self-energies
   combine as `Q₁Q₂·(−W) + ½(Q₁² + Q₂²)·W = ½W(Q₁ − Q₂)²` (`ward_combination`). The vertex weight
-  is `−W` because a conserved current (`Q₁ = Q₂`) is not renormalized (the Ward identity). The
+  is `−W`: summed over the substrate's loop momenta, the contracted vertex is exactly the
+  difference of the self-energies (`LoopWard.loop_ward`), so a conserved current (`Q₁ = Q₂`) is
+  not renormalized. The
   vertex's Dirac factor is the contraction `γ^σγ^μγ_σ = −2γ^μ` (`contraction`).
 * Between bilinears, same orientation (legs `1,3` and `2,4`): the loop momentum gives
   `¼ γ^ργ^σΓ ⊗ γ_ργ_σΓ`, and with `Γ = γ^μ(1−γ⁵)` this is `16 Γ ⊗ Γ`.
