@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Normed.Ring.Basic
 import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Tactic.NoncommRing
 
 /-!
 # An ordered product of near-identity factors (generic first-order bound)
@@ -57,6 +58,7 @@ lemma prodRem_nonneg (n : ℕ) {α ρ : ℝ} (hα : 0 ≤ α) (hρ : 0 ≤ ρ) :
     have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     positivity
 
+omit [NormOneClass R] in
 /-- The summed increments have norm at most `n α`. -/
 lemma sum_norm_le (L : List (R × R)) {α : ℝ} (hA : ∀ p ∈ L, ‖p.2‖ ≤ α) :
     ‖(L.map Prod.snd).sum‖ ≤ L.length * α := by
@@ -70,7 +72,7 @@ lemma sum_norm_le (L : List (R × R)) {α : ℝ} (hA : ∀ p ∈ L, ‖p.2‖ �
     linarith [norm_add_le p.2 (L.map Prod.snd).sum]
 
 /-- **The ordered product of near-identity factors.** -/
-theorem list_product (L : List (R × R)) {α ρ : ℝ} (hα : 0 ≤ α) (hρ : 0 ≤ ρ)
+theorem list_product (L : List (R × R)) {α ρ : ℝ}
     (hF : ∀ p ∈ L, ‖p.1 - (1 + p.2)‖ ≤ ρ) (hA : ∀ p ∈ L, ‖p.2‖ ≤ α) :
     ‖(L.map Prod.fst).prod - (1 + (L.map Prod.snd).sum)‖ ≤ prodRem L.length α ρ := by
   induction L with
