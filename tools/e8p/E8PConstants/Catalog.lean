@@ -698,7 +698,7 @@ def Key.leanFormula : Key → String
   | .bOverS => "PMFermionConstants.RowTemplate.bottomRow / PMFermionConstants.RowTemplate.strangeRow"
   | .cOverS => "PMFermionConstants.RowTemplate.charmRow / PMFermionConstants.RowTemplate.strangeRow"
   | .bOverC => "PMFermionConstants.RowTemplate.bottomRow / PMFermionConstants.RowTemplate.charmRow"
-  | .tauMuOverE => "PMElementaryParticlesDecay.TauLeptonic.muOverECorrected"
+  | .tauMuOverE => "(PMElementaryParticlesDecay.MassiveWidth.phase PMElementaryParticlesDecay.TauLeptonic.rMu * (1 + 2 * PMElementaryParticlesDecay.TauLeptonic.tauEps * 0.30636 - 34e-7) + PMElementaryParticlesDecay.TauLeptonic.tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + 0.283)) / (PMElementaryParticlesDecay.MassiveWidth.phase PMElementaryParticlesDecay.TauLeptonic.rE * (1 + 2 * PMElementaryParticlesDecay.TauLeptonic.tauEps * 0.3) + PMElementaryParticlesDecay.TauLeptonic.tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + 268e-7))"
   | .tauUniversality => "PMElementaryParticlesDecay.TauLeptonic.contactUniversality * PMElementaryParticlesDecay.TauLeptonic.parentCorrection"
   | .protonRadius => "4 * PMElementaryParticles.SharedUnits.hbarc / (PMHadrons.CompositeMasses.proton * PMElementaryParticles.SharedUnits.me)"
   | .pion0MeV => "PMHadrons.CompositeMasses.pion0 * PMElementaryParticles.SharedUnits.me"
