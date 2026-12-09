@@ -10,6 +10,7 @@ select exactly stationary configurations, but do not select a reference value,
 nonzero population, the physical update, or that price rule. A common clock
 baseline can be retained separately. This is not indefinite restoration of
 arbitrary independent incoming disturbances in a finite closed system.
+The rest line hamiltonian 0 δ is the aligned-root line at rest (`RootFermion.root_rest`).
 -/
 noncomputable section
 namespace PMAction.NativeReferenceBackground

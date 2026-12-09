@@ -88,15 +88,24 @@ theorem exchange_swaps_projectors :
     exchange_flips_chirality, exchange_sq, sub_neg_eq_add]
 
 set_option maxHeartbeats 4000000 in
+/-- **The exchange is a symmetry of the generic line**, with `v ↦ -v`. -/
+theorem exchange_hamiltonian_line (v : Fin 3 → ℝ) (δ : ℝ) :
+    exchange * lineHamiltonian v δ * exchange = lineHamiltonian (fun j => -v j) δ := by
+  ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;>
+    simp [exchange, lineHamiltonian, DomainWallSpectrum.H, kineticVector,
+      DomainWallSpectrum.hop, DomainWallSpectrum.back, DomainWallSpectrum.plus,
+      DomainWallSpectrum.minus, beta, gamma, alpha, mul_apply, Fin.sum_univ_four,
+      Fin.sum_univ_three, Fintype.sum_sum_type, Matrix.vecMul, dotProduct,
+      Matrix.sub_apply, Matrix.one_apply, Matrix.add_apply, Matrix.smul_apply] <;> ring
+
+set_option maxHeartbeats 4000000 in
 /-- **The exchange is a symmetry of the actual lattice Hamiltonian**, with momentum reversed. -/
 theorem exchange_hamiltonian (k : Fin 3 → ℝ) (δ : ℝ) :
     exchange * hamiltonian k δ * exchange = hamiltonian (-k) δ := by
-  ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;>
-    simp [exchange, hamiltonian, DomainWallSpectrum.H, DomainWallSpectrum.momentum,
-      DomainWallSpectrum.hop, DomainWallSpectrum.back, DomainWallSpectrum.plus,
-      DomainWallSpectrum.minus, beta, gamma, alpha, mul_apply, Fin.sum_univ_four,
-      Fin.sum_univ_three, Fintype.sum_sum_type, Real.sin_neg, Matrix.vecMul, dotProduct,
-      Matrix.sub_apply, Matrix.one_apply, Matrix.add_apply, Matrix.smul_apply] <;> ring
+  rw [hamiltonian_eq_line k δ, hamiltonian_eq_line (-k) δ, exchange_hamiltonian_line]
+  congr 1
+  funext j
+  simp [Real.sin_neg]
 
 /-! ## The charged current must act on the reference's wall -/
 

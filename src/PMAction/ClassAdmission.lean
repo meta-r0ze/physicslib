@@ -11,15 +11,32 @@ abbrev Modes := Σ _ : Fin 3, ConcreteFermion.Sites
 def observedGenerator (k : Fin 3 → ℝ) (δ : ℝ) : Matrix Modes Modes ℂ :=
  blockDiagonal' (fun _ : Fin 3 => ConcreteFermion.hamiltonian k δ)
 
-/-- **Class symmetry of the observed vacuum.** -/
-theorem observed_class_symmetric (σ : Equiv.Perm (Fin 3)) (k : Fin 3 → ℝ) (δ : ℝ)
+def observedGenerator_line (v : Fin 3 → ℝ) (δ : ℝ) : Matrix Modes Modes ℂ :=
+ blockDiagonal' (fun _ : Fin 3 => ConcreteFermion.lineHamiltonian v δ)
+
+theorem observedGenerator_eq_line (k : Fin 3 → ℝ) (δ : ℝ) :
+    observedGenerator k δ =
+      observedGenerator_line (fun j => Real.sin (k j)) δ := by
+  unfold observedGenerator observedGenerator_line
+  rw [ConcreteFermion.hamiltonian_eq_line]
+
+/-- **Class symmetry with the generic line.** -/
+theorem observed_class_symmetric_line (σ : Equiv.Perm (Fin 3)) (v : Fin 3 → ℝ) (δ : ℝ)
     (c d : Fin 3) (i j : ConcreteFermion.Sites) :
-    observedGenerator k δ ⟨σ c, i⟩ ⟨σ d, j⟩ = observedGenerator k δ ⟨c, i⟩ ⟨d, j⟩ := by
-  unfold observedGenerator
+    observedGenerator_line v δ ⟨σ c, i⟩ ⟨σ d, j⟩ =
+      observedGenerator_line v δ ⟨c, i⟩ ⟨d, j⟩ := by
+  unfold observedGenerator_line
   by_cases h : c = d
   · subst h
     simp
   · simp [blockDiagonal'_apply, h, σ.injective.ne h]
+
+/-- **Class symmetry of the observed vacuum.** -/
+theorem observed_class_symmetric (σ : Equiv.Perm (Fin 3)) (k : Fin 3 → ℝ) (δ : ℝ)
+    (c d : Fin 3) (i j : ConcreteFermion.Sites) :
+    observedGenerator k δ ⟨σ c, i⟩ ⟨σ d, j⟩ = observedGenerator k δ ⟨c, i⟩ ⟨d, j⟩ := by
+  rw [observedGenerator_eq_line]
+  exact observed_class_symmetric_line σ (fun j => Real.sin (k j)) δ c d i j
 
 /-- **The invariant sets of classes.** -/
 theorem invariant_subsets :

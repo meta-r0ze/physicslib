@@ -399,7 +399,9 @@ shows closed injective updates cannot finitely prepare a stationary state.
 ## Spectrum, split and locality (from the former SPECTRUM map)
 
 - `ConcreteFermion` checks the Hermitian β/γ/α Clifford algebra and the concrete
-  eight-component two-wall Hamiltonian; the zero-momentum kernel is `((u0,u1,0,0),(0,0,u2,u3))`.
+  eight-component two-wall Hamiltonian; `lineHamiltonian v δ` is the generic `H(spatial v, β, γ, δ)`,
+  with `hamiltonian_eq_line` for the cubic sine model and `rest_line` at `v = 0`. The zero-momentum
+  kernel is `((u0,u1,0,0),(0,0,u2,u3))`.
 - `DomainWallSpectrum` cancels cross terms: `(H²−(s+δ²)I)(H²−(s+δ²+1)I) = δ²I`.
   `ConcreteSpectrum`/`SignedSpectrum`/`EnergyCounts` give the characteristic
   polynomials and multiplicities; four kernel dimensions are **not** four species.

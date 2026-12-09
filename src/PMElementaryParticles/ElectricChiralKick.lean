@@ -1,7 +1,9 @@
 import PMElementaryParticles.ElectricPrimitiveFlagCosts
 import PMAction.WallChiralCurrent
 
-/-! Abstract electric-kick masks and supplied state-flag accounts on spacetime spin times an independent packet. The internal-axis register current/readout is retired. These circuit identities do not select a microscopic implementation or minimum price. -/
+/-! Abstract electric-kick masks and supplied state-flag accounts on spacetime spin times an independent packet. The internal-axis register current/readout is retired. These circuit identities do not select a microscopic implementation or minimum price.
+The rest line hamiltonian 0 δ is the aligned-root line at rest
+(`PMKAutomaton.RootFermion.root_rest`). -/
 noncomputable section
 namespace PMElementaryParticles.ElectricChiralKick
 open Matrix PMAction ConcreteFermion PMConstants.PacketGaugeActions

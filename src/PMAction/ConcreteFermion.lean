@@ -72,6 +72,12 @@ theorem hamiltonian_eq_line (k : Fin 3 → ℝ) (δ : ℝ) :
   unfold hamiltonian lineHamiltonian kineticVector DomainWallSpectrum.momentum
   simp only [Complex.coe_smul]
 
+theorem rest_line (δ : ℝ) : hamiltonian 0 δ = lineHamiltonian 0 δ := by
+  rw [hamiltonian_eq_line]
+  congr 1
+  funext j
+  simp
+
 theorem momentum_hermitian (k : Fin 3 → ℝ) :
     (DomainWallSpectrum.momentum alpha k).IsHermitian := by
   simp only [DomainWallSpectrum.momentum, Fin.sum_univ_three]

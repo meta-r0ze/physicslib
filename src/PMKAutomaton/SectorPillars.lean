@@ -30,6 +30,7 @@ muon and tau composites), isolated colour fails by EP `ColourConfinement.isolate
 and what a tick counts is `PersistenceMechanics.TickRegistration`. What remains here are the label
 facts: the 96 candidates, their carriers and embedding, and the gauge-Map screen (90 labels; 45
 with the vacuum lock).
+The rest line hamiltonian 0 δ is the aligned-root line at rest (`RootFermion.root_rest`).
 -/
 noncomputable section
 namespace PMKAutomaton.SectorPillars

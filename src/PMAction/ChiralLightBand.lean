@@ -72,15 +72,34 @@ lemma K_gamma (k : Fin 3 → ℝ) :
     DomainWallSpectrum.momentum alpha k * gamma = gamma * DomainWallSpectrum.momentum alpha k :=
   (DomainWallSpectrum.kinetic_relations alpha beta gamma k clifford alpha_gamma).2.2
 
+lemma kineticVector_sin (k : Fin 3 → ℝ) :
+    kineticVector (fun j => Real.sin (k j)) = DomainWallSpectrum.momentum alpha k := by
+  unfold kineticVector DomainWallSpectrum.momentum
+  simp only [Complex.coe_smul]
+
+lemma kineticVector_gamma (v : Fin 3 → ℝ) :
+    kineticVector v * gamma = gamma * kineticVector v := by
+  unfold kineticVector
+  rw [Finset.sum_mul, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [smul_mul_assoc, mul_smul_comm, alpha_gamma j]
+
+/-- **The light block on the generic line.** -/
+theorem light_block_line (v : Fin 3 → ℝ) :
+    PZ * lineHamiltonian v 0 * PZ =
+      fromBlocks (P1 * kineticVector v * P1) 0 0
+        (P2 * kineticVector v * P2) := by
+  rw [lineHamiltonian, DomainWallSpectrum.H, PZ, fromBlocks_multiply, fromBlocks_multiply]
+  simp only [zero_smul, add_zero, Matrix.zero_mul, Matrix.mul_zero, zero_add]
+  rw [P1_hop_P2, P2_back_P1]
+
 /-- **The light block.** Projected onto the zero modes, the hops between the slices and `β` drop
 out. -/
 theorem light_block (k : Fin 3 → ℝ) :
     PZ * hamiltonian k 0 * PZ =
       fromBlocks (P1 * DomainWallSpectrum.momentum alpha k * P1) 0 0
         (P2 * DomainWallSpectrum.momentum alpha k * P2) := by
-  rw [hamiltonian, DomainWallSpectrum.H, PZ, fromBlocks_multiply, fromBlocks_multiply]
-  simp only [zero_smul, add_zero, Matrix.zero_mul, Matrix.mul_zero, zero_add]
-  rw [P1_hop_P2, P2_back_P1]
+  rw [hamiltonian_eq_line, light_block_line, kineticVector_sin]
 
 lemma conj_commute {P K : Spin} (hP : P * gamma = gamma * P) (hK : K * gamma = gamma * K) :
     P * K * P * gamma = gamma * (P * K * P) := by
@@ -92,12 +111,19 @@ lemma conj_commute {P K : Spin} (hP : P * gamma = gamma * P) (hK : K * gamma = g
     _ = (gamma * P) * (K * P) := by rw [hP]
     _ = gamma * (P * K * P) := by simp only [mul_assoc]
 
+/-- **The light dynamics conserves wall chirality on the generic line.** -/
+theorem light_conserves_chirality_line (v : Fin 3 → ℝ) :
+    PZ * lineHamiltonian v 0 * PZ * chirality =
+      chirality * (PZ * lineHamiltonian v 0 * PZ) := by
+  rw [light_block_line, chirality, fromBlocks_multiply, fromBlocks_multiply]
+  simp only [Matrix.zero_mul, Matrix.mul_zero, add_zero, zero_add]
+  rw [conj_commute P1_gamma (kineticVector_gamma v),
+    conj_commute P2_gamma (kineticVector_gamma v)]
+
 /-- **The light dynamics conserves wall chirality.** -/
 theorem light_conserves_chirality (k : Fin 3 → ℝ) :
     PZ * hamiltonian k 0 * PZ * chirality = chirality * (PZ * hamiltonian k 0 * PZ) := by
-  rw [light_block, chirality, fromBlocks_multiply, fromBlocks_multiply]
-  simp only [Matrix.zero_mul, Matrix.mul_zero, add_zero, zero_add]
-  rw [conj_commute P1_gamma (K_gamma k), conj_commute P2_gamma (K_gamma k)]
+  rw [hamiltonian_eq_line, light_conserves_chirality_line]
 
 /-- **On the light band the charged projector is the second wall's block.** -/
 theorem projector_on_light_band : projector * PZ = fromBlocks 0 0 0 P2 := by

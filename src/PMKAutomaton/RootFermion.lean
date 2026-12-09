@@ -103,6 +103,23 @@ theorem root_is_line (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) :
   unfold WilsonRoots.hamiltonian ConcreteFermion.lineHamiltonian WilsonRoots.kinetic
   rw [PinAction.spatial_eq_kineticVector]
 
+theorem vector_zero (a : Fin 3 → ℝ) : vector a 0 = 0 := by
+  funext j
+  rw [vector_root]
+  simp
+
+theorem scalar_zero (a : Fin 3 → ℝ) : scalar a 0 = W a := by
+  rw [scalar_root]
+  unfold W
+  simp
+  ring
+
+/-- At rest the aligned-root line and the cubic line are the same matrix, with detuning `W - m0`.
+Every result about `hamiltonian 0 δ` is a result about the root line at rest. -/
+theorem root_rest (a : Fin 3 → ℝ) (m0 : ℝ) :
+    WilsonRoots.hamiltonian a m0 0 = ConcreteFermion.hamiltonian 0 (W a - m0) := by
+  rw [root_is_line, vector_zero, scalar_zero, ConcreteFermion.rest_line]
+
 /-- The block's propagator at complex energy `z`. -/
 def rootProp (a : Fin 3 → ℝ) (m0 : ℝ) (z : ℂ) (k : Fin 3 → ℝ) : Spin :=
   (z • (1 : Spin) - rootBlock a m0 k)⁻¹

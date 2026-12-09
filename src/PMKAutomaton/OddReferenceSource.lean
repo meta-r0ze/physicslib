@@ -5,7 +5,8 @@ import PMAction.StateIdentification
 The four internal coordinate modes encode live/record ports, not spacetime
 Dirac components. Root-word lengths are certificates, not minimum prices.
 `wallCoordinate` is a separate spacetime basis witness; it is not identified
-with a carrier coordinate. TypedModes keeps these factors independent. -/
+with a carrier coordinate. TypedModes keeps these factors independent.
+The rest line hamiltonian 0 δ is the aligned-root line at rest (`RootFermion.root_rest`). -/
 
 noncomputable section
 namespace PMKAutomaton.OddReferenceSource

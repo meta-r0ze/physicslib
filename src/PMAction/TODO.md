@@ -57,9 +57,9 @@ fixed-mass energy reading (`detuneFor`, `lightGap_detuneFor`, `charged_energy_un
 
    | file | class | definitions/lemmas used | proposed action |
    |---|---|---|---|
-   | `PMAction/ChiralLightBand` | G | `hamiltonian k 0`, `momentum alpha k`, `kinetic_relations`, `PZ`, `hop`, `back` | restate for `lineHamiltonian v δ` |
-   | `PMAction/ChiralityConvention` | G | `exchange_hamiltonian`, `background_kernel`, `momentum alpha` | restate exchange symmetry for `v ↦ -v` |
-   | `PMAction/ClassAdmission` | G | `observedGenerator`, `blockDiagonal' hamiltonian` | restate for `lineHamiltonian v δ` |
+   | `PMAction/ChiralLightBand` | G | `hamiltonian k 0`, `momentum alpha k`, `kinetic_relations`, `PZ`, `hop`, `back` | done (`_line`) |
+   | `PMAction/ChiralityConvention` | G | `exchange_hamiltonian`, `background_kernel`, `momentum alpha` | done (`_line`) |
+   | `PMAction/ClassAdmission` | G | `observedGenerator`, `blockDiagonal' hamiltonian` | done (`_line`) |
    | `PMAction/CompactSplitGap` | T | `VacuumIteration.generator`, `momentumUpdate`, `wilson` | blocked on clock slice |
    | `PMAction/ConcreteSpectrum` | S | `square_blocks`, `square_charpoly`, `kineticNorm`, `momentum alpha` | move to root line with `|v|²` |
    | `PMAction/DomainWallSpectrum` | G | `H`, `hamiltonian_square`, `energy_branches`; sine wrappers `momentum`, `wilson`, `kineticNorm` | keep `H` generic; isolate sine wrappers |
@@ -67,7 +67,7 @@ fixed-mass energy reading (`detuneFor`, `lightGap_detuneFor`, `charged_energy_un
    | `PMAction/Execution/TickSplit` | T | `momentumUpdate`, `onsiteHamiltonian`, `modeUpdate`, `generator_identity` | blocked on clock slice |
    | `PMAction/GlobalTickInterval` | T | `momentumUpdate`, `hamiltonian k (wilson k)`, `SplitGap` | blocked on clock slice |
    | `PMAction/JointSpaceTime` | T | `curve`, `decomposition`, `wilson`, `VacuumSplit.update` | blocked on clock slice |
-   | `PMAction/MassCurrency` | G | `domain_wall_events`, `kernel_currency`, `line_events_le`, `hamiltonian 0 δ` | restate line at `v = 0` |
+   | `PMAction/MassCurrency` | G | `domain_wall_events`, `kernel_currency`, `line_events_le`, `hamiltonian 0 δ` | done (rest bridge) |
    | `PMAction/NormalizedSchur` | T | `generator`, `kinetic8`, `block_deriv_zero_tick`, `S_momentum_deriv` | blocked on clock slice |
    | `PMAction/RealSpaceFourier` | T | `SplitUpdate.axisShift`, `cubicUpdate`, `update_acts`, `hat_update` | blocked on clock slice |
    | `PMAction/RestPhaseBridge` | T | `exactStep`, `exact_generator_commutes`, `exact_energy_conserved`, `hamiltonian k (wilson k)` | blocked; generic conservation can be restated |
@@ -84,13 +84,13 @@ fixed-mass energy reading (`detuneFor`, `lightGap_detuneFor`, `charged_energy_un
    | `PMAction/VacuumIteration` | T | `generator`, `exactStep`, fixed-time convergence lemmas | blocked on clock slice |
    | `PMAction/WallLatticeSpectrum` | S | `latticeMomentum`, `concrete_hamiltonian`, `lattice_branches`, `lightGapSq` | keep as named cubic restriction |
    | `PMAction/WilsonSplit` | T | `onsiteHamiltonian`, `directionSymbol`, `generator_identity`, `cubicUpdate` | blocked on clock slice |
-   | `PMConstants/CarrierRegisterChirality` | G | `vacuum = hamiltonian 0 0 ⊗ 1`, `kernel_coordinates`, `matching_agrees_on_zero` | restate line at `v = 0`, `δ = 0` |
-   | `PMConstants/GenerationVacuumChoice` | G | `hamiltonian k δ` linearity, `vector_readout_fails`, `unbroken_class_freedom` | restate for `lineHamiltonian v δ` |
-   | `PMElementaryParticles/ElectricChiralKick` | G | `hamiltonian 0 0`, `kernel_coordinates`, `clean_first_seed_at_rest` | restate line at `v = 0` |
-   | `PMKAutomaton/Machine/NativeReferenceBackground` | G | `background_zero_mode`, `hamiltonian 0 0`, `kernel_coordinates` | restate line at `v = 0` |
-   | `PMKAutomaton/OddReferenceSource` | G | `coordinate_stationary`, `wallCoordinate`, `hamiltonian 0 0` | restate line at `v = 0` |
-   | `PMKAutomaton/RecordLabels` | G | `beta_spin`, `gamma_spin`, `Hw_spin`, `siteSpin`, `rest_record_from_wilson`, `onsite_is_domain_link` | restate for `lineHamiltonian`; keep Wilson-root labels |
-   | `PMKAutomaton/SectorPillars` | G | `site`, `lock_is_kernel`, `hamiltonian 0 0`, `kernel_coordinates` | restate line at `v = 0` |
+   | `PMConstants/CarrierRegisterChirality` | G | `vacuum = hamiltonian 0 0 ⊗ 1`, `kernel_coordinates`, `matching_agrees_on_zero` | done (rest bridge) |
+   | `PMConstants/GenerationVacuumChoice` | G | `hamiltonian k δ` linearity, `vector_readout_fails`, `unbroken_class_freedom` | done (`_line`) |
+   | `PMElementaryParticles/ElectricChiralKick` | G | `hamiltonian 0 0`, `kernel_coordinates`, `clean_first_seed_at_rest` | done (rest bridge) |
+   | `PMKAutomaton/Machine/NativeReferenceBackground` | G | `background_zero_mode`, `hamiltonian 0 0`, `kernel_coordinates` | done (rest bridge) |
+   | `PMKAutomaton/OddReferenceSource` | G | `coordinate_stationary`, `wallCoordinate`, `hamiltonian 0 0` | done (rest bridge) |
+   | `PMKAutomaton/RecordLabels` | S | `beta_spin`, `gamma_spin`, `Hw_spin`, `siteSpin`, `movingHamiltonian` uses fixed-axis `sin κ`; `rest_record_from_wilson`, `onsite_is_domain_link` | leave: fixed-axis sine, no generic `hamiltonian k δ` theorem |
+   | `PMKAutomaton/SectorPillars` | G | `site`, `lock_is_kernel`, `hamiltonian 0 0`, `kernel_coordinates` | done (rest bridge) |
    | `PMKAutomaton/TypedModes` | T | `onSites`, `wilsonHamiltonian`, `wilsonWalk`, `coinLift` | keep root line and clock slice; not cubic |
 3. The clock slice: the photon's Euclidean D₄ time axis and the fermion's tick.
 

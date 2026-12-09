@@ -28,6 +28,7 @@ An Economy kernel has eigenvalue zero, hence zero first-order phase and zero
 event mass. It cannot equal the priced unit event. Substrate-unit calibration
 and calibration by a later nonzero rest phase are distinct readings; the latter
 requires an admitted correction and a physical occupied-sector identification.
+The rest line hamiltonian 0 δ is the aligned-root line at rest (`RootFermion.root_rest`).
 -/
 noncomputable section
 namespace PMAction.MassCurrency
