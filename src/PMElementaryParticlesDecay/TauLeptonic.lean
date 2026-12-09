@@ -14,8 +14,9 @@ The inter-parent comparison includes one-loop running and the first-order W fact
 * `contactUniversality` is the contact ratio. `universality` multiplies it by the parent
   correction (`universality_bounds`: 1.3458e6-1.3461e6).
 
-Threshold running and common-parent massless radiative/W application are named in
-`DecayPremises`. No daughter-dependent correction or tau two-loop coefficient is inferred.
+Threshold running and the common parent factors are in `DecayPremises`. The daughter-dependent W and
+one-loop radiative factors are below (`muOverE_true`, `muOverECorrected`); no tau two-loop
+coefficient is inferred.
 -/
 
 noncomputable section
@@ -230,8 +231,8 @@ formula and does not by itself prove this threshold prescription.
 The radiative factor here is consistently ONE LOOP in both numerator and
 denominator, with the same F1 identification as the muon. No unproved tau H2
 coefficient is introduced. The W factor is A's massless first-order factor.
-Both common parent factors cancel in B_mu/B_e. Daughter-dependent radiative
-and finite-W corrections are not included and remain named approximations.
+Both common parent factors cancel in B_mu/B_e. The daughter-dependent radiative
+and W factors are below.
 -/
 
 def tauAlphaInv : ℝ := MuonDecay.runningAlphaInv -
@@ -367,6 +368,129 @@ theorem universality_bounds : (1.3458e6 : ℝ) < universality ∧ universality <
     nlinarith
   · have h := mul_lt_mul'' hc.2 hf.2 (by linarith) (by linarith)
     nlinarith
+
+/-! ## Daughter-dependent factors (T1-T3)
+
+Each daughter `d` has its own W factor `Φ_d` (`WPropagator.w_interval` at `ε_τ = m_τ²/M_W²`, with the
+daughter's first moment and longitudinal term) and its own one-loop function
+`g(x_d) = 25/4 − π² + Δ_d` (the massive-daughter one-loop inclusive integral). The width is
+`Γ_d ∝ f(x_d) Φ_d + (α_τ/2π) g(x_d) + f(x_d) h_d`, with `h_d` the higher orders. -/
+
+/-- `ε_τ = m_τ²/M_W²` (E8 `M_W`). -/
+def tauEps : ℝ :=
+  (PMFermionConstants.RowTemplate.tau * PMConstants.ElectroweakBounds.electronGeV) ^ 2 /
+    PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling
+      PMConstants.ElectroweakBounds.electronGeV
+
+theorem tauWFactor_eq : tauWFactor = 1 + 3 / 5 * tauEps := by
+  unfold tauWFactor WPropagator.firstOrder tauEps
+  ring
+
+theorem tauEps_bounds : (5e-4 : ℝ) < tauEps ∧ tauEps < 5.0834e-4 := by
+  have h := tauWFactor_bounds
+  rw [tauWFactor_eq] at h
+  constructor <;> linarith [h.1, h.2]
+
+/-- **T1, the muon daughter's W factor**: `m₁ ∈ [0.305, 0.308]`, `L ∈ [−5e-6, 0]` (values of defined
+continuum integrals: `0.30636`, `−3.4e-6`, `tools/w_factor_check.py`). -/
+theorem w_mu_daughter (ρ : ℝ → ℝ) (hc : ContinuousOn ρ (Set.Icc 0 1))
+    (h0 : ∀ y ∈ Set.Icc (0 : ℝ) 1, 0 ≤ ρ y) (hn : ∫ y in (0 : ℝ)..1, ρ y = 1)
+    (hm : (0.305 : ℝ) ≤ ∫ y in (0 : ℝ)..1, y * ρ y ∧ ∫ y in (0 : ℝ)..1, y * ρ y ≤ 0.308)
+    (L : ℝ) (hL : (-5e-6 : ℝ) ≤ L ∧ L ≤ 0) :
+    (1.0003 : ℝ) ≤ (∫ y in (0 : ℝ)..1, ρ y * (1 / (1 - tauEps * y)) ^ 2) + L ∧
+      (∫ y in (0 : ℝ)..1, ρ y * (1 / (1 - tauEps * y)) ^ 2) + L ≤ 1.0003163 := by
+  obtain ⟨e1, e2⟩ := tauEps_bounds
+  have h := WPropagator.w_interval ρ hc h0 hn (ε := tauEps) (εl := 5e-4) (εh := 5.0834e-4)
+    ⟨e1.le, e2.le⟩ (by norm_num) (by norm_num) hm (by norm_num) hL
+  constructor <;> linarith [h.1, h.2]
+
+/-- **T1, the electron daughter's W factor**: `m₁ ∈ [0.299, 0.301]`, `|L| ≤ 1e-9`. -/
+theorem w_e_daughter (ρ : ℝ → ℝ) (hc : ContinuousOn ρ (Set.Icc 0 1))
+    (h0 : ∀ y ∈ Set.Icc (0 : ℝ) 1, 0 ≤ ρ y) (hn : ∫ y in (0 : ℝ)..1, ρ y = 1)
+    (hm : (0.299 : ℝ) ≤ ∫ y in (0 : ℝ)..1, y * ρ y ∧ ∫ y in (0 : ℝ)..1, y * ρ y ≤ 0.301)
+    (L : ℝ) (hL : (-1e-9 : ℝ) ≤ L ∧ L ≤ 1e-9) :
+    (1.000298 : ℝ) ≤ (∫ y in (0 : ℝ)..1, ρ y * (1 / (1 - tauEps * y)) ^ 2) + L ∧
+      (∫ y in (0 : ℝ)..1, ρ y * (1 / (1 - tauEps * y)) ^ 2) + L ≤ 1.0003092 := by
+  obtain ⟨e1, e2⟩ := tauEps_bounds
+  have h := WPropagator.w_interval ρ hc h0 hn (ε := tauEps) (εl := 5e-4) (εh := 5.0834e-4)
+    ⟨e1.le, e2.le⟩ (by norm_num) (by norm_num) hm (by norm_num) hL
+  constructor <;> linarith [h.1, h.2]
+
+/-- **T3, `B_μ/B_e` with the daughter-dependent factors.** For W factors in the T1 intervals, the
+massive-daughter one-loop shifts `Δ_μ ∈ [0.26, 0.30]`, `Δ_e ∈ [0, 1e-4]` (T2) and higher orders
+`|h_d| ≤ 1e-5`, the ratio lies in `(0.9725, 0.9730)`. -/
+theorem muOverE_true (Φm Φe Δm Δe hm he : ℝ)
+    (hΦm : (1.0003 : ℝ) ≤ Φm ∧ Φm ≤ 1.0003163) (hΦe : (1.000298 : ℝ) ≤ Φe ∧ Φe ≤ 1.0003092)
+    (hΔm : (0.26 : ℝ) ≤ Δm ∧ Δm ≤ 0.30) (hΔe : (0 : ℝ) ≤ Δe ∧ Δe ≤ 1e-4)
+    (hhm : (-1e-5 : ℝ) ≤ hm ∧ hm ≤ 1e-5) (hhe : (-1e-5 : ℝ) ≤ he ∧ he ≤ 1e-5) :
+    (0.9725 : ℝ) <
+        (MassiveWidth.phase rMu * Φm + tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + Δm) +
+            MassiveWidth.phase rMu * hm) /
+          (MassiveWidth.phase rE * Φe + tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + Δe) +
+            MassiveWidth.phase rE * he) ∧
+      (MassiveWidth.phase rMu * Φm + tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + Δm) +
+            MassiveWidth.phase rMu * hm) /
+          (MassiveWidth.phase rE * Φe + tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + Δe) +
+            MassiveWidth.phase rE * he) < 0.9730 := by
+  obtain ⟨fm1, fm2⟩ := phase_rMu_bounds
+  obtain ⟨fe1, fe2⟩ := phase_rE_bounds
+  obtain ⟨a1, a2⟩ := tauAPi_bounds
+  have hp1 : (3.14159265358979 : ℝ) < Real.pi := by linarith [Real.pi_gt_d20]
+  have hp2 : Real.pi < (3.14159265358980 : ℝ) := by linarith [Real.pi_lt_d20]
+  have q1 : (9.8696 : ℝ) < Real.pi ^ 2 := by nlinarith
+  have q2 : Real.pi ^ 2 < (9.8697 : ℝ) := by nlinarith
+  set fm := MassiveWidth.phase rMu
+  set fe := MassiveWidth.phase rE
+  set A := tauAPi / 2 with hA
+  have A1 : (0.001178 : ℝ) < A := by rw [hA]; linarith
+  have A2 : A < (0.001183 : ℝ) := by rw [hA]; linarith
+  set Xm := 25 / 4 - Real.pi ^ 2 + Δm
+  set Xe := 25 / 4 - Real.pi ^ 2 + Δe
+  have xm1 : (-3.3597 : ℝ) ≤ Xm := by linarith [hΔm.1]
+  have xm2 : Xm ≤ (-3.3196 : ℝ) := by linarith [hΔm.2]
+  have xe1 : (-3.6197 : ℝ) ≤ Xe := by linarith [hΔe.1]
+  have xe2 : Xe ≤ (-3.6195 : ℝ) := by linarith [hΔe.2]
+  -- the six products
+  have P1l : (0.9724 : ℝ) * 1.0003 ≤ fm * Φm := mul_le_mul fm1.le hΦm.1 (by norm_num) (by linarith)
+  have P1u : fm * Φm ≤ (0.97263 : ℝ) * 1.0003163 := mul_le_mul fm2.le hΦm.2 (by linarith) (by norm_num)
+  have P2l : (0.001183 : ℝ) * (-3.3597) ≤ A * Xm := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ Xm + 3.3597)]
+  have P2u : A * Xm ≤ (0.001178 : ℝ) * (-3.3196) := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ -3.3196 - Xm)]
+  have P3l : (-1e-5 : ℝ) ≤ fm * hm := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fm) (by linarith [hhm.1] : (0 : ℝ) ≤ hm + 1e-5)]
+  have P3u : fm * hm ≤ (1e-5 : ℝ) := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fm) (by linarith [hhm.2] : (0 : ℝ) ≤ 1e-5 - hm)]
+  have Q1l : (0.99999933 : ℝ) * 1.000298 ≤ fe * Φe := mul_le_mul fe1.le hΦe.1 (by norm_num) (by linarith)
+  have Q1u : fe * Φe ≤ (0.99999934 : ℝ) * 1.0003092 := mul_le_mul fe2.le hΦe.2 (by linarith) (by norm_num)
+  have Q2l : (0.001183 : ℝ) * (-3.6197) ≤ A * Xe := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ Xe + 3.6197)]
+  have Q2u : A * Xe ≤ (0.001178 : ℝ) * (-3.6195) := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ -3.6195 - Xe)]
+  have Q3l : (-1e-5 : ℝ) ≤ fe * he := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fe) (by linarith [hhe.1] : (0 : ℝ) ≤ he + 1e-5)]
+  have Q3u : fe * he ≤ (1e-5 : ℝ) := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fe) (by linarith [hhe.2] : (0 : ℝ) ≤ 1e-5 - he)]
+  have hD : 0 < fe * Φe + A * Xe + fe * he := by linarith
+  constructor
+  · rw [lt_div_iff₀ hD]; linarith
+  · rw [div_lt_iff₀ hD]; linarith
+
+/-- **The corrected `B_μ/B_e`** at the central values: `m₁ = 0.30636`, `L = −3.4e-6` (μ),
+`m₁ = 0.3` (e), `Δ_μ = 0.283`, `Δ_e = 2.68e-5`. -/
+def muOverECorrected : ℝ :=
+  (MassiveWidth.phase rMu * (1 + 2 * tauEps * 0.30636 - 3.4e-6) +
+      tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + 0.283)) /
+    (MassiveWidth.phase rE * (1 + 2 * tauEps * 0.3) +
+      tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + 2.68e-5))
+
+/-- **`B_μ/B_e` = 0.9725-0.9730** (PDG 2024: 0.9762(28)). -/
+theorem muOverECorrected_bounds : (0.9725 : ℝ) < muOverECorrected ∧ muOverECorrected < 0.9730 := by
+  obtain ⟨e1, e2⟩ := tauEps_bounds
+  have h := muOverE_true (1 + 2 * tauEps * 0.30636 - 3.4e-6) (1 + 2 * tauEps * 0.3) 0.283 2.68e-5 0 0
+    ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by norm_num, by norm_num⟩
+    ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
+  simpa only [muOverECorrected, mul_zero, add_zero] using h
 
 /-- A common nonzero parent factor cancels from the two tau daughter channels. -/
 theorem common_parent_cancels (f : ℝ) (hf : f ≠ 0) :

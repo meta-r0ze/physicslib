@@ -111,8 +111,14 @@ def premisesOf : Factor → List Premise
       "TauLeptonic.tauAlphaInv; bContent 0 4 0 = -8/3 proved by tau_running_coefficient; decoupling on the substrate (PMAction Decoupling.lattice_light_runs, lattice_heavy_frozen, D4 kernel 1/(symbol+m^2)^2: a lepton runs above its mass, not below); the threshold leaves only a constant (Decoupling.threshold_piece, tending to -pi^2 (ln 2 + 1/2)), a scheme conversion"⟩,
     ⟨"continuous one-loop match at mu = m in the scheme of the radiative coefficients (MSbar)", mathematics,
       "one-loop MSbar decoupling at mu = m has no constant; H1 and H2 are quoted with alpha_r = alpha_MSbar(m) (van Ritbergen-Stuart), so the coupling is read in that scheme; the substrate's momentum-shell reading differs by the constant of Decoupling.threshold_piece only"⟩,
-    ⟨"common massless one-loop and first-order W parent factors for the two tau daughters", model,
-      "TauLeptonic.parentCorrection, common_parent_cancels; massive-daughter dependent radiative/W effects and higher orders not included"⟩]
+    ⟨"the tau daughters' W factors", upstream,
+      "TauLeptonic.w_mu_daughter, w_e_daughter (WPropagator.w_interval at eps_tau)"⟩,
+    ⟨"daughter moments and longitudinal terms: mu m1 in [0.305, 0.308], L in [-5e-6, 0]; e m1 in [0.299, 0.301], |L| <= 1e-9", mathematics,
+      "values of defined continuum integrals at the E8 rows and tree M_W: mu 0.30636, -3.4e-6; e 0.30000 (tools/w_factor_check.py)"⟩,
+    ⟨"massive-daughter one-loop function g(x) - g(0): in [0.26, 0.30] at x = r_mu, in [0, 1e-4] at x = r_e", mathematics,
+      "value of the defined continuum one-loop inclusive integral with a massive daughter: exact numerical 0.283 at r_mu, leading term -24 x (ln x + 17/6) = 0.239 at r_mu and 2.7e-5 at r_e (arXiv hep-ph/9507232)"⟩,
+    ⟨"higher orders per daughter below 1e-5 of the width (two-loop daughter-mass dependence, O(alpha m^2/M_W^2) cross terms)", model,
+      "estimate: two-loop daughter dependence about (alpha/pi)^2 r ln^2 r, cross term about (alpha/2pi) eps; TauLeptonic.muOverE_true carries |h_d| <= 1e-5"⟩]
  | .wPropagator =>
    [⟨"massless scalar propagator coefficient = 3/5", upstream,
       "WPropagator.recoil_exchange, momentum_transfer, coefficient, integrated_first_order; MuonAmplitude.amplitude_matches and the existing contact measure"⟩,

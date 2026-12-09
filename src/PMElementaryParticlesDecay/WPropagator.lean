@@ -149,6 +149,24 @@ theorem transverse_bounds (ρ : ℝ → ℝ) (hc : ContinuousOn ρ (Set.Icc 0 1)
   · rw [← e2]
     exact intervalIntegral.integral_mono_on zero_le_one iw ib fun y hy => (pt y hy).2
 
+/-- **The W factor in an interval.** With `ε`, the first moment and the longitudinal term `L` in
+intervals, the W factor `∫ ρ/(1 − εy)² + L` lies in
+`[1 + 2 εₗ m₁ₗ + Lₗ, 1 + 2 εₕ m₁ₕ + 12 εₕ² + Lₕ]`. -/
+theorem w_interval (ρ : ℝ → ℝ) (hc : ContinuousOn ρ (Set.Icc 0 1))
+    (h0 : ∀ y ∈ Set.Icc (0 : ℝ) 1, 0 ≤ ρ y) (hn : ∫ y in (0 : ℝ)..1, ρ y = 1)
+    {ε εl εh ml mh L Ll Lh : ℝ} (hε : εl ≤ ε ∧ ε ≤ εh) (hεl : 0 ≤ εl) (hεh : εh ≤ 1 / 2)
+    (hm : ml ≤ ∫ y in (0 : ℝ)..1, y * ρ y ∧ ∫ y in (0 : ℝ)..1, y * ρ y ≤ mh) (hml : 0 ≤ ml)
+    (hL : Ll ≤ L ∧ L ≤ Lh) :
+    1 + 2 * εl * ml + Ll ≤ (∫ y in (0 : ℝ)..1, ρ y * (1 / (1 - ε * y)) ^ 2) + L ∧
+      (∫ y in (0 : ℝ)..1, ρ y * (1 / (1 - ε * y)) ^ 2) + L ≤
+        1 + 2 * εh * mh + 12 * εh ^ 2 + Lh := by
+  obtain ⟨t1, t2⟩ := transverse_bounds ρ hc h0 hn (ε := ε) (by linarith) (by linarith)
+  set m1 := ∫ y in (0 : ℝ)..1, y * ρ y
+  have p1 : εl * ml ≤ ε * m1 := mul_le_mul hε.1 hm.1 hml (by linarith)
+  have p2 : ε * m1 ≤ εh * mh := mul_le_mul hε.2 hm.2 (by linarith) (by linarith)
+  have p3 : ε ^ 2 ≤ εh ^ 2 := pow_le_pow_left₀ (by linarith) hε.2 2
+  constructor <;> nlinarith
+
 /-- Canonical first-order scalar-propagator factor for mass m and squared mediator mass. -/
 def firstOrder (m W2 : ℝ) : ℝ := 1 + (3/5)*m^2/W2
 

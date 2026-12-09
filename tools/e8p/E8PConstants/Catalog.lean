@@ -209,7 +209,7 @@ def bounds : Key → Rat × Rat
   | .bOverS => (54.027, 54.029)
   | .cOverS => (11.795, 11.796)
   | .bOverC => (4.580, 4.581)
-  | .tauMuOverE => (0.9724, 0.9727)
+  | .tauMuOverE => (0.9725, 0.9730)
   | .tauUniversality => (1.3458e6, 1.3461e6)
   | .protonRadius => (0.8412356, 0.8412357)
   | .pion0MeV => (134.977014, 134.977015)
@@ -355,7 +355,7 @@ def Key.theoremName : Key → String
   | .bOverS => "PMFermionConstants.Values.bOverS_value"
   | .cOverS => "PMFermionConstants.Values.cOverS_value"
   | .bOverC => "PMFermionConstants.Values.bOverC_value"
-  | .tauMuOverE => "PMElementaryParticlesDecay.Values.muOverE_bounds"
+  | .tauMuOverE => "PMElementaryParticlesDecay.Values.muOverECorrected_bounds"
   | .tauUniversality => "PMElementaryParticlesDecay.Values.universality_bounds"
   | .protonRadius => "PMHadrons.CompositeMasses.protonRadius_value"
   | .pion0MeV => "PMHadrons.CompositeMasses.pion0_mev_value"
@@ -480,7 +480,7 @@ def Key.formula : Key → String
   | .pmnsE33 => "|U_{tautau}|^2"
   | .topRatio => "\\frac{v}{\\sqrt{2}}\\sqrt{\\frac{D\\Delta-(D-1)}{D\\Delta}}"
   | .tauRatio => "\\chi\\Delta^2-\\sigma\\Delta-\\chi-D+\\frac{\\alpha(\\chi+\\sigma+\\Delta)}{1-\\alpha}+M"
-  | .tauMuOverE => "f(m_\\mu^2/m_\\tau^2)/f(m_e^2/m_\\tau^2)"
+  | .tauMuOverE => "(f(x_\\mu)\\Phi_\\mu+(\\alpha_\\tau/2\\pi)g(x_\\mu))/(f(x_e)\\Phi_e+(\\alpha_\\tau/2\\pi)g(x_e))"
   | .tauUniversality => "(m_\\tau/m_\\mu)^5 f(r_e,\\tau)/f(r_e,\\mu) (q_\\tau/q_\\mu) (w_\\tau/w_\\mu)"
   | .bOverS => "\\frac{\\sigma\\Delta^2-1-D+L+M}{D\\Delta-1+L+M}"
   | .cOverS => "\\frac{\\Delta^2+D\\Delta-1-(D-1)+L+M}{D\\Delta-1+L+M}"
@@ -597,7 +597,7 @@ def Key.caveat : Key → String
   | .muonRatio => "canonical row (RowTemplate); -2.3 sigma against CODATA (HFS with bound-state QED theory error, disputed), -0.2 sigma against the direct moment-ratio route (FC TODO)"
   | .tauRatio => "canonical row (RowTemplate), carried legs included"
   | .topRatio => "budget level v/sqrt2 times sqrt(169/172): the t reflects its three unfired colour-read cells (TopReserve); direct mass, pole ambiguity about 0.5 GeV"
-  | .tauMuOverE => "common parent one-loop radiative/W factors cancel; daughter-dependent corrections open (DecayPremises)"
+  | .tauMuOverE => "common parent factors cancel; daughter W factors and massive-daughter one-loop shifts included (TauLeptonic.muOverE_true)"
   | .tauUniversality => "common one-loop radiative order with named two-lepton threshold running, first-order W factor; daughter-dependent/higher-order corrections open (DecayPremises)"
   | .bOverS | .cOverS | .bOverC => "colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)"
   | .fKMeV => "FLAG 2024 lattice ~3.8σ low; assigned fK formula"
@@ -698,7 +698,7 @@ def Key.leanFormula : Key → String
   | .bOverS => "PMFermionConstants.RowTemplate.bottomRow / PMFermionConstants.RowTemplate.strangeRow"
   | .cOverS => "PMFermionConstants.RowTemplate.charmRow / PMFermionConstants.RowTemplate.strangeRow"
   | .bOverC => "PMFermionConstants.RowTemplate.bottomRow / PMFermionConstants.RowTemplate.charmRow"
-  | .tauMuOverE => "PMElementaryParticlesDecay.MassiveWidth.phase PMElementaryParticlesDecay.TauLeptonic.rMu / PMElementaryParticlesDecay.MassiveWidth.phase PMElementaryParticlesDecay.TauLeptonic.rE"
+  | .tauMuOverE => "PMElementaryParticlesDecay.TauLeptonic.muOverECorrected"
   | .tauUniversality => "PMElementaryParticlesDecay.TauLeptonic.contactUniversality * PMElementaryParticlesDecay.TauLeptonic.parentCorrection"
   | .protonRadius => "4 * PMElementaryParticles.SharedUnits.hbarc / (PMHadrons.CompositeMasses.proton * PMElementaryParticles.SharedUnits.me)"
   | .pion0MeV => "PMHadrons.CompositeMasses.pion0 * PMElementaryParticles.SharedUnits.me"

@@ -114,7 +114,7 @@ def value : Key → ℝ
   | .bOverS => PMFermionConstants.Values.bOverS
   | .cOverS => PMFermionConstants.Values.cOverS
   | .bOverC => PMFermionConstants.Values.bOverC
-  | .tauMuOverE => PMElementaryParticlesDecay.Values.muOverE
+  | .tauMuOverE => PMElementaryParticlesDecay.Values.muOverECorrected
   | .tauUniversality => PMElementaryParticlesDecay.Values.universality
   | .protonRadius => 4 * PMHadrons.CompositeMasses.hbarc / (PMHadrons.Values.proton * PMHadrons.CompositeMasses.me)
   | .pion0MeV => PMHadrons.Values.pion0 * PMHadrons.CompositeMasses.me
@@ -539,7 +539,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | tauMuOverE =>
-    have h := PMElementaryParticlesDecay.Values.muOverE_bounds
+    have h := PMElementaryParticlesDecay.Values.muOverECorrected_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | tauUniversality =>
