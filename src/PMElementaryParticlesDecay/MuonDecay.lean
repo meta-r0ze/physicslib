@@ -396,7 +396,7 @@ theorem muonEps_bounds : (1.79e-6 : ℝ) < muonEps ∧ muonEps < 1.7917e-6 := by
 /-- **The W factor's application** (W4). Let `ρ` be the normalized massive-electron contact spectrum
 in `y = q²/m²`, with first moment `m₁` (a value of a defined continuum integral: `0.30004`,
 `tools/w_factor_check.py`; here `0.299 ≤ m₁ ≤ 0.301`), and `L` the longitudinal `q^μq^ν/M_W²` term
-relative to the rate (`|L| ≤ 1e-9`; the tool gives `−8e-11`). Then the true W factor
+relative to the rate (`|L| ≤ 1e-9`; the tool gives `−8.4e-11` at the E8 values). Then the true W factor
 `∫ ρ/(1 − εy)² + L` (`WPropagator.transverse_bounds`) lies in `(1.00000105, 1.0000011)`, which
 contains the first-order `wFactor`. -/
 theorem w_application (ρ : ℝ → ℝ) (hc : ContinuousOn ρ (Set.Icc 0 1))

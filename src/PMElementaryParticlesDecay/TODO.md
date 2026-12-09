@@ -9,7 +9,7 @@ The bridge is done ([OVERVIEW](OVERVIEW.md#substrate-to-continuum-bridge)). Open
 
 1. **Tau daughters** (`runningCoupling`): massive-daughter radiative and W effects. The W part is
    `WPropagator.transverse_bounds` at the tau with each daughter's moment and longitudinal term
-   (`tools/w_factor_check.py`: τ→μ `m₁ = 0.30636`, `L = −3.2e-6`; τ→e `m₁ = 0.30000`).
+   (`tools/w_factor_check.py`: τ→μ `m₁ = 0.30636`, `L = −3.4e-6`; τ→e `m₁ = 0.30000`).
 2. **Strong dressing** (`tauHadronic`): `h` at the tau mass, a PMHadrons item.
 3. **Optional Lean proofs** of the cited mathematics: Reisz's theorem, F1, the two-loop values.
 

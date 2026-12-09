@@ -13,7 +13,7 @@ Prints
 * L = the longitudinal (q^mu q^nu / M_W^2) term relative to the transverse rate, to first order:
   interference -(m^2 md^2/M_W^2) <s2> / <(s1+s2-md^2)(m^2-s1-s2)> and the square
   (m md/M_W^2)^2 <(p.k)(pd.kbar)>/(4 <(p.kbar)(pd.k)>).
-Usage: w_factor_check.py  (prints the muon and tau -> mu cases)
+All inputs are E8 values (rows and tree M_W). Usage: w_factor_check.py
 """
 import math
 
@@ -56,9 +56,16 @@ def report(name, m, md, MW):
     print(f"  longitudinal: interference {interf:.3e}, square {square:.3e}")
 
 if __name__ == "__main__":
-    MW = 80.37
-    report("muon", 0.1056583755, 0.00051099895, MW)
-    report("tau -> mu", 1.77686, 0.1056583755, MW)
-    report("tau -> e", 1.77686, 0.00051099895, MW)
+    # E8 inputs only (electron units -> GeV via the electron mass): muon and tau rows
+    # (PMFermionConstants.RowTemplate.muon_value, tau_value) and the tree M_W
+    # (PMConstants.ElectroweakBounds.w_squared_bounds: 78.96 < M_W < 78.97 GeV).
+    me = 0.00051099895069
+    mmu = 206.76827225 * me
+    mtau = 3477.365 * me
+    for MW in (78.96, 78.97):
+        print(f"--- E8 M_W = {MW} GeV")
+        report("muon", mmu, me, MW)
+        report("tau -> mu", mtau, mmu, MW)
+        report("tau -> e", mtau, me, MW)
     w, wy, _, _ = moments(0.0, 20000)
     print(f"check massless m1 = {wy/w:.8f}")

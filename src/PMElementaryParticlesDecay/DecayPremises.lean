@@ -121,7 +121,7 @@ def premisesOf : Factor → List Premise
     ⟨"the transverse W factor of any normalized spectrum lies in [1 + 2 eps m1, 1 + 2 eps m1 + 12 eps^2]", upstream,
       "WPropagator.transverse_bounds (any daughter masses: only q^2 <= m^2 is used); the exchange carries the massive link mode's polarization sum (TopWidth.polSum, EP GaugeModes.massive_polarizations) over q^2 - M_W^2"⟩,
     ⟨"massive-electron first moment m1 in [0.299, 0.301]; longitudinal q^mu q^nu / M_W^2 term |L| <= 1e-9 of the rate", mathematics,
-      "values of defined continuum integrals over the massive contact spectrum: m1 = 0.30004, L = -8e-11 (interference, the q-slash currents give m_mu and m_e scalar currents), square 2e-19 (tools/w_factor_check.py)"⟩,
+      "values of defined continuum integrals over the massive contact spectrum: m1 = 0.30004, L = -8.4e-11 (E8 rows and tree M_W; interference, the q-slash currents give m_mu and m_e scalar currents), square 2e-19 (tools/w_factor_check.py)"⟩,
     ⟨"the true W factor and the lifetime enclosure", upstream,
       "MuonDecay.w_application: the true factor lies in (1.00000105, 1.0000011), containing wFactor; MuonDecay.muonLifetime_true: the lifetime enclosure holds for every factor there"⟩]
  | .tauHadronic =>
