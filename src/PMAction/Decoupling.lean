@@ -199,8 +199,6 @@ theorem lattice_shell {a m μ M : ℝ} (ha : 0 < a) (hm : 0 < m) (hμ : 0 < μ) 
     rw [← hq]
     exact h
   have hinv : ∀ k ∈ shell μ M, ‖k‖⁻¹ ≤ μ⁻¹ := fun k hk => inv_anti₀ hμ (hmem k hk).1.le
-  have hsc : Continuous fun k : Mom => symbol a (fun i => k i) := by
-    unfold symbol rk; fun_prop
   have hcm : Measurable fun k : Mom => 1 / (‖k‖ ^ 2 + m ^ 2) ^ 2 := by fun_prop
   have hlm : Measurable fun k : Mom => massLoop a m k := by
     unfold massLoop symbol rk
