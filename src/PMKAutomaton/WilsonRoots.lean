@@ -768,4 +768,36 @@ theorem wilson_zero_not_reference (a : Fin 3 → ℝ) :
     have he := congrFun h (.inl 0)
     norm_num [psi,zeroState] at he
 
+/-! ## The cubic restriction
+
+With the silent roots off and the forward and backward rates `1/4` each, the root Hamiltonian is
+PMAction's cubic sine model (`ConcreteFermion.hamiltonian`) at reflected momentum, with detuning
+`Σⱼ cos kⱼ − m0`. So the cubic model is a restriction of this one, not a second fermion. The
+fixed walk (`FixedWalk.fixedRates`, silent rate `√2/12`) is not this restriction: the silent
+roots change the line at order `k⁴` (isotropy) while keeping the light velocity. -/
+
+/-- The rates of the cubic restriction. -/
+def cubicRates : Fin 3 → ℝ := ![1/4, 1/4, 0]
+
+theorem vector_cubic (k : Fin 3 → ℝ) (j : Fin 3) : vector cubicRates k j = -Real.sin (k j) := by
+  fin_cases j <;>
+    norm_num [vector, rootData, datumPhase, datumLength, Fin.sum_univ_three, cubicRates,
+      Real.sin_neg] <;> ring
+
+theorem scalar_cubic (k : Fin 3 → ℝ) : scalar cubicRates k = ∑ j, Real.cos (k j) := by
+  norm_num [scalar, rootData, datumPhase, Fin.sum_univ_three, cubicRates, Real.cos_neg]
+  ring
+
+/-- **The cubic sine model is the root Hamiltonian's cubic restriction.** -/
+theorem cubic_restriction (m0 : ℝ) (k : Fin 3 → ℝ) :
+    hamiltonian cubicRates m0 k =
+      ConcreteFermion.hamiltonian (fun j => -k j) ((∑ j, Real.cos (k j)) - m0) := by
+  unfold hamiltonian ConcreteFermion.hamiltonian
+  rw [scalar_cubic]
+  congr 1
+  unfold kinetic PinAction.spatial DomainWallSpectrum.momentum
+  refine Finset.sum_congr rfl fun j _ => ?_
+  beta_reduce
+  rw [vector_cubic, Real.sin_neg, RCLike.real_smul_eq_coe_smul (K := ℂ)]
+
 end PMKAutomaton.WilsonRoots

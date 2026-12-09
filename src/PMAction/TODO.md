@@ -29,6 +29,28 @@ The nucleon's labels: colour read up to shift, charge and baryon number absolute
   own update. The nucleon's binding Protocol and capacity value are Hadrons items. For colour, the
   overhead's bound is `AreaLawInput`.
 
+## The charged-fermion line (one line, the aligned-root one)
+
+The decay needs one fermion line meeting Reisz's conditions (Decay TODO; `DecayPremises`). The
+E8 line is PMKAutomaton `WilsonRoots.hamiltonian` at `FixedWalk.fixedRates` (all 24 aligned roots,
+doublers gapped). PMAction's cubic sine model (`ConcreteFermion.hamiltonian`) is its cubic
+restriction (`WilsonRoots.cubic_restriction`: silent roots off, forward and backward rates `1/4`,
+reflected momentum). The naive Dirac operator on the D₄ roots without walls has 72 zero classes
+per reciprocal cell (checked numerically, 2026-12-08), so the Wilson walls are needed; the zeros
+do not match a 16-state generation.
+
+1. Move the decay's lines to the fixed walk: external states (`NativeExternal.wall_block` with
+   `vector`/`scalar` of the fixed rates), the vertex Ward identity (`SpinorVertex`: the finite
+   difference of the root Hamiltonian), and fermion energies from `WilsonRoots.energy_branches`
+   in place of `D4Dispersion` for fermion lines (`D4Dispersion` stays for the photon).
+2. Reisz's conditions for the fixed walk: a whole-zone lower bound from `corner_gap` and the root
+   kinetic term, with `ZoneReduction`-style periodicity.
+3. Retire the cubic sine model as a separate line: its ~30 consumers (`TickSplit`,
+   `SignedSpectrum`, `ConcreteSpectrum`, `TypedModes`, `RestPhaseBridge`, ...) state results for
+   `ConcreteFermion.hamiltonian`; re-point each to the root Hamiltonian at general rates, or keep it
+   only as the named cubic restriction.
+4. The clock slice: the photon's Euclidean D₄ time axis and the fermion's tick.
+
 ## Minor
 
 - **Polarization continuum matching.** Compare the normalized primitive-period response tensor
