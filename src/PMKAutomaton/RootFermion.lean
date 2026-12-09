@@ -96,6 +96,13 @@ theorem root_wall_block (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) (E : 
     Complex.coe_smul]
   rfl
 
+/-- **The aligned-root line is the generic line** at `v = vector a k`, `δ = scalar a k - m0`. -/
+theorem root_is_line (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) :
+    WilsonRoots.hamiltonian a m0 k =
+      ConcreteFermion.lineHamiltonian (vector a k) (scalar a k - m0) := by
+  unfold WilsonRoots.hamiltonian ConcreteFermion.lineHamiltonian WilsonRoots.kinetic
+  rw [PinAction.spatial_eq_kineticVector]
+
 /-- The block's propagator at complex energy `z`. -/
 def rootProp (a : Fin 3 → ℝ) (m0 : ℝ) (z : ℂ) (k : Fin 3 → ℝ) : Spin :=
   (z • (1 : Spin) - rootBlock a m0 k)⁻¹

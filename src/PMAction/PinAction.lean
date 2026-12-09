@@ -22,6 +22,9 @@ open Matrix ConcreteFermion
 
 def spatial (v : Fin 3 → ℝ) : Spin := ∑ j, (v j : ℂ) • alpha j
 
+theorem spatial_eq_kineticVector (v : Fin 3 → ℝ) :
+    spatial v = ConcreteFermion.kineticVector v := rfl
+
 def reflection (v : Fin 3 → ℝ) : Spin := beta*gamma*spatial v
 
 def reflected (v : Fin 3 → ℝ) (j : Fin 3) : Spin :=

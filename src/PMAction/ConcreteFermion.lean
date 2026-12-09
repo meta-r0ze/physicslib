@@ -53,8 +53,24 @@ theorem alpha_hermitian : ∀ k, (alpha k).IsHermitian := by
   intro k; fin_cases k <;> ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [alpha, conjTranspose_apply]
 
+/-- The kinetic matrix `∑ⱼ vⱼ αⱼ`, locally rather than through `PinAction.spatial`
+(to avoid an import cycle). It equals `PinAction.spatial v`; see `PinAction.spatial_eq_kineticVector`. -/
+def kineticVector (v : Fin 3 → ℝ) : Spin := ∑ j, (v j : ℂ) • alpha j
+
+/-- The one fermion-line Hamiltonian `H(spatial v, β, γ, δ)`. The cubic sine model is
+`v = sin k` (`hamiltonian_eq_line`), and the aligned-root line is `v = WilsonRoots.vector`
+(PMKAutomaton `RootFermion.root_is_line`). -/
+def lineHamiltonian (v : Fin 3 → ℝ) (δ : ℝ) : Matrix Sites Sites ℂ :=
+  DomainWallSpectrum.H (kineticVector v) beta gamma δ
+
 def hamiltonian (k : Fin 3 → ℝ) (δ : ℝ) : Matrix Sites Sites ℂ :=
   DomainWallSpectrum.H (DomainWallSpectrum.momentum alpha k) beta gamma δ
+
+/-- The cubic sine model is the generic line at `v = sin k`. -/
+theorem hamiltonian_eq_line (k : Fin 3 → ℝ) (δ : ℝ) :
+    hamiltonian k δ = lineHamiltonian (fun j => Real.sin (k j)) δ := by
+  unfold hamiltonian lineHamiltonian kineticVector DomainWallSpectrum.momentum
+  simp only [Complex.coe_smul]
 
 theorem momentum_hermitian (k : Fin 3 → ℝ) :
     (DomainWallSpectrum.momentum alpha k).IsHermitian := by
