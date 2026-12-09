@@ -50,7 +50,10 @@ continuum inclusive integral (`= F1`, integral `π² − 25/4`) is mathematics (
    above its mass, `light_runs`, and not below, `heavy_frozen`). Left: the muon's threshold piece
    (`massive_shell` from `m_μ`, in place of the continuous match at `μ`) and the massive-daughter
    corrections.
-4. **B9 Muon lifetime enclosure**, from B4 to B7.
+4. **B9 Muon lifetime enclosure.** In place with `H2 = 6.743` supplied
+   (`MuonDecay.muonLifetimeSeconds_bounds`, 2.196980–2.196991 us). Every other factor is derived
+   or mathematics. `H2 (alpha_r/pi)^2` is about `3.7e-5` of the rate, far above MuLan's `1e-6`, so
+   B9 closes only with B6 (c) and B7.
 
 Related outside Decay: PMAction's polarization continuum matching (uses B1 and B6), PMConstants'
 W/Z remainder (about +0.009 in `Delta r`: vertex, box and Higgs terms, the same machinery at one
