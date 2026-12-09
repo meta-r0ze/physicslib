@@ -46,9 +46,11 @@ continuum inclusive integral (`= F1`, integral `π² − 25/4`) is mathematics (
    limit, spacing to zero and volume to infinity, in the soft-photon region: at every finite torus
    the inclusive rate is one finite norm (`InclusiveRate.optical`), so no subtraction is needed;
    what remains is that the soft region's share is uniform in the two limits.
-2. **B6 Quadrature kit and the electron loop.** (a) Enclosures of `∫ f` for monotone pieces from
-   left and right sums (Mathlib `AntitoneOn.integral_le_sum`, `sum_le_integral`), tails by explicit
-   majorants; (b) the `Gamma1` envelope from B4's inclusive kernel, then 3.22034.
+2. **B6 The electron loop.** (a) Tails by explicit majorants (the monotone brackets are
+   `Quadrature.antitone_bracket`, `monotone_bracket`); (b) the electron loop's dispersive form as a
+   theorem: the dressed photon's spectral weight is a substrate quantity, and the inclusive rate with
+   it is one forward quantity (`InclusiveRate.optical`), so `∫ ρ(λ²) Gamma1(λ)` follows; (c) the
+   `Gamma1` envelope, then 3.22034.
 3. **B7 Photonic two loop**, from B4's integrand. Do not tune.
 4. **B8 Tau thresholds.** Running is additive over scale intervals (`LoopMeasure.log_shell`); state
    decoupling (a lepton runs only above its mass) and the massive-daughter corrections.

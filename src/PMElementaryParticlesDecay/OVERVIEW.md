@@ -41,7 +41,7 @@ hadronic channel. `workList` is the open `model` premises.
 | Regulated muon self-energy | `RadiativeIntegrals.muonSelfEnergyDenominator_pos`, `muonSelfEnergyKernel_eq`, `muonSelfEnergyKernel_continuousOn`, `muonSelfEnergyKernel_intervalIntegrable`; `muonSelfEnergy_local_integral` = 1 | Full integral evaluation and combination with the vertex and real photon |
 | Vertex, electron self-energy, real photon | `RadiativeDiagrams` defines the trace kernels and regulated rates; `vertexDenominator_pos`, `electron_half_log`; existing `softAngular_average` | Kernel/measure/UV identification, endpoint convergence, inclusive log cancellation and regulator limit |
 | W propagator | `WPropagator.coefficient`, `integrated_first_order`: 3/5 from the W-recoil moment; exact `squared_remainder` | Integrated truncation, massive-daughter and longitudinal corrections |
-| Two loops | `RadiativeDispersion`: integral functional, spectral bound 0 <= rho <= 3/2, conditional convergence and running-scheme conversion | Actual massive-rate envelope and certified coefficient; photonic and muon-loop constants remain supplied |
+| Two loops | `Quadrature` (left/right-sum brackets for monotone pieces at any step), `RadiativeDispersion`: integral functional, spectral bound 0 <= rho <= 3/2, conditional convergence and running-scheme conversion | Actual massive-rate envelope and certified coefficient; photonic and muon-loop constants remain supplied |
 | Tau radiative/W update | `TauLeptonic.universality_bounds`, `common_parent_cancels` | Threshold running and daughter-dependent corrections named |
 
 The F1 identification is included in `DecayPremises.workList` as `model`.
