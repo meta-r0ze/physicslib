@@ -100,6 +100,6 @@ theorem optical_im (H : Matrix n n ℂ) (hH : H.IsHermitian) (E ε : ℝ)
         ∑ f, (Complex.normSq (((resolvent H ((E : ℂ) + ε * Complex.I))ᴴ *ᵥ v) f) : ℂ) := by
   rw [optical H hH _ hA hB v]
   congr 1
-  apply Complex.ext <;> simp
+  apply Complex.ext <;> simp <;> ring
 
 end PMAction.InclusiveRate
