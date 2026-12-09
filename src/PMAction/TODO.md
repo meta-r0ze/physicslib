@@ -51,19 +51,11 @@ kernel: `RootPropagator.kernel_limit`, `euclidean_limit`, `kernel_periodic`, `ke
 physical record tick (`ClockScale.recordTick = 1/43`) is not tied to `a`.
 The cubic split tick and its vacuum machinery are retired (2026-12-09; git history). The on-site pieces they shared live in `WallCoin`; the generic stencil in `SplitUpdate`.
 
-1. `NativeExternal.wall_block` and `SpinorVertex` state the cubic restriction; the decay cites the
-   root versions. Keep them as named restrictions or retire them.
-2. The S-class consumers of the cubic sine Hamiltonian (`kineticNorm`, `wilson`, sine momentum):
-   restate each on the root line with `|v|²`, or keep it as the named cubic restriction.
-
-   | file | uses | proposed action |
-   |---|---|---|
-   | `PMAction/ConcreteSpectrum` | `square_blocks`, `square_charpoly`, `kineticNorm`, `momentum alpha` | move to root line with `|v|²` |
-   | `PMAction/DomainWallSpectrum` | `H`, `hamiltonian_square`, `energy_branches`; sine wrappers `momentum`, `wilson`, `kineticNorm` | keep `H` generic; isolate sine wrappers |
-   | `PMAction/EnergyCounts` | `light_energy_square`, `heavy_energy_square`, multiplicities, `kineticNorm` | move to root line with `|v|²` |
-   | `PMAction/SignedSpectrum` | `pairing`, `signed_charpoly`, `signed_multiplicity`, `lightEnergy`, `heavyEnergy`, `kineticNorm` | move to root line with `|v|²` |
-   | `PMAction/SpatialContinuum` | `branches`, `kineticNorm`, `wilson`, `momentum`, `light_continuum`, `light_tendsto` | move to root line; keep `psq` |
-   | `PMAction/WallLatticeSpectrum` | `latticeMomentum`, `concrete_hamiltonian`, `lattice_branches`, `lightGapSq` | keep as named cubic restriction |
+The cubic sine Hamiltonian (`ConcreteFermion.hamiltonian`, with `DomainWallSpectrum`'s `momentum`,
+`wilson`, `kineticNorm`) stays only as the named cubic restriction (`WilsonRoots.cubic_restriction`)
+and for the rest blocks `hamiltonian 0 δ = lineHamiltonian 0 δ`. Spectra, wall blocks and the vertex
+are stated for the line (`ConcreteSpectrum`, `SignedSpectrum`, `EnergyCounts`, `WallLatticeSpectrum`,
+`NativeExternal.wall_block`, `SpinorVertex`, `LoopWard`) and for the root line (`RootVertex`).
 
 ## Minor
 

@@ -45,6 +45,7 @@ import PMKAutomaton.FixedWalk
 import PMKAutomaton.RootFermion
 import PMKAutomaton.RootTick
 import PMKAutomaton.RootPropagator
+import PMKAutomaton.RootVertex
 import PMKAutomaton.SectorCharge
 import PMKAutomaton.TypedModes
 import PMKAutomaton.RecordLabels

@@ -10,10 +10,11 @@ import PMAction.SpinorCompleteness
 
 * `g_eq`: `VATrace.g` is exactly the gamma set `WallChiralCurrent.diracGamma` reconstructed from the
   wall Hamiltonian's own matrices (`γ⁰ = β`, `γʲ = β αⱼ`); `γ⁵ = Γ` is `WallChiralCurrent.gammaFive_eq`.
-* `wall_block`: one wall's block of the native Hamiltonian at lattice momentum `k` with detuning `δ`,
-  `Σⱼ sin kⱼ αⱼ + δ β`, is the Dirac Hamiltonian `Hd p δ = Σⱼ pⱼ αⱼ + δ β` at `p⃗ = sin k`.
+* `wall_block`: one wall's block of the line Hamiltonian with kinetic vector `v` and detuning `δ`,
+  `Σⱼ vⱼ αⱼ + δ β`, is the Dirac Hamiltonian `Hd p δ = Σⱼ pⱼ αⱼ + δ β` at `p⃗ = v` (on the
+  aligned-root line `v` is the root kinetic vector: PMKAutomaton `RootFermion.root_wall_block`).
 * `kernel_iff_eigen`: `u ∈ ker(p̸ − m)` exactly when `Hd p m u = p₀ u`. So the external spinors of
-  `AmplitudeTrace` are the eigenmodes of the native wall block with energy `p₀`, momentum `sin k` and
+  `AmplitudeTrace` are the eigenmodes of the native wall block with energy `p₀`, momentum `v` and
   mass the wall's detuning; the antiparticle kernel `ker(p̸ + m)` is the `−p₀` eigenmode at `−p⃗`.
 * `native_current`: the native current operators are the density `1` and the velocities
   `αⱼ = ∂/∂pⱼ Hd` (`J`, `J_eq`: `J μ = γ⁰γ^μ`). Between any two modes,
@@ -47,10 +48,9 @@ theorem J_eq : ∀ μ, J μ = g 0 * g μ := by
 def Hd (p : Fin 4 → ℝ) (m : ℝ) : Spin :=
   (p 1 : ℂ) • alpha 0 + (p 2 : ℂ) • alpha 1 + (p 3 : ℂ) • alpha 2 + (m : ℂ) • beta
 
-theorem wall_block (k : Fin 3 → ℝ) (δ E : ℝ) :
-    DomainWallSpectrum.momentum alpha k + δ • beta =
-      Hd ![E, Real.sin (k 0), Real.sin (k 1), Real.sin (k 2)] δ := by
-  simp only [DomainWallSpectrum.momentum, Fin.sum_univ_three, Hd, Complex.coe_smul]
+theorem wall_block (v : Fin 3 → ℝ) (δ E : ℝ) :
+    kineticVector v + δ • beta = Hd ![E, v 0, v 1, v 2] δ := by
+  simp only [kineticVector, Fin.sum_univ_three, Hd, Complex.coe_smul]
   rfl
 
 lemma g0_D (p : Fin 4 → ℝ) (m : ℝ) :

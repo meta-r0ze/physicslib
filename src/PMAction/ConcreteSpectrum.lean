@@ -1,12 +1,34 @@
 import PMAction.ConcreteFermion
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
-/-! Characteristic polynomial of the concrete squared two-wall Hamiltonian.
-Four coordinate-pair blocks establish occurrence, not only allowed roots. -/
+/-! Characteristic polynomial of the squared two-wall line Hamiltonian
+`lineHamiltonian v δ` (any kinetic vector `v`; on the aligned-root line `v` is the root kinetic vector,
+PMKAutomaton `RootFermion.root_is_line`). Four coordinate-pair blocks establish occurrence, not only
+allowed roots. -/
 noncomputable section
 namespace PMAction.ConcreteSpectrum
 open Matrix Polynomial
 open ConcreteFermion
+
+/-- `|v|²`. -/
+def lineNorm (v : Fin 3 → ℝ) : ℝ := ∑ j, v j ^ 2
+
+lemma lineNorm_nonneg (v : Fin 3 → ℝ) : 0 ≤ lineNorm v := Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+/-- The kinetic vector squares to `|v|²`, anticommutes with `β` and commutes with `Γ`. -/
+theorem line_relations (v : Fin 3 → ℝ) :
+    kineticVector v * kineticVector v = lineNorm v • 1 ∧
+      kineticVector v * beta = -(beta * kineticVector v) ∧
+      kineticVector v * gamma = gamma * kineticVector v := by
+  have hab : ∀ j, alpha j * beta = -(beta * alpha j) :=
+    fun j => eq_neg_of_add_eq_zero_left (clifford.2.2.2 j)
+  refine ⟨?_, ?_, ?_⟩
+  · have h := (Dirac.dispersion_iff_clifford alpha beta).mpr clifford v 0
+    simpa [kineticVector, Dirac.H, lineNorm, Fin.sum_univ_three, Complex.coe_smul] using h
+  · simp only [kineticVector, Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm,
+      hab, smul_neg, Finset.sum_neg_distrib]
+  · simp only [kineticVector, Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm,
+      alpha_gamma]
 
 def pairIndex : Sites ≃ Fin 2 × Fin 4 where
   toFun := Sum.elim (fun i => (0,i)) (fun i => (1,i))
@@ -20,11 +42,11 @@ def block (s δ : ℝ) (i : Fin 4) : Matrix (Fin 2) (Fin 2) ℂ :=
   else !![(s+δ^2+1 : ℝ), -δ; -δ, (s+δ^2 : ℝ)]
 
 /-- Reorder left/right sector coordinates into four two-coordinate pairs. -/
-theorem square_blocks (k : Fin 3 → ℝ) (δ : ℝ) :
-    reindex pairIndex pairIndex (hamiltonian k δ*hamiltonian k δ) =
-      blockDiagonal (block (DomainWallSpectrum.kineticNorm k) δ) := by
-  have hk := DomainWallSpectrum.kinetic_relations alpha beta gamma k clifford alpha_gamma
-  rw [hamiltonian, DomainWallSpectrum.hamiltonian_square _ _ _ _ _ beta_square gamma_square
+theorem square_blocks (v : Fin 3 → ℝ) (δ : ℝ) :
+    reindex pairIndex pairIndex (lineHamiltonian v δ*lineHamiltonian v δ) =
+      blockDiagonal (block (lineNorm v) δ) := by
+  have hk := line_relations v
+  rw [lineHamiltonian, DomainWallSpectrum.hamiltonian_square _ _ _ _ _ beta_square gamma_square
     beta_gamma hk.1 hk.2.1 hk.2.2]
   ext x y
   rcases x with ⟨a,i⟩
@@ -85,10 +107,10 @@ theorem block_polynomial (s δ : ℝ) (i : Fin 4) :
   ring
 
 /-- Both squared-energy branches occur, each with algebraic multiplicity four. -/
-theorem square_charpoly (k : Fin 3 → ℝ) (δ : ℝ) :
-    (hamiltonian k δ*hamiltonian k δ).charpoly =
-      (X-C ((DomainWallSpectrum.kineticNorm k+(DetuningGap.lightGap δ)^2 : ℝ) : ℂ))^4 *
-      (X-C ((DomainWallSpectrum.kineticNorm k+(DetuningGap.lightGap δ+1)^2 : ℝ) : ℂ))^4 := by
+theorem square_charpoly (v : Fin 3 → ℝ) (δ : ℝ) :
+    (lineHamiltonian v δ*lineHamiltonian v δ).charpoly =
+      (X-C ((lineNorm v+(DetuningGap.lightGap δ)^2 : ℝ) : ℂ))^4 *
+      (X-C ((lineNorm v+(DetuningGap.lightGap δ+1)^2 : ℝ) : ℂ))^4 := by
   rw [← charpoly_reindex pairIndex, square_blocks, blockDiagonal_charpoly]
   simp_rw [block_polynomial]
   simp [mul_pow]
@@ -99,19 +121,19 @@ theorem branches_distinct (s δ : ℝ) :
   nlinarith
 
 /-- Root multiplicity here is the algebraic multiplicity of H², not signed H. -/
-theorem square_branch_multiplicities (k : Fin 3 → ℝ) (δ : ℝ) :
-    (hamiltonian k δ*hamiltonian k δ).charpoly.rootMultiplicity
-      ((DomainWallSpectrum.kineticNorm k+(DetuningGap.lightGap δ)^2 : ℝ) : ℂ) = 4 ∧
-    (hamiltonian k δ*hamiltonian k δ).charpoly.rootMultiplicity
-      ((DomainWallSpectrum.kineticNorm k+(DetuningGap.lightGap δ+1)^2 : ℝ) : ℂ) = 4 := by
-  let a : ℂ := ((DomainWallSpectrum.kineticNorm k+(DetuningGap.lightGap δ)^2 : ℝ) : ℂ)
-  let b : ℂ := ((DomainWallSpectrum.kineticNorm k+(DetuningGap.lightGap δ+1)^2 : ℝ) : ℂ)
+theorem square_branch_multiplicities (v : Fin 3 → ℝ) (δ : ℝ) :
+    (lineHamiltonian v δ*lineHamiltonian v δ).charpoly.rootMultiplicity
+      ((lineNorm v+(DetuningGap.lightGap δ)^2 : ℝ) : ℂ) = 4 ∧
+    (lineHamiltonian v δ*lineHamiltonian v δ).charpoly.rootMultiplicity
+      ((lineNorm v+(DetuningGap.lightGap δ+1)^2 : ℝ) : ℂ) = 4 := by
+  let a : ℂ := ((lineNorm v+(DetuningGap.lightGap δ)^2 : ℝ) : ℂ)
+  let b : ℂ := ((lineNorm v+(DetuningGap.lightGap δ+1)^2 : ℝ) : ℂ)
   have hab : a ≠ b := by
     intro h
     have hr := Complex.ofReal_injective h
-    exact (ne_of_lt (branches_distinct (DomainWallSpectrum.kineticNorm k) δ)) hr
-  change (hamiltonian k δ*hamiltonian k δ).charpoly.rootMultiplicity a = 4 ∧
-    (hamiltonian k δ*hamiltonian k δ).charpoly.rootMultiplicity b = 4
+    exact (ne_of_lt (branches_distinct (lineNorm v) δ)) hr
+  change (lineHamiltonian v δ*lineHamiltonian v δ).charpoly.rootMultiplicity a = 4 ∧
+    (lineHamiltonian v δ*lineHamiltonian v δ).charpoly.rootMultiplicity b = 4
   rw [square_charpoly]
   change (((X-C a)^4)*((X-C b)^4)).rootMultiplicity a = 4 ∧
     (((X-C a)^4)*((X-C b)^4)).rootMultiplicity b = 4
