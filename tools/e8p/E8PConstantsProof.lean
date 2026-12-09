@@ -116,6 +116,12 @@ def value : Key → ℝ
   | .bOverC => PMFermionConstants.Values.bOverC
   | .tauMuOverE => PMElementaryParticlesDecay.Values.muOverECorrected
   | .tauUniversality => PMElementaryParticlesDecay.Values.universality
+  | .tauBeUndressed => PMHadronsDecay.TauHadronic.BeUndressed
+  | .tauBeDressed => PMHadronsDecay.TauHadronic.BeDressed
+  | .rTauUndressed => PMHadronsDecay.TauHadronic.RtauUndressed
+  | .rTauDressed => PMHadronsDecay.TauHadronic.RtauDressed
+  | .tauLifetimeUndressed => PMHadronsDecay.TauHadronic.tauLifetimeUndressedSeconds
+  | .tauLifetimeDressed => PMHadronsDecay.TauHadronic.tauLifetimeDressedSeconds
   | .protonRadius => 4 * PMHadrons.CompositeMasses.hbarc / (PMHadrons.Values.proton * PMHadrons.CompositeMasses.me)
   | .pion0MeV => PMHadrons.Values.pion0 * PMHadrons.CompositeMasses.me
   | .kaon0MeV => PMHadrons.Values.kaon0 * PMHadrons.CompositeMasses.me
@@ -546,6 +552,30 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     have h := PMElementaryParticlesDecay.Values.universality_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
+  | tauBeUndressed =>
+    have h := PMHadronsDecay.TauHadronic.be_undressed_bounds
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.1, h.2]
+  | tauBeDressed =>
+    have h := PMHadronsDecay.TauHadronic.be_dressed_bounds
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.1, h.2]
+  | rTauUndressed =>
+    have h := PMHadronsDecay.TauHadronic.RtauUndressed_bounds
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.1, h.2]
+  | rTauDressed =>
+    have h := PMHadronsDecay.TauHadronic.RtauDressed_bounds
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.1, h.2]
+  | tauLifetimeUndressed =>
+    have h := PMHadronsDecay.TauHadronic.tauLifetime_bounds
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.1.1, h.1.2]
+  | tauLifetimeDressed =>
+    have h := PMHadronsDecay.TauHadronic.tauLifetime_bounds
+    norm_num [bounds, value] at ⊢
+    constructor <;> linarith [h.2.1, h.2.2]
   | bOverC =>
     have h := PMFermionConstants.Values.bOverC_value
     norm_num [bounds, value] at ⊢

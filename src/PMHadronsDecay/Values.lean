@@ -8,6 +8,7 @@ import PMHadronsDecay.DecayInstantiation
 import PMHadronsDecay.NeutronContinuum
 import PMHadronsDecay.NeutralPionWidth
 import PMHadronsDecay.ChargedCurrentRate
+import PMHadronsDecay.TauHadronic
 import PMSubstrate.E8Margin
 
 /-!
@@ -24,6 +25,9 @@ Single import for the hadron decay values that `PMAtoms` and `e8p` use. Masses a
   `pionMuLifetimeSeconds`, `kaonMuLifetimeSeconds` and `kaonPionRatioRadiative` (one charged-current
   normalization, `ChargedCurrentRate`), `neutralPionFiniteLifetimeSeconds`, with bounds;
   `pionLifetimeCorrectedSeconds` (the earlier `32/33` stage) and `kaonPionWidthRatio` (tree ratio).
+* Tau hadronic width: `RtauUndressed`, `RtauDressed`, `BeUndressed`, `BeDressed`,
+  `tauLifetimeUndressedSeconds`, `tauLifetimeDressedSeconds`, with their bounds and the
+  strange-mass/dimension-two inputs (`TauHadronic`).
 * Margin: `neutronMarginFactor` (`= E8Margin.phaseMargin = 41/43`).
 -/
 
@@ -48,5 +52,11 @@ export PMHadronsDecay.DecayInstantiation
 export PMHadronsDecay.ChargedCurrentRate
   (pionMuLifetimeSeconds pionMuLifetimeSeconds_bounds kaonMuLifetimeSeconds
     kaonMuLifetimeSeconds_bounds kaonPionRatioRadiative kaonPionRatioRadiative_bounds)
+export PMHadronsDecay.TauHadronic
+  (msMtau msMtau_lo msMtau_hi msOverMtauSq msOverMtauSq_lo msOverMtauSq_hi
+    deltaMsCoeff deltaMsCubicMax deltaMs
+    RtauUndressed RtauDressed RtauUndressed_bounds RtauDressed_bounds
+    BeUndressed BeDressed be_undressed_bounds be_dressed_bounds
+    tauLifetimeUndressedSeconds tauLifetimeDressedSeconds tauLifetime_bounds)
 
 end PMHadronsDecay.Values

@@ -154,7 +154,17 @@ def premisesOf : Factor → List Premise
     ⟨"S_EW resummation allowance [0, 0.001]", model,
       "Erler hep-ph/0211345 quotes 1.0201; PMHadrons.StrongDressing.sEW_lo, sEW_hi"⟩,
     ⟨"strong dressing h of a quark pair at the tau mass", upstream,
-      "derived interval: PMHadrons.StrongDressing.h_bounds, 1.207 < h < 1.226"⟩]
+      "derived interval: PMHadrons.StrongDressing.h_bounds, 1.207 < h < 1.226"⟩,
+    ⟨"strange mass m_s(m_tau) in [0.087, 0.109] GeV", model,
+      "PMHadronsDecay.TauHadronic.msMtau_lo, msMtau_hi; tools/strong_running_check.py runs the E8 strange row from the common colour scale mu* to m_tau with the same three-loop gamma_m, mu* and M_Z scan"⟩,
+    ⟨"dimension-two strange coefficients 1, 5.33, 46.0", mathematics,
+      "Pich-Prades hep-ph/9909244 eqs. (4.1), (4.6), (4.7); Baikov-Chetyrkin-Kuhn hep-ph/0412350 eq. (12); PMHadronsDecay.TauHadronic.deltaMsCoeff"⟩,
+    ⟨"next dimension-two coefficient c3 in [0, 2 x 46]", model,
+      "twice the last known coefficient; PMHadronsDecay.TauHadronic.deltaMsCubicMax"⟩,
+    ⟨"non-perturbative remainder delta_NP in [-0.010, 0]", model,
+      "PMHadronsDecay.TauHadronic.deltaNPMid and the interval in tauLifetime/Rtau; Davier et al. arXiv:1312.1501 quotes about -0.006, used only as the scale of the allowance"⟩,
+    ⟨"two first-row CKM readings: undressed vud and uniformly dressed q vud", model,
+      "PMFlavor.Values.vud, vudDressed and q2 = 515/516; both readings are reported, neither is canonical (PMFlavor TODO first-row readings)"⟩]
 
 theorem premises_nonempty (f : Factor) : premisesOf f ≠ [] := by
  cases f <;> simp [premisesOf]

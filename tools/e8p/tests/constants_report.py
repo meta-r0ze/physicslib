@@ -46,6 +46,8 @@ EXPECTED = {
     "neutral_pion_finite_width", "neutral_pion_finite_lifetime",
     "pion_finite_lifetime_s", "kaon_finite_lifetime_s",
     "neutral_pion_finite_lifetime_s",
+    "tau_be_undressed", "tau_be_dressed", "r_tau_undressed", "r_tau_dressed",
+    "tau_lifetime_s_undressed", "tau_lifetime_s_dressed",
     "rydberg_ev", "bohr_radius", "shell_capacity_n4",
     "load", "hubble_late", "clustering_late", "hubble_sigma", "s8_sigma",
     "omega_ratio", "baryon_pmJ", "baryon_pm3J", "z_eq", "dark_raw",

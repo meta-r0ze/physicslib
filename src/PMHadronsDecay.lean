@@ -19,6 +19,7 @@ import PMHadronsDecay.DecayInstantiation
 import PMHadronsDecay.ShortDistanceRunning
 import PMHadronsDecay.NeutronContinuum
 import PMHadronsDecay.ChargedCurrentRate
+import PMHadronsDecay.TauHadronic
 import PMHadronsDecay.Values
 
 /-! # PMHadronsDecay

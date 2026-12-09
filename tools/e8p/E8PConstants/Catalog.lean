@@ -15,6 +15,8 @@ inductive Key where
   | lIntrinsic | lEmbed | lSubstrate | nSites | rm | pm3J | cabibbo | msOverMd | msOverMud | muOverMd | nc | weinbergGut | alphaG | boundaryStorage | beta0
   | pmnsE11 | pmnsE12 | pmnsE13 | pmnsE21 | pmnsE22 | pmnsE23 | pmnsE31 | pmnsE32 | pmnsE33
   | tauRatio | topRatio | bOverS | cOverS | bOverC | tauMuOverE | tauUniversality | protonRadius | pion0MeV | kaon0MeV | kaonPlusMeV | baryonPmJ | baryonPm3J
+  | tauBeUndressed | tauBeDressed | rTauUndressed | rTauDressed
+  | tauLifetimeUndressed | tauLifetimeDressed
   | pionPlusMeV | fPiMeV | fKMeV | wRatio
   | gaugeHyper | gaugeColour | zEq | darkRaw
   | cLight | vonKlitzing | planckChargeAtt | planckChargeRatio | planckMass | ckmS13 | ckmS23 | ckmVcb
@@ -41,6 +43,8 @@ def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFract
   .lIntrinsic, .lEmbed, .lSubstrate, .nSites, .rm, .pm3J, .cabibbo, .msOverMd, .msOverMud, .muOverMd, .nc, .weinbergGut, .alphaG, .boundaryStorage, .beta0,
   .pmnsE11, .pmnsE12, .pmnsE13, .pmnsE21, .pmnsE22, .pmnsE23, .pmnsE31, .pmnsE32, .pmnsE33,
   .tauRatio, .topRatio, .bOverS, .cOverS, .bOverC, .tauMuOverE, .tauUniversality, .protonRadius, .pion0MeV, .kaon0MeV, .kaonPlusMeV, .baryonPmJ, .baryonPm3J,
+  .tauBeUndressed, .tauBeDressed, .rTauUndressed, .rTauDressed,
+  .tauLifetimeUndressed, .tauLifetimeDressed,
   .pionPlusMeV, .fPiMeV, .fKMeV, .wRatio,
   .gaugeHyper, .gaugeColour, .zEq, .darkRaw,
   .cLight, .vonKlitzing, .planckChargeAtt, .planckChargeRatio, .planckMass, .ckmS13, .ckmS23, .ckmVcb,
@@ -92,6 +96,12 @@ def Key.id : Key → String
   | .topRatio => "top_ratio"
   | .bOverS => "mb_over_ms" | .cOverS => "mc_over_ms" | .bOverC => "mb_over_mc"
   | .tauMuOverE => "tau_mu_over_e" | .tauUniversality => "tau_e_over_mu_width"
+  | .tauBeUndressed => "tau_be_undressed"
+  | .tauBeDressed => "tau_be_dressed"
+  | .rTauUndressed => "r_tau_undressed"
+  | .rTauDressed => "r_tau_dressed"
+  | .tauLifetimeUndressed => "tau_lifetime_s_undressed"
+  | .tauLifetimeDressed => "tau_lifetime_s_dressed"
   | .protonRadius => "proton_radius"
   | .pion0MeV => "pion0_mev"
   | .kaon0MeV => "kaon0_mev"
@@ -211,6 +221,12 @@ def bounds : Key → Rat × Rat
   | .bOverC => (4.580, 4.581)
   | .tauMuOverE => (0.9725, 0.9730)
   | .tauUniversality => (1.3458e6, 1.3461e6)
+  | .tauBeUndressed => (0.1771, 0.1796)
+  | .tauBeDressed => (0.1771, 0.1798)
+  | .rTauUndressed => (3.599, 3.671)
+  | .rTauDressed => (3.592, 3.671)
+  | .tauLifetimeUndressed => (2.890e-13, 2.932e-13)
+  | .tauLifetimeDressed => (2.890e-13, 2.936e-13)
   | .protonRadius => (0.8412356, 0.8412357)
   | .pion0MeV => (134.977014, 134.977015)
   | .kaon0MeV => (497.612411, 497.612412)
@@ -274,6 +290,7 @@ def Key.unit : Key → String
   | .neutronSpectralFraction => "1"
   | .muonLifetimeSeconds | .neutronLifetimeSeconds | .neutronLifetimePredicted
   | .pionLifetimePredicted | .kaonMuLifetimeSeconds | .neutronLifetimeUnified
+  | .tauLifetimeUndressed | .tauLifetimeDressed
   | .pionFiniteLifetimeSeconds | .kaonFiniteLifetimeSeconds
   | .neutralPionFiniteLifetimeSeconds => "s"
   | .pionFiniteWidth | .kaonFiniteWidth | .neutralPionFiniteWidth => "m_e"
@@ -357,6 +374,12 @@ def Key.theoremName : Key → String
   | .bOverC => "PMFermionConstants.Values.bOverC_value"
   | .tauMuOverE => "PMElementaryParticlesDecay.Values.muOverECorrected_bounds"
   | .tauUniversality => "PMElementaryParticlesDecay.Values.universality_bounds"
+  | .tauBeUndressed => "PMHadronsDecay.TauHadronic.be_undressed_bounds"
+  | .tauBeDressed => "PMHadronsDecay.TauHadronic.be_dressed_bounds"
+  | .rTauUndressed => "PMHadronsDecay.TauHadronic.RtauUndressed_bounds"
+  | .rTauDressed => "PMHadronsDecay.TauHadronic.RtauDressed_bounds"
+  | .tauLifetimeUndressed | .tauLifetimeDressed =>
+      "PMHadronsDecay.TauHadronic.tauLifetime_bounds"
   | .protonRadius => "PMHadrons.CompositeMasses.protonRadius_value"
   | .pion0MeV => "PMHadrons.CompositeMasses.pion0_mev_value"
   | .kaon0MeV => "PMHadrons.CompositeMasses.kaon0_mev_value"
@@ -482,6 +505,12 @@ def Key.formula : Key → String
   | .tauRatio => "\\chi\\Delta^2-\\sigma\\Delta-\\chi-D+\\frac{\\alpha(\\chi+\\sigma+\\Delta)}{1-\\alpha}+M"
   | .tauMuOverE => "(f(x_\\mu)\\Phi_\\mu+\\sum_{n=1}^3c_n(\\Delta_\\mu)(\\alpha_\\tau/\\pi)^n)/(f(x_e)\\Phi_e+\\sum_{n=1}^3c_n(\\Delta_e)(\\alpha_\\tau/\\pi)^n)"
   | .tauUniversality => "(m_\\tau/m_\\mu)^5 (f(r_e,\\tau)\\Phi_\\tau+\\Delta q_\\tau)/(f(r_e,\\mu)(1+\\Delta q_\\mu/f(r_e,\\mu))w_\\mu)"
+  | .tauBeUndressed => "1/(1+B_\\mu/B_e+3h|V_{ud}|^2+3h|V_{us}|^2(1+\\delta_{ms})+\\delta_{NP});\\ \\mathrm{undressed}"
+  | .tauBeDressed => "1/(1+B_\\mu/B_e+3h|V_{ud}|^2+3h|V_{us}|^2(1+\\delta_{ms})+\\delta_{NP});\\ \\mathrm{dressed}"
+  | .rTauUndressed => "3h(|V_{ud}|^2+|V_{us}|^2)+3h|V_{us}|^2\\delta_{ms}+\\delta_{NP};\\ \\mathrm{undressed}"
+  | .rTauDressed => "3h(|V_{ud}|^2+|V_{us}|^2)+3h|V_{us}|^2\\delta_{ms}+\\delta_{NP};\\ \\mathrm{dressed}"
+  | .tauLifetimeUndressed => "B_e\\tau_\\mu/(\\Gamma(\\tau\\to e)/\\Gamma(\\mu\\to e));\\ \\mathrm{undressed}"
+  | .tauLifetimeDressed => "B_e\\tau_\\mu/(\\Gamma(\\tau\\to e)/\\Gamma(\\mu\\to e));\\ \\mathrm{dressed}"
   | .bOverS => "\\frac{\\sigma\\Delta^2-1-D+L+M}{D\\Delta-1+L+M}"
   | .cOverS => "\\frac{\\Delta^2+D\\Delta-1-(D-1)+L+M}{D\\Delta-1+L+M}"
   | .bOverC => "\\frac{\\sigma\\Delta^2-1-D+L+M}{\\Delta^2+D\\Delta-1-(D-1)+L+M}"
@@ -580,6 +609,15 @@ def Key.decayInfo : Key → Option DecayInfo
       "leading anomaly formula; supplied triangle-loop normalization", "no Dalitz or other channels in this width"⟩
   | .neutralPionFiniteLifetime | .neutralPionFiniteLifetimeSeconds => some ⟨"inverse two-photon partial width", "pi0 -> gamma gamma",
       "leading anomaly formula; supplied triangle-loop normalization", "no Dalitz or other channels in this width"⟩
+  | .tauBeUndressed | .tauBeDressed => some ⟨"electronic branching fraction", "tau -> e nu nubar / all",
+      "massless pair dressing h, strange dimension-two correction, non-perturbative remainder",
+      "undressed or uniformly dressed first-row CKM reading; B_mu/B_e from TauLeptonic"⟩
+  | .rTauUndressed | .rTauDressed => some ⟨"inclusive hadronic width ratio", "tau -> hadrons / tau -> e nu nubar",
+      "massless pair dressing h, strange dimension-two correction through the last known order, next term bounded, delta_NP interval",
+      "undressed or uniformly dressed first-row CKM reading"⟩
+  | .tauLifetimeUndressed | .tauLifetimeDressed => some ⟨"total lifetime", "tau -> all",
+      "B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio",
+      "undressed or uniformly dressed first-row CKM reading"⟩
   | _ => none
 
 /-- Known interpretation caveats shown alongside an audit row. -/
@@ -599,6 +637,12 @@ def Key.caveat : Key → String
   | .topRatio => "budget level v/sqrt2 times sqrt(169/172): the t reflects its three unfired colour-read cells (TopReserve); direct mass, pole ambiguity about 0.5 GeV"
   | .tauMuOverE => "common parent factors cancel; daughter W factors and loop series through three loops; orders 4-6 zero in the central value (TauLeptonic.muOverE_true)"
   | .tauUniversality => "direct loop series through three loops with named two-lepton threshold running; tau and muon W factors (DecayPremises)"
+  | .tauBeUndressed => "undressed first-row CKM reading (|Vud|=c12 c13, |Vus|=s12 c13); includes m_s(m_tau) in [0.087,0.109] GeV, the dimension-two series 1+5.33a+46a^2 with c3 in [0,92], and delta_NP in [-0.010,0]; neither reading is canonical"
+  | .tauBeDressed => "dressed first-row CKM reading (q|Vud|, q|Vus|, q^2=515/516); same strange and non-perturbative inputs as the undressed row; neither reading is canonical"
+  | .rTauUndressed => "undressed first-row CKM reading; R_tau = 3h(|Vud|^2+|Vus|^2) + 3h|Vus|^2 delta_ms + delta_NP; h in [1.207,1.226]"
+  | .rTauDressed => "dressed first-row CKM reading; same h, delta_ms and delta_NP as the undressed row; q^2=515/516"
+  | .tauLifetimeUndressed => "undressed first-row CKM reading; tau_tau = B_e tau_mu / (Gamma(tau->e)/Gamma(mu->e)); comparison uses the tau lifetime, not the hadronic partial width"
+  | .tauLifetimeDressed => "dressed first-row CKM reading; same E8 muon lifetime and universality ratio as the undressed row"
   | .bOverS | .cOverS | .bOverC => "colour rows compared only as ratios at one scale (ReadoutScale); c row uses one named reading (RowTemplate, FC TODO)"
   | .fKMeV => "FLAG 2024 lattice ~3.8σ low; assigned fK formula"
   | .fPiMeV => "FLAG 2024 lattice agrees"
@@ -748,6 +792,12 @@ def Key.leanFormula : Key → String
   | .pionFiniteLifetimeSeconds => "PMHadronsDecay.pionFiniteLifetime * PMElementaryParticles.PhysicalUnits.electronTime"
   | .kaonFiniteLifetimeSeconds => "PMHadronsDecay.kaonFiniteLifetime * PMElementaryParticles.PhysicalUnits.electronTime"
   | .neutralPionFiniteLifetimeSeconds => "PMHadronsDecay.neutralPionFiniteLifetime * PMElementaryParticles.PhysicalUnits.electronTime"
+  | .tauBeUndressed => "1 / (1 + PMElementaryParticlesDecay.TauLeptonic.muOverECorrected + PMHadronsDecay.TauHadronic.RtauUndressed)"
+  | .tauBeDressed => "1 / (1 + PMElementaryParticlesDecay.TauLeptonic.muOverECorrected + PMHadronsDecay.TauHadronic.RtauDressed)"
+  | .rTauUndressed => "3 * PMHadronsDecay.TauHadronic.hMtau * (PMFlavor.Values.vud ^ 2 + PMFlavor.Values.vus ^ 2) + 3 * PMHadronsDecay.TauHadronic.hMtau * PMFlavor.Values.vus ^ 2 * PMHadronsDecay.TauHadronic.deltaMs PMHadronsDecay.TauHadronic.msOverMtauSq PMHadronsDecay.TauHadronic.aMtau 0 + PMHadronsDecay.TauHadronic.deltaNPMid"
+  | .rTauDressed => "3 * PMHadronsDecay.TauHadronic.hMtau * (PMFlavor.Values.vudDressed ^ 2 + PMHadronsDecay.TauHadronic.vusDressed ^ 2) + 3 * PMHadronsDecay.TauHadronic.hMtau * PMHadronsDecay.TauHadronic.vusDressed ^ 2 * PMHadronsDecay.TauHadronic.deltaMs PMHadronsDecay.TauHadronic.msOverMtauSq PMHadronsDecay.TauHadronic.aMtau 0 + PMHadronsDecay.TauHadronic.deltaNPMid"
+  | .tauLifetimeUndressed => "PMHadronsDecay.TauHadronic.BeUndressed * PMElementaryParticlesDecay.MuonDecay.muonLifetimeSeconds / PMElementaryParticlesDecay.TauLeptonic.universality"
+  | .tauLifetimeDressed => "PMHadronsDecay.TauHadronic.BeDressed * PMElementaryParticlesDecay.MuonDecay.muonLifetimeSeconds / PMElementaryParticlesDecay.TauLeptonic.universality"
   | .rydbergEV => "Values.alpha ^ 2 * PMAtoms.electronMassEV / 2"
   | .bohrRadius => "PMAtoms.hbarCEVAngstrom / (Values.alpha * PMAtoms.electronMassEV)"
   | .shell4 => "↑(PMAtoms.shellCapacity 4)"

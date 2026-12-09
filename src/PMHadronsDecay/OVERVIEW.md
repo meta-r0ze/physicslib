@@ -29,6 +29,7 @@ comparison.
 | Module | Checked result | Model inputs (E8 choices not yet derived) |
 | --- | --- | --- |
 | `ChargedCurrentRate` | one charged-current normalization, each factor once: `Γ(P → μν(γ)) = G_F² |qV|² f_P² m_P m_μ²(1 − m_μ²/m_P²)²/(8π)·(1 + δ_P)` with PMFlavor's dressing `q² = 515/516` and the supplied full radiative correction (`δ_π = 0.0176`, `δ_K = 0.0107`); `pionMuLifetimeSeconds_bounds` `2.61592–2.61602×10⁻⁸ s`, `kaonMuLifetimeSeconds_bounds` `1.99692–1.99700×10⁻⁸ s`, `kaonPionRatioRadiative_bounds` `1.309978–1.309980`; replaces the fitted `32/33` and `sharedFactor` | `δ_P` (its short-distance part is `ShortDistanceRunning`'s `R`) |
+| `TauHadronic` | the tau inclusive width split as `Rτ = 3h|Vud|² + 3h|Vus|²(1+δms) + δNP`: `RtauUndressed` 3.599–3.671, `RtauDressed` 3.592–3.671, `BeUndressed` 0.1771–0.1796, `BeDressed` 0.1771–0.1798, `tauLifetimeUndressedSeconds` 2.890–2.932×10⁻¹³ s, `tauLifetimeDressedSeconds` 2.890–2.936×10⁻¹³ s; both first-row CKM readings are named, neither canonical | `m_s(mτ) ∈ [0.087, 0.109] GeV` (tool output), `c₃ ∈ [0, 92]` (twice the last known dimension-two coefficient), `δNP ∈ [-0.010, 0]`; `h`, `μ*`, `c₅` and the `S_EW` remainder are the `StrongDressing` inputs |
 | `ShortDistanceRunning` | the one-loop photon running of the weak contact from the E8 W scale to the E8 proton, `R = 1 + (3α/4π)(1+2Q̄) ln(m_Z²/m_p²)`: `runningFactor_bounds` `1.021178–1.021180`; it matches `sharedFactor = (32/33)/|V_ud|²` to `< 7·10⁻⁵` (`runningFactor_sub_shared`), not exactly | matching and finite parts |
 | `DecayInstantiation` | (superseded for the mesons by `ChargedCurrentRate`) pion, kaon and neutron as six-pillar channels in the canonical slots (`PersistenceMechanics.Decay.DecayChannel`: toll `1`, phase space or spectral fraction in capacity, `f²|V|²` in map, `G_F²` in protocol, shared `R` in margin): `pionChannelCKM_rate`, `kaonChannelCKM_rate`, `neutronChannelCKM_lifetime`; e8p reads `neutronLifetimeUnifiedSeconds` (948.69–948.70 s) | `R` not derived (see `ShortDistanceRunning`) |
 | `KaonPionRatio` | `Γ_K/Γ_π` with `|V_us|²` and `|V_ud|²` on the two widths, common factors cancelling: `1.318922…` (`kaonPionWidthRatio_bounds`), `fK/fπ = 1890/1593 = 70/59` | `fK` count |
@@ -83,6 +84,9 @@ Values as e8p reports them (`tools/e8p/e8p_output.txt`); a `σ` is a comparison,
 | `Γ_K/Γ_π` | 1.309978–1.309980 (`kaonPionRatioRadiative_bounds`, with `(1+δ_K)/(1+δ_π)`) | 1.3367 ± 0.0032 (−2.0%) | `fK/fπ = 70/59` against FLAG `1.1934` |
 | π⁰ → γγ | 8.44–8.48×10⁻¹⁷ s (two-photon partial) | 8.530×10⁻¹⁷ s (τ/BR(γγ); −0.5σ) | E8 `fπ`; anomaly `A = 1` derived; triangle normalization supplied |
 | K⁺ → π⁰ ℓ⁺ν | leading order (`kaonL3Width`) with E8 `m_π⁰` | — | numerical check: the neutral-pion assignment raises the massless phase factor by about 3.7% relative to the previous charged-pion assignment |
+| τ → hadrons / τ → eνν̄ | `Rτ` undressed 3.599–3.671, dressed 3.592–3.671 (`TauHadronic`) | PDG 2024 3.64(12); pulls −0.42 and −0.71 | the strange dimension-two series and `δNP` interval dominate the width; both first-row readings shown |
+| τ → eνν̄ / all | `B_e` undressed 0.1771–0.1796, dressed 0.1771–0.1798 (`TauHadronic`) | PDG 2024 0.1782(4); pulls +0.50 | shares the `Rτ` inputs and `B_μ/B_e` from `TauLeptonic` |
+| τ total lifetime | 2.890–2.932×10⁻¹³ s undressed, 2.890–2.936×10⁻¹³ s dressed (`TauHadronic.tauLifetime_bounds`) | PDG 2024 / HFLAV 290.3(5) fs; interval midpoints +1.4 to +1.8σ | E8 muon lifetime and tau/muon electronic-width ratio; the width interval is the dominant model spread |
 
-The tau channel inventory takes its electronic branching fraction as an argument.
-`ParticleChannels.tauTotalRate` passes that input to EP; it defines no measured branch.
+The tau channel inventory now receives `B_e` from `TauHadronic`; `ParticleChannels.tauTotalRate`
+still accepts a branching fraction as an argument and defines no measured branch.

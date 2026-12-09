@@ -52,10 +52,13 @@ In order: the normalization decision comes first because every rate below uses i
   Compute the charged/isospin and photon-inclusive matching in the same convention as the
   emission overlaps. Do not choose a nearby replacement for the count 1593 by matching data.
   Benchmark conventions: [PDG meson review](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-pseudoscalar-meson-decay-cons.pdf).
-- **Tau inclusive hadronic factor.** Derive the inclusive quark-current spectral weight, including
-  strong dressing, strange-channel masses, CKM/dressing and short-distance electroweak matching,
-  so the tau total lifetime has no supplied branching fraction. The target inferred from `B_e`
-  is a falsification test, not a fitted value of `h`.
+- **Tau inclusive hadronic factor (in place).** `TauHadronic` now composes the massless pair
+  dressing `h`, the strange dimension-two series, `δNP` and both first-row CKM readings into
+  `RtauUndressed`/`RtauDressed`, `BeUndressed`/`BeDressed` and the total lifetime; e8p reports the
+  six rows. Open: pin the common colour scale `μ*` on E8 (which fixes `m_s(m_τ)` and `h` together),
+  replace the twice-last-term `c₃` allowance by a computed coefficient, and derive `δNP` rather than
+  carrying the `[-0.010, 0]` model interval (Davier et al. is used only as its scale). The target
+  inferred from `B_e` is a falsification test, not a fitted value of `h`.
 
 ## Lean organization (from the 2026-11-17 review)
 

@@ -61,9 +61,14 @@ def bottom_row():
             margin(SIGMA * DELTA**2))
 
 
+def strange_row():
+    return (D * DELTA - 1 + toll(D, ALPHA0) + margin(D * DELTA))
+
+
 TAU_GEV = tau_row() * ME_GEV
 CHARM_GEV = charm_row() * ME_GEV
 BOTTOM_GEV = bottom_row() * ME_GEV
+STRANGE_GEV = strange_row() * ME_GEV
 
 
 def beta(a, nf):
@@ -241,7 +246,9 @@ def scan(h=mp.mpf('0.005'), n_mu=7, n_mz=3):
             mz = mz_lo + (mz_hi - mz_lo) * j / (n_mz - 1)
             for alpha_z in (STRONG_LO, STRONG_HI):
                 mb, mc = solve_thresholds(mu, alpha_z, mz, h)
-                vals.append((alphas_mtau(alpha_z, mz, mb, mc, h), mu, mz, mb, mc))
+                ms_tau = mass_at_mu(STRANGE_GEV, mu, TAU_GEV, alpha_z, mz,
+                                    [(mb, 5), (mc, 4)], h)
+                vals.append((alphas_mtau(alpha_z, mz, mb, mc, h), mu, mz, mb, mc, ms_tau))
     lo = min(vals, key=lambda v: v[0])
     hi = max(vals, key=lambda v: v[0])
     return lo, hi, vals
@@ -257,8 +264,10 @@ def self_test():
 
 
 if __name__ == '__main__':
-    print(f'E8 rows (electron units): tau={tau_row()}, charm={charm_row()}, bottom={bottom_row()}')
-    print(f'E8 rows (GeV, unit conversion only): tau={TAU_GEV}, charm={CHARM_GEV}, bottom={BOTTOM_GEV}')
+    print(f'E8 rows (electron units): tau={tau_row()}, charm={charm_row()}, '
+          f'bottom={bottom_row()}, strange={strange_row()}')
+    print(f'E8 rows (GeV, unit conversion only): tau={TAU_GEV}, charm={CHARM_GEV}, '
+          f'bottom={BOTTOM_GEV}, strange={STRANGE_GEV}')
     self_test()
     lo, hi, vals = scan()
     print('scan minimum:', mp.nstr(lo[0], 8), 'at mu*=', mp.nstr(lo[1], 8), 'MZ=', mp.nstr(lo[2], 8),
@@ -268,3 +277,12 @@ if __name__ == '__main__':
     print('enclosing interval (rounded outward):',
           mp.nstr(mp.floor(lo[0] * 1000) / 1000, 6), 'to',
           mp.nstr(mp.ceil(hi[0] * 1000) / 1000, 6))
+    ms_lo = min(vals, key=lambda v: v[5])
+    ms_hi = max(vals, key=lambda v: v[5])
+    print('m_s(m_tau) minimum:', mp.nstr(ms_lo[5], 8), 'at mu*=', mp.nstr(ms_lo[1], 8),
+          'MZ=', mp.nstr(ms_lo[2], 8))
+    print('m_s(m_tau) maximum:', mp.nstr(ms_hi[5], 8), 'at mu*=', mp.nstr(ms_hi[1], 8),
+          'MZ=', mp.nstr(ms_hi[2], 8))
+    print('m_s(m_tau) enclosing interval (rounded outward, GeV):',
+          mp.nstr(mp.floor(ms_lo[5] * 1000) / 1000, 6), 'to',
+          mp.nstr(mp.ceil(ms_hi[5] * 1000) / 1000, 6))
