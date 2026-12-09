@@ -106,7 +106,6 @@ lemma vector_diff (a k q : Fin 3 → ℝ) (j : Fin 3) :
   unfold vector lin kinGap
   rw [list_sum_sub3]
   refine list_abs_le _ _ _ fun d hd => ?_
-  beta_reduce
   rw [abs_neg, phase_add]
   have hs : Real.sin (datumPhase d k + datumPhase d q) - Real.sin (datumPhase d k) =
       2 * Real.sin (datumPhase d q / 2) * Real.cos (datumPhase d (mid k q)) := by
@@ -131,8 +130,8 @@ lemma vector_diff (a k q : Fin 3 → ℝ) (j : Fin 3) :
           (by positivity)
     _ = _ := by ring
 
-lemma scalar_diff (a k q : Fin 3 → ℝ) : |scalar a (k + q) - scalar a k| ≤ scalGap a k q := by
-  unfold scalar scalGap
+lemma scalar_diff (a k q : Fin 3 → ℝ) : |WilsonRoots.scalar a (k + q) - WilsonRoots.scalar a k| ≤ scalGap a k q := by
+  unfold WilsonRoots.scalar scalGap
   rw [list_sum_sub]
   refine list_abs_le _ _ _ fun d _ => ?_
   beta_reduce
@@ -154,7 +153,7 @@ lemma scalar_diff (a k q : Fin 3 → ℝ) : |scalar a (k + q) - scalar a k| ≤ 
 lemma block_diff (a : Fin 3 → ℝ) (m0 : ℝ) (k q : Fin 3 → ℝ) :
     rootBlock a m0 (k + q) - rootBlock a m0 k - ∑ j, (lin a q j : ℂ) • alpha j =
       ∑ j, ((vector a (k + q) j - vector a k j - lin a q j : ℝ) : ℂ) • alpha j +
-        ((scalar a (k + q) - scalar a k : ℝ) : ℂ) • beta := by
+        ((WilsonRoots.scalar a (k + q) - WilsonRoots.scalar a k : ℝ) : ℂ) • beta := by
   simp only [rootBlock, kinetic, PinAction.spatial, Fin.sum_univ_three,
     RCLike.real_smul_eq_coe_smul (K := ℂ)]
   push_cast
@@ -176,7 +175,7 @@ theorem root_ward_gap (a : Fin 3 → ℝ) (m0 : ℝ) (k q : Fin 3 → ℝ) (x y 
       3 * kinGap a k q + scalGap a k q := by
   rw [block_diff]
   refine (entry_bound (fun j => vector a (k + q) j - vector a k j - lin a q j)
-    (scalar a (k + q) - scalar a k) x y).trans ?_
+    (WilsonRoots.scalar a (k + q) - WilsonRoots.scalar a k) x y).trans ?_
   have h0 := vector_diff a k q 0
   have h1 := vector_diff a k q 1
   have h2 := vector_diff a k q 2
