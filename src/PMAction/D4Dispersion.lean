@@ -134,7 +134,8 @@ theorem pole_uniform {a : ℝ} (ha : 0 < a) (m : ℝ) (k : Fin 3 → ℝ) (hX : 
         (s0 + s1 + s2) * (a ^ 2 * (k 0 ^ 2 + k 1 ^ 2 + k 2 ^ 2)) +
         (s0 + s1 + s2) * (a ^ 2 * m ^ 2)) / (a ^ 2 * ((1 - s0) + (1 - s1) + (1 - s2))) := by
     rw [eq_div_iff (mul_ne_zero (pow_ne_zero 2 ha2) hσne)]
-    first | (field_simp; ring) | field_simp
+    field_simp
+    ring
   rw [key, abs_div, abs_of_pos (mul_pos (pow_pos ha 2) (by linarith : (0 : ℝ) <
     (1 - s0) + (1 - s1) + (1 - s2))), div_le_iff₀ (mul_pos (pow_pos ha 2) (by linarith : (0 : ℝ) <
     (1 - s0) + (1 - s1) + (1 - s2)))]
@@ -209,9 +210,9 @@ theorem energy_sq_uniform {a : ℝ} (ha : 0 < a) (m : ℝ) (k : Fin 3 → ℝ) (
   have hC0 : 0 < C := by linarith
   obtain ⟨hu, hl⟩ := cosh_energy ha hE hC
   have hD0 : 0 ≤ D := div_nonneg (by linarith) ha2.le
-  have hCm : C - 1 = a ^ 2 * D / 2 := by rw [hD]; first | (field_simp; ring) | field_simp
+  have hCm : C - 1 = a ^ 2 * D / 2 := by rw [hD]; field_simp
   have hgap : D - D / C ≤ a ^ 2 * D ^ 2 / 2 := by
-    have : D - D / C = D * (C - 1) / C := by first | (field_simp; ring) | field_simp
+    have : D - D / C = D * (C - 1) / C := by field_simp
     rw [this]
     calc D * (C - 1) / C ≤ D * (C - 1) :=
           div_le_self (mul_nonneg hD0 (by linarith)) hC1
@@ -237,7 +238,7 @@ theorem photon_floor {a : ℝ} (ha : 0 < a) (k : Fin 3 → ℝ) (hX : a ^ 2 * ps
     nlinarith
   have hDl : 5 / 8 * psq k ≤ D := by linarith [hP.1]
   have hDu : D ≤ 11 / 8 * psq k := by linarith [hP.2]
-  have hCm : C = 1 + a ^ 2 * D / 2 := by rw [hD]; first | (field_simp; ring) | field_simp
+  have hCm : C = 1 + a ^ 2 * D / 2 := by rw [hD]; field_simp; ring
   have hC2 : C ≤ 2 := by
     rw [hCm]
     have : a ^ 2 * D ≤ a ^ 2 * (11 / 8 * psq k) := mul_le_mul_of_nonneg_left hDu ha2.le
