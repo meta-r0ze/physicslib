@@ -164,7 +164,6 @@ import PMAction.FiniteRestorationBridge
 import PMAction.DifferentialRestoration
 import PMAction.FiniteLinearizationBoundary
 
-import PMAction.FixedSpace
 import PMAction.MainTheorem
 
 
@@ -172,15 +171,11 @@ import PMAction.MainTheorem
 
 
 
-import PMAction.IterationError
-import PMAction.MatrixEvolutionSlope
 
-import PMAction.PathError
 
 
 import PMAction.RotationAlgebra
 
-import PMAction.EllipticLocal
 
 
 import PMAction.InvolutionSpectral

@@ -5,9 +5,6 @@ import PMAction.DetuningGap
 import PMAction.InvolutionSpectral
 import PMSubstrate.OccupancyCost
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import PMAction.IterationError
-import PMAction.MatrixEvolutionSlope
-import PMAction.SplitUpdate
 import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential

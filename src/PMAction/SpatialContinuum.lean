@@ -16,7 +16,7 @@ At lattice momentum `k = a p` (spacing `a`, continuum momentum `p`):
 
 On a periodic torus of `n+1` sites, the momentum `2πc/(n+1) = a·(2πc/L)` with `a = L/(n+1)`.
 The statement is about the Hamiltonian dispersion; the time discretization is the separate
-`PathError` bound. No physical light mass is produced here: the light-branch Wilson mass is at
+tick bound (PMKAutomaton `RootTick.root_tick_exp`). No physical light mass is produced here: the light-branch Wilson mass is at
 most `a⁴|p|⁴/4` in lattice units and vanishes in the limit.
 -/
 

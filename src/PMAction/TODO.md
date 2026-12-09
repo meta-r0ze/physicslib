@@ -64,8 +64,6 @@ The cubic split tick and its vacuum machinery are retired (2026-12-09; git histo
    | `PMAction/SignedSpectrum` | `pairing`, `signed_charpoly`, `signed_multiplicity`, `lightEnergy`, `heavyEnergy`, `kineticNorm` | move to root line with `|v|²` |
    | `PMAction/SpatialContinuum` | `branches`, `kineticNorm`, `wilson`, `momentum`, `light_continuum`, `light_tendsto` | move to root line; keep `psq` |
    | `PMAction/WallLatticeSpectrum` | `latticeMomentum`, `concrete_hamiltonian`, `lattice_branches`, `lightGapSq` | keep as named cubic restriction |
-3. `StateIdentification` carries the imports of the retired `RealSpaceFourier` chain (to keep its
-   importers building). Prune them to what it uses.
 
 ## Minor
 
