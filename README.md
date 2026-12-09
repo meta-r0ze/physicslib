@@ -2,9 +2,9 @@ This repository contains Lean proofs for the Physics application of Persistence 
 
 # Overview
 
-Persistence Mechanics describes the basic mechanics for any complex system that persists.  More about Persistence Mechanics can be found here: https://github.com/meta-r0ze/Persistence-Mechanics 
+Persistence Mechanics describes the basic mechanics for any complex system that persists.  More about Persistence Mechanics can be found here: https://github.com/meta-r0ze/Persistence-Mechanics.
 
-This repository tests the premise that the universe persists and thus its substrate and dynamics must satisfy the structural and informational constraints of Persistence Mechanics without inserting Standard Model constants, equations, free parameters, or searching over combinations. We formalize that here from the vacuum up using Lean and compare the output to experimental values.
+This repository tests the premise that the universe persists and thus its substrate and dynamics must satisfy the structural and informational constraints of Persistence Mechanics without inserting Standard Model constants, equations, free parameters, or searching over combinations. We formalize that here from the vacuum up using Lean and then compare the output to experimental values.
 
 The result is an information-theoretic dual to the Standard Model. This does not replace EFT, but is an open hypothesis addressing its unsolved areas, backed by inspectable Lean proofs and falsifiable predictions.
 
@@ -20,7 +20,7 @@ The Lean proofs are as follows, each building on what comes before it.
  * [Action](src/PMAction): Dynamics on the substrate resulting in both the Lagrangian and General Relativity and gauge/scalar transport.
  * [Constants](src/PMConstants): The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
 
-Draft paper write ups of these can be found here which provide a more narrative walkthrough.  Note that the Lean is more complete (being lean) than the text.
+Draft paper write ups of these can be found here which provide a more narrative walkthrough.  Note that the Lean is more complete (being Lean) than the text.
 
 * https://github.com/meta-r0ze/PM_Quantum_Vacuum_I
 * https://github.com/meta-r0ze/PM_Quantum_Vacuum_II
@@ -35,9 +35,9 @@ Draft paper write ups of these can be found here which provide a more narrative 
 
  * [Elementary Particle Decays](src/PMElementaryParticlesDecay): Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
  * [Flavor](src/PMFlavor): Information transfer (flavor mixing, wall spectra, propagation)
- 
+
 ### PM applied on top of the Tier Ladder
- * [Hadrons](src/PMHadrons): Composites systems: proton, neutron, etc. Their mass and decays.
+ * [Hadrons](src/PMHadrons): Composite systems: proton, neutron, etc. Their mass and decays.
  * [Atoms](src/PMAtoms): Further recursive systems: nucleus (the shape is sort of like chemistry), shell, atom (e8p has full periodic table list of particles that can persist)
 
 ### Looking at the E8 Substrate lifespan
@@ -56,9 +56,17 @@ Every value has a Lean proof chain that can also be outputted:
 
 ```sh
 ./build.sh e8p
-./.lake/build/bin/e8p --only=proton_ratio
-./.lake/build/bin/e8p --derivation proton_ratio --depth 2
+./.lake/build/bin/e8p --only=alpha_inv
+./.lake/build/bin/e8p --derivation alpha_inv --depth 2
 ```
+
+Some other excellent examples (see complete list in the e8p output) include:
+ * PMConstants: fermi_constant or higgs_mass
+ * PMFermionConstants: muon_ratio
+ * PMFlavor: cabibbo
+ * PMHadrons: proton_ratio
+ * PMHadronsDecay: f_pi_mev
+ * PMCosmology: hubble_late and hubble_sigma
 
 ## Audit
 e8p can also generate only the audits for some or all of the results using --audit
@@ -79,14 +87,16 @@ The Lean proofs go from quantum mechanics to classical mechanics and so you can 
 
 You can point your AI at this repo without compiling the Lean and ask questions like:
 
- * Does this cross the "too many coincidences and requires further investigation" line?
  * Give me an overview of how the systems stack from persistence.
- * Explain how KAutomaton is a valid solution for the Wolfram Physics cellular automata project
- * Why E8? Walk me through the substrate argument in `src/PMSubstrate/OVERVIEW.md` at a college freshman level.
+ * How does Persistence Mechanics concepts (D = cKf, the six pillars, and survival filtering) constrain the specific substrate parameters and equations, rather than just naming them?
+ * Why E8? Walk me through the substrate argument in `src/PMSubstrate/OVERVIEW.md` at a college freshman level and how there are zero choices.
+ * Walk me through alpha^-1, how do I output its derivation with e8p?
+ * Explain how KAutomaton fits the Wolfram Physics cellular automata project
  * Why does this substrate have three generations of matter?
- * What are the six pillars and cKf in persistence mechanics?
  * Can this make falsifiable predictions, how many?
  * Can you create a new proof to contribute back?
+ * What is the E8 Substrate equivalent and answers to these: the origin of mass, constancy of c, quantum phase, matter/radiation split, a hard UV cutoff at ν=16, the hierarchy problem, equivalence principle, dark energy (Λ), and gravity/Standard Model unification? You can refer to the paper 2 narrative, but explain it using the Lean proofs.
+ * Does this cross the "too many coincidences and requires further investigation" line?
 
 # Documentation map
 
