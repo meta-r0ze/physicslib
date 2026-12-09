@@ -27,11 +27,12 @@ PMAction TODO.
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PMKAutomaton.RootTick
-open Matrix ConcreteFermion NormedSpace PMAction PMKAutomaton.WilsonRoots
+open Matrix NormedSpace PMAction PMAction.ConcreteFermion PMKAutomaton.AlignedRootWalk
+  PMKAutomaton.WilsonRoots
 open scoped Matrix.Norms.Operator
 local instance {n : Type*} [Fintype n] : TopologicalSpace (Matrix n n ℂ) :=
   (Matrix.linftyOpNormedAddCommGroup : NormedAddCommGroup (Matrix n n ℂ)).toMetricSpace.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-local notation "M" => Matrix Sites Sites ℂ
+local notation "M" => Matrix PMAction.ConcreteFermion.Sites PMAction.ConcreteFermion.Sites ℂ
 
 /-- **The exponential to first order.** -/
 lemma mode_close (H : M) {τ : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1) :
