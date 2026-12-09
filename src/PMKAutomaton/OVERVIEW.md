@@ -41,6 +41,7 @@ update multiplies three directional factors and an on-site coin.
 | Unitary root walk | `AlignedRootWalk.order_complete`, `walk_unitary`, `walk_preserves_generation` | Supplied links, rates, coin, order |
 | Root orbits | `same_orbit_iff`, `root_kind_counts` | Three orbits, sizes 6/6/12 |
 | Clock axis | `ClockAxis.clock_is_coordinate_zero`, `roots_match` | `clockReading = chart 0 / 2`; the 24 roots map bijectively to `D4Gauge.roots`, forward/back/silent to `vec 0 = 1/-1/0` |
+| Root tick | `RootTick.root_tick_exp` | the ordered aligned-root tick is `exp(-iτH)` up to `Cτ²` for `0 ≤ τ ≤ 1`; `C` does not depend on `k` |
 | Fourier transport | `hop_plane`, `unitary_sector_intertwiner`, `homogeneous_sector_charpoly` | Equal spectra on a common homogeneous domain |
 
 ## Full clock-root symmetries

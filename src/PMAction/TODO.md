@@ -60,30 +60,30 @@ fixed-mass energy reading (`detuneFor`, `lightGap_detuneFor`, `charged_energy_un
    | `PMAction/ChiralLightBand` | G | `hamiltonian k 0`, `momentum alpha k`, `kinetic_relations`, `PZ`, `hop`, `back` | done (`_line`) |
    | `PMAction/ChiralityConvention` | G | `exchange_hamiltonian`, `background_kernel`, `momentum alpha` | done (`_line`) |
    | `PMAction/ClassAdmission` | G | `observedGenerator`, `blockDiagonal' hamiltonian` | done (`_line`) |
-   | `PMAction/CompactSplitGap` | T | `VacuumIteration.generator`, `momentumUpdate`, `wilson` | blocked on clock slice |
+   | `PMAction/CompactSplitGap` | T | `VacuumIteration.generator`, `momentumUpdate`, `wilson` | move to `RootTick` |
    | `PMAction/ConcreteSpectrum` | S | `square_blocks`, `square_charpoly`, `kineticNorm`, `momentum alpha` | move to root line with `|v|²` |
    | `PMAction/DomainWallSpectrum` | G | `H`, `hamiltonian_square`, `energy_branches`; sine wrappers `momentum`, `wilson`, `kineticNorm` | keep `H` generic; isolate sine wrappers |
    | `PMAction/EnergyCounts` | S | `light_energy_square`, `heavy_energy_square`, multiplicities, `kineticNorm` | move to root line with `|v|²` |
-   | `PMAction/Execution/TickSplit` | T | `momentumUpdate`, `onsiteHamiltonian`, `modeUpdate`, `generator_identity` | blocked on clock slice |
-   | `PMAction/GlobalTickInterval` | T | `momentumUpdate`, `hamiltonian k (wilson k)`, `SplitGap` | blocked on clock slice |
-   | `PMAction/JointSpaceTime` | T | `curve`, `decomposition`, `wilson`, `VacuumSplit.update` | blocked on clock slice |
+   | `PMAction/Execution/TickSplit` | T | `momentumUpdate`, `onsiteHamiltonian`, `modeUpdate`, `generator_identity` | move to `RootTick` |
+   | `PMAction/GlobalTickInterval` | T | `momentumUpdate`, `hamiltonian k (wilson k)`, `SplitGap` | move to `RootTick` |
+   | `PMAction/JointSpaceTime` | T | `curve`, `decomposition`, `wilson`, `VacuumSplit.update` | move to `RootTick` |
    | `PMAction/MassCurrency` | G | `domain_wall_events`, `kernel_currency`, `line_events_le`, `hamiltonian 0 δ` | done (rest bridge) |
-   | `PMAction/NormalizedSchur` | T | `generator`, `kinetic8`, `block_deriv_zero_tick`, `S_momentum_deriv` | blocked on clock slice |
-   | `PMAction/RealSpaceFourier` | T | `SplitUpdate.axisShift`, `cubicUpdate`, `update_acts`, `hat_update` | blocked on clock slice |
+   | `PMAction/NormalizedSchur` | T | `generator`, `kinetic8`, `block_deriv_zero_tick`, `S_momentum_deriv` | move to `RootTick` |
+   | `PMAction/RealSpaceFourier` | T | `SplitUpdate.axisShift`, `cubicUpdate`, `update_acts`, `hat_update` | move to `RootTick` |
    | `PMAction/RestPhaseBridge` | T | `exactStep`, `exact_generator_commutes`, `exact_energy_conserved`, `hamiltonian k (wilson k)` | blocked; generic conservation can be restated |
    | `PMAction/SignedSpectrum` | S | `pairing`, `signed_charpoly`, `signed_multiplicity`, `lightEnergy`, `heavyEnergy`, `kineticNorm` | move to root line with `|v|²` |
    | `PMAction/SoftRegion` | S | `SpatialContinuum.psq`, `photon_speed`, soft-share lemmas | keep: continuum/photon, no fermion-line dependency |
    | `PMAction/SpatialContinuum` | S | `branches`, `kineticNorm`, `wilson`, `momentum`, `light_continuum`, `light_tendsto` | move to root line; keep `psq` |
-   | `PMAction/SplitClockBoundary` | T | `momentumUpdate`, `update_pi`, `no_hamiltonian_time`, `hamiltonian` | blocked on clock slice |
+   | `PMAction/SplitClockBoundary` | T | `momentumUpdate`, `update_pi`, `no_hamiltonian_time`, `hamiltonian` | move to `RootTick` |
    | `PMAction/SplitCovariance` | T | `P8`, `hamiltonian_conjugates`, `momentumUpdate_conjugates`, `directionSymbol` | blocked; spatial `v ↦ -v` part can be restated |
-   | `PMAction/SplitGap` | T | `hamiltonian_isUnit`, `generator`, `safeRadius`, `momentumUpdate` | blocked on clock slice |
-   | `PMAction/SplitGenerator` | T | `momentumUpdate`, `momentumUpdate_deriv`, `onsiteCoin` | blocked on clock slice |
-   | `PMAction/VacuumErrorRate` | T | `splitPath`, `speedBound`, `generator_norm_bound`, `one_step_error` | blocked on clock slice |
-   | `PMAction/VacuumFixedSpace` | T | `eigenphase_bound`, `exact_fixed_iff`, `momentumUpdate`, `hamiltonian k (wilson k)` | blocked on clock slice |
-   | `PMAction/VacuumGenerator` | T | `onsite_decomposition`, `momentumUpdate_deriv`, `hamiltonian`, `wilson` | blocked on clock slice |
-   | `PMAction/VacuumIteration` | T | `generator`, `exactStep`, fixed-time convergence lemmas | blocked on clock slice |
+   | `PMAction/SplitGap` | T | `hamiltonian_isUnit`, `generator`, `safeRadius`, `momentumUpdate` | move to `RootTick` |
+   | `PMAction/SplitGenerator` | T | `momentumUpdate`, `momentumUpdate_deriv`, `onsiteCoin` | move to `RootTick` |
+   | `PMAction/VacuumErrorRate` | T | `splitPath`, `speedBound`, `generator_norm_bound`, `one_step_error` | move to `RootTick` |
+   | `PMAction/VacuumFixedSpace` | T | `eigenphase_bound`, `exact_fixed_iff`, `momentumUpdate`, `hamiltonian k (wilson k)` | move to `RootTick` |
+   | `PMAction/VacuumGenerator` | T | `onsite_decomposition`, `momentumUpdate_deriv`, `hamiltonian`, `wilson` | move to `RootTick` |
+   | `PMAction/VacuumIteration` | T | `generator`, `exactStep`, fixed-time convergence lemmas | move to `RootTick` |
    | `PMAction/WallLatticeSpectrum` | S | `latticeMomentum`, `concrete_hamiltonian`, `lattice_branches`, `lightGapSq` | keep as named cubic restriction |
-   | `PMAction/WilsonSplit` | T | `onsiteHamiltonian`, `directionSymbol`, `generator_identity`, `cubicUpdate` | blocked on clock slice |
+   | `PMAction/WilsonSplit` | T | `onsiteHamiltonian`, `directionSymbol`, `generator_identity`, `cubicUpdate` | move to `RootTick` |
    | `PMConstants/CarrierRegisterChirality` | G | `vacuum = hamiltonian 0 0 ⊗ 1`, `kernel_coordinates`, `matching_agrees_on_zero` | done (rest bridge) |
    | `PMConstants/GenerationVacuumChoice` | G | `hamiltonian k δ` linearity, `vector_readout_fails`, `unbroken_class_freedom` | done (`_line`) |
    | `PMElementaryParticles/ElectricChiralKick` | G | `hamiltonian 0 0`, `kernel_coordinates`, `clean_first_seed_at_rest` | done (rest bridge) |
@@ -122,34 +122,20 @@ Findings:
 
 - (a) Closed by `ClockAxis.clock_is_coordinate_zero` and `ClockAxis.roots_match`: `clockReading r = chart r 0 / 2`, and `chart r i / 2` maps the 24 walk roots bijectively to `D4Gauge.roots`; forward, backward and silent roots go to `vec 0 = 1`, `-1`, `0`. The photon's coordinate `0` is the walk's clock axis.
 - (b) The chart scale is exactly `1`: one forward root is one lattice step along D₄ coordinate `0`, so the walk tick is `τ = a` in the 3+1 split. The physical record tick remains `ClockScale.recordTick = 1/43`; no theorem ties that duration to `a`, so that calibration stays **open**.
-- (c) For the cubic split, yes: `WilsonSplit.momentumUpdate_deriv`, `TickSplit.tick_second_order` (uniform explicit `C(τ) τ²`), and `VacuumIteration.fixed_time_convergence` for fixed-time powers. For the aligned-root walk or `WilsonRoots.hamiltonian`, no such finite-tick theorem exists; **open**.
+- (c) Closed by `RootTick.root_tick_exp`: the aligned-root tick (roots at half angle `-a_r τ/2`, on-site `exp(-iτ onsite)`, roots reversed) is `exp(-iτ WilsonRoots.hamiltonian a m0 k)` up to `C τ²` for `0 ≤ τ ≤ 1`, with `C` independent of `k`. The cubic split has the same result (`TickSplit.tick_second_order`).
 - (d) No theorem writes the photon propagator as a 3+1 Hamiltonian with the same tick, and none writes the fermion line as a 4D Euclidean propagator. `D4Dispersion` gives only the pole/energy; `FinitePolarization` is 4D Euclidean. Both identifications are **open**.
 
-Smallest candidate closing statements, cheapest first:
+Remaining closing statement:
 
 ```lean
--- New interface definitions first: `D4Dispersion.timeAxis`, `ClockAlignment.clockAxis`.
-theorem d4_timeAxis_eq_clockAxis :
-    D4Dispersion.timeAxis = ClockAlignment.clockAxis
--- new: puts the photon's D4 coordinate and the root walk's clock on one axis.
-
--- Cubic analogue already follows from `TickSplit.tick_second_order`.
-theorem cubic_tick_exp (k : Fin 3 → ℝ) {τ : ℝ} (hτ : 0 ≤ τ) :
-    ‖WilsonSplit.momentumUpdate k τ - exp ((-Complex.I * τ) • hamiltonian k (DomainWallSpectrum.wilson k))‖
-      ≤ (prodRem τ + facRem τ) * τ ^ 2
--- follows from existing results: rewrite the record update as an exponential.
-
--- New finite-tick statement for the aligned-root line.
-theorem root_tick_exp (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) {τ : ℝ} (hτ : 0 ≤ τ) :
-    ‖RootTick.tick a m0 k τ - exp ((-Complex.I * τ) • WilsonRoots.hamiltonian a m0 k)‖
-      ≤ C * τ ^ 2
--- new: supplies `RootTick` from the ordered root word; identifies the root walk's time.
-
 -- New Euclidean-propagator statement.
 theorem root_tick_propagator_reisz (a m0 : ℝ) (k : Fin 3 → ℝ) :
     ‖RootTick.euclideanPropagator a m0 k - continuumPropagator a m0 k‖ ≤ C * a ^ 2
 -- new: sums the root tick and compares with the Reisz-form 4D propagator.
 ```
+
+The T-class consumers in the table above can now move to `RootTick` (the tick part is closed); only
+results that need the 4D propagator stay blocked.
 
 ## Minor
 
