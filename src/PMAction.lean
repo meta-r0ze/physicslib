@@ -250,6 +250,7 @@ import PMAction.D4Dispersion
 import PMAction.RealEmission
 import PMAction.SoftRegion
 import PMAction.SpectralForm
+import PMAction.OrderedProduct
 import PMAction.Decoupling
 
 import PMAction.VaryingFields
