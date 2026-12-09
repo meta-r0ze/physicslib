@@ -158,6 +158,123 @@ lemma symbolBound_nonneg : 0 ≤ symbolBound := by
   obtain ⟨q, _, rfl⟩ := List.mem_map.mp hx
   positivity
 
+/-- The first-order increment of root `r`. -/
+def inc (a : Fin 3 → ℝ) (k : Fin 3 → ℝ) (τ : ℝ) (r : AlignedRootWalk.Root) : M :=
+  ((τ / 2 : ℝ) : ℂ) • ((-Complex.I) • ((a (rootKind r) : ℂ) • symbol k r))
+
+/-- The first-order increment of the on-site factor. -/
+def onsiteInc (m0 τ : ℝ) : M := τ • ((-Complex.I) • onsite m0)
+
+/-- **Each root factor is `1 + inc` to second order.** -/
+lemma factor_close (a k : Fin 3 → ℝ) (r : AlignedRootWalk.Root) {τ A σ : ℝ} (hτ0 : 0 ≤ τ)
+    (hτ1 : τ ≤ 1) (hA0 : 0 ≤ A) (ha : |a (rootKind r)| ≤ A) (hS : ‖symbol k r‖ ≤ σ) :
+    ‖factor a k τ r - (1 + inc a k τ r)‖ ≤ (A ^ 2 * σ ^ 2 + A ^ 3 * σ) * τ ^ 2 := by
+  have hσ0 : 0 ≤ σ := (norm_nonneg _).trans hS
+  have hτ3 : τ ^ 3 ≤ τ ^ 2 := by nlinarith
+  have hc := axis_close (symbol k r) (θ := angle a τ r) hS
+  have e : (Complex.I * (angle a τ r : ℂ)) • symbol k r = inc a k τ r := by
+    simp only [inc, angle]
+    rw [smul_smul, smul_smul]
+    congr 1
+    push_cast
+    ring
+  rw [e] at hc
+  refine hc.trans ?_
+  have hθ : |angle a τ r| ≤ A * τ := by
+    unfold angle
+    rw [abs_neg, abs_div, abs_mul, abs_of_nonneg hτ0, abs_two]
+    nlinarith [abs_nonneg (a (rootKind r))]
+  have hθ2 : angle a τ r ^ 2 ≤ (A * τ) ^ 2 := by
+    rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) hθ 2
+  have hθ3 : |angle a τ r| ^ 3 ≤ (A * τ) ^ 3 := pow_le_pow_left₀ (abs_nonneg _) hθ 3
+  have t1 : angle a τ r ^ 2 * σ ^ 2 ≤ (A * τ) ^ 2 * σ ^ 2 :=
+    mul_le_mul_of_nonneg_right hθ2 (sq_nonneg σ)
+  have t2 : |angle a τ r| ^ 3 * σ ≤ (A * τ) ^ 3 * σ := mul_le_mul_of_nonneg_right hθ3 hσ0
+  have t3 : A ^ 3 * σ * τ ^ 3 ≤ A ^ 3 * σ * τ ^ 2 :=
+    mul_le_mul_of_nonneg_left hτ3 (mul_nonneg (pow_nonneg hA0 3) hσ0)
+  have t4 : 0 ≤ A ^ 2 * σ ^ 2 * τ ^ 2 := by positivity
+  have t5 : 0 ≤ |angle a τ r| ^ 3 * σ := by positivity
+  have t6 : 0 ≤ A ^ 3 * σ * τ ^ 3 := by positivity
+  linarith
+
+/-- **Each root increment is of order `τ`.** -/
+lemma inc_norm_le (a k : Fin 3 → ℝ) (r : AlignedRootWalk.Root) {τ A σ : ℝ} (hτ0 : 0 ≤ τ)
+    (hA0 : 0 ≤ A) (ha : |a (rootKind r)| ≤ A) (hS : ‖symbol k r‖ ≤ σ) :
+    ‖inc a k τ r‖ ≤ A * σ * τ := by
+  simp only [inc, norm_smul, Complex.norm_real, Real.norm_eq_abs, norm_neg, Complex.norm_I,
+    one_mul]
+  rw [abs_of_nonneg (by linarith : 0 ≤ τ / 2)]
+  have hm : |a (rootKind r)| * ‖symbol k r‖ ≤ A * σ := mul_le_mul ha hS (norm_nonneg _) hA0
+  have hp : 0 ≤ |a (rootKind r)| * ‖symbol k r‖ := by positivity
+  have := mul_le_mul_of_nonneg_left hm (by linarith : 0 ≤ τ / 2)
+  nlinarith
+
+/-- The root pairs `(factor, increment)` in walk order. -/
+def rootPairs (a k : Fin 3 → ℝ) (τ : ℝ) : List (M × M) :=
+  AlignedRootWalk.order.map fun r => (factor a k τ r, inc a k τ r)
+
+/-- The tick as a list of `(factor, increment)` pairs. -/
+def tickList (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) (τ : ℝ) : List (M × M) :=
+  rootPairs a k τ ++ [(PMAction.Execution.ModeRecord.modeUpdate (onsite m0) τ, onsiteInc m0 τ)] ++
+    (rootPairs a k τ).reverse
+
+lemma fst_pairs (a k : Fin 3 → ℝ) (τ : ℝ) :
+    (rootPairs a k τ).map Prod.fst = AlignedRootWalk.order.map (factor a k τ) := by
+  unfold rootPairs; rw [List.map_map]; rfl
+
+lemma snd_pairs (a k : Fin 3 → ℝ) (τ : ℝ) :
+    (rootPairs a k τ).map Prod.snd = AlignedRootWalk.order.map (inc a k τ) := by
+  unfold rootPairs; rw [List.map_map]; rfl
+
+lemma tickList_mem (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) (τ : ℝ) (p : M × M)
+    (hp : p ∈ tickList a m0 k τ) :
+    (∃ r ∈ AlignedRootWalk.order, p = (factor a k τ r, inc a k τ r)) ∨
+      p = (PMAction.Execution.ModeRecord.modeUpdate (onsite m0) τ, onsiteInc m0 τ) := by
+  unfold tickList rootPairs at hp
+  rw [List.mem_append, List.mem_append, List.mem_singleton, List.mem_reverse] at hp
+  rcases hp with (hp | hp) | hp
+  · obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hp
+    exact Or.inl ⟨r, hr, rfl⟩
+  · exact Or.inr hp
+  · obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hp
+    exact Or.inl ⟨r, hr, rfl⟩
+
+lemma tickList_length (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) (τ : ℝ) :
+    (tickList a m0 k τ).length = 2 * AlignedRootWalk.order.length + 1 := by
+  simp only [tickList, rootPairs, List.length_append, List.length_reverse, List.length_map,
+    List.length_singleton]
+  omega
+
+/-- **The product of the list is the tick.** -/
+lemma tick_eq (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) (τ : ℝ) :
+    ((tickList a m0 k τ).map Prod.fst).prod = rootTick a m0 k τ := by
+  simp only [tickList, rootTick, List.map_append, List.prod_append, List.map_reverse, fst_pairs,
+    List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
+
+/-- The root Hamiltonian as the sum of the root terms and the on-site term. -/
+lemma ham_eq (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) :
+    WilsonRoots.hamiltonian a m0 k =
+      (AlignedRootWalk.order.map fun r => (a (rootKind r) : ℂ) • symbol k r).sum + onsite m0 := by
+  rw [← root_hamiltonian_eq]
+  simp only [rootHamiltonian, symbol]
+
+lemma map_inc_sum (a k : Fin 3 → ℝ) (τ : ℝ) (l : List AlignedRootWalk.Root) :
+    (l.map (inc a k τ)).sum = ((τ / 2 : ℝ) : ℂ) • ((-Complex.I) •
+      (l.map fun r => (a (rootKind r) : ℂ) • symbol k r).sum) := by
+  induction l with
+  | nil => simp
+  | cons x l ih => simp only [List.map_cons, List.sum_cons, ih, inc, smul_add]
+
+/-- **The increments sum to `−iτH`.** -/
+lemma inc_sum (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) (τ : ℝ) :
+    ((tickList a m0 k τ).map Prod.snd).sum =
+      τ • ((-Complex.I) • WilsonRoots.hamiltonian a m0 k) := by
+  simp only [tickList, List.map_append, List.sum_append, List.map_reverse, List.sum_reverse,
+    snd_pairs, map_inc_sum, ham_eq, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+    add_zero, onsiteInc, RCLike.real_smul_eq_coe_smul (K := ℂ)]
+  push_cast
+  module
+
 /-- **The aligned-root tick is `exp(−iτH)` to second order**, uniformly in the momentum. -/
 theorem root_tick_exp (a : Fin 3 → ℝ) (m0 : ℝ) :
     ∃ C : ℝ, ∀ (k : Fin 3 → ℝ) {τ : ℝ}, 0 ≤ τ → τ ≤ 1 →
@@ -176,140 +293,50 @@ theorem root_tick_exp (a : Fin 3 → ℝ) (m0 : ℝ) :
       ‖symbol k r‖ ≤ σ := fun k r hr => hσ ▸ (symbol_norm_le k r).trans (link_le_bound r hr)
   obtain ⟨B, hB⟩ : ∃ B, B = A * σ + h := ⟨_, rfl⟩
   obtain ⟨Hb, hHb⟩ : ∃ Hb, Hb = (n : ℝ) * (A * σ) + h := ⟨_, rfl⟩
-  obtain ⟨ρ, hρ⟩ : ∃ ρ, ρ = A ^ 2 * σ ^ 2 + A ^ 3 * σ + (h ^ 3 * Real.exp h + h ^ 2 / 2) :=
-    ⟨_, rfl⟩
+  obtain ⟨ρ1, hρ1⟩ : ∃ ρ1, ρ1 = h ^ 3 * Real.exp h + h ^ 2 / 2 := ⟨_, rfl⟩
+  obtain ⟨ρ, hρ⟩ : ∃ ρ, ρ = A ^ 2 * σ ^ 2 + A ^ 3 * σ + ρ1 := ⟨_, rfl⟩
+  have hρ10 : 0 ≤ ρ1 := by rw [hρ1]; positivity
   have hB0 : 0 ≤ B := by rw [hB]; positivity
   have hρ0 : 0 ≤ ρ := by rw [hρ]; positivity
   refine ⟨PMAction.OrderedProduct.prodRem (2 * n + 1) B ρ +
     (Hb ^ 3 * Real.exp Hb + Hb ^ 2 / 2), fun k τ hτ0 hτ1 => ?_⟩
-  have hτ3 : τ ^ 3 ≤ τ ^ 2 := by nlinarith
-  -- the root increments
-  set inc : AlignedRootWalk.Root → M := fun r =>
-    ((τ / 2 : ℝ) : ℂ) • ((-Complex.I) • ((a (rootKind r) : ℂ) • symbol k r)) with hinc
-  have hfac : ∀ r ∈ AlignedRootWalk.order, ‖factor a k τ r - (1 + inc r)‖ ≤ ρ * τ ^ 2 := by
-    intro r hr
-    have hS := symσ k r hr
-    have hc := axis_close (symbol k r) (θ := angle a τ r) hS
-    have e : (Complex.I * (angle a τ r : ℂ)) • symbol k r = inc r := by
-      simp only [hinc, angle]
-      rw [smul_smul, smul_smul]
-      congr 1
-      push_cast
-      ring
-    rw [e] at hc
-    refine hc.trans ?_
-    have ha := rateA (rootKind r)
-    have hθ : |angle a τ r| ≤ A * τ := by
-      unfold angle
-      rw [abs_neg, abs_div, abs_mul, abs_of_nonneg hτ0, abs_two]
-      nlinarith [abs_nonneg (a (rootKind r))]
-    have hθ2 : angle a τ r ^ 2 ≤ (A * τ) ^ 2 := by
-      rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) hθ 2
-    have hθ3 : |angle a τ r| ^ 3 ≤ (A * τ) ^ 3 := pow_le_pow_left₀ (abs_nonneg _) hθ 3
-    have t1 : angle a τ r ^ 2 / 2 * σ ^ 2 ≤ A ^ 2 * σ ^ 2 * τ ^ 2 := by
-      have := mul_le_mul_of_nonneg_right hθ2 (sq_nonneg σ)
-      nlinarith [sq_nonneg (A * σ * τ)]
-    have t2 : |angle a τ r| ^ 3 / 6 * σ ≤ A ^ 3 * σ * τ ^ 2 := by
-      have h5 := mul_le_mul_of_nonneg_right hθ3 hσ0
-      have h4 : (A * τ) ^ 3 * σ ≤ A ^ 3 * σ * τ ^ 2 := by
-        have := mul_le_mul_of_nonneg_left hτ3 (mul_nonneg (pow_nonneg hA0 3) hσ0)
-        nlinarith
-      nlinarith [mul_nonneg (pow_nonneg (abs_nonneg (angle a τ r)) 3) hσ0]
-    have t3 : 0 ≤ (h ^ 3 * Real.exp h + h ^ 2 / 2) * τ ^ 2 := by positivity
-    rw [hρ]
-    nlinarith
-  have hinc_le : ∀ r ∈ AlignedRootWalk.order, ‖inc r‖ ≤ B * τ := by
-    intro r hr
-    have hS := symσ k r hr
-    simp only [hinc, norm_smul, Complex.norm_real, Real.norm_eq_abs, norm_neg, Complex.norm_I,
-      one_mul]
-    rw [abs_of_nonneg (by linarith : 0 ≤ τ / 2)]
-    have ha := rateA (rootKind r)
-    have hm : |a (rootKind r)| * ‖symbol k r‖ ≤ A * σ := mul_le_mul ha hS (norm_nonneg _) hA0
-    rw [hB]
-    nlinarith [mul_nonneg (abs_nonneg (a (rootKind r))) (norm_nonneg (symbol k r))]
-  -- the on-site factor
-  set q : M := (τ : ℂ) • ((-Complex.I) • onsite m0) with hq
-  have hQ : ‖PMAction.Execution.ModeRecord.modeUpdate (onsite m0) τ - (1 + q)‖ ≤ ρ * τ ^ 2 := by
-    have hm := mode_close (onsite m0) hτ0 hτ1
-    rw [← hh, ← RCLike.real_smul_eq_coe_smul (K := ℂ)] at hm
-    rw [hq, ← RCLike.real_smul_eq_coe_smul (K := ℂ)]
-    refine hm.trans ?_
-    rw [hρ]
-    have : 0 ≤ (A ^ 2 * σ ^ 2 + A ^ 3 * σ) * τ ^ 2 := by positivity
-    nlinarith
-  have hq_le : ‖q‖ ≤ B * τ := by
-    simp only [hq, norm_smul, Complex.norm_real, Real.norm_eq_abs, norm_neg, Complex.norm_I,
-      one_mul]
-    rw [abs_of_nonneg hτ0, ← hh, hB]
-    have : 0 ≤ A * σ * τ := by positivity
-    nlinarith
-  -- the list
-  set Q := PMAction.Execution.ModeRecord.modeUpdate (onsite m0) τ with hQdef
-  set fw := AlignedRootWalk.order.map fun r => (factor a k τ r, inc r) with hfw
-  set L := fw ++ [(Q, q)] ++ fw.reverse with hL
-  have hmem : ∀ p ∈ L, (∃ r ∈ AlignedRootWalk.order, p = (factor a k τ r, inc r)) ∨ p = (Q, q) := by
+  have hτ2 : 0 ≤ τ ^ 2 := sq_nonneg τ
+  have hF : ∀ p ∈ tickList a m0 k τ, ‖p.1 - (1 + p.2)‖ ≤ ρ * τ ^ 2 := by
     intro p hp
-    rw [hL, List.mem_append, List.mem_append, List.mem_singleton, List.mem_reverse] at hp
-    rcases hp with (hp | hp) | hp
-    · obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hp
-      exact Or.inl ⟨r, hr, rfl⟩
-    · exact Or.inr hp
-    · obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hp
-      exact Or.inl ⟨r, hr, rfl⟩
-  have hF : ∀ p ∈ L, ‖p.1 - (1 + p.2)‖ ≤ ρ * τ ^ 2 := by
+    rcases tickList_mem a m0 k τ p hp with ⟨r, hr, rfl⟩ | rfl
+    · refine (factor_close a k r hτ0 hτ1 hA0 (rateA _) (symσ k r hr)).trans ?_
+      have : A ^ 2 * σ ^ 2 + A ^ 3 * σ ≤ ρ := by rw [hρ]; linarith
+      exact mul_le_mul_of_nonneg_right this hτ2
+    · have hm := mode_close (onsite m0) hτ0 hτ1
+      rw [← hh, ← hρ1] at hm
+      refine hm.trans (mul_le_mul_of_nonneg_right ?_ hτ2)
+      rw [hρ]
+      have : 0 ≤ A ^ 2 * σ ^ 2 + A ^ 3 * σ := by positivity
+      linarith
+  have hI : ∀ p ∈ tickList a m0 k τ, ‖p.2‖ ≤ B * τ := by
     intro p hp
-    rcases hmem p hp with ⟨r, hr, rfl⟩ | rfl
-    · exact hfac r hr
-    · exact hQ
-  have hI : ∀ p ∈ L, ‖p.2‖ ≤ B * τ := by
-    intro p hp
-    rcases hmem p hp with ⟨r, hr, rfl⟩ | rfl
-    · exact hinc_le r hr
-    · exact hq_le
-  have hlen : L.length = 2 * n + 1 := by
-    rw [hL, hfw, hn]
-    simp only [List.length_append, List.length_reverse, List.length_map, List.length_singleton]
-    omega
-  have hprod := PMAction.OrderedProduct.list_product L hF hI
-  have hscale := PMAction.OrderedProduct.prodRem_scale (2 * n + 1) hB0 hρ0 hτ0 hτ1
-  rw [hlen] at hprod
-  have hprod' := hprod.trans hscale
-  -- the product is the tick
-  have hf1 : fw.map Prod.fst = AlignedRootWalk.order.map (factor a k τ) := by
-    rw [hfw, List.map_map]; rfl
-  have hs1 : fw.map Prod.snd = AlignedRootWalk.order.map inc := by
-    rw [hfw, List.map_map]; rfl
-  have htick : (L.map Prod.fst).prod = rootTick a m0 k τ := by
-    rw [hL, List.map_append, List.map_append, List.prod_append, List.prod_append, List.map_reverse,
-      hf1, ← List.map_reverse]
-    simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
-    rfl
-  -- the increments sum to -iτH
-  obtain ⟨G, hG⟩ : ∃ G, G = (AlignedRootWalk.order.map fun r => (a (rootKind r) : ℂ) • symbol k r).sum :=
-    ⟨_, rfl⟩
-  have hHroot : WilsonRoots.hamiltonian a m0 k = G + onsite m0 := by
-    rw [← root_hamiltonian_eq, hG]; rfl
-  have hS : (AlignedRootWalk.order.map inc).sum = ((τ / 2 : ℝ) : ℂ) • ((-Complex.I) • G) := by
-    rw [hinc, map_smul_sum, map_smul_sum, hG]
-  have hsum : (L.map Prod.snd).sum = τ • ((-Complex.I) • WilsonRoots.hamiltonian a m0 k) := by
-    rw [hL, List.map_append, List.map_append, List.sum_append, List.sum_append, List.map_reverse,
-      List.sum_reverse, hs1, hS, hHroot]
-    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
-    rw [hq, RCLike.real_smul_eq_coe_smul (K := ℂ)]
-    push_cast
-    module
-  rw [htick, hsum] at hprod'
+    rcases tickList_mem a m0 k τ p hp with ⟨r, hr, rfl⟩ | rfl
+    · refine (inc_norm_le a k r hτ0 hA0 (rateA _) (symσ k r hr)).trans ?_
+      rw [hB]
+      have : 0 ≤ h * τ := mul_nonneg h0 hτ0
+      linarith
+    · simp only [onsiteInc, norm_smul, Real.norm_eq_abs, norm_neg, Complex.norm_I, one_mul]
+      rw [abs_of_nonneg hτ0, ← hh, hB]
+      have : 0 ≤ A * σ * τ := by positivity
+      linarith
+  have hprod := PMAction.OrderedProduct.list_product (tickList a m0 k τ) hF hI
+  rw [tickList_length, ← hn, tick_eq, inc_sum] at hprod
+  have hprod' := hprod.trans
+    (PMAction.OrderedProduct.prodRem_scale (2 * n + 1) hB0 hρ0 hτ0 hτ1)
   -- the Hamiltonian's norm
   have hH : ‖WilsonRoots.hamiltonian a m0 k‖ ≤ Hb := by
-    rw [hHroot, hHb]
     have hl := map_sum_norm_le AlignedRootWalk.order (fun r => (a (rootKind r) : ℂ) • symbol k r)
       (α := A * σ) (fun r hr => by
         rw [norm_smul, Complex.norm_real, Real.norm_eq_abs]
         exact mul_le_mul (rateA (rootKind r)) (symσ k r hr) (norm_nonneg _) hA0)
-    rw [← hG, ← hn] at hl
-    rw [← hh] at *
-    linarith [norm_add_le G (onsite m0)]
+    rw [← hn] at hl
+    rw [ham_eq, hHb, hh]
+    exact (norm_add_le _ _).trans (by linarith)
   have hmode := mode_close (WilsonRoots.hamiltonian a m0 k) hτ0 hτ1
   have hmono : ‖WilsonRoots.hamiltonian a m0 k‖ ^ 3 * Real.exp ‖WilsonRoots.hamiltonian a m0 k‖ +
       ‖WilsonRoots.hamiltonian a m0 k‖ ^ 2 / 2 ≤ Hb ^ 3 * Real.exp Hb + Hb ^ 2 / 2 := by
@@ -319,7 +346,7 @@ theorem root_tick_exp (a : Fin 3 → ℝ) (m0 : ℝ) :
     have ex := Real.exp_le_exp.2 hH
     have := mul_le_mul p3 ex (Real.exp_pos _).le (pow_nonneg (hn0.trans hH) 3)
     linarith
-  have hmode' := hmode.trans (mul_le_mul_of_nonneg_right hmono (sq_nonneg τ))
+  have hmode' := hmode.trans (mul_le_mul_of_nonneg_right hmono hτ2)
   calc ‖rootTick a m0 k τ -
         PMAction.Execution.ModeRecord.modeUpdate (WilsonRoots.hamiltonian a m0 k) τ‖
       = ‖(rootTick a m0 k τ - (1 + τ • ((-Complex.I) • WilsonRoots.hamiltonian a m0 k))) -
