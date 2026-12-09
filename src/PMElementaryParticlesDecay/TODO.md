@@ -7,11 +7,11 @@ Each decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; t
 
 The bridge is done ([OVERVIEW](OVERVIEW.md#substrate-to-continuum-bridge)). Open:
 
-1. **W factor application** (`wPropagator`): an integrated bound for the higher-order, longitudinal
-   and massive-daughter terms of the W propagator.
-2. **Tau daughters** (`runningCoupling`): massive-daughter radiative and W effects.
-3. **Strong dressing** (`tauHadronic`): `h` at the tau mass, a PMHadrons item.
-4. **Optional Lean proofs** of the cited mathematics: Reisz's theorem, F1, the two-loop values.
+1. **Tau daughters** (`runningCoupling`): massive-daughter radiative and W effects. The W part is
+   `WPropagator.transverse_bounds` at the tau with each daughter's moment and longitudinal term
+   (`tools/w_factor_check.py`: τ→μ `m₁ = 0.30636`, `L = −3.2e-6`; τ→e `m₁ = 0.30000`).
+2. **Strong dressing** (`tauHadronic`): `h` at the tau mass, a PMHadrons item.
+3. **Optional Lean proofs** of the cited mathematics: Reisz's theorem, F1, the two-loop values.
 
 Related outside Decay: PMAction's polarization continuum matching (uses B1 and B6), PMConstants'
 W/Z remainder (about +0.009 in `Delta r`: vertex, box and Higgs terms, the same machinery at one

@@ -11,8 +11,10 @@ massless measure used in `MuonRate` can therefore be used with `k` as recoil.
 This uses the existing contact-amplitude/measure premises, not an SM rate input.
 The recoil spectrum is `F0(y)` with y=(p-k)^2/m^2; its mean is 3/10.
 Squaring the scalar propagator gives a first-order coefficient twice that mean.
-The exact remainder below states the truncation; massive-daughter and longitudinal
-current contributions are not derived by this massless scalar-propagator result.
+The exact remainder below states the truncation. `transverse_bounds` brackets the transverse factor
+for any normalized spectrum (any daughter masses) by its first moment; the massive-daughter moment
+and the longitudinal term are values of defined continuum integrals (`DecayPremises`,
+`tools/w_factor_check.py`), applied in `MuonDecay.w_application`.
 -/
 noncomputable section
 namespace PMElementaryParticlesDecay.WPropagator
@@ -86,6 +88,66 @@ theorem remainder_bounds (z : ℝ) (h0 : 0 ≤ z) (h1 : z ≤ 1 / 2) :
       rw [div_le_iff₀ hd]
       nlinarith [mul_le_mul_of_nonneg_left hd4 (sq_nonneg z), mul_nonneg h0 (sq_nonneg z)]
     linarith
+
+/-- **The transverse W factor for any spectrum** (W1). For a normalized non-negative tree spectrum
+`ρ` on `y = q²/m² ∈ [0, 1]` and `ε = m²/M_W² ≤ 1/2`, the transverse propagator factor
+`∫ ρ(y)/(1 − εy)²` lies in `[1 + 2ε m₁, 1 + 2ε m₁ + 12ε²]`, with `m₁ = ∫ y ρ(y)` the spectrum's first
+moment. This holds for any daughter masses: only `q² ≤ m²` is used. -/
+theorem transverse_bounds (ρ : ℝ → ℝ) (hc : ContinuousOn ρ (Set.Icc 0 1))
+    (h0 : ∀ y ∈ Set.Icc (0 : ℝ) 1, 0 ≤ ρ y) (hn : ∫ y in (0 : ℝ)..1, ρ y = 1) {ε : ℝ}
+    (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 2) :
+    1 + 2 * ε * (∫ y in (0 : ℝ)..1, y * ρ y) ≤ ∫ y in (0 : ℝ)..1, ρ y * (1 / (1 - ε * y)) ^ 2 ∧
+      ∫ y in (0 : ℝ)..1, ρ y * (1 / (1 - ε * y)) ^ 2 ≤
+        1 + 2 * ε * (∫ y in (0 : ℝ)..1, y * ρ y) + 12 * ε ^ 2 := by
+  have hu : Set.uIcc (0 : ℝ) 1 = Set.Icc 0 1 := Set.uIcc_of_le zero_le_one
+  have ii : ∀ f : ℝ → ℝ, ContinuousOn f (Set.Icc 0 1) →
+      IntervalIntegrable f MeasureTheory.volume 0 1 :=
+    fun f hf => ContinuousOn.intervalIntegrable (by rw [hu]; exact hf)
+  have hpos : ∀ y ∈ Set.Icc (0 : ℝ) 1, 0 < 1 - ε * y := fun y hy => by
+    have := mul_le_mul hε hy.2 hy.1 (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    linarith
+  have cw : ContinuousOn (fun y : ℝ => (1 / (1 - ε * y)) ^ 2) (Set.Icc 0 1) :=
+    (continuousOn_const.div (by fun_prop) fun y hy => (hpos y hy).ne').pow 2
+  have cid : ContinuousOn (fun y : ℝ => y) (Set.Icc 0 1) := continuousOn_id
+  have i1 := ii ρ hc
+  have iy := ii (fun y => y * ρ y) (cid.mul hc)
+  have iw := ii (fun y => ρ y * (1 / (1 - ε * y)) ^ 2) (hc.mul cw)
+  have ia := ii (fun y => ρ y * (1 + 2 * ε * y)) (hc.mul (by fun_prop))
+  have ib := ii (fun y => ρ y * (1 + 2 * ε * y) + 12 * ε ^ 2 * ρ y)
+    ((hc.mul (by fun_prop)).add (continuousOn_const.mul hc))
+  have pt : ∀ y ∈ Set.Icc (0 : ℝ) 1,
+      ρ y * (1 + 2 * ε * y) ≤ ρ y * (1 / (1 - ε * y)) ^ 2 ∧
+        ρ y * (1 / (1 - ε * y)) ^ 2 ≤ ρ y * (1 + 2 * ε * y) + 12 * ε ^ 2 * ρ y := by
+    intro y hy
+    have hz0 : 0 ≤ ε * y := mul_nonneg hε0 hy.1
+    have hz1 : ε * y ≤ 1 / 2 := by
+      have := mul_le_mul hε hy.2 hy.1 (by norm_num : (0 : ℝ) ≤ 1 / 2)
+      linarith
+    obtain ⟨a, b⟩ := remainder_bounds (ε * y) hz0 hz1
+    have hzz : (ε * y) ^ 2 ≤ ε ^ 2 := by
+      rw [mul_pow]
+      have : y ^ 2 ≤ 1 := by nlinarith [hy.1, hy.2]
+      nlinarith [sq_nonneg ε]
+    have hr := h0 y hy
+    have ha := mul_nonneg hr a
+    have hb := mul_le_mul_of_nonneg_left b hr
+    have hc2 := mul_le_mul_of_nonneg_left hzz hr
+    constructor <;> nlinarith
+  have e1 : ∫ y in (0 : ℝ)..1, ρ y * (1 + 2 * ε * y) =
+      1 + 2 * ε * ∫ y in (0 : ℝ)..1, y * ρ y := by
+    have : (fun y => ρ y * (1 + 2 * ε * y)) = fun y => ρ y + (2 * ε) * (y * ρ y) := by
+      funext y; ring
+    rw [this, intervalIntegral.integral_add i1 (iy.const_mul _),
+      intervalIntegral.integral_const_mul, hn]
+  have e2 : ∫ y in (0 : ℝ)..1, (ρ y * (1 + 2 * ε * y) + 12 * ε ^ 2 * ρ y) =
+      1 + 2 * ε * (∫ y in (0 : ℝ)..1, y * ρ y) + 12 * ε ^ 2 := by
+    rw [intervalIntegral.integral_add ia (i1.const_mul _), intervalIntegral.integral_const_mul,
+      e1, hn, mul_one]
+  constructor
+  · rw [← e1]
+    exact intervalIntegral.integral_mono_on zero_le_one ia iw fun y hy => (pt y hy).1
+  · rw [← e2]
+    exact intervalIntegral.integral_mono_on zero_le_one iw ib fun y hy => (pt y hy).2
 
 /-- Canonical first-order scalar-propagator factor for mass m and squared mediator mass. -/
 def firstOrder (m W2 : ℝ) : ℝ := 1 + (3/5)*m^2/W2

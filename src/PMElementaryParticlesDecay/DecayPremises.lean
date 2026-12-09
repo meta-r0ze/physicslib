@@ -23,7 +23,7 @@ value of that integral is `mathematics`. The `model` premises form the decay wor
 | lepton number | Map | label filter; vertex conservation derived (EP `CatalogueRecords`) |
 | radiative (QED) factor | Margin | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`); the inclusive rate is one forward quantity (`PMAction.InclusiveRate`); vertex kernels derived over the zone (`ShiftedZone`); the substrate-to-continuum rate is derived (vertex, real emission, soft share, joint limit; `RealEmission`, `SoftRegion`); the tree amplitude's bounds and continuum integral = F1 are mathematics; H2: substrate-to-continuum by Reisz's power-counting theorem with the D4 conditions proved (`ZoneReduction.reisz_conditions`), values mathematics; the charged-fermion line is the aligned-root line (upstream) |
 | running coupling at the parent mass | Margin (inside the radiative factor) | coefficient from `PMAction.RunningCoefficients` (`MuonDecay.running_coefficient`) |
-| W propagator | Protocol, C (link) | `MuonDecay.wFactor`: E8 M_W; massless scalar coefficient 3/5 and truncation proved; application named |
+| W propagator | Protocol, C (link) | `MuonDecay.wFactor`: E8 M_W; 3/5 coefficient, truncation and the true-factor enclosure derived (`w_application`) |
 | tau hadronic channel | B (colour) | parton count from E8; strong dressing supplied |
 
 The legacy lepton ledger and the decay adapters built on it were retired (git history); the
@@ -118,8 +118,12 @@ def premisesOf : Factor → List Premise
       "WPropagator.recoil_exchange, momentum_transfer, coefficient, integrated_first_order; MuonAmplitude.amplitude_matches and the existing contact measure"⟩,
     ⟨"truncation of the squared propagator: second order, at most 12 (m/M_W)^4", upstream,
       "WPropagator.remainder_bounds (pointwise; integrated with F0 >= 0, int F0 = 1)"⟩,
-    ⟨"use the first-order massless scalar propagator factor with the massive-daughter width", model,
-      "MuonDecay.wFactor; WPropagator.squared_remainder is exact, but no integrated higher-order/longitudinal/massive-daughter error bound is supplied; E8 M_W: ElectroweakBounds.w_squared_bounds"⟩]
+    ⟨"the transverse W factor of any normalized spectrum lies in [1 + 2 eps m1, 1 + 2 eps m1 + 12 eps^2]", upstream,
+      "WPropagator.transverse_bounds (any daughter masses: only q^2 <= m^2 is used); the exchange carries the massive link mode's polarization sum (TopWidth.polSum, EP GaugeModes.massive_polarizations) over q^2 - M_W^2"⟩,
+    ⟨"massive-electron first moment m1 in [0.299, 0.301]; longitudinal q^mu q^nu / M_W^2 term |L| <= 1e-9 of the rate", mathematics,
+      "values of defined continuum integrals over the massive contact spectrum: m1 = 0.30004, L = -8e-11 (interference, the q-slash currents give m_mu and m_e scalar currents), square 2e-19 (tools/w_factor_check.py)"⟩,
+    ⟨"the true W factor and the lifetime enclosure", upstream,
+      "MuonDecay.w_application: the true factor lies in (1.00000105, 1.0000011), containing wFactor; MuonDecay.muonLifetime_true: the lifetime enclosure holds for every factor there"⟩]
  | .tauHadronic =>
    [⟨"parton channel count: one contact process per colour", upstream, "PMSubstrate.E8Values (colour axes); FinalChannels"⟩,
     ⟨"strong dressing h of a quark pair at the tau mass", model, "supplied (about 1.213); belongs with PMHadrons"⟩]

@@ -378,6 +378,60 @@ theorem wFactor_bounds : (1.000001074 : ℝ) < wFactor ∧ wFactor < 1.000001075
     have h2 : 3 / 5 * M / W < (1.075e-6 : ℝ) := by rw [div_lt_iff₀ hWpos]; linarith
     linarith
 
+/-- `ε = m_μ²/M_W²` (E8 `M_W`). -/
+def muonEps : ℝ :=
+  (PMFermionConstants.RowTemplate.muon * PMConstants.ElectroweakBounds.electronGeV) ^ 2 /
+    PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling
+      PMConstants.ElectroweakBounds.electronGeV
+
+theorem wFactor_eq : wFactor = 1 + 3 / 5 * muonEps := by
+  unfold wFactor WPropagator.firstOrder muonEps
+  ring
+
+theorem muonEps_bounds : (1.79e-6 : ℝ) < muonEps ∧ muonEps < 1.7917e-6 := by
+  have h := wFactor_bounds
+  rw [wFactor_eq] at h
+  constructor <;> linarith [h.1, h.2]
+
+/-- **The W factor's application** (W4). Let `ρ` be the normalized massive-electron contact spectrum
+in `y = q²/m²`, with first moment `m₁` (a value of a defined continuum integral: `0.30004`,
+`tools/w_factor_check.py`; here `0.299 ≤ m₁ ≤ 0.301`), and `L` the longitudinal `q^μq^ν/M_W²` term
+relative to the rate (`|L| ≤ 1e-9`; the tool gives `−8e-11`). Then the true W factor
+`∫ ρ/(1 − εy)² + L` (`WPropagator.transverse_bounds`) lies in `(1.00000105, 1.0000011)`, which
+contains the first-order `wFactor`. -/
+theorem w_application (ρ : ℝ → ℝ) (hc : ContinuousOn ρ (Set.Icc 0 1))
+    (h0 : ∀ y ∈ Set.Icc (0 : ℝ) 1, 0 ≤ ρ y) (hn : ∫ y in (0 : ℝ)..1, ρ y = 1)
+    (hm1 : (0.299 : ℝ) ≤ ∫ y in (0 : ℝ)..1, y * ρ y ∧ ∫ y in (0 : ℝ)..1, y * ρ y ≤ 0.301)
+    (L : ℝ) (hL : |L| ≤ 1e-9) :
+    (1.00000105 : ℝ) < (∫ y in (0 : ℝ)..1, ρ y * (1 / (1 - muonEps * y)) ^ 2) + L ∧
+      (∫ y in (0 : ℝ)..1, ρ y * (1 / (1 - muonEps * y)) ^ 2) + L < 1.0000011 := by
+  obtain ⟨e1, e2⟩ := muonEps_bounds
+  obtain ⟨t1, t2⟩ := WPropagator.transverse_bounds ρ hc h0 hn (ε := muonEps) (by linarith)
+    (by linarith)
+  obtain ⟨l1, l2⟩ := abs_le.mp hL
+  set m1 := ∫ y in (0 : ℝ)..1, y * ρ y
+  have p1 : (1.79e-6 : ℝ) * 0.299 ≤ muonEps * m1 := mul_le_mul e1.le hm1.1 (by norm_num) (by linarith)
+  have p2 : muonEps * m1 ≤ (1.7917e-6 : ℝ) * 0.301 :=
+    mul_le_mul e2.le hm1.2 (by linarith [hm1.1]) (by norm_num)
+  have p3 : muonEps ^ 2 ≤ (1.7917e-6 : ℝ) ^ 2 := pow_le_pow_left₀ (by linarith) e2.le 2
+  constructor <;> nlinarith
+
+/-- **The lifetime with the true W factor** keeps the enclosure: for any W factor in
+`(1.00000105, 1.0000011)` (`w_application`) the lifetime is `2.196980-2.196991 us`. -/
+theorem muonLifetime_true (Φ : ℝ) (hΦ : (1.00000105 : ℝ) < Φ ∧ Φ < 1.0000011) :
+    (2.196980e-6 : ℝ) < treeLifetimeSeconds / (radiativeFactor * Φ) ∧
+      treeLifetimeSeconds / (radiativeFactor * Φ) < 2.196991e-6 := by
+  obtain ⟨hq1, hq2⟩ := radiativeFactor_bounds
+  obtain ⟨ht1, ht2⟩ := treeLifetimeSeconds_bounds
+  have hqw1 : (0.99579814 : ℝ) * 1.00000105 < radiativeFactor * Φ :=
+    mul_lt_mul'' hq1 hΦ.1 (by norm_num) (by norm_num)
+  have hqw2 : radiativeFactor * Φ < (0.99579816 : ℝ) * 1.0000011 :=
+    mul_lt_mul'' hq2 hΦ.2 (by linarith) (by linarith)
+  have hpos : (0 : ℝ) < radiativeFactor * Φ := by linarith
+  constructor
+  · rw [lt_div_iff₀ hpos]; nlinarith
+  · rw [div_lt_iff₀ hpos]; nlinarith
+
 /-- **The muon lifetime**: tree width times the radiative factor and the W propagator factor. -/
 def muonLifetimeSeconds : ℝ := treeLifetimeSeconds / (radiativeFactor * wFactor)
 
