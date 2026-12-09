@@ -1,4 +1,5 @@
 import PMElementaryParticlesDecay.MuonDecay
+import PMAction.LoopSeries
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
@@ -6,22 +7,23 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 
 Step 2 of the decay plan (TODO). The same contact width as the muon (`MuonDecay`), at the
 tau row: `Gamma(tau -> l nu nubar) = G_F^2 m_tau^5 f(r_l) / (192 pi^3)` with `r_l = (m_l/m_tau)^2`.
-The two daughter channels share their parent factor (`common_parent_cancels`).
-The inter-parent comparison includes one-loop running and the first-order W factor:
+The two daughter channels share their parent factor (`common_parent_cancels`). The comparison uses
+the loop series through three loops; orders four to six are zero in the central value, and the common
+two- and three-loop terms are bounded in `ratio_bounds`.
 
 * `muOverE`: `Gamma(tau -> mu)/Gamma(tau -> e) = f(r_mu)/f(r_e)`, the phase factors alone
   (`muOverE_bounds`: 0.9724-0.9727; PDG 2024 B_mu/B_e = 0.9762(28)).
-* `contactUniversality` is the contact ratio. `universality` multiplies it by the parent
-  correction (`universality_bounds`: 1.3458e6-1.3461e6).
+* `contactUniversality` is the contact ratio. `universality` uses the tau loop series and tau W
+  factor over the muon radiative and W factors (`universality_bounds`: 1.3458e6-1.3461e6).
 
-Threshold running and the common parent factors are in `DecayPremises`. The daughter-dependent W and
-one-loop radiative factors are below (`muOverE_true`, `muOverECorrected`); no tau two-loop
-coefficient is inferred.
+Threshold running is in `DecayPremises`. The daughter-dependent W factors and loop series are below
+(`muOverE_true`, `muOverECorrected`); the two- and three-loop coefficients are common with the muon.
 -/
 
 noncomputable section
 namespace PMElementaryParticlesDecay.TauLeptonic
 open PMElementaryParticles
+open PMAction.LoopSeries
 
 /-- `(m_mu/m_tau)^2` at the canonical rows. -/
 def rMu : ℝ := (PMFermionConstants.RowTemplate.muon / PMFermionConstants.RowTemplate.tau) ^ 2
@@ -228,11 +230,11 @@ is algebraic; threshold matching and using this leading-log prescription are
 model inputs. `LeptonScreening.deltaAlphaLept` is a high-scale three-lepton
 formula and does not by itself prove this threshold prescription.
 
-The radiative factor here is consistently ONE LOOP in both numerator and
-denominator, with the same F1 identification as the muon. No unproved tau H2
-coefficient is introduced. The W factor is A's massless first-order factor.
-Both common parent factors cancel in B_mu/B_e. The daughter-dependent radiative
-and W factors are below.
+The tau parent and daughters use the loop series through three loops. The
+one-loop coefficient carries the massive-daughter shift; the two- and three-loop
+coefficients are common with the muon. Orders four to six are zero in the
+central value; the interval lemma carries the common two- and three-loop bounds.
+The W factor is the first-order factor. The daughter-dependent W factors are below.
 -/
 
 def tauAlphaInv : ℝ := MuonDecay.runningAlphaInv -
@@ -240,13 +242,26 @@ def tauAlphaInv : ℝ := MuonDecay.runningAlphaInv -
 
 def tauAPi : ℝ := 1 / (Real.pi * tauAlphaInv)
 
+/-- The daughter's loop coefficients. Orders two and three are common; only the one-loop
+massive-daughter shift `Δ = g(x) - g(0)` is daughter-dependent. -/
+def tauCoeff (Δ : ℝ) : ℕ → ℝ
+  | 0 => 0
+  | 1 => (25 / 8 - Real.pi ^ 2 / 2) + Δ / 2
+  | 2 => MuonDecay.twoLoop
+  | 3 => MuonDecay.threeLoop
+  | _ => 0
+
+theorem tauCoeff_truncate_eq (Δ : ℝ) :
+    truncate (tauCoeff Δ) tauAPi 6 =
+      tauAPi * ((25 / 8 - Real.pi ^ 2 / 2) + Δ / 2) +
+        MuonDecay.twoLoop * tauAPi ^ 2 + MuonDecay.threeLoop * tauAPi ^ 3 := by
+  rw [truncate]
+  norm_num [tauCoeff, Finset.sum_range_succ]
+  ring
+
 def tauWFactor : ℝ := WPropagator.firstOrder
   (PMFermionConstants.RowTemplate.tau * PMConstants.ElectroweakBounds.electronGeV)
   (PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling PMConstants.ElectroweakBounds.electronGeV)
-
-def parentCorrection : ℝ :=
-  RadiativeFactor.oneLoop tauAPi / RadiativeFactor.oneLoop MuonDecay.aPi *
-    (tauWFactor / MuonDecay.wFactor)
 
 /-- The two-Dirac-lepton beta coefficient; the matching prescription is separate. -/
 theorem tau_running_coefficient : (PMAction.RunningCoefficients.bContent 0 4 0 : ℚ) = -8/3 := by
@@ -291,21 +306,67 @@ theorem tauAPi_bounds : (0.002356 : ℝ) < tauAPi ∧ tauAPi < 0.002366 := by
   · rw [lt_div_iff₀ hpos]; nlinarith
   · rw [div_lt_iff₀ hpos]; nlinarith
 
-theorem oneLoop_parent_bounds :
-    ((0.995717 : ℝ) < RadiativeFactor.oneLoop tauAPi ∧ RadiativeFactor.oneLoop tauAPi < 0.995737) ∧
-    ((0.995760 : ℝ) < RadiativeFactor.oneLoop MuonDecay.aPi ∧ RadiativeFactor.oneLoop MuonDecay.aPi < 0.995762) := by
-  have ht := tauAPi_bounds
-  have hm := MuonDecay.aPi_bounds
-  have hH : (-1.8099 : ℝ) < 25/8 - Real.pi^2/2 ∧ 25/8 - Real.pi^2/2 < -1.8098 := by
-    constructor <;> nlinarith [Real.pi_gt_d20, Real.pi_lt_d20]
-  have ht0 : 0 < tauAPi := by linarith
-  have hm0 : 0 < MuonDecay.aPi := by linarith
-  have l1 := mul_lt_mul_of_pos_right hH.1 ht0
-  have u1 := mul_lt_mul_of_pos_right hH.2 ht0
-  have l2 := mul_lt_mul_of_pos_right hH.1 hm0
-  have u2 := mul_lt_mul_of_pos_right hH.2 hm0
-  unfold RadiativeFactor.oneLoop
-  constructor <;> constructor <;> nlinarith
+/-- The truncated daughter series over `Δ ∈ [0, 1e-4]`, with a bound wide enough for the
+universality ratio. -/
+theorem tauTruncate_bounds {Δ : ℝ} (hΔ1 : (0 : ℝ) ≤ Δ) (hΔ2 : Δ ≤ 1e-4) :
+    (-0.004283 : ℝ) < truncate (tauCoeff Δ) tauAPi 6 ∧
+      truncate (tauCoeff Δ) tauAPi 6 < (-0.004226 : ℝ) := by
+  have hA := tauAPi_bounds
+  have hp1 : (3.14159265358979 : ℝ) < Real.pi := by linarith [Real.pi_gt_d20]
+  have hp2 : Real.pi < (3.14159265358980 : ℝ) := by linarith [Real.pi_lt_d20]
+  have hc1lo : (-1.8098023 : ℝ) ≤ (25 / 8 - Real.pi ^ 2 / 2) + Δ / 2 := by
+    nlinarith [hp1, hp2, hΔ1]
+  have hc1hi : (25 / 8 - Real.pi ^ 2 / 2) + Δ / 2 ≤ (-1.809752 : ℝ) := by
+    nlinarith [hp1, hp2, hΔ2]
+  have hc1np : (25 / 8 - Real.pi ^ 2 / 2) + Δ / 2 ≤ 0 := by linarith
+  have hAprodlo1' : ((25 / 8 - Real.pi ^ 2 / 2) + Δ / 2) * (0.002366 : ℝ) ≤
+      ((25 / 8 - Real.pi ^ 2 / 2) + Δ / 2) * tauAPi :=
+    mul_le_mul_of_nonpos_left hA.2.le hc1np
+  have hAprodlo1 : (0.002366 : ℝ) * ((25 / 8 - Real.pi ^ 2 / 2) + Δ / 2) ≤
+      tauAPi * ((25 / 8 - Real.pi ^ 2 / 2) + Δ / 2) := by
+    simpa [mul_comm] using hAprodlo1'
+  have hAprodlo2 : (0.002366 : ℝ) * (-1.8098023 : ℝ) ≤
+      (0.002366 : ℝ) * ((25 / 8 - Real.pi ^ 2 / 2) + Δ / 2) :=
+    mul_le_mul_of_nonneg_left hc1lo (by norm_num)
+  have hAprodlo : (0.002366 : ℝ) * (-1.8098023 : ℝ) ≤
+      tauAPi * ((25 / 8 - Real.pi ^ 2 / 2) + Δ / 2) := hAprodlo2.trans hAprodlo1
+  have hAprodhi1' : ((25 / 8 - Real.pi ^ 2 / 2) + Δ / 2) * tauAPi ≤
+      ((25 / 8 - Real.pi ^ 2 / 2) + Δ / 2) * (0.002356 : ℝ) :=
+    mul_le_mul_of_nonpos_left hA.1.le hc1np
+  have hAprodhi1 : tauAPi * ((25 / 8 - Real.pi ^ 2 / 2) + Δ / 2) ≤
+      (0.002356 : ℝ) * ((25 / 8 - Real.pi ^ 2 / 2) + Δ / 2) := by
+    simpa [mul_comm] using hAprodhi1'
+  have hAprodhi2 : (0.002356 : ℝ) * ((25 / 8 - Real.pi ^ 2 / 2) + Δ / 2) ≤
+      (0.002356 : ℝ) * (-1.809752 : ℝ) :=
+    mul_le_mul_of_nonneg_left hc1hi (by norm_num)
+  have hAprodhi : tauAPi * ((25 / 8 - Real.pi ^ 2 / 2) + Δ / 2) ≤
+      (0.002356 : ℝ) * (-1.809752 : ℝ) := hAprodhi1.trans hAprodhi2
+  have hApos : (0 : ℝ) < tauAPi := by linarith [hA.1]
+  have hB2lo : (0 : ℝ) ≤ MuonDecay.twoLoop * tauAPi ^ 2 := by
+    unfold MuonDecay.twoLoop
+    positivity
+  have hA2hi : tauAPi ^ 2 < (0.002366 : ℝ) ^ 2 :=
+    pow_lt_pow_left₀ hA.2 (by linarith [hA.1]) (by norm_num)
+  have hB2hi : MuonDecay.twoLoop * tauAPi ^ 2 < (3.776e-5 : ℝ) := by
+    unfold MuonDecay.twoLoop
+    nlinarith [hA2hi]
+  have hA3hi : tauAPi ^ 3 ≤ (0.002366 : ℝ) ^ 3 :=
+    pow_le_pow_left₀ (by linarith [hA.1]) hA.2.le 3
+  have hC3lo : (-2.34e-7 : ℝ) ≤ MuonDecay.threeLoop * tauAPi ^ 3 := by
+    unfold MuonDecay.threeLoop
+    nlinarith [hA3hi]
+  have hA3lo : (0.002356 : ℝ) ^ 3 ≤ tauAPi ^ 3 :=
+    pow_le_pow_left₀ (by norm_num) hA.1.le 3
+  have hC3hi : MuonDecay.threeLoop * tauAPi ^ 3 ≤ (-1.70e-7 : ℝ) := by
+    unfold MuonDecay.threeLoop
+    nlinarith [hA3lo]
+  constructor
+  · rw [tauCoeff_truncate_eq]
+    unfold MuonDecay.twoLoop MuonDecay.threeLoop
+    nlinarith [hAprodlo, hB2lo, hC3lo]
+  · rw [tauCoeff_truncate_eq]
+    unfold MuonDecay.twoLoop MuonDecay.threeLoop
+    nlinarith [hAprodhi, hB2hi, hC3hi]
 
 theorem tauWFactor_bounds : (1.00030 : ℝ) < tauWFactor ∧ tauWFactor < 1.000305 := by
   have ht := PMFermionConstants.RowTemplate.tau_value
@@ -332,42 +393,83 @@ theorem tauWFactor_bounds : (1.00030 : ℝ) < tauWFactor ∧ tauWFactor < 1.0003
       rw [div_lt_iff₀ hp]; nlinarith [hw.1]
     linarith
 
-theorem parentCorrection_bounds : (1.00025 : ℝ) < parentCorrection ∧ parentCorrection < 1.00029 := by
-  obtain ⟨ht, hm⟩ := oneLoop_parent_bounds
-  have hw := tauWFactor_bounds
-  have hmW := MuonDecay.wFactor_bounds
-  have hmp : 0 < RadiativeFactor.oneLoop MuonDecay.aPi := by linarith
-  have hwp : 0 < MuonDecay.wFactor := by linarith
-  have hl : (0.999954 : ℝ) < RadiativeFactor.oneLoop tauAPi / RadiativeFactor.oneLoop MuonDecay.aPi := by
-    rw [lt_div_iff₀ hmp]; nlinarith
-  have hu : RadiativeFactor.oneLoop tauAPi / RadiativeFactor.oneLoop MuonDecay.aPi < (0.999977 : ℝ) := by
-    rw [div_lt_iff₀ hmp]; nlinarith
-  have wl : (1.000298 : ℝ) < tauWFactor / MuonDecay.wFactor := by
-    rw [lt_div_iff₀ hwp]; nlinarith
-  have wu : tauWFactor / MuonDecay.wFactor < (1.000304 : ℝ) := by
-    rw [div_lt_iff₀ hwp]; nlinarith
-  unfold parentCorrection
-  constructor
-  · have h := mul_lt_mul'' hl wl (by norm_num) (by norm_num)
-    nlinarith
-  · have h := mul_lt_mul'' hu wu (by linarith) (by linarith)
-    nlinarith
+/-- Corrected universality ratio: the tau-electron channel through the loop series and the
+tau W factor, over the muon channel with its radiative and W factors. -/
+def universality : ℝ :=
+  (PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon) ^ 5 *
+    (MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff 2.68e-5) tauAPi 6) /
+      (MuonDecay.phaseFactor * (MuonDecay.radiativeFactor * MuonDecay.wFactor))
 
-/-- Corrected parent ratio, at common one-loop radiative order and first-order W order. -/
-def universality : ℝ := contactUniversality * parentCorrection
-
-/-- Certified corrected ratio. Against 1.3486(38)e6 its pull is between -0.737 and -0.657.
-B_mu/B_e is unchanged by the common parent factors: the existing bound gives pulls
-between -1.358 and -1.250 against 0.9762(28). These are interval pulls, not fitted values. -/
+/-- Certified corrected ratio. Against 1.3486(38)e6 its pull is between -0.737 and -0.658. -/
 theorem universality_bounds : (1.3458e6 : ℝ) < universality ∧ universality < 1.3461e6 := by
-  have hc := contactUniversality_bounds
-  have hf := parentCorrection_bounds
+  have hq := tau_ratio_bounds
+  have he := phase_rE_bounds
+  have hwτ := tauWFactor_bounds
+  have hT := tauTruncate_bounds (Δ := 2.68e-5) (by norm_num) (by norm_num)
+  have hfμ := MuonDecay.phase_bounds
+  have hrμ := MuonDecay.radiativeFactor_bounds
+  have hwμ := MuonDecay.wFactor_bounds
+  have hqpos : (0 : ℝ) < PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon := by
+    linarith [hq.1]
+  have hq5lo : (16.8176 : ℝ) ^ 5 <
+      (PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon) ^ 5 :=
+    pow_lt_pow_left₀ hq.1 (by norm_num) (by norm_num)
+  have hq5hi : (PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon) ^ 5 <
+      (16.8178 : ℝ) ^ 5 :=
+    pow_lt_pow_left₀ hq.2 hqpos.le (by norm_num)
+  have hNlo : (0.99999933 : ℝ) * 1.00030 + (-0.004283) ≤
+      MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff 2.68e-5) tauAPi 6 := by
+    have hP : (0.99999933 : ℝ) * 1.00030 ≤ MassiveWidth.phase rE * tauWFactor :=
+      mul_le_mul he.1.le hwτ.1.le (by norm_num) (by linarith)
+    linarith [hP, hT.1]
+  have hNhi : MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff 2.68e-5) tauAPi 6 ≤
+      (0.99999934 : ℝ) * 1.000305 + (-0.004226) := by
+    have hP : MassiveWidth.phase rE * tauWFactor ≤ (0.99999934 : ℝ) * 1.000305 :=
+      mul_le_mul he.2.le hwτ.2.le (by linarith) (by norm_num)
+    linarith [hP, hT.2]
+  have hDlo : (0.99981294 : ℝ) * 0.995801845 * 1.000001074 ≤
+      MuonDecay.phaseFactor * (MuonDecay.radiativeFactor * MuonDecay.wFactor) := by
+    have h1 : (0.99981294 : ℝ) * 0.995801845 ≤
+        MuonDecay.phaseFactor * MuonDecay.radiativeFactor :=
+      mul_le_mul hfμ.1.le hrμ.1.le (by norm_num) (by linarith)
+    have h2 : (0.99981294 : ℝ) * 0.995801845 * 1.000001074 ≤
+        (MuonDecay.phaseFactor * MuonDecay.radiativeFactor) * MuonDecay.wFactor :=
+      mul_le_mul h1 hwμ.1.le (by norm_num) (by linarith)
+    simpa only [mul_assoc] using h2
+  have hDhi : MuonDecay.phaseFactor * (MuonDecay.radiativeFactor * MuonDecay.wFactor) ≤
+      (0.99981296 : ℝ) * 0.995801870 * 1.000001075 := by
+    have h1 : MuonDecay.phaseFactor * MuonDecay.radiativeFactor ≤
+        (0.99981296 : ℝ) * 0.995801870 :=
+      mul_le_mul hfμ.2.le hrμ.2.le (by linarith) (by norm_num)
+    have h2 : (MuonDecay.phaseFactor * MuonDecay.radiativeFactor) * MuonDecay.wFactor ≤
+        (0.99981296 : ℝ) * 0.995801870 * 1.000001075 :=
+      mul_le_mul h1 hwμ.2.le (by linarith) (by norm_num)
+    simpa only [mul_assoc] using h2
+  have hDpos : (0 : ℝ) <
+      MuonDecay.phaseFactor * (MuonDecay.radiativeFactor * MuonDecay.wFactor) := by
+    linarith [hDlo, (by norm_num : (0 : ℝ) < 0.99981294 * 0.995801845 * 1.000001074)]
+  have hq5nonneg : (0 : ℝ) ≤
+      (PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon) ^ 5 :=
+    pow_nonneg hqpos.le 5
+  have hNlononneg : (0 : ℝ) ≤ (0.99999933 : ℝ) * 1.00030 + (-0.004283) := by norm_num
+  have hqNlo : (16.8176 : ℝ) ^ 5 * ((0.99999933 : ℝ) * 1.00030 + (-0.004283)) ≤
+      (PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon) ^ 5 *
+        (MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff 2.68e-5) tauAPi 6) :=
+    mul_le_mul hq5lo.le hNlo hNlononneg hq5nonneg
+  have hqNhi : (PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon) ^ 5 *
+        (MassiveWidth.phase rE * tauWFactor + truncate (tauCoeff 2.68e-5) tauAPi 6) ≤
+      (16.8178 : ℝ) ^ 5 * ((0.99999934 : ℝ) * 1.000305 + (-0.004226)) :=
+    mul_le_mul hq5hi.le hNhi (by linarith [hNlo]) (by norm_num)
   unfold universality
   constructor
-  · have h := mul_lt_mul'' hc.1 hf.1 (by norm_num) (by norm_num)
-    nlinarith
-  · have h := mul_lt_mul'' hc.2 hf.2 (by linarith) (by linarith)
-    nlinarith
+  · rw [lt_div_iff₀ hDpos]
+    nlinarith [hqNlo, hDlo, (by norm_num : (1.3458e6 : ℝ) *
+      (0.99981294 * 0.995801845 * 1.000001074) <
+        (16.8176 : ℝ) ^ 5 * ((0.99999933 : ℝ) * 1.00030 + (-0.004283)))]
+  · rw [div_lt_iff₀ hDpos]
+    nlinarith [hqNhi, hDlo, (by norm_num : (16.8178 : ℝ) ^ 5 *
+      ((0.99999934 : ℝ) * 1.000305 + (-0.004226)) <
+        (1.3461e6 : ℝ) * (0.99981294 * 0.995801845 * 1.000001074))]
 
 /-! ## Daughter-dependent factors (T1-T3)
 
@@ -416,77 +518,167 @@ theorem w_e_daughter (ρ : ℝ → ℝ) (hc : ContinuousOn ρ (Set.Icc 0 1))
     ⟨e1.le, e2.le⟩ (by norm_num) (by norm_num) hm (by norm_num) hL
   constructor <;> linarith [h.1, h.2]
 
-/-- The ratio bound on plain reals. -/
-theorem ratio_bounds (fm fe A Xm Xe Φm Φe hm he : ℝ)
+/-- The ratio bound on plain reals, with the common two-loop term `B2` and the three-loop
+coefficient `X3` in `[-17.6, -13.0]`. -/
+theorem ratio_bounds (fm fe A Xm Xe Φm Φe hm he B2 X3 : ℝ)
     (fm1 : (0.9724 : ℝ) < fm) (fm2 : fm < 0.97263) (fe1 : (0.99999933 : ℝ) < fe)
-    (fe2 : fe < 0.99999934) (A1 : (0.001178 : ℝ) < A) (A2 : A < 0.001183)
-    (xm1 : (-3.3597 : ℝ) ≤ Xm) (xm2 : Xm ≤ -3.3196) (xe1 : (-3.6197 : ℝ) ≤ Xe) (xe2 : Xe ≤ -3.6195)
+    (fe2 : fe < 0.99999934) (A1 : (0.002356 : ℝ) < A) (A2 : A < 0.002366)
+    (xm1 : (-1.68 : ℝ) ≤ Xm) (xm2 : Xm ≤ -1.655)
+    (xe1 : (-1.8099 : ℝ) ≤ Xe) (xe2 : Xe ≤ -1.8097)
     (hΦm : (1.0003 : ℝ) ≤ Φm ∧ Φm ≤ 1.0003163) (hΦe : (1.000298 : ℝ) ≤ Φe ∧ Φe ≤ 1.0003092)
+    (hB2lo : (3.742e-5 : ℝ) ≤ B2) (hB2hi : B2 ≤ 3.776e-5)
+    (hX3lo : (-17.6 : ℝ) ≤ X3) (hX3hi : X3 ≤ -13)
     (hhm : (-1e-5 : ℝ) ≤ hm ∧ hm ≤ 1e-5) (hhe : (-1e-5 : ℝ) ≤ he ∧ he ≤ 1e-5) :
-    (0.9725 : ℝ) < (fm * Φm + A * Xm + fm * hm) / (fe * Φe + A * Xe + fe * he) ∧
-      (fm * Φm + A * Xm + fm * hm) / (fe * Φe + A * Xe + fe * he) < 0.9730 := by
+    (0.9725 : ℝ) < (fm * Φm + A * Xm + B2 + X3 * A ^ 3 + fm * hm) /
+        (fe * Φe + A * Xe + B2 + X3 * A ^ 3 + fe * he) ∧
+      (fm * Φm + A * Xm + B2 + X3 * A ^ 3 + fm * hm) /
+        (fe * Φe + A * Xe + B2 + X3 * A ^ 3 + fe * he) < 0.9730 := by
+  have hApos : (0 : ℝ) < A := by linarith
+  have hA3hi : A ^ 3 ≤ (0.002366 : ℝ) ^ 3 :=
+    pow_le_pow_left₀ hApos.le A2.le 3
+  have hA3lo : (0.002356 : ℝ) ^ 3 ≤ A ^ 3 :=
+    pow_le_pow_left₀ (by norm_num) A1.le 3
+  have hX3lo' : (-17.6 : ℝ) * (0.002366 : ℝ) ^ 3 ≤ X3 * A ^ 3 := by
+    have h1 : (-17.6 : ℝ) * A ^ 3 ≤ X3 * A ^ 3 :=
+      mul_le_mul_of_nonneg_right hX3lo (pow_nonneg hApos.le 3)
+    have h2 : (-17.6 : ℝ) * (0.002366 : ℝ) ^ 3 ≤ (-17.6 : ℝ) * A ^ 3 := by
+      nlinarith [hA3hi]
+    linarith
+  have hX3hiR : X3 ≤ (-13 : ℝ) := by linarith [hX3hi]
+  have hX3hi' : X3 * A ^ 3 ≤ (-13 : ℝ) * (0.002356 : ℝ) ^ 3 := by
+    have h1 : X3 * A ^ 3 ≤ (-13 : ℝ) * A ^ 3 :=
+      mul_le_mul_of_nonneg_right hX3hiR (pow_nonneg hApos.le 3)
+    have h2 : (-13 : ℝ) * A ^ 3 ≤ (-13 : ℝ) * (0.002356 : ℝ) ^ 3 := by
+      nlinarith [hA3lo]
+    linarith
+  have C3lo : (-2.34e-7 : ℝ) ≤ X3 * A ^ 3 := by
+    have h : (-2.34e-7 : ℝ) < (-17.6 : ℝ) * (0.002366 : ℝ) ^ 3 := by norm_num
+    linarith
+  have C3hi : X3 * A ^ 3 ≤ (-1.70e-7 : ℝ) := by
+    have h : (-13 : ℝ) * (0.002356 : ℝ) ^ 3 < (-1.70e-7 : ℝ) := by norm_num
+    linarith
   have P1l : (0.9724 : ℝ) * 1.0003 ≤ fm * Φm := mul_le_mul fm1.le hΦm.1 (by norm_num) (by linarith)
   have P1u : fm * Φm ≤ (0.97263 : ℝ) * 1.0003163 :=
     mul_le_mul fm2.le hΦm.2 (by linarith) (by norm_num)
-  have P2l : (0.001183 : ℝ) * (-3.3597) ≤ A * Xm := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ Xm + 3.3597)]
-  have P2u : A * Xm ≤ (0.001178 : ℝ) * (-3.3196) := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ -3.3196 - Xm)]
+  have hXmnp : Xm ≤ 0 := by linarith
+  have P2l : (0.002366 : ℝ) * (-1.68) ≤ A * Xm := by
+    have h1' : Xm * (0.002366 : ℝ) ≤ Xm * A :=
+      mul_le_mul_of_nonpos_left A2.le hXmnp
+    have h1 : (0.002366 : ℝ) * Xm ≤ A * Xm := by simpa [mul_comm] using h1'
+    have h2 : (0.002366 : ℝ) * (-1.68) ≤ (0.002366 : ℝ) * Xm :=
+      mul_le_mul_of_nonneg_left xm1 (by norm_num)
+    linarith
+  have P2u : A * Xm ≤ (0.002356 : ℝ) * (-1.655) := by
+    have h1' : Xm * A ≤ Xm * (0.002356 : ℝ) :=
+      mul_le_mul_of_nonpos_left A1.le hXmnp
+    have h1 : A * Xm ≤ (0.002356 : ℝ) * Xm := by simpa [mul_comm] using h1'
+    have h2 : (0.002356 : ℝ) * Xm ≤ (0.002356 : ℝ) * (-1.655) :=
+      mul_le_mul_of_nonneg_left xm2 (by norm_num)
+    linarith
+  have hfmle : fm ≤ 1 := by linarith
   have P3l : (-1e-5 : ℝ) ≤ fm * hm := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fm) (by linarith [hhm.1] : (0 : ℝ) ≤ hm + 1e-5)]
+    have h1 : fm * (-1e-5) ≤ fm * hm :=
+      mul_le_mul_of_nonneg_left hhm.1 (by linarith)
+    have h2 : (-1e-5 : ℝ) ≤ fm * (-1e-5) :=
+      le_mul_of_le_one_left (by norm_num) hfmle
+    linarith
   have P3u : fm * hm ≤ (1e-5 : ℝ) := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fm) (by linarith [hhm.2] : (0 : ℝ) ≤ 1e-5 - hm)]
+    have h1 : fm * hm ≤ fm * 1e-5 :=
+      mul_le_mul_of_nonneg_left hhm.2 (by linarith)
+    have h2 : fm * (1e-5 : ℝ) ≤ 1e-5 :=
+      mul_le_of_le_one_left (by norm_num) hfmle
+    linarith
   have Q1l : (0.99999933 : ℝ) * 1.000298 ≤ fe * Φe :=
     mul_le_mul fe1.le hΦe.1 (by norm_num) (by linarith)
   have Q1u : fe * Φe ≤ (0.99999934 : ℝ) * 1.0003092 :=
     mul_le_mul fe2.le hΦe.2 (by linarith) (by norm_num)
-  have Q2l : (0.001183 : ℝ) * (-3.6197) ≤ A * Xe := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ Xe + 3.6197)]
-  have Q2u : A * Xe ≤ (0.001178 : ℝ) * (-3.6195) := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ -3.6195 - Xe)]
+  have hXenp : Xe ≤ 0 := by linarith
+  have Q2l : (0.002366 : ℝ) * (-1.8099) ≤ A * Xe := by
+    have h1' : Xe * (0.002366 : ℝ) ≤ Xe * A :=
+      mul_le_mul_of_nonpos_left A2.le hXenp
+    have h1 : (0.002366 : ℝ) * Xe ≤ A * Xe := by simpa [mul_comm] using h1'
+    have h2 : (0.002366 : ℝ) * (-1.8099) ≤ (0.002366 : ℝ) * Xe :=
+      mul_le_mul_of_nonneg_left xe1 (by norm_num)
+    linarith
+  have Q2u : A * Xe ≤ (0.002356 : ℝ) * (-1.8097) := by
+    have h1' : Xe * A ≤ Xe * (0.002356 : ℝ) :=
+      mul_le_mul_of_nonpos_left A1.le hXenp
+    have h1 : A * Xe ≤ (0.002356 : ℝ) * Xe := by simpa [mul_comm] using h1'
+    have h2 : (0.002356 : ℝ) * Xe ≤ (0.002356 : ℝ) * (-1.8097) :=
+      mul_le_mul_of_nonneg_left xe2 (by norm_num)
+    linarith
+  have hfele : fe ≤ 1 := by linarith
   have Q3l : (-1e-5 : ℝ) ≤ fe * he := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fe) (by linarith [hhe.1] : (0 : ℝ) ≤ he + 1e-5)]
+    have h1 : fe * (-1e-5) ≤ fe * he :=
+      mul_le_mul_of_nonneg_left hhe.1 (by linarith)
+    have h2 : (-1e-5 : ℝ) ≤ fe * (-1e-5) :=
+      le_mul_of_le_one_left (by norm_num) hfele
+    linarith
   have Q3u : fe * he ≤ (1e-5 : ℝ) := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fe) (by linarith [hhe.2] : (0 : ℝ) ≤ 1e-5 - he)]
-  have hD : 0 < fe * Φe + A * Xe + fe * he := by linarith
+    have h1 : fe * he ≤ fe * 1e-5 :=
+      mul_le_mul_of_nonneg_left hhe.2 (by linarith)
+    have h2 : fe * (1e-5 : ℝ) ≤ 1e-5 :=
+      mul_le_of_le_one_left (by norm_num) hfele
+    linarith
+  have hD : 0 < fe * Φe + A * Xe + B2 + X3 * A ^ 3 + fe * he := by linarith
   constructor
   · rw [lt_div_iff₀ hD]; linarith
   · rw [div_lt_iff₀ hD]; linarith
 
-/-- **T3, `B_μ/B_e` with the daughter-dependent factors.** For W factors in the T1 intervals, the
-massive-daughter one-loop shifts `Δ_μ ∈ [0.26, 0.30]`, `Δ_e ∈ [0, 1e-4]` (T2) and higher orders
-`|h_d| ≤ 1e-5`, the ratio lies in `(0.9725, 0.9730)`. -/
+/-- **T3, `B_μ/B_e` with the daughter-dependent loop series.** For W factors in the T1 intervals,
+the massive-daughter one-loop shifts `Δ_μ ∈ [0.26, 0.30]`, `Δ_e ∈ [0, 1e-4]` (T2), higher orders
+`|h_d| ≤ 1e-5`, and the common two- and three-loop terms, the ratio lies in `(0.9725, 0.9730)`. -/
 theorem muOverE_true (Φm Φe Δm Δe hm he : ℝ)
     (hΦm : (1.0003 : ℝ) ≤ Φm ∧ Φm ≤ 1.0003163) (hΦe : (1.000298 : ℝ) ≤ Φe ∧ Φe ≤ 1.0003092)
     (hΔm : (0.26 : ℝ) ≤ Δm ∧ Δm ≤ 0.30) (hΔe : (0 : ℝ) ≤ Δe ∧ Δe ≤ 1e-4)
     (hhm : (-1e-5 : ℝ) ≤ hm ∧ hm ≤ 1e-5) (hhe : (-1e-5 : ℝ) ≤ he ∧ he ≤ 1e-5) :
     (0.9725 : ℝ) <
-        (MassiveWidth.phase rMu * Φm + tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + Δm) +
+        (MassiveWidth.phase rMu * Φm + truncate (tauCoeff Δm) tauAPi 6 +
             MassiveWidth.phase rMu * hm) /
-          (MassiveWidth.phase rE * Φe + tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + Δe) +
+          (MassiveWidth.phase rE * Φe + truncate (tauCoeff Δe) tauAPi 6 +
             MassiveWidth.phase rE * he) ∧
-      (MassiveWidth.phase rMu * Φm + tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + Δm) +
+      (MassiveWidth.phase rMu * Φm + truncate (tauCoeff Δm) tauAPi 6 +
             MassiveWidth.phase rMu * hm) /
-          (MassiveWidth.phase rE * Φe + tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + Δe) +
+          (MassiveWidth.phase rE * Φe + truncate (tauCoeff Δe) tauAPi 6 +
             MassiveWidth.phase rE * he) < 0.9730 := by
   obtain ⟨fm1, fm2⟩ := phase_rMu_bounds
   obtain ⟨fe1, fe2⟩ := phase_rE_bounds
   obtain ⟨a1, a2⟩ := tauAPi_bounds
   have hp1 : (3.14159265358979 : ℝ) < Real.pi := by linarith [Real.pi_gt_d20]
   have hp2 : Real.pi < (3.14159265358980 : ℝ) := by linarith [Real.pi_lt_d20]
-  have q1 : (9.8696 : ℝ) < Real.pi ^ 2 := by nlinarith
-  have q2 : Real.pi ^ 2 < (9.8697 : ℝ) := by nlinarith
-  exact ratio_bounds _ _ _ _ _ Φm Φe hm he fm1 fm2 fe1 fe2 (by linarith) (by linarith)
-    (by linarith [hΔm.1]) (by linarith [hΔm.2]) (by linarith [hΔe.1]) (by linarith [hΔe.2])
-    hΦm hΦe hhm hhe
+  have hApos : (0 : ℝ) < tauAPi := by linarith [a1]
+  have hA2lo : (0.002356 : ℝ) ^ 2 ≤ tauAPi ^ 2 :=
+    pow_le_pow_left₀ (by norm_num) a1.le 2
+  have hA2hi : tauAPi ^ 2 < (0.002366 : ℝ) ^ 2 :=
+    pow_lt_pow_left₀ a2 (by linarith [a1]) (by norm_num)
+  have hB2lo : (3.742e-5 : ℝ) ≤ MuonDecay.twoLoop * tauAPi ^ 2 := by
+    unfold MuonDecay.twoLoop
+    nlinarith [hA2lo]
+  have hB2hi : MuonDecay.twoLoop * tauAPi ^ 2 ≤ (3.776e-5 : ℝ) := by
+    unfold MuonDecay.twoLoop
+    nlinarith [hA2hi]
+  have hX3lo : (-17.6 : ℝ) ≤ MuonDecay.threeLoop := by
+    unfold MuonDecay.threeLoop; norm_num
+  have hX3hi : MuonDecay.threeLoop ≤ (-13 : ℝ) := by
+    unfold MuonDecay.threeLoop; norm_num
+  have hM := tauCoeff_truncate_eq (Δ := Δm)
+  have hE := tauCoeff_truncate_eq (Δ := Δe)
+  rw [hM, hE]
+  simpa only [add_assoc] using
+    (ratio_bounds _ _ _ ((25 / 8 - Real.pi ^ 2 / 2) + Δm / 2)
+      ((25 / 8 - Real.pi ^ 2 / 2) + Δe / 2) Φm Φe hm he _ MuonDecay.threeLoop
+      fm1 fm2 fe1 fe2 a1 a2
+      (by nlinarith [hΔm.1, hp1, hp2]) (by nlinarith [hΔm.2, hp1, hp2])
+      (by nlinarith [hΔe.1, hp1, hp2]) (by nlinarith [hΔe.2, hp1, hp2])
+      hΦm hΦe hB2lo hB2hi hX3lo hX3hi hhm hhe)
 
 /-- **The corrected `B_μ/B_e`** at the central values: `m₁ = 0.30636`, `L = −3.4e-6` (μ),
 `m₁ = 0.3` (e), `Δ_μ = 0.283`, `Δ_e = 2.68e-5`. -/
 def muOverECorrected : ℝ :=
   (MassiveWidth.phase rMu * (1 + 2 * tauEps * 0.30636 - 3.4e-6) +
-      tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + 0.283)) /
+      truncate (tauCoeff 0.283) tauAPi 6) /
     (MassiveWidth.phase rE * (1 + 2 * tauEps * 0.3) +
-      tauAPi / 2 * (25 / 4 - Real.pi ^ 2 + 2.68e-5))
+      truncate (tauCoeff 2.68e-5) tauAPi 6)
 
 /-- **`B_μ/B_e` = 0.9725-0.9730** (PDG 2024: 0.9762(28)). -/
 theorem muOverECorrected_bounds : (0.9725 : ℝ) < muOverECorrected ∧ muOverECorrected < 0.9730 := by

@@ -196,7 +196,4 @@ theorem F1_integral : ∫ y in (0 : ℝ)..1, F1 y = Real.pi ^ 2 - 25 / 4 := by
     dilog_zero]
   ring
 
-/-- Common one-loop factor, with `a = alpha_r/pi`; the F1 identification is named. -/
-def oneLoop (a : ℝ) : ℝ := 1 + (25/8 - Real.pi^2/2) * a
-
 end PMElementaryParticlesDecay.RadiativeFactor
