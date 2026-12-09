@@ -59,7 +59,7 @@ def premisesOf : Factor → List Premise
     ⟨"on-shell external states: the products are mode records, on their ray every tick", upstream,
       "ExternalStates.mode_record_on_ray, persistent_on_shell; MuonTransition (products are MovingRecord.lightRecord)"⟩,
     ⟨"the external spinors are the native wall eigenmodes", upstream,
-      "PMAction.NativeExternal.kernel_iff_eigen (ker(p-slash - m) = the wall block's p0 eigenmodes), wall_block, native_current"⟩,
+      "PMAction.NativeExternal.kernel_iff_eigen (ker(p-slash - m) = the wall block's p0 eigenmodes), native_current; the wall block is the aligned-root line's (PMKAutomaton RootFermion.root_wall_block: momentum = the root kinetic vector, mass = scalar - m0)"⟩,
     ⟨"an orthonormal basis of a finite-dimensional eigenspace exists", mathematics,
       "standard linear algebra; AmplitudeTrace.Basis; the spin sum does not depend on the basis (SpinorCompleteness.completeness)"⟩]
  | .measure =>
@@ -95,11 +95,13 @@ def premisesOf : Factor → List Premise
     ⟨"the continuum one-loop inclusive integral (virtual + real, m_e -> 0) equals F1(y)", mathematics,
       "an identity between two defined integrals (RadiativeDiagrams.massivePhotonRate and RadiativeFactor.F1); Kinoshita-Sirlin 1959, Jezabek-Kuhn hep-ph/9707321 eq. 1.66; checked numerically from the integrands, tools/muon_radiative_derivation.py, radiative_f1_from_integrands.py; Lean proof optional"⟩,
     ⟨"the substrate's one-loop integrand is the continuum's (vertex part)", upstream,
-      "SpinorVertex.ward_gap, propagator_ward; LeadingLog.leading_log; FiniteKernel.shell_finite, zone_finite; MassiveKernel.zone_massive; ShiftedZone.zone_shifted"⟩,
+      "SpinorVertex.ward_gap, propagator_ward (cubic restriction; on the aligned-root line PMKAutomaton RootFermion.root_ward); LeadingLog.leading_log; FiniteKernel.shell_finite, zone_finite; MassiveKernel.zone_massive; ShiftedZone.zone_shifted"⟩,
     ⟨"the substrate's two-loop rate is the continuum's (electron loop, muon loop, photonic)", mathematics,
       "Reisz's lattice power-counting theorem (Commun. Math. Phys. 116 (1988) 81; 117 (1988) 639): a lattice Feynman integral with propagators of the scaling form, periodic, bounded below by the reduced momentum (no doublers) and with the continuum limit, and with its subdivergences subtracted, tends to the continuum integral. Its conditions for the D4 propagator are proved (PMAction ZoneReduction.reisz_conditions: scaling, symbol_periodic, symbol_reduce with ZoneBound.symbol_zone_lower, LeadingLog.symbol_gap); the subtraction is the exact substrate Ward identity (LoopWard.loop_ward, SpinorVertex.propagator_ward). The one-loop case is proved in Lean (vertex_tendsto, vertex_diff_tendsto, RealEmission, SoftRegion); the dressed photon is a positive sum of poles on the substrate (SpectralForm.dispersive_rate); moving parameters VertexParam.vertex_tendsto_param. Lean proof of the general theorem optional"⟩,
-    ⟨"the substrate's charged-fermion line meets Reisz's conditions", model,
-      "D4 symbol with a numerator (the loops' line): proved (ZoneReduction.reisz_conditions). The repo also uses the native wall block (SpinorVertex, NativeExternal, ConcreteFermion: a chosen two-wall model); which line E8 forces is open upstream (PMAction TODO, the fermion line). Either line's conditions close this premise"⟩,
+    ⟨"the substrate's charged-fermion line meets Reisz's conditions", upstream,
+      "the line is the aligned-root Wilson Hamiltonian at the fixed rates (PMKAutomaton WilsonRoots, FixedWalk); scaling and periodicity from its integer root displacements; no doublers on the whole zone, PMKAutomaton RootFermion.fixed_no_doubler; continuum limit WilsonRoots' fourth-order bounds; Ward identity RootFermion.root_ward. The cubic sine model is its cubic restriction (WilsonRoots.cubic_restriction); the D4 symbol line of the scalar kernels meets them too (ZoneReduction.reisz_conditions)"⟩,
+    ⟨"fermion energies in the real-emission readings are the aligned-root line's light branch", model,
+      "RealEmission takes any energy readings uniformly close to the continuum's; for the photon they are D4Dispersion's; for charged leptons they should be WilsonRoots.energy_branches with the mass from the detuning, whose uniform bound is still to prove (PMAction TODO, the fermion line)"⟩,
     ⟨"two-loop values: electron loops H2e = 3.22034, photonic 3.55877, muon loop -0.03649 (alpha_r = alpha_MSbar(m_mu))", mathematics,
       "values of defined continuum two-loop integrals: van Ritbergen-Stuart hep-ph/9812323 eq. 9; electron loop rebuilt from the one-loop massive-photon integrand and the spectral density, 3.22016 as m_e -> 0 (tools/radiative_h2_electron_loop.py); RadiativeDispersion defines the dispersive integral; in MuonDecay.twoLoop = 6.743; Lean proof optional"⟩]
  | .runningCoupling =>

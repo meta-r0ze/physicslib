@@ -39,12 +39,15 @@ reflected momentum). The naive Dirac operator on the D₄ roots without walls ha
 per reciprocal cell (checked numerically, 2026-12-08), so the Wilson walls are needed; the zeros
 do not match a 16-state generation.
 
-1. Move the decay's lines to the fixed walk: external states (`NativeExternal.wall_block` with
-   `vector`/`scalar` of the fixed rates), the vertex Ward identity (`SpinorVertex`: the finite
-   difference of the root Hamiltonian), and fermion energies from `WilsonRoots.energy_branches`
-   in place of `D4Dispersion` for fermion lines (`D4Dispersion` stays for the photon).
-2. Reisz's conditions for the fixed walk: a whole-zone lower bound from `corner_gap` and the root
-   kinetic term, with `ZoneReduction`-style periodicity.
+In place (PMKAutomaton `RootFermion`): closed forms (`vector_fixed`, `scalar_fixed`), the wall block
+as `Hd` at the root readings (`root_wall_block`), the exact Ward identity (`root_ward`), and no
+doublers on the whole zone (`fixed_no_doubler`): Reisz's conditions hold for the line.
+
+1. Fermion energies for the decay's readings: a uniform bound for the light branch
+   (`WilsonRoots.energy_branches`) at lattice momentum `a p` with detuning scaling as `a m`,
+   in place of `D4Dispersion` for fermion lines (it stays for the photon).
+2. `NativeExternal.wall_block` and `SpinorVertex` state the cubic restriction; the decay cites the
+   root versions. Keep or retire them with step 3.
 3. Retire the cubic sine model as a separate line: its ~30 consumers (`TickSplit`,
    `SignedSpectrum`, `ConcreteSpectrum`, `TypedModes`, `RestPhaseBridge`, ...) state results for
    `ConcreteFermion.hamiltonian`; re-point each to the root Hamiltonian at general rates, or keep it
