@@ -43,9 +43,15 @@ continuum inclusive integral (`= F1`, integral `π² − 25/4`) is mathematics (
 1. **B6 The electron loop.** (a) Tails by explicit majorants (the monotone brackets are
    `Quadrature.antitone_bracket`, `monotone_bracket`); (b) the dispersive form is a theorem on the
    substrate (PMAction `SpectralForm.dispersive_rate`: weights `|⟪bᵢ, v⟫|² ≥ 0`); left: the
-   substrate weights tend to `RadiativeDispersion.spectralDensity` (a pair phase-space limit, B1); (c) the
-   `Gamma1` envelope, then 3.22034.
-2. **B7 Photonic two loop**, from B4's integrand. Do not tune.
+   substrate weights tend to `RadiativeDispersion.spectralDensity` (a pair phase-space limit, B1); (c) each pole's rate on the substrate tends to the continuum's with the pole's mass
+   moving (PMAction `VertexParam.vertex_tendsto_param`, `RealEmission` with the photon floor at the
+   mass); left: the substrate integrand (Dirac traces on D₄) and the tail, then the value 3.22034 is
+   mathematics.
+2. **B7 Photonic two loop**, from B4's integrand. Do not tune. The outer loop is `vertex_tendsto`
+   with the inner loop in the numerator; the inner loop at a moving momentum is PMAction
+   `VertexParam.vertex_tendsto_param`. Left: the inner loop's growth bound `c (1 + |k|)` uniform in
+   the spacing, the substrate two-loop integrand (Dirac traces on D₄), then its value is
+   mathematics (3.55877, van Ritbergen–Stuart).
 3. **B8 Tau thresholds.** Decoupling is proved on the substrate (PMAction `Decoupling`: with the D₄
    kernel a lepton runs with the log above its mass, `lattice_light_runs`, and not below,
    `lattice_heavy_frozen`). Left: the muon's threshold piece
