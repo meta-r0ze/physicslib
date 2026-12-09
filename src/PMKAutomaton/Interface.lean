@@ -145,7 +145,7 @@ writers' booked erase counts. See the
 `ClassBlindFlip`, `RootCliffordCompletion`, `CompletedCarrierPhase`
 and `SelectiveCarrierRouting` give candidate controls and endpoints for
 the calibrated word. A physical common clock would feed
-`LightLeakage` and `SplitClockBoundary`.
+`LightLeakage`.
 
 ### Slot requirements for a wire cycle
 

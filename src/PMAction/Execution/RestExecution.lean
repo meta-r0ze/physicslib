@@ -11,7 +11,7 @@ site (a pure time step, no spatial motion), read pillar by pillar.
 | Pillar | Reading | Here |
 | --- | --- | --- |
 | Toll | one tick: the update is discrete | `tollFloor = 1` |
-| Governor | the amplitude norm; the update's factors are unitary (`Admission.direction_admitted`, `coin_admitted`), so the gain is 1 (`UnitaryPillars.feedback_governor`) | `gain = 1`, norm 1 |
+| Governor | the amplitude norm; the update's factors are unitary (`ConfinedCarrier.axisStep_unitary`, `AlignedRootWalk.walk_unitary`), so the gain is 1 (`UnitaryPillars.feedback_governor`) | `gain = 1`, norm 1 |
 | Map | the held reference phase; drift the mode's eigenphase `theta` per tick (from the update); tolerance `pi`, the principal phase branch (the range the flag readout tells apart, `ModeRecord.principal_range`); the gain must cover the drift, `theta <= mapGain * pi` (`map_gain_covers`, `PillarNecessity.drift_le_gain_bound`) | `mapGain = 1`, `drift = theta`, `recordBound = pi` |
 | Margin | displacement from the site in link units; the viable cell is the interior of the positions read as the record's own site. It is the same for every readout that respects lattice translation, reflection (Closure) and reads a site from one cell (`SiteReadout.site_cell`); `round` is one (`viable_is_site_cell`) | `viable = (-1/2, 1/2)`, radius `1/2` |
 | Protocol | the two walls as a `UnitaryPillars.UnitaryProtocol`: unequal drives, coupling, locked ratio | an input `p` with `p.Coherent`; at rest `RestProtocol.actualRestProtocol` (the pair first-wall `beta = +1` / reference site 0 of `ReferenceDetuning.Hw d 0`, coupled by the hop; `rest_record_persists`); in motion `MovingRecord.movingProtocol` (coherent iff the light mass `m != 0`) |

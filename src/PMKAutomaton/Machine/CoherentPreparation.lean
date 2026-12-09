@@ -10,7 +10,7 @@ Coherent Hermitian evolution is not basis-preserving, and it is admitted
 
 For a Hermitian involution `H` (`H² = 1`), such as a root-response operator
 (`NativeRootGenerators.root_square`, `physical_hermitian`) or a directional hop
-(`Admission.direction_admitted` uses `cos τ + i sin τ N`), the evolution
+(a root factor is the completed rotation `cos τ + i sin τ N`, `ConfinedCarrier.axisStep_unitary`), the evolution
 `exp(iτH) = cos τ + i sin τ H` at `τ = π/4` is `(1 + iH)/√2`.
 
 * `quarter_gate_unitary`: `(1 + iH)/√2` is unitary.

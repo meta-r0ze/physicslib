@@ -170,7 +170,7 @@ question for the physics test, not for this branch.
   (`SelectionSymmetry.unique_minimizer_fixed`, `Vacuum.least_rank_most_persistent`, E6's
   `probability_uniform_of_const_weight`) — worth reusing wherever an input is a count.
 - **Complementary gap halves.** `DefectGap` (diagonal cost) and the pre-existing linearized
-  Hessian/Schur gap (`SplitGap`, `VacuumSchur`, `VacuumLocalGap`, `JointVacuumGap`,
+  Hessian/Schur gap (`SplitGap`, `VacuumSchur`, `JointVacuumGap`,
   `CompactSplitGap`) are the two halves of a transfer-matrix gap; for the distinction substrate the
   volume-uniform off-diagonal control is now supplied by the cluster expansion in `MassGap/`.
 - **Cluster expansion ⇒ gap.** A weight `p^(count of local distinctions)` with `p` small gives

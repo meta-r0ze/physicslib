@@ -66,7 +66,6 @@ fixed-mass energy reading (`detuneFor`, `lightGap_detuneFor`, `charged_energy_un
    | `PMAction/EnergyCounts` | S | `light_energy_square`, `heavy_energy_square`, multiplicities, `kineticNorm` | move to root line with `|v|²` |
    | `PMAction/Execution/TickSplit` | T | `momentumUpdate`, `onsiteHamiltonian`, `modeUpdate`, `generator_identity` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
    | `PMAction/GlobalTickInterval` | T | `momentumUpdate`, `hamiltonian k (wilson k)`, `SplitGap` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
-   | `PMAction/JointSpaceTime` | T | `curve`, `decomposition`, `wilson`, `VacuumSplit.update` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
    | `PMAction/MassCurrency` | G | `domain_wall_events`, `kernel_currency`, `line_events_le`, `hamiltonian 0 δ` | done (rest bridge) |
    | `PMAction/NormalizedSchur` | T | `generator`, `kinetic8`, `block_deriv_zero_tick`, `S_momentum_deriv` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
    | `PMAction/RealSpaceFourier` | T | `SplitUpdate.axisShift`, `cubicUpdate`, `update_acts`, `hat_update` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
@@ -74,8 +73,6 @@ fixed-mass energy reading (`detuneFor`, `lightGap_detuneFor`, `charged_energy_un
    | `PMAction/SignedSpectrum` | S | `pairing`, `signed_charpoly`, `signed_multiplicity`, `lightEnergy`, `heavyEnergy`, `kineticNorm` | move to root line with `|v|²` |
    | `PMAction/SoftRegion` | S | `SpatialContinuum.psq`, `photon_speed`, soft-share lemmas | keep: continuum/photon, no fermion-line dependency |
    | `PMAction/SpatialContinuum` | S | `branches`, `kineticNorm`, `wilson`, `momentum`, `light_continuum`, `light_tendsto` | move to root line; keep `psq` |
-   | `PMAction/SplitClockBoundary` | T | `momentumUpdate`, `update_pi`, `no_hamiltonian_time`, `hamiltonian` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
-   | `PMAction/SplitCovariance` | T | `P8`, `hamiltonian_conjugates`, `momentumUpdate_conjugates`, `directionSymbol` | blocked; spatial `v ↦ -v` part can be restated |
    | `PMAction/SplitGap` | T | `hamiltonian_isUnit`, `generator`, `safeRadius`, `momentumUpdate` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
    | `PMAction/SplitGenerator` | T | `momentumUpdate`, `momentumUpdate_deriv`, `onsiteCoin` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
    | `PMAction/VacuumErrorRate` | T | `splitPath`, `speedBound`, `generator_norm_bound`, `one_step_error` | tick closed above (`RootTick`); tower: restate in PMKAutomaton or delete |
@@ -106,7 +103,6 @@ What the existing modules establish about time:
 | `PMAction/Execution/TickSplit` | Cubic `momentumUpdate` agrees with the record exponential to first order; `tick_second_order` gives a uniform `O(τ²)` bound. `τ` is the split parameter. |
 | `PMAction/PathError` | Abstract first-order Taylor remainder from a bounded second derivative. No lattice time. |
 | `PMAction/SplitUpdate` | Finite cubic `update` from an on-site unitary and three axis permutations. No time axis. |
-| `PMAction/JointSpaceTime` | Joint spatial `a → 0` and elapsed-time `T` refinement of the cubic vacuum sector. `a` and `T` are independent. |
 | `PMAction/D4Dispersion` | Photon energy is the D₄ symbol's pole with coordinate `0` continued `k₀ → i E`. No Hamiltonian tick. |
 | `PMAction/D4MomentumMeasure` | Reciprocal 4D D₄ momentum step and cell volume. No choice of a 3+1 time axis. |
 | `PMAction/FinitePolarization` | Finite 4D Euclidean D₄ grid propagator, wrapping and longitudinal cancellation. No tick. |
@@ -144,6 +140,11 @@ Added to the cluster because they directly build on the seed split declarations:
 `PropagationBounds` (`cubicUpdate` from `SplitUpdate.update`), `VacuumUniform` (`momentumUpdate`,
 `update`), `VacuumSchur` (`VacuumSplit.momentumUpdate`), `VacuumPrincipal`
 (`VacuumSplit.momentumUpdate`). Other importers are consumers, not cluster members.
+
+Retirement progress: wave 1 (2026-12-09) deleted the files no other file imports: `JointSpaceTime`,
+`ProjectedEvolution`, `SplitClockBoundary`, `SplitCovariance`, `VacuumLocalGap`, `VacuumRay`,
+`VacuumUniform`. `Admission` keeps only the generic rule `Admitted`. Rows below that name these files are
+history.
 
 ### Table A: declarations with outside uses
 
@@ -187,7 +188,6 @@ Added to the cluster because they directly build on the seed split declarations:
 | `VacuumErrorRate` | 11,17,31,36,39,47,52,57,61,67,85,87,91,108,119,123,146 | `exp_deriv`, `rotation_deriv`, `rotationPath`, `reversePath`, `exponentialPath`, `norm_involution`, `rotation_speed`, `reverse_speed`, `reverse_eq`, `splitPath`, `speedBound`, `speedBound_nonneg`, `split_speed`, `split_velocity_zero`, `generator_norm_bound`, `one_step_error`, `fixed_time_error` | no |
 | `VacuumFixedSpace` | 9,27,36,44,56 | `eigenphase_bound`, `exact_fixed_iff`, `exact_fixed_only_at_origin`, `origin_split_fixed_iff`, `origin_fixed_coordinates` | yes |
 | `VacuumTangent` | 14,15,17,18,24,28,33,39,44,56,62,74,77,95,100,108,116,122,128,176,185,190,192 | `compress`, `compress_add`, `compress_smul`, `compress_alpha8`, `compress_alpha_beta`, `compress_alpha_rotation`, `beta_alpha`, `projector_hermitian`, `projector_wallCoin`, `compress_projector`, `compress_wallCoin`, `insertion`, `factor_deriv`, `rawTangent`, `momentum_deriv`, `onsite_eq`, `inserted_rotation`, `normalTangent`, `tangent_normal`, `compressed_tangent`, `compressLinear`, `compressCLM`, `compressed_deriv` | no |
-| `ProjectedEvolution` | 10,12,18,22,26 | `evolution`, `unitary`, `deriv`, `generator_commutes`, `error` | yes |
 | `SplitGap` | 11,24,29,34,46,72,81,84,88,95 | `hamiltonian_isUnit`, `generator_isUnit`, `linear_remainder`, `scaled_remainder`, `scaled_defect_isUnit`, `fixed_vector_eq_zero`, `safeRadius`, `safeRadius_pos`, `safeRadius_test`, `nonzero_momentum_fixed_eq_zero` | yes |
 | `CompactSplitGap` | 11,20,31,44 | `continuous_generator`, `safeRadius_continuousAt`, `compact_radius`, `compact_fixed_exclusion` | yes |
 | `JointVacuumGap` | 10,12,15,27,29,36,46,53 | `jointDerivative`, `momentumDerivative`, `momentumDerivative_formula`, `energySq`, `momentumDerivative_square`, `schur_uniform_isUnit`, `D_neighborhood`, `joint_local_defect_isUnit` | yes |
@@ -195,14 +195,9 @@ Added to the cluster because they directly build on the seed split declarations:
 | `GlobalTickInterval` | 10,12,17,23,57 | `InCell`, `norm_le_pi`, `cell_of_norm_le_pi`, `global_fixed_only_at_origin`, `global_fixed_iff` | yes |
 | `RealSpaceFourier` | 16,19,38,42,45,51,54,61,68,71,80,84,88,90,94,98,105,123,131,140,184,191,204,209,238,244,252,256,274,293,335,358,372,383,386,389,409,412,442 | `kOf`, `phase_shift`, `phase_succ`, `Lat`, `chi`, `exp_kOf`, `chi_shift`, `chi_unshift`, `pw`, `kron_pw`, `ActsAs`, `actsAs_mul`, `actsAs_one`, `actsAs_add`, `actsAs_smul`, `onsite_acts`, `neighbor_acts`, `direction_acts`, `update_acts`, `root_sum`, `phase_mul_star`, `chi_orth`, `cen`, `cen_dvd_iff`, `cen_bound`, `cen_zero_iff`, `hat`, `hat_pw`, `dual_phase`, `chi_dual`, `inversion`, `kvec_cell`, `kvec_zero_iff`, `chi_zero`, `hat_smul`, `hat_sum`, `chi_ne_zero`, `eigen_iff`, `real_fixed_iff` | no (`phase`, `kvec`, `cvec`, `hat_update` outside) |
 | `RestPhaseBridge` | 11,14,18,34,44,49,52,55,62,72,77,83,92,111,118,134,146,157,164,167,178 | all 21 declarations | yes |
-| `SplitCovariance` | 11,14,18,24,31,36,42,50,55,60,64,68,81,87,91,96,103,111,124,131,135,146,153,162,170 | all 25 declarations | yes |
-| `SplitClockBoundary` | 9,10,14,22,41,47,57 | all 7 declarations | yes |
-| `JointSpaceTime` | 11,14,20,23,25,36,40,71,77,80,92,101,110,128,153,159,173,176,180 | all 19 declarations | yes |
-| `Admission` | 11,16,21 | `Admitted`, `direction_admitted`, `coin_admitted` | yes |
 | `SplitUpdate` | 13,23,28,30,45,55,59,69,83,95,101,112,123,136,144 | `coefficient_relations`, `neighbor`, `neighbor_hermitian`, `neighbor_square`, `direction_unitary`, `Compose`, `supported_mul`, `direction_supported`, `onsite_unitary`, `onsite_supported`, `update_unitary`, `update_supported`, `update_local`, `update_inner`, `update_population` | no |
 | `Execution/TickSplit` | 18,32,40,47,49,60,77,96,158,215,217,221,232,244,253,509,512,515,518,522,526,532,538,546,559,569,607,617,639,668,689,694 | all 32 declarations | yes |
 | `PropagationBounds` | 15,29,40,51,55,58,61,64 | `near_iff_choice`, `reach_iff_endpoint`, `reachable_card_le`, `axisShift`, `axisShift_own`, `axisShift_other`, `cubicUpdate`, `cubicUpdate_unitary` | no (`choice`, `endpoint` outside) |
-| `VacuumUniform` | 9,11,17,21,29,35,39,45 | all 8 declarations | yes |
 | `VacuumSchur` | 16,18,20,28,36,43,48,54,60,65,70,74,78,84,127,154 | `complementState`, `basisIndex`, `basisEquiv`, `block_decomposition`, `projector_row`, `projector_col`, `projector_vac_row`, `projector_vac_col`, `origin_vac_row`, `origin_vac_col`, `blockA_zero`, `blockB_zero`, `blockC_zero`, `complement_action`, `continuous_update`, `block_deriv` | no |
 | `VacuumPrincipal` | 10,15,37,61,72,81,91,96,99,106,113 | `principal_square`, `weights_ne_zero`, `energySq_pos`, `energySq_lower`, `principal_isUnit`, `principal_kernel_iff`, `boundary_principal_zero`, `boundary_in_old_range`, `boundary_compressed_deriv`, `sin_cos_deriv_zero`, `normalized_weight_limit` | no |
 
