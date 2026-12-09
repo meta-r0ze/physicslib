@@ -1,6 +1,8 @@
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import Mathlib.LinearAlgebra.Matrix.DotProduct
+import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.Complex.Basic
 
 /-!
