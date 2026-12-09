@@ -40,6 +40,7 @@ update multiplies three directional factors and an on-site coin.
 | Covariant seed families | `SpinRootFamily.full_family`, `full_clock_covariance` | Three seeds; rates free |
 | Unitary root walk | `AlignedRootWalk.order_complete`, `walk_unitary`, `walk_preserves_generation` | Supplied links, rates, coin, order |
 | Root orbits | `same_orbit_iff`, `root_kind_counts` | Three orbits, sizes 6/6/12 |
+| Charged-fermion line | `RootFermion.vector_fixed`, `scalar_fixed`, `root_wall_block`, `root_is_line`, `root_ward`, `fixed_no_doubler`, `charged_energy_uniform` | The aligned-root line at the fixed rates in closed form; its wall block is the Dirac Hamiltonian at the root readings; exact Ward identity; no doublers on the whole zone (Reisz's lower bound); the light energy is within `etaBound → 0` of `√(p² + μ²)` |
 | Clock axis | `ClockAxis.clock_is_coordinate_zero`, `roots_match` | `clockReading = chart 0 / 2`; the 24 roots map bijectively to `D4Gauge.roots`, forward/back/silent to `vec 0 = 1/-1/0` |
 | Root tick | `RootTick.root_tick_exp` | the ordered aligned-root tick is `exp(-iτH)` up to `Cτ²` for `0 ≤ τ ≤ 1`; `C` does not depend on `k` |
 | 4D Euclidean kernel | `RootPropagator.kernel_limit`, `euclidean_limit`, `kernel_periodic`, `rootTick_unitary`, `kernel_isUnit` | `(e^{−iτz} − U)/τ → −i(z − H)` up to `Cτ`, uniform in `k`; at `z = −ik₀` the limit is `−k₀ + iH`; period `2π/τ` in real `z`; invertible at every `k₀ ≠ 0` |
