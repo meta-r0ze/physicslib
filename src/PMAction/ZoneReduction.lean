@@ -112,7 +112,7 @@ theorem zone_reduce (x : Fin 4 → ℝ) :
       rw [abs_mul, abs_two]
       have := hnb i
       have h1 : 2 * (|x i| / (2 * π) + 1 / 2) = |x i| / π + 1 := by
-        first | (field_simp; ring) | field_simp
+        field_simp
       linarith
     · beta_reduce
       refine ⟨fun i => ?_, ?_⟩
@@ -150,7 +150,7 @@ theorem zone_reduce (x : Fin 4 → ℝ) :
       rw [abs_mul, abs_two] at h3
       have := hnb i
       have h1 : 2 * (|x i| / (2 * π) + 1 / 2) = |x i| / π + 1 := by
-        first | (field_simp; ring) | field_simp
+        field_simp
       linarith
     · have e : ∀ i, x i - π * ((2 * n i + s i : ℤ) : ℝ) = y i - π * s i := fun i => by
         simp only [hy]; push_cast; ring
@@ -182,7 +182,6 @@ theorem symbol_reduce {a : ℝ} (ha : 0 < a) (w : Fin 4 → ℝ) :
     rw [← this]
     congr 1
     funext i
-    push_cast
     ring
 
 /-- **The D₄ propagator meets the lattice power-counting conditions** (Reisz, Commun. Math. Phys.

@@ -799,5 +799,6 @@ theorem cubic_restriction (m0 : ℝ) (k : Fin 3 → ℝ) :
   refine Finset.sum_congr rfl fun j _ => ?_
   beta_reduce
   rw [vector_cubic, Real.sin_neg, RCLike.real_smul_eq_coe_smul (K := ℂ)]
+  rfl
 
 end PMKAutomaton.WilsonRoots
