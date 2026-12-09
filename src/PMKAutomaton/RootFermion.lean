@@ -45,7 +45,7 @@ theorem scalar_root (a k : Fin 3 → ℝ) :
     scalar a k = 2 * (a 0 + a 1) * ∑ j, Real.cos (k j) +
       4 * a 2 * (Real.cos (k 0) * Real.cos (k 1) + Real.cos (k 0) * Real.cos (k 2) +
         Real.cos (k 1) * Real.cos (k 2)) := by
-  norm_num [scalar, rootData, datumPhase, Fin.sum_univ_three, Real.cos_add, Real.cos_sub,
+  norm_num [WilsonRoots.scalar, rootData, datumPhase, Fin.sum_univ_three, Real.cos_add, Real.cos_sub,
     Real.sin_neg, Real.cos_neg]
   ring
 
@@ -186,17 +186,14 @@ theorem fixed_no_doubler (k : Fin 3 → ℝ) (hk : ∀ j, |k j| ≤ Real.pi) :
     have hc1 : ∀ l, Real.cos (k l) ≤ 1 := fun l => Real.cos_le_one _
     have hcm : ∀ l, -1 ≤ Real.cos (k l) := fun l => Real.neg_one_le_cos _
     have hprod : ∀ l m, Real.cos (k l) * Real.cos (k m) ≤ 1 := fun l m => by
-      have h1 := abs_le.mpr ⟨hcm l, hc1 l⟩
-      have h2 := abs_le.mpr ⟨hcm m, hc1 m⟩
-      have : |Real.cos (k l) * Real.cos (k m)| ≤ 1 := by
-        rw [abs_mul]; exact mul_le_one₀ h1 (abs_nonneg _) h2
-      linarith [le_abs_self (Real.cos (k l) * Real.cos (k m))]
+      nlinarith [mul_nonneg (sub_nonneg.2 (hc1 l)) (by linarith [hcm m] : (0 : ℝ) ≤ 1 + Real.cos (k m)),
+        mul_nonneg (by linarith [hcm l] : (0 : ℝ) ≤ 1 + Real.cos (k l)) (sub_nonneg.2 (hc1 m))]
     have hsum : ∑ l, Real.cos (k l) ≤ 2 := by
-      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ j)]
+      have e := Finset.add_sum_erase Finset.univ (fun l => Real.cos (k l)) (Finset.mem_univ j)
       have h := Finset.sum_le_sum (s := Finset.univ.erase j) fun l _ => hc1 l
-      rw [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ j), Finset.card_univ,
-        Fintype.card_fin] at h
-      norm_num at h
+      have hc : (∑ l ∈ Finset.univ.erase j, (1 : ℝ)) = 2 := by
+        rw [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ j)]
+        simp
       linarith
     have hdet : 1 / 3 ≤ W FixedWalk.fixedRates - scalar FixedWalk.fixedRates k := by
       rw [hW, scalar_fixed]
