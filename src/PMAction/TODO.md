@@ -120,8 +120,8 @@ What the existing modules establish about time:
 
 Findings:
 
-- (a) The photon's time axis is coordinate `0` by construction in `D4Dispersion.contSymbol` / `poleCosh`. The walk's clock direction is `ClockRing.clockReading` from `ClockPlane.cu`, used by `AlignedRootWalk.order` and `ClockAlignment.clockAxisRoots`. Whether these are the same axis is **open**; no theorem identifies them.
-- (b) The fermion tick is the independent split parameter `τ` in `SplitGenerator.momentumUpdate`; the physical record tick is `ClockScale.recordTick` by `mass_reading_iff`. The D₄ spacing enters separately as `k = a p` in `SpatialContinuum` and as `a E` in `D4Dispersion`. No theorem states `τ = a`; **open**.
+- (a) Closed by `ClockAxis.clock_is_coordinate_zero` and `ClockAxis.roots_match`: `clockReading r = chart r 0 / 2`, and `chart r i / 2` maps the 24 walk roots bijectively to `D4Gauge.roots`; forward, backward and silent roots go to `vec 0 = 1`, `-1`, `0`. The photon's coordinate `0` is the walk's clock axis.
+- (b) The chart scale is exactly `1`: one forward root is one lattice step along D₄ coordinate `0`, so the walk tick is `τ = a` in the 3+1 split. The physical record tick remains `ClockScale.recordTick = 1/43`; no theorem ties that duration to `a`, so that calibration stays **open**.
 - (c) For the cubic split, yes: `WilsonSplit.momentumUpdate_deriv`, `TickSplit.tick_second_order` (uniform explicit `C(τ) τ²`), and `VacuumIteration.fixed_time_convergence` for fixed-time powers. For the aligned-root walk or `WilsonRoots.hamiltonian`, no such finite-tick theorem exists; **open**.
 - (d) No theorem writes the photon propagator as a 3+1 Hamiltonian with the same tick, and none writes the fermion line as a 4D Euclidean propagator. `D4Dispersion` gives only the pole/energy; `FinitePolarization` is 4D Euclidean. Both identifications are **open**.
 
