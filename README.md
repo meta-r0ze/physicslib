@@ -10,7 +10,7 @@ The result is an information-theoretic dual to the Standard Model. This does not
 
 ## Lean src/ overview
 
-The Lean proofs are as follows, each building on what comes before it.
+The Lean proofs are as follows, each building on what comes before it. When something in or on the substrate matches something from Physics, the standard name is used for readability. 
 
 ### Lean proofs for Persistence Mechanics
  * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection
