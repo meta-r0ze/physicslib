@@ -243,7 +243,7 @@ def bounds : Key → Rat × Rat
   | .bRes => (15.3260359807, 15.3260359808)
   | .neutronSpectralFraction => (0.45, 1)
   | .neutronLifetimeE8 => (2.9e23, 8.0e23)
-  | .muonLifetimeSeconds => (2.196972e-6, 2.196982e-6)
+  | .muonLifetimeSeconds => (2.1969723e-6, 2.1969825e-6)
   | .neutronLifetimeSeconds => (3.7e2, 1.04e3)
   | .neutronLifetimePredicted => (923.37, 923.39)
   | .pionLifetimePredicted => (2.61592e-8, 2.61602e-8)
@@ -550,7 +550,7 @@ structure DecayInfo where
 /-- These describe the existing source formulas; they do not apply new corrections. -/
 def Key.decayInfo : Key → Option DecayInfo
   | .muonLifetimeSeconds => some ⟨"total lifetime", "mu -> e nu nubar",
-      "contact width, massive electron phase factor, radiative factor to two loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied), W propagator (E8 M_W)",
+      "contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, X3 = -15.3), orders 4-6 bounded, W propagator (E8 M_W)",
       "E8 G_F and the canonical muon row (PMElementaryParticlesDecay.MuonDecay)"⟩
   | .neutronLifetimeE8 | .neutronLifetimeSeconds => some ⟨"total beta-channel lifetime", "n -> p e nubar",
       "finite-cube spectral template; no Coulomb or radiative dressing", "unmargined finite channel; comparison stage"⟩
@@ -607,7 +607,7 @@ def Key.caveat : Key → String
   | .kaonPionRatio => "G_F, m_mu^2 and the dressing cancel; |V_us|^2/|V_ud|^2 and the supplied radiative difference (1 + delta_K)/(1 + delta_pi) = 0.9932 (arXiv:1509.02220); the residual is f_K/f_pi = 70/59 against FLAG 1.1934; compare like partial widths"
   | .pionLifetimePredicted => "one charged-current normalization (PMHadronsDecay.ChargedCurrentRate): E8 G_F, f_pi = v/1890, dressed |V_ud| and the supplied full radiative correction delta_pi = 0.0176 (arXiv:1509.02220); replaces the fitted 32/33 factor; the residual is f_pi (the measurement implies 130.58(13) MeV against E8 130.275); comparison uses tau_pi/BR(mu nu [gamma])"
   | .kaonMuLifetimeSeconds => "E8 G_F, f_K = v/1593 and dressed |V_us|; supplied full radiative correction delta_K = 0.0107 (arXiv:1509.02220); shares comparison inputs with the scored kaon/pion width ratio"
-  | .muonLifetimeSeconds => "Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.4 ppm; W factor within w_application; hadronic two-loop and three-loop terms open (DecayPremises, Decay TODO)"
+  | .muonLifetimeSeconds => "Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor through three loops; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.4 ppm; X3 = -15.3; orders 4-6 bounded by the true-value theorem; W factor within w_application; hadronic two-loop open (DecayPremises, Decay TODO)"
   | .neutronLifetimeSeconds => "unmargined finite channel; unit conversion using measured m_e and hbar c; broad interval (see neutron_lifetime_predicted_s)"
   | .neutronLifetimePredicted => "continuum route: the emitted electron is not confined, so its modes are the continuum limit of the lattice; phase space as for the muon, Fermi factor to first order (full factor 922.9 s); remaining gap: g_A (5/4 vs 1.2754) and the low-energy radiative correction"
   | .neutronLifetimeUnified => "3x3x3 spectral template (comparison): the continuum route without Coulomb to 0.6%; see neutron_lifetime_predicted_s"

@@ -12,16 +12,14 @@ The bridge is done ([OVERVIEW](OVERVIEW.md#substrate-to-continuum-bridge)). Open
    (`MuonDecay.radiativeFactor`). Open, each below the enclosure width:
    - the hadronic two-loop term, `−0.042 (α/π)²` (about `−0.23 ppm`): needs the E8 hadron spectral
      function (PMHadrons);
-   - the three-loop term `(α/π)³ X₃`, `X₃ = −15.3 ± 2.3` at the physical mass ratio (about `−0.20 ppm`;
-     Fael-Schönwald-Steinhauser, arXiv:2011.13654, PRD 104 (2021) 016003; the 2025 update "Muon
-     Lifetime and Fermi Constant"). Four loops are
-     about `(α/π)⁴ × O(100) ≈ 3e-9`, negligible. The substrate's inclusive rate is one forward
-     amplitude (`InclusiveRate.optical`), all orders at once; the loop expansion is its series in `α`;
    - our `Δq⁽²⁾ = +36.59 ppm` against MuLan's `+36.3 − 0.4`: reconcile the `0.3-0.5 ppm` (which `α`
      multiplies `H2`; the hadronic and tau-loop terms);
    - then read the midpoint residual as a test of the E8 `G_F` (the lifetime goes as `G_F⁻²`). Now
-     `2.196977 us`, `−1.5` sigma against MuLan; the three items above move it by about `+2e-12 s`
-     (to about `−0.7` sigma).
+     `2.1969774 us`, `−1.3` sigma against MuLan; the two open items above move it by about
+     `+1e-12 s` (to about `−0.8` sigma).
+
+   The substrate's inclusive rate is one forward amplitude (`InclusiveRate.optical`), all orders at
+   once; the loop expansion is its series in `α` (through three loops, orders four to six bounded).
 2. **Strong dressing** (`tauHadronic`): `h` at the tau mass, a PMHadrons item.
 3. **Optional Lean proofs** of the cited mathematics: Reisz's theorem, F1, the two-loop values, the W
    moments and longitudinal terms (W2, W3), the massive-daughter one-loop shift.
