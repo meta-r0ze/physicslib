@@ -146,7 +146,7 @@ theorem phaseSpace_uniform {ι : Type*} [Fintype ι] {F : (ι → ℝ) → ℝ} 
           (2 * Real.pi) ^ Fintype.card ι)
       atTop (𝓝 ((∫ x in s, F x) / (2 * Real.pi) ^ Fintype.card ι)) := by
   have hT := phaseSpace_tendsto hF hs₁ hs₂ hs₃
-  have hC := tendsto_card_div_pow_atTop_volume hs₁ hs₂ hs₃
+  have hC := tendsto_card_div_pow_atTop_volume s hs₁ hs₂ hs₃
   have hD := (hε.mul hC).div_const ((2 * Real.pi) ^ Fintype.card ι)
   rw [zero_mul, zero_div] at hD
   have hc : 0 < (2 * Real.pi) ^ Fintype.card ι := by positivity
