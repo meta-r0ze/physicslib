@@ -21,10 +21,10 @@ tests of other results.
 - **Charge load.** One switch (`HadronForm.charged_switches`), two coefficients: baryon
   `alpha (D + 1/D)`, meson `alpha (sigma - chi)/chi`. Derive the coefficient.
 - **The rests.** In place: `HadronForm.template` (hold + covering) and every proposed ledger as
-  template + rest (`*_template`). Derive the rests, one composite at a time, as part of each binding's overhead (one cell is one minimal defect,
-  `MesonLines.cell_is_minimal_defect`): the pions (`pion0Footprint`, `pionPlusFootprint`), the kaons
-  (`kaon0Footprint`, `kaonPlusFootprint`), the nucleons (`protonFootprint`, `neutronFootprint`, and
-  the base's `-1/D`).
+  template + rest (`*_template`), with the six `HadronRest` rows in the OVERVIEW "General form"
+  table. Derive each rest term, one composite at a time, as part of its binding's overhead (one cell
+  is one minimal defect, `MesonLines.cell_is_minimal_defect`). `neutron_minus_proton` is the first
+  derived pair.
 - **K+'s `+D pi`.** With a moving part covering its line, the rule gives neither kaon a covering
   term, matching K0; K+'s proposed `+D pi` is the one left over. Decide it with the derived kaon
   residuals.

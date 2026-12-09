@@ -44,7 +44,8 @@ theorem base_eq : base = (Δ : ℝ) ^ 2 - mapWeight - 1 / (D : ℝ) := by
 
 /-- The neutron mass adds the boundary weight `σ/2` on top of its base. -/
 theorem neutron_boundary :
-    neutron = base + boundaryWeight + 3 * zTol - zMar := by
+    neutron = base + boundaryWeight + 3 * PMSubstrate.tollTerm PMSubstrate.baseline -
+      PMSubstrate.marginTerm PMSubstrate.baseline := by
   unfold neutron boundaryWeight
   rw [show (PMSubstrate.E8Values.sigma : ℝ) = (σ : ℝ) from rfl,
     show (PMSubstrate.E8Values.chi : ℝ) = (χ : ℝ) from rfl]

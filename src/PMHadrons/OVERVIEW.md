@@ -47,7 +47,7 @@ electron one line, the muon and tau composites of lines).
 
 | particle | formula terms | TOL/MAR counted? | all six pillars? |
 | --- | --- | --- | --- |
-| proton | `Δ², πD, 1/D, α(D+1/D), Z_TOL, Z_MAR` | yes | **yes** |
+| proton | `Δ², πD, 1/D, α(D+1/D), Toll, Margin` | yes | **yes** |
 | neutron | same + `σ/2` | yes | **yes** |
 | π⁰, π⁺ | `χ·α⁻¹` + residual `−σχ + 1/(ν−χ) (+ σ + D − α(σ−χ)/χ)` | yes, `χ` times via `α⁻¹` | **yes** (`pion0_cells`, `pionPlus_cells`) |
 | K⁰, K⁺ | `(σ+χ)·α⁻¹` + residual `−σ + Dσ − 2π/(ν−χ)` / `−σ + Dπ − 1/√2 − α(σ−χ)/χ` | yes, `σ+χ` times via `α⁻¹` | **yes** (`kaon0_cells`, `kaonPlus_cells`) |
@@ -62,7 +62,8 @@ cycle, derived in PMSubstrate (OVERVIEW, "Six terms"), its Capacity the saturate
 `α⁻¹` is, by definition, one substrate cell's six-pillar budget
 (`PMSubstrate.impedance`; `MesonMasses.cellBudget_pillars`): a cell "has all six components"
 because its cost is the sum of all six pillar terms. Its Toll and Margin terms are exactly the
-nucleons' `Z_TOL` and `Z_MAR` (`tollTerm_eq_zTol`, `marginTerm_eq_zMar`). So **the nucleons and
+nucleons' canonical Toll and Margin (`PMSubstrate.tollTerm baseline`,
+`PMSubstrate.marginTerm baseline`). So **the nucleons and
 the mesons all carry the six pillars including TOL/MAR**, in two forms: the nucleons as a `Δ²`
 base minus pillar costs, the mesons as `n` whole cell budgets plus a residual. The **occupancy**
 `n` is read from the parts (`HadronForm`: `χ + σℓ` for an open composite); the residuals are the
@@ -83,12 +84,18 @@ template is checkable by `decide`.
 colour record is never read (EP `ColourConfinement`). So a composite's mass is its own hold, and its
 parts enter only through structural facts. No hadron result uses a quark mass.
 
-| Switch (from `Composite`) | Term | p | n | π⁺ | π⁰ | K⁺ | K⁰ |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| hold | meson `χ + σℓ` cells (`ℓ` line-tier parts, `StrangeCarrier`); baryon `Δ²` cone (`NucleonBase`) | `Δ²` | `Δ²` | `2α⁻¹` | `2α⁻¹` | `7α⁻¹` | `7α⁻¹` |
-| charged (`electric ≠ 0`) | a charge load `-α x` | `-α(D+1/D)` | none | `-α(σ-χ)/χ` | none | `-α(σ-χ)/χ` | none |
-| closure (`HadronForm.Closes`: both time orientations covered with one sign; FC rule) | `-πD` | yes (`proton_closes`) | yes | none (`pionPlus_open`) | none (`pion0_open`) | none (`kaonPlus_open`) | none (`kaon0_open`) |
-| other residual | not derived | `-1/D`, Toll, Margin | `-1/D`, `σ/2`, Toll, Margin | `-σχ + 1/(ν-χ) + σ + D` | `-σχ + 1/(ν-χ)` | `-σ + Dπ - 1/√2` | `-σ + Dσ - 2π/(ν-χ)` |
+| composite | Closes | Charged | lineParts | `unit` | `tollLegs` | `marginShare` | `chargeLoad` | `other` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| p | yes | yes | 0 | `−1/D` | `σ` | `−1/χ` | `−(D+1/D)` | 0 |
+| n | yes | no | 0 | `−1/D` | `σ−χ` | `−1` | 0 | `σ/2` |
+| π⁺ | no | yes | 0 | 0 | 0 | 0 | `−(σ−χ)/χ` | `−σχ + 1/(ν−χ) + σ + D` |
+| π⁰ | no | no | 0 | 0 | 0 | 0 | 0 | `−σχ + 1/(ν−χ)` |
+| K⁺ | no | yes | 1 | 0 | 0 | 0 | `−(σ−χ)/χ` | `−σ + Dπ − 1/√2` |
+| K⁰ | no | no | 1 | 0 | 0 | 0 | 0 | `−σ + Dσ − 2π/(ν−χ)` |
+
+The `Rest` fields are canonical: `Rest.value = unit + tollLegs·Toll + marginShare·Margin +
+chargeLoad·α + other`, with the substrate's `tollTerm baseline` and `marginTerm baseline`
+(`HadronRest`). No separate `Z_TOL`/`Z_MAR` definitions remain.
 
 What holds across all six proposed ledgers:
 
@@ -99,11 +106,12 @@ What holds across all six proposed ledgers:
 * **the charge load** is present exactly when the composite is charged (its coefficient differs
   between baryon and meson).
 
-In Lean: `HadronForm.template` (hold plus covering) with every proposed ledger written as template
-plus a rest (`*_template`). Left over: the rests (`K⁺`'s `+Dπ`, the charge load and its coefficient,
-`-1/D`, the meson residuals), and the instance step for the hold: FC's support rule gives dimension 2 for a regulated boundary
-and 1 for configuration alone (`closed_holds_area`, `open_holds_line`), so a closed composite holds an
-area (`Δ²` over one cycle) and an open one lines (cells).
+In Lean: `HadronForm.template` (hold plus covering) with every proposed ledger written as
+`template x + (rest x).value` (`*_template`), where `HadronRest` gives the six canonical rests in the
+table. `HadronForm.neutron_minus_proton` is the first derived composite pair. Left: the instance step
+for the hold: FC's support rule gives dimension 2 for a regulated boundary and 1 for configuration
+alone (`closed_holds_area`, `open_holds_line`), so a closed composite holds an area (`Δ²` over one
+cycle) and an open one lines (cells).
 
 ## Modules
 
@@ -113,10 +121,10 @@ area (`Δ²` over one cycle) and an open one lines (cells).
 | --- | --- | --- |
 | `Nucleon` | three colour-axis protocols (`slotChannel`); `ChargeProtocols.Q` on the actual channel equals the quark charge (`Q_slotChannel`, `charge_eq_channels`); three colour axes give `B=1` (`baryon_from_three_colours`); proton `uud` `Q=+1`, neutron `udd` `Q=0`, spin `2`, isospin gap `1` | spin-1/2, one protocol per colour axis |
 | `Composite` | a composite is a list of EP catalogue objects (`Composite`); labels are sums of `Catalogue.labels` (`electric`, `baryon`, `lepton`); `ColourNeutral` (equal colour counts); `proton`, `neutron`, `pionPlus`, `pion0`, `kaonPlus`, `kaon0` with their labels and colour neutrality (`*_labels`, `*_neutral`, by `decide`). `Nucleon.toComposite`, `labels_eq_composite`; `Particle.Species.constituents` |  |
-| `HadronForm` | the template's switches read from the composite: `lineParts`, `Charged` (`charged_switches`), `Closes` (`cover`, `netCover`; `proton_closes`, `neutron_closes`, `pion0_open`, `pionPlus_open`, `kaonPlus_open`, `kaon0_open`); `template` = `hold` (closed: `Δ²` cone, open: `χ + σℓ` cells) + `covering` (closed: `-πD`); every proposed ledger = template + rest (`*_template`, `protonRest`, `neutronRest`) | the rests; why a closed hold is the cone |
+| `HadronForm` | the template's switches read from the composite: `lineParts`, `Charged` (`charged_switches`), `Closes` (`cover`, `netCover`; `proton_closes`, `neutron_closes`, `pion0_open`, `pionPlus_open`, `kaonPlus_open`, `kaon0_open`); `template` = `hold` (closed: `Δ²` cone, open: `χ + σℓ` cells) + `covering` (closed: `-πD`); every proposed ledger = template + `HadronRest` value (`*_template`), six canonical rests, and `neutron_minus_proton` | the rests; why a closed hold is the cone |
 | `EventPassages` | an event on a coloured constituent moves two records (its own and the composite that owns it; `coloured_not_alone`, `owner_is_other`, `coloured_two`), a colourless one moves one (`colourless_one`, `lepton_one`); `eventPassages_eq_passages` is PMFlavor's `ConductionRule.passages` ; `event_probability`, `coloured_event_probability` (Closure: one weight per crossing, independent crossings give `G^n`) | the top (no owner) as a test |
 | `CompositeMasses` | occupancy-cost formulas for the nucleon/meson composites (E8 values), compared with CODATA 2022 / PDG |  |
-| `MesonMasses` | `π⁺` tier ledger (`pionPlus_ledger`, `pionPlus_value`, `pionPlus_mev_value`); `α⁻¹` = six-pillar `cellBudget` (`cellBudget_pillars`; Toll/Margin = `Z_TOL`/`Z_MAR`); every meson = `n·cellBudget + residual` (`*_cells`) | cell counts `n = χ, σ+χ`; residual terms |
+| `MesonMasses` | `π⁺` tier ledger (`pionPlus_ledger`, `pionPlus_value`, `pionPlus_mev_value`); `α⁻¹` = six-pillar `cellBudget` (`cellBudget_pillars`; canonical Toll/Margin); every meson = `n·cellBudget + rest` (`*_cells`), with the rest from `HadronRest` | cell counts `n = χ, σ+χ`; rest terms |
 | `Occupancy` | minimum-room principle (`minOccupancy_le`, `not_persistent_of_card_lt`); meson ledgers as the occupancy form `occupancyMass` (`pionPlus_eq_occupancyMass`, `kaonPlus_eq_occupancyMass`); colour neutrality ⇒ ≥ `χ = 2` carriers (`two_le_length_of_colourNeutral`, `occupancy_ge_two_of_colourNeutral`); derived-or-tied (`tied_minimal_of_moved`) | the persistence predicate; the kaon's extra `σ` |
 | `StrangeCarrier` | the kaon's extra `σ` identified as the **Protocol** interaction-direction / embedding-address count: `lineFootprint_eq` (a line carrier holds `σ` addresses), `lineFootprint_compl` (`residual_card`), `occupied_add_residual` (`σ + (R_M−σ) = R_M`), `residual_eq` (`R_M−σ = 167`), the canonical PMConstants **direction register** (`CarrierDirectionRegister.directionRegister`, `directionRegister_card`, `line_register_card`), `mesonOccupancy` / `mesonOccupancy_eq_register` (`pion_occupancy = χ`, `kaon_occupancy = χ+σ`), `meson_ledgers` | — (dir register: a line carrier holds the whole `σ` direction register, as a boundary holds its orientations) |
 | `NucleonBase` | the nucleon base `Δ²` charges the causal cone as whole events: `causalCone_eq_sq` (`causal_cone_card`), `causalCone_eq = 1849`, `base_eq_causalCone`, `proton_eq_causalCone`; the residual's `πD` is the covering its `ud` pair runs, `2πχ` (`base_residual_pair_covering`, `residual_is_pair_run`; FC `LightPair`) | — (a pillar count, derived) |

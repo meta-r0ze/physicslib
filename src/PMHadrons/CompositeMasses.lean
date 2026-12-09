@@ -17,17 +17,15 @@ substrate. Masses are in `m_e` unless stated. Every numeral is the canonical
 `R_M = 172`, `N = 32`, `L_embed = 31`), so no bare literal remains. `α⁻¹` is the
 derived six-pillar cell budget (`geometricIndex`), `α = 1/α⁻¹`.
 
-Paper I's Toll and Margin are the invariants
-
-* `Z_TOL = χ(R_M − σ)/(N³ R_M σ)` (`zTol`),
-* `Z_MAR = 1/(Δ² L_embed (σ+1))` (`zMar`),
-
-and the nucleons share the pillar base `Δ² − πD − 1/D`:
+The Toll and Margin entering these ledgers are the canonical pillar terms
+`PMSubstrate.tollTerm baseline` and `PMSubstrate.marginTerm baseline`; they are the exact values
+`167/14090240` and `1/343914` (`tollTerm_val`, `marginTerm_val`). The nucleons share the pillar base
+`Δ² − πD − 1/D`:
 
 | Formula | Value | Comparison |
 | --- | --- | --- |
-| `m_p = base + σ Z_TOL − Z_MAR/χ − α(D + 1/D)` | `1836.15267344` | CODATA `1836.152673426(32)`: `proton_ratio` within `0.6σ` |
-| `m_n = base + σ/2 + (σ−χ) Z_TOL − Z_MAR` | `1838.68366203` | CODATA `1838.68366200(74)`: `neutron_ratio` within `0.1σ` |
+| `m_p = base + σ·Toll − Margin/χ − α(D + 1/D)` | `1836.15267344` | CODATA `1836.152673426(32)`: `proton_ratio` within `0.6σ` |
+| `m_n = base + σ/2 + (σ−χ)·Toll − Margin` | `1838.68366203` | CODATA `1838.68366200(74)`: `neutron_ratio` within `0.1σ` |
 | `m_π⁰ = 2α⁻¹ − χσ + 1/(ν − χ)` | `134.97701` MeV | PDG `134.9768(5)`: `pion_mass` within `0.9σ` |
 | `m_K⁰ = (σ+χ)α⁻¹ − σ + Dσ − χπ/(ν − χ)` | `497.6124` MeV | PDG `497.611(13)`: `kaon0_mass` within `0.2σ` |
 | `m_K⁺ = (σ+χ)α⁻¹ − σ + Dπ − 1/√2 − α(σ−χ)/χ` | `493.6762` MeV | PDG `493.677(16)`: `kaonPlus_mass` within `0.1σ` |
@@ -50,22 +48,30 @@ open PMSubstrate
 open PMSubstrate.E8Values
 export PMElementaryParticles.SharedUnits (me hbarc pi_b a_b g_b)
 
-/-- Paper I's Toll `Z_TOL = χ(R_M − σ)/(N³ R_M σ)`. -/
-def zTol : ℝ := (chi : ℝ) * ((RM : ℝ) - (sigma : ℝ)) /
-  ((N : ℝ) ^ 3 * (RM : ℝ) * (sigma : ℝ))
+/-- The canonical Toll pillar at the E8 baseline. -/
+theorem tollTerm_val :
+    PMSubstrate.tollTerm PMSubstrate.baseline = 167 / 14090240 := by
+  norm_num [PMSubstrate.tollTerm, PMSubstrate.baseline,
+    PMSubstrate.Parameters.nodeCapacity, PMSubstrate.Parameters.resolution]
 
-/-- Paper I's Margin `Z_MAR = 1/(Δ² L_embed (σ+1))`. -/
-def zMar : ℝ := 1 / ((Delta : ℝ) ^ 2 * (embeddingLoad : ℝ) * ((sigma : ℝ) + 1))
+/-- The canonical Margin pillar at the E8 baseline. -/
+theorem marginTerm_val :
+    PMSubstrate.marginTerm PMSubstrate.baseline = 1 / 343914 := by
+  norm_num [PMSubstrate.marginTerm, PMSubstrate.baseline,
+    PMSubstrate.Parameters.embeddingLoad, PMSubstrate.Parameters.intrinsicLoad]
 
 /-- The pillar base `Δ² − πD − 1/D` shared by the nucleons. -/
 def base : ℝ := (Delta : ℝ) ^ 2 - Real.pi * (D : ℝ) - 1 / (D : ℝ)
 
-/-- Proton: base minus the pillar costs `σ Z_TOL`, `Z_MAR/χ`, `α(D + 1/D)`. -/
-def proton : ℝ := base + (sigma : ℝ) * zTol - zMar / (chi : ℝ) -
-  PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))
+/-- Proton: base minus the pillar costs `σ·Toll`, `Margin/χ`, `α(D + 1/D)`. -/
+def proton : ℝ := base + (sigma : ℝ) * PMSubstrate.tollTerm PMSubstrate.baseline -
+  PMSubstrate.marginTerm PMSubstrate.baseline / (chi : ℝ) -
+    PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))
 
-/-- Neutron: proton's base with the `σ/2` symmetry share and `(σ−χ) Z_TOL`. -/
-def neutron : ℝ := base + (sigma : ℝ) / 2 + ((sigma : ℝ) - (chi : ℝ)) * zTol - zMar
+/-- Neutron: proton's base with the `σ/2` symmetry share and `(σ−χ)·Toll`. -/
+def neutron : ℝ := base + (sigma : ℝ) / 2 +
+  ((sigma : ℝ) - (chi : ℝ)) * PMSubstrate.tollTerm PMSubstrate.baseline -
+    PMSubstrate.marginTerm PMSubstrate.baseline
 
 def pion0 : ℝ := 2 * PMSubstrate.geometricIndex - (chi : ℝ) * (sigma : ℝ) + 1 / ((nu : ℝ) - (chi : ℝ))
 
@@ -104,20 +110,16 @@ theorem kaonPlus_pos : 0 < kaonPlus := by
 
 theorem proton_value : 1836.152673444 < proton ∧ proton < 1836.152673445 := by
   have hp := pi_b; have ha := a_b
-  unfold proton base zTol zMar
-  rw [PMSubstrate.E8Values.Delta_eq, PMSubstrate.E8Values.D_eq,
-    PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq,
-    PMSubstrate.E8Values.RM_eq, PMSubstrate.E8Values.N_eq,
-    PMSubstrate.E8Values.embeddingLoad_eq]
+  unfold proton base
+  rw [tollTerm_val, marginTerm_val, PMSubstrate.E8Values.Delta_eq, PMSubstrate.E8Values.D_eq,
+    PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
   constructor <;> nlinarith [hp.1, hp.2, ha.1, ha.2]
 
 theorem neutron_value : 1838.6836620 < neutron ∧ neutron < 1838.6836621 := by
   have hp := pi_b
-  unfold neutron base zTol zMar
-  rw [PMSubstrate.E8Values.Delta_eq, PMSubstrate.E8Values.D_eq,
-    PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq,
-    PMSubstrate.E8Values.RM_eq, PMSubstrate.E8Values.N_eq,
-    PMSubstrate.E8Values.embeddingLoad_eq]
+  unfold neutron base
+  rw [tollTerm_val, marginTerm_val, PMSubstrate.E8Values.Delta_eq, PMSubstrate.E8Values.D_eq,
+    PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
   constructor <;> nlinarith [hp.1, hp.2]
 
 theorem kaonPlus_value : (966 : ℝ) < kaonPlus ∧ kaonPlus < (967 : ℝ) := by
@@ -141,20 +143,11 @@ theorem pion0_value : (264.1 : ℝ) < pion0 ∧ pion0 < (264.2 : ℝ) := by
     PMSubstrate.E8Values.nu_eq]
   constructor <;> nlinarith [hg.1, hg.2, ha.1, ha.2]
 
-def protonWith (k j : ℕ) : ℝ := base + k * zTol - zMar / j -
-  PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))
-def neutronWith (k j : ℕ) : ℝ := base + (sigma : ℝ) / 2 + k * zTol - zMar / j
-
-lemma zTol_val : zTol = 167 / 14090240 := by
-  unfold zTol
-  rw [PMSubstrate.E8Values.RM_eq, PMSubstrate.E8Values.sigma_eq,
-    PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.N_eq]
-  norm_num
-lemma zMar_val : zMar = 1 / 343914 := by
-  unfold zMar
-  rw [PMSubstrate.E8Values.Delta_eq, PMSubstrate.E8Values.sigma_eq,
-    PMSubstrate.E8Values.embeddingLoad_eq]
-  norm_num
+def protonWith (k j : ℕ) : ℝ := base + k * PMSubstrate.tollTerm PMSubstrate.baseline -
+  PMSubstrate.marginTerm PMSubstrate.baseline / j -
+    PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))
+def neutronWith (k j : ℕ) : ℝ := base + (sigma : ℝ) / 2 +
+  k * PMSubstrate.tollTerm PMSubstrate.baseline - PMSubstrate.marginTerm PMSubstrate.baseline / j
 
 /-! ## Masses in MeV and the proton radius (`m_e`, `ħc` as unit inputs)
 

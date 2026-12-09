@@ -466,13 +466,13 @@ PMFlavor
     σ    = -0.36
 
 PMHadrons
-  proton_ratio  —  PMHadrons.CompositeMasses.base + ↑PMSubstrate.E8Values.sigma * PMHadrons.CompositeMasses.zTol - PMHadrons.CompositeMasses.zMar / ↑PMSubstrate.E8Values.chi - Values.alpha * (↑PMSubstrate.E8Values.D + 1 / ↑PMSubstrate.E8Values.D)
+  proton_ratio  —  PMHadrons.CompositeMasses.base + ↑PMSubstrate.E8Values.sigma * PMSubstrate.tollTerm PMSubstrate.baseline - PMSubstrate.marginTerm PMSubstrate.baseline / ↑PMSubstrate.E8Values.chi - Values.alpha * (↑PMSubstrate.E8Values.D + 1 / ↑PMSubstrate.E8Values.D)
     value   = [1836.152673444000000000, 1836.152673445000000000] dimensionless
     theorem = PMHadrons.CompositeMasses.proton_value
     exp  = 1836.152673426000 ± 3.200000e-8  (mohr_codata_2025)
     diff = 1.850000e-8
     σ    = +0.57
-  neutron_ratio  —  PMHadrons.CompositeMasses.base + ↑PMSubstrate.E8Values.sigma / 2 + (↑PMSubstrate.E8Values.sigma - ↑PMSubstrate.E8Values.chi) * PMHadrons.CompositeMasses.zTol - PMHadrons.CompositeMasses.zMar
+  neutron_ratio  —  PMHadrons.CompositeMasses.base + ↑PMSubstrate.E8Values.sigma / 2 + (↑PMSubstrate.E8Values.sigma - ↑PMSubstrate.E8Values.chi) * PMSubstrate.tollTerm PMSubstrate.baseline - PMSubstrate.marginTerm PMSubstrate.baseline
     value   = [1838.683662000000000000, 1838.683662100000000000] dimensionless
     theorem = PMHadrons.CompositeMasses.neutron_value
     exp  = 1838.683662000000 ± 7.400000e-7  (mohr_codata_2025)

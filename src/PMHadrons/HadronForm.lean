@@ -2,6 +2,7 @@ import PMHadrons.Composite
 import PMHadrons.StrangeCarrier
 import PMFermionConstants.MassHop
 import PMHadrons.NucleonBase
+import PMHadrons.HadronRest
 import PMFermionConstants.SupportDimension
 
 /-!
@@ -33,8 +34,8 @@ composite (`Composite`), so they are decided, not declared.
 * `template`: hold (closed: the `Δ²` cone; open: `χ + σℓ` cells) plus the covering term (closed:
   `-πD`). Every proposed ledger is the template plus a rest: `proton_template`,
   `neutron_template`, `pionPlus_template`, `pion0_template`, `kaonPlus_template`,
-  `kaon0_template`. The rests (`protonRest`, `neutronRest`, the meson residuals) are what is still
-  to derive.
+  `kaon0_template`. The six canonical rests are `HadronRest` rows (OVERVIEW, "General form");
+  `neutron_minus_proton` is the first derived pair.
 -/
 
 noncomputable section
@@ -188,55 +189,90 @@ def covering (x : Composite) : ℝ := if Closes x then -(Real.pi * (D : ℝ)) el
 in it yet. -/
 def template (x : Composite) : ℝ := hold x + covering x
 
-open PMSubstrate.E8Values in
-/-- What the proton's proposed ledger has beyond the template. -/
-def protonRest : ℝ := -(1 / (D : ℝ)) + (sigma : ℝ) * CompositeMasses.zTol -
-  CompositeMasses.zMar / (chi : ℝ) - PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))
+/-- Derived view: the proton's canonical rest. -/
+abbrev protonRest : ℝ := HadronRest.restProton.value
 
-open PMSubstrate.E8Values in
-/-- What the neutron's proposed ledger has beyond the template. -/
-def neutronRest : ℝ := -(1 / (D : ℝ)) + (sigma : ℝ) / 2 +
-  ((sigma : ℝ) - (chi : ℝ)) * CompositeMasses.zTol - CompositeMasses.zMar
+/-- Derived view: the neutron's canonical rest. -/
+abbrev neutronRest : ℝ := HadronRest.restNeutron.value
 
 theorem proton_template : CompositeMasses.proton = template proton + protonRest := by
   simp only [template, hold, covering, proton_closes, ↓reduceIte, NucleonBase.causalCone_eq_sq]
-  unfold CompositeMasses.proton CompositeMasses.base protonRest
+  unfold protonRest
+  rw [HadronRest.restProton_value]
+  unfold CompositeMasses.proton CompositeMasses.base HadronRest.inverseD HadronRest.protonChargeLoad
   push_cast
   ring
 
 theorem neutron_template : CompositeMasses.neutron = template neutron + neutronRest := by
   simp only [template, hold, covering, neutron_closes, ↓reduceIte, NucleonBase.causalCone_eq_sq]
-  unfold CompositeMasses.neutron CompositeMasses.base neutronRest
+  unfold neutronRest
+  rw [HadronRest.restNeutron_value]
+  unfold CompositeMasses.neutron CompositeMasses.base HadronRest.inverseD HadronRest.neutronSymmetry
   push_cast
   ring
 
+theorem neutron_minus_proton :
+    CompositeMasses.neutron - CompositeMasses.proton =
+        HadronRest.restNeutron.value - HadronRest.restProton.value ∧
+      HadronRest.restNeutron.value - HadronRest.restProton.value =
+        (PMSubstrate.E8Values.sigma : ℝ) / 2 -
+          (PMSubstrate.E8Values.chi : ℝ) * PMSubstrate.tollTerm PMSubstrate.baseline +
+          (1 / (PMSubstrate.E8Values.chi : ℝ) - 1) * PMSubstrate.marginTerm PMSubstrate.baseline +
+            PMConstants.Values.alpha * ((PMSubstrate.E8Values.D : ℝ) + 1 / (PMSubstrate.E8Values.D : ℝ)) := by
+  constructor
+  · unfold CompositeMasses.neutron CompositeMasses.proton
+    rw [HadronRest.restNeutron_value, HadronRest.restProton_value]
+    unfold HadronRest.inverseD HadronRest.neutronSymmetry HadronRest.protonChargeLoad
+    ring
+  · rw [HadronRest.restNeutron_value, HadronRest.restProton_value]
+    unfold HadronRest.inverseD HadronRest.neutronSymmetry HadronRest.protonChargeLoad
+    ring
+
+theorem neutron_minus_proton_bounds :
+    (2.530988555 : ℝ) < CompositeMasses.neutron - CompositeMasses.proton ∧
+      CompositeMasses.neutron - CompositeMasses.proton < 2.530988657 := by
+  have hp := CompositeMasses.proton_value
+  have hn := CompositeMasses.neutron_value
+  constructor <;> nlinarith [hp.1, hp.2, hn.1, hn.2]
+
+theorem neutron_minus_proton_mev_bounds :
+    (1.29333249 : ℝ) < (CompositeMasses.neutron - CompositeMasses.proton) * CompositeMasses.me ∧
+      (CompositeMasses.neutron - CompositeMasses.proton) * CompositeMasses.me < 1.29333255 := by
+  have h := neutron_minus_proton_bounds
+  unfold CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV
+  constructor <;> nlinarith [h.1, h.2]
+
 theorem pionPlus_template :
-    MesonMasses.pionPlus = template pionPlus + MesonMasses.pionPlusResidual := by
+    MesonMasses.pionPlus = template pionPlus + HadronRest.restPionPlus.value := by
   rw [MesonMasses.pionPlus_cells]
   simp only [template, hold, covering, pionPlus_open, ↓reduceIte, pion_cells_from_parts.1,
     MesonMasses.pionCells, PMSubstrate.E8Values.chi_eq, Nat.cast_ofNat, add_zero]
+  rfl
 
 theorem pion0_template :
-    CompositeMasses.pion0 = template pion0 + MesonMasses.pion0Residual := by
+    CompositeMasses.pion0 = template pion0 + HadronRest.restPion0.value := by
   rw [MesonMasses.pion0_cells]
   simp only [template, hold, covering, pion0_open, ↓reduceIte, pion_cells_from_parts.2,
     MesonMasses.pionCells, PMSubstrate.E8Values.chi_eq, Nat.cast_ofNat, add_zero]
+  rfl
 
 theorem kaonPlus_template :
-    CompositeMasses.kaonPlus = template kaonPlus + MesonMasses.kaonPlusResidual := by
+    CompositeMasses.kaonPlus = template kaonPlus + HadronRest.restKaonPlus.value := by
   rw [MesonMasses.kaonPlus_cells]
   simp only [template, hold, covering, kaonPlus_open, ↓reduceIte, kaon_cells_from_parts.1,
     MesonMasses.kaonCells, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
     Nat.cast_ofNat, add_zero]
-  all_goals ring
+  norm_num
+  rfl
 
 theorem kaon0_template :
-    CompositeMasses.kaon0 = template kaon0 + MesonMasses.kaon0Residual := by
+    CompositeMasses.kaon0 = template kaon0 + HadronRest.restKaon0.value := by
   rw [MesonMasses.kaon0_cells]
   simp only [template, hold, covering, kaon0_open, ↓reduceIte, kaon_cells_from_parts.2,
     MesonMasses.kaonCells, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
     Nat.cast_ofNat, add_zero]
-  all_goals ring
+  norm_num
+  rfl
 
 /-! ## Why a closed composite holds an area and an open one lines
 

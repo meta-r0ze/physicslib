@@ -80,8 +80,8 @@ theorem base_eq_causalCone :
 theorem proton_eq_causalCone :
     PMHadrons.CompositeMasses.proton =
       (causalCone : ℝ) - Real.pi * (D : ℝ) - 1 / (D : ℝ) +
-        (sigma : ℝ) * PMHadrons.CompositeMasses.zTol -
-          PMHadrons.CompositeMasses.zMar / (chi : ℝ) -
+        (sigma : ℝ) * PMSubstrate.tollTerm PMSubstrate.baseline -
+          PMSubstrate.marginTerm PMSubstrate.baseline / (chi : ℝ) -
             PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ)) := by
   unfold PMHadrons.CompositeMasses.proton
   rw [base_eq_causalCone]
@@ -102,7 +102,7 @@ theorem base_eq_cost : PMHadrons.CompositeMasses.base = cost baseFootprint := by
 def protonFootprint : Footprint :=
   baseFootprint.add
     { toll := sigma
-      residual := -PMHadrons.CompositeMasses.zMar / (chi : ℝ) -
+      residual := -PMSubstrate.marginTerm PMSubstrate.baseline / (chi : ℝ) -
         PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ)) }
 
 /-- Add the neutron Toll, Margin, and boundary entries to the shared base. -/
@@ -114,12 +114,12 @@ def neutronFootprint : Footprint :=
 
 theorem proton_eq_cost : PMHadrons.CompositeMasses.proton = cost protonFootprint := by
   rw [PMHadrons.CompositeMasses.proton, protonFootprint, cost_add, ← base_eq_cost]
-  simp [cost, PMHadrons.MesonMasses.tollTerm_eq_zTol, PMHadrons.MesonMasses.marginTerm_eq_zMar]
+  simp [cost]
   ring
 
 theorem neutron_eq_cost : PMHadrons.CompositeMasses.neutron = cost neutronFootprint := by
   rw [PMHadrons.CompositeMasses.neutron, neutronFootprint, cost_add, ← base_eq_cost]
-  simp [cost, PMHadrons.MesonMasses.tollTerm_eq_zTol, PMHadrons.MesonMasses.marginTerm_eq_zMar]
+  simp [cost]
   ring
 
 end PMHadrons.NucleonBase

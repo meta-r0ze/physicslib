@@ -1,0 +1,159 @@
+import PMHadrons.CompositeMasses
+
+/-!
+# The six composite rests in one pillar structure
+
+Every proposed composite ledger is `template x + (rest x).value` (`HadronForm`). The template holds
+the closed/open room and the covering switch; the rest records the remaining named pillar charges:
+
+`Rest.value r = r.unit + r.tollLegs·Toll + r.marginShare·Margin + r.chargeLoad·α + r.other`,
+
+with `Toll = PMSubstrate.tollTerm baseline` and `Margin = PMSubstrate.marginTerm baseline`.
+`other` collects the closed-form terms that are not one of those four named charges.
+-/
+
+noncomputable section
+namespace PMHadrons.HadronRest
+open PMSubstrate.E8Values
+
+/-- The rest of one composite, in canonical pillar currency. -/
+structure Rest where
+  unit : ℝ
+  tollLegs : ℝ
+  marginShare : ℝ
+  chargeLoad : ℝ
+  other : ℝ
+
+/-- Price a rest with the canonical Toll, Margin and α. -/
+def Rest.value (r : Rest) : ℝ :=
+  r.unit + r.tollLegs * PMSubstrate.tollTerm PMSubstrate.baseline +
+    r.marginShare * PMSubstrate.marginTerm PMSubstrate.baseline +
+      r.chargeLoad * PMConstants.Values.alpha + r.other
+
+/-- `−1/D`: the unit kept out of the closed cone. -/
+def inverseD : ℝ := -(1 / (D : ℝ))
+
+/-- Proton charge load coefficient `−(D + 1/D)` multiplying `α`. -/
+def protonChargeLoad : ℝ := -((D : ℝ) + 1 / (D : ℝ))
+
+/-- Neutron's `σ/2` symmetry share. -/
+def neutronSymmetry : ℝ := (sigma : ℝ) / 2
+
+/-- Pion topological product `−χσ`. -/
+def pionTopologicalRest : ℝ := -((chi : ℝ) * (sigma : ℝ))
+
+/-- Chiral leak `1/(ν−χ)`. -/
+def chiralLeak : ℝ := 1 / ((nu : ℝ) - (chi : ℝ))
+
+/-- Pion's `σ` symmetry share. -/
+def pionSymmetryShare : ℝ := (sigma : ℝ)
+
+/-- Pion's `D` spacetime anchor. -/
+def pionAnchorShare : ℝ := (D : ℝ)
+
+/-- Kaon's `−σ` term. -/
+def kaonSigmaShare : ℝ := -(sigma : ℝ)
+
+/-- Kaon's `Dσ` term. -/
+def kaonDSigmaShare : ℝ := (D : ℝ) * (sigma : ℝ)
+
+/-- Kaon's double chiral leak `−2π/(ν−χ)`. -/
+def kaonDoubleLeak : ℝ := -2 * Real.pi / ((nu : ℝ) - (chi : ℝ))
+
+/-- Charged kaon's `Dπ` term. -/
+def kaonDPiShare : ℝ := (D : ℝ) * Real.pi
+
+/-- Charged kaon's octet term `−1/√2`. -/
+def kaonOctetShare : ℝ := -1 / Real.sqrt 2
+
+/-- Charge-load coefficient `−(σ−χ)/χ` multiplying `α`. -/
+def chargeLoadCoeff : ℝ := -(((sigma : ℝ) - (chi : ℝ)) / (chi : ℝ))
+
+/-- Proton rest. -/
+def restProton : Rest :=
+  { unit := inverseD
+    tollLegs := (sigma : ℝ)
+    marginShare := -(1 / (chi : ℝ))
+    chargeLoad := protonChargeLoad
+    other := 0 }
+
+/-- Neutron rest. -/
+def restNeutron : Rest :=
+  { unit := inverseD
+    tollLegs := (sigma : ℝ) - (chi : ℝ)
+    marginShare := -1
+    chargeLoad := 0
+    other := neutronSymmetry }
+
+/-- Neutral-pion rest. -/
+def restPion0 : Rest :=
+  { unit := 0
+    tollLegs := 0
+    marginShare := 0
+    chargeLoad := 0
+    other := pionTopologicalRest + chiralLeak }
+
+/-- Charged-pion rest. -/
+def restPionPlus : Rest :=
+  { unit := 0
+    tollLegs := 0
+    marginShare := 0
+    chargeLoad := chargeLoadCoeff
+    other := pionTopologicalRest + chiralLeak + pionSymmetryShare + pionAnchorShare }
+
+/-- Neutral-kaon rest. -/
+def restKaon0 : Rest :=
+  { unit := 0
+    tollLegs := 0
+    marginShare := 0
+    chargeLoad := 0
+    other := kaonSigmaShare + kaonDSigmaShare + kaonDoubleLeak }
+
+/-- Charged-kaon rest. -/
+def restKaonPlus : Rest :=
+  { unit := 0
+    tollLegs := 0
+    marginShare := 0
+    chargeLoad := chargeLoadCoeff
+    other := kaonSigmaShare + kaonDPiShare + kaonOctetShare }
+
+
+theorem restProton_value :
+    restProton.value = inverseD + (sigma : ℝ) * PMSubstrate.tollTerm PMSubstrate.baseline -
+      (1 / (chi : ℝ)) * PMSubstrate.marginTerm PMSubstrate.baseline +
+        protonChargeLoad * PMConstants.Values.alpha := by
+  simp [restProton, Rest.value]
+  ring
+
+
+theorem restNeutron_value :
+    restNeutron.value = inverseD +
+      ((sigma : ℝ) - (chi : ℝ)) * PMSubstrate.tollTerm PMSubstrate.baseline -
+        PMSubstrate.marginTerm PMSubstrate.baseline + neutronSymmetry := by
+  simp [restNeutron, Rest.value]
+  ring
+
+
+theorem restPion0_value :
+    restPion0.value = pionTopologicalRest + chiralLeak := by
+  simp [restPion0, Rest.value]
+
+theorem restPionPlus_value :
+    restPionPlus.value = pionTopologicalRest + chiralLeak + pionSymmetryShare +
+      pionAnchorShare + chargeLoadCoeff * PMConstants.Values.alpha := by
+  simp [restPionPlus, Rest.value]
+  ring
+
+
+theorem restKaon0_value :
+    restKaon0.value = kaonSigmaShare + kaonDSigmaShare + kaonDoubleLeak := by
+  simp [restKaon0, Rest.value]
+
+theorem restKaonPlus_value :
+    restKaonPlus.value = kaonSigmaShare + kaonDPiShare + kaonOctetShare +
+      chargeLoadCoeff * PMConstants.Values.alpha := by
+  simp [restKaonPlus, Rest.value]
+  ring
+
+
+end PMHadrons.HadronRest

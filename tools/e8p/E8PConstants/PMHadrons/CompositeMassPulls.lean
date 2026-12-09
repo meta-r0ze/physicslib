@@ -84,7 +84,11 @@ theorem proton_counts (k j : ℕ) (hj : 0 < j) :
     |(protonWith k j - 1836.152673426) / 0.000000032| < 1 ↔ k = 5 ∧ j = 2 := by
   have hv := proton_value
   have hjR : (0 : ℝ) < j := by exact_mod_cast hj
-  have e : protonWith k j = proton + (k * zTol - zMar / j - (5 * zTol - zMar / 2)) := by
+  have e : protonWith k j = proton +
+      (k * PMSubstrate.tollTerm PMSubstrate.baseline -
+        PMSubstrate.marginTerm PMSubstrate.baseline / j -
+        (5 * PMSubstrate.tollTerm PMSubstrate.baseline -
+          PMSubstrate.marginTerm PMSubstrate.baseline / 2)) := by
     unfold protonWith proton
     rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
     ring
@@ -92,7 +96,8 @@ theorem proton_counts (k j : ℕ) (hj : 0 < j) :
   · intro h
     rw [abs_lt, lt_div_iff₀ (by norm_num), div_lt_iff₀ (by norm_num), e] at h
     obtain ⟨h1, h2⟩ := h
-    rw [zTol_val, zMar_val] at h1 h2
+    rw [PMHadrons.CompositeMasses.tollTerm_val,
+      PMHadrons.CompositeMasses.marginTerm_val] at h1 h2
     have hr0 : 0 < 1 / (343914 : ℝ) / j := by positivity
     have hr1 : 1 / (343914 : ℝ) / j ≤ 1 / 343914 := div_le_self (by norm_num) (by exact_mod_cast hj)
     have k1 : (4 : ℝ) < k := by nlinarith
@@ -128,7 +133,11 @@ theorem neutron_counts (k j : ℕ) (hj : 0 < j) :
     |(neutronWith k j - 1838.68366200) / 0.00000074| < 1 ↔ k = 3 ∧ j = 1 := by
   have hv := neutron_value
   have hjR : (0 : ℝ) < j := by exact_mod_cast hj
-  have e : neutronWith k j = neutron + (k * zTol - zMar / j - (3 * zTol - zMar)) := by
+  have e : neutronWith k j = neutron +
+      (k * PMSubstrate.tollTerm PMSubstrate.baseline -
+        PMSubstrate.marginTerm PMSubstrate.baseline / j -
+        (3 * PMSubstrate.tollTerm PMSubstrate.baseline -
+          PMSubstrate.marginTerm PMSubstrate.baseline)) := by
     unfold neutronWith neutron
     rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
     ring
@@ -136,7 +145,8 @@ theorem neutron_counts (k j : ℕ) (hj : 0 < j) :
   · intro h
     rw [abs_lt, lt_div_iff₀ (by norm_num), div_lt_iff₀ (by norm_num), e] at h
     obtain ⟨h1, h2⟩ := h
-    rw [zTol_val, zMar_val] at h1 h2
+    rw [PMHadrons.CompositeMasses.tollTerm_val,
+      PMHadrons.CompositeMasses.marginTerm_val] at h1 h2
     have hr0 : 0 < 1 / (343914 : ℝ) / j := by positivity
     have hr1 : 1 / (343914 : ℝ) / j ≤ 1 / 343914 := div_le_self (by norm_num) (by exact_mod_cast hj)
     have k1 : (2 : ℝ) < k := by nlinarith
