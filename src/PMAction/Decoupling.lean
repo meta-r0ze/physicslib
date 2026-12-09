@@ -100,8 +100,8 @@ theorem heavy_frozen {m μ₁ μ₂ : ℝ} (hm : 0 < m) (h0 : 0 ≤ μ₁) (h12 
     intervalIntegral.integral_nonneg h12 fun r hr => by
       have : 0 ≤ r := h0.trans hr.1
       positivity
-  have hmono := intervalIntegral.integral_mono_on h12 (hc.intervalIntegrable μ₁ μ₂)
-    (hg.intervalIntegrable μ₁ μ₂) fun r hr => by
+  have hmono := intervalIntegral.integral_mono_on h12 (hc.intervalIntegrable (μ := volume) μ₁ μ₂)
+    (hg.intervalIntegrable (μ := volume) μ₁ μ₂) fun r hr => by
       have hr0 : 0 ≤ r := h0.trans hr.1
       have hm2 : (0 : ℝ) < (m ^ 2) ^ 2 := by positivity
       calc 2 * π ^ 2 * r ^ 3 / (r ^ 2 + m ^ 2) ^ 2 ≤ 2 * π ^ 2 * r ^ 3 / (m ^ 2) ^ 2 :=

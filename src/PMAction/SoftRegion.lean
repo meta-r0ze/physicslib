@@ -58,7 +58,7 @@ lemma zero_mem_box (M : ℕ) : (0 : Fin 3 → ℤ) ∈ box M := by
   constructor <;> omega
 
 /-- **The shell's modes have length at least `M + 1`.** -/
-lemma nrm_ge {M : ℕ} {c : Fin 3 → ℤ} (h1 : c ∈ box (M + 1)) (h2 : c ∉ box M) :
+lemma nrm_ge {M : ℕ} {c : Fin 3 → ℤ} (h2 : c ∉ box M) :
     (M : ℝ) + 1 ≤ nrm c := by
   simp only [box, Fintype.mem_piFinset, Finset.mem_Icc, not_forall] at h2
   obtain ⟨j, hj⟩ := h2
@@ -103,9 +103,8 @@ theorem inv_sum_le (M : ℕ) : ∑ c ∈ box M, g0 c ≤ 13 * (M : ℝ) * (M + 1
       intro c hc
       rw [Finset.mem_sdiff] at hc
       have hne : c ≠ 0 := fun h => hc.2 (h ▸ zero_mem_box M)
-      have hn := nrm_ge hc.1 hc.2
-      unfold g0
-      rw [if_neg hne]
+      have hn := nrm_ge hc.2
+      rw [show g0 c = 1 / nrm c by simp [g0, hne]]
       exact one_div_le_one_div_of_le hM hn
     have hcard : (((box (M + 1) \ box M).card : ℕ) : ℝ) =
         (2 * (M : ℝ) + 3) ^ 3 - (2 * M + 1) ^ 3 := by
@@ -139,7 +138,7 @@ theorem soft_share_le {n : ℕ} (hn : 0 < n) (M : ℕ) {C : ℝ} (hC : 0 ≤ C)
     by_cases h : c = 0
     · subst h
       simp [hg0, g0]
-    · rw [show g0 c = 1 / nrm c from if_neg h, mul_one_div]
+    · rw [show g0 c = 1 / nrm c by simp [g0, h], mul_one_div]
       exact hg c h
   have h3 : |∑ c ∈ box M, g c| ≤ C * n * (13 * (M : ℝ) * (M + 1)) := by
     calc |∑ c ∈ box M, g c| ≤ ∑ c ∈ box M, |g c| := Finset.abs_sum_le_sum_abs _ _
@@ -185,7 +184,7 @@ theorem kin_lower {a : ℝ} (ha : 0 < a) (p : Fin 3 → ℝ) (hp : ∀ j, |a * p
 /-- **The combined soft integrand is at most `C/|k|`.** With eikonal current `|J| ≤ c/ω`, photon
 energy `ω ≥ 2q/π` (`q = |k|`) and a recoil difference `|ΔB| ≤ K q`. -/
 theorem eikonal_recoil {J ω dB c K q : ℝ} (hq : 0 < q) (hω : 2 * q / Real.pi ≤ ω)
-    (hJ : |J| ≤ c / ω) (hdB : |dB| ≤ K * q) (hc : 0 ≤ c) (hK : 0 ≤ K) :
+    (hJ : |J| ≤ c / ω) (hdB : |dB| ≤ K * q) (hc : 0 ≤ c) :
     |J ^ 2 * dB| ≤ c ^ 2 * Real.pi ^ 2 * K / (4 * q) := by
   have hq' : 0 < 2 * q / Real.pi := by positivity
   have hω0 : 0 < ω := hq'.trans_le hω

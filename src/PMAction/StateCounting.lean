@@ -162,7 +162,7 @@ theorem phaseSpace_uniform {ι : Type*} [Fintype ι] {F : (ι → ℝ) → ℝ} 
         Set (ι → ℝ))).Finite := by
       rw [← Submodule.coe_pointwise_smul, ZSpan.smul _ (inv_ne_zero hn0)]
       exact ZSpan.setFinite_inter _ hs₁
-    haveI := hfin.fintype
+    have := hfin.fintype
     rw [tsum_fintype, tsum_fintype, Real.norm_eq_abs]
     have hpos : 0 < (n : ℝ) ^ Fintype.card ι := by positivity
     have hsum : |∑ x : ↑(s ∩ (n : ℝ)⁻¹ • (Submodule.span ℤ (Set.range (Pi.basisFun ℝ ι)) :
