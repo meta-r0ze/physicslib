@@ -160,6 +160,100 @@ lemma sq4_add_norm (x y : Mom) : sq4 (fun i => x i + y i) = ‖x + y‖ ^ 2 := b
   rw [← sq4_norm (x + y)]
   congr 1
 
+/-! ## Arithmetic for the zone integral -/
+
+lemma err_algebra {a L D R : ℝ} (hL : 0 ≤ L) (hD : 0 < D) :
+    (16 * a ^ 2 * L ^ 2 + 64 * a ^ 2 * R ^ 2) / (L + D) ^ 4 ≤
+      (8 + 32 * R ^ 2 / D ^ 2) * (2 * a ^ 2 / (L + D) ^ 2) := by
+  have hBp : 0 < L + D := by linarith
+  have hLB : L ≤ L + D := by linarith
+  have hDB : D ≤ L + D := by linarith
+  have h1 : L ^ 2 / (L + D) ^ 4 ≤ 1 / (L + D) ^ 2 := by
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hL hLB 2) (sq_nonneg (L + D))]
+  have h2 : 1 / (L + D) ^ 4 ≤ 1 / D ^ 2 * (1 / (L + D) ^ 2) := by
+    rw [one_div_mul_one_div]
+    apply one_div_le_one_div_of_le (by positivity)
+    have := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hD.le hDB 2) (sq_nonneg (L + D))
+    nlinarith [this]
+  calc (16 * a ^ 2 * L ^ 2 + 64 * a ^ 2 * R ^ 2) / (L + D) ^ 4
+      = 16 * a ^ 2 * (L ^ 2 / (L + D) ^ 4) + 64 * a ^ 2 * R ^ 2 * (1 / (L + D) ^ 4) := by ring
+    _ ≤ 16 * a ^ 2 * (1 / (L + D) ^ 2) + 64 * a ^ 2 * R ^ 2 * (1 / D ^ 2 * (1 / (L + D) ^ 2)) :=
+        add_le_add (mul_le_mul_of_nonneg_left h1 (by positivity))
+          (mul_le_mul_of_nonneg_left h2 (by positivity))
+    _ = (8 + 32 * R ^ 2 / D ^ 2) * (2 * a ^ 2 / (L + D) ^ 2) := by ring
+
+lemma tail_bound {a D M : ℝ} (ha : 0 < a) (hD : 0 < D) (hM2a : 2 / a < M) :
+    |master D M - π ^ 2 / (2 * D)| ≤ π ^ 2 * a ^ 2 / 4 := by
+  have hM0 : 0 < M := lt_trans (by positivity) hM2a
+  have hB : 0 < M ^ 2 + D := by positivity
+  have e : master D M - π ^ 2 / (2 * D) =
+      -(π ^ 2 * (2 * M ^ 2 + D) / (2 * (M ^ 2 + D) ^ 2)) := by
+    have := hD.ne'
+    have := hB.ne'
+    unfold master
+    field_simp
+    ring
+  rw [e, abs_neg, abs_of_nonneg (by positivity)]
+  have h1 : π ^ 2 * (2 * M ^ 2 + D) / (2 * (M ^ 2 + D) ^ 2) ≤ π ^ 2 / M ^ 2 := by
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    have : 0 ≤ π ^ 2 * (3 * D * M ^ 2 + 2 * D ^ 2) := by positivity
+    nlinarith [this]
+  have hMa2 : 4 / a ^ 2 ≤ M ^ 2 := by
+    have h := pow_le_pow_left₀ (by positivity) hM2a.le 2
+    have e4 : (2 / a) ^ 2 = 4 / a ^ 2 := by rw [div_pow]; norm_num
+    rwa [e4] at h
+  have h2 : π ^ 2 / M ^ 2 ≤ π ^ 2 * a ^ 2 / 4 := by
+    calc π ^ 2 / M ^ 2 ≤ π ^ 2 / (4 / a ^ 2) :=
+          div_le_div_of_nonneg_left (by positivity) (by positivity) hMa2
+      _ = π ^ 2 * a ^ 2 / 4 := by rw [div_div_eq_mul_div]
+  linarith
+
+lemma key_bound {a P x : ℝ} (ha : 0 < a) (hP0 : 0 ≤ P) (haP : a * P ≤ 1 / 20) (hx : 2 / a < x) :
+    3 * P / a + P ^ 2 ≤ x ^ 2 / (2 * π ^ 2) := by
+  have hpi : π ^ 2 ≤ 10 := by nlinarith [pi_lt_d2, pi_pos]
+  have h3 : 3 * P / a ≤ 3 / 20 / a ^ 2 := by
+    rw [div_le_div_iff₀ ha (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_left haP (by positivity : (0 : ℝ) ≤ 3 * a)]
+  have h4 : P ^ 2 ≤ 1 / 400 / a ^ 2 := by
+    rw [le_div_iff₀ (by positivity)]
+    have := mul_self_le_mul_self (by positivity) haP
+    nlinarith [this]
+  have h5 : 4 / a ^ 2 ≤ x ^ 2 := by
+    have h := pow_le_pow_left₀ (by positivity) hx.le 2
+    have e4 : (2 / a) ^ 2 = 4 / a ^ 2 := by rw [div_pow]; norm_num
+    rwa [e4] at h
+  have h6 : (4 / a ^ 2) / (2 * π ^ 2) ≤ x ^ 2 / (2 * π ^ 2) :=
+    div_le_div_of_nonneg_right h5 (by positivity)
+  have h7 : (3 / 20 + 1 / 400) / a ^ 2 ≤ (4 / a ^ 2) / (2 * π ^ 2) := by
+    rw [div_div, div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_left hpi (sq_nonneg a), sq_nonneg a]
+  have e : 3 / 20 / a ^ 2 + 1 / 400 / a ^ 2 = (3 / 20 + 1 / 400) / a ^ 2 := by ring
+  linarith
+
+/-- A leg far out in the zone keeps half the zone bound. -/
+lemma leg_low {a P : ℝ} (ha : 0 < a) (hP0 : 0 ≤ P) (haP : a * P ≤ 1 / 20) {k d : Mom}
+    (hk : k ∈ zoneSet a) (hkn : 2 / a < ‖k‖) (hd : ‖d‖ ≤ P) :
+    ‖k‖ ^ 2 / (2 * π ^ 2) ≤ symbol a (fun i => k i + d i) := by
+  have hz := symbol_zone_lower' ha hk
+  have hsh := symbol_shift_lower ha (fun i => k i) (fun i => d i)
+  rw [sq4_norm d, Real.sqrt_sq (norm_nonneg d)] at hsh
+  have hkk := key_bound ha hP0 haP hkn
+  have h3 : 3 * ‖d‖ / a ≤ 3 * P / a := div_le_div_of_nonneg_right (by linarith) ha.le
+  have h4 : ‖d‖ ^ 2 ≤ P ^ 2 := pow_le_pow_left₀ (norm_nonneg d) hd 2
+  have h5 : ‖k‖ ^ 2 / π ^ 2 = 2 * (‖k‖ ^ 2 / (2 * π ^ 2)) := by ring
+  linarith
+
+lemma outer_shell_bound {a : ℝ} (ha : 0 < a) :
+    ∫ k in shell (2 / a) (4 * π / a), 8 * π ^ 6 * ‖k‖⁻¹ ^ 6 ≤ 2 * π ^ 8 * a ^ 2 := by
+  have h24 : 2 / a ≤ 4 * π / a := by
+    rw [div_le_div_iff_of_pos_right ha]; nlinarith [pi_gt_three]
+  rw [integral_const_mul, shell_cube (by positivity) h24]
+  have e : (2 / a)⁻¹ ^ 2 = a ^ 2 / 4 := by rw [inv_div, div_pow]; norm_num
+  rw [e]
+  have hX : 0 ≤ (4 * π / a)⁻¹ ^ 2 := by positivity
+  nlinarith [mul_nonneg (pow_nonneg pi_pos.le 8) hX]
+
 /-! ## The zone integral -/
 
 /-- The substrate's combined vertex kernel at loop momentum `k`. -/
@@ -196,7 +290,6 @@ theorem zone_shifted {a u v m1 m2 l2 : ℝ} {p q : Mom} (ha : 0 < a) (hu : 0 ≤
   have haP : a * P ≤ 1 / 20 := by linarith
   have hpP : ‖p‖ ≤ P := by linarith
   have hqP : ‖q‖ ≤ P := by linarith
-  have hpi : π ^ 2 ≤ 10 := by nlinarith [pi_lt_d2, pi_pos]
   -- the shift vector
   let s : Mom := u • p + v • q
   have hs_apply : ∀ (k : Mom) (i : Fin 4), (k + s) i = k i + u * p i + v * q i := by
@@ -348,25 +441,7 @@ theorem zone_shifted {a u v m1 m2 l2 : ℝ} {p q : Mom} (ha : 0 < a) (hu : 0 ≤
       ha hu hv huv hm1 hm2 hl hk0 hkp hkq hB
     rw [hshift k, hpq, ← hDdef] at h
     rw [Real.norm_eq_abs]
-    refine le_trans h ?_
-    set L := ‖k + s‖ ^ 2 with hLdef
-    have hL : 0 ≤ L := sq_nonneg _
-    have hBp : 0 < L + D := by linarith
-    have hLB : L ≤ L + D := by linarith
-    have hDB : D ≤ L + D := by linarith
-    have h1 : L ^ 2 / (L + D) ^ 4 ≤ 1 / (L + D) ^ 2 := by
-      rw [div_le_div_iff₀ (by positivity) (by positivity)]
-      nlinarith [mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hL hLB 2) (sq_nonneg (L + D))]
-    have h2 : 1 / (L + D) ^ 4 ≤ 1 / (D ^ 2 * (L + D) ^ 2) := by
-      apply one_div_le_one_div_of_le (by positivity)
-      have := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hD.le hDB 2) (sq_nonneg (L + D))
-      nlinarith [this]
-    calc (16 * a ^ 2 * L ^ 2 + 64 * a ^ 2 * R ^ 2) / (L + D) ^ 4
-        = 16 * a ^ 2 * (L ^ 2 / (L + D) ^ 4) + 64 * a ^ 2 * R ^ 2 * (1 / (L + D) ^ 4) := by ring
-      _ ≤ 16 * a ^ 2 * (1 / (L + D) ^ 2) + 64 * a ^ 2 * R ^ 2 * (1 / (D ^ 2 * (L + D) ^ 2)) :=
-          add_le_add (mul_le_mul_of_nonneg_left h1 (by positivity))
-            (mul_le_mul_of_nonneg_left h2 (by positivity))
-      _ = (8 + 32 * R ^ 2 / D ^ 2) * (2 * a ^ 2 / (L + D) ^ 2) := by ring
+    exact le_trans h (err_algebra (sq_nonneg _) hD)
   have hTfin : volume T < ⊤ :=
     (measure_mono (hTsub.trans hzone_ball)).trans_lt measure_ball_lt_top
   have hTint_c : IntegrableOn (fun k : Mom => 1 / (‖k + s‖ ^ 2 + D) ^ 3) T :=
@@ -426,73 +501,19 @@ theorem zone_shifted {a u v m1 m2 l2 : ℝ} {p q : Mom} (ha : 0 < a) (hu : 0 ≤
       _ = (16 * a ^ 2 + 64 * a ^ 2 * R ^ 2 / D ^ 2) * π ^ 2 *
           (Real.log (6 / a ^ 2 + D) - Real.log D) := by ring
   -- the continuum tail of the master ball
-  have htail : |master D M - π ^ 2 / (2 * D)| ≤ π ^ 2 * a ^ 2 / 4 := by
-    have hB : 0 < M ^ 2 + D := by positivity
-    have e : master D M - π ^ 2 / (2 * D) =
-        -(π ^ 2 * (2 * M ^ 2 + D) / (2 * (M ^ 2 + D) ^ 2)) := by
-      have := hD.ne'
-      have := hB.ne'
-      unfold master
-      field_simp
-      ring
-    rw [e, abs_neg, abs_of_nonneg (by positivity)]
-    have h1 : π ^ 2 * (2 * M ^ 2 + D) / (2 * (M ^ 2 + D) ^ 2) ≤ π ^ 2 / M ^ 2 := by
-      rw [div_le_div_iff₀ (by positivity) (by positivity)]
-      have : 0 ≤ π ^ 2 * (3 * D * M ^ 2 + 2 * D ^ 2) := by positivity
-      nlinarith [this]
-    have hMa2 : 4 / a ^ 2 ≤ M ^ 2 := by
-      have h := pow_le_pow_left₀ (by positivity) hM2a.le 2
-      have e4 : (2 / a) ^ 2 = 4 / a ^ 2 := by rw [div_pow]; norm_num
-      rwa [e4] at h
-    have h2 : π ^ 2 / M ^ 2 ≤ π ^ 2 * a ^ 2 / 4 := by
-      calc π ^ 2 / M ^ 2 ≤ π ^ 2 / (4 / a ^ 2) :=
-            div_le_div_of_nonneg_left (by positivity) (by positivity) hMa2
-        _ = π ^ 2 * a ^ 2 / 4 := by rw [div_div_eq_mul_div]
-    linarith
-  -- outer region: each leg keeps half the zone bound
-  have hkey : ∀ k : Mom, 2 / a < ‖k‖ → 3 * P / a + P ^ 2 ≤ ‖k‖ ^ 2 / (2 * π ^ 2) := by
-    intro k hk
-    have h3 : 3 * P / a ≤ 3 / 20 / a ^ 2 := by
-      rw [div_le_div_iff₀ ha (by positivity)]
-      nlinarith [mul_le_mul_of_nonneg_left haP (by positivity : (0 : ℝ) ≤ 3 * a)]
-    have h4 : P ^ 2 ≤ 1 / 400 / a ^ 2 := by
-      rw [le_div_iff₀ (by positivity)]
-      have := mul_self_le_mul_self (by positivity) haP
-      nlinarith [this]
-    have h5 : 4 / a ^ 2 ≤ ‖k‖ ^ 2 := by
-      have h := pow_le_pow_left₀ (by positivity) hk.le 2
-      have e4 : (2 / a) ^ 2 = 4 / a ^ 2 := by rw [div_pow]; norm_num
-      rwa [e4] at h
-    have h6' : (4 / a ^ 2) / (2 * π ^ 2) ≤ ‖k‖ ^ 2 / (2 * π ^ 2) :=
-      div_le_div_of_nonneg_right h5 (by positivity)
-    have h7 : (3 / 20 + 1 / 400) / a ^ 2 ≤ (4 / a ^ 2) / (2 * π ^ 2) := by
-      rw [div_div, div_le_div_iff₀ (by positivity) (by positivity)]
-      nlinarith [mul_le_mul_of_nonneg_left hpi (sq_nonneg a), sq_nonneg a]
-    have e : 3 / 20 / a ^ 2 + 1 / 400 / a ^ 2 = (3 / 20 + 1 / 400) / a ^ 2 := by ring
-    linarith
+  have htail : |master D M - π ^ 2 / (2 * D)| ≤ π ^ 2 * a ^ 2 / 4 := tail_bound ha hD hM2a
   have hOnorm : ∀ k ∈ O, 2 / a < ‖k‖ := by
     intro k hk
     have h1 : M ≤ ‖k + s‖ := hk.2
     have h2 : ‖k + s‖ ≤ ‖k‖ + ‖s‖ := norm_add_le _ _
     have h3 : P < 0.3 / a := by rw [lt_div_iff₀ ha]; linarith
     have h4 : 2 / a = 2.3 / a - 0.3 / a := by ring
-    linarith
-  have hleg_low : ∀ k ∈ O, ∀ d : Mom, ‖d‖ ≤ P →
-      ‖k‖ ^ 2 / (2 * π ^ 2) ≤ symbol a (fun i => k i + d i) := by
-    intro k hk d hd
-    have hz := symbol_zone_lower' ha hk.1
-    have hsh := symbol_shift_lower ha (fun i => k i) (fun i => d i)
-    rw [sq4_norm d, Real.sqrt_sq (norm_nonneg d)] at hsh
-    have hkk := hkey k (hOnorm k hk)
-    have h3 : 3 * ‖d‖ / a ≤ 3 * P / a := div_le_div_of_nonneg_right (by linarith) ha.le
-    have h4 : ‖d‖ ^ 2 ≤ P ^ 2 := pow_le_pow_left₀ (norm_nonneg d) hd 2
-    have h5 : ‖k‖ ^ 2 / π ^ 2 = 2 * (‖k‖ ^ 2 / (2 * π ^ 2)) := by ring
-    linarith
+    linarith only [h1, h2, h3, h4, hs_norm, hMlow]
   have hcomb_O : ∀ k ∈ O, ‖k‖ ^ 2 / (2 * π ^ 2) ≤
       combined a u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) := by
     intro k hk
-    have h1 := hleg_low k hk p hpP
-    have h2 := hleg_low k hk q hqP
+    have h1 := leg_low ha hP0 haP hk.1 (hOnorm k hk) hpP
+    have h2 := leg_low ha hP0 haP hk.1 (hOnorm k hk) hqP
     have h0 : ‖k‖ ^ 2 / (2 * π ^ 2) ≤ symbol a (fun i => k i) := by
       have hz := symbol_zone_lower' ha hk.1
       have : ‖k‖ ^ 2 / (2 * π ^ 2) ≤ ‖k‖ ^ 2 / π ^ 2 :=
@@ -511,7 +532,8 @@ theorem zone_shifted {a u v m1 m2 l2 : ℝ} {p q : Mom} (ha : 0 < a) (hu : 0 ≤
     have := mul_nonneg hw hl
     have hsum : u * (‖k‖ ^ 2 / (2 * π ^ 2)) + v * (‖k‖ ^ 2 / (2 * π ^ 2)) +
         (1 - u - v) * (‖k‖ ^ 2 / (2 * π ^ 2)) = ‖k‖ ^ 2 / (2 * π ^ 2) := by ring
-    linarith
+    linarith only [this, hsum, mul_le_mul_of_nonneg_left h1 hu, mul_le_mul_of_nonneg_left h2 hv,
+      mul_le_mul_of_nonneg_left h0 hw, mul_nonneg hu hm1, mul_nonneg hv hm2]
   have hfO : ∀ k ∈ O, combinedKernel a u v m1 m2 l2 p q k ≤ 8 * π ^ 6 * ‖k‖⁻¹ ^ 6 := by
     intro k hk
     have hc := hcomb_O k hk
@@ -522,8 +544,6 @@ theorem zone_shifted {a u v m1 m2 l2 : ℝ} {p q : Mom} (ha : 0 < a) (hu : 0 ≤
       _ ≤ 1 / (‖k‖ ^ 2 / (2 * π ^ 2)) ^ 3 :=
           one_div_le_one_div_of_le (pow_pos hX 3) (pow_le_pow_left₀ hX.le hc 3)
       _ = 8 * π ^ 6 * ‖k‖⁻¹ ^ 6 := by rw [div_pow, one_div_div]; ring
-  have h24 : 2 / a ≤ 4 * π / a := by
-    rw [div_le_div_iff_of_pos_right ha]; nlinarith [pi_gt_three]
   have hOshell : O ⊆ shell (2 / a) (4 * π / a) := by
     intro k hk
     have h1 := hOnorm k hk
@@ -554,12 +574,7 @@ theorem zone_shifted {a u v m1 m2 l2 : ℝ} {p q : Mom} (ha : 0 < a) (hu : 0 ≤
     setIntegral_mono_set hint6
       (Filter.Eventually.of_forall fun k => show (0 : ℝ) ≤ 8 * π ^ 6 * ‖k‖⁻¹ ^ 6 by positivity)
       hOshell.eventuallyLE
-  have hO3 : ∫ k in shell (2 / a) (4 * π / a), 8 * π ^ 6 * ‖k‖⁻¹ ^ 6 ≤ 2 * π ^ 8 * a ^ 2 := by
-    rw [integral_const_mul, shell_cube (by positivity) h24]
-    have e : (2 / a)⁻¹ ^ 2 = a ^ 2 / 4 := by rw [inv_div, div_pow]; norm_num
-    rw [e]
-    have hX : 0 ≤ (4 * π / a)⁻¹ ^ 2 := by positivity
-    nlinarith [mul_nonneg (pow_nonneg pi_pos.le 8) hX]
+  have hO3 := outer_shell_bound ha
   have hOnn : 0 ≤ ∫ k in O, combinedKernel a u v m1 m2 l2 p q k :=
     setIntegral_nonneg hOmeas fun k _ => hfs_nonneg k
   have hOle : ∫ k in O, combinedKernel a u v m1 m2 l2 p q k ≤ 2 * π ^ 8 * a ^ 2 :=
@@ -572,6 +587,6 @@ theorem zone_shifted {a u v m1 m2 l2 : ℝ} {p q : Mom} (ha : 0 < a) (hu : 0 ≤
     exact integral_add_measure hTint_f hOint_f
   rw [hsplit]
   rw [abs_le] at hmid htail ⊢
-  constructor <;> linarith [hmid.1, hmid.2, htail.1, htail.2, hOnn, hOle]
+  constructor <;> linarith only [hmid.1, hmid.2, htail.1, htail.2, hOnn, hOle]
 
 end PMAction.ShiftedZone
