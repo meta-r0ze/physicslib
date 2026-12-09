@@ -64,6 +64,7 @@ import PMAction.ShiftedKernel
 import PMAction.ShiftedZone
 import PMAction.SubstrateLimit
 import PMAction.VertexParam
+import PMAction.ZoneReduction
 import PMAction.ZoneBound
 import PMAction.PolarizationAverage
 import PMAction.ShellMoments
