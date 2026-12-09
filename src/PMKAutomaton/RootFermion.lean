@@ -2,6 +2,7 @@ import PMKAutomaton.FixedWalk
 import PMAction.NativeExternal
 import PMAction.SpatialContinuum
 import PMAction.LeadingLog
+import PMAction.RealEmission
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
@@ -26,6 +27,8 @@ fixed rates (`FixedWalk.fixedRates`). This module gives what the decay uses, fro
   Zero only at `k = 0`: no doublers anywhere in the zone, the lower-bound condition of Reisz's
   theorem. Near zero the kinetic vector carries it (`cos ≥ 0`); away from zero the Wilson
   detuning is at least `1/3`.
+* `fermion_energy_uniform`: the energy itself, within `B/ν` of `√(|p|² + μ²)`
+  (`RealEmission.root_close`).
 -/
 
 noncomputable section
@@ -404,5 +407,64 @@ theorem fermion_energy_sq {a m0 : ℝ} (ha : 0 < a) (p : Fin 3 → ℝ) (hp : �
     rw [abs_div, abs_of_pos ha2, div_le_iff₀ ha2]
     nlinarith [hG, hG']
   exact (abs_add_le _ _).trans (by linarith)
+
+set_option maxHeartbeats 1600000 in
+/-- **The light-branch energy itself is uniformly the continuum's.** From the squared bound
+`fermion_energy_sq` and `RealEmission.root_close`, at `τ = a` and with the continuum energy above
+the floor `ν`. -/
+theorem fermion_energy_uniform {a m0 : ℝ} (ha : 0 < a) (p : Fin 3 → ℝ)
+    (hp : ∀ j, |a * p j| ≤ 1) (hδ0 : 0 ≤ W FixedWalk.fixedRates - m0) (E : ℝ)
+    (hE : E ^ 2 = ∑ j, vector FixedWalk.fixedRates (fun i => a * p i) j ^ 2 +
+      DetuningGap.lightGap (scalar FixedWalk.fixedRates (fun i => a * p i) - m0) ^ 2)
+    (hE0 : 0 ≤ E) {ν : ℝ} (hν : 0 < ν)
+    (hνy : ν ≤ Real.sqrt (SpatialContinuum.psq p +
+      (DetuningGap.lightGap (W FixedWalk.fixedRates - m0) / a) ^ 2)) :
+    |E / a - Real.sqrt (SpatialContinuum.psq p +
+        (DetuningGap.lightGap (W FixedWalk.fixedRates - m0) / a) ^ 2)| ≤
+      (13 / 12 * a ^ 2 * SpatialContinuum.psq p ^ 2 +
+        SpatialContinuum.psq p *
+          (2 * (W FixedWalk.fixedRates - m0) + a ^ 2 * SpatialContinuum.psq p) *
+          (((W FixedWalk.fixedRates - m0) + a ^ 2 * SpatialContinuum.psq p) ^ 2 +
+            (W FixedWalk.fixedRates - m0) ^ 2)) / ν := by
+  set y : ℝ := Real.sqrt (SpatialContinuum.psq p +
+    (DetuningGap.lightGap (W FixedWalk.fixedRates - m0) / a) ^ 2) with hydef
+  have hP0 : 0 ≤ SpatialContinuum.psq p := Finset.sum_nonneg fun j _ => sq_nonneg _
+  have ha2 : 0 ≤ a ^ 2 := sq_nonneg a
+  have hyarg : 0 ≤ SpatialContinuum.psq p +
+      (DetuningGap.lightGap (W FixedWalk.fixedRates - m0) / a) ^ 2 :=
+    add_nonneg hP0 (sq_nonneg _)
+  have hy0 : 0 < y := hν.trans_le hνy
+  have hsq : |(E / a) ^ 2 - y ^ 2| ≤
+      13 / 12 * a ^ 2 * SpatialContinuum.psq p ^ 2 +
+        SpatialContinuum.psq p *
+          (2 * (W FixedWalk.fixedRates - m0) + a ^ 2 * SpatialContinuum.psq p) *
+          (((W FixedWalk.fixedRates - m0) + a ^ 2 * SpatialContinuum.psq p) ^ 2 +
+            (W FixedWalk.fixedRates - m0) ^ 2) := by
+    have hmain := fermion_energy_sq ha p hp hδ0 E hE
+    have hy2 : y ^ 2 = SpatialContinuum.psq p +
+        (DetuningGap.lightGap (W FixedWalk.fixedRates - m0) / a) ^ 2 := by
+      rw [hydef, Real.sq_sqrt hyarg]
+    have hleft : (E / a) ^ 2 - y ^ 2 = E ^ 2 / a ^ 2 -
+        (SpatialContinuum.psq p +
+          (DetuningGap.lightGap (W FixedWalk.fixedRates - m0) / a) ^ 2) := by
+      rw [div_pow, hy2, div_pow]
+    rw [hleft]
+    exact hmain
+  have hB : 0 ≤
+      13 / 12 * a ^ 2 * SpatialContinuum.psq p ^ 2 +
+        SpatialContinuum.psq p *
+          (2 * (W FixedWalk.fixedRates - m0) + a ^ 2 * SpatialContinuum.psq p) *
+          (((W FixedWalk.fixedRates - m0) + a ^ 2 * SpatialContinuum.psq p) ^ 2 +
+            (W FixedWalk.fixedRates - m0) ^ 2) := by
+    have hsq0 : 0 ≤ ((W FixedWalk.fixedRates - m0) + a ^ 2 * SpatialContinuum.psq p) ^ 2 +
+        (W FixedWalk.fixedRates - m0) ^ 2 := by positivity
+    have hcoef : 0 ≤ 2 * (W FixedWalk.fixedRates - m0) + a ^ 2 * SpatialContinuum.psq p := by
+      nlinarith [hδ0, mul_nonneg ha2 hP0]
+    have hmid : 0 ≤ SpatialContinuum.psq p *
+        (2 * (W FixedWalk.fixedRates - m0) + a ^ 2 * SpatialContinuum.psq p) :=
+      mul_nonneg hP0 hcoef
+    exact add_nonneg (by positivity) (mul_nonneg hmid hsq0)
+  exact (RealEmission.root_close (div_nonneg hE0 ha.le) hy0 hsq).trans
+    (div_le_div_of_nonneg_left hB hν hνy)
 
 end PMKAutomaton.RootFermion

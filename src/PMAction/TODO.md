@@ -45,7 +45,10 @@ doublers on the whole zone (`fixed_no_doubler`): Reisz's conditions hold for the
 
 1. Fermion energies for the decay's readings: a uniform bound for the light branch
    (`WilsonRoots.energy_branches`) at lattice momentum `a p` with detuning scaling as `a m`,
-   in place of `D4Dispersion` for fermion lines (it stays for the photon).
+   in place of `D4Dispersion` for fermion lines (it stays for the photon). In place: the
+   squared bound `RootFermion.fermion_energy_sq` and the energy bound itself
+   `RootFermion.fermion_energy_uniform` (via `RealEmission.root_close`). Remaining: plug these
+   energies into `RealEmission` for the charged lines.
 2. `NativeExternal.wall_block` and `SpinorVertex` state the cubic restriction; the decay cites the
    root versions. Keep or retire them with step 3.
 3. Retire the cubic sine model as a separate line: its ~30 consumers (`TickSplit`,
