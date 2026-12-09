@@ -267,6 +267,7 @@ lemma gap_lip (u w : ℝ) :
     abs_mul, abs_of_pos (by linarith : (0 : ℝ) < Real.sqrt A + Real.sqrt B)]
   nlinarith [abs_nonneg (Real.sqrt A - Real.sqrt B)]
 
+set_option maxHeartbeats 1600000 in
 /-- **The light branch's energy is the continuum's.** -/
 theorem fermion_energy_sq {a m0 : ℝ} (ha : 0 < a) (p : Fin 3 → ℝ) (hp : ∀ j, |a * p j| ≤ 1)
     (hδ0 : 0 ≤ W FixedWalk.fixedRates - m0) (E : ℝ)
