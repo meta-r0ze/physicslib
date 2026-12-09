@@ -117,8 +117,8 @@ def premisesOf : Factor → List Premise
       "values of defined continuum integrals at the E8 rows and tree M_W: mu 0.30636, -3.4e-6; e 0.30000 (tools/w_factor_check.py)"⟩,
     ⟨"massive-daughter one-loop function g(x) - g(0): in [0.26, 0.30] at x = r_mu, in [0, 1e-4] at x = r_e", mathematics,
       "value of the defined continuum one-loop inclusive integral with a massive daughter: exact numerical 0.283 at r_mu, leading term -24 x (ln x + 17/6) = 0.239 at r_mu and 2.7e-5 at r_e (arXiv hep-ph/9507232)"⟩,
-    ⟨"higher orders per daughter below 1e-5 of the width (two-loop daughter-mass dependence, O(alpha m^2/M_W^2) cross terms)", model,
-      "estimate: two-loop daughter dependence about (alpha/pi)^2 r ln^2 r, cross term about (alpha/2pi) eps; TauLeptonic.muOverE_true carries |h_d| <= 1e-5"⟩]
+    ⟨"higher orders per daughter below 1e-5 of the width (two-loop daughter-mass dependence, O(alpha m^2/M_W^2) cross terms)", mathematics,
+      "values of defined continuum integrals: the complete QED+W prediction of B_mu/B_e is 0.972564 +- 0.000010 (Pich, hep-ph/9612308), so all higher orders together move the ratio by at most about 1e-5; W-propagator corrections with radiation: Ferroglia et al. arXiv:1310.1081. TauLeptonic.muOverE_true carries |h_d| <= 1e-5; its interval (0.9725, 0.9730) contains 0.972564"⟩]
  | .wPropagator =>
    [⟨"massless scalar propagator coefficient = 3/5", upstream,
       "WPropagator.recoil_exchange, momentum_transfer, coefficient, integrated_first_order; MuonAmplitude.amplitude_matches and the existing contact measure"⟩,
