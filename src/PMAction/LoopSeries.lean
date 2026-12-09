@@ -45,6 +45,44 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 def truncate (c : ℕ → ℝ) (a : ℝ) (N : ℕ) : ℝ :=
   ∑ k ∈ Finset.range (N + 1), c k * a ^ k
 
+/-- **Orders four to six in one channel.** For `|a| ≤ a0 ≤ 1` and coefficients bounded by
+`1000`, the sum of the fourth-, fifth- and sixth-order terms is at most `3000 a0⁴`. This is the
+common three-term-tailed form used by the muon and tau radiative series. -/
+theorem loopTail_bound {a a0 c4 c5 c6 : ℝ}
+    (ha0 : 0 ≤ a0) (ha0le : a0 ≤ 1) (ha : |a| ≤ a0)
+    (hc4 : |c4| ≤ 1000) (hc5 : |c5| ≤ 1000) (hc6 : |c6| ≤ 1000) :
+    (|c4 * a ^ 4 + c5 * a ^ 5 + c6 * a ^ 6| ≤ 1000 * (a0 ^ 4 + a0 ^ 5 + a0 ^ 6)) ∧
+      |c4 * a ^ 4 + c5 * a ^ 5 + c6 * a ^ 6| ≤ 3000 * a0 ^ 4 := by
+  have habs : 0 ≤ |a| := abs_nonneg a
+  have h4pow : |a| ^ 4 ≤ a0 ^ 4 := pow_le_pow_left₀ habs ha 4
+  have h5powA : |a| ^ 5 ≤ a0 ^ 5 := pow_le_pow_left₀ habs ha 5
+  have h6powA : |a| ^ 6 ≤ a0 ^ 6 := pow_le_pow_left₀ habs ha 6
+  have h4 : |c4 * a ^ 4| ≤ 1000 * a0 ^ 4 := by
+    rw [abs_mul, abs_pow]
+    exact mul_le_mul hc4 h4pow (pow_nonneg habs 4) (by norm_num)
+  have h5 : |c5 * a ^ 5| ≤ 1000 * a0 ^ 5 := by
+    rw [abs_mul, abs_pow]
+    exact mul_le_mul hc5 h5powA (pow_nonneg habs 5) (by norm_num)
+  have h6 : |c6 * a ^ 6| ≤ 1000 * a0 ^ 6 := by
+    rw [abs_mul, abs_pow]
+    exact mul_le_mul hc6 h6powA (pow_nonneg habs 6) (by norm_num)
+  have hfine : |c4 * a ^ 4 + c5 * a ^ 5 + c6 * a ^ 6| ≤
+      1000 * (a0 ^ 4 + a0 ^ 5 + a0 ^ 6) := by
+    calc
+      |c4 * a ^ 4 + c5 * a ^ 5 + c6 * a ^ 6|
+          ≤ |c4 * a ^ 4 + c5 * a ^ 5| + |c6 * a ^ 6| := abs_add_le _ _
+      _ ≤ (|c4 * a ^ 4| + |c5 * a ^ 5|) + |c6 * a ^ 6| := by
+        linarith [abs_add_le (c4 * a ^ 4) (c5 * a ^ 5)]
+      _ ≤ 1000 * (a0 ^ 4 + a0 ^ 5 + a0 ^ 6) := by nlinarith [h4, h5, h6]
+  have ha5 : a0 ^ 5 ≤ a0 ^ 4 := pow_le_pow_of_le_one ha0 ha0le (by norm_num : 4 ≤ 5)
+  have ha6 : a0 ^ 6 ≤ a0 ^ 4 := pow_le_pow_of_le_one ha0 ha0le (by norm_num : 4 ≤ 6)
+  constructor
+  · exact hfine
+  · calc
+      |c4 * a ^ 4 + c5 * a ^ 5 + c6 * a ^ 6|
+          ≤ 1000 * (a0 ^ 4 + a0 ^ 5 + a0 ^ 6) := hfine
+      _ ≤ 3000 * a0 ^ 4 := by nlinarith [ha5, ha6]
+
 /-- **Scalar tail bound.** If the coefficients grow at most geometrically, then the power series
 converges and its tail after `N` is bounded by the geometric tail. -/
 theorem tail_bound {c : ℕ → ℝ} {a B K : ℝ} {N : ℕ}

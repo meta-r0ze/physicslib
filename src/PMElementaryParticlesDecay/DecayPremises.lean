@@ -109,7 +109,7 @@ def premisesOf : Factor → List Premise
     ⟨"three-loop coefficient X3 = −15.3 ± 2.3 (arXiv:2011.13654)", mathematics,
       "Fael-Schönwald-Steinhauser, PRD 104 (2021) 016003, at the physical m_e/m_mu; MuonDecay.threeLoop = -15.3"⟩,
     ⟨"orders 4-6 |c_n| ≤ 1000, beyond six loops below 1e-12", model,
-      "orders four to six are unknown and enter only through MuonDecay.radiativeFactor_true_bounds and MuonDecay.muonLifetime_true; (alpha/pi)^4 ~ 3e-11"⟩,
+      "orders four to six are unknown and enter through the shared PMAction.LoopSeries.loopTail_bound, then MuonDecay.radiativeFactor_true_bounds/muonLifetime_true and TauLeptonic.muOverE_true/universality_true; (alpha/pi)^4 ~ 3e-11"⟩,
     ⟨"electron-mass shift of the one-loop function: g(r) - g(0) = -24 r (ln r + 17/6) + O(r^2 ln^2 r)", mathematics,
       "value of the defined continuum one-loop inclusive integral with a massive electron (Nir; van Ritbergen-Stuart eq. 2.8: Dq1 = -4233.7 ppm, reproduced by MuonDecay.oneLoopTerm); the remainder is below 1e-8"⟩,
     ⟨"two-loop electron-mass term -0.4 ppm", mathematics, "Pak-Czarnecki, PRL 100 (2008) 241807: MuonDecay.electronMassTwoLoop"⟩,
@@ -129,7 +129,7 @@ def premisesOf : Factor → List Premise
     ⟨"massive-daughter one-loop function g(x) - g(0): in [0.26, 0.30] at x = r_mu, in [0, 1e-4] at x = r_e", mathematics,
       "value of the defined continuum one-loop inclusive integral with a massive daughter: exact numerical 0.283 at r_mu, leading term -24 x (ln x + 17/6) = 0.239 at r_mu and 2.7e-5 at r_e (arXiv hep-ph/9507232)"⟩,
     ⟨"higher orders per daughter below 1e-5 of the width (two-loop daughter-mass dependence, O(alpha m^2/M_W^2) cross terms)", mathematics,
-      "values of defined continuum integrals: the complete QED+W prediction of B_mu/B_e is 0.972564 +- 0.000010 (Pich, hep-ph/9612308), so all higher orders together move the ratio by at most about 1e-5; W-propagator corrections with radiation: Ferroglia et al. arXiv:1310.1081. TauLeptonic.muOverE_true carries |h_d| <= 1e-5; its interval (0.9725, 0.9730) contains 0.972564"⟩]
+      "values of defined continuum integrals: the complete QED+W prediction of B_mu/B_e is 0.972564 +- 0.000010 (Pich, hep-ph/9612308), so all higher orders together move the ratio by at most about 1e-5; W-propagator corrections with radiation: Ferroglia et al. arXiv:1310.1081. TauLeptonic.muOverE_true carries free c4-c6 bounded by 1000 and a 1e-12 tail (below 1e-7 in the width); its interval (0.9725, 0.9730) contains 0.972564"⟩]
  | .wPropagator =>
    [⟨"massless scalar propagator coefficient = 3/5", upstream,
       "WPropagator.recoil_exchange, momentum_transfer, coefficient, integrated_first_order; MuonAmplitude.amplitude_matches and the existing contact measure"⟩,

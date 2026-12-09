@@ -531,48 +531,17 @@ theorem radiativeFactor_interval
   have hA5nn : (0 : ℝ) ≤ A ^ 5 := pow_nonneg hApos.le 5
   have hA6nn : (0 : ℝ) ≤ A ^ 6 := pow_nonneg hApos.le 6
   have hA3nn : (0 : ℝ) ≤ A ^ 3 := pow_nonneg hApos.le 3
-  have hc4lo : (-1000 : ℝ) ≤ c4 := (abs_le.mp hc4).1
-  have hc4hi : c4 ≤ 1000 := (abs_le.mp hc4).2
-  have hc5lo : (-1000 : ℝ) ≤ c5 := (abs_le.mp hc5).1
-  have hc5hi : c5 ≤ 1000 := (abs_le.mp hc5).2
-  have hc6lo : (-1000 : ℝ) ≤ c6 := (abs_le.mp hc6).1
-  have hc6hi : c6 ≤ 1000 := (abs_le.mp hc6).2
-  have h4lo : (-1000 : ℝ) * (0.0023421943 : ℝ) ^ 4 ≤ c4 * A ^ 4 := by
-    have h1 : (-1000 : ℝ) * (0.0023421943 : ℝ) ^ 4 ≤ (-1000 : ℝ) * A ^ 4 := by
-      nlinarith [hA4hi]
-    have h2 : (-1000 : ℝ) * A ^ 4 ≤ c4 * A ^ 4 :=
-      mul_le_mul_of_nonneg_right hc4lo hA4nn
-    linarith
-  have h5lo : (-1000 : ℝ) * (0.0023421943 : ℝ) ^ 5 ≤ c5 * A ^ 5 := by
-    have h1 : (-1000 : ℝ) * (0.0023421943 : ℝ) ^ 5 ≤ (-1000 : ℝ) * A ^ 5 := by
-      nlinarith [hA5hi]
-    have h2 : (-1000 : ℝ) * A ^ 5 ≤ c5 * A ^ 5 :=
-      mul_le_mul_of_nonneg_right hc5lo hA5nn
-    linarith
-  have h6lo : (-1000 : ℝ) * (0.0023421943 : ℝ) ^ 6 ≤ c6 * A ^ 6 := by
-    have h1 : (-1000 : ℝ) * (0.0023421943 : ℝ) ^ 6 ≤ (-1000 : ℝ) * A ^ 6 := by
-      nlinarith [hA6hi]
-    have h2 : (-1000 : ℝ) * A ^ 6 ≤ c6 * A ^ 6 :=
-      mul_le_mul_of_nonneg_right hc6lo hA6nn
-    linarith
-  have h4hi : c4 * A ^ 4 ≤ 1000 * (0.0023421943 : ℝ) ^ 4 := by
-    have h1 : c4 * A ^ 4 ≤ 1000 * A ^ 4 :=
-      mul_le_mul_of_nonneg_right hc4hi hA4nn
-    have h2 : 1000 * A ^ 4 ≤ 1000 * (0.0023421943 : ℝ) ^ 4 :=
-      mul_le_mul_of_nonneg_left hA4hi (by norm_num)
-    linarith
-  have h5hi : c5 * A ^ 5 ≤ 1000 * (0.0023421943 : ℝ) ^ 5 := by
-    have h1 : c5 * A ^ 5 ≤ 1000 * A ^ 5 :=
-      mul_le_mul_of_nonneg_right hc5hi hA5nn
-    have h2 : 1000 * A ^ 5 ≤ 1000 * (0.0023421943 : ℝ) ^ 5 :=
-      mul_le_mul_of_nonneg_left hA5hi (by norm_num)
-    linarith
-  have h6hi : c6 * A ^ 6 ≤ 1000 * (0.0023421943 : ℝ) ^ 6 := by
-    have h1 : c6 * A ^ 6 ≤ 1000 * A ^ 6 :=
-      mul_le_mul_of_nonneg_right hc6hi hA6nn
-    have h2 : 1000 * A ^ 6 ≤ 1000 * (0.0023421943 : ℝ) ^ 6 :=
-      mul_le_mul_of_nonneg_left hA6hi (by norm_num)
-    linarith
+  have hT : |c4 * A ^ 4 + c5 * A ^ 5 + c6 * A ^ 6| ≤
+      1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
+        (0.0023421943 : ℝ) ^ 6) := by
+    exact (loopTail_bound (a0 := 0.0023421943) (by norm_num) (by norm_num)
+      (by rw [abs_of_pos hApos]; exact hA2.le) hc4 hc5 hc6).1
+  have hTlo : -(1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
+        (0.0023421943 : ℝ) ^ 6)) ≤ c4 * A ^ 4 + c5 * A ^ 5 + c6 * A ^ 6 :=
+    (abs_le.mp hT).1
+  have hThi : c4 * A ^ 4 + c5 * A ^ 5 + c6 * A ^ 6 ≤
+      1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
+        (0.0023421943 : ℝ) ^ 6) := (abs_le.mp hT).2
   have hX3lo' : (-17.6 : ℝ) * (0.0023421943 : ℝ) ^ 3 ≤ X3 * A ^ 3 := by
     have h1 : (-17.6 : ℝ) * A ^ 3 ≤ X3 * A ^ 3 :=
       mul_le_mul_of_nonneg_right hX3lo hA3nn
@@ -593,13 +562,13 @@ theorem radiativeFactor_interval
           1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
             (0.0023421943 : ℝ) ^ 6) - 1e-12 ≤
         B + X3 * A ^ 3 + c4 * A ^ 4 + c5 * A ^ 5 + c6 * A ^ 6 + rest := by
-    linarith [hB1, hX3lo', h4lo, h5lo, h6lo, hrestlo]
+    linarith [hB1, hX3lo', hTlo, hrestlo]
   have hnumhi :
       B + X3 * A ^ 3 + c4 * A ^ 4 + c5 * A ^ 5 + c6 * A ^ 6 + rest ≤
         (-0.004197149 : ℝ) + (-13 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
           1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
             (0.0023421943 : ℝ) ^ 6) + 1e-12 := by
-    linarith [hB2, hX3hi', h4hi, h5hi, h6hi, hresthi]
+    linarith [hB2, hX3hi', hThi, hresthi]
   have hnumHighNeg :
       (-0.004197149 : ℝ) + (-13 : ℝ) * (0.0023421863 : ℝ) ^ 3 +
           1000 * ((0.0023421943 : ℝ) ^ 4 + (0.0023421943 : ℝ) ^ 5 +
