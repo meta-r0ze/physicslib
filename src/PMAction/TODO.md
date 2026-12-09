@@ -40,22 +40,18 @@ per reciprocal cell (checked numerically, 2026-12-08), so the Wilson walls are n
 do not match a 16-state generation.
 
 In place (PMKAutomaton `RootFermion`): closed forms (`vector_fixed`, `scalar_fixed`), the wall block
-as `Hd` at the root readings (`root_wall_block`), the exact Ward identity (`root_ward`), and no
-doublers on the whole zone (`fixed_no_doubler`): Reisz's conditions hold for the line.
+as `Hd` at the root readings (`root_wall_block`), the exact Ward identity (`root_ward`), no
+doublers on the whole zone (`fixed_no_doubler`): Reisz's conditions hold for the line; and the
+fixed-mass energy reading (`detuneFor`, `lightGap_detuneFor`, `charged_energy_uniform`,
+`etaBound_tendsto`).
 
-1. Fermion energies for the decay's readings: a uniform bound for the light branch
-   (`WilsonRoots.energy_branches`) at lattice momentum `a p` with detuning scaling as `a m`,
-   in place of `D4Dispersion` for fermion lines (it stays for the photon). In place: the
-   squared bound `RootFermion.fermion_energy_sq` and the energy bound itself
-   `RootFermion.fermion_energy_uniform` (via `RealEmission.root_close`). Remaining: plug these
-   energies into `RealEmission` for the charged lines.
-2. `NativeExternal.wall_block` and `SpinorVertex` state the cubic restriction; the decay cites the
-   root versions. Keep or retire them with step 3.
-3. Retire the cubic sine model as a separate line: its ~30 consumers (`TickSplit`,
+1. `NativeExternal.wall_block` and `SpinorVertex` state the cubic restriction; the decay cites the
+   root versions. Keep or retire them with step 2.
+2. Retire the cubic sine model as a separate line: its ~30 consumers (`TickSplit`,
    `SignedSpectrum`, `ConcreteSpectrum`, `TypedModes`, `RestPhaseBridge`, ...) state results for
    `ConcreteFermion.hamiltonian`; re-point each to the root Hamiltonian at general rates, or keep it
    only as the named cubic restriction.
-4. The clock slice: the photon's Euclidean D₄ time axis and the fermion's tick.
+3. The clock slice: the photon's Euclidean D₄ time axis and the fermion's tick.
 
 ## Minor
 

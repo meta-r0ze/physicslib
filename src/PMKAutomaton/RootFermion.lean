@@ -29,11 +29,15 @@ fixed rates (`FixedWalk.fixedRates`). This module gives what the decay uses, fro
   detuning is at least `1/3`.
 * `fermion_energy_uniform`: the energy itself, within `B/ν` of `√(|p|² + μ²)`
   (`RealEmission.root_close`).
+* `detuneFor`, `charged_energy_uniform`, `etaBound_tendsto`: with the detuning
+  `√(aμ(aμ+1))` the mass stays `μ`, and the energy readings are within `etaBound a μ R → 0`
+  of `√(|p|² + μ²)` on `|pⱼ| ≤ R`: the charged lines' readings for
+  `RealEmission.substrate_rate_tendsto`.
 -/
 
 noncomputable section
 namespace PMKAutomaton.RootFermion
-open Matrix PMAction ConcreteFermion PMKAutomaton.WilsonRoots
+open Matrix PMAction ConcreteFermion PMKAutomaton.WilsonRoots Filter Topology
 
 /-- **The kinetic vector in closed form.** -/
 theorem vector_root (a k : Fin 3 → ℝ) (j : Fin 3) :
@@ -466,5 +470,137 @@ theorem fermion_energy_uniform {a m0 : ℝ} (ha : 0 < a) (p : Fin 3 → ℝ)
     exact add_nonneg (by positivity) (mul_nonneg hmid hsq0)
   exact (RealEmission.root_close (div_nonneg hE0 ha.le) hy0 hsq).trans
     (div_le_div_of_nonneg_left hB hν hνy)
+
+/-- Detuning that keeps the light-branch mass at `μ` as the spacing changes. -/
+def detuneFor (a μ : ℝ) : ℝ := Real.sqrt (a * μ * (a * μ + 1))
+
+theorem lightGap_detuneFor {a μ : ℝ} (ha : 0 ≤ a) (hμ : 0 ≤ μ) :
+    DetuningGap.lightGap (detuneFor a μ) = a * μ := by
+  have harg : 0 ≤ a * μ * (a * μ + 1) := by
+    exact mul_nonneg (mul_nonneg ha hμ) (by nlinarith [mul_nonneg ha hμ])
+  have hquad : a * μ * (a * μ + 1) + 1 / 4 = (a * μ + 1 / 2) ^ 2 := by ring
+  have hg : 0 ≤ a * μ + 1 / 2 := by nlinarith [mul_nonneg ha hμ]
+  unfold DetuningGap.lightGap detuneFor
+  rw [Real.sq_sqrt harg, hquad, Real.sqrt_sq hg]
+  ring
+
+theorem detuneFor_nonneg (a μ : ℝ) : 0 ≤ detuneFor a μ := Real.sqrt_nonneg _
+
+/-- The crude energy-error bound with the mass held at `μ`, on `|p| ≤ R`. -/
+def etaBound (a μ R : ℝ) : ℝ :=
+  (13 / 12 * a ^ 2 * (3 * R ^ 2) ^ 2 +
+    3 * R ^ 2 * (2 * detuneFor a μ + a ^ 2 * (3 * R ^ 2)) *
+      ((detuneFor a μ + a ^ 2 * (3 * R ^ 2)) ^ 2 + detuneFor a μ ^ 2)) / μ
+
+set_option maxHeartbeats 1600000 in
+/-- **The charged-line energy readings converge with the mass held fixed.** -/
+theorem charged_energy_uniform {a μ R : ℝ} (ha : 0 < a) (hμ : 0 < μ) (hR : 0 ≤ R)
+    (haR : a * R ≤ 1) (p : Fin 3 → ℝ) (hp : ∀ j, |p j| ≤ R) (E : ℝ) (hE0 : 0 ≤ E)
+    (hE : E ^ 2 = ∑ j, vector FixedWalk.fixedRates (fun i => a * p i) j ^ 2 +
+      DetuningGap.lightGap (scalar FixedWalk.fixedRates (fun i => a * p i) -
+        (W FixedWalk.fixedRates - detuneFor a μ)) ^ 2) :
+    |E / a - Real.sqrt (SpatialContinuum.psq p + μ ^ 2)| ≤ etaBound a μ R := by
+  have hR0 : 0 ≤ R := hR
+  set δ : ℝ := detuneFor a μ with hδdef
+  have hδ0 : 0 ≤ δ := detuneFor_nonneg a μ
+  have hgapδ : DetuningGap.lightGap δ = a * μ := lightGap_detuneFor ha.le hμ.le
+  have hWδ : W FixedWalk.fixedRates - (W FixedWalk.fixedRates - δ) = δ := by ring
+  have hp1 : ∀ j, |a * p j| ≤ 1 := by
+    intro j
+    rw [abs_mul, abs_of_nonneg ha.le]
+    calc a * |p j| ≤ a * R := mul_le_mul_of_nonneg_left (hp j) ha.le
+      _ ≤ 1 := haR
+  have hP0 : 0 ≤ SpatialContinuum.psq p := Finset.sum_nonneg fun j _ => sq_nonneg _
+  have hμy : μ ≤ Real.sqrt (SpatialContinuum.psq p + μ ^ 2) := by
+    apply Real.le_sqrt_of_sq_le
+    nlinarith [hP0, sq_nonneg μ]
+  have hmassδ : (DetuningGap.lightGap (detuneFor a μ) / a) ^ 2 = μ ^ 2 := by
+    rw [← hδdef, hgapδ, mul_div_cancel_left₀ _ ha.ne']
+  have hμy' : μ ≤ Real.sqrt (SpatialContinuum.psq p +
+      (DetuningGap.lightGap (W FixedWalk.fixedRates -
+        (W FixedWalk.fixedRates - δ)) / a) ^ 2) := by
+    rw [hWδ, hgapδ]
+    have hdiv : (a * μ / a) ^ 2 = μ ^ 2 := by field_simp [ha.ne']
+    simpa [hdiv] using hμy
+  have hδ0' : 0 ≤ W FixedWalk.fixedRates - (W FixedWalk.fixedRates - δ) := by
+    rwa [hWδ]
+  have huniform := fermion_energy_uniform ha p hp1 hδ0' E (by
+    simpa [hWδ, hδdef] using hE) hE0 hμ hμy'
+  have huniform' : |E / a - Real.sqrt (SpatialContinuum.psq p + μ ^ 2)| ≤
+      (13 / 12 * a ^ 2 * SpatialContinuum.psq p ^ 2 +
+        SpatialContinuum.psq p * (2 * δ + a ^ 2 * SpatialContinuum.psq p) *
+          ((δ + a ^ 2 * SpatialContinuum.psq p) ^ 2 + δ ^ 2)) / μ := by
+    simpa [hmassδ, hδdef] using huniform
+  have hPle : SpatialContinuum.psq p ≤ 3 * R ^ 2 := by
+    have hsum : SpatialContinuum.psq p = ∑ j, p j ^ 2 := rfl
+    rw [hsum, Fin.sum_univ_three]
+    have h0 : p 0 ^ 2 ≤ R ^ 2 := by
+      rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (hp 0) 2
+    have h1 : p 1 ^ 2 ≤ R ^ 2 := by
+      rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (hp 1) 2
+    have h2 : p 2 ^ 2 ≤ R ^ 2 := by
+      rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (hp 2) 2
+    linarith
+  have hQ0 : 0 ≤ 3 * R ^ 2 := by nlinarith [hR0, sq_nonneg R]
+  have ha2 : 0 ≤ a ^ 2 := sq_nonneg a
+  have hcoefP : 0 ≤ 2 * δ + a ^ 2 * SpatialContinuum.psq p := by
+    nlinarith [hδ0, mul_nonneg ha2 hP0]
+  have hcoefQ : 0 ≤ 2 * δ + a ^ 2 * (3 * R ^ 2) := by
+    nlinarith [hδ0, mul_nonneg ha2 hQ0]
+  have hinnerP0 : 0 ≤ δ + a ^ 2 * SpatialContinuum.psq p := by
+    nlinarith [hδ0, mul_nonneg ha2 hP0]
+  have hinner_le : (δ + a ^ 2 * SpatialContinuum.psq p) ^ 2 + δ ^ 2 ≤
+      (δ + a ^ 2 * (3 * R ^ 2)) ^ 2 + δ ^ 2 := by
+    have h1 : δ + a ^ 2 * SpatialContinuum.psq p ≤ δ + a ^ 2 * (3 * R ^ 2) := by
+      nlinarith [mul_le_mul_of_nonneg_left hPle ha2]
+    nlinarith [pow_le_pow_left₀ hinnerP0 h1 2]
+  have hterm1 : 13 / 12 * a ^ 2 * SpatialContinuum.psq p ^ 2 ≤
+      13 / 12 * a ^ 2 * (3 * R ^ 2) ^ 2 := by
+    nlinarith [pow_le_pow_left₀ hP0 hPle 2, ha2]
+  have hterm2 : SpatialContinuum.psq p *
+        (2 * δ + a ^ 2 * SpatialContinuum.psq p) *
+          ((δ + a ^ 2 * SpatialContinuum.psq p) ^ 2 + δ ^ 2) ≤
+      3 * R ^ 2 * (2 * δ + a ^ 2 * (3 * R ^ 2)) *
+        ((δ + a ^ 2 * (3 * R ^ 2)) ^ 2 + δ ^ 2) := by
+    calc SpatialContinuum.psq p *
+          (2 * δ + a ^ 2 * SpatialContinuum.psq p) *
+            ((δ + a ^ 2 * SpatialContinuum.psq p) ^ 2 + δ ^ 2)
+        ≤ (3 * R ^ 2) * (2 * δ + a ^ 2 * SpatialContinuum.psq p) *
+            ((δ + a ^ 2 * SpatialContinuum.psq p) ^ 2 + δ ^ 2) :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hPle hcoefP)
+            (by positivity)
+      _ ≤ (3 * R ^ 2) * (2 * δ + a ^ 2 * (3 * R ^ 2)) *
+            ((δ + a ^ 2 * SpatialContinuum.psq p) ^ 2 + δ ^ 2) :=
+          mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left (by nlinarith [mul_le_mul_of_nonneg_left hPle ha2])
+              hQ0) (by positivity)
+      _ ≤ (3 * R ^ 2) * (2 * δ + a ^ 2 * (3 * R ^ 2)) *
+            ((δ + a ^ 2 * (3 * R ^ 2)) ^ 2 + δ ^ 2) :=
+          mul_le_mul_of_nonneg_left hinner_le
+            (mul_nonneg hQ0 hcoefQ)
+  have hnum : (13 / 12 * a ^ 2 * SpatialContinuum.psq p ^ 2 +
+        SpatialContinuum.psq p * (2 * δ + a ^ 2 * SpatialContinuum.psq p) *
+          ((δ + a ^ 2 * SpatialContinuum.psq p) ^ 2 + δ ^ 2)) ≤
+      (13 / 12 * a ^ 2 * (3 * R ^ 2) ^ 2 +
+        3 * R ^ 2 * (2 * δ + a ^ 2 * (3 * R ^ 2)) *
+          ((δ + a ^ 2 * (3 * R ^ 2)) ^ 2 + δ ^ 2)) := by
+    linarith [hterm1, hterm2]
+  refine huniform'.trans ?_
+  rw [etaBound, hδdef]
+  exact div_le_div_of_nonneg_right hnum hμ.le
+
+set_option maxHeartbeats 1600000 in
+theorem etaBound_tendsto {μ R : ℝ} (hμ : 0 < μ) :
+    Tendsto (fun a => etaBound a μ R) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
+  have _ : μ ≠ 0 := hμ.ne'
+  have hcont : Continuous (fun a => etaBound a μ R) := by
+    unfold etaBound detuneFor
+    fun_prop
+  have h0 : etaBound 0 μ R = 0 := by
+    simp [etaBound, detuneFor]
+  have h : Tendsto (fun a => etaBound a μ R) (nhds 0) (nhds (etaBound 0 μ R)) :=
+    hcont.tendsto 0
+  rw [h0] at h
+  exact h.mono_left nhdsWithin_le_nhds
 
 end PMKAutomaton.RootFermion

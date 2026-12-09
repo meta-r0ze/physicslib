@@ -48,13 +48,10 @@ the continuous match is the coefficients' scheme. B9: the enclosure
 below.
 
 **Open:**
-1. **Fermion energies** (PMAction TODO, the fermion line): the line is the aligned-root one and meets
-   Reisz's conditions (PMKAutomaton `RootFermion`); its light branch's uniform bound for the
-   real-emission readings is left.
-2. **W factor application** (`wPropagator`): an integrated bound for the higher-order, longitudinal
+1. **W factor application** (`wPropagator`): an integrated bound for the higher-order, longitudinal
    and massive-daughter terms (each below `1e-10` of the rate).
-3. **Tau daughters** (`runningCoupling`): massive-daughter radiative and W effects.
-4. **Optional Lean proofs** of the cited mathematics: Reisz's theorem, F1, the two-loop values.
+2. **Tau daughters** (`runningCoupling`): massive-daughter radiative and W effects.
+3. **Optional Lean proofs** of the cited mathematics: Reisz's theorem, F1, the two-loop values.
 
 Related outside Decay: PMAction's polarization continuum matching (uses B1 and B6), PMConstants'
 W/Z remainder (about +0.009 in `Delta r`: vertex, box and Higgs terms, the same machinery at one
