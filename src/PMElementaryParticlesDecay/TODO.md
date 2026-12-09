@@ -41,8 +41,11 @@ continuum inclusive integral (`= F1`, integral `π² − 25/4`) is mathematics (
 
 **Open, in order** (B4 is the critical path; B6 to B9 need its integrand):
 1. **B4 The substrate's one-loop rate is the continuum's** (the last `model` premise of the
-   radiative factor). (i) The Dirac numerators as bounded multipliers of the zone kernels (vertex:
-   `ShiftedZone.zone_shifted`; real emission: `StateCounting.phaseSpace_tendsto`). (ii) The joint
+   radiative factor). (i) The Dirac numerators: constant and linear numerators are done
+   (PMAction `SubstrateLimit.vertex_tendsto`, by dominated convergence with the spacing-uniform bound
+   `combined_lower_uniform`); open: the quadratic (UV) numerator as the vertex-minus-self-energy
+   difference (`LoopWard.loop_ward` ties them; the difference kernel decays like `|k|⁻⁶`), and the
+   real-emission numerators (`StateCounting.phaseSpace_tendsto`). (ii) The joint
    limit, spacing to zero and volume to infinity, in the soft-photon region: at every finite torus
    the inclusive rate is one finite norm (`InclusiveRate.optical`), so no subtraction is needed;
    what remains is that the soft region's share is uniform in the two limits.
