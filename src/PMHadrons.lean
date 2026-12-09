@@ -14,6 +14,7 @@ import PMHadrons.EventPassages
 import PMHadrons.Values
 import PMHadrons.AxialCount
 import PMHadrons.SpinFlavour
+import PMHadrons.StrongDressing
 
 /-! # PMHadrons
 

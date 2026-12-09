@@ -29,6 +29,13 @@ tests of other results.
   term, matching K0; K+'s proposed `+D pi` is the one left over. Decide it with the derived kaon
   residuals.
 
+## Common colour read scale μ*
+
+`ReadoutScale` reads the colour rows as MS-bar masses `m_q(μ*)` at one common scale. With the E8
+`α_s` and PDG masses the rows sit at `μ ≈ 2.61 (s), 2.56 (c), 2.38 (b) GeV`; that is a check, not an
+input. Derive `μ*` on E8. `StrongDressing.h_bounds` carries `μ* ∈ [m_τ, bottomRow]`; the
+five-loop coefficient `c5 ∈ [0, 566]` is the other open model input.
+
 ## Composites and stability
 
 - `Nucleon` keeps its own `Quark`/`Colour` slot types over the same channels as `Composite`
@@ -57,7 +64,8 @@ function of the vector current is a substrate quantity: a positive sum of poles 
 (`PMAction.SpectralForm.dispersive_rate`). It gives:
 - hadronic `Delta alpha` (PMConstants W/Z, about `0.028`);
 - the muon's hadronic two-loop term, `−0.042 (α/π)²` (Decay);
-- the strong dressing `h` of a quark pair at the tau mass (Decay `tauHadronic`, about 1.213).
+- the strong dressing `h` of a quark pair at the tau mass is now derived on the FOPT/RGE side
+  (`StrongDressing.h_bounds`); a spectral determination would test the model inputs `μ*` and `c5`.
 
 ## Dressing (after the weak widths)
 

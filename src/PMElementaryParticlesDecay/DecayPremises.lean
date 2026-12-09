@@ -143,7 +143,18 @@ def premisesOf : Factor → List Premise
       "MuonDecay.w_application: the true factor lies in (1.00000105, 1.0000011), containing wFactor; MuonDecay.muonLifetime_true: the lifetime enclosure holds for every factor there"⟩]
  | .tauHadronic =>
    [⟨"parton channel count: one contact process per colour", upstream, "PMSubstrate.E8Values (colour axes); FinalChannels"⟩,
-    ⟨"strong dressing h of a quark pair at the tau mass", model, "supplied (about 1.213); belongs with PMHadrons"⟩]
+    ⟨"alpha_s^(nf=3)(m_tau) interval", mathematics,
+      "value of the defined four-loop RGE flow from the E8 alpha_s(M_Z), E8 tree M_Z and E8 colour rows; tools/strong_running_check.py; PMHadrons.StrongDressing.asMtau_lo, asMtau_hi"⟩,
+    ⟨"FOPT coefficients through order four: 1, 5.20232, 26.3659, 127.079", mathematics,
+      "Baikov-Chetyrkin-Kuehn, PRL 101 (2008) 012002; PMHadrons.StrongDressing.rtauCoeff"⟩,
+    ⟨"fifth-order bound c5 in [0, 2 x 283]", model,
+      "Beneke-Jamin estimate c5 = 283 (JHEP 0809:044, eq. c51); PMHadrons.StrongDressing.c5Estimate, c5Max"⟩,
+    ⟨"common colour read scale mu* in [m_tau, bottomRow]", model,
+      "PMFermionConstants.ReadoutScale: colour rows are MS-bar masses m_q(mu*) at one common scale; derive mu* on E8 (open)"⟩,
+    ⟨"S_EW resummation allowance [0, 0.001]", model,
+      "Erler hep-ph/0211345 quotes 1.0201; PMHadrons.StrongDressing.sEW_lo, sEW_hi"⟩,
+    ⟨"strong dressing h of a quark pair at the tau mass", upstream,
+      "derived interval: PMHadrons.StrongDressing.h_bounds, 1.207 < h < 1.226"⟩]
 
 theorem premises_nonempty (f : Factor) : premisesOf f ≠ [] := by
  cases f <;> simp [premisesOf]

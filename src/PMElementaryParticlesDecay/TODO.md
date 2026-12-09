@@ -20,7 +20,9 @@ The bridge is done ([OVERVIEW](OVERVIEW.md#substrate-to-continuum-bridge)). Open
 
    The substrate's inclusive rate is one forward amplitude (`InclusiveRate.optical`), all orders at
    once; the loop expansion is its series in `α` (through three loops, orders four to six bounded).
-2. **Strong dressing** (`tauHadronic`): `h` at the tau mass, a PMHadrons item.
+2. **Strong dressing** (`tauHadronic`): `h` at the tau mass is derived in
+   `PMHadrons.StrongDressing.h_bounds` (interval `1.207-1.226`). Open: the common colour read scale
+   `μ*` and the fifth-order bound `c5 ∈ [0, 566]`.
 3. **Optional Lean proofs** of the cited mathematics: Reisz's theorem, F1, the two-loop values, the W
    moments and longitudinal terms (W2, W3), the massive-daughter one-loop shift.
 4. **Orders four to six** (`model`: `|c_n| ≤ 1000`). Each `c_n` is the value of a defined continuum

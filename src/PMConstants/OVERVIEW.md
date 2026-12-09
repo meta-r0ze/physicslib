@@ -44,7 +44,7 @@ the upstream APIs. The nonnegative queue form and absolute-backlog form agree
 | Packet hypercharge | `RequirementTable.packetHypercharge` with `CarrierRepresentation.carrierStandard` | The left wall reads the axis. The right wall adds the signed link charge. `PacketGaugeActions.hyperchargeOperator` and `ChannelOccupancy.hyperchargeThirds` use the same table. |
 | Conjugate hypercharge | `Hypercharge.conjugate` | Reverse the sign of the entries and exchange the labels in the right-wall pairs. |
 | Wall gap | `LinkGapLaw.gapA`, `gapB` | Read a detuning gap in cutoff units (the wall/wire mechanism, mixing only; masses are FC rows, `kappa = 1`, FC `RowRecord.row_kappa`). |
-| Running thresholds | `StrongRunning.three_flavours_inflate` | Thresholds enter as positive log intervals; colour counts have no absolute scale-free value (`PMFermionConstants.ReadoutScale`). |
+| Running thresholds | `StrongRunning.three_flavours_inflate` | Thresholds enter as positive log intervals; colour counts have no absolute scale-free value (`PMFermionConstants.ReadoutScale`). The `α_s^(3)(m_τ)` flow and the thresholds from the rows at `μ*` are in `PMHadrons.StrongDressing`. |
 | Scalar stiffness cost | `PMConstants.scalarStiffnessCost` | The partition gives twice the scalar coupling. `ScalarLedger.twice_scalarGain_eq_stiffnessCost` relates it to the scalar gain. |
 | Doublet repair chart | `ReferenceDirections.RepairDisplacement`, `ReferenceDirections.DoubletChart` | Use one reference doublet and one chart for the coherent and gauge repairs. |
 | Fine-structure constant | `Values.alpha` | Read `PMSubstrate.causalCoupling`. |
