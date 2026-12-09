@@ -569,6 +569,7 @@ lemma diff_far {c C x W D : ℝ} (hc : 0 ≤ c) (hC : 0 ≤ C) (hx1 : 1 ≤ x)
     rw [← e]; ring
   nlinarith [mul_le_mul_of_nonneg_left h8 hcC]
 
+set_option maxHeartbeats 1600000 in
 /-- **The vertex minus the self-energy, with the quadratic (UV) numerator.** Two combined kernels
 of the same total weight (a vertex and a self-energy, each with a positive mass part), multiplied
 by a substrate numerator bounded by `c(1 + |k|)²`: the difference has the continuum limit. The
@@ -637,7 +638,8 @@ theorem vertex_diff_tendsto {u v m1 m2 l2 u' v' n1 n2 l2' c : ℝ} {p q p' q' : 
       refine (diff_near hc hC hμ hx0 hkR hW hD').trans ?_
       apply div_le_div_of_nonneg_right _ (by positivity)
       have : 0 ≤ 3 * c * C * 65536 * π ^ 8 := by positivity
-      linarith
+      rw [hKdef]
+      linarith only [this]
     · have hkP : 2 * π * P ≤ ‖k‖ := by linarith
       have hA := combined_lower_uniform ha hu hv huv hm1 hm2 hl hk hpP hqP hkP
       have hB := combined_lower_uniform ha hu' hv' huv' hn1 hn2 hl' hk hp'P hq'P hkP
@@ -653,7 +655,8 @@ theorem vertex_diff_tendsto {u v m1 m2 l2 u' v' n1 n2 l2' c : ℝ} {p q p' q' : 
       refine (diff_far hc hC (by linarith) hW hD').trans ?_
       apply div_le_div_of_nonneg_right _ (by positivity)
       have : 0 ≤ 3 * c * C * (1 + R) ^ 8 / μ ^ 4 := by positivity
-      linarith
+      rw [hKdef]
+      linarith only [this]
   · intro k
     have hlimA : Tendsto (fun a => 1 /
         combined a u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) ^ 3) (𝓝[>] 0)
