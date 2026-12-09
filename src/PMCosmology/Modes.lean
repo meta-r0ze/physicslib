@@ -1,36 +1,30 @@
 import PMCosmology.Primordial
-import PMAction.RealSpaceFourier
+import PMKAutomaton.AlignedRootWalk
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
 # Modes: the substrate's Fourier block, and a generic free-mode lemma
 
-**The substrate mode structure is not chosen here.** Paper II's real-space split update
-has discrete Fourier blocks: `PMAction.RealSpaceFourier.hat_update` proves each Fourier
-coefficient evolves by its momentum-space block, and `eigen_iff` identifies the torus
-spectrum with the union of those block spectra. That is what the E8 update actually has,
-and `substrate_mode_evolves` below re-exports it.
+**The substrate mode structure is not chosen here.** The real-space root walk acts on every
+lattice plane wave by its momentum symbol: `PMKAutomaton.AlignedRootWalk.run_plane` proves that a
+root word maps the plane wave `χ(z) v` to `χ(z) (S v)`, with `S` the ordered product of the root
+symbols. That is what the E8 update actually has, and `substrate_mode_evolves` below re-exports it.
 
 The generic `mode k A φ t = A cos(kt+φ)` is **only a test function** for the linear ODE
 `h'' + k²h = 0`; it is *not* the substrate mode. It is used solely to state the negative
 structural fact that a source-free linear equation does not fix the amplitude/power. The
-physical spectrum needs the substrate blocks (`hat_update`) plus initial data or a source;
+physical spectrum needs the substrate blocks (`run_plane`) plus initial data or a source;
 this module makes no spectrum claim.
 -/
 
 noncomputable section
 namespace PMCosmology.Modes
 open Real
-open Matrix PMAction PMAction.RealSpaceFourier
+open Matrix PMAction
 
-/-- **The substrate's actual mode evolution** (re-export): a Fourier coefficient of the
-real-space split update at lattice momentum `m` evolves by its momentum block. This is
-the E8-grounded mode evolution, not a chosen ODE. -/
-theorem substrate_mode_evolves (n : ℕ) (τ : ℝ)
-    (ψ : Lat n × PMAction.ConcreteFermion.Sites → ℂ) (m : Lat n) :
-    hat n (VacuumSplit.update (n + 1) τ *ᵥ ψ) m =
-      VacuumSplit.momentumUpdate (kvec n (cvec n m)) τ *ᵥ hat n ψ m :=
-  hat_update n τ ψ m
+/-- **The substrate's actual mode evolution** (re-export): a lattice plane wave evolves under a
+root word by the word's momentum symbol. This is the E8-grounded mode evolution, not a chosen ODE. -/
+alias substrate_mode_evolves := PMKAutomaton.AlignedRootWalk.run_plane
 
 /-- A **generic** Fourier test function `A cos(k t + φ)` (not the substrate mode). -/
 def mode (k A φ : ℝ) : ℝ → ℝ := fun t => A * Real.cos (k * t + φ)

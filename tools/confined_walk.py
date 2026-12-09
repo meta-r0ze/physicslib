@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Confined split-step walk: face closures of PMAction's split update (comparison tool).
 
-PMAction's substrate update (SplitUpdate, WilsonSplit) is the on-site coin
+PMAction's split update (SplitUpdate) is the on-site coin
 exp(-i tau H0) times one rotation cos(tau) + i sin(tau) N_j per axis. N_j must be a
 Hermitian involution (N_j^2 = 1): that is what makes each step exactly unitary and
 strictly local. On a periodic lattice N_j = P (x) c_j + P^T (x) c_j^dag, with

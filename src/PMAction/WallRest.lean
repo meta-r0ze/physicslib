@@ -1,3 +1,4 @@
+import PMAction.WallCoin
 import PMAction.RootLinkSymbol
 import PMAction.WallSeesaw
 import PMAction.WallDispersion
@@ -244,13 +245,13 @@ theorem directed_ne_adjoint : domainLink ≠ domainLinkᴴ := by
 It is not an equality between a finite unitary coin and a Hamiltonian. -/
 theorem directed_generator (R delta : ℝ) (hR : R ≠ 0) :
     (R : ℂ) • (domainLink+domainLinkᴴ) +
-      (delta : ℂ) • VacuumSplit.beta8 =
+      (delta : ℂ) • WallCoin.beta8 =
       (R : ℂ) • DomainWallSpectrum.H 0 beta gamma (delta/R) := by
   have hd : (R : ℂ)*((delta/R : ℝ) : ℂ) = delta := by
     exact_mod_cast (mul_div_cancel₀ delta hR)
   push_cast at hd
   simp [domainLink, fromBlocks_conjTranspose, hop_pair_admissible.2.1,
-    DomainWallSpectrum.H, VacuumSplit.beta8, smul_add]
+    DomainWallSpectrum.H, WallCoin.beta8, smul_add]
   ext (i|i) (j|j) <;> simp [fromBlocks, ← mul_assoc, hd]
 
 /-- The conditional scaled Hamiltonian has the existing light eigenvalue.
@@ -258,7 +259,7 @@ This does not assert that the directed coefficient descends to a root Family. -/
 theorem directed_light_eigenvalue (R delta : ℝ) (hR : 0 < R) :
     ∃ psi : Sites → ℂ, psi ≠ 0 ∧
       ((R : ℂ) • (domainLink+domainLinkᴴ) +
-        (delta : ℂ) • VacuumSplit.beta8) *ᵥ psi =
+        (delta : ℂ) • WallCoin.beta8) *ᵥ psi =
         ((R*DetuningGap.lightGap (delta/R) : ℝ) : ℂ) • psi := by
   obtain ⟨psi, hn, he⟩ := light_eigenvalue (delta/R)
   refine ⟨psi, hn, ?_⟩

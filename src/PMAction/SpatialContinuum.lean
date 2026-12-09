@@ -14,7 +14,7 @@ At lattice momentum `k = a p` (spacing `a`, continuum momentum `p`):
   relativistic dispersion with unit speed;
 * `heavy_decouples`: the heavy branch has `E²/a² ≥ 1/a²` and leaves the spectrum.
 
-On the torus of `RealSpaceFourier`, `kOf c = 2πc/(n+1) = a·(2πc/L)` with `a = L/(n+1)`.
+On a periodic torus of `n+1` sites, the momentum `2πc/(n+1) = a·(2πc/L)` with `a = L/(n+1)`.
 The statement is about the Hamiltonian dispersion; the time discretization is the separate
 `PathError` bound. No physical light mass is produced here: the light-branch Wilson mass is at
 most `a⁴|p|⁴/4` in lattice units and vanishes in the limit.

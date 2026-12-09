@@ -169,9 +169,8 @@ question for the physics test, not for this branch.
   unique minimizer" shape appears in the framework's selection results
   (`SelectionSymmetry.unique_minimizer_fixed`, `Vacuum.least_rank_most_persistent`, E6's
   `probability_uniform_of_const_weight`) — worth reusing wherever an input is a count.
-- **Complementary gap halves.** `DefectGap` (diagonal cost) and the pre-existing linearized
-  Hessian/Schur gap (`SplitGap`, `VacuumSchur`, `JointVacuumGap`,
-  `CompactSplitGap`) are the two halves of a transfer-matrix gap; for the distinction substrate the
+- **Complementary gap halves.** `DefectGap` (diagonal cost) and a linearized Hessian/Schur gap
+  (the retired cubic split had one; git history) are the two halves of a transfer-matrix gap; for the distinction substrate the
   volume-uniform off-diagonal control is now supplied by the cluster expansion in `MassGap/`.
 - **Cluster expansion ⇒ gap.** A weight `p^(count of local distinctions)` with `p` small gives
   contour polymers, Dobrushin convergence, a supersolution decay bound and a volume-uniform

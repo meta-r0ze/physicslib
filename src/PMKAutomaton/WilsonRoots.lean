@@ -2,7 +2,7 @@ import PMKAutomaton.SpinRootFamily
 import PMKAutomaton.GradedWalls
 import PMAction.LocalUnitary
 import PMAction.ReferenceDetuning
-import PMAction.VacuumSplit
+import PMAction.WallCoin
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
@@ -190,7 +190,7 @@ def family : Family where
 def W (a : Fin 3 → ℝ) : ℝ := 6*a 0+6*a 1+12*a 2
 
 
-theorem link_rest (r : Root) : RootLinkSymbol.matrix (link r) 1=VacuumSplit.beta8 := by
+theorem link_rest (r : Root) : RootLinkSymbol.matrix (link r) 1=WallCoin.beta8 := by
   have hs : coefficient r+(coefficient r)ᴴ=ConcreteFermion.beta := by
     simp [coefficient,along_formula,conjTranspose_add,conjTranspose_smul,
       ConcreteFermion.beta_hermitian.eq,(PinAction.spatial_hermitian _).eq,RCLike.star_def]
@@ -198,15 +198,15 @@ theorem link_rest (r : Root) : RootLinkSymbol.matrix (link r) 1=VacuumSplit.beta
   simp only [RootLinkSymbol.matrix,one_smul,star_one,link,fromBlocks_conjTranspose]
   rw [fromBlocks_add]
   simp only [conjTranspose_zero,zero_add,hs]
-  simp [VacuumSplit.beta8]
+  simp [WallCoin.beta8]
 
 theorem rest_sum (a : Fin 3 → ℝ) :
     (order.map fun r => (a (rootKind r) : ℂ) • RootLinkSymbol.matrix (link r) 1).sum=
-      (W a : ℂ) • VacuumSplit.beta8 := by
+      (W a : ℂ) • WallCoin.beta8 := by
   simp_rw [link_rest]
   have h (xs : List Root) :
-      (xs.map fun r => (a (rootKind r) : ℂ) • VacuumSplit.beta8).sum=
-        (((xs.map fun r => a (rootKind r)).sum : ℝ) : ℂ) • VacuumSplit.beta8 := by
+      (xs.map fun r => (a (rootKind r) : ℂ) • WallCoin.beta8).sum=
+        (((xs.map fun r => a (rootKind r)).sum : ℝ) : ℂ) • WallCoin.beta8 := by
     induction xs with
     | nil => simp
     | cons r xs ih => simp only [List.map_cons,List.sum_cons,ih,Complex.ofReal_add,add_smul]
@@ -223,7 +223,7 @@ theorem rest_hamiltonian (a : Fin 3 → ℝ) (m0 : ℝ) :
     (order.map fun r => (a (rootKind r) : ℂ) • RootLinkSymbol.matrix (link r) 1).sum+onsite m0=
       DomainWallSpectrum.H 0 ConcreteFermion.beta gamma (W a-m0) := by
   rw [rest_sum]
-  simp only [VacuumSplit.beta8,onsite,fromBlocks_smul,fromBlocks_add,DomainWallSpectrum.H,zero_add,smul_zero]
+  simp only [WallCoin.beta8,onsite,fromBlocks_smul,fromBlocks_add,DomainWallSpectrum.H,zero_add,smul_zero]
   congr 1 <;> ext i j <;> simp [Complex.real_smul,sub_eq_add_neg] <;> ring
 
 theorem massless_iff (a : Fin 3 → ℝ) (m0 : ℝ) :

@@ -1,3 +1,4 @@
+import PMAction.WallCoin
 import PMAction.AlignedWalk
 import PMAction.SignedSpectrum
 
@@ -7,7 +8,6 @@ import PMAction.SignedSpectrum
 These factors reuse the native Clifford coefficients. The map from a root
 to a Clifford direction and its Fourier phase is explicit input. Full
 clock-group covariance of that map is not inferred from equal scalar weights.
-The symmetric order differs from the old ordered cubic split at finite tick.
 
 At zero momentum every Clifford hop is beta8. Symmetric beta compensation
 around the existing wall coin then gives exactly wallCoin(wallRate*t).
@@ -25,8 +25,8 @@ variable {R : Type*}
 
 /-- The existing native directional symbol as a normalized hop. -/
 def momentumHop (j : Fin 3) (q : ℝ) : Hop Sites :=
-  ⟨WilsonSplit.directionSymbol j q, VacuumIteration.direction_hermitian j q,
-    by rw [VacuumIteration.direction_square, one_mul]⟩
+  ⟨WallCoin.directionSymbol j q, WallCoin.direction_hermitian j q,
+    by rw [WallCoin.direction_square, one_mul]⟩
 
 def symbol (direction : R → Fin 3) (phase : R → ℝ) (rate : R → ℝ)
     (rs : List R) (Q : ℝ → Matrix Sites Sites ℂ) (t : ℝ) : Matrix Sites Sites ℂ :=
@@ -53,66 +53,65 @@ theorem rotation_word {n : Type*} [Fintype n] [DecidableEq n]
 
 theorem rest_word (direction : R → Fin 3) (rate : R → ℝ) (rs : List R) (t : ℝ) :
     word (fun r => momentumHop (direction r) 0) rate rs t =
-      VacuumSplit.rotation ((rs.map rate).sum*t) := by
+      WallCoin.rotation ((rs.map rate).sum*t) := by
   have hf (r) : rotate (momentumHop (direction r) 0) (rate r*t) =
-      LocalUnitary.rotation VacuumSplit.beta8 (rate r*t) := by
-    rw [rotate_of_square _ (VacuumIteration.direction_square _ _)]
-    rw [show (momentumHop (direction r) 0).matrix=VacuumSplit.beta8 from
-      VacuumSplit.direction_zero _]
+      LocalUnitary.rotation WallCoin.beta8 (rate r*t) := by
+    rw [rotate_of_square _ (WallCoin.direction_square _ _)]
+    rw [show (momentumHop (direction r) 0).matrix=WallCoin.beta8 from
+      WallCoin.direction_zero _]
   simp only [word, hf]
-  exact rotation_word _ VacuumSplit.beta8_square rate rs t
+  exact rotation_word _ WallCoin.beta8_square rate rs t
 
 /-- Symmetric beta compensation of any supplied on-site path. -/
 def compensatedCoin (totalRate : ℝ) (central : ℝ → Matrix Sites Sites ℂ) (t : ℝ) :=
-  VacuumSplit.rotation (-(totalRate*t/2))*central t*VacuumSplit.rotation (-(totalRate*t/2))
+  WallCoin.rotation (-(totalRate*t/2))*central t*WallCoin.rotation (-(totalRate*t/2))
 
 theorem compensatedCoin_unitary (totalRate : ℝ) (central : ℝ → Matrix Sites Sites ℂ)
     (hc : ∀ t, central t ∈ unitary (Matrix Sites Sites ℂ)) (t : ℝ) :
     compensatedCoin totalRate central t ∈ unitary (Matrix Sites Sites ℂ) :=
-  (unitary _).mul_mem ((unitary _).mul_mem (VacuumSplit.rotation_unitary _)
-    (hc t)) (VacuumSplit.rotation_unitary _)
+  (unitary _).mul_mem ((unitary _).mul_mem (WallCoin.rotation_unitary _)
+    (hc t)) (WallCoin.rotation_unitary _)
 
 /-- Exact rest matrix, before choosing its on-site generator or eigenbasis. -/
 theorem rest_symbol_for_coin (direction : R → Fin 3) (rate : R → ℝ) (rs : List R)
     (central : ℝ → Matrix Sites Sites ℂ) (t : ℝ) :
     symbol direction (fun _ => 0) rate rs (compensatedCoin (rs.map rate).sum central) t=central t := by
   simp only [symbol, tick, rest_word, List.map_reverse, List.sum_reverse, compensatedCoin]
-  have hi : VacuumSplit.rotation ((rs.map rate).sum*(t/2)) *
-      VacuumSplit.rotation (-((rs.map rate).sum*t/2))=1 := by
-    unfold VacuumSplit.rotation
-    rw [rotation_add _ VacuumSplit.beta8_square]
-    convert rotation_zero VacuumSplit.beta8 using 1; ring_nf
-  have hi' : VacuumSplit.rotation (-((rs.map rate).sum*t/2)) *
-      VacuumSplit.rotation ((rs.map rate).sum*(t/2))=1 := mul_eq_one_comm.mp hi
+  have hi : WallCoin.rotation ((rs.map rate).sum*(t/2)) *
+      WallCoin.rotation (-((rs.map rate).sum*t/2))=1 := by
+    unfold WallCoin.rotation
+    rw [rotation_add _ WallCoin.beta8_square]
+    convert rotation_zero WallCoin.beta8 using 1; ring_nf
+  have hi' : WallCoin.rotation (-((rs.map rate).sum*t/2)) *
+      WallCoin.rotation ((rs.map rate).sum*(t/2))=1 := mul_eq_one_comm.mp hi
   calc
-    _ = (VacuumSplit.rotation ((rs.map rate).sum*(t/2))*
-      VacuumSplit.rotation (-((rs.map rate).sum*t/2))) * central t *
-      (VacuumSplit.rotation (-((rs.map rate).sum*t/2))*
-      VacuumSplit.rotation ((rs.map rate).sum*(t/2))) := by noncomm_ring
+    _ = (WallCoin.rotation ((rs.map rate).sum*(t/2))*
+      WallCoin.rotation (-((rs.map rate).sum*t/2))) * central t *
+      (WallCoin.rotation (-((rs.map rate).sum*t/2))*
+      WallCoin.rotation ((rs.map rate).sum*(t/2))) := by noncomm_ring
     _ = _ := by rw [hi, hi', one_mul, mul_one]
 
 
 /-- Existing wall dynamics. wallRate scales the wall link, not the detuning beta term. -/
 def restCoin (totalRate wallRate : ℝ) : ℝ → Matrix Sites Sites ℂ :=
-  compensatedCoin totalRate (fun t => VacuumSplit.wallCoin (wallRate*t))
+  compensatedCoin totalRate (fun t => WallCoin.wallCoin (wallRate*t))
 
 theorem restCoin_unitary (totalRate wallRate t : ℝ) :
     restCoin totalRate wallRate t ∈ unitary (Matrix Sites Sites ℂ) :=
-  compensatedCoin_unitary _ _ (fun _ => VacuumSplit.wallCoin_unitary _) t
+  compensatedCoin_unitary _ _ (fun _ => WallCoin.wallCoin_unitary _) t
 
 theorem rest_symbol (direction : R → Fin 3) (rate : R → ℝ) (rs : List R)
     (wallRate t : ℝ) :
     symbol direction (fun _ => 0) rate rs (restCoin (rs.map rate).sum wallRate) t=
-      VacuumSplit.wallCoin (wallRate*t) :=
+      WallCoin.wallCoin (wallRate*t) :=
   rest_symbol_for_coin direction rate rs _ t
 
 /-- Kernel modes remain fixed in the assembled rest family. -/
 theorem rest_vacuum (direction : R → Fin 3) (rate : R → ℝ) (rs : List R)
-    (wallRate t : ℝ) (v : Sites → ℂ) (hv : VacuumSplit.wall*ᵥv=0) :
+    (wallRate t : ℝ) (v : Sites → ℂ) (hv : WallCoin.wall*ᵥv=0) :
     symbol direction (fun _ => 0) rate rs (restCoin (rs.map rate).sum wallRate) t *ᵥv=v := by
   rw [rest_symbol]
-  rw [← VacuumSplit.origin_update]
-  exact VacuumSplit.vacuum_preserved _ v hv
+  exact WallCoin.wallCoin_fixes_kernel _ v hv
 
 /-- General eigenmode functional calculus, including the stationary reference. -/
 theorem exponential_eigenvector {n : Type*} [Fintype n] [DecidableEq n]
@@ -141,10 +140,10 @@ theorem exponential_eigenvector {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Active wall energies E=+1 and E=-1 have opposite phases and one rest magnitude. -/
 theorem rest_eigenphase (direction : R → Fin 3) (rate : R → ℝ) (rs : List R)
-    (wallRate t E : ℝ) (v : Sites → ℂ) (hv : VacuumSplit.wall*ᵥv=(E : ℂ) • v) :
+    (wallRate t E : ℝ) (v : Sites → ℂ) (hv : WallCoin.wall*ᵥv=(E : ℂ) • v) :
     symbol direction (fun _ => 0) rate rs (restCoin (rs.map rate).sum wallRate) t *ᵥv=
       Complex.exp ((-Complex.I*(wallRate*t : ℝ))*E) • v := by
-  rw [rest_symbol, VacuumSplit.wallCoin]
+  rw [rest_symbol, WallCoin.wallCoin]
   exact exponential_eigenvector _ _ _ _ hv
 
 /-- Actual free-detuning rest operator. The parameter is not selected here. -/
@@ -153,7 +152,7 @@ def detunedCoin (totalRate delta : ℝ) : ℝ → Matrix Sites Sites ℂ :=
 
 theorem detunedCoin_unitary (totalRate delta t : ℝ) :
     detunedCoin totalRate delta t ∈ unitary (Matrix Sites Sites ℂ) :=
-  compensatedCoin_unitary _ _ (fun t => VacuumSplit.exp_unitary _ (hamiltonian_hermitian _ _) t) t
+  compensatedCoin_unitary _ _ (fun t => WallCoin.exp_unitary _ (hamiltonian_hermitian _ _) t) t
 
 theorem detuned_rest (direction : R → Fin 3) (rate : R → ℝ) (rs : List R) (delta t : ℝ) :
     symbol direction (fun _ => 0) rate rs (detunedCoin (rs.map rate).sum delta) t=

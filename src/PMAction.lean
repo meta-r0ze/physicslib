@@ -34,12 +34,6 @@ import PMAction.SignedSpectrum
 import PMAction.EnergyCounts
 import PMAction.LocalUnitary
 import PMAction.SplitUpdate
-import PMAction.PropagationBounds
-import PMAction.WilsonSplit
-import PMAction.SplitGenerator
-import PMAction.SplitSymbol
-import PMAction.VacuumSplit
-import PMAction.VacuumGenerator
 import PMAction.EventAccounting
 import PMAction.SelectedSampling
 import PMAction.SubstrateReflection
@@ -170,7 +164,6 @@ import PMAction.DifferentialRestoration
 import PMAction.FiniteLinearizationBoundary
 
 import PMAction.FixedSpace
-import PMAction.VacuumFixedSpace
 import PMAction.MainTheorem
 
 
@@ -180,25 +173,14 @@ import PMAction.MainTheorem
 
 import PMAction.IterationError
 import PMAction.MatrixEvolutionSlope
-import PMAction.VacuumIteration
 
 import PMAction.PathError
-import PMAction.VacuumErrorRate
 
-import PMAction.SplitGap
-import PMAction.CompactSplitGap
 
 import PMAction.RotationAlgebra
-import PMAction.VacuumTangent
-import PMAction.VacuumPrincipal
 
 import PMAction.EllipticLocal
-import PMAction.VacuumDifferential
 
-import PMAction.NormalizedIncrement
-import PMAction.NormalizedSchur
-import PMAction.JointVacuumGap
-import PMAction.GlobalTickInterval
 
 import PMAction.InvolutionSpectral
 
@@ -238,7 +220,6 @@ import PMAction.RectangularEvolution
 
 
 
-import PMAction.RealSpaceFourier
 import PMAction.StateCounting
 
 import PMAction.SpatialContinuum
@@ -388,5 +369,4 @@ import PMAction.Execution.WallDrives
 import PMAction.Execution.MovingRecord
 import PMAction.Execution.VacuumCell
 import PMAction.Execution.DefectPrice
-import PMAction.Execution.TickSplit
 import PMAction.Execution.HandoffUpdate

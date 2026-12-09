@@ -8,8 +8,8 @@ import Mathlib.Tactic.NoncommRing
 A tick is an ordered product of factors, each the identity plus a small increment plus a smaller
 remainder. This module bounds the product against the identity plus the summed increments, in any
 normed ring with `‖1‖ = 1`. It is the generic step of every "the tick is `exp(-iτH)` to first
-order" statement: the cubic split (`Execution.TickSplit`, which proves the four-factor case) and
-the aligned-root tick (24 roots, each twice, around an on-site factor).
+order" statement, here the aligned-root tick (24 roots, each twice, around an on-site factor,
+`RootTick.root_tick_exp`).
 
 * `mul_step`: one factor at a time. If `‖A − (1 + a)‖ ≤ ρa`, `‖B − (1 + b)‖ ≤ ρb`, `‖a‖ ≤ α`,
   `‖b‖ ≤ β`, then `‖AB − (1 + (a + b))‖ ≤ αβ + ρa(1 + β + ρb) + (1 + α)ρb`.

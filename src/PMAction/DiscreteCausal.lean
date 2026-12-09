@@ -1,4 +1,5 @@
-import PMAction.PropagationBounds
+import PMAction.SplitUpdate
+import Mathlib.Logic.Equiv.Fin.Rotate
 
 /-!
 # The causal structure the substrate update actually has

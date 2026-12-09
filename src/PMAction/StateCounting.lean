@@ -7,7 +7,7 @@ import Mathlib.Analysis.BoxIntegral.UnitPartition
 # Counting the substrate's momentum states (bridge task B1)
 
 On a periodic torus of side `L` the substrate's momenta are `2π c/L`, `c ∈ ℤ` per direction
-(`RealSpaceFourier`: `kOf = 2πc/(n+1)` in lattice units). This module counts them.
+(`2πc/(n+1)` in lattice units on `n+1` sites). This module counts them.
 
 * `mem_modes`: the integers `c` in `Ico ⌈L a/(2π)⌉ ⌈L b/(2π)⌉` are exactly those with
   `a ≤ 2πc/L < b`.

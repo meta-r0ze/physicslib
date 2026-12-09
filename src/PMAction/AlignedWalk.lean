@@ -1,7 +1,9 @@
 import PMAction.ConfinedWalk
 import PMAction.RotationAlgebra
 import PMAction.RestPhaseBridge
-import PMAction.SplitSymbol
+import PMAction.SplitUpdate
+import Mathlib.Logic.Equiv.Fin.Rotate
+import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import PMAction.RectangularEvolution
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 

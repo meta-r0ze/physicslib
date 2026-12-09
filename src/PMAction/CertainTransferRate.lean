@@ -21,7 +21,8 @@ Under an update `e^{−iτH}` (the open PMAction item "Update as `e^{−iHt}` on
 **Consequence for the wire (PMAction REVIEW (retired; git history), extension "Absolute event clock").** The light-mode reduction and a heavy
 state that persists on its walls need the vector flip small against the crossing, `K_f ≪ |y| = 1`.
 With a certain vector event this needs `τ ≫ π/4` in hop-time units: one carrier event lasts many
-hop times. With the update's tick `τ₀` small (the split update needs it, `GlobalTickInterval`), a
+hop times. With the update's tick `τ₀` small (the root tick is `exp(-iτ₀H)` only to second order,
+`RootTick.root_tick_exp`), a
 carrier event spans many ticks. The library fixes neither the tick nor an event's duration in hop
 units ("Physical refinement/clock … remain open", OVERVIEW). So `t_v` is open, and the statement to
 derive is the duration of one carrier event.

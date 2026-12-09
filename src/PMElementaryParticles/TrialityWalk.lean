@@ -1,5 +1,5 @@
 import PMKAutomaton.TypedModes
-import PMAction.VacuumSplit
+import PMAction.WallCoin
 import PMElementaryParticles.FullGenerationOrbits
 import PMKAutomaton.AlignedAmplitude
 import PMAction.CarrierFlip
@@ -178,7 +178,7 @@ theorem beta_fixed_counts : ∀ c : Fin 3,
 abbrev TypedFamily := Σ c : Fin 3, PMKAutomaton.TypedModes.Mode c
 
 def typedWilson (r : ℂ) : Matrix TypedFamily TypedFamily ℂ :=
- blockDiagonal' fun c=>PMKAutomaton.TypedModes.onSites c ((-(r/2)) • PMAction.VacuumSplit.beta8)
+ blockDiagonal' fun c=>PMKAutomaton.TypedModes.onSites c ((-(r/2)) • PMAction.WallCoin.beta8)
 
 theorem wilson_cross_class_zero (r : ℂ) {c d : Fin 3} (h : c≠d)
  (v : PMKAutomaton.TypedModes.Mode c) (w : PMKAutomaton.TypedModes.Mode d) :
@@ -186,7 +186,7 @@ theorem wilson_cross_class_zero (r : ℂ) {c d : Fin 3} (h : c≠d)
 
 theorem wilson_same_class (r : ℂ) (c : Fin 3) (v w : PMKAutomaton.TypedModes.Mode c) :
  typedWilson r ⟨c,v⟩ ⟨c,w⟩=
-   PMKAutomaton.TypedModes.onSites c ((-(r/2)) • PMAction.VacuumSplit.beta8) v w := by
+   PMKAutomaton.TypedModes.onSites c ((-(r/2)) • PMAction.WallCoin.beta8) v w := by
  simp [typedWilson]
 
 def typedLinks (j : Fin 3) : Matrix TypedFamily TypedFamily ℂ :=

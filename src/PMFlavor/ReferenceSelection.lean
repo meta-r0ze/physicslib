@@ -26,8 +26,8 @@ gap and nonzero weight. SpectralGapOrder is exact for the defined diagonal
 exponential, with a one-chord-branch hypothesis for monotone ordering.
 ChordBranch expresses that hypothesis as a window; it does not select time.
 
-RestPhaseBridge.exact_energy_conserved proves conservation for its fixed
-momentum block. SpinRootFamily supplies a covariant factor family. Neither
+RestPhaseBridge.exp_energy_conserved proves conservation for any Hermitian
+line Hamiltonian. SpinRootFamily supplies a covariant factor family. Neither
 selects the physical H, its vacuum-relative three-sector energies, the
 external modes or the nonzero required transfer workload. The missing
 application theorem is an invariant-mode isometry P for the SELECTED walk,

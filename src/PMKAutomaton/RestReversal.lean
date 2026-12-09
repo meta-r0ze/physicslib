@@ -1,3 +1,4 @@
+import PMAction.WallCoin
 import PMKAutomaton.SpinRootFamily
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 
@@ -52,22 +53,22 @@ def HasReversalPhase (v : Sites → ℂ) : Prop :=
   ∃ z : ℂ, z*star z = 1 ∧ reversalMatrix *ᵥ v = z • v
 
 def BothBeta (v : Sites → ℂ) : Prop :=
-  DomainWallSpectrum.plus VacuumSplit.beta8 *ᵥ v ≠ 0 ∧
-  DomainWallSpectrum.minus VacuumSplit.beta8 *ᵥ v ≠ 0
+  DomainWallSpectrum.plus WallCoin.beta8 *ᵥ v ≠ 0 ∧
+  DomainWallSpectrum.minus WallCoin.beta8 *ᵥ v ≠ 0
 
 def BothOuter (v : Sites → ℂ) : Prop :=
   (fun i => v (.inl i)) ≠ 0 ∧ (fun i => v (.inr i)) ≠ 0
 
 /-- The existing four-spinor beta exchange with graded outer-wall exchange. -/
-theorem reversal_beta : reversalMatrix * VacuumSplit.beta8 =
-    -(VacuumSplit.beta8 * reversalMatrix) := by
+theorem reversal_beta : reversalMatrix * WallCoin.beta8 =
+    -(WallCoin.beta8 * reversalMatrix) := by
   change fromBlocks 0 PinAction.reversal PinAction.reversal 0 * fromBlocks beta 0 0 beta = _
-  simp [VacuumSplit.beta8,reversalMatrix,PMAction.WallRest.gradedUnitary,PMAction.WallRest.gradedMatrix,fromBlocks_multiply,
+  simp [WallCoin.beta8,reversalMatrix,PMAction.WallRest.gradedUnitary,PMAction.WallRest.gradedMatrix,fromBlocks_multiply,
     PinAction.reversal_relations.2.2.1]
   ext i j; cases i <;> cases j <;> simp
 
 theorem no_single_beta (v : Sites → ℂ) (hv : v ≠ 0) (hr : HasReversalPhase v)
-    (s : Bool) : ¬ VacuumSplit.beta8 *ᵥ v = (if s then (-1 : ℂ) else 1) • v := by
+    (s : Bool) : ¬ WallCoin.beta8 *ᵥ v = (if s then (-1 : ℂ) else 1) • v := by
   rintro hb
   obtain ⟨z,hz,he⟩ := hr
   have hzn : z ≠ 0 := by intro h; rw [h,zero_mul] at hz; exact zero_ne_one hz
@@ -90,14 +91,14 @@ theorem reversal_both_beta (v : Sites → ℂ) (hv : v ≠ 0) (hr : HasReversalP
   constructor
   · intro h
     have hh := congrArg (fun w : Sites → ℂ => (2 : ℝ) • w) h
-    have hs : v + VacuumSplit.beta8 *ᵥ v = 0 := by
+    have hs : v + WallCoin.beta8 *ᵥ v = 0 := by
       simpa [DomainWallSpectrum.plus,Matrix.smul_mulVec,Matrix.add_mulVec,smul_smul] using hh
     apply no_single_beta v hv hr true
     simp only [ite_true,neg_one_smul]
     exact eq_neg_of_add_eq_zero_left (by simpa only [add_comm] using hs)
   · intro h
     have hh := congrArg (fun w : Sites → ℂ => (2 : ℝ) • w) h
-    have hs : v - VacuumSplit.beta8 *ᵥ v = 0 := by
+    have hs : v - WallCoin.beta8 *ᵥ v = 0 := by
       simpa [DomainWallSpectrum.minus,Matrix.smul_mulVec,Matrix.sub_mulVec,smul_smul] using hh
     apply no_single_beta v hv hr false
     simp only [Bool.false_eq_true,ite_false,one_smul]
@@ -366,14 +367,14 @@ private theorem beta_witness_ne : betaWitness ≠ 0 := by
 Every tick of the full zero-rate identity-coin walk is the identity. -/
 theorem nonzero_momentum_single_beta_stationary :
     (∃ r : Root, momentumCharacter r.val ≠ 1) ∧ betaWitness ≠ 0 ∧
-    VacuumSplit.beta8 *ᵥ betaWitness = betaWitness ∧
+    WallCoin.beta8 *ᵥ betaWitness = betaWitness ∧
     symbol wallFamily (fun r => momentumCharacter r.val)
       (fun r => momentum_character_unit r.val) (fun _ => 0) (fun _ => 1) 1 *ᵥ betaWitness = betaWitness ∧
     (∀ (q : ℕ) [NeZero q], SpinRootFamily.walk wallFamily q (fun _ => 0) (fun _ => 1) 1 = 1) := by
   refine ⟨momentum_nontrivial_on_roots,beta_witness_ne,?_,?_,?_⟩
   · ext i; cases i with
-    | inl i => fin_cases i <;> norm_num [VacuumSplit.beta8,betaWitness,beta,fromBlocks_mulVec,mulVec,dotProduct,Fin.sum_univ_four]
-    | inr i => fin_cases i <;> norm_num [VacuumSplit.beta8,betaWitness,beta,fromBlocks_mulVec,mulVec,dotProduct,Fin.sum_univ_four]
+    | inl i => fin_cases i <;> norm_num [WallCoin.beta8,betaWitness,beta,fromBlocks_mulVec,mulVec,dotProduct,Fin.sum_univ_four]
+    | inr i => fin_cases i <;> norm_num [WallCoin.beta8,betaWitness,beta,fromBlocks_mulVec,mulVec,dotProduct,Fin.sum_univ_four]
   · rw [wall_zero_rates]; simp
   · intro q hq; exact zero_rates_identity_walk wallFamily q 1
 

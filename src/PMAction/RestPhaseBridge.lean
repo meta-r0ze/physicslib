@@ -1,6 +1,8 @@
 import PMAction.TwoStreamDispersion
 import PMAction.NativeDetuning
-import PMAction.VacuumIteration
+import PMAction.WallCoin
+import PMAction.DetuningGap
+import PMAction.InvolutionSpectral
 import PMSubstrate.OccupancyCost
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
@@ -21,9 +23,8 @@ by heat_matches. It does not say the coherent Born flip probability equals p.
 TwoStreamDispersion.born_ratio_zero excludes that replacement. A coherent
 unmeasured history is not a classical turn-count distribution in this API.
 
-The exact exponential of the existing Wilson Hamiltonian conserves that
-Hamiltonian. This does not identify the generator of the FINITE split step
-with its derivative at zero. The aligned-root and physical-charge sector
+The exact exponential of a Hermitian line Hamiltonian conserves that
+Hamiltonian (`exp_energy_conserved`). The aligned-root and physical-charge sector
 transports remain open. Neither a positive minimum electron sector energy
 nor a dependence of detuning on species is selected here.
 -/
@@ -165,24 +166,13 @@ theorem conserved_form (U A : Matrix n n ℂ) (hu : Uᴴ*U=1) (ha : A*U=U*A)
 end Conservation
 
 open scoped Matrix.Norms.L2Operator in
-theorem exact_generator_commutes (k : Fin 3 → ℝ) (t : ℝ) :
-    ConcreteFermion.hamiltonian k (DomainWallSpectrum.wilson k)*VacuumIteration.exactStep k t =
-      VacuumIteration.exactStep k t*ConcreteFermion.hamiltonian k (DomainWallSpectrum.wilson k) := by
-  let H := ConcreteFermion.hamiltonian k (DomainWallSpectrum.wilson k)
-  change Commute H (NormedSpace.exp (t • ((-Complex.I) • H)))
-  have hc : Commute H (t • ((-Complex.I) • H)) := by
-    show H*(t • ((-Complex.I) • H)) = (t • ((-Complex.I) • H))*H
-    simp
-  exact hc.exp_right
-
-open scoped Matrix.Norms.L2Operator in
-theorem exact_energy_conserved (k : Fin 3 → ℝ) (t : ℝ)
-    (psi : ConcreteFermion.Sites → ℂ) :
-    star (VacuumIteration.exactStep k t*ᵥpsi) ⬝ᵥ
-      (ConcreteFermion.hamiltonian k (DomainWallSpectrum.wilson k)*ᵥ
-        (VacuumIteration.exactStep k t*ᵥpsi)) =
-      star psi ⬝ᵥ (ConcreteFermion.hamiltonian k (DomainWallSpectrum.wilson k)*ᵥpsi) :=
-  conserved_form _ _ (VacuumIteration.exact_unitary k t).1 (exact_generator_commutes k t) psi
+/-- The exact exponential of a Hermitian line Hamiltonian conserves that Hamiltonian. -/
+theorem exp_energy_conserved (H : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ)
+    (hH : H.IsHermitian) (t : ℝ) (psi : ConcreteFermion.Sites → ℂ) :
+    star (NormedSpace.exp ((-Complex.I*(t : ℂ)) • H)*ᵥpsi) ⬝ᵥ
+      (H*ᵥ(NormedSpace.exp ((-Complex.I*(t : ℂ)) • H)*ᵥpsi)) = star psi ⬝ᵥ (H*ᵥpsi) := by
+  have hc : Commute H ((-Complex.I*(t : ℂ)) • H) := (Commute.refl H).smul_right _
+  exact conserved_form _ _ (WallCoin.exp_unitary H hH t).1 hc.exp_right psi
 
 /-- Changing the energy unit is definitional, once a nonzero reference is given.
 No reference sector or positive minimum is asserted to exist. -/

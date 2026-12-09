@@ -45,7 +45,7 @@ measured `1.2754` (`+8%`):
 | region | `3×3×3` | `MinimalCube` (smallest volume-persistent cube) |
 | wall | hard | identity completion (`CompletionSelection`, `axisStep_unitary`) |
 | `r`, `M` | `1`, `1` | `DomainWall` (Wilson point) |
-| tick | small-tick limit | isotropy: finite `τ` makes `⟨Σ_x⟩, ⟨Σ_y⟩, ⟨Σ_z⟩` differ (`VacuumTangent`) |
+| tick | small-tick limit | isotropy: finite `τ` makes `⟨Σ_x⟩, ⟨Σ_y⟩, ⟨Σ_z⟩` differ (`tools/confined_walk.py`) |
 | axial density | `Σ_z` | `γ⁵ = Γ = −iα₁α₂α₃` (`WallChiralCurrent`, `VATrace`) |
 
 Every alternative that would close the gap was rejected as a choice rather than a derivation:
@@ -95,8 +95,8 @@ it is not used. With the geometry fixed, the remaining `+8%` is not in the singl
 lies in what this free-carrier model leaves out: the three carriers' mutual synchronization
 (gluon dressing) and the discrete-time walk.
 
-**The walk version** (`tools/confined_walk.py`). The substrate update (`SplitUpdate`,
-`WilsonSplit`) is a coin times one rotation per axis. On the cube the truncated hop `N_t` covers
+**The walk version** (`tools/confined_walk.py`). The substrate update (`SplitUpdate`)
+is a coin times one rotation per axis. On the cube the truncated hop `N_t` covers
 all modes except the face modes `P_j = 1 − N_t²`. `CompletionSelection` (persistence: modes an
 update does not reach evolve by the identity) gives the axis step
 `R_j = cos τ · N_t² + i sin τ · N_t + P_j`: unitary, local, and with the plain truncation as its
@@ -105,15 +105,16 @@ generator. So the hard wall *is* the walk's wall, and as the cube grows the trun
 `3–7`). (Completing `N_j` itself by `±P` instead adds a `∓1/2` face potential that binds
 surface states; that is not the selected completion.)
 
-**The tick.** In Paper II's vacuum-preserving update `Ũ_τ = (e^{−iτW} R_β(τ)†³) R₀R₁R₂`, the
-three axis steps act in order, so at finite `τ` the carrier speeds are `sin τ (cos 5τ, cos 3τ,
-cos τ)` (`VacuumTangent`), equal only as `τ → 0`. On the cube the same anisotropy appears in the
+**The tick.** In an ordered cubic update `Ũ_τ = (e^{−iτW} R_β(τ)†³) R₀R₁R₂` the three axis
+steps act in order, so at finite `τ` the carrier speeds are `sin τ (cos 5τ, cos 3τ, cos τ)`,
+equal only as `τ → 0`. On the cube the same anisotropy appears in the
 spin: at `τ = 0.3` the lowest level has `⟨Σ_x, Σ_y, Σ_z⟩ = 0.785, 0.797, 0.776`. A hadron's `g_A`
 cannot depend on the axis, and the cube's symmetry is fixed geometry, so the physical regime is
-the small-tick limit, which Paper II controls (`VacuumErrorRate`: `‖Ũ_{T/N}^N − e^{TG}‖ ≤ 2a²T²/N`).
+the small-tick limit. The root tick reaches it: `RootTick.root_tick_exp` gives
+`‖tick − e^{−iτH}‖ ≤ Cτ²` with `C` uniform in momentum.
 There the carrier is the Hamiltonian's: `⟨Σ_z⟩ = 0.826` on `3³` (`τ ≤ 0.05`: anisotropy below
-`0.1%`). A finite-tick reduction would need an ordering that persistence selects and that
-keeps isotropy; Paper II leaves the uniqueness of the ordering open.
+`0.1%`). The aligned-root word is symmetric (roots, on-site factor, roots reversed); its first-order term
+is exactly `−iτH`, with no ordering correction.
 -/
 
 namespace PMAction.ConfinedCarrier

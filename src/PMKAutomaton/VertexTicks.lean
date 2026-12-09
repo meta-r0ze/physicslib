@@ -128,7 +128,7 @@ two orientations (`valid_returns_eq`, `recordKeep_card`), the same count as Syst
 
 The interaction direction: `σ = (D − q) + 2` (`DerivedParameters`), positions in space and points
 of the boundary sphere. On the record these are the tick's three direction factors
-(`WilsonSplit.momentumUpdate`) and the two coordinates of the boundary sphere: `Fin 3 ⊕ Fin 2`
+(`SplitUpdate.direction`) and the two coordinates of the boundary sphere: `Fin 3 ⊕ Fin 2`
 (`direction_card`). The refresh does not act on them.
 
 Protocol: the update is a function, so a configuration has one successor among the residual target

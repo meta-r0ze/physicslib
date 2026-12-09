@@ -1,3 +1,4 @@
+import PMAction.WallCoin
 import PMKAutomaton.SpinRootFamily
 import PMAction.WallChiralCurrent
 import PMAction.WallRest
@@ -91,9 +92,9 @@ theorem no_scalar_repairs_directed_hop (z : ℂ) :
 /-- The graded coefficient is converted to the rest Hamiltonian by -beta8,
 not by a scalar rescaling and not by its adjoint completion alone. -/
 theorem domainwall_hop_map :
-    hamiltonian 0 0 = -VacuumSplit.beta8 * SpinRootFamily.wallLink := by
+    hamiltonian 0 0 = -WallCoin.beta8 * SpinRootFamily.wallLink := by
   simp [hamiltonian, DomainWallSpectrum.H, DomainWallSpectrum.momentum,
-    DomainWallSpectrum.hop, DomainWallSpectrum.back, VacuumSplit.beta8,
+    DomainWallSpectrum.hop, DomainWallSpectrum.back, WallCoin.beta8,
     SpinRootFamily.wallLink, fromBlocks_multiply, neg_mul, fromBlocks_neg]
 
 /-- The canonical graded coefficient annihilates every domain-wall zero mode. -/

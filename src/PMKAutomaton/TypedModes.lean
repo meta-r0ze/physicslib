@@ -3,7 +3,7 @@ import PMKAutomaton.FixedWalk
 import PMAction.OtherWallFlipEvent
 import PMKAutomaton.SectorCharge
 import PMAction.ColourRegister
-import PMAction.VacuumSplit
+import PMAction.WallCoin
 import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
@@ -454,7 +454,7 @@ theorem onSites_unitary (c : Fin 3) (A : Matrix ConcreteFermion.Sites ConcreteFe
 
 theorem beta_alpha_internal_free (c : Fin 3) (i j : External)
  (v w : InternalCarrier c) (h : v≠w) :
- onSites c VacuumSplit.beta8 (i,v) (j,w)=0 ∧
+ onSites c WallCoin.beta8 (i,v) (j,w)=0 ∧
  ∀ a : Fin 3,onSites c (fromBlocks (ConcreteFermion.alpha a) 0 0 (ConcreteFermion.alpha a)) (i,v) (j,w)=0 :=
  ⟨onSites_internal_free c _ i j v w h,fun _=>onSites_internal_free c _ i j v w h⟩
 

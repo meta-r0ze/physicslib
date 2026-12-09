@@ -1,6 +1,7 @@
 import PMKAutomaton.RootFermion
 import PMAction.OrderedProduct
-import PMAction.Execution.TickSplit
+import PMAction.Execution.ModeRecord
+import PMAction.VaryingFields
 
 /-!
 # The aligned-root tick is `exp(-iτH)` to second order
@@ -34,6 +35,25 @@ local instance {n : Type*} [Fintype n] : TopologicalSpace (Matrix n n ℂ) :=
   (Matrix.linftyOpNormedAddCommGroup : NormedAddCommGroup (Matrix n n ℂ)).toMetricSpace.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
 local notation "M" => Matrix PMAction.ConcreteFermion.Sites PMAction.ConcreteFermion.Sites ℂ
 
+/-- The exponential's second-order remainder. -/
+lemma exp_rem (z : M) {r : ℝ} (hz : ‖z‖ ≤ r) :
+    ‖exp z - (1 + z)‖ ≤ r ^ 3 * Real.exp r + r ^ 2 / 2 := by
+  have hr : 0 ≤ r := (norm_nonneg z).trans hz
+  have h := VaryingFields.exp_second (R := M) z
+  have e : exp z - (1 + z) = (exp z - (1 + z + (1 / 2 : ℝ) • z ^ 2)) + (1 / 2 : ℝ) • z ^ 2 := by
+    abel
+  rw [e]
+  refine (norm_add_le _ _).trans ?_
+  have h1 : ‖exp z - (1 + z + (1 / 2 : ℝ) • z ^ 2)‖ ≤ r ^ 3 * Real.exp r :=
+    h.trans (mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) hz 3) (Real.exp_le_exp.2 hz)
+      (Real.exp_pos _).le (pow_nonneg hr 3))
+  have h2 : ‖(1 / 2 : ℝ) • z ^ 2‖ ≤ r ^ 2 / 2 := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
+    have hp : ‖z ^ 2‖ ≤ ‖z‖ ^ 2 := norm_pow_le' z (by norm_num)
+    have hq : ‖z‖ ^ 2 ≤ r ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hz 2
+    linarith
+  linarith
+
 /-- **The exponential to first order.** -/
 lemma mode_close (H : M) {τ : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1) :
     ‖PMAction.Execution.ModeRecord.modeUpdate H τ - (1 + τ • ((-Complex.I) • H))‖ ≤
@@ -49,7 +69,7 @@ lemma mode_close (H : M) {τ : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1) :
     rw [norm_smul, norm_smul, norm_neg, Complex.norm_I, one_mul, Real.norm_eq_abs,
       abs_of_nonneg hτ0]
   rw [he]
-  refine (PMAction.Execution.TickSplit.exp_rem _ hz).trans ?_
+  refine (exp_rem _ hz).trans ?_
   have h1 : (τ * h) ^ 3 ≤ h ^ 3 * τ ^ 2 := by
     have : τ ^ 3 ≤ τ ^ 2 := by nlinarith
     have := mul_le_mul_of_nonneg_left this (pow_nonneg h0 3)

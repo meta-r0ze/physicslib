@@ -1,11 +1,23 @@
-import PMAction.SplitGenerator
-import PMAction.SplitSymbol
+import PMAction.LocalUnitary
+import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
-/-! A vacuum-preserving factor ordering. Spatial propagation is unchanged;
-the on-site beta rotation is separated from the wall hopping. -/
+/-!
+# The on-site wall algebra
+
+The two-wall site space `Sites` carries the wall matrix `wall = hamiltonian 0 0`, the
+doubled mass matrix `beta8` and the per-axis hop symbol `directionSymbol j q = cos q β − sin q αⱼ`
+on each wall. These are the on-site pieces every walk on `Sites` uses; no ordering of factors and no
+tick is chosen here.
+
+* `beta8_square`, `direction_square`: `beta8` and every hop symbol square to one; `direction_zero`:
+  at zero phase the hop symbol is `beta8`.
+* `rotation τ = cos τ + i sin τ beta8` is unitary.
+* `wallCoin τ = exp(−iτ wall)` is unitary (`exp_unitary` for any Hermitian matrix) and fixes every
+  wall zero mode exactly (`wallCoin_fixes_kernel`).
+-/
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace PMAction.VacuumSplit
+namespace PMAction.WallCoin
 open Matrix ConcreteFermion NormedSpace
 
 def beta8 : Matrix Sites Sites ℂ := fromBlocks beta 0 0 beta
@@ -17,9 +29,6 @@ lemma beta8_hermitian : beta8.IsHermitian := by
   simp [IsHermitian, beta8, fromBlocks_conjTranspose, beta_hermitian.eq]
 lemma beta8_square : beta8*beta8=1 := by
   simp [beta8, fromBlocks_multiply, beta_square, fromBlocks_one]
-
-lemma direction_zero (j : Fin 3) : WilsonSplit.directionSymbol j 0=beta8 := by
-  simp [WilsonSplit.directionSymbol, beta8]
 
 def rotation (τ : ℝ) := LocalUnitary.rotation beta8 τ
 lemma rotation_unitary (τ : ℝ) : rotation τ ∈ unitary (Matrix Sites Sites ℂ) :=
@@ -48,28 +57,41 @@ lemma exp_unitary (A : Matrix Sites Sites ℂ) (ha : A.IsHermitian) (τ : ℝ) :
 lemma wallCoin_unitary (τ : ℝ) : wallCoin τ ∈ unitary (Matrix Sites Sites ℂ) :=
   exp_unitary wall (hamiltonian_hermitian 0 0) τ
 
-/-- Reverse exactly the three spatial beta rotations before the wall coin. -/
-def onsiteCoin (τ : ℝ) : Matrix Sites Sites ℂ := wallCoin τ * ((rotation τ)ᴴ)^3
+/-- The hop symbol along axis `j` at phase `q`, on both walls. -/
+def directionSymbol (j : Fin 3) (q : ℝ) : Matrix Sites Sites ℂ :=
+  fromBlocks ((Real.cos q : ℝ) • beta - (Real.sin q : ℝ) • alpha j) 0 0
+    ((Real.cos q : ℝ) • beta - (Real.sin q : ℝ) • alpha j)
 
-lemma onsiteCoin_unitary (τ : ℝ) : onsiteCoin τ ∈ unitary (Matrix Sites Sites ℂ) :=
-  (unitary _).mul_mem (wallCoin_unitary τ)
-    ((unitary _).pow_mem (Unitary.star_mem (rotation_unitary τ)) 3)
+lemma direction_zero (j : Fin 3) : directionSymbol j 0=beta8 := by
+  simp [directionSymbol, beta8]
 
-def momentumUpdate (k : Fin 3 → ℝ) (τ : ℝ) : Matrix Sites Sites ℂ :=
-  onsiteCoin τ * LocalUnitary.rotation (WilsonSplit.directionSymbol 0 (k 0)) τ *
-    LocalUnitary.rotation (WilsonSplit.directionSymbol 1 (k 1)) τ *
-    LocalUnitary.rotation (WilsonSplit.directionSymbol 2 (k 2)) τ
+theorem direction_hermitian (j : Fin 3) (q : ℝ) : (directionSymbol j q).IsHermitian := by
+  have hb := (beta_hermitian.smul (IsSelfAdjoint.all (Real.cos q))).sub
+    ((alpha_hermitian j).smul (IsSelfAdjoint.all (Real.sin q)))
+  change (fromBlocks _ 0 0 _)ᴴ = fromBlocks _ 0 0 _
+  simp only [fromBlocks_conjTranspose, hb.eq, conjTranspose_zero]
 
-/-- Exact cancellation at the origin, for every tick size. -/
-theorem origin_update (τ : ℝ) : momentumUpdate 0 τ = wallCoin τ := by
-  have hu := (unitary _).pow_mem (rotation_unitary τ) 3
-  have hc : ((rotation τ)ᴴ)^3 * (rotation τ)^3=1 := by
-    simpa only [star_eq_conjTranspose, conjTranspose_pow] using hu.1
-  simp only [momentumUpdate, Pi.zero_apply, direction_zero, onsiteCoin]
-  change wallCoin τ * ((rotation τ)ᴴ)^3 * rotation τ * rotation τ * rotation τ = wallCoin τ
-  calc
-    _ = wallCoin τ * (((rotation τ)ᴴ)^3 * (rotation τ)^3) := by noncomm_ring
-    _ = wallCoin τ := by rw [hc, mul_one]
+theorem direction_square (j : Fin 3) (q : ℝ) :
+    directionSymbol j q * directionSymbol j q = 1 := by
+  let B : Spin := (Real.cos q) • beta - (Real.sin q) • alpha j
+  have ha : beta * alpha j + alpha j * beta = 0 := by
+    simpa only [add_comm] using clifford.2.2.2 j
+  have hb : B*B = 1 := by
+    calc
+      B*B = (Real.cos q * Real.cos q) • (beta*beta) +
+          (Real.sin q * Real.sin q) • (alpha j*alpha j) -
+          (Real.cos q * Real.sin q) • (beta*alpha j+alpha j*beta) := by
+        simp only [B, sub_mul, mul_sub, smul_mul_smul_comm, smul_add,
+          mul_comm (Real.sin q) (Real.cos q)]
+        module
+      _ = 1 := by
+        rw [beta_square, clifford.1 j, ha]
+        simp only [smul_zero, sub_zero, ← add_smul]
+        have ht : Real.cos q * Real.cos q + Real.sin q * Real.sin q = 1 := by
+          nlinarith [Real.sin_sq_add_cos_sq q]
+        rw [ht, one_smul]
+  change fromBlocks B 0 0 B * fromBlocks B 0 0 B = 1
+  simp only [fromBlocks_multiply, mul_zero, zero_mul, add_zero, zero_add, hb, fromBlocks_one]
 
 set_option maxHeartbeats 1000000 in
 lemma wall_projector : wall*vacuumProjector=0 := by
@@ -115,25 +137,8 @@ lemma wallCoin_projector (τ : ℝ) : wallCoin τ*vacuumProjector=vacuumProjecto
       exact hs.exp_right
   simpa only [SemiconjBy, exp_zero, mul_one, wallCoin] using he.symm
 
-/-- Every Hamiltonian vacuum mode is fixed exactly, not merely to first order. -/
-theorem vacuum_preserved (τ : ℝ) (v : Sites → ℂ) (hv : wall*ᵥv=0) :
-    momentumUpdate 0 τ*ᵥv=v := by
-  rw [origin_update, ← projector_fixes_kernel v hv, mulVec_mulVec, wallCoin_projector]
+/-- Every wall zero mode is fixed exactly by the wall coin, for every tick. -/
+theorem wallCoin_fixes_kernel (τ : ℝ) (v : Sites → ℂ) (hv : wall*ᵥv=0) : wallCoin τ*ᵥv=v := by
+  rw [← projector_fixes_kernel v hv, mulVec_mulVec, wallCoin_projector]
 
-def update (N : ℕ) (τ : ℝ) := SplitUpdate.cubicUpdate N (onsiteCoin τ) τ
-
-theorem update_unitary (N : ℕ) (τ : ℝ) :
-    update N τ ∈ unitary (Matrix ((Fin 3 → Fin N) × Sites) ((Fin 3 → Fin N) × Sites) ℂ) :=
-  SplitUpdate.cubicUpdate_unitary _ _ _ (onsiteCoin_unitary τ)
-
-theorem update_population (N : ℕ) (τ : ℝ) (ψ : (Fin 3 → Fin N) × Sites → ℂ) :
-    ∑ z, Complex.normSq ((update N τ*ᵥψ) z) = ∑ z, Complex.normSq (ψ z) :=
-  SplitUpdate.update_population _ _ _ (onsiteCoin_unitary τ) ψ
-
-theorem update_local (N : ℕ) (τ : ℝ) (ψ φ : (Fin 3 → Fin N) × Sites → ℂ)
-    (x : Fin 3 → Fin N)
-    (h : ∀ y, SplitUpdate.Reach (SplitUpdate.axisShift N) x y → ∀ a, ψ (y,a)=φ (y,a)) :
-    ∀ a, (update N τ*ᵥψ) (x,a)=(update N τ*ᵥφ) (x,a) :=
-  SplitUpdate.update_local _ _ _ _ _ _ h
-
-end PMAction.VacuumSplit
+end PMAction.WallCoin

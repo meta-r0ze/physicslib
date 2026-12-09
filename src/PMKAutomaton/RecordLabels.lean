@@ -1,3 +1,4 @@
+import PMAction.WallCoin
 import PMKAutomaton.TypedModes
 import PMAction.Execution.ModeRecord
 import PMAction.Execution.RestProtocol
@@ -392,7 +393,7 @@ theorem rest_record_from_wilson (a : Fin 3 → ℝ) (m0 : ℝ) :
 domain-wall link plus its adjoint, plus the detuning `-m0 beta8`. -/
 theorem onsite_is_domain_link (m0 : ℝ) :
     WilsonRoots.onsite m0 =
-      WallRest.domainLink + WallRest.domainLinkᴴ + ((-m0 : ℝ) : ℂ) • VacuumSplit.beta8 := by
+      WallRest.domainLink + WallRest.domainLinkᴴ + ((-m0 : ℝ) : ℂ) • WallCoin.beta8 := by
   have h := WallRest.directed_generator 1 (-m0) one_ne_zero
   simp only [one_smul, div_one, Complex.ofReal_one] at h
   rw [h]
