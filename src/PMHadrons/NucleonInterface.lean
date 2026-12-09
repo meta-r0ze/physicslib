@@ -1,6 +1,8 @@
 import PMHadrons.NucleonBase
 import PMAction.Execution.CompositeExecution
 import PMAction.Execution.MovingRecord
+import PMHadrons.Nucleon
+import PersistenceMechanics.FluxShells
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
@@ -96,6 +98,52 @@ theorem no_flux_admissible (reserve source load : ℝ) (hr : 0 ≤ reserve) :
   unfold PersistenceMechanics.ImpedanceMatching.Admissible
     PersistenceMechanics.ImpedanceMatching.reflected
   simpa using hr
+
+/-! ## Absolute labels: charge and baryon number
+
+Colour is read relative to a reference part, up to a global shift (`three_parts_total_readable`).
+Charge and baryon number are not read that way. Each part carries them as an eigenvalue of an
+operator with an absolute zero: the charge generator on the part's substrate channel
+(`Nucleon.Q_slotChannel`; for a record, `PMKAutomaton.RecordLabels.lifted_charge`) and the colour
+axis's `1/3` (`Nucleon.baryon_from_three_colours`). So the whole's label is the sum of its parts'
+eigenvalues, with no shift to quotient by, and a lone part's charge is readable too.
+
+`nucleon_labels`: the nucleon's charge is the sum of its three substrate channel charges, `1` for the
+proton and `0` for the neutron, and its baryon number is `1`.
+
+Boundary. Unlike colour, electric flux crosses a charged nucleon's boundary: every shell around the
+proton carries flux (`FluxShells.gauss_center`, centre charge `1`). The proton persists, so by
+`FluxShells.persisting_source_no_floor` its electric flux has links as cheap as any `c > 0`
+(`proton_flux_no_floor`): the electric carrier has no floor. Colour has one (`ColourConfinement`), so
+a lone quark sinks and a proton does not. The proton's persistence is an input here (its whole is
+`Execution.HandoffUpdate.closed`). -/
+
+/-- **The nucleon's absolute labels.** Charge is the sum of the three substrate channel charges;
+it is `1` for the proton, `0` for the neutron; baryon number is `1`. -/
+theorem nucleon_labels (n : Nucleon) :
+    ((Nucleon.charge n : ℚ) : ℂ) =
+        ∑ i : Fin 3, PMElementaryParticles.ChargeProtocols.Q
+          (Nucleon.slotChannel i (Nucleon.content n i)) ∧
+      Nucleon.charge .proton = 1 ∧ Nucleon.charge .neutron = 0 ∧ Nucleon.baryon n = 1 := by
+  refine ⟨?_, Nucleon.proton_charge, Nucleon.neutron_charge, Nucleon.baryon_one n⟩
+  rw [← Nucleon.charge_eq_channels]
+  simp [Nucleon.charge]
+
+/-- **The proton's electric flux has no floor.** A persisting record that pays for every shell
+around the proton's charge (each shell gauge-invariant: interior links cancel, `hinv`) has, for
+every `c > 0`, a flux-carrying shell link costing less than `c`. -/
+theorem proton_flux_no_floor {E : Type*} [NormedAddCommGroup E] {P : Type*}
+    [ProtocolReading P] (m : Model E P) (hp : Persists m) {ι κ : Type*} [DecidableEq κ]
+    (inner : ℕ → Finset ι) (shell : ℕ → Finset κ) (a : ι → ℚ) (bdry : κ → ℚ)
+    (hinv : ∀ n, Nucleon.charge .proton + ∑ i ∈ inner n, (a i - a i) + ∑ l ∈ shell n, bdry l = 0)
+    (hdisj : Pairwise (Function.onFun Disjoint shell)) (cost : κ → ℝ) (hnn : ∀ l, 0 ≤ cost l)
+    (hdemand : ∀ N : ℕ, ∑ l ∈ (Finset.range N).biUnion shell, cost l ≤ m.demand) (c : ℝ)
+    (hc : 0 < c) : ∃ l, bdry l ≠ 0 ∧ cost l < c := by
+  have hsrc : Nucleon.charge .proton ≠ 0 := by rw [Nucleon.proton_charge]; norm_num
+  exact PersistenceMechanics.FluxShells.persisting_source_no_floor m hp cost shell hdisj
+    (fun l => bdry l ≠ 0)
+    (fun n => PersistenceMechanics.FluxShells.gauss_center (inner n) (shell n) _ a bdry (hinv n) hsrc)
+    hnn hdemand c hc
 
 /-! ## The nucleon assembled
 

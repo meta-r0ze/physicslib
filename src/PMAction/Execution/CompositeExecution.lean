@@ -20,7 +20,8 @@ nested rules:
 * Reversible Encoding: the composite reads its parts' labels relative to a reference part
   (`differences`), so only up to one global shift (`reads_up_to_shift`,
   `ReversibleEncoding.differences_eq_iff`); a single part reads no label
-  (`single_part_reads_nothing`).
+  (`single_part_reads_nothing`). An absolute label on the reference part (charge) fixes the shift
+  (`reads_absolute`).
 * Impedance Matching: the load at the boundary is within reserve (`Admissible`).
 
 **The whole is a record too.** A composite with its own readout (the muon's mass and labels, the
@@ -112,6 +113,22 @@ theorem reads_up_to_shift (c d : CompositeExecution E P Q n G)
   rw [href]
   exact ReversibleEncoding.differences_eq_iff d.interface.ref _ _
 
+/-- **An absolute reference label fixes the shift.** When the reference part's label is readable on
+its own (an eigenvalue with an absolute zero, such as charge), equal differences give equal labels. -/
+theorem reads_absolute (c d : CompositeExecution E P Q n G)
+    (href : c.interface.ref = d.interface.ref) (hd : c.differences = d.differences)
+    (habs : c.interface.label c.interface.ref = d.interface.label d.interface.ref) :
+    c.interface.label = d.interface.label := by
+  obtain ⟨g, hg⟩ := (reads_up_to_shift c d href).1 hd
+  have e := hg c.interface.ref
+  rw [habs, href] at e
+  have h0 : g = 0 := by
+    have hx : g = (d.interface.label d.interface.ref + g) - d.interface.label d.interface.ref := by
+      abel
+    rw [hx, ← e, sub_self]
+  funext i
+  rw [hg i, h0, add_zero]
+
 /-- **A single part reads no label**: with no partner, the only difference is its own, zero. -/
 theorem single_part_reads_nothing (c : CompositeExecution E P Q 1 G) : c.differences = 0 := by
   funext i
@@ -128,6 +145,15 @@ def Persists (c : CompositeExecution E P Q n G) : Prop :=
     c.interface.overhead ≤ c.interface.capacity + c.slack ∧
       ImpedanceMatching.Admissible c.interface.incident c.interface.reserve c.interface.source
         c.interface.load ∧ c.whole.Persists
+
+omit [ProtocolReading Q] in
+/-- **Persisting parts leave nonnegative slack** (Capacity in each part). -/
+theorem slack_nonneg (c : CompositeExecution E P Q n G) (h : ∀ i, (c.part i).Persists) :
+    0 ≤ c.slack := by
+  refine Finset.sum_nonneg fun i _ => ?_
+  have hc := capacity_necessary _ (h i)
+  unfold Capacity at hc
+  linarith
 
 /-- **The whole has six pillars** in a persisting composite. -/
 theorem whole_pillars (c : CompositeExecution E P Q n G) (hp : c.Persists) :

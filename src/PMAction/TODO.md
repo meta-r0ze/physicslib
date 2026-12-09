@@ -21,9 +21,13 @@ cell as one minimal defect (`MesonLines.cell_is_minimal_defect`), the booking
 (`ModeRecord.compositeBooking_eq`), the whole as the parent component of the joint update
 (`Execution.HandoffUpdate`).
 
-- **Remaining instances.** Atoms `System`; the nucleon's labels (its whole is
-  `HandoffUpdate.closed` for the proton and `ofWidth` with the beta width for the neutron). Each owes its overhead, labels and transfer law from its own update. For
-  colour, the overhead's bound is `AreaLawInput`.
+The nucleon's labels: colour read up to shift, charge and baryon number absolute
+(Hadrons `NucleonInterface.nucleon_labels`), the proton's electric flux with no floor
+(`proton_flux_no_floor`, from `FluxShells.persisting_source_no_floor`).
+
+- **Remaining instances.** Atoms `System` (first case in place: Atoms `HydrogenInterface`; next cases in Atoms TODO). It owes its overhead, labels and transfer law from its
+  own update. The nucleon's binding Protocol and capacity value are Hadrons items. For colour, the
+  overhead's bound is `AreaLawInput`.
 
 ## Loop bridge (with Decay)
 

@@ -17,7 +17,9 @@ disjoint shells of links around a source (`shell n`), and suppose:
 Then the first `N` shells cost at least `c N` (`shells_cost`). An isolated source (no partner inside
 any shell) has every shell, so its maintained field costs more than any bound (`shells_unbounded`).
 A record that must pay for that field each tick has demand above any finite intake, so it fails
-Capacity and does not persist (`isolated_source_not_persists`). A source with a partner inside some
+Capacity and does not persist (`isolated_source_not_persists`). Read the other way
+(`persisting_source_no_floor`): a source that persists while paying for its field has flux links
+as cheap as any `c > 0`, so its flux has no floor. A source with a partner inside some
 shell is not isolated: past the partner the net charge is zero and no shell need carry flux.
 
 The floor is the discrete-price condition of `FloorSelection`: with flux in discrete units (a link
@@ -69,6 +71,22 @@ theorem isolated_source_not_persists {E : Type*} [NormedAddCommGroup E] {P : Typ
   have := hdemand N
   unfold PillarNecessity.Capacity at hcap
   linarith
+
+/-- **A persisting source forces its flux to have no floor.** A record that persists while paying
+for every shell around a source (Gauss on every shell, nonnegative costs) has, for every `c > 0`, a
+flux-carrying link costing less than `c`. Contrapositive of `isolated_source_not_persists`: an
+unconfined charge needs a gapless flux carrier. -/
+theorem persisting_source_no_floor {E : Type*} [NormedAddCommGroup E] {P : Type*}
+    [PillarNecessity.ProtocolReading P] (m : PillarNecessity.Model E P)
+    (hp : PillarNecessity.Persists m) (cost : L → ℝ) (shell : ℕ → Finset L)
+    (hdisj : Pairwise (Function.onFun Disjoint shell)) (carries : L → Prop)
+    (hgauss : ∀ n, ∃ l ∈ shell n, carries l) (hnn : ∀ l, 0 ≤ cost l)
+    (hdemand : ∀ N : ℕ, ∑ l ∈ (Finset.range N).biUnion shell, cost l ≤ m.demand) (c : ℝ)
+    (hc : 0 < c) : ∃ l, carries l ∧ cost l < c := by
+  by_contra h
+  push Not at h
+  exact isolated_source_not_persists m c hc
+    (fun N => (shells_cost cost shell hdisj carries hgauss c h hnn N).trans (hdemand N)) hp
 
 /-- **Gauss's law from the centre charge.** Inside a closed shell, a gauge-invariant state has
 total centre charge zero. Each interior link has both ends inside and contributes `a - a = 0`; the

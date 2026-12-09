@@ -50,7 +50,7 @@ transfer within reserve), or a transition (`PMAction.Execution.TransitionExecuti
 found no complete instance in the modules below. These are missing mechanisms to derive, not
 additional premises or changes to numerical values.
 
-Layers: `DecayInstantiation` is transitions (`TransitionExecution`; Decay `MuonTransition` is the first instance); `ShellSystem`, `System` and `SystemTower` are composites (interface: the nucleus–electron binding's overhead, encoding and transfer).
+Layers: `DecayInstantiation` is transitions (`TransitionExecution`; Decay `MuonTransition` is the first instance); `ShellSystem`, `System` and `SystemTower` are composites (interface: the nucleus–electron binding's overhead, encoding and transfer). First composite case: hydrogen (`HydrogenInterface`: labels, neutral boundary, one-line binding). Next cases one at a time: a nucleus of `Z > 1` as the reference part (its charge `Z`), then helium's two electrons (the shared shell), then the general `ShellSystem`.
 
 | System | Existing object | Open mechanism |
 | --- | --- | --- |
