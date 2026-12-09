@@ -12,9 +12,11 @@ On the shell `lo < |k| < hi` of `ShellMoments` (momenta in `EuclideanSpace`, `Le
 * the symbol at `k ± q`: `|k ± q| ≥ 3|k|/4`, so `S(k ± q) ≥ 9|k|²/32 ≥ κ²/16` (`half_le_symbol`);
 * `coefC_eq_Q`: the continuum's second order `Q` at `S = |k|²` is `ShellMoments.coefC`.
 
-* `shell_pointwise`: for `k` on the shell,
-  `|(L(q) + L(−q))/2 − L(0) − coefC q μ ν k| ≤ (4K a² hi² |q|² + 8P(1) |q|³/lo) |k|⁻⁴`,
-  with `K = 271853128/3`, `P(1) = 47979504985/36` (`PolarizationShellQ`, `PolarizationShellCubic`).
+* `shell_pointwise_sharp`: for `k` on the shell,
+  `|(L(q) + L(−q))/2 − L(0) − coefC q μ ν k| ≤
+    (4K a² |q|² ‖k‖⁻² + 8P(1) |q|³ ‖k‖⁻⁵)`,
+  with `K = 271853128/3`, `P(1) = 47979504985/36` (`PolarizationShellQ`, `PolarizationShellCubic`);
+  the `n(q)`/`n(k)` forms are weakened only by the exact `n(q)² ≤ 4|q|²` and `|k| ≤ n(k)`.
 -/
 
 noncomputable section
@@ -60,13 +62,13 @@ theorem coefC_eq_Q (q k : Mom) (μ ν : Fin 4) (hk : k ≠ 0) :
   field_simp
   ring
 
-/-- **The pointwise bound on the shell.** -/
-theorem shell_pointwise {a lo hi : ℝ} (ha : 0 < a) (hlo : 0 < lo) (hah : 2 * a * hi ≤ 1)
+/-- **The sharp pointwise bound on the shell.** -/
+theorem shell_pointwise_sharp {a lo hi : ℝ} (ha : 0 < a) (hlo : 0 < lo) (hah : 2 * a * hi ≤ 1)
     {q : Mom} (hq : 4 * ‖q‖ ≤ lo) {k : Mom} (hk : k ∈ shell lo hi) (μ ν : Fin 4) :
     |(latInt a (fun i => q i) μ ν (fun i => k i) + latInt a (-(fun i => q i)) μ ν (fun i => k i)) / 2 -
         latInt a 0 μ ν (fun i => k i) - coefC q μ ν k| ≤
-      (4 * (271853128 / 3) * a ^ 2 * hi ^ 2 * ‖q‖ ^ 2 + 8 * (47979504985 / 36) * ‖q‖ ^ 3 / lo) *
-        ‖k‖⁻¹ ^ 4 := by
+      4 * (271853128 / 3) * a ^ 2 * ‖q‖ ^ 2 * ‖k‖⁻¹ ^ 2 +
+        8 * (47979504985 / 36) * ‖q‖ ^ 3 * ‖k‖⁻¹ ^ 5 := by
   obtain ⟨hk1, hk2⟩ : lo < ‖k‖ ∧ ‖k‖ < hi := by simpa [shell] using hk
   have hr : 0 < ‖k‖ := hlo.trans hk1
   have hk0 : k ≠ 0 := norm_pos_iff.1 hr
@@ -130,45 +132,42 @@ theorem shell_pointwise {a lo hi : ℝ} (ha : 0 < a) (hlo : 0 < lo) (hah : 2 * a
   have hp := pointwise μ ν ha hκ ht haκ hS hSle hSq hSmq hSc hScle hdS
   have e := coefC_eq_Q q k μ ν hk0
   beta_reduce at hp e ⊢
-  -- to the |k|⁻⁴ form
+  -- to the sharp |k|⁻² and |k|⁻⁵ form
   have e1 : 271853128 / 3 * a ^ 2 * n1 (fun i => q i) ^ 2 / n1 (fun i => k i) ^ 2 ≤
-      4 * (271853128 / 3) * a ^ 2 * hi ^ 2 * ‖q‖ ^ 2 / ‖k‖ ^ 4 := by
-    rw [div_le_div_iff₀ (pow_pos hκ 2) (pow_pos hr 4)]
-    have hr4 : ‖k‖ ^ 4 ≤ hi ^ 2 * n1 (fun i => k i) ^ 2 := by
-      have : ‖k‖ ^ 2 ≤ hi ^ 2 := pow_le_pow_left₀ hr.le hk2.le 2
-      exact (mul_le_mul this hκr2 (sq_nonneg _) (sq_nonneg _)).trans' (le_of_eq (by ring))
-    have h4 := mul_le_mul ht2 hr4 (by positivity) (by positivity)
+      4 * (271853128 / 3) * a ^ 2 * ‖q‖ ^ 2 / ‖k‖ ^ 2 := by
+    rw [div_le_div_iff₀ (pow_pos hκ 2) (pow_pos hr 2)]
+    have h4 := mul_le_mul ht2 hκr2 (sq_nonneg _) (by positivity)
     have h5 := mul_le_mul_of_nonneg_left h4 (by positivity : (0 : ℝ) ≤ 271853128 / 3 * a ^ 2)
-    calc 271853128 / 3 * a ^ 2 * n1 (fun i => q i) ^ 2 * ‖k‖ ^ 4
-        = 271853128 / 3 * a ^ 2 * (n1 (fun i => q i) ^ 2 * ‖k‖ ^ 4) := by ring
-      _ ≤ 271853128 / 3 * a ^ 2 * (4 * ‖q‖ ^ 2 * (hi ^ 2 * n1 (fun i => k i) ^ 2)) := h5
-      _ = 4 * (271853128 / 3) * a ^ 2 * hi ^ 2 * ‖q‖ ^ 2 * n1 (fun i => k i) ^ 2 := by ring
+    calc 271853128 / 3 * a ^ 2 * n1 (fun i => q i) ^ 2 * ‖k‖ ^ 2
+        = 271853128 / 3 * a ^ 2 * (n1 (fun i => q i) ^ 2 * ‖k‖ ^ 2) := by ring
+      _ ≤ 271853128 / 3 * a ^ 2 * (4 * ‖q‖ ^ 2 * n1 (fun i => k i) ^ 2) := h5
+      _ = 4 * (271853128 / 3) * a ^ 2 * ‖q‖ ^ 2 * n1 (fun i => k i) ^ 2 := by ring
   have e2 : 47979504985 / 36 * n1 (fun i => q i) ^ 3 / n1 (fun i => k i) ^ 5 ≤
-      8 * (47979504985 / 36) * ‖q‖ ^ 3 / lo / ‖k‖ ^ 4 := by
-    rw [div_div, div_le_div_iff₀ (pow_pos hκ 5) (mul_pos hlo (pow_pos hr 4))]
-    have ht3 : n1 (fun i => q i) ^ 3 ≤ 8 * ‖q‖ ^ 3 := by
-      exact (pow_le_pow_left₀ (n1_nonneg _) htq 3).trans (le_of_eq (by ring))
-    have hr5 : lo * ‖k‖ ^ 4 ≤ n1 (fun i => k i) ^ 5 := by
-      have h1 : lo * ‖k‖ ^ 4 ≤ ‖k‖ ^ 5 :=
-        (mul_le_mul_of_nonneg_right hk1.le (pow_pos hr 4).le).trans (le_of_eq (by ring))
-      exact h1.trans (pow_le_pow_left₀ hr.le hκr 5)
-    have h4 := mul_le_mul ht3 hr5 (mul_pos hlo (pow_pos hr 4)).le (by positivity)
+      8 * (47979504985 / 36) * ‖q‖ ^ 3 / ‖k‖ ^ 5 := by
+    rw [div_le_div_iff₀ (pow_pos hκ 5) (pow_pos hr 5)]
+    have ht3 : n1 (fun i => q i) ^ 3 ≤ 8 * ‖q‖ ^ 3 :=
+      (pow_le_pow_left₀ (n1_nonneg _) htq 3).trans (le_of_eq (by ring))
+    have hk5 : ‖k‖ ^ 5 ≤ n1 (fun i => k i) ^ 5 := pow_le_pow_left₀ hr.le hκr 5
+    have h4 := mul_le_mul ht3 hk5 (pow_nonneg (norm_nonneg k) 5) (by positivity)
     have h5 := mul_le_mul_of_nonneg_left h4 (by norm_num : (0 : ℝ) ≤ 47979504985 / 36)
-    calc 47979504985 / 36 * n1 (fun i => q i) ^ 3 * (lo * ‖k‖ ^ 4)
-        = 47979504985 / 36 * (n1 (fun i => q i) ^ 3 * (lo * ‖k‖ ^ 4)) := by ring
+    calc 47979504985 / 36 * n1 (fun i => q i) ^ 3 * ‖k‖ ^ 5
+        = 47979504985 / 36 * (n1 (fun i => q i) ^ 3 * ‖k‖ ^ 5) := by ring
       _ ≤ 47979504985 / 36 * (8 * ‖q‖ ^ 3 * n1 (fun i => k i) ^ 5) := h5
       _ = 8 * (47979504985 / 36) * ‖q‖ ^ 3 * n1 (fun i => k i) ^ 5 := by ring
-  have hinv : ‖k‖⁻¹ ^ 4 = 1 / ‖k‖ ^ 4 := by rw [inv_pow, one_div]
-  rw [hinv]
+  have h2 : ‖k‖⁻¹ ^ 2 = 1 / ‖k‖ ^ 2 := by rw [inv_pow, one_div]
+  have h5 : ‖k‖⁻¹ ^ 5 = 1 / ‖k‖ ^ 5 := by rw [inv_pow, one_div]
+  rw [h2, h5]
   have := abs_le.1 hp
   refine abs_le.2 ⟨?_, ?_⟩
-  · have : (4 * (271853128 / 3) * a ^ 2 * hi ^ 2 * ‖q‖ ^ 2 + 8 * (47979504985 / 36) * ‖q‖ ^ 3 / lo) *
-        (1 / ‖k‖ ^ 4) = 4 * (271853128 / 3) * a ^ 2 * hi ^ 2 * ‖q‖ ^ 2 / ‖k‖ ^ 4 +
-          8 * (47979504985 / 36) * ‖q‖ ^ 3 / lo / ‖k‖ ^ 4 := by ring
+  · have : 4 * (271853128 / 3) * a ^ 2 * ‖q‖ ^ 2 * (1 / ‖k‖ ^ 2) +
+        8 * (47979504985 / 36) * ‖q‖ ^ 3 * (1 / ‖k‖ ^ 5) =
+        4 * (271853128 / 3) * a ^ 2 * ‖q‖ ^ 2 / ‖k‖ ^ 2 +
+          8 * (47979504985 / 36) * ‖q‖ ^ 3 / ‖k‖ ^ 5 := by ring
     rw [this]; linarith
-  · have : (4 * (271853128 / 3) * a ^ 2 * hi ^ 2 * ‖q‖ ^ 2 + 8 * (47979504985 / 36) * ‖q‖ ^ 3 / lo) *
-        (1 / ‖k‖ ^ 4) = 4 * (271853128 / 3) * a ^ 2 * hi ^ 2 * ‖q‖ ^ 2 / ‖k‖ ^ 4 +
-          8 * (47979504985 / 36) * ‖q‖ ^ 3 / lo / ‖k‖ ^ 4 := by ring
+  · have : 4 * (271853128 / 3) * a ^ 2 * ‖q‖ ^ 2 * (1 / ‖k‖ ^ 2) +
+        8 * (47979504985 / 36) * ‖q‖ ^ 3 * (1 / ‖k‖ ^ 5) =
+        4 * (271853128 / 3) * a ^ 2 * ‖q‖ ^ 2 / ‖k‖ ^ 2 +
+          8 * (47979504985 / 36) * ‖q‖ ^ 3 / ‖k‖ ^ 5 := by ring
     rw [this]; linarith
 
 end PMAction.PolarizationShellPointwise

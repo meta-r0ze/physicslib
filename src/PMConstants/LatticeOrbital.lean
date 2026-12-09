@@ -13,7 +13,7 @@ shell `lo < |k| < hi` (`PMAction.PolarizationShellIntegral.shell_integral`).
 * `latPol`, `orbital`: the subtracted lattice polarization on the shell, and the continuum's
   orbital term `−(1/3)(|q|² δ_μν − q_μ q_ν) · 2π² ln(hi/lo)`.
 * `lattice_coefficient`: for `q ≠ 0` in the window (`4|q| ≤ lo`, `2 a hi ≤ 1`), divided by `|q|²`,
-  the two differ by at most `(4K a² hi² + 8P(1)|q|/lo) · 2π² ln(hi/lo)`.
+  the two differ by at most `4K a² π²(hi²−lo²) + 16P(1)|q| π²(1/lo−1/hi)`.
 * `lattice_orbital_limit`: along a unit direction `u`, the `q²` coefficient of the lattice
   polarization tends to `−(1/3)(δ_μν − u_μ u_ν) · 2π² ln(hi/lo)` as `a → 0` and `|q| → 0`, jointly.
 
@@ -41,8 +41,8 @@ def orbital (lo hi : ℝ) (q : Mom) (μ ν : Fin 4) : ℝ :=
 theorem lattice_coefficient {a lo hi : ℝ} (ha : 0 < a) (hlo : 0 < lo) (hlh : lo ≤ hi)
     (hah : 2 * a * hi ≤ 1) {q : Mom} (hq : 4 * ‖q‖ ≤ lo) (hq0 : q ≠ 0) (μ ν : Fin 4) :
     |latPol a lo hi q μ ν / ‖q‖ ^ 2 - orbital lo hi q μ ν / ‖q‖ ^ 2| ≤
-      (4 * (271853128 / 3) * a ^ 2 * hi ^ 2 + 8 * (47979504985 / 36) * ‖q‖ / lo) *
-        (2 * π ^ 2 * Real.log (hi / lo)) := by
+      4 * (271853128 / 3) * a ^ 2 * (π ^ 2 * (hi ^ 2 - lo ^ 2)) +
+        16 * (47979504985 / 36) * ‖q‖ * (π ^ 2 * (1 / lo - 1 / hi)) := by
   have hn : 0 < ‖q‖ := norm_pos_iff.2 hq0
   have hn2 : 0 < ‖q‖ ^ 2 := pow_pos hn 2
   have h := shell_integral ha hlo hlh hah hq μ ν
@@ -62,11 +62,16 @@ theorem lattice_orbital_limit {lo hi : ℝ} (hlo : 0 < lo) (hlh : lo ≤ hi) {u 
   have hL : 0 ≤ L := by
     have : 0 ≤ Real.log (hi / lo) := Real.log_nonneg ((one_le_div hlo).2 hlh)
     positivity
-  set A := 4 * (271853128 / 3 : ℝ) * hi ^ 2 * L with hA
-  set B := 8 * (47979504985 / 36 : ℝ) * L with hB
-  have hA0 : 0 ≤ A := by positivity
-  have hB0 : 0 ≤ B := by positivity
-  refine ⟨min (min 1 (1 / (2 * hi))) (min (lo / 4) (min (ε / (2 * (A + 1))) (ε * lo / (2 * (B + 1))))),
+  set A := 4 * (271853128 / 3 : ℝ) * (π ^ 2 * (hi ^ 2 - lo ^ 2)) with hA
+  set B := 16 * (47979504985 / 36 : ℝ) * (π ^ 2 * (1 / lo - 1 / hi)) with hB
+  have hA0 : 0 ≤ A := by
+    have hsq : 0 ≤ hi ^ 2 - lo ^ 2 := sub_nonneg.mpr (pow_le_pow_left₀ hlo.le hlh 2)
+    rw [hA]; positivity
+  have hB0 : 0 ≤ B := by
+    have hrec : 0 ≤ 1 / lo - 1 / hi :=
+      sub_nonneg.mpr (one_div_le_one_div_of_le hlo hlh)
+    rw [hB]; positivity
+  refine ⟨min (min 1 (1 / (2 * hi))) (min (lo / 4) (min (ε / (2 * (A + 1))) (ε / (2 * (B + 1))))),
     by positivity, ?_⟩
   intro a s ha haδ hs hsδ
   have ha1 : a ≤ 1 := haδ.trans ((min_le_left _ _).trans (min_le_left _ _))
@@ -74,7 +79,7 @@ theorem lattice_orbital_limit {lo hi : ℝ} (hlo : 0 < lo) (hlh : lo ≤ hi) {u 
   have hs1 : s ≤ lo / 4 := hsδ.trans ((min_le_right _ _).trans (min_le_left _ _))
   have ha3 : a ≤ ε / (2 * (A + 1)) :=
     haδ.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
-  have hs2 : s ≤ ε * lo / (2 * (B + 1)) :=
+  have hs2 : s ≤ ε / (2 * (B + 1)) :=
     hsδ.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
   have hnorm : ‖s • u‖ = s := by rw [norm_smul, hu, mul_one, Real.norm_eq_abs, abs_of_pos hs]
   have hq0 : s • u ≠ 0 := by
@@ -99,19 +104,24 @@ theorem lattice_orbital_limit {lo hi : ℝ} (hlo : 0 < lo) (hlh : lo ≤ hi) {u 
   have e1 : A * a ≤ ε / 2 := by
     have := (le_div_iff₀ (by positivity : (0 : ℝ) < 2 * (A + 1))).1 ha3
     nlinarith
-  have e2 : B * s ≤ ε * lo / 2 := by
+  have e2 : B * s ≤ ε / 2 := by
     have := (le_div_iff₀ (by positivity : (0 : ℝ) < 2 * (B + 1))).1 hs2
     nlinarith
-  have t1 : 4 * (271853128 / 3) * a ^ 2 * hi ^ 2 * L ≤ ε / 2 := by
-    have : 4 * (271853128 / 3) * a ^ 2 * hi ^ 2 * L = A * a ^ 2 := by rw [hA]; ring
+  have hB0 : 0 ≤ B := by positivity
+  have t1 : 4 * (271853128 / 3) * a ^ 2 * (π ^ 2 * (hi ^ 2 - lo ^ 2)) ≤ ε / 2 := by
+    have : 4 * (271853128 / 3) * a ^ 2 * (π ^ 2 * (hi ^ 2 - lo ^ 2)) = A * a ^ 2 := by
+      rw [hA]; ring
     rw [this]
     exact (mul_le_mul_of_nonneg_left hsq hA0).trans e1
-  have t2 : 8 * (47979504985 / 36) * s / lo * L ≤ ε / 2 := by
-    have : 8 * (47979504985 / 36) * s / lo * L = B * s / lo := by rw [hB]; ring
-    rw [this, div_le_iff₀ hlo]
+  have t2 : 16 * (47979504985 / 36) * s * (π ^ 2 * (1 / lo - 1 / hi)) ≤ ε / 2 := by
+    have hBs : B * s ≤ ε / 2 := e2
+    have : 16 * (47979504985 / 36) * s * (π ^ 2 * (1 / lo - 1 / hi)) = B * s := by
+      rw [hB]; ring
     linarith
-  calc (4 * (271853128 / 3) * a ^ 2 * hi ^ 2 + 8 * (47979504985 / 36) * s / lo) * L
-      = 4 * (271853128 / 3) * a ^ 2 * hi ^ 2 * L + 8 * (47979504985 / 36) * s / lo * L := by ring
+  calc 4 * (271853128 / 3) * a ^ 2 * (π ^ 2 * (hi ^ 2 - lo ^ 2)) +
+        16 * (47979504985 / 36) * s * (π ^ 2 * (1 / lo - 1 / hi))
+      = 4 * (271853128 / 3) * a ^ 2 * (π ^ 2 * (hi ^ 2 - lo ^ 2)) +
+          16 * (47979504985 / 36) * s * (π ^ 2 * (1 / lo - 1 / hi)) := rfl
     _ ≤ ε / 2 + ε / 2 := add_le_add t1 t2
     _ = ε := by ring
 

@@ -25,6 +25,53 @@ open Real MeasureTheory Set D4Gauge LeadingLog PolarizationAverage
 
 variable {lo hi : ℝ}
 
+/-- The radial integral `∫_lo^hi y⁻² dy = 1/lo − 1/hi`. -/
+private lemma integral_inv_sq_Ioo {lo hi : ℝ} (hlo : 0 < lo) (hlh : lo ≤ hi) :
+    ∫ y in Ioo lo hi, y⁻¹ ^ 2 = 1 / lo - 1 / hi := by
+  rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hlh]
+  have h : ∫ y in lo..hi, y⁻¹ ^ 2 = ∫ y in lo..hi, y ^ (-2 : ℤ) := by
+    apply intervalIntegral.integral_congr
+    intro y hy
+    simp [zpow_neg, inv_pow]
+  rw [h, integral_zpow]
+  · norm_num
+    field_simp
+    ring
+  · right
+    constructor
+    · norm_num
+    · rw [Set.uIcc_of_le hlh]
+      intro h
+      exact (not_le_of_gt hlo) (by simpa using h.1)
+
+/-- **The inverse-square shell moment.** `∫_{lo<|k|<hi} |k|⁻² = π²(hi² − lo²)`. -/
+theorem shell_inv_sq (hlo : 0 < lo) (hlh : lo ≤ hi) :
+    ∫ k in shell lo hi, ‖k‖⁻¹ ^ 2 = π ^ 2 * (hi ^ 2 - lo ^ 2) := by
+  have h := shell_radial (fun y => y⁻¹ ^ 2) (μ := lo) (M := hi) hlo.le
+  have e : ∀ y : ℝ, y ^ 3 * y⁻¹ ^ 2 = y := by
+    intro y
+    rcases eq_or_ne y 0 with rfl | hy
+    · simp
+    rw [show y ^ 3 * y⁻¹ ^ 2 = y * (y * y⁻¹) ^ 2 by ring, mul_inv_cancel₀ hy, one_pow, mul_one]
+  rw [h]
+  simp only [e]
+  rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hlh, integral_id]
+  ring
+
+/-- **The inverse-fifth shell moment.** `∫_{lo<|k|<hi} |k|⁻⁵ = 2π²(1/lo − 1/hi)`. -/
+theorem shell_inv_five (hlo : 0 < lo) (hlh : lo ≤ hi) :
+    ∫ k in shell lo hi, ‖k‖⁻¹ ^ 5 = 2 * π ^ 2 * (1 / lo - 1 / hi) := by
+  have h := shell_radial (fun y => y⁻¹ ^ 5) (μ := lo) (M := hi) hlo.le
+  have e : ∀ y : ℝ, y ^ 3 * y⁻¹ ^ 5 = y⁻¹ ^ 2 := by
+    intro y
+    rcases eq_or_ne y 0 with rfl | hy
+    · simp
+    rw [show y ^ 3 * y⁻¹ ^ 5 = y⁻¹ ^ 2 * (y * y⁻¹) ^ 3 by ring, mul_inv_cancel₀ hy, one_pow,
+      mul_one]
+  rw [h]
+  simp only [e]
+  rw [integral_inv_sq_Ioo hlo hlh]
+
 /-- The unit vector along coordinate `i`. -/
 abbrev bv (i : Fin 4) : Mom := EuclideanSpace.single i (1 : ℝ)
 

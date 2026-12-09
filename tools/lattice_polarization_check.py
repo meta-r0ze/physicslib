@@ -67,5 +67,12 @@ if __name__ == "__main__":
     for a in [1.0, 0.5, 0.25]:
         cl = coeff(lambda k, q: lat(k, q, 1, 1, a), lo, hi, lo / 8, n)
         cc = coeff(lambda k, q: cont(k, q, 1, 1), lo, hi, lo / 8, n)
+        K = 271853128 / 3
+        P = 47979504985 / 36
+        q = lo / 8
+        proved = (4 * K * a * a * np.pi ** 2 * (hi * hi - lo * lo) +
+                  16 * P * q * np.pi ** 2 * (1 / lo - 1 / hi))
         print(f"a={a}: lattice {cl:.6f}  continuum (same points) {cc:.6f}  exact continuum {exact:.6f}"
               f"  difference {cl - cc:+.3e}  / (a^2 (hi^2 - lo^2)) = {(cl - cc) / (a * a * (hi * hi - lo * lo)):.3f}")
+        print(f"      proved q^2 coefficient bound {proved:.3e}"
+              f"  (proof/numeric = {proved / abs(cl - cc):.2e})")

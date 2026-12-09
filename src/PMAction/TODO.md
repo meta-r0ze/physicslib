@@ -24,10 +24,12 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
 
 ## Minor
 
-- **Polarization continuum matching.** Compare the normalized primitive-period response tensor
-  (`PrimitivePolarization`) with the continuum shell through its transverse large-volume and regulator
-  limits. Sharpen the lattice remainder bound enough to compare it with
-  `tools/lattice_polarization_check.py` at fixed spacing.
+- **Polarization continuum matching.** In place: the sharp shell bound
+  `PolarizationShellIntegral.shell_integral` with the `hi²−lo²` `q²` error and the
+  `1/lo−1/hi` cubic error. Left: replace the continuum shell by the Brillouin-zone sum, and take the
+  `PrimitivePolarization` transverse large-volume and regulator limits. The `K`, `P(1)` constants
+  still need the structural `Q_diff` rewrite before a fixed-spacing comparison at the numeric
+  coefficient.
 - **Further field limits.** Joint-limit and operator-domain control for the integrated gauge Hessian,
   mode and domain control for the real-space PDE limit, the full real-space fermion field and
   interacting-field estimates.
