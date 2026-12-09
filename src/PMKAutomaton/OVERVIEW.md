@@ -98,6 +98,7 @@ sets. They are not the same state label. `no_unique_root_survivor`,
 | Result | Lean | Scope |
 | --- | --- | --- |
 | Wilson identity | `WilsonRoots.root_hamiltonian_eq`, `rest_sum` (W = 6a0+6a1+12a2), `rest_light_eigenvalue` | Exact additive Hamiltonian; light gap = PMAction `DetuningGap.lightGap` |
+| Cubic restriction | `WilsonRoots.cubic_restriction` (`cubicRates` = (1/4, 1/4, 0)) | PMAction's cubic sine model is this Hamiltonian with the silent roots off, at reflected momentum; the fixed walk keeps the silent roots |
 | Fixed bare walk | `FixedWalk.fixed_unique`: a0 = a1 = 1/12, a2 = sqrt(2)/12; W = m0 = 1+sqrt(2) | Under reversal, unit speed, leading light isotropy |
 | Doublers | `FixedWalk.fixed_doublers_gapped`; `WilsonRoots.corner_gap` | Every nonzero corner gapped |
 | Graded walls | `AlignedSpinLift.gradedDoubled`; `GradedWalls.cover_hamiltonian_covariant`, `graded_preserves_locking` | Generic algebra in PMAction `WallRest` |
