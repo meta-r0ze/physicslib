@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Analysis.Complex.Basic
 
 /-!
@@ -100,7 +101,8 @@ theorem optical_im (H : Matrix n n ℂ) (hH : H.IsHermitian) (E ε : ℝ)
         ∑ f, (Complex.normSq (((resolvent H ((E : ℂ) + ε * Complex.I))ᴴ *ᵥ v) f) : ℂ) := by
   rw [optical H hH _ hA hB v]
   congr 1
-  apply Complex.ext <;> simp <;> ring
+  apply Complex.ext <;> simp
+  ring
 
 open scoped ComplexOrder in
 /-- **Invertibility off the real axis.** For Hermitian `H` and `Im z ≠ 0`, `z − H` is invertible:
