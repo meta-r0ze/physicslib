@@ -18,8 +18,9 @@ The bridge is done ([OVERVIEW](OVERVIEW.md#substrate-to-continuum-bridge)). Open
      amplitude (`InclusiveRate.optical`), all orders at once; the loop expansion is its series in `α`;
    - our `Δq⁽²⁾ = +36.59 ppm` against MuLan's `+36.3 − 0.4`: reconcile the `0.3-0.5 ppm` (which `α`
      multiplies `H2`; the hadronic and tau-loop terms);
-   - then read the midpoint residual (about `−1.2` sigma against MuLan) as a test of the E8 `G_F`
-     (the lifetime goes as `G_F⁻²`: about `0.6 ppm` in `G_F`).
+   - then read the midpoint residual as a test of the E8 `G_F` (the lifetime goes as `G_F⁻²`). Now
+     `2.196977 us`, `−1.5` sigma against MuLan; the three items above move it by about `+2e-12 s`
+     (to about `−0.7` sigma).
 2. **Strong dressing** (`tauHadronic`): `h` at the tau mass, a PMHadrons item.
 3. **Optional Lean proofs** of the cited mathematics: Reisz's theorem, F1, the two-loop values, the W
    moments and longitudinal terms (W2, W3), the massive-daughter one-loop shift.

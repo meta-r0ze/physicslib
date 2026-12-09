@@ -54,8 +54,9 @@ continuum quantity the formula uses, or bounds the difference.
 The fermion line is the aligned-root line (PMKAutomaton `WilsonRoots.hamiltonian` at
 `FixedWalk.fixedRates`). The continuum one-loop inclusive integral equals F1 (`F1_integral`:
 `π² − 25/4`); that value and the two-loop values are mathematics (`DecayPremises`).
-The muon lifetime enclosure contains both the MuLan and the PDG central values; its midpoint is about
-1.5 sigma below PDG and 1.2 sigma below MuLan (the earlier +2 sigma came from the massless-electron
+The muon lifetime enclosure contains both the MuLan and the PDG central values; its midpoint (2.196977 us) is
+about 1.9 sigma below PDG and 1.5 sigma below MuLan; the open terms (Decay TODO) move it up by about
+`+2e-12 s` (the earlier +2 sigma came from the massless-electron
 one-loop factor applied as a multiplier). The enclosure width is set by the E8 G_F and muon-row
 bounds.
 
