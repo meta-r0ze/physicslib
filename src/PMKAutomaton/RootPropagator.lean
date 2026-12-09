@@ -238,9 +238,9 @@ theorem kernel_isUnit (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) {τ : �
   have h2 : star (rootTick a m0 k τ *ᵥ v) ⬝ᵥ (rootTick a m0 k τ *ᵥ v) = star v ⬝ᵥ v := by
     rw [Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul, hU,
       Matrix.vecMul_one]
-  rw [h1, star_smul, Matrix.smul_dotProduct, Matrix.dotProduct_smul, smul_eq_mul,
+  rw [h1, star_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul,
     smul_eq_mul] at h2
-  have hvv : star v ⬝ᵥ v ≠ 0 := by rwa [Ne, Matrix.dotProduct_star_self_eq_zero]
+  have hvv : star v ⬝ᵥ v ≠ 0 := by rwa [Ne, dotProduct_star_self_eq_zero]
   apply hne
   have h3 : (star e * e - 1) * (star v ⬝ᵥ v) = 0 := by linear_combination h2
   exact sub_eq_zero.mp ((mul_eq_zero.mp h3).resolve_right hvv)
