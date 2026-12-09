@@ -31,8 +31,8 @@ side with one photon are the real emission; their sum is a single finite quantit
 and volume. The torus spacing `2π/L` is the infrared cutoff only in the sense that the photon's
 modes are discrete; nothing is subtracted.
 
-The invertibility hypotheses hold whenever `Im z ≠ 0` (a Hermitian matrix has real spectrum);
-they are kept as hypotheses, as in `SpinorVertex.propagator_ward`.
+The invertibility hypotheses hold whenever `Im z ≠ 0` (`isUnit_det_of_im`); `optical_of_ne` is
+the optical theorem with no hypotheses beyond `ε ≠ 0`.
 -/
 
 noncomputable section
@@ -101,5 +101,42 @@ theorem optical_im (H : Matrix n n ℂ) (hH : H.IsHermitian) (E ε : ℝ)
   rw [optical H hH _ hA hB v]
   congr 1
   apply Complex.ext <;> simp <;> ring
+
+open scoped ComplexOrder in
+/-- **Invertibility off the real axis.** For Hermitian `H` and `Im z ≠ 0`, `z − H` is invertible:
+a null vector would make `⟨v, H v⟩ = z ⟨v, v⟩` non-real. -/
+theorem isUnit_det_of_im (H : Matrix n n ℂ) (hH : H.IsHermitian) {z : ℂ} (hz : z.im ≠ 0) :
+    IsUnit (z • (1 : Matrix n n ℂ) - H).det := by
+  rw [isUnit_iff_ne_zero]
+  intro hdet
+  obtain ⟨v, hv0, hv⟩ := Matrix.exists_mulVec_eq_zero_iff.2 hdet
+  have h1 : z • v = H *ᵥ v := by
+    rw [sub_mulVec, smul_mulVec, one_mulVec, sub_eq_zero] at hv
+    exact hv
+  have hc : star (star v ⬝ᵥ (H *ᵥ v)) = star v ⬝ᵥ (H *ᵥ v) := by
+    rw [← star_dotProduct_star, star_star, star_mulVec, hH.eq, ← dotProduct_mulVec]
+  have hcz : star v ⬝ᵥ (H *ᵥ v) = z * (star v ⬝ᵥ v) := by
+    rw [← h1, dotProduct_smul, smul_eq_mul]
+  have hr : 0 < star v ⬝ᵥ v := dotProduct_star_self_pos_iff.2 hv0
+  have hre : 0 < (star v ⬝ᵥ v).re := (Complex.lt_def.1 hr).1
+  have him0 : (star v ⬝ᵥ v).im = 0 := ((Complex.lt_def.1 hr).2).symm
+  have himc : (star v ⬝ᵥ (H *ᵥ v)).im = 0 := by
+    have := congrArg Complex.im hc
+    rw [Complex.star_def, Complex.conj_im] at this
+    linarith
+  rw [hcz, Complex.mul_im, him0, mul_zero, zero_add] at himc
+  rcases mul_eq_zero.1 himc with h | h
+  · exact hz h
+  · exact (ne_of_gt hre) h
+
+/-- **The optical theorem at `z = E + iε`, `ε ≠ 0`, with no further hypotheses.** -/
+theorem optical_of_ne (H : Matrix n n ℂ) (hH : H.IsHermitian) (E : ℝ) {ε : ℝ} (hε : ε ≠ 0)
+    (v : n → ℂ) :
+    star v ⬝ᵥ (resolvent H ((E : ℂ) + ε * Complex.I) *ᵥ v) -
+        star v ⬝ᵥ ((resolvent H ((E : ℂ) + ε * Complex.I))ᴴ *ᵥ v) =
+      -(2 * ε * Complex.I) *
+        ∑ f, (Complex.normSq (((resolvent H ((E : ℂ) + ε * Complex.I))ᴴ *ᵥ v) f) : ℂ) :=
+  optical_im H hH E ε (isUnit_det_of_im H hH (by simpa using hε))
+    (isUnit_det_of_im H hH (by simpa using hε)) v
 
 end PMAction.InclusiveRate
