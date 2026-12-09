@@ -37,7 +37,7 @@ noncomputable section
 namespace PMKAutomaton.RootPropagator
 open Matrix PMAction PMAction.ConcreteFermion PMKAutomaton.AlignedRootWalk PMKAutomaton.WilsonRoots
   PMKAutomaton.RootTick
-open scoped Matrix.Norms.Operator
+open scoped Matrix.Norms.Operator ComplexOrder
 local instance {n : Type*} [Fintype n] : TopologicalSpace (Matrix n n ℂ) :=
   (Matrix.linftyOpNormedAddCommGroup : NormedAddCommGroup (Matrix n n ℂ)).toMetricSpace.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
 local notation "M" => Matrix PMAction.ConcreteFermion.Sites PMAction.ConcreteFermion.Sites ℂ
