@@ -34,6 +34,7 @@ import PMAction.SignedSpectrum
 import PMAction.EnergyCounts
 import PMAction.LocalUnitary
 import PMAction.SplitUpdate
+import PMAction.WallCoin
 import PMAction.EventAccounting
 import PMAction.SelectedSampling
 import PMAction.SubstrateReflection
