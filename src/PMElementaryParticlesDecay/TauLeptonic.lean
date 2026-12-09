@@ -416,6 +416,43 @@ theorem w_e_daughter (ρ : ℝ → ℝ) (hc : ContinuousOn ρ (Set.Icc 0 1))
     ⟨e1.le, e2.le⟩ (by norm_num) (by norm_num) hm (by norm_num) hL
   constructor <;> linarith [h.1, h.2]
 
+/-- The ratio bound on plain reals. -/
+theorem ratio_bounds (fm fe A Xm Xe Φm Φe hm he : ℝ)
+    (fm1 : (0.9724 : ℝ) < fm) (fm2 : fm < 0.97263) (fe1 : (0.99999933 : ℝ) < fe)
+    (fe2 : fe < 0.99999934) (A1 : (0.001178 : ℝ) < A) (A2 : A < 0.001183)
+    (xm1 : (-3.3597 : ℝ) ≤ Xm) (xm2 : Xm ≤ -3.3196) (xe1 : (-3.6197 : ℝ) ≤ Xe) (xe2 : Xe ≤ -3.6195)
+    (hΦm : (1.0003 : ℝ) ≤ Φm ∧ Φm ≤ 1.0003163) (hΦe : (1.000298 : ℝ) ≤ Φe ∧ Φe ≤ 1.0003092)
+    (hhm : (-1e-5 : ℝ) ≤ hm ∧ hm ≤ 1e-5) (hhe : (-1e-5 : ℝ) ≤ he ∧ he ≤ 1e-5) :
+    (0.9725 : ℝ) < (fm * Φm + A * Xm + fm * hm) / (fe * Φe + A * Xe + fe * he) ∧
+      (fm * Φm + A * Xm + fm * hm) / (fe * Φe + A * Xe + fe * he) < 0.9730 := by
+  have P1l : (0.9724 : ℝ) * 1.0003 ≤ fm * Φm := mul_le_mul fm1.le hΦm.1 (by norm_num) (by linarith)
+  have P1u : fm * Φm ≤ (0.97263 : ℝ) * 1.0003163 :=
+    mul_le_mul fm2.le hΦm.2 (by linarith) (by norm_num)
+  have P2l : (0.001183 : ℝ) * (-3.3597) ≤ A * Xm := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ Xm + 3.3597)]
+  have P2u : A * Xm ≤ (0.001178 : ℝ) * (-3.3196) := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ -3.3196 - Xm)]
+  have P3l : (-1e-5 : ℝ) ≤ fm * hm := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fm) (by linarith [hhm.1] : (0 : ℝ) ≤ hm + 1e-5)]
+  have P3u : fm * hm ≤ (1e-5 : ℝ) := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fm) (by linarith [hhm.2] : (0 : ℝ) ≤ 1e-5 - hm)]
+  have Q1l : (0.99999933 : ℝ) * 1.000298 ≤ fe * Φe :=
+    mul_le_mul fe1.le hΦe.1 (by norm_num) (by linarith)
+  have Q1u : fe * Φe ≤ (0.99999934 : ℝ) * 1.0003092 :=
+    mul_le_mul fe2.le hΦe.2 (by linarith) (by norm_num)
+  have Q2l : (0.001183 : ℝ) * (-3.6197) ≤ A * Xe := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ Xe + 3.6197)]
+  have Q2u : A * Xe ≤ (0.001178 : ℝ) * (-3.6195) := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ -3.6195 - Xe)]
+  have Q3l : (-1e-5 : ℝ) ≤ fe * he := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fe) (by linarith [hhe.1] : (0 : ℝ) ≤ he + 1e-5)]
+  have Q3u : fe * he ≤ (1e-5 : ℝ) := by
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fe) (by linarith [hhe.2] : (0 : ℝ) ≤ 1e-5 - he)]
+  have hD : 0 < fe * Φe + A * Xe + fe * he := by linarith
+  constructor
+  · rw [lt_div_iff₀ hD]; linarith
+  · rw [div_lt_iff₀ hD]; linarith
+
 /-- **T3, `B_μ/B_e` with the daughter-dependent factors.** For W factors in the T1 intervals, the
 massive-daughter one-loop shifts `Δ_μ ∈ [0.26, 0.30]`, `Δ_e ∈ [0, 1e-4]` (T2) and higher orders
 `|h_d| ≤ 1e-5`, the ratio lies in `(0.9725, 0.9730)`. -/
@@ -439,42 +476,9 @@ theorem muOverE_true (Φm Φe Δm Δe hm he : ℝ)
   have hp2 : Real.pi < (3.14159265358980 : ℝ) := by linarith [Real.pi_lt_d20]
   have q1 : (9.8696 : ℝ) < Real.pi ^ 2 := by nlinarith
   have q2 : Real.pi ^ 2 < (9.8697 : ℝ) := by nlinarith
-  set fm := MassiveWidth.phase rMu
-  set fe := MassiveWidth.phase rE
-  set A := tauAPi / 2 with hA
-  have A1 : (0.001178 : ℝ) < A := by rw [hA]; linarith
-  have A2 : A < (0.001183 : ℝ) := by rw [hA]; linarith
-  set Xm := 25 / 4 - Real.pi ^ 2 + Δm
-  set Xe := 25 / 4 - Real.pi ^ 2 + Δe
-  have xm1 : (-3.3597 : ℝ) ≤ Xm := by linarith [hΔm.1]
-  have xm2 : Xm ≤ (-3.3196 : ℝ) := by linarith [hΔm.2]
-  have xe1 : (-3.6197 : ℝ) ≤ Xe := by linarith [hΔe.1]
-  have xe2 : Xe ≤ (-3.6195 : ℝ) := by linarith [hΔe.2]
-  -- the six products
-  have P1l : (0.9724 : ℝ) * 1.0003 ≤ fm * Φm := mul_le_mul fm1.le hΦm.1 (by norm_num) (by linarith)
-  have P1u : fm * Φm ≤ (0.97263 : ℝ) * 1.0003163 := mul_le_mul fm2.le hΦm.2 (by linarith) (by norm_num)
-  have P2l : (0.001183 : ℝ) * (-3.3597) ≤ A * Xm := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ Xm + 3.3597)]
-  have P2u : A * Xm ≤ (0.001178 : ℝ) * (-3.3196) := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ -3.3196 - Xm)]
-  have P3l : (-1e-5 : ℝ) ≤ fm * hm := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fm) (by linarith [hhm.1] : (0 : ℝ) ≤ hm + 1e-5)]
-  have P3u : fm * hm ≤ (1e-5 : ℝ) := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fm) (by linarith [hhm.2] : (0 : ℝ) ≤ 1e-5 - hm)]
-  have Q1l : (0.99999933 : ℝ) * 1.000298 ≤ fe * Φe := mul_le_mul fe1.le hΦe.1 (by norm_num) (by linarith)
-  have Q1u : fe * Φe ≤ (0.99999934 : ℝ) * 1.0003092 := mul_le_mul fe2.le hΦe.2 (by linarith) (by norm_num)
-  have Q2l : (0.001183 : ℝ) * (-3.6197) ≤ A * Xe := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ Xe + 3.6197)]
-  have Q2u : A * Xe ≤ (0.001178 : ℝ) * (-3.6195) := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ A) (by linarith : (0 : ℝ) ≤ -3.6195 - Xe)]
-  have Q3l : (-1e-5 : ℝ) ≤ fe * he := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fe) (by linarith [hhe.1] : (0 : ℝ) ≤ he + 1e-5)]
-  have Q3u : fe * he ≤ (1e-5 : ℝ) := by
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ fe) (by linarith [hhe.2] : (0 : ℝ) ≤ 1e-5 - he)]
-  have hD : 0 < fe * Φe + A * Xe + fe * he := by linarith
-  constructor
-  · rw [lt_div_iff₀ hD]; linarith
-  · rw [div_lt_iff₀ hD]; linarith
+  exact ratio_bounds _ _ _ _ _ Φm Φe hm he fm1 fm2 fe1 fe2 (by linarith) (by linarith)
+    (by linarith [hΔm.1]) (by linarith [hΔm.2]) (by linarith [hΔe.1]) (by linarith [hΔe.2])
+    hΦm hΦe hhm hhe
 
 /-- **The corrected `B_μ/B_e`** at the central values: `m₁ = 0.30636`, `L = −3.4e-6` (μ),
 `m₁ = 0.3` (e), `Δ_μ = 0.283`, `Δ_e = 2.68e-5`. -/
