@@ -41,6 +41,7 @@ import PMKAutomaton.CoinWall
 import PMKAutomaton.WilsonRoots
 import PMKAutomaton.GenerationIndex
 import PMKAutomaton.FixedWalk
+import PMKAutomaton.RootFermion
 import PMKAutomaton.SectorCharge
 import PMKAutomaton.TypedModes
 import PMKAutomaton.RecordLabels
