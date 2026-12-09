@@ -12,8 +12,9 @@ The bridge is done ([OVERVIEW](OVERVIEW.md#substrate-to-continuum-bridge)). Open
    (`MuonDecay.radiativeFactor`). Open, each below the enclosure width:
    - the hadronic two-loop term, `−0.042 (α/π)²` (about `−0.23 ppm`): needs the E8 hadron spectral
      function (PMHadrons);
-   - the three-loop term `(α/π)³ X₃`, `X₃ ≈ −20` (about `−0.26 ppm`; Fael-Schönwald-Steinhauser,
-     PRD 104 (2021) 016003, and the 2025 update "Muon Lifetime and Fermi Constant"). Four loops are
+   - the three-loop term `(α/π)³ X₃`, `X₃ = −15.3 ± 2.3` at the physical mass ratio (about `−0.20 ppm`;
+     Fael-Schönwald-Steinhauser, arXiv:2011.13654, PRD 104 (2021) 016003; the 2025 update "Muon
+     Lifetime and Fermi Constant"). Four loops are
      about `(α/π)⁴ × O(100) ≈ 3e-9`, negligible. The substrate's inclusive rate is one forward
      amplitude (`InclusiveRate.optical`), all orders at once; the loop expansion is its series in `α`;
    - our `Δq⁽²⁾ = +36.59 ppm` against MuLan's `+36.3 − 0.4`: reconcile the `0.3-0.5 ppm` (which `α`

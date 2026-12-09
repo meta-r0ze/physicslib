@@ -210,7 +210,7 @@ MuLan (the corrections add to the phase factor). The coupling is `α_e(m_μ)`:
 
 Result: `2.196972-2.196982 us` (`muonLifetimeSeconds_bounds`), midpoint `2.196977 us`. Open: the
 hadronic two-loop term (`−0.042 (α/π)²`, about `−0.23 ppm`, needs the E8 hadron spectral function),
-the three-loop term (about `−0.26 ppm`) and a `0.5 ppm` two-loop convention difference against
+the three-loop term (about `−0.20 ppm`) and a `0.5 ppm` two-loop convention difference against
 MuLan's `+36.3 ppm` (Decay TODO). The window is set by the tree factors (G_F and the muon row).
 -/
 
