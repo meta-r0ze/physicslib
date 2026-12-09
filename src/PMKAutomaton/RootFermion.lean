@@ -296,31 +296,23 @@ theorem fermion_energy_sq {a m0 : ℝ} (ha : 0 < a) (p : Fin 3 → ℝ) (hp : �
     have hF : ∀ j, vector FixedWalk.fixedRates x j =
         -(Real.sin (x j) * ((1 + ((∑ l, Real.cos (x l)) - Real.cos (x j))) / 3)) := fun j => by
       rw [vector_fixed]; ring
+    have hXle : a ^ 2 * P ≤ 3 := by
+      rw [← hX, Fin.sum_univ_three]; linarith [hx1 0, hx1 1, hx1 2]
+    have hT : ∑ l, (1 - Real.cos (x l)) ≤ a ^ 2 * P / 2 := by
+      have h := Finset.sum_le_sum (s := Finset.univ) fun l _ => (hgap l).2
+      rw [← Finset.sum_div, hX] at h
+      exact h
+    have hS : ∑ l, (1 - Real.cos (x l)) = 3 - ∑ l, Real.cos (x l) := by
+      rw [Finset.sum_sub_distrib]; simp
     have hterm : ∀ j, |vector FixedWalk.fixedRates x j ^ 2 - x j ^ 2| ≤
         3 / 4 * x j ^ 4 + x j ^ 2 * (a ^ 2 * P) / 3 := by
       intro j
       rw [hF j, neg_sq]
-      have hsplit : (∑ l, Real.cos (x l)) - Real.cos (x j) =
-          (∑ l, (1 - (1 - Real.cos (x l)))) - (1 - (1 - Real.cos (x j))) := by simp
-      have hsum := Finset.sum_le_sum (s := Finset.univ) fun l _ => (hgap l).2
-      have hsum0 := Finset.sum_nonneg (s := Finset.univ) fun l _ => (hgap l).1
       have hone := Finset.single_le_sum (f := fun l => 1 - Real.cos (x l)) (fun l _ => (hgap l).1)
         (Finset.mem_univ j)
-      have hsx : ∑ l, x l ^ 2 / 2 = a ^ 2 * P / 2 := by rw [← Finset.sum_div, hX]
-      have hS : (∑ l, (1 - Real.cos (x l))) = 3 - ∑ l, Real.cos (x l) := by
-        rw [Finset.sum_sub_distrib]; simp
-      apply term_bound (SpatialContinuum.sin_sq_close (x j) (by
-        have := hp j; simpa [hxdef] using this)) (hx1 j)
-      · have : Real.cos (x j) ≤ ∑ l, Real.cos (x l) + 0 := by
-          have h3 : ∑ l, Real.cos (x l) = 3 - ∑ l, (1 - Real.cos (x l)) := by linarith
-          have := (hgap j).1
-          linarith
-        have hc := Real.neg_one_le_cos (x j)
-        have : 0 ≤ 3 - ∑ l, (1 - Real.cos (x l)) - Real.cos (x j) + 1 := by
-          linarith [(hgap j).2, hx1 j]
-        linarith
-      · linarith
-      · linarith
+      have hcj := Real.cos_le_one (x j)
+      apply term_bound (SpatialContinuum.sin_sq_close (x j) (hp j)) (hx1 j)
+      all_goals linarith
     have hx4 : ∑ j, x j ^ 4 ≤ (∑ j, x j ^ 2) ^ 2 := by
       simp only [Fin.sum_univ_three]
       nlinarith [mul_nonneg (sq_nonneg (x 0)) (sq_nonneg (x 1)),
