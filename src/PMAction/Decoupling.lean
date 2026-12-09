@@ -12,6 +12,8 @@ lepton of mass `m` has the radial kernel `2π² r³/(r² + m²)²` instead.
   `π² ln(μ₂²/μ₁²)` up to `2π² m²/μ₁²`. The electron between the muon and tau scales runs with a
   relative error of order `(m_e/m_μ)²`.
 * `heavy_frozen`: below its mass (`μ₂ ≤ m`) it does not: the shell is at most `π² μ₂⁴/(2 m⁴)`.
+* `threshold_piece`: from its own mass up, the shell is the log plus a constant that tends to
+  `−π² (ln 2 + 1/2)`: a scheme conversion, not running.
 
 So the running between two scales is additive over the leptons lighter than the lower scale, each
 with the log, and the leptons heavier than the upper scale drop out. A lepton whose mass lies
@@ -51,6 +53,24 @@ theorem massive_shell {m : ℝ} (hm : 0 < m) (μ₁ μ₂ : ℝ) :
     (continuous_const.mul (continuous_pow 3)).div (by fun_prop)
       (fun y => (pow_pos (hpos y) 2).ne')
   exact intervalIntegral.integral_eq_sub_of_hasDerivAt hd (hc.intervalIntegrable _ _)
+
+/-- **The threshold piece.** A lepton running from its own mass `m` up to `M` gives the log
+`π² ln(M²/m²)` plus the constant `π² (ln((M² + m²)/(2M²)) + m²/(M² + m²) − 1/2)`, which tends to
+`−π² (ln 2 + 1/2)` as `M/m` grows. The running itself is the log; the threshold leaves only a
+constant, which is the conversion between the substrate's momentum-shell reading and the scheme in
+which the radiative coefficients are quoted (`MSbar`, where one-loop decoupling at `μ = m` is
+continuous). -/
+theorem threshold_piece {m M : ℝ} (hm : 0 < m) (hM : 0 < M) :
+    (∫ r in m..M, 2 * π ^ 2 * r ^ 3 / (r ^ 2 + m ^ 2) ^ 2) - π ^ 2 * Real.log (M ^ 2 / m ^ 2) =
+      π ^ 2 * (Real.log ((M ^ 2 + m ^ 2) / (2 * M ^ 2)) + m ^ 2 / (M ^ 2 + m ^ 2) - 1 / 2) := by
+  have hm2 : m ^ 2 ≠ 0 := pow_ne_zero 2 hm.ne'
+  have hM2 : M ^ 2 ≠ 0 := pow_ne_zero 2 hM.ne'
+  have hS : M ^ 2 + m ^ 2 ≠ 0 := (add_pos (pow_pos hM 2) (pow_pos hm 2)).ne'
+  rw [massive_shell hm, Real.log_div hM2 hm2, Real.log_div hS (mul_ne_zero two_ne_zero hM2),
+    Real.log_mul two_ne_zero hM2, show m ^ 2 + m ^ 2 = 2 * m ^ 2 by ring,
+    Real.log_mul two_ne_zero hm2, show m ^ 2 * (2 * m ^ 2)⁻¹ = 1 / 2 by field_simp,
+    div_eq_mul_inv (m ^ 2)]
+  ring
 
 /-- `0 ≤ ln(B + M) − ln B ≤ M/B`. -/
 lemma log_step {B M : ℝ} (hB : 0 < B) (hM : 0 ≤ M) :
