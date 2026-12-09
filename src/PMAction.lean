@@ -244,6 +244,7 @@ import PMAction.RealSpaceFourier
 import PMAction.StateCounting
 
 import PMAction.SpatialContinuum
+import PMAction.D4Dispersion
 import PMAction.RealEmission
 import PMAction.SoftRegion
 import PMAction.SpectralForm

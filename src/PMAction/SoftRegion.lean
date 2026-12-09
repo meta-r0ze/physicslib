@@ -18,9 +18,9 @@ Then the whole tends to the continuum's inclusive rate (`joint_limit`).
   over `box M`, per `n³` states, is at most `13 C ((M+1)/n)²`. With `M ≈ δ n` this is `O(δ²)`, the
   same bound at every torus.
 * Where `C/|k|` comes from (`eikonal_recoil`): the soft photon couples through the eikonal current,
-  `|J| ≤ c/ω`; the substrate's photon energy is at least `2|k|/π` (`kin_lower`, the light line's
-  `sin x ≥ 2x/π`); and the inclusive combination is a difference of Born rates at recoil `k`, at
-  most `K|k|`. So `|J² ΔB| ≤ c² π² K/(4|k|)`. The eikonal bound and the recoil constant are
+  `|J| ≤ c/ω`; the substrate's photon energy is at least `|k|/2` (`photon_speed`, the D₄ pole,
+  `D4Dispersion.photon_floor`); and the inclusive combination is a difference of Born rates at
+  recoil `k`, at most `K|k|`. So `|J² ΔB| ≤ 4 c² K/|k|`. The eikonal bound and the recoil constant are
   properties of the tree amplitude; the energy bound is the substrate's.
 * `joint_limit`: the `ε/3` argument. For each `δ` the hard part converges; the soft part is at
   most `B δ²` at every large torus; the continuum hard part tends to the inclusive value as
@@ -30,7 +30,7 @@ Then the whole tends to the continuum's inclusive rate (`joint_limit`).
 
 noncomputable section
 namespace PMAction.SoftRegion
-open Filter Topology PMAction.DomainWallSpectrum
+open Filter Topology
 
 /-- The soft modes: integer labels with every component at most `M`. -/
 def box (M : ℕ) : Finset (Fin 3 → ℤ) := Fintype.piFinset fun _ => Finset.Icc (-(M : ℤ)) M
@@ -157,47 +157,34 @@ theorem soft_share_le {n : ℕ} (hn : 0 < n) (M : ℕ) {C : ℝ} (hC : 0 ≤ C)
   rw [div_le_iff₀ (by positivity), e]
   linarith
 
-/-- `sin² x ≥ (4/π²) x²` on `|x| ≤ π/2` (Jordan). -/
-lemma sin_sq_lower (x : ℝ) (hx : |x| ≤ Real.pi / 2) : 4 / Real.pi ^ 2 * x ^ 2 ≤ Real.sin x ^ 2 := by
-  have key : ∀ y : ℝ, 0 ≤ y → y ≤ Real.pi / 2 → 4 / Real.pi ^ 2 * y ^ 2 ≤ Real.sin y ^ 2 := by
-    intro y hy0 hy1
-    have h := Real.mul_le_sin hy0 hy1
-    have h0 : 0 ≤ 2 / Real.pi * y := by positivity
-    calc 4 / Real.pi ^ 2 * y ^ 2 = (2 / Real.pi * y) ^ 2 := by ring
-      _ ≤ Real.sin y ^ 2 := pow_le_pow_left₀ h0 h 2
-  rcases le_total 0 x with h | h
-  · exact key x h (by rwa [abs_of_nonneg h] at hx)
-  · have := key (-x) (by linarith) (by rwa [abs_of_nonpos h] at hx)
-    rwa [Real.sin_neg, neg_sq, neg_sq] at this
-
-/-- **The substrate's photon is never slower than `2/π`**: `kin a p ≥ (4/π²) |p|²` while
-`|a pⱼ| ≤ π/2`. -/
-theorem kin_lower {a : ℝ} (ha : 0 < a) (p : Fin 3 → ℝ) (hp : ∀ j, |a * p j| ≤ Real.pi / 2) :
-    4 / Real.pi ^ 2 * SpatialContinuum.psq p ≤ RealEmission.kin a p := by
-  unfold RealEmission.kin SpatialContinuum.psq kineticNorm
-  rw [le_div_iff₀ (by positivity), Finset.mul_sum, Finset.sum_mul]
-  refine Finset.sum_le_sum fun j _ => ?_
-  have := sin_sq_lower (a * p j) (hp j)
-  calc 4 / Real.pi ^ 2 * p j ^ 2 * a ^ 2 = 4 / Real.pi ^ 2 * (a * p j) ^ 2 := by ring
-    _ ≤ _ := this
+/-- **The substrate's photon is never slower than half**: its energy (the D₄ pole,
+`D4Dispersion.photon_floor`) is at least `|k|/2` while `a² |k|² ≤ 1`. -/
+theorem photon_speed {a : ℝ} (ha : 0 < a) (k : Fin 3 → ℝ)
+    (hX : a ^ 2 * SpatialContinuum.psq k ≤ 1) (E : ℝ) (hE : 0 ≤ E)
+    (hC : Real.cosh (a * E) = D4Dispersion.poleCosh a 0 k) :
+    Real.sqrt (SpatialContinuum.psq k) / 2 ≤ E := by
+  have h := D4Dispersion.photon_floor ha k hX E hE hC
+  have hq0 : 0 ≤ SpatialContinuum.psq k := Finset.sum_nonneg fun j _ => sq_nonneg _
+  have h2 : Real.sqrt (SpatialContinuum.psq k / 4) ≤ Real.sqrt (E ^ 2) := Real.sqrt_le_sqrt h
+  rwa [Real.sqrt_sq hE, Real.sqrt_div hq0, show (4 : ℝ) = 2 ^ 2 by norm_num,
+    Real.sqrt_sq (by norm_num)] at h2
 
 /-- **The combined soft integrand is at most `C/|k|`.** With eikonal current `|J| ≤ c/ω`, photon
-energy `ω ≥ 2q/π` (`q = |k|`) and a recoil difference `|ΔB| ≤ K q`. -/
-theorem eikonal_recoil {J ω dB c K q : ℝ} (hq : 0 < q) (hω : 2 * q / Real.pi ≤ ω)
+energy `ω ≥ q/2` (`q = |k|`, `photon_speed`) and a recoil difference `|ΔB| ≤ K q`. -/
+theorem eikonal_recoil {J ω dB c K q : ℝ} (hq : 0 < q) (hω : q / 2 ≤ ω)
     (hJ : |J| ≤ c / ω) (hdB : |dB| ≤ K * q) (hc : 0 ≤ c) :
-    |J ^ 2 * dB| ≤ c ^ 2 * Real.pi ^ 2 * K / (4 * q) := by
-  have hq' : 0 < 2 * q / Real.pi := by positivity
-  have hω0 : 0 < ω := hq'.trans_le hω
-  have hJ' : |J| ≤ c * Real.pi / (2 * q) := by
+    |J ^ 2 * dB| ≤ 4 * c ^ 2 * K / q := by
+  have hq' : 0 < q / 2 := by positivity
+  have hJ' : |J| ≤ 2 * c / q := by
     refine hJ.trans ?_
-    calc c / ω ≤ c / (2 * q / Real.pi) := div_le_div_of_nonneg_left hc hq' hω
-      _ = c * Real.pi / (2 * q) := div_div_eq_mul_div _ _ _
-  have hJ2 : J ^ 2 ≤ (c * Real.pi / (2 * q)) ^ 2 := by
+    calc c / ω ≤ c / (q / 2) := div_le_div_of_nonneg_left hc hq' hω
+      _ = 2 * c / q := by rw [div_div_eq_mul_div, mul_comm]
+  have hJ2 : J ^ 2 ≤ (2 * c / q) ^ 2 := by
     rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) hJ' 2
   rw [abs_mul, abs_of_nonneg (sq_nonneg J)]
-  calc J ^ 2 * |dB| ≤ (c * Real.pi / (2 * q)) ^ 2 * (K * q) :=
+  calc J ^ 2 * |dB| ≤ (2 * c / q) ^ 2 * (K * q) :=
         mul_le_mul hJ2 hdB (abs_nonneg _) (sq_nonneg _)
-    _ = c ^ 2 * Real.pi ^ 2 * K / (4 * q) := by
+    _ = 4 * c ^ 2 * K / q := by
       rw [div_pow, div_mul_eq_mul_div, div_eq_div_iff (by positivity) (by positivity)]
       ring
 

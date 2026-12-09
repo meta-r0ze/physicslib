@@ -1,4 +1,4 @@
-import PMAction.LoopMeasure
+import PMAction.LeadingLog
 
 /-!
 # A lepton runs only above its mass (bridge task B8, decoupling)
@@ -16,11 +16,18 @@ lepton of mass `m` has the radial kernel `2π² r³/(r² + m²)²` instead.
 So the running between two scales is additive over the leptons lighter than the lower scale, each
 with the log, and the leptons heavier than the upper scale drop out. A lepton whose mass lies
 between the two scales contributes a definite threshold piece, `massive_shell` from its mass up.
+
+On the substrate. The lepton's line has the D₄ symbol (`LeadingLog.symbol`), so its loop kernel is
+`massLoop = 1/(symbol + m²)²`. `massive_gap`: pointwise it is the continuum's up to
+`(2/3) a²/|k|²`, the same bound as the massless kernel (`LeadingLog.kernel_gap`).
+`lattice_shell`: its shell is the continuum's radial integral up to `(2/3) a² π² (M² − μ²)`
+(`LeadingLog.shell_error`). `lattice_light_runs`, `lattice_heavy_frozen`: decoupling on the
+substrate, each with that extra `O(a²)`.
 -/
 
 noncomputable section
 namespace PMAction.Decoupling
-open Real MeasureTheory
+open Real MeasureTheory PMAction.LeadingLog
 
 /-- **The massive shell in closed form.** -/
 theorem massive_shell {m : ℝ} (hm : 0 < m) (μ₁ μ₂ : ℝ) :
@@ -117,5 +124,133 @@ theorem heavy_frozen {m μ₁ μ₂ : ℝ} (hm : 0 < m) (h0 : 0 ≤ μ₁) (h12 
     _ ≤ π ^ 2 / (2 * (m ^ 2) ^ 2) * μ₂ ^ 4 :=
         mul_le_mul_of_nonneg_left (by linarith) (by positivity)
     _ = π ^ 2 * μ₂ ^ 4 / (2 * (m ^ 2) ^ 2) := by ring
+
+/-- The substrate's massive loop kernel `1/(symbol + m²)²`. -/
+def massLoop (a m : ℝ) (k : Mom) : ℝ := 1 / (symbol a (fun i => k i) + m ^ 2) ^ 2
+
+/-- **The massive kernel's gap.** For `a²|k|² ≤ 6`, `|1/(symbol + m²)² − 1/(|k|² + m²)²| ≤
+(2/3) a²/|k|²`. -/
+theorem massive_gap {a m : ℝ} (ha : 0 < a) {w : Fin 4 → ℝ} (hw0 : 0 < sq4 w)
+    (hw : a ^ 2 * sq4 w ≤ 6) :
+    |1 / (symbol a w + m ^ 2) ^ 2 - 1 / (sq4 w + m ^ 2) ^ 2| ≤ 2 / 3 * a ^ 2 / sq4 w := by
+  have hs := half_le_symbol ha hw
+  have hsq := symbol_le ha w
+  have hg := (symbol_gap ha w).2
+  set s := symbol a w
+  set q := sq4 w
+  have hm2 : 0 ≤ m ^ 2 := sq_nonneg m
+  have spos : 0 < s := by linarith
+  have hu : 0 < s + m ^ 2 := by linarith
+  have hv : 0 < q + m ^ 2 := by linarith
+  have hnn : 0 ≤ 1 / (s + m ^ 2) ^ 2 - 1 / (q + m ^ 2) ^ 2 :=
+    sub_nonneg.mpr (one_div_le_one_div_of_le (by positivity)
+      (pow_le_pow_left₀ hu.le (by linarith) 2))
+  rw [abs_of_nonneg hnn, div_sub_div _ _ (by positivity) (by positivity),
+    div_le_div_iff₀ (by positivity) hw0]
+  have F1 : (q - s) * ((q + m ^ 2) + (s + m ^ 2)) * q ≤
+      a ^ 2 / 12 * q ^ 2 * (2 * (q + m ^ 2)) * q :=
+    mul_le_mul_of_nonneg_right (mul_le_mul hg (by linarith) (by linarith) (by positivity))
+      hw0.le
+  have F2 : a ^ 2 * (q + m ^ 2) * q ^ 3 ≤ a ^ 2 * (q + m ^ 2) * (q + m ^ 2) ^ 3 :=
+    mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hw0.le (by linarith) 3) (by positivity)
+  have F3 : 2 / 3 * a ^ 2 * (q + m ^ 2) ^ 2 * ((q + m ^ 2) / 2) ^ 2 ≤
+      2 / 3 * a ^ 2 * (q + m ^ 2) ^ 2 * (s + m ^ 2) ^ 2 :=
+    mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) (by linarith) 2) (by positivity)
+  nlinarith [F1, F2, F3]
+
+/-- The continuum's massive shell as a radial integral. -/
+theorem cont_massive_shell {m μ M : ℝ} (hμ : 0 ≤ μ) (hμM : μ ≤ M) :
+    ∫ k in shell μ M, 1 / (‖k‖ ^ 2 + m ^ 2) ^ 2 =
+      ∫ r in μ..M, 2 * π ^ 2 * r ^ 3 / (r ^ 2 + m ^ 2) ^ 2 := by
+  rw [shell_radial (fun y => 1 / (y ^ 2 + m ^ 2) ^ 2) hμ, ← integral_Ioc_eq_integral_Ioo,
+    ← intervalIntegral.integral_of_le hμM, ← intervalIntegral.integral_const_mul]
+  congr 1
+  funext y
+  ring
+
+/-- **The substrate's massive shell.** For `a²M² ≤ 6`, it is the continuum's radial integral up
+to `(2/3) a² π² (M² − μ²)`. -/
+theorem lattice_shell {a m μ M : ℝ} (ha : 0 < a) (hm : 0 < m) (hμ : 0 < μ) (hμM : μ ≤ M)
+    (hMa : a ^ 2 * M ^ 2 ≤ 6) :
+    |(∫ k in shell μ M, massLoop a m k) - ∫ r in μ..M, 2 * π ^ 2 * r ^ 3 / (r ^ 2 + m ^ 2) ^ 2| ≤
+      2 / 3 * a ^ 2 * (π ^ 2 * (M ^ 2 - μ ^ 2)) := by
+  have hS : MeasurableSet (shell μ M) := measurable_norm measurableSet_Ioo
+  have hmem : ∀ k ∈ shell μ M, μ < ‖k‖ ∧ ‖k‖ < M := fun k hk => by simpa [shell] using hk
+  have hsub : shell μ M ⊆ Metric.ball (0 : Mom) M := fun k hk =>
+    mem_ball_zero_iff.2 (hmem k hk).2
+  have hfin : volume (shell μ M) < ⊤ := (measure_mono hsub).trans_lt measure_ball_lt_top
+  have hq : ∀ k : Mom, sq4 (fun i => k i) = ‖k‖ ^ 2 :=
+    fun k => (EuclideanSpace.real_norm_sq_eq k).symm
+  have hm4 : 0 < m ^ 2 := by positivity
+  have hpt : ∀ k ∈ shell μ M, ‖massLoop a m k - 1 / (‖k‖ ^ 2 + m ^ 2) ^ 2‖ ≤
+      2 / 3 * a ^ 2 * ‖k‖⁻¹ ^ 2 := by
+    intro k hk
+    obtain ⟨h1, h2⟩ := hmem k hk
+    have hk0 : 0 < ‖k‖ := hμ.trans h1
+    have hq0 : 0 < sq4 (fun i => k i) := by rw [hq]; positivity
+    have hqa : a ^ 2 * sq4 (fun i => k i) ≤ 6 := by
+      rw [hq]
+      have : ‖k‖ ^ 2 ≤ M ^ 2 := pow_le_pow_left₀ hk0.le h2.le 2
+      nlinarith [mul_le_mul_of_nonneg_left this (sq_nonneg a)]
+    have h := massive_gap (m := m) ha hq0 hqa
+    rw [Real.norm_eq_abs, show 2 / 3 * a ^ 2 * ‖k‖⁻¹ ^ 2 = 2 / 3 * a ^ 2 / sq4 (fun i => k i) by
+      rw [hq]; ring]
+    unfold massLoop
+    rw [← hq]
+    exact h
+  have hinv : ∀ k ∈ shell μ M, ‖k‖⁻¹ ≤ μ⁻¹ := fun k hk => inv_anti₀ hμ (hmem k hk).1.le
+  have hsc : Continuous fun k : Mom => symbol a (fun i => k i) := by
+    unfold symbol rk; fun_prop
+  have hcm : Measurable fun k : Mom => 1 / (‖k‖ ^ 2 + m ^ 2) ^ 2 :=
+    measurable_const.div ((measurable_norm.pow_const 2).add_const _).pow_const 2
+  have hlm : Measurable fun k : Mom => massLoop a m k := by
+    unfold massLoop
+    exact measurable_const.div ((hsc.measurable.add_const _).pow_const 2)
+  have hbm : Measurable fun k : Mom => 2 / 3 * a ^ 2 * ‖k‖⁻¹ ^ 2 :=
+    measurable_const.mul ((measurable_norm.inv).pow_const 2)
+  have hBk : ∀ k ∈ shell μ M, 2 / 3 * a ^ 2 * ‖k‖⁻¹ ^ 2 ≤ 2 / 3 * a ^ 2 * μ⁻¹ ^ 2 := fun k hk =>
+    mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (inv_nonneg.2 (norm_nonneg k)) (hinv k hk) 2)
+      (by positivity)
+  have hcont : IntegrableOn (fun k : Mom => 1 / (‖k‖ ^ 2 + m ^ 2) ^ 2) (shell μ M) :=
+    IntegrableOn.of_bound hfin hcm.aestronglyMeasurable (1 / (m ^ 2) ^ 2)
+      ((ae_restrict_iff' hS).2 (Filter.Eventually.of_forall fun k _ => by
+        rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+        exact one_div_le_one_div_of_le (by positivity)
+          (pow_le_pow_left₀ hm4.le (by nlinarith [sq_nonneg ‖k‖]) 2)))
+  have hbnd : IntegrableOn (fun k : Mom => 2 / 3 * a ^ 2 * ‖k‖⁻¹ ^ 2) (shell μ M) :=
+    IntegrableOn.of_bound hfin hbm.aestronglyMeasurable (2 / 3 * a ^ 2 * μ⁻¹ ^ 2)
+      ((ae_restrict_iff' hS).2 (Filter.Eventually.of_forall fun k hk => by
+        rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+        exact hBk k hk))
+  have hdiff : IntegrableOn (fun k : Mom => massLoop a m k - 1 / (‖k‖ ^ 2 + m ^ 2) ^ 2)
+      (shell μ M) :=
+    IntegrableOn.of_bound hfin (hlm.sub hcm).aestronglyMeasurable (2 / 3 * a ^ 2 * μ⁻¹ ^ 2)
+      ((ae_restrict_iff' hS).2 (Filter.Eventually.of_forall fun k hk =>
+        (hpt k hk).trans (hBk k hk)))
+  have hlat : IntegrableOn (fun k : Mom => massLoop a m k) (shell μ M) :=
+    (hdiff.add hcont).congr_fun (fun k _ => by simp) hS
+  rw [← cont_massive_shell hμ.le hμM, ← integral_sub hlat hcont, ← shell_error hμ.le hμM,
+    ← Real.norm_eq_abs]
+  exact norm_integral_le_of_norm_le hbnd ((ae_restrict_iff' hS).2 (Filter.Eventually.of_forall hpt))
+
+/-- **On the substrate, above its mass a lepton runs.** -/
+theorem lattice_light_runs {a m μ M : ℝ} (ha : 0 < a) (hm : 0 < m) (h1 : m ≤ μ) (hμM : μ ≤ M)
+    (hMa : a ^ 2 * M ^ 2 ≤ 6) :
+    |(∫ k in shell μ M, massLoop a m k) - π ^ 2 * Real.log (M ^ 2 / μ ^ 2)| ≤
+      2 * π ^ 2 * m ^ 2 / μ ^ 2 + 2 / 3 * a ^ 2 * (π ^ 2 * (M ^ 2 - μ ^ 2)) := by
+  have hL := lattice_shell ha hm (hm.trans_le h1) hμM hMa
+  have hC := light_runs hm h1 hμM
+  rw [abs_le] at hL hC ⊢
+  constructor <;> linarith [hL.1, hL.2, hC.1, hC.2]
+
+/-- **On the substrate, below its mass a lepton does not run.** -/
+theorem lattice_heavy_frozen {a m μ M : ℝ} (ha : 0 < a) (hm : 0 < m) (hμ : 0 < μ) (hμM : μ ≤ M)
+    (hMa : a ^ 2 * M ^ 2 ≤ 6) :
+    |∫ k in shell μ M, massLoop a m k| ≤
+      π ^ 2 * M ^ 4 / (2 * (m ^ 2) ^ 2) + 2 / 3 * a ^ 2 * (π ^ 2 * (M ^ 2 - μ ^ 2)) := by
+  have hL := lattice_shell ha hm hμ hμM hMa
+  have hC := heavy_frozen hm hμ.le hμM
+  rw [abs_le] at hL hC ⊢
+  constructor <;> linarith [hL.1, hL.2, hC.1, hC.2]
 
 end PMAction.Decoupling

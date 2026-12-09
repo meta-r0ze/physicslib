@@ -36,7 +36,7 @@ the shift costs `O(a²)` (`shifted_gap`), the combined kernel over the whole zon
 cancels by the loop Ward identity (`LoopWard.loop_ward`). U1 the inclusive rate is one forward
 quantity: virtual and real emission are pieces of one finite norm, so the photon-mass regulator and
 the Bloch-Nordsieck cancellation are not needed (PMAction `InclusiveRate.optical`). U2 phase-space
-sums of continuous integrands converge (`StateCounting.phaseSpace_tendsto`). B4 (i, ii) real emission and the joint limit: above a photon cut the substrate's energies are uniformly the continuum's and the mode sums converge with the spacing tied to the torus (`RealEmission.substrate_rate_tendsto`, `StateCounting.phaseSpace_uniform`); below it the share is `O(δ²)` at every torus (`SoftRegion.soft_share_le`, from the lattice sum `inv_sum_le` and the photon energy floor `kin_lower`); together the inclusive rate converges (`SoftRegion.joint_limit`). The tree amplitude's bounds (Lipschitz, eikonal, recoil) are mathematics. The value of the
+sums of continuous integrands converge (`StateCounting.phaseSpace_tendsto`). B4 (i, ii) real emission and the joint limit: above a photon cut the substrate's energies are uniformly the continuum's and the mode sums converge with the spacing tied to the torus (`RealEmission.substrate_rate_tendsto`, `StateCounting.phaseSpace_uniform`); below it the share is `O(δ²)` at every torus (`SoftRegion.soft_share_le`, from the lattice sum `inv_sum_le` and the photon floor `photon_speed`); every energy is the D₄ symbol's pole in the time direction (PMAction `D4Dispersion`); together the inclusive rate converges (`SoftRegion.joint_limit`). The tree amplitude's bounds (Lipschitz, eikonal, recoil) are mathematics. The value of the
 continuum inclusive integral (`= F1`, integral `π² − 25/4`) is mathematics (`DecayPremises`).
 
 **Open, in order** (B6 to B9 use B4's integrand):
@@ -46,8 +46,9 @@ continuum inclusive integral (`= F1`, integral `π² − 25/4`) is mathematics (
    substrate weights tend to `RadiativeDispersion.spectralDensity` (a pair phase-space limit, B1); (c) the
    `Gamma1` envelope, then 3.22034.
 2. **B7 Photonic two loop**, from B4's integrand. Do not tune.
-3. **B8 Tau thresholds.** Decoupling is proved (PMAction `Decoupling`: a lepton runs with the log
-   above its mass, `light_runs`, and not below, `heavy_frozen`). Left: the muon's threshold piece
+3. **B8 Tau thresholds.** Decoupling is proved on the substrate (PMAction `Decoupling`: with the D₄
+   kernel a lepton runs with the log above its mass, `lattice_light_runs`, and not below,
+   `lattice_heavy_frozen`). Left: the muon's threshold piece
    (`massive_shell` from `m_μ`, in place of the continuous match at `μ`) and the massive-daughter
    corrections.
 4. **B9 Muon lifetime enclosure.** In place with `H2 = 6.743` supplied
