@@ -32,6 +32,13 @@ cell as one minimal defect (`MesonLines.cell_is_minimal_defect`), the booking
   `HandoffUpdate.closed` for the proton and `ofWidth` with the beta width for the neutron). Each owes its overhead, labels and transfer law from its own update. For
   colour, the overhead's bound is `AreaLawInput`.
 
+## Loop bridge (with Decay)
+
+The decay's one-loop rate on the substrate (Decay TODO, bridge track B4): the vertex kernels and
+their limit are done (`MassiveKernel`, `ShiftedKernel`, `ShiftedZone`, `SubstrateLimit`, `LoopWard`,
+`InclusiveRate`). Open: the real-emission numerators with `StateCounting.phaseSpace_tendsto`, and the
+joint limit (spacing and volume) in the soft-photon region.
+
 ## Minor
 
 - **Polarization continuum matching.** Compare the normalized primitive-period response tensor

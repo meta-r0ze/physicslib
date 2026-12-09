@@ -24,6 +24,12 @@ numerator up to `|k|` (bridge task B4 (i)).
   numerator, such as `sin(a k)/a`), `∫_zone w a/combined³ → ∫_{ℝ⁴} w₀/combinedC³` as `a → 0`.
   The quadratic numerator is the UV log; it enters only through the vertex minus the
   self-energies, which `LoopWard.loop_ward` ties together exactly.
+* `symbol_diff_le`: a shift moves the symbol by at most `|d|(2|k| + |d|)`, uniformly; so two
+  combined denominators of equal total weight differ by `C(1 + |k|)` (`combined_sub_le`).
+* `zone_dct`: dominated convergence on the growing zone, for any integrand bounded by `K/(1 + |k|)⁵`.
+* `vertex_diff_tendsto`: the vertex minus the self-energy with a quadratic numerator (bounded by
+  `c(1 + |k|)²`) has the continuum limit: the leading `|k|²` of the two denominators cancels, so
+  the difference decays like `|k|⁻⁵` and the UV log is gone before the limit.
 -/
 
 noncomputable section
@@ -358,5 +364,321 @@ theorem vertex_tendsto {u v m1 m2 l2 c : ℝ} {p q : Mom} (hu : 0 ≤ u) (hv : 0
       nlinarith
     simp only [hFdef]
     rw [Set.indicator_of_mem hzone]
+
+/-! ## The UV numerator: the vertex minus the self-energy -/
+
+/-- The mass part is a floor for the combined denominator. -/
+lemma combined_ge_mass (a u v m1 m2 l2 : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v) (huv : u + v ≤ 1)
+    (k p q : Fin 4 → ℝ) :
+    u * m1 + v * m2 + (1 - u - v) * l2 ≤ combined a u v m1 m2 l2 k p q := by
+  have hw : 0 ≤ 1 - u - v := by linarith
+  have h1 := symbol_nonneg a (fun i => k i + p i)
+  have h2 := symbol_nonneg a (fun i => k i + q i)
+  have h0 := symbol_nonneg a k
+  unfold combined
+  linarith only [mul_nonneg hu h1, mul_nonneg hv h2, mul_nonneg hw h0]
+
+/-- **A shift moves the symbol by at most `|d|(2|k| + |d|)`**, at every spacing. -/
+lemma symbol_diff_le {a : ℝ} (ha : 0 < a) (k d : Mom) :
+    |symbol a (fun i => k i + d i) - symbol a (fun i => k i)| ≤ ‖d‖ * (2 * ‖k‖ + ‖d‖) := by
+  have hs1 := sqrt_symbol_shift ha (fun i => k i) (fun i => d i)
+  have hs2 := sqrt_symbol_shift ha (fun i => k i + d i) (fun i => -d i)
+  have e : (fun i => k i + d i + -d i) = fun i => k i := by funext i; ring
+  rw [e] at hs2
+  have hneg : sq4 (fun i => -d i) = ‖d‖ ^ 2 := by
+    rw [← sq4_norm d]; unfold sq4; simp only [neg_sq]
+  rw [sq4_norm d, Real.sqrt_sq (norm_nonneg d)] at hs1
+  rw [hneg, Real.sqrt_sq (norm_nonneg d)] at hs2
+  have hs0k : Real.sqrt (symbol a (fun i => k i)) ≤ ‖k‖ := by
+    calc Real.sqrt (symbol a (fun i => k i)) ≤ Real.sqrt (sq4 (fun i => k i)) :=
+          Real.sqrt_le_sqrt (symbol_le ha _)
+      _ = ‖k‖ := by rw [sq4_norm, Real.sqrt_sq (norm_nonneg k)]
+  have e1 := Real.sq_sqrt (symbol_nonneg a (fun i => k i + d i))
+  have e0 := Real.sq_sqrt (symbol_nonneg a (fun i => k i))
+  set s1 := Real.sqrt (symbol a (fun i => k i + d i))
+  set s0 := Real.sqrt (symbol a (fun i => k i))
+  have h0 : 0 ≤ s0 := Real.sqrt_nonneg _
+  have h1 : 0 ≤ s1 := Real.sqrt_nonneg _
+  rw [← e1, ← e0, show s1 ^ 2 - s0 ^ 2 = (s1 - s0) * (s1 + s0) by ring, abs_mul,
+    abs_of_nonneg (by positivity : 0 ≤ s1 + s0)]
+  have hab : |s1 - s0| ≤ ‖d‖ := abs_le.2 ⟨by linarith, by linarith⟩
+  calc |s1 - s0| * (s1 + s0) ≤ ‖d‖ * (s1 + s0) :=
+        mul_le_mul_of_nonneg_right hab (by positivity)
+    _ ≤ ‖d‖ * (2 * ‖k‖ + ‖d‖) := mul_le_mul_of_nonneg_left (by linarith) (norm_nonneg d)
+
+/-- `|1/A³ − 1/B³| ≤ 3|A − B|/m⁴` for `A, B ≥ m > 0`. -/
+lemma inv_cube_sub_le {A B m : ℝ} (hm : 0 < m) (hA : m ≤ A) (hB : m ≤ B) :
+    |1 / A ^ 3 - 1 / B ^ 3| ≤ 3 * |A - B| / m ^ 4 := by
+  have hA0 : 0 < A := lt_of_lt_of_le hm hA
+  have hB0 : 0 < B := lt_of_lt_of_le hm hB
+  rw [div_sub_div _ _ (pow_pos hA0 3).ne' (pow_pos hB0 3).ne', abs_div,
+    abs_of_pos (by positivity : (0 : ℝ) < A ^ 3 * B ^ 3),
+    div_le_div_iff₀ (by positivity) (by positivity)]
+  have e : 1 * B ^ 3 - A ^ 3 * 1 = (B - A) * (A ^ 2 + A * B + B ^ 2) := by ring
+  rw [e, abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ A ^ 2 + A * B + B ^ 2),
+    abs_sub_comm B A]
+  have h1 : m ^ 4 ≤ A * B ^ 3 := by
+    calc m ^ 4 = m * m ^ 3 := by ring
+      _ ≤ A * B ^ 3 := mul_le_mul hA (pow_le_pow_left₀ hm.le hB 3) (by positivity) hA0.le
+  have h2 : m ^ 4 ≤ A ^ 2 * B ^ 2 := by
+    calc m ^ 4 = m ^ 2 * m ^ 2 := by ring
+      _ ≤ A ^ 2 * B ^ 2 := mul_le_mul (pow_le_pow_left₀ hm.le hA 2)
+          (pow_le_pow_left₀ hm.le hB 2) (by positivity) (by positivity)
+  have h3 : m ^ 4 ≤ A ^ 3 * B := by
+    calc m ^ 4 = m ^ 3 * m := by ring
+      _ ≤ A ^ 3 * B := mul_le_mul (pow_le_pow_left₀ hm.le hA 3) hB hm.le (by positivity)
+  have key : (A ^ 2 + A * B + B ^ 2) * m ^ 4 ≤ 3 * (A ^ 3 * B ^ 3) := by
+    nlinarith [mul_le_mul_of_nonneg_left h1 (sq_nonneg A),
+      mul_le_mul_of_nonneg_left h2 (mul_pos hA0 hB0).le,
+      mul_le_mul_of_nonneg_left h3 (sq_nonneg B)]
+  nlinarith [mul_le_mul_of_nonneg_left key (abs_nonneg (A - B))]
+
+/-- Two combined denominators with the same total weight differ by at most `C(1 + |k|)`. -/
+lemma combined_sub_le {a u v m1 m2 l2 u' v' n1 n2 l2' P : ℝ} {k p q p' q' : Mom} (ha : 0 < a)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (huv : u + v ≤ 1) (hu' : 0 ≤ u') (hv' : 0 ≤ v')
+    (huv' : u' + v' ≤ 1) (hP0 : 0 ≤ P) (hp : ‖p‖ ≤ P) (hq : ‖q‖ ≤ P) (hp' : ‖p'‖ ≤ P)
+    (hq' : ‖q'‖ ≤ P) :
+    |combined a u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) -
+        combined a u' v' n1 n2 l2' (fun i => k i) (fun i => p' i) (fun i => q' i)| ≤
+      (4 * P + 2 * P ^ 2 + |(u * m1 + v * m2 + (1 - u - v) * l2) -
+        (u' * n1 + v' * n2 + (1 - u' - v') * l2')|) * (1 + ‖k‖) := by
+  have hx := norm_nonneg k
+  have hX : 0 ≤ P * (2 * ‖k‖ + P) := by positivity
+  have hb : ∀ d : Mom, ‖d‖ ≤ P →
+      |symbol a (fun i => k i + d i) - symbol a (fun i => k i)| ≤ P * (2 * ‖k‖ + P) :=
+    fun d hd => (symbol_diff_le ha k d).trans
+      (mul_le_mul hd (by linarith) (by positivity) hP0)
+  obtain ⟨lp, rp⟩ := abs_le.1 (hb p hp)
+  obtain ⟨lq, rq⟩ := abs_le.1 (hb q hq)
+  obtain ⟨lp', rp'⟩ := abs_le.1 (hb p' hp')
+  obtain ⟨lq', rq'⟩ := abs_le.1 (hb q' hq')
+  set s0 := symbol a (fun i => k i)
+  set X := P * (2 * ‖k‖ + P)
+  set M := u * m1 + v * m2 + (1 - u - v) * l2
+  set M' := u' * n1 + v' * n2 + (1 - u' - v') * l2'
+  have eA : combined a u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) =
+      u * (symbol a (fun i => k i + p i) - s0) + v * (symbol a (fun i => k i + q i) - s0) +
+        s0 + M := by simp only [combined, s0, M]; ring
+  have eB : combined a u' v' n1 n2 l2' (fun i => k i) (fun i => p' i) (fun i => q' i) =
+      u' * (symbol a (fun i => k i + p' i) - s0) + v' * (symbol a (fun i => k i + q' i) - s0) +
+        s0 + M' := by simp only [combined, s0, M']; ring
+  rw [eA, eB]
+  obtain ⟨lM, rM⟩ := abs_le.1 (le_refl |M - M'|)
+  rw [abs_le]
+  have hw : 0 ≤ 1 - u - v := by linarith
+  have hw' : 0 ≤ 1 - u' - v' := by linarith
+  have hfin : 2 * X + |M - M'| ≤ (4 * P + 2 * P ^ 2 + |M - M'|) * (1 + ‖k‖) := by
+    have h1 : 0 ≤ 2 * P ^ 2 * ‖k‖ := by positivity
+    have h2 : 0 ≤ |M - M'| * ‖k‖ := by positivity
+    have h3 : 0 ≤ 4 * P := by positivity
+    simp only [X]
+    nlinarith
+  constructor
+  · nlinarith [mul_le_mul_of_nonneg_left lp hu, mul_le_mul_of_nonneg_left lq hv,
+      mul_le_mul_of_nonneg_left rp' hu', mul_le_mul_of_nonneg_left rq' hv',
+      mul_nonneg hw (show (0 : ℝ) ≤ X from hX), mul_nonneg hw' (show (0 : ℝ) ≤ X from hX),
+      neg_abs_le (M - M')]
+  · nlinarith [mul_le_mul_of_nonneg_left rp hu, mul_le_mul_of_nonneg_left rq hv,
+      mul_le_mul_of_nonneg_left lp' hu', mul_le_mul_of_nonneg_left lq' hv',
+      mul_nonneg hw (show (0 : ℝ) ≤ X from hX), mul_nonneg hw' (show (0 : ℝ) ≤ X from hX),
+      le_abs_self (M - M')]
+
+/-- **Dominated convergence on the growing zone.** A substrate integrand bounded on the zone by
+`K/(1 + |k|)⁵` at every spacing, and converging pointwise, has the continuum limit. -/
+theorem zone_dct (G : ℝ → Mom → ℝ) (G0 : Mom → ℝ) {K : ℝ} (hK : 0 ≤ K)
+    (hm : ∀ a, AEStronglyMeasurable (G a) volume)
+    (hb : ∀ a, 0 < a → ∀ k ∈ zoneSet a, |G a k| ≤ K / (1 + ‖k‖) ^ 5)
+    (ht : ∀ k, Tendsto (fun a => G a k) (𝓝[>] 0) (𝓝 (G0 k))) :
+    Tendsto (fun a => ∫ k in zoneSet a, G a k) (𝓝[>] 0) (𝓝 (∫ k, G0 k)) := by
+  set F : ℝ → Mom → ℝ := fun a => (zoneSet a).indicator (G a) with hFdef
+  have hF : ∀ a, (∫ k in zoneSet a, G a k) = ∫ k, F a k :=
+    fun a => (integral_indicator (measurableSet_zoneSet a)).symm
+  simp_rw [hF]
+  have hbound_int : Integrable (fun k : Mom => K / (1 + ‖k‖) ^ 5) volume := by
+    have h := (integrable_one_add_norm (E := Mom) (μ := volume) (r := 5)
+      (by rw [finrank_euclideanSpace_fin]; norm_num)).const_mul K
+    refine h.congr (Filter.Eventually.of_forall fun k => ?_)
+    simp only
+    rw [Real.rpow_neg (by positivity), div_eq_mul_inv]
+    norm_cast
+  refine tendsto_integral_filter_of_dominated_convergence
+    (fun k : Mom => K / (1 + ‖k‖) ^ 5) ?_ ?_ hbound_int ?_
+  · exact Filter.Eventually.of_forall fun a => (hm a).indicator (measurableSet_zoneSet a)
+  · filter_upwards [self_mem_nhdsWithin] with a ha
+    refine Filter.Eventually.of_forall fun k => ?_
+    simp only [hFdef]
+    by_cases hk : k ∈ zoneSet a
+    · rw [Set.indicator_of_mem hk, Real.norm_eq_abs]
+      exact hb a ha k hk
+    · rw [Set.indicator_of_notMem hk, norm_zero]
+      positivity
+  · refine Filter.Eventually.of_forall fun k => ?_
+    refine (ht k).congr' ?_
+    have hb2 : (0 : ℝ) < 2 / (‖k‖ + 1) := by positivity
+    filter_upwards [self_mem_nhdsWithin, (eventually_lt_nhds hb2).filter_mono nhdsWithin_le_nhds]
+      with a ha hab
+    have ha' : (0 : ℝ) < a := ha
+    have hzone : k ∈ zoneSet a := by
+      apply ball_sub_zone ha'
+      show a ^ 2 * ‖k‖ ^ 2 ≤ 6
+      have h1 : a * (‖k‖ + 1) < 2 := by
+        rw [lt_div_iff₀ (by positivity)] at hab; linarith
+      have h2 : a * ‖k‖ ≤ 2 := by nlinarith [norm_nonneg k, ha'.le]
+      have h3 : 0 ≤ a * ‖k‖ := mul_nonneg ha'.le (norm_nonneg k)
+      nlinarith
+    simp only [hFdef]
+    rw [Set.indicator_of_mem hzone]
+
+lemma diff_near {c C μ R x W D : ℝ} (hc : 0 ≤ c) (hC : 0 ≤ C) (hμ : 0 < μ) (hx0 : 0 ≤ x)
+    (hxR : x ≤ R) (hW : |W| ≤ c * (1 + x) ^ 2) (hD : |D| ≤ 3 * (C * (1 + x)) / μ ^ 4) :
+    |W * D| ≤ 3 * c * C * (1 + R) ^ 8 / μ ^ 4 / (1 + x) ^ 5 := by
+  set y := 1 + x with hy
+  have hy0 : 0 < y := by rw [hy]; linarith
+  have h1 : |W * D| ≤ 3 * c * C * y ^ 3 / μ ^ 4 := by
+    rw [abs_mul]
+    calc |W| * |D| ≤ c * y ^ 2 * (3 * (C * y) / μ ^ 4) :=
+          mul_le_mul hW hD (abs_nonneg _) (by positivity)
+      _ = 3 * c * C * y ^ 3 / μ ^ 4 := by ring
+  refine h1.trans ?_
+  rw [div_div, div_le_div_iff₀ (by positivity) (by positivity)]
+  have h8 : y ^ 8 ≤ (1 + R) ^ 8 := pow_le_pow_left₀ hy0.le (by rw [hy]; linarith) 8
+  have hcC : 0 ≤ 3 * c * C * μ ^ 4 := by positivity
+  nlinarith [mul_le_mul_of_nonneg_left h8 hcC]
+
+lemma diff_far {c C x W D : ℝ} (hc : 0 ≤ c) (hC : 0 ≤ C) (hx1 : 1 ≤ x)
+    (hW : |W| ≤ c * (1 + x) ^ 2)
+    (hD : |D| ≤ 3 * (C * (1 + x)) / (x ^ 2 / (4 * π ^ 2)) ^ 4) :
+    |W * D| ≤ 3 * c * C * 65536 * π ^ 8 / (1 + x) ^ 5 := by
+  set m := x ^ 2 / (4 * π ^ 2) with hmdef
+  have hm : 0 < m := by rw [hmdef]; positivity
+  set y := 1 + x with hy
+  have hy0 : 0 < y := by rw [hy]; linarith
+  have h1 : |W * D| ≤ 3 * c * C * y ^ 3 / m ^ 4 := by
+    rw [abs_mul]
+    calc |W| * |D| ≤ c * y ^ 2 * (3 * (C * y) / m ^ 4) :=
+          mul_le_mul hW hD (abs_nonneg _) (by positivity)
+      _ = 3 * c * C * y ^ 3 / m ^ 4 := by ring
+  refine h1.trans ?_
+  have e : m ^ 4 * (256 * π ^ 8) = x ^ 8 := by
+    rw [hmdef, div_pow, div_mul_eq_mul_div, div_eq_iff (by positivity)]
+    ring
+  rw [div_le_div_iff₀ (by positivity) (by positivity)]
+  have h8 : y ^ 8 ≤ (2 * x) ^ 8 := pow_le_pow_left₀ hy0.le (by rw [hy]; linarith) 8
+  have hcC : 0 ≤ 3 * c * C := by positivity
+  have e' : 3 * c * C * 65536 * π ^ 8 * m ^ 4 = 3 * c * C * 256 * x ^ 8 := by
+    rw [← e]; ring
+  nlinarith [mul_le_mul_of_nonneg_left h8 hcC]
+
+/-- **The vertex minus the self-energy, with the quadratic (UV) numerator.** Two combined kernels
+of the same total weight (a vertex and a self-energy, each with a positive mass part), multiplied
+by a substrate numerator bounded by `c(1 + |k|)²`: the difference has the continuum limit. The
+leading `|k|²` of the two denominators cancels (`combined_sub_le`), so the difference decays like
+`|k|⁻⁵` with the quadratic numerator: the UV log is gone before the limit is taken. -/
+theorem vertex_diff_tendsto {u v m1 m2 l2 u' v' n1 n2 l2' c : ℝ} {p q p' q' : Mom}
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (huv : u + v ≤ 1) (hm1 : 0 ≤ m1) (hm2 : 0 ≤ m2) (hl : 0 ≤ l2)
+    (hu' : 0 ≤ u') (hv' : 0 ≤ v') (huv' : u' + v' ≤ 1) (hn1 : 0 ≤ n1) (hn2 : 0 ≤ n2)
+    (hl' : 0 ≤ l2')
+    (hΔ0 : 0 < u * m1 + v * m2 + (1 - u - v) * l2)
+    (hΔ0' : 0 < u' * n1 + v' * n2 + (1 - u' - v') * l2') (hc : 0 ≤ c)
+    (w : ℝ → Mom → ℝ) (w0 : Mom → ℝ) (hwm : ∀ a, AEStronglyMeasurable (w a) volume)
+    (hwb : ∀ a k, |w a k| ≤ c * (1 + ‖k‖) ^ 2)
+    (hwt : ∀ k, Tendsto (fun a => w a k) (𝓝[>] 0) (𝓝 (w0 k))) :
+    Tendsto (fun a => ∫ k in zoneSet a, w a k *
+        (1 / combined a u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) ^ 3 -
+          1 / combined a u' v' n1 n2 l2' (fun i => k i) (fun i => p' i) (fun i => q' i) ^ 3))
+      (𝓝[>] 0)
+      (𝓝 (∫ k, w0 k *
+        (1 / combinedC u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) ^ 3 -
+          1 / combinedC u' v' n1 n2 l2' (fun i => k i) (fun i => p' i) (fun i => q' i) ^ 3))) := by
+  set Δ0 := u * m1 + v * m2 + (1 - u - v) * l2 with hΔ0def
+  set Δ0' := u' * n1 + v' * n2 + (1 - u' - v') * l2' with hΔ0def'
+  set μ := min Δ0 Δ0' with hμdef
+  have hμ : 0 < μ := lt_min hΔ0 hΔ0'
+  set P := ‖p‖ + ‖q‖ + ‖p'‖ + ‖q'‖ with hPdef
+  have hP0 : 0 ≤ P := by positivity
+  have hpP : ‖p‖ ≤ P := by linarith [norm_nonneg q, norm_nonneg p', norm_nonneg q']
+  have hqP : ‖q‖ ≤ P := by linarith [norm_nonneg p, norm_nonneg p', norm_nonneg q']
+  have hp'P : ‖p'‖ ≤ P := by linarith [norm_nonneg p, norm_nonneg q, norm_nonneg q']
+  have hq'P : ‖q'‖ ≤ P := by linarith [norm_nonneg p, norm_nonneg q, norm_nonneg p']
+  set R := 2 * π * P + 1 with hRdef
+  have hR1 : 1 ≤ R := by
+    have h2 : 0 ≤ 2 * π * P := by positivity
+    linarith
+  set C := 4 * P + 2 * P ^ 2 + |Δ0 - Δ0'| with hCdef
+  have hC : 0 ≤ C := by positivity
+  set K := 3 * c * C * (1 + R) ^ 8 / μ ^ 4 + 3 * c * C * 65536 * π ^ 8 with hKdef
+  have hK : 0 ≤ K := by positivity
+  refine zone_dct _ _ hK ?_ ?_ ?_
+  · intro a
+    have hcA : Continuous fun k : Mom =>
+        combined a u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) := by
+      unfold combined symbol rk; fun_prop
+    have hcB : Continuous fun k : Mom =>
+        combined a u' v' n1 n2 l2' (fun i => k i) (fun i => p' i) (fun i => q' i) := by
+      unfold combined symbol rk; fun_prop
+    exact ((hwm a).aemeasurable.mul ((measurable_const.div (hcA.measurable.pow_const 3)).sub
+      (measurable_const.div (hcB.measurable.pow_const 3))).aemeasurable).aestronglyMeasurable
+  · intro a ha k hk
+    have hA0 := combined_ge_mass a u v m1 m2 l2 hu hv huv (fun i => k i) (fun i => p i)
+      (fun i => q i)
+    have hB0 := combined_ge_mass a u' v' n1 n2 l2' hu' hv' huv' (fun i => k i) (fun i => p' i)
+      (fun i => q' i)
+    have hAB := combined_sub_le (k := k) (m1 := m1) (m2 := m2) (l2 := l2) (n1 := n1) (n2 := n2)
+      (l2' := l2') ha hu hv huv hu' hv' huv' hP0 hpP hqP hp'P hq'P
+    have hW := hwb a k
+    have hx0 := norm_nonneg k
+    rcases le_or_gt ‖k‖ R with hkR | hkR
+    · have hD := inv_cube_sub_le hμ ((min_le_left _ _).trans hA0) ((min_le_right _ _).trans hB0)
+      have hD' : |1 / combined a u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) ^ 3 -
+          1 / combined a u' v' n1 n2 l2' (fun i => k i) (fun i => p' i) (fun i => q' i) ^ 3| ≤
+          3 * (C * (1 + ‖k‖)) / μ ^ 4 :=
+        hD.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hAB (by norm_num))
+          (by positivity))
+      refine (diff_near hc hC hμ hx0 hkR hW hD').trans ?_
+      apply div_le_div_of_nonneg_right _ (by positivity)
+      have : 0 ≤ 3 * c * C * 65536 * π ^ 8 := by positivity
+      linarith
+    · have hkP : 2 * π * P ≤ ‖k‖ := by linarith
+      have hA := combined_lower_uniform ha hu hv huv hm1 hm2 hl hk hpP hqP hkP
+      have hB := combined_lower_uniform ha hu' hv' huv' hn1 hn2 hl' hk hp'P hq'P hkP
+      have hm : 0 < ‖k‖ ^ 2 / (4 * π ^ 2) := by
+        have : 0 < ‖k‖ := by linarith
+        positivity
+      have hD := inv_cube_sub_le hm hA hB
+      have hD' : |1 / combined a u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) ^ 3 -
+          1 / combined a u' v' n1 n2 l2' (fun i => k i) (fun i => p' i) (fun i => q' i) ^ 3| ≤
+          3 * (C * (1 + ‖k‖)) / (‖k‖ ^ 2 / (4 * π ^ 2)) ^ 4 :=
+        hD.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hAB (by norm_num))
+          (by positivity))
+      refine (diff_far hc hC (by linarith) hW hD').trans ?_
+      apply div_le_div_of_nonneg_right _ (by positivity)
+      have : 0 ≤ 3 * c * C * (1 + R) ^ 8 / μ ^ 4 := by positivity
+      linarith
+  · intro k
+    have hlimA : Tendsto (fun a => 1 /
+        combined a u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) ^ 3) (𝓝[>] 0)
+        (𝓝 (1 / combinedC u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) ^ 3)) := by
+      have hpos : 0 < combinedC u v m1 m2 l2 (fun i => k i) (fun i => p i) (fun i => q i) := by
+        have h1 := sq4_nonneg (fun i => k i + p i)
+        have h2 := sq4_nonneg (fun i => k i + q i)
+        have h0 := sq4_nonneg (fun i => k i)
+        have hw : 0 ≤ 1 - u - v := by linarith
+        unfold combinedC
+        nlinarith [mul_nonneg hu h1, mul_nonneg hv h2, mul_nonneg hw h0]
+      exact tendsto_const_nhds.div ((combined_tendsto u v m1 m2 l2 _ _ _).pow 3)
+        (pow_pos hpos 3).ne'
+    have hlimB : Tendsto (fun a => 1 /
+        combined a u' v' n1 n2 l2' (fun i => k i) (fun i => p' i) (fun i => q' i) ^ 3) (𝓝[>] 0)
+        (𝓝 (1 / combinedC u' v' n1 n2 l2' (fun i => k i) (fun i => p' i) (fun i => q' i) ^ 3)) := by
+      have hpos : 0 < combinedC u' v' n1 n2 l2' (fun i => k i) (fun i => p' i) (fun i => q' i) := by
+        have h1 := sq4_nonneg (fun i => k i + p' i)
+        have h2 := sq4_nonneg (fun i => k i + q' i)
+        have h0 := sq4_nonneg (fun i => k i)
+        have hw : 0 ≤ 1 - u' - v' := by linarith
+        unfold combinedC
+        nlinarith [mul_nonneg hu' h1, mul_nonneg hv' h2, mul_nonneg hw h0]
+      exact tendsto_const_nhds.div ((combined_tendsto u' v' n1 n2 l2' _ _ _).pow 3)
+        (pow_pos hpos 3).ne'
+    exact (hwt k).mul (hlimA.sub hlimB)
 
 end PMAction.SubstrateLimit
