@@ -201,11 +201,10 @@ theorem lattice_shell {a m μ M : ℝ} (ha : 0 < a) (hm : 0 < m) (hμ : 0 < μ) 
   have hinv : ∀ k ∈ shell μ M, ‖k‖⁻¹ ≤ μ⁻¹ := fun k hk => inv_anti₀ hμ (hmem k hk).1.le
   have hsc : Continuous fun k : Mom => symbol a (fun i => k i) := by
     unfold symbol rk; fun_prop
-  have hcm : Measurable fun k : Mom => 1 / (‖k‖ ^ 2 + m ^ 2) ^ 2 :=
-    measurable_const.div ((measurable_norm.pow_const 2).add_const _).pow_const 2
+  have hcm : Measurable fun k : Mom => 1 / (‖k‖ ^ 2 + m ^ 2) ^ 2 := by fun_prop
   have hlm : Measurable fun k : Mom => massLoop a m k := by
-    unfold massLoop
-    exact measurable_const.div ((hsc.measurable.add_const _).pow_const 2)
+    unfold massLoop symbol rk
+    fun_prop
   have hbm : Measurable fun k : Mom => 2 / 3 * a ^ 2 * ‖k‖⁻¹ ^ 2 :=
     measurable_const.mul ((measurable_norm.inv).pow_const 2)
   have hBk : ∀ k ∈ shell μ M, 2 / 3 * a ^ 2 * ‖k‖⁻¹ ^ 2 ≤ 2 / 3 * a ^ 2 * μ⁻¹ ^ 2 := fun k hk =>

@@ -69,8 +69,10 @@ theorem pole_zero {a : ℝ} (ha : a ≠ 0) (m : ℝ) (k : Fin 3 → ℝ)
     (hσ : ∑ j, cos (a * k j) ≠ 0) : contSymbol a m (poleCosh a m k) k = 0 := by
   unfold contSymbol rootPoly poleCosh
   simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.cons_zero, Fin.cons_succ, add_zero] at hσ ⊢
-  first | (field_simp; ring) | field_simp
+  field_simp
+  ring
 
+set_option maxHeartbeats 1600000 in
 /-- **The pole is `|k|² + m²` up to `O(a²)`, relatively.** -/
 theorem pole_uniform {a : ℝ} (ha : 0 < a) (m : ℝ) (k : Fin 3 → ℝ) (hX : a ^ 2 * psq k ≤ 2) :
     |2 * (poleCosh a m k - 1) / a ^ 2 - (psq k + m ^ 2)| ≤
@@ -152,8 +154,9 @@ theorem pole_uniform {a : ℝ} (ha : 0 < a) (m : ℝ) (k : Fin 3 → ℝ) (hX : 
       3 / 4 * (p0 + p1 + p2) ^ 2 + 1 / 2 * (p0 + p1 + p2) * (a ^ 2 * m ^ 2) := by
     rw [abs_le]
     constructor
-    · nlinarith [sq_nonneg s0, sq_nonneg s1, sq_nonneg s2, sq_nonneg (p0 + p1 + p2)]
-    · nlinarith [sq_nonneg (s0 + s1 + s2)]
+    · linarith [sq_nonneg s0, sq_nonneg s1, sq_nonneg s2, sq_nonneg (p0 + p1 + p2), hS1l, hX4,
+        hS1sq, hSX0, hSM0, hXM]
+    · linarith [sq_nonneg (s0 + s1 + s2), hS1u, hS2, hSX, hSM, hX4]
   have hRHS : 3 / 4 * (p0 + p1 + p2) ^ 2 + 1 / 2 * (p0 + p1 + p2) * (a ^ 2 * m ^ 2) ≤
       a ^ 2 * (3 / 8 * (k 0 ^ 2 + k 1 ^ 2 + k 2 ^ 2) ^ 2 +
         1 / 4 * (k 0 ^ 2 + k 1 ^ 2 + k 2 ^ 2) * m ^ 2) *
