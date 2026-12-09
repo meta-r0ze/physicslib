@@ -50,7 +50,8 @@ theorem hydrogen_neutral : ∑ i, chargeLabel i = 0 := by
 invariance. -/
 theorem neutral_shells_free {ι κ : Type*} (s : Finset ι) (b : Finset κ) (a : ι → ℚ) :
     (∑ i, chargeLabel i) + ∑ i ∈ s, (a i - a i) + ∑ _l ∈ b, (0 : ℚ) = 0 := by
-  simp [hydrogen_neutral]
+  rw [hydrogen_neutral]
+  simp
 
 /-- **A lone part forces flux in every shell**: each part has nonzero charge. -/
 theorem lone_part_shells_carry (j : Fin 2) {ι κ : Type*} (s : Finset ι) (b : Finset κ)
