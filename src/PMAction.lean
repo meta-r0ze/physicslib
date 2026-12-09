@@ -300,6 +300,7 @@ import PMAction.PersistenceSelection
 import PMAction.TollAmplitude
 import PMAction.SpinorVertex
 import PMAction.LoopWard
+import PMAction.InclusiveRate
 import PMAction.DiagonalReadout
 import PMAction.PersistentBackground
 import PMAction.ReferenceSelection

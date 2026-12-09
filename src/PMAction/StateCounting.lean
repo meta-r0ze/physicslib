@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Topology.Algebra.Order.Floor
+import Mathlib.Analysis.BoxIntegral.UnitPartition
 
 /-!
 # Counting the substrate's momentum states (bridge task B1)
@@ -17,11 +18,14 @@ On a periodic torus of side `L` the substrate's momenta are `2π c/L`, `c ∈ �
   states in a momentum box is `V · vol/(2π)³`, `V = L³`. This is the `d³p/(2π)³` of every
   phase-space integral (`PMElementaryParticlesDecay.ContinuumPair`, `PolarMeasure`), read from the
   substrate's own states.
+* `phaseSpace_tendsto` (bridge task U2): for any continuous integrand `F` and any bounded region
+  with a null boundary, the substrate's mode sum `(1/V) Σ_p F(p)` on the torus of side `L = 2πn`
+  (momenta `p = c/n`, `c ∈ ℤ^d`) tends to `∫ F d^dp/(2π)^d`. This is Mathlib's Riemann-sum theorem
+  for the unit partition (`tendsto_tsum_div_pow_atTop_integral`), read on the torus modes.
 
 With `PMElementaryParticlesDecay.RecordNormalization` (the `1/(2E)` and flux are the records' unit
-normalization) this closes the measure premises of the decay registry. A Riemann-sum limit for
-general continuous integrands follows from box counting by the usual squeeze; it is not restated
-here.
+normalization) this closes the measure premises of the decay registry. Real emission with photon momenta
+above any fixed cut is such an integrand (the tree amplitudes are continuous there).
 -/
 
 noncomputable section
@@ -108,5 +112,20 @@ theorem boxDensity_tendsto {a b : Fin 3 → ℝ} (hab : ∀ i, a i ≤ b i) :
   refine h.congr fun L => ?_
   push_cast
   ring
+
+open MeasureTheory in
+open scoped Pointwise in
+/-- **Phase-space sums of continuous integrands (bridge task U2).** On the torus of side
+`L = 2πn`, the momenta are `c/n`, `c ∈ ℤ^d`, and `(2π/L)^d = 1/((2π)^d n^d)` is the momentum
+volume per state over `(2π)^d`. For a continuous integrand and a bounded region with a null
+boundary, `(1/V) Σ_p F(p) → ∫ F d^dp/(2π)^d`. -/
+theorem phaseSpace_tendsto {ι : Type*} [Fintype ι] {F : (ι → ℝ) → ℝ} (hF : Continuous F)
+    {s : Set (ι → ℝ)} (hs₁ : Bornology.IsBounded s) (hs₂ : MeasurableSet s)
+    (hs₃ : volume (frontier s) = 0) :
+    Tendsto (fun n : ℕ => (∑' x : ↑(s ∩ (n : ℝ)⁻¹ • Submodule.span ℤ
+        (Set.range (Pi.basisFun ℝ ι))), F x) / (n : ℝ) ^ Fintype.card ι /
+          (2 * Real.pi) ^ Fintype.card ι)
+      atTop (𝓝 ((∫ x in s, F x) / (2 * Real.pi) ^ Fintype.card ι)) :=
+  (tendsto_tsum_div_pow_atTop_integral (s := s) (F := F) hF hs₁ hs₂ hs₃).div_const _
 
 end PMAction.StateCounting

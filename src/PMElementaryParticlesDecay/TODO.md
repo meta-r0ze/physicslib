@@ -29,27 +29,23 @@ modes give `d³p/(2π)³`); B2 normalization (`RecordNormalization.rate_in_recor
 daughters' `1/(2E)` undo the `2E` spinor normalization); B3 kernel bases (`NativeExternal.kernel_iff_eigen`:
 the external spinors are the native wall eigenmodes; an orthonormal eigenbasis is standard linear
 algebra, and the spin sum does not depend on it); B5 W truncation (`WPropagator.remainder_bounds`:
-at most `12 (m/M_W)⁴`, about `3.5e-11`).
+at most `12 (m/M_W)⁴`, about `3.5e-11`). B4 (a, b) the vertex on the substrate: the
+combination identities hold for the substrate's propagator values (`ShiftedKernel.feynman_three`),
+the shift costs `O(a²)` (`shifted_gap`), the combined kernel over the whole zone is `π²/(2Δ)` up to
+`O(a² ln(1/(a²Δ)))` (`ShiftedZone.zone_shifted`, `MassiveKernel.zone_massive`), and the UV log
+cancels by the loop Ward identity (`LoopWard.loop_ward`). U1 the inclusive rate is one forward
+quantity: virtual and real emission are pieces of one finite norm, so the photon-mass regulator and
+the Bloch-Nordsieck cancellation are not needed (PMAction `InclusiveRate.optical`). U2 phase-space
+sums of continuous integrands converge (`StateCounting.phaseSpace_tendsto`). The value of the
+continuum inclusive integral (`= F1`, integral `π² − 25/4`) is mathematics (`DecayPremises`).
 
 **Open, in order** (B4 is the critical path; B6 to B9 need its integrand):
-1. **B4 F1 on the substrate.**
-   (a) Basis: done. `RadiativeDiagrams` is written in `VATrace.g`, which is the native gamma set
-   (`NativeExternal.g_eq`); the tool's basis matters only for its numerical checks. (b) the virtual part from the substrate kernels. Done: the
-   finite term's master integral `∫ d⁴ℓ/(ℓ² + Δ)³ = π²/(2Δ)` holds on the substrate over the whole
-   zone, gap `2a²π² ln((6/a² + Δ)/Δ) + O(a²)` (PMAction `MassiveKernel.zone_massive`); Feynman
-   combination is algebraic, so it holds for the substrate's propagator values
-   (`MassiveKernel.feynman_two`; the weights are a proved rewriting of the substrate product, not
-   an imported continuum step). The shift `ℓ = k + u p + v q` holds on the substrate pointwise up to
-   `(16a²|ℓ|⁴ + 64a²(|p|² + |q|²)²)/(|ℓ|² + Δ)⁴` (PMAction `ShiftedKernel.shifted_gap`). The three-factor
-   combination is `ShiftedKernel.feynman_three` (nested weights, `combined_nested`). Over the whole zone the
-   combined kernel is `π²/(2Δ)` up to `O(a² ln(1/(a²Δ)))` for `20a(|p| + |q|) ≤ 1`
-   (`ShiftedZone.zone_shifted`; needs a positive mass part `u m₁² + v m₂² + w λ²`). The UV log between vertex and
-   self-energies cancels by the loop Ward identity, exact on the substrate sum (PMAction
-   `LoopWard.loop_ward`, the `−W` of `ContactRunning.ward_combination`). (c) the real-emission rate with the measure of B1 and
-   B2; (d) IR: with the torus cutoff `2π/L` in place of the photon mass, the virtual and real logs
-   cancel in the inclusive rate (Bloch-Nordsieck; state it for the substrate cutoff, then take
-   `L → ∞`); (e) the inclusive limit equals `RadiativeFactor.F1` pointwise in `y` (its integral is
-   proved). A first certified step is a one-dimensional kit (B6a) for the endpoint integrals.
+1. **B4 The substrate's one-loop rate is the continuum's** (the last `model` premise of the
+   radiative factor). (i) The Dirac numerators as bounded multipliers of the zone kernels (vertex:
+   `ShiftedZone.zone_shifted`; real emission: `StateCounting.phaseSpace_tendsto`). (ii) The joint
+   limit, spacing to zero and volume to infinity, in the soft-photon region: at every finite torus
+   the inclusive rate is one finite norm (`InclusiveRate.optical`), so no subtraction is needed;
+   what remains is that the soft region's share is uniform in the two limits.
 2. **B6 Quadrature kit and the electron loop.** (a) Enclosures of `∫ f` for monotone pieces from
    left and right sums (Mathlib `AntitoneOn.integral_le_sum`, `sum_le_integral`), tails by explicit
    majorants; (b) the `Gamma1` envelope from B4's inclusive kernel, then 3.22034.
