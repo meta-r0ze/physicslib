@@ -12,13 +12,6 @@ Shared with PMKAutomaton and PMElementaryParticles; the KA intertwiners are list
 [KA TODO](../PMKAutomaton/TODO.md#bridge-b-the-walks-labels-onto-a-record). PMAction owns no open
 bridge item.
 
-## Records
-
-- **EP's ring-program screen.** EP `ProgramWitness` and `EPSpine` state pillar conditions on a
-  supplied firing ring. With the catalogue-to-record map (FC `RowRecord`, done for the leptons),
-  replace them by the record's execution theorems or retire them. (KA `SectorPillars`' survival screen
-  is retired; Decay `SectorStability` is a threshold ledger, not a pillar screen.)
-
 ## Composites
 
 Line additivity is KA `LineCount.independent_lines_add`. In place:

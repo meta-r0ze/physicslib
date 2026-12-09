@@ -38,17 +38,13 @@ There is no forced cross-generation tie to break under this group.
 The 33-displacement image check uses the identity witness within singleton
 orbits; it asserts no relation between two distinct generations.
 
-Closure gives cost equality along program orbits, conditional on invariance.
-It gives no equality between distinct generations for these generators. A
-separating invariant below demonstrates this logical freedom; it is not a
-physical cost reading. No event-count functional or generation-to-tier map is
-selected. An arbitrary cost on Program need not factor through class and
-generation; equality of those two fields alone does not imply equal cost.
+These orbits give no equality between distinct generations for these generators. No
+event-count functional or generation-to-tier map is selected.
 
 These statements concern the generators used by ClockTickWeights and SliceHop.
 The full sector-preserving clock-root stabilizers are now classified in
 PMKAutomaton.ClockSymmetry and ClockSymmetryGenerators. Their label restrictions
-and typed program action are in FullGenerationOrbits. The slice report above
+are in FullGenerationOrbits. The slice report above
 is not the full-group Closure conclusion. The root cu and the 43-state reading
 using cv still impose different symmetry conditions.
 -/
@@ -58,7 +54,7 @@ namespace PMElementaryParticles.GenerationOrbits
 open PMSubstrate (Generation)
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
 open PMKAutomaton.ClockTickWeights PMSubstrate.Lattices
-open PMElementaryParticles.EPSpine PMElementaryParticles.EPLabelGen
+open PMElementaryParticles.ClockWalk PMElementaryParticles.EPLabelGen
 open PMConstants.ProgramClasses PMConstants.PacketGaugeActions
 open PMAction.SubstrateWeylRoots (reflectIn)
 
@@ -249,99 +245,6 @@ theorem orbitPartition_correct (k : Fin 6) (g h : Fin 3) :
   rw [sameGenerationOrbit_iff]
   revert g h
   decide +kernel
-
-/-! ## Action on typed programs and the conditional cost consequence -/
-
-private theorem reflection_norm (r z : V) (hr : pairing r r = 2) :
-    pairing (reflectIn r z) (reflectIn r z) = pairing z z := by
-  have h : ∀ x y z : V, pairing x (y-z) = pairing x y - pairing x z := by
-    intro x y z
-    rw [pair_symm, pair_sub, pair_symm y, pair_symm z]
-  have hs : ∀ (n : ℤ) (x y : V), pairing x (n • y) = n * pairing x y := by
-    intro n x y
-    rw [pair_symm, pair_smul_left, pair_symm y]
-  rw [reflectIn, pair_sub, h, hs, h, hs, pair_smul_left, pair_smul_left, hr, pair_symm r z]
-  ring
-
-theorem group_preserves_norm (s : sliceGroup) (z : V) :
-    pairing (s.val z) (s.val z) = pairing z z :=
-  invariant_of_generators (fun z => pairing z z)
-    (fun r z => reflection_norm r.val z (slice_norm r)) s z
-
-/-- Only the packet moves. The reference and firing data are retained. -/
-def programAction (s : sliceGroup) (p : Program) : Program where
-  label := p.label
-  generation := generationAction s p.generation
-  reference := p.reference
-  firing := p.firing
-  packet := s.val p.packet
-  packet_root := rootList_complete _ ((group_preserves_norm s p.packet).trans
-    (rootList_roots p.packet p.packet_root))
-  packet_key := generationAction_key s p.generation p.packet p.packet_key
-
-theorem programAction_generation (s : sliceGroup) (p : Program) :
-    (programAction s p).generation = p.generation := rfl
-
-theorem programAction_one (p : Program) : programAction 1 p = p := by
-  cases p
-  rfl
-
-theorem programAction_mul (s t : sliceGroup) (p : Program) :
-    programAction (s*t) p = programAction s (programAction t p) := by
-  cases p
-  rfl
-
-/-- The existing clock readout and all six ring pillars are unchanged. -/
-theorem programAction_ring (s : sliceGroup) (p : Program) :
-    (programAction s p).toRing = p.toRing := by
-  unfold Program.toRing
-  congr 1
-  exact congrArg PMKAutomaton.ClockRing.toFin (group_preserves_clock s p.packet)
-
-theorem programAction_pillars (s : sliceGroup) (p : Program) :
-    (programAction s p).Pillars ↔ p.Pillars := by
-  unfold Program.Pillars
-  rw [programAction_ring]
-
-/-- Related programs, rather than all programs sharing a class and generation. -/
-def SameProgramOrbit (k : Fin 6) (p q : Program) : Prop :=
-  classOf p.label = k ∧ ∃ s : classGroup k, q = programAction s.val p
-
-/-- Invariance gives equality along an orbit of any supplied action. This
-shared form applies to both the slice and full stabilizer actions. -/
-theorem invariant_cost_equal {H U A : Type*} (act : H → U → U) (cost : U → A)
-    (hinvariant : ∀ (s : H) (p : U), cost (act s p) = cost p)
-    (p q : U) (h : ∃ s : H, q = act s p) : cost q = cost p := by
-  obtain ⟨s, rfl⟩ := h
-  exact hinvariant s p
-
-/-- In particular, no program orbit connects distinct generations. -/
-theorem sameProgramOrbit_generation (k : Fin 6) (p q : Program)
-    (h : SameProgramOrbit k p q) : q.generation = p.generation := by
-  obtain ⟨_, s, rfl⟩ := h
-  rfl
-
-/-- An arbitrary invariant diagnostic can separate generations. This supplies
-no physical cost definition. -/
-theorem generation_diagnostic_invariant (s : sliceGroup) (p : Program) :
-    PMSubstrate.Generation.index (programAction s p).generation = PMSubstrate.Generation.index p.generation := rfl
-
-theorem generation_diagnostic_separates (p q : Program)
-    (h : p.generation ≠ q.generation) :
-    PMSubstrate.Generation.index p.generation ≠ PMSubstrate.Generation.index q.generation :=
-  fun heq => h (PMSubstrate.Generation.index_bijective.injective heq)
-
-/-- Even a real-valued invariant function need not tie distinct generations.
-This is a logical counterexample to a forced equality, not a mass proposal. -/
-theorem invariant_can_separate (p q : Program) (hne : p.generation ≠ q.generation) :
-    ∃ f : Program → ℝ,
-      (∀ (s : sliceGroup) (x : Program), f (programAction s x) = f x) ∧ f p ≠ f q := by
-  refine ⟨fun x => ((PMSubstrate.Generation.index x.generation).val : ℝ), fun _ _ => rfl, ?_⟩
-  intro heq
-  apply generation_diagnostic_separates p q hne
-  apply Fin.ext
-  change ((PMSubstrate.Generation.index p.generation).val : ℝ) = ((PMSubstrate.Generation.index q.generation).val : ℝ) at heq
-  exact_mod_cast heq
 
 /-! ## Checks against the raw two-root geometry -/
 

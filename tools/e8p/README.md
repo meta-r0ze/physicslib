@@ -178,12 +178,12 @@ still needing interval proofs, and the Python scripts each addition lets us reti
 This is intentionally additive: a new Lean result becomes a reported, audited value by
 adding its bound wherever it is proved.
 
-## EP program spine
+## EP classes
 
-Run `e8p --ep-spine` for the EP program spine. It reads only `PMElementaryParticles.Values`.
+Run `e8p --ep-classes` for the EP classes. It reads only `PMElementaryParticles.Values`.
 It shows exact counts, not fitted values: 3 generations (the nonzero glue cosets), 5 visible
-classes (the total singlet is invisible), 15 visible channels per generation, and 15 programs.
-Each program meets the six pillars on the 43-site ring (`spine_generations`). Masses are open.
+classes (the total singlet is invisible), and 15 visible channels per generation. The
+record-level six pillars are FC `RowRecord`; masses are the FC rows.
 The generation count has a catalog row, `light_generations`, compared with `N_ν` from the Z
 invisible width.
 

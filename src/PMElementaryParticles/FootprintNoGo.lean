@@ -20,7 +20,7 @@ namespace PMElementaryParticles.FootprintNoGo
 open PMSubstrate (Generation)
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
 open PMElementaryParticles.EPLabel PMElementaryParticles.EPLabelGen
-open PMElementaryParticles.EPSpine PMConstants.PacketGaugeActions
+open PMElementaryParticles.ClockWalk PMConstants.PacketGaugeActions
 
 /-- The key test holds for all lattice increments, not only roots. -/
 theorem generation_preserved_iff (z r : V) :

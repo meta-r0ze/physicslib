@@ -121,7 +121,7 @@ so no area law is needed.
 
 | Quantity | Certificate | Open |
 | --- | --- | --- |
-| Generation | `EPSpine.step_keeps_generation`; KA `AlignedRootWalk.walk_preserves_generation` | Glue events change it. No rarity bound |
+| Generation | `ClockWalk.step_keeps_generation`; KA `AlignedRootWalk.walk_preserves_generation` | Glue events change it. No rarity bound |
 | Electric Q | `WalkCharge.free_links`, `wall_charge_iff`; `CatalogueGauge.charged_weak_grade` | Joint charged-vertex conservation |
 | B | PMConstants `BaryonNumber.baryon_flipWeak`, `totalB_perm` | Interacting law |
 | L | `CatalogueSelection.lepton_flipWeak` | Interacting law; neutrino assignment |
@@ -170,7 +170,7 @@ Git keeps the former constructions. `NoGo` keeps counterexamples.
 | Nested fermion levels with a muon parent | Counts and periods not derived | `NoGo`, `9fbdf9d` |
 | Six charges from six pillar names | Pillar names do not set prices | `NoGo`, `9fbdf9d` |
 | Hamming-code record pricing | Equal-length codes change the distance | `NoGo.encoding_changes_distance` |
-| Minimized flat ring programs | Supplied requests do not select firing | `NoGo.quiet_program_cost` |
+| Supplied-firing ring screen (`ProgramWitness`, `EPSpine.Program`) | Supplied requests do not select firing; superseded by FC `RowRecord` record pillars | git history |
 | Classical autonomous-rule census | Does not select the amplitude generator | KA `ClassicalLimit.closed_cycle_even` |
 | Stored per-site clock | Not derived from the walk | KA `NoGo.Reader` |
 | Flat generator cost minimization | Selects zero or no minimum | PMAction `GeneratorSelection` |

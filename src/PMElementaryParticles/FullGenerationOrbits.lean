@@ -32,7 +32,7 @@ is therefore not silently assumed for a clockReading-based execution cost.
 noncomputable section
 namespace PMElementaryParticles.FullGenerationOrbits
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
-open PMElementaryParticles.EPSpine PMElementaryParticles.EPLabelGen
+open PMElementaryParticles.ClockWalk PMElementaryParticles.EPLabelGen
 open PMConstants.ProgramClasses PMConstants.PacketGaugeActions
 open PMKAutomaton.ClockSymmetry
 
@@ -204,117 +204,6 @@ theorem speciesOrbit_iff (reverse : Bool) (k : Fin 6) (species : ProtocolInvento
     refine ⟨1, ?_⟩
     rw [show (1 : speciesGroup reverse k species).val = 1 from rfl,
       generationAction_one, Equiv.Perm.one_apply, PMSubstrate.Generation.key_index]
-
-/-! ## A typed program action and its conditional cost consequence -/
-
-private theorem placement_injective (g : Fin 3) : Function.Injective (channelE8Gen g) :=
-  fun _ _ h => channelGen_internalContent_injective g (congrArg EPLabel.internalContent h)
-
-private theorem label_image {reverse : Bool} {k : Fin 6} (w : classGroup reverse k)
-    (g : PMSubstrate.Generation) (c : Channels) (hc : classOf c = k) :
-    ∃ d : Channels, classOf d = k ∧
-      w.val.val.val (channelE8Gen (PMSubstrate.Generation.index g) c) = channelE8Gen (PMSubstrate.Generation.index g) d := by
-  obtain ⟨d, hd, _, heq⟩ := classGroup_maps w g c hc
-  rw [classGroup_generation_identity, Equiv.Perm.one_apply] at heq
-  exact ⟨d, hd, heq⟩
-
-def mappedLabel {reverse : Bool} {k : Fin 6} (w : classGroup reverse k)
-    (g : PMSubstrate.Generation) (c : Channels) (hc : classOf c = k) : Channels :=
-  Classical.choose (label_image w g c hc)
-
-theorem mappedLabel_spec {reverse : Bool} {k : Fin 6} (w : classGroup reverse k)
-    (g : PMSubstrate.Generation) (c : Channels) (hc : classOf c = k) :
-    classOf (mappedLabel w g c hc) = k ∧
-      w.val.val.val (channelE8Gen (PMSubstrate.Generation.index g) c) =
-        channelE8Gen (PMSubstrate.Generation.index g) (mappedLabel w g c hc) :=
-  Classical.choose_spec (label_image w g c hc)
-
-theorem mappedLabel_one {reverse : Bool} {k : Fin 6}
-    (g : PMSubstrate.Generation) (c : Channels) (hc : classOf c = k) :
-    mappedLabel (1 : classGroup reverse k) g c hc = c := by
-  apply placement_injective (PMSubstrate.Generation.index g)
-  exact (mappedLabel_spec 1 g c hc).2.symm
-
-theorem mappedLabel_mul {reverse : Bool} {k : Fin 6} (w v : classGroup reverse k)
-    (g : PMSubstrate.Generation) (c : Channels) (hc : classOf c = k) :
-    mappedLabel (w*v) g c hc =
-      mappedLabel w g (mappedLabel v g c hc) (mappedLabel_spec v g c hc).1 := by
-  apply placement_injective (PMSubstrate.Generation.index g)
-  rw [← (mappedLabel_spec (w*v) g c hc).2,
-    ← (mappedLabel_spec w g (mappedLabel v g c hc) (mappedLabel_spec v g c hc).1).2,
-    ← (mappedLabel_spec v g c hc).2]
-  rfl
-
-abbrev ClassProgram (k : Fin 6) := {p : Program // classOf p.label = k}
-
-/-- The algebraic action retains the reference and firing data. It is an
-actual action on the Program type. It is NOT claimed to preserve a physical
-43-site execution or its pillars, since these root stabilizers need not fix cv. -/
-def programAction {reverse : Bool} {k : Fin 6} (w : classGroup reverse k)
-    (p : ClassProgram k) : ClassProgram k :=
-  ⟨{ label := mappedLabel w p.val.generation p.val.label p.property
-     generation := p.val.generation
-     reference := p.val.reference
-     firing := p.val.firing
-     packet := w.val.val.val p.val.packet
-     packet_root := weyl_root w.val.val _ p.val.packet_root
-     packet_key := by
-       rw [← keyAction_descent _ w.val.property.1, p.val.packet_key]
-       exact congrArg Subtype.val (Equiv.congr_fun (classGroup_generation_identity k w) p.val.generation) },
-    (mappedLabel_spec w p.val.generation p.val.label p.property).1⟩
-
-private theorem program_ext {p q : Program} (hl : p.label = q.label)
-    (hg : p.generation = q.generation) (hr : p.reference = q.reference)
-    (hf : p.firing = q.firing) (hp : p.packet = q.packet) : p = q := by
-  cases p; cases q
-  cases hl; cases hg; cases hr; cases hf; cases hp
-  rfl
-
-theorem programAction_one {reverse : Bool} {k : Fin 6} (p : ClassProgram k) :
-    programAction (1 : classGroup reverse k) p = p := by
-  apply Subtype.ext
-  apply program_ext
-  · exact mappedLabel_one p.val.generation p.val.label p.property
-  · rfl
-  · rfl
-  · rfl
-  · rfl
-
-theorem programAction_mul {reverse : Bool} {k : Fin 6}
-    (w v : classGroup reverse k) (p : ClassProgram k) :
-    programAction (w*v) p = programAction w (programAction v p) := by
-  apply Subtype.ext
-  apply program_ext
-  · exact mappedLabel_mul w v p.val.generation p.val.label p.property
-  · rfl
-  · rfl
-  · rfl
-  · rfl
-
-/-- Closure used as a supplied invariance property, with no selected cost formula. -/
-theorem invariant_cost_equal {reverse : Bool} {k : Fin 6} {A : Type*}
-    (cost : Program → A)
-    (hinvariant : ∀ (w : classGroup reverse k) (p : ClassProgram k),
-      cost (programAction w p).val = cost p.val)
-    (p q : ClassProgram k) (h : ∃ w : classGroup reverse k, q = programAction w p) :
-    cost q.val = cost p.val :=
-  GenerationOrbits.invariant_cost_equal programAction (fun p : ClassProgram k => cost p.val)
-    hinvariant p q h
-
-/-- Even after imposing full label-respecting invariance, a real-valued
-function may separate any distinct generations. This is not a mass reading. -/
-theorem invariant_can_separate {reverse : Bool} {k : Fin 6} (p q : ClassProgram k)
-    (hne : p.val.generation ≠ q.val.generation) :
-    ∃ cost : Program → ℝ,
-      (∀ (w : classGroup reverse k) (x : ClassProgram k),
-        cost (programAction w x).val = cost x.val) ∧ cost p.val ≠ cost q.val := by
-  refine ⟨fun x => ((PMSubstrate.Generation.index x.generation).val : ℝ), fun _ _ => rfl, ?_⟩
-  intro h
-  apply hne
-  apply PMSubstrate.Generation.index_bijective.injective
-  apply Fin.ext
-  change ((PMSubstrate.Generation.index p.val.generation).val : ℝ) = ((PMSubstrate.Generation.index q.val.generation).val : ℝ) at h
-  exact_mod_cast h
 
 /-- Finite report shared by all five visible classes and all seven class/species rows. -/
 theorem orbit_table : ∀ (g h : Fin 3),

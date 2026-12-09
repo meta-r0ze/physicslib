@@ -6,7 +6,7 @@ import PMKAutomaton.ClockPlaneProjection
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
-# Two-root excursions: algebraic candidates and the typed-program boundary
+# Two-root excursions: algebraic candidates and the typed-packet boundary
 
 No event-count reading is selected here. `restoringPairs` enumerates ordered
 pairs of roots in the starting generation's own glue class. The sum has zero
@@ -16,8 +16,8 @@ Labels are read relative to the original coset root, as in EPLabel.label_readout
 no new seed or vacuum readout is chosen at the endpoint.
 
 EPLabel has no operational predicate for an admissible intermediate state.
-If that state must itself be a packet represented by `EPSpine.Program`, the
-requested first hop is impossible: k + k = 0, while Program requires a nonzero
+If that state must itself be a typed packet (a root in a nonzero glue coset), the
+requested first hop is impossible: k + k = 0, while a typed packet has a nonzero
 key. `programCompatiblePairs` imposes only this necessary key condition and
 is already empty. This does not prohibit a temporary zero-key state in a larger
 machine model; that admission rule is not present in EPLabel.
@@ -70,7 +70,6 @@ All raw charge-conserving label-changing pair sets are empty, with zero spans an
 `PMConstants.CarrierChannels.axis`, `positiveSign` and `wall`. Class 0 contains both up and
 down; class 3 contains both electron and neutrino. Thus there are seven visible
 class/species groups, and 21 report rows, covering 45 channel/generation indices.
-This does not change the 15 class/generation witnesses of `EPSpine.programs_card`.
 No generation is named electron/muon/tau or up/charm/top here.
 
 `PMSubstrate.Generation.key_index` agrees with `PMSubstrate.Generation.index`: index 0 is key (0,1),
@@ -90,7 +89,7 @@ information from their shapes. The constraints supply no event-count functional.
 namespace PMElementaryParticles.GluedExcursions
 open Matrix
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
-open PMElementaryParticles.EPSpine PMElementaryParticles.EPLabel
+open PMElementaryParticles.ClockWalk PMElementaryParticles.EPLabel
 open PMElementaryParticles.EPLabelGen PMConstants.PacketGaugeActions
 
 abbrev Wt := Fin 4 → ℤ
@@ -103,18 +102,6 @@ theorem key_double_zero : ∀ k : PMSubstrate.Glue, k + k = 0 := by decide +kern
 nonzero intermediate generation slot. -/
 theorem intermediate_key_nonzero_iff : ∀ k h : PMSubstrate.Glue, k + h ≠ 0 ↔ h ≠ k := by
   decide +kernel
-
-theorem first_hop_key_zero (p : Program) (r : V)
-    (hr : glueKey r = p.generation.1) : glueKey (genPacket p + r) = 0 := by
-  rw [glueKey_add, genPacket_key, hr, key_double_zero]
-
-theorem no_typed_intermediate (p : Program) (r : V)
-    (hr : glueKey r = p.generation.1) :
-    ¬ ∃ q : Program, genPacket q = genPacket p + r := by
-  rintro ⟨q, hq⟩
-  have hk := congrArg glueKey hq
-  rw [genPacket_key, first_hop_key_zero p r hr] at hk
-  exact q.generation.2 hk
 
 /-- The 64 roots of the selected glue key, with content calculated once. -/
 def rootData (g : Fin 3) : List (V × Wt) :=
@@ -150,7 +137,7 @@ def relabelPairs (g : Fin 3) (c : Channels) : List (V × V) :=
   (rootPairs g).filter fun p =>
     internalContent p.1 + internalContent p.2 ∈ targetIncrements g c
 
-/-- Necessary condition for the intermediate state to be any typed EP program.
+/-- Necessary condition for the intermediate state to be a typed packet (nonzero key).
 It fails before any additional admission or traffic conditions can be tested. -/
 def programCompatiblePairs (g : Fin 3) (c : Channels) (changeLabel : Bool) : List (V × V) :=
   ((rootData g).filter fun x => (PMSubstrate.Generation.key g).1 + glueKey x.1 ≠ 0).flatMap fun x =>
@@ -241,7 +228,7 @@ theorem clock_projection_certificate : ∀ g : Fin 3, ∀ z ∈ displacements g,
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-/-- No same-starting-key pair has a typed-program intermediate, for any label. -/
+/-- No same-starting-key pair has a typed-packet intermediate, for any label. -/
 theorem programCompatible_empty : ∀ (g : Fin 3) (c : Channels) (change : Bool),
     programCompatiblePairs g c change = [] := by decide +kernel
 

@@ -1,5 +1,5 @@
 import PMConstants.ProgramClasses
-import PMElementaryParticles.EPSpine
+import PMElementaryParticles.ClockWalk
 import PMConstants.CarrierChannels
 import PMElementaryParticles.WalkSpinTransport
 import PMConstants.BaryonNumber

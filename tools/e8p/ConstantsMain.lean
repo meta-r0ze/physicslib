@@ -24,7 +24,7 @@ private def usage : String :=
   "  --nuclear       typed nuclear-graph diagnostic (H-3/He-3/He-4)\n" ++
   "  --shells        E8 Nilsson single-particle ladder, gaps and closures vs the magic numbers\n" ++
   "  --tier-ladder  Tier Ladder rows from PMFermionConstants.Values\n" ++
-  "  --ep-spine    EP program spine: generations, visible classes, programs (exact counts)\n" ++
+  "  --ep-classes  EP classes: generations, visible classes and channels (exact counts)\n" ++
   "  --summary       one Markdown page: scoreboard, every comparison by agreeing digits, tensions\n" ++
   "  --masses        E8 nuclear ledger masses vs measured: residual and z in ledger-scatter units\n" ++
   "  --masses=Z,N    one nucleus, with what each number is (--certified[=Z,N] is an alias)\n" ++
@@ -174,25 +174,20 @@ private def derivation (rest : List String) : IO UInt32 := do
     args := #["env", "lean", "--run", "tools/e8p/Derivation.lean"] ++ rest.toArray }
   child.wait
 
-/-- The EP program spine, read from `PMElementaryParticles.Values`. These are exact counts
+/-- The EP classes, read from `PMElementaryParticles.Values`. These are exact counts
 (theorems), not fitted values. The generation count is compared with data in the catalog row
 `light_generations`. -/
-private def printEPSpine : IO Unit := do
+private def printEPClasses : IO Unit := do
   let out ← IO.getStdout
   let gens := Fintype.card PMSubstrate.Generation
   let visible := PMElementaryParticles.Values.visibleClasses.card
   let channels := PMElementaryParticles.Values.visibleChannels.card
-  let programs := Fintype.card (PMSubstrate.Generation × {k : Fin 6 // k ≠ 4})
-  out.putStrLn "EP program spine (PMElementaryParticles.Values). Exact counts; no measured input."
+  out.putStrLn "EP classes (PMElementaryParticles.Values). Exact counts; no measured input."
   out.putStrLn s!"  generations (nonzero glue keys)              {gens}  [generation_card]"
   out.putStrLn  "  weak x colour classes of the 16 channels     6"
   out.putStrLn s!"  visible classes (total singlet is invisible) {visible}  [visibleClasses_card, invisible_iff]"
   out.putStrLn s!"  visible channels per generation              {channels}  [visible_channels_card]"
-  out.putStrLn s!"  programs (generation x visible class)        {programs}  [programs_card]"
-  out.putStrLn "  Each program meets the six pillars on the 43-site ring and keeps its generation"
-  out.putStrLn "  and its label on every forward walk [spine_generations]."
-  out.putStrLn "  The invisible class has no program [singlet_no_program]."
-  out.putStrLn "  Masses: open (no readout from the ring to a mass yet)."
+  out.putStrLn "  Record-level six pillars: FC RowRecord (electron_record_six_pillars); masses: FC rows."
   out.putStrLn "  Compare: light_generations row (N_nu from the Z invisible width)."
 
 /-- Plain `e8p`: every report, each under a heading, so one checked-in file holds everything. -/
@@ -216,8 +211,8 @@ def main (args : List String) : IO UInt32 := do
   if args == ["--tier-ladder"] then
     E8PConstants.TierLadderPredictions.report
     return 0
-  if args == ["--ep-spine"] then
-    printEPSpine
+  if args == ["--ep-classes"] then
+    printEPClasses
     return 0
   if args == ["--help"] || args == ["-h"] then
     (← IO.getStdout).putStr usage

@@ -21,10 +21,6 @@ coordinates (`channelE8Gen`).
   (`(0,1) ↦ 0`, the clock coset; `(1,0) ↦ 1`; `(1,1) ↦ 2`;
   `ChannelPlacement.library_table`).
 
-`spine_generations`: every generation and visible class has a program meeting
-all six pillars whose packet carries that generation's own channel vector, in
-the wall-rule class, and keeps generation and label on every ring walk.
-
 ## Per-wall symmetry
 
 The sixteen channels are two domain walls of eight carriers
@@ -50,7 +46,7 @@ open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSites
 open PMConstants.PacketGaugeActions
 open PMElementaryParticles.ChannelVectors PMElementaryParticles.ChannelPlacement
 open PMElementaryParticles.ProtocolInventory
-open PMConstants.ProgramClasses PMElementaryParticles.EPSpine
+open PMConstants.ProgramClasses PMElementaryParticles.ClockWalk
 open PMElementaryParticles.EPLabel
 
 /-- Generation `g`'s channel coordinates: triality applied `g` times. -/
@@ -91,37 +87,6 @@ theorem channelGen_internalContent_injective : ∀ g : Fin 3,
   decide +kernel
 
 /- The library index of a generation's glue coset. -/
-
-/-- A coset root carrying its generation's channel vector. -/
-def genPacket (p : Program) : V := p.packet + channelE8Gen (PMSubstrate.Generation.index p.generation) p.label
-
-theorem genPacket_key (p : Program) : glueKey (genPacket p) = p.generation.1 := by
-  rw [genPacket, glueKey_add, channelGen_glueKey, add_zero, p.packet_key]
-
-/-- The label reads back from the packet on every walk. -/
-theorem genPacket_readout (p : Program) (f : V) (hf : f ∈ clockAxisRoots) (n : ℕ) :
-    internalContent (genPacket p + n • f) - internalContent p.packet =
-      internalContent (channelE8Gen (PMSubstrate.Generation.index p.generation) p.label) := by
-  rw [walk_keeps_label _ f hf, genPacket, internalContent_add]
-  abel
-
-/-- **The spine, per generation.** Every generation and visible class has a
-program meeting all six pillars whose packet carries that generation's own
-channel vector, in the wall-rule class, and keeps its generation and its label
-on every forward walk of the ring. -/
-theorem spine_generations (g : Generation) (k : Fin 6) (hk : k ≠ 4) :
-    ∃ p : Program, p.generation = g ∧ classOf p.label = k ∧ p.Pillars ∧
-      libraryIndex (channelKeyGen (PMSubstrate.Generation.index g) p.label) =
-        ControlledGluedRegister.wallClass (PMSubstrate.Generation.index g) (active p.label) ∧
-      ∀ f ∈ clockAxisRoots, clockReading f = 1 → ∀ n : ℕ,
-        glueKey (genPacket p + n • f) = g.1 ∧
-        internalContent (genPacket p + n • f) - internalContent p.packet =
-          internalContent (channelE8Gen (PMSubstrate.Generation.index g) p.label) := by
-  obtain ⟨p, hg, hc, hp⟩ := spine g k hk
-  subst hg
-  refine ⟨p, rfl, hc, hp, channelKeyGen_wallClass _ _, fun f hf h1 n => ⟨?_, ?_⟩⟩
-  · rw [(forward_walk _ f hf h1 n).1, genPacket_key]
-  · exact genPacket_readout p f hf n
 
 /-! ## Per-wall symmetry of the placement -/
 

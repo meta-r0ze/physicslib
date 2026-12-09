@@ -11,23 +11,15 @@ Registrations count both directions of reversal. The result holds for every
 request field, either guard and every finite horizon. It is not a probability
 or the coherent phase flag `DiagonalReadout.flag`.
 
-`footprint` is a classical registration account in OccupancyCost. Its event
-field counts all reversals of both bit rings. Its cost equality is a theorem
-about that defined account. Kinematics alone does not prove that every
-physical held event is a reversal. No Dirac equation or mass unit conversion
-is inferred. The telegraph-process analogy is context only.
-
-The old `ProgramWitness.witness` fires both rings and has two reversals, even
-though its differing-bit subtotal is one. `quietEqualRing` instead leaves the
-equal bit ring empty. It attains one total reversal under the current pillars.
-A one-reversal window changes direction, so this is not a proof of full-state
-return after 43 ticks or of retained-reference readability.
+Kinematics alone does not prove that every physical held event is a reversal.
+No Dirac equation or mass unit conversion is inferred. The telegraph-process
+analogy is context only.
 -/
 
 noncomputable section
 namespace PMElementaryParticles.ReversalEvents
 open PMElementaryParticles.IsolatedExcitation PMElementaryParticles.RingRates
-open PMElementaryParticles.ProgramWitness PMElementaryParticles.HeavyFlipControl
+open PMElementaryParticles.HeavyFlipControl
 open PMElementaryParticles.RingSurvivors
 open PMKAutomaton
 
@@ -143,76 +135,5 @@ theorem direction_between_registrations {n : ℕ} (either : Bool)
       Function.iterate_succ_apply' _ _ _]
     rw [hj]
     exact ih (fun j hj => h j (by omega))
-
-def total (p : EPSpine.Program) : ℕ :=
-  count true (p.firing 0) p.x0 43 + count true (p.firing 1) p.x0 43
-
-theorem total_eq_registrations (p : EPSpine.Program) :
-    total p = SpacetimeProgram.registrationTotal p := by
-  simp only [total, SpacetimeProgram.registrationTotal, registrations,
-    EPSpine.Program.toRing, registrations_eq_reversals]
-
-def footprint (p : EPSpine.Program) : PMSubstrate.OccupancyCost.Footprint := { events := total p }
-
-theorem footprint_events (p : EPSpine.Program) :
-    (footprint p).events = SpacetimeProgram.registrationTotal p := total_eq_registrations p
-
-theorem footprint_cost (p : EPSpine.Program) :
-    PMSubstrate.OccupancyCost.cost (footprint p) = (total p : ℝ) := by
-  unfold footprint
-  generalize total p = n
-  simp [PMSubstrate.OccupancyCost.cost]
-
-theorem footprint_ceiling (p : EPSpine.Program) : (footprint p).events ≤ 2 * PMSubstrate.E8Values.Delta :=
-  SpacetimeProgram.footprint_bound p (footprint p) (footprint_events p)
-
-/-- Fire only the differing bit ring; the equal ring stays empty. -/
-def quietEqualRing (c : PMConstants.PacketGaugeActions.Channels) : Fin 2 → Fin 43 → IsolatedRequests :=
-  fun b => if bitOf (labelRecord c) b ≠ bitOf (refRecord (leastRef c)) b
-    then oneFiringN 43 0 else fun _ => (false, false)
-
-theorem quiet_count (c : PMConstants.PacketGaugeActions.Channels) (x0 : Fin 43) (b : Fin 2) :
-    localizedSumN 43 true (quietEqualRing c b) x0 43 =
-      if bitOf (labelRecord c) b ≠ bitOf (refRecord (leastRef c)) b then 1 else 0 := by
-  unfold quietEqualRing
-  split_ifs
-  · exact one_site_exact true 0 x0
-  · exact empty_pattern_zero 43 43 true x0
-
-theorem quiet_total (c : PMConstants.PacketGaugeActions.Channels) (x0 : Fin 43) :
-    localizedSumN 43 true (quietEqualRing c 0) x0 43 +
-      localizedSumN 43 true (quietEqualRing c 1) x0 43 = 1 := by
-  rw [quiet_count, quiet_count]
-  simpa [hamming, bitOf] using leastRef_hamming c
-
-theorem quiet_pillars (c : PMConstants.PacketGaugeActions.Channels) (x0 : Fin 43)
-    (hc : PMConstants.ProgramClasses.classOf c ≠ 4) :
-    ProgramWitness.Pillars ⟨c, leastRef c, quietEqualRing c, x0⟩ := by
-  refine ⟨?_, ?_, ?_, hc, ?_, ?_⟩
-  · exact (quiet_total c x0).le.trans (by decide)
-  · intro b hd
-    change localizedSumN 43 true (quietEqualRing c b) x0 43 < 43
-    change bitOf (labelRecord c) b ≠ bitOf (refRecord (leastRef c)) b at hd
-    rw [quiet_count, ite_eq_left hd]
-    decide
-  · exact (leastRef_hamming c).symm.le
-  · intro b hd
-    change 1 ≤ localizedSumN 43 true (quietEqualRing c b) x0 43
-    change bitOf (labelRecord c) b ≠ bitOf (refRecord (leastRef c)) b at hd
-    rw [quiet_count, ite_eq_left hd]
-  · refine ⟨0, 1, ?_⟩
-    change RingReceiver.exchange true (quietEqualRing c 0 1) = false
-    unfold quietEqualRing
-    split_ifs <;> simp [oneFiringN, RingReceiver.exchange]
-
-/-- All physical reversals dominate the differing-bit subtotal. -/
-theorem total_floor (p : EPSpine.Program) (h : p.Pillars) : 1 ≤ total p := by
-  apply (SpacetimeProgram.relevant_floor p h).trans
-  rw [total_eq_registrations]
-  unfold SpacetimeProgram.relevant ringTotal SpacetimeProgram.registrationTotal
-  rw [← Fin.sum_univ_two]
-  apply Finset.sum_le_sum
-  intro b _
-  split_ifs <;> simp [registrations, EPSpine.Program.toRing]
 
 end PMElementaryParticles.ReversalEvents

@@ -273,11 +273,10 @@ def main():
     assert shells.returncode == 0
     assert "1h11/2" in shells.stdout and "same set" in shells.stdout
     assert "[2, 8, 20, 28, 50, 82, 126]" in shells.stdout
-    ep = run(binary, "--ep-spine")
+    ep = run(binary, "--ep-classes")
     assert ep.returncode == 0
     assert "generations (nonzero glue keys)              3" in ep.stdout
     assert "visible channels per generation              15" in ep.stdout
-    assert "programs (generation x visible class)        15" in ep.stdout
     assert run(binary, "--help").returncode == 0
     print(f"e8p reporter checks passed: {len(EXPECTED)} rows, five precisions, module/only filters, audit, latex, CLI")
 

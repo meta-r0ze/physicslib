@@ -3,7 +3,7 @@ import PersistenceMechanics.Requirements
 import PMSubstrate.OccupancyCost
 import PMSubstrate.E8Values
 import PMConstants.ProgramClasses
-import PMElementaryParticles.EPSpine
+import PMElementaryParticles.ClockWalk
 import PMElementaryParticles.FootprintNoGo
 import PMSubstrate.PersistencePremises
 import PMKAutomaton.ClockSymmetry
@@ -11,31 +11,19 @@ import PMKAutomaton.ClockSymmetry
 /-!
 # Ring capacity and spatial extension
 
-These are conditional registration bounds and geometric compatibility tests
-for supplied-request rings. They do not select the amplitude generator.
-The bound includes programs that do not satisfy the ring predicates.
-ReversalEvents supplies the registration/reversal bridge and event account.
-The particle mass reading is rest phase per tick of the amplitude walk.
-The Kac bridge links classical expected turns to that reading in its limit.
-
-A family of ring programs lifts the existing ring predicates pointwise. It
-is not yet a spatial execution: no root path is identified with those rings.
-The aligned chart has no root along a fixed spatial clock line. Thus an
-exact geometric one-line reduction to EPSpine.Program needs an additional
-encoding or a different meaning of line. It cannot be claimed from the
-pointwise family equivalence.
-
-Margin applies only to differing bit rings. It gives 42 per bit ring, not
-42 per two-bit spatial line. An arbitrary spatial line has bound 84 for its
-relevant registrations. With Hamming distance one that bound improves to 42.
-R in the bounds below is supplied demand, not a species requirement to infer
-from a declared ledger. PMAction TODO owns the assembled aligned amplitude walk.
+Registration bounds on the 43-site receiver ring, for any request field
+(`registrations_le_horizon`), and the spatial geometry of root executions: the
+aligned chart has no root along a fixed spatial clock line (`no_fixed_spatial_root`),
+every execution step changes space (`execution_changes_space`), and the roots
+reachable in `t` ticks are counted (`rootReachableFinset`, `box_counts`).
+ReversalEvents supplies the registration/reversal bridge. The particle mass
+reading is rest phase per tick of the amplitude walk (PMAction).
 -/
 
 noncomputable section
 namespace PMElementaryParticles.SpacetimeProgram
 open PMElementaryParticles.IsolatedExcitation
-open PMElementaryParticles.RingRates PMElementaryParticles.ProgramWitness
+open PMElementaryParticles.RingRates
 open PMElementaryParticles.RingSurvivors
 open PMElementaryParticles.HeavyFlipControl
 
@@ -83,159 +71,6 @@ theorem registrations_le_horizon {n : ℕ} (either : Bool)
       rw [sum_flag_eq_tick]
       exact (tickCount_le_population either r _).trans_eq (hp t)
     _ = T := by simp
-
-def registrationTotal (p : EPSpine.Program) : ℕ :=
-  registrations p.toRing 0 + registrations p.toRing 1
-
-theorem program_registration_bound (p : EPSpine.Program) :
-    registrationTotal p ≤ 2 * Delta := by
-  have h0 := registrations_le_horizon true (p.firing 0) p.x0 43
-  have h1 := registrations_le_horizon true (p.firing 1) p.x0 43
-  change registrations p.toRing 0 + registrations p.toRing 1 ≤ 86
-  change localizedSumN 43 true (p.firing 0) p.x0 43 +
-    localizedSumN 43 true (p.firing 1) p.x0 43 ≤ 86
-  omega
-
-/-- A footprint bound needs its explicit traffic-to-occupancy bridge. -/
-theorem footprint_bound (p : EPSpine.Program) (f : PMSubstrate.OccupancyCost.Footprint)
-    (h : f.events = registrationTotal p) : f.events ≤ 2 * Delta := by
-  rw [h]; exact program_registration_bound p
-
-/-- An indexed family, before identifying its indices with spatial lattice lines. -/
-abbrev RingFamily (L : Type*) := L → EPSpine.Program
-
-/-- Independent line ticks are reversible. This supplies no spatial coupling. -/
-def familyTick (L : Type*) (either : Bool) : Equiv.Perm (L → RingReceiver.State 43) where
-  toFun s l := RingReceiver.tick 43 either (s l)
-  invFun s l := (RingReceiver.tick 43 either).symm (s l)
-  left_inv s := by funext l; exact (RingReceiver.tick 43 either).symm_apply_apply (s l)
-  right_inv s := by funext l; exact (RingReceiver.tick 43 either).apply_symm_apply (s l)
-
-theorem family_protocol (L : Type*) (either : Bool) : Function.Bijective (familyTick L either) :=
-  (familyTick L either).bijective
-
-def FamilyPillars {L : Type*} (p : RingFamily L) : Prop := ∀ l, (p l).Pillars
-
-def familyRegistrations {L : Type*} [Fintype L] (p : RingFamily L) : ℕ :=
-  ∑ l, registrationTotal (p l)
-
-theorem family_capacity {L : Type*} [Fintype L] (p : RingFamily L) :
-    familyRegistrations p ≤ Fintype.card L * (2 * Delta) := by
-  calc
-    _ ≤ ∑ _l : L, 2 * Delta := Finset.sum_le_sum fun l _ => program_registration_bound (p l)
-    _ = _ := by simp
-
-theorem family_margin {L : Type*} (p : RingFamily L) (h : FamilyPillars p)
-    (l : L) (b : Fin 2) (hd : differs (p l).toRing b) :
-    registrations (p l).toRing b < 43 := (h l).2.1 b hd
-
-theorem family_toll {L : Type*} (p : RingFamily L) (h : FamilyPillars p)
-    (l : L) (b : Fin 2) (hd : differs (p l).toRing b) :
-    1 ≤ registrations (p l).toRing b := (h l).2.2.2.2.1 b hd
-
-theorem family_map_governor {L : Type*} (p : RingFamily L) (h : FamilyPillars p) (l : L) :
-    MapRecord (p l).toRing ∧ MapClass (p l).toRing ∧ Governor (p l).toRing :=
-  ⟨(h l).2.2.1, (h l).2.2.2.1, (h l).2.2.2.2.2⟩
-
-/-- Exact equivalence of the data for a singleton family, not a lattice embedding. -/
-def singletonFamilyEquiv : RingFamily Unit ≃ EPSpine.Program where
-  toFun p := p ()
-  invFun p := fun _ => p
-  left_inv p := by funext u; cases u; rfl
-  right_inv _ := rfl
-
-theorem singleton_pillars (p : RingFamily Unit) : FamilyPillars p ↔ (p ()).Pillars := by
-  constructor
-  · intro h; exact h ()
-  · intro h u; cases u; exact h
-
-/-- Relevant registrations: only the bit rings differing from the reference. -/
-def relevant (p : EPSpine.Program) : ℕ := ringTotal p.label p.reference p.firing p.x0
-
-theorem relevant_margin_bound (p : EPSpine.Program) (h : p.Pillars) :
-    relevant p ≤ 2 * (Delta - 1) := by
-  calc
-    _ ≤ ∑ _b : Fin 2, 42 := by
-      unfold relevant ringTotal
-      apply Finset.sum_le_sum
-      intro b _
-      split_ifs with hd
-      · have hm := h.2.1 b hd
-        change localizedSumN 43 true (p.firing b) p.x0 43 < 43 at hm
-        omega
-      · omega
-    _ = _ := by norm_num [Delta_eq]
-
-/-- Toll and Map force at least one relevant registration. -/
-theorem relevant_floor (p : EPSpine.Program) (h : p.Pillars) : 1 ≤ relevant p := by
-  apply h.2.2.1.trans
-  apply ringTotal_ge_hamming
-  intro b hb
-  apply (ring43_toll_iff (p.firing b) p.x0).mp
-  have ht := h.2.2.2.2.1 b hb
-  exact lt_of_lt_of_le Nat.zero_lt_one ht
-
-/-- Every generation and visible channel admits the same relevant minimum.
-This is a pillar witness, not a held-event minimum. -/
-theorem one_relevant_in_every_generation
-    (g : PMSubstrate.Generation) (c : PMConstants.PacketGaugeActions.Channels)
-    (hc : PMConstants.ProgramClasses.classOf c ≠ 4) :
-    ∃ p : EPSpine.Program, p.generation = g ∧ p.label = c ∧ p.Pillars ∧ relevant p = 1 := by
-  obtain ⟨r, hr, hk⟩ := EPSpine.exists_root_of_key g
-  refine ⟨⟨c, g, leastRef c, fun _ => oneFiringN 43 0, r, hr, hk⟩,
-    rfl, rfl, EPSpine.witnessAt_pillars c _ hc, ?_⟩
-  exact (ringTotal_oneSite c (leastRef c) (fun _ => 0) _).trans (leastRef_hamming c)
-
-/-- The proposed 42-per-line bound is valid when the record Hamming distance is one. -/
-theorem relevant_one_bit_bound (p : EPSpine.Program) (h : p.Pillars)
-    (hh : hamming (labelRecord p.label) (refRecord p.reference) = 1) :
-    relevant p ≤ Delta - 1 := by
-  have hb (b : Fin 2)
-      (hd : bitOf (labelRecord p.label) b ≠ bitOf (refRecord p.reference) b) :
-      localizedSumN 43 true (p.firing b) p.x0 43 ≤ 42 := by
-    have hm := h.2.1 b hd
-    change localizedSumN 43 true (p.firing b) p.x0 43 < 43 at hm
-    omega
-  have hsum : (if bitOf (labelRecord p.label) 0 ≠ bitOf (refRecord p.reference) 0 then 1 else 0) +
-      (if bitOf (labelRecord p.label) 1 ≠ bitOf (refRecord p.reference) 1 then 1 else 0) = (1 : ℕ) := by
-    simpa [hamming, bitOf] using hh
-  unfold relevant ringTotal
-  rw [Fin.sum_univ_two]
-  change (if bitOf (labelRecord p.label) 0 ≠ bitOf (refRecord p.reference) 0 then _ else _) +
-    (if bitOf (labelRecord p.label) 1 ≠ bitOf (refRecord p.reference) 1 then _ else _) ≤ 42
-  by_cases h0 : bitOf (labelRecord p.label) 0 ≠ bitOf (refRecord p.reference) 0 <;>
-    by_cases h1 : bitOf (labelRecord p.label) 1 ≠ bitOf (refRecord p.reference) 1
-  · simp [h0, h1] at hsum
-  · simpa only [ite_eq_left h0, ite_eq_right h1, add_zero] using hb 0 h0
-  · simpa only [ite_eq_right h0, ite_eq_left h1, zero_add] using hb 1 h1
-  · simp only [ite_eq_right h0, ite_eq_right h1]; omega
-
-/-- A general packing lemma, with the ceiling expressed by natural division. -/
-theorem required_lines {L : Type*} [Fintype L] (a : L → ℕ) (R cap : ℕ)
-    (hcap : 0 < cap) (hb : ∀ l, a l ≤ cap) (hR : R ≤ ∑ l, a l) :
-    (R + cap - 1) / cap ≤ Fintype.card L := by
-  have hs : (∑ l, a l) ≤ Fintype.card L * cap := by
-    calc _ ≤ ∑ _l : L, cap := Finset.sum_le_sum fun l _ => hb l
-         _ = _ := by simp
-  have hR' : R ≤ Fintype.card L * cap := hR.trans hs
-  have ht : R + cap - 1 < (Fintype.card L + 1) * cap := by
-    rw [Nat.add_mul, one_mul]; omega
-  have := (Nat.div_lt_iff_lt_mul hcap).2 ht
-  omega
-
-theorem family_spreading {L : Type*} [Fintype L] (p : RingFamily L)
-    (h : FamilyPillars p) (R : ℕ) (hR : R ≤ ∑ l, relevant (p l)) :
-    (R + 83) / 84 ≤ Fintype.card L := by
-  exact required_lines (fun l => relevant (p l)) R 84 (by decide)
-    (fun l => relevant_margin_bound (p l) (h l)) hR
-
-theorem family_one_bit_spreading {L : Type*} [Fintype L] (p : RingFamily L)
-    (h : FamilyPillars p)
-    (hh : ∀ l, hamming (labelRecord (p l).label) (refRecord (p l).reference) = 1)
-    (R : ℕ) (hR : R ≤ ∑ l, relevant (p l)) :
-    (R + 41) / 42 ≤ Fintype.card L := by
-  exact required_lines (fun l => relevant (p l)) R 42 (by decide)
-    (fun l => relevant_one_bit_bound (p l) (h l) (hh l)) hR
 
 /-- No spacetime root lies on a fixed spatial line in the aligned chart. -/
 theorem no_fixed_spatial_root : ∀ r ∈ ClockAlignment.spacetimeRoots,
