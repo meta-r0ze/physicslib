@@ -39,28 +39,21 @@ the Bloch-Nordsieck cancellation are not needed (PMAction `InclusiveRate.optical
 sums of continuous integrands converge (`StateCounting.phaseSpace_tendsto`). B4 (i, ii) real emission and the joint limit: above a photon cut the substrate's energies are uniformly the continuum's and the mode sums converge with the spacing tied to the torus (`RealEmission.substrate_rate_tendsto`, `StateCounting.phaseSpace_uniform`); below it the share is `O(δ²)` at every torus (`SoftRegion.soft_share_le`, from the lattice sum `inv_sum_le` and the photon floor `photon_speed`); every energy is the D₄ symbol's pole in the time direction (PMAction `D4Dispersion`); together the inclusive rate converges (`SoftRegion.joint_limit`). The tree amplitude's bounds (Lipschitz, eikonal, recoil) are mathematics. The value of the
 continuum inclusive integral (`= F1`, integral `π² − 25/4`) is mathematics (`DecayPremises`).
 
-**Open, in order** (B6 to B9 use B4's integrand):
-1. **B6 The electron loop.** (a) Tails by explicit majorants (the monotone brackets are
-   `Quadrature.antitone_bracket`, `monotone_bracket`); (b) the dispersive form is a theorem on the
-   substrate (PMAction `SpectralForm.dispersive_rate`: weights `|⟪bᵢ, v⟫|² ≥ 0`); left: the
-   substrate weights tend to `RadiativeDispersion.spectralDensity` (a pair phase-space limit, B1); (c) each pole's rate on the substrate tends to the continuum's with the pole's mass
-   moving (PMAction `VertexParam.vertex_tendsto_param`, `RealEmission` with the photon floor at the
-   mass); left: the substrate integrand (Dirac traces on D₄) and the tail, then the value 3.22034 is
-   mathematics.
-2. **B7 Photonic two loop**, from B4's integrand. Do not tune. The outer loop is `vertex_tendsto`
-   with the inner loop in the numerator; the inner loop at a moving momentum is PMAction
-   `VertexParam.vertex_tendsto_param`. Left: the inner loop's growth bound `c (1 + |k|)` uniform in
-   the spacing, the substrate two-loop integrand (Dirac traces on D₄), then its value is
-   mathematics (3.55877, van Ritbergen–Stuart).
-3. **B8 Tau thresholds.** Decoupling is proved on the substrate (PMAction `Decoupling`: with the D₄
-   kernel a lepton runs with the log above its mass, `lattice_light_runs`, and not below,
-   `lattice_heavy_frozen`). Left: the muon's threshold piece
-   (`massive_shell` from `m_μ`, in place of the continuous match at `μ`) and the massive-daughter
-   corrections.
-4. **B9 Muon lifetime enclosure.** In place with `H2 = 6.743` supplied
-   (`MuonDecay.muonLifetimeSeconds_bounds`, 2.196980–2.196991 us). Every other factor is derived
-   or mathematics. `H2 (alpha_r/pi)^2` is about `3.7e-5` of the rate, far above MuLan's `1e-6`, so
-   B9 closes only with B6 (c) and B7.
+**Done (2026-12-08, later):** B6, B7 bridge: Reisz's lattice power-counting theorem (mathematics,
+cited) with its conditions for the D4 propagator proved (PMAction `ZoneReduction.reisz_conditions`)
+and subdivergences subtracted by the exact Ward identity (`LoopWard`); the two-loop values are
+mathematics (`DecayPremises`). B8: decoupling and the threshold constant (PMAction `Decoupling`);
+the continuous match is the coefficients' scheme. B9: the enclosure
+(`MuonDecay.muonLifetimeSeconds_bounds`) rests on derived factors and mathematics, except the items
+below.
+
+**Open:**
+1. **The charged-fermion line** (PMAction TODO): which line E8 forces, D4 root walk or the native
+   wall block, and its Reisz conditions (proved for the D4 symbol line).
+2. **W factor application** (`wPropagator`): an integrated bound for the higher-order, longitudinal
+   and massive-daughter terms (each below `1e-10` of the rate).
+3. **Tau daughters** (`runningCoupling`): massive-daughter radiative and W effects.
+4. **Optional Lean proofs** of the cited mathematics: Reisz's theorem, F1, the two-loop values.
 
 Related outside Decay: PMAction's polarization continuum matching (uses B1 and B6), PMConstants'
 W/Z remainder (about +0.009 in `Delta r`: vertex, box and Higgs terms, the same machinery at one

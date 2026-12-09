@@ -21,7 +21,7 @@ value of that integral is `mathematics`. The `model` premises form the decay wor
 | threshold | Margin | nearest cheaper final derived; record threshold derived for the electron (`ElectronThreshold`) |
 | charged-current only | Governor | named premise (`SectorStability.ChargedCurrentOnly`) |
 | lepton number | Map | label filter; vertex conservation derived (EP `CatalogueRecords`) |
-| radiative (QED) factor | Margin | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`); the inclusive rate is one forward quantity (`PMAction.InclusiveRate`); vertex kernels derived over the zone (`ShiftedZone`); the substrate-to-continuum rate is derived (vertex, real emission, soft share, joint limit; `RealEmission`, `SoftRegion`); the tree amplitude's bounds and continuum integral = F1 are mathematics; H2 electron loops checked from the integrand, photonic part supplied |
+| radiative (QED) factor | Margin | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`); the inclusive rate is one forward quantity (`PMAction.InclusiveRate`); vertex kernels derived over the zone (`ShiftedZone`); the substrate-to-continuum rate is derived (vertex, real emission, soft share, joint limit; `RealEmission`, `SoftRegion`); the tree amplitude's bounds and continuum integral = F1 are mathematics; H2: substrate-to-continuum by Reisz's power-counting theorem with the D4 conditions proved (`ZoneReduction.reisz_conditions`), values mathematics; the charged-fermion line is the open premise |
 | running coupling at the parent mass | Margin (inside the radiative factor) | coefficient from `PMAction.RunningCoefficients` (`MuonDecay.running_coefficient`) |
 | W propagator | Protocol, C (link) | `MuonDecay.wFactor`: E8 M_W; massless scalar coefficient 3/5 proved, truncation/application named |
 | tau hadronic channel | B (colour) | parton count from E8; strong dressing supplied |
@@ -96,15 +96,19 @@ def premisesOf : Factor → List Premise
       "an identity between two defined integrals (RadiativeDiagrams.massivePhotonRate and RadiativeFactor.F1); Kinoshita-Sirlin 1959, Jezabek-Kuhn hep-ph/9707321 eq. 1.66; checked numerically from the integrands, tools/muon_radiative_derivation.py, radiative_f1_from_integrands.py; Lean proof optional"⟩,
     ⟨"the substrate's one-loop integrand is the continuum's (vertex part)", upstream,
       "SpinorVertex.ward_gap, propagator_ward; LeadingLog.leading_log; FiniteKernel.shell_finite, zone_finite; MassiveKernel.zone_massive; ShiftedZone.zone_shifted"⟩,
-    ⟨"two-loop electron loops H2e = 3.22034 (alpha_r = alpha_MSbar(m_mu))", model,
-      "van Ritbergen-Stuart hep-ph/9812323 eq. 9; rebuilt from the substrate one-loop integrand with a massive photon and the electron-loop spectral density: 3.22016 as m_e -> 0 (tools/radiative_h2_electron_loop.py); numerical scheme check (no 1/(6 pi)); RadiativeDispersion defines the integral and proves spectral bounds/conditional convergence; spectral-density identification, absolute massive-rate envelope and scored enclosure remain open"⟩,
-    ⟨"two-loop photonic 3.55877 and muon loop -0.03649", model,
-      "van Ritbergen-Stuart hep-ph/9812323 (Standard Model, supplied); in MuonDecay.twoLoop = 6.743"⟩]
+    ⟨"the substrate's two-loop rate is the continuum's (electron loop, muon loop, photonic)", mathematics,
+      "Reisz's lattice power-counting theorem (Commun. Math. Phys. 116 (1988) 81; 117 (1988) 639): a lattice Feynman integral with propagators of the scaling form, periodic, bounded below by the reduced momentum (no doublers) and with the continuum limit, and with its subdivergences subtracted, tends to the continuum integral. Its conditions for the D4 propagator are proved (PMAction ZoneReduction.reisz_conditions: scaling, symbol_periodic, symbol_reduce with ZoneBound.symbol_zone_lower, LeadingLog.symbol_gap); the subtraction is the exact substrate Ward identity (LoopWard.loop_ward, SpinorVertex.propagator_ward). The one-loop case is proved in Lean (vertex_tendsto, vertex_diff_tendsto, RealEmission, SoftRegion); the dressed photon is a positive sum of poles on the substrate (SpectralForm.dispersive_rate); moving parameters VertexParam.vertex_tendsto_param. Lean proof of the general theorem optional"⟩,
+    ⟨"the substrate's charged-fermion line meets Reisz's conditions", model,
+      "D4 symbol with a numerator (the loops' line): proved (ZoneReduction.reisz_conditions). The repo also uses the native wall block (SpinorVertex, NativeExternal, ConcreteFermion: a chosen two-wall model); which line E8 forces is open upstream (PMAction TODO, the fermion line). Either line's conditions close this premise"⟩,
+    ⟨"two-loop values: electron loops H2e = 3.22034, photonic 3.55877, muon loop -0.03649 (alpha_r = alpha_MSbar(m_mu))", mathematics,
+      "values of defined continuum two-loop integrals: van Ritbergen-Stuart hep-ph/9812323 eq. 9; electron loop rebuilt from the one-loop massive-photon integrand and the spectral density, 3.22016 as m_e -> 0 (tools/radiative_h2_electron_loop.py); RadiativeDispersion defines the dispersive integral; in MuonDecay.twoLoop = 6.743; Lean proof optional"⟩]
  | .runningCoupling =>
    [⟨"alpha_r^-1 = alpha^-1 + (b/2 pi) ln(m/m_e), b = -4/3", upstream,
       "PMAction.RunningCoefficients.bContent 0 2 0 (one charged Dirac lepton); MuonDecay.running_coefficient"⟩,
-    ⟨"tau threshold running: continuous match at mu, two charged Dirac leptons up to tau", model,
-      "TauLeptonic.tauAlphaInv; bContent 0 4 0 = -8/3 proved by tau_running_coefficient; decoupling proved on the substrate (PMAction Decoupling.lattice_light_runs, lattice_heavy_frozen, D4 kernel 1/(symbol+m^2)^2: a lepton runs above its mass, not below); the muon's threshold piece (massive_shell from m_mu) replaces the continuous match, open"⟩,
+    ⟨"tau threshold running: two charged Dirac leptons up to tau, each from its own mass", upstream,
+      "TauLeptonic.tauAlphaInv; bContent 0 4 0 = -8/3 proved by tau_running_coefficient; decoupling on the substrate (PMAction Decoupling.lattice_light_runs, lattice_heavy_frozen, D4 kernel 1/(symbol+m^2)^2: a lepton runs above its mass, not below); the threshold leaves only a constant (Decoupling.threshold_piece, tending to -pi^2 (ln 2 + 1/2)), a scheme conversion"⟩,
+    ⟨"continuous one-loop match at mu = m in the scheme of the radiative coefficients (MSbar)", mathematics,
+      "one-loop MSbar decoupling at mu = m has no constant; H1 and H2 are quoted with alpha_r = alpha_MSbar(m) (van Ritbergen-Stuart), so the coupling is read in that scheme; the substrate's momentum-shell reading differs by the constant of Decoupling.threshold_piece only"⟩,
     ⟨"common massless one-loop and first-order W parent factors for the two tau daughters", model,
       "TauLeptonic.parentCorrection, common_parent_cancels; massive-daughter dependent radiative/W effects and higher orders not included"⟩]
  | .wPropagator =>
