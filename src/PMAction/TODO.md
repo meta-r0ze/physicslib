@@ -94,6 +94,63 @@ fixed-mass energy reading (`detuneFor`, `lightGap_detuneFor`, `charged_energy_un
    | `PMKAutomaton/TypedModes` | T | `onSites`, `wilsonHamiltonian`, `wilsonWalk`, `coinLift` | keep root line and clock slice; not cubic |
 3. The clock slice: the photon's Euclidean D₄ time axis and the fermion's tick.
 
+### The clock slice (assessment, 2026-12-09)
+
+What the existing modules establish about time:
+
+| file | establishes about time |
+|---|---|
+| `PMAction/AlignedRestPhase` | Ordered root-word `tick` with rotation phases; rest compensation is exact at zero momentum. No physical time axis. |
+| `PMAction/RootLinkSymbol` | Fourier symbols of periodic root links and their ordered rest product. No time axis. |
+| `PMAction/AlignedWalk` | Generic normalized root hops and `tick` with a free real parameter `t`. No physical clock. |
+| `PMAction/Execution/TickSplit` | Cubic `momentumUpdate` agrees with the record exponential to first order; `tick_second_order` gives a uniform `O(τ²)` bound. `τ` is the split parameter. |
+| `PMAction/PathError` | Abstract first-order Taylor remainder from a bounded second derivative. No lattice time. |
+| `PMAction/SplitUpdate` | Finite cubic `update` from an on-site unitary and three axis permutations. No time axis. |
+| `PMAction/JointSpaceTime` | Joint spatial `a → 0` and elapsed-time `T` refinement of the cubic vacuum sector. `a` and `T` are independent. |
+| `PMAction/D4Dispersion` | Photon energy is the D₄ symbol's pole with coordinate `0` continued `k₀ → i E`. No Hamiltonian tick. |
+| `PMAction/D4MomentumMeasure` | Reciprocal 4D D₄ momentum step and cell volume. No choice of a 3+1 time axis. |
+| `PMAction/FinitePolarization` | Finite 4D Euclidean D₄ grid propagator, wrapping and longitudinal cancellation. No tick. |
+| `PMKAutomaton/AlignedRootWalk` | 24 spacetime roots ordered by `clockReading` as `+1`, `-1`, `0`. A root word carries an angle, not physical time. |
+| `PMKAutomaton/ClockAlignment` | Aligned spacetime `D₄` and clock-plane cosets; forward/back/silent are relative to `clockReading`. No equality with D₄ coordinate `0`. |
+| `PMKAutomaton/ClockTickWeights` | Clock-fixing reflections make the six forward and six backward roots one orbit each. Equal weights are conditional. |
+| `PMKAutomaton/WilsonRoots` | Root Hamiltonian `H(vector, scalar − m0)` and its branches. It is explicitly not a logarithm of a finite ordered tick. |
+| `PMKAutomaton/FixedWalk` | Fixed rates and Wilson point. No tick or time axis. |
+| `PMSubstrate/DerivedParameters` | `one_time` derives exactly one time coordinate from Postulate G. It does not identify a D₄ axis. |
+| `PMSubstrate/ClockScale` | `recordTick = 1/43` electron units, forced by the mass reading. No relation to spacing `a`. |
+
+Findings:
+
+- (a) The photon's time axis is coordinate `0` by construction in `D4Dispersion.contSymbol` / `poleCosh`. The walk's clock direction is `ClockRing.clockReading` from `ClockPlane.cu`, used by `AlignedRootWalk.order` and `ClockAlignment.clockAxisRoots`. Whether these are the same axis is **open**; no theorem identifies them.
+- (b) The fermion tick is the independent split parameter `τ` in `SplitGenerator.momentumUpdate`; the physical record tick is `ClockScale.recordTick` by `mass_reading_iff`. The D₄ spacing enters separately as `k = a p` in `SpatialContinuum` and as `a E` in `D4Dispersion`. No theorem states `τ = a`; **open**.
+- (c) For the cubic split, yes: `WilsonSplit.momentumUpdate_deriv`, `TickSplit.tick_second_order` (uniform explicit `C(τ) τ²`), and `VacuumIteration.fixed_time_convergence` for fixed-time powers. For the aligned-root walk or `WilsonRoots.hamiltonian`, no such finite-tick theorem exists; **open**.
+- (d) No theorem writes the photon propagator as a 3+1 Hamiltonian with the same tick, and none writes the fermion line as a 4D Euclidean propagator. `D4Dispersion` gives only the pole/energy; `FinitePolarization` is 4D Euclidean. Both identifications are **open**.
+
+Smallest candidate closing statements, cheapest first:
+
+```lean
+-- New interface definitions first: `D4Dispersion.timeAxis`, `ClockAlignment.clockAxis`.
+theorem d4_timeAxis_eq_clockAxis :
+    D4Dispersion.timeAxis = ClockAlignment.clockAxis
+-- new: puts the photon's D4 coordinate and the root walk's clock on one axis.
+
+-- Cubic analogue already follows from `TickSplit.tick_second_order`.
+theorem cubic_tick_exp (k : Fin 3 → ℝ) {τ : ℝ} (hτ : 0 ≤ τ) :
+    ‖WilsonSplit.momentumUpdate k τ - exp ((-Complex.I * τ) • hamiltonian k (DomainWallSpectrum.wilson k))‖
+      ≤ (prodRem τ + facRem τ) * τ ^ 2
+-- follows from existing results: rewrite the record update as an exponential.
+
+-- New finite-tick statement for the aligned-root line.
+theorem root_tick_exp (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) {τ : ℝ} (hτ : 0 ≤ τ) :
+    ‖RootTick.tick a m0 k τ - exp ((-Complex.I * τ) • WilsonRoots.hamiltonian a m0 k)‖
+      ≤ C * τ ^ 2
+-- new: supplies `RootTick` from the ordered root word; identifies the root walk's time.
+
+-- New Euclidean-propagator statement.
+theorem root_tick_propagator_reisz (a m0 : ℝ) (k : Fin 3 → ℝ) :
+    ‖RootTick.euclideanPropagator a m0 k - continuumPropagator a m0 k‖ ≤ C * a ^ 2
+-- new: sums the root tick and compares with the Reisz-form 4D propagator.
+```
+
 ## Minor
 
 - **Polarization continuum matching.** Compare the normalized primitive-period response tensor
