@@ -13,7 +13,7 @@ noncomputable section
 namespace PMFermionConstants.Localization
 open PMElementaryParticles
 open Finset PMSubstrate PMSubstrate.E8Values
-open PersistencePremises.CausalCones PMSubstrate.ImpedanceTerms
+open PersistenceCounts.CausalCones PMSubstrate.ImpedanceTerms
 open SupportDimension SectorCurrency
 
 def provision {C : Type*} [DecidableEq C] (coordinates : Finset C)
@@ -78,7 +78,7 @@ boundary coordinate holds the area and each configuration coordinate the line in
 (`held_monotone`). A boundary-coordinate transition onto a configuration coordinate at one of its
 line events would overwrite the record's own configuration (self-aliasing), so the carried
 subsystem's Governor suppresses it (PM-1 Governor: restrict transitions that threaten viability;
-a restriction only lowers a count, `PersistencePremises.restriction_lowers`). These pairs number
+a restriction only lowers a count, `PersistenceCounts.restriction_lowers`). These pairs number
 `chi * sigma * Delta`: per boundary coordinate, the record's `sigma` coordinates on each of the
 `Delta` line events. With A's line `sigma Delta` and the carried area `chi Delta^2`
 (`isolated_provisions`), the tier-two leading count is `chi Delta^2 - (chi - 1) sigma Delta`

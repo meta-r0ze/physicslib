@@ -2,7 +2,7 @@ import PMElementaryParticles.EPLabelGen
 import PMKAutomaton.ClockSymmetry
 import PersistenceMechanics.BranchPricing
 import PMKAutomaton.SilentFrame
-import PMSubstrate.PersistencePremises
+import PMSubstrate.PersistenceCounts
 import PersistenceMechanics.ReversibleEncoding
 import PersistenceMechanics.ReturnCoordination
 import PersistenceMechanics.StateIdentity
@@ -254,15 +254,15 @@ theorem third_area :
 
 /-- [Reading of PM-1 Toll] A carried branch has not returned the configuration, so it is
 held in each configuration a valid return may take: the reference and its orientation
-reversal, exactly two (`PMSubstrate.PersistencePremises.toll_identity`). With the carried
+reversal, exactly two (`PMSubstrate.PersistenceCounts.toll_identity`). With the carried
 area `Delta^2` (`third_area`) the leading term is `2 * Delta^2 = chi * Delta^2`. The 2 is
 Toll's orientation count, owned by C (it equals chi only because the boundary is a sphere),
 not an A-side tier-2 coordinate. -/
 theorem third_leading_term :
-    ({(0, 0, 0, 0), PMSubstrate.PersistencePremises.flipOrientation (0, 0, 0, 0)} :
+    ({(0, 0, 0, 0), PMSubstrate.PersistenceCounts.flipOrientation (0, 0, 0, 0)} :
       Finset (Fin 32 × Fin 32 × Fin 32 × Fin 5)).card * PMSubstrate.E8Values.Delta ^ 2 =
       PMSubstrate.E8Values.chi * PMSubstrate.E8Values.Delta ^ 2 := by
-  rw [PMSubstrate.PersistencePremises.toll_identity.1, PMSubstrate.E8Values.chi_eq]
+  rw [PMSubstrate.PersistenceCounts.toll_identity.1, PMSubstrate.E8Values.chi_eq]
 
 /-- [Reading of PM-1 Toll, as in `third_leading_term`] A colour record has no owned boundary,
 so it has no boundary orientation to reverse (`flipOrientation` reverses the boundary
@@ -309,7 +309,7 @@ theorem held_return_counts :
     (PersistenceMechanics.StateIdentity.validReturns (fun c => c.2.2.1)
       returnCandidates (0, 0, 0, 0)).card = 5 ∧
     (PersistenceMechanics.StateIdentity.validReturns id returnCandidates (0, 0, 0, 0)).card = 1 ∧
-    PMSubstrate.PersistencePremises.flipOrientation (0, 0, 0, 0) ∈ returnCandidates := by
+    PMSubstrate.PersistenceCounts.flipOrientation (0, 0, 0, 0) ∈ returnCandidates := by
   decide
 
 /-! ## Quarks and the tier rule
@@ -417,7 +417,7 @@ theorem charm_return_coordination : ∀ c : Fin 3,
 /-! ## Interaction directions on the lattice
 
 The vertex configuration space of Toll has `sigma = 5` interaction directions
-(`PersistencePremises.flipOrientation`). On the lattice a hop root moves its packet in spacetime;
+(`PersistenceCounts.flipOrientation`). On the lattice a hop root moves its packet in spacetime;
 read in the orthonormal chart (`ClockSymmetry.chart`, first four coordinates spacetime, the clock
 `cu` on axis 0), a root either moves along one spacetime axis or along all four at once.
 `direction`: along the time axis, the sign is kept (the clock only advances): `t+` is 0, `t-` is 1;

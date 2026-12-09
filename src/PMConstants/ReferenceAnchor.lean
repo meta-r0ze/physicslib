@@ -16,7 +16,7 @@ axis and so moves `L` carriers to `Q` carriers. The asymmetry is the reference i
 extra readout rule.
 
 **The electron as the anchor.** The VEV formula is read in units of the single repair that
-maintains the electron (`VevPremises.handoff_is_footprint_repair`), and "why electron
+maintains the electron (`VevHandoff.handoff_is_footprint_repair`), and "why electron
 maintenance supplies the anchor" was open. On the reference type the conserved charge
 `Q = T₃ + Y/2` takes the values `0` and `−1` (`reference_charges`): of the reference's two
 carriers, exactly one is read by the unbroken charge, and it is the electron

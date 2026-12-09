@@ -4,7 +4,7 @@ import PMElementaryParticles.ColourConfinement
 # Colour's regulation fills its held cone
 
 The Tier Ladder's subsystems share one chart. A's held cones are spacetime cones of one cycle
-(`Localization.held`: point, worldline, area, volume; `PersistencePremises.CausalCones`), and B's
+(`Localization.held`: point, worldline, area, volume; `PersistenceCounts.CausalCones`), and B's
 colour record is the same cone carried by each of the `D` colour axes: at tier 1 the colour
 provision is `D·Δ` (`Localization.colour_row`), which is the frame grid `R_M = D·Δ` of
 `ColourRecord`. This module places A's cones in the D4 lattice and derives the colour case of
@@ -25,7 +25,7 @@ provision is `D·Δ` (`Localization.colour_row`), which is the frame grid `R_M =
 
 noncomputable section
 namespace PMFermionConstants.ColourLocalization
-open PMFermionConstants.Localization PMSubstrate.PersistencePremises.CausalCones
+open PMFermionConstants.Localization PMSubstrate.PersistenceCounts.CausalCones
 open PMElementaryParticles.ColourConfinement
 
 /-- A held-cone event as a D4 lattice site: time on the first axis, the cone's two coordinates on

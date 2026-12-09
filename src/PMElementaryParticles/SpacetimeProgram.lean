@@ -5,7 +5,7 @@ import PMSubstrate.E8Values
 import PMConstants.ProgramClasses
 import PMElementaryParticles.ClockWalk
 import PMElementaryParticles.FootprintNoGo
-import PMSubstrate.PersistencePremises
+import PMSubstrate.PersistenceCounts
 import PMKAutomaton.ClockSymmetry
 
 /-!
@@ -149,10 +149,10 @@ def boxConeCount (directions period : ℕ) : ℕ :=
 theorem box_one (period : ℕ) : boxConeCount 1 period = period^2 := by
   unfold boxConeCount
   simp only [pow_one]
-  rw [← PMSubstrate.PersistencePremises.causal_cone_card period]
+  rw [← PMSubstrate.PersistenceCounts.causal_cone_card period]
   apply Finset.sum_congr rfl
   intro t _
-  exact (PMSubstrate.PersistencePremises.slice_card t).symm
+  exact (PMSubstrate.PersistenceCounts.slice_card t).symm
 
 theorem box_counts :
     boxConeCount 0 Delta = 43 ∧ boxConeCount 1 Delta = 1849 ∧

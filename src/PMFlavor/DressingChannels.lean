@@ -12,7 +12,7 @@ inside a unitary needs at least three extra channels. Here the bound is attained
 * In this dilation row `i` loses `p²` into extra channel `i` alone: each generation row leaks into
   its own channel.
 
-Economy (no spare channel, `PMSubstrate.FinalPremises.description_minimal`) takes the minimal
+Economy (no spare channel, `PMSubstrate.DefectDescription.description_minimal`) takes the minimal
 dilation, so the dressing needs exactly three outlets. The substrate already has exactly three
 outlets of that kind: the `D − 1` spatial axes on which readout transfers land
 (`PMConstants.VevEvent`, `VevLedger.noiseDenominator_eq_orthogonal`), the same channels as the

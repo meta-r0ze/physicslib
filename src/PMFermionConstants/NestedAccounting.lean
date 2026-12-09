@@ -9,7 +9,7 @@ noncomputable section
 namespace PMFermionConstants.RegulationForcing
 open PMElementaryParticles
 open Finset PersistenceMechanics PMSubstrate
-open PMSubstrate.PersistencePremises.CausalCones
+open PMSubstrate.PersistenceCounts.CausalCones
 
 section Cones
 set_option backward.isDefEq.respectTransparency false

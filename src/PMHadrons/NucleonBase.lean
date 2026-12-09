@@ -1,5 +1,5 @@
 import PMHadrons.MesonMasses
-import PMSubstrate.PersistencePremises
+import PMSubstrate.PersistenceCounts
 import PMFermionConstants.LightPair
 import Mathlib.Tactic
 
@@ -13,7 +13,7 @@ The two composite bases are both **pillar counts**, not fitted numbers:
   carrier, the Protocol interaction-direction count `σ` (`StrangeCarrier`);
 * nucleons: the base `Δ²` is **Margin's causal cone of one cycle** — the events reachable from an
   origin in one clock period at speed one, `{(t, x) : t < Δ, |x| ≤ t}`, which number exactly `Δ²`
-  (`PMSubstrate.PersistencePremises.causal_cone_card`). Each held event has unit price.
+  (`PMSubstrate.PersistenceCounts.causal_cone_card`). Each held event has unit price.
 
 `causal_cone_card` is the substrate theorem; here it is connected to the nucleon ledger
 `CompositeMasses.base = Δ² − πD − 1/D`, so the leading `Δ²` is the cone, not an independent
@@ -44,7 +44,7 @@ def causalCone : ℕ :=
 
 /-- **The causal cone of one cycle has `Δ²` events** — Margin's count. -/
 theorem causalCone_eq_sq : causalCone = Delta ^ 2 :=
-  PMSubstrate.PersistencePremises.causal_cone_card Delta
+  PMSubstrate.PersistenceCounts.causal_cone_card Delta
 
 /-- **The base residual's `πD` is the light pair's covering `2πχ`.** -/
 theorem base_residual_pair_covering :
@@ -74,7 +74,7 @@ theorem base_eq_causalCone :
     PMHadrons.CompositeMasses.base =
       (causalCone : ℝ) - Real.pi * (D : ℝ) - 1 / (D : ℝ) := by
   unfold causalCone PMHadrons.CompositeMasses.base
-  rw [PMSubstrate.PersistencePremises.causal_cone_card Delta, Nat.cast_pow]
+  rw [PMSubstrate.PersistenceCounts.causal_cone_card Delta, Nat.cast_pow]
 
 /-- **The proton mass is the causal-cone base minus the pillar costs.** -/
 theorem proton_eq_causalCone :

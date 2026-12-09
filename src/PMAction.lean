@@ -262,7 +262,7 @@ import PMAction.RunningResponse
 
 import PMAction.GaugeFluctuation
 
-import PMAction.FluctuationPremises
+import PMAction.FluctuationIdentities
 
 import PMAction.FluctuationClosure
 

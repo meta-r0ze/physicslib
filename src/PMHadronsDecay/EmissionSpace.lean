@@ -1,5 +1,5 @@
 import PMHadronsDecay.EmissionScale
-import PMSubstrate.PersistencePremises
+import PMSubstrate.PersistenceCounts
 import Mathlib.Tactic
 
 /-! **Construction (step 1 of the emission space).**
@@ -10,7 +10,7 @@ import Mathlib.Tactic
 `Ω_π` is a defined set and `1890` is its size:
 
 * `cone` — the one-cycle causal cone `{(t, x) : t < Δ, |x| ≤ t}` (Margin's `Δ²`,
-  `PersistencePremises.causal_cone_card`): the events from which a carrier can leave within one
+  `PersistenceCounts.causal_cone_card`): the events from which a carrier can leave within one
   cycle.
 * `survivingPhases` — the boundary phases of the `Δ`-cycle that survive the boundary gap `χ`
   (the Governor's `Δ − χ`, as in `PMAtoms.AlphaPersistence.survivingPhases` and
@@ -54,7 +54,7 @@ def cone : Finset (Σ _t : ℕ, ℤ) :=
 theorem cone_card : cone.card = Delta ^ 2 := by
   unfold cone
   rw [card_sigma]
-  exact PMSubstrate.PersistencePremises.causal_cone_card Delta
+  exact PMSubstrate.PersistenceCounts.causal_cone_card Delta
 
 /-- Boundary phases of the `Δ`-cycle that survive the boundary gap `χ`. -/
 def survivingPhases : Finset (Fin Delta) :=

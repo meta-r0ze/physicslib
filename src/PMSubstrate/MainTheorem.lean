@@ -1,7 +1,7 @@
 import PMSubstrate.NetIndex
 import PMSubstrate.DerivedParameters
-import PMSubstrate.FinalPremises
-import PMSubstrate.PersistencePremises
+import PMSubstrate.DefectDescription
+import PMSubstrate.PersistenceCounts
 import PMSubstrate.Distinctions
 import PMSubstrate.Descartes
 import PMSubstrate.TollFilters

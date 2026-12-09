@@ -1,6 +1,6 @@
 import PMConstants.RunningResponseLink
 import PMConstants.StableReadout
-import PMAction.FluctuationPremises
+import PMAction.FluctuationIdentities
 
 /-!
 # Paper III's running tests on derived coefficients
@@ -9,7 +9,7 @@ Paper II now derives every term of the one-loop coefficient:
 
 - spin `1/2` and spin `0` (`PMAction.RunningResponse`);
 - spin `1` (`PMAction.GaugeFluctuation`);
-- the gauge-invariance, charge-action and Landau-spectrum inputs (`PMAction.FluctuationPremises`).
+- the gauge-invariance, charge-action and Landau-spectrum inputs (`PMAction.FluctuationIdentities`).
 
 This module restates Paper III's running results on those terms.
 

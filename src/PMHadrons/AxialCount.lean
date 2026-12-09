@@ -13,7 +13,7 @@ Inputs, each already in the tree:
 
 * **three carriers** — a colour-neutral baryon holds one carrier of each of the `σ − χ = 3`
   colours (`PMHadrons.Occupancy`: colour neutrality);
-* **one bit of spin per carrier** — `PMSubstrate.PersistencePremises.leg_state_binary`;
+* **one bit of spin per carrier** — `PMSubstrate.PersistenceCounts.leg_state_binary`;
 * **the `u/d` doublet with unit raising/lowering entries** — `PMAction.ChargedCurrent`
   (`raising_entries`, the su(2) doublet algebra);
 * **the composite is symmetric in spin ⊗ label** — the colour part of a three-colour singlet is

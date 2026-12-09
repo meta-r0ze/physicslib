@@ -3,7 +3,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.NoncommRing
 
 noncomputable section
-namespace PMAction.FluctuationPremises
+namespace PMAction.FluctuationIdentities
 open Finset PMAction.GaugeFluctuation
 
 /-! ## 1. Gauge invariance of the Hessian and the gauge parameter -/
@@ -307,4 +307,4 @@ theorem weak_field_normalization :
   rw [abs_le] at this ⊢
   constructor <;> nlinarith [this.1, this.2, mul_le_mul_of_nonneg_left hx2 hC]
 
-end PMAction.FluctuationPremises
+end PMAction.FluctuationIdentities

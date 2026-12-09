@@ -13,7 +13,7 @@ while each coloured channel has its own internal routing.
 Rule (minimal persistent refresh). The work a sector's links must do per phase is the sum over the
 *distinct* resources its channels require. Refreshing the same resource once per user duplicates
 work (Economy); dropping a distinct required resource loses a distinction (Conservation,
-`FinalPremises.description_minimal`).
+`DefectDescription.description_minimal`).
 
 * `ledger_shared`: if every channel maps to one resource `r`, the ledger is `w r` however many
   channels use it. For SU(2) the resource is the clock row, `w = Δ = 43`: `GaugeStiffness`'s

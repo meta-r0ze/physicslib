@@ -7,7 +7,7 @@ import Mathlib.Tactic
 import PersistenceMechanics.StateIdentity
 
 /-!
-# Remaining premises as persistence statements
+# Persistence counts
 
 * **State identity** (`PersistenceMechanics.StateIdentity`). A transition preserves the defect when
   its internal configuration returns to the reference up to what the defect does not hold; for a
@@ -26,7 +26,7 @@ import PersistenceMechanics.StateIdentity
   schedule. A leg carries what can be observed locally about its channel: one bit.
 -/
 
-namespace PMSubstrate.PersistencePremises
+namespace PMSubstrate.PersistenceCounts
 open Finset
 
 /-! ## State identity -/
@@ -327,4 +327,4 @@ theorem leg_state_binary :
       (∃ i : Fin 32, Sectors.obs (fun i : Fin 32 => if (i : ℕ) < 11 then 1 else 0) i = false) := by
   refine ⟨rfl, ⟨0, by decide⟩, ⟨31, by decide⟩⟩
 
-end PMSubstrate.PersistencePremises
+end PMSubstrate.PersistenceCounts

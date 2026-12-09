@@ -48,9 +48,9 @@ import PMSubstrate.ProtocolToll
 import PMSubstrate.TollFilters
 import PMSubstrate.ClosureSymmetry
 import PMSubstrate.PersistenceEvents
-import PMSubstrate.PersistencePremises
+import PMSubstrate.PersistenceCounts
 import PMSubstrate.PersistenceMaximin
-import PMSubstrate.FinalPremises
+import PMSubstrate.DefectDescription
 import PMSubstrate.NetCost
 import PMSubstrate.NetIndex
 -- Main theorem

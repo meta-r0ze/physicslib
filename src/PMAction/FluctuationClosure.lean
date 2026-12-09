@@ -1,4 +1,4 @@
-import PMAction.FluctuationPremises
+import PMAction.FluctuationIdentities
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
@@ -125,7 +125,7 @@ kernel `1/(4πt)` is `ρ₁ b / (2 sinh bt) · 4πt = 2πρ₁ · x/sinh x`. Mat
 theorem density_coefficient (ρ₁ : ℝ)
     (hmatch : Filter.Tendsto (fun x : ℝ => 2 * Real.pi * ρ₁ * (x / Real.sinh x))
       (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)) : ρ₁ = 1 / (2 * Real.pi) := by
-  obtain ⟨C, hC, h⟩ := FluctuationPremises.weak_field_normalization
+  obtain ⟨C, hC, h⟩ := FluctuationIdentities.weak_field_normalization
   have hlim : Filter.Tendsto (fun x : ℝ => x / Real.sinh x) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1) := by
     rw [Metric.tendsto_nhdsWithin_nhds]
     intro ε hε

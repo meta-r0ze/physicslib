@@ -2,7 +2,7 @@ import PMSubstrate.E8Invariants
 import PMSubstrate.DerivedParameters
 
 /-!
-# The last premises
+# The defect's description
 
 * **Description length 31** (`description_length`). A persisting defect's description over one
   transition is a record of independent fields: its channel content (`ν`), its configuration
@@ -19,7 +19,7 @@ import PMSubstrate.DerivedParameters
   the leg's effective alphabet is one bit.
 -/
 
-namespace PMSubstrate.FinalPremises
+namespace PMSubstrate.DefectDescription
 open Matrix
 
 /-- The fields of a defect's description: channel content, configuration, boundary closures,
@@ -83,4 +83,4 @@ theorem defect_description_minimal (K : Set (Description baseline)) :
     Function.Injective (fun (x : Description baseline → Bool) (i : K) => x i) ↔ ∀ i, i ∈ K :=
   description_minimal (F := fun _ => Bool) K
 
-end PMSubstrate.FinalPremises
+end PMSubstrate.DefectDescription

@@ -13,7 +13,7 @@ noncomputable section
 namespace PMFermionConstants.Localization
 open PMElementaryParticles
 open Finset PersistenceMechanics PMSubstrate PMSubstrate.E8Values
-open PMSubstrate.ImpedanceTerms PersistencePremises.CausalCones SectorCurrency
+open PMSubstrate.ImpedanceTerms PersistenceCounts.CausalCones SectorCurrency
 
 /-- [Named generation-to-cone FLOOR] Requires the open occupied-sector and
 family ordering map. A reference/key bijection alone does not supply it. -/

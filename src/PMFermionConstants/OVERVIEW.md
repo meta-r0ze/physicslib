@@ -178,7 +178,7 @@ OVERVIEW or another library.
 
 | Approach | Why retired | Reference |
 | --- | --- | --- |
-| Toll non-aliasing as the source of tau's -sigma Delta | PM-1's sign rule: Toll spends, only Governor and Protocol lower a count; under Toll's uniform measure the exclusion is sigma Delta / D, not sigma Delta | `PersistencePremises.restriction_lowers`; now `Localization.carried_suppression` (Governor) |
+| Toll non-aliasing as the source of tau's -sigma Delta | PM-1's sign rule: Toll spends, only Governor and Protocol lower a count; under Toll's uniform measure the exclusion is sigma Delta / D, not sigma Delta | `PersistenceCounts.restriction_lowers`; now `Localization.carried_suppression` (Governor) |
 | Worldline double-count, per-tick exclusion, Margin-distinction and parent-funding readings of tau's line term | Inconsistent unit, wrong multiplicity, gives chi Delta^2, or no PM rule | FC TODO history in git |
 | Two-wall Protocol 2 pi | One eigenmode spans both chiralities; a 2 pi rotation gives one sign | Tier Ladder v2 review |
 | Tier-1 leg count sigma; one-flip Protocol pi | Wrong subsystem (A rule applied to C) | `BoundaryInterface` |

@@ -24,7 +24,7 @@ derives the exchange symmetry `swap * H * swap = H` (the hypothesis of `exchange
 two persistence premises — the update cost is exchange-invariant (the two D₄ sectors are
 indistinguishable) and persistence selects a unique least-cost update
 (`unique_minimizer_fixed`: a unique least-cost element of a symmetric cost is fixed by the
-symmetry). `FinalPremises.description_minimal` supplies the underlying "a label no observable
+symmetry). `DefectDescription.description_minimal` supplies the underlying "a label no observable
 requires is a spare coordinate" reading. So the Hermitian link mass follows from the derived
 matrix content plus those two premises, not from an unformalised symmetry assertion.
 -/

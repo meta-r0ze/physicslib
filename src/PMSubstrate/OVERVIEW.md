@@ -67,8 +67,8 @@ coordinating other transitions, subtract (`EventCount.removal_subtracts`, `NetIn
 | Map | 2 | full 2π turns of the boundary to close (Gauss–Bonnet) | `Descartes.descartes`, `Derived.boundary_sphere` |
 | Protocol | −1/167 | the one successor among the residual addresses | `PersistenceEvents.protocol_persistence`, `TollFilters.residual_card` |
 | Governor | −2/43 | the boundary's turns spread uniformly over the cycle | `ImpedanceTerms.governor_uniform` |
-| Toll | 334/(32³·5·172) | a transition that preserves identity, orientation and non-aliasing | `PersistenceEvents.toll_persistence`, `PersistencePremises.toll_identity`, `Arity.three_legs_interact`, `Orientation.two_orientations` |
-| Margin | 1/(31·6·43²) | one configuration among description × local tree × causal cone | `FinalPremises.description_minimal`, `ImpedanceTerms.tree_vertices`, `PersistencePremises.causal_cone_card` |
+| Toll | 334/(32³·5·172) | a transition that preserves identity, orientation and non-aliasing | `PersistenceEvents.toll_persistence`, `PersistenceCounts.toll_identity`, `Arity.three_legs_interact`, `Orientation.two_orientations` |
+| Margin | 1/(31·6·43²) | one configuration among description × local tree × causal cone | `DefectDescription.description_minimal`, `ImpedanceTerms.tree_vertices`, `PersistenceCounts.causal_cone_card` |
 
 Uniform measures come from Closure (`ClosureSymmetry.invariant_measure_uniform`).
 
@@ -125,7 +125,7 @@ The share is signed and is given as a percent. A zero entry is exact.
 | `PMSubstrate/Lattices`, `RankEight`, `ThetaE8`, `E8Unique`, `Translation*`, `Postulates`, `ClaimBoundary` | lattice classification: theta series, rank divisible by 8, uniqueness of E8 |
 | `PMSubstrate/Clock`, `ClockPlane`, `DiscriminantGroup`, `Scheduling`, `Selection`, `ClassNumber`, `ScheduleReconstruction`, `ScheduleReconstructionField` | clock, schedule window (the no-adjacent-idle hypothesis of the older route is discharged from gap-only reconstruction in `ScheduleReconstruction`), class number one |
 | `PMSubstrate/SelfReadable`, `Parity`, `OrthogonalExchange`, `Sectors`, `Channels`, `ChannelSymmetry` | unimodularity, evenness, sectors, channels; the uniform channel measure from E8 symmetry |
-| `PMSubstrate/DerivedParameters`, `E8Invariants`, `CapacityBarbier`, `CapacityEnvelope`, `CauchyPolygon`, `CircleLength`, `Distinctions`, `Descartes`, `TollFilters`, `ClosureSymmetry`, `PersistenceEvents`, `PersistenceMaximin`, `PersistencePremises`, `FinalPremises`, `NetCost`, `NetIndex`, `Impedance*`, `ProtocolToll` | parameters and the six terms |
+| `PMSubstrate/DerivedParameters`, `E8Invariants`, `CapacityBarbier`, `CapacityEnvelope`, `CauchyPolygon`, `CircleLength`, `Distinctions`, `Descartes`, `TollFilters`, `ClosureSymmetry`, `PersistenceEvents`, `PersistenceMaximin`, `PersistenceCounts`, `DefectDescription`, `NetCost`, `NetIndex`, `Impedance*`, `ProtocolToll` | parameters and the six terms |
 | `PMSubstrate/E8Values.lean` | canonical E8 record names `D, Δ, ν, σ, χ, R_M, N`, the derived loads, and `overhead`; exported by the `PMSubstrate` root |
 | `PersistenceMechanics/Pillars`, `Comparison`, `PhysicalBridge` | PM failure modes, Postulate R, and conditional physical bridge lemmas |
 | `PMSubstrate/SIUnits` | the single source for unit conversions (CODATA 2022 `m_e`, exact `ħc` and `c`); `m_e` is the mass unit by proof (`scale_no_unique_min`), not a prediction |
@@ -187,7 +187,7 @@ savings do not impose a sign on every use of those pillar names in a particle.
 
 ## One-period causal cones
 
-`PersistencePremises.causal_cone_card` remains the canonical one-dimensional
+`PersistenceCounts.causal_cone_card` remains the canonical one-dimensional
 Delta-squared theorem. The adjacent `CausalCones` namespace defines integer
 k-tuples, L1 (diamond) and L-infinity (box) balls, and the event set t<n with
 radius(x)<=t. `mem_ball` and `mem_cone` identify the counted sets.

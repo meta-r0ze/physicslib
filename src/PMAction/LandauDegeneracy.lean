@@ -151,7 +151,7 @@ theorem rho_scaling (lam b : ℝ) : rho (lam * b) = lam * rho b := by
 
 lemma sinh_ratio :
     Filter.Tendsto (fun x : ℝ => x / Real.sinh x) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1) := by
-  obtain ⟨C, hC, h⟩ := FluctuationPremises.weak_field_normalization
+  obtain ⟨C, hC, h⟩ := FluctuationIdentities.weak_field_normalization
   rw [Metric.tendsto_nhdsWithin_nhds]
   intro ε hε
   refine ⟨min 1 (Real.sqrt (ε / (C + 1))), by positivity, fun {x} hx hdx => ?_⟩

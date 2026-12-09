@@ -17,7 +17,7 @@ particular it does not derive generation masses or mixing parameters.
 **Why this realization.** The tag needs one bit. The walls already supply it, with exactly the
 capacity needed (`encode`, `wall_native_card`); the companion-carrier history
 (`GenerationHistory`) spends a second carrier per mode. Economy (no spare coordinate,
-`PMSubstrate.FinalPremises.description_minimal`) takes the existing wall label.
+`PMSubstrate.DefectDescription.description_minimal`) takes the existing wall label.
 `no_further_modes`: the 48 wall labels are then used exactly by the three generations, so an
 equal-class packet has no room as a further state; no vector-faithful readout contract is needed
 to exclude it.

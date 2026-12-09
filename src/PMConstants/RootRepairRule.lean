@@ -40,7 +40,7 @@ structure, without the mixing constraint:
 
 * `electron_one_event`: the electron is a singlet of colour and weak, so any root event acts on it
   only through its phase; its repair is exactly one event (`PMAction.FactorRepair.singlet_least`).
-  This is the "electron's maintenance is one repair" of `VevPremises`.
+  This is the "electron's maintenance is one repair" of `VevHandoff`.
 
 * `repairs_cover`: Persistence requires a carrier's repair to cover every displacement its factors
   can produce; the least budget that does is `repairs t` (`PMAction.FactorRepair.covering_least`).

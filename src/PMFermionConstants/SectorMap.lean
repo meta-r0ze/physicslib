@@ -55,7 +55,7 @@ theorem shared_once {α : Type*} [DecidableEq α] (N : ℕ) (hN : 0<N)
  simp only [mem_biUnion,mem_univ,true_and,mem_singleton]
  exact ⟨fun ⟨_,h⟩ => h,fun h => ⟨⟨0,hN⟩,h⟩⟩
 
-open PMSubstrate.PersistencePremises.CausalCones
+open PMSubstrate.PersistenceCounts.CausalCones
 
 /-- Geometry supplies an origin position at every dimension, not a reference
 VALUE or an origin/frame/boundary maintenance set. -/

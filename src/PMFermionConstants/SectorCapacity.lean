@@ -3,7 +3,7 @@ import PersistenceMechanics.Hierarchy
 import PersistenceMechanics.LedgerSigns
 import PMKAutomaton.LineCount
 import PMKAutomaton.SectorPillarsCPG
-import PMSubstrate.PersistencePremises
+import PMSubstrate.PersistenceCounts
 import PMElementaryParticles.TierLedger
 import PMConstants.ElectroweakE8
 /-!
@@ -17,7 +17,7 @@ noncomputable section
 namespace PMFermionConstants.SectorCapacity
 open PMElementaryParticles
 open Finset PersistenceMechanics PMSubstrate PMSubstrate.E8Values
-open PMSubstrate.PersistencePremises.CausalCones
+open PMSubstrate.PersistenceCounts.CausalCones
 open PMElementaryParticles.ProtocolDynamics
 
 /-- Reuse the canonical principal-phase intake; no second capacity value. -/

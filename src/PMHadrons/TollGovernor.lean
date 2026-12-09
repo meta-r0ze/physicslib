@@ -1,7 +1,7 @@
 import PMSubstrate.PersistenceEvents
 import PMSubstrate.PhysicalBridge
 import PMSubstrate.ImpedanceTerms
-import PMSubstrate.PersistencePremises
+import PMSubstrate.PersistenceCounts
 import PMHadrons.Occupancy
 import Mathlib.Tactic
 
@@ -86,10 +86,10 @@ theorem governorPerSlot (f : ZMod 43 → ℝ) (h : ∀ i, f (i + 1) = f i)
 theorem governorCycleTotal : (43 : ℝ) * (2 / 43) = 2 := by norm_num
 
 /-- Governor restricts: it never increases the transition count
-(`PMSubstrate.PersistencePremises.restriction_lowers`). -/
+(`PMSubstrate.PersistenceCounts.restriction_lowers`). -/
 theorem governor_restricts {T : Type*} (B : Finset T) (keep : T → Prop) [DecidablePred keep] :
     (B.filter keep).card ≤ B.card :=
-  PMSubstrate.PersistencePremises.restriction_lowers B keep
+  PMSubstrate.PersistenceCounts.restriction_lowers B keep
 
 /-! ## Both pillars are already in the cell cost -/
 

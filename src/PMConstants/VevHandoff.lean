@@ -12,7 +12,7 @@ footprint over the full solid angle in units of the electron's one repair
 -/
 
 noncomputable section
-namespace PMConstants.VevPremises
+namespace PMConstants.VevHandoff
 open PMConstants ElectroweakE8 CertifiedConstants ElectroweakBounds VevAccounting
 
 theorem handoff_is_footprint_repair {toll : ℝ} {m : ℕ} (hα : 0 < α)
@@ -21,4 +21,4 @@ theorem handoff_is_footprint_repair {toll : ℝ} {m : ℕ} (hα : 0 < α)
   have hf : (0 : ℝ) < footprint := by norm_num [footprint, overhead]
   rw [hcal]; field_simp
 
-end PMConstants.VevPremises
+end PMConstants.VevHandoff

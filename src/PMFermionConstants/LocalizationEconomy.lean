@@ -9,7 +9,7 @@ noncomputable section
 namespace PMFermionConstants.Localization
 open PMElementaryParticles
 open Finset PMSubstrate PMSubstrate.E8Values
-open PersistencePremises.CausalCones PMSubstrate.ImpedanceTerms SectorCurrency SupportDimension
+open PersistenceCounts.CausalCones PMSubstrate.ImpedanceTerms SectorCurrency SupportDimension
 
 theorem regions_nested {C : Type*} {shape : Shape} {boundary : Option ClosedSurface}
  {support : C → Tier} {reg : C → Tier → Finset Event}

@@ -1,5 +1,5 @@
 import PMConstants.General.ReferenceCapacity
-import PMSubstrate.FinalPremises
+import PMSubstrate.DefectDescription
 import PMSubstrate.Distinctions
 import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Tactic
@@ -43,7 +43,7 @@ theorem nonnull_reversible_job :
 theorem channel_field_required (j : Fin 16) :
     ¬ Injective (fun (x : Fin 16 → Bool) (i : {i : Fin 16 // i ≠ j}) => x i) := by
   intro h
-  have := (PMSubstrate.FinalPremises.description_minimal (F := fun _ : Fin 16 => Bool)
+  have := (PMSubstrate.DefectDescription.description_minimal (F := fun _ : Fin 16 => Bool)
     {i | i ≠ j}).mp h j
   exact this rfl
 

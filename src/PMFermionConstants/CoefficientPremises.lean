@@ -147,7 +147,7 @@ def premisesOf : Kind → List Premise
     ⟨"DegreeOneBoundaryCovering (one closure per refresh)", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Map: chi full turns to close, one transition per closure (descartes, sphere_two_turns); CorrectionsII.DegreeOneBoundaryCovering"⟩,
     ⟨"DynamicalPricing", definition,
-      "PM-1-Arch/paper/6_system2_impedance.tex signs: Protocol merges equivalent attempts and creates none, so its saving is the merged structural part of the uncoordinated baseline (PMSubstrate.PersistencePremises.merging_lowers; LedgerSigns)"⟩,
+      "PM-1-Arch/paper/6_system2_impedance.tex signs: Protocol merges equivalent attempts and creates none, so its saving is the merged structural part of the uncoordinated baseline (PMSubstrate.PersistenceCounts.merging_lowers; LedgerSigns)"⟩,
     ⟨"covering phase saved only along a closing branch (mu yes, tau none)", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Toll: a branch that does not return the configuration within its phase is not a valid transition (PersistenceMechanics.BranchPricing); MassHop.loop_within_refresh, long_round_trips"⟩,
     ⟨"BoundaryHolonomyOwnsPath (P1 subsumed)", definition,
@@ -174,7 +174,7 @@ def premisesOf : Kind → List Premise
     ⟨"vacuum Margin price", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Margin is stated for a localized defect; a record is one (SectorMargin.VacuumMarginPriceIdentification)"⟩]
  | .governor =>
-   [⟨"restriction keeps a subset", upstream, "PMSubstrate.PersistencePremises.restriction_lowers"⟩,
+   [⟨"restriction keeps a subset", upstream, "PMSubstrate.PersistenceCounts.restriction_lowers"⟩,
     ⟨"removed transition lowers the count by its price", definition, "PM-1-Arch/paper/6_system2_impedance.tex, signs"⟩,
     ⟨"MinimalRegulation (provision is the required set)", definition,
       "Economy: positive extra cost lowers survival (PMAction.PersistenceSelection.survival_strictAnti); PM-1 Selection Principle"⟩]
@@ -191,14 +191,14 @@ def premisesOf : Kind → List Premise
       "PM-1-Arch/paper/6_system2_impedance.tex Toll: a transition preserves the defect when it returns the configuration up to what the defect cannot see (PersistenceMechanics.StateIdentity)"⟩,
     ⟨"hop roots read interaction directions; boundary wires are the time orientations", upstream,
       "MassHop.direction, charm_link_directions, charm_closing_is_time, third_links_read_no_direction; RowTemplate.boundary_wires_are_time"⟩,
-    ⟨"tau's boundary-orientation reversal is invisible", upstream, "PMSubstrate.PersistencePremises.toll_identity"⟩,
+    ⟨"tau's boundary-orientation reversal is invisible", upstream, "PMSubstrate.PersistenceCounts.toll_identity"⟩,
     ⟨"a colour record's carried hold contains its cone (Rule 1)", upstream, "RowTemplate.colour_cone_inside_carried"⟩]
  | .carriedSuppression =>
    [⟨"with an owned boundary, each configuration line lies in each boundary area", upstream,
       "Localization.carried_suppression (under LocalizationByBoundary, counted at sigma)"⟩,
     ⟨"self-aliasing onto the record's own configuration coordinate is suppressed by the carried subsystem's Governor", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Governor restricts transitions that threaten viability; Toll filter Causality: no self-aliasing"⟩,
-    ⟨"restriction only lowers a count", upstream, "PMSubstrate.PersistencePremises.restriction_lowers"⟩]
+    ⟨"restriction only lowers a count", upstream, "PMSubstrate.PersistenceCounts.restriction_lowers"⟩]
  | .returnCoordination =>
    [⟨"each packet's hops form a D-direction frame", upstream, "MassHop.hop_frame"⟩,
     ⟨"same-tick returns are one event; a return at the refresh is the refresh event", definition,

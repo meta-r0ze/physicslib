@@ -81,7 +81,7 @@ import PMConstants.LinkFromEvents
 import PMConstants.ScalarSector
 import PMConstants.LinkGapLaw
 import PMConstants.VevAccounting
-import PMConstants.VevPremises
+import PMConstants.VevHandoff
 import PMConstants.DepthEvents
 import PMConstants.CarrierRepresentation
 import PMConstants.BaryonNumber

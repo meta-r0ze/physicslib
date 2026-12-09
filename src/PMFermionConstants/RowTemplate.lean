@@ -116,7 +116,7 @@ carried area in every interaction direction (`MassHop.colour_carried_term`). Its
 interaction directions (any placement `f`; `sigma = 1 + D`), so the colour cone's
 coordinate-event pairs are already among the carried pairs and are not paid twice. The union is
 `sigma * Delta^2`: b's leading term. -/
-theorem colour_cone_inside_carried (shape : PMSubstrate.PersistencePremises.CausalCones.Shape)
+theorem colour_cone_inside_carried (shape : PMSubstrate.PersistenceCounts.CausalCones.Shape)
     (f : Fin D → Fin 5) :
     (((Finset.univ : Finset (Fin 5)) ×ˢ Localization.areaCone shape Delta) ∪
         ((Finset.univ.image f) ×ˢ Localization.areaCone shape Delta)).card = sigma * Delta ^ 2 := by

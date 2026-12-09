@@ -283,7 +283,7 @@ Generated from `PMConstants.lean`'s imports (in import order) and each module's 
 | `ScalarSector` | The scalar sector against data without the predicted VEV |
 | `LinkGapLaw` | Link laws for the wall gap in cutoff units, with their Higgs coupling modifiers. |
 | `VevAccounting` | Which subtraction the VEV formula can persist with |
-| `VevPremises` | The VEV's two structural premises, made sharp |
+| `VevHandoff` | The handoff under the event calibration: `α⁻¹ = 4π · N_sys · (toll·m)` |
 | `DepthEvents` | The gravitational attenuation from the event law: why `α`, and why `α^{43/2}` |
 | `CarrierRepresentation` | The channel representation from Paper I's carriers |
 | `Generations` | Three unordered distinct-class pair types under the vector-faithful packet contract |
