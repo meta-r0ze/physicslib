@@ -1,5 +1,7 @@
 import PMKAutomaton.FixedWalk
 import PMAction.NativeExternal
+import PMAction.SpatialContinuum
+import PMAction.LeadingLog
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
@@ -223,5 +225,190 @@ theorem fixed_no_doubler (k : Fin 3 → ℝ) (hk : ∀ j, |k j| ≤ Real.pi) :
     have hv0 : 0 ≤ ∑ j, vector FixedWalk.fixedRates k j ^ 2 :=
       Finset.sum_nonneg fun j _ => sq_nonneg _
     linarith
+
+/-! ## The light branch's energy is the continuum's
+
+At lattice momentum `x = a p` and Wilson detuning `δ₀ = W − m0 ≥ 0`, the light branch has
+`E² = |vector|² + lightGap(scalar − m0)²` (`WilsonRoots.energy_branches`). Its mass is
+`lightGap δ₀ / a`. `fermion_energy_sq`: `E²/a²` is `|p|² + (lightGap δ₀/a)²` up to
+`(13/12) a² |p|⁴ + |p|² (2δ₀ + a²|p|²)((δ₀ + a²|p|²)² + δ₀²)`. With the mass held fixed,
+`lightGap δ₀ = a μ`, so `δ₀ ≈ √(a μ)` and the bound vanishes as `a → 0`, uniformly for bounded `p`. -/
+
+/-- One kinetic component against `x²`. -/
+lemma term_bound {s x F X : ℝ} (hs : |s ^ 2 - x ^ 2| ≤ 3 / 4 * x ^ 4) (hx : x ^ 2 ≤ 1)
+    (hF0 : 0 ≤ F) (hF1 : F ≤ 1) (hFX : 1 - F ≤ X / 6) :
+    |(s * F) ^ 2 - x ^ 2| ≤ 3 / 4 * x ^ 4 + x ^ 2 * X / 3 := by
+  rw [abs_le] at hs ⊢
+  have hx0 : 0 ≤ x ^ 2 := sq_nonneg x
+  have hF2 : F ^ 2 ≤ 1 := by nlinarith
+  have hF2l : 1 - X / 3 ≤ F ^ 2 := by nlinarith
+  have hs0 : 0 ≤ s ^ 2 := sq_nonneg s
+  have hq : 0 ≤ x ^ 2 - 3 / 4 * x ^ 4 := by nlinarith
+  rw [mul_pow]
+  constructor
+  · nlinarith [mul_le_mul_of_nonneg_left hF2l hq, mul_le_mul_of_nonneg_right
+      (show x ^ 2 - 3 / 4 * x ^ 4 ≤ s ^ 2 by linarith [hs.1]) (sq_nonneg F)]
+  · nlinarith [mul_le_mul_of_nonneg_left hF2 hs0]
+
+/-- `lightGap` moves by at most the change of `δ²`. -/
+lemma gap_lip (u w : ℝ) :
+    |DetuningGap.lightGap u - DetuningGap.lightGap w| ≤ |u ^ 2 - w ^ 2| := by
+  unfold DetuningGap.lightGap
+  set A := u ^ 2 + 1 / 4
+  set B := w ^ 2 + 1 / 4
+  have hA : 1 / 2 ≤ Real.sqrt A := Real.le_sqrt_of_sq_le (by simp only [A]; nlinarith [sq_nonneg u])
+  have hB : 1 / 2 ≤ Real.sqrt B := Real.le_sqrt_of_sq_le (by simp only [B]; nlinarith [sq_nonneg w])
+  have hsA := Real.sq_sqrt (show 0 ≤ A by positivity)
+  have hsB := Real.sq_sqrt (show 0 ≤ B by positivity)
+  have e : (Real.sqrt A - Real.sqrt B) * (Real.sqrt A + Real.sqrt B) = u ^ 2 - w ^ 2 := by
+    nlinarith
+  have hpos : 1 ≤ Real.sqrt A + Real.sqrt B := by linarith
+  rw [show Real.sqrt A - 1 / 2 - (Real.sqrt B - 1 / 2) = Real.sqrt A - Real.sqrt B by ring, ← e,
+    abs_mul, abs_of_pos (by linarith : (0 : ℝ) < Real.sqrt A + Real.sqrt B)]
+  nlinarith [abs_nonneg (Real.sqrt A - Real.sqrt B)]
+
+/-- **The light branch's energy is the continuum's.** -/
+theorem fermion_energy_sq {a m0 : ℝ} (ha : 0 < a) (p : Fin 3 → ℝ) (hp : ∀ j, |a * p j| ≤ 1)
+    (hδ0 : 0 ≤ W FixedWalk.fixedRates - m0) (E : ℝ)
+    (hE : E ^ 2 = ∑ j, vector FixedWalk.fixedRates (fun i => a * p i) j ^ 2 +
+      DetuningGap.lightGap (scalar FixedWalk.fixedRates (fun i => a * p i) - m0) ^ 2) :
+    |E ^ 2 / a ^ 2 - (SpatialContinuum.psq p +
+        (DetuningGap.lightGap (W FixedWalk.fixedRates - m0) / a) ^ 2)| ≤
+      13 / 12 * a ^ 2 * SpatialContinuum.psq p ^ 2 +
+        SpatialContinuum.psq p * (2 * (W FixedWalk.fixedRates - m0) + a ^ 2 * SpatialContinuum.psq p) *
+          (((W FixedWalk.fixedRates - m0) + a ^ 2 * SpatialContinuum.psq p) ^ 2 +
+            (W FixedWalk.fixedRates - m0) ^ 2) := by
+  set δ0 := W FixedWalk.fixedRates - m0 with hδ0def
+  set P := SpatialContinuum.psq p with hPdef
+  have ha2 : 0 < a ^ 2 := by positivity
+  have hP0 : 0 ≤ P := Finset.sum_nonneg fun j _ => sq_nonneg _
+  set x : Fin 3 → ℝ := fun i => a * p i with hxdef
+  have hX : ∑ j, x j ^ 2 = a ^ 2 * P := by
+    simp only [hxdef, hPdef, SpatialContinuum.psq, mul_pow, Finset.mul_sum]
+  have hx1 : ∀ j, x j ^ 2 ≤ 1 := fun j => by
+    have := hp j
+    rw [← sq_abs]
+    exact pow_le_one₀ (abs_nonneg _) this
+  have hgap : ∀ j, 0 ≤ 1 - Real.cos (x j) ∧ 1 - Real.cos (x j) ≤ x j ^ 2 / 2 := fun j =>
+    ⟨by linarith [Real.cos_le_one (x j)], by linarith [(LeadingLog.cos_gap (x j)).1]⟩
+  -- the kinetic part
+  have hK : |∑ j, vector FixedWalk.fixedRates x j ^ 2 - a ^ 2 * P| ≤ 13 / 12 * (a ^ 2 * P) ^ 2 := by
+    have hF : ∀ j, vector FixedWalk.fixedRates x j =
+        -(Real.sin (x j) * ((1 + ((∑ l, Real.cos (x l)) - Real.cos (x j))) / 3)) := fun j => by
+      rw [vector_fixed]; ring
+    have hterm : ∀ j, |vector FixedWalk.fixedRates x j ^ 2 - x j ^ 2| ≤
+        3 / 4 * x j ^ 4 + x j ^ 2 * (a ^ 2 * P) / 3 := by
+      intro j
+      rw [hF j, neg_sq]
+      have hsplit : (∑ l, Real.cos (x l)) - Real.cos (x j) =
+          (∑ l, (1 - (1 - Real.cos (x l)))) - (1 - (1 - Real.cos (x j))) := by simp
+      have hsum := Finset.sum_le_sum (s := Finset.univ) fun l _ => (hgap l).2
+      have hsum0 := Finset.sum_nonneg (s := Finset.univ) fun l _ => (hgap l).1
+      have hone := Finset.single_le_sum (f := fun l => 1 - Real.cos (x l)) (fun l _ => (hgap l).1)
+        (Finset.mem_univ j)
+      have hsx : ∑ l, x l ^ 2 / 2 = a ^ 2 * P / 2 := by rw [← Finset.sum_div, hX]
+      have hS : (∑ l, (1 - Real.cos (x l))) = 3 - ∑ l, Real.cos (x l) := by
+        rw [Finset.sum_sub_distrib]; simp
+      apply term_bound (SpatialContinuum.sin_sq_close (x j) (by
+        have := hp j; simpa [hxdef] using this)) (hx1 j)
+      · have : Real.cos (x j) ≤ ∑ l, Real.cos (x l) + 0 := by
+          have h3 : ∑ l, Real.cos (x l) = 3 - ∑ l, (1 - Real.cos (x l)) := by linarith
+          have := (hgap j).1
+          linarith
+        have hc := Real.neg_one_le_cos (x j)
+        have : 0 ≤ 3 - ∑ l, (1 - Real.cos (x l)) - Real.cos (x j) + 1 := by
+          linarith [(hgap j).2, hx1 j]
+        linarith
+      · linarith
+      · linarith
+    have hx4 : ∑ j, x j ^ 4 ≤ (∑ j, x j ^ 2) ^ 2 := by
+      simp only [Fin.sum_univ_three]
+      nlinarith [mul_nonneg (sq_nonneg (x 0)) (sq_nonneg (x 1)),
+        mul_nonneg (sq_nonneg (x 0)) (sq_nonneg (x 2)), mul_nonneg (sq_nonneg (x 1)) (sq_nonneg (x 2))]
+    have htot : |∑ j, (vector FixedWalk.fixedRates x j ^ 2 - x j ^ 2)| ≤
+        ∑ j, (3 / 4 * x j ^ 4 + x j ^ 2 * (a ^ 2 * P) / 3) :=
+      (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ => hterm j)
+    rw [Finset.sum_sub_distrib, hX] at htot
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_div, ← Finset.sum_mul, hX] at htot
+    rw [hX] at hx4
+    nlinarith [htot, hx4]
+  -- the gap part
+  have hscal := scalar_fixed x
+  have hW : W FixedWalk.fixedRates = 1 + Real.sqrt 2 := FixedWalk.fixedWilsonPoint_eq
+  have hs2 : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  have hs2' : Real.sqrt 2 ≤ 3 / 2 := by
+    rw [Real.sqrt_le_left (by norm_num)]; norm_num
+  set ε := W FixedWalk.fixedRates - scalar FixedWalk.fixedRates x with hεdef
+  have hε : 0 ≤ ε ∧ ε ≤ a ^ 2 * P := by
+    have g0 := hgap 0
+    have g1 := hgap 1
+    have g2 := hgap 2
+    have hX3 : x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 = a ^ 2 * P := by rw [← hX, Fin.sum_univ_three]
+    have pr : ∀ i l, 0 ≤ 1 - Real.cos (x i) * Real.cos (x l) ∧
+        1 - Real.cos (x i) * Real.cos (x l) ≤ (1 - Real.cos (x i)) + (1 - Real.cos (x l)) := by
+      intro i l
+      have hi := (hgap i).1
+      have hl := (hgap l).1
+      have ci := Real.neg_one_le_cos (x i)
+      have cl := Real.neg_one_le_cos (x l)
+      constructor
+      · nlinarith [mul_nonneg hi (by linarith : (0 : ℝ) ≤ 1 + Real.cos (x l)),
+          mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + Real.cos (x i)) hl]
+      · nlinarith [mul_nonneg hi hl]
+    have e : ε = 1 / 3 * ((1 - Real.cos (x 0)) + (1 - Real.cos (x 1)) + (1 - Real.cos (x 2))) +
+        Real.sqrt 2 / 3 * ((1 - Real.cos (x 0) * Real.cos (x 1)) +
+          (1 - Real.cos (x 0) * Real.cos (x 2)) + (1 - Real.cos (x 1) * Real.cos (x 2))) := by
+      rw [hεdef, hW, hscal, Fin.sum_univ_three]; ring
+    have hpairs := add_le_add (add_le_add (pr 0 1).2 (pr 0 2).2) (pr 1 2).2
+    have hpairs0 := add_nonneg (add_nonneg (pr 0 1).1 (pr 0 2).1) (pr 1 2).1
+    have hm := mul_le_mul_of_nonneg_left hpairs (by positivity : (0 : ℝ) ≤ Real.sqrt 2 / 3)
+    have hm0 := mul_nonneg (by positivity : (0 : ℝ) ≤ Real.sqrt 2 / 3) hpairs0
+    have hT : (1 - Real.cos (x 0)) + (1 - Real.cos (x 1)) + (1 - Real.cos (x 2)) ≤ a ^ 2 * P / 2 := by
+      linarith [g0.2, g1.2, g2.2]
+    have hT0 : 0 ≤ (1 - Real.cos (x 0)) + (1 - Real.cos (x 1)) + (1 - Real.cos (x 2)) := by
+      linarith [g0.1, g1.1, g2.1]
+    have hsT := mul_le_mul_of_nonneg_left hT hs2
+    rw [e]
+    constructor
+    · linarith
+    · nlinarith
+  have hδ : scalar FixedWalk.fixedRates x - m0 = δ0 - ε := by rw [hεdef, hδ0def]; ring
+  set g1 := DetuningGap.lightGap (δ0 - ε)
+  set g0 := DetuningGap.lightGap δ0
+  have hg1 := DetuningGap.gap_le (δ0 - ε)
+  have hg0 := DetuningGap.gap_le δ0
+  have hdiff : |g1 - g0| ≤ ε * (2 * δ0 + ε) := by
+    refine (gap_lip _ _).trans ?_
+    rw [show (δ0 - ε) ^ 2 - δ0 ^ 2 = ε * (ε - 2 * δ0) by ring, abs_mul, abs_of_nonneg hε.1]
+    exact mul_le_mul_of_nonneg_left (by rw [abs_le]; constructor <;> linarith [hε.1]) hε.1
+  have hsumg : g1 + g0 ≤ (δ0 + ε) ^ 2 + δ0 ^ 2 := by
+    have : (δ0 - ε) ^ 2 ≤ (δ0 + ε) ^ 2 := by nlinarith [hε.1]
+    linarith [hg1.2, hg0.2]
+  have hG : |g1 ^ 2 - g0 ^ 2| ≤ ε * (2 * δ0 + ε) * ((δ0 + ε) ^ 2 + δ0 ^ 2) := by
+    rw [show g1 ^ 2 - g0 ^ 2 = (g1 - g0) * (g1 + g0) by ring, abs_mul,
+      abs_of_nonneg (by linarith [hg1.1, hg0.1] : 0 ≤ g1 + g0)]
+    exact mul_le_mul hdiff hsumg (by linarith [hg1.1, hg0.1])
+      (mul_nonneg hε.1 (by linarith [hε.1]))
+  have hG' : ε * (2 * δ0 + ε) * ((δ0 + ε) ^ 2 + δ0 ^ 2) ≤
+      a ^ 2 * P * (2 * δ0 + a ^ 2 * P) * ((δ0 + a ^ 2 * P) ^ 2 + δ0 ^ 2) := by
+    have h1 : 2 * δ0 + ε ≤ 2 * δ0 + a ^ 2 * P := by linarith [hε.2]
+    have h2 : (δ0 + ε) ^ 2 + δ0 ^ 2 ≤ (δ0 + a ^ 2 * P) ^ 2 + δ0 ^ 2 := by
+      nlinarith [hε.1, hε.2]
+    have h3 := mul_le_mul hε.2 h1 (by linarith [hε.1]) (by positivity)
+    exact mul_le_mul h3 h2 (by positivity) (by positivity)
+  -- assemble
+  rw [hδ] at hE
+  have e : E ^ 2 / a ^ 2 - (P + (g0 / a) ^ 2) =
+      (∑ j, vector FixedWalk.fixedRates x j ^ 2 - a ^ 2 * P) / a ^ 2 + (g1 ^ 2 - g0 ^ 2) / a ^ 2 := by
+    rw [hE]; field_simp; ring
+  rw [e]
+  have b1 : |(∑ j, vector FixedWalk.fixedRates x j ^ 2 - a ^ 2 * P) / a ^ 2| ≤ 13 / 12 * a ^ 2 * P ^ 2 := by
+    rw [abs_div, abs_of_pos ha2, div_le_iff₀ ha2]
+    nlinarith [hK]
+  have b2 : |(g1 ^ 2 - g0 ^ 2) / a ^ 2| ≤
+      P * (2 * δ0 + a ^ 2 * P) * ((δ0 + a ^ 2 * P) ^ 2 + δ0 ^ 2) := by
+    rw [abs_div, abs_of_pos ha2, div_le_iff₀ ha2]
+    nlinarith [hG, hG']
+  exact (abs_add_le _ _).trans (by linarith)
 
 end PMKAutomaton.RootFermion
