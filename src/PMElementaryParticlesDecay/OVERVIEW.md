@@ -27,7 +27,7 @@ hadronic channel. `workList` is the open `model` premises.
 
 | Module | Result | Comparison |
 | --- | --- | --- |
-| `MuonDecay` | Muon width from registry factors only: E8 G_F, the canonical muon row, `192 pi^3` (`MuonRate.muon_rate`), the electron's phase factor (`MassiveWidth.phase`) | tree 2.18775-2.18776 us; with the radiative factor to two loops and the W propagator: 2.196980-2.196991 us against MuLan 2.1969811(22) us (scored) |
+| `MuonDecay` | Muon width from registry factors only: E8 G_F, the canonical muon row, `192 pi^3` (`MuonRate.muon_rate`), the electron's phase factor (`MassiveWidth.phase`) | tree 2.18775-2.18776 us; with the corrections added to the phase factor (massive-electron one loop `Δq⁽¹⁾ = −4233.75 ppm`, two loops `+36.59 ppm`, coupling `α_e(m_μ)`) and the W factor: 2.196972-2.196982 us (midpoint 2.196977 us) against MuLan 2.1969803(22) us and PDG 2.1969811(22) us (scored) |
 | `MuonTransition` | Muon decay as a `PMAction.Execution.CompositeTransition`: the muon composite (FC `RowRecord.muonComposite`, five coordinate lines) hands off to the electron and two neutrino light records at the physical tick (`muonTransition_holds`); an open channel leaves no Margin (`open_channel_no_margin`, `open_channel_not_persists`); the carry lands each product on one branch (`carry_lands_on_a_branch`), weighted by the squared transition operator (`handoffWeight`) | the carry from the charged-current operator and the channel cost are open |
 | `RadiativeFactor` | The muon rate over the neutrino-pair mass y: tree weight F0(y) = 2(1-y)^2(1+2y), int F0 = 1; the one-loop weight is F0 - (alpha/2 pi) F1 | `F1_integral`: int F1 = pi^2 - 25/4 for the closed-form candidate (Lean). Identification with the inclusive diagrams remains `model`; numerical samples are not a certified limit |
 | `TopWidth` | Two-body `t -> q W`: V-A trace with the massive polarization sum (`polarization_contraction`; at rest the three spatial polarizations, `polSum_rest`), rest-frame kinematics, `width = G m^3/(8 pi sqrt2) (1-x)^2 (1+2x)` (`width_two_body`); E8 top `vevRatio/(32 pi sqrt2) (1-g^2/2)^2 (1+g^2)` (`top_width_value`); massless daughter, mixing summed by unitarity | about 3000 electron masses (1.5 GeV); `top_width_bound` gives FC `TopReading.TopWidthBound` |
@@ -54,8 +54,10 @@ continuum quantity the formula uses, or bounds the difference.
 The fermion line is the aligned-root line (PMKAutomaton `WilsonRoots.hamiltonian` at
 `FixedWalk.fixedRates`). The continuum one-loop inclusive integral equals F1 (`F1_integral`:
 `π² − 25/4`); that value and the two-loop values are mathematics (`DecayPremises`).
-The muon lifetime enclosure contains the MuLan central value; e8p reports the enclosure midpoint at
-+2.00 sigma, so an inside-one-sigma claim does not follow.
+The muon lifetime enclosure contains both the MuLan and the PDG central values; its midpoint is about
+1.5 sigma below PDG and 1.2 sigma below MuLan (the earlier +2 sigma came from the massless-electron
+one-loop factor applied as a multiplier). The enclosure width is set by the E8 G_F and muon-row
+bounds.
 
 ## Exports
 

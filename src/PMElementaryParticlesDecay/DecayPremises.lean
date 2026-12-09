@@ -103,7 +103,14 @@ def premisesOf : Factor → List Premise
     ⟨"fermion energies in the real-emission readings are the aligned-root line's light branch", upstream,
       "PMKAutomaton RootFermion.charged_energy_uniform, etaBound_tendsto: with the detuning detuneFor a mu (lightGap_detuneFor) the light branch's energy is within etaBound -> 0 of sqrt(|p|^2 + mu^2) on bounded momenta; these are RealEmission.substrate_rate_tendsto's readings for the charged lines (D4Dispersion's for the photon)"⟩,
     ⟨"two-loop values: electron loops H2e = 3.22034, photonic 3.55877, muon loop -0.03649 (alpha_r = alpha_MSbar(m_mu))", mathematics,
-      "values of defined continuum two-loop integrals: van Ritbergen-Stuart hep-ph/9812323 eq. 9; electron loop rebuilt from the one-loop massive-photon integrand and the spectral density, 3.22016 as m_e -> 0 (tools/radiative_h2_electron_loop.py); RadiativeDispersion defines the dispersive integral; in MuonDecay.twoLoop = 6.743; Lean proof optional"⟩]
+      "values of defined continuum two-loop integrals: van Ritbergen-Stuart hep-ph/9812323 eq. 9; electron loop rebuilt from the one-loop massive-photon integrand and the spectral density, 3.22016 as m_e -> 0 (tools/radiative_h2_electron_loop.py); RadiativeDispersion defines the dispersive integral; in MuonDecay.twoLoop = 6.743; Lean proof optional"⟩,
+    ⟨"the radiative corrections add to the phase factor: width = Gamma_0 (f(r) + Dq1 + Dq2)", upstream,
+      "the substrate rate is the continuum's inclusive integral (bridge); the integral of tree plus corrections is additive (MuonDecay.radiativeFactor = 1 + (Dq1 + Dq2)/f)"⟩,
+    ⟨"electron-mass shift of the one-loop function: g(r) - g(0) = -24 r (ln r + 17/6) + O(r^2 ln^2 r)", mathematics,
+      "value of the defined continuum one-loop inclusive integral with a massive electron (Nir; van Ritbergen-Stuart eq. 2.8: Dq1 = -4233.7 ppm, reproduced by MuonDecay.oneLoopTerm); the remainder is below 1e-8"⟩,
+    ⟨"two-loop electron-mass term -0.4 ppm", mathematics, "Pak-Czarnecki, PRL 100 (2008) 241807: MuonDecay.electronMassTwoLoop"⟩,
+    ⟨"the coupling alpha_e(m_mu) = alpha/(1 - (alpha/3pi) L) + alpha^3 L/(4 pi^2)", upstream,
+      "van Ritbergen-Stuart eq. 8, the convention of H1 and H2; the log from PMAction.RunningCoefficients, no constant (the electron-loop rebuild fixes the scheme); MuonDecay.aPiE"⟩]
  | .runningCoupling =>
    [⟨"alpha_r^-1 = alpha^-1 + (b/2 pi) ln(m/m_e), b = -4/3", upstream,
       "PMAction.RunningCoefficients.bContent 0 2 0 (one charged Dirac lepton); MuonDecay.running_coefficient"⟩,

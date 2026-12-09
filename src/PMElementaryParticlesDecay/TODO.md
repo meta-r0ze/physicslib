@@ -7,12 +7,19 @@ Each decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; t
 
 The bridge is done ([OVERVIEW](OVERVIEW.md#substrate-to-continuum-bridge)). Open:
 
-1. **The electron-mass term of the muon's one-loop factor.** `MuonDecay.radiativeFactor` uses the
-   `m_e → 0` one-loop function as a multiplicative factor. The width is `f(x) + (α/2π) g(x)`, with
-   `g(x) − g(0) = −24x(ln x + 17/6) + …` (`+4.4e-3` at `x = r`). Net, against the present factor:
-   `(α/2π)(g(0)(1 − f) + Δg) ≈ +4.4e-6` of the rate, about four times the W term and wider than the
-   enclosure. It moves the lifetime by about `−9.6e-12 s` (midpoint from +2.0 to about −2.4 sigma).
-   Include it the same way as the tau daughters, then review the E8 `G_F` precision against MuLan.
+1. **The muon's remaining corrections.** In place: the corrections add to the phase factor, the
+   massive-electron one-loop term, the two-loop electron-mass term and the coupling `α_e(m_μ)`
+   (`MuonDecay.radiativeFactor`). Open, each below the enclosure width:
+   - the hadronic two-loop term, `−0.042 (α/π)²` (about `−0.23 ppm`): needs the E8 hadron spectral
+     function (PMHadrons);
+   - the three-loop term `(α/π)³ X₃`, `X₃ ≈ −20` (about `−0.26 ppm`; Fael-Schönwald-Steinhauser,
+     PRD 104 (2021) 016003, and the 2025 update "Muon Lifetime and Fermi Constant"). Four loops are
+     about `(α/π)⁴ × O(100) ≈ 3e-9`, negligible. The substrate's inclusive rate is one forward
+     amplitude (`InclusiveRate.optical`), all orders at once; the loop expansion is its series in `α`;
+   - our `Δq⁽²⁾ = +36.59 ppm` against MuLan's `+36.3 − 0.4`: reconcile the `0.3-0.5 ppm` (which `α`
+     multiplies `H2`; the hadronic and tau-loop terms);
+   - then read the midpoint residual (about `−1.2` sigma against MuLan) as a test of the E8 `G_F`
+     (the lifetime goes as `G_F⁻²`: about `0.6 ppm` in `G_F`).
 2. **Strong dressing** (`tauHadronic`): `h` at the tau mass, a PMHadrons item.
 3. **Optional Lean proofs** of the cited mathematics: Reisz's theorem, F1, the two-loop values, the W
    moments and longitudinal terms (W2, W3), the massive-daughter one-loop shift.

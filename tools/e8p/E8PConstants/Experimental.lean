@@ -181,7 +181,7 @@ def expRefs : Key → List ExpRef
       ⟨GaugeReferences.wMassGeV, GaugeReferences.wMassSigmaGeV, "pdg_2024_world"⟩,
       ⟨80.4335, 0.0094, "cdf_2022"⟩]
   | .zMassUnc => [⟨GaugeReferences.zMassGeV, 0.0021, "pdg_2024"⟩]
-  | .muonLifetimeSeconds => [⟨2.1969811e-6, 0.0000022e-6, "mulan_2013"⟩]
+  | .muonLifetimeSeconds => [⟨2.1969811e-6, 0.0000022e-6, "pdg_2024"⟩, ⟨2.1969803e-6, 0.0000022e-6, "mulan_2013"⟩]
   | _ => []
 
 /-- Comparison-error provenance; tau already includes its supplied branching-input error. -/
