@@ -17,6 +17,10 @@ the integer vectors whose entries all have the same parity (`D4Star`; `ℤ⁴ �
 * `symbol_reduce`: so the symbol at any momentum is the symbol at a zone point, where the zone
   bound `symbol ≥ |k|²/π²` holds (`ZoneBound.symbol_zone_lower`).
 
+`reisz_conditions` collects what the lattice power-counting theorem needs of a propagator: the
+scaling form, periodicity, the lower bound on all of momentum space (no doublers) and the
+continuum limit.
+
 This is the periodic domination the zone-edge regime of a loop needs: a leg whose momentum leaves
 the zone is bounded by its reduced momentum, not by `Δ` alone.
 -/
@@ -180,5 +184,33 @@ theorem symbol_reduce {a : ℝ} (ha : 0 < a) (w : Fin 4 → ℝ) :
     funext i
     push_cast
     ring
+
+/-- **The D₄ propagator meets the lattice power-counting conditions** (Reisz, Commun. Math. Phys.
+116 (1988) 81): it is `1/a²` times a fixed trigonometric polynomial of `a k` (`scaling`); it is
+periodic under the reciprocal lattice; on the whole momentum space it is bounded below by the
+squared length of the reduced momentum (no zero but the lattice points: no doublers); and it is the
+continuum's `|k|²` up to `a²|k|⁴/12`. -/
+theorem reisz_conditions {a : ℝ} (ha : 0 < a) (w : Fin 4 → ℝ) :
+    symbol a w = symbol 1 (fun i => a * w i) / a ^ 2 ∧
+      (∀ m : Fin 4 → ℤ, D4Star m → symbol a (fun i => w i + π / a * m i) = symbol a w) ∧
+      (∃ m : Fin 4 → ℤ, D4Star m ∧ Zone (fun i => a * (w i - π / a * m i)) ∧
+        kappa / 6 * sq4 (fun i => w i - π / a * m i) ≤ symbol a w) ∧
+      |symbol a w - sq4 w| ≤ a ^ 2 / 12 * sq4 w ^ 2 := by
+  refine ⟨?_, fun m hm => symbol_periodic ha.ne' w hm, ?_, ?_⟩
+  · unfold symbol
+    have hrk : ∀ r, 1 * rk r (fun i => a * w i) = a * rk r w := fun r => by
+      unfold rk
+      rw [one_mul, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    simp only [hrk]
+    have ha2 : a ^ 2 ≠ 0 := pow_ne_zero 2 ha.ne'
+    field_simp
+  · obtain ⟨m, hm, _, hz, heq⟩ := symbol_reduce ha w
+    refine ⟨m, hm, hz, ?_⟩
+    rw [heq]
+    exact symbol_zone_lower ha hz
+  · have h := symbol_gap ha w
+    rw [abs_le]
+    constructor <;> linarith [h.1, h.2]
 
 end PMAction.ZoneReduction
