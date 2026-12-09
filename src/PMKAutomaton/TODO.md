@@ -29,12 +29,6 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
 3. **Node machine** (workload and width, receiver contract, register ownership, typed-sector decay
    contract): last.
 
-Resolved in this review: the address intertwiner's tie (readouts 2 and 3) is the wall-name exchange
-(`GenerationIndex` docs), fixed by naming the reference background's wall (PMFlavor
-`TransferGraph.refWall`); the glue steps that change the generation are PMFlavor
-`GenerationCurrent` (one single-wall carrier plus one glue move, a directed cycle per wall); the
-family order is FC `MassHop.ladder_order`.
-
 ## What Flavor needs (2026-12-08)
 
 PMFlavor is the charged-current event on this node network: its weights are path conductances
@@ -43,25 +37,16 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 
 | Flavor item | KA item (below) | What Flavor already knows |
 |---|---|---|
-| The phase `Φ` and CP orientation | item 2 | One phase, the cycle holonomy; `Φ = δ` at leading order; `δ = 68.2°` (or the right-triangle `67.7°`) fits |
+| The phase `Φ` and CP orientation | item 1 | One phase, the cycle holonomy; `Φ = δ` at leading order; `δ = 68.2°` (or the right-triangle `67.7°`) fits |
 | Admission and completion | Receiver contract, Register ownership | Completion is unitary; forward composition is one |
 | Transfer workload | Workload and width | Balance alone fixes no amount |
 
 ## Bridge (b): the walk's labels onto a record
 
-In place (`RecordLabels`): a record lifted as `A ⊗ 1` keeps its phase and conserves charge and
-species (`record_labels`); the record at rest sits on `TypedModes`' `Sites` with a generation and an
-internal label (`rest_record_labels`), has a conserved spin with `S_z = +1/2` (`rest_spin`), and
-every right species in every generation is such a labelled record (`catalogue_records`). Open below.
-
 - **`SubstrateSchedule` execution map.** The primitive tick/slot and root-factor map (the tick's
   duration is derived, `PMSubstrate.ClockScale.recordTick`; sector rates stay in FC). This is the
   factor order (scorecard): Flavor needs the order of the changes inside one event, and the data
   select the refresh's own change first.
-
-## Sector pillars
-
-- **Map: colour evolution.** Work order item 3.
 
 ## Node machine
 

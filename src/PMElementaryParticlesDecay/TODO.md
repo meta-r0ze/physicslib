@@ -3,55 +3,15 @@
 Each decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; the muon is
 `MuonDecay.muonChannel`, rate = full width); results are in [OVERVIEW](OVERVIEW.md).
 
-## The bridge track (reviewed 2026-12-08)
+## Open model premises (`DecayPremises.workList`)
 
-**What it is.** Every Decay `model` premise but three (neutrino energies, charged-current-only, tau
-hadronic) is one question: the substrate computes a quantity, and the decay formula uses the
-continuum's. The bridge shows they are equal, or bounds the difference. It has four layers; most
-of the machinery already exists, in PMAction.
+The bridge is done ([OVERVIEW](OVERVIEW.md#substrate-to-continuum-bridge)). Open:
 
-| Layer | In place | Missing |
-|---|---|---|
-| 1. Kinematics | dispersion `p² + m²` (KA `RootFermion.charged_energy_uniform`); torus momenta `2πc/(n+1)` (`StateCounting`) and the plane-wave symbol (KA `AlignedRootWalk.run_plane`); D4 reciprocal-cell weight (`D4MomentumMeasure.inverse_torus_volume`); `ℝ³` measure and polar decomposition (`PolarMeasure`, `PairShell`, `ContinuumPair`) | **state counting**: the torus sum `(1/V) Σ_p f(p)` tends to `∫ d³p/(2π)³ f(p)` (a Riemann-sum limit; nothing like it exists); **normalization**: a record has unit norm (`ModeRecord`), the amplitude uses `2E` spinors (`AmplitudeTrace.norm`), so each external state carries `1/(2E)` and the parent `1/(2m)` |
-| 2. Vertices and states | Ward identities with bounded gaps (KA `RootVertex.fixed_ward_gap`, `SpinorVertex.propagator_ward`, `FiniteVertex`); contact limit and `G_F` (`ContactMatching`, `WeakMatching`); spin sums from any complete kernel basis (`AmplitudeTrace`, `SpinorCompleteness.completeness`); products are on-shell mode records (`ExternalStates.mode_record_on_ray`) | **kernel bases from the wall modes**: the decay products' wall-mode spinors are an `AmplitudeTrace.Basis` |
-| 3. One loop | 4D log measure (`LoopMeasure`); leading log on the D4 substrate with cutoff bound (`LeadingLog`); finite `1/k⁶` parts with bounds (`FiniteKernel.zone_finite`); polarization remainder (`PolarizationRemainder`); regulated continuum diagrams (`RadiativeDiagrams`); `∫ F1 = π² − 25/4` (`RadiativeFactor`) | **inclusive IR cancellation on the substrate**: the torus gives an IR cutoff `2π/L` and the spacing a UV cutoff, so the photon mass can be replaced by the substrate's own regulators; the virtual and real logs must cancel in the inclusive rate, and the limit must be `F1` |
-| 4. Higher order and enclosures | electron-loop dispersion with spectral bounds (`RadiativeDispersion`); first propagator moment `3/5` (`WPropagator`); log certificates (FC `LeptonScreening.log_between`) | certified integral and tail enclosures (two-loop electron loop 3.22034, W remainder, tau thresholds); the photonic two-loop part |
-
-**Missing subsystems.** (a) Substrate state counting (layer 1), shared with every phase-space
-integral in the tower (Hadrons decays, the polarization tensor). (b) The record-to-spinor
-normalization map (layers 1 and 2). (c) Inclusive IR cancellation with the substrate's own
-regulators (layer 3): PM-native, it replaces the photon-mass regulator. (d) A certified-quadrature
-kit (layer 4): interval bounds for one-dimensional integrals and tails, generalizing the
-`log_between` certificates.
-
-**Done (2026-12-08):** B1 state counting (`PMAction.StateCounting.boxDensity_tendsto`: the torus
-modes give `d³p/(2π)³`); B2 normalization (`RecordNormalization.rate_in_records`: the flux and the
-daughters' `1/(2E)` undo the `2E` spinor normalization); B3 kernel bases (`NativeExternal.kernel_iff_eigen`:
-the external spinors are the native wall eigenmodes; an orthonormal eigenbasis is standard linear
-algebra, and the spin sum does not depend on it); B5 W truncation (`WPropagator.remainder_bounds`:
-at most `12 (m/M_W)⁴`, about `3.5e-11`). B4 (a, b) the vertex on the substrate: the
-combination identities hold for the substrate's propagator values (`ShiftedKernel.feynman_three`),
-the shift costs `O(a²)` (`shifted_gap`), the combined kernel over the whole zone is `π²/(2Δ)` up to
-`O(a² ln(1/(a²Δ)))` (`ShiftedZone.zone_shifted`, `MassiveKernel.zone_massive`), and the UV log
-cancels by the loop Ward identity (`LoopWard.loop_ward`). U1 the inclusive rate is one forward
-quantity: virtual and real emission are pieces of one finite norm, so the photon-mass regulator and
-the Bloch-Nordsieck cancellation are not needed (PMAction `InclusiveRate.optical`). U2 phase-space
-sums of continuous integrands converge (`StateCounting.phaseSpace_tendsto`). B4 (i, ii) real emission and the joint limit: above a photon cut the substrate's energies are uniformly the continuum's and the mode sums converge with the spacing tied to the torus (`RealEmission.substrate_rate_tendsto`, `StateCounting.phaseSpace_uniform`); below it the share is `O(δ²)` at every torus (`SoftRegion.soft_share_le`, from the lattice sum `inv_sum_le` and the photon floor `photon_speed`); every energy is the D₄ symbol's pole in the time direction (PMAction `D4Dispersion`); together the inclusive rate converges (`SoftRegion.joint_limit`). The tree amplitude's bounds (Lipschitz, eikonal, recoil) are mathematics. The value of the
-continuum inclusive integral (`= F1`, integral `π² − 25/4`) is mathematics (`DecayPremises`).
-
-**Done (2026-12-08, later):** B6, B7 bridge: Reisz's lattice power-counting theorem (mathematics,
-cited) with its conditions for the D4 propagator proved (PMAction `ZoneReduction.reisz_conditions`)
-and subdivergences subtracted by the exact Ward identity (`LoopWard`); the two-loop values are
-mathematics (`DecayPremises`). B8: decoupling and the threshold constant (PMAction `Decoupling`);
-the continuous match is the coefficients' scheme. B9: the enclosure
-(`MuonDecay.muonLifetimeSeconds_bounds`) rests on derived factors and mathematics, except the items
-below.
-
-**Open:**
 1. **W factor application** (`wPropagator`): an integrated bound for the higher-order, longitudinal
-   and massive-daughter terms (each below `1e-10` of the rate).
+   and massive-daughter terms of the W propagator.
 2. **Tau daughters** (`runningCoupling`): massive-daughter radiative and W effects.
-3. **Optional Lean proofs** of the cited mathematics: Reisz's theorem, F1, the two-loop values.
+3. **Strong dressing** (`tauHadronic`): `h` at the tau mass, a PMHadrons item.
+4. **Optional Lean proofs** of the cited mathematics: Reisz's theorem, F1, the two-loop values.
 
 Related outside Decay: PMAction's polarization continuum matching (uses B1 and B6), PMConstants'
 W/Z remainder (about +0.009 in `Delta r`: vertex, box and Higgs terms, the same machinery at one
@@ -62,9 +22,6 @@ loop) and hadronic `Delta alpha` (B6 with a hadron spectral function from Hadron
 - **Catalogue states to records** for the rows beyond the leptons (FC `RowRecord`). The quarks are
   records only inside composites (PMHadrons `EventPassages`); the t is read on its own (FC
   `TopReserve`, `TopReading`).
-- **External states.** On shell is done (`ExternalStates.mode_record_on_ray`: the products are mode
-  records). The kernel bases are bridge task B3. A
-  generation-changing current's Map is `G ^ n` (PMHadrons `EventPassages`; PMFlavor `ConductionRule.readout`).
 - **Nearest cheaper final** (`SectorStability.NearestGap`): a least gap for the mu and tau records.
   Blocked on the neutrino energies: `ElectronThreshold.catalogueEnergy` leaves unread entries
   (neutrinos) at any nonnegative energy, and there is no E8 neutrino mass row (FC `MassHop`). With

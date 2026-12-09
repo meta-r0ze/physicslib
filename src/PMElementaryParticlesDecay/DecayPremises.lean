@@ -21,9 +21,9 @@ value of that integral is `mathematics`. The `model` premises form the decay wor
 | threshold | Margin | nearest cheaper final derived; record threshold derived for the electron (`ElectronThreshold`) |
 | charged-current only | Governor | named premise (`SectorStability.ChargedCurrentOnly`) |
 | lepton number | Map | label filter; vertex conservation derived (EP `CatalogueRecords`) |
-| radiative (QED) factor | Margin | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`); the inclusive rate is one forward quantity (`PMAction.InclusiveRate`); vertex kernels derived over the zone (`ShiftedZone`); the substrate-to-continuum rate is derived (vertex, real emission, soft share, joint limit; `RealEmission`, `SoftRegion`); the tree amplitude's bounds and continuum integral = F1 are mathematics; H2: substrate-to-continuum by Reisz's power-counting theorem with the D4 conditions proved (`ZoneReduction.reisz_conditions`), values mathematics; the charged-fermion line is the open premise |
+| radiative (QED) factor | Margin | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`); the inclusive rate is one forward quantity (`PMAction.InclusiveRate`); vertex kernels derived over the zone (`ShiftedZone`); the substrate-to-continuum rate is derived (vertex, real emission, soft share, joint limit; `RealEmission`, `SoftRegion`); the tree amplitude's bounds and continuum integral = F1 are mathematics; H2: substrate-to-continuum by Reisz's power-counting theorem with the D4 conditions proved (`ZoneReduction.reisz_conditions`), values mathematics; the charged-fermion line is the aligned-root line (upstream) |
 | running coupling at the parent mass | Margin (inside the radiative factor) | coefficient from `PMAction.RunningCoefficients` (`MuonDecay.running_coefficient`) |
-| W propagator | Protocol, C (link) | `MuonDecay.wFactor`: E8 M_W; massless scalar coefficient 3/5 proved, truncation/application named |
+| W propagator | Protocol, C (link) | `MuonDecay.wFactor`: E8 M_W; massless scalar coefficient 3/5 and truncation proved; application named |
 | tau hadronic channel | B (colour) | parton count from E8; strong dressing supplied |
 
 The legacy lepton ledger and the decay adapters built on it were retired (git history); the

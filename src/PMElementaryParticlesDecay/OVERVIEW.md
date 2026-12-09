@@ -33,22 +33,29 @@ hadronic channel. `workList` is the open `model` premises.
 | `TopWidth` | Two-body `t -> q W`: V-A trace with the massive polarization sum (`polarization_contraction`; at rest the three spatial polarizations, `polSum_rest`), rest-frame kinematics, `width = G m^3/(8 pi sqrt2) (1-x)^2 (1+2x)` (`width_two_body`); E8 top `vevRatio/(32 pi sqrt2) (1-g^2/2)^2 (1+g^2)` (`top_width_value`); massless daughter, mixing summed by unitarity | about 3000 electron masses (1.5 GeV); `top_width_bound` gives FC `TopReading.TopWidthBound` |
 | `TauLeptonic` | Common-parent factors cancel in the two tau daughter channels; the inter-parent ratio includes matched two-lepton running at common one-loop order and the first-order W factor | B_mu/B_e 0.9724-0.9727 (PDG 0.9762(28), -1.3 sigma); Gamma(tau -> e)/Gamma(mu -> e) 1.3458-1.3461e6 (pull -0.737 to -0.657); threshold matching and daughter-independent application named |
 
-## Radiative-factor proof status
+## Substrate-to-continuum bridge
 
-| Piece | Proved | Open |
+Every factor of the lepton widths is a substrate quantity; the bridge shows it equals the
+continuum quantity the formula uses, or bounds the difference.
+
+| Step | Result | Lean |
 | --- | --- | --- |
-| Closed-form F1 | `RadiativeFactor.F1_integral` | Equality to the regulated inclusive diagram sum |
-| Regulated muon self-energy | `RadiativeIntegrals.muonSelfEnergyDenominator_pos`, `muonSelfEnergyKernel_eq`, `muonSelfEnergyKernel_continuousOn`, `muonSelfEnergyKernel_intervalIntegrable`; `muonSelfEnergy_local_integral` = 1 | Full integral evaluation and combination with the vertex and real photon |
-| Vertex, electron self-energy, real photon | `RadiativeDiagrams` defines the trace kernels and regulated rates; `vertexDenominator_pos`, `electron_half_log`; existing `softAngular_average` | Kernel/measure/UV identification, endpoint convergence, inclusive log cancellation and regulator limit |
-| W propagator | `WPropagator.coefficient`, `integrated_first_order`: 3/5 from the W-recoil moment; exact `squared_remainder` | Integrated truncation, massive-daughter and longitudinal corrections |
-| Two loops | `Quadrature` (left/right-sum brackets for monotone pieces at any step), `RadiativeDispersion`: integral functional, spectral bound 0 <= rho <= 3/2, conditional convergence and running-scheme conversion | Actual massive-rate envelope and certified coefficient; photonic and muon-loop constants remain supplied |
-| Tau radiative/W update | `TauLeptonic.universality_bounds`, `common_parent_cancels` | Threshold running and daughter-dependent corrections named |
+| B1 State counting | The torus modes give `d³p/(2π)³`; phase-space sums of continuous integrands converge | PMAction `StateCounting.boxDensity_tendsto`, `phaseSpace_tendsto`, `phaseSpace_uniform` |
+| B2 Normalization | The flux and the daughters' `1/(2E)` undo the `2E` spinor normalization | `RecordNormalization.rate_in_records` |
+| B3 Kernel bases | The external spinors are the native wall eigenmodes; the spin sum does not depend on the basis | PMAction `NativeExternal.kernel_iff_eigen`, `SpinorCompleteness.completeness` |
+| B4 Vertex | Combination identities for the substrate's propagator values; the shift costs `O(a²)`; the combined kernel over the zone is `π²/(2Δ)` up to `O(a² ln(1/(a²Δ)))`; the UV log cancels by the loop Ward identity | PMAction `ShiftedKernel.feynman_three`, `shifted_gap`, `ShiftedZone.zone_shifted`, `MassiveKernel.zone_massive`, `LoopWard.loop_ward` |
+| B4 Real emission | Above a photon cut the energies are uniformly the continuum's; below it the share is `O(δ²)`; every energy is the D₄ symbol's pole in time; the inclusive rate converges | PMAction `RealEmission.substrate_rate_tendsto`, `SoftRegion.soft_share_le`, `joint_limit`, `D4Dispersion` |
+| U1 Inclusive rate | Virtual and real emission are pieces of one finite norm: no photon-mass regulator | PMAction `InclusiveRate.optical` |
+| B5 W truncation | The squared propagator beyond first order is at most `12 (m/M_W)⁴` (about `3.5e-11`) | `WPropagator.remainder_bounds` |
+| B6, B7 Two loops | Reisz's power-counting theorem (cited mathematics) with its conditions proved for the D₄ propagator and the fermion line; subdivergences subtracted by the exact Ward identity; values are mathematics | PMAction `ZoneReduction.reisz_conditions`; PMKAutomaton `RootFermion.fixed_no_doubler`, `RootPropagator`, `RootVertex.fixed_ward_gap` |
+| B8 Running | Decoupling on the substrate; the threshold leaves only a constant, the scheme conversion | PMAction `Decoupling` |
+| B9 Enclosure | The lifetime enclosure rests on derived factors and mathematics, except the open model items (TODO) | `MuonDecay.muonLifetimeSeconds_bounds` |
 
-The F1 identification is included in `DecayPremises.workList` as `model`.
-The tau inter-parent ratio now includes common one-loop running and the first-order W correction.
-The muon lifetime is unchanged: its enclosure contains the MuLan central value; e8p
-reports the enclosure midpoint at +2.00 sigma, so an inside-one-sigma claim does not follow.
-The new symbolic diagram and dispersive integrals do not replace the scored H2 input.
+The fermion line is the aligned-root line (PMKAutomaton `WilsonRoots.hamiltonian` at
+`FixedWalk.fixedRates`). The continuum one-loop inclusive integral equals F1 (`F1_integral`:
+`π² − 25/4`); that value and the two-loop values are mathematics (`DecayPremises`).
+The muon lifetime enclosure contains the MuLan central value; e8p reports the enclosure midpoint at
++2.00 sigma, so an inside-one-sigma claim does not follow.
 
 ## Exports
 
