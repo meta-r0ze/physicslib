@@ -311,17 +311,21 @@ PMElementaryParticlesDecay
     exp  = 1348610.000000000000 ± 3816.000000000000  (pdg_2024_mulan_2013)
     diff = -2660.000000000000
     σ    = -0.70
-  muon_lifetime_s  —  PMElementaryParticlesDecay.MuonDecay.treeLifetimeSeconds / (PMElementaryParticlesDecay.MuonDecay.radiativeFactor * PMElementaryParticlesDecay.MuonDecay.wFactor)
-    value   = [0.000002196972300000, 0.000002196982500000] s
+  muon_lifetime_s  —  PMElementaryParticlesDecay.MuonDecay.treeLifetimeSeconds / ((1 + PMElementaryParticlesDecay.MuonDecay.deltaQ / PMElementaryParticlesDecay.MuonDecay.phaseFactor) * PMElementaryParticlesDecay.MuonDecay.wFactor)
+    value   = [0.000002196972800000, 0.000002196982100000] s
     theorem = PMElementaryParticlesDecay.Values.muonLifetimeSeconds_bounds
-    decay   = total lifetime; mu -> e nu nubar; contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, X3 = -15.3), orders 4-6 bounded, W propagator (E8 M_W); E8 G_F and the canonical muon row (PMElementaryParticlesDecay.MuonDecay)
-    note    = Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor through three loops; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.4 ppm; X3 = -15.3; orders 4-6 bounded by the true-value theorem; W factor within w_application; hadronic two-loop open (DecayPremises, Decay TODO)
+    decay   = total lifetime; mu -> e nu nubar; contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, tau loop, X3 = -18.3(1.6), muon loop at third order), orders 4-6 bounded, hadronic allowance, W propagator (E8 M_W); E8 G_F and the canonical muon row; hadronic terms are a model allowance, not an E8 input
+    note    = Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor through three loops; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.434 ppm + tau loop -0.0032 ppm; X3 = -18.3(1.6); muon loop +0.027 ppm; hadronic order-2 coefficient in [-0.0440,-0.0416] and order-3 in [0,0.054] ppm are a model allowance (needs the E8 hadron spectral function); orders 4-6 bounded; W factor within w_application
+    comparison = lifetime average used in arXiv:2607.02657 eq. (20), 2.1969811(22) us; MuLan 2.1969803(22) us and PDG 2024 displayed separately
     exp[1]  = 0.000002196981 ± 2.200000e-12  (pdg_2024)
-    diff[1] = -3.700000e-12
-    σ[1]    = -1.69
+    diff[1] = -3.650000e-12
+    σ[1]    = -1.66
     exp[2]  = 0.000002196980 ± 2.200000e-12  (mulan_2013)
-    diff[2] = -2.900000e-12
-    σ[2]    = -1.32
+    diff[2] = -2.850000e-12
+    σ[2]    = -1.30
+    exp[3]  = 0.000002196981 ± 2.200000e-12  (arxiv_2607_02657)
+    diff[3] = -3.650000e-12
+    σ[3]    = -1.66
 
 PMFlavor
   jarlskog  —  PMFlavor.CKM.c12 * PMFlavor.CKM.s12 * PMFlavor.CKM.c23 * PMFlavor.CKM.s23 * PMFlavor.CKM.c13 ^ 2 * PMFlavor.CKM.s13 * Real.sin PMFlavor.CKM.δ
@@ -534,14 +538,14 @@ PMHadronsDecay
     diff = -0.005000000000
     σ    = -0.42
   r_tau_dressed  —  3 * PMHadronsDecay.TauHadronic.hMtau * (PMFlavor.Values.vudDressed ^ 2 + PMHadronsDecay.TauHadronic.vusDressed ^ 2) + 3 * PMHadronsDecay.TauHadronic.hMtau * PMHadronsDecay.TauHadronic.vusDressed ^ 2 * PMHadronsDecay.TauHadronic.deltaMs PMHadronsDecay.TauHadronic.msOverMtauSq PMHadronsDecay.TauHadronic.aMtau 0 + PMHadronsDecay.TauHadronic.deltaNPMid
-    value   = [3.592000000000000000, 3.671000000000000000] dimensionless
+    value   = [3.592000000000000000, 3.664200000000000000] dimensionless
     theorem = PMHadronsDecay.TauHadronic.RtauDressed_bounds
     decay   = inclusive hadronic width ratio; tau -> hadrons / tau -> e nu nubar; massless pair dressing h, strange dimension-two correction through the last known order, next term bounded, delta_NP interval; undressed or uniformly dressed first-row CKM reading
     note    = dressed first-row CKM reading; same h, delta_ms and delta_NP as the undressed row; q^2=515/516
     comparison = PDG 2024 inclusive R_tau = 3.64(12); the same reference is used for both CKM readings
     exp  = 3.640000000000 ± 0.012000000000  (pdg_2024)
-    diff = -0.008500000000
-    σ    = -0.71
+    diff = -0.011900000000
+    σ    = -1.00
   tau_lifetime_s_undressed  —  PMHadronsDecay.TauHadronic.BeUndressed * PMElementaryParticlesDecay.MuonDecay.muonLifetimeSeconds / PMElementaryParticlesDecay.TauLeptonic.universality
     value   = [0.000000000000289000, 0.000000000000293200] s
     theorem = PMHadronsDecay.TauHadronic.tauLifetime_bounds
@@ -880,14 +884,21 @@ PMElementaryParticlesDecay
       exp 1348610.000000000000 ± 3816.000000000000 (pdg_2024_mulan_2013); diff -2660.000000000000; σ -0.70
       note: direct loop series through three loops with named two-lepton threshold running; tau and muon W factors (DecayPremises)
       comparison: reference = tau_mu B_e / tau_tau with MuLan tau_mu, PDG 2024 tau_tau = 290.3(5) fs and B_e = 17.82(4)%; relative errors in quadrature
-  ~ muon_lifetime_s: model [0.000002196972300000, 0.000002196982500000] s
-      exp 0.000002196981 ± 2.200000e-12 (pdg_2024); diff -3.700000e-12; σ -1.69
-      decay: total lifetime; mu -> e nu nubar; contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, X3 = -15.3), orders 4-6 bounded, W propagator (E8 M_W); E8 G_F and the canonical muon row (PMElementaryParticlesDecay.MuonDecay)
-      note: Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor through three loops; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.4 ppm; X3 = -15.3; orders 4-6 bounded by the true-value theorem; W factor within w_application; hadronic two-loop open (DecayPremises, Decay TODO)
-  ~ muon_lifetime_s: model [0.000002196972300000, 0.000002196982500000] s
-      exp 0.000002196980 ± 2.200000e-12 (mulan_2013); diff -2.900000e-12; σ -1.32
-      decay: total lifetime; mu -> e nu nubar; contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, X3 = -15.3), orders 4-6 bounded, W propagator (E8 M_W); E8 G_F and the canonical muon row (PMElementaryParticlesDecay.MuonDecay)
-      note: Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor through three loops; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.4 ppm; X3 = -15.3; orders 4-6 bounded by the true-value theorem; W factor within w_application; hadronic two-loop open (DecayPremises, Decay TODO)
+  ~ muon_lifetime_s: model [0.000002196972800000, 0.000002196982100000] s
+      exp 0.000002196981 ± 2.200000e-12 (pdg_2024); diff -3.650000e-12; σ -1.66
+      decay: total lifetime; mu -> e nu nubar; contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, tau loop, X3 = -18.3(1.6), muon loop at third order), orders 4-6 bounded, hadronic allowance, W propagator (E8 M_W); E8 G_F and the canonical muon row; hadronic terms are a model allowance, not an E8 input
+      note: Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor through three loops; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.434 ppm + tau loop -0.0032 ppm; X3 = -18.3(1.6); muon loop +0.027 ppm; hadronic order-2 coefficient in [-0.0440,-0.0416] and order-3 in [0,0.054] ppm are a model allowance (needs the E8 hadron spectral function); orders 4-6 bounded; W factor within w_application
+      comparison: lifetime average used in arXiv:2607.02657 eq. (20), 2.1969811(22) us; MuLan 2.1969803(22) us and PDG 2024 displayed separately
+  ~ muon_lifetime_s: model [0.000002196972800000, 0.000002196982100000] s
+      exp 0.000002196980 ± 2.200000e-12 (mulan_2013); diff -2.850000e-12; σ -1.30
+      decay: total lifetime; mu -> e nu nubar; contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, tau loop, X3 = -18.3(1.6), muon loop at third order), orders 4-6 bounded, hadronic allowance, W propagator (E8 M_W); E8 G_F and the canonical muon row; hadronic terms are a model allowance, not an E8 input
+      note: Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor through three loops; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.434 ppm + tau loop -0.0032 ppm; X3 = -18.3(1.6); muon loop +0.027 ppm; hadronic order-2 coefficient in [-0.0440,-0.0416] and order-3 in [0,0.054] ppm are a model allowance (needs the E8 hadron spectral function); orders 4-6 bounded; W factor within w_application
+      comparison: lifetime average used in arXiv:2607.02657 eq. (20), 2.1969811(22) us; MuLan 2.1969803(22) us and PDG 2024 displayed separately
+  ~ muon_lifetime_s: model [0.000002196972800000, 0.000002196982100000] s
+      exp 0.000002196981 ± 2.200000e-12 (arxiv_2607_02657); diff -3.650000e-12; σ -1.66
+      decay: total lifetime; mu -> e nu nubar; contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, tau loop, X3 = -18.3(1.6), muon loop at third order), orders 4-6 bounded, hadronic allowance, W propagator (E8 M_W); E8 G_F and the canonical muon row; hadronic terms are a model allowance, not an E8 input
+      note: Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor through three loops; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.434 ppm + tau loop -0.0032 ppm; X3 = -18.3(1.6); muon loop +0.027 ppm; hadronic order-2 coefficient in [-0.0440,-0.0416] and order-3 in [0,0.054] ppm are a model allowance (needs the E8 hadron spectral function); orders 4-6 bounded; W factor within w_application
+      comparison: lifetime average used in arXiv:2607.02657 eq. (20), 2.1969811(22) us; MuLan 2.1969803(22) us and PDG 2024 displayed separately
 
 PMFlavor
   ✓ jarlskog: model [0.000030200000000000, 0.000030300000000000] dimensionless
@@ -964,8 +975,8 @@ PMHadronsDecay
       decay: inclusive hadronic width ratio; tau -> hadrons / tau -> e nu nubar; massless pair dressing h, strange dimension-two correction through the last known order, next term bounded, delta_NP interval; undressed or uniformly dressed first-row CKM reading
       note: undressed first-row CKM reading; R_tau = 3h(|Vud|^2+|Vus|^2) + 3h|Vus|^2 delta_ms + delta_NP; h in [1.207,1.226]
       comparison: PDG 2024 inclusive R_tau = 3.64(12); the same reference is used for both CKM readings
-  ✓ r_tau_dressed: model [3.592000000000000000, 3.671000000000000000] dimensionless
-      exp 3.640000000000 ± 0.012000000000 (pdg_2024); diff -0.008500000000; σ -0.71
+  ✓ r_tau_dressed: model [3.592000000000000000, 3.664200000000000000] dimensionless
+      exp 3.640000000000 ± 0.012000000000 (pdg_2024); diff -0.011900000000; σ -1.00
       decay: inclusive hadronic width ratio; tau -> hadrons / tau -> e nu nubar; massless pair dressing h, strange dimension-two correction through the last known order, next term bounded, delta_NP interval; undressed or uniformly dressed first-row CKM reading
       note: dressed first-row CKM reading; same h, delta_ms and delta_NP as the undressed row; q^2=515/516
       comparison: PDG 2024 inclusive R_tau = 3.64(12); the same reference is used for both CKM readings
@@ -1069,8 +1080,8 @@ PMCosmology
       exp 5.360000000000 ± 0.050000000000 (planck2018); diff -0.193333333334; σ -3.87
       note: raw ratio before correction; not scored, compare omega_ratio
 
-79 comparisons over 72 values:
-  |σ| ≤ 1: 53   |σ| ≤ 2: 70   |σ| ≤ 3: 72
+80 comparisons over 72 values:
+  |σ| ≤ 1: 53   |σ| ≤ 2: 71   |σ| ≤ 3: 73
   13 context references not scored (·): uncorrected intermediates, the superseded Jarlskog proposal, CMB references for late-universe values.
   60 values have no experimental reference (proved intervals only).
 
@@ -1080,13 +1091,13 @@ PMCosmology
   PMSubstrate: N = 6; χ² = 54.728; reduced χ² = 9.121
   PMConstants: N = 8; χ² = 7.411; reduced χ² = 0.926
   PMFermionConstants: N = 12; χ² = 7.556; reduced χ² = 0.629
-  PMElementaryParticlesDecay: N = 4; χ² = 6.570; reduced χ² = 1.642
+  PMElementaryParticlesDecay: N = 5; χ² = 9.187; reduced χ² = 1.837
   PMFlavor: N = 20; χ² = 54.278; reduced χ² = 2.713
   PMHadrons: N = 7; χ² = 1.126; reduced χ² = 0.160
-  PMHadronsDecay: N = 14; χ² = 8802.457; reduced χ² = 628.746
+  PMHadronsDecay: N = 14; χ² = 8802.938; reduced χ² = 628.781
   PMAtoms: N = 2; χ² = 3.353; reduced χ² = 1.676
   PMCosmology: N = 6; χ² = 1.973; reduced χ² = 0.328
-  All selected: N = 79; χ² = 8939.455; reduced χ² = 113.157
+  All selected: N = 80; χ² = 8942.553; reduced χ² = 111.781
 
 ==================== Summary (e8p --summary) ====================
 
@@ -1104,8 +1115,8 @@ frozen `H₀`/`S₈` inputs); each such row names it in the `measured inputs` co
 ## Scoreboard
 
 - 132 values with proved enclosures; 72 have a measured reference.
-- 79 scored comparisons: |σ| ≤ 1: **53**, |σ| ≤ 2: **70**, |σ| ≤ 3: **72**.
-- Of these, 76 use no measured input beyond the units: |σ| ≤ 1: **50**, ≤ 2: **67**, ≤ 3: **69**. The rest name their measured anchor in the `measured inputs` column.
+- 80 scored comparisons: |σ| ≤ 1: **53**, |σ| ≤ 2: **71**, |σ| ≤ 3: **73**.
+- Of these, 77 use no measured input beyond the units: |σ| ≤ 1: **50**, ≤ 2: **68**, ≤ 3: **70**. The rest name their measured anchor in the `measured inputs` column.
 - 13 references shown for context and not scored (see below).
 - Nuclear masses (`--masses`): 31 nuclei, |z| ≤ 1: 11, ≤ 2: 23, ≤ 3: 29 in units of the ledger's stable-line scatter (5.0 m_e).
 - Nuclear shell closures (`--shells`): [2, 8, 20, 28, 50, 82, 126]; measured magic numbers [2, 8, 20, 28, 50, 82, 126].
@@ -1138,8 +1149,9 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `kaon_plus_mev` | 493.67624 | 493.67700 ± 0.016 | MeV | 5 | -0.05 | — | pdg_2024 | `PMHadrons.CompositeMasses.kaonPlus_mev_value` |
 | `kaon0_mev` | 497.61241 | 497.61100 ± 0.013 | MeV | 5 | +0.10 | — | pdg_2024 | `PMHadrons.CompositeMasses.kaon0_mev_value` |
 | `pion0_mev` | 134.97701 | 134.97680 ± 5.0e-4 | MeV | 5 | +0.42 | — | pdg_2024 | `PMHadrons.CompositeMasses.pion0_mev_value` |
-| `muon_lifetime_s` | 2.1969774e-6 | 2.1969803e-6 ± 2.2e-12 | s | 5 | -1.32 | — | mulan_2013 | `PMElementaryParticlesDecay.Values.muonLifetimeSeconds_bounds` |
-| `muon_lifetime_s` | 2.1969774e-6 | 2.1969811e-6 ± 2.2e-12 | s | 5 | -1.69 | — | pdg_2024 | `PMElementaryParticlesDecay.Values.muonLifetimeSeconds_bounds` |
+| `muon_lifetime_s` | 2.1969774e-6 | 2.1969803e-6 ± 2.2e-12 | s | 5 | -1.30 | — | mulan_2013 | `PMElementaryParticlesDecay.Values.muonLifetimeSeconds_bounds` |
+| `muon_lifetime_s` | 2.1969774e-6 | 2.1969811e-6 ± 2.2e-12 | s | 5 | -1.66 | — | pdg_2024 | `PMElementaryParticlesDecay.Values.muonLifetimeSeconds_bounds` |
+| `muon_lifetime_s` | 2.1969774e-6 | 2.1969811e-6 ± 2.2e-12 | s | 5 | -1.66 | — | arxiv_2607_02657 | `PMElementaryParticlesDecay.Values.muonLifetimeSeconds_bounds` |
 | `top_ratio` | 337728.0 | 337711.0 ± 568 | dimensionless | 4 | +0.02 | — | pdg_2024 | `PMFermionConstants.Values.top_value` |
 | `planck_mass` | 1.220893e19 | 1.220910e19 ± 1.0e14 | GeV | 4 | -1.65 | — | mohr_codata_2025 | `PMConstants.PlanckReadout.planckMass_bounds` |
 | `wolf_eta` | 0.352250 | 0.352300 ± 0.0071 | dimensionless | 3 | -0.01 | — | navas_review_2024 | `PMFlavor.Values.wolfEta_bounds` |
@@ -1171,10 +1183,10 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `neutral_pion_finite_lifetime_s` | 8.4600e-17 | 8.5304e-17 ± 1.3e-18 | s | 2 | -0.54 | — | pdg_2024_pi0_gamma_gamma_partial | `PMHadronsDecay.neutralPionFiniteLifetimeSeconds_bounds` |
 | `tau_be_dressed` | 0.17845 | 0.17820 ± 4.0e-4 | dimensionless | 2 | +0.62 | — | pdg_2024 | `PMHadronsDecay.TauHadronic.be_dressed_bounds` |
 | `tau_e_over_mu_width` | 1345950 | 1348610 ± 3816 | dimensionless | 2 | -0.70 | — | pdg_2024_mulan_2013 | `PMElementaryParticlesDecay.Values.universality_bounds` |
-| `r_tau_dressed` | 3.6315 | 3.6400 ± 0.012 | dimensionless | 2 | -0.71 | — | pdg_2024 | `PMHadronsDecay.TauHadronic.RtauDressed_bounds` |
 | `mb_over_ms` | 54.028 | 53.930 ± 0.12 | dimensionless | 2 | +0.81 | — | fnal_milc_tumqcd_2018 | `PMFermionConstants.Values.bOverS_value` |
 | `cabibbo` | 0.22439 | 0.22501 ± 6.8e-4 | dimensionless | 2 | -0.90 | — | navas_review_2024 | `PMFlavor.Values.cabibbo_bounds` |
 | `mc_over_ms` | 11.795 | 11.766 ± 0.030 | dimensionless | 2 | +0.98 | — | flag_2024 | `PMFermionConstants.Values.cOverS_value` |
+| `r_tau_dressed` | 3.6281 | 3.6400 ± 0.012 | dimensionless | 2 | -1.00 | — | pdg_2024 | `PMHadronsDecay.TauHadronic.RtauDressed_bounds` |
 | `baryon_pm3J` | 6.0750e-10 | 6.1200e-10 ± 4.0e-12 | dimensionless | 2 | -1.13 | — | planck_2018 | `PMCosmology.Primordial.baryon_windows` |
 | `tau_mu_over_e` | 0.97275 | 0.97620 ± 0.0028 | dimensionless | 2 | -1.24 | — | pdg_2024 | `PMElementaryParticlesDecay.Values.muOverECorrected_bounds` |
 | `tau_lifetime_s_undressed` | 2.9110e-13 | 2.9030e-13 ± 5.0e-16 | s | 2 | +1.60 | — | pdg_2024 | `PMHadronsDecay.TauHadronic.tauLifetime_bounds` |
@@ -1228,7 +1240,7 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 | `tau_lifetime_s_undressed` | total lifetime; tau -> all | B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading | PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings |
 | `tau_lifetime_s_dressed` | total lifetime; tau -> all | B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading | PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings |
 | `neutron_lifetime_e8` | total beta-channel lifetime; n -> p e nubar | finite-cube spectral template; no Coulomb or radiative dressing; unmargined finite channel; comparison stage |  |
-| `muon_lifetime_s` | total lifetime; mu -> e nu nubar | contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, X3 = -15.3), orders 4-6 bounded, W propagator (E8 M_W); E8 G_F and the canonical muon row (PMElementaryParticlesDecay.MuonDecay) |  |
+| `muon_lifetime_s` | total lifetime; mu -> e nu nubar | contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, tau loop, X3 = -18.3(1.6), muon loop at third order), orders 4-6 bounded, hadronic allowance, W propagator (E8 M_W); E8 G_F and the canonical muon row; hadronic terms are a model allowance, not an E8 input | lifetime average used in arXiv:2607.02657 eq. (20), 2.1969811(22) us; MuLan 2.1969803(22) us and PDG 2024 displayed separately |
 | `neutron_lifetime_s` | total beta-channel lifetime; n -> p e nubar | finite-cube spectral template; no Coulomb or radiative dressing; unmargined finite channel; comparison stage |  |
 | `neutron_lifetime_predicted_s` | inclusive beta-channel lifetime approximation; n -> p e nubar [gamma] | continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; raw V_ud squared times shared R = 32/33; g_A = 5/4 |  |
 | `pion_lifetime_predicted_s` | inverse muonic partial width; pi+ -> mu+ nu [gamma] comparison | two-body tree times the full radiative correction (supplied delta_pi = 0.0176); E8 G_F; dressed CKM q^2\|V_ud\|^2 (q^2 = 515/516); each factor counted once | partial reference = 26.033 ns / 0.9998770; uncertainty from 0.005 ns and BR error 0.0000004 in quadrature, rounded up; input correlations unavailable |

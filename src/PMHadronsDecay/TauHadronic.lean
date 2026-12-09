@@ -306,7 +306,7 @@ theorem Rtau_dressed_bounds :
     (3.592 : ℝ) < Rtau (vudDressed ^ 2) (vusDressed ^ 2) hMtau
       (deltaMs msOverMtauSq aMtau 0) deltaNPMid ∧
     Rtau (vudDressed ^ 2) (vusDressed ^ 2) hMtau
-      (deltaMs msOverMtauSq aMtau 0) deltaNPMid < (3.671 : ℝ) := by
+      (deltaMs msOverMtauSq aMtau 0) deltaNPMid < (3.6642 : ℝ) := by
   obtain ⟨hh1, hh2⟩ := hMtau_bounds
   obtain ⟨hd1, hd2⟩ := deltaMsMtau_bounds
   obtain ⟨hv1, hv2⟩ := vSumSqDressed_bounds
@@ -345,7 +345,7 @@ theorem RtauUndressed_bounds :
   Rtau_undressed_bounds
 
 theorem RtauDressed_bounds :
-    (3.592 : ℝ) < RtauDressed ∧ RtauDressed < (3.671 : ℝ) :=
+    (3.592 : ℝ) < RtauDressed ∧ RtauDressed < (3.6642 : ℝ) :=
   Rtau_dressed_bounds
 
 /-! ## `B_e` and the total tau lifetime -/
@@ -408,10 +408,10 @@ theorem tauLifetime_bounds :
   have hBd_pos : (0 : ℝ) < BeDressed := by linarith [hbd.1]
   constructor
   · constructor
-    · have hprod : (0.1771 : ℝ) * 2.1969723e-6 <
+    · have hprod : (0.1771 : ℝ) * 2.1969728e-6 <
           BeUndressed * PMElementaryParticlesDecay.Values.muonLifetimeSeconds :=
         mul_lt_mul'' hbu.1 hmu.1 (by norm_num) (by norm_num)
-      have hconst : (2.890e-13 : ℝ) * 1.3461e6 < 0.1771 * 2.1969723e-6 := by norm_num
+      have hconst : (2.890e-13 : ℝ) * 1.3461e6 < 0.1771 * 2.1969728e-6 := by norm_num
       have hU : (2.890e-13 : ℝ) * PMElementaryParticlesDecay.Values.universality <
           (2.890e-13 : ℝ) * 1.3461e6 :=
         mul_lt_mul_of_pos_left hu.2 (by norm_num)
@@ -419,9 +419,9 @@ theorem tauLifetime_bounds :
       rw [lt_div_iff₀ hupos]
       linarith
     · have hprod : BeUndressed * PMElementaryParticlesDecay.Values.muonLifetimeSeconds <
-          (0.1796 : ℝ) * 2.1969825e-6 :=
+          (0.1796 : ℝ) * 2.1969821e-6 :=
         mul_lt_mul'' hbu.2 hmu.2 hBu_pos.le hmupos.le
-      have hconst : (0.1796 : ℝ) * 2.1969825e-6 < (2.932e-13 : ℝ) * 1.3458e6 := by norm_num
+      have hconst : (0.1796 : ℝ) * 2.1969821e-6 < (2.932e-13 : ℝ) * 1.3458e6 := by norm_num
       have hU : (2.932e-13 : ℝ) * 1.3458e6 <
           (2.932e-13 : ℝ) * PMElementaryParticlesDecay.Values.universality :=
         mul_lt_mul_of_pos_left hu.1 (by norm_num)
@@ -429,10 +429,10 @@ theorem tauLifetime_bounds :
       rw [div_lt_iff₀ hupos]
       linarith
   · constructor
-    · have hprod : (0.1771 : ℝ) * 2.1969723e-6 <
+    · have hprod : (0.1771 : ℝ) * 2.1969728e-6 <
           BeDressed * PMElementaryParticlesDecay.Values.muonLifetimeSeconds :=
         mul_lt_mul'' hbd.1 hmu.1 (by norm_num) (by norm_num)
-      have hconst : (2.890e-13 : ℝ) * 1.3461e6 < 0.1771 * 2.1969723e-6 := by norm_num
+      have hconst : (2.890e-13 : ℝ) * 1.3461e6 < 0.1771 * 2.1969728e-6 := by norm_num
       have hU : (2.890e-13 : ℝ) * PMElementaryParticlesDecay.Values.universality <
           (2.890e-13 : ℝ) * 1.3461e6 :=
         mul_lt_mul_of_pos_left hu.2 (by norm_num)
@@ -440,9 +440,9 @@ theorem tauLifetime_bounds :
       rw [lt_div_iff₀ hupos]
       linarith
     · have hprod : BeDressed * PMElementaryParticlesDecay.Values.muonLifetimeSeconds <
-          (0.1798 : ℝ) * 2.1969825e-6 :=
+          (0.1798 : ℝ) * 2.1969821e-6 :=
         mul_lt_mul'' hbd.2 hmu.2 hBd_pos.le hmupos.le
-      have hconst : (0.1798 : ℝ) * 2.1969825e-6 < (2.936e-13 : ℝ) * 1.3458e6 := by norm_num
+      have hconst : (0.1798 : ℝ) * 2.1969821e-6 < (2.936e-13 : ℝ) * 1.3458e6 := by norm_num
       have hU : (2.936e-13 : ℝ) * 1.3458e6 <
           (2.936e-13 : ℝ) * PMElementaryParticlesDecay.Values.universality :=
         mul_lt_mul_of_pos_left hu.1 (by norm_num)

@@ -186,7 +186,8 @@ def expRefs : Key → List ExpRef
       ⟨GaugeReferences.wMassGeV, GaugeReferences.wMassSigmaGeV, "pdg_2024_world"⟩,
       ⟨80.4335, 0.0094, "cdf_2022"⟩]
   | .zMassUnc => [⟨GaugeReferences.zMassGeV, 0.0021, "pdg_2024"⟩]
-  | .muonLifetimeSeconds => [⟨2.1969811e-6, 0.0000022e-6, "pdg_2024"⟩, ⟨2.1969803e-6, 0.0000022e-6, "mulan_2013"⟩]
+  | .muonLifetimeSeconds => [⟨2.1969811e-6, 0.0000022e-6, "pdg_2024"⟩, ⟨2.1969803e-6, 0.0000022e-6, "mulan_2013"⟩,
+      ⟨2.1969811e-6, 0.0000022e-6, "arxiv_2607_02657"⟩]
   | _ => []
 
 /-- Comparison-error provenance; tau already includes its supplied branching-input error. -/
@@ -199,6 +200,7 @@ def comparisonNote (k : Key) : String :=
   | .kaonPionRatio => "ratio uses both muonic branching fractions; uncertainty propagated from frozen lifetimes/branches in quadrature, rounded up; input correlations unavailable"
   | .neutralPionFiniteLifetimeSeconds => "partial reference = 8.43e-17 s / 0.98823; uncertainty from 0.13e-17 s and BR error 0.00034 in quadrature, rounded up; input correlations unavailable"
   | .tauUniversality => "reference = tau_mu B_e / tau_tau with MuLan tau_mu, PDG 2024 tau_tau = 290.3(5) fs and B_e = 17.82(4)%; relative errors in quadrature"
+  | .muonLifetimeSeconds => "lifetime average used in arXiv:2607.02657 eq. (20), 2.1969811(22) us; MuLan 2.1969803(22) us and PDG 2024 displayed separately"
   | .tauBeUndressed | .tauBeDressed => "PDG 2024 tau electronic branching fraction 17.82(4)%; the same reference is used for both CKM readings"
   | .rTauUndressed | .rTauDressed => "PDG 2024 inclusive R_tau = 3.64(12); the same reference is used for both CKM readings"
   | .tauLifetimeUndressed | .tauLifetimeDressed => "PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings"

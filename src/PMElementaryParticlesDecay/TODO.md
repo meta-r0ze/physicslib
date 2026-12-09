@@ -8,15 +8,18 @@ Each decay is a six-pillar channel (`PersistenceMechanics.Decay.DecayChannel`; t
 The bridge is done ([OVERVIEW](OVERVIEW.md#substrate-to-continuum-bridge)). Open:
 
 1. **The muon's remaining corrections.** In place: the corrections add to the phase factor, the
-   massive-electron one-loop term, the two-loop electron-mass term and the coupling `α_e(m_μ)`
-   (`MuonDecay.radiativeFactor`). Open, each below the enclosure width:
-   - the hadronic two-loop term, `−0.042 (α/π)²` (about `−0.23 ppm`): needs the E8 hadron spectral
-     function (PMHadrons);
-   - our `Δq⁽²⁾ = +36.59 ppm` against MuLan's `+36.3 − 0.4`: reconcile the `0.3-0.5 ppm` (which `α`
-     multiplies `H2`; the hadronic and tau-loop terms);
-   - then read the midpoint residual as a test of the E8 `G_F` (the lifetime goes as `G_F⁻²`). Now
-     `2.1969774 us`, `−1.3` sigma against MuLan; the two open items above move it by about
-     `+1e-12 s` (to about `−0.8` sigma).
+   massive-electron one-loop term, the updated two-loop terms (`H2`, electron mass `−0.434 ppm`,
+   closed tau loop `−0.0032 ppm`), the third-order QED coefficient `X3 = −18.3(1.6)`, the closed
+   muon loop `+0.027 ppm`, and the coupling `α_e(m_μ)` (`MuonDecay.radiativeFactor`). The old
+   `Δq⁽²⁾ = +36.59 ppm` versus MuLan's `+36.3 ppm` gap was the `α(0)` versus MS-bar coupling
+   convention, not a missing term. Open, each below the enclosure width:
+   - the hadronic two-loop term, coefficient in `[-0.0440,-0.0416]` (about `−0.23 ppm`), and the
+     order-three allowance `[0,0.054] ppm`: model only in the true-value theorems, needs the E8
+     hadron spectral function (PMHadrons);
+   - then read the midpoint residual as a test of the E8 `G_F` (the lifetime goes as `G_F⁻²`). The
+     central enclosure midpoints `2.1969775 us` and the hadronic-inclusive true enclosure
+     `2.1969780 us`, about `−1.3` and `−1.1` sigma against MuLan; the implied `G_F` ratio is
+     `−0.72 ppm` at the true midpoint.
 
    The substrate's inclusive rate is one forward amplitude (`InclusiveRate.optical`), all orders at
    once; the loop expansion is its series in `α` (through three loops, orders four to six bounded).
@@ -33,8 +36,9 @@ The bridge is done ([OVERVIEW](OVERVIEW.md#substrate-to-continuum-bridge)). Open
    modelling choice. The substrate gives no cheaper route: a finite-lattice `LoopSeries.amplitudeCoeff`
    carries `O(a²)` artifacts and needs the same extrapolation. Effect `(α/π)⁴ ≈ 3e-11`. Low priority:
    reclassify once a published bound exists.
-5. **`c3` error.** `−15.3 ± 2.3` is a numerical uncertainty of a defined integral; the integral has
-   one value. Tighten from a newer evaluation if one appears; no E8 work.
+5. **`c3` error.** `X3 = −18.3 ± 1.6` (arXiv:2607.02657 eq. 10) supersedes the earlier
+   `−15.3 ± 2.3` (arXiv:2011.13654). It is a numerical uncertainty of a defined integral; the
+   integral has one value. Tighten from a newer evaluation if one appears; no E8 work.
 
 Related outside Decay: PMAction's polarization continuum matching (uses B1 and B6), PMConstants'
 W/Z remainder (about +0.009 in `Delta r`: vertex, box and Higgs terms, the same machinery at one

@@ -224,7 +224,7 @@ def bounds : Key → Rat × Rat
   | .tauBeUndressed => (0.1771, 0.1796)
   | .tauBeDressed => (0.1771, 0.1798)
   | .rTauUndressed => (3.599, 3.671)
-  | .rTauDressed => (3.592, 3.671)
+  | .rTauDressed => (3.592, 3.6642)
   | .tauLifetimeUndressed => (2.890e-13, 2.932e-13)
   | .tauLifetimeDressed => (2.890e-13, 2.936e-13)
   | .protonRadius => (0.8412356, 0.8412357)
@@ -259,7 +259,7 @@ def bounds : Key → Rat × Rat
   | .bRes => (15.3260359807, 15.3260359808)
   | .neutronSpectralFraction => (0.45, 1)
   | .neutronLifetimeE8 => (2.9e23, 8.0e23)
-  | .muonLifetimeSeconds => (2.1969723e-6, 2.1969825e-6)
+  | .muonLifetimeSeconds => (2.1969728e-6, 2.1969821e-6)
   | .neutronLifetimeSeconds => (3.7e2, 1.04e3)
   | .neutronLifetimePredicted => (923.37, 923.39)
   | .pionLifetimePredicted => (2.61592e-8, 2.61602e-8)
@@ -551,7 +551,7 @@ def Key.formula : Key → String
   | .pionLifetimePredicted => "PMHadronsDecay.ChargedCurrentRate.pionMuLifetimeSeconds"
   | .kaonMuLifetimeSeconds => "PMHadronsDecay.ChargedCurrentRate.kaonMuLifetimeSeconds"
   | .neutronLifetimePredicted => "PMHadronsDecay.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds"
-  | .muonLifetimeSeconds => "\\tau_\\mu=192\\pi^3/(G_F^2 m_\\mu^5 (f(r)+\\Delta q^{(1)}(r)+\\Delta q^{(2)})(1+\\frac{3}{5}m_\\mu^2/M_W^2))"
+  | .muonLifetimeSeconds => "\\tau_\\mu=192\\pi^3/(G_F^2 m_\\mu^5(1+\\Delta q/f(r))(1+\\frac{3}{5}m_\\mu^2/M_W^2)),\\ \\Delta q=\\sum_{i=1}^3\\Delta q^{(i)}+\\delta_{NP}"
   | .fermi => "G_F=\\frac{1}{\\sqrt2\\,v^2}"
   | .hubbleLate => "H_0^{\\rm late}=67.4\\,\\mathcal L"
   | .clusteringLate => "S_8^{\\rm late}=0.832/\\mathcal L"
@@ -579,8 +579,8 @@ structure DecayInfo where
 /-- These describe the existing source formulas; they do not apply new corrections. -/
 def Key.decayInfo : Key → Option DecayInfo
   | .muonLifetimeSeconds => some ⟨"total lifetime", "mu -> e nu nubar",
-      "contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, X3 = -15.3), orders 4-6 bounded, W propagator (E8 M_W)",
-      "E8 G_F and the canonical muon row (PMElementaryParticlesDecay.MuonDecay)"⟩
+      "contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, tau loop, X3 = -18.3(1.6), muon loop at third order), orders 4-6 bounded, hadronic allowance, W propagator (E8 M_W)",
+      "E8 G_F and the canonical muon row; hadronic terms are a model allowance, not an E8 input"⟩
   | .neutronLifetimeE8 | .neutronLifetimeSeconds => some ⟨"total beta-channel lifetime", "n -> p e nubar",
       "finite-cube spectral template; no Coulomb or radiative dressing", "unmargined finite channel; comparison stage"⟩
   | .neutronLifetimeUnified => some ⟨"total beta-channel lifetime", "n -> p e nubar",
@@ -651,7 +651,7 @@ def Key.caveat : Key → String
   | .kaonPionRatio => "G_F, m_mu^2 and the dressing cancel; |V_us|^2/|V_ud|^2 and the supplied radiative difference (1 + delta_K)/(1 + delta_pi) = 0.9932 (arXiv:1509.02220); the residual is f_K/f_pi = 70/59 against FLAG 1.1934; compare like partial widths"
   | .pionLifetimePredicted => "one charged-current normalization (PMHadronsDecay.ChargedCurrentRate): E8 G_F, f_pi = v/1890, dressed |V_ud| and the supplied full radiative correction delta_pi = 0.0176 (arXiv:1509.02220); replaces the fitted 32/33 factor; the residual is f_pi (the measurement implies 130.58(13) MeV against E8 130.275); comparison uses tau_pi/BR(mu nu [gamma])"
   | .kaonMuLifetimeSeconds => "E8 G_F, f_K = v/1593 and dressed |V_us|; supplied full radiative correction delta_K = 0.0107 (arXiv:1509.02220); shares comparison inputs with the scored kaon/pion width ratio"
-  | .muonLifetimeSeconds => "Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor through three loops; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.4 ppm; X3 = -15.3; orders 4-6 bounded by the true-value theorem; W factor within w_application; hadronic two-loop open (DecayPremises, Decay TODO)"
+  | .muonLifetimeSeconds => "Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor through three loops; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.434 ppm + tau loop -0.0032 ppm; X3 = -18.3(1.6); muon loop +0.027 ppm; hadronic order-2 coefficient in [-0.0440,-0.0416] and order-3 in [0,0.054] ppm are a model allowance (needs the E8 hadron spectral function); orders 4-6 bounded; W factor within w_application"
   | .neutronLifetimeSeconds => "unmargined finite channel; unit conversion using measured m_e and hbar c; broad interval (see neutron_lifetime_predicted_s)"
   | .neutronLifetimePredicted => "continuum route: the emitted electron is not confined, so its modes are the continuum limit of the lattice; phase space as for the muon, Fermi factor to first order (full factor 922.9 s); remaining gap: g_A (5/4 vs 1.2754) and the low-energy radiative correction"
   | .neutronLifetimeUnified => "3x3x3 spectral template (comparison): the continuum route without Coulomb to 0.6%; see neutron_lifetime_predicted_s"
@@ -776,7 +776,7 @@ def Key.leanFormula : Key → String
   | .bRes => "↑PMSubstrate.E8Values.nu - ↑PMSubstrate.E8Values.chi / (↑PMSubstrate.E8Values.sigma - ↑PMSubstrate.E8Values.chi) - Values.alpha"
   | .neutronSpectralFraction => "(1 * 1 * ∑ p ∈ PMElementaryParticlesDecay.betaOpenModes PMHadronsDecay.neutronCube PMHadronsDecay.neutronCutoff, PMElementaryParticlesDecay.betaSpectralWeight PMHadronsDecay.neutronCube (↑p.1 + 1) (↑p.2.1 + 1) (↑p.2.2 + 1)) / ∑ p, PMElementaryParticlesDecay.betaSpectralWeight PMHadronsDecay.neutronCube (↑p.1 + 1) (↑p.2.1 + 1) (↑p.2.2 + 1)"
   | .neutronLifetimeE8 => "1 / (PMHadronsDecay.betaHazardE8 * PMHadronsDecay.neutronSpectralFraction)"
-  | .muonLifetimeSeconds => "PMElementaryParticlesDecay.MuonDecay.treeLifetimeSeconds / (PMElementaryParticlesDecay.MuonDecay.radiativeFactor * PMElementaryParticlesDecay.MuonDecay.wFactor)"
+  | .muonLifetimeSeconds => "PMElementaryParticlesDecay.MuonDecay.treeLifetimeSeconds / ((1 + PMElementaryParticlesDecay.MuonDecay.deltaQ / PMElementaryParticlesDecay.MuonDecay.phaseFactor) * PMElementaryParticlesDecay.MuonDecay.wFactor)"
   | .neutronLifetimeSeconds => "PMHadronsDecay.neutronLifetimeE8 * PMElementaryParticles.PhysicalUnits.electronTime"
   | .neutronLifetimePredicted => "33 * (PMElementaryParticles.PhysicalUnits.electronTime * Real.pi ^ 3) / (91 * (Values.fermi 1 ^ 2 * (PMHadronsDecay.NeutronContinuum.neutronPhaseSpace + Real.pi * Values.alpha * PMHadronsDecay.NeutronContinuum.neutronCoulombLinear)))"
   | .pionLifetimePredicted => "PMHadronsDecay.ChargedCurrentRate.pionBaseSeconds / (PMFlavor.Values.q2 * PMFlavor.Values.vud ^ 2 * (1 + PMHadronsDecay.ChargedCurrentRate.deltaPi))"

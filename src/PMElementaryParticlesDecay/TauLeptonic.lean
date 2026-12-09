@@ -358,12 +358,12 @@ theorem tauTruncate_bounds {Δ : ℝ} (hΔ1 : (0 : ℝ) ≤ Δ) (hΔ2 : Δ ≤ 1
     nlinarith [hA2hi]
   have hA3hi : tauAPi ^ 3 ≤ (0.002366 : ℝ) ^ 3 :=
     pow_le_pow_left₀ (by linarith [hA.1]) hA.2.le 3
-  have hC3lo : (-2.34e-7 : ℝ) ≤ MuonDecay.threeLoop * tauAPi ^ 3 := by
+  have hC3lo : (-2.70e-7 : ℝ) ≤ MuonDecay.threeLoop * tauAPi ^ 3 := by
     unfold MuonDecay.threeLoop
     nlinarith [hA3hi]
   have hA3lo : (0.002356 : ℝ) ^ 3 ≤ tauAPi ^ 3 :=
     pow_le_pow_left₀ (by norm_num) hA.1.le 3
-  have hC3hi : MuonDecay.threeLoop * tauAPi ^ 3 ≤ (-1.70e-7 : ℝ) := by
+  have hC3hi : MuonDecay.threeLoop * tauAPi ^ 3 ≤ (-2.10e-7 : ℝ) := by
     unfold MuonDecay.threeLoop
     nlinarith [hA3lo]
   constructor
@@ -474,10 +474,10 @@ theorem universality_true (c4 c5 c6 rest m4 m5 m6 mrest : ℝ)
   have hT := tauSeriesWith_bounds (Δ := 2.68e-5) (by norm_num) (by norm_num)
     hc4 hc5 hc6 hrest
   have hfμ := MuonDecay.phase_bounds
-  have hrμ : (0.99580175 : ℝ) < muonRadiativeWith m4 m5 m6 mrest ∧
-      muonRadiativeWith m4 m5 m6 mrest < 0.99580195 := by
+  have hrμ : (0.9958008 : ℝ) < muonRadiativeWith m4 m5 m6 mrest ∧
+      muonRadiativeWith m4 m5 m6 mrest < 0.9958028 := by
     unfold muonRadiativeWith
-    exact MuonDecay.radiativeFactor_true_bounds MuonDecay.threeLoop m4 m5 m6 mrest
+    exact MuonDecay.radiativeFactor_true_bounds_qed MuonDecay.threeLoop m4 m5 m6 mrest
       (by norm_num [MuonDecay.threeLoop]) (by norm_num [MuonDecay.threeLoop])
       hm4 hm5 hm6 hmrest
   have hwμ := MuonDecay.wFactor_bounds
@@ -501,27 +501,27 @@ theorem universality_true (c4 c5 c6 rest m4 m5 m6 mrest : ℝ)
     have hP : MassiveWidth.phase rE * tauWFactor ≤ (0.99999934 : ℝ) * 1.000305 :=
       mul_le_mul he.2.le hwτ.2.le (by linarith) (by norm_num)
     linarith [hP, hT.2]
-  have hDlo : (0.99981294 : ℝ) * 0.99580175 * 1.000001074 ≤
+  have hDlo : (0.99981294 : ℝ) * 0.9958008 * 1.000001074 ≤
       MuonDecay.phaseFactor * (muonRadiativeWith m4 m5 m6 mrest * MuonDecay.wFactor) := by
-    have h1 : (0.99981294 : ℝ) * 0.99580175 ≤
+    have h1 : (0.99981294 : ℝ) * 0.9958008 ≤
         MuonDecay.phaseFactor * muonRadiativeWith m4 m5 m6 mrest :=
       mul_le_mul hfμ.1.le hrμ.1.le (by norm_num) (by linarith)
-    have h2 : (0.99981294 : ℝ) * 0.99580175 * 1.000001074 ≤
+    have h2 : (0.99981294 : ℝ) * 0.9958008 * 1.000001074 ≤
         (MuonDecay.phaseFactor * muonRadiativeWith m4 m5 m6 mrest) * MuonDecay.wFactor :=
       mul_le_mul h1 hwμ.1.le (by norm_num) (by linarith)
     simpa only [mul_assoc] using h2
   have hDhi : MuonDecay.phaseFactor * (muonRadiativeWith m4 m5 m6 mrest * MuonDecay.wFactor) ≤
-      (0.99981296 : ℝ) * 0.99580195 * 1.000001075 := by
+      (0.99981296 : ℝ) * 0.9958028 * 1.000001075 := by
     have h1 : MuonDecay.phaseFactor * muonRadiativeWith m4 m5 m6 mrest ≤
-        (0.99981296 : ℝ) * 0.99580195 :=
+        (0.99981296 : ℝ) * 0.9958028 :=
       mul_le_mul hfμ.2.le hrμ.2.le (by linarith) (by norm_num)
     have h2 : (MuonDecay.phaseFactor * muonRadiativeWith m4 m5 m6 mrest) * MuonDecay.wFactor ≤
-        (0.99981296 : ℝ) * 0.99580195 * 1.000001075 :=
+        (0.99981296 : ℝ) * 0.9958028 * 1.000001075 :=
       mul_le_mul h1 hwμ.2.le (by linarith) (by norm_num)
     simpa only [mul_assoc] using h2
   have hDpos : (0 : ℝ) <
       MuonDecay.phaseFactor * (muonRadiativeWith m4 m5 m6 mrest * MuonDecay.wFactor) := by
-    linarith [hDlo, (by norm_num : (0 : ℝ) < 0.99981294 * 0.99580175 * 1.000001074)]
+    linarith [hDlo, (by norm_num : (0 : ℝ) < 0.99981294 * 0.9958008 * 1.000001074)]
   have hq5nonneg : (0 : ℝ) ≤
       (PMFermionConstants.RowTemplate.tau / PMFermionConstants.RowTemplate.muon) ^ 5 :=
     pow_nonneg hqpos.le 5
@@ -540,12 +540,12 @@ theorem universality_true (c4 c5 c6 rest m4 m5 m6 mrest : ℝ)
   constructor
   · rw [lt_div_iff₀ hDpos]
     nlinarith [hqNlo, hDlo, (by norm_num : (1.3458e6 : ℝ) *
-      (0.99981294 * 0.99580175 * 1.000001074) <
+      (0.99981294 * 0.9958008 * 1.000001074) <
         (16.8176 : ℝ) ^ 5 * ((0.99999933 : ℝ) * 1.00030 + (-0.004284)))]
   · rw [div_lt_iff₀ hDpos]
     nlinarith [hqNhi, hDlo, (by norm_num : (16.8178 : ℝ) ^ 5 *
       ((0.99999934 : ℝ) * 1.000305 + (-0.004225)) <
-        (1.3461e6 : ℝ) * (0.99981294 * 0.99580175 * 1.000001074))]
+        (1.3461e6 : ℝ) * (0.99981294 * 0.9958008 * 1.000001074))]
 
 /-- Certified corrected ratio. Against 1.3486(38)e6 its pull is between -0.737 and -0.658. -/
 theorem universality_bounds : (1.3458e6 : ℝ) < universality ∧ universality < 1.3461e6 := by
@@ -604,7 +604,7 @@ theorem w_e_daughter (ρ : ℝ → ℝ) (hc : ContinuousOn ρ (Set.Icc 0 1))
   constructor <;> linarith [h.1, h.2]
 
 /-- The ratio bound on plain reals, with the common two-loop term `B2` and the three-loop
-coefficient `X3` in `[-17.6, -13.0]`. -/
+coefficient `X3` in `[-19.9, -16.7]`. -/
 theorem ratio_bounds (fm fe A Xm Xe Φm Φe Hm He B2 X3 : ℝ)
     (fm1 : (0.9724 : ℝ) < fm) (fm2 : fm < 0.97263) (fe1 : (0.99999933 : ℝ) < fe)
     (fe2 : fe < 0.99999934) (A1 : (0.002356 : ℝ) < A) (A2 : A < 0.002366)
@@ -612,7 +612,7 @@ theorem ratio_bounds (fm fe A Xm Xe Φm Φe Hm He B2 X3 : ℝ)
     (xe1 : (-1.8099 : ℝ) ≤ Xe) (xe2 : Xe ≤ -1.8097)
     (hΦm : (1.0003 : ℝ) ≤ Φm ∧ Φm ≤ 1.0003163) (hΦe : (1.000298 : ℝ) ≤ Φe ∧ Φe ≤ 1.0003092)
     (hB2lo : (3.742e-5 : ℝ) ≤ B2) (hB2hi : B2 ≤ 3.776e-5)
-    (hX3lo : (-17.6 : ℝ) ≤ X3) (hX3hi : X3 ≤ -13)
+    (hX3lo : (-19.9 : ℝ) ≤ X3) (hX3hi : X3 ≤ (-16.7 : ℝ))
     (hHm : |Hm| ≤ 1e-7) (hHe : |He| ≤ 1e-7) :
     (0.9725 : ℝ) < (fm * Φm + A * Xm + B2 + X3 * A ^ 3 + Hm) /
         (fe * Φe + A * Xe + B2 + X3 * A ^ 3 + He) ∧
@@ -623,24 +623,24 @@ theorem ratio_bounds (fm fe A Xm Xe Φm Φe Hm He B2 X3 : ℝ)
     pow_le_pow_left₀ hApos.le A2.le 3
   have hA3lo : (0.002356 : ℝ) ^ 3 ≤ A ^ 3 :=
     pow_le_pow_left₀ (by norm_num) A1.le 3
-  have hX3lo' : (-17.6 : ℝ) * (0.002366 : ℝ) ^ 3 ≤ X3 * A ^ 3 := by
-    have h1 : (-17.6 : ℝ) * A ^ 3 ≤ X3 * A ^ 3 :=
+  have hX3lo' : (-19.9 : ℝ) * (0.002366 : ℝ) ^ 3 ≤ X3 * A ^ 3 := by
+    have h1 : (-19.9 : ℝ) * A ^ 3 ≤ X3 * A ^ 3 :=
       mul_le_mul_of_nonneg_right hX3lo (pow_nonneg hApos.le 3)
-    have h2 : (-17.6 : ℝ) * (0.002366 : ℝ) ^ 3 ≤ (-17.6 : ℝ) * A ^ 3 := by
+    have h2 : (-19.9 : ℝ) * (0.002366 : ℝ) ^ 3 ≤ (-19.9 : ℝ) * A ^ 3 := by
       nlinarith [hA3hi]
     linarith
-  have hX3hiR : X3 ≤ (-13 : ℝ) := by linarith [hX3hi]
-  have hX3hi' : X3 * A ^ 3 ≤ (-13 : ℝ) * (0.002356 : ℝ) ^ 3 := by
-    have h1 : X3 * A ^ 3 ≤ (-13 : ℝ) * A ^ 3 :=
+  have hX3hiR : X3 ≤ (-16.7 : ℝ) := by linarith [hX3hi]
+  have hX3hi' : X3 * A ^ 3 ≤ (-16.7 : ℝ) * (0.002356 : ℝ) ^ 3 := by
+    have h1 : X3 * A ^ 3 ≤ (-16.7 : ℝ) * A ^ 3 :=
       mul_le_mul_of_nonneg_right hX3hiR (pow_nonneg hApos.le 3)
-    have h2 : (-13 : ℝ) * A ^ 3 ≤ (-13 : ℝ) * (0.002356 : ℝ) ^ 3 := by
+    have h2 : (-16.7 : ℝ) * A ^ 3 ≤ (-16.7 : ℝ) * (0.002356 : ℝ) ^ 3 := by
       nlinarith [hA3lo]
     linarith
-  have C3lo : (-2.34e-7 : ℝ) ≤ X3 * A ^ 3 := by
-    have h : (-2.34e-7 : ℝ) < (-17.6 : ℝ) * (0.002366 : ℝ) ^ 3 := by norm_num
+  have C3lo : (-2.70e-7 : ℝ) ≤ X3 * A ^ 3 := by
+    have h : (-2.70e-7 : ℝ) < (-19.9 : ℝ) * (0.002366 : ℝ) ^ 3 := by norm_num
     linarith
-  have C3hi : X3 * A ^ 3 ≤ (-1.70e-7 : ℝ) := by
-    have h : (-13 : ℝ) * (0.002356 : ℝ) ^ 3 < (-1.70e-7 : ℝ) := by norm_num
+  have C3hi : X3 * A ^ 3 ≤ (-2.10e-7 : ℝ) := by
+    have h : (-16.7 : ℝ) * (0.002356 : ℝ) ^ 3 < (-2.10e-7 : ℝ) := by norm_num
     linarith
   have P1l : (0.9724 : ℝ) * 1.0003 ≤ fm * Φm := mul_le_mul fm1.le hΦm.1 (by norm_num) (by linarith)
   have P1u : fm * Φm ≤ (0.97263 : ℝ) * 1.0003163 :=
@@ -724,9 +724,9 @@ theorem muOverE_true (Φm Φe Δm Δe
   have hB2hi : MuonDecay.twoLoop * tauAPi ^ 2 ≤ (3.776e-5 : ℝ) := by
     unfold MuonDecay.twoLoop
     nlinarith [hA2hi]
-  have hX3lo : (-17.6 : ℝ) ≤ MuonDecay.threeLoop := by
+  have hX3lo : (-19.9 : ℝ) ≤ MuonDecay.threeLoop := by
     unfold MuonDecay.threeLoop; norm_num
-  have hX3hi : MuonDecay.threeLoop ≤ (-13 : ℝ) := by
+  have hX3hi : MuonDecay.threeLoop ≤ (-16.7 : ℝ) := by
     unfold MuonDecay.threeLoop; norm_num
   have hHm : |tauHigher m4 m5 m6 restm| ≤ 1e-7 :=
     tauHigher_bounds m4 m5 m6 restm hm4 hm5 hm6 hrestm
