@@ -244,6 +244,8 @@ import PMAction.RealSpaceFourier
 import PMAction.StateCounting
 
 import PMAction.SpatialContinuum
+import PMAction.RealEmission
+import PMAction.SoftRegion
 
 import PMAction.VaryingFields
 

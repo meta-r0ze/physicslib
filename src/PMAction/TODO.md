@@ -29,13 +29,6 @@ The nucleon's labels: colour read up to shift, charge and baryon number absolute
   own update. The nucleon's binding Protocol and capacity value are Hadrons items. For colour, the
   overhead's bound is `AreaLawInput`.
 
-## Loop bridge (with Decay)
-
-The decay's one-loop rate on the substrate (Decay TODO, bridge track B4): the vertex kernels and
-their limit are done (`MassiveKernel`, `ShiftedKernel`, `ShiftedZone`, `SubstrateLimit`, `LoopWard`,
-`InclusiveRate`). Open: the real-emission numerators with `StateCounting.phaseSpace_tendsto`, and the
-joint limit (spacing and volume) in the soft-photon region.
-
 ## Minor
 
 - **Polarization continuum matching.** Compare the normalized primitive-period response tensor

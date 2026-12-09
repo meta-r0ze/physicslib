@@ -36,28 +36,19 @@ the shift costs `O(a²)` (`shifted_gap`), the combined kernel over the whole zon
 cancels by the loop Ward identity (`LoopWard.loop_ward`). U1 the inclusive rate is one forward
 quantity: virtual and real emission are pieces of one finite norm, so the photon-mass regulator and
 the Bloch-Nordsieck cancellation are not needed (PMAction `InclusiveRate.optical`). U2 phase-space
-sums of continuous integrands converge (`StateCounting.phaseSpace_tendsto`). The value of the
+sums of continuous integrands converge (`StateCounting.phaseSpace_tendsto`). B4 (i, ii) real emission and the joint limit: above a photon cut the substrate's energies are uniformly the continuum's and the mode sums converge with the spacing tied to the torus (`RealEmission.substrate_rate_tendsto`, `StateCounting.phaseSpace_uniform`); below it the share is `O(δ²)` at every torus (`SoftRegion.soft_share_le`, from the lattice sum `inv_sum_le` and the photon energy floor `kin_lower`); together the inclusive rate converges (`SoftRegion.joint_limit`). The tree amplitude's bounds (Lipschitz, eikonal, recoil) are mathematics. The value of the
 continuum inclusive integral (`= F1`, integral `π² − 25/4`) is mathematics (`DecayPremises`).
 
-**Open, in order** (B4 is the critical path; B6 to B9 need its integrand):
-1. **B4 The substrate's one-loop rate is the continuum's** (the last `model` premise of the
-   radiative factor). (i) The Dirac numerators: constant and linear numerators are done
-   (PMAction `SubstrateLimit.vertex_tendsto`, by dominated convergence with the spacing-uniform bound
-   `combined_lower_uniform`); the quadratic (UV) numerator as the vertex minus the self-energy is done
-   (`SubstrateLimit.vertex_diff_tendsto`: the leading `|k|²` cancels, `combined_sub_le`). Open: the
-   real-emission numerators (`StateCounting.phaseSpace_tendsto`). (ii) The joint
-   limit, spacing to zero and volume to infinity, in the soft-photon region: at every finite torus
-   the inclusive rate is one finite norm (`InclusiveRate.optical`), so no subtraction is needed;
-   what remains is that the soft region's share is uniform in the two limits.
-2. **B6 The electron loop.** (a) Tails by explicit majorants (the monotone brackets are
+**Open, in order** (B6 to B9 use B4's integrand):
+1. **B6 The electron loop.** (a) Tails by explicit majorants (the monotone brackets are
    `Quadrature.antitone_bracket`, `monotone_bracket`); (b) the electron loop's dispersive form as a
    theorem: the dressed photon's spectral weight is a substrate quantity, and the inclusive rate with
    it is one forward quantity (`InclusiveRate.optical`), so `∫ ρ(λ²) Gamma1(λ)` follows; (c) the
    `Gamma1` envelope, then 3.22034.
-3. **B7 Photonic two loop**, from B4's integrand. Do not tune.
-4. **B8 Tau thresholds.** Running is additive over scale intervals (`LoopMeasure.log_shell`); state
+2. **B7 Photonic two loop**, from B4's integrand. Do not tune.
+3. **B8 Tau thresholds.** Running is additive over scale intervals (`LoopMeasure.log_shell`); state
    decoupling (a lepton runs only above its mass) and the massive-daughter corrections.
-5. **B9 Muon lifetime enclosure**, from B4 to B7.
+4. **B9 Muon lifetime enclosure**, from B4 to B7.
 
 Related outside Decay: PMAction's polarization continuum matching (uses B1 and B6), PMConstants'
 W/Z remainder (about +0.009 in `Delta r`: vertex, box and Higgs terms, the same machinery at one
