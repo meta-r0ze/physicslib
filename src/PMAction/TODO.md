@@ -46,8 +46,10 @@ fixed-mass energy reading (`detuneFor`, `lightGap_detuneFor`, `charged_energy_un
 `etaBound_tendsto`).
 
 The tick is the aligned-root word: `RootTick.root_tick_exp` (the word is `exp(-iτH)` up to `Cτ²`,
-uniform in momentum). The cubic split tick and its vacuum machinery are retired (2026-12-09; git
-history). The on-site pieces they shared live in `WallCoin`; the generic stencil in `SplitUpdate`.
+uniform in momentum). Along the clock axis (`ClockAxis`, tick `τ = a`) the line is a 4D Euclidean
+kernel: `RootPropagator.kernel_limit`, `euclidean_limit`, `kernel_periodic`, `kernel_isUnit`. The
+physical record tick (`ClockScale.recordTick = 1/43`) is not tied to `a`.
+The cubic split tick and its vacuum machinery are retired (2026-12-09; git history). The on-site pieces they shared live in `WallCoin`; the generic stencil in `SplitUpdate`.
 
 1. `NativeExternal.wall_block` and `SpinorVertex` state the cubic restriction; the decay cites the
    root versions. Keep them as named restrictions or retire them.
@@ -62,17 +64,7 @@ history). The on-site pieces they shared live in `WallCoin`; the generic stencil
    | `PMAction/SignedSpectrum` | `pairing`, `signed_charpoly`, `signed_multiplicity`, `lightEnergy`, `heavyEnergy`, `kineticNorm` | move to root line with `|v|²` |
    | `PMAction/SpatialContinuum` | `branches`, `kineticNorm`, `wilson`, `momentum`, `light_continuum`, `light_tendsto` | move to root line; keep `psq` |
    | `PMAction/WallLatticeSpectrum` | `latticeMomentum`, `concrete_hamiltonian`, `lattice_branches`, `lightGapSq` | keep as named cubic restriction |
-3. **The 4D Euclidean propagator** (the last clock-slice item). `ClockAxis` puts the walk's clock on
-   D₄ coordinate `0` with tick `τ = a`; `RootTick.root_tick_exp` gives the tick. Remaining: write the
-   fermion line as a 4D Euclidean propagator and compare it with the Reisz form.
-
-   ```lean
-   theorem root_tick_propagator_reisz (a m0 : ℝ) (k : Fin 3 → ℝ) :
-       ‖RootTick.euclideanPropagator a m0 k - continuumPropagator a m0 k‖ ≤ C * a ^ 2
-   ```
-   The physical record tick (`ClockScale.recordTick = 1/43`) is not tied to `a`; that calibration
-   stays open.
-4. `StateIdentification` carries the imports of the retired `RealSpaceFourier` chain (to keep its
+3. `StateIdentification` carries the imports of the retired `RealSpaceFourier` chain (to keep its
    importers building). Prune them to what it uses.
 
 ## Minor

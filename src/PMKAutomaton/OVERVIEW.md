@@ -42,6 +42,7 @@ update multiplies three directional factors and an on-site coin.
 | Root orbits | `same_orbit_iff`, `root_kind_counts` | Three orbits, sizes 6/6/12 |
 | Clock axis | `ClockAxis.clock_is_coordinate_zero`, `roots_match` | `clockReading = chart 0 / 2`; the 24 roots map bijectively to `D4Gauge.roots`, forward/back/silent to `vec 0 = 1/-1/0` |
 | Root tick | `RootTick.root_tick_exp` | the ordered aligned-root tick is `exp(-iτH)` up to `Cτ²` for `0 ≤ τ ≤ 1`; `C` does not depend on `k` |
+| 4D Euclidean kernel | `RootPropagator.kernel_limit`, `euclidean_limit`, `kernel_periodic`, `rootTick_unitary`, `kernel_isUnit` | `(e^{−iτz} − U)/τ → −i(z − H)` up to `Cτ`, uniform in `k`; at `z = −ik₀` the limit is `−k₀ + iH`; period `2π/τ` in real `z`; invertible at every `k₀ ≠ 0` |
 | Fourier transport | `hop_plane`, `unitary_sector_intertwiner`, `homogeneous_sector_charpoly` | Equal spectra on a common homogeneous domain |
 
 ## Full clock-root symmetries
