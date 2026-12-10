@@ -24,12 +24,18 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
 
 ## Flavor-native (doable now)
 
-- **|Vcb|'s path (lead in Lean, `PromotionPath`).** `Z − Dπ` is one node leg with the sphere's
-  covering `πD = 2πχ` saved (`covering_saved`: the envelope at period `Δ − D`, which is why the
-  pillar form `Z_p(1)/Z_p(T − D)` matched), and `π + χ` is a one-cell envelope (`vcb_eq`). Read by
-  `HalfTurnAperture`'s Ohm law, the promotion moves a one-cell envelope along one leg whose closing
-  path the reference owns. Open: derive why one leg (the jump has two) and why the aperture is one
-  cell (capacity promotion moves an envelope, a jump a point: PM-4's types).
+- **The node crossings' one premise (|Vcb| and the 13 leg).** Both node paths now rest on one
+  premise, `TransferGraph`'s adjacency: a hop of a class on the reference's wall starts inside the
+  node's refresh, a hop on the other wall enters and leaves the node. With it:
+  * the jump (|V_ub|, `VubSeriesPath`): two legs, derived as the class vertex's degree
+    (`LinkKronComparison.two_leg_from_incidence`, Kron), plus the unit boundary `π` it crosses
+    between the walls (Barbier); unit aperture (a coordinate jump moves a point);
+  * the promotion (|V_cb|, `PromotionPath`): one leg, the other inside the node's refresh; no wall
+    crossed; the reference owns the closing path, so the covering `πD = 2πχ` is saved
+    (`covering_saved`: envelope at `Δ − D`); aperture a one-cell envelope `π + χ` (a capacity
+    promotion moves an envelope) (`vcb_eq`).
+  Open: derive the adjacency premise (KA: the node's refresh and which hops start inside it), and
+  the one-cell aperture.
 - **The lepton 23 balance.** The lepton 23 entry is a balance, not a path: maximal `1/2 = 1/χ`
   (`PMNSGeometry.bareBisection`, the μ-τ balance of the sum rule `ReferenceFlavour.paper_on_rule`)
   plus a share `π/42`. Derive the balance, then the share (`42` reads as `2(ν + σ)` or `T − 1`;
@@ -39,8 +45,6 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
   always the half-turn; a full turn over `T − 1` has no role in the library). So `21 = ν + σ` (the
   sector's carriers plus the `σ` directions a line part holds, `StrangeCarrier.lineFootprint`; the
   same `ν + σ` as PMAtoms `AlphaFinite.alphaCostScale`). Derive which channels a 23 transfer may use. The quark 23 has no balance (FC's second and third rows are hierarchical).
-- **The 13 leg reading.** `readout_quark_13` reads the series path `[Z, Z, π]` as `G`; derive why the
-  other-wall jump has two node legs and one boundary (`TransferAmplitude`, `VubSeriesPath`).
 - **Frames** (no longer blocked: the address tie is the wall-name convention, the glue steps are
   `GenerationCurrent`, the family order is FC `MassHop.ladder_order`). Whether the observed matrix is `J` or `U_uᴴ J U_d`
   (`ReferenceSelection.invariant_cost_tie`, `NativeMassBasis.diagonalizes_link`); the wire's three
