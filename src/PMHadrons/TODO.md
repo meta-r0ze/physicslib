@@ -169,6 +169,10 @@ small rest terms.
   ground mode. Candidates to test next: a whole-level (hold) difference between N and Δ, for example
   the Δ as an open or near-failure hold (strong `Nπ` decay); or a spin-dependent part of the
   carrier's own wall/hop readout (Wilson projector `(1 ∓ γ)` at the wall).
+- **Measured N–Δ in `PionCloud` (open).** `PMHadronsDecay/PionCloud.lean` takes the Δ 293 MeV
+  above N in its intermediate states (`jND`, `jDD`), a measured input in `src`. Replace it with the
+  Δ's derived rest once the Δ has its own pillar assignment. If that rest is compared with data,
+  use the Δ pole (about 1210 MeV, so about 270 MeV above N), not the Breit–Wigner 1232 MeV.
 - **N–Δ as Protocol (superseded reading, kept for the record).** Inside the wall the colour
   coupling is perturbative (`α = 1/π` gives about `20` MeV of contact); the pion cloud gives `0–90`
   MeV. The rest, about `270` MeV, is what the OVERVIEW pillar table calls "N–Δ is a Protocol value":
