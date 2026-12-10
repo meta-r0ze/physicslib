@@ -75,4 +75,40 @@ theorem coreMoment_neutron :
   rw [div_div_eq_mul_div]
   ring
 
+/-- The strange part's share of the Λ: a light part's share of the nucleon, `(m_p + m_n)/6`,
+plus the closed line-part cost `(σ/2)α⁻¹` (`HadronForm.lineCost`). In `m_e`. -/
+def strangeShare : ℝ :=
+  (CompositeMasses.proton + CompositeMasses.neutron) / 6 +
+    (PMSubstrate.E8Values.sigma : ℝ) / 2 * PMSubstrate.geometricIndex
+
+/-- The Λ's core moment in nuclear magnetons: the strange carrier, charge `−1/3`, read at its
+share. -/
+def lambdaCore : ℝ := -(1 / 3) * (CompositeMasses.proton / strangeShare)
+
+theorem strangeShare_bounds : (955.0627 : ℝ) < strangeShare ∧ strangeShare < 955.0628 := by
+  unfold strangeShare
+  rw [PMSubstrate.E8Values.sigma_eq]
+  have hp := CompositeMasses.proton_value
+  have hn := CompositeMasses.neutron_value
+  have hg := PMElementaryParticles.SharedUnits.g_b
+  push_cast
+  constructor <;> linarith [hp.1, hp.2, hn.1, hn.2, hg.1, hg.2]
+
+theorem lambdaCore_bounds : (-0.64085 : ℝ) < lambdaCore ∧ lambdaCore < -0.64084 := by
+  unfold lambdaCore
+  have hs := strangeShare_bounds
+  have hp := CompositeMasses.proton_value
+  have hpos : (0 : ℝ) < strangeShare := by linarith [hs.1]
+  constructor
+  · -- −0.64085 < −(1/3)(p/s)  ⇔  p/s < 1.92255
+    have : CompositeMasses.proton / strangeShare < 1.92255 := by
+      rw [div_lt_iff₀ hpos]
+      nlinarith [hs.1, hp.2]
+    linarith
+  · -- −(1/3)(p/s) < −0.64084  ⇔  1.92252 < p/s
+    have : (1.92252 : ℝ) < CompositeMasses.proton / strangeShare := by
+      rw [lt_div_iff₀ hpos]
+      nlinarith [hs.2, hp.1]
+    linarith
+
 end PMHadrons.MagneticShare
