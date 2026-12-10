@@ -265,7 +265,7 @@ def bounds : Key → Rat × Rat
   | .bRes => (15.3260359807, 15.3260359808)
   | .neutronSpectralFraction => (0.45, 1)
   | .muonLifetimeSeconds => (2.1969728e-6, 2.1969821e-6)
-  | .neutronLifetimePredicted => (879.82, 880.08)
+  | .neutronLifetimePredicted => (881.41, 881.68)
   | .pionLifetimePredicted => (2.61592e-8, 2.61602e-8)
   | .kaonMuLifetimeSeconds => (1.99692e-8, 1.99700e-8)
   | .kaonPionRatio => (1.309978, 1.309980)
@@ -588,7 +588,7 @@ def Key.decayInfo : Key → Option DecayInfo
       "E8 G_F and the canonical muon row; hadronic terms are a model allowance, not an E8 input"⟩
   | .neutronLifetimePredicted => some ⟨"inclusive beta-channel lifetime approximation", "n -> p e nubar [gamma]",
       "continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted",
-      "dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2857 from the carrier and its pion cloud (PionCloud); outer radiative correction (about -1.5%) not included"⟩
+      "dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2843 from the carrier and its pion cloud (PionCloud); outer radiative correction (about -1.5%) not included"⟩
   | .pionFiniteWidth => some ⟨"muonic partial width", "pi+ -> mu+ nu",
       "two-body tree; all finite modes open", "no CKM or radiative factor; intermediate"⟩
   | .pionFiniteLifetime | .pionFiniteLifetimeSeconds => some ⟨"inverse muonic partial width", "pi+ -> mu+ nu",

@@ -32,8 +32,8 @@ its short-distance part is `ShortDistanceRunning`'s `R − 1 = 0.0212`. `E₀ = 
 * `coulomb_linear_integral`: the leading term of the Fermi factor, `F ≈ 1 + παE/p`, adds
   `πα ∫₁^{E₀} E²(E₀−E)² dE = πα (E₀−1)³(E₀²+3E₀+6)/30`.
 * `neutronContinuum_rate`: the lifetime has the rate above.
-* `neutronLifetimeContinuumSeconds_bounds`: `909.31–909.58 s` without the Coulomb pull;
-  `neutronLifetimeContinuumCoulombSeconds_bounds`: `879.82–880.08 s` with its leading term
+* `neutronLifetimeContinuumSeconds_bounds`: `910.95–911.24 s` without the Coulomb pull;
+  `neutronLifetimeContinuumCoulombSeconds_bounds`: `881.41–881.68 s` with its leading term
   (measured `878.4 s`). The full Fermi factor lowers it by about `0.5 s`
   (`tools/beta_channel_modes.py`).
 
@@ -172,7 +172,7 @@ def secondsOf (x : ℝ) : ℝ :=
 /-- `1 + 3 g_A²` with the dressed `g_A`. -/
 def axialFactor : ℝ := 1 + 3 * PionCloud.gA ^ 2
 
-theorem axialFactor_bounds : (5.958302 : ℝ) < axialFactor ∧ axialFactor < 5.959845 := by
+theorem axialFactor_bounds : (5.9475 : ℝ) < axialFactor ∧ axialFactor < 5.94906 := by
   have h := PionCloud.gA_bounds
   have hp : (0 : ℝ) < PionCloud.gA := by linarith [h.1]
   unfold axialFactor
@@ -342,9 +342,9 @@ private lemma seconds_bounds {f lo hi a b : ℝ} (hlo : lo < f) (hhi : f < hi) (
   · rw [div_lt_iff₀ hB0]
     linarith
 
-/-- **The E8 neutron on the continuum route, no Coulomb pull: `909.31–909.58 s`.** -/
+/-- **The E8 neutron on the continuum route, no Coulomb pull: `910.95–911.24 s`.** -/
 theorem neutronLifetimeContinuumSeconds_bounds :
-    (909.31 : ℝ) < neutronLifetimeContinuumSeconds ∧ neutronLifetimeContinuumSeconds < 909.58 := by
+    (910.95 : ℝ) < neutronLifetimeContinuumSeconds ∧ neutronLifetimeContinuumSeconds < 911.24 := by
   obtain ⟨h1, h2⟩ := neutronPhaseSpace_bounds
   obtain ⟨n1, n2⟩ := neutronNorm_bounds
   obtain ⟨g1, g2⟩ := axialFactor_bounds
@@ -354,11 +354,11 @@ theorem neutronLifetimeContinuumSeconds_bounds :
   have hx2 := mul_lt_mul'' hna2 h2 (by nlinarith) (by linarith)
   exact seconds_bounds hx1 hx2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- **With the Fermi factor's leading term: `879.82–880.08 s`** (measured `878.4 s`; the electron's
+/-- **With the Fermi factor's leading term: `881.41–881.68 s`** (measured `878.4 s`; the electron's
 outer radiative correction, about `−1.5%`, is not included). -/
 theorem neutronLifetimeContinuumCoulombSeconds_bounds :
-    (879.82 : ℝ) < neutronLifetimeContinuumCoulombSeconds ∧
-      neutronLifetimeContinuumCoulombSeconds < 880.08 := by
+    (881.41 : ℝ) < neutronLifetimeContinuumCoulombSeconds ∧
+      neutronLifetimeContinuumCoulombSeconds < 881.68 := by
   obtain ⟨f1, f2⟩ := neutronPhaseSpace_bounds
   obtain ⟨c1, c2⟩ := neutronCoulombLinear_bounds
   have hpi := SharedUnits.pi_b

@@ -21,7 +21,7 @@ Single import for the hadron decay values that `PMAtoms` and `e8p` use. Masses a
   `m_e` and MeV bounds.
 * Lifetimes, all on one charged-current normalization (`ChargedCurrentRate`):
   `neutronLifetimeContinuumCoulombSeconds` (the E8 neutron: continuum route with the Fermi factor's
-  leading term, `879.82–880.08 s`), `neutronLifetimeContinuumSeconds` (no Coulomb, `909.31–909.58 s`),
+  leading term, `881.41–881.68 s`), `neutronLifetimeContinuumSeconds` (no Coulomb, `910.95–911.24 s`),
   `pionMuLifetimeSeconds`, `kaonMuLifetimeSeconds` and `kaonPionRatioRadiative`,
   `neutralPionFiniteLifetimeSeconds`, with bounds; `kaonPionWidthRatio` (tree ratio).
 * Tau hadronic width: `RtauUndressed`, `RtauDressed`, `BeUndressed`, `BeDressed`,
