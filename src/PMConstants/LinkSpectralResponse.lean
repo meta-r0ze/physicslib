@@ -10,12 +10,6 @@ noncomputable section
 namespace PMConstants.LinkSpectralResponse
 open Matrix Finset PMAction PMAction.LinkExpansion
 
-namespace HermitianTransport
-export PMAction.HermitianTransport
-  (basis basis_left basis_right generated transport
-   diagonal_unitary transport_unitary transport_zero radius radius_pos
-   small_eigenphases coefficient coefficient_nonneg controlled_response)
-end HermitianTransport
 
 /-- The supplied scalar-link generator is Hermitian for every real field value. -/
 theorem theta_hermitian (g gp W₁ W₂ W₃ B : ℝ) :

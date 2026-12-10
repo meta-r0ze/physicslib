@@ -7,7 +7,7 @@ readout and repair semantics as physical inputs. -/
 noncomputable section
 namespace PMConstants.MeanTraceResponse
 open Matrix Finset PMAction PMAction.LinkExpansion
-open PMAction.InterferenceReadout LinkSpectralResponse.HermitianTransport
+open PMAction.InterferenceReadout PMAction.HermitianTransport
 variable {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
 variable {H : Matrix n n ℂ}
 

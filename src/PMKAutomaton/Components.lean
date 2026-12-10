@@ -509,7 +509,7 @@ structure Readout (n : Type*) [Fintype n] [DecidableEq n]
   margin : ∀ x : ℝ, 0 ≤ DiagonalReadout.flag x ∧ DiagonalReadout.flag x ≤ 1
   map : ∀ {H : Matrix n n ℂ} (hH : H.IsHermitian) (q : n → ℝ),
     H = Matrix.diagonal (fun i => (q i : ℂ)) → ∀ (t : ℝ) (φ : n → ℂ),
-    CommonResponse.stateFlag (LinkSpectralResponse.HermitianTransport.transport hH t) φ =
+    CommonResponse.stateFlag (PMAction.HermitianTransport.transport hH t) φ =
       ∑ c, Complex.normSq (φ c) * DiagonalReadout.flag (t * q c)
   protocol : ∀ U : Matrix n n ℂ,
     (BranchPulseContract.program.map (BranchPulseContract.decode U)).prod =

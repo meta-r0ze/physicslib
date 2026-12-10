@@ -60,7 +60,7 @@ as its controlled leading mean response, on the common sixteen-state space. -/
 theorem joint_mean_response (A : Matrix (Fin 2) (Fin 2) ℂ)
     (B : Matrix (Fin 3) (Fin 3) ℂ) (b ε : ℝ)
     (hA : A.IsHermitian) (hB : B.IsHermitian)
-    (he : |ε| ≤ LinkSpectralResponse.HermitianTransport.radius (joint_hermitian A B b hA hB)) :
+    (he : |ε| ≤ PMAction.HermitianTransport.radius (joint_hermitian A B b hA hB)) :
     |PMAction.InterferenceReadout.meanFlag
         (NormedSpace.exp (((ε : ℂ)*Complex.I) • joint A B b))-
       ε^2*((joint A B b*joint A B b).trace.re/64)| ≤
@@ -85,8 +85,8 @@ theorem packet_response (A : Matrix (Fin 2) (Fin 2) ℂ)
   have hk : K.IsHermitian := by
     change (onPacket (joint A B b))ᴴ=onPacket (joint A B b)
     rw [onPacket_star,(joint_hermitian A B b hA hB).eq]
-  refine ⟨LinkSpectralResponse.HermitianTransport.radius hk,MeanTraceResponse.coefficient hk,
-    LinkSpectralResponse.HermitianTransport.radius_pos hk,MeanTraceResponse.coefficient_nonneg hk,?_⟩
+  refine ⟨PMAction.HermitianTransport.radius hk,MeanTraceResponse.coefficient hk,
+    PMAction.HermitianTransport.radius_pos hk,MeanTraceResponse.coefficient_nonneg hk,?_⟩
   intro ε he
   have h := MeanTraceResponse.exponential_mean hk he
   have hr : (K*K).trace.re=4*(A*A).trace.re+4*(B*B).trace.re+(10/3)*b^2 := by

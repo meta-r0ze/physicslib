@@ -185,10 +185,10 @@ def colourRepresentation : unitary (Matrix (Fin 3) (Fin 3) ℂ) →* unitary M w
 
 /-- Real-parameter hypercharge transport; no period or global gauge quotient
 is selected merely by this definition. -/
-def hypercharge (t : ℝ) : M := LinkSpectralResponse.HermitianTransport.transport charge_hermitian t
+def hypercharge (t : ℝ) : M := PMAction.HermitianTransport.transport charge_hermitian t
 
 theorem hypercharge_unitary (t : ℝ) : hypercharge t ∈ unitary M :=
-  LinkSpectralResponse.HermitianTransport.transport_unitary _ _
+  PMAction.HermitianTransport.transport_unitary _ _
 
 open scoped Matrix.Norms.Operator in
 theorem weak_hypercharge (U : Matrix (Fin 2) (Fin 2) ℂ) (t : ℝ) :

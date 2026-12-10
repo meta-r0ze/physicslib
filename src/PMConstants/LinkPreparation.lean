@@ -37,12 +37,12 @@ leading-order equality. Preparation is diagonal; coherent densities are outside
 this definition and theorem. -/
 theorem stationary_evolution (p : ι → ℝ) (H : Matrix ι ι ℂ) (hH : H.IsHermitian)
     (hs : density p*H=H*density p) (t : ℝ) :
-    let U := LinkSpectralResponse.HermitianTransport.transport hH t
+    let U := PMAction.HermitianTransport.transport hH t
     U*density p*Uᴴ=density p := by
   intro U
   have hc : Commute (density p) H := hs
   have he := (hc.smul_right ((t : ℂ)*Complex.I)).exp_right
-  have hu : U*Uᴴ=1 := (LinkSpectralResponse.HermitianTransport.transport_unitary hH t).2
+  have hu : U*Uᴴ=1 := (PMAction.HermitianTransport.transport_unitary hH t).2
   have he' : density p*U=U*density p := by
     simpa only [U,PMAction.LinkEvolution.transport_eq_exp] using he.eq
   rw [← he',Matrix.mul_assoc,hu,mul_one]

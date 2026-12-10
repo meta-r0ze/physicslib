@@ -5,7 +5,7 @@ No equal sector normalization or uniform ensemble is inserted. -/
 noncomputable section
 namespace PMConstants.WeightedReadoutResponse
 open Matrix Finset PMAction PMAction.InterferenceReadout
-open LinkSpectralResponse LinkSpectralResponse.HermitianTransport
+open LinkSpectralResponse PMAction.HermitianTransport
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 def score (p : n → ℝ) (U : Matrix n n ℂ) : ℝ := ∑ i, p i*flagProbability U i

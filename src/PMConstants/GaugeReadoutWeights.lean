@@ -59,9 +59,9 @@ theorem actual_response (w : Ty → ℝ) (hw : ∀ t, 0 ≤ w t) (X : M)
     change (onPacket X)ᴴ=onPacket X
     rw [onPacket_star,hX.eq]
   have hp : ∀ v, 0 ≤ CarrierReadoutOrbits.typed w v := fun v => hw _
-  refine ⟨LinkSpectralResponse.HermitianTransport.radius hk,
+  refine ⟨PMAction.HermitianTransport.radius hk,
     WeightedReadoutResponse.coefficient (CarrierReadoutOrbits.typed w) hk,
-    LinkSpectralResponse.HermitianTransport.radius_pos hk,
+    PMAction.HermitianTransport.radius_pos hk,
     WeightedReadoutResponse.coefficient_nonneg _ hp hk,?_⟩
   intro ε he
   have h := WeightedReadoutResponse.exponential _ hp hk he
