@@ -155,9 +155,9 @@ scope). Open:
 
 ## 5. Lifetimes
 
-- A Lean statement of each composite's first open channel class (strong, electromagnetic, weak)
-  from its labels (needs the flavour content of the lighter cohorts). The classification is in the
-  OVERVIEW.
+- Done in part (`ChannelClass`): the class of an allowed channel from labels. Left: the photon
+  as a `Species` (π⁰ → γγ), the Δ (strong), and "first open" (the class of the lightest allowed
+  channel for each species).
 
 ## 6. Common colour read scale μ*
 

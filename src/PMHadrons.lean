@@ -1,5 +1,6 @@
 import PMHadrons.Nucleon
 import PMHadrons.Particle
+import PMHadrons.ChannelClass
 import PMHadrons.CompositeMasses
 import PMHadrons.HadronRest
 import PMHadrons.SingletReference
