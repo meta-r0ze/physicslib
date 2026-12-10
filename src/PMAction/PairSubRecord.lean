@@ -61,7 +61,7 @@ theorem singletPairStates_eq : singletPairStates = 1 := by decide
 signed form, as the atomic contact term is signed in `S₁·S₂` (PMAtoms `Hyperfine`). Within one
 flavour content only flips matter; across contents the credit of the spin-0 pairs does
 (PMHadrons `SpinFlip`). -/
-def unitPrice (states : ℕ) (line rᵢ rⱼ : ℝ) : ℝ := (states : ℝ) * line * rᵢ * rⱼ / 4
+noncomputable def unitPrice (states : ℕ) (line rᵢ rⱼ : ℝ) : ℝ := (states : ℝ) * line * rᵢ * rⱼ / 4
 
 /-- **The price of one flip** with full lines: one line per held state, scaled by the parts' mass
 ratios `rᵢ = m_l/mᵢ`. -/
