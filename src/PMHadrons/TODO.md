@@ -213,9 +213,29 @@ small rest terms.
   one carrier-pair exchange by its spin alignment inside a closed composite. Neither FC's Protocol
   (structural saving, return coordination) nor the substrate's `−1/(R_M − σ)` is it as written. Once
   derived, the same price fixes Σ, Ξ, Ω (the constituent-form check) and the Λ–Σ split.
-- **Mesons are near failure.** Short-lived composites may have all six pillars with one close to
-  failing (the open decay channel, PMHadronsDecay "the missing pillar"). Test: does a meson's
-  missing or small slot track its width (π⁰ `8.5e-17` s, π⁺ `2.6e-8` s, K `1.2e-8` s)?
+- **Which pillar fails first (classification, 2026-12-10).** Every composite except the proton has a
+  lighter cohort with the same conserved labels, so every one of them fails **Margin** (distance to
+  the non-viable set, `PersistenceMechanics.Pillars`) against that cohort. What keeps it alive is the
+  first open channel's **Protocol** slot (`PersistenceMechanics.DecayChannel`: the coupling that joins
+  the sectors), and within one class its **Capacity** slot (phase space, about `Q⁵`):
+
+  | composite | lightest cohort, same labels | first open class | Protocol slot | lifetime |
+  | --- | --- | --- | --- | --- |
+  | p | none | — | — | stable |
+  | Δ | N π (`Q ≈ 150` MeV) | strong | `O(1)` | `~5e-24` s |
+  | π⁰ | γγ (`Q = 135` MeV) | electromagnetic | `α²` | `8.5e-17` s |
+  | π⁺ | μ⁺ν (`Q = 34` MeV) | weak | `G_F²` | `2.6e-8` s |
+  | K⁺, K⁰ | μν, ππ (`Q` 220–390 MeV) | weak (strangeness) | `G_F²|V_us|²` | `1e-8`–`5e-8` s (K_S `9e-11`) |
+  | n | p e ν̄ (`Q = 0.78` MeV) | weak | `G_F²|V_ud|²` | `880` s |
+
+  So "near failure" is not a seventh state of a pillar: Margin has failed for all of them, and the
+  lifetime class is the Protocol slot of the first open channel. The strong boundary is crossed only
+  when a same-flavour hadronic cohort is lighter (the Δ), the electromagnetic one when only photons
+  are lighter (π⁰), and the weak one when a flavour change is needed (π⁺, K, n). Within the weak
+  class the order follows Capacity (`Q`) and the Map slot (`|V|²`, helicity). The rates themselves
+  are PMHadronsDecay's (`PionWidth`, `KaonWidth`, `NeutralPionWidth`, `NeutronContinuum`). Open: a
+  Lean statement of the first open class from the composite's labels (needs the flavour content of
+  the lighter cohorts).
 
 - **Is there a colour system at the hadron level? (conclusion, 2026-12-10).** No separate one with
   its own ledger. Colour lives in each carrier's Subsystem B record; in a singlet the three records
