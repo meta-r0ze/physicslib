@@ -70,11 +70,21 @@ Some other excellent examples (see complete list in the e8p output) include:
  * PMCosmology: hubble_late and hubble_sigma
 
 ## Audit
-e8p can also generate only the audits for some or all of the results using --audit
+
+To have e8p generate the audits for some or all of the results using --audit
 
 | Selection | Scored comparisons | χ² | Reduced χ² |
 |---|---:|---:|---:|
 | PMConstants | 7 | 2.031 | 0.290 |
+...
+
+To run the lean audits which rejects unapproved axioms, including proof dependencies on sorry, etc
+```sh
+./build.sh audit
+```
+
+For a source and derivation review, an AI can be passed the tools/ai_lint.txt
+
 
 ## Atoms
 
