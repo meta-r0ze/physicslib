@@ -5,18 +5,11 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 ## Connect to the rest of the tower (first)
 
-- **Transitions.** The lepton decays are transitions (Decay `MuonTransition`: a
-  `PersistenceMechanics.Execution.CompositeTransition` from the muon composite). In place: the
-  neutron (`NeutronTransition`), π⁰ → e⁺e⁻ and π⁺ → e⁺ν (`PionTransition`), K⁺ → e⁺ν
-  (`KaonTransition`): every channel whose products are stable. Open: products that decay in turn
-  (π⁺ → μ⁺ν, K⁺ → π⁺π⁰, the Δ → N π): `CompositeTransition.Holds` asks every product to persist, so a
-  decay chain needs a product that is viable until its own handoff (a design decision, not grunt
-  work). Build the neutron, pion and kaon decays the same way once their composites exist
-  (PMHadrons TODO): the composite whose
-  whole is viable until the handoff, the products, the carry, the failing pillar (Margin against the
-  lightest same-label cohort) and the channel class (PMHadrons `ChannelClass`). The Δ belongs here
-  too: it fails Margin against N π (strong), so it is a transition, not a rest; PMHadrons TODO §4
-  (N–Δ) waits on it.
+- **Decay chains.** Every channel whose products are stable is a transition (OVERVIEW,
+  "Transitions"). Open: products that decay in turn (π⁺ → μ⁺ν, K⁺ → π⁺π⁰, the Δ → N π).
+  `CompositeTransition.Holds` asks every product to persist, so a chain needs a product that is
+  viable until its own handoff (a design decision, not grunt work). The Δ belongs here: it fails
+  Margin against N π (strong), so it is a transition, not a rest; PMHadrons N–Δ waits on it.
 - **The W.** The W propagator and the short-distance running (`ShortDistanceRunning`) use the W
   mass; the canonical relation is PMConstants `WZOnShell` (`mW` at `Delta r`; the tree value is
   `Delta r = 0`). `ShortDistanceRunning.mZ` is the tree `mZ` (89.57 against the on-shell 91.19):
