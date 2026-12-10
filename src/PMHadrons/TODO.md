@@ -215,6 +215,17 @@ small rest terms.
   failing (the open decay channel, PMHadronsDecay "the missing pillar"). Test: does a meson's
   missing or small slot track its width (π⁰ `8.5e-17` s, π⁺ `2.6e-8` s, K `1.2e-8` s)?
 
+- **Is there a colour system at the hadron level? (conclusion, 2026-12-10).** No separate one with
+  its own ledger. Colour lives in each carrier's Subsystem B record; in a singlet the three records
+  close (`ε_abc`: `U⊗U⊗U ε = det U · ε = ε`), so they raise no flag on the whole, send no flux
+  through the wall, and their fluctuations are capped near 30 MeV. What remains at the hadron level
+  are constraints, not prices: the closure switch (`Closes`), the wall (Capacity, the bag), and
+  the singlet reference (Map). Candidate for that Map term: the nucleon's `−1/D` (one reference
+  cell shared by the `D` colour axes of the record, `ColourLocalization`). It is the term FC's row
+  template would write as `−1 − χ`; the nucleon ledger with `−1/D` matches the proton to about
+  `10⁻⁸`, the FC template misses by `2.7 mₑ`. So the empty slots in the table are not a missing
+  colour system.
+
 ## Common colour read scale μ*
 
 `ReadoutScale` reads the colour rows as MS-bar masses `m_q(μ*)` at one common scale. With the E8
