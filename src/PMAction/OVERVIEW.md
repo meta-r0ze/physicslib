@@ -646,7 +646,8 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
   `DistinctionEvents` (reading under test: a coincidence of two identical carriers costs one
   distinction event, priced by the cheapest held label that tells them apart; electrons:
   `pairs_split`, `electronEvents_eq` (Hund); three quarks in a singlet: `spinOnePairs` `3/2` and `3`,
-  `decuplet_minus_octet`; prices open).
+  `decuplet_minus_octet`; nucleon links and the orientation orbit are the same rule, read downstream
+  in PMAtoms `IsospinLedger` and PMHadrons `HadronForm`; prices open).
 - **Colour inside a hadron:** `ColourSinglet` (the three-carrier singlet has zero mean colour
   source), with `FlatPersistence`: no colour field on spin at leading order.
 - **Loop normalization:** `LoopMeasure` (the 4D measure gives `(α/4π)ln(M²/μ²)`), used by

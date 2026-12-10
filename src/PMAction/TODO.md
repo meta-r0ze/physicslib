@@ -29,31 +29,18 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   Open: what else raises the pair quantities (or whether the gap is in the coupling, not the
   density).
 
-- **Held readings of a composite of identical carriers (task 0, first).** PM prices pair effects
-  by counting (PMAtoms `HundRule`: a coincidence of two electrons costs a distinction event, and
-  same-spin pairs never coincide; `IsospinLedger`: persisting pair states, now
-  `PersistenceMechanics.PairStates`). Write the general rule here, beside `CarrierStatistics`, and
-  read it case by case: electrons (reproduce `HundRule`), nucleon links (reproduce `4` and `1`),
-  quarks in a colour singlet, the orientation orbit (PMHadrons §2). First reading (2026-12-10, to
-  check): **every coincidence of two identical carriers costs one distinction event, priced by the
-  cheapest label the composite holds that tells them apart.** Electrons: spin-singlet pairs coincide
-  and spin tells them apart; spin-triplet pairs never coincide (Hund). Quarks in a singlet: colour is
-  antisymmetric, so every pair coincides; a spin-0 (flavour-antisymmetric) pair is told apart by spin
-  and flavour, which the composite holds; a spin-1 (flavour-symmetric) pair only by colour, which a
-  singlet reads only through its reference (KA `ColourMap`, PMHadrons `SingletReference`). If a
-  colour distinction costs more than a spin distinction, every spin-1 pair costs extra: the Δ (three
-  spin-1 pairs) lies above the N (`1.5` on average), and Σ above Λ (Λ's `ud` pair has spin 0). Both
-  signs are right. The pair weights follow from `⟨σᵢ·σⱼ⟩` (spin-1 fraction `(s + 3)/4`): N `1.5`,
-  Δ `3`, Λ (ud `0`, us and ds `0.75` each), Σ (ud `1`, us and ds `0.25`), Ξ (ss `1`, us `0.25` ×2).
-  With each part read at its share of the whole (the price per costly pair scales as `1/(mᵢmⱼ)`, as
-  the moments do) and one input, Δ − N (Breit–Wigner): Σ − Λ `70` MeV (data `77.5`, −10%), Σ* − Σ
-  `188` (`191`, −2%), Ξ* − Ξ `188` (`215`, −13%) (`tools/baryon_distinction_count.py`). So the
-  rule carries the whole spin pattern of the octet and decuplet. Open: the absolute price per costly
-  ud pair, `κ = 195` MeV `= 382 mₑ` (2.8 lines `πΔ`), from what a colour distinction read through
-  the reference costs against a spin distinction. In Lean: `DistinctionEvents` (the electron case as
-  this rule, `electronEvents_eq`; the quark counts, `decuplet_minus_octet`). The Δ is a resonance, so
-  Δ − N is uncertain by about 10% (pole `271`, Breit–Wigner `293` MeV); the stable Σ − Λ alone gives
-  `κ = 216` MeV. So `κ` is `2.6–3.1` cells per costly ud pair; a candidate price should land there.
+- **The price of a colour distinction (task 0).** The distinction rule (`DistinctionEvents`: every
+  coincidence of two identical carriers costs one distinction event, priced by the cheapest held
+  label that tells them apart) now reads all four cases: electrons (`electronEvents_eq`, PMAtoms
+  `HundRule`), nucleon links (`IsospinLedger.likePersistingStates_eq_antisymmetric`: 1 of 4), quarks
+  in a singlet (`decuplet_minus_octet`), the orientation orbit (PMHadrons
+  `HadronForm.closed_cover_returns`). With the price per costly pair scaled as `1/(mᵢmⱼ)` and Δ − N
+  as one input, it carries the octet and decuplet spin pattern (Σ − Λ `70` against `77.5` MeV,
+  Σ* − Σ `188` against `191`, Ξ* − Ξ `188` against `215`; `tools/baryon_distinction_count.py`).
+  Open: the absolute price per costly ud pair, `κ = 2.6–3.1` cells (`195` MeV from Δ − N, whose
+  pole and Breit–Wigner values differ by 10%; `216` MeV from the stable Σ − Λ), from what a colour
+  distinction read through the singlet's reference (KA `ColourMap`, PMHadrons `SingletReference`)
+  costs against a spin distinction.
 
 ## Open in the continuum, finite on the substrate
 
@@ -79,4 +66,11 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   interacting-field estimates.
 - **Carrier spectrum and radius certificate.** Certify the lowest positive level of the full
   216-dimensional operator and the spin-up rms radius in Lean (`tools/carrier_mode_exact.py`,
-  `tools/carrier_rms_certificate.py`).
+  `tools/carrier_rms_certificate.py`). Both tools are exact already (sympy over `ℚ(i)`, mpmath
+  intervals), and nothing downstream waits on this, so it stays minor. Scoped (2026-12-10): `2H` has
+  entries in `ℤ[i]`, so `p(H)p(−H)s₀ = 0` is a kernel-checkable integer computation, and the sign
+  change of `p(−x)` on `[0.84119, 0.84120]` is `norm_num`. But that shows only that some root of
+  `p(±x)` is a level; naming `E₀` needs `p(−x)` irreducible over `ℚ(i)` (or the 28 Krylov vectors
+  independent), "lowest positive" needs an inertia count of `H − t` (an exact `LDLᴴ`, Sylvester), and
+  the operator must first be a concrete `Matrix` tied to `ConfinedWalk.truncHop`. Several steps, not
+  grunt work.

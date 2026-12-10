@@ -24,6 +24,15 @@ composite holds that tells them apart.**
   `spinOnePairs_threeHalves`). If a colour distinction costs more than a spin distinction, the
   `S = 3/2` state pays `3/2` more costly pairs (`decuplet_minus_octet`): the Δ above the N.
 
+* Two nucleons in one link (PMAtoms `IsospinLedger`, downstream). A like pair coincides and only
+  spin tells it apart: only the antisymmetric spin states persist, `C(2, 2) = 1` of `2·2 = 4`
+  (`IsospinLedger.likePersistingStates_eq_antisymmetric`, `PersistenceMechanics.PairStates`). An
+  unlike pair is told apart by isospin: all four persist. Where no held label tells a coincident pair
+  apart, the pair does not persist (the electron and like-nucleon spin triplets): the rule's zero.
+* The orientation orbit (PMHadrons `HadronForm`, downstream). Two orientations of a part's cover
+  are one state when no held reading tells them apart: a closed composite's coherent binding
+  reverses both every refresh (`HadronForm.heldReading_forced`, `closed_cover_returns`): orbit 2.
+
 The prices are not fixed here. Comparison (`tools/baryon_distinction_count.py`): with each pair's
 price scaled by `1/(mᵢmⱼ)` at the parts' shares and Δ − N as the one input, Σ − Λ, Σ* − Σ and
 Ξ* − Ξ come out within 2–13%.

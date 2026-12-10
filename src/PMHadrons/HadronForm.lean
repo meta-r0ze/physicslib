@@ -198,24 +198,55 @@ open composite owns no boundary: orbit one. [Reading: a part's cover is read up 
 state identity.] -/
 def orientationOrbit (x : Composite) : ℕ := if Closes x then 2 else 1
 
-/-- **The valid returns of a part's cover orientation** (`Bool`: the two time orientations of its
-line; reference `true`). A closed composite does not hold the orientation (its owned boundary's two
-orientations are one state, `PMSubstrate.PersistenceEvents.two_orientations`): its held reading is
-constant, and both orientations are valid returns. An open composite holds it (the moving part's
-signed cover, `netCover`): its held reading is the orientation, and only the reference is valid.
-[Reading: which of the two a composite holds is read from `Closes`.] -/
+/-- **The binding a composite's cover is refreshed under.** A closed composite's net cover closes
+(`Closes`): its covering is the owned boundary's stream coupling, one marker per cover (FC
+`RowRecord.muon_stream_binding_holds`; the nucleon's covering `−πD` is two such covers). An open
+composite's moving part carries no closing cover: no marker. [Reading: a closed cover is a stream
+marker, FC's covering rule.] -/
+def coverBinding (x : Composite) : PMKAutomaton.WallRestPhase.StreamBinding :=
+  if Closes x then ⟨PMKAutomaton.RestWorkload.arcMarkers 43⟩ else ⟨fun _ => false⟩
+
+theorem coverBinding_coherent {x : Composite} (h : Closes x) : (coverBinding x).Coherent := by
+  unfold coverBinding
+  rw [if_pos h]
+  exact PMKAutomaton.WallRestPhase.one_marker_binding_coherent
+
+theorem coverBinding_open {x : Composite} (h : ¬ Closes x) : (coverBinding x).marker = fun _ => false := by
+  unfold coverBinding
+  rw [if_neg h]
+
+/-- **The held reading of a part's cover orientation** (`Bool`: the two time orientations of its
+line; reference `true`). Closed: constant. Open: the orientation itself (the moving part's signed
+cover, `netCover`). The closed case is forced, not chosen (`heldReading_forced`). -/
+def heldReading (x : Composite) : Bool → Bool := if Closes x then fun _ => true else id
+
+/-- The held reading is re-established every refresh under the composite's binding. -/
+theorem heldReading_held (x : Composite) (p : PMKAutomaton.WallRestPhase.Ports) :
+    heldReading x ((PMKAutomaton.WallRestPhase.step (coverBinding x).marker)^[43] p).2 =
+      heldReading x p.2 := by
+  by_cases h : Closes x
+  · simp [heldReading, h]
+  · rw [coverBinding_open h]
+    exact PMKAutomaton.WallRestPhase.no_marker_direction_held _ p
+
+/-- **A closed composite cannot hold the orientation.** Any reading held under its coherent binding
+takes one value on both orientations (`WallRestPhase.coherent_held_const`). -/
+theorem heldReading_forced {H : Type*} {x : Composite} (h : Closes x) (g : Bool → H)
+    (hg : ∀ p : PMKAutomaton.WallRestPhase.Ports,
+      g ((PMKAutomaton.WallRestPhase.step (coverBinding x).marker)^[43] p).2 = g p.2) (a b : Bool) :
+    g a = g b :=
+  PMKAutomaton.WallRestPhase.coherent_held_const (coverBinding x) (coverBinding_coherent h) g hg a b
+
+/-- **The valid returns of a part's cover orientation**: the orientations on which the held
+reading agrees with the reference. -/
 def coverReturns (x : Composite) : Finset Bool :=
-  if Closes x then
-    PersistenceMechanics.StateIdentity.validReturns (fun _ : Bool => ()) Finset.univ true
-  else
-    PersistenceMechanics.StateIdentity.validReturns id Finset.univ true
+  PersistenceMechanics.StateIdentity.validReturns (heldReading x) Finset.univ true
 
 /-- **The orientation orbit is the number of valid returns.** -/
 theorem coverReturns_card (x : Composite) : (coverReturns x).card = orientationOrbit x := by
-  unfold coverReturns orientationOrbit
+  unfold coverReturns orientationOrbit heldReading
   split_ifs with h
-  · rw [PersistenceMechanics.StateIdentity.no_reading_all]
-    simp
+  · simp [PersistenceMechanics.StateIdentity.validReturns]
   · rw [PersistenceMechanics.StateIdentity.whole_reading_singleton Finset.univ true
       (Finset.mem_univ true)]
     simp
@@ -244,6 +275,11 @@ theorem stream_cover_returns {H : Type*} [DecidableEq H] (b : PMKAutomaton.WallR
     simp [PersistenceMechanics.StateIdentity.validReturns, hc c]
   rw [e]
   simp
+
+/-- **The closed count from the binding alone**: two valid returns, through the coherent binding,
+not through the choice of held reading. -/
+theorem closed_cover_returns {x : Composite} (h : Closes x) : (coverReturns x).card = 2 :=
+  stream_cover_returns (coverBinding x) (coverBinding_coherent h) (heldReading x) (heldReading_held x)
 
 /-- **The line-part cost.** A moving (line) part covers both time orientations along its line and
 holds the `σ` interaction directions (`StrangeCarrier.lineFootprint_eq`), one cell each. Read up to
