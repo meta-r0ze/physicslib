@@ -20,7 +20,7 @@ With the minimal-refresh rule (one refresh per distinct required resource):
 * `su2_value`, `hyper_value`, `colour_value`: the ledgers are `43`, `129 + 5 + 16η` and `12η`.
 * `mixing_from_rule`: `43/(43 + Y) = Δ/N_sys`, the paper's weak mixing (`clockRatio`).
 * `footprint_from_rule`: `43 + Y = N_sys`; the electric coupling's footprint is the sum of the
-  two electroweak ledgers, as `GaugeStiffness.electric` requires.
+  two electroweak ledgers, as `PMAction.EventCoupling.electric` requires.
 * `strong_from_rule`: `α N_sys/(12η)`, the colour readout of `ColourChannels`.
 
 The alternative that excludes the sterile reference from hypercharge's requirements gives

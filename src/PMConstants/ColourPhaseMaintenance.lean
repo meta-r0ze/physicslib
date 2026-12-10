@@ -174,9 +174,9 @@ def cosineMean (θ : Fin 3 → ℝ) : ℝ := (∑ a, (1-Real.cos (θ a)))/3
 comes from four triplets; k is still the assumed effective per-label weight. -/
 theorem uniform_repair_cost (toll : ℝ) (m : ℕ) (k : ℝ) (θ : Fin 3 → ℝ) :
     toll*m*response (fun _ => k) θ=
-      (EventStiffness.c0 toll m*(12*k))*cosineMean θ := by
+      (PMAction.EventCoupling.c0 toll m*(12*k))*cosineMean θ := by
   rw [uniform_response]
-  simp [EventStiffness.c0, meanFlag, cosineMean, flag, Fin.sum_univ_succ]
+  simp [PMAction.EventCoupling.c0, meanFlag, cosineMean, flag, Fin.sum_univ_succ]
   ring
 
 /-- A redistribution among the four identical triplets cannot be identified

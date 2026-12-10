@@ -29,7 +29,7 @@ noncomputable section
 namespace PMConstants.GaugeStiffness
 open PMConstants
 
-export PMAction.EventCoupling (refresh_ledger gsq mixing electric)
+open PMAction.EventCoupling (refresh_ledger gsq mixing electric)
 
 theorem paper_electroweak {c : ℝ} (hc : 0 < c) :
     let W : ℝ := 43

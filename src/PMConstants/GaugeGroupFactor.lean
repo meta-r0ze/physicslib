@@ -25,10 +25,10 @@ weight `1/12`.
 * `canonical_iff`: writing `‖F‖²_F = κ g² Σ_a (F^a)²` (generators with `tr TᵃTᵇ = κ δᵃᵇ`),
   the limit is the canonical `¼ Σ (F^a)²` exactly when `g² = N/(κ·toll·m·W)`.
 * `abelian_case`: `N = 1`, `κ = 1` gives `g² = 1/(toll·m·W)`, which is
-  `EventStiffness.coupling_from_events`. The Abelian event-stiffness rule is thus the
+  `PMAction.EventCoupling.coupling_from_events`. The Abelian event-stiffness rule is thus the
   continuum limit of the event-priced D₄ action, for varying fields too.
 * `fundamental_factor`: in charge units on the fundamental (`κ = 1/2`) the same pricing gives
-  `g² = 2N · GaugeStiffness.gsq (c₀W)`: factor `4` for `SU(2)`, `6` for `SU(3)` relative to the
+  `g² = 2N · PMAction.EventCoupling.gsq (c₀W)`: factor `4` for `SU(2)`, `6` for `SU(3)` relative to the
   Abelian rule. `summed_sampler`: summing instead of averaging over carriers removes the `N`,
   leaving the factor `2`.
 
@@ -121,17 +121,17 @@ theorem canonical_iff {toll κ W g : ℝ} {m : ℕ} (hN : 0 < N) (ht : 0 < toll)
     field_simp
     norm_num
 
-/-- **Abelian case:** `N = 1`, unit charge reproduces `EventStiffness.coupling_from_events`. -/
+/-- **Abelian case:** `N = 1`, unit charge reproduces `PMAction.EventCoupling.coupling_from_events`. -/
 theorem abelian_case (toll : ℝ) (m : ℕ) (W : ℝ) :
-    ((1 : ℕ) : ℝ) / (1 * toll * m * W) = GaugeStiffness.gsq (EventStiffness.c0 toll m * W) := by
-  rw [EventStiffness.coupling_from_events]; simp
+    ((1 : ℕ) : ℝ) / (1 * toll * m * W) = PMAction.EventCoupling.gsq (PMAction.EventCoupling.c0 toll m * W) := by
+  rw [PMAction.EventCoupling.coupling_from_events]; simp
 
 /-- **Fundamental representation in charge units** (`κ = 1/2`): factor `2N` relative to the
 Abelian rule used in `GaugeStiffness`. -/
 theorem fundamental_factor (toll : ℝ) (m : ℕ) (W : ℝ) :
     (N : ℝ) / ((1 / 2) * toll * m * W) =
-      2 * N * GaugeStiffness.gsq (EventStiffness.c0 toll m * W) := by
-  rw [EventStiffness.coupling_from_events]
+      2 * N * PMAction.EventCoupling.gsq (PMAction.EventCoupling.c0 toll m * W) := by
+  rw [PMAction.EventCoupling.coupling_from_events]
   by_cases h : toll * m * W = 0
   · have h' : (1 / 2) * toll * m * W = 0 := by
       rw [show (1 / 2) * toll * m * W = (1 / 2) * (toll * m * W) by ring, h, mul_zero]
@@ -140,12 +140,12 @@ theorem fundamental_factor (toll : ℝ) (m : ℕ) (W : ℝ) :
 
 theorem su2_factor (toll : ℝ) (m : ℕ) (W : ℝ) :
     ((2 : ℕ) : ℝ) / ((1 / 2) * toll * m * W) =
-      4 * GaugeStiffness.gsq (EventStiffness.c0 toll m * W) := by
+      4 * PMAction.EventCoupling.gsq (PMAction.EventCoupling.c0 toll m * W) := by
   rw [fundamental_factor]; norm_num
 
 theorem su3_factor (toll : ℝ) (m : ℕ) (W : ℝ) :
     ((3 : ℕ) : ℝ) / ((1 / 2) * toll * m * W) =
-      6 * GaugeStiffness.gsq (EventStiffness.c0 toll m * W) := by
+      6 * PMAction.EventCoupling.gsq (PMAction.EventCoupling.c0 toll m * W) := by
   rw [fundamental_factor]; norm_num
 
 /-- **Summed sampler.** Summing the flags over the `N` carriers instead of averaging multiplies
@@ -195,12 +195,12 @@ theorem frobenius_generators {G : Type*} [Fintype G] [DecidableEq G]
 
 /-- **Abelian rule from mean-square charge.** For one diagonal Abelian generator with charges
 `q`, `κ = Σ_k q_k²`; the event-priced coupling `N/(κ·toll·m·W)` equals the Abelian rule
-`GaugeStiffness.gsq (c₀W)` exactly when the mean-square sampled charge is one. -/
+`PMAction.EventCoupling.gsq (c₀W)` exactly when the mean-square sampled charge is one. -/
 theorem mean_square_rule {toll W κ : ℝ} {m : ℕ} (hN : 0 < N) (hp : toll * m * W ≠ 0)
     (hκ : κ ≠ 0) :
-    (N : ℝ) / (κ * toll * m * W) = GaugeStiffness.gsq (EventStiffness.c0 toll m * W) ↔
+    (N : ℝ) / (κ * toll * m * W) = PMAction.EventCoupling.gsq (PMAction.EventCoupling.c0 toll m * W) ↔
       κ / N = 1 := by
-  rw [EventStiffness.coupling_from_events]
+  rw [PMAction.EventCoupling.coupling_from_events]
   have hN' : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
   have e : κ * toll * m * W = κ * (toll * m * W) := by ring
   rw [e, div_eq_div_iff (mul_ne_zero hκ hp) hp, div_eq_one_iff_eq hN']

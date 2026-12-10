@@ -21,8 +21,6 @@ open Matrix PMAction CarrierEvents
 open PMConstants.PacketGaugeActions
 
 open PMKAutomaton.CarrierTriality
-export PMKAutomaton.CarrierTriality
-  (carrierTriality trialityMatrix triality_unitary triality_observed diagonalRoot glued_triality_step)
 
 def seed : Fin 4 → ℂ := Pi.single 0 1
 

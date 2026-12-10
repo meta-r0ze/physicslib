@@ -8,14 +8,14 @@ import PMConstants.LinkMass
 Paper II's `ScalarTransport` prices the scalar link by the same readout event as the gauge
 plaquette and proves its continuum limit `Z_φ Σ_μ ‖(∂_μ + A_μ)Φ‖²` with `Z_φ = (3/4)·toll·m`
 (`PMAction.ScalarTransport.scalar_limit`); the canonical field is `√Z_φ Φ`
-(`scalar_canonical`). This replaces `EventStiffness.scalar_shares_prefactor`'s premise that the
+(`scalar_canonical`). This replaces `PMAction.EventCoupling.scalar_shares_prefactor`'s premise that the
 scalar normalization follows from the same calibration with a continuum theorem.
 
 * `scalar_z`: under `ChainCouplings.chain_calibration`, `Z_φ = 3/(8πα N_sys)`.
 * `canonical_vev`: the canonical VEV is `v = √Z_φ · v_sub`, where `v_sub` is the substrate
   amplitude of the scalar's vacuum value.
 * `w_mass_geometric`, `z_mass_geometric`: with the chain couplings
-  (`ChainCouplings.chainCoupling`, charge-unit references) and `LinkMass`'s
+  (`PMAction.EventCoupling.chainCoupling`, charge-unit references) and `LinkMass`'s
   `m_W² = g²v²/4`, `m_Z² = (g² + g'²)v²/4`:
   `m_W² = (3/344)·v_sub²` and `m_Z² = (3/8)·N_sys/(43(N_sys − 43))·v_sub²`, independent of
   toll·m and α. The common prefactor cancels between the gauge and scalar terms.
@@ -30,6 +30,7 @@ for the couplings, cubic link consistency, and the substrate amplitude `v_sub` i
 noncomputable section
 namespace PMConstants.ScalarNormalization
 open PMAction ChainCouplings
+open PMAction.EventCoupling (chainCoupling chain_canonical)
 
 /-- Scalar normalization of the chain. -/
 def zPhi (toll : ℝ) (m : ℕ) : ℝ := 3 / 4 * (toll * m)

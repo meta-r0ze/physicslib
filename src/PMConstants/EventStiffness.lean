@@ -12,7 +12,7 @@ squared-amplitude readout and common repair-length contracts
 
 * `refresh_from_events`: `W` refreshes of a phase test, each a flag readout repaired by `m`
   primitive events at the common toll, cost `(c₀W)(1 − cos θ)` with `c₀ = toll·m/2`. This is
-  `GaugeStiffness.refresh_ledger` with `S = 1 − cos θ`; its phase dependence follows under those contracts; W remains supplied.
+  `PMAction.EventCoupling.refresh_ledger` with `S = 1 − cos θ`; its phase dependence follows under those contracts; W remains supplied.
 * `coupling_from_events`: `g² = 1/(2c₀W) = 1/(toll·m·W)`.
 * `calibration`: the electric coupling is the footprint's, `e² = 1/(toll·m·N_sys)`
   (`GaugeLedgers.footprint_from_rule`). Setting `e² = 4πα` with Paper I's `α` fixes the one
@@ -38,16 +38,15 @@ noncomputable section
 namespace PMConstants.EventStiffness
 open PMConstants PMAction
 
-export PMAction.EventCoupling (c0 refresh_from_events coupling_from_events
-  scalar_shares_prefactor)
+open PMAction.EventCoupling (c0 refresh_from_events coupling_from_events scalar_shares_prefactor)
 
 theorem matches_refresh_ledger (toll θ : ℝ) (m W : ℕ) :
     (∑ _ : Fin W, CarrierResponse.repairCost toll m (InterferenceReadout.phase θ)) =
       ∑ _ : Fin W, c0 toll m * (1 - Real.cos θ) := by
-  rw [refresh_from_events, GaugeStiffness.refresh_ledger]
+  rw [refresh_from_events, PMAction.EventCoupling.refresh_ledger]
 
 theorem calibration {toll α : ℝ} {m : ℕ} (hα : 0 < α)
-    (he : GaugeStiffness.gsq (c0 toll m * footprint) = 4 * Real.pi * α) :
+    (he : PMAction.EventCoupling.gsq (c0 toll m * footprint) = 4 * Real.pi * α) :
     toll * m = 1 / (4 * Real.pi * α * footprint) := by
   rw [coupling_from_events] at he
   have hf : (0 : ℝ) < footprint := by norm_num [footprint, overhead]
@@ -63,11 +62,11 @@ theorem calibration {toll α : ℝ} {m : ℕ} (hα : 0 < α)
 
 theorem couplings_from_alpha {toll α : ℝ} {m : ℕ} (hα : 0 < α)
     (hcal : toll * m = 1 / (4 * Real.pi * α * footprint)) :
-    GaugeStiffness.gsq (c0 toll m * GaugeLedgers.ledger GaugeLedgers.reqSU2) =
+    PMAction.EventCoupling.gsq (c0 toll m * GaugeLedgers.ledger GaugeLedgers.reqSU2) =
         4 * Real.pi * α * footprint / 43 ∧
-      GaugeStiffness.gsq (c0 toll m * GaugeLedgers.ledger GaugeLedgers.reqY) =
+      PMAction.EventCoupling.gsq (c0 toll m * GaugeLedgers.ledger GaugeLedgers.reqY) =
         4 * Real.pi * α * footprint / (129 + 5 + 16 * overhead) ∧
-      GaugeStiffness.gsq (c0 toll m * GaugeLedgers.ledger GaugeLedgers.reqColour) =
+      PMAction.EventCoupling.gsq (c0 toll m * GaugeLedgers.ledger GaugeLedgers.reqColour) =
         4 * Real.pi * α * footprint / ColourChannels.colourLedger := by
   rw [GaugeLedgers.su2_value, GaugeLedgers.hyper_value, GaugeLedgers.colour_value]
   simp only [coupling_from_events, hcal]

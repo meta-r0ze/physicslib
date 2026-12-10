@@ -211,7 +211,7 @@ theorem sampled_response (phase : V → Fin PMSubstrate.E8Values.Delta) (θ : Fi
 theorem sampled_repair_cost (phase : V → Fin PMSubstrate.E8Values.Delta) (θ : Fin 3 → ℝ)
     (toll : ℝ) (m : ℕ) :
     toll*m*sampledResponse phase θ=
-      (EventStiffness.c0 toll m*(12*overhead))*cosineMean θ := by
+      (PMAction.EventCoupling.c0 toll m*(12*overhead))*cosineMean θ := by
   rw [sampled_response]
   exact uniform_repair_cost toll m overhead θ
 

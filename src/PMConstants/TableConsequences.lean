@@ -18,7 +18,7 @@ row (the reference's row) to weak and weak confined to it.
   not the selector.
 * `electric_partition`: the two sets are disjoint and their ledgers add to the footprint; with
   stiffness proportional to the ledger, `1/e² = 1/g² + 1/g'²` is the sum over that partition
-  (`GaugeStiffness.electric`).
+  (`PMAction.EventCoupling.electric`).
 The measured `m_Z` W-mass comparison (`w_mass`) lives in
 `tools/e8p/E8PConstants/PMConstants/ReadoutPulls.lean`.
 -/
@@ -53,9 +53,9 @@ theorem sterile_included (P : Premises) : P.f (.payload 15) = .hyper := by
 
 theorem electric_partition (_P : Premises) {c : ℝ} (hc : 0 < c) :
     Disjoint reqSU2 reqY ∧ ledger (reqSU2 ∪ reqY) = footprint ∧
-      GaugeStiffness.gsq (c * ledger reqSU2) * GaugeStiffness.gsq (c * ledger reqY) /
-          (GaugeStiffness.gsq (c * ledger reqSU2) + GaugeStiffness.gsq (c * ledger reqY)) =
-        GaugeStiffness.gsq (c * footprint) := by
+      PMAction.EventCoupling.gsq (c * ledger reqSU2) * PMAction.EventCoupling.gsq (c * ledger reqY) /
+          (PMAction.EventCoupling.gsq (c * ledger reqSU2) + PMAction.EventCoupling.gsq (c * ledger reqY)) =
+        PMAction.EventCoupling.gsq (c * footprint) := by
   have hd : Disjoint reqSU2 reqY := by
     rw [Finset.disjoint_left]; intro r hr hr'
     simp only [reqSU2, Finset.mem_singleton] at hr
@@ -63,7 +63,7 @@ theorem electric_partition (_P : Premises) {c : ℝ} (hc : 0 < c) :
   refine ⟨hd, ?_, ?_⟩
   · unfold ledger; rw [Finset.sum_union hd]; exact footprint_from_rule
   · rw [← footprint_from_rule]
-    exact GaugeStiffness.electric hc (by rw [su2_value]; norm_num)
+    exact PMAction.EventCoupling.electric hc (by rw [su2_value]; norm_num)
       (by rw [hyper_value]; norm_num [overhead])
 
 /-- **End to end.** From the premises: the assignment is the table, and the table gives the weak

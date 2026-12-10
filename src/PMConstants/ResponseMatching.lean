@@ -7,7 +7,7 @@ import PMConstants.ReferenceStiffness
 The substrate *computes* the electromagnetic response. The quadratic part of its gauge action is
 the Yang–Mills Hessian (`PMAction.GaugeFluctuation.quad_eq_hess`: `quad a = ½ Σ_ν ⟨a_ν, (K a)_ν⟩`,
 `K = −D² + 2[F,·]`), and its infrared (zero-momentum) value is the event-priced gauge stiffness
-`gsq` — computed from the substrate's events by `EventStiffness.coupling_from_events`
+`gsq` — computed from the substrate's events by `PMAction.EventCoupling.coupling_from_events`
 (`gsq(c0·toll·m·W) = 1/(toll·m·W)`).
 
 The *matching* (that this response reproduces the substrate's net impedance `Z_geo`) is **not an
@@ -28,13 +28,13 @@ open PMConstants
 /-- The substrate's **infrared gauge response**: the event-priced stiffness `gsq` on the
 event-count `c0·toll·m·W`. This is the zero-momentum value of the gauge action's quadratic part. -/
 def irResponse (toll : ℝ) (m : ℕ) (W : ℝ) : ℝ :=
-  GaugeStiffness.gsq (EventStiffness.c0 toll m * W)
+  PMAction.EventCoupling.gsq (PMAction.EventCoupling.c0 toll m * W)
 
 /-- **The response is computed**: the event-priced stiffness is `1/(toll·m·W)`
-(`EventStiffness.coupling_from_events`). So no free normalization sits in the response itself. -/
+(`PMAction.EventCoupling.coupling_from_events`). So no free normalization sits in the response itself. -/
 theorem irResponse_eq (toll : ℝ) (m : ℕ) (W : ℝ) :
     irResponse toll m W = 1 / (toll * (m : ℝ) * W) :=
-  EventStiffness.coupling_from_events toll m W
+  PMAction.EventCoupling.coupling_from_events toll m W
 
 /-- **The matching frontier.** The electromagnetic matching as a substrate equation: the
 reciprocal of the substrate's infrared gauge response reproduces its net impedance `Z_geo`. Every
@@ -88,7 +88,7 @@ because the calibration sets it to `4π·α = 4π/Z_geo`, with `α` *defined* as
 admittance. -/
 theorem matching_frontier_iff_calibration (toll : ℝ) (m : ℕ) :
     matching_frontier toll m footprint ↔
-      GaugeStiffness.gsq (EventStiffness.c0 toll m * footprint) =
+      PMAction.EventCoupling.gsq (PMAction.EventCoupling.c0 toll m * footprint) =
         4 * Real.pi * PMSubstrate.causalCoupling := by
   rw [matching_frontier_iff_admittance]
   rfl
@@ -96,7 +96,7 @@ theorem matching_frontier_iff_calibration (toll : ℝ) (m : ℕ) :
 /-- Given the electric calibration the matching frontier holds: the calibration is the only
 input, and the impedance form is its rewriting. -/
 theorem matching_frontier_of_calibration (toll : ℝ) (m : ℕ)
-    (hcal : GaugeStiffness.gsq (EventStiffness.c0 toll m * footprint) =
+    (hcal : PMAction.EventCoupling.gsq (PMAction.EventCoupling.c0 toll m * footprint) =
         4 * Real.pi * PMSubstrate.causalCoupling) :
     matching_frontier toll m footprint :=
   (matching_frontier_iff_calibration toll m).mpr hcal

@@ -101,16 +101,16 @@ theorem relativeStrong_from_stiffness (w : Ty → ℝ) {c : ℝ} (hc : 0 < c)
     let W := weakIndex w*43
     let Y := hyperIndex w*(footprint-43)
     let C := colourIndex w*ColourChannels.colourLedger
-    GaugeStiffness.gsq (c*C)/
-      (GaugeStiffness.gsq (c*W)*GaugeStiffness.gsq (c*Y)/
-        (GaugeStiffness.gsq (c*W)+GaugeStiffness.gsq (c*Y)))=relativeStrong w := by
+    PMAction.EventCoupling.gsq (c*C)/
+      (PMAction.EventCoupling.gsq (c*W)*PMAction.EventCoupling.gsq (c*Y)/
+        (PMAction.EventCoupling.gsq (c*W)+PMAction.EventCoupling.gsq (c*Y)))=relativeStrong w := by
   intro W Y C
   have hL : (0 : ℝ)<footprint-43 := by norm_num [footprint,overhead]
   have hK : (0 : ℝ)<ColourChannels.colourLedger := by norm_num [ColourChannels.colourLedger,overhead]
   have hW : 0 < W := by dsimp [W]; positivity
   have hY : 0 < Y := by dsimp [Y]; positivity
   have hC : 0 < C := by dsimp [C]; positivity
-  rw [GaugeStiffness.electric hc hW hY]
+  rw [PMAction.EventCoupling.electric hc hW hY]
   change (1/(2*(c*C)))/(1/(2*(c*(W+Y))))=(W+Y)/C
   field_simp
 

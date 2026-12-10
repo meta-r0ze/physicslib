@@ -18,6 +18,7 @@ noncomputable section
 namespace PMConstants.ScalarVevLink
 
 open PMConstants ElectroweakE8 ScalarNormalization ChainCouplings
+open PMAction.EventCoupling (chainCoupling chain_canonical)
 
 /-- Calibrated scalar wavefunction normalization. -/
 def zPhiCalibrated (α : ℝ) : ℝ :=

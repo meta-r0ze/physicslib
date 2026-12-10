@@ -21,6 +21,7 @@ namespace PMConstants.VevDownstream
 
 open PMConstants ElectroweakE8 CertifiedConstants
 open PMConstants.ChainCouplings
+open PMAction.EventCoupling (chainCoupling chain_canonical)
 
 /-- The electroweak outputs conditional on the VEV ledger at the certified `α`. -/
 theorem vev_downstream {me : ℝ} (hme : 0 < me) :

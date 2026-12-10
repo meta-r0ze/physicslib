@@ -15,7 +15,7 @@ Paper II now prices the link by the event law, cost `(toll·m/4)‖φ̂ − U_ε
   direction is `ε²` times that form, with remainder at most `(5/48)ε⁴Σ|c_k|²λ_k⁴`. The charged
   `g²v²/4` and neutral `(g² + g'²)v²/4` mass terms (`w_mass_term`, `z_mass_term`) are therefore
   the leading response of the link readout. They share the gauge prefactor if the link is priced
-  by the same event as the gauge plaquette; that is a premise (`EventStiffness.scalar_shares_prefactor`).
+  by the same event as the gauge plaquette; that is a premise (`PMAction.EventCoupling.scalar_shares_prefactor`).
 -/
 
 noncomputable section

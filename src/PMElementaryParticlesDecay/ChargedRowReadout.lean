@@ -14,9 +14,6 @@ noncomputable section
 namespace PMElementaryParticlesDecay.ChargedRowReadout
 open Matrix PMAction.WallRestChirality
 
-export PMAction.WallRestChirality
-  (weight WallMode positivePart chargedPart chargedPart_is_native_density charged_weight_half
-    weight_isometry)
 
 variable {a b : Type*} [Fintype a] [Fintype b] [DecidableEq b]
 

@@ -43,7 +43,7 @@ namespace PMConstants.ChainCouplings
 open Matrix PMAction VaryingFields LinkConsistency ReferenceSampling SummedReference
 open scoped Matrix.Norms.L2Operator
 
-export PMAction.EventCoupling (chainCoupling chain_canonical)
+open PMAction.EventCoupling (chainCoupling chain_canonical)
 
 lemma hf : (0 : ℝ) < footprint - 43 := by norm_num [footprint, overhead]
 lemma hfp : (0 : ℝ) < footprint := by norm_num [footprint, overhead]
