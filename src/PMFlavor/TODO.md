@@ -18,7 +18,11 @@ Wolfenstein and barred pairs, the triangle angles and `J` are exact algebra on t
 lepton entries (`ReferenceFlavour`). So the status of any exported value is the worst status of the
 rows it reads. The supplied row is lepton 23, read only by PMNS outputs.
 
-Most of what is hard here is KA's open work (the second section). Do those in KA first.
+**Status (2026-12-10).** Six of seven rows are paths or derived; the phase's size is derived. What
+is left in Flavor itself: the lepton 23 row (supplied; the one row with no path), the phase's sign,
+the frames (which also give the lepton cross-check of the phase), the undressed muon calibration,
+and the aperture question for |Vcb|. The node paths, admission, workload and the phase's sign wait
+on KA. Most of what is hard here is KA's open work (the second section). Do those in KA first.
 
 ## Flavor-native (doable now)
 
