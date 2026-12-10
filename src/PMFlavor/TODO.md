@@ -19,10 +19,10 @@ lepton entries (`ReferenceFlavour`). So the status of any exported value is the 
 rows it reads. The supplied row is lepton 23, read only by PMNS outputs.
 
 **Status (2026-12-10).** Six of seven rows are paths or derived; the phase's size is derived. What
-is left in Flavor itself: the lepton 23 row (supplied; the one row with no path), the phase's sign,
-the frames (which also give the lepton cross-check of the phase), the undressed muon calibration,
-and the aperture question for |Vcb|. The node paths, admission, workload and the phase's sign wait
-on KA. Most of what is hard here is KA's open work (the second section). Do those in KA first.
+is left in Flavor itself: the lepton 23 row (supplied; the one row with no path), the frames
+(which also give the lepton cross-check of the phase), the undressed muon calibration, and the
+aperture question for |Vcb|. The phase's sign is a naming convention (below). The node paths,
+admission and workload wait on KA. Most of what is hard here is KA's open work (the second section). Do those in KA first.
 
 ## Flavor-native (doable now)
 
@@ -53,12 +53,16 @@ on KA. Most of what is hard here is KA's open work (the second section). Do thos
 - **Top check.** t is not read by colour (FC `TopReading.top_unread`), so a t event has no owner and
   `n = 1`. Untestable now (|Vtb| from single top is 1.0(0.04)); |Vtd|, |Vts| come from B mixing
   (`n = 2`).
-- **The CKM phase: the sign and a lepton cross-check.** Its size is derived: the conjugate event's
-  reverse jump removes a subset of the forward two-step's transitions (`EventTransfer.removal_corner`),
-  so `CKM.δ = arccos(s₁₃/(s₁₂|V_cb|)) = 67.10°` (γ `67.06°`). The weights are the sector readout
-  used for every modulus (`EventTransfer` docstring). Ruled-out routes are in the same docstring.
-  Open: (1) the sign (positive-sine branch; the CP-orientation readout, KA item 1); (2) apply the
-  same removal booking to the lepton sector once the PMNS row/column map is fixed (Frames, above),
+- **The CKM phase: a lepton cross-check.** Its size is derived: the conjugate event's reverse jump
+  removes a subset of the forward two-step's transitions (`EventTransfer.removal_corner`), so
+  `CKM.δ = arccos(s₁₃/(s₁₂|V_cb|)) = 67.10°` (γ `67.06°`). The weights are the sector readout used
+  for every modulus (`EventTransfer` docstring). Ruled-out routes are in the same docstring. The sign
+  is a naming convention, not an open input (zoom-out 2026-12-10): swapping the wall names conjugates
+  the flux, `J → −J` (`LinkFlux.flux_swapped`), and swaps the forward event with its conjugate (the
+  conjugate runs the other wall's way, `GenerationCurrent`), i.e. matter with antimatter. So `sign J`
+  only says which events are called matter; the positive branch names the reference wall's forward
+  events matter, the same naming PMCosmology's baryon sign uses (`Downstream.pmJ_pos`). Open: apply
+  the same removal booking to the lepton sector once the PMNS row/column map is fixed (Frames, above),
   and compare with the sum-rule phase (`ReferenceFlavour`).
 - The undressed muon calibration of the outlet scalar. The common scalar on the admitted quark
   channels follows from Closure (`DressingInheritance.closure_contact_deficit`); why the muon

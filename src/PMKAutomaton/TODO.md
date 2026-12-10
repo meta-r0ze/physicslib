@@ -16,7 +16,8 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    from the joint reference-sector execution, for example its transport/coin phases or a
    lifted path holonomy. `LinkFlux.flux_cyclic` carries a phase but leaves it free. Wall exchange
    conjugates it; its magnitude is not selected here. Flavor now derives the CKM phase's size as the
-   removal corner (`EventTransfer.removal_corner`, `CKM.δ`); only its orientation (sign) waits here.
+   removal corner (`EventTransfer.removal_corner`, `CKM.δ`); its sign is the wall-naming convention
+   (PMFlavor TODO), so CKM no longer waits on this item.
    **The joint execution, first layer (`MaximinRefresh`).** The balanced service witness, its
    run lengths, stream gaps and structural idle uniqueness are proved. Stream uniqueness remains
    the tool's exhaustive check. Turning probability maximin into this latency objective is a
@@ -59,7 +60,7 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 
 | Flavor item | KA item (below) | What Flavor already knows |
 |---|---|---|
-| CP orientation (the sign of `Φ`) | item 1 | The size is the removal corner (`EventTransfer.removal_corner`). One cycle holonomy; wall exchange conjugates it |
+| (settled) the CKM phase | — | The size is the removal corner (`EventTransfer.removal_corner`); the sign is the wall-naming convention (wall exchange conjugates the holonomy and swaps each event with its conjugate) |
 | Admission and completion | Receiver contract, Register ownership | Completion is unitary; forward composition is one |
 | Transfer workload | Workload and width | Balance alone fixes no amount |
 

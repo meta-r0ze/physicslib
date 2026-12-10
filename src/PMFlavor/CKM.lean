@@ -21,8 +21,10 @@ The values: `s₁₂ = π/(ν−χ)`, `|V_cb| = (π+χ)/(α⁻¹ − Dπ)` with 
 numerals on the invariants). The phase is not supplied: `δ = arccos(s₁₃/(s₁₂|V_cb|))`, the
 removal corner `Re(κ₀κ₁κ₂) = |κ₁|²` (`EventTransfer.removal_corner`, with `κ₀ = s₁₂`,
 `κ₁ = s₁₃`, `κ₂ = |V_cb|`): the conjugate event's reverse jump removes a subset of the forward
-two-step's transitions. `arccos` takes the positive-sine branch; that sign is the
-CP-orientation premise, not fixed by the corner. The retired supplied phase was
+two-step's transitions. `arccos` takes the positive-sine branch. The sign is a naming convention:
+swapping the wall names gives `J → −J` (`LinkFlux.flux_swapped`) and swaps each event with its
+conjugate (matter with antimatter); the positive branch names the reference wall's forward events
+matter. The retired supplied phase was
 `arctan(σ/χ) = 68.20°` (git history).
 
 * `cornerRatio_bounds`, `cosδ_eq`, `sinδ_eq`, `sinδ_bounds`: `cos δ = 0.389161…`,
