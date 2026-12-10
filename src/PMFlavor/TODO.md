@@ -44,10 +44,6 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
   the frames alone do not give the CKM (|Vub/Vcb| = sqrt(mu/mc) = 0.045 against 0.093); the same
   wire in both sectors gives |V| near the identity (`tools/wire_tier_check.py`); GST matches
   `CKM.s12` at a relative phase 85.1 degrees.
-- **Decay channel Map.** The current's Map is `G ^ n` (PMHadrons `EventPassages`); PM-4's
-  mismatch `K` (`D = c K f`) is that number. State `PersistenceMechanics.Decay.DecayChannel`'s Map for a
-  generation-changing current as `G ^ n` (`EventPassages.event_probability`) and check the muon and
-  tau channels (`n = 1`, Map `1` same-generation, `TauLeptonic`).
 - **Top check.** t is not read by colour (FC `TopReading.top_unread`), so a t event has no owner and
   `n = 1`. Untestable now (|Vtb| from single top is 1.0(0.04)); |Vtd|, |Vts| come from B mixing
   (`n = 2`).

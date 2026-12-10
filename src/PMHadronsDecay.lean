@@ -23,6 +23,7 @@ import PMHadronsDecay.KaonTransition
 import PMHadronsDecay.ChargedCurrentRate
 import PMHadronsDecay.TauHadronic
 import PMHadronsDecay.Values
+import PMHadronsDecay.ChannelMap
 
 /-! # PMHadronsDecay
 
