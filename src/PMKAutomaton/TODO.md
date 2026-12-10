@@ -3,7 +3,7 @@
 Masses are FC's rows and the record's preparation is derived (PMAction OVERVIEW). KA's open work is
 the labels a record carries (bridge (b), shared with PMAction and EP) and the node machine.
 
-## Work order (reviewed 2026-12-08)
+## Work order (reviewed 2026-12-10)
 
 1. **The cycle phase (`SubstrateSchedule`).** Assign transport and phase to an admitted label
    event. `GenerationCurrent` supplies affine carrier and glue translations, not rotation paths.
@@ -22,7 +22,10 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    reading, not `PersistenceMaximin.maximin_iff` itself. The tool checks all 24 stream namings:
    eight attain a four-slot worst wait, in two tied families (sector-alternating or
    direction-alternating). Left: assign the reference's ownership and primitive cadence, then
-   place the charged-current changes and their transport. A service schedule alone supplies no carrier operation or phase.
+   place the charged-current changes and their transport. `adjacency_annotations` proves that
+   ownership changes even the temporal adjacency test. The tool checks both stream families and
+   every retained one-stream booking; the class-one/class-two event slots and phases are undefined.
+   A service schedule alone supplies no carrier operation or phase.
 2. **Map: colour evolution.** The two readings `ColourMap` uses now have support: (b) colour is
    read only through a partner (`ColourMap.lone_colour_no_readout`: gauge invariance leaves no
    readout of a lone colour vector; `pair_readout_invariant`), and (a) an uncorrected colour
@@ -36,7 +39,7 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
 3. **Node machine** (workload and width, receiver contract, register ownership, typed-sector decay
    contract): last.
 
-## What Flavor needs (2026-12-08)
+## What Flavor needs (2026-12-10)
 
 PMFlavor is the charged-current event on this node network: its weights are path conductances
 from the node pieces (`α = 1/Z`, the half-turn aperture `π`, unit boundaries), read by the passage
@@ -57,11 +60,13 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 
 ## Node machine
 
+- **Event transport.** Supply the event-to-service/operator intertwiner, the primitive-to-walk clock and the selected transport mode/lift before computing a cycle phase; elapsed service slots alone do not select a phase.
+
 - **Reference booking.** Supply the primitive reference maintenance/read contract mapping its vector-class carrier and stationary Sites wall to D4 class services, ownership and a per-refresh quota; every quota zero through eight still fits one supplied stream (`MaximinRefresh.every_quota_fits`).
 
 - **Stream naming.** Supply the service-to-port/bank/wall map and primitive input/output deadline that selects between the tied sector-alternating and direction-alternating stream orders.
 
-- **Adjacency execution.** Construct an admitted joint carrier/wall/slot execution whose class-2 hop starts with the reference maintenance primitive and whose class-1 hop has one node entry and one exit.
+- **Adjacency execution.** Construct the class-to-service/operator map and admitted joint execution identifying the class-2 first slot with reference maintenance (or its successor), and the class-1 path with one node entry and one exit.
 
 - **Workload and width.** Relate workload × width ≥ Δ to an admitted amplitude execution; derive the
   physical width and price marker maintenance (`RestWorkload.width_average`, `NoGo.mirror43_not_robust`).

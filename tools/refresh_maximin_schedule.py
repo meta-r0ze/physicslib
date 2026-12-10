@@ -22,7 +22,7 @@ from every reported wait without changing the ordering.
    preserve waits on the fixed idle pattern), the carrier order inside a stream (Closure prices no
    label, so it is not physical), and the reference booking.
 
-Usage: python3 tools/refresh_maximin_schedule.py
+Usage: python3 tools/refresh_maximin_schedule.py [--bookings] [--execution]
 """
 from itertools import permutations
 from collections import Counter
@@ -153,3 +153,44 @@ if __name__ == '__main__':
         for stream in range(4):
             for quota in range(9):
                 print('stream', 'abcd'[stream], 'quota', quota, bookings[stream][quota])
+
+
+# This is a temporal census, NOT a carrier/class-to-service identification.
+execution_rows=[]
+for r in winners:
+    sector_alternates=all(r['order'][i][0]!=r['order'][(i+1)%4][0] for i in range(4))
+    direction_alternates=all(r['order'][i][1]!=r['order'][(i+1)%4][1] for i in range(4))
+    assert sector_alternates != direction_alternates
+    assert sector_alternates == (max(r['sector_waits'])==3)
+    family='sector-alternating' if sector_alternates else 'direction-alternating'
+    for stream in range(4):
+        for quota in range(9):
+            for booking in bookings[stream][quota]:
+                booked=set(booking['slots'])
+                adjacent=set(act) & (booked | {(p+1)%n for p in booked})
+                assert (not adjacent) if quota==0 else (0<len(adjacent)<32)
+                execution_rows.append(dict(order=r['order'], family=family,
+                    reference_stream=stream, quota=quota, addresses=booking['addresses'],
+                    booked_slots=sorted(booked), adjacent_active_slots=sorted(adjacent),
+                    nonadjacent_active_slots=sorted(set(act)-adjacent),
+                    class2_first_service=None, class1_entry_exit=None,
+                    phase_deg=None, physical_admission=False))
+
+print('\nAdjacency table: temporal annotations only; event addresses are NOT defined.')
+print('family | reference quota | adjacent candidate service slots | class-2 adjacency | class-1 entry/exit')
+for family in ('sector-alternating','direction-alternating'):
+    for quota in range(9):
+        rows=[r for r in execution_rows if r['family']==family and r['quota']==quota]
+        counts=[len(r['adjacent_active_slots']) for r in rows]
+        print(f"{family} | {quota} | {min(counts)}..{max(counts)} of 32 | undefined | undefined")
+print('These groups cover all 8 optimal stream namings and every retained conditional one-stream booking.')
+print('Generic empty/full bookings make the temporal test false/true; neither is admitted by stationarity.')
+print('\nPhi table (no borrowed angle or selected mode):')
+print('family | per-change phases (class 0,1,2) | Phi | pull | delta / triangle / gamma benchmarks (deg)')
+for family in ('sector-alternating','direction-alternating'):
+    print(f'{family} | undefined, undefined, undefined | undefined | undefined | 68.1986 / 67.10 / 65.9 +/- 3.4')
+print('Missing: event-to-service/operator map, primitive/walk clock and selected transport mode/lift.')
+print('No parameter-free phase follows; no CyclePhase module is justified. CKM formulas are unchanged.')
+if __name__ == '__main__' and '--execution' in __import__('sys').argv:
+    for row in execution_rows:
+        print(row)

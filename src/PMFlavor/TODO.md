@@ -26,7 +26,9 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
 
 - **The node paths (|Vcb| and the 13 leg).** The missing execution is tracked once in KA TODO,
   Node machine, **Adjacency execution**. `TransferGraph` supplies wall incidence, not a timed
-  primitive path. The two-leg incidence theorem remains `LinkKronComparison.two_leg_from_incidence`.
+  primitive path. KA `MaximinRefresh` proves the balanced service layer, but both tied stream
+  families and all conditional reference quotas remain. No class-one/class-two change is mapped
+  to a primitive service. The two-leg incidence theorem remains `LinkKronComparison.two_leg_from_incidence`.
   Flavor's remaining aperture question is why the promotion uses one cell's envelope
   (`PromotionPath.vcb_eq`); the conductance formulas are unchanged.
 - **The lepton 23 balance.** The lepton 23 entry is a balance, not a path: maximal `1/2 = 1/χ`
@@ -61,8 +63,9 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
 - **The phase** (KA item 1, the joint reference-sector execution). `fc_corner` reads the cycle
   holonomy as `Φ = δ` at leading order; CKM's supplied phase remains a candidate. The carrier audit
   (`tools/cycle_carrier_phase.py`) finds translations, not an assigned rotation path or phase.
-  A free spectral mode cannot select the event holonomy. Derive that transport and then the
-  PMNS sum-rule phase from the same object (`LinkFlux.flux_cyclic`,
+  KA's balanced refresh now fixes service times, not the event-to-service/operator map or its
+  clock and transport lift. Neither stream family selects a spectral mode or spin half-angle.
+  Derive that transport and then the PMNS sum-rule phase from the same object (`LinkFlux.flux_cyclic`,
   `ReferenceFlavour.conjugate_cost_tie`).
 - **Admission and completion** (KA: sector admission, receiver contract). Admit the current between
   catalogue modes (`FlavourCurrent.charged_in_mass_basis`, `WeakCurrentBridge.modelCurrent_eq_PL`);

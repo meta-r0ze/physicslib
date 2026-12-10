@@ -82,6 +82,18 @@ theorem active_runs : activeRun = ![2,3,3,3,3,3,3,3,3,3,3] := by decide +kernel
 theorem refresh_cards : idle.card = 11 ∧ active.card = 32 := by decide +kernel
 
 def streamSlot (s : Fin 4) (c : Fin 8) : Fin 43 := slot ⟨4*c.val+s.val, by omega⟩
+/-- The stream/address service decoded by the same index used in Refresh.label. -/
+def streamService (streamOf : Fin 4 ≃ Fin 2 × Fin 2) (s : Fin 4) (c : Fin 8) : Service :=
+  (serviceIndex streamOf).symm ⟨4*c.val+s.val, by omega⟩
+
+/-- The checked stream slots are the actual slots of the labelled refresh. -/
+theorem label_stream_slot (streamOf : Fin 4 ≃ Fin 2 × Fin 2) (s : Fin 4) (c : Fin 8) :
+    ((maximinRefresh streamOf).label (streamService streamOf s c)).val = streamSlot s c := by
+  change (slotEquiv (serviceIndex streamOf
+    ((serviceIndex streamOf).symm ⟨4*c.val+s.val, by omega⟩))).val = _
+  rw [Equiv.apply_symm_apply]
+  rfl
+
 def streamGap (s : Fin 4) (c : Fin 8) : ℕ :=
   ((streamSlot s (c+1)).val + 43 - (streamSlot s c).val) % 43
 
@@ -221,5 +233,38 @@ theorem every_quota_fits (streamOf : Fin 4 ≃ Fin 2 × Fin 2)
     bookedSlots (maximinRefresh streamOf) (bankBooking pair quota) ⊆ active := by
   exact ⟨(booked_card _ _).trans (bank_booking_sizes pair quota).1,
     (reference_fits (maximinRefresh streamOf) (bankBooking pair quota)).1⟩
+
+/-! ## What the first layer does not place
+The event identities `GenerationCurrent.shift_false_then_glue` and
+`EventTransfer.entry_of_class` specify glue classes, not Service addresses.
+They give no sector/direction/carrier code for a class-one or class-two
+primitive, no entry/exit slots and no primitive-to-walk-slot clock map.
+`slotAdjacent` tests only a temporal annotation. Its empty/full alternatives
+are resource witnesses, not admitted reference executions or a refutation
+of physical adjacency. The tool also tests all conditional one-stream
+bookings; each nonempty one leaves both adjacent and non-adjacent active
+slots available, with no event assignment selecting either.
+
+`WallRestPhase.step` is a stream walk, not the operator of a booked channel
+service. `one_period_phase` is its fundamental spectral gap times a refresh;
+the zero mode and all other modes remain. Slot elapsed time alone selects no
+mode, nor an intertwiner to a generation change. Internal spinor glue classes
+also do not select a spacetime spin eigenstate of `AlignedSpinLift`. Thus no
+spin half-angle rule or cycle phase follows from this service schedule.
+`LinkFlux.flux_cyclic` still leaves its input phase free. These missing maps
+must precede a phase sum or a timed node-adjacency theorem.
+-/
+
+/-- A slot is booked or immediately follows a booked slot. Temporal only. -/
+def slotAdjacent (R : Refresh) (use : Booking) (s : Fin PMSubstrate.E8Values.Delta) : Prop :=
+  s ∈ bookedSlots R use ∨ (finRotate PMSubstrate.E8Values.Delta).symm s ∈ bookedSlots R use
+
+/-- The refresh does not fix even the temporal test without ownership. -/
+theorem adjacency_annotations (R : Refresh) (x : Service) :
+    slotAdjacent R Finset.univ (R.label x).val ∧
+    ¬ slotAdjacent R ∅ (R.label x).val := by
+  constructor
+  · exact Or.inl (Finset.mem_image.mpr ⟨x, Finset.mem_univ x, rfl⟩)
+  · simp [slotAdjacent, bookedSlots]
 
 end PMKAutomaton.MaximinRefresh
