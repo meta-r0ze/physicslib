@@ -37,7 +37,12 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    EP `ColourConfinement.isolated_colour_records`. (The charged current's Map is Flavor's, not
    this pillar: `G ^ n`, PMHadrons `EventPassages`.)
 3. **Node machine** (workload and width, receiver contract, register ownership, typed-sector decay
-   contract): last.
+   contract). Now ahead of item 1's remaining steps (2026-12-10): the balanced refresh is proved
+   (`MaximinRefresh`), and every fact item 1 still lacks is a node-machine contract: which service,
+   port and bank each primitive uses (stream naming), the reference's read contract and quota
+   (booking), the map from a generation change to services and node entry/exit (adjacency), and the
+   primitive-to-walk clock with its transport mode (phase). Do the receiver contract and register
+   ownership first; they decide item 1.
 
 ## What Flavor needs (2026-12-10)
 
