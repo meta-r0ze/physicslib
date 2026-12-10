@@ -11,7 +11,7 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   binding Protocol and capacity value are Hadrons items. For colour, the overhead's bound is
   `AreaLawInput`.
 
-- **The carriers' interaction inside the cube (pair density; the density route, fallback to the held-readings item below).** The confined-carrier tools take the
+- **The carriers' interaction inside the cube (pair density; the density route to the price below).** The confined-carrier tools take the
   three carriers as independent in a free cube with a hard wall (the bag reading: the colour field
   is the wall). That gives the hadron's one-carrier quantities (`g_A`, radius, μ with inertia `M/3`)
   but pair quantities about 4× too small (`⟨δ⟩` for N–Δ, `⟨1/r⟩` for the isospin splittings;
@@ -27,7 +27,8 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   allow an interior string of at most about `0.05/a`, where `⟨δ⟩` gains under 10%. So the bag
   reading stands, and the colour string between the carriers is not the missing pair density.
   Open: what else raises the pair quantities (or whether the gap is in the coupling, not the
-  density).
+  density). This is the same number as `κ` in the next item: the density route
+  computes it, the distinction rule counts around it. One answer closes both.
 
 - **The price of a colour distinction (task 0).** The distinction rule (`DistinctionEvents`: every
   coincidence of two identical carriers costs one distinction event, priced by the cheapest held
