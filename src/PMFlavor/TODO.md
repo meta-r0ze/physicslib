@@ -9,7 +9,14 @@ What Flavor is: OVERVIEW. Status of the six inputs:
 | quark 13, abs Vub | 1/(2Z + pi) | two node legs and the boundary in series | path form; rests on KA adjacency, -1.1 sigma |
 | lepton 13, sin2 theta13 | 3/Z | three spatial outlets in parallel | event law (shared with the dressing), -0.1 sigma |
 | quark 23, abs Vcb | (pi + chi)/(Z - D pi) | one-cell envelope over a leg with the covering saved (`PromotionPath`) | lead; rests on KA adjacency and the one-cell aperture, +0.2 sigma |
-| lepton 23, sin2 theta23 | 1/2 + pi/42 | balance plus a share | supplied, +1.2 sigma |
+| lepton 23, sin2 theta23 | 1/2 + pi/42 | balance plus a share | supplied, +1.2 sigma (IC19; the IC24 octant is the other side) |
+| quark phase, delta | arccos(s13/(s12 abs Vcb)) | removal corner (`EventTransfer.removal_corner`) | derived up to its sign, gamma +0.3 sigma |
+
+Everything else Flavor exports is a function of these seven: the CKM matrix (`CKM.ckm`), the
+Wolfenstein and barred pairs, the triangle angles and `J` are exact algebra on them (`Wolfenstein`,
+`WolfensteinBar`, `TriangleAngles`, `TriangleGamma`); the PMNS phase is the sum rule on the three
+lepton entries (`ReferenceFlavour`). So the status of any exported value is the worst status of the
+rows it reads. The supplied row is lepton 23, read only by PMNS outputs.
 
 Most of what is hard here is KA's open work (the second section). Do those in KA first.
 
@@ -51,8 +58,6 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
   and compare with the sum-rule phase (`ReferenceFlavour`).
 - Derive the common outlet scalar on the admitted quark channels and its muon calibration
   (`DressingInheritance.calibrated_contact_deficit`).
-- Identify which comparison formulas equal native outputs before treating CKM, Wolfenstein or PMNS
-  rows as physical predictions (`FlavourInvariants`, `Values`).
 
 ## Blocked on KA
 
