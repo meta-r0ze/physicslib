@@ -20,7 +20,13 @@ With the Delta 293 MeV above N in the intermediate states (cells):
   a = 0.621 fm: g_A 1.259;  a = 0.761 fm (radius read relative to the centre of mass,
   r_p = sqrt(2/3) rms): g_A 1.304. The cloud's own N-Delta step falls to about 0-20 MeV (the
   Delta's N-pi channel, principal value).
-So the cloud sets g_A at 1.26-1.30 (measured 1.2754) across these readings; N-Delta is nearly all
+The charge radius fixes a. The measured r_p is the charge radius of the whole composite about its
+centre of mass: the core (three carriers, rms about the c.m. = sqrt(2/3) x 1.3536 a) plus the charged
+pion cloud (its weight and p-wave radius from the same vertex; total charge checked = 1). Solving
+r_ch(a) = 0.841 fm gives a = 0.692 fm, cloud probability 0.21, and g_A = 1.285 (non-degenerate
+intermediates; measured 1.2754, +0.8%). (Reading r_p as one carrier's rms instead, a = 0.563 fm and
+g_A = 1.229; that is not the observable.)
+So the cloud sets g_A at 1.26-1.30 (measured 1.2754) across these readings, 1.285 at the observable one; N-Delta is nearly all
 the contact spin-spin term, which at first order leaves g_A unchanged with positive-energy
 intermediates (tools/three_carrier_contact.py). Open: how r_p fixes a (the cloud's own share of the
 charge radius, the centre-of-mass reading); first order only (c ~ 0.1-0.2).
@@ -180,3 +186,53 @@ for a in (0.621,0.68,0.761):
   vertd=sum(M(Ps[b1],Ps[b2],X,N) for b1 in Ps for b2 in Ps)*J(0,0); ztd=X0*sum(M2(Ps[b],N) for b in Ps)*J(0,0)
   gAd=g0*(X0+kap*(vertd-ztd))/X0
   print(f"a={a}: degenerate  D-N={SigD0-SigN0:.1f} gA={gAd:.3f} | nondegenerate D-N={SigD-SigN:.1f} (N shift {SigN:.0f}) gA={gA:.3f}")
+
+print('--- charge radius of the dressed proton fixes the spacing')
+# isospin: flavour index f: 0=u,1=d ; quark charge Q = 1/6 + t3/2
+Qq=np.diag([2/3,-1/3]); Qb=sum(op1(np.kron(np.eye(2),Qq),k) for k in range(3))
+print('<Q>_p bare',np.real(N.conj()@Qb@N))
+Gi={(i,a):G[(i,a)] for i in range(3) for a in range(3)}
+eps=lambda a,b: {(0,1):1,(1,0):-1}.get((a,b),0)
+def comp_weights(Pb,dB,ks,S,om):
+  # pion amplitude with spatial i, isospin a: G^{ia}|N>, energy denominator (om+dB)
+  w=np.trapezoid(ks**4*S/(om*(om+dB)**2),ks)/(4*np.pi**2)   # norm weight per unit spin-flavour
+  P=sum(np.real(N.conj()@G[(i,a)]@Pb@G[(i,a)]@N) for i in range(3) for a in range(3))*kap*w
+  QB=sum(np.real(N.conj()@G[(i,a)]@Pb@Qb@Pb@G[(i,a)]@N) for i in range(3) for a in range(3))*kap*w
+  Qpi=-sum(np.real(N.conj()@G[(i,a)]@Pb@G[(i,b)]@N*1j*eps(a,b)) for i in range(3) for a in range(3) for b in range(3))*kap*w
+  return P,QB,Qpi
+def rpi2(ks,S,om,dB,a):
+  f=ks*np.sqrt(S)/np.sqrt(om)/(om+dB)        # radial p-wave amplitude in k
+  fp=np.gradient(f,ks)
+  num=np.trapezoid(ks**2*(fp**2+2*f**2/ks**2),ks); den=np.trapezoid(ks**2*f**2,ks)
+  return num/den*hbarc**2   # fm^2
+def analyse(a,cm=True):
+  ks=np.linspace(1e-2,40*hbarc/a,2400); S=np.array([s2avg(k,a) for k in ks]); om=np.sqrt(ks**2+mpi**2)
+  rc2=(2/3 if cm else 1)*(1.3536*a)**2
+  tot=0; P=0; Qcheck=0
+  for Pb,dB in ((PN,0.0),(PD,dND)):
+    p,qb,qpi=comp_weights(Pb,dB,ks,S,om); r2=rpi2(ks,S,om,dB,a)
+    P+=p; Qcheck+=qb+qpi
+    tot+= qb*rc2 + qpi*r2
+    last=(qpi,r2)
+  Z=1-P; r2ch=Z*rc2+tot      # bare proton charge 1 at the core
+  return np.sqrt(r2ch),P,Z+Qcheck
+for a in (0.45,0.5,0.55,0.6,0.621,0.65,0.7,0.761):
+  r,P,qt=analyse(a)
+  print(f"a={a}: r_ch={r:.3f} fm (c.m. core)  P_cloud={P:.3f} charge check={qt:.3f}")
+
+print('--- solve r_ch(a) = 0.841 fm, then g_A (non-degenerate)')
+from scipy.optimize import brentq
+def gA_of(a):
+  ks=np.linspace(1e-3,40*hbarc/a,1600); S=np.array([s2avg(k,a) for k in ks]); om=np.sqrt(ks**2+mpi**2)
+  def J(*ds):
+    den=om.copy()
+    for d in ds: den=den*(om+d)
+    return np.trapezoid(ks**4*S/den,ks)/(4*np.pi**2)
+  X0=np.real(N.conj()@X@N); ds={'N':0.0,'D':dND}; Ps={'N':PN,'D':PD}
+  vert=sum(M(Ps[b1],Ps[b2],X,N)*J(ds[b1],ds[b2]) for b1 in Ps for b2 in Ps)
+  zt=X0*sum(M2(Ps[b],N)*J(ds[b],ds[b]) for b in Ps)
+  return g0*(X0+kap*(vert-zt))/X0
+for cm in (True,False):
+  a=brentq(lambda a: analyse(a,cm)[0]-0.841,0.35,1.2,xtol=1e-3)
+  r,P,qt=analyse(a,cm)
+  print(f"core rms {'about c.m.' if cm else 'per carrier'}: a={a:.3f} fm  P_cloud={P:.3f} charge={qt:.3f}  g_A={gA_of(a):.3f}")

@@ -58,12 +58,16 @@ tests of other results.
   | N, Δ degenerate | `g_A = 1.289` | `1.325` |
   | Δ `293` MeV above N | `1.259` | `1.304` |
 
-  Measured `1.2754`. So the cloud removes the single carrier's `+8%` and lands within `±2.5%`;
-  N–Δ is nearly all the contact term (the cloud's own step is `0–90` MeV by reading), which leaves
-  `g_A` alone. Open, in order: (1) how `r_p` fixes `a` (the cloud's own share of the charge radius,
-  the centre-of-mass reading) as a stated identification; (2) the contact strength on E8 (the
-  `~200–290` MeV of N–Δ); (3) Lean: the algebra is in `SpinFlavour`, the integrals are not. With
-  `g_A ≈ 1.28` the neutron is near `870` s after the outer radiative correction (measured `878.4`).
+  Measured `1.2754`. **The observable fixes `a`:** `r_p` is the charge radius of the whole dressed
+  proton about its centre of mass (core rms about the c.m. plus the charged cloud, total charge
+  checked). `r_ch(a) = 0.841` fm gives `a = 0.692` fm, cloud probability `0.21`, **`g_A = 1.285`**
+  (`+0.8%`). So the cloud removes the single carrier's `+8%`. N–Δ is nearly all the contact term
+  (the cloud's own step is `0–20` MeV with the Δ above N), which leaves `g_A` alone. Open, in order:
+  (1) the contact strength on E8 (the `~270` MeV of N–Δ); (2) the reading "r_p is the dressed
+  composite's charge radius about its centre of mass" stated next to `CompositeMasses.protonRadius`;
+  (3) Lean: the algebra is in `SpinFlavour`, the integrals are not; (4) then replace
+  `NeutronRate.gA = 5/4` (the neutron moves to about `867` s after the outer radiative correction;
+  measured `878.4`).
 - **Isospin family.** Test any rule for the rests on the Coleman–Glashow relation
   `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data: `6.85` against `6.79` MeV) before deriving single rests.
 
