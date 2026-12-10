@@ -30,7 +30,7 @@ Open, in order:
    Ω, φ and misses the heavy rows. φ − η_s (lattice η_s `688.5`) needs `r^1.41` for an `s s̄` pair.
    So no single power of the parts' ratios: heavy–light and strange–strange are two cases, or the
    price depends on the whole as well (Ξ* − Ξ > Σ* − Σ is a three-body effect for any pair rule).
-2. **Meson hold and spin (done in part, 2026-12-10).** `lineCost` is `σℓ/2` in every composite; the
+2. **Meson hold and spin.** Placed: `lineCost` is `σℓ/2` in every composite; the
    kaons' other `σ/2` cells are the spin credit step (`HadronForm.kaonSpinStep`), decided by φ
    (`σℓ` gives `+7%`, `σℓ/2` and the spin price `−0.14%`). Left: (a) the step is `175.1` MeV as cells
    and `167.1` as `SpinFlip`'s `(27/4)(1 − r)` lines (4.5%); make it one term and move the
@@ -40,14 +40,14 @@ Open, in order:
    (`−155` MeV), and the Δ `+9/4`. Place them in `NucleonLedger` (which row holds the spin price?)
    and write the Δ's ledger. The ledger sums to the nucleon with no spin row, so the hold `Δ²`
    carries the credit; placing it needs the spin-neutral baryon (`Σσᵢ·σⱼ = 0`, `N + 9/4` lines
-   `= 1094` MeV), which no current term names. Left until item 1(a) says what a held state costs.
-4. **Δ⁺⁺ closure (done 2026-12-10, `HadronForm.deltaPlusPlus_closes`).** Left: whether the moving
-   u in Δ⁺⁺ carries a line cost in the Δ's ledger (item 3 writes that ledger).
-5. **One unit shared over rows** (`symmetric_share`, in PersistenceMechanics): the pion's
+   `= 1094` MeV), which no current term names. The Δ's ledger also decides whether the moving u in
+   Δ⁺⁺ (which closes, `HadronForm.deltaPlusPlus_closes`) carries a line cost. Left until item 1(a)
+   says what a held state costs.
+4. **One unit shared over rows** (`symmetric_share`, in PersistenceMechanics): the pion's
    `1/(ν−χ)`, K⁰'s `χπ/(ν−χ)`, the `1/D` in the proton's `D + 1/D`.
-6. **Two currencies are two systems** (substrate per-cell Toll/Margin vs FC's interface reflection
+5. **Two currencies are two systems** (substrate per-cell Toll/Margin vs FC's interface reflection
    `a/(1−a)`), and with it the `Δ²` label.
-7. **Content and electromagnetism** (`D` per d, `(σ−χ)/χ`, `σ + D`). The isospin splittings need an
+6. **Content and electromagnetism** (`D` per d, `(σ−χ)/χ`, `σ + D`). The isospin splittings need an
    EM pair energy about 4× the independent carriers' `⟨1/r⟩` (§1); the charged pion's EM self-energy
    is already a count (`σ + D`). Test whether EM pair energies in a hadron are counted like the spin
    flip (lines full), not computed from a density. First test (2026-12-10): per pair `Q_iQ_j(C + M
@@ -57,8 +57,8 @@ Open, in order:
    test, and the Coulomb term must be smaller in the Δ than in the nucleon. A pairwise rule fixes two
    of the three decuplet steps (`ColemanGlashow.decuplet_third_difference`: `Δ⁻ − 3Δ⁰ + 3Δ⁺ − Δ⁺⁺ =
    0`); the octet's Coleman–Glashow relation holds for any pairwise rule (`coleman_glashow`).
-8. **Mesons from scratch.**
-9. **Flavour-neutral mesons.** Vector `q q̄` pairs cannot annihilate into one colour field quantum
+7. **Mesons from scratch.**
+8. **Flavour-neutral mesons.** Vector `q q̄` pairs cannot annihilate into one colour field quantum
    (colour), so ω ≈ ρ and φ is pure `s s̄`, as data show; pseudoscalars mix (η, η′). One annihilation
    amplitude with `SpinFlip`'s η_s (`762`) does not give both η and η′ (`tools/spin_scaling_tests.py`);
    with the lattice η_s (`688.5`) it does. Waits on item 1(d).
@@ -129,10 +129,6 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
 - **Two currencies for Toll and Margin.** The nucleon rests use the substrate cell terms
   (`tollTerm` per leg, `marginTerm`); FC's rows use the per-leg reflection series `a/(1−a)` and
   `margin P`. Find the conversion or the reason they differ.
-- **Governor (resolved as no term, 2026-12-10).** FC's row template has a Governor term only for a
-  carried row (`−χσΔ`, carried suppression); a row whose branches close has none (the muon). The
-  nucleon's branches close (its covering is a holonomy saving), so it has no Governor mass term,
-  as the muon has none. Its Governor is the whole's persistence (`TollGovernor.governorPerSlot`).
 - **Mesons.** Placed: π⁺ − π⁰ is the charged pion's electromagnetic self-energy, `σ + D = 9 mₑ =
   4.599` MeV (lattice `4.60(20)`), the boundary row. The other rest terms (`−χσ`, `1/(ν−χ)`, `−σ`,
   `Dσ`, `Dπ`, `−1/√2`, `−2π/(ν−χ)`) are the paper's fitted forms: splitting their integers into
@@ -151,7 +147,7 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
 
 - **Isospin family.** The Coleman–Glashow relation `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data: `6.85`
   against `6.79` MeV) holds for every one-body plus pairwise rule (`ColemanGlashow.coleman_glashow`),
-  so it tests only terms that are not sums over pairs. Use the decuplet isospin steps (item 7) to
+  so it tests only terms that are not sums over pairs. Use the decuplet isospin steps (item 6) to
   test pairwise rules instead.
 
 ## 3. N–Δ

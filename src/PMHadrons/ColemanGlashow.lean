@@ -9,12 +9,12 @@ and pair terms `b q q'` (spin, electromagnetism, any pair price) over its three 
 in the order `u, d, s`. Then the relation holds exactly (`coleman_glashow`).
 
 So the relation cannot select among pairwise rules: content per quark, the pair spin price
-(`SpinFlip`) and the electromagnetic pair energy all pass it (PMHadrons TODO §1, item 7). It tests
+(`SpinFlip`) and the electromagnetic pair energy all pass it (PMHadrons TODO §0, item 6). It tests
 only terms that are not sums over pairs (three-body terms, or a rest that depends on the whole).
 
 The decuplet's isospin steps obey one relation for the same rules (`decuplet_third_difference`):
 `Δ⁻ − 3Δ⁰ + 3Δ⁺ − Δ⁺⁺ = 0`. So of the three steps a pairwise rule fixes two; the third difference
-tests non-pairwise terms, and the two steps test the pair rule itself (PMHadrons TODO §0, item 7).
+tests non-pairwise terms, and the two steps test the pair rule itself (PMHadrons TODO §0, item 6).
 -/
 
 namespace PMHadrons.ColemanGlashow
