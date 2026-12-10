@@ -57,6 +57,8 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 
 ## Node machine
 
+- **Reference booking.** Supply the primitive reference maintenance/read contract mapping its vector-class carrier and stationary Sites wall to D4 class services, ownership and a per-refresh quota; every quota zero through eight still fits one supplied stream (`MaximinRefresh.every_quota_fits`).
+
 - **Stream naming.** Supply the service-to-port/bank/wall map and primitive input/output deadline that selects between the tied sector-alternating and direction-alternating stream orders.
 
 - **Adjacency execution.** Construct an admitted joint carrier/wall/slot execution whose class-2 hop starts with the reference maintenance primitive and whose class-1 hop has one node entry and one exit.

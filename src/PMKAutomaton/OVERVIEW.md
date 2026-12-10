@@ -158,6 +158,7 @@ selects a finite positive ratio.
 | Wall routing | `NodeCarriers.reference_wall_direct_zero`, `other_wall_invisible`, `wall_asymmetry` | Opposite-wall process free |
 | Balanced refresh | `MaximinRefresh.maximinRefresh`, `active_runs`, `stream_gaps`, `stream_card`, `idle_unique`, `worst_run_lower_bound` | The witness has runs 2/3 and stream gaps 5/6. Idle uniqueness is structural; stream uniqueness is checked by the tool. The latency objective is a reading of probability maximin |
 | Stream naming | `MaximinRefresh.serviceIndex`; `tools/refresh_maximin_schedule.py` | Eight of 24 namings minimize the combined worst wait at four slots. Sector and direction alternation tie. The bank/port/wall map is open |
+| Reference bookings | `MaximinRefresh.bank_booking_sizes`, `bank_booking_subsets`, `every_quota_fits` | Every quota zero through eight fits a supplied stream; its 256 subsets are resource options. The tool retains every best-spread subset at each quota. A maintenance/read contract is open |
 | Schedules | `RestSchedule.carrier_ratio_not_narrowed`; `SubstrateSchedule.residual_does_not_fix_ratio` | Fixed refresh (43 slots, 32 services, 11 idle) leaves the ratio free. Label-event transport and phase are not assigned |
 | Kinetics | `FixedWalk.fixedRates` | Root kinetics, not carrier entries |
 

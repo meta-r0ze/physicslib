@@ -100,3 +100,56 @@ print('Surviving physical orders:')
 for r in winners:
     print(r['order'], r['sector_waits'], r['direction_waits'])
 print('No repo service-to-port/bank/wall map or primitive causal-slot contract selects between them.')
+
+
+def booking_options():
+    """Conditional census within ONE supplied stream, at EVERY quota.
+
+    reference_class_eligibility requires the selected class pair to include
+    vector class 0 if a nonempty reference booking is confined to it. It does
+    not select a D4 sector/direction, a quota, or a carrier-address coding.
+    The generic Booking permits any subset of all 32 services. This restricted
+    census is not a new physical eligibility rule. For a fixed quota, minimize
+    the largest real-slot gap, retaining every tie, with no label price.
+    """
+    out={}
+    for stream in range(4):
+        points=act[stream::4]
+        assert len(points)==8
+        out[stream]={}
+        for quota in range(9):
+            candidates=[]
+            for mask in range(256):
+                addresses=[i for i in range(8) if mask>>i&1]
+                if len(addresses)!=quota: continue
+                points_used=[points[i] for i in addresses]
+                gaps=cyclic_gaps(points_used)
+                candidates.append(dict(addresses=addresses, slots=points_used,
+                                       worst=max(gaps) if gaps else None))
+            if quota:
+                best=min(b['worst'] for b in candidates)
+                out[stream][quota]=[b for b in candidates if b['worst']==best]
+            else:
+                out[stream][quota]=candidates
+    return out
+
+
+bookings=booking_options()
+print('\nConditional one-stream booking census (ALL quotas; count is not selected):')
+print('quota | best worst gaps for streams a,b,c,d | number of tied bookings per stream')
+for quota in range(9):
+    best=[bookings[s][quota][0]['worst'] for s in range(4)]
+    ties=[len(bookings[s][quota]) for s in range(4)]
+    print(quota, best, ties)
+print('Generic Booking: all 2^32 subsets; if confined to one supplied stream: all 256 subsets.')
+print('At fixed quota the full retained address/slot lists are in booking_options().')
+print('With no quota/cost constraint latency alone fills a stream; it does not prove that workload.')
+print('Missing: the reference primitive maintenance/read contract assigning class services and quota.')
+
+# Optional full finite census. The default report stays short.
+if __name__ == '__main__':
+    import sys
+    if '--bookings' in sys.argv:
+        for stream in range(4):
+            for quota in range(9):
+                print('stream', 'abcd'[stream], 'quota', quota, bookings[stream][quota])

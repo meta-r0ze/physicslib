@@ -184,4 +184,42 @@ theorem idle_unique (s : Finset (Fin 43)) (cycle : IdleCycle s) :
       · rintro ⟨i,rfl⟩
         exact ⟨j+i, anchored i.val i.isLt⟩
 
+/-! ## Reference ownership is not a service count
+`reference_labels` fixes vector class and lepton axis; `reference_stationary`
+fixes the reference Sites wall's detuning. `reference_class_eligibility` only
+requires that a proposed nonempty class-zero booking use a selected class.
+There is no map from the Packet bank or Sites wall to the D4 service sector,
+no physical carrier-address order and no primitive maintenance/read quota.
+`ReferenceEconomy.servedCount .L = 2` counts representation service, not slots.
+
+Even restricting a booking to one supplied sector/direction stream leaves all
+quotas zero through eight. These are resource annotations, not physical
+admission witnesses. The tool keeps every best-spread subset at each quota.
+Minimizing delay without a quota or cost constraint would fill the stream;
+that optimization does not derive the reference's required workload.
+-/
+
+/-- A prefix booking witnesses each quota; its address order is not selected. -/
+def bankBooking (pair : Fin 2 × Fin 2) (quota : Fin 9) : Booking :=
+  (Finset.univ.filter fun c : Fin Channels.channelCapacity => c.val < quota.val).image
+    fun c => (pair.1,pair.2,c)
+
+theorem bank_booking_sizes : ∀ (pair : Fin 2 × Fin 2) (quota : Fin 9),
+    (bankBooking pair quota).card = quota.val ∧
+    bankBooking pair quota ⊆ bankBooking pair 8 := by decide +kernel
+
+/-- All 256 one-stream subsets are allowed by resource bookkeeping alone. -/
+theorem bank_booking_subsets (pair : Fin 2 × Fin 2) :
+    ((bankBooking pair 8).powerset).card = 256 := by
+  rw [Finset.card_powerset, (bank_booking_sizes pair 8).1]
+  norm_num
+
+/-- The balanced schedule does not remove any of these quota witnesses. -/
+theorem every_quota_fits (streamOf : Fin 4 ≃ Fin 2 × Fin 2)
+    (pair : Fin 2 × Fin 2) (quota : Fin 9) :
+    (bookedSlots (maximinRefresh streamOf) (bankBooking pair quota)).card = quota.val ∧
+    bookedSlots (maximinRefresh streamOf) (bankBooking pair quota) ⊆ active := by
+  exact ⟨(booked_card _ _).trans (bank_booking_sizes pair quota).1,
+    (reference_fits (maximinRefresh streamOf) (bankBooking pair quota)).1⟩
+
 end PMKAutomaton.MaximinRefresh
