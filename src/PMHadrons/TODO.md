@@ -74,6 +74,41 @@ tests of other results.
 - **Isospin family.** Test any rule for the rests on the Coleman–Glashow relation
   `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data: `6.85` against `6.79` MeV) before deriving single rests.
 
+## The rests as the whole's six pillars (slot table, 2026-12-10)
+
+Mass = the parts' share (the hold) + the whole's own six pillars (the rest). Each proposed term,
+with the pillar the repo already gives it (source), or none:
+
+| Pillar | Proton | Neutron | π⁰ | π⁺ | K⁰ | K⁺ | FC row template (derived rows) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Capacity (hold) | `Δ²` | `Δ²` | `χ` cells | `χ` cells | `χ+σ` cells | `χ+σ` cells | held provision `P − 1` |
+| Map | — | — | (in the `χ` cells) | (same) | (same) | (same) | reference credit `−χ` (owned boundary) |
+| Protocol | `−πD = −2πχ` (pair covering saved) | same | — | — | (`σ` cells) | (`σ` cells) | holonomy `−πχ`; return saving |
+| Toll | `σ·tollTerm` | `(σ−χ)·tollTerm` | — | — | — | — | legs `·a/(1−a)` |
+| Governor | — | — | — | — | — | — | carried suppression |
+| Margin | `−marginTerm/χ` | `−marginTerm` | — | — | — | — | `margin P = Δ·marginTerm/P` |
+| no pillar | `−1/D`, `−α(D+1/D)` | `−1/D`, `+σ/2` | `−χσ`, `+1/(ν−χ)` | + `σ`, `D`, `−α(σ−χ)/χ` | `−σ`, `Dσ`, `−2π/(ν−χ)` | `−σ`, `Dπ`, `−1/√2`, `−α(σ−χ)/χ` | — |
+
+Findings:
+
+1. **The nucleons have five or six terms; the mesons' rests have no pillar labels at all.** The meson
+   terms carry names (topological, chiral leak, symmetry share, anchor, octet), none of them a
+   pillar. Their wholes have no Toll, Governor or Margin term.
+2. **Two labels for one term.** `NucleonBase` calls `Δ²` Margin's causal cone; FC's template and
+   `TollGovernor` read the held region as Capacity. One reading must go.
+3. **Two currencies for Toll and Margin.** The nucleon rests use the substrate cell terms
+   (`tollTerm = 1.19e-5` per leg, `marginTerm`); FC's derived rows use the per-leg reflection series
+   `a/(1−a) = 7.35e-3` and `margin P`. The same pillar is priced two ways at two levels.
+4. **The unit differs.** FC keeps `−1` (tier ≥ 1); the nucleons keep `−1/D`.
+5. **The n−p difference is a slot swap.** The proton's charge load and the neutron's `σ/2` stand
+   in the same place, with no pillar named; the Toll legs differ by `χ`.
+
+Next: decide (by constraint, not choice) whether a composite's whole uses FC's row template with
+switches read from the composite. Under that template the nucleon is
+`Δ² − 1 − χ − 2πχ + legs·a/(1−a) + Δ·marginTerm/Δ²`, `1833.43 + 0.007 legs` against `1836.15`: a
+remainder near `2.7 mₑ`. The empty slots (Governor everywhere, Margin and Toll for mesons) are where
+a missing colour-read system would show.
+
 ## Common colour read scale μ*
 
 `ReadoutScale` reads the colour rows as MS-bar masses `m_q(μ*)` at one common scale. With the E8
