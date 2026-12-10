@@ -20,7 +20,7 @@ Each is correct; each shows different variables.
 | --- | --- | --- | --- |
 | **1. The parts combined** | A composite is a list of catalogue records (quarks). Labels (charge, baryon, lepton) add. Each part covers time orientations: a light quark at rest covers the orientations it closes, a conjugate covers with `−1`, a moving (strange) part covers both along its line. The parts' masses do **not** add: a colour count has no value of its own, only ratios persist (FC `ReadoutScale`). | The switches: `Closes` (baryons yes, mesons no), `Charged`, the line-part count `ℓ` | `Composite`, `HadronForm` |
 | **2. A new system** | The whole has its own record, hold and interface (`CompositeExecution`). A closed composite owns a boundary, so it holds an area: the one-cycle causal cone, `Δ² = 1849` events. An open one holds lines: `χ` cells plus `σ` per line part, each cell a full six-pillar budget `α⁻¹`. A closed composite is the same state under orientation reversal, so a line part inside it costs `σ/2`. The whole pays all six pillars. | The mass template: hold plus covering (nucleon `Δ² − πD`, pion `χα⁻¹`, kaon `(χ+σ)α⁻¹`, Λ `Δ² + (σ/2)α⁻¹ − πD`) | `HadronForm`, `NucleonBase`, `MesonMasses` |
-| **3. The same substrate** | Nothing new is added. The parts are the E8 domain-wall carrier confined to the smallest persisting cube (`3³`, hard wall by persistence). One ground mode sets its energy, size and spin fraction (`⟨Σ_z⟩ = 0.826`). The pion is the same field leaving through the axial current (the on-site spin). | The dynamics: `g_A` (carrier plus pion cloud, `1.2857`), the spin–spin terms, the radius | PMAction `ConfinedCarrier`, `ConfinedAxialCurrent`; `SpinFlavour`; PMHadronsDecay `PionCloud` |
+| **3. The same substrate** | Nothing new is added. The parts are the E8 domain-wall carrier confined to the smallest persisting cube (`3³`, hard wall by persistence). One ground mode sets its energy, size and spin fraction (`⟨Σ_z⟩ = 0.826`). The pion is the same field leaving through the axial current (the on-site spin). | The dynamics: `g_A` (carrier plus pion cloud, `1.2843`), the spin–spin terms, the radius | PMAction `ConfinedCarrier`, `ConfinedAxialCurrent`; `SpinFlavour`; PMHadronsDecay `PionCloud` |
 
 **Mass = parts' share + the whole's six pillars.** The hold is what the parts occupy (for a meson,
 literally `n` cells each paying the six-pillar budget). The rest (`HadronRest`) is the whole's own
@@ -231,7 +231,7 @@ the first open channel (`PersistenceMechanics.DecayChannel`), and within a class
 
 **Carrier results used above** (comparison tools, inputs E8, one scale `a`):
 - `g_A`: bare `(5/3)⟨Σ_z⟩ = 1.377`; with the static pion cloud and `a = 0.692` fm fixed by the
-  dressed proton's charge radius, `1.2857` (measured `1.2754`), in Lean as
+  dressed proton's charge radius, `1.2843` (measured `1.2754`), in Lean as
   `PMHadronsDecay.PionCloud.gA` (`tools/carrier_pion_cloud.py`). An on-site contact spin–spin term
   does not lower it (`tools/three_carrier_contact.py`).
 - Magnetic moments (`tools/carrier_magnetic_moment.py`, cloud included): the native on-site current

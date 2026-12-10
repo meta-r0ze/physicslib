@@ -44,10 +44,10 @@ In order: the normalization decision comes first because every rate below uses i
   normalization and slope, radiative and isospin corrections, and bound-state
   amplitudes for the semileptonic and nonleptonic channels.
 - **Neutron low-energy matching.** Derive the axial radiative shift, including the nucleon
-  low-energy constants and counterterm. `g_A = 1.2857` is the carrier dressed by its pion cloud at
+  low-energy constants and counterterm. `g_A = 1.2843` is the carrier dressed by its pion cloud at
   first order (`PionCloud`); the axial radiative shift and electromagnetic effects are separate
-  corrections on top of it. `PionCloud` takes the Δ 293 MeV above N in its intermediate states as a
-  measured input (SCOPE). Formalize the full Fermi-factor and outer-radiative integrals
+  corrections on top of it. The Δ splitting `9/2` lines `= 310.6` MeV is derived (`SpinFlip`).
+  Formalize the full Fermi-factor and outer-radiative integrals
   already evaluated in `tools/neutron_rc_certificate.py`. The published 1.4–2.6% axial-shift
   estimate sets an unknown counterterm contribution to zero; its 871–889 s diagnostic band is not
   a parameter-free E8 lifetime prediction. Do not insert measured `g_A` as the derivation.

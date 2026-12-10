@@ -25,7 +25,7 @@ the mesons' one charged-current normalization (`ChargedCurrentRate`): PMFlavor's
 **supplied** (Seng, Gorchtein, Patel, Ramsey-Musolf, arXiv:1807.10197), as `δ_π` is for the pion;
 its short-distance part is `ShortDistanceRunning`'s `R − 1 = 0.0212`. `E₀ = m_n − m_p`
 (`neutronCutoffExact`) is an E8 value; `g_A` is the carrier dressed by its pion cloud
-(`PionCloud.gA`, `1.2856–1.2858`).
+(`PionCloud.gA`, `1.2842–1.2844`).
 
 * `phase_integral`: `f` in closed form, `√(E₀²−1)(2E₀⁴−9E₀²−8)/60 + (E₀/4) log(E₀ + √(E₀²−1))`,
   proved as the integral (fundamental theorem of calculus).

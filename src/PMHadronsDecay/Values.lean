@@ -28,7 +28,7 @@ Single import for the hadron decay values that `PMAtoms` and `e8p` use. Masses a
   `tauLifetimeUndressedSeconds`, `tauLifetimeDressedSeconds`, with their bounds and the
   strange-mass/dimension-two inputs (`TauHadronic`).
 * Margin: `neutronMarginFactor` (`= E8Margin.phaseMargin = 41/43`).
-* Axial charge: `gA` (`1.2856–1.2858`, the carrier dressed by its pion cloud, `PionCloud`).
+* Axial charge: `gA` (`1.2842–1.2844`, the carrier dressed by its pion cloud, `PionCloud`).
 -/
 
 namespace PMHadronsDecay.Values

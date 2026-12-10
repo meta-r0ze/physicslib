@@ -16,23 +16,24 @@ sites with the zone cutoff pi/a, or each site spread over its cell (no cutoff); 
 Result at a = r_p / rms = 0.841/1.3536 = 0.621 fm (carrier rms read as the proton radius):
   g_A 1.377 -> 1.282 (point, cutoff) / 1.289 (cells); measured 1.2754.
   Delta - N from the cloud: 83 / 89 MeV, about a third of the measured 293 MeV.
-With the Delta 293 MeV above N in the intermediate states (cells):
+With the Delta 310.6 MeV above N in the intermediate states (9/2 lines, PMHadrons.SpinFlip.delta_minus_nucleon; cells):
   a = 0.621 fm: g_A 1.259;  a = 0.761 fm (radius read relative to the centre of mass,
   r_p = sqrt(2/3) rms): g_A 1.304. The cloud's own N-Delta step falls to about 0-20 MeV (the
   Delta's N-pi channel, principal value).
 The charge radius fixes a. The measured r_p is the charge radius of the whole composite about its
 centre of mass: the core (three carriers, rms about the c.m. = sqrt(2/3) x 1.3536 a) plus the charged
 pion cloud (its weight and p-wave radius from the same vertex; total charge checked = 1). Solving
-r_ch(a) = 0.841 fm gives a = 0.692 fm, cloud probability 0.21, and g_A = 1.285 (non-degenerate
+r_ch(a) = 0.841 fm gives a = 0.692 fm, cloud probability 0.21, and g_A = 1.284 (non-degenerate
 intermediates; measured 1.2754, +0.8%). (Reading r_p as one carrier's rms instead, a = 0.563 fm and
 g_A = 1.229; that is not the observable.)
-So the cloud sets g_A at 1.26-1.30 (measured 1.2754) across these readings, 1.285 at the observable one; N-Delta is nearly all
+So the cloud sets g_A at 1.26-1.30 (measured 1.2754) across these readings, 1.284 at the observable one; N-Delta is nearly all
 the contact spin-spin term, which at first order leaves g_A unchanged with positive-energy
 intermediates (tools/three_carrier_contact.py). Open: how r_p fixes a (the cloud's own share of the
 charge radius, the centre-of-mass reading); first order only (c ~ 0.1-0.2).
 
 Usage: python3 tools/carrier_pion_cloud.py   (needs numpy, scipy)
 """
+import math
 import numpy as np, itertools
 from scipy.integrate import quad
 I=1j
@@ -54,6 +55,7 @@ def N(n,j):
     if y[j]<n:
       k=idx[tuple(y)]; M[8*k:8*k+8,8*i:8*i+8]+=c[j]; M[8*i:8*i+8,8*k:8*k+8]+=c[j].conj().T
   return M,sites
+import math
 import numpy as np, itertools
 def setup(n):
   Ms=[N(n,j) for j in range(3)]; sites=Ms[0][1]; V=len(sites)
@@ -149,7 +151,7 @@ for a in (0.68,0.621,0.56,0.50,0.45):
   K=4/(3*fpi**2)*I1; cc=4/(3*fpi**2)*I2; gA0=4*G33*rho.sum(); gA=gA0*(G33-cc/2*DC)/G33
   print(f"a={a} fm: Delta-N={1.5*K:.1f} MeV  c={cc:.3f}  gA {gA0:.3f} -> {gA:.3f}")
 
-print('--- non-degenerate intermediates (Delta 293 MeV above N; Delta self-energy as a principal value)')
+print('--- non-degenerate intermediates (Delta 310.6 MeV above N, derived from 9/2 lines; Delta self-energy as a principal value)')
 # symmetric subspace projectors onto N (S=1/2) and Delta (S=3/2) multiplets
 sxx=[sx,sy,sz]; Sop=[sum(op1(np.kron(si/2,np.eye(2)),k) for k in range(3)) for si in sxx]; S2=sum(o@o for o in Sop)
 w_,v_=np.linalg.eigh(Sym); symB=v_[:,np.isclose(w_,1)]
@@ -159,7 +161,7 @@ print('dims N,D',round(np.trace(PN).real),round(np.trace(PD).real))
 Gl=list(G.values()); X=G[(2,2)]
 def M(P1,P2,Y,st): return np.real(sum(st.conj()@g1@P1@Y@P2@g1@st for g1 in Gl))
 def M2(P1,st): return np.real(sum(st.conj()@g1@P1@g1@st for g1 in Gl))
-dND=293.0
+dND=4.5*math.pi*43*0.51099895
 rng=np.random.default_rng(1); dirs=rng.normal(size=(3000,3)); dirs/=np.linalg.norm(dirs,axis=1)[:,None]
 Xs=np.array(sites)-c
 def s2avg(k,a):

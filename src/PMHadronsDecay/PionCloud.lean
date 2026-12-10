@@ -19,18 +19,20 @@ cloud (static source; PMHadrons OVERVIEW, "Carrier results used above").
     `norm_total`: `n_N + n_Δ = 57/16`, `SpinFlavour.sumG2_proton`; `degenerate_check`: with equal
     denominators the bracket is `−⟨G³³⟩/2`, the double commutator of `SpinFlavour`);
   - `J_{BB'} = (1/4π²) ∫ k⁴ s(k)² / (ω (ω + Δ_B)(ω + Δ_{B'})) dk` (MeV²), `s` the carrier's
-    spin form factor, `ω² = k² + m_π²`, `Δ_N = 0`, `Δ_Δ = 293` MeV.
+    spin form factor, `ω² = k² + m_π²`, `Δ_N = 0`, `Δ_Δ = 9/2` lines `= 310.6` MeV
+    (`PMHadrons.SpinFlip.delta_minus_nucleon`).
 * **Scale.** The cube spacing is fixed by the proton's charge radius, read as the dressed
   composite's charge radius about its centre of mass (core plus charged cloud):
   `r_ch(a) = 0.841` fm (`CompositeMasses.protonRadius_value`) gives `a = 0.692` fm.
 
 **Inputs and classes.** E8: `f_π = v/1890` (`PionWidth.pionDecayConstantE8`), `m_π`
-(`CompositeMasses.pionPlus`), `r_p`, the spin–flavour rationals. Mathematics, supplied from
+(`CompositeMasses.pionPlus`), `r_p`, the spin–flavour rationals, and the Δ splitting
+`9/2` lines (`SpinFlip.delta_minus_nucleon`). Mathematics, supplied from
 `tools/carrier_pion_cloud.py`: `⟨Σ_z⟩` and the three integrals `J` (values of defined finite sums and
 integrals over the carrier mode; converged to `±0.1` MeV²). Readings: `r_p` is the dressed
 composite's charge radius about its centre of mass; first order in the cloud (probability `0.21`).
 
-**Result.** `gA_bounds`: `1.2856 < g_A < 1.2858` (measured `1.2754`, `+0.8%`).
+**Result.** `gA_bounds`: `1.2842 < g_A < 1.2844` (measured `1.2754`, `+0.7%`).
 -/
 
 noncomputable section
@@ -59,10 +61,10 @@ theorem degenerate_check : vNN + 2 * vND + vDD - x0 * (nN + nD) = -(x0 / 2) := b
 /-- The single carrier's spin fraction on the `3³` cube (`tools/confined_carrier.py`). -/
 def sigmaZ : ℝ := 0.826
 
-/-- The cloud integrals at `a = 0.692` fm, MeV² (`tools/carrier_pion_cloud.py`). -/
+/-- The cloud integrals at `a ≈ 0.692` fm, MeV² (`tools/carrier_pion_cloud.py`). -/
 def jNN : ℝ := 613.2
-def jND : ℝ := 339.2
-def jDD : ℝ := 193.5
+def jND : ℝ := 331.2
+def jDD : ℝ := 184.7
 
 /-- The cloud bracket `Σ v J − ⟨G³³⟩ Σ n J`. -/
 def bracket : ℝ := vNN * jNN + 2 * vND * jND + vDD * jDD - x0 * (nN * jNN + nD * jDD)
@@ -73,7 +75,7 @@ def fpiMeV : ℝ := PionWidth.pionDecayConstantE8 * CompositeMasses.me
 /-- **The dressed axial charge.** -/
 def gA : ℝ := 4 * x0 * sigmaZ * (1 + 8 / (3 * fpiMeV ^ 2) / x0 * bracket)
 
-theorem gA_bounds : (1.2856 : ℝ) < gA ∧ gA < 1.2858 := by
+theorem gA_bounds : (1.2842 : ℝ) < gA ∧ gA < 1.2844 := by
   have hF := PionWidth.pionDecayConstantMeV_bounds
   have hFlo : (130.27 : ℝ) < fpiMeV := hF.1
   have hFhi : fpiMeV < 130.28 := hF.2
