@@ -102,46 +102,37 @@ theorem gamma_arctan : value=Real.arctan (direction.im/direction.re) := by
 /-- The correction to delta has a definite sign; gamma and delta are unequal. -/
 theorem gamma_lt_delta : value<CKM.δ := by
   rw [gamma_arctan]
-  change Real.arctan _ < Real.arctan (5/2)
+  obtain ⟨h1,h2,h3,h4,h5,_,hc,hs⟩ := positive_inputs
+  have h0 : 0 ≤ CKM.δ := Real.arccos_nonneg _
+  have hδ : CKM.δ < Real.pi/2 :=
+    Real.arccos_lt_pi_div_two.2 (by linarith [CKM.cornerRatio_bounds.1])
+  have ht : Real.arctan (Real.tan CKM.δ) = CKM.δ :=
+    Real.arctan_tan (by linarith [Real.pi_pos]) hδ
+  conv_rhs => rw [← ht]
   apply Real.arctan_strictMono
-  apply (div_lt_iff₀ direction_positive.1).mpr
-  obtain ⟨h1,h2,h3,h4,h5,_,hc,_⟩ := positive_inputs
-  have ht : Real.sin CKM.δ/Real.cos CKM.δ=5/2 := by
-    rw [← Real.tan_eq_sin_div_cos]
-    exact Real.tan_arctan (5/2 : ℝ)
-  have hsin := (div_eq_iff hc.ne').mp ht
-  rw [direction_parts.1,direction_parts.2,hsin]
+  rw [Real.tan_eq_sin_div_cos]
+  apply (div_lt_div_iff₀ direction_positive.1 hc).mpr
+  rw [direction_parts.1,direction_parts.2]
   have hp : 0<c12*s23*s13 := by positivity
-  nlinarith
+  nlinarith [mul_pos hs hp]
 
 /-- Inverse tangent slope, enclosed without substituting floating-point values. -/
 theorem inverse_slope_bounds :
-    0.40069 < direction.re/direction.im ∧ direction.re/direction.im < 0.40071 := by
-  have hB := mul_bounds (by norm_num) (by norm_num)
+    0.4231651 < direction.re/direction.im ∧ direction.re/direction.im < 0.4231686 := by
+  have hP := mul_bounds (by norm_num) (by norm_num) s12_bounds c23_bounds
+  have hR := mul_bounds (by norm_num) (by norm_num)
     (mul_bounds (by norm_num) (by norm_num) c12_bounds s23_bounds) s13_bounds
-  have hD := mul_bounds (by norm_num) (by norm_num)
-    (mul_bounds (by norm_num) (by norm_num) s12_bounds c23_bounds) sinδ_bounds
-  obtain ⟨_,_,_,_,_,_,hc,_⟩ := positive_inputs
-  have ht : Real.sin CKM.δ/Real.cos CKM.δ=5/2 := by
-    rw [← Real.tan_eq_sin_div_cos]
-    exact Real.tan_arctan (5/2 : ℝ)
-  have hcos : Real.cos CKM.δ=(2/5)*Real.sin CKM.δ := by
-    have hs := (div_eq_iff hc.ne').mp ht
-    linarith
-  have hre : direction.re=(2/5)*direction.im+c12*s23*s13 := by
-    rw [direction_parts.1,direction_parts.2,hcos]
-    ring
-  have hd :
-      0.2243994*0.999146*0.928476 < direction.im ∧
-      direction.im < 0.2243995*0.999147*0.928477 := by
-    simpa only [direction_parts.2] using hD
+  have hc := TriangleAngles.cosδ_bounds
+  unfold TriangleAngles.cosδ at hc
+  have hPc := mul_bounds (by norm_num) (by norm_num) hP hc
+  have hPs := mul_bounds (by norm_num) (by norm_num) hP sinδ_bounds
   constructor
   · apply (lt_div_iff₀ direction_positive.2).mpr
-    rw [hre]
-    nlinarith [hB.1,hB.2,hd.1,hd.2]
+    rw [direction_parts.1,direction_parts.2]
+    nlinarith [hPc.1,hR.1,hPs.2]
   · apply (div_lt_iff₀ direction_positive.2).mpr
-    rw [hre]
-    nlinarith [hB.1,hB.2,hd.1,hd.2]
+    rw [direction_parts.1,direction_parts.2]
+    nlinarith [hPc.2,hR.2,hPs.1]
 
 theorem complementary_arctan :
     value=Real.pi/2-Real.arctan (direction.re/direction.im) := by
@@ -150,9 +141,9 @@ theorem complementary_arctan :
 
 /-- A certified angle window for the actual matrix triangle. -/
 theorem gamma_degrees :
-    68.16 < value*180/Real.pi ∧ value*180/Real.pi < 68.17 := by
-  have hL := CPPhases.arctan_lower 0.40069 (by norm_num)
-  have hU := CPPhases.arctan_upper 0.40071 (by norm_num)
+    67.063 < value*180/Real.pi ∧ value*180/Real.pi < 67.067 := by
+  have hL := CPPhases.arctan_lower 0.4231651 (by norm_num)
+  have hU := CPPhases.arctan_upper 0.4231686 (by norm_num)
   have h1 := Real.arctan_strictMono inverse_slope_bounds.1
   have h2 := Real.arctan_strictMono inverse_slope_bounds.2
   have hp1 := Real.pi_gt_d6

@@ -58,8 +58,8 @@ theorem cp_input_changes_prediction :
 
 /-- Frozen rational windows, not a likelihood analysis or new measurements. -/
 theorem baryon_windows :
-    5.94e-10 < baryonRatio PMFlavor.Values.jarlskog ∧
-    baryonRatio PMFlavor.Values.jarlskog < 5.97e-10 ∧
+    5.90e-10 < baryonRatio PMFlavor.Values.jarlskog ∧
+    baryonRatio PMFlavor.Values.jarlskog < 5.91e-10 ∧
     6.07e-10 < baryonRatio PMFlavor.Values.jarlskogGeo ∧
     baryonRatio PMFlavor.Values.jarlskogGeo < 6.08e-10 := by
   have h1 := PMFlavor.Values.jarlskog_bounds

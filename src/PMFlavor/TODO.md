@@ -42,6 +42,13 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
 - **Top check.** t is not read by colour (FC `TopReading.top_unread`), so a t event has no owner and
   `n = 1`. Untestable now (|Vtb| from single top is 1.0(0.04)); |Vtd|, |Vts| come from B mixing
   (`n = 2`).
+- **The CKM phase: two named residues.** Its size is derived: the conjugate event's reverse jump
+  removes a subset of the forward two-step's transitions (`EventTransfer.removal_corner`), so
+  `CKM.δ = arccos(s₁₃/(s₁₂|V_cb|)) = 67.10°` (γ `67.06°`). Ruled-out routes are listed in the
+  `EventTransfer` docstring. Open: (1) derive that the per-transition weights are the readout
+  weights (the hypotheses `hB`, `hA` of `removal_corner`); (2) the sign (positive-sine branch; the
+  CP-orientation readout, KA item 1); (3) apply the same removal booking to the lepton sector once
+  the PMNS row/column map is fixed, and compare with the sum-rule phase (`ReferenceFlavour`).
 - Derive the common outlet scalar on the admitted quark channels and its muon calibration
   (`DressingInheritance.calibrated_contact_deficit`).
 - Identify which comparison formulas equal native outputs before treating CKM, Wolfenstein or PMNS
@@ -50,75 +57,6 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
 ## Blocked on KA
 
 Each item names the KA work it waits on (KA TODO, "What Flavor needs").
-
-- **The CKM phase Φ (one problem; KA item 1).** Status by route:
-  * Supplied: `δ = arctan(σ/χ) = 68.20°` (`CKM`, `CPPhases`) is a guess, not a derivation. The
-    right-triangle reading (α = 90°) gives `67.10°` from the three derived conductances. Both fit
-    γ = `65.9(3.4)°`.
-  * Not from in-wall motion: an in-wall hop on one chirality is a quarter turn, and quarter turns
-    cancel in every reduced coupling (`PMAction.WallHopPhase.quarter_turns_cancel`).
-  * Not from counting alone (tested 2026-12-10): forward composition (`EventTransfer.counted_event_corner`)
-    fixes the order inside the event but leaves Φ free; "distinct events add in probability" gives
-    γ = 90° (excluded); the α = 90° split is a removal count, not an added event (below).
-  * Not from carrier translations or the schedule alone: `tools/cycle_carrier_phase.py` (translations,
-    no rotation path), `PMKAutomaton.MaximinRefresh` (service times, no transport).
-  * Quick tests (2026-12-10), all negative: an aperture `χ + iσ` gives the supplied δ but |V_cb|
-    `+4.7%`; a reactive boundary `2Z + iπ` gives `0.66°`; opposite-chirality legs in `kronC` give a
-    real product (`±1`). Walls (`GenerationCurrent`): `V_ub` (entry `2 ← 0`) is the event's forward
-    jump; `V_td` (entry `0 ← 2`) is the forward two-step `κ₀κ₂` (reference wall) plus the conjugate
-    event's reverse jump `−κ̄₁` (other wall's orientation; `EventTransfer.fc_corner`). "Opposite walls
-    do not interfere" and "base `V_us V_cb` orthogonal to `V_ub`" both give γ = 90°, excluded.
-    **Open question:** the relative phase Φ between `κ₀κ₂` and `−κ̄₁` inside `V_td` (data: about 67°).
-  * **Reverse jump as a removal (2026-12-10; `EventTransfer`, section "The reverse jump as a
-    removal").** Every two-step net displacement is class `1`; its `32` minimal ones are exactly
-    the class-`1` jumps (`jump_in_two_step`), so the reverse jump's transitions are a strict subset
-    of the two-step's. Removal subtracts (`EventCount.removal_subtracts_weight`), so
-    `|V_td|² = |κ₀κ₂|² − |κ₁|²` and `Re(κ₀κ₁κ₂) = |κ₁|²` (`removal_corner`): `cos Φ = |κ₁|/|κ₀κ₂|`,
-    Φ = `67.10°` (the α = 90° triangle). The excluded "distinct events add" test booked the
-    conjugate as an addition (γ = 90°). Named reading: the per-transition weights are the readout
-    weights (hypotheses `hB`, `hA`). Left: replace the supplied `CKM.δ = arctan(σ/χ)` with
-    `arccos(s₁₃/(s₁₂|V_cb|))` and move every numeric certificate that reads it (`CPPhases`,
-    `FlavourInvariants.delta_eq_`, `TriangleAngles`, `TriangleGamma`, `Wolfenstein`,
-    `WolfensteinBar`, `Downstream`, `JarlskogReview`, `CKMDressing`, `LinkFlux`, `Values`, e8p).
-    The sign of Φ stays with the CP-orientation readout.
-  * Node-motion test (`NodeHopPhase`): `ExchangeAxis.spinor_touch` concerns the internal/reference
-    axis, not the spacetime clock component. The existing internal embedding has zero spacetime
-    chart components. A clock-axis beta coefficient and the extra-wall directed hop have zero
-    same-chirality sandwiches; the latter is nilpotent, not a unitary phase. The complete beta
-    step has phases set by its supplied duration. Left: construct the node-event operator and
-    its carrier/spacetime/clock intertwiner before assigning any leg phase.
-  * Loop test (`NodeHopPhase.mixed_flux`): cancelling the vector legs leaves four node-leg
-    phases, `conj(u1*u2)^2`, or `conj(u)^4` for equal node phases. `LinkFlux.flux_cyclic`'s
-    `conj(u)^6` is the different all-six-wall-side ansatz. Neither selects a phase in either
-    sector. Left: derive the complex node legs and their CKM/PMNS readout, rather than assign
-    a spectral mode or a spin half-angle to the carrier class.
-  * Period-21 test: the sum `nu + sigma` counts labels; no node-motion successor on them is
-    defined. The tool finds no 21-orbit in the prescribed native spinor operations or static
-    marker walks. `NodeHopPhase.clock_forbids_21` rules out a full 21-tick return when each tick
-    advances the 43-clock. Left: exhibit a node operator and a physical projected 21-cycle
-    before using that angle; neither the atmospheric asymmetry nor a count supplies it.
-  * Covering holonomy (tested 2026-12-10, negative): one spin-half cover of a sphere carries `πχ =
-    2π` (FC `LightPair`), so a spinor's factor is `e^{iπχ/2} = −1`; whether the promotion's covering
-    is saved or not changes the relative phase of the two `V_td` terms by `0` or `π`, not `67°`.
-  * Ranked next tests (working details and completed tests: `NodeHopPhase` docstring,
-    `tools/node_hop_phase.py`):
-    1. **Protocol/Map: node Berry transport.** Supply a selected path, eigenline and carrier-to-spin
-       intertwiner (`WalkSpinTransport`, `PinAction`, `ParallelTransport`, `LinkFlux`). The existing
-       specified spin loop gives minus identity; no node connection is selected.
-    2. **Toll / Rule 3: an independent fourth modulus.** Derive a B-mixing two-passage path.
-       `NodeHopPhase.fourth_modulus_cos` gives the inversion; `Wolfenstein.Vtd_re`/`Vtd_im`
-       already read CKM's supplied phase, so reusing them is circular.
-    3. **Map / Rule 2: reference-phase constraint.** Supply the physical phase boundary condition.
-       `InformationTransfer` stores phase as an input; `channel_phase_free` proves rate and
-       admission are phase-blind at fixed cost. Existing phase readouts respond to a supplied
-       phase; unconstrained positive repair cost favours zero flag.
-    4. **Rule 3: reactive node impedance.** Supply a complex frequency response and reference load.
-       `ImpedanceMatching`, `MassInterfaceCavity` and `WallImpedanceModel` currently give real
-       coefficients, not a continuous reflection phase. A constant reactive boundary `2Z + iπ` is
-       already excluded (`0.66°`).
-    5. **Clock/Protocol: selected program and mode.** Identify the node event with an existing
-       `RootTransferPhase` / `CompletedCarrierPhase` program and derive its rate and duration.
-       Those circuits exist, but a prescribed angle or a free spectral mode is not a selection.
 
 - **Admission and completion** (KA: sector admission, receiver contract). Admit the current between
   catalogue modes (`FlavourCurrent.charged_in_mass_basis`, `WeakCurrentBridge.modelCurrent_eq_PL`);

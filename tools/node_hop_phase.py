@@ -86,7 +86,7 @@ for th1,th2 in [(0,0),(math.pi/2,math.pi/2),(math.pi/2,0)]:
     flux=reduced(-1j,-1j)*reduced(u1.conjugate(),u1)*reduced(u2.conjugate(),u2)
     assert abs(flux-(u1*u2).conjugate()**2/8)<1e-14
 print('| sector | motion-derived Phi | pull | comparison only |')
-print(f'| quark | undefined | undefined | delta {math.degrees(math.atan(5/2)):.6f}; triangle {triangle:.6f}; gamma 65.9 +/- 3.4 deg |')
+print(f'| quark | undefined | undefined | removal corner (CKM.delta) {triangle:.6f}; gamma 65.9 +/- 3.4 deg |')
 print(f'| lepton | undefined | not applicable | PMNS sum-rule delta {pmns_delta:.6f} deg; cos delta {cos_pmns:.9f} |')
 for phi in (0,180):
     print(f'Conditional real flux: Phi={phi} deg, gamma pull={(phi-65.9)/3.4:+.3f}; not a node prediction.')

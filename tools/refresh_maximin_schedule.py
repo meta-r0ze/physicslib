@@ -186,10 +186,10 @@ for family in ('sector-alternating','direction-alternating'):
 print('These groups cover all 8 optimal stream namings and every retained conditional one-stream booking.')
 print('Generic empty/full bookings make the temporal test false/true; neither is admitted by stationarity.')
 print('\nPhi table (no borrowed angle or selected mode):')
-print('family | per-change phases (class 0,1,2) | Phi | pull | delta / triangle / gamma benchmarks (deg)')
+print('family | per-change phases (class 0,1,2) | Phi | pull | removal-corner delta / gamma benchmarks (deg)')
 for family in ('sector-alternating','direction-alternating'):
-    print(f'{family} | undefined, undefined, undefined | undefined | undefined | 68.1986 / 67.10 / 65.9 +/- 3.4')
-print('Missing: event-to-service/operator map, primitive/walk clock and selected transport mode/lift.')
+    print(f'{family} | undefined, undefined, undefined | undefined | undefined | 67.10 (CKM.delta) / 65.9 +/- 3.4')
+print('Missing for a schedule-level Phi: event-to-service/operator map, primitive/walk clock and transport mode/lift. CKM.delta itself is the removal corner (EventTransfer.removal_corner).')
 print('No parameter-free phase follows; no CyclePhase module is justified. CKM formulas are unchanged.')
 if __name__ == '__main__' and '--execution' in __import__('sys').argv:
     for row in execution_rows:

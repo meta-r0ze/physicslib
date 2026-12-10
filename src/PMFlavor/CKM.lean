@@ -16,14 +16,19 @@ import Mathlib.Tactic
   in mixing does not by itself feed `arg det` (the strong-CP combination; Paper III `CPPhases`).
 * `jarlskog_ckm`: `Im(V_ud V_cs V̄_us V̄_cd) = c₁₂s₁₂c₂₃s₂₃c₁₃²s₁₃ · Im u`.
 
-Paper IV's values: `s₁₂ = π/(ν−χ)`, `|V_cb| = (π+χ)/(α⁻¹ − Dπ)` with `s₂₃ = |V_cb|/c₁₃`,
-`s₁₃ = 1/(χα⁻¹ + π)`, `δ = arctan(σ/χ)`, with Paper I's certified `α⁻¹`.
-These four expressions are supplied model formulas; `FlavourInvariants` shows their
-numerals are the derived invariants evaluated, not that the functional forms are
-derived from E8.
+The values: `s₁₂ = π/(ν−χ)`, `|V_cb| = (π+χ)/(α⁻¹ − Dπ)` with `s₂₃ = |V_cb|/c₁₃`,
+`s₁₃ = 1/(χα⁻¹ + π)`, with Paper I's certified `α⁻¹` (`FlavourInvariants` evaluates the
+numerals on the invariants). The phase is not supplied: `δ = arccos(s₁₃/(s₁₂|V_cb|))`, the
+removal corner `Re(κ₀κ₁κ₂) = |κ₁|²` (`EventTransfer.removal_corner`, with `κ₀ = s₁₂`,
+`κ₁ = s₁₃`, `κ₂ = |V_cb|`): the conjugate event's reverse jump removes a subset of the forward
+two-step's transitions. `arccos` takes the positive-sine branch; that sign is the
+CP-orientation premise, not fixed by the corner. The retired supplied phase was
+`arctan(σ/χ) = 68.20°` (git history).
 
+* `cornerRatio_bounds`, `cosδ_eq`, `sinδ_eq`, `sinδ_bounds`: `cos δ = 0.389161…`,
+  `sin δ = 0.921170…` (`δ = 67.098°`, `CPPhases`).
 * `pm_jarlskog_matrix`: these values in the unitary matrix give exactly `pmJ`.
-* `pmJ_bounds`: `3.02×10⁻⁵ < J < 3.03×10⁻⁵`.
+* `pmJ_bounds`: `2.999×10⁻⁵ < J < 3.000×10⁻⁵`.
 * `pm3J_bounds`: Paper III's separate proposal `J = φ² T_geo η`, with
   `T_geo = χ(R_M − σ)/(N³σR_M)`, `N = 32`, `R_M = 172`, lies in `(3.0848, 3.0850)×10⁻⁵`.
 * `papers_disagree`: the two proposals for the same invariant differ by more than 1.6%
@@ -98,7 +103,10 @@ def c13 : ℝ := Real.sqrt (1 - s13^2)
 def vcb : ℝ := (Real.pi + 2) / (PMSubstrate.geometricIndex - 4*Real.pi)
 def s23 : ℝ := vcb / c13
 def c23 : ℝ := Real.sqrt (1 - s23^2)
-def δ : ℝ := Real.arctan (5/2)
+/-- `|κ₁|/|κ₀κ₂| = s₁₃/(s₁₂|V_cb|)`, the cosine of the removal corner. -/
+def cornerRatio : ℝ := s13 / (s12 * vcb)
+/-- The CKM phase from the removal corner (`EventTransfer.removal_corner`), positive-sine branch. -/
+def δ : ℝ := Real.arccos cornerRatio
 def pmJ : ℝ := c12*s12*c23*s23*c13^2*s13*Real.sin δ
 
 lemma ai_bounds : (137.0359992 : ℝ) < PMSubstrate.geometricIndex ∧ PMSubstrate.geometricIndex < 137.0359993 := by
@@ -113,6 +121,24 @@ lemma s13_bounds : (0.0036073 : ℝ) < s13 ∧ s13 < 0.0036074 := by
   have hp1 := Real.pi_gt_d6; have hp2 := Real.pi_lt_d6
   have hd : 0 < 2*PMSubstrate.geometricIndex + Real.pi := by linarith
   unfold s13
+  constructor
+  · rw [lt_div_iff₀ hd]; linarith
+  · rw [div_lt_iff₀ hd]; linarith
+
+lemma s13_tight : (0.00360732 : ℝ) < s13 ∧ s13 < 0.00360733 := by
+  have ha := ai_bounds
+  have hp1 := Real.pi_gt_d6; have hp2 := Real.pi_lt_d6
+  have hd : 0 < 2*PMSubstrate.geometricIndex + Real.pi := by linarith
+  unfold s13
+  constructor
+  · rw [lt_div_iff₀ hd]; linarith
+  · rw [div_lt_iff₀ hd]; linarith
+
+lemma vcb_tight : (0.041308 : ℝ) < vcb ∧ vcb < 0.04130802 := by
+  have ha := ai_bounds
+  have hp1 := Real.pi_gt_d6; have hp2 := Real.pi_lt_d6
+  have hd : 0 < PMSubstrate.geometricIndex - 4*Real.pi := by linarith
+  unfold vcb
   constructor
   · rw [lt_div_iff₀ hd]; linarith
   · rw [div_lt_iff₀ hd]; linarith
@@ -156,25 +182,42 @@ lemma c23_bounds : (0.999146 : ℝ) < c23 ∧ c23 < 0.999147 := by
   · rw [Real.lt_sqrt (by norm_num)]; nlinarith [h.1, h.2]
   · rw [Real.sqrt_lt' (by norm_num)]; nlinarith [h.1, h.2]
 
-lemma sinδ_bounds : (0.928476 : ℝ) < Real.sin δ ∧ Real.sin δ < 0.928477 := by
-  unfold δ
-  rw [Real.sin_arctan]
-  have hs : Real.sqrt (1 + (5/2 : ℝ)^2) = Real.sqrt 29 / 2 := by
-    rw [show (1 + (5/2 : ℝ)^2) = 29 / 2^2 by norm_num, Real.sqrt_div' _ (by norm_num),
-      Real.sqrt_sq (by norm_num)]
-  rw [hs]
-  have h1 : (5.385164 : ℝ) < Real.sqrt 29 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
-  have h2 : Real.sqrt 29 < (5.385165 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
-  have hd : 0 < Real.sqrt 29 / 2 := by linarith
+lemma cornerRatio_bounds : (0.389160 : ℝ) < cornerRatio ∧ cornerRatio < 0.3891617 := by
+  obtain ⟨a1, a2⟩ := s12_bounds; obtain ⟨b1, b2⟩ := s13_tight; obtain ⟨v1, v2⟩ := vcb_tight
+  have P1 : (0.2243994 : ℝ) * 0.041308 < s12 * vcb := mul_lt_mul'' a1 v1 (by norm_num) (by norm_num)
+  have P2 : s12 * vcb < (0.2243995 : ℝ) * 0.04130802 :=
+    mul_lt_mul'' a2 v2 (by linarith) (by linarith)
+  have hp : 0 < s12 * vcb := by linarith
+  unfold cornerRatio
   constructor
-  · rw [lt_div_iff₀ hd]; linarith
-  · rw [div_lt_iff₀ hd]; linarith
+  · rw [lt_div_iff₀ hp]; nlinarith
+  · rw [div_lt_iff₀ hp]; nlinarith
+
+lemma cosδ_eq : Real.cos δ = cornerRatio := by
+  have h := cornerRatio_bounds
+  unfold δ
+  exact Real.cos_arccos (by linarith [h.1]) (by linarith [h.2])
+
+lemma sinδ_eq : Real.sin δ = Real.sqrt (1 - cornerRatio ^ 2) := by
+  unfold δ
+  exact Real.sin_arccos cornerRatio
+
+lemma sinδ_bounds : (0.9211694 : ℝ) < Real.sin δ ∧ Real.sin δ < 0.9211702 := by
+  have h := cornerRatio_bounds
+  have hr1 : (0.389160 : ℝ) ^ 2 < cornerRatio ^ 2 :=
+    pow_lt_pow_left₀ h.1 (by norm_num) (by norm_num : (2:ℕ) ≠ 0)
+  have hr2 : cornerRatio ^ 2 < (0.3891617 : ℝ) ^ 2 :=
+    pow_lt_pow_left₀ h.2 (by linarith [h.1]) (by norm_num : (2:ℕ) ≠ 0)
+  rw [sinδ_eq]
+  constructor
+  · rw [Real.lt_sqrt (by norm_num)]; norm_num at hr2 ⊢; linarith
+  · rw [Real.sqrt_lt' (by norm_num)]; norm_num at hr1 ⊢; linarith
 
 lemma mul_bounds {a b la ua lb ub : ℝ} (hla : 0 ≤ la) (hlb : 0 ≤ lb)
     (ha : la < a ∧ a < ua) (hb : lb < b ∧ b < ub) : la*lb < a*b ∧ a*b < ua*ub :=
   ⟨mul_lt_mul'' ha.1 hb.1 hla hlb, mul_lt_mul'' ha.2 hb.2 (by linarith [ha.1]) (by linarith [hb.1])⟩
 
-theorem pmJ_bounds : (3.02e-5 : ℝ) < pmJ ∧ pmJ < 3.03e-5 := by
+theorem pmJ_bounds : (2.999e-5 : ℝ) < pmJ ∧ pmJ < 3.000e-5 := by
   have c13' : (0.999993 : ℝ) < c13 ∧ c13 < 1.0000001 := ⟨c13_bounds.1, by linarith [c13_bounds.2]⟩
   have p1 := mul_bounds (by norm_num) (by norm_num) c12_bounds s12_bounds
   have p2 := mul_bounds (by norm_num) (by norm_num) p1 c23_bounds

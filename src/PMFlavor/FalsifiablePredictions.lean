@@ -62,8 +62,9 @@ theorem prediction_ledger :
     WolfensteinOctant.atmos_gt_half, WolfensteinOctant.reactor_lt_quarter,
     CabibboDressing.q2_pos, CabibboDressing.q2_lt_one⟩
 
-/-- The apex-above-axis prediction in decimal-free form (`σ > 2χ`). -/
-theorem apex_above_axis_is_sigma_gt_two_chi : Real.pi / 4 < CKM.δ :=
+/-- The apex-above-axis prediction in decimal-free form: `δ > π/4`, i.e. for the removal corner
+`|κ₁| < |κ₀κ₂|/√2` (`Wolfenstein.delta_gt_pi_four`). -/
+theorem apex_above_axis : Real.pi / 4 < CKM.δ :=
   Wolfenstein.delta_gt_pi_four
 
 /-- The first-row sum prediction is `1 − 1/(νΔ)`, not `1`. -/

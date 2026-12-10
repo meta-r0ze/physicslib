@@ -4,13 +4,14 @@ import PMFlavor.CKM
 # `sin 2β`, `|V_td|` and `|V_ts|` of the geometric CKM matrix, certified
 
 The calculator's unitarity-triangle values are now checked in Lean from the same inputs as
-`CKM.pmJ` (`s₁₂ = π/14`, `s₁₃ = 1/(2α⁻¹+π)`, `|V_cb| = (π+2)/(α⁻¹−4π)`, `δ = arctan(5/2)`).
+`CKM.pmJ` (`s₁₂ = π/14`, `s₁₃ = 1/(2α⁻¹+π)`, `|V_cb| = (π+2)/(α⁻¹−4π)`, and the removal-corner
+phase `δ = arccos(s₁₃/(s₁₂|V_cb|))`).
 
 * `w_parts`: `w = −V_cd · conj V_td` has real part
   `s₁₂² s₂₃c₂₃ − c₁₂² c₂₃s₂₃ s₁₃² + c₁₂s₁₂s₁₃ cos δ (s₂₃² − c₂₃²)` and imaginary part
   `c₁₂s₁₂s₁₃ sin δ`. Since `V_cb* V_tb > 0`, `β = arg w`.
 * `sin_two_beta`: `sin 2β = 2 Re w Im w/|w|²` (`Complex.sin_arg`, `cos_arg`).
-* `sin2β_bounds`: `0.7019 < sin 2β < 0.7023` (calculator: `0.70215`). The benchmark
+* `sin2β_bounds`: `0.7019 < sin 2β < 0.7023` (`0.70208`; the retired supplied phase gave `0.70215`). The benchmark
   pull is in `E8PConstants.ExperimentalPulls`.
 -/
 
@@ -21,19 +22,8 @@ open Complex ComplexConjugate PMFlavor.CKM
 def cosδ : ℝ := Real.cos CKM.δ
 def sinδ : ℝ := Real.sin CKM.δ
 
-lemma cosδ_bounds : (0.3713906 : ℝ) < cosδ ∧ cosδ < 0.3713907 := by
-  unfold cosδ CKM.δ
-  rw [Real.cos_arctan]
-  have hs : Real.sqrt (1 + (5/2 : ℝ)^2) = Real.sqrt 29 / 2 := by
-    rw [show (1 + (5/2 : ℝ)^2) = 29 / 2^2 by norm_num, Real.sqrt_div' _ (by norm_num),
-      Real.sqrt_sq (by norm_num)]
-  rw [hs]
-  have h1 : (5.3851648 : ℝ) < Real.sqrt 29 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
-  have h2 : Real.sqrt 29 < (5.3851649 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
-  have hd : 0 < Real.sqrt 29 / 2 := by linarith
-  constructor
-  · rw [lt_div_iff₀ hd]; nlinarith
-  · rw [div_lt_iff₀ hd]; nlinarith
+lemma cosδ_bounds : (0.389160 : ℝ) < cosδ ∧ cosδ < 0.3891617 := by
+  unfold cosδ; rw [CKM.cosδ_eq]; exact CKM.cornerRatio_bounds
 
 def re : ℝ := s12^2*s23*c23 - c12^2*c23*s23*s13^2 + c12*s12*s13*cosδ*(s23^2 - c23^2)
 def im : ℝ := c12*s12*s13*sinδ
@@ -66,7 +56,7 @@ theorem sin_two_beta (w : ℂ) (hw : w ≠ 0) :
     field_simp
   rw [e, h2]
 
-lemma re_bounds : (0.0017858 : ℝ) < re ∧ re < 0.0017864 := by
+lemma re_bounds : (0.0017718 : ℝ) < re ∧ re < 0.0017724 := by
   obtain ⟨a1, a2⟩ := s12_bounds; obtain ⟨b1, b2⟩ := s23_bounds; obtain ⟨d1, d2⟩ := c23_bounds
   obtain ⟨e1, e2⟩ := c12_bounds; obtain ⟨f1, f2⟩ := s13_bounds; obtain ⟨g1, g2⟩ := cosδ_bounds
   have A1 : (0.2243994:ℝ)^2*0.041308*0.999146 < s12^2*s23*c23 := by
@@ -85,14 +75,14 @@ lemma re_bounds : (0.0017858 : ℝ) < re ∧ re < 0.0017864 := by
       (by positivity) (by linarith)) h2 (by positivity) (by positivity)
     linarith
   have hc : 0 < c23^2 - s23^2 := by nlinarith
-  have C1 : (0.974497:ℝ)*0.2243994*0.0036073*0.3713906*(0.999146^2 - 0.0413084^2) <
+  have C1 : (0.974497:ℝ)*0.2243994*0.0036073*0.389160*(0.999146^2 - 0.0413084^2) <
       c12*s12*s13*cosδ*(c23^2 - s23^2) := by
     have h1 : (0.999146:ℝ)^2 - 0.0413084^2 < c23^2 - s23^2 := by nlinarith
     have := mul_lt_mul'' (mul_lt_mul'' (mul_lt_mul'' (mul_lt_mul'' e1 a1 (by norm_num) (by norm_num))
       f1 (by norm_num) (by norm_num)) g1 (by norm_num) (by norm_num)) h1 (by norm_num) (by norm_num)
     linarith
   have C2 : c12*s12*s13*cosδ*(c23^2 - s23^2) <
-      (0.974498:ℝ)*0.2243995*0.0036074*0.3713907*(0.999147^2 - 0.041308^2) := by
+      (0.974498:ℝ)*0.2243995*0.0036074*0.3891617*(0.999147^2 - 0.041308^2) := by
     have h1 : c23^2 - s23^2 < (0.999147:ℝ)^2 - 0.041308^2 := by nlinarith
     have := mul_lt_mul'' (mul_lt_mul'' (mul_lt_mul'' (mul_lt_mul'' e2 a2 (by linarith) (by linarith))
       f2 (by positivity) (by linarith)) g2 (by positivity) (by linarith)) h1 (by positivity) hc.le
@@ -100,7 +90,7 @@ lemma re_bounds : (0.0017858 : ℝ) < re ∧ re < 0.0017864 := by
   unfold re
   constructor <;> norm_num at A1 A2 B2 C1 C2 ⊢ <;> linarith
 
-lemma im_bounds : (0.0007323 : ℝ) < im ∧ im < 0.0007326 := by
+lemma im_bounds : (0.0007266 : ℝ) < im ∧ im < 0.0007267 := by
   obtain ⟨a1, a2⟩ := s12_bounds; obtain ⟨e1, e2⟩ := c12_bounds; obtain ⟨f1, f2⟩ := s13_bounds
   obtain ⟨g1, g2⟩ := sinδ_bounds
   have L := mul_lt_mul'' (mul_lt_mul'' (mul_lt_mul'' e1 a1 (by norm_num) (by norm_num))

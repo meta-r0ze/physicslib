@@ -92,6 +92,14 @@ added event instead gives `Re = 0`, `γ = 90°` (excluded by data). The conjugat
 its own toll (`RouteCount.eventCount`); the toll ledger and the transferred-weight ledger are
 separate. Named reading: the per-transition weights are the readout weights of the two amplitudes
 (the hypotheses of `removal_corner`). The sign of `Φ` is the CP-orientation readout, not fixed here.
+`CKM.δ` is this corner.
+
+Routes ruled out before the removal corner (2026-12-10): a supplied `arctan(σ/χ)` (a guess);
+in-wall hops (`PMAction.WallHopPhase.quarter_turns_cancel`); counting the conjugate as an added
+event, wall orthogonality, or `V_us V_cb ⟂ V_ub` (all γ = 90°); carrier translations and the
+service schedule (`tools/cycle_carrier_phase.py`, `PMKAutomaton.MaximinRefresh`); an aperture
+`χ + iσ` (|V_cb| `+4.7%`); a reactive boundary `2Z + iπ` (`0.66°`); opposite-chirality legs
+(real); node-hop operators, loop flux and a period 21 (`NodeHopPhase`); covering holonomy (a sign).
 
 The amplitudes `κ c` are path conductances read by the sector readout (`ConductionRule.readout`:
 amplitude `G` for a coloured record, probability `G` for a lepton; the count of records an event

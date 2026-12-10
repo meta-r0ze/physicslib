@@ -19,7 +19,8 @@ re-derive them or assume them.
   positive and bounded (so the baryon-asymmetry sign is fixed, PM-6
   `baryonRatio` being strictly monotone).
 * `cp_conserved_iff` — `pmJ = 0 ↔ sin δ = 0`: CP is conserved exactly when the
-  phase is trivial. Since `δ = arctan(5/2)`, `cp_violated` gives `sin δ ≠ 0`.
+  phase is trivial. The removal-corner phase has `sin δ > 0` (`CKM.sinδ_bounds`), so `cp_violated`
+  gives `sin δ ≠ 0`.
 
 **PMNS: leptonic CP is on the `sin δ < 0` branch.**
 * `PMNS.sin_delta_eq`, `PMNS.sin_delta_nonpos` — `sin δ = −√(1 − cos²δ) ≤ 0`; the

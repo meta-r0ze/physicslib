@@ -3,15 +3,18 @@ import PMFlavor.CKM
 /-!
 # The two CP phases, certified
 
-`CKM` bounds `sin δ` for `δ = arctan(σ/χ) = arctan(5/2)` but not the angle itself. This module
-certifies the supplied CP phases. The fixed benchmark comparisons live in
+`CKM` bounds `cos δ` and `sin δ` for the removal-corner phase `δ = arccos r`,
+`r = s₁₃/(s₁₂|V_cb|)` (`CKM.cornerRatio`, `EventTransfer.removal_corner`), but not the angle
+itself. This module certifies the angle. The fixed benchmark comparisons live in
 `PMFlavor.ExperimentalPulls`.
 
 * `arctan_lower`, `arctan_upper`: for `x ≥ 0`, the alternating series brackets `arctan x`
   (`x − x³/3 + x⁵/5 − x⁷/7 ≤ arctan x ≤ … + x⁹/9`), proved from the derivatives
   `x⁸/(1+x²) ≥ 0` and `x¹⁰/(1+x²) ≥ 0`.
-* `δ_bounds`: `δ = π/2 − arctan(2/5)` lies in `(1.190284, 1.190317)` rad.
-* `δ_degrees`: `68.198° < δ < 68.201°`.
+* `δ_eq`: `δ = π/2 − arctan(r/√(1 − r²))` (arccos as `π/2 − arcsin`).
+* `slope_bounds`: `r/√(1 − r²) ∈ (0.4224626, 0.4224649)`.
+* `δ_bounds`: `δ ∈ (1.17106, 1.17112)` rad.
+* `δ_degrees`: `67.097° < δ < 67.101°`.
 -/
 
 noncomputable section
@@ -57,40 +60,62 @@ theorem arctan_upper (x : ℝ) (hx : 0 ≤ x) :
   simp only [φ, arctan_zero] at this
   linarith
 
-theorem arctan_two_fifths : (0.380480 : ℝ) < arctan (2/5) ∧ arctan (2/5) < 0.380511 := by
-  have l := arctan_lower (2/5) (by norm_num)
-  have u := arctan_upper (2/5) (by norm_num)
-  constructor
-  · linarith [show (0.380480 : ℝ) < 2/5 - (2/5)^3/3 + (2/5)^5/5 - (2/5)^7/7 by norm_num]
-  · linarith [show (2/5 : ℝ) - (2/5)^3/3 + (2/5)^5/5 - (2/5)^7/7 + (2/5)^9/9 < 0.380511 by norm_num]
-
-theorem δ_eq : CKM.δ = π / 2 - arctan (2/5) := by
+theorem δ_eq : CKM.δ = π / 2 - arctan (CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2)) := by
+  have h := CKM.cornerRatio_bounds
+  have hm : CKM.cornerRatio ∈ Set.Ioo (-(1 : ℝ)) 1 :=
+    Set.mem_Ioo.mpr ⟨by linarith [h.1], by linarith [h.2]⟩
   unfold CKM.δ
-  rw [show (5/2 : ℝ) = (2/5)⁻¹ by norm_num, arctan_inv_of_pos (by norm_num)]
+  rw [Real.arccos_eq_pi_div_two_sub_arcsin, Real.arcsin_eq_arctan hm]
 
-theorem δ_bounds : (1.190284 : ℝ) < CKM.δ ∧ CKM.δ < 1.190317 := by
+/-- The tangent slope `r/√(1 − r²) = cos δ / sin δ`, bracketed. -/
+theorem slope_bounds : (0.4224626 : ℝ) < CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2) ∧
+    CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2) < 0.4224649 := by
+  have h := CKM.cornerRatio_bounds
+  have hs := CKM.sinδ_bounds
+  rw [CKM.sinδ_eq] at hs
+  have hp : 0 < √(1 - CKM.cornerRatio ^ 2) := by linarith [hs.1]
+  constructor
+  · rw [lt_div_iff₀ hp]; nlinarith [hs.2, h.1]
+  · rw [div_lt_iff₀ hp]; nlinarith [hs.1, h.2]
+
+/-- `arctan` of the slope, bracketed by the alternating series. -/
+theorem arctan_slope_bounds :
+    (0.399677 : ℝ) < arctan (CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2)) ∧
+      arctan (CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2)) < 0.399728 := by
+  have hu := slope_bounds
+  have l := arctan_lower 0.4224626 (by norm_num)
+  have u := arctan_upper 0.4224649 (by norm_num)
+  have m1 := arctan_strictMono hu.1
+  have m2 := arctan_strictMono hu.2
+  have c1 : (0.399677 : ℝ) <
+      0.4224626 - 0.4224626^3/3 + 0.4224626^5/5 - 0.4224626^7/7 := by norm_num
+  have c2 : (0.4224649 : ℝ) - 0.4224649^3/3 + 0.4224649^5/5 - 0.4224649^7/7 +
+      0.4224649^9/9 < 0.399728 := by norm_num
+  constructor <;> linarith
+
+theorem δ_bounds : (1.17106 : ℝ) < CKM.δ ∧ CKM.δ < 1.17112 := by
   rw [δ_eq]
-  have h := arctan_two_fifths
+  have h := arctan_slope_bounds
   have p1 := pi_gt_d6; have p2 := pi_lt_d6
   constructor <;> linarith [h.1, h.2]
 
 /-- The phase in degrees. -/
 def δdeg : ℝ := CKM.δ * 180 / π
 
-theorem δ_degrees : (68.198 : ℝ) < δdeg ∧ δdeg < 68.201 := by
+theorem δ_degrees : (67.097 : ℝ) < δdeg ∧ δdeg < 67.101 := by
   unfold δdeg
   rw [δ_eq]
-  have h := arctan_two_fifths
+  have h := arctan_slope_bounds
   have p1 := pi_gt_d6; have p2 := pi_lt_d6
   have hp : 0 < π := pi_pos
-  have e : (π / 2 - arctan (2/5)) * 180 / π = 90 - arctan (2/5) * 180 / π := by
-    field_simp; ring
+  have e : ∀ a : ℝ, (π / 2 - a) * 180 / π = 90 - a * 180 / π := by
+    intro a; field_simp; ring
   rw [e]
   constructor
-  · have : arctan (2/5) * 180 / π < 21.802 := by
+  · have : arctan (CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2)) * 180 / π < 22.903 := by
       rw [div_lt_iff₀ hp]; nlinarith [h.2]
     linarith
-  · have : 21.799 < arctan (2/5) * 180 / π := by
+  · have : 22.899 < arctan (CKM.cornerRatio / √(1 - CKM.cornerRatio ^ 2)) * 180 / π := by
       rw [lt_div_iff₀ hp]; nlinarith [h.1]
     linarith
 

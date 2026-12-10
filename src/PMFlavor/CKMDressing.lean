@@ -20,7 +20,7 @@ The calculator multiplies every CKM amplitude by `q = √(1 − 1/516)`, `516 = 
   cannot go into one extra outcome: Conservation requires at least three further channels
   (by the same argument applied to `A†A`, three more on the input side).
 * `arg_dressing_invariant`, `jarlskog_dressed`: phases, hence the unitarity-triangle angles,
-  are unchanged; the Jarlskog invariant scales by `(515/516)²` to `(3.008, 3.019)×10⁻⁵`, and
+  are unchanged; the Jarlskog invariant scales by `(515/516)²` to `(2.987, 2.989)×10⁻⁵`, and
   Paper III's `φ²T_geo η` then exceeds it by more than 2% (`papers_disagree_dressed`).
 
 So the dressing and the paper's stated exact unitarity ("probability cannot be lost") cannot
@@ -103,7 +103,7 @@ theorem arg_dressing_invariant {q : ℝ} (hq : 0 < q) (z : ℂ) : ((q:ℂ) * z).
   Complex.arg_real_mul z hq
 
 theorem jarlskog_dressed :
-    (3.008e-5 : ℝ) < q2^2 * pmJ ∧ q2^2 * pmJ < 3.019e-5 := by
+    (2.987e-5 : ℝ) < q2^2 * pmJ ∧ q2^2 * pmJ < 2.989e-5 := by
   have h := pmJ_bounds
   unfold q2
   constructor <;> nlinarith [h.1, h.2]
