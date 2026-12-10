@@ -46,6 +46,8 @@ import PMAction.Admission
 import PMAction.ClassAdmission
 import PMAction.CarrierStatistics
 import PMAction.DistinctionEvents
+import PMAction.PairSpin
+import PMAction.PairSubRecord
 import PMAction.FermionFlip
 import PMAction.WallTransfer
 import PMAction.InertiaStability

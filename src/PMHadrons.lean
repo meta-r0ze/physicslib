@@ -5,6 +5,7 @@ import PMHadrons.CompositeMasses
 import PMHadrons.HadronRest
 import PMHadrons.SingletReference
 import PMHadrons.MagneticShare
+import PMHadrons.SpinFlip
 import PMHadrons.MesonMasses
 import PMHadrons.Occupancy
 import PMHadrons.StrangeCarrier

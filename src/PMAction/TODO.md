@@ -11,37 +11,17 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   binding Protocol and capacity value are Hadrons items. For colour, the overhead's bound is
   `AreaLawInput`.
 
-- **The carriers' interaction inside the cube (pair density; the density route to the price below).** The confined-carrier tools take the
-  three carriers as independent in a free cube with a hard wall (the bag reading: the colour field
-  is the wall). That gives the hadron's one-carrier quantities (`g_A`, radius, μ with inertia `M/3`)
-  but pair quantities about 4× too small (`⟨δ⟩` for N–Δ, `⟨1/r⟩` for the isospin splittings;
-  Hadrons TODO §3). PersistenceMechanics needs nothing new: the binding's content is owed by the
-  substrate's update, as hydrogen's is by its Coulomb dynamics. Needed: the three-carrier state with
-  the colour field between the carriers (the singlet's pairs attract, and one flux link costs
-  `2.67 ħc/a`), not only at the wall. One-carrier densities can stay as they are while pairs sit
-  closer, so `g_A`, the radius and μ need not move.
-  Tested (2026-12-10, `tools/three_carrier_string_dirac.py`, Dirac carriers, no pair creation,
-  0..6-link junction length (`SingletJunction.spread_le_six`)): at the derived `2.67/a` per link the carriers cluster
-  (`⟨δ⟩` 28× at fixed size) but the energy rises about 1.5 GeV. The free carriers already give the
-  binding (`3E₀ = 720` MeV against `M_N − 3` lines `= 732` MeV at the radius' `a`), so mass and radius
-  allow an interior string of at most about `0.05/a`, where `⟨δ⟩` gains under 10%. So the bag
-  reading stands, and the colour string between the carriers is not the missing pair density.
-  Open: what else raises the pair quantities (or whether the gap is in the coupling, not the
-  density). This is the same number as `κ` in the next item: the density route
-  computes it, the distinction rule counts around it. One answer closes both.
-
-- **The price of a colour distinction (task 0).** The distinction rule (`DistinctionEvents`: every
-  coincidence of two identical carriers costs one distinction event, priced by the cheapest held
-  label that tells them apart) now reads all four cases: electrons (`electronEvents_eq`, PMAtoms
-  `HundRule`), nucleon links (`IsospinLedger.likePersistingStates_eq_antisymmetric`: 1 of 4), quarks
-  in a singlet (`decuplet_minus_octet`), the orientation orbit (PMHadrons
-  `HadronForm.closed_cover_returns`). With the price per costly pair scaled as `1/(mᵢmⱼ)` and Δ − N
-  as one input, it carries the octet and decuplet spin pattern (Σ − Λ `70` against `77.5` MeV,
-  Σ* − Σ `188` against `191`, Ξ* − Ξ `188` against `215`; `tools/baryon_distinction_count.py`).
-  Open: the absolute price per costly ud pair, `κ = 2.6–3.1` cells (`195` MeV from Δ − N, whose
-  pole and Breit–Wigner values differ by 10%; `216` MeV from the stable Σ − Λ), from what a colour
-  distinction read through the singlet's reference (KA `ColourMap`, PMHadrons `SingletReference`)
-  costs against a spin distinction.
+- **The pair-flip readings (task 0).** `PairSubRecord` prices one spin flip of a pair as one line
+  per colour state it holds its orientation on (3 for two quarks, 9 for a quark and an antiquark),
+  with no fitted input; the hadron rows are within 0.1–7% (PMHadrons `SpinFlip`). Two readings to
+  derive: (a) a hadron's binding lines are full, so each held state needs a line of its own (from
+  `ModeRecord.single_line_iff` and PMHadrons `MesonLines`); (b) the pair holds its orientation on
+  every colour state exchange allows, because it holds no colour reading (`StateIdentity`, KA
+  `ColourMap`). Where the lines are not full (atoms, nuclear links) the flip is the contact share of
+  a line (PMAtoms `Hyperfine`); state the switch between the two regimes as one rule.
+  Retired with this: the density route (three carriers with a colour field between them gave the
+  pair quantities about 4× short; the string costs about 1.5 GeV, `tools/three_carrier_string_dirac.py`)
+  and the identical-carrier distinction reading (it gives ρ = π).
 
 ## Open in the continuum, finite on the substrate
 

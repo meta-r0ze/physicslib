@@ -643,11 +643,15 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
 - **States, statistics and readout (B.1):** `ReadoutRule` (an additive, basis-invariant,
   monotone readout weight is `r²`: `born`), `ClassAdmission` (all three glue classes admitted),
   `CarrierStatistics` (exchange is a relative full turn, `−1`; antisymmetry and exclusion).
-  `DistinctionEvents` (reading under test: a coincidence of two identical carriers costs one
-  distinction event, priced by the cheapest held label that tells them apart; electrons:
-  `pairs_split`, `electronEvents_eq` (Hund); three quarks in a singlet: `spinOnePairs` `3/2` and `3`,
-  `decuplet_minus_octet`; nucleon links and the orientation orbit are the same rule, read downstream
-  in PMAtoms `IsospinLedger` and PMHadrons `HadronForm`; prices open).
+  `DistinctionEvents` (Pauli coincidence of identical carriers: electrons, `pairs_split`,
+  `electronEvents_eq` (Hund); nucleon links and the orientation orbit read downstream in PMAtoms
+  `IsospinLedger` and PMHadrons `HadronForm`). `PairSpin` (a composite's spin pattern, pair by pair,
+  any pair: `pairUnits` `Σσᵢ·σⱼ`, `alignedPairs`; π `−3`, ρ `+1`, N `−3`, Δ `+3`; one flip is `4`
+  units; `delta_minus_nucleon` `3/2` flips, `rho_minus_pion` one). `PairSubRecord` (an aligned pair
+  holds its orientation on every colour state exchange allows, `quarkPairStates` `3`,
+  `quarkAntiquarkPairStates` `9`, `singletPairStates` `1`; with a hadron's lines full, one line per
+  state, `flipPrice`; `baryon_flip` 3 lines, `meson_flip` 9, `delta_minus_nucleon_lines` `9/2`;
+  hadron rows in PMHadrons `SpinFlip`).
 - **Colour inside a hadron:** `ColourSinglet` (the three-carrier singlet has zero mean colour
   source), with `FlatPersistence`: no colour field on spin at leading order.
 - **Loop normalization:** `LoopMeasure` (the 4D measure gives `(α/4π)ln(M²/μ²)`), used by
