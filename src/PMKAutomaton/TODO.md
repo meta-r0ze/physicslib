@@ -16,19 +16,12 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    from the joint reference-sector execution, for example its transport/coin phases or a
    lifted path holonomy. `LinkFlux.flux_cyclic` carries a phase but leaves it free. Wall exchange
    conjugates it; its magnitude is not selected. CKM's supplied phase is unchanged.
-   **The joint execution, first layer (2026-12-10, `tools/refresh_maximin_schedule.py`).** The
-   phase and the node-adjacency premise (PMFlavor TODO, "The node crossings' one premise") need the
-   same object, the event's steps placed on the refresh. Maximin (PMSubstrate `PersistenceMaximin`:
-   by Closure any slot can be the reference, so the law in force maximizes the worst case) fixes the
-   schedule up to rotation and naming: the idle slots fall as evenly as possible (ten active runs of
-   3, one of 2; the only such pattern among 4,032,015), and each of the four service streams
-   (2 sectors × 2 directions, 8 each) waits 5 or 6 slots, which leaves exactly one assignment, the
-   round robin `.ab.cda.bcd.abc.dab.cda.bcd.abc.dab.cda.bcd`. The carrier order inside a stream is not
-   physical (Closure prices no label). Left: (a) state this in Lean (`SubstrateSchedule`: the
-   maximin refresh); (b) which (sector, direction) each letter is, three cyclic orders up to rotation
-   and reflection; (c) the reference booking (which services the reference owns); (d) place one
-   charged-current event's three changes on this schedule and read adjacency (does the class-2 hop
-   start in a reference slot?) and the transport phase.
+   **The joint execution, first layer (`MaximinRefresh`).** The balanced service witness, its
+   run lengths, stream gaps and structural idle uniqueness are proved. Stream uniqueness remains
+   the tool's exhaustive check. Turning probability maximin into this latency objective is a
+   reading, not `PersistenceMaximin.maximin_iff` itself. Left: name the streams, assign the
+   reference's ownership and primitive cadence, then place the charged-current changes and their
+   transport. A service schedule alone supplies no carrier operation or phase.
 2. **Map: colour evolution.** The two readings `ColourMap` uses now have support: (b) colour is
    read only through a partner (`ColourMap.lone_colour_no_readout`: gauge invariance leaves no
    readout of a lone colour vector; `pair_readout_invariant`), and (a) an uncorrected colour

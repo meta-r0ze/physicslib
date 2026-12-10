@@ -69,6 +69,7 @@ globs = [
   "PMKAutomaton.TypedModes",
   "PMKAutomaton.RestSchedule",
   "PMKAutomaton.SubstrateSchedule",
+  "PMKAutomaton.MaximinRefresh",
   "PMKAutomaton.NodeCarriers",
   "PMKAutomaton.SectorPillars",
   "PMKAutomaton.SectorPillarsCPG",

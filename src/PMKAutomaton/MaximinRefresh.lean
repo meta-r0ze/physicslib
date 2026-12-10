@@ -1,0 +1,171 @@
+import PMKAutomaton.SubstrateSchedule
+import PMSubstrate.PersistenceMaximin
+
+/-!
+# A balanced labelled refresh
+
+The idle slots are floor(43 k / 11). The active services use round robin.
+`streamOf` names the four sector/direction streams. Carrier addresses order
+services inside each stream. That order is not physical, by Closure.
+
+[Reading of PersistenceMaximin.maximin_iff] Uniform return probabilities
+motivate minimizing the longest service wait. This reading changes the
+objective from probability to latency; it is not a consequence of that
+probability theorem. `worst_run_lower_bound` proves the idle-run bound in
+this latency model. `idle_unique` proves idle uniqueness structurally from
+an ordered cyclic enumeration of the eleven idle slots and its active runs.
+It does not enumerate idle subsets. Stream uniqueness is only the exhaustive
+check in tools/refresh_maximin_schedule.py; Lean checks the witness's gaps.
+
+This is a service schedule, not an admitted primitive execution. Sector,
+outer wall, carrier operation, ownership and transport phase remain separate
+inputs. No spectral mode or spin half-angle is assigned to a service here.
+-/
+noncomputable section
+namespace PMKAutomaton.MaximinRefresh
+open PMSubstrate SubstrateSchedule
+
+/-- One idle origin followed by a short active run and ten long ones. -/
+def idlePoint (k : Fin 11) : Fin 43 := ⟨43 * k.val / 11, by omega⟩
+def idle : Finset (Fin 43) := Finset.univ.image idlePoint
+def active : Finset (Fin 43) := Finset.univ \ idle
+
+def slot : Fin 32 → Fin 43 := ![1,2,4,5,6,8,9,10,12,13,14,16,17,18,20,21,
+  22,24,25,26,28,29,30,32,33,34,36,37,38,40,41,42]
+
+theorem slot_bijective : Function.Bijective
+    (fun i : Fin 32 => (⟨slot i, by fin_cases i <;> decide⟩ : {s // s ∈ active})) := by
+  decide +kernel
+
+def slotEquiv : Fin 32 ≃ {s : Fin 43 // s ∈ active} :=
+  Equiv.ofBijective _ slot_bijective
+
+/-- Address order is a coding convention, not a physical carrier order. -/
+def serviceIndex (streamOf : Fin 4 ≃ Fin 2 × Fin 2) : Service ≃ Fin 32 :=
+  by
+  unfold Service
+  rw [Channels.channel_capacity.1]
+  exact (Equiv.prodAssoc (Fin 2) (Fin 2) (Fin 8)).symm |>.trans
+    ((Equiv.prodCongr streamOf.symm (Equiv.refl (Fin 8))).trans
+      ((Equiv.prodComm (Fin 4) (Fin 8)).trans finProdFinEquiv))
+
+theorem no_adjacent_idle : NoAdjacentIdle (finRotate 43) active := by
+  unfold NoAdjacentIdle
+  decide +kernel
+
+def maximinRefresh (streamOf : Fin 4 ≃ Fin 2 × Fin 2) : Refresh where
+  active := active
+  label := (serviceIndex streamOf).trans slotEquiv
+  gap := no_adjacent_idle
+
+def activeRun (k : Fin 11) : ℕ :=
+  ((idlePoint (k + 1)).val + 43 - (idlePoint k).val) % 43 - 1
+
+theorem active_runs : activeRun = ![2,3,3,3,3,3,3,3,3,3,3] := by decide +kernel
+
+theorem refresh_cards : idle.card = 11 ∧ active.card = 32 := by decide +kernel
+
+def streamSlot (s : Fin 4) (c : Fin 8) : Fin 43 := slot ⟨4*c.val+s.val, by omega⟩
+def streamGap (s : Fin 4) (c : Fin 8) : ℕ :=
+  ((streamSlot s (c+1)).val + 43 - (streamSlot s c).val) % 43
+
+theorem stream_gaps : ∀ s c, streamGap s c = 5 ∨ streamGap s c = 6 := by decide +kernel
+
+theorem stream_card : ∀ s : Fin 4, (Finset.univ.image (streamSlot s)).card = 8 := by
+  decide +kernel
+
+/-- Eleven active runs totaling 32 cannot all be shorter than three. -/
+theorem worst_run_lower_bound (r : Fin 11 → ℕ) (total : ∑ i, r i = 32) :
+    ∃ i, 3 ≤ r i := by
+  by_contra h
+  push Not at h
+  have hb := Finset.sum_le_sum (s := Finset.univ) (f := r) (g := fun _ => 2)
+    (fun i _ => by have := h i; omega)
+  norm_num at hb
+  omega
+
+/-- There is exactly one short run. This is a sum argument, not a search. -/
+theorem unique_short (r : Fin 11 → ℕ) (bounds : ∀ i, r i = 2 ∨ r i = 3)
+    (total : ∑ i, r i = 32) : ∃ j, ∀ i, r i = if i = j then 2 else 3 := by
+  have le3 : ∀ i, r i ≤ 3 := fun i => by rcases bounds i with h | h <;> omega
+  have deficit : ∑ i, (3 - r i) = 1 := by
+    have h := Finset.sum_add_distrib (s := Finset.univ) (f := fun i => 3-r i) (g := r)
+    have hterm : ∑ i : Fin 11, ((3-r i)+r i) = 33 := by
+      simp_rw [Nat.sub_add_cancel (le3 _)]
+      norm_num
+    omega
+  obtain ⟨j,hj⟩ : ∃ j, r j = 2 := by
+    by_contra h
+    push Not at h
+    have hall : ∀ i, r i = 3 := fun i => (bounds i).resolve_left (h i)
+    simp [hall] at total
+  have hjd : 3-r j = 1 := by omega
+  have he := Finset.sum_erase_add Finset.univ (fun i => 3-r i) (Finset.mem_univ j)
+  have hz : ∑ i ∈ Finset.univ.erase j, (3-r i) = 0 := by omega
+  have hz' := Finset.sum_eq_zero_iff.mp hz
+  refine ⟨j, fun i => ?_⟩
+  split_ifs with h
+  · simpa [h] using hj
+  · have hi := hz' i (by simp [h])
+    have := bounds i
+    omega
+
+/-- An ordered cyclic description of an idle set. Positive gaps and one
+complete period rule out repeated laps. No preferred origin is required. -/
+structure IdleCycle (s : Finset (Fin 43)) where
+  mark : Fin 11 → Fin 43
+  covers : s = Finset.univ.image mark
+  runs : Fin 11 → ℕ
+  bounds : ∀ i, runs i = 2 ∨ runs i = 3
+  total : ∑ i, runs i = 32
+  next : ∀ i, mark (i+1) = mark i + Fin.ofNat 43 (runs i + 1)
+
+private theorem point_next : ∀ k : Fin 10,
+    idlePoint ⟨k.val+1, by omega⟩ =
+      idlePoint ⟨k.val, by omega⟩ + (if k.val = 0 then 3 else 4 : Fin 43) := by
+  decide +kernel
+
+private theorem index_next : ∀ (a : Fin 11) (k : Fin 10),
+    a + (⟨k.val+1, by omega⟩ : Fin 11) = (a + ⟨k.val, by omega⟩) + 1 := by
+  decide +kernel
+
+/-- Every size-eleven idle set whose cyclic active runs are two or three
+is a rotation of `idle`. The explicit IdleCycle is its ordered run witness. -/
+theorem idle_unique (s : Finset (Fin 43)) (cycle : IdleCycle s) :
+    ∃ origin : Fin 43, s = idle.image (fun x => origin + x) := by
+  obtain ⟨j,hj⟩ := unique_short cycle.runs cycle.bounds cycle.total
+  have anchored : ∀ n : ℕ, (hn : n < 11) →
+      cycle.mark (j + ⟨n,hn⟩) = cycle.mark j + idlePoint ⟨n,hn⟩ := by
+    intro n
+    induction n with
+    | zero => intro hn; simp [idlePoint]
+    | succ n ih =>
+      intro hn
+      have hn' : n < 11 := by omega
+      have hstep := cycle.next (j + ⟨n,hn'⟩)
+      have hindex : j + (⟨n,hn'⟩ : Fin 11) = j ↔ n = 0 := by
+        rw [add_eq_left]
+        constructor
+        · intro h; exact congrArg Fin.val h
+        · rintro rfl; rfl
+      have hnext := index_next j (⟨n, by omega⟩ : Fin 10)
+      rw [hnext, hstep, ih hn', point_next ⟨n,by omega⟩, hj]
+      by_cases h : n = 0
+      · simp [h, add_assoc, Fin.ofNat]
+      · simp [hindex.not.mpr h, h, add_assoc, Fin.ofNat]
+  refine ⟨cycle.mark j, ?_⟩
+  calc
+    s = Finset.univ.image cycle.mark := cycle.covers
+    _ = idle.image (fun x => cycle.mark j + x) := by
+      rw [idle, Finset.image_image]
+      ext x
+      simp only [Finset.mem_image, Finset.mem_univ, true_and, Function.comp_apply]
+      constructor
+      · rintro ⟨i,rfl⟩
+        refine ⟨i-j, ?_⟩
+        have h := anchored (i-j).val (i-j).isLt
+        simpa using h.symm
+      · rintro ⟨i,rfl⟩
+        exact ⟨j+i, anchored i.val i.isLt⟩
+
+end PMKAutomaton.MaximinRefresh

@@ -156,6 +156,7 @@ selects a finite positive ratio.
 | Stationarity | `ReferenceDetuning.stationary_iff`, `NativeReferenceBackground.stationary_iff` | Common value stays free |
 | Node networks | `NodeAmplitude.node_series`, `ReferenceNodeBoundary.equal_floating` (alpha/2), `equal_clamped` (alpha/3) | Conditional admittance, not a Hamiltonian rate |
 | Wall routing | `NodeCarriers.reference_wall_direct_zero`, `other_wall_invisible`, `wall_asymmetry` | Opposite-wall process free |
+| Balanced refresh | `MaximinRefresh.maximinRefresh`, `active_runs`, `stream_gaps`, `stream_card`, `idle_unique`, `worst_run_lower_bound` | The witness has runs 2/3 and stream gaps 5/6. Idle uniqueness is structural; stream uniqueness is checked by the tool. The latency objective is a reading of probability maximin |
 | Schedules | `RestSchedule.carrier_ratio_not_narrowed`; `SubstrateSchedule.residual_does_not_fix_ratio` | Fixed refresh (43 slots, 32 services, 11 idle) leaves the ratio free. Label-event transport and phase are not assigned |
 | Kinetics | `FixedWalk.fixedRates` | Root kinetics, not carrier entries |
 
