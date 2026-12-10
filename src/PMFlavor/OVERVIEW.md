@@ -121,7 +121,7 @@ names/provenance live in [Catalog.lean](../../tools/e8p/E8PConstants/Catalog.lea
 | PMNS atmospheric: `sin2_theta23` | `FlavourInvariants.atmos_eq`, `PMNSGeometry.atmospheric_role_form`; `Theta23Wall.common_wall_cancels`. | P supplied strain formula. O generation-dependent current asymmetry; a common wall factor cancels. |
 | PMNS reactor: `sin2_theta13` | `FlavourInvariants.reactor_eq`, `PMNSGeometry.reactor_event_outlets`, `ConductionRule.readout_lepton_13`. | D three spatial outlets from the dressing's event law; D readout of the parallel path. P that a transfer out of the block is an event (shared with the dressing) and the sector readout. |
 | PMNS entries / J: `pmns_e11` through `pmns_e33`, `pmns_jarlskog` | `PMNS` exact unitarity; `PMNSIntervals.squared_entry_bounds`, `jarlskog_bounds`; `ReferenceFlavour.paper_on_rule`. | P angle formulas, reference-column/basis reading and CP orientation branch. O physical mass eigenstates and key/family map. |
-| Charged-current outlet dressing: `vud_dressed` | `CKMDressing`, `CabibboDressing.q2_eq_frame_deficit`; `DressingChannels.dilation_three`. | P carrier/site axis identification and physical inheritance. O common outlet scalar on actual quark channels; `calibrated_contact_deficit` is conditional on it. |
+| Charged-current outlet dressing: `vud_dressed` | `CKMDressing`, `CabibboDressing.q2_eq_frame_deficit`; `DressingChannels.dilation_three`. | P carrier/site axis identification and physical inheritance. D the common outlet scalar from Closure (`DressingInheritance.closure_contact_deficit`). O the undressed muon calibration and the event operator. |
 
 These formulas are comparison targets. Their interval proofs certify the
 formulas as written. They do not select the workload, rates, link matrices

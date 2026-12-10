@@ -56,8 +56,10 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
   Open: (1) the sign (positive-sine branch; the CP-orientation readout, KA item 1); (2) apply the
   same removal booking to the lepton sector once the PMNS row/column map is fixed (Frames, above),
   and compare with the sum-rule phase (`ReferenceFlavour`).
-- Derive the common outlet scalar on the admitted quark channels and its muon calibration
-  (`DressingInheritance.calibrated_contact_deficit`).
+- The undressed muon calibration of the outlet scalar. The common scalar on the admitted quark
+  channels follows from Closure (`DressingInheritance.closure_contact_deficit`); why the muon
+  strength carries no outlet factor is the application reading (on-axis refresh,
+  `refresh_along_own_axis`), not yet derived.
 
 ## Blocked on KA
 
