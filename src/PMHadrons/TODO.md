@@ -40,14 +40,8 @@ Open, in order:
    and write the Δ's ledger. The ledger sums to the nucleon with no spin row, so the hold `Δ²`
    carries the credit; placing it needs the spin-neutral baryon (`Σσᵢ·σⱼ = 0`, `N + 9/4` lines
    `= 1094` MeV), which no current term names. Left until item 1(a) says what a held state costs.
-4. **Δ⁺⁺ closure (written 2026-12-10, not yet checked).** `HadronForm` now counts rest slots:
-   identical first-generation parts at rest coincide on a closing step, and only spin tells them
-   apart (colour and orientation are not held), so u has two slots and d four; a part beyond the
-   slots moves and covers both orientations (`restSlots`, `excess`, `netCover`). `uuu` covers
-   `(1, 3)` and closes (`deltaPlusPlus_closes`); every earlier case is unchanged (`*_no_excess`).
-   Check: `lake env lean src/PMHadrons/Composite.lean src/PMHadrons/HadronForm.lean`, then
-   `ClosedHold`, `Values`. Open after it: whether a moving u in Δ⁺⁺ carries a line cost in the
-   Δ's ledger (item 3 writes that ledger).
+4. **Δ⁺⁺ closure (done 2026-12-10, `HadronForm.deltaPlusPlus_closes`).** Left: whether the moving
+   u in Δ⁺⁺ carries a line cost in the Δ's ledger (item 3 writes that ledger).
 5. **One unit shared over rows** (`symmetric_share`, in PersistenceMechanics): the pion's
    `1/(ν−χ)`, K⁰'s `χπ/(ν−χ)`, the `1/D` in the proton's `D + 1/D`.
 6. **Two currencies are two systems** (substrate per-cell Toll/Margin vs FC's interface reflection

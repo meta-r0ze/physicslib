@@ -18,7 +18,8 @@ colour-singlet state over that content is the composite's (Hadrons `NucleonInter
 
 The named composites are comparison labels: `proton` (`uud`), `neutron` (`udd`), `pionPlus`
 (`u dbar`), `pion0` (`u ubar`, one component of the neutral pion's content), `kaonPlus` (`u sbar`),
-`kaon0` (`d sbar`), and `lambda0` (`uds`), the first composite outside the proposed ledgers. Their labels and colour neutrality are checked by `decide`.
+`kaon0` (`d sbar`), and `lambda0` (`uds`), the first composite outside the proposed ledgers; `deltaPlusPlus` (`uuu`)
+and `deltaMinus` (`ddd`). Their labels and colour neutrality are checked by `decide`.
 -/
 
 noncomputable section
@@ -77,6 +78,9 @@ def kaonPlus : Composite := [u 0, sbar 0]
 def kaon0 : Composite := [d 0, sbar 0]
 /-- `uds`, the comparison label Λ: the first composite outside the six proposed ledgers. -/
 def lambda0 : Composite := [u 0, d 1, s 2]
+/-- Δ⁺⁺ (`uuu`) and Δ⁻ (`ddd`): the decuplet's isospin ends. -/
+def deltaPlusPlus : Composite := [u 0, u 1, u 2]
+def deltaMinus : Composite := [d 0, d 1, d 2]
 
 theorem proton_labels : proton.electric = 1 ∧ proton.baryon = 1 ∧ proton.lepton = 0 := by
   decide +kernel
@@ -98,6 +102,14 @@ theorem lambda0_neutral : ColourNeutral lambda0 := by decide +kernel
 theorem neutron_neutral : ColourNeutral neutron := by decide +kernel
 theorem pionPlus_neutral : ColourNeutral pionPlus := by decide +kernel
 theorem pion0_neutral : ColourNeutral pion0 := by decide +kernel
+theorem deltaPlusPlus_labels :
+    deltaPlusPlus.electric = 2 ∧ deltaPlusPlus.baryon = 1 ∧ deltaPlusPlus.lepton = 0 := by
+  decide +kernel
+theorem deltaMinus_labels :
+    deltaMinus.electric = -1 ∧ deltaMinus.baryon = 1 ∧ deltaMinus.lepton = 0 := by
+  decide +kernel
+theorem deltaPlusPlus_neutral : ColourNeutral deltaPlusPlus := by decide +kernel
+theorem deltaMinus_neutral : ColourNeutral deltaMinus := by decide +kernel
 theorem kaonPlus_neutral : ColourNeutral kaonPlus := by decide +kernel
 theorem kaon0_neutral : ColourNeutral kaon0 := by decide +kernel
 

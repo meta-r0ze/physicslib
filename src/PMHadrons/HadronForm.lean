@@ -25,7 +25,9 @@ composite (`Composite`), so they are decided, not declared.
   rest covers the time orientations on which it closes every branch (FC
   `MassHop.closing_orientations`: d both, u one) with `+1`; its conjugate runs on the `-E` branch,
   reversing the orientation, with `-1` (`LightPair.conjugate_covers_cancel`); a moving part covers
-  nothing. The composite closes its sphere when both orientations are covered with the same sign.
+  both orientations. Identical parts beyond their rest slots move (`restSlots`: colour and
+  orientation are not held, spin is; u two, d four), so `uuu` closes (`deltaPlusPlus_closes`).
+  The composite closes its sphere when both orientations are covered with the same sign.
   `proton_closes`, `neutron_closes`; the pions do not close (`pion0_open`: `u ubar` covers the two
   orientations with opposite signs; `pionPlus_open`: `u dbar` leaves one orientation uncovered);
   the kaons do not (`kaonPlus_open`, `kaon0_open`: the moving `sbar` covers both orientations with
@@ -99,8 +101,73 @@ def cover (o : Object) (t : Bool) : ℤ :=
       else if anti then -1 else 1
   | _ => 0
 
-/-- The net cover of orientation `t`. -/
-def netCover (x : Composite) (t : Bool) : ℤ := (x.map fun o => cover o t).sum
+/-- The parts' covers of orientation `t`, every first-generation part read at rest. -/
+def coverSum (x : Composite) (t : Bool) : ℤ := (x.map fun o => cover o t).sum
+
+/-! ### How many identical parts can be at rest
+
+A first-generation part at rest sits on a closing time step of its record
+(`MassHop.closing_orientations`: d has two, u one). Identical parts that sit on the same step
+coincide, and a coincident pair persists only if a label the composite holds tells it apart
+(PMAction `DistinctionEvents`, `StateIdentity`). In a closed composite colour is not held
+(`SingletReference`: a colour axis has no invariant reading, KA `ColourMap`) and the orientation is
+not held (`heldReading_forced`). Spin is (`DistinctionEvents`: an opposite-spin pair is told apart
+by spin). So a flavour has `2 × (closing steps)` rest slots: u two, d four. Rest is strictly
+cheapest (`PersistenceMechanics.BranchPricing.rest_strictly_cheapest`), so every slot is used; a
+part beyond the slots moves, and a moving part covers both orientations (`cover`, any other key).
+
+The closure switch does not depend on the spin factor: with one slot per closing step the proton
+and neutron still close and Δ⁺⁺ still closes (`deltaPlusPlus_closes`). -/
+
+/-- The rest key of a first-generation quark: conjugation and weak sign. Colour is not held. -/
+def restKey : Object → Option (Bool × Fin 2)
+  | .inl (anti, g, .inl (_, s)) => if g = light then some (anti, s) else none
+  | _ => none
+
+/-- The rest slots of weak sign `s`: two spin states on each closing time step. -/
+def restSlots (s : Fin 2) : ℕ :=
+  2 * (PMFermionConstants.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s)))).card
+
+/-- The closing steps do not depend on the colour axis, so colour `0` reads every colour. -/
+theorem closingOrientations_colour_free : ∀ (c : Fin 3) (s : Fin 2),
+    PMFermionConstants.MassHop.closingOrientations 1 (.inl (c, s)) (.inr (.inl (c, s))) =
+      PMFermionConstants.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s))) := by
+  decide +kernel
+
+/-- u has two rest slots, d four. -/
+theorem restSlots_eq : restSlots 0 = 2 ∧ restSlots 1 = 4 := by
+  decide +kernel
+
+theorem restSlots_ge_two : ∀ s : Fin 2, 2 ≤ restSlots s := by
+  decide +kernel
+
+/-- The parts of one rest key beyond its slots: they move. -/
+def excess (x : Composite) (anti : Bool) (s : Fin 2) : ℕ :=
+  x.countP (fun o => restKey o = some (anti, s)) - restSlots s
+
+/-- What a moving part adds over a part at rest on orientation `t`: the orientation the rest
+cover missed, with the part's sign (`-1` for a conjugate, which runs on the reversed orientation). -/
+def missed (anti : Bool) (s : Fin 2) (t : Bool) : ℤ :=
+  if (if anti then !t else t) ∈
+      PMFermionConstants.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s))) then 0
+  else if anti then -1 else 1
+
+/-- The moving parts' extra cover. -/
+def excessCover (x : Composite) (t : Bool) : ℤ :=
+  ∑ anti : Bool, ∑ s : Fin 2, (excess x anti s : ℤ) * missed anti s t
+
+/-- The net cover of orientation `t`: the parts at rest plus the parts beyond the rest slots. -/
+def netCover (x : Composite) (t : Bool) : ℤ := coverSum x t + excessCover x t
+
+/-- No rest key has more than two parts: nothing moves. -/
+theorem no_excess {x : Composite}
+    (h : ∀ k : Bool × Fin 2, x.countP (fun o => restKey o = some k) ≤ 2) (anti : Bool) (s : Fin 2) :
+    excess x anti s = 0 :=
+  Nat.sub_eq_zero_of_le ((h (anti, s)).trans (restSlots_ge_two s))
+
+theorem netCover_of_no_excess {x : Composite} (h : ∀ anti s, excess x anti s = 0) (t : Bool) :
+    netCover x t = coverSum x t := by
+  simp [netCover, excessCover, h]
 
 /-- **The closure switch**: both orientations covered, with the same sign. -/
 def Closes (x : Composite) : Prop :=
@@ -125,6 +192,14 @@ theorem cover_u (c : Fin 3) : ∃ a : Bool, ∀ t, cover (u c) t = (if t = a the
   · cases t <;> cases a <;> simp [cover, u, quark, ha]
   · cases t <;> cases a <;> simp [cover, ubar, quark, ha]
 
+theorem proton_no_excess : ∀ anti s, excess proton anti s = 0 := no_excess (by decide +kernel)
+theorem neutron_no_excess : ∀ anti s, excess neutron anti s = 0 := no_excess (by decide +kernel)
+theorem pion0_no_excess : ∀ anti s, excess pion0 anti s = 0 := no_excess (by decide +kernel)
+theorem pionPlus_no_excess : ∀ anti s, excess pionPlus anti s = 0 := no_excess (by decide +kernel)
+theorem kaonPlus_no_excess : ∀ anti s, excess kaonPlus anti s = 0 := no_excess (by decide +kernel)
+theorem kaon0_no_excess : ∀ anti s, excess kaon0 anti s = 0 := no_excess (by decide +kernel)
+theorem lambda0_no_excess : ∀ anti s, excess lambda0 anti s = 0 := no_excess (by decide +kernel)
+
 theorem proton_closes : Closes proton := by
   obtain ⟨a, ha⟩ := cover_u 0
   obtain ⟨b, hb⟩ := cover_u 1
@@ -132,7 +207,8 @@ theorem proton_closes : Closes proton := by
   have h1 := fun t => (hb t).1
   left
   constructor <;>
-  (simp only [netCover, proton, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0, h1,
+  (rw [netCover_of_no_excess proton_no_excess]
+   simp only [coverSum, proton, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0, h1,
       cover_d]
    split_ifs <;> norm_num)
 
@@ -141,7 +217,8 @@ theorem neutron_closes : Closes neutron := by
   have h0 := fun t => (ha t).1
   left
   constructor <;>
-  (simp only [netCover, neutron, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0,
+  (rw [netCover_of_no_excess neutron_no_excess]
+   simp only [coverSum, neutron, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0,
       cover_d]
    split_ifs <;> norm_num)
 
@@ -149,21 +226,24 @@ theorem pion0_open : ¬ Closes pion0 := by
   obtain ⟨a, ha⟩ := cover_u 0
   have h0 := fun t => (ha t).1
   have h0' := fun t => (ha t).2
-  simp only [Closes, netCover, pion0, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0,
+  simp only [Closes, netCover_of_no_excess pion0_no_excess]
+  simp only [coverSum, pion0, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0,
     h0']
   cases a <;> norm_num
 
 theorem pionPlus_open : ¬ Closes pionPlus := by
   obtain ⟨a, ha⟩ := cover_u 0
   have h0 := fun t => (ha t).1
-  simp only [Closes, netCover, pionPlus, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+  simp only [Closes, netCover_of_no_excess pionPlus_no_excess]
+  simp only [coverSum, pionPlus, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
     h0, cover_dbar]
   cases a <;> norm_num
 
 theorem kaonPlus_open : ¬ Closes kaonPlus := by
   obtain ⟨a, ha⟩ := cover_u 0
   have h0 := fun t => (ha t).1
-  simp only [Closes, netCover, kaonPlus, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+  simp only [Closes, netCover_of_no_excess kaonPlus_no_excess]
+  simp only [coverSum, kaonPlus, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
     h0, cover_sbar]
   cases a <;> norm_num
 
@@ -176,12 +256,14 @@ theorem lambda0_closes : Closes lambda0 := by
   have h0 := fun t => (ha t).1
   left
   constructor <;>
-  (simp only [netCover, lambda0, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0,
+  (rw [netCover_of_no_excess lambda0_no_excess]
+   simp only [coverSum, lambda0, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0,
       cover_d, cover_s]
    split_ifs <;> norm_num)
 
 theorem kaon0_open : ¬ Closes kaon0 := by
-  simp only [Closes, netCover, kaon0, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+  simp only [Closes, netCover_of_no_excess kaon0_no_excess]
+  simp only [coverSum, kaon0, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
     cover_d, cover_sbar]
   norm_num
 
@@ -190,6 +272,17 @@ theorem kaon0_open : ¬ Closes kaon0 := by
 instance (x : Composite) : Decidable (Closes x) :=
   inferInstanceAs (Decidable ((0 < netCover x true ∧ 0 < netCover x false) ∨
     (netCover x true < 0 ∧ netCover x false < 0)))
+
+/-- **Δ⁺⁺ closes.** Three u share u's one closing step; two fill its spin slots and the third
+moves, covering both orientations: net cover `(1, 3)`. Without the rest slots `uuu` would cover
+`(0, 3)` and be booked open, unlike its isospin partner Δ⁻. -/
+theorem deltaPlusPlus_closes : Closes deltaPlusPlus := by decide +kernel
+
+theorem deltaPlusPlus_cover : netCover deltaPlusPlus true = 1 ∧ netCover deltaPlusPlus false = 3 := by
+  decide +kernel
+
+/-- **Δ⁻ closes**: d covers both orientations at rest or moving. -/
+theorem deltaMinus_closes : Closes deltaMinus := by decide +kernel
 
 /-- **The orientation orbit a composite's state is read up to.** A closed composite owns its
 sphere, a boundary; a boundary defect is the same state under reversal of its orientation, one
