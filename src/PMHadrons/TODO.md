@@ -23,6 +23,13 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
   `proton_flux_no_floor`) and the neutron's `σ/2` stand in the same slot. Derive the coefficient and
   read `σ/2` as the neutral case, or place it elsewhere. The meson coefficient `α(σ−χ)/χ` is the same
   row for an open composite.
+  Leads (2026-12-10): (a) PMAtoms already names `σ/2` the boundary term (`LinkWeights.boundaryWeight`,
+  the hetero/homo splitting: `pp = πD`, `pn = πD − σ/2`, `nn = πD + σ/2`), so `σ/2` is this row at
+  the nucleus level too; for the nucleon it is the neutron's like (`dd`) pair against the proton's
+  (`uu`). (b) `D + 1/D = Z/Z' + Z'/Z` for an impedance ratio `D` (the two-way mismatch sum of
+  `ImpedanceMatching`); but the meson's `(σ−χ)/χ = 3/2` has no such form, so this is not
+  established. (c) PMAtoms calls `πD` the map weight; here it is the covering (Encoding row,
+  Protocol). One label must go.
 - **Magnetic inertia (Impedance row for an external probe).** A part's magnetic inertia is its
   share of the whole, `M/3` (Capacity Partitioning of the whole's mass reading, read at the whole's
   interface), not its own mode energy. As a theorem. Test numbers are in the OVERVIEW.
