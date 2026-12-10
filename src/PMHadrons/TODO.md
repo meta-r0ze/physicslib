@@ -76,6 +76,17 @@ binding its own reading in the cube (what its 11 lines hold, and how they couple
 recompute `⟨δ⟩` and `⟨1/r⟩` and N–Δ as a difference of binding overheads. (A check, not a rule:
 in lines `πΔ`, Δ − N is `3.93` at the pole; Σ* − Σ `2.77`, Ξ* − Ξ `3.12`; no integer pattern.)
 
+Where the binding's lines sit: no module places an interface's own capacity in space. The one
+worked case is hydrogen (PMAtoms `HydrogenInterface`): the binding's overhead is the parts'
+interaction energy from their own dynamics (the ground level's Rydberg phase). The nucleon analog
+checks: the binding, `M_N − 3` lines `= 731.8` MeV, against the three carriers' confinement energy
+in the cube, `3E₀ = 719.6` MeV at `a = 0.692` fm (−1.7%; equal at `a = 0.680` fm). So the 11
+binding lines read as the carriers' confinement, which the tools already include; the pair
+quantities are not extra lines. What the tools lack is the binding's coherence: the parts are
+taken independent, while a coherent binding Protocol coordinates them (`ReturnCoordination`:
+returns of all parts on one refresh). Open: the three-carrier state under that coordination, and
+its `⟨δ⟩` and `⟨1/r⟩`.
+
 ## 4. Spin–spin and N–Δ
 
 The strange baryons need one spin-dependent term on top of the template; a constituent check with
