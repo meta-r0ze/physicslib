@@ -37,7 +37,8 @@ Draft paper write ups of these can be found here which provide a more narrative 
  * [Flavor](src/PMFlavor): Information transfer (flavor mixing, wall spectra, propagation)
 
 ### PM applied on top of the Tier Ladder
- * [Hadrons](src/PMHadrons): Composite systems: proton, neutron, etc. Their mass and decays.
+ * [Hadrons](src/PMHadrons): 3 subsystem PM rules resulting in Composite systems: proton, neutron, etc. Their mass and spin spectrum.
+ * [Hadrons Decay](src/PMHadronsDecay): Composite transitions: neutron, pion and kaon widths and lifetimes, decay constants (f_π, f_K), g_A dressed by the pion cloud, and the tau's hadronic width. 
  * [Atoms](src/PMAtoms): Further recursive systems: nucleus (the shape is sort of like chemistry), shell, atom (e8p has full periodic table list of particles that can persist)
 
 ### Looking at the E8 Substrate lifespan
