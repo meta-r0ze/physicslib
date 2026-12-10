@@ -1,4 +1,4 @@
-import PMConstants.CPPhases
+import PMConstants.RealUpdate
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -12,7 +12,7 @@ Hermitian; `WallParityExchange` and `PMFlavor.MassMixing` still use it, and `cp_
 stands on its own. The vacuum weight `Z`, which used to live here and is the current route's
 machinery, is in `VacuumWeight`.
 
-`CPPhases` showed that a real update forces `θ ∈ πℤ` but would also force `J = 0`, so the
+`RealUpdate` showed that a real update forces `θ ∈ πℤ` but would also force `J = 0`, so the
 complex phases must sit in flavour mixing while the strong-CP combination
 `θ̄ = θ − arg det(M_u M_d)` stays real. Paper IV's `CKM.ckm_det` shows complex mixing with a
 real determinant is possible. This module supplies the mass-matrix side.
@@ -27,7 +27,7 @@ invariant under exchanging the sectors. Exchange maps the inter-sector link matr
 * `arg_det_zero`: if its eigenvalues (the physical masses, positive by Paper II's
   `DetuningGap`) are positive, `arg det M = 0`.
 * `thetaBar_eq_theta`: with Hermitian, positive `M_u` and `M_d`, `θ̄ = θ`. Combined with
-  `CPPhases.real_weights_iff`, `θ̄ ∈ πℤ`.
+  `RealUpdate.real_weights_iff`, `θ̄ ∈ πℤ`.
 * `cp_with_hermitian`: Hermitian mass matrices still violate CP. For explicit Hermitian
   `H_u = diag(1,2,3)` and complex Hermitian `H_d`, `det[H_u, H_d] = 4i ≠ 0`; Jarlskog's criterion
   `det[H_u, H_d] ∝ iJ` makes `J ≠ 0` possible.

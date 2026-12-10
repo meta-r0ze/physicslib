@@ -90,6 +90,21 @@ theorem ckm_det {c12 s12 c23 s23 c13 s13 : ℝ} {u : ℂ}
 /-- The quartet `Im(V_ud V_cs V̄_us V̄_cd)`. -/
 def jarlskog (V : Fin 3 → Fin 3 → ℂ) : ℝ := (V 0 0 * V 1 1 * conj (V 0 1) * conj (V 1 0)).im
 
+/-- A real mixing matrix has zero Jarlskog invariant. -/
+theorem jarlskog_real (V : Fin 3 → Fin 3 → ℂ) (hV : ∀ i j, (V i j).im = 0) : jarlskog V = 0 := by
+  have h : ∀ i j, V i j = ((V i j).re : ℂ) := fun i j => Complex.ext (by simp) (by simp [hV i j])
+  unfold jarlskog
+  rw [h 0 0, h 1 1, h 0 1, h 1 0]
+  simp only [Complex.conj_ofReal, ← Complex.ofReal_mul, Complex.ofReal_im]
+
+/-- A nonzero Jarlskog invariant needs a non-real mixing amplitude
+(`PMConstants.RealUpdate`: the same reality fixes `θ ∈ πℤ`). -/
+theorem cp_needs_complex_mixing (V : Fin 3 → Fin 3 → ℂ) (hJ : jarlskog V ≠ 0) :
+    ∃ i j, (V i j).im ≠ 0 := by
+  by_contra h
+  push Not at h
+  exact hJ (jarlskog_real V h)
+
 theorem jarlskog_ckm {c12 s12 c23 s23 c13 s13 : ℝ} (u : ℂ) (r12 : c12^2 + s12^2 = 1) :
     jarlskog (ckm c12 s12 c23 s23 c13 s13 u) = c12*s12*c23*s23*c13^2*s13 * u.im := by
   simp [jarlskog, ckm, Complex.mul_im, Complex.mul_re, Complex.conj_re, Complex.conj_im]

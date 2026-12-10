@@ -49,7 +49,7 @@ import PMConstants.InterfaceGeometry
 import PMConstants.InterfaceResponseLaw
 import PMConstants.WMassTest
 import PMConstants.StrongLedgerTest
-import PMConstants.CPPhases
+import PMConstants.RealUpdate
 import PMConstants.HermitianMass
 import PMConstants.VacuumWeight
 import PMConstants.ColourCount

@@ -13,9 +13,8 @@ configurations its matrix is real; this module asks what reality alone does to t
 * `theta_real_iff`: the weight `e^{iθ}` of the winding-one topological sector is real exactly
   when `θ ∈ πℤ`; `real_weights_iff`: all winding weights `e^{inθ}` are real exactly then. A real
   update therefore leaves only `θ = 0` or `θ = π`.
-* `jarlskog_real`: the Jarlskog invariant `Im(V₀₁V₁₂V̄₀₂V̄₁₁)` of any real mixing matrix is zero.
-  `cp_needs_complex_mixing`: a nonzero invariant, as the paper proposes and as measured
-  (`J ≈ 3×10⁻⁵`), requires a non-real mixing amplitude.
+* The Jarlskog counterpart is `PMFlavor.CKM.jarlskog_real` and `cp_needs_complex_mixing`:
+  a real mixing matrix has `J = 0`, so the measured `J ≈ 3×10⁻⁵` needs a non-real amplitude.
 
 So reality of the update cannot be the whole strong-CP mechanism: the same reality that forces
 `θ ∈ {0, π}` forces `J = 0`. What would persist with both observations is a split: complex
@@ -24,7 +23,7 @@ quark-mass determinant kept real (a Nelson–Barr-type structure). Deriving that
 the substrate is the open premise; it is not supplied here.
 -/
 
-namespace PMConstants.CPPhases
+namespace PMConstants.RealUpdate
 open Complex ComplexConjugate
 
 theorem real_update_commutes_conj {n : ℕ} (U : Fin n → Fin n → ℂ) (hU : ∀ i j, (U i j).im = 0)
@@ -50,20 +49,4 @@ theorem real_weights_iff (θ : ℝ) :
     rw [Complex.exp_ofReal_mul_I_im, Real.sin_eq_zero_iff]
     exact ⟨n * k, by push_cast; ring⟩
 
-/-- Jarlskog invariant of a 3×3 mixing matrix. -/
-def jarlskog (V : Fin 3 → Fin 3 → ℂ) : ℝ :=
-  (V 0 1 * V 1 2 * conj (V 0 2) * conj (V 1 1)).im
-
-theorem jarlskog_real (V : Fin 3 → Fin 3 → ℂ) (hV : ∀ i j, (V i j).im = 0) : jarlskog V = 0 := by
-  have h : ∀ i j, V i j = ((V i j).re : ℂ) := fun i j => Complex.ext (by simp) (by simp [hV i j])
-  unfold jarlskog
-  rw [h 0 1, h 1 2, h 0 2, h 1 1]
-  simp only [Complex.conj_ofReal, ← Complex.ofReal_mul, Complex.ofReal_im]
-
-theorem cp_needs_complex_mixing (V : Fin 3 → Fin 3 → ℂ) (hJ : jarlskog V ≠ 0) :
-    ∃ i j, (V i j).im ≠ 0 := by
-  by_contra h
-  push Not at h
-  exact hJ (jarlskog_real V h)
-
-end PMConstants.CPPhases
+end PMConstants.RealUpdate

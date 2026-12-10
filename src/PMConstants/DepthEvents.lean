@@ -19,7 +19,7 @@ the bit on reaches depth `n` in `n` ticks, so the per-layer factor is the node's
 
 **Half depth.** The only integer-count object is the closed causal loop of `Δ = 43` handoffs, with
 probability `α^43`. A loop is an outbound trip followed by a return. The update is real, hence
-time-reversal symmetric (`CPPhases.real_update_commutes_conj`), so the two legs have equal
+time-reversal symmetric (`RealUpdate.real_update_commutes_conj`), so the two legs have equal
 probability; the loop probability is their product. `one_way_from_loop`: the one-way transmission
 is then uniquely `√(α^43) = α^{43/2}`, the exponent the paper uses, without any half-hop.
 
