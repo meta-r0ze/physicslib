@@ -11,46 +11,48 @@ Protocol's saving) and its boundary term (Impedance row). See PMHadrons OVERVIEW
 with its sign reversed: `mapWeight_eq_covering`. The splitting is the neutron's
 boundary term: `boundaryWeight_eq_boundary`.
 
-The existing names remain: `pp = mapWeight`, `pn = mapWeight - boundaryWeight`,
-`nn = mapWeight + boundaryWeight`. `mapWeight` is the covering weight; its Map
-label is still open (PMHadrons TODO section 1, "One label"). These equalities
-identify existing terms. They do not derive a new link price or change a value.
+`pp = coveringWeight`, `pn = coveringWeight - boundaryWeight`,
+`nn = coveringWeight + boundaryWeight`. The common weight is the covering: in the
+nucleus it sits in N2 (the isospin record, Reversible Encoding), as the nucleon's
+covering sits in its Encoding row (PMHadrons `NucleonBase.base_residual_pair_covering`).
+The old "Map" label is retired. These equalities identify existing terms. They do
+not derive a new link price or change a value.
 -/
 
 noncomputable section
 namespace PMAtoms
 open PMHadrons.CompositeMasses
 
-/-- The covering weight `πD`. The existing Map label remains open. -/
-def mapWeight : ℝ := Real.pi * (D : ℝ)
+/-- The covering weight `πD` (the nucleon's binding covering, Encoding row). -/
+def coveringWeight : ℝ := Real.pi * (D : ℝ)
 
 /-- The boundary term `σ/2`, the hetero/homo splitting. -/
 def boundaryWeight : ℝ := (σ : ℝ) / 2
 
 /-- The common weight is the nucleon's covering saving with the sign reversed. -/
-theorem mapWeight_eq_covering : mapWeight = -PMHadrons.NucleonLedger.covering := by
-  simp [mapWeight, PMHadrons.NucleonLedger.covering]
+theorem mapWeight_eq_covering : coveringWeight = -PMHadrons.NucleonLedger.covering := by
+  simp [coveringWeight, PMHadrons.NucleonLedger.covering]
 
 /-- The splitting weight is the neutron's boundary term. -/
 theorem boundaryWeight_eq_boundary :
     boundaryWeight = PMHadrons.NucleonLedger.boundary .neutron := rfl
 
-def ppWeight : ℝ := mapWeight
-def pnWeight : ℝ := mapWeight - boundaryWeight
-def nnWeight : ℝ := mapWeight + boundaryWeight
+def ppWeight : ℝ := coveringWeight
+def pnWeight : ℝ := coveringWeight - boundaryWeight
+def nnWeight : ℝ := coveringWeight + boundaryWeight
 
 theorem ppWeight_eq : ppWeight = Real.pi * 4 := by
-  simp [ppWeight, mapWeight, D]
+  simp [ppWeight, coveringWeight, D]
 
 theorem pnWeight_eq : pnWeight = Real.pi * 4 - 5 / 2 := by
-  simp [pnWeight, mapWeight, boundaryWeight, D, σ]
+  simp [pnWeight, coveringWeight, boundaryWeight, D, σ]
 
 theorem nnWeight_eq : nnWeight = Real.pi * 4 + 5 / 2 := by
-  simp [nnWeight, mapWeight, boundaryWeight, D, σ]
+  simp [nnWeight, coveringWeight, boundaryWeight, D, σ]
 
-/-- The proton base is exactly `Δ² − mapWeight − 1/D`. -/
-theorem base_eq : base = (Δ : ℝ) ^ 2 - mapWeight - 1 / (D : ℝ) := by
-  unfold base mapWeight
+/-- The proton base is exactly `Δ² − coveringWeight − 1/D`. -/
+theorem base_eq : base = (Δ : ℝ) ^ 2 - coveringWeight - 1 / (D : ℝ) := by
+  unfold base coveringWeight
   rw [show (PMSubstrate.E8Values.Delta : ℝ) = (Δ : ℝ) from rfl,
     show (PMSubstrate.E8Values.D : ℝ) = (D : ℝ) from rfl]
 

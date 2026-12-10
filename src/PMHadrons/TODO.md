@@ -80,8 +80,8 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
   the nucleus level too; for the nucleon it is the neutron's like (`dd`) pair against the proton's
   (`uu`). (b) `D + 1/D = Z/Z' + Z'/Z` for an impedance ratio `D` (the two-way mismatch sum of
   `ImpedanceMatching`); but the meson's `(σ−χ)/χ = 3/2` has no such form, so this is not
-  established. (c) PMAtoms calls `πD` the map weight; here it is the covering (Encoding row,
-  Protocol). One label must go.
+  established. (c) Settled: PMAtoms's `πD` is the covering (`LinkWeights.coveringWeight`, nucleus
+  subsystem N2), the same Encoding-row Protocol saving as here.
   **The paper's split is not the physical one (test, `tools/isospin_splittings.py`).** In the ledger
   `σ/2 = 1.278` MeV and the proton's charge load is `0.016` MeV; physically n − p is about `+2` MeV
   of d−u content and about `−0.8` MeV of electromagnetism (lattice and Cottingham). So only the sum

@@ -29,7 +29,7 @@ the muon saves its `πχ` (`CorrectionsII.DynamicalPricing`: the structural phas
 saved once); here the inclusion sits in the light pair (`u + d = 2πχ`) and the saving in the
 composite (`-πD`). Both nucleons contain exactly one `ud` pair (`uud`, `udd`), so the term is in the
 shared base. The pion (`q q̄`) has no `ud` pair and its ledger has no such term. The nucleus link
-weight is the same `πD` (PMAtoms `LinkWeights.mapWeight`).
+weight is the same `πD` (PMAtoms `LinkWeights.coveringWeight`).
 -/
 
 noncomputable section

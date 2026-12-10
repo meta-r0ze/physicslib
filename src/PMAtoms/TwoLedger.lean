@@ -11,7 +11,7 @@ import Mathlib.Tactic
 
 `M(Z,N) = free nucleons − link binding + charge repulsion`.
 
-The link weights carry a charge asymmetry `±c/2` around the map weight `πD`, and
+The link weights carry a charge asymmetry `±c/2` around the covering weight `πD`, and
 the charge ledger carries `c = πD/(2σ)` per proton pair. The asymmetry and the
 charge term cancel in the H-3/He-3 mirror, leaving exactly the free
 neutron−proton−electron difference. So the mirror is a cancellation, not a
@@ -34,9 +34,9 @@ theorem chargeCoupling_eq : chargeCoupling = Real.pi * 4 / 10 := by
 
 /-- Link weights for the mass ledger: `pp = πD + c/2`, `pn = πD`, `nn = πD − c/2`. -/
 def massLinkWeight : LinkType → ℝ
-  | .pp => mapWeight + chargeCoupling / 2
-  | .pn => mapWeight
-  | .nn => mapWeight - chargeCoupling / 2
+  | .pp => coveringWeight + chargeCoupling / 2
+  | .pn => coveringWeight
+  | .nn => coveringWeight - chargeCoupling / 2
 
 /-- Number of proton pairs. -/
 def chargePairs (z : Nat) : ℝ := ((z * (z - 1) / 2 : Nat) : ℝ)
@@ -138,17 +138,17 @@ theorem mirror_h3_he3_capped :
 
 /-- E8 per-link weight for 3D packing: `πD · (σ−χ)/σ = πD · 3/5`. -/
 def packingWeight : ℝ :=
-  mapWeight * (((σ - χ : Nat) : ℝ) / (σ : ℝ))
+  coveringWeight * (((σ - χ : Nat) : ℝ) / (σ : ℝ))
 
 theorem packingWeight_eq : packingWeight = Real.pi * 4 * (3 / 5) := by
-  unfold packingWeight mapWeight
+  unfold packingWeight coveringWeight
   norm_num [D, σ, χ, PMSubstrate.baseline]
 
 theorem packingWeight_eq_map_mul_sphere :
-    packingWeight = mapWeight * (((σ - χ : Nat) : ℝ) / (σ : ℝ)) := rfl
+    packingWeight = coveringWeight * (((σ - χ : Nat) : ℝ) / (σ : ℝ)) := rfl
 
 theorem packingWeight_eq_map_mul_three_fifths :
-    packingWeight = mapWeight * (3 / 5) := by
+    packingWeight = coveringWeight * (3 / 5) := by
   rw [packingWeight_eq_map_mul_sphere, sphere_factor]
 
 /-- The mirror charge, used as the isospin link asymmetry. -/
@@ -581,7 +581,7 @@ theorem shellCorrectionPaired_le_shellCorrection (z n : Nat) :
 /-- **E8 provenance bundle** for the model weights: every weight is an existing
 E8 invariant or link quantity, not a free constant. -/
 theorem e8_weight_provenance :
-    packingWeight = mapWeight * (((σ - χ : Nat) : ℝ) / (σ : ℝ)) ∧
+    packingWeight = coveringWeight * (((σ - χ : Nat) : ℝ) / (σ : ℝ)) ∧
       packingChannelAsymmetry = boundaryWeight / ((ν : ℝ) / 2) ∧
       alphaClosureWeight = (Δ : ℝ) / (D : ℝ) ∧
       shellWeight = (Δ : ℝ) / (((D + χ : Nat)) : ℝ) ∧
@@ -594,7 +594,7 @@ theorem e8_weight_provenance :
 /-- The `3/5` packing weight is the active-colour fraction of the link row sum:
 `(linkRowSum − reference_axes)/σ = (4−1)/5`. -/
 theorem packingWeight_from_linkRow :
-    packingWeight = mapWeight * ((linkRowSum - 1) / (σ : ℝ)) := by
+    packingWeight = coveringWeight * ((linkRowSum - 1) / (σ : ℝ)) := by
   rw [packingWeight_eq_map_mul_sphere, linkRowSum_eq]
   norm_num [σ, χ, PMSubstrate.baseline]
 

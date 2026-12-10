@@ -2,8 +2,6 @@
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
-- Settle the `LinkWeights.mapWeight` pillar label with PMHadrons TODO §1, "One label". The weight equals the nucleon covering with its sign reversed (`mapWeight_eq_covering`); keep one label when the mechanism is settled.
-
 - The nuclear spin term. A nucleon link holds its spin orientation on one colour state
   (PMAction `PairSubRecord.singletPairStates`) and its binding does not fill a line, so its spin flip
   is in the contact regime (`Hyperfine`), not whole lines: no line-scale spin term in nuclei, as the
