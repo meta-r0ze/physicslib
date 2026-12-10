@@ -8,7 +8,7 @@ import Mathlib.Tactic
 The nuclear link weights reuse the nucleon's covering (Encoding row, the binding
 Protocol's saving) and its boundary term (Impedance row). See PMHadrons OVERVIEW,
 "The composite as three nested systems". The common weight reads the covering
-with its sign reversed: `mapWeight_eq_covering`. The splitting is the neutron's
+with its sign reversed: `coveringWeight_eq_covering`. The splitting is the neutron's
 boundary term: `boundaryWeight_eq_boundary`.
 
 `pp = coveringWeight`, `pn = coveringWeight - boundaryWeight`,
@@ -30,7 +30,7 @@ def coveringWeight : ℝ := Real.pi * (D : ℝ)
 def boundaryWeight : ℝ := (σ : ℝ) / 2
 
 /-- The common weight is the nucleon's covering saving with the sign reversed. -/
-theorem mapWeight_eq_covering : coveringWeight = -PMHadrons.NucleonLedger.covering := by
+theorem coveringWeight_eq_covering : coveringWeight = -PMHadrons.NucleonLedger.covering := by
   simp [coveringWeight, PMHadrons.NucleonLedger.covering]
 
 /-- The splitting weight is the neutron's boundary term. -/
