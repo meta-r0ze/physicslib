@@ -32,10 +32,10 @@ composite (`Composite`), so they are decided, not declared.
   `-1`). So exactly the baryons close, and exactly the baryons hold the cone and carry `-pi D`
   in the proposed ledgers; the mesons hold cells. One proposed term is left over: `K+`'s `+D pi`.
 
-* `template`: hold (closed: the `Δ²` cone plus `σℓ/2` cells; open: `χ + σℓ` cells) plus the
-  covering term (closed: `-πD`). One line-part rule covers both kinds: `lineCost` is `σℓ` cells read
-  up to the composite's orientation orbit (`orientationOrbit`: 2 closed, 1 open; `open_hold_eq`,
-  `closed_hold_eq`). `lambda0` (`uds`) is the first composite outside the proposed ledgers
+* `template`: hold (closed: the `Δ²` cone plus `σℓ/2` cells; open: `χ + σℓ/2` cells) plus the
+  covering term (closed: `-πD`). One line-part rule covers both kinds: `lineCost` is `σℓ/2` cells
+  (`open_hold_eq`, `closed_hold_eq`). An open composite's other `σℓ/2` cells in the proposed meson
+  ledgers are its spin credit step (`kaonSpinStep`; `SpinFlip`), booked once. `lambda0` (`uds`) is the first composite outside the proposed ledgers
   (`lambda0_template_mev`). Every proposed ledger is the template plus a rest: `proton_template`,
   `neutron_template`, `pionPlus_template`, `pion0_template`, `kaonPlus_template`,
   `kaon0_template`. The six canonical rests are `HadronRest` rows (OVERVIEW, "General form");
@@ -66,7 +66,8 @@ theorem pion_cells_from_parts :
       StrangeCarrier.mesonOccupancy (lineParts pion0) = 2 := by
   decide +kernel
 
-/-- **The kaon's hold is `χ + σ` cells, read from its parts** (one line part, `sbar`). -/
+/-- **The kaon's address count is `χ + σ`, read from its parts** (one line part, `sbar`). The
+hold is `χ + σ/2` cells (`open_hold_eq`, `lineCost`); the other `σ/2` is the spin credit step. -/
 theorem kaon_cells_from_parts :
     StrangeCarrier.mesonOccupancy (lineParts kaonPlus) = 7 ∧
       StrangeCarrier.mesonOccupancy (lineParts kaon0) = 7 := by
@@ -279,10 +280,14 @@ theorem closed_cover_returns {x : Composite} (h : Closes x) : (coverReturns x).c
   stream_cover_returns (coverBinding x) (coverBinding_coherent h) (heldReading x) (heldReading_held x)
 
 /-- **The line-part cost.** A moving (line) part covers both time orientations along its line and
-holds the `σ` interaction directions (`StrangeCarrier.lineFootprint_eq`), one cell each. Read up to
-the orientation orbit: `σ` cells in an open composite (the meson's `σℓ`), `σ/2` in a closed one. -/
+holds the `σ` interaction directions (`StrangeCarrier.lineFootprint_eq`), one cell each, read up to
+the two orientations: `σ/2` cells, in every composite. A closed composite does not hold the
+orientation (`closed_cover_returns`). Where an open one holds it, that holding is its pair's spin
+pattern, priced once by `SpinFlip`: the paper's open `σℓ` (orbit one) counted it a second time. Test
+(2026-12-10, `tools/pair_spin_flip.py`): with `σℓ` cells, φ (`s sbar`, `ℓ = 2`) comes out `+7%`;
+with `σℓ/2` and the spin price, `−0.14%`. -/
 def lineCost (x : Composite) : ℝ :=
-  (PMConstants.CarrierDirectionRegister.directions : ℝ) * (lineParts x : ℝ) / (orientationOrbit x : ℝ) *
+  (PMConstants.CarrierDirectionRegister.directions : ℝ) * (lineParts x : ℝ) / 2 *
     PMSubstrate.geometricIndex
 
 theorem lineCost_of_zero {x : Composite} (h : lineParts x = 0) : lineCost x = 0 := by
@@ -290,27 +295,22 @@ theorem lineCost_of_zero {x : Composite} (h : lineParts x = 0) : lineCost x = 0 
 
 open PMSubstrate.E8Values in
 /-- **The hold.** A closed composite holds the one-cycle causal cone, `Δ²` events
-(`NucleonBase.causalCone_eq_sq`), plus its line parts' cost; an open one holds `χ + σℓ` cells, each
-a minimal defect (`PMSubstrate.geometricIndex`), which is `χ` cells plus the line cost
-(`open_hold_eq`). -/
+(`NucleonBase.causalCone_eq_sq`), plus its line parts' cost; an open one holds `χ` cells, each a
+minimal defect (`PMSubstrate.geometricIndex`), plus its line parts' cost. -/
 def hold (x : Composite) : ℝ :=
   if Closes x then (NucleonBase.causalCone : ℝ) + lineCost x
-  else (StrangeCarrier.mesonOccupancy (lineParts x) : ℝ) * PMSubstrate.geometricIndex
+  else (chi : ℝ) * PMSubstrate.geometricIndex + lineCost x
 
-/-- **One line-part rule for both kinds.** An open composite's `χ + σℓ` cells are `χ` cells plus
-`lineCost` (orbit one). -/
+/-- **The open hold**: `χ` cells plus the line cost. -/
 theorem open_hold_eq {x : Composite} (h : ¬ Closes x) :
     hold x = (PMSubstrate.E8Values.chi : ℝ) * PMSubstrate.geometricIndex + lineCost x := by
-  simp only [hold, lineCost, orientationOrbit, h, ↓reduceIte, StrangeCarrier.mesonOccupancy,
-    StrangeCarrier.singletBase]
-  push_cast
-  ring
+  simp [hold, h]
 
 /-- **The closed hold with line parts**: cone plus `σℓ/2` cells. -/
 theorem closed_hold_eq {x : Composite} (h : Closes x) :
     hold x = (NucleonBase.causalCone : ℝ) +
       (PMSubstrate.E8Values.sigma : ℝ) * (lineParts x : ℝ) / 2 * PMSubstrate.geometricIndex := by
-  simp only [hold, lineCost, orientationOrbit, h, ↓reduceIte, PMConstants.CarrierDirectionRegister.directions]
+  simp only [hold, lineCost, h, ↓reduceIte, PMConstants.CarrierDirectionRegister.directions]
   push_cast
   ring
 
@@ -398,20 +398,26 @@ theorem pion0_template :
   rw [MesonMasses.pion0_cells, open_hold_eq pion0_open, lineCost_of_zero lineParts_pion0]
   simp [covering, pion0_open]
 
+/-- **The kaon's spin credit step**, `σ/2` cells: the half of the proposed ledgers' open line cost
+that is not the line part. `SpinFlip.kaon_eq` gives the step from the pion as `(27/4)(1 − r)` lines,
+`167.1` MeV against these `175.1` MeV (4.5%); the rest of the kaon ledger stays in
+`HadronRest`. -/
+def kaonSpinStep : ℝ := (PMSubstrate.E8Values.sigma : ℝ) / 2 * PMSubstrate.geometricIndex
+
 theorem kaonPlus_template :
-    CompositeMasses.kaonPlus = template kaonPlus + HadronRest.restKaonPlus.value := by
-  unfold template
+    CompositeMasses.kaonPlus = template kaonPlus + kaonSpinStep + HadronRest.restKaonPlus.value := by
+  unfold template kaonSpinStep
   rw [MesonMasses.kaonPlus_cells, open_hold_eq kaonPlus_open]
-  simp only [covering, kaonPlus_open, ↓reduceIte, lineCost, orientationOrbit, lineParts_kaonPlus,
+  simp only [covering, kaonPlus_open, ↓reduceIte, lineCost, lineParts_kaonPlus,
     PMConstants.CarrierDirectionRegister.directions]
   push_cast
   ring
 
 theorem kaon0_template :
-    CompositeMasses.kaon0 = template kaon0 + HadronRest.restKaon0.value := by
-  unfold template
+    CompositeMasses.kaon0 = template kaon0 + kaonSpinStep + HadronRest.restKaon0.value := by
+  unfold template kaonSpinStep
   rw [MesonMasses.kaon0_cells, open_hold_eq kaon0_open]
-  simp only [covering, kaon0_open, ↓reduceIte, lineCost, orientationOrbit, lineParts_kaon0,
+  simp only [covering, kaon0_open, ↓reduceIte, lineCost, lineParts_kaon0,
     PMConstants.CarrierDirectionRegister.directions]
   push_cast
   ring
