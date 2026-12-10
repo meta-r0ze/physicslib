@@ -16,10 +16,14 @@ sites with the zone cutoff pi/a, or each site spread over its cell (no cutoff); 
 Result at a = r_p / rms = 0.841/1.3536 = 0.621 fm (carrier rms read as the proton radius):
   g_A 1.377 -> 1.282 (point, cutoff) / 1.289 (cells); measured 1.2754.
   Delta - N from the cloud: 83 / 89 MeV, about a third of the measured 293 MeV.
-The rest of N-Delta (about 205 MeV) is then a contact spin-spin term, which at first order leaves g_A
-unchanged with positive-energy intermediates (tools/three_carrier_contact.py). So: the cloud sets
-g_A, the contact sets most of N-Delta. Caveats: degenerate N/Delta intermediates; first order
-(c ~ 0.13); a from the radius reading.
+With the Delta 293 MeV above N in the intermediate states (cells):
+  a = 0.621 fm: g_A 1.259;  a = 0.761 fm (radius read relative to the centre of mass,
+  r_p = sqrt(2/3) rms): g_A 1.304. The cloud's own N-Delta step falls to about 0-20 MeV (the
+  Delta's N-pi channel, principal value).
+So the cloud sets g_A at 1.26-1.30 (measured 1.2754) across these readings; N-Delta is nearly all
+the contact spin-spin term, which at first order leaves g_A unchanged with positive-energy
+intermediates (tools/three_carrier_contact.py). Open: how r_p fixes a (the cloud's own share of the
+charge radius, the centre-of-mass reading); first order only (c ~ 0.1-0.2).
 
 Usage: python3 tools/carrier_pion_cloud.py   (needs numpy, scipy)
 """
@@ -138,3 +142,41 @@ for a in (0.68,0.621,0.56,0.50,0.45):
   I1=np.trapezoid(ks**4*S/om**2,ks)/(4*np.pi**2); I2=np.trapezoid(ks**4*S/om**3,ks)/(4*np.pi**2)
   K=4/(3*fpi**2)*I1; cc=4/(3*fpi**2)*I2; gA0=4*G33*rho.sum(); gA=gA0*(G33-cc/2*DC)/G33
   print(f"a={a} fm: Delta-N={1.5*K:.1f} MeV  c={cc:.3f}  gA {gA0:.3f} -> {gA:.3f}")
+
+print('--- non-degenerate intermediates (Delta 293 MeV above N; Delta self-energy as a principal value)')
+# symmetric subspace projectors onto N (S=1/2) and Delta (S=3/2) multiplets
+sxx=[sx,sy,sz]; Sop=[sum(op1(np.kron(si/2,np.eye(2)),k) for k in range(3)) for si in sxx]; S2=sum(o@o for o in Sop)
+w_,v_=np.linalg.eigh(Sym); symB=v_[:,np.isclose(w_,1)]
+s2=symB.conj().T@S2@symB; e_,u_=np.linalg.eigh(s2); vecs=symB@u_
+PN=vecs[:,np.isclose(e_,0.75)]; PN=PN@PN.conj().T; PD=vecs[:,np.isclose(e_,3.75)]; PD=PD@PD.conj().T
+print('dims N,D',round(np.trace(PN).real),round(np.trace(PD).real))
+Gl=list(G.values()); X=G[(2,2)]
+def M(P1,P2,Y,st): return np.real(sum(st.conj()@g1@P1@Y@P2@g1@st for g1 in Gl))
+def M2(P1,st): return np.real(sum(st.conj()@g1@P1@g1@st for g1 in Gl))
+dND=293.0
+rng=np.random.default_rng(1); dirs=rng.normal(size=(3000,3)); dirs/=np.linalg.norm(dirs,axis=1)[:,None]
+Xs=np.array(sites)-c
+def s2avg(k,a):
+  kv=dirs*k*a/hbarc; ph=np.exp(1j*kv@Xs.T)@rho; cell=np.prod(np.sinc(kv/(2*np.pi)),axis=1)
+  return np.mean(np.abs(ph*cell)**2)
+kap=4/(3*fpi**2); g0=4*G33*rho.sum()
+for a in (0.621,0.68,0.761):
+  ks=np.linspace(1e-3,40*hbarc/a,1600); S=np.array([s2avg(k,a) for k in ks]); om=np.sqrt(ks**2+mpi**2)
+  def J(*ds):
+    den=om.copy()
+    for d in ds: den=den*(om+d)
+    return np.trapezoid(ks**4*S/den,ks)/(4*np.pi**2)
+  def Jpv(d):  # principal value for om+d crossing zero
+    den=om*(om+d); m=np.abs(om+d)>3; return np.trapezoid(np.where(m,ks**4*S/np.where(m,den,1),0),ks)/(4*np.pi**2)
+  # degenerate
+  SigN0=-kap*(M2(PN,N)+M2(PD,N))*J(0); SigD0=-kap*(M2(PN,D)+M2(PD,D))*J(0)
+  # nondegenerate
+  SigN=-kap*(M2(PN,N)*J(0)+M2(PD,N)*J(dND)); SigD=-kap*(M2(PD,D)*J(0)+M2(PN,D)*Jpv(-dND))
+  X0=np.real(N.conj()@X@N)
+  ds={'N':0.0,'D':dND}; Ps={'N':PN,'D':PD}
+  vert=sum(M(Ps[b1],Ps[b2],X,N)*J(ds[b1],ds[b2]) for b1 in Ps for b2 in Ps)
+  zt=X0*sum(M2(Ps[b],N)*J(ds[b],ds[b]) for b in Ps)
+  gA=g0*(X0+kap*(vert-zt))/X0
+  vertd=sum(M(Ps[b1],Ps[b2],X,N) for b1 in Ps for b2 in Ps)*J(0,0); ztd=X0*sum(M2(Ps[b],N) for b in Ps)*J(0,0)
+  gAd=g0*(X0+kap*(vertd-ztd))/X0
+  print(f"a={a}: degenerate  D-N={SigD0-SigN0:.1f} gA={gAd:.3f} | nondegenerate D-N={SigD-SigN:.1f} (N shift {SigN:.0f}) gA={gA:.3f}")
