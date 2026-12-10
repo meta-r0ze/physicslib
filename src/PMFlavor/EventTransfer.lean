@@ -90,8 +90,11 @@ does not keep those routes: Toll books them as removed from its baseline, and re
 (`removal_booking_iff`): `cos Φ = |κ₁|/|κ₀κ₂|`, the α = 90° triangle. Counting the conjugate as an
 added event instead gives `Re = 0`, `γ = 90°` (excluded by data). The conjugate event still pays
 its own toll (`RouteCount.eventCount`); the toll ledger and the transferred-weight ledger are
-separate. Named reading: the per-transition weights are the readout weights of the two amplitudes
-(the hypotheses of `removal_corner`). The sign of `Φ` is the CP-orientation readout, not fixed here.
+separate. The weights (the hypotheses `hB`, `hA` of `removal_corner`) are the sector readout
+already used for every modulus, not a new reading: a colour event's probability is its route
+amplitude squared (`ConductionRule.readout`, `passages`; `PMHadrons.EventPassages.event_probability`),
+the two-step's route amplitude is `κ₂κ₀` (`forward_two_step`), and Toll's expected counts add over
+transitions (`PersistenceMechanics.EventCount.expected_count_linear`). The sign of `Φ` is the CP-orientation readout, not fixed here.
 `CKM.δ` is this corner.
 
 Routes ruled out before the removal corner (2026-12-10): a supplied `arctan(σ/χ)` (a guess);

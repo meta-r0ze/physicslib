@@ -42,13 +42,13 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
 - **Top check.** t is not read by colour (FC `TopReading.top_unread`), so a t event has no owner and
   `n = 1`. Untestable now (|Vtb| from single top is 1.0(0.04)); |Vtd|, |Vts| come from B mixing
   (`n = 2`).
-- **The CKM phase: two named residues.** Its size is derived: the conjugate event's reverse jump
-  removes a subset of the forward two-step's transitions (`EventTransfer.removal_corner`), so
-  `CKM.δ = arccos(s₁₃/(s₁₂|V_cb|)) = 67.10°` (γ `67.06°`). Ruled-out routes are listed in the
-  `EventTransfer` docstring. Open: (1) derive that the per-transition weights are the readout
-  weights (the hypotheses `hB`, `hA` of `removal_corner`); (2) the sign (positive-sine branch; the
-  CP-orientation readout, KA item 1); (3) apply the same removal booking to the lepton sector once
-  the PMNS row/column map is fixed, and compare with the sum-rule phase (`ReferenceFlavour`).
+- **The CKM phase: the sign and a lepton cross-check.** Its size is derived: the conjugate event's
+  reverse jump removes a subset of the forward two-step's transitions (`EventTransfer.removal_corner`),
+  so `CKM.δ = arccos(s₁₃/(s₁₂|V_cb|)) = 67.10°` (γ `67.06°`). The weights are the sector readout
+  used for every modulus (`EventTransfer` docstring). Ruled-out routes are in the same docstring.
+  Open: (1) the sign (positive-sine branch; the CP-orientation readout, KA item 1); (2) apply the
+  same removal booking to the lepton sector once the PMNS row/column map is fixed (Frames, above),
+  and compare with the sum-rule phase (`ReferenceFlavour`).
 - Derive the common outlet scalar on the admitted quark channels and its muon calibration
   (`DressingInheritance.calibrated_contact_deficit`).
 - Identify which comparison formulas equal native outputs before treating CKM, Wolfenstein or PMNS
