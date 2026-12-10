@@ -45,9 +45,13 @@ tests of other results.
   mode-fixed: (Δ−N)/E0 per unit colour coupling is `0.54 ± 0.02` on `n = 3…6` cubes (contact
   overlap `Σ|ψ|⁴`). Reproducing N–Δ needs a colour coupling near `1.5` at the cube scale (the MIT bag
   needed 2.2). The same missing piece is PMAction `ConfinedCarrier`'s `+8%` in `(5/3)⟨Σ_z⟩`
-  (`MinimalCube` fixes `n = 3`; `4` would fit but is not selected). One three-carrier interaction
-  should give both: the N–Δ step and `g_A` from `1.377` toward `1.275`. Compute it on the `3³` cube
-  (three carriers, low-mode space) before any Lean.
+  (`MinimalCube` fixes `n = 3`; `4` would fit but is not selected).
+- **Contact spin-spin is excluded as the `g_A` source** (`tools/three_carrier_contact.py`). An on-site
+  `α·α` contact between the three carriers, fixed by N–Δ, does not lower `g_A` at first order: zero
+  with positive-energy intermediate states, upward with pair states (`3³`: `1.377 → 1.43`). Next
+  candidate with both handles: the pion emission space. `SpinFlavour`'s static pion self-energy
+  `−K ΣG²` puts N below Δ by `(3/2)K` (`K ≈ 196` MeV from the data step), and the same cloud
+  renormalizes the axial charge. Test that pair (N–Δ and `g_A` from one `K`) next.
 - **Isospin family.** Test any rule for the rests on the Coleman–Glashow relation
   `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data: `6.85` against `6.79` MeV) before deriving single rests.
 
