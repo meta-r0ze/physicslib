@@ -17,19 +17,19 @@ Status of the six inputs:
 | lepton 12, sin2 theta12 | pi/10 | in-cycle share (10 channels) | same, +0.8 sigma |
 | quark 13, abs Vub | 1/(2Z + pi) | two node legs and the boundary in series | path form; leg reading open, -1.1 sigma |
 | lepton 13, sin2 theta13 | 3/Z | three spatial outlets in parallel | event law (shared with the dressing), -0.1 sigma |
-| quark 23, abs Vcb | (pi + chi)/(Z - D pi) | not identified | supplied, +0.2 sigma |
+| quark 23, abs Vcb | (pi + chi)/(Z - D pi) | one-cell envelope over a leg with the covering saved (`PromotionPath`) | lead; why one leg open, +0.2 sigma |
 | lepton 23, sin2 theta23 | 1/2 + pi/42 | balance plus a share | supplied, +1.2 sigma |
 
 Most of what is hard here is KA's open work (the second section). Do those in KA first.
 
 ## Flavor-native (doable now)
 
-- **|Vcb|'s path.** `(π + χ)/(Z − Dπ)` is no series or parallel path of the node pieces
-  (`E8PConstants.CandidateTests.vcb_not_two_leg`, `promo_rules_excluded`). To 0.05 % it is
-  `Z_p(1)/Z_p(T − D)`, with `Z_p(p) = πp + χ` the capacity and map pillars of `PMSubstrate.impedance`
-  at period `p` (`T = 43`). Hint: each transfer type may pay a subset of the node's six pillars, so
-  the promotion (reference-wall) transfer would read capacity and map; this ties it to KA's Map
-  pillar (below). The data (0.0411(12)) do not separate nearby forms.
+- **|Vcb|'s path (lead in Lean, `PromotionPath`).** `Z − Dπ` is one node leg with the sphere's
+  covering `πD = 2πχ` saved (`covering_saved`: the envelope at period `Δ − D`, which is why the
+  pillar form `Z_p(1)/Z_p(T − D)` matched), and `π + χ` is a one-cell envelope (`vcb_eq`). Read by
+  `HalfTurnAperture`'s Ohm law, the promotion moves a one-cell envelope along one leg whose closing
+  path the reference owns. Open: derive why one leg (the jump has two) and why the aperture is one
+  cell (capacity promotion moves an envelope, a jump a point: PM-4's types).
 - **The lepton 23 balance.** The lepton 23 entry is a balance, not a path: maximal `1/2 = 1/χ`
   (`PMNSGeometry.bareBisection`, the μ-τ balance of the sum rule `ReferenceFlavour.paper_on_rule`)
   plus a share `π/42`. Derive the balance, then the share (`42` reads as `2(ν + σ)` or `T − 1`;

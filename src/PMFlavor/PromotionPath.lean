@@ -1,0 +1,65 @@
+import PMFlavor.CKM
+import PMSubstrate.E8Values
+
+/-!
+# `|V_cb|` as the promotion path: a one-cell envelope through a leg whose covering is saved
+
+`TransferGraph`: two generation transfers cross the reference node. The jump (class on the other
+wall) is `|V_ub|`, the admittance of two legs and a boundary (`VubSeriesPath`); the promotion
+(class on the reference's wall) is `|V_cb| = (π + χ)/(Z − Dπ)` (`CKM.vcb`), so far supplied. No
+series or parallel path of whole legs gives it, and no rule in `TransferAmplitude` does
+(`E8PConstants.CandidateTests.vcb_not_two_leg`, `promo_rules_excluded`).
+
+**Both numbers are envelopes.** Barbier's envelope of width `w` is `πw + χ` (`envelope`;
+`HalfTurnAperture`: a boundary of length `πw`, plus the map's `χ`). The node's impedance is its
+envelope at the clock period plus the four small pillar terms (`node_envelope`:
+`Z = env(Δ) + (protocol + governor + toll + margin)`).
+
+* The denominator is one leg with the covering saved. `πD = 2πχ` is the sphere's covering, which
+  the owner of a closing path saves (FC `LightPair`, `CorrectionsII.SplitPricing`; the nucleon base
+  `Δ² − πD`). Removing it from one leg leaves the envelope at period `Δ − D`
+  (`covering_saved`): `Z − Dπ = env(Δ − D) + small terms`. So the earlier pillar form
+  `Z_p(1)/Z_p(T − D)` and `(π + χ)/(Z − Dπ)` are the same path; they differ only by the small terms
+  (`0.04%`).
+* The numerator is a one-cell envelope, `env(1) = π + χ` (`vcb_eq`).
+
+**Reading (candidate, 2026-12-10).** By Ohm's law of `HalfTurnAperture` (conductance = aperture /
+length), the promotion moves a one-cell envelope (aperture `env(1)`) along one node leg whose
+closing path the reference owns (length `Z − πD`, covering saved). PM-4's transfer types fit: a
+capacity promotion moves capacity, an envelope; a coordinate jump moves a point, unit aperture, and
+its other-wall path has no owner on the far side, so no saving and a boundary to cross (`|V_ub|`).
+Open: why one leg (not two) and why the aperture is one cell wide.
+-/
+
+noncomputable section
+namespace PMFlavor.PromotionPath
+open PMSubstrate PMSubstrate.E8Values
+
+/-- **Barbier's envelope of width `w`**: a boundary `πw` plus the map's `χ`. -/
+def envelope (w : ℝ) : ℝ := Real.pi * w + (chi : ℝ)
+
+/-- The four small pillar terms of a cell. -/
+def smallTerms : ℝ :=
+  protocolTerm baseline + governorTerm baseline + tollTerm baseline + marginTerm baseline
+
+/-- **The node's impedance is its envelope at the clock period** plus the small terms. -/
+theorem node_envelope :
+    geometricIndex = envelope (baseline.period : ℝ) + smallTerms := by
+  unfold geometricIndex impedance capacityTerm mapTerm envelope smallTerms chi
+  ring
+
+/-- **One leg with the covering `πD` saved is the envelope at period `Δ − D`.** -/
+theorem covering_saved :
+    geometricIndex - Real.pi * (D : ℝ) =
+      envelope ((baseline.period : ℝ) - (D : ℝ)) + smallTerms := by
+  rw [node_envelope]
+  unfold envelope
+  ring
+
+/-- **`|V_cb|` is a one-cell envelope over a leg with the covering saved.** -/
+theorem vcb_eq : CKM.vcb = envelope 1 / (geometricIndex - Real.pi * (D : ℝ)) := by
+  unfold CKM.vcb envelope
+  simp only [chi_eq, D_eq, Nat.cast_ofNat, mul_one]
+  all_goals ring_nf
+
+end PMFlavor.PromotionPath

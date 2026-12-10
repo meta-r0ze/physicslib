@@ -79,6 +79,7 @@ import PMFlavor.DressingEvent
 import PMFlavor.DressingInheritance
 import PMFlavor.HalfTurnMixing
 import PMFlavor.VubSeriesPath
+import PMFlavor.PromotionPath
 import PMFlavor.KronSeries
 import PMFlavor.HalfTurnAperture
 import PMFlavor.Theta23Wall
