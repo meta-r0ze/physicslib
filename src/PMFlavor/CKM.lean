@@ -24,8 +24,7 @@ removal corner `Re(κ₀κ₁κ₂) = |κ₁|²` (`EventTransfer.removal_corner`
 two-step's transitions. `arccos` takes the positive-sine branch. The sign is a naming convention:
 swapping the wall names gives `J → −J` (`LinkFlux.flux_swapped`) and swaps each event with its
 conjugate (matter with antimatter); the positive branch names the reference wall's forward events
-matter. The retired supplied phase was
-`arctan(σ/χ) = 68.20°` (git history).
+matter.
 
 * `cornerRatio_bounds`, `cosδ_eq`, `sinδ_eq`, `sinδ_bounds`: `cos δ = 0.389161…`,
   `sin δ = 0.921170…` (`δ = 67.098°`, `CPPhases`).
