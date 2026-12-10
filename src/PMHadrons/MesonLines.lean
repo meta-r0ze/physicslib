@@ -270,4 +270,34 @@ theorem nucleon_binding_lines :
     have := Nat.lt_ceil.mpr h
     omega
 
+/-! ## One rule for a held state: contact share or a new line
+
+A held state (a pair's spin orientation on one colour state, PMAction `PairSubRecord`) adds phase
+`δ` to a composite of mass `m` in `n` lines. If it fits the lines' slack it adds no line: the
+contact regime (PMAtoms `Hyperfine`; an atom's binding is far inside one line). If it does not, it
+adds exactly one line: the line regime (`SpinFlip`). Which regime a hadron is in is the open
+reading (a) of PMAction TODO: the held state's phase against the lines' slack (π⁰'s slack is about
+`6` electron masses). -/
+
+/-- **A held state that fits the slack adds no line.** -/
+theorem held_state_fits (m δ : ℝ) (n : ℕ) (hm : lines m = n) (hδ : 0 ≤ δ)
+    (hfit : m + δ ≤ (n : ℝ) * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ))) :
+    lines (m + δ) = n := by
+  apply le_antisymm
+  · unfold lines
+    exact Nat.ceil_le.mpr (by rw [div_le_iff₀ line_pos]; exact hfit)
+  · rw [← hm]
+    unfold lines
+    exact Nat.ceil_mono (by gcongr; linarith)
+
+/-- **A held state past the slack adds exactly one line** (when it is at most one line). -/
+theorem held_state_new_line (m δ : ℝ) (n : ℕ) (hm : lines m = n)
+    (hover : (n : ℝ) * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ)) < m + δ)
+    (hle : m + δ ≤ ((n : ℝ) + 1) * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ))) :
+    lines (m + δ) = n + 1 := by
+  unfold lines
+  apply le_antisymm
+  · exact Nat.ceil_le.mpr (by rw [div_le_iff₀ line_pos]; push_cast; exact hle)
+  · exact Nat.lt_ceil.mpr (by rw [lt_div_iff₀ line_pos]; exact hover)
+
 end PMHadrons.MesonLines

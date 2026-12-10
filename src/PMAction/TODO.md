@@ -18,8 +18,10 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   derive: (a) a hadron's binding lines are full, so each held state needs a line of its own (from
   `ModeRecord.single_line_iff` and PMHadrons `MesonLines`); (b) (tracked with FC's stream map in KA TODO, "Stream binding") the pair holds its orientation on
   every colour state exchange allows, because it holds no colour reading (`StateIdentity`, KA
-  `ColourMap`). Where the lines are not full (atoms, nuclear links) the flip is the contact share of
-  a line (PMAtoms `Hyperfine`); state the switch between the two regimes as one rule.
+  `ColourMap`). The switch between the regimes is one rule (PMHadrons `MesonLines.held_state_fits`,
+  `held_state_new_line`): a held state inside the lines' slack is a contact share (PMAtoms
+  `Hyperfine`), one past it takes one more line. Reading (a) is then: a hadron's held state exceeds
+  its slack (π⁰'s is about 6 electron masses).
   Retired with this: the density route (three carriers with a colour field between them gave the
   pair quantities about 4× short; the string costs about 1.5 GeV, `tools/three_carrier_string_dirac.py`)
   and the identical-carrier distinction reading (it gives ρ = π).
