@@ -81,8 +81,25 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
   * Covering holonomy (tested 2026-12-10, negative): one spin-half cover of a sphere carries `πχ =
     2π` (FC `LightPair`), so a spinor's factor is `e^{iπχ/2} = −1`; whether the promotion's covering
     is saved or not changes the relative phase of the two `V_td` terms by `0` or `π`, not `67°`.
-  * Fallback inside Flavor: a fourth modulus from a path (`|V_td|`, `n = 2` via B mixing) fixes Φ by
-    unitarity.
+  * Ranked next tests (working details and completed tests: `NodeHopPhase` docstring,
+    `tools/node_hop_phase.py`):
+    1. **Protocol/Map: node Berry transport.** Supply a selected path, eigenline and carrier-to-spin
+       intertwiner (`WalkSpinTransport`, `PinAction`, `ParallelTransport`, `LinkFlux`). The existing
+       specified spin loop gives minus identity; no node connection is selected.
+    2. **Toll / Rule 3: an independent fourth modulus.** Derive a B-mixing two-passage path.
+       `NodeHopPhase.fourth_modulus_cos` gives the inversion; `Wolfenstein.Vtd_re`/`Vtd_im`
+       already read CKM's supplied phase, so reusing them is circular.
+    3. **Map / Rule 2: reference-phase constraint.** Supply the physical phase boundary condition.
+       `InformationTransfer` stores phase as an input; `channel_phase_free` proves rate and
+       admission are phase-blind at fixed cost. Existing phase readouts respond to a supplied
+       phase; unconstrained positive repair cost favours zero flag.
+    4. **Rule 3: reactive node impedance.** Supply a complex frequency response and reference load.
+       `ImpedanceMatching`, `MassInterfaceCavity` and `WallImpedanceModel` currently give real
+       coefficients, not a continuous reflection phase.
+    5. **Clock/Protocol: selected program and mode.** Identify the node event with an existing
+       `RootTransferPhase` / `CompletedCarrierPhase` program and derive its rate and duration.
+       Those circuits exist, but a prescribed angle or a free spectral mode is not a selection.
+
 - **Admission and completion** (KA: sector admission, receiver contract). Admit the current between
   catalogue modes (`FlavourCurrent.charged_in_mass_basis`, `WeakCurrentBridge.modelCurrent_eq_PL`);
   a complete readout or unitary completion (`EventTransfer.raw_isometry_iff`,

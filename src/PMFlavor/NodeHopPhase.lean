@@ -1,3 +1,4 @@
+import PersistenceMechanics.InformationTransfer
 import PMFlavor.LinkFlux
 import PMAction.WallHopPhase
 import PMAction.ConfinedCarrier
@@ -163,5 +164,64 @@ theorem clock_forbids_21 {X : Type*} (clock : X → ZMod 43) (step : X → X)
     have he' : clock x + 21 = clock x + 0 := by simpa using he.symm
     exact add_left_cancel he'
   exact (by decide : (21 : ZMod 43) ≠ 0) hz
+
+/-! ## Ranked next tests and existing machinery
+1. Protocol/Map: a selected node path, eigenline and transport connection.
+   `WalkSpinTransport`, `PinAction`, `ParallelTransport` and `LinkFlux` contain
+   lifts/transport algebra, but no node Berry connection. The specified spin
+   word returns as minus identity, not a continuously selected phase. A
+   node-to-spin transport intertwiner is needed before a Berry calculation.
+2. Toll / Nested Rule 3: an independent fourth modulus from a two-passage
+   B-mixing path. `Wolfenstein.Vtd_re` and `Vtd_im` are readouts of supplied
+   CKM inputs, not an independent path. `fourth_modulus_cos` states what that
+   missing modulus would determine; it leaves the orientation branch open.
+3. Map / Reversible Encoding: a physical reference-phase boundary condition.
+   `InformationTransfer.TransferChannel.phase` is a supplied field. At fixed
+   cost its admissibility and rate ignore that phase (`channel_phase_free`).
+   `InterferenceReadout.phase_probability`, `PhaseToRecord` and
+   `CarrierPhaseResponse` compute responses to supplied phases. They select
+   no phase; unconstrained positive phase-repair pricing prefers zero flag.
+4. Nested Rule 3: a complex, frequency-dependent crossing impedance with an
+   identified reference load. `ImpedanceMatching.reflection`, `MassInterfaceCavity`
+   and `WallImpedanceModel` are real. They provide sign phases only. A reactive
+   node response is not hidden in these budget or Schur-factorization laws.
+5. Clock/Protocol: a selected carrier program, rate, duration and mode.
+   `RootTransferPhase`, `OddCarrierPhase`, `CompletedCarrierPhase` and
+   `CarrierPhaseComparison` already supply reconstructed phase circuits.
+   Their phase is gap(p)*t or a specified quarter-time program; they do not
+   select a node event. The clock and orbit tests above supply no period 21.
+
+The tool runs all the cheap algebra/orbit tests without a data fit. Existing
+`mixing_candidates_check.py` performs fits, so it is not used by this audit.
+A non-real incidence flux alone also need not give observable mixing CP:
+`LinkFlux`'s equal-weight sector circulants have a common eigenbasis.
+-/
+
+/-- A channel's supplied phase changes neither fixed-cost rate nor admission. -/
+theorem channel_phase_free
+    (c : PersistenceMechanics.InformationTransfer.TransferChannel)
+    (beta available phi theta : ℝ) :
+    ({c with phase := phi}.rate beta = {c with phase := theta}.rate beta) ∧
+    ({c with phase := phi}.admissible available ↔
+      {c with phase := theta}.admissible available) := by
+  constructor
+  · change c.margin * Complex.normSq
+        (PersistenceMechanics.EffectiveAction.amplitude phi beta c.cost) =
+      c.margin * Complex.normSq
+        (PersistenceMechanics.EffectiveAction.amplitude theta beta c.cost)
+    rw [PersistenceMechanics.EffectiveAction.amplitude_normSq,
+      PersistenceMechanics.EffectiveAction.amplitude_normSq]
+  · rfl
+
+/-- A genuinely independent squared modulus fixes cosine, not its sign branch.
+For exact CKM Vtd take A=s12*s23 and B=c12*c23*s13. The leading event
+corner uses its own corresponding coefficients. No modulus is supplied here. -/
+theorem fourth_modulus_cos (A B q c : ℝ) (hn : A*B ≠ 0)
+    (h : q = A^2+B^2-2*A*B*c) : c = (A^2+B^2-q)/(2*A*B) := by
+  have hd : 2*A*B ≠ 0 := by
+    rw [mul_assoc]
+    exact mul_ne_zero (by norm_num) hn
+  apply (eq_div_iff hd).mpr
+  nlinarith [h]
 
 end PMFlavor.NodeHopPhase

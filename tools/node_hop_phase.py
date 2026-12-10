@@ -140,3 +140,48 @@ print('StrangeCarrier.lineFootprint counts 5 addresses, residual_eq counts 167; 
 print('OddCarrierPhase.phase_sector has exp(-i gap(p)*t), with p,t supplied. Its quarter-time programs choose an angle, not a period 21.')
 coincidence=4*360/21
 print(f'Comparison ONLY: four steps on an ASSUMED 21-cycle would give {coincidence:.6f} deg, pull {(coincidence-65.9)/3.4:+.3f}. No such node-motion cycle was found.')
+
+
+print('\nRanked hypotheses: cheap tests (no fits):')
+alpha_blocks=re.findall(r'!!\[([^\]]+)\]', literal('src/PMAction/ConcreteFermion.lean','alpha'))
+alpha=[np.array([[ast.literal_eval(x.strip().replace('Complex.I','1j')) for x in row.split(',')]
+                 for row in block.split(';')],dtype=complex) for block in alpha_blocks]
+normal0=np.array([1,-1,0])/math.sqrt(2)
+normal2=np.array([1,1,0])/math.sqrt(2)
+reflection=lambda normal: beta@gamma@sum(normal[j]*alpha[j] for j in range(3))
+u0,u2=reflection(normal0),reflection(normal2)
+spin_word=u0@u2@u0@u2
+assert np.allclose(spin_word,-one) and np.allclose(spin_word@spin_word,one)
+print('1 Protocol/Map Berry path: specified [0,2,0,2] lift is -I; twice gives I. No node path/eigenline/connection is selected.')
+c12=math.sqrt(1-s12*s12)
+c13=math.sqrt(1-vub*vub)
+s23=vcb/c13
+c23=math.sqrt(1-s23*s23)
+A,B=s12*s23,c12*c23*vub
+for angle in (0,math.pi/2,math.pi):
+    q=abs(A-B*cmath.exp(1j*angle))**2
+    recovered=(A*A+B*B-q)/(2*A*B)
+    assert abs(recovered-math.cos(angle))<1e-12
+print('2 Toll/Rule3 fourth modulus: exact CKM inverse-cosine identity passes. Repo Vtd/Vts read supplied delta; no independent B-mixing path was found.')
+for phase in (0,math.pi/2,math.pi):
+    amplitude=cmath.exp(1j*phase-0.5)  # Same arbitrary test cost, not a physical price.
+    assert abs(abs(amplitude)**2-math.exp(-1))<1e-14
+flags=[(1-math.cos(x))/2 for x in (0,math.pi/2,math.pi)]
+assert np.allclose(flags,[0,0.5,1])
+print('3 Reversible-Encoding phase: fixed-cost rates are phase-blind; reference-comparison flags at 0,pi/2,pi are 0,1/2,1. Nonzero holonomy needs a physical boundary constraint.')
+for source,load in ((1,1),(1,2),(2,1)):
+    r=(load-source)/(load+source)
+    assert isinstance(r,float) and -1<r<1
+print('4 Rule3 reflection: existing positive-real law gives real r (sign phases only). Complex reactive/frequency response is missing.')
+print('5 Clock/program selection: periods and phase-circuit inventory above leave mode, rate, duration and node-event assignment free.')
+# A non-real hexagon flux with equal class weights still admits common circulant frames.
+# Verify directly instead of assigning its argument to the CKM phase.
+def triangle_matrix(u):
+    h=np.zeros((3,3),dtype=complex)
+    for i,j in ((0,1),(1,2),(2,0)):
+        h[i,j]=-u.conjugate()**2/2
+        h[j,i]=h[i,j].conjugate()
+    return h
+h1,h2=triangle_matrix(cmath.exp(1j*math.pi/7)),triangle_matrix(cmath.exp(1j*math.pi/5))
+assert np.allclose(h1@h2,h2@h1)
+print('Uniform-weight sector matrices commute even with non-real flux; flux is not by itself an observable mixing-phase derivation.')

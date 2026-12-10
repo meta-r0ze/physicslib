@@ -418,7 +418,9 @@ shows closed injective updates cannot finitely prepare a stationary state.
   whether it also carries generation mixing is open (`WallSeesaw` docstring).
 - `WallHopPhase`: on one chirality the Wilson term drops out (`sandwich_beta`) and an in-wall hop
   is a quarter turn times a Hermitian matrix (`chiral_hop`); two such legs give a real reduced
-  coupling (`quarter_turns_cancel`), so in-wall kinetic hops give no CP flux.
+  coupling for real leg eigenvalues (`quarter_turns_cancel`). This scalar cancellation
+  supplies no node operator or background holonomy. Flavor `NodeHopPhase` separates the
+  internal reference axis from spacetime time and tests the distinct hop/update candidates.
 - `GenerationSector`: moves on the generation labels (glue classes on the two walls). `E₈`
   translations conserve the label and keep a generation state only for `a ∈ {0, label}`
   (`glue_keeps_iff`); translation by the label swaps the walls' classes (`label_glue_swaps`), keeping the label and
