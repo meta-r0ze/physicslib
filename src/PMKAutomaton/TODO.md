@@ -25,7 +25,9 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    place the charged-current changes and their transport. `adjacency_annotations` proves that
    ownership changes even the temporal adjacency test. The tool checks both stream families and
    every retained one-stream booking; the class-one/class-two event slots and phases are undefined.
-   A service schedule alone supplies no carrier operation or phase.
+   A service schedule alone supplies no carrier operation or phase. The motion test is Flavor
+   `NodeHopPhase`: the internal spinor reference-axis component is not a spacetime clock step.
+   Supply the node-event operator and its carrier/spacetime/clock intertwiner first.
 2. **Map: colour evolution.** The two readings `ColourMap` uses now have support: (b) colour is
    read only through a partner (`ColourMap.lone_colour_no_readout`: gauge invariance leaves no
    readout of a lone colour vector; `pair_readout_invariant`), and (a) an uncorrected colour

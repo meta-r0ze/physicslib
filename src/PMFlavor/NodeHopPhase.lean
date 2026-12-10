@@ -1,0 +1,97 @@
+import PMAction.WallHopPhase
+import PMAction.ConfinedCarrier
+import PMKAutomaton.AlignedSpinLift
+import PMElementaryParticles.ChannelPlacement
+import PMConstants.ExchangeAxis
+
+/-!
+# Testing a temporal phase for a node hop
+
+`ExchangeAxis.spinor_touch` is a statement about epsilon coordinate zero of
+an internal/reference carrier. It is not the spacetime coordinate zero in
+`AlignedSpinLift.clifford`. In the existing internal embedding all four
+spacetime chart coordinates vanish (`internal_spacetime_zero`). This does
+not assert zero `ClockRing.clockReading` on arbitrary lattice vectors:
+`ClockAxis.clock_is_coordinate_zero` is restricted to the aligned root walk.
+A map from a generation-changing carrier to a spacetime motion is still needed.
+
+There are three different operators to keep separate. The spatial Wilson
+hop is `WallHopPhase.hop`; its chiral quarter turn is already proved there.
+The extra-direction wall hop is `DomainWallSpectrum.hop beta gamma`, not a
+time shift. It is nilpotent and has no nonzero eigenvalue; its same-chirality
+sandwich is zero. The spacetime clock-axis Clifford matrix is beta (up to
+chart scale), and its same-chirality sandwich is also zero. Neither zero
+matrix has a carrier phase to read.
+
+A complete time update is unitary, for example `ConfinedCarrier.axisStep`
+on beta. Its beta eigenvectors have eigenvalues a+b and a-b; for the walk
+these are cos(tau) ± i sin(tau). The duration tau is supplied. Projecting
+that update to one chirality leaves a real cosine, not a unit-modulus phase
+except at special times. A non-unitary directed hopping coefficient is not
+the unitary evolution, nor is a Clifford vector itself that evolution.
+
+`WallRestPhase` instead gives all 86 stream eigenmodes, including zero; no
+mode-to-node-event map is supplied. The internal spinor label does not select
+a spacetime spin eigenvector or a Berry path (`WalkSpinTransport`). These
+operator tests therefore identify no parameter-free node-leg phase.
+-/
+noncomputable section
+namespace PMFlavor.NodeHopPhase
+open Matrix PMAction PMAction.ConcreteFermion
+open PMKAutomaton.ClockSymmetry PMKAutomaton.AlignedSectors
+open PMElementaryParticles.ChannelPlacement
+
+/-- The internal embedding has no spacetime Clifford component. -/
+theorem internal_spacetime_zero (w : Fin 4 → ℤ) (i : Fin 4) :
+    chart (sector1Embed w) ⟨i.val,by omega⟩ = 0 := by
+  rw [sector1Embed, alignedSectorBasis_eq]
+  fin_cases i <;>
+    simp [chart, liftSector1,
+      PMSubstrate.Channels.sectorBasis, chartMatrix, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ]
+
+/-- A clock-axis Clifford vector is beta, not an in-wall alpha hop. -/
+theorem clock_clifford_chiral :
+    (1+gamma) * PMKAutomaton.AlignedSpinLift.clifford
+      (PMKAutomaton.ClockSymmetry.axis 0) * (1+gamma) = 0 := by
+  rw [PMKAutomaton.AlignedSpinLift.clifford_axis]
+  change (1+gamma) * ((4 : ℂ) • beta) * (1+gamma) = 0
+  rw [Matrix.mul_smul, Matrix.smul_mul, WallHopPhase.sandwich_beta, smul_zero]
+
+/-- The extra-direction directed hop leaves a fixed chirality. -/
+theorem wall_hop_chiral :
+    (1+gamma) * DomainWallSpectrum.hop beta gamma * (1+gamma) = 0 := by
+  simp only [DomainWallSpectrum.hop, DomainWallSpectrum.plus,
+    mul_neg, neg_mul, Matrix.mul_smul, Matrix.smul_mul]
+  rw [← Matrix.mul_assoc, WallHopPhase.sandwich_beta]
+  simp
+
+/-- Nilpotence forbids a nonzero hop eigenvalue. This is not a unitary spectrum. -/
+theorem wall_hop_eigenvalue (v : Fin 4 → ℂ) (hv : v ≠ 0) (z : ℂ)
+    (he : DomainWallSpectrum.hop beta gamma *ᵥ v = z • v) : z = 0 := by
+  have hh := WallRest.hop_pair_admissible.1
+  have h := congrArg (fun A : Spin => A *ᵥ v) hh
+  rw [← Matrix.mulVec_mulVec, he, Matrix.mulVec_smul, he, smul_smul] at h
+  simp only [Matrix.zero_mulVec] at h
+  have hz : z*z = 0 := (smul_eq_zero.mp h).resolve_right hv
+  exact (mul_self_eq_zero.mp hz)
+
+/-- The complete beta step has both eigenvalues, with no selected duration. -/
+theorem beta_step_eigenvector (v : Fin 4 → ℂ) (e a b : ℂ)
+    (he : beta *ᵥ v = e • v) :
+    ConfinedCarrier.axisStep beta a b *ᵥ v = (a + b*e) • v := by
+  simp [ConfinedCarrier.axisStep, beta_square, Matrix.add_mulVec, he,
+    Matrix.smul_mulVec, smul_smul, add_smul]
+
+/-- Projecting the full step is a real cosine for the walk, not a new phase. -/
+theorem beta_step_chiral (a b : ℂ) :
+    (1+gamma) * ConfinedCarrier.axisStep beta a b * (1+gamma) =
+      a • ((1+gamma)*(1+gamma)) := by
+  simp only [ConfinedCarrier.axisStep, beta_square, sub_self, add_zero]
+  let P : Spin := 1+gamma
+  change P * (a • 1 + b • beta) * P = a • (P*P)
+  rw [mul_add P (a • 1) (b • beta), add_mul (P*(a • 1)) (P*(b • beta)) P]
+  simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one]
+  rw [show P*beta*P = 0 from WallHopPhase.sandwich_beta, smul_zero, add_zero]
+
+end PMFlavor.NodeHopPhase

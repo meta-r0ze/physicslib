@@ -71,22 +71,12 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
     γ = 90° (excluded); the α = 90° split is not a counting statement (`forward_corner`).
   * Not from carrier translations or the schedule alone: `tools/cycle_carrier_phase.py` (translations,
     no rotation path), `PMKAutomaton.MaximinRefresh` (service times, no transport).
-  * Left, from motion: the node-crossing spinor hop, which has a time-axis component `±1`
-    (`PMConstants.ExchangeAxis.spinor_touch`) and so is not an in-wall `αⱼ` hop. Its phase is the
-    walk's own time step, carried on each of the six legs (`LinkFlux.flux_cyclic`: flux `= ū⁶`).
-    Derive that step's phase from the walk (KA), then the PMNS sum-rule phase from the same object
-    (`ReferenceFlavour.conjugate_cost_tie`).
-  * Quick tests (2026-12-10), all negative: the base `V_us V_cb` (reference wall) orthogonal to the
-    jump `V_ub` (other wall) gives γ = 90° (excluded), the same as counting; opposite-chirality legs
-    in `kronC` give a real product with or without the conjugate (`±1`), so no bug there; an aperture
-    `χ + iσ` gives the supplied δ but |V_cb| `+4.7%`; a reactive boundary `2Z + iπ` gives `0.66°`.
-    The walls from existing definitions (`GenerationCurrent`: on the reference wall a change goes
-    `g → g − 1`; its reverse, made by the conjugate event, runs the other wall's way): `V_ub` (entry
-    `2 ← 0`) is the event's forward jump; `V_td` (entry `0 ← 2`) is the event's forward two-step
-    `κ₀κ₂` (reference wall) plus the conjugate's reverse jump `−κ̄₁` (other wall's orientation). So
-    the opposite-wall pair is inside `V_td`, and "opposite walls do not interfere" gives γ = 90°
-    again, excluded. The data need those two terms to interfere with phase `Φ ≈ 67°`: the phase is a
-    real relative phase between the forward two-step and the conjugate's reverse jump.
+  * Node-motion test (`NodeHopPhase`): `ExchangeAxis.spinor_touch` concerns the internal/reference
+    axis, not the spacetime clock component. The existing internal embedding has zero spacetime
+    chart components. A clock-axis beta coefficient and the extra-wall directed hop have zero
+    same-chirality sandwiches; the latter is nilpotent, not a unitary phase. The complete beta
+    step has phases set by its supplied duration. Left: construct the node-event operator and
+    its carrier/spacetime/clock intertwiner before assigning any leg phase.
   * Fallback inside Flavor: a fourth modulus from a path (`|V_td|`, `n = 2` via B mixing) fixes Φ by
     unitarity.
 - **Admission and completion** (KA: sector admission, receiver contract). Admit the current between
