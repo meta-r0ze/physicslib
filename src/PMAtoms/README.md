@@ -76,6 +76,9 @@ PM specifies channels/persistence, not a per-channel time scale.
 | `HundRule` | Hund's first rule from the persistence filter (same-spin pairs maximized); ground multiplicities `Z = 1–54` match except the Aufbau exceptions Cr, Nb, Mo, Pd | the fill order |
 | `Shells` | `orbitalCapacity l = 2(2l+1)`, `shellCapacity n = 2n²`, first shells `2,8,18,32` |
 | `Hydrogen` | Rydberg energy and Bohr radius from the certified `α`; `E_n = E_1/n²`; ground state lowest |
+| `NucleusInterface` | the nucleus as a composite of `A` nucleon records (subsystems N1 link packing, N2 isospin record, N3 charge boundary) |
+| `AtomInterface` | the atom as a composite of the nucleus record and `Z` electrons (A1 shell capacity, A2 configuration record, A3 neutral boundary) |
+| `HydrogenInterface` | hydrogen, the `Z = 1` atom; its binding fits in one line |
 | `PersistenceRate` | dynamical persistence: `Persists` = total hazard zero, else `Rates.meanLife λ h = 1/λ`; least-hazard selection (`exists_least_totalRate`, `selectedSystem_min`) | the E8 channel rates |
 | `ProtocolCandidates` | finite set cohorts (`candidateCohorts`); weak-partner filter (`candidateCohortsWeak`) | set version, for reference |
 | `ListCohorts` | multiplicity-preserving list cohorts: `e ν ν̄` is length 3; charge in thirds, odd fermion parity, weak partner; `muon_list_mem`, `electron_list_not`, `electron_neutrino_list_not` | nuclear candidate set with the same rule |
