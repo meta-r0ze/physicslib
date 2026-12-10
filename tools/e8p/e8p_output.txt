@@ -508,6 +508,27 @@ PMHadrons
     exp  = 139.570390000000 ± 0.000180000000  (pdg_2024)
     diff = 0.000021500000
     σ    = +0.11
+  lambda0_mev  —  PMHadrons.HadronForm.template PMHadrons.Composite.lambda0 * PMElementaryParticles.SharedUnits.me
+    value   = [1113.478780000000000000, 1113.478790000000000000] MeV
+    theorem = PMHadrons.HadronForm.lambda0_template_mev
+    note    = template only (hold plus covering), no rest term
+    exp  = 1115.683000000000 ± 0.006000000000  (pdg_2024)
+    diff = -2.204215000000
+    σ    = -367.37
+  mu_lambda_core  —  -(1 / 3) * (PMHadrons.CompositeMasses.proton / PMHadrons.MagneticShare.strangeShare)
+    value   = [-0.640850000000000000, -0.640840000000000000] μ_N
+    theorem = PMHadrons.MagneticShare.lambdaCore_bounds
+    note    = core only: each part read at the whole's share (MagneticShare); no kaon cloud
+    exp  = -0.613000000000 ± 0.004000000000  (pdg_2024)
+    diff = -0.027845000000
+    σ    = -6.97
+  mu_omega_core  —  -(PMHadrons.CompositeMasses.proton / PMHadrons.MagneticShare.strangeShare)
+    value   = [-1.922550000000000000, -1.922520000000000000] μ_N
+    theorem = PMHadrons.MagneticShare.omegaCore_bounds
+    note    = core only: each part read at the whole's share (MagneticShare); no kaon cloud
+    exp  = -2.020000000000 ± 0.050000000000  (pdg_2024)
+    diff = 0.097465000000
+    σ    = +1.94
 
 PMHadronsDecay
   tau_be_undressed  —  1 / (1 + PMElementaryParticlesDecay.TauLeptonic.muOverECorrected + PMHadronsDecay.TauHadronic.RtauUndressed)
@@ -570,6 +591,13 @@ PMHadronsDecay
     exp[2]  = 2.903000e-13 ± 5.000000e-16  (hflav_2024)
     diff[2] = 1.000000e-15
     σ[2]    = +2.00
+  g_a_nucleon  —  4 * PMHadronsDecay.PionCloud.x0 * PMHadronsDecay.PionCloud.sigmaZ * (1 + 8 / (3 * PMHadronsDecay.PionCloud.fpiMeV ^ 2) / PMHadronsDecay.PionCloud.x0 * PMHadronsDecay.PionCloud.bracket)
+    value   = [1.285600000000000000, 1.285800000000000000] dimensionless
+    theorem = PMHadronsDecay.PionCloud.gA_bounds
+    note    = pion-cloud integrals supplied from tools/carrier_pion_cloud.py; the Δ 293 MeV above N in the intermediate states is a measured input (PionCloud)
+    exp  = 1.275400000000 ± 0.001300000000  (pdg_2024)
+    diff = 0.010300000000
+    σ    = +7.92
   f_pi_mev  —  PMHadronsDecay.PionWidth.pionDecayConstantE8 * PMElementaryParticles.SharedUnits.me
     value   = [130.270000000000000000, 130.280000000000000000] MeV
     theorem = PMHadronsDecay.PionWidth.pionDecayConstantMeV_bounds
@@ -588,14 +616,14 @@ PMHadronsDecay
     value   = [0.450000000000000000, 1.000000000000000000] 1
     theorem = PMHadronsDecay.neutronSpectralFraction_bounds
     note    = finite 3x3x3 channel; only lowest mode open; crude bounds
-  neutron_lifetime_predicted_s  —  32 * (PMElementaryParticles.PhysicalUnits.electronTime * Real.pi ^ 3) / (91 * (Values.fermi 1 ^ 2 * (PMHadronsDecay.NeutronContinuum.neutronNorm * (PMHadronsDecay.NeutronContinuum.neutronPhaseSpace + Real.pi * Values.alpha * PMHadronsDecay.NeutronContinuum.neutronCoulombLinear))))
-    value   = [921.950000000000000000, 921.980000000000000000] s
+  neutron_lifetime_predicted_s  —  2 * (PMElementaryParticles.PhysicalUnits.electronTime * Real.pi ^ 3) / (Values.fermi 1 ^ 2 * (PMHadronsDecay.NeutronContinuum.neutronNorm * PMHadronsDecay.NeutronContinuum.axialFactor * (PMHadronsDecay.NeutronContinuum.neutronPhaseSpace + Real.pi * Values.alpha * PMHadronsDecay.NeutronContinuum.neutronCoulombLinear)))
+    value   = [879.820000000000000000, 880.080000000000000000] s
     theorem = PMHadronsDecay.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds
-    decay   = inclusive beta-channel lifetime approximation; n -> p e nubar [gamma]; continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 5/4
+    decay   = inclusive beta-channel lifetime approximation; n -> p e nubar [gamma]; continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2857 from the carrier and its pion cloud (PionCloud); outer radiative correction (about -1.5%) not included
     note    = continuum route: the emitted electron is not confined, so its modes are the continuum limit of the lattice; phase space as for the muon, Fermi factor to first order (full factor 922.9 s); remaining gap: g_A (5/4 vs 1.2754) and the low-energy radiative correction
     exp  = 878.400000000000 ± 0.500000000000  (pdg_2024)
-    diff = 43.565000000000
-    σ    = +87.13
+    diff = 1.550000000000
+    σ    = +3.10
   pion_lifetime_predicted_s  —  PMHadronsDecay.ChargedCurrentRate.pionBaseSeconds / (PMFlavor.Values.q2 * PMFlavor.Values.vud ^ 2 * (1 + PMHadronsDecay.ChargedCurrentRate.deltaPi))
     value   = [0.000000026159200000, 0.000000026160200000] s
     theorem = PMHadronsDecay.ChargedCurrentRate.pionMuLifetimeSeconds_bounds
@@ -940,6 +968,15 @@ PMHadrons
       exp 493.677000000000 ± 0.016000000000 (pdg_2024); diff -0.000754500000; σ -0.05
   ✓ pion_plus_mev: model [139.570411000000000000, 139.570412000000000000] MeV
       exp 139.570390000000 ± 0.000180000000 (pdg_2024); diff 0.000021500000; σ +0.11
+  ! lambda0_mev: model [1113.478780000000000000, 1113.478790000000000000] MeV
+      exp 1115.683000000000 ± 0.006000000000 (pdg_2024); diff -2.204215000000; σ -367.37
+      note: template only (hold plus covering), no rest term
+  ! mu_lambda_core: model [-0.640850000000000000, -0.640840000000000000] μ_N
+      exp -0.613000000000 ± 0.004000000000 (pdg_2024); diff -0.027845000000; σ -6.97
+      note: core only: each part read at the whole's share (MagneticShare); no kaon cloud
+  ~ mu_omega_core: model [-1.922550000000000000, -1.922520000000000000] μ_N
+      exp -2.020000000000 ± 0.050000000000 (pdg_2024); diff 0.097465000000; σ +1.94
+      note: core only: each part read at the whole's share (MagneticShare); no kaon cloud
 
 PMHadronsDecay
   ✓ tau_be_undressed: model [0.177100000000000000, 0.179600000000000000] dimensionless
@@ -982,15 +1019,18 @@ PMHadronsDecay
       decay: total lifetime; tau -> all; B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading
       note: dressed first-row CKM reading; same E8 muon lifetime and universality ratio as the undressed row
       comparison: PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings
+  ! g_a_nucleon: model [1.285600000000000000, 1.285800000000000000] dimensionless
+      exp 1.275400000000 ± 0.001300000000 (pdg_2024); diff 0.010300000000; σ +7.92
+      note: pion-cloud integrals supplied from tools/carrier_pion_cloud.py; the Δ 293 MeV above N in the intermediate states is a measured input (PionCloud)
   ✓ f_pi_mev: model [130.270000000000000000, 130.280000000000000000] MeV
       exp 130.200000000000 ± 0.800000000000 (flag_2024); diff 0.075000000000; σ +0.09
       note: FLAG 2024 lattice agrees
   ! f_k_mev: model [154.560000000000000000, 154.570000000000000000] MeV
       exp 155.700000000000 ± 0.300000000000 (flag_2024); diff -1.135000000000; σ -3.79
       note: FLAG 2024 lattice ~3.8σ low; assigned fK formula
-  ! neutron_lifetime_predicted_s: model [921.950000000000000000, 921.980000000000000000] s
-      exp 878.400000000000 ± 0.500000000000 (pdg_2024); diff 43.565000000000; σ +87.13
-      decay: inclusive beta-channel lifetime approximation; n -> p e nubar [gamma]; continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 5/4
+  ! neutron_lifetime_predicted_s: model [879.820000000000000000, 880.080000000000000000] s
+      exp 878.400000000000 ± 0.500000000000 (pdg_2024); diff 1.550000000000; σ +3.10
+      decay: inclusive beta-channel lifetime approximation; n -> p e nubar [gamma]; continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2857 from the carrier and its pion cloud (PionCloud); outer radiative correction (about -1.5%) not included
       note: continuum route: the emitted electron is not confined, so its modes are the continuum limit of the lattice; phase space as for the muon, Fermi factor to first order (full factor 922.9 s); remaining gap: g_A (5/4 vs 1.2754) and the low-energy radiative correction
   ! pion_lifetime_predicted_s: model [0.000000026159200000, 0.000000026160200000] s
       exp 2.603620e-8 ± 5.001000e-12 (pdg_2024_pi_mu2_inclusive_partial); diff 1.234975e-10; σ +24.69
@@ -1058,8 +1098,8 @@ PMCosmology
       exp 5.360000000000 ± 0.050000000000 (planck2018); diff -0.193333333334; σ -3.87
       note: raw ratio before correction; not scored, compare omega_ratio
 
-80 comparisons over 71 values:
-  |σ| ≤ 1: 53   |σ| ≤ 2: 71   |σ| ≤ 3: 73
+84 comparisons over 75 values:
+  |σ| ≤ 1: 53   |σ| ≤ 2: 72   |σ| ≤ 3: 74
   12 context references not scored (·): uncorrected intermediates, the superseded Jarlskog proposal, CMB references for late-universe values.
   58 values have no experimental reference (proved intervals only).
 
@@ -1071,11 +1111,11 @@ PMCosmology
   PMFermionConstants: N = 12; χ² = 7.556; reduced χ² = 0.629
   PMElementaryParticlesDecay: N = 5; χ² = 9.187; reduced χ² = 1.837
   PMFlavor: N = 20; χ² = 54.278; reduced χ² = 2.713
-  PMHadrons: N = 7; χ² = 1.126; reduced χ² = 0.160
-  PMHadronsDecay: N = 14; χ² = 8301.774; reduced χ² = 592.983
+  PMHadrons: N = 10; χ² = 135013.490; reduced χ² = 13501.349
+  PMHadronsDecay: N = 15; χ² = 782.522; reduced χ² = 52.168
   PMAtoms: N = 2; χ² = 3.353; reduced χ² = 1.676
   PMCosmology: N = 6; χ² = 1.973; reduced χ² = 0.328
-  All selected: N = 80; χ² = 8441.389; reduced χ² = 105.517
+  All selected: N = 84; χ² = 135934.500; reduced χ² = 1618.267
 
 ==================== Summary (e8p --summary) ====================
 
@@ -1092,9 +1132,9 @@ frozen `H₀`/`S₈` inputs); each such row names it in the `measured inputs` co
 
 ## Scoreboard
 
-- 129 values with proved enclosures; 71 have a measured reference.
-- 80 scored comparisons: |σ| ≤ 1: **53**, |σ| ≤ 2: **71**, |σ| ≤ 3: **73**.
-- Of these, 77 use no measured input beyond the units: |σ| ≤ 1: **50**, ≤ 2: **68**, ≤ 3: **70**. The rest name their measured anchor in the `measured inputs` column.
+- 133 values with proved enclosures; 75 have a measured reference.
+- 84 scored comparisons: |σ| ≤ 1: **53**, |σ| ≤ 2: **72**, |σ| ≤ 3: **74**.
+- Of these, 81 use no measured input beyond the units: |σ| ≤ 1: **50**, ≤ 2: **69**, ≤ 3: **71**. The rest name their measured anchor in the `measured inputs` column.
 - 12 references shown for context and not scored (see below).
 - Nuclear masses (`--masses`): 31 nuclei, |z| ≤ 1: 11, ≤ 2: 23, ≤ 3: 29 in units of the ledger's stable-line scatter (5.0 m_e).
 - Nuclear shell closures (`--shells`): [2, 8, 20, 28, 50, 82, 126]; measured magic numbers [2, 8, 20, 28, 50, 82, 126].
@@ -1171,8 +1211,11 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `tau_lifetime_s_undressed` | 2.9110e-13 | 2.9030e-13 ± 5.0e-16 | s | 2 | +1.60 | — | hflav_2024 | `PMHadronsDecay.TauHadronic.tauLifetime_bounds` |
 | `tau_lifetime_s_dressed` | 2.9130e-13 | 2.9030e-13 ± 5.0e-16 | s | 2 | +2.00 | — | pdg_2024 | `PMHadronsDecay.TauHadronic.tauLifetime_bounds` |
 | `tau_lifetime_s_dressed` | 2.9130e-13 | 2.9030e-13 ± 5.0e-16 | s | 2 | +2.00 | — | hflav_2024 | `PMHadronsDecay.TauHadronic.tauLifetime_bounds` |
+| `neutron_lifetime_predicted_s` | 879.95 | 878.40 ± 0.50 | s | 2 | +3.10 | — | pdg_2024 | `PMHadronsDecay.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds` |
 | `f_k_mev` | 154.56 | 155.70 ± 0.30 | MeV | 2 | -3.79 | — | flag_2024 | `PMHadronsDecay.KaonWidth.kaonDecayConstantMeV_bounds` |
+| `g_a_nucleon` | 1.2857 | 1.2754 ± 0.0013 | dimensionless | 2 | +7.92 | — | pdg_2024 | `PMHadronsDecay.PionCloud.gA_bounds` |
 | `pion_lifetime_predicted_s` | 2.6159e-8 | 2.6036e-8 ± 5.0e-12 | s | 2 | +24.69 | — | pdg_2024_pi_mu2_inclusive_partial | `PMHadronsDecay.ChargedCurrentRate.pionMuLifetimeSeconds_bounds` |
+| `lambda0_mev` | 1113.4 | 1115.6 ± 0.0060 | MeV | 2 | -367.37 | — | pdg_2024 | `PMHadrons.HadronForm.lambda0_template_mev` |
 | `jarlskog_geo` | 3.084e-5 | 3.120e-5 ± 1.2e-6 | dimensionless | 1 | -0.30 | — | navas_review_2024 | `PMFlavor.Values.jarlskogGeo_bounds` |
 | `clustering_late` | 0.7678 | 0.7590 ± 0.024 | dimensionless | 1 | +0.36 | s8_anchor | kids_1000_2021 | `PMCosmology.SubstrateLoad.revised_numerical_outputs` |
 | `sin2_theta13` | 0.02189 | 0.02215 ± 5.8e-4 | dimensionless | 1 | -0.45 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
@@ -1184,8 +1227,9 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `jarlskog` | 3.025e-5 | 3.120e-5 ± 1.2e-6 | dimensionless | 1 | -0.80 | — | navas_review_2024 | `PMFlavor.Values.jarlskog_bounds` |
 | `ckm_s13` | 0.003607 | 0.003820 ± 2.0e-4 | dimensionless | 1 | -1.07 | — | pdg_2024 | `PMFlavor.Values.ckmS13_bounds` |
 | `sin2_theta23` | 0.5748 | 0.5610 ± 0.012 | dimensionless | 1 | +1.15 | — | esteban_nufit-60_2024_no_ic19 | `PMFlavor.Values.pmnsSin2_bounds` |
+| `mu_omega_core` | -1.922 | -2.020 ± 0.050 | μ_N | 1 | +1.94 | — | pdg_2024 | `PMHadrons.MagneticShare.omegaCore_bounds` |
+| `mu_lambda_core` | -0.6408 | -0.6130 ± 0.0040 | μ_N | 1 | -6.97 | — | pdg_2024 | `PMHadrons.MagneticShare.lambdaCore_bounds` |
 | `kaon_pion_width_ratio` | 1.309 | 1.336 ± 0.0031 | dimensionless | 1 | -8.43 | — | pdg_2024_inclusive_muonic_partial_ratio | `PMHadronsDecay.ChargedCurrentRate.kaonPionRatioRadiative_bounds` |
-| `neutron_lifetime_predicted_s` | 921.9 | 878.4 ± 0.50 | s | 1 | +87.13 | — | pdg_2024 | `PMHadronsDecay.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds` |
 | `wolf_rho` | 0.141 | 0.159 ± 0.0095 | dimensionless | 0 | -1.89 | — | navas_review_2024 | `PMFlavor.Values.wolfRho_bounds` |
 | `sin2_theta23` | 0.574 | 0.470 ± 0.017 | dimensionless | 0 | +6.16 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
 
@@ -1193,12 +1237,15 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 
 | quantity | E8 (proved, midpoint) | measured | unit | digits | σ | measured inputs | reference | Lean theorem |
 |---|---:|---:|---|---:|---:|---|---|---|
-| `neutron_lifetime_predicted_s` | 921.9 | 878.4 ± 0.50 | s | 1 | +87.13 | — | pdg_2024 | `PMHadronsDecay.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds` |
+| `lambda0_mev` | 1113.4 | 1115.6 ± 0.0060 | MeV | 2 | -367.37 | — | pdg_2024 | `PMHadrons.HadronForm.lambda0_template_mev` |
 | `pion_lifetime_predicted_s` | 2.6159e-8 | 2.6036e-8 ± 5.0e-12 | s | 2 | +24.69 | — | pdg_2024_pi_mu2_inclusive_partial | `PMHadronsDecay.ChargedCurrentRate.pionMuLifetimeSeconds_bounds` |
 | `kaon_pion_width_ratio` | 1.309 | 1.336 ± 0.0031 | dimensionless | 1 | -8.43 | — | pdg_2024_inclusive_muonic_partial_ratio | `PMHadronsDecay.ChargedCurrentRate.kaonPionRatioRadiative_bounds` |
+| `g_a_nucleon` | 1.2857 | 1.2754 ± 0.0013 | dimensionless | 2 | +7.92 | — | pdg_2024 | `PMHadronsDecay.PionCloud.gA_bounds` |
+| `mu_lambda_core` | -0.6408 | -0.6130 ± 0.0040 | μ_N | 1 | -6.97 | — | pdg_2024 | `PMHadrons.MagneticShare.lambdaCore_bounds` |
 | `sin2_theta23` | 0.574 | 0.470 ± 0.017 | dimensionless | 0 | +6.16 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
 | `alpha_inv` | 137.03599921 | 137.03599904 ± 2.7e-8 | dimensionless | 8 | +6.16 | — | parker_measurement_2018 | `PMSubstrate.geometricIndex_bounds` |
 | `f_k_mev` | 154.56 | 155.70 ± 0.30 | MeV | 2 | -3.79 | — | flag_2024 | `PMHadronsDecay.KaonWidth.kaonDecayConstantMeV_bounds` |
+| `neutron_lifetime_predicted_s` | 879.95 | 878.40 ± 0.50 | s | 2 | +3.10 | — | pdg_2024 | `PMHadronsDecay.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds` |
 | `alpha_inv` | 137.035999212 | 137.035999166 ± 1.5e-8 | dimensionless | 9 | +3.09 | — | fan_measurement_2023 | `PMSubstrate.geometricIndex_bounds` |
 | `vud` | 0.974494 | 0.973670 ± 3.2e-4 | dimensionless | 3 | +2.57 | — | pdg_2024 | `PMFlavor.Values.vud_bounds` |
 | `muon_ratio` | 206.7682722 | 206.7682827 ± 4.6e-6 | dimensionless | 7 | -2.28 | — | mohr_codata_2025 | `PMFermionConstants.Values.muon_value` |
@@ -1218,7 +1265,7 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 | `tau_lifetime_s_undressed` | total lifetime; tau -> all | B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading | PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings |
 | `tau_lifetime_s_dressed` | total lifetime; tau -> all | B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading | PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings |
 | `muon_lifetime_s` | total lifetime; mu -> e nu nubar | contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, tau loop, X3 = -18.3(1.6), muon loop at third order), orders 4-6 bounded, hadronic allowance, W propagator (E8 M_W); E8 G_F and the canonical muon row; hadronic terms are a model allowance, not an E8 input | lifetime average used in arXiv:2607.02657 eq. (20), 2.1969811(22) us; MuLan 2.1969803(22) us and PDG 2024 displayed separately |
-| `neutron_lifetime_predicted_s` | inclusive beta-channel lifetime approximation; n -> p e nubar [gamma] | continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 5/4 |  |
+| `neutron_lifetime_predicted_s` | inclusive beta-channel lifetime approximation; n -> p e nubar [gamma] | continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 1.2857 from the carrier and its pion cloud (PionCloud); outer radiative correction (about -1.5%) not included |  |
 | `pion_lifetime_predicted_s` | inverse muonic partial width; pi+ -> mu+ nu [gamma] comparison | two-body tree times the full radiative correction (supplied delta_pi = 0.0176); E8 G_F; dressed CKM q^2\|V_ud\|^2 (q^2 = 515/516); each factor counted once | partial reference = 26.033 ns / 0.9998770; uncertainty from 0.005 ns and BR error 0.0000004 in quadrature, rounded up; input correlations unavailable |
 | `kaon_muonic_partial_lifetime_s` | inverse muonic partial width; K+ -> mu+ nu [gamma] | two-body tree times the full radiative correction (supplied delta_K = 0.0107); E8 G_F; dressed CKM q^2\|V_us\|^2 (q^2 = 515/516); each factor counted once | partial reference = 12.380 ns / 0.6356; uncertainty from 0.020 ns and BR error 0.0011 in quadrature, rounded up; shares comparison inputs with the scored kaon/pion width ratio |
 | `kaon_pion_width_ratio` | ratio of muonic partial widths; K_mu2 / pi_mu2 [gamma] comparison | two-body tree ratio times (1 + delta_K)/(1 + delta_pi) (supplied); E8 V_us/V_ud; G_F and the dressing cancel; f_K/f_pi = 70/59 | ratio uses both muonic branching fractions; uncertainty propagated from frozen lifetimes/branches in quadrature, rounded up; input correlations unavailable |
