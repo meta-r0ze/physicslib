@@ -49,7 +49,12 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   (`ReferenceFlavour.reference_omitted_pair_balance`, FC `MassHop.ladder_order`). Tests so far:
   the frames alone do not give the CKM (|Vub/Vcb| = sqrt(mu/mc) = 0.045 against 0.093); the same
   wire in both sectors gives |V| near the identity (`tools/wire_tier_check.py`); GST matches
-  `CKM.s12` at a relative phase 85.1 degrees.
+  `CKM.s12` at a relative phase 85.1 degrees. Lead for the PMNS sign (2026-12-10): the lepton
+  balance is the fixed point of the reference-omitted exchange (`ReferenceFlavour`), and that
+  exchange reverses the incidence orientation (`LinkFlux.reference_omitted_exchange_reverses_orientation`).
+  If the lepton readout frame is the exchanged one relative to the quark frame, `J_PMNS` has the
+  opposite sign to `J_CKM` under one wall naming: the negative-sine branch, as the data prefer.
+  Test once the row/column map is fixed.
 - **Top check.** t is not read by colour (FC `TopReading.top_unread`), so a t event has no owner and
   `n = 1`. Untestable now (|Vtb| from single top is 1.0(0.04)); |Vtd|, |Vts| come from B mixing
   (`n = 2`).
