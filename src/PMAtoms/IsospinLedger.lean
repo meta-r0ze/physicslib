@@ -2,6 +2,7 @@ import PMAtoms.TwoLedger
 import PMAtoms.NuclearLedger
 import PMAtoms.ShellSystem
 import PMAtoms.Shells
+import PersistenceMechanics.PairStates
 
 /-! **Comparison module.** Not part of `certifiedMass`.
 
@@ -156,6 +157,15 @@ def likePersistingStates : ℕ := spinStates * (spinStates - 1) / 2
 
 theorem linkStates_eq : linkStates = 4 := by decide
 theorem likePersistingStates_eq : likePersistingStates = 1 := by decide
+
+/-- The like-link count is the antisymmetric pair-state count of two spin-`2` parts, and the link
+count the unlike count (`PersistenceMechanics.PairStates`). -/
+theorem likePersistingStates_eq_antisymmetric :
+    likePersistingStates = PersistenceMechanics.PairStates.antisymmetricStates spinStates ∧
+      linkStates = PersistenceMechanics.PairStates.unlikeStates spinStates := by
+  constructor
+  · rw [PersistenceMechanics.PairStates.antisymmetricStates_eq]; rfl
+  · rfl
 
 /-- Unlike-link weight: persisting states `4`, normalized so the `N = Z` mean is `w`. -/
 noncomputable def persistWeightUnlike : ℝ :=

@@ -98,6 +98,13 @@ application owes its binding and overhead from its own update. Hydrogen is the w
 binding overhead is the Rydberg phase of its two-body Coulomb dynamics (PMAtoms
 `HydrogenInterface`). The parts' pair density is the substrate's dynamics, not a rule here.
 
+## Pair states
+
+Two parts with `k` states each have `k²` pair states; for identical parts the exchange splits them
+into `(k+1).choose 2` symmetric and `k.choose 2` antisymmetric (`PairStates.symmetric_add_antisymmetric`;
+`two_states`: 3, 1, 4; `six_states`: 21, 15, 36). Instances: PMAtoms `IsospinLedger` (like nucleon
+links keep 1 of 4), `HundRule`.
+
 ## Substrate-free accounting and nesting
 
 | Module | Inputs | Result and limit |
