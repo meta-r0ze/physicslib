@@ -29,6 +29,28 @@ tests of other results.
   term, matching K0; K+'s proposed `+D pi` is the one left over. Decide it with the derived kaon
   residuals.
 
+## Strange baryons and the spin-spin term (2026-12-09)
+
+- **Line-part rule (in place, `HadronForm.lineCost`).** A line part costs `σ` cells read up to the
+  composite's orientation orbit: `σ` in an open composite, `σ/2` in a closed one (a closed composite
+  owns its sphere; its state is the same under orientation reversal, `StateIdentity`). Λ's template
+  is `1113.48` MeV against `1115.68` (−0.20%, no fitted term). Open: the reading "a part's cover is
+  read up to the composite's state identity" as a theorem rather than a docstring reading.
+- **Spin-spin term.** Σ, Ξ, Ω and the Δ need one spin-dependent term on top of the template. A
+  constituent-form check (`σ/2` cells as the strange-light step, nucleon = closed hold) gives the six
+  strange baryons within 1.3% when its strength is taken from N–Δ (`573.5 mₑ = 4.185` cells), and
+  within 3.5% when it is taken from Σ–Λ alone. The step `σ/2` sits at the optimum of a free scan
+  (rms 0.73% at 175.06 MeV, against 1.1% at 170 and 0.8% at 180).
+- **Its source is the three-carrier interaction.** On the confined carrier the spin-spin shape is
+  mode-fixed: (Δ−N)/E0 per unit colour coupling is `0.54 ± 0.02` on `n = 3…6` cubes (contact
+  overlap `Σ|ψ|⁴`). Reproducing N–Δ needs a colour coupling near `1.5` at the cube scale (the MIT bag
+  needed 2.2). The same missing piece is PMAction `ConfinedCarrier`'s `+8%` in `(5/3)⟨Σ_z⟩`
+  (`MinimalCube` fixes `n = 3`; `4` would fit but is not selected). One three-carrier interaction
+  should give both: the N–Δ step and `g_A` from `1.377` toward `1.275`. Compute it on the `3³` cube
+  (three carriers, low-mode space) before any Lean.
+- **Isospin family.** Test any rule for the rests on the Coleman–Glashow relation
+  `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data: `6.85` against `6.79` MeV) before deriving single rests.
+
 ## Common colour read scale μ*
 
 `ReadoutScale` reads the colour rows as MS-bar masses `m_q(μ*)` at one common scale. With the E8

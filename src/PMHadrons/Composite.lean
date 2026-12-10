@@ -18,7 +18,7 @@ colour-singlet state over that content is the composite's (Hadrons `NucleonInter
 
 The named composites are comparison labels: `proton` (`uud`), `neutron` (`udd`), `pionPlus`
 (`u dbar`), `pion0` (`u ubar`, one component of the neutral pion's content), `kaonPlus` (`u sbar`),
-`kaon0` (`d sbar`). Their labels and colour neutrality are checked by `decide`.
+`kaon0` (`d sbar`), and `lambda0` (`uds`), the first composite outside the proposed ledgers. Their labels and colour neutrality are checked by `decide`.
 -/
 
 noncomputable section
@@ -45,6 +45,7 @@ def d (c : Fin 3) : Object := quark light 1 c
 def ubar (c : Fin 3) : Object := quark light 0 c true
 def dbar (c : Fin 3) : Object := quark light 1 c true
 def sbar (c : Fin 3) : Object := quark strange 1 c true
+def s (c : Fin 3) : Object := quark strange 1 c
 
 /-- Total electric label. -/
 def electric (x : Composite) : ℚ := (x.map fun o => (labels o).electric).sum
@@ -74,6 +75,8 @@ def pionPlus : Composite := [u 0, dbar 0]
 def pion0 : Composite := [u 0, ubar 0]
 def kaonPlus : Composite := [u 0, sbar 0]
 def kaon0 : Composite := [d 0, sbar 0]
+/-- `uds`, the comparison label Λ: the first composite outside the six proposed ledgers. -/
+def lambda0 : Composite := [u 0, d 1, s 2]
 
 theorem proton_labels : proton.electric = 1 ∧ proton.baryon = 1 ∧ proton.lepton = 0 := by
   decide +kernel
@@ -88,7 +91,10 @@ theorem kaonPlus_labels : kaonPlus.electric = 1 ∧ kaonPlus.baryon = 0 ∧ kaon
 theorem kaon0_labels : kaon0.electric = 0 ∧ kaon0.baryon = 0 ∧ kaon0.lepton = 0 := by
   decide +kernel
 
+theorem lambda0_labels : lambda0.electric = 0 ∧ lambda0.baryon = 1 ∧ lambda0.lepton = 0 := by
+  decide +kernel
 theorem proton_neutral : ColourNeutral proton := by decide +kernel
+theorem lambda0_neutral : ColourNeutral lambda0 := by decide +kernel
 theorem neutron_neutral : ColourNeutral neutron := by decide +kernel
 theorem pionPlus_neutral : ColourNeutral pionPlus := by decide +kernel
 theorem pion0_neutral : ColourNeutral pion0 := by decide +kernel
