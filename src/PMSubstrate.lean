@@ -13,6 +13,7 @@ import PMSubstrate.Scheduling
 import PMSubstrate.Selection
 import PMSubstrate.SchedulingComplete
 import PMSubstrate.Impedance
+import PMSubstrate.PillarValues
 import PMSubstrate.OccupancyCost
 import PMSubstrate.E8Values
 import PMSubstrate.E8Margin

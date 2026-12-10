@@ -508,12 +508,6 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
   | pionPlusMeV =>
     have h := PMHadrons.Values.pionPlus_mev_value
     norm_num [bounds, value, PMHadrons.Values.pionPlus,
-      PMHadrons.MesonMasses.pionCoulomb,
-      PMHadrons.MesonMasses.pionTopological,
-      PMHadrons.MesonMasses.pionLeak,
-      PMHadrons.MesonMasses.pionSymmetry,
-      PMHadrons.MesonMasses.pionAnchor,
-      PMHadrons.MesonMasses.pionChargeLoad,
       PMHadrons.CompositeMasses.me, PMSubstrate.SIUnits.electronMassMeV] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | fPiMeV =>

@@ -96,8 +96,8 @@ theorem proton_counts (k j : ℕ) (hj : 0 < j) :
   · intro h
     rw [abs_lt, lt_div_iff₀ (by norm_num), div_lt_iff₀ (by norm_num), e] at h
     obtain ⟨h1, h2⟩ := h
-    rw [PMHadrons.CompositeMasses.tollTerm_val,
-      PMHadrons.CompositeMasses.marginTerm_val] at h1 h2
+    rw [PMSubstrate.tollTerm_val,
+      PMSubstrate.marginTerm_val] at h1 h2
     have hr0 : 0 < 1 / (343914 : ℝ) / j := by positivity
     have hr1 : 1 / (343914 : ℝ) / j ≤ 1 / 343914 := div_le_self (by norm_num) (by exact_mod_cast hj)
     have k1 : (4 : ℝ) < k := by nlinarith
@@ -145,8 +145,8 @@ theorem neutron_counts (k j : ℕ) (hj : 0 < j) :
   · intro h
     rw [abs_lt, lt_div_iff₀ (by norm_num), div_lt_iff₀ (by norm_num), e] at h
     obtain ⟨h1, h2⟩ := h
-    rw [PMHadrons.CompositeMasses.tollTerm_val,
-      PMHadrons.CompositeMasses.marginTerm_val] at h1 h2
+    rw [PMSubstrate.tollTerm_val,
+      PMSubstrate.marginTerm_val] at h1 h2
     have hr0 : 0 < 1 / (343914 : ℝ) / j := by positivity
     have hr1 : 1 / (343914 : ℝ) / j ≤ 1 / 343914 := div_le_self (by norm_num) (by exact_mod_cast hj)
     have k1 : (2 : ℝ) < k := by nlinarith

@@ -15,8 +15,6 @@ configuration holds. This module makes the "minimum room" reading precise, all E
 * `minOccupancy_le` / `not_persistent_of_card_lt` — the **minimum-room principle**: every
   persistent placement holds at least `n` cells, and a placement below `n` has nowhere to stand
   and is not persistent (it rearranges).
-* `occupancyMass`, `pionPlus_eq_occupancyMass`, `kaonPlus_eq_occupancyMass` — the meson ledgers
-  *are* the occupancy form `n · cellBudget + residual`.
 * `two_le_length_of_colourNeutral` / `occupancy_ge_two_of_colourNeutral` — a colour-neutral
   composite needs at least two carriers, so under one cell per carrier it needs at least
   `χ = 2` cells. This derives the pion's occupancy **lower bound**; the kaon's extra `σ` is the
@@ -65,50 +63,6 @@ be self-supporting, so it rearranges. -/
 theorem not_persistent_of_card_lt {P : Placement Cell → Prop} (h : ∃ p, P p)
     {p : Placement Cell} (hlt : occupancy p < minOccupancy P h) : ¬ P p :=
   fun hp => absurd (lt_of_lt_of_le hlt (minOccupancy_le h hp)) (Nat.lt_irrefl _)
-
-/-! ## The meson ledgers are the occupancy form -/
-
-/-- The E8 mass of a composite of occupancy `n`: `n` six-pillar cell budgets plus the residual. -/
-noncomputable abbrev occupancyMass (n : ℕ) (residual : ℝ) : ℝ :=
-  cost (cells n residual)
-
-theorem occupancyMass_eq_cost (n : ℕ) (residual : ℝ) :
-    occupancyMass n residual = cost (cells n residual) := rfl
-
-/-- The pion ledger is the occupancy form with `n = χ = 2`. -/
-theorem pionPlus_eq_occupancyMass :
-    PMHadrons.MesonMasses.pionPlus = occupancyMass 2 PMHadrons.MesonMasses.pionPlusResidual := by
-  rw [PMHadrons.MesonMasses.pionPlus_cells]
-  rw [occupancyMass_eq_cost, cost_cells, ← PMHadrons.MesonMasses.cellBudget]
-  unfold PMHadrons.MesonMasses.pionCells
-  rw [PMSubstrate.E8Values.chi_eq]
-
-/-- The kaon ledger is the occupancy form with `n = σ + χ = 7`. -/
-theorem kaonPlus_eq_occupancyMass :
-    PMHadrons.CompositeMasses.kaonPlus =
-      occupancyMass 7 PMHadrons.MesonMasses.kaonPlusResidual := by
-  rw [PMHadrons.MesonMasses.kaonPlus_cells]
-  rw [occupancyMass_eq_cost, cost_cells, ← PMHadrons.MesonMasses.cellBudget]
-  unfold PMHadrons.MesonMasses.kaonCells
-  rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
-  norm_num
-
-/-- The neutral pion ledger is the occupancy form with `n = χ = 2`. -/
-theorem pion0_eq_occupancyMass :
-    PMHadrons.CompositeMasses.pion0 = occupancyMass 2 PMHadrons.MesonMasses.pion0Residual := by
-  rw [PMHadrons.MesonMasses.pion0_cells]
-  rw [occupancyMass_eq_cost, cost_cells, ← PMHadrons.MesonMasses.cellBudget]
-  unfold PMHadrons.MesonMasses.pionCells
-  rw [PMSubstrate.E8Values.chi_eq]
-
-/-- The neutral kaon ledger is the occupancy form with `n = σ + χ = 7`. -/
-theorem kaon0_eq_occupancyMass :
-    PMHadrons.CompositeMasses.kaon0 = occupancyMass 7 PMHadrons.MesonMasses.kaon0Residual := by
-  rw [PMHadrons.MesonMasses.kaon0_cells]
-  rw [occupancyMass_eq_cost, cost_cells, ← PMHadrons.MesonMasses.cellBudget]
-  unfold PMHadrons.MesonMasses.kaonCells
-  rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
-  norm_num
 
 /-! ## Colour neutrality forces at least two carriers
 

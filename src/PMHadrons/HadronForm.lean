@@ -31,8 +31,11 @@ composite (`Composite`), so they are decided, not declared.
   `-1`). So exactly the baryons close, and exactly the baryons hold the cone and carry `-pi D`
   in the proposed ledgers; the mesons hold cells. One proposed term is left over: `K+`'s `+D pi`.
 
-* `template`: hold (closed: the `Δ²` cone; open: `χ + σℓ` cells) plus the covering term (closed:
-  `-πD`). Every proposed ledger is the template plus a rest: `proton_template`,
+* `template`: hold (closed: the `Δ²` cone plus `σℓ/2` cells; open: `χ + σℓ` cells) plus the
+  covering term (closed: `-πD`). One line-part rule covers both kinds: `lineCost` is `σℓ` cells read
+  up to the composite's orientation orbit (`orientationOrbit`: 2 closed, 1 open; `open_hold_eq`,
+  `closed_hold_eq`). `lambda0` (`uds`) is the first composite outside the proposed ledgers
+  (`lambda0_template_mev`). Every proposed ledger is the template plus a rest: `proton_template`,
   `neutron_template`, `pionPlus_template`, `pion0_template`, `kaonPlus_template`,
   `kaon0_template`. The six canonical rests are `HadronRest` rows (OVERVIEW, "General form");
   `neutron_minus_proton` is the first derived pair.
@@ -302,14 +305,12 @@ theorem pionPlus_template :
   rw [MesonMasses.pionPlus_cells]
   simp only [template, hold, covering, pionPlus_open, ↓reduceIte, pion_cells_from_parts.1,
     MesonMasses.pionCells, PMSubstrate.E8Values.chi_eq, Nat.cast_ofNat, add_zero]
-  rfl
 
 theorem pion0_template :
     CompositeMasses.pion0 = template pion0 + HadronRest.restPion0.value := by
   rw [MesonMasses.pion0_cells]
   simp only [template, hold, covering, pion0_open, ↓reduceIte, pion_cells_from_parts.2,
     MesonMasses.pionCells, PMSubstrate.E8Values.chi_eq, Nat.cast_ofNat, add_zero]
-  rfl
 
 theorem kaonPlus_template :
     CompositeMasses.kaonPlus = template kaonPlus + HadronRest.restKaonPlus.value := by
@@ -318,7 +319,6 @@ theorem kaonPlus_template :
     MesonMasses.kaonCells, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
     Nat.cast_ofNat, add_zero]
   norm_num
-  rfl
 
 theorem kaon0_template :
     CompositeMasses.kaon0 = template kaon0 + HadronRest.restKaon0.value := by
@@ -327,7 +327,6 @@ theorem kaon0_template :
     MesonMasses.kaonCells, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
     Nat.cast_ofNat, add_zero]
   norm_num
-  rfl
 
 /-! ## Why a closed composite holds an area and an open one lines
 

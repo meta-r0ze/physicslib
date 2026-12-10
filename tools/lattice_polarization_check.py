@@ -70,9 +70,12 @@ if __name__ == "__main__":
         K = 271853128 / 3
         P = 47979504985 / 36
         q = lo / 8
-        proved = (4 * K * a * a * np.pi ** 2 * (hi * hi - lo * lo) +
-                  16 * P * q * np.pi ** 2 * (1 / lo - 1 / hi))
+        # the a^2 part is the lattice error the q^2 coefficient carries; the |q|^3 part does not
+        # scale with a and is removed by the Richardson step, so compare the a^2 part alone
+        proved_a2 = 4 * K * a * a * np.pi ** 2 * (hi * hi - lo * lo)
+        proved_q3 = 16 * P * q * np.pi ** 2 * (1 / lo - 1 / hi)
+        proved = proved_a2
         print(f"a={a}: lattice {cl:.6f}  continuum (same points) {cc:.6f}  exact continuum {exact:.6f}"
               f"  difference {cl - cc:+.3e}  / (a^2 (hi^2 - lo^2)) = {(cl - cc) / (a * a * (hi * hi - lo * lo)):.3f}")
-        print(f"      proved q^2 coefficient bound {proved:.3e}"
-              f"  (proof/numeric = {proved / abs(cl - cc):.2e})")
+        print(f"      proved a^2 bound {proved_a2:.3e}  (proof/numeric = {proved_a2 / abs(cl - cc):.2e});"
+              f"  q^3 term per q^2 at q = lo/8: {proved_q3:.3e} (removed by Richardson)")

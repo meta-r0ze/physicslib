@@ -353,13 +353,8 @@ theorem shellTransitionEnergyAt_one (hi lo : NuclearOrbital) :
 /-! ## Margin: the reference cone (smooth background)
 
 The Margin pillar is the **reference cone**: `marginTerm = 1/(L_embed·(σ+1)·Δ²)`, a state space of
-`31·6·43·43 = 343914`. At the shell level it is the **smooth background** a shell correction is
+`31·6·43·43 = 343914` (`PMSubstrate.marginTerm_val`). At the shell level it is the **smooth background** a shell correction is
 measured against (Strutinsky). -/
-
-/-- The Margin pillar is the reference-cone weight `1/(L_embed(σ+1)Δ²) = 1/343914`. -/
-theorem marginTerm_eq : PMSubstrate.marginTerm PMSubstrate.baseline = 1 / 343914 := by
-  unfold PMSubstrate.marginTerm PMSubstrate.baseline
-  norm_num [PMSubstrate.Parameters.embeddingLoad, PMSubstrate.Parameters.intrinsicLoad]
 
 /-- The reference cone has `L_embed·(σ+1)·Δ² = 343914` states. -/
 theorem marginSpace_card : Fintype.card PMSubstrate.MarginSpace = 343914 := by

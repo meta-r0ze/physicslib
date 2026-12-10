@@ -1,6 +1,6 @@
 import PMElementaryParticles.SharedUnits
 import PMConstants.Values
-import PMSubstrate.Impedance
+import PMSubstrate.PillarValues
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
@@ -19,7 +19,7 @@ derived six-pillar cell budget (`geometricIndex`), `α = 1/α⁻¹`.
 
 The Toll and Margin entering these ledgers are the canonical pillar terms
 `PMSubstrate.tollTerm baseline` and `PMSubstrate.marginTerm baseline`; they are the exact values
-`167/14090240` and `1/343914` (`tollTerm_val`, `marginTerm_val`). The nucleons share the pillar base
+`167/14090240` and `1/343914` (`PMSubstrate.tollTerm_val`, `PMSubstrate.marginTerm_val`). The nucleons share the pillar base
 `Δ² − πD − 1/D`:
 
 | Formula | Value | Comparison |
@@ -47,18 +47,6 @@ open PMElementaryParticles
 open PMSubstrate
 open PMSubstrate.E8Values
 export PMElementaryParticles.SharedUnits (me hbarc pi_b a_b g_b)
-
-/-- The canonical Toll pillar at the E8 baseline. -/
-theorem tollTerm_val :
-    PMSubstrate.tollTerm PMSubstrate.baseline = 167 / 14090240 := by
-  norm_num [PMSubstrate.tollTerm, PMSubstrate.baseline,
-    PMSubstrate.Parameters.nodeCapacity, PMSubstrate.Parameters.resolution]
-
-/-- The canonical Margin pillar at the E8 baseline. -/
-theorem marginTerm_val :
-    PMSubstrate.marginTerm PMSubstrate.baseline = 1 / 343914 := by
-  norm_num [PMSubstrate.marginTerm, PMSubstrate.baseline,
-    PMSubstrate.Parameters.embeddingLoad, PMSubstrate.Parameters.intrinsicLoad]
 
 /-- The pillar base `Δ² − πD − 1/D` shared by the nucleons. -/
 def base : ℝ := (Delta : ℝ) ^ 2 - Real.pi * (D : ℝ) - 1 / (D : ℝ)
@@ -111,14 +99,14 @@ theorem kaonPlus_pos : 0 < kaonPlus := by
 theorem proton_value : 1836.152673444 < proton ∧ proton < 1836.152673445 := by
   have hp := pi_b; have ha := a_b
   unfold proton base
-  rw [tollTerm_val, marginTerm_val, PMSubstrate.E8Values.Delta_eq, PMSubstrate.E8Values.D_eq,
+  rw [PMSubstrate.tollTerm_val, PMSubstrate.marginTerm_val, PMSubstrate.E8Values.Delta_eq, PMSubstrate.E8Values.D_eq,
     PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
   constructor <;> nlinarith [hp.1, hp.2, ha.1, ha.2]
 
 theorem neutron_value : 1838.6836620 < neutron ∧ neutron < 1838.6836621 := by
   have hp := pi_b
   unfold neutron base
-  rw [tollTerm_val, marginTerm_val, PMSubstrate.E8Values.Delta_eq, PMSubstrate.E8Values.D_eq,
+  rw [PMSubstrate.tollTerm_val, PMSubstrate.marginTerm_val, PMSubstrate.E8Values.Delta_eq, PMSubstrate.E8Values.D_eq,
     PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
   constructor <;> nlinarith [hp.1, hp.2]
 

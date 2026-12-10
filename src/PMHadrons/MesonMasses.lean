@@ -47,19 +47,6 @@ namespace PMHadrons.MesonMasses
 open PMElementaryParticles.SharedUnits
 open PMSubstrate.E8Values PMSubstrate.OccupancyCost
 
-/-- Pion: the two unit charges' cell budget `2α⁻¹`. -/
-def pionCoulomb : ℝ := 2 * PMSubstrate.geometricIndex
-/-- Pion: topological/symmetry product (the positive display form). -/
-def pionTopological : ℝ := -HadronRest.pionTopologicalRest
-/-- Pion: chiral leak `1/(ν−χ)`. -/
-def pionLeak : ℝ := HadronRest.chiralLeak
-/-- Pion: internal symmetry weight. -/
-def pionSymmetry : ℝ := HadronRest.pionSymmetryShare
-/-- Pion: spacetime anchor. -/
-def pionAnchor : ℝ := HadronRest.pionAnchorShare
-/-- Pion: charge load `α(σ−χ)/χ`. -/
-def pionChargeLoad : ℝ := -HadronRest.chargeLoadCoeff * PMConstants.Values.alpha
-
 /-! ## Six-pillar cell budget -/
 
 /-- One substrate cell's six-pillar budget, `PMSubstrate.impedance` at the E8 parameters. -/
@@ -83,51 +70,38 @@ def pionCells : ℝ := (chi : ℝ)
 /-- Cell budgets carried by a kaon: `σ + χ`. -/
 def kaonCells : ℝ := (sigma : ℝ) + (chi : ℝ)
 
-/-- Charge load `α(σ−χ)/χ`, carried by both charged mesons. -/
-def chargeLoad : ℝ := -HadronRest.chargeLoadCoeff * PMConstants.Values.alpha
-
-/-- `π⁰` rest value (canonical). -/
-def pion0Residual : ℝ := HadronRest.restPion0.value
-/-- `π⁺` rest value (canonical). -/
-def pionPlusResidual : ℝ := HadronRest.restPionPlus.value
-/-- `K⁰` rest value (canonical). -/
-def kaon0Residual : ℝ := HadronRest.restKaon0.value
-/-- `K⁺` rest value (canonical). -/
-def kaonPlusResidual : ℝ := HadronRest.restKaonPlus.value
 
 /-- The pion footprint is a derived view of the canonical rest. -/
-def pion0Footprint : Footprint := cells chi pion0Residual
+def pion0Footprint : Footprint := cells chi HadronRest.restPion0.value
 
-def pionPlusFootprint : Footprint := cells chi pionPlusResidual
+def pionPlusFootprint : Footprint := cells chi HadronRest.restPionPlus.value
 
 /-- The kaon footprint is a derived view of the canonical rest. -/
-def kaon0Footprint : Footprint := cells (sigma + chi) kaon0Residual
+def kaon0Footprint : Footprint := cells (sigma + chi) HadronRest.restKaon0.value
 
-def kaonPlusFootprint : Footprint := cells (sigma + chi) kaonPlusResidual
+def kaonPlusFootprint : Footprint := cells (sigma + chi) HadronRest.restKaonPlus.value
 
 /-- Charged-pion mass in `m_e` units. -/
 abbrev pionPlus : ℝ := cost pionPlusFootprint
 
-theorem pionChargeLoad_eq : pionChargeLoad = chargeLoad := rfl
-
 theorem pion0_cells :
-    PMHadrons.CompositeMasses.pion0 = pionCells * cellBudget + pion0Residual := by
-  rw [← αinv_eq_cellBudget, pion0Residual, HadronRest.restPion0_value]
+    PMHadrons.CompositeMasses.pion0 = pionCells * cellBudget + HadronRest.restPion0.value := by
+  rw [← αinv_eq_cellBudget, HadronRest.restPion0_value]
   unfold PMHadrons.CompositeMasses.pion0 pionCells HadronRest.pionTopologicalRest HadronRest.chiralLeak
   simp only [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
     PMSubstrate.E8Values.nu_eq, Nat.cast_ofNat]
   ring
 
-theorem pionPlus_cells : pionPlus = pionCells * cellBudget + pionPlusResidual := by
-  rw [pionPlus, pionPlusFootprint, cost_cells, pionPlusResidual, HadronRest.restPionPlus_value]
+theorem pionPlus_cells : pionPlus = pionCells * cellBudget + HadronRest.restPionPlus.value := by
+  rw [pionPlus, pionPlusFootprint, cost_cells, HadronRest.restPionPlus_value]
   unfold pionCells cellBudget HadronRest.pionTopologicalRest HadronRest.chiralLeak
     HadronRest.pionSymmetryShare HadronRest.pionAnchorShare HadronRest.chargeLoadCoeff
   simp only [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
     PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.D_eq, Nat.cast_ofNat]
 
 theorem kaon0_cells :
-    PMHadrons.CompositeMasses.kaon0 = kaonCells * cellBudget + kaon0Residual := by
-  rw [← αinv_eq_cellBudget, kaon0Residual, HadronRest.restKaon0_value]
+    PMHadrons.CompositeMasses.kaon0 = kaonCells * cellBudget + HadronRest.restKaon0.value := by
+  rw [← αinv_eq_cellBudget, HadronRest.restKaon0_value]
   unfold PMHadrons.CompositeMasses.kaon0 kaonCells HadronRest.kaonSigmaShare
     HadronRest.kaonDSigmaShare HadronRest.kaonDoubleLeak
   simp only [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
@@ -135,8 +109,8 @@ theorem kaon0_cells :
   ring
 
 theorem kaonPlus_cells :
-    PMHadrons.CompositeMasses.kaonPlus = kaonCells * cellBudget + kaonPlusResidual := by
-  rw [← αinv_eq_cellBudget, kaonPlusResidual, HadronRest.restKaonPlus_value]
+    PMHadrons.CompositeMasses.kaonPlus = kaonCells * cellBudget + HadronRest.restKaonPlus.value := by
+  rw [← αinv_eq_cellBudget, HadronRest.restKaonPlus_value]
   unfold PMHadrons.CompositeMasses.kaonPlus kaonCells HadronRest.kaonSigmaShare
     HadronRest.kaonDPiShare HadronRest.kaonOctetShare HadronRest.chargeLoadCoeff
   simp only [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
@@ -163,7 +137,7 @@ theorem kaonPlus_eq_cost : PMHadrons.CompositeMasses.kaonPlus = cost kaonPlusFoo
 theorem pionPlus_ledger :
     pionPlus = 2 * PMSubstrate.geometricIndex - (chi : ℝ) * (sigma : ℝ) + 1 / ((nu : ℝ) - (chi : ℝ)) +
       (sigma : ℝ) + (D : ℝ) - PMConstants.Values.alpha * (((sigma : ℝ) - (chi : ℝ)) / (chi : ℝ)) := by
-  rw [pionPlus_cells, ← αinv_eq_cellBudget, pionPlusResidual, HadronRest.restPionPlus_value]
+  rw [pionPlus_cells, ← αinv_eq_cellBudget, HadronRest.restPionPlus_value]
   unfold pionCells HadronRest.pionTopologicalRest HadronRest.chiralLeak
     HadronRest.pionSymmetryShare HadronRest.pionAnchorShare HadronRest.chargeLoadCoeff
   rw [chi_eq, sigma_eq]
