@@ -29,7 +29,9 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    `NodeHopPhase`: the internal spinor reference-axis component is not a spacetime clock step.
    Supply the node-event operator and its carrier/spacetime/clock intertwiner first. Flavor's
    mixed-loop theorem leaves four node phases after vector cancellation; the uniform six-leg
-   phase ansatz is a different input. Neither is selected by the walk.
+   phase ansatz is a different input. Neither is selected by the walk. No prescribed native
+   spinor operation or static-marker orbit supplies period 21. A projected node cycle would need
+   its own successor and clock map; a full state advancing the 43-clock cannot return at tick 21.
 2. **Map: colour evolution.** The two readings `ColourMap` uses now have support: (b) colour is
    read only through a partner (`ColourMap.lone_colour_no_readout`: gauge invariance leaves no
    readout of a lone colour vector; `pair_readout_invariant`), and (a) an uncorrected colour

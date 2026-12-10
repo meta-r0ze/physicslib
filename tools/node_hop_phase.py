@@ -91,3 +91,52 @@ print(f'| lepton | undefined | not applicable | PMNS sum-rule delta {pmns_delta:
 for phi in (0,180):
     print(f'Conditional real flux: Phi={phi} deg, gamma pull={(phi-65.9)/3.4:+.3f}; not a node prediction.')
 print('No parameter-free node phase or comparison theorem is justified; CKM and PMNS unchanged.')
+
+# Exact permutation-orbit tests. These are NOT continuous phase evolutions.
+from collections import Counter
+from itertools import product
+from cycle_carrier_phase import glue, norm, matvec
+import re
+
+def cycle_lengths(states,advance):
+    unseen=set(states)
+    lengths=[]
+    while unseen:
+        start=min(unseen)
+        current=start
+        seen=set()
+        while current not in seen:
+            seen.add(current)
+            current=advance(current)
+        assert current==start and seen<=unseen
+        unseen-=seen
+        lengths.append(len(seen))
+    return sorted(lengths)
+
+raw=literal('src/PMKAutomaton/Machine/CarrierWeyl.lean','realMatrix')
+matrices=[[[int(x) for x in re.findall(r'-?\d+',row)] for row in block.split(';')]
+          for block in re.findall(r'!!\[([^\]]+)\]',raw)]
+print('\nPeriod-21 audit (minimal orbit lengths, not state counts):')
+for c in (1,2):
+    carriers=[v for v in product(range(-2,3),repeat=4) if norm(v)==4 and glue(v)==c+1]
+    for g,matrix in enumerate(matrices):
+        lookup=list(map(list,zip(*matrix)))  # CarrierWeyl.lookup_coordinates.
+        lengths=cycle_lengths(carriers,lambda v: matvec(lookup,v))
+        assert set(lengths)<={1,2,4}
+        print('spinor class',c,'native generator',g,dict(Counter(lengths)))
+ports=list(product(range(43),(False,True)))
+def step(markers,p):
+    x,d=p
+    d=d^(x in markers)
+    return ((x+(-1 if d else 1))%43,d)
+assert cycle_lengths(ports,lambda p: step({0},p))==[86]
+assert cycle_lengths(ports,lambda p: step(set(),p))==[43,43]
+for width in range(1,43):
+    lengths=cycle_lengths(ports,lambda p: step({0,width},p))
+    assert lengths==sorted([2*width,2*(43-width)]) and 21 not in lengths
+print('WallRestPhase: unmarked 43+43, one marker 86; every two-marker width 1..42 has even orbit lengths.')
+print('CarrierDirectionRegister: 5 labels; packet: 16 labels; 21 is their sum, with no supplied joint successor.')
+print('StrangeCarrier.lineFootprint counts 5 addresses, residual_eq counts 167; neither defines a spinor time step.')
+print('OddCarrierPhase.phase_sector has exp(-i gap(p)*t), with p,t supplied. Its quarter-time programs choose an angle, not a period 21.')
+coincidence=4*360/21
+print(f'Comparison ONLY: four steps on an ASSUMED 21-cycle would give {coincidence:.6f} deg, pull {(coincidence-65.9)/3.4:+.3f}. No such node-motion cycle was found.')

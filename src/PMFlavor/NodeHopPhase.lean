@@ -126,4 +126,42 @@ theorem four_node_legs (u : ℂ) : conj (u*u)^2 = conj u ^ 4 := by
   rw [map_mul]
   ring
 
+/-! ## The proposed period 21
+The direction register has five labels and the packet has sixteen. Their
+sum is a count, not a successor or temporal evolution. `StrangeCarrier`
+counts five occupied addresses and 167 residual addresses, not a 21-step
+spinor motion. The exact tool census checks all six native CarrierWeyl
+operations on both spinor classes (orbit lengths one, two or four), the
+unmarked 43-ring, the one-marker 86-cycle and every two-marker arc.
+None of those prescribed permutations has a minimal orbit of length 21.
+This is not a no-go for an unconstructed node operator or an arbitrary
+continuous-time evolution. In particular, supplying a pulse duration can
+produce many phases, but it supplies no period-selection principle.
+
+The conditional clock test below adds no new dynamics: if each tick advances
+the actual 43-state clock once, a full state cannot return at tick 21. A
+projected carrier return that ignores that clock would need its own proof.
+-/
+
+/-- A full state carrying an advancing 43-clock cannot return after 21 ticks. -/
+theorem clock_forbids_21 {X : Type*} (clock : X → ZMod 43) (step : X → X)
+    (advance : ∀ x, clock (step x) = clock x + 1) (x : X) :
+    (step^[21]) x ≠ x := by
+  have iter : ∀ n : ℕ, ∀ y, clock ((step^[n]) y) = clock y + n := by
+    intro n
+    induction n with
+    | zero => intro y; simp
+    | succ n ih =>
+      intro y
+      rw [Function.iterate_succ_apply', advance, ih]
+      push_cast
+      ring
+  intro h
+  have he := iter 21 x
+  rw [h] at he
+  have hz : (21 : ZMod 43) = 0 := by
+    have he' : clock x + 21 = clock x + 0 := by simpa using he.symm
+    exact add_left_cancel he'
+  exact (by decide : (21 : ZMod 43) ≠ 0) hz
+
 end PMFlavor.NodeHopPhase

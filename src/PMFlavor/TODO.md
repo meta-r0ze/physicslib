@@ -73,6 +73,11 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
     `conj(u)^6` is the different all-six-wall-side ansatz. Neither selects a phase in either
     sector. Left: derive the complex node legs and their CKM/PMNS readout, rather than assign
     a spectral mode or a spin half-angle to the carrier class.
+  * Period-21 test: the sum `nu + sigma` counts labels; no node-motion successor on them is
+    defined. The tool finds no 21-orbit in the prescribed native spinor operations or static
+    marker walks. `NodeHopPhase.clock_forbids_21` rules out a full 21-tick return when each tick
+    advances the 43-clock. Left: exhibit a node operator and a physical projected 21-cycle
+    before using that angle; neither the atmospheric asymmetry nor a count supplies it.
   * Fallback inside Flavor: a fourth modulus from a path (`|V_td|`, `n = 2` via B mixing) fixes Φ by
     unitarity.
 - **Admission and completion** (KA: sector admission, receiver contract). Admit the current between
