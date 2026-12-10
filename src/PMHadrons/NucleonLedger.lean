@@ -2,6 +2,7 @@ import PMHadrons.ClosedHold
 import PMHadrons.SingletReference
 import PMHadrons.NucleonInterface
 import PMSubstrate.PillarValues
+import PMFermionConstants.LightPair
 
 /-!
 # The nucleon ledger by the three nested systems
@@ -20,6 +21,14 @@ nucleon ledger as one term per system row and proves the sum is `CompositeMasses
 `ledger_proton`, `ledger_neutron`: the four parts sum to the certified ledgers.
 `neutron_minus_proton_systems`: n − p lives only in the boundary and binding rows; the hold, the
 reference and the covering cancel.
+
+The nucleon's covering is included in its `ud` pair and saved in the composite
+that owns the sphere. This is the binding Protocol's saving (PersistenceMechanics
+OVERVIEW, "The binding Protocol"). `pairEntry` includes `pairCovering` once.
+`wholeEntry` saves it once. `nucleon_split` proves this is `SplitPricing`.
+`nucleon_split_booking` gives both net entries and the merged booking.
+The dynamical parts `dPair` and `dWhole` are nonnegative inputs. They are not
+fixed here. These entries do not change the nucleon mass ledger.
 
 The whole's own record (`CompositeExecution.whole`) carries no mass term: it carries persistence
 (the proton's `HandoffUpdate.closed`; a whole that fails Margin decays).
@@ -100,6 +109,50 @@ theorem reference_eq_share (r : PMConstants.General.ReferenceCapacity.Grid) (f :
 /-- The covering is the light pair's covering `2πχ`, saved. -/
 theorem covering_eq_pair : covering = -PMFermionConstants.LightPair.pairCovering := by
   rw [covering, NucleonBase.base_residual_pair_covering]
+
+/-! ## The covering is booked in the pair and saved in the whole -/
+
+/-- The `ud` pair's entry includes the structural covering and has no saving. -/
+def pairEntry (dPair : ℝ) (hdPair : 0 ≤ dPair) : PersistenceMechanics.LedgerSigns.Entry where
+  provision := dPair + PMFermionConstants.LightPair.pairCovering
+  saving := 0
+  provision_nonneg := add_nonneg hdPair (by
+    rw [PMFermionConstants.LightPair.pairCovering_eq]
+    positivity)
+  saving_nonneg := le_rfl
+
+/-- The owning composite's entry saves the pair's structural covering. -/
+def wholeEntry (dWhole : ℝ) (hdWhole : 0 ≤ dWhole) : PersistenceMechanics.LedgerSigns.Entry where
+  provision := dWhole
+  saving := PMFermionConstants.LightPair.pairCovering
+  provision_nonneg := hdWhole
+  saving_nonneg := by
+    rw [PMFermionConstants.LightPair.pairCovering_eq]
+    positivity
+
+/-- The nucleon entries obey the existing split-pricing contract. -/
+theorem nucleon_split (dPair dWhole : ℝ) (hdPair : 0 ≤ dPair) (hdWhole : 0 ≤ dWhole) :
+    PMFermionConstants.CorrectionsII.SplitPricing dPair dWhole
+      PMFermionConstants.LightPair.pairCovering (pairEntry dPair hdPair) (wholeEntry dWhole hdWhole) :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+/-- The negative covering term in the nucleon ledger is the whole's saving. -/
+theorem covering_is_whole_saving (dWhole : ℝ) (hdWhole : 0 ≤ dWhole) :
+    covering = -(wholeEntry dWhole hdWhole).saving :=
+  covering_eq_pair
+
+/-- The pair carries the covering and the whole saves it. Their merged entry
+includes it once and saves it once. Only the two dynamical parts remain net. -/
+theorem nucleon_split_booking (dPair dWhole : ℝ) (hdPair : 0 ≤ dPair) (hdWhole : 0 ≤ dWhole) :
+    (pairEntry dPair hdPair).net = dPair + PMFermionConstants.LightPair.pairCovering ∧
+    (wholeEntry dWhole hdWhole).net = dWhole - PMFermionConstants.LightPair.pairCovering ∧
+    PMFermionConstants.CorrectionsII.DynamicalPricing (dPair + dWhole)
+      PMFermionConstants.LightPair.pairCovering
+      (PMFermionConstants.CorrectionsII.mergeEntries (pairEntry dPair hdPair) (wholeEntry dWhole hdWhole)) := by
+  have h := nucleon_split dPair dWhole hdPair hdWhole
+  exact ⟨(PMFermionConstants.CorrectionsII.split_nets h).1,
+    (PMFermionConstants.CorrectionsII.split_nets h).2,
+    PMFermionConstants.CorrectionsII.split_merges h⟩
 
 theorem ledger_proton : ledger .proton = CompositeMasses.proton := by
   simp only [ledger, hold_eq_sq, reference, covering, boundary, binding, HadronRest.inverseD,

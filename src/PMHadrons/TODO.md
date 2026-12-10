@@ -54,8 +54,6 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
 
 ## 2. The template's switches
 
-- **Closure switch.** Left: the nucleon's `CompositeExecution` satisfies
-  `CorrectionsII.SplitPricing` (the saving in the whole, the inclusion in the pair).
 - **Line-part rule.** `Closes x` only constrains the signs of `netCover`; it does not supply a composite configuration space, a fixed-point-free boundary flip, or a held reading invariant under that flip.
   `StateIdentity.involution_orbit_card` counts a supplied distinct pair and `PersistenceCounts.toll_identity` counts the concrete vertex pair; neither identifies a part's cover with those indistinguishable returns, nor proves that an open composite has only one valid return.
   Derive this composite/held-reading/part-cover bridge and the open singleton contract before using orbit cardinality to justify `orientationOrbit` and division by two in `lineCost`.
