@@ -6,8 +6,9 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
 
 ## Composites
 
-- **Remaining instances.** Atoms `System` (first case in place: Atoms `HydrogenInterface`; next cases
-  in Atoms TODO). It owes its overhead, labels and transfer law from its own update. The nucleon's
+- **Remaining instances.** The nucleus and the atom are composites (PMAtoms `NucleusInterface`,
+  `AtomInterface`; hydrogen is `Z = 1`), with labels and boundary in place. Each still owes its
+  overhead and capacity values from its own update (PMAtoms TODO, N1 and A1). The nucleon's
   binding Protocol and capacity value are Hadrons items. For colour, the overhead's bound is
   `AreaLawInput`.
 
