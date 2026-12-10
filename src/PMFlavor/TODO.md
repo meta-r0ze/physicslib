@@ -76,6 +76,12 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
     walk's own time step, carried on each of the six legs (`LinkFlux.flux_cyclic`: flux `= ū⁶`).
     Derive that step's phase from the walk (KA), then the PMNS sum-rule phase from the same object
     (`ReferenceFlavour.conjugate_cost_tie`).
+  * Quick tests (2026-12-10), all negative: the base `V_us V_cb` (reference wall) orthogonal to the
+    jump `V_ub` (other wall) gives γ = 90° (excluded), the same as counting; opposite-chirality legs
+    in `kronC` give a real product with or without the conjugate (`±1`), so no bug there; an aperture
+    `χ + iσ` gives the supplied δ but |V_cb| `+4.7%`; a reactive boundary `2Z + iπ` gives `0.66°`.
+    Live variant: α = 90° needs the jump `V_ub` orthogonal to the t corner `V_td` (opposite walls),
+    with the base mixed. That needs the t-row transfer's wall (see "Top check").
   * Fallback inside Flavor: a fourth modulus from a path (`|V_td|`, `n = 2` via B mixing) fixes Φ by
     unitarity.
 - **Admission and completion** (KA: sector admission, receiver contract). Admit the current between
