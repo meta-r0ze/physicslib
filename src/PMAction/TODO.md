@@ -11,6 +11,16 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   binding Protocol and capacity value are Hadrons items. For colour, the overhead's bound is
   `AreaLawInput`.
 
+- **Binding and the parts' pair density.** The tree's binding readings (PersistenceMechanics
+  OVERVIEW, "The binding Protocol") are event savings: they fix when parts return, not how close they
+  sit. On the confined carrier, three independent carriers give the hadron's single-part quantities
+  (`g_A`, radius, μ with inertia `M/3`) but pair quantities about 4× too small (`⟨δ⟩` for N–Δ,
+  `⟨1/r⟩` for the isospin splittings; Hadrons TODO §3). Needed: whether a coherent binding constrains
+  the parts' joint state in the cube (a correlated three-carrier ground state), derived from the
+  binding's update rather than chosen. Rough check against one reading: if the parts met at the
+  reference cell once per refresh, the effect would be small, since a refresh is hundreds of carrier
+  hops.
+
 ## Open in the continuum, finite on the substrate
 
 - **Area law at `β = 1/2`** (`AreaLawInput`, a named input). On the D4 triangle lattice at the

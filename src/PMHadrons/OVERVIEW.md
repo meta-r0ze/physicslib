@@ -181,7 +181,7 @@ overhead).
 | | Toll, Margin | the binding's overhead: `σ·Toll` legs (neutron `(σ−χ)·Toll`), `−Margin/χ` (neutron `−Margin`), as the muon's binding overhead is its row's Toll and Margin (FC `RowRecord.muonBinding_eq`) | proposed |
 | | Capacity | line parts `σℓ/2` cells (Λ: `+(σ/2)α⁻¹`) | rule in place (`HadronForm.lineCost`) |
 | 2. Reversible Encoding (`label`, `ref`) | Map | reference `−1/D`: one colour reference cell over `D` rows | derived (`SingletReference`, one named reading) |
-| | Protocol | covering `−πD = −2πχ`: orientation read relative to the `ud` pair | derived (`NucleonBase.base_residual_pair_covering`) |
+| | Protocol | covering `−πD = −2πχ`: the binding Protocol's saving, two covers of the owned boundary (the muon's binding saves one, `−πχ`, FC `RowRecord`) | derived (`NucleonBase.base_residual_pair_covering`) |
 | 3. Impedance Matching (`incident`, `source`, `load`) | — | colour: no flux out, no term | derived (`no_flux_admissible`) |
 | | — | electric: proton charge load `−α(D + 1/D)` | placed, coefficient open |
 | | — | neutron `+σ/2` | probably the neutral case of the same row (open) |

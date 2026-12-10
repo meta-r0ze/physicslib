@@ -86,6 +86,16 @@ hydrogen (PMAtoms `HydrogenInterface`).
 | `CompositeExecution` | interface | Parts, a binding Protocol, a record of the whole (`whole`: collective coordinates; a decay fails there with every part intact, `not_persists_of_whole`, `whole_pillars`) and an `Interface`: overhead paid from the interface's own capacity and the parts' slack (`slack_le`: at most `n pi` with one line per part; `slack_nonneg` for persisting parts; `own_capacity_needed`; nucleon instance: Hadrons `NucleonInterface`), labels read relative to a reference part (`reads_up_to_shift`, `single_part_reads_nothing`; an absolute reference label fixes the shift, `reads_absolute`), boundary transfer within reserve (`transfer_admissible`); `pillars`, `unbound_not_persists`, `unbounded_overhead_not_persists`. |
 | `TransitionExecution` | transition | A `before` record viable until a handoff tick, carried into products that persist (`history_viable`); a record missing a pillar does not persist (`not_persists_of_missing`). `CompositeTransition`: the same with a composite `before` (heavy objects are composites of lines, `single_line_iff`): every part viable until the handoff (`CompositeExecution.ViableUntil`, `history_viable`, `holds_of_persists`); a failing part sinks the composite (`not_persists_of_part`). First instance: Decay `MuonTransition` (the muon composite to three light records). |
 
+**The binding Protocol: two readings in the tree, both event savings.** A composite's binding is
+coherent in one of two ways, each priced as events saved per refresh: (1) a closing branch: the parts
+share an owned boundary whose orientation streams are coupled, and the binding saves the covering
+phase once per cover (FC `RowRecord.muon_stream_binding_holds`: the muon's `−πχ`; the nucleon's
+`−πD = −2πχ` is two such covers); (2) no closing branch: the parts' returns are coordinated on the
+refresh (`ReturnCoordination.ReturnBinding`, `saves_all`: the tau's `−D`). Neither constrains where
+the parts sit relative to each other: a coherent binding fixes when the parts return, not their
+pair density. A spatial correlation of the parts would be a new rule (PMAction TODO, "Binding and
+the parts' pair density").
+
 ## Substrate-free accounting and nesting
 
 | Module | Inputs | Result and limit |

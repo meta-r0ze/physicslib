@@ -84,8 +84,11 @@ in the cube, `3E₀ = 719.6` MeV at `a = 0.692` fm (−1.7%; equal at `a = 0.680
 binding lines read as the carriers' confinement, which the tools already include; the pair
 quantities are not extra lines. What the tools lack is the binding's coherence: the parts are
 taken independent, while a coherent binding Protocol coordinates them (`ReturnCoordination`:
-returns of all parts on one refresh). Open: the three-carrier state under that coordination, and
-its `⟨δ⟩` and `⟨1/r⟩`.
+returns of all parts on one refresh). Explored (2026-12-10): the tree's binding readings are event
+savings (the covering `−πD` is the nucleon's binding Protocol, two covers; the tau's is return
+coordination, `−D`); they fix when the parts return, not where they sit, so no existing rule gives
+the pair density. Moved to PMAction TODO ("Binding and the parts' pair density"), where the rule
+belongs; this item waits on it.
 
 ## 4. Spin–spin and N–Δ
 
