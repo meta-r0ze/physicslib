@@ -21,9 +21,9 @@ structure Parameters where
   eulerCharacteristic : ℕ
   deriving DecidableEq
 
-/-- Compatibility record for the forced E8 substrate. The canonical names live in
-`PMSubstrate.E8Values`; `Derived.parameters_forced` proves any derived record equals
-this one. New code should import `PMSubstrate.E8Values`. -/
+/-- The forced E8 substrate record. `Derived.parameters_forced` proves any derived record
+equals this one. `PMSubstrate.E8Values` gives its entries stable names; downstream code
+reads those names. -/
 abbrev baseline : Parameters := ⟨4, 43, 16, 5, 2⟩
 def Parameters.nodeCapacity (p : Parameters) : ℕ := 2 * p.sectorChannels
 def Parameters.resolution (p : Parameters) : ℕ := p.dimension * p.period
