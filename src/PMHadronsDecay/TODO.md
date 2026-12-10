@@ -12,8 +12,7 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 - **The W.** The W propagator and the short-distance running (`ShortDistanceRunning`) use the W
   mass; the canonical relation is PMConstants `WZOnShell` (`mW` at `Delta r`; the tree value is
   `Delta r = 0`). `ShortDistanceRunning.mZ` is the tree `mZ` (89.57 against the on-shell 91.19):
-  its log moves by about `0.018`, so `R` by about `8e-5`, the same size as the `7e-5` agreement
-  with `sharedFactor`; recheck once `Delta r` is E8.
+  its log moves by about `0.018`, so `R` by about `8e-5`; recheck once `Delta r` is E8.
 
 ## Hadron decays
 
@@ -22,12 +21,10 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 In order: the normalization decision comes first because every rate below uses it.
 
-- **One charged-current normalization.** Remove `32/33`
-  (`MesonFiniteChannels.pionLifetimeCorrectedSeconds`, `E8Margin.pionMargin` as
-  a rate factor) and `DecayInstantiation.sharedFactor` once nothing reads them;
-  put the neutron in the same convention; derive the residual emission counts
-  for `f_π` and `f_K` (`1890` and `1593` targets). Do not count the dressing,
-  running and `δ` twice.
+- **Radiative corrections and decay constants.** Every rate is on one normalization
+  (`ChargedCurrentRate`: `q²|V|²(1 + δ_X)`, the neutron with `Δ_R^V`). Open: derive `δ_π`, `δ_K` and
+  `Δ_R^V` beyond their short-distance part (`ShortDistanceRunning`), and the emission counts for
+  `f_π` and `f_K` (`1890` and `1593` targets).
 - **Partial, inclusive and total rates.** Complete the physical channel sums
   before predicting total lifetimes. The pion electronic rate still needs
   inclusive radiative matching. Derive the pi-zero branch rates, including
@@ -60,10 +57,8 @@ In order: the normalization decision comes first because every rate below uses i
   carrying the `[-0.010, 0]` model interval (Davier et al. is used only as its scale). The target
   inferred from `B_e` is a falsification test, not a fitted value of `h`.
 
-## Lean organization (from the 2026-11-17 review)
+## Lean organization
 
-- **Neutron routes.** After the normalization decision, decide whether e8p keeps
-  the finite-cube rows as labelled intermediates.
-- **Meson-width conventions.** The normalization item above decides which of the
-  three overlapping normalizations survives; then keep one module for it.
-  Keep the finite-cube instances that PMAtoms uses.
+- **Meson finite-cube rows.** e8p still lists the π⁺/K⁺/π⁰ finite-cube widths and lifetimes beside
+  the charged-current rows (the π⁰ two-photon row is the scored one). Decide whether the charged
+  finite-cube rows stay as labelled intermediates. Keep the finite-cube instances that PMAtoms uses.

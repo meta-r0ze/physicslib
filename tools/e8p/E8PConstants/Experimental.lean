@@ -135,7 +135,6 @@ def expRefs : Key → List ExpRef
   | .pionLifetimePredicted => [⟨DecayReferences.pionMuonPartialLifetime, 5.001e-12, "pdg_2024_pi_mu2_inclusive_partial"⟩]
   | .kaonPionRatio => [⟨DecayReferences.muonicWidthRatio, 0.003176, "pdg_2024_inclusive_muonic_partial_ratio"⟩]
   | .kaonMuLifetimeSeconds | .kaonFiniteLifetimeSeconds => [⟨DecayReferences.kaonMuonPartialLifetime, 4.612e-11, "pdg_2024_k_mu2_inclusive_partial"⟩]
-  | .neutronLifetimeUnified => [⟨878.4, 0.5, "pdg_2024"⟩]
   | .neutralPionFiniteLifetimeSeconds => [⟨DecayReferences.neutralPionPhotonPartialLifetime, 1.316e-18, "pdg_2024_pi0_gamma_gamma_partial"⟩]
   | .zEq => [⟨3387, 21, "planck_2018"⟩]
   | .ckmS13 => [⟨0.00382, 0.00020, "pdg_2024"⟩]
@@ -227,7 +226,7 @@ def scoredRef (k : Key) (r : ExpRef) : Bool :=
   match k with
   | .msOverMd | .electronYukawa | .electronClosure
   | .wMassUnc | .zMassUnc | .darkRaw | .baryonPmJ
-  | .neutronLifetimeUnified | .kaonMuLifetimeSeconds | .kaonFiniteLifetimeSeconds => false
+  | .kaonMuLifetimeSeconds | .kaonFiniteLifetimeSeconds => false
   | .hubbleLate | .clusteringLate => r.citation != "planck_2018" && r.citation != "abbott_des_y1_2018"
   | _ => true
 

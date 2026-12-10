@@ -1,4 +1,6 @@
-import PMHadronsDecay.DecayInstantiation
+import PMHadronsDecay.NeutronPrediction
+import PMFlavor.Values
+import PMElementaryParticles.Values
 import PMHadronsDecay.NeutronRate
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -16,23 +18,27 @@ limit is the continuum (`PMHadrons/TODO.md` §2, `tools/beta_channel_modes.py`).
 rate is then the same phase-space construction as the muon's (`PMElementaryParticlesDecay.MuonRate`,
 `PolarMeasure`):
 
-`Γ = G_F² |V_ud|² R (1 + 3 g_A²) f / (2π³)`,  `f = ∫₁^{E₀} √(E²−1) E (E₀−E)² dE`,
+`Γ = G_F² |q V_ud|² (1 + Δ_R^V) (1 + 3 g_A²) f / (2π³)`,  `f = ∫₁^{E₀} √(E²−1) E (E₀−E)² dE`,
 
-with `E₀ = m_n − m_p` (`neutronCutoffExact`), `|V_ud|² R = 32/33` (`vud_sq_mul_shared`,
-`ShortDistanceRunning`) and `g_A = σ/D = 5/4` (`NeutronRate.gA`). All inputs are E8 values.
+the mesons' one charged-current normalization (`ChargedCurrentRate`): PMFlavor's dressing
+`q² = 515/516`, the E8 `|V_ud|`, and the full inner radiative correction `Δ_R^V = 0.02467(22)`,
+**supplied** (Seng, Gorchtein, Patel, Ramsey-Musolf, arXiv:1807.10197), as `δ_π` is for the pion;
+its short-distance part is `ShortDistanceRunning`'s `R − 1 = 0.0212`. `E₀ = m_n − m_p`
+(`neutronCutoffExact`) and `g_A = σ/D = 5/4` (`NeutronRate.gA`) are E8 values.
 
 * `phase_integral`: `f` in closed form, `√(E₀²−1)(2E₀⁴−9E₀²−8)/60 + (E₀/4) log(E₀ + √(E₀²−1))`,
   proved as the integral (fundamental theorem of calculus).
 * `coulomb_linear_integral`: the leading term of the Fermi factor, `F ≈ 1 + παE/p`, adds
   `πα ∫₁^{E₀} E²(E₀−E)² dE = πα (E₀−1)³(E₀²+3E₀+6)/30`.
 * `neutronContinuum_rate`: the lifetime has the rate above.
-* `neutronLifetimeContinuumSeconds_bounds`: `954.32–954.34 s` without the Coulomb pull;
-  `neutronLifetimeContinuumCoulombSeconds_bounds`: `923.37–923.39 s` with its leading term
-  (measured `878.4 s`). The full Fermi factor gives `922.9 s` (`tools/beta_channel_modes.py`).
+* `neutronLifetimeContinuumSeconds_bounds`: `952.86–952.89 s` without the Coulomb pull;
+  `neutronLifetimeContinuumCoulombSeconds_bounds`: `921.95–921.98 s` with its leading term
+  (measured `878.4 s`). The full Fermi factor lowers it by about `0.5 s`
+  (`tools/beta_channel_modes.py`).
 
-The `3×3×3` spectral template (`DecayInstantiation`, `948.69–948.70 s`) is this route without
-Coulomb to `0.6%`; it is kept as a comparison. What remains between `923 s` and `878.4 s` is `g_A`
-(`PMAction/TODO.md` A.2) and the low-energy radiative correction.
+What remains between `922 s` and `878.4 s` is `g_A` (PMAction `ConfinedCarrier`: the single carrier
+gives `1.377`, the assigned `5/4`, measured `1.2754`) and the electron's outer radiative
+correction (`tools/neutron_rc_certificate.py`).
 -/
 
 noncomputable section
@@ -146,9 +152,24 @@ def neutronPhaseSpace : ℝ := phaseFactor neutronCutoffExact
 /-- The neutron's leading Coulomb integral at the E8 endpoint. -/
 def neutronCoulombLinear : ℝ := coulombLinear neutronCutoffExact
 
+/-- The full inner radiative correction `Δ_R^V`, **supplied** (arXiv:1807.10197). -/
+def deltaRV : ℝ := 0.02467
+
+/-- The neutron's charged-current normalization, `q²|V_ud|²(1 + Δ_R^V)`. -/
+def neutronNorm : ℝ := PMFlavor.Values.q2 * PMFlavor.Values.vud ^ 2 * (1 + deltaRV)
+
+theorem neutronNorm_bounds : (0.9711723 : ℝ) < neutronNorm ∧ neutronNorm < 0.9711904 := by
+  have hv := PMFlavor.Values.vud_bounds
+  unfold neutronNorm deltaRV
+  rw [PMFlavor.Values.q2_eq]
+  constructor <;> nlinarith [hv.1, hv.2]
+
+/-- Lifetime in seconds for a normalized phase-space factor `x = neutronNorm · f`. -/
+def secondsOf (x : ℝ) : ℝ :=
+  32 * (PhysicalUnits.electronTime * Real.pi ^ 3) / (91 * ((PMConstants.Values.fermi 1) ^ 2 * x))
+
 /-- Lifetime in seconds for a phase-space factor `f`. -/
-def neutronContinuumSeconds (f : ℝ) : ℝ :=
-  33 * (PhysicalUnits.electronTime * Real.pi ^ 3) / (91 * ((PMConstants.Values.fermi 1) ^ 2 * f))
+def neutronContinuumSeconds (f : ℝ) : ℝ := secondsOf (neutronNorm * f)
 
 /-- The E8 neutron lifetime on the continuum route, no Coulomb pull. -/
 def neutronLifetimeContinuumSeconds : ℝ := neutronContinuumSeconds neutronPhaseSpace
@@ -157,17 +178,17 @@ def neutronLifetimeContinuumSeconds : ℝ := neutronContinuumSeconds neutronPhas
 def neutronLifetimeContinuumCoulombSeconds : ℝ :=
   neutronContinuumSeconds (neutronPhaseSpace + Real.pi * PMConstants.Values.alpha * neutronCoulombLinear)
 
-/-- **The rate is `G_F² |V_ud|² R (1+3g_A²) f/(2π³)`** with `|V_ud|² R` the shared factor and
-`g_A = σ/D`: `33/91 = 1/((32/33)(1 + 3(5/4)²))` with the `2` of `2π³`. -/
+/-- **The rate is `G_F² q²|V_ud|²(1 + Δ_R^V)(1+3g_A²) f/(2π³)`** with `g_A = σ/D`:
+`32/91 = 2/(1 + 3(5/4)²)·(16/16)` with the `2` of `2π³`. -/
 theorem neutronContinuum_rate (f : ℝ) (hf : f ≠ 0) :
     neutronContinuumSeconds f = PhysicalUnits.electronTime /
-      ((PMConstants.Values.fermi 1) ^ 2 * (PMFlavor.Values.vud ^ 2 * DecayInstantiation.sharedFactor) *
+      ((PMConstants.Values.fermi 1) ^ 2 * neutronNorm *
         (1 + 3 * NeutronRate.gA ^ 2) * f / (2 * Real.pi ^ 3)) := by
-  rw [DecayInstantiation.vud_sq_mul_shared, PMSubstrate.E8Margin.pionMargin_eq,
-    NeutronRate.gA_eq]
+  rw [NeutronRate.gA_eq]
   have hG : (PMConstants.Values.fermi 1) ≠ 0 := PMElementaryParticles.Values.fermiME_pos.ne'
   have hpi : Real.pi ≠ 0 := Real.pi_pos.ne'
-  unfold neutronContinuumSeconds
+  have hN : neutronNorm ≠ 0 := by linarith [neutronNorm_bounds.1]
+  unfold neutronContinuumSeconds secondsOf
   field_simp
   ring
 
@@ -279,12 +300,12 @@ theorem neutronCoulombLinear_bounds :
   · rw [div_lt_iff₀ (by norm_num)]
     linarith
 
-/-- Shared bound step: `954.32 < τ(f) < 954.34`-type bounds from bounds on `f`. -/
+/-- Shared bound step: `952.86 < τ < 952.89`-type bounds from bounds on `x = neutronNorm · f`. -/
 private lemma seconds_bounds {f lo hi a b : ℝ} (hlo : lo < f) (hhi : f < hi) (hl : 0 < lo)
-    (ha : a * (91 * (3.0456507e-12 ^ 2 * hi)) < 33 * (1.28808866e-21 * 3.14159265358979323846 ^ 3))
-    (hb : 33 * (1.28808867e-21 * 3.14159265358979323847 ^ 3) < b * (91 * (3.0456453e-12 ^ 2 * lo)))
+    (ha : a * (91 * (3.0456507e-12 ^ 2 * hi)) < 32 * (1.28808866e-21 * 3.14159265358979323846 ^ 3))
+    (hb : 32 * (1.28808867e-21 * 3.14159265358979323847 ^ 3) < b * (91 * (3.0456453e-12 ^ 2 * lo)))
     (ha0 : 0 ≤ a) (hb0 : 0 ≤ b) :
-    a < neutronContinuumSeconds f ∧ neutronContinuumSeconds f < b := by
+    a < secondsOf f ∧ secondsOf f < b := by
   have he := PMElementaryParticles.Values.electronTime_tight
   have hG := SharedUnits.fermiME_tight
   have hpi := SharedUnits.pi_b
@@ -305,23 +326,26 @@ private lemma seconds_bounds {f lo hi a b : ℝ} (hlo : lo < f) (hhi : f < hi) (
     linarith
   have hka := mul_le_mul_of_nonneg_left hB2.le ha0
   have hkb := mul_le_mul_of_nonneg_left hB1.le hb0
-  unfold neutronContinuumSeconds
+  unfold secondsOf
   constructor
   · rw [lt_div_iff₀ hB0]
     linarith
   · rw [div_lt_iff₀ hB0]
     linarith
 
-/-- **The E8 neutron on the continuum route, no Coulomb pull: `954.32–954.34 s`.** -/
+/-- **The E8 neutron on the continuum route, no Coulomb pull: `952.86–952.89 s`.** -/
 theorem neutronLifetimeContinuumSeconds_bounds :
-    (954.32 : ℝ) < neutronLifetimeContinuumSeconds ∧ neutronLifetimeContinuumSeconds < 954.34 := by
+    (952.86 : ℝ) < neutronLifetimeContinuumSeconds ∧ neutronLifetimeContinuumSeconds < 952.89 := by
   obtain ⟨h1, h2⟩ := neutronPhaseSpace_bounds
-  exact seconds_bounds h1 h2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  obtain ⟨n1, n2⟩ := neutronNorm_bounds
+  have hx1 := mul_lt_mul'' n1 h1 (by norm_num) (by norm_num)
+  have hx2 := mul_lt_mul'' n2 h2 (by linarith) (by linarith)
+  exact seconds_bounds hx1 hx2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- **With the Fermi factor's leading term: `923.37–923.39 s`** (measured `878.4 s`). -/
+/-- **With the Fermi factor's leading term: `921.95–921.98 s`** (measured `878.4 s`). -/
 theorem neutronLifetimeContinuumCoulombSeconds_bounds :
-    (923.37 : ℝ) < neutronLifetimeContinuumCoulombSeconds ∧
-      neutronLifetimeContinuumCoulombSeconds < 923.39 := by
+    (921.95 : ℝ) < neutronLifetimeContinuumCoulombSeconds ∧
+      neutronLifetimeContinuumCoulombSeconds < 921.98 := by
   obtain ⟨f1, f2⟩ := neutronPhaseSpace_bounds
   obtain ⟨c1, c2⟩ := neutronCoulombLinear_bounds
   have hpi := SharedUnits.pi_b
@@ -330,8 +354,13 @@ theorem neutronLifetimeContinuumCoulombSeconds_bounds :
     (by norm_num) (by norm_num)
   have hpa2 := mul_lt_mul'' (mul_lt_mul'' hpi.2 ha.2 Real.pi_pos.le (by linarith)) c2
     (mul_nonneg Real.pi_pos.le (by linarith)) (by linarith)
-  exact seconds_bounds (lo := 1.6360988 + 3.14159265358979323846 * 0.007297352562 * 2.3922138)
-    (hi := 1.6360997 + 3.14159265358979323847 * 0.007297352563 * 2.3922145)
-    (by linarith) (by linarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  obtain ⟨n1, n2⟩ := neutronNorm_bounds
+  have hf1 : (1.6360988 + 3.14159265358979323846 * 0.007297352562 * 2.3922138 : ℝ) <
+      neutronPhaseSpace + Real.pi * PMConstants.Values.alpha * neutronCoulombLinear := by linarith
+  have hf2 : neutronPhaseSpace + Real.pi * PMConstants.Values.alpha * neutronCoulombLinear <
+      (1.6360997 + 3.14159265358979323847 * 0.007297352563 * 2.3922145 : ℝ) := by linarith
+  have hx1 := mul_lt_mul'' n1 hf1 (by norm_num) (by norm_num)
+  have hx2 := mul_lt_mul'' n2 hf2 (by linarith) (by linarith)
+  exact seconds_bounds hx1 hx2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 end PMHadronsDecay.NeutronContinuum

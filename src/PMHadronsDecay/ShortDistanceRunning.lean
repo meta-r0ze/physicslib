@@ -1,11 +1,12 @@
-import PMHadronsDecay.DecayInstantiation
+import PMHadronsDecay.PionWidth
+import PMHadrons.CompositeMasses
 import PMAction.ContactRunning
 import PMConstants.ElectroweakBounds
 import PMConstants.Values
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
 
-/-! **Candidate module.** The shared margin `R` from the running of the weak contact.
+/-! **Candidate module.** The short-distance running `R` of the weak contact.
 
 E8's `G_F` is the W exchange at zero momentum transfer (`PMAction.WeakVertex.exchange_at_zero`):
 the contact at the W/Z scale. The decays happen at the hadron scale. The one-loop photon
@@ -22,12 +23,10 @@ D₄ shell between the two scales gives `(α/4π)·ln(M²/μ²)` up to `a²(M² 
 (`PMAction.LeadingLog.leading_log`), and the self-energy's `½` is the D₄ direction average
 (`PMAction.LeadingLog.self_energy_weight`).
 
-**Result.** `runningFactor_bounds`: `1.021178 < R < 1.021180`. The pion's assigned
-`32/33 = |V_ud|²·sharedFactor` gives `sharedFactor ∈ (1.021111, 1.021131)`
-(`sharedFactor_bounds`), and the two agree to `< 7×10⁻⁵` (`runningFactor_sub_shared`). So the
-substrate ratio `(Δ+ν+σ)/(Δ+ν+σ+χ)` that the pion channel carries is, to that precision,
-`|V_ud|²` times the contact's running from the E8 W scale to the E8 proton: the margin is the
-running, not a free factor.
+**Result.** `runningFactor_bounds`: `1.021178 < R < 1.021180`. This is the short-distance part
+of each channel's full radiative correction (`ChargedCurrentRate.deltaPi`, `deltaK`,
+`NeutronContinuum.deltaRV`), which are still supplied; deriving the rest (the `γW` box and the
+long-distance terms) on E8 would replace them.
 -/
 
 noncomputable section
@@ -136,26 +135,5 @@ theorem runningFactor_bounds : (1.021178 : ℝ) < runningFactor ∧ runningFacto
   · have := mul_lt_mul'' hq2 l2 hqpos.le (lt_trans (by norm_num) l1).le
     have hn : 1 + 2 * 0.007297352563 / 3.14159265358979 * 4.5589 < (1.021180 : ℝ) := by norm_num
     linarith
-
-/-- The pion-fixed shared margin `(32/33)/|V_ud|²`. -/
-theorem sharedFactor_bounds :
-    (1.021111 : ℝ) < DecayInstantiation.sharedFactor ∧
-      DecayInstantiation.sharedFactor < 1.021131 := by
-  have hv := PMFlavor.Values.vud_bounds
-  have hvpos : 0 < PMFlavor.Values.vud := by linarith [hv.1]
-  have hv2 : 0 < PMFlavor.Values.vud ^ 2 := by positivity
-  unfold DecayInstantiation.sharedFactor
-  rw [PMSubstrate.E8Margin.pionMargin_eq]
-  constructor
-  · rw [lt_div_iff₀ hv2]; nlinarith [hv.1, hv.2]
-  · rw [div_lt_iff₀ hv2]; nlinarith [hv.1, hv.2]
-
-/-- **The pion's `32/33` is `|V_ud|²` times the running, to `7×10⁻⁵`.** -/
-theorem runningFactor_sub_shared :
-    (4e-5 : ℝ) < runningFactor - DecayInstantiation.sharedFactor ∧
-      runningFactor - DecayInstantiation.sharedFactor < 7e-5 := by
-  have h1 := runningFactor_bounds
-  have h2 := sharedFactor_bounds
-  constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
 
 end PMHadronsDecay.ShortDistanceRunning

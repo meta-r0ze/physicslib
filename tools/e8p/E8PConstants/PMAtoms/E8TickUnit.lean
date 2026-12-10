@@ -46,11 +46,6 @@ noncomputable def kaonLifetimeTicks : ℝ :=
 noncomputable def neutralPionLifetimeTicks : ℝ :=
   PMAtoms.Values.lifetimeTicks PMHadronsDecay.Values.neutralPionLifetimeE8
 
-/-- Pion lifetime after the pion-channel margin, in ticks. -/
-noncomputable def pionLifetimeCorrectedTicks : ℝ :=
-  PMAtoms.Values.lifetimeTicks (PMHadronsDecay.Values.pionCorrectedLifetime
-    PMHadronsDecay.Values.pionLifetimeE8)
-
 /-- Fission tick scales for the test nuclei. -/
 noncomputable def u238FissionTicks : ℝ := PMAtoms.Values.lifetimeTicks (PMAtoms.Values.fissionFullLifetime PMAtoms.Values.u238)
 noncomputable def cf252FissionTicks : ℝ := PMAtoms.Values.lifetimeTicks (PMAtoms.Values.fissionFullLifetime PMAtoms.Values.cf252)

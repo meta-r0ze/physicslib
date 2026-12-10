@@ -4,7 +4,6 @@ import PMHadronsDecay.KaonWidth
 import PMHadronsDecay.KaonPionRatio
 import PMHadronsDecay.MesonFiniteChannels
 import PMHadronsDecay.NeutronPrediction
-import PMHadronsDecay.DecayInstantiation
 import PMHadronsDecay.NeutronContinuum
 import PMHadronsDecay.NeutralPionWidth
 import PMHadronsDecay.ChargedCurrentRate
@@ -19,12 +18,11 @@ Single import for the hadron decay values that `PMAtoms` and `e8p` use. Masses a
 
 * Decay constants: `pionDecayConstantE8`, `kaonDecayConstantE8` (`v/1890`, `v/1593`) with their
   `m_e` and MeV bounds.
-* Lifetimes: `neutronLifetimeContinuumCoulombSeconds` (the E8 neutron: continuum route with the
-  Fermi factor's leading term, `923.37–923.39 s`), `neutronLifetimeContinuumSeconds` (no Coulomb),
-  `neutronLifetimeUnifiedSeconds` (the `3³` spectral template, comparison),
-  `pionMuLifetimeSeconds`, `kaonMuLifetimeSeconds` and `kaonPionRatioRadiative` (one charged-current
-  normalization, `ChargedCurrentRate`), `neutralPionFiniteLifetimeSeconds`, with bounds;
-  `pionLifetimeCorrectedSeconds` (the earlier `32/33` stage) and `kaonPionWidthRatio` (tree ratio).
+* Lifetimes, all on one charged-current normalization (`ChargedCurrentRate`):
+  `neutronLifetimeContinuumCoulombSeconds` (the E8 neutron: continuum route with the Fermi factor's
+  leading term, `921.95–921.98 s`), `neutronLifetimeContinuumSeconds` (no Coulomb),
+  `pionMuLifetimeSeconds`, `kaonMuLifetimeSeconds` and `kaonPionRatioRadiative`,
+  `neutralPionFiniteLifetimeSeconds`, with bounds; `kaonPionWidthRatio` (tree ratio).
 * Tau hadronic width: `RtauUndressed`, `RtauDressed`, `BeUndressed`, `BeDressed`,
   `tauLifetimeUndressedSeconds`, `tauLifetimeDressedSeconds`, with their bounds and the
   strange-mass/dimension-two inputs (`TauHadronic`).
@@ -38,17 +36,13 @@ export PMHadronsDecay.PionWidth
 export PMHadronsDecay.KaonWidth
   (kaonDecayConstantE8 kaonDecayConstantE8_bounds kaonDecayConstantMeV_bounds kaonLifetimeE8)
 export PMHadronsDecay.NeutralPionWidth (neutralPionLifetimeE8)
-export PMSubstrate.E8Margin (pionCorrectedLifetime)
 export PMHadronsDecay.KaonPionRatio (kaonPionWidthRatio kaonPionWidthRatio_bounds)
 export PMHadronsDecay
-  (neutronMarginFactor neutronMarginFactor_eq pionLifetimeCorrectedSeconds
-    pionLifetimeCorrectedSeconds_bounds
+  (neutronMarginFactor neutronMarginFactor_eq
     neutralPionFiniteLifetimeSeconds neutralPionFiniteLifetimeSeconds_bounds)
 export PMHadronsDecay.NeutronContinuum
   (neutronLifetimeContinuumSeconds neutronLifetimeContinuumSeconds_bounds
     neutronLifetimeContinuumCoulombSeconds neutronLifetimeContinuumCoulombSeconds_bounds)
-export PMHadronsDecay.DecayInstantiation
-  (neutronLifetimeUnifiedSeconds neutronLifetimeUnifiedSeconds_bounds)
 export PMHadronsDecay.ChargedCurrentRate
   (pionMuLifetimeSeconds pionMuLifetimeSeconds_bounds kaonMuLifetimeSeconds
     kaonMuLifetimeSeconds_bounds kaonPionRatioRadiative kaonPionRatioRadiative_bounds)

@@ -15,7 +15,6 @@ import PMHadronsDecay.BoundStateOverlap
 import PMHadronsDecay.NeutronRate
 import PMHadronsDecay.KaonPionRatio
 import PMHadronsDecay.EmissionSpace
-import PMHadronsDecay.DecayInstantiation
 import PMHadronsDecay.ShortDistanceRunning
 import PMHadronsDecay.NeutronContinuum
 import PMHadronsDecay.ChargedCurrentRate

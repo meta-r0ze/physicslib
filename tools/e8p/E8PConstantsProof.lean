@@ -18,7 +18,6 @@ import PMHadrons.MesonMasses
 import PMHadronsDecay.PionWidth
 import PMHadronsDecay.KaonWidth
 import PMHadronsDecay.KaonPionRatio
-import PMHadronsDecay.DecayInstantiation
 import PMElementaryParticles.Values
 import PMFermionConstants.Values
 import PMElementaryParticlesDecay.Values
@@ -152,14 +151,11 @@ def value : Key → ℝ
   | .vud => PMFlavor.Values.vud
   | .vudDressed => PMFlavor.Values.vudDressed
   | .neutronSpectralFraction => PMHadronsDecay.neutronSpectralFraction
-  | .neutronLifetimeE8 => PMHadronsDecay.neutronLifetimeE8
   | .muonLifetimeSeconds => PMElementaryParticlesDecay.Values.muonLifetimeSeconds
-  | .neutronLifetimeSeconds => PMHadronsDecay.neutronLifetimeSeconds
   | .neutronLifetimePredicted => PMHadronsDecay.Values.neutronLifetimeContinuumCoulombSeconds
   | .pionLifetimePredicted => PMHadronsDecay.Values.pionMuLifetimeSeconds
   | .kaonMuLifetimeSeconds => PMHadronsDecay.Values.kaonMuLifetimeSeconds
   | .kaonPionRatio => PMHadronsDecay.Values.kaonPionRatioRadiative
-  | .neutronLifetimeUnified => PMHadronsDecay.Values.neutronLifetimeUnifiedSeconds
   | .pionFiniteWidth => PMHadronsDecay.pionFiniteWidth
   | .pionFiniteLifetime => PMHadronsDecay.pionFiniteLifetime
   | .kaonFiniteWidth => PMHadronsDecay.kaonFiniteWidth
@@ -372,16 +368,8 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     have h := PMHadronsDecay.neutronSpectralFraction_bounds_weighted
     norm_num [bounds, value] at h ⊢
     exact h
-  | neutronLifetimeE8 =>
-    have h := PMHadronsDecay.neutronLifetimeE8_bounds
-    norm_num [bounds, value] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
   | muonLifetimeSeconds =>
     have h := PMElementaryParticlesDecay.Values.muonLifetimeSeconds_bounds
-    norm_num [bounds, value] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
-  | neutronLifetimeSeconds =>
-    have h := PMHadronsDecay.neutronLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutronLifetimePredicted =>
@@ -398,10 +386,6 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     exact ⟨h.1.le, h.2.le⟩
   | kaonPionRatio =>
     have h := PMHadronsDecay.Values.kaonPionRatioRadiative_bounds
-    norm_num [bounds, value] at h ⊢
-    exact ⟨h.1.le, h.2.le⟩
-  | neutronLifetimeUnified =>
-    have h := PMHadronsDecay.Values.neutronLifetimeUnifiedSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pionFiniteWidth =>

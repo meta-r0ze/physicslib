@@ -502,9 +502,9 @@ PMHadrons
     exp  = 493.677000000000 ± 0.016000000000  (pdg_2024)
     diff = -0.000754500000
     σ    = -0.05
-  pion_plus_mev  —  PMHadrons.MesonMasses.pionPlus * PMElementaryParticles.SharedUnits.me
+  pion_plus_mev  —  PMHadrons.CompositeMasses.pionPlus * PMElementaryParticles.SharedUnits.me
     value   = [139.570411000000000000, 139.570412000000000000] MeV
-    theorem = PMHadrons.MesonMasses.pionPlus_mev_value
+    theorem = PMHadrons.CompositeMasses.pionPlus_mev_value
     exp  = 139.570390000000 ± 0.000180000000  (pdg_2024)
     diff = 0.000021500000
     σ    = +0.11
@@ -588,24 +588,14 @@ PMHadronsDecay
     value   = [0.450000000000000000, 1.000000000000000000] 1
     theorem = PMHadronsDecay.neutronSpectralFraction_bounds
     note    = finite 3x3x3 channel; only lowest mode open; crude bounds
-  neutron_lifetime_e8  —  1 / (PMHadronsDecay.betaHazardE8 * PMHadronsDecay.neutronSpectralFraction)
-    value   = [290000000000000000000000.000000000000000000, 800000000000000000000000.000000000000000000] m_e^-1
-    theorem = PMHadronsDecay.neutronLifetimeE8_bounds
-    decay   = total beta-channel lifetime; n -> p e nubar; finite-cube spectral template; no Coulomb or radiative dressing; unmargined finite channel; comparison stage
-    note    = finite 3x3x3 channel; broad natural-unit interval
-  neutron_lifetime_s  —  PMHadronsDecay.neutronLifetimeE8 * PMElementaryParticles.PhysicalUnits.electronTime
-    value   = [370.000000000000000000, 1040.000000000000000000] s
-    theorem = PMHadronsDecay.neutronLifetimeSeconds_bounds
-    decay   = total beta-channel lifetime; n -> p e nubar; finite-cube spectral template; no Coulomb or radiative dressing; unmargined finite channel; comparison stage
-    note    = unmargined finite channel; unit conversion using measured m_e and hbar c; broad interval (see neutron_lifetime_predicted_s)
-  neutron_lifetime_predicted_s  —  33 * (PMElementaryParticles.PhysicalUnits.electronTime * Real.pi ^ 3) / (91 * (Values.fermi 1 ^ 2 * (PMHadronsDecay.NeutronContinuum.neutronPhaseSpace + Real.pi * Values.alpha * PMHadronsDecay.NeutronContinuum.neutronCoulombLinear)))
-    value   = [923.370000000000000000, 923.390000000000000000] s
+  neutron_lifetime_predicted_s  —  32 * (PMElementaryParticles.PhysicalUnits.electronTime * Real.pi ^ 3) / (91 * (Values.fermi 1 ^ 2 * (PMHadronsDecay.NeutronContinuum.neutronNorm * (PMHadronsDecay.NeutronContinuum.neutronPhaseSpace + Real.pi * Values.alpha * PMHadronsDecay.NeutronContinuum.neutronCoulombLinear))))
+    value   = [921.950000000000000000, 921.980000000000000000] s
     theorem = PMHadronsDecay.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds
-    decay   = inclusive beta-channel lifetime approximation; n -> p e nubar [gamma]; continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; raw V_ud squared times shared R = 32/33; g_A = 5/4
+    decay   = inclusive beta-channel lifetime approximation; n -> p e nubar [gamma]; continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 5/4
     note    = continuum route: the emitted electron is not confined, so its modes are the continuum limit of the lattice; phase space as for the muon, Fermi factor to first order (full factor 922.9 s); remaining gap: g_A (5/4 vs 1.2754) and the low-energy radiative correction
     exp  = 878.400000000000 ± 0.500000000000  (pdg_2024)
-    diff = 44.980000000000
-    σ    = +89.96
+    diff = 43.565000000000
+    σ    = +87.13
   pion_lifetime_predicted_s  —  PMHadronsDecay.ChargedCurrentRate.pionBaseSeconds / (PMFlavor.Values.q2 * PMFlavor.Values.vud ^ 2 * (1 + PMHadronsDecay.ChargedCurrentRate.deltaPi))
     value   = [0.000000026159200000, 0.000000026160200000] s
     theorem = PMHadronsDecay.ChargedCurrentRate.pionMuLifetimeSeconds_bounds
@@ -633,33 +623,25 @@ PMHadronsDecay
     exp  = 1.336721347258 ± 0.003176000000  (pdg_2024_inclusive_muonic_partial_ratio)
     diff = -0.026742347259
     σ    = -8.43
-  neutron_lifetime_unified_s  —  PMHadronsDecay.neutronLifetimeExactCutoff / PMSubstrate.E8Margin.pionMargin * PMElementaryParticles.PhysicalUnits.electronTime
-    value   = [948.690000000000000000, 948.700000000000000000] s
-    theorem = PMHadronsDecay.DecayInstantiation.neutronLifetimeUnifiedSeconds_bounds
-    decay   = total beta-channel lifetime; n -> p e nubar; finite-cube spectral template; no Coulomb or outer radiation; raw V_ud squared times shared R = 32/33; comparison stage
-    note    = 3x3x3 spectral template (comparison): the continuum route without Coulomb to 0.6%; see neutron_lifetime_predicted_s
-    exp  = 878.400000000000 ± 0.500000000000  (pdg_2024)
-    diff = 70.295000000000
-    σ    = +140.59
   pion_finite_width  —  PMHadronsDecay.PionWidth.pionWidthE8 * PMHadronsDecay.pionSpectralFraction
     value   = [0.000000000000049000, 0.000000000000051600] m_e
     theorem = PMHadronsDecay.pionFiniteWidth_bounds
-    decay   = muonic partial width; pi+ -> mu+ nu; two-body tree; all finite modes open; no V_ud factor or 32/33 correction; intermediate
-    note    = raw muonic partial channel; no V_ud or 32/33 factor; finite modes all open; broad intermediate enclosure
+    decay   = muonic partial width; pi+ -> mu+ nu; two-body tree; all finite modes open; no CKM or radiative factor; intermediate
+    note    = raw muonic partial channel; no CKM or radiative factor; finite modes all open; broad intermediate enclosure
   pion_finite_lifetime  —  PMHadronsDecay.PionWidth.pionLifetimeE8 / PMHadronsDecay.pionSpectralFraction
     value   = [19000000000000.000000000000000000, 20500000000000.000000000000000000] m_e^-1
     theorem = PMHadronsDecay.pionFiniteLifetime_bounds
-    decay   = inverse muonic partial width; pi+ -> mu+ nu; two-body tree; all finite modes open; no V_ud factor or 32/33 correction; intermediate
-    note    = raw muonic partial channel; no V_ud or 32/33 factor; finite modes all open; broad intermediate enclosure
+    decay   = inverse muonic partial width; pi+ -> mu+ nu; two-body tree; all finite modes open; no CKM or radiative factor; intermediate
+    note    = raw muonic partial channel; no CKM or radiative factor; finite modes all open; broad intermediate enclosure
   kaon_finite_width  —  PMHadronsDecay.KaonWidth.kaonWidthE8 * PMHadronsDecay.kaonSpectralFraction
     value   = [0.000000000000061000, 0.000000000000064700] m_e
     theorem = PMHadronsDecay.kaonFiniteWidth_bounds
-    decay   = muonic partial width; K+ -> mu+ nu; two-body tree; all finite modes open; raw V_us squared; shared R and finite radiation omitted; intermediate
+    decay   = muonic partial width; K+ -> mu+ nu; two-body tree; all finite modes open; raw V_us squared; no radiative factor; intermediate
     note    = raw muonic partial channel, not total K lifetime; tree-level intermediate for kaon_muonic_partial_lifetime_s
   kaon_finite_lifetime  —  PMHadronsDecay.KaonWidth.kaonLifetimeE8 / PMHadronsDecay.kaonSpectralFraction
     value   = [15400000000000.000000000000000000, 16400000000000.000000000000000000] m_e^-1
     theorem = PMHadronsDecay.kaonFiniteLifetime_bounds
-    decay   = inverse muonic partial width; K+ -> mu+ nu; two-body tree; all finite modes open; raw V_us squared; shared R and finite radiation omitted; intermediate
+    decay   = inverse muonic partial width; K+ -> mu+ nu; two-body tree; all finite modes open; raw V_us squared; no radiative factor; intermediate
     note    = raw muonic partial channel, not total K lifetime; tree-level intermediate for kaon_muonic_partial_lifetime_s
   neutral_pion_finite_width  —  PMHadronsDecay.NeutralPionWidth.neutralPionWidthE8 * PMHadronsDecay.neutralPionSpectralFraction
     value   = [0.000015200000000000, 0.000015230000000000] m_e
@@ -674,12 +656,12 @@ PMHadronsDecay
   pion_finite_lifetime_s  —  PMHadronsDecay.pionFiniteLifetime * PMElementaryParticles.PhysicalUnits.electronTime
     value   = [0.000000024400000000, 0.000000026500000000] s
     theorem = PMHadronsDecay.pionFiniteLifetimeSeconds_bounds
-    decay   = inverse muonic partial width; pi+ -> mu+ nu; two-body tree; all finite modes open; no V_ud factor or 32/33 correction; intermediate
-    note    = raw muonic partial channel; no V_ud or 32/33 factor; finite modes all open; broad intermediate enclosure
+    decay   = inverse muonic partial width; pi+ -> mu+ nu; two-body tree; all finite modes open; no CKM or radiative factor; intermediate
+    note    = raw muonic partial channel; no CKM or radiative factor; finite modes all open; broad intermediate enclosure
   kaon_finite_lifetime_s  —  PMHadronsDecay.kaonFiniteLifetime * PMElementaryParticles.PhysicalUnits.electronTime
     value   = [0.000000019800000000, 0.000000021200000000] s
     theorem = PMHadronsDecay.kaonFiniteLifetimeSeconds_bounds
-    decay   = inverse muonic partial width; K+ -> mu+ nu; two-body tree; all finite modes open; raw V_us squared; shared R and finite radiation omitted; intermediate
+    decay   = inverse muonic partial width; K+ -> mu+ nu; two-body tree; all finite modes open; raw V_us squared; no radiative factor; intermediate
     note    = raw muonic partial channel, not total K lifetime; tree-level intermediate for kaon_muonic_partial_lifetime_s
     comparison = partial reference = 12.380 ns / 0.6356; uncertainty from 0.020 ns and BR error 0.0011 in quadrature, rounded up; raw model is context only
     exp  = 1.947765e-8 ± 4.612000e-11  (pdg_2024_k_mu2_inclusive_partial)
@@ -1006,9 +988,9 @@ PMHadronsDecay
   ! f_k_mev: model [154.560000000000000000, 154.570000000000000000] MeV
       exp 155.700000000000 ± 0.300000000000 (flag_2024); diff -1.135000000000; σ -3.79
       note: FLAG 2024 lattice ~3.8σ low; assigned fK formula
-  ! neutron_lifetime_predicted_s: model [923.370000000000000000, 923.390000000000000000] s
-      exp 878.400000000000 ± 0.500000000000 (pdg_2024); diff 44.980000000000; σ +89.96
-      decay: inclusive beta-channel lifetime approximation; n -> p e nubar [gamma]; continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; raw V_ud squared times shared R = 32/33; g_A = 5/4
+  ! neutron_lifetime_predicted_s: model [921.950000000000000000, 921.980000000000000000] s
+      exp 878.400000000000 ± 0.500000000000 (pdg_2024); diff 43.565000000000; σ +87.13
+      decay: inclusive beta-channel lifetime approximation; n -> p e nubar [gamma]; continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 5/4
       note: continuum route: the emitted electron is not confined, so its modes are the continuum limit of the lattice; phase space as for the muon, Fermi factor to first order (full factor 922.9 s); remaining gap: g_A (5/4 vs 1.2754) and the low-energy radiative correction
   ! pion_lifetime_predicted_s: model [0.000000026159200000, 0.000000026160200000] s
       exp 2.603620e-8 ± 5.001000e-12 (pdg_2024_pi_mu2_inclusive_partial); diff 1.234975e-10; σ +24.69
@@ -1025,13 +1007,9 @@ PMHadronsDecay
       decay: ratio of muonic partial widths; K_mu2 / pi_mu2 [gamma] comparison; two-body tree ratio times (1 + delta_K)/(1 + delta_pi) (supplied); E8 V_us/V_ud; G_F and the dressing cancel; f_K/f_pi = 70/59
       note: G_F, m_mu^2 and the dressing cancel; |V_us|^2/|V_ud|^2 and the supplied radiative difference (1 + delta_K)/(1 + delta_pi) = 0.9932 (arXiv:1509.02220); the residual is f_K/f_pi = 70/59 against FLAG 1.1934; compare like partial widths
       comparison: ratio uses both muonic branching fractions; uncertainty propagated from frozen lifetimes/branches in quadrature, rounded up; input correlations unavailable
-  · neutron_lifetime_unified_s: model [948.690000000000000000, 948.700000000000000000] s
-      exp 878.400000000000 ± 0.500000000000 (pdg_2024); diff 70.295000000000; σ +140.59
-      decay: total beta-channel lifetime; n -> p e nubar; finite-cube spectral template; no Coulomb or outer radiation; raw V_ud squared times shared R = 32/33; comparison stage
-      note: 3x3x3 spectral template (comparison): the continuum route without Coulomb to 0.6%; see neutron_lifetime_predicted_s
   · kaon_finite_lifetime_s: model [0.000000019800000000, 0.000000021200000000] s
       exp 1.947765e-8 ± 4.612000e-11 (pdg_2024_k_mu2_inclusive_partial); diff 1.022341e-9; σ +22.16
-      decay: inverse muonic partial width; K+ -> mu+ nu; two-body tree; all finite modes open; raw V_us squared; shared R and finite radiation omitted; intermediate
+      decay: inverse muonic partial width; K+ -> mu+ nu; two-body tree; all finite modes open; raw V_us squared; no radiative factor; intermediate
       note: raw muonic partial channel, not total K lifetime; tree-level intermediate for kaon_muonic_partial_lifetime_s
       comparison: partial reference = 12.380 ns / 0.6356; uncertainty from 0.020 ns and BR error 0.0011 in quadrature, rounded up; raw model is context only
   ✓ neutral_pion_finite_lifetime_s: model [0.000000000000000084, 0.000000000000000085] s
@@ -1080,10 +1058,10 @@ PMCosmology
       exp 5.360000000000 ± 0.050000000000 (planck2018); diff -0.193333333334; σ -3.87
       note: raw ratio before correction; not scored, compare omega_ratio
 
-80 comparisons over 72 values:
+80 comparisons over 71 values:
   |σ| ≤ 1: 53   |σ| ≤ 2: 71   |σ| ≤ 3: 73
-  13 context references not scored (·): uncorrected intermediates, the superseded Jarlskog proposal, CMB references for late-universe values.
-  60 values have no experimental reference (proved intervals only).
+  12 context references not scored (·): uncorrected intermediates, the superseded Jarlskog proposal, CMB references for late-universe values.
+  58 values have no experimental reference (proved intervals only).
 
 χ² diagnostic by owning module (scored references only):
   χ² = Σ(pull²); reduced χ² = χ²/N; nominal dof = N, with no fitted parameters subtracted.
@@ -1094,10 +1072,10 @@ PMCosmology
   PMElementaryParticlesDecay: N = 5; χ² = 9.187; reduced χ² = 1.837
   PMFlavor: N = 20; χ² = 54.278; reduced χ² = 2.713
   PMHadrons: N = 7; χ² = 1.126; reduced χ² = 0.160
-  PMHadronsDecay: N = 14; χ² = 8802.938; reduced χ² = 628.781
+  PMHadronsDecay: N = 14; χ² = 8301.774; reduced χ² = 592.983
   PMAtoms: N = 2; χ² = 3.353; reduced χ² = 1.676
   PMCosmology: N = 6; χ² = 1.973; reduced χ² = 0.328
-  All selected: N = 80; χ² = 8942.553; reduced χ² = 111.781
+  All selected: N = 80; χ² = 8441.389; reduced χ² = 105.517
 
 ==================== Summary (e8p --summary) ====================
 
@@ -1114,10 +1092,10 @@ frozen `H₀`/`S₈` inputs); each such row names it in the `measured inputs` co
 
 ## Scoreboard
 
-- 132 values with proved enclosures; 72 have a measured reference.
+- 129 values with proved enclosures; 71 have a measured reference.
 - 80 scored comparisons: |σ| ≤ 1: **53**, |σ| ≤ 2: **71**, |σ| ≤ 3: **73**.
 - Of these, 77 use no measured input beyond the units: |σ| ≤ 1: **50**, ≤ 2: **68**, ≤ 3: **70**. The rest name their measured anchor in the `measured inputs` column.
-- 13 references shown for context and not scored (see below).
+- 12 references shown for context and not scored (see below).
 - Nuclear masses (`--masses`): 31 nuclei, |z| ≤ 1: 11, ≤ 2: 23, ≤ 3: 29 in units of the ledger's stable-line scatter (5.0 m_e).
 - Nuclear shell closures (`--shells`): [2, 8, 20, 28, 50, 82, 126]; measured magic numbers [2, 8, 20, 28, 50, 82, 126].
 - Atomic ground-state multiplicity, Hund's first rule (`--periodic-table`): 50 of 54 match.
@@ -1143,7 +1121,7 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `vev` | 246.2196381 | 246.2196500 ± 6.0e-5 | GeV | 7 | -0.20 | — | navas_review_2024 | `PMConstants.ElectroweakBounds.vev_bounds` |
 | `muon_ratio` | 206.7682722 | 206.7682770 ± 2.4e-5 | dimensionless | 7 | -0.20 | — | liu_lampf_1999_moment_ratio | `PMFermionConstants.Values.muon_value` |
 | `muon_ratio` | 206.7682722 | 206.7682827 ± 4.6e-6 | dimensionless | 7 | -2.28 | — | mohr_codata_2025 | `PMFermionConstants.Values.muon_value` |
-| `pion_plus_mev` | 139.570411 | 139.570390 ± 1.8e-4 | MeV | 6 | +0.11 | — | pdg_2024 | `PMHadrons.MesonMasses.pionPlus_mev_value` |
+| `pion_plus_mev` | 139.570411 | 139.570390 ± 1.8e-4 | MeV | 6 | +0.11 | — | pdg_2024 | `PMHadrons.CompositeMasses.pionPlus_mev_value` |
 | `fermi_constant` | 1.16637900e-5 | 1.16637880e-5 ± 6.0e-12 | GeV^-2 | 6 | +0.33 | — | navas_review_2024 | `PMConstants.ElectroweakBounds.fermi_bounds` |
 | `tau_ratio` | 3477.3650 | 3477.3600 ± 0.18 | dimensionless | 5 | +0.02 | — | pdg_2024 | `PMFermionConstants.Values.tau_value` |
 | `kaon_plus_mev` | 493.67624 | 493.67700 ± 0.016 | MeV | 5 | -0.05 | — | pdg_2024 | `PMHadrons.CompositeMasses.kaonPlus_mev_value` |
@@ -1207,7 +1185,7 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `ckm_s13` | 0.003607 | 0.003820 ± 2.0e-4 | dimensionless | 1 | -1.07 | — | pdg_2024 | `PMFlavor.Values.ckmS13_bounds` |
 | `sin2_theta23` | 0.5748 | 0.5610 ± 0.012 | dimensionless | 1 | +1.15 | — | esteban_nufit-60_2024_no_ic19 | `PMFlavor.Values.pmnsSin2_bounds` |
 | `kaon_pion_width_ratio` | 1.309 | 1.336 ± 0.0031 | dimensionless | 1 | -8.43 | — | pdg_2024_inclusive_muonic_partial_ratio | `PMHadronsDecay.ChargedCurrentRate.kaonPionRatioRadiative_bounds` |
-| `neutron_lifetime_predicted_s` | 923.3 | 878.4 ± 0.50 | s | 1 | +89.96 | — | pdg_2024 | `PMHadronsDecay.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds` |
+| `neutron_lifetime_predicted_s` | 921.9 | 878.4 ± 0.50 | s | 1 | +87.13 | — | pdg_2024 | `PMHadronsDecay.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds` |
 | `wolf_rho` | 0.141 | 0.159 ± 0.0095 | dimensionless | 0 | -1.89 | — | navas_review_2024 | `PMFlavor.Values.wolfRho_bounds` |
 | `sin2_theta23` | 0.574 | 0.470 ± 0.017 | dimensionless | 0 | +6.16 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
 
@@ -1215,7 +1193,7 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 
 | quantity | E8 (proved, midpoint) | measured | unit | digits | σ | measured inputs | reference | Lean theorem |
 |---|---:|---:|---|---:|---:|---|---|---|
-| `neutron_lifetime_predicted_s` | 923.3 | 878.4 ± 0.50 | s | 1 | +89.96 | — | pdg_2024 | `PMHadronsDecay.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds` |
+| `neutron_lifetime_predicted_s` | 921.9 | 878.4 ± 0.50 | s | 1 | +87.13 | — | pdg_2024 | `PMHadronsDecay.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds` |
 | `pion_lifetime_predicted_s` | 2.6159e-8 | 2.6036e-8 ± 5.0e-12 | s | 2 | +24.69 | — | pdg_2024_pi_mu2_inclusive_partial | `PMHadronsDecay.ChargedCurrentRate.pionMuLifetimeSeconds_bounds` |
 | `kaon_pion_width_ratio` | 1.309 | 1.336 ± 0.0031 | dimensionless | 1 | -8.43 | — | pdg_2024_inclusive_muonic_partial_ratio | `PMHadronsDecay.ChargedCurrentRate.kaonPionRatioRadiative_bounds` |
 | `sin2_theta23` | 0.574 | 0.470 ± 0.017 | dimensionless | 0 | +6.16 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
@@ -1239,22 +1217,19 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 | `r_tau_dressed` | inclusive hadronic width ratio; tau -> hadrons / tau -> e nu nubar | massless pair dressing h, strange dimension-two correction through the last known order, next term bounded, delta_NP interval; undressed or uniformly dressed first-row CKM reading | PDG 2024 inclusive R_tau = 3.64(12); the same reference is used for both CKM readings |
 | `tau_lifetime_s_undressed` | total lifetime; tau -> all | B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading | PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings |
 | `tau_lifetime_s_dressed` | total lifetime; tau -> all | B_e from the inclusive hadronic width; E8 muon lifetime and tau/muon electronic-width ratio; undressed or uniformly dressed first-row CKM reading | PDG 2024 and HFLAV tau lifetime 290.3(5) fs; quoted for both CKM readings |
-| `neutron_lifetime_e8` | total beta-channel lifetime; n -> p e nubar | finite-cube spectral template; no Coulomb or radiative dressing; unmargined finite channel; comparison stage |  |
 | `muon_lifetime_s` | total lifetime; mu -> e nu nubar | contact width, massive electron phase factor, radiative factor through three loops (H1 proved, running from RunningCoefficients, H2 photonic part supplied, tau loop, X3 = -18.3(1.6), muon loop at third order), orders 4-6 bounded, hadronic allowance, W propagator (E8 M_W); E8 G_F and the canonical muon row; hadronic terms are a model allowance, not an E8 input | lifetime average used in arXiv:2607.02657 eq. (20), 2.1969811(22) us; MuLan 2.1969803(22) us and PDG 2024 displayed separately |
-| `neutron_lifetime_s` | total beta-channel lifetime; n -> p e nubar | finite-cube spectral template; no Coulomb or radiative dressing; unmargined finite channel; comparison stage |  |
-| `neutron_lifetime_predicted_s` | inclusive beta-channel lifetime approximation; n -> p e nubar [gamma] | continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; raw V_ud squared times shared R = 32/33; g_A = 5/4 |  |
+| `neutron_lifetime_predicted_s` | inclusive beta-channel lifetime approximation; n -> p e nubar [gamma] | continuum; leading Coulomb; outer radiation, axial EM matching and recoil omitted; dressed q^2 V_ud^2 times (1 + Delta_R^V), Delta_R^V = 0.02467 supplied; g_A = 5/4 |  |
 | `pion_lifetime_predicted_s` | inverse muonic partial width; pi+ -> mu+ nu [gamma] comparison | two-body tree times the full radiative correction (supplied delta_pi = 0.0176); E8 G_F; dressed CKM q^2\|V_ud\|^2 (q^2 = 515/516); each factor counted once | partial reference = 26.033 ns / 0.9998770; uncertainty from 0.005 ns and BR error 0.0000004 in quadrature, rounded up; input correlations unavailable |
 | `kaon_muonic_partial_lifetime_s` | inverse muonic partial width; K+ -> mu+ nu [gamma] | two-body tree times the full radiative correction (supplied delta_K = 0.0107); E8 G_F; dressed CKM q^2\|V_us\|^2 (q^2 = 515/516); each factor counted once | partial reference = 12.380 ns / 0.6356; uncertainty from 0.020 ns and BR error 0.0011 in quadrature, rounded up; shares comparison inputs with the scored kaon/pion width ratio |
 | `kaon_pion_width_ratio` | ratio of muonic partial widths; K_mu2 / pi_mu2 [gamma] comparison | two-body tree ratio times (1 + delta_K)/(1 + delta_pi) (supplied); E8 V_us/V_ud; G_F and the dressing cancel; f_K/f_pi = 70/59 | ratio uses both muonic branching fractions; uncertainty propagated from frozen lifetimes/branches in quadrature, rounded up; input correlations unavailable |
-| `neutron_lifetime_unified_s` | total beta-channel lifetime; n -> p e nubar | finite-cube spectral template; no Coulomb or outer radiation; raw V_ud squared times shared R = 32/33; comparison stage |  |
-| `pion_finite_width` | muonic partial width; pi+ -> mu+ nu | two-body tree; all finite modes open; no V_ud factor or 32/33 correction; intermediate |  |
-| `pion_finite_lifetime` | inverse muonic partial width; pi+ -> mu+ nu | two-body tree; all finite modes open; no V_ud factor or 32/33 correction; intermediate |  |
-| `kaon_finite_width` | muonic partial width; K+ -> mu+ nu | two-body tree; all finite modes open; raw V_us squared; shared R and finite radiation omitted; intermediate |  |
-| `kaon_finite_lifetime` | inverse muonic partial width; K+ -> mu+ nu | two-body tree; all finite modes open; raw V_us squared; shared R and finite radiation omitted; intermediate |  |
+| `pion_finite_width` | muonic partial width; pi+ -> mu+ nu | two-body tree; all finite modes open; no CKM or radiative factor; intermediate |  |
+| `pion_finite_lifetime` | inverse muonic partial width; pi+ -> mu+ nu | two-body tree; all finite modes open; no CKM or radiative factor; intermediate |  |
+| `kaon_finite_width` | muonic partial width; K+ -> mu+ nu | two-body tree; all finite modes open; raw V_us squared; no radiative factor; intermediate |  |
+| `kaon_finite_lifetime` | inverse muonic partial width; K+ -> mu+ nu | two-body tree; all finite modes open; raw V_us squared; no radiative factor; intermediate |  |
 | `neutral_pion_finite_width` | two-photon partial width; pi0 -> gamma gamma | leading anomaly formula; supplied triangle-loop normalization; no Dalitz or other channels in this width |  |
 | `neutral_pion_finite_lifetime` | inverse two-photon partial width; pi0 -> gamma gamma | leading anomaly formula; supplied triangle-loop normalization; no Dalitz or other channels in this width |  |
-| `pion_finite_lifetime_s` | inverse muonic partial width; pi+ -> mu+ nu | two-body tree; all finite modes open; no V_ud factor or 32/33 correction; intermediate |  |
-| `kaon_finite_lifetime_s` | inverse muonic partial width; K+ -> mu+ nu | two-body tree; all finite modes open; raw V_us squared; shared R and finite radiation omitted; intermediate | partial reference = 12.380 ns / 0.6356; uncertainty from 0.020 ns and BR error 0.0011 in quadrature, rounded up; raw model is context only |
+| `pion_finite_lifetime_s` | inverse muonic partial width; pi+ -> mu+ nu | two-body tree; all finite modes open; no CKM or radiative factor; intermediate |  |
+| `kaon_finite_lifetime_s` | inverse muonic partial width; K+ -> mu+ nu | two-body tree; all finite modes open; raw V_us squared; no radiative factor; intermediate | partial reference = 12.380 ns / 0.6356; uncertainty from 0.020 ns and BR error 0.0011 in quadrature, rounded up; raw model is context only |
 | `neutral_pion_finite_lifetime_s` | inverse two-photon partial width; pi0 -> gamma gamma | leading anomaly formula; supplied triangle-loop normalization; no Dalitz or other channels in this width | partial reference = 8.43e-17 s / 0.98823; uncertainty from 0.13e-17 s and BR error 0.00034 in quadrature, rounded up; input correlations unavailable |
 
 ## Shown, not scored
@@ -1272,10 +1247,9 @@ Unknown correlations and omitted physical corrections are not supplied as fitted
 | `w_mass_uncorrected` | 78.965000 | 80.433500 ± 0.0094 (cdf_2022) | uncorrected (tree-level); not scored, compare w_ratio |
 | `z_mass_uncorrected` | 89.575000 | 91.187600 ± 0.0021 (pdg_2024) | uncorrected (tree-level); not scored, compare w_ratio |
 | `kaon_muonic_partial_lifetime_s` | 1.9969600e-8 | 1.9477658e-8 ± 4.6e-11 (pdg_2024_k_mu2_inclusive_partial) | E8 G_F, f_K = v/1593 and dressed \|V_us\|; supplied full radiative correction delta_K = 0.0107 (arXiv:1509.02220); shares comparison inputs with the scored kaon/pion width ratio |
-| `neutron_lifetime_unified_s` | 948.69500 | 878.40000 ± 0.50 (pdg_2024) | 3x3x3 spectral template (comparison): the continuum route without Coulomb to 0.6%; see neutron_lifetime_predicted_s |
 | `kaon_finite_lifetime_s` | 2.0500000e-8 | 1.9477658e-8 ± 4.6e-11 (pdg_2024_k_mu2_inclusive_partial) | raw muonic partial channel, not total K lifetime; tree-level intermediate for kaon_muonic_partial_lifetime_s |
 
-60 further values have proved enclosures and no measured reference (`e8p` lists them).
+58 further values have proved enclosures and no measured reference (`e8p` lists them).
 
 ==================== Nuclear graph (e8p --nuclear) ====================
 
