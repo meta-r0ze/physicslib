@@ -111,6 +111,31 @@ a missing colour system (see "Is there a colour system at the hadron level?").
 FC's `−1 − χ` does not apply to a closed singlet: its reference is in-band and colour restores no
 boundary reference (`BoundaryCredits.colour_requires_nothing`). The `2.7 mₑ` remainder is this term.
 
+## The nucleon ledger by Paper III's three nested rules (review, 2026-12-10)
+
+The hadrons are not the first composite. The muon (FC `RowRecord`), hydrogen (PMAtoms
+`HydrogenInterface`) and FC's subsystems are built the same way, and the rules exist upstream:
+`PersistenceMechanics.CapacityPartitioning`, `ReversibleEncoding`, `ImpedanceMatching`, packaged once
+in PMAction `Execution.CompositeExecution` (interface: `overhead`/`capacity`, `label`/`ref`,
+`incident`/`reserve`/`source`/`load`, plus the whole's own record with six pillars).
+`NucleonInterface.nucleon` already instantiates it (overhead `Δ`, colour labels relative to part 0,
+no colour flux out). **What is missing:** the mass ledger does not read its terms from that
+interface, as FC's rows read theirs from the subsystem rules. Tonight's results fall into the rules:
+
+| Nested rule | Interface field | Ledger term | Source |
+| --- | --- | --- | --- |
+| Capacity Partitioning | `overhead`, `capacity` | hold `Δ²` (closed), line parts `σℓ/2` cells | `ClosedHold`, `HadronForm.lineCost` |
+| Reversible Encoding | `label`, `ref` | reference `−1/D` (colour read relative to one cell); covering `−πD` (orientation read relative to the pair) | `SingletReference`, `NucleonBase.base_residual_pair_covering` |
+| Impedance Matching | `incident`, `source`, `load` | colour: none (`no_flux_admissible`); electric: the proton's charge load `−α(D+1/D)` (its flux crosses the boundary, `proton_flux_no_floor`); an external probe (μ) is read at the whole's interface | `NucleonInterface`; candidate |
+| the whole's record | `whole` | `σ·Toll` legs, `Margin/χ` | `TollGovernor`, `HadronRest` |
+
+Not placed yet: the neutron's `σ/2` (it stands where the proton's charge load stands, so it is
+probably the neutral case of the same Impedance row). Next: a `NucleonLedger` module that defines
+each term from the interface fields and proves the sum equals `CompositeMasses.proton` /
+`neutron`. The magnetic-inertia item (the parts' magnetic inertia is the whole's share `M/3`) is
+the Impedance row for an external probe together with Capacity Partitioning of the whole's mass
+reading over its three parts.
+
 ## The colour system (tests, 2026-12-10)
 
 Hypothesis: a hadron holds a third system besides its parts and its whole, the colour field that
