@@ -1,27 +1,39 @@
 import PMAtoms.Invariants
-import PMHadrons.CompositeMasses
+import PMHadrons.NucleonLedger
 import Mathlib.Tactic
 
 /-!
-# Link weights from the composite-mass terms
+# Link weights from the nucleon ledger
 
-The proton/neutron masses contain `−πD` and `+σ/2`. Those are the same terms used
-for the line/ring link weights:
+The nuclear link weights reuse the nucleon's covering (Encoding row, the binding
+Protocol's saving) and its boundary term (Impedance row). See PMHadrons OVERVIEW,
+"The composite as three nested systems". The common weight reads the covering
+with its sign reversed: `mapWeight_eq_covering`. The splitting is the neutron's
+boundary term: `boundaryWeight_eq_boundary`.
 
-`pp = πD`, `pn = πD − σ/2`, `nn = πD + σ/2`.
-
-This module proves the connection to the actual `CompositeMasses` formulas.
+The existing names remain: `pp = mapWeight`, `pn = mapWeight - boundaryWeight`,
+`nn = mapWeight + boundaryWeight`. `mapWeight` is the covering weight; its Map
+label is still open (PMHadrons TODO section 1, "One label"). These equalities
+identify existing terms. They do not derive a new link price or change a value.
 -/
 
 noncomputable section
 namespace PMAtoms
 open PMHadrons.CompositeMasses
 
-/-- The map term `πD`, the common link weight. -/
+/-- The covering weight `πD`. The existing Map label remains open. -/
 def mapWeight : ℝ := Real.pi * (D : ℝ)
 
 /-- The boundary term `σ/2`, the hetero/homo splitting. -/
 def boundaryWeight : ℝ := (σ : ℝ) / 2
+
+/-- The common weight is the nucleon's covering saving with the sign reversed. -/
+theorem mapWeight_eq_covering : mapWeight = -PMHadrons.NucleonLedger.covering := by
+  simp [mapWeight, PMHadrons.NucleonLedger.covering]
+
+/-- The splitting weight is the neutron's boundary term. -/
+theorem boundaryWeight_eq_boundary :
+    boundaryWeight = PMHadrons.NucleonLedger.boundary .neutron := rfl
 
 def ppWeight : ℝ := mapWeight
 def pnWeight : ℝ := mapWeight - boundaryWeight

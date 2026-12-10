@@ -2,6 +2,8 @@
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
+- Settle the `LinkWeights.mapWeight` pillar label with PMHadrons TODO §1, "One label". The weight equals the nucleon covering with its sign reversed (`mapWeight_eq_covering`); keep one label when the mechanism is settled.
+
 - Derive whole Toll and Margin counts and the shared-link residual from the nucleus and atom configurations (`LevelBudget.footprint`).
 
 **Open.** The bulk: with both isospin terms present the stable-line masses are `≈ 110 m_e`
