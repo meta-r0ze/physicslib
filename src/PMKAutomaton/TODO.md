@@ -19,9 +19,10 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
    **The joint execution, first layer (`MaximinRefresh`).** The balanced service witness, its
    run lengths, stream gaps and structural idle uniqueness are proved. Stream uniqueness remains
    the tool's exhaustive check. Turning probability maximin into this latency objective is a
-   reading, not `PersistenceMaximin.maximin_iff` itself. Left: name the streams, assign the
-   reference's ownership and primitive cadence, then place the charged-current changes and their
-   transport. A service schedule alone supplies no carrier operation or phase.
+   reading, not `PersistenceMaximin.maximin_iff` itself. The tool checks all 24 stream namings:
+   eight attain a four-slot worst wait, in two tied families (sector-alternating or
+   direction-alternating). Left: assign the reference's ownership and primitive cadence, then
+   place the charged-current changes and their transport. A service schedule alone supplies no carrier operation or phase.
 2. **Map: colour evolution.** The two readings `ColourMap` uses now have support: (b) colour is
    read only through a partner (`ColourMap.lone_colour_no_readout`: gauge invariance leaves no
    readout of a lone colour vector; `pair_readout_invariant`), and (a) an uncorrected colour
@@ -55,6 +56,8 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
   forward composition within their event model; they do not construct the carrier/slot map.
 
 ## Node machine
+
+- **Stream naming.** Supply the service-to-port/bank/wall map and primitive input/output deadline that selects between the tied sector-alternating and direction-alternating stream orders.
 
 - **Adjacency execution.** Construct an admitted joint carrier/wall/slot execution whose class-2 hop starts with the reference maintenance primitive and whose class-1 hop has one node entry and one exit.
 

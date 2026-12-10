@@ -20,6 +20,22 @@ check in tools/refresh_maximin_schedule.py; Lean checks the witness's gaps.
 This is a service schedule, not an admitted primitive execution. Sector,
 outer wall, carrier operation, ownership and transport phase remain separate
 inputs. No spectral mode or spin half-angle is assigned to a service here.
+
+## Naming the streams
+
+The tool checks all 24 sector/direction namings on the fixed idle pattern.
+Eight minimize the combined worst real-slot gap at four slots. They split
+into sector-alternating and direction-alternating families; their sector and
+direction worst gaps are respectively (3,4) and (4,3). Merely quotienting by
+cyclic renaming loses the offset relative to the unique short idle gap.
+
+`RingReceiver` routes retained ports; `RecordTransport.tick_fifo` orders a
+supplied buffer. Neither identifies input/output ports with these direction
+addresses (which select classes through `serviceClass`). `CarrierEvents`
+supplies reflection matrices, not their scheduled order. The weak refresh
+acts on one Packet bank, while reference stationarity fixes a Sites wall.
+No bank/port/wall-to-service map or deadline breaks the two-family tie.
+The equivalence `streamOf` therefore remains a parameter.
 -/
 noncomputable section
 namespace PMKAutomaton.MaximinRefresh
