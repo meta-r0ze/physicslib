@@ -32,6 +32,12 @@ fixed here. These entries do not change the nucleon mass ledger.
 
 The whole's own record (`CompositeExecution.whole`) carries no mass term: it carries persistence
 (the proton's `HandoffUpdate.closed`; a whole that fails Margin decays).
+
+The boundary row read as content and electromagnetism (a reading under test, PMHadrons TODO §1):
+the neutron's `σ/2` is `D − (σ − χ)/χ` at the E8 values (`neutron_boundary_split`), one more `d`
+(`dContent`, `2.044` MeV) less the proton's leading self-energy (`protonSelfEnergyCount`, `0.766`
+MeV). The charged pion's self-energy count is `σ + D = 9` (`pionSelfEnergyCount_eq`, `4.599` MeV;
+lattice `4.60(20)`).
 -/
 
 noncomputable section
@@ -169,5 +175,40 @@ theorem neutron_minus_proton_systems :
     ledger .neutron - ledger .proton =
       (boundary .neutron - boundary .proton) + (binding .neutron - binding .proton) := by
   simp only [ledger]; ring
+
+/-! ## The boundary row as content and electromagnetism (reading under test)
+
+PMHadrons TODO §1, "Lead: the boundary row is electromagnetism plus content". Compared with lattice
+QCD+QED, not derived: n − p is one more `d` (content) less the proton's electromagnetic
+self-energy; π⁺ − π⁰ is almost all electromagnetic. -/
+
+/-- Content: one more `d` carrier, `D` electron masses (`2.044` MeV). -/
+def dContent : ℝ := (D : ℝ)
+
+/-- The proton's leading electromagnetic self-energy count, `(σ − χ)/χ` electron masses
+(`0.766` MeV). -/
+def protonSelfEnergyCount : ℝ := ((sigma : ℝ) - (chi : ℝ)) / (chi : ℝ)
+
+/-- The charged pion's electromagnetic self-energy count, `σ + D` electron masses (`4.599` MeV). -/
+def pionSelfEnergyCount : ℝ := (sigma : ℝ) + (D : ℝ)
+
+theorem neutron_boundary_split :
+    boundary .neutron = dContent - protonSelfEnergyCount := by
+  simp only [boundary, dContent, protonSelfEnergyCount]
+  rw [sigma_eq, D_eq, chi_eq]
+  norm_num
+
+theorem boundary_split :
+    boundary .neutron - boundary .proton =
+      dContent - (protonSelfEnergyCount -
+        PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))) := by
+  simp only [boundary, dContent, protonSelfEnergyCount]
+  rw [sigma_eq, D_eq, chi_eq]
+  ring
+
+theorem pionSelfEnergyCount_eq : pionSelfEnergyCount = 9 := by
+  simp only [pionSelfEnergyCount]
+  rw [sigma_eq, D_eq]
+  norm_num
 
 end PMHadrons.NucleonLedger
