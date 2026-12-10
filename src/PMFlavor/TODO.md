@@ -59,7 +59,7 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
     cancel in every reduced coupling (`PMAction.WallHopPhase.quarter_turns_cancel`).
   * Not from counting alone (tested 2026-12-10): forward composition (`EventTransfer.counted_event_corner`)
     fixes the order inside the event but leaves Φ free; "distinct events add in probability" gives
-    γ = 90° (excluded); the α = 90° split is not a counting statement (`forward_corner`).
+    γ = 90° (excluded); the α = 90° split is a removal count, not an added event (lead below).
   * Not from carrier translations or the schedule alone: `tools/cycle_carrier_phase.py` (translations,
     no rotation path), `PMKAutomaton.MaximinRefresh` (service times, no transport).
   * Quick tests (2026-12-10), all negative: an aperture `χ + iσ` gives the supplied δ but |V_cb|
@@ -69,6 +69,18 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
     event's reverse jump `−κ̄₁` (other wall's orientation; `EventTransfer.fc_corner`). "Opposite walls
     do not interfere" and "base `V_us V_cb` orthogonal to `V_ub`" both give γ = 90°, excluded.
     **Open question:** the relative phase Φ between `κ₀κ₂` and `−κ̄₁` inside `V_td` (data: about 67°).
+  * **Lead (2026-12-10, cheap test, no fit): the reverse jump removes weight from the forward
+    two-step.** Toll counts in probability (`EventCount.expected_count_linear`). A removal of
+    transitions `A ⊆ B` lowers the count by `prob A`; this is the only minus sign
+    (`EventCount.removal_subtracts`). Read on entry `0 ← 2`: `|V_td|² = |κ₀κ₂|² − |κ₁|²`. With
+    `fc_corner` this gives `cos Φ = |κ₁|/|κ₀κ₂|`, Φ = `67.10°` (the α = 90° reading). The subset
+    condition `|κ₁| ≤ |κ₀κ₂|` holds (ratio `0.39`). The third ordering (the undo as the whole) is
+    impossible. The excluded "distinct events add" test booked the same conjugate event as an
+    addition (γ = 90°). The conjugate event still pays its own toll (`RouteCount.eventCount`); the
+    toll ledger and the transferred-weight ledger are separate. Left: derive the `A ⊆ B` premise
+    (the reverse jump's transitions are part of the two-step's on that entry), prove the corner in
+    `EventTransfer`, then replace the supplied δ in `CKM`. The sign branch (Φ or −Φ) stays with the
+    CP-orientation readout.
   * Node-motion test (`NodeHopPhase`): `ExchangeAxis.spinor_touch` concerns the internal/reference
     axis, not the spacetime clock component. The existing internal embedding has zero spacetime
     chart components. A clock-axis beta coefficient and the extra-wall directed hop have zero
