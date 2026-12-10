@@ -49,3 +49,4 @@ import PMElementaryParticlesDecay.RecordNormalization
 /-! Elementary-particle decays: the mass-free rate machinery (contact widths, phase factors,
 measures, survival law, transitions) and the widths on the Tier Ladder rows (registry, muon, tau
 leptonic). Sits above PMFermionConstants and below PMFlavor. -/
+import PMElementaryParticlesDecay.Quadrature
