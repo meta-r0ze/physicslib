@@ -56,8 +56,9 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
 
 - **Closure switch.** Left: the nucleon's `CompositeExecution` satisfies
   `CorrectionsII.SplitPricing` (the saving in the whole, the inclusion in the pair).
-- **Line-part rule.** "A part's cover is read up to the composite's state identity" (closed: `σ/2`)
-  as a theorem rather than a docstring reading.
+- **Line-part rule.** `Closes x` only constrains the signs of `netCover`; it does not supply a composite configuration space, a fixed-point-free boundary flip, or a held reading invariant under that flip.
+  `StateIdentity.involution_orbit_card` counts a supplied distinct pair and `PersistenceCounts.toll_identity` counts the concrete vertex pair; neither identifies a part's cover with those indistinguishable returns, nor proves that an open composite has only one valid return.
+  Derive this composite/held-reading/part-cover bridge and the open singleton contract before using orbit cardinality to justify `orientationOrbit` and division by two in `lineCost`.
 - **Isospin family.** Test any rule for the rests on the Coleman–Glashow relation
   `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data: `6.85` against `6.79` MeV) before deriving single rests.
 
