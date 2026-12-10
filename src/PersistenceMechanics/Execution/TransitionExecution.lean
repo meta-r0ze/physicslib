@@ -19,6 +19,9 @@ state (`carry_start`). The products are free: a bound set of products is one
 * `Holds`: `before` is viable until the handoff and every product persists.
 * `history_viable`: then the joined history reads as viable at every tick: `before` up to the
   handoff, each product from it on.
+* Decay chains: a product that decays is the `before` of its own transition, so it need only be
+  viable until that transition's handoff (`HoldsUntil`, `ChainHolds`; `holdsUntil_of_holds`,
+  `ChainHolds.product_viableUntil`). `Holds` is the case where every product persists.
 
 Heavy objects are composites, not records (on a substrate whose single record has a bounded
 capacity), so they are `CompositeExecution`s. `CompositeTransition` is the same shape with a composite `before`:
@@ -95,6 +98,28 @@ theorem product_pillars (x : TransitionExecution E P n) (h : x.Holds) (i : Fin n
       Protocol (x.products i).model ∧ Toll (x.products i).model ∧
         Governor (x.products i).model :=
   (x.products i).six_pillars (h.2 i)
+
+/-- **A transition whose products need only last until their own handoffs** `life i`. -/
+def HoldsUntil (x : TransitionExecution E P n) (life : Fin n → ℕ) : Prop :=
+  x.before.ViableUntil x.handoff ∧ ∀ i, (x.products i).ViableUntil (life i)
+
+/-- `Holds` gives `HoldsUntil` for every choice of product lifetimes. -/
+theorem holdsUntil_of_holds (x : TransitionExecution E P n) (h : x.Holds) (life : Fin n → ℕ) :
+    x.HoldsUntil life :=
+  ⟨h.1, fun i => (x.products i).viableUntil_of_persists (h.2 i) (life i)⟩
+
+/-- **A two-step chain**: product `j` of `x` is the `before` of `y`; the other products persist and
+`y` holds. -/
+def ChainHolds (x : TransitionExecution E P n) (j : Fin n) {m : ℕ} (y : TransitionExecution E P m)
+    (_hy : y.before = x.products j) : Prop :=
+  x.before.ViableUntil x.handoff ∧ (∀ i, i ≠ j → (x.products i).Persists) ∧ y.Holds
+
+/-- **In a chain the decaying product is viable until its own handoff.** -/
+theorem ChainHolds.product_viableUntil (x : TransitionExecution E P n) (j : Fin n) {m : ℕ}
+    (y : TransitionExecution E P m) (hy : y.before = x.products j) (h : x.ChainHolds j y hy) :
+    (x.products j).ViableUntil y.handoff := by
+  rw [← hy]
+  exact h.2.2.1
 
 end TransitionExecution
 /-! ## Transitions from a composite -/

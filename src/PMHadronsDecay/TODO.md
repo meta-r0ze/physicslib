@@ -7,8 +7,11 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 - **Decay chains.** Every channel whose products are stable is a transition (OVERVIEW,
   "Transitions"). Open: products that decay in turn (π⁺ → μ⁺ν, K⁺ → π⁺π⁰, the Δ → N π).
-  `CompositeTransition.Holds` asks every product to persist, so a chain needs a product that is
-  viable until its own handoff (a design decision, not grunt work). The Δ belongs here: it fails
+  `CompositeTransition.Holds` asks every product to persist. The chain shape is in place
+  (PersistenceMechanics `TransitionExecution.HoldsUntil`, `ChainHolds`: a decaying product is the
+  `before` of its own transition and need only be viable until its handoff). Left: instantiate
+  π⁺ → μ⁺ν → e⁺νν̄ (PMHadronsDecay `PionTransition`, Decay `MuonTransition`), and the same shape for a
+  composite `before` if needed. The Δ belongs here: it fails
   Margin against N π (strong), so it is a transition, not a rest; PMHadrons N–Δ waits on it.
 - **The W.** The W propagator and the short-distance running (`ShortDistanceRunning`) use the W
   mass; the canonical relation is PMConstants `WZOnShell` (`mW` at `Delta r`; the tree value is
