@@ -75,6 +75,11 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
   (Encoding), the binding (an open composite: holonomy or return coordination?), the boundary
   (electromagnetism, content). π⁰'s remainder after the hold is `−9.929 mₑ` (data `±0.001`).
   K⁺'s `+Dπ` is the one left over by the covering rule.
+  Leads: (a) K⁰'s `−χπ/(ν−χ)` is `−χ·s₁₂` with `s₁₂ = π/(ν−χ)` the substrate's Cabibbo sine
+  (PMAction `GenerationLabel`), and the pion's `1/(ν−χ)` is `s₁₂/π`: both may be the light–strange
+  mixing read in the meson, a transfer term. (b) The nucleon's `−1/D` is one unit shared over `D`
+  colour rows (`SingletReference`); `1/(ν−χ)` has the same shape over `ν − χ` channel rows, with the
+  opposite sign (an open composite pays where a closed one is credited?). Test both from scratch.
 
 ## 2. The template's switches
 
