@@ -7,6 +7,24 @@ The masses in `CompositeMasses` and `MesonMasses` are the paper's proposed ledge
 their values match data; terms are being derived one at a time from the composite. They are
 comparison records, not tests of other results.
 
+## 0. Order of work (zoom-out, 2026-12-10)
+
+The open items fall into five patterns; work them in this order, N–Δ last, with what they give.
+1. **State identity of a composite** (§2 line-part rule, §1 closed hold). One bridge serves both: a
+   composite's configuration space, its orientation reversal, and a reading invariant under it.
+2. **One unit shared over rows.** `−1/D` is derived this way (`SingletReference`); the same shape is
+   in the pion's `1/(ν−χ)`, K⁰'s `χπ/(ν−χ)` and the `1/D` inside the proton's `D + 1/D`. Find each
+   one's unit and rows, or rule it out.
+3. **Two currencies are two systems.** The substrate's per-cell Toll and Margin are inside each
+   cell's budget; FC's per-leg `a/(1−a)` is an interface reflection series (Impedance Matching).
+   Place each nucleon Toll/Margin term in its system; the proton's `α(D + 1/D)` is FC-currency sized.
+   This also settles the `Δ²` label question (Capacity at the hadron, Margin's cone in the substrate).
+4. **Content and electromagnetism** (§1 boundary row). Content per d (`D mₑ`) against FC's light
+   rows (`m_d − m_u = 5.03 mₑ`, so a nucleon scalar charge of `0.80`), and the self-energies
+   (`σ + D`, `(σ−χ)/χ`); the proton's self-energy is a spectral quantity (Cottingham), so this meets
+   §9 and `μ*` (§6).
+5. **Mesons from scratch** (§1), using 2–4. Then N–Δ (§4).
+
 ## 1. The ledger from the three nested systems (main line)
 
 A hadron is a `PersistenceMechanics.Execution.CompositeExecution`: parts, an interface governed by Paper III's
