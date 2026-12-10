@@ -62,6 +62,13 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
     γ = 90° (excluded); the α = 90° split is not a counting statement (`forward_corner`).
   * Not from carrier translations or the schedule alone: `tools/cycle_carrier_phase.py` (translations,
     no rotation path), `PMKAutomaton.MaximinRefresh` (service times, no transport).
+  * Quick tests (2026-12-10), all negative: an aperture `χ + iσ` gives the supplied δ but |V_cb|
+    `+4.7%`; a reactive boundary `2Z + iπ` gives `0.66°`; opposite-chirality legs in `kronC` give a
+    real product (`±1`). Walls (`GenerationCurrent`): `V_ub` (entry `2 ← 0`) is the event's forward
+    jump; `V_td` (entry `0 ← 2`) is the forward two-step `κ₀κ₂` (reference wall) plus the conjugate
+    event's reverse jump `−κ̄₁` (other wall's orientation; `EventTransfer.fc_corner`). "Opposite walls
+    do not interfere" and "base `V_us V_cb` orthogonal to `V_ub`" both give γ = 90°, excluded.
+    **Open question:** the relative phase Φ between `κ₀κ₂` and `−κ̄₁` inside `V_td` (data: about 67°).
   * Node-motion test (`NodeHopPhase`): `ExchangeAxis.spinor_touch` concerns the internal/reference
     axis, not the spacetime clock component. The existing internal embedding has zero spacetime
     chart components. A clock-axis beta coefficient and the extra-wall directed hop have zero
@@ -95,7 +102,8 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
        phase; unconstrained positive repair cost favours zero flag.
     4. **Rule 3: reactive node impedance.** Supply a complex frequency response and reference load.
        `ImpedanceMatching`, `MassInterfaceCavity` and `WallImpedanceModel` currently give real
-       coefficients, not a continuous reflection phase.
+       coefficients, not a continuous reflection phase. A constant reactive boundary `2Z + iπ` is
+       already excluded (`0.66°`).
     5. **Clock/Protocol: selected program and mode.** Identify the node event with an existing
        `RootTransferPhase` / `CompletedCarrierPhase` program and derive its rate and duration.
        Those circuits exist, but a prescribed angle or a free spectral mode is not a selection.
