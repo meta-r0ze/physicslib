@@ -62,3 +62,6 @@ SM={'pi':(-3,0,0,0),'rho':(1,0,0,0),'K':(0,-3,0,1),'K*':(0,1,0,1),'phi':(0,0,1,2
 dm={'rho':775.26,'K':(493.677+497.611)/2,'K*':(891.67+895.55)/2,'phi':1019.461}
 for m in dm:
   pr=pi+S(SM[m],km)-S(SM['pi'],km); print('  %-7s %8.1f  data %8.1f (%+.2f%%)'%(m,pr,dm[m],100*(pr/dm[m]-1)))
+# HadronForm test: the paper's open line cost sigma*l cells (orbit one) against sigma*l/2 + spin
+phiA=pi+2*(2*ds)+9*line*r*r
+print('phi with open sigma*l cells + one flip: %.1f MeV (data %.1f, %+.1f%%)'%(phiA,dm['phi'],100*(phiA/dm['phi']-1)))
