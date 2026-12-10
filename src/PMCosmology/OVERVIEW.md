@@ -43,10 +43,10 @@ They do not derive the load, the response rules, or the inputs.
 ## Primordial CP input
 
 `Primordial.baryon_ratio_reduced` fixes the conversion `η_B(J) = J/(16168π)`.
-Paper IV's unitary CKM invariant `pmJ ≈ 3.02287×10⁻⁵` gives `5.951…×10⁻¹⁰`; the
+Paper IV's unitary CKM invariant `pmJ ≈ 3.000×10⁻⁵` (removal-corner phase) gives `5.90–5.91×10⁻¹⁰`; the
 older geometric `pm3J ≈ 3.08490×10⁻⁵` gives `6.073…×10⁻¹⁰`
 (`baryon_windows`). The draft reference is `(6.12 ± 0.04)×10⁻¹⁰`; the matrix
-input is ≈4.22 quoted errors away. A CP invariant alone is not an asymmetry
+input is ≈5.4 quoted errors away. A CP invariant alone is not an asymmetry
 (`conserved_baryon`).
 
 ## Persistence selection (reused from `PersistenceMechanics`)

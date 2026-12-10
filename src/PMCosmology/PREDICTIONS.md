@@ -11,7 +11,7 @@ a theorem input and not error bars of the checked tree.
 | --- | --- | --- | --- |
 | `Ω_DM/Ω_b` | `31/6 = 5.1667` | `Scaling.exact_ratios` (`darkRatio`) | Planck `5.36 ± 0.05` |
 | matter–radiation equality `z_eq` | `1075π ≈ 3377.212` (geometric proposal) | `Background.z_eq_bounds` | `z_eq ≈ 3400` (Planck) |
-| baryon asymmetry `η_B` | `J/(16168π)` → `5.951×10⁻¹⁰` (matrix `pmJ`), `6.073×10⁻¹⁰` (geometric `pm3J`) | `Primordial.baryon_windows` | Planck `(6.12 ± 0.04)×10⁻¹⁰` |
+| baryon asymmetry `η_B` | `J/(16168π)` → `5.905×10⁻¹⁰` (matrix `pmJ`), `6.073×10⁻¹⁰` (geometric `pm3J`) | `Primordial.baryon_windows` | Planck `(6.12 ± 0.04)×10⁻¹⁰` |
 | channel-overhead complement | `31/32 = 0.96875` | `Scaling.scalarIndex` | **not** a spectral tilt — a complement, no direct comparison |
 
 These are testable as-is (a measured `Ω_DM/Ω_b ≠ 31/6`, or `z_eq` far from `1075π`,
