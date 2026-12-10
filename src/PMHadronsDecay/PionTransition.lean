@@ -1,0 +1,63 @@
+import PersistenceMechanics.Execution.TransitionExecution
+import PMHadrons.MesonLines
+import PMHadrons.ChannelClass
+import PMElementaryParticlesDecay.MuonTransition
+
+/-!
+# π⁰ → e⁺e⁻ as a transition between admitted executions
+
+The same shape as the muon (Decay `MuonTransition`) and the neutron (`NeutronTransition`):
+
+* `before`: the π⁰ composite, two lines whose binding fits their slack (PMHadrons `MesonLines`,
+  `pion0_binding_holds`; `RowRecord.linesComposite` with capacity `0`);
+* products: the electron and the positron, light records at the physical tick;
+* `carry`: each product starts at its own start.
+
+`pion0Transition_holds`: with a coherent binding, the two lines within `pion0Beta` per tick, the
+whole viable until the handoff and both leptons within one line, the transition holds.
+
+**Which pillar fails.** The whole's Margin (`MuonTransition.open_channel_not_persists`). The channel is
+allowed (`PMHadrons.ChannelClass.pion0_ee_allowed`) and electromagnetic
+(`PMHadrons.ChannelClass.pion0_ee_em`). The dominant π⁰ channel, γγ, needs the photon as a record
+(PMHadronsDecay TODO, "First open channel"); this one has stable products only.
+-/
+
+noncomputable section
+namespace PMHadronsDecay.PionTransition
+open PersistenceMechanics PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
+open PMAction PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord
+
+/-- The products: the electron and the positron, light records at the physical tick. -/
+def pion0Products (leptons : Fin 2 → LightParams) :
+    Fin 2 → PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol :=
+  fun j => (leptons j).record PMSubstrate.ClockScale.recordTick.electronUnits
+    PMSubstrate.ClockScale.recordTick.positive
+
+/-- **π⁰ → e⁺e⁻**: the π⁰ composite hands off at tick `n` to the electron and the positron. -/
+def pion0Transition {Q : Type*} (q : Fin 2 → LightParams) (b : Q)
+    (w : PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol)
+    (leptons : Fin 2 → LightParams) (n : ℕ) :
+    PersistenceMechanics.Execution.CompositeTransition ℝ UnitaryProtocol Q 2 (Fin 2) 2 where
+  before := PMFermionConstants.RowRecord.linesComposite (n := 1) q b w PMHadrons.MesonLines.pion0Overhead
+    PMHadrons.MesonLines.pion0Overhead_nonneg 0
+  products := pion0Products leptons
+  handoff := n
+  carry := fun _ j => (pion0Products leptons j).start
+  carry_start := fun _ => rfl
+
+theorem pion0Transition_holds {Q : Type*} [ProtocolReading Q] (q : Fin 2 → LightParams) (b : Q)
+    (w : PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol)
+    (leptons : Fin 2 → LightParams) (n : ℕ)
+    (hb : ProtocolReading.Coherent b)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ PMHadrons.MesonLines.pion0Beta * (PMSubstrate.E8Values.Delta : ℝ))
+    (hw : w.ViableUntil n)
+    (hl : ∀ j, lightEnergy (leptons j).ε (leptons j).m ≤ Real.pi * (PMSubstrate.E8Values.Delta : ℝ)) :
+    (pion0Transition q b w leptons n).Holds := by
+  have hparts := (PMHadrons.MesonLines.pion0_binding_holds q b w hb hq).1
+  refine ⟨⟨fun i => ((pion0Transition q b w leptons n).before.part i).viableUntil_of_persists
+      (hparts i) n, hw⟩, fun j => ?_⟩
+  exact PMAction.Execution.RestExecution.restExecution_persists _
+    (movingProtocol_coherent (leptons j).ε (leptons j).m _ (leptons j).hε _ _ (leptons j).hm)
+    _ _ (ModeRecord.single_line_iff.mpr (hl j))
+
+end PMHadronsDecay.PionTransition
