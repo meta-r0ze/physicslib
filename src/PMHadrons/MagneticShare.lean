@@ -19,6 +19,11 @@ gives each of the three parts `M/3` (`part_share`, from `PersistenceMechanics.Ca
 * `coreMoment`: the count times `m_p/(M/3)` nuclear magnetons. The proton's is `3`
   (`coreMoment_proton`), the neutron's `−2 m_p/m_n` (`coreMoment_neutron`).
 
+* `strangeShare`, `lambdaCore`: the Λ's strange share `(m_p + m_n)/6 + (σ/2)α⁻¹` and core
+  moment `−(1/3)·m_p/strangeShare`; measured `−0.613`.
+* `omegaCore`: the Ω⁻ (three strange carriers, spin 3/2) is `3 μ_Λ` (`omegaCore_eq_three_lambda`):
+  `−1.92255 < μ_Ω < −1.92252` (`omegaCore_bounds`); measured `−2.02(5)`, `−4.8%`.
+
 Named premise (Impedance row for an external probe): each part is read at the whole's share.
 Comparison (tools/carrier_magnetic_moment.py, not in Lean): with the carrier's pion cloud the
 moments are `2.716` and `−1.877` against the measured `2.793` and `−1.913`; the native carrier
@@ -110,5 +115,26 @@ theorem lambdaCore_bounds : (-0.64085 : ℝ) < lambdaCore ∧ lambdaCore < -0.64
       rw [lt_div_iff₀ hpos]
       nlinarith [hs.2, hp.1]
     linarith
+
+/-- The Ω⁻'s core moment in nuclear magnetons: three strange carriers, all spin up
+(`Σ Q σ_z = 3 · (−1/3) = −1`), each read at the strange share. -/
+def omegaCore : ℝ := -(CompositeMasses.proton / strangeShare)
+
+theorem omegaCore_bounds : (-1.92255 : ℝ) < omegaCore ∧ omegaCore < -1.92252 := by
+  unfold omegaCore
+  have hs := strangeShare_bounds
+  have hp := CompositeMasses.proton_value
+  have hpos : (0 : ℝ) < strangeShare := by linarith [hs.1]
+  constructor
+  · have : CompositeMasses.proton / strangeShare < 1.92255 := by
+      rw [div_lt_iff₀ hpos]; nlinarith [hs.1, hp.2]
+    linarith
+  · have : (1.92252 : ℝ) < CompositeMasses.proton / strangeShare := by
+      rw [lt_div_iff₀ hpos]; nlinarith [hs.2, hp.1]
+    linarith
+
+theorem omegaCore_eq_three_lambda : omegaCore = 3 * lambdaCore := by
+  unfold omegaCore lambdaCore
+  ring
 
 end PMHadrons.MagneticShare
