@@ -15,11 +15,10 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   `Delta r = 0`). `ShortDistanceRunning.mZ` is the tree `mZ` (89.57 against the on-shell 91.19):
   its log moves by about `0.018`, so `R` by about `8e-5`; recheck once `Delta r` is E8.
 
-- **First open channel.** π⁰'s fastest class is electromagnetic (`pion0_fastest`); π⁺ and K⁺ are weak
-  (`pionPlus_fastest`, `kaonPlus_fastest`: each is the lightest species carrying its flavour). Open:
-  K⁰ and n (a flavour-keeping final must also balance a second flavour: the d count, with no π⁻
-  species; one more step of the same argument), and μ: `μ → eγ` passes Q/B/L and is
-  electromagnetic, so μ's class waits on PMFlavor's radiative suppression (Decay TODO).
+- **First open channel.** π⁰'s fastest class is electromagnetic (`pion0_fastest`); π⁺, K⁺, K⁰ and n
+  are weak (`pionPlus_fastest`, `kaonPlus_fastest`, `kaon0_fastest`, `neutron_fastest`). Open: μ.
+  `μ → eγ` passes Q/B/L and is electromagnetic, so μ's class waits on PMFlavor's radiative
+  suppression (Decay TODO).
 
 ## Hadron decays
 

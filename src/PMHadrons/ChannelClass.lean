@@ -18,7 +18,9 @@ electromagnetic (`α²`) or weak (`G_F²`). This module reads the class from lab
 `pion0_fastest` proves π⁰'s fastest class is electromagnetic. `pionPlus_fastest`, `kaonPlus_fastest`:
 π⁺ and K⁺ are the lightest species carrying light and strange flavour (`pionPlus_le_light`,
 `kaonPlus_le_strange`), so a flavour-keeping final needs a product at least as heavy as the parent
-(`flavoured_product`) and every allowed channel is weak. The Δ (strong) is not a `Species`.
+(`flavoured_product`) and every allowed channel is weak. `kaon0_fastest`, `neutron_fastest`: the
+kept strange count (K⁰) or the baryon number (n) needs the parent itself (too heavy) or K⁺ / the
+proton, whose up quarks no species cancels (`up_nonneg`). The Δ (strong) is not a `Species`.
 -/
 
 namespace PMHadrons.ChannelClass
@@ -304,5 +306,111 @@ theorem kaonPlus_fastest : FastestClass .kaonPlus .weak := by
     have h1 := kaonPlus_le_strange d hf
     have h2 := le_pMass_of_mem d ds hd
     linarith [decay_lighter hdec]
+
+/-! ## K⁰ and the neutron: a second flavour closes the case -/
+
+/-- No species carries a net up antiquark: every up count is nonnegative. -/
+theorem up_nonneg (s : Species) : 0 ≤ flavourCount s.constituents Composite.light 0 := by
+  cases s <;> decide +kernel
+
+/-- A member of a list of nonnegative integers is at most the sum. -/
+theorem mem_le_sum_of_nonneg {l : List ℤ} (h : ∀ x ∈ l, 0 ≤ x) {a : ℤ} (ha : a ∈ l) :
+    a ≤ l.sum := by
+  induction l with
+  | nil => simp at ha
+  | cons x xs ih =>
+    rw [List.sum_cons]
+    have hxs : 0 ≤ xs.sum := List.sum_nonneg (fun y hy => h y (by simp [hy]))
+    rcases List.mem_cons.mp ha with hax | hx
+    · subst hax
+      linarith
+    · have hx0 : 0 ≤ x := h x (by simp)
+      have := ih (fun y hy => h y (by simp [hy])) hx
+      linarith
+
+/-- The up count of a product list is at least that of any product. -/
+theorem up_le_products {ds : List Species} {d : Species} (hd : d ∈ ds) :
+    flavourCount d.constituents Composite.light 0 ≤ pFlavour ds Composite.light 0 := by
+  unfold pFlavour
+  apply mem_le_sum_of_nonneg
+  · intro x hx
+    obtain ⟨e, _, rfl⟩ := List.mem_map.mp hx
+    exact up_nonneg e
+  · exact List.mem_map.mpr ⟨d, hd, rfl⟩
+
+theorem neutron_beta_allowed : ParticleDecay .neutron [.proton, .electron, .antineutrino] := by
+  have hn := PMHadrons.CompositeMasses.neutron_value
+  have hp := PMHadrons.CompositeMasses.proton_value
+  refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · simp [pMass, Species.mass]
+    linarith
+
+/-- **K⁰'s fastest class is weak.** A kept strange count needs K⁰ (too heavy) or K⁺; K⁺ brings an
+up quark that no species can cancel, and K⁰ has none. -/
+theorem kaon0_fastest : FastestClass .kaon0 .weak := by
+  refine ⟨⟨[.pionPlus, .electron, .antineutrino], kaon0_decay_allowed, kaon0_decay_weak⟩, ?_⟩
+  intro ds hdec
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .kaon0 ds
+  · have hc : channelClass .kaon0 ds = .weak := by simp [channelClass, hweak]
+    rw [hc]
+  · exfalso
+    have hk : flavourKept .kaon0 ds := by
+      by_contra h
+      exact hweak (Or.inr h)
+    have hs0 : flavourCount Species.kaon0.constituents Composite.strange 1 ≠ 0 := by
+      decide +kernel
+    obtain ⟨d, hd, hd0⟩ := flavoured_product (by simp) 1 hk hs0
+    have hf : strangeFlavoured d = true := by
+      by_contra hne
+      exact hd0 (strange_zero d (by simpa using hne) 1)
+    have hup := hk Composite.light (by simp) 0
+    have hk0 : flavourCount Species.kaon0.constituents Composite.light 0 = 0 := by decide +kernel
+    cases d <;> simp [strangeFlavoured] at hf
+    · have h2 := le_pMass_of_mem _ ds hd
+      linarith [decay_lighter hdec]
+    · have h1 := up_le_products hd
+      have hk1 : flavourCount Species.kaonPlus.constituents Composite.light 0 = 1 := by
+        decide +kernel
+      omega
+
+/-- **The neutron's fastest class is weak.** A product carries the baryon number: the neutron
+(too heavy) or the proton, whose two up quarks no species can cancel. -/
+theorem neutron_fastest : FastestClass .neutron .weak := by
+  refine ⟨⟨[.proton, .electron, .antineutrino], neutron_beta_allowed, neutron_beta_weak⟩, ?_⟩
+  intro ds hdec
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .neutron ds
+  · have hc : channelClass .neutron ds = .weak := by simp [channelClass, hweak]
+    rw [hc]
+  · exfalso
+    have hk : flavourKept .neutron ds := by
+      by_contra h
+      exact hweak (Or.inr h)
+    have hb : pBaryon ds ≠ 0 := by
+      rw [decay_baryon hdec]
+      decide +kernel
+    obtain ⟨d, hd, hd0⟩ : ∃ d ∈ ds, Species.baryon d ≠ 0 := by
+      by_contra hno
+      push_neg at hno
+      apply hb
+      unfold pBaryon
+      apply List.sum_eq_zero
+      intro x hx
+      obtain ⟨e, he, rfl⟩ := List.mem_map.mp hx
+      exact hno e he
+    have hup := hk Composite.light (by simp) 0
+    have hn1 : flavourCount Species.neutron.constituents Composite.light 0 = 1 := by decide +kernel
+    cases d
+    all_goals first
+      | (have h2 := le_pMass_of_mem _ ds hd
+         linarith [decay_lighter hdec])
+      | (have h1 := up_le_products hd
+         have hp2 : flavourCount Species.proton.constituents Composite.light 0 = 2 := by
+           decide +kernel
+         omega)
+      | (exfalso; revert hd0; decide +kernel)
 
 end PMHadrons.ChannelClass
