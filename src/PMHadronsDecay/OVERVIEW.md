@@ -58,6 +58,12 @@ comparison.
 | `PionTransition` | π⁰ → e⁺e⁻ as a `CompositeTransition`: `before` the π⁰ composite (two lines, binding in their slack, `MesonLines`), products the electron and the positron; `pion0Transition_holds`; failing pillar the whole's Margin; allowed and electromagnetic (`ChannelClass.pion0_ee_allowed`, `pion0_ee_em`); π⁺ → e⁺ν (`pionPlusTransition_holds`, weak) | γγ needs the photon as a record |
 | `KaonTransition` | K⁺ → e⁺ν as a `CompositeTransition`: the K⁺ composite (seven lines and one binding line) to the positron and the neutrino; `kaonPlusTransition_holds`; allowed and weak (`ChannelClass.kaonPlus_enu_allowed`, `kaonPlus_enu_weak`) | the dominant channels need decay chains |
 
+**Fastest class.** `ChannelClass.rank` and `FastestClass` order allowed channels strong,
+electromagnetic, weak. π⁰ is electromagnetic (`ChannelClass.pion0_fastest`, witness
+`[γ, γ]`). The weak channels for π⁺, K⁺, K⁰, n and μ are allowed (`*_enu_allowed`,
+`neutron_beta`, `muon_decay`), but excluding every faster strong or electromagnetic channel is
+still open.
+
 ### Channel inventory and interfaces
 
 | Module | Checked result | Model inputs (E8 choices not yet derived) |

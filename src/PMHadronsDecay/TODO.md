@@ -15,9 +15,9 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   `Delta r = 0`). `ShortDistanceRunning.mZ` is the tree `mZ` (89.57 against the on-shell 91.19):
   its log moves by about `0.018`, so `R` by about `8e-5`; recheck once `Delta r` is E8.
 
-- **First open channel.** `PMHadrons.ChannelClass` gives a channel's class from labels; build on it
-  the first open channel of each species (the lightest allowed channel and its class), and add the
-  photon as a species so π⁰ → γγ is stated directly (today it is read through π⁰ → e⁺e⁻).
+- **First open channel.** Photon added; π⁰'s fastest class is electromagnetic (`pion0_fastest`).
+  Open: exclude every faster strong/electromagnetic channel for π⁺, K⁺, K⁰, n and μ (their weak
+  witnesses are allowed; only the exclusion remains).
 
 ## Hadron decays
 

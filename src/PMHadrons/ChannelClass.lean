@@ -12,9 +12,10 @@ electromagnetic (`α²`) or weak (`G_F²`). This module reads the class from lab
 * strong: flavour kept, no neutrino, all products hadrons;
 * electromagnetic: flavour kept, no neutrino, some product not a hadron.
 
-`pion0_ee_em`, `pionPlus_enu_weak`, `kaonPlus_enu_weak`, `pionPlus_munu_weak`,
-`neutron_beta_weak`, `kaonPlus_pipi_weak`: the classes of allowed channels (each also proved
-allowed, `ParticleDecay`). The Δ (strong) is not a `Species`.
+`pion0_ee_em`, `pion0_gammagamma_em`, `pionPlus_enu_weak`, `kaonPlus_enu_weak`,
+`pionPlus_munu_weak`, `neutron_beta_weak`, `kaonPlus_pipi_weak`: the classes of allowed channels
+(each also proved allowed, `ParticleDecay`). `ChannelClass.rank` and `FastestClass` order them;
+`pion0_fastest` proves π⁰'s fastest class is electromagnetic. The Δ (strong) is not a `Species`.
 -/
 
 namespace PMHadrons.ChannelClass
@@ -127,6 +128,72 @@ theorem pion0_gammagamma_allowed : ParticleDecay .pion0 [.photon, .photon] := by
     linarith
 
 theorem pion0_gammagamma_em : channelClass .pion0 [.photon, .photon] = .electromagnetic := by
+  decide +kernel
+
+/-- Strong is fastest, then electromagnetic, then weak. -/
+def ChannelClass.rank : ChannelClass → ℕ
+  | .strong => 0 | .electromagnetic => 1 | .weak => 2
+
+/-- `c` is the fastest class of `p`: some allowed channel has class `c`, and no allowed channel has
+a faster class. -/
+def FastestClass (p : Species) (c : ChannelClass) : Prop :=
+  (∃ ds, ParticleDecay p ds ∧ channelClass p ds = c) ∧
+  ∀ ds, ParticleDecay p ds → c.rank ≤ (channelClass p ds).rank
+
+theorem hadron_mass_ge_pion0 (s : Species) (h : isHadron s = true) :
+    Species.mass .pion0 ≤ Species.mass s := by
+  cases s <;> simp [isHadron, Species.mass] at h ⊢
+  all_goals
+    first
+      | linarith [PMHadrons.CompositeMasses.proton_value.1,
+          PMHadrons.CompositeMasses.pion0_value.2]
+      | linarith [PMHadrons.CompositeMasses.neutron_value.1,
+          PMHadrons.CompositeMasses.pion0_value.2]
+      | linarith [PMHadrons.CompositeMasses.pionPlus_value.1,
+          PMHadrons.CompositeMasses.pion0_value.2]
+      | linarith [PMHadrons.CompositeMasses.kaonPlus_value.1,
+          PMHadrons.CompositeMasses.pion0_value.2]
+      | (have hk := PMHadrons.CompositeMasses.kaon0_mev_value
+         unfold PMHadrons.CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV at hk
+         nlinarith [hk.1, PMHadrons.CompositeMasses.pion0_value.2])
+
+theorem pMass_ge_of_all_hadron {ds : List Species} (hne : ds ≠ [])
+    (hall : ds.all isHadron = true) :
+    Species.mass .pion0 ≤ pMass ds := by
+  obtain ⟨d, hd⟩ := List.exists_mem_of_ne_nil ds hne
+  exact le_trans (hadron_mass_ge_pion0 d ((List.all_eq_true.mp hall) d hd))
+    (le_pMass_of_mem d ds hd)
+
+theorem pion0_fastest : FastestClass .pion0 .electromagnetic := by
+  refine ⟨⟨[.photon, .photon], pion0_gammagamma_allowed, pion0_gammagamma_em⟩, ?_⟩
+  intro ds hdec
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .pion0 ds
+  · have hc : channelClass .pion0 ds = .weak := by simp [channelClass, hweak]
+    rw [hc]; decide
+  · by_cases hstrong : ds.all isHadron = true
+    · exfalso
+      have hge := pMass_ge_of_all_hadron hdec.1 hstrong
+      linarith [decay_lighter hdec]
+    · have hc : channelClass .pion0 ds = .electromagnetic := by
+        simp [channelClass, hweak, hstrong]
+      rw [hc]
+
+theorem kaon0_decay_allowed : ParticleDecay .kaon0 [.pionPlus, .electron, .antineutrino] := by
+  have hk := PMHadrons.CompositeMasses.kaon0_mev_value
+  have h1 := PMHadrons.CompositeMasses.pionPlus_value
+  refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · simp [pMass, Species.mass]
+    unfold PMHadrons.CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV at hk
+    nlinarith [hk.1, h1.2]
+
+theorem kaon0_decay_weak : channelClass .kaon0 [.pionPlus, .electron, .antineutrino] = .weak := by
+  decide +kernel
+
+theorem muon_decay_weak : channelClass .muon [.electron, .neutrino, .antineutrino] = .weak := by
   decide +kernel
 
 end PMHadrons.ChannelClass
