@@ -48,10 +48,17 @@ tests of other results.
   (`MinimalCube` fixes `n = 3`; `4` would fit but is not selected).
 - **Contact spin-spin is excluded as the `g_A` source** (`tools/three_carrier_contact.py`). An on-site
   `α·α` contact between the three carriers, fixed by N–Δ, does not lower `g_A` at first order: zero
-  with positive-energy intermediate states, upward with pair states (`3³`: `1.377 → 1.43`). Next
-  candidate with both handles: the pion emission space. `SpinFlavour`'s static pion self-energy
-  `−K ΣG²` puts N below Δ by `(3/2)K` (`K ≈ 196` MeV from the data step), and the same cloud
-  renormalizes the axial charge. Test that pair (N–Δ and `g_A` from one `K`) next.
+  with positive-energy intermediate states, upward with pair states (`3³`: `1.377 → 1.43`).
+- **The pion cloud sets `g_A`** (`tools/carrier_pion_cloud.py`). Static cloud on the `3³` carrier,
+  coupled through its on-site spin density, all inputs E8 (`f_π = v/1890`, `m_π`, bare `1.377`,
+  `SpinFlavour`'s `ΣG²` and double commutator), one scale: the cube spacing. With the spacing from
+  the proton radius (`a = 0.841/1.3536 = 0.621` fm): `g_A → 1.282–1.289` (measured `1.2754`), and
+  the cloud gives `83–89` MeV of the `293` MeV N–Δ step. The rest of N–Δ is then the contact term,
+  which leaves `g_A` alone. Open, in order: (1) the radius reading (carrier rms = `CompositeMasses`'
+  `r_p`) as a stated identification; (2) non-degenerate intermediates (the Δ above N) and the
+  centre-of-mass projection; (3) the contact strength on E8 (the remaining `~205` MeV); (4) Lean:
+  the static-cloud algebra is already in `SpinFlavour`, the integrals are not. With `g_A = 1.285`
+  the neutron lands near `867` s after the outer radiative correction (measured `878.4`).
 - **Isospin family.** Test any rule for the rests on the Coleman–Glashow relation
   `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data: `6.85` against `6.79` MeV) before deriving single rests.
 
