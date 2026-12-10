@@ -258,7 +258,7 @@ mathematical comparisons, not physical premises.
 
 | KA module | PMAction owner | KA keeps |
 | --- | --- | --- |
-| `WallRestPhase` | `CyclicSpectrum`, `TwoStreamDispersion.flip`; `coherent_held_const` (a refresh-reversed direction is not held: one value on both), `no_marker_direction_held` | The 43-clock marked walk and workload comparisons |
+| `WallRestPhase` | `CyclicSpectrum`, `TwoStreamDispersion.flip` | The 43-clock marked walk and workload comparisons; `coherent_held_const` (a refresh-reversed direction is not held: one value on both), `no_marker_direction_held` |
 | `SectorBudget` | `PMAction.SectorBudget` | `refresh_bill` only |
 | `GradedWalls` | `WallRest`, `DomainWallSpectrum`, `DetuningGap`, `WallSeesaw` | E8 cover and clock covariance |
 | `LinkCrossing`, `WallBridge` | `WallRest.directed_generator`, `WallChiralCurrent` | E8 coefficient map, seed-stabilizer obstruction |
