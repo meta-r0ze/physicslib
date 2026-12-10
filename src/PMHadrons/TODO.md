@@ -14,10 +14,11 @@ three nested rules (`PersistenceMechanics.CapacityPartitioning`, `ReversibleEnco
 `ImpedanceMatching`), and the whole's own record. `NucleonInterface.nucleon` already instantiates it.
 The OVERVIEW table "The composite as three nested systems" lists what is placed where. Open, in order:
 
-- **`NucleonLedger`.** Define each nucleon term from the interface fields (hold from
-  `overhead`/`capacity`, reference and covering from `label`/`ref`, boundary terms from
-  `incident`/`source`/`load`, Toll and Margin from the whole) and prove the sum equals
-  `CompositeMasses.proton` and `neutron`. Placed terms first; unplaced ones as named premises.
+- **`NucleonLedger` (in place, 2026-12-10).** The ledger as `hold + reference + covering +
+  boundary + whole`, equal to `CompositeMasses.proton`/`neutron`; hold, reference and covering are
+  tied to their derivations. Left: the `boundary` and `whole` rows are named terms; n − p lives only
+  in those two rows (`neutron_minus_proton_systems`), so the n − p derivation is the next test of
+  them.
 - **Impedance row (electric).** The proton's charge load `−α(D+1/D)` (its flux crosses the boundary,
   `proton_flux_no_floor`) and the neutron's `σ/2` stand in the same slot. Derive the coefficient and
   read `σ/2` as the neutral case, or place it elsewhere. The meson coefficient `α(σ−χ)/χ` is the same
