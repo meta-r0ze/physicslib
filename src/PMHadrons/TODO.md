@@ -15,10 +15,11 @@ three nested rules (`PersistenceMechanics.CapacityPartitioning`, `ReversibleEnco
 The OVERVIEW table "The composite as three nested systems" lists what is placed where. Open, in order:
 
 - **`NucleonLedger` (in place, 2026-12-10).** The ledger as `hold + reference + covering +
-  boundary + whole`, equal to `CompositeMasses.proton`/`neutron`; hold, reference and covering are
-  tied to their derivations. Left: the `boundary` and `whole` rows are named terms; n − p lives only
-  in those two rows (`neutron_minus_proton_systems`), so the n − p derivation is the next test of
-  them.
+  boundary + binding`, equal to `CompositeMasses.proton`/`neutron`; hold, reference and covering
+  are tied to their derivations. The Toll and Margin terms are the binding's overhead (System 1),
+  as the muon's are (FC `RowRecord.muonBinding_eq`); the whole's record carries persistence, not
+  mass. Left: the `boundary` and `binding` rows are named terms; n − p lives only in those two rows
+  (`neutron_minus_proton_systems`).
 - **Impedance row (electric).** The proton's charge load `−α(D+1/D)` (its flux crosses the boundary,
   `proton_flux_no_floor`) and the neutron's `σ/2` stand in the same slot. Derive the coefficient and
   read `σ/2` as the neutral case, or place it elsewhere. The meson coefficient `α(σ−χ)/χ` is the same
@@ -62,16 +63,18 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
 - **Isospin family.** Test any rule for the rests on the Coleman–Glashow relation
   `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data: `6.85` against `6.79` MeV) before deriving single rests.
 
-## 3. Pair correlation inside the composite (common cause, 2026-12-10)
+## 3. The binding carries the pair quantities (zoom-out, 2026-12-10)
 
 Three short-distance pair quantities come out too small with three independent carriers in the
 cube ground mode: the colour-magnetic contact `⟨δ⟩` (N–Δ, about 4× short with inertia `M/3`) and the
 Coulomb `⟨1/r⟩` (isospin splittings, about 4× short). Single-carrier quantities work (`g_A`, the
-radius, μ with inertia `M/3`). So the missing piece is how close two parts sit, not any one part:
-the binding (Protocol in the Encoding system, `CompositeExecution.binding`) correlates the parts,
-and the ledger and the tools treat them as independent. Next: the three-carrier ground state with
-the binding (pair correlation from the colour singlet's exchange) on the `3³` cube, then recompute
-`⟨δ⟩` and `⟨1/r⟩`.
+radius, μ with inertia `M/3`). The tree already says where the pair physics lives: interaction is
+the binding, priced as the interface overhead (KA `LineCount.independent_lines_add`), and the
+nucleon's binding holds 11 lines of its own besides the 3 part lines
+(`MesonLines.nucleon_binding_lines`). The carrier tools model the 3 part lines only. Next: give the
+binding its own reading in the cube (what its 11 lines hold, and how they couple the parts), then
+recompute `⟨δ⟩` and `⟨1/r⟩` and N–Δ as a difference of binding overheads. (A check, not a rule:
+in lines `πΔ`, Δ − N is `3.93` at the pole; Σ* − Σ `2.77`, Ξ* − Ξ `3.12`; no integer pattern.)
 
 ## 4. Spin–spin and N–Δ
 

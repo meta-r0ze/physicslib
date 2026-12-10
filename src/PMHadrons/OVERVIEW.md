@@ -167,14 +167,18 @@ A hadron is a `PersistenceMechanics.Execution.CompositeExecution` (`NucleonInter
 interface, and a record of the whole. The interface obeys Paper III's three nested rules
 (`PersistenceMechanics.CapacityPartitioning`, `ReversibleEncoding`, `ImpedanceMatching`), the same
 rules FC's subsystems and the muon and hydrogen composites use. The whole is a persisting object, so
-it pays six pillars of its own (`CompositeExecution.whole_pillars`). Each ledger term belongs to one
-of the three systems or to the whole.
+it pays six pillars of its own (`CompositeExecution.whole_pillars`). Each mass term belongs to one of
+the three systems; the whole's record carries persistence, not mass. The binding is most of the
+nucleon: its interface overhead (the cone's phase `Δ` per tick) needs 11 lines of the binding's own
+besides the 3 part lines (KA `LineCount`: interaction is the binding, priced as the interface
+overhead).
 
 **Nucleon** (`m_p = Δ² − πD − 1/D + σ·Toll − Margin/χ − α(D + 1/D)`):
 
 | System (interface field) | Pillar | Term | Status |
 | --- | --- | --- | --- |
-| 1. Capacity Partitioning (`overhead`, `capacity`) | Capacity | hold `Δ²`: the one-cycle area cone (closed composite) | derived (`ClosedHold`, `NucleonBase`) |
+| 1. Capacity Partitioning (`overhead`, `capacity`) | Capacity | hold `Δ²`: the one-cycle area cone (closed composite): 3 part lines + 11 lines of the binding's own (`MesonLines.nucleon_binding_lines`) | derived (`ClosedHold`, `NucleonBase`) |
+| | Toll, Margin | the binding's overhead: `σ·Toll` legs (neutron `(σ−χ)·Toll`), `−Margin/χ` (neutron `−Margin`), as the muon's binding overhead is its row's Toll and Margin (FC `RowRecord.muonBinding_eq`) | proposed |
 | | Capacity | line parts `σℓ/2` cells (Λ: `+(σ/2)α⁻¹`) | rule in place (`HadronForm.lineCost`) |
 | 2. Reversible Encoding (`label`, `ref`) | Map | reference `−1/D`: one colour reference cell over `D` rows | derived (`SingletReference`, one named reading) |
 | | Protocol | covering `−πD = −2πχ`: orientation read relative to the `ud` pair | derived (`NucleonBase.base_residual_pair_covering`) |
@@ -182,9 +186,7 @@ of the three systems or to the whole.
 | | — | electric: proton charge load `−α(D + 1/D)` | placed, coefficient open |
 | | — | neutron `+σ/2` | probably the neutral case of the same row (open) |
 | | — | external probe (magnetic moment): read at the whole's interface, each part's inertia `M/3` | tested (below), theorem open |
-| The whole's record (`whole`) | Toll | `σ·Toll` legs (neutron `(σ−χ)·Toll`) | proposed (`TollGovernor`, `HadronRest`) |
-| | Margin | `−Margin/χ` (neutron `−Margin`) | proposed |
-| | Governor | per-slot persistence `χ/Δ` (`TollGovernor`) | in no ledger yet |
+| The whole's record (`whole`) | all six | no mass term: persistence (the proton's `HandoffUpdate.closed`); Margin fails for every unstable composite (below); Governor per slot `χ/Δ` (`TollGovernor`) | — |
 
 **Mesons** (open composites): Capacity is the hold, `χ + σℓ` whole cells (`HadronForm.open_hold_eq`);
 Map is the pair's own singlet (inside the `χ` cells); Protocol is `σ` cells per line part

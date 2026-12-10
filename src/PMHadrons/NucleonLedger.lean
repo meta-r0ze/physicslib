@@ -3,22 +3,25 @@ import PMHadrons.SingletReference
 import PMHadrons.NucleonInterface
 
 /-!
-# The nucleon ledger by the three nested systems and the whole
+# The nucleon ledger by the three nested systems
 
 A nucleon is a `PersistenceMechanics.Execution.CompositeExecution` (`NucleonInterface.nucleon`): parts, an
 interface under Paper III's three nested rules, and the whole's own record. This module writes the
-nucleon ledger as one term per system and proves the sum is `CompositeMasses.proton` and `neutron`.
+nucleon ledger as one term per system row and proves the sum is `CompositeMasses.proton` and `neutron`.
 
 | System | Term | Source |
 | --- | --- | --- |
-| 1. Capacity Partitioning | `hold = Δ²` | `hold_eq_held` (`ClosedHold.closed_hold_card`: FC's tier-2 held area cone) |
+| 1. Capacity Partitioning | `hold = Δ²` | `hold_eq_held` (`ClosedHold.closed_hold_card`: FC's tier-2 held area cone); 3 part lines + 11 binding lines (`MesonLines.nucleon_binding_lines`) |
+| 1. Capacity Partitioning | `binding`: Toll legs and Margin, the binding's overhead | named; the muon's are the same pillars (FC `RowRecord.muonBinding_eq`) |
 | 2. Reversible Encoding | `reference = −1/D`, `covering = −πD` | `reference_eq_share` (`SingletReference`), `covering_eq_pair` (FC `LightPair.pairCovering`) |
 | 3. Impedance Matching | `boundary`: proton `−α(D + 1/D)`, neutron `σ/2` | named (coefficient open, PMHadrons TODO §1) |
-| the whole's record | `whole`: Toll legs and Margin | named (`HadronRest`, `TollGovernor`) |
 
 `ledger_proton`, `ledger_neutron`: the four parts sum to the certified ledgers.
-`neutron_minus_proton_systems`: n − p lives only in the boundary row and the whole's row; the
-hold, the reference and the covering cancel.
+`neutron_minus_proton_systems`: n − p lives only in the boundary and binding rows; the hold, the
+reference and the covering cancel.
+
+The whole's own record (`CompositeExecution.whole`) carries no mass term: it carries persistence
+(the proton's `HandoffUpdate.closed`; a whole that fails Margin decays).
 -/
 
 noncomputable section
@@ -39,15 +42,16 @@ def boundary : Nucleon → ℝ
   | .proton => -(PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ)))
   | .neutron => (sigma : ℝ) / 2
 
-/-- The whole's record: Toll legs and Margin (named). -/
-def whole : Nucleon → ℝ
+/-- System 1, Capacity Partitioning: the binding's overhead, Toll legs and Margin (named), as the
+muon's binding overhead is its row's Toll and Margin (FC `RowRecord.muonBinding_eq`). -/
+def binding : Nucleon → ℝ
   | .proton => (sigma : ℝ) * PMSubstrate.tollTerm PMSubstrate.baseline -
       PMSubstrate.marginTerm PMSubstrate.baseline / (chi : ℝ)
   | .neutron => ((sigma : ℝ) - (chi : ℝ)) * PMSubstrate.tollTerm PMSubstrate.baseline -
       PMSubstrate.marginTerm PMSubstrate.baseline
 
-/-- The nucleon ledger: one term per system plus the whole. -/
-def ledger (n : Nucleon) : ℝ := hold + reference + covering + boundary n + whole n
+/-- The nucleon ledger: one term per system row. -/
+def ledger (n : Nucleon) : ℝ := hold + reference + covering + boundary n + binding n
 
 /-- The hold is the tier-2 held region of one cycle. -/
 theorem hold_eq_held (shape : PMSubstrate.PersistenceCounts.CausalCones.Shape) :
@@ -71,19 +75,19 @@ theorem covering_eq_pair : covering = -PMFermionConstants.LightPair.pairCovering
   rw [covering, NucleonBase.base_residual_pair_covering]
 
 theorem ledger_proton : ledger .proton = CompositeMasses.proton := by
-  simp only [ledger, hold_eq_sq, reference, covering, boundary, whole, HadronRest.inverseD,
+  simp only [ledger, hold_eq_sq, reference, covering, boundary, binding, HadronRest.inverseD,
     CompositeMasses.proton, CompositeMasses.base]
   ring
 
 theorem ledger_neutron : ledger .neutron = CompositeMasses.neutron := by
-  simp only [ledger, hold_eq_sq, reference, covering, boundary, whole, HadronRest.inverseD,
+  simp only [ledger, hold_eq_sq, reference, covering, boundary, binding, HadronRest.inverseD,
     CompositeMasses.neutron, CompositeMasses.base]
   ring
 
-/-- **n − p lives in the boundary row and the whole's row only.** -/
+/-- **n − p lives in the boundary row and the binding row only.** -/
 theorem neutron_minus_proton_systems :
     ledger .neutron - ledger .proton =
-      (boundary .neutron - boundary .proton) + (whole .neutron - whole .proton) := by
+      (boundary .neutron - boundary .proton) + (binding .neutron - binding .proton) := by
   simp only [ledger]; ring
 
 end PMHadrons.NucleonLedger
