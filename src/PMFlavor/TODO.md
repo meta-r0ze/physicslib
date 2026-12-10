@@ -24,18 +24,11 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
 
 ## Flavor-native (doable now)
 
-- **The node crossings' one premise (|Vcb| and the 13 leg).** Both node paths now rest on one
-  premise, `TransferGraph`'s adjacency: a hop of a class on the reference's wall starts inside the
-  node's refresh, a hop on the other wall enters and leaves the node. With it:
-  * the jump (|V_ub|, `VubSeriesPath`): two legs, derived as the class vertex's degree
-    (`LinkKronComparison.two_leg_from_incidence`, Kron), plus the unit boundary `π` it crosses
-    between the walls (Barbier); unit aperture (a coordinate jump moves a point);
-  * the promotion (|V_cb|, `PromotionPath`): one leg, the other inside the node's refresh; no wall
-    crossed; the reference owns the closing path, so the covering `πD = 2πχ` is saved
-    (`covering_saved`: envelope at `Δ − D`); aperture a one-cell envelope `π + χ` (a capacity
-    promotion moves an envelope) (`vcb_eq`).
-  Open: derive the adjacency premise (KA: the node's refresh and which hops start inside it), and
-  the one-cell aperture.
+- **The node paths (|Vcb| and the 13 leg).** The missing execution is tracked once in KA TODO,
+  Node machine, **Adjacency execution**. `TransferGraph` supplies wall incidence, not a timed
+  primitive path. The two-leg incidence theorem remains `LinkKronComparison.two_leg_from_incidence`.
+  Flavor's remaining aperture question is why the promotion uses one cell's envelope
+  (`PromotionPath.vcb_eq`); the conductance formulas are unchanged.
 - **The lepton 23 balance.** The lepton 23 entry is a balance, not a path: maximal `1/2 = 1/χ`
   (`PMNSGeometry.bareBisection`, the μ-τ balance of the sum rule `ReferenceFlavour.paper_on_rule`)
   plus a share `π/42`. Derive the balance, then the share (`42` reads as `2(ν + σ)` or `T − 1`;

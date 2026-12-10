@@ -22,7 +22,9 @@ reference-free label state.
 * `inCycle_iff`: a class has an exchange displacement off the reference axis exactly when it is the
   reference's class (`PMConstants.ExchangeAxis.vector_free`, `spinor_ne`). So exactly one transfer (through `0`,
   label states `1` and `2`) stays inside the maintenance cycle; the other two change the channel type
-  and cross the reference node, by two legs each (`LinkKronComparison.two_leg_from_incidence`).
+  and need the reference node's class supply. The class vertex has degree two
+  (`LinkKronComparison.two_leg_from_incidence`); identifying these legs with timed node entry
+  and exit still needs the adjacency execution below.
 * `node_walls_opposite`, `reference_omitted_exchange_flips_wall`: the two node-crossing classes sit on opposite walls of the
   reference-free label state (`ExchangeChirality.free_generation_split`), and the class swap fixing
   the reference exchanges them while flipping the wall.
@@ -39,6 +41,19 @@ exactly the transfer that stays in the cycle. Premise (not derived): a hop of a 
 reference's wall starts inside the node's refresh (adjacent), while a hop on the other wall must
 enter and leave the node (non-adjacent). `refWall` is the reference's wall, `false`, the wall of the
 reference background in `PMAction.ReferenceDetuning` and `PMAction.ReferenceWallFactorization`.
+
+The adjacency test does not close at the primitive level. `CarrierActions.weak`
+acts on two vector-carrier banks: sign reversal on the reference bank and identity
+on the other. `EventTransfer.refresh_moves_reference` and `refresh_fixes_other`
+check that action. They specify no spinor-class maintenance primitive or slot.
+`RefreshLabel.refresh_not_label_change` separates that sign reversal from a
+single-wall label shift: refresh preserves the generation label. The stationary
+reference wall therefore fixes neither a hop's first primitive nor its slot.
+`SubstrateSchedule.Service` labels channel opportunities, and its reference
+booking is free. An admitted joint execution must identify the class-2 first
+primitive with reference maintenance on the same carrier, wall and slot, and
+realize the class-1 path as one node entry followed by one exit. This missing
+fact is tracked in KA TODO, Node machine, rather than assumed by a new theorem.
 
 **Which label states each joins.** `mode_ends`: the in-cycle change joins label states `1` and `2`, the
 promotion `0` and `1`, the other-wall change `0` and `2`; label state `0` is the label-`v` label state, the one whose

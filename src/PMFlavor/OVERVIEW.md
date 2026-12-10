@@ -129,7 +129,7 @@ proved. It is not silently substituted for the CKM quartet invariant.
 | Directed event J and completion | `EventTransfer.entry_of_class`, `corner_split`, `raw_isometry_iff`, `forward_completion` | The raw J is isometric only when all forward amplitudes vanish. FC is a supplied completion-order reading, not a selected full current. |
 | Weak refresh | `RefreshLabel.refresh_keeps_label` | D sign exchange keeps the paired-class label. It alone is not a flavour-changing event. |
 | In-cycle word | `InCycleEvent.generation_shift_encode`, `selected_encode`, `companion_decodes` | D on the encoded states with a supplied record/companion. Native preparation, firing and amplitude are O. |
-| Three paired-class routes | `TransferGraph.three_types`, `PMAction.ReferenceRouting.direct_iff` | D reference-only incidence and one-wall distinctions. Physical entry and family names are P/O. |
+| Three paired-class routes | `TransferGraph.three_types`, `PMAction.ReferenceRouting.direct_iff` | D reference-only incidence and one-wall distinctions. The carrier/wall/slot adjacency execution and physical family names are P/O. Refresh sign reversal is not a label shift. |
 | Pair orientation | `OrientationDoublet.classOrder_orientation`, `weak_classOrder` | D current bank encoding; the weak partner is the signed label, not pair orientation. |
 | Inclusive width | `InclusiveWidth.pmns_muon_width` | D supplied unitary mixing cancels in the inclusive generation sum; physical external-state admission remains upstream. |
 

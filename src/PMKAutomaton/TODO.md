@@ -50,6 +50,8 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 
 ## Node machine
 
+- **Adjacency execution.** Construct an admitted joint carrier/wall/slot execution whose class-2 hop starts with the reference maintenance primitive and whose class-1 hop has one node entry and one exit.
+
 - **Workload and width.** Relate workload × width ≥ Δ to an admitted amplitude execution; derive the
   physical width and price marker maintenance (`RestWorkload.width_average`, `NoGo.mirror43_not_robust`).
 - **Receiver contract.** Match receiver fields and requests to an amplitude readout and record
