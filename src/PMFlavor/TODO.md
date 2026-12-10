@@ -80,8 +80,13 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
     jump `V_ub` (other wall) gives γ = 90° (excluded), the same as counting; opposite-chirality legs
     in `kronC` give a real product with or without the conjugate (`±1`), so no bug there; an aperture
     `χ + iσ` gives the supplied δ but |V_cb| `+4.7%`; a reactive boundary `2Z + iπ` gives `0.66°`.
-    Live variant: α = 90° needs the jump `V_ub` orthogonal to the t corner `V_td` (opposite walls),
-    with the base mixed. That needs the t-row transfer's wall (see "Top check").
+    The walls from existing definitions (`GenerationCurrent`: on the reference wall a change goes
+    `g → g − 1`; its reverse, made by the conjugate event, runs the other wall's way): `V_ub` (entry
+    `2 ← 0`) is the event's forward jump; `V_td` (entry `0 ← 2`) is the event's forward two-step
+    `κ₀κ₂` (reference wall) plus the conjugate's reverse jump `−κ̄₁` (other wall's orientation). So
+    the opposite-wall pair is inside `V_td`, and "opposite walls do not interfere" gives γ = 90°
+    again, excluded. The data need those two terms to interfere with phase `Φ ≈ 67°`: the phase is a
+    real relative phase between the forward two-step and the conjugate's reverse jump.
   * Fallback inside Flavor: a fourth modulus from a path (`|V_td|`, `n = 2` via B mixing) fixes Φ by
     unitarity.
 - **Admission and completion** (KA: sector admission, receiver contract). Admit the current between
