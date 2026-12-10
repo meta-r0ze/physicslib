@@ -169,6 +169,26 @@ small rest terms.
   ground mode. Candidates to test next: a whole-level (hold) difference between N and Δ, for example
   the Δ as an open or near-failure hold (strong `Nπ` decay); or a spin-dependent part of the
   carrier's own wall/hop readout (Wilson projector `(1 ∓ γ)` at the wall).
+- **The Δ from scratch (2026-12-10).** Same three carriers, same closed hold, same colour singlet
+  as the nucleon, so the same Capacity (Δ²), Map (singlet reference), Protocol (−πD covering) and
+  line parts (none). Three differences only: spin–flavour fully symmetric (`S = I = 3/2`,
+  `SpinFlavour`: `Σ G² = 33/16` vs `57/16`), and the Δ lies above N + π, so it **fails Margin**
+  against strong decay. Three tests:
+  * **One-body readouts cannot split N and Δ.** All three carriers sit in the same orbital in both,
+    so any one-carrier price (wall, hop, Wilson flip, mass slot) is the same `3ε` for both. The step
+    must be two-body or whole-level.
+  * **The Δ is not N + π alone** (`tools/delta_npi_resonance.py`). With the carrier's own pion
+    vertex (`f² = 0.0755`, form factor from the `Σ_z` density at `a = 0.692` fm) the static P33
+    channel resonates at `ω_r = 5.8` GeV; 271–293 MeV needs `a` below 0.1 fm. So the Δ has a
+    three-carrier core of its own, and N–Δ belongs to the core.
+  * **Two-body channels found so far:** colour ≤ 32 MeV (ceiling test), pion exchange inside the
+    core about 85 MeV (degenerate cloud). Together about 120 MeV of 270–293.
+  **Candidate (untested): a whole-level rotor.** If spin is a rotation of the whole hold, N and Δ
+  are `J = 1/2, 3/2` states of one rotor and Δ − N = `3/(2I)`. With `I = (2/3) M_N ⟨r²⟩_mass`
+  this needs an rms mass radius of 0.56 fm (Breit–Wigner) or 0.59 fm (pole). Extractions of the
+  proton's mass radius are 0.55–0.67 fm (model dependent); the carrier's charge-like density gives
+  0.77 fm and about 160 MeV. Next: derive `I` from the hold (how the `Δ²` cells are spread over the
+  cube), then check the strange decuplet steps with the same rule.
 - **Measured N–Δ in `PionCloud` (open).** `PMHadronsDecay/PionCloud.lean` takes the Δ 293 MeV
   above N in its intermediate states (`jND`, `jDD`), a measured input in `src`. Replace it with the
   Δ's derived rest once the Δ has its own pillar assignment. If that rest is compared with data,
