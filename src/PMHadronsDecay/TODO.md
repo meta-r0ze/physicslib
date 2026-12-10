@@ -7,7 +7,8 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 
 - **Transitions.** The lepton decays are transitions (Decay `MuonTransition`: a
   `PersistenceMechanics.Execution.CompositeTransition` from the muon composite). In place: the
-  neutron (`NeutronTransition`) and π⁰ → e⁺e⁻ (`PionTransition`). Open: products that decay in turn
+  neutron (`NeutronTransition`), π⁰ → e⁺e⁻ and π⁺ → e⁺ν (`PionTransition`), K⁺ → e⁺ν
+  (`KaonTransition`): every channel whose products are stable. Open: products that decay in turn
   (π⁺ → μ⁺ν, K⁺ → π⁺π⁰, the Δ → N π): `CompositeTransition.Holds` asks every product to persist, so a
   decay chain needs a product that is viable until its own handoff (a design decision, not grunt
   work). Build the neutron, pion and kaon decays the same way once their composites exist

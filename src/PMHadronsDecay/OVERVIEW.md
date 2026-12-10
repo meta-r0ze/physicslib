@@ -55,7 +55,8 @@ comparison.
 | Module | Checked result | Model inputs (E8 choices not yet derived) |
 | --- | --- | --- |
 | `NeutronTransition` | neutron decay as a `PersistenceMechanics.Execution.CompositeTransition` (as the muon's, Decay `MuonTransition`): `before` the nucleon composite (`NucleonInterface.nucleon`), products the proton's record, the electron and the antineutrino; `neutronTransition_holds`; the failing pillar is the whole's Margin; the channel is allowed (`Particle.neutron_beta`) and weak (`ChannelClass.neutron_beta_weak`) | the proton product is its whole's record, not a composite; the carry's weight (one channel) |
-| `PionTransition` | π⁰ → e⁺e⁻ as a `CompositeTransition`: `before` the π⁰ composite (two lines, binding in their slack, `MesonLines`), products the electron and the positron; `pion0Transition_holds`; failing pillar the whole's Margin; allowed and electromagnetic (`ChannelClass.pion0_ee_allowed`, `pion0_ee_em`) | γγ needs the photon as a record |
+| `PionTransition` | π⁰ → e⁺e⁻ as a `CompositeTransition`: `before` the π⁰ composite (two lines, binding in their slack, `MesonLines`), products the electron and the positron; `pion0Transition_holds`; failing pillar the whole's Margin; allowed and electromagnetic (`ChannelClass.pion0_ee_allowed`, `pion0_ee_em`); π⁺ → e⁺ν (`pionPlusTransition_holds`, weak) | γγ needs the photon as a record |
+| `KaonTransition` | K⁺ → e⁺ν as a `CompositeTransition`: the K⁺ composite (seven lines and one binding line) to the positron and the neutrino; `kaonPlusTransition_holds`; allowed and weak (`ChannelClass.kaonPlus_enu_allowed`, `kaonPlus_enu_weak`) | the dominant channels need decay chains |
 
 ### Channel inventory and interfaces
 

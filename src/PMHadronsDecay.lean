@@ -19,6 +19,7 @@ import PMHadronsDecay.ShortDistanceRunning
 import PMHadronsDecay.NeutronContinuum
 import PMHadronsDecay.NeutronTransition
 import PMHadronsDecay.PionTransition
+import PMHadronsDecay.KaonTransition
 import PMHadronsDecay.ChargedCurrentRate
 import PMHadronsDecay.TauHadronic
 import PMHadronsDecay.Values

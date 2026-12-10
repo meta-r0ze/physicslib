@@ -12,8 +12,9 @@ electromagnetic (`α²`) or weak (`G_F²`). This module reads the class from lab
 * strong: flavour kept, no neutrino, all products hadrons;
 * electromagnetic: flavour kept, no neutrino, some product not a hadron.
 
-`pion0_ee_em`, `pionPlus_munu_weak`, `neutron_beta_weak`, `kaonPlus_pipi_weak`: the classes of four
-allowed channels (each also proved allowed, `ParticleDecay`). The Δ (strong) is not a `Species`.
+`pion0_ee_em`, `pionPlus_enu_weak`, `kaonPlus_enu_weak`, `pionPlus_munu_weak`,
+`neutron_beta_weak`, `kaonPlus_pipi_weak`: the classes of allowed channels (each also proved
+allowed, `ParticleDecay`). The Δ (strong) is not a `Species`.
 -/
 
 namespace PMHadrons.ChannelClass
@@ -87,6 +88,32 @@ theorem neutron_beta_weak : channelClass .neutron [.proton, .electron, .antineut
   decide +kernel
 
 theorem kaonPlus_pipi_weak : channelClass .kaonPlus [.pionPlus, .pion0] = .weak := by
+  decide +kernel
+
+theorem pionPlus_enu_allowed : ParticleDecay .pionPlus [.positron, .neutrino] := by
+  have hp := PMHadrons.CompositeMasses.pionPlus_value
+  refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · simp [pMass, Species.mass]
+    linarith
+
+theorem pionPlus_enu_weak : channelClass .pionPlus [.positron, .neutrino] = .weak := by
+  decide +kernel
+
+theorem kaonPlus_enu_allowed : ParticleDecay .kaonPlus [.positron, .neutrino] := by
+  have hk := PMHadrons.CompositeMasses.kaonPlus_value
+  refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · simp [pMass, Species.mass]
+    linarith
+
+theorem kaonPlus_enu_weak : channelClass .kaonPlus [.positron, .neutrino] = .weak := by
   decide +kernel
 
 end PMHadrons.ChannelClass
