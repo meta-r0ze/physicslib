@@ -33,7 +33,7 @@ import E8PConstants.PMConstants.HyperScope
 import PMAtoms
 import E8PConstants
 
-/-! Build-time certificates for the executable's exact shared catalog.
+/-! Build-time certificates for the executable's exact shared catalogue.
 This module is a required build dependency of `pm-constants`, but is not
 linked into its lightweight runtime. No Real definition is evaluated there. -/
 noncomputable section
@@ -637,7 +637,7 @@ theorem rounded_upper (q : Rat) (digits : Nat) :
   exact Rat.le_ceil
 
 /-- The exact fractions represented by the printed decimal bounds enclose the
-model value for every requested precision; extra digits do not tighten the catalog. -/
+model value for every requested precision; extra digits do not tighten the catalogue. -/
 theorem rounded_catalog_sound (k : Key) (digits : Nat) :
     (((lowerScaled (bounds k).1 digits : Rat) / scale digits : Rat) : ℝ) ≤ value k ∧
       value k ≤ (((upperScaled (bounds k).2 digits : Rat) / scale digits : Rat) : ℝ) := by

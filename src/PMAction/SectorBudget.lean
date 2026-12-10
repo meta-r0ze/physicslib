@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 /-!
 # Sector cKf: the conditional two-stream clock law and its budget boundary
 
-The dispersion is that of the existing two-stream comparator, with centered
+The dispersion is that of the existing two-stream comparator, with centred
 principal phase E = arccos(cos m*cos k), m=x/2. It is not a dispersion theorem
 for every member of the aligned root-link family. The characteristic equation
 is reused from `TwoStreamDispersion.M_eigenvalue_plus`.
@@ -31,7 +31,7 @@ must also occur in K; turn count alone does not count all those operations.
 With no disturbances, the generic response model permits f=0 at every K.
 It cannot by itself force m=0. In the existing classical turn account with
 positive opportunity counts, `GeneratorSelection.most_persistent_iff_zero`
-does select p=0, whose existing centered rest phase is zero. We prove that
+does select p=0, whose existing centred rest phase is zero. We prove that
 restricted conclusion, not a new minimum for the full native generator
 family. The disturbance a sector must answer, its primitive work, phase
 billing and tick calibration remain named open inputs. No disturbance on
@@ -41,7 +41,7 @@ noncomputable section
 namespace PMAction.SectorBudget
 open PMAction PersistenceMechanics
 
-/-- Centered principal phase of the existing two-stream symbol. -/
+/-- Centred principal phase of the existing two-stream symbol. -/
 def energy (m k : ℝ) : ℝ := Real.arccos (Real.cos m*Real.cos k)
 
 def velocity (m k E : ℝ) : ℝ := Real.cos m*Real.sin k/Real.sin E

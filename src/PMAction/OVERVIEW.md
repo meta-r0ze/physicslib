@@ -73,14 +73,14 @@ operators; they add no physical generator, species law or measured input.
 | --- | --- | --- |
 | Restored two-stream algebra | `cos E = cos(x/2) cos k`; characteristic roots `exp(i x/2) exp(±i E)` | `TwoStreamDispersion.M_trace`, `M_det`, `M_eigenvalue_plus`, `M_eigenvalue_minus`. Restored from the retired EP algebra, upstream. |
 | Same local coin | `compare(phase x) = exp(i x/2) rotation(flip,-x/2)` | `encounter_rotation`. This is not an identification with the full eight-component split. |
-| Centered rest phase | `E0 = arccos(cos theta)`; `E0 = theta` on `[0,pi]` | `rest_phase_eq`, `rest_dispersion`; on the old half-range, `rest_from_amplitude` gives `E0=arcsin(a)`. The scalar phase is removed explicitly. |
+| Centred rest phase | `E0 = arccos(cos theta)`; `E0 = theta` on `[0,pi]` | `rest_phase_eq`, `rest_dispersion`; on the old half-range, `rest_from_amplitude` gives `E0=arcsin(a)`. The scalar phase is removed explicitly. |
 | Principal maximum | `43 E0 ≤ pi*43 = capacityTerm baseline`, with equality at theta = pi | `principal_period_max`. A phase-branch bound, not a Hamiltonian energy ceiling. |
 | Old restricted maximum | For x in `[0,pi]`, theta = x/2 gives half that maximum | `old_period_max`. The restriction is not selected by unitarity. |
 | Born flip readout | `Pflip = sin(theta)^2`; `Pflip/theta -> 0` | `born_flip`, `born_ratio_zero`, `same_born_different_phase`. A flip magnitude does not select the full phase branch. |
 | Amplitude error | `abs(theta - sin theta) ≤ abs(theta)^3/6` | `amplitude_error`. |
-| Existing lazy transfer | `exp(-H) = T(p)^2`; original-tick generator `r I-r P`, with `r=-log(1-2p)/2` | `RootTransferPhase.heat_matches`; `RestPhaseBridge.tick_generator_split`, `frame_phase`, `original_tick_encounter`. Uncentered energies are 0 and 2r; centered energies are ±r. |
+| Existing lazy transfer | `exp(-H) = T(p)^2`; original-tick generator `r I-r P`, with `r=-log(1-2p)/2` | `RootTransferPhase.heat_matches`; `RestPhaseBridge.tick_generator_split`, `frame_phase`, `original_tick_encounter`. Uncentred energies are 0 and 2r; centred energies are ±r. |
 | Classical occupancy | Mean cost of the integer zero/one-event footprints is p; N-step expected reversals are Np | `mean_event_cost`, `classical_flip_weight`, `classical_turns`. No fractional event field or residual is introduced. |
-| Classical Kac limit | `0 ≤ N r-N p ≤ N*2p^2/(1-2p)` for `0 ≤ p < 1/2`; `r/p -> 1` | `frame_kac_error`, `classical_kac_ratio`. This is the lazy-transfer/centered-phase link, not a Born-history identity. |
+| Classical Kac limit | `0 ≤ N r-N p ≤ N*2p^2/(1-2p)` for `0 ≤ p < 1/2`; `r/p -> 1` | `frame_kac_error`, `classical_kac_ratio`. This is the lazy-transfer/centred-phase link, not a Born-history identity. |
 | Exact conserved energy | At each fixed momentum, the exact exponential preserves the Wilson Hamiltonian quadratic form | `exact_generator_commutes`, `exact_energy_conserved`. Not a conservation claim for the same Hamiltonian under a finite split tick. |
 | Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
 | Electron unit | A nonzero reference divided by itself is one | `unit_normalization`; `SignedSpectrum.origin_charpoly` gives the fixed undetuned origin energies 0 and ±1, so its positive reference gap is 1. This does not identify the electron sector. Free detuning has arbitrarily small positive gaps and no finite ceiling (`arbitrarily_small_positive_gap`, `unbounded_detuning_gap`). |
@@ -150,9 +150,9 @@ operational work free. The classical zero minimum only shows what happens
 when no required work excludes the zero-turn profile.
 
 For the existing lazy two-stream family, let r_k=-log(1-2*p_k)/2.
-The original-tick generator is r_k*I-r_k*P. Its centered flip coefficient is
+The original-tick generator is r_k*I-r_k*P. Its centred flip coefficient is
 -r_k; the two-tick `NativeDetuning` coefficient is -2*r_k. The principal
-centered rest phase per tick is arccos(cos(r_k)); its additive period reading
+centred rest phase per tick is arccos(cos(r_k)); its additive period reading
 is Delta times that value. The unwrapped reading is Delta*r_k.
 
 | Sector relation | Aligned key | Turn parameter left free | Conditional two-stream period phase |
@@ -466,7 +466,7 @@ shows closed injective updates cannot finitely prepare a stationary state.
 - `SignFlip`: a sign flip `x ↦ −x` on a wall is a trivial-class glue move (`neg_class`,
   `flip_move_trivial`), keeps every generation state and its label (`flip_keeps_state`), and is no
   label change (`flip_not_label_change`).
-- `NativeDetuning.generator_split` gives the centered generator for a supplied lazy involution; `gap_zero_iff` characterizes its zero gap. `coordinate_swap_axes` and `coordinate_axis_crossings` describe a separate internal-coordinate word (reference-axis crossing counts 4/0/0). Those coordinate counts are not a physical spacetime beta cadence or carrier rate.
+- `NativeDetuning.generator_split` gives the centred generator for a supplied lazy involution; `gap_zero_iff` characterizes its zero gap. `coordinate_swap_axes` and `coordinate_axis_crossings` describe a separate internal-coordinate word (reference-axis crossing counts 4/0/0). Those coordinate counts are not a physical spacetime beta cadence or carrier rate.
 - `WilsonPointForced`: the Wilson-`r` neighbour coefficient squares to `(r² − 1)/4` (`coeff_sq`), so
   the split update's exact local unitarity forces `|r| = 1` on every wall (`nilpotent_iff`).
 - `LightLeakage`: for a symmetric gapped block with `G² = g²` (`norm_map_of_sq`), `G − E` is coercive

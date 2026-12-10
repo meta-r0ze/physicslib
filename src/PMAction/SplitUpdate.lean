@@ -107,7 +107,7 @@ theorem update_unitary (e : Fin 3 → Equiv.Perm X) (Q : Matrix Sites Sites ℂ)
     ((unitary _).mul_mem ((unitary _).mul_mem (direction_unitary (e 0) 0 τ)
       (direction_unitary (e 1) 1 τ)) (direction_unitary (e 2) 2 τ))
 
-/-- Three neighbor reads in succession; at most 3^3 possible spatial sites. -/
+/-- Three neighbour reads in succession; at most 3^3 possible spatial sites. -/
 def Reach (e : Fin 3 → Equiv.Perm X) : X → X → Prop :=
   Compose (Compose (Near (e 0)) (Near (e 1))) (Near (e 2))
 

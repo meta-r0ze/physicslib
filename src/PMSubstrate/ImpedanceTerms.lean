@@ -88,7 +88,7 @@ theorem tree_vertices {V : Type*} [Fintype V] {G : SimpleGraph V}
     Fintype.card V = σ + 1 := by
   rw [← hG.card_edgeFinset, hσ]
 
-/-- In an acyclic graph in which a center `c` is adjacent to every other vertex,
+/-- In an acyclic graph in which a centre `c` is adjacent to every other vertex,
 every edge has `c` as an endpoint: the graph is a star centred at `c`. -/
 theorem radius_one_star {V : Type*} [DecidableEq V] {G : SimpleGraph V}
     (hG : G.IsAcyclic) (c : V) (hc : ∀ v, v ≠ c → G.Adj c v) :

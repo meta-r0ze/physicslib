@@ -175,7 +175,7 @@ private def derivation (rest : List String) : IO UInt32 := do
   child.wait
 
 /-- The EP classes, read from `PMElementaryParticles.Values`. These are exact counts
-(theorems), not fitted values. The generation count is compared with data in the catalog row
+(theorems), not fitted values. The generation count is compared with data in the catalogue row
 `light_generations`. -/
 private def printEPClasses : IO Unit := do
   let out ← IO.getStdout

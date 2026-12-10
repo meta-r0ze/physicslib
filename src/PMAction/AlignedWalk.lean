@@ -26,7 +26,7 @@ No region, rate, physical carrier representation or factor order is selected.
 A common rest involution collapses the rest word to one rotation. For the
 existing eight-component beta and wall coin, a symmetric compensation makes
 the rest tick exactly wallCoin(wallRate*t). Its certified zero modes stay fixed.
-The identification of wallRate*t with a centered classical half-gap is a
+The identification of wallRate*t with a centred classical half-gap is a
 parameter-matching condition. It is not a derived species law.
 -/
 noncomputable section

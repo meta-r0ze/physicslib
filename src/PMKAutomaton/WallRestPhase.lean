@@ -28,7 +28,7 @@ The classical static marker has one turn per Delta updates. The fundamental
 nonzero phase therefore contributes pi radians per unit classical workload,
 not one. At the wall the local turn probability is one, outside the Kac
 p<1/2 hypotheses. Averaging to p=1/43 satisfies the numeric bridge hypotheses,
-but its homogeneous centered phase is strictly below the wall mode phase.
+but its homogeneous centred phase is strictly below the wall mode phase.
 The upstream capacityTerm is the line budget pi*Delta.
 It is a maximum budget, Delta times this fundamental mode's period phase.
 
@@ -453,7 +453,7 @@ theorem one_period_phase : periodPhase 43 = Real.pi := by
   rw [periodPhase,gap_eq 43 (by norm_num)]
   ring
 
-/-- This is also the existing centered principal-rest-phase reading. -/
+/-- This is also the existing centred principal-rest-phase reading. -/
 theorem one_principal_rest_phase :
     43*PMAction.TwoStreamDispersion.restPhase (gap 43) = Real.pi := by
   rw [PMAction.TwoStreamDispersion.rest_phase_eq _ one_gap_is_smallest.1.le one_gap_is_smallest.2.1]

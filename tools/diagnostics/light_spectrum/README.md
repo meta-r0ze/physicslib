@@ -3,7 +3,7 @@
 These inverse fits, carrier-ratio and conditional Koide comparisons are
 diagnostics, not e8p predictions. They read the proved KA invariants through
 `PMKAutomaton.Values` and the frozen experimental references from e8p.
-No fitted rate or inferred value is inserted into src or the e8p catalog.
+No fitted rate or inferred value is inserted into src or the e8p catalogue.
 
 From the repository root, with the imported Lean caches available:
 

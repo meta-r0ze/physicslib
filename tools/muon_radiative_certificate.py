@@ -3,7 +3,7 @@
 
 The finite kernel F1 is Eq. (52) of Kühn and Mirkes, hep-ph/9301204.
 Czarnecki and Melnikov, hep-ph/0112264, describe the Abelian mapping
-to the muon neutrino-pair invariant. Here the color factor becomes 1,
+to the muon neutrino-pair invariant. Here the colour factor becomes 1,
 so the rate density in z is F0(z) minus alpha/(2*pi) times F1(z).
 The invariant uses the two neutrinos even in events with a real photon.
 

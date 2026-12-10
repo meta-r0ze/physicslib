@@ -13,7 +13,7 @@ EP Dispersion module (7757004 parent). They apply to the existing coherent
 comparator and its two-stream shift. They do not identify that block with
 the full eight-component SplitUpdate, or with a walk on the 24 aligned roots.
 
-The centered rest phase is arccos(cos theta). The principal branch has
+The centred rest phase is arccos(cos theta). The principal branch has
 maximum pi; the old x in [0,pi], theta=x/2 convention has maximum pi/2.
 These are eigenphase bounds, not a maximum Hamiltonian energy. Centering
 removes the scalar phase; a vacuum-relative energy needs the stated model.
@@ -243,7 +243,7 @@ theorem encounter_rotation (x : ℝ) :
       LocalUnitary.rotation,flip,fromBlocks_apply₁₁,fromBlocks_apply₁₂,
       fromBlocks_apply₂₁,fromBlocks_apply₂₂] <;> ring
 
-/-- Principal centered rest eigenphase. No particle identity is assigned. -/
+/-- Principal centred rest eigenphase. No particle identity is assigned. -/
 def restPhase (theta : ℝ) : ℝ := Real.arccos (Real.cos theta)
 
 theorem rest_phase_eq (theta : ℝ) (h0 : 0 ≤ theta) (hpi : theta ≤ Real.pi) :

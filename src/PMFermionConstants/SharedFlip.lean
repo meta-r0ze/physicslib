@@ -12,7 +12,7 @@ species projectors also allow a controlled beta event. For symbolic `a > 0`,
 probability strictly between zero and one half. This is a counterprofile, not
 an assigned physical rate.
 
-The centered controlled generator is Hermitian, preserves charge and species, and leaves
+The centred controlled generator is Hermitian, preserves charge and species, and leaves
 the reference wall unchanged. Its coherent evolution is unitary. It is not one
 external matrix tensor the internal identity (`not_type_blind`), even at
 arbitrarily small rates (`arbitrarily_small_counter`). The decomposition uses

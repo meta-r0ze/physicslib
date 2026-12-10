@@ -32,7 +32,7 @@ Identifying `darkRatio` with cold dark matter per unit baryon density gives a ba
 **not** first-principles derivations; `Scaling.joint_rescaling_invariant` makes them
 one constraint, not two. They land on the SH0ES/DES side of the H₀/S₈ tensions.
 
-## Not defined — would need new postulates, not a catalog row
+## Not defined — would need new postulates, not a catalogue row
 
 `Ω_b h²`, `Ω_c h²`, `Ω_Λ`, `A_s`, `N_eff`, `Y_p`, `D/H`, recombination `z_*`, the
 age, the growth factor, the full `P(k)`, the metric/horizon, and absolute Hubble

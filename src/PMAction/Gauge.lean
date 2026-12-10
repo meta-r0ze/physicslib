@@ -29,7 +29,7 @@ theorem wilson_not_exactly_quadratic :
   have := Real.pi_pos
   nlinarith [sq_pos_of_pos (show 0 < 2*Real.pi by positivity)]
 
-/-- D4 integer points forming a nearest-neighbor triangle: all squared lengths are 2.
+/-- D4 integer points forming a nearest-neighbour triangle: all squared lengths are 2.
 This refutes the claimed prohibition of triangles in the D4 root lattice graph. -/
 theorem d4_triangle_certificate :
     let a : Fin 4 → ℤ := ![1,-1,0,0]

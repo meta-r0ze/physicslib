@@ -29,7 +29,7 @@ open MuonAmplitude (cplx)
 /-- Dirac adjoint of a matrix insertion, distinct from the spinor covector bar. -/
 def diracAdjoint (A : Spin) : Spin := g 0 * Aᴴ * g 0
 
-/-- The unnormalised V-A insertion of the existing contact current. -/
+/-- The unnormalized V-A insertion of the existing contact current. -/
 def current (a : Fin 4) : Spin := g a * L
 
 def parent : Fin 4 → ℝ := ![1,0,0,0]

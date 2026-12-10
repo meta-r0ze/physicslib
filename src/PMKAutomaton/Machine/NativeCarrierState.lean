@@ -105,7 +105,7 @@ theorem amplitude_basis_action (o : X) (e : Equiv.Perm X) (p : X × C) :
   simp [Pi.single_apply, ← Equiv.eq_symm_apply]
 
 /-- Once the native finite action and linear-amplitude lift are specified,
-there is no further matrix choice. Linearity itself remains a modeling input. -/
+there is no further matrix choice. Linearity itself remains a modelling input. -/
 theorem unique_linear_lift (o : X) (e : Equiv.Perm X)
     (U : Matrix (X × C) (X × C) ℂ)
     (h : ∀ p, U *ᵥ Pi.single p 1 = Pi.single ((lookup o e).symm p) 1) :

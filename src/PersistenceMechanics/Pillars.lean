@@ -12,7 +12,7 @@ Failure Modes". For each pillar, under explicit discrete-time dynamics, we prove
 * **with the pillar**: its mechanism excludes the characteristic failure, and
 * **without it**: an explicit trajectory exhibits that failure.
 
-These are modeling statements: each pillar is represented by one standard mechanism (intake,
+These are modelling statements: each pillar is represented by one standard mechanism (intake,
 distance to the non-viable set, reference-based correction, inter-component exchange, a positive
 toll per transition, a bound on feedback). They do not prove the completeness conjecture, and the
 failures obtained are *finite* lifetimes or *admissible* collapses, not `τ → 0` in general.

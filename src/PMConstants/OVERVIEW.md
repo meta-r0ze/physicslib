@@ -136,10 +136,10 @@ Lean compiles this to a native executable through its C backend. Running it need
 neither Python nor a separate C driver. The JSON output is also a small interface
 for comparison programs; numeric bounds are strings to preserve their exact digits.
 
-The initial catalog contains 14 entries: the impedance and admittance, partition
+The initial catalogue contains 14 entries: the impedance and admittance, partition
 fractions, current colour-ledger coupling, current electron Yukawa, VEV ratio,
 and the mass-scale quantities. `PMConstants.ConstantReport.catalog_sound` checks every
-catalog endpoint against its named real-valued model formula. Building
+catalogue endpoint against its named real-valued model formula. Building
 `pm-constants` requires this certificate module, while the executable links only
 the lightweight runtime modules. No noncomputable real expression is evaluated.
 

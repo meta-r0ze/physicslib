@@ -2,7 +2,7 @@ import PMKAutomaton.Machine.RootTransferPhase
 import PMKAutomaton.Machine.CarrierWeyl
 
 /-! Lazy involution generators and internal coordinate diagnostics.
-`generator_split` gives the centered coefficient -gap(p)/2 for a supplied
+`generator_split` gives the centred coefficient -gap(p)/2 for a supplied
 involution; the attempt probability and physical generator identification are
 inputs. The following coordinate-swap counts concern CarrierWeyl's internal
 root word only. They are not KA spacetime beta events, wall crossings or prices.

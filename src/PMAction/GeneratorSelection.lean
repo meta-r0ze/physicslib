@@ -27,7 +27,7 @@ lowers cost. These are results for that account, not a physical vacuum or
 particle selection. No workload that forces nonzero turns is derived.
 
 The original-tick lazy generator is r(p)*I-r(p)*P, r(p)=-log(1-2p)/2.
-Its centered flip coupling is -r(p), with principal period phase
+Its centred flip coupling is -r(p), with principal period phase
 Delta*arccos(cos(r(p))). The two-tick NativeDetuning convention has twice
 that coupling. No theorem identifies a native configuration's complete
 action with this classical turn account, nor selects p_k for the clock,

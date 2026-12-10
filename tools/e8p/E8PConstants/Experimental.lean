@@ -9,7 +9,7 @@ Mirrors the spirit of `PM-1-Arch/calculations/experimental_values.py`: each valu
 carries a measured central value, an uncertainty, and a citation. Stored as exact
 `Rat` so the discrepancy/σ display is rational arithmetic, not floating point.
 These are *comparison inputs*, not model values and not error bars of the Lean
-catalog. `none` means the value has no experimental counterpart here (or is pure
+catalogue. `none` means the value has no experimental counterpart here (or is pure
 geometric arithmetic).
 Flavour references (checked 2026-11-16 against PDG 2024 "CKM quark-mixing matrix" and NuFIT 6.0,
 JHEP 12 (2024) 216): `|V_ud|`, `|V_us|`, `|V_cb|`, `|V_ub|` are the review's averages; `λ`, `A`, `ρ̄`, `η̄`

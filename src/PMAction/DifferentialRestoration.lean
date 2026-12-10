@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Congr
 # Exact amplitude restoration implies a trace budget, without a linear microscopic update
 
 An autonomous reduced update may be nonlinear. If it fixes zero, has derivative
-`id-K` there, and its Nth iterate is zero on a neighborhood, the chain rule
+`id-K` there, and its Nth iterate is zero on a neighbourhood, the chain rule
 forces `(id-K)^N = 0` and `trace K = dimension`.
 
 For an arbitrary record-assisted protocol, the *net correction over the whole
@@ -15,7 +15,7 @@ protocol* has derivative identity whenever the final displacement is locally
 zero. No autonomous per-tick residual or fresh-record reset is assumed for
 that statement. It is not a microscopic work or per-tick capacity theorem.
 
-A finite set of restored states does not supply the neighborhood hypothesis.
+A finite set of restored states does not supply the neighbourhood hypothesis.
 -/
 noncomputable section
 namespace PMAction.DifferentialRestoration

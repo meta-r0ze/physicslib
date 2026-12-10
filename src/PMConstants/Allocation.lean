@@ -17,7 +17,7 @@ structure Values where
   scalar : ℝ
 
 /-- One reserved address, saturated channel load, clock/footprint allocation,
-and intrinsic-load scalar regulation. These are physical modeling premises. -/
+and intrinsic-load scalar regulation. These are physical modelling premises. -/
 structure Compatible (α : ℝ) (v : Values) : Prop where
   origin : 172 * v.η = 171
   saturation : v.strong = (16 * v.η + 1/4) * α

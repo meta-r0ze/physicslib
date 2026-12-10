@@ -474,7 +474,7 @@ theorem wEta_div_wRho_gt_one : 1 < wEta / wRho := by
 
 /-- **The scale ordering is forced.** `A λ³ < ρ̄ < η̄ < A λ² = |V_cb|⁻¹ · … ` — at
 minimum, the triangle's own scale is below one: the geometry makes `Aλ³ < 1`, so
-`ρ̄` and `η̄` are both larger than the scale they are normalised by. -/
+`ρ̄` and `η̄` are both larger than the scale they are normalized by. -/
 theorem wolfenstein_scale_order : wA * wLam ^ 3 < wRho ∧ wA * wLam ^ 3 < wEta := by
   obtain ⟨q1, q2⟩ := wDen_bounds
   have hp : 0 < wA * wLam ^ 3 := wDen_pos

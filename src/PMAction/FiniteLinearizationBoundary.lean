@@ -13,7 +13,7 @@ For every real a, the polynomial `a (x-x^3)` applied coordinatewise agrees
 with the same reduced reset on all eight encoded states, but has derivative
 a times identity at zero. Thus the linearized gain has trace 3(1-a), despite
 identical finite restoration data. The finite-to-amplitude extension, and its
-exactness on a neighborhood, must be supplied by the actual dynamics.
+exactness on a neighbourhood, must be supplied by the actual dynamics.
 -/
 noncomputable section
 namespace PMAction.FiniteLinearizationBoundary

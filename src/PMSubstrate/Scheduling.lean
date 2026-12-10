@@ -4,7 +4,7 @@ import Mathlib.Tactic
 
 /-!
 Finite scheduling consequences. The interpretation of states as channels and
-slots as physical time is a modeling assumption, not a theorem in this file.
+slots as physical time is a modelling assumption, not a theorem in this file.
 -/
 namespace PMSubstrate
 

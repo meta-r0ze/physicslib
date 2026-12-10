@@ -18,7 +18,7 @@ bookkeeping integers.
 
 `margin_reading`: the Margin denominator `L_embed (σ+1) Δ²` equals
 `(h(E₈)+1) · h(D₄) · |clock states|²`. This is an identity between integers; whether it is the
-right reading of Margin is a modeling question recorded in the comparison note.
+right reading of Margin is a modelling question recorded in the comparison note.
 -/
 
 namespace PMSubstrate.E8Invariants

@@ -125,16 +125,16 @@ names), `Experimental` (measured references), `Format` (text/JSON/LaTeX).
 | `PMAtoms/` | `Certified` (`--masses`), `Periodic` (`--periodic-table`), `Shells` (`--shells`), `Nuclear` (`--nuclear`), `E8TickUnit` | `src/PMAtoms`, `src/PMAtoms/Values.lean` |
 
 Namespaces are unchanged (`E8PConstants.CompositeMassPulls`, …), so theorem names cited in the
-catalog do not depend on the folder.
+catalogue do not depend on the folder.
 ## Architecture
 
-- `E8PConstants/Catalog.lean` — computable `Key` catalog: exact rational `bounds`,
+- `E8PConstants/Catalog.lean` — computable `Key` catalogue: exact rational `bounds`,
   unit, inputs, role, owning module, theorem name, LaTeX formula. No `Real`
   evaluation.
 - `E8PConstants/Experimental.lean` — frozen references (value, uncertainty, citation)
   as exact `Rat`, mirroring `PM-1-Arch/calculations/experimental_values.py`.
 - `E8PConstants/Format.lean` — outward rounding, JSON, text, audit, LaTeX tags.
-- `E8PConstantsProof.lean` — **certificates**: every catalog bound is proved against
+- `E8PConstantsProof.lean` — **certificates**: every catalogue bound is proved against
   the named Lean definition (`catalog_sound`, `rounded_catalog_sound`). This is what
   makes the tool trustworthy; the runtime never evaluates a `Real`.
 - `ConstantsMain.lean` — the CLI.
@@ -164,7 +164,7 @@ theorems (the interval already contains the reference), so their audit `σ` is n
 an independent prediction. The ratio rows (`proton_ratio`, `neutron_ratio`,
 `muon_ratio`, `tau_ratio`) are direct ledger bounds. The muon and tau rows read the canonical conditional Tier Ladder in
 `PMFermionConstants.RowTemplate`; the separate light-spectrum route retains open carrier inputs. The review
-lists the values whose Lean theorems already exist (easy catalog additions), values
+lists the values whose Lean theorems already exist (easy catalogue additions), values
 still needing interval proofs, and the Python scripts each addition lets us retire.
 
 ## Adding a value
@@ -184,14 +184,14 @@ Run `e8p --ep-classes` for the EP classes. It reads only `PMElementaryParticles.
 It shows exact counts, not fitted values: 3 generations (the nonzero glue cosets), 5 visible
 classes (the total singlet is invisible), and 15 visible channels per generation. The
 record-level six pillars are FC `RowRecord`; masses are the FC rows.
-The generation count has a catalog row, `light_generations`, compared with `N_ν` from the Z
+The generation count has a catalogue row, `light_generations`, compared with `N_ν` from the Z
 invisible width.
 
 ## Separate diagnostics
 
 Inverse light-spectrum fits and conditional Koide projections live in
 [tools/diagnostics/light_spectrum](../diagnostics/light_spectrum/README.md).
-They are outside this reporter and do not add fitted values to its catalog.
+They are outside this reporter and do not add fitted values to its catalogue.
 e8p reads Values and compares the reported bounds with frozen references.
 
 ## Light-quark ratios

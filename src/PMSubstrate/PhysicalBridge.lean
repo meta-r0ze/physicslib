@@ -98,7 +98,7 @@ theorem exponential_weight_action (p : Parameters) :
   exact pillar_sum p
 
 /-- Counts for an explicit uniform three-leg trial sample space. Selecting
-this sample space and event is a modeling choice, not a consequence of triality. -/
+this sample space and event is a modelling choice, not a consequence of triality. -/
 abbrev TollSampleSpace := Fin 32 × Fin 32 × Fin 32 × Fin 5 × Fin 172
 abbrev TollBoundaryWitness := Fin 2 × Fin 167
 

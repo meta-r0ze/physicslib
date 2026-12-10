@@ -7,7 +7,7 @@ import PMSubstrate.Lattices
 By Closure the clock is built from the substrate: its period lattice is the rank-2 sublattice
 `ℤu + ℤv` of the even substrate lattice. Its states are taken to be the discriminant group
 `Λ_c*/Λ_c` (the cokernel of its Gram matrix), the finite group determined by the lattice and its
-form alone; that identification is a modeling step, not proved here to be unique.
+form alone; that identification is a modelling step, not proved here to be unique.
 
 * `plane_form`: the half-norm of a plane in an even lattice is an integral binary form whose
   discriminant is `-det` of the plane's Gram matrix. Integrality, hence complex multiplication,

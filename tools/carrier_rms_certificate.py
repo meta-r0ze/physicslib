@@ -2,7 +2,7 @@
 """Certify the 3^3 confined carrier's lowest positive level and spin-up rms radius.
 
 Construct 2H in Z[i] and count roots of its full characteristic polynomial.
-Use the exact center-seed Krylov spaces and outward-rounded intervals to
+Use the exact centre-seed Krylov spaces and outward-rounded intervals to
 enclose the projected spin and rms radius at the isolated doublet.
 
 Usage: python3 tools/carrier_rms_certificate.py  (requires sympy and mpmath)

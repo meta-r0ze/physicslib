@@ -3,14 +3,14 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.Algebra.Star.Unitary
 
-/-! Finite, exactly unitary neighboring-site factors for a split update.
+/-! Finite, exactly unitary neighbouring-site factors for a split update.
 The full finite-tick spectrum is not inferred from the Hamiltonian spectrum. -/
 noncomputable section
 namespace PMAction.LocalUnitary
 open Matrix ConcreteFermion
 open scoped Kronecker
 
-/-- Neighbor coefficient for cos(k) beta - sin(k) alpha_j. -/
+/-- Neighbour coefficient for cos(k) beta - sin(k) alpha_j. -/
 def coefficient (j : Fin 3) : Spin :=
   (1/2 : ℂ) • beta + (Complex.I/2) • alpha j
 
@@ -92,7 +92,7 @@ theorem step_unitary {X : Type*} [Fintype X] [DecidableEq X]
     step e j τ ∈ unitary (Matrix (X × Fin 4) (X × Fin 4) ℂ) :=
   rotation_unitary _ _ (neighbor_hermitian e j) (neighbor_square e j)
 
-/-- Only the current site and the two permutation neighbors are read. -/
+/-- Only the current site and the two permutation neighbours are read. -/
 theorem step_local {X : Type*} [Fintype X] [DecidableEq X]
     (e : Equiv.Perm X) (j : Fin 3) (τ : ℝ)
     (ψ φ : X × Fin 4 → ℂ) (x : X)

@@ -30,7 +30,7 @@ Not yet in `e8p`, compared against `PM-1-Arch/calculations/constants.txt`:
 ## Harder: Python value exists, no Lean enclosure yet
 
 These need new interval proofs (and sometimes a supplied input) before they can
-enter the catalog:
+enter the catalogue:
 
 - Paper 1: running `alpha(m_Z)` (needs the measured hadronic `Δα` input), and
   `alpha_s` at the tau (needs the Paper V flavour thresholds).
@@ -47,7 +47,7 @@ exist unless noted):
 - **On-shell vs MS-bar**: `sin2_theta_W(MS-bar) = 0.23122`, replacing the
   current on-shell `weak_fraction = 0.222905`.
 - **CKM/PMNS**: `delta_CP` (NuFIT), the two neutrino mass splittings
-  `Δm²21`, `|Δm²31|`, and `|V_td|`, `|V_ts|`, `ε_K`, and `sin2β` as a catalog row
+  `Δm²21`, `|Δm²31|`, and `|V_td|`, `|V_ts|`, `ε_K`, and `sin2β` as a catalogue row
   (it is compared in `FlavourPulls` only). The PMNS δ angle is currently only bounded as `(π, 2π)`.
 
 - **Precision/QCD**: `g-2` (muon anomaly), `Λ_QCD`, W/Z widths; none has a Lean enclosure yet.
@@ -56,13 +56,13 @@ exist unless noted):
 
 The physical kernels and channel normalization are owned by
 [PMElementaryParticles](../../src/PMElementaryParticles/TODO.md) and
-[PMHadrons](../../src/PMHadrons/TODO.md); do not patch catalog numbers to match data.
+[PMHadrons](../../src/PMHadrons/TODO.md); do not patch catalogue numbers to match data.
 
 - **Follow improved source calculations (upstream dependency).** Add the corrected tau partial-width ratio, full-Fermi/outer-radiative
   neutron rows, and kaon semileptonic rows as their source proofs become available. The kaon
   pion-charge and lepton-mass kinematics must be fixed upstream first. Update correction-order
   metadata and keep older stages as marked intermediates; do not turn approximate review
-  diagnostics into certified catalog intervals. Reference covariances may replace the current
+  diagnostics into certified catalogue intervals. Reference covariances may replace the current
   explicitly stated independent-input propagation when available.
 
 ## Scripts to retire, once fully covered

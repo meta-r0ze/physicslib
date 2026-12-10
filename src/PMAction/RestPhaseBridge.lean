@@ -20,7 +20,7 @@ RootTransferPhase.heat_matches matches exp(-H) to TWO classical ticks.
 Per original tick the uncentered generator is r*1-r*P: eigenvalues 0 and
 2r. Centering gives the pair positive r and negative r, a half-gap. No theorem identifies that centering
 with the vacuum-relative energy of a physical particle sector.
-The centered phase rate per ORIGINAL tick is gap(p)/4, not gap(p)/2.
+The centred phase rate per ORIGINAL tick is gap(p)/4, not gap(p)/2.
 For 0 <= p < 1/2 it differs from the classical turn probability p by at
 most 2 p^2/(1-2p). Their ratio tends to one. Occupancy uses an expectation
 of integer event footprints; no real event count or free residual is added.
@@ -39,7 +39,7 @@ noncomputable section
 namespace PMAction.RestPhaseBridge
 open Matrix PMAction Filter Topology
 
-/-- Half the two-tick centered gap: per original classical tick. -/
+/-- Half the two-tick centred gap: per original classical tick. -/
 def centeredRate (p : ℝ) : ℝ := RootTransferPhase.gap p/4
 
 lemma centered_rate_formula (p : ℝ) : centeredRate p = -Real.log (1-2*p)/2 := by

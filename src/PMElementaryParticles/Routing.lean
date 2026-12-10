@@ -2,7 +2,7 @@ import Mathlib.Tactic
 
 namespace PMElementaryParticles.Routing
 
-/-- These fields are explicit modeling hypotheses, not global axioms. -/
+/-- These fields are explicit modelling hypotheses, not global axioms. -/
 structure Model (State Label : Type*) where
   latency : State → ℕ
   label : State → Label

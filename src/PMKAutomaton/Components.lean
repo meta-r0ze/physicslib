@@ -250,7 +250,7 @@ Holding the bank and executing its existing FIFO give identical
 core projections, but can give different outgoing packet amplitudes
 even with one record cell (`joint_two_fifo_placements_differ`).
 This is the smallest witness to nonuniqueness of the encoded lift.
-It is neither a catalog of physical schedules nor a choice of one.
+It is neither a catalogue of physical schedules nor a choice of one.
 Forcing both full factor projections would *impose* an independent
 product (`joint_fixed_projections`). The certified FIFO law gives
 the result of a FIFO firing. It does not impose such a projection at

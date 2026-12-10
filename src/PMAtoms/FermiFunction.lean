@@ -74,7 +74,7 @@ namespace PMAtoms
 
 open PMConstants
 
-/-! ## Threshold behavior
+/-! ## Threshold behaviour
 
 The beta integrand contains `F · p`, not `F` alone.  The product is finite at
 threshold and grows at most like `p + 2π Z α E`.  This is why the physical

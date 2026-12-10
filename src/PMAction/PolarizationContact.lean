@@ -27,7 +27,7 @@ theorem link_second_variation (x u v : ℝ) :
     simpa using (((hasDerivAt_id (0 : ℝ)).mul_const u).const_add x)
   simpa [mul_assoc] using (h.sin.mul_const v)
 
-/-- Centered finite-momentum vertex contracted with a probe direction. -/
+/-- Centred finite-momentum vertex contracted with a probe direction. -/
 def leg (a : ℝ) (k q v : Momentum) (side : ℝ) : ℝ :=
   (∑ r ∈ roots, rk r v * sinc (a * rk r q / 2) *
     sin (a * rk r k + side * (a * rk r q / 2))) / (6 * a)

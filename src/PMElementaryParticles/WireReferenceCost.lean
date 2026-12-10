@@ -256,7 +256,7 @@ theorem factor_flag_difference (c : Channels) :
   rw [factorizedWriterFlagCost_eq, factorizedWriterFlagCost_eq]
   ring
 
-/-- If the refresh family and the writer are served by the same catalog
+/-- If the refresh family and the writer are served by the same catalogue
 of maintenance jobs, an already serviced job is paid only once. The job
 identity must include any distinct time, restoration or output obligation. -/
 theorem added_maintenance_eq {J : Type*} [DecidableEq J]

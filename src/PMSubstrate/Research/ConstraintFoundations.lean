@@ -194,7 +194,7 @@ theorem lower_rank_share_tends_to_one (β κ prior : ℝ) (n m : ℕ)
   simpa only [add_zero, div_one] using hdiv
 
 /-- Conservation and a common exponential survival law do not alone imply
-that larger rank has larger cost. Assigning rates 1 and 2 favors rank 16 over
+that larger rank has larger cost. Assigning rates 1 and 2 favours rank 16 over
 rank 8. The rank labels do not occur in this survival formula without a link. -/
 theorem higher_rank_not_excluded_by_survival (β T : ℝ) (hβ : 0 < β) (hT : 0 < T) :
     Real.exp (-β * (1 : ℝ) * T) > Real.exp (-β * 2 * T) := by

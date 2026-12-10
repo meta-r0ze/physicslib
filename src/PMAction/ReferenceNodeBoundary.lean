@@ -53,7 +53,7 @@ theorem dissipation_bound (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
     Finset.sum_nonneg fun j _ => mul_nonneg (hw j) (sq_nonneg _)
   linarith
 
-/-- The minimizing spectator potentials follow the center; they are not fixed to zero. -/
+/-- The minimizing spectator potentials follow the centre; they are not fixed to zero. -/
 theorem floating_attains (a b : ℝ) (hab : a + b ≠ 0) (w : S → ℝ) (u v : ℝ) :
     dissipation a b w u v (center a b u v) (fun _ => center a b u v) =
       series a b * (u - v)^2 := by
@@ -70,13 +70,13 @@ theorem floating_minimum (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
   rintro e ⟨x,z,rfl⟩
   exact dissipation_bound a b ha hb w hw u v x z
 
-/-- Zero injection at a positive-conductance leaf forces it to follow the center. -/
+/-- Zero injection at a positive-conductance leaf forces it to follow the centre. -/
 theorem floating_leaf (w x z : ℝ) (hw : 0 < w) :
     w * (z - x) = 0 ↔ z = x := by
   rw [mul_eq_zero]
   simp [hw.ne', sub_eq_zero]
 
-/-- Kirchhoff balance plus free spectator equations determine the center uniquely. -/
+/-- Kirchhoff balance plus free spectator equations determine the centre uniquely. -/
 theorem floating_center (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
     (w : S → ℝ) (hw : ∀ j, 0 < w j) (u v x : ℝ) (z : S → ℝ)
     (hports : ∀ j, w j * (z j - x) = 0)
@@ -157,7 +157,7 @@ theorem closed_host_response (a b : ℝ) (hab : a+b ≠ 0) (w : S → ℝ)
 This is the mutual coefficient; a loaded two-port also has diagonal shunts. -/
 def coupling (a b load : ℝ) : ℝ := a * b / (a + b + load)
 
-/-- Eliminating the center gives this cross coefficient and separate host currents. -/
+/-- Eliminating the centre gives this cross coefficient and separate host currents. -/
 theorem loaded_current (a b load u v host : ℝ) (h : a + b + load ≠ 0) :
     a * (u - (a*u + b*v + load*host) / (a + b + load)) =
       coupling a b load * (u-v) + a*load / (a+b+load) * (u-host) := by
