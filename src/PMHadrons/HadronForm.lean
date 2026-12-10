@@ -311,8 +311,6 @@ theorem closed_hold_eq {x : Composite} (h : Closes x) :
     hold x = (NucleonBase.causalCone : ℝ) +
       (PMSubstrate.E8Values.sigma : ℝ) * (lineParts x : ℝ) / 2 * PMSubstrate.geometricIndex := by
   simp only [hold, lineCost, h, ↓reduceIte, PMConstants.CarrierDirectionRegister.directions]
-  push_cast
-  ring
 
 open PMSubstrate.E8Values in
 /-- **The covering term.** A closed composite saves its sphere's covering, `-πD` (FC `LightPair`). -/
@@ -410,8 +408,7 @@ theorem kaonPlus_template :
   rw [MesonMasses.kaonPlus_cells, open_hold_eq kaonPlus_open]
   simp only [covering, kaonPlus_open, ↓reduceIte, lineCost, lineParts_kaonPlus,
     PMConstants.CarrierDirectionRegister.directions]
-  push_cast
-  ring
+  all_goals (push_cast; ring)
 
 theorem kaon0_template :
     CompositeMasses.kaon0 = template kaon0 + kaonSpinStep + HadronRest.restKaon0.value := by
@@ -419,8 +416,7 @@ theorem kaon0_template :
   rw [MesonMasses.kaon0_cells, open_hold_eq kaon0_open]
   simp only [covering, kaon0_open, ↓reduceIte, lineCost, lineParts_kaon0,
     PMConstants.CarrierDirectionRegister.directions]
-  push_cast
-  ring
+  all_goals (push_cast; ring)
 
 /-! ## Why a closed composite holds an area and an open one lines
 
