@@ -138,7 +138,27 @@ small rest terms.
   costs nothing; the wall's pillars do not fill the empty slots.
 - **`μ*` is not where the running coupling meets the lattice one.** The E8 `α_s` reaches `1/π`
   (`g² = 4`) at `1.76` GeV, not at `μ* ≈ 2.4–2.6` GeV (where it is `0.27`).
-- **N–Δ is the composite's Protocol price (the hard open item).** Inside the wall the colour
+- **Colour up and down the stack (zoom-out, 2026-12-10).** PMConstants: colour refreshes the
+  coloured payload, `L₃ = 12η`, `α_s = αN_sys/L₃`. KA `ColourMap`: colour has no invariant readout off
+  the singlet; it is read only through a reference. EP `ColourConfinement`: a lone source has flux on
+  every shell (confinement as Capacity). FC: colour is **Subsystem B** (`ColourRecord`: one reference
+  cell in its own `D×Δ = 172` grid, payload `171/172`; no owned boundary, so it regulates the whole
+  held cone, `D` times; own cadence; read only as ratios), inside FC's tagged A/B/C ledger
+  (`SectorCurrency`). PMAction: the singlet has no mean colour source (`ColourSinglet`), so the
+  persistent links inside are flat (`FlatPersistence`) and **colour couples to spin only through
+  fluctuations, which cost Toll**; one readout prices gauge flags and the carrier's Wilson hop at the
+  same toll (`CommonResponse`). Hadrons: an event on a coloured part moves two records
+  (`EventPassages`). Flavor: colour-carrier transitions carry `q² = 515/516`.
+- **N–Δ is Toll, not Protocol.** By `ColourSinglet`/`FlatPersistence` the spin–colour coupling is
+  the Toll of colour fluctuations. That fixes the sign (aligned spins raise more flags, so the Δ pays
+  more), and by `CommonResponse` a flag is priced in the carrier's own hop unit, so N–Δ should be
+  `O(1)·ħc/a`; it is `293 MeV = 1.03 ħc/a`. The open question is the interior's link state: flat
+  links with small fluctuations (perturbative, `α = 1/π`, about `20` MeV) or the `β = 1/2` Gibbs
+  ensemble (strong, `O(1)` correlations, `O(ħc/a)`). The wall test (string tension) says the vacuum
+  outside is the strong ensemble; the free spread carrier says the inside is held near flat.
+  Needed: what the composite holds inside its wall (its Capacity over the interior links) and what
+  fluctuation it pays Toll for.
+- **N–Δ as Protocol (superseded reading, kept for the record).** Inside the wall the colour
   coupling is perturbative (`α = 1/π` gives about `20` MeV of contact); the pion cloud gives `0–90`
   MeV. The rest, about `270` MeV, is what the OVERVIEW pillar table calls "N–Δ is a Protocol value":
   three carriers exchanging while they keep a symmetric spin–flavour state. `⟨Σσ_i·σ_j⟩` is `−3` on N
