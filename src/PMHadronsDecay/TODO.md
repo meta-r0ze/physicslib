@@ -6,17 +6,27 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 ## Connect to the rest of the tower (first)
 
 - **Transitions.** The lepton decays are transitions (Decay `MuonTransition`: a
-  `PMAction.Execution.CompositeTransition` from the muon composite). Build the neutron, pion and kaon
-  decays the same way once their composites exist (PMHadrons TODO): the composite whose whole is
-  viable until the handoff, the products, the carry, the missing pillar (the open channel).
+  `PersistenceMechanics.Execution.CompositeTransition` from the muon composite). Build the neutron,
+  pion and kaon decays the same way once their composites exist (PMHadrons TODO): the composite whose
+  whole is viable until the handoff, the products, the carry, the failing pillar (Margin against the
+  lightest same-label cohort) and the channel class (PMHadrons `ChannelClass`). The Δ belongs here
+  too: it fails Margin against N π (strong), so it is a transition, not a rest; PMHadrons TODO §4
+  (N–Δ) waits on it.
 - **The W.** The W propagator and the short-distance running (`ShortDistanceRunning`) use the W
   mass; the canonical relation is PMConstants `WZOnShell` (`mW` at `Delta r`; the tree value is
   `Delta r = 0`). `ShortDistanceRunning.mZ` is the tree `mZ` (89.57 against the on-shell 91.19):
   its log moves by about `0.018`, so `R` by about `8e-5`; recheck once `Delta r` is E8.
 
+- **First open channel.** `PMHadrons.ChannelClass` gives a channel's class from labels; build on it
+  the first open channel of each species (the lightest allowed channel and its class), and add the
+  photon as a species so π⁰ → γγ is stated directly (today it is read through π⁰ → e⁺e⁻).
+
 ## Hadron decays
 
-- Rebuild the pi, K and neutron decays on the same factor registry as the leptons (`PMElementaryParticlesDecay.DecayPremises`), after the PMHadrons mass sweep.
+- Rebuild the pi, K and neutron decays on the same factor registry as the leptons
+  (`PMElementaryParticlesDecay.DecayPremises`). The PMHadrons ledger is now organised by the three
+  nested systems (`NucleonLedger`); read the composites from there.
+
 ## Weak widths and meson emission
 
 In order: the normalization decision comes first because every rate below uses it.
@@ -36,9 +46,10 @@ In order: the normalization decision comes first because every rate below uses i
   normalization and slope, radiative and isospin corrections, and bound-state
   amplitudes for the semileptonic and nonleptonic channels.
 - **Neutron low-energy matching.** Derive the axial radiative shift, including the nucleon
-  low-energy constants and counterterm. Specify whether the assigned `g_A = 5/4` is a core or a
-  fully strong-dressed QCD coupling before adding strong pion-cloud and electromagnetic effects;
-  those are distinct corrections. Formalize the full Fermi-factor and outer-radiative integrals
+  low-energy constants and counterterm. `g_A = 1.2857` is the carrier dressed by its pion cloud at
+  first order (`PionCloud`); the axial radiative shift and electromagnetic effects are separate
+  corrections on top of it. `PionCloud` takes the Δ 293 MeV above N in its intermediate states as a
+  measured input (SCOPE). Formalize the full Fermi-factor and outer-radiative integrals
   already evaluated in `tools/neutron_rc_certificate.py`. The published 1.4–2.6% axial-shift
   estimate sets an unknown counterterm contribution to zero; its 871–889 s diagnostic band is not
   a parameter-free E8 lifetime prediction. Do not insert measured `g_A` as the derivation.

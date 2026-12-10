@@ -189,8 +189,8 @@ def neutronLifetimeContinuumSeconds : ℝ := neutronContinuumSeconds neutronPhas
 def neutronLifetimeContinuumCoulombSeconds : ℝ :=
   neutronContinuumSeconds (neutronPhaseSpace + Real.pi * PMConstants.Values.alpha * neutronCoulombLinear)
 
-/-- **The rate is `G_F² q²|V_ud|²(1 + Δ_R^V)(1+3g_A²) f/(2π³)`** with `g_A = σ/D`:
-the `2` of `2π³`. -/
+/-- **The rate is `G_F² q²|V_ud|²(1 + Δ_R^V)(1+3g_A²) f/(2π³)`** with the dressed `g_A`
+(`PionCloud.gA`): the `2` of `2π³`. -/
 theorem neutronContinuum_rate (f : ℝ) (hf : f ≠ 0) :
     neutronContinuumSeconds f = PhysicalUnits.electronTime /
       ((PMConstants.Values.fermi 1) ^ 2 * neutronNorm *

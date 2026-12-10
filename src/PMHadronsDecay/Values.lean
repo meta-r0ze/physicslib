@@ -21,13 +21,14 @@ Single import for the hadron decay values that `PMAtoms` and `e8p` use. Masses a
   `m_e` and MeV bounds.
 * Lifetimes, all on one charged-current normalization (`ChargedCurrentRate`):
   `neutronLifetimeContinuumCoulombSeconds` (the E8 neutron: continuum route with the Fermi factor's
-  leading term, `921.95–921.98 s`), `neutronLifetimeContinuumSeconds` (no Coulomb),
+  leading term, `879.82–880.08 s`), `neutronLifetimeContinuumSeconds` (no Coulomb, `909.31–909.58 s`),
   `pionMuLifetimeSeconds`, `kaonMuLifetimeSeconds` and `kaonPionRatioRadiative`,
   `neutralPionFiniteLifetimeSeconds`, with bounds; `kaonPionWidthRatio` (tree ratio).
 * Tau hadronic width: `RtauUndressed`, `RtauDressed`, `BeUndressed`, `BeDressed`,
   `tauLifetimeUndressedSeconds`, `tauLifetimeDressedSeconds`, with their bounds and the
   strange-mass/dimension-two inputs (`TauHadronic`).
 * Margin: `neutronMarginFactor` (`= E8Margin.phaseMargin = 41/43`).
+* Axial charge: `gA` (`1.2856–1.2858`, the carrier dressed by its pion cloud, `PionCloud`).
 -/
 
 namespace PMHadronsDecay.Values

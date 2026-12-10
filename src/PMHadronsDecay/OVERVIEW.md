@@ -5,9 +5,12 @@ widths and lifetimes, their channels, emission and matrix elements. Open work is
 [`TODO.md`](TODO.md). Downstream code (`PMAtoms`, `e8p`) imports `PMHadronsDecay.Values`: decay
 constants, lifetimes and their bounds, the K/π ratio and the neutron margin.
 
-The decay shape for a persisting composite is `PMAction.Execution.CompositeTransition` (a composite
-`before` whose whole is viable until the handoff); the lepton instance is Decay `MuonTransition`.
-The hadron decays here are rate calculations; their transition instances are open (TODO).
+The decay shape for a persisting composite is `PersistenceMechanics.Execution.CompositeTransition`
+(a composite `before` whose whole is viable until the handoff); the lepton instance is Decay
+`MuonTransition`. The failing pillar is Margin: every composite except the proton has a lighter
+cohort with the same labels, and the lifetime class is the Protocol slot of the first open
+channel (PMHadrons `ChannelClass`; PMHadrons OVERVIEW, "Which pillar fails first"). The hadron
+decays here are rate calculations; their transition instances are open (TODO).
 
 ## Modules
 
@@ -42,7 +45,7 @@ comparison.
 
 | Module | Checked result | Model inputs (E8 choices not yet derived) |
 | --- | --- | --- |
-| `NeutronContinuum` | the neutron on the continuum route (the emitted electron is not confined, so its modes are the lattice's continuum limit): `phase_integral` (closed-form `f`, proved as the integral), `coulomb_linear_integral`, `neutronContinuum_rate` (`Γ = G_F² q²|V_ud|²(1+Δ_R^V)(1+3g_A²)f/(2π³)`, `neutronNorm_bounds`, `Δ_R^V = 0.02467` supplied), lifetime bounds without and with the Fermi factor's leading term | the E8 neutron lifetime; see `src/PMElementaryParticles/PolarMeasure.lean` |
+| `NeutronContinuum` | the neutron on the continuum route (the emitted electron is not confined, so its modes are the lattice's continuum limit): `phase_integral` (closed-form `f`, proved as the integral), `coulomb_linear_integral`, `neutronContinuum_rate` (`Γ = G_F² q²|V_ud|²(1+Δ_R^V)(1+3g_A²)f/(2π³)`, `neutronNorm_bounds`, `Δ_R^V = 0.02467` supplied), lifetime bounds without and with the Fermi factor's leading term (`909.31–909.58 s`, `879.82–880.08 s`) | the E8 neutron lifetime; see `src/PMElementaryParticles/PolarMeasure.lean` |
 | `PionCloud` | the nucleon's `g_A`: the `3³` carrier's `(5/3)⟨Σ_z⟩ = 1.377` dressed by its pion cloud at first order (static source, coupling through the on-site spin, `f_π = v/1890`, `m_π`); spin–flavour rationals `vNN`, `vND`, `vDD`, `nN`, `nD` (`norm_total = 57/16`, `degenerate_check`); `gA_bounds` `1.2856–1.2858` (measured `1.2754`) | `⟨Σ_z⟩` and the three cloud integrals at `a = 0.692` fm (`tools/carrier_pion_cloud.py`); `a` from the reading "`r_p` is the dressed proton's charge radius about its centre of mass"; first order |
 | `NeutronPrediction` | the finite `3×3×3` neutron channel (comparison; PMAtoms' finite-cube instances use it): `neutronCube = 3`, `neutronCutoff`, `neutronCutoffExact`, `neutron_openModes`, `neutronMarginFactor = E8Margin.phaseMargin = 41/43` (used by PMAtoms); the earlier `41/43` corrected lifetime is removed | numerical fraction is external comparison |
 | `BetaCalibration` | `weakAmplitudeSquared = G_F²`, `weakChannelCost = 1/(σ−χ) = 1/3`, `betaHazardE8 = weakAmplitudeSquared · weakChannelCost`, positivity; the three weak channels behind `/3` (`WeakChannel = Fin (σ−χ)`, `weakTransitionHazard_eq = G²/3`, the equal-weight carrier operator; formerly `WeakTransition`); `betaLifetimeFromFraction`, `betaNeutronLifetimeE8` | independent derivation/validation of the hazard |
