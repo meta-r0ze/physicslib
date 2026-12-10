@@ -288,6 +288,15 @@ function of the vector current is a substrate quantity: a positive sum of poles 
 
 ## Dressing (after the weak widths)
 
+- **Magnetic moments (test, 2026-12-10, `tools/carrier_magnetic_moment.py`).** Carrier core plus
+  its pion cloud at `a = 0.692` fm (cloud `P = 0.21`, pion orbital `+0.20` on p): μ_p, μ_n =
+  `1.83, −1.29` n.m. with the on-site current, `1.17, −0.85` with the link current; data `2.793,
+  −1.913`. The ratio is right (`−0.70` against `−0.685`), the size is `0.65` (on-site) or `0.42`
+  (link) of data, before any centre-of-mass correction (which lowers it). **Pattern:** the axial
+  (spin-flip) quantity works (`g_A` +0.8%), the two magnetic ones do not (μ short by 1.5–2.4×,
+  N–Δ short by about 170 MeV). Both magnetic quantities use the carrier's current (`ψ†αψ`), the axial
+  one its spin density. So the common open item is the carrier's current at the hadron level (link
+  vs on-site, its lower components), one item for μ and N–Δ together.
 - Magnetic moments from the resolved, centre-of-mass-projected carrier, with recoil; the axial and
   pion source is the on-site spin `Σⱼ` on both walls (`PMAction.ConfinedAxialCurrent`), its value
   needs the carrier's size (PMAction).
