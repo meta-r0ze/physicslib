@@ -17,7 +17,7 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 # Existing lazy-transfer, phase and occupancy links
 
 RootTransferPhase.heat_matches matches exp(-H) to TWO classical ticks.
-Per original tick the uncentered generator is r*1-r*P: eigenvalues 0 and
+Per original tick the uncentred generator is r*1-r*P: eigenvalues 0 and
 2r. Centering gives the pair positive r and negative r, a half-gap. No theorem identifies that centering
 with the vacuum-relative energy of a physical particle sector.
 The centred phase rate per ORIGINAL tick is gap(p)/4, not gap(p)/2.
