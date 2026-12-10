@@ -2,6 +2,7 @@ import PMFlavor.TransferGraph
 import PMFlavor.GenerationWeak
 import PMConstants.CarrierActions
 import PersistenceMechanics.RouteCount
+import PersistenceMechanics.EventCount
 
 /-!
 # The label changes of one charged-current event
@@ -74,6 +75,23 @@ the cycle, `κ₀κ₁κ₂` (`cycle_invariant`); its argument `Φ` is the holon
 the only place a phase of `J` can sit. Under FC the class-`1` entry is `κ₁` and its reverse has size
 `|κ₁ − conj(κ₀κ₂)|`, with `|·|² = |κ₁|² + |κ₀κ₂|² − 2|κ₀κ₁κ₂| cos Φ` (`fc_corner`). So under FC a flat
 holonomy (`Φ = 0` or `π`) makes the three sizes collinear.
+
+**The reverse jump is a removal.** On entry `0 ← 2` the forward two-step (a class-`0` change, then
+a class-`2` change) and the conjugate event's reverse jump (class `1`) meet. Every net carrier
+displacement of the two-step is class `1` (`two_step_class`). Half of them (`32` of `64`,
+`two_step_minimal_card`) are minimal, and these are exactly the class-`1` carriers, each reached
+`4` times (`jump_in_two_step`, `reverse_jump_in_two_step`). The other half are not single carriers
+(`two_step_not_all_jumps`). So the reverse jump's transitions are a strict subset of the two-step's.
+A minimal class-`1` change from `2` to `0` is the conjugate event's (`reverse_zero`), so the event
+does not keep those routes: Toll books them as removed from its baseline, and removal subtracts
+(`PersistenceMechanics.EventCount.removal_subtracts_weight`). With the readout weights
+`|κ₀κ₂|²` for the baseline and `|κ₁|²` for the removed part, the net weight is
+`|V_td|² = |κ₀κ₂|² − |κ₁|²` (`removal_corner`), so `Re(κ₀κ₁κ₂) = |κ₁|²`
+(`removal_booking_iff`): `cos Φ = |κ₁|/|κ₀κ₂|`, the α = 90° triangle. Counting the conjugate as an
+added event instead gives `Re = 0`, `γ = 90°` (excluded by data). The conjugate event still pays
+its own toll (`RouteCount.eventCount`); the toll ledger and the transferred-weight ledger are
+separate. Named reading: the per-transition weights are the readout weights of the two amplitudes
+(the hypotheses of `removal_corner`). The sign of `Φ` is the CP-orientation readout, not fixed here.
 
 The amplitudes `κ c` are path conductances read by the sector readout (`ConductionRule.readout`:
 amplitude `G` for a coloured record, probability `G` for a lepton; the count of records an event
@@ -278,6 +296,79 @@ theorem fc_corner (κ : Fin 3 → ℂ) :
       Complex.normSq (κ 1) + Complex.normSq (κ 0 * κ 2) - 2 * (κ 0 * κ 1 * κ 2).re := by
   rw [Complex.star_def, Complex.normSq_sub, Complex.normSq_conj, Complex.conj_conj,
     show κ 1 * (κ 0 * κ 2) = κ 0 * κ 1 * κ 2 by ring]
+
+/-! ## The reverse jump as a removal -/
+
+/-- **Every two-step net displacement is class `1`.** A class-`0` carrier plus a class-`2` carrier
+is in glue class `classLabel 1`, the class of the direct jump. -/
+theorem two_step_class :
+    ∀ p : PMAction.CarrierEvents.Carrier 0 × PMAction.CarrierEvents.Carrier 2,
+      PMSubstrate.Channels.glueClass
+          (PMAction.CarrierEvents.vector p.1 + PMAction.CarrierEvents.vector p.2) =
+        PMAction.CarrierEvents.classLabel 1 := by
+  decide +kernel
+
+/-- **Every class-`1` jump is a two-step net displacement.** -/
+theorem jump_in_two_step :
+    ∀ d : PMAction.CarrierEvents.Carrier 1,
+      ∃ p : PMAction.CarrierEvents.Carrier 0 × PMAction.CarrierEvents.Carrier 2,
+        PMAction.CarrierEvents.vector p.1 + PMAction.CarrierEvents.vector p.2 =
+          PMAction.CarrierEvents.vector d := by
+  decide +kernel
+
+/-- **Every reversed class-`1` jump is a two-step net displacement.** -/
+theorem reverse_jump_in_two_step :
+    ∀ d : PMAction.CarrierEvents.Carrier 1,
+      ∃ p : PMAction.CarrierEvents.Carrier 0 × PMAction.CarrierEvents.Carrier 2,
+        PMAction.CarrierEvents.vector p.1 + PMAction.CarrierEvents.vector p.2 =
+          -PMAction.CarrierEvents.vector d := by
+  decide +kernel
+
+/-- **Half the two-step routes are single carriers:** `32` of the `64` net displacements are
+minimal. -/
+theorem two_step_minimal_card :
+    ((Finset.univ : Finset (PMAction.CarrierEvents.Carrier 0 × PMAction.CarrierEvents.Carrier 2)).filter
+      fun p => PMSubstrate.Channels.norm4
+        (PMAction.CarrierEvents.vector p.1 + PMAction.CarrierEvents.vector p.2) = 4).card = 32 := by
+  decide +kernel
+
+/-- **The inclusion is strict:** some two-step routes are not a single carrier. -/
+theorem two_step_not_all_jumps :
+    ∃ p : PMAction.CarrierEvents.Carrier 0 × PMAction.CarrierEvents.Carrier 2,
+      PMSubstrate.Channels.norm4
+        (PMAction.CarrierEvents.vector p.1 + PMAction.CarrierEvents.vector p.2) ≠ 4 := by
+  decide +kernel
+
+/-- **The removal booking is the right-angle corner.** Under FC the entry `0 ← 2` has size
+`|κ₁ − conj(κ₀κ₂)|` (`fc_corner`). Its weight is the two-step's minus the jump's exactly when
+`Re(κ₀κ₁κ₂) = |κ₁|²`. -/
+theorem removal_booking_iff (κ : Fin 3 → ℂ) :
+    Complex.normSq (κ 1 - star (κ 0 * κ 2)) =
+        Complex.normSq (κ 0 * κ 2) - Complex.normSq (κ 1) ↔
+      (κ 0 * κ 1 * κ 2).re = Complex.normSq (κ 1) := by
+  rw [fc_corner]
+  constructor <;> intro h <;> linarith
+
+/-- **The corner from Toll's removal.** Transitions carry an additive weight `w`. The two-step's
+transitions `B` carry `|κ₀κ₂|²`; the reverse jump's `A ⊆ B` (`jump_in_two_step`) carry `|κ₁|²`;
+the entry keeps `B \ A`. Then `Re(κ₀κ₁κ₂) = |κ₁|²`, so `cos Φ = |κ₁|/|κ₀κ₂|`. The two weight
+hypotheses are the named readout reading. -/
+theorem removal_corner {Ω : Type*} [DecidableEq Ω] (κ : Fin 3 → ℂ) (w : Ω → ℝ)
+    (A B : Finset Ω) (hAB : A ⊆ B)
+    (hB : ∑ x ∈ B, w x = Complex.normSq (κ 0 * κ 2))
+    (hA : ∑ x ∈ A, w x = Complex.normSq (κ 1))
+    (hnet : Complex.normSq (κ 1 - star (κ 0 * κ 2)) = ∑ x ∈ B \ A, w x) :
+    (κ 0 * κ 1 * κ 2).re = Complex.normSq (κ 1) := by
+  rw [PersistenceMechanics.EventCount.removal_subtracts_weight w A B hAB, hB, hA] at hnet
+  exact (removal_booking_iff κ).1 hnet
+
+/-- **The removal needs the jump no larger than the two-step.** A booking with
+`Re(κ₀κ₁κ₂) = |κ₁|²` forces `|κ₁|² ≤ |κ₀κ₂|²`, the size form of `A ⊆ B`. -/
+theorem removal_size (κ : Fin 3 → ℂ) (h : (κ 0 * κ 1 * κ 2).re = Complex.normSq (κ 1)) :
+    Complex.normSq (κ 1) ≤ Complex.normSq (κ 0 * κ 2) := by
+  have hn := Complex.normSq_nonneg (κ 1 - star (κ 0 * κ 2))
+  rw [(removal_booking_iff κ).2 h] at hn
+  linarith
 
 /-- The raw directed event with diagonal amplitude one is an isometry
 only if all three forward amplitudes vanish. A nontrivial label current

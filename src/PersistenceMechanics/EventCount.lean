@@ -17,6 +17,8 @@ This module states that arithmetic for any finite label space. It names no subst
 * `removal_subtracts`: a pillar that removes transitions `A` from a baseline `B` lowers the
   count by `prob A`. This is the only source of a minus sign; see `LedgerSigns` for the
   baseline-relative ledger.
+* `removal_subtracts_weight`: the same for any additive weight on transitions, not only the
+  uniform one: removing `A ⊆ B` lowers the weight by the weight of `A`.
 * `survival_factorizes`: with hazard `β · Z_net`, survival per cycle is the product of the
   per-pillar factors `exp(−β Zᵢ)`. The exponential sits outside the sum.
 
@@ -55,6 +57,15 @@ theorem removal_subtracts [DecidableEq Ω] (A B : Finset Ω) (h : A ⊆ B) :
     prob (B \ A) = prob B - prob A := by
   unfold prob
   rw [Finset.card_sdiff_of_subset h, Nat.cast_sub (Finset.card_le_card h), sub_div]
+
+omit [Fintype Ω] in
+/-- **Removal subtracts, for any additive weight.** If the transitions `A` are removed from the
+baseline `B` (`A ⊆ B`), the remaining weight is the baseline weight minus the weight of `A`. The
+weight `w` is an input (for example a readout probability per transition); `prob` is the uniform
+case. -/
+theorem removal_subtracts_weight [DecidableEq Ω] (w : Ω → ℝ) (A B : Finset Ω) (h : A ⊆ B) :
+    ∑ x ∈ B \ A, w x = ∑ x ∈ B, w x - ∑ x ∈ A, w x := by
+  rw [eq_sub_iff_add_eq, Finset.sum_sdiff h]
 
 /-- **Survival factorizes** over pillars, so the cost inside the exponential is the plain sum. -/
 theorem survival_factorizes (β : ℝ) {k : ℕ} (Z : Fin k → ℝ) :

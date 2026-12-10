@@ -202,7 +202,8 @@ PMSubstrate `NetCost.vacuum_ledger_value` is the uncoordinated-vacuum instance.
 `EventCount` gives the event arithmetic on any finite label space. `prob` is the
 uniform probability. `expected_count_linear`: expected transitions add with unit
 weight `c₀`. `removal_subtracts`: removing transitions from a baseline lowers the
-count by their probability. `survival_factorizes`: survival is the product of
+count by their probability; `removal_subtracts_weight` is the same for any additive
+weight. `survival_factorizes`: survival is the product of
 per-pillar factors, so the exponential sits outside the sum.
 
 `RouteCount` applies Toll's count to routes inside one event. An event and its
