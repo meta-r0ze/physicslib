@@ -12,7 +12,7 @@ Does the PM update admit independent inputs at successive ticks, and which later
 
 1. Specify the expansion history, pressure and energy readout, the scalings of each sector and energy exchange between sectors. Derive how observers infer H₀ and S₈; absolute Hubble units require a clock.
 2. Specify the primordial source or initial state that fixes mode amplitudes and power. A spectral tilt needs a spectrum.
-3. Derive a baryon-changing event, its initialization and dilution, and resolve the unequal CP prescriptions.
+3. Derive a baryon-changing event, its initialization and dilution. CP input: the matrix `J` is now fully derived (three path moduli and the removal-corner phase, `PMFlavor.CKM.pmJ`, `2.999–3.000e-5`); Paper III's `J_geo` (`pm3J`) is a separate formula (`PMFlavor.JarlskogReview`). Use the matrix `J`; `pm3J` and `baryon_pm3J` remain only as the comparison that the two differ.
 4. Determine the response selecting the metric readout, spatial metric, field equation and global causal structure.
 5. Fix cell area and entropy normalization, and distinguish total from inactive substrate counts and their occupations before using them as abundances.
 6. With background, perturbations and observational readout specified, compare their joint likelihood. H₀ and S₈ rescalings share one load parameter.
