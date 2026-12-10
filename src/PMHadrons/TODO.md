@@ -187,8 +187,18 @@ small rest terms.
   are `J = 1/2, 3/2` states of one rotor and Δ − N = `3/(2I)`. With `I = (2/3) M_N ⟨r²⟩_mass`
   this needs an rms mass radius of 0.56 fm (Breit–Wigner) or 0.59 fm (pole). Extractions of the
   proton's mass radius are 0.55–0.67 fm (model dependent); the carrier's charge-like density gives
-  0.77 fm and about 160 MeV. Next: derive `I` from the hold (how the `Δ²` cells are spread over the
-  cube), then check the strange decuplet steps with the same rule.
+  0.77 fm and about 160 MeV. Follow-up (same night):
+  * **Scale-free form.** With the E8 charge radius `r_p = D ħ/(m_p c)` (`CompositeMasses`) and
+    `r_mass = k·r_p`, the rotor gives `Δ − N = 9 M_N/(4 k² D²) = 132 MeV / k²`. Data need
+    `k = 0.67–0.70`. Nothing in the tree fixes `k`.
+  * **The hold has no spatial scale yet.** `NucleonBase`: `Δ²` counts the events of a one-cycle
+    causal cone `{t < Δ, |x| ≤ t}` (unit price each). Read radially, its weight falls linearly
+    (rms `0.41` of its edge), but nothing ties the cone's edge to the cube or to `r_p`. Deriving `I`
+    needs that PM reading: where the held events sit in space.
+  * **Strange check is against a rigid rotor.** A rigid SU(3) rotor gives equal steps
+    Δ − N = Σ* − Σ = Ξ* − Ξ; data are 293, 191, 215 MeV. The rotor would need strangeness-dependent
+    `I`, the same freedom the pair (`1/(m_i m_j)`) reading has. Neither pattern is clean in data.
+  Status: candidate, blocked on the hold's spatial reading.
 - **Measured N–Δ in `PionCloud` (open).** `PMHadronsDecay/PionCloud.lean` takes the Δ 293 MeV
   above N in its intermediate states (`jND`, `jDD`), a measured input in `src`. Replace it with the
   Δ's derived rest once the Δ has its own pillar assignment. If that rest is compared with data,
