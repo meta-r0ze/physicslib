@@ -21,7 +21,7 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   `2.67 ħc/a`), not only at the wall. One-carrier densities can stay as they are while pairs sit
   closer, so `g_A`, the radius and μ need not move.
   Tested (2026-12-10, `tools/three_carrier_string_dirac.py`, Dirac carriers, no pair creation,
-  junction length from `SingletJunction`): at the derived `2.67/a` per link the carriers cluster
+  0..6-link junction length (`SingletJunction.spread_le_six`)): at the derived `2.67/a` per link the carriers cluster
   (`⟨δ⟩` 28× at fixed size) but the energy rises about 1.5 GeV. The free carriers already give the
   binding (`3E₀ = 720` MeV against `M_N − 3` lines `= 732` MeV at the radius' `a`), so mass and radius
   allow an interior string of at most about `0.05/a`, where `⟨δ⟩` gains under 10%. So the bag

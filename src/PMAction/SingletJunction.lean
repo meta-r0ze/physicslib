@@ -13,6 +13,9 @@ coordinate minus the smallest. A median coordinate attains this bound.
 Choose that median on each axis to obtain a lattice junction. The total
 counts each flux line, even when two lines share a lattice link.
 This is the string-length term used by `tools/three_carrier_string.py`.
+On the 3x3x3 cube, the string term in `tools/three_carrier_string_dirac.py`
+lies between 0 and 6 links. It is zero exactly when all three carriers occupy
+one site (`spread_eq_zero_iff`).
 The link price, g^2 C_F / 2 at the derived coupling, is not in this file.
 -/
 
@@ -61,5 +64,45 @@ theorem junction_attained (x : Fin 3 → Fin 3 → ℤ) :
   apply Finset.sum_congr rfl
   intro k _
   simpa only [Fin.sum_univ_three] using sum_abs_median (x 0 k) (x 1 k) (x 2 k)
+
+/-- The sum of the axis ranges is nonnegative on the whole integer lattice. -/
+theorem spread_nonneg (x : Fin 3 → Fin 3 → ℤ) : 0 ≤ spread x := by
+  apply Finset.sum_nonneg
+  intro k _
+  exact sub_nonneg.mpr ((min_le_left _ _).trans (le_max_left _ _))
+
+/-- Coordinates in 0..2 give at most two links per axis, hence six in total. -/
+theorem spread_le_six (x : Fin 3 → Fin 3 → ℤ)
+    (hx : ∀ i k, 0 ≤ x i k ∧ x i k ≤ 2) : spread x ≤ 6 := by
+  have ha (k : Fin 3) :
+      max (x 0 k) (max (x 1 k) (x 2 k)) -
+        min (x 0 k) (min (x 1 k) (x 2 k)) ≤ 2 := by
+    have h0 := hx 0 k
+    have h1 := hx 1 k
+    have h2 := hx 2 k
+    simp only [max_def, min_def]
+    split_ifs <;> omega
+  calc
+    spread x ≤ ∑ _k : Fin 3, (2 : ℤ) := Finset.sum_le_sum (fun k _ => ha k)
+    _ = 6 := by norm_num
+
+/-- Zero total length means that the three carriers occupy the same site. -/
+theorem spread_eq_zero_iff (x : Fin 3 → Fin 3 → ℤ) :
+    spread x = 0 ↔ x 0 = x 1 ∧ x 1 = x 2 := by
+  constructor
+  · intro hz
+    have hn (k : Fin 3) : 0 ≤ max (x 0 k) (max (x 1 k) (x 2 k)) -
+        min (x 0 k) (min (x 1 k) (x 2 k)) :=
+      sub_nonneg.mpr ((min_le_left _ _).trans (le_max_left _ _))
+    have he (k : Fin 3) : max (x 0 k) (max (x 1 k) (x 2 k)) -
+        min (x 0 k) (min (x 1 k) (x 2 k)) = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => hn i)).mp hz k (Finset.mem_univ k)
+    have hcoords (k : Fin 3) : x 0 k = x 1 k ∧ x 1 k = x 2 k := by
+      have h := he k
+      simp only [max_def, min_def] at h
+      split_ifs at h <;> constructor <;> omega
+    exact ⟨funext (fun k => (hcoords k).1), funext (fun k => (hcoords k).2)⟩
+  · rintro ⟨h01, h12⟩
+    simp [spread, h01, h12]
 
 end PMAction.SingletJunction
