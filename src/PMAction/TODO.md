@@ -50,7 +50,10 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   `188` (`191`, −2%), Ξ* − Ξ `188` (`215`, −13%) (`tools/baryon_distinction_count.py`). So the
   rule carries the whole spin pattern of the octet and decuplet. Open: the absolute price per costly
   ud pair, `κ = 195` MeV `= 382 mₑ` (2.8 lines `πΔ`), from what a colour distinction read through
-  the reference costs against a spin distinction; and the electron case written as the same rule.
+  the reference costs against a spin distinction. In Lean: `DistinctionEvents` (the electron case as
+  this rule, `electronEvents_eq`; the quark counts, `decuplet_minus_octet`). The Δ is a resonance, so
+  Δ − N is uncertain by about 10% (pole `271`, Breit–Wigner `293` MeV); the stable Σ − Λ alone gives
+  `κ = 216` MeV. So `κ` is `2.6–3.1` cells per costly ud pair; a candidate price should land there.
 
 ## Open in the continuum, finite on the substrate
 
