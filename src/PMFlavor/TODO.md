@@ -78,6 +78,9 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
     marker walks. `NodeHopPhase.clock_forbids_21` rules out a full 21-tick return when each tick
     advances the 43-clock. Left: exhibit a node operator and a physical projected 21-cycle
     before using that angle; neither the atmospheric asymmetry nor a count supplies it.
+  * Covering holonomy (tested 2026-12-10, negative): one spin-half cover of a sphere carries `πχ =
+    2π` (FC `LightPair`), so a spinor's factor is `e^{iπχ/2} = −1`; whether the promotion's covering
+    is saved or not changes the relative phase of the two `V_td` terms by `0` or `π`, not `67°`.
   * Fallback inside Flavor: a fourth modulus from a path (`|V_td|`, `n = 2` via B mixing) fixes Φ by
     unitarity.
 - **Admission and completion** (KA: sector admission, receiver contract). Admit the current between
