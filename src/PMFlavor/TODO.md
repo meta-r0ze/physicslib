@@ -1,23 +1,14 @@
 # PMFlavor — open work
 
-**What Flavor is (2026-12-08).** The charged-current event on KA's node network. A generation-changing
-event moves a record from one generation to another; its weight is the conductance `G` of the path
-between them, built from the node pieces (through weight `α = 1/Z`, the half-turn aperture `π`, the
-unit boundary crossed `π` or run along `1/π`, legs in series, channels in parallel). The passage
-count reads `G` as an amplitude for a coloured record and a probability for a lepton
-(`ConductionRule.readout`, `PMHadrons.EventPassages`). PM-4's three transfer types are three kinds
-of path. The matrix is the unitary completion of the three amplitudes, ordered inside the event;
-its phase is the event's one holonomy (`EventTransfer`).
-
-Status of the six inputs:
+What Flavor is: OVERVIEW. Status of the six inputs:
 
 | Entry | Form | Path | Status |
 |---|---|---|---|
 | quark 12, abs Vus | pi/14 | in-cycle share (14 channels) | cited readings (Closure, PM-4), +0.2 sigma |
 | lepton 12, sin2 theta12 | pi/10 | in-cycle share (10 channels) | same, +0.8 sigma |
-| quark 13, abs Vub | 1/(2Z + pi) | two node legs and the boundary in series | path form; leg reading open, -1.1 sigma |
+| quark 13, abs Vub | 1/(2Z + pi) | two node legs and the boundary in series | path form; rests on KA adjacency, -1.1 sigma |
 | lepton 13, sin2 theta13 | 3/Z | three spatial outlets in parallel | event law (shared with the dressing), -0.1 sigma |
-| quark 23, abs Vcb | (pi + chi)/(Z - D pi) | one-cell envelope over a leg with the covering saved (`PromotionPath`) | lead; why one leg open, +0.2 sigma |
+| quark 23, abs Vcb | (pi + chi)/(Z - D pi) | one-cell envelope over a leg with the covering saved (`PromotionPath`) | lead; rests on KA adjacency and the one-cell aperture, +0.2 sigma |
 | lepton 23, sin2 theta23 | 1/2 + pi/42 | balance plus a share | supplied, +1.2 sigma |
 
 Most of what is hard here is KA's open work (the second section). Do those in KA first.
@@ -77,6 +68,11 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
     same-chirality sandwiches; the latter is nilpotent, not a unitary phase. The complete beta
     step has phases set by its supplied duration. Left: construct the node-event operator and
     its carrier/spacetime/clock intertwiner before assigning any leg phase.
+  * Loop test (`NodeHopPhase.mixed_flux`): cancelling the vector legs leaves four node-leg
+    phases, `conj(u1*u2)^2`, or `conj(u)^4` for equal node phases. `LinkFlux.flux_cyclic`'s
+    `conj(u)^6` is the different all-six-wall-side ansatz. Neither selects a phase in either
+    sector. Left: derive the complex node legs and their CKM/PMNS readout, rather than assign
+    a spectral mode or a spin half-angle to the carrier class.
   * Fallback inside Flavor: a fourth modulus from a path (`|V_td|`, `n = 2` via B mixing) fixes Φ by
     unitarity.
 - **Admission and completion** (KA: sector admission, receiver contract). Admit the current between

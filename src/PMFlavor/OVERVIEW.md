@@ -1,5 +1,15 @@
 # PMFlavor
 
+**What Flavor is.** The charged-current event on KA's node network. A generation-changing
+event moves a record from one generation to another; its weight is the conductance `G` of the path
+between them, built from the node pieces (through weight `α = 1/Z`, the half-turn aperture `π`, the
+unit boundary crossed `π` or run along `1/π`, legs in series, channels in parallel). The passage
+count reads `G` as an amplitude for a coloured record and a probability for a lepton
+(`ConductionRule.readout`, `PMHadrons.EventPassages`). PM-4's three transfer types are three kinds
+of path. The matrix is the unitary completion of the three amplitudes, ordered inside the event;
+its phase is the event's one holonomy (`EventTransfer`).
+
+
 ## What flavour is here
 
 Flavour is a generation-label change in a charged-current event between
@@ -128,6 +138,7 @@ proved. It is not silently substituted for the CKM quartet invariant.
 | Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
 | Directed event J and completion | `EventTransfer.entry_of_class`, `corner_split`, `raw_isometry_iff`, `forward_completion` | The raw J is isometric only when all forward amplitudes vanish. FC is a supplied completion-order reading, not a selected full current. |
 | Node-hop operator test | `NodeHopPhase.internal_spacetime_zero`, `clock_clifford_chiral`, `wall_hop_chiral`, `wall_hop_eigenvalue`, `beta_step_eigenvector`, `beta_step_chiral` | Internal axis zero is not the spacetime clock component. The directed wall hop is nilpotent. Complete beta-step phases depend on a supplied duration; no node-event operator is identified |
+| Mixed vector/node flux | `NodeHopPhase.mixed_flux`, `four_node_legs` | A common vector phase cancels. Opposite wall-side phases on four node legs leave conjugate(u1*u2)^2, or conjugate(u)^4 for equal inputs. The input phases and physical sector/basis map are open |
 | Weak refresh | `RefreshLabel.refresh_keeps_label` | D sign exchange keeps the paired-class label. It alone is not a flavour-changing event. |
 | In-cycle word | `InCycleEvent.generation_shift_encode`, `selected_encode`, `companion_decodes` | D on the encoded states with a supplied record/companion. Native preparation, firing and amplitude are O. |
 | Three paired-class routes | `TransferGraph.three_types`, `PMAction.ReferenceRouting.direct_iff` | D reference-only incidence and one-wall distinctions. The carrier/wall/slot adjacency execution and physical family names are P/O. Refresh sign reversal is not a label shift. KA `MaximinRefresh` supplies balanced services, not timed event primitives. |

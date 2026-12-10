@@ -148,13 +148,7 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
   and about `271` at the pole. The Δ is a transition (it fails Margin against N π), so its pion
   cloud and the Nπ coupling shift it; derive that shift (`tools/carrier_pion_cloud.py`, `0–90` MeV).
 
-## 4. Lifetimes
-
-- Done in part (`ChannelClass`): the class of an allowed channel from labels. Left: the photon
-  as a `Species` (π⁰ → γγ), the Δ (strong), and "first open" (the class of the lightest allowed
-  channel for each species).
-
-## 5. Common colour read scale μ*
+## 4. Common colour read scale μ*
 
 `ReadoutScale` reads the colour rows as MS-bar masses `m_q(μ*)` at one common scale. With the E8
 `α_s` and PDG masses the rows sit at `μ ≈ 2.61 (s), 2.56 (c), 2.38 (b) GeV`; that is a check, not an
@@ -162,14 +156,14 @@ input. Derive `μ*` on E8 (it is not where the E8 `α_s` reaches the lattice `1/
 GeV). `StrongDressing.h_bounds` carries `μ* ∈ [m_τ, bottomRow]`; the five-loop coefficient
 `c5 ∈ [0, 566]` is the other open model input.
 
-## 6. Composites and stability
+## 5. Composites and stability
 
 - `Nucleon` keeps its own `Quark`/`Colour` slot types over the same channels as `Composite`
   (`slotChannel`, `Quark.object`). Fold them into `Composite` if a second user appears.
 - One threshold statement for finals that mix catalogue objects and composites (EP `ThresholdStable`
   covers catalogue objects, `Particle.Stable` species; both now check Q/B/L and fermion parity).
 
-## 7. Composite executions
+## 6. Composite executions
 
 - Mesons: the binding Protocol and labels (in place: `MesonLines.pionPlus_binding_holds`,
   `kaonPlus_binding_holds`, `pion0_binding_holds`). Nucleon: the binding Protocol and the capacity
@@ -182,7 +176,7 @@ GeV). `StrongDressing.h_bounds` carries `μ* ∈ [m_τ, bottomRow]`; the five-lo
 - `StrangeCarrier`: derive the line carrier's occupation of PMConstants `CarrierDirectionRegister`;
   the register's cardinality alone is not a mass or a refresh duty.
 
-## 8. Hadron spectral function (feeds three items downstream)
+## 7. Hadron spectral function (feeds three items downstream)
 
 Physics takes `R(s)` from `e+e-` data (or lattice QCD). PM has the hadron spectrum, so the spectral
 function of the vector current is a substrate quantity: a positive sum of poles on each torus
@@ -191,7 +185,7 @@ function of the vector current is a substrate quantity: a positive sum of poles 
 - the muon's hadronic two-loop term, `−0.042 (α/π)²` (Decay);
 - a spectral determination of the strong dressing `h` would test the model inputs `μ*` and `c5`.
 
-## 9. Dressing
+## 8. Dressing
 
 - Magnetic moments with the centre-of-mass projection and recoil, and the hyperons with their kaon
   clouds (Σ⁺ and Ξ are about 20% off without them).
