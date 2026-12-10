@@ -197,6 +197,34 @@ open composite owns no boundary: orbit one. [Reading: a part's cover is read up 
 state identity.] -/
 def orientationOrbit (x : Composite) : ℕ := if Closes x then 2 else 1
 
+/-- **The valid returns of a part's cover orientation** (`Bool`: the two time orientations of its
+line; reference `true`). A closed composite does not hold the orientation (its owned boundary's two
+orientations are one state, `PMSubstrate.PersistenceEvents.two_orientations`): its held reading is
+constant, and both orientations are valid returns. An open composite holds it (the moving part's
+signed cover, `netCover`): its held reading is the orientation, and only the reference is valid.
+[Reading: which of the two a composite holds is read from `Closes`.] -/
+def coverReturns (x : Composite) : Finset Bool :=
+  if Closes x then
+    PersistenceMechanics.StateIdentity.validReturns (fun _ : Bool => ()) Finset.univ true
+  else
+    PersistenceMechanics.StateIdentity.validReturns id Finset.univ true
+
+/-- **The orientation orbit is the number of valid returns.** -/
+theorem coverReturns_card (x : Composite) : (coverReturns x).card = orientationOrbit x := by
+  unfold coverReturns orientationOrbit
+  split_ifs with h
+  · rw [PersistenceMechanics.StateIdentity.no_reading_all]
+    simp
+  · rw [PersistenceMechanics.StateIdentity.whole_reading_singleton Finset.univ true
+      (Finset.mem_univ true)]
+    simp
+
+theorem coverReturns_proton : (coverReturns proton).card = 2 := by
+  rw [coverReturns_card]; simp [orientationOrbit, proton_closes]
+
+theorem coverReturns_pion0 : (coverReturns pion0).card = 1 := by
+  rw [coverReturns_card]; simp [orientationOrbit, pion0_open]
+
 /-- **The line-part cost.** A moving (line) part covers both time orientations along its line and
 holds the `σ` interaction directions (`StrangeCarrier.lineFootprint_eq`), one cell each. Read up to
 the orientation orbit: `σ` cells in an open composite (the meson's `σℓ`), `σ/2` in a closed one. -/
