@@ -33,7 +33,12 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
 - **The lepton 23 balance.** The lepton 23 entry is a balance, not a path: maximal `1/2 = 1/χ`
   (`PMNSGeometry.bareBisection`, the μ-τ balance of the sum rule `ReferenceFlavour.paper_on_rule`)
   plus a share `π/42`. Derive the balance, then the share (`42` reads as `2(ν + σ)` or `T − 1`;
-  nothing selects one; a common wall multiplier cancels, `Theta23Wall.common_wall_cancels`). The quark 23 has no balance (FC's second and third rows are hierarchical).
+  a common wall multiplier cancels, `Theta23Wall.common_wall_cancels`). Lead (2026-12-10): the
+  observable is the μ–τ asymmetry `2 sin²θ₂₃ − 1 = π/21` (`Theta23Wall.asym_is_theta23`), a
+  half-turn over `21` channels, the in-cycle share's form (`HalfTurnAperture`: the aperture is
+  always the half-turn; a full turn over `T − 1` has no role in the library). So `21 = ν + σ` (the
+  sector's carriers plus the `σ` directions a line part holds, `StrangeCarrier.lineFootprint`; the
+  same `ν + σ` as PMAtoms `AlphaFinite.alphaCostScale`). Derive which channels a 23 transfer may use. The quark 23 has no balance (FC's second and third rows are hierarchical).
 - **The 13 leg reading.** `readout_quark_13` reads the series path `[Z, Z, π]` as `G`; derive why the
   other-wall jump has two node legs and one boundary (`TransferAmplitude`, `VubSeriesPath`).
 - **Frames** (no longer blocked: the address tie is the wall-name convention, the glue steps are
