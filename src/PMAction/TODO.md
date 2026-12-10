@@ -11,7 +11,7 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   binding Protocol and capacity value are Hadrons items. For colour, the overhead's bound is
   `AreaLawInput`.
 
-- **The carriers' interaction inside the cube (pair density).** The confined-carrier tools take the
+- **The carriers' interaction inside the cube (pair density; the density route, fallback to the held-readings item below).** The confined-carrier tools take the
   three carriers as independent in a free cube with a hard wall (the bag reading: the colour field
   is the wall). That gives the hadron's one-carrier quantities (`g_A`, radius, μ with inertia `M/3`)
   but pair quantities about 4× too small (`⟨δ⟩` for N–Δ, `⟨1/r⟩` for the isospin splittings;
@@ -28,6 +28,22 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   reading stands, and the colour string between the carriers is not the missing pair density.
   Open: what else raises the pair quantities (or whether the gap is in the coupling, not the
   density).
+
+- **Held readings of a composite of identical carriers (task 0, first).** PM prices pair effects
+  by counting (PMAtoms `HundRule`: a coincidence of two electrons costs a distinction event, and
+  same-spin pairs never coincide; `IsospinLedger`: persisting pair states, now
+  `PersistenceMechanics.PairStates`). Write the general rule here, beside `CarrierStatistics`, and
+  read it case by case: electrons (reproduce `HundRule`), nucleon links (reproduce `4` and `1`),
+  quarks in a colour singlet, the orientation orbit (PMHadrons §2). First reading (2026-12-10, to
+  check): **every coincidence of two identical carriers costs one distinction event, priced by the
+  cheapest label the composite holds that tells them apart.** Electrons: spin-singlet pairs coincide
+  and spin tells them apart; spin-triplet pairs never coincide (Hund). Quarks in a singlet: colour is
+  antisymmetric, so every pair coincides; a spin-0 (flavour-antisymmetric) pair is told apart by spin
+  and flavour, which the composite holds; a spin-1 (flavour-symmetric) pair only by colour, which a
+  singlet reads only through its reference (KA `ColourMap`, PMHadrons `SingletReference`). If a
+  colour distinction costs more than a spin distinction, every spin-1 pair costs extra: the Δ (three
+  spin-1 pairs) lies above the N (`1.5` on average), and Σ above Λ (Λ's `ud` pair has spin 0). Both
+  signs are right. Open: the two prices, and the electron check written as the same rule.
 
 ## Open in the continuum, finite on the substrate
 
