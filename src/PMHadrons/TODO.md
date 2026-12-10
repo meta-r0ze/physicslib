@@ -158,6 +158,17 @@ small rest terms.
   outside is the strong ensemble; the free spread carrier says the inside is held near flat.
   Needed: what the composite holds inside its wall (its Capacity over the interior links) and what
   fluctuation it pays Toll for.
+- **Colour fluctuations cannot price N–Δ (test, 2026-12-10, `tools/colour_fluctuation_ceiling.py`).**
+  With the derived `g² = 4` (`α_s = 1/π`) the flat-link fluctuation exchange gives N–Δ = 32 MeV
+  (`tools/colour_fluctuation.py`, BC=N); 293 MeV needs `α_s = 2.88`, 9× more. The fluctuation per
+  link component at `g² = 4` is already 1.24, above the compact-group ceiling 1/3 (Haar links,
+  `β → 0`). The needed value is 34× the ceiling, so no `β` reaches it. Total from colour (≤ 32 MeV)
+  and the pion cloud (0–90 MeV) leaves at least about 170 MeV unpriced. The carrier's first excited
+  mode is `0.614/a` (195 MeV at the carrier-radius `a`), also not the step. **Hard open item:** N–Δ
+  is of order one hop (`1.03 ħc/a`) but is not an interaction among the three carriers in their
+  ground mode. Candidates to test next: a whole-level (hold) difference between N and Δ, for example
+  the Δ as an open or near-failure hold (strong `Nπ` decay); or a spin-dependent part of the
+  carrier's own wall/hop readout (Wilson projector `(1 ∓ γ)` at the wall).
 - **N–Δ as Protocol (superseded reading, kept for the record).** Inside the wall the colour
   coupling is perturbative (`α = 1/π` gives about `20` MeV of contact); the pion cloud gives `0–90`
   MeV. The rest, about `270` MeV, is what the OVERVIEW pillar table calls "N–Δ is a Protocol value":
