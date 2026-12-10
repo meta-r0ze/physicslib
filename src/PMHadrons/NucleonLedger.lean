@@ -5,7 +5,7 @@ import PMHadrons.NucleonInterface
 /-!
 # The nucleon ledger by the three nested systems and the whole
 
-A nucleon is a `PMAction.Execution.CompositeExecution` (`NucleonInterface.nucleon`): parts, an
+A nucleon is a `PersistenceMechanics.Execution.CompositeExecution` (`NucleonInterface.nucleon`): parts, an
 interface under Paper III's three nested rules, and the whole's own record. This module writes the
 nucleon ledger as one term per system and proves the sum is `CompositeMasses.proton` and `neutron`.
 

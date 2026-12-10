@@ -30,6 +30,7 @@ block in motion). The position is read in the record's own cell (`0`).
 
 noncomputable section
 namespace PMAction.Execution.ModeRecord
+open PersistenceMechanics.Execution
 open Matrix PersistenceMechanics PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
 open PMAction.CommonResponse (nsq)
 

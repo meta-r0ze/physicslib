@@ -176,7 +176,7 @@ the Kronecker sum of their Hamiltonians (each acts on its own factor), and on th
 modes the eigenvalue is the sum (`independent_lines_add`). The phase per tick is the eigenvalue
 times the tick (`PMAction.Execution.ModeRecord.modeUpdate_mode`), so the phases add. Interaction
 between the lines is the binding, priced separately as the interface overhead
-(`PMAction.Execution.CompositeExecution`). -/
+(`PersistenceMechanics.Execution.CompositeExecution`). -/
 
 open scoped Kronecker in
 private theorem kron_action {X Y : Type*} [Fintype X] [Fintype Y]

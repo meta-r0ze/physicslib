@@ -1,12 +1,11 @@
-import PMAction.Execution.AdmittedExecution
-import PMAction.Execution.CompositeExecution
+import PersistenceMechanics.Execution.AdmittedExecution
+import PersistenceMechanics.Execution.CompositeExecution
 
 /-!
 # Transition: one admitted execution handing off to its products
 
-TODO rows on decays and currents ask for "the transition between two admitted instances": decay
-laws and external states (Decay), Q/B/L at vertices (EP), the charged-current contract (Flavor),
-typed-sector admission for decay (KAutomaton). This module gives that shape once.
+Decays and currents are "the transition between two admitted instances". This module gives that
+shape once, for any substrate.
 
 A transition has a `before` execution, `n` product executions, a handoff tick `handoff`, and a carry map
 from the `before` substrate state to the products' states; each product starts at the carried
@@ -21,9 +20,8 @@ state (`carry_start`). The products are free: a bound set of products is one
 * `history_viable`: then the joined history reads as viable at every tick: `before` up to the
   handoff, each product from it on.
 
-Heavy objects are composites, not records: one mode record holds at most `pi Delta` electron masses
-at the physical tick (`ModeRecord.single_line_iff`), so the muon, the tau and the nucleon are
-`CompositeExecution`s of lines. `CompositeTransition` is the same shape with a composite `before`:
+Heavy objects are composites, not records (on a substrate whose single record has a bounded
+capacity), so they are `CompositeExecution`s. `CompositeTransition` is the same shape with a composite `before`:
 every part and the whole are viable until the handoff (`CompositeExecution.ViableUntil`), and
 `CompositeTransition.history_viable` joins every part's history to every product's.
 `CompositeExecution.not_persists_of_part`: a composite with a failing part does not persist.
@@ -34,7 +32,7 @@ binding or the interface), the carry map from its own update, and the quantities
 -/
 
 noncomputable section
-namespace PMAction.Execution
+namespace PersistenceMechanics.Execution
 open PersistenceMechanics.PillarNecessity
 
 variable {E : Type*} [NormedAddCommGroup E] {P : Type*} [ProtocolReading P]
@@ -169,4 +167,4 @@ theorem holds_of_persists [ProtocolReading Q] (x : CompositeTransition E P Q k G
   ⟨x.before.viableUntil_of_persists hb x.handoff, hp⟩
 
 end CompositeTransition
-end PMAction.Execution
+end PersistenceMechanics.Execution

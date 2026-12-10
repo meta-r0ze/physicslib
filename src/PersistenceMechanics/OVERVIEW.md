@@ -71,6 +71,21 @@ its concrete quotient/remainder, finite-frame, clock and substrate applications.
 EP uses native recurring patterns for particle work. Its retired ledger-role
 construction added no general rule definitions; `PMElementaryParticles.NoGo` keeps its counterexamples.
 
+## Execution: record, interface, transition (`Execution/`)
+
+A system's own execution read as a six-pillar `PillarNecessity.Model`, in three layers, for any
+substrate. A system built from subsystems is a `CompositeExecution`: parts, a binding, an interface
+under the three nested rules above, and the whole's own record with six pillars. Substrate
+instances (records, wholes, the vacuum cell) are in PMAction `Execution/`; composites built on it
+are FC's heavy leptons (`RowRecord`), the hadrons (`NucleonInterface`, `NucleonLedger`) and
+hydrogen (PMAtoms `HydrogenInterface`).
+
+| Module | Layer | Checked results |
+| --- | --- | --- |
+| `AdmittedExecution` | record | State, tick, start, reading; the model's trace is the reading of the iterated tick. Persisting gives six pillars (`six_pillars`, `trace_viable`). |
+| `CompositeExecution` | interface | Parts, a binding Protocol, a record of the whole (`whole`: collective coordinates; a decay fails there with every part intact, `not_persists_of_whole`, `whole_pillars`) and an `Interface`: overhead paid from the interface's own capacity and the parts' slack (`slack_le`: at most `n pi` with one line per part; `slack_nonneg` for persisting parts; `own_capacity_needed`; nucleon instance: Hadrons `NucleonInterface`), labels read relative to a reference part (`reads_up_to_shift`, `single_part_reads_nothing`; an absolute reference label fixes the shift, `reads_absolute`), boundary transfer within reserve (`transfer_admissible`); `pillars`, `unbound_not_persists`, `unbounded_overhead_not_persists`. |
+| `TransitionExecution` | transition | A `before` record viable until a handoff tick, carried into products that persist (`history_viable`); a record missing a pillar does not persist (`not_persists_of_missing`). `CompositeTransition`: the same with a composite `before` (heavy objects are composites of lines, `single_line_iff`): every part viable until the handoff (`CompositeExecution.ViableUntil`, `history_viable`, `holds_of_persists`); a failing part sinks the composite (`not_persists_of_part`). First instance: Decay `MuonTransition` (the muon composite to three light records). |
+
 ## Substrate-free accounting and nesting
 
 | Module | Inputs | Result and limit |

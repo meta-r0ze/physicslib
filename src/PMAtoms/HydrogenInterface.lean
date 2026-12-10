@@ -5,7 +5,7 @@ import PMHadrons.Particle
 /-!
 # Hydrogen as a composite: a neutral binding sends no flux out
 
-The first atom as a `PMAction.Execution.CompositeExecution`, one case before the general `System`
+The first atom as a `PersistenceMechanics.Execution.CompositeExecution`, one case before the general `System`
 (PMAtoms TODO). Two parts: the electron's record (a light record, `MovingRecord.LightParams`) and
 the proton's record (`p`; the nucleon's whole, `PMHadrons.NucleonInterface.nucleon`). Their
 interface:
@@ -31,7 +31,7 @@ are inputs (as for the nucleon).
 
 noncomputable section
 namespace PMAtoms.HydrogenInterface
-open PMAction.Execution PMAction.Execution.MovingRecord PersistenceMechanics.UnitaryPillars
+open PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord PersistenceMechanics.UnitaryPillars
 open PersistenceMechanics.PillarNecessity PMHadrons
 
 /-- The electron's and the proton's charges. -/

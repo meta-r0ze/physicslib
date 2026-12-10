@@ -1,13 +1,13 @@
-import PMAction.Execution.AdmittedExecution
+import PersistenceMechanics.Execution.AdmittedExecution
 import PersistenceMechanics.ReversibleEncoding
 import PersistenceMechanics.ImpedanceMatching
 
 /-!
 # Composite execution: admitted parts, a binding, and their interface
 
-Several TODO rows ask for "an instance whose components are admitted instances": the proton and
-neutron cones (Hadrons), meson cell budgets (Hadrons), `System` and `SystemTower` (Atoms). This
-module gives that shape once.
+A system built from subsystems is "an instance whose components are admitted instances". This
+module gives that shape once, for any substrate; every composite level of a tower (a heavy lepton
+of lines, a hadron, an atom) instantiates it.
 
 A composite has `n` parts (each an `AdmittedExecution E P`), a binding Protocol reading
 `binding : Q`, a record of the whole (`whole`), and an `Interface` governed by Paper III's three
@@ -24,11 +24,11 @@ nested rules:
   (`reads_absolute`).
 * Impedance Matching: the load at the boundary is within reserve (`Admissible`).
 
-**The whole is a record too.** A composite with its own readout (the muon's mass and labels, the
-nucleon's) is a persisting object, so by `PillarNecessity.six_necessary` it needs six pillars as an
+**The whole is a record too.** A composite with its own readout (a mass, labels) is a persisting
+object, so by `PillarNecessity.six_necessary` it needs six pillars as an
 object, not only in its parts. `whole` is that record: the composite's collective coordinates
 (relative positions, channel amplitudes). A decay is a failure there with every part intact: an
-open channel is a direction in which the whole has no room (Decay `MuonTransition`). Paper III's
+open channel is a direction in which the whole has no room (`TransitionExecution`). Paper III's
 three rules constrain the interface; they do not give the whole's record, so it is a separate
 field (`not_persists_of_whole`, `whole_pillars`).
 
@@ -42,7 +42,7 @@ law from its own update.
 -/
 
 noncomputable section
-namespace PMAction.Execution
+namespace PersistenceMechanics.Execution
 open PersistenceMechanics PersistenceMechanics.PillarNecessity
 
 /-- The interface between a composite and its `n` parts (Paper III's three nested rules): the
@@ -220,4 +220,4 @@ theorem transfer_admissible (c : CompositeExecution E P Q n G) (hp : c.Persists)
   hp.2.2.2.1
 
 end CompositeExecution
-end PMAction.Execution
+end PersistenceMechanics.Execution

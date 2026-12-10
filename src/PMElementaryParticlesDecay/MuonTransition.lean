@@ -1,4 +1,4 @@
-import PMAction.Execution.TransitionExecution
+import PersistenceMechanics.Execution.TransitionExecution
 import PMAction.Execution.MovingRecord
 import PMFermionConstants.RowRecord
 import PMElementaryParticlesDecay.DecayLaw
@@ -8,7 +8,7 @@ import PersistenceMechanics.DecayChannel
 /-!
 # Muon decay as a transition between admitted executions
 
-The decay shape is `PMAction.Execution.CompositeTransition`: a composite `before` whose parts are
+The decay shape is `PersistenceMechanics.Execution.CompositeTransition`: a composite `before` whose parts are
 viable until a handoff tick, carried into free products that persist. The muon is not one mode
 record (206.77 electron masses, above one line's `pi Delta`, `ModeRecord.single_line_iff`), so:
 
@@ -48,7 +48,7 @@ law above. Open: the neutrino light masses.
 noncomputable section
 namespace PMElementaryParticlesDecay.MuonTransition
 open PersistenceMechanics PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
-open PMAction PMAction.Execution PMAction.Execution.MovingRecord
+open PMAction PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord
 
 /-! ## The open channel removes Margin -/
 

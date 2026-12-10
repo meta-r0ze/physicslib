@@ -24,6 +24,6 @@ import PMHadrons.StrongDressing
 
 The hadron level of the system tower: quark composites (the nucleons and the light mesons), their
 mass ledgers (`CompositeMasses`, `MesonMasses`), composite states, occupancy and the nucleon
-interface (`NucleonInterface`, a `PMAction.Execution.CompositeExecution`). Built on
+interface (`NucleonInterface`, a `PersistenceMechanics.Execution.CompositeExecution`). Built on
 `PMElementaryParticles` and `PMFermionConstants`; hadron decays are in `PMHadronsDecay`.
 -/

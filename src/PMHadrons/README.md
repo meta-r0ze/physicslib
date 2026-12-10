@@ -45,7 +45,7 @@ comparison, not a derivation.
   `StrangeCarrier`). A nucleon holds the `Δ²` clock events of the causal cone at unit
   price (`NucleonBase`).
 - **Composites as executions: three nested systems and the whole.** The nucleon is a
-  `PMAction.Execution.CompositeExecution` (`NucleonInterface`). Its ledger terms belong to Paper III's
+  `PersistenceMechanics.Execution.CompositeExecution` (`NucleonInterface`). Its ledger terms belong to Paper III's
   three nested rules (Capacity Partitioning: the hold, `ClosedHold`; Reversible Encoding: the
   reference and the covering, `SingletReference`, `NucleonBase`; Impedance Matching: the boundary
   terms) or to the whole's own pillars (Toll, Margin). OVERVIEW, "The composite as three nested

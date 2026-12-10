@@ -44,9 +44,9 @@ stable, `NuclearRegime`/`PersistenceSelection`) is a comparison, not a result.
 ## Six-pillar necessity: execution bridges still open
 
 Each row closes in one of three layers (PMAction OVERVIEW, "Execution"): a record (the object's own execution as a six-pillar `PillarNecessity.Model`,
-`PMAction.Execution.AdmittedExecution`, `ModeRecord`), an interface between a composite and its
+`PersistenceMechanics.Execution.AdmittedExecution`, `ModeRecord`), an interface between a composite and its
 parts (Paper III's three nested rules: overhead within capacity, encoding relative to a reference,
-transfer within reserve), or a transition (`PMAction.Execution.TransitionExecution`). The audit
+transfer within reserve), or a transition (`PersistenceMechanics.Execution.TransitionExecution`). The audit
 found no complete instance in the modules below. These are missing mechanisms to derive, not
 additional premises or changes to numerical values.
 

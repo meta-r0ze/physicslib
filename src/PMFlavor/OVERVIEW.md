@@ -15,7 +15,7 @@ electron one line, the muon and tau composites of lines), and the family order i
 `MassHop.ladder_order` (index 1 a point, 0 a line, 2 an area). The PMAction wire
 `diag(s,k,k)(delta + cyc kappa_O)diag(s,1,1)` carries only mixing: its three slots are FC's three
 tiers and its diagonal weights come from FC's rows (`tools/wire_tier_check.py`, PMAction TODO).
-A charged current is a transition between records (PMAction `Execution.TransitionExecution`,
+A charged current is a transition between records (`PersistenceMechanics.Execution.TransitionExecution`,
 `CompositeTransition`; Decay `MuonTransition`): the carry lands each product on one branch of its
 record (`MuonTransition.carry_lands_on_a_branch`). Each decay is a six-pillar channel
 (`PersistenceMechanics.Decay.DecayChannel`) and a cohort's weight is its channel's share of the total

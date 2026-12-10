@@ -27,6 +27,9 @@ import PersistenceMechanics.OperationalClock
 
 import PersistenceMechanics.Pillars
 import PersistenceMechanics.PillarNecessity
+import PersistenceMechanics.Execution.AdmittedExecution
+import PersistenceMechanics.Execution.CompositeExecution
+import PersistenceMechanics.Execution.TransitionExecution
 import PersistenceMechanics.UnitaryPillars
 import PersistenceMechanics.FloorSelection
 import PersistenceMechanics.UncorrectedWander

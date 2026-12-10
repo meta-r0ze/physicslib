@@ -164,7 +164,7 @@ theorem kaonPlusOverhead_le : kaonPlusOverhead ≤ Real.pi := by
   have hp := Real.pi_gt_d2
   linarith [h.2]
 
-open PMAction.Execution PMAction.Execution.MovingRecord in
+open PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord in
 /-- **`π⁺` as a composite:** two full lines and one binding line of its own. -/
 theorem pionPlus_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
     (q : Fin 2 → LightParams) (b : Q)
@@ -180,7 +180,7 @@ theorem pionPlus_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity
   lines_binding_holds q b w _ pionPlusOverhead_nonneg Real.pi Real.pi le_rfl hb hq
     (by rw [sub_self, mul_zero, add_zero]; exact pionPlusOverhead_le)
 
-open PMAction.Execution PMAction.Execution.MovingRecord in
+open PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord in
 /-- **`K⁺` as a composite:** seven full lines and one binding line of its own. -/
 theorem kaonPlus_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
     (q : Fin 7 → LightParams) (b : Q)
@@ -230,7 +230,7 @@ theorem pion0_fit : pion0Overhead ≤ 0 + (((1 : ℕ) : ℝ) + 1) * (Real.pi - p
   push_cast
   linarith [h.2]
 
-open PMAction.Execution PMAction.Execution.MovingRecord in
+open PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord in
 /-- **`π⁰` as a composite:** two lines, not full, and a binding paid from their slack (no cells of
 its own), as the leptons' are. -/
 theorem pion0_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]

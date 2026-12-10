@@ -5,10 +5,10 @@ import PersistenceMechanics.PillarNecessity
 
 Across the tower, items that ask for an "admitted", "occupied" or "executed" object all ask for
 the same thing: an instance of `PersistenceMechanics.PillarNecessity.Model` built from the
-system's own substrate execution, with `Persists` proved (PMAction OVERVIEW, "Execution"). This module
-fixes the shape of such an instance. The local admission rule for the update's factors (unitary,
-local, priced) is `PMAction.Admission`; a unitary update is what closes Governor
-(`PersistenceMechanics.UnitaryPillars.feedback_governor`).
+system's own substrate execution, with `Persists` proved. This module fixes the shape of such an
+instance, for any substrate. A unitary update is what closes Governor
+(`PersistenceMechanics.UnitaryPillars.feedback_governor`); each substrate supplies its own local
+admission rule for the update's factors.
 
 An admitted execution has a substrate state type, a tick update, an occupied start state and a
 reading of each substrate state as a six-pillar `State`. The reading must follow the model's step
@@ -27,7 +27,7 @@ Hermitian generator; coherence forces the coupling).
 -/
 
 noncomputable section
-namespace PMAction.Execution
+namespace PersistenceMechanics.Execution
 open PersistenceMechanics.PillarNecessity
 
 /-- A substrate execution read as a six-pillar model. -/
@@ -63,4 +63,4 @@ theorem AdmittedExecution.trace_viable (x : AdmittedExecution E P) (hp : x.Persi
   rw [← x.reads_trace t]
   exact viable_at x.model hp t
 
-end PMAction.Execution
+end PersistenceMechanics.Execution

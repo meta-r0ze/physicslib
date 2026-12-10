@@ -1,6 +1,6 @@
 import PMFermionConstants.RowTemplate
 import PMAction.Execution.MovingRecord
-import PMAction.Execution.CompositeExecution
+import PersistenceMechanics.Execution.CompositeExecution
 import PMConstants.LinkGapLaw
 import PMSubstrate.ClockScale
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -57,7 +57,7 @@ by the vacuum parent, so the muon keeps only differences and is credited `2 = ch
 
 noncomputable section
 namespace PMFermionConstants.RowRecord
-open PMFermionConstants.RowTemplate PMAction.Execution PMAction.Execution.MovingRecord
+open PMFermionConstants.RowTemplate PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord
 open PMElementaryParticles
 open PMSubstrate PMSubstrate.E8Values SectorCurrency CorrectionsII BoundaryCredits BoundaryClosures
 

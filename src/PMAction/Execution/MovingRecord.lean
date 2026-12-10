@@ -38,6 +38,7 @@ On the light block at rest both drives are `0`: Protocol is forced by motion, no
 
 noncomputable section
 namespace PMAction.Execution.MovingRecord
+open PersistenceMechanics.Execution
 open Matrix PersistenceMechanics.UnitaryPillars
 
 /-- The record's two-wall generator: drives `+-epsilon`, exchange the light mass `m`. -/

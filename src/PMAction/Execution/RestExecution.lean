@@ -1,4 +1,4 @@
-import PMAction.Execution.AdmittedExecution
+import PersistenceMechanics.Execution.AdmittedExecution
 import PersistenceMechanics.UnitaryPillars
 import PMSubstrate.OccupancyCost
 
@@ -24,6 +24,7 @@ it has all six pillars (`AdmittedExecution.six_pillars`); Protocol there is the 
 
 noncomputable section
 namespace PMAction.Execution.RestExecution
+open PersistenceMechanics.Execution
 open Matrix PersistenceMechanics PersistenceMechanics.PillarNecessity PMSubstrate.E8Values
 open PersistenceMechanics.UnitaryPillars (UnitaryProtocol)
 

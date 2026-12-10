@@ -125,7 +125,7 @@ colour response. `colour_blind_reference_not_persistent`: with zero response, no
 What this gives `Catalogue.IsolatedColour` (proved in EP `ColourConfinement.isolated_colour_records`): two readings, (a) a non-singlet's colour
 record drifts (it has a `ReferenceRecord` model), and (b) its readout reads colour only through its
 reference. A singlet has no colour record to drift; in a bound state the partners can supply the
-colour reference (`PMAction.Execution.CompositeExecution`, the binding). A coloured payload reference would
+colour reference (`PersistenceMechanics.Execution.CompositeExecution`, the binding). A coloured payload reference would
 itself be an isolated non-singlet. -/
 
 /-- The record's readout reads the colour deviation only through the reference's colour response. -/

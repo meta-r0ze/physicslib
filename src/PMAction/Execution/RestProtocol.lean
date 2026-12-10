@@ -45,6 +45,7 @@ Also here: `hop_negative_entry`, `hop_has_kernel`,
 
 noncomputable section
 namespace PMAction.Execution.RestProtocol
+open PersistenceMechanics.Execution
 open Matrix ConcreteFermion PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
 open PMAction.CommonResponse (nsq)
 open PersistenceMechanics

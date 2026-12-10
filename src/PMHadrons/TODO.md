@@ -9,7 +9,7 @@ comparison records, not tests of other results.
 
 ## 1. The ledger from the three nested systems (main line)
 
-A hadron is a PMAction `Execution.CompositeExecution`: parts, an interface governed by Paper III's
+A hadron is a `PersistenceMechanics.Execution.CompositeExecution`: parts, an interface governed by Paper III's
 three nested rules (`PersistenceMechanics.CapacityPartitioning`, `ReversibleEncoding`,
 `ImpedanceMatching`), and the whole's own record. `NucleonInterface.nucleon` already instantiates it.
 The OVERVIEW table "The composite as three nested systems" lists what is placed where. Open, in order:

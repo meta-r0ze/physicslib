@@ -1,5 +1,5 @@
 import PMHadrons.NucleonBase
-import PMAction.Execution.CompositeExecution
+import PersistenceMechanics.Execution.CompositeExecution
 import PMAction.Execution.MovingRecord
 import PMHadrons.Nucleon
 import PersistenceMechanics.FluxShells
@@ -10,7 +10,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 The nucleon holds the `Delta^2` events of the causal cone (`NucleonBase.causalCone_eq_sq`). In phase
 per tick that is `Delta` (`nucleon_phase`: `massEvents Delta = Delta^2`, the electron's one event
-being `1/Delta` per tick). Read the nucleon as a `PMAction.Execution.CompositeExecution` of three
+being `1/Delta` per tick). Read the nucleon as a `PersistenceMechanics.Execution.CompositeExecution` of three
 parts whose interface overhead is that phase.
 
 `nucleon_binding_capacity`: with one line per part (intake at most `pi` per tick), a persisting
@@ -30,7 +30,7 @@ an authority: the capacity term came from this instance, not from the paper.
 
 noncomputable section
 namespace PMHadrons.NucleonInterface
-open PMSubstrate.E8Values PMSubstrate.OccupancyCost PMAction.Execution
+open PMSubstrate.E8Values PMSubstrate.OccupancyCost PMAction.Execution PersistenceMechanics.Execution
 open PersistenceMechanics.PillarNecessity
 
 /-- The cone's `Delta^2` events are a phase of `Delta` per tick. -/
