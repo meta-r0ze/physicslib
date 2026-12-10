@@ -44,16 +44,20 @@ comparison, not a derivation.
   `χ + σ·ℓ` cells (Map base + Protocol direction count per line-tier carrier,
   `StrangeCarrier`). A nucleon holds the `Δ²` clock events of the causal cone at unit
   price (`NucleonBase`).
-- **Composites as executions.** The nucleon is a `PMAction.Execution.CompositeExecution`
-  (`NucleonInterface`): its binding holds more than ten lines of its own.
+- **Composites as executions: three nested systems and the whole.** The nucleon is a
+  `PMAction.Execution.CompositeExecution` (`NucleonInterface`). Its ledger terms belong to Paper III's
+  three nested rules (Capacity Partitioning: the hold, `ClosedHold`; Reversible Encoding: the
+  reference and the covering, `SingletReference`, `NucleonBase`; Impedance Matching: the boundary
+  terms) or to the whole's own pillars (Toll, Margin). OVERVIEW, "The composite as three nested
+  systems".
 - **Decays** (neutron, pion, kaon widths and lifetimes, channels, emission) are in
   [`PMHadronsDecay`](../PMHadronsDecay/README.md).
 
 ## Where to look
 
 - **[OVERVIEW.md](OVERVIEW.md)**: what is proved, module by module, the six-pillar occupancy
-  account and the pillars at the hadron level.
-- **[TODO.md](TODO.md)**: open work, connecting to the rest of the tower first.
+  account and the composite as three nested systems.
+- **[TODO.md](TODO.md)**: open work; §1 (the ledger from the three nested systems) is the main line.
 
 ## Build and audit
 

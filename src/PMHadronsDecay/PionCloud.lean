@@ -5,7 +5,7 @@ import PMHadrons.SpinFlavour
 # The nucleon's axial charge: the confined carrier and its pion cloud
 
 `g_A` is the confined carrier's axial charge dressed by its pion cloud, at first order in the
-cloud (static source, PMHadrons TODO "Strange baryons and the spin-spin term").
+cloud (static source; PMHadrons OVERVIEW, "Carrier results used above").
 
 * **Bare.** `(5/3)⟨Σ_z⟩`: the spin–flavour count `5/3 = 4⟨G³³⟩` (`AxialCount`, `x0 = 5/12`) times
   the single carrier's spin fraction on the `3³` cube, `⟨Σ_z⟩ = 0.826` (`PMAction.ConfinedCarrier`,

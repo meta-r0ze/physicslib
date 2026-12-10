@@ -76,7 +76,7 @@ electron one line, the muon and tau composites of lines).
 | K⁰, K⁺ | `(σ+χ)·α⁻¹` + residual `−σ + Dσ − 2π/(ν−χ)` / `−σ + Dπ − 1/√2 − α(σ−χ)/χ` | yes, `σ+χ` times via `α⁻¹` | **yes** (`kaon0_cells`, `kaonPlus_cells`) |
 
 Status: every row above is a proposed ledger (`M`). The decomposition into cell budgets and the
-pillar identities are proved; the residual terms are not derived (TODO, Masses).
+pillar identities are proved; the residual terms are not derived (TODO §1).
 
 The meson rows read one cell as one minimal defect: `α⁻¹ = Z_geo` is a minimal defect's cost per
 cycle, derived in PMSubstrate (OVERVIEW, "Six terms"), its Capacity the saturated causal boundary
@@ -154,37 +154,91 @@ an area, the one-cycle cone of `Δ²` events (`closed_hold_card`); an open one h
 | `SingletReference` | the nucleon's `−1/D` is the Map share of its colour reference: an allocation no row permutation changes gives each of `N` rows `v/N` (`symmetric_share`); one reference cell costs one event (`cell_cost`); counted once over the `D` colour rows (FC `SectorMap.shared_once`) each row's share is `1/D`, and A's row carries `−1/D = HadronRest.inverseD` (`singlet_reference_share`, `base_eq_share`) | A's ledger books one row of B's grid (reading of FC `ColourLocalization`) |
 | `NucleonInterface` | the nucleon as a `PMAction.Execution.CompositeExecution`: its cone is a phase of `Delta` per tick (`nucleon_phase`); with one line per part, a persisting nucleon's binding has capacity above `10 pi` (`nucleon_binding_capacity`): the binding holds its own lines, so the occupancy, not the constituents, sets the mass; three parts' total colour triality is readable, one part's is not (`three_parts_total_readable`, `one_part_total_unreadable`); no flux out is admissible (`no_flux_admissible`); charge and baryon number are absolute labels, sums of the parts' channel eigenvalues (`nucleon_labels`); the persisting proton's electric flux has no floor (`proton_flux_no_floor`); assembled from three light records with `nucleon_persists` | readings: overhead = the cone; one line per part; labels in `ZMod 3` |
 | `AxialCount` | `g_A` step 1, the nucleon's spin-flip count on the 64 three-carrier states: vector `1` (`vector_count`), axial `5/3` (`axial_count`, `axial_ratio`), `5/3 = σ/(σ−χ)` (`axial_ratio_eq_invariants`); the measured `1.2754` is `0.765` of it | step 2, the reduction from confined motion |
-| `SpinFlavour` | the SU(6) spin-flavour algebra on three quarks with literal vectors: `sumG2` (`ΣG²`), `sumG2_proton = 57/16`, `sumG2_delta = 33/16`, `neutron_margin_pos`, `pion_margin_pos`; the double-commutator checks are in `tools/slow/SpinFlavourDC.lean` (outside the build) | the nucleon/Δ split (OVERVIEW, "Six pillars at the hadron level") |
+| `SpinFlavour` | the SU(6) spin-flavour algebra on three quarks with literal vectors: `sumG2` (`ΣG²`), `sumG2_proton = 57/16`, `sumG2_delta = 33/16`, `neutron_margin_pos`, `pion_margin_pos`; the double-commutator checks are in `tools/slow/SpinFlavourDC.lean` (outside the build) | N–Δ (TODO §3) |
 | `MesonLines` | hadrons as lines at the physical tick: `π⁰` 2, `π⁺` 3, `K⁺` 8, `p`/`n` 14 lines (`*_lines`); a cell budget is a full line plus its upkeep, `α⁻¹ = pi Delta + u`, `1.947 < u < 1.948` (`cellBudget_split`, `upkeep_bounds`); `π⁺`, `K⁺` are full lines plus one binding line, `π⁰` two lines whose binding fits their slack (`*_binding_holds`) | one ledger cell is one line |
 | `TollGovernor` | the two transition pillars at the composite level: **Toll** is the emission boundary (`TollBoundaryWitness`/`tollBoundaryEvent`; `emissionBoundary_card = 334`, `emissionWeight = tollTerm` via `uniform_toll`, non-aliasing `167/172` `emission_nonaliasing`, self-aliasing `σ/R_M` `emission_self_aliasing`); **Governor** is cycle persistence (`governorPerSlot` = `χ/Δ = 2/43`, `governorCycleTotal` = `χ`, `governor_restricts`); both are in every cell's cost (`MesonMasses.geometricIndex_pillars`) | the composite configuration still needed for the absolute emission amplitude |
 | `Particle` | `Species` with certified masses and `Q/B/L` from their catalogue constituents (`constituents`); `ParticleDecay` = conserved numbers + lighter products; **`proton_stable`** (baryon number forbids a lighter channel), `neutrino_stable`/`antineutrino_stable` (massless ledger; no lighter channel); allowed `neutron_beta`, `muon_decay`, `pionPlus_decay`, `tau_decay` | certified PM-5 mass enclosures; tree-level channels |
 | `StrongDressing` | `h_bounds`: strong dressing of the massless quark-pair rate at the tau mass, `1.207 < h < 1.226`, from the E8 `α_s(M_Z)`, E8 tree `M_Z`, E8 `α`, the E8 colour rows and the FOPT four-loop series (`rtauCoeff`) | fifth-order coefficient `c5 ∈ [0, 566]` and common colour read scale `μ* ∈ [m_τ, bottomRow]` |
 
-## Six pillars at the hadron level
+## The composite as three nested systems
 
-Roles from the pillar mechanisms (`PersistenceMechanics.Pillars`) and the shell level
-(`PMAtoms.ShellSystem`); a persisting composite is a `PMAction.Execution.CompositeExecution`
-(parts, binding, a record of the whole, an interface), as the nucleon is (`NucleonInterface`).
+A hadron is a PMAction `Execution.CompositeExecution` (`NucleonInterface.nucleon`): parts, an
+interface, and a record of the whole. The interface obeys Paper III's three nested rules
+(`PersistenceMechanics.CapacityPartitioning`, `ReversibleEncoding`, `ImpedanceMatching`), the same
+rules FC's subsystems and the muon and hydrogen composites use. The whole is a persisting object, so
+it pays six pillars of its own (`CompositeExecution.whole_pillars`). Each ledger term belongs to one
+of the three systems or to the whole.
 
-| Pillar | Nucleon | Pion (`π±`) | Δ, virtual pion |
+**Nucleon** (`m_p = Δ² − πD − 1/D + σ·Toll − Margin/χ − α(D + 1/D)`):
+
+| System (interface field) | Pillar | Term | Status |
 | --- | --- | --- | --- |
-| Capacity | the held cone `Δ²` (FC reads a held region as Capacity; `NucleonBase` names it Margin's cone: one label must go, TODO); its own lines: the binding holds more than ten (`NucleonInterface.nucleon_binding_capacity`); the cube's 27 sites, 20-state ground cohort | `χ = 2` cells (`pion*_cells`) | the virtual pion draws on its host |
-| Map | the colour-singlet reference: one in-band cell shared by the `D` colour rows, `−1/D` on the ledger (`SingletReference`) | its own pair singlet | its own pair singlet, not the host's closure |
-| Protocol | exchange among the three carriers keeping the symmetric spin–flavour state (`AxialCount`: the `5/3` count) | quark–antiquark exchange | one exchange event between host carriers |
-| Toll | emission at the boundary (`TollGovernor`, weight `tollTerm`) | its weak decay | open: does a pion that leaves and returns pay Toll? |
-| Governor | per-slot persistence `χ/Δ` | per-slot `χ/Δ` | — |
-| Margin | the causal cone `Δ²` (`NucleonBase`); no cheaper state with its charges | positive (lightest hadron) | negative: `N + π` lies 153 MeV below the Δ, so the Δ does not persist |
+| 1. Capacity Partitioning (`overhead`, `capacity`) | Capacity | hold `Δ²`: the one-cycle area cone (closed composite) | derived (`ClosedHold`, `NucleonBase`) |
+| | Capacity | line parts `σℓ/2` cells (Λ: `+(σ/2)α⁻¹`) | rule in place (`HadronForm.lineCost`) |
+| 2. Reversible Encoding (`label`, `ref`) | Map | reference `−1/D`: one colour reference cell over `D` rows | derived (`SingletReference`, one named reading) |
+| | Protocol | covering `−πD = −2πχ`: orientation read relative to the `ud` pair | derived (`NucleonBase.base_residual_pair_covering`) |
+| 3. Impedance Matching (`incident`, `source`, `load`) | — | colour: no flux out, no term | derived (`no_flux_admissible`) |
+| | — | electric: proton charge load `−α(D + 1/D)` | placed, coefficient open |
+| | — | neutron `+σ/2` | probably the neutral case of the same row (open) |
+| | — | external probe (magnetic moment): read at the whole's interface, each part's inertia `M/3` | tested (below), theorem open |
+| The whole's record (`whole`) | Toll | `σ·Toll` legs (neutron `(σ−χ)·Toll`) | proposed (`TollGovernor`, `HadronRest`) |
+| | Margin | `−Margin/χ` (neutron `−Margin`) | proposed |
+| | Governor | per-slot persistence `χ/Δ` (`TollGovernor`) | in no ledger yet |
+
+**Mesons** (open composites): Capacity is the hold, `χ + σℓ` whole cells (`HadronForm.open_hold_eq`);
+Map is the pair's own singlet (inside the `χ` cells); Protocol is `σ` cells per line part
+(`StrangeCarrier`); the electric Impedance row is `−α(σ − χ)/χ`. The rest terms (`−χσ`, `1/(ν−χ)`,
+`σ`, `D`, `Dσ`, `Dπ`, `−1/√2`, `−2π/(ν−χ)`) are not placed yet (TODO §1).
+
+**Colour at the hadron level.** There is no separate colour system with its own ledger. Colour lives
+in each carrier's FC Subsystem B record; in a singlet the three records close
+(`U⊗U⊗U ε = det U · ε = ε`), so they raise no flag on the whole and send no flux through the wall.
+Colour leaves three constraints, each already in the table: the closure switch (`Closes`), the wall
+(the hold; the bag), and the reference (`−1/D`). Tests (2026-12-10): the derived `β = 1/2` field with
+`a = 0.692` fm gives a string tension `√σ ≈ 440–470` MeV (QCD about 440), consistent with the
+field as the wall, free inside; colour fluctuations give N–Δ ≤ 32 MeV at any `β`
+(`tools/colour_fluctuation.py`, `tools/colour_fluctuation_ceiling.py`: the needed fluctuation is 34×
+the compact-group ceiling).
+
+**The Δ.** Same parts, hold, reference and covering as the nucleon; spin–flavour fully symmetric
+(`SpinFlavour`: `ΣG² = 33/16` vs `57/16`). One-carrier readouts are equal for N and Δ (same orbital);
+the carrier's own pion vertex makes no N π resonance below GeV (`tools/delta_npi_resonance.py`), so
+the Δ has its own core. N–Δ is not priced (TODO §3).
+
+**Which pillar fails first.** Every composite except the proton has a lighter cohort with the same
+conserved labels, so it fails **Margin** against it; the lifetime class is the **Protocol** slot of
+the first open channel (`PersistenceMechanics.DecayChannel`), and within a class **Capacity**
+(phase space) and **Map** (`|V|²`, helicity) set the order:
+
+| composite | lightest cohort | first open class | Protocol slot | lifetime |
+| --- | --- | --- | --- | --- |
+| p | none | — | — | stable |
+| Δ | N π | strong | `O(1)` | `~5e-24` s |
+| π⁰ | γγ | electromagnetic | `α²` | `8.5e-17` s |
+| π⁺ | μ⁺ν | weak | `G_F²` | `2.6e-8` s |
+| K | μν, ππ | weak (strangeness) | `G_F²|V_us|²` | `1e-8`–`5e-8` s |
+| n | p e ν̄ | weak | `G_F²|V_ud|²` | `880` s |
+
+**Carrier results used above** (comparison tools, inputs E8, one scale `a`):
+- `g_A`: bare `(5/3)⟨Σ_z⟩ = 1.377`; with the static pion cloud and `a = 0.692` fm fixed by the
+  dressed proton's charge radius, `1.2857` (measured `1.2754`), in Lean as
+  `PMHadronsDecay.PionCloud.gA` (`tools/carrier_pion_cloud.py`). An on-site contact spin–spin term
+  does not lower it (`tools/three_carrier_contact.py`).
+- Magnetic moments (`tools/carrier_magnetic_moment.py`, cloud included): the native on-site current
+  (`NativeExternal.native_current`) gives μ_p, μ_n = `1.83, −1.29` (the bag reading, 0.65 of data);
+  with each part's inertia the whole's share `M_N/3`, `2.716, −1.877` (data `2.793, −1.913`).
+- Strange baryons: `σ/2` cells as the strange step with one spin–spin term gives the six within
+  1.3% when the term's strength is taken from N–Δ.
 
 Scope: this library is a study of what persists. Resonances (the Δ, the virtual pion) are hosted
-transients; their masses and widths are not targets here. The earlier working notes and the
-calculation log of this table are in git history (`PILLARS.md`).
+transients; their masses and widths are not targets here.
 
 ## Six-pillar presence audit
 
 The `MesonMasses`, `TollGovernor`, `CompositeMasses`, `Occupancy` modules do not yet instantiate
 `PersistenceMechanics.PillarNecessity.Model` with their own dynamics. Named ledger terms,
 rate factors and routing constraints do not establish the six lifetime
-mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open)
+mechanisms. See [TODO](TODO.md#7-composite-executions)
 for the mechanism missing in each system. No numerical definition changes.
 
 The finite register formerly declared inside `StrangeCarrier` now has one

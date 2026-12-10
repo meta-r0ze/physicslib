@@ -82,8 +82,7 @@ invariance of every lattice correction (see the Yang–Mills scope note in `PMAc
 
 ## Example: the neutron's electron
 
-Neutron decay shows all three rules (`PMHadrons/TODO.md` §2,
-`tools/beta_channel_modes.py`).
+Neutron decay shows all three rules (`tools/beta_channel_modes.py`).
 
 1. An older template put the emitted electron on its own `3×3×3` cube. That gave
    `948.7 s`. But the electron is not part of a persistent volume, so Rule 1 does not apply.
