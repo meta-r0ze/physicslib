@@ -207,13 +207,10 @@ def coverBinding (x : Composite) : PMKAutomaton.WallRestPhase.StreamBinding :=
   if Closes x then ⟨PMKAutomaton.RestWorkload.arcMarkers 43⟩ else ⟨fun _ => false⟩
 
 theorem coverBinding_coherent {x : Composite} (h : Closes x) : (coverBinding x).Coherent := by
-  unfold coverBinding
-  rw [if_pos h]
-  exact PMKAutomaton.WallRestPhase.one_marker_binding_coherent
+  simpa [coverBinding, h] using PMKAutomaton.WallRestPhase.one_marker_binding_coherent
 
 theorem coverBinding_open {x : Composite} (h : ¬ Closes x) : (coverBinding x).marker = fun _ => false := by
-  unfold coverBinding
-  rw [if_neg h]
+  simp [coverBinding, h]
 
 /-- **The held reading of a part's cover orientation** (`Bool`: the two time orientations of its
 line; reference `true`). Closed: constant. Open: the orientation itself (the moving part's signed

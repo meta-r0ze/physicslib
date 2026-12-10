@@ -80,6 +80,5 @@ theorem hydrogen_flip (α μ : ℝ) {m₁ m₂ : ℝ} (h₁ : m₁ ≠ 0) (h₂ 
   unfold contactFlip bohrDensity
   have hp : Real.pi ≠ 0 := Real.pi_ne_zero
   field_simp
-  ring
 
 end PMAtoms.Hyperfine
