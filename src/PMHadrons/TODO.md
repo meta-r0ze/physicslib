@@ -13,11 +13,9 @@ tests of other results.
   close; pions and kaons do not (a moving part covers its whole line, a conjugate with `-1`). Left:
   the nucleon's `CompositeExecution` satisfies `CorrectionsII.SplitPricing` (the saving in the whole,
   the inclusion in the pair).
-- **Closed hold.** FC's support rule gives the dimension (`HadronForm.closed_holds_area`: a boundary
-  needs dimension 2; `open_holds_line`: configuration only, dimension 1). Left: that a closed
-  composite regulates its boundary coordinate (it owns the sphere, `no_flux_admissible`) as a
-  `SupportRule` instance, and that the dimension-2 region of one cycle is the causal cone
-  (`causal_cone_card`).
+- **Closed hold.** Done as an instance (`ClosedHold`, 2026-12-10) with one named reading: a closed
+  composite regulates its boundary coordinates. Left: derive that reading from `no_flux_admissible`
+  (owning the sphere means regulating its two boundary references).
 - **Charge load.** One switch (`HadronForm.charged_switches`), two coefficients: baryon
   `alpha (D + 1/D)`, meson `alpha (sigma - chi)/chi`. Derive the coefficient.
 - **The rests.** In place: `HadronForm.template` (hold + covering) and every proposed ledger as
