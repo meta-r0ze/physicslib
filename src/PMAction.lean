@@ -28,6 +28,7 @@ import PMAction.CubeGreen3
 import PMAction.ConfinedWalk
 import PMAction.FlatPersistence
 import PMAction.ColourSinglet
+import PMAction.SingletJunction
 import PMAction.ConcreteFermion
 import PMAction.ConcreteSpectrum
 import PMAction.SignedSpectrum
