@@ -297,6 +297,19 @@ function of the vector current is a substrate quantity: a positive sum of poles 
   N–Δ short by about 170 MeV). Both magnetic quantities use the carrier's current (`ψ†αψ`), the axial
   one its spin density. So the common open item is the carrier's current at the hadron level (link
   vs on-site, its lower components), one item for μ and N–Δ together.
+  **Follow-up (same night).** PM's native current is the on-site `αⱼ = ∂H/∂pⱼ` (PMAction
+  `NativeExternal.native_current`), so the link-current numbers retire. The on-site carrier is the
+  bag reading: each carrier's magnetic inertia is its own mode energy, and μ comes out at 0.65 of
+  data (the MIT bag's known shortfall). The constrained alternative is the whole's reading: the parts'
+  own masses do not enter a composite (OVERVIEW, lens 1; FC `ReadoutScale`), so a carrier's
+  magnetic inertia is its share of the whole, `M_N/3`. With the same pion cloud, no fit:
+  μ_p `2.716` (−2.7%), μ_n `−1.877` (−1.9%). Without the cloud the same reading gives p `3.00`,
+  n `−2.00`, Λ `−0.641` (−0.613, +4.5%, strange share `M_N/3 + (σ/2)α⁻¹`), Ω `−1.92` (−2.02);
+  Σ⁺ and Ξ are off by about 20% (they need their kaon clouds). This is the same reading as the
+  strange-baryon constituent check above (`σ/2` cells as the strange step). Open: (1) state the
+  reading as a theorem (the coupling's inertia is the composite's share, not the part's mode);
+  (2) N–Δ under it: scaling the colour exchange by `(3.00/1.94)²` gives about 70 MeV at `α_s = 1/π`,
+  still short, so N–Δ stays open.
 - Magnetic moments from the resolved, centre-of-mass-projected carrier, with recoil; the axial and
   pion source is the on-site spin `Σⱼ` on both walls (`PMAction.ConfinedAxialCurrent`), its value
   needs the carrier's size (PMAction).

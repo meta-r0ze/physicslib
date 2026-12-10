@@ -8,8 +8,14 @@ radius (a = 0.692 fm). First order in the cloud:
   mu_core = mu0 sum_q Q_q sigma_z^q   (SU(6) spin-flavour; mu0 = moment of a unit-charge carrier
                                        in the spin-up ground mode, tools/proton_moment.py),
   mu_pi   = pion orbital moment, Q_pi L_z m_p/omega per pion (p-wave, Cartesian basis),
-with Z = 1 - P_cloud. mu0 is computed with the link current (what a gauge field couples to) and,
-for comparison, the on-site alpha.  No centre-of-mass or recoil correction.
+with Z = 1 - P_cloud. mu0 three ways: the on-site current alpha_j (PM's native current,
+PMAction NativeExternal.native_current: alpha_j = dH/dp_j), the lattice link current (not native,
+for comparison), and the whole's share: each carrier's magnetic inertia is its share of the whole,
+M_N/3 (the parts' own masses do not enter, PMHadrons OVERVIEW), mu0 = 3 m_p/M_N n.m.
+No centre-of-mass or recoil correction.
+
+Result at a = 0.692 fm (data 2.793, -1.913):
+  on-site 1.83, -1.29 (0.65 of data);  link 1.17, -0.85;  whole share 2.72, -1.88 (-2.7%, -1.9%).
 
 Usage: python3 tools/carrier_magnetic_moment.py   (needs numpy)
 """
@@ -68,7 +74,7 @@ def moments(a):
 for a in (0.621,0.692):
   f=2*mp*a/hbarc
   o=moments(a)
-  for lab,m0 in (('link',m_link*f),('on-site',m_site*f)):
+  for lab,m0 in (('link',m_link*f),('on-site',m_site*f),('share',3*mp/938.92)):
     res=[]
     for name in 'pn':
       P,bare,cin,mpi_=o[name]
