@@ -30,6 +30,13 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
   `ImpedanceMatching`); but the meson's `(σ−χ)/χ = 3/2` has no such form, so this is not
   established. (c) PMAtoms calls `πD` the map weight; here it is the covering (Encoding row,
   Protocol). One label must go.
+  **The paper's split is not the physical one (test, `tools/isospin_splittings.py`).** In the ledger
+  `σ/2 = 1.278` MeV and the proton's charge load is `0.016` MeV; physically n − p is about `+2` MeV
+  of d−u content and about `−0.8` MeV of electromagnetism (lattice and Cottingham). So only the sum
+  matches. Rebuilt as content `δ·(#d)` plus the carriers' electromagnetic pair energy (Coulomb and
+  magnetic, same carrier and inertia `M/3`): EM n − p = `−0.41` MeV, `δ = 1.70` MeV from n − p, and
+  then Σ⁻ − Σ⁺ = `4.0` (data `8.08`), Ξ⁻ − Ξ⁰ = `2.7` (data `6.85`). The data need `α⟨1/r⟩ = 5.5`
+  MeV; the independent carriers give `1.36`.
 - **Magnetic inertia (Impedance row for an external probe).** A part's magnetic inertia is its
   share of the whole, `M/3` (Capacity Partitioning of the whole's mass reading, read at the whole's
   interface), not its own mode energy. As a theorem. Test numbers are in the OVERVIEW.
@@ -55,7 +62,18 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
 - **Isospin family.** Test any rule for the rests on the Coleman–Glashow relation
   `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data: `6.85` against `6.79` MeV) before deriving single rests.
 
-## 3. Spin–spin and N–Δ
+## 3. Pair correlation inside the composite (common cause, 2026-12-10)
+
+Three short-distance pair quantities come out too small with three independent carriers in the
+cube ground mode: the colour-magnetic contact `⟨δ⟩` (N–Δ, about 4× short with inertia `M/3`) and the
+Coulomb `⟨1/r⟩` (isospin splittings, about 4× short). Single-carrier quantities work (`g_A`, the
+radius, μ with inertia `M/3`). So the missing piece is how close two parts sit, not any one part:
+the binding (Protocol in the Encoding system, `CompositeExecution.binding`) correlates the parts,
+and the ledger and the tools treat them as independent. Next: the three-carrier ground state with
+the binding (pair correlation from the colour singlet's exchange) on the `3³` cube, then recompute
+`⟨δ⟩` and `⟨1/r⟩`.
+
+## 4. Spin–spin and N–Δ
 
 The strange baryons need one spin-dependent term on top of the template; a constituent check with
 `σ/2` cells as the strange step gives the six within 1.3% (OVERVIEW). Its strength is N–Δ, which is
@@ -70,13 +88,13 @@ scope). Open:
 - **measured input:** `PMHadronsDecay/PionCloud.lean` takes the Δ 293 MeV above N (`jND`, `jDD`).
   Replace it with a derived value; compare a Δ value with the pole (about 1210 MeV), not 1232.
 
-## 4. Lifetimes
+## 5. Lifetimes
 
 - A Lean statement of each composite's first open channel class (strong, electromagnetic, weak)
   from its labels (needs the flavour content of the lighter cohorts). The classification is in the
   OVERVIEW.
 
-## 5. Common colour read scale μ*
+## 6. Common colour read scale μ*
 
 `ReadoutScale` reads the colour rows as MS-bar masses `m_q(μ*)` at one common scale. With the E8
 `α_s` and PDG masses the rows sit at `μ ≈ 2.61 (s), 2.56 (c), 2.38 (b) GeV`; that is a check, not an
@@ -84,14 +102,14 @@ input. Derive `μ*` on E8 (it is not where the E8 `α_s` reaches the lattice `1/
 GeV). `StrongDressing.h_bounds` carries `μ* ∈ [m_τ, bottomRow]`; the five-loop coefficient
 `c5 ∈ [0, 566]` is the other open model input.
 
-## 6. Composites and stability
+## 7. Composites and stability
 
 - `Nucleon` keeps its own `Quark`/`Colour` slot types over the same channels as `Composite`
   (`slotChannel`, `Quark.object`). Fold them into `Composite` if a second user appears.
 - One threshold statement for finals that mix catalogue objects and composites (EP `ThresholdStable`
   covers catalogue objects, `Particle.Stable` species; both now check Q/B/L and fermion parity).
 
-## 7. Composite executions
+## 8. Composite executions
 
 - Mesons: the binding Protocol and labels (in place: `MesonLines.pionPlus_binding_holds`,
   `kaonPlus_binding_holds`, `pion0_binding_holds`). Nucleon: the binding Protocol and the capacity
@@ -104,7 +122,7 @@ GeV). `StrongDressing.h_bounds` carries `μ* ∈ [m_τ, bottomRow]`; the five-lo
 - `StrangeCarrier`: derive the line carrier's occupation of PMConstants `CarrierDirectionRegister`;
   the register's cardinality alone is not a mass or a refresh duty.
 
-## 8. Hadron spectral function (feeds three items downstream)
+## 9. Hadron spectral function (feeds three items downstream)
 
 Physics takes `R(s)` from `e+e-` data (or lattice QCD). PM has the hadron spectrum, so the spectral
 function of the vector current is a substrate quantity: a positive sum of poles on each torus
@@ -113,7 +131,7 @@ function of the vector current is a substrate quantity: a positive sum of poles 
 - the muon's hadronic two-loop term, `−0.042 (α/π)²` (Decay);
 - a spectral determination of the strong dressing `h` would test the model inputs `μ*` and `c5`.
 
-## 9. Dressing
+## 10. Dressing
 
 - Magnetic moments with the centre-of-mass projection and recoil, and the hyperons with their kaon
   clouds (Σ⁺ and Ξ are about 20% off without them).
