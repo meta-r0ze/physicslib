@@ -8,7 +8,10 @@ Margin against it (PMHadrons OVERVIEW, "Which pillar fails first"). Its lifetime
 Protocol slot of the first open channel (`PersistenceMechanics.DecayChannel`): strong (`O(1)`),
 electromagnetic (`α²`) or weak (`G_F²`). This module reads the class from labels:
 
-* weak: a neutrino is produced, or the net quark-flavour count changes (`flavourKept` fails);
+* weak: a neutrino is produced, or the net quark-flavour count changes (`flavourKept` fails), or a
+  charged lepton's generation changes (`leptonGenKept` fails: a photon exchange is a zero-key step and
+  keeps the glue generation, EP `FootprintNoGo.zero_key_preserves`; a generation change needs the
+  charged-current event, PMFlavor `EventTransfer`);
 * strong: flavour kept, no neutrino, all products hadrons;
 * electromagnetic: flavour kept, no neutrino, some product not a hadron.
 
@@ -54,11 +57,31 @@ def isHadron : Species → Bool
   | .proton | .neutron | .pion0 | .pionPlus | .kaon0 | .kaonPlus => true
   | _ => false
 
+/-- `+1` for a charged lepton of key `g`, `−1` for its antiparticle, else `0`. -/
+def chargedLeptonOn (g : PMSubstrate.Generation) : PMElementaryParticles.Catalogue.Object → ℤ
+  | .inl (anti, g', .inr (.inr (.inl k))) => if g' = g ∧ k = 1 then (if anti then -1 else 1) else 0
+  | _ => 0
+
+def leptonGenCount (x : Composite) (g : PMSubstrate.Generation) : ℤ :=
+  (x.map (chargedLeptonOn g)).sum
+
+/-- Products' total charged-lepton count of generation key `g`. -/
+def pLeptonGen (ds : List Species) (g : PMSubstrate.Generation) : ℤ :=
+  (ds.map fun s => leptonGenCount s.constituents g).sum
+
+/-- Every charged-lepton generation count is kept (keys: electron, muon, tau). -/
+def leptonGenKept (p : Species) (ds : List Species) : Prop :=
+  ∀ g ∈ [Composite.light, PMSubstrate.Generation.key 0, PMSubstrate.Generation.key 2],
+    pLeptonGen ds g = leptonGenCount p.constituents g
+
+instance (p : Species) (ds : List Species) : Decidable (leptonGenKept p ds) := by
+  unfold leptonGenKept; infer_instance
+
 def hasNeutrino (ds : List Species) : Bool :=
   ds.contains .neutrino || ds.contains .antineutrino
 
 def channelClass (p : Species) (ds : List Species) : ChannelClass :=
-  if hasNeutrino ds = true ∨ ¬ flavourKept p ds then .weak
+  if hasNeutrino ds = true ∨ ¬ flavourKept p ds ∨ ¬ leptonGenKept p ds then .weak
   else if ds.all isHadron = true then .strong
   else .electromagnetic
 
@@ -172,7 +195,8 @@ theorem pMass_ge_of_all_hadron {ds : List Species} (hne : ds ≠ [])
 theorem pion0_fastest : FastestClass .pion0 .electromagnetic := by
   refine ⟨⟨[.photon, .photon], pion0_gammagamma_allowed, pion0_gammagamma_em⟩, ?_⟩
   intro ds hdec
-  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .pion0 ds
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .pion0 ds ∨
+      ¬ leptonGenKept .pion0 ds
   · have hc : channelClass .pion0 ds = .weak := by simp [channelClass, hweak]
     rw [hc]; decide
   · by_cases hstrong : ds.all isHadron = true
@@ -267,13 +291,14 @@ theorem flavoured_product {p : Species} {ds : List Species} {g : PMSubstrate.Gen
 theorem pionPlus_fastest : FastestClass .pionPlus .weak := by
   refine ⟨⟨[.positron, .neutrino], pionPlus_enu_allowed, pionPlus_enu_weak⟩, ?_⟩
   intro ds hdec
-  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .pionPlus ds
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .pionPlus ds ∨
+      ¬ leptonGenKept .pionPlus ds
   · have hc : channelClass .pionPlus ds = .weak := by simp [channelClass, hweak]
     rw [hc]
   · exfalso
     have hk : flavourKept .pionPlus ds := by
       by_contra h
-      exact hweak (Or.inr h)
+      exact hweak (Or.inr (Or.inl h))
     obtain ⟨w, hw⟩ : ∃ w : Fin 2,
         flavourCount Species.pionPlus.constituents Composite.light w ≠ 0 := by
       decide +kernel
@@ -289,13 +314,14 @@ theorem pionPlus_fastest : FastestClass .pionPlus .weak := by
 theorem kaonPlus_fastest : FastestClass .kaonPlus .weak := by
   refine ⟨⟨[.positron, .neutrino], kaonPlus_enu_allowed, kaonPlus_enu_weak⟩, ?_⟩
   intro ds hdec
-  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .kaonPlus ds
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .kaonPlus ds ∨
+      ¬ leptonGenKept .kaonPlus ds
   · have hc : channelClass .kaonPlus ds = .weak := by simp [channelClass, hweak]
     rw [hc]
   · exfalso
     have hk : flavourKept .kaonPlus ds := by
       by_contra h
-      exact hweak (Or.inr h)
+      exact hweak (Or.inr (Or.inl h))
     obtain ⟨w, hw⟩ : ∃ w : Fin 2,
         flavourCount Species.kaonPlus.constituents Composite.strange w ≠ 0 := by
       decide +kernel
@@ -354,13 +380,14 @@ up quark that no species can cancel, and K⁰ has none. -/
 theorem kaon0_fastest : FastestClass .kaon0 .weak := by
   refine ⟨⟨[.pionPlus, .electron, .antineutrino], kaon0_decay_allowed, kaon0_decay_weak⟩, ?_⟩
   intro ds hdec
-  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .kaon0 ds
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .kaon0 ds ∨
+      ¬ leptonGenKept .kaon0 ds
   · have hc : channelClass .kaon0 ds = .weak := by simp [channelClass, hweak]
     rw [hc]
   · exfalso
     have hk : flavourKept .kaon0 ds := by
       by_contra h
-      exact hweak (Or.inr h)
+      exact hweak (Or.inr (Or.inl h))
     have hs0 : flavourCount Species.kaon0.constituents Composite.strange 1 ≠ 0 := by
       decide +kernel
     obtain ⟨d, hd, hd0⟩ := flavoured_product (by simp) 1 hk hs0
@@ -382,13 +409,14 @@ theorem kaon0_fastest : FastestClass .kaon0 .weak := by
 theorem neutron_fastest : FastestClass .neutron .weak := by
   refine ⟨⟨[.proton, .electron, .antineutrino], neutron_beta_allowed, neutron_beta_weak⟩, ?_⟩
   intro ds hdec
-  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .neutron ds
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .neutron ds ∨
+      ¬ leptonGenKept .neutron ds
   · have hc : channelClass .neutron ds = .weak := by simp [channelClass, hweak]
     rw [hc]
   · exfalso
     have hk : flavourKept .neutron ds := by
       by_contra h
-      exact hweak (Or.inr h)
+      exact hweak (Or.inr (Or.inl h))
     have hb : pBaryon ds ≠ 0 := by
       rw [decay_baryon hdec]
       decide +kernel
@@ -412,5 +440,53 @@ theorem neutron_fastest : FastestClass .neutron .weak := by
            decide +kernel
          omega)
       | (exfalso; revert hd0; decide +kernel)
+
+/-! ## The muon: a generation change is weak -/
+
+/-- **Only the muon and its antiparticle carry the muon's generation count**, so any species with
+that count is at least as heavy as the muon. -/
+theorem muon_le_key0 (s : Species)
+    (h : leptonGenCount s.constituents (PMSubstrate.Generation.key 0) ≠ 0) :
+    Species.mass .muon ≤ Species.mass s := by
+  cases s
+  all_goals
+    first
+      | (exfalso; revert h; decide +kernel)
+      | simp [Species.mass]
+
+/-- **The muon's fastest class is weak.** A final without neutrinos that keeps the muon's
+generation count needs a muon-generation product, at least as heavy as the muon; so `μ → eγ` and
+every other neutrino-free final either changes the generation (weak) or is closed. -/
+theorem muon_fastest : FastestClass .muon .weak := by
+  refine ⟨⟨[.electron, .neutrino, .antineutrino], muon_decay, muon_decay_weak⟩, ?_⟩
+  intro ds hdec
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .muon ds ∨ ¬ leptonGenKept .muon ds
+  · have hc : channelClass .muon ds = .weak := by simp [channelClass, hweak]
+    rw [hc]
+  · exfalso
+    have hk : leptonGenKept .muon ds := by
+      by_contra h
+      exact hweak (Or.inr (Or.inr h))
+    have hm : leptonGenCount Species.muon.constituents (PMSubstrate.Generation.key 0) ≠ 0 := by
+      decide +kernel
+    have hs := hk (PMSubstrate.Generation.key 0) (by simp)
+    obtain ⟨d, hd, hd0⟩ :
+        ∃ d ∈ ds, leptonGenCount d.constituents (PMSubstrate.Generation.key 0) ≠ 0 := by
+      by_contra hno
+      push_neg at hno
+      apply hm
+      rw [← hs]
+      unfold pLeptonGen
+      apply List.sum_eq_zero
+      intro x hx
+      obtain ⟨e, he, rfl⟩ := List.mem_map.mp hx
+      exact hno e he
+    have h1 := muon_le_key0 d hd0
+    have h2 := le_pMass_of_mem d ds hd
+    linarith [decay_lighter hdec]
+
+/-- **`μ → eγ` is a weak channel**: it changes the charged lepton's generation. -/
+theorem muon_egamma_weak : channelClass .muon [.electron, .photon] = .weak := by
+  decide +kernel
 
 end PMHadrons.ChannelClass
