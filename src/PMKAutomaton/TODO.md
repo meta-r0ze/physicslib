@@ -5,17 +5,17 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
 
 ## Work order (reviewed 2026-12-08)
 
-1. **The cycle phase (`SubstrateSchedule`).** The order inside one event is settled (`RouteCount`, Flavor `counted_event_corner`); what is
-   left for Flavor is the phase `Φ` of the label cycle and its CP orientation. Zoom-out
-   (2026-12-08): the three amplitudes are path conductances, real and positive, so `Φ` cannot come
-   from them; it has to come from the carriers' own phases on the cycle (one vector change, two
-   spinor changes through the node). Under forward composition a right unitarity triangle is
-   `cos Φ = κ₁/(κ₀κ₂)`, i.e. `|Vub|² + |Vtd|² = |Vus Vcb|²` (the two corners split the two-step
-   amplitude as cos and sin; `δ = 67.73°`); the supplied `arctan(σ/χ)` gives `α = 89.54°`. The data
-   (±3°) do not choose, and the PMNS triangle has no right angle (all 18 angles checked), so it is
-   not a cross-sector rule. Blocked on the object `SubstrateSchedule` names as missing: one admitted
-   joint execution of reference and sector on the fixed refresh. The orientation (sign) follows
-   the wall the current acts on (PMFlavor `GenerationCurrent`).
+1. **The cycle phase (`SubstrateSchedule`).** Assign transport and phase to an admitted label
+   event. `GenerationCurrent` supplies affine carrier and glue translations, not rotation paths.
+   `tools/cycle_carrier_phase.py` checks all minimal-carrier realizations against all 240 E8
+   roots. Endpoint angles do not define phases. Fixed half-turn and walk-gap borrowing tests
+   give no candidate; free walk-mode indices can give different sums but select nothing.
+   `HalfTurnAperture` is a measure, and `WallRestPhase` is a spectral statement. Neither
+   identifies a node event's rotation, spin eigenstate, lift or duration. The internal glue
+   class is distinct from `AlignedSpinLift`'s spacetime spin factor. Derive the cycle holonomy
+   from the joint reference-sector execution, for example its transport/coin phases or a
+   lifted path holonomy. `LinkFlux.flux_cyclic` carries a phase but leaves it free. Wall exchange
+   conjugates it; its magnitude is not selected. CKM's supplied phase is unchanged.
 2. **Map: colour evolution.** The two readings `ColourMap` uses now have support: (b) colour is
    read only through a partner (`ColourMap.lone_colour_no_readout`: gauge invariance leaves no
    readout of a lone colour vector; `pair_readout_invariant`), and (a) an uncorrected colour
@@ -37,7 +37,7 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 
 | Flavor item | KA item (below) | What Flavor already knows |
 |---|---|---|
-| The phase `Φ` and CP orientation | item 1 | One phase, the cycle holonomy; `Φ = δ` at leading order; `δ = 68.2°` (or the right-triangle `67.7°`) fits |
+| The phase `Φ` and CP orientation | item 1 | One cycle holonomy; wall exchange conjugates it. Carrier translations do not select it |
 | Admission and completion | Receiver contract, Register ownership | Completion is unitary; forward composition is one |
 | Transfer workload | Workload and width | Balance alone fixes no amount |
 
@@ -45,8 +45,8 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 
 - **`SubstrateSchedule` execution map.** The primitive tick/slot and root-factor map (the tick's
   duration is derived, `PMSubstrate.ClockScale.recordTick`; sector rates stay in FC). This is the
-  factor order (scorecard): Flavor needs the order of the changes inside one event, and the data
-  select the refresh's own change first.
+  physical primitive execution. `RouteCount` and Flavor's `counted_event_corner` settle the
+  forward composition within their event model; they do not construct the carrier/slot map.
 
 ## Node machine
 

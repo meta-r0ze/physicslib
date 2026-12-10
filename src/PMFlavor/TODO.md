@@ -65,13 +65,12 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
 
 Each item names the KA work it waits on (KA TODO, "What Flavor needs").
 
-- **The phase** (KA item 2, the joint reference-sector execution; orientation transport, `FixedWalk.orientation_classes`,
-  `same_order_masses_can_differ`). The event has one phase, the cycle holonomy `Φ`; `fc_corner` is
-  the standard |Vtd| law with `Φ = δ`. The CKM `δ = arctan(σ/χ)` and the right-triangle reading
-  (`α = 90°`, `δ = 67.73°`) both fit (γ 68.2 or 67.7 against 65.9(3.4); sin 2β 0.702; J 3.02e-5).
-  No CKM entry equality plays the PMNS sum rule's role. Derive `Φ` and its CP orientation (CP flux,
-  `ReferenceFlavour.conjugate_cost_tie`, `LinkFlux.flux_cyclic`); then the PMNS sum-rule phase
-  from the same `Φ`.
+- **The phase** (KA item 1, the joint reference-sector execution). `fc_corner` reads the cycle
+  holonomy as `Φ = δ` at leading order; CKM's supplied phase remains a candidate. The carrier audit
+  (`tools/cycle_carrier_phase.py`) finds translations, not an assigned rotation path or phase.
+  A free spectral mode cannot select the event holonomy. Derive that transport and then the
+  PMNS sum-rule phase from the same object (`LinkFlux.flux_cyclic`,
+  `ReferenceFlavour.conjugate_cost_tie`).
 - **Admission and completion** (KA: sector admission, receiver contract). Admit the current between
   catalogue modes (`FlavourCurrent.charged_in_mass_basis`, `WeakCurrentBridge.modelCurrent_eq_PL`);
   a complete readout or unitary completion (`EventTransfer.raw_isometry_iff`,

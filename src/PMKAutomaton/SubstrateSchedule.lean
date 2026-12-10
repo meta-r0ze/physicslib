@@ -50,6 +50,16 @@ carrier magnitude ratio has scalar witnesses for the same booking; both
 positive reciprocal branches remain. This does not admit those witnesses as
 physical executions. The missing object is one admitted joint labelled
 stochastic execution of reference and sector on the fixed refresh.
+
+A carrier translation also supplies no rotation path or phase. Flavor's
+`GenerationCurrent` changes glue labels by affine shifts. An angle between
+endpoint vectors is not an operator holonomy. The internal carrier class
+is distinct from the spacetime spin factor in `AlignedSpinLift`. The stream
+spectrum in `WallRestPhase` needs a selected mode and an event duration
+before it can price a label event's phase. `LinkFlux.flux_cyclic` exposes a
+free transport phase; none of these facts selects it. The exact lattice
+and unassigned phase-borrowing checks are in `tools/cycle_carrier_phase.py`.
+
 -/
 noncomputable section
 namespace PMKAutomaton.SubstrateSchedule
