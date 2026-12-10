@@ -8,6 +8,7 @@ import PMHadronsDecay.NeutronContinuum
 import PMHadronsDecay.NeutralPionWidth
 import PMHadronsDecay.ChargedCurrentRate
 import PMHadronsDecay.TauHadronic
+import PMHadronsDecay.PionCloud
 import PMSubstrate.E8Margin
 
 /-!
@@ -52,5 +53,6 @@ export PMHadronsDecay.TauHadronic
     RtauUndressed RtauDressed RtauUndressed_bounds RtauDressed_bounds
     BeUndressed BeDressed be_undressed_bounds be_dressed_bounds
     tauLifetimeUndressedSeconds tauLifetimeDressedSeconds tauLifetime_bounds)
+export PMHadronsDecay.PionCloud (gA gA_bounds)
 
 end PMHadronsDecay.Values

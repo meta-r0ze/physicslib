@@ -6,7 +6,8 @@ composites, their masses, occupancy and interfaces. Their decays are in
 instructions are in [`README.md`](README.md).
 
 Downstream code (`PMHadronsDecay`, `PMAtoms`, `e8p`) imports `PMHadrons.Values`: nucleon and
-meson masses, the proton radius and the Toll/Governor emission names.
+meson masses, the proton radius, the Toll/Governor emission names, and the Λ template and core
+moments `lambdaCore`, `omegaCore`.
 
 ## Three ways to read a hadron (start here)
 

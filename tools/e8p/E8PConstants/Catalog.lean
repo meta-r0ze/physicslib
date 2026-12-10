@@ -18,6 +18,7 @@ inductive Key where
   | tauBeUndressed | tauBeDressed | rTauUndressed | rTauDressed
   | tauLifetimeUndressed | tauLifetimeDressed
   | pionPlusMeV | fPiMeV | fKMeV | wRatio
+  | lambda0MeV | gANucleon | lambdaMomentCore | omegaMomentCore
   | gaugeHyper | gaugeColour | zEq | darkRaw
   | cLight | vonKlitzing | planckChargeAtt | planckChargeRatio | planckMass | ckmS13 | ckmS23 | ckmVcb
   | wMassUnc | zMassUnc | gWeak | gPrime | electronClosure
@@ -45,7 +46,7 @@ def keys : List Key := [.inverseAlpha, .alpha, .overhead, .footprint, .weakFract
   .tauRatio, .topRatio, .bOverS, .cOverS, .bOverC, .tauMuOverE, .tauUniversality, .protonRadius, .pion0MeV, .kaon0MeV, .kaonPlusMeV, .baryonPmJ, .baryonPm3J,
   .tauBeUndressed, .tauBeDressed, .rTauUndressed, .rTauDressed,
   .tauLifetimeUndressed, .tauLifetimeDressed,
-  .pionPlusMeV, .fPiMeV, .fKMeV, .wRatio,
+  .pionPlusMeV, .lambda0MeV, .gANucleon, .lambdaMomentCore, .omegaMomentCore, .fPiMeV, .fKMeV, .wRatio,
   .gaugeHyper, .gaugeColour, .zEq, .darkRaw,
   .cLight, .vonKlitzing, .planckChargeAtt, .planckChargeRatio, .planckMass, .ckmS13, .ckmS23, .ckmVcb,
   .wMassUnc, .zMassUnc, .gWeak, .gPrime, .electronClosure,
@@ -109,6 +110,10 @@ def Key.id : Key → String
   | .baryonPmJ => "baryon_pmJ"
   | .baryonPm3J => "baryon_pm3J"
   | .pionPlusMeV => "pion_plus_mev"
+  | .lambda0MeV => "lambda0_mev"
+  | .gANucleon => "g_a_nucleon"
+  | .lambdaMomentCore => "mu_lambda_core"
+  | .omegaMomentCore => "mu_omega_core"
   | .fPiMeV => "f_pi_mev"
   | .fKMeV => "f_k_mev"
   | .wRatio => "w_ratio"
@@ -231,6 +236,10 @@ def bounds : Key → Rat × Rat
   | .baryonPmJ => (5.94e-10, 5.97e-10)
   | .baryonPm3J => (6.07e-10, 6.08e-10)
   | .pionPlusMeV => (139.570411, 139.570412)
+  | .lambda0MeV => (1113.47878, 1113.47879)
+  | .gANucleon => (1.2856, 1.2858)
+  | .lambdaMomentCore => (-0.64085, -0.64084)
+  | .omegaMomentCore => (-1.92255, -1.92252)
   | .fPiMeV => (130.27, 130.28)
   | .fKMeV => (154.56, 154.57)
   | .wRatio => (0.8815297, 0.8815298)
@@ -276,7 +285,7 @@ def bounds : Key → Rat × Rat
 
 def Key.unit : Key → String
   | .electronMassInput | .vev | .higgsMass => "GeV"
-  | .pion0MeV | .kaon0MeV | .kaonPlusMeV | .pionPlusMeV | .fPiMeV | .fKMeV => "MeV"
+  | .pion0MeV | .kaon0MeV | .kaonPlusMeV | .pionPlusMeV | .fPiMeV | .fKMeV | .lambda0MeV => "MeV"
   | .protonRadius => "fm"
   | .cLight => "10^7 m/s" | .vonKlitzing => "Ω" | .planckMass => "GeV"
   | .wMassUnc | .zMassUnc => "GeV"
@@ -292,6 +301,7 @@ def Key.unit : Key → String
   | .rydbergEV => "eV" | .bohrRadius => "Å" | .shell4 => "states"
   | .generations => "generations"
   | .fermi => "GeV^-2"
+  | .lambdaMomentCore | .omegaMomentCore => "μ_N"
   | _ => "dimensionless"
 
 def Key.inputs : Key → List String
@@ -299,7 +309,7 @@ def Key.inputs : Key → List String
   | .planckMass => ["electron_mass_input"]
   | .wMassUnc | .zMassUnc => ["electron_mass_input"]
   | .rydbergEV | .bohrRadius => ["electron_mass_input"]
-  | .pion0MeV | .kaon0MeV | .kaonPlusMeV | .pionPlusMeV | .fPiMeV | .fKMeV => ["electron_mass_input"]
+  | .pion0MeV | .kaon0MeV | .kaonPlusMeV | .pionPlusMeV | .fPiMeV | .fKMeV | .lambda0MeV => ["electron_mass_input"]
   | .protonRadius => ["electron_mass_input"]
   | .kaonMuLifetimeSeconds => ["electron_mass_input", "delta_K"]
   | .vonKlitzing => ["c_light"]
@@ -380,6 +390,10 @@ def Key.theoremName : Key → String
   | .baryonPmJ => "PMCosmology.Primordial.baryon_windows"
   | .baryonPm3J => "PMCosmology.Primordial.baryon_windows"
   | .pionPlusMeV => "PMHadrons.CompositeMasses.pionPlus_mev_value"
+  | .lambda0MeV => "PMHadrons.HadronForm.lambda0_template_mev"
+  | .gANucleon => "PMHadronsDecay.PionCloud.gA_bounds"
+  | .lambdaMomentCore => "PMHadrons.MagneticShare.lambdaCore_bounds"
+  | .omegaMomentCore => "PMHadrons.MagneticShare.omegaCore_bounds"
   | .fPiMeV => "PMHadronsDecay.PionWidth.pionDecayConstantMeV_bounds"
   | .fKMeV => "PMHadronsDecay.KaonWidth.kaonDecayConstantMeV_bounds"
   | .wRatio => "PMConstants.WMassTest.ratio_bounds"
@@ -510,6 +524,10 @@ def Key.formula : Key → String
   | .baryonPmJ => "B(\\mathrm{pm}J)"
   | .baryonPm3J => "B(\\mathrm{pm3}J)"
   | .pionPlusMeV => "2\\alpha^{-1}-\\sigma\\chi+1/(\\nu-\\chi)+\\sigma+D-\\alpha(\\sigma-\\chi)/\\chi"
+  | .lambda0MeV => "\\Delta^2+(\\sigma/2)\\alpha^{-1}-\\pi D"
+  | .gANucleon => "\\tfrac{5}{3}\\langle\\Sigma_z\\rangle\\ \\text{with the carrier's pion cloud}"
+  | .lambdaMomentCore => "-\\tfrac13\\,m_p/\\big((m_p+m_n)/6+(\\sigma/2)\\alpha^{-1}\\big)"
+  | .omegaMomentCore => "3\\mu_\\Lambda"
   | .fPiMeV => "f_\\pi=v/(\\Delta^2+\\Delta-\\chi)"
   | .fKMeV => "f_K=v/(\\Delta^2-\\nu^2)"
   | .wRatio => "\\sqrt{1-\\Delta/N_{sys}}"
@@ -643,6 +661,9 @@ def Key.caveat : Key → String
       "gamma-gamma partial channel, not total pi0 lifetime; no Dalitz width; reference is the total-lifetime average divided by BR(gamma gamma)"
   | .rydbergEV | .bohrRadius => "atoms comparison; unit-sensitive"
   | .generations => "nonzero glue cosets of the aligned D4+D4 placement (exact count, no input); the total singlet is invisible (ProgramClasses.invisible_iff); N_nu counts light neutrinos (m < m_Z/2) only"
+  | .lambda0MeV => "template only (hold plus covering), no rest term"
+  | .gANucleon => "pion-cloud integrals supplied from tools/carrier_pion_cloud.py; the Δ 293 MeV above N in the intermediate states is a measured input (PionCloud)"
+  | .lambdaMomentCore | .omegaMomentCore => "core only: each part read at the whole's share (MagneticShare); no kaon cloud"
   | _ => ""
 
 
@@ -731,6 +752,10 @@ def Key.leanFormula : Key → String
   | .baryonPmJ => "PMFlavor.Values.jarlskog / ↑PMSubstrate.baseline.sectorChannels / (Real.pi * ↑PMSubstrate.baseline.period * (↑PMSubstrate.baseline.intrinsicLoad + ↑PMSubstrate.baseline.eulerCharacteristic / ↑PMSubstrate.baseline.dimension))"
   | .baryonPm3J => "PMFlavor.Values.jarlskogGeo / ↑PMSubstrate.baseline.sectorChannels / (Real.pi * ↑PMSubstrate.baseline.period * (↑PMSubstrate.baseline.intrinsicLoad + ↑PMSubstrate.baseline.eulerCharacteristic / ↑PMSubstrate.baseline.dimension))"
   | .pionPlusMeV => "PMHadrons.CompositeMasses.pionPlus * PMElementaryParticles.SharedUnits.me"
+  | .lambda0MeV => "PMHadrons.HadronForm.template PMHadrons.Composite.lambda0 * PMElementaryParticles.SharedUnits.me"
+  | .gANucleon => "PMHadronsDecay.PionCloud.gA"
+  | .lambdaMomentCore => "PMHadrons.MagneticShare.lambdaCore"
+  | .omegaMomentCore => "PMHadrons.MagneticShare.omegaCore"
   | .fPiMeV => "PMHadronsDecay.PionWidth.pionDecayConstantE8 * PMElementaryParticles.SharedUnits.me"
   | .fKMeV => "PMHadronsDecay.KaonWidth.kaonDecayConstantE8 * PMElementaryParticles.SharedUnits.me"
   | .wRatio => "√(1 - clockRatio)"

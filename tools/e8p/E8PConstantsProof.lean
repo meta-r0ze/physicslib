@@ -128,6 +128,10 @@ def value : Key → ℝ
   | .baryonPmJ => PMCosmology.Primordial.baryonRatio PMFlavor.Values.jarlskog
   | .baryonPm3J => PMCosmology.Primordial.baryonRatio PMFlavor.Values.jarlskogGeo
   | .pionPlusMeV => PMHadrons.Values.pionPlus * PMHadrons.CompositeMasses.me
+  | .lambda0MeV => PMHadrons.HadronForm.template PMHadrons.Composite.lambda0 * PMHadrons.CompositeMasses.me
+  | .gANucleon => PMHadronsDecay.Values.gA
+  | .lambdaMomentCore => PMHadrons.Values.lambdaCore
+  | .omegaMomentCore => PMHadrons.Values.omegaCore
   | .fPiMeV => PMHadronsDecay.Values.pionDecayConstantE8 * PMHadrons.CompositeMasses.me
   | .fKMeV => PMHadronsDecay.Values.kaonDecayConstantE8 * PMHadrons.CompositeMasses.me
   | .wRatio => Real.sqrt (1 - PMConstants.clockRatio)
@@ -564,6 +568,22 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     constructor <;> linarith [h.1, h.2]
   | pion0MeV =>
     have h := PMHadrons.Values.pion0_mev_value
+    norm_num [bounds, value] at h ⊢
+    constructor <;> linarith [h.1, h.2]
+  | lambda0MeV =>
+    have h := PMHadrons.Values.lambda0_template_mev
+    norm_num [bounds, value] at h ⊢
+    constructor <;> linarith [h.1, h.2]
+  | gANucleon =>
+    have h := PMHadronsDecay.Values.gA_bounds
+    norm_num [bounds, value] at h ⊢
+    constructor <;> linarith [h.1, h.2]
+  | lambdaMomentCore =>
+    have h := PMHadrons.Values.lambdaCore_bounds
+    norm_num [bounds, value] at h ⊢
+    constructor <;> linarith [h.1, h.2]
+  | omegaMomentCore =>
+    have h := PMHadrons.Values.omegaCore_bounds
     norm_num [bounds, value] at h ⊢
     constructor <;> linarith [h.1, h.2]
   | kaon0MeV =>
