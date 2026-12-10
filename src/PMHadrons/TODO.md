@@ -36,6 +36,21 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
   magnetic, same carrier and inertia `M/3`): EM n − p = `−0.41` MeV, `δ = 1.70` MeV from n − p, and
   then Σ⁻ − Σ⁺ = `4.0` (data `8.08`), Ξ⁻ − Ξ⁰ = `2.7` (data `6.85`). The data need `α⟨1/r⟩ = 5.5`
   MeV; the independent carriers give `1.36`.
+  **Lead: the boundary row is electromagnetism plus content (2026-12-10).** Read each isospin step
+  as lattice QCD+QED splits it:
+  * π⁺ − π⁰ is almost all electromagnetic (lattice `4.60(20)` MeV). The ledger's charged-pion terms
+    `σ + D = 9 mₑ = 4.599` MeV are that self-energy; `−α(σ−χ)/χ` is a small correction.
+  * n − p = (one more d) − (proton self-energy). With content `D mₑ = 2.044` MeV and self-energy
+    `(σ−χ)/χ − α(D + 1/D) = 1.469 mₑ = 0.750` MeV, n − p is `D − (σ−χ)/χ + α(D+1/D) = σ/2 +
+    α(D+1/D)` (since `D − (σ−χ)/χ = σ/2` at the E8 values), the ledger exactly. Comparison: content
+    `2.05(30)` MeV and self-energy `0.76(30)` MeV from the measured difference with the Cottingham
+    estimate; BMW's lattice gives `2.52(29)` and `1.00(16)`.
+  * So `σ/2` is not one term: it is the d content less the proton's self-energy, and the meson's
+    `(σ−χ)/χ` reappears as the proton's leading self-energy count. Open: why `D` per d and
+    `(σ−χ)/χ` for the proton (a derivation, not a match), and the kaons (their content step is not
+    the nucleon's: lattice puts K⁺ − K⁰ at about `−6` MeV of content and `+2` of EM). The content per
+    d is not universal across baryons (Σ⁻ − Σ⁺ is mostly content, about 4 MeV per d), so `D` is the
+    nucleon's value, not a quark mass.
 - **Magnetic inertia (Impedance row for an external probe).** A part's magnetic inertia is its
   share of the whole, `M/3` (Capacity Partitioning of the whole's mass reading, read at the whole's
   interface), not its own mode energy. As a theorem. Test numbers are in the OVERVIEW.
