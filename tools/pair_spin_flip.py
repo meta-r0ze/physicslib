@@ -12,6 +12,10 @@ r_i r_j to the light part (r = m_l/m_s, m_l = (m_p+m_n)/6, m_s = m_l + (sigma/2)
 So one light flip costs 3 lines in a baryon, 9 in a meson. No fitted input.
 Data: PDG 2024 (Breit-Wigner masses; isospin averages where noted).
 
+Spectrum (PMHadrons SpinFlip): signed price per sigma_i.sigma_j unit, 3/4 line (baryon) and 9/4
+line (meson); a hadron is the nucleon (pion) plus (sigma/2) alpha^-1 per strange part plus the change
+in its spin price.
+
 Usage: python3 tools/pair_spin_flip.py
 """
 import math
@@ -43,3 +47,18 @@ print('  lattice bad - good ud diquark %.1f MeV  data 198(4) (%+.1f%%)'%(qq,100*
 for lab,pr,d in (('K* - K',qqbar*r,((891.67-493.677)+(895.55-497.611))/2),
                  ('rho - pi',qqbar,775.26-(2*139.570+134.977)/3)):
   print('  %-15s %7.1f MeV  data %.1f (%+.1f%%)'%(lab,pr,d,100*(pr/d-1)))
+
+print('spectrum (from the nucleon and the pion):')
+ds=(sigma/2)*ainv*me; kb=3*line/4; km=9*line/4
+SB={'N':(-3,0,0,0),'Lambda':(-3,0,0,1),'Sigma':(1,-4,0,1),'Xi':(0,-4,1,2),
+   'Delta':(3,0,0,0),'Sigma*':(1,2,0,1),'Xi*':(0,2,1,2),'Omega':(0,0,3,3)}
+db={'N':938.92,'Lambda':1115.683,'Sigma':1193.15,'Xi':1318.28,'Delta':1232,'Sigma*':1384.58,'Xi*':1533.4,'Omega':1672.45}
+def S(t,k):
+  a,b2,c,ns=t; return k*(a+b2*r+c*r*r)+ns*ds
+for b in SB:
+  pr=db['N']+S(SB[b],kb)-S(SB['N'],kb); print('  %-7s %8.1f  data %8.1f (%+.2f%%)'%(b,pr,db[b],100*(pr/db[b]-1)))
+pi=(2*139.570+134.977)/3
+SM={'pi':(-3,0,0,0),'rho':(1,0,0,0),'K':(0,-3,0,1),'K*':(0,1,0,1),'phi':(0,0,1,2)}
+dm={'rho':775.26,'K':(493.677+497.611)/2,'K*':(891.67+895.55)/2,'phi':1019.461}
+for m in dm:
+  pr=pi+S(SM[m],km)-S(SM['pi'],km); print('  %-7s %8.1f  data %8.1f (%+.2f%%)'%(m,pr,dm[m],100*(pr/dm[m]-1)))

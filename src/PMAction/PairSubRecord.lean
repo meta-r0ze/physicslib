@@ -56,9 +56,20 @@ theorem quarkPairStates_eq : quarkPairStates = 3 := by decide
 theorem quarkAntiquarkPairStates_eq : quarkAntiquarkPairStates = 9 := by decide
 theorem singletPairStates_eq : singletPairStates = 1 := by decide
 
+/-- **The price per spin unit** `σᵢ·σⱼ` with full lines: a quarter of a flip (one flip is `4` units,
+`PairSpin.flip_units`). A spin-0 pair (`−3` units) is credited, an aligned one (`+1`) pays: the
+signed form, as the atomic contact term is signed in `S₁·S₂` (PMAtoms `Hyperfine`). Within one
+flavour content only flips matter; across contents the credit of the spin-0 pairs does
+(PMHadrons `SpinFlip`). -/
+def unitPrice (states : ℕ) (line rᵢ rⱼ : ℝ) : ℝ := (states : ℝ) * line * rᵢ * rⱼ / 4
+
 /-- **The price of one flip** with full lines: one line per held state, scaled by the parts' mass
 ratios `rᵢ = m_l/mᵢ`. -/
 def flipPrice (states : ℕ) (line rᵢ rⱼ : ℝ) : ℝ := (states : ℝ) * line * rᵢ * rⱼ
+
+theorem flipPrice_eq_four_units (states : ℕ) (line rᵢ rⱼ : ℝ) :
+    flipPrice states line rᵢ rⱼ = 4 * unitPrice states line rᵢ rⱼ := by
+  unfold flipPrice unitPrice; ring
 
 theorem baryon_flip (line : ℝ) : flipPrice quarkPairStates line 1 1 = 3 * line := by
   simp [flipPrice, quarkPairStates_eq]
