@@ -9,7 +9,7 @@ need `Delta r ≈ 0.035`, one common factor (`on_shell_relation`, `ratio_kept`; 
 the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data hadronic `Delta alpha`
 (0.0277) these give `mW = 80.03`; the SM remainder (about `+0.009`) brings it to 80.40.
 
-- **Hadronic `Delta alpha`** (about `0.028`): needs the hadron spectral function (Hadrons).
+- **Hadronic `Delta alpha`** (about `0.028`): needs the hadron spectral function (Hadrons TODO §7; the method gives `0.0282` with data pole residues, `tools/hadron_spectral_test.py`; the vector residues are the missing PM input).
 - **The remainder** (about `+0.009`): vertex, box, Higgs and subleading top terms.
 
 ## Premises to name or derive
