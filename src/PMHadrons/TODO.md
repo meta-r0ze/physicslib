@@ -12,7 +12,7 @@ comparison records, not tests of other results.
 The open items fall into five patterns; work them in this order, N–Δ last, with what they give.
 1. **State identity of a composite** (§2 line-part rule, §1 closed hold). One bridge serves both: a
    composite's configuration space, its orientation reversal, and a reading invariant under it.
-2. **One unit shared over rows.** `−1/D` is derived this way (`SingletReference`); the same shape is
+2. **One unit shared over rows.** Apply `PersistenceMechanics.CapacityPartitioning.symmetric_share_unit`. `−1/D` uses this sharing rule (`SingletReference`); the same shape is
    in the pion's `1/(ν−χ)`, K⁰'s `χπ/(ν−χ)` and the `1/D` inside the proton's `D + 1/D`. Find each
    one's unit and rows, or rule it out.
 3. **Two currencies are two systems.** The substrate's per-cell Toll and Margin are inside each

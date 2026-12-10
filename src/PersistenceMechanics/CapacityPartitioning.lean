@@ -15,13 +15,38 @@ task (`∑ j, s i j = w i`) and fits every subsystem (`∑ i, s i j + h j ≤ C 
   boundary backlog stays bounded has zero net drift, so cycle-total service equals
   `ρ ·` cycle-total demand.
 
-These are necessary conditions. They do not construct a schedule or select a unique split.
+One unit shared by N rows that no reading distinguishes gives each row 1/N.
+Instances: a colour singlet's reference cell over its D colour rows (PMHadrons
+`SingletReference`); a whole's mass reading over its parts (PMHadrons `MagneticShare`).
+
+These are necessary conditions. They do not construct a schedule or select a unique split
+without further conditions such as permutation symmetry.
 No substrate is assumed here.
 -/
 
 namespace PersistenceMechanics.CapacityPartitioning
 
 open Finset
+
+/-- **Symmetric share.** If no permutation of the `N` rows changes an allocation, and the
+allocation sums to `v`, each row gets `v / N`. -/
+theorem symmetric_share {N : ℕ} (hN : 0 < N) (f : Fin N → ℝ) (v : ℝ)
+    (hsym : ∀ σ : Equiv.Perm (Fin N), ∀ i, f (σ i) = f i)
+    (htot : ∑ i, f i = v) (i : Fin N) : f i = v / N := by
+  have hall : ∀ j, f j = f i := fun j => by
+    simpa [Equiv.swap_apply_left] using hsym (Equiv.swap i j) i
+  have hsum : ∑ j, f j = (N : ℝ) * f i := by
+    rw [Finset.sum_congr rfl (fun j _ => hall j)]
+    simp
+  rw [htot] at hsum
+  rw [eq_div_iff (by exact_mod_cast hN.ne')]
+  linear_combination -hsum
+
+/-- One unit shared without a distinguished row gives each row `1/N`. -/
+theorem symmetric_share_unit {N : ℕ} (hN : 0 < N) (f : Fin N → ℝ)
+    (hsym : ∀ σ : Equiv.Perm (Fin N), ∀ i, f (σ i) = f i)
+    (htot : ∑ i, f i = 1) (i : Fin N) : f i = 1 / N :=
+  symmetric_share hN f 1 hsym htot i
 
 variable {I J : Type*} [Fintype I] [Fintype J]
 

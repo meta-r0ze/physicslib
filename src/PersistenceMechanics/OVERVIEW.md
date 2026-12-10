@@ -57,6 +57,7 @@ equal capacity the subsystem count is at least `(∑ w + ∑ h)/C`
 (`count_lower_bound`). Over a repeating cycle, bounded backlog forces zero drift,
 so service balances demand (`bounded_backlog_zero_drift`, `service_balance`). The
 clock-ring instance is `PMElementaryParticles.CapacityLedger`. (Compiled.)
+`symmetric_share` gives each indistinguishable row `v/N`; `symmetric_share_unit` gives `1/N` for one shared unit.
 
 ## Shared nested-rule API
 

@@ -1,5 +1,6 @@
 import PMHadrons.AxialCount
-import PMHadrons.SingletReference
+import PMHadrons.CompositeMasses
+import PersistenceMechanics.CapacityPartitioning
 
 /-!
 # Magnetic moments: each part read at its share of the whole
@@ -8,7 +9,7 @@ An external probe (a magnetic field) reaches a composite through its interface (
 Matching, PMHadrons OVERVIEW "The composite as three nested systems"). The parts have no mass
 reading of their own (colour rows are read only as ratios, FC `ReadoutScale`), so the probe reads
 each part at its share of the whole's mass. Capacity Partitioning with no part distinguished
-gives each of the three parts `M/3` (`part_share`, from `SingletReference.symmetric_share`).
+gives each of the three parts `M/3` (`part_share`, from `PersistenceMechanics.CapacityPartitioning.symmetric_share`).
 
 * `magSigma`: the one-carrier magnetic operator `Q σ_z` (charge `2/3` for `u`, `−1/3` for `d`;
   carrier states as in `AxialCount`: `st = 2·spin + label`).
@@ -42,11 +43,12 @@ theorem magnetic_ratio :
     inner neutron (total magSigma neutron) / inner proton (total magSigma proton) = -2 / 3 := by
   rw [magnetic_counts.1, magnetic_counts.2]; norm_num
 
-/-- **Each part's share of the whole is `M/3`.** -/
+/-- **Each part's share of the whole is `M/3`.** This applies
+`PersistenceMechanics.CapacityPartitioning.symmetric_share`. -/
 theorem part_share (f : Fin 3 → ℝ) (M : ℝ)
     (hsym : ∀ σ : Equiv.Perm (Fin 3), ∀ i, f (σ i) = f i) (htot : ∑ i, f i = M) (i : Fin 3) :
     f i = M / 3 := by
-  have h := SingletReference.symmetric_share (by norm_num) f M hsym htot i
+  have h := PersistenceMechanics.CapacityPartitioning.symmetric_share (by norm_num) f M hsym htot i
   simpa using h
 
 /-- The core moment in nuclear magnetons: spin–flavour count times `m_p/(M/3)`. -/
