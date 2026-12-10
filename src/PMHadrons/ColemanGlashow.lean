@@ -11,6 +11,10 @@ in the order `u, d, s`. Then the relation holds exactly (`coleman_glashow`).
 So the relation cannot select among pairwise rules: content per quark, the pair spin price
 (`SpinFlip`) and the electromagnetic pair energy all pass it (PMHadrons TODO §1, item 7). It tests
 only terms that are not sums over pairs (three-body terms, or a rest that depends on the whole).
+
+The decuplet's isospin steps obey one relation for the same rules (`decuplet_third_difference`):
+`Δ⁻ − 3Δ⁰ + 3Δ⁺ − Δ⁺⁺ = 0`. So of the three steps a pairwise rule fixes two; the third difference
+tests non-pairwise terms, and the two steps test the pair rule itself (PMHadrons TODO §0, item 7).
 -/
 
 namespace PMHadrons.ColemanGlashow
@@ -24,6 +28,13 @@ def pairMass {F : Type*} (a : F → ℝ) (b : F → F → ℝ) (x y z : F) : ℝ
 theorem coleman_glashow {F : Type*} (a : F → ℝ) (b : F → F → ℝ) (u d s : F) :
     pairMass a b d s s - pairMass a b u s s =
       (pairMass a b d d s - pairMass a b u u s) - (pairMass a b u d d - pairMass a b u u d) := by
+  unfold pairMass
+  ring
+
+/-- **Decuplet isospin steps**: for every one-body plus pairwise rule, the third difference of
+`Δ⁺⁺ = uuu`, `Δ⁺ = uud`, `Δ⁰ = udd`, `Δ⁻ = ddd` vanishes. -/
+theorem decuplet_third_difference {F : Type*} (a : F → ℝ) (b : F → F → ℝ) (u d : F) :
+    pairMass a b d d d - 3 * pairMass a b u d d + 3 * pairMass a b u u d - pairMass a b u u u = 0 := by
   unfold pairMass
   ring
 

@@ -54,7 +54,9 @@ Open, in order:
    σᵢ·σⱼ rᵢrⱼ)` with content `δ` per d. The octet steps fit any `M` (Coleman–Glashow holds for every
    pairwise rule): `C ≈ 5.5` MeV `≈ 11 α` lines when the spin price ignores `m_d − m_u`, `≈ 2.9` when
    it scales with it. Both give Δ⁰ − Δ⁺⁺ negative (data `+2.7(3)`): the decuplet isospin steps are the
-   test, and the Coulomb term must be smaller in the Δ than in the nucleon.
+   test, and the Coulomb term must be smaller in the Δ than in the nucleon. A pairwise rule fixes two
+   of the three decuplet steps (`ColemanGlashow.decuplet_third_difference`: `Δ⁻ − 3Δ⁰ + 3Δ⁺ − Δ⁺⁺ =
+   0`); the octet's Coleman–Glashow relation holds for any pairwise rule (`coleman_glashow`).
 8. **Mesons from scratch.**
 9. **Flavour-neutral mesons.** Vector `q q̄` pairs cannot annihilate into one colour field quantum
    (colour), so ω ≈ ρ and φ is pure `s s̄`, as data show; pseudoscalars mix (η, η′). One annihilation
