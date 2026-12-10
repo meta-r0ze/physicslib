@@ -91,10 +91,11 @@ coherent in one of two ways, each priced as events saved per refresh: (1) a clos
 share an owned boundary whose orientation streams are coupled, and the binding saves the covering
 phase once per cover (FC `RowRecord.muon_stream_binding_holds`: the muon's `−πχ`; the nucleon's
 `−πD = −2πχ` is two such covers); (2) no closing branch: the parts' returns are coordinated on the
-refresh (`ReturnCoordination.ReturnBinding`, `saves_all`: the tau's `−D`). Neither constrains where
-the parts sit relative to each other: a coherent binding fixes when the parts return, not their
-pair density. A spatial correlation of the parts would be a new rule (PMAction TODO, "Binding and
-the parts' pair density").
+refresh (`ReturnCoordination.ReturnBinding`, `saves_all`: the tau's `−D`). Neither says where the
+parts sit relative to each other, and nothing here should: as `CompositeExecution` states, each
+application owes its binding and overhead from its own update. Hydrogen is the worked case: its
+binding overhead is the Rydberg phase of its two-body Coulomb dynamics (PMAtoms
+`HydrogenInterface`). The parts' pair density is the substrate's dynamics, not a rule here.
 
 ## Substrate-free accounting and nesting
 

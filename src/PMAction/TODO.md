@@ -11,15 +11,15 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   binding Protocol and capacity value are Hadrons items. For colour, the overhead's bound is
   `AreaLawInput`.
 
-- **Binding and the parts' pair density.** The tree's binding readings (PersistenceMechanics
-  OVERVIEW, "The binding Protocol") are event savings: they fix when parts return, not how close they
-  sit. On the confined carrier, three independent carriers give the hadron's single-part quantities
-  (`g_A`, radius, μ with inertia `M/3`) but pair quantities about 4× too small (`⟨δ⟩` for N–Δ,
-  `⟨1/r⟩` for the isospin splittings; Hadrons TODO §3). Needed: whether a coherent binding constrains
-  the parts' joint state in the cube (a correlated three-carrier ground state), derived from the
-  binding's update rather than chosen. Rough check against one reading: if the parts met at the
-  reference cell once per refresh, the effect would be small, since a refresh is hundreds of carrier
-  hops.
+- **The carriers' interaction inside the cube (pair density).** The confined-carrier tools take the
+  three carriers as independent in a free cube with a hard wall (the bag reading: the colour field
+  is the wall). That gives the hadron's one-carrier quantities (`g_A`, radius, μ with inertia `M/3`)
+  but pair quantities about 4× too small (`⟨δ⟩` for N–Δ, `⟨1/r⟩` for the isospin splittings;
+  Hadrons TODO §3). PersistenceMechanics needs nothing new: the binding's content is owed by the
+  substrate's update, as hydrogen's is by its Coulomb dynamics. Needed: the three-carrier state with
+  the colour field between the carriers (the singlet's pairs attract, and one flux link costs
+  `2.67 ħc/a`), not only at the wall. One-carrier densities can stay as they are while pairs sit
+  closer, so `g_A`, the radius and μ need not move.
 
 ## Open in the continuum, finite on the substrate
 

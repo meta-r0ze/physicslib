@@ -86,9 +86,10 @@ quantities are not extra lines. What the tools lack is the binding's coherence: 
 taken independent, while a coherent binding Protocol coordinates them (`ReturnCoordination`:
 returns of all parts on one refresh). Explored (2026-12-10): the tree's binding readings are event
 savings (the covering `−πD` is the nucleon's binding Protocol, two covers; the tau's is return
-coordination, `−D`); they fix when the parts return, not where they sit, so no existing rule gives
-the pair density. Moved to PMAction TODO ("Binding and the parts' pair density"), where the rule
-belongs; this item waits on it.
+coordination, `−D`); they fix when the parts return, not where they sit. The pair density is the
+substrate's dynamics (as hydrogen's binding is its Coulomb dynamics): the colour field between the
+carriers, which the bag reading leaves out. Moved to PMAction TODO ("The carriers' interaction
+inside the cube"); this item waits on it.
 
 ## 4. Spin–spin and N–Δ
 
