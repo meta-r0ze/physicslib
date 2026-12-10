@@ -187,11 +187,11 @@ overhead).
 | | — | electric: proton charge load `−α(D + 1/D)` | placed, coefficient open |
 | | — | neutron `+σ/2` | probably the neutral case of the same row (open) |
 | | — | external probe (magnetic moment): read at the whole's interface, each part's inertia `M/3` | core in Lean (`MagneticShare`, one named reading); cloud in the tool |
-| The whole's record (`whole`) | all six | no mass term: persistence (the proton's `HandoffUpdate.closed`); Margin fails for every unstable composite (below); Governor per slot `χ/Δ` (`TollGovernor`) | — |
+| The whole's record (`whole`) | all six | no mass term: persistence (the proton's `HandoffUpdate.closed`); Margin fails for every unstable composite (below); Governor per slot `χ/Δ` (`TollGovernor`), with no mass term because the nucleon's branches close (FC's template prices Governor only for a carried row) | — |
 
 **Mesons** (open composites): Capacity is the hold, `χ + σℓ` whole cells (`HadronForm.open_hold_eq`);
 Map is the pair's own singlet (inside the `χ` cells); Protocol is `σ` cells per line part
-(`StrangeCarrier`); the electric Impedance row is `−α(σ − χ)/χ`. The rest terms (`−χσ`, `1/(ν−χ)`,
+(`StrangeCarrier`); the electric Impedance row is the charged pion's self-energy `σ + D = 9 mₑ = 4.599` MeV (lattice `4.60(20)`) with `−α(σ − χ)/χ`. The rest terms (`−χσ`, `1/(ν−χ)`,
 `σ`, `D`, `Dσ`, `Dπ`, `−1/√2`, `−2π/(ν−χ)`) are not placed yet (TODO §1).
 
 **Colour at the hadron level.** There is no separate colour system with its own ledger. Colour lives

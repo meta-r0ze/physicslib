@@ -63,10 +63,18 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
 - **Two currencies for Toll and Margin.** The nucleon rests use the substrate cell terms
   (`tollTerm` per leg, `marginTerm`); FC's rows use the per-leg reflection series `a/(1−a)` and
   `margin P`. Find the conversion or the reason they differ.
-- **Governor.** The whole's Governor (`TollGovernor.governorPerSlot = χ/Δ`) is in no ledger.
-- **Mesons.** Their rests (`−χσ`, `1/(ν−χ)`, `σ`, `D`, `Dσ`, `Dπ`, `−1/√2`, `−2π/(ν−χ)`) have no
-  subsystem yet. Place them the same way after the nucleon, one meson at a time. K⁺'s `+Dπ` is the
-  one left over by the covering rule; decide it with the derived kaon residuals.
+- **Governor (resolved as no term, 2026-12-10).** FC's row template has a Governor term only for a
+  carried row (`−χσΔ`, carried suppression); a row whose branches close has none (the muon). The
+  nucleon's branches close (its covering is a holonomy saving), so it has no Governor mass term,
+  as the muon has none. Its Governor is the whole's persistence (`TollGovernor.governorPerSlot`).
+- **Mesons.** Placed: π⁺ − π⁰ is the charged pion's electromagnetic self-energy, `σ + D = 9 mₑ =
+  4.599` MeV (lattice `4.60(20)`), the boundary row. The other rest terms (`−χσ`, `1/(ν−χ)`, `−σ`,
+  `Dσ`, `Dπ`, `−1/√2`, `−2π/(ν−χ)`) are the paper's fitted forms: splitting their integers into
+  system terms is not evidence (`−χσ = −10` splits many ways). Derive the meson rows from scratch
+  instead, one meson at a time from π⁰: hold `χ` cells, the pair's own singlet reference
+  (Encoding), the binding (an open composite: holonomy or return coordination?), the boundary
+  (electromagnetism, content). π⁰'s remainder after the hold is `−9.929 mₑ` (data `±0.001`).
+  K⁺'s `+Dπ` is the one left over by the covering rule.
 
 ## 2. The template's switches
 
