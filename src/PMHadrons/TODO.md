@@ -127,6 +127,25 @@ small rest terms.
   exchange. The `α_s ≈ 4.5` of `tools/carrier_contact_strength.py` is a perturbative stand-in. Test 2:
   the N–Δ step of three carriers in the `3³` cube with the colour field at `β = 1/2`
   (strong-coupling expansion), no new input.
+- **Two pictures, one cube (resolved as the bag reading).** At `g² = 4` one flux link costs
+  `2.67 ħc/a ≈ 760` MeV, far above the carrier's hop (`~140` MeV); a colour field filling the cube
+  would pull the three carriers onto one site. The free spread carrier (which gives `g_A` and the
+  radius) and the strong field fit together only if the field is the wall: free inside, confining
+  outside (PMAction `ConfinedCarrier`: colour is internal routing, no admissible state outside).
+  Hamiltonian check of the wall: `σ = (g²/2)(4/3)/a²` gives `√σ = 466` MeV, the Euclidean triangle
+  value `472`.
+- **The wall puts nothing in the rests.** A singlet sends no flux through the wall, so the area law
+  costs nothing; the wall's pillars do not fill the empty slots.
+- **`μ*` is not where the running coupling meets the lattice one.** The E8 `α_s` reaches `1/π`
+  (`g² = 4`) at `1.76` GeV, not at `μ* ≈ 2.4–2.6` GeV (where it is `0.27`).
+- **N–Δ is the composite's Protocol price (the hard open item).** Inside the wall the colour
+  coupling is perturbative (`α = 1/π` gives about `20` MeV of contact); the pion cloud gives `0–90`
+  MeV. The rest, about `270` MeV, is what the OVERVIEW pillar table calls "N–Δ is a Protocol value":
+  three carriers exchanging while they keep a symmetric spin–flavour state. `⟨Σσ_i·σ_j⟩` is `−3` on N
+  and `+3` on Δ, so about `45–49` MeV per unit, about `0.16–0.17 ħc/a`. Needed: a PM rule that prices
+  one carrier-pair exchange by its spin alignment inside a closed composite. Neither FC's Protocol
+  (structural saving, return coordination) nor the substrate's `−1/(R_M − σ)` is it as written. Once
+  derived, the same price fixes Σ, Ξ, Ω (the constituent-form check) and the Λ–Σ split.
 - **Mesons are near failure.** Short-lived composites may have all six pillars with one close to
   failing (the open decay channel, PMHadronsDecay "the missing pillar"). Test: does a meson's
   missing or small slot track its width (π⁰ `8.5e-17` s, π⁺ `2.6e-8` s, K `1.2e-8` s)?
