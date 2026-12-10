@@ -60,6 +60,18 @@ Most of what is hard here is KA's open work (the second section). Do those in KA
 
 Each item names the KA work it waits on (KA TODO, "What Flavor needs").
 
+- **The phase as a moduli constraint (tested 2026-12-10, negative).** The PMNS phase is fixed by a
+  balance on moduli plus unitarity (`ReferenceFlavour`), not by transport; test whether the CKM phase
+  is fixed the same way by event counting. Results: (1) forward composition (`counted_event_corner`,
+  from `RouteCount`) fixes the order inside the event (`w = 0`) but not `Φ`: the phase enters the
+  moduli only at third order, and second-order unitarity leaves it free. (2) "Distinct counted events
+  add in probability" applied to the `0 ← 2` entry (`V_td = κ₀κ₂ − κ̄₁ e^{−iΦ}`: the event's two-step
+  plus the conjugate event's reverse jump) gives `Φ = 90°`, the right angle at γ: excluded (γ =
+  `65.9(3.4)°`). (3) The data's right angle is at α (`|V_us V_cb|² = |V_ub|² + |V_td|²`, δ `67.10°`):
+  the two-step's probability shared by `V_ub` and `V_td`. But under forward composition the two-step
+  does not reach `V_ub`'s entry (`forward_corner`), so that sharing is not a counting statement. The
+  right triangle stays a numerical reading; the phase needs a fourth modulus from a path (`|V_td|`,
+  the t row, `n = 2` via B mixing) or KA's transport.
 - **The phase** (KA item 1, the joint reference-sector execution). `fc_corner` reads the cycle
   holonomy as `Φ = δ` at leading order; CKM's supplied phase remains a candidate. The carrier audit
   (`tools/cycle_carrier_phase.py`) finds translations, not an assigned rotation path or phase.
