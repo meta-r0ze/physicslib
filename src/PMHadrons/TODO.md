@@ -89,7 +89,8 @@ savings (the covering `−πD` is the nucleon's binding Protocol, two covers; th
 coordination, `−D`); they fix when the parts return, not where they sit. The pair density is the
 substrate's dynamics (as hydrogen's binding is its Coulomb dynamics): the colour field between the
 carriers, which the bag reading leaves out. Moved to PMAction TODO ("The carriers' interaction
-inside the cube"); this item waits on it.
+inside the cube"); this item waits on it. First scalar test there: the string between the carriers raises
+`⟨δ⟩` 2.5× at fixed size (N–Δ to about 175 MeV before the cloud), `⟨1/r⟩` only 1.3×.
 
 ## 4. Spin–spin and N–Δ
 

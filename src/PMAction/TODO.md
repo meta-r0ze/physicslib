@@ -20,6 +20,12 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   the colour field between the carriers (the singlet's pairs attract, and one flux link costs
   `2.67 ħc/a`), not only at the wall. One-carrier densities can stay as they are while pairs sit
   closer, so `g_A`, the radius and μ need not move.
+  First test (`tools/three_carrier_string.py`, scalar model): three walkers in the cube with the
+  singlet's flux lines between them at the derived `2.67/a` per link (Y junction, least lattice
+  length), hop matched to `E₀`. At fixed one-body size, `⟨δ⟩` rises 2.5× and `⟨1/r⟩` 1.3×. That
+  takes the colour-magnetic N–Δ from about 70 to about 175 MeV (with the pion cloud, 0–90 MeV, into
+  the 270–293 range); the Coulomb `⟨1/r⟩` stays about 3× short of the isospin fit. Next: the same
+  with the Dirac carriers (spin, `Σ_z`), so `g_A`, μ and N–Δ come from one state.
 
 ## Open in the continuum, finite on the substrate
 
