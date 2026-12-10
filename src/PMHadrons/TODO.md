@@ -19,8 +19,18 @@ Open, in order:
    exchange allows": derive from `StateIdentity` and `ColourMap`. (c) Heavy parts: read `m_c`, `m_b` as
    parts and test D* − D, B* − B, Σ_c* − Σ_c (heavy–light, `9 r_Q` and `(9/2) r_Q` lines) and
    J/ψ − η_c (heavy–heavy: are its lines full, or is it in the contact regime, PMAtoms
-   `Hyperfine`?). (d) The strange rows split ±4–7% (Σ* − Σ high, Ξ* − Ξ low): the per-part ratio
-   `r` is a reading; test it against the moments (`MagneticShare`), which use the same parts.
+   `Hyperfine`?). (d) The mass scaling `rᵢ rⱼ` is the weakest reading. Data: D_s* − D_s `143.8` ≈
+   D* − D `142.0` and B_s* − B_s `48.5` ≈ B* − B `45.4`, where `rᵢ rⱼ` predicts the strange rows
+   `0.64×`; and Ξ* − Ξ `215` > Σ* − Σ `191`, where it predicts them equal (`199`). A pair with a
+   strange part pays more than `1/m_s` gives when its partner is heavy or strange. K* − K (`+0.1%`)
+   and Σ − Λ fit, so the light–strange meson case is right; find the rule that also gives these.
+6. **Meson hold and spin.** HadronForm's open composite pays the line part `σℓ` cells (orbit 1):
+   K − π hold step `σα⁻¹ = 350.1` MeV. `SpinFlip` gives K − π as `(σ/2)α⁻¹ + (27/4)(1 − r)` lines
+   `= 175.1 + 167.1`. Test whether the open composite's second `σ/2` is the spin credit, one
+   template for both kinds.
+7. **The nucleon's own spin credit.** In `SpinFlip` the nucleon carries `−3` units, `−9/4` lines
+   (`−155` MeV), and the Δ `+9/4`. Place them in `NucleonLedger` (which row holds the spin price?)
+   and write the Δ's ledger.
 2. **Δ⁺⁺ closure.** `Closes` assigns covers by flavour (u one orientation, d both). Evaluate
    `decide (Closes [u 0, u 1, u 2])`: if u's closing orientation does not depend on its colour,
    Δ⁺⁺ (uuu) gets net cover `(3, 0)` and is booked open, as a meson. The covers are spin-half covers
