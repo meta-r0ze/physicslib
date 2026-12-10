@@ -109,6 +109,28 @@ switches read from the composite. Under that template the nucleon is
 remainder near `2.7 mₑ`. The empty slots (Governor everywhere, Margin and Toll for mesons) are where
 a missing colour-read system would show.
 
+## The colour system (tests, 2026-12-10)
+
+Hypothesis: a hadron holds a third system besides its parts and its whole, the colour field that
+reads the singlet. Its pillars would fill the empty slots above (Map and Governor of the nucleons,
+most of the mesons' slots) and set three floating numbers: the cube-scale coupling, `μ*`, and the
+small rest terms.
+
+- **Test 1, string tension (no free parameter).** PMAction's colour field sits at the derived
+  `β = 1/2` (`GaugePriceScale`); its leading strong-coupling string tension is `σ a² = −ln u = 2.37`
+  per plaquette (`u = 0.093`). If the colour field lives on the carrier's cells, `a = 0.692` fm (from
+  `r_p`) gives `√σ = 439` MeV (square plaquette `a²`), `472` MeV (D4 triangle, edge `√2 a`) or `668`
+  MeV (triangle, edge `a`). The QCD string tension is about `440` MeV. Open: which plaquette area the
+  carrier's spacing measures (the carrier hops along aligned roots; the cube is cubic).
+- **The contact coupling is not a perturbative `α_s`.** At `β = 1/2` the lattice coupling is
+  `g² = 4` (`α = 1/π`), deep in strong coupling, where the colour-magnetic term is not one-gluon
+  exchange. The `α_s ≈ 4.5` of `tools/carrier_contact_strength.py` is a perturbative stand-in. Test 2:
+  the N–Δ step of three carriers in the `3³` cube with the colour field at `β = 1/2`
+  (strong-coupling expansion), no new input.
+- **Mesons are near failure.** Short-lived composites may have all six pillars with one close to
+  failing (the open decay channel, PMHadronsDecay "the missing pillar"). Test: does a meson's
+  missing or small slot track its width (π⁰ `8.5e-17` s, π⁺ `2.6e-8` s, K `1.2e-8` s)?
+
 ## Common colour read scale μ*
 
 `ReadoutScale` reads the colour rows as MS-bar masses `m_q(μ*)` at one common scale. With the E8
