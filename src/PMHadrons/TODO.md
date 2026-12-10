@@ -27,7 +27,13 @@ Open, in order:
 2. **Meson hold and spin.** HadronForm's open composite pays the line part `σℓ` cells (orbit 1):
    K − π hold step `σα⁻¹ = 350.1` MeV. `SpinFlip` gives K − π as `(σ/2)α⁻¹ + (27/4)(1 − r)` lines
    `= 175.1 + 167.1`. Test whether the open composite's second `σ/2` is the spin credit, one
-   template for both kinds.
+   template for both kinds. First test (2026-12-10): from ρ instead of π, K `+0.11%`, K* `+0.11%`,
+   φ `+1.4%`; the pion sits `16` MeV below `ρ − 9` lines (`154.0` against `138.0`). So the spin
+   price holds across the vector and pseudoscalar strange mesons, and the pion alone is off. Its
+   lines are the only ones not full (`MesonLines.pion0_binding_holds`): place the `16` MeV there.
+   The second `σ/2` (`175.1`) and the spin credit step (`167.1`) differ by 4.5%, so they are not
+   yet one term; if they are, the orbit-1 line cost of an open composite (`HadronForm.lineCost`)
+   double counts the spin.
 3. **The nucleon's own spin credit.** In `SpinFlip` the nucleon carries `−3` units, `−9/4` lines
    (`−155` MeV), and the Δ `+9/4`. Place them in `NucleonLedger` (which row holds the spin price?)
    and write the Δ's ledger.
