@@ -1,47 +1,75 @@
-The modules are setup to be a one way dependency
+AI-assisted source and derivation review
 
-src/PersistenceMechanics/
-src/PMSubstrate/
-src/PMAction/
-src/PMConstants/
-src/PMKAutomaton/
-src/PMElementaryParticles/
-src/PMFermionConstants/
-src/PMFlavor/
-src/PMHadrons/
-src/PMAtoms/
-src/PMCosmology/
+This file is a review prompt, not an executable linter. ./build.sh audit does
+not run an AI or enforce this checklist. The Lean audits check allowed proof
+axioms and import boundaries; this review checks meaning and provenance.
 
-Exception: PMKAutomaton.Machine and Machine.* share the PMAction build layer and are built only in that library.
+Read AGENTS.md, src/AuditDependencies.lean, SCOPE.md, and the reviewed libraries'
+README.md, OVERVIEW.md and TODO.md first. Lean statements are the ground truth.
+Use AuditDependencies for the current import rules:
 
-For example: PMConstants can and should refer to PMSubstrate lean and it shouldn't rederive anything.
+- Foundation: PersistenceMechanics -> PMSubstrate -> PMAction (including
+  PMKAutomaton.Machine and Machine.*) -> PMConstants.
+- Particles, in default order: PMKAutomaton transport, PMElementaryParticles,
+  PMFermionConstants, PMElementaryParticlesDecay, PMFlavor. Back-edges require
+  the audit's explicit allowance and a note in the importing OVERVIEW.
+- Composites: PMHadrons -> PMHadronsDecay -> PMAtoms -> PMCosmology.
+- src must not import the tools/e8p comparison modules.
 
-- Check for duplicate derivations
-- Check that PersistenceMechanics should apply to any system and not assume or be limited to e8 etc
-- Check if proofs are in the right place, if they belong in a different folder or if potentially a folder should be split
-- Check that the Lean proof names are clear to help future readers
-- Check that when referencing the substrate or constants values the main api lean files is imported rather than importing the proofs or rederiving values
-- Check that any lean code that pulls in experimental values simply for use in e8p lives in tools/e8p, the src directory should be pure e8 substrate stuff
+Scope and method
 
-Lean, the lean for physics work should be finding the values of the E8 substrate and *then* comparing it to
-SM values. The tools/e8p contains experimental values.
-- Check for random numerology type stuff or random choices that need to be fixed
-- Check for inputing SM when it should pull from E8/constraints/persistence
-- Proofs should either prove out something on top of existing proofs or show that something persists.  See the PersistenceMechanics.lean as an example
-- There are some comparison Lean that for example pull in m_e which is okay, either they belong with the tools/e8p or in its own lean file
-- Check for any duplicate effort proofs that could/should be replaced with general forms (see decay general forms as an example)
+- State the source revision and files reviewed. For a README status claim,
+  include the named libraries and their transitive project dependencies.
+- Check which reviewed source files are reachable from the audited library roots;
+  report files outside that import closure as a coverage gap.
+- Trace each claimed result to its definitions, theorem hypotheses and physical
+  identifications. Distinguish a conditional theorem from a derived hypothesis.
+- Check registry entries and citations against actual Lean statements. A string
+  classified as upstream or definition is not itself a proof of that status.
+- Do not edit files, fit values or run full builds as part of a review unless
+  asked. Report checks actually run separately from suggested checks.
 
+Canonical values and definitions
 
-Text Housekeeping: Modules should have 
-- README.md
-- OVERVIEW.md
-- TODO.md
+- Follow each library's exported API and the ownership table in AGENTS.md.
+  Read shared physical parameters from their canonical owner (for example,
+  PMSubstrate.E8Values.Delta), rather than inserting the evaluated numeral
+  downstream. Values facades export results; underlying canonical theorems may
+  be cited directly when a proof needs them.
+- Flag downstream numerals used as physical parameters when an upstream name
+  exists. Inspect the surrounding definition before calling one an error.
+  Matrix entries, finite indices, generic mathematics, proved exact values and
+  certified bound endpoints can legitimately contain numerals.
+- Trace the upstream definition too: replacing a literal by a named constant
+  does not establish where that constant came from.
+- Check for duplicated formulas and derivations. Keep one canonical definition;
+  move misplaced results to their owner rather than copying them or adding
+  compatibility aliases.
 
-- Review for out of date text
-- Review for major duplication
-- Review for WIP md files that are old and maybe should be merged in and cleaned up
-- Review for anything that was research, marked and done and can be removed
-- Review that the TODO to see if its suggestions are the right order and review if tasks are already solved in another module or can be easily solved by using something in another module
+Physical provenance and scope
 
+- PersistenceMechanics must apply to systems generally; it must not assume E8
+  or physical constants. Keep substrate-specific instances in later libraries.
+- Check that physics is derived from the stated PM/geometric objects. A local
+  Standard Model formula, fitted coefficient or choice of weights is still an
+  input even if no Standard Model package is imported. Flag unexplained choices
+  and searches for numerical matches; do not infer fitting merely from agreement.
+- Keep experimental comparisons in tools/e8p or a clearly scoped comparison
+  tool. Identify physical unit calibrations and external inputs explicitly.
+- For each supplied formula or physical identification, check that its status
+  is stated honestly in Lean, the premise registry where applicable, and docs.
+  Do not turn an unproved identification into derived physics by renaming it.
+- Check that each proof establishes its advertised result or persistence claim,
+  rather than only an equality obtained by unfolding a supplied definition.
 
-Do not edit `src/classification/` except for its license/provenance files; it is vendored Apache-2.0 code with its own `Audit.lean`.
+Documentation and report
+
+- Each library keeps README.md, OVERVIEW.md and TODO.md. TODO lists open items;
+  working notes belong in Lean docstrings. Check stale names, retired modules
+  and duplicate prose. Do not edit src/classification/ except its license and
+  provenance files; it is a vendored mathematical proof with its own audit.
+- Report findings with file/declaration, evidence, severity and the smallest
+  correction. Separate proved results, named assumptions, definitions and open
+  mechanisms. State unresolved provenance rather than giving a blanket pass.
+- Report coverage limits. An AI review is not a kernel certificate that a
+  derivation is physically complete or independent of Standard Model inputs.

@@ -5,6 +5,7 @@ import PMConstants
 import PMKAutomaton
 import PMElementaryParticles
 import PMFermionConstants
+import PMElementaryParticlesDecay
 import PMFlavor
 import PMHadrons
 import PMHadronsDecay
@@ -14,7 +15,13 @@ import Classification
 import Lean
 
 /-! Top-level strict axiom audit: every project declaration may depend only on
-`propext`, `Classical.choice` and `Quot.sound`. -/
+`propext`, `Classical.choice` and `Quot.sound`.
+
+The scope is the declarations loaded by these library roots and their imports,
+not every file on disk. A theorem's explicit hypotheses and a model's definitions
+are not extra axioms. This audit does not classify physical premises or numeral
+provenance; that review is described in `tools/ai_lint.txt`. Dependencies must be
+built from the source revision being audited. -/
 
 open Lean Elab Command in
 run_cmd do
