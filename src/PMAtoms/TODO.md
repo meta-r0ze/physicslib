@@ -59,7 +59,12 @@ transfer within reserve), or a transition (`PersistenceMechanics.Execution.Trans
 found no complete instance in the modules below. These are missing mechanisms to derive, not
 additional premises or changes to numerical values.
 
-Layers: `DecayInstantiation` is transitions (`TransitionExecution`; Decay `MuonTransition` is the first instance); `ShellSystem`, `System` and `SystemTower` are composites (interface: the nucleus–electron binding's overhead, encoding and transfer). First composite case: hydrogen (`HydrogenInterface`: labels, neutral boundary, one-line binding). Next cases one at a time: a nucleus of `Z > 1` as the reference part (its charge `Z`), then helium's two electrons (the shared shell), then the general `ShellSystem`.
+Layers: `DecayInstantiation` is transitions (`TransitionExecution`; Decay `MuonTransition` is the first instance); `ShellSystem`, `System` and `SystemTower` are composites (interface: the nucleus–electron binding's overhead, encoding and transfer). The composites are in place (2026-12-10): `NucleusInterface.nucleus` (A nucleon records) and `AtomInterface.atom` (the nucleus record and Z electrons; hydrogen is Z = 1). OVERVIEW, "The nucleus and the atom as three nested systems", names their subsystems (N1–N3, A1–A3) and places the existing terms. Open, one at a time:
+
+- **Nucleus overhead and capacity (N1).** Read the binding's phase per tick as `B/Δ` (B in electron masses), as for the nucleon (`NucleonInterface.nucleon_phase`). Test (2026-12-10, data binding energies): He-4 `1.29` rad (inside one line), C-12 `1.34` lines, Fe-56 `7.1`, Sn-120 `14.8`, Pb-208 `23.7`, U-238 `26.1`: about `8–10` nucleons per line from C-12 up. The nucleon needs `11` binding lines; a nucleus needs about `A/9`. Derive the per-line nucleon count before reading it as saturation; do not fit it.
+- **Nucleus boundary (N3).** Derive the charge coefficient as the field's cost through a matched boundary (`matched_admissible`, `FluxShells.persisting_source_no_floor`); see the charge-coefficient item above.
+- **Helium's two electrons (A1, A3).** The shared shell: the second electron's binding with the first electron's screening, through `atom` at `Z = 2`.
+- **The general `ShellSystem`** as `atom` with the shell subsystem (A1) instantiated.
 
 | System | Existing object | Open mechanism |
 | --- | --- | --- |

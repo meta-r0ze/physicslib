@@ -23,6 +23,41 @@ elementary protocols (PMElementaryParticles)
      Rates.meanLife     (τ = 1/λ for positive λ)
 ```
 
+## The nucleus and the atom as three nested systems
+
+Each level of the tower is a `PersistenceMechanics.Execution.CompositeExecution`: parts, a
+binding, an interface and the record of the whole. The interface obeys Paper III's three nested
+rules (`CapacityPartitioning`, `ReversibleEncoding`, `ImpedanceMatching`). Each rule is one
+subsystem. PMHadrons reads the nucleon this way (`NucleonInterface`); FC reads the fermion rows
+this way (A, B, C). This library reads the nucleus and the atom the same way.
+
+| Level | Parts | Composite | Labels | Boundary |
+| --- | --- | --- | --- | --- |
+| Nucleon (PMHadrons) | 3 quark records | `NucleonInterface.nucleon` | colour, up to shift | no colour flux |
+| Nucleus | `A = Z + N` nucleon records | `NucleusInterface.nucleus` | charge, absolute; total `Z` (`nuclide_charge`) | flux on every shell if `Z ≠ 0` (`charged_nucleus_shells_carry`); matched (`matched_admissible`) |
+| Atom | the nucleus record and `Z` electrons | `AtomInterface.atom` (hydrogen is `Z = 1`) | charge, absolute (`atom_labels`) | neutral, no flux (`atom_neutral`, `atom_admissible`) |
+
+**Nucleus subsystems.**
+
+| Subsystem | Rule | Terms already in the library | Status |
+| --- | --- | --- | --- |
+| N1 Link packing | 1 Capacity Partitioning | link counts and coordination (`NuclearCoordination`, `NuclearPacking3D`, degree cap 4); alpha closures `Δ/D` (`TwoLedger`, `alphaCount_eq_budget`); shell closures (`NuclearShells`, `ShellSystem`) | weights are model identifications (below) |
+| N2 Isospin record | 2 Reversible Encoding | `pp/pn/nn` link weights `πD ± σ/2` (`LinkWeights`; `σ/2` is the neutron's boundary term); pairing (odd-A `3/4`) | the `πD` label is open (PMHadrons TODO §1, "One label") |
+| N3 Charge boundary | 3 Impedance Matching | the charge term (`TwoLedger.chargeTerm`, `NuclearFolding.e8ChargeCoupling = πD/(2σ)`) | coefficient open (TODO) |
+| The whole | six pillars | decays and exits (`NuclearDecay`, `PersistenceSelection`) | rates open |
+
+**Atom subsystems.**
+
+| Subsystem | Rule | Terms already in the library | Status |
+| --- | --- | --- | --- |
+| A1 Shell capacity | 1 Capacity Partitioning | `2n²`, `2(2l+1)` (`Shells`); the Pauli cloud (`ElectronCloud`); the fill (`Aufbau`) | the fill order is open (TODO) |
+| A2 Configuration record | 2 Reversible Encoding | labels relative to the nucleus (`atom_labels`); the spin record (`HundRule`, `PairStates`) | derived for Z = 1–54 except four Aufbau exceptions |
+| A3 Neutral boundary | 3 Impedance Matching | no flux out (`atom_neutral`); the binding ladder `−R/n²` (`Hydrogen`); the contact share of a spin flip (`Hyperfine`) | screening is open (TODO) |
+| The whole | six pillars | `AtomSystem`, `PeriodicTable` | |
+
+The binding's overhead, capacity, Protocol and whole are inputs at every level; the interface
+modules fix the structure, not the values.
+
 ## Modules
 
 | Module | Checked result | Retained inputs |
@@ -100,7 +135,9 @@ elementary protocols (PMElementaryParticles)
 | `NuclearShells` | `e8ShellLadder`, `e8ShellOccupations` aliases; `nuclearMagic = [2,8,20,28,50,82,96,126,152,184]`, each closure proved as an E8 expression; `nuclearShellSizes = [2,6,12,8,22,32,14,30,26,32]` |
 | `Shells` | `orbitalCapacity l = 2(2l+1)`, `shellCapacity n = 2n²`, `shell_capacities : 2,8,18,32` | spin-1/2, angular-momentum degeneracy |
 | `Hydrogen` | `rydbergEV_bounds : 13.6056930–13.6056931 eV`; `bohrRadius_bounds : 0.5291772–0.5291773 Å`; `hydrogenLevel_ratio`; `ground_is_lowest` | electron rest energy and `ħc` as unit inputs; certified `α` |
-| `HydrogenInterface` | hydrogen as a `PersistenceMechanics.Execution.CompositeExecution` (electron record + proton record): charges `-1`, `+1`, total `0` (`hydrogen_neutral`), fixed by the proton reference (`hydrogen_labels`, `reads_absolute`); neutral, so Gauss forces no flux out (`neutral_shells_free`; a lone part forces flux in every shell, `lone_part_shells_carry`), transfer admissible (`hydrogen_admissible`); the binding fits in one line (`binding_in_one_line`; the nucleon's needs more than ten); `hydrogen_persists` | reading: overhead = the ground binding's phase; binding Protocol and whole are inputs |
+| `NucleusInterface` | the nucleus as a `CompositeExecution` of `A` nucleon records: catalogue charge labels (`nucleon_charges`, `nucleonLabel`), total `Z` (`nuclide_charge`), read exactly (`nucleus_reads_charge`); a charged nucleus carries flux on every shell (`charged_nucleus_shells_carry`); a matched boundary admits any flux (`matched_admissible`); `nucleus_persists` | overhead, capacity, binding and whole are inputs |
+| `AtomInterface` | the atom as a `CompositeExecution` of the nucleus record and `Z` electron records: labels relative to the nucleus (`atomLabel`, `atom_labels`), neutral (`atom_neutral`), no flux out (`atom_admissible`); `atom_persists` | overhead, capacity, binding and whole are inputs |
+| `HydrogenInterface` | hydrogen as `AtomInterface.atom` at `Z = 1` (proton record + electron record): charges `-1`, `+1`, total `0` (`hydrogen_neutral`), fixed by the proton reference (`hydrogen_labels`, `reads_absolute`); neutral, so Gauss forces no flux out (`neutral_shells_free`; a lone part forces flux in every shell, `lone_part_shells_carry`), transfer admissible (`hydrogen_admissible`); the binding fits in one line (`binding_in_one_line`; the nucleon's needs more than ten); `hydrogen_persists` | reading: overhead = the ground binding's phase; binding Protocol and whole are inputs |
 | `Hyperfine` | the spin-spin contact flip `(8π/3) α (g₁/2m₁)(g₂/2m₂) |ψ(0)|²` with the Bohr density (`contactFlip`, `bohrDensity`): `positronium_magnetic` `α⁴m/3`, `positronium_flip` `7α⁴m/12` (with the triplet's annihilation), `hydrogen_flip` `(8/3)α⁴μ(m₁/m₂)m₁(m_red/m₁)³`; leading order against data: positronium `+0.49%`, hydrogen `−0.11%` (measured `μ_p`), muonium `−0.21%` (`tools/hyperfine_contact.py`); an atom's binding fits in one line, so a flip is a contact share of a line, not whole lines (PMAction `PairSubRecord`) | the continuum magnetic-dipole contact and the annihilation term are readings, as `Hydrogen`'s Bohr levels are |
 | `ProtocolCandidates` | finite set cohorts (`candidateCohorts`), weak-partner filter (`candidateCohortsWeak`), least-cost selection | set version (multiplicity lost) |
 | `ListCohorts` | multiplicity-preserving list cohorts; `charge3`/`listCharge3`, odd fermion parity, weak partner; `muon_list_mem`, `electron_list_not`, `electron_neutrino_list_not` | nuclear candidate set and E8 rates |

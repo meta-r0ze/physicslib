@@ -16,6 +16,8 @@ import PMAtoms.Aufbau
 import PMAtoms.PeriodicTable
 import PMAtoms.Hydrogen
 import PMAtoms.Hyperfine
+import PMAtoms.NucleusInterface
+import PMAtoms.AtomInterface
 import PMAtoms.HydrogenInterface
 import PMAtoms.Nucleus
 import PMAtoms.TransitionSelection
