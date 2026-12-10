@@ -24,9 +24,9 @@ The canonical placement is KA `TypedModes`: spacetime spin and walls are separat
 | Reflected-load budget | `PersistenceMechanics.ImpedanceMatching` | `SurfaceBudget` and `PersistentGain` use its reflection, transmission and admissibility. Values are unchanged. |
 | Finite reference frame | `General.ReferenceCapacity` | Static payload bounds, equivariant periods, rotating words and the E8 grid. These are distinct specializations, not duplicate generic rules. |
 
-Structure/conjunction feasibility, the two fibre cardinal presentations, and the
-relative charts were checked equivalent before removing the copies. Unique decoder,
-relabeling, idle-capacity and interface consequences now live with their upstream rule.
+Structure/conjunction feasibility, the two fibre cardinal presentations and the
+relative charts have one copy each. Unique decoder, relabeling, idle-capacity and
+interface consequences live with their upstream rule.
 The generic rules constrain feasibility; applications still supply work, periods,
 reference alphabets and reserve allocation. They do not infer higher-level work.
 
@@ -94,8 +94,8 @@ the flavour current and full vacuum update on that representation.
 ## New shared route from Paper II
 
 The generic coherent encoding proof, the unique-control maintenance theorem and
-the two-frequency ray theorem now live canonically in Paper II. Their old Paper
-III names remain available. Paper III retains all packet/reference choices and
+the two-frequency ray theorem live in Paper II (PMAction). This library cites
+them by their PMAction names. Paper III keeps all packet/reference choices and
 constant-specific arithmetic.
 
 `CarrierPhaseComparison` now has an exact comparison construction for the
@@ -401,15 +401,14 @@ The node handoff uses these constants in
 The [transport overview](../PMKAutomaton/OVERVIEW.md#node-registration-records-and-decay)
 gives the reversible receiver model and the relation to conductance.
 
-The generation-sector modules moved to [PMAction](../PMAction/OVERVIEW.md)
-(`GenerationEncoding`, `GenerationHistory`, `GenerationWalls`); `GenerationVacuumChoice` stays
-here. The constants reporter is `tools/e8p`, which reads this library through
+The generation-sector modules `GenerationEncoding`, `GenerationHistory` and `GenerationWalls`
+are in [PMAction](../PMAction/OVERVIEW.md); `GenerationVacuumChoice` is here. The constants reporter is `tools/e8p`, which reads this library through
 [`Values`](Values.lean) alone.
 
 ## Internal carrier-axis counts
 
 `ExchangeAxis` is the canonical home of the six/two vector-axis counts and the
-all-touch spinor counts, moved from PMFlavor. These are internal displacement
+all-touch spinor counts. These are internal displacement
 counts, not a placement of Dirac components or a physical carrier-amplitude law.
 The reference-wall class routing is separately owned by PMAction `ReferenceRouting`.
 
@@ -431,8 +430,8 @@ for the mechanism missing in each system. No numerical definition changes.
 
 ## Carrier direction register
 
-`CarrierDirectionRegister` is the canonical finite geometry moved from
-PMHadrons `StrangeCarrier`: directions=sigma, a point singleton and a whole
+`CarrierDirectionRegister` is the canonical finite geometry that PMHadrons
+`StrangeCarrier` uses: directions=sigma, a point singleton and a whole
 line register, with `directionRegister_card` and `line_register_card`.
 Cardinality is derived from these definitions. Occupied independent lines,
 a particle's tier and its per-refresh phase execution are not selected.

@@ -163,11 +163,10 @@ per-tick principal rest radians. `massEvents_eq`, `zero_phase_not_unit` and
 and its correction. Resource cost equals mode mass only with the explicit
 `ledger_mass_iff` identification. Hadron and atom ledger values are unchanged.
 
-Generic pillar failure modes now live canonically in `PersistenceMechanics.Pillars`;
-the old source is deleted. `PillarNecessity.six_necessary` combines them under
-one explicit robust discrete model. Generic `MinimumMargin` has also moved to
-PersistenceMechanics; the old substrate source is deleted. The substrate root
-imports the canonical upstream theorem. No substrate postulate is a premise
+Generic pillar failure modes are in `PersistenceMechanics.Pillars`.
+`PillarNecessity.six_necessary` combines them under one explicit robust discrete
+model. Generic `MinimumMargin` is also in PersistenceMechanics. The substrate root
+imports the canonical upstream theorems. No substrate postulate is a premise
 of the generic necessity result.
 
 ## Six-pillar presence audit

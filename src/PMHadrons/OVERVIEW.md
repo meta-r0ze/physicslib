@@ -254,7 +254,6 @@ rate factors and routing constraints do not establish the six lifetime
 mechanisms. See [TODO](TODO.md#8-composite-executions)
 for the mechanism missing in each system. No numerical definition changes.
 
-The finite register formerly declared inside `StrangeCarrier` now has one
-canonical copy in PMConstants `CarrierDirectionRegister`. `StrangeCarrier`
-imports and uses it; no forwarding definitions remain. Whole-register
+The finite register used by `StrangeCarrier` is PMConstants
+`CarrierDirectionRegister` (one canonical copy). Whole-register
 occupation is still a line-carrier admission, not a derived phase budget.

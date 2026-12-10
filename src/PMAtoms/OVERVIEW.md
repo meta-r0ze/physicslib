@@ -76,7 +76,6 @@ modules fix the structure, not the values.
 | `LatticeCharge3Energy` | single-charge energy, `greenCube3_nonneg`, `latticeChargeEnergy3_nonneg`, total response `743/51`, uniform-charge law `q²·743/51` |
 | `LatticeCharge3` | `3×3×3` charge energies on `PMAction.CubeGreen3`'s exact Green function (moved there, Nov 2026); nearest `2591/5712`, face `46/119`, body `19/51`; calibrated nearest equals sphere; face and body are below sphere; `cube3Lap_green` certifies the 27-site Laplacian identity |
 | `LatticeCharge` | `twoProtonEnergy` on the `2×2×2` cube; nearest pair `46/105`; `twoProtonEnergy_le_nearest`; `latticeChargeEnergy`, `latticeChargeEnergy_single`, `latticeChargeEnergy_zero`; `latticeChargeDifference_neg`; `latticeNormalization`/`normalizedTwoProtonEnergy`; `normalized_nearest_eq_sphere`; `latticeChargeDifferential` (zero at nearest, negative at body diagonal) |
-| `LatticeGreen3D` | moved to `PMAction.LatticeGreen3D` (Nov 2026; namespace `PMAction.LatticeGreen`) | |
 | `LatticeGreen` | `pathGreen N i j = min(i,j)(N+1−max)/(N+1)`; `pathGreen_diag` self-energy; `pathGreen_symm`; exact agreement with `green3`/`green4` | 3D folded lattice |
 | `NuclearPacking3D` | `cubeEdges n = 3n²(n−1)` via `cubeEdges_eq_card`; `cubeEdges_per_vertex` (`E/A=3−3/n`), monotonicity and `3/2 ≤ E/A ≤ 3`; typed partition `cubeEdges_channel_partition`, cardinality `cubeEdges_channel_card_sum`; `mixedPP/PN/NN`, `mixedChannelCounts_sum`; `packingClosureRank`, `packingClosureRank_cube`; the smallest volume-persistent cube `3×3×3` (`PMHadrons.MinimalCube.cube_interior_iff`) | 3D cubic packing + channel + closure counts |
 | `NuclearTopology` | `closed_min_edges` (handshake: min degree 2 ⇒ `A ≤ edges`), `triangle_degree`, `triangle_edges`, `triangle_is_minimal_closed`; `tree_edges`; `cycleRank`, `triangle_cycleRank = 1`, `tetrahedron_cycleRank = 3`, `tree_cycleRank = 0` |
@@ -186,7 +185,7 @@ These modules are exploratory. They are not part of `certifiedMass`. Each module
 
 ## Mass-formula pillar audit
 
-Moved to [`PMHadrons/OVERVIEW.md`](../PMHadrons/OVERVIEW.md): the proton and neutron are the only
+See [`PMHadrons/OVERVIEW.md`](../PMHadrons/OVERVIEW.md). The proton and neutron are the only
 masses that use the full six-pillar ledger, and they are the template the nucleus ledger reuses
 (`LinkWeights`).
 

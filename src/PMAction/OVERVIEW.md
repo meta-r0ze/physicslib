@@ -412,7 +412,7 @@ shows closed injective updates cannot finitely prepare a stationary state.
 - `WallDispersion`, `DiracEnergy`, `WallSeesaw`, `WallExchange`:
   exact nonzero-link masses `m₊²+m₋²=y²+2δ²`, `m₊²m₋²=δ⁴`, positive eigenstates,
   multi-flavour seesaw. `WallRanks`: eigenspace ranks from the trace
-  certificates. Candidate wall-mass models (moved from PMFlavor): `WallEnergy` (the energy
+  certificates. Candidate wall-mass models: `WallEnergy` (the energy
   `√(p² + m²)` of a wall branch), `WallImpedanceModel` (the branch-energy impedance at momentum `p`),
   `WallImpedanceChoice` (zero-momentum mass ratio versus energy ratio). `Y` is the chirality-flipping (mass) term;
   whether it also carries generation mixing is open (`WallSeesaw` docstring).
@@ -601,7 +601,7 @@ quantum-Yang–Mills problem, not PM-specific consequences, and are out of scope
 here. The remaining PM-specific inputs are the two `NativePacketUpdate`
 controls/admission premises and the selection of group, representation and β.
 
-## Established results formerly tracked in TODO (moved Nov 2026)
+## Established results
 
 - **States and observation:** native representation, dependent-sector observation
 TypedModes separates spacetime spin from internal carrier coordinates. Physical observation and admission remain inputs.
@@ -671,8 +671,8 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
   continuum integrand minus its `q`-independent part integrates over the window `2|q| ≤ μ` to that
   orbital term up to `500|q|³/μ · 2π² ln(M/μ)` (`polarization_window`; pointwise
   `scalar_remainder`).
-- **Event pricing and admission:** `EventCoupling` (event price to stiffness and coupling,
-  moved from PMConstants), `ClockLedger` (a factor costs its flags; the clock `2·toll·m` per tick),
+- **Event pricing and admission:** `EventCoupling` (event price to stiffness and coupling;
+  PMConstants cites it directly), `ClockLedger` (a factor costs its flags; the clock `2·toll·m` per tick),
   `Admission` (the admission rule: unitary, local and priced).
 - **Lattice kernels:** `CoulombKernel`, `LatticeGreen3D`, `CubeGreen3` (exact `3×3×3` Green
   function).
@@ -820,10 +820,9 @@ clock map. (The Koide premise module was retired; git history.)
 
 ## Shared node lemmas
 
-`NodeElimination` and `ReferenceRouting` now live in PMAction, with their
-canonical namespaces, so downstream KA can use them without importing PMFlavor.
-The former proves the scalar Schur and leg identities; the latter proves
-reference-class incidence. The sources at the former PMFlavor paths are deleted.
+`NodeElimination` and `ReferenceRouting` are in PMAction, so downstream KA can
+use them without importing PMFlavor. `NodeElimination` proves the scalar Schur and
+leg identities; `ReferenceRouting` proves reference-class incidence.
 `NodeAmplitude` and `KronReduction` already own the generic equal-leg/Kron
 identities; the flavour-specific `KronSeries` remains downstream.
 These lemmas select no Hamiltonian carrier rate or wall-restoring execution.
@@ -864,7 +863,7 @@ Generic wall, Schur and response algebra stays here.
 | --- | --- | --- | --- |
 | Key-parametric identity/encoding and generic wall, Schur, response and spectrum algebra | PMSubstrate.GenerationKeys; Channels | KA and PMConstants for algebra; FC for mass readings; PMFlavor for currents | Check the generic input hypotheses. Do not add a clock/key/family premise here. |
 
-Generic `LightSpectrum` and `CarrierRatio` now live here. They take symbolic
+Generic `LightSpectrum` and `CarrierRatio` are here. They take symbolic
 coefficients, not clock keys or family names. FC supplies generation mass
 readings; KA and EP consume the generic bounds without an upward import.
 Modules that stay here because KA, PMConstants or EP import them: Generations,
