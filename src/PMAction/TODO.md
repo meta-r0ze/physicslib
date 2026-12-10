@@ -15,7 +15,7 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   per colour state it holds its orientation on (3 for two quarks, 9 for a quark and an antiquark),
   with no fitted input; the hadron rows are within 0.1–7% (PMHadrons `SpinFlip`). Two readings to
   derive: (a) a hadron's binding lines are full, so each held state needs a line of its own (from
-  `ModeRecord.single_line_iff` and PMHadrons `MesonLines`); (b) the pair holds its orientation on
+  `ModeRecord.single_line_iff` and PMHadrons `MesonLines`); (b) (tracked with FC's stream map in KA TODO, "Stream binding") the pair holds its orientation on
   every colour state exchange allows, because it holds no colour reading (`StateIdentity`, KA
   `ColourMap`). Where the lines are not full (atoms, nuclear links) the flip is the contact share of
   a line (PMAtoms `Hyperfine`); state the switch between the two regimes as one rule.

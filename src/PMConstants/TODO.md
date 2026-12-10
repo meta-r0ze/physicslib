@@ -38,5 +38,4 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
   (`General.ReferenceCapacity.Encodable`, `period_reflection`).
 - **Scalar interface.** Reserve allocation and reflected-load service rates
   (`SurfaceBudget.admissible_if_margin_available`, `PersistentGain.Persistent`).
-- **Carrier register.** Physical full direction-register occupation and its independent-line/clock
-  realization, before the canonical `CarrierDirectionRegister` count is used as a phase budget.
+- **Carrier register.** Tracked in KA TODO, "Stream binding: what a part holds".

@@ -62,6 +62,20 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 | Admission and completion | Receiver contract, Register ownership | Completion is unitary; forward composition is one |
 | Transfer workload | Workload and width | Balance alone fixes no amount |
 
+## Stream binding: what a part holds (one item for three libraries, 2026-12-10)
+
+- **Which orientation a part runs as a stream, and what holding it costs.** One object, named three
+  ways: FC's closing time orientation that runs a boundary stream (`LightPair.runStreams`, a
+  definition over any bijection; `BoundaryHolonomyOwnsPath`, a cited reading), PMAction's pair that
+  holds its spin orientation on the colour states exchange allows (`PairSubRecord`, reading (b)),
+  and PMConstants' direction-register occupation used as a phase budget. Here it is
+  `WallRestPhase.StreamBinding`: a coherent binding reverses every port each refresh (the
+  orientation is not held; PMHadrons `HadronForm.closed_cover_returns`), no marker returns every port
+  (it can be held). A spin-half part's cover is its closing time orientation run as one stream.
+  Derive the map from a part to its stream and the cost of holding it; that discharges
+  `BoundaryHolonomyOwnsPath` and `runStreams` (FC), PMAction's readings (a)–(b), and PMConstants'
+  register realization. Not the CKM phase: the covering holonomy is a sign (PMFlavor TODO).
+
 ## Bridge (b): the walk's labels onto a record
 
 - **`SubstrateSchedule` execution map.** The primitive tick/slot and root-factor map (the tick's
