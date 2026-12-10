@@ -147,8 +147,10 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
 
 ## 2. The template's switches
 
-- **Isospin family.** Test any rule for the rests on the Coleman–Glashow relation
-  `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data: `6.85` against `6.79` MeV) before deriving single rests.
+- **Isospin family.** The Coleman–Glashow relation `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data: `6.85`
+  against `6.79` MeV) holds for every one-body plus pairwise rule (`ColemanGlashow.coleman_glashow`),
+  so it tests only terms that are not sums over pairs. Use the decuplet isospin steps (item 7) to
+  test pairwise rules instead.
 
 ## 3. N–Δ
 

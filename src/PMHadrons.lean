@@ -22,6 +22,7 @@ import PMHadrons.Values
 import PMHadrons.AxialCount
 import PMHadrons.SpinFlavour
 import PMHadrons.StrongDressing
+import PMHadrons.ColemanGlashow
 
 /-! # PMHadrons
 
