@@ -18,7 +18,7 @@ back: each tick writes a new slot.
   `b = sqrt(1 - exp(-c))`; `ofWidth`: the cost of a width `Gamma` at the physical tick,
   `c = Gamma / Delta` (`ofWidth_survival`).
 * `closed`: with no open channel (`b = 0`) the whole keeps its weight (`closed_persists`). The
-  proton is this case; the neutron is `ofWidth` with its beta width (Hadrons Decay `NeutronRate`).
+  proton is this case; the neutron is `ofWidth` with its beta width (Hadrons Decay `NeutronContinuum`).
 
 * `open_channel_drains`: with `b ≠ 0` the whole's weight falls every tick with the parts unchanged,
   so an open channel is a coordinate of the whole (Decay `MuonTransition.open_channel_not_persists`

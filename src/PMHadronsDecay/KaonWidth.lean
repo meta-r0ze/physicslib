@@ -1,6 +1,8 @@
 import PMFermionConstants.Values
 import PMHadrons.CompositeMasses
-import PMHadronsDecay.NeutronRate
+import PMHadrons.CompositeMasses
+import PMElementaryParticlesDecay.Widths
+import PMElementaryParticles.SharedUnits
 import PMFlavor.Values
 import PMConstants.Values
 import PMElementaryParticles.SharedUnits
@@ -27,7 +29,6 @@ open PMElementaryParticles
 
 open PMFermionConstants.Values
 open PMHadrons.CompositeMasses
-open PMHadronsDecay.NeutronRate
 
 def kaonWidth (fK : ℝ) : ℝ :=
   (PMConstants.Values.fermi 1) ^ 2 * fK ^ 2 * kaonPlus * muon ^ 2 *

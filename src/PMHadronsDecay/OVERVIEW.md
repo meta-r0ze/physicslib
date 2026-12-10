@@ -12,7 +12,7 @@ The hadron decays here are rate calculations; their transition instances are ope
 ## Modules
 
 Several modules are labelled candidate or comparison in their headers; the neutron has one scored
-route (`NeutronContinuum`); `NeutronRate` holds its formulas and `NeutronPrediction` the finite-cube
+route (`NeutronContinuum`, with `g_A` from `PionCloud`); `NeutronPrediction` holds the finite-cube
 comparison.
 
 ### Emission
@@ -43,7 +43,7 @@ comparison.
 | Module | Checked result | Model inputs (E8 choices not yet derived) |
 | --- | --- | --- |
 | `NeutronContinuum` | the neutron on the continuum route (the emitted electron is not confined, so its modes are the lattice's continuum limit): `phase_integral` (closed-form `f`, proved as the integral), `coulomb_linear_integral`, `neutronContinuum_rate` (`Γ = G_F² q²|V_ud|²(1+Δ_R^V)(1+3g_A²)f/(2π³)`, `neutronNorm_bounds`, `Δ_R^V = 0.02467` supplied), lifetime bounds without and with the Fermi factor's leading term | the E8 neutron lifetime; see `src/PMElementaryParticles/PolarMeasure.lean` |
-| `NeutronRate` | Massive-electron phase space `phaseSpace = ∫ E√(E²−1)(m_n−m_p−E)²`; `g_A = σ/D = 5/4`, `axialFactor = 91/16`; `neutronWidth`, `neutronLifetime`, `beamLifetime`; recoil endpoint `recoilEndpoint`, `phaseSpaceRecoil`, `neutronWidthRecoil`, `neutronLifetimeRecoil` with supplied radiative factor `R` | full Dalitz angular density and derived radiative correction |
+| `PionCloud` | the nucleon's `g_A`: the `3³` carrier's `(5/3)⟨Σ_z⟩ = 1.377` dressed by its pion cloud at first order (static source, coupling through the on-site spin, `f_π = v/1890`, `m_π`); spin–flavour rationals `vNN`, `vND`, `vDD`, `nN`, `nD` (`norm_total = 57/16`, `degenerate_check`); `gA_bounds` `1.2856–1.2858` (measured `1.2754`) | `⟨Σ_z⟩` and the three cloud integrals at `a = 0.692` fm (`tools/carrier_pion_cloud.py`); `a` from the reading "`r_p` is the dressed proton's charge radius about its centre of mass"; first order |
 | `NeutronPrediction` | the finite `3×3×3` neutron channel (comparison; PMAtoms' finite-cube instances use it): `neutronCube = 3`, `neutronCutoff`, `neutronCutoffExact`, `neutron_openModes`, `neutronMarginFactor = E8Margin.phaseMargin = 41/43` (used by PMAtoms); the earlier `41/43` corrected lifetime is removed | numerical fraction is external comparison |
 | `BetaCalibration` | `weakAmplitudeSquared = G_F²`, `weakChannelCost = 1/(σ−χ) = 1/3`, `betaHazardE8 = weakAmplitudeSquared · weakChannelCost`, positivity; the three weak channels behind `/3` (`WeakChannel = Fin (σ−χ)`, `weakTransitionHazard_eq = G²/3`, the equal-weight carrier operator; formerly `WeakTransition`); `betaLifetimeFromFraction`, `betaNeutronLifetimeE8` | independent derivation/validation of the hazard |
 
@@ -77,7 +77,7 @@ Values as e8p reports them (`tools/e8p/e8p_output.txt`); a `σ` is a comparison,
 
 | decay | E8 model | comparison | status |
 |---|---:|---:|---|
-| n → p e ν̄ | 921.95–921.98 s (`NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds`: continuum route, E8 `G_F`, `q²|V_ud|²(1+Δ_R^V)` with `Δ_R^V` supplied, `g_A = 5/4`, `α`, `m_n − m_p`, leading Coulomb) | 878.4 ± 0.5 s (PDG 2024; +5.0%) | the electron's outer radiative correction (numerical, `tools/neutron_rc_certificate.py`, about 1.5%) brings it near 908 s; the remaining 3.4% is the size of `g_A = 5/4` against 1.2754 (PMAction `ConfinedCarrier`) |
+| n → p e ν̄ | 879.82–880.08 s (`NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds`: continuum route, E8 `G_F`, `q²|V_ud|²(1+Δ_R^V)` with `Δ_R^V` supplied, `g_A = 1.2857` from `PionCloud`, `α`, `m_n − m_p`, leading Coulomb) | 878.4 ± 0.5 s (PDG 2024; +0.2%) | the electron's outer radiative correction (`tools/neutron_rc_certificate.py`, about −1.5%) is not in the row; with it about 867 s (−1.3%), within the first-order cloud's accuracy |
 | π⁺ → μ⁺ν | 2.61592–2.61602×10⁻⁸ s (`ChargedCurrentRate.pionMuLifetimeSeconds_bounds`: dressed `|V_ud|`, supplied `δ_π`) | 2.60362×10⁻⁸ s, the inclusive muonic partial (τ/BR); +0.47% | the residual is `f_π`: the measurement implies `130.58(13)` MeV against E8 `v/1890 = 130.275` (−0.24%) |
 | K⁺ → μ⁺ν(γ) | 1.99692–1.99700×10⁻⁸ s (`ChargedCurrentRate.kaonMuLifetimeSeconds_bounds`, e8p `kaon_muonic_partial_lifetime_s`) | 1.9478×10⁻⁸ s from τ/BR (+2.5%) | the residual is `f_K`: implied `156.6` MeV against E8 `v/1593 = 154.56` (−1.3%). e8p shows the lifetime for context alongside the scored K/π ratio, which shares its comparison inputs |
 | `Γ_K/Γ_π` | 1.309978–1.309980 (`kaonPionRatioRadiative_bounds`, with `(1+δ_K)/(1+δ_π)`) | 1.3367 ± 0.0032 (−2.0%) | `fK/fπ = 70/59` against FLAG `1.1934` |

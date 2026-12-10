@@ -6,7 +6,31 @@ composites, their masses, occupancy and interfaces. Their decays are in
 instructions are in [`README.md`](README.md).
 
 Downstream code (`PMHadronsDecay`, `PMAtoms`, `e8p`) imports `PMHadrons.Values`: nucleon and
-meson masses, the proton radius, the cell budget and the Toll/Governor emission names.
+meson masses, the proton radius and the Toll/Governor emission names.
+
+## Three ways to read a hadron (start here)
+
+A hadron is a composite. It has parts that carry colour and a whole that carries none. One
+coloured part alone does not persist (EP `ColourConfinement`); three parts `rgb`, or a part and its
+conjugate, give a whole with zero colour weight, and that whole can persist. Read it three ways.
+Each is correct; each shows different variables.
+
+| Lens | What it says | What it gives | Where |
+| --- | --- | --- | --- |
+| **1. The parts combined** | A composite is a list of catalogue records (quarks). Labels (charge, baryon, lepton) add. Each part covers time orientations: a light quark at rest covers the orientations it closes, a conjugate covers with `−1`, a moving (strange) part covers both along its line. The parts' masses do **not** add: a colour count has no value of its own, only ratios persist (FC `ReadoutScale`). | The switches: `Closes` (baryons yes, mesons no), `Charged`, the line-part count `ℓ` | `Composite`, `HadronForm` |
+| **2. A new system** | The whole has its own record, hold and interface (`CompositeExecution`). A closed composite owns a boundary, so it holds an area: the one-cycle causal cone, `Δ² = 1849` events. An open one holds lines: `χ` cells plus `σ` per line part, each cell a full six-pillar budget `α⁻¹`. A closed composite is the same state under orientation reversal, so a line part inside it costs `σ/2`. The whole pays all six pillars. | The mass template: hold plus covering (nucleon `Δ² − πD`, pion `χα⁻¹`, kaon `(χ+σ)α⁻¹`, Λ `Δ² + (σ/2)α⁻¹ − πD`) | `HadronForm`, `NucleonBase`, `MesonMasses` |
+| **3. The same substrate** | Nothing new is added. The parts are the E8 domain-wall carrier confined to the smallest persisting cube (`3³`, hard wall by persistence). One ground mode sets its energy, size and spin fraction (`⟨Σ_z⟩ = 0.826`). The pion is the same field leaving through the axial current (the on-site spin). | The dynamics: `g_A` (carrier plus pion cloud, `1.2857`), the spin–spin terms, the radius | PMAction `ConfinedCarrier`, `ConfinedAxialCurrent`; `SpinFlavour`; PMHadronsDecay `PionCloud` |
+
+**Mass = parts' share + the whole's six pillars.** The hold is what the parts occupy (for a meson,
+literally `n` cells each paying the six-pillar budget). The rest (`HadronRest`) is the whole's own
+pillar charges. Today the rests are the paper's proposed closed forms (status `M`); deriving them
+means one pillar term per slot for the whole, each switched by a fact about the composite.
+
+**Key variables.** Substrate `D, Δ, σ, χ, ν` and `α⁻¹`, Toll, Margin (derived). Switches `Closes`,
+`Charged`, `ℓ` (read from the parts). Carrier: cube edge `3` (derived), `E₀`, `⟨Σ_z⟩`, rms
+(numerical), spacing `a = 0.692` fm (from `r_p`, a stated reading). Cloud: `f_π = v/1890`, `m_π`.
+Open: the colour coupling at the cube scale (`α_s ≈ 4.5` needed for N–Δ), the common colour read
+scale `μ*` (about `2.5` GeV), and the six rests.
 
 ## Place in the tower
 
@@ -36,8 +60,7 @@ Standard-Model names (proton, neutron, pion, kaon) are **comparison labels** thr
 file; a measured value or a `σ` in a column is a comparison, not an input.
 
 Shared units and couplings (`me`, `ħc`, `α`, `α⁻¹`, their bounds, `G_F` in `m_e⁻²`) live in
-`PMElementaryParticles.SharedUnits` and are re-exported here by `CompositeMasses` and
-`NeutronRate`.
+`PMElementaryParticles.SharedUnits` and are re-exported here by `CompositeMasses`.
 
 ## Mass-formula pillar audit
 

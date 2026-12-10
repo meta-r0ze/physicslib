@@ -1,5 +1,7 @@
 import PMElementaryParticlesDecay.BetaLattice
-import PMHadronsDecay.NeutronRate
+import PMHadrons.CompositeMasses
+import PMElementaryParticlesDecay.Widths
+import PMElementaryParticles.SharedUnits
 import PMElementaryParticles.SharedUnits
 import PMSubstrate.E8Values
 import Mathlib.Tactic
@@ -31,7 +33,6 @@ namespace PMHadronsDecay
 open PMHadrons
 open PMElementaryParticles
 
-open PMHadronsDecay.NeutronRate
 open PMSubstrate
 
 /-- Squared weak contact amplitude, in `m_e⁻⁴`. -/
@@ -39,7 +40,7 @@ def weakAmplitudeSquared : ℝ := (PMConstants.Values.fermi 1) ^ 2
 
 theorem weakAmplitudeSquared_pos : 0 < weakAmplitudeSquared := by
   unfold weakAmplitudeSquared
-  exact sq_pos_of_pos fermiME_pos
+  exact sq_pos_of_pos PMElementaryParticles.SharedUnits.fermiME_pos
 
 /-- One weak transition channel: the interaction remainder `σ−χ = 3`. -/
 def weakChannelCost : ℝ :=

@@ -1,6 +1,8 @@
 import PMFermionConstants.Values
 import PMHadrons.MesonMasses
-import PMHadronsDecay.NeutronRate
+import PMHadrons.CompositeMasses
+import PMElementaryParticlesDecay.Widths
+import PMElementaryParticles.SharedUnits
 import PMConstants.Values
 import PMElementaryParticles.SharedUnits
 import PMSubstrate.E8Values
@@ -29,7 +31,6 @@ open PMElementaryParticles
 
 open PMFermionConstants.Values
 open PMHadrons.CompositeMasses (pionPlus pionPlus_value pionPlus_mev_value)
-open PMHadronsDecay.NeutronRate
 
 def pionWidth (fPi : ℝ) : ℝ :=
   (PMConstants.Values.fermi 1) ^ 2 * fPi ^ 2 * pionPlus * muon ^ 2 *

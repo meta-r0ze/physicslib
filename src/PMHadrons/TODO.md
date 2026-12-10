@@ -61,13 +61,16 @@ tests of other results.
   Measured `1.2754`. **The observable fixes `a`:** `r_p` is the charge radius of the whole dressed
   proton about its centre of mass (core rms about the c.m. plus the charged cloud, total charge
   checked). `r_ch(a) = 0.841` fm gives `a = 0.692` fm, cloud probability `0.21`, **`g_A = 1.285`**
-  (`+0.8%`). So the cloud removes the single carrier's `+8%`. N–Δ is nearly all the contact term
-  (the cloud's own step is `0–20` MeV with the Δ above N), which leaves `g_A` alone. Open, in order:
-  (1) the contact strength on E8 (the `~270` MeV of N–Δ); (2) the reading "r_p is the dressed
-  composite's charge radius about its centre of mass" stated next to `CompositeMasses.protonRadius`;
-  (3) Lean: the algebra is in `SpinFlavour`, the integrals are not; (4) then replace
-  `NeutronRate.gA = 5/4` (the neutron moves to about `867` s after the outer radiative correction;
-  measured `878.4`).
+  (`+0.8%`), now in Lean as `PMHadronsDecay.PionCloud.gA` (integrals supplied from the tool) and used
+  by the neutron (`879.8–880.1` s before the outer radiative correction; about `867` s with it). The
+  radius reading is stated at `CompositeMasses.protonRadius_value`.
+- **Contact strength (open).** The cloud's own N–Δ step is `0–20` MeV, so about `285` MeV is the
+  contact (colour-magnetic) term. On the `3³` carrier at `a = 0.692` fm the current–current
+  interaction with the full lattice Green's function gives `63` MeV per unit `α_s`
+  (`tools/carrier_contact_strength.py`;
+  `37` MeV on-site only): N–Δ needs `α_s ≈ 4.5` at the cube scale (`ħc/a ≈ 285` MeV). E8 has no
+  value there: the running from `M_Z` leaves perturbation theory first. This is the "Governor
+  constraint on the colour coupling at cube scale" item below; it also fixes Σ, Ξ, Ω.
 - **Isospin family.** Test any rule for the rests on the Coleman–Glashow relation
   `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data: `6.85` against `6.79` MeV) before deriving single rests.
 
