@@ -1,3 +1,4 @@
+import PMFlavor.LinkFlux
 import PMAction.WallHopPhase
 import PMAction.ConfinedCarrier
 import PMKAutomaton.AlignedSpinLift
@@ -37,7 +38,7 @@ operator tests therefore identify no parameter-free node-leg phase.
 -/
 noncomputable section
 namespace PMFlavor.NodeHopPhase
-open Matrix PMAction PMAction.ConcreteFermion
+open Matrix ComplexConjugate PMAction PMAction.ConcreteFermion
 open PMKAutomaton.ClockSymmetry PMKAutomaton.AlignedSectors
 open PMElementaryParticles.ChannelPlacement
 
@@ -93,5 +94,36 @@ theorem beta_step_chiral (a b : ℂ) :
   rw [mul_add P (a • 1) (b • beta), add_mul (P*(a • 1)) (P*(b • beta)) P]
   simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one]
   rw [show P*beta*P = 0 from WallHopPhase.sandwich_beta, smul_zero, add_zero]
+
+
+/-! ## Four node legs, not six uniform wall-side legs
+LinkFlux.flux_cyclic applies a wall-side phase to all six legs. The test here
+instead cancels a common unit phase on the two vector legs, and leaves separate
+wall-side phases on the two spinor classes. The remaining phase is
+conj(u1*u2)^2, or conj(u)^4 if the two classes share u. The uniform six-leg
+ansatz and this mixed ansatz are different premises, not two values for one
+operator. No operator tested above selects u1 or u2. The same algebra holds
+for quark and lepton moduli. Neither a physical sector flux nor a CKM/PMNS
+basis map is selected by it; LinkFlux already notes that even a non-real
+flux with uniform class weights need not give mixing CP violation.
+-/
+
+/-- A common vector phase cancels; four wall-side node phases remain. -/
+theorem mixed_flux (a0 b0 a1 b1 a2 b2 : ℝ) (w u1 u2 : ℂ)
+    (hw : w * conj w = 1) :
+    (-LinkFlux.kronC ((a0 : ℂ)*w) ((b0 : ℂ)*w) a0 b0) *
+    (-LinkFlux.kronC ((a1 : ℂ)*conj u1) ((b1 : ℂ)*u1) a1 b1) *
+    (-LinkFlux.kronC ((a2 : ℂ)*conj u2) ((b2 : ℂ)*u2) a2 b2) =
+    ((a0*b0/(a0+b0) * (a1*b1/(a1+b1)) * (a2*b2/(a2+b2)) : ℝ) : ℂ) *
+      conj (u1*u2)^2 := by
+  rw [LinkFlux.class_phase_cancels _ _ w hw, LinkFlux.kronC_real]
+  simp only [LinkFlux.kronC, map_mul, Complex.conj_ofReal]
+  push_cast
+  ring
+
+/-- Equal node phases leave four copies. This still supplies no value for u. -/
+theorem four_node_legs (u : ℂ) : conj (u*u)^2 = conj u ^ 4 := by
+  rw [map_mul]
+  ring
 
 end PMFlavor.NodeHopPhase

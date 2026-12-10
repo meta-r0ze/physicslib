@@ -48,3 +48,46 @@ print('No node-event operator, transport eigenvector or duration is selected.')
 for name in ('beta','gamma'):
     print('source:', declaration('src/PMAction/ConcreteFermion.lean',name)[1])
 print('source:', declaration('src/PMAction/ConfinedCarrier.lean','axisStep')[1])
+
+# Read the exact constant expression from Lean; no second baseline is stored.
+import operator
+import cmath
+
+def real_expression(expression):
+    expression=' '.join(expression.split()).replace('Real.pi',repr(math.pi)).replace('^','**')
+    tree=ast.parse(expression,mode='eval')
+    operations={ast.Add:operator.add,ast.Sub:operator.sub,ast.Mult:operator.mul,
+                ast.Div:operator.truediv,ast.Pow:operator.pow}
+    def visit(x):
+        if isinstance(x,ast.Constant) and isinstance(x.value,(int,float)): return x.value
+        if isinstance(x,ast.BinOp) and type(x.op) in operations:
+            return operations[type(x.op)](visit(x.left),visit(x.right))
+        if isinstance(x,ast.List): return [visit(v) for v in x.elts]
+        raise ValueError(ast.dump(x))
+    return visit(tree.body)
+
+exact,_=declaration('src/PMSubstrate/Impedance.lean','geometricIndex_exact')
+z=real_expression(exact.split('geometricIndex =',1)[1].split(':=',1)[0])
+s12=math.pi/14
+vub=1/(2*z+math.pi)
+vcb=(math.pi+2)/(z-4*math.pi)
+triangle=math.degrees(math.acos(vub/(s12*vcb)))
+pmns_inputs=literal('src/PMFlavor/PMNS.lean','sineSquared').replace('PMSubstrate.geometricIndex',repr(z))
+sq12,sq23,sq13=real_expression(pmns_inputs)
+cos_pmns=((1-sq12)-sq12*sq13)*(1-2*sq23)/(4*math.sqrt((1-sq12)*sq12*(1-sq23)*sq23*sq13))
+pmns_delta=360-math.degrees(math.acos(cos_pmns))
+print('\nFlux algebra:')
+print('common vector phase cancels; mixed flux / positive modulus = conj(u1*u2)^2')
+print('equal node phases: conj(u)^4. All-six-wall-side ansatz: conj(u)^6 (different input).')
+for th1,th2 in [(0,0),(math.pi/2,math.pi/2),(math.pi/2,0)]:
+    # Discrete operator witnesses only, not an angle scan or fit.
+    u1,u2=cmath.exp(1j*th1),cmath.exp(1j*th2)
+    reduced=lambda t1,t2: t1*t2.conjugate()/2
+    flux=reduced(-1j,-1j)*reduced(u1.conjugate(),u1)*reduced(u2.conjugate(),u2)
+    assert abs(flux-(u1*u2).conjugate()**2/8)<1e-14
+print('| sector | motion-derived Phi | pull | comparison only |')
+print(f'| quark | undefined | undefined | delta {math.degrees(math.atan(5/2)):.6f}; triangle {triangle:.6f}; gamma 65.9 +/- 3.4 deg |')
+print(f'| lepton | undefined | not applicable | PMNS sum-rule delta {pmns_delta:.6f} deg; cos delta {cos_pmns:.9f} |')
+for phi in (0,180):
+    print(f'Conditional real flux: Phi={phi} deg, gamma pull={(phi-65.9)/3.4:+.3f}; not a node prediction.')
+print('No parameter-free node phase or comparison theorem is justified; CKM and PMNS unchanged.')
