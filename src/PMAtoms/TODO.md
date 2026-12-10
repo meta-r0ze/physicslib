@@ -46,7 +46,6 @@ stable, `NuclearRegime`/`PersistenceSelection`) is a comparison, not a result.
   candidate modules experimental and keep the measured residuals in `OVERVIEW.md` §Comparison.
 - Choose the alpha-attempt clock convention (capacity vs nested).
 
-- Move `E8Tick` to the derived tick `ClockScale.recordTick` (kappa = 1/Delta, one period = one electron time unit; `mass_reading_iff`). `e8Tick = 43` is the legacy kappa = 1, which fails the mass reading (`legacy_fails_reading`). Dependents to rework: `AlphaClockComparison` (`alphaFlux_eq_inv_tick`, `nestedPeriod_10_2_6`), `CollectiveE8` (`alphaBarrier`, `e8ClockPeriod`), `ClockHierarchy.nestedPeriod`, e8p `E8TickUnit`. Then retire `legacyUnitTick`.
 
 ## Six-pillar necessity: execution bridges still open
 

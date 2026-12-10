@@ -5,27 +5,23 @@ import Mathlib.Tactic
 
 # E8 tick
 
-Delta = 43 is a count of root updates, not a physical duration theorem.
-The existing numeric value below is the LEGACY unit-tick candidate: one root
-update takes one electron time unit, so the reported E8 period takes 43.
-The tool calls that whole-period block an E8 tick. It is not one receiver
-update. SCOPE records one canonical positive tick-duration input, shared
-with EP PhysicalUnits. No theorem fixes that input. The reversal context
-relation is not a premise; ClockScale proves its conditional scale conflict.
-The legacy values remain unchanged for comparison. Generic APIs below let
-the same supplied calibration enter without imposing the legacy choice.
+Delta = 43 counts root updates. Their duration is derived: one root update lasts `1/Delta`
+electron time units (`PMSubstrate.ClockScale.recordTick`, forced by `mass_reading_iff`), so one
+period of Delta updates (`e8Tick`) lasts one electron time unit (`recordTick_period`). The retired
+unit tick (one update per electron time unit, period 43) failed that reading; it is in git
+history. Counts of updates per period (alpha flux, nested gates) use `ClockHierarchy.periodUpdates`
+(`Delta`), not this duration. The generic APIs below take any `TickDuration`.
 -/
 
 noncomputable section
 namespace PMAtoms
 
-/-- Legacy candidate whole-period duration in electron time units (`m_e⁻¹`). -/
-def e8Tick : ℝ := PMSubstrate.ClockScale.periodTime PMSubstrate.ClockScale.legacyUnitTick
+/-- One clock period (Delta root updates) in electron time units (`m_e⁻¹`), at the derived tick. -/
+def e8Tick : ℝ := PMSubstrate.ClockScale.periodTime PMSubstrate.ClockScale.recordTick
 
-theorem e8Tick_eq : e8Tick = 43 := by
-  exact PMSubstrate.ClockScale.legacy_period
+theorem e8Tick_eq : e8Tick = 1 := PMSubstrate.ClockScale.recordTick_period
 
-/-- Number of legacy 43-update blocks, not individual root updates. -/
+/-- Number of clock periods (each Delta root updates) in a lifetime given in electron time units. -/
 def lifetimeTicks (tau : ℝ) : ℝ := tau / e8Tick
 
 theorem lifetimeTicks_eq (tau : ℝ) : lifetimeTicks tau = tau / e8Tick := rfl
@@ -40,7 +36,7 @@ def lifetimeRootUpdates (clock : PMSubstrate.ClockScale.TickDuration) (tau : ℝ
 def lifetimePeriods (clock : PMSubstrate.ClockScale.TickDuration) (tau : ℝ) : ℝ :=
   tau / physicalE8Period clock
 
-theorem legacy_lifetimePeriods (tau : ℝ) :
-    lifetimePeriods PMSubstrate.ClockScale.legacyUnitTick tau = lifetimeTicks tau := rfl
+theorem record_lifetimePeriods (tau : ℝ) :
+    lifetimePeriods PMSubstrate.ClockScale.recordTick tau = lifetimeTicks tau := rfl
 
 end PMAtoms

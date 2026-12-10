@@ -6,8 +6,9 @@ import Mathlib.Tactic
 
 /-! **Comparison / unit conversion.** Not an E8 prediction.
 
-The E8 period is `Δ = 43 m_e` (`E8Tick`).  Converting that to seconds uses the
-measured electron mass, `ħc`, and the speed of light.  These constants are
+The E8 period (`Δ` root updates) lasts one electron time unit at the derived tick
+(`E8Tick`, `ClockScale.recordTick`).  Converting that to seconds uses the measured
+electron mass, `ħc`, and the speed of light.  These constants are
 comparison inputs, not E8-derived numbers.
 -/
 
@@ -27,8 +28,8 @@ theorem electronSecond_pos : 0 < electronSecond :=
 /-- Physical E8 tick in seconds. -/
 def e8TickSeconds : ℝ := PMAtoms.Values.e8Tick * electronSecond
 
-theorem e8TickSeconds_eq : e8TickSeconds = 43 * electronSecond := by
-  rw [e8TickSeconds, PMAtoms.Values.e8Tick_eq]
+theorem e8TickSeconds_eq : e8TickSeconds = electronSecond := by
+  rw [e8TickSeconds, PMAtoms.Values.e8Tick_eq, one_mul]
 
 theorem e8TickSeconds_pos : 0 < e8TickSeconds := by
   unfold e8TickSeconds

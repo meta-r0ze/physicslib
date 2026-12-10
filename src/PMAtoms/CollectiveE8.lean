@@ -11,7 +11,7 @@ import Mathlib.Tactic
 
 Two E8 barrier scales are used:
 
-* alpha: legacy candidate clock period `Δ = 43` electron-time units (kappa=1, not derived)
+* alpha: the barrier `Δ = 43 m_e` (a count, not a duration)
 * fission: the shell weight `Δ/(D+χ) = 43/6 m_e`
 
 The absolute time unit / attempt frequency is still an open E8 input; these are
@@ -22,22 +22,15 @@ noncomputable section
 namespace PMAtoms
 open PMElementaryParticles PMHadrons
 
-/-- Alpha barrier: one substrate clock period. -/
-def alphaBarrier : ℝ := e8Tick
+/-- Alpha barrier: `Δ`. -/
+def alphaBarrier : ℝ := (PMSubstrate.E8Values.Delta : ℝ)
 theorem alphaBarrier_eq : alphaBarrier = 43 := by
-  unfold alphaBarrier
-  rw [e8Tick_eq]
+  norm_num [alphaBarrier, PMSubstrate.E8Values.Delta_eq]
 
 /-- Fission barrier `shellWeight = Δ/(D+χ)`. -/
 def fissionBarrier : ℝ := shellWeight
 theorem fissionBarrier_eq : fissionBarrier = 43 / 6 := by
   rw [fissionBarrier, shellWeight_eq]
-
-/-- Legacy whole-period duration in electron-time units; the tick calibration is supplied. -/
-def e8ClockPeriod : ℝ := e8Tick
-theorem e8ClockPeriod_eq : e8ClockPeriod = 43 := by
-  unfold e8ClockPeriod
-  rw [e8Tick_eq]
 
 /-- Alpha channel with the E8 `Δ` barrier. -/
 noncomputable def alphaChannelE8 (p : Nuclide) : CollectiveChannel :=

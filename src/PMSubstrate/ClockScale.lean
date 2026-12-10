@@ -13,10 +13,8 @@ per tick (PMAction `ModeRecord.modeUpdate_mode`). The reading returns `E` exactl
 lasts one electron time unit (`recordTick_period`). One reversal per Delta updates is then the unit
 electron rate (`recordTick_electron_rate`).
 
-The legacy unit-tick candidate `legacyUnitTick` (kappa = 1, period 43) fails the reading: it gives
-the electron rate `1/Delta`, and unit rate at kappa = 1 needs Delta reversals per Delta updates,
-against the strict Margin ceiling (`legacy_unit_rate_excludes_margin`). It stays only for PMAtoms
-`E8Tick` until that is moved to `recordTick` (PMAtoms TODO).
+Any other tick fails the reading (`mass_reading_iff`). The retired unit tick (kappa = 1, period
+43) is in git history; PMAtoms `E8Tick` now uses `recordTick`.
 -/
 noncomputable section
 namespace PMSubstrate.ClockScale
@@ -28,20 +26,11 @@ structure TickDuration where
 
 def periodTime (clock : TickDuration) : ℝ := (E8Values.Delta : ℝ)*clock.electronUnits
 
-/-- Legacy comparison convention (kappa = 1); excluded by `mass_reading_iff`. -/
-def legacyUnitTick : TickDuration := ⟨1,by norm_num⟩
-
 def seconds (clock : TickDuration) (electronSecond : ℝ) : ℝ := clock.electronUnits*electronSecond
 
 /-- Unit conversion for an observed reversal count. No physical mass is defined here. -/
 def perElectronTime (clock : TickDuration) (reversals ticks : ℝ) : ℝ :=
   reversals / (ticks*clock.electronUnits)
-
-theorem legacy_period : periodTime legacyUnitTick = 43 := by
-  norm_num [periodTime,legacyUnitTick,E8Values.Delta,E8Values.Delta_eq]
-
-theorem one_per_period_legacy : perElectronTime legacyUnitTick 1 E8Values.Delta = 1/43 := by
-  norm_num [perElectronTime,legacyUnitTick,E8Values.Delta,E8Values.Delta_eq]
 
 /-- Conditional on the context rate relation and electron rate 1; not a calibration proof. -/
 theorem one_per_period_unit_rate (clock : TickDuration)
@@ -50,17 +39,6 @@ theorem one_per_period_unit_rate (clock : TickDuration)
   change (1 : ℝ)/(43*clock.electronUnits) = 1 at h
   have hd : (43 : ℝ)*clock.electronUnits ≠ 0 := by positivity
   have he := (div_eq_iff hd).mp h
-  linarith
-
-theorem legacy_unit_rate_saturates (r : ℝ)
-    (h : perElectronTime legacyUnitTick r E8Values.Delta = 1) : r = 43 := by
-  norm_num [perElectronTime,legacyUnitTick,E8Values.Delta,E8Values.Delta_eq] at h
-  linarith
-
-theorem legacy_unit_rate_excludes_margin (r : ℝ) (hm : r ≤ 42) :
-    perElectronTime legacyUnitTick r E8Values.Delta ≠ 1 := by
-  intro h
-  have := legacy_unit_rate_saturates r h
   linarith
 
 /-- **The tick is forced.** The canonical conversion reads the per-tick phase `E κ` of a record of
@@ -86,10 +64,5 @@ theorem recordTick_period : periodTime recordTick = 1 := by
 
 theorem recordTick_electron_rate : perElectronTime recordTick 1 E8Values.Delta = 1 := by
   norm_num [perElectronTime, recordTick, E8Values.Delta, E8Values.Delta_eq]
-
-theorem legacy_fails_reading : OccupancyCost.massEvents (1 * legacyUnitTick.electronUnits) ≠ 1 := by
-  intro h
-  have := (mass_reading_iff (E := 1) one_ne_zero).mp h
-  norm_num [legacyUnitTick, E8Values.Delta, E8Values.Delta_eq] at this
 
 end PMSubstrate.ClockScale

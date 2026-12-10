@@ -5,8 +5,9 @@ import Mathlib.Tactic
 
 # Clock composition laws
 
-The substrate supplies one raw tick `Δ = 43`.  This module records three
-distinct ways a system can compose that tick:
+The substrate's period is `Δ = 43` root updates (`periodUpdates`; its duration is
+`E8Tick.e8Tick`).  This module records three distinct ways a system can compose
+that period, counted in root updates:
 
 * nested gating: `period = k₁ · k₂ · … · Δ`
 * parallel channels: use `PersistenceMechanics.Rates.parallelRate` to sum rates
@@ -20,19 +21,25 @@ noncomputable section
 namespace PMAtoms
 open scoped BigOperators
 
-/-- Nested clock period: each level multiplies the previous period by an
+/-- Root updates in one substrate period. -/
+def periodUpdates : ℝ := (PMSubstrate.E8Values.Delta : ℝ)
+
+theorem periodUpdates_eq : periodUpdates = 43 := by
+  norm_num [periodUpdates, PMSubstrate.E8Values.Delta_eq]
+
+/-- Nested clock period in root updates: each level multiplies the previous period by an
 integer gate factor. -/
 def nestedPeriod : List Nat → ℝ
-  | [] => e8Tick
+  | [] => periodUpdates
   | k :: ks => (k : ℝ) * nestedPeriod ks
 
-theorem nestedPeriod_nil : nestedPeriod [] = e8Tick := rfl
+theorem nestedPeriod_nil : nestedPeriod [] = periodUpdates := rfl
 
 theorem nestedPeriod_cons (k : Nat) (ks : List Nat) :
     nestedPeriod (k :: ks) = (k : ℝ) * nestedPeriod ks := rfl
 
 theorem nestedPeriod_eq_prod_mul_tick (factors : List Nat) :
-    nestedPeriod factors = (factors.prod : ℝ) * e8Tick := by
+    nestedPeriod factors = (factors.prod : ℝ) * periodUpdates := by
   induction factors with
   | nil => simp [nestedPeriod]
   | cons k ks ih =>
@@ -42,7 +49,7 @@ theorem nestedPeriod_eq_prod_mul_tick (factors : List Nat) :
 theorem nestedPeriod_pos {factors : List Nat}
     (h : ∀ k ∈ factors, 0 < k) : 0 < nestedPeriod factors := by
   induction factors with
-  | nil => unfold nestedPeriod; rw [e8Tick_eq]; norm_num
+  | nil => unfold nestedPeriod; rw [periodUpdates_eq]; norm_num
   | cons k ks ih =>
       rw [nestedPeriod_cons]
       have hk : (0 : ℝ) < k := by exact_mod_cast h k (by simp)
