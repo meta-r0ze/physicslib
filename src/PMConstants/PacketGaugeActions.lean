@@ -1,5 +1,6 @@
 import PMConstants.CarrierActions
-import PMConstants.LinkEvolution
+import PMAction.LinkEvolution
+import PMConstants.LinkMassExponential
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Reindex
 import Mathlib.Data.Matrix.Block
@@ -193,7 +194,7 @@ open scoped Matrix.Norms.Operator in
 theorem weak_hypercharge (U : Matrix (Fin 2) (Fin 2) ℂ) (t : ℝ) :
     weak U*hypercharge t=hypercharge t*weak U := by
   unfold hypercharge
-  rw [LinkEvolution.transport_eq_exp]
+  rw [PMAction.LinkEvolution.transport_eq_exp]
   have hc : Commute (weak U) hyperchargeOperator := weak_charge U
   exact (hc.smul_right ((t : ℂ)*Complex.I)).exp_right
 
@@ -201,7 +202,7 @@ open scoped Matrix.Norms.Operator in
 theorem colour_hypercharge (V : Matrix (Fin 3) (Fin 3) ℂ) (t : ℝ) :
     colour V*hypercharge t=hypercharge t*colour V := by
   unfold hypercharge
-  rw [LinkEvolution.transport_eq_exp]
+  rw [PMAction.LinkEvolution.transport_eq_exp]
   have hc : Commute (colour V) hyperchargeOperator := colour_charge V
   exact (hc.smul_right ((t : ℂ)*Complex.I)).exp_right
 

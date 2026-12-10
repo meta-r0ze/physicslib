@@ -44,7 +44,7 @@ theorem stationary_evolution (p : ι → ℝ) (H : Matrix ι ι ℂ) (hH : H.IsH
   have he := (hc.smul_right ((t : ℂ)*Complex.I)).exp_right
   have hu : U*Uᴴ=1 := (LinkSpectralResponse.HermitianTransport.transport_unitary hH t).2
   have he' : density p*U=U*density p := by
-    simpa only [U,LinkEvolution.transport_eq_exp] using he.eq
+    simpa only [U,PMAction.LinkEvolution.transport_eq_exp] using he.eq
   rw [← he',Matrix.mul_assoc,hu,mul_one]
 end General
 

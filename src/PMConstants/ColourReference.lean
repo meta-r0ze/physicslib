@@ -1,6 +1,7 @@
 import PMConstants.SharedReference
 import PMConstants.ColourChannels
-import PMConstants.MinimalRefresh
+import PMKAutomaton.Machine.RefreshSchedule
+import PMConstants.GaugeLedgers
 
 /-!
 # Colour reads the payload: the ledger `12η`
@@ -17,7 +18,7 @@ than the reference. The single-reference result supplies that.
   `ReferenceFrames.optimal_172_overhead` that fixes `η`.
 * `colour_ledger_minimal`: colour's required resources are the channels it acts on, the twelve
   coloured ones (`coloured_card`). Each is a payload resource of weight `η`, so the
-  Economy-minimal admissible refresh cost (`MinimalRefresh.minimal_is_ledger`) is exactly
+  Economy-minimal admissible refresh cost (`PMAction.RefreshSchedule.minimal_is_ledger`) is exactly
   `12η = colourLedger`.
 * `strong_from_payload`: hence `0.11799 < α N_sys/L₃ < 0.11800`
   (`ColourChannels.strong_from_channels`).
@@ -27,7 +28,7 @@ The step "colour maintains the payload, not the reference" is now a consequence.
 * `coloured_eq_bulk`, `coloured_iff_triplet`: the twelve channels are exactly the requirement
   table's colour column (`ResourceLedger.colouredSet`), which `RequirementTable.colour_column`
   derives from the representation: a channel routes through the colour bulk exactly when its type
-  is a colour triplet. With `MinimalRefresh` (Conservation: every acted-on channel is refreshed;
+  is a colour triplet. With `PMAction.RefreshSchedule` (Conservation: every acted-on channel is refreshed;
   Economy: nothing else), colour's required resources are the channels it acts on, derived.
 
 The coupling's read scale is derived separately (`ReadScale.colour_exact_read`).
@@ -67,10 +68,10 @@ theorem coloured_card : colouredChannels.card = 12 := by decide
 
 /-- **The colour ledger is the Economy-minimal refresh cost of the coloured payload.** -/
 theorem colour_ledger_minimal (C : ColourLayout) :
-    IsLeast {c | ∃ L, MinimalRefresh.admissible colouredChannels L ∧
-        MinimalRefresh.cost (fun _ : Fin 16 => ((univ \ C.R).card : ℝ) / 172) L = c}
+    IsLeast {c | ∃ L, PMAction.RefreshSchedule.admissible colouredChannels L ∧
+        PMAction.RefreshSchedule.cost (fun _ : Fin 16 => ((univ \ C.R).card : ℝ) / 172) L = c}
       ColourChannels.colourLedger := by
-  have h := MinimalRefresh.minimal_is_ledger (fun _ : Fin 16 => ((univ \ C.R).card : ℝ) / 172)
+  have h := PMAction.RefreshSchedule.minimal_is_ledger (fun _ : Fin 16 => ((univ \ C.R).card : ℝ) / 172)
     (fun _ => by positivity) colouredChannels
   have hs : (∑ _r ∈ colouredChannels, ((univ \ C.R).card : ℝ) / 172) =
       ColourChannels.colourLedger := by

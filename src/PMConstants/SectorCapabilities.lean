@@ -65,10 +65,10 @@ theorem colour_carrier_count : colourSupport.card = 12 := support_counts.2
 
 /-- Exact reversible task price, conditional on paying 43 per affected row. -/
 theorem row_task_minimum (scope : Finset Packet) (op : Equiv.Perm Packet) :
-    IsLeast {c | ∃ L, ReferenceMaintenance.Restores (affectedRows scope op) L ∧
-      MinimalRefresh.cost (fun _ : Fin 4 => (43 : ℝ)) L = c}
+    IsLeast {c | ∃ L, PMAction.ReferenceMaintenance.Restores (affectedRows scope op) L ∧
+      PMAction.RefreshSchedule.cost (fun _ : Fin 4 => (43 : ℝ)) L = c}
       ((affectedRows scope op).card * 43) := by
-  simpa using ReferenceMaintenance.minimum_executable_cost
+  simpa using PMAction.ReferenceMaintenance.minimum_executable_cost
     (fun _ : Fin 4 => (43 : ℝ)) (fun _ => by norm_num) (affectedRows scope op)
 
 theorem weak_scope_prices :
@@ -96,9 +96,9 @@ theorem carrier_task_prices :
   simp [support_counts.1, support_counts.2]
 
 theorem colour_carrier_task_minimum :
-    IsLeast {c | ∃ L, ReferenceMaintenance.Restores colourSupport L ∧
-      MinimalRefresh.cost (fun _ : Packet => overhead) L = c} (12 * overhead) := by
-  have h := ReferenceMaintenance.minimum_executable_cost (fun _ : Packet => overhead)
+    IsLeast {c | ∃ L, PMAction.ReferenceMaintenance.Restores colourSupport L ∧
+      PMAction.RefreshSchedule.cost (fun _ : Packet => overhead) L = c} (12 * overhead) := by
+  have h := PMAction.ReferenceMaintenance.minimum_executable_cost (fun _ : Packet => overhead)
     (fun _ => by norm_num [overhead]) colourSupport
   simpa [support_counts.2] using h
 
@@ -128,10 +128,10 @@ theorem relative_support_iff (c : PacketGaugeActions.Channels) :
   decide +kernel
 
 theorem relative_phase_task_minimum :
-    IsLeast {c | ∃ L, ReferenceMaintenance.Restores relativePhaseSupport L ∧
-      MinimalRefresh.cost (fun _ : PacketGaugeActions.Channels => overhead) L = c}
+    IsLeast {c | ∃ L, PMAction.ReferenceMaintenance.Restores relativePhaseSupport L ∧
+      PMAction.RefreshSchedule.cost (fun _ : PacketGaugeActions.Channels => overhead) L = c}
       (14 * overhead) := by
-  have h := ReferenceMaintenance.minimum_executable_cost
+  have h := PMAction.ReferenceMaintenance.minimum_executable_cost
     (fun _ : PacketGaugeActions.Channels => overhead)
     (fun _ => by norm_num [overhead]) relativePhaseSupport
   simpa [relative_phase_counts.2] using h

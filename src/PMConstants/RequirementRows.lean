@@ -17,7 +17,7 @@ isotropy; Economy places it on the time axis. So the reserved row is the clock r
 is temporal; the three colour axes are spatial.
 
 **Which sector covers which row.** Every frame row must be refreshed (Conservation), each exactly once
-(Economy, `MinimalRefresh.strict_if_extra`), and only the electroweak refreshes read the frame (colour
+(Economy, `PMAction.RefreshSchedule.strict_if_extra`), and only the electroweak refreshes read the frame (colour
 reads the payload, `ColourReference`).
 * Weak moves the reference within its own axis (the doublet index is the carrier's sign), so it must
   refresh the reference row, and it acts on no other row.

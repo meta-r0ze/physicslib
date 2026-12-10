@@ -20,7 +20,7 @@ carrier has components `a - b/2` (along the carrier) and `z` (into the electron 
 
 Reading: under Conservation the scalar regulator must restore every independent direction in which
 the maintained reference can be displaced, and under Economy none in which it cannot (the same
-logic as `MinimalRefresh`). That gives one unit of budget per moved direction, `3`. This is a third
+logic as `PMAction.RefreshSchedule`). That gives one unit of budget per moved direction, `3`. This is a third
 reading of the `3`, beside the colour axes `σ - χ` and the generation count; it is the one that
 refers to the scalar's own task. Premise: one unit of regulatory budget per independent moved
 direction.

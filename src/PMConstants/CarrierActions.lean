@@ -163,7 +163,7 @@ theorem sectorSign_weak (p : Packet) : sectorSign true false p = weak p := by
 /-- **The weak refresh is chiral.** Call left the sector that holds the reference (one reserved
 cell, one carrier state). Among sector-uniform sign actions, any that moves the reference moves at
 least the eight carriers `weak` moves, and one that moves only eight is `weak`: it acts on the
-reference's sector and leaves the other fixed. Economy (`MinimalRefresh.strict_if_extra`) takes the
+reference's sector and leaves the other fixed. Economy (`PMAction.RefreshSchedule.strict_if_extra`) takes the
 minimal one, so the weak refresh acts on one sector only. The restriction to sector-uniform actions
 is derived in `WeakUniform.refresh_uniform`: a D₄ root-reflection word that commutes with colour
 and moves the reference is the sign exchange of the whole sector. -/

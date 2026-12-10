@@ -261,7 +261,6 @@ Generated from `PMConstants.lean`'s imports (in import order) and each module's 
 | `ColourChannels` | Colour refreshes the coloured channels: `L₃ = 12η` |
 | `ResourceLedger` | Shared versus per-channel resources: one rule for the weak and colour ledgers |
 | `GaugeLedgers` | One rule, one table: all three gauge ledgers |
-| `MinimalRefresh` | Compatibility names; generic schedule proofs now live in Paper II. |
 | `RequirementTable` | The requirement table from the representation and the forced charges |
 | `StrongLedgerBounds` | Certified enclosures for the colour-ledger strong coupling |
 | `ContentWeight` | Conditional comparison of common stored-content weights |
@@ -304,7 +303,7 @@ Generated from `PMConstants.lean`'s imports (in import order) and each module's 
 | `ColourGeometricLoad` | Actual carrier quadratic load restricted to colour, under the existing |
 | `CurrentConstants` | Public snapshot of the current manuscript formulas. The old dressed Yukawa |
 | `LinkSpectralResponse` | Discharge spectral data from the actual W/Z link response. The spectral |
-| `LinkEvolution` | Paper III compatibility names and the W/Z specialization. |
+| `LinkMassExponential` | The W/Z mass form under the ordinary matrix exponential. |
 | `ColourWallCrossing` | Bare wall exchange preserves the physical axis permutations on the vector class and their extensions to all three classes. Weighted exchange requires orbit-constant coefficients. The packet colour blocks commute with a generation-only crossing on independent registers. A faithful encoding of the original on-site β and axis swap cannot make them commute. |
 | `PacketGaugeActions` | Common unitary weak and colour actions on the actual packet, with the |
 | `PacketTraceForm` | Exact quadratic trace form of the common packet representation. These |
@@ -374,7 +373,6 @@ Generated from `PMConstants.lean`'s imports (in import order) and each module's 
 | `ReflectionCharge` | The reflection charge rate `c` |
 | `VevReadout` | The VEV corrections as one exact repair, read out once |
 | `VevEvent` | The VEV is read from an event, and events happen only on spatial hops |
-| `ReferenceWalkParity` | Compatibility names: the general dynamics proofs now live in Paper II. |
 | `CarrierReadoutOrbits` | Classify basis-preparation weights invariant under the actual weak flip |
 | `WeightedReadoutResponse` | The event/response map for supplied nonnegative preparation or work weights. |
 | `GaugeReadoutWeights` | Response indices for every type-invariant incoherent basis preparation. |
@@ -382,9 +380,6 @@ Generated from `PMConstants.lean`'s imports (in import order) and each module's 
 | `ControllerLedger` | `ControllerCandidate`, `controllerCost`, `BaselineAdmissible`, `TargetAdmissible`, `AllEqualAdmissible`; `baseline_controller_least`, `target_controller_least`, `allEqual_controller_least`; `physicalController = baseline least-cost`, `physicalController_cost=15`, `physicalController_components`; `gaugeController = target least-cost`, `gaugeController_cost=21`, `gaugeController_mixing` | final physical controller implementation |
 | `TypedRepairWork` | Price supplied type-dependent integer repairs using the actual comparison |
 | `PrimitiveReadoutSymmetry` | A paired carrier-reflection action tests the six-type preparation freedom. |
-| `CoherentComparisonRepair` | Compatibility names: the general dynamics proofs now live in Paper II. |
-| `ControllerHamiltonian` | Compatibility names: the general dynamics proofs now live in Paper II. |
-| `ReferenceMaintenance` | Compatibility names; generic reversible tasks now live in Paper II. |
 | `ReferenceMaintenanceLedger` | Executable conditional ledgers and a partition countermodel |
 | `SectorCapabilities` | Capabilities of the actual carrier operations |
 | `GenerationVacuumChoice` | Existing class-sector vacua and unbroken class degeneracy |

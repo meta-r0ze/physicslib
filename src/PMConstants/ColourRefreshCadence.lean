@@ -1,5 +1,6 @@
 import PMConstants.CarrierSwapSchedule
-import PMConstants.MinimalRefresh
+import PMKAutomaton.Machine.RefreshSchedule
+import PMConstants.GaugeLedgers
 import PersistenceMechanics.Service
 
 /-! Capability, requests and refresh cadence are distinct operational contracts.
@@ -71,19 +72,19 @@ all available required fields must be refreshed each phase at the stated weights
 theorem readiness_refresh_minimum (requests : Finset (Fin 3))
     (w : Fin 16 → ℝ) (hw : ∀ i, 0 ≤ w i) :
     IsLeast {c | ∃ L : List (Fin 16), capable requests L.toFinset ∧
-      MinimalRefresh.cost w L=c} (∑ i ∈ required requests, w i) := by
+      PMAction.RefreshSchedule.cost w L=c} (∑ i ∈ required requests, w i) := by
   have he : ∀ L : List (Fin 16), capable requests L.toFinset ↔
-      MinimalRefresh.admissible (required requests) L := by
+      PMAction.RefreshSchedule.admissible (required requests) L := by
     intro L
     rw [capable_iff]
-    simp only [Finset.subset_iff, MinimalRefresh.admissible, List.mem_toFinset]
-  simpa only [← he] using MinimalRefresh.minimal_is_ledger w hw (required requests)
+    simp only [Finset.subset_iff, PMAction.RefreshSchedule.admissible, List.mem_toFinset]
+  simpa only [← he] using PMAction.RefreshSchedule.minimal_is_ledger w hw (required requests)
 
 /-- The proposed twelve-field colour ledger follows under universal per-phase
 readiness refresh. The hypothesis is operational and stronger than persistence. -/
 theorem universal_refresh_minimum :
     IsLeast {c | ∃ L : List (Fin 16), capable univ L.toFinset ∧
-      MinimalRefresh.cost (fun _ => overhead) L=c} (12*overhead) := by
+      PMAction.RefreshSchedule.cost (fun _ => overhead) L=c} (12*overhead) := by
   have h := readiness_refresh_minimum univ (fun _ => overhead) (fun _ => overhead_bounds.1.le)
   simpa [full_required, ResourceLedger.coloured_card] using h
 

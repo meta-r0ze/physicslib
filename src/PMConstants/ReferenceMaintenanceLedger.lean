@@ -1,4 +1,6 @@
-import PMConstants.ReferenceMaintenance
+import PMKAutomaton.Machine.ReferenceMaintenance
+import PMKAutomaton.Machine.RefreshSchedule
+import PMConstants.GaugeLedgers
 import PMConstants.TableConsequences
 
 /-!
@@ -17,23 +19,23 @@ to the clock. A sector-specific capability/requirement law is still needed.
 
 noncomputable section
 namespace PMConstants.ReferenceMaintenanceLedger
-open PMConstants GaugeLedgers ReferenceMaintenance
+open PMConstants GaugeLedgers PMAction.ReferenceMaintenance
 
 theorem weight_positive (r : Res) : 0 < weight r := by
   cases r <;> norm_num [weight, overhead]
 
 theorem executable_ledger (req : Finset Res) :
     Restores req req.toList ∧
-      MinimalRefresh.cost weight req.toList = ledger req ∧
-      IsLeast {c | ∃ L, Restores req L ∧ MinimalRefresh.cost weight L = c} (ledger req) :=
-  ⟨canonical_restores req, (MinimalRefresh.minimal_attained weight req).2,
+      PMAction.RefreshSchedule.cost weight req.toList = ledger req ∧
+      IsLeast {c | ∃ L, Restores req L ∧ PMAction.RefreshSchedule.cost weight L = c} (ledger req) :=
+  ⟨canonical_restores req, (PMAction.RefreshSchedule.minimal_attained weight req).2,
     minimum_executable_cost weight (fun r => (weight_positive r).le) req⟩
 
 /-- For the specified requirement table, the three minimum executable prices. -/
 theorem standard_prices :
-    MinimalRefresh.cost weight reqSU2.toList = 43 ∧
-      MinimalRefresh.cost weight reqY.toList = 129 + 5 + 16 * overhead ∧
-      MinimalRefresh.cost weight reqColour.toList = ColourChannels.colourLedger := by
+    PMAction.RefreshSchedule.cost weight reqSU2.toList = 43 ∧
+      PMAction.RefreshSchedule.cost weight reqY.toList = 129 + 5 + 16 * overhead ∧
+      PMAction.RefreshSchedule.cost weight reqColour.toList = ColourChannels.colourLedger := by
   rw [(executable_ledger reqSU2).2.1, (executable_ledger reqY).2.1,
     (executable_ledger reqColour).2.1, su2_value, hyper_value, colour_value]
   exact ⟨rfl, rfl, rfl⟩

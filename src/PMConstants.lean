@@ -59,7 +59,6 @@ import PMConstants.ResourceLedger
 import PMConstants.GaugeLedgers
 import PMConstants.VacuumCellService
 import PMConstants.WZOnShell
-import PMConstants.MinimalRefresh
 import PMConstants.RequirementTable
 import PMConstants.StrongLedgerBounds
 import PMConstants.ContentWeight
@@ -103,7 +102,7 @@ import PMConstants.Values
 import PMConstants.Provenance
 import PMConstants.ResponseMatching
 import PMConstants.LinkSpectralResponse
-import PMConstants.LinkEvolution
+import PMConstants.LinkMassExponential
 import PMConstants.PacketGaugeActions
 import PMConstants.ColourWallCrossing
 import PMConstants.PacketTraceForm
@@ -165,7 +164,6 @@ import PMConstants.ChannelOccupancy
 import PMConstants.ReflectionCharge
 import PMConstants.VevReadout
 import PMConstants.VevEvent
-import PMConstants.ReferenceWalkParity
 
 import PMConstants.CarrierReadoutOrbits
 import PMConstants.WeightedReadoutResponse
@@ -182,11 +180,8 @@ import PMConstants.SectorRepair
 
 import PMConstants.PrimitiveReadoutSymmetry
 
-import PMConstants.CoherentComparisonRepair
 
-import PMConstants.ControllerHamiltonian
 
-import PMConstants.ReferenceMaintenance
 import PMConstants.ReferenceMaintenanceLedger
 
 import PMConstants.SectorCapabilities
@@ -198,3 +193,9 @@ import PMConstants.ExchangeAxis
 import PMConstants.CarrierChannels
 import PMConstants.ProgramClasses
 import PMConstants.CarrierDirectionRegister
+import PMAction.CoherentComparisonRepair
+import PMAction.ControllerHamiltonian
+import PMAction.LinkEvolution
+import PMKAutomaton.Machine.ReferenceMaintenance
+import PMKAutomaton.Machine.ReferenceWalkParity
+import PMKAutomaton.Machine.RefreshSchedule

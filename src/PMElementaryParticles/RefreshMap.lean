@@ -1,6 +1,7 @@
 import PMElementaryParticles.ProtocolInventory
 import PMConstants.GaugeLedgers
-import PMConstants.ReferenceMaintenance
+import PMKAutomaton.Machine.ReferenceMaintenance
+import PMKAutomaton.Machine.RefreshSchedule
 import PMKAutomaton.Interface
 
 /-! The least refinement of the protocol inventory that predicts the native weak

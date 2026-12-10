@@ -1,4 +1,5 @@
-import PMConstants.LinkEvolution
+import PMAction.LinkEvolution
+import PMConstants.LinkMassExponential
 
 /-! Controlled quadratic response of uniform comparison on a finite Hermitian
 packet. This derives the normalized trace coefficient, retaining the chosen
