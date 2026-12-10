@@ -7,23 +7,41 @@ The masses in `CompositeMasses` and `MesonMasses` are the paper's proposed ledge
 their values match data; terms are being derived one at a time from the composite. They are
 comparison records, not tests of other results.
 
-## 0. Order of work (zoom-out, 2026-12-10)
+## 0. Order of work (second zoom-out, 2026-12-10)
 
-The open items fall into five patterns; work them in this order, N–Δ last, with what they give.
-1. **State identity of a composite** (§2 line-part rule, §1 closed hold). One bridge serves both: a
-   composite's configuration space, its orientation reversal, and a reading invariant under it.
-2. **One unit shared over rows.** Apply `PersistenceMechanics.CapacityPartitioning.symmetric_share_unit`. `−1/D` uses this sharing rule (`SingletReference`); the same shape is
-   in the pion's `1/(ν−χ)`, K⁰'s `χπ/(ν−χ)` and the `1/D` inside the proton's `D + 1/D`. Find each
-   one's unit and rows, or rule it out.
-3. **Two currencies are two systems.** The substrate's per-cell Toll and Margin are inside each
-   cell's budget; FC's per-leg `a/(1−a)` is an interface reflection series (Impedance Matching).
-   Place each nucleon Toll/Margin term in its system; the proton's `α(D + 1/D)` is FC-currency sized.
-   This also settles the `Δ²` label question (Capacity at the hadron, Margin's cone in the substrate).
-4. **Content and electromagnetism** (§1 boundary row). Content per d (`D mₑ`) against FC's light
-   rows (`m_d − m_u = 5.03 mₑ`, so a nucleon scalar charge of `0.80`), and the self-energies
-   (`σ + D`, `(σ−χ)/χ`); the proton's self-energy is a spectral quantity (Cottingham), so this meets
-   §9 and `μ*` (§6).
-5. **Mesons from scratch** (§1), using 2–4. Then N–Δ (§4).
+**Found elsewhere: PM prices pair effects by counting, not by density.** Two PMAtoms modules already
+do what N–Δ and the pair quantities need, one level up the tower:
+* `HundRule`: two same-spin electrons never coincide, so same-spin pairs carry no coincidence
+  events and need no distinction event; Hund's first rule follows by counting.
+* `IsospinLedger` ("The persistence filter on like pairs"): a link of two identical nucleons
+  persists only in its antisymmetric spin state (1 of 4); unlike links in all 4. Link weights follow
+  the persisting-state counts (`8w/5`, `2w/5`), and so does a symmetry energy.
+Both rest on PMAction `CarrierStatistics` (exchange is `−1`) and both are, in substance,
+PersistenceMechanics `StateIdentity`: which pair readings a composite holds decides which pair
+states persist and which coincidences need a distinction event. The same question, "what does the
+composite hold?", is the missing half of the line-part rule (§2: which orientation readings a closed
+composite holds). So three open items are one upstream piece:
+
+1. **The held readings of a composite of identical carriers (upstream, first).** For a composite of
+   identical fermions with internal labels (colour, spin, flavour), and its boundary orientation: which
+   readings it holds (`StateIdentity`), which pair states persist (`CarrierStatistics`), and which
+   coincidences cost a distinction event. Home: PMAction, beside `CarrierStatistics`; the pure counting
+   in PersistenceMechanics. Then read, one case at a time: electrons (reproduce `HundRule`), nucleon
+   links (reproduce `IsospinLedger`'s `4` and `1`), quarks in a colour singlet (colour antisymmetric,
+   so spin–flavour symmetric: like pair 3 states, unlike 4), and the orientation orbit (§2).
+   Check first: naive state counts do not split N from Δ (same flavours); the split must come from
+   which coincidences cost a distinction event in the singlet, and its sign must come out with Δ
+   above N (Hund's sign is the opposite for electrons: colour antisymmetry is the difference).
+2. **One unit shared over rows** (`symmetric_share`, now in PersistenceMechanics): the pion's
+   `1/(ν−χ)`, K⁰'s `χπ/(ν−χ)`, the `1/D` in the proton's `D + 1/D`.
+3. **Two currencies are two systems** (substrate per-cell Toll/Margin vs FC's interface reflection
+   `a/(1−a)`), and with it the `Δ²` label.
+4. **Content and electromagnetism** (`D` per d, `(σ−χ)/χ`, `σ + D`); note IsospinLedger's like/unlike
+   split also reads `(σ−χ)/σ` numerically, and the nuclear `σ/2` is the nucleon's `σ/2`
+   (`LinkWeights`): item 1 may feed this.
+5. **Mesons from scratch**, then **N–Δ** with item 1 in hand. The pair-density item (PMAction TODO,
+   "The carriers' interaction inside the cube") is the density route; item 1 is the counting route,
+   PM's own; try item 1 first.
 
 ## 1. The ledger from the three nested systems (main line)
 
