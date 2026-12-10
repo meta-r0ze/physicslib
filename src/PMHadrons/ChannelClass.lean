@@ -116,4 +116,17 @@ theorem kaonPlus_enu_allowed : ParticleDecay .kaonPlus [.positron, .neutrino] :=
 theorem kaonPlus_enu_weak : channelClass .kaonPlus [.positron, .neutrino] = .weak := by
   decide +kernel
 
+theorem pion0_gammagamma_allowed : ParticleDecay .pion0 [.photon, .photon] := by
+  have hp := PMHadrons.CompositeMasses.pion0_value
+  refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · simp [pMass, Species.mass]
+    linarith
+
+theorem pion0_gammagamma_em : channelClass .pion0 [.photon, .photon] = .electromagnetic := by
+  decide +kernel
+
 end PMHadrons.ChannelClass

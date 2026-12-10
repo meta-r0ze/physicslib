@@ -28,7 +28,7 @@ open PMHadrons.CompositeMasses PMFermionConstants.Values
 /-- Species with a certified mass in `m_e` units and the three conserved
 quantum numbers used by the substrate ledger. -/
 inductive Species
-  | proton | neutron | electron | positron | neutrino | antineutrino
+  | proton | neutron | electron | positron | neutrino | antineutrino | photon
   | muon | antimuon | tau | pion0 | pionPlus | kaon0 | kaonPlus
   deriving DecidableEq, Repr
 
@@ -42,6 +42,7 @@ def mass : Species → ℝ
   | .positron => 1
   | .neutrino => 0
   | .antineutrino => 0
+  | .photon => 0
   | .muon => PMFermionConstants.Values.muon
   | .antimuon => PMFermionConstants.Values.muon
   | .tau => PMFermionConstants.Values.tau
@@ -59,6 +60,7 @@ def constituents : Species → Composite
   | .positron => [PMElementaryParticles.CatalogueSelection.chargedLepton Composite.light true]
   | .neutrino => [PMElementaryParticles.CatalogueSelection.neutrino Composite.light]
   | .antineutrino => [PMElementaryParticles.CatalogueSelection.neutrino Composite.light true]
+  | .photon => [PMElementaryParticles.CatalogueSelection.photon]
   | .muon => [PMElementaryParticles.CatalogueSelection.chargedLepton (PMSubstrate.Generation.key 0)]
   | .antimuon =>
       [PMElementaryParticles.CatalogueSelection.chargedLepton (PMSubstrate.Generation.key 0) true]
@@ -118,6 +120,7 @@ theorem mass_nonneg : ∀ s : Species, 0 ≤ s.mass
   | .positron => by norm_num [Species.mass]
   | .neutrino => by norm_num [Species.mass]
   | .antineutrino => by norm_num [Species.mass]
+  | .photon => by norm_num [Species.mass]
   | .muon => le_of_lt (by simp [Species.mass]; linarith [PMFermionConstants.Values.muon_value.1])
   | .antimuon => le_of_lt (by simp [Species.mass]; linarith [PMFermionConstants.Values.muon_value.1])
   | .tau => le_of_lt (by simp [Species.mass]; linarith [PMFermionConstants.Values.tau_value.1])
@@ -212,6 +215,15 @@ theorem antineutrino_stable : Stable .antineutrino := by
   rw [hm] at hlt
   linarith
 
+/-- **The massless photon is stable** for the same reason as the neutrino. -/
+theorem photon_stable : Stable .photon := by
+  intro ds hdec
+  have hlt := decay_lighter hdec
+  have hnn := pMass_nonneg ds
+  have hm : Species.mass .photon = 0 := by norm_num [Species.mass]
+  rw [hm] at hlt
+  linarith
+
 /-- **Neutron `β⁻` decay is allowed**: `n → p e ν̄`, with
 `m_p + m_e < m_n` from the certified mass enclosures. -/
 theorem neutron_beta :
@@ -284,14 +296,15 @@ mass); every other species keeps its certified mass. -/
 noncomputable def massWith (mν : ℝ) : Species → ℝ
   | .neutrino => mν
   | .antineutrino => mν
+  | .photon => mν
   | s => s.mass
 
 theorem massWith_neutrino (mν : ℝ) : massWith mν .neutrino = mν := rfl
 
 theorem massWith_antineutrino (mν : ℝ) : massWith mν .antineutrino = mν := rfl
 
-theorem massWith_of_ne (mν : ℝ) {s : Species} (h : s ≠ .neutrino) (h' : s ≠ .antineutrino) :
-    massWith mν s = s.mass := by cases s <;> simp_all [massWith]
+theorem massWith_of_ne (mν : ℝ) {s : Species} (h : s ≠ .neutrino) (h' : s ≠ .antineutrino)
+    (hp : s ≠ .photon) : massWith mν s = s.mass := by cases s <;> simp_all [massWith]
 
 end Species
 
@@ -300,8 +313,8 @@ noncomputable def pMassWith (mν : ℝ) (ds : List Species) : ℝ :=
   (ds.map (Species.massWith mν)).sum
 
 /-- **Every non-neutrino species weighs at least `1`** (`m_e`). -/
-theorem one_le_mass_of_neutrino_ne {s : Species} (h : s ≠ .neutrino) (h' : s ≠ .antineutrino) :
-    1 ≤ Species.mass s := by
+theorem one_le_mass_of_neutrino_ne {s : Species} (h : s ≠ .neutrino) (h' : s ≠ .antineutrino)
+    (hp : s ≠ .photon) : 1 ≤ Species.mass s := by
   cases s <;> simp_all [Species.mass]
   all_goals
     first
@@ -323,7 +336,7 @@ theorem massWith_ge (mν : ℝ) (h1 : mν ≤ 1) (s : Species) :
     mν ≤ Species.massWith mν s := by
   cases s <;> simp only [Species.massWith] <;> first
     | exact le_refl mν
-    | exact le_trans h1 (one_le_mass_of_neutrino_ne (by simp) (by simp))
+    | exact le_trans h1 (one_le_mass_of_neutrino_ne (by simp) (by simp) (by simp))
 
 /-- A decay is kinematically allowed in the massive ledger. -/
 def ParticleDecayWith (mν : ℝ) (p : Species) (ds : List Species) : Prop :=
