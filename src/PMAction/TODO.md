@@ -43,7 +43,14 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   singlet reads only through its reference (KA `ColourMap`, PMHadrons `SingletReference`). If a
   colour distinction costs more than a spin distinction, every spin-1 pair costs extra: the Δ (three
   spin-1 pairs) lies above the N (`1.5` on average), and Σ above Λ (Λ's `ud` pair has spin 0). Both
-  signs are right. Open: the two prices, and the electron check written as the same rule.
+  signs are right. The pair weights follow from `⟨σᵢ·σⱼ⟩` (spin-1 fraction `(s + 3)/4`): N `1.5`,
+  Δ `3`, Λ (ud `0`, us and ds `0.75` each), Σ (ud `1`, us and ds `0.25`), Ξ (ss `1`, us `0.25` ×2).
+  With each part read at its share of the whole (the price per costly pair scales as `1/(mᵢmⱼ)`, as
+  the moments do) and one input, Δ − N (Breit–Wigner): Σ − Λ `70` MeV (data `77.5`, −10%), Σ* − Σ
+  `188` (`191`, −2%), Ξ* − Ξ `188` (`215`, −13%) (`tools/baryon_distinction_count.py`). So the
+  rule carries the whole spin pattern of the octet and decuplet. Open: the absolute price per costly
+  ud pair, `κ = 195` MeV `= 382 mₑ` (2.8 lines `πΔ`), from what a colour distinction read through
+  the reference costs against a spin distinction; and the electron case written as the same rule.
 
 ## Open in the continuum, finite on the substrate
 

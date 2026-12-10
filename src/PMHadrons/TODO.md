@@ -29,6 +29,9 @@ composite holds). So three open items are one upstream piece:
    in PersistenceMechanics. Then read, one case at a time: electrons (reproduce `HundRule`), nucleon
    links (reproduce `IsospinLedger`'s `4` and `1`), quarks in a colour singlet (colour antisymmetric,
    so spin–flavour symmetric: like pair 3 states, unlike 4), and the orientation orbit (§2).
+   Progress (2026-12-10): the closed-composite orientation case is derived
+   (`HadronForm.stream_cover_returns`); the distinction rule gives the octet and decuplet spin pattern
+   from Δ − N alone (PMAction TODO; `tools/baryon_distinction_count.py`); the absolute price is open.
    Check first: naive state counts do not split N from Δ (same flavours); the split must come from
    which coincidences cost a distinction event in the singlet, and its sign must come out with Δ
    above N (Hund's sign is the opposite for electrons: colour antisymmetry is the difference).
