@@ -51,9 +51,10 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
     the nucleon's: lattice puts K⁺ − K⁰ at about `−6` MeV of content and `+2` of EM). The content per
     d is not universal across baryons (Σ⁻ − Σ⁺ is mostly content, about 4 MeV per d), so `D` is the
     nucleon's value, not a quark mass.
-- **Magnetic inertia (Impedance row for an external probe).** A part's magnetic inertia is its
-  share of the whole, `M/3` (Capacity Partitioning of the whole's mass reading, read at the whole's
-  interface), not its own mode energy. As a theorem. Test numbers are in the OVERVIEW.
+- **Magnetic inertia.** In place as `MagneticShare` (core moments `3` and `−2 m_p/m_n`, with the
+  named reading that a probe reads each part at the whole's share). Left: derive that reading from
+  the interface (the parts have no mass reading of their own, FC `ReadoutScale`), and the pion
+  cloud's part in Lean.
 - **Closed hold reading.** `ClosedHold` takes "a closed composite regulates its boundary
   coordinates" as a named reading; derive it from `no_flux_admissible` (owning the sphere means
   regulating its two boundary references).
