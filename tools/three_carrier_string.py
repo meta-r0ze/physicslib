@@ -13,10 +13,10 @@ Compared at fixed one-carrier size (the charge radius fixes the size, so pair qu
 scaled by the one-body rms): same-site pair probability (sets <delta>) and <1/r>.
 
 Result (sigma_link = 2.67/a): same-site probability 0.65 against 0.053 free; at fixed one-body rms
-<delta> is 2.5x the free value and <1/r> 1.3x. Scaling the colour-magnetic N-Delta estimate
-(about 70 MeV with inertia M/3 and independent carriers) by 2.5 gives about 175 MeV; with the pion
-cloud (0-90 MeV) this reaches the 270-293 MeV range. The isospin splittings' <1/r> stays about 3x
-short. Scalar model: spin and the Dirac structure are left out; t is matched, not derived.
+<delta> is 2.5x the free value and <1/r> 1.3x. Superseded by tools/three_carrier_string_dirac.py:
+with Dirac carriers and the nucleon's mass budget, the derived-strength string costs about 1.5 GeV,
+and the string the mass allows (about 0.05/a) gains under 10%. Scalar model: spin and the Dirac
+structure are left out; t is matched, not derived.
 
 Usage: python3 tools/three_carrier_string.py   (numpy only)
 """

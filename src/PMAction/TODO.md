@@ -20,12 +20,14 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   the colour field between the carriers (the singlet's pairs attract, and one flux link costs
   `2.67 ħc/a`), not only at the wall. One-carrier densities can stay as they are while pairs sit
   closer, so `g_A`, the radius and μ need not move.
-  First test (`tools/three_carrier_string.py`, scalar model): three walkers in the cube with the
-  singlet's flux lines between them at the derived `2.67/a` per link (Y junction, least lattice
-  length), hop matched to `E₀`. At fixed one-body size, `⟨δ⟩` rises 2.5× and `⟨1/r⟩` 1.3×. That
-  takes the colour-magnetic N–Δ from about 70 to about 175 MeV (with the pion cloud, 0–90 MeV, into
-  the 270–293 range); the Coulomb `⟨1/r⟩` stays about 3× short of the isospin fit. Next: connect
-  the proved junction length (`SingletJunction.junction_attained`) to the Dirac-carrier execution (spin, `Σ_z`), so `g_A`, μ and N–Δ come from one state.
+  Tested (2026-12-10, `tools/three_carrier_string_dirac.py`, Dirac carriers, no pair creation,
+  junction length from `SingletJunction`): at the derived `2.67/a` per link the carriers cluster
+  (`⟨δ⟩` 28× at fixed size) but the energy rises about 1.5 GeV. The free carriers already give the
+  binding (`3E₀ = 720` MeV against `M_N − 3` lines `= 732` MeV at the radius' `a`), so mass and radius
+  allow an interior string of at most about `0.05/a`, where `⟨δ⟩` gains under 10%. So the bag
+  reading stands, and the colour string between the carriers is not the missing pair density.
+  Open: what else raises the pair quantities (or whether the gap is in the coupling, not the
+  density).
 
 ## Open in the continuum, finite on the substrate
 
