@@ -17,8 +17,11 @@ A nested gated-clock convention would instead use
 
 `period = workload · Δ`.
 
-This module proves the two conventions and their ratio, so the modeling choice
-is explicit rather than hidden.
+This module proves the two conventions and their ratio. The capacity convention is
+PersistenceMechanics' parallel-channel rule: `⌊min(Z,N)/2⌋` alpha channels, each attempting
+once per period, add their rates (`alphaAttempt_parallel`, `Rates.parallelRate`). The nested
+convention is serial gating (`ClockHierarchy`): it would need each channel to wait on the others.
+Open: derive that the alpha channels share no gate (they are independent).
 -/
 
 noncomputable section
@@ -63,6 +66,14 @@ theorem alpha_capacity_vs_nested_ratio {p : Nuclide}
   rw [alphaAttempt_eq_inv_capacityPeriod hZ hN]
   unfold alphaNestedAttempt
   exact capacity_vs_nested_ratio (alphaWorkload_pos hZ hN)
+
+/-- **The capacity convention is parallel channels**: the alpha attempt is the parallel rate of
+`⌊min(Z,N)/2⌋` channels, each with the per-period flux. -/
+theorem alphaAttempt_parallel (p : Nuclide) :
+    alphaAttempt p =
+      PersistenceMechanics.Rates.parallelRate (List.replicate (min p.Z p.N / 2) alphaFlux) := by
+  unfold alphaAttempt alphaWorkload alphaCapacity PersistenceMechanics.Rates.parallelRate
+  rw [List.sum_replicate, nsmul_eq_mul]
 
 /-- Concrete check of the example hierarchy `10 · 2 · 6 · 43`. -/
 theorem nestedPeriod_10_2_6 : nestedPeriod [10, 2, 6] = 5160 := by

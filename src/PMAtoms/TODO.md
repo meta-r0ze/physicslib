@@ -44,7 +44,7 @@ stable, `NuclearRegime`/`PersistenceSelection`) is a comparison, not a result.
 - Derive screening and the electron fill order used by the atomic configurations.
 - Keep continuum comparisons until each E8 replacement has a numerical counterpart. Mark
   candidate modules experimental and keep the measured residuals in `OVERVIEW.md` §Comparison.
-- Choose the alpha-attempt clock convention (capacity vs nested).
+- The alpha attempt is the parallel-channel rule (`AlphaClockComparison.alphaAttempt_parallel`); the nested convention is serial gating. Open: derive that the `⌊min(Z,N)/2⌋` alpha channels share no gate.
 
 
 ## Six-pillar necessity: execution bridges still open
