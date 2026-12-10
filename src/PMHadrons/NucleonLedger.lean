@@ -1,6 +1,7 @@
 import PMHadrons.ClosedHold
 import PMHadrons.SingletReference
 import PMHadrons.NucleonInterface
+import PMSubstrate.PillarValues
 
 /-!
 # The nucleon ledger by the three nested systems
@@ -49,6 +50,32 @@ def binding : Nucleon → ℝ
       PMSubstrate.marginTerm PMSubstrate.baseline / (chi : ℝ)
   | .neutron => ((sigma : ℝ) - (chi : ℝ)) * PMSubstrate.tollTerm PMSubstrate.baseline -
       PMSubstrate.marginTerm PMSubstrate.baseline
+
+/-- The binding row's overhead per tick. Like the muon's overhead
+(`PMFermionConstants.RowRecord.muonBinding_eq`), it consists of Toll and Margin terms.
+It is positive and below `1/100` per tick (`nucleonBinding_pos`, `nucleonBinding_lt`).
+It is far below one line per tick. These terms do not supply the binding's eleven
+lines (`MesonLines.nucleon_binding_lines`); those lines carry the cone's phase. -/
+def nucleonBinding (n : Nucleon) : ℝ := binding n / (Delta : ℝ)
+
+/-- The proton and neutron overheads per tick, expanded from their binding rows. -/
+theorem nucleonBinding_eq (n : Nucleon) :
+    nucleonBinding n = (match n with
+      | .proton => (sigma : ℝ) * PMSubstrate.tollTerm PMSubstrate.baseline -
+          PMSubstrate.marginTerm PMSubstrate.baseline / (chi : ℝ)
+      | .neutron => ((sigma : ℝ) - (chi : ℝ)) * PMSubstrate.tollTerm PMSubstrate.baseline -
+          PMSubstrate.marginTerm PMSubstrate.baseline) / (Delta : ℝ) := by
+  cases n <;> rfl
+
+/-- Both binding overheads are strictly positive at the exact substrate pillar values. -/
+theorem nucleonBinding_pos (n : Nucleon) : 0 < nucleonBinding n := by
+  cases n <;> norm_num [nucleonBinding, binding, PMSubstrate.tollTerm_val,
+    PMSubstrate.marginTerm_val, sigma_eq, chi_eq, Delta_eq]
+
+/-- The overhead is below one hundredth per tick for either nucleon. -/
+theorem nucleonBinding_lt (n : Nucleon) : nucleonBinding n < 1 / 100 := by
+  cases n <;> norm_num [nucleonBinding, binding, PMSubstrate.tollTerm_val,
+    PMSubstrate.marginTerm_val, sigma_eq, chi_eq, Delta_eq]
 
 /-- The nucleon ledger: one term per system row. -/
 def ledger (n : Nucleon) : ℝ := hold + reference + covering + boundary n + binding n

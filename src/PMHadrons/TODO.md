@@ -14,12 +14,10 @@ three nested rules (`PersistenceMechanics.CapacityPartitioning`, `ReversibleEnco
 `ImpedanceMatching`), and the whole's own record. `NucleonInterface.nucleon` already instantiates it.
 The OVERVIEW table "The composite as three nested systems" lists what is placed where. Open, in order:
 
-- **`NucleonLedger` (in place, 2026-12-10).** The ledger as `hold + reference + covering +
-  boundary + binding`, equal to `CompositeMasses.proton`/`neutron`; hold, reference and covering
-  are tied to their derivations. The Toll and Margin terms are the binding's overhead (System 1),
-  as the muon's are (FC `RowRecord.muonBinding_eq`); the whole's record carries persistence, not
-  mass. Left: the `boundary` and `binding` rows are named terms; n − p lives only in those two rows
-  (`neutron_minus_proton_systems`).
+- **Boundary and binding mechanisms.** Derive the named `NucleonLedger.boundary` and
+  `binding` rows. Only these rows contribute to `neutron_minus_proton_systems`.
+  The Toll/Margin overhead per tick is positive and below `1/100` (`nucleonBinding_pos`,
+  `nucleonBinding_lt`); it does not explain the cone phase carried by the eleven binding lines.
 - **Impedance row (electric).** The proton's charge load `−α(D+1/D)` (its flux crosses the boundary,
   `proton_flux_no_floor`) and the neutron's `σ/2` stand in the same slot. Derive the coefficient and
   read `σ/2` as the neutral case, or place it elsewhere. The meson coefficient `α(σ−χ)/χ` is the same
