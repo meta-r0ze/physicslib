@@ -254,6 +254,28 @@ instance : PersistenceMechanics.PillarNecessity.ProtocolReading StreamBinding wh
 theorem one_marker_binding_coherent : (StreamBinding.mk (arcMarkers 43)).Coherent :=
   refresh_reverses
 
+/-- **A refresh-reversed direction is not held.** A held reading is re-established every refresh
+(PersistenceMechanics `StateIdentity`). Under a coherent stream binding every refresh reverses every
+port, so a reading of the port's direction that the refresh leaves unchanged takes one value on both
+directions: the two directions are one state. -/
+theorem coherent_held_const {H : Type*} (b : StreamBinding) (hb : b.Coherent) (h : Bool → H)
+    (hinv : ∀ p : Ports, h ((step b.marker)^[43] p).2 = h p.2) (x y : Bool) : h x = h y := by
+  have hf : ∀ z : Bool, h (!z) = h z := fun z => by
+    have e := hinv (0, z)
+    rw [hb (0, z)] at e
+    exact e
+  cases x <;> cases y
+  · rfl
+  · exact (hf false).symm
+  · exact hf false
+  · rfl
+
+/-- **Without the marker every direction reading is re-established**: the refresh returns every
+port (`no_marker_returns`), so the direction itself can be held. -/
+theorem no_marker_direction_held {H : Type*} (h : Bool → H) (p : Ports) :
+    h ((step (fun _ => false))^[43] p).2 = h p.2 := by
+  rw [no_marker_returns]
+
 /-- Genuine similarity by a permutation basis, not just equality of eigenvalue counts. -/
 theorem one_conjugacy : Matrix.reindex oneChart.symm oneChart.symm oneWall = cycleMatrix 86 := by
   ext i j

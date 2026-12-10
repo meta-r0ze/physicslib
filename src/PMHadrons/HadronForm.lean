@@ -4,6 +4,7 @@ import PMFermionConstants.MassHop
 import PMHadrons.NucleonBase
 import PMHadrons.HadronRest
 import PMFermionConstants.SupportDimension
+import PMKAutomaton.WallRestPhase
 
 /-!
 # The hadron template's switches, read from the composite
@@ -224,6 +225,25 @@ theorem coverReturns_proton : (coverReturns proton).card = 2 := by
 
 theorem coverReturns_pion0 : (coverReturns pion0).card = 1 := by
   rw [coverReturns_card]; simp [orientationOrbit, pion0_open]
+
+/-- **A closed composite does not hold a part's cover orientation**, derived. Its binding is the
+owned boundary's stream coupling (the nucleon's covering `−πD` is two such covers; FC
+`RowRecord.muon_stream_binding_holds` for one), and a coherent stream binding reverses every port each
+refresh (KA `WallRestPhase.refresh_reverses`). A held reading is re-established every refresh, so it
+takes one value on both orientations (`WallRestPhase.coherent_held_const`), and both orientations are
+valid returns: two. -/
+theorem stream_cover_returns {H : Type*} [DecidableEq H] (b : PMKAutomaton.WallRestPhase.StreamBinding)
+    (hb : b.Coherent) (h : Bool → H)
+    (hinv : ∀ p : PMKAutomaton.WallRestPhase.Ports,
+      h ((PMKAutomaton.WallRestPhase.step b.marker)^[43] p).2 = h p.2) :
+    (PersistenceMechanics.StateIdentity.validReturns h Finset.univ true).card = 2 := by
+  have hc : ∀ c, h c = h true := fun c =>
+    PMKAutomaton.WallRestPhase.coherent_held_const b hb h hinv c true
+  have e : PersistenceMechanics.StateIdentity.validReturns h Finset.univ true = Finset.univ := by
+    ext c
+    simp [PersistenceMechanics.StateIdentity.validReturns, hc c]
+  rw [e]
+  simp
 
 /-- **The line-part cost.** A moving (line) part covers both time orientations along its line and
 holds the `σ` interaction directions (`StrangeCarrier.lineFootprint_eq`), one cell each. Read up to

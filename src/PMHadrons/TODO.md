@@ -119,10 +119,14 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
 
 ## 2. The template's switches
 
-- **Line-part rule.** The orbit is now a count of valid returns (`HadronForm.coverReturns_card`,
-  PersistenceMechanics `StateIdentity`). Left: derive which orientation readings a composite holds
-  from its own record (closed: the owned boundary's two orientations are one state; open: the
-  moving part's signed cover), instead of reading it from `Closes`.
+- **Line-part rule.** The orbit is a count of valid returns (`HadronForm.coverReturns_card`), and
+  the closed case is now derived (`HadronForm.stream_cover_returns`): a closed composite's binding is
+  its boundary's stream coupling, a coherent stream binding reverses every port each refresh (KA
+  `WallRestPhase.refresh_reverses`), and a held reading, re-established every refresh, takes one value
+  on both orientations (`WallRestPhase.coherent_held_const`): two valid returns. The open case: with
+  no marker the refresh returns every port (`no_marker_direction_held`), so the direction can be held:
+  one. Left: state in Lean that the nucleon's binding is a coherent `StreamBinding` (its `−πD` is two
+  covers) and that a meson's binding has no marker; then `coverReturns` no longer reads `Closes`.
 - **Isospin family.** Test any rule for the rests on the Coleman–Glashow relation
   `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data: `6.85` against `6.79` MeV) before deriving single rests.
 
