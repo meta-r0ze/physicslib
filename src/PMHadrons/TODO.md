@@ -24,27 +24,27 @@ Open, in order:
    `0.64×`; and Ξ* − Ξ `215` > Σ* − Σ `191`, where it predicts them equal (`199`). A pair with a
    strange part pays more than `1/m_s` gives when its partner is heavy or strange. K* − K (`+0.1%`)
    and Σ − Λ fit, so the light–strange meson case is right; find the rule that also gives these.
-6. **Meson hold and spin.** HadronForm's open composite pays the line part `σℓ` cells (orbit 1):
+2. **Meson hold and spin.** HadronForm's open composite pays the line part `σℓ` cells (orbit 1):
    K − π hold step `σα⁻¹ = 350.1` MeV. `SpinFlip` gives K − π as `(σ/2)α⁻¹ + (27/4)(1 − r)` lines
    `= 175.1 + 167.1`. Test whether the open composite's second `σ/2` is the spin credit, one
    template for both kinds.
-7. **The nucleon's own spin credit.** In `SpinFlip` the nucleon carries `−3` units, `−9/4` lines
+3. **The nucleon's own spin credit.** In `SpinFlip` the nucleon carries `−3` units, `−9/4` lines
    (`−155` MeV), and the Δ `+9/4`. Place them in `NucleonLedger` (which row holds the spin price?)
    and write the Δ's ledger.
-2. **Δ⁺⁺ closure.** `Closes` assigns covers by flavour (u one orientation, d both). Evaluate
+4. **Δ⁺⁺ closure.** `Closes` assigns covers by flavour (u one orientation, d both). Evaluate
    `decide (Closes [u 0, u 1, u 2])`: if u's closing orientation does not depend on its colour,
    Δ⁺⁺ (uuu) gets net cover `(3, 0)` and is booked open, as a meson. The covers are spin-half covers
    (`PairSpin`); find the assignment that closes every baryon and no meson (a per-part orientation
    choice for u closes uuu and leaves every current case unchanged).
-3. **One unit shared over rows** (`symmetric_share`, in PersistenceMechanics): the pion's
+5. **One unit shared over rows** (`symmetric_share`, in PersistenceMechanics): the pion's
    `1/(ν−χ)`, K⁰'s `χπ/(ν−χ)`, the `1/D` in the proton's `D + 1/D`.
-4. **Two currencies are two systems** (substrate per-cell Toll/Margin vs FC's interface reflection
+6. **Two currencies are two systems** (substrate per-cell Toll/Margin vs FC's interface reflection
    `a/(1−a)`), and with it the `Δ²` label.
-5. **Content and electromagnetism** (`D` per d, `(σ−χ)/χ`, `σ + D`). The isospin splittings need an
+7. **Content and electromagnetism** (`D` per d, `(σ−χ)/χ`, `σ + D`). The isospin splittings need an
    EM pair energy about 4× the independent carriers' `⟨1/r⟩` (§1); the charged pion's EM self-energy
    is already a count (`σ + D`). Test whether EM pair energies in a hadron are counted like the spin
    flip (lines full), not computed from a density.
-6. **Mesons from scratch.**
+8. **Mesons from scratch.**
 
 ## 1. The ledger from the three nested systems (main line)
 
