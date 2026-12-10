@@ -2,6 +2,7 @@ import PMHadrons.Nucleon
 import PMHadrons.Particle
 import PMHadrons.CompositeMasses
 import PMHadrons.HadronRest
+import PMHadrons.SingletReference
 import PMHadrons.MesonMasses
 import PMHadrons.Occupancy
 import PMHadrons.StrangeCarrier

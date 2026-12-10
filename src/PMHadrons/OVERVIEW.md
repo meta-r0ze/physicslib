@@ -29,7 +29,7 @@ means one pillar term per slot for the whole, each switched by a fact about the 
 **Key variables.** Substrate `D, Δ, σ, χ, ν` and `α⁻¹`, Toll, Margin (derived). Switches `Closes`,
 `Charged`, `ℓ` (read from the parts). Carrier: cube edge `3` (derived), `E₀`, `⟨Σ_z⟩`, rms
 (numerical), spacing `a = 0.692` fm (from `r_p`, a stated reading). Cloud: `f_π = v/1890`, `m_π`.
-Open: the colour coupling at the cube scale (`α_s ≈ 4.5` needed for N–Δ), the common colour read
+Open: N–Δ (in the Δ's own core; colour and the pion cloud price at most about 120 MeV), the common colour read
 scale `μ*` (about `2.5` GeV), and the six rests.
 
 ## Place in the tower
@@ -151,6 +151,7 @@ cycle) and an open one lines (cells).
 | `Occupancy` | minimum-room principle (`minOccupancy_le`, `not_persistent_of_card_lt`); colour neutrality ⇒ ≥ `χ = 2` carriers (`two_le_length_of_colourNeutral`, `occupancy_ge_two_of_colourNeutral`); derived-or-tied (`tied_minimal_of_moved`) | the persistence predicate; the kaon's extra `σ` |
 | `StrangeCarrier` | the kaon's extra `σ` identified as the **Protocol** interaction-direction / embedding-address count: `lineFootprint_eq` (a line carrier holds `σ` addresses), `lineFootprint_compl` (`residual_card`), `occupied_add_residual` (`σ + (R_M−σ) = R_M`), `residual_eq` (`R_M−σ = 167`), the canonical PMConstants **direction register** (`CarrierDirectionRegister.directionRegister`, `directionRegister_card`, `line_register_card`), `mesonOccupancy` / `mesonOccupancy_eq_register` (`pion_occupancy = χ`, `kaon_occupancy = χ+σ`); the meson masses as template + rest are `HadronForm`'s (`open_hold_eq`) | — (dir register: a line carrier holds the whole `σ` direction register, as a boundary holds its orientations) |
 | `NucleonBase` | the nucleon base `Δ²` charges the causal cone as whole events: `causalCone_eq_sq` (`causal_cone_card`), `causalCone_eq = 1849`, `base_eq_causalCone`, `proton_eq_causalCone`; the residual's `πD` is the covering its `ud` pair runs, `2πχ` (`base_residual_pair_covering`, `residual_is_pair_run`; FC `LightPair`) | — (a pillar count, derived) |
+| `SingletReference` | the nucleon's `−1/D` is the Map share of its colour reference: an allocation no row permutation changes gives each of `N` rows `v/N` (`symmetric_share`); one reference cell costs one event (`cell_cost`); counted once over the `D` colour rows (FC `SectorMap.shared_once`) each row's share is `1/D`, and A's row carries `−1/D = HadronRest.inverseD` (`singlet_reference_share`, `base_eq_share`) | A's ledger books one row of B's grid (reading of FC `ColourLocalization`) |
 | `NucleonInterface` | the nucleon as a `PMAction.Execution.CompositeExecution`: its cone is a phase of `Delta` per tick (`nucleon_phase`); with one line per part, a persisting nucleon's binding has capacity above `10 pi` (`nucleon_binding_capacity`): the binding holds its own lines, so the occupancy, not the constituents, sets the mass; three parts' total colour triality is readable, one part's is not (`three_parts_total_readable`, `one_part_total_unreadable`); no flux out is admissible (`no_flux_admissible`); charge and baryon number are absolute labels, sums of the parts' channel eigenvalues (`nucleon_labels`); the persisting proton's electric flux has no floor (`proton_flux_no_floor`); assembled from three light records with `nucleon_persists` | readings: overhead = the cone; one line per part; labels in `ZMod 3` |
 | `AxialCount` | `g_A` step 1, the nucleon's spin-flip count on the 64 three-carrier states: vector `1` (`vector_count`), axial `5/3` (`axial_count`, `axial_ratio`), `5/3 = σ/(σ−χ)` (`axial_ratio_eq_invariants`); the measured `1.2754` is `0.765` of it | step 2, the reduction from confined motion |
 | `SpinFlavour` | the SU(6) spin-flavour algebra on three quarks with literal vectors: `sumG2` (`ΣG²`), `sumG2_proton = 57/16`, `sumG2_delta = 33/16`, `neutron_margin_pos`, `pion_margin_pos`; the double-commutator checks are in `tools/slow/SpinFlavourDC.lean` (outside the build) | the nucleon/Δ split (OVERVIEW, "Six pillars at the hadron level") |
@@ -167,9 +168,9 @@ Roles from the pillar mechanisms (`PersistenceMechanics.Pillars`) and the shell 
 
 | Pillar | Nucleon | Pion (`π±`) | Δ, virtual pion |
 | --- | --- | --- | --- |
-| Capacity | its own lines: the binding holds more than ten (`NucleonInterface.nucleon_binding_capacity`); the cube's 27 sites, 20-state ground cohort | `χ = 2` cells (`pion*_cells`) | the virtual pion draws on its host |
-| Map | the colour-singlet reference held inside the wall (`ColourSinglet`) | its own pair singlet | its own pair singlet, not the host's closure |
-| Protocol | exchange among the three carriers keeping the symmetric spin–flavour state (`AxialCount`: the `5/3` count) | quark–antiquark exchange | one exchange event between host carriers; N–Δ is a Protocol value |
+| Capacity | the held cone `Δ²` (FC reads a held region as Capacity; `NucleonBase` names it Margin's cone: one label must go, TODO); its own lines: the binding holds more than ten (`NucleonInterface.nucleon_binding_capacity`); the cube's 27 sites, 20-state ground cohort | `χ = 2` cells (`pion*_cells`) | the virtual pion draws on its host |
+| Map | the colour-singlet reference: one in-band cell shared by the `D` colour rows, `−1/D` on the ledger (`SingletReference`) | its own pair singlet | its own pair singlet, not the host's closure |
+| Protocol | exchange among the three carriers keeping the symmetric spin–flavour state (`AxialCount`: the `5/3` count) | quark–antiquark exchange | one exchange event between host carriers |
 | Toll | emission at the boundary (`TollGovernor`, weight `tollTerm`) | its weak decay | open: does a pion that leaves and returns pay Toll? |
 | Governor | per-slot persistence `χ/Δ` | per-slot `χ/Δ` | — |
 | Margin | the causal cone `Δ²` (`NucleonBase`); no cheaper state with its charges | positive (lightest hadron) | negative: `N + π` lies 153 MeV below the Δ, so the Δ does not persist |

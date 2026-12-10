@@ -82,12 +82,12 @@ with the pillar the repo already gives it (source), or none:
 | Pillar | Proton | Neutron | π⁰ | π⁺ | K⁰ | K⁺ | FC row template (derived rows) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Capacity (hold) | `Δ²` | `Δ²` | `χ` cells | `χ` cells | `χ+σ` cells | `χ+σ` cells | held provision `P − 1` |
-| Map | — | — | (in the `χ` cells) | (same) | (same) | (same) | reference credit `−χ` (owned boundary) |
+| Map | `−1/D` (`SingletReference`) | `−1/D` (`SingletReference`) | (in the `χ` cells) | (same) | (same) | (same) | reference credit `−χ` (owned boundary) |
 | Protocol | `−πD = −2πχ` (pair covering saved) | same | — | — | (`σ` cells) | (`σ` cells) | holonomy `−πχ`; return saving |
 | Toll | `σ·tollTerm` | `(σ−χ)·tollTerm` | — | — | — | — | legs `·a/(1−a)` |
 | Governor | — | — | — | — | — | — | carried suppression |
 | Margin | `−marginTerm/χ` | `−marginTerm` | — | — | — | — | `margin P = Δ·marginTerm/P` |
-| no pillar | `−1/D`, `−α(D+1/D)` | `−1/D`, `+σ/2` | `−χσ`, `+1/(ν−χ)` | + `σ`, `D`, `−α(σ−χ)/χ` | `−σ`, `Dσ`, `−2π/(ν−χ)` | `−σ`, `Dπ`, `−1/√2`, `−α(σ−χ)/χ` | — |
+| no pillar | `−α(D+1/D)` | `+σ/2` | `−χσ`, `+1/(ν−χ)` | + `σ`, `D`, `−α(σ−χ)/χ` | `−σ`, `Dσ`, `−2π/(ν−χ)` | `−σ`, `Dπ`, `−1/√2`, `−α(σ−χ)/χ` | — |
 
 Findings:
 
@@ -106,8 +106,12 @@ Findings:
 Next: decide (by constraint, not choice) whether a composite's whole uses FC's row template with
 switches read from the composite. Under that template the nucleon is
 `Δ² − 1 − χ − 2πχ + legs·a/(1−a) + Δ·marginTerm/Δ²`, `1833.43 + 0.007 legs` against `1836.15`: a
-remainder near `2.7 mₑ`. The empty slots (Governor everywhere, Margin and Toll for mesons) are where
-a missing colour-read system would show.
+remainder near `2.7 mₑ`. The empty slots (Governor everywhere, Margin and Toll for mesons) are not
+a missing colour system (see "Is there a colour system at the hadron level?").
+**Done (2026-12-10):** the nucleon Map slot is `−1/D`, the singlet reference share
+(`SingletReference.singlet_reference_share`; named premise: A's ledger books one row of B's grid).
+FC's `−1 − χ` does not apply to a closed singlet: its reference is in-band and colour restores no
+boundary reference (`BoundaryCredits.colour_requires_nothing`). The `2.7 mₑ` remainder is this term.
 
 ## The colour system (tests, 2026-12-10)
 
