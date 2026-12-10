@@ -46,7 +46,7 @@ def mass : Species → ℝ
   | .antimuon => PMFermionConstants.Values.muon
   | .tau => PMFermionConstants.Values.tau
   | .pion0 => PMHadrons.CompositeMasses.pion0
-  | .pionPlus => PMHadrons.MesonMasses.pionPlus
+  | .pionPlus => PMHadrons.CompositeMasses.pionPlus
   | .kaon0 => PMHadrons.CompositeMasses.kaon0
   | .kaonPlus => PMHadrons.CompositeMasses.kaonPlus
 
@@ -122,7 +122,7 @@ theorem mass_nonneg : ∀ s : Species, 0 ≤ s.mass
   | .antimuon => le_of_lt (by simp [Species.mass]; linarith [PMFermionConstants.Values.muon_value.1])
   | .tau => le_of_lt (by simp [Species.mass]; linarith [PMFermionConstants.Values.tau_value.1])
   | .pion0 => le_of_lt PMHadrons.CompositeMasses.pion0_pos
-  | .pionPlus => le_of_lt (by simp [Species.mass]; linarith [PMHadrons.MesonMasses.pionPlus_value.1])
+  | .pionPlus => le_of_lt (by simp [Species.mass]; linarith [PMHadrons.CompositeMasses.pionPlus_value.1])
   | .kaon0 => le_of_lt PMHadrons.CompositeMasses.kaon0_pos
   | .kaonPlus => le_of_lt PMHadrons.CompositeMasses.kaonPlus_pos
 
@@ -241,7 +241,7 @@ theorem muon_decay :
 /-- **Charged-pion decay is allowed**: `π⁺ → μ⁺ ν`. -/
 theorem pionPlus_decay :
     ParticleDecay .pionPlus [.antimuon, .neutrino] := by
-  have hp := PMHadrons.MesonMasses.pionPlus_value
+  have hp := PMHadrons.CompositeMasses.pionPlus_value
   have hm := PMFermionConstants.Values.muon_value
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
   · decide +kernel
@@ -310,7 +310,7 @@ theorem one_le_mass_of_neutrino_ne {s : Species} (h : s ≠ .neutrino) (h' : s �
       | linarith [PMFermionConstants.Values.muon_value.1]
       | linarith [PMFermionConstants.Values.tau_value.1]
       | linarith [PMHadrons.CompositeMasses.pion0_value.1]
-      | linarith [PMHadrons.MesonMasses.pionPlus_value.1]
+      | linarith [PMHadrons.CompositeMasses.pionPlus_value.1]
       | linarith [PMHadrons.CompositeMasses.kaonPlus_value.1]
       | (unfold PMHadrons.CompositeMasses.kaon0
          rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq,

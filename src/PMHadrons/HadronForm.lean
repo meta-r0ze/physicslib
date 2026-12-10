@@ -202,7 +202,7 @@ holds the `σ` interaction directions (`StrangeCarrier.lineFootprint_eq`), one c
 the orientation orbit: `σ` cells in an open composite (the meson's `σℓ`), `σ/2` in a closed one. -/
 def lineCost (x : Composite) : ℝ :=
   (PMConstants.CarrierDirectionRegister.directions : ℝ) * (lineParts x : ℝ) / (orientationOrbit x : ℝ) *
-    MesonMasses.cellBudget
+    PMSubstrate.geometricIndex
 
 theorem lineCost_of_zero {x : Composite} (h : lineParts x = 0) : lineCost x = 0 := by
   simp [lineCost, h]
@@ -210,16 +210,16 @@ theorem lineCost_of_zero {x : Composite} (h : lineParts x = 0) : lineCost x = 0 
 open PMSubstrate.E8Values in
 /-- **The hold.** A closed composite holds the one-cycle causal cone, `Δ²` events
 (`NucleonBase.causalCone_eq_sq`), plus its line parts' cost; an open one holds `χ + σℓ` cells, each
-a minimal defect (`MesonMasses.cellBudget`), which is `χ` cells plus the line cost
+a minimal defect (`PMSubstrate.geometricIndex`), which is `χ` cells plus the line cost
 (`open_hold_eq`). -/
 def hold (x : Composite) : ℝ :=
   if Closes x then (NucleonBase.causalCone : ℝ) + lineCost x
-  else (StrangeCarrier.mesonOccupancy (lineParts x) : ℝ) * MesonMasses.cellBudget
+  else (StrangeCarrier.mesonOccupancy (lineParts x) : ℝ) * PMSubstrate.geometricIndex
 
 /-- **One line-part rule for both kinds.** An open composite's `χ + σℓ` cells are `χ` cells plus
 `lineCost` (orbit one). -/
 theorem open_hold_eq {x : Composite} (h : ¬ Closes x) :
-    hold x = (PMSubstrate.E8Values.chi : ℝ) * MesonMasses.cellBudget + lineCost x := by
+    hold x = (PMSubstrate.E8Values.chi : ℝ) * PMSubstrate.geometricIndex + lineCost x := by
   simp only [hold, lineCost, orientationOrbit, h, ↓reduceIte, StrangeCarrier.mesonOccupancy,
     StrangeCarrier.singletBase]
   push_cast
@@ -228,7 +228,7 @@ theorem open_hold_eq {x : Composite} (h : ¬ Closes x) :
 /-- **The closed hold with line parts**: cone plus `σℓ/2` cells. -/
 theorem closed_hold_eq {x : Composite} (h : Closes x) :
     hold x = (NucleonBase.causalCone : ℝ) +
-      (PMSubstrate.E8Values.sigma : ℝ) * (lineParts x : ℝ) / 2 * MesonMasses.cellBudget := by
+      (PMSubstrate.E8Values.sigma : ℝ) * (lineParts x : ℝ) / 2 * PMSubstrate.geometricIndex := by
   simp only [hold, lineCost, orientationOrbit, h, ↓reduceIte, PMConstants.CarrierDirectionRegister.directions]
   push_cast
   ring
@@ -300,33 +300,40 @@ theorem neutron_minus_proton_mev_bounds :
   unfold CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV
   constructor <;> nlinarith [h.1, h.2]
 
+theorem lineParts_pionPlus : lineParts pionPlus = 0 := by decide +kernel
+theorem lineParts_pion0 : lineParts pion0 = 0 := by decide +kernel
+theorem lineParts_kaonPlus : lineParts kaonPlus = 1 := by decide +kernel
+theorem lineParts_kaon0 : lineParts kaon0 = 1 := by decide +kernel
+
 theorem pionPlus_template :
-    MesonMasses.pionPlus = template pionPlus + HadronRest.restPionPlus.value := by
-  rw [MesonMasses.pionPlus_cells]
-  simp only [template, hold, covering, pionPlus_open, ↓reduceIte, pion_cells_from_parts.1,
-    MesonMasses.pionCells, PMSubstrate.E8Values.chi_eq, Nat.cast_ofNat, add_zero]
+    CompositeMasses.pionPlus = template pionPlus + HadronRest.restPionPlus.value := by
+  unfold template
+  rw [MesonMasses.pionPlus_cells, open_hold_eq pionPlus_open, lineCost_of_zero lineParts_pionPlus]
+  simp [covering, pionPlus_open]
 
 theorem pion0_template :
     CompositeMasses.pion0 = template pion0 + HadronRest.restPion0.value := by
-  rw [MesonMasses.pion0_cells]
-  simp only [template, hold, covering, pion0_open, ↓reduceIte, pion_cells_from_parts.2,
-    MesonMasses.pionCells, PMSubstrate.E8Values.chi_eq, Nat.cast_ofNat, add_zero]
+  unfold template
+  rw [MesonMasses.pion0_cells, open_hold_eq pion0_open, lineCost_of_zero lineParts_pion0]
+  simp [covering, pion0_open]
 
 theorem kaonPlus_template :
     CompositeMasses.kaonPlus = template kaonPlus + HadronRest.restKaonPlus.value := by
-  rw [MesonMasses.kaonPlus_cells]
-  simp only [template, hold, covering, kaonPlus_open, ↓reduceIte, kaon_cells_from_parts.1,
-    MesonMasses.kaonCells, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
-    Nat.cast_ofNat, add_zero]
-  norm_num
+  unfold template
+  rw [MesonMasses.kaonPlus_cells, open_hold_eq kaonPlus_open]
+  simp only [covering, kaonPlus_open, ↓reduceIte, lineCost, orientationOrbit, lineParts_kaonPlus,
+    PMConstants.CarrierDirectionRegister.directions]
+  push_cast
+  ring
 
 theorem kaon0_template :
     CompositeMasses.kaon0 = template kaon0 + HadronRest.restKaon0.value := by
-  rw [MesonMasses.kaon0_cells]
-  simp only [template, hold, covering, kaon0_open, ↓reduceIte, kaon_cells_from_parts.2,
-    MesonMasses.kaonCells, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
-    Nat.cast_ofNat, add_zero]
-  norm_num
+  unfold template
+  rw [MesonMasses.kaon0_cells, open_hold_eq kaon0_open]
+  simp only [covering, kaon0_open, ↓reduceIte, lineCost, orientationOrbit, lineParts_kaon0,
+    PMConstants.CarrierDirectionRegister.directions]
+  push_cast
+  ring
 
 /-! ## Why a closed composite holds an area and an open one lines
 
@@ -377,7 +384,7 @@ in `Λ − N`. This is a prediction, not a ledger. -/
 
 theorem lambda0_template :
     template lambda0 = (PMSubstrate.E8Values.Delta : ℝ) ^ 2 +
-      (PMSubstrate.E8Values.sigma : ℝ) / 2 * MesonMasses.cellBudget -
+      (PMSubstrate.E8Values.sigma : ℝ) / 2 * PMSubstrate.geometricIndex -
         Real.pi * (PMSubstrate.E8Values.D : ℝ) := by
   unfold template
   rw [closed_hold_eq lambda0_closes, lineParts_lambda0, NucleonBase.causalCone_eq_sq]
@@ -389,7 +396,7 @@ theorem lambda0_template :
 theorem lambda0_template_mev :
     (1113.47878 : ℝ) < template lambda0 * CompositeMasses.me ∧
       template lambda0 * CompositeMasses.me < 1113.47879 := by
-  rw [lambda0_template, ← MesonMasses.αinv_eq_cellBudget]
+  rw [lambda0_template]
   have hg := CompositeMasses.g_b; have hp := CompositeMasses.pi_b
   unfold CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV
   rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.D_eq, PMSubstrate.E8Values.Delta_eq]

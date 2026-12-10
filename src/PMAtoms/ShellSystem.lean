@@ -102,21 +102,17 @@ theorem closure_is_mapBoundary :
 
 /-! ## The six-pillar budget per orbital -/
 
-theorem cellBudget_pos : (0 : ℝ) < PMHadrons.MesonMasses.cellBudget := by
-  rw [show PMHadrons.MesonMasses.cellBudget = PMSubstrate.geometricIndex from rfl]
-  linarith [PMSubstrate.geometricIndex_bounds.1]
-
-/-- Six-pillar cost of a filled orbital: `capacity` cells, each paying `cellBudget`. -/
+/-- Six-pillar cost of a filled orbital: `capacity` cells, each paying `α⁻¹`. -/
 noncomputable def orbitalBudget (o : NuclearOrbital) : ℝ :=
-  (o.occupation : ℝ) * PMHadrons.MesonMasses.cellBudget
+  (o.occupation : ℝ) * PMSubstrate.geometricIndex
 
 theorem orbitalBudget_pos (o : NuclearOrbital) (h : 1 ≤ o.occupation) : 0 < orbitalBudget o := by
   unfold orbitalBudget
-  exact mul_pos (by exact_mod_cast h) cellBudget_pos
+  exact mul_pos (by exact_mod_cast h) (by linarith [PMSubstrate.geometricIndex_bounds.1])
 
-/-- Each orbital's budget is `capacity × cellBudget` — all six pillars paid per cell. -/
+/-- Each orbital's budget is `capacity × α⁻¹` — all six pillars paid per cell. -/
 theorem orbitalBudget_eq (o : NuclearOrbital) :
-    orbitalBudget o = (o.occupation : ℝ) * PMHadrons.MesonMasses.cellBudget := rfl
+    orbitalBudget o = (o.occupation : ℝ) * PMSubstrate.geometricIndex := rfl
 
 /-! ## Candidate E8 spacings -/
 

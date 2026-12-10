@@ -86,8 +86,8 @@ lemma vud_sq_mul_shared :
 
 /-- π → μν with `|V_ud|²` in map and the shared margin. -/
 def pionChannelCKM : DecayChannel :=
-  { capacity := MesonMasses.pionPlus * PMFermionConstants.Values.muon ^ 2 *
-      (1 - (PMFermionConstants.Values.muon / MesonMasses.pionPlus) ^ 2) ^ 2 /
+  { capacity := CompositeMasses.pionPlus * PMFermionConstants.Values.muon ^ 2 *
+      (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 /
         (8 * Real.pi)
     map := PionWidth.pionDecayConstantE8 ^ 2 * PMFlavor.Values.vud ^ 2
     protocol := (PMConstants.Values.fermi 1) ^ 2
@@ -105,8 +105,8 @@ theorem pionChannelCKM_rate :
   simp only [neg_zero, Real.exp_zero]
   linear_combination
     ((PMConstants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
-      (MesonMasses.pionPlus * PMFermionConstants.Values.muon ^ 2 *
-        (1 - (PMFermionConstants.Values.muon / MesonMasses.pionPlus) ^ 2) ^ 2 /
+      (CompositeMasses.pionPlus * PMFermionConstants.Values.muon ^ 2 *
+        (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 /
           (8 * Real.pi))) * key
 
 /-- K → μν with `|V_us|²` in map and the same margin. -/

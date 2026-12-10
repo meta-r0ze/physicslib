@@ -21,7 +21,6 @@ open PMElementaryParticles
 
 open PMHadrons.CompositeMasses
 open PMFermionConstants.Values
-open PMHadrons.MesonMasses
 
 /-- Two-body phase space for `M → m1 + m2`. -/
 def twoBodyPhaseSpace (M m1 m2 : ℝ) : ℝ :=

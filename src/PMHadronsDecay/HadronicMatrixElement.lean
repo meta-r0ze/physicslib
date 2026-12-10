@@ -22,7 +22,6 @@ open PMElementaryParticles
 open PMHadronsDecay.CompositePhaseSpace
 open PMHadrons.CompositeMasses
 open PMFermionConstants.Values
-open PMHadrons.MesonMasses
 
 /-- `K⁺ → π⁺ π⁰` as a composite cohort. -/
 def kaonPionFinal : List Composite :=

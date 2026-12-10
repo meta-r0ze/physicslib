@@ -91,17 +91,9 @@ theorem governor_restricts {T : Type*} (B : Finset T) (keep : T → Prop) [Decid
     (B.filter keep).card ≤ B.card :=
   PMSubstrate.PersistenceCounts.restriction_lowers B keep
 
-/-! ## Both pillars are already in the cell cost -/
+/-! ## Both pillars are already in the cell cost
 
-/-- The composite's per-cell cost is the sum of all six pillars (`PMSubstrate.impedance`), so Toll
-and Governor are paid in every cell; the roles above are their *transition* manifestations. -/
-theorem cellBudget_eq_six :
-    PMSubstrate.impedance PMSubstrate.baseline =
-      PMSubstrate.capacityTerm PMSubstrate.baseline + PMSubstrate.mapTerm PMSubstrate.baseline +
-        PMSubstrate.protocolTerm PMSubstrate.baseline +
-          PMSubstrate.governorTerm PMSubstrate.baseline +
-            PMSubstrate.tollTerm PMSubstrate.baseline +
-              PMSubstrate.marginTerm PMSubstrate.baseline :=
-  rfl
+The composite's per-cell cost is the sum of all six pillars (`MesonMasses.geometricIndex_pillars`),
+so Toll and Governor are paid in every cell; the roles above are their *transition* manifestations. -/
 
 end PMHadrons.TollGovernor

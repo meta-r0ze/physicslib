@@ -1,5 +1,4 @@
 import PMFermionConstants.Values
-import PMHadrons.MesonMasses
 import PMHadrons.CompositeMasses
 import PMElementaryParticles.Values
 
@@ -19,7 +18,6 @@ The canonical rows (`PMFermionConstants.Values`) read muon about -2.3 sigma and 
 noncomputable section
 namespace E8PConstants.LeptonMassPulls
 open PMElementaryParticles.Values
-open PMHadrons.MesonMasses
 open PMHadrons.CompositeMasses
 
 theorem muon_tension : -2.3 < (PMFermionConstants.Values.muon - 206.7682827) / 0.0000046 ∧
@@ -44,7 +42,7 @@ theorem tau_tension : -0.03 < (PMFermionConstants.Values.tau * me - 1776.93) / 0
 
 theorem pionPlus_mass : |(pionPlus * me - 139.57039) / 0.00018| < 0.2 := by
   have hg := g_b; have ha := a_b
-  rw [pionPlus_ledger]
+  unfold pionPlus
   rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
     PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.D_eq]
   unfold me PMSubstrate.SIUnits.electronMassMeV
@@ -73,8 +71,7 @@ theorem kaon_inversion : 3.93 < (kaon0 - kaonPlus) * me ∧ (kaon0 - kaonPlus) *
 
 theorem pion_splitting : 4.5933 < (pionPlus - pion0) * me ∧ (pionPlus - pion0) * me < 4.5935 := by
   have ha := a_b
-  rw [pionPlus_ledger]
-  unfold pion0 me PMSubstrate.SIUnits.electronMassMeV
+  unfold pionPlus pion0 me PMSubstrate.SIUnits.electronMassMeV
   rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
     PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.D_eq]
   constructor <;> nlinarith [ha.1, ha.2]

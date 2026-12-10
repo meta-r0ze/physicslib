@@ -28,7 +28,7 @@ phase space, form factors, and radiative and isospin corrections are open.
 noncomputable section
 namespace PMHadronsDecay.KaonSemileptonic
 open PMHadrons
-open PMHadrons.CompositeMasses PMHadronsDecay.KaonWidth PMHadrons.MesonMasses
+open PMHadrons.CompositeMasses PMHadronsDecay.KaonWidth
 open PMElementaryParticles PMElementaryParticlesDecay
 
 /-- The mass-squared ratio for the neutral pion in this channel. -/

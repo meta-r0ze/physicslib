@@ -81,8 +81,8 @@ theorem neutron_margin_pos : 1 < CompositeMasses.neutron - CompositeMasses.proto
 
 /-- **The charged pion lies above the muon** (`m_π − m_μ > 0`, `m_e` units). -/
 theorem pion_margin_pos :
-    PMFermionConstants.Values.muon < MesonMasses.pionPlus := by
-  have hπ := MesonMasses.pionPlus_value
+    PMFermionConstants.Values.muon < CompositeMasses.pionPlus := by
+  have hπ := CompositeMasses.pionPlus_value
   have hμ := PMFermionConstants.Values.muon_value
   linarith [hπ.1, hμ.2]
 

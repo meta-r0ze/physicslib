@@ -28,7 +28,7 @@ open PMHadrons
 open PMElementaryParticles
 
 open PMFermionConstants.Values
-open PMHadrons.MesonMasses
+open PMHadrons.CompositeMasses (pionPlus pionPlus_value pionPlus_mev_value)
 open PMHadronsDecay.NeutronRate
 
 def pionWidth (fPi : ℝ) : ℝ :=

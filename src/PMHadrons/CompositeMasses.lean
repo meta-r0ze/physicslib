@@ -27,6 +27,7 @@ The Toll and Margin entering these ledgers are the canonical pillar terms
 | `m_p = base + σ·Toll − Margin/χ − α(D + 1/D)` | `1836.15267344` | CODATA `1836.152673426(32)`: `proton_ratio` within `0.6σ` |
 | `m_n = base + σ/2 + (σ−χ)·Toll − Margin` | `1838.68366203` | CODATA `1838.68366200(74)`: `neutron_ratio` within `0.1σ` |
 | `m_π⁰ = 2α⁻¹ − χσ + 1/(ν − χ)` | `134.97701` MeV | PDG `134.9768(5)`: `pion_mass` within `0.9σ` |
+| `m_π⁺ = 2α⁻¹ − χσ + 1/(ν − χ) + σ + D − α(σ−χ)/χ` | `139.57041` MeV | PDG `139.57039(18)`: `pion_plus_mev` within `0.1σ` |
 | `m_K⁰ = (σ+χ)α⁻¹ − σ + Dσ − χπ/(ν − χ)` | `497.6124` MeV | PDG `497.611(13)`: `kaon0_mass` within `0.2σ` |
 | `m_K⁺ = (σ+χ)α⁻¹ − σ + Dπ − 1/√2 − α(σ−χ)/χ` | `493.6762` MeV | PDG `493.677(16)`: `kaonPlus_mass` within `0.1σ` |
 | `r_p = D ħ/(m_p c)` | `0.841236` fm | CODATA 2022 `0.84075(64)`: `proton_radius` within `0.8σ` |
@@ -37,8 +38,8 @@ occupancy cost. `m_e c² = 0.51099895069` MeV and `ħc = 197.3269804` MeV·fm
 (CODATA 2022); their uncertainties are far below the comparisons. These certify
 the stated formulas' values. They do not derive the formulas: each term's
 assignment (which dimensions a composite synchronizes, the charge-load factors)
-is the paper's proposed ledger (`M`). The cell-budget form of the mesons and the `e8p` pulls are in
-`MesonMasses` and `tools/e8p/E8PConstants/PMHadrons/CompositeMassPulls.lean`.
+is the paper's proposed ledger (`M`). The cell form of the mesons is in `MesonMasses`, the
+template + rest form in `HadronForm`, and the `e8p` pulls in `tools/e8p/E8PConstants/PMHadrons/CompositeMassPulls.lean`.
 -/
 
 noncomputable section
@@ -62,6 +63,10 @@ def neutron : ℝ := base + (sigma : ℝ) / 2 +
     PMSubstrate.marginTerm PMSubstrate.baseline
 
 def pion0 : ℝ := 2 * PMSubstrate.geometricIndex - (chi : ℝ) * (sigma : ℝ) + 1 / ((nu : ℝ) - (chi : ℝ))
+
+def pionPlus : ℝ := 2 * PMSubstrate.geometricIndex - (chi : ℝ) * (sigma : ℝ) +
+  1 / ((nu : ℝ) - (chi : ℝ)) + (sigma : ℝ) + (D : ℝ) -
+    PMConstants.Values.alpha * (((sigma : ℝ) - (chi : ℝ)) / (chi : ℝ))
 
 def kaon0 : ℝ := ((sigma : ℝ) + (chi : ℝ)) * PMSubstrate.geometricIndex - (sigma : ℝ) + (D : ℝ) * (sigma : ℝ) -
   (chi : ℝ) * Real.pi / ((nu : ℝ) - (chi : ℝ))
@@ -149,6 +154,22 @@ theorem pion0_mev_value : (134.977014 : ℝ) < pion0 * me ∧ pion0 * me < 134.9
   rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
     PMSubstrate.E8Values.nu_eq]
   constructor <;> nlinarith [hg.1, hg.2]
+
+/-- The charged pion in `m_e` units. -/
+theorem pionPlus_value : (273.1 : ℝ) < pionPlus ∧ pionPlus < 273.2 := by
+  have hg := g_b; have ha := a_b
+  unfold pionPlus
+  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
+    PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.D_eq]
+  constructor <;> nlinarith [hg.1, hg.2, ha.1, ha.2]
+
+/-- E8 charged pion in MeV: `139.5704112…`. -/
+theorem pionPlus_mev_value : (139.570411 : ℝ) < pionPlus * me ∧ pionPlus * me < 139.570412 := by
+  have hg := g_b; have ha := a_b
+  unfold pionPlus me PMSubstrate.SIUnits.electronMassMeV
+  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
+    PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.D_eq]
+  constructor <;> nlinarith [hg.1, hg.2, ha.1, ha.2]
 
 /-- E8 neutral kaon in MeV: `497.61241…`. -/
 theorem kaon0_mev_value : (497.612411 : ℝ) < kaon0 * me ∧ kaon0 * me < 497.612412 := by

@@ -60,8 +60,8 @@ theorem pion0_lines : lines CompositeMasses.pion0 = 2 := by
   have hp1 := Real.pi_gt_d2; have hp2 := Real.pi_lt_d2
   exact lines_eq 2 (by push_cast; linarith [h.1]) (by push_cast; linarith [h.2]) (by norm_num)
 
-theorem pionPlus_lines : lines MesonMasses.pionPlus = 3 := by
-  have h := MesonMasses.pionPlus_value
+theorem pionPlus_lines : lines CompositeMasses.pionPlus = 3 := by
+  have h := CompositeMasses.pionPlus_value
   have hp1 := Real.pi_gt_d2; have hp2 := Real.pi_lt_d2
   exact lines_eq 3 (by push_cast; linarith [h.1]) (by push_cast; linarith [h.2]) (by norm_num)
 
@@ -126,13 +126,13 @@ leptons' do. -/
 
 /-- `π⁺`'s overhead per tick: its mass less two full lines, over `Delta`. -/
 def pionPlusOverhead : ℝ :=
-  (MesonMasses.pionPlus - 2 * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ))) /
+  (CompositeMasses.pionPlus - 2 * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ))) /
     (PMSubstrate.E8Values.Delta : ℝ)
 
 theorem pionPlusOverhead_nonneg : 0 ≤ pionPlusOverhead := by
   unfold pionPlusOverhead
   rw [delta_real]
-  have h := MesonMasses.pionPlus_value
+  have h := CompositeMasses.pionPlus_value
   have hp := Real.pi_lt_d2
   refine div_nonneg ?_ (by norm_num)
   linarith [h.1]
@@ -140,7 +140,7 @@ theorem pionPlusOverhead_nonneg : 0 ≤ pionPlusOverhead := by
 theorem pionPlusOverhead_le : pionPlusOverhead ≤ Real.pi := by
   unfold pionPlusOverhead
   rw [delta_real, div_le_iff₀ (by norm_num)]
-  have h := MesonMasses.pionPlus_value
+  have h := CompositeMasses.pionPlus_value
   have hp := Real.pi_gt_d2
   linarith [h.2]
 
