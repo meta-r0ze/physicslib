@@ -59,28 +59,19 @@ additional premises or changes to numerical values.
 Layers: `DecayInstantiation` is transitions (`TransitionExecution`; Decay `MuonTransition` is the first instance); `ShellSystem`, `System` and `SystemTower` are composites (interface: the nucleus–electron binding's overhead, encoding and transfer). The composites are in place (2026-12-10): `NucleusInterface.nucleus` (A nucleon records) and `AtomInterface.atom` (the nucleus record and Z electrons; hydrogen is Z = 1). OVERVIEW, "The nucleus and the atom as three nested systems", names their subsystems (N1–N3, A1–A3) and places the existing terms. Open, one at a time:
 
 - **Nucleus overhead and capacity (N1), from the pillars (2026-12-11).** The binding is the
-  composite's overhead, paid from the parts' slack (`CompositeExecution.Persists`: overhead ≤
-  capacity + slack; each nucleon part holds one line). Data: the binding phase per nucleon
-  (`B/(AΔ)`) is 0.05 (d), 0.13 (H-3), 0.32 (He-4), 0.35 (C-12), 0.39 (Ca-40), 0.400 rad (Fe-56,
-  Ni-62), 0.35 (U-238): always far inside one line, so every nucleus is in the contact regime and no
-  interface capacity is needed (`own_capacity_needed` is slack). "8–10 nucleons per line" is this
-  per-nucleon share, not lines owned by the binding. Derive it pillar by pillar, PM first:
-  1. Capacity: in the bulk no reading distinguishes nucleons, so each takes an equal share
-     (`CapacityPartitioning.symmetric_share`).
-  2. Margin: the share grows until it meets the part's margin radius; the cheapest admissible gain
-     saturates there (`MinimumMargin.saturation`). This is why the binding per nucleon saturates.
-  3. Derive the saturation value from the nucleon part's record. Data: 0.400 rad per tick per
-     nucleon. What the records give (2026-12-11): a record's Capacity slack is `π − θ` per tick
-     (`RestExecution.model`: intake `π`, demand `θ`); its Margin radius is `1/2` link (spatial, not a
-     phase), so `MinimumMargin` does not by itself give a phase bound. The PM source of a contact
-     share is the nucleon's unfilled line: the nucleon holds 14 whole lines against overhead `Δ`
-     (`NucleonInterface.nucleon_binding_capacity`), so its spare is `14π − Δ − Σθ_quark` =
-     `0.982 rad − Σθ_quark` per tick. Open: (a) the quark parts' demands `θ_quark` (FC u/d rows);
-     (b) why bulk nucleons give `0.400` of it (`0.407` of `14π − Δ` before the quark demands).
-     `χ/σ = 0.4` matches the data to 0.06% but no record reading gives it yet: do not set it.
-  4. Map: below saturation, the deficit is the surface's unclosed links (`NuclearPacking3D`); above
-     it, the decline is N3's charge cost.
-  The old link weights and `3/5` sphere factor (`TwoLedger`) are not used here.
+  composite's overhead, paid from the parts' slack plus the interface's own capacity
+  (`CompositeExecution.Persists`). Data, binding phase per nucleon `B/(AΔ)`: 0.05 (d), 0.13 (H-3),
+  0.32 (He-4), 0.35 (C-12), 0.39 (Ca-40), 0.40 rad per tick (Fe–Ni), 0.35 (U-238); far inside one
+  line, so every nucleus is in the contact regime. The peak at Fe–Ni is not a bulk saturation: it
+  is the balance of surface and charge costs. The bulk (infinite-matter) binding, read from the
+  standard volume coefficient as a hint, is about 0.72 rad per nucleon.
+  Candidate source tested: the nucleon's unfilled line. A nucleon holds 14 whole lines against
+  overhead `Δ` (`NucleonInterface.nucleon_binding_capacity`), spare `14π − Δ = 0.982` rad per tick;
+  minus its quark demands (FC `upRow = D`, `downRow = 4π − D`; `θ = m/Δ`): proton 0.597, neutron
+  0.491, mean 0.544. That is below the bulk 0.72, so the unfilled line alone cannot pay the bulk
+  binding. Open: the source of the rest (a bound nucleon's lines may change; the interface's own
+  capacity; the two parts of a link), then the surface deficit (`NuclearPacking3D` open links) and
+  the charge decline (N3). The old link weights and `3/5` sphere factor (`TwoLedger`) are not used.
 - **Nucleus boundary (N3).** Derive the charge coefficient as the field's cost through a matched boundary (`matched_admissible`, `FluxShells.persisting_source_no_floor`); see the charge-coefficient item above.
 - **Helium's two electrons (A1, A3).** The shared shell: the second electron's binding with the first electron's screening, through `atom` at `Z = 2`.
 - **The general `ShellSystem`** as `atom` with the shell subsystem (A1) instantiated.
