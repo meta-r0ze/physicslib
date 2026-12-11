@@ -122,7 +122,7 @@ theorem excess_depletes (d : ℝ) (hd : lineIntake < d) (reserve : ℕ → ℝ)
 /-- Equal numerical capacities, with different geometrical/phase meanings. -/
 theorem substrate_capacity : lineIntake = Real.pi * 43 ∧
     (∀ h : ℝ → ℝ, Continuous h →
-      (∀ θ, h θ + h (θ+Real.pi) ≤ (baseline.period:ℝ)) →
+      (∀ θ, h θ + h (θ+Real.pi) ≤ (PMSubstrate.E8Values.Delta:ℝ)) →
       (∫ θ in (0)..(2*Real.pi), h θ) ≤ lineIntake) := by
  refine ⟨by rfl, (PMSubstrate.Capacity.capacity_is_max baseline).1⟩
 

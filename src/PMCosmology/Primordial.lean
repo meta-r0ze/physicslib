@@ -33,10 +33,10 @@ theorem retained_record_required (R : ℕ) (f : Fin 32 → Fin 16 × Fin R)
 /-- The adopted conversion/dilution law, parameterized by its CP input.
 It is not obtained from a CP invariant without baryon-changing dynamics. -/
 def baryonRatio (J : ℝ) : ℝ :=
-  J/(PMSubstrate.baseline.sectorChannels : ℝ) /
-    ((Real.pi*PMSubstrate.baseline.period) *
-      (PMSubstrate.baseline.intrinsicLoad +
-        PMSubstrate.baseline.eulerCharacteristic/(PMSubstrate.baseline.dimension : ℝ)))
+  J/(PMSubstrate.E8Values.nu : ℝ) /
+    ((Real.pi*PMSubstrate.E8Values.Delta) *
+      (PMSubstrate.E8Values.intrinsicLoad +
+        PMSubstrate.E8Values.chi/(PMSubstrate.E8Values.D : ℝ)))
 
 theorem baryon_ratio_reduced (J : ℝ) : baryonRatio J = J/(16168*Real.pi) := by
   norm_num [baryonRatio, PMSubstrate.baseline, PMSubstrate.Parameters.intrinsicLoad]

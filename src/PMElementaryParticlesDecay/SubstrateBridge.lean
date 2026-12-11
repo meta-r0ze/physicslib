@@ -1,3 +1,4 @@
+import PMSubstrate.E8Values
 import PMElementaryParticlesDecay.MassScaling
 import PMSubstrate.Lattices
 import PMSubstrate.Impedance
@@ -11,8 +12,8 @@ open PMSubstrate
 /-- If the earlier action model supplies these three scaling relations, D=4
 forces the fifth power internally. These relations remain proof obligations. -/
 theorem conditional_exponent (fieldDim couplingDim exponent : ℚ)
-    (hkinetic : 2*fieldDim+1 = (baseline.dimension : ℚ))
-    (hvertex : couplingDim+4*fieldDim = (baseline.dimension : ℚ))
+    (hkinetic : 2*fieldDim+1 = (PMSubstrate.E8Values.D : ℚ))
+    (hvertex : couplingDim+4*fieldDim = (PMSubstrate.E8Values.D : ℚ))
     (hrate : 2*couplingDim+exponent = 1) :
     fieldDim=3/2 ∧ couplingDim = -2 ∧ exponent=5 := by
   norm_num [baseline] at hkinetic hvertex

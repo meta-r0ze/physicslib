@@ -87,12 +87,12 @@ def upkeep : ℝ := PMSubstrate.geometricIndex - PMSubstrate.capacityTerm PMSubs
 theorem cellBudget_split :
     PMSubstrate.geometricIndex = Real.pi * (PMSubstrate.E8Values.Delta : ℝ) + upkeep := by
   unfold upkeep PMSubstrate.capacityTerm
-  have h : ((PMSubstrate.baseline.period : ℕ) : ℝ) = (PMSubstrate.E8Values.Delta : ℝ) := rfl
+  have h : ((PMSubstrate.E8Values.Delta : ℕ) : ℝ) = (PMSubstrate.E8Values.Delta : ℝ) := rfl
   rw [h]
   ring
 
 theorem upkeep_bounds : 1.947 < upkeep ∧ upkeep < 1.948 := by
-  have h : ((PMSubstrate.baseline.period : ℕ) : ℝ) = 43 := by norm_num [PMSubstrate.baseline]
+  have h : ((PMSubstrate.E8Values.Delta : ℕ) : ℝ) = 43 := by norm_num [PMSubstrate.baseline]
   unfold upkeep PMSubstrate.capacityTerm
   rw [PMSubstrate.geometricIndex_exact, h]
   constructor <;> linarith [Real.pi_pos]

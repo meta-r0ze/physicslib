@@ -47,14 +47,14 @@ def smallTerms : ℝ :=
 
 /-- **The node's impedance is its envelope at the clock period** plus the small terms. -/
 theorem node_envelope :
-    geometricIndex = envelope (baseline.period : ℝ) + smallTerms := by
+    geometricIndex = envelope (PMSubstrate.E8Values.Delta : ℝ) + smallTerms := by
   unfold geometricIndex impedance capacityTerm mapTerm envelope smallTerms chi
   ring
 
 /-- **One leg with the covering `πD` saved is the envelope at period `Δ − D`.** -/
 theorem covering_saved :
     geometricIndex - Real.pi * (D : ℝ) =
-      envelope ((baseline.period : ℝ) - (D : ℝ)) + smallTerms := by
+      envelope ((PMSubstrate.E8Values.Delta : ℝ) - (D : ℝ)) + smallTerms := by
   rw [node_envelope]
   unfold envelope
   ring

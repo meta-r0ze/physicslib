@@ -69,8 +69,8 @@ theorem rate_dimension_one (G m r : ℝ) (hr : r ≠ 0) :
 
 /-- **The bridge's three relations hold at the derived values.** -/
 theorem obligations_met :
-    (2 * (3/2 : ℚ) + 1 = (PMSubstrate.baseline.dimension : ℚ)) ∧
-      ((-2 : ℚ) + 4 * (3/2) = (PMSubstrate.baseline.dimension : ℚ)) ∧ (2 * (-2 : ℚ) + 5 = 1) ∧
+    (2 * (3/2 : ℚ) + 1 = (PMSubstrate.E8Values.D : ℚ)) ∧
+      ((-2 : ℚ) + 4 * (3/2) = (PMSubstrate.E8Values.D : ℚ)) ∧ (2 * (-2 : ℚ) + 5 = 1) ∧
       SubstrateBridge.conditional_exponent (3/2) (-2) 5 (by norm_num [PMSubstrate.baseline])
         (by norm_num [PMSubstrate.baseline]) (by norm_num) = ⟨rfl, rfl, rfl⟩ := by
   refine ⟨by norm_num [PMSubstrate.baseline], by norm_num [PMSubstrate.baseline], by norm_num, rfl⟩

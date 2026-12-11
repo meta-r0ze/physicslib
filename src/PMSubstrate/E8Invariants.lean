@@ -1,3 +1,4 @@
+import PMSubstrate.E8Values
 import PMSubstrate.Channels
 import PMSubstrate.ThetaE8
 import PMSubstrate.ClockPlane
@@ -70,7 +71,7 @@ theorem coxeter_numbers :
 theorem margin_reading :
     (Nat.card {z : Fin 8 → ℤ // z ⬝ᵥ (Lattices.gram *ᵥ z) = 2} + 8) / 8 *
         (Set.ncard {y : Fin 4 → ℤ | IsD4Root y} / 4) * 43 ^ 2 =
-      baseline.embeddingLoad * (baseline.embeddingDimension + 1) * baseline.period ^ 2 := by
+      PMSubstrate.E8Values.embeddingLoad * (PMSubstrate.E8Values.sigma + 1) * PMSubstrate.E8Values.Delta ^ 2 := by
   rw [ThetaE8.e8_card_roots, d4_card_roots]; decide
 
 /-! ## Triality: the minimal neutral interaction has three legs

@@ -46,7 +46,7 @@ namespace PMConstants.RegisterWidth
 open General.ReferenceCapacity Matrix
 
 /-- The node's register count is its forced resolution. -/
-theorem closed_registers : PMSubstrate.baseline.resolution = 172 :=
+theorem closed_registers : PMSubstrate.E8Values.RM = 172 :=
   PMSubstrate.baseline_loads.2.1
 
 /-- The E8 root count, the alphabet of a cell holding one transition. -/

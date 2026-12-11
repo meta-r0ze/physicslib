@@ -47,7 +47,7 @@ abbrev ActiveTick (R : Refresh) := {s : Fin Delta // s ∈ R.active}
 def tickService (R : Refresh) (t : ActiveTick R) : Service := R.label.symm t
 
 /-- A leg has the System 2 channel count. -/
-theorem service_card : Fintype.card Service = baseline.nodeCapacity := by
+theorem service_card : Fintype.card Service = PMSubstrate.E8Values.N := by
   simp only [Service, Fintype.card_prod, Fintype.card_fin, Channels.channel_capacity.1]
   rfl
 
@@ -55,25 +55,26 @@ theorem service_card : Fintype.card Service = baseline.nodeCapacity := by
 tick, so its per-tick frequency is `1/32` for every refresh labelling. -/
 theorem tick_frequency (R : Refresh) (s : Service) :
     prob (Finset.univ.filter fun t : ActiveTick R => tickService R t = s) =
-      1 / (baseline.nodeCapacity : ℝ) := by
+      1 / (PMSubstrate.E8Values.N : ℝ) := by
   have hf : (Finset.univ.filter fun t : ActiveTick R => tickService R t = s) = {R.label s} := by
     ext t
     simp [tickService, Equiv.symm_apply_eq]
-  have hc : Fintype.card (ActiveTick R) = baseline.nodeCapacity :=
+  have hc : Fintype.card (ActiveTick R) = PMSubstrate.E8Values.N :=
     (Fintype.card_congr R.label).symm.trans service_card
   simp only [prob, hf, Finset.card_singleton, hc, Nat.cast_one]
 
 /-- Vertex configuration on the refresh labels: three legs and an interaction direction. -/
-abbrev Vertex := Service × Service × Service × Fin baseline.embeddingDimension
+abbrev Vertex := Service × Service × Service × Fin PMSubstrate.E8Values.sigma
 
 /-- Target address: an axis × tick cell. -/
-abbrev Target := Fin baseline.dimension × Fin Delta
+abbrev Target := Fin PMSubstrate.E8Values.D × Fin Delta
 
 theorem vertex_card : Fintype.card Vertex =
     Fintype.card (Fin 32 × Fin 32 × Fin 32 × Fin 5) := by
-  simp only [Vertex, Service, Fintype.card_prod, Fintype.card_fin, Channels.channel_capacity.1]
+  simp only [Vertex, Service, Fintype.card_prod, Fintype.card_fin,
+    Channels.channel_capacity.1, PMSubstrate.E8Values.sigma_eq]
 
-theorem target_card : Fintype.card Target = baseline.resolution := by
+theorem target_card : Fintype.card Target = PMSubstrate.E8Values.RM := by
   simp only [Target, Fintype.card_prod, Fintype.card_fin]
   rfl
 
@@ -81,12 +82,13 @@ theorem target_card : Fintype.card Target = baseline.resolution := by
 def orient (s : Service) : Finset Service :=
   Finset.univ.image fun a : Fin 2 => (s.1, a, s.2.2)
 
-theorem orient_card (s : Service) : (orient s).card = baseline.eulerCharacteristic := by
+theorem orient_card (s : Service) : (orient s).card = PMSubstrate.E8Values.chi := by
   unfold orient
   have hinj : Function.Injective fun a : Fin 2 => ((s.1, a, s.2.2) : Service) := by
     intro a b h
     exact congrArg (fun x : Service => x.2.1) h
-  rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin]
+  rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin,
+    PMSubstrate.E8Values.chi_eq]
 
 /-- Configurations that keep the defect relative to a reference: two legs and the direction
 return, the third leg carries either orientation. -/
@@ -96,8 +98,8 @@ def keep (r : Vertex) : Finset Vertex :=
 theorem keep_prob (r : Vertex) :
     prob (keep r) = 2 / ((32 : ℝ) ^ 3 * 5) := by
   have hk : (keep r).card = 2 := by
-    simp only [keep, Finset.card_product, Finset.card_singleton, orient_card, one_mul,
-      mul_one]
+    simp only [keep, Finset.card_product, Finset.card_singleton, orient_card,
+      PMSubstrate.E8Values.chi_eq, one_mul, mul_one]
   have hv : Fintype.card Vertex = 32 ^ 3 * 5 := by rw [vertex_card]; simp
   simp only [prob, hk, hv]
   norm_num
@@ -105,7 +107,7 @@ theorem keep_prob (r : Vertex) :
 /-- **Toll on the refresh labels.** For any reference and any injective embedding of the `σ`
 directions into the target cells, `tollTerm` is the keeping probability times the non-aliased
 fraction. -/
-theorem record_toll (r : Vertex) (e : Fin baseline.embeddingDimension → Target)
+theorem record_toll (r : Vertex) (e : Fin PMSubstrate.E8Values.sigma → Target)
     (he : Function.Injective e) :
     tollTerm baseline = prob (keep r) * prob (Finset.univ \ Finset.univ.image e) := by
   have hs : (Finset.univ \ Finset.univ.image e).card = 167 := by
@@ -155,7 +157,7 @@ def refreshAct (v : Vertex) : Vertex :=
   (flipAddr v.1, flipAddr v.2.1, flipAddr v.2.2.1, v.2.2.2)
 
 theorem refreshAct_invol (v : Vertex) : refreshAct (refreshAct v) = v := by
-  simp [refreshAct, flipAddr]
+  ext <;> simp [refreshAct, flipAddr]
 
 theorem refreshAct_ne (v : Vertex) : refreshAct v ≠ v := by
   intro h
@@ -215,7 +217,7 @@ theorem recordKeep_prob (r : Vertex) : prob (recordKeep r) = 2 / ((32 : ℝ) ^ 3
 
 /-- **Toll from the record's update.** `tollTerm` is the probability of the record's valid returns
 times the non-aliased fraction. -/
-theorem toll_from_update (r : Vertex) (e : Fin baseline.embeddingDimension → Target)
+theorem toll_from_update (r : Vertex) (e : Fin PMSubstrate.E8Values.sigma → Target)
     (he : Function.Injective e) :
     tollTerm baseline = prob (recordKeep r) * prob (Finset.univ \ Finset.univ.image e) := by
   rw [recordKeep_prob, ← keep_prob r]
@@ -223,25 +225,26 @@ theorem toll_from_update (r : Vertex) (e : Fin baseline.embeddingDimension → T
 
 /-- The interaction directions: the tick's three direction factors and the boundary sphere's two
 coordinates. -/
-theorem direction_card : Fintype.card (Fin 3 ⊕ Fin 2) = baseline.embeddingDimension := by
-  rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_fin]
+theorem direction_card : Fintype.card (Fin 3 ⊕ Fin 2) = PMSubstrate.E8Values.sigma := by
+  rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_fin, PMSubstrate.E8Values.sigma_eq]
 
 /-- The residual target cells: those the record's `σ` embedded addresses leave free. -/
-abbrev Residual (e : Fin baseline.embeddingDimension → Target) :=
+abbrev Residual (e : Fin PMSubstrate.E8Values.sigma → Target) :=
   {t : Target // t ∉ Finset.univ.image e}
 
-theorem residual_card (e : Fin baseline.embeddingDimension → Target) (he : Function.Injective e) :
+theorem residual_card (e : Fin PMSubstrate.E8Values.sigma → Target) (he : Function.Injective e) :
     Fintype.card (Residual e) = 167 := by
   rw [Fintype.card_subtype]
   have h : (Finset.univ.filter fun t : Target => t ∉ Finset.univ.image e) =
       Finset.univ \ Finset.univ.image e := by
-    ext t; simp
+    ext t
+    rw [Finset.mem_filter, Finset.mem_sdiff]
   rw [h, Finset.card_univ_sdiff, Finset.card_image_of_injective _ he, target_card]
   rfl
 
 /-- **Protocol from the record's update.** The update is a function: a configuration has one
 successor among the residual cells, and its frequency is `1/167 = −protocolTerm`. -/
-theorem record_protocol (e : Fin baseline.embeddingDimension → Target) (he : Function.Injective e)
+theorem record_protocol (e : Fin PMSubstrate.E8Values.sigma → Target) (he : Function.Injective e)
     {X : Type*} (succ : X → Residual e) (x : X) :
     -protocolTerm baseline = prob ({succ x} : Finset (Residual e)) := by
   simp only [prob, Finset.card_singleton, residual_card e he]

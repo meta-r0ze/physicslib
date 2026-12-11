@@ -96,9 +96,9 @@ theorem line_capacity :
 /-- **Capacity agrees two ways.** The System-2 Capacity term is both the Barbier maximum of a
 width-`Δ` support and the largest one-line booking of an execution record per cycle. -/
 theorem capacity_two_ways :
-    ((∀ h : ℝ → ℝ, Continuous h → (∀ θ, h θ + h (θ + Real.pi) ≤ baseline.period) →
+    ((∀ h : ℝ → ℝ, Continuous h → (∀ θ, h θ + h (θ + Real.pi) ≤ PMSubstrate.E8Values.Delta) →
         ∫ θ in (0)..(2 * Real.pi), h θ ≤ capacityTerm baseline) ∧
-      ∃ h : ℝ → ℝ, Continuous h ∧ (∀ θ, h θ + h (θ + Real.pi) ≤ baseline.period) ∧
+      ∃ h : ℝ → ℝ, Continuous h ∧ (∀ θ, h θ + h (θ + Real.pi) ≤ PMSubstrate.E8Values.Delta) ∧
         ∫ θ in (0)..(2 * Real.pi), h θ = capacityTerm baseline) ∧
     IsGreatest {m : ℝ | ∃ E, 0 ≤ E ∧
         E * ClockScale.recordTick.electronUnits ≤ Real.pi ∧ m = lineEvents E}

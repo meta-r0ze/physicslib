@@ -31,7 +31,7 @@ abbrev Description (p : Parameters) :=
 /-- **Description length.** On the forced parameters the description has 31 labels, equal to the
 substrate's moves-plus-directions per coordinate. -/
 theorem description_length :
-    Fintype.card (Description baseline) = baseline.embeddingLoad ∧
+    Fintype.card (Description baseline) = PMSubstrate.E8Values.embeddingLoad ∧
       Fintype.card (Description baseline) = 31 ∧
       (Nat.card {z : Fin 8 → ℤ // z ⬝ᵥ (Lattices.gram *ᵥ z) = 2} + 8) / 8 = 31 := by
   refine ⟨?_, ?_, ?_⟩

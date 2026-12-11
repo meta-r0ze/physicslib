@@ -26,22 +26,22 @@ open PMSubstrate
 
 /-- The denominator `516 = (D − 1)·R_M`. -/
 theorem spatial_denominator :
-    ((baseline.dimension : ℝ) - 1) * (baseline.resolution : ℝ) = 516 := by
+    ((PMSubstrate.E8Values.D : ℝ) - 1) * (PMSubstrate.E8Values.RM : ℝ) = 516 := by
   norm_num [PMSubstrate.baseline, PMSubstrate.Parameters.resolution]
 
 /-- **The Cabibbo dressing deficit is the reference exclusion over the spatial directions.** -/
 theorem cabibbo_deficit_spatial :
-    1 - (1 - overhead) / ((baseline.dimension : ℝ) - 1) = 515 / 516 := by
+    1 - (1 - overhead) / ((PMSubstrate.E8Values.D : ℝ) - 1) = 515 / 516 := by
   norm_num [overhead, PMSubstrate.baseline, PMSubstrate.Parameters.resolution]
 
 /-- The same deficit written with the frame resolution `R_M = D·Δ = 172`. -/
 theorem cabibbo_deficit_frame :
-    1 - 1 / (((baseline.dimension : ℝ) - 1) * (baseline.resolution : ℝ)) = 515 / 516 := by
+    1 - 1 / (((PMSubstrate.E8Values.D : ℝ) - 1) * (PMSubstrate.E8Values.RM : ℝ)) = 515 / 516 := by
   norm_num [PMSubstrate.baseline, PMSubstrate.Parameters.resolution]
 
 /-- The uniform four-axis share, which needs weight on the time axis. -/
 theorem per_direction_share :
-    1 - (1 - overhead) / (baseline.dimension : ℝ) = 687 / 688 := by
+    1 - (1 - overhead) / (PMSubstrate.E8Values.D : ℝ) = 687 / 688 := by
   norm_num [overhead, PMSubstrate.baseline, PMSubstrate.Parameters.resolution]
 
 end PMConstants.FlavorDressing

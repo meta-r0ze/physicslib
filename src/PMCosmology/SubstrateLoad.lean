@@ -10,10 +10,10 @@ namespace PMCosmology.SubstrateLoad
 open Finset
 open PMSubstrate
 
-abbrev CoordinateSlots := Fin baseline.dimension × Fin baseline.period
+abbrev CoordinateSlots := Fin PMSubstrate.E8Values.D × Fin PMSubstrate.E8Values.Delta
 
-def channelStress : ℝ := 1/(2*(baseline.sectorChannels : ℝ))
-def boundaryStress : ℝ := baseline.eulerCharacteristic/(baseline.period : ℝ)
+def channelStress : ℝ := 1/(2*(PMSubstrate.E8Values.nu : ℝ))
+def boundaryStress : ℝ := PMSubstrate.E8Values.chi/(PMSubstrate.E8Values.Delta : ℝ)
 def manifoldStress : ℝ := 1/Fintype.card CoordinateSlots
 
 def payloadFraction : ℝ := (Fintype.card CoordinateSlots-1 : ℕ)/

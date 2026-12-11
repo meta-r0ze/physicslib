@@ -31,28 +31,28 @@ open PMSubstrate
 `PMConstants.FlavorDressing.cabibbo_deficit_spatial` expression. -/
 theorem q2_eq_spatial_reference :
     CKMDressing.q2 = 1 - (1 - PMConstants.overhead) /
-      ((PMSubstrate.baseline.dimension : ℝ) - 1) := by
+      ((PMSubstrate.E8Values.D : ℝ) - 1) := by
   rw [PMConstants.FlavorDressing.cabibbo_deficit_spatial]
   unfold CKMDressing.q2
   norm_num
 
 /-- The same deficit written with the frame resolution `R_M = D·Δ = 172`. -/
 theorem q2_eq_frame_deficit :
-    CKMDressing.q2 = 1 - 1 / (((PMSubstrate.baseline.dimension : ℝ) - 1) *
-      (PMSubstrate.baseline.resolution : ℝ)) := by
+    CKMDressing.q2 = 1 - 1 / (((PMSubstrate.E8Values.D : ℝ) - 1) *
+      (PMSubstrate.E8Values.RM : ℝ)) := by
   rw [PMConstants.FlavorDressing.cabibbo_deficit_frame]
   unfold CKMDressing.q2
   norm_num
 
 /-- **The denominator `516` is `(D − 1)·R_M`.** -/
 theorem spatial_denominator :
-    ((PMSubstrate.baseline.dimension : ℝ) - 1) * (PMSubstrate.baseline.resolution : ℝ) = 516 :=
+    ((PMSubstrate.E8Values.D : ℝ) - 1) * (PMSubstrate.E8Values.RM : ℝ) = 516 :=
   PMConstants.FlavorDressing.spatial_denominator
 
 /-- **The first-row deficit is `1/((D − 1)·R_M)`.** -/
 theorem deficit_eq :
-    1 - CKMDressing.q2 = 1 / (((PMSubstrate.baseline.dimension : ℝ) - 1) *
-      (PMSubstrate.baseline.resolution : ℝ)) := by
+    1 - CKMDressing.q2 = 1 / (((PMSubstrate.E8Values.D : ℝ) - 1) *
+      (PMSubstrate.E8Values.RM : ℝ)) := by
   rw [q2_eq_frame_deficit]; ring
 
 /-- The dressing keeps the amplitude in `(0,1)`: it is a genuine contraction. -/
