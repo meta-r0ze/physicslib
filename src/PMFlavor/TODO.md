@@ -26,12 +26,13 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
 
 ## Flavor-native (doable now)
 
-- **The node paths (|Vcb| and the 13 leg).** The missing execution is tracked once in KA TODO,
-  Node machine, **Adjacency execution**. `PMKAutomaton.NodeBoundary` supplies the class walls and
+- **The node paths (|Vcb| and the 13 leg).** The remaining timed execution is tracked once in KA TODO,
+  Node machine. `PMKAutomaton.NodeBoundary` supplies the class walls and
   leg counts, not a timed primitive path. KA `MaximinRefresh` proves the balanced service layer, but both tied stream
   families and all conditional reference quotas remain. No class-one/class-two change is mapped
   to a primitive service. The two-leg incidence theorem remains `LinkKronComparison.two_leg_from_incidence`.
-  The leg counts are derived in KA `NodeBoundary.legs`; what remains is the reading in KA TODO K3.
+  The node's interior is derived from the reference's coupling (`NodeBoundary.couples_iff`), under
+  the cited reading that a system's interior is what its record couples to.
   Flavor's remaining aperture question is why the promotion uses one cell's envelope
   (`PromotionPath.vcb_eq`); the conductance formulas are unchanged.
 - **The lepton 23 balance.** The lepton 23 entry is a balance, not a path: maximal `1/2 = 1/χ`
