@@ -275,9 +275,9 @@ theorem nucleon_binding_lines :
 A held state (a pair's spin orientation on one colour state, PMAction `PairSubRecord`) adds phase
 `δ` to a composite of mass `m` in `n` lines. If it fits the lines' slack it adds no line: the
 contact regime (PMAtoms `Hyperfine`; an atom's binding is far inside one line). If it does not, it
-adds exactly one line: the line regime (`SpinFlip`). Which regime a hadron is in is the open
-reading (a) of PMAction TODO: the held state's phase against the lines' slack (π⁰'s slack is about
-`6` electron masses). -/
+adds exactly one line: the line regime (`SpinFlip`). A meson's held states are 9 (a baryon's 3), so
+they take whole lines whatever the slack (`PairSubRecord.held_states_need_levels`); this is why
+π⁰'s ~6 `m_e` slack does not stop ρ⁰ − π⁰ at 9 lines. -/
 
 /-- **A held state that fits the slack adds no line.** -/
 theorem held_state_fits (m δ : ℝ) (n : ℕ) (hm : lines m = n) (hδ : 0 ≤ δ)

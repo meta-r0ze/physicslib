@@ -1,4 +1,5 @@
 import PersistenceMechanics.PairStates
+import PersistenceMechanics.ReversibleEncoding
 import PMAction.PairSpin
 
 /-!
@@ -19,13 +20,15 @@ exchange does not exclude (`PersistenceMechanics.PairStates`):
 * a quark and an antiquark (never identical): `3 · 3 = 9` (`quarkAntiquarkPairStates`);
 * two colour singlets (nucleons in one link): `1 · 1 = 1` (`singletPairStates`).
 
-**At what price per state.** [Reading: a hadron's binding lines are full (PMHadrons `MesonLines`:
-the charged mesons' and the nucleon's), so each held state needs a line of its own, `πΔ` electron
-masses per tick (PMAction `ModeRecord.single_line_iff`).] A part's held orientation is its moment,
-which scales as `1/m` (PMHadrons `MagneticShare`), so a pair's price carries `rᵢ rⱼ`, each part's
-light mass over its own mass (`flipPrice`). An atom's binding fits inside one line
-(PMAtoms `HydrogenInterface.binding_in_one_line`): there the flip is a contact share of a line
-(PMAtoms `Hyperfine`), not whole lines; so is a nuclear link's.
+**At what price per state.** Each of the N held states is a distinct record the whole reads alike,
+so N ≥ 2 states need N levels (`held_states_need_levels`). A record's level is its line
+(`ModeRecord.single_line_iff`), so N lines. One state needs no separating level and stays a contact
+share of an existing line (atoms, nuclear links: `singlet_pair_contact`). The reading that a level is
+a line is the one remaining cited reading (PMFermionConstants `MassHop.distinct_levels`). A part's
+held orientation is its moment, which scales as `1/m` (PMHadrons `MagneticShare`), so a pair's price
+carries `rᵢ rⱼ`, each part's light mass over its own mass (`flipPrice`). An atom's binding fits inside
+one line (PMAtoms `HydrogenInterface.binding_in_one_line`): there the flip is a contact share of a
+line (PMAtoms `Hyperfine`), not whole lines; so is a nuclear link's.
 
 * `baryon_flip`: one light flip in a baryon is `3` lines; `meson_flip`: in a meson, `9` lines;
   `meson_over_baryon`: `3`.
@@ -86,5 +89,42 @@ theorem delta_minus_nucleon_lines (line : ℝ) :
     ((PairSpin.alignedPairs 3 3 - PairSpin.alignedPairs 1 3 : ℚ) : ℝ) *
       flipPrice quarkPairStates line 1 1 = 9 / 2 * line := by
   rw [PairSpin.delta_minus_nucleon, baryon_flip]; push_cast; ring
+
+
+/-- **Held states need levels.** On `states` colour states that the whole reads alike, an
+injective encoding needs at least `states` metadata levels. -/
+theorem held_states_need_levels (states : ℕ) {Q M : Type*} [Fintype M] [DecidableEq Q]
+    (q : Fin states → Q) (m : Fin states → M) (a : Q)
+    (hmerge : ∀ x, q x = a)
+    (hinj : Function.Injective (PersistenceMechanics.ReversibleEncoding.encode q m)) :
+    states ≤ Fintype.card M := by
+  simpa using PersistenceMechanics.ReversibleEncoding.levels_needed q m a hmerge hinj
+
+/-- **A meson needs nine levels.** -/
+theorem meson_needs_nine {Q M : Type*} [Fintype M] [DecidableEq Q]
+    (q : Fin quarkAntiquarkPairStates → Q) (m : Fin quarkAntiquarkPairStates → M) (a : Q)
+    (hmerge : ∀ x, q x = a)
+    (hinj : Function.Injective (PersistenceMechanics.ReversibleEncoding.encode q m)) :
+    (9 : ℕ) ≤ Fintype.card M := by
+  have h := held_states_need_levels quarkAntiquarkPairStates q m a hmerge hinj
+  rwa [quarkAntiquarkPairStates_eq] at h
+
+/-- **A baryon needs three levels.** -/
+theorem baryon_needs_three {Q M : Type*} [Fintype M] [DecidableEq Q]
+    (q : Fin quarkPairStates → Q) (m : Fin quarkPairStates → M) (a : Q)
+    (hmerge : ∀ x, q x = a)
+    (hinj : Function.Injective (PersistenceMechanics.ReversibleEncoding.encode q m)) :
+    (3 : ℕ) ≤ Fintype.card M := by
+  have h := held_states_need_levels quarkPairStates q m a hmerge hinj
+  rwa [quarkPairStates_eq] at h
+
+/-- **A singlet pair needs no level.** One held state remains a contact share. -/
+theorem singlet_pair_contact {Q M : Type*} (q : Fin singletPairStates → Q)
+    (m : Fin singletPairStates → M) :
+    Function.Injective (PersistenceMechanics.ReversibleEncoding.encode q m) := by
+  have hunique : Unique (Fin singletPairStates) := by
+    rw [singletPairStates_eq]; infer_instance
+  exact @PersistenceMechanics.ReversibleEncoding.one_state_no_metadata
+    (Fin singletPairStates) Q M hunique q m
 
 end PMAction.PairSubRecord

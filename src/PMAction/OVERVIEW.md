@@ -651,9 +651,10 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
   any pair: `pairUnits` `Σσᵢ·σⱼ`, `alignedPairs`; π `−3`, ρ `+1`, N `−3`, Δ `+3`; one flip is `4`
   units; `delta_minus_nucleon` `3/2` flips, `rho_minus_pion` one). `PairSubRecord` (an aligned pair
   holds its orientation on every colour state exchange allows, `quarkPairStates` `3`,
-  `quarkAntiquarkPairStates` `9`, `singletPairStates` `1`; with a hadron's lines full, one line per
-  state, `flipPrice`; `baryon_flip` 3 lines, `meson_flip` 9, `delta_minus_nucleon_lines` `9/2`;
-  hadron rows in PMHadrons `SpinFlip`).
+  `quarkAntiquarkPairStates` `9`, `singletPairStates` `1`; `held_states_need_levels` forces N levels
+  for N ≥ 2 held states, with `meson_needs_nine`, `baryon_needs_three`, and `singlet_pair_contact`
+  for one state; one line per level, `flipPrice`; `baryon_flip` 3 lines, `meson_flip` 9,
+  `delta_minus_nucleon_lines` `9/2`; hadron rows in PMHadrons `SpinFlip`).
 - **Colour inside a hadron:** `ColourSinglet` (the three-carrier singlet has zero mean colour
   source), with `FlatPersistence`: no colour field on spin at leading order.
 - **Loop normalization:** `LoopMeasure` (the 4D measure gives `(α/4π)ln(M²/μ²)`), used by

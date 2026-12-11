@@ -161,4 +161,25 @@ theorem differences_without_reference_not_injective {I A : Type*} [AddGroup A]
   have he : (fun _ : I => a) = (fun _ : I => b) := h (by funext i; simp)
   exact hab (congrFun he o)
 
+
+/-- **Merged states need levels.** If the whole reads all `X` alike (`q` is constant on `X`), an
+injective encoding needs at least `|X|` metadata values. N states that the whole reads alike need N
+distinct levels; one state needs none. -/
+theorem levels_needed {X Q M : Type*} [Fintype X] [Fintype M] [DecidableEq Q]
+    (q : X → Q) (m : X → M) (a : Q) (hmerge : ∀ x, q x = a)
+    (hinj : Function.Injective (encode q m)) :
+    Fintype.card X ≤ Fintype.card M := by
+  have h := fiber_card_le q m hinj a
+  have hf : (Finset.univ.filter fun x => q x = a) = Finset.univ := by
+    ext x; simp [hmerge x]
+  rw [hf, Finset.card_univ] at h
+  exact h
+
+/-- **One state needs no metadata.** A unique state is always encoded, even with constant
+metadata. -/
+theorem one_state_no_metadata {X Q M : Type*} [Unique X] (q : X → Q) (m : X → M) :
+    Function.Injective (encode q m) := by
+  intro x y _
+  exact Subsingleton.elim x y
+
 end PersistenceMechanics.ReversibleEncoding

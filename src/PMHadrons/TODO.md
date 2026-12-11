@@ -15,8 +15,9 @@ Open, in order:
 
 1. **Check the pair-flip readings.** (a) "A hadron's lines are full, so each held state needs a
    line": the switch is proved (`MesonLines.held_state_fits`, `held_state_new_line`: inside the
-   slack no line, past it one more line). Left: show a held state's phase exceeds the slack, and say
-   why π⁰ (slack about 6 electron masses) still has ρ⁰ − π⁰ at 9 lines. (b) "The pair holds its orientation on every colour state
+   slack no line, past it one more line). Closed: the line regime is forced by encoding, not phase: N ≥ 2 held
+   states need N levels (`PairSubRecord.held_states_need_levels`); one state (singlet pairs: atoms,
+   nuclear links) stays a contact share. (b) "The pair holds its orientation on every colour state
    exchange allows": derive from `StateIdentity` and `ColourMap`. (c) Heavy parts: read `m_c`, `m_b` as
    parts and test D* − D, B* − B, Σ_c* − Σ_c (heavy–light, `9 r_Q` and `(9/2) r_Q` lines) and
    J/ψ − η_c (heavy–heavy: are its lines full, or is it in the contact regime, PMAtoms
