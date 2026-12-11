@@ -122,7 +122,7 @@ names), `Experimental` (measured references), `Format` (text/JSON/LaTeX).
 | `PMElementaryParticles/` | `LeptonMassPulls`, `NeutrinoInputs` | `src/PMElementaryParticles` |
 | `PMFlavor/` | `FlavorPulls`, `ExperimentalPulls` (values only from `PMFlavor.Values`); `CandidateTests` (candidate formulas against data, not reported values) | `src/PMFlavor` |
 | `PMHadrons/` | `CompositeMassPulls` | `src/PMHadrons` |
-| `PMAtoms/` | `Certified` (`--masses`), `Periodic` (`--periodic-table`), `Shells` (`--shells`), `Nuclear` (`--nuclear`), `E8TickUnit` | `src/PMAtoms`, `src/PMAtoms/Values.lean` |
+| `PMAtoms/` | `Certified` (`--masses`), `Periodic` (`--periodic-table`), `Shells` (`--shells`), `Nuclear` (`--nuclear`) | `src/PMAtoms`, `src/PMAtoms/Values.lean` |
 
 Namespaces are unchanged (`E8PConstants.CompositeMassPulls`, …), so theorem names cited in the
 catalogue do not depend on the folder.

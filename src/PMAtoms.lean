@@ -45,7 +45,6 @@ import PMAtoms.SpectralWaveBridge
 import PMAtoms.SpectralDecoherenceInstances
 import PMAtoms.CollectiveWaveBridge
 import PMAtoms.NuclearExitWaveBridge
-import PMAtoms.E8Tick
 import PMAtoms.ClockHierarchy
 import PMAtoms.NuclearDecay
 import PersistenceMechanics.DecayChannel

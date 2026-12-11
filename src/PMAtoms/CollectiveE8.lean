@@ -1,7 +1,6 @@
 import PMAtoms.CollectiveRegime
 import PMAtoms.NuclearShells
 import PersistenceMechanics.Rates
-import PMAtoms.E8Tick
 import Mathlib.Tactic
 
 /-! **Experimental/candidate module.** Not part of `certifiedMass`.

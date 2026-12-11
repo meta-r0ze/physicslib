@@ -14,7 +14,7 @@ lasts one electron time unit (`recordTick_period`). One reversal per Delta updat
 electron rate (`recordTick_electron_rate`).
 
 Any other tick fails the reading (`mass_reading_iff`). The retired unit tick (kappa = 1, period
-43) is in git history; PMAtoms `E8Tick` now uses `recordTick`.
+43) is in git history.
 -/
 noncomputable section
 namespace PMSubstrate.ClockScale

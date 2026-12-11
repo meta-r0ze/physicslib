@@ -1,12 +1,12 @@
-import PMAtoms.E8Tick
+import PMSubstrate.ClockScale
 import Mathlib.Tactic
 
 /-! **Experimental/candidate module.**
 
 # Clock composition laws
 
-The substrate's period is `Δ = 43` root updates (`periodUpdates`; its duration is
-`E8Tick.e8Tick`).  This module records three distinct ways a system can compose
+The substrate's period is `Δ = 43` root updates (`periodUpdates`; one period lasts one electron time unit,
+`PMSubstrate.ClockScale.recordTick_period`).  This module records three distinct ways a system can compose
 that period, counted in root updates:
 
 * nested gating: `period = k₁ · k₂ · … · Δ`

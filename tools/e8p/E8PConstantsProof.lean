@@ -24,7 +24,6 @@ import PMElementaryParticlesDecay.Values
 import PMCosmology.Background
 import PMSubstrate.Readouts
 import E8PConstants.PMSubstrate.ExperimentalComparison
-import E8PConstants.PMAtoms.E8TickUnit
 import E8PConstants.PMFlavor.ExperimentalPulls
 import E8PConstants.PMConstants.ScalarAccounting
 import E8PConstants.PMFlavor.FlavorPulls

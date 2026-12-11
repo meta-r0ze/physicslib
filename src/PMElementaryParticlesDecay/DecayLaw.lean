@@ -75,8 +75,8 @@ The channel rate prices a supplied per-slot model. Its physical lifetime is
 count of root updates, not that this count is a duration in electron units.
 The theorem below is the unchanged exponential identity for steps of
 length Delta. Its use as a physical clock is the legacy kappa=1 candidate:
-a step in this formula is a WHOLE 43-update block. The tool E8TickUnit calls
-that block an E8 tick. It is not a single RingReceiver update.
+a step in this formula is a WHOLE 43-update block. That block is one clock period
+(`PMSubstrate.ClockScale.periodTime`). It is not a single RingReceiver update.
 
 The physical tick is ClockScale.recordTick (1/Delta electron time units,
 `mass_reading_iff`); the legacy kappa = 1 block fails that reading. No physical calibration follows from this

@@ -3,7 +3,6 @@ import PMAtoms.Hydrogen
 import PMAtoms.ElectronCloud
 import PMAtoms.Aufbau
 import PMAtoms.ShellGaps
-import PMAtoms.E8Tick
 import PMAtoms.FissionYield
 import PMAtoms.AlphaFinite
 import PMAtoms.ClockHierarchy
@@ -30,8 +29,8 @@ is introduced here.
   `nilssonE8_gaps`, `largestGapFills`, `largestGapFills_eq`.
 * Nuclear ledger: `certifiedMass`, `cmLo`, `cmHi`, `certifiedMass_bounds`,
   `regimeOf`, `deformedFrontierB`, `Hund.groundMultiplicity`.
-* Ticks and decay scales: `e8Tick`, `lifetimeTicks`, `fissionFullLifetime`,
-  `alphaFlux`, `alphaWorkload`, `alphaAttempt`, `nestedPeriod`.
+* Ticks and decay scales: `fissionFullLifetime`, `alphaFlux`, `alphaWorkload`,
+  `alphaAttempt`, `nestedPeriod`.
 -/
 
 namespace PMAtoms.Values
@@ -56,8 +55,7 @@ export PMAtoms
     deformedFrontierB)
 export PMAtoms.Hund (groundMultiplicity configSpin2 observedMultiplicity)
 export PMAtoms
-  (e8Tick e8Tick_eq lifetimeTicks lifetimeTicks_eq
-    u238 cm244 cf252 fissionFullLifetime
+  (u238 cm244 cf252 fissionFullLifetime
     alphaFlux alphaFlux_eq alphaWorkload alphaWorkload_pos
     alphaAttempt alphaAttempt_pos nestedPeriod)
 
