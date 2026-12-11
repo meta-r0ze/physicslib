@@ -58,16 +58,8 @@ theorem deformationEnergy_nonpos {g : ℝ} (hg : 0 ≤ g) (q : Quadrupole) :
   nlinarith
 
 
-/-- Protons in the `82–126` valence shell. -/
-def protonValence (z : Nat) : Nat :=
-  if protonShell < z then z - protonShell else 0
-
-/-- Neutrons in the `126–184` valence shell. -/
-def neutronValence (n : Nat) : Nat :=
-  if neutronShell < n then n - neutronShell else 0
-
 /-- Standard deformation proxy `N_p N_n`. -/
-def valenceProduct (z n : Nat) : Nat := protonValence z * neutronValence n
+def valenceProduct (z n : Nat) : Nat := protonExcess z * neutronExcess n
 
 /-- Candidate E8 deformation weight `shellWeight/(Δ+σ) = 43/288`. -/
 def deformationWeight : ℝ := shellWeight / ((Δ : ℝ) + (σ : ℝ))
@@ -95,10 +87,10 @@ theorem deformationBinding_nonneg (z n : Nat) : 0 ≤ deformationBinding z n := 
   · norm_num
 
 theorem deformationBinding_pb : deformationBinding 82 126 = 0 := by
-  simp [deformationBinding, deformationExcess, valenceProduct, protonValence, neutronValence, protonShell_eq, neutronShell_eq]
+  simp [deformationBinding, deformationExcess, valenceProduct, protonExcess, neutronExcess, protonShell_eq, neutronShell_eq]
 
 theorem deformationExcess_cm : deformationExcess 96 148 = 226 := by
-  simp [deformationExcess, valenceProduct, protonValence, neutronValence,
+  simp [deformationExcess, valenceProduct, protonExcess, neutronExcess,
     protonShell_eq, neutronShell_eq]
 
 theorem deformationBinding_cm :
@@ -141,26 +133,26 @@ def neutronUpperShell : Nat := D * (Δ + σ - χ)
 theorem neutronUpperShell_eq : neutronUpperShell = 184 := by
   norm_num [neutronUpperShell, D, Δ, σ, χ, PMSubstrate.baseline]
 
-def protonValenceCapped (z : Nat) : Nat :=
+def protonExcessCapped (z : Nat) : Nat :=
   if protonShell < z ∧ z < protonUpperShell then
     min (z - protonShell) (protonUpperShell - z)
   else 0
 
-def neutronValenceCapped (n : Nat) : Nat :=
+def neutronExcessCapped (n : Nat) : Nat :=
   if neutronShell < n ∧ n < neutronUpperShell then
     min (n - neutronShell) (neutronUpperShell - n)
   else 0
 
 def valenceProductCapped (z n : Nat) : Nat :=
-  protonValenceCapped z * neutronValenceCapped n
+  protonExcessCapped z * neutronExcessCapped n
 
 
 /-- Z-dependent deformation factor `(Z−82)/(ν−χ)`, zero below `Z=82`. -/
 def deformationZFactor (z : Nat) : ℝ :=
-  (protonValence z : ℝ) / (((ν - χ : Nat)) : ℝ)
+  (protonExcess z : ℝ) / (((ν - χ : Nat)) : ℝ)
 
 theorem deformationZFactor_cm : deformationZFactor 96 = 1 := by
-  unfold deformationZFactor protonValence
+  unfold deformationZFactor protonExcess
   norm_num [protonShell_eq, ν, χ, PMSubstrate.baseline]
 
 /-- Even-even deformation binding with the Z-dependent factor. -/

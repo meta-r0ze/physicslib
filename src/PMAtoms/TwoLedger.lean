@@ -23,26 +23,17 @@ namespace PMAtoms
 open PMElementaryParticles PMHadrons
 open PMHadrons.CompositeMasses
 
-/-- Charge coupling `c = πD/(2σ)`. -/
-def chargeCoupling : ℝ := Real.pi * (D : ℝ) / (2 * (σ : ℝ))
-
-theorem chargeCoupling_eq_e8 : chargeCoupling = e8ChargeCoupling := rfl
-
-theorem chargeCoupling_eq : chargeCoupling = Real.pi * 4 / 10 := by
-  simp [chargeCoupling, D, σ]
-  norm_num
-
 /-- Link weights for the mass ledger: `pp = πD + c/2`, `pn = πD`, `nn = πD − c/2`. -/
 def massLinkWeight : LinkType → ℝ
-  | .pp => coveringWeight + chargeCoupling / 2
+  | .pp => coveringWeight + e8ChargeCoupling / 2
   | .pn => coveringWeight
-  | .nn => coveringWeight - chargeCoupling / 2
+  | .nn => coveringWeight - e8ChargeCoupling / 2
 
 /-- Number of proton pairs. -/
 def chargePairs (z : Nat) : ℝ := ((z * (z - 1) / 2 : Nat) : ℝ)
 
 /-- Charge ledger: `c` per proton pair. -/
-def chargeTerm (z : Nat) : ℝ := chargePairs z * chargeCoupling
+def chargeTerm (z : Nat) : ℝ := chargePairs z * e8ChargeCoupling
 
 /-- Binding from an explicit `(pp,pn,nn)` count triple. -/
 def bindingFromCounts (wpp wpn wnn : ℝ) (c : Nat × Nat × Nat) : ℝ :=
@@ -80,13 +71,13 @@ theorem chargeTerm_zero : chargeTerm 0 = 0 := by
 theorem chargeTerm_one : chargeTerm 1 = 0 := by
   simp [chargeTerm, chargePairs]
 
-theorem chargeTerm_two : chargeTerm 2 = chargeCoupling := by
-  simp [chargeTerm, chargePairs, chargeCoupling]
+theorem chargeTerm_two : chargeTerm 2 = e8ChargeCoupling := by
+  simp [chargeTerm, chargePairs, e8ChargeCoupling]
 
 theorem chargeTerm_nonneg (z : Nat) : 0 ≤ chargeTerm z := by
   unfold chargeTerm chargePairs
-  have hc : 0 ≤ chargeCoupling := by
-    unfold chargeCoupling
+  have hc : 0 ≤ e8ChargeCoupling := by
+    unfold e8ChargeCoupling
     positivity
   positivity
 
@@ -152,7 +143,7 @@ theorem packingWeight_eq_map_mul_three_fifths :
   rw [packingWeight_eq_map_mul_sphere, sphere_factor]
 
 /-- The mirror charge, used as the isospin link asymmetry. -/
-def mirrorCharge : ℝ := sphereCoulomb chargeCoupling 2 3
+def mirrorCharge : ℝ := sphereCoulomb e8ChargeCoupling 2 3
 
 /-- Link asymmetry `(Z−N)·Q_m/2`; this cancels the mirror charge exactly. -/
 def packingAsymmetry (z n : Nat) : ℝ :=
@@ -164,7 +155,7 @@ def packingBinding (z n : Nat) : ℝ :=
 
 /-- Screened charge ledger for a packing of mass number `a`. -/
 def chargeTermSphere (z a : Nat) : ℝ :=
-  sphereCoulomb chargeCoupling z a
+  sphereCoulomb e8ChargeCoupling z a
 
 theorem chargeTermSphere_one_three : chargeTermSphere 1 3 = 0 := by
   unfold chargeTermSphere
@@ -279,7 +270,7 @@ theorem mirror_h3_he3_typed :
 
 theorem chargeTermSphere_nonneg (z a : Nat) : 0 ≤ chargeTermSphere z a := by
   unfold chargeTermSphere
-  exact sphereCoulomb_nonneg (by unfold chargeCoupling; positivity) z a
+  exact sphereCoulomb_nonneg (by unfold e8ChargeCoupling; positivity) z a
 
 theorem packingChannelAsymmetry_nonneg : 0 ≤ packingChannelAsymmetry := by
   rw [packingChannelAsymmetry_eq]

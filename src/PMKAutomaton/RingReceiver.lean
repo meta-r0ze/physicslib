@@ -245,16 +245,13 @@ theorem slot_period_five :
     ∀ q : Fin 5 → Bool, ∀ p : Slot 5, (portSource q)^[120] p = p := by
   decide +kernel
 
-private def probeClock (u : Phase × (Requests × Bool)) : Phase × (Requests × Bool) :=
-  (finRotate PMSubstrate.E8Values.Delta u.1, advanceProbe u.1 u.2)
-
 private theorem probe_return :
-    ∀ c : Requests, ∀ b : Bool, (probeClock^[2 * PMSubstrate.E8Values.Delta]) (0, (c, b)) = (0, (c, b)) := by
+    ∀ c : Requests, ∀ b : Bool, (PMKAutomaton.LocalController.probeClock^[2 * PMSubstrate.E8Values.Delta]) (0, (c, b)) = (0, (c, b)) := by
   decide +kernel
 
 /-- One phase-zero block flips the probe side exactly for mixed requests. -/
 theorem probe_one_period :
-    ∀ c : Requests, ∀ b : Bool, (probeClock^[PMSubstrate.E8Values.Delta]) (0, (c, b)) =
+    ∀ c : Requests, ∀ b : Bool, (PMKAutomaton.LocalController.probeClock^[PMSubstrate.E8Values.Delta]) (0, (c, b)) =
       (0, (c, if c.1 = c.2 then b else !b)) := by
   decide +kernel
 
@@ -287,7 +284,7 @@ theorem ports_iterate {n : ℕ} (either : Bool) (s : State n) (k : ℕ) :
 private theorem probe_iterate {n : ℕ} (either : Bool) (s : State n) (x : Fin n) (k : ℕ) :
     (((tick n either)^[k] s).1, (((tick n either)^[k] s).2.1 x,
       ((tick n either)^[k] s).2.2.1 x)) =
-      (probeClock^[k]) (s.1, (s.2.1 x, s.2.2.1 x)) := by
+      (PMKAutomaton.LocalController.probeClock^[k]) (s.1, (s.2.1 x, s.2.2.1 x)) := by
   induction k with
   | zero => rfl
   | succ k ih =>
@@ -304,7 +301,7 @@ theorem ring_return_of_ports {n t : ℕ} (either : Bool) (s : State n) (hs : s.1
     CarrierReferenceCycle.clock_closes s.1
   have hphase' := (hphase.trans_dvd (dvd_trans (dvd_mul_left PMSubstrate.E8Values.Delta 2) hc)).eq
   have hprobe (x : Fin n) :
-      Function.IsPeriodicPt probeClock (2 * PMSubstrate.E8Values.Delta) (s.1, (s.2.1 x, s.2.2.1 x)) := by
+      Function.IsPeriodicPt PMKAutomaton.LocalController.probeClock (2 * PMSubstrate.E8Values.Delta) (s.1, (s.2.1 x, s.2.2.1 x)) := by
     rw [hs]
     exact probe_return (s.2.1 x) (s.2.2.1 x)
   have hprobes (x : Fin n) : (u.1, (u.2.1 x, u.2.2.1 x)) =

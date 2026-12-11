@@ -1,4 +1,5 @@
 import PMElementaryParticles.ProtocolDynamics
+import PMAtoms.ProtocolCandidates
 import Mathlib.Tactic
 
 /-!
@@ -15,17 +16,11 @@ namespace PMAtoms
 
 open PMElementaryParticles.ProtocolDynamics
 
-def baseProtocolsList : List PMElementaryParticles.ProtocolInventory.BaseProtocol :=
-  [PMElementaryParticles.ProtocolInventory.BaseProtocol.electron,
-   PMElementaryParticles.ProtocolInventory.BaseProtocol.up,
-   PMElementaryParticles.ProtocolInventory.BaseProtocol.down,
-   PMElementaryParticles.ProtocolInventory.BaseProtocol.neutrino]
-
 def tiersList : List Tier :=
   [⟨0, by decide⟩, ⟨1, by decide⟩, ⟨2, by decide⟩, ⟨3, by decide⟩]
 
 def allStatesList : List State :=
-  baseProtocolsList.flatMap (fun b => tiersList.map (fun t => (b, t)))
+  baseProtocols.flatMap (fun b => tiersList.map (fun t => (b, t)))
 
 def weakPartnerList : PMElementaryParticles.ProtocolInventory.BaseProtocol → PMElementaryParticles.ProtocolInventory.BaseProtocol
   | .electron => .neutrino

@@ -83,14 +83,6 @@ theorem fissionFissilityThreshold_eq : fissionFissilityThreshold = 39 := by
   unfold fissionFissilityThreshold
   norm_num [Δ, D, PMSubstrate.baseline]
 
-/-- E8 fission scale. -/
-def fissionScale : ℝ :=
-  ((Δ : ℝ) ^ 2) / (((ν + D + σ + χ : Nat)) : ℝ)
-
-theorem fissionScale_eq : fissionScale = 1849 / 27 := by
-  unfold fissionScale
-  norm_num [Δ, ν, D, σ, χ, PMSubstrate.baseline]
-
 /-- E8 asymmetric-fragment shell weight. -/
 def fissionFragmentShellWeight : ℝ := shellWeight
 
@@ -101,10 +93,10 @@ theorem fissionFragmentShellWeight_eq : fissionFragmentShellWeight = 43 / 6 := b
 /-- Explicit E8 form of the fissility cost. -/
 theorem fissionFissilityCost_eq_E8 (p : Nuclide) :
     fissionFissilityCost p =
-      fissionScale - fissionFissilitySlope *
+      fissionCostScale - fissionFissilitySlope *
         (((p.Z : ℝ) ^ 2 / ((p.Z + p.N : Nat) : ℝ)) -
           fissionFissilityThreshold) := by
-  unfold fissionFissilityCost fissionScale fissionFissilitySlope fissionFissilityThreshold
+  unfold fissionFissilityCost fissionCostScale fissionFissilitySlope fissionFissilityThreshold
   ring
 
 /-- Shell trigger at the N=152 closure. -/

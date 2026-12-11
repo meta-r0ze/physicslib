@@ -1,3 +1,4 @@
+import PMAction.Doubling
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -49,18 +50,15 @@ theorem twin_anticommutes (M : Matrix (Fin 2) (Fin 2) ℂ) (L R : ℤ → ℂ)
 
 /-! ## Test of "gap the twins": a two-coin update with partial streams -/
 
-def C (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  !![(Real.cos θ : ℂ), -(Real.sin θ : ℂ); (Real.sin θ : ℂ), (Real.cos θ : ℂ)]
-
 /-- Stream channel 0 right, mix, stream channel 1 left, mix. Each channel still hops once
 per tick; the extra cost is one site-local mixing. -/
 def Wp (a b k : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  C b * !![1, 0; 0, exp ((k : ℂ) * I)] * C a * !![exp (-(k : ℂ) * I), 0; 0, 1]
+  PMAction.Doubling.C b * !![1, 0; 0, exp ((k : ℂ) * I)] * PMAction.Doubling.C a * !![exp (-(k : ℂ) * I), 0; 0, 1]
 
 theorem Wp_trace (a b k : ℝ) :
     (Wp a b k).trace =
       2 * (Real.cos a * Real.cos b * Real.cos k - Real.sin a * Real.sin b) := by
-  simp [Wp, C, trace_fin_two]
+  simp [Wp, PMAction.Doubling.C, trace_fin_two]
   have hef : cexp ((k:ℂ) * I) * cexp (-((k:ℂ) * I)) = 1 := by
     rw [← Complex.exp_add]; simp
   have h2 : cexp ((k:ℂ) * I) + cexp (-((k:ℂ) * I)) = 2 * Complex.cos k := by
@@ -69,9 +67,9 @@ theorem Wp_trace (a b k : ℝ) :
     (-(Complex.sin b * Complex.sin a)) * hef
 
 theorem Wp_det (a b k : ℝ) : (Wp a b k).det = 1 := by
-  have hC : ∀ t : ℝ, (C t).det = 1 := by
+  have hC : ∀ t : ℝ, (PMAction.Doubling.C t).det = 1 := by
     intro t
-    simp only [C, det_fin_two_of]
+    simp only [PMAction.Doubling.C, det_fin_two_of]
     have : ((Real.cos t : ℂ)) * (Real.cos t : ℂ) - -(Real.sin t : ℂ) * (Real.sin t : ℂ) =
       ((Real.sin t ^ 2 + Real.cos t ^ 2 : ℝ) : ℂ) := by push_cast; ring
     rw [this, Real.sin_sq_add_cos_sq]; simp

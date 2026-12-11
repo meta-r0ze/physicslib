@@ -25,10 +25,6 @@ noncomputable section
 namespace PMAtoms
 open PMElementaryParticles PMHadrons
 
-/-- `β⁻` Q-value: parent minus daughter minus the emitted electron. -/
-def nuclearBetaMinusQ (p : Nuclide) : ℝ :=
-  certifiedMass p.Z p.N - certifiedMass (p.Z + 1) (p.N - 1) - 1
-
 /-- `β⁺` Q-value: parent minus daughter minus the emitted positron. -/
 def nuclearBetaPlusQ (p : Nuclide) : ℝ :=
   certifiedMass p.Z p.N - certifiedMass (p.Z - 1) (p.N + 1) - 1
@@ -50,7 +46,7 @@ theorem nuclearMassAllowed_iff {q : ℝ} :
 
 /-- `β⁻` mass-allowed. -/
 def betaMinusMassAllowed (p : Nuclide) : Prop :=
-  NuclearMassAllowed (nuclearBetaMinusQ p)
+  NuclearMassAllowed (betaQ p)
 
 /-- `β⁺` mass-allowed. -/
 def betaPlusMassAllowed (p : Nuclide) : Prop :=
@@ -65,7 +61,7 @@ def fissionMassAllowed (p f1 f2 : Nuclide) : Prop :=
   NuclearMassAllowed (nuclearFissionQ p f1 f2)
 
 theorem betaMinusMassAllowed_iff (p : Nuclide) :
-    betaMinusMassAllowed p ↔ 0 < nuclearBetaMinusQ p := Iff.rfl
+    betaMinusMassAllowed p ↔ 0 < betaQ p := Iff.rfl
 
 theorem betaPlusMassAllowed_iff (p : Nuclide) :
     betaPlusMassAllowed p ↔ 0 < nuclearBetaPlusQ p := Iff.rfl
@@ -77,10 +73,10 @@ theorem fissionMassAllowed_iff (p f1 f2 : Nuclide) :
     fissionMassAllowed p f1 f2 ↔ 0 < nuclearFissionQ p f1 f2 := Iff.rfl
 
 /-- `β⁻` Q is the parent mass minus the beta channel's total mass. -/
-theorem nuclearBetaMinusQ_eq_betaChannel (p : Nuclide) :
-    nuclearBetaMinusQ p =
+theorem betaQ_eq_betaChannel (p : Nuclide) :
+    betaQ p =
       certifiedMass p.Z p.N - (betaChannel p).totalMass := by
-  simp [nuclearBetaMinusQ, betaChannel, CollectiveChannel.totalMass]
+  simp [betaQ, betaChannel, CollectiveChannel.totalMass]
   ring
 
 /-- Alpha Q is the parent mass minus the alpha channel's mass (the barrier is a
@@ -193,7 +189,7 @@ def NuclearExit.massAllowed (e : NuclearExit) : Prop :=
 
 /-- `β⁻` exit. -/
 def betaMinusExit (p : Nuclide) : NuclearExit :=
-  ⟨"beta-", nuclearBetaMinusQ p, 0⟩
+  ⟨"beta-", betaQ p, 0⟩
 
 /-- `β⁺` exit. -/
 def betaPlusExit (p : Nuclide) : NuclearExit :=

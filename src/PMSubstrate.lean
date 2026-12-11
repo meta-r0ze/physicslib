@@ -69,7 +69,7 @@ import PMSubstrate.Research.OperationalDuality
 import PMSubstrate.Research.IntrinsicConstraints
 import PMSubstrate.Research.ExchangeSelection
 import PMSubstrate.Research.NecessityTests
-import PMSubstrate.Research.SamplingDynamics
+import PMSubstrate.SamplingDynamics
 import PMSubstrate.Research.CostRules
 import PMSubstrate.Readouts
 import PMSubstrate.SIUnits

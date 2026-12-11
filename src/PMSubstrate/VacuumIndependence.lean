@@ -1,4 +1,5 @@
 import PMSubstrate.Vacuum
+import PMSubstrate.Channels
 import PMSubstrate.Postulates
 
 /-!
@@ -95,30 +96,23 @@ theorem finiteness_needed :
 
 /-- `D₄`: positive definite, bit-addressed, local nontrivial exchange, but the glue vector
 `(1,0,1,0)` pairs evenly with every probe. **Self-readability is needed.** -/
-def d4A : Matrix (Fin 4) (Fin 4) ℤ := !![2, -1, 0, 0; -1, 2, -1, -1; 0, -1, 2, 0; 0, -1, 0, 2]
-lemma d4A_symm : d4A.IsSymm := by decide
-
-lemma d4_quad (z : Fin 4 → ℤ) : z ⬝ᵥ (d4A *ᵥ z) =
-    2 * (z 0 ^ 2 + z 1 ^ 2 + z 2 ^ 2 + z 3 ^ 2 - z 0 * z 1 - z 1 * z 2 - z 1 * z 3) := by
-  simp [d4A, dotProduct, mulVec, Fin.sum_univ_succ]; ring
-
 theorem readability_needed :
-    (∀ c : ℤ, {z : Fin 4 → ℤ | z ⬝ᵥ (d4A *ᵥ z) ≤ c}.Finite) ∧
-      (∃ M, d4A * M = (2 : ℤ) • 1) ∧
+    (∀ c : ℤ, {z : Fin 4 → ℤ | z ⬝ᵥ (Channels.d4Gram *ᵥ z) ≤ c}.Finite) ∧
+      (∃ M, Channels.d4Gram * M = (2 : ℤ) • 1) ∧
       (∃ C : OrthogonalExchange.Exchange 4, OrthogonalExchange.Alternating C ∧
-        OrthogonalExchange.OrthogonalLocal d4A C ∧ C ≠ 0) ∧
-      ¬ SelfReadable.BitReadable d4A := by
-  have he : ∀ z : Fin 4 → ℤ, Even (z ⬝ᵥ (d4A *ᵥ z)) := fun z => by
-    rw [d4_quad]; exact even_two_mul _
-  refine ⟨(Translation.posDef_iff_finite_levels d4A_symm).mp ?_,
+        OrthogonalExchange.OrthogonalLocal Channels.d4Gram C ∧ C ≠ 0) ∧
+      ¬ SelfReadable.BitReadable Channels.d4Gram := by
+  have he : ∀ z : Fin 4 → ℤ, Even (z ⬝ᵥ (Channels.d4Gram *ᵥ z)) := fun z => by
+    rw [Channels.d4Gram_quad]; exact even_two_mul _
+  refine ⟨(Translation.posDef_iff_finite_levels Channels.d4Gram_symm).mp ?_,
     ⟨!![2, 2, 1, 1; 2, 4, 2, 2; 1, 2, 2, 1; 1, 2, 1, 2], by decide⟩,
-    pairing_exchange_ok d4A he 0 1 (by decide), fun hr => ?_⟩
+    pairing_exchange_ok Channels.d4Gram he 0 1 (by decide), fun hr => ?_⟩
   · refine PosDef.of_dotProduct_mulVec_pos ?_ fun x hx => ?_
-    · ext i j; fin_cases i <;> fin_cases j <;> simp [d4A]
-    · have key : 2 * (star x ⬝ᵥ (d4A.map (Int.cast : ℤ → ℝ) *ᵥ x)) =
+    · ext i j; fin_cases i <;> fin_cases j <;> simp [Channels.d4Gram]
+    · have key : 2 * (star x ⬝ᵥ (Channels.d4Gram.map (Int.cast : ℤ → ℝ) *ᵥ x)) =
           (2 * x 1 - x 0 - x 2 - x 3) ^ 2 + (x 0 - x 2) ^ 2 + (x 0 - x 3) ^ 2 +
             (x 2 - x 3) ^ 2 + x 0 ^ 2 + x 2 ^ 2 + x 3 ^ 2 := by
-        simp [d4A, dotProduct, mulVec, Fin.sum_univ_succ]; ring
+        simp [Channels.d4Gram, dotProduct, mulVec, Fin.sum_univ_succ]; ring
       by_cases h : x 0 = 0 ∧ x 2 = 0 ∧ x 3 = 0
       · obtain ⟨h0, h2, h3⟩ := h
         have h1 : x 1 ≠ 0 := fun h1 => hx (by ext i; fin_cases i <;> simp [h0, h1, h2, h3])
@@ -134,7 +128,7 @@ theorem readability_needed :
         nlinarith [sq_nonneg (2 * x 1 - x 0 - x 2 - x 3), sq_nonneg (x 0 - x 2),
           sq_nonneg (x 0 - x 3), sq_nonneg (x 2 - x 3)]
   · obtain ⟨w, hw⟩ := hr ![1, 0, 1, 0] fun y =>
-      ⟨y 0 - y 1 + y 2, by simp [d4A, dotProduct, mulVec, Fin.sum_univ_succ]; ring⟩
+      ⟨y 0 - y 1 + y 2, by simp [Channels.d4Gram, dotProduct, mulVec, Fin.sum_univ_succ]; ring⟩
     have := congrFun hw 0
     simp at this
     omega

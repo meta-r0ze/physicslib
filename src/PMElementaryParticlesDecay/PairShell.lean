@@ -123,10 +123,6 @@ lemma hasDerivAt_Mb (hb : 0 < b) {E : ℝ} (hE : b < E) :
   unfold Mb
   exact h2.congr_deriv (by rw [mul_div_mul_left _ _ (two_ne_zero)])
 
-/-- Coordinate projection. -/
-abbrev pr (i : Fin 3) : (Fin 3 → ℝ) →L[ℝ] ℝ :=
-  ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℝ) i
-
 theorem Ψ_hasFDerivAt (hb : 0 < b) {p : Fin 3 → ℝ} (hp : b < p 0) :
     HasFDerivAt (Ψ b) (Matrix.toLin' (J b p)).toContinuousLinearMap p := by
   have hMpos : 0 < Mb b (p 0) := Real.sqrt_pos.mpr (by nlinarith)

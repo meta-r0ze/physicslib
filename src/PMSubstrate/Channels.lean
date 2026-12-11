@@ -84,6 +84,12 @@ def d4Basis : Matrix (Fin 4) (Fin 4) ℤ :=
 
 def d4Gram : Matrix (Fin 4) (Fin 4) ℤ := !![2, -1, 0, 0; -1, 2, -1, -1; 0, -1, 2, 0; 0, -1, 0, 2]
 
+lemma d4Gram_symm : d4Gram.IsSymm := by decide
+
+lemma d4Gram_quad (z : Fin 4 → ℤ) : z ⬝ᵥ (d4Gram *ᵥ z) =
+    2 * (z 0 ^ 2 + z 1 ^ 2 + z 2 ^ 2 + z 3 ^ 2 - z 0 * z 1 - z 1 * z 2 - z 1 * z 3) := by
+  simp [d4Gram, dotProduct, mulVec, Fin.sum_univ_succ]; ring
+
 theorem d4_even_sum_model : d4Basisᵀ * d4Basis = d4Gram ∧
     ∀ i, Even (∑ j, d4Basis j i) := by
   refine ⟨by decide, by decide⟩

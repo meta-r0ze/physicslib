@@ -60,15 +60,13 @@ theorem guaranteed_le (p : Ω → ℝ) (hp : IsLaw p) : guaranteed p ≤ 1 / Fin
   rw [sum_const, card_univ, nsmul_eq_mul, hp.2] at h
   rw [le_div_iff₀ card_pos]; linarith
 
-def uniform : Ω → ℝ := fun _ => 1 / Fintype.card Ω
-
-theorem uniform_law : IsLaw (uniform (Ω := Ω)) := by
-  refine ⟨fun _ => by unfold uniform; positivity, ?_⟩
-  simp only [uniform, sum_const, card_univ, nsmul_eq_mul]
+theorem uniform_law : IsLaw (PersistenceMechanics.LawSelection.uniform (Ω := Ω)) := by
+  refine ⟨fun _ => by unfold PersistenceMechanics.LawSelection.uniform; positivity, ?_⟩
+  simp only [PersistenceMechanics.LawSelection.uniform, sum_const, card_univ, nsmul_eq_mul]
   field_simp [card_pos.ne']
 
-theorem uniform_guaranteed : guaranteed (uniform (Ω := Ω)) = 1 / Fintype.card Ω := by
-  unfold guaranteed uniform
+theorem uniform_guaranteed : guaranteed (PersistenceMechanics.LawSelection.uniform (Ω := Ω)) = 1 / Fintype.card Ω := by
+  unfold guaranteed PersistenceMechanics.LawSelection.uniform
   exact inf'_const _ _
 
 /-- **The maximin law is exactly the uniform law.** -/
@@ -83,11 +81,11 @@ theorem maximin_iff (p : Ω → ℝ) : Maximin p ↔ ∀ ω, p ω = 1 / Fintype.
     have := (sum_eq_zero_iff_of_nonneg fun ω _ => sub_nonneg.2 (hlow ω)).mp hz
     intro ω; linarith [this ω (mem_univ ω)]
   · intro h
-    have hp : p = uniform := funext h
+    have hp : p = PersistenceMechanics.LawSelection.uniform := funext h
     subst hp
     exact ⟨uniform_law, fun q hq => (guaranteed_le q hq).trans uniform_guaranteed.ge⟩
 
-theorem maximin_exists : Maximin (uniform (Ω := Ω)) := (maximin_iff _).mpr fun _ => rfl
+theorem maximin_exists : Maximin (PersistenceMechanics.LawSelection.uniform (Ω := Ω)) := (maximin_iff _).mpr fun _ => rfl
 
 /-- Under the maximin law an event's probability is its counting measure. -/
 theorem maximin_event {p : Ω → ℝ} (hp : Maximin p) (E : Finset Ω) :

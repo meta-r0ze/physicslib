@@ -57,7 +57,7 @@ def FissionSplit.shellCost (s : FissionSplit) : ℝ :=
 
 /-- Fragment Coulomb cost. -/
 def FissionSplit.coulombCost (s : FissionSplit) : ℝ :=
-  (chargeCoupling / (Δ : ℝ)) * (s.light.Z : ℝ) * (s.heavy.Z : ℝ) /
+  (e8ChargeCoupling / (Δ : ℝ)) * (s.light.Z : ℝ) * (s.heavy.Z : ℝ) /
     (((s.light.Z + s.light.N : Nat) : ℝ) ^ ((1 : ℝ) / 3) +
       ((s.heavy.Z + s.heavy.N : Nat) : ℝ) ^ ((1 : ℝ) / 3))
 

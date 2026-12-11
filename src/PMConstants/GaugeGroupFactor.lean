@@ -1,5 +1,6 @@
 import PMAction.LinkConsistency
 import PMAction.CommonResponse
+import PMAction.GaugeTransport
 import PMConstants.EventStiffness
 import PMConstants.GaugeReadoutWeights
 
@@ -13,7 +14,7 @@ holonomies of any unitary link family are priced by Paper II's common readout ev
 carrier sampled uniformly over the `N` basis carriers, and summed with the D₄ per-volume
 weight `1/12`.
 
-* `avg_flag`: the sampled flag of a unitary holonomy `P` is `Re tr(1 − P)/(2N)`.
+* `PMAction.GaugeTransport.avg_flag`: the sampled flag of a unitary holonomy `P` is `Re tr(1 − P)/(2N)`.
 * `event_density_eq`: the event-priced density is the D₄ link density with
   `β = toll·m·W/(2N) = c₀W/N`.
 * `event_limit`: for cubically consistent links of a `C^{1,1}` `u(N)` connection
@@ -52,24 +53,12 @@ open scoped Matrix.Norms.L2Operator
 
 variable {N : ℕ}
 
-/-- Uniformly sampled readout flag over the `N` basis carriers. -/
-def avgFlag (P : Matrix (Fin N) (Fin N) ℂ) : ℝ :=
-  (∑ a : Fin N, stateFlag P (Pi.single a 1)) / N
-
-theorem avg_flag (P : Matrix (Fin N) (Fin N) ℂ) (hP : P ∈ unitary (Matrix (Fin N) (Fin N) ℂ)) :
-    avgFlag P = (trace (1 - P)).re / (2 * N) := by
-  unfold avgFlag
-  simp_rw [basis_case P hP, InterferenceReadout.flag_formula P hP]
-  rw [← Finset.sum_div, Finset.sum_sub_distrib]
-  simp [trace, Finset.sum_sub_distrib, Complex.re_sum]
-  ring
-
 /-- Event-priced D₄ density: `W` refreshes per triangle, each a sampled readout flag repaired
 by `m` events at the common toll, with per-volume weight `1/12`. -/
 def eventDensity (U : V → V → ℝ → Matrix (Fin N) (Fin N) ℂ) (x : V) (toll : ℝ) (m : ℕ)
     (W h : ℝ) : ℝ :=
   (1 / 12) * ∑ p ∈ D4Gauge.tri,
-    W * responseCost toll m (avgFlag (holonomy U x (rv p.1) (rv p.2) h)) / h ^ 4
+    W * responseCost toll m (PMAction.GaugeTransport.avgFlag (holonomy U x (rv p.1) (rv p.2) h)) / h ^ 4
 
 lemma holonomy_unitary (U : V → V → ℝ → Matrix (Fin N) (Fin N) ℂ)
     (hU : ∀ y v h, U y v h ∈ unitary (Matrix (Fin N) (Fin N) ℂ)) (x a b : V) (h : ℝ) :
@@ -83,7 +72,7 @@ theorem event_density_eq (U : V → V → ℝ → Matrix (Fin N) (Fin N) ℂ)
     (W h : ℝ) :
     eventDensity U x toll m W h = linkDensity U x (toll * m * W / (2 * N)) h := by
   unfold eventDensity linkDensity
-  simp only [avg_flag _ (holonomy_unitary U hU _ _ _ _), responseCost]
+  simp only [PMAction.GaugeTransport.avg_flag _ (holonomy_unitary U hU _ _ _ _), responseCost]
   rw [Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun p _ => ?_
   ring
@@ -155,7 +144,7 @@ theorem summed_sampler (P : Matrix (Fin N) (Fin N) ℂ) (hP : P ∈ unitary (Mat
     (hN : 0 < N) :
     (∑ a : Fin N, stateFlag P (Pi.single a 1)) = N * ((trace (1 - P)).re / (2 * N)) := by
   have hN' : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
-  rw [← avg_flag P hP, avgFlag]
+  rw [← PMAction.GaugeTransport.avg_flag P hP, PMAction.GaugeTransport.avgFlag]
   field_simp
 
 /-! ## The generator trace identity behind `κ` -/

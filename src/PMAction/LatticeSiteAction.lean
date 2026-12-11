@@ -1,4 +1,5 @@
 import PMAction.ParallelTransport
+import PMSubstrate.Channels
 import Mathlib.Analysis.BoxIntegral.UnitPartition
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Analysis.Calculus.Deriv.Star
@@ -135,9 +136,6 @@ theorem site_sum_limit (M : V4 ≃L[ℝ] V4) (S : Set V4) (hSb : Bornology.IsBou
 
 /-! ## The D₄ lattice -/
 
-/-- Columns: a basis `e₁−e₂, e₂−e₃, e₃−e₄, e₃+e₄` of D₄. -/
-def basisZ : Matrix (Fin 4) (Fin 4) ℤ := !![1, 0, 0, 0; -1, 1, 0, 0; 0, -1, 1, 1; 0, 0, -1, 1]
-
 def basisR : Matrix (Fin 4) (Fin 4) ℝ := !![1, 0, 0, 0; -1, 1, 0, 0; 0, -1, 1, 1; 0, 0, -1, 1]
 def basisInv : Matrix (Fin 4) (Fin 4) ℝ :=
   !![1, 0, 0, 0; 1, 1, 0, 0; 1/2, 1/2, 1/2, -1/2; 1/2, 1/2, 1/2, 1/2]
@@ -149,15 +147,15 @@ theorem inv_mul_basis : basisInv * basisR = 1 := by
 
 /-- **The basis generates exactly D₄**: an integer vector is an integer combination of the
 columns iff its coordinate sum is even. -/
-theorem d4_sites (y : Fin 4 → ℤ) : (∃ k, y = basisZ *ᵥ k) ↔ Even (∑ i, y i) := by
+theorem d4_sites (y : Fin 4 → ℤ) : (∃ k, y = PMSubstrate.Channels.d4Basis *ᵥ k) ↔ Even (∑ i, y i) := by
   constructor
   · rintro ⟨k, rfl⟩
     refine ⟨k 3, ?_⟩
-    simp [basisZ, Matrix.mulVec, dotProduct, Fin.sum_univ_four]; ring
+    simp [PMSubstrate.Channels.d4Basis, Matrix.mulVec, dotProduct, Fin.sum_univ_four]; ring
   · rintro ⟨r, hr⟩
     simp only [Fin.sum_univ_four] at hr
     refine ⟨![y 0, y 0 + y 1, r - y 3, r], ?_⟩
-    ext i; fin_cases i <;> simp [basisZ, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+    ext i; fin_cases i <;> simp [PMSubstrate.Channels.d4Basis, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
     linarith
 
 theorem basis_det : basisR.det = 2 := by

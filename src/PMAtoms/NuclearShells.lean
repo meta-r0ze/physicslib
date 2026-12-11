@@ -53,11 +53,6 @@ def magic96 : Nat := 2 * (Δ + σ)
 theorem magic96_eq : magic96 = 96 := by
   norm_num [magic96, Δ, σ, PMSubstrate.baseline]
 
-/-- Deformed neutron closure `152 = (σ−χ)Δ + (ν+σ+χ)`. -/
-def magic152 : Nat := (σ - χ) * Δ + (ν + σ + χ)
-theorem magic152_eq : magic152 = 152 := by
-  norm_num [magic152, σ, χ, Δ, ν, PMSubstrate.baseline]
-
 /-- `184 = D(Δ+σ−χ)`. -/
 def magic184 : Nat := D * (Δ + σ - χ)
 theorem magic184_eq : magic184 = 184 := by
@@ -65,23 +60,23 @@ theorem magic184_eq : magic184 = 184 := by
 
 /-- The spherical and deformed nuclear closure ladder. -/
 def nuclearMagic : List Nat :=
-  [magic2, magic8, magic20, magic28, magic50, magic82, magic96, magic126, magic152, magic184]
+  [magic2, magic8, magic20, magic28, magic50, magic82, magic96, magic126, deformedNeutronShell, magic184]
 
 theorem nuclearMagic_eq : nuclearMagic = [2, 8, 20, 28, 50, 82, 96, 126, 152, 184] := by
   simp [nuclearMagic, magic2_eq, magic8_eq, magic20_eq, magic28_eq, magic50_eq,
-    magic82_eq, magic96_eq, magic126_eq, magic152_eq, magic184_eq]
+    magic82_eq, magic96_eq, magic126_eq, deformedNeutronShell_eq, magic184_eq]
 
 
 /-- Nuclear shell occupations between the E8 closures. -/
 def nuclearShellSizes : List Nat :=
   [magic2, magic8 - magic2, magic20 - magic8, magic28 - magic20,
    magic50 - magic28, magic82 - magic50, magic96 - magic82,
-   magic126 - magic96, magic152 - magic126, magic184 - magic152]
+   magic126 - magic96, deformedNeutronShell - magic126, magic184 - deformedNeutronShell]
 
 theorem nuclearShellSizes_eq :
     nuclearShellSizes = [2, 6, 12, 8, 22, 32, 14, 30, 26, 32] := by
   simp [nuclearShellSizes, magic2_eq, magic8_eq, magic20_eq, magic28_eq,
-    magic50_eq, magic82_eq, magic96_eq, magic126_eq, magic152_eq, magic184_eq]
+    magic50_eq, magic82_eq, magic96_eq, magic126_eq, deformedNeutronShell_eq, magic184_eq]
 
 /-- E8 shell ladder used by the decay/level layer. -/
 def e8ShellLadder : List Nat := nuclearMagic

@@ -1,4 +1,5 @@
 import PMAction.D4MomentumMeasure
+import PMSubstrate.Channels
 import PMAction.FinitePolarizationTensor
 
 /-! A finite polarization sum on N periods of each physical D₄ site generator.
@@ -14,7 +15,7 @@ def rootCoordinates (r : Fin 4 → Fin 3) : Fin 4 → ℤ :=
   ![vec r 0, vec r 0 + vec r 1, h - vec r 3, h]
 
 /-- Every hopping root has integral coordinates in the existing D₄ basis. -/
-theorem root_coordinates : ∀ r ∈ roots, vec r = basisZ *ᵥ rootCoordinates r := by
+theorem root_coordinates : ∀ r ∈ roots, vec r = PMSubstrate.Channels.d4Basis *ᵥ rootCoordinates r := by
   decide +kernel
 
 lemma real_root_coordinates (r : Fin 4 → Fin 3) (hr : r ∈ roots) :
@@ -22,7 +23,7 @@ lemma real_root_coordinates (r : Fin 4 → Fin 3) (hr : r ∈ roots) :
   have h := root_coordinates r hr
   ext i
   have hi := congrFun h i
-  fin_cases i <;> norm_num [basisZ, basisR, mulVec, dotProduct, Fin.sum_univ_four] at hi ⊢ <;> exact_mod_cast hi
+  fin_cases i <;> norm_num [PMSubstrate.Channels.d4Basis, basisR, mulVec, dotProduct, Fin.sum_univ_four] at hi ⊢ <;> exact_mod_cast hi
 
 lemma root_projection (N : ℕ) (a : ℝ) (k : Grid N)
     (r : Fin 4 → Fin 3) (hr : r ∈ roots) :

@@ -1,5 +1,5 @@
 import PMConstants.Partition
-import PMSubstrate.Research.SamplingDynamics
+import PMSubstrate.SamplingDynamics
 
 /-!
 # A finite scheduling witness and its quantization limit

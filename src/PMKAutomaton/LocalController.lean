@@ -565,7 +565,7 @@ private theorem or_double_swap_ports (s : State)
     step s h (x + 1), step s h (x - 1)]
   simp
 
-private def probeClock (u : Phase × (Requests × Bool)) : Phase × (Requests × Bool) :=
+def probeClock (u : Phase × (Requests × Bool)) : Phase × (Requests × Bool) :=
   (finRotate PMSubstrate.E8Values.Delta u.1, advanceProbe u.1 u.2)
 
 private theorem probe_return :

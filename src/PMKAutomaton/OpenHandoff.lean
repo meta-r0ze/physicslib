@@ -1,4 +1,5 @@
 import PMKAutomaton.Machine.OpenReferenceFlow
+import PMSubstrate.Channels
 import PMKAutomaton.Machine.AxisHop
 import PMKAutomaton.Machine.RootReferencePreparation
 import PMAction.LatticeSiteAction
@@ -74,7 +75,7 @@ theorem address_injective : Function.Injective address := by
   simpa [address, AxisHop.vec, AxisHop.val, direction] using h0
 
 theorem address_is_site (j : ℤ) :
-    ∃ k, address j = Matrix.mulVec LatticeSiteAction.basisZ k := by
+    ∃ k, address j = Matrix.mulVec PMSubstrate.Channels.d4Basis k := by
   apply (LatticeSiteAction.d4_sites _).mpr
   refine ⟨j, ?_⟩
   simp [address, AxisHop.vec, AxisHop.val, direction, Fin.sum_univ_four]
