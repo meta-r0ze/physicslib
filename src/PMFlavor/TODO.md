@@ -56,6 +56,16 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   (the charged current, `TransferGraph.three_types`) is not invariant: this is the quark hierarchy.
   A wall-blind probe sees the two crossings as one type (`TransferGraph.two_types_blind`), so its
   cost is invariant and the balance follows. Test: is the PMNS readout wall-blind?
+  Cheap test (2026-12-11), two facts that bear on it. (1) `Theta23Wall`: a common wall factor
+  cancels (`common_wall_cancels`), so a wall-blind readout gives the bare `1/2`; the `π/21` share then
+  needs wall overlaps that differ between the μ and τ readouts (`wall_only`). (2) The neutrino is the
+  one protocol with a copy on one wall only (EP `ProtocolInventory.wall_inventory`: the static wall
+  has a vacancy there; `ControlledGluedRegister`: the static neutral slot is the neutrino's crossing
+  partner). Quark protocols have copies on both walls, so the other-wall class is a 2-leg excursion
+  to a real state; for the lepton the same class lands on the vacancy. This may be why the lepton 13
+  is `3/Z` (outlets in parallel) and not the quark 13's `1/(2Z + π)` (two legs in series). Not yet
+  shown: that the lepton transfer through the other-wall class has no legs, and the PMNS row/column
+  map (Frames) that says which label states are μ and τ. Frames first: they decide the labels.
 - **Frames** (no longer blocked: the address tie is the wall-name convention, the glue steps are
   `GenerationCurrent`, the family order is FC `MassHop.ladder_order`). Whether the observed matrix is `J` or `U_uᴴ J U_d`
   (`ReferenceSelection.invariant_cost_tie`, `NativeMassBasis.diagonalizes_link`); the wire's three
