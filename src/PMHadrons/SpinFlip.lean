@@ -12,7 +12,7 @@ a meson (quark and antiquark, 9), each part scaled by its light-to-own mass rati
 (`−3` units) is credited, an aligned pair (`+1`) pays. One line is `πΔ` electron masses (`line`);
 `r = m_l/m_s` (`strangeRatio`), with the light part `(m_p + m_n)/6` and the strange part
 `MagneticShare.strangeShare`, which is the light part plus the closed line-part cost
-`(σ/2)α⁻¹` (`strangeStep`, HadronForm `lineCost`).
+`(σ/2)α⁻¹` (`HadronForm.strangeStep`).
 
 A hadron is then the nucleon (or the pion) plus `strangeStep` per strange part plus the change in
 its spin price. The `σᵢ·σⱼ` totals by pair type (light–light, light–strange, strange–strange;
@@ -45,6 +45,7 @@ from it sit 2–3% low (from ρ instead, K* is `+0.1%`).
 noncomputable section
 namespace PMHadrons.SpinFlip
 open PMAction.PairSubRecord
+open HadronForm
 
 /-- One line, `πΔ` electron masses. -/
 def line : ℝ := Real.pi * (PMSubstrate.E8Values.Delta : ℝ)
@@ -54,9 +55,6 @@ def lightPart : ℝ := (CompositeMasses.proton + CompositeMasses.neutron) / 6
 
 /-- `r = m_l/m_s`. -/
 def strangeRatio : ℝ := lightPart / MagneticShare.strangeShare
-
-/-- The strange part's step over the light part, `(σ/2)α⁻¹`. -/
-def strangeStep : ℝ := (PMSubstrate.E8Values.sigma : ℝ) / 2 * PMSubstrate.geometricIndex
 
 theorem strangeShare_eq : MagneticShare.strangeShare = lightPart + strangeStep := rfl
 

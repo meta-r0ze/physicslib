@@ -31,10 +31,11 @@ Open, in order:
    So no single power of the parts' ratios: heavy–light and strange–strange are two cases, or the
    price depends on the whole as well (Ξ* − Ξ > Σ* − Σ is a three-body effect for any pair rule).
 2. **Meson hold and spin.** Placed: `lineCost` is `σℓ/2` in every composite; the
-   kaons' other `σ/2` cells are the spin credit step (`HadronForm.kaonSpinStep`), decided by φ
-   (`σℓ` gives `+7%`, `σℓ/2` and the spin price `−0.14%`). Left: (a) the step is `175.1` MeV as cells
-   and `167.1` as `SpinFlip`'s `(27/4)(1 − r)` lines (4.5%); make it one term and move the
-   difference into the kaon rests. (b) The pion sits `16` MeV below `ρ − 9` lines; it is the only
+   kaons' other `σ/2` cells are the strange step (`HadronForm.strangeStep`), decided by φ
+   (`σℓ` gives `+7%`, `σℓ/2` and the spin price `−0.14%`). Left: (a) the kaon ledgers (`HadronForm.kaonPlus_template`, `kaon0_template`) book the strange
+   step (`strangeStep`, 175.1 MeV) but name no spin term; `SpinFlip.kaon_eq` has one,
+   `(27/4)(1 − r)` lines (167.1 MeV). Find where that spin term sits in the kaon rests
+   (`HadronRest.restKaonPlus`, `restKaon0`), or whether it is missing. (b) The pion sits `16` MeV below `ρ − 9` lines; it is the only
    meson whose lines are not full (`MesonLines.pion0_binding_holds`): place the `16` MeV there.
 3. **The nucleon's own spin credit.** In `SpinFlip` the nucleon carries `−3` units, `−9/4` lines
    (`−155` MeV), and the Δ `+9/4`. Place them in `NucleonLedger` (which row holds the spin price?)

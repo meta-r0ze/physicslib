@@ -37,7 +37,7 @@ composite (`Composite`), so they are decided, not declared.
 * `template`: hold (closed: the `Δ²` cone plus `σℓ/2` cells; open: `χ + σℓ/2` cells) plus the
   covering term (closed: `-πD`). One line-part rule covers both kinds: `lineCost` is `σℓ/2` cells
   (`open_hold_eq`, `closed_hold_eq`). An open composite's other `σℓ/2` cells in the proposed meson
-  ledgers are its spin credit step (`kaonSpinStep`; `SpinFlip`), booked once. `lambda0` (`uds`) is the first composite outside the proposed ledgers
+  ledgers are the strange step (`strangeStep`, shared with `SpinFlip`), booked once. `lambda0` (`uds`) is the first composite outside the proposed ledgers
   (`lambda0_template_mev`). Every proposed ledger is the template plus a rest: `proton_template`,
   `neutron_template`, `pionPlus_template`, `pion0_template`, `kaonPlus_template`,
   `kaon0_template`. The six canonical rests are `HadronRest` rows (OVERVIEW, "General form");
@@ -489,23 +489,21 @@ theorem pion0_template :
   rw [MesonMasses.pion0_cells, open_hold_eq pion0_open, lineCost_of_zero lineParts_pion0]
   simp [covering, pion0_open]
 
-/-- **The kaon's spin credit step**, `σ/2` cells: the half of the proposed ledgers' open line cost
-that is not the line part. `SpinFlip.kaon_eq` gives the step from the pion as `(27/4)(1 − r)` lines,
-`167.1` MeV against these `175.1` MeV (4.5%); the rest of the kaon ledger stays in
-`HadronRest`. -/
-def kaonSpinStep : ℝ := (PMSubstrate.E8Values.sigma : ℝ) / 2 * PMSubstrate.geometricIndex
+/-- The strange part's step over the light part, `σ/2` cells (`(σ/2)α⁻¹`). Shared with
+`SpinFlip` (`SpinFlip.kaon_eq`). It is a mass step, not a spin term. -/
+def strangeStep : ℝ := (PMSubstrate.E8Values.sigma : ℝ) / 2 * PMSubstrate.geometricIndex
 
 theorem kaonPlus_template :
-    CompositeMasses.kaonPlus = template kaonPlus + kaonSpinStep + HadronRest.restKaonPlus.value := by
-  unfold template kaonSpinStep
+    CompositeMasses.kaonPlus = template kaonPlus + strangeStep + HadronRest.restKaonPlus.value := by
+  unfold template strangeStep
   rw [MesonMasses.kaonPlus_cells, open_hold_eq kaonPlus_open]
   simp only [covering, kaonPlus_open, ↓reduceIte, lineCost, lineParts_kaonPlus,
     PMConstants.CarrierDirectionRegister.directions]
   all_goals (push_cast; ring)
 
 theorem kaon0_template :
-    CompositeMasses.kaon0 = template kaon0 + kaonSpinStep + HadronRest.restKaon0.value := by
-  unfold template kaonSpinStep
+    CompositeMasses.kaon0 = template kaon0 + strangeStep + HadronRest.restKaon0.value := by
+  unfold template strangeStep
   rw [MesonMasses.kaon0_cells, open_hold_eq kaon0_open]
   simp only [covering, kaon0_open, ↓reduceIte, lineCost, lineParts_kaon0,
     PMConstants.CarrierDirectionRegister.directions]
