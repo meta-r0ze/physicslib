@@ -222,25 +222,25 @@ row, Δ⁰ the neutron's. Δ⁺⁺ and Δ⁻ need charge 2 and −1 boundaries: 
 Comparison (outside Lean): about `1249` MeV against `1232` (Breit–Wigner); the residual is item 1(d).
 -/
 
-/-- One line, `πΔ` electron masses. The spin occupation below uses it directly because `SpinFlip`
-already imports this module. -/
-def spinLine : ℝ := Real.pi * (Delta : ℝ)
+/-- One line: `πΔ` electron masses, the phase budget of one record per refresh
+(`PMAction.Execution.ModeRecord.single_line_iff`). -/
+def line : ℝ := Real.pi * (Delta : ℝ)
 
 /-- Held spin lines for three spin-½ parts: `3 · alignedPairs` lines. -/
 def spinOccupation (spinDotSum : ℚ) : ℝ :=
-  3 * (PMAction.PairSubRecord.alignedPairs spinDotSum : ℝ) * spinLine
+  3 * (PMAction.PairSubRecord.alignedPairs spinDotSum : ℝ) * line
 
 /-- The nucleon occupies `9/2` of the reserved spin levels. -/
 theorem nucleon_spin_occupation :
     spinOccupation (-3) = (9 / 2 : ℝ) * (Real.pi * (Delta : ℝ)) := by
-  unfold spinOccupation spinLine
+  unfold spinOccupation line
   rw [PMAction.PairSubRecord.alignedPairs_neg3]
   norm_num
 
 /-- The Δ occupies all 9 reserved spin levels. -/
 theorem delta_spin_occupation :
     spinOccupation 3 = (9 : ℝ) * (Real.pi * (Delta : ℝ)) := by
-  unfold spinOccupation spinLine
+  unfold spinOccupation line
   rw [PMAction.PairSubRecord.alignedPairs_pos3]
   norm_num
 

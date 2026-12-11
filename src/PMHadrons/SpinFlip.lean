@@ -9,7 +9,7 @@ import PMHadrons.MagneticShare
 PMAction `PairSubRecord`: a pair's spin pattern is priced per unit `σᵢ·σⱼ` at one line per colour
 state over four (`unitPrice`): `3/4` line in a baryon (two quarks, 3 colour states), `9/4` line in
 a meson (quark and antiquark, 9), each part scaled by its light-to-own mass ratio. A spin-0 pair
-(`−3` units) is credited, an aligned pair (`+1`) pays. One line is `πΔ` electron masses (`line`);
+(`−3` units) is credited, an aligned pair (`+1`) pays. One line is `πΔ` electron masses (`NucleonLedger.line`);
 `r = m_l/m_s` (`strangeRatio`), with the light part `(m_p + m_n)/6` and the strange part
 `MagneticShare.strangeShare`, which is the light part plus the closed line-part cost
 `(σ/2)α⁻¹` (`HadronForm.strangeStep`).
@@ -45,10 +45,8 @@ from it sit 2–3% low (from ρ instead, K* is `+0.1%`).
 noncomputable section
 namespace PMHadrons.SpinFlip
 open PMAction.PairSubRecord
+open PMHadrons.NucleonLedger
 open HadronForm
-
-/-- One line, `πΔ` electron masses. -/
-def line : ℝ := Real.pi * (PMSubstrate.E8Values.Delta : ℝ)
 
 /-- The light part, `(m_p + m_n)/6`. -/
 def lightPart : ℝ := (CompositeMasses.proton + CompositeMasses.neutron) / 6
