@@ -2,16 +2,16 @@ import PMFlavor.Values
 import PMKAutomaton.Values
 
 /-!
-# The flavour measurement pulls (moved from the PMFlavor comparison leaf)
+# The flavor measurement pulls (moved from the PMFlavor comparison leaf)
 
-The flavour values come from `PMFlavor.Values` (`vus`, `vcb`, `vub`, `pmnsSin2`, `q2`).
+The flavor values come from `PMFlavor.Values` (`vus`, `vcb`, `vub`, `pmnsSin2`, `q2`).
 The conditional serial rate ratios come from `PMKAutomaton.Values`. The direct measurements
 come from PDG 2024 / NuFIT 6.0 (PMNS: normal ordering, IC19 without SK-atm; with SK-atm
 `θ₂₃` is in the lower octant, `0.470`, and the model value `0.575` is `6σ` above it). (`vub`/`vcb` carry the convention's names; PMFlavor.ExchangeConventions; physical family ordering is open.)
 -/
 
 noncomputable section
-namespace E8PConstants.FlavourPulls
+namespace E8PConstants.FlavorPulls
 
 theorem vus_pull : |(PMFlavor.Values.vus - 0.22431) / 0.00085| < 0.2 := by
   have hs := PMFlavor.Values.s12_bounds
@@ -82,4 +82,4 @@ theorem serial_rate_first_row_comparison :
   rw [PMKAutomaton.Values.longSerialR_eq, PMKAutomaton.Values.shortSerialR_eq]
   norm_num
 
-end E8PConstants.FlavourPulls
+end E8PConstants.FlavorPulls

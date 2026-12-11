@@ -1,13 +1,13 @@
 import PMFlavor.ReferenceSelection
 
 /-!
-# The same native reference eigenstate survives distinct flavour links
+# The same native reference eigenstate survives distinct flavor links
 
 The complementary rotations in `ReferenceSelection` fix not just a three-vector
-or its readout. Every scalar wall eigenmode in the reference flavour slot lifts
+or its readout. Every scalar wall eigenmode in the reference flavor slot lifts
 to the same full wall state, and then to the same nonzero register configuration
 amplitude, for all rotations. The link can still change. The scalar eigenmode,
-flavour identification, coherent admission and physical reference remain inputs.
+flavor identification, coherent admission and physical reference remain inputs.
 -/
 noncomputable section
 set_option synthInstance.maxSize 512
@@ -16,28 +16,28 @@ namespace PMFlavor.NativeReferenceFreedom
 open Matrix PMAction ReferenceSelection
 
 theorem wall_reference_fixed (U : M) (c s : ℝ) (v : WallDispersion.Ix → ℂ) :
-    PMAction.FlavourWallReduction.basis (basis U c s) *ᵥ PMAction.FlavourWallReduction.inject 1 v =
-      PMAction.FlavourWallReduction.basis U *ᵥ PMAction.FlavourWallReduction.inject 1 v := by
-  have ht : PMAction.FlavourWallReduction.basis (turn c s) *ᵥ PMAction.FlavourWallReduction.inject 1 v =
-      PMAction.FlavourWallReduction.inject 1 v := by
+    PMAction.FlavorWallReduction.basis (basis U c s) *ᵥ PMAction.FlavorWallReduction.inject 1 v =
+      PMAction.FlavorWallReduction.basis U *ᵥ PMAction.FlavorWallReduction.inject 1 v := by
+  have ht : PMAction.FlavorWallReduction.basis (turn c s) *ᵥ PMAction.FlavorWallReduction.inject 1 v =
+      PMAction.FlavorWallReduction.inject 1 v := by
     ext (⟨a,i⟩ | ⟨a,i⟩) <;> fin_cases i <;>
-      simp [PMAction.FlavourWallReduction.basis, PMAction.FlavourWallReduction.inject, Matrix.mulVec,
+      simp [PMAction.FlavorWallReduction.basis, PMAction.FlavorWallReduction.inject, Matrix.mulVec,
         dotProduct, Fintype.sum_sum_type, Fintype.sum_prod_type, turn,
         Matrix.one_apply, Matrix.kroneckerMap_apply]
-  rw [basis, ← PMAction.FlavourWallReduction.basis_mul, ← mulVec_mulVec, ht]
+  rw [basis, ← PMAction.FlavorWallReduction.basis_mul, ← mulVec_mulVec, ht]
 
 theorem wall_reference_eigenstate (U : M) (hu : U * Uᴴ=1) (c s : ℝ)
     (h : c^2+s^2=1) (m : Fin 3 → ℝ) (k : Fin 3 → ℝ) (δ : ℝ)
     (v : WallDispersion.Ix → ℂ) (hv : v ≠ 0) (E : ℂ)
     (he : WallDispersion.Hy k δ (m 1) *ᵥ v = E • v) :
-    let ψ := PMAction.FlavourWallReduction.basis U *ᵥ PMAction.FlavourWallReduction.inject 1 v
-    ψ ≠ 0 ∧ WallExchange.H k δ (PMAction.FlavourEvolution.hamiltonian (basis U c s) m) *ᵥ ψ = E • ψ := by
+    let ψ := PMAction.FlavorWallReduction.basis U *ᵥ PMAction.FlavorWallReduction.inject 1 v
+    ψ ≠ 0 ∧ WallExchange.H k δ (PMAction.FlavorEvolution.hamiltonian (basis U c s) m) *ᵥ ψ = E • ψ := by
   have hb := basis_unitary U hu c s h
-  have hd : (basis U c s)ᴴ * PMAction.FlavourEvolution.hamiltonian (basis U c s) m * basis U c s =
+  have hd : (basis U c s)ᴴ * PMAction.FlavorEvolution.hamiltonian (basis U c s) m * basis U c s =
       diagonal (fun j => (m j:ℂ)) := by
-    simp [PMAction.FlavourEvolution.hamiltonian, Matrix.mul_assoc,
+    simp [PMAction.FlavorEvolution.hamiltonian, Matrix.mul_assoc,
       ← Matrix.mul_assoc (basis U c s)ᴴ (basis U c s), mul_eq_one_comm.mp hb]
-  have hh := PMAction.FlavourWallReduction.lift_eigenstate k δ _ (basis U c s)
+  have hh := PMAction.FlavorWallReduction.lift_eigenstate k δ _ (basis U c s)
     (mul_eq_one_comm.mp hb) hb m hd 1 v hv E he
   simpa only [wall_reference_fixed] using hh
 

@@ -1,14 +1,14 @@
-import PMFlavor.FlavourInvariants
-import PMFlavor.FlavourConstants
+import PMFlavor.FlavorInvariants
+import PMFlavor.FlavorConstants
 import Mathlib.Tactic
 
 /-!
 # The octant the supplied mixing angles actually lie in
 
-`FlavourInvariants` exposed the paper's claim that geometric running "resolves the
+`FlavorInvariants` exposed the paper's claim that geometric running "resolves the
 apparent octant anomaly" as having no Lean statement at all. This module supplies
 the statements. Nothing here uses a measurement; every bound is a consequence of
-the closed forms (`FlavourInvariants.solar_eq`, `atmos_eq`, `reactor_eq`)
+the closed forms (`FlavorInvariants.solar_eq`, `atmos_eq`, `reactor_eq`)
 built from `π` and `α⁻¹`.
 
 **The solar angle is in the lower (first) octant.**
@@ -32,10 +32,10 @@ statements an earlier review item was missing.
 
 noncomputable section
 namespace PMFlavor.WolfensteinOctant
-open PMSubstrate.E8Values FlavourInvariants
+open PMSubstrate.E8Values FlavorInvariants
 
 /-- The solar value is the in-cycle share `π/10`. -/
-theorem solar_value : PMNS.sineSquared 0 = Real.pi / 10 := FlavourInvariants.solar_eq
+theorem solar_value : PMNS.sineSquared 0 = Real.pi / 10 := FlavorInvariants.solar_eq
 
 /-- **Lower octant: the solar mixing is below maximal.** `sin²θ₁₂ < 1/2`. -/
 theorem solar_lt_half : PMNS.sineSquared 0 < 1 / 2 := by
@@ -51,7 +51,7 @@ theorem solar_first_octant : 1 / 4 < PMNS.sineSquared 0 ∧ PMNS.sineSquared 0 <
 
 /-- **Upper octant: the atmospheric mixing is above maximal.** `1/2 < sin²θ₂₃`. -/
 theorem atmos_gt_half : 1 / 2 < PMNS.sineSquared 1 := by
-  rw [FlavourInvariants.atmos_eq]
+  rw [FlavorInvariants.atmos_eq]
   rw [nu_eq, sigma_eq, chi_eq]
   have hmain : (1 / 2 : ℝ) < 1 / 2 * (1 + Real.pi / (16 + 5)) := by
     rw [show (16 : ℝ) + 5 = 21 by norm_num]
@@ -60,7 +60,7 @@ theorem atmos_gt_half : 1 / 2 < PMNS.sineSquared 1 := by
 
 /-- **The reactor angle is small.** `sin²θ₁₃ < 1/4`, hence in no upper octant. -/
 theorem reactor_lt_quarter : PMNS.sineSquared 2 < 1 / 4 := by
-  rw [FlavourInvariants.reactor_eq]
+  rw [FlavorInvariants.reactor_eq]
   have hg : (137 : ℝ) < PMSubstrate.geometricIndex := by
     have := CKM.ai_bounds
     linarith

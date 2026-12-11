@@ -44,7 +44,7 @@ open Matrix PMAction PMAction.CyclicSeesaw PMAction.ReferenceWallRotation
 /-- Canonical rates under reversal, unit speed and Wilson-point light isotropy. -/
 def fixedRates : Fin 3 → ℝ := ![1/12,1/12,Real.sqrt 2/12]
 
-/-- The bare Wilson cancellation point, separate from the interacting flavour flip. -/
+/-- The bare Wilson cancellation point, separate from the interacting flavor flip. -/
 def fixedWilsonPoint : ℝ := WilsonRoots.W fixedRates
 
 theorem fixed_constraints : fixedRates 0=fixedRates 1 ∧
@@ -298,7 +298,7 @@ theorem zero_edge_nulls (k d : Fin 3 → ℂ) (j : Fin 3) (hk : k j=0) :
   simp_all [X,cyc,Matrix.mul_apply,Matrix.mulVec,dotProduct,Fin.sum_univ_three,Pi.single_apply]
 
 
-/-- A spin polarization remains supplied. The flavour matrix alone does not
+/-- A spin polarization remains supplied. The flavor matrix alone does not
 select it or identify its address support with a native carrier. -/
 def polarize (v : Fin 3 → ℂ) (p : Fin 2 → ℂ) (g : Fin 3) : ConcreteFermion.Sites → ℂ :=
  ConcreteFermion.zeroState ![p 0*v g,p 1*v g,0,0]

@@ -63,7 +63,7 @@ theorem vcb_not_two_leg (k : ℤ) (hk : -6 ≤ k) :
 /-! ## Which reference-exclusion share the first row allows (moved from `PMFlavor.CabibboDressing`)
 
 Against the measured first-row sum `0.9984 ± 0.0007` (the benchmark of
-`E8PConstants.FlavourPulls.first_row_deficit_test`), the shares of the reference exclusion
+`E8PConstants.FlavorPulls.first_row_deficit_test`), the shares of the reference exclusion
 `1 − η = 1/172`: -/
 
 /-- The whole frame's exclusion `1/172` is excluded (more than `6σ`), and so is one row's

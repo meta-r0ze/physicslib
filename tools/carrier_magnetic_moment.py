@@ -5,7 +5,7 @@ Same static cloud as tools/carrier_pion_cloud.py (vertex from the on-site spin d
 m_pi, N and Delta intermediates with the Delta 293 MeV above N), at the spacing fixed by the charge
 radius (a = 0.692 fm). First order in the cloud:
   mu_B = Z <mu_core>_B + sum_b kap w_b <G Pb mu_core Pb G>_B + mu_pi,
-  mu_core = mu0 sum_q Q_q sigma_z^q   (SU(6) spin-flavour; mu0 = moment of a unit-charge carrier
+  mu_core = mu0 sum_q Q_q sigma_z^q   (SU(6) spin-flavor; mu0 = moment of a unit-charge carrier
                                        in the spin-up ground mode, tools/proton_moment.py),
   mu_pi   = pion orbital moment, Q_pi L_z m_p/omega per pion (p-wave, Cartesian basis),
 with Z = 1 - P_cloud. mu0 three ways: the on-site current alpha_j (PM's native current,
@@ -37,7 +37,7 @@ def mom(J):
   Mz=(Xo[0]@J[1]-Xo[1]@J[0]+J[1]@Xo[0]-J[0]@Xo[1])/4
   return abs((upv.conj()@Mz@upv).real)
 m_link,m_site=mom(vv),mom(al8)
-# spin-flavour operators
+# spin-flavor operators
 Qq=np.diag([2/3,-1/3]); sz2=np.diag([1,-1])
 MU=sum(op1(np.kron(sz2,Qq),k) for k in range(3))   # sum_q Q_q sigma_z^q
 Nst,Dst=states()

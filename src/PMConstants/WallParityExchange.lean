@@ -10,7 +10,7 @@ import PMConstants.HermitianMass
 copies, so the update is invariant under exchanging them". Paper II showed that the plain swap of
 the walls is not a symmetry of the domain-wall Hamiltonian (`WallChiralCurrent.plain_wall_exchange_fails`),
 because the walls carry opposite chirality. Paper II's `WallExchange` supplies the exchange that is
-one: swap the walls *and* apply the spinor parity `β`, reversing momentum. With a flavour link `Y`
+one: swap the walls *and* apply the spinor parity `β`, reversing momentum. With a flavor link `Y`
 between the walls, it maps `H_Y(k)` to `H_{Yᴴ}(−k)`, so it is a symmetry exactly when `Yᴴ = Y`.
 
 * `link_hermitian`: invariance under the wall-parity exchange makes the inter-wall link Hermitian.

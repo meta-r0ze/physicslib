@@ -29,7 +29,7 @@ theorem gamma_is_ratio (V : Fin 3 → Fin 3 → ℂ)
   exact (ratio_arg _ _ h).symm
 
 /-- The quartet, and therefore its argument, is invariant under independent
-unit phases on mass and flavour labels. No unitarity assumption is needed. -/
+unit phases on mass and flavor labels. No unitarity assumption is needed. -/
 theorem invariant_rephasing (V : Fin 3 → Fin 3 → ℂ) (r c : Fin 3 → ℂ)
     (hr : ∀ i, r i*conj (r i)=1) (hc : ∀ i, c i*conj (c i)=1) :
     invariant (fun i j => r i*V i j*conj (c j))=invariant V := by

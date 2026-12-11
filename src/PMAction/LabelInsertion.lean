@@ -37,7 +37,7 @@ seesaw: either it is an in-wall (on-site) chirality flip, or `WallSeesaw`'s iden
 light masses with `δ²/σ(Y)` (stated there as an input) does not hold for it.
 
 **On-site insertions through the seesaw fail too.** Put the insertions in the on-site slot
-(`D = diag(δ_m)` in place of `PMAction.WallExchange`'s flavour-blind `δ`) and keep the inter-wall
+(`D = diag(δ_m)` in place of `PMAction.WallExchange`'s flavor-blind `δ`) and keep the inter-wall
 link the equal-class crossing (zero diagonal, `InterWallDiagonal`). The zero-energy reduction gives
 `D Y⁻¹ D`; eliminating the heavy generation leaves `D_l (Y_ll)⁻¹ D_l` (block inverse, the Schur
 complement of `Y⁻¹` is the inverse of `Y`'s light block). Three levels, kept apart:

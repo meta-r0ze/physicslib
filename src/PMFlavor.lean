@@ -3,12 +3,12 @@ import PMFlavor.GenerationWeak
 import PMFlavor.ExchangeConventions
 import PMFlavor.Mixing
 import PMFlavor.CKM
-import PMFlavor.FlavourInvariants
+import PMFlavor.FlavorInvariants
 import PMFlavor.CKMDressing
 import PMFlavor.CKMClosure
 import PMFlavor.Wolfenstein
 import PMFlavor.WolfensteinBar
-import PMFlavor.FlavourConstants
+import PMFlavor.FlavorConstants
 import PMFlavor.GoldenGeometry
 import PMFlavor.SixHundredCell
 import PMFlavor.PMNSGeometry
@@ -17,7 +17,7 @@ import PMFlavor.JarlskogReview
 import PMFlavor.CPPhases
 import PMFlavor.TriangleAngles
 
-import PMFlavor.FlavourCurrent
+import PMFlavor.FlavorCurrent
 
 import PMFlavor.MassMixing
 
@@ -33,15 +33,15 @@ import PMFlavor.MassTermLaw
 import PMFlavor.GenerationLink
 import PMFlavor.GenerationBreaking
 import PMFlavor.GenerationPersistence
-import PMFlavor.ReferenceFlavour
+import PMFlavor.ReferenceFlavor
 import PMFlavor.ReferenceSpectrum
 import PMFlavor.SpectralVariance
 import PMFlavor.LabelStationarity
 
-import PMFlavor.NativeFlavourCurrent
+import PMFlavor.NativeFlavorCurrent
 import PMFlavor.NativeMassBasis
-import PMFlavor.NativeFlavourPropagation
-import PMFlavor.LightFlavourPreparation
+import PMFlavor.NativeFlavorPropagation
+import PMFlavor.LightFlavorPreparation
 
 import PMFlavor.ReferenceSelection
 import PMFlavor.NativeReferenceFreedom
@@ -59,7 +59,7 @@ import PMFlavor.TransferWorkLaw
 import PMFlavor.SpectralGapOrder
 import PMFlavor.SubstrateLink
 import PMFlavor.ChordBranch
-import PMFlavor.FlavourCoherence
+import PMFlavor.FlavorCoherence
 import PMFlavor.WolfensteinOctant
 import PMFlavor.CabibboDressing
 import PMConstants.ExchangeAxis

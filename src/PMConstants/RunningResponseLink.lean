@@ -12,7 +12,7 @@ Clifford relations (`zeeman`, `concrete_spin`). For spin `0`, `a = 0`.
 
 * `weyl_term_derived`, `scalar_term_derived`: `spinTerm 1` and `spinTerm 0` are the statistics
   sign times the derived pair coefficient at `a = 1` and `a = 0`.
-* `flavour_step`, `scalar_step`: each added Dirac flavour changes `b₀` by `spinTerm 1 = −2/3`, and
+* `flavor_step`, `scalar_step`: each added Dirac flavor changes `b₀` by `spinTerm 1 = −2/3`, and
   each added real scalar by `spinTerm 0 / 2 = −1/6`. These are the steps used at the quark
   thresholds in `StrongRunning`.
 * `hyper_coefficient_derived`: the hypercharge coefficient `b_Y = −41/6` of
@@ -67,8 +67,8 @@ theorem weyl_pair_expansion :
   simp only [one_mul] at this
   convert this using 3; norm_num
 
-/-- One more Dirac flavour (two Weyl states, index `1/2`) shifts `b₀` by `spinTerm 1`. -/
-theorem flavour_step (N nf ns : ℕ) : b0 N (nf + 1) ns - b0 N nf ns = spinTerm 1 := by
+/-- One more Dirac flavor (two Weyl states, index `1/2`) shifts `b₀` by `spinTerm 1`. -/
+theorem flavor_step (N nf ns : ℕ) : b0 N (nf + 1) ns - b0 N nf ns = spinTerm 1 := by
   rw [b0_formula, b0_formula, spin_terms.2.1]; push_cast; ring
 
 /-- One more real scalar shifts `b₀` by `spinTerm 0 / 2`. -/
@@ -78,7 +78,7 @@ theorem scalar_step (N nf ns : ℕ) : b0 N nf (ns + 1) - b0 N nf ns = spinTerm 0
 /-- The quark-threshold steps used in Paper III's strong running are the derived Weyl term. -/
 theorem threshold_steps :
     b0 3 5 0 - b0 3 4 0 = spinTerm 1 ∧ b0 3 4 0 - b0 3 3 0 = spinTerm 1 :=
-  ⟨flavour_step 3 4 0, flavour_step 3 3 0⟩
+  ⟨flavor_step 3 4 0, flavor_step 3 3 0⟩
 
 /-- **`b_Y` uses only derived terms.** With no gauge part, `bContent 0 weyl scalar` is
 `spinTerm 1 · weyl + spinTerm 0 · scalar`, and the Standard-Model content gives `−41/6`. -/

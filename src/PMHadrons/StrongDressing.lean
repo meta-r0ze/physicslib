@@ -64,7 +64,7 @@ def LzTau : ℝ :=
 def sEW_lo : ℝ := 1.01917
 def sEW_hi : ℝ := 1.02028
 
-/-- The four-loop three-flavour RGE-flow interval at `m_τ` (tool output, rounded outward). -/
+/-- The four-loop three-flavor RGE-flow interval at `m_τ` (tool output, rounded outward). -/
 def asMtau_lo : ℝ := 0.308
 def asMtau_hi : ℝ := 0.318
 

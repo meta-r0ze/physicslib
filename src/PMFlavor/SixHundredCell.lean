@@ -11,15 +11,15 @@ namespace PMFlavor.SixHundredCell
 
 open PMFlavor
 
-local notation "φ" => FlavourConstants.φ
+local notation "φ" => FlavorConstants.φ
 
 lemma phi_sq : φ ^ 2 = φ + 1 := by
-  unfold FlavourConstants.φ
+  unfold FlavorConstants.φ
   have h : (Real.sqrt 5) ^ 2 = 5 := Real.sq_sqrt (by norm_num)
   nlinarith
 
 lemma phi_pos : 0 < φ := by
-  unfold FlavourConstants.φ
+  unfold FlavorConstants.φ
   have h := Real.sqrt_nonneg 5
   linarith
 

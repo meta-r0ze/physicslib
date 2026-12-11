@@ -4,7 +4,7 @@ import PMAction.RelativisticPhase
 /-!
 # The two-wall spectrum gives Paper IV's relativistic energies
 
-Paper II's `WallDispersion.two_dirac_particles` shows that the eight-component one-flavour
+Paper II's `WallDispersion.two_dirac_particles` shows that the eight-component one-flavor
 two-wall Hamiltonian is exactly two Dirac particles. Their energies are `±√(|k|² + m±²)`, each with
 two spin states, where `m₊² m₋² = δ⁴` and `m₊² + m₋² = y² + 2δ²`.
 
@@ -12,9 +12,9 @@ two spin states, where `m₊² m₋² = δ⁴` and `m₊² + m₋² = y² + 2δ�
   `RelativisticPhase.energy p m` with `m = √(m±²)`.
 * `wall_seesaw`: the light mass is `m₋² = δ⁴/m₊²`.
 
-Still inputs: which flavour link `y` (or matrix `Y`) is physical, the identification of
-accessible states, and preparation and readout. The exact multi-flavour reduction is now in
-`FlavourWallReduction`; the sine-momentum identification is in `WallLatticeSpectrum`.
+Still inputs: which flavor link `y` (or matrix `Y`) is physical, the identification of
+accessible states, and preparation and readout. The exact multi-flavor reduction is now in
+`FlavorWallReduction`; the sine-momentum identification is in `WallLatticeSpectrum`.
 The nondegenerate-branch rank statement is checked in `WallRanks`.
 -/
 

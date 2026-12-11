@@ -3,7 +3,7 @@ import PMHadrons.AxialCount
 import PMHadrons.MesonMasses
 import Mathlib.Tactic
 
-/-! **Construction.** The three-carrier spin–flavour algebra behind the nucleon's pion dressing,
+/-! **Construction.** The three-carrier spin–flavor algebra behind the nucleon's pion dressing,
 and the Margin signs of the persistent hadrons.
 
 Three carriers in one spatial orbital, each with a spin bit and a `u/d` label, symmetric in
@@ -13,15 +13,15 @@ spin ⊗ label (`AxialCount`), span the nucleon (`S = I = ½`) and the Δ (`S = 
 * `sumG2_proton`, `sumG2_delta`: `Σ_{ia} G^{ia}G^{ia}` is `57/16` on the nucleon (`protonLit`,
   equal to `AxialCount.proton` by `protonLit_eq`) and `33/16` on the Δ. A static pion self-energy `−K Σ G²` therefore lowers the nucleon below the Δ by `(3/2)K`.
 * The double-commutator identities (`dc_full`, `dc_nucleon_only`: the Δ keeps `9/25` of the
-  nucleon-only cubic term) are in `tools/slow/SpinFlavourDC.lean`, kept out of the default build
-  because the kernel computation is slow (`lake env lean tools/slow/SpinFlavourDC.lean`).
+  nucleon-only cubic term) are in `tools/slow/SpinFlavorDC.lean`, kept out of the default build
+  because the kernel computation is slow (`lake env lean tools/slow/SpinFlavorDC.lean`).
 
 * `neutron_margin_pos`, `pion_margin_pos`: the neutron lies above `p + e` and the charged pion
   above the muon (E8 masses, `m_e` units), so both persist against strong decay and decay only
   through the Toll boundary (`PMHadrons` OVERVIEW, "Six pillars at the hadron level").
 -/
 
-namespace PMHadrons.SpinFlavour
+namespace PMHadrons.SpinFlavor
 open PMHadrons.AxialCount
 
 /-! ## `Σ G²` from carrier swaps
@@ -86,4 +86,4 @@ theorem pion_margin_pos :
   have hμ := PMFermionConstants.Values.muon_value
   linarith [hπ.1, hμ.2]
 
-end PMHadrons.SpinFlavour
+end PMHadrons.SpinFlavor

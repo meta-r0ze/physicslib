@@ -4,7 +4,7 @@
 Static cloud on the MinimalCube carrier (tools/confined_walk.py, s = 0, 3^3). The pion couples to
 each carrier through its axial (on-site spin) density (PMAction ConfinedAxialCurrent), vertex
 (1/(2 f_pi)) sum_q tau^a_q sigma_q.k s(k), s(k) = Fourier transform of the carrier's Sigma_z density
-(s(0) = <Sigma_z> = 0.826). Spin-flavour algebra as PMHadrons SpinFlavour: G^{ia} = sum_q sigma^i tau^a/4.
+(s(0) = <Sigma_z> = 0.826). Spin-flavor algebra as PMHadrons SpinFlavor: G^{ia} = sum_q sigma^i tau^a/4.
 Degenerate static intermediates:
   self-energy  Sigma_B = -K <sum G^2>_B,   K = (4/(3 f_pi^2)) (1/4pi^2) int k^4 s^2/omega^2 dk,
   so Delta - N = (3/2) K (sum G^2 = 57/16 on N, 33/16 on Delta);
@@ -79,10 +79,10 @@ def run(n,include_neg=True):
   P=sum(np.kron(m[x,a],m[x,a]) for x in range(V) for a in range(3))   # pair energy op (spin⊗spin), kappa=1
   T=sum(np.kron(t[x,a],m[x,a]) for x in range(V) for a in range(3))   # first carrier: Sz G M ; second: M
   return e0,P,T,g,Sz
-# three-quark spin-flavour space: each carrier (spin s, flavour f); basis index s*2+f ; f: 0=u,1=d
-def op1(A,k):  # A acts on carrier k's (spin,flavour) 4-dim
+# three-quark spin-flavor space: each carrier (spin s, flavor f); basis index s*2+f ; f: 0=u,1=d
+def op1(A,k):  # A acts on carrier k's (spin,flavor) 4-dim
   mats=[np.eye(4)]*3; mats[k]=A; return np.kron(np.kron(mats[0],mats[1]),mats[2])
-def op2spin(P,k,l): # P acts on spins of carriers k,l (4x4 in s_k⊗s_l), identity on flavours
+def op2spin(P,k,l): # P acts on spins of carriers k,l (4x4 in s_k⊗s_l), identity on flavors
   # build in full 64-dim
   D=np.zeros((64,64),complex)
   for i in range(64):
@@ -90,7 +90,7 @@ def op2spin(P,k,l): # P acts on spins of carriers k,l (4x4 in s_k⊗s_l), identi
       a=np.base_repr(i,4).zfill(3); b=np.base_repr(j,4).zfill(3)
       qi=[int(c) for c in a]; qj=[int(c) for c in b]
       if any(qi[r]!=qj[r] for r in range(3) if r not in (k,l)): continue
-      if qi[k]%2!=qj[k]%2 or qi[l]%2!=qj[l]%2: continue  # flavour conserved
+      if qi[k]%2!=qj[k]%2 or qi[l]%2!=qj[l]%2: continue  # flavor conserved
       si=(qi[k]//2)*2+(qi[l]//2); sj=(qj[k]//2)*2+(qj[l]//2)
       D[i,j]=P[si,sj]
   return D
@@ -98,7 +98,7 @@ sz=np.diag([1,-1]); t3=np.diag([1,-1])
 Sz1=np.kron(sz,np.eye(2)); T3=np.kron(np.eye(2),t3)
 Sym=sum(np.eye(64)[[int(''.join(str(c) for c in p),4) for p in [[q[pp] for pp in perm] for q in [list(map(int,np.base_repr(i,4).zfill(3))) for i in range(64)]]]] for perm in itertools.permutations(range(3)))/6
 def states():
-  # symmetric spin-flavour states; total Sz=+1/2, charge: proton (uud) ; find N (S=1/2) and Delta (S=3/2)
+  # symmetric spin-flavor states; total Sz=+1/2, charge: proton (uud) ; find N (S=1/2) and Delta (S=3/2)
   sx=np.array([[0,1],[1,0]]); sy=np.array([[0,-1j],[1j,0]])
   S=[sum(op1(np.kron(s/2,np.eye(2)),k) for k in range(3)) for s in (sx,sy,sz)]
   S2=sum(a@a for a in S)
@@ -119,7 +119,7 @@ dens=np.array([np.real(np.vdot(psi[8*i:8*i+8],psi[8*i:8*i+8])) for i in range(V)
 print('sum rho_Sigma',rho.sum(),' rms(density)',np.sqrt(dens@r**2))
 def s(k,a):  # k in MeV, a in fm
   x=k*a*r/hbarc; return np.sum(rho*np.where(x>1e-12,np.sin(x)/np.where(x>1e-12,x,1),1))
-# spin-flavour: G^{ia} on 64-dim
+# spin-flavor: G^{ia} on 64-dim
 sx=np.array([[0,1],[1,0]]);sy=np.array([[0,-1j],[1j,0]]);sz=np.diag([1,-1])
 G={(i,a):sum(op1(np.kron(si,ta)/4,k) for k in range(3)) for i,si in enumerate((sx,sy,sz)) for a,ta in enumerate((sx,sy,sz))}
 N,D=states()
@@ -190,14 +190,14 @@ for a in (0.621,0.68,0.761):
   print(f"a={a}: degenerate  D-N={SigD0-SigN0:.1f} gA={gAd:.3f} | nondegenerate D-N={SigD-SigN:.1f} (N shift {SigN:.0f}) gA={gA:.3f}")
 
 print('--- charge radius of the dressed proton fixes the spacing')
-# isospin: flavour index f: 0=u,1=d ; quark charge Q = 1/6 + t3/2
+# isospin: flavor index f: 0=u,1=d ; quark charge Q = 1/6 + t3/2
 Qq=np.diag([2/3,-1/3]); Qb=sum(op1(np.kron(np.eye(2),Qq),k) for k in range(3))
 print('<Q>_p bare',np.real(N.conj()@Qb@N))
 Gi={(i,a):G[(i,a)] for i in range(3) for a in range(3)}
 eps=lambda a,b: {(0,1):1,(1,0):-1}.get((a,b),0)
 def comp_weights(Pb,dB,ks,S,om):
   # pion amplitude with spatial i, isospin a: G^{ia}|N>, energy denominator (om+dB)
-  w=np.trapezoid(ks**4*S/(om*(om+dB)**2),ks)/(4*np.pi**2)   # norm weight per unit spin-flavour
+  w=np.trapezoid(ks**4*S/(om*(om+dB)**2),ks)/(4*np.pi**2)   # norm weight per unit spin-flavor
   P=sum(np.real(N.conj()@G[(i,a)]@Pb@G[(i,a)]@N) for i in range(3) for a in range(3))*kap*w
   QB=sum(np.real(N.conj()@G[(i,a)]@Pb@Qb@Pb@G[(i,a)]@N) for i in range(3) for a in range(3))*kap*w
   Qpi=-sum(np.real(N.conj()@G[(i,a)]@Pb@G[(i,b)]@N*1j*eps(a,b)) for i in range(3) for a in range(3) for b in range(3))*kap*w

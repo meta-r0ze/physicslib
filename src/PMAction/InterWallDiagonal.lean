@@ -19,7 +19,7 @@ of `PMAction.GenerationWalls` (the native label is kept), and the inter-wall ter
   (its eigenvalues are then real and sum to zero); `WallExchange.exchange_symmetry_iff` makes it
   Hermitian exactly under the wall-parity exchange symmetry.
 * `seesaw_close_pair`: so under `WallSeesaw` (light masses `c/σᵢ`) the two lightest generations
-  have masses within a factor `2`. The exact one-flavour mass `(√(σ² + 4δ₀²) − σ)/2` keeps the
+  have masses within a factor `2`. The exact one-flavor mass `(√(σ² + 4δ₀²) − σ)/2` keeps the
   factor `2` (it is `2δ₀²/(√(σ² + 4δ₀²) + σ)`, and doubling `σ` at most halves it).
 * `no_measured_lepton_traceless`: if the two light masses are more than a factor `4`
   apart, no such link gives them. The measured charged-lepton check is in e8p; the
@@ -41,7 +41,7 @@ cannot come from the inter-wall link alone: it needs a generation-diagonal term.
 crossing cannot supply one. A crossing that changes the class by the generation label (class `b` on
 one wall to class `c` on the other, `b ≠ c`) would, but it is not an E₈ vector, so it is a
 composite: a crossing and a single-wall carrier shift. This is the open question in
-`TODO.md`, now narrowed: the diagonal mass is a composite process or a flavour-dependent
+`TODO.md`, now narrowed: the diagonal mass is a composite process or a flavor-dependent
 on-site term, and the off-diagonal (equal-class) part is what the gluing allows directly.
 -/
 

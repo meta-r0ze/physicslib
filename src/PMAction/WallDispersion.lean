@@ -2,7 +2,7 @@ import PMAction.WallExchange
 import PMAction.WallSeesaw
 
 /-!
-# The complete spectrum of the one-flavour two-wall Hamiltonian
+# The complete spectrum of the one-flavor two-wall Hamiltonian
 
 `H_y(k) = [[K(k) + δβ, y·hop], [y·back, K(k) + δβ]]` on the eight components `Fin 4 ⊕ Fin 4`.
 `DomainWallSpectrum.energy_branches` shows (for `y = 1`) that every energy lies on one of two
@@ -26,7 +26,7 @@ open Matrix PMAction ConcreteFermion PMAction.WallExchange
 
 abbrev Ix := Fin 4 ⊕ Fin 4
 
-/-- The one-flavour two-wall Hamiltonian with real link strength `y`. -/
+/-- The one-flavor two-wall Hamiltonian with real link strength `y`. -/
 def Hy (k : Fin 3 → ℝ) (δ y : ℝ) : Matrix Ix Ix ℂ :=
   fromBlocks (WallExchange.diag k δ) ((y : ℂ) • hop) ((y : ℂ) • back) (WallExchange.diag k δ)
 

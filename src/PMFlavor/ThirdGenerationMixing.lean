@@ -7,16 +7,16 @@ import PMFlavor.LinkFlux
 asks what that does to the mixing, and so whether picture B's amplitudes (`VubSeriesPath`,
 `KronSeries`) can be eigenvector mixings.
 
-**The mixing is the eigenvector overlap, exactly.** The on-site mass is flavour-blind
+**The mixing is the eigenvector overlap, exactly.** The on-site mass is flavor-blind
 (`PMAction.WallExchange`: `δβ ⊗ 1`), so for Hermitian `Y` the two-wall Hamiltonian is block
-diagonal in `Y`'s eigenbasis and the flavour eigenvectors of `Y` are exact (not only in the
+diagonal in `Y`'s eigenbasis and the flavor eigenvectors of `Y` are exact (not only in the
 seesaw limit). The mixing matrix is the overlap of the two sectors' eigenvectors.
 
 * `nonzero_mode_sumzero`: an eigenvector of a real conserving link with nonzero eigenvalue sums to
   zero (the columns sum to zero).
 * `zero_mode_unmixed`: so `(1, 1, 1)` has zero overlap with every nonzero mode of any other real
   conserving link. Two sectors on real conserving networks share their zero mode, which is
-  the heaviest state: `σ = 0` is outside `WallSeesaw`'s `Y⁻¹`, but the exact one-flavour light branch
+  the heaviest state: `σ = 0` is outside `WallSeesaw`'s `Y⁻¹`, but the exact one-flavor light branch
   `(√(y² + 4δ²) − y)/2` (`PMAction.WallSeesaw.light_heavy`, `PMAction.WallDispersion`) decreases in `y`
   and is largest, `δ`, at `y = 0`; naming it the third generation assumes the zero mode is
   nondegenerate and the generation labels follow the mass order. Its row and column of the mixing matrix are `(1, 0, 0)`:

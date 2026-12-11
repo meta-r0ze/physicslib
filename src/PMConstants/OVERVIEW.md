@@ -44,7 +44,7 @@ the upstream APIs. The nonnegative queue form and absolute-backlog form agree
 | Packet hypercharge | `RequirementTable.packetHypercharge` with `CarrierRepresentation.carrierStandard` | The left wall reads the axis. The right wall adds the signed link charge. `PacketGaugeActions.hyperchargeOperator` and `ChannelOccupancy.hyperchargeThirds` use the same table. |
 | Conjugate hypercharge | `Hypercharge.conjugate` | Reverse the sign of the entries and exchange the labels in the right-wall pairs. |
 | Wall gap | `LinkGapLaw.gapA`, `gapB` | Read a detuning gap in cutoff units (the wall/wire mechanism, mixing only; masses are FC rows, `kappa = 1`, FC `RowRecord.row_kappa`). |
-| Running thresholds | `StrongRunning.three_flavours_inflate` | Thresholds enter as positive log intervals; colour counts have no absolute scale-free value (`PMFermionConstants.ReadoutScale`). The `α_s^(3)(m_τ)` flow and the thresholds from the rows at `μ*` are in `PMHadrons.StrongDressing`. |
+| Running thresholds | `StrongRunning.three_flavors_inflate` | Thresholds enter as positive log intervals; colour counts have no absolute scale-free value (`PMFermionConstants.ReadoutScale`). The `α_s^(3)(m_τ)` flow and the thresholds from the rows at `μ*` are in `PMHadrons.StrongDressing`. |
 | Scalar stiffness cost | `PMConstants.scalarStiffnessCost` | The partition gives twice the scalar coupling. `ScalarLedger.twice_scalarGain_eq_stiffnessCost` relates it to the scalar gain. |
 | Doublet repair chart | `ReferenceDirections.RepairDisplacement`, `ReferenceDirections.DoubletChart` | Use one reference doublet and one chart for the coherent and gauge repairs. |
 | Fine-structure constant | `Values.alpha` | Read `PMSubstrate.causalCoupling`. |
@@ -54,7 +54,7 @@ The experimental reference values are in
 [e8p Experimental](../../tools/e8p/E8PConstants/Experimental.lean). The gauge and scalar
 comparison proofs are in [ScaleComparisons](../../tools/e8p/E8PConstants/PMConstants/ScaleComparisons.lean).
 
-## Next physical dependency for flavour
+## Next physical dependency for flavor
 
 Three unordered distinct-class pairs are exactly three possible packet types.
 `GenerationEncoding` proves that retaining all their independent generation/carrier
@@ -89,7 +89,7 @@ within either fixed convention, exchanging walls while keeping the carrier class
 fixed changes the packet label in a class-dependent way. It cannot be treated as
 an independent generation-preserving wall swap without a further identification.
 This is a possible representation, not a proof of physical accessibility or of
-the flavour current and full vacuum update on that representation.
+the flavor current and full vacuum update on that representation.
 
 ## New shared route from Paper II
 

@@ -46,7 +46,7 @@ theorem colour_not_on_axes (X : Spin) (hb : X * beta = beta * X)
 
 open scoped Kronecker
 
-/-- Flavour/wall operators and colour actions on separate factors commute. -/
+/-- Flavor/wall operators and colour actions on separate factors commute. -/
 theorem factor_commutes {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
     (A : Matrix m m ℂ) (C : Matrix n n ℂ) :
     (A ⊗ₖ (1 : Matrix n n ℂ)) * ((1 : Matrix m m ℂ) ⊗ₖ C) =
@@ -54,7 +54,7 @@ theorem factor_commutes {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [D
   rw [← mul_kronecker_mul, ← mul_kronecker_mul]
   simp
 
-/-- A flavour readout does not see the colour state. -/
+/-- A flavor readout does not see the colour state. -/
 theorem readout_colour_free {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
     (A : Matrix m m ℂ) (ψ : m → ℂ) (χ : n → ℂ) :
     star (fun p : m × n => ψ p.1 * χ p.2) ⬝ᵥ

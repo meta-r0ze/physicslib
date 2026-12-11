@@ -10,7 +10,7 @@ PreparationSpreadBound is an input. No generator or amplitude is selected.
 -/
 
 noncomputable section
-namespace PMFlavor.FlavourCoherence
+namespace PMFlavor.FlavorCoherence
 
 open PMFlavor.ChordBranch
 
@@ -55,4 +55,4 @@ theorem frameCountCoherent_of_preparation (e : Fin 3 → ℝ) (h02 : e 0 < e 2)
     (h : PreparationSpreadBound e) : coherentBranch e (PMSubstrate.E8Values.Delta : ℝ) :=
   frameCountCoherent e h02 h
 
-end PMFlavor.FlavourCoherence
+end PMFlavor.FlavorCoherence

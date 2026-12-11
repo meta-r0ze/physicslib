@@ -165,7 +165,7 @@ print('imag part %.2e'%delta.imag)
 Vg=np.zeros((2,2,2,2),complex)   # [s'i,s'j,si,sj]
 for a,b,c,d in itertools.product(range(2),repeat=4):
   Vg[a,b,c,d]=cf*g2*(gg[a][c]@G@gg[b][d]-sum(gk[k][a][c]@GM[k]@gk[k][b][d] for k in range(3)))
-def Hground(T):   # sum over pairs on 3-carrier tensor (s,t) labels; flavour blind
+def Hground(T):   # sum over pairs on 3-carrier tensor (s,t) labels; flavor blind
   out=np.zeros_like(T,dtype=complex)
   for (i,j) in [(0,1),(0,2),(1,2)]:
     for idxs in itertools.product(range(4),repeat=3):

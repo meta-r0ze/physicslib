@@ -2,14 +2,14 @@ import PMAction.CarrierStatistics
 import Mathlib.LinearAlgebra.Determinant
 
 /-!
-# The many-flavour flip amplitude is the determinant
+# The many-flavor flip amplitude is the determinant
 
 Part of the substrate version of the chiral-anomaly relation (`PMConstants.ThetaBarSelection`'s
-premise): a unit winding flips one zero mode per flavour, and the amplitude that does it carries
+premise): a unit winding flips one zero mode per flavor, and the amplitude that does it carries
 `det M`.
 
 Carriers are fermions (`CarrierStatistics.exchange_is_minus_one`): an amplitude for `n` carriers
-in `n` modes is alternating in them. Flipping every flavour's zero mode through the mass bilinear
+in `n` modes is alternating in them. Flipping every flavor's zero mode through the mass bilinear
 `M` (the only term joining the two walls) applies `M` to each carrier.
 
 * `flip_amplitude`: for any alternating `n`-carrier amplitude `ψ`, applying `M` to every carrier

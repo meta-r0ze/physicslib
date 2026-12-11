@@ -31,7 +31,7 @@ theorem line_hamiltonian (v : Fin 3 → ℝ) (δ : ℝ) :
     kinetic_identification,hop_identification,back_identification,Complex.ofReal_one,one_smul]
   congr 1
 
-/-- The exact one-flavour theorem applies at every kinetic vector for
+/-- The exact one-flavor theorem applies at every kinetic vector for
 which the light energy is positive. Its cardinality is a projector trace. -/
 theorem line_branches (v : Fin 3 → ℝ) (δ y : ℝ) (hy : y ≠ 0)
     (hM : 0<msq3 v+lightGapSq δ y) :

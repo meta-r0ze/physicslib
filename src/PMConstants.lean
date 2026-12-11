@@ -1,6 +1,6 @@
 import PMConstants.General
 import PMConstants.Partition
-import PMConstants.FlavourDressing
+import PMConstants.FlavorDressing
 import PMConstants.Depth
 import PMConstants.ReviewChecks
 

@@ -8,20 +8,20 @@ Margin against it (PMHadrons OVERVIEW, "Which pillar fails first"). Its lifetime
 Protocol slot of the first open channel (`PersistenceMechanics.DecayChannel`): strong (`O(1)`),
 electromagnetic (`α²`) or weak (`G_F²`). This module reads the class from labels:
 
-* weak: a neutrino is produced, or the net quark-flavour count changes (`flavourKept` fails), or a
+* weak: a neutrino is produced, or the net quark-flavor count changes (`flavorKept` fails), or a
   charged lepton's generation changes (`leptonGenKept` fails: a photon exchange is a zero-key step and
   keeps the glue generation, EP `FootprintNoGo.zero_key_preserves`; a generation change needs the
   charged-current event, PMFlavor `EventTransfer`);
-* strong: flavour kept, no neutrino, all products hadrons;
-* electromagnetic: flavour kept, no neutrino, some product not a hadron.
+* strong: flavor kept, no neutrino, all products hadrons;
+* electromagnetic: flavor kept, no neutrino, some product not a hadron.
 
 `pion0_ee_em`, `pion0_gammagamma_em`, `pionPlus_enu_weak`, `kaonPlus_enu_weak`,
 `pionPlus_munu_weak`, `neutron_beta_weak`, `kaonPlus_pipi_weak`: the classes of allowed channels
 (each also proved allowed, `ParticleDecay`). `ChannelClass.rank` and `FastestClass` order them;
 `pion0_fastest` proves π⁰'s fastest class is electromagnetic. `pionPlus_fastest`, `kaonPlus_fastest`:
-π⁺ and K⁺ are the lightest species carrying light and strange flavour (`pionPlus_le_light`,
-`kaonPlus_le_strange`), so a flavour-keeping final needs a product at least as heavy as the parent
-(`flavoured_product`) and every allowed channel is weak. `kaon0_fastest`, `neutron_fastest`: the
+π⁺ and K⁺ are the lightest species carrying light and strange flavor (`pionPlus_le_light`,
+`kaonPlus_le_strange`), so a flavor-keeping final needs a product at least as heavy as the parent
+(`flavored_product`) and every allowed channel is weak. `kaon0_fastest`, `neutron_fastest`: the
 kept strange count (K⁰) or the baryon number (n) needs the parent itself (too heavy) or K⁺ / the
 proton, whose up quarks no species cancels (`up_nonneg`). The Δ (strong) is not a `Species`.
 -/
@@ -35,23 +35,23 @@ inductive ChannelClass | strong | electromagnetic | weak
   deriving DecidableEq, Repr
 
 /-- `+1` for a quark of key `g` and weak sign `w`, `−1` for its antiquark, else `0`. -/
-def flavourOn (g : PMSubstrate.Generation) (w : Fin 2) : PMElementaryParticles.Catalogue.Object → ℤ
+def flavorOn (g : PMSubstrate.Generation) (w : Fin 2) : PMElementaryParticles.Catalogue.Object → ℤ
   | .inl (anti, g', .inl (_, w')) => if g' = g ∧ w' = w then (if anti then -1 else 1) else 0
   | _ => 0
 
-def flavourCount (x : Composite) (g : PMSubstrate.Generation) (w : Fin 2) : ℤ :=
-  (x.map (flavourOn g w)).sum
+def flavorCount (x : Composite) (g : PMSubstrate.Generation) (w : Fin 2) : ℤ :=
+  (x.map (flavorOn g w)).sum
 
-/-- Products' total flavour count. -/
-def pFlavour (ds : List Species) (g : PMSubstrate.Generation) (w : Fin 2) : ℤ :=
-  (ds.map fun s => flavourCount s.constituents g w).sum
+/-- Products' total flavor count. -/
+def pFlavor (ds : List Species) (g : PMSubstrate.Generation) (w : Fin 2) : ℤ :=
+  (ds.map fun s => flavorCount s.constituents g w).sum
 
-def flavourKept (p : Species) (ds : List Species) : Prop :=
+def flavorKept (p : Species) (ds : List Species) : Prop :=
   ∀ g ∈ [Composite.light, Composite.strange], ∀ w : Fin 2,
-    pFlavour ds g w = flavourCount p.constituents g w
+    pFlavor ds g w = flavorCount p.constituents g w
 
-instance (p : Species) (ds : List Species) : Decidable (flavourKept p ds) := by
-  unfold flavourKept; infer_instance
+instance (p : Species) (ds : List Species) : Decidable (flavorKept p ds) := by
+  unfold flavorKept; infer_instance
 
 def isHadron : Species → Bool
   | .proton | .neutron | .pion0 | .pionPlus | .kaon0 | .kaonPlus => true
@@ -81,7 +81,7 @@ def hasNeutrino (ds : List Species) : Bool :=
   ds.contains .neutrino || ds.contains .antineutrino
 
 def channelClass (p : Species) (ds : List Species) : ChannelClass :=
-  if hasNeutrino ds = true ∨ ¬ flavourKept p ds ∨ ¬ leptonGenKept p ds then .weak
+  if hasNeutrino ds = true ∨ ¬ flavorKept p ds ∨ ¬ leptonGenKept p ds then .weak
   else if ds.all isHadron = true then .strong
   else .electromagnetic
 
@@ -195,7 +195,7 @@ theorem pMass_ge_of_all_hadron {ds : List Species} (hne : ds ≠ [])
 theorem pion0_fastest : FastestClass .pion0 .electromagnetic := by
   refine ⟨⟨[.photon, .photon], pion0_gammagamma_allowed, pion0_gammagamma_em⟩, ?_⟩
   intro ds hdec
-  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .pion0 ds ∨
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavorKept .pion0 ds ∨
       ¬ leptonGenKept .pion0 ds
   · have hc : channelClass .pion0 ds = .weak := by simp [channelClass, hweak]
     rw [hc]; decide
@@ -227,28 +227,28 @@ theorem muon_decay_weak : channelClass .muon [.electron, .neutrino, .antineutrin
 
 /-! ## π⁺ and K⁺: every allowed channel is weak -/
 
-/-- Species carrying a light-quark flavour count. -/
-def lightFlavoured : Species → Bool
+/-- Species carrying a light-quark flavor count. -/
+def lightFlavored : Species → Bool
   | .pionPlus | .kaon0 | .kaonPlus | .proton | .neutron => true
   | _ => false
 
-/-- Species carrying a strange-quark flavour count. -/
-def strangeFlavoured : Species → Bool
+/-- Species carrying a strange-quark flavor count. -/
+def strangeFlavored : Species → Bool
   | .kaon0 | .kaonPlus => true
   | _ => false
 
-theorem light_zero (s : Species) (h : lightFlavoured s = false) (w : Fin 2) :
-    flavourCount s.constituents Composite.light w = 0 := by
-  cases s <;> simp [lightFlavoured] at h <;> revert w <;> decide +kernel
+theorem light_zero (s : Species) (h : lightFlavored s = false) (w : Fin 2) :
+    flavorCount s.constituents Composite.light w = 0 := by
+  cases s <;> simp [lightFlavored] at h <;> revert w <;> decide +kernel
 
-theorem strange_zero (s : Species) (h : strangeFlavoured s = false) (w : Fin 2) :
-    flavourCount s.constituents Composite.strange w = 0 := by
-  cases s <;> simp [strangeFlavoured] at h <;> revert w <;> decide +kernel
+theorem strange_zero (s : Species) (h : strangeFlavored s = false) (w : Fin 2) :
+    flavorCount s.constituents Composite.strange w = 0 := by
+  cases s <;> simp [strangeFlavored] at h <;> revert w <;> decide +kernel
 
-/-- **π⁺ is the lightest light-flavoured species.** -/
-theorem pionPlus_le_light (s : Species) (h : lightFlavoured s = true) :
+/-- **π⁺ is the lightest light-flavored species.** -/
+theorem pionPlus_le_light (s : Species) (h : lightFlavored s = true) :
     Species.mass .pionPlus ≤ Species.mass s := by
-  cases s <;> simp [lightFlavoured, Species.mass] at h ⊢
+  cases s <;> simp [lightFlavored, Species.mass] at h ⊢
   all_goals
     first
       | linarith [PMHadrons.CompositeMasses.proton_value.1,
@@ -261,27 +261,27 @@ theorem pionPlus_le_light (s : Species) (h : lightFlavoured s = true) :
          unfold PMHadrons.CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV at hk
          nlinarith [hk.1, PMHadrons.CompositeMasses.pionPlus_value.2])
 
-/-- **K⁺ is the lightest strange-flavoured species.** -/
-theorem kaonPlus_le_strange (s : Species) (h : strangeFlavoured s = true) :
+/-- **K⁺ is the lightest strange-flavored species.** -/
+theorem kaonPlus_le_strange (s : Species) (h : strangeFlavored s = true) :
     Species.mass .kaonPlus ≤ Species.mass s := by
-  cases s <;> simp [strangeFlavoured, Species.mass] at h ⊢
+  cases s <;> simp [strangeFlavored, Species.mass] at h ⊢
   all_goals
     first
       | (have hk := PMHadrons.CompositeMasses.kaon0_mev_value
          unfold PMHadrons.CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV at hk
          nlinarith [hk.1, PMHadrons.CompositeMasses.kaonPlus_value.2])
 
-/-- **A kept flavour needs a product that carries it.** -/
-theorem flavoured_product {p : Species} {ds : List Species} {g : PMSubstrate.Generation}
-    (hg : g ∈ [Composite.light, Composite.strange]) (w : Fin 2) (hk : flavourKept p ds)
-    (hp : flavourCount p.constituents g w ≠ 0) :
-    ∃ d ∈ ds, flavourCount d.constituents g w ≠ 0 := by
+/-- **A kept flavor needs a product that carries it.** -/
+theorem flavored_product {p : Species} {ds : List Species} {g : PMSubstrate.Generation}
+    (hg : g ∈ [Composite.light, Composite.strange]) (w : Fin 2) (hk : flavorKept p ds)
+    (hp : flavorCount p.constituents g w ≠ 0) :
+    ∃ d ∈ ds, flavorCount d.constituents g w ≠ 0 := by
   have hs := hk g hg w
   by_contra hno
   push Not at hno
   apply hp
   rw [← hs]
-  unfold pFlavour
+  unfold pFlavor
   apply List.sum_eq_zero
   intro x hx
   obtain ⟨d, hd, rfl⟩ := List.mem_map.mp hx
@@ -291,19 +291,19 @@ theorem flavoured_product {p : Species} {ds : List Species} {g : PMSubstrate.Gen
 theorem pionPlus_fastest : FastestClass .pionPlus .weak := by
   refine ⟨⟨[.positron, .neutrino], pionPlus_enu_allowed, pionPlus_enu_weak⟩, ?_⟩
   intro ds hdec
-  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .pionPlus ds ∨
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavorKept .pionPlus ds ∨
       ¬ leptonGenKept .pionPlus ds
   · have hc : channelClass .pionPlus ds = .weak := by simp [channelClass, hweak]
     rw [hc]
   · exfalso
-    have hk : flavourKept .pionPlus ds := by
+    have hk : flavorKept .pionPlus ds := by
       by_contra h
       exact hweak (Or.inr (Or.inl h))
     obtain ⟨w, hw⟩ : ∃ w : Fin 2,
-        flavourCount Species.pionPlus.constituents Composite.light w ≠ 0 := by
+        flavorCount Species.pionPlus.constituents Composite.light w ≠ 0 := by
       decide +kernel
-    obtain ⟨d, hd, hd0⟩ := flavoured_product (by simp) w hk hw
-    have hf : lightFlavoured d = true := by
+    obtain ⟨d, hd, hd0⟩ := flavored_product (by simp) w hk hw
+    have hf : lightFlavored d = true := by
       by_contra hne
       exact hd0 (light_zero d (by simpa using hne) w)
     have h1 := pionPlus_le_light d hf
@@ -314,29 +314,29 @@ theorem pionPlus_fastest : FastestClass .pionPlus .weak := by
 theorem kaonPlus_fastest : FastestClass .kaonPlus .weak := by
   refine ⟨⟨[.positron, .neutrino], kaonPlus_enu_allowed, kaonPlus_enu_weak⟩, ?_⟩
   intro ds hdec
-  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .kaonPlus ds ∨
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavorKept .kaonPlus ds ∨
       ¬ leptonGenKept .kaonPlus ds
   · have hc : channelClass .kaonPlus ds = .weak := by simp [channelClass, hweak]
     rw [hc]
   · exfalso
-    have hk : flavourKept .kaonPlus ds := by
+    have hk : flavorKept .kaonPlus ds := by
       by_contra h
       exact hweak (Or.inr (Or.inl h))
     obtain ⟨w, hw⟩ : ∃ w : Fin 2,
-        flavourCount Species.kaonPlus.constituents Composite.strange w ≠ 0 := by
+        flavorCount Species.kaonPlus.constituents Composite.strange w ≠ 0 := by
       decide +kernel
-    obtain ⟨d, hd, hd0⟩ := flavoured_product (by simp) w hk hw
-    have hf : strangeFlavoured d = true := by
+    obtain ⟨d, hd, hd0⟩ := flavored_product (by simp) w hk hw
+    have hf : strangeFlavored d = true := by
       by_contra hne
       exact hd0 (strange_zero d (by simpa using hne) w)
     have h1 := kaonPlus_le_strange d hf
     have h2 := le_pMass_of_mem d ds hd
     linarith [decay_lighter hdec]
 
-/-! ## K⁰ and the neutron: a second flavour closes the case -/
+/-! ## K⁰ and the neutron: a second flavor closes the case -/
 
 /-- No species carries a net up antiquark: every up count is nonnegative. -/
-theorem up_nonneg (s : Species) : 0 ≤ flavourCount s.constituents Composite.light 0 := by
+theorem up_nonneg (s : Species) : 0 ≤ flavorCount s.constituents Composite.light 0 := by
   cases s <;> decide +kernel
 
 /-- A member of a list of nonnegative integers is at most the sum. -/
@@ -356,8 +356,8 @@ theorem mem_le_sum_of_nonneg {l : List ℤ} (h : ∀ x ∈ l, 0 ≤ x) {a : ℤ}
 
 /-- The up count of a product list is at least that of any product. -/
 theorem up_le_products {ds : List Species} {d : Species} (hd : d ∈ ds) :
-    flavourCount d.constituents Composite.light 0 ≤ pFlavour ds Composite.light 0 := by
-  unfold pFlavour
+    flavorCount d.constituents Composite.light 0 ≤ pFlavor ds Composite.light 0 := by
+  unfold pFlavor
   apply mem_le_sum_of_nonneg
   · intro x hx
     obtain ⟨e, _, rfl⟩ := List.mem_map.mp hx
@@ -380,27 +380,27 @@ up quark that no species can cancel, and K⁰ has none. -/
 theorem kaon0_fastest : FastestClass .kaon0 .weak := by
   refine ⟨⟨[.pionPlus, .electron, .antineutrino], kaon0_decay_allowed, kaon0_decay_weak⟩, ?_⟩
   intro ds hdec
-  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .kaon0 ds ∨
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavorKept .kaon0 ds ∨
       ¬ leptonGenKept .kaon0 ds
   · have hc : channelClass .kaon0 ds = .weak := by simp [channelClass, hweak]
     rw [hc]
   · exfalso
-    have hk : flavourKept .kaon0 ds := by
+    have hk : flavorKept .kaon0 ds := by
       by_contra h
       exact hweak (Or.inr (Or.inl h))
-    have hs0 : flavourCount Species.kaon0.constituents Composite.strange 1 ≠ 0 := by
+    have hs0 : flavorCount Species.kaon0.constituents Composite.strange 1 ≠ 0 := by
       decide +kernel
-    obtain ⟨d, hd, hd0⟩ := flavoured_product (by simp) 1 hk hs0
-    have hf : strangeFlavoured d = true := by
+    obtain ⟨d, hd, hd0⟩ := flavored_product (by simp) 1 hk hs0
+    have hf : strangeFlavored d = true := by
       by_contra hne
       exact hd0 (strange_zero d (by simpa using hne) 1)
     have hup := hk Composite.light (by simp) 0
-    have hk0 : flavourCount Species.kaon0.constituents Composite.light 0 = 0 := by decide +kernel
-    cases d <;> simp [strangeFlavoured] at hf
+    have hk0 : flavorCount Species.kaon0.constituents Composite.light 0 = 0 := by decide +kernel
+    cases d <;> simp [strangeFlavored] at hf
     · have h2 := le_pMass_of_mem _ ds hd
       linarith [decay_lighter hdec]
     · have h1 := up_le_products hd
-      have hk1 : flavourCount Species.kaonPlus.constituents Composite.light 0 = 1 := by
+      have hk1 : flavorCount Species.kaonPlus.constituents Composite.light 0 = 1 := by
         decide +kernel
       omega
 
@@ -409,12 +409,12 @@ theorem kaon0_fastest : FastestClass .kaon0 .weak := by
 theorem neutron_fastest : FastestClass .neutron .weak := by
   refine ⟨⟨[.proton, .electron, .antineutrino], neutron_beta_allowed, neutron_beta_weak⟩, ?_⟩
   intro ds hdec
-  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .neutron ds ∨
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavorKept .neutron ds ∨
       ¬ leptonGenKept .neutron ds
   · have hc : channelClass .neutron ds = .weak := by simp [channelClass, hweak]
     rw [hc]
   · exfalso
-    have hk : flavourKept .neutron ds := by
+    have hk : flavorKept .neutron ds := by
       by_contra h
       exact hweak (Or.inr (Or.inl h))
     have hb : pBaryon ds ≠ 0 := by
@@ -430,13 +430,13 @@ theorem neutron_fastest : FastestClass .neutron .weak := by
       obtain ⟨e, he, rfl⟩ := List.mem_map.mp hx
       exact hno e he
     have hup := hk Composite.light (by simp) 0
-    have hn1 : flavourCount Species.neutron.constituents Composite.light 0 = 1 := by decide +kernel
+    have hn1 : flavorCount Species.neutron.constituents Composite.light 0 = 1 := by decide +kernel
     cases d
     all_goals first
       | (have h2 := le_pMass_of_mem _ ds hd
          linarith [decay_lighter hdec])
       | (have h1 := up_le_products hd
-         have hp2 : flavourCount Species.proton.constituents Composite.light 0 = 2 := by
+         have hp2 : flavorCount Species.proton.constituents Composite.light 0 = 2 := by
            decide +kernel
          omega)
       | (exfalso; revert hd0; decide +kernel)
@@ -460,7 +460,7 @@ every other neutrino-free final either changes the generation (weak) or is close
 theorem muon_fastest : FastestClass .muon .weak := by
   refine ⟨⟨[.electron, .neutrino, .antineutrino], muon_decay, muon_decay_weak⟩, ?_⟩
   intro ds hdec
-  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavourKept .muon ds ∨ ¬ leptonGenKept .muon ds
+  by_cases hweak : hasNeutrino ds = true ∨ ¬ flavorKept .muon ds ∨ ¬ leptonGenKept .muon ds
   · have hc : channelClass .muon ds = .weak := by simp [channelClass, hweak]
     rw [hc]
   · exfalso

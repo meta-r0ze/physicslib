@@ -33,7 +33,7 @@ These need new interval proofs (and sometimes a supplied input) before they can
 enter the catalogue:
 
 - Paper 1: running `alpha(m_Z)` (needs the measured hadronic `Δα` input), and
-  `alpha_s` at the tau (needs the Paper V flavour thresholds).
+  `alpha_s` at the tau (needs the Paper V flavor thresholds).
 - Paper 3: the scalar VEV step formulas.
 - Paper 4: the remaining CKM matrix entries `|V_td|`, `|V_ts|`, and the CP
   invariants `ε_K`, `sin2β`.
@@ -48,7 +48,7 @@ exist unless noted):
   current on-shell `weak_fraction = 0.222905`.
 - **CKM/PMNS**: `delta_CP` (NuFIT), the two neutrino mass splittings
   `Δm²21`, `|Δm²31|`, and `|V_td|`, `|V_ts|`, `ε_K`, and `sin2β` as a catalogue row
-  (it is compared in `FlavourPulls` only). The PMNS δ angle is currently only bounded as `(π, 2π)`.
+  (it is compared in `FlavorPulls` only). The PMNS δ angle is currently only bounded as `(π, 2π)`.
 
 - **Precision/QCD**: `g-2` (muon anomaly), `Λ_QCD`, W/Z widths; none has a Lean enclosure yet.
 

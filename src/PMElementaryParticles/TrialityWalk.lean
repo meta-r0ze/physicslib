@@ -42,13 +42,13 @@ zero. If an exchange symmetry is also proved, the two diagonal sector
 readings agree. A nonzero two-by-two coupling would change the generation;
 it cannot be inferred from the within-class chirality flip.
 
-Flavour is read only. GenerationLink uses an omitted-class index and its
-residual exchange is 1 with 2. ReferenceFlavour.reference_omitted_pair_balance assumes
+Flavor is read only. GenerationLink uses an omitted-class index and its
+residual exchange is 1 with 2. ReferenceFlavor.reference_omitted_pair_balance assumes
 that exchange on a unique least-cost reference; balanced_rows_of_reference_pair also assumes
 the charged-lepton basis identification. EP placed channels omit native
 classes in order (2,0,1). Under that common
 class transport the raw clock exchange is 0 with 1 on omitted classes,
-whereas the flavour reference uses 1 with 2. An identity of bare Fin 3
+whereas the flavor reference uses 1 with 2. An identity of bare Fin 3
 indices hides this difference. No physical mu-tau energy map is proved.
 -/
 noncomputable section
@@ -151,7 +151,7 @@ theorem clock_exchange_transport : ∀ g : Fin 3,
     PMSubstrate.Generation.omittedIndex (FullGenerationOrbits.swapIndex g) =
       Equiv.swap 0 1 (PMSubstrate.Generation.omittedIndex g) := by decide +kernel
 
-/-- The omitted-class exchange used by the flavour reference pulls back to 0 with 2. -/
+/-- The omitted-class exchange used by the flavor reference pulls back to 0 with 2. -/
 theorem reference_exchange_transport : ∀ g : Fin 3,
     PMSubstrate.Generation.omittedIndex (Equiv.swap 0 2 g) =
       Equiv.swap 1 2 (PMSubstrate.Generation.omittedIndex g) := by decide +kernel

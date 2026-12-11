@@ -3,7 +3,7 @@ import PMAction.GenerationOrientation
 # Mass-operator structure for mixing: a generation-diagonal coupling
 
 This module gives the STRUCTURE of the mass operator (which walls and classes a mass joins), used for
-flavour mixing (PMFlavor). Mass values come from the Tier Ladder (`RowTemplate`), not from here.
+flavor mixing (PMFlavor). Mass values come from the Tier Ladder (`RowTemplate`), not from here.
 
 Within one orientation convention
 (`GenerationWalls.side`: generation `g` carries class `g + 1` on wall `true`, `g − 1` on wall

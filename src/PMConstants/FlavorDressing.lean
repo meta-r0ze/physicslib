@@ -21,7 +21,7 @@ this deficit.
 -/
 
 noncomputable section
-namespace PMConstants.FlavourDressing
+namespace PMConstants.FlavorDressing
 open PMSubstrate
 
 /-- The denominator `516 = (D − 1)·R_M`. -/
@@ -44,4 +44,4 @@ theorem per_direction_share :
     1 - (1 - overhead) / (baseline.dimension : ℝ) = 687 / 688 := by
   norm_num [overhead, PMSubstrate.baseline, PMSubstrate.Parameters.resolution]
 
-end PMConstants.FlavourDressing
+end PMConstants.FlavorDressing

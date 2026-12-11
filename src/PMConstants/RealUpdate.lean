@@ -18,7 +18,7 @@ configurations its matrix is real; this module asks what reality alone does to t
 
 So reality of the update cannot be the whole strong-CP mechanism: the same reality that forces
 `θ ∈ {0, π}` forces `J = 0`. What would persist with both observations is a split: complex
-amplitudes confined to flavour mixing, with the topological-sector weights and the arg of the
+amplitudes confined to flavor mixing, with the topological-sector weights and the arg of the
 quark-mass determinant kept real (a Nelson–Barr-type structure). Deriving that confinement from
 the substrate is the open premise; it is not supplied here.
 -/

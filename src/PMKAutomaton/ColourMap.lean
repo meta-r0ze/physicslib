@@ -102,7 +102,7 @@ theorem stabilizer_not_readout_blind :
    norm_num
 
 /-- Existing transport readouts can detect colour motion; the colour-free
-flavour readout is not a universal no-readout theorem. -/
+flavor readout is not a universal no-readout theorem. -/
 theorem transport_detects_moved {ι : Type*} [Fintype ι] [DecidableEq ι]
     (U : Matrix ι ι ℂ) (χ : ι → ℂ) (hm : U *ᵥ χ ≠ χ) :
     PMAction.CommonResponse.stateFlag U χ ≠ 0 := by

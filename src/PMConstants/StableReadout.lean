@@ -17,7 +17,7 @@ only on an interval where it does not run.
   charged carrier the electric coupling is constant: its scale-free readout is that plateau value,
   conventionally called `α(0)`. The lightest charged carrier is the electron, the reference's own
   charged carrier (`ReferenceAnchor`).
-* `colour_never_stationary`: for colour with any whole number of quark flavours and no coloured
+* `colour_never_stationary`: for colour with any whole number of quark flavors and no coloured
   scalars, `b₀ = 11 − 2n_f/3 ≠ 0`. The gluons are massless and always active, so colour runs at
   every scale and has **no** scale-free value of its own. Its readout must be anchored to a scale
   supplied by something else; the only scales available are the reference's, and among them the data

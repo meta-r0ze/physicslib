@@ -58,7 +58,7 @@ Open, in order:
    of the three decuplet steps (`ColemanGlashow.decuplet_third_difference`: `Δ⁻ − 3Δ⁰ + 3Δ⁺ − Δ⁺⁺ =
    0`); the octet's Coleman–Glashow relation holds for any pairwise rule (`coleman_glashow`).
 7. **Mesons from scratch.**
-8. **Flavour-neutral mesons.** Vector `q q̄` pairs cannot annihilate into one colour field quantum
+8. **Flavor-neutral mesons.** Vector `q q̄` pairs cannot annihilate into one colour field quantum
    (colour), so ω ≈ ρ and φ is pure `s s̄`, as data show; pseudoscalars mix (η, η′). One annihilation
    amplitude with `SpinFlip`'s η_s (`762`) does not give both η and η′ (`tools/spin_scaling_tests.py`);
    with the lattice η_s (`688.5`) it does. Waits on item 1(d).

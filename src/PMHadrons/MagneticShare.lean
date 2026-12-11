@@ -14,7 +14,7 @@ gives each of the three parts `M/3` (`part_share`, from `PersistenceMechanics.Ca
 * `magSigma`: the one-carrier magnetic operator `Q σ_z` (charge `2/3` for `u`, `−1/3` for `d`;
   carrier states as in `AxialCount`: `st = 2·spin + label`).
 * `magnetic_counts`: on the 64 three-carrier states, `⟨p|Σ Q σ_z|p⟩ = 72` and
-  `⟨n|Σ Q σ_z|n⟩ = −48` (both norms `72`), so the spin–flavour counts are `1` and `−2/3`
+  `⟨n|Σ Q σ_z|n⟩ = −48` (both norms `72`), so the spin–flavor counts are `1` and `−2/3`
   (`magnetic_ratio`).
 * `coreMoment`: the count times `m_p/(M/3)` nuclear magnetons. The proton's is `3`
   (`coreMoment_proton`), the neutron's `−2 m_p/m_n` (`coreMoment_neutron`).
@@ -38,12 +38,12 @@ open PMHadrons.AxialCount
 def magSigma (o i : ℕ) : ℚ :=
   if o = i then (if i % 2 = 0 then 2 / 3 else -1 / 3) * (if i / 2 = 0 then 1 else -1) else 0
 
-/-- **The spin–flavour magnetic counts.** -/
+/-- **The spin–flavor magnetic counts.** -/
 theorem magnetic_counts :
     inner proton (total magSigma proton) = 72 ∧ inner neutron (total magSigma neutron) = -48 := by
   decide +kernel
 
-/-- **`μ_n/μ_p = −2/3` at the spin–flavour level.** -/
+/-- **`μ_n/μ_p = −2/3` at the spin–flavor level.** -/
 theorem magnetic_ratio :
     inner neutron (total magSigma neutron) / inner proton (total magSigma proton) = -2 / 3 := by
   rw [magnetic_counts.1, magnetic_counts.2]; norm_num
@@ -56,7 +56,7 @@ theorem part_share (f : Fin 3 → ℝ) (M : ℝ)
   have h := PersistenceMechanics.CapacityPartitioning.symmetric_share (by norm_num) f M hsym htot i
   simpa using h
 
-/-- The core moment in nuclear magnetons: spin–flavour count times `m_p/(M/3)`. -/
+/-- The core moment in nuclear magnetons: spin–flavor count times `m_p/(M/3)`. -/
 def coreMoment (count : ℚ) (M : ℝ) : ℝ := (count : ℝ) * (CompositeMasses.proton / (M / 3))
 
 theorem proton_pos : 0 < CompositeMasses.proton := by

@@ -102,7 +102,7 @@ theorem stationary_mixing_below_target (w : RequirementTable.Ty → ℝ)
   obtain ⟨hu,hd⟩ := stationary_quark_weights w H hh hs
   exact equal_quarks_mixing_below_target w hw hu hd
 
-/-- A whole family of flavour-diagonal Hermitian inter-sector links on the
+/-- A whole family of flavor-diagonal Hermitian inter-sector links on the
 actual packet. It illustrates the hop assumptions without selecting amplitudes
 or identifying this family with the full Paper II domain-wall generator. -/
 def transfer (m : CarrierRepresentation.V → ℂ) : Matrix Packet Packet ℂ :=

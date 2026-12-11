@@ -16,9 +16,9 @@ This module restates Paper III's running results on those terms.
 * `standard_coefficients_derived`: `b₃ = 7`, `b₂ = 19/6` and `b_Y = −41/6` as explicit sums of
   `spinTerm 2 = 2² − 1/3`, `spinTerm 1 = −(1² − 1/3)` and `spinTerm 0 = 0² − 1/3`.
 * `freedom_needs_spin`: without the derived spin-1 Zeeman coupling (`a = 0` instead of `a = 2`),
-  colour would screen at every flavour number. Asymptotic freedom, for `n_f ≤ 16`, is the
+  colour would screen at every flavor number. Asymptotic freedom, for `n_f ≤ 16`, is the
   paramagnetic `2F` term of the gauge fluctuation operator.
-* `colour_never_stationary_derived`: colour runs at every flavour number, because
+* `colour_never_stationary_derived`: colour runs at every flavor number, because
   `3 · (4 − 1/3) = 11` is not a multiple of `2/3`.
 * `abelian_screens`: an abelian coupling with active charged matter has `b < 0`. This is the
   sign of the derived spin-`1/2` and spin-`0` terms. It underlies the `α(0)` plateau of
@@ -51,7 +51,7 @@ theorem freedom_needs_spin (nf : ℕ) :
       rw [b0_formula, h1]; ring
     rw [e]; exact asymptotic_freedom_iff nf
 
-/-- Colour runs at every flavour number, stated on the derived terms. -/
+/-- Colour runs at every flavor number, stated on the derived terms. -/
 theorem colour_never_stationary_derived (nf : ℕ) :
     spinTerm 2 * 3 + spinTerm 1 * nf ≠ 0 := by
   rw [← RunningResponseLink.strong_coefficients_derived]

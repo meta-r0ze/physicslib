@@ -1,11 +1,11 @@
 import PMFlavor.CKMDressing
-import PMFlavor.FlavourConstants
+import PMFlavor.FlavorConstants
 
 /-! The complete proposed Dirac-PMNS matrix, not only its four input numbers.
 The solar angle is the in-cycle share `π/10` over the ten type-preserving lepton channels
 (`ConductionRule.lepton_rule`); the atmospheric and reactor angles are supplied formulas. The phase is
 not supplied: it is fixed by the
-persistence sum rule `|U_μ2| = |U_τ2|` (`ReferenceFlavour`), on the `sin δ < 0`
+persistence sum rule `|U_μ2| = |U_τ2|` (`ReferenceFlavor`), on the `sin δ < 0`
 branch. All unitarity and CP statements are conditional on the angle formulas. No generation selection, neutrino mass spectrum or Dirac-only law
 is obtained by inserting them in a standard parametrization. -/
 noncomputable section
@@ -19,7 +19,7 @@ def sineSquared : Fin 3 → ℝ :=
 
 theorem sineSquared_range (j : Fin 3) : 0<sineSquared j ∧ sineSquared j<1 := by
   have hai := CKM.ai_bounds
-  have hp := FlavourConstants.pi_b
+  have hp := FlavorConstants.pi_b
   fin_cases j
   · change 0<Real.pi/10 ∧ Real.pi/10<1
     constructor <;> linarith [hp.1,hp.2]
@@ -32,7 +32,7 @@ theorem sineSquared_range (j : Fin 3) : 0<sineSquared j ∧ sineSquared j<1 := b
 
 def sine (j : Fin 3) := Real.sqrt (sineSquared j)
 def cosine (j : Fin 3) := Real.sqrt (1-sineSquared j)
-/-- The persistence sum rule (`ReferenceFlavour`): `|U_μ2| = |U_τ2|` fixes
+/-- The persistence sum rule (`ReferenceFlavor`): `|U_μ2| = |U_τ2|` fixes
 `cos δ = (c₁₂² − s₁₂² s₁₃²) cos 2θ₂₃ / (s₁₃ sin 2θ₁₂ sin 2θ₂₃)`, written here with
 `cos 2θ₂₃ = 1 − 2 s₂₃²` and `sin 2θ = 2 s c`. -/
 def cosDelta : ℝ :=

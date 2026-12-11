@@ -1,11 +1,11 @@
-import PMFlavor.NativeFlavourCurrent
+import PMFlavor.NativeFlavorCurrent
 import PMAction.WeakVertex
 import Mathlib.Tactic
 
 /-!
-# The native flavour current *is* the Paper-II V−A chiral current
+# The native flavor current *is* the Paper-II V−A chiral current
 
-An earlier review item asked whether the flavour current is a free choice. Within the
+An earlier review item asked whether the flavor current is a free choice. Within the
 chosen four-component chiral representation, part of it is not: the chiral
 projector the native current uses is exactly Paper II's `P_L = ½(1 − γ⁵)`.
 This module proves the identification, so the native current's chirality is
@@ -23,7 +23,7 @@ representation "verifies a representation; it does not derive its physical gauge
 content." Attaching the weak gauge representation and extending the projector off
 the zero kernel remain inputs.
 
-* `spinProjector_eq_PL` — `NativeFlavourCurrent.spinProjector = WeakVertex.PL`.
+* `spinProjector_eq_PL` — `NativeFlavorCurrent.spinProjector = WeakVertex.PL`.
 * `spinProjector_idempotent`, `spinProjector_hermitian`, `spinProjector_trace` —
   the native projector is a rank-two projector, transported from Paper II's
   `PL_idempotent`, `PL_hermitian`, `PL_trace`.
@@ -31,7 +31,7 @@ the zero kernel remain inputs.
   projector.
 * `modelCurrent_eq_PL` — the native current is `P_L ⊗ G` on both walls.
 
-What this does **not** fix (and remains a physical input): the flavour generator
+What this does **not** fix (and remains a physical input): the flavor generator
 `G`, the carrier charge values, the mediator/statistics, and the chiral
 representation itself. It only removes the chirality from the list of choices
 inside the supplied representation.
@@ -40,29 +40,29 @@ inside the supplied representation.
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 namespace PMFlavor.WeakCurrentBridge
-open Matrix PMAction NativeFlavourCurrent
+open Matrix PMAction NativeFlavorCurrent
 open scoped Kronecker
 
 /-- **The native chiral projector is Paper II's weak V−A projector.** -/
 theorem spinProjector_eq_PL :
-    (NativeFlavourCurrent.spinProjector : Matrix (Fin 4) (Fin 4) ℂ) =
+    (NativeFlavorCurrent.spinProjector : Matrix (Fin 4) (Fin 4) ℂ) =
       PMAction.WeakVertex.PL := by
-  rw [NativeFlavourCurrent.spinProjector, PMAction.WeakVertex.PL, PMAction.VATrace.L_eq]
+  rw [NativeFlavorCurrent.spinProjector, PMAction.WeakVertex.PL, PMAction.VATrace.L_eq]
 
 /-- The native projector is idempotent (inherited from `P_L`). -/
 theorem spinProjector_idempotent :
-    NativeFlavourCurrent.spinProjector * NativeFlavourCurrent.spinProjector =
-      NativeFlavourCurrent.spinProjector := by
+    NativeFlavorCurrent.spinProjector * NativeFlavorCurrent.spinProjector =
+      NativeFlavorCurrent.spinProjector := by
   rw [spinProjector_eq_PL]
   exact PMAction.WeakVertex.PL_idempotent
 
 /-- The native projector is Hermitian. -/
-theorem spinProjector_hermitian : NativeFlavourCurrent.spinProjector.IsHermitian := by
+theorem spinProjector_hermitian : NativeFlavorCurrent.spinProjector.IsHermitian := by
   rw [spinProjector_eq_PL]
   exact PMAction.WeakVertex.PL_hermitian
 
 /-- The native projector has rank two. -/
-theorem spinProjector_trace : NativeFlavourCurrent.spinProjector.trace = 2 := by
+theorem spinProjector_trace : NativeFlavorCurrent.spinProjector.trace = 2 := by
   rw [spinProjector_eq_PL]
   exact PMAction.WeakVertex.PL_trace
 
@@ -70,14 +70,14 @@ theorem spinProjector_trace : NativeFlavourCurrent.spinProjector.trace = 2 := by
 theorem vertex_eq_native (gw : ℝ) (μ : Fin 4) :
     PMAction.WeakVertex.vertex gw μ =
       (((gw / Real.sqrt 2 : ℝ) : ℂ)) •
-        (PMAction.VATrace.g μ * NativeFlavourCurrent.spinProjector) := by
+        (PMAction.VATrace.g μ * NativeFlavorCurrent.spinProjector) := by
   rw [PMAction.WeakVertex.vertex, ← spinProjector_eq_PL]
 
-/-- **The native flavour current is `P_L ⊗ G` on both walls.** -/
+/-- **The native flavor current is `P_L ⊗ G` on both walls.** -/
 theorem modelCurrent_eq_PL {f : Type*} [Fintype f] [DecidableEq f] (G : Matrix f f ℂ) :
-    NativeFlavourCurrent.modelCurrent G =
+    NativeFlavorCurrent.modelCurrent G =
       (fromBlocks (PMAction.WeakVertex.PL ⊗ₖ G) 0 0 (PMAction.WeakVertex.PL ⊗ₖ G) :
-        Matrix (PMAction.FlavourWallReduction.Ix f) (PMAction.FlavourWallReduction.Ix f) ℂ) := by
-  rw [NativeFlavourCurrent.modelCurrent, spinProjector_eq_PL]
+        Matrix (PMAction.FlavorWallReduction.Ix f) (PMAction.FlavorWallReduction.Ix f) ℂ) := by
+  rw [NativeFlavorCurrent.modelCurrent, spinProjector_eq_PL]
 
 end PMFlavor.WeakCurrentBridge

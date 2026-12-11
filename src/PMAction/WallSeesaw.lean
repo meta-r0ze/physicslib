@@ -5,8 +5,8 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 /-!
 # Light chiral masses on the two-wall Hamiltonian: a seesaw `δ² Y⁻¹`
 
-At zero momentum the two-wall Hamiltonian of `WallExchange` with inter-wall flavour link `Y` and
-on-site mass `δβ` acts on four chirality/wall components, each a flavour vector (and a spectator
+At zero momentum the two-wall Hamiltonian of `WallExchange` with inter-wall flavor link `Y` and
+on-site mass `δβ` acts on four chirality/wall components, each a flavor vector (and a spectator
 spin doublet, on which every operator is the identity: `hop_reduced`, `back_reduced`,
 `beta_reduced`):
 
@@ -27,8 +27,8 @@ is gapped by `Y`.
   `exchange_symmetry_iff`) and positive definite, so is `M`.
 * `light_det`: `det M = δ^{2n} / det Y`, so `arg det M = −arg det Y` up to the branch cut.
 
-**Exact one-flavour spectrum** (`one_flavour_identity`, `one_flavour_eigen`). For a single
-flavour with real link `y`, the four-component Hamiltonian satisfies
+**Exact one-flavor spectrum** (`one_flavor_identity`, `one_flavor_eigen`). For a single
+flavor with real link `y`, the four-component Hamiltonian satisfies
 `H⁴ − (y² + 2δ²) H² + δ⁴ = 0`. Every energy `E` therefore has `E⁴ − (y² + 2δ²)E² + δ⁴ = 0`: a light
 mode and a heavy partner with `m_light · m_heavy = δ²` and `m_light² + m_heavy² = y² + 2δ²`
 exactly (`light_heavy`).
@@ -37,22 +37,22 @@ The Schur complement at zero energy is the leading-order effective mass for `δ 
 energy-dependent corrections are `O(δ²/σ²)` relative. That the physical fermion masses are these
 light modes is the identification the formula proposes.
 
-**What `Y` is in flavour terms.** `Y` is the inter-wall term, so it flips chirality: it is the mass
+**What `Y` is in flavor terms.** `Y` is the inter-wall term, so it flips chirality: it is the mass
 (`WallTransfer`: the only term joining the walls). Whether its generation off-diagonal entries also
 carry the quark mixing is not settled here. Two results bear on it: the charged current's own
 generation move is a single-wall shift that keeps chirality (`PMAction.GenerationLabel`), and a
 conserving `Y` (a Laplacian of the generation–class incidence) carrying the CKM is excluded by the
 quark masses and mixing together (`PMFlavor.ThirdGenerationMixing`).
 A `Y` with independent diagonal entries is not excluded, but then this formula does not fix them;
-and if `Y` is the equal-class crossing the E₈ gluing allows (the flavour sector's `Y_gap`), its
+and if `Y` is the equal-class crossing the E₈ gluing allows (the flavor sector's `Y_gap`), its
 diagonal is zero. If it is also Hermitian (the exchange symmetry of `WallExchange`), it cannot carry
-a charged hierarchy through this formula (`PMAction.InterWallDiagonal`), and with flavour-dependent
+a charged hierarchy through this formula (`PMAction.InterWallDiagonal`), and with flavor-dependent
 on-site insertions the reduction `D Y⁻¹ D` leaves the two light generations degenerate at leading
-order (`PMAction.LabelInsertion`); the flavour sector then needs a term joining the two zero modes
+order (`PMAction.LabelInsertion`); the flavor sector then needs a term joining the two zero modes
 directly, which this Hamiltonian does not contain. The crossing itself is directional (a weighted
 cyclic shift); without the exchange symmetry these exclusions do not apply, and this formula gives one
 Dirac pair per class with mass `δ²/|y_c|`. These are statements about this Hamiltonian; the physical
-reading is the flavour sector's.
+reading is the flavor sector's.
 -/
 
 noncomputable section
@@ -135,19 +135,19 @@ theorem light_det (Y : Matrix n n ℂ) (δ : ℝ) :
     (light δ Y).det = ((δ ^ 2 : ℝ) : ℂ) ^ Fintype.card n * (Y.det)⁻¹ := by
   rw [light, ← Complex.coe_smul, det_smul, det_nonsing_inv, Ring.inverse_eq_inv']
 
-/-- One flavour, components `(a, b, c, d)`, real link `y`. -/
+/-- One flavor, components `(a, b, c, d)`, real link `y`. -/
 def H1 (δ y : ℝ) : Matrix (Fin 4) (Fin 4) ℂ :=
   !![0, (δ : ℂ), 0, 0; (δ : ℂ), 0, -(y : ℂ), 0; 0, -(y : ℂ), 0, (δ : ℂ); 0, 0, (δ : ℂ), 0]
 
 /-- **`H⁴ − (y² + 2δ²) H² + δ⁴ = 0`.** -/
-theorem one_flavour_identity (δ y : ℝ) :
+theorem one_flavor_identity (δ y : ℝ) :
     H1 δ y ^ 4 - (((y ^ 2 + 2 * δ ^ 2 : ℝ) : ℂ)) • H1 δ y ^ 2 + (((δ ^ 4 : ℝ)) : ℂ) • 1 = 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [H1, pow_succ, one_apply] <;> ring
 
 /-- Every eigenvalue satisfies the quartic. -/
-theorem one_flavour_eigen (δ y : ℝ) (E : ℂ) (v : Fin 4 → ℂ) (hv : v ≠ 0)
+theorem one_flavor_eigen (δ y : ℝ) (E : ℂ) (v : Fin 4 → ℂ) (hv : v ≠ 0)
     (h : H1 δ y *ᵥ v = E • v) :
     E ^ 4 - ((y ^ 2 + 2 * δ ^ 2 : ℝ) : ℂ) * E ^ 2 + ((δ ^ 4 : ℝ) : ℂ) = 0 := by
   have hp : ∀ k : ℕ, (H1 δ y ^ k) *ᵥ v = E ^ k • v := by
@@ -155,7 +155,7 @@ theorem one_flavour_eigen (δ y : ℝ) (E : ℂ) (v : Fin 4 → ℂ) (hv : v ≠
     induction k with
     | zero => simp
     | succ k ih => rw [pow_succ, ← mulVec_mulVec, h, mulVec_smul, ih, smul_smul, pow_succ, mul_comm]
-  have hz := congrArg (fun M => M *ᵥ v) (one_flavour_identity δ y)
+  have hz := congrArg (fun M => M *ᵥ v) (one_flavor_identity δ y)
   simp only [sub_mulVec, add_mulVec, smul_mulVec, hp, one_mulVec, zero_mulVec] at hz
   have : (E ^ 4 - ((y ^ 2 + 2 * δ ^ 2 : ℝ) : ℂ) * E ^ 2 + ((δ ^ 4 : ℝ) : ℂ)) • v = 0 := by
     rw [← hz]; simp only [sub_smul, add_smul, smul_smul]

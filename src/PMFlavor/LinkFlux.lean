@@ -30,13 +30,13 @@ its wall (`legA`: `u` on one wall, `ū` on the other, moduli free):
 
 So: CP violation needs the incidence orientation, i.e. the `Z₂` broken by which wall is which;
 its **sign** is the wall-naming convention (the `sin δ` branch the library calls a
-substrate-orientation input, `ReferenceFlavour.column2_difference_conj`), and its **size** is
+substrate-orientation input, `ReferenceFlavor.column2_difference_conj`), and its **size** is
 `6θ` for a wall-side leg phase `θ` (flux real iff `θ ∈ (π/6)ℤ`). No substrate input fixing `θ`
 is in the library.
 
 **The real network shares its zero mode.** `kronLink_zero_mode`: every real-leg reduced link
 annihilates `(1, 1, 1)`, whatever the legs. Two sectors on real legs therefore share that state;
-it is the heaviest state: `σ = 0` is outside `WallSeesaw`'s `Y⁻¹`, but the exact one-flavour light branch
+it is the heaviest state: `σ = 0` is outside `WallSeesaw`'s `Y⁻¹`, but the exact one-flavor light branch
 `(√(y² + 4δ²) − y)/2` (`PMAction.WallSeesaw.light_heavy`, `PMAction.WallDispersion`) decreases in `y`
 and is largest, `δ`, at `y = 0`; naming it the third generation assumes the zero mode is
 nondegenerate and the generation labels follow the mass order, and it does not mix with the others.

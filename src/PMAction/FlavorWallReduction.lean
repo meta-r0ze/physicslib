@@ -1,18 +1,18 @@
 import PMAction.WallDispersion
 import PMAction.HermitianTransport
 
-/-! Exact reduction of the supplied Hermitian flavour-link two-wall model.
-The flavour space is arbitrary finite dimension; no physical generation count,
+/-! Exact reduction of the supplied Hermitian flavor-link two-wall model.
+The flavor space is arbitrary finite dimension; no physical generation count,
 link, accessible state or mixing angle is selected by diagonalization. -/
 noncomputable section
-namespace PMAction.FlavourWallReduction
+namespace PMAction.FlavorWallReduction
 open Matrix PMAction
 open scoped Kronecker
 
 variable {f : Type*} [Fintype f] [DecidableEq f]
 abbrev Ix (f : Type*) := (Fin 4 × f) ⊕ (Fin 4 × f)
 
-/-- The same flavour basis change on each spinor component and wall. -/
+/-- The same flavor basis change on each spinor component and wall. -/
 def basis (U : Matrix f f ℂ) : Matrix (Ix f) (Ix f) ℂ :=
   fromBlocks ((1 : ConcreteFermion.Spin) ⊗ₖ U) 0 0 ((1 : ConcreteFermion.Spin) ⊗ₖ U)
 
@@ -33,7 +33,7 @@ lemma basis_left (U : Matrix f f ℂ) (hU : Uᴴ*U=1) : (basis U)ᴴ*basis U=1 :
 lemma basis_right (U : Matrix f f ℂ) (hU : U*Uᴴ=1) : basis U*(basis U)ᴴ=1 := by
   rw [basis_adjoint,basis_mul,hU,basis_one]
 
-/-- Conjugating the full wall Hamiltonian conjugates only its flavour link. -/
+/-- Conjugating the full wall Hamiltonian conjugates only its flavor link. -/
 theorem conjugates (k : Fin 3 → ℝ) (δ : ℝ) (Y U : Matrix f f ℂ) (hU : Uᴴ*U=1) :
     (basis U)ᴴ*WallExchange.H k δ Y*basis U=WallExchange.H k δ (Uᴴ*Y*U) := by
   rw [basis_adjoint]
@@ -41,7 +41,7 @@ theorem conjugates (k : Fin 3 → ℝ) (δ : ℝ) (Y U : Matrix f f ℂ) (hU : U
   simp only [← mul_kronecker_mul,one_mul,mul_one,Matrix.mul_assoc,hU,
     conjTranspose_mul,conjTranspose_conjTranspose]
 
-/-- Every Hermitian link has a complete orthonormal flavour basis in which
+/-- Every Hermitian link has a complete orthonormal flavor basis in which
 that exact Hamiltonian has diagonal real links. No diagonalizer is postulated. -/
 theorem hermitian_reduction (k : Fin 3 → ℝ) (δ : ℝ) (Y : Matrix f f ℂ)
     (hY : Y.IsHermitian) :
@@ -63,7 +63,7 @@ theorem hermitian_reduction (k : Fin 3 → ℝ) (δ : ℝ) (Y : Matrix f f ℂ)
 
   rw [hd]
 
-/-- Embed one eight-component wall spinor into one diagonal flavour slot. -/
+/-- Embed one eight-component wall spinor into one diagonal flavor slot. -/
 def inject (j : f) (v : WallDispersion.Ix → ℂ) : Ix f → ℂ :=
   Sum.elim (fun ai => if ai.2=j then v (.inl ai.1) else 0)
     (fun ai => if ai.2=j then v (.inr ai.1) else 0)
@@ -87,7 +87,7 @@ lemma inject_injective (j : f) : Function.Injective (inject j) := by
   · have hh := congrFun h (.inr (a,j))
     simpa [inject] using hh
 
-/-- Diagonal flavour slots really evolve by the upstream scalar-link model. -/
+/-- Diagonal flavor slots really evolve by the upstream scalar-link model. -/
 theorem diagonal_action (k : Fin 3 → ℝ) (δ : ℝ) (lam : f → ℝ) (j : f)
     (v : WallDispersion.Ix → ℂ) :
     WallExchange.H k δ (diagonal (fun i => (lam i : ℂ))) *ᵥ inject j v=
@@ -97,7 +97,7 @@ theorem diagonal_action (k : Fin 3 → ℝ) (δ : ℝ) (lam : f → ℝ) (j : f)
       Fintype.sum_sum_type,Fintype.sum_prod_type,diagonal_conjTranspose,
       Matrix.one_apply,Matrix.diagonal_apply,hi,mul_left_comm,mul_comm]
 
-/-- Read one flavour slot without choosing a spinor or branch. -/
+/-- Read one flavor slot without choosing a spinor or branch. -/
 def slice (j : f) (v : Ix f → ℂ) : WallDispersion.Ix → ℂ :=
   Sum.elim (fun a => v (.inl (a,j))) (fun a => v (.inr (a,j)))
 
@@ -123,7 +123,7 @@ theorem sliced_action (k : Fin 3 → ℝ) (δ : ℝ) (lam : f → ℝ) (j : f)
       Matrix.one_apply,Matrix.diagonal_apply,mul_left_comm,mul_comm]
 
 /-- Lift an eigenstate of one scalar-link model back into the original
-multi-flavour Hamiltonian through the same complete basis. -/
+multi-flavor Hamiltonian through the same complete basis. -/
 theorem lift_eigenstate (k : Fin 3 → ℝ) (δ : ℝ) (Y U : Matrix f f ℂ)
     (hl : Uᴴ*U=1) (hr : U*Uᴴ=1) (lam : f → ℝ)
     (hd : Uᴴ*Y*U=diagonal (fun i => (lam i : ℂ))) (j : f)
@@ -152,8 +152,8 @@ theorem lift_eigenstate (k : Fin 3 → ℝ) (δ : ℝ) (Y U : Matrix f f ℂ)
     rw [mulVec_mulVec,hi,← mulVec_mulVec,diagonal_action,he,inject_smul,mulVec_smul]
 
 /-- Exact spectrum reduction in both directions, including all states. An
-energy occurs iff it occurs in at least one scalar-link flavour block. -/
-theorem energy_iff_some_flavour (k : Fin 3 → ℝ) (δ : ℝ) (Y U : Matrix f f ℂ)
+energy occurs iff it occurs in at least one scalar-link flavor block. -/
+theorem energy_iff_some_flavor (k : Fin 3 → ℝ) (δ : ℝ) (Y U : Matrix f f ℂ)
     (hl : Uᴴ*U=1) (hr : U*Uᴴ=1) (lam : f → ℝ)
     (hd : Uᴴ*Y*U=diagonal (fun i => (lam i : ℂ))) (E : ℂ) :
     (∃ w : Ix f → ℂ, w ≠ 0 ∧ WallExchange.H k δ Y *ᵥ w=E • w) ↔
@@ -206,7 +206,7 @@ theorem hermitian_energy_iff (k : Fin 3 → ℝ) (δ : ℝ) (Y : Matrix f f ℂ)
       _ = _ := by
         simp only [Matrix.mul_assoc,← Matrix.mul_assoc Uᴴ U,hl,one_mul,mul_one,
           PMAction.LinkExpansion.genDiag]
-  exact energy_iff_some_flavour k δ Y U hl hr hY.eigenvalues hd E
+  exact energy_iff_some_flavor k δ Y U hl hr hY.eigenvalues hd E
 
 /-- Every allowed light-branch energy of every nonzero link eigenvalue is
 realized in the full Hamiltonian; it is not merely a formal dispersion root. -/
@@ -226,4 +226,4 @@ theorem hermitian_light_state (k : Fin 3 → ℝ) (δ : ℝ) (Y : Matrix f f ℂ
   obtain ⟨v,hv,heig⟩ := WallDispersion.eigenvector_of_projector k δ (hY.eigenvalues j) _ _ he ht
   exact ⟨j,v,hv,heig⟩
 
-end PMAction.FlavourWallReduction
+end PMAction.FlavorWallReduction

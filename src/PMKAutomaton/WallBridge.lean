@@ -34,7 +34,7 @@ not a theorem that the arbitrary palindromic coin product is this evolution.
 No Y or generation-index map is derived. The three root-orbit rates and
 the unitary on-site path remain supplied. A native beta attempt probability
 is not equated to a classical turn workload. The economy selection and the
-multi-flavour seesaw remain conditional on their domain-wall inputs; no
+multi-flavor seesaw remain conditional on their domain-wall inputs; no
 kappa_O or per-key coupling is selected. The physical directed-pair action,
 kinetic law, occupied mode, schedule and calibration remain open.
 -/

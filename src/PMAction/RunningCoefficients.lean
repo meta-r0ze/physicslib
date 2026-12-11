@@ -12,10 +12,10 @@ and `1/3` the orbital (diamagnetic) one, and the sign is the statistics.
 
 * `spin_terms`: vector `11/3`, Weyl fermion `-2/3`, complex scalar `-1/3`.
 * `b0_formula`: with `C_A = N` for the gauge field and index `1/2` for fundamental matter,
-  `b₀ = (11/3)N - (2/3)n_f - (1/6)n_s` (`n_f` Dirac flavours, `n_s` complex scalars).
-* `qcd_values`: for `SU(3)` with no scalars, `b₀ = 9, 25/3, 23/3, 7` at `3, 4, 5, 6` flavours.
+  `b₀ = (11/3)N - (2/3)n_f - (1/6)n_s` (`n_f` Dirac flavors, `n_s` complex scalars).
+* `qcd_values`: for `SU(3)` with no scalars, `b₀ = 9, 25/3, 23/3, 7` at `3, 4, 5, 6` flavors.
 * `gauge_part`: the gauge contribution is `(11/3) C_A`; `11` for colour and `22/3` for `SU(2)`.
-* `asymptotic_freedom_iff`: `SU(3)` with Dirac flavours only has `b₀ > 0` iff `n_f ≤ 16`.
+* `asymptotic_freedom_iff`: `SU(3)` with Dirac flavors only has `b₀ > 0` iff `n_f ≤ 16`.
 * `bContent`, `bContent_formula`: the same rule for arbitrary content, given the gauge index and the
   summed Weyl and complex-scalar indices; `b0_eq_content` recovers `b0`.
 
@@ -32,7 +32,7 @@ def spinTerm (twoS : ℕ) : ℚ := (-1) ^ twoS * ((twoS : ℚ) ^ 2 - 1/3)
 theorem spin_terms : spinTerm 2 = 11/3 ∧ spinTerm 1 = -2/3 ∧ spinTerm 0 = -1/3 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num [spinTerm]
 
-/-- `SU(N)` with `nf` Dirac flavours (two Weyl each) and `ns` complex scalars, fundamental. -/
+/-- `SU(N)` with `nf` Dirac flavors (two Weyl each) and `ns` complex scalars, fundamental. -/
 def b0 (N nf ns : ℕ) : ℚ := spinTerm 2 * N + spinTerm 1 * (2 * nf) * (1/2) + spinTerm 0 * ns * (1/2)
 
 theorem b0_formula (N nf ns : ℕ) : b0 N nf ns = 11/3 * N - 2/3 * nf - 1/6 * ns := by

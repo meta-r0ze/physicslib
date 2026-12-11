@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Open tests of the pair spin price (PMHadrons TODO §0: mass scaling, flavour-neutral mesons).
+"""Open tests of the pair spin price (PMHadrons TODO §0: mass scaling, flavor-neutral mesons).
 
 1. Mass scaling of a strange-strange pair: product r_i r_j (r^2, SpinFlip) against "heavier part
    only" (r). Heavy-light data (D_s* - D_s ~ D* - D, Omega_c* - Omega_c ~ Sigma_c* - Sigma_c) favour

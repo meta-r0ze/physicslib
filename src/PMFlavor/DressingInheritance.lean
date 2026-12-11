@@ -6,7 +6,7 @@ import PMFlavor.DressingEvent
 /-!
 # Conditional inheritance of the spatial outlet factor
 
-The canonical reference-frame deficit is PMConstants.FlavourDressing.
+The canonical reference-frame deficit is PMConstants.FlavorDressing.
 Under the shared carrier/site axis identification, refresh_along_own_axis
 keeps the reference refresh on its own axis. The application reading assigns
 the spatial outlet scalar to charged colour-carrier transitions and leaves
@@ -25,7 +25,7 @@ actual event operator and the undressed muon calibration remain open.
 Neutral-current admission is also a physical input.
 
 The three numerical comparison checks formerly here are now in
-E8PConstants.FlavourDressingBenchmarks (tools/e8p/E8PConstants/Experimental.lean).
+E8PConstants.FlavorDressingBenchmarks (tools/e8p/E8PConstants/Experimental.lean).
 No measured value is retained in this source module.
 -/
 

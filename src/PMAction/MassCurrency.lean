@@ -18,7 +18,7 @@ argument of the whole-refresh product. A different tick duration belongs
 inside E-Evac. No branch, physical vacuum, or factor-order law is selected.
 
 The exact domain-wall light energy is DetuningGap.lightGap; WallRest proves
-its eigenvector. The effective flavour singular energies in KA LightSpectrum
+its eigenvector. The effective flavor singular energies in KA LightSpectrum
 use the same conversion by substituting plusSmall/plusLarge (or reverseSmall/
 reverseLarge) for E. Their identification with a physical coherent tick and
 with the full domain-wall spectrum is additional data: the exact lightGap

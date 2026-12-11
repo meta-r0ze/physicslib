@@ -10,7 +10,7 @@ Its minimum expected event flux is 1/period. Thus c K f has a positive
 attained minimum c K/period for this actual task; the zero-transfer option
 does not restore it. The task's recurrence, physical period, event law and
 choice of allowed roots remain inputs. No physical generation/mixing law
-is obtained merely by assigning this task to a flavour transition.
+is obtained merely by assigning this task to a flavor transition.
 -/
 noncomputable section
 namespace PMFlavor.RestorationBudget

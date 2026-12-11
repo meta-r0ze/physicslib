@@ -3,7 +3,7 @@ import PMFlavor.GenerationLink
 /-!
 # A unique optimum must inherit the symmetries of its admissible cost
 
-This is a necessary test of a proposed flavour-selection functional. If both
+This is a necessary test of a proposed flavor-selection functional. If both
 admissibility and cost are invariant under class relabelings, a unique minimizing
 link is invariant too, hence has the already-classified symmetric form. It cannot
 be a uniquely selected symmetry-breaking link. Degenerate minima, additional

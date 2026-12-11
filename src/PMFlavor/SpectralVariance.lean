@@ -6,7 +6,7 @@ import Mathlib.Tactic
 
 For nonnegative normalized weights, energy variance is exactly the minimum
 squared residual from any single real frequency. This is algebra, independent
-of the substrate, measured parameters, or a proposed flavour-selection cost.
+of the substrate, measured parameters, or a proposed flavor-selection cost.
 -/
 
 namespace PMFlavor.SpectralVariance

@@ -7,7 +7,7 @@ not select the mass links, mixing angles or physical generation count. The
 doublet generators themselves are Paper II's (`upstream_raising`,
 `neutral_doublet_generator`), not free parameters. -/
 noncomputable section
-namespace PMFlavor.FlavourCurrent
+namespace PMFlavor.FlavorCurrent
 open Matrix
 abbrev M := Matrix (Fin 3) (Fin 3) ℂ
 
@@ -26,7 +26,7 @@ theorem upstream_raising : doubletLift PMAction.ChargedCurrent.Tp = raising := b
 
 /-- **The weak-isospin generator is Paper II's doublet `T₃`.** The up-type
 eigenvalue is `+1/2`, the down-type `−1/2`; these are weak isospin, not electric charge or a new
-flavour input. (The charged generator is `T₊`, `upstream_raising`.) -/
+flavor input. (The charged generator is `T₊`, `upstream_raising`.) -/
 theorem neutral_doublet_generator :
     doubletLift PMAction.ChargedCurrent.T3 =
       fromBlocks ((1 / 2 : ℂ) • (1 : M)) 0 0 ((-1 / 2 : ℂ) • (1 : M)) := by
@@ -54,7 +54,7 @@ theorem mixing_unitary (Uu Ud : M) (hu : Uu*Uuᴴ=1) (hd : Ud*Udᴴ=1) :
   exact ⟨mul_eq_one_comm.mp h, h⟩
 
 /-- A universal scalar coefficient commutes with generation basis changes;
-this is a conditional neutral-current flavour-diagonality statement. -/
+this is a conditional neutral-current flavor-diagonality statement. -/
 theorem neutral_in_mass_basis (Uu Ud : M) (hu : Uu*Uuᴴ=1) (hd : Ud*Udᴴ=1)
     (cu cd : ℂ) :
     (basis Uu Ud)ᴴ * fromBlocks (cu • (1 : M)) 0 0 (cd • (1 : M)) * basis Uu Ud =
@@ -70,4 +70,4 @@ theorem charged_coefficient (Uu Ud : M) (g : ℂ) :
       (g/(2*Real.sqrt 2)) • fromBlocks 0 (mixing Uu Ud) 0 0 := by
   rw [Matrix.mul_smul, Matrix.smul_mul, charged_in_mass_basis]
 
-end PMFlavor.FlavourCurrent
+end PMFlavor.FlavorCurrent

@@ -266,7 +266,7 @@ The sign of `γ⁵` is a **convention, fixed — not fitted — by the reference
 wall exchange swaps the two orientations; the maintained reference is fixed by
 one of them. Downstream CP-phase branches read the physical orientation off this
 object instead of choosing a sign; the mixing data cannot select it
-(`PMFlavor.ReferenceFlavour.ckm_normSq_conj`). -/
+(`PMFlavor.ReferenceFlavor.ckm_normSq_conj`). -/
 
 /-- The two chirality orientations: the sign multiplying `γ⁵`. -/
 inductive Orientation where

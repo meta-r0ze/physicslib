@@ -7,9 +7,9 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 `WallChiralCurrent.plain_wall_exchange_fails` shows that swapping the two D₄ walls alone is not a
 symmetry of the domain-wall Hamiltonian: the walls carry opposite chirality. This module finds the
-exchange that is a symmetry and derives what it implies for an inter-wall flavour link.
+exchange that is a symmetry and derives what it implies for an inter-wall flavor link.
 
-Take the two-wall Hamiltonian with a flavour index `f` and an inter-wall flavour matrix `Y`:
+Take the two-wall Hamiltonian with a flavor index `f` and an inter-wall flavor matrix `Y`:
 
   `H_Y(k) = [[ (K(k) + δβ) ⊗ 1,  hop ⊗ Y ], [ back ⊗ Yᴴ,  (K(k) + δβ) ⊗ 1 ]]`,
 
@@ -24,7 +24,7 @@ with `K(k) = Σ kⱼ αⱼ`, `hop = −β(1+Γ)/2`, `back = −β(1−Γ)/2` (`D
 * `exchange_symmetry_iff`: `P H_Y(k) P = H_Y(−k)` exactly when `Yᴴ = Y`.
 
 So the sector exchange that respects the walls' chirality is parity combined with the swap. If the
-update is invariant under it (the two D₄ sectors are copies of one lattice), every inter-wall flavour
+update is invariant under it (the two D₄ sectors are copies of one lattice), every inter-wall flavor
 link is Hermitian. That is the premise of Paper III's `HermitianMass.thetaBar_eq_theta`, now reduced
 to invariance under a concrete symmetry of the actual Hamiltonian. Still an input: that the vacuum
 update has this symmetry, and that the zero-mode mass matrix is this link `Y` (see `WallSeesaw` for
@@ -82,7 +82,7 @@ variable {f : Type*} [Fintype f] [DecidableEq f]
 /-- Diagonal block. -/
 def diag (k : Fin 3 → ℝ) (δ : ℝ) : Spin := K k + (δ : ℂ) • beta
 
-/-- Two walls with an inter-wall flavour link `Y`. -/
+/-- Two walls with an inter-wall flavor link `Y`. -/
 def H (k : Fin 3 → ℝ) (δ : ℝ) (Y : Matrix f f ℂ) :
     Matrix ((Fin 4 × f) ⊕ (Fin 4 × f)) ((Fin 4 × f) ⊕ (Fin 4 × f)) ℂ :=
   fromBlocks (diag k δ ⊗ₖ (1 : Matrix f f ℂ)) (hop ⊗ₖ Y) (back ⊗ₖ Yᴴ) (diag k δ ⊗ₖ (1 : Matrix f f ℂ))
@@ -156,7 +156,7 @@ theorem exchange_conjugates (k : Fin 3 → ℝ) (δ : ℝ) (Y : Matrix f f ℂ) 
   simp only [sandwich]
   rw [beta_diag, beta_hop, beta_back, H, conjTranspose_conjTranspose]
 
-/-- **The exchange is a symmetry exactly when the flavour link is Hermitian.** -/
+/-- **The exchange is a symmetry exactly when the flavor link is Hermitian.** -/
 theorem exchange_symmetry_iff (k : Fin 3 → ℝ) (δ : ℝ) (Y : Matrix f f ℂ) :
     P * H k δ Y * P = H (-k) δ Y ↔ Yᴴ = Y := by
   rw [exchange_conjugates]

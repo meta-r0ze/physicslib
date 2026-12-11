@@ -8,7 +8,7 @@ The first two certified D4 simple reflections, restricted from E8, give a
 nonzero comparison signal. The exact mean on the four-coordinate odd sector
 is 3/8. For every prepared amplitude in that sector the native eight-carrier
 comparison agrees exactly with the coordinate comparison. This supplies an
-actual substrate example, not a flavour-generation identification or a claim
+actual substrate example, not a flavor-generation identification or a claim
 that a physical update must execute/repair this loop.
 -/
 noncomputable section

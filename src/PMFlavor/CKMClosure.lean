@@ -4,7 +4,7 @@ import PMFlavor.CKMDressing
 # CKM closure conditional on complete three-generation mass bases
 
 `basis_change_unitary` proves that Uu† Ud is unitary for supplied complete unitary
-bases of the same three-dimensional flavour space. `closure_excludes_dressing`
+bases of the same three-dimensional flavor space. `closure_excludes_dressing`
 then excludes the proposed uniformly contracted block as that exact basis change.
 A larger unitary dilation remains possible with explicitly counted extra channels.
 

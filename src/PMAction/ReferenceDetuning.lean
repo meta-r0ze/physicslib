@@ -18,7 +18,7 @@ the second wall, components `(0, 0, a, b)`. Allow a separate detuning on each wa
   is reversed (`UndetunedWall`); so with the reference stationary, the other wall's chiral state is
   not, and `δ₁ ≠ 0` is a statement that nothing persists stationary there.
 
-**Reading.** If the reference persists as a stationary zero mode of the same update the flavour
+**Reading.** If the reference persists as a stationary zero mode of the same update the flavor
 fermions see (Paper II's stationarity, the premise `ChiralityConvention` already uses), the on-site
 chirality flip vanishes on the reference's wall and lives only on the other one. That is the
 maximal asymmetry `δ_R = 0` that `PMFermionConstants.LightSplit.near_maximal` (retired; git history) requires, from a structural

@@ -20,7 +20,7 @@ exactly `12` of the sixteen channels carry colour, so `L₃ = 12η` (`ColourChan
 
 Scope. One premise stays explicit: the scale at which a scale-free ledger equals the running
 coupling must be stated (with `ScaleResponse`'s log law, `α_s = 0.11731` corresponds to a scale
-about 4% above `M_Z` at one loop with five flavours).
+about 4% above `M_Z` at one loop with five flavors).
 -/
 
 noncomputable section

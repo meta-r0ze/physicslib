@@ -31,7 +31,7 @@ on-site exponential, nontrivial kinetic dispersion, cyclic generation
 identification and Economy zero-mode labels are not derived here. In
 particular no reference-background or charged-lepton identification is
 inferred. The existing PMAction mass results remain conditional on their
-own Hamiltonian/flavour inputs. Excluding one directed root hop does not
+own Hamiltonian/flavor inputs. Excluding one directed root hop does not
 by itself prove a unique on-site physical placement.
 -/
 noncomputable section

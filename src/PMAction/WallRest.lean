@@ -12,7 +12,7 @@ This module owns the generic block action, locking operator, domain-wall
 hop and projector support, exact unit-link light spectrum, detuning bounds,
 and conditional scaled generator. It uses the existing DomainWallSpectrum,
 DetuningGap, WallDispersion and WallSeesaw results. It selects no root
-geometry, carrier, flavour matrix, detuning, rate or occupied mode.
+geometry, carrier, flavor matrix, detuning, rate or occupied mode.
 
 For positive R the scaled Hamiltonian has light branch R*lightGap(delta/R),
 with leading value delta^2/R. The bounds state the branch and scale explicitly.
@@ -199,7 +199,7 @@ theorem light_squared_eigenvalue (delta : ℝ) : ∃ psi : Sites → ℂ, psi �
   rw [← Matrix.mulVec_mulVec, he, Matrix.mulVec_smul, he, smul_smul]
   rw [← sq, ← Complex.ofReal_pow, light_square_formula]
 
-/-- Reindex a single spectator flavour, without adding any degrees of freedom. -/
+/-- Reindex a single spectator flavor, without adding any degrees of freedom. -/
 def unitIndex : Sites → (Fin 4 × Unit) ⊕ (Fin 4 × Unit) :=
   Sum.map (fun i => (i,())) (fun i => (i,()))
 

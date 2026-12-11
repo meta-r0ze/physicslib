@@ -13,7 +13,7 @@ stands on its own. The vacuum weight `Z`, which used to live here and is the cur
 machinery, is in `VacuumWeight`.
 
 `RealUpdate` showed that a real update forces `θ ∈ πℤ` but would also force `J = 0`, so the
-complex phases must sit in flavour mixing while the strong-CP combination
+complex phases must sit in flavor mixing while the strong-CP combination
 `θ̄ = θ − arg det(M_u M_d)` stays real. Paper IV's `CKM.ckm_det` shows complex mixing with a
 real determinant is possible. This module supplies the mass-matrix side.
 

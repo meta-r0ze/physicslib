@@ -44,7 +44,7 @@ a0+a1>0 and a2>=0. With only silent links active the all-pi corner remains
 ungapped; no universal doubler claim follows for unrestricted rates.
 
 The Economy light operator in OtherWallFlipEvent/CyclicSeesaw is a distinct
-flavour input. No intertwiner identifies its Fin 3 coordinate with KA's
+flavor input. No intertwiner identifies its Fin 3 coordinate with KA's
 address glue keys or with EP's electric-charge catalogue. The Wilson walk
 keeps those keys for any on-site coin. At the Wilson point a first-wall,
 positive-gamma zero mode differs from every supplied reference background;
@@ -734,7 +734,7 @@ theorem silent_corner_counterexample (u : ℝ) :
   exact ⟨hv,he,by rw [he,sub_self,DetuningGap.light_gap_zero]⟩
 
 /-- A Wilson family still preserves KA address keys for every on-site coin.
-This is not the flavour permutation in the separate cyclic light operator. -/
+This is not the flavor permutation in the separate cyclic light operator. -/
 theorem walk_preserves_keys (q : ℕ) [NeZero q] (hq : 2 ∣ q) (a : Fin 3 → ℝ)
     (coin : ℝ → Mat) (t : ℝ) (key : PMSubstrate.Glue) :
     AlignedRootWalk.projector q hq key *
@@ -746,7 +746,7 @@ theorem walk_preserves_keys (q : ℕ) [NeZero q] (hq : 2 ∣ q) (a : Fin 3 → �
 
 /-- At the Wilson point, zero energy alone does not identify the reference.
 The witness is on the first wall with positive gamma chirality. This is not an
-Economy/flavour-to-catalogue intertwiner and assigns no electric charge. -/
+Economy/flavor-to-catalogue intertwiner and assigns no electric charge. -/
 theorem wilson_zero_not_reference (a : Fin 3 → ℝ) :
     ∃ psi : Sites → ℂ, psi ≠ 0 ∧ rootHamiltonian a (W a) 0*ᵥpsi=0 ∧
       (∀ i, psi (.inr i)=0) ∧

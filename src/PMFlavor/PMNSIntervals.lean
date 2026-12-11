@@ -12,7 +12,7 @@ open Matrix
 lemma input_bounds (i : Fin 3) :
     (![0.314159,0.57479,0.0218920] : Fin 3 → ℝ) i<PMNS.sineSquared i ∧
     PMNS.sineSquared i<(![0.314160,0.57481,0.0218921] : Fin 3 → ℝ) i := by
-  have hp:=FlavourConstants.pi_b
+  have hp:=FlavorConstants.pi_b
   have ha:=CKM.ai_bounds
   fin_cases i
   · change 0.314159<Real.pi/10 ∧ Real.pi/10<0.314160

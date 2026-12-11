@@ -17,7 +17,7 @@ Consequences for a persistence-by-cost argument:
   or the uniform law (`LawSelection.uniform_law`);
 * a **continuous** symmetry always ties and leaves the choice to a symmetry-breaking
   input — e.g. the CP-sign phase conjugation (`PMFlavor.ReferenceSelection`,
-  `PMFlavor.ReferenceFlavour.conjugate_cost_tie`).
+  `PMFlavor.ReferenceFlavor.conjugate_cost_tie`).
 
 So "is this input derivable?" reduces to "is the relevant symmetry discrete *and*
 does the cost force a unique minimizer?".

@@ -27,7 +27,7 @@ readout. Neither this balance nor its CP branch derives a physical generator.
 -/
 
 noncomputable section
-namespace PMFlavor.ReferenceFlavour
+namespace PMFlavor.ReferenceFlavor
 open Complex
 
 /-- **`Z₂`-invariant generation states are `(x, y, y)`.** -/
@@ -122,4 +122,4 @@ theorem paper_on_rule :
   simp
   ring
 
-end PMFlavor.ReferenceFlavour
+end PMFlavor.ReferenceFlavor

@@ -112,7 +112,7 @@ coincide, and a coincident pair persists only if a label the composite holds tel
 (PMAction `DistinctionEvents`, `StateIdentity`). In a closed composite colour is not held
 (`SingletReference`: a colour axis has no invariant reading, KA `ColourMap`) and the orientation is
 not held (`heldReading_forced`). Spin is (`DistinctionEvents`: an opposite-spin pair is told apart
-by spin). So a flavour has `2 × (closing steps)` rest slots: u two, d four. Rest is strictly
+by spin). So a flavor has `2 × (closing steps)` rest slots: u two, d four. Rest is strictly
 cheapest (`PersistenceMechanics.BranchPricing.rest_strictly_cheapest`), so every slot is used; a
 part beyond the slots moves, and a moving part covers both orientations (`cover`, any other key).
 

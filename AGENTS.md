@@ -123,7 +123,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Particle catalogue, labels, conservation, thresholds | PMElementaryParticles | `Catalogue`, `CatalogueSelection`, `Values` |
 | Fermion masses (Tier Ladder rows) | PMFermionConstants | `RowTemplate.row`, `Values` (`muon`, `tau`, quark ratios). The only mass definition. |
 | Decay widths and lifetimes, decay transitions | PMElementaryParticlesDecay | `Values`, `MuonDecay`, `MuonTransition` |
-| Generation change, CKM/mixing | PMFlavor | `CKM`, `FlavourCurrent`, `Values` |
+| Generation change, CKM/mixing | PMFlavor | `CKM`, `FlavorCurrent`, `Values` |
 | Composite masses, nucleon interface | PMHadrons | `CompositeMasses`, `NucleonInterface`, `Particle.mass`, `Values` |
 | Hadron decays (neutron, pion, kaon widths and lifetimes) | PMHadronsDecay | `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |

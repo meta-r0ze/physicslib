@@ -1,10 +1,10 @@
 import PMAction.OrderComparison
 import PMFlavor.ReferenceSelection
 import PMFlavor.LabelResponseSelection
-import PMFlavor.NativeFlavourPropagation
+import PMFlavor.NativeFlavorPropagation
 
 /-!
-# A joint-sector comparison can observe relative flavour mixing
+# A joint-sector comparison can observe relative flavor mixing
 
 The separate uniform comparisons in `LabelResponseSelection` see only
 individual spectra. Compare the two evolution orders instead, using Paper II's
@@ -40,13 +40,13 @@ theorem mean_zero_iff (A B : M) : meanFlag A B = 0 ↔ A*B=B*A := by
   simp only [meanFlag, div_eq_zero_iff, OfNat.ofNat_ne_zero, or_false,
     OrderComparison.total_zero_iff]
 
-/-- This loop uses the supplied exact flavour evolutions at finite times. -/
+/-- This loop uses the supplied exact flavor evolutions at finite times. -/
 theorem evolution_loop_unitary (U V : M) (hu : U*Uᴴ=1) (hv : V*Vᴴ=1)
     (eu ev : Fin 3 → ℝ) (s t : ℝ) :
-    OrderComparison.compareLoop (PMAction.FlavourEvolution.evolution U eu s)
-      (PMAction.FlavourEvolution.evolution V ev t) ∈ unitary _ :=
-  OrderComparison.loop_unitary _ _ (PMAction.FlavourEvolution.evolution_unitary U eu hu s)
-    (PMAction.FlavourEvolution.evolution_unitary V ev hv t)
+    OrderComparison.compareLoop (PMAction.FlavorEvolution.evolution U eu s)
+      (PMAction.FlavorEvolution.evolution V ev t) ∈ unitary _ :=
+  OrderComparison.loop_unitary _ _ (PMAction.FlavorEvolution.evolution_unitary U eu hu s)
+    (PMAction.FlavorEvolution.evolution_unitary V ev hv t)
 
 /-- In the up eigenbasis, response resolves phase gaps and down-sector amplitudes. -/
 theorem diagonal_response (phase : Fin 3 → ℂ) (B : M) :

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Is the Delta an N-pi resonance on the substrate? (comparison tool, not a Lean theorem)
 
-The Delta lies above N + pi, so it fails Margin against strong decay (PMHadrons SpinFlavour: the
+The Delta lies above N + pi, so it fails Margin against strong decay (PMHadrons SpinFlavor: the
 neutron and the charged pion pass this test, the Delta does not). A state that fails Margin does not
 persist, so it may be only a resonance of the N-pi channel. This tool tests that with the pion
 vertex already fixed by the carrier (tools/carrier_pion_cloud.py): coupling g_A m_pi/(2 f_pi), form

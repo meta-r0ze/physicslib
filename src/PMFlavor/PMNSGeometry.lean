@@ -1,5 +1,5 @@
 import PMFlavor.PMNS
-import PMFlavor.FlavourInvariants
+import PMFlavor.FlavorInvariants
 import PMAction.ChiralityConvention
 import PMFlavor.DressingEvent
 
@@ -32,7 +32,7 @@ node. The outlet count is the dressing's, from the same event law (`reactor_even
 reactor transfer leaves the block through the node, a registered transfer, so as for the dressing
 (`DressingEvent.event_law_spatial`) the time axis carries none of it and the three spatial axes
 share it equally. Both rest on Toll's count (PM-1, `PersistenceMechanics.EventCount`): a transfer out of the block
-is a transition, so it is one counted event. The comparison with data is in e8p (`E8PConstants.FlavourPulls.reactor_pull`).
+is a transition, so it is one counted event. The comparison with data is in e8p (`E8PConstants.FlavorPulls.reactor_pull`).
 -/
 
 noncomputable section
@@ -102,8 +102,8 @@ inductive CPBranch
 `ChiralityConvention.Orientation.referenceOrientation` is the substrate object
 that fixes the reference's chirality orientation (`reference_proj`); the branch is
 its image under the stated convention `left ↔ negativeSin`. The mixing data cannot
-select the branch (`ReferenceFlavour.ckm_normSq_conj`), so this is the only
-remaining convention, and it is the substrate's, not a flavour fit. -/
+select the branch (`ReferenceFlavor.ckm_normSq_conj`), so this is the only
+remaining convention, and it is the substrate's, not a flavor fit. -/
 def selectedCPBranch : CPBranch :=
   match PMAction.ChiralityConvention.Orientation.referenceOrientation with
   | .left => CPBranch.negativeSin

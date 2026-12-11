@@ -11,7 +11,7 @@ No measured number here enters a theorem used by the derivation.
 * `sin2β_pull` — `sin 2β` against PDG 2024 (`0.709 ± 0.011`).
 * `gamma_pull` — the matrix's triangle angle `γ` against LHCb.
 
-(The leptonic phase `360°/φ` once compared here was retired, `ReferenceFlavour`; the derived PMNS
+(The leptonic phase `360°/φ` once compared here was retired, `ReferenceFlavor`; the derived PMNS
 phase has no degree enclosure in `Values` yet.)
 -/
 

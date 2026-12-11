@@ -1,6 +1,6 @@
 import PMFlavor.NativeMassBasis
-import PMFlavor.ReferenceFlavour
-import PMAction.FlavourEvolution
+import PMFlavor.ReferenceFlavor
+import PMAction.FlavorEvolution
 
 /-!
 # What a persistent reference leaves available to a selection law
@@ -32,7 +32,7 @@ selects the physical H, its vacuum-relative three-sector energies, the
 external modes or the nonzero required transfer workload. The missing
 application theorem is an invariant-mode isometry P for the SELECTED walk,
 Uwalk P = P exp(-i Hwall dt), with common units and an admitted branch.
-NativeFlavourPropagation.evolution_intertwining already proves the analogous
+NativeFlavorPropagation.evolution_intertwining already proves the analogous
 statement for the supplied wall generator and supplied eigenmodes. It does
 not identify those with the selected aligned tick. No new premise is used
 here to assert that missing identity.
@@ -76,17 +76,17 @@ theorem column_formula (U : M) (c s : ℝ) (i : Fin 3) :
 
 theorem reference_eigenstate (U : M) (hu : U * Uᴴ = 1) (c s : ℝ)
     (h : c^2+s^2=1) (m : Fin 3 → ℝ) :
-    PMAction.FlavourEvolution.hamiltonian (basis U c s) m *ᵥ reference U = (m 1:ℂ) • reference U := by
+    PMAction.FlavorEvolution.hamiltonian (basis U c s) m *ᵥ reference U = (m 1:ℂ) • reference U := by
   have he := MassMixing.eigenvector (basis U c s) m (basis_unitary U hu c s h) 1
   simpa only [reference_column, reference_fixed] using he
 
 theorem reference_propagation (U : M) (hu : U * Uᴴ = 1) (c s : ℝ)
     (h : c^2+s^2=1) (energy : Fin 3 → ℝ) (t : ℝ) :
-    PMAction.FlavourEvolution.evolution (basis U c s) energy t *ᵥ reference U =
+    PMAction.FlavorEvolution.evolution (basis U c s) energy t *ᵥ reference U =
       Complex.exp (((-t*energy 1:ℝ):ℂ)*Complex.I) • reference U := by
   have hv : reference U = basis U c s *ᵥ (Pi.single 1 1) := by
     rw [reference_column, reference_fixed]
-  rw [hv, PMAction.FlavourEvolution.evolution, mulVec_mulVec]
+  rw [hv, PMAction.FlavorEvolution.evolution, mulVec_mulVec]
   have hu' := mul_eq_one_comm.mp (basis_unitary U hu c s h)
   rw [Matrix.mul_assoc, hu', Matrix.mul_one, ← mulVec_mulVec]
   have hd : LinkExpansion.phaseDiag energy (-t) *ᵥ (Pi.single 1 1) =
@@ -99,9 +99,9 @@ theorem reference_propagation (U : M) (hu : U * Uᴴ = 1) (c s : ℝ)
 
 theorem positive_fixed_spectrum (U : M) (hu : U * Uᴴ = 1) (c s : ℝ)
     (h : c^2+s^2=1) (m : Fin 3 → ℝ) (hm : ∀ i, 0 < m i) :
-    (PMAction.FlavourEvolution.hamiltonian (basis U c s) m).PosDef ∧
-    PMAction.FlavourEvolution.hamiltonian (basis U c s) m * basis U c s = basis U c s * PMAction.LinkExpansion.genDiag m ∧
-    (PMAction.FlavourEvolution.hamiltonian (basis U c s) m).det = ((∏ i, m i:ℝ):ℂ) :=
+    (PMAction.FlavorEvolution.hamiltonian (basis U c s) m).PosDef ∧
+    PMAction.FlavorEvolution.hamiltonian (basis U c s) m * basis U c s = basis U c s * PMAction.LinkExpansion.genDiag m ∧
+    (PMAction.FlavorEvolution.hamiltonian (basis U c s) m).det = ((∏ i, m i:ℝ):ℂ) :=
   ⟨MassMixing.mass_posDef _ _ (basis_unitary U hu c s h) hm,
     MassMixing.diagonalizes _ _ (basis_unitary U hu c s h),
     MassMixing.determinant _ _ (basis_unitary U hu c s h)⟩
@@ -114,7 +114,7 @@ theorem pmns_balance (c s : ℝ) :
   change Complex.normSq (reference (basis PMNS.matrix c s) 1) =
     Complex.normSq (reference (basis PMNS.matrix c s) 2)
   rw [hh]
-  exact ReferenceFlavour.paper_on_rule
+  exact ReferenceFlavor.paper_on_rule
 
 /-- A continuous family, rather than only a relabeling of columns. -/
 theorem angle_family (U : M) (hu : U * Uᴴ=1) (θ : ℝ) :
@@ -125,8 +125,8 @@ theorem angle_family (U : M) (hu : U * Uᴴ=1) (θ : ℝ) :
 /-- The actual reference displacement cost is unchanged, at every time. -/
 theorem reference_transition_cost (U : M) (hu : U * Uᴴ=1) (c s : ℝ)
     (h : c^2+s^2=1) (energy : Fin 3 → ℝ) (t : ℝ) :
-    CommonResponse.nsq (reference U - PMAction.FlavourEvolution.evolution (basis U c s) energy t *ᵥ reference U) =
-      CommonResponse.nsq (reference U - PMAction.FlavourEvolution.evolution U energy t *ᵥ reference U) := by
+    CommonResponse.nsq (reference U - PMAction.FlavorEvolution.evolution (basis U c s) energy t *ᵥ reference U) =
+      CommonResponse.nsq (reference U - PMAction.FlavorEvolution.evolution U energy t *ᵥ reference U) := by
   have hzero : basis U 1 0 = U := by simp [basis, turn, ← Matrix.one_fin_three]
   have hbase := reference_propagation U hu 1 0 (by norm_num) energy t
   rw [hzero] at hbase
@@ -134,12 +134,12 @@ theorem reference_transition_cost (U : M) (hu : U * Uᴴ=1) (c s : ℝ)
 
 /-- Relative to the original basis, the changed link has a genuine off-diagonal entry. -/
 theorem link_entry (U : M) (hu : U * Uᴴ=1) (c s : ℝ) (m : Fin 3 → ℝ) :
-    (Uᴴ * PMAction.FlavourEvolution.hamiltonian (basis U c s) m * U) 0 2 =
+    (Uᴴ * PMAction.FlavorEvolution.hamiltonian (basis U c s) m * U) 0 2 =
       ((c*s*(m 2-m 0):ℝ):ℂ) := by
   have hu' := mul_eq_one_comm.mp hu
-  have he : Uᴴ * PMAction.FlavourEvolution.hamiltonian (basis U c s) m * U =
+  have he : Uᴴ * PMAction.FlavorEvolution.hamiltonian (basis U c s) m * U =
       turn c s * PMAction.LinkExpansion.genDiag m * (turn c s)ᴴ := by
-    simp only [PMAction.FlavourEvolution.hamiltonian,PMAction.LinkExpansion.genDiag, basis, conjTranspose_mul, Matrix.mul_assoc,
+    simp only [PMAction.FlavorEvolution.hamiltonian,PMAction.LinkExpansion.genDiag, basis, conjTranspose_mul, Matrix.mul_assoc,
       ← Matrix.mul_assoc Uᴴ U, hu', one_mul, mul_one]
   rw [he]
   simp [turn, PMAction.LinkExpansion.genDiag, Matrix.mul_apply, Matrix.vecMul, dotProduct,
@@ -148,12 +148,12 @@ theorem link_entry (U : M) (hu : U * Uᴴ=1) (c s : ℝ) (m : Fin 3 → ℝ) :
 
 theorem different_link (U : M) (hu : U * Uᴴ=1) (c s : ℝ)
     (hc : c ≠ 0) (hs : s ≠ 0) (m : Fin 3 → ℝ) (hm : m 0 ≠ m 2) :
-    PMAction.FlavourEvolution.hamiltonian (basis U c s) m ≠ PMAction.FlavourEvolution.hamiltonian U m := by
+    PMAction.FlavorEvolution.hamiltonian (basis U c s) m ≠ PMAction.FlavorEvolution.hamiltonian U m := by
   intro he
   have hh := link_entry U hu c s m
   rw [he] at hh
-  have hdiag : Uᴴ * PMAction.FlavourEvolution.hamiltonian U m * U = PMAction.LinkExpansion.genDiag m := by
-    simp [PMAction.FlavourEvolution.hamiltonian,PMAction.LinkExpansion.genDiag, Matrix.mul_assoc, ← Matrix.mul_assoc Uᴴ U, mul_eq_one_comm.mp hu]
+  have hdiag : Uᴴ * PMAction.FlavorEvolution.hamiltonian U m * U = PMAction.LinkExpansion.genDiag m := by
+    simp [PMAction.FlavorEvolution.hamiltonian,PMAction.LinkExpansion.genDiag, Matrix.mul_assoc, ← Matrix.mul_assoc Uᴴ U, mul_eq_one_comm.mp hu]
   rw [hdiag] at hh
   have hn : c*s*(m 2-m 0) ≠ 0 := mul_ne_zero (mul_ne_zero hc hs) (sub_ne_zero.mpr (Ne.symm hm))
   have hz : ((c*s*(m 2-m 0):ℝ):ℂ) = 0 := by
@@ -164,7 +164,7 @@ theorem different_link (U : M) (hu : U * Uᴴ=1) (c s : ℝ)
 theorem rational_alternative (U : M) (hu : U * Uᴴ=1) (m : Fin 3 → ℝ) (hm : m 0 ≠ m 2) :
     basis U (3/5) (4/5) * (basis U (3/5) (4/5))ᴴ = 1 ∧
     reference (basis U (3/5) (4/5)) = reference U ∧
-    PMAction.FlavourEvolution.hamiltonian (basis U (3/5) (4/5)) m ≠ PMAction.FlavourEvolution.hamiltonian U m :=
+    PMAction.FlavorEvolution.hamiltonian (basis U (3/5) (4/5)) m ≠ PMAction.FlavorEvolution.hamiltonian U m :=
   ⟨basis_unitary U hu _ _ (by norm_num), reference_fixed U _ _,
     different_link U hu _ _ (by norm_num) (by norm_num) m hm⟩
 
@@ -174,7 +174,7 @@ theorem invariant_cost_tie (U : M) (hu : U * Uᴴ=1) (c s : ℝ) (m : Fin 3 → 
     (cost : M → ℝ)
     (hcost : ∀ W : M, W * Wᴴ=1 → W *ᵥ reference U = reference U →
       ∀ Y, cost (W * Y * Wᴴ) = cost Y) (h : c^2+s^2=1) :
-    cost (PMAction.FlavourEvolution.hamiltonian (basis U c s) m) = cost (PMAction.FlavourEvolution.hamiltonian U m) := by
+    cost (PMAction.FlavorEvolution.hamiltonian (basis U c s) m) = cost (PMAction.FlavorEvolution.hamiltonian U m) := by
   let W := U * turn c s * Uᴴ
   have hu' := mul_eq_one_comm.mp hu
   have hw : W * Wᴴ=1 := by
@@ -186,9 +186,9 @@ theorem invariant_cost_tie (U : M) (hu : U * Uᴴ=1) (c s : ℝ) (m : Fin 3 → 
     have he : W * U = basis U c s := by simp [W, basis, Matrix.mul_assoc, hu']
     rw [he, reference_column, reference_fixed]
     exact (reference_column U).symm
-  have he : W * PMAction.FlavourEvolution.hamiltonian U m * Wᴴ = PMAction.FlavourEvolution.hamiltonian (basis U c s) m := by
-    simp only [W, PMAction.FlavourEvolution.hamiltonian, basis, conjTranspose_mul, conjTranspose_conjTranspose,
+  have he : W * PMAction.FlavorEvolution.hamiltonian U m * Wᴴ = PMAction.FlavorEvolution.hamiltonian (basis U c s) m := by
+    simp only [W, PMAction.FlavorEvolution.hamiltonian, basis, conjTranspose_mul, conjTranspose_conjTranspose,
       Matrix.mul_assoc, ← Matrix.mul_assoc Uᴴ U, hu', one_mul]
-  simpa only [he] using hcost W hw href (PMAction.FlavourEvolution.hamiltonian U m)
+  simpa only [he] using hcost W hw href (PMAction.FlavorEvolution.hamiltonian U m)
 
 end PMFlavor.ReferenceSelection

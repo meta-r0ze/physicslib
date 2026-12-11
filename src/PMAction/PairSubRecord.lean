@@ -14,7 +14,7 @@ the whole, not a reading the pair holds. An unheld reading leaves every candidat
 (`StateIdentity.no_reading_all`), so the orientation is held on every colour state of the pair that
 exchange does not exclude (`PersistenceMechanics.PairStates`):
 
-* two quarks (identical colour triplets; space and spin–flavour symmetric in the ground state, so
+* two quarks (identical colour triplets; space and spin–flavor symmetric in the ground state, so
   colour antisymmetric): `C(3, 2) = 3` states (`quarkPairStates`);
 * a quark and an antiquark (never identical): `3 · 3 = 9` (`quarkAntiquarkPairStates`);
 * two colour singlets (nucleons in one link): `1 · 1 = 1` (`singletPairStates`).
@@ -59,7 +59,7 @@ theorem singletPairStates_eq : singletPairStates = 1 := by decide
 /-- **The price per spin unit** `σᵢ·σⱼ` with full lines: a quarter of a flip (one flip is `4` units,
 `PairSpin.flip_units`). A spin-0 pair (`−3` units) is credited, an aligned one (`+1`) pays: the
 signed form, as the atomic contact term is signed in `S₁·S₂` (PMAtoms `Hyperfine`). Within one
-flavour content only flips matter; across contents the credit of the spin-0 pairs does
+flavor content only flips matter; across contents the credit of the spin-0 pairs does
 (PMHadrons `SpinFlip`). -/
 noncomputable def unitPrice (states : ℕ) (line rᵢ rⱼ : ℝ) : ℝ := (states : ℝ) * line * rᵢ * rⱼ / 4
 

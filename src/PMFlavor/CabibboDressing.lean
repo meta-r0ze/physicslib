@@ -1,12 +1,12 @@
 import PMFlavor.CKMDressing
-import PMFlavor.FlavourInvariants
-import PMConstants.FlavourDressing
+import PMFlavor.FlavorInvariants
+import PMConstants.FlavorDressing
 import Mathlib.Tactic
 
 /-!
 # The Cabibbo dressing constant is a derived invariant expression
 
-Upstream `PMConstants.FlavourDressing` shows the number is the reference-frame deficit carried by
+Upstream `PMConstants.FlavorDressing` shows the number is the reference-frame deficit carried by
 the spatial outlets: with overhead `η = 171/172` and `D = 4`, `1 − (1−η)/(D − 1) = 515/516`.
 The outlets are the three channels of the minimal dilation (`DressingChannels`), and the loss, a
 registered transfer, puts no weight on the time axis (`DressingEvent`). An earlier version used the
@@ -20,7 +20,7 @@ uniform four-axis share `1 − (1−η)/D = 687/688`, which needs the time compa
   genuine contraction.
 
 It does **not** justify *why the CKM first row inherits* the reference deficit; that is the
-remaining physical claim about the anomaly (see `E8PConstants.FlavourPulls.first_row_deficit_test`).
+remaining physical claim about the anomaly (see `E8PConstants.FlavorPulls.first_row_deficit_test`).
 -/
 
 noncomputable section
@@ -28,11 +28,11 @@ namespace PMFlavor.CabibboDressing
 open PMSubstrate
 
 /-- **`q2` is the reference deficit over the spatial directions.** This is the upstream
-`PMConstants.FlavourDressing.cabibbo_deficit_spatial` expression. -/
+`PMConstants.FlavorDressing.cabibbo_deficit_spatial` expression. -/
 theorem q2_eq_spatial_reference :
     CKMDressing.q2 = 1 - (1 - PMConstants.overhead) /
       ((PMSubstrate.baseline.dimension : ℝ) - 1) := by
-  rw [PMConstants.FlavourDressing.cabibbo_deficit_spatial]
+  rw [PMConstants.FlavorDressing.cabibbo_deficit_spatial]
   unfold CKMDressing.q2
   norm_num
 
@@ -40,14 +40,14 @@ theorem q2_eq_spatial_reference :
 theorem q2_eq_frame_deficit :
     CKMDressing.q2 = 1 - 1 / (((PMSubstrate.baseline.dimension : ℝ) - 1) *
       (PMSubstrate.baseline.resolution : ℝ)) := by
-  rw [PMConstants.FlavourDressing.cabibbo_deficit_frame]
+  rw [PMConstants.FlavorDressing.cabibbo_deficit_frame]
   unfold CKMDressing.q2
   norm_num
 
 /-- **The denominator `516` is `(D − 1)·R_M`.** -/
 theorem spatial_denominator :
     ((PMSubstrate.baseline.dimension : ℝ) - 1) * (PMSubstrate.baseline.resolution : ℝ) = 516 :=
-  PMConstants.FlavourDressing.spatial_denominator
+  PMConstants.FlavorDressing.spatial_denominator
 
 /-- **The first-row deficit is `1/((D − 1)·R_M)`.** -/
 theorem deficit_eq :

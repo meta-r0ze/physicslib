@@ -3,7 +3,7 @@ import PMElementaryParticles.TrialityWalk
 /-!
 # Omitted-class exchanges and aligned E8 keys
 
-Flavour's pair labels are omitted native classes. EP's placed index instead
+Flavor's pair labels are omitted native classes. EP's placed index instead
 labels the aligned nonzero keys. The certified coordinate map is (2,0,1).
 The raw clock exchange swaps omitted classes 0 and 1: reference key with
 neither key, while fixing the clock key. The reference exchange swaps omitted

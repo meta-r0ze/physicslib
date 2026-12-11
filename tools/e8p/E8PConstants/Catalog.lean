@@ -237,7 +237,7 @@ def bounds : Key → Rat × Rat
   | .baryonPm3J => (6.07e-10, 6.08e-10)
   | .pionPlusMeV => (139.570411, 139.570412)
   | .lambda0MeV => (1113.47878, 1113.47879)
-  | .gANucleon => (1.2856, 1.2858)
+  | .gANucleon => (1.2842, 1.2844)
   | .lambdaMomentCore => (-0.64085, -0.64084)
   | .omegaMomentCore => (-1.92255, -1.92252)
   | .fPiMeV => (130.27, 130.28)
@@ -652,7 +652,7 @@ def Key.caveat : Key → String
   | .pionLifetimePredicted => "one charged-current normalization (PMHadronsDecay.ChargedCurrentRate): E8 G_F, f_pi = v/1890, dressed |V_ud| and the supplied full radiative correction delta_pi = 0.0176 (arXiv:1509.02220); replaces the fitted 32/33 factor; the residual is f_pi (the measurement implies 130.58(13) MeV against E8 130.275); comparison uses tau_pi/BR(mu nu [gamma])"
   | .kaonMuLifetimeSeconds => "E8 G_F, f_K = v/1593 and dressed |V_us|; supplied full radiative correction delta_K = 0.0107 (arXiv:1509.02220); shares comparison inputs with the scored kaon/pion width ratio"
   | .muonLifetimeSeconds => "Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor through three loops; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.434 ppm + tau loop -0.0032 ppm; X3 = -18.3(1.6); muon loop +0.027 ppm; hadronic order-2 coefficient in [-0.0440,-0.0416] and order-3 in [0,0.054] ppm are a model allowance (needs the E8 hadron spectral function); orders 4-6 bounded; W factor within w_application"
-  | .neutronLifetimePredicted => "continuum route: the emitted electron is not confined, so its modes are the continuum limit of the lattice; phase space as for the muon, Fermi factor to first order (full factor 922.9 s); remaining gap: g_A (5/4 vs 1.2754) and the low-energy radiative correction"
+  | .neutronLifetimePredicted => "continuum route: the emitted electron is not confined, so its modes are the continuum limit of the lattice; phase space as for the muon, Fermi factor to first order (full factor 922.9 s); remaining gap: g_A (PionCloud 1.2843 vs 1.2754) and the low-energy radiative correction"
   | .pionFiniteWidth | .pionFiniteLifetime | .pionFiniteLifetimeSeconds =>
       "raw muonic partial channel; no CKM or radiative factor; finite modes all open; broad intermediate enclosure"
   | .kaonFiniteWidth | .kaonFiniteLifetime | .kaonFiniteLifetimeSeconds =>
@@ -662,7 +662,7 @@ def Key.caveat : Key → String
   | .rydbergEV | .bohrRadius => "atoms comparison; unit-sensitive"
   | .generations => "nonzero glue cosets of the aligned D4+D4 placement (exact count, no input); the total singlet is invisible (ProgramClasses.invisible_iff); N_nu counts light neutrinos (m < m_Z/2) only"
   | .lambda0MeV => "template only (hold plus covering), no rest term"
-  | .gANucleon => "pion-cloud integrals supplied from tools/carrier_pion_cloud.py; the Δ 293 MeV above N in the intermediate states is a measured input (PionCloud)"
+  | .gANucleon => "the Δ 9/2 lines = 310.6 MeV is derived (SpinFlip); cloud integrals supplied from tools/carrier_pion_cloud.py; first order (PionCloud)"
   | .lambdaMomentCore | .omegaMomentCore => "core only: each part read at the whole's share (MagneticShare); no kaon cloud"
   | _ => ""
 
@@ -719,7 +719,7 @@ def Key.leanFormula : Key → String
   | .lSubstrate => "↑PMSubstrate.baseline.substrateLoad"
   | .nSites => "↑PMSubstrate.baseline.nodeCapacity"
   | .rm => "↑PMSubstrate.baseline.resolution"
-  | .pm3J => "PMFlavor.FlavourConstants.φ ^ 2 * (2 * (172 - 5) / (32 ^ 3 * 5 * 172)) * (171 / 172)"
+  | .pm3J => "PMFlavor.FlavorConstants.φ ^ 2 * (2 * (172 - 5) / (32 ^ 3 * 5 * 172)) * (171 / 172)"
   | .cabibbo => "Real.pi / 14"
   | .msOverMd => "PMFermionConstants.RowTemplate.strangeRow / PMFermionConstants.RowTemplate.downRow"
   | .msOverMud => "PMFermionConstants.RowTemplate.strangeRow / ((PMFermionConstants.RowTemplate.upRow + PMFermionConstants.RowTemplate.downRow) / 2)"

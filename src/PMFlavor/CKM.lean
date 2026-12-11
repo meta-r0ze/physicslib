@@ -1,4 +1,4 @@
-import PMFlavor.FlavourConstants
+import PMFlavor.FlavorConstants
 import PMSubstrate.Impedance
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
@@ -17,7 +17,7 @@ import Mathlib.Tactic
 * `jarlskog_ckm`: `Im(V_ud V_cs V̄_us V̄_cd) = c₁₂s₁₂c₂₃s₂₃c₁₃²s₁₃ · Im u`.
 
 The values: `s₁₂ = π/(ν−χ)`, `|V_cb| = (π+χ)/(α⁻¹ − Dπ)` with `s₂₃ = |V_cb|/c₁₃`,
-`s₁₃ = 1/(χα⁻¹ + π)`, with Paper I's certified `α⁻¹` (`FlavourInvariants` evaluates the
+`s₁₃ = 1/(χα⁻¹ + π)`, with Paper I's certified `α⁻¹` (`FlavorInvariants` evaluates the
 numerals on the invariants). The phase is not supplied: `δ = arccos(s₁₃/(s₁₂|V_cb|))`, the
 removal corner `Re(κ₀κ₁κ₂) = |κ₁|²` (`EventTransfer.removal_corner`, with `κ₀ = s₁₂`,
 `κ₁ = s₁₃`, `κ₂ = |V_cb|`): the conjugate event's reverse jump removes a subset of the forward
@@ -265,12 +265,12 @@ theorem pm_jarlskog_matrix :
 
 /-! ## Paper III's separate proposal -/
 
-def pm3J : ℝ := FlavourConstants.φ^2 * (2*(172 - 5)/(32^3 * 5 * 172)) * (171/172)
+def pm3J : ℝ := FlavorConstants.φ^2 * (2*(172 - 5)/(32^3 * 5 * 172)) * (171/172)
 
 theorem pm3J_bounds : (3.0848e-5 : ℝ) < pm3J ∧ pm3J < 3.0850e-5 := by
   have h1 : (2.236067 : ℝ) < Real.sqrt 5 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
   have h2 : Real.sqrt 5 < (2.236068 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
-  unfold pm3J FlavourConstants.φ
+  unfold pm3J FlavorConstants.φ
   constructor <;> nlinarith [h1, h2]
 
 theorem papers_disagree : 1.016 * pmJ < pm3J := by

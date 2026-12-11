@@ -8,7 +8,7 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 # The other wall's flip: a stationary light state on each wall
 
 `ReferenceDetuning`: the reference persists as a stationary zero mode of the same update the
-flavour fermions see, so the reference wall has no on-site flip (`δ_R = 0`); with both walls
+flavor fermions see, so the reference wall has no on-site flip (`δ_R = 0`); with both walls
 undetuned on a single label the mass ordering reverses (`UndetunedWall`), so `δ_O ≠ 0` and no single
 label of the other wall is stationary. With the three labels coupled by the wire
 (`DetunedWire.detunedWireOperator δ κ_R κ_O = diag κ_R · (δ + cyc κ_O)`) the other wall can still carry a stationary

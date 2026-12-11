@@ -157,8 +157,8 @@ import PMAction.InterWallDiagonal
 import PMAction.RelativisticPhase
 import PMAction.WallSpectrumLink
 import PMAction.WallLatticeSpectrum
-import PMAction.FlavourWallReduction
-import PMAction.FlavourEvolution
+import PMAction.FlavorWallReduction
+import PMAction.FlavorEvolution
 import PMAction.WallRanks
 import PMAction.WallEnergy
 import PMAction.WallImpedanceModel

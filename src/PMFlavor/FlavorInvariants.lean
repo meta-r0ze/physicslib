@@ -1,6 +1,6 @@
 import PMSubstrate.E8Values
 import PMFlavor.CKM
-import PMFlavor.FlavourConstants
+import PMFlavor.FlavorConstants
 import PMFlavor.PMNS
 
 /-!
@@ -12,12 +12,12 @@ no local constant aliases. The identities do not derive the functional forms.
 The aperture, transfer readout, atmospheric strain and CP branch still need
 their stated application inputs; the CKM phase is the removal corner (`CKM.δ`). The solar angle is the in-cycle share
 `π/10` over the ten type-preserving lepton channels (`ConductionRule.lepton_rule`).
-The reference outlet deficit is upstream in PMConstants.FlavourDressing;
+The reference outlet deficit is upstream in PMConstants.FlavorDressing;
 its physical charged-current inheritance remains conditional. Comparisons
 with measured entries live in tools/e8p, not here.
 -/
 noncomputable section
-namespace PMFlavor.FlavourInvariants
+namespace PMFlavor.FlavorInvariants
 open PMSubstrate.E8Values
 
 theorem s12_eq : CKM.s12 = Real.pi / ((nu : ℝ)-chi) := by
@@ -37,4 +37,4 @@ theorem nu_minus_chi_eq : (nu : ℝ)-chi=14 := by rw [nu_eq,chi_eq]; norm_num
 theorem nu_plus_sigma_eq : (nu : ℝ)+sigma=21 := by rw [nu_eq,sigma_eq]; norm_num
 theorem sigma_minus_chi_eq : (sigma : ℝ)-chi=3 := by rw [sigma_eq,chi_eq]; norm_num
 
-end PMFlavor.FlavourInvariants
+end PMFlavor.FlavorInvariants

@@ -11,7 +11,7 @@ carries a measured central value, an uncertainty, and a citation. Stored as exac
 These are *comparison inputs*, not model values and not error bars of the Lean
 catalogue. `none` means the value has no experimental counterpart here (or is pure
 geometric arithmetic).
-Flavour references (checked 2026-11-16 against PDG 2024 "CKM quark-mixing matrix" and NuFIT 6.0,
+Flavor references (checked 2026-11-16 against PDG 2024 "CKM quark-mixing matrix" and NuFIT 6.0,
 JHEP 12 (2024) 216): `|V_ud|`, `|V_us|`, `|V_cb|`, `|V_ub|` are the review's averages; `λ`, `A`, `ρ̄`, `η̄`
 the global fit; `J` the fit value. Asymmetric errors use the side toward the model value. PMNS: normal
 ordering, both NuFIT 6.0 analyses (IC19 without SK-atm; IC24 with SK-atm), since `θ₂₃`'s octant
@@ -242,7 +242,7 @@ These benchmark numbers are comparison data, not source-theory inputs.
 The row/column figures are the CKM 2023 workshop sums; Z and W figures are
 the legacy LEP/SM-fit benchmarks recorded by that module. No expRefs row or
 scoring policy is changed by the move. -/
-namespace FlavourDressingBenchmarks
+namespace FlavorDressingBenchmarks
 
 /-- **Every row and column, against the CKM 2023 workshop sums.** First row `0.9984(7)`, first
 column `0.9971(20)`, second row `1.001(12)`, second column `1.003(12)`: the uniform `1 − 1/516` lies
@@ -270,6 +270,6 @@ theorem w_hadronic_dressed :
     |(515/516 * (0.6754 / 0.3246 : ℝ)) / (515/516 * (0.6754 / 0.3246) + 1) - 0.6741| / 0.0027 < 1 := by
   rw [abs_of_pos (by norm_num)]; norm_num
 
-end FlavourDressingBenchmarks
+end FlavorDressingBenchmarks
 
 end E8PConstants

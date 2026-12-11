@@ -1,26 +1,26 @@
 import PMAction.LinkEvolution
 import PMAction.CommonResponse
 
-/-! Exact finite flavour evolution from supplied eigenenergies and mixing:
+/-! Exact finite flavor evolution from supplied eigenenergies and mixing:
 `U · diag(e^{−iE t}) · Uᴴ`, a one-parameter unitary group. Valid algebra; the physical premise is
 in its use. That the substrate update at the clock acts on wall modes this way is open
 (`PMAction/TODO.md`, "Update as `e^{−iHt}` on wall modes"). Generic transport identities apply only with a supplied isometry and generator intertwiner.
 The Hamiltonian and probability readout are inputs. This supplies no physical
 neutrino masses, relativistic energy approximation or exclusion of Majorana terms. -/
 noncomputable section
-namespace PMAction.FlavourEvolution
+namespace PMAction.FlavorEvolution
 open Matrix
 open scoped Matrix.Norms.Operator
 abbrev M := Matrix (Fin 3) (Fin 3) ℂ
 
-/-- The flavour Hamiltonian `U · diag(E) · Uᴴ` (canonical spectral-frame operator). -/
+/-- The flavor Hamiltonian `U · diag(E) · Uᴴ` (canonical spectral-frame operator). -/
 def hamiltonian (U : M) (energy : Fin 3 → ℝ) : M := U * diagonal (fun i => (energy i : ℂ)) * Uᴴ
 
 def evolution (U : M) (energy : Fin 3 → ℝ) (t : ℝ) :=
   U * PMAction.LinkExpansion.phaseDiag energy (-t) * Uᴴ
 
 /-- Reuse Paper II's basis-independent exponential theorem for the supplied
-flavour Hamiltonian. Energies need not be mass eigenvalues. -/
+flavor Hamiltonian. Energies need not be mass eigenvalues. -/
 theorem equals_exponential (U : M) (energy : Fin 3 → ℝ) (hU : U*Uᴴ=1) (t : ℝ) :
     evolution U energy t =
       NormedSpace.exp ((((-t : ℝ) : ℂ)*Complex.I) • hamiltonian U energy) := by
@@ -73,4 +73,4 @@ theorem column_phases (U : M) (energy : Fin 3 → ℝ) (phase : Fin 3 → ℂ)
       simp only [Matrix.mul_assoc]
     _ = _ := by rw [hd]
 
-end PMAction.FlavourEvolution
+end PMAction.FlavorEvolution

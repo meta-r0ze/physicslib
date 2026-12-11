@@ -5,7 +5,7 @@ import PMKAutomaton.Machine.NativeReferenceBackground
 
 This checks parity of the explicitly constructed reference subtask
 (`NativeCarrierProtocol`, `NativeCarrierState`, `NativeReferenceBackground`),
-not a selection of physical parity for the complete vacuum, flavour links or a mass phase.
+not a selection of physical parity for the complete vacuum, flavor links or a mass phase.
 The reference update is
 a carrier-label permutation in which the live stream moves one way along the neighbour permutation
 `e`, the record stream the other way, and the root at the coupling site `o` exchanges them.

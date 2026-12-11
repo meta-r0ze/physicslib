@@ -279,7 +279,7 @@ namespace PMConstants.StableReadout
 open PMAction.RunningCoefficients Matrix GeneratorNormalization PacketTraceForm ReferenceAnchor
 
 /-- **The pairing.** The electric side has a scale-free plateau below the lightest charged carrier;
-colour has none at any flavour number; the same-scale reading misses the data. -/
+colour has none at any flavor number; the same-scale reading misses the data. -/
 theorem pairing :
     bContent 0 0 0 = 0 ∧ (∀ nf : ℕ, b0 3 nf 0 ≠ 0) ∧
       ∀ {aZ : ℝ}, (1 / GaugeReferences.inverseZAlphaHi < aZ ∧ aZ < 1 / GaugeReferences.inverseZAlphaLo) →

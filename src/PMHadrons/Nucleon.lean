@@ -35,19 +35,19 @@ inductive Colour
   | red | green | blue
   deriving DecidableEq, Repr
 
-/-- Up and down quarks, the only flavours a nucleon uses. -/
+/-- Up and down quarks, the only flavors a nucleon uses. -/
 inductive Quark
   | up | down
   deriving DecidableEq, Repr
 
 namespace Quark
 
-/-- The weak sign of the flavour's channel: `0` up, `1` down. -/
+/-- The weak sign of the flavor's channel: `0` up, `1` down. -/
 def sign : Quark → Fin 2
   | .up => 0
   | .down => 1
 
-/-- The flavour as a first-generation catalogue constituent on colour axis `c` (`Composite`). -/
+/-- The flavor as a first-generation catalogue constituent on colour axis `c` (`Composite`). -/
 def object (q : Quark) (c : Fin 3) : PMElementaryParticles.Catalogue.Object :=
   Composite.quark Composite.light q.sign c
 
@@ -61,7 +61,7 @@ def baryon (q : Quark) : ℚ := (PMElementaryParticles.Catalogue.labels (q.objec
 @[simp] theorem charge_down : charge .down = -1 / 3 := by decide +kernel
 @[simp] theorem baryon_eq (q : Quark) : baryon q = 1 / 3 := by cases q <;> decide +kernel
 
-/-- The Paper V protocol corresponding to a quark flavour. -/
+/-- The Paper V protocol corresponding to a quark flavor. -/
 def toProtocol : Quark → PMElementaryParticles.ProtocolInventory.BaseProtocol
   | .up => .up
   | .down => .down
@@ -97,7 +97,7 @@ def charge (n : Nucleon) : ℚ := ∑ i : Fin 3, Quark.charge (content n i)
 /-- Baryon number summed over the three colour slots. -/
 def baryon (n : Nucleon) : ℚ := ∑ i : Fin 3, Quark.baryon (content n i)
 
-/-- The actual substrate channel for colour slot `i` holding flavour `q`. -/
+/-- The actual substrate channel for colour slot `i` holding flavor `q`. -/
 def slotChannel (i : Fin 3) (q : Quark) : PMConstants.PacketGaugeActions.Channels :=
   .inl (i, if q = .up then 0 else 1)
 

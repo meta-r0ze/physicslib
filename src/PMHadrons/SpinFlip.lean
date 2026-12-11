@@ -14,7 +14,7 @@ a meson (quark and antiquark, 9), each part scaled by its light-to-own mass rati
 
 A hadron is then the nucleon (or the pion) plus `strangeStep` per strange part plus the change in
 its spin price. The `σᵢ·σⱼ` totals by pair type (light–light, light–strange, strange–strange;
-`PairSpin` with the spin–flavour weights): N `(−3, 0, 0)`, Λ `(−3, 0, 0)`, Σ `(1, −4, 0)`,
+`PairSpin` with the spin–flavor weights): N `(−3, 0, 0)`, Λ `(−3, 0, 0)`, Σ `(1, −4, 0)`,
 Ξ `(0, −4, 1)`, Δ `(3, 0, 0)`, Σ* `(1, 2, 0)`, Ξ* `(0, 2, 1)`, Ω `(0, 0, 3)`; π `(−3, 0, 0)`,
 ρ `(1, 0, 0)`, K `(0, −3, 0)`, K* `(0, 1, 0)`, φ `(0, 0, 1)`.
 

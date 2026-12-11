@@ -3,7 +3,7 @@
 
 The vector current is conserved, so unlike the axial current its normalization is fixed; the
 magnetic moment therefore tests the carrier's size and the current operator without a Z factor.
-Spin-flavour (SU(6)) gives mu_p = mu_0 and mu_n = -(2/3) mu_0, with mu_0 the moment of a
+Spin-flavor (SU(6)) gives mu_p = mu_0 and mu_n = -(2/3) mu_0, with mu_0 the moment of a
 unit-charge carrier in the spin-up ground mode: mu_0 = <(r x J)_z>/2. J is either the link
 current v = i[H, r] (what a gauge field couples to) or the on-site alpha. The spacing a is fixed by
 the carrier rms radius = E8 proton radius D hbar/(m_p c). Nuclear magnetons: x 2 m_p a.

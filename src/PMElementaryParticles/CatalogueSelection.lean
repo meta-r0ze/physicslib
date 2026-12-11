@@ -79,7 +79,7 @@ theorem append_photons (p : Object) (final : List Object) (h : Allowed p final) 
     simp [List.map_append,List.sum_append,photon_neutral,hc f]
   · simpa [matterNumber,photon] using hp
 
-/-- No flavour ordering is used: this is a necessary-label template only. -/
+/-- No flavor ordering is used: this is a necessary-label template only. -/
 theorem leptonic_template (g h : PMSubstrate.Generation) :
     Allowed (chargedLepton g) [chargedLepton h,neutrino g,neutrino h true] := by
   decide +kernel +revert

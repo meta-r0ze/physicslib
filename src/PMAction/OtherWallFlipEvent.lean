@@ -23,7 +23,7 @@ The lazy reading changes the light mass law (`WallOffset`: masses near `s²/c'` 
 singular values `s`); `PersistenceSelections` (2) selects the coherent event (the offset has positive
 price), so the masses are the singular values. With every protocol on the same real root,
 up and down share the root (PMElementaryParticles OVERVIEW: `|V_us| ≈ 0.002` in that case for the bare
-wire), so the flavour mixing must come from the readout, not from the roots.
+wire), so the flavor mixing must come from the readout, not from the roots.
 -/
 
 noncomputable section

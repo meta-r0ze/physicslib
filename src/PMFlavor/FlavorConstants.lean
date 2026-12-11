@@ -2,11 +2,11 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic
 
 /-!
-# Flavour constants and numerical enclosures
+# Flavor constants and numerical enclosures
 
 This module owns the mathematical golden ratio `φ` and certified numerical
 enclosures for `π` and `√5`. These enclosures are proved, not measured inputs.
-Measured PDG/NuFIT comparisons live in `E8PConstants.FlavourPulls`, which is **not**
+Measured PDG/NuFIT comparisons live in `E8PConstants.FlavorPulls`, which is **not**
 imported by the CKM/PMNS derivation modules.
 
 `φ` itself is derived (`GoldenGeometry.pentagon_ratio_eq_phi`, `SixHundredCell`). It enters the
@@ -14,7 +14,7 @@ geometric Jarlskog comparison (`CKM.pm3J`); the solar angle no longer uses it (`
 -/
 
 noncomputable section
-namespace PMFlavor.FlavourConstants
+namespace PMFlavor.FlavorConstants
 
 /-- The golden ratio; GoldenGeometry derives it from the positive pentagon ratio. -/
 def φ : ℝ := (1 + Real.sqrt 5) / 2
@@ -27,4 +27,4 @@ lemma sqrt5_b : (2.2360679 : ℝ) < Real.sqrt 5 ∧ Real.sqrt 5 < 2.2360680 := b
   have hn := Real.sqrt_nonneg 5
   constructor <;> nlinarith
 
-end PMFlavor.FlavourConstants
+end PMFlavor.FlavorConstants

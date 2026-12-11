@@ -6,7 +6,7 @@ import Mathlib.Tactic
 /-!
 # The generation sector of the update: which moves keep or change a generation
 
-Foundation for the flavour sector (`PMFlavor`), which reached several forks it could not settle
+Foundation for the flavor sector (`PMFlavor`), which reached several forks it could not settle
 without knowing what the update itself does to generations. This module inventories the moves on the
 glue-class labels, exhaustively.
 
@@ -38,7 +38,7 @@ relating the two state spaces is the next step (`TODO.md`).
   change to label `b` is a class-`c` carrier on wall 1 and the change to label `c` a class-`b`
   carrier on wall 2: one wall for each target.
 
-What this fixes for flavour: within one convention no `E₈` move is a generation-diagonal mass, and
+What this fixes for flavor: within one convention no `E₈` move is a generation-diagonal mass, and
 mixing cannot be an `E₈` move either; it needs single-carrier events, each tied to one wall. Which wall the
 charged current acts on (the reference's) then decides which generation changes the charged current
 can make; that, the orientation, and the relation to the wall-encoded modes are the next items.

@@ -10,9 +10,9 @@ of path. The matrix is the unitary completion of the three amplitudes, ordered i
 its phase is the event's one holonomy (`EventTransfer`).
 
 
-## What flavour is here
+## What flavor is here
 
-Flavour is a generation-label change in a charged-current event between
+Flavor is a generation-label change in a charged-current event between
 entries of the [EP catalogue](../PMElementaryParticles/OVERVIEW.md#catalogue).
 EP supplies the matter/gauge inventory and its D/P/O status. A label-allowed
 entry is not yet a physical mode. PMFlavor supplies transport, current and
@@ -29,7 +29,7 @@ A charged current is a transition between records (`PersistenceMechanics.Executi
 `CompositeTransition`; Decay `MuonTransition`): the carry lands each product on one branch of its
 record (`MuonTransition.carry_lands_on_a_branch`). Each decay is a six-pillar channel
 (`PersistenceMechanics.Decay.DecayChannel`) and a cohort's weight is its channel's share of the total
-rate (`handoffWeight`). The flavour-changing part is the channel's Map: the identity overlap of
+rate (`handoffWeight`). The flavor-changing part is the channel's Map: the identity overlap of
 source and target records, PM-4's mismatch `K`. Key-zero root steps preserve generation; nonzero glue steps change it
 (`FootprintNoGo.generation_preserved_iff`). No rarity or decay rate follows from that distinction.
 
@@ -42,10 +42,10 @@ A D identity can evaluate a P formula. It need not derive that formula.
 
 | Group | Status | Modules |
 | --- | --- | --- |
-| A. Comparison formulas and certified values | D bounds on P formulas; read by `Values` and e8p | `CKM`, `CPPhases`, `FlavourConstants`, `FlavourInvariants`, `Wolfenstein`, `WolfensteinBar`, `WolfensteinOctant`, `TriangleAngles`, `TriangleGamma`, `UnitarityTriangle`, `JarlskogReview`, `Downstream`, `PMNS`, `PMNSIntervals`, `PMNSGeometry`, `GoldenGeometry`, `SixHundredCell`, `Mixing`, `CabibboDressing`, `CKMDressing`, `DressingChannels`, `DressingEvent`, `DressingInheritance`, `CKMClosure`, `FalsifiablePredictions`, `Values` |
-| B. The charged-current event | D label and current identities; the native event (amplitude, firing, completion) is O | `EventTransfer`, `InCycleEvent`, `OrientationDoublet`, `RefreshLabel`, `GenerationCurrent`, `GenerationWeak`, `TransferGraph`, `ExchangeConventions`, `ExchangeChirality`, `FlavourCurrent`, `NativeFlavourCurrent`, `WeakCurrentBridge`, `NativeMassBasis`, `InclusiveWidth` |
+| A. Comparison formulas and certified values | D bounds on P formulas; read by `Values` and e8p | `CKM`, `CPPhases`, `FlavorConstants`, `FlavorInvariants`, `Wolfenstein`, `WolfensteinBar`, `WolfensteinOctant`, `TriangleAngles`, `TriangleGamma`, `UnitarityTriangle`, `JarlskogReview`, `Downstream`, `PMNS`, `PMNSIntervals`, `PMNSGeometry`, `GoldenGeometry`, `SixHundredCell`, `Mixing`, `CabibboDressing`, `CKMDressing`, `DressingChannels`, `DressingEvent`, `DressingInheritance`, `CKMClosure`, `FalsifiablePredictions`, `Values` |
+| B. The charged-current event | D label and current identities; the native event (amplitude, firing, completion) is O | `EventTransfer`, `InCycleEvent`, `OrientationDoublet`, `RefreshLabel`, `GenerationCurrent`, `GenerationWeak`, `TransferGraph`, `ExchangeConventions`, `ExchangeChirality`, `FlavorCurrent`, `NativeFlavorCurrent`, `WeakCurrentBridge`, `NativeMassBasis`, `InclusiveWidth` |
 | C. Node amplitudes and mixing networks | D network identities and no-go results; physical vertex identification O | `TransferAmplitude`, `VubSeriesPath`, `PromotionPath`, `KronSeries`, `LinkKronComparison`, `LinkFlux`, `NodeHopPhase`, `SubstrateLink`, `ThirdGenerationMixing`, `HalfTurnAperture`, `HalfTurnMixing`, `ConductionRule`, `Theta23Wall`, `GenerationLink`, `GenerationBreaking`, `TickPlacement` (its lepton-axis reading is withdrawn; the carrier counts stand) |
-| D. Selection and sector frames | D selection tests for supplied costs and spectra; the physical frames O | `ReferenceSelection`, `ReferenceFlavour`, `ReferenceSpectrum`, `NativeReferenceFreedom`, `RelativeFrameCost`, `SelectionSymmetry`, `LabelOrderComparison`, `LabelResponseSelection`, `LabelStationarity`, `SpectralVariance`, `SpectralGapOrder`, `ChordBranch`, `MassMixing`, `NativeFlavourPropagation`, `LightFlavourPreparation`, `TransferWorkLaw`, `TransferAmount`, `TransitionSelection`, `GenerationPersistence`, `FlavourCoherence` |
+| D. Selection and sector frames | D selection tests for supplied costs and spectra; the physical frames O | `ReferenceSelection`, `ReferenceFlavor`, `ReferenceSpectrum`, `NativeReferenceFreedom`, `RelativeFrameCost`, `SelectionSymmetry`, `LabelOrderComparison`, `LabelResponseSelection`, `LabelStationarity`, `SpectralVariance`, `SpectralGapOrder`, `ChordBranch`, `MassMixing`, `NativeFlavorPropagation`, `LightFlavorPreparation`, `TransferWorkLaw`, `TransferAmount`, `TransitionSelection`, `GenerationPersistence`, `FlavorCoherence` |
 | E. Reference-safe restoration and neutrino mass terms | D repair ledgers and mass-term bookkeeping | `ReferenceSafeRestoration`, `AllRootRestoration`, `RootRepairSelection`, `RestorationBudget`, `LeptonAxisRestriction`, `MassTermLaw` |
 | F. Retired (deleted 2026-12-08, git history) | self-declared retired or legacy; nothing imported them | `TransferGenerator` (excluded route), `ClockRatioIdentity` (legacy arithmetic), `CPQuarterTurn` (trial algebra; selected no phase) |
 
@@ -85,7 +85,7 @@ background. Keeping both rays fixes all keys
 (`TrialityWalk.reference_ray_fixes_generations`). Closure alone therefore
 does not supply the reference-cost invariance used below.
 
-`ReferenceFlavour.reference_omitted_pair_balance` proves v1 = v2 for a
+`ReferenceFlavor.reference_omitted_pair_balance` proves v1 = v2 for a
 supplied invariant cost with a unique minimizer. In placed coordinates this
 balances indices 0 and 2 (`reference_balance_on_placed_keys`), not the raw
 clock pair 1 and 2 (`raw_clock_balance_on_placed_keys`).
@@ -111,16 +111,16 @@ names/provenance live in [Catalog.lean](../../tools/e8p/E8PConstants/Catalog.lea
 
 | Topic / e8p rows or diagnostic leaves | D result | P inputs and O physical link |
 | --- | --- | --- |
-| Cabibbo: `cabibbo`, `vud`; Vus tests in `FlavourPulls` | `CKM.ckm_unitary`, `FlavourInvariants.s12_eq`; `HalfTurnMixing.quark_channels` counts 14; `HalfTurnAperture.in_cycle_share`. | D pi/14 from Closure (cited) and PM-4 interface-limited conduction (cited). P amplitude reading for quarks. O native event amplitude, physical basis and any U = I comparison. |
+| Cabibbo: `cabibbo`, `vud`; Vus tests in `FlavorPulls` | `CKM.ckm_unitary`, `FlavorInvariants.s12_eq`; `HalfTurnMixing.quark_channels` counts 14; `HalfTurnAperture.in_cycle_share`. | D pi/14 from Closure (cited) and PM-4 interface-limited conduction (cited). P amplitude reading for quarks. O native event amplitude, physical basis and any U = I comparison. |
 | Node entries: `ckm_s13`, `ckm_s23`, `ckm_vcb` | `VubSeriesPath.vub_is_path`, `KronSeries.vub_is_kron`; `PromotionPath.vcb_eq` (a one-cell envelope over one leg with the covering `πD` saved, `covering_saved`; a lead); `TransferAmplitude` checks candidate path ratios. | D path admittance; `ConductionRule.readout_quark_13` reads it as the amplitude (P sector readout). P Vcb formula; O asymmetric node-edge readout and completed event. |
 | CKM J: `jarlskog` | `CKM.jarlskog_ckm`, `pm_jarlskog_matrix`; `Downstream.pmJ_pos`. | P four CKM formula inputs. A nonzero J of the supplied matrix is not a derived native CP source. |
 | Separate geometric J: `jarlskog_geo` | `CKM.pm3J_bounds`, `papers_disagree`; `JarlskogReview.ratio_window`. | P separate geometric proposal. It differs from the matrix invariant; these are not two equal definitions of physical J. |
 | Wolfenstein: `wolf_lambda`, `wolf_A`, `wolf_rho`, `wolf_eta` | `Wolfenstein` bounds; `WolfensteinBar.zbar_eq`, `rhoBar_bounds`, `etaBar_bounds`. | D coordinates of the same supplied CKM matrix. The rho/eta rows are barred; physical current/basis identification O. |
 | CKM phase / triangle: [e8p experimental-comparison leaf](../../tools/e8p/E8PConstants/PMFlavor/ExperimentalPulls.lean) | `CKM.δ` (`cornerRatio_bounds`, `cosδ_eq`, `sinδ_bounds`), `CPPhases.δ_degrees`, `TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`. | D: δ = arccos(s13/(s12 Vcb)) = 67.10°, the removal corner (`EventTransfer.removal_corner`); γ = 67.06°. P: the sector readout, input angles; the sign is the wall-naming convention (`LinkFlux.flux_swapped`). O: sector frames, and the PMNS sign relative to this naming. |
 | PMNS solar: `sin2_theta12` | `ConductionRule.lepton_rule`, `HalfTurnMixing.lepton_channels`, `HalfTurnAperture.in_cycle_lepton`. | D channel count 10 and share pi/10 (same cited readings as the quark pi/14). P probability reading for leptons. |
-| PMNS atmospheric: `sin2_theta23` | `FlavourInvariants.atmos_eq`, `PMNSGeometry.atmospheric_role_form`; `Theta23Wall.common_wall_cancels`. | P supplied strain formula. O generation-dependent current asymmetry; a common wall factor cancels. |
-| PMNS reactor: `sin2_theta13` | `FlavourInvariants.reactor_eq`, `PMNSGeometry.reactor_event_outlets`, `ConductionRule.readout_lepton_13`. | D three spatial outlets from the dressing's event law; D readout of the parallel path. P that a transfer out of the block is an event (shared with the dressing) and the sector readout. |
-| PMNS entries / J: `pmns_e11` through `pmns_e33`, `pmns_jarlskog` | `PMNS` exact unitarity; `PMNSIntervals.squared_entry_bounds`, `jarlskog_bounds`; `ReferenceFlavour.paper_on_rule`. | P angle formulas, reference-column/basis reading and CP orientation branch. O physical mass eigenstates and key/family map. |
+| PMNS atmospheric: `sin2_theta23` | `FlavorInvariants.atmos_eq`, `PMNSGeometry.atmospheric_role_form`; `Theta23Wall.common_wall_cancels`. | P supplied strain formula. O generation-dependent current asymmetry; a common wall factor cancels. |
+| PMNS reactor: `sin2_theta13` | `FlavorInvariants.reactor_eq`, `PMNSGeometry.reactor_event_outlets`, `ConductionRule.readout_lepton_13`. | D three spatial outlets from the dressing's event law; D readout of the parallel path. P that a transfer out of the block is an event (shared with the dressing) and the sector readout. |
+| PMNS entries / J: `pmns_e11` through `pmns_e33`, `pmns_jarlskog` | `PMNS` exact unitarity; `PMNSIntervals.squared_entry_bounds`, `jarlskog_bounds`; `ReferenceFlavor.paper_on_rule`. | P angle formulas, reference-column/basis reading and CP orientation branch. O physical mass eigenstates and key/family map. |
 | Charged-current outlet dressing: `vud_dressed` | `CKMDressing`, `CabibboDressing.q2_eq_frame_deficit`; `DressingChannels.dilation_three`. | P carrier/site axis identification and physical inheritance. D the common outlet scalar from Closure (`DressingInheritance.closure_contact_deficit`). O the undressed muon calibration and the event operator. |
 
 These formulas are comparison targets. Their interval proofs certify the
@@ -133,8 +133,8 @@ proved. It is not silently substituted for the CKM quartet invariant.
 
 | Result | Certificate | Physical boundary |
 | --- | --- | --- |
-| Universal charged generator in supplied sector frames | `FlavourCurrent.charged_in_mass_basis`, `lowering_in_mass_basis` | D Uu-adjoint Ud. Identifying the frames and current with physical catalogue modes is O. |
-| Neutral universal coefficient stays diagonal | `FlavourCurrent.neutral_in_mass_basis` | D for the stated complete unitary bases and common coefficients; not a radiative flavour-change amplitude theorem. |
+| Universal charged generator in supplied sector frames | `FlavorCurrent.charged_in_mass_basis`, `lowering_in_mass_basis` | D Uu-adjoint Ud. Identifying the frames and current with physical catalogue modes is O. |
+| Neutral universal coefficient stays diagonal | `FlavorCurrent.neutral_in_mass_basis` | D for the stated complete unitary bases and common coefficients; not a radiative flavor-change amplitude theorem. |
 | Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
 | Directed event J and completion | `EventTransfer.entry_of_class`, `corner_split`, `raw_isometry_iff`, `forward_completion` | The raw J is isometric only when all forward amplitudes vanish. FC is a supplied completion-order reading, not a selected full current. |
 | Reverse jump as a removal | `EventTransfer.two_step_class`, `jump_in_two_step`, `reverse_jump_in_two_step`, `two_step_minimal_card`, `two_step_not_all_jumps`, `removal_booking_iff`, `removal_corner`, `removal_size`; `PersistenceMechanics.EventCount.removal_subtracts_weight` | D: every two-step net displacement is class 1; its 32 minimal ones are the class-1 jumps (each 4 times). So the reverse jump's transitions are a strict subset of the two-step's. Removal subtracts, so the entry 0 ← 2 has weight |κ₀κ₂|² − |κ₁|² and Re(κ₀κ₁κ₂) = |κ₁|². `CKM.δ` is this corner. P: the weights are the sector readout used for every modulus (`ConductionRule.readout`). The sign of Φ is the wall-naming convention |
@@ -142,7 +142,7 @@ proved. It is not silently substituted for the CKM quartet invariant.
 | Mixed vector/node flux | `NodeHopPhase.mixed_flux`, `four_node_legs` | A common vector phase cancels. Opposite wall-side phases on four node legs leave conjugate(u1*u2)^2, or conjugate(u)^4 for equal inputs. The input phases and physical sector/basis map are open |
 | Period-21 test | `NodeHopPhase.clock_forbids_21`; `tools/node_hop_phase.py` | Advancing the 43-clock excludes a full 21-tick return. Native spinor and static-marker orbit tests supply no 21-cycle. The sum nu+sigma is a count |
 | Phase-selection tests | `NodeHopPhase.channel_phase_free`, `fourth_modulus_cos`; `tools/node_hop_phase.py` | Fixed-cost channel rate and admission ignore phase. An independent fourth modulus would fix cosine. Existing CKM modulus readouts are not independent inputs; node path, reference phase and reactive impedance laws remain open |
-| Weak refresh | `RefreshLabel.refresh_keeps_label` | D sign exchange keeps the paired-class label. It alone is not a flavour-changing event. |
+| Weak refresh | `RefreshLabel.refresh_keeps_label` | D sign exchange keeps the paired-class label. It alone is not a flavor-changing event. |
 | In-cycle word | `InCycleEvent.generation_shift_encode`, `selected_encode`, `companion_decodes` | D on the encoded states with a supplied record/companion. Native preparation, firing and amplitude are O. |
 | Three paired-class routes | `TransferGraph.three_types`, `PMAction.ReferenceRouting.direct_iff` | D reference-only incidence and one-wall distinctions. The carrier/wall/slot adjacency execution and physical family names are P/O. Refresh sign reversal is not a label shift. KA `MaximinRefresh` supplies balanced services, not timed event primitives. |
 | Pair orientation | `OrientationDoublet.classOrder_orientation`, `weak_classOrder` | D current bank encoding; the weak partner is the signed label, not pair orientation. |
@@ -150,7 +150,7 @@ proved. It is not silently substituted for the CKM quartet invariant.
 
 EP's `CatalogueSelection.radiative_template` permits a charged lepton of a
 different generation plus a photon by its labels. Physical mu to e gamma
-suppression is an [open current/mixing question](TODO.md#radiative-flavour-change).
+suppression is an [open current/mixing question](TODO.md#radiative-flavor-change).
 A label-only allowance is not a prediction of a nonzero amplitude or rate.
 
 ## Transfer selection after the amplitude-walk results
@@ -178,16 +178,16 @@ The canonical placement is KA `TypedModes`: spacetime spin and walls are separat
 | --- | --- | --- |
 | Alpha inverse | `PMSubstrate.geometricIndex`; CKM wrapper deleted. | Same value. Model bounds are computed certificates, not measured inputs. |
 | D, nu, sigma, chi, Delta | `PMSubstrate.E8Values`; local aliases deleted. | `ChordBranch` reads a count explicitly. `WolfensteinBar.apexDenominator` is a different scalar. |
-| Golden ratio | `FlavourConstants.φ` | Read by the geometric-J comparison (`CKM.pm3J`). The solar angle does not use it. |
+| Golden ratio | `FlavorConstants.φ` | Read by the geometric-J comparison (`CKM.pm3J`). The solar angle does not use it. |
 | Hypercharge | `CarrierRepresentation.carrierStandard.l/n`; local YL/Yn deleted. | `MassTermLaw` retains bilinear/insertion bookkeeping under its explicit event contract. |
 | Omitted-class set | `PMAction.GenerationEncoding.occupiedClasses` | Local pair-of-missing copy deleted; incidence proofs use this set. |
-| Spectral frames | `PMAction.FlavourEvolution.hamiltonian`, `LinkExpansion.genDiag` | `MassMixing` keeps frame-freedom theorems; duplicate matrix definitions deleted. These are not scalar particle masses. |
+| Spectral frames | `PMAction.FlavorEvolution.hamiltonian`, `LinkExpansion.genDiag` | `MassMixing` keeps frame-freedom theorems; duplicate matrix definitions deleted. These are not scalar particle masses. |
 | Matrix relabeling | `SelectionSymmetry.relabel` | Duplicate in `RelativeFrameCost` deleted. |
 | Comparison price | `RelativeFrameCost.frameCost` | Exact `workPrice` wrapper deleted; period billing uses the same cost directly. |
 | State probability weight | `PMAction.CommonResponse.nsq` | `Mixing.rowMass` deleted, equivalence to the norm-square sum proved; dressing reads `CKMDressing.q2`. |
 | Population balance | `CapacityPartitioning.bounded_backlog_zero_drift` | `GenerationPersistence` is now its policy application; duplicate growth proofs deleted. |
 | PMNS angle outputs | `PMNS.sineSquared` | Duplicate seven-form ledger and two geometric output definitions deleted. Role/form identities remain theorems. |
-| Measured comparison checks | `E8PConstants.FlavourDressingBenchmarks` in Experimental.lean | CKM row/column and Z/W benchmark checks moved out of src. No e8p row or scoring change. |
+| Measured comparison checks | `E8PConstants.FlavorDressingBenchmarks` in Experimental.lean | CKM row/column and Z/W benchmark checks moved out of src. No e8p row or scoring change. |
 
 Reactor role notes are owned by `PMNSGeometry.reactor_role_form`.
 
@@ -215,7 +215,7 @@ check downstream files with `./build.sh lean`, and run `./build.sh audit`.
 Generic `NodeElimination` and `ReferenceRouting` are now in PMAction;
 internal-axis `ExchangeAxis` counts are in PMConstants. Imports and theorem
 references use those canonical locations. No duplicate PMFlavor sources remain.
-`KronSeries` retains its flavour-specific comparison; generic network identities
+`KronSeries` retains its flavor-specific comparison; generic network identities
 remain in PMAction `KronReduction` and `NodeAmplitude`.
 
 ## Texture-zero mass ratio (retired 2026-12-08)

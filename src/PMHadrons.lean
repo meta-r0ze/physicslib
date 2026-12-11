@@ -20,7 +20,7 @@ import PMHadrons.ClosedHold
 import PMHadrons.EventPassages
 import PMHadrons.Values
 import PMHadrons.AxialCount
-import PMHadrons.SpinFlavour
+import PMHadrons.SpinFlavor
 import PMHadrons.StrongDressing
 import PMHadrons.ColemanGlashow
 

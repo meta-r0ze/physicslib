@@ -7,7 +7,7 @@ MinimalCube give both the N-Delta step and the reduction of (5/3)<Sigma_z> from 
 Single carrier: the plain-truncation Hamiltonian of tools/confined_walk.py (s = 0), ground doublet
 psi_up, psi_down. Interaction: V = kappa * sum_{i<j} sum_x sum_a alpha_a(x)^(i) alpha_a(x)^(j) (on-site
 contact, current-current alpha.alpha; the colour factor is absorbed in kappa). N and Delta are the
-symmetric spin-flavour states of three carriers in the ground orbital. First order: the energies
+symmetric spin-flavor states of three carriers in the ground orbital. First order: the energies
 (Delta - N per kappa) and the axial charge through the one-carrier-excited states (G = sum over the
 other modes |m><m|/(E0 - E_m), with or without the negative-energy modes). kappa is fixed by
 Delta - N = 294 MeV for an assumed E0 in MeV (313 = m_N/3, 362 = the constituent-form fit).
@@ -16,7 +16,7 @@ Result (n = 3, 4): the contact term fixed by N-Delta does not lower g_A. With po
 intermediate states only its first-order change is zero; with the negative-energy (pair) states it
 raises g_A (n = 3: 1.377 -> 1.43). kappa is 11-17 in lattice units, so first order is only
 indicative. The g_A excess is not this interaction; the candidates left are the pion emission space
-(PMHadrons SpinFlavour: a static pion self-energy -K sum G^2 also splits N and Delta) and the
+(PMHadrons SpinFlavor: a static pion self-energy -K sum G^2 also splits N and Delta) and the
 centre-of-mass projection.
 
 Usage: python3 tools/three_carrier_contact.py   (needs numpy)
@@ -64,10 +64,10 @@ def run(n,include_neg=True):
   P=sum(np.kron(m[x,a],m[x,a]) for x in range(V) for a in range(3))   # pair energy op (spin⊗spin), kappa=1
   T=sum(np.kron(t[x,a],m[x,a]) for x in range(V) for a in range(3))   # first carrier: Sz G M ; second: M
   return e0,P,T,g,Sz
-# three-quark spin-flavour space: each carrier (spin s, flavour f); basis index s*2+f ; f: 0=u,1=d
-def op1(A,k):  # A acts on carrier k's (spin,flavour) 4-dim
+# three-quark spin-flavor space: each carrier (spin s, flavor f); basis index s*2+f ; f: 0=u,1=d
+def op1(A,k):  # A acts on carrier k's (spin,flavor) 4-dim
   mats=[np.eye(4)]*3; mats[k]=A; return np.kron(np.kron(mats[0],mats[1]),mats[2])
-def op2spin(P,k,l): # P acts on spins of carriers k,l (4x4 in s_k⊗s_l), identity on flavours
+def op2spin(P,k,l): # P acts on spins of carriers k,l (4x4 in s_k⊗s_l), identity on flavors
   # build in full 64-dim
   D=np.zeros((64,64),complex)
   for i in range(64):
@@ -75,7 +75,7 @@ def op2spin(P,k,l): # P acts on spins of carriers k,l (4x4 in s_k⊗s_l), identi
       a=np.base_repr(i,4).zfill(3); b=np.base_repr(j,4).zfill(3)
       qi=[int(c) for c in a]; qj=[int(c) for c in b]
       if any(qi[r]!=qj[r] for r in range(3) if r not in (k,l)): continue
-      if qi[k]%2!=qj[k]%2 or qi[l]%2!=qj[l]%2: continue  # flavour conserved
+      if qi[k]%2!=qj[k]%2 or qi[l]%2!=qj[l]%2: continue  # flavor conserved
       si=(qi[k]//2)*2+(qi[l]//2); sj=(qj[k]//2)*2+(qj[l]//2)
       D[i,j]=P[si,sj]
   return D
@@ -83,7 +83,7 @@ sz=np.diag([1,-1]); t3=np.diag([1,-1])
 Sz1=np.kron(sz,np.eye(2)); T3=np.kron(np.eye(2),t3)
 Sym=sum(np.eye(64)[[int(''.join(str(c) for c in p),4) for p in [[q[pp] for pp in perm] for q in [list(map(int,np.base_repr(i,4).zfill(3))) for i in range(64)]]]] for perm in itertools.permutations(range(3)))/6
 def states():
-  # symmetric spin-flavour states; total Sz=+1/2, charge: proton (uud) ; find N (S=1/2) and Delta (S=3/2)
+  # symmetric spin-flavor states; total Sz=+1/2, charge: proton (uud) ; find N (S=1/2) and Delta (S=3/2)
   sx=np.array([[0,1],[1,0]]); sy=np.array([[0,-1j],[1j,0]])
   S=[sum(op1(np.kron(s/2,np.eye(2)),k) for k in range(3)) for s in (sx,sy,sz)]
   S2=sum(a@a for a in S)

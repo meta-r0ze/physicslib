@@ -1,20 +1,20 @@
 import PMAction.ControllerHamiltonian
-import PMFlavor.NativeFlavourPropagation
+import PMFlavor.NativeFlavorPropagation
 
 /-!
 # An orthonormal family of the three actual light branches exists
 
-Choose one normalized light spinor per diagonal flavour slot, then transport
-the family through the Hermitian link's complete unitary basis. Distinct flavour
+Choose one normalized light spinor per diagonal flavor slot, then transport
+the family through the Hermitian link's complete unitary basis. Distinct flavor
 slots make the columns orthogonal even for degenerate energies. Thus the
 preparation hypotheses in the native propagation theorems are satisfiable for
-every regular supplied Hermitian three-flavour link. This is state existence,
+every regular supplied Hermitian three-flavor link. This is state existence,
 not a physically admitted preparation protocol or a selection of the link.
 -/
 noncomputable section
 set_option synthInstance.maxSize 512
-namespace PMFlavor.LightFlavourPreparation
-open Matrix PMAction PMAction.FlavourWallReduction
+namespace PMFlavor.LightFlavorPreparation
+open Matrix PMAction PMAction.FlavorWallReduction
 
 private def normalized (v : WallDispersion.Ix → ℂ) :=
   (((Real.sqrt (CommonResponse.nsq v))⁻¹ : ℝ) : ℂ) • v
@@ -99,4 +99,4 @@ theorem light_frame_exists (k : Fin 3 → ℝ) (δ : ℝ) (Y : Matrix (Fin 3) (F
       (normalized_ne_zero (v j) (hv j)) _ (hw j)).2
 
 
-end PMFlavor.LightFlavourPreparation
+end PMFlavor.LightFlavorPreparation

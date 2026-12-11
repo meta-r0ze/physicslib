@@ -23,14 +23,14 @@ scales. Likewise the electric readout at zero momentum and the weak mixing on th
 the readings this principle suggests, not derived matching rules.
 
 **Test against the alternatives.** If the colour formula `0.11799 < A < 0.11800`
-(`ColourReference.strong_from_payload`) is `α_s(μ)`, one-loop running with five flavours
+(`ColourReference.strong_from_payload`) is `α_s(μ)`, one-loop running with five flavors
 (`b₀ = 23/3`) gives the implied `α_s(M_Z) = 1/(1/A - (b₀/2π) log(μ/M_Z))`, compared with
 the e8p strong-coupling reference:
 * `at_Z`: `μ = M_Z` gives `A` itself, within `0.012σ`;
 * `at_W`: `μ = M_W` implies `α_s(M_Z) < 0.1162`, more than `2σ` low;
 * `at_H`: `μ = m_H` implies `> 0.1227`, more than `5σ` high;
 * `at_v`: `μ = v` implies `> 0.1296`, more than `12σ` high.
-Among the scales the reference generates, only the `Z` fits. One-loop, five-flavour running is a
+Among the scales the reference generates, only the `Z` fits. One-loop, five-flavor running is a
 stated approximation (the top threshold matters only for `v`, where the exclusion is large).
 
 The measured comparison proofs are in `tools/e8p/E8PConstants/PMConstants/ScaleComparisons.lean`.
@@ -80,7 +80,7 @@ theorem neutral_broken_iff (a : ℝ) (z : ℂ) (b : ℝ) :
   · rintro ⟨rfl, h⟩
     exact ⟨rfl, Or.inl fun e => h (by linarith)⟩
 
-/-- The `α_s(M_Z)` implied if the colour value `A` is read at `μ` (one loop, five flavours). -/
+/-- The `α_s(M_Z)` implied if the colour value `A` is read at `μ` (one loop, five flavors). -/
 def implied (zAnchor A μ : ℝ) : ℝ := 1 / (1 / A - 23 / (6 * Real.pi) * Real.log (μ / zAnchor))
 
 lemma b_bounds : 23 / (6 * 3.15) < 23 / (6 * Real.pi) ∧ 23 / (6 * Real.pi) < 23 / (6 * 3.14) := by

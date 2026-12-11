@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 
 /-!
-# The variational obligation behind a positive flavour-transfer rate
+# The variational obligation behind a positive flavor-transfer rate
 
 Paper IV writes the dissipation density as impedance × mismatch × flux.
 For fixed positive impedance and mismatch this is strictly increasing in flux.
@@ -10,7 +10,7 @@ It does not select a positive admittance by unconstrained minimization. With a
 required-work/period constraint it selects the least permitted throughput.
 Deriving that work from a physical update, and relating flux to an amplitude,
 are separate obligations. The squared-amplitude version has the same zero-flux
-unconstrained minimum. No particular flavour ratio is postulated here.
+unconstrained minimum. No particular flavor ratio is postulated here.
 -/
 namespace PMFlavor.TransitionSelection
 

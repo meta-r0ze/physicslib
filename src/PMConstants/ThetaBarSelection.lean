@@ -17,8 +17,8 @@ mass phase:
 mass phase `e^{−inα}` times a nonnegative weight `w n` computed with the masses made real and
 positive. On the substrate this is derived with the winding read as the transfer count
 (`PMAction.WallTransfer`): chirality changes only by carriers moving between the two walls
-(Conservation, `chirality_change`); a flavour-blind background moves the same number `n` in every
-flavour (`flavour_blind_transfer`); and fermion statistics make the amplitude of those moves through
+(Conservation, `chirality_change`); a flavor-blind background moves the same number `n` in every
+flavor (`flavor_blind_transfer`); and fermion statistics make the amplitude of those moves through
 `M` carry `(det M)ⁿ`, phase `n·arg det M` (`history_factor`, `FermionFlip.winding_phase`). With real
 positive masses the factor is positive, so `w n ≥ 0`. The transfer count is itself a continuous
 integer charge on invertible histories (`SubstrateCharge`), so Lüscher's charge is not needed.

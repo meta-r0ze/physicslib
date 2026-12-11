@@ -15,7 +15,7 @@ What Flavor is: OVERVIEW. Status of the six inputs:
 Everything else Flavor exports is a function of these seven: the CKM matrix (`CKM.ckm`), the
 Wolfenstein and barred pairs, the triangle angles and `J` are exact algebra on them (`Wolfenstein`,
 `WolfensteinBar`, `TriangleAngles`, `TriangleGamma`); the PMNS phase is the sum rule on the three
-lepton entries (`ReferenceFlavour`). So the status of any exported value is the worst status of the
+lepton entries (`ReferenceFlavor`). So the status of any exported value is the worst status of the
 rows it reads. The supplied row is lepton 23, read only by PMNS outputs.
 
 **Status (2026-12-10).** Six of seven rows are paths or derived; the phase's size is derived. What
@@ -34,7 +34,7 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   Flavor's remaining aperture question is why the promotion uses one cell's envelope
   (`PromotionPath.vcb_eq`); the conductance formulas are unchanged.
 - **The lepton 23 balance.** The lepton 23 entry is a balance, not a path: maximal `1/2 = 1/χ`
-  (`PMNSGeometry.bareBisection`, the μ-τ balance of the sum rule `ReferenceFlavour.paper_on_rule`)
+  (`PMNSGeometry.bareBisection`, the μ-τ balance of the sum rule `ReferenceFlavor.paper_on_rule`)
   plus a share `π/42`. Derive the balance, then the share (`42` reads as `2(ν + σ)` or `T − 1`;
   a common wall multiplier cancels, `Theta23Wall.common_wall_cancels`). Lead (2026-12-10): the
   observable is the μ–τ asymmetry `2 sin²θ₂₃ − 1 = π/21` (`Theta23Wall.asym_is_theta23`), a
@@ -46,11 +46,11 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   `GenerationCurrent`, the family order is FC `MassHop.ladder_order`). Whether the observed matrix is `J` or `U_uᴴ J U_d`
   (`ReferenceSelection.invariant_cost_tie`, `NativeMassBasis.diagonalizes_link`); the wire's three
   coordinates as generation keys (`OtherWallFlipEvent`, `CyclicSeesaw`); the PMNS row/column map
-  (`ReferenceFlavour.reference_omitted_pair_balance`, FC `MassHop.ladder_order`). Tests so far:
+  (`ReferenceFlavor.reference_omitted_pair_balance`, FC `MassHop.ladder_order`). Tests so far:
   the frames alone do not give the CKM (|Vub/Vcb| = sqrt(mu/mc) = 0.045 against 0.093); the same
   wire in both sectors gives |V| near the identity (`tools/wire_tier_check.py`); GST matches
   `CKM.s12` at a relative phase 85.1 degrees. Lead for the PMNS sign (2026-12-10): the lepton
-  balance is the fixed point of the reference-omitted exchange (`ReferenceFlavour`), and that
+  balance is the fixed point of the reference-omitted exchange (`ReferenceFlavor`), and that
   exchange reverses the incidence orientation (`LinkFlux.reference_omitted_exchange_reverses_orientation`).
   If the lepton readout frame is the exchanged one relative to the quark frame, `J_PMNS` has the
   opposite sign to `J_CKM` under one wall naming: the negative-sine branch, as the data prefer.
@@ -68,7 +68,7 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   only says which events are called matter; the positive branch names the reference wall's forward
   events matter, the same naming PMCosmology's baryon sign uses (`Downstream.pmJ_pos`). Open: apply
   the same removal booking to the lepton sector once the PMNS row/column map is fixed (Frames, above),
-  and compare with the sum-rule phase (`ReferenceFlavour`).
+  and compare with the sum-rule phase (`ReferenceFlavor`).
 - The undressed muon calibration of the outlet scalar. The common scalar on the admitted quark
   channels follows from Closure (`DressingInheritance.closure_contact_deficit`); why the muon
   strength carries no outlet factor is the application reading (on-axis refresh,
@@ -79,7 +79,7 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
 Each item names the KA work it waits on (KA TODO, "What Flavor needs").
 
 - **Admission and completion** (KA: sector admission, receiver contract). Admit the current between
-  catalogue modes (`FlavourCurrent.charged_in_mass_basis`, `WeakCurrentBridge.modelCurrent_eq_PL`);
+  catalogue modes (`FlavorCurrent.charged_in_mass_basis`, `WeakCurrentBridge.modelCurrent_eq_PL`);
   a complete readout or unitary completion (`EventTransfer.raw_isometry_iff`,
   `forward_completion`); the companion update of the in-cycle word (`InCycleEvent.selected_encode`).
 - **Transfer workload** (KA: node machine, workload × width). Derive a positive required workload

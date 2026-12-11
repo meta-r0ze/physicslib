@@ -4,15 +4,15 @@ import PMConstants.ElectroweakBounds
 /-!
 # The strong-coupling running test to the tau mass
 
-The paper runs `α_s` from the Z mass to the tau mass with one-loop `β₀ = 9` (three flavours)
+The paper runs `α_s` from the Z mass to the tau mass with one-loop `β₀ = 9` (three flavors)
 across the whole interval, then multiplies by `15/16` ("sterile channel").
 
-* Flavour thresholds enter as hypotheses (positive log intervals `L₁`, `L₂`). A colour count has
+* Flavor thresholds enter as hypotheses (positive log intervals `L₁`, `L₂`). A colour count has
   no scale-free value of its own; only ratios of colour counts persist
   (`PMFermionConstants.ReadoutScale`), so no absolute quark mass is available to place a threshold,
   here or above. `PMHadrons.StrongDressing` now derives the thresholds from the rows at one common
   colour scale `μ*` and gives the `α_s^(3)(m_τ)` interval.
-* `three_flavours_inflate`: for any positive log intervals, using three flavours throughout
+* `three_flavors_inflate`: for any positive log intervals, using three flavors throughout
   gives a strictly smaller `α_s⁻¹` (larger `α_s`) at the tau mass than the threshold law.
   The excess is `(1/2π)((4/3)L₁ + (2/3)L₂)`.
 * `uniform_factor_scale_free`: a multiplicative `15/16` changes the coupling by the same
@@ -32,15 +32,15 @@ def invThreshold (a L₁ L₂ : ℝ) : ℝ :=
 
 def invThree (a L₁ L₂ : ℝ) : ℝ := 1/a - 9/(2*Real.pi) * (L₁ + L₂)
 
-theorem three_flavours_excess (a L₁ L₂ : ℝ) :
+theorem three_flavors_excess (a L₁ L₂ : ℝ) :
     invThreshold a L₁ L₂ - invThree a L₁ L₂ =
       (1/(2*Real.pi)) * ((4/3)*L₁ + (2/3)*L₂) := by
   unfold invThreshold invThree; ring
 
-theorem three_flavours_inflate {a L₁ L₂ : ℝ} (h1 : 0 < L₁) (h2 : 0 < L₂)
+theorem three_flavors_inflate {a L₁ L₂ : ℝ} (h1 : 0 < L₁) (h2 : 0 < L₂)
     (hpos : 0 < invThree a L₁ L₂) :
     1 / invThreshold a L₁ L₂ < 1 / invThree a L₁ L₂ := by
-  have hx := three_flavours_excess a L₁ L₂
+  have hx := three_flavors_excess a L₁ L₂
   have hp : 0 < (1/(2*Real.pi)) * ((4/3)*L₁ + (2/3)*L₂) := by positivity
   apply one_div_lt_one_div_of_lt hpos
   linarith

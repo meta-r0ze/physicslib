@@ -1,7 +1,7 @@
-import PMHadrons.SpinFlavour
+import PMHadrons.SpinFlavor
 
 /-! **Construction (slow kernel check; outside the `src/` library globs).** Check it on its own:
-`lake env lean tools/slow/SpinFlavourDC.lean`.
+`lake env lean tools/slow/SpinFlavorDC.lean`.
 
 With `G^{ia} = Σ_q σ^i_q τ^a_q / 4` on the 64 three-carrier states (`AxialCount`):
 
@@ -14,7 +14,7 @@ Imaginary Pauli matrices are written `σ_y = iK` with `K` real; each `y` factor 
 double commutator carries `(−1)^{#y}` (`sgn`).
 -/
 
-namespace PMHadrons.SpinFlavour
+namespace PMHadrons.SpinFlavor
 open PMHadrons.AxialCount
 
 /-! ## The double commutator -/
@@ -85,4 +85,4 @@ theorem dc_nucleon_only :
   rw [dc_full, A, axial_count]
   decide +kernel
 
-end PMHadrons.SpinFlavour
+end PMHadrons.SpinFlavor

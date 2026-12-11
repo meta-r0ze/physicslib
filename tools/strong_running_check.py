@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive the three-flavour strong coupling at the tau mass from the E8 inputs.
+"""Derive the three-flavor strong coupling at the tau mass from the E8 inputs.
 
 No measured constant is used in src/.  This comparison tool takes only the E8
 strong coupling at the Z, the E8 tree Z mass, and the E8 colour rows.  The
@@ -221,7 +221,7 @@ def solve_thresholds(mu_star, alpha_mz, mz, h=mp.mpf('0.005'), iters=8):
 
 def alphas_mtau(alpha_mz, mz, mb, mc, h=mp.mpf('0.001')):
     """alpha_s^(nf=3) at m_tau.  Cross b and c thresholds, then run the
-    three-flavour coupling to m_tau (belt: m_c may lie below m_tau, so the last
+    three-flavor coupling to m_tau (belt: m_c may lie below m_tau, so the last
     leg can run upward; this is the standard nf=3 scheme at the tau scale)."""
     x_tau = mp.log(mz / TAU_GEV)
     x, a, nf = mp.mpf(0), alpha_mz / mp.pi, 5

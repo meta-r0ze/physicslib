@@ -15,7 +15,7 @@ gluing into an even unimodular lattice reduces to this by a triality in one sect
 `E₈` shifts both walls by the same class `a`, and a root of either `D₄` shifts neither.
 
 * `root_move_conserves`: `(b + a) + (c + a) = b + c`. Every root move conserves the generation
-  label. A flavour link built from root moves is diagonal in generation, and up- and down-type
+  label. A flavor link built from root moves is diagonal in generation, and up- and down-type
   links built that way give no mixing.
 * `single_wall_shift`: shifting one wall by `a` moves the label by `a`. Such a move is not an `E₈`
   vector; it is a minimal vector of one `D₄*` nontrivial class, a carrier.
