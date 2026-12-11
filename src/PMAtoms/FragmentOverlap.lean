@@ -15,7 +15,7 @@ hadron `PMHadronsDecay.BoundStateOverlap` / `Emission`:
 ```
 
 where the boundary factor is the collective **barrier** (`PMAtoms.barrierRate barrier =
-exp(−barrier)`; the α barrier is `CollectiveE8.alphaBarrier_eq = 43`, fission
+exp(−barrier)`; the α barrier is `CollectiveE8.alphaBarrierShellPreformed`, fission
 `fissionBarrier_eq = 43/6`), and the overlap is the fragment configuration against the parent
 nucleus.
 

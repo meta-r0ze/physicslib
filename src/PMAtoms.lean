@@ -35,7 +35,6 @@ import PMAtoms.LatticeCharge3
 import PMAtoms.LatticeCharge3Energy
 import PMAtoms.NuclearPacking3D
 import PMAtoms.NuclearDeformation
-import PMAtoms.ShapePotential
 import PMAtoms.NuclearRegime
 import PMAtoms.NuclearLedger
 import PMAtoms.BetaDecay

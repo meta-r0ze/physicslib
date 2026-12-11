@@ -10,7 +10,8 @@ import Mathlib.Tactic
 
 Two E8 barrier scales are used:
 
-* alpha: the barrier `Δ = 43 m_e` (a count, not a duration)
+* alpha: the width uses `alphaBarrierShellPreformed`, which is `alphaBarrierGeiger` plus
+  the daughter-shell preformation term
 * fission: the shell weight `Δ/(D+χ) = 43/6 m_e`
 
 The absolute time unit / attempt frequency is still an open E8 input; these are
@@ -21,32 +22,16 @@ noncomputable section
 namespace PMAtoms
 open PMElementaryParticles PMHadrons
 
-/-- Alpha barrier: `Δ`. -/
-def alphaBarrier : ℝ := (PMSubstrate.E8Values.Delta : ℝ)
-theorem alphaBarrier_eq : alphaBarrier = 43 := by
-  norm_num [alphaBarrier, PMSubstrate.E8Values.Delta_eq]
-
 /-- Fission barrier `shellWeight = Δ/(D+χ)`. -/
 def fissionBarrier : ℝ := shellWeight
 theorem fissionBarrier_eq : fissionBarrier = 43 / 6 := by
   rw [fissionBarrier, shellWeight_eq]
-
-/-- Alpha channel with the E8 `Δ` barrier. -/
-noncomputable def alphaChannelE8 (p : Nuclide) : CollectiveChannel :=
-  { mass := nuclearMassPackingShellPaired (p.Z - 2) (p.N - 2) +
-      nuclearMassPackingShellPaired 2 2
-    barrier := alphaBarrier }
 
 /-- Fission channel with the E8 shell-weight barrier. -/
 noncomputable def fissionChannelE8 (_p f1 f2 : Nuclide) : CollectiveChannel :=
   { mass := nuclearMassPackingShellPaired f1.Z f1.N +
       nuclearMassPackingShellPaired f2.Z f2.N
     barrier := fissionBarrier }
-
-theorem alphaChannelE8_totalMass (p : Nuclide) :
-    (alphaChannelE8 p).totalMass =
-      nuclearMassPackingShellPaired (p.Z - 2) (p.N - 2) +
-        nuclearMassPackingShellPaired 2 2 + alphaBarrier := rfl
 
 theorem fissionChannelE8_totalMass (p f1 f2 : Nuclide) :
     (fissionChannelE8 p f1 f2).totalMass =
@@ -69,13 +54,6 @@ noncomputable def alphaQ (p : Nuclide) : ℝ :=
   nuclearMassPackingShellPaired p.Z p.N -
     nuclearMassPackingShellPaired (p.Z - 2) (p.N - 2) -
       nuclearMassPackingShellPaired 2 2
-
-/-- Alpha channel with the Geiger–Nuttall E8 barrier. -/
-noncomputable def alphaChannelGeiger (p : Nuclide) : CollectiveChannel :=
-  { mass := nuclearMassPackingShellPaired (p.Z - 2) (p.N - 2) +
-      nuclearMassPackingShellPaired 2 2
-    barrier := alphaBarrierGeiger p.Z (alphaQ p) }
-
 
 /-! ## Daughter-shell alpha preformation
 
@@ -158,19 +136,6 @@ theorem alphaBarrierShellPreformed_eq_log (p : Nuclide) :
   rw [log_alphaPreformationShell]
   unfold alphaBarrierShellPreformed
   ring
-
-/-- Alpha channel with daughter-shell preformation. -/
-noncomputable def alphaChannelShellPreformed (p : Nuclide) : CollectiveChannel :=
-  { mass := nuclearMassPackingShellPaired (p.Z - 2) (p.N - 2) +
-      nuclearMassPackingShellPaired 2 2
-    barrier := alphaBarrierShellPreformed p }
-
-theorem alphaChannelShellPreformed_totalMass (p : Nuclide) :
-    (alphaChannelShellPreformed p).totalMass =
-      nuclearMassPackingShellPaired (p.Z - 2) (p.N - 2) +
-        nuclearMassPackingShellPaired 2 2 +
-          alphaBarrierShellPreformed p := rfl
-
 
 /-- Closure hindrance: at a magic daughter (`d=0`) all `ν=16` active channels
 are blocked; distance `d` opens them as `ν/(d+1)`. -/
