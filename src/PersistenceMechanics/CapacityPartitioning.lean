@@ -66,6 +66,27 @@ theorem global_budget {w : I → ℝ} {C h : J → ℝ} {s : I → J → ℝ} (h
         rw [hw, Finset.sum_add_distrib]
     _ ≤ ∑ j, C j := Finset.sum_le_sum fun j _ => hf.fits j
 
+/-- **Capacity from levels.** `k` reserved levels of one unit each need at least `k · unit` of
+capacity. Capacity is what a subsystem reserves; service is what it occupies. The occupied amount
+can be anything up to that. A mass reading reads occupation, not reservation. -/
+theorem capacity_of_levels {k : ℕ} (unit C : ℝ) (hunit : 0 ≤ unit)
+    (levels : Fin k → ℝ) (hlev : ∀ i, levels i = unit)
+    (hC : ∑ i, levels i ≤ C) :
+    (k : ℝ) * unit ≤ C := by
+  have _ : 0 ≤ unit := hunit
+  have h : ∑ i, levels i = (k : ℝ) * unit := by
+    simp [hlev]
+  rwa [h] at hC
+
+/-- **Occupied never exceeds reserved.** With `k` reserved levels of one unit each, the occupied
+amount is at most `k · unit`. -/
+theorem occupied_le_reserved {k : ℕ} (unit : ℝ) (occ : Fin k → ℝ)
+    (hocc : ∀ i, 0 ≤ occ i ∧ occ i ≤ unit) :
+    ∑ i, occ i ≤ (k : ℝ) * unit := by
+  calc ∑ i, occ i ≤ ∑ _i : Fin k, unit :=
+        Finset.sum_le_sum fun i _ => (hocc i).2
+    _ = (k : ℝ) * unit := by simp
+
 /-- **Subsystem count.** With equal capacity `Cc > 0` there are at least
 `(∑ w + ∑ h)/Cc` subsystems. -/
 theorem count_lower_bound {w : I → ℝ} {h : J → ℝ} {s : I → J → ℝ} {Cc : ℝ} (hC : 0 < Cc)

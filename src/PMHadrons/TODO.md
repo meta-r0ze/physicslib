@@ -51,6 +51,11 @@ Open, in order:
    is aligned in some component, so the nucleon reserves the same 9 levels as the Δ, and the mass
    counts occupancy (9/2 vs 9 lines). Derive the reserved-vs-occupied split from Capacity
    Partitioning before writing the Δ ledger. The Δ − N residual (+6% against Breit–Wigner) is item 1(d).
+   Bridge in place (`capacity_of_levels`, `occupied_le_reserved`, `alignedPairs`). Reading under
+   test: the nucleon reserves the Δ's 9 spin levels and occupies 9/2; the Δ occupies all 9 in the
+   same reservation, 18.1 lines ≈ 1251 MeV against 1232 (Breit–Wigner, +1.5%). A pion's pair is pure
+   spin-0, so it reserves no spin levels and the ρ adds 9 (`held_state_new_line`). Next: write the Δ
+   ledger as the nucleon ledger with spin occupation 9.
 4. **One unit shared over rows** (`symmetric_share`, in PersistenceMechanics): the pion's
    `1/(ν−χ)`, K⁰'s `χπ/(ν−χ)`, the `1/D` in the proton's `D + 1/D`.
 5. **Two currencies are two systems** (substrate per-cell Toll/Margin vs FC's interface reflection

@@ -249,7 +249,9 @@ theorem pion0_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.Pr
 /-- **The nucleon's line count two ways.** Its interface carries the cone's phase `Delta` per tick;
 three part lines leave at most `3 pi` of slack, so the binding needs `ceil((Delta - 3 pi)/pi) = 11`
 lines of its own (`NucleonInterface.nucleon_binding_capacity`): `3 + 11 = 14`, the line count of
-its mass (`proton_lines`). -/
+its mass (`proton_lines`). The 14 lines count occupation (the mass phase, `⌈13.59⌉`); reservation
+by encoding is at least 3 part + 9 spin + binding levels
+(`CapacityPartitioning.capacity_of_levels`, `PairSubRecord.held_states_need_levels`). -/
 theorem nucleon_binding_lines :
     ⌈((PMSubstrate.E8Values.Delta : ℝ) - 3 * Real.pi) / Real.pi⌉₊ = 11 ∧
       3 + 11 = lines CompositeMasses.proton := by

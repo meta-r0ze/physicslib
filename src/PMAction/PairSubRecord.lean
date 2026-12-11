@@ -127,4 +127,14 @@ theorem singlet_pair_contact {Q M : Type*} (q : Fin singletPairStates → Q)
   exact @PersistenceMechanics.ReversibleEncoding.one_state_no_metadata
     (Fin singletPairStates) Q M hunique q m
 
+
+/-- **Aligned pairs from the spin dot sum.** For three spin-½ parts, `Σσᵢ·σⱼ + 3` over four counts
+the pairs that are aligned. The nucleon (total spin ½, `Σσᵢ·σⱼ = −3`) has `3/2`; the Δ (spin 3/2,
+`+3`) has `3`. A spin-0 pair holds no orientation, so held spin is `3 · alignedPairs` lines in a
+baryon: nucleon `9/2`, Δ `9`. The zero `Σσᵢ·σⱼ = 0` is not a pair state. -/
+def alignedPairs (spinDotSum : ℚ) : ℚ := (spinDotSum + 9) / 4
+
+theorem alignedPairs_neg3 : alignedPairs (-3) = 3 / 2 := by norm_num [alignedPairs]
+theorem alignedPairs_pos3 : alignedPairs 3 = 3 := by norm_num [alignedPairs]
+
 end PMAction.PairSubRecord

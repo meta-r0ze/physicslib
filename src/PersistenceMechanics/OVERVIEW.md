@@ -63,7 +63,7 @@ clock-ring instance is `PMElementaryParticles.CapacityLedger`. (Compiled.)
 
 | Rule | Canonical inputs | Additional checked consequences |
 | --- | --- | --- |
-| CapacityPartitioning | Finite tasks/workers, work, capacities, overhead, nonnegative complete service | `feasible_iff` relates structure and conjunction forms; `no_allocation_under_overload`; `feasible_family`; `feasible_with_idle_capacity`. |
+| CapacityPartitioning | Finite tasks/workers, work, capacities, overhead, nonnegative complete service | `feasible_iff` relates structure and conjunction forms; `no_allocation_under_overload`; `feasible_family`; `feasible_with_idle_capacity`; `capacity_of_levels`, `occupied_le_reserved`. |
 | ReversibleEncoding | A coarse description and retained metadata | `encode_injective_iff_decoder`; `fiber_card_eq` equates subtype and Finset fibre counts; `remainder_capacity`; `metadata_relabel`; `relativeEquiv` and its explicit inverse. |
 | ImpedanceMatching | A specified positive-real source/load law, incident load and reserve | `reflected`, `transmitted`, `Admissible`; `transmission_formula`, `transmission_bounds`, `zero_reserve_iff`, `mismatch_within_budget`. |
 
