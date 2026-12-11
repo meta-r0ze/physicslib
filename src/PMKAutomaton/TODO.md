@@ -111,7 +111,7 @@ The node is a composite (`NodeInterface`); close one subsystem at a time, K3 adj
 
 - **Event transport.** Supply the event-to-service/operator intertwiner, the primitive-to-walk clock and the selected transport mode/lift before computing a cycle phase; elapsed service slots alone do not select a phase.
 
-- **Adjacency execution.** Construct the class-to-service/operator map and admitted joint execution identifying the class-2 first slot with reference maintenance (or its successor), and the class-1 path with one node entry and one exit.
+- **Adjacency execution.** The crossing count is derived (`NodeBoundary.legs`: 0, 1, 2 for classes 0, 2, 1). Open: derive that the node's interior is the reference's wall side (the domain wall as the node's impedance boundary).
 
 - **Typed-sector decay contract.** The reference/current contract and event price of a typed-sector
   decay (the shape is PMAction `CompositeTransition`; the channel is a

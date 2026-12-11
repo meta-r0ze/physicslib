@@ -22,7 +22,7 @@ amplitude `1` for no change and `κ c` for the change that uses a carrier of cla
 * `reverse_zero`: one event does not make the reverse change; that is the conjugate event (`Jᴴ`).
 * `weak_carrier_entry`: the change through the reference's class `0` (labels `2 → 1`) uses the weak
   carrier itself (`PMFlavor.GenerationWeak.weak_carrier_is_vector`, `weak_edge_false`), and it is
-  the in-cycle transfer (`TransferGraph.inCycle_iff`).
+  the in-cycle transfer (`PMKAutomaton.NodeBoundary.inCycle_iff`).
 * `node_entries`: the changes through classes `1` and `2` (`0 → 2` and `1 → 0`) need a spinor carrier
   (`PMFlavor.GenerationWeak.heavy_edges_spinor`), which only the reference node supplies (`TransferGraph`).
 
@@ -139,15 +139,15 @@ theorem diag_one (g : Fin 3) : J κ g g = 1 := by
 
 /-- **The weak carrier's own change:** through class `0`, labels `2 → 1`, in the cycle. -/
 theorem weak_carrier_entry :
-    J κ 1 2 = κ 0 ∧ (TransferGraph.InCycle 0) ∧ ((2 : Fin 3) - 1 = 1) := by
-  exact ⟨rfl, (TransferGraph.inCycle_iff 0).2 rfl, by decide⟩
+    J κ 1 2 = κ 0 ∧ (PMKAutomaton.NodeBoundary.InCycle 0) ∧ ((2 : Fin 3) - 1 = 1) := by
+  exact ⟨rfl, (PMKAutomaton.NodeBoundary.inCycle_iff 0).2 rfl, by decide⟩
 
 /-- **The node changes:** through classes `1` (`0 → 2`) and `2` (`1 → 0`), out of the cycle. -/
 theorem node_entries :
-    J κ 2 0 = κ 1 ∧ J κ 0 1 = κ 2 ∧ ¬ TransferGraph.InCycle 1 ∧ ¬ TransferGraph.InCycle 2 := by
+    J κ 2 0 = κ 1 ∧ J κ 0 1 = κ 2 ∧ ¬ PMKAutomaton.NodeBoundary.InCycle 1 ∧ ¬ PMKAutomaton.NodeBoundary.InCycle 2 := by
   refine ⟨rfl, rfl, ?_, ?_⟩
-  · rw [TransferGraph.inCycle_iff]; decide
-  · rw [TransferGraph.inCycle_iff]; decide
+  · rw [PMKAutomaton.NodeBoundary.inCycle_iff]; decide
+  · rw [PMKAutomaton.NodeBoundary.inCycle_iff]; decide
 
 /-! ## The actual weak refresh -/
 

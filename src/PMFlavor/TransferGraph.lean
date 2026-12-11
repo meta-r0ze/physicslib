@@ -1,10 +1,9 @@
-import PMConstants.ExchangeAxis
+import PMKAutomaton.NodeBoundary
 import PMFlavor.ExchangeConventions
 import PMFlavor.ExchangeChirality
-import PersistenceMechanics.InformationTransfer
 
 /-!
-**Status (2026-11).** `inCycle_iff` is a carrier fact. Reading "the other two transfers change the
+**Status (2026-11).** `PMKAutomaton.NodeBoundary.inCycle_iff` is a carrier fact. Reading "the other two transfers change the
 channel type and cross the reference node" from it uses the lepton-axis rule on wire carriers, which the
 2026-11 correction withdraws (`ExchangeAxis` status). The same routing (only the transfer through the
 reference's class is direct) is derived from the reference's stationarity in `ReferenceRouting`.
@@ -19,7 +18,7 @@ class `c` joins label states `c + 1` and `c − 1` (`ends`). The reference's cla
 reference-free label state.
 
 **What is derived.**
-* `inCycle_iff`: a class has an exchange displacement off the reference axis exactly when it is the
+* `PMKAutomaton.NodeBoundary.inCycle_iff`: a class has an exchange displacement off the reference axis exactly when it is the
   reference's class (`PMConstants.ExchangeAxis.vector_free`, `spinor_ne`). So exactly one transfer (through `0`,
   label states `1` and `2`) stays inside the maintenance cycle; the other two change the channel type
   and need the reference node's class supply. The class vertex has degree two
@@ -36,11 +35,11 @@ reference-free label state.
 
 **Change assignment (candidate).** `mode`: the in-cycle transfer is the in-cycle change; a node
 crossing whose class sits on the reference's wall is the reference-wall change; the one on the other wall
-is the other-wall change. Derived part: `mode_continuous_iff` with `inCycle_iff`, the continuous mode is
-exactly the transfer that stays in the cycle. Premise (not derived): a hop of a class on the
-reference's wall starts inside the node's refresh (adjacent), while a hop on the other wall must
-enter and leave the node (non-adjacent). `refWall` is the reference's wall, `false`, the wall of the
-reference background in `PMAction.ReferenceDetuning` and `PMAction.ReferenceWallFactorization`.
+is the other-wall change. Derived part: `PMKAutomaton.NodeBoundary.mode_continuous_iff` with `PMKAutomaton.NodeBoundary.inCycle_iff`, the continuous mode is
+exactly the transfer that stays in the cycle. The crossing count is derived in
+`PMKAutomaton.NodeBoundary.legs`, from the reading that the node's interior is the reference's
+wall side. The reference wall is `false`, the wall of the reference background in
+`PMAction.ReferenceDetuning` and `PMAction.ReferenceWallFactorization`.
 
 The adjacency test does not close at the primitive level. `CarrierActions.weak`
 acts on two vector-carrier banks: sign reversal on the reference bank and identity
@@ -66,7 +65,7 @@ PMElementaryParticles.
 -/
 
 namespace PMFlavor.TransferGraph
-open PMAction.GenerationWalls PMAction.CarrierEvents PersistenceMechanics.InformationTransfer
+open PMKAutomaton.NodeBoundary PMAction.GenerationWalls
 
 /-- The transfer through class `c` joins label states `c + 1` and `c − 1`. -/
 def ends (c : Fin 3) : Fin 3 × Fin 3 := (c + 1, c - 1)
@@ -79,35 +78,16 @@ theorem ends_share : ∀ c : Fin 3, (ends c).1 ≠ (ends c).2 ∧ c ≠ (ends c)
 theorem every_pair : ∀ g g' : Fin 3, g ≠ g' → ∃ c : Fin 3, ends c = (g, g') ∨ ends c = (g', g) := by
   decide
 
-/-- A transfer stays in the cycle when its class has an exchange displacement off the reference
-axis `0`. -/
-def InCycle (c : Fin 3) : Prop := ∃ d : Carrier c, vector d 0 = 0
-
-/-- **Exactly the reference's class transfers inside the cycle.** -/
-theorem inCycle_iff (c : Fin 3) : InCycle c ↔ c = 0 := by
-  constructor
-  · rintro ⟨d, hd⟩
-    by_contra h
-    exact PMConstants.ExchangeAxis.spinor_ne c h d hd
-  · rintro rfl
-    have hpos : 0 < (Finset.univ.filter fun d : Carrier 0 => vector d 0 = 0).card := by
-      rw [PMConstants.ExchangeAxis.vector_free]; norm_num
-    obtain ⟨d, hd⟩ := Finset.card_pos.mp hpos
-    exact ⟨d, (Finset.mem_filter.mp hd).2⟩
-
-/-- The wall of a class in the reference-free label state `0`. -/
-def wall (c : Fin 3) : Bool := side 0 c
-
 /-- **The two node-crossing classes sit on opposite walls.** -/
-theorem node_walls_opposite : wall 1 ≠ wall 2 := by decide
+theorem node_walls_opposite : classWall 1 ≠ classWall 2 := by decide
 
 /-- **The class swap fixing the reference exchanges the node crossings and flips the wall.** -/
 theorem reference_omitted_exchange_flips_wall : ExchangeConventions.referenceOmittedExchange 0 = 0 ∧ ExchangeConventions.referenceOmittedExchange 1 = 2 ∧
-    ∀ c : Fin 3, c ≠ 0 → wall (ExchangeConventions.referenceOmittedExchange c) = !wall c := by
+    ∀ c : Fin 3, c ≠ 0 → classWall (ExchangeConventions.referenceOmittedExchange c) = !classWall c := by
   decide
 
 /-- What a current coupled to one wall sees of a transfer: in-cycle or not, and its wall. -/
-def typeData (c : Fin 3) : Bool × Bool := (decide (c = 0), wall c)
+def typeData (c : Fin 3) : Bool × Bool := (decide (c = 0), classWall c)
 
 /-- **Three transfer types** as a one-wall current sees them. -/
 theorem three_types : Function.Injective typeData := by decide
@@ -117,25 +97,6 @@ def typeBlind (c : Fin 3) : Bool := decide (c = 0)
 
 /-- **Two transfer types** for a wall-symmetric probe. -/
 theorem two_types_blind : typeBlind 1 = typeBlind 2 ∧ typeBlind 0 ≠ typeBlind 1 := by decide
-
-/-- The reference's wall (the wall of the reference background). -/
-def refWall : Bool := false
-
-/-- **Mode of each transfer (candidate assignment).** -/
-def mode (c : Fin 3) : TransferMode :=
-  if c = 0 then .inCycle
-  else if wall c = refWall then .referenceWall else .otherWall
-
-/-- **The continuous mode is exactly the in-cycle transfer.** -/
-theorem mode_continuous_iff : ∀ c : Fin 3, (mode c).continuous = true ↔ c = 0 := by decide
-
-/-- **Each transfer has its own mode.** -/
-theorem modes_distinct : Function.Injective mode := by decide
-
-/-- The assignment: through `0` inCycle, through `2` referenceWall, through `1` otherWall. -/
-theorem mode_values :
-    mode 0 = .inCycle ∧ mode 2 = .referenceWall ∧ mode 1 = .otherWall := by
-  decide
 
 /-- The reference-wall change joins label states `0` and `1`, the other-wall change `0` and `2`, the in-cycle change `1` and `2`. -/
 theorem mode_ends : ends 2 = (0, 1) ∧ ends 1 = (2, 0) ∧ ends 0 = (1, 2) := by decide

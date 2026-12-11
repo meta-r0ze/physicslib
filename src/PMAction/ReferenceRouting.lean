@@ -3,7 +3,7 @@ import PMAction.GenerationLabel
 /-!
 # Node routing from the reference's class
 
-`TransferGraph.inCycle_iff` split the three generation transfers (one in-cycle, two node crossings)
+`PMKAutomaton.NodeBoundary.inCycle_iff` split the three generation transfers (one in-cycle, two node crossings)
 with the protocols' lepton-axis rule applied to wire carriers, which the 2026-11 correction withdrew
 (`ExchangeAxis` status). The wire supplies the split another way. `PMAction.ReferenceClassHop`: on
 the reference's wall, a direct (Hamiltonian) exchange into or out of the reference's class would move
@@ -22,7 +22,7 @@ single-wall shift by the class `a` that changes its label (`PMAction.GenerationL
 
 With `GenerationLabel`'s pairing (generations `m`, `m'` transfer through `m + m'`), the one direct
 transfer joins the two generations that contain `r`, and both transfers of the generation labelled
-`r` (the reference-free one) cross the node: the routing `TransferGraph` used, now from the
+`r` (the reference-free one) cross the node: the routing `PMKAutomaton.NodeBoundary` used, now from the
 reference's stationarity instead of the axis rule. Inputs: the reference occupies one class (the
 vector class, `PMAction.ReferenceClassHop`), and the charged current acts on the reference's wall.
 How many legs a node crossing uses (`NodeAmplitude`) is separate.
