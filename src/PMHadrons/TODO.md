@@ -38,13 +38,19 @@ Open, in order:
    `(27/4)(1 − r)` lines (167.1 MeV). Find where that spin term sits in the kaon rests
    (`HadronRest.restKaonPlus`, `restKaon0`), or whether it is missing. (b) The pion sits `16` MeV below `ρ − 9` lines; it is the only
    meson whose lines are not full (`MesonLines.pion0_binding_holds`): place the `16` MeV there.
-3. **The nucleon's own spin credit.** In `SpinFlip` the nucleon carries `−3` units, `−9/4` lines
-   (`−155` MeV), and the Δ `+9/4`. Place them in `NucleonLedger` (which row holds the spin price?)
-   and write the Δ's ledger. The ledger sums to the nucleon with no spin row, so the hold `Δ²`
-   carries the credit; placing it needs the spin-neutral baryon (`Σσᵢ·σⱼ = 0`, `N + 9/4` lines
-   `= 1094` MeV), which no current term names. The Δ's ledger also decides whether the moving u in
-   Δ⁺⁺ (which closes, `HadronForm.deltaPlusPlus_closes`) carries a line cost. Left until item 1(a)
-   says what a held state costs.
+3. **The nucleon's held spin (restated 2026-12-11).** The "−3 units, −9/4 lines credit" is a zero-point
+   artifact: `SpinFlip` prices `σᵢ·σⱼ`, and the reference `Σσᵢ·σⱼ = 0` is not a pair state (pairs are
+   `−3` or `+1`). By `PairSubRecord` an aligned pair holds one orientation and a spin-0 pair none, so
+   the variable is the aligned-pair count `a = Σ (σᵢ·σⱼ + 3)/4`. For three spin-½ parts it is an
+   operator with a sharp value: `a = 3/2` at total spin ½ (nucleon), `a = 3` at spin 3/2 (Δ). Held
+   spin: nucleon `+9/2` lines (310.6 MeV), Δ `+9` lines; Δ − N unchanged. So the nucleon holds spin
+   inside its ledger (no credit); the ledger sums to the nucleon with no spin row, so the 9/2 lines sit
+   in the binding (14 lines: 3 part + 11 binding; the rest is about 9.1 lines).
+   Open: `a = 3/2` is sharp but not whole, while held states need whole levels
+   (`PairSubRecord.held_states_need_levels`). Reading to test: levels and occupancy differ. Every pair
+   is aligned in some component, so the nucleon reserves the same 9 levels as the Δ, and the mass
+   counts occupancy (9/2 vs 9 lines). Derive the reserved-vs-occupied split from Capacity
+   Partitioning before writing the Δ ledger. The Δ − N residual (+6% against Breit–Wigner) is item 1(d).
 4. **One unit shared over rows** (`symmetric_share`, in PersistenceMechanics): the pion's
    `1/(ν−χ)`, K⁰'s `χπ/(ν−χ)`, the `1/D` in the proton's `D + 1/D`.
 5. **Two currencies are two systems** (substrate per-cell Toll/Margin vs FC's interface reflection
