@@ -69,9 +69,15 @@ Layers: `DecayInstantiation` is transitions (`TransitionExecution`; Decay `MuonT
      (`CapacityPartitioning.symmetric_share`).
   2. Margin: the share grows until it meets the part's margin radius; the cheapest admissible gain
      saturates there (`MinimumMargin.saturation`). This is why the binding per nucleon saturates.
-  3. Derive that radius R from the nucleon part's record. Data say R ≈ 0.400 rad per tick; `χ/σ`
-     (boundary over embedding, the same ratio as `ShellGaps.nilssonMu_eq_latency`) is within 0.06%.
-     Candidate only: derive R, do not set it.
+  3. Derive the saturation value from the nucleon part's record. Data: 0.400 rad per tick per
+     nucleon. What the records give (2026-12-11): a record's Capacity slack is `π − θ` per tick
+     (`RestExecution.model`: intake `π`, demand `θ`); its Margin radius is `1/2` link (spatial, not a
+     phase), so `MinimumMargin` does not by itself give a phase bound. The PM source of a contact
+     share is the nucleon's unfilled line: the nucleon holds 14 whole lines against overhead `Δ`
+     (`NucleonInterface.nucleon_binding_capacity`), so its spare is `14π − Δ − Σθ_quark` =
+     `0.982 rad − Σθ_quark` per tick. Open: (a) the quark parts' demands `θ_quark` (FC u/d rows);
+     (b) why bulk nucleons give `0.400` of it (`0.407` of `14π − Δ` before the quark demands).
+     `χ/σ = 0.4` matches the data to 0.06% but no record reading gives it yet: do not set it.
   4. Map: below saturation, the deficit is the surface's unclosed links (`NuclearPacking3D`); above
      it, the decline is N3's charge cost.
   The old link weights and `3/5` sphere factor (`TwoLedger`) are not used here.
