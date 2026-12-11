@@ -79,14 +79,19 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   If the lepton readout frame is the exchanged one relative to the quark frame, `J_PMNS` has the
   opposite sign to `J_CKM` under one wall naming: the negative-sine branch, as the data prefer.
   Test once the row/column map is fixed.
-  One-hypothesis lead (2026-12-11): the lepton readout frame is the quark frame moved by the
-  reference exchange. With the quark map (label 2 = first, 1 = second, 0 = third generation, from
-  `TransferGraph.mode_ends` and the e8p readout), the in-cycle transfer joins the first two
-  generations (s12 = π/14). Moved by the exchange, the in-cycle pair is μ–τ: a wall-free transfer,
-  so balanced (lepton 23 ≈ 1/2), and e is the label whose two transfers both cross the node
-  (θ13 small). The same move gives the opposite sign of J (the PMNS sign lead above). Check the
-  coordinates first: `ExchangeConventions` writes the reference exchange as swap 1 2 in omitted
-  coordinates and swap 0 2 in placed coordinates (`reference_transport`).
+  Frame check (2026-12-11). Label states are omitted classes (generation `g` omits class `g`;
+  `indexTransport`: placed `p` is omitted `p − 1`). FC's derived mass order (`MassHop.ladder_order`,
+  the same for charged leptons, down and up quarks, `declared_tier_sets`) puts the first, second and
+  third generations on omitted labels `0, 2, 1`. The quark readout (`TransferGraph.mode_ends`, the
+  e8p names: in-cycle = s12, reference wall = |Vcb|, other wall = |Vub|) needs labels `2, 1, 0`. The
+  two differ by the cyclic shift `l ↦ l + 1` (orientation kept, so the sign of J is unchanged).
+  With FC's order unshifted, the class transfers read: in-cycle (class 0) = 2–3, other wall
+  (class 1) = 1–2, reference wall (class 2) = 1–3. For leptons that gives μ–τ in the cycle
+  (balanced, lepton 23 ≈ 1/2), e–μ through the other wall (where the neutrino has no copy: a share,
+  π/10, not two legs), and e–τ through the reference wall (one leg per outlet, 3/Z), which fits all
+  three lepton forms. For quarks it would put the in-cycle share on |Vcb|, which the data rule out.
+  Open: is the quark readout's one-label shift derived (a property of the up–down pair, `U_uᴴ J U_d`),
+  or a fitted naming? Review this first: by FC's order the CKM names are the odd ones out.
 - **Top check.** t is not read by colour (FC `TopReading.top_unread`), so a t event has no owner and
   `n = 1`. Untestable now (|Vtb| from single top is 1.0(0.04)); |Vtd|, |Vts| come from B mixing
   (`n = 2`).
