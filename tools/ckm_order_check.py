@@ -6,10 +6,11 @@ three single-class unitaries is unitary to all orders. This script tries all six
 with the PM moduli (s12 = pi/14, s13 = 1/(2Z + pi), |Vcb| = (pi + chi)/(Z - D pi), delta from the
 removal corner) and prints |V| and J.
 
-Result: the orders in which class 0 acts before class 2 (the forward-composition order,
-PMFlavor.EventTransfer.counted_event_corner, w = 0) keep |Vub| = s13 and |Vcb| = s23 c13 and agree
-with data; the three orders with class 2 before class 0 put |Vub| near 0.011 (+36 sigma). Within the
-allowed orders the place of class 1 moves J by at most 2.5% (2.999e-5, 2.997e-5, 2.923e-5).
+Result: the three orders in which class 0 acts before class 2 (the forward-composition order,
+PMFlavor.EventTransfer.counted_event_corner, w = 0) agree with data (chi2 10-12); the three with
+class 2 before class 0 put |Vub| near 0.011 (+36 sigma). |Vub| = s13 exactly only when class 0
+acts first (0 -> 1 -> 2 is CKM.ckm). Within the allowed orders the place of class 1 moves J by at
+most 2.5% (2.999e-5, 2.997e-5, 2.923e-5).
 Reference values are comparison only, not inputs.
 """
 import itertools
