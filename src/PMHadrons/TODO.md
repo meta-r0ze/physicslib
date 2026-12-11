@@ -74,6 +74,16 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
   `binding` rows. Only these rows contribute to `neutron_minus_proton_systems`.
   The Toll/Margin overhead per tick is positive and below `1/100` (`nucleonBinding_pos`,
   `nucleonBinding_lt`); it does not explain the cone phase carried by the eleven binding lines.
+- **Lambda's rest (`lambda0_mev`).** Derive the `uds` reference, boundary/content and
+  electromagnetic response, and binding overhead. The exported value is only hold plus
+  covering. Common spin cancellation in Lambda minus N does not cancel all other rows:
+  `SpinFlip.lambda_template_rest` retains the mean nucleon rest, and `lambda_rest_systems`
+  locates it in reference/boundary/binding. That inheritance is not a derived Lambda interface
+  law. Its first test adds only the certified shift `lambda_inherited_rest_mev`; it does not
+  close the discrepancy (`tools/diagnostics/lambda_rest.py`, comparison only). Derive the
+  Lambda-specific execution before adding a `HadronRest` row or changing the export. Do not
+  choose a term from the measured residual. This depends on the boundary/binding mechanisms
+  above and the content/EM rule below.
 - **Impedance row (electric).** The proton's charge load `−α(D+1/D)` (its flux crosses the boundary,
   `proton_flux_no_floor`) and the neutron's `σ/2` stand in the same slot. Derive the coefficient and
   read `σ/2` as the neutral case, or place it elsewhere. The meson coefficient `α(σ−χ)/χ` is the same

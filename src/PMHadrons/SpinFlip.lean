@@ -1,3 +1,5 @@
+import PMHadrons.HadronForm
+import PMHadrons.NucleonLedger
 import PMAction.PairSubRecord
 import PMHadrons.MagneticShare
 
@@ -89,6 +91,63 @@ def meson (a b c : ℚ) (ns : ℕ) : ℝ := pion + ns * strangeStep + mesonSpin 
 
 theorem lambda_eq : baryon (-3) 0 0 1 = nucleon + strangeStep := by
   simp only [baryon]; push_cast; ring
+
+/-! ## Lambda: cancellation does not select the absolute rest
+`lambda_eq` cancels the common spin price in Lambda minus N. It does not
+cancel the reference, boundary or binding already in the nucleon anchor.
+`lambda_template_rest` compares that existing spin-step account with the
+hold-plus-covering template. The difference is exactly the mean nucleon
+rest. `lambda_rest_systems` locates it in the existing nested-system rows.
+This is an identity between supplied accounts, not a derivation that Lambda
+inherits those rows. In particular, Lambda and the nucleon need not have the
+same content, electromagnetic boundary response or binding overhead.
+The short bounds below certify this first test without adding a Lambda mass
+definition or selecting a correction from measured masses. The independent
+uds reference/boundary/binding execution remains open (PMHadrons TODO).
+-/
+
+/-- The spin-cancelled account retains the mean nucleon rest, not zero rest. -/
+theorem lambda_template_rest :
+    baryon (-3) 0 0 1 = HadronForm.template Composite.lambda0 +
+      (HadronRest.restProton.value + HadronRest.restNeutron.value) / 2 := by
+  rw [lambda_eq, HadronForm.lambda0_template, HadronRest.restProton_value,
+    HadronRest.restNeutron_value]
+  unfold nucleon strangeStep CompositeMasses.proton CompositeMasses.neutron
+    CompositeMasses.base HadronRest.inverseD HadronRest.protonChargeLoad HadronRest.neutronSymmetry
+  ring
+
+/-- The inherited correction splits into reference, boundary and binding rows. -/
+theorem lambda_rest_systems :
+    baryon (-3) 0 0 1 - HadronForm.template Composite.lambda0 =
+      NucleonLedger.reference +
+      (NucleonLedger.boundary .proton + NucleonLedger.boundary .neutron) / 2 +
+      (NucleonLedger.binding .proton + NucleonLedger.binding .neutron) / 2 := by
+  rw [lambda_eq, HadronForm.lambda0_template]
+  unfold nucleon strangeStep
+  rw [← NucleonLedger.ledger_proton, ← NucleonLedger.ledger_neutron]
+  simp only [NucleonLedger.ledger, NucleonLedger.hold_eq_sq, NucleonLedger.covering]
+  ring
+
+/-- Certified MeV bounds for the existing nucleon-referenced spin-step account. -/
+theorem lambda_from_nucleon_mev :
+    (1113.98188 : ℝ) < baryon (-3) 0 0 1 * CompositeMasses.me ∧
+      baryon (-3) 0 0 1 * CompositeMasses.me < 1113.98190 := by
+  rw [lambda_eq]
+  unfold nucleon strangeStep CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV
+  rw [PMSubstrate.E8Values.sigma_eq]
+  have hp := CompositeMasses.proton_value
+  have hn := CompositeMasses.neutron_value
+  have hg := CompositeMasses.g_b
+  constructor <;> nlinarith [hp.1,hp.2,hn.1,hn.2,hg.1,hg.2]
+
+/-- The inherited rest gives a positive shift but does not remove the open mechanism. -/
+theorem lambda_inherited_rest_mev :
+    (0.50309 : ℝ) <
+      (baryon (-3) 0 0 1 - HadronForm.template Composite.lambda0) * CompositeMasses.me ∧
+    (baryon (-3) 0 0 1 - HadronForm.template Composite.lambda0) * CompositeMasses.me < 0.50312 := by
+  have h := lambda_from_nucleon_mev
+  have ht := HadronForm.lambda0_template_mev
+  constructor <;> nlinarith [h.1,h.2,ht.1,ht.2]
 
 theorem sigma_eq : baryon 1 (-4) 0 1 = nucleon + strangeStep + 3 * line * (1 - strangeRatio) := by
   simp only [baryon, baryonSpin, baryon_unit]; push_cast; ring

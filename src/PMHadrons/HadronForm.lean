@@ -554,9 +554,12 @@ theorem open_holds_line {dimension : Invariant → ℕ} {held : ℕ → ℕ}
 /-! ## Λ: the first composite outside the proposed ledgers
 
 `lambda0` (`uds`) closes (`lambda0_closes`) and has one line part (`lineParts_lambda0`), so its
-template is the closed hold plus `σ/2` cells, less the covering: `Δ² + (σ/2)α⁻¹ − πD`. No rest is
-added: Λ's light pair has the nucleon's spin structure, so a spin-spin term common to both cancels
-in `Λ − N`. This is a prediction, not a ledger. -/
+template is the closed hold plus `σ/2` cells, less the covering: `Δ² + (σ/2)α⁻¹ − πD`.
+This template omits the rest; it is not a complete mass derivation. Lambda's light
+pair has the nucleon's spin structure, so the common spin term cancels in Lambda
+minus N. That cancellation does not remove the reference, boundary or binding.
+`SpinFlip.lambda_template_rest` compares the existing nucleon-referenced account
+and retains exactly its mean nucleon rest. Deriving Lambda's own rest remains open. -/
 
 theorem lambda0_template :
     template lambda0 = (PMSubstrate.E8Values.Delta : ℝ) ^ 2 +
@@ -568,7 +571,7 @@ theorem lambda0_template :
   push_cast
   ring
 
-/-- **Λ template in MeV**: `1113.4788` (PDG Λ `1115.683(6)`; the template carries no rest). -/
+/-- **Lambda template in MeV**: the certified hold plus covering, with no rest. -/
 theorem lambda0_template_mev :
     (1113.47878 : ℝ) < template lambda0 * CompositeMasses.me ∧
       template lambda0 * CompositeMasses.me < 1113.47879 := by
