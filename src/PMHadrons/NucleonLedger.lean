@@ -3,6 +3,7 @@ import PMHadrons.SingletReference
 import PMHadrons.NucleonInterface
 import PMSubstrate.PillarValues
 import PMFermionConstants.LightPair
+import PMAction.PairSubRecord
 
 /-!
 # The nucleon ledger by the three nested systems
@@ -210,5 +211,60 @@ theorem pionSelfEnergyCount_eq : pionSelfEnergyCount = 9 := by
   simp only [pionSelfEnergyCount]
   rw [sigma_eq, D_eq]
   norm_num
+
+
+/-! ## The Δ: the same reservation, spin levels filled
+
+The nucleon reserves the Δ's 9 spin levels (each pair is aligned in some component) and occupies
+`9/2` lines; the Δ occupies all 9 in the same reservation
+(`PersistenceMechanics.CapacityPartitioning.occupied_le_reserved`). Δ⁺ reads the proton's boundary
+row, Δ⁰ the neutron's. Δ⁺⁺ and Δ⁻ need charge 2 and −1 boundaries: open (§1 boundary coefficient).
+Comparison (outside Lean): about `1249` MeV against `1232` (Breit–Wigner); the residual is item 1(d).
+-/
+
+/-- One line, `πΔ` electron masses. The spin occupation below uses it directly because `SpinFlip`
+already imports this module. -/
+def spinLine : ℝ := Real.pi * (Delta : ℝ)
+
+/-- Held spin lines for three spin-½ parts: `3 · alignedPairs` lines. -/
+def spinOccupation (spinDotSum : ℚ) : ℝ :=
+  3 * (PMAction.PairSubRecord.alignedPairs spinDotSum : ℝ) * spinLine
+
+/-- The nucleon occupies `9/2` of the reserved spin levels. -/
+theorem nucleon_spin_occupation :
+    spinOccupation (-3) = (9 / 2 : ℝ) * (Real.pi * (Delta : ℝ)) := by
+  unfold spinOccupation spinLine
+  rw [PMAction.PairSubRecord.alignedPairs_neg3]
+  norm_num
+
+/-- The Δ occupies all 9 reserved spin levels. -/
+theorem delta_spin_occupation :
+    spinOccupation 3 = (9 : ℝ) * (Real.pi * (Delta : ℝ)) := by
+  unfold spinOccupation spinLine
+  rw [PMAction.PairSubRecord.alignedPairs_pos3]
+  norm_num
+
+/-- The Δ ledger: the nucleon ledger with the spin occupation raised from `9/2` to `9` lines. -/
+def deltaLedger (n : Nucleon) : ℝ := ledger n + (spinOccupation 3 - spinOccupation (-3))
+
+theorem deltaLedger_eq (n : Nucleon) :
+    deltaLedger n = ledger n + (9 / 2 : ℝ) * (Real.pi * (Delta : ℝ)) := by
+  unfold deltaLedger
+  rw [delta_spin_occupation, nucleon_spin_occupation]
+  ring
+
+/-- Δ⁺ uses the proton's boundary row. -/
+theorem deltaLedger_proton :
+    deltaLedger .proton = CompositeMasses.proton + (9 / 2 : ℝ) * (Real.pi * (Delta : ℝ)) := by
+  rw [deltaLedger_eq, ledger_proton]
+
+/-- **Δ⁺ in electron masses**, to four significant figures: about `2444`. -/
+theorem deltaLedger_bounds :
+    (2444 : ℝ) < deltaLedger .proton ∧ deltaLedger .proton < (2445 : ℝ) := by
+  have hp := CompositeMasses.proton_value
+  have hpi1 := Real.pi_gt_d20
+  have hpi2 := Real.pi_lt_d20
+  rw [deltaLedger_proton]
+  constructor <;> nlinarith
 
 end PMHadrons.NucleonLedger

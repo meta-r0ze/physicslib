@@ -46,16 +46,9 @@ Open, in order:
    spin: nucleon `+9/2` lines (310.6 MeV), Δ `+9` lines; Δ − N unchanged. So the nucleon holds spin
    inside its ledger (no credit); the ledger sums to the nucleon with no spin row, so the 9/2 lines sit
    in the binding (14 lines: 3 part + 11 binding; the rest is about 9.1 lines).
-   Open: `a = 3/2` is sharp but not whole, while held states need whole levels
-   (`PairSubRecord.held_states_need_levels`). Reading to test: levels and occupancy differ. Every pair
-   is aligned in some component, so the nucleon reserves the same 9 levels as the Δ, and the mass
-   counts occupancy (9/2 vs 9 lines). Derive the reserved-vs-occupied split from Capacity
-   Partitioning before writing the Δ ledger. The Δ − N residual (+6% against Breit–Wigner) is item 1(d).
-   Bridge in place (`capacity_of_levels`, `occupied_le_reserved`, `alignedPairs`). Reading under
-   test: the nucleon reserves the Δ's 9 spin levels and occupies 9/2; the Δ occupies all 9 in the
-   same reservation, 18.1 lines ≈ 1251 MeV against 1232 (Breit–Wigner, +1.5%). A pion's pair is pure
-   spin-0, so it reserves no spin levels and the ρ adds 9 (`held_state_new_line`). Next: write the Δ
-   ledger as the nucleon ledger with spin occupation 9.
+   Reading still under test: levels and occupancy differ. The nucleon reserves the Δ's 9 spin levels
+   and occupies 9/2; the Δ⁺/Δ⁰ ledger is `deltaLedger` (OVERVIEW). Δ⁺⁺ and Δ⁻ wait on the boundary
+   coefficient (§1).
 4. **One unit shared over rows** (`symmetric_share`, in PersistenceMechanics): the pion's
    `1/(ν−χ)`, K⁰'s `χπ/(ν−χ)`, the `1/D` in the proton's `D + 1/D`.
 5. **Two currencies are two systems** (substrate per-cell Toll/Margin vs FC's interface reflection
