@@ -30,10 +30,10 @@ Draft paper write ups of these can be found here which provide a more narrative 
  * [KAutomaton](src/PMKAutomaton): Each E8 node is a reversible cellular automaton transferring information between nodes (OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
  * [Elementary Particles](src/PMElementaryParticles): Carrier catalogue, labels and generation geometry.
  * [Fermion Constants](src/PMFermionConstants): Fermion-sector partition coefficients: Tier Ladder subsystems.
+ * [Elementary Particle Decays](src/PMElementaryParticlesDecay): Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
 
 *Status*: Lean above this line has derivations in place with minor todos or work to support what comes below, below this line is currently partially done or drafts.
 
- * [Elementary Particle Decays](src/PMElementaryParticlesDecay): Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
  * [Flavor](src/PMFlavor): Information transfer (flavor mixing, wall spectra, propagation)
 
 ### PM applied on top of the Tier Ladder
