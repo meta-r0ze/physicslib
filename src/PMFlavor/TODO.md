@@ -48,6 +48,14 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   always the half-turn; a full turn over `T − 1` has no role in the library). So `21 = ν + σ` (the
   sector's carriers plus the `σ` directions a line part holds, `StrangeCarrier.lineFootprint`; the
   same `ν + σ` as PMAtoms `AlphaFinite.alphaCostScale`). Derive which channels a 23 transfer may use. The quark 23 has no balance (FC's second and third rows are hierarchical).
+  The balance's premise is reference-cost invariance: `ReferenceFlavor.reference_omitted_pair_balance`
+  needs a cost invariant under the reference-omitted exchange `1 ↔ 2` (not a raw clock symmetry,
+  `ExchangeConventions.reference_not_raw_clock_orbit`). Lead (2026-12-11): that exchange swaps the
+  two node-crossing classes and flips the wall (`TransferGraph.reference_omitted_exchange_flips_wall`),
+  so it swaps a 2-leg class with a 1-leg class (KA `NodeBoundary.legs`). A probe that sees the wall
+  (the charged current, `TransferGraph.three_types`) is not invariant: this is the quark hierarchy.
+  A wall-blind probe sees the two crossings as one type (`TransferGraph.two_types_blind`), so its
+  cost is invariant and the balance follows. Test: is the PMNS readout wall-blind?
 - **Frames** (no longer blocked: the address tie is the wall-name convention, the glue steps are
   `GenerationCurrent`, the family order is FC `MassHop.ladder_order`). Whether the observed matrix is `J` or `U_uᴴ J U_d`
   (`ReferenceSelection.invariant_cost_tie`, `NativeMassBasis.diagonalizes_link`); the wire's three
@@ -87,9 +95,6 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
 - **Admission.** The event is an admitted transition with Born branch weights (`FlavorTransition`).
   Open: each label state's record as its EP catalogue mode; the companion update
   (`InCycleEvent.selected_encode`); RingReceiver field identification (KA K2).
-- **Transfer workload** (KA: node machine, workload × width). Derive a positive required workload
-  and its price (`TransferWorkLaw.zero_weight_minimum`, `policyOf_balanced`).
-- **Reference-cost invariance** on the clock/reference background (`ExchangeConventions.reference_not_raw_clock_orbit`).
 
 ## Downstream needs
 

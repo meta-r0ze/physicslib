@@ -56,14 +56,15 @@ the labels a record carries (bridge (b), shared with PMAction and EP) and the no
 
 PMFlavor is the charged-current event on this node network: its weights are path conductances
 from the node pieces (`α = 1/Z`, the half-turn aperture `π`, unit boundaries), read by the passage
-count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open items are KA's:
+count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open items are KA's.
+Flavor no longer needs a transfer workload: its moduli are path conductances, not a work minimum
+(`PMFlavor.TransferWorkLaw` stays as the negative result). Workload × width (K1) is KA's own item.
 
 | Flavor item | KA item (below) | What Flavor already knows |
 |---|---|---|
 | (settled) the CKM phase | — | The size is the removal corner (`EventTransfer.removal_corner`); the sign is the wall-naming convention (wall exchange conjugates the holonomy and swaps each event with its conjugate) |
 | Admission | Receiver contract, Register ownership | The event is an admitted transition with Born branch weights (`FlavorTransition`). Open: each label state's record as its EP catalogue mode; the companion update (`InCycleEvent.selected_encode`); RingReceiver field identification (KA K2) |
 | Place of class 1 in the event order | K3 event transport | Completion is the ordered product; class 0 before class 2 is forward composition |
-| Transfer workload | Workload and width | Balance alone fixes no amount |
 
 ## Stream binding: what a part holds (one item for three libraries, 2026-12-10)
 
