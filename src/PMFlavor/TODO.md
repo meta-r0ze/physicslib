@@ -84,7 +84,7 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   the same for charged leptons, down and up quarks, `declared_tier_sets`) puts the first, second and
   third generations on omitted labels `0, 2, 1`. The quark readout (`TransferGraph.mode_ends`, the
   e8p names: in-cycle = s12, reference wall = |Vcb|, other wall = |Vub|) needs labels `2, 1, 0`. The
-  two differ by the cyclic shift `l ↦ l + 1` (orientation kept, so the sign of J is unchanged).
+  two differ by the cyclic shift `l ↦ l − 1` (orientation kept, so the sign of J is unchanged).
   With FC's order unshifted, the class transfers read: in-cycle (class 0) = 2–3, other wall
   (class 1) = 1–2, reference wall (class 2) = 1–3. For leptons that gives μ–τ in the cycle
   (balanced, lepton 23 ≈ 1/2), e–μ through the other wall (where the neutrino has no copy: a share,
