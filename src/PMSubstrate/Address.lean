@@ -18,9 +18,8 @@ The substrate's state space is `ℤⁿ` carrying an integral symmetric quadratic
 The remaining inputs are the algebraic premises themselves — an additive address group, finite
 generation, torsion-freeness, and an integer symmetric bilinear cost. These are the "independently
 specified vacuum constraints"; **given** them, the lattice and the quadratic cost are consequences,
-not choices. Counterexamples showing the premises are not themselves forced by bare persistence
-live off the main path in `PMSubstrate.Research` (`ConstraintFoundations`); in particular a
-finite-budget reversible cost does not by itself give the T or S theta laws.
+not choices. That these premises are not forced by bare persistence alone was checked by counterexamples
+(removed; in git history).
 -/
 
 noncomputable section

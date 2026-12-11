@@ -131,7 +131,6 @@ The share is signed and is given as a percent. A zero entry is exact.
 | `PersistenceMechanics/Pillars`, `Comparison`, `PhysicalBridge` | PM failure modes, Postulate R, and conditional physical bridge lemmas |
 | `PMSubstrate/SIUnits` | the single source for unit conversions (CODATA 2022 `m_e`, exact `ħc` and `c`); `m_e` is the mass unit by proof (`scale_no_unique_min`), not a prediction |
 | measured α comparisons | moved to the e8p layer (`E8PConstants.PMSubstrate.ExperimentalComparison`); not part of the axiom-checked tree |
-| `PMSubstrate/Research/` | alternative routes, counterexamples and necessity tests (not on the main path) |
 | `../classification/` | vendored class-number-one proof (Peter W. Murphy, Apache-2.0) |
 | `../audits/` | scoped axiom audits for the research modules |
 

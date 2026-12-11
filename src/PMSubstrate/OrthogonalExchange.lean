@@ -28,7 +28,7 @@ def OrthogonalLocal {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
 Locality and alternation then give Q(v) C(v,z)=0, hence C(v,z)=0 modulo two. -/
 theorem odd_row_zero {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
     (C : Exchange n) (halt : Alternating C) (hloc : OrthogonalLocal A C)
-    (v : Label n) (hv : IntrinsicConstraints.parity A v = 1) : ∀ z, C v z = 0 := by
+    (v : Label n) (hv : Parity.parity A v = 1) : ∀ z, C v z = 0 := by
   intro z
   let q : ℤ := v ⬝ᵥ (A *ᵥ v)
   let b : ℤ := v ⬝ᵥ (A *ᵥ z)
@@ -48,7 +48,7 @@ unimodularity, rank bound or assumed sign matching is used. -/
 theorem odd_norm_trivializes_exchange {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
     (hs : A.IsSymm) (C : Exchange n) (halt : Alternating C)
     (hloc : OrthogonalLocal A C) (y : Label n)
-    (hy : IntrinsicConstraints.parity A y = 1) : C = 0 := by
+    (hy : Parity.parity A y = 1) : C = 0 := by
   have hyrow := odd_row_zero A C halt hloc y hy
   have hcases : ∀ t : ZMod 2, t = 0 ∨ t = 1 := by decide
   apply LinearMap.ext
@@ -56,9 +56,9 @@ theorem odd_norm_trivializes_exchange {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
   apply LinearMap.ext
   intro z
   change C x z = 0
-  by_cases hx : IntrinsicConstraints.parity A x = 0
-  · have hsum : IntrinsicConstraints.parity A (x+y) = 1 := by
-      rw [IntrinsicConstraints.parity_add A hs, hx, hy, zero_add]
+  by_cases hx : Parity.parity A x = 0
+  · have hsum : Parity.parity A (x+y) = 1 := by
+      rw [Parity.parity_add A hs, hx, hy, zero_add]
     have hr := odd_row_zero A C halt hloc (x+y) hsum z
     have hadd : C (x+y) z = C x z + C y z := by simp
     rw [hadd, hyrow z, add_zero] at hr
@@ -75,7 +75,7 @@ theorem orthogonal_nontrivial_exchange_forces_even {n : ℕ}
     (hnonzero : C ≠ 0) : ∀ z, Even (z ⬝ᵥ (A *ᵥ z)) := by
   intro z
   by_contra he
-  have hp : IntrinsicConstraints.parity A z ≠ 0 := by
+  have hp : Parity.parity A z ≠ 0 := by
     intro hz
     have hd : (2 : ℤ) ∣ z ⬝ᵥ (A *ᵥ z) :=
       (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).mp hz

@@ -64,13 +64,7 @@ import PMSubstrate.Comparison
 import PMSubstrate.Address
 
 -- Research: alternative routes, counterexamples and necessity tests
-import PMSubstrate.Research.ConstraintFoundations
-import PMSubstrate.Research.OperationalDuality
-import PMSubstrate.Research.IntrinsicConstraints
-import PMSubstrate.Research.ExchangeSelection
-import PMSubstrate.Research.NecessityTests
 import PMSubstrate.SamplingDynamics
-import PMSubstrate.Research.CostRules
 import PMSubstrate.Readouts
 import PMSubstrate.SIUnits
 

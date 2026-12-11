@@ -8,7 +8,7 @@ import Mathlib.Tactic
 The binary label `p(z) = Q(z) mod 2` of an integral quadratic form, and its additivity.
 Used by the evenness theorem (`OrthogonalExchange`).
 -/
-namespace PMSubstrate.IntrinsicConstraints
+namespace PMSubstrate.Parity
 open Matrix
 
 /-- A binary label computed from the state and its pairing, with no external
@@ -43,4 +43,4 @@ theorem trivial_parity_iff_even {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) :
   simp only [parity, ZMod.intCast_zmod_eq_zero_iff_dvd, even_iff_two_dvd]
   norm_num
 
-end PMSubstrate.IntrinsicConstraints
+end PMSubstrate.Parity

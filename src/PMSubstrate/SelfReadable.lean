@@ -18,7 +18,7 @@ every substrate probe is even is therefore twice a state.
 * Route B (`sublattice_bitReadable_unimodular`): a finite-index sublattice whose
   Gram determinant is a power of two (e.g. `D₄ ⊕ D₄`) gives the same conclusion.
 
-The canonical image readout (`IntrinsicConstraints.intrinsicReadout`) is lossless
+The canonical image readout is lossless
 for every lattice but reads outcomes at a finer resolution than the states; the
 matched resolution is the physical content of this postulate.
 -/
