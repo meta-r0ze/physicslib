@@ -1,5 +1,5 @@
 import PMAtoms.Values
-import PMSubstrate.SIUnits
+import PMSubstrate.Values
 import E8PConstants.Format
 
 /-!
@@ -29,10 +29,10 @@ def shellCounts (z : Nat) : List Nat :=
       (fun acc (_, k) => acc + k) 0)
 
 /-- Electron mass in atomic mass units, read from the canonical unit entry. -/
-def electronMassU : Rat := PMSubstrate.SIUnits.electronMassU
+def electronMassU : Rat := PMSubstrate.Values.electronMassU
 
 /-- Electron rest energy in MeV, read from the canonical exact-rational entry. -/
-def electronMassMeV : Rat := PMSubstrate.SIUnits.electronMassMeVRat
+def electronMassMeV : Rat := PMSubstrate.Values.electronMassMeVRat
 
 /-- Hydrogenic cloud binding in eV, formatted with the lower rational endpoint of
 the certified Rydberg enclosure. The orbital sum is `PMAtoms.cloudSum`; this is

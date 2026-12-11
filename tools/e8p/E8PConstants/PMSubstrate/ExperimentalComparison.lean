@@ -1,4 +1,4 @@
-import PMSubstrate.Impedance
+import PMSubstrate.Values
 
 /-!
 # Experimental comparison leaf

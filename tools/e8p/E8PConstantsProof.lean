@@ -1,7 +1,7 @@
 import PMConstants.Values
 import PMHadrons.Values
 import PMHadronsDecay.Values
-import PMSubstrate.Impedance
+import PMSubstrate.Values
 import PMFlavor.Values
 import PMCosmology.Scaling
 import PMCosmology.SubstrateLoad
@@ -22,7 +22,6 @@ import PMElementaryParticles.Values
 import PMFermionConstants.Values
 import PMElementaryParticlesDecay.Values
 import PMCosmology.Background
-import PMSubstrate.Readouts
 import E8PConstants.PMSubstrate.ExperimentalComparison
 import E8PConstants.PMFlavor.ExperimentalPulls
 import E8PConstants.PMConstants.ScalarAccounting
@@ -72,31 +71,35 @@ def value : Key → ℝ
   | .sin2Theta23 => PMFlavor.Values.pmnsSin2 1
   | .sin2Theta13 => PMFlavor.Values.pmnsSin2 2
   | .pmnsJ => PMFlavor.Values.pmnsJarlskog
-  | .delta => (PMSubstrate.baseline.period : ℝ)
-  | .nu => (PMSubstrate.baseline.sectorChannels : ℝ)
-  | .sigma => (PMSubstrate.baseline.embeddingDimension : ℝ)
-  | .chi => (PMSubstrate.baseline.eulerCharacteristic : ℝ)
-  | .dimD => (PMSubstrate.baseline.dimension : ℝ)
-  | .cap => PMSubstrate.capacityTerm PMSubstrate.baseline
-  | .mapT => PMSubstrate.mapTerm PMSubstrate.baseline
-  | .protocol => PMSubstrate.protocolTerm PMSubstrate.baseline
-  | .governor => PMSubstrate.governorTerm PMSubstrate.baseline
-  | .toll => PMSubstrate.tollTerm PMSubstrate.baseline
-  | .margin => PMSubstrate.marginTerm PMSubstrate.baseline
-  | .lIntrinsic => (PMSubstrate.baseline.intrinsicLoad : ℝ)
-  | .lEmbed => (PMSubstrate.baseline.embeddingLoad : ℝ)
-  | .lSubstrate => (PMSubstrate.baseline.substrateLoad : ℝ)
-  | .nSites => (PMSubstrate.baseline.nodeCapacity : ℝ)
-  | .rm => (PMSubstrate.baseline.resolution : ℝ)
+  | .delta => (PMSubstrate.E8Values.Delta : ℝ)
+  | .nu => (PMSubstrate.E8Values.nu : ℝ)
+  | .sigma => (PMSubstrate.E8Values.sigma : ℝ)
+  | .chi => (PMSubstrate.E8Values.chi : ℝ)
+  | .dimD => (PMSubstrate.E8Values.D : ℝ)
+  | .cap => Real.pi * (PMSubstrate.E8Values.Delta : ℝ)
+  | .mapT => (PMSubstrate.E8Values.chi : ℝ)
+  | .protocol => -(1 / ((PMSubstrate.E8Values.RM : ℝ) - PMSubstrate.E8Values.sigma))
+  | .governor => -((PMSubstrate.E8Values.chi : ℝ) / (PMSubstrate.E8Values.Delta : ℝ))
+  | .toll => (PMSubstrate.E8Values.chi : ℝ) *
+      ((PMSubstrate.E8Values.RM : ℝ) - PMSubstrate.E8Values.sigma) /
+      ((PMSubstrate.E8Values.N : ℝ)^3 * (PMSubstrate.E8Values.sigma : ℝ) *
+        (PMSubstrate.E8Values.RM : ℝ))
+  | .margin => 1 / ((PMSubstrate.E8Values.embeddingLoad : ℝ) *
+      ((PMSubstrate.E8Values.sigma : ℝ) + 1) * (PMSubstrate.E8Values.Delta : ℝ)^2)
+  | .lIntrinsic => (PMSubstrate.E8Values.intrinsicLoad : ℝ)
+  | .lEmbed => (PMSubstrate.E8Values.embeddingLoad : ℝ)
+  | .lSubstrate => (PMSubstrate.E8Values.substrateLoad : ℝ)
+  | .nSites => (PMSubstrate.E8Values.N : ℝ)
+  | .rm => (PMSubstrate.E8Values.RM : ℝ)
   | .pm3J => PMFlavor.Values.jarlskogGeo
   | .msOverMd => PMFermionConstants.Values.sOverD
   | .msOverMud => PMFermionConstants.Values.sOverMud
   | .muOverMd => PMFermionConstants.Values.uOverD
   | .cabibbo => PMFlavor.Values.cabibbo
-  | .nc => ((PMSubstrate.baseline.embeddingDimension - PMSubstrate.baseline.eulerCharacteristic : ℕ) : ℝ)
-  | .weinbergGut => ((PMSubstrate.baseline.embeddingDimension - PMSubstrate.baseline.eulerCharacteristic : ℕ) : ℝ) / (2 * (PMSubstrate.baseline.dimension : ℝ))
+  | .nc => ((PMSubstrate.E8Values.sigma - PMSubstrate.E8Values.chi : ℕ) : ℝ)
+  | .weinbergGut => ((PMSubstrate.E8Values.sigma - PMSubstrate.E8Values.chi : ℕ) : ℝ) / (2 * (PMSubstrate.E8Values.D : ℝ))
   | .alphaG => PMConstants.Values.gravity PMConstants.Values.alpha
-  | .boundaryStorage => (PMSubstrate.baseline.eulerCharacteristic : ℝ) / ((PMSubstrate.baseline.embeddingDimension : ℝ) - PMSubstrate.baseline.eulerCharacteristic)
+  | .boundaryStorage => (PMSubstrate.E8Values.chi : ℝ) / ((PMSubstrate.E8Values.sigma : ℝ) - PMSubstrate.E8Values.chi)
   | .beta0 => PMConstants.beta0 3
   | .pmnsE11 => PMFlavor.Values.pmnsEntry 0 0
   | .pmnsE12 => PMFlavor.Values.pmnsEntry 0 1
@@ -267,32 +270,32 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     have h := PMFlavor.Values.pmnsJarlskog_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
-  | delta => norm_num [bounds, value, PMSubstrate.baseline]
-  | nu => norm_num [bounds, value, PMSubstrate.baseline]
-  | sigma => norm_num [bounds, value, PMSubstrate.baseline]
-  | chi => norm_num [bounds, value, PMSubstrate.baseline]
-  | dimD => norm_num [bounds, value, PMSubstrate.baseline]
+  | delta => norm_num [bounds, value, PMSubstrate.E8Values.Delta_eq]
+  | nu => norm_num [bounds, value, PMSubstrate.E8Values.nu_eq]
+  | sigma => norm_num [bounds, value, PMSubstrate.E8Values.sigma_eq]
+  | chi => norm_num [bounds, value, PMSubstrate.E8Values.chi_eq]
+  | dimD => norm_num [bounds, value, PMSubstrate.E8Values.D_eq]
   | cap =>
     have h1 := Real.pi_gt_d20
     have h2 := Real.pi_lt_d20
-    norm_num [bounds, value, PMSubstrate.capacityTerm, PMSubstrate.baseline] at ⊢
+    norm_num [bounds, value, PMSubstrate.E8Values.Delta_eq] at ⊢
     constructor <;> nlinarith
-  | mapT => norm_num [bounds, value, PMSubstrate.mapTerm, PMSubstrate.baseline]
-  | protocol => norm_num [bounds, value, PMSubstrate.protocolTerm, PMSubstrate.baseline,
-      PMSubstrate.Parameters.resolution]
-  | governor => norm_num [bounds, value, PMSubstrate.governorTerm, PMSubstrate.baseline]
-  | toll => norm_num [bounds, value, PMSubstrate.tollTerm, PMSubstrate.baseline,
-      PMSubstrate.Parameters.nodeCapacity, PMSubstrate.Parameters.resolution]
-  | margin => norm_num [bounds, value, PMSubstrate.marginTerm, PMSubstrate.baseline,
-      PMSubstrate.Parameters.embeddingLoad, PMSubstrate.Parameters.intrinsicLoad]
-  | lIntrinsic => norm_num [bounds, value, PMSubstrate.baseline, PMSubstrate.Parameters.intrinsicLoad]
-  | lEmbed => norm_num [bounds, value, PMSubstrate.baseline, PMSubstrate.Parameters.embeddingLoad, PMSubstrate.Parameters.intrinsicLoad]
-  | lSubstrate => norm_num [bounds, value, PMSubstrate.baseline, PMSubstrate.Parameters.substrateLoad, PMSubstrate.Parameters.resolution]
-  | nSites => norm_num [bounds, value, PMSubstrate.baseline, PMSubstrate.Parameters.nodeCapacity]
-  | rm => norm_num [bounds, value, PMSubstrate.baseline, PMSubstrate.Parameters.resolution]
-  | nc => norm_num [bounds, value, PMSubstrate.baseline]
-  | weinbergGut => norm_num [bounds, value, PMSubstrate.baseline]
-  | boundaryStorage => norm_num [bounds, value, PMSubstrate.baseline]
+  | mapT => norm_num [bounds, value, PMSubstrate.E8Values.chi_eq]
+  | protocol => norm_num [bounds, value, PMSubstrate.E8Values.RM_eq,
+      PMSubstrate.E8Values.sigma_eq]
+  | governor => norm_num [bounds, value, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.Delta_eq]
+  | toll => norm_num [bounds, value, PMSubstrate.E8Values.chi_eq,
+      PMSubstrate.E8Values.RM_eq, PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.N_eq]
+  | margin => norm_num [bounds, value, PMSubstrate.E8Values.embeddingLoad_eq,
+      PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.Delta_eq]
+  | lIntrinsic => norm_num [bounds, value, PMSubstrate.E8Values.intrinsicLoad_eq]
+  | lEmbed => norm_num [bounds, value, PMSubstrate.E8Values.embeddingLoad_eq]
+  | lSubstrate => norm_num [bounds, value, PMSubstrate.E8Values.substrateLoad_eq]
+  | nSites => norm_num [bounds, value, PMSubstrate.E8Values.N_eq]
+  | rm => norm_num [bounds, value, PMSubstrate.E8Values.RM_eq]
+  | nc => norm_num [bounds, value, PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
+  | weinbergGut => norm_num [bounds, value, PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.D_eq]
+  | boundaryStorage => norm_num [bounds, value, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq]
   | pm3J =>
     have h := PMFlavor.Values.jarlskogGeo_bounds
     norm_num [bounds, value] at ⊢
@@ -495,7 +498,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
   | pionPlusMeV =>
     have h := PMHadrons.Values.pionPlus_mev_value
     norm_num [bounds, value, PMHadrons.Values.pionPlus,
-      PMHadrons.CompositeMasses.me, PMSubstrate.SIUnits.electronMassMeV] at h ⊢
+      PMHadrons.CompositeMasses.me, PMSubstrate.Values.electronMassMeV] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | fPiMeV =>
     have h := PMHadronsDecay.Values.pionDecayConstantMeV_bounds
@@ -616,7 +619,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
   | clusteringLate => norm_num [bounds, value, PMCosmology.loadFactor]
   | overhead | footprint | weakFraction | scalar | scalarToll | electronMassInput =>
     norm_num [bounds, value, PMConstants.Values.weakFraction, PMConstants.Values.scalar,
-      overhead, footprint, clockRatio, selfCoupling, scalarStiffnessCost, PMConstants.Values.electronGeV_eq, PMSubstrate.SIUnits.electronMassGeV]
+      overhead, footprint, clockRatio, selfCoupling, scalarStiffnessCost, PMConstants.Values.electronGeV_eq, PMSubstrate.Values.electronMassGeV]
 
 theorem keys_complete (k : Key) : k ∈ keys := by cases k <;> simp [keys]
 set_option maxRecDepth 8000 in

@@ -32,6 +32,7 @@ satisfies every postulate, so the set is consistent. Comparison with measured α
 | General Toll event | `ProtocolToll.protocolTollSuccessEvent` | Parametric finite sample. |
 | Physical root-tick duration | `ClockScale.recordTick`, `mass_reading_iff`, `recordTick_period` | kappa = 1/Delta electron time units: the only tick at which `OccupancyCost.massEvents` reads a record's per-tick phase `E kappa` as its mass `E`; one period lasts one electron time unit. Any other tick fails the reading. |
 | SI conversions | `SIUnits` | One rational source for each family. `electronMassMeVRat_cast` relates the two MeV types. The EP lifetime module computes electron time from these units. |
+| Values facade | `PMSubstrate.Values` | Single import for downstream code and e8p: E8 record names, impedance and pillar terms, readouts, SI units, and the generation type. The record entries point at `E8Values`, not at `baseline` fields. |
 
 ## Postulates
 

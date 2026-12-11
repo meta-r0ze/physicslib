@@ -97,10 +97,14 @@ Tighten the broad natural-unit muon, tau and neutron lifetime rows and finite me
 ## Read only each library's Values
 
 EP is done: `E8PConstantsProof` and the EP pulls modules read `PMElementaryParticles.Values`.
-Still open: the other libraries. `E8PConstantsProof` imports internal modules of PMConstants,
-PMHadrons, PMSubstrate, PMCosmology and PMAtoms, and several proofs unfold internal definitions.
-`LeptonMassPulls` still reads pion and kaon names from `PMHadrons.MesonMasses`. For each library,
-export the bounds e8p needs from its Values module, then switch the import.
+PMSubstrate is done: e8p imports `PMSubstrate.Values`, and the record entries read the
+`PMSubstrate.E8Values` names. Bare `PMSubstrate.baseline` remains only as the argument of the Toll
+and Margin term functions in `CompositeMassPulls`, and in two `Catalog` formula strings whose
+values come from `PMCosmology.Primordial.baryonRatio`, which still unfolds `baseline` fields.
+Still open: PMConstants, PMHadrons, PMCosmology and PMAtoms. `E8PConstantsProof` imports internal
+modules of PMConstants, PMHadrons, PMCosmology and PMAtoms, and several proofs unfold internal
+definitions. `LeptonMassPulls` still reads pion and kaon names from `PMHadrons.MesonMasses`. For
+each library, export the bounds e8p needs from its Values module, then switch the import.
 
 
 ## V2 follow-up
