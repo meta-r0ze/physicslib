@@ -61,7 +61,8 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 | Flavor item | KA item (below) | What Flavor already knows |
 |---|---|---|
 | (settled) the CKM phase | — | The size is the removal corner (`EventTransfer.removal_corner`); the sign is the wall-naming convention (wall exchange conjugates the holonomy and swaps each event with its conjugate) |
-| Admission and completion | Receiver contract, Register ownership | Completion is unitary; forward composition is one |
+| Admission | Receiver contract, Register ownership | The current and the in-cycle word await admission |
+| Place of class 1 in the event order | K3 event transport | Completion is the ordered product; class 0 before class 2 is forward composition |
 | Transfer workload | Workload and width | Balance alone fixes no amount |
 
 ## Stream binding: what a part holds (one item for three libraries, 2026-12-10)

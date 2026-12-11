@@ -35,6 +35,10 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   the cited reading that a system's interior is what its record couples to.
   Flavor's remaining aperture question is why the promotion uses one cell's envelope
   (`PromotionPath.vcb_eq`); the conductance formulas are unchanged.
+- **Place of class 1 in the event order.** The completion is the ordered product
+  (`CKM.ckm_eq_product`); forward composition fixes class 0 before class 2, and class 1's place
+  moves J by at most 2.5% (`tools/ckm_order_check.py`). Needs KA K3 event transport (node slot
+  order).
 - **The lepton 23 balance.** The lepton 23 entry is a balance, not a path: maximal `1/2 = 1/χ`
   (`PMNSGeometry.bareBisection`, the μ-τ balance of the sum rule `ReferenceFlavor.paper_on_rule`)
   plus a share `π/42`. Derive the balance, then the share (`42` reads as `2(ν + σ)` or `T − 1`;
@@ -80,10 +84,9 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
 
 Each item names the KA work it waits on (KA TODO, "What Flavor needs").
 
-- **Admission and completion** (KA: sector admission, receiver contract). Admit the current between
-  catalogue modes (`FlavorCurrent.charged_in_mass_basis`, `WeakCurrentBridge.modelCurrent_eq_PL`);
-  a complete readout or unitary completion (`EventTransfer.raw_isometry_iff`,
-  `forward_completion`); the companion update of the in-cycle word (`InCycleEvent.selected_encode`).
+- **Admission** (KA: sector admission, receiver contract). Admit the current between catalogue
+  modes (`FlavorCurrent.charged_in_mass_basis`, `WeakCurrentBridge.modelCurrent_eq_PL`); the
+  companion update of the in-cycle word (`InCycleEvent.selected_encode`).
 - **Transfer workload** (KA: node machine, workload × width). Derive a positive required workload
   and its price (`TransferWorkLaw.zero_weight_minimum`, `policyOf_balanced`).
 - **Reference-cost invariance** on the clock/reference background (`ExchangeConventions.reference_not_raw_clock_orbit`).

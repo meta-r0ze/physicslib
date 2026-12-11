@@ -39,7 +39,7 @@ matter.
 
 noncomputable section
 namespace PMFlavor.CKM
-open Complex ComplexConjugate
+open Complex ComplexConjugate Matrix
 
 def ckm (c12 s12 c23 s23 c13 s13 : ℝ) (u : ℂ) : Fin 3 → Fin 3 → ℂ :=
   ![![(c12:ℂ)*c13, (s12:ℂ)*c13, (s13:ℂ)*conj u],
@@ -86,6 +86,89 @@ theorem ckm_det {c12 s12 c23 s23 c13 s13 : ℝ} {u : ℂ}
   linear_combination ((c13:ℂ)^2*(c23:ℂ)^2 + (c13:ℂ)^2*(s23:ℂ)^2 + (c23:ℂ)^2*(s13:ℂ)^2*u*w +
       (s13:ℂ)^2*(s23:ℂ)^2*u*w) * h12 + ((c13:ℂ)^2 + (s13:ℂ)^2*u*w) * h23 + (1) * h13 +
       ((s13:ℂ)^2) * hu
+
+/-! ## The event as an ordered product
+
+One event makes three single-class changes: the in-cycle change (class `0`, `rot12`), the other-wall
+change (class `1`, `rot13`, carries the phase) and the reference-wall change (class `2`, `rot23`).
+Each change is unitary, so the event is unitary to all orders (`ckm_product_unitary`). This extends
+`EventTransfer.forward_completion`, which is second order.
+
+`ckm` is the acting order class `0` → class `1` → class `2` (rightmost acts first).
+
+Forward composition (`EventTransfer.counted_event_corner`, `w = 0`) puts class `0` before class
+`2`. Three orders satisfy that. `tools/ckm_order_check.py` checks all six with the PM moduli: the
+three allowed orders agree with data (chi2 10–12), the three others put `|Vub|` near 0.011.
+
+Open: the place of class `1` among the allowed orders (it moves `J` by at most 2.5%). It is a node
+slot-order question (KA TODO, K3 event transport).
+-/
+
+/-- The in-cycle change: class `0`. -/
+def rot12 (c s : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=
+  !![(c : ℂ), (s : ℂ), 0; -(s : ℂ), (c : ℂ), 0; 0, 0, 1]
+
+/-- The reference-wall change: class `2`. -/
+def rot23 (c s : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=
+  !![1, 0, 0; 0, (c : ℂ), (s : ℂ); 0, -(s : ℂ), (c : ℂ)]
+
+/-- The other-wall change: class `1`, with the phase. -/
+def rot13 (c s : ℝ) (u : ℂ) : Matrix (Fin 3) (Fin 3) ℂ :=
+  !![(c : ℂ), 0, (s : ℂ) * conj u; 0, 1, 0; -(s : ℂ) * u, 0, (c : ℂ)]
+
+/-- **`ckm` is the ordered product of the three single-class changes.** -/
+theorem ckm_eq_product (c12 s12 c23 s23 c13 s13 : ℝ) (u : ℂ) :
+    Matrix.of (ckm c12 s12 c23 s23 c13 s13 u) =
+      rot23 c23 s23 * rot13 c13 s13 u * rot12 c12 s12 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [ckm, rot12, rot23, rot13, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+
+private theorem mul_isometry {A B : Matrix (Fin 3) (Fin 3) ℂ}
+    (hA : Aᴴ * A = 1) (hB : Bᴴ * B = 1) : (A * B)ᴴ * (A * B) = 1 := by
+  rw [Matrix.conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Aᴴ A B, hA,
+    Matrix.one_mul, hB]
+
+theorem rot12_unitary {c s : ℝ} (h : c^2 + s^2 = 1) :
+    (rot12 c s)ᴴ * rot12 c s = 1 := by
+  have hh : (c : ℂ)^2 + (s : ℂ)^2 = 1 := by exact_mod_cast h
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [rot12, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_three]
+  all_goals first | linear_combination hh | linear_combination -hh | ring
+
+theorem rot23_unitary {c s : ℝ} (h : c^2 + s^2 = 1) :
+    (rot23 c s)ᴴ * rot23 c s = 1 := by
+  have hh : (c : ℂ)^2 + (s : ℂ)^2 = 1 := by exact_mod_cast h
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [rot23, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_three]
+  all_goals first | linear_combination hh | linear_combination -hh | ring
+
+theorem rot13_unitary {c s : ℝ} {u : ℂ} (h : c^2 + s^2 = 1) (hu : u * conj u = 1) :
+    (rot13 c s u)ᴴ * rot13 c s u = 1 := by
+  have hh : (c : ℂ)^2 + (s : ℂ)^2 = 1 := by exact_mod_cast h
+  have hu' : conj u * u = 1 := by rw [mul_comm, hu]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [rot13, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_three,
+      map_mul, Complex.conj_ofReal]
+  all_goals first
+    | linear_combination hh + ((s : ℂ)^2) * hu'
+    | linear_combination hh + ((s : ℂ)^2) * hu
+    | linear_combination hh
+    | linear_combination -hh
+    | ring
+
+/-- **The event is unitary to all orders.** -/
+theorem ckm_product_unitary {c12 s12 c23 s23 c13 s13 : ℝ} {u : ℂ}
+    (r12 : c12^2 + s12^2 = 1) (r23 : c23^2 + s23^2 = 1) (r13 : c13^2 + s13^2 = 1)
+    (hu : u * conj u = 1) :
+    (Matrix.of (ckm c12 s12 c23 s23 c13 s13 u))ᴴ *
+      Matrix.of (ckm c12 s12 c23 s23 c13 s13 u) = 1 := by
+  rw [ckm_eq_product]
+  exact mul_isometry (mul_isometry (rot23_unitary r23) (rot13_unitary r13 hu))
+    (rot12_unitary r12)
 
 /-- The quartet `Im(V_ud V_cs V̄_us V̄_cd)`. -/
 def jarlskog (V : Fin 3 → Fin 3 → ℂ) : ℝ := (V 0 0 * V 1 1 * conj (V 0 1) * conj (V 1 0)).im

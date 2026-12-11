@@ -39,7 +39,8 @@ free entry.
 come from the conjugate event. `A κ = N κ − (N κ)ᴴ`, with `N κ = J κ − 1` the off-diagonal part, is
 skew-Hermitian (`A_skew`), carries `κ c` forward and `−κ̄ c` in reverse (`forward_entry`,
 `reverse_entry`), and `1 + A κ` is unitary up to second order: `(1 + A)ᴴ(1 + A) = 1 + AᴴA`
-(`first_order_unitary`).
+(`first_order_unitary`). The all-order completion is the ordered product (`CKM.ckm_eq_product`,
+`CKM.ckm_product_unitary`); forward composition fixes class `0` before class `2`.
 
 **What unitarity fixes at second order.** For any second-order term `B`, unitarity needs
 `Bᴴ + B = A²` (`second_order_unitary`): the Hermitian part of `B` is `A²/2`, forced; the
