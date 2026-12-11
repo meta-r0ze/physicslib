@@ -5,10 +5,10 @@ import E8PConstants.PMConstants.VevWindow
 
 The VEV's topological factor is `1 + x` with `x = α/D_eff`. The substrate reason for the linear
 form is in the library: the anchor's maintenance is one exact repair
-(`PMConstants.PersistenceClosures.one_repair`, the electron being a colour and weak singlet by
+(`PMConstants.Values.one_repair`, the electron being a colour and weak singlet by
 `RootRepairRule.electron_one_event`), an exact repair's net correction is the displacement itself
-(`PMConstants.VevReadout.exact_net_is_identity`), and a re-repaired residual fraction `r` would
-give `1 + x/(1 − r)` (`PMConstants.VevReadout.residual_series`): `r = 0` is the linear form,
+(`PMConstants.Values.exact_net_is_identity`), and a re-repaired residual fraction `r` would
+give `1 + x/(1 − r)` (`PMConstants.Values.residual_series`): `r = 0` is the linear form,
 `r = x` the geometric one, and `n → ∞` equal partial repairs the exponential. Series addition is
 exactly first order (`PMConstants.VevImpedance`).
 

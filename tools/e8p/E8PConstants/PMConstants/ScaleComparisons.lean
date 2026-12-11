@@ -1,18 +1,18 @@
 import E8PConstants.Experimental
-import PMConstants.ReferenceDirections
-import PMConstants.RegulatoryMaximin
-import PMConstants.RegulatoryLabels
-import PMConstants.RepairBudget
-import PMConstants.CoherentBudget
-import PMConstants.GaugeWalkBudget
-import PMConstants.TangentResponse
-import PMConstants.BudgetReadout
-import PMConstants.WalkTrials
-import PMConstants.InterfaceCorrection
-import PMConstants.StableReadout
-import PMConstants.StrongLedgerBounds
-import PMConstants.ResourceLedger
-import PMConstants.ContentWeight
+import PMConstants.Values
+import PMConstants.Values
+import PMConstants.Values
+import PMConstants.Values
+import PMConstants.Values
+import PMConstants.Values
+import PMConstants.Values
+import PMConstants.Values
+import PMConstants.Values
+import PMConstants.Values
+import PMConstants.Values
+import PMConstants.Values
+import PMConstants.Values
+import PMConstants.Values
 
 /-!
 # Gauge and scalar comparisons using measured inputs
@@ -383,7 +383,7 @@ theorem joint_excluded :
 end PMConstants.RegulatoryLabels
 
 namespace PMConstants.RepairBudget
-open PMConstants.ReferenceDirections (RepairDisplacement)
+open PMConstants.Values (RepairDisplacement)
 open Filter Topology PMConstants ReferenceDirections
 
 /-- **The budget from one exact repair.** -/
@@ -395,7 +395,7 @@ theorem budget_from_repair (R : ExactRepair) (B : ℝ)
 end PMConstants.RepairBudget
 
 namespace PMConstants.CoherentBudget
-open PMConstants.ReferenceDirections (RepairDisplacement)
+open PMConstants.Values (RepairDisplacement)
 open PMConstants.ReferenceDirections.DoubletChart
 open Matrix PMAction.CoherentRecordRestoration PMAction.BranchMixerSynthesis
 
@@ -407,7 +407,7 @@ theorem coherent_budget (B : ℝ)
 end PMConstants.CoherentBudget
 
 namespace PMConstants.GaugeWalkBudget
-open PMConstants.ReferenceDirections (RepairDisplacement)
+open PMConstants.Values (RepairDisplacement)
 open PMConstants.ReferenceDirections.DoubletChart
 open Matrix PMAction ConcreteFermion GaugeRecordEmbedding
 
@@ -418,7 +418,7 @@ theorem gauge_budget (B : ℝ) (hB : B = LinearMap.trace ℝ RepairDisplacement 
 end PMConstants.GaugeWalkBudget
 
 namespace PMConstants.TangentResponse
-open PMConstants.ReferenceDirections (RepairDisplacement)
+open PMConstants.Values (RepairDisplacement)
 open PMConstants.ReferenceDirections.DoubletChart
 open Matrix PMAction CommonResponse
 
@@ -430,7 +430,7 @@ theorem count_by_lambda :
 end PMConstants.TangentResponse
 
 namespace PMConstants.BudgetReadout
-open PMConstants.ReferenceDirections (RepairDisplacement)
+open PMConstants.Values (RepairDisplacement)
 open Filter Topology PMConstants
 
 /-- **Counting the whole repair as one event is excluded by the `λ` window.** -/

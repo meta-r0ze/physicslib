@@ -203,7 +203,7 @@ theorem payload_weighted_excluded : 2 * PMConstants.overhead / 3 < (0.6662 : ℝ
 theorem fermi_window {GF : ℝ} (h : 1.1663782e-5 < GF ∧ GF < 1.1663794e-5) :
     246.21957 < Real.sqrt (1 / (Real.sqrt 2 * GF)) ∧
       Real.sqrt (1 / (Real.sqrt 2 * GF)) < 246.21971 := by
-  have hs := PMConstants.JointConstants.sqrt_two_bounds
+  have hs := PMConstants.Values.sqrt_two_bounds
   have hd : 0 < Real.sqrt 2 * GF := by nlinarith [hs.1, h.1]
   constructor
   · rw [Real.lt_sqrt (by norm_num), lt_div_iff₀ hd]; nlinarith [hs.2, h.2]

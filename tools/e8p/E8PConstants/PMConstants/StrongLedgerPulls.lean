@@ -5,7 +5,7 @@ import PMConstants.Values
 
 The colour ledger is derived from the channel count: colour links maintain the payload of the
 channels they act on and exactly `12` of the sixteen channels carry colour, so `L₃ = 12η`
-(`PMConstants.ColourChannels.coloured_channels`, `colour_ledger`). The integer readout and its
+(`PMConstants.Values.coloured_channels`, `colour_ledger`). The integer readout and its
 separation stay in `PMConstants.StrongLedgerTest`; the comparison with the measured coupling is
 here.
 
@@ -84,7 +84,7 @@ theorem candidates_in_window :
       (11.66 : ℝ) < strongWorkload ∧ strongWorkload < 12.21 ∧
       ¬ ((11.66 : ℝ) < 11) ∧ ¬ ((13 : ℝ) < 12.21) := by
   refine ⟨by norm_num, ?_, ?_, ?_, ?_, by norm_num, by norm_num⟩ <;>
-    norm_num [PMConstants.overhead, PMConstants.GaugeStiffness.strongWorkload,
+    norm_num [PMConstants.overhead, PMConstants.Values.strongWorkload,
       PMConstants.footprint]
 
 /-- The derived ledger is in the band. -/

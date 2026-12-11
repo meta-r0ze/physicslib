@@ -1,11 +1,11 @@
-import PMConstants.ElectroweakBounds
+import PMConstants.Values
 
 /-!
 # The t row's reserve against the measured top mass (comparison leaf)
 
 The t row is at the budget level: `m_t = y v/√2`, with `y` the transmission amplitude of the
 interface (FC `MassInterface.coupling_bounds`: `y = 1` exactly when the interface is matched).
-`v` is the E8 VEV (`PMConstants.ElectroweakBounds.vev_bounds`). Against the measured top mass
+`v` is the E8 VEV (`PMConstants.Values.vev_bounds`). Against the measured top mass
 172.57(29) GeV (PDG; ATLAS + CMS 172.52(33)):
 
 * `zero_reserve_excluded`: `y = 1` (the retired zero reserve; the B-only reservation
@@ -16,7 +16,7 @@ interface (FC `MassInterface.coupling_bounds`: `y = 1` exactly when the interfac
 
 noncomputable section
 namespace E8PConstants.TopReserve
-open PMConstants.ElectroweakE8 PMConstants.ElectroweakBounds
+open PMConstants.Values
 
 /-- The E8 budget level `v/√2` in GeV. -/
 def budget : ℝ := vev PMSubstrate.causalCoupling electronGeV / Real.sqrt 2

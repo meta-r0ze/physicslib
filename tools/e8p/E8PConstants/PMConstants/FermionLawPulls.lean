@@ -5,8 +5,8 @@ import PMConstants.Values
 
 The substrate selects law A (the vacuum value sets the detuning **cost** `δ² ∝ v`) with no
 measured input, twice over: the event law prices a displacement by its square
-(`PMConstants.LinkGapLaw.gapA_event_priced`), and Economy admits exactly one doublet
-insertion (`PMConstants.VevEntry.economy_law_A`). The measured comparisons live here.
+(`PMConstants.Values.gapA_event_priced`), and Economy admits exactly one doublet
+insertion (`PMConstants.Values.economy_law_A`). The measured comparisons live here.
 
 The coupling modifier is `κ = (v/m) dm/dv`; the Standard Model value is `1`. CMS (2022) measures
 `κ_τ = 0.92 ± 0.08`.

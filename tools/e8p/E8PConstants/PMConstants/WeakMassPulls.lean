@@ -23,7 +23,7 @@ most precise measurement. Correlations between experiments are not modelled.
 
 noncomputable section
 namespace E8PConstants.WeakMassPulls
-open PMConstants.WMassTest
+open PMConstants.Values
 
 theorem w_window {mZ : ℝ} (h : 91.1855 < mZ ∧ mZ < 91.1897) :
     80.3827 < wMass mZ ∧ wMass mZ < 80.38644 := by

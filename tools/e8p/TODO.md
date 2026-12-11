@@ -101,10 +101,14 @@ PMSubstrate is done: e8p imports `PMSubstrate.Values`, and the record entries re
 `PMSubstrate.E8Values` names. Bare `PMSubstrate.baseline` remains only as the argument of the Toll
 and Margin term functions in `CompositeMassPulls`, and in two `Catalog` formula strings whose
 values come from `PMCosmology.Primordial.baryonRatio`, which still unfolds `baseline` fields.
-Still open: PMConstants, PMHadrons, PMCosmology and PMAtoms. `E8PConstantsProof` imports internal
-modules of PMConstants, PMHadrons, PMCosmology and PMAtoms, and several proofs unfold internal
-definitions. `LeptonMassPulls` still reads pion and kaon names from `PMHadrons.MesonMasses`. For
-each library, export the bounds e8p needs from its Values module, then switch the import.
+PMConstants is done: e8p imports `PMConstants.Values` and no direct PMConstants internal imports
+remain. Two names stay outside the facade because e8p owns them: `ConstantReport.value` and
+`ContentWeight.extensive_w_mass`. `ScaleComparisons` still opens the
+`ReferenceDirections.DoubletChart` namespace; the namespace itself is not exportable.
+Still open: PMHadrons, PMCosmology and PMAtoms. `E8PConstantsProof` imports internal modules of
+PMHadrons, PMCosmology and PMAtoms, and several proofs unfold internal definitions.
+`LeptonMassPulls` still reads pion and kaon names from `PMHadrons.MesonMasses`. For each library,
+export the bounds e8p needs from its Values module, then switch the import.
 
 
 ## V2 follow-up
