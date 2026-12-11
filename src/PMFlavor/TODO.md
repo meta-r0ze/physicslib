@@ -84,9 +84,9 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
 
 Each item names the KA work it waits on (KA TODO, "What Flavor needs").
 
-- **Admission** (KA: sector admission, receiver contract). Admit the current between catalogue
-  modes (`FlavorCurrent.charged_in_mass_basis`, `WeakCurrentBridge.modelCurrent_eq_PL`); the
-  companion update of the in-cycle word (`InCycleEvent.selected_encode`).
+- **Admission.** The event is an admitted transition with Born branch weights (`FlavorTransition`).
+  Open: each label state's record as its EP catalogue mode; the companion update
+  (`InCycleEvent.selected_encode`); RingReceiver field identification (KA K2).
 - **Transfer workload** (KA: node machine, workload × width). Derive a positive required workload
   and its price (`TransferWorkLaw.zero_weight_minimum`, `policyOf_balanced`).
 - **Reference-cost invariance** on the clock/reference background (`ExchangeConventions.reference_not_raw_clock_orbit`).

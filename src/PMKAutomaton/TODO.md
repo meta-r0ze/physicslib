@@ -61,7 +61,7 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 | Flavor item | KA item (below) | What Flavor already knows |
 |---|---|---|
 | (settled) the CKM phase | — | The size is the removal corner (`EventTransfer.removal_corner`); the sign is the wall-naming convention (wall exchange conjugates the holonomy and swaps each event with its conjugate) |
-| Admission | Receiver contract, Register ownership | The current and the in-cycle word await admission |
+| Admission | Receiver contract, Register ownership | The event is an admitted transition with Born branch weights (`FlavorTransition`). Open: each label state's record as its EP catalogue mode; the companion update (`InCycleEvent.selected_encode`); RingReceiver field identification (KA K2) |
 | Place of class 1 in the event order | K3 event transport | Completion is the ordered product; class 0 before class 2 is forward composition |
 | Transfer workload | Workload and width | Balance alone fixes no amount |
 
@@ -104,9 +104,9 @@ The node is a composite (`NodeInterface`); close one subsystem at a time, K3 adj
 
 ### K2 Record (Reversible Encoding)
 
-- **Receiver contract.** Match receiver fields and requests to an amplitude readout and record
-  contract (`RingReceiver.tick`, `Measurement.born`, `CoherentComparisonRepair.uncompute`); prove
-  registration tolerance.
+- **Receiver contract.** Amplitude readout is derived (`NodeRecord.branch_is_born`,
+  `branch_weights_sum`). Open: identify `RingReceiver`'s ports and requests with the pointer
+  register; prove registration tolerance.
 
 ### K3 Node boundary (Impedance Matching)
 

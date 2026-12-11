@@ -68,6 +68,7 @@ import PMFlavor.TransferGraph
 import PMAction.ReferenceRouting
 import PMFlavor.OrientationDoublet
 import PMFlavor.EventTransfer
+import PMFlavor.FlavorTransition
 import PMFlavor.RefreshLabel
 import PMFlavor.InCycleEvent
 import PMFlavor.TransferAmplitude
