@@ -87,21 +87,32 @@ count (PMFlavor `ConductionRule.readout`, PMHadrons `EventPassages`). Its open i
 
 ## Node machine
 
-- **Event transport.** Supply the event-to-service/operator intertwiner, the primitive-to-walk clock and the selected transport mode/lift before computing a cycle phase; elapsed service slots alone do not select a phase.
+The node is a composite (`NodeInterface`); close one subsystem at a time, K3 adjacency first
+(Flavor's node paths need it).
+
+### K1 Service partition (Capacity Partitioning)
 
 - **Reference booking.** Supply the primitive reference maintenance/read contract mapping its vector-class carrier and stationary Sites wall to D4 class services, ownership and a per-refresh quota; every quota zero through eight still fits one supplied stream (`MaximinRefresh.every_quota_fits`).
 
 - **Stream naming.** Supply the service-to-port/bank/wall map and primitive input/output deadline that selects between the tied sector-alternating and direction-alternating stream orders.
 
-- **Adjacency execution.** Construct the class-to-service/operator map and admitted joint execution identifying the class-2 first slot with reference maintenance (or its successor), and the class-1 path with one node entry and one exit.
-
 - **Workload and width.** Relate workload × width ≥ Δ to an admitted amplitude execution; derive the
   physical width and price marker maintenance (`RestWorkload.width_average`, `NoGo.mirror43_not_robust`).
+- **Register ownership.** The complete node execution behind packet-bank accounts
+  (`Components.joint_lift_iff`, `Interface`).
+
+### K2 Record (Reversible Encoding)
+
 - **Receiver contract.** Match receiver fields and requests to an amplitude readout and record
   contract (`RingReceiver.tick`, `Measurement.born`, `CoherentComparisonRepair.uncompute`); prove
   registration tolerance.
-- **Register ownership.** The complete node execution behind packet-bank accounts
-  (`Components.joint_lift_iff`, `Interface`).
+
+### K3 Node boundary (Impedance Matching)
+
+- **Event transport.** Supply the event-to-service/operator intertwiner, the primitive-to-walk clock and the selected transport mode/lift before computing a cycle phase; elapsed service slots alone do not select a phase.
+
+- **Adjacency execution.** Construct the class-to-service/operator map and admitted joint execution identifying the class-2 first slot with reference maintenance (or its successor), and the class-1 path with one node entry and one exit.
+
 - **Typed-sector decay contract.** The reference/current contract and event price of a typed-sector
   decay (the shape is PMAction `CompositeTransition`; the channel is a
   `PersistenceMechanics.Decay.DecayChannel`).

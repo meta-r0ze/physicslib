@@ -232,6 +232,7 @@ mass and no amplitude generator.
 | --- | --- | --- |
 | `RingReceiver`, `LocalController` | Reversible streams, guarded operations | Readout and record interpretation |
 | `Interface`, `Components`, `Values` | Conditional exports, packet banks | Register ownership |
+| `NodeInterface` | The node as a composite of three class services; labels in `ZMod 3`, relative class reads (`node_reads_relative`), absolute reference read (`node_reads_absolute_of_ref`), one service reads nothing, capacity bound (`node_capacity_needed`) | Reference is an input; class-2 adjacency and the K1/K2/K3 contracts are open |
 | `HandoffAdmittance`, `TwoSiteHandoff`, `OpenHandoff`, `OpenReferenceFlow` | Handoff and reference transfer identities | Source preparation, renewal |
 | `RootClockCalibration`, `ClockedRootTrials` | Pulse and trial calibration | Supplied pulses |
 | `BoundaryErasure`, `RecordSupply`, `OddReferenceSource` | Disposal, reference supply, seeds | Gross renewal |

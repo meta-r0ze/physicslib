@@ -18,6 +18,7 @@ import PMKAutomaton.Components
 import PMKAutomaton.ClockAlignment
 import PMKAutomaton.ClockTickWeights
 import PMKAutomaton.ClockSites
+import PMKAutomaton.NodeInterface
 import PMKAutomaton.WallCrossing
 import PMKAutomaton.AlignedSectors
 import PMKAutomaton.ClockPlaneProjection
