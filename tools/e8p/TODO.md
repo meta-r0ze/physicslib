@@ -101,8 +101,12 @@ PMSubstrate is done: e8p imports `PMSubstrate.Values`, and the record entries re
 `PMSubstrate.E8Values` names. Bare `PMSubstrate.baseline` remains only as the argument of the Toll
 and Margin term functions in `CompositeMassPulls`, and in two `Catalog` formula strings whose
 values come from `PMCosmology.Primordial.baryonRatio`, which still unfolds `baseline` fields.
-PMConstants is done: e8p imports `PMConstants.Values` and no direct PMConstants internal imports
-remain. Two names live in e8p namespaces: `E8PConstants.ConstantReport.value` and
+PMConstants imports: e8p imports only `PMConstants.Values`. Not yet Values-only in use: five files
+still `open` internal namespaces that reach through the facade's transitive imports
+(`ScaleComparisons` about 60 `open` lines; `ReadoutPulls`, `VevWindow`, `ScalarAccounting`,
+`HyperScope`). `ScaleComparisons` and `HyperScope`/`ScalarAccounting` test internal mechanisms
+(repair budgets, labels, scalar accounting) against measured windows, so they need more than
+values; decide whether they stay as e8p mechanism tests or move. Two names live in e8p namespaces: `E8PConstants.ConstantReport.value` and
 `E8PConstants.ScaleComparisons.ContentWeight.extensive_w_mass`. `ScaleComparisons` still opens the
 `ReferenceDirections.DoubletChart` namespace; the namespace itself is not exportable.
 Still open: PMHadrons, PMCosmology and PMAtoms. `E8PConstantsProof` imports internal modules of
