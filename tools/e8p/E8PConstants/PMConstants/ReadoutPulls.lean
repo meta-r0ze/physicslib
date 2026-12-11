@@ -69,7 +69,7 @@ theorem w_mass (_P : PMConstants.Values.Premises) {mZ : ℝ} (h : 91.1855 < mZ �
   exact ⟨WeakMassPulls.w_window h, (WeakMassPulls.pull_world h).2⟩
 
 /-- Squared-pull comparison of the two stored-content contracts, moved here from
-`PMConstants.ContentWeight`. -/
+`E8PConstants.ScaleComparisons.ContentWeight`. -/
 theorem intensive_preferred {mZ : ℝ} (h : 91.1855 < mZ ∧ mZ < 91.1897) :
     PMConstants.Values.chi 80.3692 0.0133 (PMConstants.Values.wMass mZ) +
         PMConstants.Values.chi 0.1180 0.0009 (PMConstants.Values.alpha * footprint /
@@ -80,7 +80,7 @@ theorem intensive_preferred {mZ : ℝ} (h : 91.1855 < mZ ∧ mZ < 91.1897) :
           PMConstants.Values.colourW 1) := by
   have hw := WeakMassPulls.w_window h
   have hs := PMConstants.Values.strong_from_channels
-  have ew := PMConstants.ContentWeight.extensive_w_mass h
+  have ew := E8PConstants.ScaleComparisons.ContentWeight.extensive_w_mass h
   have es := PMConstants.Values.extensive_strong
   unfold PMConstants.Values.chi
   constructor

@@ -25,7 +25,9 @@ open E8PConstants
 
 noncomputable section
 
-namespace PMConstants.ElectroweakBounds
+namespace E8PConstants.ScaleComparisons.ElectroweakBounds
+open PMConstants
+open PMConstants.ElectroweakBounds
 open ElectroweakE8 CertifiedConstants JointConstants GaugeSpectrum
 
 /-- The measured Z anchor used by the current W calculator is not the Z
@@ -34,9 +36,11 @@ theorem z_anchor_not_derived : Real.sqrt (zMassSquared PMSubstrate.causalCouplin
   have h := z_mass_bounds.2
   intro he; rw [he] at h; norm_num at h
 
-end PMConstants.ElectroweakBounds
+end E8PConstants.ScaleComparisons.ElectroweakBounds
 
-namespace PMConstants.ScaleConsistency
+namespace E8PConstants.ScaleComparisons.ScaleConsistency
+open PMConstants.ScaleConsistency
+open PMConstants
 open ElectroweakE8 CertifiedConstants JointConstants GaugeSpectrum ElectroweakBounds
 
 theorem z_needs_factor {k : ℝ} (hk : 0 < k) (h : k * zMassSquared PMSubstrate.causalCoupling electronGeV = GaugeReferences.zMassGeV^2) :
@@ -63,9 +67,11 @@ theorem anchored_w :
   unfold GaugeReferences.zMassGeV
   constructor <;> nlinarith [hw.1, hw.2]
 
-end PMConstants.ScaleConsistency
+end E8PConstants.ScaleComparisons.ScaleConsistency
 
-namespace PMConstants.ScaleResponse
+namespace E8PConstants.ScaleComparisons.ScaleResponse
+open PMConstants.ScaleResponse
+open PMConstants
 open PMConstants ElectroweakE8 CertifiedConstants
 
 theorem zpole_screening_overshoots {dα : ℝ} (h : GaugeReferences.screeningLo < dα ∧ dα < GaugeReferences.screeningHi) :
@@ -102,9 +108,11 @@ theorem antiscreening_required {dα k X : ℝ} (h : GaugeReferences.screeningLo 
   · norm_num at hlo ⊢; linarith [h.1]
   · norm_num at hhi ⊢; linarith [h.2]
 
-end PMConstants.ScaleResponse
+end E8PConstants.ScaleComparisons.ScaleResponse
 
-namespace PMConstants.StrongLedgerBounds
+namespace E8PConstants.ScaleComparisons.StrongLedgerBounds
+open PMConstants
+open PMConstants.StrongLedgerBounds
 open PMConstants CertifiedConstants ElectroweakE8 GaugeSpectrum ElectroweakBounds ColourChannels
 
 theorem ledger_interface_obstruction {k : ℝ} (hk : 0 < k)
@@ -115,9 +123,11 @@ theorem ledger_interface_obstruction {k : ℝ} (hk : 0 < k)
   unfold ledgerStrong
   nlinarith [hk'.1, hs.1]
 
-end PMConstants.StrongLedgerBounds
+end E8PConstants.ScaleComparisons.StrongLedgerBounds
 
-namespace PMConstants.LinkCustodial
+namespace E8PConstants.ScaleComparisons.LinkCustodial
+open PMConstants
+open PMConstants.LinkCustodial
 open PMConstants ElectroweakE8 CertifiedConstants JointConstants GaugeSpectrum ElectroweakBounds
 
 theorem delta_r_window {k : ℝ} (hk : 0 < k)
@@ -167,9 +177,11 @@ theorem remainder_required {dα k X mt R : ℝ} (h : GaugeReferences.screeningLo
   have hl := leading_bounds hmt
   constructor <;> linarith [hx.1, hx.2, hl.1, hl.2]
 
-end PMConstants.LinkCustodial
+end E8PConstants.ScaleComparisons.LinkCustodial
 
-namespace PMConstants.InterfaceCorrection
+namespace E8PConstants.ScaleComparisons.InterfaceCorrection
+open PMConstants
+open PMConstants.InterfaceCorrection
 open PMConstants ElectroweakE8 CertifiedConstants GaugeSpectrum ElectroweakBounds
 
 /-- The Z-anchor requirement fixes `Δr` to the on-shell window. -/
@@ -187,9 +199,11 @@ theorem deltaR_remainder {dα k X mt R : ℝ}
     0.0082 < R ∧ R < 0.0091 :=
   LinkCustodial.remainder_required h hk hz hdec hmt hX
 
-end PMConstants.InterfaceCorrection
+end E8PConstants.ScaleComparisons.InterfaceCorrection
 
-namespace PMConstants.ReadoutScales
+namespace E8PConstants.ScaleComparisons.ReadoutScales
+open PMConstants.ReadoutScales
+open PMConstants
 open PMConstants Matrix GeneratorNormalization PacketTraceForm ReferenceAnchor ReferenceStabilizer
 
 theorem at_Z {A : ℝ} (hA : 0.11799 < A ∧ A < 0.11800) :
@@ -256,9 +270,10 @@ theorem at_v {A : ℝ} (hA : 0.11799 < A ∧ A < 0.11800) : 0.1296 < implied Gau
     (le_trans (by norm_num) hL) (by norm_num) (by norm_num) (by norm_num)
   simpa using this
 
-end PMConstants.ReadoutScales
+end E8PConstants.ScaleComparisons.ReadoutScales
 
-namespace PMConstants.ScalePairing
+namespace E8PConstants.ScaleComparisons.ScalePairing
+open PMConstants
 open PMConstants
 
 theorem same_scale_excluded {aZ : ℝ} (h : 1 / GaugeReferences.inverseZAlphaHi < aZ ∧ aZ < 1 / GaugeReferences.inverseZAlphaLo) :
@@ -273,9 +288,11 @@ theorem same_scale_excluded {aZ : ℝ} (h : 1 / GaugeReferences.inverseZAlphaHi 
   · nlinarith [h.1]
   · rw [lt_div_iff₀ (by norm_num)]; nlinarith [h.1]
 
-end PMConstants.ScalePairing
+end E8PConstants.ScaleComparisons.ScalePairing
 
-namespace PMConstants.StableReadout
+namespace E8PConstants.ScaleComparisons.StableReadout
+open PMConstants
+open PMConstants.StableReadout
 open PMAction.RunningCoefficients Matrix GeneratorNormalization PacketTraceForm ReferenceAnchor
 
 /-- **The pairing.** The electric side has a scale-free plateau below the lightest charged carrier;
@@ -287,9 +304,11 @@ theorem pairing :
   ⟨(abelian_stationary_iff 0 0 le_rfl le_rfl).mpr ⟨rfl, rfl⟩, colour_never_stationary,
     fun h => (ScalePairing.same_scale_excluded h).2⟩
 
-end PMConstants.StableReadout
+end E8PConstants.ScaleComparisons.StableReadout
 
-namespace PMConstants.ResourceLedger
+namespace E8PConstants.ScaleComparisons.ResourceLedger
+open PMConstants
+open PMConstants.ResourceLedger
 open PMConstants
 
 theorem sterile_counted {mZ : ℝ} (h : GaugeReferences.zMassLoGeV < mZ ∧ mZ < GaugeReferences.zMassHiGeV) :
@@ -303,9 +322,11 @@ theorem sterile_counted {mZ : ℝ} (h : GaugeReferences.zMassLoGeV < mZ ∧ mZ <
   refine ⟨h1, ?_⟩
   rw [div_lt_iff₀ (by norm_num)]; linarith
 
-end PMConstants.ResourceLedger
+end E8PConstants.ScaleComparisons.ResourceLedger
 
-namespace PMConstants.ContentWeight
+namespace E8PConstants.ScaleComparisons.ContentWeight
+open PMConstants
+open PMConstants.ContentWeight
 open PMConstants CertifiedConstants StrongLedgerTest
 
 theorem extensive_w_mass {mZ : ℝ} (h : GaugeReferences.zMassLoGeV < mZ ∧ mZ < GaugeReferences.zMassHiGeV) :
@@ -318,9 +339,10 @@ theorem extensive_w_mass {mZ : ℝ} (h : GaugeReferences.zMassLoGeV < mZ ∧ mZ 
     rw [Real.sqrt_lt' (by norm_num)]; norm_num [footprintW]
   constructor <;> nlinarith [h.1, h.2]
 
-end PMConstants.ContentWeight
+end E8PConstants.ScaleComparisons.ContentWeight
 
-namespace PMConstants.ScalarBudget
+namespace E8PConstants.ScaleComparisons.ScalarBudget
+open PMConstants
 
 
 theorem budget_unique (B : ℕ) :
@@ -334,9 +356,11 @@ theorem budget_unique (B : ℕ) :
     omega
   · rintro rfl; norm_num
 
-end PMConstants.ScalarBudget
+end E8PConstants.ScaleComparisons.ScalarBudget
 
-namespace PMConstants.ReferenceDirections
+namespace E8PConstants.ScaleComparisons.ReferenceDirections
+open PMConstants
+open PMConstants.ReferenceDirections
 open PMConstants Matrix GeneratorNormalization PacketTraceForm ReferenceAnchor ReferenceStabilizer
 
 /-- **The scalar budget is the number of directions that move the reference.** -/
@@ -345,9 +369,11 @@ theorem budget_is_moved_count (B : ℕ) :
       B = Module.finrank ℝ (ℝ × ℂ) := by
   rw [displacement_dim]; exact ScalarBudget.budget_unique B
 
-end PMConstants.ReferenceDirections
+end E8PConstants.ScaleComparisons.ReferenceDirections
 
-namespace PMConstants.RegulatoryMaximin
+namespace E8PConstants.ScaleComparisons.RegulatoryMaximin
+open PMConstants
+open PMConstants.RegulatoryMaximin
 open Finset
 
 /-- **The measured coupling pins the count to 23.** -/
@@ -371,18 +397,22 @@ theorem count_unique (N : ℕ) :
 theorem pair_not_pinned :
     (GaugeReferences.scalarLo : ℚ) < (7 - 1/43) / 54 ∧ (7 - 1/43) / 54 < (GaugeReferences.scalarHi : ℚ) := by norm_num
 
-end PMConstants.RegulatoryMaximin
+end E8PConstants.ScaleComparisons.RegulatoryMaximin
 
-namespace PMConstants.RegulatoryLabels
+namespace E8PConstants.ScaleComparisons.RegulatoryLabels
+open PMConstants
+open PMConstants.RegulatoryLabels
 
 
 theorem joint_excluded :
     ¬ ((GaugeReferences.scalarLo : ℚ) < (3 - 1/43) / (160 : ℕ) ∧ (3 - 1/43) / (160 : ℕ) < (GaugeReferences.scalarHi : ℚ)) := by
   rw [RegulatoryMaximin.count_unique]; norm_num
 
-end PMConstants.RegulatoryLabels
+end E8PConstants.ScaleComparisons.RegulatoryLabels
 
-namespace PMConstants.RepairBudget
+namespace E8PConstants.ScaleComparisons.RepairBudget
+open PMConstants
+open PMConstants.RepairBudget
 open PMConstants.Values (RepairDisplacement)
 open Filter Topology PMConstants ReferenceDirections
 
@@ -392,9 +422,11 @@ theorem budget_from_repair (R : ExactRepair) (B : ℝ)
     B = 3 ∧ ((GaugeReferences.scalarLo : ℚ) < (3 - 1/43) / (23 : ℕ) ∧ (3 - 1/43) / (23 : ℕ) < (GaugeReferences.scalarHi : ℚ)) := by
   refine ⟨by rw [hB, repair_gain], (RegulatoryMaximin.count_unique 23).mpr rfl⟩
 
-end PMConstants.RepairBudget
+end E8PConstants.ScaleComparisons.RepairBudget
 
-namespace PMConstants.CoherentBudget
+namespace E8PConstants.ScaleComparisons.CoherentBudget
+open PMConstants
+open PMConstants.CoherentBudget
 open PMConstants.Values (RepairDisplacement)
 open PMConstants.ReferenceDirections.DoubletChart
 open Matrix PMAction.CoherentRecordRestoration PMAction.BranchMixerSynthesis
@@ -404,9 +436,11 @@ theorem coherent_budget (B : ℝ)
     B = 3 ∧ ((GaugeReferences.scalarLo : ℚ) < (3 - 1/43) / (23 : ℕ) ∧ (3 - 1/43) / (23 : ℕ) < (GaugeReferences.scalarHi : ℚ)) :=
   RepairBudget.budget_from_repair coherent_repair B hB
 
-end PMConstants.CoherentBudget
+end E8PConstants.ScaleComparisons.CoherentBudget
 
-namespace PMConstants.GaugeWalkBudget
+namespace E8PConstants.ScaleComparisons.GaugeWalkBudget
+open PMConstants
+open PMConstants.GaugeWalkBudget
 open PMConstants.Values (RepairDisplacement)
 open PMConstants.ReferenceDirections.DoubletChart
 open Matrix PMAction ConcreteFermion GaugeRecordEmbedding
@@ -415,9 +449,11 @@ theorem gauge_budget (B : ℝ) (hB : B = LinearMap.trace ℝ RepairDisplacement 
     B = 3 ∧ ((GaugeReferences.scalarLo : ℚ) < (3 - 1/43) / (23 : ℕ) ∧ (3 - 1/43) / (23 : ℕ) < (GaugeReferences.scalarHi : ℚ)) :=
   RepairBudget.budget_from_repair gauge_repair B hB
 
-end PMConstants.GaugeWalkBudget
+end E8PConstants.ScaleComparisons.GaugeWalkBudget
 
-namespace PMConstants.TangentResponse
+namespace E8PConstants.ScaleComparisons.TangentResponse
+open PMConstants
+open PMConstants.TangentResponse
 open PMConstants.Values (RepairDisplacement)
 open PMConstants.ReferenceDirections.DoubletChart
 open Matrix PMAction CommonResponse
@@ -427,9 +463,11 @@ theorem count_by_lambda :
     ¬ ((GaugeReferences.scalarLo : ℝ) < (2 - 1/43) / 23) ∧ (GaugeReferences.scalarLo : ℝ) < (3 - 1/43) / 23 ∧ (3 - 1/43 : ℝ) / 23 < GaugeReferences.scalarHi := by
   refine ⟨by norm_num, by norm_num, by norm_num⟩
 
-end PMConstants.TangentResponse
+end E8PConstants.ScaleComparisons.TangentResponse
 
-namespace PMConstants.BudgetReadout
+namespace E8PConstants.ScaleComparisons.BudgetReadout
+open PMConstants
+open PMConstants.BudgetReadout
 open PMConstants.Values (RepairDisplacement)
 open Filter Topology PMConstants
 
@@ -452,9 +490,11 @@ theorem ledger_from_readouts (R : RepairBudget.ExactRepair) (f : Module.End ℝ 
   rw [budget_readout R f hf hone, RegulatoryBudget.clock_credit clock hinv hsum]
   norm_num
 
-end PMConstants.BudgetReadout
+end E8PConstants.ScaleComparisons.BudgetReadout
 
-namespace PMConstants.WalkTrials
+namespace E8PConstants.ScaleComparisons.WalkTrials
+open PMConstants
+open PMConstants.WalkTrials
 open PMAction WalkReferenceCycle
 
 /-- **Uniform instruction counts do not fit as the budget.** -/
@@ -477,4 +517,4 @@ theorem preparation_renewal_allowed :
   simp only [c, hc]
   constructor <;> nlinarith
 
-end PMConstants.WalkTrials
+end E8PConstants.ScaleComparisons.WalkTrials

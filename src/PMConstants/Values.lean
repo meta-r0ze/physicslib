@@ -26,17 +26,17 @@ import PMConstants.VevCorrections
 import PMConstants.VevBoundary
 import PMConstants.VevReadout
 import PMConstants.BoundaryStorage
-import PMConstants.StrongLedgerBounds
-import PMConstants.StableReadout
-import PMConstants.InterfaceCorrection
-import PMConstants.WalkTrials
-import PMConstants.BudgetReadout
-import PMConstants.TangentResponse
-import PMConstants.GaugeWalkBudget
-import PMConstants.CoherentBudget
-import PMConstants.RepairBudget
-import PMConstants.RegulatoryLabels
 import PMConstants.RegulatoryMaximin
+import PMConstants.RegulatoryLabels
+import PMConstants.RepairBudget
+import PMConstants.CoherentBudget
+import PMConstants.GaugeWalkBudget
+import PMConstants.TangentResponse
+import PMConstants.BudgetReadout
+import PMConstants.WalkTrials
+import PMConstants.InterfaceCorrection
+import PMConstants.StableReadout
+import PMConstants.StrongLedgerBounds
 import PMConstants.ReferenceDirections
 import PMConstants.PersistenceClosures
 import PMConstants.CertifiedConstants
@@ -164,31 +164,6 @@ export PMConstants.VevCorrections (V Y x V_bounds Y_val x_bounds)
 export PMConstants.ColourChannels (coloured_channels)
 export PMConstants.VevReadout (residual_series exact_net_is_identity)
 export PMConstants.PersistenceClosures (one_repair)
-export PMConstants.ReferenceDirections
-  (RepairDisplacement gen gen_hermitian_traceless displacement fixes_iff
-    displacement_surjective displacement_dim generator_dim)
-export PMConstants.RegulatoryMaximin (min_gain_le maximin_attained maximin_forces_equal full_restore_trace)
-export PMConstants.RegulatoryLabels
-  (Label Hop deviation regulate hopThrough indicator_deviation missing_label_fails
-    restores_iff label_count joint_count)
-export PMConstants.RepairBudget (drift_covers_neighborhood ExactRepair repair_gain witness)
-export PMConstants.CoherentBudget
-  (Modes displacement_reference displacement_input prepare update observe exact coherent_repair)
-export PMConstants.GaugeWalkBudget
-  (packet swap_controls prepare run liveOf observe run_embedded liveOf_embedded exact
-    gauge_repair repair_covariant payload_faithful)
-export PMConstants.TangentResponse
-  (tangent_nsq drift_response real_family_total complex_basis_total)
-export PMConstants.BudgetReadout
-  (repair_derivative_id id_split readout_of_identity budget_readout trace_is_readout
-    record_at_least_three budget_normalization_free)
-export PMConstants.WalkTrials (maintained_exactly preparation_in_direction_units)
-export PMConstants.InterfaceCorrection (deltaR deltaR_decomposition)
-export PMConstants.StableReadout
-  (invRun stationary_iff abelian_stationary_iff colour_never_stationary anchor_is_Z)
-export PMConstants.StrongLedgerBounds (ledgerStrong ledger_strong_squared)
-export PMConstants.ResourceLedger
-  (ledger ledger_shared ledger_per_channel colourBulk activeBoundary colouredSet activeSet
-    coloured_card active_card Res weight su2_ledger colour_ledger_rule footprint15)
+export PMConstants.ReferenceDirections (RepairDisplacement)
 
 end PMConstants.Values

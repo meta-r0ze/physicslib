@@ -35,7 +35,8 @@ import E8PConstants
 This module is a required build dependency of `pm-constants`, but is not
 linked into its lightweight runtime. No Real definition is evaluated there. -/
 noncomputable section
-namespace PMConstants.ConstantReport
+namespace E8PConstants.ConstantReport
+open PMConstants
 open E8PConstants
 
 def value : Key → ℝ
@@ -693,7 +694,7 @@ partial def formulaBody (e : Expr) (fuel : Nat := 12) : MetaM Expr := do
 
 /-- The printed Lean formula for one key constructor. -/
 def leanFormulaOf (c : Name) : MetaM String := do
-  let e := mkApp (mkConst ``PMConstants.ConstantReport.value) (mkConst c)
+  let e := mkApp (mkConst ``E8PConstants.ConstantReport.value) (mkConst c)
   let some e ← unfoldDefinition? e | throwError "cannot unfold value for {c}"
   let e ← whnfCore e
   let body ← formulaBody e
@@ -716,4 +717,4 @@ elab "#check_lean_formulas" : command => liftTermElabM do
 
 #check_lean_formulas
 
-end PMConstants.ConstantReport
+end E8PConstants.ConstantReport

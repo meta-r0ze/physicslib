@@ -726,7 +726,7 @@ def Key.leanFormula : Key → String
   | .muOverMd => "PMFermionConstants.RowTemplate.upRow / PMFermionConstants.RowTemplate.downRow"
   | .nc => "↑(PMSubstrate.E8Values.sigma - PMSubstrate.E8Values.chi)"
   | .weinbergGut => "↑(PMSubstrate.E8Values.sigma - PMSubstrate.E8Values.chi) / (2 * ↑PMSubstrate.E8Values.D)"
-  | .alphaG => "residual Values.alpha * Values.alpha ^ (↑PMSubstrate.E8Values.Delta / ↑PMSubstrate.E8Values.chi)"
+  | .alphaG => "PMConstants.residual Values.alpha * Values.alpha ^ (↑PMSubstrate.E8Values.Delta / ↑PMSubstrate.E8Values.chi)"
   | .boundaryStorage => "↑PMSubstrate.E8Values.chi / (↑PMSubstrate.E8Values.sigma - ↑PMSubstrate.E8Values.chi)"
   | .beta0 => "↑PMSubstrate.E8Values.D + ↑PMSubstrate.E8Values.sigma + ↑PMSubstrate.E8Values.chi - ↑PMSubstrate.E8Values.chi / (↑PMSubstrate.E8Values.sigma - ↑PMSubstrate.E8Values.chi) * ↑3"
   | .pmnsE11 => "Complex.normSq (PMFlavor.PMNS.matrix 0 0)"
