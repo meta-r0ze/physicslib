@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The local axial variation of the two-slice update (PMAction REVIEW (retired; git history), carrier update).
+"""The local axial variation of the two-slice update.
 
 The update H = H0 - sum_j N_j (plain truncation, the selected completion) has a natural local
 axial rotation: the slice sign S = diag(1,1,1,1,-1,-1,-1,-1), rotating the two D4 slices

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certificate for a unit-transfer history (PMConstants REVIEW (retired; git history), strong CP; the premise of
+"""Certificate for a unit-transfer history (strong CP; the premise of
 `SubstrateCharge.theta_zero_substrate`).
 
 The history operator is the Hermitian Wilson kernel H_W = g5 (D_W - M) at the Wilson point

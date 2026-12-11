@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Order-alpha correction to the muon width at fixed neutrino-pair invariant, derived from the
-diagrams (external, numerical certificate; EP REVIEW (retired; git history), radiative factor).
+diagrams (external, numerical certificate).
 
 The vertex is the substrate's conserved wall vertex in its continuum form (PMAction.SpinorVertex:
 Ward identity exact, Z1 = Z2), photons are emitted into continuum modes (PolarMeasure, NullBoost).

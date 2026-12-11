@@ -5,7 +5,7 @@ import PMConstants.ChainCouplings
 # The colour generator normalization is not a separate choice
 
 `ChainCouplings.colour_limit` takes the colour generators' trace normalization
-`tr(TᵃTᵇ) = δᵃᵇ/2` as a hypothesis, and the α_s row of the REVIEW (retired; git history) lists "normalization: charge
+`tr(TᵃTᵇ) = δᵃᵇ/2` as a hypothesis, and the α_s row lists "normalization: charge
 units, as for the weak sector" as open. The weak normalization is derived
 (`ReferenceCharge`: the shared lepton-doublet reference gives charge units; the W mass excludes
 the trace form, `GeneratorNormalization`). This module shows the colour value follows from either

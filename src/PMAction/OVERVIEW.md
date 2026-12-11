@@ -635,7 +635,7 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
   `MinimalCube`; numerics in `tools/confined_carrier.py`, `tools/confined_walk.py` (hard wall from
   the identity completion; small tick forced by isotropy). The ground mode's rms
   radius `ρ = 1.3535970…` sites is certified with exact and interval arithmetic
-  (`tools/carrier_rms_certificate.py`; Lean proof deferred, REVIEW (retired; git history) A.1). The on-site `Σ_z` has unit
+  (`tools/carrier_rms_certificate.py`; Lean proof deferred). The on-site `Σ_z` has unit
   spin normalization for free axial motion (`tools/axial_ward.py`), and it is the weak axial current
   (`ConfinedAxialCurrent`).
 - **Flat links:** `FlatPersistence.flat_iff` (zero loop cost iff every holonomy is `1`).
@@ -737,7 +737,7 @@ Run `./build.sh PMAction` and `./build.sh audit`. No Paper III–VI imports; per
   uniform weights (`GaugeLedgers`: `η` per payload); the per-channel quantities that differ between
   partners are the carried charges (`Y_R`, `Q`). With the flip on the common resonance
   (`OtherWallStationary`), the protocols differ through a heavy-label weight, which signed `Y_R` orders
-  as the data do (electron, down, up; PMElementaryParticles REVIEW (retired; git history)).
+  as the data do (electron, down, up).
 
 The shared domain-wall algebra (`WallRest.directed_generator`) proves the
 conditional generator R*(A+A-adjoint)+delta*beta8 = R*H(0,beta,gamma,delta/R).

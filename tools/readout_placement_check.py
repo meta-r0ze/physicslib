@@ -1,4 +1,4 @@
-"""Where can a per-protocol knob enter the derived wire? (EP REVIEW (retired; git history), Toll.)
+"""Where can a per-protocol knob enter the derived wire?
 
 For each placement, the knob value that reproduces each protocol m2/m3 on the resonance (k = alpha/2),
 with the lightest-to-heaviest ratio it implies. Data m2/m3: nu 0.17 (normal ordering, m1 = 0), e 0.0595,

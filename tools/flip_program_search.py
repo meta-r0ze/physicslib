@@ -1,4 +1,4 @@
-"""Shortest class-blind flip programs (PMAction REVIEW (retired; git history), absolute event clock).
+"""Shortest class-blind flip programs.
 
 Model: carriers of each class as D4 weights; a root event is the reflection's permutation; a pulse of
 duration tau (in units where a quarter-time q is pi/2) is exp(-i tau (1 - R)/2) (RootTransferPhase.phase),

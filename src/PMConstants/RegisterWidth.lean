@@ -10,7 +10,7 @@ known symbol and the origin is its position), `η = 171/172` needs one extra sym
 condition at all. This module covers the other reading, an independent 172-valued reference
 stored in full-width cells, and shows what width that would need.
 
-The η row of the REVIEW (retired; git history) lists "physical register width / reference factorization" as open.
+The η row lists "physical register width / reference factorization" as open.
 `General.ReferenceCapacity` already reduces it to two numbers: a closed state of `N` registers over
 an alphabet of size `a` carries an independent `r`-valued reference plus `K` full payload
 registers exactly when `r · a^K ≤ a^N` (`encodable_iff`), and the optimum is `K = N − 1` exactly

@@ -3,8 +3,7 @@ import PMKAutomaton.Machine.ReferenceSampling
 /-!
 # A reference-conditioned leg response cannot tell the two light classes apart
 
-Task: find a wall-side magnitude asymmetry between the two light classes `s`, `c` (PMElementaryParticles
-REVIEW (retired; git history), "Up/down over one wire"). Candidate: price a spinor leg by its response to the stationary
+Task: find a wall-side magnitude asymmetry between the two light classes `s`, `c` Candidate: price a spinor leg by its response to the stationary
 reference, the reference-sampled flag `refFlag E P = Re tr(Eᴴ(1 − P)E)/(2r)`
 (`Machine.ReferenceSampling.ref_flag`).
 

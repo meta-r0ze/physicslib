@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Second register brainstorm (PMElementaryParticles REVIEW (retired; git history), "Protocol register and coupling").
+"""Second register brainstorm.
 Tests: T1 32 light components per generation; T2 a 1+3 label split about the reference axis;
 T3 a doublet sign; T4 label unchanged by wall terms (Map); T6 label moved by the particle's
 transport (Protocol); T7 label separate from the Dirac generators (ColourRegister).

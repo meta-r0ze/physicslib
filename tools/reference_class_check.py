@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Which reference class vectors are stationary when native class exchanges are kept or suppressed
-(PMAction REVIEW (retired; git history), "Node-restoring amplitude": the reference occupies one class).
+The reference occupies one class.
 
 On the reference wall every native exchange between distinct classes is the same scalar on the
 reference's sector (CarrierAdmittance.uniform_hop). A reference spread over classes with weights u

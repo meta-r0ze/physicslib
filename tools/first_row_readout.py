@@ -1,4 +1,4 @@
-"""First-row deficit as wall leakage, with the G_F calibration (EP REVIEW (retired; git history), first-row item).
+"""First-row deficit as wall leakage, with the G_F calibration.
 
 Each protocol has its own two-wall wire (tools/event_clock_check.py model; weight s and off-resonance
 offset eps from EP OVERVIEW's fits). The charged current is P_L = keep the Gamma = -1 components (b, d),

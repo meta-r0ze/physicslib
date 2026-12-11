@@ -17,7 +17,7 @@ With all three carriers in the same spatial mode, the mean colour charge density
 mode density times this expectation, and the mean colour current is the mode current times it, so
 both vanish. Together with `flat_iff`, the persistent links inside the hadron carry no colour
 field: the colour-magnetic correction to spin enters only through fluctuations, which cost toll.
-This closes REVIEW (retired; git history) A.1 at leading order; the fluctuation size would still need the gauge `β`.
+This closes A.1 at leading order; the fluctuation size would still need the gauge `β`.
 -/
 
 namespace PMAction.ColourSinglet

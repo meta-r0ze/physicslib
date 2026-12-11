@@ -81,7 +81,7 @@ its signed index in the gapped block. Each of the three active-neutrino
 light vectors lifts to an exact zero mode of the full zero-momentum
 Hamiltonian (`neutral_exact_zero`). Each occupied label has its own two
 generation-space flip matrices, with the same inverse link between them.
-The coherent control and the flip coefficients are tracked in REVIEW (retired; git history).
+The coherent control and the flip coefficients are tracked.
 The class-blind
 flip disturbs the other wall's labels uniformly and mixes lepton and colour
 labels in classes `v` and `c` (`tools/label_flip_check.py`).

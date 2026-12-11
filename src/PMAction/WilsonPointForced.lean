@@ -12,7 +12,7 @@ The split update's neighbour factor uses the coefficient `c = (1/2) β + (i/2) �
 * `nilpotent_iff`: so `c_r² = 0` exactly when `r² = 1`.
 
 So a wall updated by the library's exactly local unitary split has `|r| = 1`: the Wilson point is
-forced, not chosen. **Consequence for flavor** (PMElementaryParticles REVIEW (retired; git history), idea 6): a
+forced, not chosen. **Consequence for flavor**: a
 wall-dependent Wilson parameter `r_O ≠ 1` cannot give the two walls different carrier sizes
 (`CarrierFlip`: a carrier flips by `−r t/2`), unless the other wall is updated by a different,
 non-split construction. That route to the `s/c` magnitude asymmetry is closed under the library's
