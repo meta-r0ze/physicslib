@@ -134,7 +134,6 @@ lemma scalar_diff (a k q : Fin 3 → ℝ) : |WilsonRoots.scalar a (k + q) - Wils
   unfold WilsonRoots.scalar scalGap
   rw [list_sum_sub]
   refine list_abs_le _ _ _ fun d _ => ?_
-  beta_reduce
   rw [phase_add, ← mul_sub, Real.cos_sub_cos, abs_mul]
   have h1 : (datumPhase d k + datumPhase d q + datumPhase d k) / 2 = datumPhase d (mid k q) := by
     rw [phase_mid]; ring

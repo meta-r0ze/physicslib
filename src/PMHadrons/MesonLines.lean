@@ -291,7 +291,7 @@ theorem held_state_fits (m δ : ℝ) (n : ℕ) (hm : lines m = n) (hδ : 0 ≤ �
     exact Nat.ceil_mono (by gcongr; linarith)
 
 /-- **A held state past the slack adds exactly one line** (when it is at most one line). -/
-theorem held_state_new_line (m δ : ℝ) (n : ℕ) (hm : lines m = n)
+theorem held_state_new_line (m δ : ℝ) (n : ℕ)
     (hover : (n : ℝ) * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ)) < m + δ)
     (hle : m + δ ≤ ((n : ℝ) + 1) * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ))) :
     lines (m + δ) = n + 1 := by

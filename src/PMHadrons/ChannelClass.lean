@@ -278,7 +278,7 @@ theorem flavoured_product {p : Species} {ds : List Species} {g : PMSubstrate.Gen
     ∃ d ∈ ds, flavourCount d.constituents g w ≠ 0 := by
   have hs := hk g hg w
   by_contra hno
-  push_neg at hno
+  push Not at hno
   apply hp
   rw [← hs]
   unfold pFlavour
@@ -422,7 +422,7 @@ theorem neutron_fastest : FastestClass .neutron .weak := by
       decide +kernel
     obtain ⟨d, hd, hd0⟩ : ∃ d ∈ ds, Species.baryon d ≠ 0 := by
       by_contra hno
-      push_neg at hno
+      push Not at hno
       apply hb
       unfold pBaryon
       apply List.sum_eq_zero
@@ -473,7 +473,7 @@ theorem muon_fastest : FastestClass .muon .weak := by
     obtain ⟨d, hd, hd0⟩ :
         ∃ d ∈ ds, leptonGenCount d.constituents (PMSubstrate.Generation.key 0) ≠ 0 := by
       by_contra hno
-      push_neg at hno
+      push Not at hno
       apply hm
       rw [← hs]
       unfold pLeptonGen
