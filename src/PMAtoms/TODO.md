@@ -58,7 +58,23 @@ additional premises or changes to numerical values.
 
 Layers: `DecayInstantiation` is transitions (`TransitionExecution`; Decay `MuonTransition` is the first instance); `ShellSystem`, `System` and `SystemTower` are composites (interface: the nucleus–electron binding's overhead, encoding and transfer). The composites are in place (2026-12-10): `NucleusInterface.nucleus` (A nucleon records) and `AtomInterface.atom` (the nucleus record and Z electrons; hydrogen is Z = 1). OVERVIEW, "The nucleus and the atom as three nested systems", names their subsystems (N1–N3, A1–A3) and places the existing terms. Open, one at a time:
 
-- **Nucleus overhead and capacity (N1).** Read the binding's phase per tick as `B/Δ` (B in electron masses), as for the nucleon (`NucleonInterface.nucleon_phase`). Test (2026-12-10, data binding energies): He-4 `1.29` rad (inside one line), C-12 `1.34` lines, Fe-56 `7.1`, Sn-120 `14.8`, Pb-208 `23.7`, U-238 `26.1`: about `8–10` nucleons per line from C-12 up. The nucleon needs `11` binding lines; a nucleus needs about `A/9`. Derive the per-line nucleon count before reading it as saturation; do not fit it.
+- **Nucleus overhead and capacity (N1), from the pillars (2026-12-11).** The binding is the
+  composite's overhead, paid from the parts' slack (`CompositeExecution.Persists`: overhead ≤
+  capacity + slack; each nucleon part holds one line). Data: the binding phase per nucleon
+  (`B/(AΔ)`) is 0.05 (d), 0.13 (H-3), 0.32 (He-4), 0.35 (C-12), 0.39 (Ca-40), 0.400 rad (Fe-56,
+  Ni-62), 0.35 (U-238): always far inside one line, so every nucleus is in the contact regime and no
+  interface capacity is needed (`own_capacity_needed` is slack). "8–10 nucleons per line" is this
+  per-nucleon share, not lines owned by the binding. Derive it pillar by pillar, PM first:
+  1. Capacity: in the bulk no reading distinguishes nucleons, so each takes an equal share
+     (`CapacityPartitioning.symmetric_share`).
+  2. Margin: the share grows until it meets the part's margin radius; the cheapest admissible gain
+     saturates there (`MinimumMargin.saturation`). This is why the binding per nucleon saturates.
+  3. Derive that radius R from the nucleon part's record. Data say R ≈ 0.400 rad per tick; `χ/σ`
+     (boundary over embedding, the same ratio as `ShellGaps.nilssonMu_eq_latency`) is within 0.06%.
+     Candidate only: derive R, do not set it.
+  4. Map: below saturation, the deficit is the surface's unclosed links (`NuclearPacking3D`); above
+     it, the decline is N3's charge cost.
+  The old link weights and `3/5` sphere factor (`TwoLedger`) are not used here.
 - **Nucleus boundary (N3).** Derive the charge coefficient as the field's cost through a matched boundary (`matched_admissible`, `FluxShells.persisting_source_no_floor`); see the charge-coefficient item above.
 - **Helium's two electrons (A1, A3).** The shared shell: the second electron's binding with the first electron's screening, through `atom` at `Z = 2`.
 - **The general `ShellSystem`** as `atom` with the shell subsystem (A1) instantiated.
