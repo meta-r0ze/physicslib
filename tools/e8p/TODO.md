@@ -94,26 +94,15 @@ until the LaTeX pipeline is pointed at `e8p --latex`.
 
 Tighten the broad natural-unit muon, tau and neutron lifetime rows and finite meson bounds when their source enclosures improve.
 
-## Read only each library's Values
+## Values boundary (an API guideline, not a hard rule)
 
-EP is done: `E8PConstantsProof` and the EP pulls modules read `PMElementaryParticles.Values`.
-PMSubstrate is done: e8p imports `PMSubstrate.Values`, and the record entries read the
-`PMSubstrate.E8Values` names. Bare `PMSubstrate.baseline` remains only as the argument of the Toll
-and Margin term functions in `CompositeMassPulls`, and in two `Catalog` formula strings whose
-values come from `PMCosmology.Primordial.baryonRatio`, which still unfolds `baseline` fields.
-PMConstants imports: e8p imports only `PMConstants.Values`. Not yet Values-only in use: five files
-still `open` internal namespaces that reach through the facade's transitive imports
-(`ScaleComparisons` about 60 `open` lines; `ReadoutPulls`, `VevWindow`, `ScalarAccounting`,
-`HyperScope`). `ScaleComparisons` and `HyperScope`/`ScalarAccounting` test internal mechanisms
-(repair budgets, labels, scalar accounting) against measured windows, so they need more than
-values; decide whether they stay as e8p mechanism tests or move. Two names live in e8p namespaces: `E8PConstants.ConstantReport.value` and
-`E8PConstants.ScaleComparisons.ContentWeight.extensive_w_mass`. `ScaleComparisons` still opens the
-`ReferenceDirections.DoubletChart` namespace; the namespace itself is not exportable.
-Still open: PMHadrons, PMCosmology and PMAtoms. `E8PConstantsProof` imports internal modules of
-PMHadrons, PMCosmology and PMAtoms, and several proofs unfold internal definitions.
-`LeptonMassPulls` still reads pion and kaon names from `PMHadrons.MesonMasses`. For each library,
-export the bounds e8p needs from its Values module, then switch the import.
-
+e8p pulls together the library modules and the experimental data and prints the comparisons. A
+user who builds on the physics should be able to import the modules directly. Each library's
+`Values` module is the boundary we aim for: most users should need only `Values`. It holds firmly
+for PMSubstrate and PMConstants (done: e8p imports only their `Values`); beyond them, reading
+internal modules is fine when `Values` would get messy (mechanism tests such as
+`ScaleComparisons`, `VevWindow`, `ReadoutPulls` open internals on purpose). Rule that does hold:
+e8p never declares inside a src namespace (`E8PConstants.*` only).
 
 ## V2 follow-up
 
