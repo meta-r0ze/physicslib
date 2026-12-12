@@ -49,6 +49,15 @@ theorem no_reading_all (cands : Finset C) (r : C) :
   ext c
   simp [validReturns]
 
+/-- **A reading that does not tell the candidates apart accepts all of them.** -/
+theorem constant_reading_all {C H : Type*} [DecidableEq C] [DecidableEq H] (held : C → H)
+    (cands : Finset C) (r : C) (hr : r ∈ cands) (hconst : ∀ c ∈ cands, held c = held r) :
+    validReturns held cands r = cands := by
+  have _ : r ∈ cands := hr
+  ext c
+  simp only [validReturns, mem_filter]
+  exact ⟨fun h => h.1, fun hc => ⟨hc, hconst c hc⟩⟩
+
 /-- **A finer reading never adds a valid return.** If `h₁` is a function of `h₂`, every return
 valid for `h₂` is valid for `h₁`. -/
 theorem finer_fewer {H₂ : Type*} [DecidableEq H₂] (h₁ : C → H) (h₂ : C → H₂) (f : H₂ → H)

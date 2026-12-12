@@ -1,4 +1,5 @@
 import PersistenceMechanics.PairStates
+import PersistenceMechanics.StateIdentity
 import PersistenceMechanics.ReversibleEncoding
 import PMAction.PairSpin
 
@@ -9,16 +10,13 @@ An aligned (spin-1) pair holds one orientation; a spin-0 pair holds none (`PairS
 composite the pair is a sub-record (Paper III's nested rules, one level below the whole): its held
 orientation is re-established every refresh (PersistenceMechanics `StateIdentity`).
 
-**On how many states.** The pair does not hold its colour state: a colour has no invariant
-reading alone (KA `ColourMap.lone_colour_no_readout`), and the whole's singlet is a constraint on
-the whole, not a reading the pair holds. An unheld reading leaves every candidate valid
-(`StateIdentity.no_reading_all`), so the orientation is held on every colour state of the pair that
-exchange does not exclude (`PersistenceMechanics.PairStates`):
-
-* two quarks (identical colour triplets; space and spin–flavor symmetric in the ground state, so
-  colour antisymmetric): `C(3, 2) = 3` states (`quarkPairStates`);
-* a quark and an antiquark (never identical): `3 · 3 = 9` (`quarkAntiquarkPairStates`);
-* two colour singlets (nucleons in one link): `1 · 1 = 1` (`singletPairStates`).
+**On how many states.** The held orientation's reading is colour-blind: a lone colour has no
+invariant readout, and the pair's readout is invariant under the common colour rotation (KA
+`ColourMap.lone_colour_no_readout`, `pair_readout_invariant`; cited, not imported). So by
+`StateIdentity` every candidate colour state is a valid return (`held_on_all_colours`): 3 for two
+quarks (`quark_pair_held_on_three`), 9 for a quark and an antiquark
+(`quark_antiquark_held_on_nine`). Colour-blindness (`hblind`) is the one hypothesis; it is KA's
+result read on the pair. Two colour singlets have one state (`singletPairStates`).
 
 **At what price per state.** Each of the N held states is a distinct record the whole reads alike,
 so N ≥ 2 states need N levels (`held_states_need_levels`). A record's level is its line
@@ -44,6 +42,7 @@ light pseudoscalar); Δ − N `310.6` against `293.1` Breit–Wigner (+6%); Σ �
 
 namespace PMAction.PairSubRecord
 open PersistenceMechanics.PairStates
+open PersistenceMechanics.StateIdentity
 
 /-- Colour states of one part. -/
 def colours : ℕ := 3
@@ -58,6 +57,36 @@ def singletPairStates : ℕ := unlikeStates 1
 theorem quarkPairStates_eq : quarkPairStates = 3 := by decide
 theorem quarkAntiquarkPairStates_eq : quarkAntiquarkPairStates = 9 := by decide
 theorem singletPairStates_eq : singletPairStates = 1 := by decide
+
+/-- The exchange-antisymmetric colour states of two quarks. -/
+def quarkPairColours : Finset (Fin 3 × Fin 3) := Finset.univ.filter (fun p => p.1 < p.2)
+
+/-- Every colour state of a quark and an antiquark. -/
+def quarkAntiquarkColours : Finset (Fin 3 × Fin 3) := Finset.univ
+
+theorem quarkPairColours_card : quarkPairColours.card = quarkPairStates := by decide +kernel
+theorem quarkAntiquarkColours_card : quarkAntiquarkColours.card = quarkAntiquarkPairStates := by decide +kernel
+
+/-- **A colour-blind held reading accepts every candidate colour state.** -/
+theorem held_on_all_colours {H : Type*} [DecidableEq H] (held : Fin 3 × Fin 3 → H)
+    (cands : Finset (Fin 3 × Fin 3)) (r : Fin 3 × Fin 3) (hr : r ∈ cands)
+    (hblind : ∀ c ∈ cands, held c = held r) :
+    validReturns held cands r = cands :=
+  PersistenceMechanics.StateIdentity.constant_reading_all held cands r hr hblind
+
+theorem quark_pair_held_on_three {H : Type*} [DecidableEq H]
+    (held : Fin 3 × Fin 3 → H) (r : Fin 3 × Fin 3) (hr : r ∈ quarkPairColours)
+    (hblind : ∀ c ∈ quarkPairColours, held c = held r) :
+    (validReturns held quarkPairColours r).card = 3 := by
+  rw [held_on_all_colours held quarkPairColours r hr hblind, quarkPairColours_card,
+    quarkPairStates_eq]
+
+theorem quark_antiquark_held_on_nine {H : Type*} [DecidableEq H]
+    (held : Fin 3 × Fin 3 → H) (r : Fin 3 × Fin 3) (hr : r ∈ quarkAntiquarkColours)
+    (hblind : ∀ c ∈ quarkAntiquarkColours, held c = held r) :
+    (validReturns held quarkAntiquarkColours r).card = 9 := by
+  rw [held_on_all_colours held quarkAntiquarkColours r hr hblind, quarkAntiquarkColours_card,
+    quarkAntiquarkPairStates_eq]
 
 /-- **The price per spin unit** `σᵢ·σⱼ` with full lines: a quarter of a flip (one flip is `4` units,
 `PairSpin.flip_units`). A spin-0 pair (`−3` units) is credited, an aligned one (`+1`) pays: the

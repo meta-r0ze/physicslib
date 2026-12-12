@@ -54,8 +54,6 @@ defined per part (§0 item 1(d)).
 
 ## 3. Reversible Encoding
 
-- **The pair holds its orientation on every colour state exchange allows.** Derive from
-  `StateIdentity` and `ColourMap`.
 - **Heavy parts.** Read `m_c`, `m_b` as parts and test D* − D, B* − B, Σ_c* − Σ_c (heavy–light,
   `9 r_Q` and `(9/2) r_Q` lines) and J/ψ − η_c (heavy–heavy: are its lines full, or is it in the
   contact regime, PMAtoms `Hyperfine`?).
