@@ -30,6 +30,7 @@ src/PMElementaryParticles.lean + src/PMElementaryParticles/
 src/PMFermionConstants.lean  + src/PMFermionConstants/
 src/PMFlavor.lean            + src/PMFlavor/
 src/PMElementaryParticlesDecay.lean + src/PMElementaryParticlesDecay/
+src/PMHadronConstants.lean   + src/PMHadronConstants/
 src/PMHadrons.lean           + src/PMHadrons/
 src/PMHadronsDecay.lean      + src/PMHadronsDecay/
 src/PMAtoms.lean             + src/PMAtoms/
@@ -105,7 +106,7 @@ Three groups (`src/AuditDependencies.lean` enforces them):
 | --- | --- | --- |
 | Foundation | PersistenceMechanics, PMSubstrate, PMAction with `PMKAutomaton.Machine`, PMConstants | Only earlier Foundation libraries |
 | Particles | the rest of PMKAutomaton (transport), PMElementaryParticles, PMFermionConstants, PMElementaryParticlesDecay, PMFlavor | Foundation and each other. An import against the default order is a back-edge: list it in the audit's `backEdges` and in the importing library's OVERVIEW |
-| Composites | PMHadrons, PMHadronsDecay, PMAtoms, PMCosmology | Everything earlier, one way |
+| Composites | PMHadronConstants, PMHadrons, PMHadronsDecay, PMAtoms, PMCosmology | Everything earlier, one way |
 
 A record's mass and its lifetime are readings of one system, so the Particles libraries may read
 each other. One canonical definition still holds: a back-edge reads a concept, it never redefines it.
@@ -124,6 +125,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Fermion masses (Tier Ladder rows) | PMFermionConstants | `RowTemplate.row`, `Values` (`muon`, `tau`, quark ratios). The only mass definition. |
 | Decay widths and lifetimes, decay transitions | PMElementaryParticlesDecay | `Values`, `MuonDecay`, `MuonTransition` |
 | Generation change, CKM/mixing | PMFlavor | `CKM`, `FlavorCurrent`, `Values` |
+| Per-line and per-part hadron constants | PMHadronConstants | `Units` (`line`, `upkeep`, `strangeStep`, `inverseD`), `AxialCount` |
 | Composite masses, nucleon interface | PMHadrons | `CompositeMasses`, `NucleonInterface`, `Particle.mass`, `Values` |
 | Hadron decays (neutron, pion, kaon widths and lifetimes) | PMHadronsDecay | `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |

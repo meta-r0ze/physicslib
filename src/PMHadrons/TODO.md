@@ -41,7 +41,7 @@ Open, in order:
    B_s 1.26. Same order everywhere, but not uniform: not closed. Next: derive a part's share in a
    heavy whole from the symmetric-share reading with distinguishable parts.
 2. **Meson hold and spin.** Placed: `lineCost` is `σℓ/2` in every composite; the
-   kaons' other `σ/2` cells are the strange step (`HadronForm.strangeStep`), decided by φ
+   kaons' other `σ/2` cells are the strange step (`Units.strangeStep`), decided by φ
    (`σℓ` gives `+7%`, `σℓ/2` and the spin price `−0.14%`). Left: (a) the kaon ledgers (`HadronForm.kaonPlus_template`, `kaon0_template`) book the strange
    step (`strangeStep`, 175.1 MeV) but name no spin term; `SpinFlip.kaon_eq` has one,
    `(27/4)(1 − r)` lines (167.1 MeV). Find where that spin term sits in the kaon rests

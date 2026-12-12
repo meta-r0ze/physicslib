@@ -3,6 +3,7 @@ import PMHadrons.MesonMasses
 import PMFermionConstants.RowRecord
 import PMAction.Execution.DefectPrice
 import Mathlib.Analysis.Real.Pi.Bounds
+import PMHadronConstants.Units
 
 /-!
 # Hadrons as lines: what a cell budget counts
@@ -35,6 +36,7 @@ mesons are composites of full lines with one binding line of their own (`pionPlu
 noncomputable section
 namespace PMHadrons.MesonLines
 open PMFermionConstants.RowRecord
+open PMHadronConstants.Units
 
 private theorem line_pos : (0 : ℝ) < Real.pi * (PMSubstrate.E8Values.Delta : ℝ) := by
   rw [PMSubstrate.E8Values.Delta_eq]; positivity
@@ -79,41 +81,6 @@ theorem neutron_lines : lines CompositeMasses.neutron = 14 := by
   have h := CompositeMasses.neutron_value
   have hp1 := Real.pi_gt_d2; have hp2 := Real.pi_lt_d2
   exact lines_eq 14 (by push_cast; linarith [h.1]) (by push_cast; linarith [h.2]) (by norm_num)
-
-/-- One cell's upkeep beyond its full line: `α⁻¹ - pi Delta`. -/
-def upkeep : ℝ := PMSubstrate.geometricIndex - PMSubstrate.capacityTerm PMSubstrate.baseline
-
-/-- **A cell budget is a full line plus its upkeep.** -/
-theorem cellBudget_split :
-    PMSubstrate.geometricIndex = Real.pi * (PMSubstrate.E8Values.Delta : ℝ) + upkeep := by
-  unfold upkeep PMSubstrate.capacityTerm
-  have h : ((PMSubstrate.E8Values.Delta : ℕ) : ℝ) = (PMSubstrate.E8Values.Delta : ℝ) := rfl
-  rw [h]
-  ring
-
-theorem upkeep_bounds : 1.947 < upkeep ∧ upkeep < 1.948 := by
-  have h : ((PMSubstrate.E8Values.Delta : ℕ) : ℝ) = 43 := by norm_num [PMSubstrate.baseline]
-  unfold upkeep PMSubstrate.capacityTerm
-  rw [PMSubstrate.geometricIndex_exact, h]
-  constructor <;> linarith [Real.pi_pos]
-
-/-- **One cell is one minimal defect.** A ledger cell's budget `α⁻¹` is the defect's six terms
-(`PMSubstrate.impedance`): its Capacity `capacityTerm baseline = pi Delta` is one line's largest
-booking per cycle (PMAction `DefectPrice.line_capacity`, which also equals the Barbier maximum,
-`DefectPrice.capacity_two_ways`), and its upkeep is the defect's other five terms (Map `chi`,
-Protocol, Governor, Toll, Margin). -/
-theorem cell_is_minimal_defect :
-    PMSubstrate.geometricIndex = PMSubstrate.capacityTerm PMSubstrate.baseline + upkeep ∧
-    upkeep = PMSubstrate.mapTerm PMSubstrate.baseline + PMSubstrate.protocolTerm PMSubstrate.baseline +
-      PMSubstrate.governorTerm PMSubstrate.baseline + PMSubstrate.tollTerm PMSubstrate.baseline +
-      PMSubstrate.marginTerm PMSubstrate.baseline ∧
-    IsGreatest {m : ℝ | ∃ E, 0 ≤ E ∧
-        E * PMSubstrate.ClockScale.recordTick.electronUnits ≤ Real.pi ∧
-        m = PMAction.Execution.DefectPrice.lineEvents E}
-      (PMSubstrate.capacityTerm PMSubstrate.baseline) := by
-  refine ⟨by unfold upkeep; ring, ?_, PMAction.Execution.DefectPrice.line_capacity⟩
-  unfold upkeep PMSubstrate.geometricIndex PMSubstrate.impedance
-  ring
 
 /-! ## Mesons as composites of full lines
 

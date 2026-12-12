@@ -5,6 +5,7 @@ import PMHadrons.NucleonBase
 import PMHadrons.HadronRest
 import PMFermionConstants.SupportDimension
 import PMKAutomaton.WallRestPhase
+import PMHadronConstants.Units
 
 /-!
 # The hadron template's switches, read from the composite
@@ -47,6 +48,7 @@ composite (`Composite`), so they are decided, not declared.
 noncomputable section
 namespace PMHadrons.HadronForm
 open PMElementaryParticles Catalogue Composite
+open PMHadronConstants.Units
 
 /-- A line-tier part: a down-family constituent on the strange key. -/
 def isLinePart : Object → Bool
@@ -428,7 +430,7 @@ theorem proton_template : CompositeMasses.proton = template proton + protonRest 
     lineCost_of_zero lineParts_proton, add_zero]
   unfold protonRest
   rw [HadronRest.restProton_value]
-  unfold CompositeMasses.proton CompositeMasses.base HadronRest.inverseD HadronRest.protonChargeLoad
+  unfold CompositeMasses.proton CompositeMasses.base inverseD HadronRest.protonChargeLoad
   push_cast
   ring
 
@@ -437,7 +439,7 @@ theorem neutron_template : CompositeMasses.neutron = template neutron + neutronR
     lineCost_of_zero lineParts_neutron, add_zero]
   unfold neutronRest
   rw [HadronRest.restNeutron_value]
-  unfold CompositeMasses.neutron CompositeMasses.base HadronRest.inverseD HadronRest.neutronSymmetry
+  unfold CompositeMasses.neutron CompositeMasses.base inverseD HadronRest.neutronSymmetry
   push_cast
   ring
 
@@ -452,10 +454,10 @@ theorem neutron_minus_proton :
   constructor
   · unfold CompositeMasses.neutron CompositeMasses.proton
     rw [HadronRest.restNeutron_value, HadronRest.restProton_value]
-    unfold HadronRest.inverseD HadronRest.neutronSymmetry HadronRest.protonChargeLoad
+    unfold inverseD HadronRest.neutronSymmetry HadronRest.protonChargeLoad
     ring
   · rw [HadronRest.restNeutron_value, HadronRest.restProton_value]
-    unfold HadronRest.inverseD HadronRest.neutronSymmetry HadronRest.protonChargeLoad
+    unfold inverseD HadronRest.neutronSymmetry HadronRest.protonChargeLoad
     ring
 
 theorem neutron_minus_proton_bounds :
@@ -489,10 +491,6 @@ theorem pion0_template :
   rw [MesonMasses.pion0_cells, open_hold_eq pion0_open, lineCost_of_zero lineParts_pion0]
   simp [covering, pion0_open]
 
-/-- The strange part's step over the light part, `σ/2` cells (`(σ/2)α⁻¹`). Shared with
-`SpinFlip` (`SpinFlip.kaon_eq`). It is a mass step, not a spin term. -/
-def strangeStep : ℝ := (PMSubstrate.E8Values.sigma : ℝ) / 2 * PMSubstrate.geometricIndex
-
 theorem kaonPlus_template :
     CompositeMasses.kaonPlus = template kaonPlus + strangeStep + HadronRest.restKaonPlus.value := by
   unfold template strangeStep
@@ -517,7 +515,7 @@ regulates, a boundary needs a closed surface and dimension 2, and Economy holds 
 (`no_support_dimension_three`). A closed composite owns its sphere, so it regulates a boundary
 coordinate and holds dimension 2: a region of time and one space over one cycle, `Δ²` events
 (`NucleonBase.causalCone_eq_sq`). An open composite regulates configuration coordinates and no
-boundary, so it holds dimension 1: lines, one per cell (`MesonLines.cell_is_minimal_defect`). -/
+boundary, so it holds dimension 1: lines, one per cell (`Units.cell_is_minimal_defect`). -/
 
 open PMFermionConstants.SupportDimension in
 /-- **A composite that regulates a boundary holds dimension 2.** -/

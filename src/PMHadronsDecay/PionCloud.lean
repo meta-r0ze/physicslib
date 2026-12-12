@@ -7,7 +7,7 @@ import PMHadrons.SpinFlavor
 `g_A` is the confined carrier's axial charge dressed by its pion cloud, at first order in the
 cloud (static source; PMHadrons OVERVIEW, "Carrier results used above").
 
-* **Bare.** `(5/3)⟨Σ_z⟩`: the spin–flavor count `5/3 = 4⟨G³³⟩` (`AxialCount`, `x0 = 5/12`) times
+* **Bare.** `(5/3)⟨Σ_z⟩`: the spin–flavor count `5/3 = 4⟨G³³⟩` (`PMHadronConstants.AxialCount`, `x0 = 5/12`) times
   the single carrier's spin fraction on the `3³` cube, `⟨Σ_z⟩ = 0.826` (`PMAction.ConfinedCarrier`,
   `tools/confined_carrier.py`; `sigmaZ`). `1.377`.
 * **Cloud.** The pion couples to each carrier through its on-site spin, the axial current

@@ -1,4 +1,5 @@
 import PMHadrons.CompositeMasses
+import PMHadronConstants.Units
 
 /-!
 # The six composite rests in one pillar structure
@@ -15,6 +16,7 @@ with `Toll = PMSubstrate.tollTerm baseline` and `Margin = PMSubstrate.marginTerm
 noncomputable section
 namespace PMHadrons.HadronRest
 open PMSubstrate.E8Values
+open PMHadronConstants.Units
 
 /-- The rest of one composite, in canonical pillar currency. -/
 structure Rest where
@@ -29,10 +31,6 @@ def Rest.value (r : Rest) : ℝ :=
   r.unit + r.tollLegs * PMSubstrate.tollTerm PMSubstrate.baseline +
     r.marginShare * PMSubstrate.marginTerm PMSubstrate.baseline +
       r.chargeLoad * PMConstants.Values.alpha + r.other
-
-/-- `−1/D`: the singlet's reference share, one colour reference cell over `D` rows
-(`SingletReference.singlet_reference_share`). -/
-def inverseD : ℝ := -(1 / (D : ℝ))
 
 /-- Proton charge load coefficient `−(D + 1/D)` multiplying `α`. -/
 def protonChargeLoad : ℝ := -((D : ℝ) + 1 / (D : ℝ))

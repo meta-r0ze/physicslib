@@ -1,5 +1,5 @@
 import PMFermionConstants.Values
-import PMHadrons.AxialCount
+import PMHadronConstants.AxialCount
 import PMHadrons.MesonMasses
 import Mathlib.Tactic
 
@@ -22,7 +22,7 @@ spin ⊗ label (`AxialCount`), span the nucleon (`S = I = ½`) and the Δ (`S = 
 -/
 
 namespace PMHadrons.SpinFlavor
-open PMHadrons.AxialCount
+open PMHadronConstants.AxialCount
 
 /-! ## `Σ G²` from carrier swaps
 

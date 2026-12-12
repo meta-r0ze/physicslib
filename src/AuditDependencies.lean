@@ -7,6 +7,7 @@ import PMElementaryParticles
 import PMFermionConstants
 import PMElementaryParticlesDecay
 import PMFlavor
+import PMHadronConstants
 import PMHadrons
 import PMHadronsDecay
 import PMAtoms
@@ -21,8 +22,8 @@ Three groups. **Foundation**: PersistenceMechanics, PMSubstrate, PMAction (with
 groups. **Particles**: PMKAutomaton transport, PMElementaryParticles, PMFermionConstants,
 PMElementaryParticlesDecay, PMFlavor. They read the Foundation and each other. The default
 direction is that order; an import against it (a back-edge) must be listed in `backEdges` below.
-**Composites**: PMHadrons, PMHadronsDecay, PMAtoms, PMCosmology, strictly in that order, reading
-everything above. Lean already forbids module cycles. -/
+**Composites**: PMHadronConstants, PMHadrons, PMHadronsDecay, PMAtoms, PMCosmology, strictly in
+that order, reading everything above. Lean already forbids module cycles. -/
 
 open Lean Elab Command in
 run_cmd do
@@ -35,7 +36,7 @@ run_cmd do
   -- transport is in the Particles group.
   let machine (n : Name) : Bool := (`PMKAutomaton.Machine).isPrefixOf n
   let transport (n : Name) : Bool := (`PMKAutomaton).isPrefixOf n && !machine n
-  let composites : List Name := [`PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology]
+  let composites : List Name := [`PMHadronConstants, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology]
   -- Particles-group rank in the default direction (transport first).
   let particleRank (n : Name) : Option Nat :=
     if transport n then some 0
@@ -48,7 +49,7 @@ run_cmd do
   -- Modules that make up the checked paper tree (the `src` libraries).
   let paperMod (n : Name) : Bool :=
     anyPrefix [`PersistenceMechanics, `PMSubstrate, `PMAction, `PMConstants, `PMKAutomaton, `PMFlavor,
-      `PMElementaryParticles, `PMFermionConstants, `PMElementaryParticlesDecay, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology] n
+      `PMElementaryParticles, `PMFermionConstants, `PMElementaryParticlesDecay, `PMHadronConstants, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology] n
   -- The `tools/e8p` value tool; it may import `src`, but `src` must not import it.
   let toolsMod (n : Name) : Bool :=
     anyPrefix [`E8PConstants, `E8PConstantsProof, `ConstantsMain] n
@@ -69,6 +70,8 @@ run_cmd do
       else match particleRank mod, particleRank dep with
         | some r, some s => decide (s > r) && !(backEdges.contains (mod, dep))
         | _, _ => false
+    else if (`PMHadronConstants).isPrefixOf mod then
+      anyPrefix [`PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology] dep
     else if (`PMHadronsDecay).isPrefixOf mod then
       anyPrefix [`PMAtoms, `PMCosmology] dep
     else if (`PMHadrons).isPrefixOf mod then
@@ -77,7 +80,7 @@ run_cmd do
       (`PMCosmology).isPrefixOf dep
     else if (`Classification).isPrefixOf mod || (`CN1).isPrefixOf mod || (`ELEM).isPrefixOf mod then
       anyPrefix [`PersistenceMechanics, `PMSubstrate, `PMAction, `PMConstants, `PMKAutomaton, `PMFlavor,
-        `PMElementaryParticles, `PMFermionConstants, `PMElementaryParticlesDecay, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology] dep
+        `PMElementaryParticles, `PMFermionConstants, `PMElementaryParticlesDecay, `PMHadronConstants, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology] dep
     else
       false
   let mut checked : Nat := 0

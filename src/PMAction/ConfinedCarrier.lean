@@ -41,7 +41,7 @@ measured `1.2754` (`+8%`):
 
 | input | value | fixed by |
 |---|---|---|
-| count | `5/3 = σ/(σ−χ)` | `PMHadrons.AxialCount` |
+| count | `5/3 = σ/(σ−χ)` | `PMHadronConstants.AxialCount` |
 | region | `3×3×3` | `MinimalCube` (smallest volume-persistent cube) |
 | wall | hard | identity completion (`CompletionSelection`, `axisStep_unitary`) |
 | `r`, `M` | `1`, `1` | `DomainWall` (Wilson point) |

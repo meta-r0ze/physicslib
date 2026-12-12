@@ -1,3 +1,4 @@
+import PMHadronConstants
 import PMHadrons.Nucleon
 import PMHadrons.Particle
 import PMHadrons.ChannelClass
@@ -19,7 +20,6 @@ import PMHadrons.HadronForm
 import PMHadrons.ClosedHold
 import PMHadrons.EventPassages
 import PMHadrons.Values
-import PMHadrons.AxialCount
 import PMHadrons.SpinFlavor
 import PMHadrons.StrongDressing
 import PMHadrons.ColemanGlashow

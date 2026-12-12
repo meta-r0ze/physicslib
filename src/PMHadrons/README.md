@@ -1,5 +1,7 @@
 # PMHadrons — composite systems on the E8 substrate
 
+Per-line and per-part constants are in [PMHadronConstants](../PMHadronConstants/OVERVIEW.md).
+
 Lean 4 proofs for the **composite** level of the E8 substrate: elementary carriers persisting
 together as a bound many-carrier configuration. It sits between
 [`PMElementaryParticles`](../PMElementaryParticles/README.md) (the carriers) and

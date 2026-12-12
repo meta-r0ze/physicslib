@@ -1,4 +1,4 @@
-import PMHadrons.AxialCount
+import PMHadronConstants.AxialCount
 import PMHadrons.CompositeMasses
 import PersistenceMechanics.CapacityPartitioning
 
@@ -32,7 +32,7 @@ current alone (each part at its own mode energy, the bag reading) gives `1.83` a
 
 noncomputable section
 namespace PMHadrons.MagneticShare
-open PMHadrons.AxialCount
+open PMHadronConstants.AxialCount
 
 /-- The one-carrier magnetic operator `Q σ_z`, diagonal in the carrier state. -/
 def magSigma (o i : ℕ) : ℚ :=

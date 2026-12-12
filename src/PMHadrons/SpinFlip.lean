@@ -2,6 +2,7 @@ import PMHadrons.HadronForm
 import PMHadrons.NucleonLedger
 import PMAction.PairSubRecord
 import PMHadrons.MagneticShare
+import PMHadronConstants.Units
 
 /-!
 # The light hadron spectrum from the pair spin price
@@ -9,10 +10,10 @@ import PMHadrons.MagneticShare
 PMAction `PairSubRecord`: a pair's spin pattern is priced per unit `σᵢ·σⱼ` at one line per colour
 state over four (`unitPrice`): `3/4` line in a baryon (two quarks, 3 colour states), `9/4` line in
 a meson (quark and antiquark, 9), each part scaled by its light-to-own mass ratio. A spin-0 pair
-(`−3` units) is credited, an aligned pair (`+1`) pays. One line is `πΔ` electron masses (`NucleonLedger.line`);
+(`−3` units) is credited, an aligned pair (`+1`) pays. One line is `πΔ` electron masses (`Units.line`);
 `r = m_l/m_s` (`strangeRatio`), with the light part `(m_p + m_n)/6` and the strange part
 `MagneticShare.strangeShare`, which is the light part plus the closed line-part cost
-`(σ/2)α⁻¹` (`HadronForm.strangeStep`).
+`(σ/2)α⁻¹` (`Units.strangeStep`).
 
 A hadron is then the nucleon (or the pion) plus `strangeStep` per strange part plus the change in
 its spin price. The `σᵢ·σⱼ` totals by pair type (light–light, light–strange, strange–strange;
@@ -47,6 +48,7 @@ namespace PMHadrons.SpinFlip
 open PMAction.PairSubRecord
 open PMHadrons.NucleonLedger
 open HadronForm
+open PMHadronConstants.Units
 
 /-- The light part, `(m_p + m_n)/6`. -/
 def lightPart : ℝ := (CompositeMasses.proton + CompositeMasses.neutron) / 6
@@ -109,7 +111,7 @@ theorem lambda_template_rest :
   rw [lambda_eq, HadronForm.lambda0_template, HadronRest.restProton_value,
     HadronRest.restNeutron_value]
   unfold nucleon strangeStep CompositeMasses.proton CompositeMasses.neutron
-    CompositeMasses.base HadronRest.inverseD HadronRest.protonChargeLoad HadronRest.neutronSymmetry
+    CompositeMasses.base inverseD HadronRest.protonChargeLoad HadronRest.neutronSymmetry
   ring
 
 /-- The inherited correction splits into reference, boundary and binding rows. -/

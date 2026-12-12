@@ -4,6 +4,7 @@ import PMHadrons.NucleonInterface
 import PMSubstrate.PillarValues
 import PMFermionConstants.LightPair
 import PMAction.PairSubRecord
+import PMHadronConstants.Units
 
 /-!
 # The nucleon ledger by the three nested systems
@@ -44,12 +45,13 @@ lattice `4.60(20)`).
 noncomputable section
 namespace PMHadrons.NucleonLedger
 open PMSubstrate.E8Values
+open PMHadronConstants.Units
 
 /-- System 1, Capacity Partitioning: the closed hold, `Δ²` events. -/
 def hold : ℝ := (NucleonBase.causalCone : ℝ)
 
 /-- System 2, Reversible Encoding: the singlet reference share. -/
-def reference : ℝ := HadronRest.inverseD
+def reference : ℝ := inverseD
 
 /-- System 2, Reversible Encoding: the `ud` pair's covering, read relative to the pair. -/
 def covering : ℝ := -(Real.pi * (D : ℝ))
@@ -162,12 +164,12 @@ theorem nucleon_split_booking (dPair dWhole : ℝ) (hdPair : 0 ≤ dPair) (hdWho
     PMFermionConstants.CorrectionsII.split_merges h⟩
 
 theorem ledger_proton : ledger .proton = CompositeMasses.proton := by
-  simp only [ledger, hold_eq_sq, reference, covering, boundary, binding, HadronRest.inverseD,
+  simp only [ledger, hold_eq_sq, reference, covering, boundary, binding, inverseD,
     CompositeMasses.proton, CompositeMasses.base]
   ring
 
 theorem ledger_neutron : ledger .neutron = CompositeMasses.neutron := by
-  simp only [ledger, hold_eq_sq, reference, covering, boundary, binding, HadronRest.inverseD,
+  simp only [ledger, hold_eq_sq, reference, covering, boundary, binding, inverseD,
     CompositeMasses.neutron, CompositeMasses.base]
   ring
 
@@ -221,10 +223,6 @@ The nucleon reserves the Δ's 9 spin levels (each pair is aligned in some compon
 row, Δ⁰ the neutron's. Δ⁺⁺ and Δ⁻ need charge 2 and −1 boundaries: open (§1 boundary coefficient).
 Comparison (outside Lean): about `1249` MeV against `1232` (Breit–Wigner); the residual is item 1(d).
 -/
-
-/-- One line: `πΔ` electron masses, the phase budget of one record per refresh
-(`PMAction.Execution.ModeRecord.single_line_iff`). -/
-def line : ℝ := Real.pi * (Delta : ℝ)
 
 /-- Held spin lines for three spin-½ parts: `3 · alignedPairs` lines. -/
 def spinOccupation (spinDotSum : ℚ) : ℝ :=

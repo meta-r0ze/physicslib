@@ -15,7 +15,7 @@ double commutator carries `(−1)^{#y}` (`sgn`).
 -/
 
 namespace PMHadrons.SpinFlavor
-open PMHadrons.AxialCount
+open PMHadronConstants.AxialCount
 
 /-! ## The double commutator -/
 

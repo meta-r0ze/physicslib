@@ -2,7 +2,7 @@ name = "physicslib"
 version = "0.1.0"
 defaultTargets = [
   "PersistenceMechanics", "PMSubstrate", "PMAction", "PMConstants",
-  "PMKAutomaton", "PMElementaryParticles", "PMFermionConstants", "PMElementaryParticlesDecay", "PMFlavor", "PMHadrons", "PMHadronsDecay", "PMAtoms", "PMCosmology",
+  "PMKAutomaton", "PMElementaryParticles", "PMFermionConstants", "PMElementaryParticlesDecay", "PMFlavor", "PMHadronConstants", "PMHadrons", "PMHadronsDecay", "PMAtoms", "PMCosmology",
   "CN1", "ELEM", "Classification"
 ]
 
@@ -115,6 +115,11 @@ globs = ["PMFlavor", "PMFlavor.+"]
 name = "PMElementaryParticles"
 srcDir = "src"
 globs = ["PMElementaryParticles", "PMElementaryParticles.+", "PMElementaryParticles.ChannelPlacement", "PMElementaryParticles.RingRates", "PMElementaryParticles.RingSurvivors"]
+
+[[lean_lib]]
+name = "PMHadronConstants"
+srcDir = "src"
+globs = ["PMHadronConstants", "PMHadronConstants.+"]
 
 [[lean_lib]]
 name = "PMHadrons"
