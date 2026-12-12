@@ -353,7 +353,6 @@ prerequisite: response and schedule geometry do not require selecting H, a mode 
 | Born constraints | `born_rows`, `born_columns`, `born_reference_column`; NodeRecord nonnegativity | Doubly stochastic transfer probabilities; no chosen generator or absolute phase |
 | Schedule ledger | `ledger` via WeakField available/clockSpeed | 43 slots, 32 active, 11 free; residual availability 11/43, not refresh frequency or physical speed |
 | Forward opportunity order | `serviceTime`, `service_gaps`, `service_successor`, `service_next_cycle` | Actual active slots in absolute root time, with Nat's causal preorder |
-| Temporal ring response | `ring_lap_const`, `ring_source_neutral` | Reuses ResponseLaw on symmetric successor adjacency; no spatial field or transport law inferred |
 
 NodeBoundary's reference-wall coupling permits either a separately owned stationary part or a
 shared binding reference; it does not select ownership. Sites-wall and three-class amplitude
@@ -373,3 +372,25 @@ alternatives and the conserved-reserve/debt identification.
 Class-1 event placement remains open: actual opportunity adjacency does not identify entry
 and exit events or break the service naming/booking ambiguity. Choosing an H is not needed
 for the capacity/order results above. The same division applies to a nucleon whole.
+
+
+## One-reference transition law
+
+`NodeLaws.robust_fixed_iff` applies PersistenceSelections.robust_iff on Fin 3 with X=U-I:
+robust fixation under independent class phases is exactly identity columns on the reference
+support. The earlier dimension objection does not obstruct this theorem. `class_exchange_split`
+is the general diagonal/off-diagonal identity; it does not make a finite update's diagonal
+unit phases or identify that update with the native exchange generator.
+
+`OneClassNode U r` and `one_class_node` give the exact conditional 1 direct-sum U(2) law:
+a unitary fixing e_r fixes its row and column, and its complementary referenceBlock is unitary.
+Physical Economy selection still needs an admitted candidate/price comparison; the three
+PersistenceSelections support theorems do not themselves define that minimizer. Singleton
+support is only a multiple of e_r until normalization and global-phase choice are supplied.
+See `tools/one_class_report.md` for the premise tests and the exact boundary of the claim.
+
+Flavor's rot23, rot13, rot12 satisfy this law with reference classes 0,1,2. Their existing
+rightmost-first product has reference order 2,1,0, while transfer labels have order 0,1,2.
+The service schedule does not assign these events to opportunities; class-1 placement remains
+open. The generic tripled ring Laplacian API is deleted; residualClock is renamed
+availableFraction, which remains 11/43 and carries no clock interpretation.

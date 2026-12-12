@@ -1,7 +1,7 @@
 import PMAction.MainTheorem
 import PMAction.Execution.VacuumCell
 import PMAction.WeakField
-import PMAction.ResponseLaw
+import PMAction.PersistenceSelections
 import PersistenceMechanics.Execution.StationaryParts
 import PMKAutomaton.NodeRecord
 import PMKAutomaton.NodeBoundary
@@ -9,7 +9,7 @@ import PMKAutomaton.MaximinRefresh
 
 /-! H-independent node laws. The reference capacity account is stationary, not a positive
 mode. Three-class amplitudes and Sites-wall amplitudes are distinct spaces: a physical lift
-between them is not assumed. Residual clock below is a slot-availability ratio, not a newly
+between them is not assumed. Available fraction below is a slot-availability ratio, not a newly
 derived propagation speed or primitive frequency. -/
 noncomputable section
 namespace PMKAutomaton.NodeLaws
@@ -77,15 +77,84 @@ theorem born_reference_column (U : Matrix (Fin 3) (Fin 3) ℂ) (k : Fin 3)
   rw [congrFun hcol j]
   by_cases h : j = k <;> simp [Pi.single_apply, h, eq_comm]
 
+/-- A three-class unitary with a specified stationary basis reference. This predicate does
+not assert that Economy has selected the physical reference or a particular generator. -/
+def OneClassNode (U : Matrix (Fin 3) (Fin 3) ℂ) (r : Fin 3) : Prop :=
+  U ∈ unitary _ ∧ U *ᵥ Pi.single r 1 = Pi.single r 1
+
+/-- The complement is enumerated in increasing class order. -/
+def referenceBlock (U : Matrix (Fin 3) (Fin 3) ℂ) (r : Fin 3) : Matrix (Fin 2) (Fin 2) ℂ :=
+  U.submatrix r.succAbove r.succAbove
+
+/-- Exact 1 ⊕ U(2) law, after moving the specified reference to the first coordinate.
+No exchange-model or physical reference-selection premise is needed for this implication. -/
+theorem one_class_node (U : Matrix (Fin 3) (Fin 3) ℂ) (r : Fin 3)
+    (h : OneClassNode U r) :
+    (∀ j, U j r = if j = r then 1 else 0) ∧
+    (∀ j, U r j = if j = r then 1 else 0) ∧
+    referenceBlock U r ∈ unitary _ := by
+  have hunit : Uᴴ * U = 1 := h.1.1
+  have hc : ∀ j, U j r = if j = r then 1 else 0 := by
+    intro j
+    have he := h.2
+    rw [Matrix.mulVec_single_one] at he
+    have hj := congrFun he j
+    simpa [Pi.single_apply, eq_comm] using hj
+  have hs : Uᴴ *ᵥ Pi.single r 1 = Pi.single r 1 := by
+    calc
+      Uᴴ *ᵥ Pi.single r 1 = Uᴴ *ᵥ (U *ᵥ Pi.single r 1) := by rw [h.2]
+      _ = Pi.single r 1 := by rw [Matrix.mulVec_mulVec, hunit, Matrix.one_mulVec]
+  have hr : ∀ j, U r j = if j = r then 1 else 0 := by
+    rw [Matrix.mulVec_single_one] at hs
+    intro j
+    have hj := congrArg star (congrFun hs j)
+    simpa [Matrix.conjTranspose_apply, Pi.single_apply, eq_comm] using hj
+  refine ⟨hc, hr, ?_⟩
+  apply Matrix.mem_unitaryGroup_iff'.mpr
+  ext i j
+  have he := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℂ =>
+    M (r.succAbove i) (r.succAbove j)) hunit
+  have hr0 := hr 0
+  have hr1 := hr 1
+  have hr2 := hr 2
+  fin_cases r <;> fin_cases i <;> fin_cases j <;>
+    simp_all [referenceBlock, Matrix.mul_apply, Matrix.conjTranspose_apply,
+      Fin.sum_univ_two, Fin.sum_univ_three, Fin.succAbove]
+
+/-- Any class matrix has an algebraic diagonal/exchange split. This does not make the
+finite update's diagonal a phase, or identify its exchange with the native generator. -/
+theorem class_exchange_split (A : Matrix (Fin 3) (Fin 3) ℂ) :
+    A = Matrix.diagonal (fun i => A i i) + (A - Matrix.diagonal (fun i => A i i)) ∧
+    (∀ i, (A - Matrix.diagonal (fun i => A i i)) i i = 0) := by
+  constructor
+  · abel
+  · intro i; simp
+
+/-- Exact finite-update bridge: robust stationarity is the canonical robust_iff applied
+ to U-1. It needs no generator or Sites-to-class lift. U-1 need not be off-diagonal. -/
+theorem robust_fixed_iff (U : Matrix (Fin 3) (Fin 3) ℂ) (u : Fin 3 → ℂ) :
+    (∀ φ : Fin 3 → ℂ, (∀ c, ‖φ c‖ = 1) →
+      U *ᵥ (fun c => φ c * u c) = (fun c => φ c * u c)) ↔
+    ∀ b c, u c ≠ 0 → U b c = if b = c then 1 else 0 := by
+  simpa only [Matrix.sub_mulVec, Matrix.one_mulVec, sub_eq_zero,
+    Matrix.sub_apply, Matrix.one_apply] using
+    (PersistenceSelections.robust_iff (U - 1) u)
+
+/-- The Margin implication is already on Fin 3. Applying it requires identifying the
+node's exchange and its independent-phase disturbance contract, not a change of dimension. -/
+theorem robust_exchange (X : Matrix (Fin 3) (Fin 3) ℂ) (u : Fin 3 → ℂ) :
+    (∀ φ : Fin 3 → ℂ, (∀ c, ‖φ c‖ = 1) → X *ᵥ (fun c => φ c * u c) = 0) ↔
+      ∀ b c, u c ≠ 0 → X b c = 0 := PersistenceSelections.robust_iff X u
+
 /-- A zero-leg transfer is a path fact, not zero total response. -/
 theorem zero_leg_class : NodeBoundary.legs 0 = 0 := NodeBoundary.legs_values.1
 
 abbrev bookedLoad : ℝ := (MaximinRefresh.active.card : ℝ)
 abbrev availableSlots : ℝ := WeakField.available E8Values.Delta bookedLoad
-abbrev residualClock : ℝ := WeakField.clockSpeed E8Values.Delta bookedLoad
+abbrev availableFraction : ℝ := WeakField.clockSpeed E8Values.Delta bookedLoad
 
-theorem ledger : bookedLoad = 32 ∧ availableSlots = 11 ∧ residualClock = 11/43 := by
-  norm_num [bookedLoad, availableSlots, residualClock, WeakField.available,
+theorem ledger : bookedLoad = 32 ∧ availableSlots = 11 ∧ availableFraction = 11/43 := by
+  norm_num [bookedLoad, availableSlots, availableFraction, WeakField.available,
     WeakField.clockSpeed, MaximinRefresh.refresh_cards, E8Values.Delta_eq]
 
 /-- Absolute times of actual service opportunities; Nat's order supplies the lifted
@@ -108,12 +177,4 @@ theorem service_successor (cycle : ℕ) (i : Fin 31) :
   unfold serviceTime
   omega
 
-/-- Symmetric temporal ring adjacency, not the spatial three-direction split stencil. -/
-def ringAxes : Fin 3 → Equiv.Perm (Fin 43) := fun _ => finRotate 43
-
-theorem ring_lap_const (c : ℝ) (x : Fin 43) :
-    ResponseLaw.lap ringAxes (fun _ => c) x = 0 := ResponseLaw.lap_const _ _ _
-
-theorem ring_source_neutral (f : Fin 43 → ℝ) :
-    ∑ x, ResponseLaw.lap ringAxes f x = 0 := ResponseLaw.lap_sum_zero _ _
 end PMKAutomaton.NodeLaws

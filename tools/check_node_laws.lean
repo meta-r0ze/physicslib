@@ -12,7 +12,6 @@ run_cmd do
     ``PMKAutomaton.NodeLaws.born_reference_column, ``PMKAutomaton.NodeLaws.born_rows, ``PMKAutomaton.NodeLaws.born_columns,
     ``PMKAutomaton.NodeLaws.ledger, ``PMKAutomaton.NodeLaws.service_gaps,
     ``PMKAutomaton.NodeLaws.service_successor, ``PMKAutomaton.NodeLaws.service_next_cycle,
-    ``PMKAutomaton.NodeLaws.ring_lap_const, ``PMKAutomaton.NodeLaws.ring_source_neutral,
     ``PMKAutomaton.NodeAction.action_eq_work]
   for name in names do
     unless env.contains name do throwError "Missing declaration {name}"

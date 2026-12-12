@@ -234,3 +234,16 @@ stays. With both FC terms, the GST form |Vus| = |sqrt(md/ms) - e^{i phi} sqrt(mu
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
 | Current/mixing rules, including GenerationCurrent/GenerationWeak (the family order is FC's) | GenerationKeys; EP identity; FC masses; PMAction generic identity/algebra | PMHadrons and later decay/mixing adapters | Check ExchangeConventions and the admitted current/basis. Do not redefine the key or infer family names from an index. |
+
+
+## One-reference CKM factors
+
+CKM now reads KA NodeLaws.OneClassNode and one_class_node. rot23_one_reference,
+rot13_one_reference and rot12_one_reference prove fixed reference classes 0,1,2 and hence
+identity reference row/column plus a unitary 2x2 complement. ckm_one_reference_product
+combines these with the unchanged ckm_eq_product. The algebraic acting reference order is
+2 -> 1 -> 0 (rightmost first); existing transfer-class names are 0 -> 1 -> 2.
+No angle, phase, number or product ordering changes. This is a conditional block-form
+identification, not a derivation of those physical factors or of their chronological order.
+Reference Economy selection and the event-to-service map remain admissions described in
+`tools/one_class_report.md`. Flavor imports KA in the permitted direction.

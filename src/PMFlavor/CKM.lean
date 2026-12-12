@@ -1,3 +1,4 @@
+import PMKAutomaton.NodeLaws
 import PMFlavor.FlavorConstants
 import PMSubstrate.Impedance
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
@@ -89,10 +90,13 @@ theorem ckm_det {c12 s12 c23 s23 c13 s13 : ℝ} {u : ℂ}
 
 /-! ## The event as an ordered product
 
-One event makes three single-class changes: the in-cycle change (class `0`, `rot12`), the other-wall
-change (class `1`, `rot13`, carries the phase) and the reference-wall change (class `2`, `rot23`).
-Each change is unitary, so the event is unitary to all orders (`ckm_product_unitary`). This extends
-`EventTransfer.forward_completion`, which is second order.
+The three factors have KA's `NodeLaws.one_class_node` form, proved below by
+`rot12_one_reference`, `rot13_one_reference` and `rot23_one_reference`. Their stationary
+reference classes are respectively 2, 1 and 0. The existing transfer names are in-cycle
+(class 0), other-wall (class 1, carrying the phase) and reference-wall (class 2); these names
+are distinct from the fixed-reference indices. The conditional unitary factors give the
+all-orders product (`ckm_product_unitary`), extending the second-order
+`EventTransfer.forward_completion`. Their physical scheduling is not derived by this identity.
 
 `ckm` is the acting order class `0` → class `1` → class `2` (rightmost acts first).
 
@@ -104,15 +108,18 @@ Open: the place of class `1` among the allowed orders (it moves `J` by at most 2
 slot-order question (KA TODO, K3 event transport).
 -/
 
-/-- The in-cycle change: class `0`. -/
+/-- In-cycle transfer class 0; stationary reference class 2. See KA `NodeLaws.one_class_node`
+and `rot12_one_reference`. This reference identification does not derive the physical routing. -/
 def rot12 (c s : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=
   !![(c : ℂ), (s : ℂ), 0; -(s : ℂ), (c : ℂ), 0; 0, 0, 1]
 
-/-- The reference-wall change: class `2`. -/
+/-- Reference-wall transfer class 2; stationary reference class 0. Its KA one-reference
+form is proved by `rot23_one_reference`. -/
 def rot23 (c s : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=
   !![1, 0, 0; 0, (c : ℂ), (s : ℂ); 0, -(s : ℂ), (c : ℂ)]
 
-/-- The other-wall change: class `1`, with the phase. -/
+/-- Other-wall transfer class 1, with the phase; stationary reference class 1. Its KA
+one-reference form is proved by `rot13_one_reference`. -/
 def rot13 (c s : ℝ) (u : ℂ) : Matrix (Fin 3) (Fin 3) ℂ :=
   !![(c : ℂ), 0, (s : ℂ) * conj u; 0, 1, 0; -(s : ℂ) * u, 0, (c : ℂ)]
 
@@ -159,6 +166,41 @@ theorem rot13_unitary {c s : ℝ} {u : ℂ} (h : c^2 + s^2 = 1) (hu : u * conj u
     | linear_combination hh
     | linear_combination -hh
     | ring
+
+/-- The 23 factor has stationary reference class 0; its complement obeys KA's
+`one_class_node` law. Transfer-class labels and stationary reference labels are distinct. -/
+theorem rot23_one_reference {c s : ℝ} (h : c^2+s^2=1) :
+    PMKAutomaton.NodeLaws.OneClassNode (rot23 c s) 0 := by
+  refine ⟨Matrix.mem_unitaryGroup_iff'.mpr (rot23_unitary h), ?_⟩
+  rw [Matrix.mulVec_single_one]
+  ext i; fin_cases i <;> simp [rot23, Pi.single_apply]
+
+/-- The phase-carrying 13 factor has stationary reference class 1. -/
+theorem rot13_one_reference {c s : ℝ} {u : ℂ} (h : c^2+s^2=1)
+    (hu : u * conj u=1) : PMKAutomaton.NodeLaws.OneClassNode (rot13 c s u) 1 := by
+  refine ⟨Matrix.mem_unitaryGroup_iff'.mpr (rot13_unitary h hu), ?_⟩
+  rw [Matrix.mulVec_single_one]
+  ext i; fin_cases i <;> simp [rot13, Pi.single_apply]
+
+/-- The 12 factor has stationary reference class 2. -/
+theorem rot12_one_reference {c s : ℝ} (h : c^2+s^2=1) :
+    PMKAutomaton.NodeLaws.OneClassNode (rot12 c s) 2 := by
+  refine ⟨Matrix.mem_unitaryGroup_iff'.mpr (rot12_unitary h), ?_⟩
+  rw [Matrix.mulVec_single_one]
+  ext i; fin_cases i <;> simp [rot12, Pi.single_apply]
+
+/-- The supplied CKM product is three one-reference transitions. This is an algebraic
+identification of its factors, not a selection of their physical schedule order. -/
+theorem ckm_one_reference_product {c12 s12 c23 s23 c13 s13 : ℝ} {u : ℂ}
+    (r12 : c12^2+s12^2=1) (r23 : c23^2+s23^2=1) (r13 : c13^2+s13^2=1)
+    (hu : u * conj u=1) :
+    Matrix.of (ckm c12 s12 c23 s23 c13 s13 u) =
+      rot23 c23 s23 * rot13 c13 s13 u * rot12 c12 s12 ∧
+    PMKAutomaton.NodeLaws.OneClassNode (rot23 c23 s23) 0 ∧
+    PMKAutomaton.NodeLaws.OneClassNode (rot13 c13 s13 u) 1 ∧
+    PMKAutomaton.NodeLaws.OneClassNode (rot12 c12 s12) 2 :=
+  ⟨ckm_eq_product _ _ _ _ _ _ _, rot23_one_reference r23,
+    rot13_one_reference r13 hu, rot12_one_reference r12⟩
 
 /-- **The event is unitary to all orders.** -/
 theorem ckm_product_unitary {c12 s12 c23 s23 c13 s13 : ℝ} {u : ℂ}

@@ -102,3 +102,15 @@ The implemented laws and stationary-part attachment are in OVERVIEW and
   Establish physical direction-register occupation, and the joint spin/readout interpretation
   required by PMAction's PairSubRecord. Finite stream returns and direction cardinalities alone
   do not price occupied service or prove independent pair records.
+
+
+## Reference selection and event order
+
+- Discharge the physical independent-class-phase disturbance contract for robust_fixed_iff.
+  For the “Margin then Economy” reading, admit the competing suppression/routing programs,
+  complete costs and strict cheaper comparison. Normalize the selected singleton reference
+  and identify its global-phase representative before calling it e_r. Unitarity/robustness
+  alone do not select it; see tools/one_class_report.md.
+- Map the one-reference transitions to actual service opportunities with causal deadlines.
+  Distinguish reference classes (CKM acting order 2,1,0) from transfer classes (0,1,2).
+  Derive class 1's place from that map, not from the supplied CKM product or measured values.

@@ -38,7 +38,12 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
 - **Place of class 1 in the event order.** The completion is the ordered product
   (`CKM.ckm_eq_product`); forward composition fixes class 0 before class 2, and class 1's place
   moves J by at most 2.5% (`tools/ckm_order_check.py`). Needs KA K3 event transport (node slot
-  order).
+  order). More precisely, derive the chronological reference-class sequence along
+  NodeLaws.serviceTime/service_successor: the current product acts with references 2,1,0,
+  corresponding to transfer classes 0,1,2. The factor block-form identities do not select
+  that service map or chronological order. Derive the handoff/local-frame identification
+  between factors fixing different references. Keep reference selection's physical price and
+  disturbance admissions separate from the proved conditional node law.
 - **The lepton 23 balance.** The lepton 23 entry is a balance, not a path: maximal `1/2 = 1/χ`
   (`PMNSGeometry.bareBisection`, the μ-τ balance of the sum rule `ReferenceFlavor.paper_on_rule`)
   plus a share `π/42`. Derive the balance, then the share (`42` reads as `2(ν + σ)` or `T − 1`;
