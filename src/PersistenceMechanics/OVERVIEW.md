@@ -126,10 +126,27 @@ queue hypotheses for the canonical zero-drift and service-balance proofs.
 
 | Module | Inputs | Result and limit |
 | --- | --- | --- |
-| `OperationalClock` | Toll c, work K, update flux f and a supplied budget | Demand D = cKf; positive c and K give f ≤ Dmax/(cK). `service_budget` reuses `WorkSelection.capacity_bound`. `tickCount` is the real constant-flux count fT; `relative_clocks` compares rates over one common nonzero interval. |
+| `OperationalClock` | Toll c, work K, update flux f and a supplied budget | Operational action per tick (generic name `demand`) = c*K*f; positive c and K give f ≤ Dmax/(cK). `service_budget` reuses `WorkSelection.capacity_bound`. `tickCount` is the real constant-flux count fT; `relative_clocks` compares rates over one common nonzero interval. |
 | Necessary response | Constant fluid arrivals λ; one unit per update; bounded conserved queue; next-tick service with worst-case gap ≤ d | `response_service` reuses `Service.persistent_cycle_service`. For λ,d > 0, `necessary_response` and `minimum_response` derive and attain f_min = max(λ,1/d). `necessary_response_positive` derives a positive floor and deadline positivity; `response_budget` gives its resource floor. `response_batch_fits` checks batch capacity. Arbitrary bursts are outside this model. |
 | No disturbance | No arrivals and no other maintenance duty | `no_disturbance` admits f=0; `idle_minimum` gives zero cost at every K. Positive workload is not forced by the budget alone. |
 | Parent account | Complete, disjoint subsystem accounts, with interface work assigned | `parent_cost`, `shared_parent` sum costs and factor common toll/rate. See `Accounting.aggregate_is_work_weighted` and `CapacityPartitioning.global_budget`. `effective_width` reuses `EffectiveAction.width`; coherent phase is a separate input. |
+
+`OperationalBilling.Cycle` supplies a finite, time-tagged operation inventory with one
+slot, owner and nonnegative price per operation. `unique_owner`, `accounts_disjoint`,
+`accounts_total` and `workAt_total` prove its accounting partition. They do not admit the
+physical inventory or prove completeness of interface/whole work.
+
+`priced_phase` reuses `Service.persistent_cycle_service`: a debt recurrence receiving the
+actual unwrapped phase demand and paying the operations, linked and bounded at every cycle
+boundary, forces priced work divided by the period to equal phase demand.
+`operational_action_eq_phase` specializes a uniform calibrated price to canonical
+`OperationalClock.demand`; `realized_action_eq_phase` makes completeness explicit via a
+bijection to the actual primitive inventory and equations matching its clock and prices.
+`parent_action_eq_phase` allows different calibrated account prices
+and uses canonical `parentDemand`. No global billing equality is a premise. The local
+phase/work coupling is a physical premise, not derived merely by postulating a bounded
+phase modulo 2pi. `retiming_total` shows a fixed census/price bill cannot choose temporal order;
+it is not admission of physically retimed executions. KA's specialization is `NodeAction`.
 
 A mean traffic rate alone gives no deadline guarantee. The clock-gap rule,
 constant arrival model and one-unit update capacity are explicit premises.
@@ -177,7 +194,7 @@ real-state model and its six-mechanism necessity theorem are unchanged.
 | --- | --- | --- |
 | Generic module moved upstream | `MinimumMargin.persists_of_margin` | One canonical copy; the former PMSubstrate module is deleted. The original strict viable-set sufficiency theorem is retained, without the old sector/comparison prose. |
 | Robust deviation radius | `response`, `Persistent`, `persistent_iff` | Relative record starts at zero; every disturbance history bounded by W is admitted; W>0 and gain 0<k<=1. Closed-radius persistence is exactly W/k<=R. Necessity uses the constant +W disturbance and the generic starvation failure theorem. One actual trajectory does not imply this lower bound. |
-| Economy | `minimum_iff`, `price_independent`, `cheapest_saturates` | With W<=R and positive correction price, cost is cKf with unit correction work and rate k. The unique cheapest persistent gain is W/R and W/k=R, independently of the positive price. |
+| Economy | `minimum_iff`, `price_independent`, `cheapest_saturates` | With W<=R and positive correction price, operational action per tick is c*K*f with unit correction work and rate k. The unique cheapest persistent gain is W/R and W/k=R, independently of the positive price. |
 | Strict boundary distinction | `strict_radius_counterexample` | At W=R and k=1 a maximal disturbance reaches the boundary in one tick. Closed viability holds, open-radius viability fails. Saturation does not establish a uniformly positive metric margin along the trace. |
 
 Applications must identify their disturbance, dimensionless correction gain,

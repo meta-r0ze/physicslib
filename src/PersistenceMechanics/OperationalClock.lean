@@ -6,7 +6,8 @@ import PersistenceMechanics.Accounting
 # Operational budgets, relative clocks and necessary response
 
 The toll c is cost per operation, K is operations per update, and f is
-updates per unit time at a fixed unit of measure. Demand is c*K*f. This is
+updates per unit time at a fixed unit of measure. Their product c*K*f is the
+operational action (per tick when the time unit is a tick). `demand` is its generic Lean name. This is
 accounting, not a selected workload or a requirement to keep updating.
 `WorkSelection.capacity_bound` supplies the normalized service budget;
 `Service.persistent_cycle_service` supplies the queue balance below.
@@ -33,13 +34,15 @@ Parent costs sum supplied disjoint subsystem accounts. The statement assumes
 that all parent work is assigned to those accounts, including any interface
 work; it does not prove that interfaces are free or that a decomposition is
 physically complete. `Accounting.aggregate_is_work_weighted` remains the
-canonical ratio identity for such additive accounts.
+canonical ratio identity for such additive accounts. `OperationalBilling` gives the
+owned-operation/common-clock bridge from a supplied local work-debt recurrence and bounded
+backlog to the global phase equality. It does not derive that physical coupling or its price.
 -/
 noncomputable section
 namespace PersistenceMechanics.OperationalClock
 open Finset
 
-/-- Constant operational cost rate. -/
+/-- Operational action per chosen clock unit (per tick for a tick-normalized execution). -/
 def demand (c K f : ℝ) : ℝ := c*K*f
 
 /-- The finite budget bounds update frequency for positive toll and work. -/

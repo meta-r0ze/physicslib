@@ -8,7 +8,8 @@ noncomputable section
 namespace PMKAutomaton.SectorBudget
 open PMAction PersistenceMechanics
 
-/-- Turns per refresh times refreshes per tick. This is dimensional accounting,
+/-- Operational action per tick: operations per refresh times their price and refresh rate.
+This is dimensional accounting,
 not a derivation of the toll or of equality to the walk's principal phase. -/
 theorem refresh_bill (c K : ℝ) :
     OperationalClock.demand c K (1/43) ≤ Real.pi ↔

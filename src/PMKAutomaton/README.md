@@ -12,3 +12,9 @@ the factor order remain inputs; the kinetic constraints fix the bare rates
 
 Generation ownership and upstream/downstream failure lookup are in the
 [Generation chain](OVERVIEW.md#generation-chain) table.
+
+`NodeAction` now exposes the node's operational action per tick through the generic
+`PersistenceMechanics.OperationalBilling` bridge. It derives the global equality under local
+phase/work balance and bounded-debt hypotheses, not a supplied global bill. The actual node
+primitive execution, calibrated prices, physical clock and phase coupling remain open. The
+balanced 32-service census and Born readout alone do not select them or class-1 event order.

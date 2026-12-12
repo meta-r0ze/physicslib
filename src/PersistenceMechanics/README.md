@@ -36,3 +36,8 @@ select a depth or a unique allocation. See [the rule map](OVERVIEW.md).
 The substrate-free `Accounting`, `Hierarchy`, `Service`, `TransferPersistence`
 and `WorkSelection` modules also live here. Constant-backlog balance has one
 proof in `CapacityPartitioning`; `Service` supplies repeating-cycle applications.
+
+`OperationalClock.demand` is the canonical operational action c*K*f (per tick on a tick clock).
+`OperationalBilling` derives its global phase equality from owned priced operations, a common
+period and an explicitly phase-coupled bounded work ledger. Applications owe the actual operation
+inventory, clock, price and coupling; resource feasibility alone does not identify coherent phase.

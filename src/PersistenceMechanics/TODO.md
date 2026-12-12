@@ -20,6 +20,18 @@ next-tick deadline model. Applications still owe its arrival law, deadline,
 service capacity and complete cost partition. It does not select a positive
 maintenance rate when there are no arrivals, or identify phase with cost.
 
+For `OperationalBilling`, applications must construct the physical time-tagged operation
+inventory, prove it complete (including reference, registration, interface and whole work),
+prove a bijection to the actual physical primitive inventory and matching slots/charges,
+identify its unique owners, and calibrate each actual or expected primitive charge. They must
+also derive the common clock and an unwrapped, phase-coupled work-debt recurrence with bounded
+cycle boundaries. Unit norm, principal-phase boundedness and a duration floor do not discharge
+this coupling. Capacity does not require a bounded accumulating reserve; a bounded Governor
+observable is not automatically the work-debt variable. Expected trial prices must not be applied again to already probability-weighted
+successful-event counts. KA owns these missing admissions in `NodeAction` and its K1/K2/K3 items.
+A scalar operational action per tick does not identify a physical generator, eigenphase, line
+count or temporal transport order.
+
 ## Applications (owned downstream)
 
 PersistenceMechanics has no open mathematics of its own. Its results are applied, and their

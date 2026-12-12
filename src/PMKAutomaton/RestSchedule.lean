@@ -21,8 +21,8 @@ reference maintenance and reads. Fits says their total can be serialized
 on the 43-cycle with no adjacent idle slots. Its exact criterion is
 22 <= total <= 43. Reconstruction justifies that gap rule only under its
 specified gap-only observation model. We do not supply the missing counts.
-In slot-resource units this is the cKf inequality at refresh frequency 1/43
-per tick; a slot unit is not OccupancyCost's one-radian phase event.
+In slot-resource units this is the operational action per tick bound at refresh frequency 1/43;
+a slot unit is not OccupancyCost's one-radian phase event.
 
 The physical event list, shared-resource ownership, pulse durations, flag
 or attempt sampling, mandatory background response, and amplitude-to-count

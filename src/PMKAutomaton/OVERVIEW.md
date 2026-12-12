@@ -208,11 +208,52 @@ completions; isolated colour is excluded by EP `ColourConfinement.isolated_colou
 | Result | Lean | Limit |
 | --- | --- | --- |
 | Two-stream dispersion, time dilation | PMAction `SectorBudget.certified_dispersion`, `lattice_time_dilation` | Comparator branch only |
-| cKf bill | `PMKAutomaton.SectorBudget.refresh_bill`; PMAction `sector_cKf` | E = cKf must be supplied |
+| Operational action per tick | `NodeAction`; generic `OperationalBilling`; `SectorBudget.refresh_bill` | Global equality follows from calibrated owned operations and local bounded phase/work debt; physical node inventory, clock and coupling remain unconstructed |
 | No disturbance case | `OperationalClock.no_disturbance` | Idle rate zero allowed |
 | Key transfers in root words | `SectorDisturbance.root_key_changes_zero` (0, 0, 0) | Not a count of state changes |
 | State changes at every key | `key_conservation_not_state_invariance` | Key projector commutation is not state invariance |
 | Background events per refresh | Undefined | Occupied state, interaction and schedule not supplied |
+
+## Node operational action
+
+`NodeAction.refresh_frequency` gives f=1/Delta refreshes per substrate tick, and
+`refresh_duration` reuses the physical record clock's period. Identifying primitive/walk
+operations with those ticks is still an admission. `registered_count` derives K from the
+sum of per-tick `TickRegistration.registered` cardinalities of supplied execution words;
+it does not replace K with 32 opportunities. Registration excludes the already-paid refresh;
+`nodeCycle` therefore combines a supplied baseline inventory with those extra events, and
+`node_count` gives total K as baseline count plus extra registrations. An empty extra census
+does not remove a coherent mode's positive phase or its baseline work. `registered_count_le_steps` and
+`returning_count_zero` distinguish opportunities, internal steps and registered events.
+
+`serviceCycle` partitions the existing service inventory into a reference subset and its
+complement. The accounts are disjoint and total 32 (`reference_account`, `remaining_account`,
+`service_partition`); a reference booking inside those services is not 32 plus a surcharge.
+Physical reference, record, interface and whole operations are not proved to be exhausted
+by that inventory. Every reference quota remains possible under resource bookkeeping.
+
+`action_eq_demand` specializes the generic bridge to the node whole model's demand.
+It derives the global operational-action equality from a calibrated uniform primitive price,
+a bijection to the actual complete primitive inventory, matching slot/charge equations, and
+a repeating bounded debt receiving that demand on the same clock. The inventory bijection
+must include all baseline, reference, record, interface and whole primitives exactly once;
+using sum tags alone does not prove physical non-overlap. It does not construct
+that debt/state law or identify the whole model's demand with the walk's principal phase.
+Different account prices use generic `parent_action_eq_phase`, not a fitted mean price.
+
+The service-only unit-price action is strictly below pi (`unit_service_not_saturated`).
+`service_saturation_iff` states the price that saturation would require; it does not select it.
+A registered transition's duration floor, a calibrated through-leg expected price and a
+substrate event fraction price different objects. `leg_action` retains that distinction;
+zero node legs does not prove a free in-cycle transfer. Do not weight a successful-event count
+by the trial's through probability a second time.
+
+`branch_phase_invariant` shows K2 Born weights alone cannot select absolute phase. Generic
+`retiming_total` also shows that a fixed operation census and prices have the same bill under
+slot relabelling. The missing class/operator/primitive-to-clock intertwiner must select actual
+class-1 placement. A whole-held response could impose order once constructed; the scalar bill
+alone does not. No physical node line count or absolute operational action has been selected.
+Tests and report: `tools/node_action_tests.py`, `tools/node_action_report.md`.
 
 ## Static walls and reversal
 
@@ -233,6 +274,7 @@ mass and no amplitude generator.
 | `RingReceiver`, `LocalController` | Reversible streams, guarded operations | Readout and record interpretation |
 | `Interface`, `Components`, `Values` | Conditional exports, packet banks | Register ownership |
 | `NodeInterface` | The node as a composite of three class services; labels in `ZMod 3`, relative class reads (`node_reads_relative`), absolute reference read (`node_reads_absolute_of_ref`), one service reads nothing, capacity bound (`node_capacity_needed`) | Reference is an input; class-2 adjacency and the K1/K2/K3 contracts are open |
+| `NodeAction` | Common-period rate, registered operation census; ownership partition; node specialization of the local-debt billing bridge; unsaturated service example and Born-phase invariance | Primitive inventory/update completeness, calibrated prices, physical clock/phase coupling and event order remain admissions |
 | `NodeRecord` | Born branch weights: `branchWeight`, `branch_is_born`, `branch_weights_sum`, `branch_weight_nonneg` | `RingReceiver` port/request identification; registration tolerance |
 | `NodeBoundary` | Class walls and modes moved from Flavor `TransferGraph`; `legs` counts node crossings (0, 1, 2 for classes 0, 2, 1); `adjacent_iff_legs`, `continuous_iff_legs`, `class_two_starts_inside` recover the transfer flags | Supplied transfer classes |
 | Node interior | The reference's support lies on `refWall` (`reference_support_wall`, `reference_support_nonempty`); it couples to that wall and no other (`couples_iff`); `startsInside_iff_couples` derives the interior | The PM reading that a system's interior is what its held record couples to (`CompositeExecution.Interface`) |
