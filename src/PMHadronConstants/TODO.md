@@ -13,8 +13,14 @@ and `tools/hadron_structure_review_report.md`.
   Orientation-return count two does not force half the occupied cost. Supply the service and
   ownership quotient before relating `StrangeCarrier.mesonOccupancy`, `Units.strangeStep` and
   `HadronForm.lineCost`; do not choose between them by a phi comparison.
+- Calibrate cell Toll as a primitive phase price only after deriving the actual paid trial
+  or successful-event inventory and common clock/currency. An event probability, duration
+  floor and operation price need separate identifications; do not weight successful counts twice.
 - Establish which physical record the cell-budget decomposition describes. Maximal allowed
   phase and a six-term scalar sum do not prove saturation or the record's persistence.
+  Derive the selected price and fixed-work surplus-removal alternatives (or a finite no-spill
+  conserved store) before applying `ReserveSelection`; neither discrete reservation nor a
+  uniform credit bounds the phase-coupled debt. See `tools/hadron_action_report.md`.
 
 ## 2. Reference and residual work
 

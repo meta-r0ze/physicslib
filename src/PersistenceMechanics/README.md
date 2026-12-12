@@ -41,3 +41,9 @@ proof in `CapacityPartitioning`; `Service` supplies repeating-cycle applications
 `OperationalBilling` derives its global phase equality from owned priced operations, a common
 period and an explicitly phase-coupled bounded work ledger. Applications owe the actual operation
 inventory, clock, price and coupling; resource feasibility alone does not identify coherent phase.
+
+`ReserveSelection` makes the missing surplus premise explicit: at fixed necessary demand,
+selection of intake plus a cheaper persisting alternative at every strict surplus bounds the
+conserved reserve. An actual finite upper store bound is another conditional route. Neither
+follows from the six pillars or from minimizing spent action under a budget. See the
+[operational budget map](OVERVIEW.md#operational-budgets-and-clocks).

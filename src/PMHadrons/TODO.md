@@ -3,9 +3,10 @@
 Results and declaration scope are in [OVERVIEW](OVERVIEW.md). Cross-cutting premises are in
 [SCOPE](../../SCOPE.md#named-premises); per-part constants are in
 [PMHadronConstants TODO](../PMHadronConstants/TODO.md). The structural report and tests are in
-`tools/hadron_structure_review_report.md` and `tools/hadron_structure_review.py`.
+`tools/hadron_structure_review_report.md` and `tools/hadron_structure_review.py`. The
+nucleon operational-action pass is `tools/hadron_action_report.md` / `tools/hadron_action_tests.py`.
 
-## 1. One occupation account and the whole's execution
+## 1. Nucleon whole, owned operational action and selection
 
 - Instantiate an actual hadron whole `PillarNecessity.Model`: collective state, common tick,
   physical readout, update, demand, drift/tolerance, viable neighbourhood, duration floor and
@@ -13,11 +14,22 @@ Results and declaration scope are in [OVERVIEW](OVERVIEW.md). Cross-cutting prem
   identify the physical clocks; independent admitted fields do not supply that map.
   Derive its six pillars when it persists. A supplied `w` or a closed
   split's conserved weight does not supply this instance.
+- Derive a common physical refresh schedule with the calibrated root tick before reading
+  f=1/Delta. Construct K from a complete time-tagged primitive inventory; encoding levels,
+  cone points and occupied line equivalents are different counts. Calibrate c in the same
+  phase currency, including the baseline and trial/success distinction for cell Toll fractions.
+- Derive the selected physical price and fixed-work alternative family. Apply
+  `ReserveSelection` only after proving every strict supply surplus has a cheaper persistent
+  alternative and that intake is the selected price; alternatively derive a finite bound
+  on the exact no-spill conserved reserve. Identify this reserve with the operational debt
+  and derive its local phase/service recurrence. Fourteen reserved lines leave ledger
+  headroom; neither Economy nor Governor supplies the missing upper debt bound.
 - Identify the cone allocation with the final nucleon mass ledger, including residuals and the
   whole's work. Specify disjoint primitive ownership or funded sharing so part, binding and whole
   demand is charged once. Derive actual nonnegative capacity and binding from the same update;
   audit any signed-capacity reading before treating a real interface field as reserved resources.
-- For charged mesons, supply occupied line modes and equality of their total demands plus
+- After the nucleon execution closes, revisit pi0; keep later cases gated on that closure.
+  For charged mesons, supply occupied line modes and equality of their total demands plus
   interface work with the mass phase. Bounds by pi do not force full lines. For pi0, derive the
   selected parts and upkeep rather than only a conditional allocation.
 - Establish the actual persistence predicate and cell-placement map in `Occupancy`. Distinct
@@ -35,6 +47,9 @@ Results and declaration scope are in [OVERVIEW](OVERVIEW.md). Cross-cutting prem
 - Replace the universal product price only if a PM derivation supports it. With the existing
   spin weights any universal additive pair-only price forces Sigma*−Sigma = Xi*−Xi; establish
   an environment-dependent execution or additional spin-dependent whole contribution.
+- Tie the joint orientation service to the whole's Map (drift, tolerance, restoration),
+  Protocol and Governor. Prove which occupied operations are already in the hold/ledger and
+  which are additional, before giving a pair subsystem its own persistent record or account.
 - Derive the nucleon/Delta reservation and the location of the proposed spin occupation inside
   the mass ledger, without adding spin and binding work twice. Derive charge-dependent Delta
   boundary terms and resonance/continuum readout from an actual transition.

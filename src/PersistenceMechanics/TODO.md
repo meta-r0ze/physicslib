@@ -15,10 +15,10 @@ field does not enforce it or distinguish signed subsidies from reserved resource
 For queue and hierarchy applications, physical deadlines, work, branching and level
 resource floors remain the owning library's obligations (`Service`, `Hierarchy`).
 
-`OperationalClock.minimum_response` closes the generic constant-fluid,
-next-tick deadline model. Applications still owe its arrival law, deadline,
-service capacity and complete cost partition. It does not select a positive
-maintenance rate when there are no arrivals, or identify phase with cost.
+Applications of `OperationalClock.minimum_response` must supply the constant-fluid arrival
+law, next-tick deadline, service capacity and complete cost partition. Derive a maintenance
+duty before selecting a positive rate in the absence of arrivals; identify phase with cost
+through an actual coupled execution.
 
 For `OperationalBilling`, applications must construct the physical time-tagged operation
 inventory, prove it complete (including reference, registration, interface and whole work),
@@ -32,20 +32,24 @@ successful-event counts. KA owns these missing admissions in `NodeAction` and it
 A scalar operational action per tick does not identify a physical generator, eigenphase, line
 count or temporal transport order.
 
+For surplus selection, applications must identify the selected physical price and the
+fixed necessary work across alternatives. To use `ReserveSelection`, derive a cheaper
+persisting supply alternative at every strict surplus (and selection of intake), or derive
+an actual finite upper bound on the exact conserved reserve. Discrete line supplies can
+select above the demand floor. If the store discards/rejects surplus, account for that term;
+the no-spill theorem does not apply. Identify the bounded reserve with the unwrapped work
+debt on the common clock before invoking the operational-action bridge. Governor feedback,
+finite metadata and a budget inequality do not make this identification. Physical closure
+of these premises remains open for KA and hadrons; see `tools/hadron_action_report.md`.
+
 ## Applications (owned downstream)
 
-PersistenceMechanics has no open mathematics of its own. Its results are applied, and their
-premises owned, by the libraries that use them:
-
-- `PillarNecessity`, `UnitaryPillars`: instances in PMAction `Execution/` (`RestExecution.model`:
-  displacement within a radius, viable set the site cell; `RestProtocol.restRecord`,
-  `MovingRecord.lightRecord`; FC `RowRecord.electron_record_six_pillars`). The two-component sectors
-  are the walls (`RestProtocol`, `MovingRecord.movingProtocol`); the feedback observable is the
-  conserved amplitude norm (`ModeRecord.nsq_phase`); tick aliasing is excluded within one line
-  (`RayPersistence.one_tick_iff_of_band`, `ModeRecord.single_line_iff`). Open there: the composite
-  whole's record (PMAction TODO).
-- `StationaryNecessity`: PMAction `Execution.VacuumCell`, PMConstants `VacuumCellService`.
-- `DecayChannel`: the handoff law of a transition (PMAction `CompositeTransition`, `HandoffUpdate`, Decay
-  `MuonTransition`, `DecayLaw`); its event family is the final cohorts (`TickRegistration.channel_events`); each cohort's probability is the channel's input (Decay TODO).
-- `MinimumMargin`, `LedgerSigns`: applied in PMFermionConstants (`SectorMargin`, `SectorLedger`,
-  `CorrectionsIIMargin`, ...); their application premises are FC's (`CoefficientPremises.workList`).
+- PMAction must construct the composite whole's record, common clock and physical
+  part/binding/whole update/readout. Reuse `PillarNecessity` and the admitted execution API;
+  individual rest/moving examples do not discharge a collective instance.
+- KA and hadrons must discharge the actual inventory, calibrated price, phase coupling and
+  surplus-selection/store premises above, in their owning NodeAction and whole-execution tasks.
+- Transition applications must derive each admitted cohort's probability and coupled handoff
+  dynamics before supplying `DecayChannel` inputs; see Decay's TODO.
+- FC's coefficient applications must derive their physical work lists and shared currency
+  for `MinimumMargin` / `LedgerSigns`; see `CoefficientPremises.workList` and FC's TODO.

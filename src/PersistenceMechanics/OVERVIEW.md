@@ -148,6 +148,24 @@ phase/work coupling is a physical premise, not derived merely by postulating a b
 phase modulo 2pi. `retiming_total` shows a fixed census/price bill cannot choose temporal order;
 it is not admission of physically retimed executions. KA's specialization is `NodeAction`.
 
+`ReserveSelection.selected_intake_eq_demand` and `selected_reserve_bounded` connect the
+existing `FloorSelection.Selected` predicate to the exact `PillarNecessity.Model` reserve.
+All candidates must have one fixed demand, the selected price must be intake, and every
+persisting strict-surplus candidate must have a cheaper persisting alternative. Capacity
+supplies the lower floor; the new `FloorSelection.selected_eq_floor_of_surplus_undercut`
+then forces equality and constant nonnegative reserve. Neither the price reading nor
+surplus undercutting is derived from Economy. Discrete supply can leave a selected surplus.
+
+`ReserveSelection.operational_action_eq_phase` applies the existing billing bridge when
+its cycle-boundary debt is this reserve, with the same clock/currency, calibrated prices
+and local phase-arrival/service recurrence. Physical inventory admission remains separate.
+`finite_reserve_balances` alternatively uses an actual upper bound on the conserved reserve;
+a finite register cardinality, feedback cap or store with discarded supply does not supply
+that hypothesis with the required exact recurrence. `Selection` ranks supplied asymptotic
+costs; `WorkSelection` already assumes bounded queues; `LawSelection` normalizes probabilities;
+`MinimumMargin` saturates an error tolerance. None identifies or bounds this physical reserve.
+Evidence and the nucleon application are in `tools/hadron_action_report.md`.
+
 A mean traffic rate alone gives no deadline guarantee. The clock-gap rule,
 constant arrival model and one-unit update capacity are explicit premises.
 Applications must derive the actual threat, deadline, required work and toll.
@@ -178,7 +196,7 @@ necessity within its model class, not a derivation of six numerical weights.
 | Coherent scalar-coupled modes | `generator_hermitian`, `coupled_both`, `coupled_eigenmode_coherent` | Nonzero coupling forces both entries of each nonzero eigenvector to be nonzero. Its common phase evolution locks the relative ratio. No attraction of arbitrary states to eigenmodes is asserted. A matrix-valued wall hop with a kernel needs a separate invariant-block test. |
 | Unitary Governor | `unitary_inner`, `norm_conserved`, `gain_exactly_one`, `no_runaway`, `feedback_governor` | A positive conserved norm has multiplicative gain exactly one. The generic Model Governor follows when feedback is that norm reading. Other feedback observables require their own dynamics. |
 | Unitary Protocol necessity | `UnitaryPillars.UnitaryProtocol`, `unitary_protocol_necessary`, its `ProtocolReading` instance | A unitary Protocol reading has unequal drives, coupling J, a state on both components and its flow. A locked ratio forces J != 0. `PillarNecessity.Model E P` takes the Protocol reading as a parameter, so `six_necessary` holds for `Model E UnitaryProtocol` with no copy of the other five. |
-| Selection needs a floor | `FloorSelection.no_floor_no_selection`, `floor_selects`, `discrete_selects` | Ranking only persisting options: positive prices that come arbitrarily close to 0 select nothing; with a floor the floor options are selected; whole multiples of a unit always select. Same shape as Toll's duration floor. |
+| Selection needs a floor | `FloorSelection.no_floor_no_selection`, `floor_selects`, `discrete_selects`, `selected_eq_floor_of_surplus_undercut` | Ranking only persisting options: positive prices that come arbitrarily close to 0 select nothing; with a floor the floor options are selected; whole multiples of a unit always select. Same shape as Toll's duration floor. |
 | Uncorrected angle | `UncorrectedWander.forward_orbit_near`, `wander_leaves`, `uncorrected_angle_not_persists` | An angle advanced by an irrational step per tick and never corrected comes within any epsilon of every angle (Dirichlet), so it leaves any set of angles that misses an arc; such a record does not persist. A rational step (finite orbit) is not covered. `robust_set_is_univ`: on a connected topological group, a set of labels robust to every move by a symmetric neighbourhood of `1` is the whole group, with no step condition; without connectedness, `robust_set_component` (closed under the identity component) and `robust_set_path` (invariant along continuous paths from `1`). |
 | Isolated source pays every shell | `FluxShells.shells_cost`, `shells_unbounded`, `isolated_source_not_persists`, `persisting_source_no_floor` | Disjoint shells around a source, each crossed by a flux-carrying link (Gauss) that costs at least `c > 0` over the vacuum (floor): the first `N` shells cost `c N`; an isolated source's field exceeds any bound, so a record maintaining it fails Capacity. Whether the vacuum is flux-free enough for the floor (strong coupling) is an input. Read the other way: a source that persists while paying every shell has flux links cheaper than any `c > 0` (`persisting_source_no_floor`). |
 | Stationary record | `StationaryNecessity.two_necessary`, `persists_iff` | A record with no drift (a zero mode, the vacuum's reference) owes only its reserve and its tick floor: persisting forces Capacity and Toll, and with a positive floor and a nonnegative start Capacity is also sufficient. Map and Protocol are not forced (they need drift and unequal drives, `PillarNecessity`). |

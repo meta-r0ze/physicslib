@@ -29,3 +29,18 @@ All eight modules are reachable from the PMHadronConstants library root. Project
 include PersistenceMechanics, PMSubstrate, PMAction, PMConstants, PMKAutomaton,
 PMElementaryParticles, PMFermionConstants and PMFlavor. The review traces the stated admissions;
 it does not re-prove every transitive theorem or certify a full dependency/axiom audit.
+
+## Operational-action admission
+
+The nucleon pass (`tools/hadron_action_report.md`) distinguishes root clock, reservation,
+occupation and operation count. `Units.line = pi Delta` is capacity per refresh, not full
+selected occupation. The existing N and Delta ledgers leave headroom in their minimum integer
+line reservations. No mass is changed. Encoding cardinalities do not select paid K, and
+`TollGovernor.emissionWeight` does not calibrate c as a phase price. The literal cone-count /
+cell-fraction reading underspends the ledger phase by orders of magnitude.
+
+The generic `ReserveSelection` theorem needs selection of intake at fixed necessary work,
+a cheaper persistent alternative at every strict surplus, and identification of the conserved
+reserve with phase-coupled work debt. Those are open physical admissions. Neither cell-budget
+algebra, a finite register nor a uniform Governor credit discharges them; the whole's six-pillar
+map is in [PMHadrons OVERVIEW](../PMHadrons/OVERVIEW.md#nucleon-whole-pillar-and-operational-action-map).
