@@ -22,8 +22,9 @@ held region as Capacity. This is a substrate question; decide it there. Module: 
 
 ## One unit shared over rows
 
-`symmetric_share` is in PersistenceMechanics: the pion's `1/(ν−χ)`, K⁰'s `χπ/(ν−χ)`, the `1/D` in
-the proton's `D + 1/D`. Module: `SingletReference`, with `Units.inverseD`.
+The 14 channels and both shares are derived (`ChannelShares`). Open readings: why the pion's rest
+carries one unit share, why the K⁰'s carries `−χ` half-turn shares (`χ` legs?). The proton's
+`1/D` is already `SingletReference`.
 
 ## Line-carrier admission
 

@@ -39,14 +39,16 @@ theorem geometricIndex_pillars : PMSubstrate.geometricIndex =
 theorem pion0_cells : PMHadrons.CompositeMasses.pion0 =
     (chi : ℝ) * PMSubstrate.geometricIndex + HadronRest.restPion0.value := by
   rw [HadronRest.restPion0_value]
-  unfold PMHadrons.CompositeMasses.pion0 HadronRest.pionTopologicalRest HadronRest.chiralLeak
+  rw [HadronRest.chiralLeak_eq]
+  unfold PMHadrons.CompositeMasses.pion0 HadronRest.pionTopologicalRest
   simp only [PMSubstrate.E8Values.chi_eq, Nat.cast_ofNat]
   ring
 
 theorem pionPlus_cells : PMHadrons.CompositeMasses.pionPlus =
     (chi : ℝ) * PMSubstrate.geometricIndex + HadronRest.restPionPlus.value := by
   rw [HadronRest.restPionPlus_value]
-  unfold PMHadrons.CompositeMasses.pionPlus HadronRest.pionTopologicalRest HadronRest.chiralLeak
+  rw [HadronRest.chiralLeak_eq]
+  unfold PMHadrons.CompositeMasses.pionPlus HadronRest.pionTopologicalRest
     HadronRest.pionSymmetryShare HadronRest.pionAnchorShare HadronRest.chargeLoadCoeff
   simp only [PMSubstrate.E8Values.chi_eq, Nat.cast_ofNat]
   ring
@@ -54,8 +56,9 @@ theorem pionPlus_cells : PMHadrons.CompositeMasses.pionPlus =
 theorem kaon0_cells : PMHadrons.CompositeMasses.kaon0 =
     ((sigma : ℝ) + (chi : ℝ)) * PMSubstrate.geometricIndex + HadronRest.restKaon0.value := by
   rw [HadronRest.restKaon0_value]
+  rw [HadronRest.kaonDoubleLeak_eq]
   unfold PMHadrons.CompositeMasses.kaon0 HadronRest.kaonSigmaShare
-    HadronRest.kaonDSigmaShare HadronRest.kaonDoubleLeak
+    HadronRest.kaonDSigmaShare
   simp only [PMSubstrate.E8Values.chi_eq, Nat.cast_ofNat]
   ring
 

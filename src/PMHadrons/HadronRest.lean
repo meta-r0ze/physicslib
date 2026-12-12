@@ -1,5 +1,6 @@
 import PMHadrons.CompositeMasses
 import PMHadronConstants.Units
+import PMHadronConstants.ChannelShares
 
 /-!
 # The six composite rests in one pillar structure
@@ -41,8 +42,12 @@ def neutronSymmetry : ℝ := (sigma : ℝ) / 2
 /-- Pion topological product `−χσ`. -/
 def pionTopologicalRest : ℝ := -((chi : ℝ) * (sigma : ℝ))
 
-/-- Chiral leak `1/(ν−χ)`. -/
-def chiralLeak : ℝ := 1 / ((nu : ℝ) - (chi : ℝ))
+/-- Chiral leak: one unit share over the 14 type-preserving quark channels. -/
+def chiralLeak : ℝ := PMHadronConstants.ChannelShares.unitShare
+
+theorem chiralLeak_eq : chiralLeak = 1 / ((nu : ℝ) - (chi : ℝ)) := by
+  unfold chiralLeak PMHadronConstants.ChannelShares.unitShare
+  rw [PMHadronConstants.ChannelShares.quarkChannels_eq]
 
 /-- Pion's `σ` symmetry share. -/
 def pionSymmetryShare : ℝ := (sigma : ℝ)
@@ -56,8 +61,18 @@ def kaonSigmaShare : ℝ := -(sigma : ℝ)
 /-- Kaon's `Dσ` term. -/
 def kaonDSigmaShare : ℝ := (D : ℝ) * (sigma : ℝ)
 
-/-- Kaon's double chiral leak `−2π/(ν−χ)`. -/
-def kaonDoubleLeak : ℝ := -2 * Real.pi / ((nu : ℝ) - (chi : ℝ))
+/-- Kaon's double chiral leak: `−χ` half-turn shares over the quark channels. -/
+def kaonDoubleLeak : ℝ :=
+  -(chi : ℝ) * PMHadronConstants.ChannelShares.halfTurnShare
+
+theorem kaonDoubleLeak_eq : kaonDoubleLeak = -2 * Real.pi / ((nu : ℝ) - (chi : ℝ)) := by
+  unfold kaonDoubleLeak PMHadronConstants.ChannelShares.halfTurnShare
+  rw [PMHadronConstants.ChannelShares.quarkChannels_eq, chi_eq]
+  ring
+
+theorem kaonDoubleLeak_eq_s12 :
+    kaonDoubleLeak = -(chi : ℝ) * PMFlavor.CKM.s12 := by
+  rw [kaonDoubleLeak, PMHadronConstants.ChannelShares.halfTurnShare_eq_s12]
 
 /-- Charged kaon's `Dπ` term. -/
 def kaonDPiShare : ℝ := (D : ℝ) * Real.pi
