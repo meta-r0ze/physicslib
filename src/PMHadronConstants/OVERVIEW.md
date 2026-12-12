@@ -3,6 +3,9 @@
 The per-line and per-part quantities used by the hadron composites. The composites themselves are
 in [PMHadrons](../PMHadrons/OVERVIEW.md).
 
+Stage 2 is resolved: `Occupancy` and `EventPassages` stay in PMHadrons; the other candidates are
+moved or split.
+
 | Module | Checked result |
 | --- | --- |
 | `Units` | one line `πΔ` (`line`); one cell's upkeep (`upkeep`, `cellBudget_split`, `upkeep_bounds`, `cell_is_minimal_defect`); the strange step (`strangeStep`); the singlet reference share (`inverseD`) |
