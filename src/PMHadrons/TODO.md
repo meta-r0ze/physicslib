@@ -31,6 +31,15 @@ Open, in order:
    Ω, φ and misses the heavy rows. φ − η_s (lattice η_s `688.5`) needs `r^1.41` for an `s s̄` pair.
    So no single power of the parts' ratios: heavy–light and strange–strange are two cases, or the
    price depends on the whole as well (Ξ* − Ξ > Σ* − Σ is a three-body effect for any pair rule).
+   Reframe (2026-12-11 audit): the shares are not per-part constants. `SpinFlip.lightPart = (p + n)/6`
+   is the whole's mass reading split over its parts (`CapacityPartitioning.symmetric_share`; the
+   CapacityPartitioning docstring lists `MagneticShare` as an instance), and `p`, `n` are the derived
+   nucleon ledgers, not data. So a part's share is read from the whole it sits in, and the light and
+   strange shares of the nucleon/kaon world need not hold inside a heavy meson. Charm and bottom have
+   no share in Lean (the script uses data). First whole-dependent test (heavy share = meson − light
+   share, the light or strange partner at r = 1): data over prediction D 1.14, D_s 1.22, B 1.16,
+   B_s 1.26. Same order everywhere, but not uniform: not closed. Next: derive a part's share in a
+   heavy whole from the symmetric-share reading with distinguishable parts.
 2. **Meson hold and spin.** Placed: `lineCost` is `σℓ/2` in every composite; the
    kaons' other `σ/2` cells are the strange step (`HadronForm.strangeStep`), decided by φ
    (`σℓ` gives `+7%`, `σℓ/2` and the spin price `−0.14%`). Left: (a) the kaon ledgers (`HadronForm.kaonPlus_template`, `kaon0_template`) book the strange
