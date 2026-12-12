@@ -167,12 +167,11 @@ defined per part (§0 item 1(d)).
   `−9.929 mₑ` (data `±0.001`). K⁺'s `+Dπ` is the one left over by the covering rule. The other rest
   terms (`−χσ`, `1/(ν−χ)`, `−σ`, `Dσ`, `Dπ`, `−1/√2`, `−2π/(ν−χ)`) are the paper's fitted forms:
   splitting their integers into system terms is not evidence (`−χσ = −10` splits many ways).
-  Leads: (a) K⁰'s `−χπ/(ν−χ)` is `−χ·s₁₂` with `s₁₂ = π/(ν−χ)` the substrate's Cabibbo sine
-  (PMAction `GenerationLabel`), and the pion's `1/(ν−χ)` is `s₁₂/π`: both may be the light–strange
-  mixing read in the meson, a transfer term. (b) The nucleon's `−1/D` is one unit shared over `D`
-  colour rows (`PMHadronConstants.SingletReference`); `1/(ν−χ)` has the same shape over `ν − χ`
-  channel rows, with the opposite sign (an open composite pays where a closed one is credited?).
-  Test both from scratch.
+  The 14 channels in `1/(ν−χ)` and `−2π/(ν−χ)` are derived: one unit and the half-turn shared over the
+  type-preserving quark channels (`PMHadronConstants.ChannelShares`; `HadronRest.kaonDoubleLeak_eq_s12`:
+  K⁰'s leak is `−χ·s₁₂`). Open readings: why the pion carries one unit share (an open composite pays
+  where a closed one, the nucleon's `−1/D`, is credited?) and why K⁰ carries `−χ` half-turn shares (two
+  legs?). `−χσ`, `−σ`, `Dσ`, `Dπ`, `−1/√2` remain fitted forms.
 - **π⁰'s 16 MeV.** The pion sits `16` MeV below `ρ − 9` lines; it is the only meson whose lines are
   not full (`MesonLines.pion0_binding_holds`): place the `16` MeV there.
 - **Flavor-neutral mesons.** Vector `q q̄` pairs cannot annihilate into one colour field quantum
