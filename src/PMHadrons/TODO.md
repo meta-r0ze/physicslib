@@ -41,16 +41,7 @@ defined per part (§0 item 1(d)).
   Breit–Wigner and about `271` at the pole. The Δ is a transition (it fails Margin against N π), so
   its pion cloud and the Nπ coupling shift it; derive that shift (`tools/carrier_pion_cloud.py`,
   `0–90` MeV).
-- **Closed hold reading.** `ClosedHold` takes "a closed composite regulates its boundary
-  coordinates" as a named reading; derive it from `no_flux_admissible` (owning the sphere means
-  regulating its two boundary references). Route (2026-12-10): FC proves the same step for rows:
-  restoring every admitted first-order displacement forces fresh regulation of exactly the
-  dimension-`n` layer, and the tier-2 layer is the boundary's `χ` coordinates
-  (`PMFermionConstants.RegulationForcing.forced_fresh`, with `SupportedDisplaceable`, `TierPersistence`,
-  cited readings in `CoefficientPremises`). Instantiate it for a composite: `Closes x` gives an
-  owned sphere (`no_flux_admissible`, `Derived.boundary_sphere`), so its boundary coordinates are
-  admitted displacements; `forced_fresh` then forces `regulates x` to hold them. The same instance
-  serves PMAtoms (nucleus N1, atom A1).
+
 
 ## 3. Reversible Encoding
 
