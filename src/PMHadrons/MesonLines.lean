@@ -19,18 +19,13 @@ At the physical tick one line holds at most `pi Delta` (about `135.09`) electron
 | `K⁺` | 966 .. 967 | 8 (`kaonPlus_lines`) | `σ + χ = 7` |
 | `p`, `n` | 1836.15, 1838.68 | 14 (`proton_lines`, `neutron_lines`) | `Δ²` cone: 3 part lines + 11 binding lines (`nucleon_binding_lines`) |
 
-**The cell budget is a full line plus its upkeep** (`cellBudget_split`): `α⁻¹ = pi Delta + u` with
-`u = χ − 1/167 − 2/43 + toll + margin` between `1.947` and `1.948` (`upkeep_bounds`). So the meson
-ledger `n α⁻¹ + residual` reads as `n` full lines (`n pi Delta`) plus an overhead `n u + residual`
-carried by the binding. Where the overhead is positive (`π⁺`, `K⁺`) the lines are full, so it is
-paid from cells of the binding's own (as the nucleon's is, `NucleonInterface`), one line more than
-the ledger's cells; for `π⁰` the residual `−σχ` makes it negative and two lines are not full.
-Leptons differ: their bindings fit their lines' slack (FC `RowRecord.muon_binding_holds`,
-`tau_binding_holds`). One ledger cell is one minimal defect (`cell_is_minimal_defect`): its Capacity
-is one line's largest booking per cycle and its upkeep the defect's other five terms. The charged
-mesons are composites of full lines with one binding line of their own (`pionPlus_binding_holds`,
-`kaonPlus_binding_holds`). `π⁰` is two lines, not full, whose binding (the two cells' upkeep,
-`2u/Delta` per tick) fits their slack, with no cells of its own (`pion0_binding_holds`).
+**What the identities establish.** `cellBudget_split` is an algebraic decomposition into
+one maximal line budget and the substrate's remaining terms. It does not select occupied
+line phases. The charged-meson allocations propose saturated constituent lines and a separate
+binding demand, but their theorems assume only upper bounds on arbitrary supplied modes.
+For pi0, the constituent phase budgets exclude the separately booked upkeep; the identity
+`pion0_phase_partition` avoids a second booking. None of these interface fits supplies the
+whole's six-pillar execution or a complete equality between actual mode occupation and mass.
 -/
 
 noncomputable section
@@ -84,7 +79,7 @@ theorem neutron_lines : lines CompositeMasses.neutron = 14 := by
 
 /-! ## Mesons as composites of full lines
 
-A charged meson's ledger cells are full lines (`cellBudget_split`); its overhead per tick is the rest
+In the proposed charged-meson allocation, ledger cells are assigned full lines; its overhead per tick is the rest
 of its mass over `Delta`. With its cells' lines full there is no slack, so the binding pays the
 overhead from one line of its own (`pi` per tick): `π⁺` is 2 + 1 lines, `K⁺` 7 + 1, as `lines` gives
 (`pionPlus_lines`, `kaonPlus_lines`). The nucleon is 3 + 11 (`nucleon_binding_lines`). `π⁰` differs:
@@ -173,15 +168,25 @@ theorem pion0Overhead_nonneg : 0 ≤ pion0Overhead := by
   have h := upkeep_bounds
   exact div_nonneg (by linarith [h.1]) (by norm_num)
 
-/-- Each of `π⁰`'s two lines carries half its mass: phase `pion0/(2 Delta)` per tick. -/
-def pion0Beta : ℝ := CompositeMasses.pion0 / (2 * (PMSubstrate.E8Values.Delta : ℝ))
+/-- Each of `π⁰`'s two lines carries half the mass after removing the separately booked upkeep.
+The interface books `pion0Overhead`, so including it here again would double count it. -/
+def pion0Beta : ℝ :=
+  (CompositeMasses.pion0 - 2 * upkeep) / (2 * (PMSubstrate.E8Values.Delta : ℝ))
+
+/-- The constituent phase budgets and additional upkeep reproduce the proposed mass once. -/
+theorem pion0_phase_partition :
+    2 * pion0Beta + pion0Overhead =
+      CompositeMasses.pion0 / (PMSubstrate.E8Values.Delta : ℝ) := by
+  unfold pion0Beta pion0Overhead
+  ring
 
 theorem pion0Beta_le : pion0Beta ≤ Real.pi := by
   unfold pion0Beta
   rw [delta_real, div_le_iff₀ (by norm_num)]
   have h := CompositeMasses.pion0_value
   have hp := Real.pi_gt_d2
-  linarith [h.2]
+  have hu := upkeep_bounds
+  linarith [h.2, hu.1]
 
 private theorem pion0_eq : CompositeMasses.pion0 = 2 * (Real.pi * 43 + upkeep) - 10 + 1 / 14 := by
   unfold CompositeMasses.pion0
@@ -213,12 +218,12 @@ theorem pion0_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.Pr
         c.interface.source c.interface.load :=
   lines_binding_holds q b w _ pion0Overhead_nonneg 0 pion0Beta pion0Beta_le hb hq pion0_fit
 
-/-- **The nucleon's line count two ways.** Its interface carries the cone's phase `Delta` per tick;
-three part lines leave at most `3 pi` of slack, so the binding needs `ceil((Delta - 3 pi)/pi) = 11`
-lines of its own (`NucleonInterface.nucleon_binding_capacity`): `3 + 11 = 14`, the line count of
-its mass (`proton_lines`). The 14 lines count occupation (the mass phase, `⌈13.59⌉`); reservation
-by encoding is at least 3 part + 9 spin + binding levels
-(`CapacityPartitioning.capacity_of_levels`, `PairSubRecord.held_states_need_levels`). -/
+/-- **The nucleon's line count two ways.** Its parts plus interface carry the total cone phase;
+three one-line intake budgets support at most `3 pi` per tick, so the binding needs `ceil((Delta - 3 pi)/pi) = 11`
+lines of its own capacity (`NucleonInterface.nucleon_binding_capacity`, under the total-phase
+contract): `3 + 11 = 14`, the line count of its mass (`proton_lines`). The mass ceiling does
+not partition independently reserved registers. Adding part, pair-spin and binding reservations
+requires disjoint ownership, which encoding alone does not establish. -/
 theorem nucleon_binding_lines :
     ⌈((PMSubstrate.E8Values.Delta : ℝ) - 3 * Real.pi) / Real.pi⌉₊ = 11 ∧
       3 + 11 = lines CompositeMasses.proton := by
@@ -239,14 +244,12 @@ theorem nucleon_binding_lines :
     have := Nat.lt_ceil.mpr h
     omega
 
-/-! ## One rule for a held state: contact share or a new line
+/-! ## Occupied phase versus reservation
 
-A held state (a pair's spin orientation on one colour state, PMAction `PairSubRecord`) adds phase
-`δ` to a composite of mass `m` in `n` lines. If it fits the lines' slack it adds no line: the
-contact regime (PMAtoms `Hyperfine`; an atom's binding is far inside one line). If it does not, it
-adds exactly one line: the line regime (`SpinFlip`). A meson's held states are 9 (a baryon's 3), so
-they take whole lines whatever the slack (`PairSubRecord.held_states_need_levels`); this is why
-π⁰'s ~6 `m_e` slack does not stop ρ⁰ − π⁰ at 9 lines. -/
+The following ceiling identities concern a supplied additional occupied phase `δ`.
+They do not derive `δ` or count independently reserved encoding levels. The colour-state
+encoding bounds in `PairSubRecord` neither saturate those levels nor establish disjoint
+registers for overlapping baryon pairs. -/
 
 /-- **A held state that fits the slack adds no line.** -/
 theorem held_state_fits (m δ : ℝ) (n : ℕ) (hm : lines m = n) (hδ : 0 ≤ δ)

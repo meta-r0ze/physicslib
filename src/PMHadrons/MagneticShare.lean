@@ -1,4 +1,5 @@
 import PMHadronConstants.AxialCount
+import PMHadronConstants.Units
 import PMHadrons.CompositeMasses
 import PersistenceMechanics.CapacityPartitioning
 
@@ -6,9 +7,9 @@ import PersistenceMechanics.CapacityPartitioning
 # Magnetic moments: each part read at its share of the whole
 
 An external probe (a magnetic field) reaches a composite through its interface (Impedance
-Matching, PMHadrons OVERVIEW "The composite as three nested systems"). The parts have no mass
-reading of their own (colour rows are read only as ratios, FC `ReadoutScale`), so the probe reads
-each part at its share of the whole's mass. Capacity Partitioning with no part distinguished
+Matching). The parts have no isolated mass reading (colour rows are read only as ratios, FC `ReadoutScale`). This alone
+does not determine a probe response or its effective inertia. The proposed reading assigns
+each part a share of the whole's mass. Capacity Partitioning with no part distinguished
 gives each of the three parts `M/3` (`part_share`, from `PersistenceMechanics.CapacityPartitioning.symmetric_share`).
 
 * `magSigma`: the one-carrier magnetic operator `Q σ_z` (charge `2/3` for `u`, `−1/3` for `d`;
@@ -84,14 +85,14 @@ theorem coreMoment_neutron :
 plus the closed line-part cost `(σ/2)α⁻¹` (`HadronForm.lineCost`). In `m_e`. -/
 def strangeShare : ℝ :=
   (CompositeMasses.proton + CompositeMasses.neutron) / 6 +
-    (PMSubstrate.E8Values.sigma : ℝ) / 2 * PMSubstrate.geometricIndex
+    PMHadronConstants.Units.strangeStep
 
 /-- The Λ's core moment in nuclear magnetons: the strange carrier, charge `−1/3`, read at its
 share. -/
 def lambdaCore : ℝ := -(1 / 3) * (CompositeMasses.proton / strangeShare)
 
 theorem strangeShare_bounds : (955.0627 : ℝ) < strangeShare ∧ strangeShare < 955.0628 := by
-  unfold strangeShare
+  unfold strangeShare PMHadronConstants.Units.strangeStep
   rw [PMSubstrate.E8Values.sigma_eq]
   have hp := CompositeMasses.proton_value
   have hn := CompositeMasses.neutron_value

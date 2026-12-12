@@ -9,12 +9,13 @@ A system built from subsystems is "an instance whose components are admitted ins
 module gives that shape once, for any substrate; every composite level of a tower (a heavy lepton
 of lines, a hadron, an atom) instantiates it.
 
-A composite has `n` parts (each an `AdmittedExecution E P`), a binding Protocol reading
+A composite has `n` parts, each an `AdmittedExecution E P` with no one-line restriction,
+a binding Protocol reading
 `binding : Q`, a record of the whole (`whole`), and an `Interface` governed by Paper III's three
 nested rules:
 
 * Capacity Partitioning: the interface's `overhead` per tick is paid from its own `capacity` (the
-  cells it occupies) and the parts' slack (intake minus demand, `slack`); with one line per part
+  cells it reserves) and the parts' slack (intake minus demand, `slack`); with one line per part
   the slack is at most `n pi` (`slack_le`), so a larger overhead needs the interface's own capacity
   (`own_capacity_needed`).
 * Reversible Encoding: the composite reads its parts' labels relative to a reference part
@@ -92,7 +93,8 @@ theorem tick_iterate (c : CompositeExecution E P Q n G) (t : ℕ) (i : Fin n) :
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ← ih]
     rfl
 
-/-- The parts' slack: intake minus demand, summed. The interface's overhead is paid from it. -/
+/-- The parts' slack: intake minus demand, summed. Interface overhead is additional demand,
+paid from its own capacity and this slack; a total occupation must not be booked again as overhead. -/
 def slack (c : CompositeExecution E P Q n G) : ℝ :=
   ∑ i, ((c.part i).model.intake - (c.part i).model.demand)
 
@@ -195,23 +197,45 @@ theorem unbounded_overhead_not_persists (c : CompositeExecution E P Q n G) (k : 
   linarith [hp.2.2.1]
 
 
+/-- **Part/interface budget.** Interface overhead is additional to part demands.
+This uses actual intakes for multi-line as well as single-line parts. The separately supplied
+whole model is not linked by this inequality; its work ownership is an application obligation. -/
+theorem total_demand_le_capacity (c : CompositeExecution E P Q n G) (hp : c.Persists) :
+    c.interface.overhead + ∑ i, (c.part i).model.demand ≤
+      c.interface.capacity + ∑ i, (c.part i).model.intake := by
+  have h := hp.2.2.1
+  rw [slack, Finset.sum_sub_distrib] at h
+  linarith
+
+omit [ProtocolReading P] [ProtocolReading Q] in
+/-- Slack is bounded by the sum of the parts' admitted intake budgets.
+For a part with `k i` lines, use `budget i = k i * pi`; semantic part count is not line count. -/
+theorem slack_le_budgets (c : CompositeExecution E P Q n G) (budget : Fin n → ℝ)
+    (hin : ∀ i, (c.part i).model.intake ≤ budget i)
+    (hd : ∀ i, 0 ≤ (c.part i).model.demand) : c.slack ≤ ∑ i, budget i := by
+  exact Finset.sum_le_sum fun i _ => by linarith [hin i, hd i]
+
+/-- The interface's own capacity bound with arbitrary per-part intake budgets. -/
+theorem own_capacity_needed_budgets (c : CompositeExecution E P Q n G) (hp : c.Persists)
+    (budget : Fin n → ℝ) (hin : ∀ i, (c.part i).model.intake ≤ budget i)
+    (hd : ∀ i, 0 ≤ (c.part i).model.demand) :
+    c.interface.overhead - ∑ i, budget i ≤ c.interface.capacity := by
+  have := c.slack_le_budgets budget hin hd
+  linarith [hp.2.2.1]
+
 omit [ProtocolReading P] [ProtocolReading Q] in
 /-- Parts with intake at most `pi` per tick (one line each) and nonnegative demand leave at most
 `n pi` of slack. -/
 theorem slack_le (c : CompositeExecution E P Q n G) (hin : ∀ i, (c.part i).model.intake ≤ Real.pi)
     (hd : ∀ i, 0 ≤ (c.part i).model.demand) : c.slack ≤ n * Real.pi := by
-  unfold slack
-  calc ∑ i, ((c.part i).model.intake - (c.part i).model.demand) ≤ ∑ _i : Fin n, Real.pi :=
-        Finset.sum_le_sum fun i _ => by linarith [hin i, hd i]
-    _ = n * Real.pi := by simp
+  simpa using c.slack_le_budgets (fun _ => Real.pi) hin hd
 
 /-- **An overhead above the parts' lines needs the interface's own capacity**: with one line per
 part, a persisting composite has `capacity >= overhead - n pi`. -/
 theorem own_capacity_needed (c : CompositeExecution E P Q n G) (hp : c.Persists)
     (hin : ∀ i, (c.part i).model.intake ≤ Real.pi) (hd : ∀ i, 0 ≤ (c.part i).model.demand) :
     c.interface.overhead - n * Real.pi ≤ c.interface.capacity := by
-  have := c.slack_le hin hd
-  linarith [hp.2.2.1]
+  simpa using c.own_capacity_needed_budgets hp (fun _ => Real.pi) hin hd
 
 /-- The boundary transfer of a persisting composite is within its reserve. -/
 theorem transfer_admissible (c : CompositeExecution E P Q n G) (hp : c.Persists) :

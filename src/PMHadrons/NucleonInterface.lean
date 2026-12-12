@@ -11,19 +11,18 @@ import Mathlib.Analysis.Real.Pi.Bounds
 The nucleon holds the `Delta^2` events of the causal cone (`NucleonBase.causalCone_eq_sq`). In phase
 per tick that is `Delta` (`nucleon_phase`: `massEvents Delta = Delta^2`, the electron's one event
 being `1/Delta` per tick). Read the nucleon as a `PersistenceMechanics.Execution.CompositeExecution` of three
-parts whose interface overhead is that phase.
+parts whose demands and additional interface overhead sum to that phase.
 
 `nucleon_binding_capacity`: with one line per part (intake at most `pi` per tick), a persisting
-nucleon's interface has capacity above `10 pi`: the binding holds more than ten lines of its own,
-fourteen lines in all (`43 > 13 pi`). So the nucleon's mass is not its parts': it is the cells its
-binding occupies, as `PMHadrons.Occupancy` and `NucleonBase` state (the occupancy, not the
-constituent list, sets the mass).
+nucleon's interface has capacity above `10 pi`. This is a necessary capacity bound, not an
+occupation or a selected decomposition into fourteen independent records. The full mass
+ledger and its relation to these admitted parts/whole remain application inputs.
 
 Labels and boundary (below): a baryon's total colour triality is readable, a lone quark's is not
 (`three_parts_total_readable`, `one_part_total_unreadable`); no colour flux crosses a singlet's
 boundary (`no_flux_admissible`).
 
-Readings: the nucleon's overhead per tick is its cone (`hov`); each part has one line; colour
+Readings: the cone supplies a total phase budget (`hphase`); each part has one line; colour
 labels in the triality group `ZMod 3`. Paper III's three rules are the frame being tested here, not
 an authority: the capacity term came from this instance, not from the paper.
 -/
@@ -42,12 +41,14 @@ theorem nucleon_phase : massEvents (Delta : ℝ) = (NucleonBase.causalCone : ℝ
 /-- **The nucleon's binding holds more than ten lines of its own.** -/
 theorem nucleon_binding_capacity {E : Type*} [NormedAddCommGroup E] {P Q G : Type*}
     [ProtocolReading P] [ProtocolReading Q] (c : CompositeExecution E P Q 3 G) (hp : c.Persists)
-    (hov : c.interface.overhead = Delta)
-    (hin : ∀ i, (c.part i).model.intake ≤ Real.pi) (hd : ∀ i, 0 ≤ (c.part i).model.demand) :
+    (hphase : c.interface.overhead + ∑ i, (c.part i).model.demand = Delta)
+    (hin : ∀ i, (c.part i).model.intake ≤ Real.pi) :
     10 * Real.pi < c.interface.capacity := by
-  have h := c.own_capacity_needed hp hin hd
-  rw [hov, Delta_eq] at h
-  push_cast at h
+  have h := c.total_demand_le_capacity hp
+  rw [hphase, Delta_eq] at h
+  norm_num at h
+  have hi : ∑ i, (c.part i).model.intake ≤ 3 * Real.pi := by
+    simpa using Finset.sum_le_sum (fun i (_ : i ∈ (Finset.univ : Finset (Fin 3))) => hin i)
   linarith [Real.pi_lt_d2]
 
 /-! ## Labels and boundary
@@ -114,9 +115,9 @@ proton and `0` for the neutron, and its baryon number is `1`.
 Boundary. Unlike colour, electric flux crosses a charged nucleon's boundary: every shell around the
 proton carries flux (`FluxShells.gauss_center`, centre charge `1`). The proton persists, so by
 `FluxShells.persisting_source_no_floor` its electric flux has links as cheap as any `c > 0`
-(`proton_flux_no_floor`): the electric carrier has no floor. Colour has one (`ColourConfinement`), so
-a lone quark sinks and a proton does not. The proton's persistence is an input here (its whole is
-`Execution.HandoffUpdate.closed`). -/
+(`proton_flux_no_floor`), under the supplied shell and demand hypotheses. The proton's
+persistence is an input; `Execution.HandoffUpdate.closed` is a weight-conservation example,
+not its six-pillar instance. -/
 
 /-- **The nucleon's absolute labels.** Charge is the sum of the three substrate channel charges;
 it is `1` for the proton, `0` for the neutron; baryon number is `1`. -/
@@ -148,15 +149,23 @@ theorem proton_flux_no_floor {E : Type*} [NormedAddCommGroup E] {P : Type*}
 /-! ## The nucleon assembled
 
 Three light records (`MovingRecord.LightParams.record`: light mass `m`, motion `epsilon`), a
-binding Protocol `b`, and the interface: overhead the cone's phase `Delta`, capacity `cap`, colour
+binding Protocol `b`, and the interface: additional demand the unserved cone phase, capacity `cap`, colour
 labels `0, 1, 2` relative to part `0`, no incident flux. `nucleon_persists`: with each part's
-eigenphase within `pi`, a coherent binding, `Delta <= cap` and a nonnegative reserve, the nucleon
+eigenphase within `pi`, a coherent binding, `Delta <= cap + 3 pi` and a nonnegative reserve, the nucleon
 persists, given its whole (the record of its collective coordinates, `w`) persists. With `nucleon_binding_capacity` (any persisting nucleon has `cap > 10 pi`) this brackets
 the binding's capacity. Inputs: the light masses (PMAction TODO, calibration chain), the binding
 Protocol, the capacity value. -/
 
+open PMAction.Execution.MovingRecord in
+private theorem three_light_phase_le (q : Fin 3 → LightParams) (τ : ℝ)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi) :
+    ∑ i, lightEnergy (q i).ε (q i).m * τ ≤ 3 * Real.pi := by
+  simpa using Finset.sum_le_sum (fun i (_ : i ∈ (Finset.univ : Finset (Fin 3))) => hq i)
+
 open PMAction.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
-/-- The nucleon as a composite execution. -/
+/-- A conditional nucleon cone allocation. The interface pays only the unmet part of the
+cone phase; under the one-line part bounds this is exactly `Delta - sum demand`.
+The whole record and the relation of this cone allocation to the full mass ledger are inputs. -/
 def nucleon {Q : Type*} (q : Fin 3 → LightParams) (τ : ℝ) (hτ : 0 < τ) (b : Q) (cap reserve : ℝ)
     (w : AdmittedExecution ℝ UnitaryProtocol) :
     CompositeExecution ℝ UnitaryProtocol Q 3 (ZMod 3) where
@@ -164,8 +173,8 @@ def nucleon {Q : Type*} (q : Fin 3 → LightParams) (τ : ℝ) (hτ : 0 < τ) (b
   binding := b
   whole := w
   interface :=
-    { overhead := Delta
-      overhead_nonneg := by positivity
+    { overhead := max 0 ((Delta : ℝ) - ∑ i, lightEnergy (q i).ε (q i).m * τ)
+      overhead_nonneg := le_max_left _ _
       capacity := cap
       label := ![0, 1, 2]
       ref := 0
@@ -175,23 +184,41 @@ def nucleon {Q : Type*} (q : Fin 3 → LightParams) (τ : ℝ) (hτ : 0 < τ) (b
       load := 1 }
 
 open PMAction.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
+/-- The parts and additional interface demand book the cone's total phase once. -/
+theorem nucleon_phase_partition {Q : Type*} (q : Fin 3 → LightParams) (τ : ℝ) (hτ : 0 < τ)
+    (b : Q) (cap reserve : ℝ) (w : AdmittedExecution ℝ UnitaryProtocol)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi) :
+    (nucleon q τ hτ b cap reserve w).interface.overhead +
+      ∑ i, ((nucleon q τ hτ b cap reserve w).part i).model.demand = Delta := by
+  have hs := three_light_phase_le q τ hq
+  have hnonneg : 0 ≤ (Delta : ℝ) - ∑ i, lightEnergy (q i).ε (q i).m * τ := by
+    norm_num only [Delta_eq, Nat.cast_ofNat]
+    linarith [Real.pi_lt_d2]
+  change max 0 ((Delta : ℝ) - ∑ i, lightEnergy (q i).ε (q i).m * τ) +
+    (∑ i, lightEnergy (q i).ε (q i).m * τ) = Delta
+  rw [max_eq_right hnonneg]
+  ring
+
+open PMAction.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
 /-- **The nucleon persists** given its parts, a coherent binding and enough capacity. -/
 theorem nucleon_persists {Q : Type*} [ProtocolReading Q] (q : Fin 3 → LightParams) (τ : ℝ)
     (hτ : 0 < τ) (b : Q) (cap reserve : ℝ) (w : AdmittedExecution ℝ UnitaryProtocol)
     (hw : w.Persists) (hb : ProtocolReading.Coherent b)
-    (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap + 3 * Real.pi)
     (hr : 0 ≤ reserve) : (nucleon q τ hτ b cap reserve w).Persists := by
   have hpart : ∀ i, ((nucleon q τ hτ b cap reserve w).part i).Persists := fun i =>
     PMAction.Execution.RestExecution.restExecution_persists _
       (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _ (hq i)
-  have hslack : 0 ≤ (nucleon q τ hτ b cap reserve w).slack := by
-    unfold CompositeExecution.slack
-    refine Finset.sum_nonneg fun i _ => ?_
-    have := hq i
-    show 0 ≤ Real.pi - lightEnergy (q i).ε (q i).m * τ
-    linarith
+  have hphase := nucleon_phase_partition q τ hτ b cap reserve w hq
   refine ⟨hpart, hb, ?_, no_flux_admissible reserve 1 1 hr, hw⟩
-  show (Delta : ℝ) ≤ cap + _
+  have hslack : (nucleon q τ hτ b cap reserve w).slack =
+      3 * Real.pi - ∑ i, ((nucleon q τ hτ b cap reserve w).part i).model.demand := by
+    rw [CompositeExecution.slack, Finset.sum_sub_distrib]
+    congr 1
+    change (∑ _i : Fin 3, (Real.pi : ℝ)) = 3 * Real.pi
+    simp
+  rw [hslack]
+  change _ ≤ cap + _
   linarith
 
 end PMHadrons.NucleonInterface

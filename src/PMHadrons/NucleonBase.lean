@@ -6,20 +6,13 @@ import Mathlib.Tactic
 
 /-!
 
-# The nucleon base is Margin's causal cone
+# The proposed nucleon base and a causal-cone count
 
-The two composite bases are both **pillar counts**, not fitted numbers:
-
-* mesons: `n = χ + σ·ℓ` substrate cells — the Map base `χ` plus, for each line-tier
-  carrier, the Protocol interaction-direction count `σ` (`StrangeCarrier`);
-* nucleons: the base `Δ²` is **Margin's causal cone of one cycle** — the events reachable from an
-  origin in one clock period at speed one, `{(t, x) : t < Δ, |x| ≤ t}`, which number exactly `Δ²`
-  (`PMSubstrate.PersistenceCounts.causal_cone_card`). Each held event has unit price.
-
-`causal_cone_card` is the substrate theorem; here it is connected to the nucleon ledger
-`CompositeMasses.base = Δ² − πD − 1/D`, so the leading `Δ²` is the cone, not an independent
-integer. This is the pillar-consistent answer to "why the nucleons and the mesons use different
-bases". Nucleons count the cone events. Mesons count whole cells.
+The scalar `Delta^2` equals the number of integer events in the supplied one-cycle causal
+cone. This cardinality identifies a geometric count in the proposed nucleon ledger; it does
+not construct its occupied services, a six-pillar whole or a price allocation. Calling the
+same geometry a reach constraint (Margin) and held region (Capacity) does not justify paying
+for it twice. The meson cell coefficients and their register occupation are separate proposals.
 
 **The `-πD` residual** (`base_residual_pair_covering`): `πD = 2πχ` (`D = 2χ`), the full curvature of
 the owned sphere, two spin-half covers (FC `LightPair.pairCovering`). Candidate reading

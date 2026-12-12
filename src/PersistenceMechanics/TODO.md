@@ -6,7 +6,11 @@ The [rate API](OVERVIEW.md) leaves the physical hazard coefficient and channel
 factors to the applications. Use the open model inputs in the owning libraries.
 
 The nested rules likewise leave work, physical metadata implementation and interface
-budgets to their applications. Symmetric sharing also needs the application's row/readout identification (`CapacityPartitioning.symmetric_share`). See the open inputs in the owning libraries.
+budgets to their applications. Applications must identify disjoint or funded shared work: interface
+overhead is additional to part demand, not a second booking of total occupation. A part's intake
+budget can cover several lines; the number of parts alone does not bound total intake.
+Applications also owe the nonnegative-resource reading of interface capacity; the generic real
+field does not enforce it or distinguish signed subsidies from reserved resources. Symmetric sharing also needs the application's row/readout identification (`CapacityPartitioning.symmetric_share`). See the open inputs in the owning libraries.
 
 For queue and hierarchy applications, physical deadlines, work, branching and level
 resource floors remain the owning library's obligations (`Service`, `Hierarchy`).

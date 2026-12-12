@@ -22,7 +22,7 @@ configuration holds. This module makes the "minimum room" reading precise, all E
   remaining input (`StrangeCarrier`).
 * `tied_minimal_of_moved` — a relabeling that preserves persistence and occupancy and moves a
   least-occupancy placement produces a *second* one, so occupancy alone does not select a
-  placement and `n` stays an input until the persistence predicate forces a unique minimizer.
+  placement. The minimum occupancy number may still be fixed even when its placements tie.
 
 Standard-Model objects do not appear here.
 -/
@@ -100,9 +100,8 @@ theorem occupancy_ge_two_of_colourNeutral {x : Composite} (h : Composite.ColourN
 omit [Fintype Cell] [DecidableEq Cell] in
 /-- A relabeling that preserves the persistence predicate and the occupancy, applied to a
 least-occupancy persistent placement, yields a *second* one. So the occupancy `n` has multiple
-minimizers and no occupancy-only cost singles out a placement: `n` is derivable only when the
-persistence predicate forces a **unique** minimizer (`SelectionSymmetry.unique_minimizer_fixed`),
-and otherwise stays an input. -/
+minimizers and no occupancy-only cost singles out a placement. This does not prevent deriving
+the minimum occupancy number: different placements can all have the same known minimum. -/
 theorem tied_minimal_of_moved {P : Placement Cell → Prop} {σ : Placement Cell ≃ Placement Cell}
     (hP : ∀ p, P (σ p) ↔ P p) (hcard : ∀ p, occupancy (σ p) = occupancy p)
     {p : Placement Cell} (hp : P p) (hmove : σ p ≠ p) :

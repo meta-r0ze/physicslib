@@ -16,10 +16,11 @@ terms are not derived.
   `mass = n · α⁻¹ + rest`,
 
 with `n = χ` for the pions and `n = σ + χ` for the kaons (`pion0_cells`, `pionPlus_cells`,
-`kaon0_cells`, `kaonPlus_cells`) and the rest from `HadronRest`. So each meson carries all six
-pillars, Toll and Margin included, `n` times. `n = χ + σℓ` is the
+`kaon0_cells`, `kaonPlus_cells`) and the rest from `HadronRest`. This repeats the substrate's six named algebraic terms;
+it does not construct the meson's own six-pillar dynamics. `n = χ + σℓ` is the
 paper's count; the template holds `χ + σℓ/2` cells (`HadronForm.open_hold_eq`) and books the other
-`σℓ/2` as the spin credit step (`Units.strangeStep`, `SpinFlip`). The masses themselves are defined in `CompositeMasses`.
+`σℓ/2` as the additional proposed strange step (`Units.strangeStep`). That split is an
+accounting identity, not a derivation of a spin credit or its occupation. The masses themselves are defined in `CompositeMasses`.
 
 **Not constituents minus a budget.** The parts' masses do not enter: colour rows are read only as
 ratios (FC `ReadoutScale`), so a composite's mass is its own hold (`HadronForm.template`). The

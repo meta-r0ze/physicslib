@@ -13,7 +13,10 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   `AreaLawInput`.
 
 - **The pair-flip occupation reading.** `PairSubRecord.held_on_all_colours` gives 3/9 held
-  states under colour-blindness; injective encoding needs at least that many levels. Reading each
+  states under colour-blindness; injective encoding needs at least that many levels. Supply a
+  joint candidate space and prove disjoint ownership before summing overlapping pair budgets.
+  Determine whether the orientation is a whole-held record or a persistent pair subsystem;
+  the same conditional StateIdentity result permits either supplied readout. Reading each
   level as a line reserves capacity, not full occupation (`CapacityPartitioning.capacity_of_levels`,
   `occupied_le_reserved`). Derive the held orientation's drift, demand and per-colour service from
   the admitted update, including a multi-line part, before selecting its occupation. The product

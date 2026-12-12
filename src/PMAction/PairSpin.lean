@@ -25,11 +25,11 @@ identical, so that reading gives ρ = π; data give ρ − π = 637 MeV, the lar
 The count here is the same for baryons (the costly pairs were exactly `alignedPairs`) and also
 covers mesons. Pauli coincidence of identical carriers is a separate count (`DistinctionEvents`).
 
-**One flip's price is a pair property.** It scales with each part's own mass, not its share of the
-whole: one light-pair flip is isolated by `Σ_Q − Λ_Q` (spin-averaged, so the heavy quark's spin terms
-average out), `210` MeV for charm and `206` MeV for bottom, and lattice QCD gives `198(4)` MeV for
-the bad − good `ud` diquark. A share-of-the-whole price would make `Σ_c − Λ_c` about 7× smaller.
-The price is in `PairSubRecord`.
+**Scope of the count.** `alignedPairs` is the eigenvalue of the sum of triplet projectors
+in a specified total-spin sector. Projectors on overlapping pairs need not commute; a sharp sum
+does not provide separate persisting pair records or disjoint service demands. The spin-averaged
+heavy-baryon comparison constrains a light response but does not derive an environment-independent
+pair price or an isolated part mass. The proposed price remains in `PairSubRecord`.
 -/
 
 namespace PMAction.PairSpin
@@ -45,7 +45,7 @@ theorem pair_singlet : pairUnits 0 2 = -3 := by norm_num [pairUnits]
 /-- **One flip is four units.** -/
 theorem flip_units : pairUnits 2 2 - pairUnits 0 2 = 4 := by norm_num [pairUnits]
 
-/-- **The aligned (spin-1) pairs**, `(Σσᵢ·σⱼ + 3·C(n,2))/4`. -/
+/-- **Sum of pair triplet-projector weights**, `(Σσᵢ·σⱼ + 3·C(n,2))/4`. -/
 def alignedPairs (twoS n : ℕ) : ℚ := (pairUnits twoS n + 3 * (n.choose 2 : ℚ)) / 4
 
 theorem pion_units : pairUnits 0 2 = -3 := pair_singlet

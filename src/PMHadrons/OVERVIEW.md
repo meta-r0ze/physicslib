@@ -1,279 +1,133 @@
-# PMHadrons — overview of checked results
+# PMHadrons — checked declarations and physical obligations
 
-Per-line and per-part constants are in [PMHadronConstants](../PMHadronConstants/OVERVIEW.md).
+Per-line/per-part constants are in [PMHadronConstants](../PMHadronConstants/OVERVIEW.md).
+Open work is in [TODO](TODO.md); decays are in [PMHadronsDecay](../PMHadronsDecay/OVERVIEW.md).
+The structural review is `tools/hadron_structure_review_report.md`; its cheap checks are
+`tools/hadron_structure_review.py`. The mass definitions are unchanged by that review.
 
-The map of what the composite level of the E8 substrate proves: the hadrons as persisting
-composites, their masses, occupancy and interfaces. Their decays are in
-[`PMHadronsDecay`](../PMHadronsDecay/OVERVIEW.md). Open work is in [`TODO.md`](TODO.md); build
-instructions are in [`README.md`](README.md).
+## What the composite frame actually supplies
 
-Downstream code (`PMHadronsDecay`, `PMAtoms`, `e8p`) imports `PMHadrons.Values`: nucleon and
-meson masses, the proton radius, the Toll/Governor emission names, and the Λ template and core
-moments `lambdaCore`, `omegaCore`.
+`PersistenceMechanics.Execution.CompositeExecution` contains admitted part executions, a binding
+Protocol, an interface and a separate whole execution. Parts may be multi-line; the structure
+does not bound each intake by pi. `slack_le` and `own_capacity_needed` are one-line special cases.
+`slack_le_budgets` and `own_capacity_needed_budgets` use the sum of arbitrary part intake budgets.
+`total_demand_le_capacity` states the exact account: part demands plus additional interface
+work fit total part intake plus interface capacity.
 
-## Three ways to read a hadron (start here)
+The whole's `PillarNecessity.Model` is a field, not a theorem derived from its parts. In
+`NucleonInterface.nucleon`, `w` is supplied and `nucleon_persists` requires `w.Persists`.
+`HandoffUpdate.closed` is a split-weight identity; it is not the missing six-pillar hadron
+instance. Neither the type nor `whole_pillars` forces zero whole demand, a mass ledger, or a spin
+readout. The physical ownership and common currency of those demands have to be specified. There is
+also no field deriving the whole's update/readout from the part tuple and binding or identifying
+their physical clocks. A scalar phase partition does not fill that missing dynamical link.
 
-A hadron is a composite. It has parts that carry colour and a whole that carries none. One
-coloured part alone does not persist (EP `ColourConfinement`); three parts `rgb`, or a part and its
-conjugate, give a whole with zero colour weight, and that whole can persist. Read it three ways.
-Each is correct; each shows different variables.
+FC's support tier "line" is distinct from one principal-phase line. Under the additional
+identification theta = FC row / Delta, the strange, charm and bottom rows exceed one line.
+FC `ReadoutScale` preserves common-scale colour ratios; colour isolation does not prove that
+constituent work vanishes or that an external probe must read M/3.
 
-| Lens | What it says | What it gives | Where |
-| --- | --- | --- | --- |
-| **1. The parts combined** | A composite is a list of catalogue records (quarks). Labels (charge, baryon, lepton) add. Each part covers time orientations: a light quark at rest covers the orientations it closes, a conjugate covers with `−1`, a moving (strange) part covers both along its line. The parts' masses do **not** add: a colour count has no value of its own, only ratios persist (FC `ReadoutScale`). | The switches: `Closes` (baryons yes, mesons no), `Charged`, the line-part count `ℓ` | `Composite`, `HadronForm` |
-| **2. A new system** | The whole has its own record, hold and interface (`CompositeExecution`). A closed composite owns a boundary, so it holds an area: the one-cycle causal cone, `Δ² = 1849` events. An open one holds lines: `χ` cells plus `σ` per line part, each cell a full six-pillar budget `α⁻¹`. A closed composite is the same state under orientation reversal, so a line part inside it costs `σ/2`. The whole pays all six pillars. | The mass template: hold plus covering (nucleon `Δ² − πD`, pion `χα⁻¹`, kaon `(χ+σ)α⁻¹`, Λ `Δ² + (σ/2)α⁻¹ − πD`) | `HadronForm`, `NucleonBase`, `MesonMasses` |
-| **3. The same substrate** | Nothing new is added. The parts are the E8 domain-wall carrier confined to the smallest persisting cube (`3³`, hard wall by persistence). One ground mode sets its energy, size and spin fraction (`⟨Σ_z⟩ = 0.826`). The pion is the same field leaving through the axial current (the on-site spin). | The dynamics: `g_A` (carrier plus pion cloud, `1.2843`), the spin–spin terms, the radius | PMAction `ConfinedCarrier`, `ConfinedAxialCurrent`; `PMHadronConstants.SpinFlavor`; PMHadronsDecay `PionCloud` |
+## Corrected phase allocations
 
-**Mass = parts' share + the whole's six pillars.** The hold is what the parts occupy (for a meson,
-literally `n` cells each paying the six-pillar budget). The rest (`HadronRest`) is the whole's own
-pillar charges. Today the rests are the paper's proposed closed forms (status `M`); deriving them
-means one pillar term per slot for the whole, each switched by a fact about the composite.
+For the proposed nucleon cone account, the total phase is Delta per tick. The constructor now
+books `max 0 (Delta - sum partDemand)` as additional interface work. With its one-line part bounds
+the maximum is inactive and `nucleon_phase_partition` proves part demand plus interface demand
+is exactly Delta. This removes the earlier extra booking of the full cone above the parts.
+The capacity sufficient condition is now `Delta <= cap + 3 pi`; the lower bound above `10 pi`
+uses the total-phase contract and remains valid. The cone-to-final-mass corrections and actual
+constituent modes are not selected by this allocation identity.
 
-**Key variables.** Substrate `D, Δ, σ, χ, ν` and `α⁻¹`, Toll, Margin (derived). Switches `Closes`,
-`Charged`, `ℓ` (read from the parts). Carrier: cube edge `3` (derived), `E₀`, `⟨Σ_z⟩`, rms
-(numerical), spacing `a = 0.692` fm (from `r_p`, a stated reading). Cloud: `f_π = v/1890`, `m_π`.
-Open: N–Δ (in the Δ's own core; colour and the pion cloud price at most about 120 MeV), the common colour read
-scale `μ*` (about `2.5` GeV), and the six rests.
+For pi0 the interface keeps `pion0Overhead = 2 upkeep / Delta`; its two line-phase budgets now
+exclude that upkeep: `pion0Beta = (pion0 - 2 upkeep)/(2 Delta)`. `pion0_phase_partition` books the
+proposed mass exactly once. The binding-fit theorem remains conditional on supplied light
+modes. The charged-meson theorems bound those modes; they do not prove the modes are saturated
+or that their demands reproduce the mass without an additional equality.
 
-## Place in the tower
+## Spin: an unresolved joint record
 
-A composite is a cohort of elementary carriers (`PMElementaryParticles`) that persists together
-as a new system on the substrate. Its **mass is the occupancy cost**: the mesons are a whole
-number of substrate cells, each cell paying the six-pillar budget `α⁻¹`, plus a short residual
-(`n·α⁻¹ + residual`); the nucleons are a `Δ²` base minus pillar costs. Its **decays are
-rearrangements** of that cohort, priced by the same pillars. The nucleons are the template: the
-nucleus ledger (`PMAtoms.LinkWeights`) reuses their `πD` and `σ/2` terms.
+`PairSubRecord.held_on_all_colours` accepts every candidate under a supplied colour-blind
+readout. `held_states_need_levels` requires an injective encoding and gives a metadata
+cardinality lower bound. Reading levels as lines reserves capacity; it does not fill them or
+establish independent registers for overlapping pairs. The same `StateIdentity` result can
+apply to a joint whole-held reading; a joint candidate space, update and demand must be supplied.
 
-The mass is not "constituents minus a binding budget": the parts' masses do not enter (colour rows
-are read only as ratios, FC `ReadoutScale`; a lone colour record is never read), so the mass is set
-by the composite's own hold (`HadronForm.template`), not by the constituent list.
+`PairSpin.alignedPairs` is the canonical triplet-projector sum in a specified total-spin sector.
+For three parts its spin-half value is 3/2. Overlapping pair projectors need not commute, so that
+sharp sum is not a count of simultaneous classical persisting pair records. The duplicate
+`PairSubRecord.alignedPairs` has been removed; `NucleonLedger.spinOccupation` uses `twoS` and the
+canonical `PairSpin.alignedPairs twoS 3`.
 
-The **occupancy** is the least number of cells a *persistent* placement holds (`Occupancy`):
-every persistent placement holds at least `n`, and a placement below `n` has nowhere to stand and
-rearranges (`minOccupancy_le`, `not_persistent_of_card_lt`). A colour-neutral composite needs at
-least two carriers, hence at least `χ = 2` cells (`occupancy_ge_two_of_colourNeutral`, on
-`Composite.ColourNeutral`: equal colour counts, so baryons and mesons both qualify).
+`flipPrice` retains the borrowed product response reading. No new price is inferred from minimum
+line counts. A universal additive pair-only light–strange price with the supplied spin weights
+forces Sigma*−Sigma = Xi*−Xi. A joint service law or an additional spin-dependent whole term is
+needed to avoid that constraint. The proposed common nine-level baryon reservation and its
+occupation are not established by independent-pair encoding bounds.
 
-A meson holds `χ + σ·ℓ` whole cells. This is the Map base `χ` plus the Protocol direction
-count `σ` per line-tier carrier (`PMHadronConstants.StrangeCarrier`). A nucleon holds the `Δ²` clock events of
-the causal cone at unit price (`NucleonBase`). The persistence predicate and the premise
-"a line-tier carrier spans the `σ` directions" remain inputs.
+## Module map
 
-Standard-Model names (proton, neutron, pion, kaon) are **comparison labels** throughout this
-file; a measured value or a `σ` in a column is a comparison, not an input.
+| Module | Checked content | Additional physical obligation |
+|---|---|---|
+| `Composite` | catalogue lists, additive labels, colour-neutrality predicates | occupied state and colour/readout realization |
+| `Nucleon` | three colour-axis slots, absolute charge and baryon labels | carrier modes and common execution |
+| `CompositeMasses` | six proposed masses, bounds and radius formula | derivation of the supplied ledgers and radius reading |
+| `HadronRest` | six residual coefficient records and value identities | work owner, primitive events, price and dynamics for each coefficient |
+| `HadronForm` | catalogue switches, proposed hold/covering and template identities | physical closure, half-step service and ledger allocation |
+| `ClosedHold` | `admitted_covers`, bounded `regulates_forced`, cone cardinality | physical displacement law and owned surface; zero flux alone is insufficient |
+| `NucleonBase` | cone cardinality and algebraic pair-covering identity | occupied cone and funded covering saving |
+| `NucleonInterface` | conditional cone allocation, phase partition and capacity bound; label identities; zero-incident transfer | actual parts, whole, binding, capacity and readout |
+| `NucleonLedger` | proposed rows sum to the nucleon ledgers; split-pricing identities; proposed Delta spin increment | primitive ownership, joint spin service and boundary/binding dynamics |
+| `MesonMasses` | cell-form identities for the supplied mass formulas | occupation and each residual's mechanism |
+| `MesonLines` | ceilings of mass phases, conditional binding fits, pi0 phase partition | actual line modes, mass equalities and reservation ownership |
+| `SpinFlip` | algebra of the proposed signed pair-price spectrum | joint spin dynamics and environment dependence; absolute rests |
+| `MagneticShare` | magnetic operator counts; equal shares under explicit permutation symmetry; proposed core moments | probe-response operator, symmetry and effective inertia |
+| `Occupancy` | minimum-cardinality properties for supplied persistence; carrier-count lower bound under placement assumption | persistence dynamics and placement/occupation map |
+| `Particle` | species masses, conserved-label/lighter-final channels and stability within the supplied catalogue | dynamical channel admission and complete final catalogue |
+| `ChannelClass` | channel classification from flavour/lepton labels and fastest-class statements | coupling/rate law; labels alone do not establish Margin failure |
+| `SpinFlavorMasses` | positive mass differences against selected finals | a dynamical margin model |
+| `ColemanGlashow` | identities for supplied one-body plus pairwise accounts | these identities do not validate a universal pair mechanism |
+| `EventPassages` | owner/constituent passage counts and conditional event probabilities | physical crossing admission and independent weights |
+| `Values` | public mass, radius, template and response exports | inherits the statuses of its owners |
 
-Shared units and couplings (`me`, `ħc`, `α`, `α⁻¹`, their bounds, `G_F` in `m_e⁻²`) live in
-`PMElementaryParticles.SharedUnits` and are re-exported here by `CompositeMasses`.
+## Ledger placement audit
 
-## Mass-formula pillar audit
+The nested rules constrain interactions between systems; they are not additional physical
+records just because they have names. A subsystem needs six pillars of its own only when an
+actual persisting record is specified. The following are proposed placements, not six-pillar
+certificates.
 
-The charged leptons are no longer in this table: their masses are FC's Tier Ladder rows, each a sum
-of pillar terms (`PMFermionConstants.RowTemplate`), and their records are FC `RowRecord` (the
-electron one line, the muon and tau composites of lines).
+| Row | System and role | What is established / what is missing |
+|---|---|---|
+| Nucleon `hold = Delta^2` | whole occupied region; Capacity account shared by parts and additional interface work | cone cardinality and conditional total phase; physical work distribution missing |
+| `reference = -1/D` | shared colour reference; Capacity allocation subject to reversible readout | symmetric share under supplied total/symmetry; funded credit and row identification remain readings |
+| `covering = -pi D` | binding Protocol saving in an owned boundary | scalar covering identity and split booking; physical execution, baseline and removed work still required |
+| `boundary` | proposed content/electric response, to be constrained by Impedance Matching | the interface Admissible inequality does not derive these coefficients or locate content work |
+| `binding` | proposed Toll/Margin residual work | signed cell terms are not duration/feedback laws and do not supply the cone's phase |
+| `HadronForm.lineCost` | proposed extra constituent/interface allocation | direction-register cardinality and two returns do not force the factor 1/2 |
+| kaon additional `strangeStep` | additional proposed account outside `template` and `Rest` | identity restores the full coefficient chi+sigma; not a proved spin credit |
+| `HadronRest` fields | residual coefficients, ownership not yet selected | field names and algebra do not assign whole/part/interface pillars |
+| cell `line + upkeep` | algebraic substrate budget decomposition | maximum allowed line phase does not prove occupied saturation |
+| `TollGovernor` emission/cycle names | finite event weights and symmetric credits | not the whole's Toll floor or Governor recurrence |
+| whole record | collective update with all six pillars if it persists | supplied `w`; no hadron-specific spin/demand/Map/Governor instance |
 
-| particle | formula terms | TOL/MAR counted? | all six pillars? |
-| --- | --- | --- | --- |
-| proton | `Δ², πD, 1/D, α(D+1/D), Toll, Margin` | yes | **yes** |
-| neutron | same + `σ/2` | yes | **yes** |
-| π⁰, π⁺ | `χ·α⁻¹` + residual `−σχ + 1/(ν−χ) (+ σ + D − α(σ−χ)/χ)` | yes, `χ` times via `α⁻¹` | **yes** (`pion0_cells`, `pionPlus_cells`) |
-| K⁰, K⁺ | `(σ+χ)·α⁻¹` + residual `−σ + Dσ − 2π/(ν−χ)` / `−σ + Dπ − 1/√2 − α(σ−χ)/χ` | yes, `σ+χ` times via `α⁻¹` | **yes** (`kaon0_cells`, `kaonPlus_cells`) |
+## Template identities and preserved values
 
-Status: every row above is a proposed ledger (`M`). The decomposition into cell budgets and the
-pillar identities are proved; the residual terms are not derived (TODO §1).
+Pion and nucleon formulas are `template + rest`. The kaon identities explicitly include an
+additional `strangeStep`: `template + strangeStep + rest`. The half-step template and full
+`StrangeCarrier.mesonOccupancy` are alternative proposed account views; finite direction
+cardinalities do not select either physical occupation. The Lambda export remains a template
+without a derived Lambda rest. `SpinFlip.lambda_rest_systems` identifies the inherited nucleon
+rest but does not prove that Lambda inherits it.
 
-The meson rows read one cell as one minimal defect: `α⁻¹ = Z_geo` is a minimal defect's cost per
-cycle, derived in PMSubstrate (OVERVIEW, "Six terms"), its Capacity the saturated causal boundary
-`pi Delta`, a full line at the physical tick (`Units.cellBudget_split`).
+The review changes no `CompositeMasses`, `HadronRest` value, strange-step coefficient, magnetic
+core value or Delta increment. It corrects demand allocations, removes a duplicate spin count
+and marks unproved identifications. All experimental comparisons and structural counterexamples
+belong in `tools/` or `e8p`, not in new source constants.
 
-`α⁻¹` is, by definition, one substrate cell's six-pillar budget
-(`PMSubstrate.impedance`; `MesonMasses.geometricIndex_pillars`): a cell "has all six components"
-because its cost is the sum of all six pillar terms. Its Toll and Margin terms are exactly the
-nucleons' canonical Toll and Margin (`PMSubstrate.tollTerm baseline`,
-`PMSubstrate.marginTerm baseline`). So **the nucleons and
-the mesons all carry the six pillars including TOL/MAR**, in two forms: the nucleons as a `Δ²`
-base minus pillar costs, the mesons as `n` whole cell budgets plus a residual. The **occupancy**
-`n` is read from the parts (`HadronForm`: `χ + σℓ` for an open composite); the residuals are the
-model inputs under study. Lepton and quark rows are FC's (`RowTemplate`).
+## Coverage and limits
 
-
-## Occupancy footprints
-
-See the [whole-count occupancy table](../PMSubstrate/OVERVIEW.md#occupancy-footprints) for the counts, residuals and their shares.
-
-## General form (proposal, 2026-12-08)
-
-The hadron masses should follow one template, as FC's rows do (`RowTemplate`): a hold plus terms
-switched on by facts about the parts. The facts come from the composite (`Composite`), so the
-template is checkable by `decide`.
-
-**Parts' masses do not enter.** Colour rows are read only as ratios (FC `ReadoutScale`) and a lone
-colour record is never read (EP `ColourConfinement`). So a composite's mass is its own hold, and its
-parts enter only through structural facts. No hadron result uses a quark mass.
-
-| composite | Closes | Charged | lineParts | `unit` | `tollLegs` | `marginShare` | `chargeLoad` | `other` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| p | yes | yes | 0 | `−1/D` | `σ` | `−1/χ` | `−(D+1/D)` | 0 |
-| n | yes | no | 0 | `−1/D` | `σ−χ` | `−1` | 0 | `σ/2` |
-| π⁺ | no | yes | 0 | 0 | 0 | 0 | `−(σ−χ)/χ` | `−σχ + 1/(ν−χ) + σ + D` |
-| π⁰ | no | no | 0 | 0 | 0 | 0 | 0 | `−σχ + 1/(ν−χ)` |
-| K⁺ | no | yes | 1 | 0 | 0 | 0 | `−(σ−χ)/χ` | `−σ + Dπ − 1/√2` |
-| K⁰ | no | no | 1 | 0 | 0 | 0 | 0 | `−σ + Dσ − 2π/(ν−χ)` |
-
-The `Rest` fields are canonical: `Rest.value = unit + tollLegs·Toll + marginShare·Margin +
-chargeLoad·α + other`, with the substrate's `tollTerm baseline` and `marginTerm baseline`
-(`HadronRest`). No separate `Z_TOL`/`Z_MAR` definitions remain.
-
-What holds across all six proposed ledgers:
-
-* **closure decides the hold.** A part at rest covers its closing time orientations, a moving part
-  its whole line, a conjugate with the opposite sign (`HadronForm.cover`). Exactly the baryons close
-  (all parts one sign); exactly the baryons hold the `Δ²` cone and carry `-πD`; the mesons (a part
-  and a conjugate) stay open and hold `χ + σℓ` cells;
-* **the charge load** is present exactly when the composite is charged (its coefficient differs
-  between baryon and meson).
-
-In Lean: `HadronForm.template` (hold plus covering) with every proposed ledger written as
-`template x + (rest x).value` (`*_template`), where `HadronRest` gives the six canonical rests in the
-table. `HadronForm.neutron_minus_proton` is the first derived composite pair. The hold's dimension
-comes from FC's support rule on the composite's own instance (`ClosedHold`): a closed composite holds
-an area, the one-cycle cone of `Δ²` events (`closed_hold_card`); an open one holds lines (cells).
-
-### Lambda: template versus rest
-
-The exported Lambda value is a hold-plus-covering template. Common spin cancellation
-in Lambda minus N does not set the reference, boundary and binding terms to zero.
-`SpinFlip.lambda_template_rest` proves that the existing nucleon-referenced spin account
-retains the mean nucleon rest; `lambda_rest_systems` separates those rows. The extra
-contribution is between `0.50309` and `0.50312` MeV (`lambda_inherited_rest_mev`).
-This inheritance is a comparison of supplied accounts, not a Lambda-specific interface
-derivation. `tools/diagnostics/lambda_rest.py` compares the certified enclosures with
-the external reference. The Lambda rest remains open; the public template is unchanged.
-
-## Modules
-
-### Composites, masses and interfaces
-
-| Module | Checked result | Model inputs (E8 choices not yet derived) |
-| --- | --- | --- |
-| `Nucleon` | three colour-axis protocols (`slotChannel`); `ChargeProtocols.Q` on the actual channel equals the quark charge (`Q_slotChannel`, `charge_eq_channels`); three colour axes give `B=1` (`baryon_from_three_colours`); proton `uud` `Q=+1`, neutron `udd` `Q=0`, spin `2`, isospin gap `1` | spin-1/2, one protocol per colour axis |
-| `Composite` | a composite is a list of EP catalogue objects (`Composite`); labels are sums of `Catalogue.labels` (`electric`, `baryon`, `lepton`); `ColourNeutral` (equal colour counts); `proton`, `neutron`, `pionPlus`, `pion0`, `kaonPlus`, `kaon0` with their labels and colour neutrality (`*_labels`, `*_neutral`, by `decide`). `Nucleon.toComposite`, `labels_eq_composite`; `Particle.Species.constituents` |  |
-| `HadronForm` | the template's switches read from the composite: `lineParts`, `Charged` (`charged_switches`), `Closes` (`cover`, `netCover`; `proton_closes`, `neutron_closes`, `pion0_open`, `pionPlus_open`, `kaonPlus_open`, `kaon0_open`); `template` = `hold` (closed: `Δ²` cone + `σℓ/2` cells, open: `χ + σℓ/2` cells) + `covering` (closed: `-πD`); one line-part rule for both, `lineCost` = `σℓ/2` cells (`open_hold_eq`, `closed_hold_eq`); an open composite's holding of its orientation is its spin pattern, priced once by `SpinFlip`, so the kaons' other `σ/2` cells are the strange step `Units.strangeStep` (`kaonPlus_template`, `kaon0_template`; the paper's orbit-one `σℓ` gave φ `+7%`, this gives `−0.14%`); `lambda0` (`uds`) closes, its template `Δ² + (σ/2)α⁻¹ − πD` is `1113.4788` MeV against `1115.683` (`lambda0_template_mev`, template only; Lambda rest open); every proposed ledger = template + `HadronRest` value (`*_template`), six canonical rests, and `neutron_minus_proton`; `coverReturns`, `coverReturns_card` (the orientation orbit is the number of valid returns under `StateIdentity`: 2 closed, 1 open); `coverBinding` (closed: one stream marker per cover, FC's covering rule; open: no marker), `coverBinding_coherent`, `heldReading`, `heldReading_held`, `heldReading_forced` (closed: every held reading is constant), `stream_cover_returns`, `closed_cover_returns` (the closed count 2 comes from the coherent binding, not from a chosen reading) | The rests are named. Boundary regulation remains open. |
-| `MagneticShare` | the moments with each part read at its share of the whole: `magSigma` (`Q σ_z`), `magnetic_counts` (`⟨ΣQσ_z⟩` = `72`, `−48` on norm `72`: `1`, `−2/3`), `magnetic_ratio` (`−2/3`), `part_share` (`M/3`, from `PersistenceMechanics.CapacityPartitioning.symmetric_share`), `coreMoment_proton = 3`, `coreMoment_neutron = −2 m_p/m_n`; Ω⁻: `omegaCore = 3·lambdaCore`, `−1.9225`, measured `−2.02` | an external probe reads each part at the whole's share (Impedance row) |
-| `NucleonLedger` | `hold` is the held cone (`hold_eq_held`, `hold_eq_sq`). `reference` is the singlet share (`reference_eq_share`). `covering` is the pair covering saved (`covering_eq_pair`). `pairEntry` includes it and `wholeEntry` saves it (`nucleon_split`, `covering_is_whole_saving`). `nucleon_split_booking` proves both nets and the merged split booking. The dynamical parts remain free. `ledger_proton` and `ledger_neutron` recover `CompositeMasses`. Only `boundary` and `binding` differ between them (`neutron_minus_proton_systems`). `base_eq_share` reads the `−1/D` reference share next to `CompositeMasses.base`. `nucleonBinding_eq` gives the binding overhead per tick. It is positive and below `1/100` (`nucleonBinding_pos`, `nucleonBinding_lt`). The eleven binding lines carry the cone phase, not this overhead. `deltaLedger` is the same ledger with spin occupation `9` lines (`deltaLedger_eq`, `deltaLedger_proton`, `deltaLedger_bounds`), so Δ⁺/Δ⁰ read the proton/neutron boundary rows; the boundary row as content and electromagnetism: `neutron_boundary_split` (`σ/2 = D − (σ−χ)/χ`), `boundary_split`, `pionSelfEnergyCount_eq` (`σ + D = 9`) | The boundary and binding mechanisms remain named. |
-| `ClosedHold` | tier-indexed `topTier`, `admitted`, `regulates`, with `regulates_support`; `admitted_covers` proves supported admission at `n ≤ topTier x`; `regulates_forced` uses FC `forced_fresh_bounded` with only `TierPersistence` explicit; `closed_regulates_boundary` reaches tier 2 for closed composites and `open_regulates_configuration` tier 1 for open ones; `closed_hold_card` counts `Δ²` events | the cutoff and geometry are specified by `Closes` and support typing; no-flux transfer alone does not derive independent displacement admission or identify a boundary surface |
-| `EventPassages` | an event on a coloured constituent moves two records (its own and the composite that owns it; `coloured_not_alone`, `owner_is_other`, `coloured_two`), a colourless one moves one (`colourless_one`, `lepton_one`); `eventPassages_eq_passages` is PMFlavor's `ConductionRule.passages` ; `event_probability`, `coloured_event_probability` (Closure: one weight per crossing, independent crossings give `G^n`) | the top (no owner) as a test |
-| `CompositeMasses` | the six proposed ledgers (p, n, π⁰, π⁺, K⁰, K⁺) with `m_e` and MeV enclosures, and the proton radius, compared with CODATA 2022 / PDG |  |
-| `HadronRest` | six canonical rests; `chiralLeak = ChannelShares.unitShare` with `chiralLeak_eq`, and `kaonDoubleLeak = −χ·ChannelShares.halfTurnShare` with `kaonDoubleLeak_eq`, `kaonDoubleLeak_eq_s12` | the reading that a level is a line, and the two rest-share readings |
-| `MesonMasses` | `α⁻¹` = one cell's six-pillar budget (`geometricIndex_pillars`; canonical Toll/Margin); every meson = `n·α⁻¹ + rest` (`*_cells`), with the rest from `HadronRest`; the masses (π⁺ included) are defined in `CompositeMasses` | cell counts `n = χ, σ+χ`; rest terms |
-| `Occupancy` | minimum-room principle (`minOccupancy_le`, `not_persistent_of_card_lt`); colour neutrality ⇒ ≥ `χ = 2` carriers (`two_le_length_of_colourNeutral`, `occupancy_ge_two_of_colourNeutral`); derived-or-tied (`tied_minimal_of_moved`) | the persistence predicate; the kaon's extra `σ` |
-| `NucleonBase` | the nucleon base `Δ²` charges the causal cone as whole events: `causalCone_eq_sq` (`causal_cone_card`), `causalCone_eq = 1849`, `base_eq_causalCone`, `proton_eq_causalCone`; the residual's `πD` is the covering its `ud` pair runs, `2πχ` (`base_residual_pair_covering`, `residual_is_pair_run`; FC `LightPair`) | — (a pillar count, derived) |
-| `NucleonInterface` | the nucleon as a `PersistenceMechanics.Execution.CompositeExecution`: its cone is a phase of `Delta` per tick (`nucleon_phase`); with one line per part, a persisting nucleon's binding has capacity above `10 pi` (`nucleon_binding_capacity`): the binding holds its own lines, so the occupancy, not the constituents, sets the mass; three parts' total colour triality is readable, one part's is not (`three_parts_total_readable`, `one_part_total_unreadable`); no flux out is admissible (`no_flux_admissible`); charge and baryon number are absolute labels, sums of the parts' channel eigenvalues (`nucleon_labels`); the persisting proton's electric flux has no floor (`proton_flux_no_floor`); assembled from three light records with `nucleon_persists` | readings: overhead = the cone; one line per part; labels in `ZMod 3` |
-| `SpinFlip` | the light hadron spectrum from the pair spin price (PMAction `PairSubRecord.unitPrice`: one line `πΔ` per colour state over four per `σᵢ·σⱼ` unit, `3/4` in a baryon, `9/4` in a meson, signed: spin-0 pairs credited; each part scaled by `r = m_l/m_s`, `strangeRatio`; `strangeStep = (σ/2)α⁻¹`): baryons from the nucleon (`lambda_eq`, `sigma_eq`, `xi_eq`, `delta_eq`, `sigmaStar_eq`, `xiStar_eq`, `omega_eq`; `0.1–1.4%`), mesons from the pion (`rho_eq`, `kaon_eq`, `kstar_eq`, `phi_eq`; `0.1–3.1%`); `lambda_template_rest`, `lambda_rest_systems`, `lambda_from_nucleon_mev`,
-  `lambda_inherited_rest_mev` compare the existing Lambda spin account with its template and retain
-  the mean nucleon rest without deriving Lambda's own interface; steps `sigmaQ_minus_lambdaQ` 3 lines (`Σ_b − Λ_b` `+0.3%`), `delta_minus_nucleon` `9/2`, `sigma_minus_lambda`, `sigmaStar_minus_sigma`, `xiStar_minus_xi`, `kstar_minus_kaon` `9r` (`+0.1%`), `rho_minus_pion` 9 (`tools/pair_spin_flip.py`; no fitted input) | occupation remains a reading: levels reserve capacity and do not force full lines or the product `rᵢ rⱼ`; the pair holds its orientation on every colour state exchange allows, derived under colour-blindness by `PairSubRecord.held_on_all_colours` (`quark_pair_held_on_three`, `quark_antiquark_held_on_nine`). `PairSubRecord.held_states_need_levels` derives the line count from encoding (`meson_needs_nine`, `baryon_needs_three`), while `singlet_pair_contact` leaves one state as a contact share |
-| `MesonLines` | hadrons as lines at the physical tick: `π⁰` 2, `π⁺` 3, `K⁺` 8, `p`/`n` 14 lines (`*_lines`); a cell budget is a full line plus its upkeep, `α⁻¹ = pi Delta + u`, `1.947 < u < 1.948` (`Units.cellBudget_split`, `Units.upkeep_bounds`); `π⁺`, `K⁺` are full lines plus one binding line, `π⁰` two lines whose binding fits their slack (`*_binding_holds`); closed: the line regime is forced by encoding (`PairSubRecord.held_states_need_levels`) | one ledger cell is one line |
-| `SpinFlavorMasses` | the Margin signs split from the coefficients: `neutron_margin_pos` (`m_n > m_p + m_e`), `pion_margin_pos` (`m_π > m_μ`) | E8 composite masses |
-| `Particle` | `Species` with certified masses and `Q/B/L` from their catalogue constituents (`constituents`); `ParticleDecay` = conserved numbers + lighter products; **`proton_stable`** (baryon number forbids a lighter channel), `neutrino_stable`/`antineutrino_stable` (massless ledger; no lighter channel); allowed `neutron_beta`, `muon_decay`, `pionPlus_decay`, `tau_decay` | certified PM-5 mass enclosures; tree-level channels |
-| `ColemanGlashow` | `coleman_glashow`: for any one-body terms and pair terms over a baryon's three quarks, `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` exactly; the relation tests only non-pairwise terms; `decuplet_third_difference`: `Δ⁻ − 3Δ⁰ + 3Δ⁺ − Δ⁺⁺ = 0` for the same rules | — |
-| `ChannelClass` | a decay channel's class from labels: weak (a neutrino, or the net quark flavor changes, `flavorKept`), strong (flavor kept, all hadrons), electromagnetic (flavor kept, some product not a hadron); `pion0_ee_em`, `pionPlus_munu_weak`, `neutron_beta_weak`, `kaonPlus_pipi_weak` (each also `ParticleDecay`: `pion0_ee_allowed`, `kaonPlus_pipi_allowed`); fastest class: π⁰ electromagnetic (`pion0_fastest`), π⁺, K⁺, K⁰, n and μ weak (`pionPlus_fastest`, `kaonPlus_fastest`, `kaon0_fastest`, `neutron_fastest`, `muon_fastest`); a charged-lepton generation change is weak (`leptonGenKept`, `muon_egamma_weak`) | the Δ is not a `Species`; the photon is not a `Species` (π⁰ → γγ is read through π⁰ → e⁺e⁻) |
-
-## The composite as three nested systems
-
-A hadron is a `PersistenceMechanics.Execution.CompositeExecution` (`NucleonInterface.nucleon`): parts, an
-interface, and a record of the whole. The interface obeys Paper III's three nested rules
-(`PersistenceMechanics.CapacityPartitioning`, `ReversibleEncoding`, `ImpedanceMatching`), the same
-rules FC's subsystems and the muon and hydrogen composites use. The whole is a persisting object, so
-it pays six pillars of its own (`CompositeExecution.whole_pillars`). Each mass term belongs to one of
-the three systems; the whole's record carries persistence, not mass. The binding is most of the
-nucleon: its interface overhead (the cone's phase `Δ` per tick) needs 11 lines of the binding's own
-besides the 3 part lines (KA `LineCount`: interaction is the binding, priced as the interface
-overhead).
-
-**Nucleon** (`m_p = Δ² − πD − 1/D + σ·Toll − Margin/χ − α(D + 1/D)`):
-
-| System (interface field) | Pillar | Term | Status |
-| --- | --- | --- | --- |
-| 1. Capacity Partitioning (`overhead`, `capacity`) | Capacity | hold `Δ²`: the one-cycle area cone (closed composite): 3 part lines + 11 lines of the binding's own (`MesonLines.nucleon_binding_lines`) | derived (`ClosedHold`, `NucleonBase`) |
-| | Toll, Margin | the binding's overhead: `σ·Toll` legs (neutron `(σ−χ)·Toll`), `−Margin/χ` (neutron `−Margin`), as the muon's binding overhead is its row's Toll and Margin (FC `RowRecord.muonBinding_eq`) | proposed |
-| | Capacity | line parts `σℓ/2` cells (Λ: `+(σ/2)α⁻¹`) | rule in place (`HadronForm.lineCost`) |
-| 2. Reversible Encoding (`label`, `ref`) | Map | reference `−1/D`: one colour reference cell over `D` rows | derived (`PMHadronConstants.SingletReference`, one named reading) |
-| | Protocol | covering `−πD = −2πχ`: the binding Protocol's saving, two covers of the owned boundary (the muon's binding saves one, `−πχ`, FC `RowRecord`) | derived (`NucleonBase.base_residual_pair_covering`) |
-| 3. Impedance Matching (`incident`, `source`, `load`) | — | colour: no flux out, no term | derived (`no_flux_admissible`) |
-| | — | electric: proton charge load `−α(D + 1/D)` | placed, coefficient open |
-| | — | neutron `+σ/2` | probably the neutral case of the same row (open) |
-| | — | external probe (magnetic moment): read at the whole's interface, each part's inertia `M/3` | core in Lean (`MagneticShare`, one named reading); cloud in the tool |
-| The whole's record (`whole`) | all six | no mass term: persistence (the proton's `HandoffUpdate.closed`); Margin fails for every unstable composite (below); Governor per slot `χ/Δ` (`PMHadronConstants.TollGovernor`), with no mass term because the nucleon's branches close (FC's template prices Governor only for a carried row) | — |
-
-**Mesons** (open composites): Capacity is the hold, `χ + σℓ` whole cells (`HadronForm.open_hold_eq`);
-Map is the pair's own singlet (inside the `χ` cells); Protocol is `σ` cells per line part
-(`PMHadronConstants.StrangeCarrier`); the electric Impedance row is the charged pion's self-energy `σ + D = 9 mₑ = 4.599` MeV (lattice `4.60(20)`) with `−α(σ − χ)/χ`. The rest terms (`−χσ`, `1/(ν−χ)`,
-`σ`, `D`, `Dσ`, `Dπ`, `−1/√2`, `−2π/(ν−χ)`) are not placed yet (TODO §1).
-
-**Colour at the hadron level.** There is no separate colour system with its own ledger. Colour lives
-in each carrier's FC Subsystem B record; in a singlet the three records close
-(`U⊗U⊗U ε = det U · ε = ε`), so they raise no flag on the whole and send no flux through the wall.
-Colour leaves three constraints, each already in the table: the closure switch (`Closes`), the wall
-(the hold; the bag), and the reference (`−1/D`). Tests (2026-12-10): the derived `β = 1/2` field with
-`a = 0.692` fm gives a string tension `√σ ≈ 440–470` MeV (QCD about 440), consistent with the
-field as the wall, free inside; colour fluctuations give N–Δ ≤ 32 MeV at any `β`
-(`tools/colour_fluctuation.py`, `tools/colour_fluctuation_ceiling.py`: the needed fluctuation is 34×
-the compact-group ceiling).
-
-**Held spin occupation (2026-12-12).** The 3/9 levels constrain reservation. The proposed
-product price is not derived by Map or Capacity. FC-row tests of demand ratios, inverse drift,
-integer line-count dilution and residual capacity fail (`tools/spin_level_occupancy.py` and its
-report). Inverse faster-part drift gives D*−D about 42 MeV and B*−B about 9 MeV, versus 142 and
-45 in the frozen comparison. Any universal additive light–strange pair price with these spin
-weights also makes Σ*−Σ and Ξ*−Ξ equal. Missing: the orientation update, demand and allocation,
-and any spin-dependent whole term. No replacement price has been added to Lean. A splitting
-is an occupation measurement only if the other ledger terms cancel; ρ−π exceeds nine lines.
-
-**The Δ.** Same parts, hold, reference and covering as the nucleon; spin–flavor fully symmetric
-(`PMHadronConstants.SpinFlavor`: `ΣG² = 33/16` vs `57/16`). One-carrier readouts are equal for N and Δ (same orbital);
-the carrier's own pion vertex makes no N π resonance below GeV (`tools/delta_npi_resonance.py`), so
-the Δ has its own core. That core is its spin pattern: three aligned pairs against the nucleon's
-`3/2`, one line per colour state a flipped pair holds its orientation on (`SpinFlip`, PMAction
-`PairSubRecord`): Δ − N `= 9/2` lines `= 310.6` MeV (Breit–Wigner `293.1`; the Δ's pion cloud and
-Nπ shift are open, TODO §3).
-
-**Which pillar fails first.** Every composite except the proton has a lighter cohort with the same
-conserved labels, so it fails **Margin** against it; the lifetime class is the **Protocol** slot of
-the first open channel (`PersistenceMechanics.DecayChannel`), and within a class **Capacity**
-(phase space) and **Map** (`|V|²`, helicity) set the order:
-
-| composite | lightest cohort | first open class | Protocol slot | lifetime |
-| --- | --- | --- | --- | --- |
-| p | none | — | — | stable |
-| Δ | N π | strong | `O(1)` | `~5e-24` s |
-| π⁰ | γγ | electromagnetic | `α²` | `8.5e-17` s |
-| π⁺ | μ⁺ν | weak | `G_F²` | `2.6e-8` s |
-| K | μν, ππ | weak (strangeness) | `G_F²|V_us|²` | `1e-8`–`5e-8` s |
-| n | p e ν̄ | weak | `G_F²|V_ud|²` | `880` s |
-
-**Carrier results used above** (comparison tools, inputs E8, one scale `a`):
-- `g_A`: bare `(5/3)⟨Σ_z⟩ = 1.377`; with the static pion cloud and `a = 0.692` fm fixed by the
-  dressed proton's charge radius, `1.2843` (measured `1.2754`), in Lean as
-  `PMHadronsDecay.PionCloud.gA` (`tools/carrier_pion_cloud.py`). An on-site contact spin–spin term
-  does not lower it (`tools/three_carrier_contact.py`).
-- Magnetic moments (`tools/carrier_magnetic_moment.py`, cloud included): the native on-site current
-  (`NativeExternal.native_current`) gives μ_p, μ_n = `1.83, −1.29` (the bag reading, 0.65 of data);
-  with each part's inertia the whole's share `M_N/3`, `2.716, −1.877` (data `2.793, −1.913`).
-- The light spectrum (`SpinFlip`, `tools/pair_spin_flip.py`): from the nucleon, `σ/2` cells per
-  strange part and the pair spin price (`3/4` line per `σᵢ·σⱼ` unit in a baryon, no fitted input)
-  give Λ, Σ, Ξ, Δ, Σ*, Ξ*, Ω within `0.1–1.4%`; from the pion (`9/4` line per unit), ρ, K, K*, φ within
-  `0.1–3.1%` (the pion runs light).
-
-Scope: this library is a study of what persists. Resonances (the Δ, the virtual pion) are hosted
-transients; their masses and widths are not targets here.
-
-## Six-pillar presence audit
-
-The `MesonMasses`, `PMHadronConstants.TollGovernor`, `CompositeMasses`, `Occupancy` modules do not yet instantiate
-`PersistenceMechanics.PillarNecessity.Model` with their own dynamics. Named ledger terms,
-rate factors and routing constraints do not establish the six lifetime
-mechanisms. See [TODO](TODO.md#8-composite-executions)
-for the mechanism missing in each system. No numerical definition changes.
-
-The finite register used by `PMHadronConstants.StrangeCarrier` is PMConstants
-`CarrierDirectionRegister` (one canonical copy). Whole-register
-occupation is still a line-carrier admission, not a derived phase budget.
+All 28 Lean files in the two library directories are reachable from `PMHadrons` and
+`PMHadronConstants`. Their project import closure includes PersistenceMechanics, PMSubstrate,
+PMAction, PMConstants, PMKAutomaton, PMElementaryParticles, PMFermionConstants and PMFlavor.
+The review traces the interfaces and physical identifications above; it is not a new proof of
+every upstream result or a whole-tree kernel/dependency audit. Source import closure is checked
+by the diagnostic. Only targeted Lean checks are run for the changes.

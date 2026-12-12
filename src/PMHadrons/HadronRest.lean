@@ -3,10 +3,10 @@ import PMHadronConstants.Units
 import PMHadronConstants.ChannelShares
 
 /-!
-# The six composite rests in one pillar structure
+# Six proposed composite rests in one coefficient structure
 
 Every proposed composite ledger is `template x + (rest x).value` (`HadronForm`). The template holds
-the closed/open room and the covering switch; the rest records the remaining named pillar charges:
+the closed/open room and the covering switch; the kaon identities also include `strangeStep`. The rest records remaining proposed coefficients:
 
 `Rest.value r = r.unit + r.tollLegs·Toll + r.marginShare·Margin + r.chargeLoad·α + r.other`,
 
@@ -19,7 +19,8 @@ namespace PMHadrons.HadronRest
 open PMSubstrate.E8Values
 open PMHadronConstants.Units
 
-/-- The rest of one composite, in canonical pillar currency. -/
+/-- Coefficients of a proposed residual in the substrate's currency. Field names do not
+establish a six-pillar execution or locate the physical owner of the work. -/
 structure Rest where
   unit : ℝ
   tollLegs : ℝ

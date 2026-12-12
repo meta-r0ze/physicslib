@@ -1,15 +1,20 @@
-# PMHadronConstants — per-line and per-part hadron constants
+# PMHadronConstants — constants and conditional hadron accounts
 
-Lean 4 proofs for the hadron constants defined before any composite. The library holds
-coefficients; [`PMHadrons`](../PMHadrons/README.md) holds composites, ledgers and share readings.
-
-| Start here | Purpose |
-| --- | --- |
-| [OVERVIEW](OVERVIEW.md) | Module-by-module checked results |
-| [TODO](TODO.md) | Stage 2 moves of modules that still read composites |
+This library supplies substrate formulas, finite register counts, spin-flavour algebra and
+conditional dressing bounds used by [PMHadrons](../PMHadrons/README.md). It does not construct
+hadron executions or derive their occupied services from register counts.
 
 Modules: `Units`, `AxialCount`, `ChannelShares`, `SingletReference`, `TollGovernor`,
-`StrangeCarrier`, `SpinFlavor`, `StrongDressing`.
+`StrangeCarrier`, `SpinFlavor`, `StrongDressing`. The strange half-step, full direction-register
+occupation and probe/reference identifications remain application readings. StrongDressing
+also supplies external perturbative coefficients and model intervals; the library is not an
+E8-only dynamical derivation of those inputs.
 
-Layer rule: this library reads the substrate, the Pillar rules and the carrier libraries. It does
-not import `PMHadrons`, `PMHadronsDecay`, `PMAtoms` or `PMCosmology`.
+[OVERVIEW](OVERVIEW.md) separates checked mathematics from physical identifications.
+[TODO](TODO.md) lists open mechanisms. Structural review and tests:
+`tools/hadron_structure_review_report.md`, `tools/hadron_structure_review.py`.
+
+The library reads the substrate, generic PM rules and carrier libraries. It must not import
+PMHadrons, PMHadronsDecay, PMAtoms or PMCosmology. See `src/AuditDependencies.lean`.
+For a local check use `lake env lean src/PMHadronConstants/<Module>.lean`; no full build is
+needed for the structural review. Allowed axioms: propext, Classical.choice, Quot.sound.

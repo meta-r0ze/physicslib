@@ -3,9 +3,9 @@ import PMHadrons.Particle
 /-!
 # The first open channel's class, read from labels
 
-Every composite except the proton has a lighter cohort with the same conserved labels, so it fails
-Margin against it (PMHadrons OVERVIEW, "Which pillar fails first"). Its lifetime class is the
-Protocol slot of the first open channel (`PersistenceMechanics.DecayChannel`): strong (`O(1)`),
+A lighter cohort with the same conserved labels is an allowed kinematic comparison, not by
+itself a proof of failure of a specified six-pillar Margin. This module assigns a proposed
+channel class from catalogue labels: strong (`O(1)`),
 electromagnetic (`α²`) or weak (`G_F²`). This module reads the class from labels:
 
 * weak: a neutrino is produced, or the net quark-flavor count changes (`flavorKept` fails), or a

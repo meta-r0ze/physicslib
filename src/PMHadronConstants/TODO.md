@@ -1,32 +1,52 @@
-# PMHadronConstants — open work
+# PMHadronConstants — open structural work
 
-## Common colour read scale μ*
+See [OVERVIEW](OVERVIEW.md) for checked declarations and [PMHadrons TODO](../PMHadrons/TODO.md)
+for the actual composite executions. Tests and review are in `tools/hadron_structure_review.py`
+and `tools/hadron_structure_review_report.md`.
 
-`ReadoutScale` reads the colour rows as MS-bar masses `m_q(μ*)` at one common scale. With the E8
-`α_s` and PDG masses the rows sit at `μ ≈ 2.61 (s), 2.56 (c), 2.38 (b) GeV`; that is a check, not an
-input. Derive `μ*` on E8 (it is not where the E8 `α_s` reaches the lattice `1/π`,
-`tools/cube_coupling_running.py`: that is `1.76` GeV). `StrongDressing.h_bounds` carries
-`μ* ∈ [m_τ, bottomRow]`; the five-loop coefficient `c5 ∈ [0, 566]` is the other open model input.
-Module: `StrongDressing`.
+## 1. Admit occupation and its currency
 
-## Two currencies for Toll and Margin
+- Derive the physical line-carrier occupation of `CarrierDirectionRegister`: state, update,
+  common tick, phase/service demand and primitive owner. An injective image count is not an
+  occupation law. Distinguish the FC support tier "line" from one principal-phase line.
+- Derive the strange-step coefficient and its relation to full direction-register work.
+  Orientation-return count two does not force half the occupied cost. Supply the service and
+  ownership quotient before relating `StrangeCarrier.mesonOccupancy`, `Units.strangeStep` and
+  `HadronForm.lineCost`; do not choose between them by a phi comparison.
+- Establish which physical record the cell-budget decomposition describes. Maximal allowed
+  phase and a six-term scalar sum do not prove saturation or the record's persistence.
 
-The nucleon rests use the substrate cell terms (`Units`, via `PMSubstrate.tollTerm`,
-`PMSubstrate.marginTerm`); FC's rows use the per-leg reflection series `a/(1−a)` and `margin P`.
-Find the conversion or the reason they differ. Modules: `Units`, `TollGovernor`.
+## 2. Reference and residual work
 
-## One label for `Δ²`
+- Derive the physical total, permutation symmetry, row identity and funded reference saving
+  used by `SingletReference`. Distinguish a resource split from a negative work credit.
+- Derive the meson channel service: why the pion books one unit share and the neutral kaon
+  books the specified negative half-turn multiplicity. Cardinality fixes the denominator
+  only after the total and indistinguishable service rows have been admitted.
+- Resolve primitive ownership and currency for cell Toll/Margin terms versus FC's reflection
+  series and provision-radius Margin. Supply an actual conversion/execution or establish that
+  they price different work; matching pillar names is not a conversion.
+- Resolve whether the cone's causal reach and held region are Margin and Capacity constraints
+  on the same work, rather than separate paid rows. Geometry alone does not establish a price
+  or justify two bookings.
 
-`PMSubstrate.PersistenceCounts` calls the one-cycle cone "Margin's `Δ²`"; FC and this library read a
-held region as Capacity. This is a substrate question; decide it there. Module: `Units`.
+## 3. Actual Toll and Governor dynamics
 
-## One unit shared over rows
+- Connect the finite boundary event to a physically admitted transition and its clock.
+  Derive a positive duration floor where `PillarNecessity.Toll` is claimed; the emission weight
+  is a scalar event fraction, not that floor.
+- Supply the composite feedback observable and recurrence for Governor. A uniform specified
+  cycle credit or set restriction does not establish bounded feedback or price controller work.
+  Place any whole-record contribution only after this execution is specified.
 
-The 14 channels and both shares are derived (`ChannelShares`). Open readings: why the pion's rest
-carries one unit share, why the K⁰'s carries `−χ` half-turn shares (`χ` legs?). The proton's
-`1/D` is already `SingletReference`.
+## 4. Currents and dressing inputs
 
-## Line-carrier admission
-
-`StrangeCarrier`: derive the line carrier's occupation of PMConstants `CarrierDirectionRegister`;
-the register's cardinality alone is not a mass or a refresh duty. Module: `StrangeCarrier`.
+- Derive the physical current/state identification behind the finite axial and spin-flavour
+  coefficients and its coupling to the joint whole spin record. Do not infer pair-independent
+  demand from these matrix elements.
+- Derive the common colour read scale and threshold/clock identification for StrongDressing.
+  Colour ratios at a common scale do not select that scale or each part's isolated mass.
+- Certify running and electroweak intervals from their specified flows and parameters, and
+  derive or explicitly constrain the fifth coefficient and remainder allowance. The supplied
+  QCD/FOPT coefficients and model bounds are external mathematical/model inputs; deriving
+  them from PM remains separate from evaluating their polynomial interval.

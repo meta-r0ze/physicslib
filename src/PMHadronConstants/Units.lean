@@ -7,8 +7,9 @@ import Mathlib.Tactic
 /-!
 # Per-line and per-part units
 
-The constants defined before any composite: one line, one cell's upkeep, the strange step and the
-singlet reference share. They depend only on the substrate and the Pillar terms.
+The constants defined before any composite: one line, one cell's upkeep, the proposed strange
+step and the singlet reference share. Their formulas use substrate terms; interpreting them as
+composite occupation requires a separate execution and allocation.
 -/
 
 noncomputable section
@@ -36,7 +37,8 @@ theorem upkeep_bounds : 1.947 < upkeep ∧ upkeep < 1.948 := by
   rw [PMSubstrate.geometricIndex_exact, h]
   constructor <;> linarith [Real.pi_pos]
 
-/-- **One cell is one minimal defect.** A ledger cell's budget `α⁻¹` is the defect's six terms
+/-- **Algebraic cell-budget decomposition and maximal line phase.** This does not construct a
+persisting cell or a composite. A ledger cell's budget `α⁻¹` is the supplied six-term sum
 (`PMSubstrate.impedance`): its Capacity `capacityTerm baseline = pi Delta` is one line's largest
 booking per cycle (PMAction `DefectPrice.line_capacity`, which also equals the Barbier maximum,
 `DefectPrice.capacity_two_ways`), and its upkeep is the defect's other five terms (Map `chi`,
@@ -54,8 +56,8 @@ theorem cell_is_minimal_defect :
   unfold upkeep PMSubstrate.geometricIndex PMSubstrate.impedance
   ring
 
-/-- The strange part's step over the light part, `σ/2` cells (`(σ/2)α⁻¹`). Shared with
-`SpinFlip` (`SpinFlip.kaon_eq`). It is a mass step, not a spin term. -/
+/-- Proposed strange-part step over the light part, `σ/2` cells (`(σ/2)α⁻¹`). Shared with
+`SpinFlip` (`SpinFlip.kaon_eq`). Its coefficient and physical allocation are not derived here; its value is not an FC row. -/
 def strangeStep : ℝ := (sigma : ℝ) / 2 * PMSubstrate.geometricIndex
 
 /-- `−1/D`: the singlet's reference share, one colour reference cell over `D` rows

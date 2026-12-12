@@ -4,29 +4,18 @@ import Mathlib.Tactic
 
 /-!
 
-# The strange carrier's extra occupancy is the Protocol direction count
+# Direction-register counts and a proposed meson cell coefficient
 
-The meson ledger is `mass = n · α⁻¹ + residual`, with `n = χ` (pion) and `n = σ + χ` (kaon)
-(`PMHadrons.MesonMasses`). `PMHadrons.Occupancy` derived the colour-singlet base `nπ ≥ χ` from colour neutrality.
-This module isolates the kaon's extra `σ` and identifies it.
+`lineFootprint_eq` counts the image of an injective placement of `directions` labels.
+`lineFootprint_compl` counts its complement. These finite-register facts supply no demand,
+phase, duration or service occupancy. A support tier called "line" is not necessarily one
+principal-phase line; the strange FC row exceeds that budget under the row/phase identification.
 
-**`σ` is the Protocol pillar's address count.** `σ = 5` is the vertex's interaction-direction
-count (three spatial positions plus two boundary points). The defect's embedding occupies `σ` of
-the `R_M = 172` cycle addresses; Protocol — the pillar that coordinates the successor state,
-i.e. the one that *keeps the system going* — routes among the `R_M − σ = 167` residual addresses
-(`PMSubstrate.TollFilters.residual_card`, `PMSubstrate.PersistenceEvents.protocol_persistence`).
-So `σ` is a structural occupancy/direction count, not a fitted integer.
-
-**Named hypothesis.** A **line-tier** carrier embeds the `σ` interaction directions, holding `σ`
-addresses; a point-tier carrier holds one. The strange quark is down-type tier 1
-(`PMElementaryParticles.TierLedger.downTiers`), so it is the mesons' line carrier. Then a meson
-with `ℓ` line carriers holds `χ + σ·ℓ` cells:
-
-* pion (`u d̄`, both point): `χ = 2`
-* kaon (`u s̄`, one line): `χ + σ = 7`
-
-This is still a named hypothesis — the `σ` is the interaction-direction count the Protocol pillar
-already uses, so the remaining input is only "a line carrier spans the `σ` directions".
+`mesonOccupancy` retains the proposed coefficient `chi + directions * line` used to describe
+the pion/kaon cell ledgers. The physical admission of a full direction-register occupation,
+its currency, common tick and mapping to constituent records remain inputs. The theorem
+`mesonOccupancy_eq_register` restates the formula through the canonical register; it is not
+an occupation selection theorem.
 -/
 
 namespace PMHadronConstants.StrangeCarrier
@@ -36,7 +25,7 @@ open PMSubstrate.E8Values
 
 open PMConstants.CarrierDirectionRegister
 
-/-- Colour-singlet base `χ` (the Map pillar count). -/
+/-- Proposed colour-singlet base coefficient `chi`; its physical allocation is separate. -/
 abbrev singletBase : ℕ := chi
 
 /-- A line carrier embeds the `σ` interaction directions into the address cycle; the addresses it

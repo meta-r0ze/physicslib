@@ -1,18 +1,31 @@
-# PMHadronConstants — overview of checked results
+# PMHadronConstants — checked formulas and their admissions
 
-The per-line and per-part quantities used by the hadron composites. The composites themselves are
-in [PMHadrons](../PMHadrons/OVERVIEW.md).
+Composite executions and mass ledgers are in [PMHadrons](../PMHadrons/OVERVIEW.md).
+Open mechanisms are in [TODO](TODO.md). Structural evidence is in
+`tools/hadron_structure_review_report.md` and `tools/hadron_structure_review.py`.
 
-Stage 2 is resolved: `Occupancy` and `EventPassages` stay in PMHadrons; the other candidates are
-moved or split.
+| Module | Checked mathematics | What it does not derive |
+|---|---|---|
+| `Units` | line budget pi Delta; cell-budget decomposition into line plus upkeep; bounds; maximal permitted line phase; proposed strange step and reference coefficient | occupied saturation, a persisting minimal defect, a hadron Model or the strange half coefficient |
+| `AxialCount` | vector/axial spin-flavour matrix counts and invariant ratio | physical confined carrier, current, dressing or measured axial response |
+| `ChannelShares` | canonical 14-channel count; symmetric unit/half-turn shares; equality to the CKM scalar expression | physical channel occupation, total work and signed multiplicity in meson rests |
+| `SingletReference` | one-event reference-cell cost and equal 1/D allocation under explicit symmetry and total | physical row identity, negative-credit funding, reference execution |
+| `TollGovernor` | finite boundary-event weight, positive scalar, nonaliasing fraction, uniform cycle-credit arithmetic and restriction cardinality | a composite duration floor, feedback recurrence, per-slot persistence or decay rate |
+| `StrangeCarrier` | injective direction-register image/complement cardinalities; proposed chi+sigma*line coefficient | full-register occupied duty, phase/mass price, a one-line strange execution or its half-step allocation |
+| `SpinFlavor` | supplied finite spin-flavour states and matrix coefficients | joint spin service, independent pair records, a hadron generator or occupation law |
+| `StrongDressing` | interval bound for a supplied perturbative polynomial and explicit coefficient/input intervals | derivation of QCD coefficients from PM, certified physical running/threshold solution, common colour scale or model uncertainty bounds |
 
-| Module | Checked result |
-| --- | --- |
-| `Units` | one line `πΔ` (`line`); one cell's upkeep (`upkeep`, `cellBudget_split`, `upkeep_bounds`, `cell_is_minimal_defect`); the strange step (`strangeStep`); the singlet reference share (`inverseD`) |
-| `AxialCount` | `g_A` step 1: vector `1` (`vector_count`), axial `5/3` (`axial_count`, `axial_ratio`), `5/3 = σ/(σ−χ)` (`axial_ratio_eq_invariants`); measured `1.2754` is `0.765` of it |
-| `ChannelShares` | 14 type-preserving quark channels (`quarkChannels_count`, `quarkChannels_eq = ν−χ`); one unit share `1/14` (`unitShare_symmetric`) and half-turn share `π/14 = s₁₂` (`halfTurnShare_symmetric`, `halfTurnShare_eq_s12`) |
-| `SingletReference` | one reference cell costs one event (`cell_cost`, `D_pos`); the singlet reference share is `1/D`, with ledger credit `−1/D` (`singlet_reference_share`) |
-| `TollGovernor` | Toll emission boundary (`emissionBoundary_card`, `emissionWeight_eq_toll`, `emission_nonaliasing`, `emission_self_aliasing`) and Governor cycle share (`governorPerSlot`, `governorCycleTotal`, `governor_restricts`) |
-| `StrangeCarrier` | line-carrier footprint `σ` (`lineFootprint_eq`, `lineFootprint_compl`), residual `167` (`residual_eq`), and meson occupancy `χ + σ·line` (`mesonOccupancy`, `pion_occupancy`, `kaon_occupancy`) |
-| `SpinFlavor` | SU(6) spin-flavor coefficients `sumG2`, `protonLit`, `sumG2_proton = 57/16`, `sumG2_delta = 33/16` |
-| `StrongDressing` | FOPT coefficients `rtauCoeff`, fifth-order bound `c5Estimate`/`c5Max`, electroweak factor `sEW`, four-loop interval `asMtau_lo`/`asMtau_hi`, and `h_bounds` |
+A formula containing six named substrate terms does not instantiate a composite's own six
+pillars. A finite register count does not identify service demand, nor does a period-uniform
+credit establish Governor feedback. Shared credits additionally require a physically admitted
+owner, baseline and funded saving; algebra alone cannot select their sign.
+
+`Units.strangeStep` remains the canonical proposed half-step. MagneticShare reads this definition
+rather than repeating its formula. The structural review does not change its coefficient or any
+mass value. The full `StrangeCarrier.mesonOccupancy` and half-step template views are retained
+as distinct proposed account views; their physical relation is open.
+
+All eight modules are reachable from the PMHadronConstants library root. Project dependencies
+include PersistenceMechanics, PMSubstrate, PMAction, PMConstants, PMKAutomaton,
+PMElementaryParticles, PMFermionConstants and PMFlavor. The review traces the stated admissions;
+it does not re-prove every transitive theorem or certify a full dependency/axiom audit.

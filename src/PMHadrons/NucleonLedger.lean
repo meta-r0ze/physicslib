@@ -32,8 +32,9 @@ OVERVIEW, "The binding Protocol"). `pairEntry` includes `pairCovering` once.
 The dynamical parts `dPair` and `dWhole` are nonnegative inputs. They are not
 fixed here. These entries do not change the nucleon mass ledger.
 
-The whole's own record (`CompositeExecution.whole`) carries no mass term: it carries persistence
-(the proton's `HandoffUpdate.closed`; a whole that fails Margin decays).
+This ledger has no separately labelled whole term. That bookkeeping does not prove the whole
+has zero demand: `CompositeExecution.whole` is an independent supplied admitted execution.
+`HandoffUpdate.closed` is a split-weight identity, not the missing six-pillar instance.
 
 The boundary row read as content and electromagnetism (a reading under test, PMHadrons TODO §1):
 the neutron's `σ/2` is `D − (σ − χ)/χ` at the E8 values (`neutron_boundary_split`), one more `d`
@@ -221,35 +222,36 @@ theorem pionSelfEnergyCount_eq : pionSelfEnergyCount = 9 := by
   norm_num
 
 
-/-! ## The Δ: the same reservation, spin levels filled
+/-! ## The proposed Δ spin increment
 
-The nucleon reserves the Δ's 9 spin levels (each pair is aligned in some component) and occupies
-`9/2` lines; the Δ occupies all 9 in the same reservation
+The proposed occupation account assigns `9/2` lines to the nucleon and 9 to the Δ.
+A common nine-level reservation and disjoint pair allocations are additional readings
 (`PersistenceMechanics.CapacityPartitioning.occupied_le_reserved`). Δ⁺ reads the proton's boundary
 row, Δ⁰ the neutron's. Δ⁺⁺ and Δ⁻ need charge 2 and −1 boundaries: open (§1 boundary coefficient).
 Comparison (outside Lean): about `1249` MeV against `1232` (Breit–Wigner); the residual is item 1(d).
 -/
 
-/-- Held spin lines for three spin-½ parts: `3 · alignedPairs` lines. -/
-def spinOccupation (spinDotSum : ℚ) : ℝ :=
-  3 * (PMAction.PairSubRecord.alignedPairs spinDotSum : ℝ) * line
+/-- Proposed held-spin occupation for three spin-½ parts, using the canonical projector sum.
+This prices the sum; it does not construct independent pair records. -/
+def spinOccupation (twoS : ℕ) : ℝ :=
+  3 * (PMAction.PairSpin.alignedPairs twoS 3 : ℝ) * line
 
-/-- The nucleon occupies `9/2` of the reserved spin levels. -/
+/-- The proposed nucleon spin occupation evaluates to `9/2` lines. -/
 theorem nucleon_spin_occupation :
-    spinOccupation (-3) = (9 / 2 : ℝ) * (Real.pi * (Delta : ℝ)) := by
+    spinOccupation 1 = (9 / 2 : ℝ) * (Real.pi * (Delta : ℝ)) := by
   unfold spinOccupation line
-  rw [PMAction.PairSubRecord.alignedPairs_neg3]
+  rw [PMAction.PairSpin.nucleon_aligned]
   norm_num
 
-/-- The Δ occupies all 9 reserved spin levels. -/
+/-- The proposed Delta spin occupation evaluates to 9 lines. -/
 theorem delta_spin_occupation :
     spinOccupation 3 = (9 : ℝ) * (Real.pi * (Delta : ℝ)) := by
   unfold spinOccupation line
-  rw [PMAction.PairSubRecord.alignedPairs_pos3]
+  rw [PMAction.PairSpin.delta_aligned]
   norm_num
 
 /-- The Δ ledger: the nucleon ledger with the spin occupation raised from `9/2` to `9` lines. -/
-def deltaLedger (n : Nucleon) : ℝ := ledger n + (spinOccupation 3 - spinOccupation (-3))
+def deltaLedger (n : Nucleon) : ℝ := ledger n + (spinOccupation 3 - spinOccupation 1)
 
 theorem deltaLedger_eq (n : Nucleon) :
     deltaLedger n = ledger n + (9 / 2 : ℝ) * (Real.pi * (Delta : ℝ)) := by

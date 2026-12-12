@@ -1,72 +1,32 @@
-# PMHadrons — composite systems on the E8 substrate
+# PMHadrons — composite ledgers and conditional executions
 
-Per-line and per-part constants are in [PMHadronConstants](../PMHadronConstants/OVERVIEW.md).
+This library defines catalogue composites, conserved labels, proposed mass ledgers, channel
+classes and conditional composite executions. It reads the generic constants in
+[PMHadronConstants](../PMHadronConstants/README.md); decay dynamics are in
+[PMHadronsDecay](../PMHadronsDecay/README.md).
 
-Lean 4 proofs for the **composite** level of the E8 substrate: elementary carriers persisting
-together as a bound many-carrier configuration. It sits between
-[`PMElementaryParticles`](../PMElementaryParticles/README.md) (the carriers) and
-[`PMAtoms`](../PMAtoms/README.md) (the larger systems built from composites).
+The Lean statements are the ground truth. A proved identity between proposed ledgers does not
+derive their physical allocation. A sum of six named coefficients does not instantiate the
+hadron's six-pillar dynamics. No concrete hadron whole `PillarNecessity.Model` is selected here:
+`NucleonInterface.nucleon` takes the whole record `w` as an input.
 
-```
-PMElementaryParticles  →  PMHadrons  →  PMHadronsDecay  →  PMAtoms
- carriers                 composite      their decays        nuclei,
- (protocols, leptons)      systems                           atoms
-```
+- `Composite`, `Nucleon`, `Particle`, `ChannelClass`: labels, proposed masses, kinematic channels
+  and their supplied classification rules. A lighter final alone does not prove a Margin failure.
+- `CompositeMasses`, `HadronRest`, `HadronForm`, `MesonMasses`, `NucleonLedger`: unchanged proposed
+  mass definitions and checked decompositions. The half strange step and spin occupation remain
+  readings. `ClosedHold` gives finite-tier forcing for the specified admitted support.
+- `NucleonInterface`, `MesonLines`: conditional allocations. Additional interface demand must
+  exclude demand already booked in the parts. Total phase is booked once; the whole's dynamics,
+  actual line modes and physical mass/readout identification remain open.
+- `SpinFlip`, `MagneticShare`: proposed response accounts. Pair colour-state encoding does not
+  prove independent pair records, their occupation, or a universal pair-only price.
+- `Occupancy`: minimum-cardinality facts for a supplied persistence predicate. A unique minimum
+  cardinality does not require a unique placement.
 
-## The frame
+[OVERVIEW](OVERVIEW.md) maps the declarations and their scope. [TODO](TODO.md) contains open work
+ordered by the structural dependencies. The review and reproducible counterexamples are in
+`tools/hadron_structure_review_report.md` and `tools/hadron_structure_review.py`.
 
-Elementary carriers combine into a configuration. A
-configuration is a *new persistent system* when it occupies enough substrate cells — each cell
-paying the six-pillar budget `α⁻¹` — and it can rearrange by emitting a carrier (a decay). So
-the two E8 quantities at this level are:
-
-* the configuration's **occupancy** → its mass (how much substrate the system holds);
-* its **overlap with a single outgoing carrier** → its emission amplitude (how readily the
-  system sheds a carrier).
-
-The Standard-Model names (proton, neutron, pion, kaon) are **comparison labels**: they say which
-E8 composite is being compared with which measured particle, so a derived value can be checked
-against data. They are never inputs and never the mechanism. A column headed `0.6σ` is a
-comparison, not a derivation.
-
-## Main results
-
-- **Composites assembled from carriers.** `Nucleon` builds the proton/neutron configurations
-  from three colour-axis carrier slots — charge and baryon number are sums of substrate
-  quantities, not assertions. `Composite` is the one composite type: a list of EP catalogue objects whose
-  labels are the sums of the catalogue labels.
-- **Composite mass = occupancy cost.** `CompositeMasses` and `MesonMasses`: a composite costs a
-  whole number of substrate cells (`n·α⁻¹ + residual`), or the `Δ²`-based nucleon account. The
-  values are certified; the rest terms are the paper's proposed ledgers (status `M`), written as
-  the six canonical `HadronRest` rows in the OVERVIEW "General form" table and derived one
-  composite at a time (TODO). The nucleon's `−πD` is the covering its `ud` pair runs
-  (`NucleonBase.residual_is_pair_run`, FC `LightPair`). `Occupancy` formalizes the
-  **minimum-room principle** (a persistent placement holds at least `n` cells; below `n` it
-  rearranges) and derives the pion's lower bound `≥ χ` from colour neutrality. A meson holds
-  `χ + σ·ℓ` cells (Map base + Protocol direction count per line-tier carrier,
-  `PMHadronConstants.StrangeCarrier`). A nucleon holds the `Δ²` clock events of the causal cone at unit
-  price (`NucleonBase`).
-- **Composites as executions: three nested systems and the whole.** The nucleon is a
-  `PersistenceMechanics.Execution.CompositeExecution` (`NucleonInterface`). Its ledger terms belong to Paper III's
-  three nested rules (Capacity Partitioning: the hold, `ClosedHold`; Reversible Encoding: the
-  reference and the covering, `PMHadronConstants.SingletReference`, `NucleonBase`; Impedance Matching: the boundary
-  terms) or to the whole's own pillars (Toll, Margin). OVERVIEW, "The composite as three nested
-  systems".
-- **Decays** (neutron, pion, kaon widths and lifetimes, channels, emission) are in
-  [`PMHadronsDecay`](../PMHadronsDecay/README.md).
-
-## Where to look
-
-- **[OVERVIEW.md](OVERVIEW.md)**: what is proved, module by module, the six-pillar occupancy
-  account and the composite as three nested systems.
-- **[TODO.md](TODO.md)**: open work; §1 (the ledger from the three nested systems) is the main line.
-
-## Build and audit
-
-```sh
-./build.sh PMHadrons
-```
-
-`AuditDependencies` enforces the layering: PMHadrons is in the Composites group, so no Particles
-library may import it, and it may not import `PMHadronsDecay`, `PMAtoms` or `PMCosmology`. Permitted axioms: `propext`,
-`Classical.choice`, `Quot.sound`.
+For local checks use `lake env lean src/PMHadrons/<Module>.lean`; the structural review uses only
+targeted checks, not a full build or whole-tree audit. Allowed axioms are `propext`,
+`Classical.choice`, and `Quot.sound`. Import boundaries are in `src/AuditDependencies.lean`.

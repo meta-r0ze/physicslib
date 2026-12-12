@@ -7,8 +7,8 @@ import PMAction.PairSpin
 # The aligned pair as a sub-record: what one spin flip costs in a hadron
 
 An aligned (spin-1) pair holds one orientation; a spin-0 pair holds none (`PairSpin`). Inside a
-composite the pair is a sub-record (Paper III's nested rules, one level below the whole): its held
-orientation is re-established every refresh (PersistenceMechanics `StateIdentity`).
+composite the pair is a proposed sub-record (Paper III's nested rules, one level below the whole): a held
+orientation would be re-established every refresh (PersistenceMechanics `StateIdentity`).
 
 **On how many states.** The held orientation's reading is colour-blind: a lone colour has no
 invariant readout, and the pair's readout is invariant under the common colour rotation (KA
@@ -31,6 +31,12 @@ and allocation of a multi-line part's orientation record remain open (PMHadrons 
 * `baryon_flip`: one light flip in a baryon is `3` lines; `meson_flip`: in a meson, `9` lines;
   `meson_over_baryon`: `3`.
 * `delta_minus_nucleon_lines`: Δ − N is `3/2` flips, `9/2` lines.
+
+These conditional counting/encoding statements supply neither an admitted pair execution nor
+independence of overlapping pairs. For three parts, colour marginals can share joint state and
+pair triplet projectors need not commute. A whole-held orientation is compatible with the same
+`StateIdentity` theorem; its candidate state space and demand must be supplied. The canonical
+spin-alignment sum is `PairSpin.alignedPairs`, not a count of simultaneous classical pair records.
 
 No fitted input. Comparison (`tools/pair_spin_flip.py`; one line is `69.03` MeV, `r = m_l/m_s =
 0.6413` from PMHadrons' strange share): one baryon flip `207.1` MeV against spin-averaged
@@ -157,13 +163,5 @@ theorem singlet_pair_contact {Q M : Type*} (q : Fin singletPairStates → Q)
     (Fin singletPairStates) Q M hunique q m
 
 
-/-- **Aligned pairs from the spin dot sum.** For three spin-½ parts, `Σσᵢ·σⱼ + 3` over four counts
-the pairs that are aligned. The nucleon (total spin ½, `Σσᵢ·σⱼ = −3`) has `3/2`; the Δ (spin 3/2,
-`+3`) has `3`. A spin-0 pair holds no orientation, so held spin is `3 · alignedPairs` lines in a
-baryon: nucleon `9/2`, Δ `9`. The zero `Σσᵢ·σⱼ = 0` is not a pair state. -/
-def alignedPairs (spinDotSum : ℚ) : ℚ := (spinDotSum + 9) / 4
-
-theorem alignedPairs_neg3 : alignedPairs (-3) = 3 / 2 := by norm_num [alignedPairs]
-theorem alignedPairs_pos3 : alignedPairs 3 = 3 := by norm_num [alignedPairs]
 
 end PMAction.PairSubRecord

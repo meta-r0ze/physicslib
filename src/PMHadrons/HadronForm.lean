@@ -10,13 +10,15 @@ import PMHadronConstants.Units
 /-!
 # The hadron template's switches, read from the composite
 
-The general form (OVERVIEW, "General form"): a hadron's mass is its hold plus terms switched on by
-facts about its parts; the parts' masses do not enter. This module reads those facts from the
-composite (`Composite`), so they are decided, not declared.
+The proposed general form: the supplied mass ledger is decomposed into a hold and residual
+terms switched on by catalogue facts. Colour isolation does not prove that constituent
+contributions vanish; these ledgers do not yet specify their common execution/currency.
+This module computes the switches from `Composite`; those computations do not derive
+physical work allocation.
 
 * `lineParts`: the line-tier parts. The strange key's down-family record is tier 1 (FC
-  `RowTemplate`, s row: a line), so an `s` or `sbar` constituent is a line part. The meson hold is
-  `χ + σ ℓ` cells (`PMHadronConstants.StrangeCarrier.mesonOccupancy`): `pion_cells_from_parts`,
+  `RowTemplate`, a support tier rather than one principal-phase line), so an `s` or `sbar`
+  constituent is a line part. The proposed full meson cell coefficient is `χ + σ ℓ` (`PMHadronConstants.StrangeCarrier.mesonOccupancy`): `pion_cells_from_parts`,
   `kaon_cells_from_parts` read `ℓ` from the composite.
 * `Charged`: the composite's electric label is nonzero; the charge-load switch
   (`charged_switches`: `p`, `π⁺`, `K⁺` charged; `n`, `π⁰`, `K⁰` not), exactly the proposed ledgers
@@ -39,7 +41,8 @@ composite (`Composite`), so they are decided, not declared.
   covering term (closed: `-πD`). One line-part rule covers both kinds: `lineCost` is `σℓ/2` cells
   (`open_hold_eq`, `closed_hold_eq`). An open composite's other `σℓ/2` cells in the proposed meson
   ledgers are the strange step (`strangeStep`, shared with `SpinFlip`), booked once. `lambda0` (`uds`) is the first composite outside the proposed ledgers
-  (`lambda0_template_mev`). Every proposed ledger is the template plus a rest: `proton_template`,
+  (`lambda0_template_mev`). Pion/nucleon identities are template plus rest; kaon identities
+  additionally book `strangeStep`: `proton_template`,
   `neutron_template`, `pionPlus_template`, `pion0_template`, `kaonPlus_template`,
   `kaon0_template`. The six canonical rests are `HadronRest` rows (OVERVIEW, "General form");
   `neutron_minus_proton` is the first derived pair.
@@ -374,13 +377,11 @@ not through the choice of held reading. -/
 theorem closed_cover_returns {x : Composite} (h : Closes x) : (coverReturns x).card = 2 :=
   stream_cover_returns (coverBinding x) (coverBinding_coherent h) (heldReading x) (heldReading_held x)
 
-/-- **The line-part cost.** A moving (line) part covers both time orientations along its line and
-holds the `σ` interaction directions (`StrangeCarrier.lineFootprint_eq`), one cell each, read up to
-the two orientations: `σ/2` cells, in every composite. A closed composite does not hold the
-orientation (`closed_cover_returns`). Where an open one holds it, that holding is its pair's spin
-pattern, priced once by `SpinFlip`: the paper's open `σℓ` (orbit one) counted it a second time. Test
-(2026-12-10, `tools/pair_spin_flip.py`): with `σℓ` cells, φ (`s sbar`, `ℓ = 2`) comes out `+7%`;
-with `σℓ/2` and the spin price, `−0.14%`. -/
+/-- **Proposed line-part cost.** The direction register has `sigma` addresses, but neither
+that cardinality nor the two valid cover returns fixes occupation or a price divided by two.
+`lineCost` retains the proposed half-step allocation; `Units.strangeStep` and the kaon
+identities preserve the old total ledger. Deriving this coefficient requires an actual
+service/currency and ownership law, not selection by a spectrum comparison. -/
 def lineCost (x : Composite) : ℝ :=
   (PMConstants.CarrierDirectionRegister.directions : ℝ) * (lineParts x : ℝ) / 2 *
     PMSubstrate.geometricIndex
