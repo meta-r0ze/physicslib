@@ -68,16 +68,15 @@ defined per part (§0 item 1(d)).
   `70.7` and D_s* ≈ D* (data), but Ω `+2.8%`, φ `+3.4%`; the product keeps Ω, φ and misses the heavy
   rows. φ − η_s (lattice η_s `688.5`) needs `r^1.41` for an `s s̄` pair. So no single power of the
   parts' ratios: heavy–light and strange–strange are two cases, or the price depends on the whole as
-  well (Ξ* − Ξ > Σ* − Σ is a three-body effect for any pair rule). Reframe (2026-12-11 audit): the
-  shares are not per-part constants. `SpinFlip.lightPart = (p + n)/6` is the whole's mass reading
-  split over its parts (`CapacityPartitioning.symmetric_share`; the CapacityPartitioning docstring
-  lists `MagneticShare` as an instance), and `p`, `n` are the derived nucleon ledgers, not data. So
-  a part's share is read from the whole it sits in, and the light and strange shares of the
-  nucleon/kaon world need not hold inside a heavy meson. Charm and bottom have no share in Lean (the
-  script uses data). First whole-dependent test (heavy share = meson − light share, the light or
-  strange partner at r = 1): data over prediction D 1.14, D_s 1.22, B 1.16, B_s 1.26. Same order
-  everywhere, but not uniform: not closed. Next: derive a part's share in a heavy whole from the
-  symmetric-share reading with distinguishable parts.
+  well (Ξ* − Ξ > Σ* − Σ is a three-body effect for any pair rule). Status (2026-12-12): shares read
+  from the whole do not fix it. Two tests: heavy share = meson − light share (data over prediction
+  D 1.14, D_s 1.22, B 1.16, B_s 1.26), and each part = its FC row plus half the binding (K 0.39,
+  D 1.41, D_s 1.76, B 1.04, B_s 1.46, J/ψ 4.3). Both fail, and a whole-share price also conflicts
+  with "Magnetic inertia" below (`Σ_c − Λ_c` equals the nucleon's light flip, so the price goes with
+  each part's own scale, not a share). The open question is that scale: the price uses a part's
+  own mass (the moment `1/m`, a borrowed reading), but a part has no mass reading of its own (FC
+  `ReadoutScale`). Derive what in a part's record sets the occupancy of its held-orientation levels
+  (`PairSubRecord`, `CapacityPartitioning.occupied_le_reserved`) before trying another scaling rule.
 - **Magnetic inertia.** In place as `MagneticShare` (core moments `3` and `−2 m_p/m_n`, with the
   named reading that a probe reads each part at the whole's share). Left: derive that reading from
   the interface (the parts have no mass reading of their own, FC `ReadoutScale`), and the pion
