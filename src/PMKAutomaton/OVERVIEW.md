@@ -336,3 +336,31 @@ See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for
 The former PMAction `LightSpectrum` and `CarrierRatio` sources are now generic
 PMAction algebra. `SharedFlip` is an FC mass-rate reading. KA keeps its
 geometry and clock instances, with imports from the canonical owners.
+
+
+## Concrete node construction boundary
+
+The construction attempt after `534c9fe` is recorded in `tools/node_execution_report.md`,
+including separate whole/class pillar columns, interface table and the full TODO walk.
+No physical `NodeExecution.node` is selected by current service/boundary data. The three
+class labels have not been identified with three occupied positive eigenmodes; service
+opportunities and the pi-Delta line ceiling do not give their Hamiltonians or energies.
+
+`ChiralityConvention.physicalBackground_kernel` and `ModeRecord.stationary_fixed` show that
+the maintained reference stays fixed at the calibrated root tick. It has zero eigenphase,
+whereas `ModeRecord.modeRecord` requires strictly positive E*tau and reads a model with
+positive drift. Active reference repair needs its own coupled update and ownership;
+stationary support alone cannot instantiate that positive-drift six-pillar record.
+This does not determine that the reference uses extra lines or an extra subsystem.
+
+`NodeAction.branch_phase_invariant` proves Born readings cannot fix absolute phase.
+RestExecution's site-cell Margin is not yet registration tolerance, and its scalar Map
+reference is not automatically the physical wall reference. Thus whole demand=walk phase,
+whole line count, concrete interface capacity fit and K2 tolerance remain open alongside
+K1 pricing and K3 class-1 order. The generic NodeAction bridge remains unchanged until an
+actual collective readout/update supplies theta. The same requirement applies to a nucleon
+whole; inserting its desired mass phase into a rest model would not derive that readout.
+
+`tools/node_execution_tests.py` tests these ambiguities before Lean; the targeted
+`tools/check_node_execution.lean` checks the actual stationary background, clock and relevant
+proof dependencies. No new physical price or phase is inferred from those tests.

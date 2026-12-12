@@ -10,6 +10,13 @@ Construct one admitted joint reference/sector execution on the substrate clock, 
 update, readout and work ownership. The generic owned-operation bridge needs its local physical
 coupling; a scalar equation chosen to match the phase is not that construction.
 
+Before choosing three ModeRecords, derive the service-to-generator/occupied-mode map.
+Boundary legs, balanced slots and line intake do not select class eigenphases. The maintained
+`physicalBackground` is a zero mode, outside ModeRecord's strict positive-phase admission;
+derive its active repair and shared owner separately. Determine whether that process is a
+state factor or a persistent extra subsystem before fixing the subsystem count. See
+`tools/node_execution_report.md` and `tools/node_execution_tests.py`.
+
 ### K1 Service partition (Capacity Partitioning)
 
 - **Registered primitive inventory and ownership.** Derive each tick's typed execution word and
@@ -47,7 +54,9 @@ coupling; a scalar equation chosen to match the phase is not that construction.
 - **Receiver contract and tolerance.** Identify RingReceiver ports, requests and packet registers
   with the physical pointer/readout; prove registration tolerance and count/price read, repair
   and disposal events on the common clock. Born row weights do not fix the update's absolute
-  phase or identify those operations.
+  phase or identify those operations. Relate actual pointer errors to the viable set and
+  record correction; RestExecution's spatial cell Margin and scalar Map target do not by
+  themselves supply detector tolerance or physical reference restoration.
 - **Primitive/output identification.** Prove that the typed steps used for K are the node's
   registered transitions, including the read/reference state and any shared work; do not replace
   the physical contract with injectivity of a supplied coding map.
