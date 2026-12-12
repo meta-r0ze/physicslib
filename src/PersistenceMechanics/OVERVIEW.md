@@ -252,3 +252,14 @@ inside a charged-current event (`EventTransfer.counted_event_corner`).
 refresh (`registered`). Equivalent attempts merge (`steps_merge`), a tick that only returns
 counts nothing (`return_free`), internal factors with one outcome are one event
 (`one_outcome_one_event`), and a decay tick's events are its distinct finals (`channel_events`).
+
+
+## Stationary parts in a composite
+
+`Execution.StationaryParts` adds `CompositeExecution.WithStationaryParts`, the minimal
+attachment of finite stationary resource accounts to a canonical host composite. It reuses
+the host whole, binding and Interface; its persistence is host persistence plus the canonical
+StationaryNecessity persistence of each attached part. `stationary_pillars` gives Capacity and
+Toll only; `total_demand_le_capacity` adds disjoint stationary work/intakes once. It does not
+redefine the nested rules, permit hidden shared capacity or change the host's label reference.
+KA's `NodeLaws.withReference` instantiates the stationary account with the canonical VacuumCell.

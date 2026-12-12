@@ -20,8 +20,8 @@ primitive execution, calibrated prices, physical clock and phase coupling remain
 balanced 32-service census and Born readout alone do not select them or class-1 event order.
 
 
-The concrete-node construction boundary is documented in `tools/node_execution_report.md`.
-Class services still need their occupied generators/modes and joint update. The stationary
-wall reference has zero eigenphase and cannot directly supply ModeRecord's required positive
-drift; active repair and its owner remain to be derived. No concrete whole phase, line count
-or receiver tolerance is selected by the static boundary and service data.
+`NodeLaws` supplies H-independent unitary response, Born constraints, stationary reference
+admission and the actual refresh capacity/order ledger. See `tools/node_laws_report.md`.
+No generator, occupied mode or theta is selected. The canonical stationary-part attachment
+reuses CompositeExecution's host; reference ownership/metadata and physical repair pricing
+remain open. The residual availability is 11/43, distinct from the refresh rate 1/43.

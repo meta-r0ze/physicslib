@@ -54,7 +54,7 @@ run_cmd do
 #print axioms PersistenceMechanics.OperationalBilling.Cycle.realized_action_eq_phase
 #print axioms PersistenceMechanics.OperationalBilling.Cycle.parent_action_eq_phase
 #print axioms PersistenceMechanics.OperationalBilling.Cycle.retiming_total
-#print axioms PMKAutomaton.NodeAction.action_eq_demand
+#print axioms PMKAutomaton.NodeAction.action_eq_work
 #print axioms PMKAutomaton.NodeAction.service_partition
 #print axioms PMKAutomaton.NodeAction.unit_service_not_saturated
 #print axioms PMKAutomaton.NodeAction.branch_phase_invariant

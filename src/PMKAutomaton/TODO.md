@@ -6,16 +6,16 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 
 ## Node machine: the physical execution first
 
-Construct one admitted joint reference/sector execution on the substrate clock, with state,
-update, readout and work ownership. The generic owned-operation bridge needs its local physical
-coupling; a scalar equation chosen to match the phase is not that construction.
+Identify the physical implementation, ownership and metadata maps for the H-independent
+laws in `NodeLaws`; do not gate response or schedule geometry on choosing a node generator.
+Derive whether the stationary reference is a separately funded part or shared binding medium.
+For its loaded service account derive n and w and the physical primitive/phase currency;
+`reference_service_iff` already supplies the exact condition w <= n*pi. If sharing host lines,
+prove the common allocation rather than adding their capacity twice. Extend the attachment's
+label/reference map only after admitting its physical metadata contract.
 
-Before choosing three ModeRecords, derive the service-to-generator/occupied-mode map.
-Boundary legs, balanced slots and line intake do not select class eigenphases. The maintained
-`physicalBackground` is a zero mode, outside ModeRecord's strict positive-phase admission;
-derive its active repair and shared owner separately. Determine whether that process is a
-state factor or a persistent extra subsystem before fixing the subsystem count. See
-`tools/node_execution_report.md` and `tools/node_execution_tests.py`.
+The implemented laws and stationary-part attachment are in OVERVIEW and
+`tools/node_laws_report.md`; numerical diagnostics are `tools/node_laws_tests.py`.
 
 ### K1 Service partition (Capacity Partitioning)
 
@@ -46,8 +46,9 @@ state factor or a persistent extra subsystem before fixing the subsystem count. 
   discharge law, cycle links and bounded boundaries required by OperationalBilling. For
   heterogeneous accounts retain their calibrated prices in parentDemand.
 - **Whole, capacity and line count.** Instantiate the whole's admitted model and connect it to
-  the joint update. Derive its occupied phase and line count instead of treating the service
-  census as one-line saturation. No generic resource inequality fixes the absolute action.
+  the physical readout without requiring selection of a microscopic H. Derive any occupied
+  phase/line count claimed for that readout; service capacity does not imply saturation.
+  The available-slot ledger and forward opportunity order already exist in NodeLaws.
 
 ### K2 Record (Reversible Encoding)
 

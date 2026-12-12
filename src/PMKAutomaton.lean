@@ -67,3 +67,4 @@ import PMKAutomaton.SectorPillarsCPG
 import PMKAutomaton.SectorToll
 
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/
+import PMKAutomaton.NodeLaws

@@ -1,5 +1,6 @@
 import PersistenceMechanics.OperationalBilling
 import PersistenceMechanics.TickRegistration
+import PMKAutomaton.NodeLaws
 import PMKAutomaton.NodeInterface
 import PMKAutomaton.NodeBoundary
 import PMKAutomaton.NodeRecord
@@ -22,11 +23,12 @@ is inferred from an empty extra-event census. The service-only instance below pr
 or that record, interface and whole work is absent. Reference work already assigned one of
 those services is not an additional service surcharge.
 
-`action_eq_demand` is the node specialization of the generic owned-operation bridge.
+`action_eq_work` is the node specialization of the generic owned-operation bridge.
 The missing substantive premise is a bounded, unwrapped debt recurrence driven by the whole's
 actual phase demand and discharged by calibrated primitive prices on the common clock. Neither
-service balance, Born weights nor a duration floor supplies that physical coupling. A generic
-whole Model's demand must also be identified with the node walk's phase, not merely named so.
+service balance, Born weights nor a duration floor supplies that physical coupling. The arriving work is explicit and does not require selecting a node generator. `NodeLaws`
+provides the response identity for every admitted unitary and the stationary reference budget;
+identifying physical work with an occupied phase remains separate.
 No PMFlavor or later library is imported, and no phase price is selected to close the equality.
 -/
 
@@ -119,9 +121,9 @@ theorem node_count {Base τ σ : Type*} [Fintype Base] [DecidableEq τ] [Decidab
 
 /-- Node specialization with baseline plus extras: local bounded debt derives the global
 operational action. The complete physical baseline, price and phase coupling remain inputs. -/
-theorem action_eq_demand {Base τ σ A E P Q Actual : Type*} [Fintype Base] [Fintype Actual]
-    [DecidableEq τ] [DecidableEq σ] [NormedAddCommGroup E]
-    (node : PersistenceMechanics.Execution.CompositeExecution E P Q 3 (ZMod 3))
+theorem action_eq_work {Base τ σ A Actual : Type*} [Fintype Base] [Fintype Actual]
+    [DecidableEq τ] [DecidableEq σ]
+    (work : ℝ)
     (base : Cycle Base A Delta) (refresh : Fin Delta → σ)
     (word : Fin Delta → List (TickRegistration.Step τ σ))
     (owner : RegisteredOp refresh word → A) (price : RegisteredOp refresh word → ℝ)
@@ -132,12 +134,12 @@ theorem action_eq_demand {Base τ σ A E P Q Actual : Type*} [Fintype Base] [Fin
     (hclock : ∀ op, (nodeCycle base refresh word owner price hprice).slot op = actualSlot (realize op))
     (hcharge : ∀ op, (nodeCycle base refresh word owner price hprice).price op = actualPrice (realize op))
     (q : ℕ → Fin (Delta + 1) → ℝ)
-    (hstep : ∀ n t, q n t.succ = q n t.castSucc + node.whole.model.demand -
+    (hstep : ∀ n t, q n t.succ = q n t.castSucc + work -
       ∑ a, if actualSlot a = t then actualPrice a else 0)
     (hlink : ∀ n, q (n+1) 0 = q n (Fin.last Delta))
     (hbounded : ∀ n, 0 ≤ q n 0 ∧ q n 0 ≤ C) :
     OperationalClock.demand c (Fintype.card (NodeOp Base refresh word)) refreshFrequency =
-      node.whole.model.demand :=
+      work :=
   (nodeCycle base refresh word owner price hprice).realized_action_eq_phase
     (by norm_num [Delta_eq]) realize actualSlot actualPrice hclock hcharge hc q hstep hlink hbounded
 

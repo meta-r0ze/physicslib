@@ -53,3 +53,10 @@ of these premises remains open for KA and hadrons; see `tools/hadron_action_repo
   dynamics before supplying `DecayChannel` inputs; see Decay's TODO.
 - FC's coefficient applications must derive their physical work lists and shared currency
   for `MinimumMargin` / `LedgerSigns`; see `CoefficientPremises.workList` and FC's TODO.
+
+
+Applications of `CompositeExecution.WithStationaryParts` must derive physical ownership and
+clock/currency identification of the attached stationary accounts. Shared host resources need
+a joint allocation rather than added duplicate intake. A stationary reference used in the
+host's encoding needs a physical metadata/reference map; the attachment preserves existing
+host labels and does not automatically permit borrowing stationary slack for host overload.

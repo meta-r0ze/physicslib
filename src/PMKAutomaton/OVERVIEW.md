@@ -232,7 +232,8 @@ complement. The accounts are disjoint and total 32 (`reference_account`, `remain
 Physical reference, record, interface and whole operations are not proved to be exhausted
 by that inventory. Every reference quota remains possible under resource bookkeeping.
 
-`action_eq_demand` specializes the generic bridge to the node whole model's demand.
+`action_eq_work` specializes the generic bridge to explicitly arriving physical work;
+it does not require selecting a node whole generator.
 It derives the global operational-action equality from a calibrated uniform primitive price,
 a bijection to the actual complete primitive inventory, matching slot/charge equations, and
 a repeating bounded debt receiving that demand on the same clock. The inventory bijection
@@ -338,29 +339,37 @@ PMAction algebra. `SharedFlip` is an FC mass-rate reading. KA keeps its
 geometry and clock instances, with imports from the canonical owners.
 
 
-## Concrete node construction boundary
+## H-independent node laws and stationary reference
 
-The construction attempt after `534c9fe` is recorded in `tools/node_execution_report.md`,
-including separate whole/class pillar columns, interface table and the full TODO walk.
-No physical `NodeExecution.node` is selected by current service/boundary data. The three
-class labels have not been identified with three occupied positive eigenmodes; service
-opportunities and the pi-Delta line ceiling do not give their Hamiltonians or energies.
+The earlier construction boundary in `tools/node_execution_report.md` is superseded as a
+prerequisite: response and schedule geometry do not require selecting H, a mode or theta.
+`tools/node_laws_report.md` contains the PMAction-to-node status table and scope distinctions.
 
-`ChiralityConvention.physicalBackground_kernel` and `ModeRecord.stationary_fixed` show that
-the maintained reference stays fixed at the calibrated root tick. It has zero eigenphase,
-whereas `ModeRecord.modeRecord` requires strictly positive E*tau and reads a model with
-positive drift. Active reference repair needs its own coupled update and ownership;
-stationary support alone cannot instantiate that positive-drift six-pillar record.
-This does not determine that the reference uses extra lines or an extra subsystem.
+| Result | Lean object | Scope |
+| --- | --- | --- |
+| Stationary reference / repair capacity | `NodeLaws.reference_persists`, `reference_service_iff` | Canonical VacuumCell(1,0); loaded n-line service persists iff w<=n*pi |
+| Stationary parts | `CompositeExecution.WithStationaryParts`, `NodeLaws.withReference_persists` | Reuses host whole/binding/Interface; disjoint additional stationary accounts; no forced Map/Protocol |
+| Unitary response | `NodeLaws.response`, `reference_response`, `hermitian_response` | Every admitted U/H; fixed reference has zero displacement; controlled kinetic remainder reuses Main |
+| Born constraints | `born_rows`, `born_columns`, `born_reference_column`; NodeRecord nonnegativity | Doubly stochastic transfer probabilities; no chosen generator or absolute phase |
+| Schedule ledger | `ledger` via WeakField available/clockSpeed | 43 slots, 32 active, 11 free; residual availability 11/43, not refresh frequency or physical speed |
+| Forward opportunity order | `serviceTime`, `service_gaps`, `service_successor`, `service_next_cycle` | Actual active slots in absolute root time, with Nat's causal preorder |
+| Temporal ring response | `ring_lap_const`, `ring_source_neutral` | Reuses ResponseLaw on symmetric successor adjacency; no spatial field or transport law inferred |
 
-`NodeAction.branch_phase_invariant` proves Born readings cannot fix absolute phase.
-RestExecution's site-cell Margin is not yet registration tolerance, and its scalar Map
-reference is not automatically the physical wall reference. Thus whole demand=walk phase,
-whole line count, concrete interface capacity fit and K2 tolerance remain open alongside
-K1 pricing and K3 class-1 order. The generic NodeAction bridge remains unchanged until an
-actual collective readout/update supplies theta. The same requirement applies to a nucleon
-whole; inserting its desired mass phase into a rest model would not derive that readout.
+NodeBoundary's reference-wall coupling permits either a separately owned stationary part or a
+shared binding reference; it does not select ownership. Sites-wall and three-class amplitude
+spaces still need a physical lift before wall support becomes transfer-matrix constraints.
+Zero-leg class 0 is not forced to have identity U or zero total action. Spatial Margin is not
+registration tolerance; stationary reference admission does not itself derive active repair.
+The attachment retains the host label reference and cannot automatically use stationary
+slack to repair an overloaded host. A shared resource/metadata extension remains open.
 
-`tools/node_execution_tests.py` tests these ambiguities before Lean; the targeted
-`tools/check_node_execution.lean` checks the actual stationary background, clock and relevant
-proof dependencies. No new physical price or phase is inferred from those tests.
+`NodeAction.action_eq_work` replaces the retired action_eq_demand: the old composite argument
+was used only to project its arbitrary whole demand. Arriving work is now explicit, with the
+same realized inventory, calibrated charge, clock, local phase/service debt and boundedness
+premises. The universal unitary response and stationary service account coexist with that
+bill without selecting H or theta. ReserveSelection still requires persistent cheaper supply
+alternatives and the conserved-reserve/debt identification.
+
+Class-1 event placement remains open: actual opportunity adjacency does not identify entry
+and exit events or break the service naming/booking ambiguity. Choosing an H is not needed
+for the capacity/order results above. The same division applies to a nucleon whole.
