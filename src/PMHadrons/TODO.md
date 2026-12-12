@@ -22,6 +22,14 @@ defined per part (§0 item 1(d)).
 
 ## 2. Capacity Partitioning
 
+- **Closed hold reading.** The vacuous global admission premise is repaired:
+  `ClosedHold.admitted_covers` and FC `forced_fresh_bounded` give fresh regulation through
+  `topTier`, keeping only `TierPersistence` explicit. The bounded coverage follows from the
+  specified `admitted` and support dimensions. Still derive the physical identification of
+  `Closes` with an owned spherical boundary and the actual displacement/update law:
+  `no_flux_admissible` proves zero-incident transfer admissibility, not independent boundary
+  displacements. Support typing alone supplies exclusions, not a noise law.
+
 - **Meson hold and spin.** Left: (a) the kaon ledgers (`HadronForm.kaonPlus_template`,
   `kaon0_template`) book the strange step (`PMHadronConstants.Units.strangeStep`, 175.1 MeV) but
   name no spin term; `SpinFlip.kaon_eq` has one, `(27/4)(1 − r)` lines (167.1 MeV). Find where that
@@ -61,18 +69,29 @@ defined per part (§0 item 1(d)).
   from the whole do not fix it. Two tests: heavy share = meson − light share (data over prediction
   D 1.14, D_s 1.22, B 1.16, B_s 1.26), and each part = its FC row plus half the binding (K 0.39,
   D 1.41, D_s 1.76, B 1.04, B_s 1.46, J/ψ 4.3). Both fail, and a whole-share price also conflicts
-  with "Magnetic inertia" below (`Σ_c − Λ_c` equals the nucleon's light flip, so the price goes with
-  each part's own scale, not a share). The open question is that scale: the price uses a part's
-  own mass (the moment `1/m`, a borrowed reading), but a part has no mass reading of its own (FC
+  with "Magnetic inertia" below (the spin-averaged `Σ_c − Λ_c` is near the nucleon's light flip,
+  rejecting the tested whole-share suppression without selecting an own-mass law). The open question is that scale: the price uses a part's
+  own mass (the moment `1/m`, a borrowed reading), but a part has no isolated mass reading (FC
   `ReadoutScale`). Derive what in a part's record sets the occupancy of its held-orientation levels
   (`PairSubRecord`, `CapacityPartitioning.occupied_le_reserved`) before trying another scaling rule.
+- **FC-row occupation tests (2026-12-12).** `tools/spin_level_occupancy.py` tests nine stated
+  demand/line-count readings on all meson and baryon steps, plus the existing signed Omega ledger.
+  No rule survives. Faster-part inverse drift gets heavy-part-only dependence but gives D*−D
+  41.6 and B*−B 9.1 MeV (comparisons 142 and 45.4); a ratio of FC demands gives K*−K 22.8
+  (398). Integer counts 1, 2, 15, 69 for l, s, c, b are only minimal aggregate-capacity readings,
+  not derived internal phase spectra. A universal additive pair price predicts identical Σ*−Σ
+  and Ξ*−Ξ (191 versus 215 in the comparison). Derive the orientation's own drift/demand and
+  service allocation, including the spectator or a spin-dependent whole term. Neither Margin
+  nor Governor currently supplies that map. Stop formula guessing; no new Lean occupation law.
 - **Magnetic inertia.** In place as `MagneticShare` (core moments `3` and `−2 m_p/m_n`, with the
   named reading that a probe reads each part at the whole's share). Left: derive that reading from
   the interface (the parts have no mass reading of their own, FC `ReadoutScale`), and the pion
-  cloud's part in Lean. Constraint: the spin-flip price goes with each part's own mass, not the
-  whole's share (`Σ_c − Λ_c` equals the nucleon's light flip; a share would make it 7× smaller);
-  the light part `(m_p + m_n)/6` is that mass for the nucleon only. Check the moments' reading with
-  the heavy baryons.
+  cloud's part in Lean. Constraint: the spin-averaged `Σ_c − Λ_c` is approximately the nucleon's
+  light flip;
+  a whole-share suppression would make it about 7× smaller. This rejects that share reading
+  but does not prove a part has an isolated mass or selects a moment `1/m`. The light share
+  `(m_p + m_n)/6` is the nucleon's convention; derive the local orientation response. Check the
+  moments' reading with the heavy baryons.
 - **Lambda's rest (`lambda0_mev`).** Derive the `uds` reference, boundary/content and
   electromagnetic response, and binding overhead. The exported value is only hold plus covering.
   Common spin cancellation in Lambda minus N does not cancel all other rows:
@@ -161,8 +180,11 @@ defined per part (§0 item 1(d)).
   K⁰'s leak is `−χ·s₁₂`). Open readings: why the pion carries one unit share (an open composite pays
   where a closed one, the nucleon's `−1/D`, is credited?) and why K⁰ carries `−χ` half-turn shares (two
   legs?). `−χσ`, `−σ`, `Dσ`, `Dπ`, `−1/√2` remain fitted forms.
-- **π⁰'s 16 MeV.** The pion sits `16` MeV below `ρ − 9` lines; it is the only meson whose lines are
-  not full (`MesonLines.pion0_binding_holds`): place the `16` MeV there.
+- **π⁰'s 16 MeV.** Spin 0 holds no orientation and reserves none of the vector's spin levels.
+  This removes a spin demand but does not determine the pion's other occupied lines. The
+  isospin-mean ρ−π comparison exceeds 9 lines by about 16 MeV (π⁰ alone by about 19 MeV).
+  Derive the difference in binding/reference/boundary or the vector transition readout;
+  `MesonLines.pion0_binding_holds` alone does not allocate that residual.
 - **Flavor-neutral mesons.** Vector `q q̄` pairs cannot annihilate into one colour field quantum
   (colour), so ω ≈ ρ and φ is pure `s s̄`, as data show; pseudoscalars mix (η, η′). One annihilation
   amplitude with `SpinFlip`'s η_s (`762`) does not give both η and η′ (`tools/spin_scaling_tests.py`);

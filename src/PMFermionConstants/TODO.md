@@ -3,6 +3,13 @@
 Rows and their status are in [OVERVIEW](OVERVIEW.md) ("Rows"). The lepton rows have no `model`
 premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder named premises).
 
+## Admission in composite applications
+
+- Derive the physical displacement law when a composite truncates the tier range. The generic
+  bounded forcing theorem is available; the closed-boundary identification and admission reading
+  are tracked in PMHadrons TODO §2. Geometric support typing alone is not independent displacement
+  admission.
+
 ## Rows
 
 - **Neutrino rows.** No E8 mass row (`MassHop` reads the charged rows). Physics has only

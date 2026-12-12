@@ -18,15 +18,15 @@ quarks (`quark_pair_held_on_three`), 9 for a quark and an antiquark
 (`quark_antiquark_held_on_nine`). Colour-blindness (`hblind`) is the one hypothesis; it is KA's
 result read on the pair. Two colour singlets have one state (`singletPairStates`).
 
-**At what price per state.** Each of the N held states is a distinct record the whole reads alike,
-so N ≥ 2 states need N levels (`held_states_need_levels`). A record's level is its line
-(`ModeRecord.single_line_iff`), so N lines. One state needs no separating level and stays a contact
-share of an existing line (atoms, nuclear links: `singlet_pair_contact`). The reading that a level is
-a line is the one remaining cited reading (PMFermionConstants `MassHop.distinct_levels`). A part's
-held orientation is its moment, which scales as `1/m` (PMHadrons `MagneticShare`), so a pair's price
-carries `rᵢ rⱼ`, each part's light mass over its own mass (`flipPrice`). An atom's binding fits inside
-one line (PMAtoms `HydrogenInterface.binding_in_one_line`): there the flip is a contact share of a
-line (PMAtoms `Hyperfine`), not whole lines; so is a nuclear link's.
+**Reservation versus occupation.** Each of the N held states is a distinct record the whole reads
+alike, so an injective encoding needs at least N levels (`held_states_need_levels`). Reading a
+level as a line reserves N lines. This does not fill them: Capacity Partitioning bounds occupation
+by reservation (`occupied_le_reserved`) but does not select the pair's orientation demand.
+`flipPrice` retains the proposed product `rᵢ rⱼ`, motivated by a borrowed moment `1/m` reading;
+its algebraic identities are not a pillar derivation of that product. The drift, service schedule
+and allocation of a multi-line part's orientation record remain open (PMHadrons TODO §3;
+`tools/spin_level_occupancy.py`). A single colour-singlet state needs no separating metadata
+(`singlet_pair_contact`); the physical contact price is still an application input.
 
 * `baryon_flip`: one light flip in a baryon is `3` lines; `meson_flip`: in a meson, `9` lines;
   `meson_over_baryon`: `3`.
@@ -95,8 +95,8 @@ flavor content only flips matter; across contents the credit of the spin-0 pairs
 (PMHadrons `SpinFlip`). -/
 noncomputable def unitPrice (states : ℕ) (line rᵢ rⱼ : ℝ) : ℝ := (states : ℝ) * line * rᵢ * rⱼ / 4
 
-/-- **The price of one flip** with full lines: one line per held state, scaled by the parts' mass
-ratios `rᵢ = m_l/mᵢ`. -/
+/-- **The proposed price of one flip**: reserved lines times the product reading
+`rᵢ rⱼ`. The pillars do not derive this occupation fraction. -/
 def flipPrice (states : ℕ) (line rᵢ rⱼ : ℝ) : ℝ := (states : ℝ) * line * rᵢ * rⱼ
 
 theorem flipPrice_eq_four_units (states : ℕ) (line rᵢ rⱼ : ℝ) :

@@ -12,19 +12,17 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   binding Protocol and capacity value are Hadrons items. For colour, the overhead's bound is
   `AreaLawInput`.
 
-- **The pair-flip readings (task 0).** `PairSubRecord` prices one spin flip of a pair as one line
-  per colour state it holds its orientation on (3 for two quarks, 9 for a quark and an antiquark),
-  with no fitted input; the hadron rows are within 0.1–7% (PMHadrons `SpinFlip`). Two readings to
-  derive: (a) a hadron's binding lines are full, so each held state needs a line of its own (from
-  `ModeRecord.single_line_iff` and PMHadrons `MesonLines`); (b) (tracked with FC's stream map in KA TODO, "Stream binding") the pair holds its orientation on
-  every colour state exchange allows, because it holds no colour reading (`StateIdentity`, KA
-  `ColourMap`). The switch between the regimes is one rule (PMHadrons `MesonLines.held_state_fits`,
-  `held_state_new_line`): a held state inside the lines' slack is a contact share (PMAtoms
-  `Hyperfine`), one past it takes one more line. Reading (a) is then: a hadron's held state exceeds
-  its slack (π⁰'s is about 6 electron masses).
-  Retired with this: the density route (three carriers with a colour field between them gave the
-  pair quantities about 4× short; the string costs about 1.5 GeV, `tools/three_carrier_string_dirac.py`)
-  and the identical-carrier distinction reading (it gives ρ = π).
+- **The pair-flip occupation reading.** `PairSubRecord.held_on_all_colours` gives 3/9 held
+  states under colour-blindness; injective encoding needs at least that many levels. Reading each
+  level as a line reserves capacity, not full occupation (`CapacityPartitioning.capacity_of_levels`,
+  `occupied_le_reserved`). Derive the held orientation's drift, demand and per-colour service from
+  the admitted update, including a multi-line part, before selecting its occupation. The product
+  in `flipPrice` remains a borrowed moment reading. Cheap FC-row tests of demand ratios, inverse
+  demand, integer line counts and unused capacity all fail across mesons and baryons
+  (`tools/spin_level_occupancy.py`, report beside it). None is promoted to a new Lean price.
+  A universal additive pair-only price also forces Σ*−Σ = Ξ*−Ξ with the existing spin weights;
+  derive an environment-dependent execution or an additional spin-dependent whole term.
+  The single-state encoding result leaves contact occupation unspecified.
 
 ## Open in the continuum, finite on the substrate
 

@@ -654,9 +654,11 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
   `quarkAntiquarkPairStates` `9`, `singletPairStates` `1`; `held_on_all_colours` accepts every
   colour-blind candidate, with `quark_pair_held_on_three` and `quark_antiquark_held_on_nine`;
   `held_states_need_levels` forces N levels for N ≥ 2 held states, with `meson_needs_nine`,
-  `baryon_needs_three`, and `singlet_pair_contact` for one state; one line per level, `flipPrice`;
+  `baryon_needs_three`, and `singlet_pair_contact` for one state; a line per level is
+  reserved capacity, while `flipPrice` retains the unproved product occupation reading;
   `baryon_flip` 3 lines, `meson_flip` 9, `delta_minus_nucleon_lines` `9/2`; hadron rows in
-  PMHadrons `SpinFlip`).
+  PMHadrons `SpinFlip`). FC-row drift/line-count candidates fail the meson and baryon
+  comparisons (`tools/spin_level_occupancy.py`); the orientation demand and service law are missing.
 - **Colour inside a hadron:** `ColourSinglet` (the three-carrier singlet has zero mean colour
   source), with `FlatPersistence`: no colour field on spin at leading order.
 - **Loop normalization:** `LoopMeasure` (the 4D measure gives `(α/4π)ln(M²/μ²)`), used by

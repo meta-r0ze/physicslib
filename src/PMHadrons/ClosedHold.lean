@@ -6,22 +6,24 @@ import PMFermionConstants.RegulationForcing
 # The closed hold: tier-indexed regulation and the one-cycle area cone
 
 This module gives the composite its own FC `SupportRule` instance. Regulation is tier by tier
-(FC `RegulationForcing.forced_fresh`): every composite regulates configuration at tier 1; owning the
-sphere (`NucleonInterface.no_flux_admissible`) admits the boundary at tier 2. A closed composite
-reaches dimension 2; an open one stops at 1.
+(FC `RegulationForcing.forced_fresh_bounded`): every composite regulates configuration at tier 1;
+the specified closed-boundary cutoff admits tier 2. Zero-flux transfer is compatible with this
+reading (`NucleonInterface.no_flux_admissible`); it does not derive a displacement law.
+A closed composite reaches dimension 2; an open one stops at 1.
 
 * `topTier x`: 2 for a closed composite, 1 for an open one.
 * `admitted x`: the geometrically supported displacements up to `topTier x`.
 * `regulates x`: the fresh tier layer: unit at 0, configuration at 1, boundary at 2 for a closed
   composite.
 * `regulates_support`: the composite's regulation satisfies FC's `SupportRule`.
-* `regulates_forced`: under the cited `SupportedDisplaceable` and `TierPersistence` readings,
-  `fresh` at tier `n` is the dimension-`n` layer.
+* `regulates_forced`: under `TierPersistence`, `fresh` at each tier up to `topTier x` is the
+  dimension-`n` layer; bounded displacement admission is proved from `admitted`.
 * `closed_hold_card`: the dimension-2 held region of one cycle is FC's `Localization.held` at tier
   2, the area cone `{t < Δ, |x| ≤ t}`, with `Δ²` events.
 
-Cited reading: `TierPersistence` (as in FC). `SupportedDisplaceable` is kept explicit because
-`admitted x` stops above `topTier x`; the forcing in the text covers the tiers in that range.
+Cited reading: `TierPersistence` (as in FC). The cutoff and geometric support are encoded in
+`topTier` and `admitted`; bounded coverage follows by unfolding them. No-flux admissibility
+motivates the closed-boundary reading but does not prove full independent displacement admission.
 -/
 
 noncomputable section
@@ -87,33 +89,36 @@ theorem regulates_support (x : Composite) :
     rw [hz] at hc
     simp at hc
 
-/-- **The fresh regulated set at each tier.** Under the cited `SupportedDisplaceable` and
-`TierPersistence` readings, FC's forcing gives the dimension-`n` layer. -/
-theorem regulates_forced (x : Composite) (n : ℕ)
-    (ha : SupportedDisplaceable geometricDimension (heldDim x) (admitted x))
+/-- Every supported displacement is admitted through the composite's top tier.
+This is coverage of the specified support, not a derivation of the physical cutoff. -/
+theorem admitted_covers (x : Composite) (n : ℕ) (hn : n ≤ topTier x) :
+    eligible geometricDimension (heldDim x) n ⊆ admitted x n := by
+  unfold admitted
+  rw [if_pos hn]
+  exact fun _ hc => hc
+
+/-- **Fresh regulation at an admitted tier.** No admission above the target tier is required. -/
+theorem regulates_forced (x : Composite) (n : ℕ) (hn : n ≤ topTier x)
     (hp : TierPersistence channels (regulates x) (admitted x)) :
     fresh channels (regulates x) n =
       Finset.univ.filter (fun c => geometricDimension (kind c) = n ∧ c ∉ channels) := by
   have hd : ConeDimensionIdentification (heldDim x) := fun _ => rfl
-  exact forced_fresh hd (regulates_support x) ha hp n
+  exact forced_fresh_bounded hd (regulates_support x) n
+    (fun m hm => admitted_covers x m (hm.trans hn)) hp
 
 /-- **At tier 2 a closed composite's fresh set is the boundary layer.** -/
 theorem closed_regulates_boundary {x : Composite} (hx : Closes x)
-    (ha : SupportedDisplaceable geometricDimension (heldDim x) (admitted x))
     (hp : TierPersistence channels (regulates x) (admitted x)) :
     fresh channels (regulates x) 2 =
       Finset.univ.filter (fun c => geometricDimension (kind c) = 2 ∧ c ∉ channels) :=
-  have _ : Closes x := hx
-  regulates_forced x 2 ha hp
+  regulates_forced x 2 (by simp [topTier, hx]) hp
 
 /-- **At tier 1 an open composite's fresh set is the configuration layer.** -/
 theorem open_regulates_configuration {x : Composite} (hx : ¬ Closes x)
-    (ha : SupportedDisplaceable geometricDimension (heldDim x) (admitted x))
     (hp : TierPersistence channels (regulates x) (admitted x)) :
     fresh channels (regulates x) 1 =
       Finset.univ.filter (fun c => geometricDimension (kind c) = 1 ∧ c ∉ channels) :=
-  have _ : ¬ Closes x := hx
-  regulates_forced x 1 ha hp
+  regulates_forced x 1 (by simp [topTier, hx]) hp
 
 /-- **A closed composite reaches dimension 2.** -/
 theorem closes_holds_area {x : Composite} (hx : Closes x) : topTier x = 2 ∧ heldDim x 2 = 2 := by

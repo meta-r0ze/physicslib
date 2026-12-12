@@ -89,16 +89,18 @@ def covered (parent : Finset Coordinate) (increment : Increment) (n : ℕ) : Fin
 def TierPersistence (parent : Finset Coordinate) (increment admitted : Increment) : Prop :=
  ∀ n,Restores (covered parent increment n) (admitted n)
 
-/-- Exact fresh-set forcing. History is the existing nested union; repeated
+/-- Exact fresh-set forcing through the target tier. Admission is needed only at
+tiers at or below `n`, so finite composites need no displacements above their top tier. History is the existing nested union; repeated
 old coordinates do not constitute new regulation or a second payment. -/
-theorem forced_fresh {dim : Invariant → ℕ} {held : ℕ → ℕ}
+theorem forced_fresh_bounded {dim : Invariant → ℕ} {held : ℕ → ℕ}
  {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface}
  {parent : Finset Coordinate} {increment admitted : Increment}
  (hd : ConeDimensionIdentification held) (hs : SupportRule dim held surface increment)
- (ha : SupportedDisplaceable dim held admitted) (hp : TierPersistence parent increment admitted) (n : ℕ) :
+ (n : ℕ) (ha : ∀ m, m ≤ n → eligible dim held m ⊆ admitted m)
+ (hp : TierPersistence parent increment admitted) :
  fresh parent increment n=univ.filter (fun c => dim (kind c)=n ∧ c∉parent) := by
- have cov (m : ℕ) : eligible dim held m⊆covered parent increment m :=
-   fun c hc => (restores_iff_coverage _ _).1 (hp m) (ha m hc)
+ have cov (m : ℕ) (hm : m ≤ n) : eligible dim held m⊆covered parent increment m :=
+   fun c hc => (restores_iff_coverage _ _).1 (hp m) (ha m hm hc)
  have old (c : Coordinate) (hc : c∈history increment n) : dim (kind c)<n := by
    obtain ⟨m,hm,hc⟩ := mem_biUnion.1 hc
    have hb := (hs m c hc).1
@@ -113,7 +115,7 @@ theorem forced_fresh {dim : Invariant → ℕ} {held : ℕ → ℕ}
    have hnot : ¬dim (kind c)<n := by
      intro hlt
      have he : c∈eligible dim held (dim (kind c)) := by simp [eligible,hd _]
-     have hh := cov _ he
+     have hh := cov _ (by omega) he
      rcases mem_union.1 hh with hold | hnow
      · rcases mem_union.1 hold with hpar | hist
        · exact hnp hpar
@@ -123,7 +125,7 @@ theorem forced_fresh {dim : Invariant → ℕ} {held : ℕ → ℕ}
  · rintro ⟨hdim,hnp⟩
    have hnh : c∉history increment n := fun hc => by have := old c hc; omega
    have he : c∈eligible dim held n := by simp [eligible,hd n,hdim]
-   have hh := cov n he
+   have hh := cov n le_rfl he
    have hn : c∈increment n := by
      rcases mem_union.1 hh with ho | hc
      · rcases mem_union.1 ho with hpar | hist
@@ -131,6 +133,15 @@ theorem forced_fresh {dim : Invariant → ℕ} {held : ℕ → ℕ}
        · exact False.elim (hnh hist)
      · exact hc
    exact ⟨hn,hnp,hnh⟩
+
+/-- Full-tier admission specializes the bounded forcing theorem. -/
+theorem forced_fresh {dim : Invariant → ℕ} {held : ℕ → ℕ}
+ {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface}
+ {parent : Finset Coordinate} {increment admitted : Increment}
+ (hd : ConeDimensionIdentification held) (hs : SupportRule dim held surface increment)
+ (ha : SupportedDisplaceable dim held admitted) (hp : TierPersistence parent increment admitted) (n : ℕ) :
+ fresh parent increment n=univ.filter (fun c => dim (kind c)=n ∧ c∉parent) :=
+ forced_fresh_bounded hd hs n (fun m _ => ha m) hp
 
 theorem typing_unique {dim : Invariant → ℕ} (h : SupportTyping dim) : dim=geometricDimension := by
  funext i
