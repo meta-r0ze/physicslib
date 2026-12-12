@@ -2,7 +2,6 @@ import PMSubstrate.PersistenceEvents
 import PMSubstrate.PhysicalBridge
 import PMSubstrate.ImpedanceTerms
 import PMSubstrate.PersistenceCounts
-import PMHadrons.Occupancy
 import Mathlib.Tactic
 
 /-!
@@ -29,7 +28,7 @@ composite-level role:
 Everything here is E8-native; measured decay constants and lifetimes are the comparison.
 -/
 
-namespace PMHadrons.TollGovernor
+namespace PMHadronConstants.TollGovernor
 
 open Finset
 open PMSubstrate.E8Values
@@ -93,7 +92,7 @@ theorem governor_restricts {T : Type*} (B : Finset T) (keep : T → Prop) [Decid
 
 /-! ## Both pillars are already in the cell cost
 
-The composite's per-cell cost is the sum of all six pillars (`MesonMasses.geometricIndex_pillars`),
+The composite's per-cell cost is the sum of all six pillars (`PMHadrons.MesonMasses.geometricIndex_pillars`),
 so Toll and Governor are paid in every cell; the roles above are their *transition* manifestations. -/
 
-end PMHadrons.TollGovernor
+end PMHadronConstants.TollGovernor

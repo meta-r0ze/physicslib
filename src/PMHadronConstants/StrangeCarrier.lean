@@ -1,5 +1,4 @@
 import PMConstants.CarrierDirectionRegister
-import PMHadrons.Occupancy
 import PMSubstrate.TollFilters
 import Mathlib.Tactic
 
@@ -8,7 +7,7 @@ import Mathlib.Tactic
 # The strange carrier's extra occupancy is the Protocol direction count
 
 The meson ledger is `mass = n · α⁻¹ + residual`, with `n = χ` (pion) and `n = σ + χ` (kaon)
-(`MesonMasses`). `Occupancy` derived the colour-singlet base `nπ ≥ χ` from colour neutrality.
+(`PMHadrons.MesonMasses`). `PMHadrons.Occupancy` derived the colour-singlet base `nπ ≥ χ` from colour neutrality.
 This module isolates the kaon's extra `σ` and identifies it.
 
 **`σ` is the Protocol pillar's address count.** `σ = 5` is the vertex's interaction-direction
@@ -30,7 +29,7 @@ This is still a named hypothesis — the `σ` is the interaction-direction count
 already uses, so the remaining input is only "a line carrier spans the `σ` directions".
 -/
 
-namespace PMHadrons.StrangeCarrier
+namespace PMHadronConstants.StrangeCarrier
 
 open Finset
 open PMSubstrate.E8Values
@@ -86,4 +85,4 @@ theorem mesonOccupancy_eq_register (line : ℕ) :
   rw [line_register_card]
   rfl
 
-end PMHadrons.StrangeCarrier
+end PMHadronConstants.StrangeCarrier

@@ -1,4 +1,3 @@
-import PMHadrons.CompositeMasses
 import PMConstants.CurrentConstants
 import PMFermionConstants.RowTemplate
 import PMAction.LoopSeries
@@ -27,7 +26,7 @@ RGE-flow interval and `L`; model for `μ*`, the fifth-order bound and the `S_EW`
 -/
 
 noncomputable section
-namespace PMHadrons.StrongDressing
+namespace PMHadronConstants.StrongDressing
 open PMAction.LoopSeries
 
 /-- The FOPT coefficients of the massless quark-pair rate; order five is left to `c5`. -/
@@ -132,4 +131,4 @@ theorem h_bounds {a S c5 : ℝ}
     norm_num [sEW_hi] at hprod ⊢
     linarith
 
-end PMHadrons.StrongDressing
+end PMHadronConstants.StrongDressing

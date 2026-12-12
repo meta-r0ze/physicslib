@@ -44,12 +44,12 @@ comparison, not a derivation.
   **minimum-room principle** (a persistent placement holds at least `n` cells; below `n` it
   rearranges) and derives the pion's lower bound `≥ χ` from colour neutrality. A meson holds
   `χ + σ·ℓ` cells (Map base + Protocol direction count per line-tier carrier,
-  `StrangeCarrier`). A nucleon holds the `Δ²` clock events of the causal cone at unit
+  `PMHadronConstants.StrangeCarrier`). A nucleon holds the `Δ²` clock events of the causal cone at unit
   price (`NucleonBase`).
 - **Composites as executions: three nested systems and the whole.** The nucleon is a
   `PersistenceMechanics.Execution.CompositeExecution` (`NucleonInterface`). Its ledger terms belong to Paper III's
   three nested rules (Capacity Partitioning: the hold, `ClosedHold`; Reversible Encoding: the
-  reference and the covering, `SingletReference`, `NucleonBase`; Impedance Matching: the boundary
+  reference and the covering, `PMHadronConstants.SingletReference`, `NucleonBase`; Impedance Matching: the boundary
   terms) or to the whole's own pillars (Toll, Margin). OVERVIEW, "The composite as three nested
   systems".
 - **Decays** (neutron, pion, kaon widths and lifetimes, channels, emission) are in

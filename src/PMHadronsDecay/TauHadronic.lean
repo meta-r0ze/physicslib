@@ -1,4 +1,4 @@
-import PMHadrons.StrongDressing
+import PMHadronConstants.StrongDressing
 import PMElementaryParticlesDecay.Values
 import PMFlavor.Values
 import Mathlib.Tactic
@@ -10,7 +10,7 @@ The inclusive hadronic width is split by the final-state quark:
 
 `R_τ = R_ud + R_us`, with the massless parts `R_ud = 3 |V_ud|² h` and
 `R_us = 3 |V_us|² h`.  `h` is the strong dressing of one massless quark pair
-(`PMHadrons.StrongDressing.h`; `h_bounds` gives `1.207 < h < 1.226`).
+(`PMHadronConstants.StrongDressing.h`; `h_bounds` gives `1.207 < h < 1.226`).
 
 The strange channel carries the dimension-two correction of Pich--Prades,
 hep-ph/9909244, eqs. (4.1), (4.6) and (4.7):
@@ -238,21 +238,21 @@ theorem Rtau_eq_split (VudSq VusSq h δms δNP : ℝ) :
 def aMtau : ℝ := 0.313 / Real.pi
 def sEWMtau : ℝ := 1.0197
 def c5Mtau : ℝ := 0
-def hMtau : ℝ := PMHadrons.StrongDressing.h aMtau sEWMtau c5Mtau
+def hMtau : ℝ := PMHadronConstants.StrongDressing.h aMtau sEWMtau c5Mtau
 
 theorem hMtau_bounds : (1.207 : ℝ) < hMtau ∧ hMtau < 1.226 := by
   have hp : 0 < Real.pi := Real.pi_pos
-  apply PMHadrons.StrongDressing.h_bounds
+  apply PMHadronConstants.StrongDressing.h_bounds
   · unfold aMtau
     rw [div_lt_div_iff_of_pos_right hp]
-    norm_num [PMHadrons.StrongDressing.asMtau_lo]
+    norm_num [PMHadronConstants.StrongDressing.asMtau_lo]
   · unfold aMtau
     rw [div_lt_div_iff_of_pos_right hp]
-    norm_num [PMHadrons.StrongDressing.asMtau_hi]
-  · norm_num [sEWMtau, PMHadrons.StrongDressing.sEW_lo]
-  · norm_num [sEWMtau, PMHadrons.StrongDressing.sEW_hi]
+    norm_num [PMHadronConstants.StrongDressing.asMtau_hi]
+  · norm_num [sEWMtau, PMHadronConstants.StrongDressing.sEW_lo]
+  · norm_num [sEWMtau, PMHadronConstants.StrongDressing.sEW_hi]
   · norm_num [c5Mtau]
-  · norm_num [c5Mtau, PMHadrons.StrongDressing.c5Max, PMHadrons.StrongDressing.c5Estimate]
+  · norm_num [c5Mtau, PMHadronConstants.StrongDressing.c5Max, PMHadronConstants.StrongDressing.c5Estimate]
 
 /-- The model midpoint of the non-perturbative interval; the interval is the
 input, the midpoint only places the displayed value. -/

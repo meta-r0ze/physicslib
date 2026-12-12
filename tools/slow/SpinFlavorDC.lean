@@ -1,4 +1,4 @@
-import PMHadrons.SpinFlavor
+import PMHadronConstants.AxialCount
 
 /-! **Construction (slow kernel check; outside the `src/` library globs).** Check it on its own:
 `lake env lean tools/slow/SpinFlavorDC.lean`.

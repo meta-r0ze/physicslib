@@ -1,4 +1,4 @@
-import PMHadrons.TollGovernor
+import PMHadronConstants.TollGovernor
 import PMHadronsDecay.BoundStateOverlap
 import PMHadrons.Composite
 import PMElementaryParticles.TierLedger
@@ -40,26 +40,26 @@ def emissionOverlap {ι : Type*} [Fintype ι] (ψ φ : Wavefunction ι) : ℂ :=
 phase space. -/
 noncomputable def emissionWidth {ι : Type*} [Fintype ι] (ψ φ : Wavefunction ι)
     (phase : ℝ) : ℝ :=
-  PMHadrons.TollGovernor.emissionWeight * Complex.normSq (emissionOverlap ψ φ) * phase
+  PMHadronConstants.TollGovernor.emissionWeight * Complex.normSq (emissionOverlap ψ φ) * phase
 
 theorem emissionWidth_eq {ι : Type*} [Fintype ι] (ψ φ : Wavefunction ι) (phase : ℝ) :
     emissionWidth ψ φ phase =
-      PMHadrons.TollGovernor.emissionWeight * Complex.normSq (overlap ψ φ) * phase := rfl
+      PMHadronConstants.TollGovernor.emissionWeight * Complex.normSq (overlap ψ φ) * phase := rfl
 
 theorem emissionWidth_nonneg {ι : Type*} [Fintype ι] (ψ φ : Wavefunction ι) {phase : ℝ}
     (hphase : 0 ≤ phase) : 0 ≤ emissionWidth ψ φ phase := by
   unfold emissionWidth emissionOverlap
   exact mul_nonneg
-    (mul_nonneg PMHadrons.TollGovernor.emissionWeight_pos.le (Complex.normSq_nonneg _)) hphase
+    (mul_nonneg PMHadronConstants.TollGovernor.emissionWeight_pos.le (Complex.normSq_nonneg _)) hphase
 
 /-- **The composite decay is the general rate form.** `Γ = |T|²·phaseSpace` with the operator
 `T = √emissionWeight · overlap`. -/
 theorem emissionWidth_eq_partialWidth {ι : Type*} [Fintype ι] (ψ φ : Wavefunction ι) (phase : ℝ) :
     emissionWidth ψ φ phase =
-      Complex.normSq ((Real.sqrt PMHadrons.TollGovernor.emissionWeight : ℂ) * emissionOverlap ψ φ) *
+      Complex.normSq ((Real.sqrt PMHadronConstants.TollGovernor.emissionWeight : ℂ) * emissionOverlap ψ φ) *
         phase := by
   unfold emissionWidth
   rw [Complex.normSq_mul, Complex.normSq_ofReal,
-    Real.mul_self_sqrt PMHadrons.TollGovernor.emissionWeight_pos.le]
+    Real.mul_self_sqrt PMHadronConstants.TollGovernor.emissionWeight_pos.le]
 
 end PMHadronsDecay.Emission

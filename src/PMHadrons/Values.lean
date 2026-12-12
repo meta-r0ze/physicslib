@@ -1,6 +1,6 @@
 import PMHadrons.CompositeMasses
 import PMHadrons.MesonMasses
-import PMHadrons.TollGovernor
+import PMHadronConstants.TollGovernor
 import PMHadrons.HadronForm
 import PMHadrons.MagneticShare
 
@@ -26,7 +26,7 @@ export PMHadrons.CompositeMasses
   (proton neutron proton_value neutron_value protonRadius_value
     pion0 pionPlus kaon0 kaonPlus pion0_value pionPlus_value kaonPlus_value pion0_mev_value
     pionPlus_mev_value kaon0_mev_value kaonPlus_mev_value)
-export PMHadrons.TollGovernor (emissionWeight emissionWeight_pos governorPerSlot)
+export PMHadronConstants.TollGovernor (emissionWeight emissionWeight_pos governorPerSlot)
 export PMHadrons.HadronForm (lambda0_template_mev)
 export PMHadrons.MagneticShare (lambdaCore omegaCore lambdaCore_bounds omegaCore_bounds)
 

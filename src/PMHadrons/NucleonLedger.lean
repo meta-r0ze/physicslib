@@ -1,5 +1,5 @@
 import PMHadrons.ClosedHold
-import PMHadrons.SingletReference
+import PMHadronConstants.SingletReference
 import PMHadrons.NucleonInterface
 import PMSubstrate.PillarValues
 import PMFermionConstants.LightPair
@@ -113,7 +113,13 @@ theorem reference_eq_share (r : PMConstants.General.ReferenceCapacity.Grid) (f :
     (htot : ∑ i, f i = (PMFermionConstants.Localization.unitEventCost).value
       ((Finset.univ : Finset (Fin D)).biUnion fun _ => {r}))
     (i : Fin D) : reference = -f i :=
-  ((SingletReference.singlet_reference_share r f hsym htot i).2).symm
+  ((PMHadronConstants.SingletReference.singlet_reference_share r f hsym htot i).2).symm
+
+/-- The nucleon base with its `−1/D` read as the singlet reference share. -/
+theorem base_eq_share :
+    CompositeMasses.base = (Delta : ℝ) ^ 2 - Real.pi * (D : ℝ) + inverseD := by
+  unfold CompositeMasses.base inverseD
+  ring
 
 /-- The covering is the light pair's covering `2πχ`, saved. -/
 theorem covering_eq_pair : covering = -PMFermionConstants.LightPair.pairCovering := by

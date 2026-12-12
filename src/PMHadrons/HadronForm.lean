@@ -1,5 +1,5 @@
 import PMHadrons.Composite
-import PMHadrons.StrangeCarrier
+import PMHadronConstants.StrangeCarrier
 import PMFermionConstants.MassHop
 import PMHadrons.NucleonBase
 import PMHadrons.HadronRest
@@ -16,7 +16,7 @@ composite (`Composite`), so they are decided, not declared.
 
 * `lineParts`: the line-tier parts. The strange key's down-family record is tier 1 (FC
   `RowTemplate`, s row: a line), so an `s` or `sbar` constituent is a line part. The meson hold is
-  `χ + σ ℓ` cells (`StrangeCarrier.mesonOccupancy`): `pion_cells_from_parts`,
+  `χ + σ ℓ` cells (`PMHadronConstants.StrangeCarrier.mesonOccupancy`): `pion_cells_from_parts`,
   `kaon_cells_from_parts` read `ℓ` from the composite.
 * `Charged`: the composite's electric label is nonzero; the charge-load switch
   (`charged_switches`: `p`, `π⁺`, `K⁺` charged; `n`, `π⁰`, `K⁰` not), exactly the proposed ledgers
@@ -66,15 +66,15 @@ instance (x : Composite) : Decidable (Charged x) := inferInstanceAs (Decidable (
 
 /-- **The pion's hold is `χ` cells, read from its parts** (no line part). -/
 theorem pion_cells_from_parts :
-    StrangeCarrier.mesonOccupancy (lineParts pionPlus) = 2 ∧
-      StrangeCarrier.mesonOccupancy (lineParts pion0) = 2 := by
+    PMHadronConstants.StrangeCarrier.mesonOccupancy (lineParts pionPlus) = 2 ∧
+      PMHadronConstants.StrangeCarrier.mesonOccupancy (lineParts pion0) = 2 := by
   decide +kernel
 
 /-- **The kaon's address count is `χ + σ`, read from its parts** (one line part, `sbar`). The
 hold is `χ + σ/2` cells (`open_hold_eq`, `lineCost`); the other `σ/2` is the spin credit step. -/
 theorem kaon_cells_from_parts :
-    StrangeCarrier.mesonOccupancy (lineParts kaonPlus) = 7 ∧
-      StrangeCarrier.mesonOccupancy (lineParts kaon0) = 7 := by
+    PMHadronConstants.StrangeCarrier.mesonOccupancy (lineParts kaonPlus) = 7 ∧
+      PMHadronConstants.StrangeCarrier.mesonOccupancy (lineParts kaon0) = 7 := by
   decide +kernel
 
 /-- **The charge-load switch.** -/

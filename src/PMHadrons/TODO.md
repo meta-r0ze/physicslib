@@ -165,7 +165,7 @@ The OVERVIEW table "The composite as three nested systems" lists what is placed 
   Leads: (a) K⁰'s `−χπ/(ν−χ)` is `−χ·s₁₂` with `s₁₂ = π/(ν−χ)` the substrate's Cabibbo sine
   (PMAction `GenerationLabel`), and the pion's `1/(ν−χ)` is `s₁₂/π`: both may be the light–strange
   mixing read in the meson, a transfer term. (b) The nucleon's `−1/D` is one unit shared over `D`
-  colour rows (`SingletReference`); `1/(ν−χ)` has the same shape over `ν − χ` channel rows, with the
+  colour rows (`PMHadronConstants.SingletReference`); `1/(ν−χ)` has the same shape over `ν − χ` channel rows, with the
   opposite sign (an open composite pays where a closed one is credited?). Test both from scratch.
 
 ## 2. The template's switches
@@ -202,11 +202,11 @@ GeV). `StrongDressing.h_bounds` carries `μ* ∈ [m_τ, bottomRow]`; the five-lo
   `kaonPlus_binding_holds`, `pion0_binding_holds`). Nucleon: the binding Protocol and the capacity
   value (bracketed by `10 pi`, `NucleonInterface.nucleon_binding_capacity`; sufficient at `Delta`).
   The nucleon's whole is PMAction `Execution.HandoffUpdate` (proton `closed`, neutron `ofWidth`).
-- Six-pillar necessity: `MesonMasses`, `CompositeMasses`, `Occupancy` and `TollGovernor` do not
-  instantiate `PersistenceMechanics.PillarNecessity.Model` with their own dynamics. `TollGovernor`
+- Six-pillar necessity: `MesonMasses`, `CompositeMasses`, `Occupancy` and `PMHadronConstants.TollGovernor` do not
+  instantiate `PersistenceMechanics.PillarNecessity.Model` with their own dynamics. `PMHadronConstants.TollGovernor`
   is a record's Toll (boundary weight is not a duration floor) and Governor (cycle credit is not a
   bounded-feedback recurrence). `Occupancy`'s persistence predicate is supplied.
-- `StrangeCarrier`: derive the line carrier's occupation of PMConstants `CarrierDirectionRegister`;
+- `PMHadronConstants.StrangeCarrier`: derive the line carrier's occupation of PMConstants `CarrierDirectionRegister`;
   the register's cardinality alone is not a mass or a refresh duty.
 
 ## 7. Hadron spectral function (feeds three items downstream)

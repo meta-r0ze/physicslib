@@ -1,5 +1,5 @@
 import PMHadronsDecay.PionWidth
-import PMHadrons.SpinFlavor
+import PMHadronConstants.SpinFlavor
 
 /-!
 # The nucleon's axial charge: the confined carrier and its pion cloud
@@ -16,7 +16,7 @@ cloud (static source; PMHadrons OVERVIEW, "Carrier results used above").
   (`f_π` in the `130` MeV convention), with `B, B' ∈ {N, Δ}`:
   - `v_{BB'} = ⟨p↑| Σ_{ia} G^{ia} P_B G³³ P_{B'} G^{ia} |p↑⟩` and `n_B = ⟨p↑| Σ G^{ia} P_B G^{ia} |p↑⟩`,
     exact rationals on the 64 three-carrier states (`vNN`, `vND`, `vDD`, `nN`, `nD`;
-    `norm_total`: `n_N + n_Δ = 57/16`, `SpinFlavor.sumG2_proton`; `degenerate_check`: with equal
+    `norm_total`: `n_N + n_Δ = 57/16`, `PMHadronConstants.SpinFlavor.sumG2_proton`; `degenerate_check`: with equal
     denominators the bracket is `−⟨G³³⟩/2`, the double commutator of `SpinFlavor`);
   - `J_{BB'} = (1/4π²) ∫ k⁴ s(k)² / (ω (ω + Δ_B)(ω + Δ_{B'})) dk` (MeV²), `s` the carrier's
     spin form factor, `ω² = k² + m_π²`, `Δ_N = 0`, `Δ_Δ = 9/2` lines `= 310.6` MeV

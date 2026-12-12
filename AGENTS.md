@@ -125,7 +125,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Fermion masses (Tier Ladder rows) | PMFermionConstants | `RowTemplate.row`, `Values` (`muon`, `tau`, quark ratios). The only mass definition. |
 | Decay widths and lifetimes, decay transitions | PMElementaryParticlesDecay | `Values`, `MuonDecay`, `MuonTransition` |
 | Generation change, CKM/mixing | PMFlavor | `CKM`, `FlavorCurrent`, `Values` |
-| Per-line and per-part hadron constants | PMHadronConstants | `Units` (`line`, `upkeep`, `strangeStep`, `inverseD`), `AxialCount` |
+| Per-line and per-part hadron constants | PMHadronConstants | `Units` (`line`, `upkeep`, `strangeStep`, `inverseD`), `AxialCount`, `SpinFlavor`, `SingletReference`, `TollGovernor`, `StrangeCarrier`, `StrongDressing` |
 | Composite masses, nucleon interface | PMHadrons | `CompositeMasses`, `NucleonInterface`, `Particle.mass`, `Values` |
 | Hadron decays (neutron, pion, kaon widths and lifetimes) | PMHadronsDecay | `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |

@@ -1,10 +1,7 @@
-import PMFermionConstants.Values
 import PMHadronConstants.AxialCount
-import PMHadrons.MesonMasses
 import Mathlib.Tactic
 
-/-! **Construction.** The three-carrier spin–flavor algebra behind the nucleon's pion dressing,
-and the Margin signs of the persistent hadrons.
+/-! **Construction.** The three-carrier spin–flavor algebra behind the nucleon's pion dressing.
 
 Three carriers in one spatial orbital, each with a spin bit and a `u/d` label, symmetric in
 spin ⊗ label (`AxialCount`), span the nucleon (`S = I = ½`) and the Δ (`S = I = 3/2`). With
@@ -16,12 +13,9 @@ spin ⊗ label (`AxialCount`), span the nucleon (`S = I = ½`) and the Δ (`S = 
   nucleon-only cubic term) are in `tools/slow/SpinFlavorDC.lean`, kept out of the default build
   because the kernel computation is slow (`lake env lean tools/slow/SpinFlavorDC.lean`).
 
-* `neutron_margin_pos`, `pion_margin_pos`: the neutron lies above `p + e` and the charged pion
-  above the muon (E8 masses, `m_e` units), so both persist against strong decay and decay only
-  through the Toll boundary (`PMHadrons` OVERVIEW, "Six pillars at the hadron level").
 -/
 
-namespace PMHadrons.SpinFlavor
+namespace PMHadronConstants.SpinFlavor
 open PMHadronConstants.AxialCount
 
 /-! ## `Σ G²` from carrier swaps
@@ -71,19 +65,4 @@ theorem sumG2_proton : sumG2 protonLit = smul (57 / 16) protonLit := by decide +
 /-- **`Σ G² = 33/16` on the Δ** (`u↑u↑u↑`). -/
 theorem sumG2_delta : sumG2 (ket3 0 0 0) = smul (33 / 16) (ket3 0 0 0) := by decide +kernel
 
-/-! ## Margin signs -/
-
-/-- **The neutron lies above `p + e`** (`m_n − m_p − m_e > 0`, `m_e` units). -/
-theorem neutron_margin_pos : 1 < CompositeMasses.neutron - CompositeMasses.proton := by
-  have hn := CompositeMasses.neutron_value
-  have hp := CompositeMasses.proton_value
-  linarith [hn.1, hp.2]
-
-/-- **The charged pion lies above the muon** (`m_π − m_μ > 0`, `m_e` units). -/
-theorem pion_margin_pos :
-    PMFermionConstants.Values.muon < CompositeMasses.pionPlus := by
-  have hπ := CompositeMasses.pionPlus_value
-  have hμ := PMFermionConstants.Values.muon_value
-  linarith [hπ.1, hμ.2]
-
-end PMHadrons.SpinFlavor
+end PMHadronConstants.SpinFlavor

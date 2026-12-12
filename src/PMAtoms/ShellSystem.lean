@@ -299,19 +299,19 @@ def shellEmissionOverlap {ι : Type*} [Fintype ι] (ψ φ : PMHadronsDecay.Bound
 
 /-- **The shell emission boundary is the Toll**: weight `emissionWeight = tollTerm`. -/
 theorem shellEmissionWeight_eq :
-    PMHadrons.TollGovernor.emissionWeight = PMSubstrate.tollTerm PMSubstrate.baseline := rfl
+    PMHadronConstants.TollGovernor.emissionWeight = PMSubstrate.tollTerm PMSubstrate.baseline := rfl
 
-theorem shellEmissionWeight_pos : 0 < PMHadrons.TollGovernor.emissionWeight :=
-  PMHadrons.TollGovernor.emissionWeight_pos
+theorem shellEmissionWeight_pos : 0 < PMHadronConstants.TollGovernor.emissionWeight :=
+  PMHadronConstants.TollGovernor.emissionWeight_pos
 
 theorem shellEmissionBoundary_card :
-    Fintype.card PMHadrons.TollGovernor.EmissionBoundary = 334 :=
-  PMHadrons.TollGovernor.emissionBoundary_card
+    Fintype.card PMHadronConstants.TollGovernor.EmissionBoundary = 334 :=
+  PMHadronConstants.TollGovernor.emissionBoundary_card
 
 /-- The shell emission width: `Toll × |overlap|² × phase` — a single-particle de-excitation. -/
 noncomputable def shellEmissionWidth {ι : Type*} [Fintype ι]
     (ψ φ : PMHadronsDecay.BoundStateOverlap.Wavefunction ι) (phase : ℝ) : ℝ :=
-  PMHadrons.TollGovernor.emissionWeight * Complex.normSq (shellEmissionOverlap ψ φ) * phase
+  PMHadronConstants.TollGovernor.emissionWeight * Complex.normSq (shellEmissionOverlap ψ φ) * phase
 
 theorem shellEmissionWidth_nonneg {ι : Type*} [Fintype ι]
     (ψ φ : PMHadronsDecay.BoundStateOverlap.Wavefunction ι) {phase : ℝ} (hphase : 0 ≤ phase) :
@@ -324,7 +324,7 @@ theorem shellEmissionWidth_nonneg {ι : Type*} [Fintype ι]
 theorem shellEmissionWidth_eq_partialWidth {ι : Type*} [Fintype ι]
     (ψ φ : PMHadronsDecay.BoundStateOverlap.Wavefunction ι) (phase : ℝ) :
     shellEmissionWidth ψ φ phase =
-      Complex.normSq ((Real.sqrt PMHadrons.TollGovernor.emissionWeight : ℂ) *
+      Complex.normSq ((Real.sqrt PMHadronConstants.TollGovernor.emissionWeight : ℂ) *
         shellEmissionOverlap ψ φ) * phase := by
   unfold shellEmissionWidth
   rw [Complex.normSq_mul, Complex.normSq_ofReal,
