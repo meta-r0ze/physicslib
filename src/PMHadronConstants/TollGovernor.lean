@@ -1,7 +1,7 @@
-import PMSubstrate.PersistenceEvents
-import PMSubstrate.PhysicalBridge
-import PMSubstrate.ImpedanceTerms
-import PMSubstrate.PersistenceCounts
+import E8Substrate.PersistenceEvents
+import E8Substrate.PhysicalBridge
+import E8Substrate.ImpedanceTerms
+import E8Substrate.PersistenceCounts
 import Mathlib.Tactic
 
 /-!
@@ -23,64 +23,64 @@ open; the names of the constants do not assign a pillar to an unconstructed whol
 namespace PMHadronConstants.TollGovernor
 
 open Finset
-open PMSubstrate.E8Values
+open E8Substrate.E8Values
 
 /-! ## Toll: the composite's emission boundary -/
 
 /-- The composite's emission boundary: `χ = 2` orientations of the exposed leg times
 `R_M − σ = 167` target addresses that avoid its own `σ` embedded addresses. It is the Toll event. -/
-abbrev EmissionBoundary := PMSubstrate.TollBoundaryWitness
+abbrev EmissionBoundary := E8Substrate.TollBoundaryWitness
 
 theorem emissionBoundary_card : Fintype.card EmissionBoundary = 334 := by
-  simp [EmissionBoundary, PMSubstrate.TollBoundaryWitness]
+  simp [EmissionBoundary, E8Substrate.TollBoundaryWitness]
 
 /-- The composite's emission boundary weight: the Toll term. -/
-noncomputable def emissionWeight : ℝ := PMSubstrate.tollTerm PMSubstrate.baseline
+noncomputable def emissionWeight : ℝ := E8Substrate.tollTerm E8Substrate.baseline
 
-theorem emissionWeight_eq_toll : emissionWeight = PMSubstrate.tollTerm PMSubstrate.baseline :=
+theorem emissionWeight_eq_toll : emissionWeight = E8Substrate.tollTerm E8Substrate.baseline :=
   rfl
 
 theorem emissionWeight_pos : 0 < emissionWeight := by
   rw [emissionWeight_eq_toll]
-  unfold PMSubstrate.tollTerm PMSubstrate.baseline
-  norm_num [PMSubstrate.Parameters.nodeCapacity, PMSubstrate.Parameters.resolution,
-    PMSubstrate.Parameters.embeddingDimension, PMSubstrate.Parameters.eulerCharacteristic]
+  unfold E8Substrate.tollTerm E8Substrate.baseline
+  norm_num [E8Substrate.Parameters.nodeCapacity, E8Substrate.Parameters.resolution,
+    E8Substrate.Parameters.embeddingDimension, E8Substrate.Parameters.eulerCharacteristic]
 
-/-- **The emission boundary weight is the Toll term** (`PMSubstrate.uniform_toll`). -/
+/-- **The emission boundary weight is the Toll term** (`E8Substrate.uniform_toll`). -/
 theorem emissionBoundary_weight :
-    (PMSubstrate.tollBoundaryEvent.card : ℝ) / Fintype.card PMSubstrate.TollSampleSpace =
-      PMSubstrate.tollTerm PMSubstrate.baseline :=
-  PMSubstrate.uniform_toll
+    (E8Substrate.tollBoundaryEvent.card : ℝ) / Fintype.card E8Substrate.TollSampleSpace =
+      E8Substrate.tollTerm E8Substrate.baseline :=
+  E8Substrate.uniform_toll
 
 /-- A carrier cannot be emitted into the composite's own `σ` embedded addresses: the
-non-aliasing target fraction is `(R_M − σ)/R_M = 167/172` (`PMSubstrate.TollFilters.nonaliasing_prob`). -/
+non-aliasing target fraction is `(R_M − σ)/R_M = 167/172` (`E8Substrate.TollFilters.nonaliasing_prob`). -/
 theorem emission_nonaliasing :
     (((RM : ℝ) - (sigma : ℝ)) / (RM : ℝ)) = 167 / 172 := by
-  rw [PMSubstrate.E8Values.RM_eq, PMSubstrate.E8Values.sigma_eq]
+  rw [E8Substrate.E8Values.RM_eq, E8Substrate.E8Values.sigma_eq]
   norm_num
 
 /-- The self-aliasing fraction a boundary transition must avoid, `σ/R_M = 5/172`. -/
 theorem emission_self_aliasing : ((sigma : ℝ) / (RM : ℝ)) = 5 / 172 := by
-  rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.RM_eq]
+  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.RM_eq]
   norm_num
 
 /-! ## Uniform cycle credit (no feedback model) -/
 
 /-- **The proposed per-slot credit under explicit symmetry and total.** A `χ`-credit over the `Δ`-cycle invariant
 under the clock advance is uniform, `χ/Δ = 2/43` per slot
-(`PMSubstrate.ImpedanceTerms.governor_uniform`). -/
+(`E8Substrate.ImpedanceTerms.governor_uniform`). -/
 theorem governorPerSlot (f : ZMod 43 → ℝ) (h : ∀ i, f (i + 1) = f i)
     (htot : ∑ i, f i = 2) : ∀ i, f i = 2 / 43 :=
-  PMSubstrate.ImpedanceTerms.governor_baseline f h htot
+  E8Substrate.ImpedanceTerms.governor_baseline f h htot
 
 /-- **The specified uniform credits sum to `χ` over `Δ` slots.** -/
 theorem governorCycleTotal : (43 : ℝ) * (2 / 43) = 2 := by norm_num
 
 /-- Governor restricts: it never increases the transition count
-(`PMSubstrate.PersistenceCounts.restriction_lowers`). -/
+(`E8Substrate.PersistenceCounts.restriction_lowers`). -/
 theorem governor_restricts {T : Type*} (B : Finset T) (keep : T → Prop) [DecidablePred keep] :
     (B.filter keep).card ≤ B.card :=
-  PMSubstrate.PersistenceCounts.restriction_lowers B keep
+  E8Substrate.PersistenceCounts.restriction_lowers B keep
 
 /-! ## Both pillars are already in the cell cost
 

@@ -9,8 +9,8 @@ bounce cost of `L` legs at coupling `a`; `toll_formula`: `L a / (1 - a)`.
 noncomputable section
 namespace PMFermionConstants.CorrectionsII
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values SectorCurrency SupportDimension
-open PMConstants.RegulatoryLabels
+open Finset E8Substrate E8Substrate.E8Values SectorCurrency SupportDimension
+open E8Constants.RegulatoryLabels
 
 /-- Current support, including retained coordinates. This is not fresh(n). -/
 def restored (n : ℕ) : Finset Coordinate :=

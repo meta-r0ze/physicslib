@@ -1,4 +1,4 @@
-import PMAction.WallCoin
+import E8Action.WallCoin
 import PMKAutomaton.SpinRootFamily
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 
@@ -33,7 +33,7 @@ remain open. No mass or occupancy law is inferred from symmetry alone.
 -/
 noncomputable section
 namespace PMKAutomaton.RestReversal
-open Matrix PMAction PMAction.ConcreteFermion SpinRootFamily
+open Matrix E8Action E8Action.ConcreteFermion SpinRootFamily
 open scoped Kronecker
 
 /-- A zero-momentum eigenvector of the existing homogeneous symbol. -/
@@ -63,7 +63,7 @@ def BothOuter (v : Sites → ℂ) : Prop :=
 theorem reversal_beta : reversalMatrix * WallCoin.beta8 =
     -(WallCoin.beta8 * reversalMatrix) := by
   change fromBlocks 0 PinAction.reversal PinAction.reversal 0 * fromBlocks beta 0 0 beta = _
-  simp [WallCoin.beta8,reversalMatrix,PMAction.WallRest.gradedUnitary,PMAction.WallRest.gradedMatrix,fromBlocks_multiply,
+  simp [WallCoin.beta8,reversalMatrix,E8Action.WallRest.gradedUnitary,E8Action.WallRest.gradedMatrix,fromBlocks_multiply,
     PinAction.reversal_relations.2.2.1]
   ext i j; cases i <;> cases j <;> simp
 
@@ -139,7 +139,7 @@ theorem reversal_both_outer (v : Sites → ℂ) (hv : v ≠ 0)
   have hn : z ≠ 0 := by intro h; simp [h] at hz
   have hl := congrArg (fun w : Sites → ℂ => fun i => w (.inl i)) he
   have hr := congrArg (fun w : Sites → ℂ => fun i => w (.inr i)) he
-  simp only [reversalMatrix, PMAction.WallRest.gradedUnitary, PMAction.WallRest.gradedMatrix,
+  simp only [reversalMatrix, E8Action.WallRest.gradedUnitary, E8Action.WallRest.gradedMatrix,
     ite_true, fromBlocks_mulVec, zero_mulVec, zero_add, add_zero, Sum.elim_inl,
     Sum.elim_inr] at hl hr
   constructor

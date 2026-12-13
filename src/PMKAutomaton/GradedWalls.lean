@@ -1,10 +1,10 @@
 import PMKAutomaton.SpinRootFamily
-import PMAction.WallRest
+import E8Action.WallRest
 
 /-!
 # The E8 spin cover acting on the shared domain-wall Hamiltonian
 
-PMAction.WallRest owns the generic block covariance, locking operator,
+E8Action.WallRest owns the generic block covariance, locking operator,
 projector-supported directed hop and mass spectrum. This module only proves
 that the existing PositiveCover implements that block action, transforms
 the actual clock Clifford coordinates, and preserves locking. At zero
@@ -13,7 +13,7 @@ The reversing group's beta action needs its separate physical test.
 -/
 noncomputable section
 namespace PMKAutomaton.GradedWalls
-open Matrix PMAction ConcreteFermion AlignedSpinLift ClockSymmetry WallRest
+open Matrix E8Action ConcreteFermion AlignedSpinLift ClockSymmetry WallRest
 
 theorem graded_preserves_locking (p : PositiveCover) :
     (gradedDoubled p).val*locking = locking*(gradedDoubled p).val := by

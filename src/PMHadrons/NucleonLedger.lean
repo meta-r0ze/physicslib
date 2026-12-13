@@ -1,9 +1,9 @@
 import PMHadrons.ClosedHold
 import PMHadronConstants.SingletReference
 import PMHadrons.NucleonInterface
-import PMSubstrate.PillarValues
+import E8Substrate.PillarValues
 import PMFermionConstants.LightPair
-import PMAction.PairSubRecord
+import E8Action.PairSubRecord
 import PMHadronConstants.Units
 
 /-!
@@ -45,7 +45,7 @@ lattice `4.60(20)`).
 
 noncomputable section
 namespace PMHadrons.NucleonLedger
-open PMSubstrate.E8Values
+open E8Substrate.E8Values
 open PMHadronConstants.Units
 
 /-- System 1, Capacity Partitioning: the closed hold, `Δ²` events. -/
@@ -59,16 +59,16 @@ def covering : ℝ := -(Real.pi * (D : ℝ))
 
 /-- System 3, Impedance Matching: the boundary terms (named; the coefficient is open). -/
 def boundary : Nucleon → ℝ
-  | .proton => -(PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ)))
+  | .proton => -(E8Constants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ)))
   | .neutron => (sigma : ℝ) / 2
 
 /-- System 1, Capacity Partitioning: the binding's overhead, Toll legs and Margin (named), as the
 muon's binding overhead is its row's Toll and Margin (FC `RowRecord.muonBinding_eq`). -/
 def binding : Nucleon → ℝ
-  | .proton => (sigma : ℝ) * PMSubstrate.tollTerm PMSubstrate.baseline -
-      PMSubstrate.marginTerm PMSubstrate.baseline / (chi : ℝ)
-  | .neutron => ((sigma : ℝ) - (chi : ℝ)) * PMSubstrate.tollTerm PMSubstrate.baseline -
-      PMSubstrate.marginTerm PMSubstrate.baseline
+  | .proton => (sigma : ℝ) * E8Substrate.tollTerm E8Substrate.baseline -
+      E8Substrate.marginTerm E8Substrate.baseline / (chi : ℝ)
+  | .neutron => ((sigma : ℝ) - (chi : ℝ)) * E8Substrate.tollTerm E8Substrate.baseline -
+      E8Substrate.marginTerm E8Substrate.baseline
 
 /-- The binding row's overhead per tick. Like the muon's overhead
 (`PMFermionConstants.RowRecord.muonBinding_eq`), it consists of Toll and Margin terms.
@@ -80,27 +80,27 @@ def nucleonBinding (n : Nucleon) : ℝ := binding n / (Delta : ℝ)
 /-- The proton and neutron overheads per tick, expanded from their binding rows. -/
 theorem nucleonBinding_eq (n : Nucleon) :
     nucleonBinding n = (match n with
-      | .proton => (sigma : ℝ) * PMSubstrate.tollTerm PMSubstrate.baseline -
-          PMSubstrate.marginTerm PMSubstrate.baseline / (chi : ℝ)
-      | .neutron => ((sigma : ℝ) - (chi : ℝ)) * PMSubstrate.tollTerm PMSubstrate.baseline -
-          PMSubstrate.marginTerm PMSubstrate.baseline) / (Delta : ℝ) := by
+      | .proton => (sigma : ℝ) * E8Substrate.tollTerm E8Substrate.baseline -
+          E8Substrate.marginTerm E8Substrate.baseline / (chi : ℝ)
+      | .neutron => ((sigma : ℝ) - (chi : ℝ)) * E8Substrate.tollTerm E8Substrate.baseline -
+          E8Substrate.marginTerm E8Substrate.baseline) / (Delta : ℝ) := by
   cases n <;> rfl
 
 /-- Both binding overheads are strictly positive at the exact substrate pillar values. -/
 theorem nucleonBinding_pos (n : Nucleon) : 0 < nucleonBinding n := by
-  cases n <;> norm_num [nucleonBinding, binding, PMSubstrate.tollTerm_val,
-    PMSubstrate.marginTerm_val, sigma_eq, chi_eq, Delta_eq]
+  cases n <;> norm_num [nucleonBinding, binding, E8Substrate.tollTerm_val,
+    E8Substrate.marginTerm_val, sigma_eq, chi_eq, Delta_eq]
 
 /-- The overhead is below one hundredth per tick for either nucleon. -/
 theorem nucleonBinding_lt (n : Nucleon) : nucleonBinding n < 1 / 100 := by
-  cases n <;> norm_num [nucleonBinding, binding, PMSubstrate.tollTerm_val,
-    PMSubstrate.marginTerm_val, sigma_eq, chi_eq, Delta_eq]
+  cases n <;> norm_num [nucleonBinding, binding, E8Substrate.tollTerm_val,
+    E8Substrate.marginTerm_val, sigma_eq, chi_eq, Delta_eq]
 
 /-- The nucleon ledger: one term per system row. -/
 def ledger (n : Nucleon) : ℝ := hold + reference + covering + boundary n + binding n
 
 /-- The hold is the tier-2 held region of one cycle. -/
-theorem hold_eq_held (shape : PMSubstrate.PersistenceCounts.CausalCones.Shape) :
+theorem hold_eq_held (shape : E8Substrate.PersistenceCounts.CausalCones.Shape) :
     hold = ((PMFermionConstants.Localization.held shape 2).card : ℝ) := by
   rw [hold, ClosedHold.closed_hold_card]
 
@@ -109,7 +109,7 @@ theorem hold_eq_sq : hold = (Delta : ℝ) ^ 2 := by
   rw [hold, NucleonBase.causalCone_eq_sq, Nat.cast_pow]
 
 /-- The reference is the singlet's share of one colour reference cell. -/
-theorem reference_eq_share (r : PMConstants.General.ReferenceCapacity.Grid) (f : Fin D → ℝ)
+theorem reference_eq_share (r : E8Constants.General.ReferenceCapacity.Grid) (f : Fin D → ℝ)
     (hsym : ∀ σ : Equiv.Perm (Fin D), ∀ i, f (σ i) = f i)
     (htot : ∑ i, f i = (PMFermionConstants.Localization.unitEventCost).value
       ((Finset.univ : Finset (Fin D)).biUnion fun _ => {r}))
@@ -211,7 +211,7 @@ theorem neutron_boundary_split :
 theorem boundary_split :
     boundary .neutron - boundary .proton =
       dContent - (protonSelfEnergyCount -
-        PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))) := by
+        E8Constants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))) := by
   simp only [boundary, dContent, protonSelfEnergyCount]
   rw [sigma_eq, D_eq, chi_eq]
   ring
@@ -234,20 +234,20 @@ Comparison (outside Lean): about `1249` MeV against `1232` (Breit–Wigner); the
 /-- Proposed held-spin occupation for three spin-½ parts, using the canonical projector sum.
 This prices the sum; it does not construct independent pair records. -/
 def spinOccupation (twoS : ℕ) : ℝ :=
-  3 * (PMAction.PairSpin.alignedPairs twoS 3 : ℝ) * line
+  3 * (E8Action.PairSpin.alignedPairs twoS 3 : ℝ) * line
 
 /-- The proposed nucleon spin occupation evaluates to `9/2` lines. -/
 theorem nucleon_spin_occupation :
     spinOccupation 1 = (9 / 2 : ℝ) * (Real.pi * (Delta : ℝ)) := by
   unfold spinOccupation line
-  rw [PMAction.PairSpin.nucleon_aligned]
+  rw [E8Action.PairSpin.nucleon_aligned]
   norm_num
 
 /-- The proposed Delta spin occupation evaluates to 9 lines. -/
 theorem delta_spin_occupation :
     spinOccupation 3 = (9 : ℝ) * (Real.pi * (Delta : ℝ)) := by
   unfold spinOccupation line
-  rw [PMAction.PairSpin.delta_aligned]
+  rw [E8Action.PairSpin.delta_aligned]
   norm_num
 
 /-- The Δ ledger: the nucleon ledger with the spin occupation raised from `9/2` to `9` lines. -/

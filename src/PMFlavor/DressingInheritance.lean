@@ -1,12 +1,12 @@
 import PMElementaryParticlesDecay.ChargedRowReadout
-import PMConstants.CarrierActions
+import E8Constants.CarrierActions
 import PMFlavor.CKMClosure
 import PMFlavor.DressingEvent
 
 /-!
 # Conditional inheritance of the spatial outlet factor
 
-The canonical reference-frame deficit is PMConstants.FlavorDressing.
+The canonical reference-frame deficit is E8Constants.FlavorDressing.
 Under the shared carrier/site axis identification, refresh_along_own_axis
 keeps the reference refresh on its own axis. The application reading assigns
 the spatial outlet scalar to charged colour-carrier transitions and leaves
@@ -30,7 +30,7 @@ No measured value is retained in this source module.
 -/
 
 namespace PMFlavor.DressingInheritance
-open PMConstants.CarrierRepresentation
+open E8Constants.CarrierRepresentation
 
 theorem refresh_along_own_axis :
     ∀ v : V, onLepton v = true → ∀ k : Fin 4, k ≠ 0 → -2 * coord v k = 0 := by

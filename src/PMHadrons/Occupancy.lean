@@ -1,4 +1,4 @@
-import PMSubstrate.OccupancyCost
+import E8Substrate.OccupancyCost
 import PMHadrons.MesonMasses
 import PMHadrons.Composite
 import PersistenceMechanics.SelectionSymmetry
@@ -29,7 +29,7 @@ Standard-Model objects do not appear here.
 
 namespace PMHadrons.Occupancy
 
-open Finset PMSubstrate.OccupancyCost
+open Finset E8Substrate.OccupancyCost
 
 /-- A placement of a carrier cohort: the finite set of substrate cells it holds. -/
 abbrev Placement (Cell : Type*) := Finset Cell

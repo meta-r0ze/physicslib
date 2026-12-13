@@ -3,7 +3,7 @@ import PMHadrons.CompositeMasses
 import PMElementaryParticlesDecay.Widths
 import PMElementaryParticles.SharedUnits
 import PMElementaryParticles.SharedUnits
-import PMSubstrate.E8Values
+import E8Substrate.E8Values
 import Mathlib.Tactic
 import PMKAutomaton.TypedModes
 
@@ -33,10 +33,10 @@ namespace PMHadronsDecay
 open PMHadrons
 open PMElementaryParticles
 
-open PMSubstrate
+open E8Substrate
 
 /-- Squared weak contact amplitude, in `m_e⁻⁴`. -/
-def weakAmplitudeSquared : ℝ := (PMConstants.Values.fermi 1) ^ 2
+def weakAmplitudeSquared : ℝ := (E8Constants.Values.fermi 1) ^ 2
 
 theorem weakAmplitudeSquared_pos : 0 < weakAmplitudeSquared := by
   unfold weakAmplitudeSquared
@@ -44,12 +44,12 @@ theorem weakAmplitudeSquared_pos : 0 < weakAmplitudeSquared := by
 
 /-- One weak transition channel: the interaction remainder `σ−χ = 3`. -/
 def weakChannelCost : ℝ :=
-  1 / (((PMSubstrate.E8Values.sigma - PMSubstrate.E8Values.chi : Nat)) : ℝ)
+  1 / (((E8Substrate.E8Values.sigma - E8Substrate.E8Values.chi : Nat)) : ℝ)
 
 theorem weakChannelCost_eq : weakChannelCost = 1 / 3 := by
   unfold weakChannelCost
-  norm_num [PMSubstrate.E8Values.sigma, PMSubstrate.E8Values.chi,
-    PMSubstrate.baseline]
+  norm_num [E8Substrate.E8Values.sigma, E8Substrate.E8Values.chi,
+    E8Substrate.baseline]
 
 theorem weakChannelCost_pos : 0 < weakChannelCost := by
   rw [weakChannelCost_eq]
@@ -59,10 +59,10 @@ theorem weakChannelCost_pos : 0 < weakChannelCost := by
 def betaHazardE8 : ℝ := weakAmplitudeSquared * weakChannelCost
 
 theorem betaHazardE8_eq :
-    betaHazardE8 = (PMConstants.Values.fermi 1) ^ 2 / 3 := by
+    betaHazardE8 = (E8Constants.Values.fermi 1) ^ 2 / 3 := by
   unfold betaHazardE8 weakAmplitudeSquared weakChannelCost
-  norm_num [PMSubstrate.E8Values.sigma, PMSubstrate.E8Values.chi,
-    PMSubstrate.baseline]
+  norm_num [E8Substrate.E8Values.sigma, E8Substrate.E8Values.chi,
+    E8Substrate.baseline]
   ring
 
 theorem betaHazardE8_pos : 0 < betaHazardE8 := by
@@ -110,16 +110,16 @@ open PMHadrons
 open PMElementaryParticles
 
 /-- The `σ−χ = 3` internal weak channels. -/
-abbrev WeakChannel : Type := Fin (PMSubstrate.E8Values.sigma - PMSubstrate.E8Values.chi)
+abbrev WeakChannel : Type := Fin (E8Substrate.E8Values.sigma - E8Substrate.E8Values.chi)
 
 theorem weakChannel_card : Fintype.card WeakChannel = 3 := by
   unfold WeakChannel
-  norm_num [PMSubstrate.E8Values.sigma, PMSubstrate.E8Values.chi,
-    PMSubstrate.baseline]
+  norm_num [E8Substrate.E8Values.sigma, E8Substrate.E8Values.chi,
+    E8Substrate.baseline]
 
 /-- Amplitude carried by one internal weak channel. -/
 def weakChannelAmplitude (G : ℝ) : ℝ :=
-  G / (((PMSubstrate.E8Values.sigma - PMSubstrate.E8Values.chi : Nat)) : ℝ)
+  G / (((E8Substrate.E8Values.sigma - E8Substrate.E8Values.chi : Nat)) : ℝ)
 
 /-- Diagonal finite weak transition operator. -/
 def weakTransitionOperator (G : ℝ) : WeakChannel → ℝ :=
@@ -131,15 +131,15 @@ def weakTransitionHazard (G : ℝ) : ℝ :=
 
 theorem weakChannelAmplitude_eq (G : ℝ) : weakChannelAmplitude G = G / 3 := by
   unfold weakChannelAmplitude
-  norm_num [PMSubstrate.E8Values.sigma, PMSubstrate.E8Values.chi,
-    PMSubstrate.baseline]
+  norm_num [E8Substrate.E8Values.sigma, E8Substrate.E8Values.chi,
+    E8Substrate.baseline]
 
 /-- **The channel sum reduces to `G²/(σ−χ)`.** -/
 theorem weakTransitionHazard_eq (G : ℝ) :
     weakTransitionHazard G = G ^ 2 / 3 := by
   unfold weakTransitionHazard weakTransitionOperator weakChannelAmplitude
-  norm_num [WeakChannel, PMSubstrate.E8Values.sigma, PMSubstrate.E8Values.chi,
-    PMSubstrate.baseline]
+  norm_num [WeakChannel, E8Substrate.E8Values.sigma, E8Substrate.E8Values.chi,
+    E8Substrate.baseline]
   ring
 
 theorem weakTransitionHazard_pos (G : ℝ) (hG : G ≠ 0) :
@@ -148,14 +148,14 @@ theorem weakTransitionHazard_pos (G : ℝ) (hG : G ≠ 0) :
   positivity
 
 /-- Instantiate the operator with the E8 weak amplitude. -/
-def weakHazardFromAmplitude : ℝ := weakTransitionHazard (PMConstants.Values.fermi 1)
+def weakHazardFromAmplitude : ℝ := weakTransitionHazard (E8Constants.Values.fermi 1)
 
 theorem weakHazardFromAmplitude_eq :
     weakHazardFromAmplitude = betaHazardE8 := by
   unfold weakHazardFromAmplitude betaHazardE8 weakAmplitudeSquared weakChannelCost
   rw [weakTransitionHazard_eq]
-  norm_num [PMSubstrate.E8Values.sigma, PMSubstrate.E8Values.chi,
-    PMSubstrate.baseline]
+  norm_num [E8Substrate.E8Values.sigma, E8Substrate.E8Values.chi,
+    E8Substrate.baseline]
   ring
 
 /-- A normalized three-channel weak current state. -/
@@ -205,13 +205,13 @@ theorem weakHazardFromEntries_eq (G : ℝ) :
 open PMKAutomaton.TypedModes
 
 /-- The canonical typed identity; this is not a derived relative carrier rate. -/
-private theorem typed_identity (c : Fin 3) : onSites c (1 : Matrix PMAction.ConcreteFermion.Sites _ ℂ)=1 := by
+private theorem typed_identity (c : Fin 3) : onSites c (1 : Matrix E8Action.ConcreteFermion.Sites _ ℂ)=1 := by
  simp [onSites,liftInternal]
 
 /-- Normalized trace of the typed identity on channel `c`. -/
 noncomputable def weakCarrierEntry (c : Fin 3) : ℂ :=
   (1 / (Fintype.card (Mode c) : ℂ)) *
-    Matrix.trace (onSites c (1 : Matrix PMAction.ConcreteFermion.Sites _ ℂ))
+    Matrix.trace (onSites c (1 : Matrix E8Action.ConcreteFermion.Sites _ ℂ))
 
 /-- The typed identity makes every normalized channel entry one. -/
 theorem weakCarrierEntry_eq_one (c : Fin 3) : weakCarrierEntry c = 1 := by
@@ -242,7 +242,7 @@ theorem weakCarrierEntries_eq :
 /-- The weak carrier operator on a carrier state space. -/
 noncomputable def weakCarrierOperator (c : Fin 3) :
     Matrix (Mode c) (Mode c) ℂ :=
-  onSites c (1 : Matrix PMAction.ConcreteFermion.Sites _ ℂ)
+  onSites c (1 : Matrix E8Action.ConcreteFermion.Sites _ ℂ)
 
 /-- The typed identity makes the operator the identity. -/
 theorem weakCarrierOperator_eq_one (c : Fin 3) :

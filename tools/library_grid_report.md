@@ -28,7 +28,7 @@ are explicit outside-grid classes.
 Assignment uses the proposed library mapping first, then moves a module only when
 its own docstring and declarations identify another slot or level. In particular:
 
-- a two-wall, carrier, flavour or node-reference module in `PMAction` is Node
+- a two-wall, carrier, flavour or node-reference module in `E8Action` is Node
   Action, while the lattice, gauge, continuum, metric and generic selection
   modules remain E8 Action;
 - catalogue and label modules in `PMElementaryParticles` are Node Substrate, while
@@ -36,7 +36,7 @@ its own docstring and declarations identify another slot or level. In particular
 - the mass/ledger/residual modules in `PMHadrons` are Hadron Constants, its
   interface/execution/selection modules are Hadron Action, and its catalogue
   objects are Hadron Substrate;
-- `PMConstants` stays in E8 Constants as proposed. Several of its modules are
+- `E8Constants` stays in E8 Constants as proposed. Several of its modules are
   node-facing (`CarrierRepresentation`, `Hypercharge`, `Generations`,
   `RequirementTable`, `WeakPair`, `LinkMass`), but they define vacuum-level
   constants read by the Node layer. If “Constants” is meant to be consumer-owned,
@@ -80,12 +80,12 @@ Full per-module classification is **Appendix A**. Summary:
 
 | Current library | Mismatches | Target cells | Representative exceptions |
 | --- | ---: | --- | --- |
-| `PMAction` | 121 | Node Action 106; Node Substrate 8; Hadron Substrate 3; Hadron Action 2; Hadron Constants 1; No cell 1 | `NodeAmplitude`, `NodeElimination`, `ReferenceRouting`, `DomainWall`, `LightSpectrum`, `WallRest`; `GenerationEncoding`; `ColourSinglet`/`SingletJunction`/`PairSpin`; `ConfinedCarrier`/`ConfinedWalk`; `PairSubRecord`; `AppendixChecks` |
+| `E8Action` | 121 | Node Action 106; Node Substrate 8; Hadron Substrate 3; Hadron Action 2; Hadron Constants 1; No cell 1 | `NodeAmplitude`, `NodeElimination`, `ReferenceRouting`, `DomainWall`, `LightSpectrum`, `WallRest`; `GenerationEncoding`; `ColourSinglet`/`SingletJunction`/`PairSpin`; `ConfinedCarrier`/`ConfinedWalk`; `PairSubRecord`; `AppendixChecks` |
 | `PMElementaryParticles` | 58 | Node Action 50; Node Constants 7; Node Transitions 1 | `ProtocolDynamics`, `WireSchedule`, `HeavyFlipControl`, `WalkCovariance`, `VacancyProjection`; `SharedUnits`, `TierLedger`, `ChannelParticleLedger`; `FinalChannels` |
 | `PMHadrons` | 16 | Hadron Constants 11; Hadron Action 5 | `CompositeMasses`, `HadronRest`, `MesonMasses`, `NucleonLedger`, `Values`; `ClosedHold`, `NucleonInterface`, `Occupancy`, `SpinFlip` |
 | `PMKAutomaton` | 13 | Node Constants 10; E8 Action 3 | `LineCount`, `SectorPillars`, `SectorToll`, `Interface`, `Components`; `ClockAlignment`, `AlignedSectors`, `ClockPlaneProjection` |
 
-`PMSubstrate`, `PMConstants`, `PMFermionConstants`, `PMElementaryParticlesDecay`,
+`E8Substrate`, `E8Constants`, `PMFermionConstants`, `PMElementaryParticlesDecay`,
 `PMFlavor`, `PMHadronConstants` and `PMHadronsDecay` have no module-level cell
 mismatch under the stated mapping.
 
@@ -93,7 +93,7 @@ mismatch under the stated mapping.
 
 | Module | Why |
 | --- | --- |
-| `PMAction.AppendixChecks` | Arithmetic check of a paper appendix; not a physical record, action or transition. |
+| `E8Action.AppendixChecks` | Arithmetic check of a paper appendix; not a physical record, action or transition. |
 | `PMAtoms.CertifiedNumerics` | Interval/cube-root arithmetic infrastructure; it serves mass enclosures but is not a nucleus or atom cell. |
 | `PMAtoms.System` | One sum type and dispatch over particle, nucleon, nucleus and atom; it spans all levels. |
 | `PMAtoms.Values` | Re-export façade for nuclear and atomic values; it imports several cells and owns no single cell. |
@@ -104,7 +104,7 @@ mismatch under the stated mapping.
 | --- | --- |
 | `PMAtoms.SystemTower` | Nucleus Constants and Atom Constants (also level budgets). |
 | `PMAtoms.E8AtomValues` | Nucleus Constants and Atom Constants; the closure identities are used by both ladders. |
-| `PMAtoms.Invariants` | E8 Constants, Nucleus Constants and Atom Constants; it aliases `PMSubstrate.E8Values` and proves downstream arithmetic. |
+| `PMAtoms.Invariants` | E8 Constants, Nucleus Constants and Atom Constants; it aliases `E8Substrate.E8Values` and proves downstream arithmetic. |
 | `PMAtoms.System` | All four levels, with mass/charge dispatch. |
 | `PMAtoms.Values` | Nucleus and Atom, plus transitions and constants. |
 
@@ -155,17 +155,17 @@ Atom.Substrate, Atom.Action, Atom.Constants
 
 No single linear order exists for these sets. The shortest two-way witnesses are:
 
-- **E8 Action ↔ Node Action.** `PMAction.ClockLedger` (E8 Action) imports
-  `PMKAutomaton.Machine.CarrierResponse` (Node Action); `CarrierResponse` imports
-  `PMAction.EventAccounting` (E8 Action). `PMAction.CommonResponse`,
-  `PMAction.EventCoupling` and `PMAction.RestorationResponse` repeat the pattern.
-- **E8 Constants ↔ Node Action.** `PMConstants.BudgetReadout` imports
-  `PMKAutomaton.Machine.CoherentRecordRestoration`; `PMElementaryParticles.ChargeProtocols`
-  (Node Action) imports `PMConstants.ReferenceMasses`, `CarrierChannels` and
-  `ReferenceAxis`. `PMConstants` also reads `PMKAutomaton.Machine` in several
+- **E8 Action ↔ Node Action.** `E8Action.ClockLedger` (E8 Action) imports
+  `E8Action.Machine.CarrierResponse` (Node Action); `CarrierResponse` imports
+  `E8Action.EventAccounting` (E8 Action). `E8Action.CommonResponse`,
+  `E8Action.EventCoupling` and `E8Action.RestorationResponse` repeat the pattern.
+- **E8 Constants ↔ Node Action.** `E8Constants.BudgetReadout` imports
+  `E8Action.Machine.CoherentRecordRestoration`; `PMElementaryParticles.ChargeProtocols`
+  (Node Action) imports `E8Constants.ReferenceMasses`, `CarrierChannels` and
+  `ReferenceAxis`. `E8Constants` also reads `E8Action.Machine` in several
   carrier-response modules.
 - **Node Substrate ↔ Node Action.** `PMElementaryParticles.CarrierAmplitude`
-  imports `PMAction.WeakVertex`; `PMElementaryParticles.ClockWalk` (Node Action)
+  imports `E8Action.WeakVertex`; `PMElementaryParticles.ClockWalk` (Node Action)
   imports `PMKAutomaton.ClockSites` (Node Substrate). The catalogue and protocol
   halves of EP are not separable.
 - **Node Constants ↔ Node Action.** `PMElementaryParticles.ChannelParticleLedger`
@@ -173,8 +173,8 @@ No single linear order exists for these sets. The shortest two-way witnesses are
   imports `PMKAutomaton.Interface`.
 - **Hadron Substrate ↔ Hadron Constants.** `PMHadrons.Particle` imports
   `PMHadrons.MesonMasses`; `PMHadrons.HadronForm` (Constants) imports
-  `PMHadrons.Composite` (Substrate). `PMAction.PairSubRecord` (Constants) imports
-  `PMAction.PairSpin` (Substrate).
+  `PMHadrons.Composite` (Substrate). `E8Action.PairSubRecord` (Constants) imports
+  `E8Action.PairSpin` (Substrate).
 - **Hadron Action ↔ Hadron Constants.** `PMHadrons.NucleonLedger` (Constants)
   imports `PMHadrons.ClosedHold` and `NucleonInterface` (Action); the interface and
   occupancy modules import the mass ledgers.
@@ -231,7 +231,7 @@ The literal empty cells of the proposal are:
 | Proposed cell | Status in this audit | Open TODO items that live there |
 | --- | --- | --- |
 | `E8.Transitions` | Empty: no module and no proposed transitions library. | None. E8 vacuum transitions are not a paper layer. |
-| `Hadron.Action` | **Not physically empty**, but the proposal gives it no library. The audit finds 7 modules (`PMAction.ConfinedCarrier`, `ConfinedWalk`; `PMHadrons.ClosedHold`, `EventPassages`, `NucleonInterface`, `Occupancy`, `SpinFlip`). | PMHadrons TODO §1 (whole, common refresh, operational price), §2 (joint spin/levels/occupation), §4 (closure, reference, binding), §6 (probes/channels/downstream); PMAction TODO “pair-flip occupation reading”; PMHadronConstants TODO §3 (Toll/Governor dynamics) feeds it. |
+| `Hadron.Action` | **Not physically empty**, but the proposal gives it no library. The audit finds 7 modules (`E8Action.ConfinedCarrier`, `ConfinedWalk`; `PMHadrons.ClosedHold`, `EventPassages`, `NucleonInterface`, `Occupancy`, `SpinFlip`). | PMHadrons TODO §1 (whole, common refresh, operational price), §2 (joint spin/levels/occupation), §4 (closure, reference, binding), §6 (probes/channels/downstream); E8Action TODO “pair-flip occupation reading”; PMHadronConstants TODO §3 (Toll/Governor dynamics) feeds it. |
 
 The PMAtoms split is not empty, but several cells are thin. Open PMAtoms items by
 cell:
@@ -260,16 +260,16 @@ partition into the proposed cells.
 Counterexamples, not bent to fit:
 
 1. **E8 Action and Node Action are one dependency component.**
-   `PMAction.ClockLedger` and `PMKAutomaton.Machine.CarrierResponse` import each
-   other across the proposed boundary; `PMAction.MainTheorem` imports
+   `E8Action.ClockLedger` and `E8Action.Machine.CarrierResponse` import each
+   other across the proposed boundary; `E8Action.MainTheorem` imports
    `ControllerHamiltonian` and Machine reference modules; Machine imports
-   `PMAction.EventAccounting`, `MainTheorem`, `WeakField`, `LatticeSiteAction` and
+   `E8Action.EventAccounting`, `MainTheorem`, `WeakField`, `LatticeSiteAction` and
    `PersistentBackground`. 50 E8-Action → Node-Action edges and 82 reverse edges.
    A Node-Action library cannot be staged without either moving the shared
    Paper-II action modules too or merging E8 Action and Node Action.
-2. **E8 Constants and Node Action are coupled.** `PMConstants` reads
-   `PMKAutomaton.Machine` for carrier/coherence readouts, and Node Action reads
-   `PMConstants.ReferenceMasses`, `CarrierChannels`, `ReferenceAxis` and others.
+2. **E8 Constants and Node Action are coupled.** `E8Constants` reads
+   `E8Action.Machine` for carrier/coherence readouts, and Node Action reads
+   `E8Constants.ReferenceMasses`, `CarrierChannels`, `ReferenceAxis` and others.
    There are 31 edges each way. Splitting Machine out of Foundation breaks the
    existing Foundation layer.
 3. **EP is not “catalogue vs action”.** 146 Node-Substrate → Node-Action edges and
@@ -287,10 +287,10 @@ Counterexamples, not bent to fit:
    Substrate. `SystemTower`, `E8AtomValues`, `Invariants` and `Values` span more
    than one cell. `CertifiedNumerics`, `System` and `Values` have no cell.
 6. **`Hadron.Action` is already populated.** The proposed missing cell is filled
-   by `PMAction.ConfinedCarrier`/`ConfinedWalk` and five `PMHadrons` modules. The
+   by `E8Action.ConfinedCarrier`/`ConfinedWalk` and five `PMHadrons` modules. The
    absence is a library-assignment artifact, not a missing physics layer.
 7. **Several proposal-external modules are genuinely shared.**
-   `PMAction.ColourSinglet`, `SingletJunction`, `PairSpin` and
+   `E8Action.ColourSinglet`, `SingletJunction`, `PairSpin` and
    `ConfinedCarrier`/`ConfinedWalk` are hadron constructs in the E8-Action
    library; `PMKAutomaton.ClockAlignment`/`AlignedSectors`/`ClockPlaneProjection`
    are E8 alignment constructs in the Node-Substrate library.
@@ -314,7 +314,7 @@ the cycles above:
 
 Before staging, three prerequisites are required:
 
-1. **Resolve the E8/Node SCC.** Either keep `PMAction` and `PMKAutomaton.Machine`
+1. **Resolve the E8/Node SCC.** Either keep `E8Action` and `E8Action.Machine`
    in one Foundation library (not the proposed grid), or extract the shared
    action/readout kernel into a lower library and move both sides' shared modules
    with it.
@@ -341,330 +341,330 @@ cell` and `matches no grid cell` are the three requested flags.
 | --- | --- | --- | --- |
 | `AuditDependencies` | `Outside.audit` | — | Top-level dependency audit. |
 | `AuditStrict` | `Outside.audit` | — | Top-level strict axiom audit: every project declaration may depend only on `propext`, `Classical.choice` and `Quot.sound`. |
-| `PMAction` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
-| `PMAction.Admission` | `E8.Action` | — | Admission of the coherent substrate dynamics Which local amplitude factors does the substrate implement? |
-| `PMAction.AlignedRestPhase` | `E8.Action` | — | Momentum factors and the exact conditional rest-energy link These factors reuse the native Clifford coefficients. |
-| `PMAction.AlignedWalk` | `E8.Action` | — | Normalized root hops, ordered walks and their rest-phase contract This module assembles existing Hermitian cubic hops. |
-| `PMAction.AmplitudeTrace` | `Node.Action` | library-cell mismatch | The spin-summed V−A amplitude equals the trace product Using `VATrace`'s gammas, `L = 1 − γ⁵`, `η = (1, −1, −1, −1)` and `ū = u† γ⁰`, the four-fermion amplitude is built from Di... |
-| `PMAction.AppendixChecks` | `No cell` | library-cell mismatch; matches no grid cell | Arithmetic check of the Schwinger-limit appendix The appendix writes `a_e = (4π/2π)·(g²/4π)` with `g²/4π = α`. |
-| `PMAction.BranchGateBoundary` | `Node.Action` | library-cell mismatch | Permutations and diagonal phases cannot synthesize the branch mixer `BasisPreserving` allows a basis column to acquire a scalar and change its location, but not split over two l... |
-| `PMAction.BranchMixerSynthesis` | `Node.Action` | library-cell mismatch | A pulse implementation of the comparison using the existing involution rotation law The same `LocalUnitary.rotation` used for the spatial split can be applied mathematically to... |
-| `PMAction.CarrierAdmittance` | `Node.Action` | library-cell mismatch | Abstract spacetime commutant and internal hop sums `commutant_chiral` and `scalar_on_reference` concern supplied spacetime matrices. |
-| `PMAction.CarrierFlip` | `Node.Action` | library-cell mismatch | The chirality-flip part of an in-wall hop is the on-site mass operator `PMAction.CompositeSchur` places the composite mass in the on-site chirality-flip slot `δβ`, under the pre... |
-| `PMAction.CarrierGateCompletion` | `Node.Action` | library-cell mismatch | Internal-coordinate circuit certificates only: no spacetime Dirac placement or minimum physical event price follows from a word length. |
-| `PMAction.CarrierRatio` | `Node.Action` | library-cell mismatch | Economy reduces the forward hierarchy to a carrier magnitude ratio For one type with nonzero equal small-carrier norm k, Economy gives (‖delta‖/k)^3 = ‖K‖/k. |
-| `PMAction.CarrierStatistics` | `Node.Action` | library-cell mismatch | Carrier statistics: exchange is a relative full turn, and a full turn is `−1` The chain. |
-| `PMAction.CertainTransferRate` | `Node.Action` | library-cell mismatch | A certain transfer fixes a rate only with the event's duration `NodeAmplitude` normalizes the vector-class carrier to admittance `K = 1`: an in-cycle event passes with certainty. |
-| `PMAction.ChargedCurrent` | `Node.Action` | library-cell mismatch | The charged-current vertex normalization `ContactMatching` uses the vertex coupling `g/(2√2)`. |
-| `PMAction.ChiralLightBand` | `Node.Action` | library-cell mismatch | The chirality identification extends to the light band `ChiralityConvention.projector_unique_on_kernel` forces the charged projector `(1 − Γ)/2` on the zero kernel of the two-sl... |
-| `PMAction.ChiralityConvention` | `Node.Action` | library-cell mismatch | "Left-handed" is a convention fixed by the charged current `WallChiralCurrent` shows the charged projector `(1 − Γ)/2` selects one wall on the zero kernel, and leaves calling it... |
-| `PMAction.ClassAdmission` | `Node.Action` | library-cell mismatch | Permutation-invariant class admission and a common abstract spacetime Hamiltonian. |
-| `PMAction.ClassBlindFlip` | `Node.Action` | library-cell mismatch | Internal-coordinate circuit certificates only: no spacetime Dirac placement or minimum physical event price follows from a word length. |
-| `PMAction.ClassicalYangMills` | `E8.Action` | — | PM's lattice gauge action has the classical Yang–Mills continuum limit Main theorem (`pm_lattice_yang_mills`). |
-| `PMAction.ClockLedger` | `E8.Action` | — | The clock and event ledger: a factor costs its flags It was noted that "four factor applications are not four primitive E8 events". |
-| `PMAction.CoherentComparisonRepair` | `Node.Action` | library-cell mismatch | A reversible controller for the actual two-branch comparison readout. |
-| `PMAction.ColourRegister` | `Node.Action` | library-cell mismatch | Separate spin and internal colour factors `commutant_scalar` and `colour_not_on_axes` rule out a nontrivial colour action on an irreducible spacetime Dirac factor. |
-| `PMAction.ColourSinglet` | `Hadron.Substrate` | library-cell mismatch | The three-carrier singlet carries no mean colour source `FlatPersistence.flat_iff` shows the most persistent links are flat when nothing sources them. |
-| `PMAction.CommonResponse` | `E8.Action` | — | One readout, one toll: the common gauge, scalar and fermion response `CarrierResponse` derived the gauge response from the actual carrier events: a coherent comparison of a tran... |
-| `PMAction.CompactTransport` | `E8.Action` | — | Compactly supported C² connections satisfy the continuum premises Several limits (`Machine.ReferenceSampling.ref_limit`, `Machine.SummedReference.sum_limit`, `ScalarTransport.sc... |
-| `PMAction.ComparisonFactorization` | `Node.Action` | library-cell mismatch | The comparison controller is a controlled operation between two branch mixers `CoherentComparisonRepair.compare U` has half-amplitude blocks `(1 ± U)/2`, so it is not a permutat... |
-| `PMAction.CompletedCarrierPhase` | `Node.Action` | library-cell mismatch | A completed common i phase from the enlarged root circuit family The three balanced diagonal involutions gamma, alpha_2, and a primitive-root conjugate of gamma multiply to iden... |
-| `PMAction.CompletionSelection` | `E8.Action` | — | Persistence selects the identity completion on invisible modes `LocalIsometricDynamics` completes a local readout update `U` on all labels by the identity on the unobserved comp... |
-| `PMAction.CompositeSchur` | `Node.Action` | library-cell mismatch | The composite light block of the two-wall Schur reduction `PMFermionConstants.GenerationDiagonal`: within one convention a generation-diagonal mass is a composite, an equal-clas... |
-| `PMAction.CompositionalTransport` | `E8.Action` | — | Operational refinement bridge: a single-hop update family that composes exactly under subdivision and has a differentiable infinitesimal response obeys the transport ODE. |
-| `PMAction.ConcreteFermion` | `Node.Action` | library-cell mismatch | A concrete four-component chiral representation of the chosen two-wall model. |
-| `PMAction.ConcreteSpectrum` | `Node.Action` | library-cell mismatch | Characteristic polynomial of the squared two-wall line Hamiltonian `lineHamiltonian v δ` (any kinetic vector `v`; on the aligned-root line `v` is the root kinetic vector, PMKAut... |
-| `PMAction.ConfinedAxialCurrent` | `Node.Action` | library-cell mismatch | The confined carrier's axial current is the on-site spin `NativeExternal`: the native current operators are the density `1` and the velocities `αⱼ`, and the weak vertex is `u† J... |
-| `PMAction.ConfinedCarrier` | `Hadron.Action` | library-cell mismatch | The domain-wall carrier confined to a finite region `DomainWall` gives one chiral mode per D₄ sector on the infinite slab. |
-| `PMAction.ConfinedWalk` | `Hadron.Action` | library-cell mismatch | The substrate walk on the confined cube `ConfinedCarrier.axisStep_unitary` shows that the identity-completed axis step is unitary for any Hermitian hop `N` with `N³ = N`. |
-| `PMAction.ConnectionRegularity` | `E8.Action` | — | A literal C² interface to the compact-Lipschitz connection hypotheses. |
-| `PMAction.ContactFierz` | `Node.Action` | library-cell mismatch | The tensor identities behind the contact's running (`16` and `4`) `ContactRunning` uses two Dirac identities for `Γ = γ^μ P_L` contracted over `μ`: * same orientation: `Σ γ^ργ^σ... |
-| `PMAction.ContactMatching` | `Node.Action` | library-cell mismatch | Exchange of a massive mediator becomes a contact interaction A charged-current amplitude exchanges a vector of mass `m` between two currents with coupling `g/(2√2)` each. |
-| `PMAction.ContactRunning` | `Node.Action` | library-cell mismatch | The one-loop running of the charged-current contact `WeakVertex` gives the charged-current contact `(G/√2)[ψ̄₁γ^μ(1−γ⁵)ψ₂][ψ̄₃γ_μ(1−γ⁵)ψ₄]` at the W/Z scale. |
-| `PMAction.Continuity` | `E8.Action` | — | From substrate conservation to the continuity equation `RegisterHamiltonian.evolution_occupation` (and `evolution_payload`) show that a homogeneous register cell's total occupat... |
-| `PMAction.ContinuumFields` | `E8.Action` | — | 1. |
-| `PMAction.ControllerHamiltonian` | `Node.Action` | library-cell mismatch | The explicit Hamiltonian of the existing coherent comparison controller. |
-| `PMAction.CoulombKernel` | `E8.Action` | — | Coulomb kernel from the discrete Laplacian The missing charge term for the nuclear line is the static potential: the Green's function of the substrate Laplacian. |
-| `PMAction.CrossingScale` | `Node.Action` | library-cell mismatch | Crossing isometry, unitary evolution and the crossing time scale The gapped block uses Y as a Hamiltonian coupling. |
-| `PMAction.CubeGreen3` | `E8.Action` | — | Exact `3×3×3` lattice Green function The first volume-persistent cube (`3×3×3`, one interior vertex, `MinimalCube.cube_interior_iff`) has a rational Dirichlet Green function wit... |
-| `PMAction.CyclicSeesaw` | `Node.Action` | library-cell mismatch | The seesaw on the one-directional crossing link Step 6 of the generation sector (`PMAction/TODO.md`): what steps 1 to 5 give the flavor sector. |
-| `PMAction.CyclicSpectrum` | `Node.Action` | library-cell mismatch | Exact cyclic-shift spectrum and principal phase spacing, for every positive length. |
-| `PMAction.D4ActionReflection` | `E8.Action` | — | Identification of the finite shared-edge Wilson action with the current `LatticeGibbs.action`, at unit lattice spacing. |
-| `PMAction.D4Dispersion` | `E8.Action` | — | The D₄ substrate's energies: the pole of its symbol in the time direction Every line on the substrate has the D₄ link Laplacian's symbol, the same one the loops use (`LeadingLog... |
-| `PMAction.D4Gauge` | `E8.Action` | — | Minimal loops of the D₄ coordinate sector and the gauge-action normalization The coordinate sector forced in Paper I is D₄. |
-| `PMAction.D4Isotropy` | `E8.Action` | — | The D₄ roots are isotropic through fourth order The 24 D₄ roots `±eᵢ ± eⱼ` (the vertices of the 24-cell) are the link directions of PM's lattice. |
-| `PMAction.D4MomentumMeasure` | `E8.Action` | — | Reciprocal-cell measure from the existing D₄ site basis The reciprocal basis is fixed by its pairing with the physical site basis. |
-| `PMAction.D4Reflection` | `E8.Action` | — | Site reflection of the D₄ lattice: no triangle crosses the plane The geometric half of Osterwalder–Seiler reflection positivity (`YANG-MILLS-STATUS.md`, item 2) needs a reflecti... |
-| `PMAction.Decoupling` | `E8.Action` | — | A lepton runs only above its mass (bridge task B8, decoupling) The massless loop's shell gives the log (`LoopMeasure.log_shell`: `∫ 2π²/r = 2π² ln(M/μ)`). |
-| `PMAction.DetunedWire` | `Node.Action` | library-cell mismatch | The detuned wire operator with carriers placed by glue arithmetic `ReferenceWallFactorization`: the light-sector operator is `M = D_R (δ_O + cyc κ_O)`, `D_R` the reference wall'... |
-| `PMAction.DetuningGap` | `Node.Action` | library-cell mismatch | Spectral gap from detuning the inter-sector link In the two-sector domain wall, detuning the on-site mass away from the Wilson point by `δ` adds `δβ` on both sectors. |
-| `PMAction.DiagonalReadout` | `E8.Action` | — | Readouts of a charge-diagonal transport Many readouts compare a phase transport `exp(i t Q)` with its reference, where `Q` is diagonal in the channel basis (a hypercharge, a col... |
-| `PMAction.DifferentialRestoration` | `E8.Action` | — | Exact amplitude restoration implies a trace budget, without a linear microscopic update An autonomous reduced update may be nonlinear. |
-| `PMAction.Dirac` | `Node.Action` | library-cell mismatch | First-order local updates with relativistic dispersion are Clifford A local first-order update on internal state space `A` (any real algebra, e.g. |
-| `PMAction.DiracEnergy` | `Node.Action` | library-cell mismatch | Real energies of nonzero eigenstates of the supplied first-order Clifford Hamiltonian. |
-| `PMAction.DiscreteCausal` | `E8.Action` | — | The causal structure the substrate update actually has We do not postulate a Lorentzian manifold. |
-| `PMAction.DiscreteEvolution` | `E8.Action` | — | Exact persistent dynamics versus an Euler approximation The displayed update in Paper II has, on a spatially constant scalar mass mode, the forward-Euler factor `1 - i a`. |
-| `PMAction.DistinctionEvents` | `Node.Action` | library-cell mismatch | Distinction events: Pauli coincidence of identical carriers Identical carriers are antisymmetric under exchange (`CarrierStatistics`). |
-| `PMAction.DomainWall` | `Node.Action` | library-cell mismatch | A two-slice domain wall: one chiral mode per D₄ sector Take Paper I's two D₄ sectors as a two-site extra direction. |
-| `PMAction.DomainWallSpectrum` | `Node.Action` | library-cell mismatch | The squared full two-sector Hamiltonian, before choosing a spinor basis. |
-| `PMAction.Doubling` | `Node.Action` | library-cell mismatch | Species doubling of the Paper II quantum-walk update `DiscreteEvolution.step` applies a real rotation (angle `θ`) to two channels and streams channel 0 one site right and channe... |
-| `PMAction.EnergyCounts` | `Node.Action` | library-cell mismatch | Occurrence counts for both signs, with the light zero handled separately. |
-| `PMAction.Entanglement` | `Node.Action` | library-cell mismatch | Two-system entanglement and no-signalling The measurement construction (`PMAction.Measurement`) gives one system and one apparatus. |
-| `PMAction.EvenComplement` | `Node.Action` | library-cell mismatch | Placement-independent parity and zero squared-energy-price facts. |
-| `PMAction.EvenRootPhase` | `Node.Action` | library-cell mismatch | An invisible-sector test of the existing four-root phase circuit. |
-| `PMAction.EventAccounting` | `E8.Action` | — | Weighted finite-event accounting. |
-| `PMAction.EventCoupling` | `E8.Action` | — | From event prices to gauge couplings (moved from PMConstants, Nov 2026) Paper II mechanics that turn the common event price into a lattice stiffness and a coupling, with no Pape... |
-| `PMAction.ExactZeroMode` | `Node.Action` | library-cell mismatch | The resonance zero mode is exact on the full two-wall Hamiltonian `OtherWallStationary`: economy puts the other wall's flip on the cycle resonance, where the light mass `M = D₂... |
-| `PMAction.Execution.DefectPrice` | `E8.Action` | — | Defect prices read from execution records PM-1 System 2 prices a minimal defect with six terms, each an expected number of transitions per cycle (`PersistenceMechanics.EventCoun... |
-| `PMAction.Execution.HandoffUpdate` | `E8.Action` | — | The whole's record from the joint update A composite with an open channel (a decaying parent) runs one joint update per tick on the parent and the channel. |
-| `PMAction.Execution.ModeRecord` | `E8.Action` | — | A record on an eigenmode: the admitted execution on its substrate state One shape for every record that occupies an eigenmode `v` (energy `E`) of a Hamiltonian `H`. |
-| `PMAction.Execution.MovingRecord` | `E8.Action` | — | A moving record needs the wall exchange (Protocol) The record's two light components are wall 1's `Gamma = +1` mode and wall 2's `Gamma = -1` mode (`WallDrives.rest_zero_modes`). |
-| `PMAction.Execution.PersistingSelection` | `E8.Action` | — | Economy over persisting options: the lightest mass is a floor `OtherWallStationary.economy_selects` ranks every (flip, light state) pair by a price that is zero exactly on stati... |
-| `PMAction.Execution.RestExecution` | `E8.Action` | — | The record at rest as an admitted execution The first instance of `AdmittedExecution` (PMAction OVERVIEW, "Execution"): a record that sits on its site (a pure time step, no spat... |
-| `PMAction.Execution.RestProtocol` | `E8.Action` | — | The record's Protocol at rest, from the reference-detuning Hamiltonian At rest the two walls carry detunings `d` (first wall) and `0` (the reference wall): `ReferenceDetuning.Hw... |
-| `PMAction.Execution.VacuumCell` | `E8.Action` | — | The vacuum cell: a stationary record at the physical tick The vacuum's reference background is a zero mode: the one-tick update fixes it (`ModeRecord.stationary_fixed`), so it h... |
-| `PMAction.Execution.WallDrives` | `E8.Action` | — | The walls' drives at rest and in motion The record's Protocol pillar reads its two components as the two walls of the domain-wall Hamiltonian `DomainWallSpectrum.H` (PMAction OV... |
-| `PMAction.ExponentialLocality` | `E8.Action` | — | A nonzero second-hop coefficient prevents an exponential entry from vanishing on a whole tick neighbourhood. |
-| `PMAction.FermionFlip` | `Node.Action` | library-cell mismatch | The many-flavor flip amplitude is the determinant Part of the substrate version of the chiral-anomaly relation (`PMConstants.ThetaBarSelection`'s premise): a unit winding flips... |
-| `PMAction.FiniteD4Reflection` | `E8.Action` | — | Finite geometric shared-edge indexing for a reflection-symmetric D₄ region. |
-| `PMAction.FiniteEncoding` | `E8.Action` | — | Coherent lifting of a finite injective state encoding The sparse matrix of an injective label map is an isometry and preserves the complete complex pairing. |
-| `PMAction.FiniteKernel` | `E8.Action` | — | The finite one-loop kernel on the D₄ substrate `LeadingLog` handles the log-divergent kernel `1/k⁴`: the substrate's shell is the continuum's `2π² ln(M/μ)` up to `O(a²M²)`. |
-| `PMAction.FiniteLinearizationBoundary` | `E8.Action` | — | A finite exact protocol does not determine the derivative of its amplitude extension The finite states are three independent Boolean displacement coordinates. |
-| `PMAction.FiniteMatrixTransport` | `E8.Action` | — | Transport on actual finite label types and time-dependent rectangular intertwining. |
-| `PMAction.FinitePolarization` | `E8.Action` | — | Wrapped finite-volume longitudinal cancellation with a positive regulator. |
-| `PMAction.FinitePolarizationTensor` | `E8.Action` | — | The finite periodic D₄ scalar-link response as a symmetric transverse tensor. |
-| `PMAction.FiniteReflection` | `E8.Action` | — | Reindex a finite, site-reflected link set into plane, upper and reflected upper links. |
-| `PMAction.FiniteRestorationBridge` | `E8.Action` | — | From a finite restoring update to a linear displacement restorer The missing bridge is an operational representation law, not just Finiteness. |
-| `PMAction.FiniteVertex` | `E8.Action` | — | The finite-`q` current vertex of the link Laplacian: Ward identity and midpoint gap `PolarizationAverage.vertex_gap` controls `∂_μ symbol` at one momentum `w`. |
-| `PMAction.FlatPersistence` | `E8.Action` | — | Flat links are the most persistent `CommonResponse` prices every transport readout at the common toll: a carrier `φ` carried around a loop with holonomy `U` raises a flag with p... |
-| `PMAction.FlavorEvolution` | `Node.Action` | library-cell mismatch | Exact finite flavor evolution from supplied eigenenergies and mixing: `U · diag(e^{−iE t}) · Uᴴ`, a one-parameter unitary group. |
-| `PMAction.FlavorWallReduction` | `Node.Action` | library-cell mismatch | Exact reduction of the supplied Hermitian flavor-link two-wall model. |
-| `PMAction.FluctuationClosure` | `E8.Action` | — | 1. |
-| `PMAction.FluctuationIdentities` | `E8.Action` | — | 1. |
-| `PMAction.Gauge` | `E8.Action` | — | E8.Action: module role inferred from path and declarations; no module docstring. |
-| `PMAction.GaugeContinuum` | `E8.Action` | — | Controlled finite-spacing error for the actual Abelian D4 triangle action. |
-| `PMAction.GaugeFluctuation` | `E8.Action` | — | The gauge-fixed Yang–Mills Hessian about a background |
-| `PMAction.GaugeInvariance` | `E8.Action` | — | Gauge invariance of PM's lattice action and its measure `YANG-MILLS-STATUS.md` item 3 asks for gauge-invariant observables and a gauge-invariant measure. |
-| `PMAction.GaugePriceScale` | `E8.Action` | — | The substrate's gauge price scale PM prices a link configuration by the flags its readouts raise. |
-| `PMAction.GaugeRecordEmbedding` | `E8.Action` | — | Gauge-compatible record modes with a separate payload index Spinor and internal gauge coordinates are distinct. |
-| `PMAction.GaugeRecordLinks` | `E8.Action` | — | Local gauge frames for transported reference packets Independent frames at neighbouring sites require transforming link matrices. |
-| `PMAction.GaugeTransport` | `E8.Action` | — | Microscopic gauge transport: record update → links → curvature → gauge action The update is primary. |
-| `PMAction.GenerationEncoding` | `Node.Substrate` | library-cell mismatch | Glue-class pairs versus distinguishable generation states Three unordered pairs are three possible sixteen-carrier packets. |
-| `PMAction.GenerationHistory` | `Node.Substrate` | library-cell mismatch | A retained-carrier realization of the generation distinction `GenerationEncoding` requires one binary distinction beyond a single bare minimal carrier if all three pair types ar... |
-| `PMAction.GenerationLabel` | `Node.Substrate` | library-cell mismatch | Root moves conserve the generation label; mixing needs a single-wall carrier move A generation puts nontrivial `D₄` glue classes `b` and `c` (`b ≠ c`) on the two walls (`PMActio... |
-| `PMAction.GenerationOrientation` | `Node.Substrate` | library-cell mismatch | The two generation encodings are one, up to a frozen orientation `PMAction.GenerationSector` describes a generation by its glue classes on the two walls, an ordered pair `(b, c)... |
-| `PMAction.GenerationParity` | `Node.Substrate` | library-cell mismatch | Within one convention the wall crossing is one-directional, so it is not Hermitian Step 5 of the generation sector (`PMAction/TODO.md`). |
-| `PMAction.GenerationSector` | `Node.Substrate` | library-cell mismatch | The generation sector of the update: which moves keep or change a generation Foundation for the flavor sector (`PMFlavor`), which reached several forks it could not settle witho... |
-| `PMAction.GenerationWalls` | `Node.Substrate` | library-cell mismatch | Three packets on the two-wall carrier labels The binary distinction in `GenerationEncoding` need not be new memory: there are already two domain-wall sectors. |
-| `PMAction.Generations` | `Node.Substrate` | library-cell mismatch | Three generations as the pairs of distinct glue classes A generation's sixteen channels are two domain-wall sectors of eight carriers each. |
-| `PMAction.GeneratorConstraints` | `E8.Action` | — | A finite root-kernel constraint interface for generator selection This is an algebraic envelope, not a selected physical generator. |
-| `PMAction.GeneratorSelection` | `E8.Action` | — | What existing action selection can and cannot select No operational-action rate on the full admitted root-generator family is defined in the tree. |
-| `PMAction.GeometricGauge` | `E8.Action` | — | Local gauge transformations act on the actual finite geometric directed link space, not on an arbitrary edge-identification quotient. |
-| `PMAction.Governor` | `E8.Action` | — | Governor: the potential is forced to the Mexican hat The Governor's potential is a function of the gauge-invariant occupancy `s = \|φ\|² ≥ 0`. |
-| `PMAction.HermitianTransport` | `E8.Action` | — | Spectral transport and a controlled quadratic response for any supplied finite Hermitian generator. |
-| `PMAction.InclusiveRate` | `E8.Action` | — | The inclusive rate is one forward amplitude (bridge task U1) On a finite substrate (a torus of finite side at finite spacing) every state space is finite, and the dressed evolut... |
-| `PMAction.InertiaCertificate` | `Node.Action` | library-cell mismatch | A row-dominance certificate for deforming a Hermitian matrix to its diagonal. |
-| `PMAction.InertiaCongruence` | `Node.Action` | library-cell mismatch | Congruence for the nonsingular Hermitian matrices used by the Wilson certificate. |
-| `PMAction.InertiaStability` | `Node.Action` | library-cell mismatch | The number of negative modes is locally constant on invertible Hermitian operators This is the analytic step that lets the substrate's own transfer count (`WallTransfer`) serve... |
-| `PMAction.IntegratedGaugeAction` | `E8.Action` | — | Volume-weighted accumulation of the D₄ density on a finite box. |
-| `PMAction.IntegratedScalarAction` | `E8.Action` | — | Compact-region control and the integrated limit of the event-priced scalar action. |
-| `PMAction.IntegratedSecondVariation` | `E8.Action` | — | Integrated classical second variation on a bounded D₄ region. |
-| `PMAction.InterWallDiagonal` | `Node.Action` | library-cell mismatch | An equal-class wall crossing never keeps the generation, so it cannot carry the mass hierarchy The E₈ gluing pairs equal glue classes across the two `D₄` walls (`PMSubstrate.Cha... |
-| `PMAction.InvolutionComparison` | `Node.Action` | library-cell mismatch | Comparison of root phases without a universal branch marker For a supplied involution R, compare its spectral phase using quarter phases of branch exchange and of the controlled... |
-| `PMAction.InvolutionSpectral` | `Node.Action` | library-cell mismatch | Two-projector functional calculus for an involution This is operator algebra for a supplied involution. |
-| `PMAction.IsometricDynamics` | `E8.Action` | — | Conservative dynamics through an on-site isometric encoding A unitary on encoded modes extends by identity on the orthogonal complement. |
-| `PMAction.KronReduction` | `Node.Action` | library-cell mismatch | Kron reduction of a conserving network: series admittance A conserving link is a network Laplacian: each off-diagonal entry is minus a conductance and each diagonal the sum of t... |
-| `PMAction.LabelInsertion` | `Node.Action` | library-cell mismatch | A generation-diagonal coupling needs an insertion of its own label class `InterWallDiagonal`: the E₈ gluing pairs equal classes, so an equal-class crossing never keeps the gener... |
-| `PMAction.LandauDegeneracy` | `E8.Action` | — | 1. |
-| `PMAction.LatticeGibbs` | `E8.Action` | — | A lattice quantum measure from PM's survival weight `YANG-MILLS-STATUS.md` item 1 asks for a finite-volume lattice measure `Z⁻¹ exp(−β S) dν`. |
-| `PMAction.LatticeGibbsU1` | `E8.Action` | — | A concrete lattice quantum measure for gauge group `U(1)` Each of finitely many link variables is an angle `θ ∈ ℝ/ℤ` (`UnitAddCircle`), with Mathlib's normalized Haar measure. |
-| `PMAction.LatticeGreen3D` | `E8.Action` | — | 3D lattice Green function The Dirichlet Laplacian on the `2×2×2` interior of a `4×4×4` cube has the rational inverse below. |
-| `PMAction.LatticeSiteAction` | `E8.Action` | — | PM's D₄ lattice action, summed over actual lattice sites, converges to Yang–Mills `ClassicalYangMills.pm_lattice_yang_mills` accumulates the per-site Wilson density over arbitra... |
-| `PMAction.LatticeToContinuum` | `E8.Action` | — | 1. |
-| `PMAction.LeadingLog` | `E8.Action` | — | The leading log on the D₄ substrate `LoopMeasure` writes the one-loop running in units of `(α/4π)·ln(M²/μ²)`, the 4D measure of the shell `μ < \|k\| < M` with the continuum kernel... |
-| `PMAction.LightLeakage` | `Node.Action` | library-cell mismatch | How far a light state leaks into the gapped modes `ChiralLightBand` identifies the charged current's wall on the light band, where light states lie in the zero kernel and wall m... |
-| `PMAction.LightSpectrum` | `Node.Action` | library-cell mismatch | One-type light spectrum and conditional universality The operator is the existing `DetunedWire.detunedWireOperator`, with reference carriers (K,s,c) and other-wall carriers (K,c... |
-| `PMAction.LinkConsistency` | `E8.Action` | — | Robustness of the D₄ gauge-density limit under cubic link consistency `VaryingFields` proves the pointwise D₄ triangle-density limit for exact midpoint exponential links. |
-| `PMAction.LinkEvolution` | `E8.Action` | — | Spectral link transport is the basis-independent matrix exponential and forms a one-parameter unitary evolution for a fixed Hermitian generator. |
-| `PMAction.LinkExpansion` | `E8.Action` | — | The scalar link cost at small angle: `‖φ − U_ε φ‖² = ε²‖θφ‖² + O(ε⁴)` `CommonResponse` prices the scalar link by `‖φ' − Uφ‖²/4`. |
-| `PMAction.LocalIsometricDynamics` | `E8.Action` | — | Finite-support full-label completion through an on-site isometry Extending a local spinor update by identity on the unobserved complement gives an exactly local unitary on all c... |
-| `PMAction.LocalUnitary` | `E8.Action` | — | Finite, exactly unitary neighbouring-site factors for a split update. |
-| `PMAction.LoopMeasure` | `E8.Action` | — | The one-loop log coefficient from the 4D measure `ContactRunning` writes the contact's running in units of `(α/4π)·ln(M²/μ²)`. |
-| `PMAction.LoopSeries` | `E8.Action` | — | The loop expansion on a finite substrate On the finite substrate the photon-dressed Hamiltonian is `H = H₀ + g • V`, with `V` Hermitian and `g` real. |
-| `PMAction.LoopWard` | `E8.Action` | — | The Ward–Takahashi identity summed over a loop `SpinorVertex.propagator_ward` is exact at each loop momentum, for any block function `H` (the aligned-root line's is PMKAutomaton... |
-| `PMAction.MainTheorem` | `E8.Action` | — | Constructed action-response model This is the finite Hermitian dynamics/readout theorem, not selection of a microscopic PM update. |
-| `PMAction.MassCurrency` | `E8.Action` | — | One mass currency for admitted rest eigenmodes OccupancyCost.massEvents is the only phase-to-event mass conversion: one radian per Delta-tick refresh is one event. |
-| `PMAction.MassGap` | `E8.Action` | — | The Yang–Mills mass-gap branch of Paper II Root of `PMAction/MassGap/`. |
-| `PMAction.MassGap.ContourCount` | `E8.Action` | — | Contour counting and the polymer smallness condition This is the volume-independent counting that a polymer (cluster) expansion needs. |
-| `PMAction.MassGap.ContourGas` | `E8.Action` | — | The PM history sum is exactly a contour gas With `ContourRepresentation` (cuts = even edge sets; plaquette-closed pieces of cuts are cuts), this file proves the exact identity b... |
-| `PMAction.MassGap.ContourRepresentation` | `E8.Action` | — | The contour representation: cohomology core A history of PM's spacetime model is a configuration `σ : X → Bool` on a connected graph `Γ` (sites of spacetime), and its cost is it... |
-| `PMAction.MassGap.CubicBox` | `E8.Action` | — | The gap on a cubic box The abstract spatial lattice of `SlabGap` is instantiated by the `d`-dimensional box with side `n + 1`: a point thickened `d` times by `G ↦ G □ [0, n]`. |
-| `PMAction.MassGap.DefectGap` | `E8.Action` | — | The defect gap: a discrete cost spectrum with a unique vacuum This is the first step of the mass gap of PM's distinction substrate (completed in `SlabGap`): the diagonal part, s... |
-| `PMAction.MassGap.GapChain` | `E8.Action` | — | The gap chain, assembled This file puts the contour route together into one explicit, volume-uniform statement and names the single link still open. |
-| `PMAction.MassGap.GapFromCorrelation` | `E8.Action` | — | From decay of truncated correlations to a spectral gap `PolymerCorrelation.cross_ratio` bounds truncated (connected) correlations between a modification near slice `0` and one n... |
-| `PMAction.MassGap.GapFromDecay` | `E8.Action` | — | From Euclidean decay to a spectral gap The cluster expansion delivers decay of Euclidean (imaginary-time) correlations: for an observable `v` orthogonal to the vacuum, `⟨v, Tᵗ v... |
-| `PMAction.MassGap.GapStability` | `E8.Action` | — | How far the defect gap survives a perturbation `DefectGap` proves a volume-uniform gap for PM's diagonal cost: energy `0` on the vacuum, at least `m` on every excitation. |
-| `PMAction.MassGap.HessianGap` | `E8.Action` | — | The Hessian gap: a vacuum-bounded region has a gauge-covariant spectral gap `GaugeFluctuation.hess` is the Yang–Mills fluctuation operator `K = −D² + 2[F,·]`. |
-| `PMAction.MassGap.HistorySum` | `E8.Action` | — | History sums as weighted contour gases `ContourGas.contour_gas_eq` identifies `Σ_{C even} q^\|C\|` with a contour gas. |
-| `PMAction.MassGap.ParitySigns` | `E8.Action` | — | Parity observables are edge signs A product of site spins `Π_{x∈A} (−1)^{σ(p_x)}` is not local in the contour picture, but it is a product of edge signs over the boundary: fix f... |
-| `PMAction.MassGap.PeierlsDichotomy` | `E8.Action` | — | The Peierls dichotomy: discrete link values have an excitation gap, `U(1)` does not The contour route to a volume-uniform gap (`DefectGap`, `ContourCount`, `PolymerConvergence`,... |
-| `PMAction.MassGap.PolymerBridge` | `E8.Action` | — | From contour counting to the polymer-gas hypotheses `PolymerConvergence.dobrushin` and `PolymerDecay.ratio_decay` take two per-polymer hypotheses. |
-| `PMAction.MassGap.PolymerConvergence` | `E8.Action` | — | Convergence of the polymer expansion (Dobrushin's criterion) `ContourCount` proves the volume-independent counting and the Kotecký–Preiss smallness condition. |
-| `PMAction.MassGap.PolymerCorrelation` | `E8.Action` | — | Decay of correlations in the polymer gas `PolymerDecay.ratio_decay` says a single polymer's ratio barely depends on far-away polymers. |
-| `PMAction.MassGap.PolymerDecay` | `E8.Action` | — | Decay of influence in the polymer gas `PolymerConvergence.dobrushin` shows that removing one polymer `γ` changes the partition function by a ratio `ρ_S(γ) = Z S / Z (S − γ)` in... |
-| `PMAction.MassGap.PolymerInfluence` | `E8.Action` | — | Influence of a far set of polymers (supersolution form) `PolymerDecay.ratio_decay` needs two allowed sets to agree on *every* polymer within `k` incompatibility steps. |
-| `PMAction.MassGap.SlabClustering` | `E8.Action` | — | Euclidean clustering on the PM slab This is the volume-uniform exponential clustering (the Euclidean form of the mass gap) for PM's spacetime slab, at the level of the contour gas. |
-| `PMAction.MassGap.SlabDegree` | `E8.Action` | — | The slab plaquette graph has bounded degree, uniformly in the slab length `SlabClustering` and `SlabGap` need the plaquette graph of the slab `G □ [0, L]` to have degree `≤ D` f... |
-| `PMAction.MassGap.SlabGap` | `E8.Action` | — | The slab transfer matrix has a gap in the flip-even sector Assembly of the mass-gap chain for PM's distinction substrate on a slab `G □ [0, L]`. |
-| `PMAction.MassGap.SlabGeometry` | `E8.Action` | — | The spacetime slab: plaquettes generate the cycle space The slab of `L + 1` ticks over a spatial graph `G` is `G □ path(L+1)`: neighbours in space at one tick, or one site at co... |
-| `PMAction.MassGap.SlabObservables` | `E8.Action` | — | Slice parity observables in the transfer picture For an even set of sites `A ⊆ V`, the slice observable `χ_A(s) = Π_{a ∈ A} sgn(s a)` is invariant under the global flip. |
-| `PMAction.MassGap.SlabTime` | `E8.Action` | — | Time geometry of slab contours `τ e` is the later tick of an edge's endpoints: `t` for a spatial edge in slice `t`, `s + 1` for the temporal edge from `s` to `s + 1`. |
-| `PMAction.MassGap.SpacetimeCost` | `E8.Action` | — | PM's cost on spacetime histories PM premise (Paper I, Capacity). |
-| `PMAction.MassGap.SpectralBounds` | `E8.Action` | — | Spectral bounds for the free-end partition function For a real symmetric matrix `T` and a vector `v`: * `spectral_sum`: `v ⬝ Tᴸ v = Σ_j c_j λ_jᴸ` with weights `c_j = (v ⬝ e_j)²... |
-| `PMAction.MassGap.TransferHistory` | `E8.Action` | — | Matrix powers as history sums * `power_eq_history`: for any matrix `T` on a finite state space, `⟨u, Tᴸ w⟩ = Σ_{h : Fin (L+1) → n} u(h 0) · Π_{s<L} T(h s, h (s+1)) · w(h L)`. |
-| `PMAction.MassGap.TransferSlab` | `E8.Action` | — | The slab sum is a transfer-matrix product A slab configuration `σ : V × Fin (L+1) → Bool` is a history of slices `h t = σ(·, t) : V → Bool`. |
-| `PMAction.MassGap.TwinGas` | `E8.Action` | — | Sign twins: activity sign changes as allowed-set toggles The correlation theorems (`PolymerInfluence.cross_ratio_of_close`) compare partition functions of different allowed sets... |
-| `PMAction.MassGap.Walsh` | `E8.Action` | — | Walsh expansion of slice functions Every function `φ` on slice states `V → Bool` is a combination of parity characters `χ_A(s) = Π_{a ∈ A} sgn(s a)`: * `walsh`: `φ s = Σ_A ĉ_A χ... |
-| `PMAction.MassiveKernel` | `E8.Action` | — | The massive one-loop master kernel on the D₄ substrate The substrate's one-loop vertex is a zone sum of a product of substrate propagators `1/(symbol + mass²)`. |
-| `PMAction.MassiveVATrace` | `Node.Action` | library-cell mismatch | The massive muon term vanishes in the stated V−A trace The spin sum is slash(p)+m, not the massless slash alone. |
-| `PMAction.Measurement` | `Node.Action` | library-cell mismatch | The von Neumann measurement construction A joint state space (system `⊗` apparatus), a measurement interaction, and the pointer readout, from which the Born rule follows. |
-| `PMAction.MinimalCube` | `E8.Action` | — | The minimal persistent cube An `n × n × n` cubic block persists as a volume only if some vertex has a full 3D neighbourhood. |
-| `PMAction.NativeDetuning` | `Node.Action` | library-cell mismatch | Lazy involution generators and internal coordinate diagnostics. |
-| `PMAction.NativeExternal` | `Node.Action` | library-cell mismatch | Native external modes and their charged current are `AmplitudeTrace`'s spinors and bilinears `AmplitudeTrace` and `WeakVertex` work with Dirac spinors in `ker(p̸ − m)` and bilin... |
-| `PMAction.NativeWallOffset` | `Node.Action` | library-cell mismatch | The retained scalar term of a wall-local lazy event For the supplied lazy generator the scalar term is fixed. |
-| `PMAction.NeutralCurrent` | `Node.Action` | library-cell mismatch | Neutral-current normalization for a supplied charge representation For real couplings with `g² + g'² > 0`, the orthogonal field rotation `W₃ = c Z + s A`, `B = -s Z + c A` gives... |
-| `PMAction.NodeAmplitude` | `Node.Action` | library-cell mismatch | Conditional equal-leg node admittance `node_series`, `node_kron` and `node_amplitude_value` prove scalar equal-leg network identities. |
-| `PMAction.NodeElimination` | `Node.Action` | library-cell mismatch | Mixing through the node: two legs give an amplitude `α`, one leg a probability `α` `ExchangeAxis`: for the two node-crossing generation pairs there is no in-cycle exchange, so t... |
-| `PMAction.Operators` | `E8.Action` | — | Operator dimensions and the dimension-four list In four dimensions the action is dimensionless, so a Lagrangian term has mass dimension 4. |
-| `PMAction.OrderComparison` | `Node.Action` | library-cell mismatch | Comparing two admitted updates in opposite orders Use the existing link comparison to compare ABψ with BAψ. |
-| `PMAction.OrderRestoration` | `E8.Action` | — | Exact restoration fixes the endpoint comparison response If an update U must be undone on every input, its exact linear restorer R satisfies RU=I and, for unitary U, is uniquely... |
-| `PMAction.OrderedProduct` | `E8.Action` | — | An ordered product of near-identity factors (generic first-order bound) A tick is an ordered product of factors, each the identity plus a small increment plus a smaller remainder. |
-| `PMAction.OsterwalderSchrader` | `E8.Action` | — | The algebraic core of Osterwalder–Schrader reconstruction The finite-volume Osterwalder–Schrader (OS) step turns a Euclidean reflection-positive measure into a physical Hilbert... |
-| `PMAction.OtherWallFlipEvent` | `Node.Action` | library-cell mismatch | The other wall's flip as the library's lazy `β` event: the real root and its attempt probability `OtherWallStationary.economy_selects`: Economy puts the other wall's flip on a r... |
-| `PMAction.OtherWallStationary` | `Node.Action` | library-cell mismatch | The other wall's flip: a stationary light state on each wall `ReferenceDetuning`: the reference persists as a stationary zero mode of the same update the flavor fermions see, so... |
-| `PMAction.PairSpin` | `Hadron.Substrate` | library-cell mismatch | Pair spin alignment: what a composite's spin pattern counts A spin-half part carries one spin-half cover (FC `LightPair`: one degree-one cover per part). |
-| `PMAction.PairSubRecord` | `Hadron.Constants` | library-cell mismatch | The aligned pair as a sub-record: what one spin flip costs in a hadron An aligned (spin-1) pair holds one orientation; a spin-0 pair holds none (`PairSpin`). |
-| `PMAction.PairedRootFlip` | `Node.Action` | library-cell mismatch | Internal-coordinate circuit certificates only: no spacetime Dirac placement or minimum physical event price follows from a word length. |
-| `PMAction.ParallelTransport` | `E8.Action` | — | Parallel-transport links are cubically consistent `LinkConsistency.CubicConsistent` asks the links to be within `K h³` of the midpoint exponentials of `A`. |
-| `PMAction.PersistenceSelection` | `E8.Action` | — | Economy and positive prices from Paper I's survival law Paper III's remaining selections (single ownership, fewest insertions) use Economy with a positive price per event. |
-| `PMAction.PersistenceSelections` | `E8.Action` | — | Three selections by the persistence pillars Three PMAction choices were left between admitted alternatives. |
-| `PMAction.PersistentBackground` | `E8.Action` | — | The initial background from persistence `TODO` item 3 asks for the initial background of the reference protocol. |
-| `PMAction.PinAction` | `E8.Action` | — | Clifford implementers of spatial reflections The matrices are the existing Hamiltonian matrices. |
-| `PMAction.PolarizationAssembly` | `E8.Action` | — | Step (ii.d) of the subtracted lattice polarization: the exact second-order assembly The lattice integrand is `L = P V/(S (S + D)) − C/S` with `P`, `V` the two legs, `S = S(k)`,... |
-| `PMAction.PolarizationAverage` | `E8.Action` | — | The vacuum polarization's orbital `−1/3` from the D₄ moments `RunningResponse` derives a helicity pair's `B²` coefficient `a² − 1/3` from the Landau spectrum: the Zeeman `a² = (... |
-| `PMAction.PolarizationContact` | `E8.Action` | — | Scalar link polarization for a straight, Abelian link with a line-averaged plane-wave probe. |
-| `PMAction.PolarizationCubic` | `E8.Action` | — | The third-order rest of the lattice polarization is cubic in `q` `PolarizationAssembly.Rg_bound` bounds the rest `R` by its terms. |
-| `PMAction.PolarizationGapSizes` | `E8.Action` | — | Sizes of the gaps between the lattice orders and the continuum's `PolarizationOrders` bounds each order against its continuum root sum, and `conv_*` turns the root sums into the... |
-| `PMAction.PolarizationIngredients` | `E8.Action` | — | Step (i) of the subtracted lattice polarization: pointwise `O(a²)` ingredient bounds `PMAction/TODO.md` ("Subtracted lattice polarization"): bound the lattice polarization again... |
-| `PMAction.PolarizationMagnitudes` | `E8.Action` | — | Magnitudes of the orders of the lattice polarization's ingredients For the assembly (`PolarizationAssembly`) each order of `PolarizationOrders` and each remainder of `Polarizati... |
-| `PMAction.PolarizationOrders` | `E8.Action` | — | Step (ii.c) of the subtracted lattice polarization: each order against the continuum `PolarizationSplit` writes the leg, the propagator shift and the contact as explicit root su... |
-| `PMAction.PolarizationPointwise` | `E8.Action` | — | Step (c) of the subtracted lattice polarization: the pointwise bound The lattice integrand with unit probes `e_μ`, `e_ν` (`latInt`) is `PolarizationAssembly.Lfull` with the orde... |
-| `PMAction.PolarizationQDiff` | `E8.Action` | — | Step (ii.e) of the subtracted lattice polarization: the second order against the continuum's `PolarizationAssembly.Q` is the second-order part of the integrand in terms of the o... |
-| `PMAction.PolarizationRemainder` | `E8.Action` | — | The polarization integrand's remainder over the window `ShellMoments.shell_orbital` integrates the `q²` part of the scalar polarization integrand `(2k + q)_μ(2k + q)_ν / (\|k\|²\|k... |
-| `PMAction.PolarizationShellCubic` | `E8.Action` | — | The third-order rest on the shell: a constant times `\|q\|³/\|k\|⁵` `PolarizationCubic.cubic_bound` takes any constants that dominate the orders. |
-| `PMAction.PolarizationShellIntegral` | `E8.Action` | — | Step (d2) of the subtracted lattice polarization: the shell integral * `leg_reflect`, `symbol_neg`, `contact_reflect`, `latInt_reflect`: under `(k, q) ↦ (−k, −q)` the leg change... |
-| `PMAction.PolarizationShellPointwise` | `E8.Action` | — | Step (d1) of the subtracted lattice polarization: the pointwise bound on the Euclidean shell `PolarizationPointwise.pointwise` holds under conditions on `κ = n(k)`, `t = n(q)` a... |
-| `PMAction.PolarizationShellQ` | `E8.Action` | — | The second order on the shell: lattice against continuum is `O(a² \|q\|²/\|k\|²)` `PolarizationQDiff.Q_diff` bounds `Q_lat − Q_cont` by the differences of its five terms. |
-| `PMAction.PolarizationSplit` | `E8.Action` | — | Step (ii.b) of the subtracted lattice polarization: the ingredients to second order in `q` `PolarizationTaylor` expands each root's factor to second order in `x_r = a r·q/2`. |
-| `PMAction.PolarizationTaylor` | `E8.Action` | — | Step (ii) of the subtracted lattice polarization, first part: per-root expansions in `q` The route for step (ii) (`PMAction/TODO.md`): with the Ward identity (`FiniteVertex.ward... |
-| `PMAction.Potential` | `E8.Action` | — | E8.Action: module role inferred from path and declarations; no module docstring. |
-| `PMAction.PrimitivePolarization` | `E8.Action` | — | A finite polarization sum on N periods of each physical D₄ site generator. |
-| `PMAction.Protocol` | `E8.Action` | — | Protocol: no global phase reference forces a connection Under Closure there is no global phase reference: each node's phase frame can be rotated independently, `ψₓ ↦ gₓ ψₓ` with... |
-| `PMAction.QuotientClosure` | `E8.Action` | — | Closure of gauge invariance under arbitrary edge-identification quotients `GaugeInvariance` and `GeometricGauge` prove gauge invariance on the full geometric edge space; `Recipr... |
-| `PMAction.RayPersistence` | `E8.Action` | — | Distinct frequencies cannot persist on one complex ray This is a continuous-time diagonal phase statement, independent of any substrate, particle interpretation or reference cho... |
-| `PMAction.ReadoutRule` | `E8.Action` | — | The squared-amplitude readout from additivity and invariance `CommonResponse` and `CarrierResponse` take the readout of an amplitude to be its squared modulus ("not a Born-rule... |
-| `PMAction.RealEmission` | `E8.Action` | — | Real emission on the substrate (bridge task B4 (i), the emission numerators) On the torus the external momenta are exact labels (`StateCounting`: the coordinate torus's spatial... |
-| `PMAction.ReciprocalLinks` | `E8.Action` | — | Reciprocal links on the same finite geometric edges. |
-| `PMAction.ReciprocalReflection` | `E8.Action` | — | The normalized reciprocal-link model. |
-| `PMAction.Reconstruction` | `E8.Action` | — | What persists: survival weights carry a unitary quantum evolution A persistent closed system is described by survival weights `T x y ≥ 0` for one tick from state `x` to state `y... |
-| `PMAction.RectangularEvolution` | `E8.Action` | — | Exact evolution transports through a rectangular intertwiner. |
-| `PMAction.ReferenceDetuning` | `Node.Action` | library-cell mismatch | The reference wall carries no on-site detuning `DetuningGap` adds the on-site detuning `δβ` on both sectors equally; nothing fixes the value per wall. |
-| `PMAction.ReferenceLegSymmetry` | `Node.Action` | library-cell mismatch | A reference-conditioned leg response cannot tell the two light classes apart Task: find a wall-side magnitude asymmetry between the two light classes `s`, `c` Candidate: price a... |
-| `PMAction.ReferenceNode` | `Node.Action` | library-cell mismatch | Reference-node class incidence and conditional star admittance `restoring_two_classes` and `direct_three_classes` count classes reached under the supplied wall-incidence convent... |
-| `PMAction.ReferenceNodeBoundary` | `Node.Action` | library-cell mismatch | The restoring node's boundary: floating spectators versus a host load This is the scalar, conserving, zero-energy network of `ReferenceNode`. |
-| `PMAction.ReferenceRouting` | `Node.Action` | library-cell mismatch | Node routing from the reference's class `PMKAutomaton.NodeBoundary.inCycle_iff` split the three generation transfers (one in-cycle, two node crossings) with the protocols' lepto... |
-| `PMAction.ReferenceSelection` | `Node.Action` | library-cell mismatch | Selection and supply contracts for the reference This module collects selection and maintenance results for the supplied native reference protocol. |
-| `PMAction.ReferenceWallFactorization` | `Node.Action` | library-cell mismatch | Factorization of the light block with no reference-wall detuning `PMAction.ReferenceDetuning.stationary_iff`: the reference background, on the second wall, is a stationary zero... |
-| `PMAction.ReferenceWallRotation` | `Node.Action` | library-cell mismatch | On the reference's wall the persistence rotation is suppressed by the hierarchy `ReferenceWallFactorization`: the light mass is `M = D_R X`, `D_R = diag(d)` (the reference-wall... |
-| `PMAction.ReflectionKernel` | `E8.Action` | — | The Osterwalder–Seiler kernel is positive definite Reflection positivity of a Wilson-type lattice measure (`YANG-MILLS-STATUS.md` item 2) rests on one kernel inequality: across... |
-| `PMAction.RelativisticPhase` | `Node.Action` | library-cell mismatch | Exact relativistic kinematics and controlled large-momentum phases. |
-| `PMAction.ResponseLaw` | `E8.Action` | — | The response law the substrate adjacency actually has We do not choose a field equation. |
-| `PMAction.RestPhaseBridge` | `E8.Action` | — | Existing lazy-transfer, phase and occupancy links RootTransferPhase.heat_matches matches exp(-H) to TWO classical ticks. |
-| `PMAction.RestorationResponse` | `E8.Action` | — | The common readout of conservative exact restoration Every unitary reset of live amplitudes into retained record modes has the same quadratic comparison response on clean-record... |
-| `PMAction.ReversibleStationarity` | `E8.Action` | — | Reachability is distinct from selecting a stationary background An injective update cannot reach one of its fixed points in finitely many steps from a nonfixed state. |
-| `PMAction.RootCliffordCompletion` | `E8.Action` | — | Completed internal Clifford rotations from the common root echo The beta echo can be conjugated by actual primitive-root phases to rotate chirality and each spatial internal gen... |
-| `PMAction.RootLinkSymbol` | `E8.Action` | — | Partial-isometry root-link Fourier symbols For a nilpotent directed link c, support c = c*c-adjoint+c-adjoint*c. |
-| `PMAction.RotationAlgebra` | `E8.Action` | — | Exact composition and transport identities for the split's involution rotations. |
-| `PMAction.RunningCoefficients` | `E8.Action` | — | One-loop running coefficients The one-loop coefficient `b₀` in `μ dα⁻¹/dμ = b₀/(2π)` is a property of the gauge dynamics, so it is stated here with the action and consumed by Pa... |
-| `PMAction.RunningResponse` | `E8.Action` | — | Spin response: the Zeeman factor `g = 2` from the Clifford relations |
-| `PMAction.ScalarTransport` | `E8.Action` | — | Event-priced scalar transport and its continuum limit on D₄ The scalar is read like a gauge link (Paper II `CommonResponse.linkFlag`): a directed root link at `x` compares the t... |
-| `PMAction.SectorBudget` | `Node.Action` | library-cell mismatch | Sector cKf: the conditional two-stream clock law and its budget boundary The dispersion is that of the existing two-stream comparator, with centred principal phase E = arccos(co... |
-| `PMAction.SectorObservation` | `E8.Action` | — | Exact observation on finite families of native sectors An isometric readout and observed update in each native sector combine into a single isometric readout and observed update... |
-| `PMAction.SelectedSampling` | `E8.Action` | — | The sampling law is the selected law `EventAccounting` and `CarrierEvents` take uniform sampling as an explicit input. |
-| `PMAction.SelectiveCarrierRouting` | `Node.Action` | library-cell mismatch | The spatial split as one selective route and an on-site root echo For the split coefficient C = (beta + i alpha_j)/2, P = C beta is an orthogonal projector. |
-| `PMAction.ShellMoments` | `E8.Action` | — | The continuum shell's angular moments match the D₄ roots' `PolarizationAverage.orbital_third` averages the polarization integrand's `q²` part over the 24 D₄ roots. |
-| `PMAction.ShiftedKernel` | `E8.Action` | — | The vertex's combined kernel on the D₄ substrate What the substrate computes. |
-| `PMAction.ShiftedZone` | `E8.Action` | — | The vertex's combined kernel over the whole D₄ zone `ShiftedKernel.shifted_gap` compares, pointwise and inside the ball, the substrate's combined vertex denominator with the con... |
-| `PMAction.SignFlip` | `Node.Action` | library-cell mismatch | A sign flip on one wall keeps the label A wall state sits in a glue class of `D₄*/D₄ = ZMod 2 × ZMod 2` (`GenerationSector`). |
-| `PMAction.SignedSpectrum` | `Node.Action` | library-cell mismatch | Signed characteristic polynomial of the two-wall line Hamiltonian `lineHamiltonian v δ`. |
-| `PMAction.SingletJunction` | `Hadron.Substrate` | library-cell mismatch | The least length of a three-carrier flux junction A colour singlet has three flux lines. |
-| `PMAction.SiteReflection` | `E8.Action` | — | Reflection positivity for an action that splits across a site reflection `D4Reflection.one_side` shows that no D₄ triangle crosses the site-reflection plane, so PM's lattice act... |
-| `PMAction.SoftRegion` | `E8.Action` | — | The soft region is uniformly small (bridge task B4 (ii), the joint limit) At every finite torus the inclusive rate is one finite norm (`InclusiveRate.optical`): real and virtual... |
-| `PMAction.SpatialComparison` | `E8.Action` | — | A comparison register on two spatial cells The two comparison branches embed into two supplied distinct cells, with every payload label retained in each. |
-| `PMAction.SpatialContinuum` | `E8.Action` | — | Continuum helpers for lattice momenta At lattice momentum `k = a p` (spacing `a`, continuum momentum `p`): * `psq`: the squared Euclidean norm `\|p\|²`. |
-| `PMAction.SpatialResponse` | `E8.Action` | — | The spatial metric from the directional link response Paper II §7 supplies only the time–time readout. |
-| `PMAction.SpecialUnitaryHaar` | `E8.Action` | — | `SU(N)` Haar measure and the special-unitary lattice measure `UnitaryHaar` constructs the `U(N)` finite-volume Gibbs measure but leaves the closed subgroup `SU(N)` (`det = 1`) t... |
-| `PMAction.SpectralForm` | `E8.Action` | — | The dressed propagator has a spectral form (bridge task B6 (b)) On a finite substrate the dressed photon's two-point function is a resolvent: a source `v` (the current acting on... |
-| `PMAction.SpinorCompleteness` | `Node.Action` | library-cell mismatch | Normalized massive Dirac spinor completeness With the Dirac matrices of `PMAction.VATrace` (proved equal to `WallChiralCurrent.diracGamma` by `VATrace.g_eq`), real `m` and real... |
-| `PMAction.SpinorEvenFrame` | `Node.Action` | library-cell mismatch | Complete even frame of the second glue class The four antipodal pair sums of the actual spinor carriers form a complete even frame, complementary to the existing coordinate-odd... |
-| `PMAction.SpinorVertex` | `Node.Action` | library-cell mismatch | The conserved spinor vertex of a wall block `FiniteVertex.ward` gives the conserved finite-`q` vertex of the scalar link Laplacian. |
-| `PMAction.SplitClassBlindFlip` | `Node.Action` | library-cell mismatch | The shorter quarter-aligned class-blind flip This is an internal coordinate-word certificate, not a spacetime Dirac placement or a minimum-price theorem. |
-| `PMAction.SplitUpdate` | `E8.Action` | — | An eight-component, finite-propagation unitary split update. |
-| `PMAction.StateCounting` | `E8.Action` | — | Counting the substrate's momentum states (bridge task B1) On a periodic torus of side `L` the substrate's momenta are `2π c/L`, `c ∈ ℤ` per direction (`2πc/(n+1)` in lattice uni... |
-| `PMAction.StateIdentification` | `E8.Action` | — | Generic observation, internal carrier-coordinate parity certificates, record-port readout and clock scheduling. |
-| `PMAction.SubstrateLimit` | `E8.Action` | — | The substrate symbol is a distance: a uniform bound for every loop leg `ShiftedZone.symbol_shift_lower` moves the symbol by `3\|d\|/a + \|d\|²` under a shift `d`: correct, but the `... |
-| `PMAction.SubstrateReflection` | `E8.Action` | — | The carrier-coordinate reflection is the restriction of an actual integral E8 root reflection. |
-| `PMAction.Survival` | `E8.Action` | — | The finite Gibbs survival model (weights, normalization, ordering, and concentration as the tolerance grows) is framework mathematics and lives in `PersistenceMechanics.Gibbs`. |
-| `PMAction.TensorEvolution` | `E8.Action` | — | Evolution on independent finite tensor factors. |
-| `PMAction.TensorKernel` | `E8.Action` | — | Kernel and readout identities for arbitrary, possibly entangled, finite tensor states. |
-| `PMAction.TensorObservation` | `E8.Action` | — | Exact readout under independent tensor factors and successive encodings. |
-| `PMAction.TextureZero` | `Node.Action` | library-cell mismatch | A zero diagonal texture: exact mass/rotation relation and bounded expansion In a supplied zero-mode basis, let H = [[0,epsilon],[epsilon,M]], M>0. |
-| `PMAction.TollAmplitude` | `E8.Action` | — | From a scheduled Toll to a wire amplitude A schedule of comparisons charges each label a Toll: the expected number of comparisons that register on it, `T = floor + Σᵢ wᵢ fᵢ` wit... |
-| `PMAction.TorusFlux` | `E8.Action` | — | The certificate's link phases carry the stated constant flux `tools/unit_transfer_certificate.py`'s `phases(L, n₁₂, n₃₄)` gives each link `(μ, x)` a phase `f_μ(x)` (the link val... |
-| `PMAction.TorusWilson` | `E8.Action` | — | The Wilson kernel on the `L⁴` torus with link phases `PMConstants.UnitTransferWitness` takes its certificates from `tools/unit_transfer_certificate.py`, which builds the Hermiti... |
-| `PMAction.TransportExistence` | `E8.Action` | — | Existence of matrix parallel transport from a continuous skew-Hermitian coefficient. |
-| `PMAction.TwinTests` | `E8.Action` | — | What persists: keep, reinterpret, or gap the walk's twins? |
-| `PMAction.TwoStreamDispersion` | `Node.Action` | library-cell mismatch | Two-stream dispersion algebra, restored upstream The determinant, trace and characteristic identities come from the retired EP Dispersion module (7757004 parent). |
-| `PMAction.UndetunedWall` | `E8.Action` | — | The other wall must be detuned `ReferenceWallFactorization`: the light mass is `D_R (δ_O + cyc κ_O)`. |
-| `PMAction.UniformGaugeAction` | `E8.Action` | — | Compact-region error control for the D₄ gauge density. |
-| `PMAction.UnitaryHaar` | `E8.Action` | — | Haar measure on `U(N)` and the non-abelian lattice measure `LatticeGibbsU1` made the lattice measure concrete for `U(1)`. |
-| `PMAction.VATrace` | `Node.Action` | library-cell mismatch | The V−A trace and the muon-decay amplitude, with the actual Dirac matrices Paper V's `MuonRate` takes the spin-averaged V−A amplitude `64 G_F² (p·k̄)(p_e·k)` as input. |
-| `PMAction.VaryingFields` | `E8.Action` | — | Varying and non-Abelian gauge fields: controlled D₄ continuum limit `GaugeContinuum` treats a constant Abelian field. |
-| `PMAction.VertexParam` | `E8.Action` | — | The vertex limit with moving parameters (shared step for B6 and B7) `SubstrateLimit.vertex_tendsto` takes the vertex's masses and external momenta fixed. |
-| `PMAction.WallChiralCurrent` | `Node.Action` | library-cell mismatch | The charged chiral projector on the actual domain-wall zero kernel The existing (1-Gamma)/2 projector selects the second, negative-Gamma wall when restricted to the concrete zer... |
-| `PMAction.WallCoin` | `Node.Action` | library-cell mismatch | The on-site wall algebra The two-wall site space `Sites` carries the wall matrix `wall = hamiltonian 0 0`, the doubled mass matrix `beta8` and the per-axis hop symbol `direction... |
-| `PMAction.WallCurrentWeights` | `Node.Action` | library-cell mismatch | Exact light/gapped weights for the existing chiral current. |
-| `PMAction.WallDispersion` | `Node.Action` | library-cell mismatch | The complete spectrum of the one-flavor two-wall Hamiltonian `H_y(k) = [[K(k) + δβ, y·hop], [y·back, K(k) + δβ]]` on the eight components `Fin 4 ⊕ Fin 4`. |
-| `PMAction.WallEnergy` | `Node.Action` | library-cell mismatch | Experimental/candidate module. |
-| `PMAction.WallExchange` | `Node.Action` | library-cell mismatch | The wall exchange that is a symmetry: swap the walls with parity `WallChiralCurrent.plain_wall_exchange_fails` shows that swapping the two D₄ walls alone is not a symmetry of th... |
-| `PMAction.WallHopPhase` | `Node.Action` | library-cell mismatch | The phase an in-wall hop carries on one chirality: a quarter turn that cancels in every loop `PersistenceMechanics.InformationTransfer`: every transfer channel carries a phase a... |
-| `PMAction.WallImpedanceChoice` | `Node.Action` | library-cell mismatch | Experimental/candidate module. |
-| `PMAction.WallImpedanceModel` | `Node.Action` | library-cell mismatch | Experimental/candidate module. |
-| `PMAction.WallLatticeSpectrum` | `Node.Action` | library-cell mismatch | The wall Hamiltonian `WallDispersion.Hy` at unit link is the line Hamiltonian `lineHamiltonian v δ` for every kinetic vector `v` (on the aligned-root line `v` is the root kineti... |
-| `PMAction.WallOffset` | `Node.Action` | library-cell mismatch | The lazy `β` event leaves an energy offset on its wall `NativeDetuning.generator_split`: the lazy-transfer generator of a wall's `β` event is `(gap/2) · 1 − (gap/2) · β`. |
-| `PMAction.WallRanks` | `Node.Action` | library-cell mismatch | Turn the upstream idempotent trace certificates into actual eigenspace ranks. |
-| `PMAction.WallRest` | `Node.Action` | library-cell mismatch | Shared graded-wall Hamiltonian and rest-spectrum algebra This module owns the generic block action, locking operator, domain-wall hop and projector support, exact unit-link ligh... |
-| `PMAction.WallRestChirality` | `Node.Action` | library-cell mismatch | Rest chirality in the full two-wall Hamiltonian In the native wall basis `(a, d, b, c)`, the negative-chirality density retains `(d, b)`. |
-| `PMAction.WallSeesaw` | `Node.Action` | library-cell mismatch | Light chiral masses on the two-wall Hamiltonian: a seesaw `δ² Y⁻¹` At zero momentum the two-wall Hamiltonian of `WallExchange` with inter-wall flavor link `Y` and on-site mass `... |
-| `PMAction.WallSpectrumLink` | `Node.Action` | library-cell mismatch | The two-wall spectrum gives Paper IV's relativistic energies Paper II's `WallDispersion.two_dirac_particles` shows that the eight-component one-flavor two-wall Hamiltonian is ex... |
-| `PMAction.WallTransfer` | `Node.Action` | library-cell mismatch | The substrate's chiral anomaly: chirality changes only by transfer between the walls The two chiral sectors are the two walls (`WallChiralCurrent`, `ChiralityConvention`). |
-| `PMAction.WeakField` | `E8.Action` | — | The gravitational weak-field reconstruction from the capacity ledger Paper II §7 proposes a capacity ledger `C(x) = ν − K(x)`, a refractive index `n = ν/C` and a clock speed `c_... |
-| `PMAction.WeakVertex` | `Node.Action` | library-cell mismatch | The V−A contact vertex from W exchange, and the external spinor bases Paper V's rate uses `AmplitudeTrace.amp`, the four-fermion amplitude, with complete orthonormal kernel base... |
-| `PMAction.WilsonCertificate` | `E8.Action` | — | A certificate for a Hermitian kernel using a square candidate basis. |
-| `PMAction.WilsonPointForced` | `E8.Action` | — | Exact local unitarity forces the Wilson point on every wall The split update's neighbour factor uses the coefficient `c = (1/2) β + (i/2) αⱼ` (`LocalUnitary.coefficient`), and i... |
-| `PMAction.ZeroModeCoupling` | `Node.Action` | library-cell mismatch | The direct zero-mode coupling is the off-Wilson part of the inter-sector hop `PMAction.LabelInsertion` closed the routes that get the charged masses by inverting a link (`δ²Y⁻¹`... |
-| `PMAction.ZoneBound` | `E8.Action` | — | The D₄ Brillouin-zone lower bound `LeadingLog` bounds the link-Laplacian symbol inside the ball `a²\|k\|² ≤ 6` (`half_le_symbol`). |
-| `PMAction.ZoneReduction` | `E8.Action` | — | The D₄ symbol is periodic, and every momentum reduces into the zone The substrate's momenta are read modulo its reciprocal lattice. |
+| `E8Action` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
+| `E8Action.Admission` | `E8.Action` | — | Admission of the coherent substrate dynamics Which local amplitude factors does the substrate implement? |
+| `E8Action.AlignedRestPhase` | `E8.Action` | — | Momentum factors and the exact conditional rest-energy link These factors reuse the native Clifford coefficients. |
+| `E8Action.AlignedWalk` | `E8.Action` | — | Normalized root hops, ordered walks and their rest-phase contract This module assembles existing Hermitian cubic hops. |
+| `E8Action.AmplitudeTrace` | `Node.Action` | library-cell mismatch | The spin-summed V−A amplitude equals the trace product Using `VATrace`'s gammas, `L = 1 − γ⁵`, `η = (1, −1, −1, −1)` and `ū = u† γ⁰`, the four-fermion amplitude is built from Di... |
+| `E8Action.AppendixChecks` | `No cell` | library-cell mismatch; matches no grid cell | Arithmetic check of the Schwinger-limit appendix The appendix writes `a_e = (4π/2π)·(g²/4π)` with `g²/4π = α`. |
+| `E8Action.BranchGateBoundary` | `Node.Action` | library-cell mismatch | Permutations and diagonal phases cannot synthesize the branch mixer `BasisPreserving` allows a basis column to acquire a scalar and change its location, but not split over two l... |
+| `E8Action.BranchMixerSynthesis` | `Node.Action` | library-cell mismatch | A pulse implementation of the comparison using the existing involution rotation law The same `LocalUnitary.rotation` used for the spatial split can be applied mathematically to... |
+| `E8Action.CarrierAdmittance` | `Node.Action` | library-cell mismatch | Abstract spacetime commutant and internal hop sums `commutant_chiral` and `scalar_on_reference` concern supplied spacetime matrices. |
+| `E8Action.CarrierFlip` | `Node.Action` | library-cell mismatch | The chirality-flip part of an in-wall hop is the on-site mass operator `E8Action.CompositeSchur` places the composite mass in the on-site chirality-flip slot `δβ`, under the pre... |
+| `E8Action.CarrierGateCompletion` | `Node.Action` | library-cell mismatch | Internal-coordinate circuit certificates only: no spacetime Dirac placement or minimum physical event price follows from a word length. |
+| `E8Action.CarrierRatio` | `Node.Action` | library-cell mismatch | Economy reduces the forward hierarchy to a carrier magnitude ratio For one type with nonzero equal small-carrier norm k, Economy gives (‖delta‖/k)^3 = ‖K‖/k. |
+| `E8Action.CarrierStatistics` | `Node.Action` | library-cell mismatch | Carrier statistics: exchange is a relative full turn, and a full turn is `−1` The chain. |
+| `E8Action.CertainTransferRate` | `Node.Action` | library-cell mismatch | A certain transfer fixes a rate only with the event's duration `NodeAmplitude` normalizes the vector-class carrier to admittance `K = 1`: an in-cycle event passes with certainty. |
+| `E8Action.ChargedCurrent` | `Node.Action` | library-cell mismatch | The charged-current vertex normalization `ContactMatching` uses the vertex coupling `g/(2√2)`. |
+| `E8Action.ChiralLightBand` | `Node.Action` | library-cell mismatch | The chirality identification extends to the light band `ChiralityConvention.projector_unique_on_kernel` forces the charged projector `(1 − Γ)/2` on the zero kernel of the two-sl... |
+| `E8Action.ChiralityConvention` | `Node.Action` | library-cell mismatch | "Left-handed" is a convention fixed by the charged current `WallChiralCurrent` shows the charged projector `(1 − Γ)/2` selects one wall on the zero kernel, and leaves calling it... |
+| `E8Action.ClassAdmission` | `Node.Action` | library-cell mismatch | Permutation-invariant class admission and a common abstract spacetime Hamiltonian. |
+| `E8Action.ClassBlindFlip` | `Node.Action` | library-cell mismatch | Internal-coordinate circuit certificates only: no spacetime Dirac placement or minimum physical event price follows from a word length. |
+| `E8Action.ClassicalYangMills` | `E8.Action` | — | PM's lattice gauge action has the classical Yang–Mills continuum limit Main theorem (`pm_lattice_yang_mills`). |
+| `E8Action.ClockLedger` | `E8.Action` | — | The clock and event ledger: a factor costs its flags It was noted that "four factor applications are not four primitive E8 events". |
+| `E8Action.CoherentComparisonRepair` | `Node.Action` | library-cell mismatch | A reversible controller for the actual two-branch comparison readout. |
+| `E8Action.ColourRegister` | `Node.Action` | library-cell mismatch | Separate spin and internal colour factors `commutant_scalar` and `colour_not_on_axes` rule out a nontrivial colour action on an irreducible spacetime Dirac factor. |
+| `E8Action.ColourSinglet` | `Hadron.Substrate` | library-cell mismatch | The three-carrier singlet carries no mean colour source `FlatPersistence.flat_iff` shows the most persistent links are flat when nothing sources them. |
+| `E8Action.CommonResponse` | `E8.Action` | — | One readout, one toll: the common gauge, scalar and fermion response `CarrierResponse` derived the gauge response from the actual carrier events: a coherent comparison of a tran... |
+| `E8Action.CompactTransport` | `E8.Action` | — | Compactly supported C² connections satisfy the continuum premises Several limits (`Machine.ReferenceSampling.ref_limit`, `Machine.SummedReference.sum_limit`, `ScalarTransport.sc... |
+| `E8Action.ComparisonFactorization` | `Node.Action` | library-cell mismatch | The comparison controller is a controlled operation between two branch mixers `CoherentComparisonRepair.compare U` has half-amplitude blocks `(1 ± U)/2`, so it is not a permutat... |
+| `E8Action.CompletedCarrierPhase` | `Node.Action` | library-cell mismatch | A completed common i phase from the enlarged root circuit family The three balanced diagonal involutions gamma, alpha_2, and a primitive-root conjugate of gamma multiply to iden... |
+| `E8Action.CompletionSelection` | `E8.Action` | — | Persistence selects the identity completion on invisible modes `LocalIsometricDynamics` completes a local readout update `U` on all labels by the identity on the unobserved comp... |
+| `E8Action.CompositeSchur` | `Node.Action` | library-cell mismatch | The composite light block of the two-wall Schur reduction `PMFermionConstants.GenerationDiagonal`: within one convention a generation-diagonal mass is a composite, an equal-clas... |
+| `E8Action.CompositionalTransport` | `E8.Action` | — | Operational refinement bridge: a single-hop update family that composes exactly under subdivision and has a differentiable infinitesimal response obeys the transport ODE. |
+| `E8Action.ConcreteFermion` | `Node.Action` | library-cell mismatch | A concrete four-component chiral representation of the chosen two-wall model. |
+| `E8Action.ConcreteSpectrum` | `Node.Action` | library-cell mismatch | Characteristic polynomial of the squared two-wall line Hamiltonian `lineHamiltonian v δ` (any kinetic vector `v`; on the aligned-root line `v` is the root kinetic vector, PMKAut... |
+| `E8Action.ConfinedAxialCurrent` | `Node.Action` | library-cell mismatch | The confined carrier's axial current is the on-site spin `NativeExternal`: the native current operators are the density `1` and the velocities `αⱼ`, and the weak vertex is `u† J... |
+| `E8Action.ConfinedCarrier` | `Hadron.Action` | library-cell mismatch | The domain-wall carrier confined to a finite region `DomainWall` gives one chiral mode per D₄ sector on the infinite slab. |
+| `E8Action.ConfinedWalk` | `Hadron.Action` | library-cell mismatch | The substrate walk on the confined cube `ConfinedCarrier.axisStep_unitary` shows that the identity-completed axis step is unitary for any Hermitian hop `N` with `N³ = N`. |
+| `E8Action.ConnectionRegularity` | `E8.Action` | — | A literal C² interface to the compact-Lipschitz connection hypotheses. |
+| `E8Action.ContactFierz` | `Node.Action` | library-cell mismatch | The tensor identities behind the contact's running (`16` and `4`) `ContactRunning` uses two Dirac identities for `Γ = γ^μ P_L` contracted over `μ`: * same orientation: `Σ γ^ργ^σ... |
+| `E8Action.ContactMatching` | `Node.Action` | library-cell mismatch | Exchange of a massive mediator becomes a contact interaction A charged-current amplitude exchanges a vector of mass `m` between two currents with coupling `g/(2√2)` each. |
+| `E8Action.ContactRunning` | `Node.Action` | library-cell mismatch | The one-loop running of the charged-current contact `WeakVertex` gives the charged-current contact `(G/√2)[ψ̄₁γ^μ(1−γ⁵)ψ₂][ψ̄₃γ_μ(1−γ⁵)ψ₄]` at the W/Z scale. |
+| `E8Action.Continuity` | `E8.Action` | — | From substrate conservation to the continuity equation `RegisterHamiltonian.evolution_occupation` (and `evolution_payload`) show that a homogeneous register cell's total occupat... |
+| `E8Action.ContinuumFields` | `E8.Action` | — | 1. |
+| `E8Action.ControllerHamiltonian` | `Node.Action` | library-cell mismatch | The explicit Hamiltonian of the existing coherent comparison controller. |
+| `E8Action.CoulombKernel` | `E8.Action` | — | Coulomb kernel from the discrete Laplacian The missing charge term for the nuclear line is the static potential: the Green's function of the substrate Laplacian. |
+| `E8Action.CrossingScale` | `Node.Action` | library-cell mismatch | Crossing isometry, unitary evolution and the crossing time scale The gapped block uses Y as a Hamiltonian coupling. |
+| `E8Action.CubeGreen3` | `E8.Action` | — | Exact `3×3×3` lattice Green function The first volume-persistent cube (`3×3×3`, one interior vertex, `MinimalCube.cube_interior_iff`) has a rational Dirichlet Green function wit... |
+| `E8Action.CyclicSeesaw` | `Node.Action` | library-cell mismatch | The seesaw on the one-directional crossing link Step 6 of the generation sector (`E8Action/TODO.md`): what steps 1 to 5 give the flavor sector. |
+| `E8Action.CyclicSpectrum` | `Node.Action` | library-cell mismatch | Exact cyclic-shift spectrum and principal phase spacing, for every positive length. |
+| `E8Action.D4ActionReflection` | `E8.Action` | — | Identification of the finite shared-edge Wilson action with the current `LatticeGibbs.action`, at unit lattice spacing. |
+| `E8Action.D4Dispersion` | `E8.Action` | — | The D₄ substrate's energies: the pole of its symbol in the time direction Every line on the substrate has the D₄ link Laplacian's symbol, the same one the loops use (`LeadingLog... |
+| `E8Action.D4Gauge` | `E8.Action` | — | Minimal loops of the D₄ coordinate sector and the gauge-action normalization The coordinate sector forced in Paper I is D₄. |
+| `E8Action.D4Isotropy` | `E8.Action` | — | The D₄ roots are isotropic through fourth order The 24 D₄ roots `±eᵢ ± eⱼ` (the vertices of the 24-cell) are the link directions of PM's lattice. |
+| `E8Action.D4MomentumMeasure` | `E8.Action` | — | Reciprocal-cell measure from the existing D₄ site basis The reciprocal basis is fixed by its pairing with the physical site basis. |
+| `E8Action.D4Reflection` | `E8.Action` | — | Site reflection of the D₄ lattice: no triangle crosses the plane The geometric half of Osterwalder–Seiler reflection positivity (`YANG-MILLS-STATUS.md`, item 2) needs a reflecti... |
+| `E8Action.Decoupling` | `E8.Action` | — | A lepton runs only above its mass (bridge task B8, decoupling) The massless loop's shell gives the log (`LoopMeasure.log_shell`: `∫ 2π²/r = 2π² ln(M/μ)`). |
+| `E8Action.DetunedWire` | `Node.Action` | library-cell mismatch | The detuned wire operator with carriers placed by glue arithmetic `ReferenceWallFactorization`: the light-sector operator is `M = D_R (δ_O + cyc κ_O)`, `D_R` the reference wall'... |
+| `E8Action.DetuningGap` | `Node.Action` | library-cell mismatch | Spectral gap from detuning the inter-sector link In the two-sector domain wall, detuning the on-site mass away from the Wilson point by `δ` adds `δβ` on both sectors. |
+| `E8Action.DiagonalReadout` | `E8.Action` | — | Readouts of a charge-diagonal transport Many readouts compare a phase transport `exp(i t Q)` with its reference, where `Q` is diagonal in the channel basis (a hypercharge, a col... |
+| `E8Action.DifferentialRestoration` | `E8.Action` | — | Exact amplitude restoration implies a trace budget, without a linear microscopic update An autonomous reduced update may be nonlinear. |
+| `E8Action.Dirac` | `Node.Action` | library-cell mismatch | First-order local updates with relativistic dispersion are Clifford A local first-order update on internal state space `A` (any real algebra, e.g. |
+| `E8Action.DiracEnergy` | `Node.Action` | library-cell mismatch | Real energies of nonzero eigenstates of the supplied first-order Clifford Hamiltonian. |
+| `E8Action.DiscreteCausal` | `E8.Action` | — | The causal structure the substrate update actually has We do not postulate a Lorentzian manifold. |
+| `E8Action.DiscreteEvolution` | `E8.Action` | — | Exact persistent dynamics versus an Euler approximation The displayed update in Paper II has, on a spatially constant scalar mass mode, the forward-Euler factor `1 - i a`. |
+| `E8Action.DistinctionEvents` | `Node.Action` | library-cell mismatch | Distinction events: Pauli coincidence of identical carriers Identical carriers are antisymmetric under exchange (`CarrierStatistics`). |
+| `E8Action.DomainWall` | `Node.Action` | library-cell mismatch | A two-slice domain wall: one chiral mode per D₄ sector Take Paper I's two D₄ sectors as a two-site extra direction. |
+| `E8Action.DomainWallSpectrum` | `Node.Action` | library-cell mismatch | The squared full two-sector Hamiltonian, before choosing a spinor basis. |
+| `E8Action.Doubling` | `Node.Action` | library-cell mismatch | Species doubling of the Paper II quantum-walk update `DiscreteEvolution.step` applies a real rotation (angle `θ`) to two channels and streams channel 0 one site right and channe... |
+| `E8Action.EnergyCounts` | `Node.Action` | library-cell mismatch | Occurrence counts for both signs, with the light zero handled separately. |
+| `E8Action.Entanglement` | `Node.Action` | library-cell mismatch | Two-system entanglement and no-signalling The measurement construction (`E8Action.Measurement`) gives one system and one apparatus. |
+| `E8Action.EvenComplement` | `Node.Action` | library-cell mismatch | Placement-independent parity and zero squared-energy-price facts. |
+| `E8Action.EvenRootPhase` | `Node.Action` | library-cell mismatch | An invisible-sector test of the existing four-root phase circuit. |
+| `E8Action.EventAccounting` | `E8.Action` | — | Weighted finite-event accounting. |
+| `E8Action.EventCoupling` | `E8.Action` | — | From event prices to gauge couplings (moved from E8Constants, Nov 2026) Paper II mechanics that turn the common event price into a lattice stiffness and a coupling, with no Pape... |
+| `E8Action.ExactZeroMode` | `Node.Action` | library-cell mismatch | The resonance zero mode is exact on the full two-wall Hamiltonian `OtherWallStationary`: economy puts the other wall's flip on the cycle resonance, where the light mass `M = D₂... |
+| `E8Action.Execution.DefectPrice` | `E8.Action` | — | Defect prices read from execution records PM-1 System 2 prices a minimal defect with six terms, each an expected number of transitions per cycle (`PersistenceMechanics.EventCoun... |
+| `E8Action.Execution.HandoffUpdate` | `E8.Action` | — | The whole's record from the joint update A composite with an open channel (a decaying parent) runs one joint update per tick on the parent and the channel. |
+| `E8Action.Execution.ModeRecord` | `E8.Action` | — | A record on an eigenmode: the admitted execution on its substrate state One shape for every record that occupies an eigenmode `v` (energy `E`) of a Hamiltonian `H`. |
+| `E8Action.Execution.MovingRecord` | `E8.Action` | — | A moving record needs the wall exchange (Protocol) The record's two light components are wall 1's `Gamma = +1` mode and wall 2's `Gamma = -1` mode (`WallDrives.rest_zero_modes`). |
+| `E8Action.Execution.PersistingSelection` | `E8.Action` | — | Economy over persisting options: the lightest mass is a floor `OtherWallStationary.economy_selects` ranks every (flip, light state) pair by a price that is zero exactly on stati... |
+| `E8Action.Execution.RestExecution` | `E8.Action` | — | The record at rest as an admitted execution The first instance of `AdmittedExecution` (E8Action OVERVIEW, "Execution"): a record that sits on its site (a pure time step, no spat... |
+| `E8Action.Execution.RestProtocol` | `E8.Action` | — | The record's Protocol at rest, from the reference-detuning Hamiltonian At rest the two walls carry detunings `d` (first wall) and `0` (the reference wall): `ReferenceDetuning.Hw... |
+| `E8Action.Execution.VacuumCell` | `E8.Action` | — | The vacuum cell: a stationary record at the physical tick The vacuum's reference background is a zero mode: the one-tick update fixes it (`ModeRecord.stationary_fixed`), so it h... |
+| `E8Action.Execution.WallDrives` | `E8.Action` | — | The walls' drives at rest and in motion The record's Protocol pillar reads its two components as the two walls of the domain-wall Hamiltonian `DomainWallSpectrum.H` (E8Action OV... |
+| `E8Action.ExponentialLocality` | `E8.Action` | — | A nonzero second-hop coefficient prevents an exponential entry from vanishing on a whole tick neighbourhood. |
+| `E8Action.FermionFlip` | `Node.Action` | library-cell mismatch | The many-flavor flip amplitude is the determinant Part of the substrate version of the chiral-anomaly relation (`E8Constants.ThetaBarSelection`'s premise): a unit winding flips... |
+| `E8Action.FiniteD4Reflection` | `E8.Action` | — | Finite geometric shared-edge indexing for a reflection-symmetric D₄ region. |
+| `E8Action.FiniteEncoding` | `E8.Action` | — | Coherent lifting of a finite injective state encoding The sparse matrix of an injective label map is an isometry and preserves the complete complex pairing. |
+| `E8Action.FiniteKernel` | `E8.Action` | — | The finite one-loop kernel on the D₄ substrate `LeadingLog` handles the log-divergent kernel `1/k⁴`: the substrate's shell is the continuum's `2π² ln(M/μ)` up to `O(a²M²)`. |
+| `E8Action.FiniteLinearizationBoundary` | `E8.Action` | — | A finite exact protocol does not determine the derivative of its amplitude extension The finite states are three independent Boolean displacement coordinates. |
+| `E8Action.FiniteMatrixTransport` | `E8.Action` | — | Transport on actual finite label types and time-dependent rectangular intertwining. |
+| `E8Action.FinitePolarization` | `E8.Action` | — | Wrapped finite-volume longitudinal cancellation with a positive regulator. |
+| `E8Action.FinitePolarizationTensor` | `E8.Action` | — | The finite periodic D₄ scalar-link response as a symmetric transverse tensor. |
+| `E8Action.FiniteReflection` | `E8.Action` | — | Reindex a finite, site-reflected link set into plane, upper and reflected upper links. |
+| `E8Action.FiniteRestorationBridge` | `E8.Action` | — | From a finite restoring update to a linear displacement restorer The missing bridge is an operational representation law, not just Finiteness. |
+| `E8Action.FiniteVertex` | `E8.Action` | — | The finite-`q` current vertex of the link Laplacian: Ward identity and midpoint gap `PolarizationAverage.vertex_gap` controls `∂_μ symbol` at one momentum `w`. |
+| `E8Action.FlatPersistence` | `E8.Action` | — | Flat links are the most persistent `CommonResponse` prices every transport readout at the common toll: a carrier `φ` carried around a loop with holonomy `U` raises a flag with p... |
+| `E8Action.FlavorEvolution` | `Node.Action` | library-cell mismatch | Exact finite flavor evolution from supplied eigenenergies and mixing: `U · diag(e^{−iE t}) · Uᴴ`, a one-parameter unitary group. |
+| `E8Action.FlavorWallReduction` | `Node.Action` | library-cell mismatch | Exact reduction of the supplied Hermitian flavor-link two-wall model. |
+| `E8Action.FluctuationClosure` | `E8.Action` | — | 1. |
+| `E8Action.FluctuationIdentities` | `E8.Action` | — | 1. |
+| `E8Action.Gauge` | `E8.Action` | — | E8.Action: module role inferred from path and declarations; no module docstring. |
+| `E8Action.GaugeContinuum` | `E8.Action` | — | Controlled finite-spacing error for the actual Abelian D4 triangle action. |
+| `E8Action.GaugeFluctuation` | `E8.Action` | — | The gauge-fixed Yang–Mills Hessian about a background |
+| `E8Action.GaugeInvariance` | `E8.Action` | — | Gauge invariance of PM's lattice action and its measure `YANG-MILLS-STATUS.md` item 3 asks for gauge-invariant observables and a gauge-invariant measure. |
+| `E8Action.GaugePriceScale` | `E8.Action` | — | The substrate's gauge price scale PM prices a link configuration by the flags its readouts raise. |
+| `E8Action.GaugeRecordEmbedding` | `E8.Action` | — | Gauge-compatible record modes with a separate payload index Spinor and internal gauge coordinates are distinct. |
+| `E8Action.GaugeRecordLinks` | `E8.Action` | — | Local gauge frames for transported reference packets Independent frames at neighbouring sites require transforming link matrices. |
+| `E8Action.GaugeTransport` | `E8.Action` | — | Microscopic gauge transport: record update → links → curvature → gauge action The update is primary. |
+| `E8Action.GenerationEncoding` | `Node.Substrate` | library-cell mismatch | Glue-class pairs versus distinguishable generation states Three unordered pairs are three possible sixteen-carrier packets. |
+| `E8Action.GenerationHistory` | `Node.Substrate` | library-cell mismatch | A retained-carrier realization of the generation distinction `GenerationEncoding` requires one binary distinction beyond a single bare minimal carrier if all three pair types ar... |
+| `E8Action.GenerationLabel` | `Node.Substrate` | library-cell mismatch | Root moves conserve the generation label; mixing needs a single-wall carrier move A generation puts nontrivial `D₄` glue classes `b` and `c` (`b ≠ c`) on the two walls (`PMActio... |
+| `E8Action.GenerationOrientation` | `Node.Substrate` | library-cell mismatch | The two generation encodings are one, up to a frozen orientation `E8Action.GenerationSector` describes a generation by its glue classes on the two walls, an ordered pair `(b, c)... |
+| `E8Action.GenerationParity` | `Node.Substrate` | library-cell mismatch | Within one convention the wall crossing is one-directional, so it is not Hermitian Step 5 of the generation sector (`E8Action/TODO.md`). |
+| `E8Action.GenerationSector` | `Node.Substrate` | library-cell mismatch | The generation sector of the update: which moves keep or change a generation Foundation for the flavor sector (`PMFlavor`), which reached several forks it could not settle witho... |
+| `E8Action.GenerationWalls` | `Node.Substrate` | library-cell mismatch | Three packets on the two-wall carrier labels The binary distinction in `GenerationEncoding` need not be new memory: there are already two domain-wall sectors. |
+| `E8Action.Generations` | `Node.Substrate` | library-cell mismatch | Three generations as the pairs of distinct glue classes A generation's sixteen channels are two domain-wall sectors of eight carriers each. |
+| `E8Action.GeneratorConstraints` | `E8.Action` | — | A finite root-kernel constraint interface for generator selection This is an algebraic envelope, not a selected physical generator. |
+| `E8Action.GeneratorSelection` | `E8.Action` | — | What existing action selection can and cannot select No operational-action rate on the full admitted root-generator family is defined in the tree. |
+| `E8Action.GeometricGauge` | `E8.Action` | — | Local gauge transformations act on the actual finite geometric directed link space, not on an arbitrary edge-identification quotient. |
+| `E8Action.Governor` | `E8.Action` | — | Governor: the potential is forced to the Mexican hat The Governor's potential is a function of the gauge-invariant occupancy `s = \|φ\|² ≥ 0`. |
+| `E8Action.HermitianTransport` | `E8.Action` | — | Spectral transport and a controlled quadratic response for any supplied finite Hermitian generator. |
+| `E8Action.InclusiveRate` | `E8.Action` | — | The inclusive rate is one forward amplitude (bridge task U1) On a finite substrate (a torus of finite side at finite spacing) every state space is finite, and the dressed evolut... |
+| `E8Action.InertiaCertificate` | `Node.Action` | library-cell mismatch | A row-dominance certificate for deforming a Hermitian matrix to its diagonal. |
+| `E8Action.InertiaCongruence` | `Node.Action` | library-cell mismatch | Congruence for the nonsingular Hermitian matrices used by the Wilson certificate. |
+| `E8Action.InertiaStability` | `Node.Action` | library-cell mismatch | The number of negative modes is locally constant on invertible Hermitian operators This is the analytic step that lets the substrate's own transfer count (`WallTransfer`) serve... |
+| `E8Action.IntegratedGaugeAction` | `E8.Action` | — | Volume-weighted accumulation of the D₄ density on a finite box. |
+| `E8Action.IntegratedScalarAction` | `E8.Action` | — | Compact-region control and the integrated limit of the event-priced scalar action. |
+| `E8Action.IntegratedSecondVariation` | `E8.Action` | — | Integrated classical second variation on a bounded D₄ region. |
+| `E8Action.InterWallDiagonal` | `Node.Action` | library-cell mismatch | An equal-class wall crossing never keeps the generation, so it cannot carry the mass hierarchy The E₈ gluing pairs equal glue classes across the two `D₄` walls (`E8Substrate.Cha... |
+| `E8Action.InvolutionComparison` | `Node.Action` | library-cell mismatch | Comparison of root phases without a universal branch marker For a supplied involution R, compare its spectral phase using quarter phases of branch exchange and of the controlled... |
+| `E8Action.InvolutionSpectral` | `Node.Action` | library-cell mismatch | Two-projector functional calculus for an involution This is operator algebra for a supplied involution. |
+| `E8Action.IsometricDynamics` | `E8.Action` | — | Conservative dynamics through an on-site isometric encoding A unitary on encoded modes extends by identity on the orthogonal complement. |
+| `E8Action.KronReduction` | `Node.Action` | library-cell mismatch | Kron reduction of a conserving network: series admittance A conserving link is a network Laplacian: each off-diagonal entry is minus a conductance and each diagonal the sum of t... |
+| `E8Action.LabelInsertion` | `Node.Action` | library-cell mismatch | A generation-diagonal coupling needs an insertion of its own label class `InterWallDiagonal`: the E₈ gluing pairs equal classes, so an equal-class crossing never keeps the gener... |
+| `E8Action.LandauDegeneracy` | `E8.Action` | — | 1. |
+| `E8Action.LatticeGibbs` | `E8.Action` | — | A lattice quantum measure from PM's survival weight `YANG-MILLS-STATUS.md` item 1 asks for a finite-volume lattice measure `Z⁻¹ exp(−β S) dν`. |
+| `E8Action.LatticeGibbsU1` | `E8.Action` | — | A concrete lattice quantum measure for gauge group `U(1)` Each of finitely many link variables is an angle `θ ∈ ℝ/ℤ` (`UnitAddCircle`), with Mathlib's normalized Haar measure. |
+| `E8Action.LatticeGreen3D` | `E8.Action` | — | 3D lattice Green function The Dirichlet Laplacian on the `2×2×2` interior of a `4×4×4` cube has the rational inverse below. |
+| `E8Action.LatticeSiteAction` | `E8.Action` | — | PM's D₄ lattice action, summed over actual lattice sites, converges to Yang–Mills `ClassicalYangMills.pm_lattice_yang_mills` accumulates the per-site Wilson density over arbitra... |
+| `E8Action.LatticeToContinuum` | `E8.Action` | — | 1. |
+| `E8Action.LeadingLog` | `E8.Action` | — | The leading log on the D₄ substrate `LoopMeasure` writes the one-loop running in units of `(α/4π)·ln(M²/μ²)`, the 4D measure of the shell `μ < \|k\| < M` with the continuum kernel... |
+| `E8Action.LightLeakage` | `Node.Action` | library-cell mismatch | How far a light state leaks into the gapped modes `ChiralLightBand` identifies the charged current's wall on the light band, where light states lie in the zero kernel and wall m... |
+| `E8Action.LightSpectrum` | `Node.Action` | library-cell mismatch | One-type light spectrum and conditional universality The operator is the existing `DetunedWire.detunedWireOperator`, with reference carriers (K,s,c) and other-wall carriers (K,c... |
+| `E8Action.LinkConsistency` | `E8.Action` | — | Robustness of the D₄ gauge-density limit under cubic link consistency `VaryingFields` proves the pointwise D₄ triangle-density limit for exact midpoint exponential links. |
+| `E8Action.LinkEvolution` | `E8.Action` | — | Spectral link transport is the basis-independent matrix exponential and forms a one-parameter unitary evolution for a fixed Hermitian generator. |
+| `E8Action.LinkExpansion` | `E8.Action` | — | The scalar link cost at small angle: `‖φ − U_ε φ‖² = ε²‖θφ‖² + O(ε⁴)` `CommonResponse` prices the scalar link by `‖φ' − Uφ‖²/4`. |
+| `E8Action.LocalIsometricDynamics` | `E8.Action` | — | Finite-support full-label completion through an on-site isometry Extending a local spinor update by identity on the unobserved complement gives an exactly local unitary on all c... |
+| `E8Action.LocalUnitary` | `E8.Action` | — | Finite, exactly unitary neighbouring-site factors for a split update. |
+| `E8Action.LoopMeasure` | `E8.Action` | — | The one-loop log coefficient from the 4D measure `ContactRunning` writes the contact's running in units of `(α/4π)·ln(M²/μ²)`. |
+| `E8Action.LoopSeries` | `E8.Action` | — | The loop expansion on a finite substrate On the finite substrate the photon-dressed Hamiltonian is `H = H₀ + g • V`, with `V` Hermitian and `g` real. |
+| `E8Action.LoopWard` | `E8.Action` | — | The Ward–Takahashi identity summed over a loop `SpinorVertex.propagator_ward` is exact at each loop momentum, for any block function `H` (the aligned-root line's is PMKAutomaton... |
+| `E8Action.MainTheorem` | `E8.Action` | — | Constructed action-response model This is the finite Hermitian dynamics/readout theorem, not selection of a microscopic PM update. |
+| `E8Action.MassCurrency` | `E8.Action` | — | One mass currency for admitted rest eigenmodes OccupancyCost.massEvents is the only phase-to-event mass conversion: one radian per Delta-tick refresh is one event. |
+| `E8Action.MassGap` | `E8.Action` | — | The Yang–Mills mass-gap branch of Paper II Root of `E8Action/MassGap/`. |
+| `E8Action.MassGap.ContourCount` | `E8.Action` | — | Contour counting and the polymer smallness condition This is the volume-independent counting that a polymer (cluster) expansion needs. |
+| `E8Action.MassGap.ContourGas` | `E8.Action` | — | The PM history sum is exactly a contour gas With `ContourRepresentation` (cuts = even edge sets; plaquette-closed pieces of cuts are cuts), this file proves the exact identity b... |
+| `E8Action.MassGap.ContourRepresentation` | `E8.Action` | — | The contour representation: cohomology core A history of PM's spacetime model is a configuration `σ : X → Bool` on a connected graph `Γ` (sites of spacetime), and its cost is it... |
+| `E8Action.MassGap.CubicBox` | `E8.Action` | — | The gap on a cubic box The abstract spatial lattice of `SlabGap` is instantiated by the `d`-dimensional box with side `n + 1`: a point thickened `d` times by `G ↦ G □ [0, n]`. |
+| `E8Action.MassGap.DefectGap` | `E8.Action` | — | The defect gap: a discrete cost spectrum with a unique vacuum This is the first step of the mass gap of PM's distinction substrate (completed in `SlabGap`): the diagonal part, s... |
+| `E8Action.MassGap.GapChain` | `E8.Action` | — | The gap chain, assembled This file puts the contour route together into one explicit, volume-uniform statement and names the single link still open. |
+| `E8Action.MassGap.GapFromCorrelation` | `E8.Action` | — | From decay of truncated correlations to a spectral gap `PolymerCorrelation.cross_ratio` bounds truncated (connected) correlations between a modification near slice `0` and one n... |
+| `E8Action.MassGap.GapFromDecay` | `E8.Action` | — | From Euclidean decay to a spectral gap The cluster expansion delivers decay of Euclidean (imaginary-time) correlations: for an observable `v` orthogonal to the vacuum, `⟨v, Tᵗ v... |
+| `E8Action.MassGap.GapStability` | `E8.Action` | — | How far the defect gap survives a perturbation `DefectGap` proves a volume-uniform gap for PM's diagonal cost: energy `0` on the vacuum, at least `m` on every excitation. |
+| `E8Action.MassGap.HessianGap` | `E8.Action` | — | The Hessian gap: a vacuum-bounded region has a gauge-covariant spectral gap `GaugeFluctuation.hess` is the Yang–Mills fluctuation operator `K = −D² + 2[F,·]`. |
+| `E8Action.MassGap.HistorySum` | `E8.Action` | — | History sums as weighted contour gases `ContourGas.contour_gas_eq` identifies `Σ_{C even} q^\|C\|` with a contour gas. |
+| `E8Action.MassGap.ParitySigns` | `E8.Action` | — | Parity observables are edge signs A product of site spins `Π_{x∈A} (−1)^{σ(p_x)}` is not local in the contour picture, but it is a product of edge signs over the boundary: fix f... |
+| `E8Action.MassGap.PeierlsDichotomy` | `E8.Action` | — | The Peierls dichotomy: discrete link values have an excitation gap, `U(1)` does not The contour route to a volume-uniform gap (`DefectGap`, `ContourCount`, `PolymerConvergence`,... |
+| `E8Action.MassGap.PolymerBridge` | `E8.Action` | — | From contour counting to the polymer-gas hypotheses `PolymerConvergence.dobrushin` and `PolymerDecay.ratio_decay` take two per-polymer hypotheses. |
+| `E8Action.MassGap.PolymerConvergence` | `E8.Action` | — | Convergence of the polymer expansion (Dobrushin's criterion) `ContourCount` proves the volume-independent counting and the Kotecký–Preiss smallness condition. |
+| `E8Action.MassGap.PolymerCorrelation` | `E8.Action` | — | Decay of correlations in the polymer gas `PolymerDecay.ratio_decay` says a single polymer's ratio barely depends on far-away polymers. |
+| `E8Action.MassGap.PolymerDecay` | `E8.Action` | — | Decay of influence in the polymer gas `PolymerConvergence.dobrushin` shows that removing one polymer `γ` changes the partition function by a ratio `ρ_S(γ) = Z S / Z (S − γ)` in... |
+| `E8Action.MassGap.PolymerInfluence` | `E8.Action` | — | Influence of a far set of polymers (supersolution form) `PolymerDecay.ratio_decay` needs two allowed sets to agree on *every* polymer within `k` incompatibility steps. |
+| `E8Action.MassGap.SlabClustering` | `E8.Action` | — | Euclidean clustering on the PM slab This is the volume-uniform exponential clustering (the Euclidean form of the mass gap) for PM's spacetime slab, at the level of the contour gas. |
+| `E8Action.MassGap.SlabDegree` | `E8.Action` | — | The slab plaquette graph has bounded degree, uniformly in the slab length `SlabClustering` and `SlabGap` need the plaquette graph of the slab `G □ [0, L]` to have degree `≤ D` f... |
+| `E8Action.MassGap.SlabGap` | `E8.Action` | — | The slab transfer matrix has a gap in the flip-even sector Assembly of the mass-gap chain for PM's distinction substrate on a slab `G □ [0, L]`. |
+| `E8Action.MassGap.SlabGeometry` | `E8.Action` | — | The spacetime slab: plaquettes generate the cycle space The slab of `L + 1` ticks over a spatial graph `G` is `G □ path(L+1)`: neighbours in space at one tick, or one site at co... |
+| `E8Action.MassGap.SlabObservables` | `E8.Action` | — | Slice parity observables in the transfer picture For an even set of sites `A ⊆ V`, the slice observable `χ_A(s) = Π_{a ∈ A} sgn(s a)` is invariant under the global flip. |
+| `E8Action.MassGap.SlabTime` | `E8.Action` | — | Time geometry of slab contours `τ e` is the later tick of an edge's endpoints: `t` for a spatial edge in slice `t`, `s + 1` for the temporal edge from `s` to `s + 1`. |
+| `E8Action.MassGap.SpacetimeCost` | `E8.Action` | — | PM's cost on spacetime histories PM premise (Paper I, Capacity). |
+| `E8Action.MassGap.SpectralBounds` | `E8.Action` | — | Spectral bounds for the free-end partition function For a real symmetric matrix `T` and a vector `v`: * `spectral_sum`: `v ⬝ Tᴸ v = Σ_j c_j λ_jᴸ` with weights `c_j = (v ⬝ e_j)²... |
+| `E8Action.MassGap.TransferHistory` | `E8.Action` | — | Matrix powers as history sums * `power_eq_history`: for any matrix `T` on a finite state space, `⟨u, Tᴸ w⟩ = Σ_{h : Fin (L+1) → n} u(h 0) · Π_{s<L} T(h s, h (s+1)) · w(h L)`. |
+| `E8Action.MassGap.TransferSlab` | `E8.Action` | — | The slab sum is a transfer-matrix product A slab configuration `σ : V × Fin (L+1) → Bool` is a history of slices `h t = σ(·, t) : V → Bool`. |
+| `E8Action.MassGap.TwinGas` | `E8.Action` | — | Sign twins: activity sign changes as allowed-set toggles The correlation theorems (`PolymerInfluence.cross_ratio_of_close`) compare partition functions of different allowed sets... |
+| `E8Action.MassGap.Walsh` | `E8.Action` | — | Walsh expansion of slice functions Every function `φ` on slice states `V → Bool` is a combination of parity characters `χ_A(s) = Π_{a ∈ A} sgn(s a)`: * `walsh`: `φ s = Σ_A ĉ_A χ... |
+| `E8Action.MassiveKernel` | `E8.Action` | — | The massive one-loop master kernel on the D₄ substrate The substrate's one-loop vertex is a zone sum of a product of substrate propagators `1/(symbol + mass²)`. |
+| `E8Action.MassiveVATrace` | `Node.Action` | library-cell mismatch | The massive muon term vanishes in the stated V−A trace The spin sum is slash(p)+m, not the massless slash alone. |
+| `E8Action.Measurement` | `Node.Action` | library-cell mismatch | The von Neumann measurement construction A joint state space (system `⊗` apparatus), a measurement interaction, and the pointer readout, from which the Born rule follows. |
+| `E8Action.MinimalCube` | `E8.Action` | — | The minimal persistent cube An `n × n × n` cubic block persists as a volume only if some vertex has a full 3D neighbourhood. |
+| `E8Action.NativeDetuning` | `Node.Action` | library-cell mismatch | Lazy involution generators and internal coordinate diagnostics. |
+| `E8Action.NativeExternal` | `Node.Action` | library-cell mismatch | Native external modes and their charged current are `AmplitudeTrace`'s spinors and bilinears `AmplitudeTrace` and `WeakVertex` work with Dirac spinors in `ker(p̸ − m)` and bilin... |
+| `E8Action.NativeWallOffset` | `Node.Action` | library-cell mismatch | The retained scalar term of a wall-local lazy event For the supplied lazy generator the scalar term is fixed. |
+| `E8Action.NeutralCurrent` | `Node.Action` | library-cell mismatch | Neutral-current normalization for a supplied charge representation For real couplings with `g² + g'² > 0`, the orthogonal field rotation `W₃ = c Z + s A`, `B = -s Z + c A` gives... |
+| `E8Action.NodeAmplitude` | `Node.Action` | library-cell mismatch | Conditional equal-leg node admittance `node_series`, `node_kron` and `node_amplitude_value` prove scalar equal-leg network identities. |
+| `E8Action.NodeElimination` | `Node.Action` | library-cell mismatch | Mixing through the node: two legs give an amplitude `α`, one leg a probability `α` `ExchangeAxis`: for the two node-crossing generation pairs there is no in-cycle exchange, so t... |
+| `E8Action.Operators` | `E8.Action` | — | Operator dimensions and the dimension-four list In four dimensions the action is dimensionless, so a Lagrangian term has mass dimension 4. |
+| `E8Action.OrderComparison` | `Node.Action` | library-cell mismatch | Comparing two admitted updates in opposite orders Use the existing link comparison to compare ABψ with BAψ. |
+| `E8Action.OrderRestoration` | `E8.Action` | — | Exact restoration fixes the endpoint comparison response If an update U must be undone on every input, its exact linear restorer R satisfies RU=I and, for unitary U, is uniquely... |
+| `E8Action.OrderedProduct` | `E8.Action` | — | An ordered product of near-identity factors (generic first-order bound) A tick is an ordered product of factors, each the identity plus a small increment plus a smaller remainder. |
+| `E8Action.OsterwalderSchrader` | `E8.Action` | — | The algebraic core of Osterwalder–Schrader reconstruction The finite-volume Osterwalder–Schrader (OS) step turns a Euclidean reflection-positive measure into a physical Hilbert... |
+| `E8Action.OtherWallFlipEvent` | `Node.Action` | library-cell mismatch | The other wall's flip as the library's lazy `β` event: the real root and its attempt probability `OtherWallStationary.economy_selects`: Economy puts the other wall's flip on a r... |
+| `E8Action.OtherWallStationary` | `Node.Action` | library-cell mismatch | The other wall's flip: a stationary light state on each wall `ReferenceDetuning`: the reference persists as a stationary zero mode of the same update the flavor fermions see, so... |
+| `E8Action.PairSpin` | `Hadron.Substrate` | library-cell mismatch | Pair spin alignment: what a composite's spin pattern counts A spin-half part carries one spin-half cover (FC `LightPair`: one degree-one cover per part). |
+| `E8Action.PairSubRecord` | `Hadron.Constants` | library-cell mismatch | The aligned pair as a sub-record: what one spin flip costs in a hadron An aligned (spin-1) pair holds one orientation; a spin-0 pair holds none (`PairSpin`). |
+| `E8Action.PairedRootFlip` | `Node.Action` | library-cell mismatch | Internal-coordinate circuit certificates only: no spacetime Dirac placement or minimum physical event price follows from a word length. |
+| `E8Action.ParallelTransport` | `E8.Action` | — | Parallel-transport links are cubically consistent `LinkConsistency.CubicConsistent` asks the links to be within `K h³` of the midpoint exponentials of `A`. |
+| `E8Action.PersistenceSelection` | `E8.Action` | — | Economy and positive prices from Paper I's survival law Paper III's remaining selections (single ownership, fewest insertions) use Economy with a positive price per event. |
+| `E8Action.PersistenceSelections` | `E8.Action` | — | Three selections by the persistence pillars Three E8Action choices were left between admitted alternatives. |
+| `E8Action.PersistentBackground` | `E8.Action` | — | The initial background from persistence `TODO` item 3 asks for the initial background of the reference protocol. |
+| `E8Action.PinAction` | `E8.Action` | — | Clifford implementers of spatial reflections The matrices are the existing Hamiltonian matrices. |
+| `E8Action.PolarizationAssembly` | `E8.Action` | — | Step (ii.d) of the subtracted lattice polarization: the exact second-order assembly The lattice integrand is `L = P V/(S (S + D)) − C/S` with `P`, `V` the two legs, `S = S(k)`,... |
+| `E8Action.PolarizationAverage` | `E8.Action` | — | The vacuum polarization's orbital `−1/3` from the D₄ moments `RunningResponse` derives a helicity pair's `B²` coefficient `a² − 1/3` from the Landau spectrum: the Zeeman `a² = (... |
+| `E8Action.PolarizationContact` | `E8.Action` | — | Scalar link polarization for a straight, Abelian link with a line-averaged plane-wave probe. |
+| `E8Action.PolarizationCubic` | `E8.Action` | — | The third-order rest of the lattice polarization is cubic in `q` `PolarizationAssembly.Rg_bound` bounds the rest `R` by its terms. |
+| `E8Action.PolarizationGapSizes` | `E8.Action` | — | Sizes of the gaps between the lattice orders and the continuum's `PolarizationOrders` bounds each order against its continuum root sum, and `conv_*` turns the root sums into the... |
+| `E8Action.PolarizationIngredients` | `E8.Action` | — | Step (i) of the subtracted lattice polarization: pointwise `O(a²)` ingredient bounds `E8Action/TODO.md` ("Subtracted lattice polarization"): bound the lattice polarization again... |
+| `E8Action.PolarizationMagnitudes` | `E8.Action` | — | Magnitudes of the orders of the lattice polarization's ingredients For the assembly (`PolarizationAssembly`) each order of `PolarizationOrders` and each remainder of `Polarizati... |
+| `E8Action.PolarizationOrders` | `E8.Action` | — | Step (ii.c) of the subtracted lattice polarization: each order against the continuum `PolarizationSplit` writes the leg, the propagator shift and the contact as explicit root su... |
+| `E8Action.PolarizationPointwise` | `E8.Action` | — | Step (c) of the subtracted lattice polarization: the pointwise bound The lattice integrand with unit probes `e_μ`, `e_ν` (`latInt`) is `PolarizationAssembly.Lfull` with the orde... |
+| `E8Action.PolarizationQDiff` | `E8.Action` | — | Step (ii.e) of the subtracted lattice polarization: the second order against the continuum's `PolarizationAssembly.Q` is the second-order part of the integrand in terms of the o... |
+| `E8Action.PolarizationRemainder` | `E8.Action` | — | The polarization integrand's remainder over the window `ShellMoments.shell_orbital` integrates the `q²` part of the scalar polarization integrand `(2k + q)_μ(2k + q)_ν / (\|k\|²\|k... |
+| `E8Action.PolarizationShellCubic` | `E8.Action` | — | The third-order rest on the shell: a constant times `\|q\|³/\|k\|⁵` `PolarizationCubic.cubic_bound` takes any constants that dominate the orders. |
+| `E8Action.PolarizationShellIntegral` | `E8.Action` | — | Step (d2) of the subtracted lattice polarization: the shell integral * `leg_reflect`, `symbol_neg`, `contact_reflect`, `latInt_reflect`: under `(k, q) ↦ (−k, −q)` the leg change... |
+| `E8Action.PolarizationShellPointwise` | `E8.Action` | — | Step (d1) of the subtracted lattice polarization: the pointwise bound on the Euclidean shell `PolarizationPointwise.pointwise` holds under conditions on `κ = n(k)`, `t = n(q)` a... |
+| `E8Action.PolarizationShellQ` | `E8.Action` | — | The second order on the shell: lattice against continuum is `O(a² \|q\|²/\|k\|²)` `PolarizationQDiff.Q_diff` bounds `Q_lat − Q_cont` by the differences of its five terms. |
+| `E8Action.PolarizationSplit` | `E8.Action` | — | Step (ii.b) of the subtracted lattice polarization: the ingredients to second order in `q` `PolarizationTaylor` expands each root's factor to second order in `x_r = a r·q/2`. |
+| `E8Action.PolarizationTaylor` | `E8.Action` | — | Step (ii) of the subtracted lattice polarization, first part: per-root expansions in `q` The route for step (ii) (`E8Action/TODO.md`): with the Ward identity (`FiniteVertex.ward... |
+| `E8Action.Potential` | `E8.Action` | — | E8.Action: module role inferred from path and declarations; no module docstring. |
+| `E8Action.PrimitivePolarization` | `E8.Action` | — | A finite polarization sum on N periods of each physical D₄ site generator. |
+| `E8Action.Protocol` | `E8.Action` | — | Protocol: no global phase reference forces a connection Under Closure there is no global phase reference: each node's phase frame can be rotated independently, `ψₓ ↦ gₓ ψₓ` with... |
+| `E8Action.QuotientClosure` | `E8.Action` | — | Closure of gauge invariance under arbitrary edge-identification quotients `GaugeInvariance` and `GeometricGauge` prove gauge invariance on the full geometric edge space; `Recipr... |
+| `E8Action.RayPersistence` | `E8.Action` | — | Distinct frequencies cannot persist on one complex ray This is a continuous-time diagonal phase statement, independent of any substrate, particle interpretation or reference cho... |
+| `E8Action.ReadoutRule` | `E8.Action` | — | The squared-amplitude readout from additivity and invariance `CommonResponse` and `CarrierResponse` take the readout of an amplitude to be its squared modulus ("not a Born-rule... |
+| `E8Action.RealEmission` | `E8.Action` | — | Real emission on the substrate (bridge task B4 (i), the emission numerators) On the torus the external momenta are exact labels (`StateCounting`: the coordinate torus's spatial... |
+| `E8Action.ReciprocalLinks` | `E8.Action` | — | Reciprocal links on the same finite geometric edges. |
+| `E8Action.ReciprocalReflection` | `E8.Action` | — | The normalized reciprocal-link model. |
+| `E8Action.Reconstruction` | `E8.Action` | — | What persists: survival weights carry a unitary quantum evolution A persistent closed system is described by survival weights `T x y ≥ 0` for one tick from state `x` to state `y... |
+| `E8Action.RectangularEvolution` | `E8.Action` | — | Exact evolution transports through a rectangular intertwiner. |
+| `E8Action.ReferenceDetuning` | `Node.Action` | library-cell mismatch | The reference wall carries no on-site detuning `DetuningGap` adds the on-site detuning `δβ` on both sectors equally; nothing fixes the value per wall. |
+| `E8Action.ReferenceLegSymmetry` | `Node.Action` | library-cell mismatch | A reference-conditioned leg response cannot tell the two light classes apart Task: find a wall-side magnitude asymmetry between the two light classes `s`, `c` Candidate: price a... |
+| `E8Action.ReferenceNode` | `Node.Action` | library-cell mismatch | Reference-node class incidence and conditional star admittance `restoring_two_classes` and `direct_three_classes` count classes reached under the supplied wall-incidence convent... |
+| `E8Action.ReferenceNodeBoundary` | `Node.Action` | library-cell mismatch | The restoring node's boundary: floating spectators versus a host load This is the scalar, conserving, zero-energy network of `ReferenceNode`. |
+| `E8Action.ReferenceRouting` | `Node.Action` | library-cell mismatch | Node routing from the reference's class `PMKAutomaton.NodeBoundary.inCycle_iff` split the three generation transfers (one in-cycle, two node crossings) with the protocols' lepto... |
+| `E8Action.ReferenceSelection` | `Node.Action` | library-cell mismatch | Selection and supply contracts for the reference This module collects selection and maintenance results for the supplied native reference protocol. |
+| `E8Action.ReferenceWallFactorization` | `Node.Action` | library-cell mismatch | Factorization of the light block with no reference-wall detuning `E8Action.ReferenceDetuning.stationary_iff`: the reference background, on the second wall, is a stationary zero... |
+| `E8Action.ReferenceWallRotation` | `Node.Action` | library-cell mismatch | On the reference's wall the persistence rotation is suppressed by the hierarchy `ReferenceWallFactorization`: the light mass is `M = D_R X`, `D_R = diag(d)` (the reference-wall... |
+| `E8Action.ReflectionKernel` | `E8.Action` | — | The Osterwalder–Seiler kernel is positive definite Reflection positivity of a Wilson-type lattice measure (`YANG-MILLS-STATUS.md` item 2) rests on one kernel inequality: across... |
+| `E8Action.RelativisticPhase` | `Node.Action` | library-cell mismatch | Exact relativistic kinematics and controlled large-momentum phases. |
+| `E8Action.ResponseLaw` | `E8.Action` | — | The response law the substrate adjacency actually has We do not choose a field equation. |
+| `E8Action.RestPhaseBridge` | `E8.Action` | — | Existing lazy-transfer, phase and occupancy links RootTransferPhase.heat_matches matches exp(-H) to TWO classical ticks. |
+| `E8Action.RestorationResponse` | `E8.Action` | — | The common readout of conservative exact restoration Every unitary reset of live amplitudes into retained record modes has the same quadratic comparison response on clean-record... |
+| `E8Action.ReversibleStationarity` | `E8.Action` | — | Reachability is distinct from selecting a stationary background An injective update cannot reach one of its fixed points in finitely many steps from a nonfixed state. |
+| `E8Action.RootCliffordCompletion` | `E8.Action` | — | Completed internal Clifford rotations from the common root echo The beta echo can be conjugated by actual primitive-root phases to rotate chirality and each spatial internal gen... |
+| `E8Action.RootLinkSymbol` | `E8.Action` | — | Partial-isometry root-link Fourier symbols For a nilpotent directed link c, support c = c*c-adjoint+c-adjoint*c. |
+| `E8Action.RotationAlgebra` | `E8.Action` | — | Exact composition and transport identities for the split's involution rotations. |
+| `E8Action.RunningCoefficients` | `E8.Action` | — | One-loop running coefficients The one-loop coefficient `b₀` in `μ dα⁻¹/dμ = b₀/(2π)` is a property of the gauge dynamics, so it is stated here with the action and consumed by Pa... |
+| `E8Action.RunningResponse` | `E8.Action` | — | Spin response: the Zeeman factor `g = 2` from the Clifford relations |
+| `E8Action.ScalarTransport` | `E8.Action` | — | Event-priced scalar transport and its continuum limit on D₄ The scalar is read like a gauge link (Paper II `CommonResponse.linkFlag`): a directed root link at `x` compares the t... |
+| `E8Action.SectorBudget` | `Node.Action` | library-cell mismatch | Sector cKf: the conditional two-stream clock law and its budget boundary The dispersion is that of the existing two-stream comparator, with centred principal phase E = arccos(co... |
+| `E8Action.SectorObservation` | `E8.Action` | — | Exact observation on finite families of native sectors An isometric readout and observed update in each native sector combine into a single isometric readout and observed update... |
+| `E8Action.SelectedSampling` | `E8.Action` | — | The sampling law is the selected law `EventAccounting` and `CarrierEvents` take uniform sampling as an explicit input. |
+| `E8Action.SelectiveCarrierRouting` | `Node.Action` | library-cell mismatch | The spatial split as one selective route and an on-site root echo For the split coefficient C = (beta + i alpha_j)/2, P = C beta is an orthogonal projector. |
+| `E8Action.ShellMoments` | `E8.Action` | — | The continuum shell's angular moments match the D₄ roots' `PolarizationAverage.orbital_third` averages the polarization integrand's `q²` part over the 24 D₄ roots. |
+| `E8Action.ShiftedKernel` | `E8.Action` | — | The vertex's combined kernel on the D₄ substrate What the substrate computes. |
+| `E8Action.ShiftedZone` | `E8.Action` | — | The vertex's combined kernel over the whole D₄ zone `ShiftedKernel.shifted_gap` compares, pointwise and inside the ball, the substrate's combined vertex denominator with the con... |
+| `E8Action.SignFlip` | `Node.Action` | library-cell mismatch | A sign flip on one wall keeps the label A wall state sits in a glue class of `D₄*/D₄ = ZMod 2 × ZMod 2` (`GenerationSector`). |
+| `E8Action.SignedSpectrum` | `Node.Action` | library-cell mismatch | Signed characteristic polynomial of the two-wall line Hamiltonian `lineHamiltonian v δ`. |
+| `E8Action.SingletJunction` | `Hadron.Substrate` | library-cell mismatch | The least length of a three-carrier flux junction A colour singlet has three flux lines. |
+| `E8Action.SiteReflection` | `E8.Action` | — | Reflection positivity for an action that splits across a site reflection `D4Reflection.one_side` shows that no D₄ triangle crosses the site-reflection plane, so PM's lattice act... |
+| `E8Action.SoftRegion` | `E8.Action` | — | The soft region is uniformly small (bridge task B4 (ii), the joint limit) At every finite torus the inclusive rate is one finite norm (`InclusiveRate.optical`): real and virtual... |
+| `E8Action.SpatialComparison` | `E8.Action` | — | A comparison register on two spatial cells The two comparison branches embed into two supplied distinct cells, with every payload label retained in each. |
+| `E8Action.SpatialContinuum` | `E8.Action` | — | Continuum helpers for lattice momenta At lattice momentum `k = a p` (spacing `a`, continuum momentum `p`): * `psq`: the squared Euclidean norm `\|p\|²`. |
+| `E8Action.SpatialResponse` | `E8.Action` | — | The spatial metric from the directional link response Paper II §7 supplies only the time–time readout. |
+| `E8Action.SpecialUnitaryHaar` | `E8.Action` | — | `SU(N)` Haar measure and the special-unitary lattice measure `UnitaryHaar` constructs the `U(N)` finite-volume Gibbs measure but leaves the closed subgroup `SU(N)` (`det = 1`) t... |
+| `E8Action.SpectralForm` | `E8.Action` | — | The dressed propagator has a spectral form (bridge task B6 (b)) On a finite substrate the dressed photon's two-point function is a resolvent: a source `v` (the current acting on... |
+| `E8Action.SpinorCompleteness` | `Node.Action` | library-cell mismatch | Normalized massive Dirac spinor completeness With the Dirac matrices of `E8Action.VATrace` (proved equal to `WallChiralCurrent.diracGamma` by `VATrace.g_eq`), real `m` and real... |
+| `E8Action.SpinorEvenFrame` | `Node.Action` | library-cell mismatch | Complete even frame of the second glue class The four antipodal pair sums of the actual spinor carriers form a complete even frame, complementary to the existing coordinate-odd... |
+| `E8Action.SpinorVertex` | `Node.Action` | library-cell mismatch | The conserved spinor vertex of a wall block `FiniteVertex.ward` gives the conserved finite-`q` vertex of the scalar link Laplacian. |
+| `E8Action.SplitClassBlindFlip` | `Node.Action` | library-cell mismatch | The shorter quarter-aligned class-blind flip This is an internal coordinate-word certificate, not a spacetime Dirac placement or a minimum-price theorem. |
+| `E8Action.SplitUpdate` | `E8.Action` | — | An eight-component, finite-propagation unitary split update. |
+| `E8Action.StateCounting` | `E8.Action` | — | Counting the substrate's momentum states (bridge task B1) On a periodic torus of side `L` the substrate's momenta are `2π c/L`, `c ∈ ℤ` per direction (`2πc/(n+1)` in lattice uni... |
+| `E8Action.StateIdentification` | `E8.Action` | — | Generic observation, internal carrier-coordinate parity certificates, record-port readout and clock scheduling. |
+| `E8Action.SubstrateLimit` | `E8.Action` | — | The substrate symbol is a distance: a uniform bound for every loop leg `ShiftedZone.symbol_shift_lower` moves the symbol by `3\|d\|/a + \|d\|²` under a shift `d`: correct, but the `... |
+| `E8Action.SubstrateReflection` | `E8.Action` | — | The carrier-coordinate reflection is the restriction of an actual integral E8 root reflection. |
+| `E8Action.Survival` | `E8.Action` | — | The finite Gibbs survival model (weights, normalization, ordering, and concentration as the tolerance grows) is framework mathematics and lives in `PersistenceMechanics.Gibbs`. |
+| `E8Action.TensorEvolution` | `E8.Action` | — | Evolution on independent finite tensor factors. |
+| `E8Action.TensorKernel` | `E8.Action` | — | Kernel and readout identities for arbitrary, possibly entangled, finite tensor states. |
+| `E8Action.TensorObservation` | `E8.Action` | — | Exact readout under independent tensor factors and successive encodings. |
+| `E8Action.TextureZero` | `Node.Action` | library-cell mismatch | A zero diagonal texture: exact mass/rotation relation and bounded expansion In a supplied zero-mode basis, let H = [[0,epsilon],[epsilon,M]], M>0. |
+| `E8Action.TollAmplitude` | `E8.Action` | — | From a scheduled Toll to a wire amplitude A schedule of comparisons charges each label a Toll: the expected number of comparisons that register on it, `T = floor + Σᵢ wᵢ fᵢ` wit... |
+| `E8Action.TorusFlux` | `E8.Action` | — | The certificate's link phases carry the stated constant flux `tools/unit_transfer_certificate.py`'s `phases(L, n₁₂, n₃₄)` gives each link `(μ, x)` a phase `f_μ(x)` (the link val... |
+| `E8Action.TorusWilson` | `E8.Action` | — | The Wilson kernel on the `L⁴` torus with link phases `E8Constants.UnitTransferWitness` takes its certificates from `tools/unit_transfer_certificate.py`, which builds the Hermiti... |
+| `E8Action.TransportExistence` | `E8.Action` | — | Existence of matrix parallel transport from a continuous skew-Hermitian coefficient. |
+| `E8Action.TwinTests` | `E8.Action` | — | What persists: keep, reinterpret, or gap the walk's twins? |
+| `E8Action.TwoStreamDispersion` | `Node.Action` | library-cell mismatch | Two-stream dispersion algebra, restored upstream The determinant, trace and characteristic identities come from the retired EP Dispersion module (7757004 parent). |
+| `E8Action.UndetunedWall` | `E8.Action` | — | The other wall must be detuned `ReferenceWallFactorization`: the light mass is `D_R (δ_O + cyc κ_O)`. |
+| `E8Action.UniformGaugeAction` | `E8.Action` | — | Compact-region error control for the D₄ gauge density. |
+| `E8Action.UnitaryHaar` | `E8.Action` | — | Haar measure on `U(N)` and the non-abelian lattice measure `LatticeGibbsU1` made the lattice measure concrete for `U(1)`. |
+| `E8Action.VATrace` | `Node.Action` | library-cell mismatch | The V−A trace and the muon-decay amplitude, with the actual Dirac matrices Paper V's `MuonRate` takes the spin-averaged V−A amplitude `64 G_F² (p·k̄)(p_e·k)` as input. |
+| `E8Action.VaryingFields` | `E8.Action` | — | Varying and non-Abelian gauge fields: controlled D₄ continuum limit `GaugeContinuum` treats a constant Abelian field. |
+| `E8Action.VertexParam` | `E8.Action` | — | The vertex limit with moving parameters (shared step for B6 and B7) `SubstrateLimit.vertex_tendsto` takes the vertex's masses and external momenta fixed. |
+| `E8Action.WallChiralCurrent` | `Node.Action` | library-cell mismatch | The charged chiral projector on the actual domain-wall zero kernel The existing (1-Gamma)/2 projector selects the second, negative-Gamma wall when restricted to the concrete zer... |
+| `E8Action.WallCoin` | `Node.Action` | library-cell mismatch | The on-site wall algebra The two-wall site space `Sites` carries the wall matrix `wall = hamiltonian 0 0`, the doubled mass matrix `beta8` and the per-axis hop symbol `direction... |
+| `E8Action.WallCurrentWeights` | `Node.Action` | library-cell mismatch | Exact light/gapped weights for the existing chiral current. |
+| `E8Action.WallDispersion` | `Node.Action` | library-cell mismatch | The complete spectrum of the one-flavor two-wall Hamiltonian `H_y(k) = [[K(k) + δβ, y·hop], [y·back, K(k) + δβ]]` on the eight components `Fin 4 ⊕ Fin 4`. |
+| `E8Action.WallEnergy` | `Node.Action` | library-cell mismatch | Experimental/candidate module. |
+| `E8Action.WallExchange` | `Node.Action` | library-cell mismatch | The wall exchange that is a symmetry: swap the walls with parity `WallChiralCurrent.plain_wall_exchange_fails` shows that swapping the two D₄ walls alone is not a symmetry of th... |
+| `E8Action.WallHopPhase` | `Node.Action` | library-cell mismatch | The phase an in-wall hop carries on one chirality: a quarter turn that cancels in every loop `PersistenceMechanics.InformationTransfer`: every transfer channel carries a phase a... |
+| `E8Action.WallImpedanceChoice` | `Node.Action` | library-cell mismatch | Experimental/candidate module. |
+| `E8Action.WallImpedanceModel` | `Node.Action` | library-cell mismatch | Experimental/candidate module. |
+| `E8Action.WallLatticeSpectrum` | `Node.Action` | library-cell mismatch | The wall Hamiltonian `WallDispersion.Hy` at unit link is the line Hamiltonian `lineHamiltonian v δ` for every kinetic vector `v` (on the aligned-root line `v` is the root kineti... |
+| `E8Action.WallOffset` | `Node.Action` | library-cell mismatch | The lazy `β` event leaves an energy offset on its wall `NativeDetuning.generator_split`: the lazy-transfer generator of a wall's `β` event is `(gap/2) · 1 − (gap/2) · β`. |
+| `E8Action.WallRanks` | `Node.Action` | library-cell mismatch | Turn the upstream idempotent trace certificates into actual eigenspace ranks. |
+| `E8Action.WallRest` | `Node.Action` | library-cell mismatch | Shared graded-wall Hamiltonian and rest-spectrum algebra This module owns the generic block action, locking operator, domain-wall hop and projector support, exact unit-link ligh... |
+| `E8Action.WallRestChirality` | `Node.Action` | library-cell mismatch | Rest chirality in the full two-wall Hamiltonian In the native wall basis `(a, d, b, c)`, the negative-chirality density retains `(d, b)`. |
+| `E8Action.WallSeesaw` | `Node.Action` | library-cell mismatch | Light chiral masses on the two-wall Hamiltonian: a seesaw `δ² Y⁻¹` At zero momentum the two-wall Hamiltonian of `WallExchange` with inter-wall flavor link `Y` and on-site mass `... |
+| `E8Action.WallSpectrumLink` | `Node.Action` | library-cell mismatch | The two-wall spectrum gives Paper IV's relativistic energies Paper II's `WallDispersion.two_dirac_particles` shows that the eight-component one-flavor two-wall Hamiltonian is ex... |
+| `E8Action.WallTransfer` | `Node.Action` | library-cell mismatch | The substrate's chiral anomaly: chirality changes only by transfer between the walls The two chiral sectors are the two walls (`WallChiralCurrent`, `ChiralityConvention`). |
+| `E8Action.WeakField` | `E8.Action` | — | The gravitational weak-field reconstruction from the capacity ledger Paper II §7 proposes a capacity ledger `C(x) = ν − K(x)`, a refractive index `n = ν/C` and a clock speed `c_... |
+| `E8Action.WeakVertex` | `Node.Action` | library-cell mismatch | The V−A contact vertex from W exchange, and the external spinor bases Paper V's rate uses `AmplitudeTrace.amp`, the four-fermion amplitude, with complete orthonormal kernel base... |
+| `E8Action.WilsonCertificate` | `E8.Action` | — | A certificate for a Hermitian kernel using a square candidate basis. |
+| `E8Action.WilsonPointForced` | `E8.Action` | — | Exact local unitarity forces the Wilson point on every wall The split update's neighbour factor uses the coefficient `c = (1/2) β + (i/2) αⱼ` (`LocalUnitary.coefficient`), and i... |
+| `E8Action.ZeroModeCoupling` | `Node.Action` | library-cell mismatch | The direct zero-mode coupling is the off-Wilson part of the inter-sector hop `E8Action.LabelInsertion` closed the routes that get the charged masses by inverting a link (`δ²Y⁻¹`... |
+| `E8Action.ZoneBound` | `E8.Action` | — | The D₄ Brillouin-zone lower bound `LeadingLog` bounds the link-Laplacian symbol inside the ball `a²\|k\|² ≤ 6` (`half_le_symbol`). |
+| `E8Action.ZoneReduction` | `E8.Action` | — | The D₄ symbol is periodic, and every momentum reduces into the zone The substrate's momenta are read modulo its reciprocal lattice. |
 | `PMAtoms` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
 | `PMAtoms.AlphaClockComparison` | `Nucleus.Action` | — | Experimental/candidate module. |
 | `PMAtoms.AlphaConfiguration` | `Nucleus.Transitions` | — | Experimental/candidate module. |
@@ -696,11 +696,11 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMAtoms.HundRule` | `Atom.Action` | — | Hund's first rule from the persistence filter Two electrons of the same spin can persist together only in a spatially antisymmetric state, so they never share a point: same-spin... |
 | `PMAtoms.Hydrogen` | `Atom.Constants` | — | Hydrogen readouts from the certified fine-structure constant `E_n = -α² m_e c²/(2n²)` and `a₀ = ħc/(α m_e c²)`. |
 | `PMAtoms.HydrogenInterface` | `Atom.Action` | — | Hydrogen as a composite: a neutral binding sends no flux out The first atom, the case `Z = 1` of `AtomInterface.atom`. |
-| `PMAtoms.Hyperfine` | `Atom.Transitions` | — | The spin-spin contact term: hydrogen, muonium and positronium hyperfine A bound pair of spin-half parts holds its spin pattern pair by pair (PMAction `PairSpin`): an aligned (sp... |
+| `PMAtoms.Hyperfine` | `Atom.Transitions` | — | The spin-spin contact term: hydrogen, muonium and positronium hyperfine A bound pair of spin-half parts holds its spin pattern pair by pair (E8Action `PairSpin`): an aligned (sp... |
 | `PMAtoms.Invariants` | `Nucleus.Constants` | fits more than one cell | Substrate invariants used by the nuclear model The numeric factors in the line/ring model are not free: they are the E8 substrate invariants `Δ, ν, σ, χ, D`. |
 | `PMAtoms.IsospinLedger` | `Nucleus.Constants` | — | Comparison module. |
 | `PMAtoms.LatticeCharge` | `Nucleus.Action` | — | Lattice charge energy The continuum `sphereCoulomb` is replaced by the exact 3D lattice Green self-energy on the `2×2×2` cube. |
-| `PMAtoms.LatticeCharge3` | `Nucleus.Action` | — | Charge energy on the `3×3×3` cube The exact Green function of the first volume-persistent cube is `PMAction.LatticeGreen.greenCube3` (`PMAction.CubeGreen3`). |
+| `PMAtoms.LatticeCharge3` | `Nucleus.Action` | — | Charge energy on the `3×3×3` cube The exact Green function of the first volume-persistent cube is `E8Action.LatticeGreen.greenCube3` (`E8Action.CubeGreen3`). |
 | `PMAtoms.LatticeCharge3Energy` | `Nucleus.Action` | — | Charge-energy consequences on the `3×3×3` cube Lightweight consequences of the exact `3×3×3` Green function, kept in a separate module so the large finite-check table does not r... |
 | `PMAtoms.LatticeGreen` | `Nucleus.Action` | — | Lattice Green function on the folded line The general path Green function on `N` interior sites (Dirichlet ends) is `G(i,j) = min(i,j)(N+1−max(i,j))/(N+1)`. |
 | `PMAtoms.LinkModes` | `Nucleus.Constants` | — | Link modes from the substrate link `SubstrateLink.linkOverlap` has eigenvalues `4` (democratic) and `1,1` (sum-zero). |
@@ -746,194 +746,194 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMAtoms.TwoLedger` | `Nucleus.Constants` | — | Two-ledger nuclear mass `M(Z,N) = free nucleons − link binding + charge repulsion`. |
 | `PMAtoms.Values` | `No cell` | fits more than one cell; matches no grid cell | PMAtoms canonical values Single import for the atomic and nuclear values used by `e8p`. |
 | `PMChecks` | `Outside.audit` | — | The former receiver-only pillar enumeration is retired. |
-| `PMConstants` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
-| `PMConstants.Allocation` | `E8.Constants` | — | What allocation equations select, and what finiteness does not select These explicit balance equations select the displayed rational constants. |
-| `PMConstants.AvailabilityAudit` | `E8.Constants` | — | Availability measures and event semantics on the actual phase grid Integrated from Claude's availability audit. |
-| `PMConstants.BalancedAvailability` | `E8.Constants` | — | Collision semantics can give the aggregate payload count along each single 43-cycle. |
-| `PMConstants.BaryonNumber` | `E8.Constants` | — | Baryon number on the 16 channels, and why a reversible update conserves it Baryon number is not a separate axiom here: it is read off the same axis ledger that gives `B − L`. |
-| `PMConstants.BetaUniversality` | `E8.Constants` | — | The rank rule for the beta coefficient fails its own universality test `4_C_beta.tex` proposes the gauge (anti-screening) coefficient `11 = rank 8 + rank 3` and asks that the sa... |
-| `PMConstants.BoundaryStorage` | `E8.Constants` | — | The frame boundary stores one colour-axis charge quantum per closure. |
-| `PMConstants.BudgetReadout` | `E8.Constants` | — | What the scalar budget reads from a repair `RepairBudget` left one identification: the budget `B` is the total restoring gain (the trace) of one complete repair. |
-| `PMConstants.Bulk` | `E8.Constants` | — | Bulk propagation Composition fixes the attenuation law after a per-step survival probability has been specified. |
-| `PMConstants.CarrierActions` | `E8.Constants` | — | Actual finite carrier operations behind two representation columns. |
-| `PMConstants.CarrierChannels` | `E8.Constants` | — | The 16 channels as carriers: left/right role, internal axis and sign `PMConstants.CarrierRepresentation` builds the channel content from carriers. |
-| `PMConstants.CarrierDirectionRegister` | `E8.Constants` | — | Canonical carrier direction register Moved from PMHadronConstants.StrangeCarrier so elementary carriers and composites use one definition. |
-| `PMConstants.CarrierImplementation` | `E8.Constants` | — | A finite register realization of the carrier actions. |
-| `PMConstants.CarrierPhaseComparison` | `E8.Constants` | — | The marker-free comparison identity on the actual packet permutations Weak sign exchange and colour-axis exchange are involutions on the existing packet. |
-| `PMConstants.CarrierPhaseResponse` | `E8.Constants` | — | Hypercharge-sensitive carrier readout. |
-| `PMConstants.CarrierReadoutOrbits` | `E8.Constants` | — | Classify basis-preparation weights invariant under the actual weak flip and colour-axis exchanges. |
-| `PMConstants.CarrierRegisterChirality` | `E8.Constants` | — | Test wall/chirality identifications against the full vacuum update Packet left/right, the vacuum wall, and Dirac chirality are three distinct labels. |
-| `PMConstants.CarrierRepresentation` | `E8.Constants` | — | The channel representation from Paper I's carriers Paper III took the representation content of a generation (`Q, u, d, L, e, ν` with multiplicities `6, 3, 3, 2, 1, 1`) as a pre... |
-| `PMConstants.CarrierSwapSchedule` | `E8.Constants` | — | Concrete reversible two-field implementations of the carrier gates. |
-| `PMConstants.CertifiedConstants` | `E8.Constants` | — | Certified geometric values inherited from Paper I. |
-| `PMConstants.ChainCouplings` | `E8.Constants` | — | All three gauge couplings from the event-priced D₄ chain Paper II's `SummedReference`: if every refresh reads all `r` states of its reference, the event-priced D₄ action converg... |
-| `PMConstants.ChannelDirectionLoad` | `E8.Constants` | — | Quadratic direction loads of the actual minimal D4 glue-class vectors. |
-| `PMConstants.ChannelOccupancy` | `E8.Constants` | — | The sixteen channels are one observed generation, with no slot to spare Paper III's structural audit lists "no supersymmetric partners (`ν = 16`)" and says a proof needs the exp... |
-| `PMConstants.ChiralAnomalies` | `E8.Constants` | — | Gauge anomalies of the two-sector assignment With left-handed states on one D₄ sector (`Q`: 6 states, `L`: 2) and right-handed states on the other (`u`, `d`: 3 each, `e`, `ν`: 1... |
-| `PMConstants.CoherentBudget` | `E8.Constants` | — | The scalar budget with Codex's coherent restorer as the repair Paper II's `CoherentRecordRestoration` (promoted from Codex's former research file `CoherentReference`) gives an e... |
-| `PMConstants.ColourChannels` | `E8.Constants` | — | Colour refreshes the coloured channels: `L₃ = 12η` Paper III's footprint per phase is `N_sys = 172 + 16η + 5`: clock row `43`, three spatial rows `129`, payload `16η` (sixteen c... |
-| `PMConstants.ColourCount` | `E8.Constants` | — | What fixes the colour ledger: an exploration `StrongLedgerTest` reads the strong coupling as `α_s = α N_sys / L₃`, in the same channel-weighted units that give `s = Δ/N_sys`. |
-| `PMConstants.ColourGeometricLoad` | `E8.Constants` | — | Actual carrier quadratic load restricted to colour, under the existing intensive reference-star contract. |
-| `PMConstants.ColourNormalization` | `E8.Constants` | — | The colour generator normalization is not a separate choice `ChainCouplings.colour_limit` takes the colour generators' trace normalization `tr(TᵃTᵇ) = δᵃᵇ/2` as a hypothesis, an... |
-| `PMConstants.ColourPhaseMaintenance` | `E8.Constants` | — | Phase-response constraints on maintenance weights. |
-| `PMConstants.ColourReference` | `E8.Constants` | — | Colour reads the payload: the ledger `12η` `ColourChannels` reads the colour ledger as the payload of the coloured channels, `L₃ = 12η`, and lists as its remaining premise that... |
-| `PMConstants.ColourRefreshCadence` | `E8.Constants` | — | Capability, requests and refresh cadence are distinct operational contracts. |
-| `PMConstants.ColourRouting` | `E8.Constants` | — | Paper V's internal-address interpretation, as a precise finite quotient. |
-| `PMConstants.ColourWallCrossing` | `E8.Constants` | — | Colour relabelling on the existing 48 generation-wall labels. |
-| `PMConstants.CompactCouplings` | `E8.Constants` | — | The coupling limits for transports of a C² connection `GaugeGroupFactor.event_limit`, `ReferenceStiffness.lepton_weak_limit` and `ChainCouplings.colour_limit` take a `C^{1,1}` c... |
-| `PMConstants.ContentWeight` | `E8.Constants` | — | Conditional comparison of common stored-content weights `ExclusionLawAudit` left two contracts for maintaining stored content: intensive (a per-cell density maintained relationa... |
-| `PMConstants.ControllerIdentification` | `E8.Constants` | — | Experimental/candidate module. |
-| `PMConstants.ControllerLedger` | `E8.Constants` | — | Experimental/candidate module. |
-| `PMConstants.CurrentConstants` | `E8.Constants` | — | Public snapshot of the current manuscript formulas. |
-| `PMConstants.Depth` | `E8.Constants` | — | E8.Constants: module role inferred from path and declarations; no module docstring. |
-| `PMConstants.DepthEvents` | `E8.Constants` | — | The gravitational attenuation from the event law: why `α`, and why `α^{43/2}` `Bulk` and `Depth` left two choices open: the per-step survival (`α` or `1 − α`) and the half-integ... |
-| `PMConstants.ElectroweakBounds` | `E8.Constants` | — | Certified consequences of the proposed formulas. |
-| `PMConstants.ElectroweakE8` | `E8.Constants` | — | The proposed electroweak constants and their dependency graph These are the manuscript's proposed allocation laws, evaluated consistently. |
-| `PMConstants.EventStiffness` | `E8.Constants` | — | Gauge stiffness from Paper II's event law `GaugeStiffness` took as its premise that each refresh of a sector's links pays the local curvature cost at a common toll `c₀`, so `β =... |
-| `PMConstants.ExchangeAxis` | `E8.Constants` | — | Status (2026-11). |
-| `PMConstants.ExclusionLawAudit` | `E8.Constants` | — | Exact-update omission and conditional relational-load contracts Integrated from Claude's exclusion-law audit. |
-| `PMConstants.FiniteService` | `E8.Constants` | — | A finite scheduling witness and its quantization limit Multiplying the stated workload by 43 gives integer counts `1849 + 5547 + 684 + 215 = 8295`. |
-| `PMConstants.FlavorDressing` | `E8.Constants` | — | The Cabibbo deficit is the reference exclusion carried by the spatial outlets Paper III's reference-frame overhead is `η = 171/172`: exactly one of the `172` frame cells is rese... |
-| `PMConstants.GaugeGroupFactor` | `E8.Constants` | — | Gauge group factors from the event-priced D₄ action `GaugeStiffness` takes `β = c₀W` and Paper II's Abelian normalization `g² = 1/(2β)` for every sector and leaves the non-Abeli... |
-| `PMConstants.GaugeLedgers` | `E8.Constants` | — | One rule, one table: all three gauge ledgers Resources per phase, from Paper III's partition `(43, 129, P_t, 5)`: the clock row (`43`), the three spatial rows (`129`), the wires... |
-| `PMConstants.GaugePersistenceChoice` | `E8.Constants` | — | What persistence selects once work has an operational meaning. |
-| `PMConstants.GaugeReadoutWeights` | `E8.Constants` | — | Response indices for every type-invariant incoherent basis preparation. |
-| `PMConstants.GaugeSpectrum` | `E8.Constants` | — | The neutral quadratic response and derived gauge mass relations For the specified scalar kinetic response, the neutral quadratic penalty is proportional to `(g W - g' B)^2`. |
-| `PMConstants.GaugeStiffness` | `E8.Constants` | — | One rule for the gauge readouts: link stiffness proportional to refresh workload Premise (refresh ledger). |
-| `PMConstants.GaugeTraceNormalization` | `E8.Constants` | — | Consequences of the actual packet trace indices for the ledger reading. |
-| `PMConstants.GaugeWalkBudget` | `E8.Constants` | — | The scalar's repair with the weak doublet on its own payload index An earlier construction (`WalkBudget`, now removed) encoded the reference doublet directly in the walk spinor'... |
-| `PMConstants.General` | `E8.Constants` | — | E8.Constants: module role inferred from path and declarations; no module docstring. |
-| `PMConstants.General.GridEncoding` | `E8.Constants` | — | Clock-equivariant full-alphabet coding on the actual 4 × 43 phase grid. |
-| `PMConstants.General.ReferenceCapacity` | `E8.Constants` | — | Reference capacity, without assuming a marker implementation The closed state space is N registers over an alphabet of size a. |
-| `PMConstants.GenerationVacuumChoice` | `E8.Constants` | — | Vector-readout collisions and class-independent abstract Hamiltonian freedom. |
-| `PMConstants.GeneratorNormalization` | `E8.Constants` | — | Which generator normalization the gauge ledgers price `ReadoutAccounting` showed that, under the selected preparation, the W mass reads the ledgers as effective stiffness. |
-| `PMConstants.GravityAccounting` | `E8.Constants` | — | Which channel count the gravitational coupling can persist with The residual capacity is `B_res = ν − χ/(σ − χ) − PMSubstrate.causalCoupling = 16 − 2/3 − PMSubstrate.causalCoupl... |
-| `PMConstants.HermitianMass` | `E8.Constants` | — | Hermitian link masses: θ̄ = θ, with CP violation still allowed in mixing This module is the Hermitian-link route to `θ̄` only. |
-| `PMConstants.Hypercharge` | `E8.Constants` | — | Charge selection from specified conservation and coupling constraints Linear flux conservation by itself leaves a continuous right-quark split (`split_conserves`). |
-| `PMConstants.Interface` | `E8.Constants` | — | Exact versions of reversible remainder storage as a concrete instance of the upstream reversible-encoding rule. |
-| `PMConstants.InterfaceCorrection` | `E8.Constants` | — | Interface correction `Δr`. |
-| `PMConstants.InterfaceGeometry` | `E8.Constants` | — | Geometric interface modes from PMSubstrate. |
-| `PMConstants.InterfaceResponseLaw` | `E8.Constants` | — | Interface response as one exact repair per active mode. |
-| `PMConstants.InterfaceSpectralCandidate` | `E8.Constants` | — | Simplest isotropic root-sum response candidate. |
-| `PMConstants.InterfaceWeightWindow` | `E8.Constants` | — | Effective interface weight from the Z-anchor window. |
-| `PMConstants.JointConstants` | `E8.Constants` | — | Joint checks on the proposed electroweak constants The VEV and electron Yukawa are separate proposed formulas. |
-| `PMConstants.LatticeOrbital` | `E8.Constants` | — | The orbital `−1/3` from the substrate's lattice polarization `PMConstants.RunningResponseLink` takes the vacuum polarization's orbital `−1/3` as a premise read from the continuu... |
-| `PMConstants.LinkCustodial` | `E8.Constants` | — | The opposite-sign interface term as custodial breaking of the link `ScaleResponse` showed that the interface factor `k` on `α` must contain, besides screening `Δα`, a positive t... |
-| `PMConstants.LinkFromEvents` | `E8.Constants` | — | The W/Z mass form is the leading event-law link response `LinkMass` took the scalar link cost to be `\|θφ̂\|²` for the vacuum direction `φ̂ = (0,1)`. |
-| `PMConstants.LinkGapLaw` | `E8.Constants` | — | The link sets the wall gap in cutoff units The particle mass is `PMSubstrate.OccupancyCost.cost`. |
-| `PMConstants.LinkMass` | `E8.Constants` | — | W and Z masses from the inter-sector link The scalar doublet is the link between the two D₄ sectors (`SectorLinks`). |
-| `PMConstants.LinkMassExponential` | `E8.Constants` | — | The W/Z mass form under the ordinary matrix exponential. |
-| `PMConstants.LinkPreparation` | `E8.Constants` | — | Stationary diagonal preparation under inter-type transfer. |
-| `PMConstants.LinkSpectralResponse` | `E8.Constants` | — | Discharge spectral data from the actual W/Z link response. |
-| `PMConstants.LocalMaintenance` | `E8.Constants` | — | A concrete local conservative transition and its measured cost On two binary sites, a reversible population-preserving update is identity or swap. |
-| `PMConstants.MatchedRegulation` | `E8.Constants` | — | Exact matching selects a feasible gain with spare capacity For every positive aperture, `exp(-2g)/g = aperture` has a unique positive solution. |
-| `PMConstants.Matching` | `E8.Constants` | — | Exact interface matching is distinct from a small mismatch. |
-| `PMConstants.MatterRunning` | `E8.Constants` | — | Paper II's dynamics applied to Paper III's derived content Running coefficients of the derived content. |
-| `PMConstants.MeanTraceResponse` | `E8.Constants` | — | Controlled quadratic response of uniform comparison on a finite Hermitian packet. |
-| `PMConstants.NeutralCurrent` | `E8.Constants` | — | The photon and Z couplings from the reference's mass form `ReferenceMasses.neutral_form` shows the neutral mass form read on the reference has null vector `(g', g)`: the photon. |
-| `PMConstants.NoiseShare` | `E8.Constants` | — | The noise share after exact repair Axis zero is the reference's time axis (`RequirementRows.axis_symmetry_kept`). |
-| `PMConstants.OnShell` | `E8.Constants` | — | Why an executing mode is read at its mass `ReadScale` reduced the read scale to one statement: the record of an event is taken at the executing mode's own scale. |
-| `PMConstants.PacketGaugeActions` | `E8.Constants` | — | Common unitary weak and colour actions on the actual packet, with the hypercharge assignment of `CarrierRepresentation.carrierStandard`, which the carriers derive (`CarrierRepre... |
-| `PMConstants.PacketTraceForm` | `E8.Constants` | — | Exact quadratic trace form of the common packet representation. |
-| `PMConstants.Partition` | `E8.Constants` | — | Conditional arithmetic of the paper's partition rules, with no empirical identification. |
-| `PMConstants.PeriodicAllocation` | `E8.Constants` | — | Allocation from cycle totals of the balanced collision model. |
-| `PMConstants.PersistenceClosures` | `E8.Constants` | — | Closures by persistence Five premises left open by the reference chain, each settled by asking what persists. |
-| `PMConstants.PersistentGain` | `E8.Constants` | — | What persists at the scalar interface: maximal gain that pays for its own reflection Two candidate laws were left open: maximal gain `λ = 128/989`, which exhausts the 23-label r... |
-| `PMConstants.PlanckReadout` | `E8.Constants` | — | Comparison / unit conversion. |
-| `PMConstants.PreparationSelection` | `E8.Constants` | — | The uniform preparation as an instance of law selection `ReadoutAccounting.selected_is_uniform` names the uniform law on the sixteen carriers. |
-| `PMConstants.PrimitiveReadoutSymmetry` | `E8.Constants` | — | A paired carrier-reflection action tests the six-type preparation freedom. |
-| `PMConstants.ProgramClasses` | `E8.Constants` | — | Program classes: five per generation The 16 packet channels (`PMConstants.PacketGaugeActions.Channels`) carry the substrate's own actions: the weak flip `flipWeak`, the colour t... |
-| `PMConstants.Provenance` | `E8.Constants` | — | Constant provenance — the degrees-of-freedom ledger The force of the PM result rests on how many headline constants are predictions vs comparisons. |
-| `PMConstants.ReadScale` | `E8.Constants` | — | One rule for both matching scales `StableReadout` used two branches: read where scale-independent when possible, otherwise at the mass of the unique `Q`-neutral broken direction. |
-| `PMConstants.ReadoutAccounting` | `E8.Constants` | — | The W mass decides how the gauge ledgers enter the coupling law `GaugeTraceNormalization` left an open choice. |
-| `PMConstants.ReadoutScales` | `E8.Constants` | — | Where each readout is matched The derived couplings are compared with data at different scales: `α` at zero momentum, the weak mixing on shell (`m_W/m_Z`), `α_s` at `M_Z`. |
-| `PMConstants.RealUpdate` | `E8.Constants` | — | A real update fixes θ, and also forbids the measured CP violation Paper II reconstructs the dynamics from a bijective update. |
-| `PMConstants.ReferenceAnchor` | `E8.Constants` | — | What the lepton-doublet reference supplies elsewhere `SharedReference` selected the lepton doublet `L` as the shared electroweak reference. |
-| `PMConstants.ReferenceAxis` | `E8.Constants` | — | The reference singles out the lepton axis `CarrierRepresentation` reads the vector-class carriers `±2eᵢ` as the `(4, 2)` of `SU(4) × SU(2)` and takes as a premise that one of th... |
-| `PMConstants.ReferenceCharge` | `E8.Constants` | — | The common reference carrier fixes the charge-unit normalization `GeneratorNormalization` showed that the selected stiffness is counted in charge units, not by the packet trace... |
-| `PMConstants.ReferenceDirections` | `E8.Constants` | — | How many directions the electroweak actions can move the reference `ReferenceStabilizer` showed that the electroweak generators fixing the reference's neutral carrier are exactl... |
-| `PMConstants.ReferenceEconomy` | `E8.Constants` | — | Economy places the references; unbroken colour picks the lepton doublet `SharedReference` takes two premises: distinct reference types occupy distinct reserved cells, and the we... |
-| `PMConstants.ReferenceFrames` | `E8.Constants` | — | An internal reference and its resource cost An in-band frame has a distinct marker alphabet (`none`) and payload symbols (`some a`). |
-| `PMConstants.ReferenceLink` | `E8.Constants` | — | The scalar link carries the reference's charge `SectorLinks.forced_by_links` fixes the hypercharges from flux conservation, one unit-charge inter-sector link and a neutral steri... |
-| `PMConstants.ReferenceMaintenanceLedger` | `E8.Constants` | — | Executable conditional ledgers and a partition countermodel The retained-record protocol realizes the supplied resource tasks. |
-| `PMConstants.ReferenceMasses` | `E8.Constants` | — | What the reference gives the gauge bosons The selected reference is the neutral carrier `ν` of the lepton-doublet type. |
-| `PMConstants.ReferenceRestoration` | `E8.Constants` | — | Three closures for the scalar ledger Finite restoration has total gain 3. |
-| `PMConstants.ReferenceStabilizer` | `E8.Constants` | — | What the lepton-doublet reference leaves unbroken `SharedReference` selects the lepton doublet as the single reserved electroweak reference, and `ReferenceAnchor` shows its two... |
-| `PMConstants.ReferenceStiffness` | `E8.Constants` | — | Reference stiffness from the event-priced D₄ continuum limit `ReferenceCharge` takes as premise that a refresh's stiffness is the comparison response of its reference carrier, a... |
-| `PMConstants.ReflectionCharge` | `E8.Constants` | — | The reflection charge rate `c` `PersistentGain` left the rate `c` at which reflected load is charged to the scalar ledger open ("Deriving `c` remains open"). |
-| `PMConstants.RegisterWidth` | `E8.Constants` | — | Register width: what `η = 171/172` needs from a cell, if the reference is a stored value Scope. |
-| `PMConstants.RegulatoryBudget` | `E8.Constants` | — | Clock credit and maximal uniform regulation A normalized credit invariant under the actual cyclic update is uniform. |
-| `PMConstants.RegulatoryLabels` | `E8.Constants` | — | The 23 regulatory labels are the coordinates of a link hop The scalar is the inter-sector link (`SectorLinks`, `ReferenceLink`), and it regulates the reference (`ReferenceDirect... |
-| `PMConstants.RegulatoryMaximin` | `E8.Constants` | — | Equal regulatory gain from maximin, and the count 23 from the measured coupling `RegulatoryBudget` takes equal restoring gain on the regulatory labels as given and bounds it by... |
-| `PMConstants.RepairBudget` | `E8.Constants` | — | The scalar budget from one exact repair of the reference Paper II's `DifferentialRestoration.net_gain_trace` (Codex) proves: if a complete protocol, with any internal records an... |
-| `PMConstants.RepairSpace` | `E8.Constants` | — | Which changes could repair the joint electroweak residuals? |
-| `PMConstants.RequirementComplement` | `E8.Constants` | — | The rest of the requirement table: complement and per-channel routing Paper III's own wording of the table (§ the colour ledger) contains the distinction that decides it: SU(2)'... |
-| `PMConstants.RequirementRows` | `E8.Constants` | — | Which frame rows the electroweak refreshes cover The frame is `172 = D·Δ`: four rows (the lattice directions) of `43` phase addresses. |
-| `PMConstants.RequirementTable` | `E8.Constants` | — | The requirement table from the representation and the forced charges `GaugeLedgers` read its requirement table from Paper V. |
-| `PMConstants.ResourceLedger` | `E8.Constants` | — | Shared versus per-channel resources: one rule for the weak and colour ledgers Paper V (`4_protocols.tex`, Table "The ν = 16 chiral channels") gives each channel two binary attri... |
-| `PMConstants.ResourceSelection` | `E8.Constants` | — | From specified resource processes to the allocation equations The earlier `Allocation.Compatible` equations are consequences of this model: mandatory in-band reference with maxi... |
-| `PMConstants.ResponseMatching` | `E8.Constants` | — | The electromagnetic matching as a substrate response equation (S5) The substrate *computes* the electromagnetic response. |
-| `PMConstants.ReviewChecks` | `E8.Constants` | — | E8.Constants: module role inferred from path and declarations; no module docstring. |
-| `PMConstants.RootRepairRule` | `E8.Constants` | — | The typed repair lengths from the gauge factors `TypedRepairWork.common_repair_cannot_match`: one common repair length for every carrier type cannot give E8's mixing `clockRatio`. |
-| `PMConstants.RunningDerived` | `E8.Constants` | — | Paper III's running tests on derived coefficients Paper II now derives every term of the one-loop coefficient: - spin `1/2` and spin `0` (`PMAction.RunningResponse`); - spin `1`... |
-| `PMConstants.RunningLinks` | `E8.Constants` | — | Paper III's running coefficients come from Paper II The one-loop coefficients used in Paper III's running tests are the values of `PMAction.RunningCoefficients.b0`, which derive... |
-| `PMConstants.RunningResponseLink` | `E8.Constants` | — | Matter running coefficients from Paper II's spin and orbital response Paper II's `PMAction.RunningResponse` derives the `B²` heat-kernel coefficient of a helicity pair with Zeem... |
-| `PMConstants.ScalarLedger` | `E8.Constants` | — | Scalar factor ledger. |
-| `PMConstants.ScalarNormalization` | `E8.Constants` | — | Scalar normalization from the event-priced D₄ chain Paper II's `ScalarTransport` prices the scalar link by the same readout event as the gauge plaquette and proves its continuum... |
-| `PMConstants.ScalarSector` | `E8.Constants` | — | The persistent scalar gain and scalar mass relation `lambda_insensitive` bounds the gain for reflection charge rates `0 < c ≤ 10000`. |
-| `PMConstants.ScalarVevLink` | `E8.Constants` | — | Scalar VEV / substrate-amplitude link. |
-| `PMConstants.ScaleConsistency` | `E8.Constants` | — | One interface scale for all couplings? |
-| `PMConstants.ScaleResponse` | `E8.Constants` | — | What a derived interface factor must contain `ScaleConsistency` showed the W/Z readouts need one interface factor `1.0362 < k < 1.0365` on `α`. |
-| `PMConstants.SectorCapabilities` | `E8.Constants` | — | Capabilities of the actual carrier operations An operation's affected carriers, affected carrier axes, and its action on a selected reference are different task scopes. |
-| `PMConstants.SectorExchange` | `E8.Constants` | — | Sector exchange makes the link mass Hermitian; one doublet's phase cancels in θ̄ `HermitianMass` assumed the inter-sector link matrix is Hermitian. |
-| `PMConstants.SectorLinks` | `E8.Constants` | — | The inter-sector link is the scalar doublet In the two-sector domain wall (Paper II, `DomainWall`) the left-handed states live on one D₄ sector and the right-handed states on th... |
-| `PMConstants.SectorObligations` | `E8.Constants` | — | Sector obligations from the record bound and the reference repair The reference-maintenance task model (`ReferenceMaintenanceLedger`) left open the sector-local events (weak's c... |
-| `PMConstants.SectorRepair` | `E8.Constants` | — | Do the gauge, scalar and fermion sectors share one repair length? |
-| `PMConstants.SelectedAvailability` | `E8.Constants` | — | The availability mass is the selected law `AvailabilityAudit.uniform_of_dir_invariant` gets the uniform mass `1/172` on the address grid (4 directions × 43 phases) only by addin... |
-| `PMConstants.SelectedColourLoad` | `E8.Constants` | — | Close the conditional selection-to-colour chain for an arbitrary positive reference law. |
-| `PMConstants.SharedReference` | `E8.Constants` | — | One reserved cell, one reference: the weak and hypercharge refreshes share it `ReferenceCharge` left one premise: the weak and hypercharge refreshes read against a single refere... |
-| `PMConstants.StableReadout` | `E8.Constants` | — | Why the colour formula pairs `α(0)` with `α_s(M_Z)` `ScalePairing` showed the data keep the pairing of `α(0)` with `α_s(M_Z)` and exclude the same-scale pairing at `9σ`, but did... |
-| `PMConstants.SteadyAllocation` | `E8.Constants` | — | Allocation from persistent finite queues For constant arrivals and service, indefinite nonnegative bounded backlog forces arrival = service. |
-| `PMConstants.StiffnessIndices` | `E8.Constants` | — | Per-sector normalization from the generation's channel content If a loop's cost is measured on the sixteen channel states of one generation, `1 − (1/16) Re Tr U`, its quadratic... |
-| `PMConstants.StrongLedgerBounds` | `E8.Constants` | — | Certified enclosures for the colour-ledger strong coupling The calculator now reads `α_s = α N_sys/(12η)` (`ColourChannels`, `GaugeLedgers`). |
-| `PMConstants.StrongLedgerTest` | `E8.Constants` | — | Only one integer strong ledger survives `StiffnessIndices` puts the strong readout, in the channel-weighted units that give the weak mixing `s = Δ/N_sys`, at `α_s = α N_sys / L₃`. |
-| `PMConstants.StrongRunning` | `E8.Constants` | — | The strong-coupling running test to the tau mass The paper runs `α_s` from the Z mass to the tau mass with one-loop `β₀ = 9` (three flavors) across the whole interval, then mult... |
-| `PMConstants.SubstrateCharge` | `E8.Constants` | — | The winding charge from the substrate, without Lüscher's construction `WindingWeights.theta_zero_admissible` needs an integer charge that is continuous on an open set of admissi... |
-| `PMConstants.SurfaceBudget` | `E8.Constants` | — | Apply the general reflected-load criterion to the stated Higgs/aperture comparison. |
-| `PMConstants.TableConsequences` | `E8.Constants` | — | What the derived requirement table gives end to end `RequirementRows` and `RequirementComplement` derive the table from the reserved reference. |
-| `PMConstants.TangentResponse` | `E8.Constants` | — | The reference's real drift family under Paper II's reset response Paper II's `RestorationResponse` (Codex) derives the comparison response of any exact unitary reset and warns t... |
-| `PMConstants.ThetaBarSelection` | `E8.Constants` | — | The selected vacuum has `θ̄ = 0` for any quark mass phase `VacuumWeight` and `SectorExchange` reach `θ̄ = 0` in two steps: the vacuum selects `θ = 0` (`VacuumModulus.strict_modu... |
-| `PMConstants.TransitionLedger` | `E8.Constants` | — | Primitive transition tolls versus composite operation costs Paper I charges a common toll for each specified primitive transition event. |
-| `PMConstants.TypedRepairWork` | `E8.Constants` | — | Price supplied type-dependent integer repairs using the actual comparison flags. |
-| `PMConstants.UnitTransferWitness` | `E8.Constants` | — | The unit-winding witness from an inertia certificate `SubstrateCharge.theta_zero_substrate` needs two invertible histories whose negative-mode counts are `N₀` and `N₀ + 1`. |
-| `PMConstants.VacuumCellService` | `E8.Constants` | — | The vacuum cell's gauge service The vacuum cell is a stationary record (PMAction `Execution.VacuumCell`): it owes only Capacity (demand per tick within its lines' intake) and To... |
-| `PMConstants.VacuumModulus` | `E8.Constants` | — | θ = 0 is unique under the modulus too, once the trivial sector counts `PersistenceClosures.strict_vafa_witten` makes `θ = 0` the unique least-cost vacuum when the cost is read f... |
-| `PMConstants.VacuumWeight` | `E8.Constants` | — | The vacuum weight of the winding sectors, and which CP-conserving vacuum persists Paper II's two-tick transfer matrix is `e^{−H}`, a positive operator, so the weights `w_n` of t... |
-| `PMConstants.Values` | `E8.Constants` | — | PMConstants canonical values Single source for the dimensionless constants and derived electroweak quantities used by later papers, mirroring `PMSubstrate.E8Values`. |
-| `PMConstants.VevAccounting` | `E8.Constants` | — | The VEV as a function of the subtracted frame footprint. |
-| `PMConstants.VevBoundary` | `E8.Constants` | — | Boundary admittance from closure channels and the length of a constant-width envelope. |
-| `PMConstants.VevClosure` | `E8.Constants` | — | VEV closure ledger. |
-| `PMConstants.VevCorrections` | `E8.Constants` | — | VEV correction forms and certified substrate enclosures. |
-| `PMConstants.VevDownstream` | `E8.Constants` | — | Downstream constants conditional on the VEV closure. |
-| `PMConstants.VevEntry` | `E8.Constants` | — | How the VEV enters the wall masses: the inter-wall link is excluded `LinkGapLaw` compares two ways the link vacuum value `v` could set the light fermion's mass, through the detu... |
-| `PMConstants.VevEvent` | `E8.Constants` | — | The VEV is read from an event, and events happen only on spatial hops `VevReadout` reduced the noise divisor to one premise: the VEV's normalized readout puts no weight on the r... |
-| `PMConstants.VevHandoff` | `E8.Constants` | — | Calibration of the VEV handoff Under the event calibration `toll·m = 1/(4πα N_sys)`, the handoff reads `α⁻¹ = 4π · N_sys · (toll·m)`. |
-| `PMConstants.VevImpedance` | `E8.Constants` | — | The VEV's topological factor is a series impedance The VEV formula is `v = S α⁻¹ (1 + α/D_eff)(1 − Y/(σ − χ)) m_e` with slot count `S = χΔ² − (ν + DΔ)` and `D_eff = D + χ/(Dπ)`... |
-| `PMConstants.VevLedger` | `E8.Constants` | — | VEV factor ledger. |
-| `PMConstants.VevNoise` | `E8.Constants` | — | The VEV's noise divisor is the three spatial axes The paper reads the divisor `3` as the number of axes orthogonal to the reference. |
-| `PMConstants.VevReadout` | `E8.Constants` | — | The VEV corrections as one exact repair, read out once Returning each displacement exactly gives the linear factor `1 + x`. |
-| `PMConstants.WMassTest` | `E8.Constants` | — | The W mass as a parameter-free test of the clock ratio The paper's weak allocation is the exact rational `s = Δ/N_sys = 1849/8295`. |
-| `PMConstants.WZOnShell` | `E8.Constants` | — | The W and Z masses: the on-shell target `GaugeSpectrum.wMassSquared`, `zMassSquared` evaluate `g^2 = 4 pi alpha/sin^2` with `alpha` the substrate's `alpha(0)`, `v` from `G_F` (`... |
-| `PMConstants.WalkTrials` | `E8.Constants` | — | Codex's finite walk protocol, read against the scalar ledger Paper II now has a complete finite protocol (`WalkReferenceProtocol`, `WalkReferenceCycle`): one `γ` coupling exchan... |
-| `PMConstants.WallParityExchange` | `E8.Constants` | — | θ̄ = θ from the wall exchange that is a symmetry `HermitianMass` needed the link mass matrices to be Hermitian, argued from "the two D₄ sectors are copies, so the update is inva... |
-| `PMConstants.WeakConfinement` | `E8.Constants` | — | Weak is confined to the clock: the weak fraction end to end `TableConsequences.Premises` asks for a refresh assignment in which weak refreshes the clock row and nothing else. |
-| `PMConstants.WeakLocality` | `E8.Constants` | — | Why weak refreshes only the clock row: its events do not move `RequirementRows.rows_assigned` needs weak to refresh no frame row but the reference's, and `ReferenceMaintenanceLe... |
-| `PMConstants.WeakPair` | `E8.Constants` | — | The weak action on the sign pair `CarrierActions.same_axis_iff`: two carriers share an axis exactly when they are equal or sign-exchanged, so a refresh that keeps the reference'... |
-| `PMConstants.WeakSpectrumLinks` | `E8.Constants` | — | Paper II's W-exchange vertex and exact wall spectrum, applied to Paper III * `fermi_operator`, `reference_contact`: Paper III's reference W mass `m_W² = g²v²/4` (`MatterRunning.... |
-| `PMConstants.WeakUniform` | `E8.Constants` | — | Why the weak refresh acts uniformly on its sector `CarrierActions.weak_chiral` takes the minimal refresh among the sector-uniform sign actions. |
-| `PMConstants.WeightedReadoutResponse` | `E8.Constants` | — | The event/response map for supplied nonnegative preparation or work weights. |
-| `PMConstants.WindingWeights` | `E8.Constants` | — | The winding-sector weights are positive: what `θ = 0` still needs `VacuumModulus.strict_modulus` makes `θ = 0` the unique least-cost vacuum once the trivial winding sector and t... |
-| `PMConstants.WorkloadLedger` | `E8.Constants` | — | Before selecting a coupling: what does the workload average count? |
+| `E8Constants` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
+| `E8Constants.Allocation` | `E8.Constants` | — | What allocation equations select, and what finiteness does not select These explicit balance equations select the displayed rational constants. |
+| `E8Constants.AvailabilityAudit` | `E8.Constants` | — | Availability measures and event semantics on the actual phase grid Integrated from Claude's availability audit. |
+| `E8Constants.BalancedAvailability` | `E8.Constants` | — | Collision semantics can give the aggregate payload count along each single 43-cycle. |
+| `E8Constants.BaryonNumber` | `E8.Constants` | — | Baryon number on the 16 channels, and why a reversible update conserves it Baryon number is not a separate axiom here: it is read off the same axis ledger that gives `B − L`. |
+| `E8Constants.BetaUniversality` | `E8.Constants` | — | The rank rule for the beta coefficient fails its own universality test `4_C_beta.tex` proposes the gauge (anti-screening) coefficient `11 = rank 8 + rank 3` and asks that the sa... |
+| `E8Constants.BoundaryStorage` | `E8.Constants` | — | The frame boundary stores one colour-axis charge quantum per closure. |
+| `E8Constants.BudgetReadout` | `E8.Constants` | — | What the scalar budget reads from a repair `RepairBudget` left one identification: the budget `B` is the total restoring gain (the trace) of one complete repair. |
+| `E8Constants.Bulk` | `E8.Constants` | — | Bulk propagation Composition fixes the attenuation law after a per-step survival probability has been specified. |
+| `E8Constants.CarrierActions` | `E8.Constants` | — | Actual finite carrier operations behind two representation columns. |
+| `E8Constants.CarrierChannels` | `E8.Constants` | — | The 16 channels as carriers: left/right role, internal axis and sign `E8Constants.CarrierRepresentation` builds the channel content from carriers. |
+| `E8Constants.CarrierDirectionRegister` | `E8.Constants` | — | Canonical carrier direction register Moved from PMHadronConstants.StrangeCarrier so elementary carriers and composites use one definition. |
+| `E8Constants.CarrierImplementation` | `E8.Constants` | — | A finite register realization of the carrier actions. |
+| `E8Constants.CarrierPhaseComparison` | `E8.Constants` | — | The marker-free comparison identity on the actual packet permutations Weak sign exchange and colour-axis exchange are involutions on the existing packet. |
+| `E8Constants.CarrierPhaseResponse` | `E8.Constants` | — | Hypercharge-sensitive carrier readout. |
+| `E8Constants.CarrierReadoutOrbits` | `E8.Constants` | — | Classify basis-preparation weights invariant under the actual weak flip and colour-axis exchanges. |
+| `E8Constants.CarrierRegisterChirality` | `E8.Constants` | — | Test wall/chirality identifications against the full vacuum update Packet left/right, the vacuum wall, and Dirac chirality are three distinct labels. |
+| `E8Constants.CarrierRepresentation` | `E8.Constants` | — | The channel representation from Paper I's carriers Paper III took the representation content of a generation (`Q, u, d, L, e, ν` with multiplicities `6, 3, 3, 2, 1, 1`) as a pre... |
+| `E8Constants.CarrierSwapSchedule` | `E8.Constants` | — | Concrete reversible two-field implementations of the carrier gates. |
+| `E8Constants.CertifiedConstants` | `E8.Constants` | — | Certified geometric values inherited from Paper I. |
+| `E8Constants.ChainCouplings` | `E8.Constants` | — | All three gauge couplings from the event-priced D₄ chain Paper II's `SummedReference`: if every refresh reads all `r` states of its reference, the event-priced D₄ action converg... |
+| `E8Constants.ChannelDirectionLoad` | `E8.Constants` | — | Quadratic direction loads of the actual minimal D4 glue-class vectors. |
+| `E8Constants.ChannelOccupancy` | `E8.Constants` | — | The sixteen channels are one observed generation, with no slot to spare Paper III's structural audit lists "no supersymmetric partners (`ν = 16`)" and says a proof needs the exp... |
+| `E8Constants.ChiralAnomalies` | `E8.Constants` | — | Gauge anomalies of the two-sector assignment With left-handed states on one D₄ sector (`Q`: 6 states, `L`: 2) and right-handed states on the other (`u`, `d`: 3 each, `e`, `ν`: 1... |
+| `E8Constants.CoherentBudget` | `E8.Constants` | — | The scalar budget with Codex's coherent restorer as the repair Paper II's `CoherentRecordRestoration` (promoted from Codex's former research file `CoherentReference`) gives an e... |
+| `E8Constants.ColourChannels` | `E8.Constants` | — | Colour refreshes the coloured channels: `L₃ = 12η` Paper III's footprint per phase is `N_sys = 172 + 16η + 5`: clock row `43`, three spatial rows `129`, payload `16η` (sixteen c... |
+| `E8Constants.ColourCount` | `E8.Constants` | — | What fixes the colour ledger: an exploration `StrongLedgerTest` reads the strong coupling as `α_s = α N_sys / L₃`, in the same channel-weighted units that give `s = Δ/N_sys`. |
+| `E8Constants.ColourGeometricLoad` | `E8.Constants` | — | Actual carrier quadratic load restricted to colour, under the existing intensive reference-star contract. |
+| `E8Constants.ColourNormalization` | `E8.Constants` | — | The colour generator normalization is not a separate choice `ChainCouplings.colour_limit` takes the colour generators' trace normalization `tr(TᵃTᵇ) = δᵃᵇ/2` as a hypothesis, an... |
+| `E8Constants.ColourPhaseMaintenance` | `E8.Constants` | — | Phase-response constraints on maintenance weights. |
+| `E8Constants.ColourReference` | `E8.Constants` | — | Colour reads the payload: the ledger `12η` `ColourChannels` reads the colour ledger as the payload of the coloured channels, `L₃ = 12η`, and lists as its remaining premise that... |
+| `E8Constants.ColourRefreshCadence` | `E8.Constants` | — | Capability, requests and refresh cadence are distinct operational contracts. |
+| `E8Constants.ColourRouting` | `E8.Constants` | — | Paper V's internal-address interpretation, as a precise finite quotient. |
+| `E8Constants.ColourWallCrossing` | `E8.Constants` | — | Colour relabelling on the existing 48 generation-wall labels. |
+| `E8Constants.CompactCouplings` | `E8.Constants` | — | The coupling limits for transports of a C² connection `GaugeGroupFactor.event_limit`, `ReferenceStiffness.lepton_weak_limit` and `ChainCouplings.colour_limit` take a `C^{1,1}` c... |
+| `E8Constants.ContentWeight` | `E8.Constants` | — | Conditional comparison of common stored-content weights `ExclusionLawAudit` left two contracts for maintaining stored content: intensive (a per-cell density maintained relationa... |
+| `E8Constants.ControllerIdentification` | `E8.Constants` | — | Experimental/candidate module. |
+| `E8Constants.ControllerLedger` | `E8.Constants` | — | Experimental/candidate module. |
+| `E8Constants.CurrentConstants` | `E8.Constants` | — | Public snapshot of the current manuscript formulas. |
+| `E8Constants.Depth` | `E8.Constants` | — | E8.Constants: module role inferred from path and declarations; no module docstring. |
+| `E8Constants.DepthEvents` | `E8.Constants` | — | The gravitational attenuation from the event law: why `α`, and why `α^{43/2}` `Bulk` and `Depth` left two choices open: the per-step survival (`α` or `1 − α`) and the half-integ... |
+| `E8Constants.ElectroweakBounds` | `E8.Constants` | — | Certified consequences of the proposed formulas. |
+| `E8Constants.ElectroweakE8` | `E8.Constants` | — | The proposed electroweak constants and their dependency graph These are the manuscript's proposed allocation laws, evaluated consistently. |
+| `E8Constants.EventStiffness` | `E8.Constants` | — | Gauge stiffness from Paper II's event law `GaugeStiffness` took as its premise that each refresh of a sector's links pays the local curvature cost at a common toll `c₀`, so `β =... |
+| `E8Constants.ExchangeAxis` | `E8.Constants` | — | Status (2026-11). |
+| `E8Constants.ExclusionLawAudit` | `E8.Constants` | — | Exact-update omission and conditional relational-load contracts Integrated from Claude's exclusion-law audit. |
+| `E8Constants.FiniteService` | `E8.Constants` | — | A finite scheduling witness and its quantization limit Multiplying the stated workload by 43 gives integer counts `1849 + 5547 + 684 + 215 = 8295`. |
+| `E8Constants.FlavorDressing` | `E8.Constants` | — | The Cabibbo deficit is the reference exclusion carried by the spatial outlets Paper III's reference-frame overhead is `η = 171/172`: exactly one of the `172` frame cells is rese... |
+| `E8Constants.GaugeGroupFactor` | `E8.Constants` | — | Gauge group factors from the event-priced D₄ action `GaugeStiffness` takes `β = c₀W` and Paper II's Abelian normalization `g² = 1/(2β)` for every sector and leaves the non-Abeli... |
+| `E8Constants.GaugeLedgers` | `E8.Constants` | — | One rule, one table: all three gauge ledgers Resources per phase, from Paper III's partition `(43, 129, P_t, 5)`: the clock row (`43`), the three spatial rows (`129`), the wires... |
+| `E8Constants.GaugePersistenceChoice` | `E8.Constants` | — | What persistence selects once work has an operational meaning. |
+| `E8Constants.GaugeReadoutWeights` | `E8.Constants` | — | Response indices for every type-invariant incoherent basis preparation. |
+| `E8Constants.GaugeSpectrum` | `E8.Constants` | — | The neutral quadratic response and derived gauge mass relations For the specified scalar kinetic response, the neutral quadratic penalty is proportional to `(g W - g' B)^2`. |
+| `E8Constants.GaugeStiffness` | `E8.Constants` | — | One rule for the gauge readouts: link stiffness proportional to refresh workload Premise (refresh ledger). |
+| `E8Constants.GaugeTraceNormalization` | `E8.Constants` | — | Consequences of the actual packet trace indices for the ledger reading. |
+| `E8Constants.GaugeWalkBudget` | `E8.Constants` | — | The scalar's repair with the weak doublet on its own payload index An earlier construction (`WalkBudget`, now removed) encoded the reference doublet directly in the walk spinor'... |
+| `E8Constants.General` | `E8.Constants` | — | E8.Constants: module role inferred from path and declarations; no module docstring. |
+| `E8Constants.General.GridEncoding` | `E8.Constants` | — | Clock-equivariant full-alphabet coding on the actual 4 × 43 phase grid. |
+| `E8Constants.General.ReferenceCapacity` | `E8.Constants` | — | Reference capacity, without assuming a marker implementation The closed state space is N registers over an alphabet of size a. |
+| `E8Constants.GenerationVacuumChoice` | `E8.Constants` | — | Vector-readout collisions and class-independent abstract Hamiltonian freedom. |
+| `E8Constants.GeneratorNormalization` | `E8.Constants` | — | Which generator normalization the gauge ledgers price `ReadoutAccounting` showed that, under the selected preparation, the W mass reads the ledgers as effective stiffness. |
+| `E8Constants.GravityAccounting` | `E8.Constants` | — | Which channel count the gravitational coupling can persist with The residual capacity is `B_res = ν − χ/(σ − χ) − E8Substrate.causalCoupling = 16 − 2/3 − E8Substrate.causalCoupl... |
+| `E8Constants.HermitianMass` | `E8.Constants` | — | Hermitian link masses: θ̄ = θ, with CP violation still allowed in mixing This module is the Hermitian-link route to `θ̄` only. |
+| `E8Constants.Hypercharge` | `E8.Constants` | — | Charge selection from specified conservation and coupling constraints Linear flux conservation by itself leaves a continuous right-quark split (`split_conserves`). |
+| `E8Constants.Interface` | `E8.Constants` | — | Exact versions of reversible remainder storage as a concrete instance of the upstream reversible-encoding rule. |
+| `E8Constants.InterfaceCorrection` | `E8.Constants` | — | Interface correction `Δr`. |
+| `E8Constants.InterfaceGeometry` | `E8.Constants` | — | Geometric interface modes from E8Substrate. |
+| `E8Constants.InterfaceResponseLaw` | `E8.Constants` | — | Interface response as one exact repair per active mode. |
+| `E8Constants.InterfaceSpectralCandidate` | `E8.Constants` | — | Simplest isotropic root-sum response candidate. |
+| `E8Constants.InterfaceWeightWindow` | `E8.Constants` | — | Effective interface weight from the Z-anchor window. |
+| `E8Constants.JointConstants` | `E8.Constants` | — | Joint checks on the proposed electroweak constants The VEV and electron Yukawa are separate proposed formulas. |
+| `E8Constants.LatticeOrbital` | `E8.Constants` | — | The orbital `−1/3` from the substrate's lattice polarization `E8Constants.RunningResponseLink` takes the vacuum polarization's orbital `−1/3` as a premise read from the continuu... |
+| `E8Constants.LinkCustodial` | `E8.Constants` | — | The opposite-sign interface term as custodial breaking of the link `ScaleResponse` showed that the interface factor `k` on `α` must contain, besides screening `Δα`, a positive t... |
+| `E8Constants.LinkFromEvents` | `E8.Constants` | — | The W/Z mass form is the leading event-law link response `LinkMass` took the scalar link cost to be `\|θφ̂\|²` for the vacuum direction `φ̂ = (0,1)`. |
+| `E8Constants.LinkGapLaw` | `E8.Constants` | — | The link sets the wall gap in cutoff units The particle mass is `E8Substrate.OccupancyCost.cost`. |
+| `E8Constants.LinkMass` | `E8.Constants` | — | W and Z masses from the inter-sector link The scalar doublet is the link between the two D₄ sectors (`SectorLinks`). |
+| `E8Constants.LinkMassExponential` | `E8.Constants` | — | The W/Z mass form under the ordinary matrix exponential. |
+| `E8Constants.LinkPreparation` | `E8.Constants` | — | Stationary diagonal preparation under inter-type transfer. |
+| `E8Constants.LinkSpectralResponse` | `E8.Constants` | — | Discharge spectral data from the actual W/Z link response. |
+| `E8Constants.LocalMaintenance` | `E8.Constants` | — | A concrete local conservative transition and its measured cost On two binary sites, a reversible population-preserving update is identity or swap. |
+| `E8Constants.MatchedRegulation` | `E8.Constants` | — | Exact matching selects a feasible gain with spare capacity For every positive aperture, `exp(-2g)/g = aperture` has a unique positive solution. |
+| `E8Constants.Matching` | `E8.Constants` | — | Exact interface matching is distinct from a small mismatch. |
+| `E8Constants.MatterRunning` | `E8.Constants` | — | Paper II's dynamics applied to Paper III's derived content Running coefficients of the derived content. |
+| `E8Constants.MeanTraceResponse` | `E8.Constants` | — | Controlled quadratic response of uniform comparison on a finite Hermitian packet. |
+| `E8Constants.NeutralCurrent` | `E8.Constants` | — | The photon and Z couplings from the reference's mass form `ReferenceMasses.neutral_form` shows the neutral mass form read on the reference has null vector `(g', g)`: the photon. |
+| `E8Constants.NoiseShare` | `E8.Constants` | — | The noise share after exact repair Axis zero is the reference's time axis (`RequirementRows.axis_symmetry_kept`). |
+| `E8Constants.OnShell` | `E8.Constants` | — | Why an executing mode is read at its mass `ReadScale` reduced the read scale to one statement: the record of an event is taken at the executing mode's own scale. |
+| `E8Constants.PacketGaugeActions` | `E8.Constants` | — | Common unitary weak and colour actions on the actual packet, with the hypercharge assignment of `CarrierRepresentation.carrierStandard`, which the carriers derive (`CarrierRepre... |
+| `E8Constants.PacketTraceForm` | `E8.Constants` | — | Exact quadratic trace form of the common packet representation. |
+| `E8Constants.Partition` | `E8.Constants` | — | Conditional arithmetic of the paper's partition rules, with no empirical identification. |
+| `E8Constants.PeriodicAllocation` | `E8.Constants` | — | Allocation from cycle totals of the balanced collision model. |
+| `E8Constants.PersistenceClosures` | `E8.Constants` | — | Closures by persistence Five premises left open by the reference chain, each settled by asking what persists. |
+| `E8Constants.PersistentGain` | `E8.Constants` | — | What persists at the scalar interface: maximal gain that pays for its own reflection Two candidate laws were left open: maximal gain `λ = 128/989`, which exhausts the 23-label r... |
+| `E8Constants.PlanckReadout` | `E8.Constants` | — | Comparison / unit conversion. |
+| `E8Constants.PreparationSelection` | `E8.Constants` | — | The uniform preparation as an instance of law selection `ReadoutAccounting.selected_is_uniform` names the uniform law on the sixteen carriers. |
+| `E8Constants.PrimitiveReadoutSymmetry` | `E8.Constants` | — | A paired carrier-reflection action tests the six-type preparation freedom. |
+| `E8Constants.ProgramClasses` | `E8.Constants` | — | Program classes: five per generation The 16 packet channels (`E8Constants.PacketGaugeActions.Channels`) carry the substrate's own actions: the weak flip `flipWeak`, the colour t... |
+| `E8Constants.Provenance` | `E8.Constants` | — | Constant provenance — the degrees-of-freedom ledger The force of the PM result rests on how many headline constants are predictions vs comparisons. |
+| `E8Constants.ReadScale` | `E8.Constants` | — | One rule for both matching scales `StableReadout` used two branches: read where scale-independent when possible, otherwise at the mass of the unique `Q`-neutral broken direction. |
+| `E8Constants.ReadoutAccounting` | `E8.Constants` | — | The W mass decides how the gauge ledgers enter the coupling law `GaugeTraceNormalization` left an open choice. |
+| `E8Constants.ReadoutScales` | `E8.Constants` | — | Where each readout is matched The derived couplings are compared with data at different scales: `α` at zero momentum, the weak mixing on shell (`m_W/m_Z`), `α_s` at `M_Z`. |
+| `E8Constants.RealUpdate` | `E8.Constants` | — | A real update fixes θ, and also forbids the measured CP violation Paper II reconstructs the dynamics from a bijective update. |
+| `E8Constants.ReferenceAnchor` | `E8.Constants` | — | What the lepton-doublet reference supplies elsewhere `SharedReference` selected the lepton doublet `L` as the shared electroweak reference. |
+| `E8Constants.ReferenceAxis` | `E8.Constants` | — | The reference singles out the lepton axis `CarrierRepresentation` reads the vector-class carriers `±2eᵢ` as the `(4, 2)` of `SU(4) × SU(2)` and takes as a premise that one of th... |
+| `E8Constants.ReferenceCharge` | `E8.Constants` | — | The common reference carrier fixes the charge-unit normalization `GeneratorNormalization` showed that the selected stiffness is counted in charge units, not by the packet trace... |
+| `E8Constants.ReferenceDirections` | `E8.Constants` | — | How many directions the electroweak actions can move the reference `ReferenceStabilizer` showed that the electroweak generators fixing the reference's neutral carrier are exactl... |
+| `E8Constants.ReferenceEconomy` | `E8.Constants` | — | Economy places the references; unbroken colour picks the lepton doublet `SharedReference` takes two premises: distinct reference types occupy distinct reserved cells, and the we... |
+| `E8Constants.ReferenceFrames` | `E8.Constants` | — | An internal reference and its resource cost An in-band frame has a distinct marker alphabet (`none`) and payload symbols (`some a`). |
+| `E8Constants.ReferenceLink` | `E8.Constants` | — | The scalar link carries the reference's charge `SectorLinks.forced_by_links` fixes the hypercharges from flux conservation, one unit-charge inter-sector link and a neutral steri... |
+| `E8Constants.ReferenceMaintenanceLedger` | `E8.Constants` | — | Executable conditional ledgers and a partition countermodel The retained-record protocol realizes the supplied resource tasks. |
+| `E8Constants.ReferenceMasses` | `E8.Constants` | — | What the reference gives the gauge bosons The selected reference is the neutral carrier `ν` of the lepton-doublet type. |
+| `E8Constants.ReferenceRestoration` | `E8.Constants` | — | Three closures for the scalar ledger Finite restoration has total gain 3. |
+| `E8Constants.ReferenceStabilizer` | `E8.Constants` | — | What the lepton-doublet reference leaves unbroken `SharedReference` selects the lepton doublet as the single reserved electroweak reference, and `ReferenceAnchor` shows its two... |
+| `E8Constants.ReferenceStiffness` | `E8.Constants` | — | Reference stiffness from the event-priced D₄ continuum limit `ReferenceCharge` takes as premise that a refresh's stiffness is the comparison response of its reference carrier, a... |
+| `E8Constants.ReflectionCharge` | `E8.Constants` | — | The reflection charge rate `c` `PersistentGain` left the rate `c` at which reflected load is charged to the scalar ledger open ("Deriving `c` remains open"). |
+| `E8Constants.RegisterWidth` | `E8.Constants` | — | Register width: what `η = 171/172` needs from a cell, if the reference is a stored value Scope. |
+| `E8Constants.RegulatoryBudget` | `E8.Constants` | — | Clock credit and maximal uniform regulation A normalized credit invariant under the actual cyclic update is uniform. |
+| `E8Constants.RegulatoryLabels` | `E8.Constants` | — | The 23 regulatory labels are the coordinates of a link hop The scalar is the inter-sector link (`SectorLinks`, `ReferenceLink`), and it regulates the reference (`ReferenceDirect... |
+| `E8Constants.RegulatoryMaximin` | `E8.Constants` | — | Equal regulatory gain from maximin, and the count 23 from the measured coupling `RegulatoryBudget` takes equal restoring gain on the regulatory labels as given and bounds it by... |
+| `E8Constants.RepairBudget` | `E8.Constants` | — | The scalar budget from one exact repair of the reference Paper II's `DifferentialRestoration.net_gain_trace` (Codex) proves: if a complete protocol, with any internal records an... |
+| `E8Constants.RepairSpace` | `E8.Constants` | — | Which changes could repair the joint electroweak residuals? |
+| `E8Constants.RequirementComplement` | `E8.Constants` | — | The rest of the requirement table: complement and per-channel routing Paper III's own wording of the table (§ the colour ledger) contains the distinction that decides it: SU(2)'... |
+| `E8Constants.RequirementRows` | `E8.Constants` | — | Which frame rows the electroweak refreshes cover The frame is `172 = D·Δ`: four rows (the lattice directions) of `43` phase addresses. |
+| `E8Constants.RequirementTable` | `E8.Constants` | — | The requirement table from the representation and the forced charges `GaugeLedgers` read its requirement table from Paper V. |
+| `E8Constants.ResourceLedger` | `E8.Constants` | — | Shared versus per-channel resources: one rule for the weak and colour ledgers Paper V (`4_protocols.tex`, Table "The ν = 16 chiral channels") gives each channel two binary attri... |
+| `E8Constants.ResourceSelection` | `E8.Constants` | — | From specified resource processes to the allocation equations The earlier `Allocation.Compatible` equations are consequences of this model: mandatory in-band reference with maxi... |
+| `E8Constants.ResponseMatching` | `E8.Constants` | — | The electromagnetic matching as a substrate response equation (S5) The substrate *computes* the electromagnetic response. |
+| `E8Constants.ReviewChecks` | `E8.Constants` | — | E8.Constants: module role inferred from path and declarations; no module docstring. |
+| `E8Constants.RootRepairRule` | `E8.Constants` | — | The typed repair lengths from the gauge factors `TypedRepairWork.common_repair_cannot_match`: one common repair length for every carrier type cannot give E8's mixing `clockRatio`. |
+| `E8Constants.RunningDerived` | `E8.Constants` | — | Paper III's running tests on derived coefficients Paper II now derives every term of the one-loop coefficient: - spin `1/2` and spin `0` (`E8Action.RunningResponse`); - spin `1`... |
+| `E8Constants.RunningLinks` | `E8.Constants` | — | Paper III's running coefficients come from Paper II The one-loop coefficients used in Paper III's running tests are the values of `E8Action.RunningCoefficients.b0`, which derive... |
+| `E8Constants.RunningResponseLink` | `E8.Constants` | — | Matter running coefficients from Paper II's spin and orbital response Paper II's `E8Action.RunningResponse` derives the `B²` heat-kernel coefficient of a helicity pair with Zeem... |
+| `E8Constants.ScalarLedger` | `E8.Constants` | — | Scalar factor ledger. |
+| `E8Constants.ScalarNormalization` | `E8.Constants` | — | Scalar normalization from the event-priced D₄ chain Paper II's `ScalarTransport` prices the scalar link by the same readout event as the gauge plaquette and proves its continuum... |
+| `E8Constants.ScalarSector` | `E8.Constants` | — | The persistent scalar gain and scalar mass relation `lambda_insensitive` bounds the gain for reflection charge rates `0 < c ≤ 10000`. |
+| `E8Constants.ScalarVevLink` | `E8.Constants` | — | Scalar VEV / substrate-amplitude link. |
+| `E8Constants.ScaleConsistency` | `E8.Constants` | — | One interface scale for all couplings? |
+| `E8Constants.ScaleResponse` | `E8.Constants` | — | What a derived interface factor must contain `ScaleConsistency` showed the W/Z readouts need one interface factor `1.0362 < k < 1.0365` on `α`. |
+| `E8Constants.SectorCapabilities` | `E8.Constants` | — | Capabilities of the actual carrier operations An operation's affected carriers, affected carrier axes, and its action on a selected reference are different task scopes. |
+| `E8Constants.SectorExchange` | `E8.Constants` | — | Sector exchange makes the link mass Hermitian; one doublet's phase cancels in θ̄ `HermitianMass` assumed the inter-sector link matrix is Hermitian. |
+| `E8Constants.SectorLinks` | `E8.Constants` | — | The inter-sector link is the scalar doublet In the two-sector domain wall (Paper II, `DomainWall`) the left-handed states live on one D₄ sector and the right-handed states on th... |
+| `E8Constants.SectorObligations` | `E8.Constants` | — | Sector obligations from the record bound and the reference repair The reference-maintenance task model (`ReferenceMaintenanceLedger`) left open the sector-local events (weak's c... |
+| `E8Constants.SectorRepair` | `E8.Constants` | — | Do the gauge, scalar and fermion sectors share one repair length? |
+| `E8Constants.SelectedAvailability` | `E8.Constants` | — | The availability mass is the selected law `AvailabilityAudit.uniform_of_dir_invariant` gets the uniform mass `1/172` on the address grid (4 directions × 43 phases) only by addin... |
+| `E8Constants.SelectedColourLoad` | `E8.Constants` | — | Close the conditional selection-to-colour chain for an arbitrary positive reference law. |
+| `E8Constants.SharedReference` | `E8.Constants` | — | One reserved cell, one reference: the weak and hypercharge refreshes share it `ReferenceCharge` left one premise: the weak and hypercharge refreshes read against a single refere... |
+| `E8Constants.StableReadout` | `E8.Constants` | — | Why the colour formula pairs `α(0)` with `α_s(M_Z)` `ScalePairing` showed the data keep the pairing of `α(0)` with `α_s(M_Z)` and exclude the same-scale pairing at `9σ`, but did... |
+| `E8Constants.SteadyAllocation` | `E8.Constants` | — | Allocation from persistent finite queues For constant arrivals and service, indefinite nonnegative bounded backlog forces arrival = service. |
+| `E8Constants.StiffnessIndices` | `E8.Constants` | — | Per-sector normalization from the generation's channel content If a loop's cost is measured on the sixteen channel states of one generation, `1 − (1/16) Re Tr U`, its quadratic... |
+| `E8Constants.StrongLedgerBounds` | `E8.Constants` | — | Certified enclosures for the colour-ledger strong coupling The calculator now reads `α_s = α N_sys/(12η)` (`ColourChannels`, `GaugeLedgers`). |
+| `E8Constants.StrongLedgerTest` | `E8.Constants` | — | Only one integer strong ledger survives `StiffnessIndices` puts the strong readout, in the channel-weighted units that give the weak mixing `s = Δ/N_sys`, at `α_s = α N_sys / L₃`. |
+| `E8Constants.StrongRunning` | `E8.Constants` | — | The strong-coupling running test to the tau mass The paper runs `α_s` from the Z mass to the tau mass with one-loop `β₀ = 9` (three flavors) across the whole interval, then mult... |
+| `E8Constants.SubstrateCharge` | `E8.Constants` | — | The winding charge from the substrate, without Lüscher's construction `WindingWeights.theta_zero_admissible` needs an integer charge that is continuous on an open set of admissi... |
+| `E8Constants.SurfaceBudget` | `E8.Constants` | — | Apply the general reflected-load criterion to the stated Higgs/aperture comparison. |
+| `E8Constants.TableConsequences` | `E8.Constants` | — | What the derived requirement table gives end to end `RequirementRows` and `RequirementComplement` derive the table from the reserved reference. |
+| `E8Constants.TangentResponse` | `E8.Constants` | — | The reference's real drift family under Paper II's reset response Paper II's `RestorationResponse` (Codex) derives the comparison response of any exact unitary reset and warns t... |
+| `E8Constants.ThetaBarSelection` | `E8.Constants` | — | The selected vacuum has `θ̄ = 0` for any quark mass phase `VacuumWeight` and `SectorExchange` reach `θ̄ = 0` in two steps: the vacuum selects `θ = 0` (`VacuumModulus.strict_modu... |
+| `E8Constants.TransitionLedger` | `E8.Constants` | — | Primitive transition tolls versus composite operation costs Paper I charges a common toll for each specified primitive transition event. |
+| `E8Constants.TypedRepairWork` | `E8.Constants` | — | Price supplied type-dependent integer repairs using the actual comparison flags. |
+| `E8Constants.UnitTransferWitness` | `E8.Constants` | — | The unit-winding witness from an inertia certificate `SubstrateCharge.theta_zero_substrate` needs two invertible histories whose negative-mode counts are `N₀` and `N₀ + 1`. |
+| `E8Constants.VacuumCellService` | `E8.Constants` | — | The vacuum cell's gauge service The vacuum cell is a stationary record (E8Action `Execution.VacuumCell`): it owes only Capacity (demand per tick within its lines' intake) and To... |
+| `E8Constants.VacuumModulus` | `E8.Constants` | — | θ = 0 is unique under the modulus too, once the trivial sector counts `PersistenceClosures.strict_vafa_witten` makes `θ = 0` the unique least-cost vacuum when the cost is read f... |
+| `E8Constants.VacuumWeight` | `E8.Constants` | — | The vacuum weight of the winding sectors, and which CP-conserving vacuum persists Paper II's two-tick transfer matrix is `e^{−H}`, a positive operator, so the weights `w_n` of t... |
+| `E8Constants.Values` | `E8.Constants` | — | E8Constants canonical values Single source for the dimensionless constants and derived electroweak quantities used by later papers, mirroring `E8Substrate.E8Values`. |
+| `E8Constants.VevAccounting` | `E8.Constants` | — | The VEV as a function of the subtracted frame footprint. |
+| `E8Constants.VevBoundary` | `E8.Constants` | — | Boundary admittance from closure channels and the length of a constant-width envelope. |
+| `E8Constants.VevClosure` | `E8.Constants` | — | VEV closure ledger. |
+| `E8Constants.VevCorrections` | `E8.Constants` | — | VEV correction forms and certified substrate enclosures. |
+| `E8Constants.VevDownstream` | `E8.Constants` | — | Downstream constants conditional on the VEV closure. |
+| `E8Constants.VevEntry` | `E8.Constants` | — | How the VEV enters the wall masses: the inter-wall link is excluded `LinkGapLaw` compares two ways the link vacuum value `v` could set the light fermion's mass, through the detu... |
+| `E8Constants.VevEvent` | `E8.Constants` | — | The VEV is read from an event, and events happen only on spatial hops `VevReadout` reduced the noise divisor to one premise: the VEV's normalized readout puts no weight on the r... |
+| `E8Constants.VevHandoff` | `E8.Constants` | — | Calibration of the VEV handoff Under the event calibration `toll·m = 1/(4πα N_sys)`, the handoff reads `α⁻¹ = 4π · N_sys · (toll·m)`. |
+| `E8Constants.VevImpedance` | `E8.Constants` | — | The VEV's topological factor is a series impedance The VEV formula is `v = S α⁻¹ (1 + α/D_eff)(1 − Y/(σ − χ)) m_e` with slot count `S = χΔ² − (ν + DΔ)` and `D_eff = D + χ/(Dπ)`... |
+| `E8Constants.VevLedger` | `E8.Constants` | — | VEV factor ledger. |
+| `E8Constants.VevNoise` | `E8.Constants` | — | The VEV's noise divisor is the three spatial axes The paper reads the divisor `3` as the number of axes orthogonal to the reference. |
+| `E8Constants.VevReadout` | `E8.Constants` | — | The VEV corrections as one exact repair, read out once Returning each displacement exactly gives the linear factor `1 + x`. |
+| `E8Constants.WMassTest` | `E8.Constants` | — | The W mass as a parameter-free test of the clock ratio The paper's weak allocation is the exact rational `s = Δ/N_sys = 1849/8295`. |
+| `E8Constants.WZOnShell` | `E8.Constants` | — | The W and Z masses: the on-shell target `GaugeSpectrum.wMassSquared`, `zMassSquared` evaluate `g^2 = 4 pi alpha/sin^2` with `alpha` the substrate's `alpha(0)`, `v` from `G_F` (`... |
+| `E8Constants.WalkTrials` | `E8.Constants` | — | Codex's finite walk protocol, read against the scalar ledger Paper II now has a complete finite protocol (`WalkReferenceProtocol`, `WalkReferenceCycle`): one `γ` coupling exchan... |
+| `E8Constants.WallParityExchange` | `E8.Constants` | — | θ̄ = θ from the wall exchange that is a symmetry `HermitianMass` needed the link mass matrices to be Hermitian, argued from "the two D₄ sectors are copies, so the update is inva... |
+| `E8Constants.WeakConfinement` | `E8.Constants` | — | Weak is confined to the clock: the weak fraction end to end `TableConsequences.Premises` asks for a refresh assignment in which weak refreshes the clock row and nothing else. |
+| `E8Constants.WeakLocality` | `E8.Constants` | — | Why weak refreshes only the clock row: its events do not move `RequirementRows.rows_assigned` needs weak to refresh no frame row but the reference's, and `ReferenceMaintenanceLe... |
+| `E8Constants.WeakPair` | `E8.Constants` | — | The weak action on the sign pair `CarrierActions.same_axis_iff`: two carriers share an axis exactly when they are equal or sign-exchanged, so a refresh that keeps the reference'... |
+| `E8Constants.WeakSpectrumLinks` | `E8.Constants` | — | Paper II's W-exchange vertex and exact wall spectrum, applied to Paper III * `fermi_operator`, `reference_contact`: Paper III's reference W mass `m_W² = g²v²/4` (`MatterRunning.... |
+| `E8Constants.WeakUniform` | `E8.Constants` | — | Why the weak refresh acts uniformly on its sector `CarrierActions.weak_chiral` takes the minimal refresh among the sector-uniform sign actions. |
+| `E8Constants.WeightedReadoutResponse` | `E8.Constants` | — | The event/response map for supplied nonnegative preparation or work weights. |
+| `E8Constants.WindingWeights` | `E8.Constants` | — | The winding-sector weights are positive: what `θ = 0` still needs `VacuumModulus.strict_modulus` makes `θ = 0` the unique least-cost vacuum once the trivial winding sector and t... |
+| `E8Constants.WorkloadLedger` | `E8.Constants` | — | Before selecting a coupling: what does the workload average count? |
 | `PMCosmology` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
 | `PMCosmology.Background` | `Cosmo` | — | Conditional homogeneous-background consistency. |
 | `PMCosmology.Hypotheses` | `Cosmo` | — | The Paper VI hypothesis ledger Every cosmological result here is conditional on a short list of constitutive premises: a load with two response rules, and a load-proportional de... |
@@ -981,7 +981,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMElementaryParticles.ElectricFourPortRecord` | `Node.Action` | library-cell mismatch | Four exact electric records with two fixed kicks A balanced two-bit bank receives controlled electric phases at angles `3π/2` and `3π` in charge-generator units. |
 | `PMElementaryParticles.ElectricHeavyRecord` | `Node.Action` | library-cell mismatch | Two exact record visits from the carriers' electric charge The first visit measures the parity of `3Q`. |
 | `PMElementaryParticles.ElectricPrimitiveFlagCosts` | `Node.Action` | library-cell mismatch | Primitive phase flags of the shortened electric decoder The ledger follows the executed root phases, from the already kicked odd bank. |
-| `PMElementaryParticles.EventRequirements` | `Node.Action` | library-cell mismatch | What a charged-current event must read `PMAction.RefreshSchedule` and `PMAction.CoherentRefresh` show that Economy serves each required item exactly once; the requirement table... |
+| `PMElementaryParticles.EventRequirements` | `Node.Action` | library-cell mismatch | What a charged-current event must read `E8Action.RefreshSchedule` and `E8Action.CoherentRefresh` show that Economy serves each required item exactly once; the requirement table... |
 | `PMElementaryParticles.FinalChannels` | `Node.Transitions` | library-cell mismatch | Final channels of a charged-current event, from the register In the register reading (OVERVIEW, "Protocol register"; `GluedRegister`) a protocol is a wire mode tensored with a l... |
 | `PMElementaryParticles.FootprintNoGo` | `Node.Action` | library-cell mismatch | Limits of footprints built from preserving root steps A zero-key step keeps the glue generation. |
 | `PMElementaryParticles.FullGenerationOrbits` | `Node.Substrate` | — | Full clock-root stabilizers and the existing channel placement ClockSymmetry.Gplus and Gpm are defined by the full Weyl stabilizer conditions, not by a selected slice subgroup. |
@@ -1024,9 +1024,9 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMElementaryParticles.TrialityWalk` | `Node.Action` | library-cell mismatch | Triality, retained axes and the existing amplitude flip There are three different indices. |
 | `PMElementaryParticles.TypedModesBridge` | `Node.Action` | library-cell mismatch | The existing EP placement identifies the new internal factor's reference. |
 | `PMElementaryParticles.VacancyPreparation` | `Node.Action` | library-cell mismatch | Occupied packet preparation by finite hypercharge comparisons One packet phase makes every occupied channel a nontrivial fifth root of unity and leaves the sterile direction fixed. |
-| `PMElementaryParticles.VacancyProjection` | `Node.Action` | library-cell mismatch | The occupied light projection from the carrier wall charge The wall charge of the carriers (`PMConstants.CarrierChannels.hyper`, the hypercharge) as a diagonal operator, `wallCh... |
+| `PMElementaryParticles.VacancyProjection` | `Node.Action` | library-cell mismatch | The occupied light projection from the carrier wall charge The wall charge of the carriers (`E8Constants.CarrierChannels.hyper`, the hypercharge) as a diagonal operator, `wallCh... |
 | `PMElementaryParticles.Values` | `Node.Constants` | library-cell mismatch | Public EP exports This module exports these names, and defines no new physical reading. |
-| `PMElementaryParticles.WalkCharge` | `Node.Action` | library-cell mismatch | Electric charge on an independent channel payload The diagonal reads PMConstants.CarrierChannels.electric. |
+| `PMElementaryParticles.WalkCharge` | `Node.Action` | library-cell mismatch | Electric charge on an independent channel payload The diagonal reads E8Constants.CarrierChannels.electric. |
 | `PMElementaryParticles.WalkCovariance` | `Node.Action` | library-cell mismatch | A native carrier obstruction to the full clock-group Clifford assignment An existing internal D4 root reflects epsilon coordinates 1 and 2. |
 | `PMElementaryParticles.WalkSpinTransport` | `Node.Action` | library-cell mismatch | The fixed-root obstruction under the spin action The old vector-permutation counterexample remains true. |
 | `PMElementaryParticles.WireReferenceCost` | `Node.Action` | library-cell mismatch | The population cost of the two electric record references The individual flags come from the electric reader. |
@@ -1054,7 +1054,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMElementaryParticlesDecay.MeanLife` | `Node.Transitions` | — | Mean life from an EP cost rate Scale the ledger's cost rate by the persistence hazard coefficient. |
 | `PMElementaryParticlesDecay.MuonAmplitude` | `Node.Transitions` | — | The muon amplitude from the V−A trace `MuonRate` took the spin-averaged amplitude `64 G_F² (p·k̄)(pₑ·k)` as its first input. |
 | `PMElementaryParticlesDecay.MuonDecay` | `Node.Transitions` | — | The muon decay on the Tier Ladder rows Step 1 of the decay plan (TODO). |
-| `PMElementaryParticlesDecay.MuonRadiativeLog` | `Node.Transitions` | — | Muon decay has no radiative log: its correction is one pure number `PMAction.ContactRunning` gives the one-loop photon running of a charged-current contact `[ψ̄₁Γψ₂][ψ̄₃Γψ₄]` as... |
+| `PMElementaryParticlesDecay.MuonRadiativeLog` | `Node.Transitions` | — | Muon decay has no radiative log: its correction is one pure number `E8Action.ContactRunning` gives the one-loop photon running of a charged-current contact `[ψ̄₁Γψ₂][ψ̄₃Γψ₄]` as... |
 | `PMElementaryParticlesDecay.MuonRate` | `Node.Transitions` | — | The `192π³` of muon decay `WeakMatching` normalized the V-A spectrum but left the coefficient of `Γ = G_F² m⁵/(192π³)` unproved. |
 | `PMElementaryParticlesDecay.MuonTransition` | `Node.Transitions` | — | Muon decay as a transition between admitted executions The decay shape is `PersistenceMechanics.Execution.CompositeTransition`: a composite `before` whose parts are viable until... |
 | `PMElementaryParticlesDecay.NullBoost` | `Node.Transitions` | — | The massless measure `d³k/\|k\|` is invariant under boosts A massless leg with spatial momentum `k` has energy `\|k\|`. |
@@ -1066,18 +1066,18 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMElementaryParticlesDecay.PhaseSpace` | `Node.Transitions` | — | First step of the phase-space construction: the angular surface area `MuonRate` and `ContinuumPair` use the angular weight `4π`. |
 | `PMElementaryParticlesDecay.PolarMeasure` | `Node.Transitions` | — | The polar-coordinate decomposition of the 3D momentum measure (Review Part A1–A3) `PhaseSpace` derived the angular weight `4π` from an *iterated* integral over the `(z, φ)` coor... |
 | `PMElementaryParticlesDecay.Quadrature` | `Node.Transitions` | — | A certified-quadrature kit (bridge task B6a) The decay's remaining numbers (the electron-loop envelope `Gamma1`, the W remainder, the tau thresholds) are one-dimensional integrals. |
-| `PMElementaryParticlesDecay.RadiativeDiagrams` | `Node.Transitions` | — | Regulated vertex and real-photon integrands These are continuum Feynman-gauge formulae from the integrand tool, written in PMAction's canonical Dirac basis (`VATrace.g`, `L`, `s... |
+| `PMElementaryParticlesDecay.RadiativeDiagrams` | `Node.Transitions` | — | Regulated vertex and real-photon integrands These are continuum Feynman-gauge formulae from the integrand tool, written in E8Action's canonical Dirac basis (`VATrace.g`, `L`, `s... |
 | `PMElementaryParticlesDecay.RadiativeDispersion` | `Node.Transitions` | — | Electron-loop dispersion as a functional of the massive-photon rate This is the integral in `tools/radiative_h2_electron_loop.py`: `Gamma1(lam)` is in units alpha/(2 pi), with p... |
 | `PMElementaryParticlesDecay.RadiativeFactor` | `Node.Transitions` | — | The muon's rate over the neutrino-pair mass The photon touches only the mu-e line: the neutrino pair is neutral. |
 | `PMElementaryParticlesDecay.RadiativeIntegrals` | `Node.Transitions` | — | The logarithmic integral for the one-loop radiative calculation On `[0, 1]` the real dilogarithm series agrees with the integral of `−log(1 − x)/x`. |
 | `PMElementaryParticlesDecay.RateModel` | `Node.Transitions` | — | Per-channel rate from the E8 cost ledger `PersistenceMechanics.EventCount` defines the operational cost of persistence as `toll × expected number of transitions`, with the toll... |
-| `PMElementaryParticlesDecay.RecordNormalization` | `Node.Transitions` | — | The flux and the invariant measure are the records' normalization (bridge task B2) A record has unit norm (PMAction `Execution.ModeRecord`: the feedback reads the norm relative... |
+| `PMElementaryParticlesDecay.RecordNormalization` | `Node.Transitions` | — | The flux and the invariant measure are the records' normalization (bridge task B2) A record has unit norm (E8Action `Execution.ModeRecord`: the feedback reads the norm relative... |
 | `PMElementaryParticlesDecay.ScalingObligations` | `Node.Transitions` | — | The three scaling relations of the `M⁵` bridge, from derived formulas `SubstrateBridge.conditional_exponent` derives the fifth power from three scaling relations (kinetic `2d +... |
 | `PMElementaryParticlesDecay.SectorStability` | `Node.Transitions` | — | Cheaper finals, charged-current-only decay and slow channels `CheaperGaps` holds the positive energy releases to cheaper finals that the labels allow. |
 | `PMElementaryParticlesDecay.SpinorRateBridge` | `Node.Transitions` | — | Paper II's actual bilinear amplitude in Paper V's real momentum conventions. |
 | `PMElementaryParticlesDecay.SubstrateBridge` | `Node.Transitions` | — | An explicit dependency bridge and an E8-internal independence witness. |
 | `PMElementaryParticlesDecay.TauLeptonic` | `Node.Transitions` | — | The tau's leptonic widths on the Tier Ladder rows Step 2 of the decay plan (TODO). |
-| `PMElementaryParticlesDecay.TopWidth` | `Node.Transitions` | — | The top's width: `t → q W` Two-body decay of the top record into a down-type daughter and an on-shell W, through the charged-current vertex `(g/(2√2)) γ^μ (1 − γ⁵)` (PMAction `C... |
+| `PMElementaryParticlesDecay.TopWidth` | `Node.Transitions` | — | The top's width: `t → q W` Two-body decay of the top record into a down-type daughter and an on-shell W, through the charged-current vertex `(g/(2√2)) γ^μ (1 − γ⁵)` (E8Action `C... |
 | `PMElementaryParticlesDecay.Values` | `Node.Transitions` | — | Public elementary-particle decay exports. |
 | `PMElementaryParticlesDecay.WExchangeRate` | `Node.Transitions` | — | The rate's amplitude from W exchange `SpinorRateBridge` takes the V−A contact vertex as given. |
 | `PMElementaryParticlesDecay.WPropagator` | `Node.Transitions` | — | First-order propagator moment on the massless contact spectrum The charged-current pairing in `MuonAmplitude.amplitude_matches` is `(k,p)` and `(pe,kbar)`: the W momentum is `p-... |
@@ -1098,7 +1098,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMFermionConstants.CorrectionsToll` | `Node.Constants` | — | Subsystem C: the coupling legs `ChannelIsIdentity`: a matter record is its channel. |
 | `PMFermionConstants.GenerationDiagonal` | `Node.Constants` | — | Mass-operator structure for mixing: a generation-diagonal coupling This module gives the STRUCTURE of the mass operator (which walls and classes a mass joins), used for flavor m... |
 | `PMFermionConstants.LeadingMultiplicity` | `Node.Constants` | — | Hop labels and increment multiplicity The scalar hop's labels: 16 channels, 5 wires, 2 boundary units (`channelLabels`, `wireLabels`, `boundaryLabels`). |
-| `PMFermionConstants.LeptonScreening` | `Node.Constants` | — | Leptonic screening of the electric read, from the lepton rows The W and Z execute their reads at their own mass (PMConstants `ReadScale`), so the electric coupling in their mass... |
+| `PMFermionConstants.LeptonScreening` | `Node.Constants` | — | Leptonic screening of the electric read, from the lepton rows The W and Z execute their reads at their own mass (E8Constants `ReadScale`), so the electric coupling in their mass... |
 | `PMFermionConstants.LightPair` | `Node.Constants` | — | The light pair holds its composite's boundary covering u and d are the only colour records at rest (`MassHop.time_steps_first_generation`, `rest_on_time_steps`), and a lone colo... |
 | `PMFermionConstants.LinkBudget` | `Node.Constants` | — | The link budget in event units `linkScale a = vevRatio a / sqrt 2` is the unsuppressed scalar-link budget at coupling `a`, read in canonical events (`OccupancyCost`). |
 | `PMFermionConstants.Localization` | `Node.Constants` | — | Where an already-admitted deviation is regulated Use the existing four Tier labels, not a new cutoff. |
@@ -1112,7 +1112,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMFermionConstants.ReadoutScale` | `Node.Constants` | — | At what scale a record's mass is read One upstream rule, two cases. |
 | `PMFermionConstants.RegulationConsequences` | `Node.Constants` | — | Termination, retained records, colour counts and the A slot The forcing theorem fixes fresh regulation. |
 | `PMFermionConstants.RegulationForcing` | `Node.Constants` | — | Regulation forces fresh support at its first eligible tier SupportedDisplaceable is the named full first-order displacement admission; TierPersistence restores all admitted disp... |
-| `PMFermionConstants.RowRecord` | `Node.Constants` | — | Rows to records: line counts, and the electron's record At the physical tick (`PMSubstrate.ClockScale.recordTick`, `1/Delta` electron time units) one mode record holds at most `... |
+| `PMFermionConstants.RowRecord` | `Node.Constants` | — | Rows to records: line counts, and the electron's record At the physical tick (`E8Substrate.ClockScale.recordTick`, `1/Delta` electron time units) one mode record holds at most `... |
 | `PMFermionConstants.RowTemplate` | `Node.Constants` | — | One template for every fermion row A row is the record's held provision less the unit, plus pillar terms switched on by facts about the record. |
 | `PMFermionConstants.SectorCapacity` | `Node.Constants` | — | Subsystem A: line capacity `lineCapacity`: the principal-phase intake per line (KA). |
 | `PMFermionConstants.SectorCurrency` | `Node.Constants` | — | Event currency Every ledger entry is tagged with its unit (`UnitTag`, `Quantity`, `Entry`) and converted to events before it is added: phase per tick or refresh (`tickPhase`, `r... |
@@ -1125,22 +1125,22 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMFermionConstants.TierTwoGap` | `Node.Constants` | — | A has no fresh tier-two coordinate The coordinates first regulated at tier two are the boundary family, which C owns, so A adds no fresh coordinate at tier two (`A_has_no_fresh_... |
 | `PMFermionConstants.TopReading` | `Node.Constants` | — | The top is read on its own, not through colour A colour record is read only through the colour channel (`ReadoutScale`): colour reads it by binding lines (PMHadrons `MesonLines`... |
 | `PMFermionConstants.TopReserve` | `Node.Constants` | — | The t row's reserve: the cells of the colour read that never completes (candidate) The t row is at the budget level, `m_t = y v/√2`, with `y² = T` the transmitted share of the i... |
-| `PMFermionConstants.TopScreening` | `Node.Constants` | — | The t row's custodial term in the W and Z masses The W and Z masses obey the tree relation divided by `1 − Δr` (PMConstants `WZOnShell`), with `Δr = Δα − (c²/s²) Δρ + remainder`. |
+| `PMFermionConstants.TopScreening` | `Node.Constants` | — | The t row's custodial term in the W and Z masses The W and Z masses obey the tree relation divided by `1 − Δr` (E8Constants `WZOnShell`), with `Δr = Δα − (c²/s²) Δρ + remainder`. |
 | `PMFermionConstants.UnitSubsumption` | `Node.Constants` | — | The record's unit `ConfigurationImpliesExistence`: a record that returns its configuration persists, so its unit is not paid again. |
 | `PMFermionConstants.Values` | `Node.Constants` | — | Public Tier Ladder exports: the canonical rows and their certified enclosures (`RowTemplate`). |
 | `PMFlavor` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
 | `PMFlavor.AllRootRestoration` | `Node.Transitions` | — | Restoration using every reference-preserving D4 root The declared D4 sector has six distinct root reflections avoiding axis 0; the twelve signed roots give these six actions. |
 | `PMFlavor.CKM` | `Node.Transitions` | — | The CKM matrix: unitarity, determinant, Jarlskog invariant and the paper's values * `ckm`: the standard parametrization with real `cᵢⱼ, sᵢⱼ` and a phase `u` (`u = e^{iδ}`). |
 | `PMFlavor.CKMClosure` | `Node.Transitions` | — | CKM closure conditional on complete three-generation mass bases `basis_change_unitary` proves that Uu† Ud is unitary for supplied complete unitary bases of the same three-dimens... |
-| `PMFlavor.CKMDressing` | `Node.Transitions` | — | What the 1/516 dressing predicts, and what it needs The calculator multiplies every CKM amplitude by `q = √(1 − 1/516)`, `516 = (D − 1)·D·Δ` (`PMConstants.FlavorDressing`, `Dres... |
+| `PMFlavor.CKMDressing` | `Node.Transitions` | — | What the 1/516 dressing predicts, and what it needs The calculator multiplies every CKM amplitude by `q = √(1 − 1/516)`, `516 = (D − 1)·D·Δ` (`E8Constants.FlavorDressing`, `Dres... |
 | `PMFlavor.CPPhases` | `Node.Transitions` | — | The two CP phases, certified `CKM` bounds `cos δ` and `sin δ` for the removal-corner phase `δ = arccos r`, `r = s₁₃/(s₁₂\|V_cb\|)` (`CKM.cornerRatio`, `EventTransfer.removal_corne... |
-| `PMFlavor.CabibboDressing` | `Node.Transitions` | — | The Cabibbo dressing constant is a derived invariant expression Upstream `PMConstants.FlavorDressing` shows the number is the reference-frame deficit carried by the spatial outl... |
+| `PMFlavor.CabibboDressing` | `Node.Transitions` | — | The Cabibbo dressing constant is a derived invariant expression Upstream `E8Constants.FlavorDressing` shows the number is the reference-frame deficit carried by the spatial outl... |
 | `PMFlavor.ChordBranch` | `Node.Transitions` | — | The chord branch is a conditional time window For supplied energies, tStar = pi/(e2-e0). |
 | `PMFlavor.ConductionRule` | `Node.Transitions` | — | One rule for the in-cycle transfer in both sectors `TransferGraph`: the in-cycle transfer is boundary conduction. |
 | `PMFlavor.Downstream` | `Node.Transitions` | — | Downstream handoff: CP violation and its sign (Papers V and VI) Papers V (decay/elementary particles) and VI (cosmology) consume Paper IV's CP input. |
 | `PMFlavor.DressingChannels` | `Node.Transitions` | — | The channels that carry the `1/688`: exactly three, the spatial axes `CKMDressing.dilation_needs_three`: a uniformly dressed block `A = qV` (`AAᴴ = q²·1`, `q² ≠ 1`) inside a uni... |
 | `PMFlavor.DressingEvent` | `Node.Transitions` | — | The dressing loss is an event, so the time axis carries none of it: `1/516` `DressingChannels` reduced the dressing divisor to one question: does the time axis's share of the re... |
-| `PMFlavor.DressingInheritance` | `Node.Transitions` | — | Conditional inheritance of the spatial outlet factor The canonical reference-frame deficit is PMConstants.FlavorDressing. |
+| `PMFlavor.DressingInheritance` | `Node.Transitions` | — | Conditional inheritance of the spatial outlet factor The canonical reference-frame deficit is E8Constants.FlavorDressing. |
 | `PMFlavor.EventTransfer` | `Node.Transitions` | — | The label changes of one charged-current event A charged-current event changes the protocol (for example up into down). |
 | `PMFlavor.ExchangeChirality` | `Node.Transitions` | — | What separates the two node-crossing mixings: the wall a class sits on `ExchangeAxis` derived which generation pair mixes inside the cycle (through the reference's class `v`) an... |
 | `PMFlavor.ExchangeConventions` | `Node.Transitions` | — | Omitted-class exchanges and aligned E8 keys Flavor's pair labels are omitted native classes. |
@@ -1164,12 +1164,12 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMFlavor.KronSeries` | `Node.Transitions` | — | Why a node-crossing amplitude is a series admittance: the link is a conserving network `VubSeriesPath` read `\|V_ub\|` as the admittance of two node legs and a boundary in series,... |
 | `PMFlavor.LabelOrderComparison` | `Node.Transitions` | — | A joint-sector comparison can observe relative flavor mixing The separate uniform comparisons in `LabelResponseSelection` see only individual spectra. |
 | `PMFlavor.LabelResponseSelection` | `Node.Transitions` | — | What the existing comparison readout can see of flavor mixing Apply Paper II's actual `stateFlag` to the supplied flavor evolution. |
-| `PMFlavor.LabelStationarity` | `Node.Transitions` | — | Quantitative stationarity test for the actual flavor Hamiltonian The energy-basis residual is derived from `PMAction.FlavorEvolution.hamiltonian`, not assigned as a new physical... |
+| `PMFlavor.LabelStationarity` | `Node.Transitions` | — | Quantitative stationarity test for the actual flavor Hamiltonian The energy-basis residual is derived from `E8Action.FlavorEvolution.hamiltonian`, not assigned as a new physical... |
 | `PMFlavor.LeptonAxisRestriction` | `Node.Transitions` | — | The lepton-axis event restriction, derived from reference maintenance `MassTermLaw` excluded the sterile Majorana term and the lepton-colour root events *conditionally*: `allowe... |
 | `PMFlavor.LightFlavorPreparation` | `Node.Transitions` | — | An orthonormal family of the three actual light branches exists Choose one normalized light spinor per diagonal flavor slot, then transport the family through the Hermitian link... |
 | `PMFlavor.LinkFlux` | `Node.Transitions` | — | Where a CP phase can sit on the incidence network: one flux per sector `MassMixing.positive_masses_allow_any_mixing`: the structural constraints fix moduli, not phases. |
 | `PMFlavor.LinkKronComparison` | `Node.Transitions` | — | The admittance network is the Kron reduction of the generation–class incidence The shared object. |
-| `PMFlavor.MassMixing` | `Node.Transitions` | — | Freedom in supplied spectral frames PMAction.FlavorEvolution.hamiltonian and LinkExpansion.genDiag are the canonical operators. |
+| `PMFlavor.MassMixing` | `Node.Transitions` | — | Freedom in supplied spectral frames E8Action.FlavorEvolution.hamiltonian and LinkExpansion.genDiag are the canonical operators. |
 | `PMFlavor.MassTermLaw` | `Node.Transitions` | — | Which neutrino mass terms the hypercharge law and Economy allow An earlier review item asked for exclusions from an actual mass-term law. |
 | `PMFlavor.Mixing` | `Node.Transitions` | — | Normalization checks for the proposed mixing construction and uniform amplitude dressing. |
 | `PMFlavor.NativeFlavorCurrent` | `Node.Transitions` | — | Abstract spacetime spin/flavor currents. |
@@ -1185,8 +1185,8 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMFlavor.ReferenceFlavor` | `Node.Transitions` | — | A conditional reference-pair balance In omitted-class coordinates the reference exchange is ExchangeConventions.referenceOmittedExchange. |
 | `PMFlavor.ReferenceSafeRestoration` | `Node.Transitions` | — | An executable reference-preserving order repair and its minimum ledger Use the three native D4 simple roots avoiding coordinate 0. |
 | `PMFlavor.ReferenceSelection` | `Node.Transitions` | — | What a persistent reference leaves available to a selection law A unitary rotation of the two columns complementary to column 1 keeps that reference exactly fixed, while allowin... |
-| `PMFlavor.ReferenceSpectrum` | `Node.Transitions` | — | The PMNS rows are not stationary references Ray persistence and its single-eigenspace criterion are generic and live in `PMAction.RayPersistence` (`Persists`, `persists_iff_sing... |
-| `PMFlavor.RefreshLabel` | `Node.Transitions` | — | The weak refresh keeps the label `PMConstants.CarrierActions.weak` is the sign exchange on the reference's sector and the identity on the other (`refresh_is_sign`, `refresh_fixe... |
+| `PMFlavor.ReferenceSpectrum` | `Node.Transitions` | — | The PMNS rows are not stationary references Ray persistence and its single-eigenspace criterion are generic and live in `E8Action.RayPersistence` (`Persists`, `persists_iff_sing... |
+| `PMFlavor.RefreshLabel` | `Node.Transitions` | — | The weak refresh keeps the label `E8Constants.CarrierActions.weak` is the sign exchange on the reference's sector and the identity on the other (`refresh_is_sign`, `refresh_fixe... |
 | `PMFlavor.RelativeFrameCost` | `Node.Transitions` | — | A cost that prices relative sector frames by spectral gap The five selection tests of Paper IV fail for one structural reason. |
 | `PMFlavor.RestorationBudget` | `Node.Transitions` | — | Required-work and capacity bounds for the reference-safe native repair The specified exact-restoration task is feasible exactly with a call budget of at least two, or a uniform... |
 | `PMFlavor.RootRepairSelection` | `Node.Transitions` | — | Persistence selects a concrete required native repair For the reference-preserving order loop, use the stated three-simple-root alphabet and require exact restoration on every i... |
@@ -1206,7 +1206,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMFlavor.TriangleAngles` | `Node.Transitions` | — | `sin 2β`, `\|V_td\|` and `\|V_ts\|` of the geometric CKM matrix, certified The calculator's unitarity-triangle values are now checked in Lean from the same inputs as `CKM.pmJ` (`s₁₂... |
 | `PMFlavor.TriangleGamma` | `Node.Transitions` | — | The actual rephasing-invariant CKM triangle gamma, rather than the parametrization phase delta used as a proxy. |
 | `PMFlavor.UnitarityTriangle` | `Node.Transitions` | — | Every unitarity triangle has area \|J\|/2 Paper IV's §5 explains the factor in `A = J/2` as "the chiral projection" (`N/ν = 2`). |
-| `PMFlavor.Values` | `Node.Transitions` | — | PMFlavor canonical values Single source for the CKM magnitudes used by later libraries, mirroring `PMSubstrate.E8Values` and `PMConstants.Values`. |
+| `PMFlavor.Values` | `Node.Transitions` | — | PMFlavor canonical values Single source for the CKM magnitudes used by later libraries, mirroring `E8Substrate.E8Values` and `E8Constants.Values`. |
 | `PMFlavor.VubSeriesPath` | `Node.Transitions` | — | `\|V_ub\|` as the admittance of a two-leg series path `\|V_ub\| = s₁₃ = 1/(χα⁻¹ + π)` (`CKM.s13`). |
 | `PMFlavor.WeakCurrentBridge` | `Node.Transitions` | — | The native flavor current *is* the Paper-II V−A chiral current An earlier review item asked whether the flavor current is a free choice. |
 | `PMFlavor.Wolfenstein` | `Node.Transitions` | — | Wolfenstein parameters of the geometric CKM matrix Note (2026-11-16). |
@@ -1231,7 +1231,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMHadrons.HadronForm` | `Hadron.Constants` | library-cell mismatch | The hadron template's switches, read from the composite The proposed general form: the supplied mass ledger is decomposed into a hold and residual terms switched on by catalogue... |
 | `PMHadrons.HadronRest` | `Hadron.Constants` | library-cell mismatch | Six proposed composite rests in one coefficient structure Every proposed composite ledger is `template x + (rest x).value` (`HadronForm`). |
 | `PMHadrons.MagneticShare` | `Hadron.Constants` | library-cell mismatch | Magnetic moments: each part read at its share of the whole An external probe (a magnetic field) reaches a composite through its interface (Impedance Matching). |
-| `PMHadrons.MesonLines` | `Hadron.Constants` | library-cell mismatch | Hadrons as lines: what a cell budget counts At the physical tick one line holds at most `pi Delta` (about `135.09`) electron masses (PMAction `ModeRecord.single_line_iff`); a ma... |
+| `PMHadrons.MesonLines` | `Hadron.Constants` | library-cell mismatch | Hadrons as lines: what a cell budget counts At the physical tick one line holds at most `pi Delta` (about `135.09`) electron masses (E8Action `ModeRecord.single_line_iff`); a ma... |
 | `PMHadrons.MesonMasses` | `Hadron.Constants` | library-cell mismatch | Meson masses as whole cell budgets Status: proposed ledgers (`M`), as in `CompositeMasses`: the cell form is proved, the rest terms are not derived. |
 | `PMHadrons.Nucleon` | `Hadron.Substrate` | — | What a proton system and a neutron system are A nucleon is assembled from the substrate, not asserted: take the three colour axes that survive after singling out the lepton axis... |
 | `PMHadrons.NucleonBase` | `Hadron.Constants` | library-cell mismatch | The proposed nucleon base and a causal-cone count The scalar `Delta^2` equals the number of integer events in the supplied one-cycle causal cone. |
@@ -1240,7 +1240,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMHadrons.Occupancy` | `Hadron.Action` | library-cell mismatch | Composite occupancy: the minimum room a persistent configuration holds On E8 a composite is a cohort of elementary carriers placed on substrate cells. |
 | `PMHadrons.Particle` | `Hadron.Substrate` | — | Composite particles: what persists, and what decays This is the generic decay ledger above `Nucleon`/`Nucleus`/`Atom`. |
 | `PMHadrons.SpinFlavorMasses` | `Hadron.Constants` | library-cell mismatch | Margin signs from the composite masses The two mass comparisons split from the spin-flavor coefficients: the neutron lies above `p + e`, and the charged pion above the muon. |
-| `PMHadrons.SpinFlip` | `Hadron.Action` | library-cell mismatch | The light hadron spectrum from the pair spin price PMAction `PairSubRecord`: a pair's spin pattern is priced per unit `σᵢ·σⱼ` at one line per colour state over four (`unitPrice`... |
+| `PMHadrons.SpinFlip` | `Hadron.Action` | library-cell mismatch | The light hadron spectrum from the pair spin price E8Action `PairSubRecord`: a pair's spin pattern is priced per unit `σᵢ·σⱼ` at one line per colour state over four (`unitPrice`... |
 | `PMHadrons.Values` | `Hadron.Constants` | library-cell mismatch | PMHadrons canonical values Single import for the hadron-level values (masses, radius, emission weight) that `PMHadronsDecay`, `PMAtoms` and `e8p` use. |
 | `PMHadronsDecay` | `Outside.root` | — | PMHadronsDecay Hadron decays: the neutron, pion and kaon widths and lifetimes, their channels, emission and matrix elements, on the masses of `PMHadrons`. |
 | `PMHadronsDecay.BetaCalibration` | `Hadron.Transitions` | — | Experimental/candidate module. |
@@ -1272,10 +1272,10 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMKAutomaton` | `Outside.root` | — | Internal E8 node transport, packet handoff and booked boundary erasure. |
 | `PMKAutomaton.AlignedAmplitude` | `Node.Substrate` | — | What the aligned root geometry supplies to an amplitude walk The forward roots project to the six cubic neighbours. |
 | `PMKAutomaton.AlignedRootWalk` | `Node.Substrate` | — | The 24-root ordered walk and generation sectors The finite construction uses the actual integral E8 root addresses reduced modulo an arbitrary positive even period. |
-| `PMKAutomaton.AlignedSectors` | `E8.Action` | library-cell mismatch | A clock-aligned pair of D4 sectors `PMSubstrate.Channels.sectorBasis` is the clock-aligned pair of orthogonal D4 sectors in E8. |
+| `PMKAutomaton.AlignedSectors` | `E8.Action` | library-cell mismatch | A clock-aligned pair of D4 sectors `E8Substrate.Channels.sectorBasis` is the clock-aligned pair of orthogonal D4 sectors in E8. |
 | `PMKAutomaton.AlignedSpinLift` | `Node.Substrate` | — | Projective spacetime spin action of the clock stabilizers This is a pullback along the existing spacetime action of Gplus and Gpm. |
 | `PMKAutomaton.BoundaryErasure` | `Node.Action` | — | Boundary erasure account The protected update is a permutation. |
-| `PMKAutomaton.ClassicalLimit` | `Node.Substrate` | — | Classical receiver limits and comparison certificates The particle construction uses the PMAction amplitude walk. |
+| `PMKAutomaton.ClassicalLimit` | `Node.Substrate` | — | Classical receiver limits and comparison certificates The particle construction uses the E8Action amplitude walk. |
 | `PMKAutomaton.ClockAlignment` | `E8.Action` | library-cell mismatch | An aligned D4 and the clock signatures of the E8 glue cosets `ClockRing` defines the E8 roots and the clock reading. |
 | `PMKAutomaton.ClockAxis` | `Node.Substrate` | — | The walk's clock axis is D₄ coordinate zero The photon's time axis in `D4Dispersion` (coordinate `0`) is the walk's clock axis. |
 | `PMKAutomaton.ClockPlaneProjection` | `E8.Action` | library-cell mismatch | Clock-plane projection of the E8 root cosets For a root `r`, `proj r = (⟨r,cu⟩, ⟨r,cv⟩)` is its projection to the clock plane. |
@@ -1293,104 +1293,104 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMKAutomaton.FlipReadPricing` | `Node.Action` | — | Conditional flip schedules priced by internal-register reads A read is an explicit required operation, not a consequence of a diagonal matrix. |
 | `PMKAutomaton.GenerationClock` | `Node.Constants` | library-cell mismatch | Generation keys and the full clock plane The keys are (0,1), (1,0), (1,1). |
 | `PMKAutomaton.GenerationIndex` | `Node.Constants` | library-cell mismatch | Generation-index constraints and Wilson-root rate diagnostics Carrier class c, omitted packet class o, and aligned address key are separate indices. |
-| `PMKAutomaton.GradedWalls` | `Node.Substrate` | — | The E8 spin cover acting on the shared domain-wall Hamiltonian PMAction.WallRest owns the generic block covariance, locking operator, projector-supported directed hop and mass s... |
+| `PMKAutomaton.GradedWalls` | `Node.Substrate` | — | The E8 spin cover acting on the shared domain-wall Hamiltonian E8Action.WallRest owns the generic block covariance, locking operator, projector-supported directed hop and mass s... |
 | `PMKAutomaton.HandoffAdmittance` | `Node.Action` | — | The handoff probability is the admittance `α` `DepthEvents` derives the gravitational attenuation `α^{43/2}` from the event law, with one premise left: the probability of the ha... |
 | `PMKAutomaton.Interface` | `Node.Constants` | library-cell mismatch | Public transport interface Conditional node-interface results. |
 | `PMKAutomaton.JointSuccessorConstraints` | `Node.Action` | — | Decay and renewal: joint-successor interface limits This work concerns decay and reference restoration. |
 | `PMKAutomaton.LineCount` | `Node.Constants` | library-cell mismatch | Additive phase capacity and the number of lines One ledger event is defined as one radian of rest phase per refresh of Delta ticks. |
 | `PMKAutomaton.LinkCrossing` | `Node.Substrate` | — | Common wall coordinates do not identify a scalar vertex This module stops at the first link-identification test. |
 | `PMKAutomaton.LocalController` | `Node.Action` | — | Autonomous guards for the two-stream update This encoding checks the shift followed by an on-site choice of exchange or bypass. |
-| `PMKAutomaton.Machine` | `Node.Substrate` | — | Native E8 carrier, register and transport operations. |
-| `PMKAutomaton.Machine.ActualRootRepair` | `Node.Action` | — | An actual E8-induced carrier root implements a two-mode record exchange The four moving vector-class carriers encode two live and two record amplitude modes. |
-| `PMKAutomaton.Machine.AxisHop` | `Node.Action` | — | The microscopic hop in the aligned clock `ClockEps` proves that in the aligned placement the clock reading of a spacetime `D₄` vector `ε` is `21·(ε₀+ε₁+ε₂+ε₃) mod 43`. |
-| `PMKAutomaton.Machine.BranchPulseContract` | `Node.Action` | — | The precise operational contract and scheduled price of the pulse construction Closure under the *continuous* involution rotation law is a sufficient extra operational condition. |
-| `PMKAutomaton.Machine.CarrierCost` | `Node.Action` | — | A count-to-cost-to-trace bridge for actual discrete carriers. |
-| `PMKAutomaton.Machine.CarrierEvents` | `Node.Action` | — | Actual minimal D4 glue-class carriers and reversible reflection events. |
-| `PMKAutomaton.Machine.CarrierParity` | `Node.Action` | — | The intrinsic antipodal-odd sector of actual carrier amplitudes Negation pairs the eight actual minimal vectors into four antipodal pairs. |
-| `PMKAutomaton.Machine.CarrierProbe` | `Node.Action` | — | Operational readout requires coupling, not a carrier excursion A readout must put a nonconstant carrier distinction into a probe output. |
-| `PMKAutomaton.Machine.CarrierReferenceCycle` | `Node.Action` | — | A closed reference cycle on actual carriers and a supplied Delta-phase clock Reference information is encoded in the correlation between a carrier and the existing phase label. |
-| `PMKAutomaton.Machine.CarrierResponse` | `Node.Action` | — | One explicit carrier/event/readout cost connection. |
-| `PMKAutomaton.Machine.CarrierRootGate` | `Node.Action` | — | The comparison gate's coherent step from one root reflection `CoherentPreparation` makes the two-support state from a quarter period of evolution under any Hermitian involution. |
-| `PMKAutomaton.Machine.CarrierTriality` | `Node.Action` | — | Triality on native carrier amplitudes Triality gives a reversible relabeling between adjacent glue classes. |
-| `PMKAutomaton.Machine.CarrierWeyl` | `Node.Action` | — | Native D4 root words for the internal real generators All four simple reflections act on actual carrier labels, preserve glue and norm, and preserve antipodal parity. |
-| `PMKAutomaton.Machine.ChiralRegisterCurrent` | `Node.Action` | — | Abstract chiral-current/reference facts on spacetime spin times an independent payload. |
-| `PMKAutomaton.Machine.ClockControlledRoot` | `Node.Action` | — | Clock-controlled E8 root action At each fixed clock phase the selected lattice map is identity or the actual integral E8 root reflection. |
-| `PMKAutomaton.Machine.ClockDynamics` | `Node.Action` | — | The four-phase schedule is unitary even on coherent clock amplitudes. |
-| `PMKAutomaton.Machine.ClockEps` | `Node.Action` | — | The aligned clock in ε coordinates `PMSubstrate.ChannelSymmetry` writes a `D₄` in ε coordinates. |
-| `PMKAutomaton.Machine.ClockRing` | `Node.Action` | — | The clock closes the receiver ring `RingReceiver` closes the encoded root line by a periodic identification. |
-| `PMKAutomaton.Machine.CoherentGate` | `Node.Action` | — | The coherent gate on a weak pair `RefreshMap.feedback_injective_iff`: a Boolean gate that toggles a weak pair is reversible exactly when both partners read the same bit. |
-| `PMKAutomaton.Machine.CoherentPreparation` | `Node.Action` | — | The admitted coherent evolution prepares the two-support state `PrimitiveRecordBoundary.cannot_prepare`: no basis-preserving gate (permutations and diagonal phases) takes a basi... |
-| `PMKAutomaton.Machine.CoherentRecordRestoration` | `Node.Action` | — | A finite mode exchange has one exact linear-amplitude repair The already constructed branch exchange swaps two copies of the carrier modes. |
-| `PMKAutomaton.Machine.CoherentRefresh` | `Node.Action` | — | Executable coherent refresh coverage, without assuming a sector-owner function Each addressed instruction exchanges one live amplitude with its record. |
-| `PMKAutomaton.Machine.CompactLimits` | `Node.Action` | — | The reference-sampled limits for transports of a C² connection `ReferenceSampling.ref_limit` and `SummedReference.sum_limit` take a `C^{1,1}` connection and links cubically cons... |
-| `PMKAutomaton.Machine.ConfigurationControls` | `Node.Action` | — | Controls for a whole finite configuration `RootWordControls` realizes one edge's root word; `EdgeLocality` shows an edge's link depends only on the controls along it. |
-| `PMKAutomaton.Machine.ConstantControls` | `Node.Action` | — | Controls from the substrate's links: homogeneous configurations `NativeCoherentLinks` builds lattice links from C² control one-forms `w`: `w j x v` is the rate at which root-cos... |
-| `PMKAutomaton.Machine.D4EdgeSeparation` | `Node.Action` | — | Distinct `D₄` edges are separated `ConfigurationControls.configuration_realized` needs each edge's middle half to miss every other edge's segment. |
-| `PMKAutomaton.Machine.EdgeLocality` | `Node.Action` | — | An edge's link depends only on the controls along that edge To realize a general substrate configuration (every edge with its own root word) by one set of controls, the per-edge... |
-| `PMKAutomaton.Machine.FactorRepair` | `Node.Action` | — | Repair events in a product of gauge factors A carrier's state is displaced in a colour factor `Gc`, a weak factor `Gw` and an abelian phase `P`. |
-| `PMKAutomaton.Machine.FiniteConfigurationControls` | `Node.Action` | — | Arbitrary finite root programs on a finite D4 edge configuration Each distinct geometric edge has its own finite root sequence, rate data and length. |
-| `PMKAutomaton.Machine.FiniteRootWordControls` | `Node.Action` | — | Smooth controls for arbitrary finite ordered root programs An edge may carry any finite list of supplied primitive-root instructions, including repeated roots and repeated passes. |
-| `PMKAutomaton.Machine.FullCarrierIdentification` | `Node.Action` | — | A spectral guard on extending the four-mode carrier identification One vector/glue-class root has trace four on all eight carrier labels. |
-| `PMKAutomaton.Machine.GluedRegister` | `Node.Action` | — | The protocol register on the E8 glued roots `E₈ = D₄ ⊕ D₄` with diagonal glue: the `192` glued roots are `(a, b)` with `a` and `b` carriers of the same class (`v`, `s` or `c`) i... |
-| `PMKAutomaton.Machine.HomogeneousRouting` | `Node.Action` | — | Why the record routing is a lattice translation `RecordSupply.lattice_forever` takes the backward routing to be a translation along a nonzero vector. |
-| `PMKAutomaton.Machine.InBandRootReadout` | `Node.Action` | — | The existing E8 root reflection is an in-band parity readout Coordinate 2 is the accumulator, the other seven coordinates are data, and the existing independent phase clock sche... |
-| `PMKAutomaton.Machine.IndependentRegisters` | `Node.Action` | — | Independent labels carried by disjoint occupied register banks Two finite banks of Boolean registers, with exactly one occupied register in each, realize a product of label spaces. |
-| `PMKAutomaton.Machine.InterferenceReadout` | `Node.Action` | — | A phase-sensitive binary readout and its operational cost. |
-| `PMKAutomaton.Machine.MatchedLatticeProbe` | `Node.Action` | — | A reversible register realization of the exact modulo-two pairing used by Paper I's one-bit readability postulate. |
-| `PMKAutomaton.Machine.MatterContinuum` | `Node.Action` | — | The substrate's matter hops in the continuum: covariant derivatives `PMConstants`' running needs the substrate's charged matter fluctuations to be the continuum charged fields w... |
-| `PMKAutomaton.Machine.NativeCarrierProtocol` | `Node.Action` | — | A native finite routing implementation of the reference protocol The two live labels stream one way, the two record labels the other. |
-| `PMKAutomaton.Machine.NativeCarrierState` | `Node.Action` | — | An explicit finite state contract for the native reference routing Finite-alphabet registers are indexed by spatial sites and actual carrier labels. |
-| `PMKAutomaton.Machine.NativeCoherentLinks` | `Node.Action` | — | Coherent transport generated by native root-response cost operators. |
-| `PMKAutomaton.Machine.NativeConsistency` | `Node.Action` | — | The substrate's links meet the continuum premises `D4EdgeSeparation.d4_configuration_realized` realizes every finite configuration of distinct `D₄` edges, each carrying its own... |
-| `PMKAutomaton.Machine.NativeLocalityBoundary` | `Node.Action` | — | Generic second-neighbour block identity on a five-site cycle. |
-| `PMKAutomaton.Machine.NativePacketLinks` | `Node.Action` | — | Native packet links extracted from actual D4 carrier root words, already certified as restrictions of E8 reflections. |
-| `PMKAutomaton.Machine.NativePacketRouting` | `Node.Action` | — | Finite native packet routing. |
-| `PMKAutomaton.Machine.NativePacketUpdate` | `Node.Action` | — | The native E8 packet subsystem satisfies the operational transport contracts `CompositionalTransport.update_to_yang_mills_c2` reduces the classical Yang–Mills limit of an update... |
-| `PMKAutomaton.Machine.NativeReferenceBackground` | `Node.Action` | — | Stationary backgrounds of the native finite reference protocol For a connected neighbour orbit, stationarity forces the two streams to carry one common reference per payload label. |
-| `PMKAutomaton.Machine.NativeRootGenerators` | `Node.Action` | — | The root-response cost operator on actual carrier labels and its intrinsic packet compression. |
-| `PMKAutomaton.Machine.OddCarrierPhase` | `Node.Action` | — | The odd-sector complex phase from antipodal reconstruction Antipodal inversion is an explicit root word. |
-| `PMKAutomaton.Machine.OpenReferenceFlow` | `Node.Action` | — | Open renewal has an explicit source and a retained outgoing record The same two-stream update extends reversibly to the integer line. |
-| `PMKAutomaton.Machine.OrthogonalRootPhase` | `Node.Action` | — | A common odd-sector phase using four actual root transfers, rather than postulating a lazy transfer for a composite antipodal instruction. |
-| `PMKAutomaton.Machine.ParityReadoutCircuit` | `Node.Action` | — | A parity-readout circuit using Paper I's three-leg witness The six-gate word is an algebraic implementation in a specified bit library. |
-| `PMKAutomaton.Machine.PrimitiveRecordBoundary` | `Node.Action` | — | Why the preparation still needs a primitive implementation and price In a fixed carrier/register basis, finite words of permutations and diagonal phases cannot prepare the requi... |
-| `PMKAutomaton.Machine.ProfileControls` | `Node.Action` | — | Controls from the substrate's links: site-varying profiles `ConstantControls` realizes homogeneous substrate links (the same rates on every edge of a direction) by constant cont... |
-| `PMKAutomaton.Machine.ReadoutAdditivity` | `Node.Action` | — | Why the reference read is summed `SummedReference` and `ChainCouplings` use the summed read (every reference state read at each refresh), and `ChainCouplings.mean_read_strong_fa... |
-| `PMKAutomaton.Machine.ReadoutGateBoundary` | `Node.Action` | — | The missing observing-register coupling Even arbitrary independent permutations of the two lattice registers and the clock cannot write the separate readout bit. |
-| `PMKAutomaton.Machine.RecordFeedbackBoundary` | `Node.Action` | — | A retained record does not automatically give an autonomous live residual The norm-preserving E8 isometry below restricts on the A2 plane of simple coordinates 0 and 2 to `(x,y)... |
-| `PMKAutomaton.Machine.RecordSupply` | `Node.Action` | — | Where the clean records come from `RecordTransport` (and Paper III's `RecordRenewal`) shows exact maintenance over `T` cycles needs `T` clean records. |
-| `PMKAutomaton.Machine.RecordTransport` | `Node.Action` | — | Conservative transport of occupied coherent records A finite cyclic mode shift realizes a FIFO record buffer. |
-| `PMKAutomaton.Machine.ReferenceClassHop` | `Node.Action` | — | The reference's stationarity forbids direct exchange into or out of its class on its wall `CarrierAdmittance`: every conserving exchange is scalar on the reference and the nativ... |
-| `PMKAutomaton.Machine.ReferenceMaintenance` | `Node.Action` | — | Reversible reference maintenance with a retained record A job has a Boolean discrepancy relative to its reference and a Boolean record. |
-| `PMKAutomaton.Machine.ReferenceSampling` | `Node.Action` | — | Reference-sampled event pricing of the D₄ gauge action Paper II's common readout compares a transported state with its reference. |
-| `PMKAutomaton.Machine.ReferenceSourceBoundary` | `Node.Action` | — | Uniform sampling does not supply a prepared reference Two distinct interpretations are tested separately. |
-| `PMKAutomaton.Machine.ReferenceWalkParity` | `Node.Action` | — | The native vacuum reference walk has the parity exchange This checks parity of the explicitly constructed reference subtask (`NativeCarrierProtocol`, `NativeCarrierState`, `Nati... |
-| `PMKAutomaton.Machine.RefreshSchedule` | `Node.Action` | — | The refresh rule from Conservation and Economy `GaugeLedgers` used the rule "one refresh per distinct required resource". |
-| `PMKAutomaton.Machine.RegisterControl` | `Node.Action` | — | Joint controls on the occupied two-bank sector Any supplied permutation of the complete label pair extends to a reversible Boolean configuration update and is observed exactly. |
-| `PMKAutomaton.Machine.RegisterHamiltonian` | `Node.Action` | — | Number-conserving register realization of a finite Hamiltonian Matrix entries become hard-core hops between two registers of the first bank; the second bank is untouched. |
-| `PMKAutomaton.Machine.RegisterInteraction` | `Node.Action` | — | Generic number-conserving two-bank tensor interactions. |
-| `PMKAutomaton.Machine.RegisterPrograms` | `Node.Action` | — | Coherent operator expressions built from actual bank relabelings. |
-| `PMKAutomaton.Machine.RootBranchEncoding` | `Node.Action` | — | A coherent branch encoded in an actual moving root orbit Two distinct actual carrier labels, not an extra abstract register, encode one amplitude doublet. |
-| `PMKAutomaton.Machine.RootCarrierCycle` | `Node.Action` | — | The finite prepared-reference horizon in actual carrier amplitudes The old exact stream interpreter is now realized through the actual-carrier walk. |
-| `PMKAutomaton.Machine.RootCarrierWalk` | `Node.Action` | — | The existing reference walk in actual carrier modes The on-site carrier/spinor interface extends the constructed two-stream walk unitarily, with identity on unused modes. |
-| `PMKAutomaton.Machine.RootMaintenance` | `Node.Action` | — | Refresh events are root events `ReferenceMaintenance` is a reversible task model: each job has a discrepancy bit and a record bit, and its event swaps them. |
-| `PMKAutomaton.Machine.RootOrderComparison` | `Node.Action` | — | Order comparison for actual substrate root updates The first two certified D4 simple reflections, restricted from E8, give a nonzero comparison signal. |
-| `PMKAutomaton.Machine.RootPulseEvents` | `Node.Action` | — | Which event does a reconstructed root pulse charge? |
-| `PMKAutomaton.Machine.RootReferencePreparation` | `Node.Action` | — | Preparing the specified reference with an actual root event In the actual-carrier frame the fixed reference packet is a single existing carrier label. |
-| `PMKAutomaton.Machine.RootTransfer` | `Node.Action` | — | A lazy survival transfer generated by the actual root involution With supplied attempt probability p, stay with probability 1-p and apply the specified involution with probabili... |
-| `PMKAutomaton.Machine.RootTransferAccounting` | `Node.Action` | — | Root-attempt event cost and the transfer/phase distinction A Bernoulli attempt at the existing reflection has an explicit changed-state cost under the supplied uniform carrier l... |
-| `PMKAutomaton.Machine.RootTransferPhase` | `Node.Action` | — | Coherent phase evolution reconstructed from the lazy root transfer The supplied attempt rate determines the gap -2 log(1-2p). |
-| `PMKAutomaton.Machine.RootWalkEncoding` | `Node.Action` | — | Exact interface between actual root carriers and the walk's spinor frame The previously constructed live/record encodings determine an explicit on-site isometry from the walk's... |
-| `PMKAutomaton.Machine.RootWordControls` | `Node.Action` | — | Controls from the substrate's links: a root word on one edge `ProfileControls` realizes site-varying links along one fixed generator. |
-| `PMKAutomaton.Machine.ScheduledReadout` | `Node.Action` | — | Repeatable matched readout with an independent clock The input and substrate probe are retained lattice registers. |
-| `PMKAutomaton.Machine.SliceHop` | `Node.Action` | — | The directional hop in the aligned clock `AxisHop` proved that a spatial step is a word of two `D₄` roots, with six such words. |
-| `PMKAutomaton.Machine.SubstrateWeylRoots` | `Node.Action` | — | All simple root steps used by the native carrier words are restrictions of integral E8 root reflections in Paper I's actual D4 ⊕ D4 embedding. |
-| `PMKAutomaton.Machine.SummedReference` | `Node.Action` | — | Summed reference reads in the event-priced D₄ action `ReferenceSampling` prices a refresh by the *mean* flag over its `r` reference states (one sampled read). |
-| `PMKAutomaton.Machine.VectorEvenFrame` | `Node.Action` | — | The four even modes of the actual vector-class carriers The eight vector carriers have four antipodal pairs. |
-| `PMKAutomaton.Machine.WalkRecordTransport` | `Node.Action` | — | An exact record channel in the existing neighbour-walk factors One direction pulse at pi/2, followed by the concrete on-site beta coin and an overall phase, has a forward intern... |
-| `PMKAutomaton.Machine.WalkReferenceCoupling` | `Node.Action` | — | Reference repair within the concrete walk's internal modes The two velocity channels encode live and retained-record doublets at one spatial site. |
-| `PMKAutomaton.Machine.WalkReferenceCycle` | `Node.Action` | — | Finite closed reference flow without per-tick clean-record assumptions On a ring of N sites, prepare N forward reference packets and supply an arbitrary initial live stream. |
-| `PMKAutomaton.Machine.WalkReferenceProtocol` | `Node.Action` | — | A local walk/reference interface and its complete named-operation schedule The record and live doublets propagate in opposite velocity channels. |
-| `PMKAutomaton.Machine.WalkSpeed` | `Node.Action` | — | Speed of the light species in the twin-free walk With `μ = 0` (`a = −r`, `b = r`) the trace formula gives `tr W = 2(cos² r · cos k + sin² r)`. |
+| `E8Action.Machine` | `Node.Substrate` | — | Native E8 carrier, register and transport operations. |
+| `E8Action.Machine.ActualRootRepair` | `Node.Action` | — | An actual E8-induced carrier root implements a two-mode record exchange The four moving vector-class carriers encode two live and two record amplitude modes. |
+| `E8Action.Machine.AxisHop` | `Node.Action` | — | The microscopic hop in the aligned clock `ClockEps` proves that in the aligned placement the clock reading of a spacetime `D₄` vector `ε` is `21·(ε₀+ε₁+ε₂+ε₃) mod 43`. |
+| `E8Action.Machine.BranchPulseContract` | `Node.Action` | — | The precise operational contract and scheduled price of the pulse construction Closure under the *continuous* involution rotation law is a sufficient extra operational condition. |
+| `E8Action.Machine.CarrierCost` | `Node.Action` | — | A count-to-cost-to-trace bridge for actual discrete carriers. |
+| `E8Action.Machine.CarrierEvents` | `Node.Action` | — | Actual minimal D4 glue-class carriers and reversible reflection events. |
+| `E8Action.Machine.CarrierParity` | `Node.Action` | — | The intrinsic antipodal-odd sector of actual carrier amplitudes Negation pairs the eight actual minimal vectors into four antipodal pairs. |
+| `E8Action.Machine.CarrierProbe` | `Node.Action` | — | Operational readout requires coupling, not a carrier excursion A readout must put a nonconstant carrier distinction into a probe output. |
+| `E8Action.Machine.CarrierReferenceCycle` | `Node.Action` | — | A closed reference cycle on actual carriers and a supplied Delta-phase clock Reference information is encoded in the correlation between a carrier and the existing phase label. |
+| `E8Action.Machine.CarrierResponse` | `Node.Action` | — | One explicit carrier/event/readout cost connection. |
+| `E8Action.Machine.CarrierRootGate` | `Node.Action` | — | The comparison gate's coherent step from one root reflection `CoherentPreparation` makes the two-support state from a quarter period of evolution under any Hermitian involution. |
+| `E8Action.Machine.CarrierTriality` | `Node.Action` | — | Triality on native carrier amplitudes Triality gives a reversible relabeling between adjacent glue classes. |
+| `E8Action.Machine.CarrierWeyl` | `Node.Action` | — | Native D4 root words for the internal real generators All four simple reflections act on actual carrier labels, preserve glue and norm, and preserve antipodal parity. |
+| `E8Action.Machine.ChiralRegisterCurrent` | `Node.Action` | — | Abstract chiral-current/reference facts on spacetime spin times an independent payload. |
+| `E8Action.Machine.ClockControlledRoot` | `Node.Action` | — | Clock-controlled E8 root action At each fixed clock phase the selected lattice map is identity or the actual integral E8 root reflection. |
+| `E8Action.Machine.ClockDynamics` | `Node.Action` | — | The four-phase schedule is unitary even on coherent clock amplitudes. |
+| `E8Action.Machine.ClockEps` | `Node.Action` | — | The aligned clock in ε coordinates `E8Substrate.ChannelSymmetry` writes a `D₄` in ε coordinates. |
+| `E8Action.Machine.ClockRing` | `Node.Action` | — | The clock closes the receiver ring `RingReceiver` closes the encoded root line by a periodic identification. |
+| `E8Action.Machine.CoherentGate` | `Node.Action` | — | The coherent gate on a weak pair `RefreshMap.feedback_injective_iff`: a Boolean gate that toggles a weak pair is reversible exactly when both partners read the same bit. |
+| `E8Action.Machine.CoherentPreparation` | `Node.Action` | — | The admitted coherent evolution prepares the two-support state `PrimitiveRecordBoundary.cannot_prepare`: no basis-preserving gate (permutations and diagonal phases) takes a basi... |
+| `E8Action.Machine.CoherentRecordRestoration` | `Node.Action` | — | A finite mode exchange has one exact linear-amplitude repair The already constructed branch exchange swaps two copies of the carrier modes. |
+| `E8Action.Machine.CoherentRefresh` | `Node.Action` | — | Executable coherent refresh coverage, without assuming a sector-owner function Each addressed instruction exchanges one live amplitude with its record. |
+| `E8Action.Machine.CompactLimits` | `Node.Action` | — | The reference-sampled limits for transports of a C² connection `ReferenceSampling.ref_limit` and `SummedReference.sum_limit` take a `C^{1,1}` connection and links cubically cons... |
+| `E8Action.Machine.ConfigurationControls` | `Node.Action` | — | Controls for a whole finite configuration `RootWordControls` realizes one edge's root word; `EdgeLocality` shows an edge's link depends only on the controls along it. |
+| `E8Action.Machine.ConstantControls` | `Node.Action` | — | Controls from the substrate's links: homogeneous configurations `NativeCoherentLinks` builds lattice links from C² control one-forms `w`: `w j x v` is the rate at which root-cos... |
+| `E8Action.Machine.D4EdgeSeparation` | `Node.Action` | — | Distinct `D₄` edges are separated `ConfigurationControls.configuration_realized` needs each edge's middle half to miss every other edge's segment. |
+| `E8Action.Machine.EdgeLocality` | `Node.Action` | — | An edge's link depends only on the controls along that edge To realize a general substrate configuration (every edge with its own root word) by one set of controls, the per-edge... |
+| `E8Action.Machine.FactorRepair` | `Node.Action` | — | Repair events in a product of gauge factors A carrier's state is displaced in a colour factor `Gc`, a weak factor `Gw` and an abelian phase `P`. |
+| `E8Action.Machine.FiniteConfigurationControls` | `Node.Action` | — | Arbitrary finite root programs on a finite D4 edge configuration Each distinct geometric edge has its own finite root sequence, rate data and length. |
+| `E8Action.Machine.FiniteRootWordControls` | `Node.Action` | — | Smooth controls for arbitrary finite ordered root programs An edge may carry any finite list of supplied primitive-root instructions, including repeated roots and repeated passes. |
+| `E8Action.Machine.FullCarrierIdentification` | `Node.Action` | — | A spectral guard on extending the four-mode carrier identification One vector/glue-class root has trace four on all eight carrier labels. |
+| `E8Action.Machine.GluedRegister` | `Node.Action` | — | The protocol register on the E8 glued roots `E₈ = D₄ ⊕ D₄` with diagonal glue: the `192` glued roots are `(a, b)` with `a` and `b` carriers of the same class (`v`, `s` or `c`) i... |
+| `E8Action.Machine.HomogeneousRouting` | `Node.Action` | — | Why the record routing is a lattice translation `RecordSupply.lattice_forever` takes the backward routing to be a translation along a nonzero vector. |
+| `E8Action.Machine.InBandRootReadout` | `Node.Action` | — | The existing E8 root reflection is an in-band parity readout Coordinate 2 is the accumulator, the other seven coordinates are data, and the existing independent phase clock sche... |
+| `E8Action.Machine.IndependentRegisters` | `Node.Action` | — | Independent labels carried by disjoint occupied register banks Two finite banks of Boolean registers, with exactly one occupied register in each, realize a product of label spaces. |
+| `E8Action.Machine.InterferenceReadout` | `Node.Action` | — | A phase-sensitive binary readout and its operational cost. |
+| `E8Action.Machine.MatchedLatticeProbe` | `Node.Action` | — | A reversible register realization of the exact modulo-two pairing used by Paper I's one-bit readability postulate. |
+| `E8Action.Machine.MatterContinuum` | `Node.Action` | — | The substrate's matter hops in the continuum: covariant derivatives `E8Constants`' running needs the substrate's charged matter fluctuations to be the continuum charged fields w... |
+| `E8Action.Machine.NativeCarrierProtocol` | `Node.Action` | — | A native finite routing implementation of the reference protocol The two live labels stream one way, the two record labels the other. |
+| `E8Action.Machine.NativeCarrierState` | `Node.Action` | — | An explicit finite state contract for the native reference routing Finite-alphabet registers are indexed by spatial sites and actual carrier labels. |
+| `E8Action.Machine.NativeCoherentLinks` | `Node.Action` | — | Coherent transport generated by native root-response cost operators. |
+| `E8Action.Machine.NativeConsistency` | `Node.Action` | — | The substrate's links meet the continuum premises `D4EdgeSeparation.d4_configuration_realized` realizes every finite configuration of distinct `D₄` edges, each carrying its own... |
+| `E8Action.Machine.NativeLocalityBoundary` | `Node.Action` | — | Generic second-neighbour block identity on a five-site cycle. |
+| `E8Action.Machine.NativePacketLinks` | `Node.Action` | — | Native packet links extracted from actual D4 carrier root words, already certified as restrictions of E8 reflections. |
+| `E8Action.Machine.NativePacketRouting` | `Node.Action` | — | Finite native packet routing. |
+| `E8Action.Machine.NativePacketUpdate` | `Node.Action` | — | The native E8 packet subsystem satisfies the operational transport contracts `CompositionalTransport.update_to_yang_mills_c2` reduces the classical Yang–Mills limit of an update... |
+| `E8Action.Machine.NativeReferenceBackground` | `Node.Action` | — | Stationary backgrounds of the native finite reference protocol For a connected neighbour orbit, stationarity forces the two streams to carry one common reference per payload label. |
+| `E8Action.Machine.NativeRootGenerators` | `Node.Action` | — | The root-response cost operator on actual carrier labels and its intrinsic packet compression. |
+| `E8Action.Machine.OddCarrierPhase` | `Node.Action` | — | The odd-sector complex phase from antipodal reconstruction Antipodal inversion is an explicit root word. |
+| `E8Action.Machine.OpenReferenceFlow` | `Node.Action` | — | Open renewal has an explicit source and a retained outgoing record The same two-stream update extends reversibly to the integer line. |
+| `E8Action.Machine.OrthogonalRootPhase` | `Node.Action` | — | A common odd-sector phase using four actual root transfers, rather than postulating a lazy transfer for a composite antipodal instruction. |
+| `E8Action.Machine.ParityReadoutCircuit` | `Node.Action` | — | A parity-readout circuit using Paper I's three-leg witness The six-gate word is an algebraic implementation in a specified bit library. |
+| `E8Action.Machine.PrimitiveRecordBoundary` | `Node.Action` | — | Why the preparation still needs a primitive implementation and price In a fixed carrier/register basis, finite words of permutations and diagonal phases cannot prepare the requi... |
+| `E8Action.Machine.ProfileControls` | `Node.Action` | — | Controls from the substrate's links: site-varying profiles `ConstantControls` realizes homogeneous substrate links (the same rates on every edge of a direction) by constant cont... |
+| `E8Action.Machine.ReadoutAdditivity` | `Node.Action` | — | Why the reference read is summed `SummedReference` and `ChainCouplings` use the summed read (every reference state read at each refresh), and `ChainCouplings.mean_read_strong_fa... |
+| `E8Action.Machine.ReadoutGateBoundary` | `Node.Action` | — | The missing observing-register coupling Even arbitrary independent permutations of the two lattice registers and the clock cannot write the separate readout bit. |
+| `E8Action.Machine.RecordFeedbackBoundary` | `Node.Action` | — | A retained record does not automatically give an autonomous live residual The norm-preserving E8 isometry below restricts on the A2 plane of simple coordinates 0 and 2 to `(x,y)... |
+| `E8Action.Machine.RecordSupply` | `Node.Action` | — | Where the clean records come from `RecordTransport` (and Paper III's `RecordRenewal`) shows exact maintenance over `T` cycles needs `T` clean records. |
+| `E8Action.Machine.RecordTransport` | `Node.Action` | — | Conservative transport of occupied coherent records A finite cyclic mode shift realizes a FIFO record buffer. |
+| `E8Action.Machine.ReferenceClassHop` | `Node.Action` | — | The reference's stationarity forbids direct exchange into or out of its class on its wall `CarrierAdmittance`: every conserving exchange is scalar on the reference and the nativ... |
+| `E8Action.Machine.ReferenceMaintenance` | `Node.Action` | — | Reversible reference maintenance with a retained record A job has a Boolean discrepancy relative to its reference and a Boolean record. |
+| `E8Action.Machine.ReferenceSampling` | `Node.Action` | — | Reference-sampled event pricing of the D₄ gauge action Paper II's common readout compares a transported state with its reference. |
+| `E8Action.Machine.ReferenceSourceBoundary` | `Node.Action` | — | Uniform sampling does not supply a prepared reference Two distinct interpretations are tested separately. |
+| `E8Action.Machine.ReferenceWalkParity` | `Node.Action` | — | The native vacuum reference walk has the parity exchange This checks parity of the explicitly constructed reference subtask (`NativeCarrierProtocol`, `NativeCarrierState`, `Nati... |
+| `E8Action.Machine.RefreshSchedule` | `Node.Action` | — | The refresh rule from Conservation and Economy `GaugeLedgers` used the rule "one refresh per distinct required resource". |
+| `E8Action.Machine.RegisterControl` | `Node.Action` | — | Joint controls on the occupied two-bank sector Any supplied permutation of the complete label pair extends to a reversible Boolean configuration update and is observed exactly. |
+| `E8Action.Machine.RegisterHamiltonian` | `Node.Action` | — | Number-conserving register realization of a finite Hamiltonian Matrix entries become hard-core hops between two registers of the first bank; the second bank is untouched. |
+| `E8Action.Machine.RegisterInteraction` | `Node.Action` | — | Generic number-conserving two-bank tensor interactions. |
+| `E8Action.Machine.RegisterPrograms` | `Node.Action` | — | Coherent operator expressions built from actual bank relabelings. |
+| `E8Action.Machine.RootBranchEncoding` | `Node.Action` | — | A coherent branch encoded in an actual moving root orbit Two distinct actual carrier labels, not an extra abstract register, encode one amplitude doublet. |
+| `E8Action.Machine.RootCarrierCycle` | `Node.Action` | — | The finite prepared-reference horizon in actual carrier amplitudes The old exact stream interpreter is now realized through the actual-carrier walk. |
+| `E8Action.Machine.RootCarrierWalk` | `Node.Action` | — | The existing reference walk in actual carrier modes The on-site carrier/spinor interface extends the constructed two-stream walk unitarily, with identity on unused modes. |
+| `E8Action.Machine.RootMaintenance` | `Node.Action` | — | Refresh events are root events `ReferenceMaintenance` is a reversible task model: each job has a discrepancy bit and a record bit, and its event swaps them. |
+| `E8Action.Machine.RootOrderComparison` | `Node.Action` | — | Order comparison for actual substrate root updates The first two certified D4 simple reflections, restricted from E8, give a nonzero comparison signal. |
+| `E8Action.Machine.RootPulseEvents` | `Node.Action` | — | Which event does a reconstructed root pulse charge? |
+| `E8Action.Machine.RootReferencePreparation` | `Node.Action` | — | Preparing the specified reference with an actual root event In the actual-carrier frame the fixed reference packet is a single existing carrier label. |
+| `E8Action.Machine.RootTransfer` | `Node.Action` | — | A lazy survival transfer generated by the actual root involution With supplied attempt probability p, stay with probability 1-p and apply the specified involution with probabili... |
+| `E8Action.Machine.RootTransferAccounting` | `Node.Action` | — | Root-attempt event cost and the transfer/phase distinction A Bernoulli attempt at the existing reflection has an explicit changed-state cost under the supplied uniform carrier l... |
+| `E8Action.Machine.RootTransferPhase` | `Node.Action` | — | Coherent phase evolution reconstructed from the lazy root transfer The supplied attempt rate determines the gap -2 log(1-2p). |
+| `E8Action.Machine.RootWalkEncoding` | `Node.Action` | — | Exact interface between actual root carriers and the walk's spinor frame The previously constructed live/record encodings determine an explicit on-site isometry from the walk's... |
+| `E8Action.Machine.RootWordControls` | `Node.Action` | — | Controls from the substrate's links: a root word on one edge `ProfileControls` realizes site-varying links along one fixed generator. |
+| `E8Action.Machine.ScheduledReadout` | `Node.Action` | — | Repeatable matched readout with an independent clock The input and substrate probe are retained lattice registers. |
+| `E8Action.Machine.SliceHop` | `Node.Action` | — | The directional hop in the aligned clock `AxisHop` proved that a spatial step is a word of two `D₄` roots, with six such words. |
+| `E8Action.Machine.SubstrateWeylRoots` | `Node.Action` | — | All simple root steps used by the native carrier words are restrictions of integral E8 root reflections in Paper I's actual D4 ⊕ D4 embedding. |
+| `E8Action.Machine.SummedReference` | `Node.Action` | — | Summed reference reads in the event-priced D₄ action `ReferenceSampling` prices a refresh by the *mean* flag over its `r` reference states (one sampled read). |
+| `E8Action.Machine.VectorEvenFrame` | `Node.Action` | — | The four even modes of the actual vector-class carriers The eight vector carriers have four antipodal pairs. |
+| `E8Action.Machine.WalkRecordTransport` | `Node.Action` | — | An exact record channel in the existing neighbour-walk factors One direction pulse at pi/2, followed by the concrete on-site beta coin and an overall phase, has a forward intern... |
+| `E8Action.Machine.WalkReferenceCoupling` | `Node.Action` | — | Reference repair within the concrete walk's internal modes The two velocity channels encode live and retained-record doublets at one spatial site. |
+| `E8Action.Machine.WalkReferenceCycle` | `Node.Action` | — | Finite closed reference flow without per-tick clean-record assumptions On a ring of N sites, prepare N forward reference packets and supply an arbitrary initial live stream. |
+| `E8Action.Machine.WalkReferenceProtocol` | `Node.Action` | — | A local walk/reference interface and its complete named-operation schedule The record and live doublets propagate in opposite velocity channels. |
+| `E8Action.Machine.WalkSpeed` | `Node.Action` | — | Speed of the light species in the twin-free walk With `μ = 0` (`a = −r`, `b = r`) the trace formula gives `tr W = 2(cos² r · cos k + sin² r)`. |
 | `PMKAutomaton.MaximinRefresh` | `Node.Action` | — | A balanced labelled refresh The idle slots are floor(43 k / 11). |
 | `PMKAutomaton.NoGo` | `Node.Substrate` | — | Counterexamples from retired receiver particle constructions These theorems constrain node models and future comparisons. |
 | `PMKAutomaton.NodeAction` | `Node.Action` | — | The node's operational action: registered inventory and the remaining coupling One refresh has `Delta` substrate ticks. |
@@ -1401,7 +1401,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMKAutomaton.NodeRecord` | `Node.Action` | — | The node's record reads branch weights The node's record of a unitary transfer reads branch `j` with the Born weight of the row (`branch_is_born`). |
 | `PMKAutomaton.OddReferenceSource` | `Node.Action` | — | Antipodal-odd record-port sources and conditional incoming supply. |
 | `PMKAutomaton.OpenHandoff` | `Node.Action` | — | Reference supply and record export on an open handoff route Embed the two-stream line in the D₄ address lattice along a primitive root direction. |
-| `PMKAutomaton.RecordLabels` | `Node.Substrate` | — | Bridge (b): a record carries an internal label A record's mass is FC's row and its update acts on its own sites (the walls; PMAction `Execution.ModeRecord`). |
+| `PMKAutomaton.RecordLabels` | `Node.Substrate` | — | Bridge (b): a record carries an internal label A record's mass is FC's row and its update acts on its own sites (the walls; E8Action `Execution.ModeRecord`). |
 | `PMKAutomaton.RestReversal` | `Node.Action` | — | What reversal at rest does and does not force Rest means a nonzero eigenvector of the existing homogeneous symbol with all lattice-character phases equal to one. |
 | `PMKAutomaton.RestSchedule` | `Node.Action` | — | Rest-event inventory and a conditional shared-slot budget A Kind names a requested operation, not an occupied channel or a radian of phase. |
 | `PMKAutomaton.RestWorkload` | `Node.Action` | — | Workload × width ≥ Δ For every returning one-packet orbit in a finite lifted window of width w, T ≤ w R and average ≥ Δ/w: workload × width ≥ Δ. |
@@ -1412,7 +1412,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMKAutomaton.RootPropagator` | `Node.Substrate` | — | The fermion line as a 4D Euclidean kernel `ClockAxis` puts the walk's clock on D₄ coordinate `0`, with one tick `τ` equal to one lattice step along it. |
 | `PMKAutomaton.RootTick` | `Node.Substrate` | — | The aligned-root tick is `exp(-iτH)` to second order The aligned-root walk's tick at momentum `k` is an ordered product: each of the 24 roots (`AlignedRootWalk.order`) rotates i... |
 | `PMKAutomaton.RootVertex` | `Node.Substrate` | — | The aligned-root line's vertex and its continuum gap The contracted electromagnetic vertex of a wall line is its block's finite difference (`SpinorVertex.propagator_ward`, `Loop... |
-| `PMKAutomaton.SectorBudget` | `Node.Action` | — | The aligned clock/capacity instance of PMAction's shared sector budget. |
+| `PMKAutomaton.SectorBudget` | `Node.Action` | — | The aligned clock/capacity instance of E8Action's shared sector budget. |
 | `PMKAutomaton.SectorCharge` | `Node.Constants` | library-cell mismatch | Internal-carrier axis/sign/type/charge readout and antipodal geometry. |
 | `PMKAutomaton.SectorDisturbance` | `Node.Substrate` | — | What the existing backgrounds do and do not count There is no selected background event train, occupied sector state and response contract attached to each aligned generation key. |
 | `PMKAutomaton.SectorPillars` | `Node.Constants` | library-cell mismatch | Typed sector screens and named physical survival inputs A candidate has one of the existing 16 channel labels, a nonzero generation key and an independent outer-wall label: 96 l... |
@@ -1422,75 +1422,75 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMKAutomaton.SpinRootFamily` | `Node.Substrate` | — | All covariant projector-supported root links for the constructed spin action The parameters are three two-wall seed matrices. |
 | `PMKAutomaton.SubstrateSchedule` | `Node.Action` | — | The substrate refresh before reference and particle execution Within the existing channel-serialization, gap-only reconstruction and clock-discriminant premises, the refresh has... |
 | `PMKAutomaton.TwoSiteHandoff` | `Node.Action` | — | A two-site handoff on the native carrier ports Sites 1 and 0 are the sender and receiver. |
-| `PMKAutomaton.TypedModes` | `Node.Substrate` | — | Typed modes on separate spacetime and internal D4 factors `Mode c` is the finite carrier-basis realization of Sites tensor InternalCarrier c tensor PMSubstrate.Generation. |
+| `PMKAutomaton.TypedModes` | `Node.Substrate` | — | Typed modes on separate spacetime and internal D4 factors `Mode c` is the finite carrier-basis realization of Sites tensor InternalCarrier c tensor E8Substrate.Generation. |
 | `PMKAutomaton.Values` | `Node.Constants` | library-cell mismatch | KAutomaton values The period is a substrate count. |
-| `PMKAutomaton.VertexTicks` | `Node.Substrate` | — | Toll frequency on the refresh's own labels System 2 prices Toll as the probability that a vertex transition keeps the defect (`PMSubstrate.PersistenceEvents.toll_persistence`). |
-| `PMKAutomaton.WallBridge` | `Node.Substrate` | — | Projector links, the domain-wall generator, and the remaining stabilizer test PMAction.WallRest owns the generic local-link and scaled-Hamiltonian algebra. |
+| `PMKAutomaton.VertexTicks` | `Node.Substrate` | — | Toll frequency on the refresh's own labels System 2 prices Toll as the probability that a vertex transition keeps the defect (`E8Substrate.PersistenceEvents.toll_persistence`). |
+| `PMKAutomaton.WallBridge` | `Node.Substrate` | — | Projector links, the domain-wall generator, and the remaining stabilizer test E8Action.WallRest owns the generic local-link and scaled-Hamiltonian algebra. |
 | `PMKAutomaton.WallCrossing` | `Node.Action` | — | Glue cosets are wall-crossing steps `ClockAlignment` computes the `D4` glue key `glueKey r = ((<r,a> + <r,c>) mod 2, (<r,a> + <r,beta>) mod 2)` and the clock signatures of its t... |
 | `PMKAutomaton.WallRestPhase` | `Node.Substrate` | — | Static reflecting walls: exact phase and turn normalizations Use the existing finite-ring shifts and the TwoStreamDispersion flip, with no additional reflection phase. |
-| `PMKAutomaton.WilsonRoots` | `Node.Substrate` | — | Wilson roots: the shared domain-wall Hamiltonian on the aligned geometry The link is the affine directional transport of PMAction.LocalUnitary.coefficient, not a second implemen... |
-| `PMSubstrate` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
-| `PMSubstrate.Address` | `E8.Substrate` | — | The additive address structure and the integral quadratic cost (S1) The substrate's state space is `ℤⁿ` carrying an integral symmetric quadratic cost. |
-| `PMSubstrate.CapacityBarbier` | `E8.Substrate` | — | Capacity: the largest boundary a causal cycle allows is `πΔ` A planar convex envelope is described by its support function `h(θ)`; its width in direction `θ` is `h(θ) + h(θ + π)... |
-| `PMSubstrate.CapacityEnvelope` | `E8.Substrate` | — | Capacity on convex envelopes `CapacityBarbier` bounds `∫₀^{2π} h` over all continuous `h` with every width `h θ + h (θ + π) ≤ Δ`. |
-| `PMSubstrate.CauchyPolygon` | `E8.Substrate` | — | Cauchy's formula for convex polygons, and the capacity bound on boundary length `CapacityBarbier` and `CapacityEnvelope` bound the support integral `∫₀^{2π} h`. |
-| `PMSubstrate.ChannelSymmetry` | `E8.Substrate` | — | The channel labels are uniform because the substrate's own symmetries act transitively `ClosureSymmetry.invariant_measure_uniform` assumes that every relabeling of a finite labe... |
-| `PMSubstrate.Channels` | `E8.Substrate` | — | Sectors and channels from the lattice * `e8_two_d4_sectors`: `E₈` contains two orthogonal `D₄` root sectors (Postulate B; the sector type `D₄` is forced among rank-4 root sector... |
-| `PMSubstrate.CircleLength` | `E8.Substrate` | — | The length of a circle The arc length of a curve is its variation `eVariationOn`: the supremum, over all partitions, of the total length of the inscribed polygon. |
-| `PMSubstrate.ClaimBoundary` | `E8.Substrate` | — | Paper I: exact boundary of the proposed persistence-to-vacuum claim This module does not define the philosophical word persistence so as to force E8. |
-| `PMSubstrate.ClassNumber` | `E8.Substrate` | — | Integration of the vendored class-number-one classification (`classification/`) with the scheduling argument. |
-| `PMSubstrate.CliffordSignature` | `E8.Substrate` | — | Algebraic signature dependence, without physical metric selection. |
-| `PMSubstrate.Clock` | `E8.Substrate` | — | The clock: integral binary forms and the period `Δ = \|D\|` Postulate (integral clock). |
-| `PMSubstrate.ClockPlane` | `E8.Substrate` | — | The clock as a substrate plane By Closure the clock is built from the substrate: its period lattice is the rank-2 sublattice `ℤu + ℤv` of the even substrate lattice. |
-| `PMSubstrate.ClockScale` | `E8.Substrate` | — | Root updates and physical time Delta counts root updates. |
-| `PMSubstrate.ClosureSymmetry` | `E8.Substrate` | — | Closure leaves no preferred label Under Closure nothing outside the substrate can single out a label. |
-| `PMSubstrate.Comparison` | `E8.Substrate` | — | Postulate R * `never_merge_iff_bijective`: on a finite state space, an update never merges two distinct states at any time iff it is bijective (Postulate R as an exact translati... |
-| `PMSubstrate.DefectDescription` | `E8.Substrate` | — | The defect's description * Description length 31 (`description_length`). |
-| `PMSubstrate.DerivedParameters` | `E8.Substrate` | — | The integer inputs of the index are forced `Impedance.baseline = ⟨D, Δ, ν, σ, χ⟩ = ⟨4, 43, 16, 5, 2⟩` was a typed-in parameter record. |
-| `PMSubstrate.Descartes` | `E8.Substrate` | — | Map and Governor: χ counts the boundary's full turns (Descartes / discrete Gauss–Bonnet) Model the defect boundary as a closed triangulated surface: `F` triangles, each with thr... |
-| `PMSubstrate.DiscriminantGroup` | `E8.Substrate` | — | The discriminant group has `\|det G\|` elements For a nondegenerate integral Gram matrix `G`, the discriminant group `ℤⁿ / Gℤⁿ` (the clock's state set, by Postulate CM) has exactl... |
-| `PMSubstrate.Distinctions` | `E8.Substrate` | — | Only distinctions cost A configuration assigns each site one of two states (`false` = vacuum-like, `true` = defect). |
-| `PMSubstrate.E8Invariants` | `E8.Substrate` | — | What the forced substrate itself provides Intrinsic counts of the forced structures — `E₈`, its two `D₄` sectors and the clock plane — computed without reference to the six-term... |
-| `PMSubstrate.E8Margin` | `E8.Substrate` | — | Substrate module. |
-| `PMSubstrate.E8Unique` | `E8.Substrate` | — | Uniqueness of E8 A positive-definite even unimodular integral Gram matrix of size 8 is integrally equivalent to the explicit E8 Gram matrix `PMSubstrate.Lattices.gram`. |
-| `PMSubstrate.E8Values` | `E8.Substrate` | — | Canonical E8 record values The forced substrate record `baseline` is the single source for the E8 values used by every later paper. |
-| `PMSubstrate.GenerationKeys` | `E8.Substrate` | — | Canonical D4 glue group, nonzero generation keys and their existing index chart. |
-| `PMSubstrate.Impedance` | `E8.Substrate` | — | The six-term index `impedance`: the expected transitions per cycle of a minimal defect, one term per pillar. |
-| `PMSubstrate.ImpedanceTerms` | `E8.Substrate` | — | Structural lemmas behind individual impedance terms These lemmas do not prove the full six-term law. |
-| `PMSubstrate.Lattices` | `E8.Substrate` | — | Explicit integral E8 and D4 ⊕ D4 coordinate models. |
-| `PMSubstrate.MainResult` | `E8.Substrate` | — | E8.Substrate: module role inferred from path and declarations; no module docstring. |
-| `PMSubstrate.MainTheorem` | `E8.Substrate` | — | Main theorem From the persistence postulates — the geometric postulates (`Vacuum.Geometric`), Economy (`Vacuum.Economical`), the sector postulate (`Vacuum.SectorPostulates`), th... |
-| `PMSubstrate.NetCost` | `E8.Substrate` | — | The vacuum ledger The event arithmetic (`prob`, `expected_count_linear`, `removal_subtracts`, `survival_factorizes`) is substrate-free and lives in `PersistenceMechanics.EventCo... |
-| `PMSubstrate.NetIndex` | `E8.Substrate` | — | The index as net transitions per cycle Every term is an expected number of transitions per cycle (`EventCount`), with one transition as the unit (Closure). |
-| `PMSubstrate.OccupancyCost` | `E8.Substrate` | — | Occupancy cost Unit convention: one event is one radian of rest phase per refresh (Delta ticks). |
-| `PMSubstrate.OrthogonalExchange` | `E8.Substrate` | — | Orthogonal exchange locality: checking the independent research proposal The evenness theorem is inspired by Claude's supplied research note. |
-| `PMSubstrate.Parity` | `E8.Substrate` | — | Norm parity The binary label `p(z) = Q(z) mod 2` of an integral quadratic form, and its additivity. |
-| `PMSubstrate.PersistenceCounts` | `E8.Substrate` | — | Persistence counts * State identity (`PersistenceMechanics.StateIdentity`). |
-| `PMSubstrate.PersistenceEvents` | `E8.Substrate` | — | What persists: legs, orientations and the correction terms Each remaining choice in the index is tested by asking what can persist. |
-| `PMSubstrate.PersistenceMaximin` | `E8.Substrate` | — | The uniform measure as the law that persists for every reference The correction terms are probabilities that a configuration returns to its reference. |
-| `PMSubstrate.PhysicalBridge` | `E8.Substrate` | — | Conditional physical bridges. |
-| `PMSubstrate.PillarValues` | `E8.Substrate` | — | Exact pillar values at the E8 baseline The Toll and Margin pillars of `impedance` at the E8 parameters, as exact rationals. |
-| `PMSubstrate.Postulates` | `E8.Substrate` | — | Independence of the lattice postulates Each of the postulates used to select E8 (positive-definite, even, unimodular, minimal rank) is needed: dropping any one of them admits a... |
-| `PMSubstrate.ProtocolToll` | `E8.Substrate` | — | Protocol and Toll as conditional constitutive laws. |
-| `PMSubstrate.RankEight` | `E8.Substrate` | — | E8.Substrate: module role inferred from path and declarations; no module docstring. |
-| `PMSubstrate.Readouts` | `E8.Substrate` | — | Derived readouts of the geometric index These are unit readouts built from `α⁻¹ = geometricIndex` and exact SI constants. |
-| `PMSubstrate.RequirementMap` | `E8.Substrate` | — | The requirement ↔ postulate ↔ theorem bridge `PersistenceMechanics.Requirements` names PM's three requirements, the six pillars, and the substrate-postulate readings (with the t... |
-| `PMSubstrate.SIUnits` | `E8.Substrate` | — | SI unit conversions (measured, not predicted) Every mass PM predicts is a pure number in units of the electron mass (`m_μ/m_e`, the quark masses, `G_F` in `m_e⁻²`, lifetimes in... |
-| `PMSubstrate.SamplingDynamics` | `E8.Substrate` | — | Sampling weights from specified finite dynamics Frequencies are equal-duration per-tick counts over one full orbit. |
-| `PMSubstrate.ScheduleReconstruction` | `E8.Substrate` | — | Scheduling from reconstruction The older scheduling route (`Scheduling`, `Selection`, `ClassNumber`, `Clock`, `MainResult`) takes the slot-level condition `NoAdjacentIdle` as a... |
-| `PMSubstrate.ScheduleReconstructionField` | `E8.Substrate` | — | `schedule_selects_43_of_field` with the serialization and `NoAdjacentIdle` hypotheses discharged from reconstruction (see `ScheduleReconstruction`). |
-| `PMSubstrate.Scheduling` | `E8.Substrate` | — | Finite scheduling consequences. |
-| `PMSubstrate.SchedulingComplete` | `E8.Substrate` | — | E8.Substrate: module role inferred from path and declarations; no module docstring. |
-| `PMSubstrate.Sectors` | `E8.Substrate` | — | Sector selection, channel count, and relational time * `sector_selection`: among the rank-4 simply-laced root lattices (`A₄`, `D₄`, `A₃A₁`, `A₂A₂`, `A₂A₁A₁`, `A₁⁴`), `D₄` is the... |
-| `PMSubstrate.Selection` | `E8.Substrate` | — | E8.Substrate: module role inferred from path and declarations; no module docstring. |
-| `PMSubstrate.SelfReadable` | `E8.Substrate` | — | One-bit self-readability of the closed substrate PM postulate (Closure + Conservation): every one-bit distinction of the complete substrate's state can be detected by a probe th... |
-| `PMSubstrate.ThetaE8` | `E8.Substrate` | — | The theta series of a rank-eight even unimodular lattice is `E₄` For a positive-definite even unimodular integral Gram matrix of size 8, the theta series `θ(τ) = ∑_z exp(π i τ z... |
-| `PMSubstrate.TollFilters` | `E8.Substrate` | — | Toll and Protocol share one residual address set The defect's embedding occupies `σ` of the `R_M` coordinate–phase addresses. |
-| `PMSubstrate.Translation` | `E8.Substrate` | — | Exact translations of the lattice postulates The lattice postulates are characterized by conditions stated directly in terms of the state sum `θ(τ) = ∑_{z} exp(π i τ Q(z))` of a... |
-| `PMSubstrate.TranslationD` | `E8.Substrate` | — | Postulate D as modular covariance For an integral positive-definite lattice, unimodularity (self-duality) is equivalent to the weight-`n/2` inversion law `θ(s) = s^{-n/2} θ(1/s)... |
-| `PMSubstrate.Vacuum` | `E8.Substrate` | — | The vacuum postulates and the main selection theorem A *substrate* is an integral symmetric quadratic cost on the address lattice `ℤⁿ`. |
-| `PMSubstrate.VacuumIndependence` | `E8.Substrate` | — | The vacuum postulates: equivalence and independence * `geometric_iff`: the geometric postulates hold exactly for positive-definite, even, unimodular, nonzero lattices. |
-| `PMSubstrate.Values` | `E8.Substrate` | — | PMSubstrate canonical values PMSubstrate canonical values. |
+| `PMKAutomaton.WilsonRoots` | `Node.Substrate` | — | Wilson roots: the shared domain-wall Hamiltonian on the aligned geometry The link is the affine directional transport of E8Action.LocalUnitary.coefficient, not a second implemen... |
+| `E8Substrate` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
+| `E8Substrate.Address` | `E8.Substrate` | — | The additive address structure and the integral quadratic cost (S1) The substrate's state space is `ℤⁿ` carrying an integral symmetric quadratic cost. |
+| `E8Substrate.CapacityBarbier` | `E8.Substrate` | — | Capacity: the largest boundary a causal cycle allows is `πΔ` A planar convex envelope is described by its support function `h(θ)`; its width in direction `θ` is `h(θ) + h(θ + π)... |
+| `E8Substrate.CapacityEnvelope` | `E8.Substrate` | — | Capacity on convex envelopes `CapacityBarbier` bounds `∫₀^{2π} h` over all continuous `h` with every width `h θ + h (θ + π) ≤ Δ`. |
+| `E8Substrate.CauchyPolygon` | `E8.Substrate` | — | Cauchy's formula for convex polygons, and the capacity bound on boundary length `CapacityBarbier` and `CapacityEnvelope` bound the support integral `∫₀^{2π} h`. |
+| `E8Substrate.ChannelSymmetry` | `E8.Substrate` | — | The channel labels are uniform because the substrate's own symmetries act transitively `ClosureSymmetry.invariant_measure_uniform` assumes that every relabeling of a finite labe... |
+| `E8Substrate.Channels` | `E8.Substrate` | — | Sectors and channels from the lattice * `e8_two_d4_sectors`: `E₈` contains two orthogonal `D₄` root sectors (Postulate B; the sector type `D₄` is forced among rank-4 root sector... |
+| `E8Substrate.CircleLength` | `E8.Substrate` | — | The length of a circle The arc length of a curve is its variation `eVariationOn`: the supremum, over all partitions, of the total length of the inscribed polygon. |
+| `E8Substrate.ClaimBoundary` | `E8.Substrate` | — | Paper I: exact boundary of the proposed persistence-to-vacuum claim This module does not define the philosophical word persistence so as to force E8. |
+| `E8Substrate.ClassNumber` | `E8.Substrate` | — | Integration of the vendored class-number-one classification (`classification/`) with the scheduling argument. |
+| `E8Substrate.CliffordSignature` | `E8.Substrate` | — | Algebraic signature dependence, without physical metric selection. |
+| `E8Substrate.Clock` | `E8.Substrate` | — | The clock: integral binary forms and the period `Δ = \|D\|` Postulate (integral clock). |
+| `E8Substrate.ClockPlane` | `E8.Substrate` | — | The clock as a substrate plane By Closure the clock is built from the substrate: its period lattice is the rank-2 sublattice `ℤu + ℤv` of the even substrate lattice. |
+| `E8Substrate.ClockScale` | `E8.Substrate` | — | Root updates and physical time Delta counts root updates. |
+| `E8Substrate.ClosureSymmetry` | `E8.Substrate` | — | Closure leaves no preferred label Under Closure nothing outside the substrate can single out a label. |
+| `E8Substrate.Comparison` | `E8.Substrate` | — | Postulate R * `never_merge_iff_bijective`: on a finite state space, an update never merges two distinct states at any time iff it is bijective (Postulate R as an exact translati... |
+| `E8Substrate.DefectDescription` | `E8.Substrate` | — | The defect's description * Description length 31 (`description_length`). |
+| `E8Substrate.DerivedParameters` | `E8.Substrate` | — | The integer inputs of the index are forced `Impedance.baseline = ⟨D, Δ, ν, σ, χ⟩ = ⟨4, 43, 16, 5, 2⟩` was a typed-in parameter record. |
+| `E8Substrate.Descartes` | `E8.Substrate` | — | Map and Governor: χ counts the boundary's full turns (Descartes / discrete Gauss–Bonnet) Model the defect boundary as a closed triangulated surface: `F` triangles, each with thr... |
+| `E8Substrate.DiscriminantGroup` | `E8.Substrate` | — | The discriminant group has `\|det G\|` elements For a nondegenerate integral Gram matrix `G`, the discriminant group `ℤⁿ / Gℤⁿ` (the clock's state set, by Postulate CM) has exactl... |
+| `E8Substrate.Distinctions` | `E8.Substrate` | — | Only distinctions cost A configuration assigns each site one of two states (`false` = vacuum-like, `true` = defect). |
+| `E8Substrate.E8Invariants` | `E8.Substrate` | — | What the forced substrate itself provides Intrinsic counts of the forced structures — `E₈`, its two `D₄` sectors and the clock plane — computed without reference to the six-term... |
+| `E8Substrate.E8Margin` | `E8.Substrate` | — | Substrate module. |
+| `E8Substrate.E8Unique` | `E8.Substrate` | — | Uniqueness of E8 A positive-definite even unimodular integral Gram matrix of size 8 is integrally equivalent to the explicit E8 Gram matrix `E8Substrate.Lattices.gram`. |
+| `E8Substrate.E8Values` | `E8.Substrate` | — | Canonical E8 record values The forced substrate record `baseline` is the single source for the E8 values used by every later paper. |
+| `E8Substrate.GenerationKeys` | `E8.Substrate` | — | Canonical D4 glue group, nonzero generation keys and their existing index chart. |
+| `E8Substrate.Impedance` | `E8.Substrate` | — | The six-term index `impedance`: the expected transitions per cycle of a minimal defect, one term per pillar. |
+| `E8Substrate.ImpedanceTerms` | `E8.Substrate` | — | Structural lemmas behind individual impedance terms These lemmas do not prove the full six-term law. |
+| `E8Substrate.Lattices` | `E8.Substrate` | — | Explicit integral E8 and D4 ⊕ D4 coordinate models. |
+| `E8Substrate.MainResult` | `E8.Substrate` | — | E8.Substrate: module role inferred from path and declarations; no module docstring. |
+| `E8Substrate.MainTheorem` | `E8.Substrate` | — | Main theorem From the persistence postulates — the geometric postulates (`Vacuum.Geometric`), Economy (`Vacuum.Economical`), the sector postulate (`Vacuum.SectorPostulates`), th... |
+| `E8Substrate.NetCost` | `E8.Substrate` | — | The vacuum ledger The event arithmetic (`prob`, `expected_count_linear`, `removal_subtracts`, `survival_factorizes`) is substrate-free and lives in `PersistenceMechanics.EventCo... |
+| `E8Substrate.NetIndex` | `E8.Substrate` | — | The index as net transitions per cycle Every term is an expected number of transitions per cycle (`EventCount`), with one transition as the unit (Closure). |
+| `E8Substrate.OccupancyCost` | `E8.Substrate` | — | Occupancy cost Unit convention: one event is one radian of rest phase per refresh (Delta ticks). |
+| `E8Substrate.OrthogonalExchange` | `E8.Substrate` | — | Orthogonal exchange locality: checking the independent research proposal The evenness theorem is inspired by Claude's supplied research note. |
+| `E8Substrate.Parity` | `E8.Substrate` | — | Norm parity The binary label `p(z) = Q(z) mod 2` of an integral quadratic form, and its additivity. |
+| `E8Substrate.PersistenceCounts` | `E8.Substrate` | — | Persistence counts * State identity (`PersistenceMechanics.StateIdentity`). |
+| `E8Substrate.PersistenceEvents` | `E8.Substrate` | — | What persists: legs, orientations and the correction terms Each remaining choice in the index is tested by asking what can persist. |
+| `E8Substrate.PersistenceMaximin` | `E8.Substrate` | — | The uniform measure as the law that persists for every reference The correction terms are probabilities that a configuration returns to its reference. |
+| `E8Substrate.PhysicalBridge` | `E8.Substrate` | — | Conditional physical bridges. |
+| `E8Substrate.PillarValues` | `E8.Substrate` | — | Exact pillar values at the E8 baseline The Toll and Margin pillars of `impedance` at the E8 parameters, as exact rationals. |
+| `E8Substrate.Postulates` | `E8.Substrate` | — | Independence of the lattice postulates Each of the postulates used to select E8 (positive-definite, even, unimodular, minimal rank) is needed: dropping any one of them admits a... |
+| `E8Substrate.ProtocolToll` | `E8.Substrate` | — | Protocol and Toll as conditional constitutive laws. |
+| `E8Substrate.RankEight` | `E8.Substrate` | — | E8.Substrate: module role inferred from path and declarations; no module docstring. |
+| `E8Substrate.Readouts` | `E8.Substrate` | — | Derived readouts of the geometric index These are unit readouts built from `α⁻¹ = geometricIndex` and exact SI constants. |
+| `E8Substrate.RequirementMap` | `E8.Substrate` | — | The requirement ↔ postulate ↔ theorem bridge `PersistenceMechanics.Requirements` names PM's three requirements, the six pillars, and the substrate-postulate readings (with the t... |
+| `E8Substrate.SIUnits` | `E8.Substrate` | — | SI unit conversions (measured, not predicted) Every mass PM predicts is a pure number in units of the electron mass (`m_μ/m_e`, the quark masses, `G_F` in `m_e⁻²`, lifetimes in... |
+| `E8Substrate.SamplingDynamics` | `E8.Substrate` | — | Sampling weights from specified finite dynamics Frequencies are equal-duration per-tick counts over one full orbit. |
+| `E8Substrate.ScheduleReconstruction` | `E8.Substrate` | — | Scheduling from reconstruction The older scheduling route (`Scheduling`, `Selection`, `ClassNumber`, `Clock`, `MainResult`) takes the slot-level condition `NoAdjacentIdle` as a... |
+| `E8Substrate.ScheduleReconstructionField` | `E8.Substrate` | — | `schedule_selects_43_of_field` with the serialization and `NoAdjacentIdle` hypotheses discharged from reconstruction (see `ScheduleReconstruction`). |
+| `E8Substrate.Scheduling` | `E8.Substrate` | — | Finite scheduling consequences. |
+| `E8Substrate.SchedulingComplete` | `E8.Substrate` | — | E8.Substrate: module role inferred from path and declarations; no module docstring. |
+| `E8Substrate.Sectors` | `E8.Substrate` | — | Sector selection, channel count, and relational time * `sector_selection`: among the rank-4 simply-laced root lattices (`A₄`, `D₄`, `A₃A₁`, `A₂A₂`, `A₂A₁A₁`, `A₁⁴`), `D₄` is the... |
+| `E8Substrate.Selection` | `E8.Substrate` | — | E8.Substrate: module role inferred from path and declarations; no module docstring. |
+| `E8Substrate.SelfReadable` | `E8.Substrate` | — | One-bit self-readability of the closed substrate PM postulate (Closure + Conservation): every one-bit distinction of the complete substrate's state can be detected by a probe th... |
+| `E8Substrate.ThetaE8` | `E8.Substrate` | — | The theta series of a rank-eight even unimodular lattice is `E₄` For a positive-definite even unimodular integral Gram matrix of size 8, the theta series `θ(τ) = ∑_z exp(π i τ z... |
+| `E8Substrate.TollFilters` | `E8.Substrate` | — | Toll and Protocol share one residual address set The defect's embedding occupies `σ` of the `R_M` coordinate–phase addresses. |
+| `E8Substrate.Translation` | `E8.Substrate` | — | Exact translations of the lattice postulates The lattice postulates are characterized by conditions stated directly in terms of the state sum `θ(τ) = ∑_{z} exp(π i τ Q(z))` of a... |
+| `E8Substrate.TranslationD` | `E8.Substrate` | — | Postulate D as modular covariance For an integral positive-definite lattice, unimodularity (self-duality) is equivalent to the weight-`n/2` inversion law `θ(s) = s^{-n/2} θ(1/s)... |
+| `E8Substrate.Vacuum` | `E8.Substrate` | — | The vacuum postulates and the main selection theorem A *substrate* is an integral symmetric quadratic cost on the address lattice `ℤⁿ`. |
+| `E8Substrate.VacuumIndependence` | `E8.Substrate` | — | The vacuum postulates: equivalence and independence * `geometric_iff`: the geometric postulates hold exactly for positive-definite, even, unimodular, nonzero lattices. |
+| `E8Substrate.Values` | `E8.Substrate` | — | E8Substrate canonical values E8Substrate canonical values. |
 | `PersistenceMechanics` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
 | `PersistenceMechanics.Accounting` | `Generic` | — | Ratios of aggregate work correspond to work-weighted individual ratios. |
 | `PersistenceMechanics.BranchPricing` | `Generic` | — | Dropping or carrying a branch that does not close in time A record runs one transition per tick. |

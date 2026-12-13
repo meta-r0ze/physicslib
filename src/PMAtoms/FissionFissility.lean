@@ -33,7 +33,7 @@ theorem fissionFissilityCost_eq (p : Nuclide) :
     fissionFissilityCost p =
       1849 / 27 - 10 * (((p.Z : ℝ) ^ 2 / ((p.Z + p.N : Nat) : ℝ)) - 39) := by
   unfold fissionFissilityCost
-  norm_num [Δ, ν, D, σ, χ, PMSubstrate.baseline]
+  norm_num [Δ, ν, D, σ, χ, E8Substrate.baseline]
 
 /-- Asymmetric-fragment shell correction above `N=152`. -/
 def fissionShellCorrection (p : Nuclide) : ℝ :=
@@ -74,14 +74,14 @@ def fissionFissilitySlope : ℝ := (σ : ℝ) * (χ : ℝ)
 
 theorem fissionFissilitySlope_eq : fissionFissilitySlope = 10 := by
   unfold fissionFissilitySlope
-  norm_num [σ, χ, PMSubstrate.baseline]
+  norm_num [σ, χ, E8Substrate.baseline]
 
 /-- E8 fissility threshold `Δ−D`. -/
 def fissionFissilityThreshold : ℝ := ((Δ - D : Nat) : ℝ)
 
 theorem fissionFissilityThreshold_eq : fissionFissilityThreshold = 39 := by
   unfold fissionFissilityThreshold
-  norm_num [Δ, D, PMSubstrate.baseline]
+  norm_num [Δ, D, E8Substrate.baseline]
 
 /-- E8 asymmetric-fragment shell weight. -/
 def fissionFragmentShellWeight : ℝ := shellWeight

@@ -1,6 +1,6 @@
 import PMElementaryParticles.ControlledGluedRegister
 import PMElementaryParticles.HeavyFlipControl
-import PMSubstrate.Channels
+import E8Substrate.Channels
 
 /-!
 # Record bits as signed-axis coordinates
@@ -12,7 +12,7 @@ colour axes.  `HeavyFlipControl.labelRecord` is `(axis = 0, sign = 1)`.
 
 This is a verified coordinate statement about the finite packet code.  It does
 **not** by itself identify the eight `labelIndex` values with the eight minimal
-vectors of a `D₄` glue class: `PMSubstrate.Channels` proves each nontrivial
+vectors of a `D₄` glue class: `E8Substrate.Channels` proves each nontrivial
 class has eight minimal vectors, but no theorem supplies the bijection between
 `Fin 8` here and those vectors.  The missing map is named in the docs.
 -/
@@ -20,7 +20,7 @@ class has eight minimal vectors, but no theorem supplies the bijection between
 noncomputable section
 namespace PMElementaryParticles.RecordCoordinates
 
-open PMConstants.PacketGaugeActions
+open E8Constants.PacketGaugeActions
 open PMElementaryParticles.ControlledGluedRegister
 open PMElementaryParticles.HeavyFlipControl
 

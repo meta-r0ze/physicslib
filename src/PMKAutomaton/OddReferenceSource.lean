@@ -1,5 +1,5 @@
 import PMKAutomaton.OpenHandoff
-import PMAction.StateIdentification
+import E8Action.StateIdentification
 
 /-! Antipodal-odd record-port sources and conditional incoming supply.
 The four internal coordinate modes encode live/record ports, not spacetime
@@ -11,7 +11,7 @@ The rest line hamiltonian 0 δ is the aligned-root line at rest (`RootFermion.ro
 noncomputable section
 namespace PMKAutomaton.OddReferenceSource
 
-open Matrix PMAction
+open Matrix E8Action
 open scoped Matrix.Norms.Operator
 
 abbrev Carrier := ActualRootRepair.C

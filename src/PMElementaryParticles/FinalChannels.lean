@@ -8,7 +8,7 @@ tensored with a label, a carrier of the other `D₄` factor. In the vector frame
 a sign: axis `0` is the lepton axis, axes `1, 2, 3` are the colours, and the
 sign is the doublet. The weak event acts on the label as its antipode, which keeps the axis and flips
 the sign (`GluedRegister.neg_class`, `neg_ne`); on the wire mode it acts as the native charged current
-(`PMAction.NativeExternal.native_current`). The label's charge is its base protocol's
+(`E8Action.NativeExternal.native_current`). The label's charge is its base protocol's
 (`PMElementaryParticles.ProtocolInventory.BaseProtocol.charge`).
 
 * `flip_charge`: the weak flip changes the charge by exactly one unit on every label (`+1` from a
@@ -41,7 +41,7 @@ def flip (x : Label) : Label := (x.1, !x.2)
 
 theorem flip_charge : ∀ x : Label, charge x - charge (flip x) = if x.2 then 1 else -1 := by
   rintro ⟨a, s⟩
-  fin_cases a <;> cases s <;> norm_num [charge, base, flip, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
+  fin_cases a <;> cases s <;> norm_num [charge, base, flip, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign]
 
 theorem flip_flip (x : Label) : flip (flip x) = x := by simp [flip]
 
@@ -49,7 +49,7 @@ theorem flip_flip (x : Label) : flip (flip x) = x := by simp [flip]
 theorem pair_conserves_iff : ∀ x y : Label,
     charge (flip x) + (charge y - charge (flip y)) = charge x ↔ y.2 = x.2 := by
   rintro ⟨a, s⟩ ⟨b, t⟩
-  fin_cases a <;> fin_cases b <;> cases s <;> cases t <;> norm_num [charge, base, flip, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
+  fin_cases a <;> fin_cases b <;> cases s <;> cases t <;> norm_num [charge, base, flip, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign]
 
 /-- The emitted labels for a parent of sign `σ`. -/
 def pairs (σ : Bool) : Finset Label := Finset.univ.filter fun y => y.2 = σ

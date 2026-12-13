@@ -32,5 +32,5 @@ When the hadron spectral function exists, read the muon midpoint residual as a t
 - **`c3` error**: `X3 = −18.3 ± 1.6` (arXiv:2607.02657 eq. 10) is the numerical uncertainty of one
   integral. Tighten if a newer evaluation appears.
 
-Related outside Decay: PMAction's polarization continuum matching (B1, B6) and PMConstants' W/Z
+Related outside Decay: E8Action's polarization continuum matching (B1, B6) and E8Constants' W/Z
 remainder (about `+0.009` in `Δr`) use the same machinery at one loop.

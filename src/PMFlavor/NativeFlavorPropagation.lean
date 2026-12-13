@@ -1,12 +1,12 @@
-import PMAction.FlavorWallReduction
-import PMAction.FlavorEvolution
+import E8Action.FlavorWallReduction
+import E8Action.FlavorEvolution
 import PMFlavor.MassMixing
-import PMAction.IsometricDynamics
+import E8Action.IsometricDynamics
 
 /-! Abstract wall-eigenmode preparation with an independent record amplitude. The obsolete encoded internal-axis evolution is deleted. Generic IsometricDynamics and FlavorEvolution remain canonical. -/
 noncomputable section
 namespace PMFlavor.NativeFlavorPropagation
-open Matrix PMAction
+open Matrix E8Action
 variable {f r : Type*} [Fintype f] [DecidableEq f] [Fintype r] [DecidableEq r]
 abbrev Modes := FlavorWallReduction.Ix f
 def preparation (Ψ : Matrix (Modes (f := f)) (Fin 3) ℂ) (ρ : r → ℂ) :

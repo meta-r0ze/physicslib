@@ -58,7 +58,7 @@ Two CKM readings are kept, neither canonical: the undressed first row
 noncomputable section
 namespace PMHadronsDecay.TauHadronic
 
-open PMAction.LoopSeries
+open E8Action.LoopSeries
 open PMFlavor.Values
 
 /-! ## The strange mass at the tau scale -/

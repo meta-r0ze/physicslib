@@ -100,7 +100,7 @@ The implemented laws and stationary-part attachment are in OVERVIEW and
 - Derive the part-to-stream map and the cost of holding it. Connect FC's boundary streams and
   BoundaryHolonomyOwnsPath to WallRestPhase.StreamBinding and an admitted common clock.
   Establish physical direction-register occupation, and the joint spin/readout interpretation
-  required by PMAction's PairSubRecord. Finite stream returns and direction cardinalities alone
+  required by E8Action's PairSubRecord. Finite stream returns and direction cardinalities alone
   do not price occupied service or prove independent pair records.
 
 

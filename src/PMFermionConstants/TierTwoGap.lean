@@ -10,7 +10,7 @@ fresh coordinate at tier two (`A_has_no_fresh_two`). A tier-two record keeps A's
 noncomputable section
 namespace PMFermionConstants.TierTwoGap
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values SupportDimension CorrectionsII BoundaryCredits
+open Finset E8Substrate E8Substrate.E8Values SupportDimension CorrectionsII BoundaryCredits
 
 def AIncrement (n : ℕ) : Finset Coordinate := earliest n\boundaries
 

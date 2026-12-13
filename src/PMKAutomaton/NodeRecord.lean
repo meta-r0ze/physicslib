@@ -1,4 +1,4 @@
-import PMAction.Measurement
+import E8Action.Measurement
 import Mathlib
 
 /-!
@@ -14,7 +14,7 @@ registration tolerance.
 
 noncomputable section
 namespace PMKAutomaton.NodeRecord
-open Matrix PMAction.Measurement
+open Matrix E8Action.Measurement
 
 /-- The Born weight of branch `j` in row `g` of a unitary transfer. -/
 def branchWeight (U : Matrix (Fin 3) (Fin 3) ℂ) (g j : Fin 3) : ℝ :=

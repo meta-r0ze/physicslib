@@ -1,6 +1,6 @@
 import PMFermionConstants.LeadingMultiplicity
 import PMFermionConstants.SectorLedger
-import PMSubstrate.DerivedParameters
+import E8Substrate.DerivedParameters
 /-!
 # Geometric support typing: exclusions are not occupation laws
 
@@ -23,8 +23,8 @@ not follow from support dimension alone. No declared multiplicity is used.
 noncomputable section
 namespace PMFermionConstants.SupportDimension
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values
-open PMConstants.RegulatoryLabels PMSubstrate.ImpedanceTerms
+open Finset E8Substrate E8Substrate.E8Values
+open E8Constants.RegulatoryLabels E8Substrate.ImpedanceTerms
 open LeadingMultiplicity
 
 /-- Equalities from the existing signature and boundary postulates. -/

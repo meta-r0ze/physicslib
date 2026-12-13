@@ -1,6 +1,6 @@
 import PMFlavor.MassTermLaw
 import PMFlavor.AllRootRestoration
-import PMConstants.CarrierActions
+import E8Constants.CarrierActions
 
 /-!
 # The lepton-axis event restriction, derived from reference maintenance
@@ -64,8 +64,8 @@ gauge repair*; arbitrary coherent updates remain outside its scope.
 
 namespace PMFlavor.LeptonAxisRestriction
 
-open PMConstants.CarrierActions PMConstants.CarrierRepresentation PMConstants.RequirementTable
-open PMAction.CarrierEvents PMSubstrate.ChannelSymmetry PMSubstrate.Channels PMFlavor.MassTermLaw
+open E8Constants.CarrierActions E8Constants.CarrierRepresentation E8Constants.RequirementTable
+open E8Action.CarrierEvents E8Substrate.ChannelSymmetry E8Substrate.Channels PMFlavor.MassTermLaw
 
 /-! ## Pointwise lattice facts -/
 
@@ -193,7 +193,7 @@ lepton-axis class-`1` minimal vectors onto colour axes.** This generalizes
 both signs. -/
 theorem norm2_root_moves_lepton (r : V4) (hr : dot4 r r = 2) (h0 : r 0 ≠ 0)
     (y : V4) (hclass : glueClass y = 1) (hn : norm4 y = 4) (hy0 : y 0 ≠ 0) :
-    PMSubstrate.ChannelSymmetry.refl r y 0 = 0 ∧ PMSubstrate.ChannelSymmetry.refl r y ≠ 0 := by
+    E8Substrate.ChannelSymmetry.refl r y 0 = 0 ∧ E8Substrate.ChannelSymmetry.refl r y ≠ 0 := by
   obtain ⟨hy0v, hy1, hy2, hy3⟩ := class1_lepton_form y hclass hn hy0
   have hb := sq_le_two (r 0) (by
     have h1 := coord_sq_le r 0
@@ -215,7 +215,7 @@ theorem norm2_root_moves_lepton (r : V4) (hr : dot4 r r = 2) (h0 : r 0 ≠ 0)
     · rw [h1]; rcases hy0v with hy | hy <;> rw [hy] <;> norm_num
     · rw [h1]; rcases hy0v with hy | hy <;> rw [hy] <;> norm_num
   · intro hzero
-    have h4 : norm4 (PMSubstrate.ChannelSymmetry.refl r y) = 4 := by rw [refl_norm r y hr]; exact hn
+    have h4 : norm4 (E8Substrate.ChannelSymmetry.refl r y) = 4 := by rw [refl_norm r y hr]; exact hn
     rw [hzero] at h4
     simp [norm4] at h4
 
@@ -235,7 +235,7 @@ private lemma half_axis_root (R : V4) (hR : R ∈ roots) (h0 : R 0 ≠ 0) :
 carriers onto colour axes.** -/
 theorem axis_root_moves_lepton (R : V4) (hR : R ∈ roots) (h0 : R 0 ≠ 0)
     (v : Carrier 0) (hv : onLepton v = true) :
-    PMSubstrate.ChannelSymmetry.refl (half R) (vector v) 0 = 0 ∧ PMSubstrate.ChannelSymmetry.refl (half R) (vector v) ≠ 0 := by
+    E8Substrate.ChannelSymmetry.refl (half R) (vector v) 0 = 0 ∧ E8Substrate.ChannelSymmetry.refl (half R) (vector v) ≠ 0 := by
   obtain ⟨hr2, h0'⟩ := half_axis_root R hR h0
   exact norm2_root_moves_lepton (half R) hr2 h0' (vector v)
     (by obtain ⟨hc, _⟩ := vector_properties v; rw [hc]; norm_num [classLabel])
@@ -302,7 +302,7 @@ theorem repair_cannot_restore (rep : Equiv.Perm Packet)
 lepton reference packet off the `L` type.** -/
 theorem event_breaks_type (E : Equiv.Perm Packet) (r : V4)
     (hr : dot4 r r = 2) (h0 : r 0 ≠ 0) (v : Carrier 0) (hv : onLepton v = true)
-    (hE : vector (carried (E (Sum.inl v))) = PMSubstrate.ChannelSymmetry.refl r (vector v)) :
+    (hE : vector (carried (E (Sum.inl v))) = E8Substrate.ChannelSymmetry.refl r (vector v)) :
     channelType (E (Sum.inl v)) ≠ Ty.L := by
   obtain ⟨hzero, _⟩ := norm2_root_moves_lepton r hr h0 (vector v)
     (by obtain ⟨hc, _⟩ := vector_properties v; rw [hc]; norm_num [classLabel])
@@ -315,7 +315,7 @@ theorem event_breaks_type (E : Equiv.Perm Packet) (r : V4)
     rw [h] at hE
     simp only [carried, Sum.elim_inl, id_eq] at hE
     have hw0 : vector w 0 = 0 := by
-      have h2 : vector w = PMSubstrate.ChannelSymmetry.refl r (vector v) := hE
+      have h2 : vector w = E8Substrate.ChannelSymmetry.refl r (vector v) := hE
       rw [h2]; exact hzero
     have hon : onLepton w = false := by
       show decide (vector w 0 ≠ 0) = false
@@ -328,7 +328,7 @@ theorem event_breaks_type (E : Equiv.Perm Packet) (r : V4)
     rw [h] at hE
     simp only [carried, Sum.elim_inr] at hE
     have hw0 : vector w 0 = 0 := by
-      have h2 : vector w = PMSubstrate.ChannelSymmetry.refl r (vector v) := hE
+      have h2 : vector w = E8Substrate.ChannelSymmetry.refl r (vector v) := hE
       rw [h2]; exact hzero
     have hon : onLepton w = false := by
       show decide (vector w 0 ≠ 0) = false
@@ -342,7 +342,7 @@ theorem event_breaks_type (E : Equiv.Perm Packet) (r : V4)
 packet off the `L` type.** -/
 theorem axis_event_breaks_type (E : Equiv.Perm Packet) (R : V4)
     (hR : R ∈ roots) (h0 : R 0 ≠ 0) (v : Carrier 0) (hv : onLepton v = true)
-    (hE : vector (carried (E (Sum.inl v))) = PMSubstrate.ChannelSymmetry.refl (half R) (vector v)) :
+    (hE : vector (carried (E (Sum.inl v))) = E8Substrate.ChannelSymmetry.refl (half R) (vector v)) :
     channelType (E (Sum.inl v)) ≠ Ty.L := by
   obtain ⟨hr2, h0'⟩ := half_axis_root R hR h0
   exact event_breaks_type E (half R) hr2 h0' v hv hE
@@ -389,7 +389,7 @@ theorem cycle_root_axis_zero
     (hrestore : rep (E ref) = ref)
     (href : channelType ref = Ty.L)
     (R : V4) (hR : R ∈ roots)
-    (hE : vector (carried (E ref)) = PMSubstrate.ChannelSymmetry.refl (half R) (vector (carried ref))) :
+    (hE : vector (carried (E ref)) = E8Substrate.ChannelSymmetry.refl (half R) (vector (carried ref))) :
     R 0 = 0 := by
   by_contra h0
   obtain ⟨v, hvrfl, hv⟩ := reference_is_left_lepton ref href
@@ -410,7 +410,7 @@ carrier.** For an event realizing the reflection in a declared root `r` with
 `r 0 = 0`, each carrier's lepton coordinate is unchanged
 (`MassTermLaw.colour_root_keeps_axis`), and `bl` depends only on it. -/
 theorem event_bl_left (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
-    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inl v))) = PMSubstrate.ChannelSymmetry.refl r (vector v))
+    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inl v))) = E8Substrate.ChannelSymmetry.refl r (vector v))
     (v : Carrier 0) :
     bl (carried (E (Sum.inl v))) = bl v := by
   have hc : vector (carried (E (Sum.inl v))) 0 = vector v 0 := by
@@ -424,7 +424,7 @@ theorem event_bl_left (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
 /-- The right-sector version: an admissible event preserves the `B - L` charge
 of every right-sector carrier, in particular of the sterile `ν_R` carriers. -/
 theorem event_bl_right (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
-    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inr v))) = PMSubstrate.ChannelSymmetry.refl r (vector v))
+    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inr v))) = E8Substrate.ChannelSymmetry.refl r (vector v))
     (v : Carrier 0) :
     bl (carried (E (Sum.inr v))) = bl v := by
   have hc : vector (carried (E (Sum.inr v))) 0 = vector v 0 := by
@@ -439,7 +439,7 @@ theorem event_bl_right (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
 performs the lepton-to-colour move that `MassTermLaw.reflect_moves_lepton_axis`
 exhibits for the unrestricted sample event. -/
 theorem lepton_stays (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
-    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inl v))) = PMSubstrate.ChannelSymmetry.refl r (vector v))
+    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inl v))) = E8Substrate.ChannelSymmetry.refl r (vector v))
     (v : Carrier 0) (hv : onLepton v = true) :
     onLepton (carried (E (Sum.inl v))) = true := by
   have hc : vector (carried (E (Sum.inl v))) 0 = vector v 0 := by
@@ -456,7 +456,7 @@ theorem lepton_stays (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
 
 /-- Colour-axis carriers stay off the lepton axis in the right sector. -/
 theorem colour_stays (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
-    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inr v))) = PMSubstrate.ChannelSymmetry.refl r (vector v))
+    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inr v))) = E8Substrate.ChannelSymmetry.refl r (vector v))
     (v : Carrier 0) (hv : onLepton v = false) :
     onLepton (carried (E (Sum.inr v))) = false := by
   have hc : vector (carried (E (Sum.inr v))) 0 = vector v 0 := by
@@ -471,7 +471,7 @@ pair's `B - L` sum is preserved, while the sterile bilinear requires the sum
 `-2` of two lepton-axis carriers (`MassTermLaw.majorana_bl`); a pair starting
 at a different sum never reaches it. -/
 theorem sterile_pairing_preserved (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
-    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inr v))) = PMSubstrate.ChannelSymmetry.refl r (vector v))
+    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inr v))) = E8Substrate.ChannelSymmetry.refl r (vector v))
     (v w : Carrier 0) :
     bl (carried (E (Sum.inr v))) + bl (carried (E (Sum.inr w))) = bl v + bl w := by
   rw [event_bl_right E r hr0 hE v, event_bl_right E r hr0 hE w]
@@ -480,13 +480,13 @@ theorem sterile_pairing_preserved (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 
 admissible event maps them onto the sterile `ν_R ν_R` pairing, whose sum is
 `-2`. -/
 theorem colour_pair_stays (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
-    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inr v))) = PMSubstrate.ChannelSymmetry.refl r (vector v))
+    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inr v))) = E8Substrate.ChannelSymmetry.refl r (vector v))
     (v w : Carrier 0) (hv : onLepton v = false) (hw : onLepton w = false) :
     bl (carried (E (Sum.inr v))) + bl (carried (E (Sum.inr w))) = 2 / 3 := by
   rw [sterile_pairing_preserved E r hr0 hE v w]
   unfold bl
   simp only [hv, hw]
-  norm_num [PMConstants.CarrierRepresentation.blAxis]
+  norm_num [E8Constants.CarrierRepresentation.blAxis]
 
 /-- **Word version on the declared six-root alphabet**: every admitted word
 preserves each class-`0` carrier's `B - L` charge
@@ -512,10 +512,10 @@ def sampleEvent : Equiv.Perm Packet :=
 
 /-- The sample event realizes the declared norm-two root `e0 - e1`. -/
 theorem sample_carrier_action (v : Carrier 0) :
-    vector (reflect 0 v) = PMSubstrate.ChannelSymmetry.refl root (vector v) := by
+    vector (reflect 0 v) = E8Substrate.ChannelSymmetry.refl root (vector v) := by
   rw [reflection_formula v]
   ext i
-  simp only [PMSubstrate.ChannelSymmetry.refl, dot4, Fin.sum_univ_four, Pi.sub_apply, Pi.smul_apply,
+  simp only [E8Substrate.ChannelSymmetry.refl, dot4, Fin.sum_univ_four, Pi.sub_apply, Pi.smul_apply,
     smul_eq_mul]
   fin_cases i <;> simp [root]
 
@@ -593,8 +593,8 @@ theorems (`event_bl_right`, `colour_stays`, `sterile_pairing_preserved`,
 sectors, i.e. on `Sum.inl v` and `Sum.inr v` for every `v : Carrier 0`.
 -/
 def diagonal_event (E : Equiv.Perm Packet) (R : V4) : Prop := ∀ (v : Carrier 0),
-    vector (carried (E (Sum.inl v))) = PMSubstrate.ChannelSymmetry.refl (half R) (vector v) ∧
-    vector (carried (E (Sum.inr v))) = PMSubstrate.ChannelSymmetry.refl (half R) (vector v)
+    vector (carried (E (Sum.inl v))) = E8Substrate.ChannelSymmetry.refl (half R) (vector v) ∧
+    vector (carried (E (Sum.inr v))) = E8Substrate.ChannelSymmetry.refl (half R) (vector v)
 
 theorem diagonal_cycle_root_axis_zero
     (E rep : Equiv.Perm Packet) (ref : Packet)
@@ -637,11 +637,11 @@ The `B − L` charge of every lepton-axis carrier is preserved by admissible eve
 The Dirac term starts at a different `B − L` sum (`dirac = 1`, `Majorana = −2`). -/
 theorem dirac_survival_active_majana_unreachable
     (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
-    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inl v))) = PMSubstrate.ChannelSymmetry.refl r (vector v))
+    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inl v))) = E8Substrate.ChannelSymmetry.refl r (vector v))
     (v w : Carrier 0) (hv : onLepton v = true) (hw : onLepton w = true) :
     bl (carried (E (Sum.inl v))) + bl (carried (E (Sum.inl w))) = -2 := by
-  have hl : bl v = -1 := by simp [bl, PMConstants.CarrierRepresentation.blAxis, hv]
-  have hr : bl w = -1 := by simp [bl, PMConstants.CarrierRepresentation.blAxis, hw]
+  have hl : bl v = -1 := by simp [bl, E8Constants.CarrierRepresentation.blAxis, hv]
+  have hr : bl w = -1 := by simp [bl, E8Constants.CarrierRepresentation.blAxis, hw]
   have hl' : bl (carried (E (Sum.inl v))) = bl v := event_bl_left E r hr0 hE v
   have hr' : bl (carried (E (Sum.inl w))) = bl w := event_bl_left E r hr0 hE w
   rw [hl', hl, hr', hr]
@@ -652,7 +652,7 @@ theorem dirac_survival_active_majana_unreachable
 `Majorana_bl` gives the sterile Majorana sum as `−2`; these cannot match. -/
 theorem dirac_survival_sterile_unreachable
     (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
-    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inr v))) = PMSubstrate.ChannelSymmetry.refl r (vector v))
+    (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inr v))) = E8Substrate.ChannelSymmetry.refl r (vector v))
     (v w : Carrier 0) (hv : onLepton v = false) (hw : onLepton w = false) :
     bl (carried (E (Sum.inr v))) + bl (carried (E (Sum.inr w))) = 2 / 3 := by
   exact colour_pair_stays E r hr0 hE v w hv hw
@@ -674,7 +674,7 @@ theorem dirac_survival
     (_htype : ∀ v : Packet, channelType (rep v) = channelType v)
     (_hrestore : rep (E ref) = ref)
     (_href : channelType ref = Ty.L)
-    (_R : V4) (_hR : _R ∈ PMSubstrate.ChannelSymmetry.roots)
+    (_R : V4) (_hR : _R ∈ E8Substrate.ChannelSymmetry.roots)
     (_hdiag : diagonal_event E _R)
     (_hR0 : _R 0 = 0) :
     -- Under the maintenance contract the event root avoids axis 0,

@@ -26,7 +26,7 @@ mass value. The full `StrangeCarrier.mesonOccupancy` and half-step template view
 as distinct proposed account views; their physical relation is open.
 
 All eight modules are reachable from the PMHadronConstants library root. Project dependencies
-include PersistenceMechanics, PMSubstrate, PMAction, PMConstants, PMKAutomaton,
+include PersistenceMechanics, E8Substrate, E8Action, E8Constants, PMKAutomaton,
 PMElementaryParticles, PMFermionConstants and PMFlavor. The review traces the stated admissions;
 it does not re-prove every transitive theorem or certify a full dependency/axiom audit.
 

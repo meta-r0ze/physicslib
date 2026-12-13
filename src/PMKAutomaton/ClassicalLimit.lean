@@ -7,7 +7,7 @@ import Mathlib.Dynamics.PeriodicPts.Lemmas
 /-!
 # Classical receiver limits and comparison certificates
 
-The particle construction uses the PMAction amplitude walk. This module
+The particle construction uses the E8Action amplitude walk. This module
 keeps deterministic stream/marker examples for node processing and for
 comparison with a classical limit. These examples do not select a physical
 generator, particle identity, clock duration or mass spectrum.
@@ -47,7 +47,7 @@ theorem representative_sites : ∀ t : Phase,
   decide +kernel
 
 theorem representative_image {reverse : Bool} (w : fullGroup reverse) (b : Bool)
-    (hw : w.val.val PMSubstrate.ClockPlane.cu = signed b PMSubstrate.ClockPlane.cu) (t : Phase) :
+    (hw : w.val.val E8Substrate.ClockPlane.cu = signed b E8Substrate.ClockPlane.cu) (t : Phase) :
     w.val.val (representative t) = signed b (representative t) := by
   unfold representative
   have ha : w.val.val (axis 0) = signed b (axis 0) := by
@@ -56,7 +56,7 @@ theorem representative_image {reverse : Bool} (w : fullGroup reverse) (b : Bool)
   cases b <;> simp [signed]
 
 theorem descended_action {reverse : Bool} (w : fullGroup reverse) (b : Bool)
-    (hw : w.val.val PMSubstrate.ClockPlane.cu = signed b PMSubstrate.ClockPlane.cu)
+    (hw : w.val.val E8Substrate.ClockPlane.cu = signed b E8Substrate.ClockPlane.cu)
     (sigma : Equiv.Perm Phase) (h : Descends w.val sigma) (t : Phase) :
     sigma t = if b then -t else t := by
   have he := h (representative t)
@@ -266,8 +266,8 @@ theorem frozen_receiver_reduction (n : ℕ) (f : Rule) (h : Admissible f) (s : S
 
 /-- Negation of the unwrapped aligned root line, then reduction modulo the ring length. -/
 theorem clock_line_reflection (a : ℤ) :
-    ClockSymmetry.reversingWeyl.val (a • PMSubstrate.ClockPlane.cu) =
-      (-a) • PMSubstrate.ClockPlane.cu := by
+    ClockSymmetry.reversingWeyl.val (a • E8Substrate.ClockPlane.cu) =
+      (-a) • E8Substrate.ClockPlane.cu := by
   rw [ClockSymmetry.reversing_neg,neg_smul]
 
 /-- On the actual 43-state clock reading this is exactly cyclic negation. -/
@@ -421,7 +421,7 @@ end PMKAutomaton.ClassicalLimit
 namespace PMKAutomaton.ClassicalLimit
 
 /-- The exact common-window rate, in reversals per Delta root updates. -/
-def average (r t : ℕ) : ℚ := (PMSubstrate.E8Values.Delta : ℚ)*r/t
+def average (r t : ℕ) : ℚ := (E8Substrate.E8Values.Delta : ℚ)*r/t
 
 def turns (k : Fin 5) (m : Bool) : Bool :=
   if k = 0 then m else if k = 1 then false else if k = 2 then m else if k = 3 then !m else true
@@ -623,7 +623,7 @@ theorem recurrent_saturated {n : ℕ} (b : Bool) (s : OnePacket n) :
     RecursWithAverage (explicitRule 4 b) s 43 := by
   refine ⟨4,by norm_num,saturated_four_return b s,?_⟩
   rw [saturated_reversals]
-  norm_num [average,PMSubstrate.E8Values.Delta,PMSubstrate.E8Values.Delta_eq]
+  norm_num [average,E8Substrate.E8Values.Delta,E8Substrate.E8Values.Delta_eq]
 
 def perturbMarker {n : ℕ} (s : OnePacket n) (x : Fin n) : OnePacket n :=
   (s.1,fun y => if y = x then !s.2 y else s.2 y)
@@ -645,7 +645,7 @@ theorem saturated_resting {n : ℕ} (b : Bool) (s : OnePacket n) :
     RestingAtRate (explicitRule 4 b) s 43 := by
   refine ⟨4,by norm_num,saturated_four_return b s,saturated_four_displacement b s,?_⟩
   rw [saturated_reversals]
-  norm_num [average,PMSubstrate.E8Values.Delta,PMSubstrate.E8Values.Delta_eq]
+  norm_num [average,E8Substrate.E8Values.Delta,E8Substrate.E8Values.Delta_eq]
 
 theorem saturated_marker_robust {n : ℕ} (b : Bool) (s : OnePacket n) :
     MarkerRateRobust (explicitRule 4 b) s 43 :=
@@ -715,7 +715,7 @@ theorem nonstatic_no_unit_average {n : ℕ} (k : Fin 5) (hk : k ≠ 0) (b : Bool
   · change average (nativeReversals (explicitRule 4 b) s t) t = 1 at ha
     rw [saturated_reversals] at ha
     have hq : (t : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt ht)
-    norm_num [average,PMSubstrate.E8Values.Delta,PMSubstrate.E8Values.Delta_eq,hq] at ha
+    norm_num [average,E8Substrate.E8Values.Delta,E8Substrate.E8Values.Delta_eq,hq] at ha
 
 end PMKAutomaton.ClassicalLimit
 
@@ -754,7 +754,7 @@ theorem mirror43_rest (b : Bool) : displacement (explicitRule 0 b) mirror43 86 =
 
 theorem mirror43_average (b : Bool) : average (nativeReversals (explicitRule 0 b) mirror43 86) 86 = 1 := by
   rw [mirror43_reversals]
-  norm_num [average,PMSubstrate.E8Values.Delta,PMSubstrate.E8Values.Delta_eq]
+  norm_num [average,E8Substrate.E8Values.Delta,E8Substrate.E8Values.Delta_eq]
 
 theorem remove_mirror : perturbMarker mirror43 0 = clear43 := by decide +kernel
 
@@ -1122,7 +1122,7 @@ theorem unit_cycle (s : Packet 43) :
   · rw [native_turns_heading]; exact hh.2.2.2.1
   · rw [native_displacement_heading]; exact hh.2.2.2.2
   · rw [native_turns_heading,hh.2.2.2.1]
-    norm_num [average,PMSubstrate.E8Values.Delta,PMSubstrate.E8Values.Delta_eq]
+    norm_num [average,E8Substrate.E8Values.Delta,E8Substrate.E8Values.Delta_eq]
 
 /-- Arbitrary marker perturbations, positions, directions and phase-offset starts are included. -/
 theorem marker_phase_robust (s : Packet 43) (m : Fin 43 → Bool) (t : Phase) :

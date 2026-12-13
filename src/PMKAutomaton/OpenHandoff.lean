@@ -1,8 +1,8 @@
-import PMKAutomaton.Machine.OpenReferenceFlow
-import PMSubstrate.Channels
-import PMKAutomaton.Machine.AxisHop
-import PMKAutomaton.Machine.RootReferencePreparation
-import PMAction.LatticeSiteAction
+import E8Action.Machine.OpenReferenceFlow
+import E8Substrate.Channels
+import E8Action.Machine.AxisHop
+import E8Action.Machine.RootReferencePreparation
+import E8Action.LatticeSiteAction
 
 /-!
 # Reference supply and record export on an open handoff route
@@ -60,7 +60,7 @@ inputs are already specified.
 noncomputable section
 namespace PMKAutomaton.OpenHandoff
 
-open PMAction Matrix
+open E8Action Matrix
 
 /-- A representative primitive D₄ direction. -/
 def direction : AxisHop.Tri := ![1, 1, 0, 0]
@@ -75,7 +75,7 @@ theorem address_injective : Function.Injective address := by
   simpa [address, AxisHop.vec, AxisHop.val, direction] using h0
 
 theorem address_is_site (j : ℤ) :
-    ∃ k, address j = Matrix.mulVec PMSubstrate.Channels.d4Basis k := by
+    ∃ k, address j = Matrix.mulVec E8Substrate.Channels.d4Basis k := by
   apply (LatticeSiteAction.d4_sites _).mpr
   refine ⟨j, ?_⟩
   simp [address, AxisHop.vec, AxisHop.val, direction, Fin.sum_univ_four]

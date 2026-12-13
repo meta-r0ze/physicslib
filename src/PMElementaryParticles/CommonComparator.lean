@@ -1,4 +1,4 @@
-import PMAction.DiagonalReadout
+import E8Action.DiagonalReadout
 import PMKAutomaton.LocalController
 import PMElementaryParticles.RecordPortIdentification
 
@@ -19,9 +19,9 @@ identification (gap U).
 noncomputable section
 namespace PMElementaryParticles.CommonComparator
 
-open PMConstants.PacketGaugeActions
+open E8Constants.PacketGaugeActions
 open PMKAutomaton LocalController
-open PMAction
+open E8Action
 
 /-- Receiver comparison is twice the identity link flag. -/
 theorem exchangeFlag_eq_two_linkFlag (guard : Guard) (p : Ports)

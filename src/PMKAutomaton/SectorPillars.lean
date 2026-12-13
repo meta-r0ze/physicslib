@@ -1,7 +1,7 @@
 import PMKAutomaton.TypedModes
 import PMKAutomaton.LineCount
-import PMConstants.ProgramClasses
-import PMAction.NodeElimination
+import E8Constants.ProgramClasses
+import E8Action.NodeElimination
 import PersistenceMechanics.PillarNecessity
 
 /-!
@@ -17,14 +17,14 @@ The explicit embedding uses internal carrier axes and spacetime Sites separately
 
 The principal-line capacity and fixed Wilson corner gap are proved objects.
 Gauge Map uses exactly the weak, colour and hypercharge tests of the canonical
-PMConstants.ProgramClasses. It removes the total GAUGE singlet under those
+E8Constants.ProgramClasses. It removes the total GAUGE singlet under those
 tests, not every state indistinguishable from an unspecified physical reference.
 The optional vacuum-lock screen is precisely the existing zero-momentum
 Hamiltonian kernel. Identifying it with a physical sector's coherence is a
 named premise; a general coin is not restricted to that kernel here.
 
 The survival screen that stored supplied pillar predicates per label (`Hypotheses`, `Survives`,
-`RealizesGeneric`) is retired: a record's six pillars are theorems of its execution (PMAction
+`RealizesGeneric`) is retired: a record's six pillars are theorems of its execution (E8Action
 `Execution`: `ModeRecord.modeRecord_six_pillars`; FC `RowRecord.electron_record_six_pillars`, the
 muon and tau composites), isolated colour fails by EP `ColourConfinement.isolated_colour_records`,
 and what a tick counts is `PersistenceMechanics.TickRegistration`. What remains here are the label
@@ -34,11 +34,11 @@ The rest line hamiltonian 0 δ is the aligned-root line at rest (`RootFermion.ro
 -/
 noncomputable section
 namespace PMKAutomaton.SectorPillars
-open Matrix PMAction PMConstants
+open Matrix E8Action E8Constants
 
 structure Candidate where
  channel : PacketGaugeActions.Channels
- key : PMSubstrate.Generation
+ key : E8Substrate.Generation
  outerWall : Bool
  deriving DecidableEq,Fintype
 
@@ -150,7 +150,7 @@ theorem class_counts : ∀ c : Fin 6,
  (lockedScreen.filter fun p => ProgramClasses.classOf p.channel=c).card=
  (![18,9,9,6,0,3] : Fin 6 → ℕ) c := by decide +kernel
 
-theorem generation_counts : ∀ g : PMSubstrate.Generation,
+theorem generation_counts : ∀ g : E8Substrate.Generation,
  (mapScreen.filter fun p => p.key=g).card=30 ∧
  (lockedScreen.filter fun p => p.key=g).card=15 ∧
  (lockedScreen.filter fun p => p.key=g ∧ Coloured p).card=12 := by decide +kernel
@@ -160,7 +160,7 @@ theorem coloured_map : ∀ p : Candidate,Coloured p → Map p := by decide +kern
 /-- The declared gauge tests do not exhaust the typed state labels: two
 external wall components can have the same invisible gauge channel. Physical
 reference/readout admission is therefore separate from this Map screen. -/
-theorem singlet_components_distinct (g : PMSubstrate.Generation) :
+theorem singlet_components_distinct (g : E8Substrate.Generation) :
  let c : PacketGaugeActions.Channels := .inr (.inr (.inr 0))
  let p : Candidate := ⟨c,g,false⟩
  let q : Candidate := ⟨c,g,true⟩

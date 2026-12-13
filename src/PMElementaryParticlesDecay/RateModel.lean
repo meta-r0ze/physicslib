@@ -1,4 +1,4 @@
-import PMSubstrate.NetCost
+import E8Substrate.NetCost
 import PersistenceMechanics.Rates
 import Mathlib.Tactic
 

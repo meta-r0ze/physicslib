@@ -1,4 +1,4 @@
-import PMConstants.Values
+import E8Constants.Values
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic
@@ -23,7 +23,7 @@ separate inputs.
 noncomputable section
 namespace PMAtoms
 
-open PMConstants
+open E8Constants
 
 /-- Sommerfeld parameter `η = Z α E / p`. -/
 def coulombEta (Z E p : ℝ) : ℝ :=
@@ -72,7 +72,7 @@ end PMAtoms
 
 namespace PMAtoms
 
-open PMConstants
+open E8Constants
 
 /-! ## Threshold behaviour
 

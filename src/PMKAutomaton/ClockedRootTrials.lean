@@ -1,6 +1,6 @@
-import PMAction.EventAccounting
-import PMKAutomaton.Machine.ClockControlledRoot
-import PMKAutomaton.Machine.RootTransferAccounting
+import E8Action.EventAccounting
+import E8Action.Machine.ClockControlledRoot
+import E8Action.Machine.RootTransferAccounting
 import PMKAutomaton.RootClockCalibration
 
 /-!
@@ -62,10 +62,10 @@ different results even on the same closed ring at the same hazard.
 noncomputable section
 namespace PMKAutomaton.ClockedRootTrials
 
-open Matrix PMSubstrate.Lattices PMAction
+open Matrix E8Substrate.Lattices E8Action
 open scoped Matrix.Norms.Operator
 
-def fire (requests : Bool × Bool) (t : Fin PMSubstrate.E8Values.Delta) : Bool :=
+def fire (requests : Bool × Bool) (t : Fin E8Substrate.E8Values.Delta) : Bool :=
   if t = 0 then requests.1 else if t = 1 then requests.2 else false
 
 /-- A substrate clock tick controlled by two retained requests. -/
@@ -77,14 +77,14 @@ theorem ticks_zero_one (requests : Bool × Bool) (z : SubstrateReflection.Lattic
     tick (requests, (z, 0)) =
       (requests, (if requests.1 then SubstrateReflection.reflect z else z, 1)) := by
   change (requests, (if fire requests 0 then SubstrateReflection.reflect z else z,
-    finRotate PMSubstrate.E8Values.Delta 0)) = _
+    finRotate E8Substrate.E8Values.Delta 0)) = _
   simp [fire]
 
 theorem ticks_one_two (requests : Bool × Bool) (z : SubstrateReflection.Lattice) :
     tick (requests, (z, 1)) =
       (requests, (if requests.2 then SubstrateReflection.reflect z else z, 2)) := by
   change (requests, (if fire requests 1 then SubstrateReflection.reflect z else z,
-    finRotate PMSubstrate.E8Values.Delta 1)) = _
+    finRotate E8Substrate.E8Values.Delta 1)) = _
   simp [fire]
 
 theorem pair_endpoint (a b : Bool) (z : SubstrateReflection.Lattice) :
@@ -98,32 +98,32 @@ theorem pair_endpoint (a b : Bool) (z : SubstrateReflection.Lattice) :
 theorem iterate_controls (requests : Bool × Bool) (z : SubstrateReflection.Lattice)
     (n : ℕ) :
     ((tick^[n]) (requests, (z, 0))).1 = requests ∧
-      ((tick^[n]) (requests, (z, 0))).2.2 = (finRotate PMSubstrate.E8Values.Delta)^[n] 0 := by
+      ((tick^[n]) (requests, (z, 0))).2.2 = (finRotate E8Substrate.E8Values.Delta)^[n] 0 := by
   induction n with
   | zero => exact ⟨rfl, rfl⟩
   | succ n ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
-    exact ⟨ih.1, congrArg (finRotate PMSubstrate.E8Values.Delta) ih.2⟩
+    exact ⟨ih.1, congrArg (finRotate E8Substrate.E8Values.Delta) ih.2⟩
 
 /-- After the trial pair, the remaining ticks in its period act only on
     the clock. This is a statement about this specified trial update. -/
 theorem quiet_trial_tick (requests : Bool × Bool) (z : SubstrateReflection.Lattice)
-    {n : ℕ} (hfirst : 2 ≤ n) (hlast : n < PMSubstrate.E8Values.Delta) :
+    {n : ℕ} (hfirst : 2 ≤ n) (hlast : n < E8Substrate.E8Values.Delta) :
     ((tick^[n + 1]) (requests, (z, 0))).2.1 =
       ((tick^[n]) (requests, (z, 0))).2.1 := by
   have hphase := (iterate_controls requests z n).2
-  rw [show n = (⟨n, hlast⟩ : Fin PMSubstrate.E8Values.Delta).val from rfl,
+  rw [show n = (⟨n, hlast⟩ : Fin E8Substrate.E8Values.Delta).val from rfl,
     CarrierReferenceCycle.clock_visits] at hphase
   rw [Function.iterate_succ_apply']
   change (if fire ((tick^[n]) (requests, (z, 0))).1
     ((tick^[n]) (requests, (z, 0))).2.2 then _ else _) = _
   rw [hphase]
-  have h0 : (⟨n, hlast⟩ : Fin PMSubstrate.E8Values.Delta) ≠ 0 := by
+  have h0 : (⟨n, hlast⟩ : Fin E8Substrate.E8Values.Delta) ≠ 0 := by
     intro h
     have hn := congrArg Fin.val h
     change n = 0 at hn
     omega
-  have h1 : (⟨n, hlast⟩ : Fin PMSubstrate.E8Values.Delta) ≠ 1 := by
+  have h1 : (⟨n, hlast⟩ : Fin E8Substrate.E8Values.Delta) ≠ 1 := by
     intro h
     have hn := congrArg Fin.val h
     change n = 1 at hn
@@ -132,7 +132,7 @@ theorem quiet_trial_tick (requests : Bool × Bool) (z : SubstrateReflection.Latt
 
 /-- The two-slot endpoint persists to the end of this trial period. -/
 theorem trial_period_endpoint (a b : Bool) (z : SubstrateReflection.Lattice)
-    {n : ℕ} (hfirst : 2 ≤ n) (hlast : n ≤ PMSubstrate.E8Values.Delta) :
+    {n : ℕ} (hfirst : 2 ≤ n) (hlast : n ≤ E8Substrate.E8Values.Delta) :
     ((tick^[n]) ((a, b), (z, 0))).2.1 =
       if a ≠ b then SubstrateReflection.reflect z else z := by
   induction n with
@@ -146,7 +146,7 @@ theorem trial_period_endpoint (a b : Bool) (z : SubstrateReflection.Lattice)
       exact congrArg (fun s => s.2.1) (pair_endpoint a b z)
 
 /-- A single retained request drives both boundaries of the original excursion. -/
-theorem shared_fire (b : Bool) (t : Fin PMSubstrate.E8Values.Delta) :
+theorem shared_fire (b : Bool) (t : Fin E8Substrate.E8Values.Delta) :
     fire (b, b) t = (b && ClockControlledRoot.fire CarrierReferenceCycle.excursionMask t) := by
   revert t
   cases b <;> decide +kernel

@@ -1,6 +1,6 @@
 import PMKAutomaton.GenerationIndex
-import PMAction.OtherWallFlipEvent
-import PMAction.ReferenceWallFactorization
+import E8Action.OtherWallFlipEvent
+import E8Action.ReferenceWallFactorization
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
@@ -39,7 +39,7 @@ The zero-product case is separate and has basis kernels at zero edges.
 
 noncomputable section
 namespace PMKAutomaton.FixedWalk
-open Matrix PMAction PMAction.CyclicSeesaw PMAction.ReferenceWallRotation
+open Matrix E8Action E8Action.CyclicSeesaw E8Action.ReferenceWallRotation
 
 /-- Canonical rates under reversal, unit speed and Wilson-point light isotropy. -/
 def fixedRates : Fin 3 → ℝ := ![1/12,1/12,Real.sqrt 2/12]
@@ -61,7 +61,7 @@ theorem fixedWilsonPoint_eq : fixedWilsonPoint=1+Real.sqrt 2 := by
   norm_num [fixedWilsonPoint,WilsonRoots.W,fixedRates]; ring
 
 theorem fixed_massless_iff (m0 : ℝ) :
-    PMAction.DetuningGap.lightGap (WilsonRoots.W fixedRates-m0)=0 ↔ m0=1+Real.sqrt 2 := by
+    E8Action.DetuningGap.lightGap (WilsonRoots.W fixedRates-m0)=0 ↔ m0=1+Real.sqrt 2 := by
   rw [WilsonRoots.massless_iff]
   change m0=fixedWilsonPoint ↔ _
   rw [fixedWilsonPoint_eq]
@@ -317,7 +317,7 @@ theorem polarized_reference_wall_zero (v : Fin 3 → ℂ) (p : Fin 2 → ℂ) :
 not ReferenceDetuning's background. This does not assign it electric charge. -/
 theorem polarized_not_background (v : Fin 3 → ℂ) (p : Fin 2 → ℂ)
  (r : Fin 3 → Fin 2 → ℂ) (g : Fin 3) (hv : v g≠0) (hp : p≠0) :
- polarize v p≠(fun j=>PMAction.ChiralityConvention.physicalBackground (r j)) := by
+ polarize v p≠(fun j=>E8Action.ChiralityConvention.physicalBackground (r j)) := by
  intro he
  have h0 := congrFun (congrFun he g) (.inl 0)
  have h1 := congrFun (congrFun he g) (.inl 1)

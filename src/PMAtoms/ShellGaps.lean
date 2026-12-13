@@ -1,7 +1,7 @@
 import PMAtoms.ShellSystem
-import PMSubstrate.Channels
-import PMSubstrate.ChannelSymmetry
-import PMSubstrate.E8Values
+import E8Substrate.Channels
+import E8Substrate.ChannelSymmetry
+import E8Substrate.E8Values
 
 /-! **Experimental/candidate module.** Not part of `certifiedMass`.
 
@@ -52,7 +52,7 @@ substrate differently:
   persistence credit per clock slot. Its role in the shell system is the **spacing**: it sets
   `ℏω(A)`. Nothing in it refers to spin.
 * `1/ν` is one over the channel count. `ν = 16` is two of the three `D₄` glue classes, `8` minimal
-  vectors each (`PMSubstrate.Channels.nu_eq`, `minimal_class_card`); the three classes are the
+  vectors each (`E8Substrate.Channels.nu_eq`, `minimal_class_card`); the three classes are the
   vector `8_v` and the two spinors `8_s`, `8_c`. A spin–orbit term couples an orbital (vector)
   state to a spin (spinor) state, so its strength per channel is `1/ν` when the channel pair is
   vector ⊕ spinor (`nilssonKappa_eq_channel`). The substrate does not need to single that pair
@@ -184,30 +184,30 @@ theorem alpha_standard_gaps :
 /-! ## 5. Substrate readings of the strengths -/
 
 /-- The Nilsson spin–orbit strength `1/16` is one over the substrate channel count `ν`. -/
-theorem nilssonKappa_eq_channel : (1 / 16 : ℚ) = 1 / (PMSubstrate.Channels.nu : ℚ) := by
-  rw [PMSubstrate.Channels.nu_eq]; norm_num
+theorem nilssonKappa_eq_channel : (1 / 16 : ℚ) = 1 / (E8Substrate.Channels.nu : ℚ) := by
+  rw [E8Substrate.Channels.nu_eq]; norm_num
 
 /-- The Nilsson `l²` ratio `μ = 2/5` is `χ/σ`. -/
-theorem nilssonMu_eq_latency : (2 / 5 : ℝ) = (PMSubstrate.E8Values.chi : ℝ) / PMSubstrate.E8Values.sigma := by
-  norm_num [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq]
+theorem nilssonMu_eq_latency : (2 / 5 : ℝ) = (E8Substrate.E8Values.chi : ℝ) / E8Substrate.E8Values.sigma := by
+  norm_num [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq]
 
 /-- Channel indices reachable from channel `0` with the generators of one sector: the four
 reflections of each sector and `hada`, without the sector swap (`gen 9`). -/
 def sectorReach : ℕ → Finset (Fin 32)
   | 0 => {0}
   | n + 1 => Finset.univ.filter fun k => k ∈ sectorReach n ∨
-      ∃ i : Fin 10, i.val < 9 ∧ ∃ j ∈ sectorReach n, PMSubstrate.ChannelSymmetry.genTable i j = k
+      ∃ i : Fin 10, i.val < 9 ∧ ∃ j ∈ sectorReach n, E8Substrate.ChannelSymmetry.genTable i j = k
 
 /-- **One sector's symmetries act transitively on its `ν = 16` channels.** Without the sector
 swap, channel `0` reaches exactly the channels of its own sector. -/
 theorem sector_orbit :
     sectorReach 12 =
-      Finset.univ.filter fun k => (PMSubstrate.ChannelSymmetry.chanTable k).1 = false := by
+      Finset.univ.filter fun k => (E8Substrate.ChannelSymmetry.chanTable k).1 = false := by
   decide +kernel
 
 theorem sector_channels_card :
     (Finset.univ.filter fun k : Fin 32 =>
-      (PMSubstrate.ChannelSymmetry.chanTable k).1 = false).card = 16 := by
+      (E8Substrate.ChannelSymmetry.chanTable k).1 = false).card = 16 := by
   decide +kernel
 
 

@@ -1,12 +1,12 @@
 import PMKAutomaton.RestWorkload
-import PMAction.CyclicSpectrum
+import E8Action.CyclicSpectrum
 import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Data.Fin.Basic
 import Mathlib.Tactic
-import PMKAutomaton.Machine.CarrierResponse
+import E8Action.Machine.CarrierResponse
 import Mathlib.Logic.Equiv.Bool
 import PersistenceMechanics.PillarNecessity
 import Mathlib.Data.Fintype.EquivFin
@@ -40,7 +40,7 @@ mode admission remain open, as in RestWorkload and NoGo.mirror43_not_robust.
 -/
 noncomputable section
 namespace PMKAutomaton.WallRestPhase
-open Matrix Module.End ClassicalLimit RestWorkload Fin.NatCast PMAction.CyclicSpectrum
+open Matrix Module.End ClassicalLimit RestWorkload Fin.NatCast E8Action.CyclicSpectrum
 
 
 /-- False is forward and true is backward, matching ClassicalLimit and the existing direction chart. -/
@@ -61,7 +61,7 @@ def step (m : Fin 43 → Bool) : Equiv.Perm Ports := (coin m).trans stream
 def walk (m : Fin 43 → Bool) : Matrix Ports Ports ℂ := Equiv.Perm.permMatrix ℂ (step m).symm
 
 theorem walk_unitary (m : Fin 43 → Bool) : walk m ∈ unitary (Matrix Ports Ports ℂ) :=
-  PMAction.CarrierResponse.perm_unitary _
+  E8Action.CarrierResponse.perm_unitary _
 
 private theorem stream_apply (p : Ports) : stream p = (move p.1 p.2,p.2) := by
   rcases p with ⟨x,d⟩; cases d <;> rfl
@@ -79,17 +79,17 @@ theorem step_classical (m : Fin 43 → Bool) (p : Ports) :
   rw [step_apply,packet_formula]
   simp [turns]
 
-def directionChart : PMAction.TwoStreamDispersion.Directions ≃ Bool :=
-  PMAction.TwoStreamDispersion.e2.trans finTwoEquiv
+def directionChart : E8Action.TwoStreamDispersion.Directions ≃ Bool :=
+  E8Action.TwoStreamDispersion.e2.trans finTwoEquiv
 
 /-- The reflecting coin is precisely the existing TwoStreamDispersion flip. -/
 theorem reflecting_coin_matrix :
     Matrix.reindex directionChart.symm directionChart.symm
-      (Equiv.boolNot.permMatrix ℂ) = PMAction.TwoStreamDispersion.flip := by
+      (Equiv.boolNot.permMatrix ℂ) = E8Action.TwoStreamDispersion.flip := by
   ext (i | i) (j | j) <;> cases i <;> cases j <;>
-    simp [directionChart,PMAction.TwoStreamDispersion.e2,finTwoEquiv,
+    simp [directionChart,E8Action.TwoStreamDispersion.e2,finTwoEquiv,
       Matrix.reindex_apply,Equiv.Perm.permMatrix,PEquiv.toMatrix_apply,
-      PMAction.TwoStreamDispersion.flip]
+      E8Action.TwoStreamDispersion.flip]
 
 def forwardPath (w : ℕ) (t : Fin (2*w)) : Ports := (arcState w (arcMarkers w) t.val).1
 
@@ -416,7 +416,7 @@ theorem oneWall_unitary : oneWall ∈ unitary (Matrix Ports Ports ℂ) := walk_u
 theorem arc_unitary (w : ℕ) (hw : 0 < w) (hw42 : w ≤ 42) :
     arcWalk w ∈ unitary (Matrix (Fin (2*w)) (Fin (2*w)) ℂ) := by
   rw [arc_conjugacy w hw hw42]
-  exact PMAction.CarrierResponse.perm_unitary _
+  exact E8Action.CarrierResponse.perm_unitary _
 
 theorem arc_spectrum (w : ℕ) (hw : 0 < w) (hw42 : w ≤ 42) (z : ℂ) :
     z ∈ spectrum ℂ (arcWalk w) ↔ ∃ k : Fin (2*w), z = modeValue (2*w) k := by
@@ -455,8 +455,8 @@ theorem one_period_phase : periodPhase 43 = Real.pi := by
 
 /-- This is also the existing centred principal-rest-phase reading. -/
 theorem one_principal_rest_phase :
-    43*PMAction.TwoStreamDispersion.restPhase (gap 43) = Real.pi := by
-  rw [PMAction.TwoStreamDispersion.rest_phase_eq _ one_gap_is_smallest.1.le one_gap_is_smallest.2.1]
+    43*E8Action.TwoStreamDispersion.restPhase (gap 43) = Real.pi := by
+  rw [E8Action.TwoStreamDispersion.rest_phase_eq _ one_gap_is_smallest.1.le one_gap_is_smallest.2.1]
   exact one_period_phase
 
 theorem classical_one_average :
@@ -486,16 +486,16 @@ theorem wall_kac_hypothesis_fails :
 /-- Spatial averaging has the numeric Kac hypotheses, but defines a different homogeneous account. -/
 theorem averaged_kac_bounds :
     0 ≤ (1/43 : ℝ) ∧ (1/43 : ℝ) < 1/2 ∧
-    1 ≤ 43*PMAction.RestPhaseBridge.centeredRate (1/43) ∧
-    43*PMAction.RestPhaseBridge.centeredRate (1/43) ≤ 43/41 := by
-  have h := PMAction.RestPhaseBridge.frame_kac_error (1/43) (by norm_num) (by norm_num) 43
-  rw [PMAction.RestPhaseBridge.mean_event_cost] at h
+    1 ≤ 43*E8Action.RestPhaseBridge.centeredRate (1/43) ∧
+    43*E8Action.RestPhaseBridge.centeredRate (1/43) ≤ 43/41 := by
+  have h := E8Action.RestPhaseBridge.frame_kac_error (1/43) (by norm_num) (by norm_num) 43
+  rw [E8Action.RestPhaseBridge.mean_event_cost] at h
   norm_num at h ⊢
   constructor <;> linarith
 
 /-- Applying the homogeneous bridge to the averaged rate does not reproduce the wall gap. -/
 theorem averaged_kac_disagrees :
-    43*PMAction.RestPhaseBridge.centeredRate (1/43) < periodPhase 43 := by
+    43*E8Action.RestPhaseBridge.centeredRate (1/43) < periodPhase 43 := by
   rw [one_period_phase]
   have h := averaged_kac_bounds.2.2.2
   linarith [Real.pi_gt_three]
@@ -503,10 +503,10 @@ theorem averaged_kac_disagrees :
 /-- The upstream capacityTerm is the canonical line budget. This is a maximum budget,
 43 times the fundamental mode's period phase, not its ground-mode value. -/
 theorem capacity_comparison :
-    PMSubstrate.capacityTerm PMSubstrate.baseline = 43*periodPhase 43 ∧
-    periodPhase 43 < PMSubstrate.capacityTerm PMSubstrate.baseline := by
+    E8Substrate.capacityTerm E8Substrate.baseline = 43*periodPhase 43 ∧
+    periodPhase 43 < E8Substrate.capacityTerm E8Substrate.baseline := by
   rw [one_period_phase]
-  norm_num [PMSubstrate.capacityTerm,PMSubstrate.baseline]
+  norm_num [E8Substrate.capacityTerm,E8Substrate.baseline]
   constructor <;> linarith [Real.pi_pos]
 
 /-- The wall walk retains a zero-phase mode despite the positive classical turn workload. -/

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Confined split-step walk: face closures of PMAction's split update (comparison tool).
+"""Confined split-step walk: face closures of E8Action's split update (comparison tool).
 
-PMAction's split update (SplitUpdate) is the on-site coin
+E8Action's split update (SplitUpdate) is the on-site coin
 exp(-i tau H0) times one rotation cos(tau) + i sin(tau) N_j per axis. N_j must be a
 Hermitian involution (N_j^2 = 1): that is what makes each step exactly unitary and
 strictly local. On a periodic lattice N_j = P (x) c_j + P^T (x) c_j^dag, with
@@ -19,7 +19,7 @@ generator H0 - sum_j N_j (the walk's Hamiltonian), on n^3 cubes:
 For each it lists the lowest positive levels: energy, degeneracy, <Sigma_z>, and the
 centre weight (the fraction on interior sites).
 
-Selection (PMAction.CompletionSelection). That theorem is about the *update*: the modes
+Selection (E8Action.CompletionSelection). That theorem is about the *update*: the modes
 an update does not reach evolve by the identity. Applied per axis step, R_j acts as the
 rotation cos(tau) + i sin(tau) N_t on the modes the truncated hop N_t covers (there
 N_t^2 = 1), and as the identity on the face modes P_j = 1 - N_t^2 it misses. R_j is

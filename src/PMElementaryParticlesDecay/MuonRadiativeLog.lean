@@ -1,12 +1,12 @@
-import PMAction.ContactRunning
+import E8Action.ContactRunning
 
 /-!
 # Muon decay has no radiative log: its correction is one pure number
 
-`PMAction.ContactRunning` gives the one-loop photon running of a charged-current contact
+`E8Action.ContactRunning` gives the one-loop photon running of a charged-current contact
 `[ψ̄₁Γψ₂][ψ̄₃Γψ₄]` as `1 + c·(α/4π)·ln(M²/μ²)` in the amplitude. For muon decay the legs are
 `(ν_μ, μ)` and `(e, ν_e)`, charges `(0, −1, −1, 0)`, and `c = 0` (`leptonic_no_log`). In the
-charge-retention order `[ēΓμ][ν̄_μΓν_e]` (the `V − A` contact is Fierz-invariant, `PMAction.ContactFierz`)
+charge-retention order `[ēΓμ][ν̄_μΓν_e]` (the `V − A` contact is Fierz-invariant, `E8Action.ContactFierz`)
 the two charged legs share one bilinear with equal charges, a conserved current, and `c = 0` again
 (`retention_no_log`): the Ward identity term `½(Q₁ − Q₂)²` vanishes and no photon joins the two
 bilinears.
@@ -17,7 +17,7 @@ deriving it means computing the finite one-loop dressing of the `e–μ` current
 -/
 
 namespace PMElementaryParticlesDecay.MuonRadiativeLog
-open PMAction.ContactRunning
+open E8Action.ContactRunning
 
 theorem leptonic_no_log : contactCoefficient 0 (-1) (-1) 0 = 0 := by
   unfold contactCoefficient sameWeight oppositeWeight

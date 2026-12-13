@@ -1,5 +1,5 @@
 import PMKAutomaton.ClassicalLimit
-import PMAction.GeneratorSelection
+import E8Action.GeneratorSelection
 import Mathlib.Data.Nat.Periodic
 import Mathlib.Data.Fin.Basic
 
@@ -167,7 +167,7 @@ theorem singleGate_min_width (s : Timed.Packet 43) (w : ℕ)
   rw [(SingleGate.unit_cycle s).2.1] at h
   omega
 
-open PMAction.GeneratorConstraints PMAction.GeneratorSelection
+open E8Action.GeneratorConstraints E8Action.GeneratorSelection
 
 /-- A per-43-tick empirical turn account, placed in one explicit sector. -/
 def opportunities (k : BreakerRelation) : ℕ := if k = .clock then 43 else 0
@@ -179,7 +179,7 @@ def turnProfile (R T : ℕ) (k : BreakerRelation) : ℝ :=
 theorem empirical_turnCost (R T : ℕ) :
     turnCost opportunities (turnProfile R T) = (average R T : ℝ) := by
   rw [turnCost_formula]
-  simp [opportunities,turnProfile,average,PMSubstrate.E8Values.Delta,
+  simp [opportunities,turnProfile,average,E8Substrate.E8Values.Delta,
     mul_div_assoc]
 
 /-- Passing refers to the incoming marked site; the following bit may be erased. -/
@@ -422,7 +422,7 @@ theorem saturated_singleton_counterexample :
     average (nativeReversals (explicitRule 4 false) mirror43 4) 4 = 43 ∧
     average (nativeReversals (explicitRule 4 false) mirror43 4) 4 ≠ 1 := by
   refine ⟨⟨0,rfl⟩,saturated_four_return false mirror43,?_,?_⟩ <;>
-    rw [saturated_reversals] <;> norm_num [average,PMSubstrate.E8Values.Delta]
+    rw [saturated_reversals] <;> norm_num [average,E8Substrate.E8Values.Delta]
 /-- One static marker, no timed phase: exact width Δ, return 2Δ, two turns, average one. -/
 theorem one_static_marker (b : Bool) :
     InWindow (displacement (explicitRule 0 b) mirror43) 43 ∧

@@ -133,7 +133,7 @@ def packingWeight : ℝ :=
 
 theorem packingWeight_eq : packingWeight = Real.pi * 4 * (3 / 5) := by
   unfold packingWeight coveringWeight
-  norm_num [D, σ, χ, PMSubstrate.baseline]
+  norm_num [D, σ, χ, E8Substrate.baseline]
 
 theorem packingWeight_eq_map_mul_sphere :
     packingWeight = coveringWeight * (((σ - χ : Nat) : ℝ) / (σ : ℝ)) := rfl
@@ -208,7 +208,7 @@ theorem packingChannelAsymmetry_eq_sigma_nu :
 
 theorem packingChannelAsymmetry_eq : packingChannelAsymmetry = 5 / 16 := by
   rw [packingChannelAsymmetry_eq_sigma_nu]
-  norm_num [σ, ν, PMSubstrate.baseline]
+  norm_num [σ, ν, E8Substrate.baseline]
 
 /-- Typed link weights: `pp = w − s`, `pn = w`, `nn = w + s`. -/
 def typedChannelWeight : LinkType → ℝ
@@ -346,7 +346,7 @@ def alphaClosureWeight : ℝ := (Δ : ℝ) / (D : ℝ)
 
 theorem alphaClosureWeight_eq : alphaClosureWeight = 43 / 4 := by
   unfold alphaClosureWeight
-  norm_num [Δ, D, PMSubstrate.baseline]
+  norm_num [Δ, D, E8Substrate.baseline]
 
 /-- Alpha-cluster closure binding. -/
 def alphaClosureBinding (z n : Nat) : ℝ :=
@@ -357,28 +357,28 @@ def nuclearMassPackingAlpha (z n : Nat) : ℝ :=
   nuclearMassPackingClosure z n - alphaClosureBinding z n
 
 theorem alphaCount_he4 : alphaCount 2 2 = 1 := by
-  norm_num [alphaCount, isospinGap, Δ, PMSubstrate.baseline]
+  norm_num [alphaCount, isospinGap, Δ, E8Substrate.baseline]
 
 theorem alphaCount_c12 : alphaCount 6 6 = 3 := by
-  norm_num [alphaCount, isospinGap, Δ, PMSubstrate.baseline]
+  norm_num [alphaCount, isospinGap, Δ, E8Substrate.baseline]
 
 theorem alphaCount_o16 : alphaCount 8 8 = 4 := by
-  norm_num [alphaCount, isospinGap, Δ, PMSubstrate.baseline]
+  norm_num [alphaCount, isospinGap, Δ, E8Substrate.baseline]
 
 theorem alphaCount_h3 : alphaCount 1 2 = 0 := by
-  norm_num [alphaCount, isospinGap, Δ, PMSubstrate.baseline]
+  norm_num [alphaCount, isospinGap, Δ, E8Substrate.baseline]
 
 theorem alphaCount_he3 : alphaCount 2 1 = 0 := by
-  norm_num [alphaCount, isospinGap, Δ, PMSubstrate.baseline]
+  norm_num [alphaCount, isospinGap, Δ, E8Substrate.baseline]
 
 theorem alphaCount_li7 : alphaCount 3 4 = 42 / 43 := by
-  norm_num [alphaCount, isospinGap, Δ, PMSubstrate.baseline]
+  norm_num [alphaCount, isospinGap, Δ, E8Substrate.baseline]
 
 theorem alphaCount_ar40 : alphaCount 18 22 = 351 / 43 := by
-  norm_num [alphaCount, isospinGap, Δ, PMSubstrate.baseline]
+  norm_num [alphaCount, isospinGap, Δ, E8Substrate.baseline]
 
 theorem alphaCount_pb : alphaCount 82 126 = 0 := by
-  norm_num [alphaCount, isospinGap, Δ, PMSubstrate.baseline]
+  norm_num [alphaCount, isospinGap, Δ, E8Substrate.baseline]
 
 theorem nuclearMassPackingAlpha_decomp (z n : Nat) :
     nuclearMassPackingAlpha z n =
@@ -411,8 +411,8 @@ theorem alphaCount_eq_budget (z n : Nat) :
   by_cases hA : 4 ≤ z + n
   · by_cases hg : isospinGap z n < Δ
     · simp [hA, hg]
-      have hΔ : (Δ : ℝ) ≠ 0 := by norm_num [Δ, PMSubstrate.baseline]
-      have hΔ43 : (Δ : ℝ) = 43 := by norm_num [Δ, PMSubstrate.baseline]
+      have hΔ : (Δ : ℝ) ≠ 0 := by norm_num [Δ, E8Substrate.baseline]
+      have hΔ43 : (Δ : ℝ) = 43 := by norm_num [Δ, E8Substrate.baseline]
       rw [Nat.cast_sub (le_of_lt hg), hΔ43]
       field_simp [hΔ]
     · simp [hA, hg]
@@ -437,7 +437,7 @@ theorem alphaCountBudget_le_capacity (z n : Nat) (hA : 4 ≤ z + n) :
     alphaCountBudget z n ≤ alphaCapacity z n := by
   unfold alphaCountBudget
   rw [ite_eq_left hA]
-  have hΔ : (0 : ℝ) < Δ := by norm_num [Δ, PMSubstrate.baseline]
+  have hΔ : (0 : ℝ) < Δ := by norm_num [Δ, E8Substrate.baseline]
   have hb : (isospinBudget z n : ℝ) ≤ (Δ : ℝ) := by
     exact_mod_cast isospinBudget_le_Delta z n
   have hfrac : (isospinBudget z n : ℝ) / (Δ : ℝ) ≤ 1 := by
@@ -463,13 +463,13 @@ Neutrons beyond `N=126` cost `Δ/(D+χ)` each; the mass correction is positive
 def protonShell : Nat := 2 * (Δ - χ)
 
 theorem protonShell_eq : protonShell = 82 := by
-  norm_num [protonShell, Δ, χ, PMSubstrate.baseline]
+  norm_num [protonShell, Δ, χ, E8Substrate.baseline]
 
 /-- Neutron shell closure `(σ−χ)(Δ−1) = 126`. -/
 def neutronShell : Nat := (σ - χ) * (Δ - 1)
 
 theorem neutronShell_eq : neutronShell = 126 := by
-  norm_num [neutronShell, σ, χ, Δ, PMSubstrate.baseline]
+  norm_num [neutronShell, σ, χ, Δ, E8Substrate.baseline]
 
 /-- Neutrons beyond the `N=126` closure. -/
 def neutronExcess (n : Nat) : Nat :=
@@ -480,7 +480,7 @@ def shellWeight : ℝ := (Δ : ℝ) / (((D + χ : Nat)) : ℝ)
 
 theorem shellWeight_eq : shellWeight = 43 / 6 := by
   unfold shellWeight
-  norm_num [Δ, D, χ, PMSubstrate.baseline]
+  norm_num [Δ, D, χ, E8Substrate.baseline]
 
 /-- Positive mass correction for neutrons beyond the `N=126` shell. -/
 def shellCorrection (n : Nat) : ℝ :=
@@ -512,7 +512,7 @@ theorem shellPairingFactor_odd (z n : Nat) (h : (z + n) % 2 = 1) :
     shellPairingFactor z n = 3 / 4 := by
   unfold shellPairingFactor
   rw [ite_eq_left h]
-  norm_num [D, PMSubstrate.baseline]
+  norm_num [D, E8Substrate.baseline]
 
 /-- Shell correction with the odd-A pairing reduction. -/
 def shellCorrectionPaired (z n : Nat) : ℝ :=
@@ -530,8 +530,8 @@ theorem shellCorrectionPaired_u238 :
 theorem shellCorrectionPaired_u235 :
     shellCorrectionPaired 92 143 = 3 / 4 * shellCorrection 143 := by
   unfold shellCorrectionPaired shellCorrection shellPairingFactor
-  have hD : (D : ℝ) = 4 := by norm_num [D, PMSubstrate.baseline]
-  have hD1 : ((D - 1 : Nat) : ℝ) = 3 := by norm_num [D, PMSubstrate.baseline]
+  have hD : (D : ℝ) = 4 := by norm_num [D, E8Substrate.baseline]
+  have hD1 : ((D - 1 : Nat) : ℝ) = 3 := by norm_num [D, E8Substrate.baseline]
   rw [hD, hD1]
   norm_num
   ring
@@ -553,7 +553,7 @@ theorem shellCorrection_nonneg (n : Nat) : 0 ≤ shellCorrection n := by
 
 theorem shellPairingFactor_le_one (z n : Nat) : shellPairingFactor z n ≤ 1 := by
   unfold shellPairingFactor
-  split <;> norm_num [D, PMSubstrate.baseline]
+  split <;> norm_num [D, E8Substrate.baseline]
 
 theorem shellCorrectionPaired_le_shellCorrection (z n : Nat) :
     shellCorrectionPaired z n ≤ shellCorrection n := by
@@ -579,7 +579,7 @@ theorem e8_weight_provenance :
       shellPairingFactor 1 2 = 3 / 4 := by
   refine ⟨rfl, rfl, rfl, rfl, ?_⟩
   unfold shellPairingFactor
-  norm_num [D, PMSubstrate.baseline]
+  norm_num [D, E8Substrate.baseline]
 
 
 /-- The `3/5` packing weight is the active-colour fraction of the link row sum:
@@ -587,7 +587,7 @@ theorem e8_weight_provenance :
 theorem packingWeight_from_linkRow :
     packingWeight = coveringWeight * ((linkRowSum - 1) / (σ : ℝ)) := by
   rw [packingWeight_eq_map_mul_sphere, linkRowSum_eq]
-  norm_num [σ, χ, PMSubstrate.baseline]
+  norm_num [σ, χ, E8Substrate.baseline]
 
 /-- Channel asymmetry from the boundary weight and half the sector channels. -/
 theorem packingChannelAsymmetry_from_link :
@@ -607,6 +607,6 @@ theorem protonExcess_cm : protonExcess 96 = 14 := by decide
 def deformedProtonShell : Nat := 2 * (Δ + σ)
 
 theorem deformedProtonShell_eq : deformedProtonShell = 96 := by
-  norm_num [deformedProtonShell, Δ, σ, PMSubstrate.baseline]
+  norm_num [deformedProtonShell, Δ, σ, E8Substrate.baseline]
 
 end PMAtoms

@@ -1,7 +1,7 @@
 import PersistenceMechanics
-import PMSubstrate
-import PMAction
-import PMConstants
+import E8Substrate
+import E8Action
+import E8Constants
 import PMKAutomaton
 import PMElementaryParticles
 import PMFermionConstants
@@ -17,8 +17,8 @@ import Lean
 
 /-! Top-level dependency audit.
 
-Three groups. **Foundation**: PersistenceMechanics, PMSubstrate, PMAction (with
-`PMKAutomaton.Machine`), PMConstants, strictly in that order; it imports nothing from the later
+Three groups. **Foundation**: PersistenceMechanics, E8Substrate, E8Action (with
+`E8Action.Machine`), E8Constants, strictly in that order; it imports nothing from the later
 groups. **Particles**: PMKAutomaton transport, PMElementaryParticles, PMFermionConstants,
 PMElementaryParticlesDecay, PMFlavor. They read the Foundation and each other. The default
 direction is that order; an import against it (a back-edge) must be listed in `backEdges` below.
@@ -32,10 +32,9 @@ run_cmd do
   -- Particles-group imports against the default direction, as `(module, imported module)`.
   -- Each is also listed in the importing library's OVERVIEW.
   let backEdges : List (Name × Name) := []
-  -- The native machine shares the PMAction build layer. Packet-level
-  -- transport is in the Particles group.
-  let machine (n : Name) : Bool := (`PMKAutomaton.Machine).isPrefixOf n
-  let transport (n : Name) : Bool := (`PMKAutomaton).isPrefixOf n && !machine n
+  -- Packet-level transport is in the Particles group. The node machine is
+  -- part of the E8Action Foundation library.
+  let transport (n : Name) : Bool := (`PMKAutomaton).isPrefixOf n
   let composites : List Name := [`PMHadronConstants, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology]
   -- Particles-group rank in the default direction (transport first).
   let particleRank (n : Name) : Option Nat :=
@@ -48,7 +47,7 @@ run_cmd do
   let particle (n : Name) : Bool := (particleRank n).isSome
   -- Modules that make up the checked paper tree (the `src` libraries).
   let paperMod (n : Name) : Bool :=
-    anyPrefix [`PersistenceMechanics, `PMSubstrate, `PMAction, `PMConstants, `PMKAutomaton, `PMFlavor,
+    anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `PMKAutomaton, `PMFlavor,
       `PMElementaryParticles, `PMFermionConstants, `PMElementaryParticlesDecay, `PMHadronConstants, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology] n
   -- The `tools/e8p` value tool; it may import `src`, but `src` must not import it.
   let toolsMod (n : Name) : Bool :=
@@ -58,12 +57,12 @@ run_cmd do
     if paperMod mod && toolsMod dep then
       true
     else if (`PersistenceMechanics).isPrefixOf mod then
-      anyPrefix [`PMSubstrate, `PMAction, `PMConstants, `PMKAutomaton] dep || later dep
-    else if (`PMSubstrate).isPrefixOf mod then
-      anyPrefix [`PMAction, `PMConstants, `PMKAutomaton] dep || later dep
-    else if (`PMAction).isPrefixOf mod || machine mod then
-      (`PMConstants).isPrefixOf dep || later dep
-    else if (`PMConstants).isPrefixOf mod then
+      anyPrefix [`E8Substrate, `E8Action, `E8Constants, `PMKAutomaton] dep || later dep
+    else if (`E8Substrate).isPrefixOf mod then
+      anyPrefix [`E8Action, `E8Constants, `PMKAutomaton] dep || later dep
+    else if (`E8Action).isPrefixOf mod then
+      (`E8Constants).isPrefixOf dep || later dep
+    else if (`E8Constants).isPrefixOf mod then
       later dep
     else if particle mod then
       if anyPrefix composites dep then true
@@ -79,7 +78,7 @@ run_cmd do
     else if (`PMAtoms).isPrefixOf mod then
       (`PMCosmology).isPrefixOf dep
     else if (`Classification).isPrefixOf mod || (`CN1).isPrefixOf mod || (`ELEM).isPrefixOf mod then
-      anyPrefix [`PersistenceMechanics, `PMSubstrate, `PMAction, `PMConstants, `PMKAutomaton, `PMFlavor,
+      anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `PMKAutomaton, `PMFlavor,
         `PMElementaryParticles, `PMFermionConstants, `PMElementaryParticlesDecay, `PMHadronConstants, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology] dep
     else
       false

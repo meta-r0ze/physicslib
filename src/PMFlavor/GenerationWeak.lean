@@ -1,5 +1,5 @@
 import PMFlavor.GenerationCurrent
-import PMConstants.CarrierRepresentation
+import E8Constants.CarrierRepresentation
 
 /-!
 # Which generation change the charged current's own carrier can make
@@ -7,7 +7,7 @@ import PMConstants.CarrierRepresentation
 Step 4 of the generation sector, continued. `PMFlavor.GenerationCurrent`: within the convention, the change
 `g → g + 1` on wall `true` is a single-wall carrier of class `g − 1` plus a glue move, and on wall
 `false` the change `g → g − 1` uses a carrier of class `g + 1`. Here the class indices are the actual
-ones (`PMAction.CarrierEvents.classLabel`, `PMSubstrate.Channels.glueClass`): index `0` is the vector
+ones (`E8Action.CarrierEvents.classLabel`, `E8Substrate.Channels.glueClass`): index `0` is the vector
 class, the class of the weak carriers (`CarrierRepresentation.V = Carrier 0`,
 `CarrierActions.weak`).
 
@@ -20,7 +20,7 @@ class, the class of the weak carriers (`CarrierRepresentation.V = Carrier 0`,
 So the charged current's own carrier (vector class) makes only the change between the two light
 generations, the Cabibbo transition. The changes involving the heavy generation need a spinor
 carrier, which the weak events do not supply; spinor displacements touch the reference axis
-(`PMConstants.ExchangeAxis.spinor_touch`), so those carriers come through the reference node. That is
+(`E8Constants.ExchangeAxis.spinor_touch`), so those carriers come through the reference node. That is
 why `|V_ub|` and `|V_cb|` are node-suppressed and `|V_us|` is not: a structural reason, not an
 assignment.
 
@@ -32,10 +32,10 @@ assignment.
 -/
 
 namespace PMFlavor.GenerationWeak
-open PMConstants
-open PMAction.GenerationSector PMAction.GenerationOrientation
+open E8Constants
+open E8Action.GenerationSector E8Action.GenerationOrientation
 
-theorem weak_carrier_is_vector : CarrierRepresentation.V = PMAction.CarrierEvents.Carrier 0 := rfl
+theorem weak_carrier_is_vector : CarrierRepresentation.V = E8Action.CarrierEvents.Carrier 0 := rfl
 
 /-- **On wall `true` the vector-class carrier makes exactly the change `1 → 2`.** -/
 theorem weak_edge_true : ∀ g : Fin 3, g - 1 = 0 ↔ g = 1 := by decide
@@ -53,7 +53,7 @@ theorem heavy_edges_spinor :
 /-- **In the other convention the wall-`true` composite runs backwards.** Type
 `(e (g − 1), e (g + 1))`: shift wall `true` by `e (g + 1)`, glue by the new label `e (g − 1)`, land on
 the type of `g − 1`. -/
-theorem relative_orientation : ∀ e : Fin 3 → PMSubstrate.Glue, Good e → ∀ g : Fin 3,
+theorem relative_orientation : ∀ e : Fin 3 → E8Substrate.Glue, Good e → ∀ g : Fin 3,
     (e (g - 1) + e (g + 1) + e (g - 1), e (g + 1) + e (g - 1)) = (e (g - 1 - 1), e (g - 1 + 1)) := by
   decide +kernel
 

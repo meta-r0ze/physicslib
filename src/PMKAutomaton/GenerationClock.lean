@@ -8,7 +8,7 @@ import Mathlib.Tactic
 # Generation keys and the full clock plane
 
 The keys are (0,1), (1,0), (1,1). EP's `TrialityWalk.key_index_table`
-gives this order to `PMSubstrate.Generation.key`. No downstream placement
+gives this order to `E8Substrate.Generation.key`. No downstream placement
 is imported here. `ClockSymmetry.full_generation_image` already proves the
 cu stabilizer's 1+2 split. Keeping the full clock reading removes its swap:
 the silent-root counts at the three keys are 2, 8, 0. Thus the key orbits
@@ -52,10 +52,10 @@ open ClockRing ClockAlignment ClockSymmetry
 
 /-- cv is a zero-key vector, so fixing two independent glue classes is
 not the reason that the full plane distinguishes the keys. -/
-theorem plane_key_table : glueKey PMSubstrate.ClockPlane.cu = (0,1) ∧
-    glueKey PMSubstrate.ClockPlane.cv = 0 ∧
-    clockReading PMSubstrate.ClockPlane.cu = 0 ∧
-    clockReading PMSubstrate.ClockPlane.cv = 0 := by
+theorem plane_key_table : glueKey E8Substrate.ClockPlane.cu = (0,1) ∧
+    glueKey E8Substrate.ClockPlane.cv = 0 ∧
+    clockReading E8Substrate.ClockPlane.cu = 0 ∧
+    clockReading E8Substrate.ClockPlane.cv = 0 := by
   exact ⟨cu_key, by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 /-- Retain the full discriminant reading, not only the short root cu. -/
@@ -72,7 +72,7 @@ def readingGroup : Subgroup Gplus where
 
 /-- Pointwise stabilizer of cu and cv inside the existing Gplus. -/
 def planeGroup : Subgroup Gplus where
-  carrier := {w | w.val.val PMSubstrate.ClockPlane.cv = PMSubstrate.ClockPlane.cv}
+  carrier := {w | w.val.val E8Substrate.ClockPlane.cv = E8Substrate.ClockPlane.cv}
   one_mem' := rfl
   mul_mem' := by
     intro w v hw hv
@@ -83,15 +83,15 @@ def planeGroup : Subgroup Gplus where
     exact (w.val.val.symm_apply_eq).2 hw.symm
 
 private theorem weyl_pair (w : Weyl) (x y : V) :
-    PMSubstrate.Lattices.pairing (w.val x) (w.val y) =
-      PMSubstrate.Lattices.pairing x y := by
+    E8Substrate.Lattices.pairing (w.val x) (w.val y) =
+      E8Substrate.Lattices.pairing x y := by
   have h := weyl_norm w (x+y)
-  have symm (a b : V) : PMSubstrate.Lattices.pairing a b =
-      PMSubstrate.Lattices.pairing b a := by
-    simpa only [PMSubstrate.Lattices.pairing, PMSubstrate.Lattices.gram_symmetric]
-      using Matrix.dotProduct_transpose_mulVec PMSubstrate.Lattices.gram a b
-  have right (a b c : V) : PMSubstrate.Lattices.pairing a (b+c) =
-      PMSubstrate.Lattices.pairing a b + PMSubstrate.Lattices.pairing a c := by
+  have symm (a b : V) : E8Substrate.Lattices.pairing a b =
+      E8Substrate.Lattices.pairing b a := by
+    simpa only [E8Substrate.Lattices.pairing, E8Substrate.Lattices.gram_symmetric]
+      using Matrix.dotProduct_transpose_mulVec E8Substrate.Lattices.gram a b
+  have right (a b c : V) : E8Substrate.Lattices.pairing a (b+c) =
+      E8Substrate.Lattices.pairing a b + E8Substrate.Lattices.pairing a c := by
     rw [symm, pair_add_left, symm b a, symm c a]
   simp only [map_add, pair_add_left, right, weyl_norm] at h
   rw [symm y x, symm (w.val y) (w.val x)] at h
@@ -99,23 +99,23 @@ private theorem weyl_pair (w : Weyl) (x y : V) :
 
 theorem plane_le_reading : planeGroup ≤ readingGroup := by
   intro w hw z
-  have hu : w.val.val PMSubstrate.ClockPlane.cu = PMSubstrate.ClockPlane.cu := by
+  have hu : w.val.val E8Substrate.ClockPlane.cu = E8Substrate.ClockPlane.cu := by
     rcases w.property.2 with h | ⟨h,_⟩
     · exact h
     · cases h
-  have hv : w.val.val PMSubstrate.ClockPlane.cv = PMSubstrate.ClockPlane.cv := hw
+  have hv : w.val.val E8Substrate.ClockPlane.cv = E8Substrate.ClockPlane.cv := hw
   change clockReading (w.val.val z) = clockReading z
-  have hpu := weyl_pair w.val z PMSubstrate.ClockPlane.cu
-  have hpv := weyl_pair w.val z PMSubstrate.ClockPlane.cv
+  have hpu := weyl_pair w.val z E8Substrate.ClockPlane.cu
+  have hpv := weyl_pair w.val z E8Substrate.ClockPlane.cv
   rw [hu] at hpu
   rw [hv] at hpv
   simp only [clockReading, hpu, hpv]
 
 /-- Root histogram of the existing mod-43 reading; no assigned weights. -/
-def histogram (k : PMSubstrate.Generation) (t : ZMod 43) : ℕ :=
+def histogram (k : E8Substrate.Generation) (t : ZMod 43) : ℕ :=
   (rootList.toFinset.filter fun r => glueKey r = k.val ∧ clockReading r = t).card
 
-private theorem histogram_eq_list (k : PMSubstrate.Generation) (t : ZMod 43) :
+private theorem histogram_eq_list (k : E8Substrate.Generation) (t : ZMod 43) :
     histogram k t = ((rootsOfKey k.val).filter fun r => clockReading r = t).length := by
   have hs : ((rootsOfKey k.val).filter fun r => clockReading r = t).toFinset =
       rootList.toFinset.filter (fun r => glueKey r = k.val ∧ clockReading r = t) := by
@@ -126,7 +126,7 @@ private theorem histogram_eq_list (k : PMSubstrate.Generation) (t : ZMod 43) :
   exact (rootList_nodup.filter _).filter _
 
 theorem histogram_table : ∀ i : Fin 3,
-    (histogram (PMSubstrate.Generation.key i) 1, histogram (PMSubstrate.Generation.key i) (-1), histogram (PMSubstrate.Generation.key i) 0) =
+    (histogram (E8Substrate.Generation.key i) 1, histogram (E8Substrate.Generation.key i) (-1), histogram (E8Substrate.Generation.key i) 0) =
       (![(7,7,2),(4,4,8),(4,4,0)] : Fin 3 → ℕ × ℕ × ℕ) i := by
   intro i
   fin_cases i <;> simp only [histogram_eq_list]
@@ -135,14 +135,14 @@ theorem histogram_table : ∀ i : Fin 3,
       (Prod.ext conjugateSpinorRoots_counts.2.1 conjugateSpinorRoots_counts.2.2)
   · exact Prod.ext spinorRoots_counts.1 (Prod.ext spinorRoots_counts.2.1 spinorRoots_counts.2.2)
 
-theorem silent_table (i : Fin 3) : histogram (PMSubstrate.Generation.key i) 0 = (![2,8,0] : Fin 3 → ℕ) i := by
+theorem silent_table (i : Fin 3) : histogram (E8Substrate.Generation.key i) 0 = (![2,8,0] : Fin 3 → ℕ) i := by
   fin_cases i <;> rw [histogram_eq_list]
   · exact vectorRoots_counts.2.2
   · exact conjugateSpinorRoots_counts.2.2
   · exact spinorRoots_counts.2.2
 
-theorem silent_separates : Function.Injective (fun k : PMSubstrate.Generation => histogram k 0) := by
-  have cases_key : ∀ k : PMSubstrate.Generation, k = PMSubstrate.Generation.key 0 ∨ k = PMSubstrate.Generation.key 1 ∨ k = PMSubstrate.Generation.key 2 := by decide +kernel
+theorem silent_separates : Function.Injective (fun k : E8Substrate.Generation => histogram k 0) := by
+  have cases_key : ∀ k : E8Substrate.Generation, k = E8Substrate.Generation.key 0 ∨ k = E8Substrate.Generation.key 1 ∨ k = E8Substrate.Generation.key 2 := by decide +kernel
   intro k l h
   rcases cases_key k with rfl | rfl | rfl <;>
     rcases cases_key l with rfl | rfl | rfl <;>
@@ -150,7 +150,7 @@ theorem silent_separates : Function.Injective (fun k : PMSubstrate.Generation =>
 
 /-- Every representative of a full-reading symmetry preserves each histogram. -/
 theorem histogram_preserved (w : Gplus) (hw : w ∈ readingGroup)
-    (k : PMSubstrate.Generation) (t : ZMod 43) :
+    (k : E8Substrate.Generation) (t : ZMod 43) :
     histogram (generationAction w k) t = histogram k t := by
   let s := rootList.toFinset.filter fun r => glueKey r = k.val ∧ clockReading r = t
   have image : s.image w.val.val =
@@ -187,38 +187,38 @@ theorem plane_fixes_keys (w : Gplus) (hw : w ∈ planeGroup) : generationAction 
   reading_fixes_keys w (plane_le_reading hw)
 
 /-- Exact stabilizer in Gplus, including the kernel of its key action. -/
-def keyStabilizer (k : PMSubstrate.Generation) : Subgroup Gplus :=
-  (MulAction.stabilizer (Equiv.Perm PMSubstrate.Generation) k).comap (generationHom false)
+def keyStabilizer (k : E8Substrate.Generation) : Subgroup Gplus :=
+  (MulAction.stabilizer (Equiv.Perm E8Substrate.Generation) k).comap (generationHom false)
 
-theorem stabilizer_clock : keyStabilizer (PMSubstrate.Generation.key 0) = ⊤ := by
+theorem stabilizer_clock : keyStabilizer (E8Substrate.Generation.key 0) = ⊤ := by
   ext w
   exact ⟨fun _ => trivial, fun _ => fixes_clock_key w⟩
 
 theorem stabilizer_other : ∀ i : Fin 3, i ≠ 0 →
-    keyStabilizer (PMSubstrate.Generation.key i) = (generationHom false).ker := by
+    keyStabilizer (E8Substrate.Generation.key i) = (generationHom false).ker := by
   intro i hi
   ext w
-  change generationAction w (PMSubstrate.Generation.key i) = PMSubstrate.Generation.key i ↔ generationAction w = 1
+  change generationAction w (E8Substrate.Generation.key i) = E8Substrate.Generation.key i ↔ generationAction w = 1
   constructor
   · intro h
     rcases generation_image_upper_bound w with h' | h'
     · exact h'
     · rw [h'] at h
-      have hn : ∀ j : Fin 3, j ≠ 0 → spinorSwap (PMSubstrate.Generation.key j) ≠ PMSubstrate.Generation.key j := by decide +kernel
+      have hn : ∀ j : Fin 3, j ≠ 0 → spinorSwap (E8Substrate.Generation.key j) ≠ E8Substrate.Generation.key j := by decide +kernel
       exact False.elim (hn i hi h)
   · intro h
     rw [h]
     rfl
 
 /-- In either full-clock subgroup every key stabilizer is the whole subgroup. -/
-theorem reading_stabilizer (k : PMSubstrate.Generation) :
+theorem reading_stabilizer (k : E8Substrate.Generation) :
     (keyStabilizer k).comap readingGroup.subtype = ⊤ := by
   ext w
   change generationAction w.val k = k ↔ True
   rw [reading_fixes_keys w.val w.property]
   simp
 
-theorem plane_stabilizer (k : PMSubstrate.Generation) :
+theorem plane_stabilizer (k : E8Substrate.Generation) :
     (keyStabilizer k).comap planeGroup.subtype = ⊤ := by
   ext w
   change generationAction w.val k = k ↔ True
@@ -226,7 +226,7 @@ theorem plane_stabilizer (k : PMSubstrate.Generation) :
   simp
 
 /-- Exact raw orbit criterion; reuse the existing exhaustive generation image. -/
-theorem raw_orbit (k l : PMSubstrate.Generation) :
+theorem raw_orbit (k l : E8Substrate.Generation) :
     (∃ w : Gplus, generationAction w k = l) ↔ l = k ∨ l = spinorSwap k := by
   constructor
   · rintro ⟨w,h⟩
@@ -238,16 +238,16 @@ theorem raw_orbit (k l : PMSubstrate.Generation) :
     · exact ⟨swapElement false, (Equiv.congr_fun (swap_generation_check false) k).trans h.symm⟩
 
 /-- The finite orbit supplied by the exact raw orbit criterion. -/
-def rawKeyOrbit (k : PMSubstrate.Generation) : Finset PMSubstrate.Generation := {k, spinorSwap k}
+def rawKeyOrbit (k : E8Substrate.Generation) : Finset E8Substrate.Generation := {k, spinorSwap k}
 
-theorem rawKeyOrbit_exact (k l : PMSubstrate.Generation) :
+theorem rawKeyOrbit_exact (k l : E8Substrate.Generation) :
     l ∈ rawKeyOrbit k ↔ ∃ w : Gplus, generationAction w k = l := by
   simp only [rawKeyOrbit, Finset.mem_insert, Finset.mem_singleton, raw_orbit]
 
 theorem raw_orbit_sizes : ∀ i : Fin 3,
-    (rawKeyOrbit (PMSubstrate.Generation.key i)).card = (![1,2,2] : Fin 3 → ℕ) i := by decide +kernel
+    (rawKeyOrbit (E8Substrate.Generation.key i)).card = (![1,2,2] : Fin 3 → ℕ) i := by decide +kernel
 
-theorem full_reading_orbit (k l : PMSubstrate.Generation) :
+theorem full_reading_orbit (k l : E8Substrate.Generation) :
     (∃ w : readingGroup, generationAction w.val k = l) ↔ k = l := by
   constructor
   · rintro ⟨w,h⟩
@@ -257,10 +257,10 @@ theorem full_reading_orbit (k l : PMSubstrate.Generation) :
 
 /-- Unrestricted key relabellings, cu stabilizer, full-reading stabilizer. -/
 theorem breaking_chain :
-    (∀ k l : PMSubstrate.Generation, ∃ p : Equiv.Perm PMSubstrate.Generation, p k = l) ∧
-    (∀ i j : Fin 3, (∃ w : Gplus, generationAction w (PMSubstrate.Generation.key i) = PMSubstrate.Generation.key j) ↔
+    (∀ k l : E8Substrate.Generation, ∃ p : Equiv.Perm E8Substrate.Generation, p k = l) ∧
+    (∀ i j : Fin 3, (∃ w : Gplus, generationAction w (E8Substrate.Generation.key i) = E8Substrate.Generation.key j) ↔
       i = j ∨ (i ≠ 0 ∧ j ≠ 0)) ∧
-    (∀ i j : Fin 3, (∃ w : readingGroup, generationAction w.val (PMSubstrate.Generation.key i) = PMSubstrate.Generation.key j) ↔ i = j) := by
+    (∀ i j : Fin 3, (∃ w : readingGroup, generationAction w.val (E8Substrate.Generation.key i) = E8Substrate.Generation.key j) ↔ i = j) := by
   refine ⟨fun k l => ⟨Equiv.swap k l, Equiv.swap_apply_left k l⟩, ?_, ?_⟩
   · intro i j
     rw [raw_orbit]
@@ -272,9 +272,9 @@ theorem breaking_chain :
     decide +kernel
 
 /-- All full-reading orbits are singletons. This invariant separates no keys. -/
-theorem full_reading_orbit_size (k : PMSubstrate.Generation) :
-    (Finset.univ.filter fun l : PMSubstrate.Generation => k = l).card = 1 := by
-  have h : (Finset.univ.filter fun l : PMSubstrate.Generation => k = l) = {k} := by
+theorem full_reading_orbit_size (k : E8Substrate.Generation) :
+    (Finset.univ.filter fun l : E8Substrate.Generation => k = l).card = 1 := by
+  have h : (Finset.univ.filter fun l : E8Substrate.Generation => k = l) = {k} := by
     ext l
     simp [eq_comm]
   rw [h]
@@ -283,7 +283,7 @@ theorem full_reading_orbit_size (k : PMSubstrate.Generation) :
 /-- Actual admitted zero-rate symbol, for every key and time. The geometry
 selects no positive crossing workload; this supplies no re-sync cost law.
 The identity returns after a refresh as well as after a single tick. -/
-theorem zero_rate_at_every_key (k : PMSubstrate.Generation) (t : ℝ) :
+theorem zero_rate_at_every_key (k : E8Substrate.Generation) (t : ℝ) :
     glueKey (keyRepresentative k.val) = k.val ∧
     SpinRootFamily.symbol SpinRootFamily.wallFamily (fun _ => 1) (by simp)
       (fun _ => 0) (fun _ => 1) t = 1 :=
@@ -291,7 +291,7 @@ theorem zero_rate_at_every_key (k : PMSubstrate.Generation) (t : ℝ) :
 
 /-- Zero total crossing angle and exact refresh return in the same family.
 No nonzero-key exclusion or positive workload is supplied by the geometry. -/
-theorem zero_rate_refresh (k : PMSubstrate.Generation) (t : ℝ) :
+theorem zero_rate_refresh (k : E8Substrate.Generation) (t : ℝ) :
     glueKey (keyRepresentative k.val) = k.val ∧
     (AlignedRootWalk.order.map (fun _ => (0 : ℝ))).sum = 0 ∧
     (SpinRootFamily.symbol SpinRootFamily.wallFamily (fun _ => 1) (by simp)
@@ -304,8 +304,8 @@ theorem zero_rate_refresh (k : PMSubstrate.Generation) (t : ℝ) :
 theorem zero_case_not_exclusive :
     (∀ t : ℝ, SpinRootFamily.symbol SpinRootFamily.wallFamily (fun _ => 1) (by simp)
       (fun _ => 0) (fun _ => 1) t = 1) ∧
-    PMSubstrate.Generation.key 1 ≠ PMSubstrate.Generation.key 0 ∧ PMSubstrate.Generation.key 2 ≠ PMSubstrate.Generation.key 0 := by
-  exact ⟨fun t => (zero_rate_at_every_key (PMSubstrate.Generation.key 0) t).2, by decide, by decide⟩
+    E8Substrate.Generation.key 1 ≠ E8Substrate.Generation.key 0 ∧ E8Substrate.Generation.key 2 ≠ E8Substrate.Generation.key 0 := by
+  exact ⟨fun t => (zero_rate_at_every_key (E8Substrate.Generation.key 0) t).2, by decide, by decide⟩
 
 end PMKAutomaton.GenerationClock
 
@@ -314,7 +314,7 @@ namespace PMKAutomaton.GenerationClock
 open ClockRing ClockAlignment ClockSymmetry
 
 /-- Suggested tier order only: it is not a particle/key identification. -/
-def tierKey (n : Fin 3) : PMSubstrate.Generation := PMSubstrate.Generation.key (n-1)
+def tierKey (n : Fin 3) : E8Substrate.Generation := E8Substrate.Generation.key (n-1)
 
 theorem tier_key_table :
  (tierKey 0).val=(1,1) ∧ (tierKey 1).val=(0,1) ∧ (tierKey 2).val=(1,0) := by
@@ -324,10 +324,10 @@ theorem silent_tier_square (n : Fin 3) : histogram (tierKey n) 0=2*n.val^2 := by
  fin_cases n <;> simp [tierKey,silent_table]
 
 /-- The actual silent roots; rank is taken over Q in the lattice coordinate space. -/
-def silentVectors (k : PMSubstrate.Generation) : List (Fin 8 → ℚ) :=
+def silentVectors (k : E8Substrate.Generation) : List (Fin 8 → ℚ) :=
  ((rootList.filter fun r => glueKey r=k.val ∧ clockReading r=0).map fun r i => (r i : ℚ))
 
-def silentSpan (k : PMSubstrate.Generation) : Submodule ℚ (Fin 8 → ℚ) :=
+def silentSpan (k : E8Substrate.Generation) : Submodule ℚ (Fin 8 → ℚ) :=
  Submodule.span ℚ {v | v ∈ silentVectors k}
 
 def silentBasisFour (i : Fin 4) : Fin 8 → ℚ :=

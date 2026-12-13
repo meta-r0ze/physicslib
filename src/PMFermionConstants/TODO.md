@@ -32,5 +32,5 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   If MuSEUM confirms the CODATA value: the row is the only place PM is tested at 5e-8, and the
   six-pillar audit of the row is the place to look (the row books Capacity, a Rule-1 credit,
   Protocol, Toll legs and Margin; it books no registration toll, and the node's own toll pillar,
-  `PMSubstrate.tollTerm` = 1.19e-5, is the same size as the gap; that is a reading to test against
+  `E8Substrate.tollTerm` = 1.19e-5, is the same size as the gap; that is a reading to test against
   KA's open primitive registration, not a fit).

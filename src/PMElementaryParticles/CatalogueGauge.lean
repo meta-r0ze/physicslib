@@ -1,8 +1,8 @@
-import PMConstants.CarrierChannels
+import E8Constants.CarrierChannels
 import PMElementaryParticles.Catalogue
 import PMElementaryParticles.WalkCharge
-import PMConstants.PacketTraceForm
-import PMConstants.ReferenceStabilizer
+import E8Constants.PacketTraceForm
+import E8Constants.ReferenceStabilizer
 
 /-!
 # Gauge generator coordinates used by the catalogue
@@ -17,7 +17,7 @@ W charges below are adjoint charges of the actual packet generators.
 -/
 noncomputable section
 namespace PMElementaryParticles.CatalogueGauge
-open Matrix PMConstants PMConstants.PacketGaugeActions
+open Matrix E8Constants E8Constants.PacketGaugeActions
 open Catalogue
 
 /-- Explicit eight-coordinate traceless colour matrix, with no literal eight-dimensional input. -/
@@ -96,8 +96,8 @@ theorem charged_weak_grade (s : Fin 2) :
   simp only [WalkCharge.charge,diagonal_mul,mul_diagonal,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul]
   fin_cases s <;> fin_cases c <;> fin_cases d <;>
     norm_num [chargedWeak,PacketTraceForm.weakGen,block,Matrix.single,
-      Matrix.kroneckerMap_apply,PMConstants.CarrierChannels.electric,PMConstants.CarrierChannels.axis,
-      PMConstants.CarrierChannels.positiveSign,Hypercharge.electric,CarrierRepresentation.blAxis,
+      Matrix.kroneckerMap_apply,E8Constants.CarrierChannels.electric,E8Constants.CarrierChannels.axis,
+      E8Constants.CarrierChannels.positiveSign,Hypercharge.electric,CarrierRepresentation.blAxis,
       CarrierRepresentation.t3Sign]
 
 set_option maxHeartbeats 5000000 in
@@ -108,7 +108,7 @@ theorem colour_electric_neutral (A : Matrix (Fin 3) (Fin 3) ℂ) :
   simp only [WalkCharge.charge,diagonal_mul,mul_diagonal]
   fin_cases c <;> fin_cases d <;>
     norm_num [PacketTraceForm.colourGen,block,Matrix.kroneckerMap_apply,
-      PMConstants.CarrierChannels.electric,PMConstants.CarrierChannels.axis,PMConstants.CarrierChannels.positiveSign,
+      E8Constants.CarrierChannels.electric,E8Constants.CarrierChannels.axis,E8Constants.CarrierChannels.positiveSign,
       Hypercharge.electric,CarrierRepresentation.blAxis,CarrierRepresentation.t3Sign] <;> ring
 
 end PMElementaryParticles.CatalogueGauge

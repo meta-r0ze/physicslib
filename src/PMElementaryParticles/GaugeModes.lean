@@ -1,13 +1,13 @@
-import PMConstants.ReferenceDirections
-import PMConstants.ScalarLedger
+import E8Constants.ReferenceDirections
+import E8Constants.ScalarLedger
 
 /-!
 # Gauge and scalar modes: polarizations, spin and the scalar
 
 Fermions are records on sites (KA `RecordLabels`). Gauge modes live on links: every hop update is
-transport by a unique unitary link (PMAction `GaugeTransport.extract_unique`, `extract_unitary`).
+transport by a unique unitary link (E8Action `GaugeTransport.extract_unique`, `extract_unitary`).
 A link has one component per D4 direction, so a plane-wave link mode of momentum `k` has a
-polarization `ε : Fin 4 → ℝ` (time first, one time direction: `PMSubstrate` signature postulate).
+polarization `ε : Fin 4 → ℝ` (time first, one time direction: `E8Substrate` signature postulate).
 
 * **Transverse.** A conserved link mode satisfies `k · ε = 0` (`transverse k`; the link's
   norm conservation, `GaugeTransport.unitary_of_norm`, read on a plane wave).
@@ -37,7 +37,7 @@ polarization `ε : Fin 4 → ℝ` (time first, one time direction: `PMSubstrate`
   direction (`Q`) and the colour directions stay massless. `electroweak_mode_count`: before the
   reference, `4 × 2 + 4 = 12`; after, `3 × 3 + 1 × 2 + 1 = 12`.
 
-The W mass is `PMConstants.GaugeSpectrum.wMassSquared` (tree; `WZOnShell` for `Delta r`).
+The W mass is `E8Constants.GaugeSpectrum.wMassSquared` (tree; `WZOnShell` for `Delta r`).
 -/
 
 noncomputable section
@@ -187,7 +187,7 @@ theorem helicity_zero_along_motion : L3 *ᵥ ![0, 0, 1] = 0 := by
 
 /-! ## The scalar mode -/
 
-open PMConstants.ReferenceDirections.DoubletChart
+open E8Constants.ReferenceDirections.DoubletChart
 
 /-- A generator's move of the reference has no radial part. -/
 theorem tangent_not_radial (d : ℝ × ℂ) : (tangent d 0).re = 0 := by
@@ -220,9 +220,9 @@ theorem moved_part (r d₁ : ℝ) (d₂ : ℂ) :
 radial one; the scalar budget counts the moved ones. -/
 theorem scalar_mode_count :
     Module.finrank ℝ (ℝ × ℂ) + 1 = 4 ∧
-      PMConstants.ScalarLedger.scalarBudget = Module.finrank ℝ (ℝ × ℂ) := by
-  refine ⟨?_, PMConstants.ScalarLedger.scalarBudget_eq_movedCount⟩
-  rw [PMConstants.ReferenceDirections.displacement_dim]
+      E8Constants.ScalarLedger.scalarBudget = Module.finrank ℝ (ℝ × ℂ) := by
+  refine ⟨?_, E8Constants.ScalarLedger.scalarBudget_eq_movedCount⟩
+  rw [E8Constants.ReferenceDirections.displacement_dim]
 
 /-! ## Counting -/
 
@@ -233,8 +233,8 @@ theorem electroweak_mode_count :
     let g := Module.finrank ℝ (ℝ × ℂ × ℝ)
     let m := Module.finrank ℝ (ℝ × ℂ)
     2 * g + (m + 1) = 3 * m + 2 * (g - m) + 1 ∧ 2 * g + (m + 1) = 12 := by
-  simp only [PMConstants.ReferenceDirections.generator_dim,
-    PMConstants.ReferenceDirections.displacement_dim]
+  simp only [E8Constants.ReferenceDirections.generator_dim,
+    E8Constants.ReferenceDirections.displacement_dim]
   norm_num
 
 end PMElementaryParticles.GaugeModes

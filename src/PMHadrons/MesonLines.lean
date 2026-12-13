@@ -1,7 +1,7 @@
 import PMHadrons.CompositeMasses
 import PMHadrons.MesonMasses
 import PMFermionConstants.RowRecord
-import PMAction.Execution.DefectPrice
+import E8Action.Execution.DefectPrice
 import Mathlib.Analysis.Real.Pi.Bounds
 import PMHadronConstants.Units
 
@@ -9,7 +9,7 @@ import PMHadronConstants.Units
 # Hadrons as lines: what a cell budget counts
 
 At the physical tick one line holds at most `pi Delta` (about `135.09`) electron masses
-(PMAction `ModeRecord.single_line_iff`); a mass `m` needs `lines m = ceil(m/(pi Delta))` lines
+(E8Action `ModeRecord.single_line_iff`); a mass `m` needs `lines m = ceil(m/(pi Delta))` lines
 (FC `RowRecord.lines`). The hadron masses:
 
 | Composite | Mass (electron units) | Lines | Cells in the ledger |
@@ -33,11 +33,11 @@ namespace PMHadrons.MesonLines
 open PMFermionConstants.RowRecord
 open PMHadronConstants.Units
 
-private theorem line_pos : (0 : ℝ) < Real.pi * (PMSubstrate.E8Values.Delta : ℝ) := by
-  rw [PMSubstrate.E8Values.Delta_eq]; positivity
+private theorem line_pos : (0 : ℝ) < Real.pi * (E8Substrate.E8Values.Delta : ℝ) := by
+  rw [E8Substrate.E8Values.Delta_eq]; positivity
 
-private theorem delta_real : (PMSubstrate.E8Values.Delta : ℝ) = 43 := by
-  rw [PMSubstrate.E8Values.Delta_eq]; norm_num
+private theorem delta_real : (E8Substrate.E8Values.Delta : ℝ) = 43 := by
+  rw [E8Substrate.E8Values.Delta_eq]; norm_num
 
 /-- `lines m = n` from `n - 1 < m/(pi Delta) <= n`. -/
 private theorem lines_eq {m : ℝ} (n : ℕ) (h1 : ((n : ℝ) - 1) * (Real.pi * 43) < m)
@@ -88,8 +88,8 @@ leptons' do. -/
 
 /-- `π⁺`'s overhead per tick: its mass less two full lines, over `Delta`. -/
 def pionPlusOverhead : ℝ :=
-  (CompositeMasses.pionPlus - 2 * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ))) /
-    (PMSubstrate.E8Values.Delta : ℝ)
+  (CompositeMasses.pionPlus - 2 * (Real.pi * (E8Substrate.E8Values.Delta : ℝ))) /
+    (E8Substrate.E8Values.Delta : ℝ)
 
 theorem pionPlusOverhead_nonneg : 0 ≤ pionPlusOverhead := by
   unfold pionPlusOverhead
@@ -108,8 +108,8 @@ theorem pionPlusOverhead_le : pionPlusOverhead ≤ Real.pi := by
 
 /-- `K⁺`'s overhead per tick: its mass less seven full lines, over `Delta`. -/
 def kaonPlusOverhead : ℝ :=
-  (CompositeMasses.kaonPlus - 7 * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ))) /
-    (PMSubstrate.E8Values.Delta : ℝ)
+  (CompositeMasses.kaonPlus - 7 * (Real.pi * (E8Substrate.E8Values.Delta : ℝ))) /
+    (E8Substrate.E8Values.Delta : ℝ)
 
 theorem kaonPlusOverhead_nonneg : 0 ≤ kaonPlusOverhead := by
   unfold kaonPlusOverhead
@@ -126,13 +126,13 @@ theorem kaonPlusOverhead_le : kaonPlusOverhead ≤ Real.pi := by
   have hp := Real.pi_gt_d2
   linarith [h.2]
 
-open PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord in
+open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord in
 /-- **`π⁺` as a composite:** two full lines and one binding line of its own. -/
 theorem pionPlus_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
     (q : Fin 2 → LightParams) (b : Q)
     (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
     (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
-    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ Real.pi * (PMSubstrate.E8Values.Delta : ℝ)) :
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ Real.pi * (E8Substrate.E8Values.Delta : ℝ)) :
     let c := linesComposite (n := 1) q b w pionPlusOverhead pionPlusOverhead_nonneg Real.pi
     (∀ i, (c.part i).Persists) ∧
       PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent c.binding ∧
@@ -142,13 +142,13 @@ theorem pionPlus_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity
   lines_binding_holds q b w _ pionPlusOverhead_nonneg Real.pi Real.pi le_rfl hb hq
     (by rw [sub_self, mul_zero, add_zero]; exact pionPlusOverhead_le)
 
-open PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord in
+open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord in
 /-- **`K⁺` as a composite:** seven full lines and one binding line of its own. -/
 theorem kaonPlus_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
     (q : Fin 7 → LightParams) (b : Q)
     (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
     (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
-    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ Real.pi * (PMSubstrate.E8Values.Delta : ℝ)) :
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ Real.pi * (E8Substrate.E8Values.Delta : ℝ)) :
     let c := linesComposite (n := 6) q b w kaonPlusOverhead kaonPlusOverhead_nonneg Real.pi
     (∀ i, (c.part i).Persists) ∧
       PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent c.binding ∧
@@ -160,7 +160,7 @@ theorem kaonPlus_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity
 
 /-- `π⁰`'s overhead per tick: the two cells' upkeep (the binding's work, `cell_is_minimal_defect`)
 over `Delta`. -/
-def pion0Overhead : ℝ := 2 * upkeep / (PMSubstrate.E8Values.Delta : ℝ)
+def pion0Overhead : ℝ := 2 * upkeep / (E8Substrate.E8Values.Delta : ℝ)
 
 theorem pion0Overhead_nonneg : 0 ≤ pion0Overhead := by
   unfold pion0Overhead
@@ -171,12 +171,12 @@ theorem pion0Overhead_nonneg : 0 ≤ pion0Overhead := by
 /-- Each of `π⁰`'s two lines carries half the mass after removing the separately booked upkeep.
 The interface books `pion0Overhead`, so including it here again would double count it. -/
 def pion0Beta : ℝ :=
-  (CompositeMasses.pion0 - 2 * upkeep) / (2 * (PMSubstrate.E8Values.Delta : ℝ))
+  (CompositeMasses.pion0 - 2 * upkeep) / (2 * (E8Substrate.E8Values.Delta : ℝ))
 
 /-- The constituent phase budgets and additional upkeep reproduce the proposed mass once. -/
 theorem pion0_phase_partition :
     2 * pion0Beta + pion0Overhead =
-      CompositeMasses.pion0 / (PMSubstrate.E8Values.Delta : ℝ) := by
+      CompositeMasses.pion0 / (E8Substrate.E8Values.Delta : ℝ) := by
   unfold pion0Beta pion0Overhead
   ring
 
@@ -190,7 +190,7 @@ theorem pion0Beta_le : pion0Beta ≤ Real.pi := by
 
 private theorem pion0_eq : CompositeMasses.pion0 = 2 * (Real.pi * 43 + upkeep) - 10 + 1 / 14 := by
   unfold CompositeMasses.pion0
-  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.nu_eq,
+  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.nu_eq,
     cellBudget_split, delta_real]
   norm_num
 
@@ -202,14 +202,14 @@ theorem pion0_fit : pion0Overhead ≤ 0 + (((1 : ℕ) : ℝ) + 1) * (Real.pi - p
   push_cast
   linarith [h.2]
 
-open PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord in
+open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord in
 /-- **`π⁰` as a composite:** two lines, not full, and a binding paid from their slack (no cells of
 its own), as the leptons' are. -/
 theorem pion0_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.ProtocolReading Q]
     (q : Fin 2 → LightParams) (b : Q)
     (w : AdmittedExecution ℝ PersistenceMechanics.UnitaryPillars.UnitaryProtocol)
     (hb : PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent b)
-    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ pion0Beta * (PMSubstrate.E8Values.Delta : ℝ)) :
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ pion0Beta * (E8Substrate.E8Values.Delta : ℝ)) :
     let c := linesComposite (n := 1) q b w pion0Overhead pion0Overhead_nonneg 0
     (∀ i, (c.part i).Persists) ∧
       PersistenceMechanics.PillarNecessity.ProtocolReading.Coherent c.binding ∧
@@ -225,7 +225,7 @@ contract): `3 + 11 = 14`, the line count of its mass (`proton_lines`). The mass 
 not partition independently reserved registers. Adding part, pair-spin and binding reservations
 requires disjoint ownership, which encoding alone does not establish. -/
 theorem nucleon_binding_lines :
-    ⌈((PMSubstrate.E8Values.Delta : ℝ) - 3 * Real.pi) / Real.pi⌉₊ = 11 ∧
+    ⌈((E8Substrate.E8Values.Delta : ℝ) - 3 * Real.pi) / Real.pi⌉₊ = 11 ∧
       3 + 11 = lines CompositeMasses.proton := by
   refine ⟨?_, by rw [proton_lines]⟩
   rw [delta_real]
@@ -253,7 +253,7 @@ registers for overlapping baryon pairs. -/
 
 /-- **A held state that fits the slack adds no line.** -/
 theorem held_state_fits (m δ : ℝ) (n : ℕ) (hm : lines m = n) (hδ : 0 ≤ δ)
-    (hfit : m + δ ≤ (n : ℝ) * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ))) :
+    (hfit : m + δ ≤ (n : ℝ) * (Real.pi * (E8Substrate.E8Values.Delta : ℝ))) :
     lines (m + δ) = n := by
   apply le_antisymm
   · unfold lines
@@ -264,8 +264,8 @@ theorem held_state_fits (m δ : ℝ) (n : ℕ) (hm : lines m = n) (hδ : 0 ≤ �
 
 /-- **A held state past the slack adds exactly one line** (when it is at most one line). -/
 theorem held_state_new_line (m δ : ℝ) (n : ℕ)
-    (hover : (n : ℝ) * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ)) < m + δ)
-    (hle : m + δ ≤ ((n : ℝ) + 1) * (Real.pi * (PMSubstrate.E8Values.Delta : ℝ))) :
+    (hover : (n : ℝ) * (Real.pi * (E8Substrate.E8Values.Delta : ℝ)) < m + δ)
+    (hle : m + δ ≤ ((n : ℝ) + 1) * (Real.pi * (E8Substrate.E8Values.Delta : ℝ))) :
     lines (m + δ) = n + 1 := by
   unfold lines
   apply le_antisymm

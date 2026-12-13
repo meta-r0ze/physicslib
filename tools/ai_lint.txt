@@ -8,8 +8,8 @@ Read AGENTS.md, src/AuditDependencies.lean, SCOPE.md, and the reviewed libraries
 README.md, OVERVIEW.md and TODO.md first. Lean statements are the ground truth.
 Use AuditDependencies for the current import rules:
 
-- Foundation: PersistenceMechanics -> PMSubstrate -> PMAction (including
-  PMKAutomaton.Machine and Machine.*) -> PMConstants.
+- Foundation: PersistenceMechanics -> E8Substrate -> E8Action (including
+  E8Action.Machine and Machine.*) -> E8Constants.
 - Particles, in default order: PMKAutomaton transport, PMElementaryParticles,
   PMFermionConstants, PMElementaryParticlesDecay, PMFlavor. Back-edges require
   the audit's explicit allowance and a note in the importing OVERVIEW.
@@ -33,7 +33,7 @@ Canonical values and definitions
 
 - Follow each library's exported API and the ownership table in AGENTS.md.
   Read shared physical parameters from their canonical owner (for example,
-  PMSubstrate.E8Values.Delta), rather than inserting the evaluated numeral
+  E8Substrate.E8Values.Delta), rather than inserting the evaluated numeral
   downstream. Values facades export results; underlying canonical theorems may
   be cited directly when a proof needs them.
 - Flag downstream numerals used as physical parameters when an upstream name

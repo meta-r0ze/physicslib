@@ -15,23 +15,23 @@ Usage:
   ./build.sh e8p            Build e8p and run its formatter/reporter checks
   ./build.sh fast <module|file.lean>...
                             Build only OLean artifacts (no C/ilean), e.g.
-                            ./build.sh fast PMAction.WallExchange
-                            ./build.sh fast src/PMAction/WallExchange.lean
+                            ./build.sh fast E8Action.WallExchange
+                            ./build.sh fast src/E8Action/WallExchange.lean
                             FAST_OLD=1 skips transitive dependency checks
   ./build.sh check <file>   Build one module's OLean incrementally
-                            e.g. ./build.sh check src/PMConstants/ContentWeight.lean
+                            e.g. ./build.sh check src/E8Constants/ContentWeight.lean
   ./build.sh lean <target>...
                             Typecheck without writing OLeans (fast iteration).
                             <target> is any of:
-                              a file     src/PMAction/Foo.lean
-                              a module   PMAction.Foo
-                              a dir      src/PMAction
-                              a library  PMAction  (its root + all files)
+                              a file     src/E8Action/Foo.lean
+                              a module   E8Action.Foo
+                              a dir      src/E8Action
+                              a library  E8Action  (its root + all files)
                             With no target, checks the changed/untracked .lean
                             files from `git status`.
   ./build.sh watch <file>   Poll and typecheck one file on every change
-  ./build.sh <module>       Build one target, e.g. ./build.sh PMAction
-  ./build.sh <file.lean>    Build one file's OLean, e.g. ./build.sh src/PMAction.lean
+  ./build.sh <module>       Build one target, e.g. ./build.sh E8Action
+  ./build.sh <file.lean>    Build one file's OLean, e.g. ./build.sh src/E8Action.lean
   ./build.sh help           This text
 
 Heavy certificates with no importers belong in PMChecks; `fast`, `build` and

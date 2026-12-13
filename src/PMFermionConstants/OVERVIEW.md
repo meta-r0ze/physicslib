@@ -1,7 +1,7 @@
 # PMFermionConstants
 
 PMFermionConstants holds the fermion sector's partition coefficients. It
-mirrors PMConstants, which owns the vacuum partition. The Tier Ladder splits
+mirrors E8Constants, which owns the vacuum partition. The Tier Ladder splits
 the fermion sector into A (held cones), B (colour record) and C (mass interface).
 EP supplies the catalogue, labels, stability results, older ledgers and decays.
 
@@ -11,7 +11,7 @@ identification; O = open. See [SCOPE](../../SCOPE.md#named-premises).
 
 | Layer | Input / owner |
 | --- | --- |
-| Upstream | PersistenceMechanics, PMSubstrate, PMAction, PMConstants, KA, EP |
+| Upstream | PersistenceMechanics, E8Substrate, E8Action, E8Constants, KA, EP |
 | This library | Tier Ladder subsystems, coefficients, rows (`RowTemplate`) |
 | Downstream | PMFlavor, PMHadrons, PMAtoms, PMCosmology |
 
@@ -98,7 +98,7 @@ physical admission remains separate from support typing (PMHadrons `ClosedHold`)
 
 ### Generations
 
-The canonical upstream type has three keys (`PMSubstrate.Generation.card`).
+The canonical upstream type has three keys (`E8Substrate.Generation.card`).
 KA `GenerationClock` supplies their clock geometry. `silent_tier_square` gives silent-root counts 0, 2, 8 = 2 n^2 at the
 reordered keys (observation only). These silent roots are the in-phase lepton mass hops
 (`MassHop.in_phase_hops`); the hop key is the generation key (`MassHop.hop_key`). The
@@ -138,9 +138,9 @@ Lepton decays are in PMElementaryParticlesDecay, which reads these rows.
 
 ### Exports
 
-Rows to records (`RowRecord`): at the physical tick one mode record holds at most `pi Delta` (about 135) electron masses (PMAction `ModeRecord.single_line_iff`), so a row needs `lines m = ceil(m/(pi Delta))` lines: e 1, mu 2, tau 26 (`electron_lines`, `muon_lines`, `tau_lines`). The electron is one line: its light record with the row as light mass has all six pillars at the physical tick (`electron_record_six_pillars`). The muon is a composite of its coordinate lines (`muonComposite`): its provision `sigma Delta` is `Delta` events on each of five coordinates, one line each (a phase of `1` per tick); the row's toll and margin are the interface overhead, under `1/100` per tick (`muonBinding_lt`); with a coherent binding its lines, binding and interface hold with no cells of its own (`muon_binding_holds`); whether it persists is its whole's question (`muon_persists_iff`), unlike the nucleon (Hadrons `nucleon_binding_capacity`). The general row composite (`linesComposite`, `lines_binding_holds`): lines at the physical tick, each within `beta <= pi`, with an overhead at most `(n + 1)(pi - beta)`, hold with no cells of their own. The tau: the carried suppression leaves its two area coordinates less `sigma Delta`, thirteen lines each, `26` lines (the minimum, `tau_lines`); overhead (two tolls and margin) under `1/100` per tick (`tauBinding_lt`); `tau_binding_holds`, `tau_persists_iff` (persists iff its whole does; it decays).
+Rows to records (`RowRecord`): at the physical tick one mode record holds at most `pi Delta` (about 135) electron masses (E8Action `ModeRecord.single_line_iff`), so a row needs `lines m = ceil(m/(pi Delta))` lines: e 1, mu 2, tau 26 (`electron_lines`, `muon_lines`, `tau_lines`). The electron is one line: its light record with the row as light mass has all six pillars at the physical tick (`electron_record_six_pillars`). The muon is a composite of its coordinate lines (`muonComposite`): its provision `sigma Delta` is `Delta` events on each of five coordinates, one line each (a phase of `1` per tick); the row's toll and margin are the interface overhead, under `1/100` per tick (`muonBinding_lt`); with a coherent binding its lines, binding and interface hold with no cells of its own (`muon_binding_holds`); whether it persists is its whole's question (`muon_persists_iff`), unlike the nucleon (Hadrons `nucleon_binding_capacity`). The general row composite (`linesComposite`, `lines_binding_holds`): lines at the physical tick, each within `beta <= pi`, with an overhead at most `(n + 1)(pi - beta)`, hold with no cells of their own. The tau: the carried suppression leaves its two area coordinates less `sigma Delta`, thirteen lines each, `26` lines (the minimum, `tau_lines`); overhead (two tolls and margin) under `1/100` per tick (`tauBinding_lt`); `tau_binding_holds`, `tau_persists_iff` (persists iff its whole does; it decays).
 
-Leptonic screening (`LeptonScreening`): the W and Z read the electric coupling at their own mass, screened by the lighter charged records. From the lepton rows, the substrate's `alpha` and the tree Z, `deltaAlphaE8` lies in `0.0312 .. 0.0315` (`deltaAlphaE8_bounds`; standard leptonic value `0.0315`): the leptonic part of `Delta r` in PMConstants `WZOnShell`.
+Leptonic screening (`LeptonScreening`): the W and Z read the electric coupling at their own mass, screened by the lighter charged records. From the lepton rows, the substrate's `alpha` and the tree Z, `deltaAlphaE8` lies in `0.0312 .. 0.0315` (`deltaAlphaE8_bounds`; standard leptonic value `0.0315`): the leptonic part of `Delta r` in E8Constants `WZOnShell`.
 
 `Values` exports the lepton rows and their certified enclosures (`RowTemplate.rowBounds`, `row_bounds`) and the scale-free colour ratios `bOverS`, `cOverS`, `bOverC` (54.028, 11.795, 4.580; lattice 53.93(12), 11.766(30), 4.577(8)). `tools/e8p` renders them.
 
@@ -192,7 +192,7 @@ OVERVIEW or another library.
 | Generation count derived in A | Count is upstream (`GenerationClock`) | `CoefficientPremises` |
 | Generation tier from A-side geometry (lazy walk, cone over the silent span, tier = silent dimension, silent packets, breaker count) | The spacetime walk is generation-blind: key zero, same counts at every key | KA `LineCount.root_zero_key`, `root_counts_at_key`; `GenerationClock.tier_not_silent_dimension`; EP `TierLedger` |
 | Full silent span as the tier-2 holding | A held four-dimensional region exceeds the budget | `Localization.budget_between_volume_and_four` |
-| Up shift from a conjugate-link orientation flip | The two isospin links are antipodal (`MassHop.isospin_links_antipodal`), orientation reversal is PM-1's invisible symmetry, and relative to the vacuum link it is the e/d link that is reversed, not u | `MassHop`, `PMConstants.LinkMass.link_charge_one` |
+| Up shift from a conjugate-link orientation flip | The two isospin links are antipodal (`MassHop.isospin_links_antipodal`), orientation reversal is PM-1's invisible symmetry, and relative to the vacuum link it is the e/d link that is reversed, not u | `MassHop`, `E8Constants.LinkMass.link_charge_one` |
 | A-side tier-2 area from complete endpoint comparisons on cone slices (`TierTwoRegulation`, `SliceBoundary`, `NerveReading`) and its midpoint line price | A has no fresh tier-2 coordinate and the walk is generation-blind; the tier-2 area comes from carried mass-link round trips | `TierTwoGap.A_has_no_fresh_two`, `MassHop.refresh_pricing`; modules deleted, git history |
 | Top saturation from hop-leg reserve (short forward leg of the up third generation) | The left-right hop is the record's internal step, not Rule 3's bulk-to-boundary interface, so its legs carry no reserve meaning | `MassHop`; PM-3 System 5 |
 | Hop lag statistics alone as the tier | Index 1 is a point (rest packet), but indices 0 and 2 scale alike (about Delta by final separation, Delta^2/2 by swept region) under both Economy and uniform branches. Nested repair also fails: the return half-step of a hop reads the negative, so an out-of-phase hop is always undone by the return and failures never nest | `MassHop.rest_packet_iff`, `in_phase_per_packet` |

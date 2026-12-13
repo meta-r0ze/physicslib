@@ -27,7 +27,7 @@ sixteen chiral channel count in Catalogue.
 -/
 noncomputable section
 namespace PMElementaryParticles.CatalogueSpin
-open Matrix PMAction.ConcreteFermion
+open Matrix E8Action.ConcreteFermion
 
 abbrev Two := Matrix (Fin 2) (Fin 2) ℂ
 
@@ -124,11 +124,11 @@ theorem angular_cyclic :
 
 /-- The certified time reversal exchanges the two positive little-group beta modules. -/
 theorem reversal_exchanges (s : Bool) (v : Fin 2 → ℂ) :
-    PMAction.PinAction.reversal*ᵥembed s v=
+    E8Action.PinAction.reversal*ᵥembed s v=
       embed (!s) ((if s then Complex.I else -Complex.I) • v) := by
   ext i
   cases s <;> fin_cases i <;>
-    simp [PMAction.PinAction.reversal,embed,beta,gamma,mulVec,dotProduct,
+    simp [E8Action.PinAction.reversal,embed,beta,gamma,mulVec,dotProduct,
       Fin.sum_univ_four]
 
 /-- The certified little-group word really supplies the Q8 z rotation. -/
@@ -147,7 +147,7 @@ theorem little_rotation_x : PMKAutomaton.AlignedSpinLift.wordMatrix [0,1,0,2,1,0
   ext i j
   fin_cases i <;> fin_cases j <;>
     norm_num [PMKAutomaton.AlignedSpinLift.wordMatrix,PMKAutomaton.AlignedSpinLift.generatorMatrix,
-      PMKAutomaton.AlignedSpinLift.normal,PMAction.PinAction.reflection,PMAction.PinAction.spatial,
+      PMKAutomaton.AlignedSpinLift.normal,E8Action.PinAction.reflection,E8Action.PinAction.spatial,
       beta,gamma,alpha,Matrix.mul_apply,Fin.sum_univ_three,Fin.sum_univ_four] <;>
     ring_nf <;> simp [hi6,Complex.I_sq] <;> ring_nf <;> simp
 
@@ -157,7 +157,7 @@ theorem generator_beta (g : Fin 7) :
       beta*PMKAutomaton.AlignedSpinLift.generatorMatrix g := by
   unfold PMKAutomaton.AlignedSpinLift.generatorMatrix
   split_ifs
-  · exact PMAction.PinAction.fixes_beta _
+  · exact E8Action.PinAction.fixes_beta _
   · simp
 
 /-- Every four-component spinor is the sum of its two beta components. -/

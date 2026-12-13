@@ -1,10 +1,10 @@
 import PersistenceMechanics.InformationTransfer
 import PMFlavor.LinkFlux
-import PMAction.WallHopPhase
-import PMAction.ConfinedCarrier
+import E8Action.WallHopPhase
+import E8Action.ConfinedCarrier
 import PMKAutomaton.AlignedSpinLift
 import PMElementaryParticles.ChannelPlacement
-import PMConstants.ExchangeAxis
+import E8Constants.ExchangeAxis
 
 /-!
 # Testing a temporal phase for a node hop
@@ -39,7 +39,7 @@ operator tests therefore identify no parameter-free node-leg phase.
 -/
 noncomputable section
 namespace PMFlavor.NodeHopPhase
-open Matrix ComplexConjugate PMAction PMAction.ConcreteFermion
+open Matrix ComplexConjugate E8Action E8Action.ConcreteFermion
 open PMKAutomaton.ClockSymmetry PMKAutomaton.AlignedSectors
 open PMElementaryParticles.ChannelPlacement
 
@@ -49,7 +49,7 @@ theorem internal_spacetime_zero (w : Fin 4 → ℤ) (i : Fin 4) :
   rw [sector1Embed, alignedSectorBasis_eq]
   fin_cases i <;>
     simp [chart, liftSector1,
-      PMSubstrate.Channels.sectorBasis, chartMatrix, Matrix.mulVec, dotProduct,
+      E8Substrate.Channels.sectorBasis, chartMatrix, Matrix.mulVec, dotProduct,
       Fin.sum_univ_succ]
 
 /-- A clock-axis Clifford vector is beta, not an in-wall alpha hop. -/

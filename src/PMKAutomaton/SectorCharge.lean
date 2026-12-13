@@ -1,12 +1,12 @@
-import PMAction.ClassAdmission
-import PMConstants.CarrierActions
-import PMConstants.ReferenceAxis
-import PMKAutomaton.Machine.CarrierTriality
+import E8Action.ClassAdmission
+import E8Constants.CarrierActions
+import E8Constants.ReferenceAxis
+import E8Action.Machine.CarrierTriality
 
 /-! Internal-carrier axis/sign/type/charge readout and antipodal geometry. The carrier-to-spacetime-spin embedding and its induced mass/conflict records are deleted. TypedModes supplies the canonical independent factors. -/
 noncomputable section
 namespace PMKAutomaton.SectorCharge
-open Matrix PMAction PMConstants CarrierRepresentation
+open Matrix E8Action E8Constants CarrierRepresentation
 def toVector : (c : Fin 3) → CarrierEvents.Carrier c ≃ V :=
  Fin.cases (Equiv.refl _) (Fin.cases
   ((CarrierTriality.carrierTriality 1).trans (CarrierTriality.carrierTriality 2))

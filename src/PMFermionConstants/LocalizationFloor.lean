@@ -1,6 +1,6 @@
 import PMFermionConstants.LocalizationEconomy
 import PMElementaryParticles.GenerationIndexBridge
-import PMConstants.JointConstants
+import E8Constants.JointConstants
 import PMFermionConstants.LinkBudget
 /-!
 # The link budget against the held cones
@@ -12,21 +12,21 @@ record can hold a volume but not a full four-dimensional standing wave (PM-5 cap
 noncomputable section
 namespace PMFermionConstants.Localization
 open PMElementaryParticles
-open Finset PersistenceMechanics PMSubstrate PMSubstrate.E8Values
-open PMSubstrate.ImpedanceTerms PersistenceCounts.CausalCones SectorCurrency
+open Finset PersistenceMechanics E8Substrate E8Substrate.E8Values
+open E8Substrate.ImpedanceTerms PersistenceCounts.CausalCones SectorCurrency
 
 /-- [Named generation-to-cone FLOOR] Requires the open occupied-sector and
 family ordering map. A reference/key bijection alone does not supply it. -/
-def GenerationSharesCone {R : Type*} (generation : R → PMSubstrate.Generation)
- (generationTier : PMSubstrate.Generation → Tier) (mass : R → ℝ) (regulationProvision : R → Tier → ℝ) : Prop :=
+def GenerationSharesCone {R : Type*} (generation : R → E8Substrate.Generation)
+ (generationTier : E8Substrate.Generation → Tier) (mass : R → ℝ) (regulationProvision : R → Tier → ℝ) : Prop :=
  ∀ r,regulationProvision r (generationTier (generation r))≤mass r
 
 theorem pm_budget_ratio :
  46<LinkBudget.linkBudget/((D:ℝ)*Delta^2) ∧
  LinkBudget.linkBudget/((D:ℝ)*Delta^2)<47 := by
- rw [show LinkBudget.linkBudget=PMConstants.ElectroweakE8.vevRatio causalCoupling/Real.sqrt 2 from rfl]
- have hv := PMConstants.JointConstants.vev_ratio_bounds
- have hs := PMConstants.JointConstants.sqrt_two_bounds
+ rw [show LinkBudget.linkBudget=E8Constants.ElectroweakE8.vevRatio causalCoupling/Real.sqrt 2 from rfl]
+ have hv := E8Constants.JointConstants.vev_ratio_bounds
+ have hs := E8Constants.JointConstants.sqrt_two_bounds
  have hc : (D:ℝ)*Delta^2=(7396:ℝ) := by norm_num [D_eq,Delta_eq]
  rw [hc]
  have hd : 0<Real.sqrt 2*7396 := by positivity

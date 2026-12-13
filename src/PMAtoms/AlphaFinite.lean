@@ -91,11 +91,11 @@ theorem alphaWorkload_pos {p : Nuclide} (hZ : 2 ≤ p.Z) (hN : 2 ≤ p.N) :
 
 /-- E8 clock flux in inverse `m_e` units. -/
 def alphaFlux : ℝ :=
-  1 / (PMSubstrate.E8Values.Delta : ℝ)
+  1 / (E8Substrate.E8Values.Delta : ℝ)
 
 theorem alphaFlux_eq : alphaFlux = 1 / 43 := by
   unfold alphaFlux
-  norm_num [PMSubstrate.E8Values.Delta, PMSubstrate.baseline]
+  norm_num [E8Substrate.E8Values.Delta, E8Substrate.baseline]
 
 theorem alphaFlux_pos : 0 < alphaFlux := by
   rw [alphaFlux_eq]; norm_num
@@ -130,7 +130,7 @@ def alphaCostScale : ℝ :=
 
 theorem alphaCostScale_eq : alphaCostScale = 1849 / 21 := by
   unfold alphaCostScale
-  norm_num [Δ, ν, σ, PMSubstrate.baseline]
+  norm_num [Δ, ν, σ, E8Substrate.baseline]
 
 theorem alphaCostScale_pos : 0 < alphaCostScale := by
   rw [alphaCostScale_eq]; norm_num
@@ -170,7 +170,7 @@ theorem alphaCostQ_eq (p : Nuclide) :
       (43 / 7 : ℝ) * (p.Z : ℝ) / Real.sqrt (alphaQ p) -
         (43 / 2 : ℝ) * 5 := by
   unfold alphaCostQ
-  norm_num [Δ, σ, χ, PMSubstrate.baseline]
+  norm_num [Δ, σ, χ, E8Substrate.baseline]
 
 /-- Q-dependent activation weight. -/
 noncomputable def alphaActivationQ (p : Nuclide) : ℝ :=
@@ -203,7 +203,7 @@ theorem alphaCostQ2_eq (p : Nuclide) :
     alphaCostQ2 p =
       (43 / 8 : ℝ) * (p.Z : ℝ) / Real.sqrt (alphaQ p) - 84 := by
   unfold alphaCostQ2
-  norm_num [Δ, D, χ, PMSubstrate.baseline]
+  norm_num [Δ, D, χ, E8Substrate.baseline]
 
 noncomputable def alphaActivationQ2 (p : Nuclide) : ℝ :=
   Real.exp (-(alphaCostQ2 p))

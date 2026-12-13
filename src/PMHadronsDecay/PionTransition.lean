@@ -30,13 +30,13 @@ that decays in turn (TODO: decay chains).
 noncomputable section
 namespace PMHadronsDecay.PionTransition
 open PersistenceMechanics PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
-open PMAction PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord
+open E8Action E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord
 
 /-- The products: the electron and the positron, light records at the physical tick. -/
 def pion0Products (leptons : Fin 2 → LightParams) :
     Fin 2 → PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol :=
-  fun j => (leptons j).record PMSubstrate.ClockScale.recordTick.electronUnits
-    PMSubstrate.ClockScale.recordTick.positive
+  fun j => (leptons j).record E8Substrate.ClockScale.recordTick.electronUnits
+    E8Substrate.ClockScale.recordTick.positive
 
 /-- **π⁰ → e⁺e⁻**: the π⁰ composite hands off at tick `n` to the electron and the positron. -/
 def pion0Transition {Q : Type*} (q : Fin 2 → LightParams) (b : Q)
@@ -54,14 +54,14 @@ theorem pion0Transition_holds {Q : Type*} [ProtocolReading Q] (q : Fin 2 → Lig
     (w : PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol)
     (leptons : Fin 2 → LightParams) (n : ℕ)
     (hb : ProtocolReading.Coherent b)
-    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ PMHadrons.MesonLines.pion0Beta * (PMSubstrate.E8Values.Delta : ℝ))
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ PMHadrons.MesonLines.pion0Beta * (E8Substrate.E8Values.Delta : ℝ))
     (hw : w.ViableUntil n)
-    (hl : ∀ j, lightEnergy (leptons j).ε (leptons j).m ≤ Real.pi * (PMSubstrate.E8Values.Delta : ℝ)) :
+    (hl : ∀ j, lightEnergy (leptons j).ε (leptons j).m ≤ Real.pi * (E8Substrate.E8Values.Delta : ℝ)) :
     (pion0Transition q b w leptons n).Holds := by
   have hparts := (PMHadrons.MesonLines.pion0_binding_holds q b w hb hq).1
   refine ⟨⟨fun i => ((pion0Transition q b w leptons n).before.part i).viableUntil_of_persists
       (hparts i) n, hw⟩, fun j => ?_⟩
-  exact PMAction.Execution.RestExecution.restExecution_persists _
+  exact E8Action.Execution.RestExecution.restExecution_persists _
     (movingProtocol_coherent (leptons j).ε (leptons j).m _ (leptons j).hε _ _ (leptons j).hm)
     _ _ (ModeRecord.single_line_iff.mpr (hl j))
 
@@ -70,8 +70,8 @@ theorem pion0Transition_holds {Q : Type*} [ProtocolReading Q] (q : Fin 2 → Lig
 /-- The products: the positron and the neutrino, light records at the physical tick. -/
 def pionPlusProducts (leptons : Fin 2 → LightParams) :
     Fin 2 → PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol :=
-  fun j => (leptons j).record PMSubstrate.ClockScale.recordTick.electronUnits
-    PMSubstrate.ClockScale.recordTick.positive
+  fun j => (leptons j).record E8Substrate.ClockScale.recordTick.electronUnits
+    E8Substrate.ClockScale.recordTick.positive
 
 /-- **π⁺ → e⁺ν**: the π⁺ composite (two lines and one binding line) hands off at tick `n`. -/
 def pionPlusTransition {Q : Type*} (q : Fin 2 → LightParams) (b : Q)
@@ -89,14 +89,14 @@ theorem pionPlusTransition_holds {Q : Type*} [ProtocolReading Q] (q : Fin 2 → 
     (w : PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol)
     (leptons : Fin 2 → LightParams) (n : ℕ)
     (hb : ProtocolReading.Coherent b)
-    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ Real.pi * (PMSubstrate.E8Values.Delta : ℝ))
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ Real.pi * (E8Substrate.E8Values.Delta : ℝ))
     (hw : w.ViableUntil n)
-    (hl : ∀ j, lightEnergy (leptons j).ε (leptons j).m ≤ Real.pi * (PMSubstrate.E8Values.Delta : ℝ)) :
+    (hl : ∀ j, lightEnergy (leptons j).ε (leptons j).m ≤ Real.pi * (E8Substrate.E8Values.Delta : ℝ)) :
     (pionPlusTransition q b w leptons n).Holds := by
   have hparts := (PMHadrons.MesonLines.pionPlus_binding_holds q b w hb hq).1
   refine ⟨⟨fun i => ((pionPlusTransition q b w leptons n).before.part i).viableUntil_of_persists
       (hparts i) n, hw⟩, fun j => ?_⟩
-  exact PMAction.Execution.RestExecution.restExecution_persists _
+  exact E8Action.Execution.RestExecution.restExecution_persists _
     (movingProtocol_coherent (leptons j).ε (leptons j).m _ (leptons j).hε _ _ (leptons j).hm)
     _ _ (ModeRecord.single_line_iff.mpr (hl j))
 

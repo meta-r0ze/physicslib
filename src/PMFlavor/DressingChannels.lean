@@ -12,16 +12,16 @@ inside a unitary needs at least three extra channels. Here the bound is attained
 * In this dilation row `i` loses `p²` into extra channel `i` alone: each generation row leaks into
   its own channel.
 
-Economy (no spare channel, `PMSubstrate.DefectDescription.description_minimal`) takes the minimal
+Economy (no spare channel, `E8Substrate.DefectDescription.description_minimal`) takes the minimal
 dilation, so the dressing needs exactly three outlets. The substrate already has exactly three
 outlets of that kind: the `D − 1` spatial axes on which readout transfers land
-(`PMConstants.VevEvent`, `VevLedger.noiseDenominator_eq_orthogonal`), the same channels as the
+(`E8Constants.VevEvent`, `VevLedger.noiseDenominator_eq_orthogonal`), the same channels as the
 reactor angle's node conductance (`PMNSGeometry.reactor_role_form`). That identification is the reading; the
 count `3 = D − 1` is checked.
 
 **What it says about the divisor.** Three rows each lose `ε` into the three spatial channels, so
 the block loses `3ε = (D − 1) ε` in all. The reference deficit is `1 − η = 1/172` per frame
-(`PMConstants.FlavorDressing`). There are two ways that deficit can reach the spatial channels:
+(`E8Constants.FlavorDressing`). There are two ways that deficit can reach the spatial channels:
 * `ε = (1 − η)/D = 1/688`: the deficit is shared over all `D` directions and only the `D − 1`
   spatial shares leave (`total_if_spatial_shares`); the temporal share stays with the reference.
 * `ε = (1 − η)/(D − 1) = 1/516`: the whole deficit leaves through the spatial channels

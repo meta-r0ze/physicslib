@@ -1,4 +1,4 @@
-import PMAction.ControllerHamiltonian
+import E8Action.ControllerHamiltonian
 import PMFlavor.NativeFlavorPropagation
 
 /-!
@@ -14,7 +14,7 @@ not a physically admitted preparation protocol or a selection of the link.
 noncomputable section
 set_option synthInstance.maxSize 512
 namespace PMFlavor.LightFlavorPreparation
-open Matrix PMAction PMAction.FlavorWallReduction
+open Matrix E8Action E8Action.FlavorWallReduction
 
 private def normalized (v : WallDispersion.Ix → ℂ) :=
   (((Real.sqrt (CommonResponse.nsq v))⁻¹ : ℝ) : ℂ) • v

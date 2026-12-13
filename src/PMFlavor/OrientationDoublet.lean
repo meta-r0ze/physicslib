@@ -60,7 +60,7 @@ theorem reference_exchange_node_edges :
   decide
 
 open PMElementaryParticles.GluedRegister PMElementaryParticles.ControlledGluedRegister
-open PMElementaryParticles.ProtocolInventory PMConstants.PacketGaugeActions
+open PMElementaryParticles.ProtocolInventory E8Constants.PacketGaugeActions
 
 /-- Read the two classes in live/companion order, as in the tagged in-cycle event. -/
 def classOrder (g : Fin 3) (c : Channels) : Fin 3 × Fin 3 :=

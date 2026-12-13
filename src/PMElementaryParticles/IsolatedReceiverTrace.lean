@@ -8,7 +8,7 @@ import PMKAutomaton.Components
 # Embedding the isolated excitation into the retained receiver
 
 Conditional node-interface results. Supplied requests, phases, bookings
-and loads are hypotheses of these APIs. PMAction owns the amplitude walk
+and loads are hypotheses of these APIs. E8Action owns the amplitude walk
 and physical generator. EP identifies conserved-sector rest-phase states.
 These interfaces serve registration, records and decay. They do not select
 a particle spectrum. Renewal and resource restoration belong to decay.
@@ -34,11 +34,11 @@ they are the open controller fields G/T and are named in `ReceiverFields`.
 noncomputable section
 namespace PMElementaryParticles.IsolatedExcitation
 
-open PMConstants.PacketGaugeActions
+open E8Constants.PacketGaugeActions
 open PMElementaryParticles.ProtocolInventory
 open PMKAutomaton
 open PMKAutomaton.RingReceiver
-open PMAction
+open E8Action
 open scoped BigOperators
 
 /-- Three sites is the smallest certified ring with two distinct incoming
@@ -51,7 +51,7 @@ abbrev IsolatedPorts := LocalController.Ports
 /-- Named open controller fields.  The phase, requests and probe are not read
 out of the packet.  `wall` and `record` index the supplied record-bank coordinates; both are carried, not selected. -/
 structure ReceiverFields where
-  phase : Fin PMSubstrate.E8Values.Delta
+  phase : Fin E8Substrate.E8Values.Delta
   requests : IsolatedSite → IsolatedRequests
   probe : IsolatedSite → Bool
   wall : Bool
@@ -159,7 +159,7 @@ theorem uniform_AND_OR_tie (c : Fin 3) (vacuum : VacuumLabel c) (packet : Packet
 /-- Uniform control field: its 43-tick receiver sum is zero. -/
 theorem uniform_period_registrations_zero (either : Bool) (c : Fin 3)
     (vacuum : VacuumLabel c) (packet : PacketLabel) (fields : ReceiverFields) :
-    (∑ t : Fin PMSubstrate.E8Values.Delta, ∑ x : IsolatedSite,
+    (∑ t : Fin E8Substrate.E8Values.Delta, ∑ x : IsolatedSite,
       receiverFlag either ((tick 3 either)^[t.val]
         (embed c vacuum packet fields)) x) = 0 := by
   apply Finset.sum_eq_zero
@@ -521,7 +521,7 @@ theorem localized_inactive_flag_zero (either : Bool) (c : Fin 3)
 
 theorem localizedSum43_inactive_zero (either : Bool) (c : Fin 3)
     (vacuum : VacuumLabel c) (x0 : IsolatedSite) (fields : ReceiverFields) :
-    (∑ t : Fin PMSubstrate.E8Values.Delta, ∑ x : IsolatedSite,
+    (∑ t : Fin E8Substrate.E8Values.Delta, ∑ x : IsolatedSite,
       receiverFlag either ((tick 3 either)^[t.val]
         (localizedEmbed c vacuum inactivePacket x0 fields)) x) = 0 := by
   apply Finset.sum_eq_zero
@@ -1054,7 +1054,7 @@ are exposed as separate columns and are not added.
 /-- Uniform control-field receiver registrations per 43-tick period. -/
 noncomputable def uniformReceiverColumn (either : Bool) (c : Fin 3)
     (vacuum : VacuumLabel c) (packet : PacketLabel) (fields : ReceiverFields) : ℝ :=
-  ∑ t : Fin PMSubstrate.E8Values.Delta, ∑ x : IsolatedSite,
+  ∑ t : Fin E8Substrate.E8Values.Delta, ∑ x : IsolatedSite,
     receiverFlag either ((tick 3 either)^[t.val] (embed c vacuum packet fields)) x
 
 theorem uniformReceiverColumn_eq_zero (either : Bool) (c : Fin 3)
@@ -1103,8 +1103,8 @@ theorem finite_supply_returns_disturbance {X A : Type*} [DecidableEq X]
     (N : ℕ) (hN : 1 ≤ N) (hclose : (e ^ N) o = o)
     (hmin : ∀ m, 1 ≤ m → m < N → (e ^ m) o ≠ o)
     (hdirty : (s (e⁻¹ o)).1 ≠ reference) :
-    (PMAction.RecordSupply.run o e (N+1) s o).1 ≠ reference := by
-  rw [PMAction.RecordSupply.ring_returns o e s N hN hclose hmin]
+    (E8Action.RecordSupply.run o e (N+1) s o).1 ≠ reference := by
+  rw [E8Action.RecordSupply.ring_returns o e s N hN hclose hmin]
   exact hdirty
 
 

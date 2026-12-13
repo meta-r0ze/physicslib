@@ -1,10 +1,10 @@
-import PMConstants.ProgramClasses
+import E8Constants.ProgramClasses
 import PMElementaryParticles.ClockWalk
-import PMConstants.CarrierChannels
+import E8Constants.CarrierChannels
 import PMElementaryParticles.WalkSpinTransport
-import PMConstants.BaryonNumber
-import PMConstants.RequirementTable
-import PMConstants.ReferenceMasses
+import E8Constants.BaryonNumber
+import E8Constants.RequirementTable
+import E8Constants.ReferenceMasses
 
 /-!
 # Finite catalogue of the supplied carrier representation
@@ -32,9 +32,9 @@ table. CatalogueSpin records the representation results used by this column.
 -/
 noncomputable section
 namespace PMElementaryParticles.Catalogue
-open Matrix PMConstants PMConstants.PacketGaugeActions
+open Matrix E8Constants E8Constants.PacketGaugeActions
 
-abbrev Matter := PMSubstrate.Generation × Channels
+abbrev Matter := E8Substrate.Generation × Channels
 abbrev SignedMatter := Bool × Matter
 
 /-- Six off-diagonal colour matrix coordinates; diagonal traceless coordinates follow separately. -/
@@ -66,7 +66,7 @@ def conjugateLabels (a : AdditiveLabels) : AdditiveLabels :=
   ⟨-a.electric,-a.baryon,-a.lepton⟩
 
 def channelLabels (c : Channels) : AdditiveLabels :=
-  ⟨PMConstants.CarrierChannels.electric c,BaryonNumber.baryon c,BaryonNumber.lepton c⟩
+  ⟨E8Constants.CarrierChannels.electric c,BaryonNumber.baryon c,BaryonNumber.lepton c⟩
 
 def matterLabels (m : SignedMatter) : AdditiveLabels :=
   if m.1 then conjugateLabels (channelLabels m.2.2) else channelLabels m.2.2
@@ -75,8 +75,8 @@ def matterLabels (m : SignedMatter) : AdditiveLabels :=
 def gaugeLabels : Gauge → AdditiveLabels
   | .inl _ => ⟨0,0,0⟩
   | .inr (.inl s) =>
-      let d := PMConstants.CarrierChannels.electric (.inr (.inr (.inl 0))) -
-        PMConstants.CarrierChannels.electric (.inr (.inr (.inl 1)))
+      let d := E8Constants.CarrierChannels.electric (.inr (.inr (.inl 0))) -
+        E8Constants.CarrierChannels.electric (.inr (.inr (.inl 1)))
       ⟨if s=0 then d else -d,0,0⟩
   | .inr (.inr _) => ⟨0,0,0⟩
 
@@ -104,7 +104,7 @@ def weakContent : Object → WeakRep
   | .inr (.inl (.inr (.inr _))) => .singlet
   | .inr (.inr _) => .radial
 
-def generation : Object → Option PMSubstrate.Generation
+def generation : Object → Option E8Substrate.Generation
   | .inl m => some m.2.1
   | .inr _ => none
 
@@ -113,7 +113,7 @@ def rotationParity : Object → RotationParity
   | .inr _ => .integral
 
 theorem channels_per_generation : Fintype.card Channels=16 := by decide +kernel
-theorem generations : Fintype.card PMSubstrate.Generation=3 := PMSubstrate.Generation.card
+theorem generations : Fintype.card E8Substrate.Generation=3 := E8Substrate.Generation.card
 theorem matter_count : Fintype.card Matter=48 := by decide +kernel
 theorem signed_matter_count : Fintype.card SignedMatter=96 := by decide +kernel
 
@@ -125,29 +125,29 @@ theorem object_count : Fintype.card Object=109 := by decide +kernel
 
 /-- The six representation multiplicities of the selected sixteen-channel inventory. -/
 theorem class_counts :
-    (Finset.univ.filter fun c : Channels => PMConstants.ProgramClasses.classOf c=0).card=6 ∧
-    (Finset.univ.filter fun c : Channels => PMConstants.ProgramClasses.classOf c=1).card=3 ∧
-    (Finset.univ.filter fun c : Channels => PMConstants.ProgramClasses.classOf c=2).card=3 ∧
-    (Finset.univ.filter fun c : Channels => PMConstants.ProgramClasses.classOf c=3).card=2 ∧
-    (Finset.univ.filter fun c : Channels => PMConstants.ProgramClasses.classOf c=4).card=1 ∧
-    (Finset.univ.filter fun c : Channels => PMConstants.ProgramClasses.classOf c=5).card=1 := by decide +kernel
+    (Finset.univ.filter fun c : Channels => E8Constants.ProgramClasses.classOf c=0).card=6 ∧
+    (Finset.univ.filter fun c : Channels => E8Constants.ProgramClasses.classOf c=1).card=3 ∧
+    (Finset.univ.filter fun c : Channels => E8Constants.ProgramClasses.classOf c=2).card=3 ∧
+    (Finset.univ.filter fun c : Channels => E8Constants.ProgramClasses.classOf c=3).card=2 ∧
+    (Finset.univ.filter fun c : Channels => E8Constants.ProgramClasses.classOf c=4).card=1 ∧
+    (Finset.univ.filter fun c : Channels => E8Constants.ProgramClasses.classOf c=5).card=1 := by decide +kernel
 
-theorem channel_axes_agree : ∀ c, BaryonNumber.axisOf c=PMConstants.CarrierChannels.axis c := by decide +kernel
+theorem channel_axes_agree : ∀ c, BaryonNumber.axisOf c=E8Constants.CarrierChannels.axis c := by decide +kernel
 
 theorem colour_from_axis : ∀ c : Channels,
     RequirementTable.colourDim (RequirementTable.ty (channelIndex c))=
-      if PMConstants.CarrierChannels.axis c=0 then 1 else 3 := by decide +kernel
+      if E8Constants.CarrierChannels.axis c=0 then 1 else 3 := by decide +kernel
 
 theorem weak_from_wall : ∀ c : Channels,
     RequirementTable.isoDim (RequirementTable.ty (channelIndex c))=
-      if PMConstants.CarrierChannels.wall c then 2 else 1 := by decide +kernel
+      if E8Constants.CarrierChannels.wall c then 2 else 1 := by decide +kernel
 
 theorem charged_gauge_labels :
     (gaugeLabels (.inr (.inl 0))).electric=1 ∧
       (gaugeLabels (.inr (.inl 1))).electric= -1 := by decide +kernel
 
 def mapReadable : Object → Prop
-  | .inl m => PMConstants.ProgramClasses.classOf m.2.2 ≠ 4
+  | .inl m => E8Constants.ProgramClasses.classOf m.2.2 ≠ 4
   | .inr _ => True
 instance (o : Object) : Decidable (mapReadable o) := by cases o <;> unfold mapReadable <;> infer_instance
 
@@ -157,14 +157,14 @@ instance (o : Object) : Decidable (colourSinglet o) := inferInstanceAs (Decidabl
 def visible : Finset Object := Finset.univ.filter mapReadable
 def isolatedCandidates : Finset Object := visible.filter colourSinglet
 
-theorem map_matter_iff (m : SignedMatter) : mapReadable (.inl m) ↔ PMConstants.ProgramClasses.classOf m.2.2 ≠ 4 := Iff.rfl
+theorem map_matter_iff (m : SignedMatter) : mapReadable (.inl m) ↔ E8Constants.ProgramClasses.classOf m.2.2 ≠ 4 := Iff.rfl
 
 theorem map_observable_iff (m : SignedMatter) : mapReadable (.inl m) ↔
-    ¬ (PMConstants.ProgramClasses.Unmoved m.2.2 ∧ PMConstants.CarrierChannels.hyper m.2.2=0) := by
-  simp only [mapReadable,PMConstants.ProgramClasses.invisible_iff]
+    ¬ (E8Constants.ProgramClasses.Unmoved m.2.2 ∧ E8Constants.CarrierChannels.hyper m.2.2=0) := by
+  simp only [mapReadable,E8Constants.ProgramClasses.invisible_iff]
 
 theorem visible_matter_count :
-    (Finset.univ.filter fun m : Matter => PMConstants.ProgramClasses.classOf m.2 ≠ 4).card=45 := by decide +kernel
+    (Finset.univ.filter fun m : Matter => E8Constants.ProgramClasses.classOf m.2 ≠ 4).card=45 := by decide +kernel
 
 theorem visible_signed_count : (visible.filter fun o => o.isLeft=true).card=90 := by decide +kernel
 

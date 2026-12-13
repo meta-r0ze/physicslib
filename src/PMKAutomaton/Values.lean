@@ -1,4 +1,4 @@
-import PMAction.LightSpectrum
+import E8Action.LightSpectrum
 import Mathlib.Tactic.ComputeDegree
 import PMKAutomaton.FixedWalk
 import PMKAutomaton.Interface
@@ -21,7 +21,7 @@ its theorem.
 
 | Status | Result | Certificate and scope |
 | --- | --- | --- |
-| Certified | The substrate has 43 phases. The reference can follow a closed excursion with two boundaries, at phases 0 and 1. The idle mask also closes. | `PMSubstrate.E8Values.Delta_eq`, `CarrierReferenceCycle.clock_visits`, `cycle_closes`, `excursion_boundaries`, `idle_cycle_cost`. A moving carrier changes at both excursion boundaries. |
+| Certified | The substrate has 43 phases. The reference can follow a closed excursion with two boundaries, at phases 0 and 1. The idle mask also closes. | `E8Substrate.E8Values.Delta_eq`, `CarrierReferenceCycle.clock_visits`, `cycle_closes`, `excursion_boundaries`, `idle_cycle_cost`. A moving carrier changes at both excursion boundaries. |
 | Certified | In statistical-pair time, `Q = π/(2 gap(p))`, where `gap(p) = −2 log(1−2p)`. The principal reflection takes `2Q`. A serial word of six admitted reflections then takes `12Q`. | `RootTransferPhase.quarterTime`, `quarter_pulse`, `half_pulse`, `half_pulse_word`. The time unit is the one in `heat_matches`. |
 | Certified | The 16-pulse class-blind beta word takes `32Q`. For a certain transfer with every pulse tick-aligned, its quarter-time in substrate ticks is a positive even integer. The minimum elapsed time is 64 ticks and is attained in that clock model. A serial six-reflection word on the same clock raises the bound to 88 ticks. | `ClassBlindFlip.forwardTimes_total`, `certain_quarter_even`, `certain_tick_duration_lower`, `certain_tick_duration_attained`, `certain_with_six_reflections_lower`. The 88-tick bound counts one flip, not two. |
 | Certified | The shorter word realizes the completed certain beta flip with 12 pulses taking `24Q`. At one tick per quarter-time, one flip and one six-reflection word take 36 elapsed ticks. | `SplitClassBlindFlip.pulse_completed`, `duration_eq`, `one_tick_budget`. The witness exceeds 32 ticks and fits in 43. |
@@ -134,7 +134,7 @@ parallel instances. G and O govern which opportunities are used.
 
 | Part | Per tick and per period | Scope or open rate |
 | --- | --- | --- |
-| Clock | One phase advance. Visits 43 phases before closing. | `CarrierReferenceCycle.clock_visits`, `clock_closes` and `PMSubstrate.E8Values.Delta_eq`. Physical frequency is T. |
+| Clock | One phase advance. Visits 43 phases before closing. | `CarrierReferenceCycle.clock_visits`, `clock_closes` and `E8Substrate.E8Values.Delta_eq`. Physical frequency is T. |
 | Node registers | Two output stream slots per site step. | `TwoSiteHandoff.step_trace` and `LocalController.radius_one`. Separate bank writes and simultaneous jobs are G/J. |
 | Controller | One receiver decision per site and phase, at most 43 exchanges per period. | `Components.line_receiver_phaseLoad_le`. `ring_receiver_phaseLoad` is exact for fixed requests. Retained trial probes have a separate budget. |
 | Root and selector pulses | One possible fire at each trial slot, at most two in its period. | `Components.trial_phaseLoad`, `trial_phaseLoad_le`. Other pulse words need T and G. |
@@ -168,7 +168,7 @@ namespace PMKAutomaton.Values
 
 export PMKAutomaton.FixedWalk (fixedRates fixedWilsonPoint fixedWilsonPoint_eq)
 
-export PMSubstrate.E8Values (Delta Delta_eq)
+export E8Substrate.E8Values (Delta Delta_eq)
 
 /-! ## Serial ticks
 
@@ -219,7 +219,7 @@ theorem equal_normalization_rate (long : Bool) (tick q area factor : ℝ)
     (factor * (area / (((if long then 32 else 24) * q) * tick))) /
         (factor * (area / ((12 * q) * tick))) =
       if long then longSerialR else shortSerialR := by
-  rw [PMAction.CertainTransferRate.common_tick_rate_ratio tick _ _ _ _ _ _
+  rw [E8Action.CertainTransferRate.common_tick_rate_ratio tick _ _ _ _ _ _
     ht (by cases long <;> simp <;> positivity) (by positivity) ha hf,
     div_self hf, div_self ha, one_mul, one_mul]
   cases long <;> simp [shortSerialR, longSerialR] <;> field_simp
@@ -300,7 +300,7 @@ theorem mixed_and_survives_iff (β : ℝ) (hβ : 0 < β)
       Real.exp (-β * (mixedReceiverRate false booked + otherAnd)) ↔
         otherAnd - otherOr < ((Finset.univ.filter fun t => booked t = true).card : ℝ) /
           (Delta : ℝ) := by
-  rw [(PMAction.PersistenceSelection.survival_strictAnti β hβ).lt_iff_gt]
+  rw [(E8Action.PersistenceSelection.survival_strictAnti β hβ).lt_iff_gt]
   exact mixed_and_cheaper_iff booked otherAnd otherOr
 
 /-- B supplies the colour-minus-lepton erased bits per input.
@@ -320,7 +320,7 @@ def excursionSlots (shifted : Bool) : Fin Delta × Fin Delta :=
   if shifted then (1, 2) else (0, 1)
 
 theorem excursionSlots_boundaries (shifted : Bool) :
-    PMAction.CarrierReferenceCycle.boundaries
+    E8Action.CarrierReferenceCycle.boundaries
       (fun t => decide (t = (excursionSlots shifted).2)) =
         {(excursionSlots shifted).1, (excursionSlots shifted).2} := by
   cases shifted <;> decide +kernel
@@ -335,24 +335,24 @@ theorem mixedReceiverRate_all_booked (either : Bool) :
 
 /-- Computable one-type invariants for comparison tools. These are exact
 rational evaluations of the proved formulas, not fitted ratios or masses. -/
-def lightPlusTraceQ (t : ℚ) : ℚ := PMAction.LightSpectrum.plusTrace t
-def lightPlusProductQ (t : ℚ) : ℚ := PMAction.LightSpectrum.plusProduct t
-def lightReverseTraceQ (t : ℚ) : ℚ := PMAction.LightSpectrum.reverseTrace t
-def lightReverseProductSqQ (t : ℚ) : ℚ := PMAction.LightSpectrum.reverseProductSq t
+def lightPlusTraceQ (t : ℚ) : ℚ := E8Action.LightSpectrum.plusTrace t
+def lightPlusProductQ (t : ℚ) : ℚ := E8Action.LightSpectrum.plusProduct t
+def lightReverseTraceQ (t : ℚ) : ℚ := E8Action.LightSpectrum.reverseTrace t
+def lightReverseProductSqQ (t : ℚ) : ℚ := E8Action.LightSpectrum.reverseProductSq t
 
 /-- Fifteen rational samples determine each exported invariant. -/
 theorem light_invariants_degree :
- (PMAction.LightSpectrum.plusTrace (Polynomial.X : Polynomial ℚ)).natDegree≤14 ∧
- (PMAction.LightSpectrum.plusProduct (Polynomial.X : Polynomial ℚ)).natDegree≤14 ∧
- (PMAction.LightSpectrum.reverseTrace (Polynomial.X : Polynomial ℚ)).natDegree≤14 ∧
- (PMAction.LightSpectrum.reverseProductSq (Polynomial.X : Polynomial ℚ)).natDegree≤14 := by
- simp only [PMAction.LightSpectrum.plusTrace,PMAction.LightSpectrum.plusProduct,PMAction.LightSpectrum.reverseTrace,PMAction.LightSpectrum.reverseProductSq]
+ (E8Action.LightSpectrum.plusTrace (Polynomial.X : Polynomial ℚ)).natDegree≤14 ∧
+ (E8Action.LightSpectrum.plusProduct (Polynomial.X : Polynomial ℚ)).natDegree≤14 ∧
+ (E8Action.LightSpectrum.reverseTrace (Polynomial.X : Polynomial ℚ)).natDegree≤14 ∧
+ (E8Action.LightSpectrum.reverseProductSq (Polynomial.X : Polynomial ℚ)).natDegree≤14 := by
+ simp only [E8Action.LightSpectrum.plusTrace,E8Action.LightSpectrum.plusProduct,E8Action.LightSpectrum.reverseTrace,E8Action.LightSpectrum.reverseProductSq]
  refine ⟨?_,?_,?_,?_⟩
  all_goals compute_degree!
 
-abbrev lightPlusSmall := PMAction.LightSpectrum.plusSmall
-abbrev lightPlusLarge := PMAction.LightSpectrum.plusLarge
-abbrev lightReverseSmall := PMAction.LightSpectrum.reverseSmall
-abbrev lightReverseLarge := PMAction.LightSpectrum.reverseLarge
+abbrev lightPlusSmall := E8Action.LightSpectrum.plusSmall
+abbrev lightPlusLarge := E8Action.LightSpectrum.plusLarge
+abbrev lightReverseSmall := E8Action.LightSpectrum.reverseSmall
+abbrev lightReverseLarge := E8Action.LightSpectrum.reverseLarge
 
 end PMKAutomaton.Values

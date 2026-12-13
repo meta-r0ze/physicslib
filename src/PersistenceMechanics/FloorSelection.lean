@@ -19,7 +19,7 @@ only the options that persist, with a price on each.
 
 The same shape gives Toll (a positive duration floor excludes Zeno schedules,
 `Pillars.zeno_without_toll`): a persisting system needs discrete prices. Substrate-independent;
-PMAction `PersistingSelection` applies it to the wire's light modes.
+E8Action `PersistingSelection` applies it to the wire's light modes.
 -/
 
 namespace PersistenceMechanics.FloorSelection

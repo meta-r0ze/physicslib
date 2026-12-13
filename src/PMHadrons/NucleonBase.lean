@@ -1,6 +1,6 @@
-import PMSubstrate.OccupancyCost
+import E8Substrate.OccupancyCost
 import PMHadrons.MesonMasses
-import PMSubstrate.PersistenceCounts
+import E8Substrate.PersistenceCounts
 import PMFermionConstants.LightPair
 import Mathlib.Tactic
 
@@ -30,7 +30,7 @@ noncomputable section
 namespace PMHadrons.NucleonBase
 
 open Finset
-open PMSubstrate.E8Values PMSubstrate.OccupancyCost
+open E8Substrate.E8Values E8Substrate.OccupancyCost
 
 /-- The number of causal-cone events in one cycle, `{(t, x) : t < Δ, |x| ≤ t}`. -/
 def causalCone : ℕ :=
@@ -38,7 +38,7 @@ def causalCone : ℕ :=
 
 /-- **The causal cone of one cycle has `Δ²` events** — Margin's count. -/
 theorem causalCone_eq_sq : causalCone = Delta ^ 2 :=
-  PMSubstrate.PersistenceCounts.causal_cone_card Delta
+  E8Substrate.PersistenceCounts.causal_cone_card Delta
 
 /-- **The base residual's `πD` is the light pair's covering `2πχ`.** -/
 theorem base_residual_pair_covering :
@@ -58,7 +58,7 @@ theorem residual_is_pair_run (e : Bool ≃ PMFermionConstants.BoundaryInterface.
   (PMFermionConstants.LightPair.pair_runs_closure e c).2.trans base_residual_pair_covering.symm
 
 theorem causalCone_eq : causalCone = 1849 := by
-  rw [causalCone_eq_sq, PMSubstrate.E8Values.Delta_eq]
+  rw [causalCone_eq_sq, E8Substrate.E8Values.Delta_eq]
   norm_num
 
 /-- **The nucleon base carries Margin's causal cone.** `base = Δ² − πD − 1/D` with `Δ²` the
@@ -68,15 +68,15 @@ theorem base_eq_causalCone :
     PMHadrons.CompositeMasses.base =
       (causalCone : ℝ) - Real.pi * (D : ℝ) - 1 / (D : ℝ) := by
   unfold causalCone PMHadrons.CompositeMasses.base
-  rw [PMSubstrate.PersistenceCounts.causal_cone_card Delta, Nat.cast_pow]
+  rw [E8Substrate.PersistenceCounts.causal_cone_card Delta, Nat.cast_pow]
 
 /-- **The proton mass is the causal-cone base minus the pillar costs.** -/
 theorem proton_eq_causalCone :
     PMHadrons.CompositeMasses.proton =
       (causalCone : ℝ) - Real.pi * (D : ℝ) - 1 / (D : ℝ) +
-        (sigma : ℝ) * PMSubstrate.tollTerm PMSubstrate.baseline -
-          PMSubstrate.marginTerm PMSubstrate.baseline / (chi : ℝ) -
-            PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ)) := by
+        (sigma : ℝ) * E8Substrate.tollTerm E8Substrate.baseline -
+          E8Substrate.marginTerm E8Substrate.baseline / (chi : ℝ) -
+            E8Constants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ)) := by
   unfold PMHadrons.CompositeMasses.proton
   rw [base_eq_causalCone]
 
@@ -96,8 +96,8 @@ theorem base_eq_cost : PMHadrons.CompositeMasses.base = cost baseFootprint := by
 def protonFootprint : Footprint :=
   baseFootprint.add
     { toll := sigma
-      residual := -PMSubstrate.marginTerm PMSubstrate.baseline / (chi : ℝ) -
-        PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ)) }
+      residual := -E8Substrate.marginTerm E8Substrate.baseline / (chi : ℝ) -
+        E8Constants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ)) }
 
 /-- Add the neutron Toll, Margin, and boundary entries to the shared base. -/
 def neutronFootprint : Footprint :=

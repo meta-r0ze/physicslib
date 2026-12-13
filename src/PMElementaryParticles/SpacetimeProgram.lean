@@ -1,11 +1,11 @@
 import PersistenceMechanics.LedgerSigns
 import PersistenceMechanics.Requirements
-import PMSubstrate.OccupancyCost
-import PMSubstrate.E8Values
-import PMConstants.ProgramClasses
+import E8Substrate.OccupancyCost
+import E8Substrate.E8Values
+import E8Constants.ProgramClasses
 import PMElementaryParticles.ClockWalk
 import PMElementaryParticles.FootprintNoGo
-import PMSubstrate.PersistenceCounts
+import E8Substrate.PersistenceCounts
 import PMKAutomaton.ClockSymmetry
 
 /-!
@@ -17,7 +17,7 @@ aligned chart has no root along a fixed spatial clock line (`no_fixed_spatial_ro
 every execution step changes space (`execution_changes_space`), and the roots
 reachable in `t` ticks are counted (`rootReachableFinset`, `box_counts`).
 ReversalEvents supplies the registration/reversal bridge. The particle mass
-reading is rest phase per tick of the amplitude walk (PMAction).
+reading is rest phase per tick of the amplitude walk (E8Action).
 -/
 
 noncomputable section
@@ -28,7 +28,7 @@ open PMElementaryParticles.RingSurvivors
 open PMElementaryParticles.HeavyFlipControl
 
 open PMKAutomaton
-open PMSubstrate.E8Values
+open E8Substrate.E8Values
 
 /-- A port step preserves the number of occupied Boolean ports. -/
 theorem portStep_population {n : ℕ} (either : Bool)
@@ -149,10 +149,10 @@ def boxConeCount (directions period : ℕ) : ℕ :=
 theorem box_one (period : ℕ) : boxConeCount 1 period = period^2 := by
   unfold boxConeCount
   simp only [pow_one]
-  rw [← PMSubstrate.PersistenceCounts.causal_cone_card period]
+  rw [← E8Substrate.PersistenceCounts.causal_cone_card period]
   apply Finset.sum_congr rfl
   intro t _
-  exact (PMSubstrate.PersistenceCounts.slice_card t).symm
+  exact (E8Substrate.PersistenceCounts.slice_card t).symm
 
 theorem box_counts :
     boxConeCount 0 Delta = 43 ∧ boxConeCount 1 Delta = 1849 ∧

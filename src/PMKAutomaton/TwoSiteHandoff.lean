@@ -1,5 +1,5 @@
-import PMKAutomaton.Machine.NativeCarrierProtocol
-import PMKAutomaton.Machine.OpenReferenceFlow
+import E8Action.Machine.NativeCarrierProtocol
+import E8Action.Machine.OpenReferenceFlow
 
 /-!
 # A two-site handoff on the native carrier ports
@@ -16,7 +16,7 @@ reconstructed phase at the receiver.
 noncomputable section
 namespace PMKAutomaton.TwoSiteHandoff
 
-open Matrix PMAction
+open Matrix E8Action
 open scoped Matrix.Norms.Operator
 
 abbrev Site := Fin 2

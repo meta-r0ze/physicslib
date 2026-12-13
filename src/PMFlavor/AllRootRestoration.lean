@@ -20,23 +20,23 @@ protocols, or of a physical generation identification, is made.
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 namespace PMFlavor.AllRootRestoration
-open Matrix PMAction NativePacketLinks CarrierEvents
+open Matrix E8Action NativePacketLinks CarrierEvents
 
-def rootVector : Fin 6 → PMSubstrate.ChannelSymmetry.V4 :=
+def rootVector : Fin 6 → E8Substrate.ChannelSymmetry.V4 :=
   ![![0,1,-1,0], ![0,0,1,-1], ![0,1,0,-1],
     ![0,1,1,0], ![0,0,1,1], ![0,1,0,1]]
-def doubled (j : Fin 6) : PMSubstrate.ChannelSymmetry.V4 := fun i => 2*rootVector j i
+def doubled (j : Fin 6) : E8Substrate.ChannelSymmetry.V4 := fun i => 2*rootVector j i
 
 theorem roots_admitted : ∀ j : Fin 6,
-    doubled j ∈ PMSubstrate.ChannelSymmetry.roots ∧ rootVector j 0=0 := by decide +kernel
+    doubled j ∈ E8Substrate.ChannelSymmetry.roots ∧ rootVector j 0=0 := by decide +kernel
 
-theorem roots_exhaustive : ∀ R ∈ PMSubstrate.ChannelSymmetry.roots, R 0=0 →
+theorem roots_exhaustive : ∀ R ∈ E8Substrate.ChannelSymmetry.roots, R 0=0 →
     ∃ j : Fin 6, R=doubled j ∨ R= -doubled j := by decide +kernel
 
-theorem reflection_sign (r y : PMSubstrate.ChannelSymmetry.V4) :
-    PMSubstrate.ChannelSymmetry.refl (-r) y = PMSubstrate.ChannelSymmetry.refl r y := by
+theorem reflection_sign (r y : E8Substrate.ChannelSymmetry.V4) :
+    E8Substrate.ChannelSymmetry.refl (-r) y = E8Substrate.ChannelSymmetry.refl r y := by
   ext i
-  simp [PMSubstrate.ChannelSymmetry.refl, PMSubstrate.ChannelSymmetry.dot4, Finset.sum_neg_distrib]
+  simp [E8Substrate.ChannelSymmetry.refl, E8Substrate.ChannelSymmetry.dot4, Finset.sum_neg_distrib]
 
 def coefficients : Fin 6 → Fin 4 → ℤ :=
   ![![0,1,0,0], ![0,0,1,0], ![0,1,1,0],
@@ -44,8 +44,8 @@ def coefficients : Fin 6 → Fin 4 → ℤ :=
 def liftRoot (s : Bool) (j : Fin 6) : SubstrateWeylRoots.Lattice :=
   ∑ k : Fin 4, coefficients j k • SubstrateWeylRoots.root s k
 
-theorem lift_norm : ∀ s j, PMSubstrate.Lattices.pairing (liftRoot s j) (liftRoot s j)=2 := by decide +kernel
-theorem sector_coordinates : ∀ j, PMSubstrate.Lattices.d4Roots (coefficients j)=rootVector j := by decide +kernel
+theorem lift_norm : ∀ s j, E8Substrate.Lattices.pairing (liftRoot s j) (liftRoot s j)=2 := by decide +kernel
+theorem sector_coordinates : ∀ j, E8Substrate.Lattices.d4Roots (coefficients j)=rootVector j := by decide +kernel
 
 /-- Conjugate-word certificates identify the action; a certified root itself
 is one letter of this expanded primitive-root alphabet. -/
@@ -57,14 +57,14 @@ def Restores (a : Fin 3) (word : List (Fin 6)) : Prop := run a word * ReferenceS
 
 theorem gate_is_reflection : ∀ (a : Fin 3) (j : Fin 6) (v : Carrier a),
     vector ((gate a j : Equiv.Perm (Carrier a)) v) =
-      PMSubstrate.ChannelSymmetry.refl (rootVector j) (vector v) := by decide +kernel
+      E8Substrate.ChannelSymmetry.refl (rootVector j) (vector v) := by decide +kernel
 
 /-- Every root surviving the reference-axis filter has one of these actions. -/
-theorem covers_allowed_root (R : PMSubstrate.ChannelSymmetry.V4)
-    (hR : R ∈ PMSubstrate.ChannelSymmetry.roots) (h0 : R 0=0) :
+theorem covers_allowed_root (R : E8Substrate.ChannelSymmetry.V4)
+    (hR : R ∈ E8Substrate.ChannelSymmetry.roots) (h0 : R 0=0) :
     ∃ j : Fin 6, ∀ (a : Fin 3) (v : Carrier a),
       vector ((gate a j : Equiv.Perm (Carrier a)) v) =
-        PMSubstrate.ChannelSymmetry.refl (fun i => R i / 2) (vector v) := by
+        E8Substrate.ChannelSymmetry.refl (fun i => R i / 2) (vector v) := by
   obtain ⟨j,hj|hj⟩ := roots_exhaustive R hR h0
   · subst R
     have hh : (fun i => doubled j i / 2) = rootVector j := by ext i; unfold doubled; omega

@@ -1,16 +1,16 @@
 import PersistenceMechanics.UnitaryPillars
-import PMAction.ReferenceDetuning
-import PMAction.SplitUpdate
-import PMSubstrate.NetCost
+import E8Action.ReferenceDetuning
+import E8Action.SplitUpdate
+import E8Substrate.NetCost
 import PersistenceMechanics.PillarNecessity
 import PMKAutomaton.LineCount
-import PMAction.LightSpectrum
+import E8Action.LightSpectrum
 import PMKAutomaton.FixedWalk
-import PMAction.DomainWallSpectrum
-import PMAction.CommonResponse
-import PMAction.GenerationParity
-import PMSubstrate.PersistenceEvents
-import PMSubstrate.CapacityBarbier
+import E8Action.DomainWallSpectrum
+import E8Action.CommonResponse
+import E8Action.GenerationParity
+import E8Substrate.PersistenceEvents
+import E8Substrate.CapacityBarbier
 
 /-!
 # Sector pillars: Capacity, crossing support, substrate event counts
@@ -25,10 +25,10 @@ CapacityBarbier attains the same numerical bound as a boundary measure; this
 is not an identification of a geometric boundary with an occupied phase line.
 A reserve trajectory is sustained only under the explicitly stated balance law.
 
-Protocol and the unitary Governor of the record at rest are PMAction's (`PMAction.Execution.RestProtocol`:
+Protocol and the unitary Governor of the record at rest are E8Action's (`E8Action.Execution.RestProtocol`:
 the scalar wall pair of `ReferenceDetuning.Hw d 0`, coherent iff the hop is present; the
 single-wall reference zero mode, `hop_has_kernel`, `nonzero_energy_both_walls`;
-`split_update_governor`). This module keeps the sector readings above PMAction.
+`split_update_governor`). This module keeps the sector readings above E8Action.
 
 GenerationParity.crossing_entry and CyclicSeesaw.cyc_support restrict forward
 crossings to h -> h+1 (the adjoint hop has reverse support). FixedWalk proves
@@ -36,7 +36,7 @@ the Wilson doubler gap. These are derived spectral/support restrictions, but
 the generic Governor is bounded feedback. Support alone admits arbitrarily
 amplifying nonunitary cyclic matrices, as the factor-two orbit shows, even with
 the independently fixed Wilson rates. Unitarity instead bounds total amplitude
-norm (PMAction `RestProtocol.split_update_governor`, `restRecord`).
+norm (E8Action `RestProtocol.split_update_governor`, `restRecord`).
 
 The substrate probabilities are 1/167 and 2/43. With N admitted trials their
 expected counts are N/167 and 2N/43; independence is not needed for this sum.
@@ -47,7 +47,7 @@ transition count is selected. Toll is round 2; Map and Margin are round 3.
 -/
 noncomputable section
 namespace PMKAutomaton.SectorPillarsCPG
-open Matrix PMAction PMSubstrate
+open Matrix E8Action E8Substrate
 open PersistenceMechanics
 
 /-- The single-line intake in canonical event units, not an event frequency. -/
@@ -67,7 +67,7 @@ theorem capacity_is_generic {E : Type*} [NormedAddCommGroup E]
 /-- Any principal line phase fits; a physical light eigenmode is a special case. -/
 theorem principal_mode_capacity (z : ℂ) :
     Capacity (OccupancyCost.massEvents (AlignedRestPhase.eigenphase z)) := by
- simpa [Capacity, OccupancyCost.massEvents_eq, PMSubstrate.E8Values.Delta_eq]
+ simpa [Capacity, OccupancyCost.massEvents_eq, E8Substrate.E8Values.Delta_eq]
    using AlignedRestPhase.line_phase_bound z
 
 /-- Applies to lightGap and to each effective LightSpectrum singular energy
@@ -122,9 +122,9 @@ theorem excess_depletes (d : ℝ) (hd : lineIntake < d) (reserve : ℕ → ℝ)
 /-- Equal numerical capacities, with different geometrical/phase meanings. -/
 theorem substrate_capacity : lineIntake = Real.pi * 43 ∧
     (∀ h : ℝ → ℝ, Continuous h →
-      (∀ θ, h θ + h (θ+Real.pi) ≤ (PMSubstrate.E8Values.Delta:ℝ)) →
+      (∀ θ, h θ + h (θ+Real.pi) ≤ (E8Substrate.E8Values.Delta:ℝ)) →
       (∫ θ in (0)..(2*Real.pi), h θ) ≤ lineIntake) := by
- refine ⟨by rfl, (PMSubstrate.Capacity.capacity_is_max baseline).1⟩
+ refine ⟨by rfl, (E8Substrate.Capacity.capacity_is_max baseline).1⟩
 
 /-- The forward crossing in one incidence convention; the Hermitian reverse
 block is not required to have this same forward-only support. -/

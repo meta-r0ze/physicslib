@@ -11,11 +11,11 @@ factor. The two signs on the clock axes agree.
 -/
 noncomputable section
 namespace PMKAutomaton.ClockSymmetry
-open Matrix PMSubstrate.Lattices PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
+open Matrix E8Substrate.Lattices PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
 
 private theorem pair_symmetry (x y : V) : pairing x y = pairing y x := by
-  simpa only [pairing, PMSubstrate.Lattices.gram_symmetric] using
-    Matrix.dotProduct_transpose_mulVec PMSubstrate.Lattices.gram x y
+  simpa only [pairing, E8Substrate.Lattices.gram_symmetric] using
+    Matrix.dotProduct_transpose_mulVec E8Substrate.Lattices.gram x y
 
 private theorem pair_add_right (x y z : V) : pairing x (y+z) = pairing x y + pairing x z := by
   simp [pairing, Matrix.mulVec_add, dotProduct_add]
@@ -43,17 +43,17 @@ def clockRoot (internal : Bool) (i : Fin 3) : V := fun j =>
 theorem clockRoot_certificate : ∀ (b : Bool) (i : Fin 3),
     (2 : ℤ) • clockRoot b i = axis (timeIndex b) + axis (spatialIndex b i) ∧
     clockRoot b i ∈ (if b then internalRoots else spacetimeRoots) ∧
-    pairing (clockRoot b i) PMSubstrate.ClockPlane.cu = 1 := by decide +kernel
+    pairing (clockRoot b i) E8Substrate.ClockPlane.cu = 1 := by decide +kernel
 
 /-- Exhaustive root certificate: the whole factor, not a selected reflection subgroup. -/
 theorem clock_root_axes : ∀ (b t : Bool), ∀ r ∈ (if b then internalRoots else spacetimeRoots),
-    pairing r PMSubstrate.ClockPlane.cu = (if t then -1 else 1) →
+    pairing r E8Substrate.ClockPlane.cu = (if t then -1 else 1) →
       ∃ (j : Fin 3) (negative : Bool),
         (2 : ℤ) • r - signed t (axis (timeIndex b)) = signed negative (axis (spatialIndex b j)) := by
   decide +kernel
 
 theorem time_axes {reverse : Bool} (w : fullGroup reverse) (t : Bool)
-    (ht : w.val.val PMSubstrate.ClockPlane.cu = signed t PMSubstrate.ClockPlane.cu) :
+    (ht : w.val.val E8Substrate.ClockPlane.cu = signed t E8Substrate.ClockPlane.cu) :
     ∀ b, w.val.val (axis (timeIndex b)) = signed t (axis (timeIndex b)) := by
   have h0 : w.val.val (axis 0) = signed t (axis 0) := by
     rw [← clock_chart.2.1, w.property.1, ht]
@@ -66,7 +66,7 @@ theorem time_axes {reverse : Bool} (w : fullGroup reverse) (t : Bool)
     cases t <;> simp only [signed, Bool.false_eq_true, ite_false, ite_true, smul_neg]; abel
 
 theorem spatial_axis_image {reverse : Bool} (w : fullGroup reverse) (t : Bool)
-    (ht : w.val.val PMSubstrate.ClockPlane.cu = signed t PMSubstrate.ClockPlane.cu)
+    (ht : w.val.val E8Substrate.ClockPlane.cu = signed t E8Substrate.ClockPlane.cu)
     (b : Bool) (i : Fin 3) :
     ∃ (j : Fin 3) (negative : Bool),
       w.val.val (axis (spatialIndex b i)) = signed negative (axis (spatialIndex b j)) := by
@@ -75,9 +75,9 @@ theorem spatial_axis_image {reverse : Bool} (w : fullGroup reverse) (t : Bool)
     cases b
     · exact maps_spacetime w.val w.property.1 _ hc.2.1
     · exact maps_internal w.val w.property.1 _ hc.2.1
-  have hp := weyl_pair w.val (clockRoot b i) PMSubstrate.ClockPlane.cu
+  have hp := weyl_pair w.val (clockRoot b i) E8Substrate.ClockPlane.cu
   rw [hc.2.2, ht] at hp
-  have hr : pairing (w.val.val (clockRoot b i)) PMSubstrate.ClockPlane.cu =
+  have hr : pairing (w.val.val (clockRoot b i)) E8Substrate.ClockPlane.cu =
       (if t then -1 else 1) := by
     cases t <;> simp only [signed, Bool.false_eq_true, ite_false, ite_true, pair_neg_right] at hp ⊢ <;> omega
   obtain ⟨j, n, hj⟩ := clock_root_axes b t _ hm hr
@@ -108,7 +108,7 @@ theorem frame_injective_from_pairing : ∀ (b : Bool) (p : Fin 3 → Fin 3) (n :
       Function.Injective p := by decide +kernel
 
 theorem spatial_frames {reverse : Bool} (w : fullGroup reverse) (t : Bool)
-    (ht : w.val.val PMSubstrate.ClockPlane.cu = signed t PMSubstrate.ClockPlane.cu) :
+    (ht : w.val.val E8Substrate.ClockPlane.cu = signed t E8Substrate.ClockPlane.cu) :
     ∃ fS fI : SpatialFrame, ValidFrame fS ∧ ValidFrame fI ∧
       ∀ (b : Bool) (i : Fin 3),
         w.val.val (axis (spatialIndex b i)) = frameAxis b (if b then fI else fS) i := by
@@ -129,7 +129,7 @@ def frameAxes (t : Bool) (fS fI : SpatialFrame) (i : Fin 8) : V :=
   else frameAxis true fI ⟨i.val-5, by omega⟩
 
 theorem axes_normal_form {reverse : Bool} (w : fullGroup reverse) (t : Bool)
-    (ht : w.val.val PMSubstrate.ClockPlane.cu = signed t PMSubstrate.ClockPlane.cu)
+    (ht : w.val.val E8Substrate.ClockPlane.cu = signed t E8Substrate.ClockPlane.cu)
     (fS fI : SpatialFrame)
     (hf : ∀ (b : Bool) (i : Fin 3),
       w.val.val (axis (spatialIndex b i)) = frameAxis b (if b then fI else fS) i) :

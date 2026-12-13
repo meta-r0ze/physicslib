@@ -8,7 +8,7 @@ Two readings use `MinimalCube`'s `3×3×3` cube:
 * the **lepton (final-state) cube** of the neutron's spectral channel (`NeutronPrediction`):
   Dirichlet Laplacian eigenvalues read in units of `m_e`, with at least one mode below the endpoint
   `m_n − m_p` (`neutron_openModes`);
-* the **carrier cube** of the confined light carrier (`PMAction.ConfinedCarrier`): a Dirac walk,
+* the **carrier cube** of the confined light carrier (`E8Action.ConfinedCarrier`): a Dirac walk,
   whose energy unit is `ħc/a`, and whose lowest mode's rms radius (`ρ = 1.354` sites, numerical,
   `tools/confined_walk.py`) is the proton's charge radius, E8 `r_p = Dħ/(m_p c)`
   (`CompositeMasses.protonRadius_value`).

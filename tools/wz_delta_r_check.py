@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""W/Z absolute masses: what the E8 values compute and what is missing (PMConstants TODO). stdlib only.
+"""W/Z absolute masses: what the E8 values compute and what is missing (E8Constants TODO). stdlib only.
 
 E8 values: alpha(0) (substrate), v from G_F (ElectroweakE8.vev, 246.2196 GeV), sin^2 = clockRatio
 = 1849/8295 (the pole-mass ratio, 1 - mW^2/mZ^2). ElectroweakE8 sets g^2 = 4 pi alpha(0)/sin^2, so

@@ -15,29 +15,29 @@ the companion update of the in-cycle word (`InCycleEvent.selected_encode`).
 
 noncomputable section
 namespace PMFlavor.FlavorTransition
-open Matrix ComplexConjugate PMAction.Measurement
+open Matrix ComplexConjugate E8Action.Measurement
 open PMKAutomaton PMFlavor.CKM
 open PersistenceMechanics PersistenceMechanics.Execution PersistenceMechanics.UnitaryPillars
-open PMAction.Execution PMAction.Execution.MovingRecord
+open E8Action.Execution E8Action.Execution.MovingRecord
 
 /-- **The flavor event**: one label record hands off at tick `n` to the next label record. -/
 def flavorTransition (before after : LightParams) (n : ℕ) :
     TransitionExecution ℝ UnitaryProtocol 1 where
-  before := before.record PMSubstrate.ClockScale.recordTick.electronUnits
-    PMSubstrate.ClockScale.recordTick.positive
-  products := fun _ => after.record PMSubstrate.ClockScale.recordTick.electronUnits
-    PMSubstrate.ClockScale.recordTick.positive
+  before := before.record E8Substrate.ClockScale.recordTick.electronUnits
+    E8Substrate.ClockScale.recordTick.positive
+  products := fun _ => after.record E8Substrate.ClockScale.recordTick.electronUnits
+    E8Substrate.ClockScale.recordTick.positive
   handoff := n
-  carry := fun _ _ => (after.record PMSubstrate.ClockScale.recordTick.electronUnits
-    PMSubstrate.ClockScale.recordTick.positive).start
+  carry := fun _ _ => (after.record E8Substrate.ClockScale.recordTick.electronUnits
+    E8Substrate.ClockScale.recordTick.positive).start
   carry_start := fun _ => rfl
 
 /-- **The flavor event holds**: the `before` record is viable until tick `n`, and the product
 record is within one line. -/
 theorem flavorTransition_holds (before after : LightParams) (n : ℕ)
-    (hb : (before.record PMSubstrate.ClockScale.recordTick.electronUnits
-      PMSubstrate.ClockScale.recordTick.positive).ViableUntil n)
-    (hp : lightEnergy after.ε after.m ≤ Real.pi * (PMSubstrate.E8Values.Delta : ℝ)) :
+    (hb : (before.record E8Substrate.ClockScale.recordTick.electronUnits
+      E8Substrate.ClockScale.recordTick.positive).ViableUntil n)
+    (hp : lightEnergy after.ε after.m ≤ Real.pi * (E8Substrate.E8Values.Delta : ℝ)) :
     (flavorTransition before after n).Holds :=
   ⟨hb, fun _ => RestExecution.restExecution_persists _
     (movingProtocol_coherent after.ε after.m _ after.hε _ _ after.hm)

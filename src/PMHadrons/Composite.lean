@@ -33,13 +33,13 @@ namespace Composite
 
 /-- A quark constituent: generation key `g`, weak sign `s` (`0` up, `1` down), colour axis `c`,
 conjugation `anti`. -/
-def quark (g : PMSubstrate.Generation) (s : Fin 2) (c : Fin 3) (anti : Bool := false) : Object :=
+def quark (g : E8Substrate.Generation) (s : Fin 2) (c : Fin 3) (anti : Bool := false) : Object :=
   .inl (anti, g, .inl (c, s))
 
 /-- The first generation's key (placed index 1). -/
-def light : PMSubstrate.Generation := PMSubstrate.Generation.key 1
+def light : E8Substrate.Generation := E8Substrate.Generation.key 1
 /-- The strange key (placed index 0 of the down family). -/
-def strange : PMSubstrate.Generation := PMSubstrate.Generation.key 0
+def strange : E8Substrate.Generation := E8Substrate.Generation.key 0
 
 def u (c : Fin 3) : Object := quark light 0 c
 def d (c : Fin 3) : Object := quark light 1 c

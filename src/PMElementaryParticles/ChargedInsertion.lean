@@ -1,7 +1,7 @@
 import PMElementaryParticles.VacancyProjection
 import PMElementaryParticles.ResonanceLift
-import PMAction.CoherentComparisonRepair
-import PMAction.OtherWallFlipEvent
+import E8Action.CoherentComparisonRepair
+import E8Action.OtherWallFlipEvent
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!
@@ -60,8 +60,8 @@ The pulse needs a native schedule before either law can assign its size.
 
 noncomputable section
 namespace PMElementaryParticles.ChargedInsertion
-open Matrix PMConstants.PacketGaugeActions PMConstants.ChannelOccupancy
-open ProtocolInventory ControlledGluedRegister PMAction.CoherentComparisonRepair
+open Matrix E8Constants.PacketGaugeActions E8Constants.ChannelOccupancy
+open ProtocolInventory ControlledGluedRegister E8Action.CoherentComparisonRepair
 open scoped Matrix.Norms.Operator
 
 /-- Possible static-wall slots, encoded by their quarter-turn eigenphase. -/
@@ -122,8 +122,8 @@ This counts outcomes of the two comparisons and leaves their implementation cost
 theorem matched_flags_zero (s : Option BaseProtocol) (c : Channels)
     (hc : active c = false) (hs : baseProtocol c = s) :
     let U := matchedTransport s
-    PMAction.InterferenceReadout.flagProbability U c = 0 ∧
-      PMAction.InterferenceReadout.flagProbability (U * U) c = 0 := by
+    E8Action.InterferenceReadout.flagProbability U c = 0 ∧
+      E8Action.InterferenceReadout.flagProbability (U * U) c = 0 := by
   let U := matchedTransport s
   have hunit : star (Complex.I ^ (phaseIndex s).val) * Complex.I ^ (phaseIndex s).val = 1 := by
     rw [star_pow, ← mul_pow]
@@ -136,11 +136,11 @@ theorem matched_flags_zero (s : Option BaseProtocol) (c : Channels)
       rw [diagonal_apply_eq, static_phase c hc, hs, hunit, Matrix.one_apply_eq]
     · simp [h]
   have noFlag (A : M) (h : ∀ b, A b c = (1 : M) b c) :
-      PMAction.InterferenceReadout.flagProbability A c = 0 := by
-    simp [PMAction.InterferenceReadout.flagProbability,
-      PMAction.InterferenceReadout.flagAmplitude, h]
-  change PMAction.InterferenceReadout.flagProbability U c = 0 ∧
-    PMAction.InterferenceReadout.flagProbability (U * U) c = 0
+      E8Action.InterferenceReadout.flagProbability A c = 0 := by
+    simp [E8Action.InterferenceReadout.flagProbability,
+      E8Action.InterferenceReadout.flagAmplitude, h]
+  change E8Action.InterferenceReadout.flagProbability U c = 0 ∧
+    E8Action.InterferenceReadout.flagProbability (U * U) c = 0
   refine ⟨noFlag U hcol, noFlag (U * U) (fun b => ?_)⟩
   calc
     (U * U) b c = (U * 1) b c := by simp only [Matrix.mul_apply, hcol]
@@ -226,11 +226,11 @@ theorem calibrated_detuning (Y R : Matrix (Fin 3) (Fin 3) ℂ)
     (hY : IsUnit Y.det) (hR : IsUnit R.det) (δ cycle : ℝ) (κ : Fin 3 → ℂ)
     (hcycle : 0 < cycle) (hκ : κ 0 * κ 1 * κ 2 = (cycle : ℂ))
     (hcal : ∃ w, w ≠ 0 ∧
-      PMAction.ExactZeroMode.H Y (PMAction.ReferenceWallRotation.X (δ : ℂ) κ)ᴴ R *ᵥ w = 0) :
+      E8Action.ExactZeroMode.H Y (E8Action.ReferenceWallRotation.X (δ : ℂ) κ)ᴴ R *ᵥ w = 0) :
     δ = -cycle ^ ((1 : ℝ) / 3) := by
   have hd := (ResonanceLift.full_zero_iff Y R _ hY hR).mp hcal
-  rw [PMAction.ReferenceWallRotation.det_X, hκ, add_eq_zero_iff_eq_neg] at hd
-  exact PMAction.OtherWallFlipEvent.lazy_root cycle δ hcycle (by exact_mod_cast hd)
+  rw [E8Action.ReferenceWallRotation.det_X, hκ, add_eq_zero_iff_eq_neg] at hd
+  exact E8Action.OtherWallFlipEvent.lazy_root cycle δ hcycle (by exact_mod_cast hd)
 
 /-- At the shared bare resonance the candidate lifts exactly its selected
 static protocol, with no zero-energy approximation in the two-wall model. -/
@@ -238,7 +238,7 @@ theorem full_zero_iff_unselected (Y R : Matrix (Fin 3) (Fin 3) ℂ)
     (hY : IsUnit Y.det) (hR : IsUnit R.det) (s : BaseProtocol) (hs : s ≠ .neutrino)
     (c : Channels) (δ ε : ℂ) (κ : Fin 3 → ℂ) (hδ : δ ≠ 0) (hε : ε ≠ 0)
     (hres : δ ^ 3 = -(κ 0 * κ 1 * κ 2)) :
-    (∃ w, w ≠ 0 ∧ PMAction.ExactZeroMode.H Y (flip s c δ ε κ)ᴴ R *ᵥ w = 0) ↔
+    (∃ w, w ≠ 0 ∧ E8Action.ExactZeroMode.H Y (flip s c δ ε κ)ᴴ R *ᵥ w = 0) ↔
       ¬(active c = false ∧ baseProtocol c = some s) := by
   rw [flip, ResonanceLift.shifted_full_zero_iff Y R hY hR δ κ hδ hres,
     select_static (some s) (by simpa using hs), diagonal_apply_eq]

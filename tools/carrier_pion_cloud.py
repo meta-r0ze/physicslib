@@ -2,7 +2,7 @@
 """The confined carrier's pion cloud: N-Delta step and axial charge from one calculation (comparison tool).
 
 Static cloud on the MinimalCube carrier (tools/confined_walk.py, s = 0, 3^3). The pion couples to
-each carrier through its axial (on-site spin) density (PMAction ConfinedAxialCurrent), vertex
+each carrier through its axial (on-site spin) density (E8Action ConfinedAxialCurrent), vertex
 (1/(2 f_pi)) sum_q tau^a_q sigma_q.k s(k), s(k) = Fourier transform of the carrier's Sigma_z density
 (s(0) = <Sigma_z> = 0.826). Spin-flavor algebra as PMHadrons SpinFlavor: G^{ia} = sum_q sigma^i tau^a/4.
 Degenerate static intermediates:

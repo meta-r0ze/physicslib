@@ -1,4 +1,4 @@
-import PMConstants.CarrierChannels
+import E8Constants.CarrierChannels
 import PMElementaryParticles.ChargeProtocols
 
 /-!
@@ -13,7 +13,7 @@ vacancy** — the unanchored, uncoloured, static slot. Paper III's
 are labels for those triples (`baseProtocol_carrier`): up/down are the colour-axis carriers by
 sign, electron/neutrino the lepton-axis carriers by sign, and the sterile vacancy is the positive
 lepton-axis carrier on the wall without the reference. "Active" is the wall that carries the
-reference (`active_eq_wall`); `PMAction.ChiralityConvention` (`weak_acts_on_reference`) shows the
+reference (`active_eq_wall`); `E8Action.ChiralityConvention` (`weak_acts_on_reference`) shows the
 weak current acts on that wall, so "left-handed" names it. This module
 proves that Paper V's *protocol* reading of the same `Channels` type is internally
 exact. These are inventory/counting statements about the stipulated routing model
@@ -38,7 +38,7 @@ set, so it is a consistent premise, not contradicted.
 
 noncomputable section
 namespace PMElementaryParticles.ProtocolInventory
-open PMConstants PacketGaugeActions
+open E8Constants PacketGaugeActions
 
 /-- The four base routing protocols of Paper V §4. -/
 inductive BaseProtocol
@@ -63,7 +63,7 @@ def colourBulk : Channels → Bool
   | _ => false
 
 /-- On the wall that carries the reference (`active_eq_wall`); called left-handed because the weak
-current acts on it (`PMAction.ChiralityConvention.weak_acts_on_reference`). -/
+current acts on it (`E8Action.ChiralityConvention.weak_acts_on_reference`). -/
 def active : Channels → Bool
   | .inl _ => true
   | .inr (.inl _) => false
@@ -151,15 +151,15 @@ theorem colourBulk_false_iff_leptonic (c : Channels) :
     simp [colourBulk, ReferenceMasses.leptonic]
 
 /-- "Active" is the wall that carries the reference. -/
-theorem active_eq_wall : ∀ c : Channels, active c = PMConstants.CarrierChannels.wall c := by decide
+theorem active_eq_wall : ∀ c : Channels, active c = E8Constants.CarrierChannels.wall c := by decide
 
 /-- **The protocol labels are wall, carrier axis and sign.** -/
 theorem baseProtocol_carrier : ∀ c : Channels,
     baseProtocol c =
-      if PMConstants.CarrierChannels.axis c ≠ 0 then
-        some (if PMConstants.CarrierChannels.positiveSign c then .up else .down)
-      else if PMConstants.CarrierChannels.positiveSign c = false then some .electron
-      else if PMConstants.CarrierChannels.wall c then some .neutrino else none := by
+      if E8Constants.CarrierChannels.axis c ≠ 0 then
+        some (if E8Constants.CarrierChannels.positiveSign c then .up else .down)
+      else if E8Constants.CarrierChannels.positiveSign c = false then some .electron
+      else if E8Constants.CarrierChannels.wall c then some .neutrino else none := by
   decide
 
 /-- Axis and sign attached to each base protocol. -/
@@ -173,13 +173,13 @@ def BaseProtocol.positiveSign : BaseProtocol → Bool
 
 /-- Electric charge read from the shared carrier rule. -/
 def BaseProtocol.charge (b : BaseProtocol) : ℚ :=
-  PMConstants.Hypercharge.electric b.leptonAxis b.positiveSign
+  E8Constants.Hypercharge.electric b.leptonAxis b.positiveSign
 
 @[simp] theorem base_charge_values :
     BaseProtocol.charge .up = 2/3 ∧ BaseProtocol.charge .down = -1/3 ∧
     BaseProtocol.charge .electron = -1 ∧ BaseProtocol.charge .neutrino = 0 := by
-  norm_num [BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign, BaseProtocol.leptonAxis, BaseProtocol.positiveSign,
-    PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis,
-    PMConstants.CarrierRepresentation.t3Sign]
+  norm_num [BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign, BaseProtocol.leptonAxis, BaseProtocol.positiveSign,
+    E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis,
+    E8Constants.CarrierRepresentation.t3Sign]
 
 end PMElementaryParticles.ProtocolInventory

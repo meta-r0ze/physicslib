@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dirac identities behind PMAction.ContactRunning (comparison tool, not a Lean theorem).
+"""Dirac identities behind E8Action.ContactRunning (comparison tool, not a Lean theorem).
 
 Checks, with Paper II's matrices (WallChiralCurrent.diracGamma, gamma5 = Gamma):
   sum g^r g^s G (x) g_r g_s G = 16 G (x) G   (same orientation)
@@ -30,7 +30,7 @@ from fractions import Fraction as F
 def c(Q1,Q2,Q3,Q4): return -F(1,2)*(Q1-Q2)**2-F(1,2)*(Q3-Q4)**2-4*(Q1*Q3+Q2*Q4)+(Q1*Q4+Q2*Q3)
 print('neutron c =',c(F(2,3),F(-1,3),F(-1),F(0)),' target (3/2)(1+2Qbar) =',F(3,2)*(1+2*(F(2,3)+F(-1,3))/2))
 
-# Weyl-block reduction used by PMAction.ContactFierz
+# Weyl-block reduction used by E8Action.ContactFierz
 I=1j
 g=[np.array(m,complex) for m in [
  [[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]],

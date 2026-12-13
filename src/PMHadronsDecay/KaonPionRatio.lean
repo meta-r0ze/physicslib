@@ -50,7 +50,7 @@ lemma meson_masses :
     (273.13248 : ℝ) < CompositeMasses.pionPlus ∧ CompositeMasses.pionPlus < 273.132483 := by
   have hK := CompositeMasses.kaonPlus_mev_value
   have hP := CompositeMasses.pionPlus_mev_value
-  simp only [PMElementaryParticles.SharedUnits.me, PMSubstrate.SIUnits.electronMassMeV] at hK hP
+  simp only [PMElementaryParticles.SharedUnits.me, E8Substrate.SIUnits.electronMassMeV] at hK hP
   exact ⟨by linarith [hK.1], by linarith [hK.2], by linarith [hP.1], by linarith [hP.2]⟩
 
 lemma kaon_phase :
@@ -73,17 +73,17 @@ lemma pion_phase :
 
 /-- `f_K/f_π = 1890/1593`: both decay constants are `v` over a count. -/
 lemma decay_constants :
-    KaonWidth.kaonDecayConstantE8 = PMConstants.Values.vev 1 / 1593 ∧
-    PionWidth.pionDecayConstantE8 = PMConstants.Values.vev 1 / 1890 := by
+    KaonWidth.kaonDecayConstantE8 = E8Constants.Values.vev 1 / 1593 ∧
+    PionWidth.pionDecayConstantE8 = E8Constants.Values.vev 1 / 1890 := by
   constructor
   · unfold KaonWidth.kaonDecayConstantE8
-    rw [show (((PMSubstrate.E8Values.Delta : ℝ) ^ 2 -
-        (PMSubstrate.E8Values.nu : ℝ) ^ 2)) = 1593 by
-      norm_num [PMSubstrate.E8Values.Delta, PMSubstrate.E8Values.nu]]
+    rw [show (((E8Substrate.E8Values.Delta : ℝ) ^ 2 -
+        (E8Substrate.E8Values.nu : ℝ) ^ 2)) = 1593 by
+      norm_num [E8Substrate.E8Values.Delta, E8Substrate.E8Values.nu]]
   · unfold PionWidth.pionDecayConstantE8
-    rw [show (((PMSubstrate.E8Values.Delta : ℝ) ^ 2 +
-        ((PMSubstrate.E8Values.Delta - PMSubstrate.E8Values.chi : Nat) : ℝ))) = 1890 by
-      norm_num [PMSubstrate.E8Values.Delta, PMSubstrate.E8Values.chi]]
+    rw [show (((E8Substrate.E8Values.Delta : ℝ) ^ 2 +
+        ((E8Substrate.E8Values.Delta - E8Substrate.E8Values.chi : Nat) : ℝ))) = 1890 by
+      norm_num [E8Substrate.E8Values.Delta, E8Substrate.E8Values.chi]]
 
 /-- The ratio in closed form. -/
 theorem kaonPionWidthRatio_eq :
@@ -94,14 +94,14 @@ theorem kaonPionWidthRatio_eq :
           (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2) := by
   obtain ⟨hk, hp⟩ := decay_constants
   have hf := PionWidth.pionDecayConstantE8_bounds
-  have hV : PMConstants.Values.vev 1 ≠ 0 := by
+  have hV : E8Constants.Values.vev 1 ≠ 0 := by
     intro h0; rw [hp, h0] at hf; norm_num at hf
   obtain ⟨k1, -, p1, -⟩ := meson_masses
   have hKne : CompositeMasses.kaonPlus ≠ 0 := by intro h; rw [h] at k1; norm_num at k1
   have hPne : CompositeMasses.pionPlus ≠ 0 := by intro h; rw [h] at p1; norm_num at p1
   have hmune : PMFermionConstants.Values.muon ≠ 0 := by
     have := PMFermionConstants.Values.muon_value.1; intro h; rw [h] at this; norm_num at this
-  have hGne : (PMConstants.Values.fermi 1) ≠ 0 :=
+  have hGne : (E8Constants.Values.fermi 1) ≠ 0 :=
     PMElementaryParticles.SharedUnits.fermiME_pos.ne'
   have hc12 : PMFlavor.CKM.c12 ≠ 0 := PMFlavor.Values.c12_pos.ne'
   have hc13 : PMFlavor.CKM.c13 ≠ 0 := PMFlavor.Values.c13_pos.ne'

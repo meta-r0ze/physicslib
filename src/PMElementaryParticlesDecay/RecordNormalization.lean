@@ -1,9 +1,9 @@
-import PMAction.AmplitudeTrace
+import E8Action.AmplitudeTrace
 
 /-!
 # The flux and the invariant measure are the records' normalization (bridge task B2)
 
-A record has unit norm (PMAction `Execution.ModeRecord`: the feedback reads the norm relative to the
+A record has unit norm (E8Action `Execution.ModeRecord`: the feedback reads the norm relative to the
 start; `AmplitudeTrace.Basis`: an orthonormal family). The amplitude of `MuonRate` is written with
 the relativistic spinors `√(2p₀) e` (`AmplitudeTrace.norm`). The two differ by a real factor per
 external state:
@@ -17,12 +17,12 @@ external state:
 
 So the flux `1/(2m)` and the `1/(2E)` of each daughter measure are not inputs: they undo the `2E`
 normalization of the spinors, and a rate written in records has none of them. What stays is the
-counting `d³p/(2π)³` of the final momenta (`PMAction.StateCounting`, bridge task B1).
+counting `d³p/(2π)³` of the final momenta (`E8Action.StateCounting`, bridge task B1).
 -/
 
 noncomputable section
 namespace PMElementaryParticlesDecay.RecordNormalization
-open PMAction PMAction.AmplitudeTrace
+open E8Action E8Action.AmplitudeTrace
 
 variable {ιk ιp ιe ιb : Type*} [Fintype ιk] [Fintype ιp] [Fintype ιe] [Fintype ιb]
 

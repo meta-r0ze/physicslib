@@ -1,4 +1,4 @@
-import PMSubstrate.ClockScale
+import E8Substrate.ClockScale
 import Mathlib.Tactic
 
 /-! **Experimental/candidate module.**
@@ -6,7 +6,7 @@ import Mathlib.Tactic
 # Clock composition laws
 
 The substrate's period is `Δ = 43` root updates (`periodUpdates`; one period lasts one electron time unit,
-`PMSubstrate.ClockScale.recordTick_period`).  This module records three distinct ways a system can compose
+`E8Substrate.ClockScale.recordTick_period`).  This module records three distinct ways a system can compose
 that period, counted in root updates:
 
 * nested gating: `period = k₁ · k₂ · … · Δ`
@@ -22,10 +22,10 @@ namespace PMAtoms
 open scoped BigOperators
 
 /-- Root updates in one substrate period. -/
-def periodUpdates : ℝ := (PMSubstrate.E8Values.Delta : ℝ)
+def periodUpdates : ℝ := (E8Substrate.E8Values.Delta : ℝ)
 
 theorem periodUpdates_eq : periodUpdates = 43 := by
-  norm_num [periodUpdates, PMSubstrate.E8Values.Delta_eq]
+  norm_num [periodUpdates, E8Substrate.E8Values.Delta_eq]
 
 /-- Nested clock period in root updates: each level multiplies the previous period by an
 integer gate factor. -/

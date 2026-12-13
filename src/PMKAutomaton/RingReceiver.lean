@@ -102,7 +102,7 @@ that the packet, destination or flag factors through a quotient.
 
 namespace PMKAutomaton.RingReceiver
 
-open PMAction LocalController
+open E8Action LocalController
 open scoped BigOperators
 
 abbrev RequestsField (n : ℕ) := Fin n → Requests
@@ -148,7 +148,7 @@ def tick (n : ℕ) (either : Bool) : Equiv.Perm (State n) :=
   (Equiv.prodCongrRight fun phase =>
     Equiv.prodCongrRight fun requests =>
       Equiv.prodCongr ((probe_twice phase requests).toPerm _) (portStep either requests)).trans
-    (Equiv.prodCongr (finRotate PMSubstrate.E8Values.Delta) (Equiv.refl _))
+    (Equiv.prodCongr (finRotate E8Substrate.E8Values.Delta) (Equiv.refl _))
 
 theorem tick_bijective (n : ℕ) (either : Bool) : Function.Bijective (tick n either) :=
   (tick n either).bijective
@@ -246,22 +246,22 @@ theorem slot_period_five :
   decide +kernel
 
 private theorem probe_return :
-    ∀ c : Requests, ∀ b : Bool, (PMKAutomaton.LocalController.probeClock^[2 * PMSubstrate.E8Values.Delta]) (0, (c, b)) = (0, (c, b)) := by
+    ∀ c : Requests, ∀ b : Bool, (PMKAutomaton.LocalController.probeClock^[2 * E8Substrate.E8Values.Delta]) (0, (c, b)) = (0, (c, b)) := by
   decide +kernel
 
 /-- One phase-zero block flips the probe side exactly for mixed requests. -/
 theorem probe_one_period :
-    ∀ c : Requests, ∀ b : Bool, (PMKAutomaton.LocalController.probeClock^[PMSubstrate.E8Values.Delta]) (0, (c, b)) =
+    ∀ c : Requests, ∀ b : Bool, (PMKAutomaton.LocalController.probeClock^[E8Substrate.E8Values.Delta]) (0, (c, b)) =
       (0, (c, if c.1 = c.2 then b else !b)) := by
   decide +kernel
 
 theorem phase_iterate {n : ℕ} (either : Bool) (s : State n) (k : ℕ) :
-    ((tick n either)^[k] s).1 = (finRotate PMSubstrate.E8Values.Delta)^[k] s.1 := by
+    ((tick n either)^[k] s).1 = (finRotate E8Substrate.E8Values.Delta)^[k] s.1 := by
   induction k with
   | zero => rfl
   | succ k ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
-    exact congrArg (finRotate PMSubstrate.E8Values.Delta) ih
+    exact congrArg (finRotate E8Substrate.E8Values.Delta) ih
 
 theorem requests_iterate {n : ℕ} (either : Bool) (s : State n) (k : ℕ) :
     ((tick n either)^[k] s).2.1 = s.2.1 := by
@@ -295,13 +295,13 @@ private theorem probe_iterate {n : ℕ} (either : Bool) (s : State n) (x : Fin n
 probe period. The requests, phase and probe sides return as well. -/
 theorem ring_return_of_ports {n t : ℕ} (either : Bool) (s : State n) (hs : s.1 = 0)
     (hp : (portStep either s.2.1)^[t] s.2.2.2 = s.2.2.2)
-    (hc : 2 * PMSubstrate.E8Values.Delta ∣ t) : (tick n either)^[t] s = s := by
+    (hc : 2 * E8Substrate.E8Values.Delta ∣ t) : (tick n either)^[t] s = s := by
   let u := (tick n either)^[t] s
-  have hphase : Function.IsPeriodicPt (finRotate PMSubstrate.E8Values.Delta) PMSubstrate.E8Values.Delta s.1 :=
+  have hphase : Function.IsPeriodicPt (finRotate E8Substrate.E8Values.Delta) E8Substrate.E8Values.Delta s.1 :=
     CarrierReferenceCycle.clock_closes s.1
-  have hphase' := (hphase.trans_dvd (dvd_trans (dvd_mul_left PMSubstrate.E8Values.Delta 2) hc)).eq
+  have hphase' := (hphase.trans_dvd (dvd_trans (dvd_mul_left E8Substrate.E8Values.Delta 2) hc)).eq
   have hprobe (x : Fin n) :
-      Function.IsPeriodicPt PMKAutomaton.LocalController.probeClock (2 * PMSubstrate.E8Values.Delta) (s.1, (s.2.1 x, s.2.2.1 x)) := by
+      Function.IsPeriodicPt PMKAutomaton.LocalController.probeClock (2 * E8Substrate.E8Values.Delta) (s.1, (s.2.1 x, s.2.2.1 x)) := by
     rw [hs]
     exact probe_return (s.2.1 x) (s.2.2.1 x)
   have hprobes (x : Fin n) : (u.1, (u.2.1 x, u.2.2.1 x)) =
@@ -317,7 +317,7 @@ theorem ring_return_of_ports {n t : ℕ} (either : Bool) (s : State n) (hs : s.1
 /-- Combine any common slot period with the two-clock probe period. -/
 theorem ring_return {n k t : ℕ} (either : Bool) (s : State n) (hs : s.1 = 0)
     (hslot : ∀ p : Slot n, (portSource (exchange either ∘ s.2.1))^[k] p = p)
-    (hk : k ∣ t) (hc : 2 * PMSubstrate.E8Values.Delta ∣ t) : (tick n either)^[t] s = s := by
+    (hk : k ∣ t) (hc : 2 * E8Substrate.E8Values.Delta ∣ t) : (tick n either)^[t] s = s := by
   apply ring_return_of_ports either s hs _ hc
   have hp (p : Slot n) : slotValue ((portStep either s.2.1)^[t] s.2.2.2) p =
       slotValue s.2.2.2 p := by
@@ -342,9 +342,9 @@ theorem ring_return_five (either : Bool) (s : State 5) (hs : s.1 = 0) :
 theorem phase_zero_seed {n : ℕ} (either : Bool) (s : State n) :
     ∃ fields : Fields n, (tick n either)^[s.1.val] (0, fields) = s := by
   obtain ⟨u, hu⟩ := ((tick n either).surjective.iterate s.1.val) s
-  have hp : (finRotate PMSubstrate.E8Values.Delta)^[s.1.val] u.1 = s.1 := by
+  have hp : (finRotate E8Substrate.E8Values.Delta)^[s.1.val] u.1 = s.1 := by
     rw [← phase_iterate either u s.1.val, hu]
-  have h0 := ((finRotate PMSubstrate.E8Values.Delta).injective.iterate s.1.val)
+  have h0 := ((finRotate E8Substrate.E8Values.Delta).injective.iterate s.1.val)
     (hp.trans (CarrierReferenceCycle.clock_visits s.1).symm)
   exact ⟨u.2, (congrArg (fun y : Phase => (tick n either)^[s.1.val] (y, u.2))
     h0.symm).trans hu⟩

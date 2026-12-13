@@ -168,7 +168,7 @@ def main():
     assert {"muon_ratio", "tau_ratio", "top_ratio"} <= ids("PMFermionConstants")
     assert {"muon_lifetime_s", "tau_mu_over_e", "tau_e_over_mu_width"} <= ids("PMElementaryParticlesDecay")
     assert "neutron_lifetime_predicted_s" in ids("PMHadronsDecay")
-    assert "light_generations" in ids("PMSubstrate")
+    assert "light_generations" in ids("E8Substrate")
     assert not (ids("PMElementaryParticlesDecay") & ids("PMFermionConstants"))
 
     # --only filter (space and equals forms)
@@ -178,7 +178,7 @@ def main():
     assert {r["id"] for r in only2["constants"]} == {"delta", "cap"}
 
     assert by_id["rydberg_ev"]["module"] == "PMAtoms"
-    assert by_id["alpha_inv"]["module"] == "PMSubstrate"
+    assert by_id["alpha_inv"]["module"] == "E8Substrate"
     assert by_id["wolf_rho"]["module"] == "PMFlavor"
     assert by_id["hubble_late"]["module"] == "PMCosmology"
     assert by_id["hubble_late"]["inputs"] == ["h0_anchor"]
@@ -229,7 +229,7 @@ def main():
                 assert pc == 0 and pr == "n/a"
     check_chi([], rows)
     check_chi(["--digits", "0"], rows)
-    check_chi(["--module=PMSubstrate"], [r for r in rows if r["module"] == "PMSubstrate"])
+    check_chi(["--module=E8Substrate"], [r for r in rows if r["module"] == "E8Substrate"])
     for key in ("wolf_rho", "alpha_inv", "w_mass_uncorrected", "delta"):
         check_chi([f"--only={key}"], [by_id[key]])
     check_chi(["--only=not_a_key"], [])

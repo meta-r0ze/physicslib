@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Confined two-slice domain-wall carrier (comparison tool, not a Lean theorem).
 
-The Hamiltonian is PMAction.DomainWall's, built on a finite cube; PMAction.ConfinedCarrier
+The Hamiltonian is E8Action.DomainWall's, built on a finite cube; E8Action.ConfinedCarrier
 holds the algebraic facts. It has two D4 sectors (slices). Each has the 3D Wilson-Dirac
 Hamiltonian with hop alpha_j/(2i) - r*beta/2 and on-site (3r + r - M)*beta, plus a
 confinement mass Mout outside the inner 3^3 cube. The slices are joined by
@@ -14,7 +14,7 @@ free carrier's value, not the neutron's g_A.
 Usage: python3 tools/confined_carrier.py n Mout [Mout ...]
   n = 3, Mout = 0: hard wall on the 3^3 cube   -> E0 0.841, <Sz> 0.8260, (5/3)<Sz> 1.377
   n = 5, Mout = 3 / 10 / 100: soft walls       -> <Sz> 0.802 / 0.822 / 0.826
-The physical wall is hard (M_out = infinity, see PMAction.ConfinedCarrier); soft walls are
+The physical wall is hard (M_out = infinity, see E8Action.ConfinedCarrier); soft walls are
 sensitivity checks.
 """
 import numpy as np, itertools, sys

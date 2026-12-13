@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""External numeric check (not a proof) for PMAction's "Subtracted lattice polarization" item.
+"""External numeric check (not a proof) for E8Action's "Subtracted lattice polarization" item.
 
-Lattice integrand (PMAction.PolarizationContact): bubble leg_mu leg_nu / (S(k) S(k+q)) minus
+Lattice integrand (E8Action.PolarizationContact): bubble leg_mu leg_nu / (S(k) S(k+q)) minus
 contact_mu_nu / S(k), with the sinc-weighted midpoint leg and the q-dependent contact; S is
 LeadingLog.symbol over the 24 D4 roots at spacing a. Continuum: (2k+q)_mu (2k+q)_nu / (k^2 (k+q)^2)
 minus the seagull 2 delta / k^2. Both are subtracted at q = 0 and integrated over the shell

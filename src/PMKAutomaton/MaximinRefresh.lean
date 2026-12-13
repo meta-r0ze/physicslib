@@ -1,5 +1,5 @@
 import PMKAutomaton.SubstrateSchedule
-import PMSubstrate.PersistenceMaximin
+import E8Substrate.PersistenceMaximin
 
 /-!
 # A balanced labelled refresh
@@ -39,7 +39,7 @@ The equivalence `streamOf` therefore remains a parameter.
 -/
 noncomputable section
 namespace PMKAutomaton.MaximinRefresh
-open PMSubstrate SubstrateSchedule
+open E8Substrate SubstrateSchedule
 
 /-- One idle origin followed by a short active run and ten long ones. -/
 def idlePoint (k : Fin 11) : Fin 43 := ⟨43 * k.val / 11, by omega⟩
@@ -256,8 +256,8 @@ must precede a phase sum or a timed node-adjacency theorem.
 -/
 
 /-- A slot is booked or immediately follows a booked slot. Temporal only. -/
-def slotAdjacent (R : Refresh) (use : Booking) (s : Fin PMSubstrate.E8Values.Delta) : Prop :=
-  s ∈ bookedSlots R use ∨ (finRotate PMSubstrate.E8Values.Delta).symm s ∈ bookedSlots R use
+def slotAdjacent (R : Refresh) (use : Booking) (s : Fin E8Substrate.E8Values.Delta) : Prop :=
+  s ∈ bookedSlots R use ∨ (finRotate E8Substrate.E8Values.Delta).symm s ∈ bookedSlots R use
 
 /-- The refresh does not fix even the temporal test without ownership. -/
 theorem adjacency_annotations (R : Refresh) (x : Service) :

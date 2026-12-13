@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Area law at beta = 1/2 on the D4 triangle lattice: can a surface-counting bound reach it?
-(PMAction TODO, Gauge layer.) numpy-free.
+(E8Action TODO, Gauge layer.) numpy-free.
 
 A Wilson loop's strong-coupling bound sums spanning surfaces with weight u per triangle
 (u = 0.093: fundamental character coefficient of exp(beta Re tr U), SU(3), beta = 1/2). The sum

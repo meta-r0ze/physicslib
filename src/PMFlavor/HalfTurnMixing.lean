@@ -1,4 +1,4 @@
-import PMConstants.CarrierRepresentation
+import E8Constants.CarrierRepresentation
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Pi.Bounds
 
@@ -11,7 +11,7 @@ sign exchange, a half-turn (`CarrierActions.same_axis_iff`); shared evenly over 
 the sector's hop may use, each channel carries `π/N`, and the in-cycle mixing is that share.
 
 **The channel count is the type-preserving set.** A sector holds `ν = 16` carriers, the vector
-class and one spinor class (`PMSubstrate.ChannelSymmetry`). A vector carrier lies on exactly one
+class and one spinor class (`E8Substrate.ChannelSymmetry`). A vector carrier lies on exactly one
 axis and that axis fixes its channel type (`CarrierRepresentation.one_axis`, `leftType`); a hop
 that changes type is not a cycle event (`LeptonAxisRestriction.repair_cannot_restore`). A spinor
 carrier lies on no single axis (`spinor_on_no_axis`: all four coordinates nonzero), so it carries no
@@ -30,7 +30,7 @@ derivation from the refresh is open (PMFlavor TODO).
 -/
 
 namespace PMFlavor.HalfTurnMixing
-open PMAction.CarrierEvents PMConstants.CarrierRepresentation
+open E8Action.CarrierEvents E8Constants.CarrierRepresentation
 
 theorem spinor_on_no_axis :
     ∀ d : Carrier 1, (Finset.univ.filter fun i => vector d i ≠ 0).card = 4 := by

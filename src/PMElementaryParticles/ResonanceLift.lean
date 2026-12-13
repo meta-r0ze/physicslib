@@ -1,5 +1,5 @@
-import PMAction.OtherWallStationary
-import PMAction.ExactZeroMode
+import E8Action.OtherWallStationary
+import E8Action.ExactZeroMode
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
 /-!
@@ -19,7 +19,7 @@ which detuning is held fixed or shared.
 noncomputable section
 namespace PMElementaryParticles.ResonanceLift
 
-open Matrix PMAction
+open Matrix E8Action
 open ReferenceWallRotation CyclicSeesaw
 
 /-- Generation-dependent on-site detunings with the existing cyclic support. -/

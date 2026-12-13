@@ -1,4 +1,4 @@
-import PMAction.GeneratorConstraints
+import E8Action.GeneratorConstraints
 import PMElementaryParticles.TrialityWalk
 
 /-!
@@ -16,24 +16,24 @@ The upstream template and its selection diagnostics do not import EP.
 -/
 noncomputable section
 namespace PMElementaryParticles.GeneratorConstraintBoundary
-open Matrix PMAction.GeneratorConstraints PMAction.ConcreteFermion
+open Matrix E8Action.GeneratorConstraints E8Action.ConcreteFermion
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSymmetry
 
 /-- Relation to the two existing retained keys, not a particle identity. -/
-def relation (k : PMSubstrate.Glue) : BreakerRelation :=
-  if k = glueKey PMSubstrate.ClockPlane.cu then .clock
+def relation (k : E8Substrate.Glue) : BreakerRelation :=
+  if k = glueKey E8Substrate.ClockPlane.cu then .clock
   else if k = internalClass TrialityWalk.referenceWeight then .reference else .neither
 
 theorem relation_table : ∀ g : Fin 3,
-    relation (PMSubstrate.Generation.key g).val =
+    relation (E8Substrate.Generation.key g).val =
       (![BreakerRelation.clock, .reference, .neither] : Fin 3 → BreakerRelation) g := by
   decide +kernel
 
-theorem relation_injective_nonzero : ∀ k l : PMSubstrate.Glue,
+theorem relation_injective_nonzero : ∀ k l : E8Substrate.Glue,
     k ≠ 0 → l ≠ 0 → relation k = relation l → k = l := by decide +kernel
 
 theorem aligned_roots_norm : ∀ r ∈ spacetimeRoots.toFinset,
-    PMSubstrate.Lattices.pairing r r = 2 := by
+    E8Substrate.Lattices.pairing r r = 2 := by
   intro r hr
   exact rootList_roots r (List.mem_filter.mp (List.mem_toFinset.mp hr)).1
 

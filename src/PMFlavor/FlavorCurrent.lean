@@ -1,4 +1,4 @@
-import PMAction.ChargedCurrent
+import E8Action.ChargedCurrent
 import PMFlavor.CKMClosure
 
 /-! Generation mixing in the generation-universal weak current.
@@ -20,17 +20,17 @@ def doubletLift (T : Matrix (Fin 2) (Fin 2) ℂ) :
   fromBlocks (T 0 0 • (1 : M)) (T 0 1 • (1 : M))
     (T 1 0 • (1 : M)) (T 1 1 • (1 : M))
 
-theorem upstream_raising : doubletLift PMAction.ChargedCurrent.Tp = raising := by
-  rw [PMAction.ChargedCurrent.raising_entries.1]
+theorem upstream_raising : doubletLift E8Action.ChargedCurrent.Tp = raising := by
+  rw [E8Action.ChargedCurrent.raising_entries.1]
   simp [doubletLift,raising]
 
 /-- **The weak-isospin generator is Paper II's doublet `T₃`.** The up-type
 eigenvalue is `+1/2`, the down-type `−1/2`; these are weak isospin, not electric charge or a new
 flavor input. (The charged generator is `T₊`, `upstream_raising`.) -/
 theorem neutral_doublet_generator :
-    doubletLift PMAction.ChargedCurrent.T3 =
+    doubletLift E8Action.ChargedCurrent.T3 =
       fromBlocks ((1 / 2 : ℂ) • (1 : M)) 0 0 ((-1 / 2 : ℂ) • (1 : M)) := by
-  unfold doubletLift PMAction.ChargedCurrent.T3
+  unfold doubletLift E8Action.ChargedCurrent.T3
   ext i j
   rcases i with i | i <;> rcases j with j | j <;> fin_cases i <;> fin_cases j <;>
     simp [fromBlocks, Matrix.smul_apply]

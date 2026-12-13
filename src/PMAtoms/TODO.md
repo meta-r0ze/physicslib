@@ -3,7 +3,7 @@
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises).
 
 - The nuclear spin term. A nucleon link holds its spin orientation on one colour state
-  (PMAction `PairSubRecord.singletPairStates`) and its binding does not fill a line, so its spin flip
+  (E8Action `PairSubRecord.singletPairStates`) and its binding does not fill a line, so its spin flip
   is in the contact regime (`Hyperfine`), not whole lines: no line-scale spin term in nuclei, as the
   deuteron's MeV-scale spin splitting shows. Derive the nuclear contact term (the pn spin-1 link
   binds, the spin-0 one does not) and test it on the missing potential symmetry energy
@@ -49,7 +49,7 @@ stable, `NuclearRegime`/`PersistenceSelection`) is a comparison, not a result.
 
 ## Six-pillar necessity: execution bridges still open
 
-Each row closes in one of three layers (PMAction OVERVIEW, "Execution"): a record (the object's own execution as a six-pillar `PillarNecessity.Model`,
+Each row closes in one of three layers (E8Action OVERVIEW, "Execution"): a record (the object's own execution as a six-pillar `PillarNecessity.Model`,
 `PersistenceMechanics.Execution.AdmittedExecution`, `ModeRecord`), an interface between a composite and its
 parts (Paper III's three nested rules: overhead within capacity, encoding relative to a reference,
 transfer within reserve), or a transition (`PersistenceMechanics.Execution.TransitionExecution`). The audit

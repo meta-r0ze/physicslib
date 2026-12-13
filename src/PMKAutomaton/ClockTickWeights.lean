@@ -1,5 +1,5 @@
 import PMKAutomaton.ClockAlignment
-import PMKAutomaton.Machine.SubstrateWeylRoots
+import E8Action.Machine.SubstrateWeylRoots
 
 /-!
 # Equal tick weights from the aligned slice symmetries
@@ -30,18 +30,18 @@ namespace PMKAutomaton.ClockTickWeights
 
 open PMKAutomaton.ClockRing
 open PMKAutomaton.ClockAlignment
-open PMSubstrate
+open E8Substrate
 
-open PMAction.SubstrateWeylRoots (reflectIn)
+open E8Action.SubstrateWeylRoots (reflectIn)
 
 /-- The pairing is linear in its first argument under integer scaling. -/
 theorem pair_smul_left (k : ℤ) (x y : V) :
-    PMSubstrate.Lattices.pairing (k • x) y = k * PMSubstrate.Lattices.pairing x y := by
-  simp only [PMSubstrate.Lattices.pairing]
+    E8Substrate.Lattices.pairing (k • x) y = k * E8Substrate.Lattices.pairing x y := by
+  simp only [E8Substrate.Lattices.pairing]
   rw [smul_dotProduct, smul_eq_mul]
 
 /-- Reflecting a root in itself gives its negative. -/
-theorem pair_reflect_self (alpha : V) (h : PMSubstrate.Lattices.pairing alpha alpha = 2) :
+theorem pair_reflect_self (alpha : V) (h : E8Substrate.Lattices.pairing alpha alpha = 2) :
     reflectIn alpha alpha = -alpha := by
   funext i
   simp [reflectIn, Pi.neg_apply, h]

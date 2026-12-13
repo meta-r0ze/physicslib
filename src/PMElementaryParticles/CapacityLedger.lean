@@ -5,7 +5,7 @@ import PersistenceMechanics.CapacityPartitioning
 # Capacity Partitioning on the clock ring
 
 Conditional node-interface results. Supplied requests, phases, bookings
-and loads are hypotheses of these APIs. PMAction owns the amplitude walk
+and loads are hypotheses of these APIs. E8Action owns the amplitude walk
 and physical generator. EP identifies conserved-sector rest-phase states.
 These interfaces serve registration, records and decay. They do not select
 a particle spectrum. Renewal and resource restoration belong to decay.

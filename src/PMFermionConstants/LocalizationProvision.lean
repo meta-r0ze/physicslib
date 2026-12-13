@@ -12,8 +12,8 @@ self-aliasing at `sigma` per line event per boundary coordinate.
 noncomputable section
 namespace PMFermionConstants.Localization
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values
-open PersistenceCounts.CausalCones PMSubstrate.ImpedanceTerms
+open Finset E8Substrate E8Substrate.E8Values
+open PersistenceCounts.CausalCones E8Substrate.ImpedanceTerms
 open SupportDimension SectorCurrency
 
 def provision {C : Type*} [DecidableEq C] (coordinates : Finset C)

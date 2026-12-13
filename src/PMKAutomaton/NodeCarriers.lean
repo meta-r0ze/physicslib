@@ -1,8 +1,8 @@
-import PMAction.NodeElimination
-import PMAction.ReferenceRouting
-import PMConstants.ExchangeAxis
-import PMAction.NodeAmplitude
-import PMKAutomaton.Machine.ReferenceClassHop
+import E8Action.NodeElimination
+import E8Action.ReferenceRouting
+import E8Constants.ExchangeAxis
+import E8Action.NodeAmplitude
+import E8Action.Machine.ReferenceClassHop
 import PMKAutomaton.HandoffAdmittance
 import PMKAutomaton.TypedModes
 
@@ -32,19 +32,19 @@ ratio, shared species prediction or numerical value is exported here.
 -/
 noncomputable section
 namespace PMKAutomaton.NodeCarriers
-open Matrix PMAction ConcreteFermion
+open Matrix E8Action ConcreteFermion
 
 /-- Class-incidence routing on the reference wall, for nonzero glue classes.
 It does not classify each of the eight displacement vectors as a path. -/
-theorem reference_class_direct (r a : PMSubstrate.Glue)
+theorem reference_class_direct (r a : E8Substrate.Glue)
  (hr : r≠0) (ha : a≠0) : ReferenceRouting.Direct r a ↔ a=r :=
  ReferenceRouting.direct_iff r a hr ha
 
 /-- Every other admissible shift has a starting class touching the reference.
 This is the negation of a universal direct route, not a count of node events. -/
-theorem other_class_touches (r a : PMSubstrate.Glue)
+theorem other_class_touches (r a : E8Substrate.Glue)
  (hr : r≠0) (ha : a≠0) (har : a≠r) :
- ∃ f : PMSubstrate.Glue, f≠0 ∧ f+a≠0 ∧ (f=r ∨ f+a=r) := by
+ ∃ f : E8Substrate.Glue, f≠0 ∧ f+a≠0 ∧ (f=r ∨ f+a=r) := by
  have hn : ¬ReferenceRouting.Direct r a := by
   rw [reference_class_direct r a hr ha]
   exact har
@@ -60,9 +60,9 @@ theorem internal_axis_counts :
  (Finset.univ.filter fun d : CarrierEvents.Carrier 0 => CarrierEvents.vector d 0≠0).card=2 ∧
  (∀ d : CarrierEvents.Carrier 1,CarrierEvents.vector d 0≠0) ∧
  (∀ d : CarrierEvents.Carrier 2,CarrierEvents.vector d 0≠0) := by
- refine ⟨PMConstants.ExchangeAxis.vector_free,PMConstants.ExchangeAxis.vector_touch,?_,?_⟩
- · intro d; exact PMConstants.ExchangeAxis.spinor_ne 1 (by decide +kernel) d
- · intro d; exact PMConstants.ExchangeAxis.spinor_ne 2 (by decide +kernel) d
+ refine ⟨E8Constants.ExchangeAxis.vector_free,E8Constants.ExchangeAxis.vector_touch,?_,?_⟩
+ · intro d; exact E8Constants.ExchangeAxis.spinor_ne 1 (by decide +kernel) d
+ · intro d; exact E8Constants.ExchangeAxis.spinor_ne 2 (by decide +kernel) d
 
 /-- A vector-class displacement can touch the internal reference axis.
 Thus the universal vector-avoids-axis reading is false even though the
@@ -71,7 +71,7 @@ theorem vector_axis_counterexample :
  ∃ d : CarrierEvents.Carrier 0,CarrierEvents.vector d 0≠0 := by
  have hc : 0<(Finset.univ.filter fun d : CarrierEvents.Carrier 0 =>
    CarrierEvents.vector d 0≠0).card := by
-  rw [PMConstants.ExchangeAxis.vector_touch]
+  rw [E8Constants.ExchangeAxis.vector_touch]
   norm_num
  obtain ⟨d,hd⟩ := Finset.card_pos.mp hc
  exact ⟨d,(Finset.mem_filter.mp hd).2⟩
@@ -138,9 +138,9 @@ theorem wall_asymmetry (r : Fin 2 → ℂ) :
 /-- The nonzero opposite-wall witness has unit magnitude, different from
 both proposed node attenuations. No physical rate is selected by this witness. -/
 theorem unit_not_node_attenuation :
- (1 : ℝ)≠Real.sqrt PMSubstrate.causalCoupling ∧
- (1 : ℝ)≠PMSubstrate.causalCoupling/2 := by
- obtain ⟨hp,hl⟩ := PMSubstrate.causalCoupling_bounds
+ (1 : ℝ)≠Real.sqrt E8Substrate.causalCoupling ∧
+ (1 : ℝ)≠E8Substrate.causalCoupling/2 := by
+ obtain ⟨hp,hl⟩ := E8Substrate.causalCoupling_bounds
  have hs := Real.sq_sqrt hp.le
  constructor
  · intro h
@@ -152,19 +152,19 @@ theorem unit_not_node_attenuation :
 /-- The existing calibrated current fixes through weight, conditional on
 that current law. It does not fix any Hamiltonian carrier coefficient. -/
 theorem calibrated_weight {w : ℝ}
- (h : ∀ nL nR,PMConstants.HandoffAdmittance.leftOutflow w nL nR-nL=
-   PMSubstrate.causalCoupling*(nR-nL)) : w=PMSubstrate.causalCoupling :=
- PMConstants.HandoffAdmittance.through_eq_conductance h
+ (h : ∀ nL nR,E8Constants.HandoffAdmittance.leftOutflow w nL nR-nL=
+   E8Substrate.causalCoupling*(nR-nL)) : w=E8Substrate.causalCoupling :=
+ E8Constants.HandoffAdmittance.through_eq_conductance h
 
 /-- Conditional one-leg amplitude identity. Equating this amplitude to k/K
 is a separate carrier identification; it is not supplied by class routing. -/
-theorem one_leg_magnitude (t : ℝ) (h : t^2=PMSubstrate.causalCoupling) :
- |t|=Real.sqrt PMSubstrate.causalCoupling := NodeElimination.one_leg t _ h
+theorem one_leg_magnitude (t : ℝ) (h : t^2=E8Substrate.causalCoupling) :
+ |t|=Real.sqrt E8Substrate.causalCoupling := NodeElimination.one_leg t _ h
 
 /-- Conditional floating equal-leg admittance; this is not a fixed-port or
 an opposite-wall carrier-amplitude theorem. -/
 theorem two_leg_admittance :
- 1/(1/PMSubstrate.causalCoupling+1/PMSubstrate.causalCoupling)=
- PMSubstrate.causalCoupling/2 := NodeAmplitude.node_series _
+ 1/(1/E8Substrate.causalCoupling+1/E8Substrate.causalCoupling)=
+ E8Substrate.causalCoupling/2 := NodeAmplitude.node_series _
 
 end PMKAutomaton.NodeCarriers

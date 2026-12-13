@@ -1,7 +1,7 @@
 name = "physicslib"
 version = "0.1.0"
 defaultTargets = [
-  "PersistenceMechanics", "PMSubstrate", "PMAction", "PMConstants",
+  "PersistenceMechanics", "E8Substrate", "E8Action", "E8Constants",
   "PMKAutomaton", "PMElementaryParticles", "PMFermionConstants", "PMElementaryParticlesDecay", "PMFlavor", "PMHadronConstants", "PMHadrons", "PMHadronsDecay", "PMAtoms", "PMCosmology",
   "CN1", "ELEM", "Classification"
 ]
@@ -17,25 +17,24 @@ srcDir = "src"
 globs = ["PersistenceMechanics", "PersistenceMechanics.+"]
 
 [[lean_lib]]
-name = "PMSubstrate"
+name = "E8Substrate"
 srcDir = "src"
-globs = ["PMSubstrate", "PMSubstrate.Research.+"]
+globs = ["E8Substrate", "E8Substrate.+"]
 
 [[lean_lib]]
-name = "PMAction"
+name = "E8Action"
 srcDir = "src"
-# The native machine shares lower-level proofs with PMAction.
-globs = ["PMAction", "PMAction.+", "PMKAutomaton.Machine", "PMKAutomaton.Machine.+"]
+# The native node machine modules live here.
+globs = ["E8Action", "E8Action.+", "E8Action.Machine", "E8Action.Machine.+"]
 
 [[lean_lib]]
-name = "PMConstants"
+name = "E8Constants"
 srcDir = "src"
-globs = ["PMConstants", "PMConstants.+"]
+globs = ["E8Constants", "E8Constants.+"]
 
 [[lean_lib]]
 name = "PMKAutomaton"
 srcDir = "src"
-# Machine and Machine.* are built only with PMAction.
 globs = [
   "PMKAutomaton",
   "PMKAutomaton.AlignedAmplitude",
@@ -145,7 +144,7 @@ globs = ["PMCosmology", "PMCosmology.+"]
 name = "PMChecks"
 srcDir = "src"
 # Heavy certificates / checks with no importers; not in the default targets.
-globs = ["PMChecks", "PMChecks.+"]
+globs = ["PMChecks"]
 
 [[lean_lib]]
 name = "CN1"

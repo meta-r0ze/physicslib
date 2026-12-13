@@ -1,10 +1,10 @@
 import PMFermionConstants.TopReserve
-import PMConstants.WZOnShell
+import E8Constants.WZOnShell
 
 /-!
 # The t row's custodial term in the W and Z masses
 
-The W and Z masses obey the tree relation divided by `1 − Δr` (PMConstants `WZOnShell`), with
+The W and Z masses obey the tree relation divided by `1 − Δr` (E8Constants `WZOnShell`), with
 `Δr = Δα − (c²/s²) Δρ + remainder`. The leptonic `Δα` comes from the lepton rows
 (`LeptonScreening`). The top part of `Δρ` is the t row's one-loop custodial term,
 `Δρ_t = 3 G_F m_t² / (8 √2 π²)` (`deltaRho`), read with the E8 inputs, as `LeptonScreening` reads
@@ -16,12 +16,12 @@ the screening with the E8 rows.
   `Δρ_t = 507/(5504 π²)`; `deltaRhoE8_bounds`: `0.00933 .. 0.00934`.
 * `custodialShift`: its share of `Δr`, `(c²/s²) Δρ_t` with `s² = clockRatio`; about `0.0325`.
 
-The hadronic `Δα` and the remainder (vertex, box, Higgs, subleading top) are open (PMConstants TODO).
+The hadronic `Δα` and the remainder (vertex, box, Higgs, subleading top) are open (E8Constants TODO).
 -/
 
 noncomputable section
 namespace PMFermionConstants.TopScreening
-open PMConstants.ElectroweakE8
+open E8Constants.ElectroweakE8
 
 /-- The one-loop custodial term of a heavy colour row of mass `m` with Fermi coupling `G`. -/
 def deltaRho (G m : ℝ) : ℝ := 3 * G * m ^ 2 / (8 * Real.sqrt 2 * Real.pi ^ 2)
@@ -71,6 +71,6 @@ theorem deltaRhoE8_bounds : 0.00933 < deltaRhoE8 ∧ deltaRhoE8 < 0.00934 := by
   · rw [div_lt_iff₀ (by positivity)]; nlinarith
 
 /-- The custodial share of `Δr`: `(c²/s²) Δρ_t`, `s² = clockRatio`. -/
-def custodialShift : ℝ := (1 - PMConstants.clockRatio) / PMConstants.clockRatio * deltaRhoE8
+def custodialShift : ℝ := (1 - E8Constants.clockRatio) / E8Constants.clockRatio * deltaRhoE8
 
 end PMFermionConstants.TopScreening

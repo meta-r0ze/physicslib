@@ -6,7 +6,7 @@ KA imports no EP module. This adapter uses the already aligned internal D4;
 it does not put the spacetime Dirac matrices on its carrier axes. -/
 noncomputable section
 namespace PMElementaryParticles.TypedModesBridge
-open Matrix PMKAutomaton PMKAutomaton.TypedModes PMAction
+open Matrix PMKAutomaton PMKAutomaton.TypedModes E8Action
 open ChannelPlacement PMKAutomaton.ClockSymmetry
 
 def placedInternal (c : Fin 3) (v : InternalCarrier c) :=
@@ -30,13 +30,13 @@ theorem reference_placement : placedInternal 0 TypedModes.internalReference=Tria
  rfl
 
 theorem reference_classes :
- PMSubstrate.Channels.glueClass (CarrierEvents.vector TypedModes.internalReference)=1 ∧
+ E8Substrate.Channels.glueClass (CarrierEvents.vector TypedModes.internalReference)=1 ∧
  internalClass (placedInternal 0 TypedModes.internalReference)=(1,0) := by
  rw [TypedModes.reference_axis.1,reference_placement]
  exact ⟨TrialityWalk.internal_classes.1,TrialityWalk.internal_classes.2.2.1⟩
 
 theorem key_chart : ∀ g : Fin 3,
- (PMSubstrate.Generation.keyEquiv g).val=(PMSubstrate.Generation.key g).val := by
+ (E8Substrate.Generation.keyEquiv g).val=(E8Substrate.Generation.key g).val := by
  intro g
  rfl
 

@@ -1,5 +1,5 @@
 import PMFlavor.CKM
-import PMAction.NodeElimination
+import E8Action.NodeElimination
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
@@ -10,11 +10,11 @@ degree of a class vertex in the generation–class incidence (`LinkKronCompariso
 not an independent count.
 
 **Construction.** The two node-crossing quark mixings pass the reference node (`ExchangeAxis`):
-in through the node and back out, two legs (`PMAction.NodeElimination.two_legs`), each of impedance
-`Z_geo = α⁻¹` (`PMSubstrate.causalCoupling`). Impedances in series add (Ohm,
-`PMSubstrate.ProtocolToll`, as in `PMConstants.VevImpedance.series`), and a boundary of unit width
-adds its length `π` (Barbier, `PMSubstrate.Capacity.barbier`; the same boundary as
-`PMConstants.VevBoundary`). The transfer amplitude of the path is its admittance:
+in through the node and back out, two legs (`E8Action.NodeElimination.two_legs`), each of impedance
+`Z_geo = α⁻¹` (`E8Substrate.causalCoupling`). Impedances in series add (Ohm,
+`E8Substrate.ProtocolToll`, as in `E8Constants.VevImpedance.series`), and a boundary of unit width
+adds its length `π` (Barbier, `E8Substrate.Capacity.barbier`; the same boundary as
+`E8Constants.VevBoundary`). The transfer amplitude of the path is its admittance:
 * `path_admittance`: `1/(Z + Z + π) = 1/(2Z + π)`;
 * `vub_is_path`: with `Z = α⁻¹` this is exactly `CKM.s13`.
 * `as_node_elimination`: in `NodeElimination` units (`α = 1/Z`) the same amplitude is
@@ -46,7 +46,7 @@ theorem path_admittance (Z : ℝ) : seriesAdmittance [Z, Z, Real.pi] = 1 / (2 * 
   simp only [seriesAdmittance, List.sum_cons, List.sum_nil, add_zero]
   congr 1; ring
 
-theorem vub_is_path : seriesAdmittance [PMSubstrate.geometricIndex, PMSubstrate.geometricIndex, Real.pi] = CKM.s13 := by
+theorem vub_is_path : seriesAdmittance [E8Substrate.geometricIndex, E8Substrate.geometricIndex, Real.pi] = CKM.s13 := by
   rw [path_admittance]; rfl
 
 theorem as_node_elimination (Z : ℝ) (hZ : 0 < Z) :

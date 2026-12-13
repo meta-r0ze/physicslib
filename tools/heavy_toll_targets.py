@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Comparison diagnostic only, not a derivation input (SM-inspired; data enter at e8p).
 
-Heavy-label Toll differences implied by recorded mass ratios under s = exp(-T/2) (PMAction.TollAmplitude).
+Heavy-label Toll differences implied by recorded mass ratios under s = exp(-T/2) (E8Action.TollAmplitude).
 
 External, numerical. For each mass-ratio convention, find the heavy weight s on the derived wire
 (k = alpha/2, resonance delta = -1; as tools/protocol_readout_scan.py) and print the Toll

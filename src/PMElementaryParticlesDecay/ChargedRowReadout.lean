@@ -1,4 +1,4 @@
-import PMAction.WallRestChirality
+import E8Action.WallRestChirality
 import PMElementaryParticlesDecay.MassiveWidth
 
 /-!
@@ -12,7 +12,7 @@ unweighted sum over both signs is twice the sum over positive energies.
 
 noncomputable section
 namespace PMElementaryParticlesDecay.ChargedRowReadout
-open Matrix PMAction.WallRestChirality
+open Matrix E8Action.WallRestChirality
 
 
 variable {a b : Type*} [Fintype a] [Fintype b] [DecidableEq b]
@@ -35,7 +35,7 @@ theorem densityAmplitude_chiralityFlip {n : Type*} [Fintype n]
 
 /-- A supplied window of complete nonzero-energy pairs has twice the unweighted
 density strength of its positive-energy half. The paired modes at opposite energy
-are given by `PMAction.WallRestChirality.opposite_energy`. -/
+are given by `E8Action.WallRestChirality.opposite_energy`. -/
 theorem paired_window_strength {n ι : Type*} [Fintype n] [Fintype ι]
     (u : ι → WallMode n) (x : n ⊕ n → ℂ) :
     (∑ i, (Complex.normSq (densityAmplitude (u i) x) +
@@ -52,7 +52,7 @@ The generation rotation `R` acts isometrically within the retained chirality. -/
 theorem density_strength_eq_half_fraction
     {Y D₁ D₂ : Matrix n n ℂ} {ψ : WallMode n} {E : ℝ}
     (hE : E ≠ 0) (hψ : weight ψ = 1)
-    (h : PMAction.ExactZeroMode.H Y D₁ D₂ *ᵥ ψ = (E : ℂ) • ψ)
+    (h : E8Action.ExactZeroMode.H Y D₁ D₂ *ᵥ ψ = (E : ℂ) • ψ)
     (R : Matrix (n ⊕ n) (n ⊕ n) ℂ) (hR : Rᴴ * R = 1)
     (U : Matrix ((n ⊕ n) ⊕ (n ⊕ n)) d ℂ) (hU : Uᴴ * U = 1) :
     let x : WallMode n := Sum.elim 0 (R *ᵥ chargedPart ψ)

@@ -1,5 +1,5 @@
-import PMConstants.GaugeSpectrum
-import PMConstants.JointConstants
+import E8Constants.GaugeSpectrum
+import E8Constants.JointConstants
 /-!
 # The link budget in event units
 
@@ -10,7 +10,7 @@ canonical events (`OccupancyCost`). `linkBudget` is its value at the derived cou
 -/
 noncomputable section
 namespace PMFermionConstants.LinkBudget
-open PMSubstrate PMConstants PMConstants.ElectroweakE8
+open E8Substrate E8Constants E8Constants.ElectroweakE8
 
 /-- Unsuppressed link budget in event units, for any coupling. -/
 abbrev linkScale (a : ℝ) : ℝ := vevRatio a/Real.sqrt 2

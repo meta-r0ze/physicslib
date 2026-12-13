@@ -35,15 +35,15 @@ inductive ChannelClass | strong | electromagnetic | weak
   deriving DecidableEq, Repr
 
 /-- `+1` for a quark of key `g` and weak sign `w`, `−1` for its antiquark, else `0`. -/
-def flavorOn (g : PMSubstrate.Generation) (w : Fin 2) : PMElementaryParticles.Catalogue.Object → ℤ
+def flavorOn (g : E8Substrate.Generation) (w : Fin 2) : PMElementaryParticles.Catalogue.Object → ℤ
   | .inl (anti, g', .inl (_, w')) => if g' = g ∧ w' = w then (if anti then -1 else 1) else 0
   | _ => 0
 
-def flavorCount (x : Composite) (g : PMSubstrate.Generation) (w : Fin 2) : ℤ :=
+def flavorCount (x : Composite) (g : E8Substrate.Generation) (w : Fin 2) : ℤ :=
   (x.map (flavorOn g w)).sum
 
 /-- Products' total flavor count. -/
-def pFlavor (ds : List Species) (g : PMSubstrate.Generation) (w : Fin 2) : ℤ :=
+def pFlavor (ds : List Species) (g : E8Substrate.Generation) (w : Fin 2) : ℤ :=
   (ds.map fun s => flavorCount s.constituents g w).sum
 
 def flavorKept (p : Species) (ds : List Species) : Prop :=
@@ -58,20 +58,20 @@ def isHadron : Species → Bool
   | _ => false
 
 /-- `+1` for a charged lepton of key `g`, `−1` for its antiparticle, else `0`. -/
-def chargedLeptonOn (g : PMSubstrate.Generation) : PMElementaryParticles.Catalogue.Object → ℤ
+def chargedLeptonOn (g : E8Substrate.Generation) : PMElementaryParticles.Catalogue.Object → ℤ
   | .inl (anti, g', .inr (.inr (.inl k))) => if g' = g ∧ k = 1 then (if anti then -1 else 1) else 0
   | _ => 0
 
-def leptonGenCount (x : Composite) (g : PMSubstrate.Generation) : ℤ :=
+def leptonGenCount (x : Composite) (g : E8Substrate.Generation) : ℤ :=
   (x.map (chargedLeptonOn g)).sum
 
 /-- Products' total charged-lepton count of generation key `g`. -/
-def pLeptonGen (ds : List Species) (g : PMSubstrate.Generation) : ℤ :=
+def pLeptonGen (ds : List Species) (g : E8Substrate.Generation) : ℤ :=
   (ds.map fun s => leptonGenCount s.constituents g).sum
 
 /-- Every charged-lepton generation count is kept (keys: electron, muon, tau). -/
 def leptonGenKept (p : Species) (ds : List Species) : Prop :=
-  ∀ g ∈ [Composite.light, PMSubstrate.Generation.key 0, PMSubstrate.Generation.key 2],
+  ∀ g ∈ [Composite.light, E8Substrate.Generation.key 0, E8Substrate.Generation.key 2],
     pLeptonGen ds g = leptonGenCount p.constituents g
 
 instance (p : Species) (ds : List Species) : Decidable (leptonGenKept p ds) := by
@@ -182,7 +182,7 @@ theorem hadron_mass_ge_pion0 (s : Species) (h : isHadron s = true) :
       | linarith [PMHadrons.CompositeMasses.kaonPlus_value.1,
           PMHadrons.CompositeMasses.pion0_value.2]
       | (have hk := PMHadrons.CompositeMasses.kaon0_mev_value
-         unfold PMHadrons.CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV at hk
+         unfold PMHadrons.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
          nlinarith [hk.1, PMHadrons.CompositeMasses.pion0_value.2])
 
 theorem pMass_ge_of_all_hadron {ds : List Species} (hne : ds ≠ [])
@@ -216,7 +216,7 @@ theorem kaon0_decay_allowed : ParticleDecay .kaon0 [.pionPlus, .electron, .antin
   · decide +kernel
   · decide +kernel
   · simp [pMass, Species.mass]
-    unfold PMHadrons.CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV at hk
+    unfold PMHadrons.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
     nlinarith [hk.1, h1.2]
 
 theorem kaon0_decay_weak : channelClass .kaon0 [.pionPlus, .electron, .antineutrino] = .weak := by
@@ -258,7 +258,7 @@ theorem pionPlus_le_light (s : Species) (h : lightFlavored s = true) :
       | linarith [PMHadrons.CompositeMasses.kaonPlus_value.1,
           PMHadrons.CompositeMasses.pionPlus_value.2]
       | (have hk := PMHadrons.CompositeMasses.kaon0_mev_value
-         unfold PMHadrons.CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV at hk
+         unfold PMHadrons.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
          nlinarith [hk.1, PMHadrons.CompositeMasses.pionPlus_value.2])
 
 /-- **K⁺ is the lightest strange-flavored species.** -/
@@ -268,11 +268,11 @@ theorem kaonPlus_le_strange (s : Species) (h : strangeFlavored s = true) :
   all_goals
     first
       | (have hk := PMHadrons.CompositeMasses.kaon0_mev_value
-         unfold PMHadrons.CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV at hk
+         unfold PMHadrons.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
          nlinarith [hk.1, PMHadrons.CompositeMasses.kaonPlus_value.2])
 
 /-- **A kept flavor needs a product that carries it.** -/
-theorem flavored_product {p : Species} {ds : List Species} {g : PMSubstrate.Generation}
+theorem flavored_product {p : Species} {ds : List Species} {g : E8Substrate.Generation}
     (hg : g ∈ [Composite.light, Composite.strange]) (w : Fin 2) (hk : flavorKept p ds)
     (hp : flavorCount p.constituents g w ≠ 0) :
     ∃ d ∈ ds, flavorCount d.constituents g w ≠ 0 := by
@@ -446,7 +446,7 @@ theorem neutron_fastest : FastestClass .neutron .weak := by
 /-- **Only the muon and its antiparticle carry the muon's generation count**, so any species with
 that count is at least as heavy as the muon. -/
 theorem muon_le_key0 (s : Species)
-    (h : leptonGenCount s.constituents (PMSubstrate.Generation.key 0) ≠ 0) :
+    (h : leptonGenCount s.constituents (E8Substrate.Generation.key 0) ≠ 0) :
     Species.mass .muon ≤ Species.mass s := by
   cases s
   all_goals
@@ -467,11 +467,11 @@ theorem muon_fastest : FastestClass .muon .weak := by
     have hk : leptonGenKept .muon ds := by
       by_contra h
       exact hweak (Or.inr (Or.inr h))
-    have hm : leptonGenCount Species.muon.constituents (PMSubstrate.Generation.key 0) ≠ 0 := by
+    have hm : leptonGenCount Species.muon.constituents (E8Substrate.Generation.key 0) ≠ 0 := by
       decide +kernel
-    have hs := hk (PMSubstrate.Generation.key 0) (by simp)
+    have hs := hk (E8Substrate.Generation.key 0) (by simp)
     obtain ⟨d, hd, hd0⟩ :
-        ∃ d ∈ ds, leptonGenCount d.constituents (PMSubstrate.Generation.key 0) ≠ 0 := by
+        ∃ d ∈ ds, leptonGenCount d.constituents (E8Substrate.Generation.key 0) ≠ 0 := by
       by_contra hno
       push Not at hno
       apply hm

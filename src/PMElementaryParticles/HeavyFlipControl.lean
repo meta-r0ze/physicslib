@@ -14,8 +14,8 @@ preparation nor the native firing law is selected by this construction.
 noncomputable section
 namespace PMElementaryParticles.HeavyFlipControl
 
-open ControlledGluedRegister PMConstants.PacketGaugeActions
-open PMAction
+open ControlledGluedRegister E8Constants.PacketGaugeActions
+open E8Action
 
 abbrev Wire := Fin 3 × Channels × Fin 8
 abbrev Record := Bool × Bool

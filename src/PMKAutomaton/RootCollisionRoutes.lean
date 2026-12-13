@@ -28,7 +28,7 @@ collapse to the same pair. No native collision law is chosen here.
 noncomputable section
 namespace PMKAutomaton.RootCollisionRoutes
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
-open PMAction.SubstrateWeylRoots PMSubstrate.Lattices
+open E8Action.SubstrateWeylRoots E8Substrate.Lattices
 
 abbrev Ports (A : Type*) := Option A × Option A
 

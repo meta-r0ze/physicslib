@@ -67,7 +67,7 @@ clock-ring instance is `PMElementaryParticles.CapacityLedger`. (Compiled.)
 | ReversibleEncoding | A coarse description and retained metadata | `encode_injective_iff_decoder`; `fiber_card_eq` equates subtype and Finset fibre counts; `remainder_capacity`; `metadata_relabel`; `relativeEquiv` and its explicit inverse. |
 | ImpedanceMatching | A specified positive-real source/load law, incident load and reserve | `reflected`, `transmitted`, `Admissible`; `transmission_formula`, `transmission_bounds`, `zero_reserve_iff`, `mismatch_within_budget`. |
 
-These are the only general definitions of these rules. PMConstants retains
+These are the only general definitions of these rules. E8Constants retains
 its concrete quotient/remainder, finite-frame, clock and substrate applications.
 EP uses native recurring patterns for particle work. Its retired ledger-role
 construction added no general rule definitions; `PMElementaryParticles.NoGo` keeps its counterexamples.
@@ -77,7 +77,7 @@ construction added no general rule definitions; `PMElementaryParticles.NoGo` kee
 A system's own execution read as a six-pillar `PillarNecessity.Model`, in three layers, for any
 substrate. A system built from subsystems is a `CompositeExecution`: parts, a binding, an interface
 under the three nested rules above, and the whole's own record with six pillars. Substrate
-instances (records, wholes, the vacuum cell) are in PMAction `Execution/`; composites built on it
+instances (records, wholes, the vacuum cell) are in E8Action `Execution/`; composites built on it
 are FC's heavy leptons (`RowRecord`), the hadrons (`NucleonInterface`, `NucleonLedger`) and
 hydrogen (PMAtoms `HydrogenInterface`).
 
@@ -178,9 +178,9 @@ rate factors and routing constraints do not establish the six lifetime
 mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open)
 for the mechanism missing in each system. No numerical definition changes.
 
-The application audit covers PMSubstrate Impedance/RequirementMap; EP DecayLaw;
+The application audit covers E8Substrate Impedance/RequirementMap; EP DecayLaw;
 PMHadrons MesonMasses/TollGovernor/CompositeMasses/Occupancy; PMAtoms
-DecayInstantiation/ShellSystem/System/SystemTower; and PMConstants
+DecayInstantiation/ShellSystem/System/SystemTower; and E8Constants
 RequirementTable/RequirementComplement/BalancedAvailability, as well as the
 generic DecayChannel. None supplies the complete admitted model yet. Each
 owning library's TODO records its mechanisms to derive. In particular, a Toll
@@ -210,7 +210,7 @@ real-state model and its six-mechanism necessity theorem are unchanged.
 
 | Result | Lean object | Scope |
 | --- | --- | --- |
-| Generic module moved upstream | `MinimumMargin.persists_of_margin` | One canonical copy; the former PMSubstrate module is deleted. The original strict viable-set sufficiency theorem is retained, without the old sector/comparison prose. |
+| Generic module moved upstream | `MinimumMargin.persists_of_margin` | One canonical copy; the former E8Substrate module is deleted. The original strict viable-set sufficiency theorem is retained, without the old sector/comparison prose. |
 | Robust deviation radius | `response`, `Persistent`, `persistent_iff` | Relative record starts at zero; every disturbance history bounded by W is admitted; W>0 and gain 0<k<=1. Closed-radius persistence is exactly W/k<=R. Necessity uses the constant +W disturbance and the generic starvation failure theorem. One actual trajectory does not imply this lower bound. |
 | Economy | `minimum_iff`, `price_independent`, `cheapest_saturates` | With W<=R and positive correction price, operational action per tick is c*K*f with unit correction work and rate k. The unique cheapest persistent gain is W/R and W/k=R, independently of the positive price. |
 | Strict boundary distinction | `strict_radius_counterexample` | At W=R and k=1 a maximal disturbance reaches the boundary in one tick. Closed viability holds, open-radius viability fails. Saturation does not establish a uniformly positive metric margin along the trace. |
@@ -232,7 +232,7 @@ sharing accounting for valuations additive on disjoint parts. `eulerCells`,
 `euler_union` and `euler_two_dimensional` give the alternating graded-cell
 reading. A topological/particle interpretation still needs the actual shared
 cell complex; these identities do not choose its cells or a fermion pillar.
-PMSubstrate `NetCost.vacuum_ledger_value` is the uncoordinated-vacuum instance.
+E8Substrate `NetCost.vacuum_ledger_value` is the uncoordinated-vacuum instance.
 
 `EventCount` gives the event arithmetic on any finite label space. `prob` is the
 uniform probability. `expected_count_linear`: expected transitions add with unit

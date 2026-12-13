@@ -1,6 +1,6 @@
 import PMElementaryParticles.CatalogueRecords
 import PMElementaryParticles.CatalogueGauge
-import PMConstants.ProgramClasses
+import E8Constants.ProgramClasses
 
 /-!
 # Vertices that act and neutral observability
@@ -14,7 +14,7 @@ vertices. Here the vertex operators act:
   colour generator has entry `1` from the channel to its recoloured channel;
 * the scalar vertex is `massLink`, which moves a carrier from its left to its right type
   (KA `RecordLabels.massLink_flips`, `moving_on_sites`).
-The spin side of the weak vertex is the V-A trace (`PMAction.VATrace.contraction`; with a massive W,
+The spin side of the weak vertex is the V-A trace (`E8Action.VATrace.contraction`; with a massive W,
 Decay `TopWidth.top_contraction` is positive).
 
 **Neutral observability.** `neutral_matter_observable`: every electrically neutral matter channel
@@ -31,7 +31,7 @@ lives in `CatalogueSelection`; the electron instance is Decay `ElectronThreshold
 
 noncomputable section
 namespace PMElementaryParticles.CatalogueVertices
-open Matrix PMConstants PMConstants.PacketGaugeActions Catalogue CatalogueSelection
+open Matrix E8Constants E8Constants.PacketGaugeActions Catalogue CatalogueSelection
 
 /-! ## Vertex operators act -/
 

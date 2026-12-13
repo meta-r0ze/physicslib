@@ -2,7 +2,7 @@
 """Interval-arithmetic enclosure of the E8 neutron lifetime with the full Fermi factor and the
 electron's outer radiative correction (continuum route; PMHadrons REVIEW §0, §2).
 
-Inputs are the E8 bounds already proved in Lean: alpha (PMConstants.Values.alpha_bounds),
+Inputs are the E8 bounds already proved in Lean: alpha (E8Constants.Values.alpha_bounds),
 E0 = m_n - m_p (NeutronContinuum.cutoff_bounds), m_p (CompositeMasses.proton_value), G_F and
 hbar/m_e (Values.fermiME_tight, electronTime_tight). The rate is
   G_F^2 |V_ud|^2 R (1 + 3 g_A^2) f / (2 pi^3),  |V_ud|^2 R = 32/33,  g_A = 5/4,

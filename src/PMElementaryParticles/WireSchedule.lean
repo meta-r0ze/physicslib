@@ -8,7 +8,7 @@ import PMKAutomaton.Interface
 # Finite serial wire-cycle candidates
 
 Conditional node-interface results. Supplied requests, phases, bookings
-and loads are hypotheses of these APIs. PMAction owns the amplitude walk
+and loads are hypotheses of these APIs. E8Action owns the amplitude walk
 and physical generator. EP identifies conserved-sector rest-phase states.
 These interfaces serve registration, records and decay. They do not select
 a particle spectrum. Renewal and resource restoration belong to decay.
@@ -523,7 +523,7 @@ theorem mem_family {ticks : ℕ} (p : Premises ticks) (s : Schedule ticks) :
 
 /-- Convert a start tick to a period and a phase, from the supplied clock origin. -/
 def periodPhase {ticks : ℕ} (start : Fin ticks) : ℕ × ℕ :=
-  (start.val / PMSubstrate.E8Values.Delta, start.val % PMSubstrate.E8Values.Delta)
+  (start.val / E8Substrate.E8Values.Delta, start.val % E8Substrate.E8Values.Delta)
 
 /-- Last exclusive end of a booked block, measured from the clock origin. -/
 def finishTick {ticks : ℕ} (p : Premises ticks) (s : Schedule ticks) : ℕ :=
@@ -533,7 +533,7 @@ def finishTick {ticks : ℕ} (p : Premises ticks) (s : Schedule ticks) : ℕ :=
     | some x => x.1.val + duration p e
 
 def periods {ticks : ℕ} (p : Premises ticks) (s : Schedule ticks) : ℕ :=
-  (finishTick p s + PMSubstrate.E8Values.Delta - 1) / PMSubstrate.E8Values.Delta
+  (finishTick p s + E8Substrate.E8Values.Delta - 1) / E8Substrate.E8Values.Delta
 
 theorem finishTick_le_horizon {ticks : ℕ} (p : Premises ticks) (s : Schedule ticks)
     (hs : s ∈ family p) : finishTick p s ≤ ticks := by
@@ -593,8 +593,8 @@ theorem serial_three_le_finish {ticks : ℕ} (p : Premises ticks) (s : Schedule 
   omega
 
 noncomputable section
-open PMConstants.PacketGaugeActions ProtocolInventory ProtocolFlagCosts
-open PMAction DiagonalReadout InterferenceReadout TollAmplitude
+open E8Constants.PacketGaugeActions ProtocolInventory ProtocolFlagCosts
+open E8Action DiagonalReadout InterferenceReadout TollAmplitude
 open scoped BigOperators
 
 /-- One account for each actual static label, with the opposite wall's
@@ -651,8 +651,8 @@ theorem paidVisitFlagSubtotal_eq_of_paid_eq {ticks : ℕ} (b : Bool) (c : Channe
 end
 
 noncomputable section
-open PMConstants.PacketGaugeActions ProtocolFlagCosts
-open PMAction DiagonalReadout TollAmplitude
+open E8Constants.PacketGaugeActions ProtocolFlagCosts
+open E8Action DiagonalReadout TollAmplitude
 
 /-- Exact minima once the physical scalar cost is supplied. -/
 def minima {ticks : ℕ} (p : Premises ticks) (cost : Schedule ticks → ℝ) :

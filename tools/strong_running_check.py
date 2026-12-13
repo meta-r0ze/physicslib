@@ -29,12 +29,12 @@ Z2 = mp.zeta(2)
 
 # E8 inputs
 D, DELTA, SIGMA, CHI = 4, 43, 5, 2
-ALPHA0 = mp.mpf('0.0072973525625')       # PMSubstrate.causalCoupling, midpoint of its bound
-STRONG_LO = mp.mpf('0.11799520370')      # PMConstants.CurrentConstants.strong_bounds
+ALPHA0 = mp.mpf('0.0072973525625')       # E8Substrate.causalCoupling, midpoint of its bound
+STRONG_LO = mp.mpf('0.11799520370')      # E8Constants.CurrentConstants.strong_bounds
 STRONG_HI = mp.mpf('0.11799520373')
 MZ_TREE_LO = mp.mpf('89.57')
 MZ_TREE_HI = mp.mpf('89.58')
-ME_GEV = mp.mpf('0.00051099895069')      # unit conversion only (PMSubstrate.SIUnits)
+ME_GEV = mp.mpf('0.00051099895069')      # unit conversion only (E8Substrate.SIUnits)
 
 
 def toll(legs, a):

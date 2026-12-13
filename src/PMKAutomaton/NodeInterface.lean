@@ -15,10 +15,10 @@ The three subsystems, with the existing theorems each owns:
   `RestWorkload.width_average`. Open: register ownership, stream naming, reference booking,
   workload × width.
 * **K2 Record (Reversible Encoding):** `RingReceiver.tick_bijective`,
-  `PMAction.CoherentComparisonRepair.prepared_uncompute`, `PMAction.Measurement.born`.
+  `E8Action.CoherentComparisonRepair.prepared_uncompute`, `E8Action.Measurement.born`.
   Open: receiver contract, registration.
-* **K3 Node boundary (Impedance Matching):** `PMAction.ReferenceNodeBoundary.equal_floating` (α/2
-  per leg), `PMAction.NodeAmplitude.node_series`, `HandoffAdmittance.handoff_is_alpha`. Open:
+* **K3 Node boundary (Impedance Matching):** `E8Action.ReferenceNodeBoundary.equal_floating` (α/2
+  per leg), `E8Action.NodeAmplitude.node_series`, `HandoffAdmittance.handoff_is_alpha`. Open:
   adjacency execution (class-1 path = one node entry and one exit; class-2 first slot = reference
   maintenance) and event transport.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Are the wire's three slots FC's three tiers? (PMAction TODO, Fermion mode.) numpy only.
+"""Are the wire's three slots FC's three tiers? (E8Action TODO, Fermion mode.) numpy only.
 
 Wire M = diag(s,k,k)(delta + cyc(1,1,1))diag(s,1,1) on the resonance delta = -1, k = alpha/2.
 At the resonance delta + cyc is singular, so the spectrum is (0, ~sqrt(2) k, ~s):

@@ -1,4 +1,4 @@
-import PMConstants.ProgramClasses
+import E8Constants.ProgramClasses
 import PMKAutomaton.ClockSymmetry
 import PMElementaryParticles.GenerationOrbits
 
@@ -33,7 +33,7 @@ noncomputable section
 namespace PMElementaryParticles.FullGenerationOrbits
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
 open PMElementaryParticles.ClockWalk PMElementaryParticles.EPLabelGen
-open PMConstants.ProgramClasses PMConstants.PacketGaugeActions
+open E8Constants.ProgramClasses E8Constants.PacketGaugeActions
 open PMKAutomaton.ClockSymmetry
 
 set_option maxRecDepth 100000 in
@@ -58,12 +58,12 @@ theorem channel_class_action (w : Weyl) (hw : PreservesSectors w.val) (g : Fin 3
 def swapIndex (g : Fin 3) : Fin 3 := if g = 0 then 0 else if g = 1 then 2 else 1
 
 theorem swap_index : ∀ g : Fin 3,
-    PMSubstrate.Generation.index (spinorSwap (PMSubstrate.Generation.key g)) = swapIndex g := by decide +kernel
+    E8Substrate.Generation.index (spinorSwap (E8Substrate.Generation.key g)) = swapIndex g := by decide +kernel
 
 /-- Full-group generation orbits before retaining channel placement. -/
 def RawSameOrbit (reverse : Bool) (g h : Fin 3) : Prop :=
   ∃ w : fullGroup reverse,
-    PMSubstrate.Generation.index (generationAction w (PMSubstrate.Generation.key g)) = h
+    E8Substrate.Generation.index (generationAction w (E8Substrate.Generation.key g)) = h
 
 theorem rawOrbit_iff (reverse : Bool) (g h : Fin 3) :
     RawSameOrbit reverse g h ↔ g = h ∨ swapIndex g = h := by
@@ -71,12 +71,12 @@ theorem rawOrbit_iff (reverse : Bool) (g h : Fin 3) :
   · rintro ⟨w, hw⟩
     rcases generation_image_upper_bound w with hi | hs
     · left
-      rwa [hi, Equiv.Perm.one_apply, PMSubstrate.Generation.key_index] at hw
+      rwa [hi, Equiv.Perm.one_apply, E8Substrate.Generation.key_index] at hw
     · right
       rwa [hs, swap_index] at hw
   · rintro (rfl | h)
     · refine ⟨1, ?_⟩
-      rw [generationAction_one, Equiv.Perm.one_apply, PMSubstrate.Generation.key_index]
+      rw [generationAction_one, Equiv.Perm.one_apply, E8Substrate.Generation.key_index]
     · refine ⟨swapElement reverse, ?_⟩
       rwa [swap_generation_check, swap_index]
 
@@ -86,12 +86,12 @@ theorem raw_orbit_table : ∀ g : Fin 3,
 
 /-- Conditional raw-generation tie. No species placement or mass reading is
 identified with this function. The class-respecting theorem below differs. -/
-theorem raw_invariant_tie {A : Type*} (reverse : Bool) (f : PMSubstrate.Generation → A)
+theorem raw_invariant_tie {A : Type*} (reverse : Bool) (f : E8Substrate.Generation → A)
     (hinvariant : ∀ (w : fullGroup reverse) g, f (generationAction w g) = f g) :
-    f (PMSubstrate.Generation.key 1) = f (PMSubstrate.Generation.key 2) := by
-  have h := hinvariant (swapElement reverse) (PMSubstrate.Generation.key 1)
+    f (E8Substrate.Generation.key 1) = f (E8Substrate.Generation.key 2) := by
+  have h := hinvariant (swapElement reverse) (E8Substrate.Generation.key 1)
   rw [swap_generation_check] at h
-  have hs : spinorSwap (PMSubstrate.Generation.key 1) = PMSubstrate.Generation.key 2 := by decide +kernel
+  have hs : spinorSwap (E8Substrate.Generation.key 1) = E8Substrate.Generation.key 2 := by decide +kernel
   rw [hs] at h
   exact h.symm
 
@@ -103,7 +103,7 @@ theorem swap_rejects_placement : ∀ (g : Fin 3) (c d : Channels), classOf c = c
   decide +kernel
 
 /-- A placed label has its generation key and its actual internal vector. -/
-abbrev Placed := PMSubstrate.Generation × V
+abbrev Placed := E8Substrate.Generation × V
 
 def placedAction {reverse : Bool} (w : fullGroup reverse) (p : Placed) : Placed :=
   (generationAction w p.1, w.val.val p.2)
@@ -130,18 +130,18 @@ def placementStabilizer (reverse : Bool) (P : Placed → Prop) : Subgroup (fullG
     exact h.symm
 
 def InClass (k : Fin 6) (p : Placed) : Prop :=
-  ∃ c : Channels, classOf c = k ∧ p.2 = channelE8Gen (PMSubstrate.Generation.index p.1) c
+  ∃ c : Channels, classOf c = k ∧ p.2 = channelE8Gen (E8Substrate.Generation.index p.1) c
 
 def classGroup (reverse : Bool) (k : Fin 6) : Subgroup (fullGroup reverse) :=
   placementStabilizer reverse (InClass k)
 
 /-- Setwise placement preservation has exactly the existing weak/colour class meaning. -/
 theorem classGroup_maps {reverse : Bool} {k : Fin 6} (w : classGroup reverse k)
-    (g : PMSubstrate.Generation) (c : Channels) (hc : classOf c = k) :
-    ∃ d : Channels, classOf d = k ∧ PMConstants.ProgramClasses.Joined c d ∧
-      w.val.val.val (channelE8Gen (PMSubstrate.Generation.index g) c) =
-        channelE8Gen (PMSubstrate.Generation.index (generationAction w.val g)) d := by
-  have hp : InClass k (g, channelE8Gen (PMSubstrate.Generation.index g) c) := ⟨c, hc, rfl⟩
+    (g : E8Substrate.Generation) (c : Channels) (hc : classOf c = k) :
+    ∃ d : Channels, classOf d = k ∧ E8Constants.ProgramClasses.Joined c d ∧
+      w.val.val.val (channelE8Gen (E8Substrate.Generation.index g) c) =
+        channelE8Gen (E8Substrate.Generation.index (generationAction w.val g)) d := by
+  have hp : InClass k (g, channelE8Gen (E8Substrate.Generation.index g) c) := ⟨c, hc, rfl⟩
   obtain ⟨d, hd, heq⟩ := (w.property _).2 hp
   exact ⟨d, hd, class_transitive c d (hc.trans hd.symm), heq⟩
 
@@ -151,7 +151,7 @@ theorem classGroup_generation_identity {reverse : Bool} (k : Fin 6) (w : classGr
   rcases generation_image_upper_bound w.val with h | h
   · exact h
   · obtain ⟨c, hc⟩ := classOf_surjective k
-    obtain ⟨d, hd, _, heq⟩ := classGroup_maps w (PMSubstrate.Generation.key 0) c hc
+    obtain ⟨d, hd, _, heq⟩ := classGroup_maps w (E8Substrate.Generation.key 0) c hc
     have hkey := channel_class_action w.val.val w.val.property.1 0 c
     have ht := congrArg Subtype.val (Equiv.congr_fun h
       ⟨internalClass (channelE8Gen 0 c), channel_class_nonzero 0 c⟩)
@@ -159,16 +159,16 @@ theorem classGroup_generation_identity {reverse : Bool} (k : Fin 6) (w : classGr
       ((internalClass (channelE8Gen 0 c)).1,
         (internalClass (channelE8Gen 0 c)).1 + (internalClass (channelE8Gen 0 c)).2) at ht
     rw [ht] at hkey
-    have hidx : PMSubstrate.Generation.index (generationAction w.val (PMSubstrate.Generation.key 0)) = swapIndex 0 := by
+    have hidx : E8Substrate.Generation.index (generationAction w.val (E8Substrate.Generation.key 0)) = swapIndex 0 := by
       rw [h]; exact swap_index 0
-    rw [PMSubstrate.Generation.key_index, hidx] at heq
+    rw [E8Substrate.Generation.key_index, hidx] at heq
     rw [heq] at hkey
     exact False.elim ((swap_rejects_placement 0 c d (hc.trans hd.symm)) hkey)
 
 /-- Species refinement can only remove symmetries, not restore a rejected swap. -/
 def InSpecies (k : Fin 6) (species : ProtocolInventory.BaseProtocol) (p : Placed) : Prop :=
   ∃ c : Channels, classOf c = k ∧ ProtocolInventory.baseProtocol c = some species ∧
-    p.2 = channelE8Gen (PMSubstrate.Generation.index p.1) c
+    p.2 = channelE8Gen (E8Substrate.Generation.index p.1) c
 
 def speciesGroup (reverse : Bool) (k : Fin 6) (species : ProtocolInventory.BaseProtocol) :
     Subgroup (fullGroup reverse) :=
@@ -176,17 +176,17 @@ def speciesGroup (reverse : Bool) (k : Fin 6) (species : ProtocolInventory.BaseP
 
 def SameOrbit (reverse : Bool) (k : Fin 6) (g h : Fin 3) : Prop :=
   ∃ w : classGroup reverse k,
-    PMSubstrate.Generation.index (generationAction w.val (PMSubstrate.Generation.key g)) = h
+    E8Substrate.Generation.index (generationAction w.val (E8Substrate.Generation.key g)) = h
 
 theorem sameOrbit_iff (reverse : Bool) (k : Fin 6) (g h : Fin 3) :
     SameOrbit reverse k g h ↔ g = h := by
   constructor
   · rintro ⟨w, hw⟩
-    rwa [classGroup_generation_identity, Equiv.Perm.one_apply, PMSubstrate.Generation.key_index] at hw
+    rwa [classGroup_generation_identity, Equiv.Perm.one_apply, E8Substrate.Generation.key_index] at hw
   · rintro rfl
     refine ⟨1, ?_⟩
     rw [show (1 : classGroup reverse k).val = 1 from rfl, generationAction_one,
-      Equiv.Perm.one_apply, PMSubstrate.Generation.key_index]
+      Equiv.Perm.one_apply, E8Substrate.Generation.key_index]
 
 theorem species_generation_identity {reverse : Bool} (k : Fin 6)
     (species : ProtocolInventory.BaseProtocol) (w : speciesGroup reverse k species) :
@@ -196,14 +196,14 @@ theorem species_generation_identity {reverse : Bool} (k : Fin 6)
 theorem speciesOrbit_iff (reverse : Bool) (k : Fin 6) (species : ProtocolInventory.BaseProtocol)
     (g h : Fin 3) :
     (∃ w : speciesGroup reverse k species,
-      PMSubstrate.Generation.index (generationAction w.val (PMSubstrate.Generation.key g)) = h) ↔ g = h := by
+      E8Substrate.Generation.index (generationAction w.val (E8Substrate.Generation.key g)) = h) ↔ g = h := by
   constructor
   · rintro ⟨w, hw⟩
-    rwa [species_generation_identity, Equiv.Perm.one_apply, PMSubstrate.Generation.key_index] at hw
+    rwa [species_generation_identity, Equiv.Perm.one_apply, E8Substrate.Generation.key_index] at hw
   · rintro rfl
     refine ⟨1, ?_⟩
     rw [show (1 : speciesGroup reverse k species).val = 1 from rfl,
-      generationAction_one, Equiv.Perm.one_apply, PMSubstrate.Generation.key_index]
+      generationAction_one, Equiv.Perm.one_apply, E8Substrate.Generation.key_index]
 
 /-- Finite report shared by all five visible classes and all seven class/species rows. -/
 theorem orbit_table : ∀ (g h : Fin 3),
@@ -211,8 +211,8 @@ theorem orbit_table : ∀ (g h : Fin 3),
 
 /-- The fixed key of the raw swap is precisely the earlier ±2-excursion key. -/
 theorem fixed_excursion_key :
-    (PMSubstrate.Generation.key 0).val = (0,1) ∧
-    spinorSwap (PMSubstrate.Generation.key 0) = PMSubstrate.Generation.key 0 ∧
+    (E8Substrate.Generation.key 0).val = (0,1) ∧
+    spinorSwap (E8Substrate.Generation.key 0) = E8Substrate.Generation.key 0 ∧
     (2,1) ∈ GluedExcursions.clockHistogram 0 ∧ (41,1) ∈ GluedExcursions.clockHistogram 0 := by
   refine ⟨by decide +kernel, by decide +kernel, ?_⟩
   exact (GenerationOrbits.two_tick_generation 0).2 rfl
@@ -226,17 +226,17 @@ def flippedInternalClock (i : Fin 4) : V :=
 
 /-- The lepton-axis flip (0) and all three colour-axis flips fail equally. -/
 theorem carrier_axis_clock_checks : ∀ i : Fin 4,
-    flippedInternalClock i ≠ internalProjection PMSubstrate.ClockPlane.cu ∧
-    flippedInternalClock i ≠ -internalProjection PMSubstrate.ClockPlane.cu := by decide +kernel
+    flippedInternalClock i ≠ internalProjection E8Substrate.ClockPlane.cu ∧
+    flippedInternalClock i ≠ -internalProjection E8Substrate.ClockPlane.cu := by decide +kernel
 
 theorem no_single_carrier_axis {reverse : Bool} (w : fullGroup reverse) (i : Fin 4) :
-    w.val.val (internalProjection PMSubstrate.ClockPlane.cu) ≠ flippedInternalClock i := by
+    w.val.val (internalProjection E8Substrate.ClockPlane.cu) ≠ flippedInternalClock i := by
   rw [internalProjection_commutes _ w.property.1]
   rcases w.property.2 with hw | ⟨_, hw⟩
   · rw [hw]; exact (carrier_axis_clock_checks i).1.symm
   · rw [hw]
-    have hn : internalProjection (-PMSubstrate.ClockPlane.cu) =
-        -internalProjection PMSubstrate.ClockPlane.cu := by
+    have hn : internalProjection (-E8Substrate.ClockPlane.cu) =
+        -internalProjection E8Substrate.ClockPlane.cu := by
       simp only [internalProjection, sectorProjection, Matrix.mulVec_neg, smul_neg]
       abel
     rw [hn]

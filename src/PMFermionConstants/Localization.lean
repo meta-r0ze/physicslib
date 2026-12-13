@@ -21,9 +21,9 @@ reference is a separate single-cell state (proved compatible downstream).
 noncomputable section
 namespace PMFermionConstants.Localization
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values
+open Finset E8Substrate E8Substrate.E8Values
 open PersistenceCounts.CausalCones
-open PMSubstrate.ImpedanceTerms
+open E8Substrate.ImpedanceTerms
 open SupportDimension
 abbrev Tier := ProtocolDynamics.Tier
 abbrev Event := ℕ × Coordinates 2

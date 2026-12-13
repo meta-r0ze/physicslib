@@ -128,10 +128,10 @@ def endpoint_angle(a, b):
 
 
 def geometry():
-    gram = matrix_literal("src/PMSubstrate/Lattices.lean", "gram")
-    basis = matrix_literal("src/PMSubstrate/Channels.lean", "sectorBasis", transpose=True)
-    d4 = matrix_literal("src/PMSubstrate/Channels.lean", "d4Basis")
-    expected = matrix_literal("src/PMSubstrate/Channels.lean", "d4d4")
+    gram = matrix_literal("src/E8Substrate/Lattices.lean", "gram")
+    basis = matrix_literal("src/E8Substrate/Channels.lean", "sectorBasis", transpose=True)
+    d4 = matrix_literal("src/E8Substrate/Channels.lean", "d4Basis")
+    expected = matrix_literal("src/E8Substrate/Channels.lean", "d4d4")
     assert matmul(matmul(transpose(basis), gram), basis) == expected
     inv = inverse(d4)
     to_dual = [[(inv[i % 4][j % 4]/2 if i//4 == j//4 else Q(0))
@@ -143,7 +143,7 @@ def geometry():
     triality = lambda v: matvec(hadamard, (-v[0],)+tuple(v[1:]))
     carry = lambda v: tuple(Q(x, 2) for x in triality(v))
     embed = lambda u, v: matvec(placement, u + carry(v))
-    codes = ast.literal_eval(literal("src/PMKAutomaton/Machine/ClockRing.lean", "rootCodes"))
+    codes = ast.literal_eval(literal("src/E8Action/Machine/ClockRing.lean", "rootCodes"))
     roots = {tuple((code//13**i) % 13 - 6 for i in range(8)) for code in codes}
     ip = lambda a, b: sum(x*y for x, y in zip(a, matvec(gram, b)))
     assert len(roots) == 240 and all(ip(r, r) == 2 for r in roots)
@@ -224,12 +224,12 @@ def geometry():
 
 
 def native_rotations():
-    path = "src/PMKAutomaton/Machine/CarrierWeyl.lean"
+    path = "src/E8Action/Machine/CarrierWeyl.lean"
     raw = literal(path, "realMatrix")
     matrices = [[[int(x) for x in re.findall(r"-?\d+", row)] for row in block.split(";")]
                 for block in re.findall(r"!!\[([^\]]+)\]", raw)]
     words = ast.literal_eval(literal(path, "word"))
-    simple = matrix_literal("src/PMSubstrate/ChannelSymmetry.lean", "simple")
+    simple = matrix_literal("src/E8Substrate/ChannelSymmetry.lean", "simple")
     out = []
     for idx, (matrix, word) in enumerate(zip(matrices, words)):
         root_word = identity(4)
@@ -282,7 +282,7 @@ def report():
                         [180., 90*k/43, 90*k/43], "FREE mode index and unassigned rotation/clock bridge")
              for k in range(86)]
     # All modes are reported, not an optimization or fit. No branch is admitted.
-    baseline, _ = declaration("src/PMSubstrate/Impedance.lean", "baseline")
+    baseline, _ = declaration("src/E8Substrate/Impedance.lean", "baseline")
     d, delta, nu, sigma, chi = map(int, re.search(r"⟨([^⟩]+)⟩", baseline).group(1).split(","))
     rm, node = d*delta, 2*nu
     z = math.pi*delta + chi - 1/(rm-sigma) - chi/delta + chi*(rm-sigma)/(node**3*sigma*rm) + 1/((nu+sigma+chi+2*d)*(sigma+1)*delta**2)
@@ -296,15 +296,15 @@ def report():
         row["difference_from_triangle_deg"] = row["phi_cycle_deg"]-refs["triangle_deg"]
     refs["delta_pull"] = (refs["supplied_delta_deg"]-65.9)/3.4
     refs["triangle_pull"] = (refs["triangle_deg"]-65.9)/3.4
-    sources = [("src/PMSubstrate/ChannelSymmetry.lean", "hada"), ("src/PMSubstrate/ChannelSymmetry.lean", "flip"), ("src/PMSubstrate/Lattices.lean", "gram"), ("src/PMSubstrate/Channels.lean", "d4Basis"),
-               ("src/PMSubstrate/Channels.lean", "sectorBasis"), ("src/PMSubstrate/Channels.lean", "glueClass"),
-               ("src/PMKAutomaton/Machine/ClockRing.lean", "rootCodes"),
-               ("src/PMKAutomaton/Machine/CarrierEvents.lean", "classLabel"),
-               ("src/PMKAutomaton/Machine/CarrierWeyl.lean", "realMatrix"),
+    sources = [("src/E8Substrate/ChannelSymmetry.lean", "hada"), ("src/E8Substrate/ChannelSymmetry.lean", "flip"), ("src/E8Substrate/Lattices.lean", "gram"), ("src/E8Substrate/Channels.lean", "d4Basis"),
+               ("src/E8Substrate/Channels.lean", "sectorBasis"), ("src/E8Substrate/Channels.lean", "glueClass"),
+               ("src/E8Action/Machine/ClockRing.lean", "rootCodes"),
+               ("src/E8Action/Machine/CarrierEvents.lean", "classLabel"),
+               ("src/E8Action/Machine/CarrierWeyl.lean", "realMatrix"),
                ("src/PMFlavor/GenerationCurrent.lean", "shift_false_then_glue"),
-               ("src/PMConstants/CarrierActions.lean", "weak"),
+               ("src/E8Constants/CarrierActions.lean", "weak"),
                ("src/PMFlavor/RefreshLabel.lean", "refresh_not_label_change"),
-               ("src/PMSubstrate/Impedance.lean", "baseline")]
+               ("src/E8Substrate/Impedance.lean", "baseline")]
     return dict(sources=[declaration(p, n)[1] for p, n in sources], geometry=geometry_data,
                 native_rotation_inventory=rotations, comparisons=fixed, all_one_tick_modes=modes,
                 free_mode_hits=[m["choice"] for m in modes if 60 <= m["phi_cycle_deg"] <= 72],

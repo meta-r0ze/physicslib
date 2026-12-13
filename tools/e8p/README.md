@@ -36,7 +36,7 @@ Examples:
 ```
 e8p                          # everything: values, audit, summary, nuclear, shells, masses, periodic table
 e8p --values                 # grouped, friendly detail: formula, value, theorem, exp, diff, σ
-e8p --module=PMSubstrate     # substrate invariants and pillar terms
+e8p --module=E8Substrate     # substrate invariants and pillar terms
 e8p --module=PMElementaryParticlesDecay  # elementary-particle widths and lifetimes
 e8p --audit                  # per-value σ with ✓ / ~ / ! status, grouped by owning module
 e8p --audit --only=wolf_rho  # debug a single value cheaply
@@ -48,7 +48,7 @@ e8p --masses=6,6             # C-12: E8 ledger mass, measured, E8 − measured, 
 e8p --json | jq .constants
 e8p --derivation muon_ratio            # proof tree of a reported value, by key id
 e8p --derivation muon_value --depth 3  # by unique name suffix, three levels
-e8p --derivation=PMAction.OtherWallStationary.economy_selects --flat   # grouped by library
+e8p --derivation=E8Action.OtherWallStationary.economy_selects --flat   # grouped by library
 ```
 
 `--derivation` reads the kernel terms of the compiled libraries, so it needs the `src` libraries
@@ -117,8 +117,8 @@ names), `Experimental` (measured references), `Format` (text/JSON/LaTeX).
 
 | folder | files | pairs with |
 |---|---|---|
-| `PMSubstrate/` | `ExperimentalComparison` (α⁻¹ against CODATA/Parker/Morel/Fan) | `src/PMSubstrate` |
-| `PMConstants/` | `WeakMassPulls`, `ReadoutPulls`, `ScalarAccounting`, `HyperScope` | `src/PMConstants` |
+| `E8Substrate/` | `ExperimentalComparison` (α⁻¹ against CODATA/Parker/Morel/Fan) | `src/E8Substrate` |
+| `E8Constants/` | `WeakMassPulls`, `ReadoutPulls`, `ScalarAccounting`, `HyperScope` | `src/E8Constants` |
 | `PMElementaryParticles/` | `LeptonMassPulls`, `NeutrinoInputs` | `src/PMElementaryParticles` |
 | `PMFlavor/` | `FlavorPulls`, `ExperimentalPulls` (values only from `PMFlavor.Values`); `CandidateTests` (candidate formulas against data, not reported values) | `src/PMFlavor` |
 | `PMHadrons/` | `CompositeMassPulls` | `src/PMHadrons` |
@@ -152,8 +152,8 @@ filtering, audit, and LaTeX blocks; it does not duplicate any formula.
 ## Coverage and next work
 
 See **[TODO.md](TODO.md)**. Current coverage: 124 values, matched against `PM-1-Arch/calculations/constants.txt`.
-Reports group values by the top-level module in the cited theorem: `PMSubstrate`,
-`PMConstants`, `PMFermionConstants`, `PMElementaryParticlesDecay`, `PMFlavor`,
+Reports group values by the top-level module in the cited theorem: `E8Substrate`,
+`E8Constants`, `PMFermionConstants`, `PMElementaryParticlesDecay`, `PMFlavor`,
 `PMHadrons`, `PMHadronsDecay`, `PMAtoms` and `PMCosmology` as applicable.
 This follows refactors automatically. `--module=NAME` filters the same ownership;
 `--paper` has been retired. JSON schema `pm.e8p.v2` uses a `module` field at report

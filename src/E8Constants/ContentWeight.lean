@@ -1,0 +1,62 @@
+import E8Constants.ColourChannels
+
+/-!
+# Conditional comparison of common stored-content weights
+
+`ExclusionLawAudit` left two contracts for maintaining stored content: intensive (a per-cell
+density maintained relationally from the reference, giving weight `η = 171/172` per unit) and
+extensive (weight `1`). A proposed common contract assigns the same weight `w` to payload and gluon
+1-form components stored in the grid registers. The assignment, common operational
+workload and physical admissibility require justification. The clock and spatial
+rows are treated as the address frame with weight `1` in these formulas.
+
+* `ledgers_share_weight`: hypercharge's payload is `16w` and colour's ledger `12w` with the same
+  `w`. The colour fork of `4_B_capacity.tex` is the contract question, not an independent choice.
+* Two observables then test the single `w` jointly:
+  - `extensive_w_mass`, `extensive_strong`: `w = 1` gives `m_W` in `(80.3882, 80.3926)` GeV and
+    `α_s` in `(0.11736, 0.11737)`;
+  - the intensive values are `ColourChannels.strong_from_channels` (and the measured
+    `w_window`, now living in `tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean`).
+* The summed squared-pull comparison (`intensive_preferred`) lives in
+  `tools/e8p/E8PConstants/E8Constants/ReadoutPulls.lean`: using the direct W-mass average
+  and the strong-coupling comparison, the summed squared pulls are below `1.70` for `w = η` and above
+  `2.5` for `w = 1`. Both observables move the same way; the preference is mild (Δχ² ≈ 0.8).
+* `economy_selects_intensive` proves only the two numerical cost inequalities
+  `16η < 16` and `12η < 12`. It does not prove that the contracts execute the same
+  required work, or that either has a complete physically admissible schedule.
+  Economy can select between them only after those obligations are established.
+  The historical theorem name is retained for compatibility.
+
+The measured comparison proofs are in `tools/e8p/E8PConstants/E8Constants/ScaleComparisons.lean`.
+-/
+
+noncomputable section
+namespace E8Constants.ContentWeight
+open E8Constants CertifiedConstants StrongLedgerTest
+
+def footprintW (w : ℝ) : ℝ := (E8Substrate.E8Values.RM : ℝ) +
+  (E8Substrate.E8Values.nu : ℝ) * w + (E8Substrate.E8Values.sigma : ℝ)
+def colourW (w : ℝ) : ℝ := 12 * w
+
+theorem ledgers_share_weight :
+    footprintW overhead = footprint ∧ colourW overhead = ColourChannels.colourLedger := by
+  constructor
+  · unfold footprintW footprint
+    rw [E8Substrate.E8Values.RM_eq, E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.sigma_eq]
+  · unfold colourW ColourChannels.colourLedger; ring
+
+theorem extensive_strong :
+    (0.11736 : ℝ) < E8Substrate.causalCoupling * footprintW 1 / colourW 1 ∧ E8Substrate.causalCoupling * footprintW 1 / colourW 1 < 0.11737 := by
+  have h := alpha_bounds
+  norm_num [footprintW, colourW]
+  constructor <;> nlinarith [h.1, h.2]
+
+/-- Squared pull. -/
+def chi (m σ x : ℝ) : ℝ := ((x - m) / σ)^2
+
+/-- A cost ordering, not a derivation of an operational contract or physical selection. -/
+theorem economy_selects_intensive :
+    footprintW overhead < footprintW 1 ∧ colourW overhead < colourW 1 := by
+  constructor <;> norm_num [footprintW, colourW, overhead]
+
+end E8Constants.ContentWeight

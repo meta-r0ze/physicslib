@@ -1,6 +1,6 @@
-import PMConstants.ProgramClasses
+import E8Constants.ProgramClasses
 import PMElementaryParticles.EPLabel
-import PMConstants.CarrierChannels
+import E8Constants.CarrierChannels
 
 /-!
 # Channel placement per generation
@@ -17,14 +17,14 @@ coordinates (`channelE8Gen`).
   class the wall rule requires.
 * `channelGen_glueKey`, `channelGen_internalContent_injective`: the
   rotated vectors still carry no glue key and still separate the labels.
-* `PMSubstrate.Generation.index`: the library index of a generation's glue coset
+* `E8Substrate.Generation.index`: the library index of a generation's glue coset
   (`(0,1) ↦ 0`, the clock coset; `(1,0) ↦ 1`; `(1,1) ↦ 2`;
   `ChannelPlacement.library_table`).
 
 ## Per-wall symmetry
 
 The sixteen channels are two domain walls of eight carriers
-(`PMConstants.CarrierRepresentation`, read per channel by `PMConstants.CarrierChannels.wall`). Within one
+(`E8Constants.CarrierRepresentation`, read per channel by `E8Constants.CarrierChannels.wall`). Within one
 wall the colour exchanges and the weak flip are exact symmetries of this placement:
 
 * `colour_wall_invariant`, `weak_wall_invariant`: both moves keep a channel's wall.
@@ -40,13 +40,13 @@ happens to hold there.
 noncomputable section
 
 namespace PMElementaryParticles.EPLabelGen
-open PMSubstrate (Generation)
+open E8Substrate (Generation)
 
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSites
-open PMConstants.PacketGaugeActions
+open E8Constants.PacketGaugeActions
 open PMElementaryParticles.ChannelVectors PMElementaryParticles.ChannelPlacement
 open PMElementaryParticles.ProtocolInventory
-open PMConstants.ProgramClasses PMElementaryParticles.ClockWalk
+open E8Constants.ProgramClasses PMElementaryParticles.ClockWalk
 open PMElementaryParticles.EPLabel
 
 /-- Generation `g`'s channel coordinates: triality applied `g` times. -/
@@ -58,11 +58,11 @@ def channelE8Gen (g : Fin 3) (c : Channels) : V :=
   sector1Embed (d4FromEps (channelCoordGen g c))
 
 /-- The halved internal pairings: the channel's internal class. -/
-def channelKeyGen (g : Fin 3) (c : Channels) : PMSubstrate.Glue :=
-  ((((PMSubstrate.Lattices.pairing (channelE8Gen g c) PMKAutomaton.AlignedSectors.p +
-      PMSubstrate.Lattices.pairing (channelE8Gen g c) t) / 2 : ℤ) : ZMod 2),
-   (((PMSubstrate.Lattices.pairing (channelE8Gen g c) PMKAutomaton.AlignedSectors.p +
-      PMSubstrate.Lattices.pairing (channelE8Gen g c) PMKAutomaton.AlignedSectors.s) / 2 : ℤ) : ZMod 2))
+def channelKeyGen (g : Fin 3) (c : Channels) : E8Substrate.Glue :=
+  ((((E8Substrate.Lattices.pairing (channelE8Gen g c) PMKAutomaton.AlignedSectors.p +
+      E8Substrate.Lattices.pairing (channelE8Gen g c) t) / 2 : ℤ) : ZMod 2),
+   (((E8Substrate.Lattices.pairing (channelE8Gen g c) PMKAutomaton.AlignedSectors.p +
+      E8Substrate.Lattices.pairing (channelE8Gen g c) PMKAutomaton.AlignedSectors.s) / 2 : ℤ) : ZMod 2))
 
 /-- Generation `0` is the reference placement. -/
 theorem channelE8Gen_zero (c : Channels) : channelE8Gen 0 c = channelE8 c := rfl
@@ -92,33 +92,33 @@ theorem channelGen_internalContent_injective : ∀ g : Fin 3,
 
 /-- Colour exchange keeps a channel's wall. -/
 theorem colour_wall_invariant : ∀ (a b : Fin 3) (c : Channels),
-    PMConstants.CarrierChannels.wall (permuteColour a b c) = PMConstants.CarrierChannels.wall c := by decide
+    E8Constants.CarrierChannels.wall (permuteColour a b c) = E8Constants.CarrierChannels.wall c := by decide
 
 /-- The weak flip keeps a channel's wall. -/
 theorem weak_wall_invariant : ∀ c : Channels,
-    PMConstants.CarrierChannels.wall (flipWeak c) = PMConstants.CarrierChannels.wall c := by decide
+    E8Constants.CarrierChannels.wall (flipWeak c) = E8Constants.CarrierChannels.wall c := by decide
 
 /-- **Colour exchange is an exact symmetry within a wall.** For two channels on the same wall,
 the lattice pairing of their placed vectors is unchanged, in every generation. The
 transpositions generate the colour group, so this is invariance under the group. -/
 theorem colour_preserves_wall_pairs : ∀ (g : Fin 3) (a b : Fin 3) (c c' : Channels),
-    PMConstants.CarrierChannels.wall c = PMConstants.CarrierChannels.wall c' →
-      PMSubstrate.Lattices.pairing (channelE8Gen g (permuteColour a b c)) (channelE8Gen g (permuteColour a b c'))
-        = PMSubstrate.Lattices.pairing (channelE8Gen g c) (channelE8Gen g c') := by
+    E8Constants.CarrierChannels.wall c = E8Constants.CarrierChannels.wall c' →
+      E8Substrate.Lattices.pairing (channelE8Gen g (permuteColour a b c)) (channelE8Gen g (permuteColour a b c'))
+        = E8Substrate.Lattices.pairing (channelE8Gen g c) (channelE8Gen g c') := by
   decide +kernel
 
 /-- **Colour exchange is an exact symmetry across both walls.** All pairings, including
 left-right pairs, are unchanged in every generation. This is the check that fixes the
 colour-2 sign in `ChannelVectors.spinorCoord`. -/
 theorem colour_preserves_all_pairs : ∀ (g : Fin 3) (a b : Fin 3) (c c' : Channels),
-    PMSubstrate.Lattices.pairing (channelE8Gen g (permuteColour a b c)) (channelE8Gen g (permuteColour a b c'))
-      = PMSubstrate.Lattices.pairing (channelE8Gen g c) (channelE8Gen g c') := by
+    E8Substrate.Lattices.pairing (channelE8Gen g (permuteColour a b c)) (channelE8Gen g (permuteColour a b c'))
+      = E8Substrate.Lattices.pairing (channelE8Gen g c) (channelE8Gen g c') := by
   decide +kernel
 
 /-- **The mass links follow the one-link pattern.** In every generation and colour, the
 up-quark link (right minus left) equals the neutrino's and the down-quark link equals
 the electron's: one link field and its conjugate, as
-`PMConstants.SectorLinks.links_iff_yukawa` requires (hops `(h, -h, -h, h)`). -/
+`E8Constants.SectorLinks.links_iff_yukawa` requires (hops `(h, -h, -h, h)`). -/
 theorem links_follow_sector_links : ∀ (g : Fin 3) (c : Fin 3) (s : Fin 2),
     channelE8Gen g (.inr (.inl (c,s))) - channelE8Gen g (.inl (c,s)) =
       channelE8Gen g (.inr (.inr (.inr s))) - channelE8Gen g (.inr (.inr (.inl s))) := by
@@ -126,9 +126,9 @@ theorem links_follow_sector_links : ∀ (g : Fin 3) (c : Fin 3) (s : Fin 2),
 
 /-- **The weak flip is an exact symmetry within a wall.** -/
 theorem weak_preserves_wall_pairs : ∀ (g : Fin 3) (c c' : Channels),
-    PMConstants.CarrierChannels.wall c = PMConstants.CarrierChannels.wall c' →
-      PMSubstrate.Lattices.pairing (channelE8Gen g (flipWeak c)) (channelE8Gen g (flipWeak c'))
-        = PMSubstrate.Lattices.pairing (channelE8Gen g c) (channelE8Gen g c') := by
+    E8Constants.CarrierChannels.wall c = E8Constants.CarrierChannels.wall c' →
+      E8Substrate.Lattices.pairing (channelE8Gen g (flipWeak c)) (channelE8Gen g (flipWeak c'))
+        = E8Substrate.Lattices.pairing (channelE8Gen g c) (channelE8Gen g c') := by
   decide +kernel
 
 end PMElementaryParticles.EPLabelGen

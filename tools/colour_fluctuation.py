@@ -2,10 +2,10 @@
 """One-gluon exchange among the three confined carriers (comparison tool, not a Lean theorem).
 
 Three carriers in the ground spin-1/2 mode of the confined walk on the 3^3 cube
-(PMAction.ConfinedCarrier, ConfinedWalk: hard wall, small tick), colour singlet (pair colour
-factor -2/3, PMAction.ColourSinglet's eps algebra), interacting through the static exchange
+(E8Action.ConfinedCarrier, ConfinedWalk: hard wall, small tick), colour singlet (pair colour
+factor -2/3, E8Action.ColourSinglet's eps algebra), interacting through the static exchange
 V_ij = g^2 sum_xy G(x,y) [rho_i(x) rho_j(y) - J_i(x).J_j(y)], with G the exact Dirichlet Green
-function of the cube (PMAction.CubeGreen3) and J = psi^dag alpha psi.
+function of the cube (E8Action.CubeGreen3) and J = psi^dag alpha psi.
 
 Boundary conditions for the colour field (Nov 2026). Default (BC=N): the persistence rule used
 for the carrier (only the hadron's own sites and links are refreshed; links out of the cube are

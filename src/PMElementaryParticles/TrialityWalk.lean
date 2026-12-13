@@ -1,10 +1,10 @@
 import PMKAutomaton.TypedModes
-import PMAction.WallCoin
+import E8Action.WallCoin
 import PMElementaryParticles.FullGenerationOrbits
 import PMKAutomaton.AlignedAmplitude
-import PMAction.CarrierFlip
-import PMAction.ClassAdmission
-import PMAction.GenerationWalls
+import E8Action.CarrierFlip
+import E8Action.ClassAdmission
+import E8Action.GenerationWalls
 
 /-!
 # Triality, retained axes and the existing amplitude flip
@@ -53,7 +53,7 @@ indices hides this difference. No physical mu-tau energy map is proved.
 -/
 noncomputable section
 namespace PMElementaryParticles.TrialityWalk
-open Matrix PMAction PMAction.CarrierEvents
+open Matrix E8Action E8Action.CarrierEvents
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSymmetry
 open PMElementaryParticles.ChannelPlacement
 
@@ -61,14 +61,14 @@ open PMElementaryParticles.ChannelPlacement
 def referenceWeight : V := sector1Embed (d4FromEps ![2,0,0,0])
 
 theorem clock_internal_coordinates :
-    internalProjection PMSubstrate.ClockPlane.cu =
+    internalProjection E8Substrate.ClockPlane.cu =
       sector1Embed (d4FromEps ![1,-1,-1,-1]) := by decide +kernel
 
 theorem internal_classes :
-    PMSubstrate.Channels.glueClass (![2,0,0,0] : Fin 4 → ℤ) = 1 ∧
-    PMSubstrate.Channels.glueClass (![1,-1,-1,-1] : Fin 4 → ℤ) = 3 ∧
+    E8Substrate.Channels.glueClass (![2,0,0,0] : Fin 4 → ℤ) = 1 ∧
+    E8Substrate.Channels.glueClass (![1,-1,-1,-1] : Fin 4 → ℤ) = 3 ∧
     internalClass referenceWeight = (1,0) ∧
-    internalClass (internalProjection PMSubstrate.ClockPlane.cu) = (0,1) := by
+    internalClass (internalProjection E8Substrate.ClockPlane.cu) = (0,1) := by
   decide +kernel
 
 private def referenceLift : V :=
@@ -89,7 +89,7 @@ theorem reference_class_fixes_generations {reverse : Bool} (w : fullGroup revers
       rw [← diagonal_glue, referenceLift_correct]
     rw [hk, href, internal_classes.2.2.1] at ha
     have he := congrArg Subtype.val
-      (Equiv.congr_fun h (⟨(1,0), by decide⟩ : PMSubstrate.Generation))
+      (Equiv.congr_fun h (⟨(1,0), by decide⟩ : E8Substrate.Generation))
     change keyAction w.val (1,0) = (1,1) at he
     rw [he] at ha
     exact False.elim (by simp at ha)
@@ -105,14 +105,14 @@ theorem reference_ray_fixes_generations {reverse : Bool} (w : fullGroup reverse)
 
 /-- The reference class itself distinguishes the raw spinor-key pair. -/
 theorem reference_distinguishes_pair :
-    (PMSubstrate.Generation.key 1).val = internalClass referenceWeight ∧
-    (PMSubstrate.Generation.key 2).val ≠ internalClass referenceWeight := by
+    (E8Substrate.Generation.key 1).val = internalClass referenceWeight ∧
+    (E8Substrate.Generation.key 2).val ≠ internalClass referenceWeight := by
   decide +kernel
 
 theorem key_index_table :
-    (PMSubstrate.Generation.key 0).val = (0,1) ∧
-    (PMSubstrate.Generation.key 1).val = (1,0) ∧
-    (PMSubstrate.Generation.key 2).val = (1,1) ∧
+    (E8Substrate.Generation.key 0).val = (0,1) ∧
+    (E8Substrate.Generation.key 1).val = (1,0) ∧
+    (E8Substrate.Generation.key 2).val = (1,1) ∧
     (∀ g : Fin 3, FullGenerationOrbits.swapIndex g = Equiv.swap 1 2 g) := by
   decide +kernel
 
@@ -124,8 +124,8 @@ theorem packet_class_table :
 
 /-- Native minimal-vector classes occupied by the existing placed channels. -/
 def placedCarrierClasses (g : Fin 3) : Finset ℕ :=
-  Finset.univ.image fun c : PMConstants.PacketGaugeActions.Channels =>
-    PMSubstrate.Channels.glueClass (EPLabelGen.channelCoordGen g c)
+  Finset.univ.image fun c : E8Constants.PacketGaugeActions.Channels =>
+    E8Substrate.Channels.glueClass (EPLabelGen.channelCoordGen g c)
 
 theorem placed_class_table :
     placedCarrierClasses 0 = {1,2} ∧ placedCarrierClasses 1 = {2,3} ∧
@@ -134,32 +134,32 @@ theorem placed_class_table :
 /-- The omitted native class read from that table, not a particle assignment. -/
 
 theorem placed_omission : ∀ g : Fin 3,
-    (GenerationEncoding.occupiedClasses (PMSubstrate.Generation.omittedIndex g)).image classLabel =
+    (GenerationEncoding.occupiedClasses (E8Substrate.Generation.omittedIndex g)).image classLabel =
       placedCarrierClasses g := by decide +kernel
 
 /-- The class-content map is forced by the placed sets, not a row-name choice. -/
 theorem placed_omission_unique : ∀ g o : Fin 3,
     (GenerationEncoding.occupiedClasses o).image classLabel = placedCarrierClasses g ↔
-      o = PMSubstrate.Generation.omittedIndex g := by decide +kernel
+      o = E8Substrate.Generation.omittedIndex g := by decide +kernel
 
 theorem placed_omission_table :
-    PMSubstrate.Generation.omittedIndex 0 = 2 ∧ PMSubstrate.Generation.omittedIndex 1 = 0 ∧ PMSubstrate.Generation.omittedIndex 2 = 1 := by
+    E8Substrate.Generation.omittedIndex 0 = 2 ∧ E8Substrate.Generation.omittedIndex 1 = 0 ∧ E8Substrate.Generation.omittedIndex 2 = 1 := by
   decide +kernel
 
 /-- The raw clock exchange fixes native omitted class 2, not class 0. -/
 theorem clock_exchange_transport : ∀ g : Fin 3,
-    PMSubstrate.Generation.omittedIndex (FullGenerationOrbits.swapIndex g) =
-      Equiv.swap 0 1 (PMSubstrate.Generation.omittedIndex g) := by decide +kernel
+    E8Substrate.Generation.omittedIndex (FullGenerationOrbits.swapIndex g) =
+      Equiv.swap 0 1 (E8Substrate.Generation.omittedIndex g) := by decide +kernel
 
 /-- The omitted-class exchange used by the flavor reference pulls back to 0 with 2. -/
 theorem reference_exchange_transport : ∀ g : Fin 3,
-    PMSubstrate.Generation.omittedIndex (Equiv.swap 0 2 g) =
-      Equiv.swap 1 2 (PMSubstrate.Generation.omittedIndex g) := by decide +kernel
+    E8Substrate.Generation.omittedIndex (Equiv.swap 0 2 g) =
+      Equiv.swap 1 2 (E8Substrate.Generation.omittedIndex g) := by decide +kernel
 
 /-- The full scalar clock reading already distinguishes the two spinor keys.
 Negating the time reading does not change silence. This is not a turn rate. -/
 theorem silent_root_counts : ∀ g : Fin 3,
-    ((rootsOfKey (PMSubstrate.Generation.key g).val).filter
+    ((rootsOfKey (E8Substrate.Generation.key g).val).filter
       fun r => clockReading r = 0).length = (![2,8,0] : Fin 3 → ℕ) g := by
   decide +kernel
 
@@ -178,7 +178,7 @@ theorem beta_fixed_counts : ∀ c : Fin 3,
 abbrev TypedFamily := Σ c : Fin 3, PMKAutomaton.TypedModes.Mode c
 
 def typedWilson (r : ℂ) : Matrix TypedFamily TypedFamily ℂ :=
- blockDiagonal' fun c=>PMKAutomaton.TypedModes.onSites c ((-(r/2)) • PMAction.WallCoin.beta8)
+ blockDiagonal' fun c=>PMKAutomaton.TypedModes.onSites c ((-(r/2)) • E8Action.WallCoin.beta8)
 
 theorem wilson_cross_class_zero (r : ℂ) {c d : Fin 3} (h : c≠d)
  (v : PMKAutomaton.TypedModes.Mode c) (w : PMKAutomaton.TypedModes.Mode d) :
@@ -186,26 +186,26 @@ theorem wilson_cross_class_zero (r : ℂ) {c d : Fin 3} (h : c≠d)
 
 theorem wilson_same_class (r : ℂ) (c : Fin 3) (v w : PMKAutomaton.TypedModes.Mode c) :
  typedWilson r ⟨c,v⟩ ⟨c,w⟩=
-   PMKAutomaton.TypedModes.onSites c ((-(r/2)) • PMAction.WallCoin.beta8) v w := by
+   PMKAutomaton.TypedModes.onSites c ((-(r/2)) • E8Action.WallCoin.beta8) v w := by
  simp [typedWilson]
 
 def typedLinks (j : Fin 3) : Matrix TypedFamily TypedFamily ℂ :=
- blockDiagonal' fun c=>PMKAutomaton.TypedModes.onSites c (PMAction.SplitUpdate.coefficient j)
+ blockDiagonal' fun c=>PMKAutomaton.TypedModes.onSites c (E8Action.SplitUpdate.coefficient j)
 
 theorem link_cross_class_zero (j : Fin 3) {c d : Fin 3} (h : c≠d)
  (v : PMKAutomaton.TypedModes.Mode c) (w : PMKAutomaton.TypedModes.Mode d) :
  typedLinks j ⟨c,v⟩ ⟨d,w⟩=0 := blockDiagonal'_apply_ne _ v w h
 
 theorem link_same_class (j c : Fin 3) (v w : PMKAutomaton.TypedModes.Mode c) :
- typedLinks j ⟨c,v⟩ ⟨c,w⟩=PMKAutomaton.TypedModes.onSites c (PMAction.SplitUpdate.coefficient j) v w := by
+ typedLinks j ⟨c,v⟩ ⟨c,w⟩=PMKAutomaton.TypedModes.onSites c (E8Action.SplitUpdate.coefficient j) v w := by
  simp [typedLinks]
 
 /-- The geometric lepton-axis sign flip is not a symmetry of the fixed beta word. -/
 theorem lepton_flip_beta_obstruction :
-    PMSubstrate.ChannelSymmetry.flip
+    E8Substrate.ChannelSymmetry.flip
       (CarrierWeyl.realMatrix 0 *ᵥ (![1,1,1,1] : Fin 4 → ℤ)) ≠
       CarrierWeyl.realMatrix 0 *ᵥ
-        PMSubstrate.ChannelSymmetry.flip (![1,1,1,1] : Fin 4 → ℤ) := by
+        E8Substrate.ChannelSymmetry.flip (![1,1,1,1] : Fin 4 → ℤ) := by
   decide +kernel
 
 /-- Exact generation conservation leaves no inter-generation pair coupling.

@@ -99,7 +99,7 @@ Tighten the broad natural-unit muon, tau and neutron lifetime rows and finite me
 e8p pulls together the library modules and the experimental data and prints the comparisons. A
 user who builds on the physics should be able to import the modules directly. Each library's
 `Values` module is the boundary we aim for: most users should need only `Values`. It holds firmly
-for PMSubstrate and PMConstants (done: e8p imports only their `Values`); beyond them, reading
+for E8Substrate and E8Constants (done: e8p imports only their `Values`); beyond them, reading
 internal modules is fine when `Values` would get messy (mechanism tests such as
 `ScaleComparisons`, `VevWindow`, `ReadoutPulls` open internals on purpose). Rule that does hold:
 e8p never declares inside a src namespace (`E8PConstants.*` only).

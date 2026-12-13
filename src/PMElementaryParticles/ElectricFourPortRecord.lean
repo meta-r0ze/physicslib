@@ -14,7 +14,7 @@ requirements.
 noncomputable section
 namespace PMElementaryParticles.ElectricFourPortRecord
 
-open Matrix Real PMAction PMConstants.PacketGaugeActions
+open Matrix Real E8Action E8Constants.PacketGaugeActions
 open HeavyFlipControl ElectricHeavyRecord
 
 /-- The four characters are ordered neutral, electron, up, down. -/

@@ -1,13 +1,13 @@
-import PMConstants.ReferenceMasses
-import PMConstants.CarrierChannels
-import PMConstants.ReferenceAxis
+import E8Constants.ReferenceMasses
+import E8Constants.CarrierChannels
+import E8Constants.ReferenceAxis
 
 /-!
 # Charge protocols from the carriers
 
 Paper V's routing protocols state that colourless packets carry integer charge and coloured
 packets fractional charge in thirds. The charge here comes from the carriers
-(`PMConstants.CarrierChannels.electric`): `bl/2 + t3`, with `bl` set by the carrier's axis (lepton axis `−1`,
+(`E8Constants.CarrierChannels.electric`): `bl/2 + t3`, with `bl` set by the carrier's axis (lepton axis `−1`,
 colour axes `1/3`, `CarrierRepresentation.bl_traceless`) and `t3` by its sign. The same formula
 holds on both walls (`CarrierChannels`).
 
@@ -22,10 +22,10 @@ The denominator `3` is the number of colour axes, the axes orthogonal to the ref
 
 noncomputable section
 namespace PMElementaryParticles.ChargeProtocols
-open PMConstants Matrix
+open E8Constants Matrix
 
 /-- The electric charge of a channel, from its carrier. -/
-def Q (c : PacketGaugeActions.Channels) : ℂ := (PMConstants.CarrierChannels.electric c : ℂ)
+def Q (c : PacketGaugeActions.Channels) : ℂ := (E8Constants.CarrierChannels.electric c : ℂ)
 
 lemma Q_eval (c : PacketGaugeActions.Channels) :
     Q c = match c with
@@ -34,7 +34,7 @@ lemma Q_eval (c : PacketGaugeActions.Channels) :
       | .inr (.inr (.inl s)) => if s = 0 then 0 else -1
       | .inr (.inr (.inr s)) => if s = 0 then 0 else -1 := by
   rcases c with ⟨a, s⟩ | ⟨a, s⟩ | s | s <;> fin_cases s <;>
-    simp [Q, PMConstants.CarrierChannels.electric, PMConstants.CarrierChannels.axis, PMConstants.CarrierChannels.positiveSign,
+    simp [Q, E8Constants.CarrierChannels.electric, E8Constants.CarrierChannels.axis, E8Constants.CarrierChannels.positiveSign,
       Hypercharge.electric, CarrierRepresentation.blAxis, CarrierRepresentation.t3Sign] <;> norm_num
 
 theorem charge_values (c : PacketGaugeActions.Channels) :

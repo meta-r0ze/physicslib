@@ -1,4 +1,4 @@
-import PMAction.WeakVertex
+import E8Action.WeakVertex
 import PMElementaryParticlesDecay.MuonRate
 
 /-!
@@ -19,7 +19,7 @@ the decay probability rule and phase-space measure.
 
 noncomputable section
 namespace PMElementaryParticlesDecay.WExchangeRate
-open PMAction
+open E8Action
 
 lemma mdot_cast (a b : Fin 4 → ℝ) :
     VATrace.mdot (SpinorCompleteness.cp a) (SpinorCompleteness.cp b) = (MuonRate.mdot a b : ℂ) := by

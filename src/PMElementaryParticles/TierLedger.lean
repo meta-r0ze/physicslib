@@ -1,10 +1,10 @@
 import PersistenceMechanics.LedgerSigns
 import PersistenceMechanics.Requirements
-import PMSubstrate.OccupancyCost
-import PMSubstrate.E8Values
+import E8Substrate.OccupancyCost
+import E8Substrate.E8Values
 import PMElementaryParticles.ProtocolDynamics
-import PMSubstrate.PersistenceCounts
-import PMConstants.CarrierDirectionRegister
+import E8Substrate.PersistenceCounts
+import E8Constants.CarrierDirectionRegister
 
 /-! **Tier ledger.**
 
@@ -131,8 +131,8 @@ end PMElementaryParticles.TierLedger
 
 namespace PMElementaryParticles.TierLedger
 open PMElementaryParticles.ProtocolDynamics
-open PMSubstrate PMSubstrate.E8Values PMSubstrate.PersistenceCounts
-open PMSubstrate.PersistenceCounts.CausalCones
+open E8Substrate E8Substrate.E8Values E8Substrate.PersistenceCounts
+open E8Substrate.PersistenceCounts.CausalCones
 
 /-- Geometric event count, not a selected mass or occupied particle state. -/
 def tierConeCount (shape : Shape) (tier : Tier) : ℕ :=

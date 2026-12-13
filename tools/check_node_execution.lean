@@ -1,22 +1,22 @@
 import PMKAutomaton.NodeAction
-import PMAction.Execution.ModeRecord
-import PMAction.ChiralityConvention
+import E8Action.Execution.ModeRecord
+import E8Action.ChiralityConvention
 import Lean
 
 open Matrix
 
 example (r : Fin 2 → ℂ) :
-    PMAction.Execution.ModeRecord.modeUpdate (PMAction.ConcreteFermion.hamiltonian 0 0)
-      PMSubstrate.ClockScale.recordTick.electronUnits *ᵥ
-      PMAction.ChiralityConvention.physicalBackground r =
-      PMAction.ChiralityConvention.physicalBackground r :=
-  PMAction.Execution.ModeRecord.stationary_fixed _ _
-    (PMAction.ChiralityConvention.physicalBackground_kernel r) _
+    E8Action.Execution.ModeRecord.modeUpdate (E8Action.ConcreteFermion.hamiltonian 0 0)
+      E8Substrate.ClockScale.recordTick.electronUnits *ᵥ
+      E8Action.ChiralityConvention.physicalBackground r =
+      E8Action.ChiralityConvention.physicalBackground r :=
+  E8Action.Execution.ModeRecord.stationary_fixed _ _
+    (E8Action.ChiralityConvention.physicalBackground_kernel r) _
 
-example : ¬ 0 < (0 : ℝ) * PMSubstrate.ClockScale.recordTick.electronUnits := by simp
+example : ¬ 0 < (0 : ℝ) * E8Substrate.ClockScale.recordTick.electronUnits := by simp
 
-#print axioms PMAction.Execution.ModeRecord.stationary_fixed
-#print axioms PMAction.ChiralityConvention.physicalBackground_kernel
+#print axioms E8Action.Execution.ModeRecord.stationary_fixed
+#print axioms E8Action.ChiralityConvention.physicalBackground_kernel
 #print axioms PMKAutomaton.NodeAction.branch_phase_invariant
 
 open Lean Elab Command in

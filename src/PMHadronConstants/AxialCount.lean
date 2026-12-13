@@ -1,4 +1,4 @@
-import PMSubstrate.E8Values
+import E8Substrate.E8Values
 import Mathlib.Tactic
 
 /-! **Construction (step 1 of `g_A`).** The nucleon's spin-flip count.
@@ -13,8 +13,8 @@ Inputs, each already in the tree:
 
 * **three carriers** — a colour-neutral baryon holds one carrier of each of the `σ − χ = 3`
   colours (`PMHadrons.Occupancy`: colour neutrality);
-* **one bit of spin per carrier** — `PMSubstrate.PersistenceCounts.leg_state_binary`;
-* **the `u/d` doublet with unit raising/lowering entries** — `PMAction.ChargedCurrent`
+* **one bit of spin per carrier** — `E8Substrate.PersistenceCounts.leg_state_binary`;
+* **the `u/d` doublet with unit raising/lowering entries** — `E8Action.ChargedCurrent`
   (`raising_entries`, the su(2) doublet algebra);
 * **the composite is symmetric in spin ⊗ label** — the colour part of a three-colour singlet is
   antisymmetric, and the carriers are fermions, so the rest is symmetric.
@@ -95,8 +95,8 @@ theorem axial_ratio :
 
 /-- `5/3 = σ/(σ − χ)`. -/
 theorem axial_ratio_eq_invariants :
-    (5 / 3 : ℚ) = (PMSubstrate.E8Values.sigma : ℚ) /
-      ((PMSubstrate.E8Values.sigma : ℚ) - PMSubstrate.E8Values.chi) := by
-  rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]; norm_num
+    (5 / 3 : ℚ) = (E8Substrate.E8Values.sigma : ℚ) /
+      ((E8Substrate.E8Values.sigma : ℚ) - E8Substrate.E8Values.chi) := by
+  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]; norm_num
 
 end PMHadronConstants.AxialCount

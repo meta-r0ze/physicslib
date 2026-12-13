@@ -91,7 +91,7 @@ The optional leg bill per refresh gives 0, alpha/43 and 2alpha/43 for class 0, c
 
 Maximin's current latency objective does not price a primitive. With a common uniform charge, changing only owner labels or event timing leaves the total census bill unchanged. Selecting a reference quota would require its actual mandatory work/read deadline and response, or an operator whose phase/viability depends on the choice. The scalar equality does not provide those objects.
 
-`RestWorkload.width_average` bounds classical reversal workload times a supplied window width. It neither proves that these reversals are the registered operations of the node amplitude update nor prices marker/reference maintenance, motion and records. `PMAction.SectorBudget.streaming_not_turn_bill` already makes the related distinction: a moving massless comparator can have nonzero phase while its turn-only bill is zero. No width or line occupation is inferred from the balanced opportunity census.
+`RestWorkload.width_average` bounds classical reversal workload times a supplied window width. It neither proves that these reversals are the registered operations of the node amplitude update nor prices marker/reference maintenance, motion and records. `E8Action.SectorBudget.streaming_not_turn_bill` already makes the related distinction: a moving massless comparator can have nonzero phase while its turn-only bill is zero. No width or line occupation is inferred from the balanced opportunity census.
 
 A physical node could be one line or several; the current census does not decide. All three candidate annotations above fit below one line, while an arbitrary rescaling of the uncalibrated primitive price can exceed pi on the same schedule. This is a freedom of the incomplete accounting model, not a family of admitted physical nodes.
 
@@ -120,7 +120,7 @@ The result is a usable generic theorem and an honest node specialization. **The 
 
 ## Source map and validation scope
 
-Principal sources: OperationalClock; Service.persistent_cycle_service; TickRegistration; PMAction.Execution.ModeRecord; PersistenceMechanics.CoherentAction; PMAction.SectorBudget; KA NodeInterface, NodeBoundary, NodeRecord, SectorToll, SubstrateSchedule, MaximinRefresh and RestWorkload. The report distinguishes their definitions, conditional theorems and missing physical identifications.
+Principal sources: OperationalClock; Service.persistent_cycle_service; TickRegistration; E8Action.Execution.ModeRecord; PersistenceMechanics.CoherentAction; E8Action.SectorBudget; KA NodeInterface, NodeBoundary, NodeRecord, SectorToll, SubstrateSchedule, MaximinRefresh and RestWorkload. The report distinguishes their definitions, conditional theorems and missing physical identifications.
 
 Reproduce with `python3 tools/node_action_tests.py --json` and `lake env lean tools/check_node_action.lean` once the two new module artifacts are current. Only targeted individual-module checks are used. A full build or whole-tree audit is not claimed; the diagnostic checks the actual NodeAction import closure for prohibited later libraries.
 
@@ -128,4 +128,4 @@ Reproduce with `python3 tools/node_action_tests.py --json` and `lake env lean to
 
 Both new modules passed individual `lake env lean` checks and were compiled individually with `lake env lean -o ...` for the dependent diagnostic. `lake env lean tools/check_node_action.lean` passed: its nonempty positive-price witness discharges the generic local hypotheses, the locked-return example distinguishes extra registrations from baseline work, and the actual import environment contains no forbidden later library. The eight printed theorem dependencies use only `propext`, `Classical.choice` and `Quot.sound`.
 
-The Python structural tests and syntax parse passed. A separate source-graph check finds 284 project modules in NodeAction's import closure, no forbidden later library, and both new root exports present. `git diff --check` passed. Existing PMAction sector formulas, PMFlavor sources and hadron mass definitions are unchanged. No full build, full AuditStrict or full AuditDependencies run is claimed.
+The Python structural tests and syntax parse passed. A separate source-graph check finds 284 project modules in NodeAction's import closure, no forbidden later library, and both new root exports present. `git diff --check` passed. Existing E8Action sector formulas, PMFlavor sources and hadron mass definitions are unchanged. No full build, full AuditStrict or full AuditDependencies run is claimed.

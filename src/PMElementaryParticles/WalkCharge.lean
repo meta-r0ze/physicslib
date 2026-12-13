@@ -1,12 +1,12 @@
-import PMAction.AlignedWalk
-import PMAction.WallExchange
-import PMConstants.CarrierChannels
+import E8Action.AlignedWalk
+import E8Action.WallExchange
+import E8Constants.CarrierChannels
 import Mathlib.Data.Matrix.Basis
 
 /-!
 # Electric charge on an independent channel payload
 
-The diagonal reads PMConstants.CarrierChannels.electric. No literal charge table is
+The diagonal reads E8Constants.CarrierChannels.electric. No literal charge table is
 introduced. Free Clifford links act on spin and leave this payload fixed;
 both directed free links commute with electric charge. For a supplied wall
 link Y, the exact constraint is Y_ab=0 whenever Q_a differs from Q_b.
@@ -21,11 +21,11 @@ labels with physical channel labels; that state admission remains separate.
 -/
 noncomputable section
 namespace PMElementaryParticles.WalkCharge
-open Matrix PMAction PMConstants.PacketGaugeActions
+open Matrix E8Action E8Constants.PacketGaugeActions
 open scoped Kronecker
 
 /-- The canonical rational carrier charge, cast to the amplitude field. -/
-def charge : Matrix Channels Channels ℂ := diagonal fun c => (PMConstants.CarrierChannels.electric c : ℂ)
+def charge : Matrix Channels Channels ℂ := diagonal fun c => (E8Constants.CarrierChannels.electric c : ℂ)
 
 theorem charge_hermitian : charge.IsHermitian := by
   simp [Matrix.IsHermitian, charge, diagonal_conjTranspose]
@@ -33,7 +33,7 @@ theorem charge_hermitian : charge.IsHermitian := by
 /-- Exact family of allowed payload matrices, with no coefficient chosen. -/
 theorem charge_blocks (Y : Matrix Channels Channels ℂ) :
     charge*Y=Y*charge ↔
-      ∀ a b, ((PMConstants.CarrierChannels.electric a-PMConstants.CarrierChannels.electric b : ℚ) : ℂ)*Y a b=0 := by
+      ∀ a b, ((E8Constants.CarrierChannels.electric a-E8Constants.CarrierChannels.electric b : ℚ) : ℂ)*Y a b=0 := by
   constructor
   · intro h a b
     have he := congrArg (fun M : Matrix Channels Channels ℂ => M a b) h
@@ -60,14 +60,14 @@ theorem wall_charge_iff (Y : Matrix Channels Channels ℂ) (k : Fin 3 → ℝ) (
 
 /-- Both directed free Clifford links preserve the independent channel payload. -/
 theorem free_links (j : Fin 3) :
-    ((1 : Matrix PMAction.ConcreteFermion.Sites _ ℂ) ⊗ₖ charge)*
+    ((1 : Matrix E8Action.ConcreteFermion.Sites _ ℂ) ⊗ₖ charge)*
         (SplitUpdate.coefficient j ⊗ₖ (1 : Matrix Channels _ ℂ)) =
       (SplitUpdate.coefficient j ⊗ₖ (1 : Matrix Channels _ ℂ))*
-        ((1 : Matrix PMAction.ConcreteFermion.Sites _ ℂ) ⊗ₖ charge) ∧
-    ((1 : Matrix PMAction.ConcreteFermion.Sites _ ℂ) ⊗ₖ charge)*
+        ((1 : Matrix E8Action.ConcreteFermion.Sites _ ℂ) ⊗ₖ charge) ∧
+    ((1 : Matrix E8Action.ConcreteFermion.Sites _ ℂ) ⊗ₖ charge)*
         ((SplitUpdate.coefficient j)ᴴ ⊗ₖ (1 : Matrix Channels _ ℂ)) =
       ((SplitUpdate.coefficient j)ᴴ ⊗ₖ (1 : Matrix Channels _ ℂ))*
-        ((1 : Matrix PMAction.ConcreteFermion.Sites _ ℂ) ⊗ₖ charge) := by
+        ((1 : Matrix E8Action.ConcreteFermion.Sites _ ℂ) ⊗ₖ charge) := by
   constructor <;> simp only [← mul_kronecker_mul, one_mul, mul_one]
 
 def neutrino : Channels := .inr (.inr (.inl 0))
@@ -79,9 +79,9 @@ def chargedEntry : Matrix Channels Channels ℂ := Matrix.single neutrino electr
 theorem charged_entry_obstruction :
     (charge*chargedEntry-chargedEntry*charge) neutrino electron=1 := by
   norm_num [charge, chargedEntry, Matrix.diagonal_mul, Matrix.mul_diagonal,
-    Matrix.single_apply, neutrino, electron, PMConstants.CarrierChannels.electric,
-    PMConstants.CarrierChannels.axis, PMConstants.CarrierChannels.positiveSign, PMConstants.Hypercharge.electric,
-    PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
+    Matrix.single_apply, neutrino, electron, E8Constants.CarrierChannels.electric,
+    E8Constants.CarrierChannels.axis, E8Constants.CarrierChannels.positiveSign, E8Constants.Hypercharge.electric,
+    E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign]
 
 theorem charged_entry_not_conserved : charge*chargedEntry ≠ chargedEntry*charge := by
   intro h

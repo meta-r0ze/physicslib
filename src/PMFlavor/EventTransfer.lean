@@ -1,6 +1,6 @@
 import PMFlavor.TransferGraph
 import PMFlavor.GenerationWeak
-import PMConstants.CarrierActions
+import E8Constants.CarrierActions
 import PersistenceMechanics.RouteCount
 import PersistenceMechanics.EventCount
 
@@ -8,7 +8,7 @@ import PersistenceMechanics.EventCount
 # The label changes of one charged-current event
 
 A charged-current event changes the protocol (for example up into down). It acts on one wall, the
-reference's (`PMAction.WallChiralCurrent`, `PMConstants.CarrierActions.weak_chiral`), so it can also
+reference's (`E8Action.WallChiralCurrent`, `E8Constants.CarrierActions.weak_chiral`), so it can also
 change the label state: on one wall every label change is one single-wall carrier plus one glue move,
 and the changes form a directed 3-cycle (`PMFlavor.GenerationCurrent`). On the reference's wall
 (`false`, the wall of the reference background) the change `g → g − 1` uses a carrier of class
@@ -26,7 +26,7 @@ amplitude `1` for no change and `κ c` for the change that uses a carrier of cla
 * `node_entries`: the changes through classes `1` and `2` (`0 → 2` and `1 → 0`) need a spinor carrier
   (`PMFlavor.GenerationWeak.heavy_edges_spinor`), which only the reference node supplies (`TransferGraph`).
 
-**The actual weak refresh.** `PMConstants.CarrierActions.weak` acts on packets `V ⊕ V`, both copies
+**The actual weak refresh.** `E8Constants.CarrierActions.weak` acts on packets `V ⊕ V`, both copies
 vector-class carriers (`V = Carrier 0`): it reverses the sign of every carrier in the reference's
 sector (`refresh_moves_reference`) and fixes the other sector (`refresh_fixes_other`). It moves no
 spinor carrier, so the entries through classes `1` and `2` need the node. It does not supply the
@@ -99,7 +99,7 @@ transitions (`PersistenceMechanics.EventCount.expected_count_linear`). The sign 
 `CKM.δ` is this corner.
 
 Routes ruled out before the removal corner (2026-12-10): a supplied `arctan(σ/χ)` (a guess);
-in-wall hops (`PMAction.WallHopPhase.quarter_turns_cancel`); counting the conjugate as an added
+in-wall hops (`E8Action.WallHopPhase.quarter_turns_cancel`); counting the conjugate as an added
 event, wall orthogonality, or `V_us V_cb ⟂ V_ub` (all γ = 90°); carrier translations and the
 service schedule (`tools/cycle_carrier_phase.py`, `PMKAutomaton.MaximinRefresh`); an aperture
 `χ + iσ` (|V_cb| `+4.7%`); a reactive boundary `2Z + iπ` (`0.66°`); opposite-chirality legs
@@ -110,7 +110,7 @@ amplitude `G` for a coloured record, probability `G` for a lepton; the count of 
 moves, `PMHadrons.EventPassages`): `ConductionRule` gives the in-cycle one, `TransferAmplitude` the other-wall node one; the reference-wall node one is open. So
 there are two matrices, `J` for carriers off the axis and for carriers on it. If the persisting states
 are the label states, the observed matrix is `J` (normalized, with the dressing); otherwise it is
-`U_uᴴ J U_d`, with `U` the persistence rotation of each protocol (PMAction's wire; protocols from
+`U_uᴴ J U_d`, with `U` the persistence rotation of each protocol (E8Action's wire; protocols from
 PMElementaryParticles).
 -/
 
@@ -152,11 +152,11 @@ theorem node_entries :
 
 /-! ## The actual weak refresh -/
 
-open PMConstants.CarrierActions PMConstants.CarrierRepresentation in
+open E8Constants.CarrierActions E8Constants.CarrierRepresentation in
 /-- **The refresh fixes the other sector.** -/
 theorem refresh_fixes_other (v : V) : weak (Sum.inr v) = Sum.inr v := rfl
 
-open PMConstants.CarrierActions PMConstants.CarrierRepresentation in
+open E8Constants.CarrierActions E8Constants.CarrierRepresentation in
 /-- **The refresh moves every carrier of the reference's sector**, by its sign. -/
 theorem refresh_moves_reference : ∀ v : V, weak (Sum.inl v) ≠ Sum.inl v := by
   decide +kernel
@@ -314,41 +314,41 @@ theorem fc_corner (κ : Fin 3 → ℂ) :
 /-- **Every two-step net displacement is class `1`.** A class-`0` carrier plus a class-`2` carrier
 is in glue class `classLabel 1`, the class of the direct jump. -/
 theorem two_step_class :
-    ∀ p : PMAction.CarrierEvents.Carrier 0 × PMAction.CarrierEvents.Carrier 2,
-      PMSubstrate.Channels.glueClass
-          (PMAction.CarrierEvents.vector p.1 + PMAction.CarrierEvents.vector p.2) =
-        PMAction.CarrierEvents.classLabel 1 := by
+    ∀ p : E8Action.CarrierEvents.Carrier 0 × E8Action.CarrierEvents.Carrier 2,
+      E8Substrate.Channels.glueClass
+          (E8Action.CarrierEvents.vector p.1 + E8Action.CarrierEvents.vector p.2) =
+        E8Action.CarrierEvents.classLabel 1 := by
   decide +kernel
 
 /-- **Every class-`1` jump is a two-step net displacement.** -/
 theorem jump_in_two_step :
-    ∀ d : PMAction.CarrierEvents.Carrier 1,
-      ∃ p : PMAction.CarrierEvents.Carrier 0 × PMAction.CarrierEvents.Carrier 2,
-        PMAction.CarrierEvents.vector p.1 + PMAction.CarrierEvents.vector p.2 =
-          PMAction.CarrierEvents.vector d := by
+    ∀ d : E8Action.CarrierEvents.Carrier 1,
+      ∃ p : E8Action.CarrierEvents.Carrier 0 × E8Action.CarrierEvents.Carrier 2,
+        E8Action.CarrierEvents.vector p.1 + E8Action.CarrierEvents.vector p.2 =
+          E8Action.CarrierEvents.vector d := by
   decide +kernel
 
 /-- **Every reversed class-`1` jump is a two-step net displacement.** -/
 theorem reverse_jump_in_two_step :
-    ∀ d : PMAction.CarrierEvents.Carrier 1,
-      ∃ p : PMAction.CarrierEvents.Carrier 0 × PMAction.CarrierEvents.Carrier 2,
-        PMAction.CarrierEvents.vector p.1 + PMAction.CarrierEvents.vector p.2 =
-          -PMAction.CarrierEvents.vector d := by
+    ∀ d : E8Action.CarrierEvents.Carrier 1,
+      ∃ p : E8Action.CarrierEvents.Carrier 0 × E8Action.CarrierEvents.Carrier 2,
+        E8Action.CarrierEvents.vector p.1 + E8Action.CarrierEvents.vector p.2 =
+          -E8Action.CarrierEvents.vector d := by
   decide +kernel
 
 /-- **Half the two-step routes are single carriers:** `32` of the `64` net displacements are
 minimal. -/
 theorem two_step_minimal_card :
-    ((Finset.univ : Finset (PMAction.CarrierEvents.Carrier 0 × PMAction.CarrierEvents.Carrier 2)).filter
-      fun p => PMSubstrate.Channels.norm4
-        (PMAction.CarrierEvents.vector p.1 + PMAction.CarrierEvents.vector p.2) = 4).card = 32 := by
+    ((Finset.univ : Finset (E8Action.CarrierEvents.Carrier 0 × E8Action.CarrierEvents.Carrier 2)).filter
+      fun p => E8Substrate.Channels.norm4
+        (E8Action.CarrierEvents.vector p.1 + E8Action.CarrierEvents.vector p.2) = 4).card = 32 := by
   decide +kernel
 
 /-- **The inclusion is strict:** some two-step routes are not a single carrier. -/
 theorem two_step_not_all_jumps :
-    ∃ p : PMAction.CarrierEvents.Carrier 0 × PMAction.CarrierEvents.Carrier 2,
-      PMSubstrate.Channels.norm4
-        (PMAction.CarrierEvents.vector p.1 + PMAction.CarrierEvents.vector p.2) ≠ 4 := by
+    ∃ p : E8Action.CarrierEvents.Carrier 0 × E8Action.CarrierEvents.Carrier 2,
+      E8Substrate.Channels.norm4
+        (E8Action.CarrierEvents.vector p.1 + E8Action.CarrierEvents.vector p.2) ≠ 4 := by
   decide +kernel
 
 /-- **The removal booking is the right-angle corner.** Under FC the entry `0 ← 2` has size

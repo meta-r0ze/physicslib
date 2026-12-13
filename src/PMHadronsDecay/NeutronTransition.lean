@@ -12,7 +12,7 @@ The decay shape is `PersistenceMechanics.Execution.PersistenceMechanics.Executio
 * `before`: the nucleon composite (`PMHadrons.NucleonInterface.nucleon`: three light records, the
   binding, the interface with overhead the cone's phase `Δ`, and the whole `w`);
 * products: the proton, the electron and the antineutrino, each a free record: the proton is its
-  whole's record `pr` (it persists, its channel being closed, PMAction `HandoffUpdate.closed`),
+  whole's record `pr` (it persists, its channel being closed, E8Action `HandoffUpdate.closed`),
   the leptons are light records at the same tick;
 * `carry`: each product starts at its own start.
 
@@ -33,7 +33,7 @@ weight (one channel, weight one).
 noncomputable section
 namespace PMHadronsDecay.NeutronTransition
 open PersistenceMechanics PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
-open PMAction PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord
+open E8Action E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord
 
 /-- The products: the proton's record, the electron, the antineutrino. -/
 def neutronProducts (τ : ℝ) (hτ : 0 < τ) (pr : PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol)
@@ -62,17 +62,17 @@ theorem neutronTransition_holds {Q : Type*} [ProtocolReading Q] (q : Fin 3 → L
     (hl : ∀ j, lightEnergy (leptons j).ε (leptons j).m * τ ≤ Real.pi) :
     (neutronTransition q τ hτ b cap reserve w pr leptons n).Holds := by
   have hpart : ∀ i, ((PMHadrons.NucleonInterface.nucleon q τ hτ b cap reserve w).part i).Persists :=
-    fun i => PMAction.Execution.RestExecution.restExecution_persists _
+    fun i => E8Action.Execution.RestExecution.restExecution_persists _
       (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _ (hq i)
   refine ⟨⟨fun i => ((neutronTransition q τ hτ b cap reserve w pr leptons n).before.part i).viableUntil_of_persists
       (hpart i) n, hw⟩, ?_⟩
   intro j
   fin_cases j
   · exact hpr
-  · exact PMAction.Execution.RestExecution.restExecution_persists _
+  · exact E8Action.Execution.RestExecution.restExecution_persists _
       (movingProtocol_coherent (leptons 0).ε (leptons 0).m _ (leptons 0).hε _ _ (leptons 0).hm)
       _ _ (hl 0)
-  · exact PMAction.Execution.RestExecution.restExecution_persists _
+  · exact E8Action.Execution.RestExecution.restExecution_persists _
       (movingProtocol_coherent (leptons 1).ε (leptons 1).m _ (leptons 1).hε _ _ (leptons 1).hm)
       _ _ (hl 1)
 

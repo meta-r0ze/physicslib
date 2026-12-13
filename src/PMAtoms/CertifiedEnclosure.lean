@@ -49,8 +49,8 @@ theorem chargeTermSphere_eq (z a : ℕ) :
         Real.sqrt (((a : ℝ) ^ ((2 : ℝ) / 3)) + 1) := by
   unfold chargeTermSphere sphereCoulomb e8ChargeCoupling
   rw [sphereCoulomb_factor, sphereCoulomb_exponent]
-  have hD : (D : ℝ) = 4 := by norm_num [D, PMSubstrate.baseline]
-  have hs : (σ : ℝ) = 5 := by norm_num [σ, PMSubstrate.baseline]
+  have hD : (D : ℝ) = 4 := by norm_num [D, E8Substrate.baseline]
+  have hs : (σ : ℝ) = 5 := by norm_num [σ, E8Substrate.baseline]
   rw [hD, hs]
   ring
 
@@ -104,8 +104,8 @@ theorem shellCorrectionPaired_eq_Q (z n : ℕ) :
     shellCorrectionPaired z n = (shellCorrQ z n : ℝ) := by
   unfold shellCorrectionPaired shellCorrQ shellPairingFactor neutronExcess
   rw [shellWeight_eq]
-  have hD : (D : ℝ) = 4 := by norm_num [D, PMSubstrate.baseline]
-  have hD1 : ((D - 1 : ℕ) : ℝ) = 3 := by norm_num [D, PMSubstrate.baseline]
+  have hD : (D : ℝ) = 4 := by norm_num [D, E8Substrate.baseline]
+  have hD1 : ((D - 1 : ℕ) : ℝ) = 3 := by norm_num [D, E8Substrate.baseline]
   rw [hD, hD1]
   by_cases h1 : (z + n) % 2 = 1
   · simp only [h1, ite_true]
@@ -274,10 +274,10 @@ theorem certifiedMass_c12 :
     (21875.0 : ℝ) < certifiedMass 6 6 ∧ certifiedMass 6 6 < (21877.0 : ℝ) := by
   rw [certifiedMass_eq 6 6 (by norm_num : 4 < 6 + 6)]
   rw [show alphaCount 6 6 = 3 by
-        norm_num [alphaCount, isospinGap, Δ, PMSubstrate.baseline]]
+        norm_num [alphaCount, isospinGap, Δ, E8Substrate.baseline]]
   rw [show shellCorrectionPaired 6 6 = 0 by
         unfold shellCorrectionPaired shellPairingFactor neutronExcess neutronShell
-        norm_num [shellWeight, D, χ, Δ, PMSubstrate.baseline]]
+        norm_num [shellWeight, D, χ, Δ, E8Substrate.baseline]]
   rw [show packingLinks 12 = 36 - 3 * (12 : ℝ) ^ ((2 : ℝ) / 3) by
         unfold packingLinks; ring_nf]
   rw [show packingClosureRank 12 = 25 - 3 * (12 : ℝ) ^ ((2 : ℝ) / 3) by

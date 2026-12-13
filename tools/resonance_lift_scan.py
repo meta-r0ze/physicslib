@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lightest mass from a one-leg resonance lift (PMAction TODO, Admission: light mass per generation).
+"""Lightest mass from a one-leg resonance lift (E8Action TODO, Admission: light mass per generation).
 
 The wire M = diag(s,k,k) (delta + cyc(1,1,1) + eps e_jj) diag(s,1,1) on the resonance delta = -1,
 k = alpha/2 (tools/protocol_readout_scan.py setup; ResonanceLift.shifted). For each protocol s is

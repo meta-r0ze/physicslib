@@ -1,16 +1,16 @@
-import PMAction.MassCurrency
+import E8Action.MassCurrency
 import PMKAutomaton.FixedWalk
-import PMAction.OtherWallFlipEvent
+import E8Action.OtherWallFlipEvent
 import PMKAutomaton.SectorCharge
-import PMAction.ColourRegister
-import PMAction.WallCoin
+import E8Action.ColourRegister
+import E8Action.WallCoin
 import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
 # Typed modes on separate spacetime and internal D4 factors
 
 `Mode c` is the finite carrier-basis realization of
-Sites tensor InternalCarrier c tensor PMSubstrate.Generation. `requestedOrder` gives
+Sites tensor InternalCarrier c tensor E8Substrate.Generation. `requestedOrder` gives
 that factor order. Sites is the existing eight-component spinor/wall space;
 the eight internal minimal vectors remain full carrier labels, without an
 antipodal-odd restriction. The class c selects an internal triality frame,
@@ -51,7 +51,7 @@ no-go theorem. This is the canonical spin/type/generation placement.
 
 noncomputable section
 namespace PMKAutomaton.TypedModes
-open Matrix PMAction PMConstants
+open Matrix E8Action E8Constants
 open scoped Kronecker ComplexOrder
 
 abbrev InternalCarrier (c : Fin 3) := CarrierEvents.Carrier c
@@ -413,22 +413,22 @@ theorem root_has_no_internal_step (r : AlignedRootWalk.Root) :
  simp [ClockSymmetry.internalProjection,he]
 
 /-- One common, existing key chart is used for every species. -/
-abbrev External := ConcreteFermion.Sites × PMSubstrate.Generation
+abbrev External := ConcreteFermion.Sites × E8Substrate.Generation
 abbrev Mode (c : Fin 3) := External × InternalCarrier c
 abbrev State (c : Fin 3) := Mode c → ℂ
 
-def requestedOrder (c : Fin 3) : Mode c ≃ ConcreteFermion.Sites × (InternalCarrier c × PMSubstrate.Generation) where
+def requestedOrder (c : Fin 3) : Mode c ≃ ConcreteFermion.Sites × (InternalCarrier c × E8Substrate.Generation) where
  toFun p := (p.1.1,(p.2,p.1.2))
  invFun p := ((p.1,p.2.2),p.2.1)
  left_inv p := by rcases p with ⟨⟨s,g⟩,v⟩; rfl
  right_inv p := by rcases p with ⟨s,v,g⟩; rfl
 
 theorem mode_card (c : Fin 3) : Fintype.card (Mode c)=192 := by
- have hk : Fintype.card PMSubstrate.Generation=3 := PMSubstrate.Generation.card
+ have hk : Fintype.card E8Substrate.Generation=3 := E8Substrate.Generation.card
  simp [Mode,External,Fintype.card_prod,CarrierEvents.carrier_card,hk]
 
 def onSites (c : Fin 3) (A : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ) :=
- liftInternal c (A ⊗ₖ (1 : Matrix PMSubstrate.Generation PMSubstrate.Generation ℂ))
+ liftInternal c (A ⊗ₖ (1 : Matrix E8Substrate.Generation E8Substrate.Generation ℂ))
 
 theorem onSites_internal_free (c : Fin 3) (A : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ)
  (i j : External) (v w : InternalCarrier c) (h : v≠w) : onSites c A (i,v) (j,w)=0 := by
@@ -443,7 +443,7 @@ theorem reference_axis : CarrierEvents.vector internalReference=![2,0,0,0] ∧
 
 
 theorem onSites_entry (c : Fin 3) (A : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ)
- (s t : ConcreteFermion.Sites) (g h : PMSubstrate.Generation) (v w : InternalCarrier c) :
+ (s t : ConcreteFermion.Sites) (g h : E8Substrate.Generation) (v w : InternalCarrier c) :
  onSites c A ((s,g),v) ((t,h),w)=if g=h ∧ v=w then A s t else 0 := by
  simp only [onSites,liftInternal,kroneckerMap_apply,Matrix.one_apply]
  by_cases hg:g=h <;> by_cases hv:v=w <;> simp [hg,hv]
@@ -529,13 +529,13 @@ theorem displayed_type_not_conserved :
 single internal carrier. Spin polarization is a basis witness, not a selected
 physical polarization. The canonical generation key uses the same chart for every type. -/
 def zeroMode (c : Fin 3) (z : Vec3) (v : InternalCarrier c) : State c :=
- tensor (fun p : External=>FixedWalk.polarize z ![1,0] (PMSubstrate.Generation.keyEquiv.symm p.2) p.1) (Pi.single v 1)
+ tensor (fun p : External=>FixedWalk.polarize z ![1,0] (E8Substrate.Generation.keyEquiv.symm p.2) p.1) (Pi.single v 1)
 
 theorem zeroMode_nonzero (c : Fin 3) (z : Vec3) (hz : z≠0) (v : InternalCarrier c) :
  zeroMode c z v≠0 := by
  obtain ⟨g,hg⟩ := Function.ne_iff.mp hz
  intro he
- have hh := congrFun he (((Sum.inl 0),PMSubstrate.Generation.keyEquiv g),v)
+ have hh := congrFun he (((Sum.inl 0),E8Substrate.Generation.keyEquiv g),v)
  apply hg
  simpa [zeroMode,tensor,FixedWalk.polarize,ConcreteFermion.zeroState] using hh
 
@@ -556,12 +556,12 @@ finite-tick coin spectrum is asserted here. -/
 theorem zeroMode_light_equation (c : Fin 3) (M : Mat3) (z : Vec3)
  (hM : M*ᵥz=0) (v w : InternalCarrier c) (spin : Fin 2) :
  OtherWallStationary.lightBlock M*ᵥ
-  Sum.elim (fun g=>zeroMode c z v (((Sum.inl (WallSeesaw.ix 0 spin)),PMSubstrate.Generation.keyEquiv g),w))
-    (fun g=>zeroMode c z v (((Sum.inr (WallSeesaw.ix 1 spin)),PMSubstrate.Generation.keyEquiv g),w))=0 := by
+  Sum.elim (fun g=>zeroMode c z v (((Sum.inl (WallSeesaw.ix 0 spin)),E8Substrate.Generation.keyEquiv g),w))
+    (fun g=>zeroMode c z v (((Sum.inr (WallSeesaw.ix 1 spin)),E8Substrate.Generation.keyEquiv g),w))=0 := by
  have he := FixedWalk.coherent_zero M z hM
  have hcoord :
-  Sum.elim (fun g=>zeroMode c z v (((Sum.inl (WallSeesaw.ix 0 spin)),PMSubstrate.Generation.keyEquiv g),w))
-    (fun g=>zeroMode c z v (((Sum.inr (WallSeesaw.ix 1 spin)),PMSubstrate.Generation.keyEquiv g),w))=
+  Sum.elim (fun g=>zeroMode c z v (((Sum.inl (WallSeesaw.ix 0 spin)),E8Substrate.Generation.keyEquiv g),w))
+    (fun g=>zeroMode c z v (((Sum.inr (WallSeesaw.ix 1 spin)),E8Substrate.Generation.keyEquiv g),w))=
     if w=v ∧ spin=0 then (Sum.elim z 0 : Fin 3 ⊕ Fin 3 → ℂ) else 0 := by
   ext i
   rcases i with g | g <;> fin_cases spin <;> by_cases hw:w=v <;>
@@ -584,13 +584,13 @@ theorem charged_lepton_currency_tension (c : Fin 3)
  (∀ time : ℝ, NormedSpace.exp ((-Complex.I*(time:ℂ)) •
    (OtherWallStationary.lightBlock (DetunedWire.detunedWireOperator (delta .e) (d .e) (k .e))
      ⊗ₖ typeProjector c .e))*ᵥpsi=psi) ∧
- PMSubstrate.OccupancyCost.massEvents (AlignedRestPhase.eigenphase (1:ℂ))=0 ∧
- PMSubstrate.OccupancyCost.massEvents (AlignedRestPhase.eigenphase (1:ℂ))≠
-   PMSubstrate.OccupancyCost.cost {events := 1} := by
+ E8Substrate.OccupancyCost.massEvents (AlignedRestPhase.eigenphase (1:ℂ))=0 ∧
+ E8Substrate.OccupancyCost.massEvents (AlignedRestPhase.eigenphase (1:ℂ))≠
+   E8Substrate.OccupancyCost.cost {events := 1} := by
  have he : RightSpecies .e := by simp [RightSpecies]
  obtain ⟨psi,hn,_,hz,hq⟩ := typed_coherent_zero c .e he _ _
    (h.state_nonzero .e he) (economy_kernel h .e he).1
- obtain ⟨hf,hp,hu⟩ := PMAction.MassCurrency.kernel_currency _ psi hz
+ obtain ⟨hf,hp,hu⟩ := E8Action.MassCurrency.kernel_currency _ psi hz
  exact ⟨psi,hn,hq,hf,hp,hu⟩
 
 end PMKAutomaton.TypedModes

@@ -6,7 +6,7 @@ import PMElementaryParticlesDecay.MuonAmplitude
 # Regulated vertex and real-photon integrands
 
 These are continuum Feynman-gauge formulae from the integrand tool, written in
-PMAction's canonical Dirac basis (`VATrace.g`, `L`, `sl`), parent mass one.
+E8Action's canonical Dirac basis (`VATrace.g`, `L`, `sl`), parent mass one.
 The common photon-mass regulator is `lam`. Their physical identification with
 the E8 leading integrand remains named, as do basis transport from the tool and
 the inclusive measure. No new value is defined from them.
@@ -22,8 +22,8 @@ one must not insert a compensating log by definition to claim cancellation.
 -/
 noncomputable section
 namespace PMElementaryParticlesDecay.RadiativeDiagrams
-open Matrix PMAction PMAction.ConcreteFermion
-open PMAction.VATrace (g L sl η)
+open Matrix E8Action E8Action.ConcreteFermion
+open E8Action.VATrace (g L sl η)
 open MuonAmplitude (cplx)
 
 /-- Dirac adjoint of a matrix insertion, distinct from the spinor covector bar. -/

@@ -20,7 +20,7 @@ this module makes no spectrum claim.
 noncomputable section
 namespace PMCosmology.Modes
 open Real
-open Matrix PMAction
+open Matrix E8Action
 
 /-- **The substrate's actual mode evolution** (re-export): a lattice plane wave evolves under a
 root word by the word's momentum symbol. This is the E8-grounded mode evolution, not a chosen ODE. -/

@@ -1,15 +1,15 @@
 import PMFermionConstants.RowTemplate
 import PMElementaryParticlesDecay.DecayPremises
 import PMElementaryParticlesDecay.DecayLaw
-import PMSubstrate.ClockScale
+import E8Substrate.ClockScale
 import PMElementaryParticlesDecay.MuonRate
 import PMElementaryParticlesDecay.MassiveWidth
 import PMElementaryParticles.PhysicalUnits
 import PMElementaryParticlesDecay.WPropagator
 import PMElementaryParticlesDecay.RadiativeDiagrams
-import PMConstants.ElectroweakBounds
-import PMAction.RunningCoefficients
-import PMAction.LoopSeries
+import E8Constants.ElectroweakBounds
+import E8Action.RunningCoefficients
+import E8Action.LoopSeries
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
@@ -41,7 +41,7 @@ and the PDG average `2.1969811(22) us` both lie inside.
 noncomputable section
 namespace PMElementaryParticlesDecay.MuonDecay
 open PMElementaryParticles
-open PMAction.LoopSeries
+open E8Action.LoopSeries
 
 /-- `r = (m_e/m_mu)^2` at the canonical muon row. -/
 def r : ℝ := 1 / PMFermionConstants.RowTemplate.muon ^ 2
@@ -51,14 +51,14 @@ def phaseFactor : ℝ := MassiveWidth.phase r
 
 /-- Muon width in electron units: tree contact width with the massive electron. -/
 def width : ℝ :=
-  (PMConstants.Values.fermi 1) ^ 2 * PMFermionConstants.RowTemplate.muon ^ 5 / (192 * Real.pi ^ 3) * phaseFactor
+  (E8Constants.Values.fermi 1) ^ 2 * PMFermionConstants.RowTemplate.muon ^ 5 / (192 * Real.pi ^ 3) * phaseFactor
 
 /-- Muon lifetime in seconds (measured `m_e`, `hbar c` convert the unit). -/
 def treeLifetimeSeconds : ℝ := PhysicalUnits.electronTime / width
 
 theorem width_eq_integral :
     width = (∫ E in (0 : ℝ)..(PMFermionConstants.RowTemplate.muon / 2),
-      MuonRate.rate (PMConstants.Values.fermi 1) PMFermionConstants.RowTemplate.muon E) * phaseFactor := by
+      MuonRate.rate (E8Constants.Values.fermi 1) PMFermionConstants.RowTemplate.muon E) * phaseFactor := by
   unfold width
   rw [MuonRate.muon_rate]
 
@@ -139,12 +139,12 @@ theorem treeLifetimeSeconds_bounds :
   have hp2 : Real.pi < (3.14159265358980 : ℝ) := by linarith [Real.pi_lt_d20]
   have he := PhysicalUnits.electronTime_tight
   have hmpos : (0 : ℝ) < PMFermionConstants.RowTemplate.muon := by linarith [hm.1]
-  have hfpos : (0 : ℝ) < PMConstants.Values.fermi 1 := by linarith [hf.1]
+  have hfpos : (0 : ℝ) < E8Constants.Values.fermi 1 := by linarith [hf.1]
   have hppos : (0 : ℝ) < Real.pi := Real.pi_pos
   have hphpos : (0 : ℝ) < phaseFactor := by linarith [hph.1]
-  have hG2lo : (3.0456453e-12 : ℝ) ^ 2 < (PMConstants.Values.fermi 1) ^ 2 :=
+  have hG2lo : (3.0456453e-12 : ℝ) ^ 2 < (E8Constants.Values.fermi 1) ^ 2 :=
     pow_lt_pow_left₀ hf.1 (by norm_num) (by norm_num)
-  have hG2hi : (PMConstants.Values.fermi 1) ^ 2 < (3.0456507e-12 : ℝ) ^ 2 :=
+  have hG2hi : (E8Constants.Values.fermi 1) ^ 2 < (3.0456507e-12 : ℝ) ^ 2 :=
     pow_lt_pow_left₀ hf.2 hfpos.le (by norm_num)
   have hm5lo : (206.7682722 : ℝ) ^ 5 < PMFermionConstants.RowTemplate.muon ^ 5 :=
     pow_lt_pow_left₀ hm.1 (by norm_num) (by norm_num)
@@ -154,7 +154,7 @@ theorem treeLifetimeSeconds_bounds :
     pow_lt_pow_left₀ hp1 (by norm_num) (by norm_num)
   have hp3hi : Real.pi ^ 3 < (3.14159265358980 : ℝ) ^ 3 :=
     pow_lt_pow_left₀ hp2 hppos.le (by norm_num)
-  set N := (PMConstants.Values.fermi 1) ^ 2 * PMFermionConstants.RowTemplate.muon ^ 5 * phaseFactor with hN
+  set N := (E8Constants.Values.fermi 1) ^ 2 * PMFermionConstants.RowTemplate.muon ^ 5 * phaseFactor with hN
   have hNpos : 0 < N := mul_pos (mul_pos (pow_pos hfpos 2) (pow_pos hmpos 5)) hphpos
   have hNlo : (3.0456453e-12 : ℝ) ^ 2 * (206.7682722 : ℝ) ^ 5 * 0.99981294 < N :=
     mul_lt_mul'' (mul_lt_mul'' hG2lo hm5lo (by norm_num) (by norm_num)) hph.1 (by norm_num)
@@ -165,7 +165,7 @@ theorem treeLifetimeSeconds_bounds :
   have hτ : treeLifetimeSeconds = 192 * Real.pi ^ 3 / N * PhysicalUnits.electronTime := by
     unfold treeLifetimeSeconds width
     rw [hN]
-    have h1 : (PMConstants.Values.fermi 1) ^ 2 ≠ 0 := (pow_pos hfpos 2).ne'
+    have h1 : (E8Constants.Values.fermi 1) ^ 2 ≠ 0 := (pow_pos hfpos 2).ne'
     have h2 : PMFermionConstants.RowTemplate.muon ^ 5 ≠ 0 := (pow_pos hmpos 5).ne'
     have h3 : phaseFactor ≠ 0 := hphpos.ne'
     have h4 : Real.pi ^ 3 ≠ 0 := (pow_pos hppos 3).ne'
@@ -245,8 +245,8 @@ theorem one_loop_coefficient :
   rw [RadiativeFactor.F1_integral]; ring
 
 theorem running_coefficient :
-    ((PMAction.RunningCoefficients.bContent 0 2 0 : ℚ) : ℝ) / (2 * Real.pi) = -(2 / (3 * Real.pi)) := by
-  rw [PMAction.RunningCoefficients.bContent_formula]
+    ((E8Action.RunningCoefficients.bContent 0 2 0 : ℚ) : ℝ) / (2 * Real.pi) = -(2 / (3 * Real.pi)) := by
+  rw [E8Action.RunningCoefficients.bContent_formula]
   have hp : Real.pi ≠ 0 := Real.pi_ne_zero
   push_cast
   field_simp
@@ -294,8 +294,8 @@ theorem log_muon_bounds :
 
 /-- `1/alpha_r`, the coupling read at the muon mass. -/
 def runningAlphaInv : ℝ :=
-  1 / PMConstants.Values.alpha +
-    ((PMAction.RunningCoefficients.bContent 0 2 0 : ℚ) : ℝ) / (2 * Real.pi) *
+  1 / E8Constants.Values.alpha +
+    ((E8Action.RunningCoefficients.bContent 0 2 0 : ℚ) : ℝ) / (2 * Real.pi) *
       Real.log PMFermionConstants.RowTemplate.muon
 
 /-- `alpha_r/pi`. -/
@@ -307,7 +307,7 @@ def twoLoop : ℝ := 6.743
 /-- `α³ L/(4π³)` with `L = ln(m_μ²/m_e²) = 2 ln m_μ`: the third-order term of van Ritbergen-Stuart's
 coupling `α_e(m_μ) = α/(1 − (α/3π)L) + α³L/(4π²)` (their eq. 8), divided by `π`. -/
 def aCube : ℝ :=
-  PMConstants.Values.alpha ^ 3 * Real.log PMFermionConstants.RowTemplate.muon / (2 * Real.pi ^ 3)
+  E8Constants.Values.alpha ^ 3 * Real.log PMFermionConstants.RowTemplate.muon / (2 * Real.pi ^ 3)
 
 /-- `α_e(m_μ)/π`, the coupling the radiative coefficients are quoted with. -/
 def aPiE : ℝ := aPi + aCube
@@ -381,24 +381,24 @@ theorem radiativeFactor_eq_deltaQ : radiativeFactor = 1 + deltaQ / phaseFactor :
 
 /-- **The W propagator factor** `1 + (3/5) m_mu^2/M_W^2`, E8 `M_W`. -/
 def wFactor : ℝ :=
-  WPropagator.firstOrder (PMFermionConstants.RowTemplate.muon * PMConstants.ElectroweakBounds.electronGeV)
-    (PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling PMConstants.ElectroweakBounds.electronGeV)
+  WPropagator.firstOrder (PMFermionConstants.RowTemplate.muon * E8Constants.ElectroweakBounds.electronGeV)
+    (E8Constants.GaugeSpectrum.wMassSquared E8Substrate.causalCoupling E8Constants.ElectroweakBounds.electronGeV)
 
 theorem runningAlphaInv_bounds : (135.9044 : ℝ) < runningAlphaInv ∧ runningAlphaInv < 135.9048 := by
-  have ha1 : (0.007297352562 : ℝ) < PMConstants.Values.alpha := PMConstants.Values.alpha_bounds.1
-  have ha2 : PMConstants.Values.alpha < (0.007297352563 : ℝ) := PMConstants.Values.alpha_bounds.2
+  have ha1 : (0.007297352562 : ℝ) < E8Constants.Values.alpha := E8Constants.Values.alpha_bounds.1
+  have ha2 : E8Constants.Values.alpha < (0.007297352563 : ℝ) := E8Constants.Values.alpha_bounds.2
   have hp1 : (3.14159265358979 : ℝ) < Real.pi := by linarith [Real.pi_gt_d20]
   have hp2 : Real.pi < (3.14159265358980 : ℝ) := by linarith [Real.pi_lt_d20]
   have hL := log_muon_bounds
-  have hapos : (0 : ℝ) < PMConstants.Values.alpha := by linarith
-  have hi1 : (137.035999 : ℝ) < 1 / PMConstants.Values.alpha := by
+  have hapos : (0 : ℝ) < E8Constants.Values.alpha := by linarith
+  have hi1 : (137.035999 : ℝ) < 1 / E8Constants.Values.alpha := by
     rw [lt_div_iff₀ hapos]; nlinarith
-  have hi2 : 1 / PMConstants.Values.alpha < (137.036 : ℝ) := by
+  have hi2 : 1 / E8Constants.Values.alpha < (137.036 : ℝ) := by
     rw [div_lt_iff₀ hapos]; nlinarith
   have hp : (0 : ℝ) < Real.pi := Real.pi_pos
   have c1 : (0.21220659 : ℝ) < 2 / (3 * Real.pi) := by rw [lt_div_iff₀ (by positivity)]; nlinarith
   have c2 : 2 / (3 * Real.pi) < (0.212206591 : ℝ) := by rw [div_lt_iff₀ (by positivity)]; nlinarith
-  have hr : runningAlphaInv = 1 / PMConstants.Values.alpha -
+  have hr : runningAlphaInv = 1 / E8Constants.Values.alpha -
       2 / (3 * Real.pi) * Real.log PMFermionConstants.RowTemplate.muon := by
     unfold runningAlphaInv; rw [running_coefficient]; ring
   have m1 : 2 / (3 * Real.pi) * Real.log PMFermionConstants.RowTemplate.muon < 0.212206591 * 5.332 :=
@@ -424,14 +424,14 @@ theorem aPi_bounds : (0.0023421533 : ℝ) < aPi ∧ aPi < 0.0023421603 := by
   · rw [div_lt_iff₀ hPpos]; nlinarith
 
 theorem aCube_bounds : (3.3e-8 : ℝ) < aCube ∧ aCube < 3.4e-8 := by
-  have ha1 : (0.007297352562 : ℝ) < PMConstants.Values.alpha := PMConstants.Values.alpha_bounds.1
-  have ha2 : PMConstants.Values.alpha < (0.007297352563 : ℝ) := PMConstants.Values.alpha_bounds.2
+  have ha1 : (0.007297352562 : ℝ) < E8Constants.Values.alpha := E8Constants.Values.alpha_bounds.1
+  have ha2 : E8Constants.Values.alpha < (0.007297352563 : ℝ) := E8Constants.Values.alpha_bounds.2
   have hL := log_muon_bounds
   have hp1 : (3.14159265358979 : ℝ) < Real.pi := by linarith [Real.pi_gt_d20]
   have hp2 : Real.pi < (3.14159265358980 : ℝ) := by linarith [Real.pi_lt_d20]
-  have c1 : (0.007297352562 : ℝ) ^ 3 < PMConstants.Values.alpha ^ 3 :=
+  have c1 : (0.007297352562 : ℝ) ^ 3 < E8Constants.Values.alpha ^ 3 :=
     pow_lt_pow_left₀ ha1 (by norm_num) (by norm_num)
-  have c2 : PMConstants.Values.alpha ^ 3 < (0.007297352563 : ℝ) ^ 3 :=
+  have c2 : E8Constants.Values.alpha ^ 3 < (0.007297352563 : ℝ) ^ 3 :=
     pow_lt_pow_left₀ ha2 (by linarith) (by norm_num)
   have p1 : (3.14159265358979 : ℝ) ^ 3 < Real.pi ^ 3 := pow_lt_pow_left₀ hp1 (by norm_num) (by norm_num)
   have p2 : Real.pi ^ 3 < (3.14159265358980 : ℝ) ^ 3 :=
@@ -737,13 +737,13 @@ theorem radiativeFactor_true_bounds (X3 c4 c5 c6 rest h2 h3 : ℝ)
 
 theorem wFactor_bounds : (1.000001074 : ℝ) < wFactor ∧ wFactor < 1.000001075 := by
   have hm := PMFermionConstants.RowTemplate.muon_value
-  have hW := PMConstants.ElectroweakBounds.w_squared_bounds
-  have he : PMConstants.ElectroweakBounds.electronGeV = 0.00051099895069 := by
-    rw [PMConstants.ElectroweakBounds.electronGeV, PMSubstrate.SIUnits.electronMassGeV_eq,
-      ← PMSubstrate.SIUnits.electronMassMeVRat_cast]
-    norm_num [PMSubstrate.SIUnits.electronMassMeVRat]
+  have hW := E8Constants.ElectroweakBounds.w_squared_bounds
+  have he : E8Constants.ElectroweakBounds.electronGeV = 0.00051099895069 := by
+    rw [E8Constants.ElectroweakBounds.electronGeV, E8Substrate.SIUnits.electronMassGeV_eq,
+      ← E8Substrate.SIUnits.electronMassMeVRat_cast]
+    norm_num [E8Substrate.SIUnits.electronMassMeVRat]
   have hWpos : (0 : ℝ) <
-      PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling PMConstants.ElectroweakBounds.electronGeV := by
+      E8Constants.GaugeSpectrum.wMassSquared E8Substrate.causalCoupling E8Constants.ElectroweakBounds.electronGeV := by
     linarith [hW.1, (by norm_num : (0 : ℝ) < 78.96 ^ 2)]
   have hmpos : (0 : ℝ) < PMFermionConstants.RowTemplate.muon := by linarith [hm.1]
   have q1 : ((206.7682722 : ℝ) * 0.00051099895069) ^ 2 <
@@ -754,7 +754,7 @@ theorem wFactor_bounds : (1.000001074 : ℝ) < wFactor ∧ wFactor < 1.000001075
     pow_lt_pow_left₀ (by nlinarith) (by positivity) (by norm_num)
   unfold wFactor WPropagator.firstOrder
   rw [he] at hW hWpos ⊢
-  set W := PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling 0.00051099895069
+  set W := E8Constants.GaugeSpectrum.wMassSquared E8Substrate.causalCoupling 0.00051099895069
   set M := (PMFermionConstants.RowTemplate.muon * 0.00051099895069) ^ 2
   constructor
   · have : (1.074e-6 : ℝ) * W < 3 / 5 * M := by nlinarith [hW.2]
@@ -766,9 +766,9 @@ theorem wFactor_bounds : (1.000001074 : ℝ) < wFactor ∧ wFactor < 1.000001075
 
 /-- `ε = m_μ²/M_W²` (E8 `M_W`). -/
 def muonEps : ℝ :=
-  (PMFermionConstants.RowTemplate.muon * PMConstants.ElectroweakBounds.electronGeV) ^ 2 /
-    PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling
-      PMConstants.ElectroweakBounds.electronGeV
+  (PMFermionConstants.RowTemplate.muon * E8Constants.ElectroweakBounds.electronGeV) ^ 2 /
+    E8Constants.GaugeSpectrum.wMassSquared E8Substrate.causalCoupling
+      E8Constants.ElectroweakBounds.electronGeV
 
 theorem wFactor_eq : wFactor = 1 + 3 / 5 * muonEps := by
   unfold wFactor WPropagator.firstOrder muonEps
@@ -932,9 +932,9 @@ theorem muonLifetimeSeconds_bounds :
 /-! ## The open channel's cost per tick
 
 `DecayLaw` takes a per-tick cost `c` and a tick `τ`. The tick is derived
-(`PMSubstrate.ClockScale.recordTick`, `1/Δ` electron time units). The muon's open channel then
+(`E8Substrate.ClockScale.recordTick`, `1/Δ` electron time units). The muon's open channel then
 costs `c = Γ τ` per tick, with `Γ` the full width in electron units (`fullWidth`). Numerically
-`Γ ≈ 5.86e-16`, so `c ≈ 1.36e-17` per tick. This is the whole's Toll leak in PMAction's composite
+`Γ ≈ 5.86e-16`, so `c ≈ 1.36e-17` per tick. This is the whole's Toll leak in E8Action's composite
 picture: its Margin fails once the channel hands off (`MuonTransition`), and `c` is the hazard. -/
 
 /-- The full width in electron units: tree width, radiative factor, W propagator. -/
@@ -949,7 +949,7 @@ charged current is open. Margin: the radiative dressing. -/
 def muonChannel : PersistenceMechanics.Decay.DecayChannel :=
   { capacity := PMFermionConstants.RowTemplate.muon ^ 5 / (192 * Real.pi ^ 3) * phaseFactor
     map := 1
-    protocol := (PMConstants.Values.fermi 1) ^ 2 * wFactor
+    protocol := (E8Constants.Values.fermi 1) ^ 2 * wFactor
     governor := 1
     toll := 1
     margin := radiativeFactor
@@ -963,17 +963,17 @@ theorem muonChannel_rate : PersistenceMechanics.Decay.rate 1 muonChannel = fullW
   ring
 
 /-- The open channel's cost per physical tick. -/
-def tickCost : ℝ := fullWidth * PMSubstrate.ClockScale.recordTick.electronUnits
+def tickCost : ℝ := fullWidth * E8Substrate.ClockScale.recordTick.electronUnits
 
 /-- Cost per tick divided by the tick is the width. -/
-theorem tick_hazard : tickCost / PMSubstrate.ClockScale.recordTick.electronUnits = fullWidth :=
-  mul_div_cancel_right₀ _ (ne_of_gt PMSubstrate.ClockScale.recordTick.positive)
+theorem tick_hazard : tickCost / E8Substrate.ClockScale.recordTick.electronUnits = fullWidth :=
+  mul_div_cancel_right₀ _ (ne_of_gt E8Substrate.ClockScale.recordTick.positive)
 
 /-- **The lifetime is the tick law's.** Survival over `n` ticks is `exp(-c n)` (`DecayLaw.ticks_exact`
 at `β = 1`), and the mean life in seconds is the electron time over `c / τ`. -/
 theorem lifetime_from_ticks :
     muonLifetimeSeconds =
-      PhysicalUnits.electronTime / (tickCost / PMSubstrate.ClockScale.recordTick.electronUnits) ∧
+      PhysicalUnits.electronTime / (tickCost / E8Substrate.ClockScale.recordTick.electronUnits) ∧
     ∀ n : ℕ, ∏ _i : Fin n, Real.exp (-1 * tickCost) = Real.exp (-1 * (tickCost * n)) := by
   refine ⟨?_, fun n => DecayLaw.ticks_exact 1 tickCost n⟩
   rw [tick_hazard, muonLifetimeSeconds_eq_radiative, treeLifetimeSeconds, fullWidth, div_div]

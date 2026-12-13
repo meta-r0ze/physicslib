@@ -2,7 +2,7 @@ import PMKAutomaton.ClassicalLimit
 import PMKAutomaton.RestWorkload
 import PMKAutomaton.WallRestPhase
 import PMKAutomaton.NoGo
-import PMKAutomaton.Machine
+import E8Action.Machine
 import PMKAutomaton.HandoffAdmittance
 import PMKAutomaton.TwoSiteHandoff
 import PMKAutomaton.OpenHandoff
@@ -53,8 +53,8 @@ import PMKAutomaton.RootVertex
 import PMKAutomaton.SectorCharge
 import PMKAutomaton.TypedModes
 import PMKAutomaton.RecordLabels
-import PMAction.LightSpectrum
-import PMAction.CarrierRatio
+import E8Action.LightSpectrum
+import E8Action.CarrierRatio
 import PMKAutomaton.RestSchedule
 import PMKAutomaton.SubstrateSchedule
 import PMKAutomaton.MaximinRefresh
@@ -65,6 +65,6 @@ import PMKAutomaton.SectorPillars
 import PMKAutomaton.ColourMap
 import PMKAutomaton.SectorPillarsCPG
 import PMKAutomaton.SectorToll
+import PMKAutomaton.NodeLaws
 
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/
-import PMKAutomaton.NodeLaws

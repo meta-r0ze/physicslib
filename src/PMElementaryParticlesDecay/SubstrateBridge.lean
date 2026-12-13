@@ -1,19 +1,19 @@
-import PMSubstrate.E8Values
+import E8Substrate.E8Values
 import PMElementaryParticlesDecay.MassScaling
-import PMSubstrate.Lattices
-import PMSubstrate.Impedance
+import E8Substrate.Lattices
+import E8Substrate.Impedance
 
 /-! An explicit dependency bridge and an E8-internal independence witness.
 The arithmetic bridge does not assert its operator/scaling premises follow from E8. -/
 noncomputable section
 namespace PMElementaryParticlesDecay.SubstrateBridge
-open PMSubstrate
+open E8Substrate
 
 /-- If the earlier action model supplies these three scaling relations, D=4
 forces the fifth power internally. These relations remain proof obligations. -/
 theorem conditional_exponent (fieldDim couplingDim exponent : ℚ)
-    (hkinetic : 2*fieldDim+1 = (PMSubstrate.E8Values.D : ℚ))
-    (hvertex : couplingDim+4*fieldDim = (PMSubstrate.E8Values.D : ℚ))
+    (hkinetic : 2*fieldDim+1 = (E8Substrate.E8Values.D : ℚ))
+    (hvertex : couplingDim+4*fieldDim = (E8Substrate.E8Values.D : ℚ))
     (hrate : 2*couplingDim+exponent = 1) :
     fieldDim=3/2 ∧ couplingDim = -2 ∧ exponent=5 := by
   norm_num [baseline] at hkinetic hvertex

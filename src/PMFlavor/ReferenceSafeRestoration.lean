@@ -1,5 +1,5 @@
-import PMAction.OrderRestoration
-import PMKAutomaton.Machine.RootOrderComparison
+import E8Action.OrderRestoration
+import E8Action.Machine.RootOrderComparison
 import PMFlavor.LabelOrderComparison
 
 /-!
@@ -23,7 +23,7 @@ The endpoint comparison flag is kept separate from an event-by-event ledger.
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 namespace PMFlavor.ReferenceSafeRestoration
-open Matrix PMAction NativePacketLinks CarrierEvents CarrierParity NativeRootGenerators
+open Matrix E8Action NativePacketLinks CarrierEvents CarrierParity NativeRootGenerators
 
 def index (j : Fin 3) : Fin 4 := ⟨j.val+1, by omega⟩
 def gate (a : Fin 3) (j : Fin 3) : Action a := root a (index j)
@@ -32,7 +32,7 @@ def loop (a : Fin 3) : Action a := (gate a 0*gate a 1)⁻¹*(gate a 1*gate a 0)
 def Restores (a : Fin 3) (word : List (Fin 3)) : Prop := run a word * loop a = 1
 
 theorem root_fixes_reference : ∀ j : Fin 3,
-    PMSubstrate.ChannelSymmetry.refl (PMSubstrate.ChannelSymmetry.simple (index j)) ![2,0,0,0] = ![2,0,0,0] := by
+    E8Substrate.ChannelSymmetry.refl (E8Substrate.ChannelSymmetry.simple (index j)) ![2,0,0,0] = ![2,0,0,0] := by
   decide +kernel
 
 theorem gate_keeps_axis : ∀ (a : Fin 3) (j : Fin 3) (v : Carrier a),
@@ -145,8 +145,8 @@ theorem native_required_response (a : Fin 3) (ψ : Carrier a → ℂ) :
 theorem coordinate_mean (a : Fin 3) :
     OrderComparison.total (link a (gate a 0)) (link a (gate a 1))/4 = (3/8:ℝ) := by
   norm_num [OrderComparison.total_formula, gate, index, root_link, rootMatrix, rootMatrixZ,
-    Matrix.mul_apply, PMSubstrate.ChannelSymmetry.refl, PMSubstrate.ChannelSymmetry.simple,
-    PMSubstrate.ChannelSymmetry.dot4, Fin.sum_univ_four, Pi.single_apply]
+    Matrix.mul_apply, E8Substrate.ChannelSymmetry.refl, E8Substrate.ChannelSymmetry.simple,
+    E8Substrate.ChannelSymmetry.dot4, Fin.sum_univ_four, Pi.single_apply]
 
 theorem required_mean (a : Fin 3) :
     (∑ i : Fin 4, CommonResponse.stateFlag (physical a (run a [1,0]))
@@ -165,8 +165,8 @@ theorem coordinate_keeps_reference (a : Fin 3) (j : Fin 3) :
   ext i
   fin_cases i <;> fin_cases j <;>
     norm_num [coordinate, gate, index, root_link, rootMatrix, rootMatrixZ, Matrix.mulVec,
-      dotProduct, PMSubstrate.ChannelSymmetry.refl, PMSubstrate.ChannelSymmetry.simple,
-      PMSubstrate.ChannelSymmetry.dot4, Fin.sum_univ_four, Pi.single_apply]
+      dotProduct, E8Substrate.ChannelSymmetry.refl, E8Substrate.ChannelSymmetry.simple,
+      E8Substrate.ChannelSymmetry.dot4, Fin.sum_univ_four, Pi.single_apply]
 
 theorem loop_keeps_reference (a : Fin 3) :
     coordinateLoop a *ᵥ (Pi.single 0 1) = (Pi.single 0 1 : Fin 4 → ℂ) := by
@@ -189,8 +189,8 @@ theorem root_mean_flag (a : Fin 3) (j : Fin 3) :
   rw [ReferenceSampling.ref_flag _ (by simp) _ (link_unitary a (gate a j))]
   fin_cases j <;>
     norm_num [gate, index, root_link, rootMatrix, rootMatrixZ, trace,
-      PMSubstrate.ChannelSymmetry.refl, PMSubstrate.ChannelSymmetry.simple,
-      PMSubstrate.ChannelSymmetry.dot4, Fin.sum_univ_four, Pi.single_apply]
+      E8Substrate.ChannelSymmetry.refl, E8Substrate.ChannelSymmetry.simple,
+      E8Substrate.ChannelSymmetry.dot4, Fin.sum_univ_four, Pi.single_apply]
 
 /-- Sum the actual two comparisons at their actual input frames. This is
 different from comparing only the compound repair's endpoints. -/

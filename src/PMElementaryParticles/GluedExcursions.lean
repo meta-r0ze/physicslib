@@ -1,5 +1,5 @@
-import PMConstants.CarrierChannels
-import PMConstants.ProgramClasses
+import E8Constants.CarrierChannels
+import E8Constants.ProgramClasses
 import PMElementaryParticles.FootprintNoGo
 import PMElementaryParticles.TierLedger
 import PMKAutomaton.ClockPlaneProjection
@@ -67,12 +67,12 @@ All typed-compatible displacement sets and clock histograms are empty; both span
 All raw charge-conserving label-changing pair sets are empty, with zero spans and empty histograms.
 
 `ProtocolInventory.baseProtocol_carrier` derives the base-species names from
-`PMConstants.CarrierChannels.axis`, `positiveSign` and `wall`. Class 0 contains both up and
+`E8Constants.CarrierChannels.axis`, `positiveSign` and `wall`. Class 0 contains both up and
 down; class 3 contains both electron and neutrino. Thus there are seven visible
 class/species groups, and 21 report rows, covering 45 channel/generation indices.
 No generation is named electron/muon/tau or up/charm/top here.
 
-`PMSubstrate.Generation.key_index` agrees with `PMSubstrate.Generation.index`: index 0 is key (0,1),
+`E8Substrate.Generation.key_index` agrees with `E8Substrate.Generation.index`: index 0 is key (0,1),
 index 1 is (1,0), and index 2 is (1,1). This map comes from the channel placement,
 not the tier ledger. `TierLedger.tiersFor` supplies sets; `wireTier` takes a free
 `WireTierAssignment`. No derived map connects a generation index to an entry.
@@ -90,26 +90,26 @@ namespace PMElementaryParticles.GluedExcursions
 open Matrix
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
 open PMElementaryParticles.ClockWalk PMElementaryParticles.EPLabel
-open PMElementaryParticles.EPLabelGen PMConstants.PacketGaugeActions
+open PMElementaryParticles.EPLabelGen E8Constants.PacketGaugeActions
 
 abbrev Wt := Fin 4 → ℤ
 
 /-- The established library index, not a species tier assignment. -/
 
-theorem key_double_zero : ∀ k : PMSubstrate.Glue, k + k = 0 := by decide +kernel
+theorem key_double_zero : ∀ k : E8Substrate.Glue, k + k = 0 := by decide +kernel
 
 /-- A returning pair need not use the starting key. Using that key kills the
 nonzero intermediate generation slot. -/
-theorem intermediate_key_nonzero_iff : ∀ k h : PMSubstrate.Glue, k + h ≠ 0 ↔ h ≠ k := by
+theorem intermediate_key_nonzero_iff : ∀ k h : E8Substrate.Glue, k + h ≠ 0 ↔ h ≠ k := by
   decide +kernel
 
 /-- The 64 roots of the selected glue key, with content calculated once. -/
 def rootData (g : Fin 3) : List (V × Wt) :=
-  (rootsOfKey (PMSubstrate.Generation.key g).1).map fun r => (r, internalContent r)
+  (rootsOfKey (E8Substrate.Generation.key g).1).map fun r => (r, internalContent r)
 
 def rootPairs (g : Fin 3) : List (V × V) :=
-  (rootsOfKey (PMSubstrate.Generation.key g).1).flatMap fun r =>
-    (rootsOfKey (PMSubstrate.Generation.key g).1).map fun s => (r, s)
+  (rootsOfKey (E8Substrate.Generation.key g).1).flatMap fun r =>
+    (rootsOfKey (E8Substrate.Generation.key g).1).map fun s => (r, s)
 
 /-- Raw ordered pairs with internal content restored. No admission is asserted. -/
 def restoringPairs (g : Fin 3) : List (V × V) :=
@@ -120,14 +120,14 @@ def restoringPairs (g : Fin 3) : List (V × V) :=
 def partners (c : Channels) : Finset Channels :=
   (Finset.univ : Finset Channels).filter fun d =>
     d ≠ c ∧ (d = flipWeak c ∨ ∃ a b : Fin 3, d = permuteColour a b c) ∧
-      PMConstants.CarrierChannels.electric d = PMConstants.CarrierChannels.electric c
+      E8Constants.CarrierChannels.electric d = E8Constants.CarrierChannels.electric c
 
 def targetIncrements (g : Fin 3) (c : Channels) : Finset Wt :=
   (partners c).image fun d => internalContent (channelE8Gen g d) -
     internalContent (channelE8Gen g c)
 
 def rootContents (g : Fin 3) : Finset Wt :=
-  ((rootsOfKey (PMSubstrate.Generation.key g).1).map internalContent).toFinset
+  ((rootsOfKey (E8Substrate.Generation.key g).1).map internalContent).toFinset
 
 def internalIncrements (g : Fin 3) : Finset Wt :=
   (rootContents g).biUnion fun x => (rootContents g).image fun y => x + y
@@ -140,7 +140,7 @@ def relabelPairs (g : Fin 3) (c : Channels) : List (V × V) :=
 /-- Necessary condition for the intermediate state to be a typed packet (nonzero key).
 It fails before any additional admission or traffic conditions can be tested. -/
 def programCompatiblePairs (g : Fin 3) (c : Channels) (changeLabel : Bool) : List (V × V) :=
-  ((rootData g).filter fun x => (PMSubstrate.Generation.key g).1 + glueKey x.1 ≠ 0).flatMap fun x =>
+  ((rootData g).filter fun x => (E8Substrate.Generation.key g).1 + glueKey x.1 ≠ 0).flatMap fun x =>
     ((rootData g).filter fun y =>
       if changeLabel then x.2 + y.2 ∈ targetIncrements g c else x.2 + y.2 = 0).map
         fun y => (x.1, y.1)
@@ -160,11 +160,11 @@ def spacetimeColumns : Matrix (Fin 8) (Fin 4) ℤ :=
 
 /-- The projection is fixed by the aligned Gram pairing, not fitted to counts. -/
 theorem projection_pairings :
-    projection2.transpose * PMSubstrate.Channels.d4Basis =
-      (2 : ℤ) • (PMSubstrate.Lattices.gram * spacetimeColumns) := by decide +kernel
+    projection2.transpose * E8Substrate.Channels.d4Basis =
+      (2 : ℤ) • (E8Substrate.Lattices.gram * spacetimeColumns) := by decide +kernel
 
 theorem projection_coordinates : projection2 * spacetimeColumns =
-    (2 : ℤ) • PMSubstrate.Channels.d4Basis := by decide +kernel
+    (2 : ℤ) • E8Substrate.Channels.d4Basis := by decide +kernel
 
 def epsilonDisplacements (g : Fin 3) : Finset Wt := (displacements g).image epsilon2
 
@@ -222,8 +222,8 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 /-- Clock readings here are the actual ClockRing readings of spacetime sums. -/
 theorem clock_projection_certificate : ∀ g : Fin 3, ∀ z ∈ displacements g,
-    PMSubstrate.Lattices.pairing z PMSubstrate.ClockPlane.cv = 0 ∧
-      4 * PMSubstrate.Lattices.pairing z PMSubstrate.ClockPlane.cu = -(∑ i, epsilon2 z i) ∧
+    E8Substrate.Lattices.pairing z E8Substrate.ClockPlane.cv = 0 ∧
+      4 * E8Substrate.Lattices.pairing z E8Substrate.ClockPlane.cu = -(∑ i, epsilon2 z i) ∧
       clockReading z = (((-(∑ i, epsilon2 z i)) / 4 : ℤ) : ZMod 43) := by decide +kernel
 
 set_option maxRecDepth 100000 in
@@ -255,7 +255,7 @@ theorem relabelPairs_empty (g : Fin 3) (c : Channels) : relabelPairs g c = [] :=
 
 /-- The report groups channels by the existing carrier axis/sign species rule. -/
 def speciesChannels (k : Fin 6) (b : ProtocolInventory.BaseProtocol) : Finset Channels :=
-  Finset.univ.filter fun c => PMConstants.ProgramClasses.classOf c = k ∧
+  Finset.univ.filter fun c => E8Constants.ProgramClasses.classOf c = k ∧
     ProtocolInventory.baseProtocol c = some b
 
 /-- Multiplicities of the seven visible class/species groups. -/
@@ -264,9 +264,9 @@ theorem class_species_inventory :
     (speciesChannels 1 .up).card = 3 ∧ (speciesChannels 2 .down).card = 3 ∧
     (speciesChannels 3 .electron).card = 1 ∧ (speciesChannels 3 .neutrino).card = 1 ∧
     (speciesChannels 5 .electron).card = 1 ∧
-    (∀ c ∈ PMConstants.ProgramClasses.visibleChannels, ∃ b, c ∈ speciesChannels (PMConstants.ProgramClasses.classOf c) b) := by
-  have visible_species : ∀ c ∈ PMConstants.ProgramClasses.visibleChannels,
-      c ∈ speciesChannels (PMConstants.ProgramClasses.classOf c)
+    (∀ c ∈ E8Constants.ProgramClasses.visibleChannels, ∃ b, c ∈ speciesChannels (E8Constants.ProgramClasses.classOf c) b) := by
+  have visible_species : ∀ c ∈ E8Constants.ProgramClasses.visibleChannels,
+      c ∈ speciesChannels (E8Constants.ProgramClasses.classOf c)
         ((ProtocolInventory.baseProtocol c).getD .neutrino) := by
     decide +kernel
   refine ⟨by decide +kernel, by decide +kernel, by decide +kernel,
@@ -276,7 +276,7 @@ theorem class_species_inventory :
   exact ⟨_, visible_species c hc⟩
 
 /-- Two equal-key increments restore the original glue coset. -/
-theorem pair_returns (z r₁ r₂ : V) (k : PMSubstrate.Glue)
+theorem pair_returns (z r₁ r₂ : V) (k : E8Substrate.Glue)
     (h₁ : glueKey r₁ = k) (h₂ : glueKey r₂ = k) :
     glueKey ((z + r₁) + r₂) = glueKey z := by
   rw [glueKey_add, glueKey_add, h₁, h₂, add_assoc, key_double_zero, add_zero]
@@ -284,17 +284,17 @@ theorem pair_returns (z r₁ r₂ : V) (k : PMSubstrate.Glue)
 /-- This condition is exactly restoration of the fixed-base EPLabel readout. -/
 theorem restoringPairs_mem (g : Fin 3) (r₁ r₂ : V) :
     (r₁, r₂) ∈ restoringPairs g ↔
-      r₁ ∈ rootsOfKey (PMSubstrate.Generation.key g).1 ∧ r₂ ∈ rootsOfKey (PMSubstrate.Generation.key g).1 ∧
+      r₁ ∈ rootsOfKey (E8Substrate.Generation.key g).1 ∧ r₂ ∈ rootsOfKey (E8Substrate.Generation.key g).1 ∧
         internalContent (r₁ + r₂) = 0 := by
   simp [restoringPairs, rootData, List.mem_flatMap, internalContent_add]
 
 /-- A nontrivial weak flip changes electric charge. -/
 theorem weak_partner_charge_changes : ∀ c : Channels,
-    flipWeak c ≠ c → PMConstants.CarrierChannels.electric (flipWeak c) ≠ PMConstants.CarrierChannels.electric c := by
+    flipWeak c ≠ c → E8Constants.CarrierChannels.electric (flipWeak c) ≠ E8Constants.CarrierChannels.electric c := by
   decide +kernel
 
 theorem partner_counts : ∀ c : Channels,
-    (partners c).card = if PMConstants.CarrierChannels.axis c = 0 then 0 else 2 := by decide +kernel
+    (partners c).card = if E8Constants.CarrierChannels.axis c = 0 then 0 else 2 := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in

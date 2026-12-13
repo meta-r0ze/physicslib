@@ -10,13 +10,13 @@ the closed/open room and the covering switch; the kaon identities also include `
 
 `Rest.value r = r.unit + r.tollLegs·Toll + r.marginShare·Margin + r.chargeLoad·α + r.other`,
 
-with `Toll = PMSubstrate.tollTerm baseline` and `Margin = PMSubstrate.marginTerm baseline`.
+with `Toll = E8Substrate.tollTerm baseline` and `Margin = E8Substrate.marginTerm baseline`.
 `other` collects the closed-form terms that are not one of those four named charges.
 -/
 
 noncomputable section
 namespace PMHadrons.HadronRest
-open PMSubstrate.E8Values
+open E8Substrate.E8Values
 open PMHadronConstants.Units
 
 /-- Coefficients of a proposed residual in the substrate's currency. Field names do not
@@ -30,9 +30,9 @@ structure Rest where
 
 /-- Price a rest with the canonical Toll, Margin and α. -/
 def Rest.value (r : Rest) : ℝ :=
-  r.unit + r.tollLegs * PMSubstrate.tollTerm PMSubstrate.baseline +
-    r.marginShare * PMSubstrate.marginTerm PMSubstrate.baseline +
-      r.chargeLoad * PMConstants.Values.alpha + r.other
+  r.unit + r.tollLegs * E8Substrate.tollTerm E8Substrate.baseline +
+    r.marginShare * E8Substrate.marginTerm E8Substrate.baseline +
+      r.chargeLoad * E8Constants.Values.alpha + r.other
 
 /-- Proton charge load coefficient `−(D + 1/D)` multiplying `α`. -/
 def protonChargeLoad : ℝ := -((D : ℝ) + 1 / (D : ℝ))
@@ -134,17 +134,17 @@ def restKaonPlus : Rest :=
 
 
 theorem restProton_value :
-    restProton.value = inverseD + (sigma : ℝ) * PMSubstrate.tollTerm PMSubstrate.baseline -
-      (1 / (chi : ℝ)) * PMSubstrate.marginTerm PMSubstrate.baseline +
-        protonChargeLoad * PMConstants.Values.alpha := by
+    restProton.value = inverseD + (sigma : ℝ) * E8Substrate.tollTerm E8Substrate.baseline -
+      (1 / (chi : ℝ)) * E8Substrate.marginTerm E8Substrate.baseline +
+        protonChargeLoad * E8Constants.Values.alpha := by
   simp [restProton, Rest.value]
   ring
 
 
 theorem restNeutron_value :
     restNeutron.value = inverseD +
-      ((sigma : ℝ) - (chi : ℝ)) * PMSubstrate.tollTerm PMSubstrate.baseline -
-        PMSubstrate.marginTerm PMSubstrate.baseline + neutronSymmetry := by
+      ((sigma : ℝ) - (chi : ℝ)) * E8Substrate.tollTerm E8Substrate.baseline -
+        E8Substrate.marginTerm E8Substrate.baseline + neutronSymmetry := by
   simp [restNeutron, Rest.value]
   ring
 
@@ -155,7 +155,7 @@ theorem restPion0_value :
 
 theorem restPionPlus_value :
     restPionPlus.value = pionTopologicalRest + chiralLeak + pionSymmetryShare +
-      pionAnchorShare + chargeLoadCoeff * PMConstants.Values.alpha := by
+      pionAnchorShare + chargeLoadCoeff * E8Constants.Values.alpha := by
   simp [restPionPlus, Rest.value]
   ring
 
@@ -166,7 +166,7 @@ theorem restKaon0_value :
 
 theorem restKaonPlus_value :
     restKaonPlus.value = kaonSigmaShare + kaonDPiShare + kaonOctetShare +
-      chargeLoadCoeff * PMConstants.Values.alpha := by
+      chargeLoadCoeff * E8Constants.Values.alpha := by
   simp [restKaonPlus, Rest.value]
   ring
 

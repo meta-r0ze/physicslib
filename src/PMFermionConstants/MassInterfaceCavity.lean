@@ -1,7 +1,7 @@
 import PMFermionConstants.MassInterfaceTransmission
 import PMKAutomaton.GradedWalls
 import PMKAutomaton.WallBridge
-import PMConstants.SectorLinks
+import E8Constants.SectorLinks
 import Mathlib.Analysis.SpecificLimits.Normed
 /-!
 # Subsystem C: the per-leg bounce series
@@ -26,6 +26,6 @@ theorem L_leg_series (L : ℕ) (a : ℝ) (ha : 0≤a) (ha1 : a<1) :
 
 /-- Optional per-leg geometric-price identification. This does not identify a
 return amplitude, squared reflection or physical leg count with that price. -/
-def SubstrateLegIdentification (a : ℝ) : Prop := a=PMSubstrate.causalCoupling
+def SubstrateLegIdentification (a : ℝ) : Prop := a=E8Substrate.causalCoupling
 
 end PMFermionConstants.MassInterface

@@ -325,9 +325,9 @@ theorem ring43_one (s x0 : Fin 43) :
   one_site_exact true s x0
 
 /-- The same result at the substrate period `Δ = 43`. -/
-theorem ring_Delta_one (s x0 : Fin PMSubstrate.E8Values.Delta) :
-    localizedSumN PMSubstrate.E8Values.Delta true
-      (oneFiringN PMSubstrate.E8Values.Delta s) x0 43 = 1 := by
-  simpa [PMSubstrate.E8Values.Delta_eq] using ring43_one s x0
+theorem ring_Delta_one (s x0 : Fin E8Substrate.E8Values.Delta) :
+    localizedSumN E8Substrate.E8Values.Delta true
+      (oneFiringN E8Substrate.E8Values.Delta s) x0 43 = 1 := by
+  simpa [E8Substrate.E8Values.Delta_eq] using ring43_one s x0
 
 end PMElementaryParticles.RingRates

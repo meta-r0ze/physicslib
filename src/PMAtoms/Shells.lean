@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import PMAction.WeakVertex
+import E8Action.WeakVertex
 
 /-!
 # Atomic shell capacities from spin-1/2 and angular-momentum degeneracy
@@ -15,8 +15,8 @@ namespace PMAtoms
 assumption: `PL.trace = 2`. -/
 def spinStates : ℕ := 2
 
-theorem spinStates_eq_trace : (spinStates : ℂ) = PMAction.WeakVertex.PL.trace := by
-  rw [PMAction.WeakVertex.PL_trace]
+theorem spinStates_eq_trace : (spinStates : ℂ) = E8Action.WeakVertex.PL.trace := by
+  rw [E8Action.WeakVertex.PL_trace]
   norm_num [spinStates]
 
 /-- Number of states in an orbital with angular momentum `l`. The spin factor

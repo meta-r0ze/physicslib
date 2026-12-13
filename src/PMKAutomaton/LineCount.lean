@@ -1,7 +1,7 @@
 import PMKAutomaton.AlignedRootWalk
-import PMAction.AlignedRestPhase
-import PMSubstrate.OccupancyCost
-import PMSubstrate.E8Values
+import E8Action.AlignedRestPhase
+import E8Substrate.OccupancyCost
+import E8Substrate.E8Values
 import Mathlib.Algebra.Order.Floor.Ring
 
 /-!
@@ -32,7 +32,7 @@ KA overview; they cannot be imported into this earlier library.
 -/
 noncomputable section
 namespace PMKAutomaton.LineCount
-open Matrix PMAction PMSubstrate PMSubstrate.E8Values ClockRing ClockAlignment
+open Matrix E8Action E8Substrate E8Substrate.E8Values ClockRing ClockAlignment
 
 private theorem capacity_pos : 0 < capacityTerm baseline := by
   norm_num [capacityTerm,baseline]
@@ -97,11 +97,11 @@ theorem root_zero_key (r : AlignedRootWalk.Root) : glueKey r.val = 0 := by
     (List.mem_filter.mp (List.mem_toFinset.mp r.property)).2
   exact h.1
 
-theorem update_preserves_key (k : PMSubstrate.Glue) (r : AlignedRootWalk.Root) :
+theorem update_preserves_key (k : E8Substrate.Glue) (r : AlignedRootWalk.Root) :
     k+glueKey r.val=k := by rw [root_zero_key,add_zero]
 
 /-- The same 6/6/12 oriented update counts at every key, not 6/6/12 generations. -/
-theorem root_counts_at_key (k : PMSubstrate.Glue) (i : Fin 3) :
+theorem root_counts_at_key (k : E8Substrate.Glue) (i : Fin 3) :
     (Finset.univ.filter fun r : AlignedRootWalk.Root =>
       k+glueKey r.val=k ∧ AlignedRootWalk.rootKind r=i).card = (![6,6,12] : Fin 3 → ℕ) i := by
   simpa only [update_preserves_key,true_and] using AlignedRootWalk.root_kind_counts i
@@ -174,7 +174,7 @@ theorem electron_unit_line_count (n : ℕ) (m : ℝ) (phase : Fin n → ℝ)
 `hadd` above is an input there. It holds for lines that do not interact: two such lines run under
 the Kronecker sum of their Hamiltonians (each acts on its own factor), and on the product of their
 modes the eigenvalue is the sum (`independent_lines_add`). The phase per tick is the eigenvalue
-times the tick (`PMAction.Execution.ModeRecord.modeUpdate_mode`), so the phases add. Interaction
+times the tick (`E8Action.Execution.ModeRecord.modeUpdate_mode`), so the phases add. Interaction
 between the lines is the binding, priced separately as the interface overhead
 (`PersistenceMechanics.Execution.CompositeExecution`). -/
 

@@ -1,4 +1,4 @@
-import PMAction.AmplitudeTrace
+import E8Action.AmplitudeTrace
 import PMElementaryParticlesDecay.MuonAmplitude
 
 /-! Paper II's actual bilinear amplitude in Paper V's real momentum conventions.
@@ -6,7 +6,7 @@ The vertex, on-shell external states and complete orthonormal kernel bases are
 hypotheses. No phase-space measure or physical identification is inferred. -/
 noncomputable section
 namespace PMElementaryParticlesDecay.SpinorRateBridge
-open PMAction
+open E8Action
 
 variable {ιk ιp ιe ιb : Type*} [Fintype ιk] [Fintype ιp] [Fintype ιe] [Fintype ιb]
   [DecidableEq ιk] [DecidableEq ιp] [DecidableEq ιe] [DecidableEq ιb]

@@ -1,7 +1,7 @@
-import PMConstants.ProgramClasses
+import E8Constants.ProgramClasses
 import PMElementaryParticles.GluedExcursions
 import PMKAutomaton.ClockTickWeights
-import PMKAutomaton.Machine.SliceHop
+import E8Action.Machine.SliceHop
 import PersistenceMechanics.SelectionSymmetry
 
 /-!
@@ -29,7 +29,7 @@ Each generation orbit is a singleton, for all five visible classes.
 | 3 | neutrino | {0}, {1}, {2} | {0,1,2} |
 | 5 | electron | {0}, {1}, {2} | {0,1,2} |
 
-Indices are PMSubstrate.Generation.index: 0 = (0,1), 1 = (1,0), 2 = (1,1).
+Indices are E8Substrate.Generation.index: 0 = (0,1), 1 = (1,0), 2 = (1,1).
 The tier lists are TierLedger.tiersFor, not assignments of those indices.
 GluedExcursions.class_species_inventory certifies the seven class/species
 rows using the carrier axis, sign and wall rule. No light/heavy index is derived.
@@ -51,12 +51,12 @@ using cv still impose different symmetry conditions.
 
 noncomputable section
 namespace PMElementaryParticles.GenerationOrbits
-open PMSubstrate (Generation)
+open E8Substrate (Generation)
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
-open PMKAutomaton.ClockTickWeights PMSubstrate.Lattices
+open PMKAutomaton.ClockTickWeights E8Substrate.Lattices
 open PMElementaryParticles.ClockWalk PMElementaryParticles.EPLabelGen
-open PMConstants.ProgramClasses PMConstants.PacketGaugeActions
-open PMAction.SubstrateWeylRoots (reflectIn)
+open E8Constants.ProgramClasses E8Constants.PacketGaugeActions
+open E8Action.SubstrateWeylRoots (reflectIn)
 
 private theorem pair_sub (x y z : V) : pairing (x-y) z = pairing x z - pairing y z := by
   simp [sub_eq_add_neg, pair_add_left, pair_neg_left]
@@ -93,7 +93,7 @@ def sliceReflection (r : SliceRoot) : Equiv.Perm V :=
 def sliceGroup : Subgroup (Equiv.Perm V) :=
   Subgroup.closure (Set.range sliceReflection)
 
-private def keyHom : V →+ (PMSubstrate.Glue) where
+private def keyHom : V →+ (E8Substrate.Glue) where
   toFun := glueKey
   map_zero' := by decide +kernel
   map_add' := glueKey_add
@@ -164,7 +164,7 @@ theorem generationAction_range : generationAction.range = ⊥ := by
 
 /-- The finite action table is the identity on all three library indices. -/
 theorem generation_action_table : ∀ g : Fin 3,
-    PMSubstrate.Generation.index (generationAction 1 (PMSubstrate.Generation.key g)) = g := by
+    E8Substrate.Generation.index (generationAction 1 (E8Substrate.Generation.key g)) = g := by
   decide +kernel
 
 /-- All generation-specific channel placements are fixed, before taking classes. -/
@@ -186,13 +186,13 @@ theorem group_fixes_channels (s : sliceGroup) (g : Fin 3) (c : Channels) :
 
 /-- Both swaps from SliceHop are restrictions of existing slice reflections. -/
 theorem sliceHop_swaps :
-    PMAction.ClockEps.rootE8 ![1, 2, 0, 0] ∈ sliceRoots ∧
-    PMAction.ClockEps.rootE8 ![0, 0, 1, 2] ∈ sliceRoots ∧
-    ∀ t : PMAction.AxisHop.Tri, PMAction.AxisHop.IsRoot t →
-      (reflectIn (PMAction.ClockEps.rootE8 ![1, 2, 0, 0])
-        (PMAction.ClockEps.rootE8 t) = PMAction.ClockEps.rootE8 (PMAction.SliceHop.swap01 t)) ∧
-      (reflectIn (PMAction.ClockEps.rootE8 ![0, 0, 1, 2])
-        (PMAction.ClockEps.rootE8 t) = PMAction.ClockEps.rootE8 (PMAction.SliceHop.swap23 t)) := by
+    E8Action.ClockEps.rootE8 ![1, 2, 0, 0] ∈ sliceRoots ∧
+    E8Action.ClockEps.rootE8 ![0, 0, 1, 2] ∈ sliceRoots ∧
+    ∀ t : E8Action.AxisHop.Tri, E8Action.AxisHop.IsRoot t →
+      (reflectIn (E8Action.ClockEps.rootE8 ![1, 2, 0, 0])
+        (E8Action.ClockEps.rootE8 t) = E8Action.ClockEps.rootE8 (E8Action.SliceHop.swap01 t)) ∧
+      (reflectIn (E8Action.ClockEps.rootE8 ![0, 0, 1, 2])
+        (E8Action.ClockEps.rootE8 t) = E8Action.ClockEps.rootE8 (E8Action.SliceHop.swap23 t)) := by
   decide +kernel
 
 /-! ## The label-respecting restriction and its generation orbits -/
@@ -201,9 +201,9 @@ theorem sliceHop_swaps :
 existing weak/colour orbit; the image generation is the induced key action. -/
 def RespectsClass (s : sliceGroup) (k : Fin 6) : Prop :=
   ∀ (g : Generation) (c : Channels), classOf c = k →
-    ∃ d : Channels, classOf d = k ∧ PMConstants.ProgramClasses.Joined c d ∧
-      s.val (channelE8Gen (PMSubstrate.Generation.index g) c) =
-        channelE8Gen (PMSubstrate.Generation.index (generationAction s g)) d
+    ∃ d : Channels, classOf d = k ∧ E8Constants.ProgramClasses.Joined c d ∧
+      s.val (channelE8Gen (E8Substrate.Generation.index g) c) =
+        channelE8Gen (E8Substrate.Generation.index (generationAction s g)) d
 
 theorem respectsClass_all (s : sliceGroup) (k : Fin 6) : RespectsClass s k := by
   intro g c hc
@@ -223,7 +223,7 @@ theorem classGroup_eq_top (k : Fin 6) : classGroup k = ⊤ := by
 /-- Reachability of generation indices under the class-respecting group. -/
 def SameGenerationOrbit (k : Fin 6) (g h : Fin 3) : Prop :=
   ∃ s : classGroup k,
-    PMSubstrate.Generation.index (generationAction s.val (PMSubstrate.Generation.key g)) = h
+    E8Substrate.Generation.index (generationAction s.val (E8Substrate.Generation.key g)) = h
 
 /-- All five visible classes (indeed all six classes) have singleton orbits. -/
 theorem sameGenerationOrbit_iff (k : Fin 6) (g h : Fin 3) :
@@ -231,9 +231,9 @@ theorem sameGenerationOrbit_iff (k : Fin 6) (g h : Fin 3) :
   constructor
   · rintro ⟨s, hs⟩
     simpa only [generationAction, MonoidHom.one_apply, Equiv.Perm.one_apply,
-      PMSubstrate.Generation.key_index] using hs
+      E8Substrate.Generation.key_index] using hs
   · rintro rfl
-    exact ⟨1, PMSubstrate.Generation.key_index g⟩
+    exact ⟨1, E8Substrate.Generation.key_index g⟩
 
 /-- A finite orbit report, certified against actual group reachability below. -/
 def orbitPartition : Finset (Finset (Fin 3)) := Finset.univ.image (fun g => {g})
@@ -294,6 +294,6 @@ theorem two_tick_generation : ∀ g : Fin 3,
 
 /-- The generation carrying the ±2 excursions is fixed, as are the others. -/
 theorem two_tick_generation_fixed (s : sliceGroup) :
-    generationAction s (PMSubstrate.Generation.key 0) = PMSubstrate.Generation.key 0 := rfl
+    generationAction s (E8Substrate.Generation.key 0) = E8Substrate.Generation.key 0 := rfl
 
 end PMElementaryParticles.GenerationOrbits

@@ -20,43 +20,43 @@ namespace PMAtoms
 
 /-- First nuclear magic number `2 = χ`. -/
 def magic2 : Nat := χ
-theorem magic2_eq : magic2 = 2 := by norm_num [magic2, χ, PMSubstrate.baseline]
+theorem magic2_eq : magic2 = 2 := by norm_num [magic2, χ, E8Substrate.baseline]
 
 /-- `8 = Dχ`. -/
 def magic8 : Nat := D * χ
-theorem magic8_eq : magic8 = 8 := by norm_num [magic8, D, χ, PMSubstrate.baseline]
+theorem magic8_eq : magic8 = 8 := by norm_num [magic8, D, χ, E8Substrate.baseline]
 
 /-- `20 = Dσ`. -/
 def magic20 : Nat := D * σ
-theorem magic20_eq : magic20 = 20 := by norm_num [magic20, D, σ, PMSubstrate.baseline]
+theorem magic20_eq : magic20 = 20 := by norm_num [magic20, D, σ, E8Substrate.baseline]
 
 /-- `28 = D(σ+χ)`. -/
 def magic28 : Nat := D * (σ + χ)
-theorem magic28_eq : magic28 = 28 := by norm_num [magic28, D, σ, χ, PMSubstrate.baseline]
+theorem magic28_eq : magic28 = 28 := by norm_num [magic28, D, σ, χ, E8Substrate.baseline]
 
 /-- `50 = χσ²`. -/
 def magic50 : Nat := χ * σ ^ 2
-theorem magic50_eq : magic50 = 50 := by norm_num [magic50, χ, σ, PMSubstrate.baseline]
+theorem magic50_eq : magic50 = 50 := by norm_num [magic50, χ, σ, E8Substrate.baseline]
 
 /-- `82 = 2(Δ−χ)`. -/
 def magic82 : Nat := 2 * (Δ - χ)
 theorem magic82_eq : magic82 = 82 := by
-  norm_num [magic82, Δ, χ, PMSubstrate.baseline]
+  norm_num [magic82, Δ, χ, E8Substrate.baseline]
 
 /-- `126 = (σ−χ)(Δ−1)`. -/
 def magic126 : Nat := (σ - χ) * (Δ - 1)
 theorem magic126_eq : magic126 = 126 := by
-  norm_num [magic126, σ, χ, Δ, PMSubstrate.baseline]
+  norm_num [magic126, σ, χ, Δ, E8Substrate.baseline]
 
 /-- Deformed proton closure `96 = 2(Δ+σ)`. -/
 def magic96 : Nat := 2 * (Δ + σ)
 theorem magic96_eq : magic96 = 96 := by
-  norm_num [magic96, Δ, σ, PMSubstrate.baseline]
+  norm_num [magic96, Δ, σ, E8Substrate.baseline]
 
 /-- `184 = D(Δ+σ−χ)`. -/
 def magic184 : Nat := D * (Δ + σ - χ)
 theorem magic184_eq : magic184 = 184 := by
-  norm_num [magic184, D, Δ, σ, χ, PMSubstrate.baseline]
+  norm_num [magic184, D, Δ, σ, χ, E8Substrate.baseline]
 
 /-- The spherical and deformed nuclear closure ladder. -/
 def nuclearMagic : List Nat :=

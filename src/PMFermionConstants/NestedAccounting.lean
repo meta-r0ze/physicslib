@@ -8,8 +8,8 @@ into the next cone, so nested work is counted once.
 noncomputable section
 namespace PMFermionConstants.RegulationForcing
 open PMElementaryParticles
-open Finset PersistenceMechanics PMSubstrate
-open PMSubstrate.PersistenceCounts.CausalCones
+open Finset PersistenceMechanics E8Substrate
+open E8Substrate.PersistenceCounts.CausalCones
 
 section Cones
 set_option backward.isDefEq.respectTransparency false

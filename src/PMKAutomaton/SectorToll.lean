@@ -1,7 +1,7 @@
 import PersistenceMechanics.PillarNecessity
 import PMKAutomaton.NodeCarriers
-import PMAction.CommonResponse
-import PMSubstrate.NetCost
+import E8Action.CommonResponse
+import E8Substrate.NetCost
 
 /-!
 # Sector Toll: registered tick duration and transition-event prices
@@ -38,7 +38,7 @@ The opposite-wall restoring process is not fixed by reference stationarity.
 -/
 noncomputable section
 namespace PMKAutomaton.SectorToll
-open PMAction PMSubstrate PersistenceMechanics
+open E8Action E8Substrate PersistenceMechanics
 
 /-- A registered tick transition advances the discrete clock. Internal factors
 of a tick are not automatically registered transitions of this type. -/
@@ -78,7 +78,7 @@ theorem registered_not_zeno (schedule : ℕ → RegisteredTransition) (T : ℝ) 
 /-- Under the existing calibrated node-current contract, the one-leg
 through event contributes alpha at unit primitive toll. -/
 theorem calibrated_leg_price (w : ℝ)
-    (h : ∀ nL nR, PMConstants.HandoffAdmittance.leftOutflow w nL nR-nL =
+    (h : ∀ nL nR, E8Constants.HandoffAdmittance.leftOutflow w nL nR-nL =
       causalCoupling*(nR-nL)) :
     w=causalCoupling ∧ CommonResponse.responseCost 1 1 w=causalCoupling := by
  have hw := NodeCarriers.calibrated_weight h
@@ -107,7 +107,7 @@ theorem two_leg_readings (s t : ℝ) (hs : s^2=causalCoupling) (ht : t^2=causalC
  · simp [CommonResponse.responseCost]
 
 /-- Reference-wall incidence only; it does not count primitive passages. -/
-theorem reference_routing (r a : PMSubstrate.Glue) (hr : r≠0) (ha : a≠0) :
+theorem reference_routing (r a : E8Substrate.Glue) (hr : r≠0) (ha : a≠0) :
     ReferenceRouting.Direct r a ↔ a=r := NodeCarriers.reference_class_direct r a hr ha
 
 /-- No-read bypass metadata is not calibrated by a node-current law. Even

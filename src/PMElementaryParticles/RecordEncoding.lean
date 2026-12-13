@@ -6,7 +6,7 @@ import PersistenceMechanics.ReversibleEncoding
 # Reversible Encoding on the record ledger, and the colour reference
 
 Conditional node-interface results. Supplied requests, phases, bookings
-and loads are hypotheses of these APIs. PMAction owns the amplitude walk
+and loads are hypotheses of these APIs. E8Action owns the amplitude walk
 and physical generator. EP identifies conserved-sector rest-phase states.
 These interfaces serve registration, records and decay. They do not select
 a particle spectrum. Renewal and resource restoration belong to decay.
@@ -44,7 +44,7 @@ comparison angle. See the KA OVERVIEW (node registration, records and decay).
 noncomputable section
 namespace PMElementaryParticles.RecordEncoding
 
-open PMConstants.PacketGaugeActions PMElementaryParticles.HeavyFlipControl
+open E8Constants.PacketGaugeActions PMElementaryParticles.HeavyFlipControl
 open PersistenceMechanics.ReversibleEncoding
 
 /-- **Fibre sizes of the record description.** -/

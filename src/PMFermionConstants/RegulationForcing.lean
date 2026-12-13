@@ -24,9 +24,9 @@ upstream input (KA `GenerationClock`).
 noncomputable section
 namespace PMFermionConstants.RegulationForcing
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values
+open Finset E8Substrate E8Substrate.E8Values
 open SupportDimension
-open PMConstants.RegulatoryLabels
+open E8Constants.RegulatoryLabels
 
 /-- Admitted displacement support, independent of a proposed regulator. -/
 def eligible (dim : Invariant → ℕ) (held : ℕ → ℕ) (n : ℕ) : Finset Coordinate :=
@@ -93,7 +93,7 @@ def TierPersistence (parent : Finset Coordinate) (increment admitted : Increment
 tiers at or below `n`, so finite composites need no displacements above their top tier. History is the existing nested union; repeated
 old coordinates do not constitute new regulation or a second payment. -/
 theorem forced_fresh_bounded {dim : Invariant → ℕ} {held : ℕ → ℕ}
- {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface}
+ {surface : ℕ → Option E8Substrate.ImpedanceTerms.ClosedSurface}
  {parent : Finset Coordinate} {increment admitted : Increment}
  (hd : ConeDimensionIdentification held) (hs : SupportRule dim held surface increment)
  (n : ℕ) (ha : ∀ m, m ≤ n → eligible dim held m ⊆ admitted m)
@@ -136,7 +136,7 @@ theorem forced_fresh_bounded {dim : Invariant → ℕ} {held : ℕ → ℕ}
 
 /-- Full-tier admission specializes the bounded forcing theorem. -/
 theorem forced_fresh {dim : Invariant → ℕ} {held : ℕ → ℕ}
- {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface}
+ {surface : ℕ → Option E8Substrate.ImpedanceTerms.ClosedSurface}
  {parent : Finset Coordinate} {increment admitted : Increment}
  (hd : ConeDimensionIdentification held) (hs : SupportRule dim held surface increment)
  (ha : SupportedDisplaceable dim held admitted) (hp : TierPersistence parent increment admitted) (n : ℕ) :
@@ -169,7 +169,7 @@ lemma dimension_layer (n : ℕ) :
 /-- Channels-parent identification is explicit in the theorem's parent.
 This proves equality of FRESH representations, not of raw retained records. -/
 theorem fresh_eq_earliest {dim : Invariant → ℕ} {held : ℕ → ℕ}
- {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface} {increment admitted : Increment}
+ {surface : ℕ → Option E8Substrate.ImpedanceTerms.ClosedSurface} {increment admitted : Increment}
  (ht : SupportTyping dim) (hd : ConeDimensionIdentification held) (hs : SupportRule dim held surface increment)
  (ha : SupportedDisplaceable dim held admitted) (hp : TierPersistence channels increment admitted) (n : ℕ) :
  fresh channels increment n=earliest n := by
@@ -178,7 +178,7 @@ theorem fresh_eq_earliest {dim : Invariant → ℕ} {held : ℕ → ℕ}
  exact h
 
 theorem lepton_row {dim : Invariant → ℕ} {held : ℕ → ℕ}
- {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface} {increment admitted : Increment}
+ {surface : ℕ → Option E8Substrate.ImpedanceTerms.ClosedSurface} {increment admitted : Increment}
  (ht : SupportTyping dim) (hd : ConeDimensionIdentification held) (hs : SupportRule dim held surface increment)
  (ha : SupportedDisplaceable dim held admitted) (hp : TierPersistence channels increment admitted) :
  (List.ofFn fun n : Fin 3 => k channels increment n)=[1,sigma,chi] := by

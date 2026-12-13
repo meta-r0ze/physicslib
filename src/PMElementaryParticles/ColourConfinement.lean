@@ -1,7 +1,7 @@
 import PMElementaryParticles.Catalogue
 import PersistenceMechanics.FluxShells
 import PersistenceMechanics.UnitaryPillars
-import PMConstants.RequirementComplement
+import E8Constants.RequirementComplement
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
@@ -22,7 +22,7 @@ three inputs hold. Each is read here from the substrate and PM, with no added ch
   (`FluxShells.gauss_center`) does not.
 * **Floor and maintained field.** Colour has no frame-stored reference, so the vacuum restores
   every coloured channel's colour on that channel, once per refresh, at one payload refresh `η`
-  each (PMConstants `RequirementComplement.colour_requirement`). A link held in a non-trivial
+  each (E8Constants `RequirementComplement.colour_requirement`). A link held in a non-trivial
   colour state is restored each refresh; the record that keeps it pays one payload refresh per
   refresh, `fluxFloor = η/Δ` per tick (`fluxFloor_pos`). Costs are event counts, never negative
   (`colourCost_nonneg`). The record pays for its whole field each tick: that is its demand.
@@ -164,12 +164,12 @@ theorem adjoint_no_fixed (X : Matrix (Fin 3) (Fin 3) ℂ) (htr : X.trace = 0) (h
 /-! ## The floor and the field -/
 
 /-- The colour flux floor per tick: one payload refresh `η` per refresh of `Δ` ticks. -/
-def fluxFloor : ℝ := PMConstants.overhead / (PMSubstrate.E8Values.Delta : ℝ)
+def fluxFloor : ℝ := E8Constants.overhead / (E8Substrate.E8Values.Delta : ℝ)
 
 theorem fluxFloor_pos : 0 < fluxFloor := by
   unfold fluxFloor
-  rw [PMSubstrate.E8Values.Delta_eq]
-  rw [PMConstants.overhead, PMSubstrate.E8Values.overhead_eq]
+  rw [E8Substrate.E8Values.Delta_eq]
+  rw [E8Constants.overhead, E8Substrate.E8Values.overhead_eq]
   norm_num
 
 /-- A link's colour cost per tick: the floor if it carries colour flux, nothing otherwise. -/

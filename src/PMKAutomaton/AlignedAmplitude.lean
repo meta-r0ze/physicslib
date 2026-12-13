@@ -1,5 +1,5 @@
 import PMKAutomaton.ClockSymmetry
-import PMAction.SplitUpdate
+import E8Action.SplitUpdate
 
 /-!
 # What the aligned root geometry supplies to an amplitude walk
@@ -48,24 +48,24 @@ theorem root_spatial_coordinates : ∀ r ∈ spacetimeRoots, ∀ j : Fin 3,
 
 /-- Equal scalar weights do not supply the split's matrix coefficients. -/
 theorem split_coefficient_not_scalar (j : Fin 3) :
-    ¬ ∃ q : ℂ, PMAction.SplitUpdate.coefficient j = q • 1 := by
+    ¬ ∃ q : ℂ, E8Action.SplitUpdate.coefficient j = q • 1 := by
   rintro ⟨q, h⟩
-  have he := congrArg (fun M : Matrix PMAction.ConcreteFermion.Sites
-    PMAction.ConcreteFermion.Sites ℂ => M (.inl 0) (.inl 2)) h
+  have he := congrArg (fun M : Matrix E8Action.ConcreteFermion.Sites
+    E8Action.ConcreteFermion.Sites ℂ => M (.inl 0) (.inl 2)) h
   fin_cases j <;>
-    norm_num [PMAction.SplitUpdate.coefficient, PMAction.LocalUnitary.coefficient,
-      PMAction.ConcreteFermion.beta, PMAction.ConcreteFermion.alpha] at he
+    norm_num [E8Action.SplitUpdate.coefficient, E8Action.LocalUnitary.coefficient,
+      E8Action.ConcreteFermion.beta, E8Action.ConcreteFermion.alpha] at he
 
 /-- The product of the three forward Clifford links has a nonzero entry.
 This is a coefficient fact; identifying tick boundaries still needs a map. -/
 theorem split_triple_link_nonzero :
-    PMAction.SplitUpdate.coefficient 0 * PMAction.SplitUpdate.coefficient 1 *
-      PMAction.SplitUpdate.coefficient 2 ≠ 0 := by
+    E8Action.SplitUpdate.coefficient 0 * E8Action.SplitUpdate.coefficient 1 *
+      E8Action.SplitUpdate.coefficient 2 ≠ 0 := by
   intro h
-  have he := congrArg (fun M : Matrix PMAction.ConcreteFermion.Sites
-    PMAction.ConcreteFermion.Sites ℂ => (M (.inl 0) (.inl 0)).re) h
-  norm_num [PMAction.SplitUpdate.coefficient, PMAction.LocalUnitary.coefficient,
-    PMAction.ConcreteFermion.beta, PMAction.ConcreteFermion.alpha,
+  have he := congrArg (fun M : Matrix E8Action.ConcreteFermion.Sites
+    E8Action.ConcreteFermion.Sites ℂ => (M (.inl 0) (.inl 0)).re) h
+  norm_num [E8Action.SplitUpdate.coefficient, E8Action.LocalUnitary.coefficient,
+    E8Action.ConcreteFermion.beta, E8Action.ConcreteFermion.alpha,
     Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_four] at he
 
 /-- A root step never changes all three spatial coordinates at once. -/
@@ -106,7 +106,7 @@ theorem root_translate_key (z r : V) (hr : r ∈ spacetimeRoots) :
 
 /-- Generation conservation extends linearly, without selecting amplitudes. -/
 theorem stencil_preserves_generation {ι : Type*} [Fintype ι]
-    (A : V → Matrix ι ι ℂ) (ψ : V → ι → ℂ) (k : PMSubstrate.Glue)
+    (A : V → Matrix ι ι ℂ) (ψ : V → ι → ℂ) (k : E8Substrate.Glue)
     (hψ : ∀ z, glueKey z ≠ k → ψ z = 0) :
     ∀ z, glueKey z ≠ k → stencil A ψ z = 0 := by
   intro z hz

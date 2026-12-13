@@ -1,5 +1,5 @@
 import PMFermionConstants.UnitSubsumption
-import PMAction.CarrierStatistics
+import E8Action.CarrierStatistics
 /-!
 # Subsystem C: the boundary belongs to the interface
 
@@ -13,7 +13,7 @@ its owned boundary (`BoundaryHolonomyOwnsPath`, a cited PM-5 reading; `path_is_o
 noncomputable section
 namespace PMFermionConstants.BoundaryInterface
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values SupportDimension CorrectionsII BoundaryCredits
+open Finset E8Substrate E8Substrate.E8Values SupportDimension CorrectionsII BoundaryCredits
 open SectorCurrency
 
 def interfaceSupport (owned : Bool) (n : ℕ) : Finset Coordinate :=
@@ -49,7 +49,7 @@ theorem boundary_once {n : ℕ} (hn : 1≤n) :
  boundaryProtocol true n=Real.pi*(chi:ℝ) ∧ boundaryMap true n=chi := by
  simp [boundaryProtocol,boundaryMap,hn]
 
-theorem holonomy_reading {surface : PMSubstrate.ImpedanceTerms.ClosedSurface}
+theorem holonomy_reading {surface : E8Substrate.ImpedanceTerms.ClosedSurface}
  {curvature angle phase : ℝ} {degree : ℤ} (hb : Derived.BoundaryPostulate surface)
  (hg : GaussBonnet surface curvature) (hc : DegreeOneBoundaryCovering degree angle curvature)
  (hs : SpinHalfHolonomy angle phase) {n : ℕ} (hn : 1≤n) :

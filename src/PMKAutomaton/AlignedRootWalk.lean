@@ -1,6 +1,6 @@
 import PMKAutomaton.AlignedAmplitude
 import PMKAutomaton.ClockSymmetryGenerators
-import PMAction.RootLinkSymbol
+import E8Action.RootLinkSymbol
 
 /-!
 # The 24-root ordered walk and generation sectors
@@ -26,7 +26,7 @@ explicit obligation; no extra carrier space is identified with a particle.
 -/
 noncomputable section
 namespace PMKAutomaton.AlignedRootWalk
-open Matrix ClockRing ClockAlignment ClockSymmetry PMAction.AlignedWalk
+open Matrix ClockRing ClockAlignment ClockSymmetry E8Action.AlignedWalk
 open scoped Kronecker
 
 abbrev Root := ↥spacetimeRoots.toFinset
@@ -94,7 +94,7 @@ def sliceElement (a : ↥sliceRoots.toFinset) : Weyl :=
 theorem slice_element_checks : ∀ a : ↥sliceRoots.toFinset,
     (∀ j, (sliceElement a).val (sectorProjection (basis j))=
       sectorProjection ((sliceElement a).val (basis j))) ∧
-    (sliceElement a).val PMSubstrate.ClockPlane.cu=PMSubstrate.ClockPlane.cu := by decide +kernel
+    (sliceElement a).val E8Substrate.ClockPlane.cu=E8Substrate.ClockPlane.cu := by decide +kernel
 
 def slicePositive (a : ↥sliceRoots.toFinset) : Gplus :=
   ⟨sliceElement a,commutes_of_basis _ (slice_element_checks a).1,
@@ -102,7 +102,7 @@ def slicePositive (a : ↥sliceRoots.toFinset) : Gplus :=
 
 theorem slice_two_transitive : ∀ r ∈ sliceRoots, ∀ s ∈ sliceRoots,
     ∃ a ∈ sliceRoots, ∃ b ∈ sliceRoots,
-      PMAction.SubstrateWeylRoots.reflectIn b (PMAction.SubstrateWeylRoots.reflectIn a r)=s := by
+      E8Action.SubstrateWeylRoots.reflectIn b (E8Action.SubstrateWeylRoots.reflectIn a r)=s := by
   decide +kernel
 
 /-- Each root is reached from its orbit seed by an existing clock-fixing Weyl word. -/
@@ -113,8 +113,8 @@ theorem orbit_hit (r : Root) : ∃ g : Gplus, rootAction g (seed (rootKind r))=r
     obtain ⟨a,ha,b,hb,he⟩ := ClockTickWeights.forward_one_orbit r.val (hc.1 hk)
     refine ⟨slicePositive ⟨b,List.mem_toFinset.mpr hb⟩*slicePositive ⟨a,List.mem_toFinset.mpr ha⟩,?_⟩
     apply Subtype.ext
-    change PMAction.SubstrateWeylRoots.reflectIn b
-      (PMAction.SubstrateWeylRoots.reflectIn a (seed (rootKind r)).val)=r.val
+    change E8Action.SubstrateWeylRoots.reflectIn b
+      (E8Action.SubstrateWeylRoots.reflectIn a (seed (rootKind r)).val)=r.val
     rw [hk]
     exact he
   · by_cases hb : clockReading r.val= -1
@@ -122,8 +122,8 @@ theorem orbit_hit (r : Root) : ∃ g : Gplus, rootAction g (seed (rootKind r))=r
       obtain ⟨a,ha,b,hb',he⟩ := ClockTickWeights.backward_one_orbit r.val (hc.2.1 hk)
       refine ⟨slicePositive ⟨b,List.mem_toFinset.mpr hb'⟩*slicePositive ⟨a,List.mem_toFinset.mpr ha⟩,?_⟩
       apply Subtype.ext
-      change PMAction.SubstrateWeylRoots.reflectIn b
-        (PMAction.SubstrateWeylRoots.reflectIn a (seed (rootKind r)).val)=r.val
+      change E8Action.SubstrateWeylRoots.reflectIn b
+        (E8Action.SubstrateWeylRoots.reflectIn a (seed (rootKind r)).val)=r.val
       rw [hk]
       exact he
     · have hk : rootKind r=2 := by rw [rootKind, ite_eq_right hf, ite_eq_right hb]
@@ -131,17 +131,17 @@ theorem orbit_hit (r : Root) : ∃ g : Gplus, rootAction g (seed (rootKind r))=r
       obtain ⟨a,ha,b,hb',he⟩ := slice_two_transitive _ hs r.val (hc.2.2 hk)
       refine ⟨slicePositive ⟨b,List.mem_toFinset.mpr hb'⟩*slicePositive ⟨a,List.mem_toFinset.mpr ha⟩,?_⟩
       apply Subtype.ext
-      change PMAction.SubstrateWeylRoots.reflectIn b
-        (PMAction.SubstrateWeylRoots.reflectIn a (seed (rootKind r)).val)=r.val
+      change E8Action.SubstrateWeylRoots.reflectIn b
+        (E8Action.SubstrateWeylRoots.reflectIn a (seed (rootKind r)).val)=r.val
       rw [hk]
       exact he
 
 theorem reading_pair : ∀ r : Root,
-    clockReading r.val=(PMSubstrate.Lattices.pairing r.val PMSubstrate.ClockPlane.cu : ZMod 43) := by
+    clockReading r.val=(E8Substrate.Lattices.pairing r.val E8Substrate.ClockPlane.cu : ZMod 43) := by
   decide +kernel
 
 theorem root_kind_invariant (g : Gplus) (r : Root) : rootKind (rootAction g r)=rootKind r := by
-  have hp := weyl_pair g.val r.val PMSubstrate.ClockPlane.cu
+  have hp := weyl_pair g.val r.val E8Substrate.ClockPlane.cu
   rw [positive_clock g] at hp
   have hc : clockReading (rootAction g r).val=clockReading r.val := by
     rw [reading_pair,reading_pair]
@@ -170,7 +170,7 @@ def CoefficientFamily {I : Type*} [Fintype I] [DecidableEq I]
     (rho : Gplus →* unitary (Matrix I I ℂ)) :=
   {c : Root → Matrix I I ℂ //
     (∀ g r, (rho g).val*c r=c (rootAction g r)*(rho g).val) ∧
-    (∀ r, c r*c r=0) ∧ (∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))}
+    (∀ r, c r*c r=0) ∧ (∀ r, E8Action.RootLinkSymbol.support (c r)*E8Action.RootLinkSymbol.support (c r)=E8Action.RootLinkSymbol.support (c r))}
 
 /-- Every allowed family is determined by three seed matrices and transporters. -/
 theorem three_seed_formula {I : Type*} [Fintype I] [DecidableEq I]
@@ -203,7 +203,7 @@ def reduce (q : ℕ) (r : V) : Site q := fun i => (r i : ZMod q)
 
 def shift (q : ℕ) (r : V) : Equiv.Perm (Site q) := Equiv.addRight (reduce q r)
 
-def grade (q : ℕ) (hq : 2 ∣ q) (x : Site q) : PMSubstrate.Glue :=
+def grade (q : ℕ) (hq : 2 ∣ q) (x : Site q) : E8Substrate.Glue :=
   (ZMod.castHom hq (ZMod 2) (x 5), ZMod.castHom hq (ZMod 2) (x 0+x 5))
 
 theorem grade_add (q : ℕ) (hq : 2 ∣ q) (x : Site q) (r : V) :
@@ -222,16 +222,16 @@ variable {I : Type*} [Fintype I] [DecidableEq I]
 
 /-- The explicit periodic root shift and supplied projector-supported carrier link. -/
 def hop (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r)) (r : Root) : Hop (Site q × I) :=
-  PMAction.RootLinkSymbol.periodicHop (shift q r.val) (c r) (h0 r) (h1 r)
+    (h1 : ∀ r, E8Action.RootLinkSymbol.support (c r)*E8Action.RootLinkSymbol.support (c r)=E8Action.RootLinkSymbol.support (c r)) (r : Root) : Hop (Site q × I) :=
+  E8Action.RootLinkSymbol.periodicHop (shift q r.val) (c r) (h0 r) (h1 r)
 
 def walk (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
+    (h1 : ∀ r, E8Action.RootLinkSymbol.support (c r)*E8Action.RootLinkSymbol.support (c r)=E8Action.RootLinkSymbol.support (c r))
     (rate : Root → ℝ) (Q : ℝ → Matrix (Site q × I) (Site q × I) ℂ) (t : ℝ) :=
   tick (hop q c h0 h1) rate order Q t
 
 theorem walk_unitary (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
+    (h1 : ∀ r, E8Action.RootLinkSymbol.support (c r)*E8Action.RootLinkSymbol.support (c r)=E8Action.RootLinkSymbol.support (c r))
     (rate : Root → ℝ) (Q : ℝ → Matrix (Site q × I) (Site q × I) ℂ)
     (hQ : ∀ t, Q t ∈ unitary (Matrix (Site q × I) (Site q × I) ℂ)) (t : ℝ) :
     walk q c h0 h1 rate Q t ∈ unitary (Matrix (Site q × I) (Site q × I) ℂ) :=
@@ -246,20 +246,20 @@ theorem shift_support (hq : 2 ∣ q) (r : Root) (x y : Site q)
     exact h ((grade_shift q hq r x).symm.trans (congrArg (grade q hq) he))
   simp [Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, hn]
 
-def projector (hq : 2 ∣ q) (k : PMSubstrate.Glue) : Matrix (Site q × I) (Site q × I) ℂ :=
+def projector (hq : 2 ∣ q) (k : E8Substrate.Glue) : Matrix (Site q × I) (Site q × I) ℂ :=
   diagonal fun x => if grade q hq x.1=k then 1 else 0
 
 theorem hop_support (hq : 2 ∣ q) (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
+    (h1 : ∀ r, E8Action.RootLinkSymbol.support (c r)*E8Action.RootLinkSymbol.support (c r)=E8Action.RootLinkSymbol.support (c r))
     (r : Root) (x y : Site q) (i j : I) (h : grade q hq x ≠ grade q hq y) :
     (hop q c h0 h1 r).matrix (x,i) (y,j)=0 := by
-  simp only [hop, PMAction.RootLinkSymbol.periodicHop_matrix, PMAction.ConfinedWalk.truncHop, Matrix.add_apply, kronecker_apply,
+  simp only [hop, E8Action.RootLinkSymbol.periodicHop_matrix, E8Action.ConfinedWalk.truncHop, Matrix.add_apply, kronecker_apply,
     conjTranspose_apply]
   rw [shift_support q hq r x y h, shift_support q hq r y x (Ne.symm h)]
   simp
 
 theorem hop_commutes (hq : 2 ∣ q) (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r)) (r : Root) (k : PMSubstrate.Glue) :
+    (h1 : ∀ r, E8Action.RootLinkSymbol.support (c r)*E8Action.RootLinkSymbol.support (c r)=E8Action.RootLinkSymbol.support (c r)) (r : Root) (k : E8Substrate.Glue) :
     projector (I := I) q hq k*(hop q c h0 h1 r).matrix =
       (hop q c h0 h1 r).matrix*projector q hq k := by
   ext ⟨x,i⟩ ⟨y,j⟩
@@ -269,8 +269,8 @@ theorem hop_commutes (hq : 2 ∣ q) (c : Root → Matrix I I ℂ) (h0 : ∀ r, c
   · rw [hop_support q hq c h0 h1 r x y i j h]; simp
 
 theorem walk_preserves_generation (hq : 2 ∣ q) (c : Root → Matrix I I ℂ)
-    (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
-    (rate : Root → ℝ) (coin : ℝ → Matrix I I ℂ) (t : ℝ) (k : PMSubstrate.Glue) :
+    (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, E8Action.RootLinkSymbol.support (c r)*E8Action.RootLinkSymbol.support (c r)=E8Action.RootLinkSymbol.support (c r))
+    (rate : Root → ℝ) (coin : ℝ → Matrix I I ℂ) (t : ℝ) (k : E8Substrate.Glue) :
     projector q hq k * walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t =
       walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t * projector q hq k := by
   apply tick_commutes
@@ -310,15 +310,15 @@ theorem shift_inverse (v : V) : (shift q v)⁻¹=shift q (-v) := by
   simp [shift, reduce]
 
 theorem translation_hop (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r)) (v : V) (r : Root) :
+    (h1 : ∀ r, E8Action.RootLinkSymbol.support (c r)*E8Action.RootLinkSymbol.support (c r)=E8Action.RootLinkSymbol.support (c r)) (v : V) (r : Root) :
     translation q v*(hop q c h0 h1 r).matrix =
       (hop q c h0 h1 r).matrix*translation q v := by
-  simp only [translation, hop, PMAction.RootLinkSymbol.periodicHop_matrix, PMAction.ConfinedWalk.truncHop,
+  simp only [translation, hop, E8Action.RootLinkSymbol.periodicHop_matrix, E8Action.ConfinedWalk.truncHop,
     mul_add, add_mul, ← mul_kronecker_mul, one_mul, mul_one,
     conjTranspose_permMatrix, shift_inverse, shift_matrices_commute]
 
 theorem homogeneous_walk_commutes (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r*c r=0)
-    (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r)) (rate : Root → ℝ)
+    (h1 : ∀ r, E8Action.RootLinkSymbol.support (c r)*E8Action.RootLinkSymbol.support (c r)=E8Action.RootLinkSymbol.support (c r)) (rate : Root → ℝ)
     (coin : ℝ → Matrix I I ℂ) (t : ℝ) (v : V) :
     translation q v*walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t =
       walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t*translation q v := by
@@ -327,7 +327,7 @@ theorem homogeneous_walk_commutes (c : Root → Matrix I I ℂ) (h0 : ∀ r, c r
   · intro t
     simp only [translation, ← mul_kronecker_mul, one_mul, mul_one]
 
-theorem translation_sector (hq : 2 ∣ q) (k l : PMSubstrate.Glue) (v : V)
+theorem translation_sector (hq : 2 ∣ q) (k l : E8Substrate.Glue) (v : V)
     (hv : glueKey v=k-l) :
     projector (I := I) q hq l*translation q v=translation q v*projector q hq k := by
   ext ⟨x,i⟩ ⟨y,j⟩
@@ -382,11 +382,11 @@ theorem hop_plane (chi : V → ℂ) (hc : ∀ x y, chi (x+y)=chi x*chi y)
 theorem step_plane [DecidableEq I] (chi : V → ℂ) (hc : ∀ x y, chi (x+y)=chi x*chi y)
     (c : Matrix I I ℂ) (r : V) (theta : ℝ) (v : I → ℂ) :
     rootStep c r theta (plane chi v)=plane chi
-      (PMAction.ConfinedCarrier.axisStep (characterSymbol chi c r)
+      (E8Action.ConfinedCarrier.axisStep (characterSymbol chi c r)
         (Real.cos theta) (Complex.I*Real.sin theta) *ᵥ v) := by
   simp only [rootStep,hop_plane chi hc]
   funext z i
-  simp [plane,PMAction.ConfinedCarrier.axisStep,Matrix.add_mulVec,Matrix.sub_mulVec,
+  simp [plane,E8Action.ConfinedCarrier.axisStep,Matrix.add_mulVec,Matrix.sub_mulVec,
     Matrix.smul_mulVec,Matrix.mulVec_mulVec,smul_eq_mul]
   ring
 
@@ -415,7 +415,7 @@ theorem run_plane [DecidableEq I] (chi : V → ℂ)
     (hc : ∀ x y, chi (x+y)=chi x*chi y) (c : Root → Matrix I I ℂ)
     (theta : Root → ℝ) (rs : List Root) (v : I → ℂ) :
     run c theta rs (plane chi v)=plane chi
-      ((rs.map fun r => PMAction.ConfinedCarrier.axisStep (characterSymbol chi (c r) r.val)
+      ((rs.map fun r => E8Action.ConfinedCarrier.axisStep (characterSymbol chi (c r) r.val)
         (Real.cos (theta r)) (Complex.I*Real.sin (theta r))).prod *ᵥ v) := by
   induction rs with
   | nil => simp [run]
@@ -425,7 +425,7 @@ theorem run_plane [DecidableEq I] (chi : V → ℂ)
     simp only [List.map_cons,List.prod_cons,Matrix.mulVec_mulVec]
 
 /-- Every key has an actual lattice representative in the existing integral basis. -/
-def keyRepresentative (k : PMSubstrate.Glue) : V :=
+def keyRepresentative (k : E8Substrate.Glue) : V :=
   ((k.1+k.2).val : ℤ) • basis 0 + (k.1.val : ℤ) • basis 5
 
 theorem representative_key : ∀ k, glueKey (keyRepresentative k)=k := by decide +kernel
@@ -435,10 +435,10 @@ theorem translate_key (v z : V) : glueKey (z-v)=glueKey z-glueKey v := by
   rw [sub_add_cancel] at h
   exact eq_sub_of_add_eq h.symm
 
-def Supported (k : PMSubstrate.Glue) (psi : Field I) : Prop := ∀ z, glueKey z ≠ k → psi z=0
+def Supported (k : E8Substrate.Glue) (psi : Field I) : Prop := ∀ z, glueKey z ≠ k → psi z=0
 
 omit [Fintype I] in
-theorem translated_sector (k l : PMSubstrate.Glue) (psi : Field I) (h : Supported k psi) :
+theorem translated_sector (k l : E8Substrate.Glue) (psi : Field I) (h : Supported k psi) :
     Supported l (translate (keyRepresentative (l-k)) psi) := by
   intro z hz
   apply h
@@ -449,7 +449,7 @@ theorem translated_sector (k l : PMSubstrate.Glue) (psi : Field I) (h : Supporte
 
 /-- Eigenstates transport between homogeneous sectors, with no sector-dependent coefficients. -/
 theorem homogeneous_eigen_transport (c : Root → Matrix I I ℂ) (theta : Root → ℝ)
-    (rs : List Root) (k l : PMSubstrate.Glue) (psi : Field I) (h : Supported k psi)
+    (rs : List Root) (k l : E8Substrate.Glue) (psi : Field I) (h : Supported k psi)
     (lam : ℂ) (he : run c theta rs psi=lam • psi) :
     Supported l (translate (keyRepresentative (l-k)) psi) ∧
       run c theta rs (translate (keyRepresentative (l-k)) psi)=
@@ -465,9 +465,9 @@ variable {J : Type*} [Fintype J] [DecidableEq J]
 /-- Actual unitary intertwiner, for identical periodic domains and homogeneous inputs.
 It holds for all four keys, hence for the three nonzero generation keys. -/
 theorem unitary_sector_intertwiner (c : Root → Matrix J J ℂ)
-    (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
+    (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, E8Action.RootLinkSymbol.support (c r)*E8Action.RootLinkSymbol.support (c r)=E8Action.RootLinkSymbol.support (c r))
     (rate : Root → ℝ) (coin : ℝ → Matrix J J ℂ) (t : ℝ)
-    (k l : PMSubstrate.Glue) :
+    (k l : E8Substrate.Glue) :
     let U := walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t
     ∃ T : unitary (Matrix (Site q × J) (Site q × J) ℂ),
       T.val*U=U*T.val ∧ projector q hq l*T.val=T.val*projector q hq k := by
@@ -478,9 +478,9 @@ theorem unitary_sector_intertwiner (c : Root → Matrix J J ℂ)
 /-- Complete algebraic multiplicities agree after the same ambient zero padding.
 The preceding theorem also identifies the sector projectors unitarily. -/
 theorem homogeneous_sector_charpoly (c : Root → Matrix J J ℂ)
-    (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, PMAction.RootLinkSymbol.support (c r)*PMAction.RootLinkSymbol.support (c r)=PMAction.RootLinkSymbol.support (c r))
+    (h0 : ∀ r, c r*c r=0) (h1 : ∀ r, E8Action.RootLinkSymbol.support (c r)*E8Action.RootLinkSymbol.support (c r)=E8Action.RootLinkSymbol.support (c r))
     (rate : Root → ℝ) (coin : ℝ → Matrix J J ℂ) (t : ℝ)
-    (k l : PMSubstrate.Glue) :
+    (k l : E8Substrate.Glue) :
     let U := walk q c h0 h1 rate (fun t => (1 : Matrix (Site q) _ ℂ) ⊗ₖ coin t) t
     (projector q hq k*U*projector q hq k).charpoly=
       (projector q hq l*U*projector q hq l).charpoly := by
@@ -497,7 +497,7 @@ theorem homogeneous_sector_charpoly (c : Root → Matrix J J ℂ)
       _ = projector q hq l*U*(T.val*projector q hq k) := by noncomm_ring
       _ = projector q hq l*U*(projector q hq l*T.val) := by rw [← hP]
       _ = _ := by noncomm_ring
-  exact PMAction.AlignedWalk.equivalent_blocks _ _ T hi
+  exact E8Action.AlignedWalk.equivalent_blocks _ _ T hi
 
 end SectorSpectra
 

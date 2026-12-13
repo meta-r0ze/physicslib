@@ -8,8 +8,8 @@ import PMFermionConstants.LocalizationProvision
 noncomputable section
 namespace PMFermionConstants.Localization
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values
-open PersistenceCounts.CausalCones PMSubstrate.ImpedanceTerms SectorCurrency SupportDimension
+open Finset E8Substrate E8Substrate.E8Values
+open PersistenceCounts.CausalCones E8Substrate.ImpedanceTerms SectorCurrency SupportDimension
 
 theorem regions_nested {C : Type*} {shape : Shape} {boundary : Option ClosedSurface}
  {support : C → Tier} {reg : C → Tier → Finset Event}

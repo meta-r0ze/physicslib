@@ -4,14 +4,14 @@ import PMFlavor.ReferenceFlavor
 # The PMNS rows are not stationary references
 
 Ray persistence and its single-eigenspace criterion are generic and live in
-`PMAction.RayPersistence` (`Persists`, `persists_iff_single_energy`,
+`E8Action.RayPersistence` (`Persists`, `persists_iff_single_energy`,
 `full_support_iff_constant`, `one_tick_iff_of_band`). Here: every PMNS flavor
 row has full support, so it is stationary only for equal energies.
 -/
 
 noncomputable section
 namespace PMFlavor.ReferenceSpectrum
-open Complex PMAction.RayPersistence
+open Complex E8Action.RayPersistence
 
 /-- Every charged-flavor row of the supplied PMNS matrix has full support.
 It therefore cannot be a stationary reference unless the supplied energies are all equal. -/

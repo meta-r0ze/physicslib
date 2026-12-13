@@ -1,6 +1,6 @@
 import PMElementaryParticles.ProtocolDynamics
-import PMAction.WeakVertex
-import PMConstants.ReferenceAxis
+import E8Action.WeakVertex
+import E8Constants.ReferenceAxis
 
 /-!
 # Does the substrate have the components Paper V identifies?
@@ -29,7 +29,7 @@ particles. That identification is the paper's proposed correspondence.
 
 noncomputable section
 namespace PMElementaryParticles.SubstrateLedger
-open PMConstants Matrix
+open E8Constants Matrix
 open PMElementaryParticles.ProtocolInventory
 
 /-! ## Chirality / spin grading -/
@@ -37,17 +37,17 @@ open PMElementaryParticles.ProtocolInventory
 /-- The substrate carries a nontrivial chirality involution. -/
 theorem chirality_exists :
     ∃ Γ : Matrix (Fin 4) (Fin 4) ℂ, Γ * Γ = 1 ∧ Γ ≠ 1 := by
-  refine ⟨PMAction.ConcreteFermion.gamma, PMAction.ConcreteFermion.gamma_square, ?_⟩
+  refine ⟨E8Action.ConcreteFermion.gamma, E8Action.ConcreteFermion.gamma_square, ?_⟩
   intro h
   have e := congrFun (congrFun h 2) 2
-  simp [PMAction.ConcreteFermion.gamma] at e
+  simp [E8Action.ConcreteFermion.gamma] at e
   norm_num at e
 
 /-- One chiral sector is two-dimensional: a rank-two projector exists. -/
 theorem chiral_sector_dim_two :
     ∃ P : Matrix (Fin 4) (Fin 4) ℂ, P * P = P ∧ P.IsHermitian ∧ P.trace = 2 :=
-  ⟨PMAction.WeakVertex.PL, PMAction.WeakVertex.PL_idempotent,
-    PMAction.WeakVertex.PL_hermitian, PMAction.WeakVertex.PL_trace⟩
+  ⟨E8Action.WeakVertex.PL, E8Action.WeakVertex.PL_idempotent,
+    E8Action.WeakVertex.PL_hermitian, E8Action.WeakVertex.PL_trace⟩
 
 /-! ## Colour structure -/
 

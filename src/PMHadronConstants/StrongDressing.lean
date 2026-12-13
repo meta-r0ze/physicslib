@@ -1,6 +1,6 @@
-import PMConstants.CurrentConstants
+import E8Constants.CurrentConstants
 import PMFermionConstants.RowTemplate
-import PMAction.LoopSeries
+import E8Action.LoopSeries
 
 /-!
 # Strong dressing of the tau hadronic width
@@ -27,7 +27,7 @@ RGE-flow interval and `L`; model for `μ*`, the fifth-order bound and the `S_EW`
 
 noncomputable section
 namespace PMHadronConstants.StrongDressing
-open PMAction.LoopSeries
+open E8Action.LoopSeries
 
 /-- The FOPT coefficients of the massless quark-pair rate; order five is left to `c5`. -/
 def rtauCoeff : ℕ → ℝ
@@ -55,9 +55,9 @@ def sEW (α L : ℝ) : ℝ := 1 + (2 * α / Real.pi) * L + 5 * α / (12 * Real.p
 
 /-- `L = ln(M_Z/m_τ)` with the E8 tree `M_Z` and the E8 tau row. -/
 def LzTau : ℝ :=
-  Real.log (Real.sqrt (PMConstants.GaugeSpectrum.zMassSquared PMSubstrate.causalCoupling
-      PMConstants.ElectroweakBounds.electronGeV) /
-    (PMFermionConstants.RowTemplate.tau * PMConstants.ElectroweakBounds.electronGeV))
+  Real.log (Real.sqrt (E8Constants.GaugeSpectrum.zMassSquared E8Substrate.causalCoupling
+      E8Constants.ElectroweakBounds.electronGeV) /
+    (PMFermionConstants.RowTemplate.tau * E8Constants.ElectroweakBounds.electronGeV))
 
 /-- The `S_EW` interval including the model remainder allowance. -/
 def sEW_lo : ℝ := 1.01917

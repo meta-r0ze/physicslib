@@ -4,9 +4,9 @@ import PMHadrons.CompositeMasses
 import PMElementaryParticlesDecay.Widths
 import PMElementaryParticles.SharedUnits
 import PMFlavor.Values
-import PMConstants.Values
+import E8Constants.Values
 import PMElementaryParticles.SharedUnits
-import PMSubstrate.E8Values
+import E8Substrate.E8Values
 import Mathlib.Tactic
 
 /-! **Comparison / structural.**
@@ -31,7 +31,7 @@ open PMFermionConstants.Values
 open PMHadrons.CompositeMasses
 
 def kaonWidth (fK : ℝ) : ℝ :=
-  (PMConstants.Values.fermi 1) ^ 2 * fK ^ 2 * kaonPlus * muon ^ 2 *
+  (E8Constants.Values.fermi 1) ^ 2 * fK ^ 2 * kaonPlus * muon ^ 2 *
     (1 - (muon / kaonPlus) ^ 2) ^ 2 / (8 * Real.pi)
 
 def kaonLifetime (fK : ℝ) : ℝ :=
@@ -45,8 +45,8 @@ def kaonWidthCKM (fK Vus : ℝ) : ℝ :=
 
 /-- E8 kaon decay constant `v/(Δ²−ν²) = v/1593`. -/
 noncomputable def kaonDecayConstantE8 : ℝ :=
-  PMConstants.Values.vev 1 /
-    (((PMSubstrate.E8Values.Delta : ℝ) ^ 2 - (PMSubstrate.E8Values.nu : ℝ) ^ 2))
+  E8Constants.Values.vev 1 /
+    (((E8Substrate.E8Values.Delta : ℝ) ^ 2 - (E8Substrate.E8Values.nu : ℝ) ^ 2))
 
 /-- E8 `|Vus| = s₁₂ c₁₃`, the `(u,s)` entry of the standard-parametrization CKM matrix. -/
 abbrev vusE8 : ℝ := PMFlavor.Values.vus
@@ -67,11 +67,11 @@ noncomputable def kaonLifetimeE8 : ℝ := 1 / kaonWidthE8
 /-- Broad enclosure of the E8 kaon decay constant in `m_e` units. -/
 theorem kaonDecayConstantE8_bounds :
     (302.47 : ℝ) < kaonDecayConstantE8 ∧ kaonDecayConstantE8 < (302.48 : ℝ) := by
-  unfold kaonDecayConstantE8 PMConstants.Values.vev PMConstants.ElectroweakE8.vev
-  rw [show (((PMSubstrate.E8Values.Delta : ℝ) ^ 2 -
-      (PMSubstrate.E8Values.nu : ℝ) ^ 2)) = 1593 by
-    norm_num [PMSubstrate.E8Values.Delta, PMSubstrate.E8Values.nu]]
-  have h := PMConstants.Values.vev_ratio_bounds
+  unfold kaonDecayConstantE8 E8Constants.Values.vev E8Constants.ElectroweakE8.vev
+  rw [show (((E8Substrate.E8Values.Delta : ℝ) ^ 2 -
+      (E8Substrate.E8Values.nu : ℝ) ^ 2)) = 1593 by
+    norm_num [E8Substrate.E8Values.Delta, E8Substrate.E8Values.nu]]
+  have h := E8Constants.Values.vev_ratio_bounds
   constructor <;> nlinarith [h.1, h.2]
 
 /-- Broad enclosure of `|V_us| = s₁₂ c₁₃`. -/
@@ -117,15 +117,15 @@ theorem kaonWidthE8_bounds :
   have hfac := kaonPhaseSpaceFactor_bounds
   have hpi1 := Real.pi_gt_d20
   have hpi2 := Real.pi_lt_d20
-  have hFpos : (0 : ℝ) < (PMConstants.Values.fermi 1) := lt_trans (by norm_num) hF.1
+  have hFpos : (0 : ℝ) < (E8Constants.Values.fermi 1) := lt_trans (by norm_num) hF.1
   have hfpos : (0 : ℝ) < kaonDecayConstantE8 := lt_trans (by norm_num) hf.1
   have hmpos : (0 : ℝ) < muon := lt_trans (by norm_num) hm.1
   have hppos : (0 : ℝ) < kaonPlus := lt_trans (by norm_num) hp.1
   have hVpos : (0 : ℝ) < vusE8 := lt_trans (by norm_num) hV.1
   have hfacpos : (0 : ℝ) < (1 - (muon / kaonPlus) ^ 2) ^ 2 :=
     lt_trans (by norm_num) hfac.1
-  have hF2lo : (3.04e-12 : ℝ) ^ 2 < (PMConstants.Values.fermi 1) ^ 2 := by nlinarith [hF.1, hF.2]
-  have hF2hi : (PMConstants.Values.fermi 1) ^ 2 < (3.05e-12 : ℝ) ^ 2 := by nlinarith [hF.1, hF.2]
+  have hF2lo : (3.04e-12 : ℝ) ^ 2 < (E8Constants.Values.fermi 1) ^ 2 := by nlinarith [hF.1, hF.2]
+  have hF2hi : (E8Constants.Values.fermi 1) ^ 2 < (3.05e-12 : ℝ) ^ 2 := by nlinarith [hF.1, hF.2]
   have hf2lo : (302.47 : ℝ) ^ 2 < kaonDecayConstantE8 ^ 2 := by nlinarith [hf.1, hf.2]
   have hf2hi : kaonDecayConstantE8 ^ 2 < (302.48 : ℝ) ^ 2 := by nlinarith [hf.1, hf.2]
   have hm2lo : (206.7682722 : ℝ) ^ 2 < muon ^ 2 := by nlinarith [hm.1, hm.2]
@@ -135,13 +135,13 @@ theorem kaonWidthE8_bounds :
   have hprodlo :
       (3.04e-12 : ℝ)^2 * (302.47:ℝ)^2 * 966 * (206.7682722:ℝ)^2 * 0.910 *
           (0.2242:ℝ)^2 <
-        (PMConstants.Values.fermi 1)^2 * kaonDecayConstantE8^2 * kaonPlus * muon^2 *
+        (E8Constants.Values.fermi 1)^2 * kaonDecayConstantE8^2 * kaonPlus * muon^2 *
           (1 - (muon / kaonPlus)^2)^2 * vusE8^2 := by
     gcongr <;> first
       | exact hF2lo | exact hf2lo | exact hp.1 | exact hm2lo | exact hfac.1 | exact hV2lo
       | exact hFpos | exact hfpos | exact hmpos | exact hppos | exact hfacpos | exact hVpos
   have hprodhi :
-      (PMConstants.Values.fermi 1)^2 * kaonDecayConstantE8^2 * kaonPlus * muon^2 *
+      (E8Constants.Values.fermi 1)^2 * kaonDecayConstantE8^2 * kaonPlus * muon^2 *
           (1 - (muon / kaonPlus)^2)^2 * vusE8^2 <
         (3.05e-12 : ℝ)^2 * (302.48:ℝ)^2 * 967 * (206.7682723:ℝ)^2 * 0.911 *
           (0.2245:ℝ)^2 := by

@@ -4,7 +4,7 @@ import PMElementaryParticles.ProtocolInventory
 
 # Carrier → species bridge
 
-The substrate link/channel labels live in PMAction/PMSubstrate.  The base routing
+The substrate link/channel labels live in E8Action/E8Substrate.  The base routing
 protocols live in `ProtocolInventory`.  This module supplies the next bridge:
 channel label → base protocol → external species label.
 
@@ -29,16 +29,16 @@ def ofBaseProtocol : BaseProtocol → CarrierSpecies
   | .neutrino => .neutrino
 
 /-- Channel label → species, with `none` for the sterile vacancy. -/
-def channelSpecies (c : PMConstants.PacketGaugeActions.Channels) : Option CarrierSpecies :=
+def channelSpecies (c : E8Constants.PacketGaugeActions.Channels) : Option CarrierSpecies :=
   (baseProtocol c).map ofBaseProtocol
 
 /-- The sterile vacancy has no species. -/
-theorem sterile_channelSpecies_none (c : PMConstants.PacketGaugeActions.Channels)
+theorem sterile_channelSpecies_none (c : E8Constants.PacketGaugeActions.Channels)
     (h : baseProtocol c = none) : channelSpecies c = none := by
   simp [channelSpecies, h]
 
 /-- Every non-sterile channel has a species. -/
-theorem channelSpecies_some (c : PMConstants.PacketGaugeActions.Channels) (h : baseProtocol c ≠ none) :
+theorem channelSpecies_some (c : E8Constants.PacketGaugeActions.Channels) (h : baseProtocol c ≠ none) :
     ∃ s, channelSpecies c = some s := by
   cases hb : baseProtocol c with
   | none => contradiction
@@ -54,7 +54,7 @@ def CarrierSpecies.baseProtocol : CarrierSpecies → BaseProtocol
 def CarrierSpecies.charge (s : CarrierSpecies) : ℚ := s.baseProtocol.charge
 
 /-- The carrier→species bridge respects the E8 charge grading. -/
-theorem channelSpecies_charge {c : PMConstants.PacketGaugeActions.Channels}
+theorem channelSpecies_charge {c : E8Constants.PacketGaugeActions.Channels}
     {s : CarrierSpecies} (h : channelSpecies c = some s) :
     ChargeProtocols.Q c = s.charge := by
   unfold channelSpecies at h
@@ -64,9 +64,9 @@ theorem channelSpecies_charge {c : PMConstants.PacketGaugeActions.Channels}
       simp [hb] at h
       rcases h with rfl
       cases b
-      · convert baseProtocol_charge.2.2.1 c hb using 1; norm_num [ofBaseProtocol, CarrierSpecies.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign, CarrierSpecies.baseProtocol, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge]
-      · convert baseProtocol_charge.1 c hb using 1; norm_num [ofBaseProtocol, CarrierSpecies.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign, CarrierSpecies.baseProtocol, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge]
-      · convert baseProtocol_charge.2.1 c hb using 1; norm_num [ofBaseProtocol, CarrierSpecies.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign, CarrierSpecies.baseProtocol, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge]
-      · convert baseProtocol_charge.2.2.2 c hb using 1; norm_num [ofBaseProtocol, CarrierSpecies.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign, CarrierSpecies.baseProtocol, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge]
+      · convert baseProtocol_charge.2.2.1 c hb using 1; norm_num [ofBaseProtocol, CarrierSpecies.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign, CarrierSpecies.baseProtocol, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge]
+      · convert baseProtocol_charge.1 c hb using 1; norm_num [ofBaseProtocol, CarrierSpecies.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign, CarrierSpecies.baseProtocol, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge]
+      · convert baseProtocol_charge.2.1 c hb using 1; norm_num [ofBaseProtocol, CarrierSpecies.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign, CarrierSpecies.baseProtocol, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge]
+      · convert baseProtocol_charge.2.2.2 c hb using 1; norm_num [ofBaseProtocol, CarrierSpecies.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign, CarrierSpecies.baseProtocol, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge]
 
 end PMElementaryParticles.CarrierBridge

@@ -52,7 +52,7 @@ The balanced comparison reset keeps its own conditional thresholds.
 | `CompanionHeavyFlip.ready_pack`, `run_pack`, `run_twice_pack`; `CoherentGate.tensor_dot`, `unequal_needs_orthogonal` | Ordered companion classes recover the heavy address. The update transfers the companion class and returns after two runs. Overlapping weak outputs need orthogonal records. | Packed companion and retained record. |
 | `HeavyFlipRecords.quark_auxiliary_gap`, `no_exact_quark_record`, `electron_down_overlap` | Auxiliary outcome gaps for up and down are at most ½. Electron/down squared overlaps at `3π/2` and `π/2` are 1 and ¼. | Shared auxiliary-only hypercharge control with the massive slots left in place. |
 | `full_only_minimum`, `quarter_massive`, `paired_minimum`, `paired_tolls`, `paired_ladder`, `paired_gap_ratio` | Full and lepton-only flag ledgers in order e,d,u,ν are `(¾,¾,¼,¼)` and `(¾,(3−√3)/8,(5−√3)/8,¼)`. Their sum gives the charged ladder and gap ratio `2/(3+√3)`. | The relevant visits are independently required and each state flag is charged. These comparisons do not supply the exact record. |
-| `orbit_bit_price`, `orbit_record_minimum`, `orbit_record_tolls`, `orbit_record_ladder`, `down_geometric_mean`, `PMAction.TollAmplitude` | The two exact bit visits cost `(2,1,0,1)` in the stated polarity. Down's amplitude is the geometric mean for any common price per bit registration. | Admitted signed-axis phases, clean branch and a separate requirement for each bit. |
+| `orbit_bit_price`, `orbit_record_minimum`, `orbit_record_tolls`, `orbit_record_ladder`, `down_geometric_mean`, `E8Action.TollAmplitude` | The two exact bit visits cost `(2,1,0,1)` in the stated polarity. Down's amplitude is the geometric mean for any common price per bit registration. | Admitted signed-axis phases, clean branch and a separate requirement for each bit. |
 | `ElectricHeavyRecord.electric_generator`, `charge_from_bits`, `position_time_minimal`, `sector_time_minimal`, `same_wall_pair`, `packet_kick_phases`, `root_writer` | The electric charge gives the same record on either wall. The principal phase parameters are `3π` and `3π/2`. A quarter preparation, signed kick and three-quarter inverse write the basis record. | Matching-position reference, moving root orbit and supplied joint coupling. |
 | `colour_reference_toll`, `lepton_reference_toll`, `reference_flags_from_orbit_bits`, `embedded_step_flag`, `pulse_flags`, `two_bit_factor_toll` | The electric references share the position flag and complement the sector flag. Their two-bit totals are `(2,1,0,1)` and `(1,2,1,0)`. The exhibited writer's three factor flags give `1 + T_bits/2` for two writes. | Choose either comparison-output flags or the exhibited factor flags as paid registrations. These are distinct ledgers. |
 | `ElectricFourPortRecord.phase_codes`, `read_exact`, `decoder_word`, `exposure_eq_flags`, `exposure_tolls`, `forward_tolls`, `forward_no_ladder` | Fixed kicks and a decoder write four orthogonal records. Exposures tie electron and down. The forward logical-factor ledgers put down below electron in amplitude. | Prepared balanced bank and one registration per indicated flag. |
@@ -89,14 +89,14 @@ Open premises.
 noncomputable section
 namespace PMElementaryParticles.HeavyFlipRecords
 
-open PMAction PMConstants.ChannelOccupancy EventRequirements ProtocolFlagCosts Real
+open E8Action E8Constants.ChannelOccupancy EventRequirements ProtocolFlagCosts Real
 
 /-- The charge used by the diagonal packet transport. -/
-abbrev charge (c : PMConstants.PacketGaugeActions.Channels) : ℝ := (hyperchargeThirds c : ℝ) / 3
+abbrev charge (c : E8Constants.PacketGaugeActions.Channels) : ℝ := (hyperchargeThirds c : ℝ) / 3
 
 /-- The probability of any auxiliary outcome of a charge-only readout on a massive label.
 For fixed slot charge, `accept` can include the entire schedule and its auxiliary decoder. -/
-def auxiliaryAcceptance (accept : ℝ → ℝ) (cA cS : PMConstants.PacketGaugeActions.Channels) : ℝ :=
+def auxiliaryAcceptance (accept : ℝ → ℝ) (cA cS : E8Constants.PacketGaugeActions.Channels) : ℝ :=
   (accept (charge cA) + accept (charge cS)) / 2
 
 /-- Sharing the active slot's charge puts the quark partners' outcome probabilities
@@ -182,10 +182,10 @@ theorem quarter_massive (a : Fin 3) (i j k l : Fin 2) :
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [massiveFlag, he, hd, hu, hLi, hLl, hQj, hQk, hn] <;> ring
 
 /-- False indexes the full comparison and true the lepton-only comparison. -/
-def comparisonPrice (cA cS : PMConstants.PacketGaugeActions.Channels) (quarter : Bool) : ℝ :=
+def comparisonPrice (cA cS : E8Constants.PacketGaugeActions.Channels) (quarter : Bool) : ℝ :=
   massiveFlag (if quarter then π / 2 else 3 * π / 2) cA cS
 
-theorem comparisonPrice_nonneg (cA cS : PMConstants.PacketGaugeActions.Channels) (b : Bool) :
+theorem comparisonPrice_nonneg (cA cS : E8Constants.PacketGaugeActions.Channels) (b : Bool) :
     0 ≤ comparisonPrice cA cS b := by
   unfold comparisonPrice massiveFlag
   rw [hyperchargeFlag_eq_cos, hyperchargeFlag_eq_cos]
@@ -193,7 +193,7 @@ theorem comparisonPrice_nonneg (cA cS : PMConstants.PacketGaugeActions.Channels)
     cos_le_one ((if b then π / 2 else 3 * π / 2) * (hyperchargeThirds cS : ℝ) / 3)]
 
 /-- When only the shared static doublet comparison is required, once suffices under Economy. -/
-theorem full_only_minimum (cA cS : PMConstants.PacketGaugeActions.Channels) :
+theorem full_only_minimum (cA cS : E8Constants.PacketGaugeActions.Channels) :
     IsLeast {T | ∃ L : List Bool, RefreshSchedule.admissible {false} L ∧
         RefreshSchedule.cost (comparisonPrice cA cS) L = T}
       (massiveFlag (3 * π / 2) cA cS) := by
@@ -201,14 +201,14 @@ theorem full_only_minimum (cA cS : PMConstants.PacketGaugeActions.Channels) :
     RefreshSchedule.minimal_is_ledger _ (comparisonPrice_nonneg cA cS) ({false} : Finset Bool)
 
 /-- If the two comparisons are independently required, the Economy cost is their sum. -/
-theorem paired_minimum (cA cS : PMConstants.PacketGaugeActions.Channels) :
+theorem paired_minimum (cA cS : E8Constants.PacketGaugeActions.Channels) :
     IsLeast {T | ∃ L : List Bool, CoherentRefresh.Restores L ∧
         RefreshSchedule.cost (comparisonPrice cA cS) L = T}
       (massiveFlag (3 * π / 2) cA cS + massiveFlag (π / 2) cA cS) := by
   simpa [comparisonPrice, Fintype.sum_bool, add_comm] using
     CoherentRefresh.minimum_cost _ (comparisonPrice_nonneg cA cS)
 
-def pairedWallFlagSum (cA cS : PMConstants.PacketGaugeActions.Channels) : ℝ :=
+def pairedWallFlagSum (cA cS : E8Constants.PacketGaugeActions.Channels) : ℝ :=
   massiveFlag (3 * π / 2) cA cS + massiveFlag (π / 2) cA cS
 
 theorem paired_tolls (a : Fin 3) (i j k l : Fin 2) :
@@ -247,17 +247,17 @@ theorem paired_gap_ratio (a : Fin 3) (i j k : Fin 2) :
 
 /-- The phase comparing one of the signed-axis predicates against a clean bit.
 The phase difference is a half turn exactly on the marked part of the register. -/
-def orbitBitPhase (c : PMConstants.PacketGaugeActions.Channels) (position : Bool) : ℝ :=
+def orbitBitPhase (c : E8Constants.PacketGaugeActions.Channels) (position : Bool) : ℝ :=
   let r := HeavyFlipControl.labelRecord c
   if (if position then r.2 else r.1) then π else 0
 
 /-- The two-wall flag of this comparison is the mean of the slot flags. -/
-def orbitBitPrice (c : PMConstants.PacketGaugeActions.Channels) (b : Bool) : ℝ :=
+def orbitBitPrice (c : E8Constants.PacketGaugeActions.Channels) (b : Bool) : ℝ :=
   (DiagonalReadout.flag (orbitBitPhase c b) +
     DiagonalReadout.flag (orbitBitPhase (ControlledGluedRegister.opposite c) b)) / 2
 
 /-- With the designated record phases both walls write the same bit. -/
-theorem orbit_bit_price (c : PMConstants.PacketGaugeActions.Channels) (b : Bool) :
+theorem orbit_bit_price (c : E8Constants.PacketGaugeActions.Channels) (b : Bool) :
     orbitBitPrice c b = if (if b then (HeavyFlipControl.labelRecord c).2
       else (HeavyFlipControl.labelRecord c).1) then 1 else 0 := by
   unfold orbitBitPrice orbitBitPhase
@@ -265,7 +265,7 @@ theorem orbit_bit_price (c : PMConstants.PacketGaugeActions.Channels) (b : Bool)
   split <;> split <;> simp_all [DiagonalReadout.flag_pi]
 
 /-- One comparison for each independent bit gives the least scheduled flag cost. -/
-theorem orbit_record_minimum (c : PMConstants.PacketGaugeActions.Channels) :
+theorem orbit_record_minimum (c : E8Constants.PacketGaugeActions.Channels) :
     IsLeast {T | ∃ L : List Bool, CoherentRefresh.Restores L ∧
         RefreshSchedule.cost (orbitBitPrice c) L = T}
       (orbitBitPrice c false + orbitBitPrice c true) := by
@@ -275,7 +275,7 @@ theorem orbit_record_minimum (c : PMConstants.PacketGaugeActions.Channels) :
     split <;> split <;> norm_num
   simpa [Fintype.sum_bool, add_comm] using CoherentRefresh.minimum_cost _ h
 
-def orbitWriterFlagSum (c : PMConstants.PacketGaugeActions.Channels) : ℝ :=
+def orbitWriterFlagSum (c : E8Constants.PacketGaugeActions.Channels) : ℝ :=
   orbitBitPrice c false + orbitBitPrice c true
 
 theorem orbit_record_tolls (a : Fin 3) :

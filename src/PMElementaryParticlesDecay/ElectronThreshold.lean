@@ -25,7 +25,7 @@ Finals with coloured objects are composites (Hadrons); `ThresholdStable` is over
 -/
 noncomputable section
 namespace PMElementaryParticlesDecay.ElectronThreshold
-open PMElementaryParticles Catalogue CatalogueSelection PMFermionConstants.RowTemplate PMSubstrate
+open PMElementaryParticles Catalogue CatalogueSelection PMFermionConstants.RowTemplate E8Substrate
 
 /-- The electron's generation key: placed index 1, the key with no long branch. -/
 def electronKey : Generation := Generation.key 1
@@ -72,14 +72,14 @@ theorem heavy_mass (g : Generation) (hg : g ≠ electronKey) : 1 < leptonMass g 
     linarith
 
 theorem one_lt_wMass2 : 1 < TopWidth.wMass2 := by
-  have hw := PMConstants.ElectroweakBounds.weak_squared_bounds
-  have hv := PMConstants.JointConstants.vev_ratio_bounds
-  have hx : (481839 : ℝ) ^ 2 < (PMConstants.ElectroweakE8.vevRatio causalCoupling * 1) ^ 2 := by
+  have hw := E8Constants.ElectroweakBounds.weak_squared_bounds
+  have hv := E8Constants.JointConstants.vev_ratio_bounds
+  have hx : (481839 : ℝ) ^ 2 < (E8Constants.ElectroweakE8.vevRatio causalCoupling * 1) ^ 2 := by
     rw [mul_one]
     nlinarith [hv.1]
   have hp := mul_lt_mul'' hw.1 hx (by norm_num) (by positivity)
-  show 1 < PMConstants.GaugeSpectrum.wMassSquared causalCoupling 1
-  unfold PMConstants.GaugeSpectrum.wMassSquared PMConstants.ElectroweakE8.vev
+  show 1 < E8Constants.GaugeSpectrum.wMassSquared causalCoupling 1
+  unfold E8Constants.GaugeSpectrum.wMassSquared E8Constants.ElectroweakE8.vev
   linarith
 
 theorem one_lt_wMass : 1 < wMass := by
@@ -109,7 +109,7 @@ set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 400000 in
 /-- **The negative colour-singlet matter entries outside the electron's record are mu and tau
 records.** (The decision procedure is large: the instance size bound is raised.) -/
-theorem negative_matter : ∀ (b : Bool) (g : Generation) (c : PMConstants.PacketGaugeActions.Channels),
+theorem negative_matter : ∀ (b : Bool) (g : Generation) (c : E8Constants.PacketGaugeActions.Channels),
     colourSinglet (.inl (b, g, c)) → (labels (.inl (b, g, c))).electric < 0 →
       ¬ sameRecord (.inl (b, g, c)) electron →
         sameRecord (.inl (b, g, c)) (chargedLepton g b) ∧ g ≠ electronKey := by

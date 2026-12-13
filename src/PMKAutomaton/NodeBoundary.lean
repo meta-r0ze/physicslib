@@ -1,6 +1,6 @@
-import PMConstants.ExchangeAxis
-import PMAction.GenerationWalls
-import PMAction.ChiralityConvention
+import E8Constants.ExchangeAxis
+import E8Action.GenerationWalls
+import E8Action.ChiralityConvention
 import PMKAutomaton.GenerationIndex
 import PMKAutomaton.NodeCarriers
 import PersistenceMechanics.InformationTransfer
@@ -10,7 +10,7 @@ import PersistenceMechanics.InformationTransfer
 
 This module derives the node-crossing count of each transfer class. The definitions and inputs are:
 
-* the class wall `classWall c = side 0 c` (`PMAction.GenerationWalls.side`);
+* the class wall `classWall c = side 0 c` (`E8Action.GenerationWalls.side`);
 * the reference wall `refWall = false`, derived from the reference's support
   (`reference_support_wall`);
 * the in-cycle fact `inCycle_iff`: only class `0` stays in the reference-maintenance cycle.
@@ -35,8 +35,8 @@ reference-wall change (`|Vcb|`) and the other-wall change (`|Vub|`).
 
 noncomputable section
 namespace PMKAutomaton.NodeBoundary
-open PMAction PMAction.GenerationWalls PMAction.CarrierEvents PMConstants.ExchangeAxis
-open PMAction.ConcreteFermion Matrix
+open E8Action E8Action.GenerationWalls E8Action.CarrierEvents E8Constants.ExchangeAxis
+open E8Action.ConcreteFermion Matrix
 open PersistenceMechanics.InformationTransfer
 
 /-- A transfer stays in the cycle when its class has an exchange displacement off the reference
@@ -48,10 +48,10 @@ theorem inCycle_iff (c : Fin 3) : InCycle c ↔ c = 0 := by
   constructor
   · rintro ⟨d, hd⟩
     by_contra h
-    exact PMConstants.ExchangeAxis.spinor_ne c h d hd
+    exact E8Constants.ExchangeAxis.spinor_ne c h d hd
   · rintro rfl
     have hpos : 0 < (Finset.univ.filter fun d : Carrier 0 => vector d 0 = 0).card := by
-      rw [PMConstants.ExchangeAxis.vector_free]; norm_num
+      rw [E8Constants.ExchangeAxis.vector_free]; norm_num
     obtain ⟨d, hd⟩ := Finset.card_pos.mp hpos
     exact ⟨d, (Finset.mem_filter.mp hd).2⟩
 

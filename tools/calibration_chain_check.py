@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Calibration chain for the charged-lepton protocol (PMAction TODO, Fermion mode).
+"""Calibration chain for the charged-lepton protocol (E8Action TODO, Fermion mode).
 
 Lepton data (m_e, m_mu, m_tau). For k = alpha/2 and k = alpha: fit the heavy-label weight s to
 m_mu/m_tau and the one-leg lift eps to m_e/m_tau, and print the singular values in hop units.

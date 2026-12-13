@@ -1,6 +1,6 @@
 import PMKAutomaton.NodeLaws
 import PMFlavor.FlavorConstants
-import PMSubstrate.Impedance
+import E8Substrate.Impedance
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -223,7 +223,7 @@ theorem jarlskog_real (V : Fin 3 → Fin 3 → ℂ) (hV : ∀ i j, (V i j).im = 
   simp only [Complex.conj_ofReal, ← Complex.ofReal_mul, Complex.ofReal_im]
 
 /-- A nonzero Jarlskog invariant needs a non-real mixing amplitude
-(`PMConstants.RealUpdate`: the same reality fixes `θ ∈ πℤ`). -/
+(`E8Constants.RealUpdate`: the same reality fixes `θ ∈ πℤ`). -/
 theorem cp_needs_complex_mixing (V : Fin 3 → Fin 3 → ℂ) (hJ : jarlskog V ≠ 0) :
     ∃ i j, (V i j).im ≠ 0 := by
   by_contra h
@@ -239,9 +239,9 @@ theorem jarlskog_ckm {c12 s12 c23 s23 c13 s13 : ℝ} (u : ℂ) (r12 : c12^2 + s1
 
 def s12 : ℝ := Real.pi / 14
 def c12 : ℝ := Real.sqrt (1 - s12^2)
-def s13 : ℝ := 1 / (2*PMSubstrate.geometricIndex + Real.pi)
+def s13 : ℝ := 1 / (2*E8Substrate.geometricIndex + Real.pi)
 def c13 : ℝ := Real.sqrt (1 - s13^2)
-def vcb : ℝ := (Real.pi + 2) / (PMSubstrate.geometricIndex - 4*Real.pi)
+def vcb : ℝ := (Real.pi + 2) / (E8Substrate.geometricIndex - 4*Real.pi)
 def s23 : ℝ := vcb / c13
 def c23 : ℝ := Real.sqrt (1 - s23^2)
 /-- `|κ₁|/|κ₀κ₂| = s₁₃/(s₁₂|V_cb|)`, the cosine of the removal corner. -/
@@ -250,8 +250,8 @@ def cornerRatio : ℝ := s13 / (s12 * vcb)
 def δ : ℝ := Real.arccos cornerRatio
 def pmJ : ℝ := c12*s12*c23*s23*c13^2*s13*Real.sin δ
 
-lemma ai_bounds : (137.0359992 : ℝ) < PMSubstrate.geometricIndex ∧ PMSubstrate.geometricIndex < 137.0359993 := by
-  have h := PMSubstrate.geometricIndex_bounds
+lemma ai_bounds : (137.0359992 : ℝ) < E8Substrate.geometricIndex ∧ E8Substrate.geometricIndex < 137.0359993 := by
+  have h := E8Substrate.geometricIndex_bounds
   constructor <;> linarith [h.1, h.2]
 
 lemma s12_bounds : (0.2243994 : ℝ) < s12 ∧ s12 < 0.2243995 := by
@@ -260,7 +260,7 @@ lemma s12_bounds : (0.2243994 : ℝ) < s12 ∧ s12 < 0.2243995 := by
 lemma s13_bounds : (0.0036073 : ℝ) < s13 ∧ s13 < 0.0036074 := by
   have ha := ai_bounds
   have hp1 := Real.pi_gt_d6; have hp2 := Real.pi_lt_d6
-  have hd : 0 < 2*PMSubstrate.geometricIndex + Real.pi := by linarith
+  have hd : 0 < 2*E8Substrate.geometricIndex + Real.pi := by linarith
   unfold s13
   constructor
   · rw [lt_div_iff₀ hd]; linarith
@@ -269,7 +269,7 @@ lemma s13_bounds : (0.0036073 : ℝ) < s13 ∧ s13 < 0.0036074 := by
 lemma s13_tight : (0.00360732 : ℝ) < s13 ∧ s13 < 0.00360733 := by
   have ha := ai_bounds
   have hp1 := Real.pi_gt_d6; have hp2 := Real.pi_lt_d6
-  have hd : 0 < 2*PMSubstrate.geometricIndex + Real.pi := by linarith
+  have hd : 0 < 2*E8Substrate.geometricIndex + Real.pi := by linarith
   unfold s13
   constructor
   · rw [lt_div_iff₀ hd]; linarith
@@ -278,7 +278,7 @@ lemma s13_tight : (0.00360732 : ℝ) < s13 ∧ s13 < 0.00360733 := by
 lemma vcb_tight : (0.041308 : ℝ) < vcb ∧ vcb < 0.04130802 := by
   have ha := ai_bounds
   have hp1 := Real.pi_gt_d6; have hp2 := Real.pi_lt_d6
-  have hd : 0 < PMSubstrate.geometricIndex - 4*Real.pi := by linarith
+  have hd : 0 < E8Substrate.geometricIndex - 4*Real.pi := by linarith
   unfold vcb
   constructor
   · rw [lt_div_iff₀ hd]; linarith
@@ -287,7 +287,7 @@ lemma vcb_tight : (0.041308 : ℝ) < vcb ∧ vcb < 0.04130802 := by
 lemma vcb_bounds : (0.041308 : ℝ) < vcb ∧ vcb < 0.0413081 := by
   have ha := ai_bounds
   have hp1 := Real.pi_gt_d6; have hp2 := Real.pi_lt_d6
-  have hd : 0 < PMSubstrate.geometricIndex - 4*Real.pi := by linarith
+  have hd : 0 < E8Substrate.geometricIndex - 4*Real.pi := by linarith
   unfold vcb
   constructor
   · rw [lt_div_iff₀ hd]; linarith

@@ -1,6 +1,6 @@
 import PMCosmology.Scaling
-import PMSubstrate.Impedance
-import PMConstants.Partition
+import E8Substrate.Impedance
+import E8Constants.Partition
 import Mathlib.Data.Fintype.Prod
 
 /-! Internal finite-budget bookkeeping and the conditional cosmological load law.
@@ -8,12 +8,12 @@ The numerical multiplier's cosmological interpretation is an explicit model inpu
 noncomputable section
 namespace PMCosmology.SubstrateLoad
 open Finset
-open PMSubstrate
+open E8Substrate
 
-abbrev CoordinateSlots := Fin PMSubstrate.E8Values.D × Fin PMSubstrate.E8Values.Delta
+abbrev CoordinateSlots := Fin E8Substrate.E8Values.D × Fin E8Substrate.E8Values.Delta
 
-def channelStress : ℝ := 1/(2*(PMSubstrate.E8Values.nu : ℝ))
-def boundaryStress : ℝ := PMSubstrate.E8Values.chi/(PMSubstrate.E8Values.Delta : ℝ)
+def channelStress : ℝ := 1/(2*(E8Substrate.E8Values.nu : ℝ))
+def boundaryStress : ℝ := E8Substrate.E8Values.chi/(E8Substrate.E8Values.Delta : ℝ)
 def manifoldStress : ℝ := 1/Fintype.card CoordinateSlots
 
 def payloadFraction : ℝ := (Fintype.card CoordinateSlots-1 : ℕ)/
@@ -36,9 +36,9 @@ theorem complement_of_payload : manifoldStress = 1-payloadFraction := by
   norm_num [manifoldStress, payloadFraction, CoordinateSlots, baseline, Fintype.card_prod]
 
 /-- Direct link to the earlier paper's already formalized payload fraction. -/
-theorem earlier_payload_complement : manifoldStress = 1-PMConstants.overhead := by
+theorem earlier_payload_complement : manifoldStress = 1-E8Constants.overhead := by
   rw [reserved_slot_fraction]
-  norm_num [PMConstants.overhead]
+  norm_num [E8Constants.overhead]
 
 theorem load_from_budget_terms : loadFactor = 1+channelStress+boundaryStress+manifoldStress := by
   norm_num [loadFactor, channelStress, boundaryStress, manifoldStress, coordinate_slots, baseline]

@@ -158,11 +158,11 @@ links affect that trace.
 
 namespace PMKAutomaton.LocalController
 
-open PMAction
+open E8Action
 
 abbrev Requests := Bool × Bool
 abbrev Ports := Bool × Bool
-abbrev Phase := Fin PMSubstrate.E8Values.Delta
+abbrev Phase := Fin E8Substrate.E8Values.Delta
 abbrev Guard := Ports → Bool
 abbrev Rule := Phase → Requests → Guard
 abbrev Registers := (ℤ → Requests × Bool) × OpenReferenceFlow.State ℤ Bool
@@ -184,10 +184,10 @@ theorem probe_realises_trial (phase : Phase) (c : Requests × Bool)
     (z : SubstrateReflection.Lattice) :
     ClockedRootTrials.tick (c.1, (orbitPoint z c.2, phase)) =
       ((advanceProbe phase c).1,
-        (orbitPoint z (advanceProbe phase c).2, finRotate PMSubstrate.E8Values.Delta phase)) := by
+        (orbitPoint z (advanceProbe phase c).2, finRotate E8Substrate.E8Values.Delta phase)) := by
   change (c.1, (if ClockedRootTrials.fire c.1 phase then
     SubstrateReflection.reflect (orbitPoint z c.2) else orbitPoint z c.2,
-    finRotate PMSubstrate.E8Values.Delta phase)) = _
+    finRotate E8Substrate.E8Values.Delta phase)) = _
   rcases c with ⟨requests, side⟩
   cases side <;> cases h : ClockedRootTrials.fire requests phase <;>
     simp [advanceProbe, orbitPoint, h, SubstrateReflection.involutive z]
@@ -199,7 +199,7 @@ def rawStep (rule : Rule) (phase : Phase) (s : Registers) : Registers :=
     applyGuard (rule phase (s.1 x).1) (OpenReferenceFlow.streamShift OpenReferenceFlow.line s.2 x))
 
 def rawTick (rule : Rule) (s : State) : State :=
-  (finRotate PMSubstrate.E8Values.Delta s.1, rawStep rule s.1 s.2)
+  (finRotate E8Substrate.E8Values.Delta s.1, rawStep rule s.1 s.2)
 
 theorem radius_one (rule : Rule) (phase : Phase) (s t : Registers) (x : ℤ)
     (hc : s.1 x = t.1 x) (hl : (s.2 (x - 1)).1 = (t.2 (x - 1)).1)
@@ -280,7 +280,7 @@ theorem reversible_iff_rows (rule : Rule) :
       (Equiv.prodCongr (Equiv.refl _) (OpenReferenceFlow.shiftEquiv OpenReferenceFlow.line)).trans
         ((scatter_involutive rule phase (h phase)).toPerm _)
     let full : Equiv.Perm State :=
-      (Equiv.prodCongrRight step).trans (Equiv.prodCongr (finRotate PMSubstrate.E8Values.Delta) (Equiv.refl _))
+      (Equiv.prodCongrRight step).trans (Equiv.prodCongr (finRotate E8Substrate.E8Values.Delta) (Equiv.refl _))
     exact full.bijective
 
 /-- Enumerate the 16 possible Boolean rows individually. No row is
@@ -416,7 +416,7 @@ theorem control_iterates_eq (a b : Rule) (s : State) (n : ℕ) :
   | succ n ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
     exact congrArg (fun q : Phase × (ℤ → Requests × Bool) =>
-      (finRotate PMSubstrate.E8Values.Delta q.1, advanceProbe q.1 ∘ q.2)) ih
+      (finRotate E8Substrate.E8Values.Delta q.1, advanceProbe q.1 ∘ q.2)) ih
 
 /-- The tagged open route agrees as a full retained state at every tick,
     including the request and probe fields, from the same start. -/
@@ -527,8 +527,8 @@ theorem receiver_dual_local (s t : State) (x : ℤ)
 
 /-- Commutation with the bare clock is weaker than commutation with a tick. -/
 theorem receiver_dual_bare_clock (s : State) :
-    receiverDual (finRotate PMSubstrate.E8Values.Delta s.1, s.2) =
-      (finRotate PMSubstrate.E8Values.Delta (receiverDual s).1, (receiverDual s).2) := rfl
+    receiverDual (finRotate E8Substrate.E8Values.Delta s.1, s.2) =
+      (finRotate E8Substrate.E8Values.Delta (receiverDual s).1, (receiverDual s).2) := rfl
 
 theorem receiver_dual_population (s : State) (x : ℤ) (pop : Bool → ℝ) :
     pop ((receiverDual s).2.2 x).1 + pop ((receiverDual s).2.2 x).2 =
@@ -566,10 +566,10 @@ private theorem or_double_swap_ports (s : State)
   simp
 
 def probeClock (u : Phase × (Requests × Bool)) : Phase × (Requests × Bool) :=
-  (finRotate PMSubstrate.E8Values.Delta u.1, advanceProbe u.1 u.2)
+  (finRotate E8Substrate.E8Values.Delta u.1, advanceProbe u.1 u.2)
 
 private theorem probe_return :
-    ∀ c : Requests, ∀ b : Bool, (probeClock^[2 * PMSubstrate.E8Values.Delta]) (0, (c, b)) = (0, (c, b)) := by
+    ∀ c : Requests, ∀ b : Bool, (probeClock^[2 * E8Substrate.E8Values.Delta]) (0, (c, b)) = (0, (c, b)) := by
   decide +kernel
 
 private theorem probeClock_trace (rule : Rule) (s : State) (x : ℤ) (n : ℕ) :
@@ -590,7 +590,7 @@ private theorem state_eq_of_observations {u s : State} (ports : u.2.2 = s.2.2)
 
 private theorem or_returns_after_two_periods (s : State) (hp : s.1 = 0)
     (h : ∀ x, (s.2.1 x).1 = (true, true)) :
-    (rawTick exchangeOnEither)^[2 * PMSubstrate.E8Values.Delta] s = s := by
+    (rawTick exchangeOnEither)^[2 * E8Substrate.E8Values.Delta] s = s := by
   have ports (n : ℕ) : (((rawTick exchangeOnEither)^[2 * n]) s).2.2 = s.2.2 := by
     induction n with
     | zero => rfl
@@ -598,15 +598,15 @@ private theorem or_returns_after_two_periods (s : State) (hp : s.1 = 0)
       rw [Nat.mul_succ, Nat.add_comm (2 * n) 2, Function.iterate_add_apply]
       exact (or_double_swap_ports _ (fun x =>
         (retained_request _ _ _ _).trans (h x))).trans ih
-  let u := (rawTick exchangeOnEither)^[2 * PMSubstrate.E8Values.Delta] s
+  let u := (rawTick exchangeOnEither)^[2 * E8Substrate.E8Values.Delta] s
   have probe (x : ℤ) : (u.1, u.2.1 x) = (s.1, s.2.1 x) := by
     calc
-      _ = (probeClock^[2 * PMSubstrate.E8Values.Delta]) (s.1, s.2.1 x) :=
-        probeClock_trace exchangeOnEither s x (2 * PMSubstrate.E8Values.Delta)
+      _ = (probeClock^[2 * E8Substrate.E8Values.Delta]) (s.1, s.2.1 x) :=
+        probeClock_trace exchangeOnEither s x (2 * E8Substrate.E8Values.Delta)
       _ = _ := by
         rw [hp]
         exact probe_return (s.2.1 x).1 (s.2.1 x).2
-  exact state_eq_of_observations (u := u) (s := s) (ports PMSubstrate.E8Values.Delta) probe
+  exact state_eq_of_observations (u := u) (s := s) (ports E8Substrate.E8Values.Delta) probe
 
 private theorem and_idle_live (s : State)
     (h : ∀ x, (s.2.1 x).1 = (false, false)) (n : ℕ) (x : ℤ) :
@@ -639,9 +639,9 @@ theorem no_request_complement_conjugacy (d : State → State) (hinj : Function.I
     | zero => rfl
     | succ n ih =>
       rw [Function.iterate_succ_apply', Function.iterate_succ_apply', h, ih]
-  have hr := hinj ((he (2 * PMSubstrate.E8Values.Delta)).trans
+  have hr := hinj ((he (2 * E8Substrate.E8Values.Delta)).trans
     (or_returns_after_two_periods (d s) (hp s) (fun x => hc s x)))
-  have hx := and_idle_live s (fun _ => rfl) (2 * PMSubstrate.E8Values.Delta) 0
+  have hx := and_idle_live s (fun _ => rfl) (2 * E8Substrate.E8Values.Delta) 0
   rw [hr] at hx
   change true = false at hx
   cases hx

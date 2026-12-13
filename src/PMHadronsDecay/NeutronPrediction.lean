@@ -1,7 +1,7 @@
 import PMHadronsDecay.BetaCalibration
-import PMAction.MinimalCube
+import E8Action.MinimalCube
 import PMElementaryParticlesDecay.BetaLattice
-import PMSubstrate.E8Margin
+import E8Substrate.E8Margin
 import PMHadrons.CompositeMasses
 import PMElementaryParticles.PhysicalUnits
 import PMElementaryParticles.Values
@@ -22,7 +22,7 @@ noncomputable section
 namespace PMHadronsDecay
 open PMHadrons
 open PMElementaryParticles PMElementaryParticlesDecay
-open PMAction.MinimalCube
+open E8Action.MinimalCube
 
 /-- Minimal volume-persistent cube. -/
 def neutronCube : Nat := 3
@@ -60,16 +60,16 @@ noncomputable def neutronCutoffExact : ℝ :=
     PMHadrons.CompositeMasses.proton
 
 /-- E8 margin factor `1 − χ/Δ = 41/43`: the substrate's `E8Margin.phaseMargin`. -/
-abbrev neutronMarginFactor : ℝ := PMSubstrate.E8Margin.phaseMargin
+abbrev neutronMarginFactor : ℝ := E8Substrate.E8Margin.phaseMargin
 
 theorem neutronMarginFactor_eq : neutronMarginFactor = 41 / 43 :=
-  PMSubstrate.E8Margin.phaseMargin_eq
+  E8Substrate.E8Margin.phaseMargin_eq
 
 theorem neutronMarginFactor_pos : 0 < neutronMarginFactor := by
   rw [neutronMarginFactor_eq]; norm_num
 
 theorem neutronMarginFactor_eq_substrate :
-    neutronMarginFactor = PMSubstrate.E8Margin.phaseMargin := rfl
+    neutronMarginFactor = E8Substrate.E8Margin.phaseMargin := rfl
 
 
 /-- The lowest `3×3×3` Dirichlet eigenvalue is `6 − 3√2`. -/

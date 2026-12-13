@@ -132,7 +132,7 @@ theorem sphereCoulomb_factor :
 
 theorem sphereCoulomb_exponent :
     ((χ : ℝ) / (σ - χ : Nat)) = (2 : ℝ) / 3 := by
-  norm_num [σ, χ, PMSubstrate.baseline]
+  norm_num [σ, χ, E8Substrate.baseline]
 
 theorem sphereCoulomb_zero (c : ℝ) (a : Nat) : sphereCoulomb c 0 a = 0 := by
   simp [sphereCoulomb]

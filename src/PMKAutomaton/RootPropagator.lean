@@ -1,6 +1,6 @@
 import PMKAutomaton.RootTick
 import PMKAutomaton.ClockAxis
-import PMAction.WallCoin
+import E8Action.WallCoin
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
@@ -35,12 +35,12 @@ that is not claimed here. The physical record tick (`ClockScale.recordTick`) is 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PMKAutomaton.RootPropagator
-open Matrix PMAction PMAction.ConcreteFermion PMKAutomaton.AlignedRootWalk PMKAutomaton.WilsonRoots
+open Matrix E8Action E8Action.ConcreteFermion PMKAutomaton.AlignedRootWalk PMKAutomaton.WilsonRoots
   PMKAutomaton.RootTick
 open scoped Matrix.Norms.Operator ComplexOrder
 local instance {n : Type*} [Fintype n] : TopologicalSpace (Matrix n n ℂ) :=
   (Matrix.linftyOpNormedAddCommGroup : NormedAddCommGroup (Matrix n n ℂ)).toMetricSpace.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-local notation "M" => Matrix PMAction.ConcreteFermion.Sites PMAction.ConcreteFermion.Sites ℂ
+local notation "M" => Matrix E8Action.ConcreteFermion.Sites E8Action.ConcreteFermion.Sites ℂ
 
 /-! ## A uniform bound on `H` and the first-order tick -/
 
@@ -82,8 +82,8 @@ theorem root_tick_first_order (a : Fin 3 → ℝ) (m0 : ℝ) :
   have hm' := hm.trans (mul_le_mul_of_nonneg_right hmono (sq_nonneg τ))
   calc ‖rootTick a m0 k τ - (1 + τ • ((-Complex.I) • WilsonRoots.hamiltonian a m0 k))‖
       = ‖(rootTick a m0 k τ -
-            PMAction.Execution.ModeRecord.modeUpdate (WilsonRoots.hamiltonian a m0 k) τ) +
-          (PMAction.Execution.ModeRecord.modeUpdate (WilsonRoots.hamiltonian a m0 k) τ -
+            E8Action.Execution.ModeRecord.modeUpdate (WilsonRoots.hamiltonian a m0 k) τ) +
+          (E8Action.Execution.ModeRecord.modeUpdate (WilsonRoots.hamiltonian a m0 k) τ -
             (1 + τ • ((-Complex.I) • WilsonRoots.hamiltonian a m0 k)))‖ := by
         congr 1; abel
     _ ≤ _ := norm_add_le _ _
@@ -189,7 +189,7 @@ lemma symbol_sq (k : Fin 3 → ℝ) (r : AlignedRootWalk.Root) : symbol k r * sy
 lemma factor_unitary (a k : Fin 3 → ℝ) (τ : ℝ) (r : AlignedRootWalk.Root) :
     factor a k τ r ∈ unitary M := by
   apply Matrix.mem_unitaryGroup_iff'.mpr
-  exact PMAction.ConfinedCarrier.axisStep_unitary' _
+  exact E8Action.ConfinedCarrier.axisStep_unitary' _
     (by unfold symbol; exact RootLinkSymbol.hermitian _ _) (by rw [symbol_sq, one_mul]) _
 
 lemma onsite_hermitian (m0 : ℝ) : (onsite m0).IsHermitian := by

@@ -6,7 +6,7 @@ import PMKAutomaton.NodeBoundary
 import PMKAutomaton.NodeRecord
 import PMKAutomaton.MaximinRefresh
 import PMKAutomaton.SectorToll
-import PMSubstrate.ClockScale
+import E8Substrate.ClockScale
 
 /-!
 # The node's operational action: registered inventory and the remaining coupling
@@ -34,7 +34,7 @@ No PMFlavor or later library is imported, and no phase price is selected to clos
 
 noncomputable section
 namespace PMKAutomaton.NodeAction
-open PMSubstrate PMSubstrate.E8Values
+open E8Substrate E8Substrate.E8Values
 open PersistenceMechanics PersistenceMechanics.OperationalBilling
 open SubstrateSchedule
 
@@ -197,9 +197,9 @@ theorem service_saturation_iff (c : ℝ) :
 NodeBoundary's leg count alone does not admit or schedule those primitives. -/
 theorem leg_action (cls : Fin 3) (toll : ℝ) :
     OperationalClock.demand (toll * causalCoupling) (NodeBoundary.legs cls) refreshFrequency =
-      PMAction.CommonResponse.responseCost toll (NodeBoundary.legs cls) causalCoupling /
+      E8Action.CommonResponse.responseCost toll (NodeBoundary.legs cls) causalCoupling /
         (Delta : ℝ) := by
-  unfold OperationalClock.demand refreshFrequency PMAction.CommonResponse.responseCost
+  unfold OperationalClock.demand refreshFrequency E8Action.CommonResponse.responseCost
   ring
 
 /-- K2's Born readout is invariant under a unit-modulus phase, so it cannot select the

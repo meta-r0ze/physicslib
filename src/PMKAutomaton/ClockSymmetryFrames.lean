@@ -11,7 +11,7 @@ It uses the normal form of arbitrary elements of the intrinsic stabilizers.
 -/
 noncomputable section
 namespace PMKAutomaton.ClockSymmetry
-open Matrix PMSubstrate.Lattices PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
+open Matrix E8Substrate.Lattices PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
 
 def allFrames : Fin 48 → SpatialFrame :=
   ![(![0,1,2],![false,false,false]),

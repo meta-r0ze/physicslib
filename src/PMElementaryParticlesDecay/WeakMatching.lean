@@ -1,6 +1,6 @@
-import PMConstants.MatterRunning
-import PMAction.ContactMatching
-import PMAction.ChargedCurrent
+import E8Constants.MatterRunning
+import E8Action.ContactMatching
+import E8Action.ChargedCurrent
 import PMElementaryParticlesDecay.MassScaling
 
 /-!
@@ -10,12 +10,12 @@ import PMElementaryParticlesDecay.MassScaling
 now supply each ingredient:
 
 * `mediator_mass_derived`: on Paper III's reference, `M_W² = g²v²/4`
-  (`PMConstants.MatterRunning.mWsq_eq`, from `ReferenceMasses.charged_entry`).
+  (`E8Constants.MatterRunning.mWsq_eq`, from `ReferenceMasses.charged_entry`).
 * `matching_from_reference`: hence `g²/(8 M_W²) = 1/(2v²)` for every `g ≠ 0`, the identity of
   `mediator_matching`, with the mass relation derived rather than assumed.
 * `fermi_from_reference`: `G_F = 1/(√2 v²)` (Paper III), using Paper II's contact limit
-  (`PMAction.ContactMatching.contact_limit`) and vertex factor `g/(2√2)`
-  (`PMAction.ChargedCurrent.vertex_coefficient`).
+  (`E8Action.ContactMatching.contact_limit`) and vertex factor `g/(2√2)`
+  (`E8Action.ChargedCurrent.vertex_coefficient`).
 
 **The spectrum moments.** `MassScaling.spectrum` is the massless V-A electron spectrum.
 * `spectrum_normalized`: `∫₀¹ 2x²(3 - 2x) dx = 1`.
@@ -27,7 +27,7 @@ the physical three-body phase-space measure from substrate counting remains open
 
 noncomputable section
 namespace PMElementaryParticlesDecay.WeakMatching
-open PMConstants MatterRunning MassScaling intervalIntegral
+open E8Constants MatterRunning MassScaling intervalIntegral
 
 theorem mediator_mass_derived (g v : ℝ) : mWsq g v = g ^ 2 * v ^ 2 / 4 := mWsq_eq g v
 

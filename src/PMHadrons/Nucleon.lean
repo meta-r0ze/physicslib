@@ -1,7 +1,7 @@
 import Mathlib.Tactic
 import PMElementaryParticles.SubstrateLedger
-import PMAction.WeakVertex
-import PMConstants.BaryonNumber
+import E8Action.WeakVertex
+import E8Constants.BaryonNumber
 import PMHadrons.Composite
 
 /-!
@@ -69,7 +69,7 @@ def toProtocol : Quark → PMElementaryParticles.ProtocolInventory.BaseProtocol
 /-- The quark charge is exactly Paper V's protocol charge. -/
 theorem charge_eq_protocol (q : Quark) :
     charge q = PMElementaryParticles.ProtocolInventory.BaseProtocol.charge (toProtocol q) := by
-  cases q <;> norm_num [charge_up, charge_down, toProtocol, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
+  cases q <;> norm_num [charge_up, charge_down, toProtocol, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign]
 
 end Quark
 
@@ -98,7 +98,7 @@ def charge (n : Nucleon) : ℚ := ∑ i : Fin 3, Quark.charge (content n i)
 def baryon (n : Nucleon) : ℚ := ∑ i : Fin 3, Quark.baryon (content n i)
 
 /-- The actual substrate channel for colour slot `i` holding flavor `q`. -/
-def slotChannel (i : Fin 3) (q : Quark) : PMConstants.PacketGaugeActions.Channels :=
+def slotChannel (i : Fin 3) (q : Quark) : E8Constants.PacketGaugeActions.Channels :=
   .inl (i, if q = .up then 0 else 1)
 
 /-- **The substrate charge generator agrees with the quark charge on each slot.** -/
@@ -117,8 +117,8 @@ theorem charge_eq_channels (n : Nucleon) :
 
 /-- **Three colour slots give baryon number one**: each colour axis carries `1/3`. -/
 theorem baryon_from_three_colours :
-    (∑ i : Fin 3, PMConstants.BaryonNumber.axisB (Fin.succ i)) = 1 := by
-  simp [PMConstants.BaryonNumber.axisB, PMConstants.CarrierRepresentation.blAxis,
+    (∑ i : Fin 3, E8Constants.BaryonNumber.axisB (Fin.succ i)) = 1 := by
+  simp [E8Constants.BaryonNumber.axisB, E8Constants.CarrierRepresentation.blAxis,
     Fin.succ_ne_zero]
 
 theorem colour_singlet_slots : (Finset.univ : Finset (Fin 3)).card = 3 := rfl
@@ -126,8 +126,8 @@ theorem colour_singlet_slots : (Finset.univ : Finset (Fin 3)).card = 3 := rfl
 /-- Two spin states per nucleon, the trace of the PM-2 chiral projector. -/
 def spinStates : ℕ := 2
 
-theorem spinStates_eq_trace : (spinStates : ℂ) = PMAction.WeakVertex.PL.trace := by
-  rw [PMAction.WeakVertex.PL_trace]
+theorem spinStates_eq_trace : (spinStates : ℂ) = E8Action.WeakVertex.PL.trace := by
+  rw [E8Action.WeakVertex.PL_trace]
   norm_num [spinStates]
 
 /-- Third component of isospin. -/

@@ -1,14 +1,14 @@
 import PersistenceMechanics.LedgerSigns
-import PMSubstrate.OccupancyCost
-import PMSubstrate.E8Values
-import PMConstants.ProgramClasses
+import E8Substrate.OccupancyCost
+import E8Substrate.E8Values
+import E8Constants.ProgramClasses
 import PMKAutomaton.ClassicalLimit
-import PMSubstrate.ClockScale
+import E8Substrate.ClockScale
 import PMElementaryParticles.ReversalEvents
 import PMElementaryParticles.GluedExcursions
 import PMElementaryParticles.RecordEncoding
 import PMElementaryParticles.RecordCoordinates
-import PMSubstrate.DerivedParameters
+import E8Substrate.DerivedParameters
 import PersistenceMechanics.Requirements
 import Mathlib.InformationTheory.Hamming
 
@@ -39,14 +39,14 @@ and its countermodels are retired (git history). See OVERVIEW's tried-and-retire
 -/
 noncomputable section
 namespace PMElementaryParticles.NoGo
-open PMSubstrate (Generation)
+open E8Substrate (Generation)
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSites
 open PMElementaryParticles.ClockWalk PMElementaryParticles.EPLabelGen
 open PMElementaryParticles.IsolatedExcitation
 open PMElementaryParticles.HeavyFlipControl PMElementaryParticles.RingRates
-open PMElementaryParticles.ReversalEvents PMConstants.PacketGaugeActions
+open PMElementaryParticles.ReversalEvents E8Constants.PacketGaugeActions
 open PMElementaryParticles.ControlledGluedRegister
-open PMKAutomaton PMSubstrate.OccupancyCost PMSubstrate.E8Values
+open PMKAutomaton E8Substrate.OccupancyCost E8Substrate.E8Values
 open PersistenceMechanics.Requirements
 
 /-- A word may change direction arbitrarily; each increment must be an admitted ring root. -/
@@ -89,7 +89,7 @@ theorem zero_key_word_preserves (z : V) (w : List V)
       (FootprintNoGo.zero_key_preserves z r (h r (by simp)))
 
 /-- Another nonzero key gives a returning route that does not visit zero. -/
-theorem other_key_avoids_zero : ∀ k h : PMSubstrate.Glue,
+theorem other_key_avoids_zero : ∀ k h : E8Substrate.Glue,
     k ≠ 0 → h ≠ 0 → h ≠ k →
       k+h ≠ 0 ∧ k+h ≠ k ∧ (k+h)+h = k := by decide +kernel
 
@@ -128,7 +128,7 @@ theorem native_admission_iff (c : Fin 3) (q : OccupiedConfig c) :
       ∃ v : VacuumLabel c, ∃ l : PacketLabel, q = occupiedInput c v l := by
   constructor
   · intro h
-    obtain ⟨⟨v,l⟩, he⟩ := (PMAction.IndependentRegisters.valid_iff q).mp h
+    obtain ⟨⟨v,l⟩, he⟩ := (E8Action.IndependentRegisters.valid_iff q).mp h
     exact ⟨v, l, he.symm⟩
   · rintro ⟨v,l,rfl⟩
     exact occupiedInput_admitted c v l
@@ -190,7 +190,7 @@ theorem price_support_not_determined_by_value :
     cost { events := chi } = cost { map := 1 } ∧
       explicitSlots { events := chi } ≠ explicitSlots { map := 1 } := by
   constructor
-  · norm_num [cost,PMSubstrate.mapTerm,PMSubstrate.baseline]
+  · norm_num [cost,E8Substrate.mapTerm,E8Substrate.baseline]
   · decide +kernel
 
 

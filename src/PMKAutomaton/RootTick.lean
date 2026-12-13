@@ -1,7 +1,7 @@
 import PMKAutomaton.RootFermion
-import PMAction.OrderedProduct
-import PMAction.Execution.ModeRecord
-import PMAction.VaryingFields
+import E8Action.OrderedProduct
+import E8Action.Execution.ModeRecord
+import E8Action.VaryingFields
 
 /-!
 # The aligned-root tick is `exp(-iτH)` to second order
@@ -22,18 +22,18 @@ root `r` is `-a_r τ/2`, the sign that makes the rotation run as `exp(-iτH)`.
 
 With `ClockAxis` (one tick is one lattice step along the photon's time axis) this puts the fermion's
 tick and the photon's D₄ time on one clock: the clock-slice candidate `root_tick_exp` of the
-PMAction TODO.
+E8Action TODO.
 -/
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PMKAutomaton.RootTick
-open Matrix NormedSpace PMAction PMAction.ConcreteFermion PMKAutomaton.AlignedRootWalk
+open Matrix NormedSpace E8Action E8Action.ConcreteFermion PMKAutomaton.AlignedRootWalk
   PMKAutomaton.WilsonRoots
 open scoped Matrix.Norms.Operator
 local instance {n : Type*} [Fintype n] : TopologicalSpace (Matrix n n ℂ) :=
   (Matrix.linftyOpNormedAddCommGroup : NormedAddCommGroup (Matrix n n ℂ)).toMetricSpace.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-local notation "M" => Matrix PMAction.ConcreteFermion.Sites PMAction.ConcreteFermion.Sites ℂ
+local notation "M" => Matrix E8Action.ConcreteFermion.Sites E8Action.ConcreteFermion.Sites ℂ
 
 /-- The exponential's second-order remainder. -/
 lemma exp_rem (z : M) {r : ℝ} (hz : ‖z‖ ≤ r) :
@@ -56,10 +56,10 @@ lemma exp_rem (z : M) {r : ℝ} (hz : ‖z‖ ≤ r) :
 
 /-- **The exponential to first order.** -/
 lemma mode_close (H : M) {τ : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1) :
-    ‖PMAction.Execution.ModeRecord.modeUpdate H τ - (1 + τ • ((-Complex.I) • H))‖ ≤
+    ‖E8Action.Execution.ModeRecord.modeUpdate H τ - (1 + τ • ((-Complex.I) • H))‖ ≤
       (‖H‖ ^ 3 * Real.exp ‖H‖ + ‖H‖ ^ 2 / 2) * τ ^ 2 := by
-  have he : PMAction.Execution.ModeRecord.modeUpdate H τ = exp (τ • ((-Complex.I) • H)) := by
-    unfold PMAction.Execution.ModeRecord.modeUpdate
+  have he : E8Action.Execution.ModeRecord.modeUpdate H τ = exp (τ • ((-Complex.I) • H)) := by
+    unfold E8Action.Execution.ModeRecord.modeUpdate
     rw [RCLike.real_smul_eq_coe_smul (K := ℂ), smul_smul]
     congr 1
     exact congrArg (fun c : ℂ => c • H) (mul_comm _ _)
@@ -81,13 +81,13 @@ lemma mode_close (H : M) {τ : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1) :
 
 /-- **A completed rotation to first order.** -/
 lemma axis_close (S : M) {σ θ : ℝ} (hS : ‖S‖ ≤ σ) :
-    ‖PMAction.ConfinedCarrier.axisStep S (Real.cos θ) (Complex.I * Real.sin θ) -
+    ‖E8Action.ConfinedCarrier.axisStep S (Real.cos θ) (Complex.I * Real.sin θ) -
         (1 + (Complex.I * θ) • S)‖ ≤ θ ^ 2 / 2 * σ ^ 2 + |θ| ^ 3 / 6 * σ := by
   have hσ : 0 ≤ σ := (norm_nonneg _).trans hS
-  have e : PMAction.ConfinedCarrier.axisStep S (Real.cos θ) (Complex.I * Real.sin θ) -
+  have e : E8Action.ConfinedCarrier.axisStep S (Real.cos θ) (Complex.I * Real.sin θ) -
       (1 + (Complex.I * θ) • S) =
         ((Real.cos θ - 1 : ℝ) : ℂ) • (S * S) + (Complex.I * ((Real.sin θ - θ : ℝ) : ℂ)) • S := by
-    simp only [PMAction.ConfinedCarrier.axisStep]
+    simp only [E8Action.ConfinedCarrier.axisStep]
     push_cast
     module
   rw [e]
@@ -130,14 +130,14 @@ def angle (a : Fin 3 → ℝ) (τ : ℝ) (r : AlignedRootWalk.Root) : ℝ := -(a
 
 /-- The factor of root `r`. -/
 def factor (a : Fin 3 → ℝ) (k : Fin 3 → ℝ) (τ : ℝ) (r : AlignedRootWalk.Root) : M :=
-  PMAction.ConfinedCarrier.axisStep (symbol k r) (Real.cos (angle a τ r))
+  E8Action.ConfinedCarrier.axisStep (symbol k r) (Real.cos (angle a τ r))
     (Complex.I * Real.sin (angle a τ r))
 
 /-- **The aligned-root tick** at momentum `k`: the roots at half angle, the on-site factor, the
 roots in reverse. -/
 def rootTick (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) (τ : ℝ) : M :=
   (AlignedRootWalk.order.map (factor a k τ)).prod *
-    PMAction.Execution.ModeRecord.modeUpdate (onsite m0) τ *
+    E8Action.Execution.ModeRecord.modeUpdate (onsite m0) τ *
       (AlignedRootWalk.order.reverse.map (factor a k τ)).prod
 
 lemma map_smul_sum {ι : Type*} (l : List ι) (c : ℂ) (g : ι → M) :
@@ -235,7 +235,7 @@ def rootPairs (a k : Fin 3 → ℝ) (τ : ℝ) : List (M × M) :=
 
 /-- The tick as a list of `(factor, increment)` pairs. -/
 def tickList (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) (τ : ℝ) : List (M × M) :=
-  rootPairs a k τ ++ [(PMAction.Execution.ModeRecord.modeUpdate (onsite m0) τ, onsiteInc m0 τ)] ++
+  rootPairs a k τ ++ [(E8Action.Execution.ModeRecord.modeUpdate (onsite m0) τ, onsiteInc m0 τ)] ++
     (rootPairs a k τ).reverse
 
 lemma fst_pairs (a k : Fin 3 → ℝ) (τ : ℝ) :
@@ -249,7 +249,7 @@ lemma snd_pairs (a k : Fin 3 → ℝ) (τ : ℝ) :
 lemma tickList_mem (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) (τ : ℝ) (p : M × M)
     (hp : p ∈ tickList a m0 k τ) :
     (∃ r ∈ AlignedRootWalk.order, p = (factor a k τ r, inc a k τ r)) ∨
-      p = (PMAction.Execution.ModeRecord.modeUpdate (onsite m0) τ, onsiteInc m0 τ) := by
+      p = (E8Action.Execution.ModeRecord.modeUpdate (onsite m0) τ, onsiteInc m0 τ) := by
   unfold tickList rootPairs at hp
   rw [List.mem_append, List.mem_append, List.mem_singleton, List.mem_reverse] at hp
   rcases hp with (hp | hp) | hp
@@ -299,7 +299,7 @@ lemma inc_sum (a : Fin 3 → ℝ) (m0 : ℝ) (k : Fin 3 → ℝ) (τ : ℝ) :
 theorem root_tick_exp (a : Fin 3 → ℝ) (m0 : ℝ) :
     ∃ C : ℝ, ∀ (k : Fin 3 → ℝ) {τ : ℝ}, 0 ≤ τ → τ ≤ 1 →
       ‖rootTick a m0 k τ -
-          PMAction.Execution.ModeRecord.modeUpdate (WilsonRoots.hamiltonian a m0 k) τ‖ ≤
+          E8Action.Execution.ModeRecord.modeUpdate (WilsonRoots.hamiltonian a m0 k) τ‖ ≤
         C * τ ^ 2 := by
   obtain ⟨A, hA⟩ : ∃ A, A = rateBound a := ⟨_, rfl⟩
   obtain ⟨σ, hσ⟩ : ∃ σ, σ = symbolBound := ⟨_, rfl⟩
@@ -318,7 +318,7 @@ theorem root_tick_exp (a : Fin 3 → ℝ) (m0 : ℝ) :
   have hρ10 : 0 ≤ ρ1 := by rw [hρ1]; positivity
   have hB0 : 0 ≤ B := by rw [hB]; positivity
   have hρ0 : 0 ≤ ρ := by rw [hρ]; positivity
-  refine ⟨PMAction.OrderedProduct.prodRem (2 * n + 1) B ρ +
+  refine ⟨E8Action.OrderedProduct.prodRem (2 * n + 1) B ρ +
     (Hb ^ 3 * Real.exp Hb + Hb ^ 2 / 2), fun k τ hτ0 hτ1 => ?_⟩
   have hτ2 : 0 ≤ τ ^ 2 := sq_nonneg τ
   have hF : ∀ p ∈ tickList a m0 k τ, ‖p.1 - (1 + p.2)‖ ≤ ρ * τ ^ 2 := by
@@ -344,10 +344,10 @@ theorem root_tick_exp (a : Fin 3 → ℝ) (m0 : ℝ) :
       rw [abs_of_nonneg hτ0, ← hh, hB]
       have : 0 ≤ A * σ * τ := by positivity
       linarith
-  have hprod := PMAction.OrderedProduct.list_product (tickList a m0 k τ) hF hI
+  have hprod := E8Action.OrderedProduct.list_product (tickList a m0 k τ) hF hI
   rw [tickList_length, ← hn, tick_eq, inc_sum] at hprod
   have hprod' := hprod.trans
-    (PMAction.OrderedProduct.prodRem_scale (2 * n + 1) hB0 hρ0 hτ0 hτ1)
+    (E8Action.OrderedProduct.prodRem_scale (2 * n + 1) hB0 hρ0 hτ0 hτ1)
   -- the Hamiltonian's norm
   have hH : ‖WilsonRoots.hamiltonian a m0 k‖ ≤ Hb := by
     have hl := map_sum_norm_le AlignedRootWalk.order (fun r => (a (rootKind r) : ℂ) • symbol k r)
@@ -368,13 +368,13 @@ theorem root_tick_exp (a : Fin 3 → ℝ) (m0 : ℝ) :
     linarith
   have hmode' := hmode.trans (mul_le_mul_of_nonneg_right hmono hτ2)
   calc ‖rootTick a m0 k τ -
-        PMAction.Execution.ModeRecord.modeUpdate (WilsonRoots.hamiltonian a m0 k) τ‖
+        E8Action.Execution.ModeRecord.modeUpdate (WilsonRoots.hamiltonian a m0 k) τ‖
       = ‖(rootTick a m0 k τ - (1 + τ • ((-Complex.I) • WilsonRoots.hamiltonian a m0 k))) -
-          (PMAction.Execution.ModeRecord.modeUpdate (WilsonRoots.hamiltonian a m0 k) τ -
+          (E8Action.Execution.ModeRecord.modeUpdate (WilsonRoots.hamiltonian a m0 k) τ -
             (1 + τ • ((-Complex.I) • WilsonRoots.hamiltonian a m0 k)))‖ := by
         congr 1; abel
     _ ≤ _ := norm_sub_le _ _
-    _ ≤ PMAction.OrderedProduct.prodRem (2 * n + 1) B ρ * τ ^ 2 +
+    _ ≤ E8Action.OrderedProduct.prodRem (2 * n + 1) B ρ * τ ^ 2 +
           (Hb ^ 3 * Real.exp Hb + Hb ^ 2 / 2) * τ ^ 2 := add_le_add hprod' hmode'
     _ = _ := by ring
 

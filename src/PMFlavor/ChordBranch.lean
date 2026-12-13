@@ -1,6 +1,6 @@
 import PMFlavor.SpectralGapOrder
-import PMSubstrate.Impedance
-import PMSubstrate.E8Values
+import E8Substrate.Impedance
+import E8Substrate.E8Values
 import Mathlib.Tactic
 
 /-!
@@ -11,7 +11,7 @@ in one monotone chord branch exactly when t <= tStar. Energy conservation
 and unitary aligned factors do not bound the physical spread or choose t.
 The Delta specialization below uses the canonical FRAME COUNT in the same
 abstract phase units. It is not a theorem that one physical tick takes 43
-electron time units. Physical time still uses PMSubstrate.ClockScale.TickDuration.
+electron time units. Physical time still uses E8Substrate.ClockScale.TickDuration.
 The spread bound and selected invariant wall-mode embedding remain open.
 -/
 
@@ -60,27 +60,27 @@ theorem branch_iff_tick_le (e : Fin 3 → ℝ) (t : ℝ) (ht : 0 < t) (h02 : e 0
 
 
 /-- The frame count is positive. -/
-theorem frame_count_pos : 0 < (PMSubstrate.E8Values.Delta : ℝ) := by
-  norm_num [PMSubstrate.E8Values.Delta, PMSubstrate.baseline]
+theorem frame_count_pos : 0 < (E8Substrate.E8Values.Delta : ℝ) := by
+  norm_num [E8Substrate.E8Values.Delta, E8Substrate.baseline]
 
 /-- **The frame count sits inside the window** when the spectral spread is at most
 `π/43`. -/
 theorem frame_count_in_window (e : Fin 3 → ℝ) (h02 : e 0 < e 2)
-    (hspread : e 2 - e 0 ≤ Real.pi / (PMSubstrate.E8Values.Delta : ℝ)) :
-    (PMSubstrate.E8Values.Delta : ℝ) ≤ tStar e := by
+    (hspread : e 2 - e 0 ≤ Real.pi / (E8Substrate.E8Values.Delta : ℝ)) :
+    (E8Substrate.E8Values.Delta : ℝ) ≤ tStar e := by
   unfold tStar
   rw [le_div_iff₀ (by linarith)]
-  have hc : 0 < (PMSubstrate.E8Values.Delta : ℝ) := frame_count_pos
-  calc (PMSubstrate.E8Values.Delta : ℝ) * (e 2 - e 0) ≤ (PMSubstrate.E8Values.Delta : ℝ) * (Real.pi / (PMSubstrate.E8Values.Delta : ℝ)) :=
+  have hc : 0 < (E8Substrate.E8Values.Delta : ℝ) := frame_count_pos
+  calc (E8Substrate.E8Values.Delta : ℝ) * (e 2 - e 0) ≤ (E8Substrate.E8Values.Delta : ℝ) * (Real.pi / (E8Substrate.E8Values.Delta : ℝ)) :=
         mul_le_mul_of_nonneg_left hspread hc.le
     _ = Real.pi := by field_simp
 
 /-- **The branch condition follows from the frame count and the spread
 bound** — no independent `hband` hypothesis. -/
 theorem frame_count_branch_condition (e : Fin 3 → ℝ) (h02 : e 0 < e 2)
-    (hspread : e 2 - e 0 ≤ Real.pi / (PMSubstrate.E8Values.Delta : ℝ)) :
-    (PMSubstrate.E8Values.Delta : ℝ) * (e 2 - e 0) ≤ Real.pi :=
-  branch_at_tick_le e (PMSubstrate.E8Values.Delta : ℝ) frame_count_pos h02 (frame_count_in_window e h02 hspread)
+    (hspread : e 2 - e 0 ≤ Real.pi / (E8Substrate.E8Values.Delta : ℝ)) :
+    (E8Substrate.E8Values.Delta : ℝ) * (e 2 - e 0) ≤ Real.pi :=
+  branch_at_tick_le e (E8Substrate.E8Values.Delta : ℝ) frame_count_pos h02 (frame_count_in_window e h02 hspread)
 
 /-- **The window is nonempty**: a positive tick always exists that keeps the
 spectrum in one chord branch. The branch hypothesis is never vacuous. -/
@@ -111,11 +111,11 @@ theorem route_at_tStar (e : Fin 3 → ℝ) (B : Matrix (Fin 3) (Fin 3) ℂ)
     (branch_at_tStar e h02) hsplit hmin
 
 /-- The window threshold `π/43` is a concrete positive number. -/
-theorem spread_threshold_pos : 0 < Real.pi / (PMSubstrate.E8Values.Delta : ℝ) :=
+theorem spread_threshold_pos : 0 < Real.pi / (E8Substrate.E8Values.Delta : ℝ) :=
   div_pos Real.pi_pos frame_count_pos
 
 /-- The threshold is exactly `π/43`. -/
-theorem spread_threshold_eq : Real.pi / (PMSubstrate.E8Values.Delta : ℝ) = Real.pi / 43 := by
-  norm_num [PMSubstrate.E8Values.Delta, PMSubstrate.baseline]
+theorem spread_threshold_eq : Real.pi / (E8Substrate.E8Values.Delta : ℝ) = Real.pi / 43 := by
+  norm_num [E8Substrate.E8Values.Delta, E8Substrate.baseline]
 
 end PMFlavor.ChordBranch

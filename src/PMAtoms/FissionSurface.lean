@@ -78,7 +78,7 @@ def fissionSuperheavyThreshold : Nat := 2 * Δ + 2 * σ + 2 * χ
 
 theorem fissionSuperheavyThreshold_eq : fissionSuperheavyThreshold = 100 := by
   unfold fissionSuperheavyThreshold
-  norm_num [Δ, σ, χ, PMSubstrate.baseline]
+  norm_num [Δ, σ, χ, E8Substrate.baseline]
 
 /-- Superheavy governor cost: `χ` per proton above the threshold. -/
 def fissionSuperheavyCost (p : Nuclide) : ℝ :=

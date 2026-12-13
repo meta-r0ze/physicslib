@@ -1,5 +1,5 @@
 import PMElementaryParticles.ElectricFourPortRecord
-import PMAction.CompletedCarrierPhase
+import E8Action.CompletedCarrierPhase
 import PMKAutomaton.Interface
 
 /-!
@@ -16,7 +16,7 @@ carrier; the joint electric write on a payload and this bank remains open.
 noncomputable section
 namespace PMElementaryParticles.ElectricCoordinateDecoder
 
-open Matrix PMAction CarrierEvents CarrierParity PairedRootFlip
+open Matrix E8Action CarrierEvents CarrierParity PairedRootFlip
 open ElectricFourPortRecord
 
 private def pulse (c : Fin 3) (p : ℝ) (a : Fin 3) (j : Fin 4) :=
@@ -167,7 +167,7 @@ theorem decoder_unitary (c : Fin 3) (p : ℝ) (hp : 0 < p) (hp' : p < 1 / 2) :
 /-- With the kicked bank in the coordinate encoding, the root program
 writes the exact occupied output port. -/
 theorem decoder_reads (c : Fin 3) (p : ℝ) (hp : 0 < p) (hp' : p < 1 / 2)
-    (label : PMConstants.PacketGaugeActions.Channels) :
+    (label : E8Constants.PacketGaugeActions.Channels) :
     decoderPulse c p *ᵥ (embedding c *ᵥ (kick true (phase (3 * Real.pi) label) *ᵥ
         (kick false (phase (3 * Real.pi / 2) label) *ᵥ bank 1 1))) =
       embedding c *ᵥ Pi.single (address (HeavyFlipControl.labelRecord label)) 1 := by
@@ -329,7 +329,7 @@ private theorem swap_basis (j : Fin 4) :
 /-- Applied after the two electric kicks, the short word writes the
 same four exact records at bit-reversed ports. -/
 theorem short_reads (c : Fin 3) (p : ℝ) (hp : 0 < p) (hp' : p < 1 / 2)
-    (label : PMConstants.PacketGaugeActions.Channels) :
+    (label : E8Constants.PacketGaugeActions.Channels) :
     shortDecoder c p *ᵥ (embedding c *ᵥ (kick true (phase (3 * Real.pi) label) *ᵥ
         (kick false (phase (3 * Real.pi / 2) label) *ᵥ bank 1 1))) =
       embedding c *ᵥ Pi.single (shortPort (HeavyFlipControl.labelRecord label)) 1 := by
@@ -395,7 +395,7 @@ theorem undo_duration : (undoWord.map quarters).sum = 27 := by decide +kernel
 /-- A one-frame serial schedule with fresh bank preparation cannot fit
 when every root quarter-time is at least one substrate tick. -/
 theorem fresh_bank_serial_exceeds_clock (p : ℝ) (h : 1 ≤ RootTransferPhase.quarterTime p) :
-    (PMSubstrate.E8Values.Delta : ℝ) < (((undoWord.map quarters).sum + (shortWord.map quarters).sum : ℕ) : ℝ) *
+    (E8Substrate.E8Values.Delta : ℝ) < (((undoWord.map quarters).sum + (shortWord.map quarters).sum : ℕ) : ℝ) *
       RootTransferPhase.quarterTime p := by
   rw [undo_duration, short_duration]
   change (43 : ℝ) < 52 * RootTransferPhase.quarterTime p

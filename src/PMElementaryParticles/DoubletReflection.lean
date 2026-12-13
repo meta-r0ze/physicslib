@@ -1,9 +1,9 @@
-import PMConstants.CarrierRepresentation
+import E8Constants.CarrierRepresentation
 
 /-!
 # The doublet sign is not a geometric source of the up/down split
 
-Can the wire's geometry tell up from down? `PMConstants.CarrierRepresentation`: in the right sector
+Can the wire's geometry tell up from down? `E8Constants.CarrierRepresentation`: in the right sector
 the up and down quarks are the positive and negative colour carriers `±2eᵢ` (`i ≠ 0`), the doublet
 sign; the reference is on axis `0`.
 
@@ -21,7 +21,7 @@ needs a charge that tells the doublet sign apart (the right-sector hypercharge `
 `CarrierRepresentation.charges_from_carriers`) or a breaking of the swap, that is, protocol content.
 
 **Status (2026-11).** The reflection facts hold for carriers. Reading the colour carriers `±2eᵢ` as
-the up and down protocols on the wire is withdrawn (`DoubletSign`, `PMAction.ColourRegister`); the
+the up and down protocols on the wire is withdrawn (`DoubletSign`, `E8Action.ColourRegister`); the
 conclusion that the carrier geometry cannot tell up from down stands, now because protocols are a
 separate register.
 
@@ -30,7 +30,7 @@ readings that went further (`BetaReference`) put protocols on the wire's axes an
 -/
 
 namespace PMElementaryParticles.DoubletReflection
-open PMAction.CarrierEvents PMConstants.CarrierRepresentation
+open E8Action.CarrierEvents E8Constants.CarrierRepresentation
 
 /-- Reflect axis `i`. -/
 def flip (i : Fin 4) (x : Fin 4 → ℤ) : Fin 4 → ℤ := fun j => if j = i then -x j else x j

@@ -7,7 +7,7 @@ resolution = dimension * delta
 eta = (resolution - 1) / resolution
 gap = resolution - symmetry
 load = channels + symmetry + euler + 2 * dimension
-# PMSubstrate.geometricIndex and PMConstants.Values.alpha
+# E8Substrate.geometricIndex and E8Constants.Values.alpha
 impedance = (
     math.pi * delta + euler - 1 / gap - euler / delta
     + euler * gap / ((2 * channels)**3 * symmetry * resolution)

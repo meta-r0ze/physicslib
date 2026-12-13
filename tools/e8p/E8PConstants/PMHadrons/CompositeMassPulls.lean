@@ -1,4 +1,4 @@
-import PMSubstrate.Values
+import E8Substrate.Values
 import PMHadrons.CompositeMasses
 
 /-!
@@ -12,7 +12,7 @@ The E8 composite-mass formulas and their certified `*_value` enclosures stay in
 
 noncomputable section
 namespace E8PConstants.CompositeMassPulls
-open PMSubstrate PMElementaryParticles PMHadrons.CompositeMasses
+open E8Substrate PMElementaryParticles PMHadrons.CompositeMasses
 
 theorem proton_ratio : |(proton - 1836.152673426) / 0.000000032| < 1 := by
   have h := proton_value
@@ -28,17 +28,17 @@ theorem neutron_ratio : |(neutron - 1838.68366200) / 0.00000074| < 0.2 := by
 
 theorem pion_mass : |(pion0 * me - 134.9768) / 0.0005| < 0.9 := by
   have hg := g_b
-  unfold pion0 me PMSubstrate.Values.electronMassMeV
-  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.nu_eq]
+  unfold pion0 me E8Substrate.Values.electronMassMeV
+  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.nu_eq]
   rw [abs_lt]; constructor
   · rw [lt_div_iff₀ (by norm_num)]; nlinarith [hg.1]
   · rw [div_lt_iff₀ (by norm_num)]; nlinarith [hg.2]
 
 theorem kaon0_mass : |(kaon0 * me - 497.611) / 0.013| < 0.2 := by
   have hg := g_b; have hp := pi_b
-  unfold kaon0 me PMSubstrate.Values.electronMassMeV
-  rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.D_eq,
-    PMSubstrate.E8Values.nu_eq]
+  unfold kaon0 me E8Substrate.Values.electronMassMeV
+  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.D_eq,
+    E8Substrate.E8Values.nu_eq]
   rw [abs_lt]; constructor
   · rw [lt_div_iff₀ (by norm_num)]; nlinarith [hg.1, hp.2]
   · rw [div_lt_iff₀ (by norm_num)]; nlinarith [hg.2, hp.1]
@@ -53,19 +53,19 @@ theorem kaonPlus_mass : |(kaonPlus * me - 493.677) / 0.016| < 0.1 := by
     constructor
     · rw [lt_div_iff₀ hpos]; nlinarith
     · rw [div_lt_iff₀ hpos]; nlinarith
-  unfold kaonPlus me PMSubstrate.Values.electronMassMeV
-  rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.D_eq]
+  unfold kaonPlus me E8Substrate.Values.electronMassMeV
+  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.D_eq]
   rw [abs_lt]; constructor
   · rw [lt_div_iff₀ (by norm_num)]; nlinarith [hg.1, hp.1, hs.2, ha.2]
   · rw [div_lt_iff₀ (by norm_num)]; nlinarith [hg.2, hp.2, hs.1, ha.1]
 
 theorem proton_radius : |(4 * hbarc / (proton * me) - 0.84075) / 0.00064| < 0.8 := by
   have h := proton_value
-  have hpos : 0 < proton * me := by unfold me PMSubstrate.Values.electronMassMeV; nlinarith
+  have hpos : 0 < proton * me := by unfold me E8Substrate.Values.electronMassMeV; nlinarith
   have r1 : 4 * hbarc / (proton * me) < 0.841237 := by
-    rw [div_lt_iff₀ hpos]; unfold hbarc PMSubstrate.Values.hbarcMeVFm me PMSubstrate.Values.electronMassMeV; nlinarith
+    rw [div_lt_iff₀ hpos]; unfold hbarc E8Substrate.Values.hbarcMeVFm me E8Substrate.Values.electronMassMeV; nlinarith
   have r2 : 0.841235 < 4 * hbarc / (proton * me) := by
-    rw [lt_div_iff₀ hpos]; unfold hbarc PMSubstrate.Values.hbarcMeVFm me PMSubstrate.Values.electronMassMeV; nlinarith
+    rw [lt_div_iff₀ hpos]; unfold hbarc E8Substrate.Values.hbarcMeVFm me E8Substrate.Values.electronMassMeV; nlinarith
   rw [abs_lt]; constructor
   · rw [lt_div_iff₀ (by norm_num)]; linarith
   · rw [div_lt_iff₀ (by norm_num)]; linarith
@@ -86,19 +86,19 @@ theorem proton_counts (k j : ℕ) (hj : 0 < j) :
   have hv := proton_value
   have hjR : (0 : ℝ) < j := by exact_mod_cast hj
   have e : protonWith k j = proton +
-      (k * PMSubstrate.Values.tollTerm PMSubstrate.baseline -
-        PMSubstrate.Values.marginTerm PMSubstrate.baseline / j -
-        (5 * PMSubstrate.Values.tollTerm PMSubstrate.baseline -
-          PMSubstrate.Values.marginTerm PMSubstrate.baseline / 2)) := by
+      (k * E8Substrate.Values.tollTerm E8Substrate.baseline -
+        E8Substrate.Values.marginTerm E8Substrate.baseline / j -
+        (5 * E8Substrate.Values.tollTerm E8Substrate.baseline -
+          E8Substrate.Values.marginTerm E8Substrate.baseline / 2)) := by
     unfold protonWith proton
-    rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
+    rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]
     ring
   constructor
   · intro h
     rw [abs_lt, lt_div_iff₀ (by norm_num), div_lt_iff₀ (by norm_num), e] at h
     obtain ⟨h1, h2⟩ := h
-    rw [PMSubstrate.Values.tollTerm_val,
-      PMSubstrate.Values.marginTerm_val] at h1 h2
+    rw [E8Substrate.Values.tollTerm_val,
+      E8Substrate.Values.marginTerm_val] at h1 h2
     have hr0 : 0 < 1 / (343914 : ℝ) / j := by positivity
     have hr1 : 1 / (343914 : ℝ) / j ≤ 1 / 343914 := div_le_self (by norm_num) (by exact_mod_cast hj)
     have k1 : (4 : ℝ) < k := by nlinarith
@@ -135,19 +135,19 @@ theorem neutron_counts (k j : ℕ) (hj : 0 < j) :
   have hv := neutron_value
   have hjR : (0 : ℝ) < j := by exact_mod_cast hj
   have e : neutronWith k j = neutron +
-      (k * PMSubstrate.Values.tollTerm PMSubstrate.baseline -
-        PMSubstrate.Values.marginTerm PMSubstrate.baseline / j -
-        (3 * PMSubstrate.Values.tollTerm PMSubstrate.baseline -
-          PMSubstrate.Values.marginTerm PMSubstrate.baseline)) := by
+      (k * E8Substrate.Values.tollTerm E8Substrate.baseline -
+        E8Substrate.Values.marginTerm E8Substrate.baseline / j -
+        (3 * E8Substrate.Values.tollTerm E8Substrate.baseline -
+          E8Substrate.Values.marginTerm E8Substrate.baseline)) := by
     unfold neutronWith neutron
-    rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
+    rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]
     ring
   constructor
   · intro h
     rw [abs_lt, lt_div_iff₀ (by norm_num), div_lt_iff₀ (by norm_num), e] at h
     obtain ⟨h1, h2⟩ := h
-    rw [PMSubstrate.Values.tollTerm_val,
-      PMSubstrate.Values.marginTerm_val] at h1 h2
+    rw [E8Substrate.Values.tollTerm_val,
+      E8Substrate.Values.marginTerm_val] at h1 h2
     have hr0 : 0 < 1 / (343914 : ℝ) / j := by positivity
     have hr1 : 1 / (343914 : ℝ) / j ≤ 1 / 343914 := div_le_self (by norm_num) (by exact_mod_cast hj)
     have k1 : (2 : ℝ) < k := by nlinarith

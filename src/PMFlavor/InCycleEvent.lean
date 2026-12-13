@@ -1,5 +1,5 @@
 import PMElementaryParticles.ControlledGluedRegister
-import PMAction.GenerationHistory
+import E8Action.GenerationHistory
 
 /-!
 # The E8 root word for the in-cycle generation edge
@@ -16,7 +16,7 @@ generation. With a supplied wall tag the light-pair exchange can be isolated.
 namespace PMFlavor.InCycleEvent
 
 open PMElementaryParticles.GluedRegister PMElementaryParticles.ControlledGluedRegister
-open PMElementaryParticles.ProtocolInventory PMConstants.PacketGaugeActions
+open PMElementaryParticles.ProtocolInventory E8Constants.PacketGaugeActions
 
 /-- E8 reflections in application order, with each vector specified by its
 common glue class and its signed index in each D4 factor. -/
@@ -101,7 +101,7 @@ is the existing glued-register convention. -/
 theorem companion_decodes : ∀ (g : Fin 3) (b : Bool),
     let live := wallClass g b
     let companion := wallClass g (!b)
-    decide (companion = live + 2) = b ∧ PMAction.GenerationHistory.third live companion = g := by
+    decide (companion = live + 2) = b ∧ E8Action.GenerationHistory.third live companion = g := by
   decide +kernel
 
 /-- Use the supplied wall record and the class of the root to select the two

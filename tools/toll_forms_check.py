@@ -54,7 +54,7 @@ for de in (2.7, 3.2):
 print("  (alpha^-1/4 = 3.42 and 3 both fit the step; the data do not separate them)")
 
 # 7. orientation from the clock: lepton (reference) axis = clock axis 0. Forward root events raise the
-#    clock coordinate (PMAction.SliceHop: a -1 clock event runs the clock backwards). Label moves are
+#    clock coordinate (E8Action.SliceHop: a -1 clock event runs the clock backwards). Label moves are
 #    root shifts landing on a vector carrier (all colours), optionally forward-only.
 import heapq
 E = np.eye(4, dtype=int)

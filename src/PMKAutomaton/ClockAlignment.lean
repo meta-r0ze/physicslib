@@ -1,5 +1,5 @@
-import PMSubstrate.GenerationKeys
-import PMKAutomaton.Machine.ClockRing
+import E8Substrate.GenerationKeys
+import E8Action.Machine.ClockRing
 
 /-!
 # An aligned D4 and the clock signatures of the E8 glue cosets
@@ -40,7 +40,7 @@ beyond these ten is a numerical check (`tools/clock_slice_alignment.py`).
 namespace PMKAutomaton.ClockAlignment
 
 open PMKAutomaton.ClockRing
-open PMSubstrate
+open E8Substrate
 
 /-- First simple root of the aligned spacetime D4. -/
 def a : V := ofCode 266246023
@@ -59,16 +59,16 @@ theorem b_mem : b ∈ rootList := by decide +kernel
 theorem c_mem : c ∈ rootList := by decide +kernel
 theorem beta_mem : beta ∈ rootList := by decide +kernel
 
-theorem pair_a_b : PMSubstrate.Lattices.pairing a b = -1 := by decide +kernel
-theorem pair_b_c : PMSubstrate.Lattices.pairing b c = -1 := by decide +kernel
-theorem pair_b_beta : PMSubstrate.Lattices.pairing b beta = -1 := by decide +kernel
-theorem pair_a_c : PMSubstrate.Lattices.pairing a c = 0 := by decide +kernel
-theorem pair_a_beta : PMSubstrate.Lattices.pairing a beta = 0 := by decide +kernel
-theorem pair_c_beta : PMSubstrate.Lattices.pairing c beta = 0 := by decide +kernel
+theorem pair_a_b : E8Substrate.Lattices.pairing a b = -1 := by decide +kernel
+theorem pair_b_c : E8Substrate.Lattices.pairing b c = -1 := by decide +kernel
+theorem pair_b_beta : E8Substrate.Lattices.pairing b beta = -1 := by decide +kernel
+theorem pair_a_c : E8Substrate.Lattices.pairing a c = 0 := by decide +kernel
+theorem pair_a_beta : E8Substrate.Lattices.pairing a beta = 0 := by decide +kernel
+theorem pair_c_beta : E8Substrate.Lattices.pairing c beta = 0 := by decide +kernel
 
 /-- The property of being orthogonal to the four aligned simple roots. -/
 def internalProp (r : V) : Prop :=
-  PMSubstrate.Lattices.pairing r a = 0 ∧ PMSubstrate.Lattices.pairing r b = 0 ∧ PMSubstrate.Lattices.pairing r c = 0 ∧ PMSubstrate.Lattices.pairing r beta = 0
+  E8Substrate.Lattices.pairing r a = 0 ∧ E8Substrate.Lattices.pairing r b = 0 ∧ E8Substrate.Lattices.pairing r c = 0 ∧ E8Substrate.Lattices.pairing r beta = 0
 
 instance (r : V) : Decidable (internalProp r) := by
   unfold internalProp
@@ -85,9 +85,9 @@ theorem internalRoots_not_silent : ∀ r ∈ internalRoots, clockReading r ≠ 0
   decide +kernel
 
 /-- The `D4` glue key: the two parity invariants of the four-root system. -/
-def glueKey (r : V) : PMSubstrate.Glue :=
-  (((PMSubstrate.Lattices.pairing r a + PMSubstrate.Lattices.pairing r c : ℤ) : ZMod 2),
-    ((PMSubstrate.Lattices.pairing r a + PMSubstrate.Lattices.pairing r beta : ℤ) : ZMod 2))
+def glueKey (r : V) : E8Substrate.Glue :=
+  (((E8Substrate.Lattices.pairing r a + E8Substrate.Lattices.pairing r c : ℤ) : ZMod 2),
+    ((E8Substrate.Lattices.pairing r a + E8Substrate.Lattices.pairing r beta : ℤ) : ZMod 2))
 
 /-- The glue key is additive. -/
 theorem glueKey_add (r s : V) :
@@ -109,7 +109,7 @@ theorem spacetimeRoots_length : spacetimeRoots.length = 24 := by decide +kernel
 /-- The slice roots are the spacetime roots orthogonal to the clock plane. -/
 def sliceRoots : List V :=
   spacetimeRoots.filter fun r =>
-    PMSubstrate.Lattices.pairing r ClockPlane.cu = 0 ∧ PMSubstrate.Lattices.pairing r ClockPlane.cv = 0
+    E8Substrate.Lattices.pairing r ClockPlane.cu = 0 ∧ E8Substrate.Lattices.pairing r ClockPlane.cv = 0
 
 theorem sliceRoots_length : sliceRoots.length = 12 := by decide +kernel
 
@@ -124,7 +124,7 @@ theorem sliceRoots_silent_count :
 /-- The other twelve spacetime roots are the clock-axis roots. -/
 def clockAxisRoots : List V :=
   spacetimeRoots.filter fun r =>
-    ¬ (PMSubstrate.Lattices.pairing r ClockPlane.cu = 0 ∧ PMSubstrate.Lattices.pairing r ClockPlane.cv = 0)
+    ¬ (E8Substrate.Lattices.pairing r ClockPlane.cu = 0 ∧ E8Substrate.Lattices.pairing r ClockPlane.cv = 0)
 
 theorem clockAxisRoots_length : clockAxisRoots.length = 12 := by decide +kernel
 
@@ -135,7 +135,7 @@ theorem clockAxisRoots_counts :
   decide +kernel
 
 /-- The roots of a fixed nonzero glue class. -/
-def rootsOfKey (k : PMSubstrate.Glue) : List V :=
+def rootsOfKey (k : E8Substrate.Glue) : List V :=
   rootList.filter fun r => glueKey r = k
 
 theorem vectorRoots_length : (rootsOfKey (0, 1)).length = 64 := by decide +kernel

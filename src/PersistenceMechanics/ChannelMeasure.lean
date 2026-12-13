@@ -52,7 +52,7 @@ theorem probability_uniform_of_const_weight (m : ChannelMeasure ι) (hw : ∀ i,
 
 /-- **Closure forces the counting measure.** A channel probability invariant under every relabeling
 of the labels is uniform — the same Closure argument as
-`PMSubstrate.ClosureSymmetry.invariant_measure_uniform`, here on the finite channel set. -/
+`E8Substrate.ClosureSymmetry.invariant_measure_uniform`, here on the finite channel set. -/
 theorem probability_perm_uniform [DecidableEq ι] (m : ChannelMeasure ι) (h : total m ≠ 0)
     (hinv : ∀ σ : Equiv.Perm ι, ∀ a, probability m (σ a) = probability m a) (a : ι) :
     probability m a = 1 / Fintype.card ι := by

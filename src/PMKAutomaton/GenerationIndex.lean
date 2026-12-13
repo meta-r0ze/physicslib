@@ -1,6 +1,6 @@
 import PMKAutomaton.GenerationClock
 import PMKAutomaton.WilsonRoots
-import PMAction.GenerationWalls
+import E8Action.GenerationWalls
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
@@ -9,7 +9,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 # Generation-index constraints and Wilson-root rate diagnostics
 
 Carrier class c, omitted packet class o, and aligned address key are separate
-indices. In EP's placement order g, o=g-1 and the key is PMSubstrate.Generation.key g.
+indices. In EP's placement order g, o=g-1 and the key is E8Substrate.Generation.key g.
 The native-class internal-key map is key(c+1), so the omitted class has the
 packet key; an occupied component does not. A carrier lies in two packets
 (GenerationEncoding.fibre_card). Bijections of three-element index sets do
@@ -61,24 +61,24 @@ Hamiltonian-symbol jets, not phases of an arbitrary ordered unitary tick.
 
 noncomputable section
 namespace PMKAutomaton.GenerationIndex
-open Matrix PMAction ConcreteFermion
+open Matrix E8Action ConcreteFermion
 open PMKAutomaton.ClockSymmetry
 
 /-- The placed packet omits native class g-1. This is a map of index sets. -/
 
 theorem index_table : ∀ g : Fin 3,
-    (PMSubstrate.Generation.key g).val=(![(0,1),(1,0),(1,1)] : Fin 3 → PMSubstrate.Glue) g ∧
-    PMSubstrate.Generation.omittedIndex g=(![2,0,1] : Fin 3 → Fin 3) g ∧
-    GenerationEncoding.occupiedClasses (PMSubstrate.Generation.omittedIndex g)=
+    (E8Substrate.Generation.key g).val=(![(0,1),(1,0),(1,1)] : Fin 3 → E8Substrate.Glue) g ∧
+    E8Substrate.Generation.omittedIndex g=(![2,0,1] : Fin 3 → Fin 3) g ∧
+    GenerationEncoding.occupiedClasses (E8Substrate.Generation.omittedIndex g)=
       (![({0,1}:Finset (Fin 3)),{1,2},{0,2}] : Fin 3 → Finset (Fin 3)) g ∧
-    PMSubstrate.Generation.packetToKey (PMSubstrate.Generation.omittedIndex g)=PMSubstrate.Generation.key g := by decide +kernel
+    E8Substrate.Generation.packetToKey (E8Substrate.Generation.omittedIndex g)=E8Substrate.Generation.key g := by decide +kernel
 
-theorem index_bijections : Function.Bijective PMSubstrate.Generation.omittedIndex ∧ Function.Bijective PMSubstrate.Generation.packetToKey := by
+theorem index_bijections : Function.Bijective E8Substrate.Generation.omittedIndex ∧ Function.Bijective E8Substrate.Generation.packetToKey := by
   decide +kernel
 
 /-- An occupied component has a different class from the packet's omitted class. -/
-theorem occupied_key_ne_packet (g c : Fin 3) (h : c≠PMSubstrate.Generation.omittedIndex g) :
-    PMSubstrate.Generation.packetToKey c≠PMSubstrate.Generation.key g := by
+theorem occupied_key_ne_packet (g c : Fin 3) (h : c≠E8Substrate.Generation.omittedIndex g) :
+    E8Substrate.Generation.packetToKey c≠E8Substrate.Generation.key g := by
   intro he
   exact h (index_bijections.2.1 (he.trans (index_table g).2.2.2.symm))
 
@@ -561,7 +561,7 @@ theorem unit_dirac_witness :
     norm_num at hs
 
 /-- The derivative of the existing squared light gap; this is not a fitted weight. -/
-def gapSlope (d : ℝ) : ℝ := 2*PMAction.DetuningGap.lightGap d*d/Real.sqrt (d^2+1/4)
+def gapSlope (d : ℝ) : ℝ := 2*E8Action.DetuningGap.lightGap d*d/Real.sqrt (d^2+1/4)
 
 /-- Nonradial fourth-order light-branch jet. The other chain-rule term is
 radial, since the scalar quadratic Wilson term is proportional to |k|². -/
@@ -588,7 +588,7 @@ theorem light_jet_isotropy_iff (a : Fin 3 → ℝ) (d : ℝ) :
 
 theorem wilson_point_light_isotropy (a : Fin 3 → ℝ) (hv : WilsonRoots.velocity a≠0) :
     (∃ q : ℝ, ∀ k, lightAnisotropic4 a 0 k=q*(normSq k)^2) ↔ DiracIsotropic a := by
-  simpa [lightAnisotropic4,gapSlope,PMAction.DetuningGap.light_gap_zero] using kinetic4_isotropic_iff a hv
+  simpa [lightAnisotropic4,gapSlope,E8Action.DetuningGap.light_gap_zero] using kinetic4_isotropic_iff a hv
 
 end PMKAutomaton.GenerationIndex
 noncomputable section
@@ -734,11 +734,11 @@ theorem scalar_ray_bound (a k : Fin 3 → ℝ) (t : ℝ) :
 /-- At the Wilson point the light mass term is order eight on every ray;
 it therefore contributes no fourth-order anisotropy. -/
 theorem wilson_mass_ray_order_eight (a k : Fin 3 → ℝ) (t : ℝ) :
-    PMAction.DetuningGap.lightGap (WilsonRoots.scalar a (fun j => t*k j)-WilsonRoots.W a)^2≤
+    E8Action.DetuningGap.lightGap (WilsonRoots.scalar a (fun j => t*k j)-WilsonRoots.W a)^2≤
       (rayBound a k)^4*t^8 := by
   let d := WilsonRoots.scalar a (fun j => t*k j)-WilsonRoots.W a
-  have hg := PMAction.DetuningGap.gap_le d
-  have hgap : PMAction.DetuningGap.lightGap d^2≤d^4 := by
+  have hg := E8Action.DetuningGap.gap_le d
+  have hgap : E8Action.DetuningGap.lightGap d^2≤d^4 := by
     have h := pow_le_pow_left₀ hg.1 hg.2 2
     convert h using 1; ring
   have h := pow_le_pow_left₀ (abs_nonneg d) (scalar_ray_bound a k t) 4

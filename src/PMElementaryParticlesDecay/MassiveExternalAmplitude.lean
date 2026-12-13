@@ -1,4 +1,4 @@
-import PMAction.AmplitudeTrace
+import E8Action.AmplitudeTrace
 import PMElementaryParticlesDecay.MuonAmplitude
 
 /-!
@@ -15,7 +15,7 @@ spin average remain explicit inputs. No substrate interaction is selected here.
 -/
 noncomputable section
 namespace PMElementaryParticlesDecay.MassiveExternalAmplitude
-open Matrix PMAction ConcreteFermion VATrace SpinorCompleteness AmplitudeTrace
+open Matrix E8Action ConcreteFermion VATrace SpinorCompleteness AmplitudeTrace
 
 /-- The terminal chiral factor can be cycled to kill a first-slot scalar mass. -/
 theorem first_mass_zero (X : Spin) (μ ν : Fin 4) :

@@ -19,7 +19,7 @@ name the other records' values in `source`; the rows take them from `RowTemplate
 noncomputable section
 namespace PMFermionConstants.Coefficients
 open PMElementaryParticles
-open PMSubstrate PMSubstrate.E8Values SectorCurrency CorrectionsII BoundaryCredits
+open E8Substrate E8Substrate.E8Values SectorCurrency CorrectionsII BoundaryCredits
 
 inductive Kind
  | lineCapacity | configuration | colourMultiplier | payload | budget
@@ -58,23 +58,23 @@ theorem hop_orientation_native : HopBoundaryOrientationIdentification (fun i => 
 owner is required; it does not instantiate a price in all A/B/C slots. -/
 def entry : Kind → Entry
  | .lineCapacity => ⟨.fixed .A,.capacity,fun _ => capacityTerm baseline,
-   "PMSubstrate.capacityTerm baseline", "AlignedRestPhase.line_phase_bound; WallRestPhase.capacity_comparison",
+   "E8Substrate.capacityTerm baseline", "AlignedRestPhase.line_phase_bound; WallRestPhase.capacity_comparison",
    ["principal phase; independent additive lines for a sector"],.proved⟩
  | .configuration => ⟨.fixed .A,.capacity,fun _ => sigma,
-   "PMSubstrate.E8Values.sigma", "SupportDimension.geometric_values; RegulationForcing.lepton_row",
+   "E8Substrate.E8Values.sigma", "SupportDimension.geometric_values; RegulationForcing.lepton_row",
    ["signature/boundary postulates; occupied held line; displacement/restoration/localization"],.namedPremise⟩
  | .colourMultiplier => ⟨.fixed .A,.capacity,fun _ => D,
-   "PMSubstrate.E8Values.D", "RegulationForcing.colour_configuration_D; colour_total_count",
+   "E8Substrate.E8Values.D", "RegulationForcing.colour_configuration_D; colour_total_count",
    ["B supplies the frame: own cadence, no boundary, zero time subtraction, all-axis displacement"],.namedPremise⟩
  | .payload => ⟨.fixed .B,.map,fun _ => overhead,
-   "PMSubstrate.E8Values.overhead", "ColourRecord.payload_fraction; ColourRecord.four_row_mixture; SectorCurrency.retained_payload_full",
+   "E8Substrate.E8Values.overhead", "ColourRecord.payload_fraction; ColourRecord.four_row_mixture; SectorCurrency.retained_payload_full",
    ["reference-cell/grid/measure/word admission; finite retention is a weight, not exactly one"],.namedPremise⟩
  | .budget => ⟨.fixed .C,.capacity,fun _ => LinkBudget.linkBudget,
    "LinkBudget.linkBudget (abbrev ElectroweakE8.vevRatio causalCoupling / sqrt 2)",
    "TopReserve.top, top_value (t row: budget times 13/sqrt 172)",
    ["link/event budget calibration; mass/coupling readout"],.namedPremise⟩
  | .perLeg => ⟨.fixed .C,.toll,fun _ => toll 1 causalCoupling,
-   "CorrectionsII.toll 1 PMSubstrate.causalCoupling", "MassInterface.per_leg_series; CorrectionsII.toll_formula",
+   "CorrectionsII.toll 1 E8Substrate.causalCoupling", "MassInterface.per_leg_series; CorrectionsII.toll_formula",
    ["SubstrateLegIdentification; carried load; reflection/return law and event price"],.namedPremise⟩
  | .legs => ⟨.fixed .C,.toll,fun _ => Corrections.couplingLabels.card,
    "Corrections.couplingLabels.card", "Corrections.coupling_label_count; BoundaryInterface.admitted_leg_count",
@@ -96,7 +96,7 @@ def entry : Kind → Entry
    "MassHop.third_area; third_lifetime_is_refresh; held_return_counts; RowTemplate.colour_cone_inside_carried",
    ["carried branches; held region covers every history; valid returns agree on every held reading (state identity)"],.namedPremise⟩
  | .carriedSuppression => ⟨.fixed .C,.governor,fun _ => sigma,
-   "PMSubstrate.E8Values.sigma per line event per boundary coordinate",
+   "E8Substrate.E8Values.sigma per line event per boundary coordinate",
    "Localization.carried_suppression; RowTemplate.row_tau",
    ["owned boundary; LocalizationByBoundary; self-aliasing onto the record's own configuration coordinate is suppressed"],.namedPremise⟩
  | .returnCoordination => ⟨.fixed .C,.protocol,fun _ => D,
@@ -104,7 +104,7 @@ def entry : Kind → Entry
    "MassHop.hop_frame; third_return_coordination; third_quark_coordination; charm_return_coordination; PersistenceMechanics.ReturnCoordination",
    ["same-tick returns are one event; a return at the refresh is the refresh; Economy keeps the fewest-event packets"],.namedPremise⟩
  | .carriedLegs => ⟨.fixed .C,.toll,fun _ => toll Delta causalCoupling,
-   "CorrectionsII.toll Delta PMSubstrate.causalCoupling (Delta open carried branches)",
+   "CorrectionsII.toll Delta E8Substrate.causalCoupling (Delta open carried branches)",
    "MassInterface.per_leg_series; MassHop.third_lifetime_is_refresh; RowTemplate.row",
    ["a carried branch is an open hop; one per tick, lifetime Delta; SubstrateLegIdentification; carried load is one event"],.namedPremise⟩
 

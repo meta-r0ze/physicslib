@@ -11,15 +11,15 @@ reference's class is direct) is derived from the reference's stationarity in `Re
 # The label state transfers on E8 and their types
 
 Each pair of label states transfers through the one glue class both contain
-(`PMAction.GenerationLabel.transition_class`, `ExchangeChirality.hop_class`). Generation `g` omits
-class `g` and carries `g + 1` and `g − 1` (`PMAction.GenerationWalls.side`), so the transfer through
+(`E8Action.GenerationLabel.transition_class`, `ExchangeChirality.hop_class`). Generation `g` omits
+class `g` and carries `g + 1` and `g − 1` (`E8Action.GenerationWalls.side`), so the transfer through
 class `c` joins label states `c + 1` and `c − 1` (`ends`). The reference's class is the vector class
-`0` (`PMConstants.CarrierRepresentation`), and label state `0`, which omits it, is the
+`0` (`E8Constants.CarrierRepresentation`), and label state `0`, which omits it, is the
 reference-free label state.
 
 **What is derived.**
 * `PMKAutomaton.NodeBoundary.inCycle_iff`: a class has an exchange displacement off the reference axis exactly when it is the
-  reference's class (`PMConstants.ExchangeAxis.vector_free`, `spinor_ne`). So exactly one transfer (through `0`,
+  reference's class (`E8Constants.ExchangeAxis.vector_free`, `spinor_ne`). So exactly one transfer (through `0`,
   label states `1` and `2`) stays inside the maintenance cycle; the other two change the channel type
   and need the reference node's class supply. The class vertex has degree two
   (`LinkKronComparison.two_leg_from_incidence`); identifying these legs with timed node entry
@@ -30,7 +30,7 @@ reference-free label state.
 * `three_types`: the data a one-wall current can see, (in-cycle?, wall), separate all three
   transfers. `two_types_blind`: without the wall (a probe symmetric under wall exchange, for which
   swap × exchange is a symmetry, `ExchangeChirality.swap_with_exchange`) the two node crossings are
-  one type. The charged current couples to one wall (`PMAction.WallChiralCurrent`), so the substrate
+  one type. The charged current couples to one wall (`E8Action.WallChiralCurrent`), so the substrate
   has exactly three transfer types as the charged current sees them, and two otherwise.
 
 **Change assignment (candidate).** `mode`: the in-cycle transfer is the in-cycle change; a node
@@ -39,7 +39,7 @@ is the other-wall change. Derived part: `PMKAutomaton.NodeBoundary.mode_continuo
 exactly the transfer that stays in the cycle. The crossing count is derived in
 `PMKAutomaton.NodeBoundary.legs`, from the reading that the node's interior is the reference's
 wall side. The reference wall is `false`, the wall of the reference background in
-`PMAction.ReferenceDetuning` and `PMAction.ReferenceWallFactorization`.
+`E8Action.ReferenceDetuning` and `E8Action.ReferenceWallFactorization`.
 
 The adjacency test does not close at the primitive level. `CarrierActions.weak`
 acts on two vector-carrier banks: sign reversal on the reference bank and identity
@@ -56,7 +56,7 @@ fact is tracked in KA TODO, Node machine, rather than assumed by a new theorem.
 
 **Which label states each joins.** `mode_ends`: the in-cycle change joins label states `1` and `2`, the
 promotion `0` and `1`, the other-wall change `0` and `2`; label state `0` is the label-`v` label state, the one whose
-two transfers both cross the node (`PMAction.LabelInsertion.label_v_mixings_cross`). The readout as
+two transfers both cross the node (`E8Action.LabelInsertion.label_v_mixings_cross`). The readout as
 matrix elements (e8p prints the in-cycle change as `s₁₂`, the reference-wall change as `|V_cb|`, the other-wall change as `|V_ub|`)
 names label state `1` the second and `2` the first, the wall-naming convention
 (`GenerationWalls.balanced_classification`; a wall-naming convention, not a
@@ -65,7 +65,7 @@ PMElementaryParticles.
 -/
 
 namespace PMFlavor.TransferGraph
-open PMKAutomaton.NodeBoundary PMAction.GenerationWalls
+open PMKAutomaton.NodeBoundary E8Action.GenerationWalls
 
 /-- The transfer through class `c` joins label states `c + 1` and `c − 1`. -/
 def ends (c : Fin 3) : Fin 3 × Fin 3 := (c + 1, c - 1)

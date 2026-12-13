@@ -25,7 +25,7 @@ provision is `D·Δ` (`Localization.colour_row`), which is the frame grid `R_M =
 
 noncomputable section
 namespace PMFermionConstants.ColourLocalization
-open PMFermionConstants.Localization PMSubstrate.PersistenceCounts.CausalCones
+open PMFermionConstants.Localization E8Substrate.PersistenceCounts.CausalCones
 open PMElementaryParticles.ColourConfinement
 
 /-- A held-cone event as a D4 lattice site: time on the first axis, the cone's two coordinates on

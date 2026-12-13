@@ -1,5 +1,5 @@
 import PersistenceMechanics.Execution.TransitionExecution
-import PMAction.Execution.MovingRecord
+import E8Action.Execution.MovingRecord
 import PMFermionConstants.RowRecord
 import PMElementaryParticlesDecay.DecayLaw
 import PMElementaryParticlesDecay.ExternalStates
@@ -15,7 +15,7 @@ record (206.77 electron masses, above one line's `pi Delta`, `ModeRecord.single_
 * `before`: the muon composite (`PMFermionConstants.RowRecord.muonComposite`: five coordinate lines
   at the physical tick, its binding paid from their slack);
 * products: the electron and the two neutrinos, each a light record at the physical tick
-  (`PMSubstrate.ClockScale.recordTick`), each within one line;
+  (`E8Substrate.ClockScale.recordTick`), each within one line;
 * `carry`: each product starts on its own mode at clock `0`.
 
 `muonTransition_holds`: with a coherent binding, lines within `2` per tick, the muon's whole
@@ -32,7 +32,7 @@ non-viable set is `0` (`open_channel_no_margin`) and the record does not persist
 (`open_channel_not_persists`, via `PillarNecessity.margin_necessary`). The muon's record is
 coherent (Protocol) but its Margin fails in the channel direction. The channel sits in the
 whole, not in a line or the binding: in the joint update the whole's weight falls each tick while
-the parts are unchanged (PMAction `HandoffUpdate.Split.open_channel_drains`).
+the parts are unchanged (E8Action `HandoffUpdate.Split.open_channel_drains`).
 
 **Handoff law.** The handoff tick is not fixed: survival to tick `n` is `exp(-beta c n)` for a
 channel of per-tick cost `c` (`DecayLaw.ticks_exact`), positive hazard iff `c > 0`
@@ -40,7 +40,7 @@ channel of per-tick cost `c` (`DecayLaw.ticks_exact`), positive hazard iff `c > 
 
 The channel cost per tick is `MuonDecay.tickCost`; the channel itself is `MuonDecay.muonChannel`
 (six pillars, `PersistenceMechanics.Decay.DecayChannel`). The whole's record is the parent component
-of the joint update of the lines and the channel (PMAction `Execution.HandoffUpdate`): with
+of the joint update of the lines and the channel (E8Action `Execution.HandoffUpdate`): with
 `|a|^2 = exp(-tickCost)` its weight after `n` ticks is `exp(-tickCost n)` (`whole_survival`), the
 law above. Open: the neutrino light masses.
 -/
@@ -48,7 +48,7 @@ law above. Open: the neutrino light masses.
 noncomputable section
 namespace PMElementaryParticlesDecay.MuonTransition
 open PersistenceMechanics PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
-open PMAction PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord
+open E8Action E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord
 
 /-! ## The open channel removes Margin -/
 
@@ -72,11 +72,11 @@ def muonTransition {Q : Type*} (lines : Fin 5 → LightParams) (b : Q)
     (w : AdmittedExecution ℝ UnitaryProtocol) (products : Fin 3 → LightParams) (n : ℕ) :
     CompositeTransition ℝ UnitaryProtocol Q 5 (Fin 5) 3 where
   before := PMFermionConstants.RowRecord.muonComposite lines b w
-  products := fun i => (products i).record PMSubstrate.ClockScale.recordTick.electronUnits
-    PMSubstrate.ClockScale.recordTick.positive
+  products := fun i => (products i).record E8Substrate.ClockScale.recordTick.electronUnits
+    E8Substrate.ClockScale.recordTick.positive
   handoff := n
-  carry := fun _ i => ((products i).record PMSubstrate.ClockScale.recordTick.electronUnits
-    PMSubstrate.ClockScale.recordTick.positive).start
+  carry := fun _ i => ((products i).record E8Substrate.ClockScale.recordTick.electronUnits
+    E8Substrate.ClockScale.recordTick.positive).start
   carry_start := fun _ => rfl
 
 /-- **The transition holds** at handoff tick `n`: a coherent binding, the muon's lines within `2`
@@ -85,10 +85,10 @@ the channel is open), and every product within one line (`single_line_iff`). -/
 theorem muonTransition_holds {Q : Type*} [ProtocolReading Q] (lines : Fin 5 → LightParams) (b : Q)
     (w : AdmittedExecution ℝ UnitaryProtocol) (products : Fin 3 → LightParams) (n : ℕ)
     (hb : ProtocolReading.Coherent b)
-    (hl : ∀ i, lightEnergy (lines i).ε (lines i).m ≤ 2 * (PMSubstrate.E8Values.Delta : ℝ))
+    (hl : ∀ i, lightEnergy (lines i).ε (lines i).m ≤ 2 * (E8Substrate.E8Values.Delta : ℝ))
     (hw : w.ViableUntil n)
     (hp : ∀ i, lightEnergy (products i).ε (products i).m ≤
-      Real.pi * (PMSubstrate.E8Values.Delta : ℝ)) :
+      Real.pi * (E8Substrate.E8Values.Delta : ℝ)) :
     (muonTransition lines b w products n).Holds :=
   ⟨⟨fun i => ((muonTransition lines b w products n).before.part i).viableUntil_of_persists
       ((PMFermionConstants.RowRecord.muon_binding_holds lines b w hb hl).1 i) n, hw⟩,
@@ -109,7 +109,7 @@ The carry has three parts. Each is now placed:
 
 | Part | Status |
 | --- | --- |
-| Overall phase | Free and not observable: persistence is a ray property (`PMAction.RayPersistence.persists_smul`). |
+| Overall phase | Free and not observable: persistence is a ray property (`E8Action.RayPersistence.persists_smul`). |
 | Branch sign (`E` or `-E`) | Not selected by the record: its booking is the same on both branches (`ModeRecord.flag_branch_symm`). It is the conjugation label: the conjugate entry is the record on the `-E` branch (EP `CatalogueRecords.conjugate_record`). Lepton-number conservation at the vertex fixes it (EP `CatalogueRecords.weak_vertex_allowed`, `CatalogueSelection.leptonic_template`). |
 | Weight | The channel's share of the total rate (`handoffWeight`). The muon has one channel, so its weight is one. |
 -/

@@ -4,7 +4,7 @@ import PMElementaryParticles.ProtocolFlagCosts
 /-!
 # What a charged-current event must read
 
-`PMAction.RefreshSchedule` and `PMAction.CoherentRefresh` show that Economy serves each
+`E8Action.RefreshSchedule` and `E8Action.CoherentRefresh` show that Economy serves each
 required item exactly once; the requirement table is the remaining input. This module derives
 the table for one charged-current event (`FinalChannels`) and evaluates it on the static
 hypercharge readouts (`ProtocolFlagCosts`).
@@ -69,10 +69,10 @@ theorem own_event_tolls (tL tQ : ℝ) (a : Fin 3)
 /-! ### A persisting massive label is on both walls
 
 A massive mode has half its weight on each chirality
-(`PMAction.WallRestChirality.charged_weight_half`), and the register's active and static banks
+(`E8Action.WallRestChirality.charged_weight_half`), and the register's active and static banks
 are the two walls (`ControlledGluedRegister`). So a persisting massive label is the equal
 superposition of its active slot (quark doublet `Q`, tag `1`; lepton doublet `L`, tag `−3`) and
-its static slot. Its flag is the mean of the two slot flags (`PMAction.DiagonalReadout.state_flag`,
+its static slot. Its flag is the mean of the two slot flags (`E8Action.DiagonalReadout.state_flag`,
 `massive_flag`). The active slot cannot read the doublet bit: both partners share it.
 
 At the full readout `3π/2` the active slots flag `½` each, so the massive Tolls are `¾` for the
@@ -84,31 +84,31 @@ The electron–down split of the heavy-label weight has to come from something t
 lepton sector from the colour sector, outside the hypercharge doublet readouts.
 -/
 
-open PMConstants.PacketGaugeActions in
+open E8Constants.PacketGaugeActions in
 /-- An active quark-doublet slot of colour `a`. -/
-abbrev quarkActive (a : Fin 3) (i : Fin 2) : PMConstants.PacketGaugeActions.Channels := .inl (a, i)
+abbrev quarkActive (a : Fin 3) (i : Fin 2) : E8Constants.PacketGaugeActions.Channels := .inl (a, i)
 
-open PMConstants.PacketGaugeActions in
+open E8Constants.PacketGaugeActions in
 /-- An active lepton-doublet slot. -/
-abbrev leptonActive (i : Fin 2) : PMConstants.PacketGaugeActions.Channels := .inr (.inr (.inl i))
+abbrev leptonActive (i : Fin 2) : E8Constants.PacketGaugeActions.Channels := .inr (.inr (.inl i))
 
 /-- The flag of a massive label: the mean of its active and static slots. -/
-noncomputable def massiveFlag (t : ℝ) (cA cS : PMConstants.PacketGaugeActions.Channels) : ℝ :=
+noncomputable def massiveFlag (t : ℝ) (cA cS : E8Constants.PacketGaugeActions.Channels) : ℝ :=
   (hyperchargeFlag t cA + hyperchargeFlag t cS) / 2
 
 /-- **The equal superposition's flag is the slot mean.** -/
-theorem massive_flag (t : ℝ) (cA cS : PMConstants.PacketGaugeActions.Channels) (h : cA ≠ cS) :
-    PMAction.CommonResponse.stateFlag (PMConstants.PacketGaugeActions.hypercharge t)
+theorem massive_flag (t : ℝ) (cA cS : E8Constants.PacketGaugeActions.Channels) (h : cA ≠ cS) :
+    E8Action.CommonResponse.stateFlag (E8Constants.PacketGaugeActions.hypercharge t)
       (fun c => if c = cA ∨ c = cS then ((Real.sqrt 2)⁻¹ : ℂ) else 0) = massiveFlag t cA cS := by
-  rw [PMConstants.PacketGaugeActions.hypercharge, PMAction.DiagonalReadout.state_flag
-    PMConstants.PacketGaugeActions.charge_hermitian _ VacancyProjection.charge_real,
+  rw [E8Constants.PacketGaugeActions.hypercharge, E8Action.DiagonalReadout.state_flag
+    E8Constants.PacketGaugeActions.charge_hermitian _ VacancyProjection.charge_real,
     massiveFlag, hyperchargeFlag, hyperchargeFlag, VacancyProjection.hypercharge_flag,
     VacancyProjection.hypercharge_flag]
   have hs : Complex.normSq ((Real.sqrt 2)⁻¹ : ℂ) = 1 / 2 := by
     rw [← Complex.ofReal_inv, Complex.normSq_ofReal, ← sq, inv_pow,
       Real.sq_sqrt (by norm_num)]; norm_num
-  set F := fun c : PMConstants.PacketGaugeActions.Channels =>
-    PMAction.DiagonalReadout.flag (t * ((PMConstants.ChannelOccupancy.hyperchargeThirds c : ℝ) / 3))
+  set F := fun c : E8Constants.PacketGaugeActions.Channels =>
+    E8Action.DiagonalReadout.flag (t * ((E8Constants.ChannelOccupancy.hyperchargeThirds c : ℝ) / 3))
   have hpt : ∀ c, Complex.normSq (if c = cA ∨ c = cS then ((Real.sqrt 2)⁻¹ : ℂ) else 0) * F c =
       (if cA = c then F c / 2 else 0) + (if cS = c then F c / 2 else 0) := by
     intro c
@@ -126,7 +126,7 @@ theorem massive_flag (t : ℝ) (cA cS : PMConstants.PacketGaugeActions.Channels)
 theorem active_full (a : Fin 3) (i j : Fin 2) :
     hyperchargeFlag (3 * Real.pi / 2) (quarkActive a i) = 1 / 2 ∧
       hyperchargeFlag (3 * Real.pi / 2) (leptonActive j) = 1 / 2 := by
-  simp only [hyperchargeFlag_eq_cos, PMConstants.ChannelOccupancy.hyperchargeThirds_apply, quarkActive, leptonActive]
+  simp only [hyperchargeFlag_eq_cos, E8Constants.ChannelOccupancy.hyperchargeThirds_apply, quarkActive, leptonActive]
   push_cast
   constructor
   · rw [show 3 * Real.pi / 2 * 1 / 3 = Real.pi / 2 by ring, Real.cos_pi_div_two]; norm_num
@@ -160,7 +160,7 @@ theorem full_massive (a : Fin 3) (i j k l : Fin 2) :
 
 /-- **A colour cost goes the wrong way.** With `n` full readouts per cycle (`full_massive`) and
 any nonnegative colour cost `c` charged to the coloured labels (for example the colour ledger's
-refresh weight per coloured channel, `PMConstants.ColourReference.colour_ledger_minimal`), down
+refresh weight per coloured channel, `E8Constants.ColourReference.colour_ledger_minimal`), down
 is never heavier than the electron: `s_d ≤ s_e`. The recorded order needs the opposite, so a
 colour contribution to the heavy label must lower the coloured labels' Toll. -/
 theorem colour_cost_wrong_way (n c : ℝ) (hc : 0 ≤ c) :
@@ -168,12 +168,12 @@ theorem colour_cost_wrong_way (n c : ℝ) (hc : 0 ≤ c) :
       PersistenceMechanics.EffectiveAction.attenuationWeight 1 (n * (3 / 4)) := by
   rcases eq_or_lt_of_le hc with h | h
   · rw [← h, add_zero]
-  · exact le_of_lt (PMAction.TollAmplitude.wireAmplitude_lt_iff.mpr (by linarith))
+  · exact le_of_lt (E8Action.TollAmplitude.wireAmplitude_lt_iff.mpr (by linarith))
 
 /-! ### Which flips a Toll reaches
 
 The wire's light mass is `M = diag(s, k, k) · X · diag(s, 1, 1)`
-(`tools/protocol_readout_scan.py`; `PMAction.ReferenceWallFactorization`). A Toll paid equally by all
+(`tools/protocol_readout_scan.py`; `E8Action.ReferenceWallFactorization`). A Toll paid equally by all
 three generations' flips scales both diagonal factors by one number, so `M` changes by an
 overall factor and every mass ratio is unchanged (`uniform_weight_cancels`). Protocol upkeep
 that does not depend on the generation (the colour refresh, the doublet readouts as computed
@@ -182,7 +182,7 @@ reaches some generations' flips and not others can.
 
 The library has one native generation difference. On the reference's wall the heavy generation's
 carrier never touches the reference class, while the two light ones must pass through the
-reference node (`PMAction.ReferenceClassHop`). A Toll `T` on the node legs only multiplies them by
+reference node (`E8Action.ReferenceClassHop`). A Toll `T` on the node legs only multiplies them by
 `μ = exp(−T/2)`, which is the same as raising the heavy weight to `s/μ = s · exp(T/2)` at fixed
 `k` (`node_toll_raises_heavy`). So a node-path Toll enters with the opposite sign to a Toll on the
 heavy flip itself.

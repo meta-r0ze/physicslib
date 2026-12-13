@@ -22,15 +22,15 @@ missing physical frame, readout and reset/execution map is not supplied here.
 noncomputable section
 namespace PMFermionConstants.RegulationForcing
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values SupportDimension
-open SectorCurrency PMConstants.RegulatoryLabels
+open Finset E8Substrate E8Substrate.E8Values SupportDimension
+open SectorCurrency E8Constants.RegulatoryLabels
 
 /-- Retain every eligible non-parent coordinate, including already paid ones. -/
 def retained : Increment := fun n => eligible geometricDimension id n\channels
 
 section Forced
 variable {dim : Invariant → ℕ} {held : ℕ → ℕ}
- {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface} {increment admitted : Increment}
+ {surface : ℕ → Option E8Substrate.ImpedanceTerms.ClosedSurface} {increment admitted : Increment}
  (ht : SupportTyping dim) (hd : ConeDimensionIdentification held) (hs : SupportRule dim held surface increment)
  (ha : SupportedDisplaceable dim held admitted) (hp : TierPersistence channels increment admitted)
 include ht hd hs ha hp
@@ -38,7 +38,7 @@ include ht hd hs ha hp
 end Forced
 
 /-- A record reading that treats the three colours alike, for each sign and wall. -/
-def ColourSymmetricReading (read : PMConstants.PacketGaugeActions.Channels → ZMod 43) : Prop :=
+def ColourSymmetricReading (read : E8Constants.PacketGaugeActions.Channels → ZMod 43) : Prop :=
  ∀ (c c' : Fin 3) (s : Fin 2),read (.inl (c,s))=read (.inl (c',s)) ∧
    read (.inr (.inl (c,s)))=read (.inr (.inl (c',s)))
 
@@ -59,18 +59,18 @@ theorem parent_clock_not_colour_symmetric :
  exact (clock_reads_colours_apart 0 0 1 (by decide)).1 (h 0 1 0).1
 
 /-- **A colour record keeps its own cadence.** Colour is unbroken by the vacuum reference
-(`PMConstants.ReferenceStabilizer.colour_unbroken`), so a colour record's phase reading
+(`E8Constants.ReferenceStabilizer.colour_unbroken`), so a colour record's phase reading
 must treat the colours alike. The parent clock does not. So the colour record's reading
 is not the parent clock's. This does not give zero time subtraction
 (`own_cadence_not_zero_subtraction`). -/
-theorem colour_cadence_not_parent {read : PMConstants.PacketGaugeActions.Channels → ZMod 43}
+theorem colour_cadence_not_parent {read : E8Constants.PacketGaugeActions.Channels → ZMod 43}
  (hsym : ColourSymmetricReading read) :
  read≠fun c => PMKAutomaton.ClockRing.clockReading (PMElementaryParticles.ChannelPlacement.channelE8 c) := by
  rintro rfl
  exact parent_clock_not_colour_symmetric hsym
 
 /-- The parent clock's reading on the channel carriers. -/
-abbrev parentReading : PMConstants.PacketGaugeActions.Channels → ZMod 43 :=
+abbrev parentReading : E8Constants.PacketGaugeActions.Channels → ZMod 43 :=
  fun c => PMKAutomaton.ClockRing.clockReading (PMElementaryParticles.ChannelPlacement.channelE8 c)
 
 /-- [Rule 1 reading] A record subtracts one time coordinate exactly when the parent
@@ -78,14 +78,14 @@ maintains it, and the parent maintains it exactly when the record reads the pare
 clock. Same pattern as the Map credit: a parent-maintained coordinate is not billed
 again (`SectorMap.shared_once`, `rule1_no_double_payment`). -/
 def TimeSubtractionByParent (subtracted : ℕ)
- (read : PMConstants.PacketGaugeActions.Channels → ZMod 43) : Prop :=
+ (read : E8Constants.PacketGaugeActions.Channels → ZMod 43) : Prop :=
  subtracted=if read=parentReading then 1 else 0
 
 /-- **A colour record subtracts no time.** Its reading is colour-symmetric, so it is
 not the parent clock (`colour_cadence_not_parent`); the parent does not maintain its
 time coordinate; nothing is subtracted. This is the `subtractedTime = 0` input of
 `colour_configuration_D`. -/
-theorem colour_zero_subtraction {read : PMConstants.PacketGaugeActions.Channels → ZMod 43}
+theorem colour_zero_subtraction {read : E8Constants.PacketGaugeActions.Channels → ZMod 43}
  (hsym : ColourSymmetricReading read) {q : ℕ} (h : TimeSubtractionByParent q read) : q=0 := by
  rw [h]
  simp only [colour_cadence_not_parent hsym, ite_false]
@@ -99,17 +99,17 @@ boundary-point coordinates: with no owned boundary that term is dropped.
 The zero time subtraction must be admitted separately; clock inequality
 alone does not identify it. Existing isolation ownership links stay required. -/
 def ColourConfigurationIdentification (count subtractedTime : ℕ)
- (boundary : Option PMSubstrate.ImpedanceTerms.ClosedSurface) : Prop :=
+ (boundary : Option E8Substrate.ImpedanceTerms.ClosedSurface) : Prop :=
  count=(Derived.configDim D subtractedTime-2)+(if boundary.isSome then 2 else 0)
 
 theorem colour_configuration_D {count subtractedTime : ℕ}
- {boundary : Option PMSubstrate.ImpedanceTerms.ClosedSurface}
+ {boundary : Option E8Substrate.ImpedanceTerms.ClosedSurface}
  (h : ColourConfigurationIdentification count subtractedTime boundary)
  (hb : boundary=none) (ht : subtractedTime=0) : count=D := by
  simpa [ColourConfigurationIdentification,Derived.configDim,hb,ht] using h
 
 /-- No colour direction is supplied by the parent: its reference has no colour
-response (PMConstants `ReferenceStabilizer.colour_unbroken`) and its clock is not
+response (E8Constants `ReferenceStabilizer.colour_unbroken`) and its clock is not
 usable by a colour record (`colour_cadence_not_parent`). This does not yet construct
 the physical independent-axis readout. -/
 def UnanchoredColourFrame (parent : Finset (Fin D)) : Prop := parent=∅

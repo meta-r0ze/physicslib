@@ -2,9 +2,9 @@
 """Run the ledger alpha_s from the Z down to the carrier cube's scale (comparison tool).
 
 Running inputs:
-  * alpha_s(m_Z) = 0.1179952 (PMConstants strong coupling, read at the Z: ReadScale.colour_exact_read)
-  * one-loop b0 = 11/3 N - 2/3 nf (PMAction.RunningCoefficients.b0, derived)
-  * flavor thresholds from PMSubstrate.SpeciesFootprints.Quark.charm and .bottom
+  * alpha_s(m_Z) = 0.1179952 (E8Constants strong coupling, read at the Z: ReadScale.colour_exact_read)
+  * one-loop b0 = 11/3 N - 2/3 nf (E8Action.RunningCoefficients.b0, derived)
+  * flavor thresholds from E8Substrate.SpeciesFootprints.Quark.charm and .bottom
   * measured Z anchor for this comparison
   * carrier cube scale 1/a = 317.5 MeV (PMHadronsDecay.CubeScales: a = (4/m_p)/rho, rho = 1.354 sites)
 Two-loop b1 = 102 - 38 nf/3 is the standard continuum value (not derived here); shown only to

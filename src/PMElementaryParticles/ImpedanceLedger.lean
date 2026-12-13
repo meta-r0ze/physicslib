@@ -6,7 +6,7 @@ import PersistenceMechanics.ImpedanceMatching
 # The certified converter is an impedance-matching interface
 
 Conditional node-interface results. Supplied requests, phases, bookings
-and loads are hypotheses of these APIs. PMAction owns the amplitude walk
+and loads are hypotheses of these APIs. E8Action owns the amplitude walk
 and physical generator. EP identifies conserved-sector rest-phase states.
 These interfaces serve registration, records and decay. They do not select
 a particle spectrum. Renewal and resource restoration belong to decay.
@@ -37,7 +37,7 @@ not choose a reserve or a phase.
 noncomputable section
 namespace PMElementaryParticles.ImpedanceLedger
 
-open PMAction PMElementaryParticles.PhaseToRecord PersistenceMechanics.ImpedanceMatching
+open E8Action PMElementaryParticles.PhaseToRecord PersistenceMechanics.ImpedanceMatching
 open Matrix
 
 /-- `|1 + e^{iθ}|² = 4 (1 − flag θ)`. -/

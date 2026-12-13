@@ -1,13 +1,13 @@
-import PMConstants.ChannelOccupancy
-import PMConstants.ReferenceLink
+import E8Constants.ChannelOccupancy
+import E8Constants.ReferenceLink
 import PMElementaryParticles.GappedGluedCrossing
 import PMKAutomaton.Interface
-import PMConstants.CarrierChannels
+import E8Constants.CarrierChannels
 
 /-!
 # The occupied light projection from the carrier wall charge
 
-The wall charge of the carriers (`PMConstants.CarrierChannels.hyper`, the hypercharge) as a diagonal
+The wall charge of the carriers (`E8Constants.CarrierChannels.hyper`, the hypercharge) as a diagonal
 operator, `wallCharge`, detects exactly the occupied directions of the glued protocol inventory,
 including coherent superpositions. Its range projection removes the single gauge-invisible static
 slot. The packet's charge generator is this operator (`charge_eq_wall`). Carried to the wall
@@ -18,12 +18,12 @@ the label-preserving rest Hamiltonian.
 noncomputable section
 namespace PMElementaryParticles.VacancyProjection
 
-open Matrix PMConstants.PacketGaugeActions
+open Matrix E8Constants.PacketGaugeActions
 open PMElementaryParticles.ProtocolInventory PMElementaryParticles.ControlledGluedRegister
 open scoped Kronecker
 
 /-- The carrier wall charge as a diagonal operator. -/
-def wallCharge : M := diagonal fun c => (PMConstants.CarrierChannels.hyper c : ℂ)
+def wallCharge : M := diagonal fun c => (E8Constants.CarrierChannels.hyper c : ℂ)
 
 /-- The packet charge generator has no off-diagonal entries. -/
 theorem charge_offDiag {i j : Channels} (h : i ≠ j) : hyperchargeOperator i j = 0 := by
@@ -43,19 +43,19 @@ theorem charge_eq_wall : hyperchargeOperator = wallCharge := by
   rw [charge_eq_diag, wallCharge]
   congr 1
   funext c
-  exact PMConstants.CarrierChannels.packet_charge_eq c
+  exact E8Constants.CarrierChannels.packet_charge_eq c
 
 /-- The full hypercharge transport generator in the channel basis. -/
 theorem charge_diagonal :
-    hyperchargeOperator = diagonal (fun c => (PMConstants.ChannelOccupancy.hyperchargeThirds c : ℂ) / 3) := by
+    hyperchargeOperator = diagonal (fun c => (E8Constants.ChannelOccupancy.hyperchargeThirds c : ℂ) / 3) := by
   rw [charge_eq_diag]
   congr 1
   funext c
-  exact PMConstants.ChannelOccupancy.charge_entries c
+  exact E8Constants.ChannelOccupancy.charge_entries c
 
 /-- The packet hypercharge as real channel charges `tag/3`. -/
 theorem charge_real :
-    hyperchargeOperator = diagonal (fun c => (((PMConstants.ChannelOccupancy.hyperchargeThirds c : ℝ) / 3 : ℝ) : ℂ)) := by
+    hyperchargeOperator = diagonal (fun c => (((E8Constants.ChannelOccupancy.hyperchargeThirds c : ℝ) / 3 : ℝ) : ℂ)) := by
   rw [charge_diagonal]
   congr 1
   funext c
@@ -63,21 +63,21 @@ theorem charge_real :
   rfl
 
 /-- The packet hypercharge transport is diagonal in the channel basis
-(`PMAction.DiagonalReadout.transport_eq_diagonal`). -/
+(`E8Action.DiagonalReadout.transport_eq_diagonal`). -/
 theorem hypercharge_eq_diagonal (t : ℝ) :
     hypercharge t = diagonal (fun c => Complex.exp
-      (((t * ((PMConstants.ChannelOccupancy.hyperchargeThirds c : ℝ) / 3) : ℝ) : ℂ) * Complex.I)) :=
-  PMAction.DiagonalReadout.transport_eq_diagonal charge_hermitian _ charge_real t
+      (((t * ((E8Constants.ChannelOccupancy.hyperchargeThirds c : ℝ) / 3) : ℝ) : ℂ) * Complex.I)) :=
+  E8Action.DiagonalReadout.transport_eq_diagonal charge_hermitian _ charge_real t
 
 /-- The flag of the packet hypercharge transport on one channel
-(`PMAction.DiagonalReadout.transport_flag`). -/
+(`E8Action.DiagonalReadout.transport_flag`). -/
 theorem hypercharge_flag (t : ℝ) (c : Channels) :
-    PMAction.InterferenceReadout.flagProbability (hypercharge t) c =
-      PMAction.DiagonalReadout.flag (t * ((PMConstants.ChannelOccupancy.hyperchargeThirds c : ℝ) / 3)) :=
-  PMAction.DiagonalReadout.transport_flag charge_hermitian _ charge_real t c
+    E8Action.InterferenceReadout.flagProbability (hypercharge t) c =
+      E8Action.DiagonalReadout.flag (t * ((E8Constants.ChannelOccupancy.hyperchargeThirds c : ℝ) / 3)) :=
+  E8Action.DiagonalReadout.transport_flag charge_hermitian _ charge_real t c
 
 /-- The wall charge vanishes exactly on the inventory vacancy. -/
-theorem wall_zero_iff : ∀ c : Channels, PMConstants.CarrierChannels.hyper c = 0 ↔ baseProtocol c = none := by
+theorem wall_zero_iff : ∀ c : Channels, E8Constants.CarrierChannels.hyper c = 0 ↔ baseProtocol c = none := by
   decide +kernel
 
 theorem wall_entry_zero_iff (c : Channels) :
@@ -104,25 +104,25 @@ theorem wall_kernel_iff (v : Channels → ℂ) :
     · rw [h c hc, mul_zero]
 
 private theorem vacancy_iff : ∀ c : Channels,
-    baseProtocol c = none ↔ c = PMConstants.ReferenceLink.nuR := by
+    baseProtocol c = none ↔ c = E8Constants.ReferenceLink.nuR := by
   decide +kernel
 
 /-- The only gauge-invisible direction is the static sterile basis line. -/
 theorem invisible_line (v : Channels → ℂ) :
     wallCharge *ᵥ v = 0 ↔
-      ∃ z : ℂ, v = Pi.single PMConstants.ReferenceLink.nuR z := by
+      ∃ z : ℂ, v = Pi.single E8Constants.ReferenceLink.nuR z := by
   rw [wall_kernel_iff]
   constructor
   · intro h
-    refine ⟨v PMConstants.ReferenceLink.nuR, ?_⟩
+    refine ⟨v E8Constants.ReferenceLink.nuR, ?_⟩
     funext c
-    by_cases hc : c = PMConstants.ReferenceLink.nuR
+    by_cases hc : c = E8Constants.ReferenceLink.nuR
     · subst c
       simp
     · rw [h c (fun hv => hc ((vacancy_iff c).mp hv))]
       simp [hc]
   · rintro ⟨z, rfl⟩ c hc
-    have hn : c ≠ PMConstants.ReferenceLink.nuR := fun h => hc ((vacancy_iff c).mpr h)
+    have hn : c ≠ E8Constants.ReferenceLink.nuR := fun h => hc ((vacancy_iff c).mpr h)
     simp [hn]
 
 /-- Projection onto the directions visible to the wall charge. -/
@@ -151,7 +151,7 @@ theorem occupied_idempotent : occupied * occupied = occupied := by
 arbitrary coherent packet amplitudes. -/
 theorem gauge_updates_preserve (U : Matrix (Fin 2) (Fin 2) ℂ)
     (V : Matrix (Fin 3) (Fin 3) ℂ) :
-    Commute occupied (weak U) ∧ Commute occupied (PMConstants.PacketGaugeActions.colour V) := by
+    Commute occupied (weak U) ∧ Commute occupied (E8Constants.PacketGaugeActions.colour V) := by
   have hb : occupied = block 1 1 1 (diagonal (![0, 1] : Fin 2 → ℂ)) := by
     have hmask (i : Fin 2) : (if i = 0 then (0 : ℂ) else 1) = ![0, 1] i := by
       fin_cases i <;> rfl
@@ -163,9 +163,9 @@ theorem gauge_updates_preserve (U : Matrix (Fin 2) (Fin 2) ℂ)
   constructor
   · show occupied * weak U = weak U * occupied
     simp [hb, weak, block_mul]
-  · show occupied * PMConstants.PacketGaugeActions.colour V =
-        PMConstants.PacketGaugeActions.colour V * occupied
-    simp [hb, PMConstants.PacketGaugeActions.colour, block_mul]
+  · show occupied * E8Constants.PacketGaugeActions.colour V =
+        E8Constants.PacketGaugeActions.colour V * occupied
+    simp [hb, E8Constants.PacketGaugeActions.colour, block_mul]
 
 /-- The fixed space of the projector is exactly the range of the wall charge. The inverse on
 each occupied coordinate is explicit. -/
@@ -192,7 +192,7 @@ theorem occupied_fixed_iff (v : Channels → ℂ) :
     rw [Matrix.mulVec_diagonal, hApply]
     by_cases hc : wallCharge c c = 0 <;> simp [hc]
 
-open PMElementaryParticles.GappedGluedCrossing PMAction
+open PMElementaryParticles.GappedGluedCrossing E8Action
 
 /-- On the static wall, reuse the gauge-derived inventory projector at every
 generation, in the transported signed-label frame. -/

@@ -1,5 +1,5 @@
 import PMCosmology.Background
-import PMAction.Continuity
+import E8Action.Continuity
 
 /-!
 # The scale-factor readout, and the matter equation of state
@@ -10,7 +10,7 @@ of physical volume `V = a³` carrying a conserved charge `N`. The scale factor i
 by definition the cube root of the cell volume (`a_cube : a³ = V`), and the density
 is `N/V`, which is exactly PM-2's `Continuity.homogeneousDensity N a`.
 
-Reusing PM-2 (`PMAction.Continuity`), the density then obeys the matter continuity
+Reusing PM-2 (`E8Action.Continuity`), the density then obeys the matter continuity
 law and has `w = 0` — so the equation of state follows from the conservation of
 `N` plus the volume readout, not from a separate assumption.
 
@@ -39,8 +39,8 @@ variable (H : HomogeneousReadout)
 def density : ℝ := H.N / H.V
 
 /-- It is the PM-2 conserved-charge density `N/a³`. -/
-theorem density_eq : H.density = PMAction.Continuity.homogeneousDensity H.N H.a := by
-  unfold density PMAction.Continuity.homogeneousDensity
+theorem density_eq : H.density = E8Action.Continuity.homogeneousDensity H.N H.a := by
+  unfold density E8Action.Continuity.homogeneousDensity
   rw [← H.a_cube]
 
 theorem density_pos : 0 < H.density := by
@@ -49,15 +49,15 @@ theorem density_pos : 0 < H.density := by
 
 /-- **Matter continuity** for the readout, from PM-2 conservation. -/
 theorem continuity :
-    H.a * deriv (PMAction.Continuity.homogeneousDensity H.N) H.a
-      + 3 * PMAction.Continuity.homogeneousDensity H.N H.a = 0 :=
-  PMAction.Continuity.matter_continuity H.N H.a (ne_of_gt H.a_pos)
+    H.a * deriv (E8Action.Continuity.homogeneousDensity H.N) H.a
+      + 3 * E8Action.Continuity.homogeneousDensity H.N H.a = 0 :=
+  E8Action.Continuity.matter_continuity H.N H.a (ne_of_gt H.a_pos)
 
 /-- **Matter equation of state** `w = 0`, from conservation plus the volume readout. -/
 theorem w_matter :
-    -1 - H.a * deriv (PMAction.Continuity.homogeneousDensity H.N) H.a
-        / (3 * PMAction.Continuity.homogeneousDensity H.N H.a) = 0 :=
-  PMAction.Continuity.matter_w H.N H.a (ne_of_gt H.N_pos) (ne_of_gt H.a_pos)
+    -1 - H.a * deriv (E8Action.Continuity.homogeneousDensity H.N) H.a
+        / (3 * E8Action.Continuity.homogeneousDensity H.N H.a) = 0 :=
+  E8Action.Continuity.matter_w H.N H.a (ne_of_gt H.N_pos) (ne_of_gt H.a_pos)
 
 end HomogeneousReadout
 

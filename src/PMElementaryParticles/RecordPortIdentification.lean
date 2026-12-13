@@ -1,7 +1,7 @@
 import PMElementaryParticles.IsolatedReceiverTrace
 import PMElementaryParticles.HeavyFlipRecords
 import PMElementaryParticles.WireSchedule
-import PMKAutomaton.Machine.NativeReferenceBackground
+import E8Action.Machine.NativeReferenceBackground
 
 /-!
 # Reference-background bit rings (candidate model for gap U)
@@ -25,13 +25,13 @@ the bit-ring model above remains the vacuum/reference hypothesis.
 noncomputable section
 namespace PMElementaryParticles.IsolatedExcitation
 
-open PMConstants.PacketGaugeActions
+open E8Constants.PacketGaugeActions
 open PMElementaryParticles.ProtocolInventory
 open PMElementaryParticles.HeavyFlipControl
 open PMElementaryParticles.WireSchedule
 open PMKAutomaton
 open PMKAutomaton.RingReceiver
-open PMAction
+open E8Action
 
 /-- Hamming distance of two 2-bit records. -/
 def hamming (a b : Record) : ℕ :=
@@ -175,7 +175,7 @@ theorem bitRingEmbed_background_fixed {n : ℕ} (refBit : Bool) (x0 : Fin n)
 /-- An explicit unused typed address for the candidate port embedding.
 This selects no physical vacuum or occupied state. -/
 noncomputable def dummyVacuum : VacuumLabel 0 :=
-  ((Sum.inl 0, PMSubstrate.Generation.key 0),
+  ((Sum.inl 0, E8Substrate.Generation.key 0),
     ⟨![4,2,2,2], by decide +kernel⟩)
 
 theorem bitRingEmbed_false_true (vacuum : VacuumLabel 0) (x0 : IsolatedSite)

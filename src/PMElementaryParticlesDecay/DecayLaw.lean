@@ -1,6 +1,6 @@
 import PersistenceMechanics.Rates
-import PMSubstrate.NetCost
-import PMSubstrate.E8Values
+import E8Substrate.NetCost
+import E8Substrate.E8Values
 import PersistenceMechanics.DecayChannel
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 
@@ -25,7 +25,7 @@ ticks of total time `t`, survival tends to `exp(−Γ t)` as the tick shrinks (`
 Exact geometric survival on finite ticks and the exponential law are therefore distinct
 statements, related by this limit.
 
-The tick `τ` is derived (`PMSubstrate.ClockScale.recordTick`). For the muon the per-tick cost is
+The tick `τ` is derived (`E8Substrate.ClockScale.recordTick`). For the muon the per-tick cost is
 `MuonDecay.tickCost` (full width times the tick; `lifetime_from_ticks`). Still inputs: time
 homogeneity of the update, and the cost per tick of other channels.
 -/
@@ -76,7 +76,7 @@ count of root updates, not that this count is a duration in electron units.
 The theorem below is the unchanged exponential identity for steps of
 length Delta. Its use as a physical clock is the legacy kappa=1 candidate:
 a step in this formula is a WHOLE 43-update block. That block is one clock period
-(`PMSubstrate.ClockScale.periodTime`). It is not a single RingReceiver update.
+(`E8Substrate.ClockScale.periodTime`). It is not a single RingReceiver update.
 
 The physical tick is ClockScale.recordTick (1/Delta electron time units,
 `mass_reading_iff`); the legacy kappa = 1 block fails that reading. No physical calibration follows from this
@@ -85,8 +85,8 @@ exponential identity, and no existing numerical value is changed.
 
 /-- Legacy whole-block survival identity; not a theorem fixing the physical root tick. -/
 theorem substrate_ticks (Γ : ℝ) (n : ℕ) :
-    ∏ _i : Fin n, Real.exp (-1 * (Γ * (PMSubstrate.E8Values.Delta : ℝ))) =
-      PersistenceMechanics.Rates.survive Γ (n * (PMSubstrate.E8Values.Delta : ℝ)) := by
+    ∏ _i : Fin n, Real.exp (-1 * (Γ * (E8Substrate.E8Values.Delta : ℝ))) =
+      PersistenceMechanics.Rates.survive Γ (n * (E8Substrate.E8Values.Delta : ℝ)) := by
   rw [ticks_exact, PersistenceMechanics.Rates.survive_eq]
   congr 1
   ring

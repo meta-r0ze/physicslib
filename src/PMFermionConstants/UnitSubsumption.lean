@@ -8,7 +8,7 @@ not paid again. `ElectronIsMarginFloor`: the electron unit includes its Margin f
 noncomputable section
 namespace PMFermionConstants.UnitSubsumption
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values SupportDimension CorrectionsII BoundaryCredits
+open Finset E8Substrate E8Substrate.E8Values SupportDimension CorrectionsII BoundaryCredits
 
 /-- [Named accounting identification] Coordinates suffice for existence;
 zero configuration keeps the unit as its sole coordinate. -/

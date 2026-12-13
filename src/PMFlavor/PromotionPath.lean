@@ -1,5 +1,5 @@
 import PMFlavor.CKM
-import PMSubstrate.E8Values
+import E8Substrate.E8Values
 
 /-!
 # `|V_cb|` as the promotion path: a one-cell envelope through a leg whose covering is saved
@@ -36,7 +36,7 @@ reference's wall side, and why the aperture is one cell wide.
 
 noncomputable section
 namespace PMFlavor.PromotionPath
-open PMSubstrate PMSubstrate.E8Values
+open E8Substrate E8Substrate.E8Values
 
 /-- **Barbier's envelope of width `w`**: a boundary `πw` plus the map's `χ`. -/
 def envelope (w : ℝ) : ℝ := Real.pi * w + (chi : ℝ)
@@ -47,14 +47,14 @@ def smallTerms : ℝ :=
 
 /-- **The node's impedance is its envelope at the clock period** plus the small terms. -/
 theorem node_envelope :
-    geometricIndex = envelope (PMSubstrate.E8Values.Delta : ℝ) + smallTerms := by
+    geometricIndex = envelope (E8Substrate.E8Values.Delta : ℝ) + smallTerms := by
   unfold geometricIndex impedance capacityTerm mapTerm envelope smallTerms chi
   ring
 
 /-- **One leg with the covering `πD` saved is the envelope at period `Δ − D`.** -/
 theorem covering_saved :
     geometricIndex - Real.pi * (D : ℝ) =
-      envelope ((PMSubstrate.E8Values.Delta : ℝ) - (D : ℝ)) + smallTerms := by
+      envelope ((E8Substrate.E8Values.Delta : ℝ) - (D : ℝ)) + smallTerms := by
   rw [node_envelope]
   unfold envelope
   ring

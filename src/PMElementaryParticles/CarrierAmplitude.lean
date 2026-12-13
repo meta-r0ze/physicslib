@@ -1,8 +1,8 @@
 import PMElementaryParticles.CarrierSpecies
-import PMConstants.Values
-import PMAction.WeakVertex
-import PMAction.AmplitudeTrace
-import PMConstants.MatterRunning
+import E8Constants.Values
+import E8Action.WeakVertex
+import E8Action.AmplitudeTrace
+import E8Constants.MatterRunning
 import Mathlib.Tactic
 
 /-! **Experimental/candidate module.**
@@ -27,20 +27,20 @@ structure CarrierAmplitude where
   weak : ℝ
   strong : ℝ
 
-/-- Strong charge `g_s = sqrt(Values.strong)` (not `PMConstants.Partition.strongCoupling`, the
+/-- Strong charge `g_s = sqrt(Values.strong)` (not `E8Constants.Partition.strongCoupling`, the
 coupling formula). -/
-def strongCharge : ℝ := Real.sqrt PMConstants.Values.strong
+def strongCharge : ℝ := Real.sqrt E8Constants.Values.strong
 
 /-- E8 amplitude assignment for each base species. -/
 def amplitude (species : CarrierSpecies) : CarrierAmplitude :=
-  ⟨(species.charge : ℝ) * Real.sqrt PMConstants.Values.alpha, (PMConstants.Values.fermi 1),
+  ⟨(species.charge : ℝ) * Real.sqrt E8Constants.Values.alpha, (E8Constants.Values.fermi 1),
     match species with | .up | .down => strongCharge | _ => 0⟩
 
 theorem neutrino_em_zero : (amplitude .neutrino).em = 0 := by
   norm_num [amplitude, CarrierSpecies.charge, CarrierSpecies.baseProtocol,
     ProtocolInventory.BaseProtocol.charge, ProtocolInventory.BaseProtocol.leptonAxis,
-    ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric,
-    PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
+    ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric,
+    E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign]
 
 /-- A two-species transition amplitude ledger. -/
 structure CarrierTransition where
@@ -62,10 +62,10 @@ def CarrierTransition.weight (t : CarrierTransition) : ℝ :=
 
 /-- The weak carrier coupling equals the W-exchange Fermi coupling. -/
 theorem weakCoupling_eq_fermi (g v : ℝ) (hg : g ≠ 0) (hv : v ≠ 0)
-    (hvev : v = PMConstants.Values.vev 1) :
-    (PMConstants.Values.fermi 1) = Real.sqrt 2 * (g ^ 2 / (8 * PMConstants.MatterRunning.mWsq g v)) := by
-  rw [PMConstants.MatterRunning.fermi_from_reference g v hg hv]
-  unfold PMConstants.Values.fermi
+    (hvev : v = E8Constants.Values.vev 1) :
+    (E8Constants.Values.fermi 1) = Real.sqrt 2 * (g ^ 2 / (8 * E8Constants.MatterRunning.mWsq g v)) := by
+  rw [E8Constants.MatterRunning.fermi_from_reference g v hg hv]
+  unfold E8Constants.Values.fermi
   rw [hvev]
   rfl
 
@@ -76,13 +76,13 @@ def CarrierTransition.amplitude (t : CarrierTransition) : ℝ :=
 theorem CarrierTransition.amplitude_eq (t : CarrierTransition) :
     t.amplitude = t.em + t.weak + t.strong := rfl
 
-/-- Actual external-spinor contact matrix element from `PMAction`. -/
+/-- Actual external-spinor contact matrix element from `E8Action`. -/
 noncomputable def carrierMatrixElement (G : ℝ) {ιk ιp ιe ιb : Type*}
     [Fintype ιk] [Fintype ιp] [Fintype ιe] [Fintype ιb]
     (uk : ιk → Fin 4 → ℂ) (up : ιp → Fin 4 → ℂ)
     (ue : ιe → Fin 4 → ℂ) (vb : ιb → Fin 4 → ℂ)
     (x : (ιk × ιp) × (ιe × ιb)) : ℂ :=
-  PMAction.AmplitudeTrace.amp G uk up ue vb x
+  E8Action.AmplitudeTrace.amp G uk up ue vb x
 
 theorem carrierMatrixElement_eq_amp (G : ℝ) {ιk ιp ιe ιb : Type*}
     [Fintype ιk] [Fintype ιp] [Fintype ιe] [Fintype ιb]
@@ -90,7 +90,7 @@ theorem carrierMatrixElement_eq_amp (G : ℝ) {ιk ιp ιe ιb : Type*}
     (ue : ιe → Fin 4 → ℂ) (vb : ιb → Fin 4 → ℂ)
     (x : (ιk × ιp) × (ιe × ιb)) :
     carrierMatrixElement G uk up ue vb x =
-      PMAction.AmplitudeTrace.amp G uk up ue vb x := rfl
+      E8Action.AmplitudeTrace.amp G uk up ue vb x := rfl
 
 /-- Species-specific external spinors for one contact transition. -/
 structure CarrierExternalStates where

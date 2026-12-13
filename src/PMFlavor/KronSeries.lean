@@ -1,5 +1,5 @@
 import PMFlavor.VubSeriesPath
-import PMAction.KronReduction
+import E8Action.KronReduction
 
 /-!
 # Why a node-crossing amplitude is a series admittance: the link is a conserving network
@@ -11,10 +11,10 @@ coupling after eliminating the node, `t₁t₂/(e − E)`, but left `e − E` op
 If the link conserves what it transfers (Kirchhoff: each row sums to zero, Conservation), it is a
 network Laplacian: the off-diagonal entries are minus the conductances, `t = −g`, and each node's
 diagonal is the sum of its incident conductances, `E = g₁ + g₂`. At zero energy (`e = 0`, the
-light sector of `PMAction.WallSeesaw`) eliminating the node is Kron reduction:
-* `PMAction.KronReduction.kron_two`: the effective coupling is `−g₁g₂/(g₁ + g₂) = −1/(1/g₁ + 1/g₂)`, minus the series
+light sector of `E8Action.WallSeesaw`) eliminating the node is Kron reduction:
+* `E8Action.KronReduction.kron_two`: the effective coupling is `−g₁g₂/(g₁ + g₂) = −1/(1/g₁ + 1/g₂)`, minus the series
   admittance. So `e − E = −(g₁ + g₂)` is the node's own conductance, not a free denominator.
-* `PMAction.KronReduction.kron_three`: eliminating a second internal node in a chain adds the next element in series,
+* `E8Action.KronReduction.kron_three`: eliminating a second internal node in a chain adds the next element in series,
   `1/(1/g₁ + 1/g₂ + 1/g₃)`.
 * `vub_from_kron`: with the two node legs `g = α = 1/Z` and the unit boundary `g = 1/π`, the
   reduced coupling is `1/(2Z + π) = CKM.s13`.
@@ -34,7 +34,7 @@ theorem vub_from_kron (Z : ℝ) :
   simp only [one_div_one_div]
   congr 1; ring
 
-theorem vub_is_kron : 1 / (1 / (1 / PMSubstrate.geometricIndex) + 1 / (1 / PMSubstrate.geometricIndex) + 1 / (1 / Real.pi)) =
+theorem vub_is_kron : 1 / (1 / (1 / E8Substrate.geometricIndex) + 1 / (1 / E8Substrate.geometricIndex) + 1 / (1 / Real.pi)) =
     CKM.s13 := by
   rw [vub_from_kron]; rfl
 

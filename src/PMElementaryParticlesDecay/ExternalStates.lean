@@ -1,5 +1,5 @@
-import PMConstants.OnShell
-import PMAction.Execution.ModeRecord
+import E8Constants.OnShell
+import E8Action.Execution.ModeRecord
 
 /-!
 # External states are on-shell mass eigenstates, from persistence
@@ -8,9 +8,9 @@ import PMAction.Execution.ModeRecord
 hypothesis. Part of it follows from persistence.
 
 Write a state in an energy eigenbasis of its Hamiltonian, with energies `E j` and
-`E j² = p² + m j²` (for the two-wall fermion, `PMAction.WallSpectrumLink.wall_energies`). It evolves by
+`E j² = p² + m j²` (for the two-wall fermion, `E8Action.WallSpectrumLink.wall_energies`). It evolves by
 diagonal phases. A state that persists, staying on its ray for all times, has one frequency on its
-support (`PMAction.RayPersistence.persistent_single_frequency`, the beats argument). So:
+support (`E8Action.RayPersistence.persistent_single_frequency`, the beats argument). So:
 
 * `persistent_on_shell`: every component of a persisting state has the same energy and the same
   mass. It is on shell with a definite mass: superpositions across mass branches beat, and
@@ -19,19 +19,19 @@ support (`PMAction.RayPersistence.persistent_single_frequency`, the beats argume
 
 The identification of the external particle with a persisting state is the decay's own: its
 products are mode records (Decay `MuonTransition`: each product is `MovingRecord.lightRecord`, a
-`PMAction.Execution.ModeRecord` instance), and a mode record stays on its ray at every tick
+`E8Action.Execution.ModeRecord` instance), and a mode record stays on its ray at every tick
 (`mode_record_on_ray`), so `persistent_on_shell` applies to it. Still input: which sign is called the
 particle (positive energy is a convention once the sign is single), and the complete spinor kernel
 bases of the amplitude (`SpinorRateBridge`).
 
 ### Charged density and wall leakage
 
-`PMAction.WallRestChirality.chargedPart_is_native_density` identifies the retained `(d, b)`
+`E8Action.WallRestChirality.chargedPart_is_native_density` identifies the retained `(d, b)`
 coordinates of the two-wall model with the native chiral density projector.
 At rest, `ExactZeroMode.H` couples only opposite chiralities. Its two chiral
 eigenvalue equations force equal squared norms in the two sectors for every
 nonzero real eigenvalue. Thus a unit-normalized mode supplies exactly half its
-squared norm to the charged density (`PMAction.WallRestChirality.charged_weight_half`).
+squared norm to the charged density (`E8Action.WallRestChirality.charged_weight_half`).
 
 For orthonormal daughter columns in the full wall space, `daughter_sum_eq_projection`
 gives the sum of squared density amplitudes as the squared norm projected onto
@@ -60,7 +60,7 @@ integral over the physical daughter-energy interval and vanishes for a closed
 channel. The two-massless-spectator limit agrees exactly with the earlier
 integrated width. The native amplitude and physical state assignment
 are still needed to apply these contact weights.
-`PMAction.NativeWallOffset.rest_offset_breaks_chirality` shows that a retained
+`E8Action.NativeWallOffset.rest_offset_breaks_chirality` shows that a retained
 one-wall lazy offset breaks the chiral anticommutation even after a common
 energy shift. In that case the off-diagonal model's paired-window factor
 requires rechecking against the new spectrum.
@@ -79,7 +79,7 @@ theorem persistent_on_shell {n : Type*} (E : n → ℝ) (msq : n → ℝ) (p : �
     (hshell : ∀ j, E j ^ 2 = p ^ 2 + msq j) (c : n → ℂ)
     (hpersist : ∀ t : ℝ, ∃ k : ℂ, ∀ j, c j * exp (-((E j * t : ℝ) : ℂ) * I) = k * c j)
     (i j : n) (hi : c i ≠ 0) (hj : c j ≠ 0) : E i = E j ∧ msq i = msq j := by
-  have hE := PMAction.RayPersistence.persistent_single_frequency E c hpersist i j hi hj
+  have hE := E8Action.RayPersistence.persistent_single_frequency E c hpersist i j hi hj
   refine ⟨hE, ?_⟩
   have := hshell i
   rw [hE, hshell j] at this
@@ -90,17 +90,17 @@ theorem branches_do_not_persist (E1 E2 : ℝ) (c1 c2 : ℂ) (h1 : c1 ≠ 0) (h2 
     (hne : E1 ≠ E2) :
     ¬ ∀ t : ℝ, ∃ k : ℂ, c1 * exp (-((E1 * t : ℝ) : ℂ) * I) = k * c1 ∧
       c2 * exp (-((E2 * t : ℝ) : ℂ) * I) = k * c2 := by
-  rw [PMAction.RayPersistence.beats c1 c2 E1 E2 hne]
+  rw [E8Action.RayPersistence.beats c1 c2 E1 E2 hne]
   tauto
 
 /-- **A mode record stays on its ray at every tick**: the decay products, which are mode records,
 are persisting states in the sense of `persistent_on_shell`. -/
 theorem mode_record_on_ray {ι : Type} [Fintype ι] [DecidableEq ι] (H : Matrix ι ι ℂ) (v : ι → ℂ)
     (E τ : ℝ) (hv : H.mulVec v = (E : ℂ) • v) (t : ℕ) :
-    Submodule.span ℂ {((PMAction.Execution.ModeRecord.modeTick H τ)^[t] (0, v)).2} =
+    Submodule.span ℂ {((E8Action.Execution.ModeRecord.modeTick H τ)^[t] (0, v)).2} =
       Submodule.span ℂ {v} := by
-  rw [PMAction.Execution.ModeRecord.modeTick_iterate H v E τ hv t]
-  simp only [PMAction.Execution.ModeRecord.amplitude]
+  rw [E8Action.Execution.ModeRecord.modeTick_iterate H v E τ hv t]
+  simp only [E8Action.Execution.ModeRecord.amplitude]
   exact Submodule.span_singleton_smul_eq (Complex.exp_ne_zero _).isUnit v
 
 end PMElementaryParticlesDecay.ExternalStates

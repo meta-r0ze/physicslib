@@ -1,5 +1,5 @@
 import PMFermionConstants.BoundaryProtocol
-import PMConstants.PersistenceClosures
+import E8Constants.PersistenceClosures
 /-!
 # The Governor price at minimal provision
 
@@ -10,7 +10,7 @@ keeps all services (`required_restriction_is_identity`), so the Governor saves n
 noncomputable section
 namespace PMFermionConstants.BoundaryClosures
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values SectorCurrency
+open Finset E8Substrate E8Substrate.E8Values SectorCurrency
 open SupportDimension CorrectionsII BoundaryCredits PersistenceMechanics
 
 /-- [Named primitive-service identification] Required and paid regulation

@@ -2,7 +2,7 @@ import PMFermionConstants.SectorCapacity
 import PMElementaryParticles.RecordEncoding
 import PersistenceMechanics.ReversibleEncoding
 import PersistenceMechanics.LedgerSigns
-import PMSubstrate.Impedance
+import E8Substrate.Impedance
 /-!
 # Subsystem A: reference cost and Rule 1 sharing
 
@@ -12,7 +12,7 @@ a reference the parent maintains is not paid again. `mapEntry`: the Map ledger e
 noncomputable section
 namespace PMFermionConstants.SectorMap
 open PMElementaryParticles
-open Finset PersistenceMechanics PMSubstrate
+open Finset PersistenceMechanics E8Substrate
 
 structure ReferenceCost (α : Type*) [DecidableEq α] where
  value : Finset α → ℝ
@@ -55,7 +55,7 @@ theorem shared_once {α : Type*} [DecidableEq α] (N : ℕ) (hN : 0<N)
  simp only [mem_biUnion,mem_univ,true_and,mem_singleton]
  exact ⟨fun ⟨_,h⟩ => h,fun h => ⟨⟨0,hN⟩,h⟩⟩
 
-open PMSubstrate.PersistenceCounts.CausalCones
+open E8Substrate.PersistenceCounts.CausalCones
 
 /-- Geometry supplies an origin position at every dimension, not a reference
 VALUE or an origin/frame/boundary maintenance set. -/

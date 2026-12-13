@@ -1,6 +1,6 @@
 import PMElementaryParticles.VacancyProjection
-import PMAction.CoherentComparisonRepair
-import PMAction.ControllerHamiltonian
+import E8Action.CoherentComparisonRepair
+import E8Action.ControllerHamiltonian
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!
@@ -15,8 +15,8 @@ channel. The preparation uses the retained minus ports of the comparisons.
 noncomputable section
 set_option synthInstance.maxSize 512
 namespace PMElementaryParticles.VacancyPreparation
-open Matrix PMConstants.PacketGaugeActions PMConstants.ChannelOccupancy
-open PMElementaryParticles.ProtocolInventory PMAction.CoherentComparisonRepair
+open Matrix E8Constants.PacketGaugeActions E8Constants.ChannelOccupancy
+open PMElementaryParticles.ProtocolInventory E8Action.CoherentComparisonRepair
 open scoped Matrix.Norms.Operator
 
 private def fifthPhase (n : ℤ) : ℂ :=
@@ -117,13 +117,13 @@ theorem filter_eq_projector : filter = (5 / 16 : ℂ) • VacancyProjection.occu
 on a fresh plus-port input. -/
 theorem stage_unitary_and_readout (j : ℕ) (v : Channels → ℂ) :
     let U := hypercharge ((j : ℝ) * phaseStep)
-    PMAction.CoherentComparisonRepair.compare U ∈
+    E8Action.CoherentComparisonRepair.compare U ∈
         unitary (Matrix (Channels ⊕ Channels) (Channels ⊕ Channels) ℂ) ∧
-      (PMAction.CoherentComparisonRepair.compare U *ᵥ Sum.elim v 0) ∘ Sum.inr =
+      (E8Action.CoherentComparisonRepair.compare U *ᵥ Sum.elim v 0) ∘ Sum.inr =
         minus U *ᵥ v := by
   intro U
   refine ⟨compare_unitary U (hypercharge_unitary _), ?_⟩
-  rw [PMAction.CoherentComparisonRepair.compare, fromBlocks_mulVec]
+  rw [E8Action.CoherentComparisonRepair.compare, fromBlocks_mulVec]
   simp
 
 /-- The occupied sector is exactly the set of obtainable retained amplitudes. -/
@@ -141,9 +141,9 @@ theorem filter_range_iff (v : Channels → ℂ) :
 /-- The retained branch has a uniform squared-norm fraction on the
 occupied input. This is an amplitude-accounting statement. -/
 theorem filter_weight (v : Channels → ℂ) :
-    PMAction.CommonResponse.nsq (filter *ᵥ v) =
-      (25 / 256 : ℝ) * PMAction.CommonResponse.nsq (VacancyProjection.occupied *ᵥ v) := by
-  rw [filter_eq_projector, smul_mulVec, PMAction.ControllerHamiltonian.nsq_smul]
+    E8Action.CommonResponse.nsq (filter *ᵥ v) =
+      (25 / 256 : ℝ) * E8Action.CommonResponse.nsq (VacancyProjection.occupied *ᵥ v) := by
+  rw [filter_eq_projector, smul_mulVec, E8Action.ControllerHamiltonian.nsq_smul]
   norm_num [Complex.normSq_apply]
 
 /-- The retained amplitude agrees with the static-light mask on each

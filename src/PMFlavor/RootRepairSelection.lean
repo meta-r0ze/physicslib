@@ -18,7 +18,7 @@ or global CKM/PMNS angle-selection theorem, is asserted.
 -/
 noncomputable section
 namespace PMFlavor.RootRepairSelection
-open PMAction ReferenceSafeRestoration
+open E8Action ReferenceSafeRestoration
 
 theorem two_letter_classification : ∀ (a : Fin 3) (j k : Fin 3),
     Restores a [j,k] ↔ j=1 ∧ k=0 := by

@@ -26,10 +26,10 @@ noncomputable section
 namespace PMKAutomaton.ClockPlaneProjection
 open PMKAutomaton.ClockRing
 open PMKAutomaton.ClockAlignment
-open PMSubstrate
+open E8Substrate
 
 /-- Clock-plane projection `p(r) = (⟨r,cu⟩, ⟨r,cv⟩)`. -/
-def proj (r : V) : ℤ × ℤ := (PMSubstrate.Lattices.pairing r ClockPlane.cu, PMSubstrate.Lattices.pairing r ClockPlane.cv)
+def proj (r : V) : ℤ × ℤ := (E8Substrate.Lattices.pairing r ClockPlane.cu, E8Substrate.Lattices.pairing r ClockPlane.cv)
 
 /-- The projection of the spacetime ring step (a spacetime `D₄` root reading `1`). -/
 def stepS : ℤ × ℤ := (1, 0)
@@ -224,7 +224,7 @@ theorem vector_self_closing :
 
 /-- A coset is *self-closing* when one of its clock-silent roots has a nonzero
 clock-plane projection; those are the roots that can cancel a lap drift. -/
-def selfClosing (k : PMSubstrate.Glue) : Bool :=
+def selfClosing (k : E8Substrate.Glue) : Bool :=
   (rootsOfKey k).any fun r => decide (clockReading r = 0 ∧ proj r ≠ (0,0))
 
 /-- **Only the vector coset `g = 0` is self-closing.**  The conjugate-spinor

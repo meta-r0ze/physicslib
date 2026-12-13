@@ -30,12 +30,12 @@ theorem stabilizer_of_fixed :
 
 /-- `flip` keeps the lepton axis. -/
 theorem flip_keeps_axis :
-    PMSubstrate.ChannelSymmetry.flip ![2, 0, 0, 0] = ![-2, 0, 0, 0] := by decide
+    E8Substrate.ChannelSymmetry.flip ![2, 0, 0, 0] = ![-2, 0, 0, 0] := by decide
 
 /-- `hada` takes the lepton carrier into a spinor class. -/
 theorem hada_leaves_axis :
-    PMSubstrate.ChannelSymmetry.hada ![2, 0, 0, 0] = ![1, 1, 1, 1] ∧
-      ![1, 1, 1, 1] ∈ PMSubstrate.ChannelSymmetry.carriers 2 := by
+    E8Substrate.ChannelSymmetry.hada ![2, 0, 0, 0] = ![1, 1, 1, 1] ∧
+      ![1, 1, 1, 1] ∈ E8Substrate.ChannelSymmetry.carriers 2 := by
   decide +kernel
 
 variable {Y : Matrix (Fin 3) (Fin 3) ℂ}

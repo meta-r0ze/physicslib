@@ -1,4 +1,4 @@
-import PMConstants.VevEvent
+import E8Constants.VevEvent
 import PMFlavor.DressingChannels
 
 /-!
@@ -7,7 +7,7 @@ import PMFlavor.DressingChannels
 `DressingChannels` reduced the dressing divisor to one question: does the time axis's share of the
 reference deficit `1 − η = 1/172` leave the CKM block (`1/516` per row) or stay with the reference
 (`1/688`)? The VEV faced the same question for its noise divisor (`3` versus `4`), and
-`PMConstants.VevEvent` settled it from the event principle (`DepthEvents.no_event_no_advance`):
+`E8Constants.VevEvent` settled it from the event principle (`DepthEvents.no_event_no_advance`):
 along the time axis the comparison of the maintained reference with its transport is the
 maintenance update itself, exact repair returns the reference, and that comparison never fires
 (`VevEvent.time_never_fires`).

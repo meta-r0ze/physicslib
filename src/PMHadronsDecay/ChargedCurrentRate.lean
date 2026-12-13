@@ -9,7 +9,7 @@ Counting each factor once, the inclusive muonic width of a charged meson is
 
   `Γ(P → μν(γ)) = G_F² |q V|² f_P² m_P m_μ² (1 − m_μ²/m_P²)² / (8π) · (1 + δ_P)`,
 
-* `G_F` from muon decay (E8, `(PMConstants.Values.fermi 1)`);
+* `G_F` from muon decay (E8, `(E8Constants.Values.fermi 1)`);
 * `q² = 515/516`, PMFlavor's dressing of colour-carrier transitions, which muon decay does not carry
   (`PMFlavor.DressingInheritance`, `PMFlavor.Values.q2`);
 * `|V|` the E8 CKM entry (`PMFlavor.Values.vud`; `KaonWidth.vusE8`, already inside `kaonWidthE8`);
@@ -54,11 +54,11 @@ def kaonPionRatioRadiative : ℝ := KaonPionRatio.kaonPionWidthRatio * ((1 + del
 theorem pionBase_bounds : (2.52303515e-8 : ℝ) < pionBaseSeconds ∧ pionBaseSeconds < 2.52307394e-8 := by
   have hS : pionBaseSeconds =
       8 * Real.pi * PMElementaryParticles.PhysicalUnits.electronTime /
-        ((PMConstants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
+        ((E8Constants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
           CompositeMasses.pionPlus * PMFermionConstants.Values.muon ^ 2 *
           (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2) := by
     unfold pionBaseSeconds PionWidth.pionLifetimeE8 PionWidth.pionLifetime PionWidth.pionWidth
-    generalize (PMConstants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
+    generalize (E8Constants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
           CompositeMasses.pionPlus * PMFermionConstants.Values.muon ^ 2 *
           (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 = N
     rw [one_div_div]
@@ -68,19 +68,19 @@ theorem pionBase_bounds : (2.52303515e-8 : ℝ) < pionBaseSeconds ∧ pionBaseSe
   -- `f_π = v/1890`
   have hf : (254.9416992 : ℝ) < PionWidth.pionDecayConstantE8 ∧
       PionWidth.pionDecayConstantE8 < (254.9416993 : ℝ) := by
-    unfold PionWidth.pionDecayConstantE8 PMConstants.Values.vev PMConstants.ElectroweakE8.vev
-    rw [show (((PMSubstrate.E8Values.Delta : ℝ) ^ 2 +
-        ((PMSubstrate.E8Values.Delta - PMSubstrate.E8Values.chi : Nat) : ℝ))) = 1890 by
-      norm_num [PMSubstrate.E8Values.Delta, PMSubstrate.E8Values.chi]]
-    have h := PMConstants.Values.vev_ratio_bounds
+    unfold PionWidth.pionDecayConstantE8 E8Constants.Values.vev E8Constants.ElectroweakE8.vev
+    rw [show (((E8Substrate.E8Values.Delta : ℝ) ^ 2 +
+        ((E8Substrate.E8Values.Delta - E8Substrate.E8Values.chi : Nat) : ℝ))) = 1890 by
+      norm_num [E8Substrate.E8Values.Delta, E8Substrate.E8Values.chi]]
+    have h := E8Constants.Values.vev_ratio_bounds
     constructor <;> nlinarith [h.1, h.2]
   -- `m_π`, `m_μ`
   have hmp : (273.13236 : ℝ) < CompositeMasses.pionPlus ∧ CompositeMasses.pionPlus < 273.13251 := by
     have h := CompositeMasses.pionPlus_mev_value
-    simp only [PMElementaryParticles.SharedUnits.me, PMSubstrate.SIUnits.electronMassMeV] at h
+    simp only [PMElementaryParticles.SharedUnits.me, E8Substrate.SIUnits.electronMassMeV] at h
     constructor <;> linarith [h.1, h.2]
   have hm := PMFermionConstants.Values.muon_value
-  have hGpos : (0 : ℝ) < (PMConstants.Values.fermi 1) := by linarith [hG.1]
+  have hGpos : (0 : ℝ) < (E8Constants.Values.fermi 1) := by linarith [hG.1]
   have hfpos : (0 : ℝ) < PionWidth.pionDecayConstantE8 := by linarith [hf.1]
   have hmppos : (0 : ℝ) < CompositeMasses.pionPlus := by linarith [hmp.1]
   have hmupos : (0 : ℝ) < PMFermionConstants.Values.muon := by linarith [hm.1]
@@ -121,19 +121,19 @@ theorem pionBase_bounds : (2.52303515e-8 : ℝ) < pionBaseSeconds ∧ pionBaseSe
   -- the product `N = G² f² m_π m_μ² F`
   have hNlo : (3.0456453e-12 : ℝ) ^ 2 * (254.9416992 : ℝ) ^ 2 * 273.13236 *
         (206.7682722 : ℝ) ^ 2 * 0.1822535 <
-      (PMConstants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
+      (E8Constants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
         CompositeMasses.pionPlus * PMFermionConstants.Values.muon ^ 2 *
         (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 := by
     gcongr <;> first | exact hG.1 | exact hf.1 | exact hmp.1 | exact hm.1
   have hNhi :
-      (PMConstants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
+      (E8Constants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
         CompositeMasses.pionPlus * PMFermionConstants.Values.muon ^ 2 *
         (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 <
       (3.0456507e-12 : ℝ) ^ 2 * (254.9416993 : ℝ) ^ 2 * 273.13251 *
         (206.7682723 : ℝ) ^ 2 * 0.1822544 := by
     gcongr <;> first | exact hG.2 | exact hf.2 | exact hmp.2 | exact hm.2
   have hNpos : (0 : ℝ) <
-      (PMConstants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
+      (E8Constants.Values.fermi 1) ^ 2 * PionWidth.pionDecayConstantE8 ^ 2 *
         CompositeMasses.pionPlus * PMFermionConstants.Values.muon ^ 2 *
         (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 :=
     lt_trans (by norm_num) hNlo

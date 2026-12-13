@@ -1,5 +1,5 @@
 import PMFermionConstants.SectorCurrency
-import PMConstants.SurfaceBudget
+import E8Constants.SurfaceBudget
 /-!
 # One canonical mass
 
@@ -8,7 +8,7 @@ import PMConstants.SurfaceBudget
 noncomputable section
 namespace PMFermionConstants.SectorCurrency
 open PMElementaryParticles
-open PMSubstrate PMSubstrate.E8Values Matrix
+open E8Substrate E8Substrate.E8Values Matrix
 
 /-- Named physical consistency of the two event readings, not an identity
 between an arbitrary held-event footprint and an occupied eigenmode. -/

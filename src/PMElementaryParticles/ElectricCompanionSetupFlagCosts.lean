@@ -13,7 +13,7 @@ the setup under one registration per primitive comparison flag.
 noncomputable section
 namespace PMElementaryParticles.ElectricCompanionSetupFlagCosts
 
-open Matrix PMAction GluedRegister
+open Matrix E8Action GluedRegister
 open ElectricCompanionBank
 open PMKAutomaton.CarrierTriality (carrierTriality trialityMatrix triality_unitary triality_observed diagonalRoot glued_triality_step)
 

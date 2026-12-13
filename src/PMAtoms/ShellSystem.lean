@@ -84,8 +84,8 @@ theorem closure_eq_saturation :
 /-! ## Map: the closure boundary -/
 
 /-- The **Map pillar is the Euler characteristic** `χ = 2` (`mapTerm = eulerCharacteristic`). -/
-theorem mapTerm_eq : PMSubstrate.mapTerm PMSubstrate.baseline = 2 := by
-  unfold PMSubstrate.mapTerm PMSubstrate.baseline
+theorem mapTerm_eq : E8Substrate.mapTerm E8Substrate.baseline = 2 := by
+  unfold E8Substrate.mapTerm E8Substrate.baseline
   norm_num
 
 /-- The spherical shell blocks: the ladder partitioned by its closures. -/
@@ -104,15 +104,15 @@ theorem closure_is_mapBoundary :
 
 /-- Six-pillar cost of a filled orbital: `capacity` cells, each paying `α⁻¹`. -/
 noncomputable def orbitalBudget (o : NuclearOrbital) : ℝ :=
-  (o.occupation : ℝ) * PMSubstrate.geometricIndex
+  (o.occupation : ℝ) * E8Substrate.geometricIndex
 
 theorem orbitalBudget_pos (o : NuclearOrbital) (h : 1 ≤ o.occupation) : 0 < orbitalBudget o := by
   unfold orbitalBudget
-  exact mul_pos (by exact_mod_cast h) (by linarith [PMSubstrate.geometricIndex_bounds.1])
+  exact mul_pos (by exact_mod_cast h) (by linarith [E8Substrate.geometricIndex_bounds.1])
 
 /-- Each orbital's budget is `capacity × α⁻¹` — all six pillars paid per cell. -/
 theorem orbitalBudget_eq (o : NuclearOrbital) :
-    orbitalBudget o = (o.occupation : ℝ) * PMSubstrate.geometricIndex := rfl
+    orbitalBudget o = (o.occupation : ℝ) * E8Substrate.geometricIndex := rfl
 
 /-! ## Candidate E8 spacings -/
 
@@ -121,10 +121,10 @@ Used as the spin–orbit strength it reproduces the recorded order (`e8OrbitalOr
 oscillator numbers `20, 40, 70` the closures instead of `28, 50, 82`
 (`ShellGaps.shellSystem_oscillator_closures_dominate`); the spin–orbit strength that gives the
 observed closures is `κ = 1/ν` with `μ = χ/σ` (`ShellGaps.nilssonE8_gaps`). -/
-noncomputable def spinOrbitCoupling : ℝ := -(PMSubstrate.governorTerm PMSubstrate.baseline)
+noncomputable def spinOrbitCoupling : ℝ := -(E8Substrate.governorTerm E8Substrate.baseline)
 
 theorem spinOrbitCoupling_eq : spinOrbitCoupling = 2 / 43 := by
-  unfold spinOrbitCoupling PMSubstrate.governorTerm PMSubstrate.baseline
+  unfold spinOrbitCoupling E8Substrate.governorTerm E8Substrate.baseline
   norm_num
 
 /-- Rational `l·s` expectation (the `ℚ` mirror of `SingleParticle.spinOrbit`). -/
@@ -264,7 +264,7 @@ noncomputable def spinOrbitEnergyAt (a : Nat) : ℝ := shellQuantum a * spinOrbi
 
 /-! ## Protocol: the orbital successor (coordinates the next level)
 
-`PMSubstrate.PersistenceEvents.protocol_persistence` gives the Protocol as a **function**
+`E8Substrate.PersistenceEvents.protocol_persistence` gives the Protocol as a **function**
 `X → Fin 167`: exactly one successor per state, reached with probability
 `1/(R_M − σ) = 1/167`. At the shell level the successor is the **next orbital** — the ladder
 order is the Protocol's orbit. -/
@@ -282,8 +282,8 @@ theorem protocol_deterministic : (protocolSteps.map Prod.fst).Nodup := by decide
 /-- **The Protocol credit** is one successor among the `R_M − σ = 167` residual addresses,
 `−(protocolTerm) = 1/167`. -/
 theorem protocol_credit :
-    -(PMSubstrate.protocolTerm PMSubstrate.baseline) = 1 / 167 := by
-  unfold PMSubstrate.protocolTerm PMSubstrate.baseline PMSubstrate.Parameters.resolution
+    -(E8Substrate.protocolTerm E8Substrate.baseline) = 1 / 167 := by
+  unfold E8Substrate.protocolTerm E8Substrate.baseline E8Substrate.Parameters.resolution
   norm_num
 
 /-! ## Toll: the shell emission boundary
@@ -299,7 +299,7 @@ def shellEmissionOverlap {ι : Type*} [Fintype ι] (ψ φ : PMHadronsDecay.Bound
 
 /-- **The shell emission boundary is the Toll**: weight `emissionWeight = tollTerm`. -/
 theorem shellEmissionWeight_eq :
-    PMHadronConstants.TollGovernor.emissionWeight = PMSubstrate.tollTerm PMSubstrate.baseline := rfl
+    PMHadronConstants.TollGovernor.emissionWeight = E8Substrate.tollTerm E8Substrate.baseline := rfl
 
 theorem shellEmissionWeight_pos : 0 < PMHadronConstants.TollGovernor.emissionWeight :=
   PMHadronConstants.TollGovernor.emissionWeight_pos
@@ -349,12 +349,12 @@ theorem shellTransitionEnergyAt_one (hi lo : NuclearOrbital) :
 /-! ## Margin: the reference cone (smooth background)
 
 The Margin pillar is the **reference cone**: `marginTerm = 1/(L_embed·(σ+1)·Δ²)`, a state space of
-`31·6·43·43 = 343914` (`PMSubstrate.marginTerm_val`). At the shell level it is the **smooth background** a shell correction is
+`31·6·43·43 = 343914` (`E8Substrate.marginTerm_val`). At the shell level it is the **smooth background** a shell correction is
 measured against (Strutinsky). -/
 
 /-- The reference cone has `L_embed·(σ+1)·Δ² = 343914` states. -/
-theorem marginSpace_card : Fintype.card PMSubstrate.MarginSpace = 343914 := by
-  simp [PMSubstrate.MarginSpace]
+theorem marginSpace_card : Fintype.card E8Substrate.MarginSpace = 343914 := by
+  simp [E8Substrate.MarginSpace]
 
 /-- The shell smooth background — the Margin role: the reference cone against which the shell
 correction is measured (`SingleParticle.smoothEnergy`). -/

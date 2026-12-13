@@ -1,4 +1,4 @@
-import PMSubstrate.Values
+import E8Substrate.Values
 import PMFermionConstants.Values
 import PMHadrons.CompositeMasses
 import PMElementaryParticles.Values
@@ -31,7 +31,7 @@ theorem muon_tension : -2.3 < (PMFermionConstants.Values.muon - 206.7682827) / 0
 theorem tau_tension : -0.03 < (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 ∧
     (PMFermionConstants.Values.tau * me - 1776.93) / 0.09 < 0.03 := by
   have h := PMFermionConstants.Values.tau_value
-  have hme : me = (0.51099895069 : ℝ) := by unfold me PMSubstrate.Values.electronMassMeV; norm_num
+  have hme : me = (0.51099895069 : ℝ) := by unfold me E8Substrate.Values.electronMassMeV; norm_num
   rw [hme]
   have hlo : (3477.36 : ℝ) * 0.51099895069 < PMFermionConstants.Values.tau * 0.51099895069 := by
     nlinarith [h.1]
@@ -44,9 +44,9 @@ theorem tau_tension : -0.03 < (PMFermionConstants.Values.tau * me - 1776.93) / 0
 theorem pionPlus_mass : |(pionPlus * me - 139.57039) / 0.00018| < 0.2 := by
   have hg := g_b; have ha := a_b
   unfold pionPlus
-  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
-    PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.D_eq]
-  unfold me PMSubstrate.Values.electronMassMeV
+  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
+  unfold me E8Substrate.Values.electronMassMeV
   rw [abs_lt]; constructor
   · rw [lt_div_iff₀ (by norm_num)]; nlinarith [hg.1, ha.2]
   · rw [div_lt_iff₀ (by norm_num)]; nlinarith [hg.2, ha.1]
@@ -65,16 +65,16 @@ theorem kaon_inversion : 3.93 < (kaon0 - kaonPlus) * me ∧ (kaon0 - kaonPlus) *
     constructor
     · rw [lt_div_iff₀ hpos]; nlinarith
     · rw [div_lt_iff₀ hpos]; nlinarith
-  unfold kaon0 kaonPlus me PMSubstrate.Values.electronMassMeV
-  rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq,
-    PMSubstrate.E8Values.D_eq, PMSubstrate.E8Values.nu_eq]
+  unfold kaon0 kaonPlus me E8Substrate.Values.electronMassMeV
+  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq,
+    E8Substrate.E8Values.D_eq, E8Substrate.E8Values.nu_eq]
   constructor <;> nlinarith [hp.1, hp.2, hs.1, hs.2, ha.1, ha.2]
 
 theorem pion_splitting : 4.5933 < (pionPlus - pion0) * me ∧ (pionPlus - pion0) * me < 4.5935 := by
   have ha := a_b
-  unfold pionPlus pion0 me PMSubstrate.Values.electronMassMeV
-  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
-    PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.D_eq]
+  unfold pionPlus pion0 me E8Substrate.Values.electronMassMeV
+  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
   constructor <;> nlinarith [ha.1, ha.2]
 
 end E8PConstants.LeptonMassPulls

@@ -1,5 +1,5 @@
 import PMKAutomaton.RootFermion
-import PMAction.SpinorVertex
+import E8Action.SpinorVertex
 
 /-!
 # The aligned-root line's vertex and its continuum gap
@@ -27,7 +27,7 @@ to the vertex and the Wilson remainder `O(a)`. Both vanish in the continuum limi
 
 noncomputable section
 namespace PMKAutomaton.RootVertex
-open Matrix PMAction PMAction.ConcreteFermion PMKAutomaton.WilsonRoots PMKAutomaton.RootFermion
+open Matrix E8Action E8Action.ConcreteFermion PMKAutomaton.WilsonRoots PMKAutomaton.RootFermion
 
 /-! ## List sums -/
 

@@ -7,7 +7,7 @@ It supplies the spin lift, the covariant root-link family, the unitary walk and
 the domain-wall fermion on aligned roots. It also supplies node registration,
 records and decay interfaces. KA does not select physical seeds, the coin, the
 factor order or an occupied sector. EP identifies particles
-([EP OVERVIEW](../PMElementaryParticles/OVERVIEW.md)). PMAction owns the generic
+([EP OVERVIEW](../PMElementaryParticles/OVERVIEW.md)). E8Action owns the generic
 wall, cycle and sector mathematics.
 
 The Lean source is the ground truth. This file is a map. Working notes are in
@@ -22,8 +22,8 @@ module docstrings. Older round-by-round notes are in git history.
 | Generations | Three keys; the clock reading separates all three (`GenerationClock`) | Key-to-tier and the family order are in FC (`MassHop.ladder_order`, `tierOf`); the frame map for the current is open (TODO, address intertwiner) |
 | Light spectrum | Closed-form per-type spectrum under Economy (`LightSpectrum`) | Carrier ratio, flip law, mode map |
 | Mass and cost | Line bound pi*Delta per refresh (`LineCount`); one event currency (`MassCurrency`) | Occupied lines; next-order first-generation phase |
-| Sector pillars | Capacity and Toll mechanisms (`SectorPillarsCPG`, `SectorToll`); Protocol and Governor at rest in PMAction `RestProtocol` | Map and Margin executions; physical instance |
-| Registration | What a tick counts: distinct (type, landing) steps other than the refresh (`PersistenceMechanics.TickRegistration`); a locked mode registers nothing beyond its refresh (PMAction `ModeRecord.mode_tick_registers_nothing`); one event has only forward routes (`PersistenceMechanics.RouteCount`); per-leg price `α`, two legs combine in series (`SectorToll`, PMFlavor `readout_quark_13`) | Applying it to multi-record events (composite wholes, PMAction TODO) |
+| Sector pillars | Capacity and Toll mechanisms (`SectorPillarsCPG`, `SectorToll`); Protocol and Governor at rest in E8Action `RestProtocol` | Map and Margin executions; physical instance |
+| Registration | What a tick counts: distinct (type, landing) steps other than the refresh (`PersistenceMechanics.TickRegistration`); a locked mode registers nothing beyond its refresh (E8Action `ModeRecord.mode_tick_registers_nothing`); one event has only forward routes (`PersistenceMechanics.RouteCount`); per-leg price `α`, two legs combine in series (`SectorToll`, PMFlavor `readout_quark_13`) | Applying it to multi-record events (composite wholes, E8Action TODO) |
 
 ## Aligned amplitude interface
 
@@ -101,12 +101,12 @@ sets. They are not the same state label. `no_unique_root_survivor`,
 
 | Result | Lean | Scope |
 | --- | --- | --- |
-| Wilson identity | `WilsonRoots.root_hamiltonian_eq`, `rest_sum` (W = 6a0+6a1+12a2), `rest_light_eigenvalue` | Exact additive Hamiltonian; light gap = PMAction `DetuningGap.lightGap` |
-| Cubic restriction | `WilsonRoots.cubic_restriction` (`cubicRates` = (1/4, 1/4, 0)) | PMAction's cubic sine model is this Hamiltonian with the silent roots off, at reflected momentum; the fixed walk keeps the silent roots |
+| Wilson identity | `WilsonRoots.root_hamiltonian_eq`, `rest_sum` (W = 6a0+6a1+12a2), `rest_light_eigenvalue` | Exact additive Hamiltonian; light gap = E8Action `DetuningGap.lightGap` |
+| Cubic restriction | `WilsonRoots.cubic_restriction` (`cubicRates` = (1/4, 1/4, 0)) | E8Action's cubic sine model is this Hamiltonian with the silent roots off, at reflected momentum; the fixed walk keeps the silent roots |
 | Fixed bare walk | `FixedWalk.fixed_unique`: a0 = a1 = 1/12, a2 = sqrt(2)/12; W = m0 = 1+sqrt(2) | Under reversal, unit speed, leading light isotropy |
 | Doublers | `FixedWalk.fixed_doublers_gapped`; `WilsonRoots.corner_gap` | Every nonzero corner gapped |
-| Graded walls | `AlignedSpinLift.gradedDoubled`; `GradedWalls.cover_hamiltonian_covariant`, `graded_preserves_locking` | Generic algebra in PMAction `WallRest` |
-| Light gap | PMAction `WallRest.light_eigenvalue`: m = sqrt(delta^2+1/4) - 1/2; m(m+1) = delta^2 | Detuning is an input |
+| Graded walls | `AlignedSpinLift.gradedDoubled`; `GradedWalls.cover_hamiltonian_covariant`, `graded_preserves_locking` | Generic algebra in E8Action `WallRest` |
+| Light gap | E8Action `WallRest.light_eigenvalue`: m = sqrt(delta^2+1/4) - 1/2; m(m+1) = delta^2 | Detuning is an input |
 | Directed hop is not a root member | `WallBridge.directed_not_root_member`, `odd_seed_stabilizer` | Blocks the directed-link instance |
 | Within-wall coin family is zero | `CoinWall.within_walls_only_zero` | No moving packet from that placement |
 | Scalar link | `LinkCrossing.no_scalar_repairs_directed_hop`, `domainwall_hop_map` | Common wall space; no scalar vertex defined by charges |
@@ -122,7 +122,7 @@ internal carrier factor. The generation key is a third factor.
 | --- | --- | --- |
 | Factor construction | `TypedModes.onSites`, `liftInternal`, `clifford_internal_zero`, `mode_card` (192 labels per class chart) | Constructed mode space |
 | Line additivity | `LineCount.independent_lines_add` | Lines that do not interact run under the Kronecker sum of their Hamiltonians; on the product of their modes the eigenvalue (so the phase per tick) is the sum. Interaction is the binding, priced as the interface overhead |
-| Record labels (bridge (b)) | `RecordLabels.record_labels`, `lifted_mode`, `lifted_charge`, `charge_conserved`, `species_conserved`, `electron_label` | A PMAction record lifted as `A ⊗ 1` keeps its phase, carries its label's charge and conserves charge and species |
+| Record labels (bridge (b)) | `RecordLabels.record_labels`, `lifted_mode`, `lifted_charge`, `charge_conserved`, `species_conserved`, `electron_label` | A E8Action record lifted as `A ⊗ 1` keeps its phase, carries its label's charge and conserves charge and species |
 | Left label on full `Sites` | `RecordLabels.chiral_split`, `kinetic_keeps_left`, `flip_moves_left` | The left label is the charged-current projector `(1 - Gamma)/2` everywhere. The kinetic part keeps it; the `beta` part (detunings, wall hop) moves left to right. On the zero kernel the left label is wall 2 (`WallChiralCurrent.kernel_projector`), so wall 2 reads the left types |
 | Scalar coupling on full `Sites` | `RecordLabels.massLink_scale`, `massLink_flips`, `massLink_moves_left`, `coupling`, `coupling_transport` | `massLink m = m · massLink 1`; it flips chirality and moves left to right everywhere; the coupling is `phi` times the inter-wall hop, and transporting the left doublet by `U` is transporting `phi` by `U`. The strength is the row (FC) |
 | Record reversal | `RecordLabels.reversal_hw`, `reversal_update`, `reversed_rest_mode`, `reversed_record_phase` | The graded reversal maps `Hw a b` to `-Hw b a`: the update at `tau` goes to the wall-exchanged update at `-tau`. The rest record goes to energy `-E`, phase `exp(+iE tau)`. The wall family's rest rate is the Wilson scalar `W`, the scalar part of the detuning `W - m0` (`wall_rate_is_detuning`) |
@@ -177,7 +177,7 @@ reversal is not one radian (`WallRestPhase.one_turn_to_phase`: pi per turn).
 | Line maximum | `LineCount.line_maximum_in_events`: pi*Delta per refresh | Not a physical line state |
 | Lines needed | `LineCount.sector_needs_lines`: n >= ceil(m/(pi*Delta)) | Additivity is an explicit hypothesis |
 | Update inventory | 24 roots and 12 geometric lines per D4 sector; 64 roots per nonzero key | Not phase-carrying lines |
-| One currency | PMAction `MassCurrency.energy_events`; `OccupancyCost.massEvents` | Branch and tick identification |
+| One currency | E8Action `MassCurrency.energy_events`; `OccupancyCost.massEvents` | Branch and tick identification |
 | First-generation zero | `TypedModes.charged_lepton_currency_tension` | Needs a next-order correction |
 
 The F1/F2 mass-unit fork is resolved in EP by Rule 1 partitioning
@@ -187,17 +187,17 @@ The F1/F2 mass-unit fork is resolved in EP by Rule 1 partitioning
 ## Sector pillars
 
 `PersistenceMechanics.PillarNecessity.six_necessary` applies within its robust
-model class. The record's six pillars are theorems of its execution (PMAction `Execution`, FC `RowRecord`); `SectorPillars` keeps the label facts and the gauge-Map screen.
+model class. The record's six pillars are theorems of its execution (E8Action `Execution`, FC `RowRecord`); `SectorPillars` keeps the label facts and the gauge-Map screen.
 No physical instance is asserted.
 
 | Pillar | Mechanism | Lean | Status |
 | --- | --- | --- | --- |
 | Capacity | Rest-phase demand <= pi*Delta per line | `SectorPillarsCPG.capacity_is_generic`, `excess_needs_lines` | Derived budget; occupied lines open |
-| Protocol | Unitary locking of both wall components | PMAction `RestProtocol.restProtocol_coherent`, `nonzero_energy_both_walls`, `noHop_unlocks` | Closed at rest (`rest_record_persists`); `single_wall_reference_counterexample` at zero energy |
-| Governor | Unit norm gain; restricted crossings; gapped doublers | PMAction `RestProtocol.split_update_governor`, `restRecord`; `fixed_doubler_restriction` | Feedback read as the amplitude norm |
+| Protocol | Unitary locking of both wall components | E8Action `RestProtocol.restProtocol_coherent`, `nonzero_energy_both_walls`, `noHop_unlocks` | Closed at rest (`rest_record_persists`); `single_wall_reference_counterexample` at zero energy |
+| Governor | Unit norm gain; restricted crossings; gapped doublers | E8Action `RestProtocol.split_update_governor`, `restRecord`; `fixed_doubler_restriction` | Feedback read as the amplitude norm |
 | Toll | Registered tick duration; alpha per node leg | `SectorToll.duration_floor`, `registered_not_zeno`, `calibrated_leg_price`; `PersistenceMechanics.TickRegistration` | Registration settled: distinct (type, landing) steps per tick |
 | Map | Record correction toward the reference | `ColourMap.physical_map_necessary`, `no_signal_not_persistent`, `vacuum_reference_not_persistent`, `lone_colour_not_persistent` | No partner, no gauge-invariant colour readout, no Map; the drift is `UncorrectedWander`'s; `stabilizer_not_readout_blind` |
-| Margin | Energy release to a cheaper final; an open channel leaves no room | Decay `SectorStability`, `MuonTransition.open_channel_not_persists`; PMAction `HandoffUpdate.Split.open_channel_drains` | Record thresholds from EP `CatalogueSelection` |
+| Margin | Energy release to a cheaper final; an open channel leaves no room | Decay `SectorStability`, `MuonTransition.open_channel_not_persists`; E8Action `HandoffUpdate.Split.open_channel_drains` | Record thresholds from EP `CatalogueSelection` |
 
 Typed enumeration (spin suppressed): 96 raw labels, 90 after gauge Map, 45 with
 the optional vacuum lock (`screen_counts`). Survivors are records with executions, not screen
@@ -207,7 +207,7 @@ completions; isolated colour is excluded by EP `ColourConfinement.isolated_colou
 
 | Result | Lean | Limit |
 | --- | --- | --- |
-| Two-stream dispersion, time dilation | PMAction `SectorBudget.certified_dispersion`, `lattice_time_dilation` | Comparator branch only |
+| Two-stream dispersion, time dilation | E8Action `SectorBudget.certified_dispersion`, `lattice_time_dilation` | Comparator branch only |
 | Operational action per tick | `NodeAction`; generic `OperationalBilling`; `SectorBudget.refresh_bill` | Global equality follows from calibrated owned operations and local bounded phase/work debt; physical node inventory, clock and coupling remain unconstructed |
 | No disturbance case | `OperationalClock.no_disturbance` | Idle rate zero allowed |
 | Key transfers in root words | `SectorDisturbance.root_key_changes_zero` (0, 0, 0) | Not a count of state changes |
@@ -305,12 +305,12 @@ mathematical comparisons, not physical premises.
 | Collision occupations do not fix turns | `NoGo.Collision.no_native_collision_turn_readout` |
 | Affine clock trials fail at rest | `NoGo.AffineClock.no_at_rest_return` |
 
-## Ownership: KA versus PMAction
+## Ownership: KA versus E8Action
 
-| KA module | PMAction owner | KA keeps |
+| KA module | E8Action owner | KA keeps |
 | --- | --- | --- |
 | `WallRestPhase` | `CyclicSpectrum`, `TwoStreamDispersion.flip` | The 43-clock marked walk and workload comparisons; `coherent_held_const` (a refresh-reversed direction is not held: one value on both), `no_marker_direction_held` |
-| `SectorBudget` | `PMAction.SectorBudget` | `refresh_bill` only |
+| `SectorBudget` | `E8Action.SectorBudget` | `refresh_bill` only |
 | `GradedWalls` | `WallRest`, `DomainWallSpectrum`, `DetuningGap`, `WallSeesaw` | E8 cover and clock covariance |
 | `LinkCrossing`, `WallBridge` | `WallRest.directed_generator`, `WallChiralCurrent` | E8 coefficient map, seed-stabilizer obstruction |
 | `RestWorkload` | `GeneratorSelection.turnCost`, `RestPhaseBridge` | Receiver rules, return and marker workload |
@@ -332,10 +332,10 @@ See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Clock/key actions, aligned geometry, key-preserving walk and indexed mode placement | GenerationKeys; PMAction.GenerationEncoding/Walls; generic wall algebra | EP generation identity; FC MassHop; PMFlavor transport | Check GenerationClock/GenerationIndex, then the EP pairing bridge. A silent count is not a mass or family. |
+| Clock/key actions, aligned geometry, key-preserving walk and indexed mode placement | GenerationKeys; E8Action.GenerationEncoding/Walls; generic wall algebra | EP generation identity; FC MassHop; PMFlavor transport | Check GenerationClock/GenerationIndex, then the EP pairing bridge. A silent count is not a mass or family. |
 
-The former PMAction `LightSpectrum` and `CarrierRatio` sources are now generic
-PMAction algebra. `SharedFlip` is an FC mass-rate reading. KA keeps its
+The former E8Action `LightSpectrum` and `CarrierRatio` sources are now generic
+E8Action algebra. `SharedFlip` is an FC mass-rate reading. KA keeps its
 geometry and clock instances, with imports from the canonical owners.
 
 
@@ -343,7 +343,7 @@ geometry and clock instances, with imports from the canonical owners.
 
 The earlier construction boundary in `tools/node_execution_report.md` is superseded as a
 prerequisite: response and schedule geometry do not require selecting H, a mode or theta.
-`tools/node_laws_report.md` contains the PMAction-to-node status table and scope distinctions.
+`tools/node_laws_report.md` contains the E8Action-to-node status table and scope distinctions.
 
 | Result | Lean object | Scope |
 | --- | --- | --- |

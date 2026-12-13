@@ -1,4 +1,4 @@
-import PMConstants.ProgramClasses
+import E8Constants.ProgramClasses
 import PMElementaryParticles.ClockWalk
 import PMElementaryParticles.ChannelPlacement
 
@@ -30,17 +30,17 @@ A labelled packet is a coset root plus the label's channel vector:
 noncomputable section
 
 namespace PMElementaryParticles.EPLabel
-open PMSubstrate (Generation)
+open E8Substrate (Generation)
 
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSites
-open PMConstants.PacketGaugeActions
+open E8Constants.PacketGaugeActions
 open PMElementaryParticles.ChannelPlacement
-open PMConstants.ProgramClasses PMElementaryParticles.ClockWalk
+open E8Constants.ProgramClasses PMElementaryParticles.ClockWalk
 
 /-- Internal content: the pairings with the internal simple roots. -/
 def internalContent (z : V) : Fin 4 → ℤ :=
-  ![PMSubstrate.Lattices.pairing z PMKAutomaton.AlignedSectors.p, PMSubstrate.Lattices.pairing z PMKAutomaton.AlignedSectors.q,
-    PMSubstrate.Lattices.pairing z PMKAutomaton.AlignedSectors.r, PMSubstrate.Lattices.pairing z PMKAutomaton.AlignedSectors.s]
+  ![E8Substrate.Lattices.pairing z PMKAutomaton.AlignedSectors.p, E8Substrate.Lattices.pairing z PMKAutomaton.AlignedSectors.q,
+    E8Substrate.Lattices.pairing z PMKAutomaton.AlignedSectors.r, E8Substrate.Lattices.pairing z PMKAutomaton.AlignedSectors.s]
 
 theorem internalContent_add (z w : V) :
     internalContent (z + w) = internalContent z + internalContent w := by
@@ -51,7 +51,7 @@ theorem internalContent_nsmul (z : V) (n : ℕ) :
     internalContent (n • z) = n • internalContent z := by
   induction n with
   | zero =>
-    funext i; fin_cases i <;> simp [internalContent, PMSubstrate.Lattices.pairing]
+    funext i; fin_cases i <;> simp [internalContent, E8Substrate.Lattices.pairing]
   | succ n ih => rw [succ_nsmul, internalContent_add, ih, succ_nsmul]
 
 /-- Ring steps have zero internal content. -/

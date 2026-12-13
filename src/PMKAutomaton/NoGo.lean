@@ -1,7 +1,7 @@
 import PMKAutomaton.ClassicalLimit
 import PMKAutomaton.RootClockCalibration
-import PMKAutomaton.Machine.NativeReferenceBackground
-import PMAction.RectangularEvolution
+import E8Action.Machine.NativeReferenceBackground
+import E8Action.RectangularEvolution
 import Mathlib.Data.Fintype.Option
 
 /-!
@@ -44,7 +44,7 @@ theorem mirror43_not_robust (b : Bool) : ¬ MarkerRateRobust (explicitRule 0 b) 
 end PMKAutomaton.NoGo
 
 namespace PMKAutomaton.NoGo.Reader
-open PMAction PMKAutomaton.ClockRing
+open E8Action PMKAutomaton.ClockRing
 
 /-- Equality of two supplied-phase guards, not a physical clock construction. -/
 theorem supplied_reference_guard (s : ClockControlledRoot.State) :
@@ -496,7 +496,7 @@ theorem no_joint_at_rest_normalization :
 end PMKAutomaton.NoGo.Density
 
 namespace PMKAutomaton.NoGo.CarrierDirections
-open Matrix PMSubstrate.Channels PMSubstrate.Lattices
+open Matrix E8Substrate.Channels E8Substrate.Lattices
 open PMKAutomaton.ClockRing PMKAutomaton.ClockSymmetry
 
 /-- Four times the aligned ambient coordinates of y/2 in one D4 factor.
@@ -504,10 +504,10 @@ This solves d4Basis * coefficients = y/2 before embedding the factor. -/
 def fourVector (sector : Bool) (y : Fin 4 → ℤ) : V :=
   let offset := if sector then 4 else 0
   fun i =>
-    2*y 0 * PMSubstrate.Channels.sectorBasis i ⟨offset,by cases sector <;> decide⟩ +
-    2*(y 0+y 1) * PMSubstrate.Channels.sectorBasis i ⟨offset+1,by cases sector <;> decide⟩ +
-    (y 0+y 1+y 2-y 3) * PMSubstrate.Channels.sectorBasis i ⟨offset+2,by cases sector <;> decide⟩ +
-    (y 0+y 1+y 2+y 3) * PMSubstrate.Channels.sectorBasis i ⟨offset+3,by cases sector <;> decide⟩
+    2*y 0 * E8Substrate.Channels.sectorBasis i ⟨offset,by cases sector <;> decide⟩ +
+    2*(y 0+y 1) * E8Substrate.Channels.sectorBasis i ⟨offset+1,by cases sector <;> decide⟩ +
+    (y 0+y 1+y 2-y 3) * E8Substrate.Channels.sectorBasis i ⟨offset+2,by cases sector <;> decide⟩ +
+    (y 0+y 1+y 2+y 3) * E8Substrate.Channels.sectorBasis i ⟨offset+3,by cases sector <;> decide⟩
 
 def ambientDirection (sector : Bool) (y : Fin 4 → ℤ) : Fin 8 → ℚ :=
   fun i => (fourVector sector y i : ℚ)/4
@@ -542,7 +542,7 @@ theorem no_integral_direction (b : Bool) (c : Fin 3) (v : V) (hv : v ∈ weights
 
 /-- Norm in the rational extension of the existing E8 Gram model. -/
 def rationalNorm (x : Fin 8 → ℚ) : ℚ :=
-  ∑ i, ∑ j, x i * (PMSubstrate.Lattices.gram i j : ℚ) * x j
+  ∑ i, ∑ j, x i * (E8Substrate.Lattices.gram i j : ℚ) * x j
 
 theorem rational_four_norm (v : V) :
     rationalNorm (fun i => (v i : ℚ)/4) = (pairing v v : ℚ)/16 := by
@@ -671,13 +671,13 @@ theorem slot_numbering_exists : Nonempty (Fin 32 ≃ {v // v ∈ stableDirection
 
 /-- One nontrivial generator fixes BOTH clock-plane vectors, so fixes phase. -/
 theorem silent_generator :
-    (generatorWeyl 0).val PMSubstrate.ClockPlane.cu = PMSubstrate.ClockPlane.cu ∧
-    (generatorWeyl 0).val PMSubstrate.ClockPlane.cv = PMSubstrate.ClockPlane.cv := by decide +kernel
+    (generatorWeyl 0).val E8Substrate.ClockPlane.cu = E8Substrate.ClockPlane.cu ∧
+    (generatorWeyl 0).val E8Substrate.ClockPlane.cv = E8Substrate.ClockPlane.cv := by decide +kernel
 
 theorem silent_generator_phase (z : V) :
     ClockSites.site ((generatorWeyl 0).val z) = ClockSites.site z := by
   apply congrArg toFin
-  change clockReading (PMAction.SubstrateWeylRoots.reflectIn (generatorRootVectors 0) z) = _
+  change clockReading (E8Action.SubstrateWeylRoots.reflectIn (generatorRootVectors 0) z) = _
   apply ClockTickWeights.clockReading_reflect
   decide +kernel
 
@@ -863,7 +863,7 @@ theorem phase_backward (z b : V) (hb : clockReading b = -1) (t : Fin 43) :
 end PMKAutomaton.NoGo.AffineClock
 
 namespace PMKAutomaton.NoGo.StationaryReference
-open Matrix PMAction
+open Matrix E8Action
 open scoped Matrix.Norms.Operator
 
 /-- Kernel states are fixed exactly by the Hamiltonian exponential. -/

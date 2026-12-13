@@ -1,10 +1,10 @@
-import PMKAutomaton.Machine.OpenReferenceFlow
-import PMKAutomaton.Machine.ReferenceMaintenance
-import PMKAutomaton.Machine.CarrierEvents
-import PMKAutomaton.Machine.BranchPulseContract
-import PMConstants.CertifiedConstants
-import PMConstants.DepthEvents
-import PMSubstrate.ProtocolToll
+import E8Action.Machine.OpenReferenceFlow
+import E8Action.Machine.ReferenceMaintenance
+import E8Action.Machine.CarrierEvents
+import E8Action.Machine.BranchPulseContract
+import E8Constants.CertifiedConstants
+import E8Constants.DepthEvents
+import E8Substrate.ProtocolToll
 
 /-!
 # The handoff probability is the admittance `α`
@@ -14,7 +14,7 @@ left: the probability of the handoff event that carries a signal across one laye
 `α`. This module reduces that identification to two conventions the library already uses.
 
 PM's `α` is an admittance: `α = 1/Z_geo`, the inverse of the node's impedance
-(`PMSubstrate.causalCoupling`). `ProtocolToll` treats channels as Ohmic: admittances of parallel
+(`E8Substrate.causalCoupling`). `ProtocolToll` treats channels as Ohmic: admittances of parallel
 channels add (`parallel_current`), and a unit admittance is one open channel
 (`protocol_from_unit_channels`). Landauer's reading of a channel is the same: its dimensionless
 conductance is its transmission probability, `G/G₀ = Σ Tᵢ`.
@@ -36,13 +36,13 @@ single-channel relation and holds for `T ≤ 1`; `α < 1` (`causalCoupling_bound
 
 Why a gravitational handoff sees this admittance: under Closure a node cannot price a crossing by
 what it carries, since no internal label distinguishes a gravitational handoff from any other
-transition (`PMSubstrate.ClosureSymmetry`). So every crossing sees the node's one impedance
+transition (`E8Substrate.ClosureSymmetry`). So every crossing sees the node's one impedance
 `Z_geo`, the same one that sets the electromagnetic `α⁻¹`. `closure_one_price`: a price on
 crossing labels that no relabeling changes takes one value on all of them. The residual factor `16 − 2/3 − α` is
 unchanged.
 
 **At the register level (open reference flow).** What the receiver can do with an arriving bit:
-* `PMAction.OpenReferenceFlow.exchange_reflects`, `bypass_transmits`: exchange puts the bit in the
+* `E8Action.OpenReferenceFlow.exchange_reflects`, `bypass_transmits`: exchange puts the bit in the
   node's live register, which the next tick carries back toward its source; bypass keeps it on
   the through-stream, past the node. `receiver_exchange_or_bypass`,
   `repair_receiver_after_exchange`: one maintenance swap turns the exchanged state into the
@@ -78,8 +78,8 @@ unchanged.
 -/
 
 noncomputable section
-namespace PMConstants.HandoffAdmittance
-open PMConstants
+namespace E8Constants.HandoffAdmittance
+open E8Constants
 
 /-- **A normalized linear transmission law is the identity.** -/
 theorem transmission_of_linear (T : ℝ →ₗ[ℝ] ℝ) (h1 : T 1 = 1) (y : ℝ) : T y = y := by
@@ -88,18 +88,18 @@ theorem transmission_of_linear (T : ℝ →ₗ[ℝ] ℝ) (h1 : T 1 = 1) (y : ℝ
 
 /-- **The handoff probability is `α`.** -/
 theorem handoff_is_alpha (T : ℝ →ₗ[ℝ] ℝ) (h1 : T 1 = 1) :
-    T (1 / PMSubstrate.geometricIndex) = PMSubstrate.causalCoupling :=
+    T (1 / E8Substrate.geometricIndex) = E8Substrate.causalCoupling :=
   transmission_of_linear T h1 _
 
 /-- The handoff probability is a probability. -/
 theorem handoff_bounds (T : ℝ →ₗ[ℝ] ℝ) (h1 : T 1 = 1) :
-    0 < T (1 / PMSubstrate.geometricIndex) ∧ T (1 / PMSubstrate.geometricIndex) < 1 := by
-  rw [handoff_is_alpha T h1]; exact PMSubstrate.causalCoupling_bounds
+    0 < T (1 / E8Substrate.geometricIndex) ∧ T (1 / E8Substrate.geometricIndex) < 1 := by
+  rw [handoff_is_alpha T h1]; exact E8Substrate.causalCoupling_bounds
 
 /-- **Attenuation over `n` layers is `α^n`.** -/
 theorem attenuation_from_admittance (T : ℝ →ₗ[ℝ] ℝ) (h1 : T 1 = 1) (n : ℕ) :
-    DepthEvents.crossProb (T (1 / PMSubstrate.geometricIndex)) n =
-      PMSubstrate.causalCoupling ^ n := by
+    DepthEvents.crossProb (T (1 / E8Substrate.geometricIndex)) n =
+      E8Substrate.causalCoupling ^ n := by
   rw [handoff_is_alpha T h1, DepthEvents.required_handoffs]
 
 /-- **Under Closure a node has one price for every crossing.** If relabeling what a crossing
@@ -117,10 +117,10 @@ Closure transfers the calibrated admittance to the gravitational label. -/
 theorem gravity_handoff_of_route_mixture {L : Type*} [DecidableEq L]
     (y p : L → ℝ) (gravity reference : L)
     (hinv : ∀ σ : Equiv.Perm L, ∀ a, y (σ a) = y a)
-    (href : y reference = PMSubstrate.causalCoupling)
+    (href : y reference = E8Substrate.causalCoupling)
     (closed opened : ℝ) (hc : closed = 0) (ho : opened = 1)
     (hmix : p gravity = (1 - y gravity) * closed + y gravity * opened) :
-    p gravity = PMSubstrate.causalCoupling := by
+    p gravity = E8Substrate.causalCoupling := by
   rw [hmix, hc, ho, mul_zero, mul_one, zero_add,
     closure_one_price y hinv gravity reference, href]
 
@@ -129,22 +129,22 @@ probability law. It differs strictly from a single pass at the substrate couplin
 theorem two_pass_alternative :
     DepthEvents.crossProb 0 2 = 0 ∧ DepthEvents.crossProb 1 2 = 1 ∧
     (∀ y ∈ Set.Icc (0 : ℝ) 1, DepthEvents.crossProb y 2 ∈ Set.Icc (0 : ℝ) 1) ∧
-    DepthEvents.crossProb PMSubstrate.causalCoupling 2 < PMSubstrate.causalCoupling := by
+    DepthEvents.crossProb E8Substrate.causalCoupling 2 < E8Substrate.causalCoupling := by
   simp only [DepthEvents.required_handoffs, pow_two]
   refine ⟨by norm_num, by norm_num, ?_, ?_⟩
   · intro y hy
     exact ⟨mul_nonneg hy.1 hy.1, by simpa using mul_le_mul hy.2 hy.2 hy.1 zero_le_one⟩
-  · obtain ⟨hp, hlt⟩ := PMSubstrate.causalCoupling_bounds
+  · obtain ⟨hp, hlt⟩ := E8Substrate.causalCoupling_bounds
     simpa using mul_lt_mul_of_pos_left hlt hp
 
 /-- A uniformly prepared incoming glue-class carrier followed by its reversible reflection
 cannot give α for any sharp outgoing event: every event has weight k/8. -/
-theorem reflected_event_ne_alpha (c : Fin 3) (outgoing : Finset (PMAction.CarrierEvents.Carrier c)) :
-    PersistenceMechanics.EventCount.prob (outgoing.map (PMAction.CarrierEvents.reflect c).symm.toEmbedding) ≠
-      PMSubstrate.causalCoupling := by
-  rw [PersistenceMechanics.EventCount.prob, Finset.card_map, PMAction.CarrierEvents.carrier_card]
+theorem reflected_event_ne_alpha (c : Fin 3) (outgoing : Finset (E8Action.CarrierEvents.Carrier c)) :
+    PersistenceMechanics.EventCount.prob (outgoing.map (E8Action.CarrierEvents.reflect c).symm.toEmbedding) ≠
+      E8Substrate.causalCoupling := by
+  rw [PersistenceMechanics.EventCount.prob, Finset.card_map, E8Action.CarrierEvents.carrier_card]
   have h := CertifiedConstants.alpha_bounds
-  change _ < PMSubstrate.causalCoupling ∧ PMSubstrate.causalCoupling < _ at h
+  change _ < E8Substrate.causalCoupling ∧ E8Substrate.causalCoupling < _ at h
   by_cases he : outgoing.card = 0
   · rw [he]
     norm_num
@@ -158,20 +158,20 @@ exchange pulse gives the same probability at every carrier label. Calibration
 at one label therefore transfers to any other under this same pulse/readout. -/
 theorem pulse_calibration_transfers {n : Type*} [Fintype n] [DecidableEq n]
     (t : ℝ) (reference carrier : n)
-    (href : Complex.normSq (PMAction.BranchMixerSynthesis.xPulse t (.inr reference) (.inl reference)) =
-      PMSubstrate.causalCoupling) :
-    Complex.normSq (PMAction.BranchMixerSynthesis.xPulse t (.inr carrier) (.inl carrier)) =
-      PMSubstrate.causalCoupling := by
-  rw [PMAction.BranchPulseContract.transfer_weight] at href ⊢
+    (href : Complex.normSq (E8Action.BranchMixerSynthesis.xPulse t (.inr reference) (.inl reference)) =
+      E8Substrate.causalCoupling) :
+    Complex.normSq (E8Action.BranchMixerSynthesis.xPulse t (.inr carrier) (.inl carrier)) =
+      E8Substrate.causalCoupling := by
+  rw [E8Action.BranchPulseContract.transfer_weight] at href ⊢
   exact href
 
 /-- At the receiver, exchange and bypass deliver the same incoming bit to
 different registers. Both comparisons use the same stream and a blank other input. -/
-theorem receiver_exchange_or_bypass (s : PMAction.OpenReferenceFlow.State ℤ Bool)
+theorem receiver_exchange_or_bypass (s : E8Action.OpenReferenceFlow.State ℤ Bool)
     (blank : (s (-1)).1 = false) :
-    PMAction.OpenReferenceFlow.evolution 0 PMAction.OpenReferenceFlow.line s 0 =
+    E8Action.OpenReferenceFlow.evolution 0 E8Action.OpenReferenceFlow.line s 0 =
         ((s 1).2, false) ∧
-    PMAction.OpenReferenceFlow.streamShift PMAction.OpenReferenceFlow.line s 0 =
+    E8Action.OpenReferenceFlow.streamShift E8Action.OpenReferenceFlow.line s 0 =
         (false, (s 1).2) := by
   change ((s 1).2, (s (-1)).1) = _ ∧ ((s (-1)).1, (s 1).2) = _
   rw [blank]
@@ -179,14 +179,14 @@ theorem receiver_exchange_or_bypass (s : PMAction.OpenReferenceFlow.State ℤ Bo
 
 /-- If the next task requires a blank live bit and the incoming bit in the
 record, one maintenance swap after exchange achieves the bypass state. -/
-theorem repair_receiver_after_exchange (s : PMAction.OpenReferenceFlow.State ℤ Bool) :
-    PMAction.ReferenceMaintenance.event (0 : ℤ)
-      (PMAction.OpenReferenceFlow.evolution 0 PMAction.OpenReferenceFlow.line s) =
-    PMAction.OpenReferenceFlow.streamShift PMAction.OpenReferenceFlow.line s := by
+theorem repair_receiver_after_exchange (s : E8Action.OpenReferenceFlow.State ℤ Bool) :
+    E8Action.ReferenceMaintenance.event (0 : ℤ)
+      (E8Action.OpenReferenceFlow.evolution 0 E8Action.OpenReferenceFlow.line s) =
+    E8Action.OpenReferenceFlow.streamShift E8Action.OpenReferenceFlow.line s := by
   funext x
   by_cases hx : x = 0 <;>
-    simp [PMAction.ReferenceMaintenance.event, PMAction.OpenReferenceFlow.evolution_apply,
-      PMAction.OpenReferenceFlow.streamShift, hx]
+    simp [E8Action.ReferenceMaintenance.event, E8Action.OpenReferenceFlow.evolution_apply,
+      E8Action.OpenReferenceFlow.streamShift, hx]
 
 /-- With probability-independent branch costs an interior probability cannot
 strictly beat both deterministic endpoints. This includes fixed repair tolls. -/
@@ -276,13 +276,13 @@ theorem through_eq_conductance {w y : ℝ}
   simpa using this
 
 /-- **The handoff weight is `α`.** A node of admittance `1/Z_geo = α` (in units of one open
-channel, `PMSubstrate.ProtocolToll`) has through weight `α`, so `n` layers pass `α ^ n`
+channel, `E8Substrate.ProtocolToll`) has through weight `α`, so `n` layers pass `α ^ n`
 (`direct_crossing`, `direct_crossing_prob`). -/
 theorem handoff_from_conductance {w : ℝ}
-    (h : ∀ nL nR, leftOutflow w nL nR - nL = PMSubstrate.causalCoupling * (nR - nL)) (n : ℕ) :
-    w = PMSubstrate.causalCoupling ∧
-      DepthEvents.crossProb w n = PMSubstrate.causalCoupling ^ n := by
+    (h : ∀ nL nR, leftOutflow w nL nR - nL = E8Substrate.causalCoupling * (nR - nL)) (n : ℕ) :
+    w = E8Substrate.causalCoupling ∧
+      DepthEvents.crossProb w n = E8Substrate.causalCoupling ^ n := by
   have hw := through_eq_conductance h
   exact ⟨hw, by rw [hw, DepthEvents.required_handoffs]⟩
 
-end PMConstants.HandoffAdmittance
+end E8Constants.HandoffAdmittance

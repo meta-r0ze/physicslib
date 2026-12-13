@@ -1,14 +1,14 @@
 import PMHadronsDecay.PionWidth
 import PMHadrons.CompositeMasses
-import PMAction.ContactRunning
-import PMConstants.ElectroweakBounds
-import PMConstants.Values
+import E8Action.ContactRunning
+import E8Constants.ElectroweakBounds
+import E8Constants.Values
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-! **Candidate module.** The short-distance running `R` of the weak contact.
 
-E8's `G_F` is the W exchange at zero momentum transfer (`PMAction.WeakVertex.exchange_at_zero`):
+E8's `G_F` is the W exchange at zero momentum transfer (`E8Action.WeakVertex.exchange_at_zero`):
 the contact at the W/Z scale. The decays happen at the hadron scale. The one-loop photon
 correction to a charged-current contact between the two scales is
 
@@ -17,11 +17,11 @@ correction to a charged-current contact between the two scales is
 Every input here is an E8 value: `α` (Paper I), the carrier charges `2/3`, `−1/3`
 (`PMElementaryParticles.CarrierAmplitude`), the tree-level E8 `m_Z`
 (`ElectroweakBounds.z_mass_bounds`) and the E8 proton (`CompositeMasses.proton_value`). The
-coefficient `(3/4π)(1 + 2Q̄)` is derived in `PMAction.ContactRunning` from Paper II's Dirac
+coefficient `(3/4π)(1 + 2Q̄)` is derived in `E8Action.ContactRunning` from Paper II's Dirac
 matrices and the leg charges (`runningFactor_from_contact`). Its log unit is the substrate's: the
 D₄ shell between the two scales gives `(α/4π)·ln(M²/μ²)` up to `a²(M² − μ²)/(24π²)`
-(`PMAction.LeadingLog.leading_log`), and the self-energy's `½` is the D₄ direction average
-(`PMAction.LeadingLog.self_energy_weight`).
+(`E8Action.LeadingLog.leading_log`), and the self-energy's `½` is the D₄ direction average
+(`E8Action.LeadingLog.self_energy_weight`).
 
 **Result.** `runningFactor_bounds`: `1.021178 < R < 1.021180`. This is the short-distance part
 of each channel's full radiative correction (`ChargedCurrentRate.deltaPi`, `deltaK`,
@@ -36,8 +36,8 @@ open Real
 
 /-- E8 tree-level `m_Z` in GeV. -/
 def mZ : ℝ :=
-  Real.sqrt (PMConstants.GaugeSpectrum.zMassSquared PMSubstrate.causalCoupling
-    PMConstants.ElectroweakBounds.electronGeV)
+  Real.sqrt (E8Constants.GaugeSpectrum.zMassSquared E8Substrate.causalCoupling
+    E8Constants.ElectroweakBounds.electronGeV)
 
 /-- E8 proton mass in GeV. -/
 def mpGeV : ℝ := CompositeMasses.proton * CompositeMasses.me / 1000
@@ -47,21 +47,21 @@ def chargeAverage : ℝ := ((2 / 3 : ℝ) + (-1 / 3)) / 2
 
 /-- The one-loop running of the charged-current contact from `m_Z` to `m_p`. -/
 def runningFactor : ℝ :=
-  1 + 3 * PMConstants.Values.alpha / (4 * π) * (1 + 2 * chargeAverage) *
+  1 + 3 * E8Constants.Values.alpha / (4 * π) * (1 + 2 * chargeAverage) *
     (2 * Real.log (mZ / mpGeV))
 
-/-- The coefficient is `PMAction.ContactRunning`'s: twice the contact's amplitude coefficient
+/-- The coefficient is `E8Action.ContactRunning`'s: twice the contact's amplitude coefficient
 `c = 2` (carrier charges `2/3`, `−1/3`, lepton pair `−1`, `0`), in units of
 `(α/4π)·ln(m_Z²/m_p²)`. -/
 theorem runningFactor_from_contact :
-    runningFactor = 1 + 2 * PMAction.ContactRunning.contactCoefficient (2 / 3) (-1 / 3) (-1) 0 *
-      (PMConstants.Values.alpha / (4 * π)) * (2 * Real.log (mZ / mpGeV)) := by
-  rw [PMAction.ContactRunning.contact_neutron]
+    runningFactor = 1 + 2 * E8Action.ContactRunning.contactCoefficient (2 / 3) (-1 / 3) (-1) 0 *
+      (E8Constants.Values.alpha / (4 * π)) * (2 * Real.log (mZ / mpGeV)) := by
+  rw [E8Action.ContactRunning.contact_neutron]
   unfold runningFactor chargeAverage
   ring
 
 theorem runningFactor_eq :
-    runningFactor = 1 + 2 * PMConstants.Values.alpha / π * Real.log (mZ / mpGeV) := by
+    runningFactor = 1 + 2 * E8Constants.Values.alpha / π * Real.log (mZ / mpGeV) := by
   unfold runningFactor chargeAverage
   ring
 
@@ -93,12 +93,12 @@ lemma exp_upper_point : (95.4735 : ℝ) < Real.exp 4.5589 := by
     _ < Real.exp 1 ^ 4 * Real.exp 0.5589 := mul_lt_mul h4 hx2 (by norm_num) (by positivity)
 
 lemma mZ_bounds : (89.57 : ℝ) < mZ ∧ mZ < 89.58 := by
-  unfold mZ; exact PMConstants.ElectroweakBounds.z_mass_bounds
+  unfold mZ; exact E8Constants.ElectroweakBounds.z_mass_bounds
 
 lemma mp_bounds : (0.938272089 : ℝ) < mpGeV ∧ mpGeV < 0.938272091 := by
   have h := CompositeMasses.proton_value
   unfold mpGeV
-  simp only [PMElementaryParticles.SharedUnits.me, PMSubstrate.SIUnits.electronMassMeV]
+  simp only [PMElementaryParticles.SharedUnits.me, E8Substrate.SIUnits.electronMassMeV]
   constructor <;> linarith [h.1, h.2]
 
 lemma ratio_bounds : (95.462 : ℝ) < mZ / mpGeV ∧ mZ / mpGeV < 95.4735 := by
@@ -123,11 +123,11 @@ theorem runningFactor_bounds : (1.021178 : ℝ) < runningFactor ∧ runningFacto
   have hp1 : (3.14159265358979 : ℝ) < π := by linarith [Real.pi_gt_d20]
   have hp2 : π < (3.1415926535898 : ℝ) := by linarith [Real.pi_lt_d20]
   obtain ⟨l1, l2⟩ := log_bounds
-  have hq1 : (2 * 0.007297352562 / 3.1415926535898 : ℝ) < 2 * PMConstants.Values.alpha / π := by
+  have hq1 : (2 * 0.007297352562 / 3.1415926535898 : ℝ) < 2 * E8Constants.Values.alpha / π := by
     rw [div_lt_div_iff₀ (by norm_num) Real.pi_pos]; nlinarith [ha.1]
-  have hq2 : 2 * PMConstants.Values.alpha / π < (2 * 0.007297352563 / 3.14159265358979 : ℝ) := by
+  have hq2 : 2 * E8Constants.Values.alpha / π < (2 * 0.007297352563 / 3.14159265358979 : ℝ) := by
     rw [div_lt_div_iff₀ Real.pi_pos (by norm_num)]; nlinarith [ha.2]
-  have hqpos : 0 < 2 * PMConstants.Values.alpha / π := lt_trans (by norm_num) hq1
+  have hqpos : 0 < 2 * E8Constants.Values.alpha / π := lt_trans (by norm_num) hq1
   constructor
   · have := mul_lt_mul'' hq1 l1 (by norm_num) (by norm_num)
     have hn : (1.021178 : ℝ) < 1 + 2 * 0.007297352562 / 3.1415926535898 * 4.5587 := by norm_num

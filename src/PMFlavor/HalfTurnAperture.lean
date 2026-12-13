@@ -1,7 +1,7 @@
 import PMFlavor.HalfTurnMixing
 import PMFlavor.KronSeries
 import PMFlavor.TransferGraph
-import PMSubstrate.CapacityBarbier
+import E8Substrate.CapacityBarbier
 import PMKAutomaton.Interface
 
 /-!
@@ -14,7 +14,7 @@ law, conductance = aperture / length (`ohmic`), once it is said which way the tr
 half-turn.
 
 * **Along a boundary: `π` is a length.** Barbier gives a width-`w` envelope a boundary of length
-  `πw` (`PMSubstrate.Capacity.barbier`: the half-turn of directions times the width). A transfer
+  `πw` (`E8Substrate.Capacity.barbier`: the half-turn of directions times the width). A transfer
   that runs along it, through a unit aperture, has conductance `1/(πw)` (`boundary_element`); this is
   the boundary of `|V_ub|` and the envelopes of `Z_geo` and `|V_cb|`.
 * **Through the refresh: `π` is an aperture.** The weak refresh is the sign exchange, a half-turn
@@ -42,7 +42,7 @@ follow from the second):
    permutation of the channels, Closure's label-blind price (`HandoffAdmittance.closure_one_price`,
    the same reading that gives the gravitational handoff `α`). The lattice symmetry alone does not
    give it: in the automorphisms of one `D₄` sector that keep its vector and spinor carriers
-   (`W(D₄)` with the Hadamard map of `PMSubstrate.ChannelSymmetry`, order 384), the stabilizer of the
+   (`W(D₄)` with the Hadamard map of `E8Substrate.ChannelSymmetry`, order 384), the stabilizer of the
    lepton axis (order 48) has two orbits on the 14 quark channels, sizes 6 and 8.
 2. **Interface-limited conduction: PM-4.** The in-cycle transfer is the continuous, adjacent mode
    (`in_cycle_is_boundary_conduction`, from `PMKAutomaton.NodeBoundary.mode_continuous_iff`), PM-4's boundary
@@ -76,18 +76,18 @@ theorem channels_total (N : ℕ) (hN : 0 < N) :
   field_simp
 
 theorem in_cycle_quark :
-    ohmic (Real.pi / ((Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
-      PMConstants.CarrierRepresentation.onLepton v = false).card +
-        Fintype.card (PMAction.CarrierEvents.Carrier 1) : ℕ)) 1 = Real.pi / 14 := by
+    ohmic (Real.pi / ((Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
+      E8Constants.CarrierRepresentation.onLepton v = false).card +
+        Fintype.card (E8Action.CarrierEvents.Carrier 1) : ℕ)) 1 = Real.pi / 14 := by
   rw [HalfTurnMixing.quark_channels, channel_element]; norm_num
 
 theorem in_cycle_lepton :
-    ohmic (Real.pi / ((Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
-      PMConstants.CarrierRepresentation.onLepton v = true).card +
-        Fintype.card (PMAction.CarrierEvents.Carrier 1) : ℕ)) 1 = Real.pi / 10 := by
+    ohmic (Real.pi / ((Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
+      E8Constants.CarrierRepresentation.onLepton v = true).card +
+        Fintype.card (E8Action.CarrierEvents.Carrier 1) : ℕ)) 1 = Real.pi / 10 := by
   rw [HalfTurnMixing.lepton_channels, channel_element]; norm_num
 
-/-- **The aperture is Barbier's half-turn of directions.** `PMSubstrate.Capacity.half_turn_split`
+/-- **The aperture is Barbier's half-turn of directions.** `E8Substrate.Capacity.half_turn_split`
 writes an envelope's boundary as an integral over the half-turn `[0, π]` of directions; that
 half-turn has measure `π`. -/
 theorem half_turn_measure : ∫ _θ in (0 : ℝ)..Real.pi, (1 : ℝ) = Real.pi := by
@@ -98,20 +98,20 @@ per unit width; the refresh sweeps the same half-turn, so the same measure is it
 theorem boundary_is_measure_times_width (h : ℝ → ℝ) (hc : Continuous h) (w : ℝ)
     (hw : ∀ θ, h θ + h (θ + Real.pi) = w) :
     ∫ θ in (0 : ℝ)..(2 * Real.pi), h θ = (∫ _θ in (0 : ℝ)..Real.pi, (1 : ℝ)) * w := by
-  rw [PMSubstrate.Capacity.barbier h hc w hw, half_turn_measure]
+  rw [E8Substrate.Capacity.barbier h hc w hw, half_turn_measure]
 
 theorem aperture_share (N : ℕ) :
     ohmic ((∫ _θ in (0 : ℝ)..Real.pi, (1 : ℝ)) / N) 1 = Real.pi / N := by
   rw [half_turn_measure, channel_element]
 
 /-- **The equal share is Closure.** A share of the half-turn over the `N` channels that no
-relabeling of the channels changes (`PMConstants.HandoffAdmittance.closure_one_price`: a node cannot
+relabeling of the channels changes (`E8Constants.HandoffAdmittance.closure_one_price`: a node cannot
 price a crossing by what it carries) and that exhausts the half-turn gives each channel `π/N`. -/
 theorem equal_share_from_closure (N : ℕ) (hN : 0 < N) (share : Fin N → ℝ)
     (hsym : ∀ σ : Equiv.Perm (Fin N), ∀ a, share (σ a) = share a)
     (htot : ∑ i, share i = Real.pi) (i : Fin N) : share i = Real.pi / N := by
   have hc : ∀ j, share j = share i := fun j =>
-    PMConstants.HandoffAdmittance.closure_one_price share hsym j i
+    E8Constants.HandoffAdmittance.closure_one_price share hsym j i
   have hN' : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
   rw [Finset.sum_congr rfl (fun j _ => hc j), Finset.sum_const, Finset.card_univ,
     Fintype.card_fin, nsmul_eq_mul] at htot

@@ -1,6 +1,6 @@
 import PMKAutomaton.ClockTickWeights
 import PMKAutomaton.RingReceiver
-import PMSubstrate.E8Values
+import E8Substrate.E8Values
 
 /-!
 # Receiver sites are clock readings
@@ -24,14 +24,14 @@ namespace PMKAutomaton.ClockSites
 
 open PMKAutomaton.ClockRing
 open PMKAutomaton.ClockTickWeights
-open PMSubstrate
+open E8Substrate
 
 /-- The receiver site of a lattice point: its clock reading in `Fin 43`. -/
 def site (z : V) : Fin 43 := toFin (clockReading z)
 
 /-- The receiver ring size is the substrate period `Δ`. -/
-theorem ring_size : (43 : ℕ) = PMSubstrate.E8Values.Delta :=
-  PMSubstrate.E8Values.Delta_eq.symm
+theorem ring_size : (43 : ℕ) = E8Substrate.E8Values.Delta :=
+  E8Substrate.E8Values.Delta_eq.symm
 
 /-- A forward tick root advances the receiver site. -/
 theorem site_add_forward (f z : V) (hf : clockReading f = 1) :
@@ -54,7 +54,7 @@ theorem site_add_backward (b z : V) (hb : clockReading b = -1) :
 backward tick root `b`, the live arrival at `site z` is the live field at
 `site (z - f)`, and the record arrival is the record field at `site (z - b)`. -/
 theorem arrivals_are_lattice_steps
-    (s : PMAction.OpenReferenceFlow.State (Fin 43) Bool) (z f b : V)
+    (s : E8Action.OpenReferenceFlow.State (Fin 43) Bool) (z f b : V)
     (hf : clockReading f = 1) (hb : clockReading b = -1) :
     RingReceiver.arrivals s (site z) =
       ((s (site (z - f))).1, (s (site (z - b))).2) := by
@@ -70,7 +70,7 @@ theorem arrivals_are_lattice_steps
     rw [hz] at h
     have h' := congrArg (finRotate 43) h
     simpa [site] using h'
-  unfold RingReceiver.arrivals PMAction.OpenReferenceFlow.streamShift
+  unfold RingReceiver.arrivals E8Action.OpenReferenceFlow.streamShift
   rw [hlive, hrecord]
 
 end PMKAutomaton.ClockSites

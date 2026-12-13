@@ -14,7 +14,7 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   composite `before` if needed. The Δ belongs here: it fails
   Margin against N π (strong), so it is a transition, not a rest; PMHadrons N–Δ waits on it.
 - **The W.** The W propagator and the short-distance running (`ShortDistanceRunning`) use the W
-  mass; the canonical relation is PMConstants `WZOnShell` (`mW` at `Delta r`; the tree value is
+  mass; the canonical relation is E8Constants `WZOnShell` (`mW` at `Delta r`; the tree value is
   `Delta r = 0`). `ShortDistanceRunning.mZ` is the tree `mZ` (89.57 against the on-shell 91.19):
   its log moves by about `0.018`, so `R` by about `8e-5`; recheck once `Delta r` is E8.
 

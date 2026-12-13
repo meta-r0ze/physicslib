@@ -11,7 +11,7 @@ does not remove the obstruction.
 
 This is a Nielsen–Ninomiya-type obstruction for this precise covariant,
 chirality-preserving nilpotent ansatz, not the general no-go theorem. The
-lattice answer is a Wilson-type link, already defined in PMAction:
+lattice answer is a Wilson-type link, already defined in E8Action:
 LocalUnitary.coefficient j = (beta + i alpha j)/2. That coefficient does
 not preserve gamma chirality; KA must import it rather than redefine it.
 
@@ -30,13 +30,13 @@ This is the stop condition for the proposed physical construction. The
 on-site exponential, nontrivial kinetic dispersion, cyclic generation
 identification and Economy zero-mode labels are not derived here. In
 particular no reference-background or charged-lepton identification is
-inferred. The existing PMAction mass results remain conditional on their
+inferred. The existing E8Action mass results remain conditional on their
 own Hamiltonian/flavor inputs. Excluding one directed root hop does not
 by itself prove a unique on-site physical placement.
 -/
 noncomputable section
 namespace PMKAutomaton.CoinWall
-open Matrix PMAction ConcreteFermion SpinRootFamily AlignedSpinLift
+open Matrix E8Action ConcreteFermion SpinRootFamily AlignedSpinLift
 open scoped Kronecker ComplexOrder
 
 /-- Pointwise within-wall placement, with gamma chirality preservation stated separately. -/

@@ -8,7 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 # What the 1/516 dressing predicts, and what it needs
 
 The calculator multiplies every CKM amplitude by `q = √(1 − 1/516)`, `516 = (D − 1)·D·Δ`
-(`PMConstants.FlavorDressing`, `DressingEvent`).
+(`E8Constants.FlavorDressing`, `DressingEvent`).
 
 * `ckm_unitary_matrix`, `ckm_unitary_cols`: the undressed matrix satisfies `VV† = V†V = 1`.
 * `dressed_gram`, `dressed_gram_cols`: the dressed matrix `A = qV` has `AA† = A†A = (515/516)·1`.

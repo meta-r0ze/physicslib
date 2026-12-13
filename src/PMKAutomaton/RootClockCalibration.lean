@@ -1,5 +1,5 @@
-import PMKAutomaton.Machine.RootPulseEvents
-import PMAction.OtherWallFlipEvent
+import E8Action.Machine.RootPulseEvents
+import E8Action.OtherWallFlipEvent
 import PMKAutomaton.OddReferenceSource
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
@@ -77,7 +77,7 @@ It does not move a prescribed trial slot.
 noncomputable section
 namespace PMKAutomaton.RootClockCalibration
 
-open Matrix PMAction RootTransferPhase
+open Matrix E8Action RootTransferPhase
 open scoped Matrix.Norms.Operator
 
 variable {n : Type*} [Fintype n] [DecidableEq n]

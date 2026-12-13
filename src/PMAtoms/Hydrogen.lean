@@ -1,5 +1,5 @@
-import PMConstants.Values
-import PMSubstrate.SIUnits
+import E8Constants.Values
+import E8Substrate.SIUnits
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
 
@@ -13,13 +13,13 @@ enclosure of `α`.
 
 noncomputable section
 namespace PMAtoms
-open PMConstants
+open E8Constants
 
-/-- Electron rest energy in eV (CODATA 2022), a supplied unit input (`PMSubstrate.SIUnits`). -/
-def electronMassEV : ℝ := PMSubstrate.SIUnits.electronMassEV
+/-- Electron rest energy in eV (CODATA 2022), a supplied unit input (`E8Substrate.SIUnits`). -/
+def electronMassEV : ℝ := E8Substrate.SIUnits.electronMassEV
 
-/-- `ħc` in eV·Å, exact in the SI (`PMSubstrate.SIUnits`). -/
-def hbarCEVAngstrom : ℝ := PMSubstrate.SIUnits.hbarcEVAngstrom
+/-- `ħc` in eV·Å, exact in the SI (`E8Substrate.SIUnits`). -/
+def hbarCEVAngstrom : ℝ := E8Substrate.SIUnits.hbarcEVAngstrom
 
 /-- Rydberg energy `α² m_e c²/2` in the same units as `me`. -/
 def rydbergEnergy (α me : ℝ) : ℝ := α ^ 2 * me / 2
@@ -39,17 +39,17 @@ def bohrRadiusAngstrom : ℝ := bohrRadius Values.alpha electronMassEV hbarCEVAn
 /-- `R = m_e/(2(α⁻¹)²)` with the certified `α⁻¹ = geometricIndex` (20-digit enclosure). -/
 theorem rydbergEV_bounds :
     (13.6056931158 : ℝ) < rydbergEV ∧ rydbergEV < 13.6056931159 := by
-  have hG := PMSubstrate.geometricIndex_bounds
-  have hz : 0 < PMSubstrate.geometricIndex := by linarith [hG.1]
-  have hne : PMSubstrate.geometricIndex ≠ 0 := hz.ne'
-  have heq : rydbergEV = 510998.95069 / (2 * PMSubstrate.geometricIndex ^ 2) := by
-    show (1 / PMSubstrate.geometricIndex) ^ 2 * 510998.95069 / 2 = _
+  have hG := E8Substrate.geometricIndex_bounds
+  have hz : 0 < E8Substrate.geometricIndex := by linarith [hG.1]
+  have hne : E8Substrate.geometricIndex ≠ 0 := hz.ne'
+  have heq : rydbergEV = 510998.95069 / (2 * E8Substrate.geometricIndex ^ 2) := by
+    show (1 / E8Substrate.geometricIndex) ^ 2 * 510998.95069 / 2 = _
     field_simp
-  have hsq1 : (137.035999212381397211 : ℝ) ^ 2 < PMSubstrate.geometricIndex ^ 2 :=
+  have hsq1 : (137.035999212381397211 : ℝ) ^ 2 < E8Substrate.geometricIndex ^ 2 :=
     pow_lt_pow_left₀ hG.1 (by norm_num) (by norm_num)
-  have hsq2 : PMSubstrate.geometricIndex ^ 2 < (137.035999212381397213 : ℝ) ^ 2 :=
+  have hsq2 : E8Substrate.geometricIndex ^ 2 < (137.035999212381397213 : ℝ) ^ 2 :=
     pow_lt_pow_left₀ hG.2 hz.le (by norm_num)
-  have h2 : 0 < 2 * PMSubstrate.geometricIndex ^ 2 := by positivity
+  have h2 : 0 < 2 * E8Substrate.geometricIndex ^ 2 := by positivity
   rw [heq]
   constructor
   · rw [lt_div_iff₀ h2]; nlinarith [hsq2]
@@ -58,12 +58,12 @@ theorem rydbergEV_bounds :
 /-- `a₀ = ħc·α⁻¹/m_e` with the certified `α⁻¹ = geometricIndex`. -/
 theorem bohrRadius_bounds :
     (0.5291772106829 : ℝ) < bohrRadiusAngstrom ∧ bohrRadiusAngstrom < 0.5291772106830 := by
-  have hG := PMSubstrate.geometricIndex_bounds
-  have hz : 0 < PMSubstrate.geometricIndex := by linarith [hG.1]
-  have hne : PMSubstrate.geometricIndex ≠ 0 := hz.ne'
+  have hG := E8Substrate.geometricIndex_bounds
+  have hz : 0 < E8Substrate.geometricIndex := by linarith [hG.1]
+  have hne : E8Substrate.geometricIndex ≠ 0 := hz.ne'
   have heq : bohrRadiusAngstrom =
-      1973.269804593024659 * PMSubstrate.geometricIndex / 510998.95069 := by
-    show 1973.269804593024659 / ((1 / PMSubstrate.geometricIndex) * 510998.95069) = _
+      1973.269804593024659 * E8Substrate.geometricIndex / 510998.95069 := by
+    show 1973.269804593024659 / ((1 / E8Substrate.geometricIndex) * 510998.95069) = _
     field_simp
   rw [heq]
   constructor

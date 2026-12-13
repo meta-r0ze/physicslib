@@ -1,6 +1,6 @@
 import PMElementaryParticles.TrialityWalk
 import PMKAutomaton.ClockSymmetryGenerators
-import PMAction.AlignedWalk
+import E8Action.AlignedWalk
 
 /-!
 # A native carrier obstruction to the full clock-group Clifford assignment
@@ -20,13 +20,13 @@ justified; neither is supplied as a new physical premise here.
 -/
 noncomputable section
 namespace PMElementaryParticles.WalkCovariance
-open Matrix PMAction
+open Matrix E8Action
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSymmetry
 open PMElementaryParticles.ChannelPlacement
 
 def internalSwapRoot : V := sector1Embed (d4FromEps ![0,1,-1,0])
 
-theorem internal_swap_norm : PMSubstrate.Lattices.pairing internalSwapRoot internalSwapRoot=2 := by
+theorem internal_swap_norm : E8Substrate.Lattices.pairing internalSwapRoot internalSwapRoot=2 := by
   decide +kernel
 
 def internalSwapWeyl : Weyl := liftRoot ⟨internalSwapRoot,internal_swap_norm⟩
@@ -34,7 +34,7 @@ def internalSwapWeyl : Weyl := liftRoot ⟨internalSwapRoot,internal_swap_norm�
 theorem internal_swap_checks :
     (∀ j, internalSwapWeyl.val (sectorProjection (basis j))=
       sectorProjection (internalSwapWeyl.val (basis j))) ∧
-    internalSwapWeyl.val PMSubstrate.ClockPlane.cu=PMSubstrate.ClockPlane.cu := by decide +kernel
+    internalSwapWeyl.val E8Substrate.ClockPlane.cu=E8Substrate.ClockPlane.cu := by decide +kernel
 
 def internalSwap : Gplus :=
   ⟨internalSwapWeyl,commutes_of_basis _ internal_swap_checks.1,Or.inl internal_swap_checks.2⟩
@@ -63,7 +63,7 @@ theorem odd_action (c : Fin 3) :
     (fun w => CarrierParity.embedding c w i)) v = _
   rw [Matrix.permMatrix_mulVec]
   simp only [CarrierParity.embedding, CarrierEvents.permute, CarrierEvents.vector,
-    CarrierEvents.relabel, PMSubstrate.Channels.boxVec, Function.comp_apply,
+    CarrierEvents.relabel, E8Substrate.Channels.boxVec, Function.comp_apply,
     Matrix.mul_apply, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply]
   fin_cases i <;> simp [coordinateSwap, Equiv.swap_apply_def, Fin.sum_univ_four]
 

@@ -1,4 +1,4 @@
-import PMConstants.ProgramClasses
+import E8Constants.ProgramClasses
 import PMKAutomaton.ClockAlignment
 import PMKAutomaton.ClockSites
 import PMElementaryParticles.RingSurvivors
@@ -21,10 +21,10 @@ This is the one-step, lattice form. The walk-operator form, for the whole amplit
 noncomputable section
 
 namespace PMElementaryParticles.ClockWalk
-open PMSubstrate (Generation)
+open E8Substrate (Generation)
 
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSites
-open PMConstants.PacketGaugeActions
+open E8Constants.PacketGaugeActions
 
 /-- Clock-axis roots are spacetime roots, so their glue key is `0`. -/
 theorem clockAxis_key {f : V} (hf : f ∈ clockAxisRoots) : glueKey f = 0 := by

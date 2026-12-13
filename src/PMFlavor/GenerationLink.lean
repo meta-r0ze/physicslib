@@ -1,6 +1,6 @@
-import PMAction.GenerationEncoding
-import PMAction.Generations
-import PMSubstrate.ChannelSymmetry
+import E8Action.GenerationEncoding
+import E8Action.Generations
+import E8Substrate.ChannelSymmetry
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 
 /-!
@@ -13,7 +13,7 @@ permute the three classes as `S₃` (`ChannelSymmetry.hada_class`, `flip_class`)
 
 **Item 1: the generation carrier and its primitive transitions.**
 * In this candidate model a generation is the pair of classes it uses. Equivalently, it is the one class it omits
-  (`PMAction.GenerationEncoding.occupiedClasses`), so the generation label lives in `Fin 3`.
+  (`E8Action.GenerationEncoding.occupiedClasses`), so the generation label lives in `Fin 3`.
 * A primitive generation transition replaces one class of the pair. `share_one`: any two distinct
   generations share exactly one class, so every generation is one primitive step from every other
   (the complete graph on three generations).
@@ -52,25 +52,25 @@ open Matrix
 
 /-- The generation omitting class `c`: its two classes. -/
 
-theorem pair_card (c : Fin 3) : (PMAction.GenerationEncoding.occupiedClasses c).card = 2 := by
+theorem pair_card (c : Fin 3) : (E8Action.GenerationEncoding.occupiedClasses c).card = 2 := by
   fin_cases c <;> decide
 
 /-- The three generations are exactly the three pairs of distinct classes. -/
 theorem pairs_are_generations :
-    (∀ s : Finset (Fin 3), s.card = 2 → ∃ c, PMAction.GenerationEncoding.occupiedClasses c = s) ∧
-      Function.Injective PMAction.GenerationEncoding.occupiedClasses := by
+    (∀ s : Finset (Fin 3), s.card = 2 → ∃ c, E8Action.GenerationEncoding.occupiedClasses c = s) ∧
+      Function.Injective E8Action.GenerationEncoding.occupiedClasses := by
   decide
 
 /-- **Every two generations are one primitive step apart.** -/
 theorem share_one (c d : Fin 3) (h : c ≠ d) :
-    (PMAction.GenerationEncoding.occupiedClasses c ∩ PMAction.GenerationEncoding.occupiedClasses d).card = 1 := by
+    (E8Action.GenerationEncoding.occupiedClasses c ∩ E8Action.GenerationEncoding.occupiedClasses d).card = 1 := by
   revert c d; decide
 
 /-- Class permutations act on generations through the missing class. -/
 theorem act_pair (σ : Equiv.Perm (Fin 3)) (c : Fin 3) :
-    (PMAction.GenerationEncoding.occupiedClasses c).map σ.toEmbedding = PMAction.GenerationEncoding.occupiedClasses (σ c) := by
+    (E8Action.GenerationEncoding.occupiedClasses c).map σ.toEmbedding = E8Action.GenerationEncoding.occupiedClasses (σ c) := by
   ext x
-  simp [PMAction.GenerationEncoding.occupiedClasses]
+  simp [E8Action.GenerationEncoding.occupiedClasses]
 
 /-! ## Items 2–3 -/
 
@@ -153,7 +153,7 @@ theorem light_mixing_free (a b : ℂ) (θ : ℝ) (v₁ v₂ : Fin 3 → ℂ) (h�
 
 /-- **Below the heavy threshold only the light branch is accessible.** A preparation of energy `E`
 with `E² < m₊²` cannot populate a heavy-branch state at any momentum, since its energy squared is
-`p² + m₊²` (`PMAction.WallSpectrumLink.wall_energies`). -/
+`p² + m₊²` (`E8Action.WallSpectrumLink.wall_energies`). -/
 theorem heavy_inaccessible (E mP : ℝ) (h : E ^ 2 < mP) (p : ℝ) : E ^ 2 < p ^ 2 + mP := by
   nlinarith [sq_nonneg p]
 

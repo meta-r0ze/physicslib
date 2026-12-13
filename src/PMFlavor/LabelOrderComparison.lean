@@ -1,4 +1,4 @@
-import PMAction.OrderComparison
+import E8Action.OrderComparison
 import PMFlavor.ReferenceSelection
 import PMFlavor.LabelResponseSelection
 import PMFlavor.NativeFlavorPropagation
@@ -22,7 +22,7 @@ noncomputable section
 set_option synthInstance.maxSize 512
 set_option backward.isDefEq.respectTransparency false
 namespace PMFlavor.LabelOrderComparison
-open Matrix PMAction
+open Matrix E8Action
 open scoped Kronecker
 
 /-- Entrywise complex conjugate. -/
@@ -43,10 +43,10 @@ theorem mean_zero_iff (A B : M) : meanFlag A B = 0 ↔ A*B=B*A := by
 /-- This loop uses the supplied exact flavor evolutions at finite times. -/
 theorem evolution_loop_unitary (U V : M) (hu : U*Uᴴ=1) (hv : V*Vᴴ=1)
     (eu ev : Fin 3 → ℝ) (s t : ℝ) :
-    OrderComparison.compareLoop (PMAction.FlavorEvolution.evolution U eu s)
-      (PMAction.FlavorEvolution.evolution V ev t) ∈ unitary _ :=
-  OrderComparison.loop_unitary _ _ (PMAction.FlavorEvolution.evolution_unitary U eu hu s)
-    (PMAction.FlavorEvolution.evolution_unitary V ev hv t)
+    OrderComparison.compareLoop (E8Action.FlavorEvolution.evolution U eu s)
+      (E8Action.FlavorEvolution.evolution V ev t) ∈ unitary _ :=
+  OrderComparison.loop_unitary _ _ (E8Action.FlavorEvolution.evolution_unitary U eu hu s)
+    (E8Action.FlavorEvolution.evolution_unitary V ev hv t)
 
 /-- In the up eigenbasis, response resolves phase gaps and down-sector amplitudes. -/
 theorem diagonal_response (phase : Fin 3 → ℂ) (B : M) :

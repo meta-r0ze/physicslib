@@ -1,19 +1,19 @@
 import PMKAutomaton.Values
 import PMKAutomaton.BoundaryErasure
-import PMKAutomaton.Machine.CarrierReferenceCycle
-import PMKAutomaton.Machine.RecordTransport
-import PMKAutomaton.Machine.RootMaintenance
-import PMKAutomaton.Machine.SubstrateWeylRoots
-import PMKAutomaton.Machine.SliceHop
-import PMConstants.PacketGaugeActions
-import PMConstants.SharedReference
+import E8Action.Machine.CarrierReferenceCycle
+import E8Action.Machine.RecordTransport
+import E8Action.Machine.RootMaintenance
+import E8Action.Machine.SubstrateWeylRoots
+import E8Action.Machine.SliceHop
+import E8Constants.PacketGaugeActions
+import E8Constants.SharedReference
 
 /-!
 
 # Component contracts
 
 Conditional node-interface results. Supplied requests, phases, bookings
-and loads are hypotheses of these APIs. PMAction owns the amplitude walk
+and loads are hypotheses of these APIs. E8Action owns the amplitude walk
 and physical generator. EP identifies conserved-sector rest-phase states.
 These interfaces serve registration, records and decay. They do not select
 a particle spectrum. Renewal and resource restoration belong to decay.
@@ -52,7 +52,7 @@ pillar certificates with explicit hypotheses for unresolved inputs. No experimen
 ### Components
 
 Unqualified module names refer to the files in Machine, PMKAutomaton,
-PMAction, PMConstants or EP. In the tables, a bare theorem name in a cell
+E8Action, E8Constants or EP. In the tables, a bare theorem name in a cell
 shares the namespace of the preceding theorem in that cell.
 
 | ID | Component | Modules | Certified operation or representation |
@@ -101,11 +101,11 @@ here can be a count, bound or rule instance. It does not allocate a
 component's share of the substrate index. **Global only** means the
 substrate result has no component allocation here. A global-only or
 missing entry has a gap ID. For the substrate totals see
-[PMSubstrate's impedance ledger](../PMSubstrate/OVERVIEW.md).
+[E8Substrate's impedance ledger](../E8Substrate/OVERVIEW.md).
 
 | Component | Capacity | Margin | Map | Protocol | Toll | Governor |
 | --- | --- | --- | --- | --- | --- | --- |
-| Clock | `PMSubstrate.E8Values.Delta_eq` | `Components.trial_slot_margin` · T/J | `CarrierReferenceCycle.clock_closes` | `ClockedRootTrials.quiet_trial_tick` | global only · T | `CarrierReferenceCycle.clock_visits` · T |
+| Clock | `E8Substrate.E8Values.Delta_eq` | `Components.trial_slot_margin` · T/J | `CarrierReferenceCycle.clock_closes` | `ClockedRootTrials.quiet_trial_tick` | global only · T | `CarrierReferenceCycle.clock_visits` · T |
 | Node registers | `TwoSiteHandoff.port_count` | missing · O | `RegisterControl.occupation_conserved` | `IndependentRegisters.occupied_encode` | global only · K | `LocalController.radius_one` · G/J |
 | Controller | `LocalController.enumerated_rule_count` | `Components.ring_exchange_full_load` · O | `LocalController.reversible_iff_rows` | `LocalController.radius_one` | No receiver flag booking in the core · K/D | `Components.line_receiver_phaseLoad_le` · G |
 | Root and selector pulses | `CarrierEvents.active_card` | N/A · NA4 | `RootTransferPhase.phase_unitary` | `BranchPulseContract.program_correct` | `CarrierEvents.uniform_activation` · K | `Components.trial_phaseLoad_le` · G/T |
@@ -307,18 +307,18 @@ There is no full-group removal of an individual candidate.
 
 namespace PMKAutomaton.Components
 
-open PMAction
-open PMConstants
+open E8Action
+open E8Constants
 open scoped Matrix
 
 /-- The phase cycle and quiet trial slots are certified. Timing and
 scheduling refer to use of this clock by the physical operations. -/
 structure Clock (frameMargin clockTariff physicalTiming : Prop) where
-  capacity : PMSubstrate.E8Values.Delta = 43
+  capacity : E8Substrate.E8Values.Delta = 43
   margin : frameMargin
-  map : ∀ t : Fin PMSubstrate.E8Values.Delta, (finRotate PMSubstrate.E8Values.Delta)^[PMSubstrate.E8Values.Delta] t = t
+  map : ∀ t : Fin E8Substrate.E8Values.Delta, (finRotate E8Substrate.E8Values.Delta)^[E8Substrate.E8Values.Delta] t = t
   protocol : ∀ (requests : Bool × Bool) (z : SubstrateReflection.Lattice) (n : ℕ),
-    2 ≤ n → n < PMSubstrate.E8Values.Delta →
+    2 ≤ n → n < E8Substrate.E8Values.Delta →
       ((ClockedRootTrials.tick^[n + 1]) (requests, (z, 0))).2.1 =
         ((ClockedRootTrials.tick^[n]) (requests, (z, 0))).2.1
   toll : clockTariff
@@ -327,7 +327,7 @@ structure Clock (frameMargin clockTariff physicalTiming : Prop) where
 theorem clock {frameMargin clockTariff physicalTiming : Prop}
     (margin : frameMargin) (toll : clockTariff) (timing : physicalTiming) :
     Clock frameMargin clockTariff physicalTiming where
-  capacity := PMSubstrate.E8Values.Delta_eq
+  capacity := E8Substrate.E8Values.Delta_eq
   margin := margin
   map := CarrierReferenceCycle.clock_closes
   protocol requests z _ ha hb := ClockedRootTrials.quiet_trial_tick requests z ha hb
@@ -441,7 +441,7 @@ structure Links (linkCapacity successorMargin crossingTariff admittedCrossings :
   protocol : ∀ s : OpenHandoff.State Bool,
     (OpenReferenceFlow.streamShift OpenReferenceFlow.line
       (OpenReferenceFlow.streamShift OpenReferenceFlow.line s) (-1)).2 = (s 1).2
-  toll : (∀ w nL nR : ℝ, PMConstants.HandoffAdmittance.leftOutflow w nL nR - nL =
+  toll : (∀ w nL nR : ℝ, E8Constants.HandoffAdmittance.leftOutflow w nL nR - nL =
     w * (nR - nL)) ∧ crossingTariff
   governor : admittedCrossings
 
@@ -453,7 +453,7 @@ theorem links {linkCapacity successorMargin crossingTariff admittedCrossings : P
   margin := margin
   map := OpenHandoff.address_step
   protocol := OpenReferenceFlow.bypass_transmits
-  toll := ⟨PMConstants.HandoffAdmittance.node_current, toll⟩
+  toll := ⟨E8Constants.HandoffAdmittance.node_current, toll⟩
   governor := admission
 
 /-- Wall size, packet slots, reflection and address. The carrier background
@@ -509,7 +509,7 @@ structure Readout (n : Type*) [Fintype n] [DecidableEq n]
   margin : ∀ x : ℝ, 0 ≤ DiagonalReadout.flag x ∧ DiagonalReadout.flag x ≤ 1
   map : ∀ {H : Matrix n n ℂ} (hH : H.IsHermitian) (q : n → ℝ),
     H = Matrix.diagonal (fun i => (q i : ℂ)) → ∀ (t : ℝ) (φ : n → ℂ),
-    CommonResponse.stateFlag (PMAction.HermitianTransport.transport hH t) φ =
+    CommonResponse.stateFlag (E8Action.HermitianTransport.transport hH t) φ =
       ∑ c, Complex.normSq (φ c) * DiagonalReadout.flag (t * q c)
   protocol : ∀ U : Matrix n n ℂ,
     (BranchPulseContract.program.map (BranchPulseContract.decode U)).prod =
@@ -644,11 +644,11 @@ encoded slot or port is per instance. It is independent of how many
 instances operate together and of the physical duration of a tick.
 -/
 
-def phaseLoad (fires : Fin PMSubstrate.E8Values.Delta → Bool) : ℕ :=
+def phaseLoad (fires : Fin E8Substrate.E8Values.Delta → Bool) : ℕ :=
   (Finset.univ.filter fun t => fires t = true).card
 
-theorem phaseLoad_le_period (fires : Fin PMSubstrate.E8Values.Delta → Bool) : phaseLoad fires ≤ 43 := by
-  simpa [phaseLoad] using Finset.card_filter_le (s := (Finset.univ : Finset (Fin PMSubstrate.E8Values.Delta)))
+theorem phaseLoad_le_period (fires : Fin E8Substrate.E8Values.Delta → Bool) : phaseLoad fires ≤ 43 := by
+  simpa [phaseLoad] using Finset.card_filter_le (s := (Finset.univ : Finset (Fin E8Substrate.E8Values.Delta)))
     (p := fun t => fires t = true)
 
 theorem phaseLoad_full : phaseLoad (fun _ => true) = 43 := by
@@ -665,7 +665,7 @@ theorem trial_phaseLoad_le (requests : Bool × Bool) :
   cases a <;> cases b <;> simp [trial_phaseLoad, Bool.toNat]
 
 theorem line_receiver_phaseLoad_le (rule : LocalController.Rule)
-    (s : Fin PMSubstrate.E8Values.Delta → LocalController.Registers) (x : ℤ) :
+    (s : Fin E8Substrate.E8Values.Delta → LocalController.Registers) (x : ℤ) :
     phaseLoad (fun t => rule t ((s t).1 x).1
       (OpenReferenceFlow.streamShift OpenReferenceFlow.line (s t).2 x)) ≤ 43 :=
   phaseLoad_le_period _
@@ -699,12 +699,12 @@ theorem erased_bits_le_one (disposition : BoundaryErasure.Disposition) (exported
   unfold BoundaryErasure.erasedBits
   split <;> omega
 
-theorem cycle_erased_le_period (disposition : Fin PMSubstrate.E8Values.Delta → BoundaryErasure.Disposition)
-    (exported : Fin PMSubstrate.E8Values.Delta → Option Bool) :
+theorem cycle_erased_le_period (disposition : Fin E8Substrate.E8Values.Delta → BoundaryErasure.Disposition)
+    (exported : Fin E8Substrate.E8Values.Delta → Option Bool) :
     BoundaryErasure.cycleErased disposition exported ≤ 43 := by
   unfold BoundaryErasure.cycleErased
   calc
-    _ ≤ ∑ _ : Fin PMSubstrate.E8Values.Delta, (1 : ℕ) :=
+    _ ≤ ∑ _ : Fin E8Substrate.E8Values.Delta, (1 : ℕ) :=
       Finset.sum_le_sum (fun t _ => erased_bits_le_one (disposition t) (exported t))
     _ = 43 := by simp
 
@@ -736,9 +736,9 @@ theorem ring_flag_margin_attained :
 
 /-- The binary port can exhaust its accounting capacity if every input
 is booked for erasure. This is an attainable model load. -/
-theorem erasure_margin_attained (bits : Fin PMSubstrate.E8Values.Delta → Bool) :
+theorem erasure_margin_attained (bits : Fin E8Substrate.E8Values.Delta → Bool) :
     43 - BoundaryErasure.cycleErased (fun _ => .erase) (fun t => some (bits t)) = 0 := by
-  rw [BoundaryErasure.erase_full_cycle, PMSubstrate.E8Values.Delta_eq]
+  rw [BoundaryErasure.erase_full_cycle, E8Substrate.E8Values.Delta_eq]
 
 /-! ## Reversible lifts of the retained controller
 
@@ -891,7 +891,7 @@ A read and a later erasure are separate operations. This equality
 does not identify which visits physically register. -/
 theorem booked_registration_and_erasure_sum {Ω C : Type*} [Fintype Ω] [DecidableEq Ω]
     [Fintype C] [DecidableEq C] {k : ℕ} (owner : Fin k → C) (events : Fin k → Finset Ω)
-    (disposition : Fin PMSubstrate.E8Values.Delta → BoundaryErasure.Disposition) (exported : Fin PMSubstrate.E8Values.Delta → Option Bool) :
+    (disposition : Fin E8Substrate.E8Values.Delta → BoundaryErasure.Disposition) (exported : Fin E8Substrate.E8Values.Delta → Option Bool) :
     (∑ c : C, ∑ i ∈ Finset.univ.filter (fun i => owner i = c),
       PersistenceMechanics.EventCount.prob (events i)) +
       (BoundaryErasure.cycleErased disposition exported : ℝ) =
@@ -959,11 +959,11 @@ def simpleFrame : Fin 4 → Frame := ![
 
 theorem simpleFrame_root (j : Fin 4) (v : Fin 4 → ℤ) :
     act (simpleFrame j) v =
-      PMSubstrate.ChannelSymmetry.refl (PMSubstrate.ChannelSymmetry.simple j) v := by
+      E8Substrate.ChannelSymmetry.refl (E8Substrate.ChannelSymmetry.simple j) v := by
   funext i
   fin_cases j <;> fin_cases i <;>
-    norm_num [act, simpleFrame, PMSubstrate.ChannelSymmetry.refl,
-      PMSubstrate.ChannelSymmetry.simple, PMSubstrate.ChannelSymmetry.dot4,
+    norm_num [act, simpleFrame, E8Substrate.ChannelSymmetry.refl,
+      E8Substrate.ChannelSymmetry.simple, E8Substrate.ChannelSymmetry.dot4,
       Fin.sum_univ_four, Equiv.swap_apply_def]
 
 theorem simpleFrame_carrier (c : Fin 3) (j : Fin 4) (v : CarrierEvents.Carrier c) :
@@ -1323,17 +1323,17 @@ theorem sector_factor (f : Frame) (hf : f ∈ stabilizer .sector) :
 The sliced axis subgroup need not preserve it. -/
 theorem line_preserves_probe :
     ∀ f ∈ stabilizer .line,
-      act f (PMSubstrate.ChannelSymmetry.simple 0) = PMSubstrate.ChannelSymmetry.simple 0 ∨
-      act f (PMSubstrate.ChannelSymmetry.simple 0) = -PMSubstrate.ChannelSymmetry.simple 0 := by
+      act f (E8Substrate.ChannelSymmetry.simple 0) = E8Substrate.ChannelSymmetry.simple 0 ∨
+      act f (E8Substrate.ChannelSymmetry.simple 0) = -E8Substrate.ChannelSymmetry.simple 0 := by
   rw [stabilizer_line_eq]
   decide +kernel
 
 theorem slice_can_move_probe :
     simpleFrame 1 ∈ stabilizer .slice ∧
-      act (simpleFrame 1) (PMSubstrate.ChannelSymmetry.simple 0) ≠
-        PMSubstrate.ChannelSymmetry.simple 0 ∧
-      act (simpleFrame 1) (PMSubstrate.ChannelSymmetry.simple 0) ≠
-        -PMSubstrate.ChannelSymmetry.simple 0 := by
+      act (simpleFrame 1) (E8Substrate.ChannelSymmetry.simple 0) ≠
+        E8Substrate.ChannelSymmetry.simple 0 ∧
+      act (simpleFrame 1) (E8Substrate.ChannelSymmetry.simple 0) ≠
+        -E8Substrate.ChannelSymmetry.simple 0 := by
   rw [stabilizer_slice_eq]
   decide +kernel
 
@@ -1347,12 +1347,12 @@ theorem paired_orders :
   simp [card_product, hs, hl, ha, hc]
 
 private theorem probe_fix_pair : ∀ f, d4 f → preserves .axis f →
-    ((act f (PMSubstrate.ChannelSymmetry.simple 0) = PMSubstrate.ChannelSymmetry.simple 0 ∨
-      act f (PMSubstrate.ChannelSymmetry.simple 0) = -PMSubstrate.ChannelSymmetry.simple 0) ↔
+    ((act f (E8Substrate.ChannelSymmetry.simple 0) = E8Substrate.ChannelSymmetry.simple 0 ∨
+      act f (E8Substrate.ChannelSymmetry.simple 0) = -E8Substrate.ChannelSymmetry.simple 0) ↔
         act f (AxisHop.epsAxis 1) = AxisHop.epsAxis 1) := by
   have h : ∀ f ∈ stabilizer .axis,
-      ((act f (PMSubstrate.ChannelSymmetry.simple 0) = PMSubstrate.ChannelSymmetry.simple 0 ∨
-        act f (PMSubstrate.ChannelSymmetry.simple 0) = -PMSubstrate.ChannelSymmetry.simple 0) ↔
+      ((act f (E8Substrate.ChannelSymmetry.simple 0) = E8Substrate.ChannelSymmetry.simple 0 ∨
+        act f (E8Substrate.ChannelSymmetry.simple 0) = -E8Substrate.ChannelSymmetry.simple 0) ↔
           act f (AxisHop.epsAxis 1) = AxisHop.epsAxis 1) := by
     rw [stabilizer_axis_eq]
     decide +kernel
@@ -1368,8 +1368,8 @@ theorem fixed_probe_orders :
   decide +kernel
 
 theorem axis_fixed_probe_iff (f : Frame) (h : f ∈ stabilizer .axis) :
-    (act f (PMSubstrate.ChannelSymmetry.simple 0) = PMSubstrate.ChannelSymmetry.simple 0 ∨
-      act f (PMSubstrate.ChannelSymmetry.simple 0) = -PMSubstrate.ChannelSymmetry.simple 0) ↔
+    (act f (E8Substrate.ChannelSymmetry.simple 0) = E8Substrate.ChannelSymmetry.simple 0 ∨
+      act f (E8Substrate.ChannelSymmetry.simple 0) = -E8Substrate.ChannelSymmetry.simple 0) ↔
         act f (AxisHop.epsAxis 1) = AxisHop.epsAxis 1 :=
   probe_fix_pair f (mem_filter.mp h).2.1 (mem_filter.mp h).2.2
 
@@ -1413,7 +1413,7 @@ sector model. This norm-two E8 reflection fixes the positive line
 and sends an inactive-sector root out of its orthogonal sector. -/
 theorem bare_line_mixing_root :
     let r : SubstrateWeylRoots.Lattice := Pi.single 0 1
-    let pairing := PMSubstrate.Lattices.pairing
+    let pairing := E8Substrate.Lattices.pairing
     let line := SubstrateWeylRoots.root false 0 + 2 • SubstrateWeylRoots.root false 1 +
       SubstrateWeylRoots.root false 2 + SubstrateWeylRoots.root false 3
     let inactive := SubstrateWeylRoots.root true 2
@@ -1430,7 +1430,7 @@ The marked positive edge is the second basis root. Conjugating the
 standard highest-root stabilizer gives the seven reflections below.
 -/
 
-open PMSubstrate.Lattices
+open E8Substrate.Lattices
 
 def coordinateRoot (i : Fin 8) : SubstrateWeylRoots.Lattice := Pi.single i 1
 
@@ -1609,12 +1609,12 @@ theorem equivariant_lift_can_change_population (a : PacketGaugeActions.Channels)
 /-! ## A clock phase is not selected by the excursion account -/
 
 theorem shifted_excursion_boundaries :
-    CarrierReferenceCycle.boundaries (fun t => decide (t = (2 : Fin PMSubstrate.E8Values.Delta))) = {1, 2} := by
+    CarrierReferenceCycle.boundaries (fun t => decide (t = (2 : Fin E8Substrate.E8Values.Delta))) = {1, 2} := by
   decide +kernel
 
 theorem shifted_excursion_same_cost (c : Fin 3) (toll : ℝ) :
     PersistenceMechanics.EventCount.expectedCost toll
-        (CarrierReferenceCycle.carrierEvents c (fun t => decide (t = (2 : Fin PMSubstrate.E8Values.Delta)))) =
+        (CarrierReferenceCycle.carrierEvents c (fun t => decide (t = (2 : Fin E8Substrate.E8Values.Delta)))) =
       PersistenceMechanics.EventCount.expectedCost toll
         (CarrierReferenceCycle.carrierEvents c CarrierReferenceCycle.excursionMask) := by
   rw [CarrierReferenceCycle.carrier_cost_for_mask, shifted_excursion_boundaries,

@@ -1,8 +1,8 @@
-import PMConstants.Hypercharge
-import PMConstants.CarrierRepresentation
+import E8Constants.Hypercharge
+import E8Constants.CarrierRepresentation
 import PMKAutomaton.Interface
-import PMSubstrate.ChannelSymmetry
-import PMConstants.SectorObligations
+import E8Substrate.ChannelSymmetry
+import E8Constants.SectorObligations
 
 /-!
 # Which neutrino mass terms the hypercharge law and Economy allow
@@ -12,9 +12,9 @@ is hypercharge neutral after `a` doublet and `b` conjugate insertions, and each 
 priced read of the vacuum (`VevEntry.economy_one_insertion`). Paper II derives Economy and positive
 prices from persistence (`PersistenceSelection`). Charges are the supplied Paper III
 representation (`CarrierRepresentation.carrierStandard`, doubled convention): `Y_L = −1`, `Y_ν = 0`,
-`Y_e = −2`, so `Y_H = 1`. `PMConstants.Hypercharge` is explicit that the
+`Y_e = −2`, so `Y_H = 1`. `E8Constants.Hypercharge` is explicit that the
 representation content and charge normalization are hypotheses, not rank-derived.
-Upstream `PMConstants.ReferenceLink.standard_or_conjugate` shows the sign of `Y_L` is
+Upstream `E8Constants.ReferenceLink.standard_or_conjugate` shows the sign of `Y_L` is
 an `e`/`ν` labeling convention: with flux, one unit link and `|Y_L| = 1`, the charges
 are either the standard assignment (ν neutral) or its conjugate (e neutral). This
 module uses the ν-neutral branch; the remaining inputs are the representation/flux
@@ -51,7 +51,7 @@ The exclusions above are conditional on adopting that event contract.
 
 noncomputable section
 namespace PMFlavor.MassTermLaw
-open PMConstants
+open E8Constants
 
 /-- Hypercharge balance with `a` doublet and `b` conjugate insertions (`Y_H = 1`). -/
 def Balanced (Yt : ℚ) (a b : ℕ) : Prop := Yt + ((a : ℚ) - b) = 0
@@ -97,8 +97,8 @@ theorem dirac_cheaper (η : ℝ) (hη : 0 < η) (a b : ℕ) (h : Balanced weinbe
 theorem dirac_more_persistent (β c₀ p : ℝ) (hβ : 0 < β) (hc : c₀ = 1) (hp : 0 < p) (a b : ℕ)
     (h : Balanced weinberg a b) :
     Real.exp (-β * (c₀ * p * (a + b : ℕ))) < Real.exp (-β * (c₀ * p * 1)) :=
-  PMAction.PersistenceSelection.survival_strictAnti β hβ
-    (dirac_cheaper _ (PMAction.PersistenceSelection.event_price_pos c₀ p hc hp) a b h)
+  E8Action.PersistenceSelection.survival_strictAnti β hβ
+    (dirac_cheaper _ (E8Action.PersistenceSelection.event_price_pos c₀ p hc hp) a b h)
 
 /-- **Economy cannot exclude the sterile Majorana term.** -/
 theorem sterile_free : Balanced sterile 0 0 := by rw [totals.2.2]; norm_num [Balanced]
@@ -119,7 +119,7 @@ theorem majorana_bl (v w : CarrierRepresentation.V) (hv : CarrierRepresentation.
 /-- **Paper II's sample event changes `B − L`.** -/
 theorem reflect_moves_lepton_axis :
     ∃ v : CarrierRepresentation.V, CarrierRepresentation.onLepton v = true ∧
-      CarrierRepresentation.onLepton (PMAction.CarrierEvents.reflect 0 v) = false := by
+      CarrierRepresentation.onLepton (E8Action.CarrierEvents.reflect 0 v) = false := by
   decide +kernel
 
 /-! ## Persistence of the reference restricts events to `B − L`-conserving roots
@@ -131,20 +131,20 @@ carrier onto a colour axis, which no repair can undo. So a persisting reference 
 with `r 0 = 0`, and those keep every carrier's lepton coordinate. -/
 
 /-- A sector root (Paper I's doubled coordinates) halved to the norm-2 form `refl` uses. -/
-def half (R : PMSubstrate.ChannelSymmetry.V4) : PMSubstrate.ChannelSymmetry.V4 := fun i => R i / 2
+def half (R : E8Substrate.ChannelSymmetry.V4) : E8Substrate.ChannelSymmetry.V4 := fun i => R i / 2
 
 /-- **Lepton–colour roots move the reference off the lepton axis.** The reference carrier
 `2e₀` lands on a colour axis (zero lepton coordinate, nonzero vector). -/
 theorem lepton_root_moves_reference :
-    ∀ R ∈ PMSubstrate.ChannelSymmetry.roots, R 0 ≠ 0 →
-      PMSubstrate.ChannelSymmetry.refl (half R) ![2, 0, 0, 0] 0 = 0 ∧
-        PMSubstrate.ChannelSymmetry.refl (half R) ![2, 0, 0, 0] ≠ 0 := by
+    ∀ R ∈ E8Substrate.ChannelSymmetry.roots, R 0 ≠ 0 →
+      E8Substrate.ChannelSymmetry.refl (half R) ![2, 0, 0, 0] 0 = 0 ∧
+        E8Substrate.ChannelSymmetry.refl (half R) ![2, 0, 0, 0] ≠ 0 := by
   decide +kernel
 
 /-- **Roots avoiding the lepton axis keep every lepton coordinate.** -/
-theorem colour_root_keeps_axis (r : PMSubstrate.ChannelSymmetry.V4) (hr : r 0 = 0)
-    (y : PMSubstrate.ChannelSymmetry.V4) : PMSubstrate.ChannelSymmetry.refl r y 0 = y 0 := by
-  simp only [PMSubstrate.ChannelSymmetry.refl, hr, mul_zero, sub_zero]
+theorem colour_root_keeps_axis (r : E8Substrate.ChannelSymmetry.V4) (hr : r 0 = 0)
+    (y : E8Substrate.ChannelSymmetry.V4) : E8Substrate.ChannelSymmetry.refl r y 0 = y 0 := by
+  simp only [E8Substrate.ChannelSymmetry.refl, hr, mul_zero, sub_zero]
 
 /-- **No gauge repair moves the reference off the lepton doublet.** -/
 theorem repair_stays_lepton (a : ℝ) (z : ℂ) (b : ℝ) (B : Matrix (Fin 3) (Fin 3) ℂ)
@@ -159,9 +159,9 @@ theorem repair_stays_lepton (a : ℝ) (z : ℂ) (b : ℝ) (B : Matrix (Fin 3) (F
 /-- **The surviving events conserve `B − L`.** Under the roots allowed by a persisting reference,
 the lepton-axis membership of every carrier vector, hence its `B − L`, is unchanged. So the sterile
 Majorana term, which changes `B − L` by `−2` (`majorana_bl`), is never produced. -/
-theorem allowed_roots_conserve_axis (r : PMSubstrate.ChannelSymmetry.V4) (hr : r 0 = 0)
-    (y : PMSubstrate.ChannelSymmetry.V4) :
-    (PMSubstrate.ChannelSymmetry.refl r y 0 ≠ 0) ↔ (y 0 ≠ 0) := by
+theorem allowed_roots_conserve_axis (r : E8Substrate.ChannelSymmetry.V4) (hr : r 0 = 0)
+    (y : E8Substrate.ChannelSymmetry.V4) :
+    (E8Substrate.ChannelSymmetry.refl r y 0 ≠ 0) ↔ (y 0 ≠ 0) := by
   rw [colour_root_keeps_axis r hr y]
 
 end PMFlavor.MassTermLaw

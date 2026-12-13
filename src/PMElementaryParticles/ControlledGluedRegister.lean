@@ -1,8 +1,8 @@
-import PMAction.GenerationWalls
+import E8Action.GenerationWalls
 import PMKAutomaton.Interface
 import PMElementaryParticles.ProtocolInventory
-import PMConstants.ChannelOccupancy
-import PMConstants.SectorLinks
+import E8Constants.ChannelOccupancy
+import E8Constants.SectorLinks
 
 /-!
 # The glued register with wall-controlled weak refresh
@@ -24,7 +24,7 @@ dynamical rule.
 
 namespace PMElementaryParticles.ControlledGluedRegister
 
-open GluedRegister ProtocolInventory PMConstants.PacketGaugeActions
+open GluedRegister ProtocolInventory E8Constants.PacketGaugeActions
 
 /-- The signed axis in the vector frame, with axis zero reserved for leptons. -/
 def labelIndex : Channels → Fin 8
@@ -70,33 +70,33 @@ theorem eq_opposite_iff (c d : Channels) :
 /-- The crossing convention preserves electric charge. Each static-to-active
 pair differs by one unit of hypercharge (three units in the packet tag). -/
 theorem opposite_hypercharge_step : ∀ c : Channels, active c = false →
-    PMConstants.ChannelOccupancy.hyperchargeThirds c -
-      PMConstants.ChannelOccupancy.hyperchargeThirds (opposite c) =
+    E8Constants.ChannelOccupancy.hyperchargeThirds c -
+      E8Constants.ChannelOccupancy.hyperchargeThirds (opposite c) =
         if (labelIndex c).val % 2 = 0 then (3 : ℤ) else -3 := by
   decide +kernel
 
 /-- The glued endpoint charge difference matches the existing Paper III
 scalar link or its conjugate, including the neutral pair. -/
 theorem opposite_scalar_link (c : Channels) (hc : active c = false)
-    (h : ℚ) (hlink : PMConstants.SectorLinks.OneLink PMConstants.CarrierRepresentation.carrierStandard h) :
-    (PMConstants.ChannelOccupancy.hyperchargeThirds c : ℚ) / 3 -
-      (PMConstants.ChannelOccupancy.hyperchargeThirds (opposite c) : ℚ) / 3 =
+    (h : ℚ) (hlink : E8Constants.SectorLinks.OneLink E8Constants.CarrierRepresentation.carrierStandard h) :
+    (E8Constants.ChannelOccupancy.hyperchargeThirds c : ℚ) / 3 -
+      (E8Constants.ChannelOccupancy.hyperchargeThirds (opposite c) : ℚ) / 3 =
         if (labelIndex c).val % 2 = 0 then h else -h := by
   have hh : h = 1 := by
-    have hstd := PMConstants.SectorLinks.standard_links
-    unfold PMConstants.SectorLinks.OneLink at hlink
+    have hstd := E8Constants.SectorLinks.standard_links
+    unfold E8Constants.SectorLinks.OneLink at hlink
     exact (congrArg Prod.fst (hstd.symm.trans hlink)).symm
   subst h
   have hd := opposite_hypercharge_step c hc
   by_cases he : (labelIndex c).val % 2 = 0
   · rw [ite_eq_left he] at hd ⊢
-    have hr : (PMConstants.ChannelOccupancy.hyperchargeThirds c : ℚ) -
-        (PMConstants.ChannelOccupancy.hyperchargeThirds (opposite c) : ℚ) = 3 := by
+    have hr : (E8Constants.ChannelOccupancy.hyperchargeThirds c : ℚ) -
+        (E8Constants.ChannelOccupancy.hyperchargeThirds (opposite c) : ℚ) = 3 := by
       exact_mod_cast hd
     linarith
   · rw [ite_eq_right he] at hd ⊢
-    have hr : (PMConstants.ChannelOccupancy.hyperchargeThirds c : ℚ) -
-        (PMConstants.ChannelOccupancy.hyperchargeThirds (opposite c) : ℚ) = -3 := by
+    have hr : (E8Constants.ChannelOccupancy.hyperchargeThirds c : ℚ) -
+        (E8Constants.ChannelOccupancy.hyperchargeThirds (opposite c) : ℚ) = -3 := by
       exact_mod_cast hd
     linarith
 
@@ -125,7 +125,7 @@ theorem frame_class_unique : ∀ (x y : Fin 3) (a b : Fin 8),
 
 /-- The EP wall/class readout is the canonical incidence chart with its
 arguments transposed. Its existing active/static convention is unchanged. -/
-def wallClass (g : Fin 3) (b : Bool) : Fin 3 := PMAction.GenerationWalls.omitted b g
+def wallClass (g : Fin 3) (b : Bool) : Fin 3 := E8Action.GenerationWalls.omitted b g
 
 theorem wallClass_injective : ∀ g : Fin 3, Function.Injective (wallClass g) := by
   decide +kernel
@@ -191,7 +191,7 @@ theorem encode_weak (g : Fin 3) (c : Channels) (amp : Fin 8) :
 /-- Colour permutations in each class use the conjugate of the vector-frame action. -/
 def colour (x : Fin 3) (a b : Fin 3) (w : Wt) : Wt :=
   transport x (transport (-x) w ∘ Equiv.swap
-    (PMConstants.CarrierActions.colourAxis a) (PMConstants.CarrierActions.colourAxis b))
+    (E8Constants.CarrierActions.colourAxis a) (E8Constants.CarrierActions.colourAxis b))
 
 theorem colour_label : ∀ (x : Fin 3) (a b : Fin 3) (c : Channels),
     frame x (labelIndex (permuteColour a b c)) = colour x a b (frame x (labelIndex c)) := by
@@ -272,7 +272,7 @@ theorem crossing_encode (g : Fin 3) (c : Channels) (amp : Fin 8) (hc : active c 
     crossing (encode g c amp) = encode g (opposite c) amp := by
   have hop : active (opposite c) = true := by rw [opposite_active, hc]; rfl
   have hx : g + 1 + 1 = g - 1 := by revert g; decide +kernel
-  simp [encode, place, crossing, hc, hop, wallClass, PMAction.GenerationWalls.omitted, opposite_label, frame_succ, hx]
+  simp [encode, place, crossing, hc, hop, wallClass, E8Action.GenerationWalls.omitted, opposite_label, frame_succ, hx]
 
 theorem runCrossing_encode (g : Fin 3) (c : Channels) (amp : Fin 8)
     (hc : active c = false) :

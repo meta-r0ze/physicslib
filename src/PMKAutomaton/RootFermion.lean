@@ -1,8 +1,8 @@
 import PMKAutomaton.FixedWalk
-import PMAction.NativeExternal
-import PMAction.SpatialContinuum
-import PMAction.LeadingLog
-import PMAction.RealEmission
+import E8Action.NativeExternal
+import E8Action.SpatialContinuum
+import E8Action.LeadingLog
+import E8Action.RealEmission
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
@@ -37,7 +37,7 @@ fixed rates (`FixedWalk.fixedRates`). This module gives what the decay uses, fro
 
 noncomputable section
 namespace PMKAutomaton.RootFermion
-open Matrix PMAction ConcreteFermion PMKAutomaton.WilsonRoots Filter Topology
+open Matrix E8Action ConcreteFermion PMKAutomaton.WilsonRoots Filter Topology
 
 /-- **The kinetic vector in closed form.** -/
 theorem vector_root (a k : Fin 3 → ℝ) (j : Fin 3) :

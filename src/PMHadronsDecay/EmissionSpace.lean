@@ -1,5 +1,5 @@
 import PMHadronsDecay.EmissionScale
-import PMSubstrate.PersistenceCounts
+import E8Substrate.PersistenceCounts
 import Mathlib.Tactic
 
 /-! **Construction (step 1 of the emission space).**
@@ -44,7 +44,7 @@ the carrier's `σ` directions probably needs the cone in more than one direction
 
 namespace PMHadronsDecay.EmissionSpace
 open PMHadrons
-open Finset PMSubstrate.E8Values
+open Finset E8Substrate.E8Values
 
 /-- The one-cycle causal cone: events `(t, x)` with `t < Δ`, `|x| ≤ t`. -/
 def cone : Finset (Σ _t : ℕ, ℤ) :=
@@ -54,7 +54,7 @@ def cone : Finset (Σ _t : ℕ, ℤ) :=
 theorem cone_card : cone.card = Delta ^ 2 := by
   unfold cone
   rw [card_sigma]
-  exact PMSubstrate.PersistenceCounts.causal_cone_card Delta
+  exact E8Substrate.PersistenceCounts.causal_cone_card Delta
 
 /-- Boundary phases of the `Δ`-cycle that survive the boundary gap `χ`. -/
 def survivingPhases : Finset (Fin Delta) :=

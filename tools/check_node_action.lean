@@ -21,7 +21,7 @@ example : OperationalClock.demand 1 (Fintype.card Unit) (1 / (1 : ℝ)) = 1 := b
     (by intro n; rfl) (by intro n; norm_num)
   simpa using h
 
-open PMSubstrate.E8Values PMKAutomaton.NodeAction
+open E8Substrate.E8Values PMKAutomaton.NodeAction
 
 def refresh : Fin Delta → Bool := fun _ => false
 def returningWord : Fin Delta → List (TickRegistration.Step Unit Bool) :=

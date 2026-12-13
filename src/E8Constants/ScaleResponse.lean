@@ -1,0 +1,64 @@
+import E8Constants.ScaleConsistency
+
+/-!
+# What a derived interface factor must contain
+
+`ScaleConsistency` showed the W/Z readouts need one interface factor `1.0362 < k < 1.0365`
+on `α`. This module asks what kind of response can supply it.
+
+* `scale_homogeneous_log`: if a species' response to a probe scale is additive over scale
+  ratios (homogeneity in scale: each factor of scale contributes the same) and continuous,
+  it is `κ · log` of the scale ratio. One coefficient per species is the whole freedom.
+* `zpole_screening_overshoots`: the calculator's Z-pole coupling
+  `α⁻¹(1 − Δα) − η`, with the comparison input from e8p, gives `k > 1.07`.
+  Pure screening at the Z pole is therefore not the interface coupling.
+* `antiscreening_required`: writing `1/k = 1 − Δα + X`, the same inputs force
+  `0.0236 < X < 0.0242`. A positive term of opposite sign to screening is required.
+
+`Δα` is a labelled comparison input, not a derived number. Deriving the screening
+coefficient and the opposite-sign term from the substrate is the remaining obligation.
+
+The measured comparison proofs are in `tools/e8p/E8PConstants/E8Constants/ScaleComparisons.lean`.
+-/
+
+noncomputable section
+namespace E8Constants.ScaleResponse
+open E8Constants ElectroweakE8 CertifiedConstants
+
+/-! ## Scale homogeneity forces logarithmic response -/
+
+theorem scale_homogeneous_log (f : ℝ → ℝ)
+    (hmul : ∀ x y, 0 < x → 0 < y → f (x*y) = f x + f y)
+    (hcont : ContinuousOn f (Set.Ioi 0)) :
+    ∀ x, 0 < x → f x = f (Real.exp 1) * Real.log x := by
+  have h1 : f 1 = 0 := by
+    have := hmul 1 1 one_pos one_pos; simp at this; linarith
+  let g : ℝ →+ ℝ :=
+    { toFun := fun t => f (Real.exp t)
+      map_zero' := by simp [h1]
+      map_add' := fun s t => by
+        simp only [Real.exp_add]; exact hmul _ _ (Real.exp_pos s) (Real.exp_pos t) }
+  have hg : Continuous g :=
+    hcont.comp_continuous Real.continuous_exp (fun t => Real.exp_pos t)
+  have hlin : ∀ t, g t = t * g 1 := by
+    intro t
+    have := (g.toRealLinearMap hg).map_smul t 1
+    simpa [smul_eq_mul] using this
+  intro x hx
+  have := hlin (Real.log x)
+  simp only [g, AddMonoidHom.coe_mk, ZeroHom.coe_mk, Real.exp_log hx] at this
+  rw [this, mul_comm]
+
+/-! ## The Z-pole coupling is not the interface coupling -/
+
+def zpoleInverse (dα : ℝ) : ℝ := (1/E8Substrate.causalCoupling) * (1 - dα) - overhead
+def zpoleFactor (dα : ℝ) : ℝ := (1/E8Substrate.causalCoupling) / zpoleInverse dα
+
+lemma inv_alpha_bounds : (137.0359992 : ℝ) < 1/E8Substrate.causalCoupling ∧ 1/E8Substrate.causalCoupling < 137.0359993 := by
+  have h := E8Substrate.geometricIndex_bounds
+  have hi : 1/E8Substrate.causalCoupling = E8Substrate.geometricIndex := by simp [E8Substrate.causalCoupling]
+  rw [hi]; constructor <;> linarith [h.1, h.2]
+
+/-! ## An opposite-sign term is required -/
+
+end E8Constants.ScaleResponse

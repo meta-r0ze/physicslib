@@ -1,7 +1,7 @@
 import PMFlavor.HalfTurnMixing
 import PMFlavor.CKM
 import PersistenceMechanics.CapacityPartitioning
-import PMSubstrate.E8Values
+import E8Substrate.E8Values
 
 /-!
 # Shares over the type-preserving quark channels
@@ -16,14 +16,14 @@ half-turn shares.
 
 noncomputable section
 namespace PMHadronConstants.ChannelShares
-open PMSubstrate.E8Values
+open E8Substrate.E8Values
 
 /-- The type-preserving quark channels: 6 colour carriers plus 8 spinor carriers. -/
 def quarkChannels : ℕ := 14
 
 theorem quarkChannels_count :
-    (Finset.univ.filter fun v => PMConstants.CarrierRepresentation.onLepton v = false).card
-      + Fintype.card (PMAction.CarrierEvents.Carrier 1) = quarkChannels := by
+    (Finset.univ.filter fun v => E8Constants.CarrierRepresentation.onLepton v = false).card
+      + Fintype.card (E8Action.CarrierEvents.Carrier 1) = quarkChannels := by
   simpa [quarkChannels] using PMFlavor.HalfTurnMixing.quark_channels
 
 theorem quarkChannels_eq : (quarkChannels : ℝ) = (nu : ℝ) - (chi : ℝ) := by

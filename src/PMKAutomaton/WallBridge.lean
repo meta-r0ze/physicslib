@@ -1,11 +1,11 @@
 import PMKAutomaton.SpinRootFamily
-import PMAction.WallExchange
-import PMAction.WallRest
+import E8Action.WallExchange
+import E8Action.WallRest
 
 /-!
 # Projector links, the domain-wall generator, and the remaining stabilizer test
 
-PMAction.WallRest owns the generic local-link and scaled-Hamiltonian algebra.
+E8Action.WallRest owns the generic local-link and scaled-Hamiltonian algebra.
 This module supplies the E8 root-stabilizer test and orbit-rate bridge.
 
 Root-link admission now requires Pi = c*c-adjoint+c-adjoint*c to be a
@@ -40,7 +40,7 @@ kinetic law, occupied mode, schedule and calibration remain open.
 -/
 noncomputable section
 namespace PMKAutomaton.WallBridge
-open Matrix PMAction ConcreteFermion SpinRootFamily WallRest
+open Matrix E8Action ConcreteFermion SpinRootFamily WallRest
 
 /-- The three orbit rates only weight one common generator in this member. -/
 theorem constant_rest (a : Fin 3 → ℝ) (t : ℝ) :
@@ -80,7 +80,7 @@ theorem directed_conjugation (p : AlignedSpinLift.PositiveCover) :
   have hp : p.val.2.val*DomainWallSpectrum.plus gamma =
       (if AlignedSpinLift.chiralityGrade p then DomainWallSpectrum.minus gamma else DomainWallSpectrum.plus gamma)*p.val.2.val := by
     cases h : AlignedSpinLift.chiralityGrade p <;>
-      simp [AlignedSpinLift.HasGrade, h, PMAction.WallRest.gradeSign] at hu <;>
+      simp [AlignedSpinLift.HasGrade, h, E8Action.WallRest.gradeSign] at hu <;>
       simp [DomainWallSpectrum.plus, DomainWallSpectrum.minus, mul_add, add_mul,
         sub_eq_add_neg, smul_add, hu]
   have hb := AlignedSpinLift.cover_fixes_beta p
@@ -92,10 +92,10 @@ theorem directed_conjugation (p : AlignedSpinLift.PositiveCover) :
     cases AlignedSpinLift.chiralityGrade p <;>
       simp [DomainWallSpectrum.back, Matrix.mul_assoc]
   have hr : p.val.2.val*p.val.2.valᴴ=1 := p.val.2.property.2
-  change PMAction.WallRest.gradedMatrix (AlignedSpinLift.chiralityGrade p) p.val.2.val *
-    WallRest.domainLink * (PMAction.WallRest.gradedMatrix (AlignedSpinLift.chiralityGrade p) p.val.2.val)ᴴ = _
+  change E8Action.WallRest.gradedMatrix (AlignedSpinLift.chiralityGrade p) p.val.2.val *
+    WallRest.domainLink * (E8Action.WallRest.gradedMatrix (AlignedSpinLift.chiralityGrade p) p.val.2.val)ᴴ = _
   cases h : AlignedSpinLift.chiralityGrade p <;> simp [h] at hh <;>
-    simp [PMAction.WallRest.gradedMatrix, WallRest.domainLink, fromBlocks_conjTranspose,
+    simp [E8Action.WallRest.gradedMatrix, WallRest.domainLink, fromBlocks_conjTranspose,
       fromBlocks_multiply, hh, Matrix.mul_assoc, hr,
       WallRest.hop_pair_admissible.2.1]
 

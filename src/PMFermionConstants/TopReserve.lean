@@ -10,11 +10,11 @@ interface (`MassInterface.coupling_bounds`; Rule 3). Both settings of the B rese
 excluded by the data (FC TODO, e8p `TopReserve`), so the reserve has another source. This module
 writes the cell reading in E8 terms.
 
-* The record's grid is `D × Δ` cells, direction by tick (`PMConstants.General.ReferenceCapacity.Grid`,
+* The record's grid is `D × Δ` cells, direction by tick (`E8Constants.General.ReferenceCapacity.Grid`,
   `ColourRecord.grid_card`: 172).
 * A colour read takes one root update, one tick (`TopReading.colourReadTime = 1/Δ`); at that tick it
   uses one cell per direction (`readCells`, `readCells_card`).
-* The time direction carries no event (the event law, `PMConstants.VevEvent.time_never_fires`;
+* The time direction carries no event (the event law, `E8Constants.VevEvent.time_never_fires`;
   the same law gives the dressing's and the reactor's three spatial outlets), so the read's events
   are its `D − 1` spatial cells (`spatialReadCells_card`).
 * Colour never reads the t (`TopReading.top_unread`), so those cells are never transmitted:
@@ -23,7 +23,7 @@ writes the cell reading in E8 terms.
 **Why the unfired cells reflect (`CellLedger` below).** The interface load is spread evenly over the
 grid (Closure, `PersistenceMechanics.EventCount.prob`). A cell allocated to an event passes its load
 on only when the event fires (Toll counts every transition as an event; no event, no advance,
-`PMConstants.DepthEvents.no_event_no_advance`); a cell allocated to no event is plain payload. Rule 3
+`E8Constants.DepthEvents.no_event_no_advance`); a cell allocated to no event is plain payload. Rule 3
 keeps every load (`PersistenceMechanics.ImpedanceMatching.ledger`: reflection is not erasure), so
 an allocated cell whose event never fires is reflected (`ledger`). A coloured record allocates its
 read tick's spatial cells to the colour read; a read row fires them (`read_row_reflects_none`); the
@@ -39,9 +39,9 @@ e8p `TopReserve.three_cells_fit` compares `y² = 169/172` with the measured mass
 -/
 
 namespace PMFermionConstants.TopReserve
-open PMSubstrate.E8Values
+open E8Substrate.E8Values
 
-abbrev Grid := PMConstants.General.ReferenceCapacity.Grid
+abbrev Grid := E8Constants.General.ReferenceCapacity.Grid
 
 /-- The cells one colour read uses: every direction at its one tick. -/
 def readCells (t : Fin Delta) : Finset Grid := Finset.univ.filter fun c => c.2 = t
@@ -62,7 +62,7 @@ theorem spatialReadCells_card (t : Fin Delta) : (spatialReadCells t).card = 3 :=
 theorem reserve_eq (t : Fin Delta) :
     ((spatialReadCells t).card : ℝ) / (Fintype.card Grid : ℝ) = 3 / 172 := by
   rw [spatialReadCells_card]
-  norm_num [Grid, PMConstants.General.ReferenceCapacity.Grid, Delta_eq]
+  norm_num [Grid, E8Constants.General.ReferenceCapacity.Grid, Delta_eq]
 
 /-- **The transmitted share is `169/172`.** -/
 theorem transmitted_eq (t : Fin Delta) :
@@ -86,7 +86,7 @@ theorem ledger (alloc fired : Finset Grid) : reflected alloc fired + transmitted
   rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ]
   have h : (alloc \ fired).card ≤ Fintype.card Grid := Finset.card_le_univ _
   have hne : (Fintype.card Grid : ℝ) ≠ 0 := by
-    norm_num [Grid, PMConstants.General.ReferenceCapacity.Grid, Delta_eq]
+    norm_num [Grid, E8Constants.General.ReferenceCapacity.Grid, Delta_eq]
   rw [Nat.cast_sub h]
   field_simp
   ring

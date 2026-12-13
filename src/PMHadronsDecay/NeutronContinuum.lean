@@ -167,7 +167,7 @@ theorem neutronNorm_bounds : (0.9711723 : ℝ) < neutronNorm ∧ neutronNorm < 0
 
 /-- Lifetime in seconds for a normalized phase-space factor `x = neutronNorm · f`. -/
 def secondsOf (x : ℝ) : ℝ :=
-  2 * (PhysicalUnits.electronTime * Real.pi ^ 3) / ((PMConstants.Values.fermi 1) ^ 2 * x)
+  2 * (PhysicalUnits.electronTime * Real.pi ^ 3) / ((E8Constants.Values.fermi 1) ^ 2 * x)
 
 /-- `1 + 3 g_A²` with the dressed `g_A`. -/
 def axialFactor : ℝ := 1 + 3 * PionCloud.gA ^ 2
@@ -187,15 +187,15 @@ def neutronLifetimeContinuumSeconds : ℝ := neutronContinuumSeconds neutronPhas
 
 /-- The same with the Fermi factor's leading term, `f + πα ∫E²(E₀−E)²`. -/
 def neutronLifetimeContinuumCoulombSeconds : ℝ :=
-  neutronContinuumSeconds (neutronPhaseSpace + Real.pi * PMConstants.Values.alpha * neutronCoulombLinear)
+  neutronContinuumSeconds (neutronPhaseSpace + Real.pi * E8Constants.Values.alpha * neutronCoulombLinear)
 
 /-- **The rate is `G_F² q²|V_ud|²(1 + Δ_R^V)(1+3g_A²) f/(2π³)`** with the dressed `g_A`
 (`PionCloud.gA`): the `2` of `2π³`. -/
 theorem neutronContinuum_rate (f : ℝ) (hf : f ≠ 0) :
     neutronContinuumSeconds f = PhysicalUnits.electronTime /
-      ((PMConstants.Values.fermi 1) ^ 2 * neutronNorm *
+      ((E8Constants.Values.fermi 1) ^ 2 * neutronNorm *
         (1 + 3 * PionCloud.gA ^ 2) * f / (2 * Real.pi ^ 3)) := by
-  have hG : (PMConstants.Values.fermi 1) ≠ 0 := PMElementaryParticles.Values.fermiME_pos.ne'
+  have hG : (E8Constants.Values.fermi 1) ≠ 0 := PMElementaryParticles.Values.fermiME_pos.ne'
   have hpi : Real.pi ≠ 0 := Real.pi_pos.ne'
   have hN : neutronNorm ≠ 0 := by linarith [neutronNorm_bounds.1]
   have hA : axialFactor ≠ 0 := by linarith [axialFactor_bounds.1]
@@ -324,15 +324,15 @@ private lemma seconds_bounds {f lo hi a b : ℝ} (hlo : lo < f) (hhi : f < hi) (
     pow_lt_pow_left₀ hpi.1 (by norm_num) (by norm_num)
   have hpi2 : Real.pi ^ 3 < (3.14159265358979323847 : ℝ) ^ 3 :=
     pow_lt_pow_left₀ hpi.2 Real.pi_pos.le (by norm_num)
-  have hG1 : (3.0456453e-12 : ℝ) ^ 2 < (PMConstants.Values.fermi 1) ^ 2 :=
+  have hG1 : (3.0456453e-12 : ℝ) ^ 2 < (E8Constants.Values.fermi 1) ^ 2 :=
     pow_lt_pow_left₀ hG.1 (by norm_num) (by norm_num)
-  have hG2 : (PMConstants.Values.fermi 1) ^ 2 < (3.0456507e-12 : ℝ) ^ 2 :=
+  have hG2 : (E8Constants.Values.fermi 1) ^ 2 < (3.0456507e-12 : ℝ) ^ 2 :=
     pow_lt_pow_left₀ hG.2 (by linarith) (by norm_num)
   have hA1 := mul_lt_mul'' he.1 hpi1 (by norm_num) (by norm_num)
   have hA2 := mul_lt_mul'' he.2 hpi2 (by linarith) (by positivity)
   have hB1 := mul_lt_mul'' hG1 hlo (by norm_num) hl.le
   have hB2 := mul_lt_mul'' hG2 hhi (by positivity) (by linarith)
-  have hB0 : 0 < (PMConstants.Values.fermi 1) ^ 2 * f := lt_trans (by positivity) hB1
+  have hB0 : 0 < (E8Constants.Values.fermi 1) ^ 2 * f := lt_trans (by positivity) hB1
   have hka := mul_le_mul_of_nonneg_left hB2.le ha0
   have hkb := mul_le_mul_of_nonneg_left hB1.le hb0
   unfold secondsOf
@@ -369,8 +369,8 @@ theorem neutronLifetimeContinuumCoulombSeconds_bounds :
     (mul_nonneg Real.pi_pos.le (by linarith)) (by linarith)
   obtain ⟨n1, n2⟩ := neutronNorm_bounds
   have hf1 : (1.6360988 + 3.14159265358979323846 * 0.007297352562 * 2.3922138 : ℝ) <
-      neutronPhaseSpace + Real.pi * PMConstants.Values.alpha * neutronCoulombLinear := by linarith
-  have hf2 : neutronPhaseSpace + Real.pi * PMConstants.Values.alpha * neutronCoulombLinear <
+      neutronPhaseSpace + Real.pi * E8Constants.Values.alpha * neutronCoulombLinear := by linarith
+  have hf2 : neutronPhaseSpace + Real.pi * E8Constants.Values.alpha * neutronCoulombLinear <
       (1.6360997 + 3.14159265358979323847 * 0.007297352563 * 2.3922145 : ℝ) := by linarith
   obtain ⟨g1, g2⟩ := axialFactor_bounds
   have hna1 := mul_lt_mul'' n1 g1 (by norm_num) (by norm_num)

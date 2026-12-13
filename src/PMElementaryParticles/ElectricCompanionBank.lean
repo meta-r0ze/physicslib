@@ -17,8 +17,8 @@ and duration of the word remain inputs.
 noncomputable section
 namespace PMElementaryParticles.ElectricCompanionBank
 
-open Matrix PMAction CarrierEvents
-open PMConstants.PacketGaugeActions
+open Matrix E8Action CarrierEvents
+open E8Constants.PacketGaugeActions
 
 open PMKAutomaton.CarrierTriality
 

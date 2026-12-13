@@ -22,7 +22,7 @@ composite, the level where owners exist.
   "own record" in the place of "on the lepton axis". `quark_two`, `antiquark_two`, `lepton_one`.
 
 * `event_probability`: the owner crosses at the runner's weight. The node prices a crossing by no
-  internal label (Closure, `PMConstants.HandoffAdmittance.closure_one_price`), so every record the
+  internal label (Closure, `E8Constants.HandoffAdmittance.closure_one_price`), so every record the
   event moves crosses with one weight `G`; the crossings are independent (as in
   `HandoffAdmittance.direct_crossing_prob`), so the event has probability `G ^ n`.
   `coloured_event_probability`: `G²` for a coloured constituent, `colourless_event_probability`: `G`.
@@ -83,7 +83,7 @@ theorem quark_two (c : Fin 3) : eventPassages (Composite.u c) = 2 ∧
   fin_cases c <;> decide +kernel
 
 /-- Every lepton channel object, of any generation and sign, moves one record. -/
-theorem lepton_one (anti : Bool) (g : PMSubstrate.Generation) (s : Fin 2) :
+theorem lepton_one (anti : Bool) (g : E8Substrate.Generation) (s : Fin 2) :
     eventPassages (.inl (anti, g, .inr (.inr (.inl s)))) = 1 ∧
       eventPassages (.inl (anti, g, .inr (.inr (.inr s)))) = 1 := by
   constructor <;>
@@ -98,7 +98,7 @@ theorem event_probability {L : Type*} [DecidableEq L] (weight : L → ℝ)
   | nil => simp
   | cons x xs ih =>
     simp only [List.map_cons, List.prod_cons, List.length_cons, pow_succ]
-    rw [PMConstants.HandoffAdmittance.closure_one_price weight hsym x runner, ih]
+    rw [E8Constants.HandoffAdmittance.closure_one_price weight hsym x runner, ih]
     ring
 
 /-- **A coloured constituent's event has probability `G²`.** -/

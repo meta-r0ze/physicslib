@@ -1,6 +1,6 @@
 import PMFermionConstants.RowTemplate
 import Mathlib.Analysis.Real.Pi.Bounds
-import PMSubstrate.Descartes
+import E8Substrate.Descartes
 /-!
 # The light pair holds its composite's boundary covering
 
@@ -31,7 +31,7 @@ The reading leaves every existing row unchanged. Its one sharp consequence is th
 ratio: with `(u + d)/2 = pi chi`, `s_over_mud` gives `ms/mud = 27.220` (FLAG 2024: `27.23(10)`).
 
 **The split (reading `ClosureByDown`).** Closing a sphere takes `chi` full turns
-(`PMSubstrate.Descartes.sphere_two_turns`). d closes on both time orientations, `chi` of them; u on
+(`E8Substrate.Descartes.sphere_two_turns`). d closes on both time orientations, `chi` of them; u on
 one (`MassHop.closing_time_steps`). The counts agree (`down_orientations_are_turns`); the reading is
 one full turn per closing orientation, so d closes the sphere. This is proved from the lattice:
 d's closing orientations are both time orientations, so d runs every boundary stream, and each run
@@ -53,7 +53,7 @@ the runner and the owner (`CorrectionsII.SplitPricing`).
 
 noncomputable section
 namespace PMFermionConstants.LightPair
-open PMSubstrate PMSubstrate.E8Values RowTemplate CorrectionsII
+open E8Substrate E8Substrate.E8Values RowTemplate CorrectionsII
 
 /-- The light pair's covering: two spin-half covers of the composite's sphere. -/
 def pairCovering : ℝ := 2 * Real.pi * chi
@@ -141,14 +141,14 @@ theorem pair_split {dPair dWhole : ℝ} {pair whole : PersistenceMechanics.Ledge
 /-! ## d's closing orientations are the sphere's turns -/
 
 /-- **d has as many closing time orientations as the sphere has full turns to close.** Closing a
-`chi = 2` surface takes two full turns for any triangulation (`PMSubstrate.Descartes.sphere_two_turns`);
+`chi = 2` surface takes two full turns for any triangulation (`E8Substrate.Descartes.sphere_two_turns`);
 d closes on both time orientations, `chi` of them (`MassHop.closing_time_steps`). `ClosureByDown`
 reads this equality of counts as one turn per orientation. -/
-theorem down_orientations_are_turns {V F E : ℕ} (T : PMSubstrate.Descartes.Triangulation V F)
+theorem down_orientations_are_turns {V F E : ℕ} (T : E8Substrate.Descartes.Triangulation V F)
     (hE : 3 * F = 2 * E) (hχ : (V : ℝ) - E + F = 2) (c : Fin 3) :
-    (∑ v, PMSubstrate.Descartes.defect T v) / (2 * Real.pi) =
+    (∑ v, E8Substrate.Descartes.defect T v) / (2 * Real.pi) =
       (MassHop.closingTimeSteps 1 (.inl (c, 1)) (.inr (.inl (c, 1))) : ℝ) := by
-  rw [PMSubstrate.Descartes.sphere_two_turns T hE hχ, (MassHop.closing_time_steps c).2.1, chi_eq]
+  rw [E8Substrate.Descartes.sphere_two_turns T hE hχ, (MassHop.closing_time_steps c).2.1, chi_eq]
   norm_num
 
 /-! ## d runs every boundary stream; u runs one inside it -/
@@ -158,7 +158,7 @@ theorem down_orientations_are_turns {V F E : ℕ} (T : PMSubstrate.Descartes.Tri
 orientations are the boundary wires (`RowTemplate.boundary_wires_are_time`), whose orientations the
 walk's direction reads (`Coefficients.hop_orientation_native`). Every result below holds for every
 such `e`. -/
-def runStreams (e : Bool ≃ BoundaryInterface.Stream) (cL cR : PMConstants.PacketGaugeActions.Channels) :
+def runStreams (e : Bool ≃ BoundaryInterface.Stream) (cL cR : E8Constants.PacketGaugeActions.Channels) :
     Finset BoundaryInterface.Stream :=
   (MassHop.closingOrientations 1 cL cR).map e.toEmbedding
 
@@ -182,7 +182,7 @@ theorem down_runs_every_stream (e : Bool ≃ BoundaryInterface.Stream) (c : Fin 
 
 /-- **d's streams close the sphere.** A run stream turns once, `2 pi`, per double cover (two
 refreshes: `BoundaryInterface.wall_double_cover`, `streamPrice` per refresh). d runs every stream,
-so it carries `chi` full turns: the closure of the sphere (`PMSubstrate.Descartes.sphere_two_turns`,
+so it carries `chi` full turns: the closure of the sphere (`E8Substrate.Descartes.sphere_two_turns`,
 `down_orientations_are_turns`), `2 pi chi`, the pair covering. -/
 theorem down_streams_close (e : Bool ≃ BoundaryInterface.Stream) (c : Fin 3) :
     ∑ s ∈ runStreams e (.inl (c,1)) (.inr (.inl (c,1))), 2 * BoundaryInterface.streamPrice s =

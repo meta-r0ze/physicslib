@@ -168,8 +168,8 @@ belong in `tools/` or `e8p`, not in new source constants.
 ## Coverage and limits
 
 All 28 Lean files in the two library directories are reachable from `PMHadrons` and
-`PMHadronConstants`. Their project import closure includes PersistenceMechanics, PMSubstrate,
-PMAction, PMConstants, PMKAutomaton, PMElementaryParticles, PMFermionConstants and PMFlavor.
+`PMHadronConstants`. Their project import closure includes PersistenceMechanics, E8Substrate,
+E8Action, E8Constants, PMKAutomaton, PMElementaryParticles, PMFermionConstants and PMFlavor.
 The review traces the interfaces and physical identifications above; it is not a new proof of
 every upstream result or a whole-tree kernel/dependency audit. Source import closure is checked
 by the diagnostic. Only targeted Lean checks are run for the changes.

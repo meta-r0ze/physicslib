@@ -14,7 +14,7 @@ example {E P Q G : Type*} [NormedAddCommGroup E] {n : ℕ}
 
 -- The corrected pi0 allocation conserves the existing mass budget.
 example : 2 * PMHadrons.MesonLines.pion0Beta + PMHadrons.MesonLines.pion0Overhead =
-    PMHadrons.CompositeMasses.pion0 / (PMSubstrate.E8Values.Delta : ℝ) :=
+    PMHadrons.CompositeMasses.pion0 / (E8Substrate.E8Values.Delta : ℝ) :=
   PMHadrons.MesonLines.pion0_phase_partition
 
 -- Canonical spin count preserves the proposed nucleon and Delta values.
@@ -28,7 +28,7 @@ example : PMHadrons.NucleonLedger.spinOccupation 3 =
 
 open Lean Elab Command in
 run_cmd do
-  if (← getEnv).contains `PMAction.PairSubRecord.alignedPairs then
+  if (← getEnv).contains `E8Action.PairSubRecord.alignedPairs then
     throwError "retired duplicate alignment definition remains in the import closure"
 
 #print axioms PersistenceMechanics.Execution.CompositeExecution.total_demand_le_capacity

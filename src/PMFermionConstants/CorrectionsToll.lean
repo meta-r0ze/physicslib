@@ -9,9 +9,9 @@ coordinates (`couplingLabels`), `sigma + chi = 7` for a lepton (`coupling_label_
 noncomputable section
 namespace PMFermionConstants.Corrections
 open PMElementaryParticles
-open PMConstants.PacketGaugeActions
-open Finset PMSubstrate PMSubstrate.E8Values SectorCurrency
-open PMConstants.RegulatoryLabels
+open E8Constants.PacketGaugeActions
+open Finset E8Substrate E8Substrate.E8Values SectorCurrency
+open E8Constants.RegulatoryLabels
 
 /-- Template values, not joint configurations or held spatial sites. -/
 def couplingLabels : Finset Label :=

@@ -1,7 +1,7 @@
 import PMElementaryParticles.ProtocolInventory
-import PMConstants.GaugeLedgers
-import PMKAutomaton.Machine.ReferenceMaintenance
-import PMKAutomaton.Machine.RefreshSchedule
+import E8Constants.GaugeLedgers
+import E8Action.Machine.ReferenceMaintenance
+import E8Action.Machine.RefreshSchedule
 import PMKAutomaton.Interface
 
 /-! The least refinement of the protocol inventory that predicts the native weak
@@ -9,7 +9,7 @@ refresh. Two successive protocol observations recover the active/static distinct
 The result concerns channel routing over repeated refreshes. -/
 
 namespace PMElementaryParticles.RefreshMap
-open PMConstants.PacketGaugeActions PMElementaryParticles.ProtocolInventory
+open E8Constants.PacketGaugeActions PMElementaryParticles.ProtocolInventory
 
 /-- Inventory information retained before the refresh. -/
 def retained (c : Channels) := (baseProtocol c, active c)
@@ -44,7 +44,7 @@ theorem minimal {S : Type*} (encode : Channels → S) (step : S → S)
     exact (reads _).symm.trans ((congrArg readout hn).trans (reads _))
 
 section Payload
-open PMConstants.GaugeLedgers PMAction.ReferenceMaintenance
+open E8Constants.GaugeLedgers E8Action.ReferenceMaintenance
 
 /-- The inventory channel's address in the existing payload ledger. -/
 def payloadRow (c : Channels) : Res := .payload (channelIndex c)
@@ -97,14 +97,14 @@ theorem marked_payload_return {X : Type*} [DecidableEq X] (o : X) (e : Equiv.Per
     (N : ℕ) (hN : 1 ≤ N) (hclose : (e ^ N) o = o)
     (hmin : ∀ m, 1 ≤ m → m < N → (e ^ m) o ≠ o) (source c : Channels) :
     (∀ t, 1 ≤ t → t ≤ N →
-      (PMAction.RecordSupply.run o e t (markedSupply source) o).1 (payloadRow c) = false) ∧
-    ((PMAction.RecordSupply.run o e (N + 1) (markedSupply source) o).1 (payloadRow c) = true
+      (E8Action.RecordSupply.run o e t (markedSupply source) o).1 (payloadRow c) = false) ∧
+    ((E8Action.RecordSupply.run o e (N + 1) (markedSupply source) o).1 (payloadRow c) = true
       ↔ c = source) := by
   constructor
   · intro t ht htN
-    rw [PMAction.RecordSupply.clean_supply o e (markedSupply source) (fun _ => false) N
+    rw [E8Action.RecordSupply.clean_supply o e (markedSupply source) (fun _ => false) N
       (fun _ _ _ => rfl) hmin t ht htN]
-  · rw [PMAction.RecordSupply.ring_returns o e (markedSupply source) N hN hclose hmin]
+  · rw [E8Action.RecordSupply.ring_returns o e (markedSupply source) N hN hclose hmin]
     change decide (payloadRow c = payloadRow source) = true ↔ c = source
     rw [decide_eq_true_eq]
     exact ⟨fun h => channel_index_bijective.injective (payload_inj h), congrArg payloadRow⟩
@@ -113,8 +113,8 @@ theorem marked_payload_return {X : Type*} [DecidableEq X] (o : X) (e : Equiv.Per
 live payload readout at the repair site. -/
 theorem marked_payload_open {X : Type*} [DecidableEq X] (o : X) (e : Equiv.Perm X)
     (hopen : ∀ m, 1 ≤ m → (e ^ m) o ≠ o) (source c : Channels) (t : ℕ) :
-    (PMAction.RecordSupply.run o e (t + 1) (markedSupply source) o).1 (payloadRow c) = false := by
-  rw [PMAction.RecordSupply.live_at_site o e _ t (fun j _ => hopen (1 + j) (by omega))]
+    (E8Action.RecordSupply.run o e (t + 1) (markedSupply source) o).1 (payloadRow c) = false := by
+  rw [E8Action.RecordSupply.live_at_site o e _ t (fun j _ => hopen (1 + j) (by omega))]
   rfl
 
 /-- Candidate feedback: consult the bit addressed by the incoming channel and
@@ -300,13 +300,13 @@ independently of the channel; feedback samples its new live payload at o. -/
 def streamRoute {X : Type*} [DecidableEq X] (o : X) (e : Equiv.Perm X)
     (s : X → (Res → Bool) × (Res → Bool)) : ℕ → Channels → Channels
   | 0, c => c
-  | n + 1, c => feedback (fun d => (PMAction.RecordSupply.run o e (n+1) s o).1
+  | n + 1, c => feedback (fun d => (E8Action.RecordSupply.run o e (n+1) s o).1
       (payloadRow d)) (streamRoute o e s n c)
 
 /-- A clean readout throughout an interval leaves every route unchanged. -/
 theorem streamRoute_clean {X : Type*} [DecidableEq X] (o : X) (e : Equiv.Perm X)
     (s : X → (Res → Bool) × (Res → Bool)) (n : ℕ)
-    (h : ∀ t, 1 ≤ t → t ≤ n → ∀ d, (PMAction.RecordSupply.run o e t s o).1
+    (h : ∀ t, 1 ≤ t → t ≤ n → ∀ d, (E8Action.RecordSupply.run o e t s o).1
       (payloadRow d) = false) (c : Channels) : streamRoute o e s n c = c := by
   induction n with
   | zero => rfl
@@ -324,13 +324,13 @@ theorem streamRoute_first_return {X : Type*} [DecidableEq X] (o : X) (e : Equiv.
   funext c
   rw [streamRoute, streamRoute_clean o e _ N (fun t ht hn d =>
     (marked_payload_return o e N hN hclose hmin source d).1 t ht hn)]
-  rw [PMAction.RecordSupply.ring_returns o e _ N hN hclose hmin]
+  rw [E8Action.RecordSupply.ring_returns o e _ N hN hclose hmin]
   have hrow (d : Channels) : payloadRow d = payloadRow source ↔ d = source :=
     ⟨fun h => channel_index_bijective.injective (payload_inj h), congrArg payloadRow⟩
   simp [markedSupply, feedback, hrow]
 
 section NativePorts
-open PMAction.NativeReferenceBackground PMAction.NativeCarrierState
+open E8Action.NativeReferenceBackground E8Action.NativeCarrierState
 variable {X : Type*} [DecidableEq X]
 
 /-- If native configuration values carry inventory channels, the output record
@@ -354,9 +354,9 @@ theorem native_outputs_distinct (o : X) (e : Equiv.Perm X) (s t : Config X Chann
 
 /-- The native port addresses themselves preserve doublet position under
 the exchange. Reading the root permutation as a weak sign flip fails. -/
-theorem repair_root_preserves_position : ∀ v : PMAction.ActualRootRepair.C,
-    PMConstants.CarrierRepresentation.positive (PMAction.ActualRootRepair.root v) =
-      PMConstants.CarrierRepresentation.positive v := by decide +kernel
+theorem repair_root_preserves_position : ∀ v : E8Action.ActualRootRepair.C,
+    E8Constants.CarrierRepresentation.positive (E8Action.ActualRootRepair.root v) =
+      E8Constants.CarrierRepresentation.positive v := by decide +kernel
 
 /-- One fixed reference channel cannot supply the target for the full inventory.
 The two static nonbulk slots remain distinct under every choice of bits. -/
@@ -426,7 +426,7 @@ theorem feedback_position (bits : Channels → Bool) (c : Channels) :
 end NativePorts
 
 section ClockControl
-open PMAction PMConstants.CarrierActions
+open E8Action E8Constants.CarrierActions
 
 /-- A supplied common bit gates the existing antipodal Weyl word on the
 active bank. The other bank passes through. This specifies no pulse duration. -/
@@ -443,29 +443,29 @@ theorem gated_word_matches (b : Bool) (c : Channels) :
 
 /-- Candidate clock coupling: read the library's mask-change bit at each
 phase and use it to gate the complete active-bank word. -/
-def clockRoute (mask : Fin PMSubstrate.E8Values.Delta → Bool) (t : Fin PMSubstrate.E8Values.Delta) : ℕ → Channels → Channels
+def clockRoute (mask : Fin E8Substrate.E8Values.Delta → Bool) (t : Fin E8Substrate.E8Values.Delta) : ℕ → Channels → Channels
   | 0, c => c
-  | n+1, c => feedback (fun _ => ClockControlledRoot.fire mask ((finRotate PMSubstrate.E8Values.Delta)^[n] t))
+  | n+1, c => feedback (fun _ => ClockControlledRoot.fire mask ((finRotate E8Substrate.E8Values.Delta)^[n] t))
       (clockRoute mask t n c)
 
 /-- The cumulative toggle depends only on the initial and final mask values. -/
-theorem clockRoute_endpoints (mask : Fin PMSubstrate.E8Values.Delta → Bool) (t : Fin PMSubstrate.E8Values.Delta) (n : ℕ) (c : Channels) :
+theorem clockRoute_endpoints (mask : Fin E8Substrate.E8Values.Delta → Bool) (t : Fin E8Substrate.E8Values.Delta) (n : ℕ) (c : Channels) :
     clockRoute mask t n c =
-      feedback (fun _ => decide (mask ((finRotate PMSubstrate.E8Values.Delta)^[n] t) ≠ mask t)) c := by
+      feedback (fun _ => decide (mask ((finRotate E8Substrate.E8Values.Delta)^[n] t) ≠ mask t)) c := by
   induction n with
   | zero => simp [clockRoute, feedback]
   | succ n ih =>
     rw [clockRoute, ih, Function.iterate_succ_apply']
     unfold ClockControlledRoot.fire feedback
-    cases mask t <;> cases mask ((finRotate PMSubstrate.E8Values.Delta)^[n] t) <;>
-      cases mask (finRotate PMSubstrate.E8Values.Delta ((finRotate PMSubstrate.E8Values.Delta)^[n] t)) <;> simp [two_ticks]
+    cases mask t <;> cases mask ((finRotate E8Substrate.E8Values.Delta)^[n] t) <;>
+      cases mask (finRotate E8Substrate.E8Values.Delta ((finRotate E8Substrate.E8Values.Delta)^[n] t)) <;> simp [two_ticks]
 
-theorem clockRoute_closes (mask : Fin PMSubstrate.E8Values.Delta → Bool) (t : Fin PMSubstrate.E8Values.Delta) (c : Channels) :
-    clockRoute mask t PMSubstrate.E8Values.Delta c = c := by
+theorem clockRoute_closes (mask : Fin E8Substrate.E8Values.Delta → Bool) (t : Fin E8Substrate.E8Values.Delta) (c : Channels) :
+    clockRoute mask t E8Substrate.E8Values.Delta c = c := by
   rw [clockRoute_endpoints, CarrierReferenceCycle.clock_closes t]
   simp [feedback]
 
-open PMSubstrate.Lattices PMAction.SubstrateReflection
+open E8Substrate.Lattices E8Action.SubstrateReflection
 
 /-- In the existing one-phase excursion, let the packet sample the in-band
 record once, after the first tick. The remaining ticks advance only the probe
@@ -473,19 +473,19 @@ and clock. Sampling the record to gate the packet is the coupling premise. -/
 def sampledCycle (z : Lattice) (c : Channels) : ClockControlledRoot.State × Channels :=
   let tick := ClockControlledRoot.update CarrierReferenceCycle.excursionMask
   let atRead := tick (z, 0)
-  (tick^[PMSubstrate.E8Values.Delta - 1] atRead, feedback (fun _ => InBandRootReadout.record atRead.1) c)
+  (tick^[E8Substrate.E8Values.Delta - 1] atRead, feedback (fun _ => InBandRootReadout.record atRead.1) c)
 
 /-- After the cycle the probe and clock return exactly. A clean accumulator
 controls the packet by the parity of its substrate root pairing. -/
 theorem sampledCycle_result (z : Lattice) (hz : InBandRootReadout.record z = false)
     (c : Channels) :
     sampledCycle z c = ((z, 0), feedback (fun _ => MatchedLatticeProbe.outcome root z) c) := by
-  have hc : (ClockControlledRoot.update CarrierReferenceCycle.excursionMask)^[PMSubstrate.E8Values.Delta - 1]
+  have hc : (ClockControlledRoot.update CarrierReferenceCycle.excursionMask)^[E8Substrate.E8Values.Delta - 1]
       (ClockControlledRoot.update CarrierReferenceCycle.excursionMask (z, 0)) = (z, 0) := by
     rw [← Function.iterate_succ_apply,
-      show (PMSubstrate.E8Values.Delta - 1).succ = PMSubstrate.E8Values.Delta from Nat.sub_add_cancel (show (1 : ℕ) ≤ 43 by norm_num)]
+      show (E8Substrate.E8Values.Delta - 1).succ = E8Substrate.E8Values.Delta from Nat.sub_add_cancel (show (1 : ℕ) ≤ 43 by norm_num)]
     exact InBandRootReadout.schedule_closes (z, 0)
-  show ((ClockControlledRoot.update CarrierReferenceCycle.excursionMask)^[PMSubstrate.E8Values.Delta - 1]
+  show ((ClockControlledRoot.update CarrierReferenceCycle.excursionMask)^[E8Substrate.E8Values.Delta - 1]
       (ClockControlledRoot.update CarrierReferenceCycle.excursionMask (z, 0)),
       feedback (fun _ => InBandRootReadout.record
         (ClockControlledRoot.update CarrierReferenceCycle.excursionMask (z, 0)).1) c) = _

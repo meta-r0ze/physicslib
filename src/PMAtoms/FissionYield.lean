@@ -81,7 +81,7 @@ def fissionYieldMeasureScale : ℝ :=
 
 theorem fissionYieldMeasureScale_eq : fissionYieldMeasureScale = 1849 / 9 := by
   unfold fissionYieldMeasureScale
-  norm_num [Δ, D, σ, PMSubstrate.baseline]
+  norm_num [Δ, D, σ, E8Substrate.baseline]
 
 /-- E8 neutron subshell `126 + ν = 142`. -/
 def fissionSubshellN1 : Nat := neutronShell + ν
@@ -91,7 +91,7 @@ def fissionSubshellN2 : Nat := neutronShell + (magic50 - magic28)
 
 theorem fissionSubshellN1_eq : fissionSubshellN1 = 142 := by
   unfold fissionSubshellN1
-  norm_num [neutronShell_eq, ν, PMSubstrate.baseline]
+  norm_num [neutronShell_eq, ν, E8Substrate.baseline]
 
 theorem fissionSubshellN2_eq : fissionSubshellN2 = 148 := by
   unfold fissionSubshellN2

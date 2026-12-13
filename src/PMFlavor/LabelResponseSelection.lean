@@ -1,5 +1,5 @@
-import PMAction.FlavorEvolution
-import PMAction.CommonResponse
+import E8Action.FlavorEvolution
+import E8Action.CommonResponse
 
 /-!
 # What the existing comparison readout can see of flavor mixing
@@ -14,19 +14,19 @@ channels. Neither these weights nor an event price are selected here.
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 namespace PMFlavor.LabelResponseSelection
-open Matrix PMAction
+open Matrix E8Action
 abbrev M := Matrix (Fin 3) (Fin 3) ℂ
 
 def response (U : M) (energy : Fin 3 → ℝ) (t : ℝ) (a : Fin 3) : ℝ :=
-  CommonResponse.stateFlag (PMAction.FlavorEvolution.evolution U energy t) (Pi.single a 1)
+  CommonResponse.stateFlag (E8Action.FlavorEvolution.evolution U energy t) (Pi.single a 1)
 
 def average (w : Fin 3 → ℝ) (U : M) (energy : Fin 3 → ℝ) (t : ℝ) : ℝ :=
   ∑ a, w a * response U energy t a
 
 theorem diagonal_real (U : M) (energy : Fin 3 → ℝ) (t : ℝ) (a : Fin 3) :
-    (PMAction.FlavorEvolution.evolution U energy t a a).re =
+    (E8Action.FlavorEvolution.evolution U energy t a a).re =
       ∑ i, Complex.normSq (U a i) * Real.cos (t * energy i) := by
-  rw [PMAction.FlavorEvolution.evolution, Matrix.mul_apply]
+  rw [E8Action.FlavorEvolution.evolution, Matrix.mul_apply]
   simp only [LinkExpansion.phaseDiag, Matrix.mul_diagonal, conjTranspose_apply, Complex.re_sum]
   apply Finset.sum_congr rfl
   intro i _
@@ -40,8 +40,8 @@ theorem response_formula (U : M) (hu : U * Uᴴ=1) (energy : Fin 3 → ℝ)
     (t : ℝ) (a : Fin 3) :
     response U energy t a =
       (1 - ∑ i, Complex.normSq (U a i) * Real.cos (t * energy i))/2 := by
-  rw [response, CommonResponse.basis_case _ (PMAction.FlavorEvolution.evolution_unitary U energy hu t),
-    InterferenceReadout.flag_formula _ (PMAction.FlavorEvolution.evolution_unitary U energy hu t),
+  rw [response, CommonResponse.basis_case _ (E8Action.FlavorEvolution.evolution_unitary U energy hu t),
+    InterferenceReadout.flag_formula _ (E8Action.FlavorEvolution.evolution_unitary U energy hu t),
     diagonal_real]
 
 theorem weighted_formula (w : Fin 3 → ℝ) (U : M) (hu : U * Uᴴ=1)

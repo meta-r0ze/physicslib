@@ -11,7 +11,7 @@ The v1 Protocol/interval accounting that lived here is retired (git history); th
 noncomputable section
 namespace PMFermionConstants.BoundaryCredits
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values SectorCurrency SupportDimension
+open Finset E8Substrate E8Substrate.E8Values SectorCurrency SupportDimension
 open CorrectionsII PersistenceMechanics
 
 /-- A Governor ledger entry of price `x`. -/

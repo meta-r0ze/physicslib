@@ -1,4 +1,4 @@
-import PMConstants.CarrierActions
+import E8Constants.CarrierActions
 import PMKAutomaton.Interface
 
 /-!
@@ -9,10 +9,10 @@ These coordinate identities supply neither a Dirac placement nor an event price.
 -/
 
 namespace PMElementaryParticles.DoubletSign
-open PMAction PMAction.CarrierEvents PMConstants.CarrierRepresentation
+open E8Action E8Action.CarrierEvents E8Constants.CarrierRepresentation
 
 theorem weak_partner_is_antipode : ∀ v : V,
-    PMConstants.CarrierActions.signExchange v = CarrierParity.antipode 0 v := by decide +kernel
+    E8Constants.CarrierActions.signExchange v = CarrierParity.antipode 0 v := by decide +kernel
 
 theorem words_commute_antipode : ∀ (c : Fin 3) (g : Fin 6) (v : Carrier c),
     CarrierWeyl.lookup c g (CarrierParity.antipode c v) =

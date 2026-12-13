@@ -11,7 +11,7 @@ import PMElementaryParticles.SharedUnits
 import PMElementaryParticles.Routing
 
 import PMElementaryParticles.PhysicalUnits
-import PMConstants.CarrierChannels
+import E8Constants.CarrierChannels
 import PMElementaryParticles.ChargeProtocols
 import PMElementaryParticles.ProtocolInventory
 import PMElementaryParticles.RefreshMap

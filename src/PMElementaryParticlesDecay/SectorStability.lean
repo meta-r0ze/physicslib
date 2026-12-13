@@ -49,14 +49,14 @@ theorem threshold_no_cheaper (energy : Object → ℝ) (p : Object)
  linarith
 
 /-- The radiative final is isolated and does not contain the parent's record. -/
-theorem radiative_isolated : ∀ g h : PMSubstrate.Generation, g ≠ h →
+theorem radiative_isolated : ∀ g h : E8Substrate.Generation, g ≠ h →
     (∀ o ∈ [chargedLepton h,photon], colourSinglet o) ∧
       (∀ o ∈ [chargedLepton h,photon], ¬ sameRecord o (chargedLepton g)) := by
  decide +kernel
 
 /-- Q/B/L conserve the labels of a radiative lower-generation final. Hence
 those conservation laws cannot alone imply charged-current exclusivity. -/
-theorem radiative_cheaper (energy : Object → ℝ) (g h : PMSubstrate.Generation) (hgh : g ≠ h)
+theorem radiative_cheaper (energy : Object → ℝ) (g h : E8Substrate.Generation) (hgh : g ≠ h)
     (hph : energy photon=0) (hE : energy (chargedLepton h)<energy (chargedLepton g)) :
     energy (chargedLepton g)-energy (chargedLepton h) ∈ CheaperGaps energy (chargedLepton g) := by
  obtain ⟨hcol,hrec⟩ := radiative_isolated g h hgh
@@ -64,13 +64,13 @@ theorem radiative_cheaper (energy : Object → ℝ) (g h : PMSubstrate.Generatio
  simp [finalRestEnergy,hph]
 
 /-- The weak three-body final is isolated and does not contain the parent's record. -/
-theorem leptonic_isolated : ∀ g h : PMSubstrate.Generation, g ≠ h →
+theorem leptonic_isolated : ∀ g h : E8Substrate.Generation, g ≠ h →
     (∀ o ∈ [chargedLepton h,neutrino g,neutrino h true], colourSinglet o) ∧
       (∀ o ∈ [chargedLepton h,neutrino g,neutrino h true], ¬ sameRecord o (chargedLepton g)) := by
  decide +kernel
 
 /-- The actual weak three-body final needs its own neutrino threshold. -/
-theorem charged_current_gap (energy : Object → ℝ) (g h : PMSubstrate.Generation) (hgh : g ≠ h)
+theorem charged_current_gap (energy : Object → ℝ) (g h : E8Substrate.Generation) (hgh : g ≠ h)
     (hE : energy (chargedLepton h)+energy (neutrino g)+energy (neutrino h true)<
       energy (chargedLepton g)) :
     energy (chargedLepton g)-(energy (chargedLepton h)+energy (neutrino g)+

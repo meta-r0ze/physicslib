@@ -24,7 +24,7 @@ def fissionCostScale : ℝ :=
 
 theorem fissionCostScale_eq : fissionCostScale = 1849 / 27 := by
   unfold fissionCostScale
-  norm_num [Δ, ν, D, σ, χ, PMSubstrate.baseline]
+  norm_num [Δ, ν, D, σ, χ, E8Substrate.baseline]
 
 theorem fissionCostScale_pos : 0 < fissionCostScale := by
   rw [fissionCostScale_eq]; norm_num

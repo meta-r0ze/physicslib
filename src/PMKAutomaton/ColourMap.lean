@@ -1,8 +1,8 @@
 import PMKAutomaton.SectorPillars
-import PMConstants.ReferenceAxis
-import PMAction.ColourRegister
-import PMAction.FlatPersistence
-import PMConstants.ReferenceEconomy
+import E8Constants.ReferenceAxis
+import E8Action.ColourRegister
+import E8Action.FlatPersistence
+import E8Constants.ReferenceEconomy
 
 /-!
 # Physical record Map and the limit of the colour argument
@@ -81,20 +81,20 @@ theorem equal_norm_readouts {m n : Type*} [Fintype m] [DecidableEq m]
       ((A ⊗ₖ (1 : Matrix n n ℂ)) *ᵥ fun p => ψ p.1 * χ p.2) =
     star (fun p : m × n => ψ p.1 * η p.2) ⬝ᵥ
       ((A ⊗ₖ (1 : Matrix n n ℂ)) *ᵥ fun p => ψ p.1 * η p.2) := by
- rw [PMAction.ColourRegister.readout_colour_free,
-   PMAction.ColourRegister.readout_colour_free, h]
+ rw [E8Action.ColourRegister.readout_colour_free,
+   E8Action.ColourRegister.readout_colour_free, h]
 
 /-- Fixing the reference axis does not make every colour readout constant.
 The witness lies in the traceless Hermitian stabilizer algebra. -/
 theorem stabilizer_not_readout_blind :
     ∃ B : Matrix (Fin 4) (Fin 4) ℂ,
-      Bᴴ = B ∧ B.trace = 0 ∧ PMConstants.ReferenceAxis.FixesAxis B ∧
+      Bᴴ = B ∧ B.trace = 0 ∧ E8Constants.ReferenceAxis.FixesAxis B ∧
       B 1 1 ≠ B 2 2 := by
- refine ⟨PMConstants.ReferenceAxis.ext (Matrix.diagonal ![1,-1,0]), ?_, ?_, ?_, ?_⟩
- · apply PMConstants.ReferenceAxis.ext_hermitian
+ refine ⟨E8Constants.ReferenceAxis.ext (Matrix.diagonal ![1,-1,0]), ?_, ?_, ?_, ?_⟩
+ · apply E8Constants.ReferenceAxis.ext_hermitian
    ext i j
    fin_cases i <;> fin_cases j <;> norm_num [Matrix.conjTranspose_apply, Matrix.diagonal]
- · rw [PMConstants.ReferenceAxis.ext_trace]
+ · rw [E8Constants.ReferenceAxis.ext_trace]
    norm_num [Matrix.trace, Fin.sum_univ_three, Matrix.diagonal]
  · intro i
    fin_cases i <;> rfl
@@ -105,15 +105,15 @@ theorem stabilizer_not_readout_blind :
 flavor readout is not a universal no-readout theorem. -/
 theorem transport_detects_moved {ι : Type*} [Fintype ι] [DecidableEq ι]
     (U : Matrix ι ι ℂ) (χ : ι → ℂ) (hm : U *ᵥ χ ≠ χ) :
-    PMAction.CommonResponse.stateFlag U χ ≠ 0 := by
+    E8Action.CommonResponse.stateFlag U χ ≠ 0 := by
  intro h
- exact hm ((PMAction.FlatPersistence.flag_zero_iff U χ).mp h)
+ exact hm ((E8Action.FlatPersistence.flag_zero_iff U χ).mp h)
 
 /-! ## An isolated colour record has no reference to read
 
 Map corrects a drifting record toward a retained reference, through a readout. The reference an
 isolated object can read is the vacuum's reserved one, and Economy with unbroken colour makes it
-the lepton doublet `L` (`PMConstants.ReferenceEconomy.economy_selects_lepton`), whose colour
+the lepton doublet `L` (`E8Constants.ReferenceEconomy.economy_selects_lepton`), whose colour
 response is zero (`colour_unbroken_iff`). A colour record read through that reference reads
 `response * deviation = 0`: the reference signal at every tick. So a drifting colour record of an
 isolated object has no correction signal and does not persist (`no_signal_not_persistent`).
@@ -146,11 +146,11 @@ theorem colour_blind_reference_not_persistent {Signal : Type*} (r : ReferenceRec
 /-- **Read through the vacuum's reference `L`, an isolated colour record does not persist.** -/
 theorem vacuum_reference_not_persistent {Signal : Type*} (r : ReferenceRecord E Signal P)
     (p : SectorPillars.Candidate) (c : ColourReadout r p)
-    (hc : c.response = PMConstants.GaugeReadoutWeights.colourIndex
-      (PMConstants.ReferenceCharge.ref .L)) :
+    (hc : c.response = E8Constants.GaugeReadoutWeights.colourIndex
+      (E8Constants.ReferenceCharge.ref .L)) :
     ¬ PillarNecessity.Persists (r.model p) :=
   colour_blind_reference_not_persistent r p c
-    (hc.trans ((PMConstants.ReferenceEconomy.colour_unbroken_iff .L).mpr (Or.inl rfl)))
+    (hc.trans ((E8Constants.ReferenceEconomy.colour_unbroken_iff .L).mpr (Or.inl rfl)))
 
 /-! ## Margin: a held colour has no room
 
@@ -160,7 +160,7 @@ reference every orientation costs the same. An isolated record that holds one co
 not persist (`held_colour_not_persists`, `PillarNecessity.point_viable_not_persists`). This uses no
 drift. `symmetric_move_free`: under an update that commutes with colour, a colour rotation keeps
 the energy, so every orientation costs the same; a singlet is the state every colour generator fixes
-(`PMConstants.ReferenceStabilizer.Fixes`), a non-singlet is moved. Its reading: a non-singlet's
+(`E8Constants.ReferenceStabilizer.Fixes`), a non-singlet is moved. Its reading: a non-singlet's
 record is its colour orientation. Without that reading: an uncorrected colour angle with an
 irrational step per tick leaves any set of angles that misses an arc
 (`PersistenceMechanics.UncorrectedWander.uncorrected_angle_not_persists`); so either the record's
@@ -183,7 +183,7 @@ theorem symmetric_move_free {ι : Type*} [Fintype ι] [DecidableEq ι] (H U : Ma
 
 /-! ## A lone colour vector has no invariant readout; a pair does
 
-Gauge invariance (PMAction `GaugeInvariance`: the action and its survival weight are invariant
+Gauge invariance (E8Action `GaugeInvariance`: the action and its survival weight are invariant
 under a unitary at every site) leaves only invariant readouts. A linear readout `w . phi` of a lone
 colour vector that is unchanged by the colour rotations `diag(-1, -1, 1)` and `diag(1, -1, -1)` (both
 in `SU(3)`) is zero (`lone_colour_no_readout`). A partner gives one: `psi^dagger phi` is unchanged

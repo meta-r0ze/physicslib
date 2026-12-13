@@ -1,7 +1,7 @@
 import PMElementaryParticles.ControlledGluedRegister
 import PMElementaryParticles.RefreshMap
 import PMElementaryParticles.VacancyProjection
-import PMAction.CommonResponse
+import E8Action.CommonResponse
 import PMKAutomaton.Interface
 
 /-!
@@ -19,7 +19,7 @@ gauge equivariance. The algebraic tests take a strict comparison order as a
 hypothesis and use no fitted masses or weights.
 
 The last section evaluates the static hypercharge flags under the derived
-Toll-to-amplitude conversion (`PMAction.TollAmplitude`), which the affine
+Toll-to-amplitude conversion (`E8Action.TollAmplitude`), which the affine
 bound does not cover.
 
 ## Readout audit notes
@@ -57,7 +57,7 @@ comparison order, with no mass values in the proof.
 Fitted comparison scans were removed; derive the flip coefficients from the substrate.
 
 The static hypercharge comparison gives another exact test. Take the
-unchanged reference branch in `PMAction.CommonResponse` and use the
+unchanged reference branch in `E8Action.CommonResponse` and use the
 packet hypercharge transport for the other branch. The vacancy has zero
 flag probability. The absolute hypercharges of down, up and electron
 are in the ratio `1:2:3`. Their flag probabilities obey
@@ -75,13 +75,13 @@ likewise requires `s_u² < 2s_d²`. These tests use the charged order and
 do not require a neutrino mass prediction.
 
 The generic comparison, repair cost, and conversion from a scheduled
-pulse to its wire coupling belong to PMAction. The evaluation on the
+pulse to its wire coupling belong to E8Action. The evaluation on the
 E8 protocol packet, and the test against the heavy-weight readout,
 belong here. This bound covers common per-flag pricing against an
 unchanged reference. A label-conditioned repair length or a joint
 reference response requires its own derivation.
 
-The conversion itself is derived in `PMAction.TollAmplitude`: a label with
+The conversion itself is derived in `E8Action.TollAmplitude`: a label with
 Toll `T` keeps amplitude `exp(−T/2)`, which is not affine. Under it the
 static flags are not bounded this way. At the steps `π/2` and `3π/2` the
 electron, down and up flags are `(1, ¼, ¾)` and `(1, 1, 0)`
@@ -126,9 +126,9 @@ ties `e` with `d` and `u` with `ν`. An ordering needs flags a label
 receives in other labels' events.
 
 A persisting massive label is on both walls with equal weight
-(`PMAction.WallRestChirality.charged_weight_half`), so its flag is the
+(`E8Action.WallRestChirality.charged_weight_half`), so its flag is the
 mean of its active and static slots (`massive_flag`; the readout does not
-interfere channels, `PMAction.DiagonalReadout.state_flag`). The active
+interfere channels, `E8Action.DiagonalReadout.state_flag`). The active
 doublet slot cannot read the doublet bit. The full readout `3π/2` reads
 both the lepton and the quark bit (`full_reads_both`) and gives massive
 flags `¾` (electron, down) and `¼` (up, vacancy) (`full_massive`). So
@@ -137,7 +137,7 @@ and never the electron from down. These Tolls are generation-blind, and a
 generation-blind Toll scales the wire mass by one factor and cancels from
 every ratio (`uniform_weight_cancels`); only a Toll that reaches some
 generations' flips matters. The light generations pass through the
-reference node and the heavy one does not (`PMAction.ReferenceClassHop`);
+reference node and the heavy one does not (`E8Action.ReferenceClassHop`);
 a Toll on the node legs raises the effective heavy weight by `exp(T/2)`
 (`node_toll_raises_heavy`).
 
@@ -147,7 +147,7 @@ a Toll on the node legs raises the effective heavy weight by `exp(T/2)`
 noncomputable section
 namespace PMElementaryParticles.ProtocolFlagCosts
 
-open PMConstants.PacketGaugeActions ProtocolInventory
+open E8Constants.PacketGaugeActions ProtocolInventory
 open ControlledGluedRegister GluedRegister
 
 theorem same_active_colour_orbit : ∀ c d : Channels, active c = true → active d = true →
@@ -280,18 +280,18 @@ theorem no_separable_toll (lepton coloured positive negative : ℝ)
 
 /-- Use Action's coherent flag on the packet hypercharge transport. -/
 def hyperchargeFlag (t : ℝ) (c : Channels) : ℝ :=
-  PMAction.InterferenceReadout.flagProbability (hypercharge t) c
+  E8Action.InterferenceReadout.flagProbability (hypercharge t) c
 
 theorem hyperchargeFlag_eq_cos (t : ℝ) (c : Channels) :
     hyperchargeFlag t c =
-      (1 - Real.cos (t * (PMConstants.ChannelOccupancy.hyperchargeThirds c : ℝ) / 3)) / 2 := by
-  rw [hyperchargeFlag, VacancyProjection.hypercharge_flag, PMAction.DiagonalReadout.flag, mul_div_assoc]
+      (1 - Real.cos (t * (E8Constants.ChannelOccupancy.hyperchargeThirds c : ℝ) / 3)) / 2 := by
+  rw [hyperchargeFlag, VacancyProjection.hypercharge_flag, E8Action.DiagonalReadout.flag, mul_div_assoc]
 
 /-- The vacancy's static hypercharge makes it invisible to this flag. -/
 @[simp]
 theorem hyperchargeFlag_static_neutral (t : ℝ) :
     hyperchargeFlag t (opposite neutrino) = 0 := by
-  norm_num [hyperchargeFlag_eq_cos, neutrino, opposite, PMConstants.ChannelOccupancy.hyperchargeThirds_apply]
+  norm_num [hyperchargeFlag_eq_cos, neutrino, opposite, E8Constants.ChannelOccupancy.hyperchargeThirds_apply]
 
 /-- Up and down static hypercharges have absolute ratio two, so their
 flag responses obey the same identity at every phase and every colour. -/
@@ -299,7 +299,7 @@ theorem hyperchargeFlag_quark_pair (t : ℝ) (a : Fin 3) :
     let d := hyperchargeFlag t (.inr (.inl (a, 1)))
     hyperchargeFlag t (.inr (.inl (a, 0))) = 4 * d * (1 - d) := by
   dsimp only
-  simp only [hyperchargeFlag_eq_cos, PMConstants.ChannelOccupancy.hyperchargeThirds_apply]
+  simp only [hyperchargeFlag_eq_cos, E8Constants.ChannelOccupancy.hyperchargeThirds_apply]
   push_cast
   norm_num
   rw [show -(t * 2) / 3 = -(t * 2 / 3) by ring, Real.cos_neg,
@@ -314,7 +314,7 @@ theorem hyperchargeFlag_static_gap (t : ℝ) (a : Fin 3) :
       2 * hyperchargeFlag t (.inr (.inl (a, 0))) = 4 * d * (1 - 2 * d) ^ 2 := by
   dsimp only
   rw [hyperchargeFlag_quark_pair]
-  simp only [hyperchargeFlag_eq_cos, PMConstants.ChannelOccupancy.hyperchargeThirds_apply,
+  simp only [hyperchargeFlag_eq_cos, E8Constants.ChannelOccupancy.hyperchargeThirds_apply,
     electron, neutrino, flipWeak, opposite]
   push_cast
   norm_num
@@ -355,7 +355,7 @@ theorem hyperchargeFlag_schedule_bound {ι : Type*} [Fintype ι]
 
 `ProtocolFlagCosts.hyperchargeFlag_schedule_bound` bounds every nonnegative schedule of static
 hypercharge flags. With a common positive *affine* conversion to the wire amplitude that bound
-forces `s_u < 2 s_d`. `PMAction.TollAmplitude` derives the conversion instead: a label with Toll
+forces `s_u < 2 s_d`. `E8Action.TollAmplitude` derives the conversion instead: a label with Toll
 `T` keeps amplitude `exp(−T/2)`, which is not affine (`TollAmplitude.no_affine_form`). This
 section evaluates the static flags under that conversion.
 
@@ -373,7 +373,7 @@ The steps and counts are not derived. This section shows only that the static fl
 derived conversion admit the charged order and any ratio size; the schedule remains open.
 -/
 section Survival
-open PMAction.TollAmplitude Real
+open E8Action.TollAmplitude Real
 
 /-- The static down slot of colour `a`. -/
 abbrev downStatic (a : Fin 3) : Channels := .inr (.inl (a, 1))
@@ -392,7 +392,7 @@ theorem flags_quarter (a : Fin 3) :
     hyperchargeFlag (π / 2) (opposite electron) = 1 ∧
     hyperchargeFlag (π / 2) (downStatic a) = 1 / 4 ∧
     hyperchargeFlag (π / 2) (upStatic a) = 3 / 4 := by
-  simp only [hyperchargeFlag_eq_cos, PMConstants.ChannelOccupancy.hyperchargeThirds_apply,
+  simp only [hyperchargeFlag_eq_cos, E8Constants.ChannelOccupancy.hyperchargeThirds_apply,
     electron, neutrino, flipWeak, opposite]
   push_cast
   refine ⟨?_, ?_, ?_⟩
@@ -405,7 +405,7 @@ theorem flags_three_quarter (a : Fin 3) :
     hyperchargeFlag (3 * π / 2) (opposite electron) = 1 ∧
     hyperchargeFlag (3 * π / 2) (downStatic a) = 1 ∧
     hyperchargeFlag (3 * π / 2) (upStatic a) = 0 := by
-  simp only [hyperchargeFlag_eq_cos, PMConstants.ChannelOccupancy.hyperchargeThirds_apply,
+  simp only [hyperchargeFlag_eq_cos, E8Constants.ChannelOccupancy.hyperchargeThirds_apply,
     electron, neutrino, flipWeak, opposite]
   push_cast
   refine ⟨?_, ?_, ?_⟩
@@ -461,7 +461,7 @@ but electron below down (`vacancy_step`). A step with `d < ½` is still to be fo
 theorem down_flag_bounds (t : ℝ) (a : Fin 3) :
     0 ≤ hyperchargeFlag t (downStatic a) ∧ hyperchargeFlag t (downStatic a) ≤ 1 := by
   rw [hyperchargeFlag_eq_cos]
-  constructor <;> linarith [Real.cos_le_one (t * (PMConstants.ChannelOccupancy.hyperchargeThirds (downStatic a) : ℝ) / 3), Real.neg_one_le_cos (t * (PMConstants.ChannelOccupancy.hyperchargeThirds (downStatic a) : ℝ) / 3)]
+  constructor <;> linarith [Real.cos_le_one (t * (E8Constants.ChannelOccupancy.hyperchargeThirds (downStatic a) : ℝ) / 3), Real.neg_one_le_cos (t * (E8Constants.ChannelOccupancy.hyperchargeThirds (downStatic a) : ℝ) / 3)]
 
 /-- **Each step's Toll differences depend only on its down flag.** -/
 theorem step_differences (t : ℝ) (a : Fin 3) :
@@ -530,7 +530,7 @@ theorem single_step_no_order (t : ℝ) (a : Fin 3) :
 
 /-- The charged selector's step `3π/4` has down flag `½`. -/
 theorem selector_step (a : Fin 3) : hyperchargeFlag (3 * π / 4) (downStatic a) = 1 / 2 := by
-  simp only [hyperchargeFlag_eq_cos, PMConstants.ChannelOccupancy.hyperchargeThirds_apply, downStatic]
+  simp only [hyperchargeFlag_eq_cos, E8Constants.ChannelOccupancy.hyperchargeThirds_apply, downStatic]
   push_cast
   rw [show 3 * π / 4 * -2 / 3 = -(π / 2) by ring, Real.cos_neg, Real.cos_pi_div_two]
   norm_num
@@ -563,7 +563,7 @@ theorem vacancy_step (a : Fin 3) :
     hyperchargeFlag (6 * π / 5) (downStatic a) = (5 + √5) / 8 ∧
       3 / 4 < hyperchargeFlag (6 * π / 5) (downStatic a) := by
   have h : hyperchargeFlag (6 * π / 5) (downStatic a) = (5 + √5) / 8 := by
-    simp only [hyperchargeFlag_eq_cos, PMConstants.ChannelOccupancy.hyperchargeThirds_apply, downStatic]
+    simp only [hyperchargeFlag_eq_cos, E8Constants.ChannelOccupancy.hyperchargeThirds_apply, downStatic]
     push_cast
     rw [show 6 * π / 5 * -2 / 3 = -(π - π / 5) by ring, Real.cos_neg, Real.cos_pi_sub,
       Real.cos_pi_div_five]
@@ -644,7 +644,7 @@ theorem fifth_root_steps (a : Fin 3) :
     hyperchargeFlag (2 * (6 * π / 5)) (downStatic a) = dLow ∧
     hyperchargeFlag (3 * (6 * π / 5)) (downStatic a) = dLow ∧
     hyperchargeFlag (4 * (6 * π / 5)) (downStatic a) = dHigh := by
-  simp only [hyperchargeFlag_eq_cos, PMConstants.ChannelOccupancy.hyperchargeThirds_apply, downStatic, dLow, dHigh]
+  simp only [hyperchargeFlag_eq_cos, E8Constants.ChannelOccupancy.hyperchargeThirds_apply, downStatic, dLow, dHigh]
   push_cast
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [show 6 * π / 5 * -2 / 3 = -(π - π / 5) by ring, Real.cos_neg, Real.cos_pi_sub,

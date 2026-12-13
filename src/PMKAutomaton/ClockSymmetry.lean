@@ -18,9 +18,9 @@ This chart differs from the carrier signed-axis chart.
 -/
 noncomputable section
 namespace PMKAutomaton.ClockSymmetry
-open Matrix PMSubstrate.Lattices PMKAutomaton.ClockRing
+open Matrix E8Substrate.Lattices PMKAutomaton.ClockRing
 open PMKAutomaton.ClockAlignment PMKAutomaton.ClockTickWeights
-open PMAction.SubstrateWeylRoots (reflectIn)
+open E8Action.SubstrateWeylRoots (reflectIn)
 
 def chartMatrix : Matrix (Fin 8) (Fin 8) ℤ :=
   ![![2,0,0,0,0,-1,0,0],
@@ -65,17 +65,17 @@ theorem projector_sectors :
     projectorMatrix * PMKAutomaton.AlignedSectors.alignedSectorBasis =
       PMKAutomaton.AlignedSectors.alignedSectorBasis *
         Matrix.diagonal (fun i : Fin 8 => if i.val < 4 then 2 else 0) ∧
-    projectorMatrix.transpose * PMSubstrate.Lattices.gram = PMSubstrate.Lattices.gram * projectorMatrix := by decide +kernel
+    projectorMatrix.transpose * E8Substrate.Lattices.gram = E8Substrate.Lattices.gram * projectorMatrix := by decide +kernel
 
-theorem clock_chart : chart PMSubstrate.ClockPlane.cu = ![2,0,0,0,2,0,0,0] ∧
-    sectorProjection PMSubstrate.ClockPlane.cu = axis 0 ∧
-    (2 : ℤ) • PMSubstrate.ClockPlane.cu - axis 0 = axis 4 := by decide +kernel
+theorem clock_chart : chart E8Substrate.ClockPlane.cu = ![2,0,0,0,2,0,0,0] ∧
+    sectorProjection E8Substrate.ClockPlane.cu = axis 0 ∧
+    (2 : ℤ) • E8Substrate.ClockPlane.cu - axis 0 = axis 4 := by decide +kernel
 
 private theorem pair_sub (x y z : V) : pairing (x-y) z = pairing x z - pairing y z := by
   simp [sub_eq_add_neg, pair_add_left, pair_neg_left]
 
 private theorem pair_symm (x y : V) : pairing x y = pairing y x := by
-  simpa only [pairing, gram_symmetric] using Matrix.dotProduct_transpose_mulVec PMSubstrate.Lattices.gram x y
+  simpa only [pairing, gram_symmetric] using Matrix.dotProduct_transpose_mulVec E8Substrate.Lattices.gram x y
 
 private theorem reflection_involutive (r : V) (hr : pairing r r = 2) :
     Function.Involutive (reflectIn r) := by
@@ -137,8 +137,8 @@ def PreservesSectors (w : V ≃ₗ[ℤ] V) : Prop :=
 
 def fullGroup (reverse : Bool) : Subgroup Weyl where
   carrier := {w | PreservesSectors w.val ∧
-    (w.val PMSubstrate.ClockPlane.cu = PMSubstrate.ClockPlane.cu ∨
-      (reverse = true ∧ w.val PMSubstrate.ClockPlane.cu = -PMSubstrate.ClockPlane.cu))}
+    (w.val E8Substrate.ClockPlane.cu = E8Substrate.ClockPlane.cu ∨
+      (reverse = true ∧ w.val E8Substrate.ClockPlane.cu = -E8Substrate.ClockPlane.cu))}
   one_mem' := ⟨fun _ => rfl, Or.inl rfl⟩
   mul_mem' := by
     rintro w v ⟨hw, hc⟩ ⟨hv, hd⟩
@@ -163,7 +163,7 @@ def Gplus : Subgroup Weyl := fullGroup false
 
 def Gpm : Subgroup Weyl := fullGroup true
 
-private def keyHom : V →+ (PMSubstrate.Glue) where
+private def keyHom : V →+ (E8Substrate.Glue) where
   toFun := glueKey
   map_zero' := by decide +kernel
   map_add' := glueKey_add
@@ -177,7 +177,7 @@ theorem basis_sum (z : V) : ∑ i, z i • basis i = z := by
 /-- The quotient by the two D4 root lattices has exactly these two parity coordinates. -/
 theorem key_coordinates (z : V) : glueKey z = ((z 5 : ZMod 2), ((z 0 + z 5 : ℤ) : ZMod 2)) := by
   apply Prod.ext <;>
-    norm_num [glueKey, a, c, beta, ofCode, pairing, PMSubstrate.Lattices.gram, dotProduct, mulVec, Fin.sum_univ_succ] <;> ring_nf <;> simp [show (2 : ZMod 2) = 0 by decide +kernel]
+    norm_num [glueKey, a, c, beta, ofCode, pairing, E8Substrate.Lattices.gram, dotProduct, mulVec, Fin.sum_univ_succ] <;> ring_nf <;> simp [show (2 : ZMod 2) = 0 by decide +kernel]
 
 /-- The annihilator of D4 plus D4 is two-dimensional. This is the explicit
 index-four discriminant calculation, not an assumed triality action. -/
@@ -260,7 +260,7 @@ theorem component_descent (w : Weyl) (hw : PreservesSectors w.val) (b : Bool) (z
     _ = _ := by simp [Fin.sum_univ_succ]
 
 /-- This is the induced linear map on the index-four quotient. -/
-def keyAction (w : Weyl) (k : PMSubstrate.Glue) : PMSubstrate.Glue :=
+def keyAction (w : Weyl) (k : E8Substrate.Glue) : E8Substrate.Glue :=
   (k.1 + k.2) • glueKey (w.val (basis 0)) + k.1 • glueKey (w.val (basis 5))
 
 theorem keyAction_descent (w : Weyl) (hw : PreservesSectors w.val) (z : V) :
@@ -276,7 +276,7 @@ theorem keyAction_descent (w : Weyl) (hw : PreservesSectors w.val) (z : V) :
   · simpa [keyAction, Int.cast_add, hbit, smul_eq_mul] using h0.symm
   · simpa [keyAction, Int.cast_add, hbit, smul_eq_mul] using h1.symm
 
-def keyRepresentative (k : PMSubstrate.Glue) : V :=
+def keyRepresentative (k : E8Substrate.Glue) : V :=
   ((k.1 + k.2).val : ℤ) • basis 0 + (k.1.val : ℤ) • basis 5
 
 theorem representative_key : ∀ k, glueKey (keyRepresentative k) = k := by decide +kernel
@@ -289,7 +289,7 @@ theorem keyAction_one : ∀ k, keyAction 1 k = k := by
   rfl
 
 theorem keyAction_mul (w v : Weyl) (hw : PreservesSectors w.val)
-    (hv : PreservesSectors v.val) (k : PMSubstrate.Glue) :
+    (hv : PreservesSectors v.val) (k : E8Substrate.Glue) :
     keyAction (w*v) k = keyAction w (keyAction v k) := by
   have hcomp : PreservesSectors (w*v).val := by
     intro z; change w.val (v.val (sectorProjection z)) = _; rw [hv, hw]; rfl
@@ -297,7 +297,7 @@ theorem keyAction_mul (w v : Weyl) (hw : PreservesSectors w.val)
     keyAction_descent w hw]
   rfl
 
-def keyEquiv {reverse : Bool} (w : fullGroup reverse) : Equiv.Perm (PMSubstrate.Glue) where
+def keyEquiv {reverse : Bool} (w : fullGroup reverse) : Equiv.Perm (E8Substrate.Glue) where
   toFun := keyAction w.val
   invFun := keyAction w⁻¹.val
   left_inv := fun k => by
@@ -308,7 +308,7 @@ def keyEquiv {reverse : Bool} (w : fullGroup reverse) : Equiv.Perm (PMSubstrate.
     simpa using keyAction_one k
 
 
-def generationAction {reverse : Bool} (w : fullGroup reverse) : Equiv.Perm PMSubstrate.Generation where
+def generationAction {reverse : Bool} (w : fullGroup reverse) : Equiv.Perm E8Substrate.Generation where
   toFun g := ⟨keyEquiv w g.val, fun h => g.property
     ((keyEquiv w).injective (h.trans (keyAction_zero w.val).symm))⟩
   invFun g := ⟨(keyEquiv w).symm g.val, fun h => g.property
@@ -324,18 +324,18 @@ theorem generationAction_mul {reverse : Bool} (w v : fullGroup reverse) :
   apply Equiv.ext; intro g; apply Subtype.ext
   exact keyAction_mul w.val v.val w.property.1 v.property.1 g.val
 
-def generationHom (reverse : Bool) : fullGroup reverse →* Equiv.Perm PMSubstrate.Generation where
+def generationHom (reverse : Bool) : fullGroup reverse →* Equiv.Perm E8Substrate.Generation where
   toFun := generationAction
   map_one' := generationAction_one reverse
   map_mul' := generationAction_mul
 
 /-- The third key is fixed and the two spinor keys are exchanged. -/
-def spinorSwap : Equiv.Perm PMSubstrate.Generation where
+def spinorSwap : Equiv.Perm E8Substrate.Generation where
   toFun g := ⟨(g.val.1, g.val.1 + g.val.2), by
-    have hn : ∀ k : PMSubstrate.Glue, (k.1, k.1+k.2) = 0 ↔ k = 0 := by decide +kernel
+    have hn : ∀ k : E8Substrate.Glue, (k.1, k.1+k.2) = 0 ↔ k = 0 := by decide +kernel
     exact fun h => g.property ((hn g.val).1 h)⟩
   invFun g := ⟨(g.val.1, g.val.1 + g.val.2), by
-    have hn : ∀ k : PMSubstrate.Glue, (k.1, k.1+k.2) = 0 ↔ k = 0 := by decide +kernel
+    have hn : ∀ k : E8Substrate.Glue, (k.1, k.1+k.2) = 0 ↔ k = 0 := by decide +kernel
     exact fun h => g.property ((hn g.val).1 h)⟩
   left_inv := by intro g; apply Subtype.ext; revert g; decide +kernel
   right_inv := by intro g; apply Subtype.ext; revert g; decide +kernel
@@ -350,17 +350,17 @@ theorem fixes_clock_key {reverse : Bool} (w : fullGroup reverse) :
   · rw [hw, neg_cu_key, cu_key]
 
 /-- A three-element permutation fixing the clock class has just two choices. -/
-theorem permutation_upper_bound : ∀ p : Equiv.Perm PMSubstrate.Generation,
+theorem permutation_upper_bound : ∀ p : Equiv.Perm E8Substrate.Generation,
     p ⟨(0,1), by decide⟩ = ⟨(0,1), by decide⟩ → p = 1 ∨ p = spinorSwap := by
-  let k0 : PMSubstrate.Generation := ⟨(0,1), by decide⟩
-  let k1 : PMSubstrate.Generation := ⟨(1,0), by decide⟩
-  let k2 : PMSubstrate.Generation := ⟨(1,1), by decide⟩
+  let k0 : E8Substrate.Generation := ⟨(0,1), by decide⟩
+  let k1 : E8Substrate.Generation := ⟨(1,0), by decide⟩
+  let k2 : E8Substrate.Generation := ⟨(1,1), by decide⟩
   have h01 : k1 ≠ k0 := by decide +kernel
   have h02 : k2 ≠ k0 := by decide +kernel
   have h12 : k1 ≠ k2 := by decide +kernel
-  have table : ∀ x y : PMSubstrate.Generation, x ≠ k0 → y ≠ k0 → x ≠ y →
+  have table : ∀ x y : E8Substrate.Generation, x ≠ k0 → y ≠ k0 → x ≠ y →
       (x = k1 ∧ y = k2) ∨ (x = k2 ∧ y = k1) := by decide +kernel
-  have cases_table : ∀ x : PMSubstrate.Generation, x = k0 ∨ x = k1 ∨ x = k2 := by decide +kernel
+  have cases_table : ∀ x : E8Substrate.Generation, x = k0 ∨ x = k1 ∨ x = k2 := by decide +kernel
   intro p hp
   have hx : p k1 ≠ k0 := fun h => h01 (p.injective (h.trans hp.symm))
   have hy : p k2 ≠ k0 := fun h => h02 (p.injective (h.trans hp.symm))
@@ -419,7 +419,7 @@ theorem swap_basis_check : ∀ i,
     swapWeyl.val (sectorProjection (basis i)) = sectorProjection (swapWeyl.val (basis i)) := by
   decide +kernel
 
-theorem swap_clock_check : swapWeyl.val PMSubstrate.ClockPlane.cu = PMSubstrate.ClockPlane.cu := by
+theorem swap_clock_check : swapWeyl.val E8Substrate.ClockPlane.cu = E8Substrate.ClockPlane.cu := by
   decide +kernel
 
 def swapElement (reverse : Bool) : fullGroup reverse :=
@@ -435,7 +435,7 @@ theorem swap_generation_check (reverse : Bool) : generationAction (swapElement r
 /-- Exhaustive induced group for BOTH intrinsic stabilizers, not merely the
 image of the displayed generators. -/
 theorem full_generation_image (reverse : Bool) :
-    ((generationHom reverse).range : Set (Equiv.Perm PMSubstrate.Generation)) = {1, spinorSwap} := by
+    ((generationHom reverse).range : Set (Equiv.Perm E8Substrate.Generation)) = {1, spinorSwap} := by
   ext p
   constructor
   · rintro ⟨w, rfl⟩
@@ -462,7 +462,7 @@ def evenSwapWeyl : Weyl := ⟨rootReflection spatialRoot * swapWeyl.val,
 
 theorem even_swap_checks :
     (∀ i, evenSwapWeyl.val (sectorProjection (basis i)) = sectorProjection (evenSwapWeyl.val (basis i))) ∧
-    evenSwapWeyl.val PMSubstrate.ClockPlane.cu = PMSubstrate.ClockPlane.cu := by decide +kernel
+    evenSwapWeyl.val E8Substrate.ClockPlane.cu = E8Substrate.ClockPlane.cu := by decide +kernel
 
 def evenSwapElement (reverse : Bool) : fullGroup reverse :=
   ⟨evenSwapWeyl, commutes_of_basis _ even_swap_checks.1, Or.inl even_swap_checks.2⟩
@@ -481,7 +481,7 @@ theorem swap_orientations :
 def internalProjection (z : V) : V := (2 : ℤ) • z - sectorProjection z
 
 /-- The discriminant class read from a doubled internal weight. -/
-def internalClass (v : V) : PMSubstrate.Glue := ((v 2 : ZMod 2), (v 1 : ZMod 2))
+def internalClass (v : V) : E8Substrate.Glue := ((v 2 : ZMod 2), (v 1 : ZMod 2))
 
 /-- Explicit diagonal glue: the two factor discriminants have the same key.
 This also proves that equal internal projections have equal E8 glue keys. -/
@@ -565,7 +565,7 @@ stabilizer A4 (orthogonal to `cu` and `cv`); its clock words keep their readings
 (`moveBy_preserves_clockReading`). -/
 theorem moved_placements_aligned :
     ∀ w ∈ placementWords, ∀ x ∈ (movedPlacement w).take 3,
-      pairing x PMSubstrate.ClockPlane.cu = 0 ∧ pairing x PMSubstrate.ClockPlane.cv = 0 := by
+      pairing x E8Substrate.ClockPlane.cu = 0 ∧ pairing x E8Substrate.ClockPlane.cv = 0 := by
   decide +kernel
 
 /-- **The ten placements are distinct.** -/
@@ -585,7 +585,7 @@ D4s, the moved copies above. -/
 
 /-- The clock-plane stabilizer A4: roots orthogonal to `cu` and `cv`. -/
 def a4Roots : List V := rootList.filter fun r =>
-  decide (pairing r PMSubstrate.ClockPlane.cu = 0 ∧ pairing r PMSubstrate.ClockPlane.cv = 0)
+  decide (pairing r E8Substrate.ClockPlane.cu = 0 ∧ pairing r E8Substrate.ClockPlane.cv = 0)
 
 theorem a4Roots_length : a4Roots.length = 20 := by decide +kernel
 

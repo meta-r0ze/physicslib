@@ -1,7 +1,7 @@
-import PMAction.WallCoin
+import E8Action.WallCoin
 import PMKAutomaton.SpinRootFamily
-import PMAction.WallChiralCurrent
-import PMAction.WallRest
+import E8Action.WallChiralCurrent
+import E8Action.WallRest
 
 /-!
 # Common wall coordinates do not identify a scalar vertex
@@ -27,7 +27,7 @@ coefficient. Outer walls, gamma chirality, beta modules and generation keys
 remain distinct labels. Canonical graded reversal exchanges the outer walls
 and beta modules, without selecting a nonzero rest phase.
 
-PMConstants.SectorLinks supplies endpoint charge differences and a Yukawa covariance
+E8Constants.SectorLinks supplies endpoint charge differences and a Yukawa covariance
 predicate. LinkMass supplies transport of a scalar weak doublet and its
 quadratic response. Neither defines a scalar-dependent fermion vertex on
 Sites or an intertwiner equating that vertex to wallLink. The papers' use
@@ -45,7 +45,7 @@ charges, mode/sector map and calibration must precede those later tests.
 -/
 noncomputable section
 namespace PMKAutomaton.LinkCrossing
-open Matrix PMAction ConcreteFermion WallRest
+open Matrix E8Action ConcreteFermion WallRest
 
 /-- The canonical coefficient transfers complementary chirality components
 in opposite outer-wall directions. -/

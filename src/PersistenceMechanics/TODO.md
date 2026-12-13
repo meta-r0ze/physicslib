@@ -44,7 +44,7 @@ of these premises remains open for KA and hadrons; see `tools/hadron_action_repo
 
 ## Applications (owned downstream)
 
-- PMAction must construct the composite whole's record, common clock and physical
+- E8Action must construct the composite whole's record, common clock and physical
   part/binding/whole update/readout. Reuse `PillarNecessity` and the admitted execution API;
   individual rest/moving examples do not discharge a collective instance.
 - KA and hadrons must discharge the actual inventory, calibrated price, phase coupling and

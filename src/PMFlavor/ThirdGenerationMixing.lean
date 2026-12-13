@@ -8,7 +8,7 @@ asks what that does to the mixing, and so whether picture B's amplitudes (`VubSe
 `KronSeries`) can be eigenvector mixings.
 
 **The mixing is the eigenvector overlap, exactly.** The on-site mass is flavor-blind
-(`PMAction.WallExchange`: `δβ ⊗ 1`), so for Hermitian `Y` the two-wall Hamiltonian is block
+(`E8Action.WallExchange`: `δβ ⊗ 1`), so for Hermitian `Y` the two-wall Hamiltonian is block
 diagonal in `Y`'s eigenbasis and the flavor eigenvectors of `Y` are exact (not only in the
 seesaw limit). The mixing matrix is the overlap of the two sectors' eigenvectors.
 
@@ -17,7 +17,7 @@ seesaw limit). The mixing matrix is the overlap of the two sectors' eigenvectors
 * `zero_mode_unmixed`: so `(1, 1, 1)` has zero overlap with every nonzero mode of any other real
   conserving link. Two sectors on real conserving networks share their zero mode, which is
   the heaviest state: `σ = 0` is outside `WallSeesaw`'s `Y⁻¹`, but the exact one-flavor light branch
-  `(√(y² + 4δ²) − y)/2` (`PMAction.WallSeesaw.light_heavy`, `PMAction.WallDispersion`) decreases in `y`
+  `(√(y² + 4δ²) − y)/2` (`E8Action.WallSeesaw.light_heavy`, `E8Action.WallDispersion`) decreases in `y`
   and is largest, `δ`, at `y = 0`; naming it the third generation assumes the zero mode is
   nondegenerate and the generation labels follow the mass order. Its row and column of the mixing matrix are `(1, 0, 0)`:
   `|V_tb| = 1`, `V_ub = V_cb = V_td = V_ts = 0`.

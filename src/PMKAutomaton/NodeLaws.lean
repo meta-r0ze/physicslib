@@ -1,7 +1,7 @@
-import PMAction.MainTheorem
-import PMAction.Execution.VacuumCell
-import PMAction.WeakField
-import PMAction.PersistenceSelections
+import E8Action.MainTheorem
+import E8Action.Execution.VacuumCell
+import E8Action.WeakField
+import E8Action.PersistenceSelections
 import PersistenceMechanics.Execution.StationaryParts
 import PMKAutomaton.NodeRecord
 import PMKAutomaton.NodeBoundary
@@ -13,7 +13,7 @@ between them is not assumed. Available fraction below is a slot-availability rat
 derived propagation speed or primitive frequency. -/
 noncomputable section
 namespace PMKAutomaton.NodeLaws
-open Matrix PMAction PMSubstrate PersistenceMechanics.Execution
+open Matrix E8Action E8Substrate PersistenceMechanics.Execution
 
 abbrev reference := Execution.VacuumCell.model 1 0
 abbrev referenceService := Execution.VacuumCell.model

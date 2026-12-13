@@ -28,10 +28,10 @@ theorem coherentBranch_iff_tStar (e : Fin 3 → ℝ) (t : ℝ)
   unfold coherentBranch phaseDrift
   exact branch_iff_tick_le e t ht h02
 
-/-- The substrate (PMSubstrate.E8Values.Delta : ℝ) is coherent when the spread is at most `π/43`. -/
+/-- The substrate (E8Substrate.E8Values.Delta : ℝ) is coherent when the spread is at most `π/43`. -/
 theorem frameCountCoherent (e : Fin 3 → ℝ) (h02 : e 0 < e 2)
-    (hspread : e 2 - e 0 ≤ Real.pi / (PMSubstrate.E8Values.Delta : ℝ)) :
-    coherentBranch e (PMSubstrate.E8Values.Delta : ℝ) := by
+    (hspread : e 2 - e 0 ≤ Real.pi / (E8Substrate.E8Values.Delta : ℝ)) :
+    coherentBranch e (E8Substrate.E8Values.Delta : ℝ) := by
   unfold coherentBranch phaseDrift
   exact frame_count_branch_condition e h02 hspread
 
@@ -49,10 +49,10 @@ theorem phaseWeight_unit (phase : ℝ) :
 
 /-- The physical preparation spread is an explicit input. -/
 def PreparationSpreadBound (e : Fin 3 → ℝ) : Prop :=
-  e 2 - e 0 ≤ Real.pi / (PMSubstrate.E8Values.Delta : ℝ)
+  e 2 - e 0 ≤ Real.pi / (E8Substrate.E8Values.Delta : ℝ)
 
 theorem frameCountCoherent_of_preparation (e : Fin 3 → ℝ) (h02 : e 0 < e 2)
-    (h : PreparationSpreadBound e) : coherentBranch e (PMSubstrate.E8Values.Delta : ℝ) :=
+    (h : PreparationSpreadBound e) : coherentBranch e (E8Substrate.E8Values.Delta : ℝ) :=
   frameCountCoherent e h02 h
 
 end PMFlavor.FlavorCoherence

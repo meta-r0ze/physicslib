@@ -1,12 +1,12 @@
 import PMKAutomaton.Interface
-import PMConstants.ExchangeAxis
+import E8Constants.ExchangeAxis
 
 /-!
 # What separates the two node-crossing mixings: the wall a class sits on
 
 `ExchangeAxis` derived which generation pair mixes inside the cycle (through the reference's
 class `v`) and left the other two pairs, through `s` and `c`, indistinguishable by the axis
-test. This module places them on the two walls of `PMAction.GenerationWalls`, where generation
+test. This module places them on the two walls of `E8Action.GenerationWalls`, where generation
 `g` carries class `g + 1` on one wall and `g − 1` on the other (`side`), and the inter-wall hop
 `hop ⊗ Y` is the generation dynamics.
 
@@ -23,7 +23,7 @@ test. This module places them on the two walls of `PMAction.GenerationWalls`, wh
   `swap_with_exchange`: composed with the wall exchange it is.
 
 The wall exchange is the parity that flips the wall chirality
-(`PMAction.ChiralityConvention.exchange_flips_chirality`), and the charged current couples to one
+(`E8Action.ChiralityConvention.exchange_flips_chirality`), and the charged current couples to one
 wall only (`WallChiralCurrent.selected_iff`, the reference's wall). So the `s ↔ c` symmetry that
 the axis test sees is exactly the parity combined with the class swap; **the `s`/`c` split is the
 weak current's parity violation**, not a new input. Which spinor class sits on the weak wall in the
@@ -37,7 +37,7 @@ the node passage, are not derived here.
 -/
 
 namespace PMFlavor.ExchangeChirality
-open PMAction.GenerationWalls
+open E8Action.GenerationWalls
 
 theorem hop_class : ∀ g g' : Fin 3, g ≠ g' →
     ∃! c : Fin 3, c ≠ g ∧ c ≠ g' := by

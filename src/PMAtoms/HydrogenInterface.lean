@@ -17,7 +17,7 @@ record (a light record, `MovingRecord.LightParams`; part `1`). Their interface:
   atom's incident flux is `0`, and the transfer is admissible for any nonnegative reserve.
 * Overhead (`binding_in_one_line`). Reading: the binding's phase per tick is the ground level's
   Rydberg energy times the tick, `rydbergEnergy alpha m tau` (`Hydrogen`). With `alpha < 1`
-  (`PMSubstrate.causalCoupling_bounds`) and the electron's own phase `m tau` within `pi`, it is
+  (`E8Substrate.causalCoupling_bounds`) and the electron's own phase `m tau` within `pi`, it is
   below `pi / 2`: the binding fits in one line. The nucleon's binding needs more than ten
   (`NucleonInterface.nucleon_binding_capacity`).
 * `hydrogen_persists`: the parts persist, the binding is coherent, the overhead fits the
@@ -29,7 +29,7 @@ are inputs (as for the nucleon).
 
 noncomputable section
 namespace PMAtoms.HydrogenInterface
-open PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord PersistenceMechanics.UnitaryPillars
+open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord PersistenceMechanics.UnitaryPillars
 open PersistenceMechanics.PillarNecessity PMHadrons
 
 /-- The electron's and the proton's charges. -/
@@ -61,16 +61,16 @@ theorem lone_part_shells_carry (j : Fin 2) {ι κ : Type*} (s : Finset ι) (b : 
 /-- **The binding fits in one line.** With `alpha < 1` and the electron's phase `m tau` within
 `pi`, the ground binding's phase is below `pi`. -/
 theorem binding_in_one_line (m τ : ℝ) (hm : 0 ≤ m) (hτ : 0 ≤ τ) (hmτ : m * τ ≤ Real.pi) :
-    PMAtoms.rydbergEnergy PMConstants.Values.alpha m * τ < Real.pi := by
-  obtain ⟨h0, h1⟩ := PMSubstrate.causalCoupling_bounds
-  have ha : (PMConstants.Values.alpha) ^ 2 ≤ 1 := by
-    show PMSubstrate.causalCoupling ^ 2 ≤ 1
+    PMAtoms.rydbergEnergy E8Constants.Values.alpha m * τ < Real.pi := by
+  obtain ⟨h0, h1⟩ := E8Substrate.causalCoupling_bounds
+  have ha : (E8Constants.Values.alpha) ^ 2 ≤ 1 := by
+    show E8Substrate.causalCoupling ^ 2 ≤ 1
     nlinarith
   have hmt : 0 ≤ m * τ := mul_nonneg hm hτ
-  have e : PMAtoms.rydbergEnergy PMConstants.Values.alpha m * τ =
-      PMConstants.Values.alpha ^ 2 * (m * τ) / 2 := by
+  have e : PMAtoms.rydbergEnergy E8Constants.Values.alpha m * τ =
+      E8Constants.Values.alpha ^ 2 * (m * τ) / 2 := by
     unfold PMAtoms.rydbergEnergy; ring
-  have hle : PMConstants.Values.alpha ^ 2 * (m * τ) ≤ m * τ := by nlinarith
+  have hle : E8Constants.Values.alpha ^ 2 * (m * τ) ≤ m * τ := by nlinarith
   rw [e]
   linarith [Real.pi_pos]
 

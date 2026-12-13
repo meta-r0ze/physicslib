@@ -1,13 +1,13 @@
 # KA: stationary reference and H-independent laws
 
 Baseline `8f5a1b3`, physicslib main. Read AGENTS, SCOPE, KA maps and node_execution_report,
-PMAction Main result / WeakField / DiscreteCausal / ResponseLaw and VacuumCell first.
+E8Action Main result / WeakField / DiscreteCausal / ResponseLaw and VacuumCell first.
 Cheap seeded random-unitary and actual-slot tests precede Lean changes. No H_node, occupied
 mode, theta, measured input or fitted price is selected.
 
-## PMAction result → node analogue → status
+## E8Action result → node analogue → status
 
-| PMAction result | Node analogue | Status |
+| E8Action result | Node analogue | Status |
 | --- | --- | --- |
 | StationaryNecessity / VacuumCell | `NodeLaws.reference`, `reference_persists`, `reference_service_iff` | Proved stationary budget; bare reference w=0, one line. Repair w on n lines persists iff w<=n*pi. Physical repair primitive inventory/price remains open. |
 | Canonical CompositeExecution | `CompositeExecution.WithStationaryParts`, `stationary_pillars`, `total_demand_le_capacity`; `NodeLaws.withReference_persists` | Smallest attachment sibling reuses the canonical host's whole, binding and Interface; no second interface/rule definition. Stationary parts owe Capacity/Toll, not positive-drift Map/Protocol. |

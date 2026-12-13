@@ -1,5 +1,5 @@
 import PMAtoms.NuclearLine
-import PMAction.CoulombKernel
+import E8Action.CoulombKernel
 import Mathlib.Tactic
 
 /-!
@@ -12,7 +12,7 @@ mirror pair are proved here; the absolute E8 coupling scale remains open.
 
 noncomputable section
 namespace PMAtoms
-open PMAction.CoulombKernel
+open E8Action.CoulombKernel
 
 def qH3 : Fin 3 → ℝ := ![1, 0, 0]
 def qHe3 : Fin 3 → ℝ := ![1, 1, 0]

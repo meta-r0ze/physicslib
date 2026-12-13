@@ -1,13 +1,13 @@
 import PMHadrons.HadronForm
 import PMHadrons.NucleonLedger
-import PMAction.PairSubRecord
+import E8Action.PairSubRecord
 import PMHadrons.MagneticShare
 import PMHadronConstants.Units
 
 /-!
 # The light hadron spectrum from the pair spin price
 
-PMAction `PairSubRecord`: a pair's spin pattern is priced per unit `σᵢ·σⱼ` at one line per colour
+E8Action `PairSubRecord`: a pair's spin pattern is priced per unit `σᵢ·σⱼ` at one line per colour
 state over four (`unitPrice`): `3/4` line in a baryon (two quarks, 3 colour states), `9/4` line in
 a meson (quark and antiquark, 9), each part scaled by its light-to-own mass ratio. A spin-0 pair
 (`−3` units) is credited, an aligned pair (`+1`) pays. One line is `πΔ` electron masses (`Units.line`);
@@ -45,7 +45,7 @@ from it sit 2–3% low (from ρ instead, K* is `+0.1%`).
 
 noncomputable section
 namespace PMHadrons.SpinFlip
-open PMAction.PairSubRecord
+open E8Action.PairSubRecord
 open PMHadrons.NucleonLedger
 open HadronForm
 open PMHadronConstants.Units
@@ -131,8 +131,8 @@ theorem lambda_from_nucleon_mev :
     (1113.98188 : ℝ) < baryon (-3) 0 0 1 * CompositeMasses.me ∧
       baryon (-3) 0 0 1 * CompositeMasses.me < 1113.98190 := by
   rw [lambda_eq]
-  unfold nucleon strangeStep CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV
-  rw [PMSubstrate.E8Values.sigma_eq]
+  unfold nucleon strangeStep CompositeMasses.me E8Substrate.SIUnits.electronMassMeV
+  rw [E8Substrate.E8Values.sigma_eq]
   have hp := CompositeMasses.proton_value
   have hn := CompositeMasses.neutron_value
   have hg := CompositeMasses.g_b

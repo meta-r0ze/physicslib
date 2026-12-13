@@ -1,12 +1,12 @@
 import PMFlavor.CKMDressing
 import PMFlavor.FlavorInvariants
-import PMConstants.FlavorDressing
+import E8Constants.FlavorDressing
 import Mathlib.Tactic
 
 /-!
 # The Cabibbo dressing constant is a derived invariant expression
 
-Upstream `PMConstants.FlavorDressing` shows the number is the reference-frame deficit carried by
+Upstream `E8Constants.FlavorDressing` shows the number is the reference-frame deficit carried by
 the spatial outlets: with overhead `η = 171/172` and `D = 4`, `1 − (1−η)/(D − 1) = 515/516`.
 The outlets are the three channels of the minimal dilation (`DressingChannels`), and the loss, a
 registered transfer, puts no weight on the time axis (`DressingEvent`). An earlier version used the
@@ -25,34 +25,34 @@ remaining physical claim about the anomaly (see `E8PConstants.FlavorPulls.first_
 
 noncomputable section
 namespace PMFlavor.CabibboDressing
-open PMSubstrate
+open E8Substrate
 
 /-- **`q2` is the reference deficit over the spatial directions.** This is the upstream
-`PMConstants.FlavorDressing.cabibbo_deficit_spatial` expression. -/
+`E8Constants.FlavorDressing.cabibbo_deficit_spatial` expression. -/
 theorem q2_eq_spatial_reference :
-    CKMDressing.q2 = 1 - (1 - PMConstants.overhead) /
-      ((PMSubstrate.E8Values.D : ℝ) - 1) := by
-  rw [PMConstants.FlavorDressing.cabibbo_deficit_spatial]
+    CKMDressing.q2 = 1 - (1 - E8Constants.overhead) /
+      ((E8Substrate.E8Values.D : ℝ) - 1) := by
+  rw [E8Constants.FlavorDressing.cabibbo_deficit_spatial]
   unfold CKMDressing.q2
   norm_num
 
 /-- The same deficit written with the frame resolution `R_M = D·Δ = 172`. -/
 theorem q2_eq_frame_deficit :
-    CKMDressing.q2 = 1 - 1 / (((PMSubstrate.E8Values.D : ℝ) - 1) *
-      (PMSubstrate.E8Values.RM : ℝ)) := by
-  rw [PMConstants.FlavorDressing.cabibbo_deficit_frame]
+    CKMDressing.q2 = 1 - 1 / (((E8Substrate.E8Values.D : ℝ) - 1) *
+      (E8Substrate.E8Values.RM : ℝ)) := by
+  rw [E8Constants.FlavorDressing.cabibbo_deficit_frame]
   unfold CKMDressing.q2
   norm_num
 
 /-- **The denominator `516` is `(D − 1)·R_M`.** -/
 theorem spatial_denominator :
-    ((PMSubstrate.E8Values.D : ℝ) - 1) * (PMSubstrate.E8Values.RM : ℝ) = 516 :=
-  PMConstants.FlavorDressing.spatial_denominator
+    ((E8Substrate.E8Values.D : ℝ) - 1) * (E8Substrate.E8Values.RM : ℝ) = 516 :=
+  E8Constants.FlavorDressing.spatial_denominator
 
 /-- **The first-row deficit is `1/((D − 1)·R_M)`.** -/
 theorem deficit_eq :
-    1 - CKMDressing.q2 = 1 / (((PMSubstrate.E8Values.D : ℝ) - 1) *
-      (PMSubstrate.E8Values.RM : ℝ)) := by
+    1 - CKMDressing.q2 = 1 / (((E8Substrate.E8Values.D : ℝ) - 1) *
+      (E8Substrate.E8Values.RM : ℝ)) := by
   rw [q2_eq_frame_deficit]; ring
 
 /-- The dressing keeps the amplitude in `(0,1)`: it is a genuine contraction. -/

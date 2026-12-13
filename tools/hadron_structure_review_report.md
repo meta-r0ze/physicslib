@@ -87,7 +87,7 @@ There is no PM argument forcing all residuals onto the whole or forcing all spin
 4. Deleted the duplicate PairSubRecord.alignedPairs and its two helper values. NucleonLedger.spinOccupation now takes `twoS : Nat` and uses the canonical PairSpin.alignedPairs. Its nucleon/Delta values and Delta increment are unchanged. This is an intentional internal API change, not a compatibility alias.
 5. MagneticShare.strangeShare reads Units.strangeStep rather than duplicating its formula. The expression's value and moment bounds are unchanged.
 6. Corrected source claims in PairSpin, PairSubRecord, Units, StrangeCarrier, TollGovernor, NucleonBase, NucleonLedger, HadronForm, HadronRest, MesonMasses, MagneticShare, ChannelClass and Occupancy. They now distinguish conditional algebra from physical record/ownership/persistence claims.
-7. Rewrote both libraries' README/OVERVIEW and TODO maps. Updated the affected upstream PMAction/PersistenceMechanics overview and open application obligations. Added the reproducible structural diagnostic and a targeted Lean check for conservation, multi-line budget specialization, retired-name absence and allowed axioms.
+7. Rewrote both libraries' README/OVERVIEW and TODO maps. Updated the affected upstream E8Action/PersistenceMechanics overview and open application obligations. Added the reproducible structural diagnostic and a targeted Lean check for conservation, multi-line budget specialization, retired-name absence and allowed axioms.
 
 No CompositeMasses definition changes. No change to the strange-step coefficient, exported nucleon/meson masses, magnetic moments or Delta increment. The changed numerical quantities are the internal pi0 constituent budget and the conditional nucleon interface allocation/capacity premise. No formula was chosen to improve a data comparison.
 
@@ -131,7 +131,7 @@ Neither one-line correction nor whole-held compatibility resolves the strange-pa
 
 ## Coverage and validation limits
 
-The diagnostic finds all **28** Lean modules in the two library directories reachable from their two library roots; no orphan reviewed module is outside that static closure. The project import closure contains 551 modules across PersistenceMechanics, PMSubstrate, PMAction, PMConstants, PMKAutomaton, PMElementaryParticles, PMFermionConstants, PMFlavor, PMHadronConstants and PMHadrons. This is an import-coverage statement, not a claim of semantic review or rechecking of all 551 modules.
+The diagnostic finds all **28** Lean modules in the two library directories reachable from their two library roots; no orphan reviewed module is outside that static closure. The project import closure contains 551 modules across PersistenceMechanics, E8Substrate, E8Action, E8Constants, PMKAutomaton, PMElementaryParticles, PMFermionConstants, PMFlavor, PMHadronConstants and PMHadrons. This is an import-coverage statement, not a claim of semantic review or rechecking of all 551 modules.
 
 The review traces the ledger/record interfaces and the upstream definitions used in the findings. It does not independently certify all finite spin-flavour computations, the external perturbative derivations, or the complete transitive tree. No full build, full AuditStrict or full AuditDependencies run is claimed. Targeted Lean checks and the structural arithmetic checks are recorded separately with their actual results.
 
@@ -146,7 +146,7 @@ The Lean diagnostic needs current artifacts for the changed interface, pair-coun
 
 ### Checks actually completed
 
-All functional edits passed individual `lake env lean` checks. Only the required changed module artifacts were refreshed with `lake env lean -o ...` for dependent checks. Passed modules: PersistenceMechanics.Execution.CompositeExecution, PMAction.PairSubRecord, PMHadrons.NucleonInterface, PMHadrons.MesonLines, PMHadrons.NucleonLedger and PMHadrons.MagneticShare. Targeted downstream source checks also passed for PMHadrons.SpinFlip, PMHadronsDecay.NeutronTransition and PMHadronsDecay.PionTransition.
+All functional edits passed individual `lake env lean` checks. Only the required changed module artifacts were refreshed with `lake env lean -o ...` for dependent checks. Passed modules: PersistenceMechanics.Execution.CompositeExecution, E8Action.PairSubRecord, PMHadrons.NucleonInterface, PMHadrons.MesonLines, PMHadrons.NucleonLedger and PMHadrons.MagneticShare. Targeted downstream source checks also passed for PMHadrons.SpinFlip, PMHadronsDecay.NeutronTransition and PMHadronsDecay.PionTransition.
 
 `lake env lean tools/check_hadron_structure.lean` passed. It verifies multi-line budget specialization, pi0 conservation, unchanged proposed spin values and absence of the retired duplicate. The seven printed proof dependencies contain only `propext`, `Classical.choice` and `Quot.sound`.
 

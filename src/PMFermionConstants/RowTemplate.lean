@@ -43,7 +43,7 @@ This is the canonical row definition and the only source of row values.
 noncomputable section
 namespace PMFermionConstants.RowTemplate
 open PMElementaryParticles
-open PMSubstrate PMSubstrate.E8Values SectorCurrency CorrectionsII BoundaryCredits BoundaryClosures
+open E8Substrate E8Substrate.E8Values SectorCurrency CorrectionsII BoundaryCredits BoundaryClosures
 
 /-- Facts about a record that switch pillar terms on. -/
 structure Switches where
@@ -116,7 +116,7 @@ carried area in every interaction direction (`MassHop.colour_carried_term`). Its
 interaction directions (any placement `f`; `sigma = 1 + D`), so the colour cone's
 coordinate-event pairs are already among the carried pairs and are not paid twice. The union is
 `sigma * Delta^2`: b's leading term. -/
-theorem colour_cone_inside_carried (shape : PMSubstrate.PersistenceCounts.CausalCones.Shape)
+theorem colour_cone_inside_carried (shape : E8Substrate.PersistenceCounts.CausalCones.Shape)
     (f : Fin D → Fin 5) :
     (((Finset.univ : Finset (Fin 5)) ×ˢ Localization.areaCone shape Delta) ∪
         ((Finset.univ.image f) ×ˢ Localization.areaCone shape Delta)).card = sigma * Delta ^ 2 := by
@@ -202,7 +202,7 @@ theorem toll_monotone {a b : ℝ} (_ha : 0 ≤ a) (hab : a ≤ b) (hb : b < 1) (
 theorem toll_cert (L : ℕ) :
     toll L (0.007297352562 : ℝ) ≤ toll L causalCoupling ∧
       toll L causalCoupling ≤ toll L (0.007297352563 : ℝ) := by
-  have ha := PMConstants.CertifiedConstants.alpha_bounds
+  have ha := E8Constants.CertifiedConstants.alpha_bounds
   exact ⟨toll_monotone (by norm_num) ha.1.le causalCoupling_bounds.2 L,
     toll_monotone causalCoupling_bounds.1.le ha.2.le (by norm_num) L⟩
 

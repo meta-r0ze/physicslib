@@ -9,11 +9,11 @@ noncomputable section
 set_option synthInstance.maxSize 512
 set_option backward.isDefEq.respectTransparency false
 namespace PMFlavor.NativeMassBasis
-open Matrix PMAction NativeFlavorCurrent
+open Matrix E8Action NativeFlavorCurrent
 open scoped Kronecker
 
 def link (Uu Ud : FlavorCurrent.M) (mu md : Fin 3 → ℝ) : Matrix F F ℂ :=
-  fromBlocks (PMAction.FlavorEvolution.hamiltonian Uu mu) 0 0 (PMAction.FlavorEvolution.hamiltonian Ud md)
+  fromBlocks (E8Action.FlavorEvolution.hamiltonian Uu mu) 0 0 (E8Action.FlavorEvolution.hamiltonian Ud md)
 def spectrum (mu md : Fin 3 → ℝ) : F → ℝ := Sum.elim mu md
 
 theorem link_hermitian (Uu Ud : FlavorCurrent.M) (mu md : Fin 3 → ℝ) :
@@ -22,7 +22,7 @@ theorem link_hermitian (Uu Ud : FlavorCurrent.M) (mu md : Fin 3 → ℝ) :
     (MassMixing.mass_hermitian Ud md).eq]
 
 private theorem mass_diagonal (U : FlavorCurrent.M) (m : Fin 3 → ℝ) (hU : U * Uᴴ = 1) :
-    Uᴴ * PMAction.FlavorEvolution.hamiltonian U m * U = PMAction.LinkExpansion.genDiag m := by
+    Uᴴ * E8Action.FlavorEvolution.hamiltonian U m * U = E8Action.LinkExpansion.genDiag m := by
   rw [Matrix.mul_assoc, MassMixing.diagonalizes U m hU, ← Matrix.mul_assoc,
     mul_eq_one_comm.mp hU, Matrix.one_mul]
 
@@ -34,7 +34,7 @@ theorem diagonalizes_link (Uu Ud : FlavorCurrent.M) (mu md : Fin 3 → ℝ)
     fromBlocks_multiply, mul_zero, zero_mul, add_zero, zero_add, mass_diagonal Uu mu hu,
     mass_diagonal Ud md hd]
   ext i j
-  cases i <;> cases j <;> simp [PMAction.LinkExpansion.genDiag, spectrum, diagonal_apply, fromBlocks]
+  cases i <;> cases j <;> simp [E8Action.LinkExpansion.genDiag, spectrum, diagonal_apply, fromBlocks]
 
 
 end PMFlavor.NativeMassBasis

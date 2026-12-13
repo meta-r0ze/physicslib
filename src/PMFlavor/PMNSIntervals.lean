@@ -19,8 +19,8 @@ lemma input_bounds (i : Fin 3) :
     constructor <;> linarith [hp.1,hp.2]
   · change 0.57479<(1+Real.pi/21)/2 ∧ (1+Real.pi/21)/2<0.57481
     constructor <;> linarith
-  · change 0.0218920<3/PMSubstrate.geometricIndex ∧ 3/PMSubstrate.geometricIndex<0.0218921
-    have hd : 0<PMSubstrate.geometricIndex := by linarith [ha.1]
+  · change 0.0218920<3/E8Substrate.geometricIndex ∧ 3/E8Substrate.geometricIndex<0.0218921
+    have hd : 0<E8Substrate.geometricIndex := by linarith [ha.1]
     constructor
     · rw [lt_div_iff₀ hd]; linarith [ha.2]
     · rw [div_lt_iff₀ hd]; linarith [ha.1]

@@ -15,7 +15,7 @@ open Matrix
 /-- The three squared sines, in 12, 23, 13 order. Solar: the in-cycle share `π/10`
 (`ConductionRule.lepton_rule`). Atmospheric and reactor: supplied. -/
 def sineSquared : Fin 3 → ℝ :=
-  ![Real.pi/10, (1+Real.pi/21)/2, 3/PMSubstrate.geometricIndex]
+  ![Real.pi/10, (1+Real.pi/21)/2, 3/E8Substrate.geometricIndex]
 
 theorem sineSquared_range (j : Fin 3) : 0<sineSquared j ∧ sineSquared j<1 := by
   have hai := CKM.ai_bounds
@@ -25,7 +25,7 @@ theorem sineSquared_range (j : Fin 3) : 0<sineSquared j ∧ sineSquared j<1 := b
     constructor <;> linarith [hp.1,hp.2]
   · change 0<(1+Real.pi/21)/2 ∧ (1+Real.pi/21)/2<1
     constructor <;> linarith
-  · change 0<3/PMSubstrate.geometricIndex ∧ 3/PMSubstrate.geometricIndex<1
+  · change 0<3/E8Substrate.geometricIndex ∧ 3/E8Substrate.geometricIndex<1
     constructor
     · apply div_pos (by norm_num); linarith [hai.1]
     · rw [div_lt_one (by linarith [hai.1])]; linarith [hai.1]

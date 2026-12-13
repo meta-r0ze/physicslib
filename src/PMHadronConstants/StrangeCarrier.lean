@@ -1,5 +1,5 @@
-import PMConstants.CarrierDirectionRegister
-import PMSubstrate.TollFilters
+import E8Constants.CarrierDirectionRegister
+import E8Substrate.TollFilters
 import Mathlib.Tactic
 
 /-!
@@ -21,9 +21,9 @@ an occupation selection theorem.
 namespace PMHadronConstants.StrangeCarrier
 
 open Finset
-open PMSubstrate.E8Values
+open E8Substrate.E8Values
 
-open PMConstants.CarrierDirectionRegister
+open E8Constants.CarrierDirectionRegister
 
 /-- Proposed colour-singlet base coefficient `chi`; its physical allocation is separate. -/
 abbrev singletBase : ℕ := chi
@@ -44,7 +44,7 @@ carrier holds are exactly the ones `residual_card` removes from the `R_M` cycle,
 `R_M − σ = 167` for Protocol to coordinate. -/
 theorem lineFootprint_compl {R : ℕ} (e : Fin directions → Fin R) (he : Function.Injective e) :
     (univ \ univ.image e).card = R - directions :=
-  PMSubstrate.TollFilters.residual_card e he
+  E8Substrate.TollFilters.residual_card e he
 
 /-- Meson occupancy: the colour-singlet base plus the line carriers' direction footprints. -/
 def mesonOccupancy (line : ℕ) : ℕ := singletBase + directions * line
@@ -62,7 +62,7 @@ theorem residual_eq : RM - directions = 167 := by decide
 
 /-! ## Canonical direction register
 
-PMConstants.CarrierDirectionRegister now owns the finite direction space,
+E8Constants.CarrierDirectionRegister now owns the finite direction space,
 point/line register and cardinality proofs. Full-register occupation by a
 physical carrier remains the named line-carrier premise. The equality below
 restates the declared meson occupancy through that register; it does not

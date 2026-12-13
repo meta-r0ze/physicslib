@@ -61,10 +61,10 @@ def constituents : Species → Composite
   | .neutrino => [PMElementaryParticles.CatalogueSelection.neutrino Composite.light]
   | .antineutrino => [PMElementaryParticles.CatalogueSelection.neutrino Composite.light true]
   | .photon => [PMElementaryParticles.CatalogueSelection.photon]
-  | .muon => [PMElementaryParticles.CatalogueSelection.chargedLepton (PMSubstrate.Generation.key 0)]
+  | .muon => [PMElementaryParticles.CatalogueSelection.chargedLepton (E8Substrate.Generation.key 0)]
   | .antimuon =>
-      [PMElementaryParticles.CatalogueSelection.chargedLepton (PMSubstrate.Generation.key 0) true]
-  | .tau => [PMElementaryParticles.CatalogueSelection.chargedLepton (PMSubstrate.Generation.key 2)]
+      [PMElementaryParticles.CatalogueSelection.chargedLepton (E8Substrate.Generation.key 0) true]
+  | .tau => [PMElementaryParticles.CatalogueSelection.chargedLepton (E8Substrate.Generation.key 2)]
   | .pion0 => Composite.pion0
   | .pionPlus => Composite.pionPlus
   | .kaon0 => Composite.kaon0
@@ -326,8 +326,8 @@ theorem one_le_mass_of_neutrino_ne {s : Species} (h : s ≠ .neutrino) (h' : s �
       | linarith [PMHadrons.CompositeMasses.pionPlus_value.1]
       | linarith [PMHadrons.CompositeMasses.kaonPlus_value.1]
       | (unfold PMHadrons.CompositeMasses.kaon0
-         rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq,
-           PMSubstrate.E8Values.D_eq, PMSubstrate.E8Values.nu_eq]
+         rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq,
+           E8Substrate.E8Values.D_eq, E8Substrate.E8Values.nu_eq]
          linarith [PMHadrons.CompositeMasses.g_b.1,
                    PMHadrons.CompositeMasses.pi_b.2])
 

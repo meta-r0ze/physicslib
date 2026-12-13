@@ -32,7 +32,7 @@ statements an earlier review item was missing.
 
 noncomputable section
 namespace PMFlavor.WolfensteinOctant
-open PMSubstrate.E8Values FlavorInvariants
+open E8Substrate.E8Values FlavorInvariants
 
 /-- The solar value is the in-cycle share `π/10`. -/
 theorem solar_value : PMNS.sineSquared 0 = Real.pi / 10 := FlavorInvariants.solar_eq
@@ -61,12 +61,12 @@ theorem atmos_gt_half : 1 / 2 < PMNS.sineSquared 1 := by
 /-- **The reactor angle is small.** `sin²θ₁₃ < 1/4`, hence in no upper octant. -/
 theorem reactor_lt_quarter : PMNS.sineSquared 2 < 1 / 4 := by
   rw [FlavorInvariants.reactor_eq]
-  have hg : (137 : ℝ) < PMSubstrate.geometricIndex := by
+  have hg : (137 : ℝ) < E8Substrate.geometricIndex := by
     have := CKM.ai_bounds
     linarith
-  have hd : 0 < PMSubstrate.geometricIndex := by linarith
+  have hd : 0 < E8Substrate.geometricIndex := by linarith
   rw [div_lt_iff₀ hd]
-  -- (σ − χ) < PMSubstrate.geometricIndex/4
+  -- (σ − χ) < E8Substrate.geometricIndex/4
   have hs : ((sigma : ℝ) - chi) = 3 := by
     have := sigma_eq; have := chi_eq
     norm_num

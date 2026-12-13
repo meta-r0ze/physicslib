@@ -1,14 +1,14 @@
 import PMFermionConstants.RowTemplate
-import PMAction.Execution.MovingRecord
+import E8Action.Execution.MovingRecord
 import PersistenceMechanics.Execution.CompositeExecution
-import PMConstants.LinkGapLaw
-import PMSubstrate.ClockScale
+import E8Constants.LinkGapLaw
+import E8Substrate.ClockScale
 import Mathlib.Analysis.Real.Pi.Bounds
 /-!
 # Rows to records: line counts, and the electron's record
 
-At the physical tick (`PMSubstrate.ClockScale.recordTick`, `1/Delta` electron time units) one mode
-record holds at most `pi Delta` (about 135) electron masses (`PMAction.Execution.ModeRecord.single_line_iff`).
+At the physical tick (`E8Substrate.ClockScale.recordTick`, `1/Delta` electron time units) one mode
+record holds at most `pi Delta` (about 135) electron masses (`E8Action.Execution.ModeRecord.single_line_iff`).
 A row of mass `m` (electron units) therefore needs at least `lines m = ceil(m/(pi Delta))` lines
 (KA `LineCount.electron_unit_line_count`):
 
@@ -19,7 +19,7 @@ A row of mass `m` (electron units) therefore needs at least `lines m = ceil(m/(p
 | tau | 3477.37 | 26 (`tau_lines`) |
 
 `electron_record_six_pillars`: the electron is one line. Its light record
-(`PMAction.Execution.MovingRecord.lightRecord`) with light mass its row, at the physical tick, has all
+(`E8Action.Execution.MovingRecord.lightRecord`) with light mass its row, at the physical tick, has all
 six pillars while its energy stays within the line (`epsilon^2 + 1 <= (pi Delta)^2`).
 
 ## The muon as a composite of its coordinate lines
@@ -57,9 +57,9 @@ by the vacuum parent, so the muon keeps only differences and is credited `2 = ch
 
 noncomputable section
 namespace PMFermionConstants.RowRecord
-open PMFermionConstants.RowTemplate PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord
+open PMFermionConstants.RowTemplate E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord
 open PMElementaryParticles
-open PMSubstrate PMSubstrate.E8Values SectorCurrency CorrectionsII BoundaryCredits BoundaryClosures
+open E8Substrate E8Substrate.E8Values SectorCurrency CorrectionsII BoundaryCredits BoundaryClosures
 
 /-- Lines a row of mass `m` needs at the physical tick. -/
 def lines (m : ℝ) : ℕ := ⌈m / (Real.pi * (E8Values.Delta : ℝ))⌉₊
@@ -217,7 +217,7 @@ theorem muon_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.Pro
     rw [mul_one_div, div_le_iff₀ hD]
     exact hq i
   have hpart : ∀ i, ((muonComposite q b w).part i).Persists := fun i =>
-    PMAction.Execution.RestExecution.restExecution_persists _
+    E8Action.Execution.RestExecution.restExecution_persists _
       (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _
       (by linarith [hphase i])
   have hslack : 1 / 100 ≤ (muonComposite q b w).slack := by
@@ -325,7 +325,7 @@ theorem lines_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.Pr
     rw [mul_one_div, div_le_iff₀ hD]
     exact hq i
   have hpart : ∀ i, ((linesComposite q b w ov hov cap).part i).Persists := fun i =>
-    PMAction.Execution.RestExecution.restExecution_persists _
+    E8Action.Execution.RestExecution.restExecution_persists _
       (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _
       (le_trans (hphase i) hβ)
   have hslack : ((n : ℝ) + 1) * (Real.pi - β) ≤ (linesComposite q b w ov hov cap).slack := by
@@ -443,14 +443,14 @@ theorem tau_persists_iff {Q : Type*} [PersistenceMechanics.PillarNecessity.Proto
 
 A row's mass is the row times the electron unit, and the vacuum value is a fixed multiple of the
 same unit (`ElectroweakE8.vev = vevRatio * me`), so a row's mass is proportional to `v`. Its coupling
-modifier `kappa = (v/m) dm/dv` (`PMConstants.LinkGapLaw.kappa`) is then exactly `1` for every row
+modifier `kappa = (v/m) dm/dv` (`E8Constants.LinkGapLaw.kappa`) is then exactly `1` for every row
 (`row_kappa`). The wall-gap laws of `LinkGapLaw` (`kappa_cost`, `kappa_amp`) belong to the wall/wire
 mechanism, which no longer sets masses (the wire carries only mixing). -/
 
 /-- **Every row has `kappa = 1`**: mass `(r/R) v` with `r` the row and `R = vevRatio`. -/
 theorem row_kappa (r R v : ℝ) (hr : r ≠ 0) (hR : R ≠ 0) (hv : v ≠ 0) :
-    PMConstants.LinkGapLaw.kappa v (r / R * v) (r / R) = 1 := by
-  unfold PMConstants.LinkGapLaw.kappa
+    E8Constants.LinkGapLaw.kappa v (r / R * v) (r / R) = 1 := by
+  unfold E8Constants.LinkGapLaw.kappa
   field_simp
 
 end PMFermionConstants.RowRecord

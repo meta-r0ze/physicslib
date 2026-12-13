@@ -2,8 +2,8 @@
 """Gap over light band on the bare derived wire (external, numerical; substrate inputs only).
 
 Two-wall wire of tools/first_row_readout.py with the derived inputs only: heavy weight s = 1 (bare
-wire), node coupling k = alpha/2 (PMAction.ReferenceNode), exact resonance delta = -1
-(PMAction.OtherWallStationary). For each clock ratio r = K_f/|y| print the lowest gapped |E| over
+wire), node coupling k = alpha/2 (E8Action.ReferenceNode), exact resonance delta = -1
+(E8Action.OtherWallStationary). For each clock ratio r = K_f/|y| print the lowest gapped |E| over
 the light band's top. A light parent releases less energy than its mass, which is at most that
 top, so gapped daughters are never kinematically open (EP OVERVIEW, daughter channels).
 No recorded mass enters.

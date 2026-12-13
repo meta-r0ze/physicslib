@@ -1,14 +1,14 @@
 import PMFermionConstants.RowTemplate
-import PMConstants.ElectroweakBounds
-import PMConstants.WZOnShell
-import PMConstants.CertifiedConstants
+import E8Constants.ElectroweakBounds
+import E8Constants.WZOnShell
+import E8Constants.CertifiedConstants
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Real.Pi.Bounds
 /-!
 # Leptonic screening of the electric read, from the lepton rows
 
-The W and Z execute their reads at their own mass (PMConstants `ReadScale`), so the electric
+The W and Z execute their reads at their own mass (E8Constants `ReadScale`), so the electric
 coupling in their masses is screened by the charged records lighter than them. For the three
 charged leptons, with masses their rows times the electron unit, the one-loop screening between
 `0` and the Z is
@@ -18,7 +18,7 @@ charged leptons, with masses their rows times the electron unit, the one-loop sc
 (`deltaAlphaLept`). `deltaAlphaE8`: with the substrate's `alpha`, the tree Z (`89.57 .. 89.58`
 GeV, `ElectroweakBounds.z_mass_bounds`) and the rows (`RowTemplate.row_bounds`), the value lies in
 `0.0312 .. 0.0315` (`deltaAlphaE8_bounds`; standard leptonic value `0.0315`). It is the leptonic
-part of `Delta r` in PMConstants `WZOnShell.on_shell_relation`.
+part of `Delta r` in E8Constants `WZOnShell.on_shell_relation`.
 
 Log certificates: `log_between` turns `exp` bounds (`Real.exp_one_gt_d9`, `exp_one_lt_d9`, and
 `(1 + x/32)^32 <= exp x <= (1 - x/32)^(-32)`) into bounds on `log`.
@@ -38,10 +38,10 @@ def deltaAlphaLept (a mZ me : ℝ) : ℝ :=
 
 /-- The E8 value: the substrate's `alpha`, the tree Z, the electron unit in GeV. -/
 def deltaAlphaE8 : ℝ :=
-  deltaAlphaLept PMSubstrate.causalCoupling
-    (Real.sqrt (PMConstants.GaugeSpectrum.zMassSquared PMSubstrate.causalCoupling
-      PMConstants.ElectroweakBounds.electronGeV))
-    PMConstants.ElectroweakBounds.electronGeV
+  deltaAlphaLept E8Substrate.causalCoupling
+    (Real.sqrt (E8Constants.GaugeSpectrum.zMassSquared E8Substrate.causalCoupling
+      E8Constants.ElectroweakBounds.electronGeV))
+    E8Constants.ElectroweakBounds.electronGeV
 
 /-! ## Log certificates -/
 
@@ -136,12 +136,12 @@ private theorem scale_bounds {A S : ℝ} (hA : 0.007297352562 < A ∧ A < 0.0072
 
 /-- **The leptonic screening from the rows lies in `0.0312 .. 0.0315`.** -/
 theorem deltaAlphaE8_bounds : 0.0312 < deltaAlphaE8 ∧ deltaAlphaE8 < 0.0315 := by
-  have hme : PMConstants.ElectroweakBounds.electronGeV = 51099895069 / 10 ^ 14 := by
-    rw [PMConstants.ElectroweakBounds.electronGeV, PMSubstrate.SIUnits.electronMassGeV_eq,
-      ← PMSubstrate.SIUnits.electronMassMeVRat_cast]
-    norm_num [PMSubstrate.SIUnits.electronMassMeVRat]
-  have hme0 : 0 < PMConstants.ElectroweakBounds.electronGeV := by rw [hme]; norm_num
-  have hmZ := PMConstants.ElectroweakBounds.z_mass_bounds
+  have hme : E8Constants.ElectroweakBounds.electronGeV = 51099895069 / 10 ^ 14 := by
+    rw [E8Constants.ElectroweakBounds.electronGeV, E8Substrate.SIUnits.electronMassGeV_eq,
+      ← E8Substrate.SIUnits.electronMassMeVRat_cast]
+    norm_num [E8Substrate.SIUnits.electronMassMeVRat]
+  have hme0 : 0 < E8Constants.ElectroweakBounds.electronGeV := by rw [hme]; norm_num
+  have hmZ := E8Constants.ElectroweakBounds.z_mass_bounds
   have hmu := row_bounds .mu
   have hta := row_bounds .tau
   norm_num [rowBounds] at hmu hta
@@ -157,7 +157,7 @@ theorem deltaAlphaE8_bounds : 0.0312 < deltaAlphaE8 ∧ deltaAlphaE8 < 0.0315 :=
     (by norm_num) (by norm_num) (by rw [hme]; norm_num) (by rw [hme]; norm_num)
   push_cast at Le Lm Lt
   unfold deltaAlphaE8 deltaAlphaLept
-  exact scale_bounds PMConstants.CertifiedConstants.alpha_bounds
+  exact scale_bounds E8Constants.CertifiedConstants.alpha_bounds
     ⟨by linarith [Le.1, Lm.1, Lt.1], by linarith [Le.2, Lm.2, Lt.2]⟩
 
 end PMFermionConstants.LeptonScreening

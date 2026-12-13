@@ -37,13 +37,13 @@ def quadrupoleComponents : Nat := σ
 
 theorem quadrupoleComponents_eq_sigma : quadrupoleComponents = σ := rfl
 theorem quadrupoleComponents_eq : quadrupoleComponents = 5 := by
-  norm_num [quadrupoleComponents, σ, PMSubstrate.baseline]
+  norm_num [quadrupoleComponents, σ, E8Substrate.baseline]
 
 /-- Pairing uses `χ = 2` time-reversed channels. -/
 def pairingComponents : Nat := χ
 
 theorem pairingComponents_eq : pairingComponents = 2 := by
-  norm_num [pairingComponents, χ, PMSubstrate.baseline]
+  norm_num [pairingComponents, χ, E8Substrate.baseline]
 
 /-- Candidate Jahn–Teller deformation energy: a negative quadratic in the
 quadrupole components. -/
@@ -66,7 +66,7 @@ def deformationWeight : ℝ := shellWeight / ((Δ : ℝ) + (σ : ℝ))
 
 theorem deformationWeight_eq : deformationWeight = 43 / 288 := by
   unfold deformationWeight shellWeight
-  norm_num [Δ, σ, D, χ, PMSubstrate.baseline]
+  norm_num [Δ, σ, D, χ, E8Substrate.baseline]
 
 /-- Deformation excess above the `Z=82` threshold. -/
 def deformationExcess (z n : Nat) : Nat :=
@@ -126,12 +126,12 @@ theorem deformationWeight_eq_shell_axes_channels :
 /-- Upper proton closure `(σ−χ)(Δ−1) = 126`. -/
 def protonUpperShell : Nat := (σ - χ) * (Δ - 1)
 theorem protonUpperShell_eq : protonUpperShell = 126 := by
-  norm_num [protonUpperShell, σ, χ, Δ, PMSubstrate.baseline]
+  norm_num [protonUpperShell, σ, χ, Δ, E8Substrate.baseline]
 
 /-- Upper neutron closure `D(Δ+σ−χ) = 184`. -/
 def neutronUpperShell : Nat := D * (Δ + σ - χ)
 theorem neutronUpperShell_eq : neutronUpperShell = 184 := by
-  norm_num [neutronUpperShell, D, Δ, σ, χ, PMSubstrate.baseline]
+  norm_num [neutronUpperShell, D, Δ, σ, χ, E8Substrate.baseline]
 
 def protonExcessCapped (z : Nat) : Nat :=
   if protonShell < z ∧ z < protonUpperShell then
@@ -153,7 +153,7 @@ def deformationZFactor (z : Nat) : ℝ :=
 
 theorem deformationZFactor_cm : deformationZFactor 96 = 1 := by
   unfold deformationZFactor protonExcess
-  norm_num [protonShell_eq, ν, χ, PMSubstrate.baseline]
+  norm_num [protonShell_eq, ν, χ, E8Substrate.baseline]
 
 /-- Even-even deformation binding with the Z-dependent factor. -/
 def deformationBindingZ (z n : Nat) : ℝ :=

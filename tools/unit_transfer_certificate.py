@@ -3,8 +3,8 @@
 `SubstrateCharge.theta_zero_substrate`).
 
 The history operator is the Hermitian Wilson kernel H_W = g5 (D_W - M) at the Wilson point
-M = r = 1 of `PMAction.DomainWall`, on an L^4 torus, with the gauge field entering through the link
-transports on the hop (`PMAction.MatterContinuum`: the spinor hop with links is the
+M = r = 1 of `E8Action.DomainWall`, on an L^4 torus, with the gauge field entering through the link
+transports on the hop (`E8Action.MatterContinuum`: the spinor hop with links is the
 covariant Dirac term). The background is a constant U(1) field inside the colour group with n12
 flux quanta through the (0,1) planes and n34 through the (2,3) planes, topological charge
 n12 * n34.
@@ -18,8 +18,8 @@ Rigorous (python-flint ball arithmetic, 128 bits; floating point only proposes Q
    every |Re B_ii| exceeds that bound, the number of negative diagonal entries is exactly the
    number of negative eigenvalues of H, and H is invertible.
 4. The script also checks strict row dominance, sum_{j != i} |B_ij| < |B_ii| for every row, in ball
-   arithmetic: the hypothesis of PMAction.WilsonCertificate.wilson_certificate, which
-   PMConstants.UnitTransferWitness turns into the unit-winding witness. With step 4 the Gram bound
+   arithmetic: the hypothesis of E8Action.WilsonCertificate.wilson_certificate, which
+   E8Constants.UnitTransferWitness turns into the unit-winding witness. With step 4 the Gram bound
    of step 2 is not needed by the Lean side (row dominance forces Q invertible).
 
 Result (L = 3, dimension 324): the trivial history has 162 filled modes, the unit history
@@ -113,7 +113,7 @@ def certify(L,n12,n34):
             gF+=abs(G[i,j])**2
             if i!=j: eF+=abs(B[i,j])**2
     gF=gF.sqrt(); eF=eF.sqrt()
-    # the hypothesis of PMAction.WilsonCertificate.wilson_certificate: strict row dominance
+    # the hypothesis of E8Action.WilsonCertificate.wilson_certificate: strict row dominance
     for i in range(n):
         rs=flint.arb(0)
         for j in range(n):

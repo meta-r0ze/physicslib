@@ -6,7 +6,7 @@ import PersistenceMechanics.Pillars
 
 This work concerns decay and reference restoration. It does not supply a
 particle mass rule. The node roadmap covers registration and decay.
-PMAction owns the amplitude generator and its required sector workload.
+E8Action owns the amplitude generator and its required sector workload.
 
 The one-way projection is a restriction: the background trajectory cannot
 respond to which packet was supplied. It does NOT say that the packet is
@@ -61,7 +61,7 @@ restoring source, or mass reading is chosen.
 noncomputable section
 namespace PMKAutomaton.JointSuccessorConstraints
 open PMKAutomaton.Components
-open PMAction
+open E8Action
 
 /-- The background endpoint is independent of the entire initial packet bank. -/
 theorem packet_independent_background {B : Type*} {R : ℕ} (core : B → B)
@@ -122,7 +122,7 @@ theorem fifo_population_conserved (R : ℕ) (p : PacketBank R) :
   exact RecordTransport.tick_norm R p
 
 private theorem fifo_iterate_apply (R T : ℕ) (p : PacketBank R)
-    (slot : Fin (R+1) × PMConstants.PacketGaugeActions.Channels) :
+    (slot : Fin (R+1) × E8Constants.PacketGaugeActions.Channels) :
     ((fifoEquiv R)^[T] p) slot = p ((RecordTransport.shift R)^[T] slot) := by
   induction T generalizing slot with
   | zero => rfl
@@ -133,7 +133,7 @@ private theorem fifo_iterate_apply (R T : ℕ) (p : PacketBank R)
 
 set_option maxRecDepth 100000 in
 private theorem slot43_return :
-    ∀ slot : Fin 43 × PMConstants.PacketGaugeActions.Channels,
+    ∀ slot : Fin 43 × E8Constants.PacketGaugeActions.Channels,
       (RecordTransport.shift 42)^[43] slot = slot := by decide +kernel
 
 /-- Full bank return on the 43-cell FIFO; this gives no root-event admission. -/
@@ -142,7 +142,7 @@ theorem fifo43_return (p : PacketBank 42) : (fifoEquiv 42)^[43] p = p := by
   rw [fifo_iterate_apply, slot43_return]
 
 /-- An occupied slot changes at the first FIFO tick, despite full-period return. -/
-theorem fifo43_nontrivial (label : PMConstants.PacketGaugeActions.Channels) :
+theorem fifo43_nontrivial (label : E8Constants.PacketGaugeActions.Channels) :
     fifoEquiv 42 (Pi.single (0,label) 1) ≠ (Pi.single (0,label) 1 : PacketBank 42) := by
   intro h
   have hs := congrFun h (0,label)

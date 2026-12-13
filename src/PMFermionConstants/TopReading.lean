@@ -1,5 +1,5 @@
 import PersistenceMechanics.ReadSurvival
-import PMSubstrate.ClockScale
+import E8Substrate.ClockScale
 /-!
 # The top is read on its own, not through colour
 
@@ -22,7 +22,7 @@ about `1.5 GeV`, `Γ / Delta ≈ 70`).
 
 noncomputable section
 namespace PMFermionConstants.TopReading
-open PersistenceMechanics.ReadSurvival PMSubstrate
+open PersistenceMechanics.ReadSurvival E8Substrate
 
 /-- The shortest colour read: one root update, in electron time units. -/
 abbrev colourReadTime : ℝ := ClockScale.recordTick.electronUnits

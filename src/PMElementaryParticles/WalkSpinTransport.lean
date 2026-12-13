@@ -1,6 +1,6 @@
 import PMElementaryParticles.WalkCovariance
 import PMKAutomaton.AlignedSpinLift
-import PMAction.IsometricDynamics
+import E8Action.IsometricDynamics
 
 /-!
 # The fixed-root obstruction under the spin action
@@ -17,9 +17,9 @@ physical generator, sector boundary or new physical premise is selected.
 -/
 noncomputable section
 namespace PMElementaryParticles.WalkSpinTransport
-open Matrix PMAction
+open Matrix E8Action
 open PMKAutomaton.ClockRing PMKAutomaton.ClockSymmetry PMKAutomaton.AlignedSpinLift
-open PMAction.ConcreteFermion
+open E8Action.ConcreteFermion
 
 /-- A certificate in integer geometry; the internal reflection has no spacetime component. -/
 theorem internal_coordinates : ∀ (b : Fin 8) (i : Fin 4),

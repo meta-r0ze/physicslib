@@ -1,4 +1,4 @@
-import PMConstants.CarrierChannels
+import E8Constants.CarrierChannels
 import PMElementaryParticles.SubstrateFinalStates
 import PMElementaryParticles.CarrierSpecies
 import PMElementaryParticles.ChargeProtocols
@@ -19,12 +19,12 @@ open PMElementaryParticles.CarrierBridge
 open PMElementaryParticles.SubstrateFinalStates
 
 /-- Rational charge of a channel, read through its base protocol. -/
-def channelCharge (c : PMConstants.PacketGaugeActions.Channels) : ℚ :=
-  PMConstants.CarrierChannels.electric c
+def channelCharge (c : E8Constants.PacketGaugeActions.Channels) : ℚ :=
+  E8Constants.CarrierChannels.electric c
 
 /-- One row of the channel/particle ledger. -/
 structure ChannelRow where
-  channel : PMConstants.PacketGaugeActions.Channels
+  channel : E8Constants.PacketGaugeActions.Channels
   index : Fin 16
   base : Option BaseProtocol
   species : Option CarrierSpecies
@@ -34,9 +34,9 @@ structure ChannelRow where
   charge : ℚ
 
 /-- Build the ledger row for a channel. -/
-def row (c : PMConstants.PacketGaugeActions.Channels) : ChannelRow where
+def row (c : E8Constants.PacketGaugeActions.Channels) : ChannelRow where
   channel := c
-  index := PMConstants.PacketGaugeActions.channelIndex c
+  index := E8Constants.PacketGaugeActions.channelIndex c
   base := baseProtocol c
   species := channelSpecies c
   colourBulk := colourBulk c
@@ -46,24 +46,24 @@ def row (c : PMConstants.PacketGaugeActions.Channels) : ChannelRow where
 
 /-- The full 16-channel ledger. -/
 def ledger : List ChannelRow :=
-  (Finset.univ : Finset PMConstants.PacketGaugeActions.Channels).toList.map row
+  (Finset.univ : Finset E8Constants.PacketGaugeActions.Channels).toList.map row
 
 theorem ledger_length : ledger.length = 16 := by
   simp [ledger]
 
 /-- Fifteen active channels; one sterile vacancy. -/
 theorem active_channels_card :
-    (Finset.univ.filter fun c : PMConstants.PacketGaugeActions.Channels =>
+    (Finset.univ.filter fun c : E8Constants.PacketGaugeActions.Channels =>
       baseProtocol c ≠ none).card = 15 := by
   decide +kernel
 
 /-- The ledger charge is the substrate charge. -/
-theorem channelCharge_eq_Q (c : PMConstants.PacketGaugeActions.Channels) :
+theorem channelCharge_eq_Q (c : E8Constants.PacketGaugeActions.Channels) :
     (channelCharge c : ℂ) = PMElementaryParticles.ChargeProtocols.Q c := by
   rfl
 
 /-- The species field is `none` exactly on the sterile channel. -/
-theorem species_none_iff_sterile (c : PMConstants.PacketGaugeActions.Channels) :
+theorem species_none_iff_sterile (c : E8Constants.PacketGaugeActions.Channels) :
     (row c).species = none ↔ baseProtocol c = none := by
   simp [row, channelSpecies]
 

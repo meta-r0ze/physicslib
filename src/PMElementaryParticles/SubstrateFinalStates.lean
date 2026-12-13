@@ -29,12 +29,12 @@ def baseStates : List BaseProtocol :=
 /-- Substrate beta-minus final state: `down → up + electron + neutrino`. -/
 theorem betaMinus_admissible :
     AdmissibleFinalState .down [.up, .electron, .neutrino] := by
-  norm_num [AdmissibleFinalState, finalCharge, BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
+  norm_num [AdmissibleFinalState, finalCharge, BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign]
 
 /-- A single base state is trivially admissible. -/
 theorem single_admissible (b : BaseProtocol) :
     AdmissibleFinalState b [b] := by
-  simp [AdmissibleFinalState, finalCharge, BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
+  simp [AdmissibleFinalState, finalCharge, BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign]
 
 /-- The substrate inventory has exactly these four base states. -/
 theorem baseStates_card : baseStates.length = 4 := rfl

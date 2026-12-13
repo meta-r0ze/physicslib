@@ -9,7 +9,7 @@ The finite word table is in ClockSymmetryFrames.
 -/
 noncomputable section
 namespace PMKAutomaton.ClockSymmetry
-open Matrix PMSubstrate.Lattices PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
+open Matrix E8Substrate.Lattices PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
 
 def generatorRootVectors : Fin 6 → V :=
   ![![0,0,0,0,0,0,0,-1],
@@ -35,12 +35,12 @@ def generatorWeyl (i : Fin 7) : Weyl :=
 theorem generator_checks : ∀ i : Fin 7,
     (∀ j, (generatorWeyl i).val (sectorProjection (basis j)) =
       sectorProjection ((generatorWeyl i).val (basis j))) ∧
-    (generatorWeyl i).val PMSubstrate.ClockPlane.cu = PMSubstrate.ClockPlane.cu := by decide +kernel
+    (generatorWeyl i).val E8Substrate.ClockPlane.cu = E8Substrate.ClockPlane.cu := by decide +kernel
 
 def positiveGenerator (i : Fin 7) : Gplus :=
   ⟨generatorWeyl i, commutes_of_basis _ (generator_checks i).1, Or.inl (generator_checks i).2⟩
 
-theorem positive_clock (w : Gplus) : w.val.val PMSubstrate.ClockPlane.cu = PMSubstrate.ClockPlane.cu := by
+theorem positive_clock (w : Gplus) : w.val.val E8Substrate.ClockPlane.cu = E8Substrate.ClockPlane.cu := by
   rcases w.property.2 with h | ⟨h,_⟩
   · exact h
   · cases h
@@ -156,7 +156,7 @@ theorem line_generators_exhaustive (w : Gpm) :
   · let p : Gplus := ⟨w.val, w.property.1, Or.inl hc⟩
     obtain ⟨word, hw⟩ := positive_generators_exhaustive p
     exact ⟨false, word, (congrArg includePositive hw).symm⟩
-  · have hp : (reversingElement*w).val.val PMSubstrate.ClockPlane.cu = PMSubstrate.ClockPlane.cu := by
+  · have hp : (reversingElement*w).val.val E8Substrate.ClockPlane.cu = E8Substrate.ClockPlane.cu := by
       change reversingWeyl.val (w.val.val _) = _
       rw [hc, reversing_neg, neg_neg]
     let p : Gplus := ⟨(reversingElement*w).val, (reversingElement*w).property.1, Or.inl hp⟩

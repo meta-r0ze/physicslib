@@ -16,9 +16,9 @@ The Lean proofs are as follows, each building on what comes before it. When some
  * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection
 
 ### PM applied to the Vacuum
- * [Substrate](src/PMSubstrate): The E8 lattice with its split on D4, clock 43, invariants, etc.
- * [Action](src/PMAction): Dynamics on the substrate resulting in both the Lagrangian and General Relativity and gauge/scalar transport.
- * [Constants](src/PMConstants): The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
+ * [Substrate](src/E8Substrate): The E8 lattice with its split on D4, clock 43, invariants, etc.
+ * [Action](src/E8Action): Dynamics on the substrate resulting in both the Lagrangian and General Relativity and gauge/scalar transport.
+ * [Constants](src/E8Constants): The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
 
 Draft paper write ups of these can be found here which provide a more narrative walkthrough.  Note that the Lean is more complete (being Lean) than the text.
 
@@ -62,7 +62,7 @@ Every value has a Lean proof chain that can also be outputted:
 ```
 
 Some other excellent examples (see complete list in the e8p output) include:
- * PMConstants: fermi_constant or higgs_mass
+ * E8Constants: fermi_constant or higgs_mass
  * PMFermionConstants: muon_ratio
  * PMFlavor: cabibbo
  * PMHadrons: proton_ratio
@@ -75,7 +75,7 @@ To have e8p generate the audits for some or all of the results using --audit
 
 | Selection | Scored comparisons | χ² | Reduced χ² |
 |---|---:|---:|---:|
-| PMConstants | 7 | 2.031 | 0.290 |
+| E8Constants | 7 | 2.031 | 0.290 |
 ...
 
 To run the lean audits which rejects unapproved axioms, including proof dependencies on sorry, etc
@@ -100,7 +100,7 @@ You can point your AI at this repo without compiling the Lean and ask questions 
 
  * Give me an overview of how the systems stack from persistence.
  * How does Persistence Mechanics concepts (D = cKf, the six pillars, and survival filtering) constrain the specific substrate parameters and equations, rather than just naming them?
- * Why E8? Walk me through the substrate argument in `src/PMSubstrate/OVERVIEW.md` at a college freshman level and how there are zero choices.
+ * Why E8? Walk me through the substrate argument in `src/E8Substrate/OVERVIEW.md` at a college freshman level and how there are zero choices.
  * Walk me through alpha^-1, how do I output its derivation with e8p?
  * Explain how KAutomaton fits the Wolfram Physics cellular automata project
  * Why does this substrate have three generations of matter?

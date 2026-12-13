@@ -35,7 +35,7 @@ coincidence.
 
 namespace PMHadronsDecay.EmissionScale
 open PMHadrons
-open PMSubstrate.E8Values
+open E8Substrate.E8Values
 
 /-- The composite's emission configuration is the persistence-selected uniform law over its
 emission mode space. -/
@@ -61,7 +61,7 @@ theorem occupancy_reading_excluded :
   intro h
   have h1 := fK_over_fPi_gt_one
   have h2 : (chi : ℝ) / ((sigma : ℝ) + (chi : ℝ)) < 1 := by
-    rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq]; norm_num
+    rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq]; norm_num
   rw [h] at h1
   linarith
 

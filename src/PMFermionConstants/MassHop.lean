@@ -2,7 +2,7 @@ import PMElementaryParticles.EPLabelGen
 import PMKAutomaton.ClockSymmetry
 import PersistenceMechanics.BranchPricing
 import PMKAutomaton.SilentFrame
-import PMSubstrate.PersistenceCounts
+import E8Substrate.PersistenceCounts
 import PersistenceMechanics.ReversibleEncoding
 import PersistenceMechanics.ReturnCoordination
 import PersistenceMechanics.StateIdentity
@@ -47,7 +47,7 @@ of the glue keys may permute. `tools/mass_hop_placements.py` recomputes the data
 -/
 namespace PMFermionConstants.MassHop
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment PMKAutomaton.ClockSymmetry
-open PMConstants.PacketGaugeActions PMElementaryParticles.EPLabelGen
+open E8Constants.PacketGaugeActions PMElementaryParticles.EPLabelGen
 
 /-- Left-handed lepton channel of sign `s`. -/
 def leptonL (s : Fin 2) : Channels := .inr (.inr (.inl s))
@@ -68,7 +68,7 @@ def hopRoots (g : Fin 3) (s : Fin 2) : List V :=
 theorem hop_count : ∀ g s, (hopRoots g s).length = 8 := by decide +kernel
 
 /-- **The hop key is the generation key.** -/
-theorem hop_key : ∀ g s, ∀ r ∈ hopRoots g s, glueKey r = (PMSubstrate.Generation.key g).val := by decide +kernel
+theorem hop_key : ∀ g s, ∀ r ∈ hopRoots g s, glueKey r = (E8Substrate.Generation.key g).val := by decide +kernel
 
 /-- Every hop root carries some left packet to a right packet. -/
 theorem hop_moves_packets : ∀ g s,
@@ -112,7 +112,7 @@ from a left packet are mutually orthogonal with equal norm (`sectorProjection` i
 spacetime part): one hop per spacetime direction, `D = 4`. This holds at every generation
 (a numerical check finds the same for the quark channels). -/
 theorem hop_frame : ∀ g s, ∀ p ∈ packets g (leptonL s), ∀ r ∈ hopsFrom g s p, ∀ r' ∈ hopsFrom g s p,
-    PMSubstrate.Lattices.pairing (PMKAutomaton.ClockSymmetry.sectorProjection r)
+    E8Substrate.Lattices.pairing (PMKAutomaton.ClockSymmetry.sectorProjection r)
         (PMKAutomaton.ClockSymmetry.sectorProjection r') = if r = r' then 4 else 0 := by
   decide +kernel
 
@@ -133,7 +133,7 @@ theorem rest_packet_iff : ∀ g s,
 /-- **The two isospin links are antipodal.** Sign 0 (T3 = +1/2: the neutrino, and the
 up quark on the colour axes) and sign 1 (T3 = -1/2: the electron, the down quark) have
 hop roots that are exact negatives: the same root lines, opposite orientation. This is
-`PMConstants.SectorLinks.hops` = (h, -h, -h, h) on the actual roots. -/
+`E8Constants.SectorLinks.hops` = (h, -h, -h, h) on the actual roots. -/
 theorem isospin_links_antipodal : ∀ g,
     (hopRoots g 1).Perm ((hopRoots g 0).map fun r => -r) := by
   decide +kernel
@@ -174,16 +174,16 @@ theorem closing_pattern :
   decide +kernel
 
 /-- **Least admissible pricing per refresh** (`PersistenceMechanics.BranchPricing`).
-With the link firing every tick (`PMAction.MassCurrency.energy_events` sums per-tick
+With the link firing every tick (`E8Action.MassCurrency.energy_events` sums per-tick
 phases) and one long branch per tick: when a closing branch exists (clock generation)
 Economy drops each long branch, at most `Delta` counts per refresh; when none exists
 (third generation) each is carried for its lifetime `L >= 42`, at least `42 * Delta`. -/
 theorem refresh_pricing (L : ℕ) (hL : 42 ≤ L) :
-    (∑ _t ∈ Finset.range PMSubstrate.E8Values.Delta,
-      PersistenceMechanics.BranchPricing.leastCost true 1 L) = PMSubstrate.E8Values.Delta ∧
-    42 * PMSubstrate.E8Values.Delta ≤ ∑ _t ∈ Finset.range PMSubstrate.E8Values.Delta,
+    (∑ _t ∈ Finset.range E8Substrate.E8Values.Delta,
+      PersistenceMechanics.BranchPricing.leastCost true 1 L) = E8Substrate.E8Values.Delta ∧
+    42 * E8Substrate.E8Values.Delta ≤ ∑ _t ∈ Finset.range E8Substrate.E8Values.Delta,
       PersistenceMechanics.BranchPricing.leastCost false 1 L := by
-  obtain ⟨h1, h2⟩ := PersistenceMechanics.BranchPricing.refresh_bounds PMSubstrate.E8Values.Delta L
+  obtain ⟨h1, h2⟩ := PersistenceMechanics.BranchPricing.refresh_bounds E8Substrate.E8Values.Delta L
   exact ⟨h1, by rw [h2]; exact Nat.mul_le_mul_right _ hL⟩
 
 /-- **The ladder orders the generations.** Only placed index 1 has no long branch from any
@@ -197,15 +197,15 @@ theorem ladder_order : ∀ g : Fin 3,
   decide +kernel
 
 theorem ladder_keys :
-    (PMSubstrate.Generation.key 1).val = (1,0) ∧ (PMSubstrate.Generation.key 0).val = (0,1) ∧
-    (PMSubstrate.Generation.key 2).val = (1,1) := ⟨rfl, rfl, rfl⟩
+    (E8Substrate.Generation.key 1).val = (1,0) ∧ (E8Substrate.Generation.key 0).val = (0,1) ∧
+    (E8Substrate.Generation.key 2).val = (1,1) := ⟨rfl, rfl, rfl⟩
 
 /-- **The third generation's carried lifetime is exactly one refresh.** Over every admitted
 branch from every packet, the longest shortest-closure is 43 ticks = `Delta`. A held region
 that covers every admitted history (`MinimumMargin.Persistent` quantifies the same way)
 therefore carries each branch for `Delta` ticks, and one branch per tick gives `Delta * Delta`. -/
 theorem third_lifetime_is_refresh : ∀ p ∈ packets 2 (leptonL 1),
-    ((hopsFrom 2 1 p).map (bestReturn 2 p)).foldr max 0 = PMSubstrate.E8Values.Delta := by
+    ((hopsFrom 2 1 p).map (bestReturn 2 p)).foldr max 0 = E8Substrate.E8Values.Delta := by
   decide +kernel
 
 /-- **Where the third generation's frame returns land.** In half the left packets all four
@@ -247,22 +247,22 @@ theorem loop_within_refresh :
   decide +kernel
 
 theorem third_area :
-    (∑ _t ∈ Finset.range PMSubstrate.E8Values.Delta,
-      PersistenceMechanics.BranchPricing.leastCost false 1 PMSubstrate.E8Values.Delta) =
-      PMSubstrate.E8Values.Delta ^ 2 := by
+    (∑ _t ∈ Finset.range E8Substrate.E8Values.Delta,
+      PersistenceMechanics.BranchPricing.leastCost false 1 E8Substrate.E8Values.Delta) =
+      E8Substrate.E8Values.Delta ^ 2 := by
   rw [(PersistenceMechanics.BranchPricing.refresh_bounds _ _).2, sq]
 
 /-- [Reading of PM-1 Toll] A carried branch has not returned the configuration, so it is
 held in each configuration a valid return may take: the reference and its orientation
-reversal, exactly two (`PMSubstrate.PersistenceCounts.toll_identity`). With the carried
+reversal, exactly two (`E8Substrate.PersistenceCounts.toll_identity`). With the carried
 area `Delta^2` (`third_area`) the leading term is `2 * Delta^2 = chi * Delta^2`. The 2 is
 Toll's orientation count, owned by C (it equals chi only because the boundary is a sphere),
 not an A-side tier-2 coordinate. -/
 theorem third_leading_term :
-    ({(0, 0, 0, 0), PMSubstrate.PersistenceCounts.flipOrientation (0, 0, 0, 0)} :
-      Finset (Fin 32 × Fin 32 × Fin 32 × Fin 5)).card * PMSubstrate.E8Values.Delta ^ 2 =
-      PMSubstrate.E8Values.chi * PMSubstrate.E8Values.Delta ^ 2 := by
-  rw [PMSubstrate.PersistenceCounts.toll_identity.1, PMSubstrate.E8Values.chi_eq]
+    ({(0, 0, 0, 0), E8Substrate.PersistenceCounts.flipOrientation (0, 0, 0, 0)} :
+      Finset (Fin 32 × Fin 32 × Fin 32 × Fin 5)).card * E8Substrate.E8Values.Delta ^ 2 =
+      E8Substrate.E8Values.chi * E8Substrate.E8Values.Delta ^ 2 := by
+  rw [E8Substrate.PersistenceCounts.toll_identity.1, E8Substrate.E8Values.chi_eq]
 
 /-- [Reading of PM-1 Toll, as in `third_leading_term`] A colour record has no owned boundary,
 so it has no boundary orientation to reverse (`flipOrientation` reverses the boundary
@@ -273,9 +273,9 @@ carried area `Delta^2` (`third_area`) the carried term of a tier-2 colour record
 `sigma * Delta^2`, where tau's is `chi * Delta^2`. -/
 theorem colour_carried_term :
     ((Finset.univ : Finset (Fin 5)).image fun d =>
-        ((0 : Fin 32), (0 : Fin 32), (0 : Fin 32), d)).card * PMSubstrate.E8Values.Delta ^ 2 =
-      PMSubstrate.E8Values.sigma * PMSubstrate.E8Values.Delta ^ 2 := by
-  rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.Delta_eq]
+        ((0 : Fin 32), (0 : Fin 32), (0 : Fin 32), d)).card * E8Substrate.E8Values.Delta ^ 2 =
+      E8Substrate.E8Values.sigma * E8Substrate.E8Values.Delta ^ 2 := by
+  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.Delta_eq]
   decide
 
 /-- Candidate return configurations of a vertex near the reference `(0,0,0,0)`: the lowest bit
@@ -309,7 +309,7 @@ theorem held_return_counts :
     (PersistenceMechanics.StateIdentity.validReturns (fun c => c.2.2.1)
       returnCandidates (0, 0, 0, 0)).card = 5 ∧
     (PersistenceMechanics.StateIdentity.validReturns id returnCandidates (0, 0, 0, 0)).card = 1 ∧
-    PMSubstrate.PersistenceCounts.flipOrientation (0, 0, 0, 0) ∈ returnCandidates := by
+    E8Substrate.PersistenceCounts.flipOrientation (0, 0, 0, 0) ∈ returnCandidates := by
   decide
 
 /-! ## Quarks and the tier rule
@@ -483,7 +483,7 @@ def isTimeStep (p : V) : Bool :=
 /-- **Rest exists only in the first generation.** Every left channel has two pure time
 steps at placed index 1 and none at indices 0 and 2. -/
 theorem time_steps_first_generation : ∀ (g : Fin 3) (c : Channels),
-    PMConstants.CarrierChannels.wall c = true →
+    E8Constants.CarrierChannels.wall c = true →
     (packets g c).countP isTimeStep = if g = 1 then 2 else 0 := by
   decide +kernel
 
@@ -505,16 +505,16 @@ def closingTimeSteps (g : Fin 3) (cL cR : Channels) : ℕ :=
 
 /-- **d (and the electron) close on both time orientations, `chi` of them; u on one.** -/
 theorem closing_time_steps : ∀ c : Fin 3,
-    closingTimeSteps 1 (leptonL 1) (leptonR 1) = PMSubstrate.E8Values.chi ∧
-      closingTimeSteps 1 (.inl (c,1)) (.inr (.inl (c,1))) = PMSubstrate.E8Values.chi ∧
+    closingTimeSteps 1 (leptonL 1) (leptonR 1) = E8Substrate.E8Values.chi ∧
+      closingTimeSteps 1 (.inl (c,1)) (.inr (.inl (c,1))) = E8Substrate.E8Values.chi ∧
       closingTimeSteps 1 (.inl (c,0)) (.inr (.inl (c,0))) = 1 := by
   intro c
   obtain ⟨he, hd, hu⟩ := rest_on_time_steps c
   refine ⟨?_, ?_, ?_⟩
   · rw [closingTimeSteps, he.count_eq]
-    all_goals simp [PMSubstrate.E8Values.chi_eq]
+    all_goals simp [E8Substrate.E8Values.chi_eq]
   · rw [closingTimeSteps, hd.count_eq]
-    all_goals simp [PMSubstrate.E8Values.chi_eq]
+    all_goals simp [E8Substrate.E8Values.chi_eq]
   · rw [closingTimeSteps, hu.count_eq]
     all_goals simp
 
@@ -596,7 +596,7 @@ hypercharge, `PMElementaryParticles.Catalogue.map_observable_iff`), while the ch
 lepton's is readable. The mass interface reads a record across its link, at the right
 partner (`distinct_levels` reads the level there), so the up pattern gives the neutrino no
 charged ladder. A neutral record needs its own mass interface. -/
-theorem neutrino_link_unread : ∀ (b : Bool) (g : PMSubstrate.Generation),
+theorem neutrino_link_unread : ∀ (b : Bool) (g : E8Substrate.Generation),
     ¬ PMElementaryParticles.Catalogue.mapReadable (.inl (b, g, leptonR 0)) ∧
       PMElementaryParticles.Catalogue.mapReadable (.inl (b, g, leptonR 1)) := by
   decide +kernel
@@ -606,7 +606,7 @@ C's interface both read the record at its right partner (`distinct_levels`, `neu
 which for the neutrino is the map-invisible channel; B is the colour record, and the neutrino is a
 colour singlet. So no subsystem reads a neutrino mass. The neutrino keeps its mixing (PMFlavor
 `PMNS`); its mass is not an E8 row. -/
-theorem neutrino_unread_by_all : ∀ (b : Bool) (g : PMSubstrate.Generation),
+theorem neutrino_unread_by_all : ∀ (b : Bool) (g : E8Substrate.Generation),
     ¬ PMElementaryParticles.Catalogue.mapReadable (.inl (b, g, leptonR 0)) ∧
       PMElementaryParticles.Catalogue.colourSinglet (.inl (b, g, leptonR 0)) := by
   decide +kernel

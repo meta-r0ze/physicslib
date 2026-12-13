@@ -22,9 +22,9 @@ It adds no dynamics in this sweep.
 Masses are PMFermionConstants' Tier Ladder rows (the one mass definition; AGENTS.md, "Where
 things live"); PMFlavor defines none. The charged leptons are records (FC `RowRecord`: the
 electron one line, the muon and tau composites of lines), and the family order is FC's
-`MassHop.ladder_order` (index 1 a point, 0 a line, 2 an area). The PMAction wire
+`MassHop.ladder_order` (index 1 a point, 0 a line, 2 an area). The E8Action wire
 `diag(s,k,k)(delta + cyc kappa_O)diag(s,1,1)` carries only mixing: its three slots are FC's three
-tiers and its diagonal weights come from FC's rows (`tools/wire_tier_check.py`, PMAction TODO).
+tiers and its diagonal weights come from FC's rows (`tools/wire_tier_check.py`, E8Action TODO).
 A charged current is a transition between records (`PersistenceMechanics.Execution.TransitionExecution`,
 `CompositeTransition`; Decay `MuonTransition`): the carry lands each product on one branch of its
 record (`MuonTransition.carry_lands_on_a_branch`). Each decay is a six-pillar channel
@@ -49,7 +49,7 @@ A D identity can evaluate a P formula. It need not derive that formula.
 | E. Reference-safe restoration and neutrino mass terms | D repair ledgers and mass-term bookkeeping | `ReferenceSafeRestoration`, `AllRootRestoration`, `RootRepairSelection`, `RestorationBudget`, `LeptonAxisRestriction`, `MassTermLaw` |
 | F. Retired (deleted 2026-12-08, git history) | self-declared retired or legacy; nothing imported them | `TransferGenerator` (excluded route), `ClockRatioIdentity` (legacy arithmetic), `CPQuarterTurn` (trial algebra; selected no phase) |
 
-What finishes the library: the native event (B) as a PMAction `CompositeTransition` whose Map is the
+What finishes the library: the native event (B) as a E8Action `CompositeTransition` whose Map is the
 source/target record overlap, the sector frames (D) on FC's rows, then each P formula in A re-derived
 from them (TODO). FC supplies the rows, the records (`RowRecord`) and the family order
 (`MassHop.ladder_order`).
@@ -135,7 +135,7 @@ proved. It is not silently substituted for the CKM quartet invariant.
 | --- | --- | --- |
 | Universal charged generator in supplied sector frames | `FlavorCurrent.charged_in_mass_basis`, `lowering_in_mass_basis` | D Uu-adjoint Ud. Identifying the frames and current with physical catalogue modes is O. |
 | Neutral universal coefficient stays diagonal | `FlavorCurrent.neutral_in_mass_basis` | D for the stated complete unitary bases and common coefficients; not a radiative flavor-change amplitude theorem. |
-| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; PMAction `SectorObservation`, `RegisterHamiltonian`. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
 | Directed event J and completion | `EventTransfer.entry_of_class`, `corner_split`, `raw_isometry_iff`, `forward_completion` | The raw J is isometric only when all forward amplitudes vanish. FC is a supplied completion-order reading, not a selected full current. |
 | Flavor event as an admitted transition | `FlavorTransition.flavorTransition_holds`, `ckm_branch_is_born`, `ckm_branch_weights_sum` | D the event hands off between label records with Born branch weights. O each label state's `LightParams` as its EP catalogue mode; the companion update (`InCycleEvent.selected_encode`); RingReceiver field identification (KA K2). |
 | Reverse jump as a removal | `EventTransfer.two_step_class`, `jump_in_two_step`, `reverse_jump_in_two_step`, `two_step_minimal_card`, `two_step_not_all_jumps`, `removal_booking_iff`, `removal_corner`, `removal_size`; `PersistenceMechanics.EventCount.removal_subtracts_weight` | D: every two-step net displacement is class 1; its 32 minimal ones are the class-1 jumps (each 4 times). So the reverse jump's transitions are a strict subset of the two-step's. Removal subtracts, so the entry 0 ← 2 has weight |κ₀κ₂|² − |κ₁|² and Re(κ₀κ₁κ₂) = |κ₁|². `CKM.δ` is this corner. P: the weights are the sector readout used for every modulus (`ConductionRule.readout`). The sign of Φ is the wall-naming convention |
@@ -145,7 +145,7 @@ proved. It is not silently substituted for the CKM quartet invariant.
 | Phase-selection tests | `NodeHopPhase.channel_phase_free`, `fourth_modulus_cos`; `tools/node_hop_phase.py` | Fixed-cost channel rate and admission ignore phase. An independent fourth modulus would fix cosine. Existing CKM modulus readouts are not independent inputs; node path, reference phase and reactive impedance laws remain open |
 | Weak refresh | `RefreshLabel.refresh_keeps_label` | D sign exchange keeps the paired-class label. It alone is not a flavor-changing event. |
 | In-cycle word | `InCycleEvent.generation_shift_encode`, `selected_encode`, `companion_decodes` | D on the encoded states with a supplied record/companion. Native preparation, firing and amplitude are O. |
-| Three paired-class routes | `TransferGraph.three_types`, `PMAction.ReferenceRouting.direct_iff` | D reference-only incidence and one-wall distinctions. The carrier/wall/slot adjacency execution and physical family names are P/O. Refresh sign reversal is not a label shift. KA `MaximinRefresh` supplies balanced services, not timed event primitives. |
+| Three paired-class routes | `TransferGraph.three_types`, `E8Action.ReferenceRouting.direct_iff` | D reference-only incidence and one-wall distinctions. The carrier/wall/slot adjacency execution and physical family names are P/O. Refresh sign reversal is not a label shift. KA `MaximinRefresh` supplies balanced services, not timed event primitives. |
 | Pair orientation | `OrientationDoublet.classOrder_orientation`, `weak_classOrder` | D current bank encoding; the weak partner is the signed label, not pair orientation. |
 | Inclusive width | `InclusiveWidth.pmns_muon_width` | D supplied unitary mixing cancels in the inclusive generation sum; physical external-state admission remains upstream. |
 
@@ -171,21 +171,21 @@ family. Neither selects the physical generator or external modes.
 | `SpectralGapOrder` | `gap_chord` is exact for the defined diagonal exponential; monotone ordering follows in one chord branch. | Physical energy list and common elapsed time; chosen branch and invariant mode embedding. | No. It does not determine the energy list, branch or selected tick. |
 | `ChordBranch` | `branch_iff_tick_le`, `branch_at_tStar`; conditional Delta-count specialization. | Physical spread and time units. Delta is a frame count, not a derived physical duration. | No. The one-branch condition is a window, not an eliminated spectrum hypothesis. |
 
-The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in PMAction. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
+The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 
 ## Canonical sources
 
 | Concept | Canonical source / change | Meaning |
 | --- | --- | --- |
-| Alpha inverse | `PMSubstrate.geometricIndex`; CKM wrapper deleted. | Same value. Model bounds are computed certificates, not measured inputs. |
-| D, nu, sigma, chi, Delta | `PMSubstrate.E8Values`; local aliases deleted. | `ChordBranch` reads a count explicitly. `WolfensteinBar.apexDenominator` is a different scalar. |
+| Alpha inverse | `E8Substrate.geometricIndex`; CKM wrapper deleted. | Same value. Model bounds are computed certificates, not measured inputs. |
+| D, nu, sigma, chi, Delta | `E8Substrate.E8Values`; local aliases deleted. | `ChordBranch` reads a count explicitly. `WolfensteinBar.apexDenominator` is a different scalar. |
 | Golden ratio | `FlavorConstants.φ` | Read by the geometric-J comparison (`CKM.pm3J`). The solar angle does not use it. |
 | Hypercharge | `CarrierRepresentation.carrierStandard.l/n`; local YL/Yn deleted. | `MassTermLaw` retains bilinear/insertion bookkeeping under its explicit event contract. |
-| Omitted-class set | `PMAction.GenerationEncoding.occupiedClasses` | Local pair-of-missing copy deleted; incidence proofs use this set. |
-| Spectral frames | `PMAction.FlavorEvolution.hamiltonian`, `LinkExpansion.genDiag` | `MassMixing` keeps frame-freedom theorems; duplicate matrix definitions deleted. These are not scalar particle masses. |
+| Omitted-class set | `E8Action.GenerationEncoding.occupiedClasses` | Local pair-of-missing copy deleted; incidence proofs use this set. |
+| Spectral frames | `E8Action.FlavorEvolution.hamiltonian`, `LinkExpansion.genDiag` | `MassMixing` keeps frame-freedom theorems; duplicate matrix definitions deleted. These are not scalar particle masses. |
 | Matrix relabeling | `SelectionSymmetry.relabel` | Duplicate in `RelativeFrameCost` deleted. |
 | Comparison price | `RelativeFrameCost.frameCost` | Exact `workPrice` wrapper deleted; period billing uses the same cost directly. |
-| State probability weight | `PMAction.CommonResponse.nsq` | `Mixing.rowMass` deleted, equivalence to the norm-square sum proved; dressing reads `CKMDressing.q2`. |
+| State probability weight | `E8Action.CommonResponse.nsq` | `Mixing.rowMass` deleted, equivalence to the norm-square sum proved; dressing reads `CKMDressing.q2`. |
 | Population balance | `CapacityPartitioning.bounded_backlog_zero_drift` | `GenerationPersistence` is now its policy application; duplicate growth proofs deleted. |
 | PMNS angle outputs | `PMNS.sineSquared` | Duplicate seven-form ledger and two geometric output definitions deleted. Role/form identities remain theorems. |
 | Measured comparison checks | `E8PConstants.FlavorDressingBenchmarks` in Experimental.lean | CKM row/column and Z/W benchmark checks moved out of src. No e8p row or scoring change. |
@@ -198,7 +198,7 @@ Git hash `f0a511e` preserves the pre-sweep text and code.
 
 | Approach | Why retired or limited | Closing certificate / source | Git |
 | --- | --- | --- | --- |
-| Name physical generations by wire light-gap order | A wall-gap model does not order selected sector rest phases. | PMAction/EP degeneracy audit; `TrialityWalk.reference_ray_fixes_generations`. | `4f782e0`, `f0a511e` |
+| Name physical generations by wire light-gap order | A wall-gap model does not order selected sector rest phases. | E8Action/EP degeneracy audit; `TrialityWalk.reference_ray_fixes_generations`. | `4f782e0`, `f0a511e` |
 | Identify reference exchange with raw clock exchange or physical mu/tau | The transported pairs differ; physical row map is unselected. | `ExchangeConventions.exchanges_distinct`, `reference_not_raw_clock_orbit`. | This sweep |
 | Treat joint energy conservation as generator/mixing selection | It preserves supplied H; it selects no H or required transfer. | `GeneratorSelection`; `ReferenceSelection.invariant_cost_tie`. | `9df4480`, `f0a511e` |
 | Pick angles by flat zero-work minimization | Zero transfer is a minimum; balance adds no nonzero workload. | `TransferWorkLaw.zero_weight_minimum`, `policyOf_balanced`. | `f0a511e` |
@@ -213,11 +213,11 @@ check downstream files with `./build.sh lean`, and run `./build.sh audit`.
 
 ## Shared node sources
 
-Generic `NodeElimination` and `ReferenceRouting` are now in PMAction;
-internal-axis `ExchangeAxis` counts are in PMConstants. Imports and theorem
+Generic `NodeElimination` and `ReferenceRouting` are now in E8Action;
+internal-axis `ExchangeAxis` counts are in E8Constants. Imports and theorem
 references use those canonical locations. No duplicate PMFlavor sources remain.
 `KronSeries` retains its flavor-specific comparison; generic network identities
-remain in PMAction `KronReduction` and `NodeAmplitude`.
+remain in E8Action `KronReduction` and `NodeAmplitude`.
 
 ## Texture-zero mass ratio (retired 2026-12-08)
 
@@ -225,7 +225,7 @@ remain in PMAction `KronReduction` and `NodeAmplitude`.
 the up-side rotation set to zero (`DownSectorCarriesCabibbo.negligible_up`) and the CKM sine entry
 pi/14 read as an angle. FC derives ms/md = 19.965 (`LightPair.s_over_d`; FLAG-based 19.89(48)),
 and FC's rows put the up rotation at sqrt(mu/mc) = 0.0445, not zero: the omitted term is the 4 %
-gap. The module is deleted (git history); e8p's `ms_over_md` reads FC. `TextureZero` (PMAction)
+gap. The module is deleted (git history); e8p's `ms_over_md` reads FC. `TextureZero` (E8Action)
 stays. With both FC terms, the GST form |Vus| = |sqrt(md/ms) - e^{i phi} sqrt(mu/mc)| matches
 `CKM.s12` at phi = 85.1 degrees (PMFlavor TODO).
 
@@ -233,7 +233,7 @@ stays. With both FC terms, the GST form |Vus| = |sqrt(md/ms) - e^{i phi} sqrt(mu
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Current/mixing rules, including GenerationCurrent/GenerationWeak (the family order is FC's) | GenerationKeys; EP identity; FC masses; PMAction generic identity/algebra | PMHadrons and later decay/mixing adapters | Check ExchangeConventions and the admitted current/basis. Do not redefine the key or infer family names from an index. |
+| Current/mixing rules, including GenerationCurrent/GenerationWeak (the family order is FC's) | GenerationKeys; EP identity; FC masses; E8Action generic identity/algebra | PMHadrons and later decay/mixing adapters | Check ExchangeConventions and the admitted current/basis. Do not redefine the key or infer family names from an index. |
 
 
 ## One-reference CKM factors

@@ -22,9 +22,9 @@ behind the proofs.
 
 ```text
 src/PersistenceMechanics.lean + src/PersistenceMechanics/
-src/PMSubstrate.lean         + src/PMSubstrate/
-src/PMAction.lean            + src/PMAction/
-src/PMConstants.lean         + src/PMConstants/
+src/E8Substrate.lean         + src/E8Substrate/
+src/E8Action.lean            + src/E8Action/
+src/E8Constants.lean         + src/E8Constants/
 src/PMKAutomaton.lean         + src/PMKAutomaton/
 src/PMElementaryParticles.lean + src/PMElementaryParticles/
 src/PMFermionConstants.lean  + src/PMFermionConstants/
@@ -52,8 +52,8 @@ Each paper library has its own `README.md`, `OVERVIEW.md` and
 ./build.sh build          # build only
 ./build.sh audit          # axiom + dependency audits only
 ./build.sh e8p            # build e8p + formatter/reporter checks
-./build.sh PMAction       # one library
-./build.sh src/PMAction/LatticeSiteAction.lean   # one file (OLean)
+./build.sh E8Action       # one library
+./build.sh src/E8Action/LatticeSiteAction.lean   # one file (OLean)
 ```
 
 Fast inner loop while editing one proof. `lean` typechecks *without* writing
@@ -104,7 +104,7 @@ Three groups (`src/AuditDependencies.lean` enforces them):
 
 | Group | Libraries, in default order | May import |
 | --- | --- | --- |
-| Foundation | PersistenceMechanics, PMSubstrate, PMAction with `PMKAutomaton.Machine`, PMConstants | Only earlier Foundation libraries |
+| Foundation | PersistenceMechanics, E8Substrate, E8Action with `E8Action.Machine`, E8Constants | Only earlier Foundation libraries |
 | Particles | the rest of PMKAutomaton (transport), PMElementaryParticles, PMFermionConstants, PMElementaryParticlesDecay, PMFlavor | Foundation and each other. An import against the default order is a back-edge: list it in the audit's `backEdges` and in the importing library's OVERVIEW |
 | Composites | PMHadronConstants, PMHadrons, PMHadronsDecay, PMAtoms, PMCosmology | Everything earlier, one way |
 
@@ -115,11 +115,11 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | --- | --- | --- |
 | Six pillars, persistence, selection, floors (substrate-free) | PersistenceMechanics | `PillarNecessity` (`Model`, `Persists`), `UnitaryPillars`, `StationaryNecessity`, `FloorSelection`, `DecayChannel` |
 | Paper III interface rules (substrate-free) | PersistenceMechanics | `CapacityPartitioning`, `ReversibleEncoding`, `ImpedanceMatching` |
-| E8 numbers (`D`, `Delta`, `sigma`, `chi`, `nu`), `alpha` | PMSubstrate | `E8Values`, `causalCoupling` (`Impedance`) |
-| SI units, electron mass in eV/MeV/GeV/u | PMSubstrate | `SIUnits` (exports: `PMConstants.Values.electronGeV`, PMAtoms `Hydrogen.electronMassEV`) |
-| Generic dynamics, lattice gauge action, mass gap, `beta` | PMAction | `LatticeGibbs`, `GaugePriceScale`, `MassGap/` |
-| Execution: records, interfaces, transitions (pillars applied to E8 objects) | PMAction | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
-| Vacuum constants: couplings, VEV, Higgs, gravity, running | PMConstants | `Values` |
+| E8 numbers (`D`, `Delta`, `sigma`, `chi`, `nu`), `alpha` | E8Substrate | `E8Values`, `causalCoupling` (`Impedance`) |
+| SI units, electron mass in eV/MeV/GeV/u | E8Substrate | `SIUnits` (exports: `E8Constants.Values.electronGeV`, PMAtoms `Hydrogen.electronMassEV`) |
+| Generic dynamics, lattice gauge action, mass gap, `beta` | E8Action | `LatticeGibbs`, `GaugePriceScale`, `MassGap/` |
+| Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
+| Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
 | Root walk, node machine, typed modes, colour readout | PMKAutomaton | `TypedModes`, `ColourMap`, `Values` |
 | Particle catalogue, labels, conservation, thresholds | PMElementaryParticles | `Catalogue`, `CatalogueSelection`, `Values` |
 | Fermion masses (Tier Ladder rows) | PMFermionConstants | `RowTemplate.row`, `Values` (`muon`, `tau`, quark ratios). The only mass definition. |
@@ -133,22 +133,22 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Experimental values and comparisons | `tools/e8p` | never in `src/` |
 
 Names reused with a different meaning in another library are local helpers, not competing
-definitions. Examples: `PMSubstrate.Channels.channelCapacity = 8` (per glue class) vs
-`E8Values.nu = 16`; `PMConstants.Partition.strongCoupling` (the coupling formula) vs EP
+definitions. Examples: `E8Substrate.Channels.channelCapacity = 8` (per glue class) vs
+`E8Values.nu = 16`; `E8Constants.Partition.strongCoupling` (the coupling formula) vs EP
 `CarrierAmplitude.strongCharge` (`g_s`); FC `Corrections.weakWidth` (two-body weak width law) vs
 Decay `MassScaling.contactWidth` (`G^2 m^5` scaling).
 
 ## Finding things
 
 - `source ~/.elan/env` if `lake` is not on `PATH`.
-- `rg "theorem .*yang" src/PMAction`
-- `#check PMAction.LatticeSiteAction.d4_yang_mills_action`
+- `rg "theorem .*yang" src/E8Action`
+- `#check E8Action.LatticeSiteAction.d4_yang_mills_action`
 - `#print axioms ...`
-- `lake env lean src/PMAction/Foo.lean`
+- `lake env lean src/E8Action/Foo.lean`
 
 ## Scope reminder
 
 The Yang–Mills branch is a test of persistence mechanics, not a construction of
 quantum Yang–Mills. Its classical continuum limit and finite-volume Euclidean
 setup are in scope; the Clay-level quantum program is not. See
-`src/PMAction/OVERVIEW.md` and `src/PMAction/TODO.md`.
+`src/E8Action/OVERVIEW.md` and `src/E8Action/TODO.md`.

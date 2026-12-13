@@ -1,5 +1,5 @@
-import PMAction.VATrace
-import PMConstants.ElectroweakBounds
+import E8Action.VATrace
+import E8Constants.ElectroweakBounds
 import PMFermionConstants.LinkBudget
 import PMFermionConstants.TopReading
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -8,7 +8,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 # The top's width: `t → q W`
 
 Two-body decay of the top record into a down-type daughter and an on-shell W, through the
-charged-current vertex `(g/(2√2)) γ^μ (1 − γ⁵)` (PMAction `ChargedCurrent`, `VATrace.L = 1 − γ⁵`).
+charged-current vertex `(g/(2√2)) γ^μ (1 − γ⁵)` (E8Action `ChargedCurrent`, `VATrace.L = 1 − γ⁵`).
 
 * `polSum`: the W polarization sum `−g_{μν} + k_μ k_ν / M²`. At rest (`polSum_rest`) it is the
   projector onto the three spatial directions, the polarizations of a massive link mode
@@ -36,7 +36,7 @@ bound has a margin of about `100`. Daughter sum: summing over the three down-typ
 
 noncomputable section
 namespace PMElementaryParticlesDecay.TopWidth
-open PMAction.VATrace
+open E8Action.VATrace
 
 /-! ## The polarization sum and the trace -/
 
@@ -115,7 +115,7 @@ theorem width_two_body (G m M2 : ℝ) (hm : 0 < m) (hM : 0 < M2) :
 
 /-! ## The E8 top -/
 
-open PMConstants PMConstants.ElectroweakE8 PMSubstrate
+open E8Constants E8Constants.ElectroweakE8 E8Substrate
 
 abbrev topMass : ℝ := PMFermionConstants.LinkBudget.linkBudget
 abbrev wMass2 : ℝ := GaugeSpectrum.wMassSquared causalCoupling 1

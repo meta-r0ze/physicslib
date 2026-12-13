@@ -3,7 +3,7 @@
 Baseline: physicslib main `534c9fe`. Guidance: AGENTS.md, SCOPE.md, KA README/OVERVIEW/TODO,
 node_action_report.md, hadron_action_report.md and AuditDependencies.lean. Source tracing covers
 NodeInterface, NodeAction, NodeBoundary, NodeRecord, NodeCarriers, MaximinRefresh,
-SectorPillarsCPG and their relevant PMAction execution/reference definitions. This is a targeted
+SectorPillarsCPG and their relevant E8Action execution/reference definitions. This is a targeted
 structural review, not a recheck of every transitive theorem.
 
 ## Result
@@ -76,7 +76,7 @@ ModeRecord objects and the physical obligations for each.
 | Governor | `modeRead` feedback=`nsq psi/nsq v`; `nsq_phase`; gain=1 | Conditional on selected nonzero mode | Same | Same | Unitary walk is cited candidate; collective read/update identification open |
 
 All six necessities are proved for *admitted coherent positive modes* by the existing
-PMAction theorem. No entry above claims a KA service instance has discharged its hypotheses.
+E8Action theorem. No entry above claims a KA service instance has discharged its hypotheses.
 The table's Margin is spatial site stability, not the missing K2 detector tolerance. Its Map
 reference field is a scalar correction target, not automatically the physical wall background.
 A maintained reference and its restoration must be connected through an actual readout/update.

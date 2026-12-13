@@ -11,7 +11,7 @@ import PersistenceMechanics.MinimumMargin
 noncomputable section
 namespace PMFermionConstants.SectorMargin
 open PMElementaryParticles
-open Finset PersistenceMechanics PMSubstrate
+open Finset PersistenceMechanics E8Substrate
 
 /-- Supplied model-clock duration per refresh; all prices use the same units. -/
 def refreshCost (tau price W R : ℝ) : ℝ :=

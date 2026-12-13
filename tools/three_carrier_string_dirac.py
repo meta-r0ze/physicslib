@@ -4,7 +4,7 @@
 The Dirac version of tools/three_carrier_string.py. Each carrier is the confined Wilson-Dirac
 carrier (tools/confined_walk.py, hard wall), kept in its 108 positive-energy modes (no pair
 creation); the string is sigma_link * L_Y with L_Y the least junction length
-(PMAction.SingletJunction: sum over axes of max - min), spin independent. Exact ground state in the
+(E8Action.SingletJunction: sum over axes of max - min), spin independent. Exact ground state in the
 108^3 product space by restarted Lanczos (about 3 minutes per sigma_link, numpy only).
 
 Result (lattice units 1/a):

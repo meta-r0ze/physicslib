@@ -10,7 +10,7 @@ The library never placed SliceHop's D4 relative to ClockPlane. This script searc
 all placements whose slice D3 lies in the clock plane's stabilizer A4 (so spatial
 hops are clock-silent) and records the clock readings of the twelve clock words.
 It also checks which one-tick orbits the aligned clock words use and that the
-orthogonal complement is a D4 (E8 = D4 + D4, PMSubstrate.Channels).
+orthogonal complement is a D4 (E8 = D4 + D4, E8Substrate.Channels).
 Companion: tools/clock_ring_check.py, tools/clock_stabilizer_orbits.py.
 """
 import numpy as np, itertools, collections

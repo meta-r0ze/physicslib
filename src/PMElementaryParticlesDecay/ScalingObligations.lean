@@ -1,4 +1,4 @@
-import PMAction.WallExchange
+import E8Action.WallExchange
 import PMElementaryParticlesDecay.SubstrateBridge
 import PMElementaryParticlesDecay.MuonRate
 
@@ -28,7 +28,7 @@ benchmark ansatz.
 
 noncomputable section
 namespace PMElementaryParticlesDecay.ScalingObligations
-open Matrix PMAction ConcreteFermion
+open Matrix E8Action ConcreteFermion
 
 /-- **The momentum term is linear in `k`.** -/
 theorem momentum_linear (r : ℝ) (k : Fin 3 → ℝ) :
@@ -69,10 +69,10 @@ theorem rate_dimension_one (G m r : ℝ) (hr : r ≠ 0) :
 
 /-- **The bridge's three relations hold at the derived values.** -/
 theorem obligations_met :
-    (2 * (3/2 : ℚ) + 1 = (PMSubstrate.E8Values.D : ℚ)) ∧
-      ((-2 : ℚ) + 4 * (3/2) = (PMSubstrate.E8Values.D : ℚ)) ∧ (2 * (-2 : ℚ) + 5 = 1) ∧
-      SubstrateBridge.conditional_exponent (3/2) (-2) 5 (by norm_num [PMSubstrate.baseline])
-        (by norm_num [PMSubstrate.baseline]) (by norm_num) = ⟨rfl, rfl, rfl⟩ := by
-  refine ⟨by norm_num [PMSubstrate.baseline], by norm_num [PMSubstrate.baseline], by norm_num, rfl⟩
+    (2 * (3/2 : ℚ) + 1 = (E8Substrate.E8Values.D : ℚ)) ∧
+      ((-2 : ℚ) + 4 * (3/2) = (E8Substrate.E8Values.D : ℚ)) ∧ (2 * (-2 : ℚ) + 5 = 1) ∧
+      SubstrateBridge.conditional_exponent (3/2) (-2) 5 (by norm_num [E8Substrate.baseline])
+        (by norm_num [E8Substrate.baseline]) (by norm_num) = ⟨rfl, rfl, rfl⟩ := by
+  refine ⟨by norm_num [E8Substrate.baseline], by norm_num [E8Substrate.baseline], by norm_num, rfl⟩
 
 end PMElementaryParticlesDecay.ScalingObligations

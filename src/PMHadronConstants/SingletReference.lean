@@ -23,7 +23,7 @@ invariant reading (`ColourMap`; `StateIdentity`: an unheld reading leaves every 
 
 noncomputable section
 namespace PMHadronConstants.SingletReference
-open Finset PMSubstrate.E8Values
+open Finset E8Substrate.E8Values
 open PMHadronConstants.Units
 
 /-- One reference cell costs one event. -/
@@ -37,7 +37,7 @@ theorem D_pos : 0 < D := by simp [D_eq]
 `D` colour rows and counted once, allocated with no row distinguished, leaves each row `1/D`;
 A's ledger (one row) carries it as the credit `Units.inverseD = −1/D`.
 The row allocation uses `PersistenceMechanics.CapacityPartitioning.symmetric_share`. -/
-theorem singlet_reference_share (r : PMConstants.General.ReferenceCapacity.Grid) (f : Fin D → ℝ)
+theorem singlet_reference_share (r : E8Constants.General.ReferenceCapacity.Grid) (f : Fin D → ℝ)
     (hsym : ∀ σ : Equiv.Perm (Fin D), ∀ i, f (σ i) = f i)
     (htot : ∑ i, f i = (PMFermionConstants.Localization.unitEventCost).value
       ((univ : Finset (Fin D)).biUnion fun _ => {r}))

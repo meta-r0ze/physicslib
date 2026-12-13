@@ -15,7 +15,7 @@ from cycle_carrier_phase import ROOT, declaration, literal, matrix_literal, matm
 
 
 def spin_matrix(name):
-    raw = literal('src/PMAction/ConcreteFermion.lean', name)
+    raw = literal('src/E8Action/ConcreteFermion.lean', name)
     return np.array([[ast.literal_eval(x.strip().replace('Complex.I','1j'))
                       for x in row.split(',')] for row in raw[1:-1].split(';')], dtype=complex)
 
@@ -30,7 +30,7 @@ assert np.array_equal(projector@beta@projector, np.zeros((4,4)))
 wall = np.block([[np.zeros((4,4)),hop],[hop.conj().T,np.zeros((4,4))]])
 assert np.allclose(np.linalg.eigvalsh(wall),[-1,-1,0,0,0,0,1,1])
 chart = matrix_literal('src/PMKAutomaton/ClockSymmetry.lean','chartMatrix')
-basis = matrix_literal('src/PMSubstrate/Channels.lean','sectorBasis',transpose=True)
+basis = matrix_literal('src/E8Substrate/Channels.lean','sectorBasis',transpose=True)
 assert all(x==0 for row in matmul(chart,basis)[:4] for x in row[4:])
 
 print('Operator audit (none identified as the generation-changing node operator):')
@@ -46,8 +46,8 @@ for tau in (0,math.pi/2):  # Distinct free-duration witnesses, not a phase searc
 print('Exact placement check: internal embedding has zero spacetime chart components.')
 print('No node-event operator, transport eigenvector or duration is selected.')
 for name in ('beta','gamma'):
-    print('source:', declaration('src/PMAction/ConcreteFermion.lean',name)[1])
-print('source:', declaration('src/PMAction/ConfinedCarrier.lean','axisStep')[1])
+    print('source:', declaration('src/E8Action/ConcreteFermion.lean',name)[1])
+print('source:', declaration('src/E8Action/ConfinedCarrier.lean','axisStep')[1])
 
 # Read the exact constant expression from Lean; no second baseline is stored.
 import operator
@@ -66,13 +66,13 @@ def real_expression(expression):
         raise ValueError(ast.dump(x))
     return visit(tree.body)
 
-exact,_=declaration('src/PMSubstrate/Impedance.lean','geometricIndex_exact')
+exact,_=declaration('src/E8Substrate/Impedance.lean','geometricIndex_exact')
 z=real_expression(exact.split('geometricIndex =',1)[1].split(':=',1)[0])
 s12=math.pi/14
 vub=1/(2*z+math.pi)
 vcb=(math.pi+2)/(z-4*math.pi)
 triangle=math.degrees(math.acos(vub/(s12*vcb)))
-pmns_inputs=literal('src/PMFlavor/PMNS.lean','sineSquared').replace('PMSubstrate.geometricIndex',repr(z))
+pmns_inputs=literal('src/PMFlavor/PMNS.lean','sineSquared').replace('E8Substrate.geometricIndex',repr(z))
 sq12,sq23,sq13=real_expression(pmns_inputs)
 cos_pmns=((1-sq12)-sq12*sq13)*(1-2*sq23)/(4*math.sqrt((1-sq12)*sq12*(1-sq23)*sq23*sq13))
 pmns_delta=360-math.degrees(math.acos(cos_pmns))
@@ -113,7 +113,7 @@ def cycle_lengths(states,advance):
         lengths.append(len(seen))
     return sorted(lengths)
 
-raw=literal('src/PMKAutomaton/Machine/CarrierWeyl.lean','realMatrix')
+raw=literal('src/E8Action/Machine/CarrierWeyl.lean','realMatrix')
 matrices=[[[int(x) for x in re.findall(r'-?\d+',row)] for row in block.split(';')]
           for block in re.findall(r'!!\[([^\]]+)\]',raw)]
 print('\nPeriod-21 audit (minimal orbit lengths, not state counts):')
@@ -143,7 +143,7 @@ print(f'Comparison ONLY: four steps on an ASSUMED 21-cycle would give {coinciden
 
 
 print('\nRanked hypotheses: cheap tests (no fits):')
-alpha_blocks=re.findall(r'!!\[([^\]]+)\]', literal('src/PMAction/ConcreteFermion.lean','alpha'))
+alpha_blocks=re.findall(r'!!\[([^\]]+)\]', literal('src/E8Action/ConcreteFermion.lean','alpha'))
 alpha=[np.array([[ast.literal_eval(x.strip().replace('Complex.I','1j')) for x in row.split(',')]
                  for row in block.split(';')],dtype=complex) for block in alpha_blocks]
 normal0=np.array([1,-1,0])/math.sqrt(2)

@@ -1,15 +1,15 @@
 import PMKAutomaton.SpinRootFamily
 import PMKAutomaton.GradedWalls
-import PMAction.LocalUnitary
-import PMAction.ReferenceDetuning
-import PMAction.WallCoin
+import E8Action.LocalUnitary
+import E8Action.ReferenceDetuning
+import E8Action.WallCoin
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
 # Wilson roots: the shared domain-wall Hamiltonian on the aligned geometry
 
-The link is the affine directional transport of PMAction.LocalUnitary.coefficient,
+The link is the affine directional transport of E8Action.LocalUnitary.coefficient,
 not a second implementation of its axial coefficient. Its formula is
 (beta + i alpha(n))/2. The two outer-wall blocks are identical. They mix gamma
 chirality, so CoinWall's chirality-preserving no-go does not apply.
@@ -22,7 +22,7 @@ PositiveCover with the canonical gradedDoubled action.
 
 The additive Fourier Hamiltonian is exactly DomainWallSpectrum.H with the
 root kinetic term and momentum-dependent Wilson detuning. At rest,
-W = 6 a0 + 6 a1 + 12 a2 and delta = W-m0. PMAction supplies the attained
+W = 6 a0 + 6 a1 + 12 a2 and delta = W-m0. E8Action supplies the attained
 light gap and the squared spectral branches. This is a Hamiltonian identity;
 it is not an equality to the logarithm of an arbitrary finite ordered tick.
 
@@ -35,7 +35,7 @@ The axis-defect derivative proves this coefficient and a reversal-symmetric
 counterexample excludes a mass-independent rate-only coefficient. An explicit global fourth-order bound also proves the corrected massive
 axis expansion.
 Equality of the three axis coefficients is not fourth-order rotational
-isotropy. PMAction.D4Isotropy is a root-moment result and does not select
+isotropy. E8Action.D4Isotropy is a root-moment result and does not select
 these independent orbit rates or identify the finite update scheme.
 
 At a corner with n pi components, detuning at the Wilson point is
@@ -59,11 +59,11 @@ and charged-insertion selectors do not supply this Wilson-mode intertwiner.
 -/
 noncomputable section
 namespace PMKAutomaton.WilsonRoots
-open Matrix PMAction ConcreteFermion AlignedSpinLift SpinRootFamily
+open Matrix E8Action ConcreteFermion AlignedSpinLift SpinRootFamily
 open ClockAlignment AlignedRootWalk ClockSymmetry
 abbrev Root := AlignedRootWalk.Root
 
-/-- Affine directional transport of the imported PMAction coefficients. -/
+/-- Affine directional transport of the imported E8Action coefficients. -/
 def along (n : Fin 3 → ℝ) : Spin :=
   LocalUnitary.coefficient 0 + (Complex.I/2) • (PinAction.spatial n-alpha 0)
 
@@ -429,23 +429,23 @@ private theorem cos_error (t : ℝ) : 0≤1-Real.cos t ∧ 1-Real.cos t≤t^2/2 
 
 /-- Global fourth-order error for the light squared branch at the Wilson point. -/
 private theorem wilson_error (v b t : ℝ) :
-    |(v*Real.sin t)^2+PMAction.DetuningGap.lightGap (b*(Real.cos t-1))^2-v^2*t^2|≤
+    |(v*Real.sin t)^2+E8Action.DetuningGap.lightGap (b*(Real.cos t-1))^2-v^2*t^2|≤
       (v^2/3+b^2/4)*t^4 := by
-  have hm := (PMAction.DetuningGap.gap_le (b*(Real.cos t-1))).1
-  have hr := PMAction.DetuningGap.gap_relation (b*(Real.cos t-1))
+  have hm := (E8Action.DetuningGap.gap_le (b*(Real.cos t-1))).1
+  have hr := E8Action.DetuningGap.gap_relation (b*(Real.cos t-1))
   have hs := sin_error t
   obtain ⟨hc0,hc1⟩ := cos_error t
   have hc2 : (1-Real.cos t)^2 ≤ (t^2/2)^2 := by
     nlinarith [mul_nonneg (sub_nonneg.mpr hc1) (show 0≤t^2/2+(1-Real.cos t) by positivity)]
   have hc3 := mul_le_mul_of_nonneg_left hc2 (sq_nonneg b)
-  have hmass : PMAction.DetuningGap.lightGap (b*(Real.cos t-1))^2≤b^2*t^4/4 := by
+  have hmass : E8Action.DetuningGap.lightGap (b*(Real.cos t-1))^2≤b^2*t^4/4 := by
     nlinarith [hc3]
   calc
-    _ = |v^2*(Real.sin t^2-t^2)+PMAction.DetuningGap.lightGap (b*(Real.cos t-1))^2| := by congr 1; ring
-    _ ≤ |v^2*(Real.sin t^2-t^2)|+|PMAction.DetuningGap.lightGap (b*(Real.cos t-1))^2| := abs_add_le _ _
-    _ = v^2*|Real.sin t^2-t^2|+PMAction.DetuningGap.lightGap (b*(Real.cos t-1))^2 := by
+    _ = |v^2*(Real.sin t^2-t^2)+E8Action.DetuningGap.lightGap (b*(Real.cos t-1))^2| := by congr 1; ring
+    _ ≤ |v^2*(Real.sin t^2-t^2)|+|E8Action.DetuningGap.lightGap (b*(Real.cos t-1))^2| := abs_add_le _ _
+    _ = v^2*|Real.sin t^2-t^2|+E8Action.DetuningGap.lightGap (b*(Real.cos t-1))^2 := by
       rw [abs_mul,abs_of_nonneg (sq_nonneg v)]
-      rw [abs_of_nonneg (sq_nonneg (PMAction.DetuningGap.lightGap (b*(Real.cos t-1))))]
+      rw [abs_of_nonneg (sq_nonneg (E8Action.DetuningGap.lightGap (b*(Real.cos t-1))))]
     _ ≤ v^2*(t^4/3)+b^2*t^4/4 := add_le_add (mul_le_mul_of_nonneg_left hs (sq_nonneg v)) hmass
     _ = _ := by ring
 
@@ -465,7 +465,7 @@ theorem hamiltonian_rest (a : Fin 3 → ℝ) (m0 : ℝ) :
   have hv : vector a 0=0 := by simpa using vector_axis a 0 0
   simp [hamiltonian,kinetic,hs,hv,PinAction.spatial]
 
-/-- The light gap is an attained rest eigenvalue, by PMAction's spectrum theorem. -/
+/-- The light gap is an attained rest eigenvalue, by E8Action's spectrum theorem. -/
 theorem rest_light_eigenvalue (a : Fin 3 → ℝ) (m0 : ℝ) :
     ∃ psi : Sites → ℂ, psi ≠ 0 ∧
       rootHamiltonian a m0 0*ᵥpsi=(DetuningGap.lightGap (W a-m0) : ℂ) • psi := by
@@ -711,7 +711,7 @@ theorem corner_gap (a : Fin 3 → ℝ) (hB : 0<a 0+a 1) (hS : 0≤a 2)
     nlinarith [mul_nonneg hp hq]
 
 
-/-- PMAction's standard twin bound is recovered when the supplied axial sum is
+/-- E8Action's standard twin bound is recovered when the supplied axial sum is
 one half. No physical value of an orbit rate is selected by this corollary. -/
 theorem standard_twin_gap (a : Fin 3 → ℝ) (hB : a 0+a 1=1/2) (hS : 0≤a 2)
     (b : Fin 3 → Bool) (hb : 1≤cornerCount b) :
@@ -736,7 +736,7 @@ theorem silent_corner_counterexample (u : ℝ) :
 /-- A Wilson family still preserves KA address keys for every on-site coin.
 This is not the flavor permutation in the separate cyclic light operator. -/
 theorem walk_preserves_keys (q : ℕ) [NeZero q] (hq : 2 ∣ q) (a : Fin 3 → ℝ)
-    (coin : ℝ → Mat) (t : ℝ) (key : PMSubstrate.Glue) :
+    (coin : ℝ → Mat) (t : ℝ) (key : E8Substrate.Glue) :
     AlignedRootWalk.projector q hq key *
       SpinRootFamily.walk family q (fun r => a (rootKind r)) coin t =
       SpinRootFamily.walk family q (fun r => a (rootKind r)) coin t *
@@ -771,7 +771,7 @@ theorem wilson_zero_not_reference (a : Fin 3 → ℝ) :
 /-! ## The cubic restriction
 
 With the silent roots off and the forward and backward rates `1/4` each, the root Hamiltonian is
-PMAction's cubic sine model (`ConcreteFermion.hamiltonian`) at reflected momentum, with detuning
+E8Action's cubic sine model (`ConcreteFermion.hamiltonian`) at reflected momentum, with detuning
 `Σⱼ cos kⱼ − m0`. So the cubic model is a restriction of this one, not a second fermion. The
 fixed walk (`FixedWalk.fixedRates`, silent rate `√2/12`) is not this restriction: the silent
 roots change the line at order `k⁴` (isotropy) while keeping the light velocity. -/

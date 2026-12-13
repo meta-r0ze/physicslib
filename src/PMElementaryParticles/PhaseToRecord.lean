@@ -1,7 +1,7 @@
-import PMAction.CoherentComparisonRepair
-import PMAction.DiagonalReadout
+import E8Action.CoherentComparisonRepair
+import E8Action.DiagonalReadout
 import PMElementaryParticles.CommonComparator
-import PMKAutomaton.Machine.CoherentGate
+import E8Action.Machine.CoherentGate
 
 /-!
 # Phase-to-record conversion by the certified comparator
@@ -21,9 +21,9 @@ ports with the physical writer.
 noncomputable section
 namespace PMElementaryParticles.PhaseToRecord
 
-open PMAction
+open E8Action
 open PMKAutomaton
-open PMAction.CoherentComparisonRepair
+open E8Action.CoherentComparisonRepair
 open Matrix
 
 /-- The phase-encoded input: amplitude one in the reference branch, `e^{ix}`
@@ -107,7 +107,7 @@ theorem converted_records_meet_unequal_condition :
 
 /-- The EP writeFlagCount row is the sum of the two converted expected flags. -/
 theorem writeFlagCount_eq_expected_conversion (colourReference : Bool)
-    (c : PMConstants.PacketGaugeActions.Channels) :
+    (c : E8Constants.PacketGaugeActions.Channels) :
     WireSchedule.writeFlagCount colourReference c =
       expectedReceiverFlag (3 * Real.pi * ElectricHeavyRecord.q c) +
         expectedReceiverFlag

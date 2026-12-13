@@ -13,8 +13,8 @@ needs two boundary points (`CoveringSupportIdentification`).
 noncomputable section
 namespace PMFermionConstants.CorrectionsII
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values SectorCurrency SupportDimension
-open PersistenceMechanics PMSubstrate.ImpedanceTerms
+open Finset E8Substrate E8Substrate.E8Values SectorCurrency SupportDimension
+open PersistenceMechanics E8Substrate.ImpedanceTerms
 
 /-- [Named pricing contract] Structural phase is included once in the
 uncoordinated baseline and saved once; only dynamical phase remains priced. -/

@@ -33,7 +33,7 @@ SRC = ROOT / "src"
 # declarations identify a different slot or level.
 # ---------------------------------------------------------------------------
 
-# PMAction: the Paper II library is mostly E8 action, but it also owns node wall,
+# E8Action: the Paper II library is mostly E8 action, but it also owns node wall,
 # carrier, generation, reference-network and hadron-part constructions.
 PMA_NODE_ACTION = set("""
 AmplitudeTrace BranchGateBoundary BranchMixerSynthesis CarrierAdmittance CarrierFlip
@@ -147,9 +147,9 @@ ATOMS_NO_CELL = {"CertifiedNumerics", "System", "Values"}
 ATOMS_SPAN = {"SystemTower", "E8AtomValues", "Invariants", "System", "Values"}
 
 LIB_PRIMARY = {
-    "PMSubstrate": "E8.Substrate",
-    "PMAction": "E8.Action",
-    "PMConstants": "E8.Constants",
+    "E8Substrate": "E8.Substrate",
+    "E8Action": "E8.Action",
+    "E8Constants": "E8.Constants",
     "PMKAutomaton": "Node.Substrate",
     "PMElementaryParticles": "Node.Substrate",
     "PMFermionConstants": "Node.Constants",
@@ -208,9 +208,9 @@ def assign(mod: str) -> str:
         return "Cosmo"
     if lib == "classification":
         return "Vendored"
-    if lib == "PMSubstrate":
+    if lib == "E8Substrate":
         return "E8.Substrate"
-    if lib == "PMAction":
+    if lib == "E8Action":
         if s in PMA_NO_CELL:
             return "No cell"
         if s in PMA_HADRON_SUBSTRATE:
@@ -224,7 +224,7 @@ def assign(mod: str) -> str:
         if s in PMA_NODE_ACTION:
             return "Node.Action"
         return "E8.Action"
-    if lib == "PMConstants":
+    if lib == "E8Constants":
         return "E8.Constants"
     if lib == "PMKAutomaton":
         if s in KA_E8_ACTION:

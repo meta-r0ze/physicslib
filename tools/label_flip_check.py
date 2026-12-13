@@ -1,6 +1,6 @@
 """Does the other wall's flip program disturb a protocol label?
 
-In the register reading a wall's label is a carrier of the other wall's D4 factor. PMAction's flip
+In the register reading a wall's label is a carrier of the other wall's D4 factor. E8Action's flip
 program is class-blind: exp(i theta beta) on the odd sector and 1 on the even sector of every class of
 its factor. Applied to label carriers at a certain flip (theta = pi/2): every label is disturbed by the
 same amount (stays with 1/4 in classes v and c, 1/2 in class s), so the disturbance cannot give

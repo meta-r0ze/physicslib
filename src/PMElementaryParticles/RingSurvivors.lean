@@ -62,14 +62,14 @@ theorem trapping_saturates :
 one firing site and every equal ring is empty. Its value is the Hamming
 distance, the minimum one-site total.  This is a minimum, not the general
 survivor theorem. -/
-def oneSiteTotal (c : PMConstants.PacketGaugeActions.Channels)
+def oneSiteTotal (c : E8Constants.PacketGaugeActions.Channels)
     (colourReference : Bool) (s : Fin 2 → Fin 43) (x0 : Fin 43) : ℝ :=
   ∑ b : Fin 2,
     if bitOf (labelRecord c) b ≠ bitOf (refRecord colourReference) b then
       (localizedSumN 43 true (oneFiringN 43 (s b)) x0 43 : ℝ)
     else 0
 
-theorem oneSiteTotal_eq_hamming (c : PMConstants.PacketGaugeActions.Channels)
+theorem oneSiteTotal_eq_hamming (c : E8Constants.PacketGaugeActions.Channels)
     (colourReference : Bool) (s : Fin 2 → Fin 43) (x0 : Fin 43) :
     oneSiteTotal c colourReference s x0 =
       (hamming (labelRecord c) (refRecord colourReference) : ℝ) := by
@@ -167,7 +167,7 @@ theorem ring43_toll_iff (r : Fin 43 → IsolatedRequests) (x0 : Fin 43) :
   simp
 
 /-- Two-ring total over one period: differing record bits use their ring. -/
-def ringTotal (c : PMConstants.PacketGaugeActions.Channels) (colourReference : Bool)
+def ringTotal (c : E8Constants.PacketGaugeActions.Channels) (colourReference : Bool)
     (r : Fin 2 → Fin 43 → IsolatedRequests) (x0 : Fin 43) : ℕ :=
   ∑ b : Fin 2,
     if bitOf (labelRecord c) b ≠ bitOf (refRecord colourReference) b then
@@ -176,7 +176,7 @@ def ringTotal (c : PMConstants.PacketGaugeActions.Channels) (colourReference : B
 
 /-- Least Toll, lower bound: every Toll-admissible pattern costs at least the
 Hamming distance to the reference. -/
-theorem ringTotal_ge_hamming (c : PMConstants.PacketGaugeActions.Channels)
+theorem ringTotal_ge_hamming (c : E8Constants.PacketGaugeActions.Channels)
     (colourReference : Bool) (r : Fin 2 → Fin 43 → IsolatedRequests) (x0 : Fin 43)
     (hfloor : ∀ b, bitOf (labelRecord c) b ≠ bitOf (refRecord colourReference) b →
       ∃ s, PMKAutomaton.RingReceiver.exchange true (r b s) = true) :
@@ -198,7 +198,7 @@ theorem ringTotal_ge_hamming (c : PMConstants.PacketGaugeActions.Channels)
 
 /-- Least Toll, attained: one firing site per ring gives exactly the Hamming
 distance. -/
-theorem ringTotal_oneSite (c : PMConstants.PacketGaugeActions.Channels)
+theorem ringTotal_oneSite (c : E8Constants.PacketGaugeActions.Channels)
     (colourReference : Bool) (s : Fin 2 → Fin 43) (x0 : Fin 43) :
     ringTotal c colourReference (fun b => oneFiringN 43 (s b)) x0 =
       hamming (labelRecord c) (refRecord colourReference) := by

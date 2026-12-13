@@ -7,8 +7,8 @@ Empty firing has no coin (gapless); full firing has the coin at every site.
 The script prints the quasienergy gap and a small-k fit to
 E^2 = a^2 sin^2(k) + m^2.  It is not a certified EP result.
 
-The Lean coherent encounter is `PMAction.CoherentComparisonRepair.encounter_unitary`.
-The current unitary walk APIs are `PMAction.SplitUpdate.update_unitary` and
+The Lean coherent encounter is `E8Action.CoherentComparisonRepair.encounter_unitary`.
+The current unitary walk APIs are `E8Action.SplitUpdate.update_unitary` and
 `PMKAutomaton.AlignedRootWalk.walk_unitary`; their supplied links and coins
 cover periodic steps. They do not identify this two-component numerical update
 with the aligned E8 walk. Its numerical gap remains a diagnostic.

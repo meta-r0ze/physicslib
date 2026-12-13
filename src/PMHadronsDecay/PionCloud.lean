@@ -8,10 +8,10 @@ import PMHadronConstants.SpinFlavor
 cloud (static source; PMHadrons OVERVIEW, "Carrier results used above").
 
 * **Bare.** `(5/3)⟨Σ_z⟩`: the spin–flavor count `5/3 = 4⟨G³³⟩` (`PMHadronConstants.AxialCount`, `x0 = 5/12`) times
-  the single carrier's spin fraction on the `3³` cube, `⟨Σ_z⟩ = 0.826` (`PMAction.ConfinedCarrier`,
+  the single carrier's spin fraction on the `3³` cube, `⟨Σ_z⟩ = 0.826` (`E8Action.ConfinedCarrier`,
   `tools/confined_carrier.py`; `sigmaZ`). `1.377`.
 * **Cloud.** The pion couples to each carrier through its on-site spin, the axial current
-  (`PMAction.ConfinedAxialCurrent`), with `1/(2f_π)`. At first order,
+  (`E8Action.ConfinedAxialCurrent`), with `1/(2f_π)`. At first order,
   `⟨G³³⟩ → ⟨G³³⟩ + κ (Σ_{B,B'} v_{BB'} J_{BB'} − ⟨G³³⟩ Σ_B n_B J_{BB})`, `κ = 8/(3 f_π²)`
   (`f_π` in the `130` MeV convention), with `B, B' ∈ {N, Δ}`:
   - `v_{BB'} = ⟨p↑| Σ_{ia} G^{ia} P_B G³³ P_{B'} G^{ia} |p↑⟩` and `n_B = ⟨p↑| Σ G^{ia} P_B G^{ia} |p↑⟩`,

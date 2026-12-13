@@ -56,8 +56,8 @@ The choice needs a certified support and scale separation. See the [conditional 
 A hadron is a persistent volume. Only its own sites are refreshed. Sites outside it are not
 its resources. Thus the volume has a hard wall, and its modes are discrete.
 
-* The smallest such volume is the `3×3×3` cube (`PMAction.MinimalCube`).
-* The light carrier lives on that cube (`PMAction.ConfinedCarrier`, `ConfinedWalk`).
+* The smallest such volume is the `3×3×3` cube (`E8Action.MinimalCube`).
+* The light carrier lives on that cube (`E8Action.ConfinedCarrier`, `ConfinedWalk`).
 * Here you must use the lattice. Its sums and its edge sites are the physics.
 
 ## Rule 2: a particle that leaves has no walls
@@ -73,12 +73,12 @@ lattice. It is a limit of the lattice, not a second model on top of it.
 ## Rule 3: symmetry carries over
 
 The link directions are the 24 `D₄` roots. Their moments are the same as those of a
-rotation-invariant distribution through fourth order (`PMAction.D4Isotropy`). Thus low-order
+rotation-invariant distribution through fourth order (`E8Action.D4Isotropy`). Thus low-order
 lattice sums have the same angular form as continuum integrals. For example, the `¼` in the
-contact running is a `D₄` direction average (`PMAction.ContactRunning.loop_direction_average`).
+contact running is a `D₄` direction average (`E8Action.ContactRunning.loop_direction_average`).
 
 Caution: this is a statement about root moments. The library does not prove full rotation
-invariance of every lattice correction (see the Yang–Mills scope note in `PMAction/OVERVIEW.md`).
+invariance of every lattice correction (see the Yang–Mills scope note in `E8Action/OVERVIEW.md`).
 
 ## Example: the neutron's electron
 
@@ -104,7 +104,7 @@ slow electrons. The small cube has none (`tools/lepton_coulomb.py`).
 
 ## Example: `π` in `α⁻¹` (Capacity)
 
-`α⁻¹` contains the Capacity term `πΔ` (`PMSubstrate.CapacityBarbier`). Here the continuum
+`α⁻¹` contains the Capacity term `πΔ` (`E8Substrate.CapacityBarbier`). Here the continuum
 appears in a different way. It is not a limit of small spacing. It is the largest value that
 any shape made of nodes can reach.
 
@@ -131,23 +131,23 @@ not depend on the shape: every boundary of constant width `Δ` has length `πΔ`
 | --- | --- | --- |
 | Muon width, `192π³` | three-body phase space | `PMElementaryParticlesDecay.MuonRate` |
 | `Φ₂ = 1/(8π)` | `ℝ³` momentum integral and energy shell | `PMElementaryParticlesDecay.PolarMeasure` |
-| One-loop running unit `(α/4π) ln(M²/μ²)` | 4D shell integral, far below the cutoff | `PMAction.LoopMeasure` |
+| One-loop running unit `(α/4π) ln(M²/μ²)` | 4D shell integral, far below the cutoff | `E8Action.LoopMeasure` |
 | Neutron lifetime | phase space and Fermi factor | `PMHadronsDecay.NeutronContinuum` |
 
 ## Places that must stay on the lattice
 
 | Result | Why | Where |
 | --- | --- | --- |
-| The light carrier and its spin fraction | it is confined to a persistent cube | `PMAction.ConfinedCarrier` |
-| The proton's charge potential on the cube | exact Green function of the cube | `PMAction.CubeGreen3` |
-| Hadron colour coupling | the cube scale is near the strong-coupling region | `PMAction/TODO.md` A.3 |
+| The light carrier and its spin fraction | it is confined to a persistent cube | `E8Action.ConfinedCarrier` |
+| The proton's charge potential on the cube | exact Green function of the cube | `E8Action.CubeGreen3` |
+| Hadron colour coupling | the cube scale is near the strong-coupling region | `E8Action/TODO.md` A.3 |
 
 ## What is proved
 
 The continuum objects are proved in Lean: the integrals, the measures and the bounds.
 That a lattice sum approaches its integral far below the cutoff is the standard limit. The
 library checks it with numbers (the tools above). It does not prove it in general. A general
-proof for interacting fields is out of scope (see [PMAction open list](../PMAction/TODO.md), scope premises).
+proof for interacting fields is out of scope (see [E8Action open list](../E8Action/TODO.md), scope premises).
 -/
 
 noncomputable section

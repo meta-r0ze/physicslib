@@ -1,6 +1,6 @@
 import PMKAutomaton.ClockSymmetry
 import PMKAutomaton.AlignedRootWalk
-import PMAction.D4Gauge
+import E8Action.D4Gauge
 
 /-!
 # The walk's clock axis is D₄ coordinate zero
@@ -13,7 +13,7 @@ orthonormal chart, so `chart r 0 / 2` is the coordinate and the scale is exactly
 
 noncomputable section
 namespace PMKAutomaton.ClockAxis
-open PMKAutomaton PMSubstrate
+open PMKAutomaton E8Substrate
 
 /-- The D₄ coordinate vector obtained from the walk's integer chart, in `vec` encoding
 (`D4Gauge.vec k i = k i - 1` recovers the `-1,0,1` coordinate). -/
@@ -32,13 +32,13 @@ and `0`. -/
 theorem roots_match :
     (AlignedRootWalk.order.map (fun r => d4Root r.val)).Nodup ∧
     (AlignedRootWalk.order.map (fun r => d4Root r.val)).length = 24 ∧
-    (AlignedRootWalk.order.map (fun r => d4Root r.val)).toFinset = PMAction.D4Gauge.roots ∧
+    (AlignedRootWalk.order.map (fun r => d4Root r.val)).toFinset = E8Action.D4Gauge.roots ∧
     (∀ r ∈ AlignedRootWalk.order, ClockRing.clockReading r.val = 1 →
-      PMAction.D4Gauge.vec (d4Root r.val) 0 = 1) ∧
+      E8Action.D4Gauge.vec (d4Root r.val) 0 = 1) ∧
     (∀ r ∈ AlignedRootWalk.order, ClockRing.clockReading r.val = -1 →
-      PMAction.D4Gauge.vec (d4Root r.val) 0 = -1) ∧
+      E8Action.D4Gauge.vec (d4Root r.val) 0 = -1) ∧
     (∀ r ∈ AlignedRootWalk.order, ClockRing.clockReading r.val = 0 →
-      PMAction.D4Gauge.vec (d4Root r.val) 0 = 0) := by
+      E8Action.D4Gauge.vec (d4Root r.val) 0 = 0) := by
   decide +kernel
 
 end PMKAutomaton.ClockAxis

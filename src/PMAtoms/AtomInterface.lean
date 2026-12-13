@@ -1,5 +1,5 @@
 import PMAtoms.NucleusInterface
-import PMAction.Execution.MovingRecord
+import E8Action.Execution.MovingRecord
 
 /-!
 # The atom as a composite: the nucleus record and `Z` electrons, three nested systems
@@ -30,7 +30,7 @@ and the nucleus.
 
 noncomputable section
 namespace PMAtoms.AtomInterface
-open PMAction.Execution PersistenceMechanics.Execution PMAction.Execution.MovingRecord
+open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord
 open PersistenceMechanics.UnitaryPillars PersistenceMechanics.PillarNecessity PMHadrons
 
 /-- The electron's catalogue charge. -/
@@ -99,7 +99,7 @@ theorem atom_persists {Q : Type*} [ProtocolReading Q] (Z : ℕ) (nuc : AdmittedE
     show (if h : i = 0 then nuc else (e (i.pred h)).record τ hτ).Persists
     split_ifs with h
     · exact hn
-    · exact PMAction.Execution.RestExecution.restExecution_persists _
+    · exact E8Action.Execution.RestExecution.restExecution_persists _
         (movingProtocol_coherent (e (i.pred h)).ε (e (i.pred h)).m _ (e (i.pred h)).hε _ _
           (e (i.pred h)).hm) _ _ (he _)
   have hslack := CompositeExecution.slack_nonneg _ hpart

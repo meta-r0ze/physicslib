@@ -1,6 +1,6 @@
 import PMElementaryParticles.SharedUnits
-import PMConstants.Values
-import PMSubstrate.PillarValues
+import E8Constants.Values
+import E8Substrate.PillarValues
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
@@ -13,13 +13,13 @@ downstream use (`Values`), not tests of other results.
 
 The mass of an E8 composite is what its persistent configuration costs on the
 substrate. Masses are in `m_e` unless stated. Every numeral is the canonical
-`PMSubstrate.E8Values` invariant (`D = 4`, `Δ = 43`, `ν = 16`, `σ = 5`, `χ = 2`,
+`E8Substrate.E8Values` invariant (`D = 4`, `Δ = 43`, `ν = 16`, `σ = 5`, `χ = 2`,
 `R_M = 172`, `N = 32`, `L_embed = 31`), so no bare literal remains. `α⁻¹` is the
 derived six-pillar cell budget (`geometricIndex`), `α = 1/α⁻¹`.
 
 The Toll and Margin entering these ledgers are the canonical pillar terms
-`PMSubstrate.tollTerm baseline` and `PMSubstrate.marginTerm baseline`; they are the exact values
-`167/14090240` and `1/343914` (`PMSubstrate.tollTerm_val`, `PMSubstrate.marginTerm_val`). The nucleons share the pillar base
+`E8Substrate.tollTerm baseline` and `E8Substrate.marginTerm baseline`; they are the exact values
+`167/14090240` and `1/343914` (`E8Substrate.tollTerm_val`, `E8Substrate.marginTerm_val`). The nucleons share the pillar base
 `Δ² − πD − 1/D`:
 
 | Formula | Value | Comparison |
@@ -45,53 +45,53 @@ template + rest form in `HadronForm`, and the `e8p` pulls in `tools/e8p/E8PConst
 noncomputable section
 namespace PMHadrons.CompositeMasses
 open PMElementaryParticles
-open PMSubstrate
-open PMSubstrate.E8Values
+open E8Substrate
+open E8Substrate.E8Values
 export PMElementaryParticles.SharedUnits (me hbarc pi_b a_b g_b)
 
 /-- The pillar base `Δ² − πD − 1/D` shared by the nucleons. -/
 def base : ℝ := (Delta : ℝ) ^ 2 - Real.pi * (D : ℝ) - 1 / (D : ℝ)
 
 /-- Proton: base minus the pillar costs `σ·Toll`, `Margin/χ`, `α(D + 1/D)`. -/
-def proton : ℝ := base + (sigma : ℝ) * PMSubstrate.tollTerm PMSubstrate.baseline -
-  PMSubstrate.marginTerm PMSubstrate.baseline / (chi : ℝ) -
-    PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))
+def proton : ℝ := base + (sigma : ℝ) * E8Substrate.tollTerm E8Substrate.baseline -
+  E8Substrate.marginTerm E8Substrate.baseline / (chi : ℝ) -
+    E8Constants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))
 
 /-- Neutron: proton's base with the `σ/2` symmetry share and `(σ−χ)·Toll`. -/
 def neutron : ℝ := base + (sigma : ℝ) / 2 +
-  ((sigma : ℝ) - (chi : ℝ)) * PMSubstrate.tollTerm PMSubstrate.baseline -
-    PMSubstrate.marginTerm PMSubstrate.baseline
+  ((sigma : ℝ) - (chi : ℝ)) * E8Substrate.tollTerm E8Substrate.baseline -
+    E8Substrate.marginTerm E8Substrate.baseline
 
-def pion0 : ℝ := 2 * PMSubstrate.geometricIndex - (chi : ℝ) * (sigma : ℝ) + 1 / ((nu : ℝ) - (chi : ℝ))
+def pion0 : ℝ := 2 * E8Substrate.geometricIndex - (chi : ℝ) * (sigma : ℝ) + 1 / ((nu : ℝ) - (chi : ℝ))
 
-def pionPlus : ℝ := 2 * PMSubstrate.geometricIndex - (chi : ℝ) * (sigma : ℝ) +
+def pionPlus : ℝ := 2 * E8Substrate.geometricIndex - (chi : ℝ) * (sigma : ℝ) +
   1 / ((nu : ℝ) - (chi : ℝ)) + (sigma : ℝ) + (D : ℝ) -
-    PMConstants.Values.alpha * (((sigma : ℝ) - (chi : ℝ)) / (chi : ℝ))
+    E8Constants.Values.alpha * (((sigma : ℝ) - (chi : ℝ)) / (chi : ℝ))
 
-def kaon0 : ℝ := ((sigma : ℝ) + (chi : ℝ)) * PMSubstrate.geometricIndex - (sigma : ℝ) + (D : ℝ) * (sigma : ℝ) -
+def kaon0 : ℝ := ((sigma : ℝ) + (chi : ℝ)) * E8Substrate.geometricIndex - (sigma : ℝ) + (D : ℝ) * (sigma : ℝ) -
   (chi : ℝ) * Real.pi / ((nu : ℝ) - (chi : ℝ))
 
-def kaonPlus : ℝ := ((sigma : ℝ) + (chi : ℝ)) * PMSubstrate.geometricIndex - (sigma : ℝ) + (D : ℝ) * Real.pi -
-  1 / Real.sqrt 2 - PMConstants.Values.alpha * (((sigma : ℝ) - (chi : ℝ)) / (chi : ℝ))
+def kaonPlus : ℝ := ((sigma : ℝ) + (chi : ℝ)) * E8Substrate.geometricIndex - (sigma : ℝ) + (D : ℝ) * Real.pi -
+  1 / Real.sqrt 2 - E8Constants.Values.alpha * (((sigma : ℝ) - (chi : ℝ)) / (chi : ℝ))
 
 theorem pion0_pos : 0 < pion0 := by
   unfold pion0
-  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
-    PMSubstrate.E8Values.nu_eq]
+  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq]
   have hg := g_b
   linarith
 
 theorem kaon0_pos : 0 < kaon0 := by
   unfold kaon0
-  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
-    PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.D_eq]
+  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
   have hg := g_b; have hp := pi_b
   linarith
 
 theorem kaonPlus_pos : 0 < kaonPlus := by
   unfold kaonPlus
-  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
-    PMSubstrate.E8Values.D_eq]
+  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.D_eq]
   have hg := g_b; have hp := pi_b; have ha := a_b
   have hs : (0.7071067811 : ℝ) < 1 / Real.sqrt 2 ∧ 1 / Real.sqrt 2 < 0.7071067812 := by
     have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
@@ -104,15 +104,15 @@ theorem kaonPlus_pos : 0 < kaonPlus := by
 theorem proton_value : 1836.152673444 < proton ∧ proton < 1836.152673445 := by
   have hp := pi_b; have ha := a_b
   unfold proton base
-  rw [PMSubstrate.tollTerm_val, PMSubstrate.marginTerm_val, PMSubstrate.E8Values.Delta_eq, PMSubstrate.E8Values.D_eq,
-    PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
+  rw [E8Substrate.tollTerm_val, E8Substrate.marginTerm_val, E8Substrate.E8Values.Delta_eq, E8Substrate.E8Values.D_eq,
+    E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]
   constructor <;> nlinarith [hp.1, hp.2, ha.1, ha.2]
 
 theorem neutron_value : 1838.6836620 < neutron ∧ neutron < 1838.6836621 := by
   have hp := pi_b
   unfold neutron base
-  rw [PMSubstrate.tollTerm_val, PMSubstrate.marginTerm_val, PMSubstrate.E8Values.Delta_eq, PMSubstrate.E8Values.D_eq,
-    PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq]
+  rw [E8Substrate.tollTerm_val, E8Substrate.marginTerm_val, E8Substrate.E8Values.Delta_eq, E8Substrate.E8Values.D_eq,
+    E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]
   constructor <;> nlinarith [hp.1, hp.2]
 
 theorem kaonPlus_value : (966 : ℝ) < kaonPlus ∧ kaonPlus < (967 : ℝ) := by
@@ -124,23 +124,23 @@ theorem kaonPlus_value : (966 : ℝ) < kaonPlus ∧ kaonPlus < (967 : ℝ) := by
     · rw [lt_div_iff₀ hpos]; nlinarith
     · rw [div_lt_iff₀ hpos]; nlinarith
   unfold kaonPlus
-  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
-    PMSubstrate.E8Values.D_eq]
+  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.D_eq]
   constructor <;> nlinarith [hg.1, hg.2, hp.1, hp.2, hs.1, hs.2, ha.1, ha.2]
 
 /-- Direct two-sided enclosure of the neutral pion in `m_e` units. -/
 theorem pion0_value : (264.1 : ℝ) < pion0 ∧ pion0 < (264.2 : ℝ) := by
   have hg := g_b; have ha := a_b
   unfold pion0
-  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
-    PMSubstrate.E8Values.nu_eq]
+  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq]
   constructor <;> nlinarith [hg.1, hg.2, ha.1, ha.2]
 
-def protonWith (k j : ℕ) : ℝ := base + k * PMSubstrate.tollTerm PMSubstrate.baseline -
-  PMSubstrate.marginTerm PMSubstrate.baseline / j -
-    PMConstants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))
+def protonWith (k j : ℕ) : ℝ := base + k * E8Substrate.tollTerm E8Substrate.baseline -
+  E8Substrate.marginTerm E8Substrate.baseline / j -
+    E8Constants.Values.alpha * ((D : ℝ) + 1 / (D : ℝ))
 def neutronWith (k j : ℕ) : ℝ := base + (sigma : ℝ) / 2 +
-  k * PMSubstrate.tollTerm PMSubstrate.baseline - PMSubstrate.marginTerm PMSubstrate.baseline / j
+  k * E8Substrate.tollTerm E8Substrate.baseline - E8Substrate.marginTerm E8Substrate.baseline / j
 
 /-! ## Masses in MeV and the proton radius (`m_e`, `ħc` as unit inputs)
 
@@ -150,33 +150,33 @@ pull against the measurement. -/
 /-- E8 neutral pion in MeV: `134.97701…`. -/
 theorem pion0_mev_value : (134.977014 : ℝ) < pion0 * me ∧ pion0 * me < 134.977015 := by
   have hg := g_b
-  unfold pion0 me PMSubstrate.SIUnits.electronMassMeV
-  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
-    PMSubstrate.E8Values.nu_eq]
+  unfold pion0 me E8Substrate.SIUnits.electronMassMeV
+  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq]
   constructor <;> nlinarith [hg.1, hg.2]
 
 /-- The charged pion in `m_e` units. -/
 theorem pionPlus_value : (273.1 : ℝ) < pionPlus ∧ pionPlus < 273.2 := by
   have hg := g_b; have ha := a_b
   unfold pionPlus
-  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
-    PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.D_eq]
+  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
   constructor <;> nlinarith [hg.1, hg.2, ha.1, ha.2]
 
 /-- E8 charged pion in MeV: `139.5704112…`. -/
 theorem pionPlus_mev_value : (139.570411 : ℝ) < pionPlus * me ∧ pionPlus * me < 139.570412 := by
   have hg := g_b; have ha := a_b
-  unfold pionPlus me PMSubstrate.SIUnits.electronMassMeV
-  rw [PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.sigma_eq,
-    PMSubstrate.E8Values.nu_eq, PMSubstrate.E8Values.D_eq]
+  unfold pionPlus me E8Substrate.SIUnits.electronMassMeV
+  rw [E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq,
+    E8Substrate.E8Values.nu_eq, E8Substrate.E8Values.D_eq]
   constructor <;> nlinarith [hg.1, hg.2, ha.1, ha.2]
 
 /-- E8 neutral kaon in MeV: `497.61241…`. -/
 theorem kaon0_mev_value : (497.612411 : ℝ) < kaon0 * me ∧ kaon0 * me < 497.612412 := by
   have hg := g_b; have hp := pi_b
-  unfold kaon0 me PMSubstrate.SIUnits.electronMassMeV
-  rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.D_eq,
-    PMSubstrate.E8Values.nu_eq]
+  unfold kaon0 me E8Substrate.SIUnits.electronMassMeV
+  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.D_eq,
+    E8Substrate.E8Values.nu_eq]
   constructor <;> nlinarith [hg.1, hg.2, hp.1, hp.2]
 
 /-- E8 charged kaon in MeV: `493.67624…`. -/
@@ -189,8 +189,8 @@ theorem kaonPlus_mev_value :
     constructor
     · rw [lt_div_iff₀ hpos]; nlinarith
     · rw [div_lt_iff₀ hpos]; nlinarith
-  unfold kaonPlus me PMSubstrate.SIUnits.electronMassMeV
-  rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.chi_eq, PMSubstrate.E8Values.D_eq]
+  unfold kaonPlus me E8Substrate.SIUnits.electronMassMeV
+  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.D_eq]
   constructor <;> nlinarith [hg.1, hg.2, hp.1, hp.2, hs.1, hs.2, ha.1, ha.2]
 
 /-- E8 proton charge radius `4ħ/(m_p c)` in fm: `0.84123564…`. [Reading: this is the charge
@@ -200,7 +200,7 @@ centre of mass. `PMHadronsDecay.PionCloud` uses it to fix the carrier cube's spa
 theorem protonRadius_value :
     (0.8412356 : ℝ) < 4 * hbarc / (proton * me) ∧ 4 * hbarc / (proton * me) < 0.8412357 := by
   have h := proton_value
-  have hpos : 0 < proton * me := by unfold me PMSubstrate.SIUnits.electronMassMeV; nlinarith
+  have hpos : 0 < proton * me := by unfold me E8Substrate.SIUnits.electronMassMeV; nlinarith
   constructor
-  · rw [lt_div_iff₀ hpos]; unfold hbarc PMSubstrate.SIUnits.hbarcMeVFm me PMSubstrate.SIUnits.electronMassMeV; nlinarith
-  · rw [div_lt_iff₀ hpos]; unfold hbarc PMSubstrate.SIUnits.hbarcMeVFm me PMSubstrate.SIUnits.electronMassMeV; nlinarith
+  · rw [lt_div_iff₀ hpos]; unfold hbarc E8Substrate.SIUnits.hbarcMeVFm me E8Substrate.SIUnits.electronMassMeV; nlinarith
+  · rw [div_lt_iff₀ hpos]; unfold hbarc E8Substrate.SIUnits.hbarcMeVFm me E8Substrate.SIUnits.electronMassMeV; nlinarith

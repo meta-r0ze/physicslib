@@ -1,4 +1,4 @@
-import PMAction.LatticeGreen3D
+import E8Action.LatticeGreen3D
 import PMAtoms.NuclearFolding
 import Mathlib.Tactic
 
@@ -14,7 +14,7 @@ The nearest-neighbour pair has `E = 46/105`, below the continuum sphere value.
 -/
 
 namespace PMAtoms
-open PMAction.LatticeGreen
+open E8Action.LatticeGreen
 
 /-- Two unit charges on the `2×2×2` cube. -/
 def twoProtonEnergy (i j : Fin 8) : Rat :=
@@ -66,8 +66,8 @@ theorem lattice_nearest_lt_sphere :
   have hc : 0 < e8ChargeCoupling := by
     unfold e8ChargeCoupling
     apply div_pos
-    · exact mul_pos Real.pi_pos (by norm_num [D, PMSubstrate.baseline])
-    · exact mul_pos (by norm_num) (by norm_num [σ, PMSubstrate.baseline])
+    · exact mul_pos Real.pi_pos (by norm_num [D, E8Substrate.baseline])
+    · exact mul_pos (by norm_num) (by norm_num [σ, E8Substrate.baseline])
   have hsqrt : Real.sqrt 5 < 63 / 23 := by
     rw [Real.sqrt_lt' (by norm_num)]
     norm_num
@@ -141,8 +141,8 @@ noncomputable def latticeNormalization : ℝ :=
 theorem e8ChargeCoupling_pos : 0 < e8ChargeCoupling := by
   unfold e8ChargeCoupling
   apply div_pos
-  · exact mul_pos Real.pi_pos (by norm_num [D, PMSubstrate.baseline])
-  · exact mul_pos (by norm_num) (by norm_num [σ, PMSubstrate.baseline])
+  · exact mul_pos Real.pi_pos (by norm_num [D, E8Substrate.baseline])
+  · exact mul_pos (by norm_num) (by norm_num [σ, E8Substrate.baseline])
 
 theorem latticeNormalization_pos : 0 < latticeNormalization := by
   unfold latticeNormalization

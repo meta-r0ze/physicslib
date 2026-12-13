@@ -1,8 +1,8 @@
 import PMElementaryParticles.WireSchedule
 import PMKAutomaton.Values
-import PMConstants.PreparationSelection
-import PMConstants.ReferenceEconomy
-import PMSubstrate.PersistenceMaximin
+import E8Constants.PreparationSelection
+import E8Constants.ReferenceEconomy
+import E8Substrate.PersistenceMaximin
 
 /-!
 # The population cost of the two electric record references
@@ -14,7 +14,7 @@ survival conversion supplies that population.
 
 noncomputable section
 namespace PMElementaryParticles.WireReferenceCost
-open PMConstants.PacketGaugeActions ProtocolInventory Finset
+open E8Constants.PacketGaugeActions ProtocolInventory Finset
 open PersistenceMechanics.EventCount
 open scoped BigOperators
 
@@ -44,41 +44,41 @@ theorem wall_inventory (wall : Bool) :
 
 /-- The full-packet maximin premise forces the uniform slot sampling law. -/
 theorem uniform_if_maximin (p : Channels → ℝ)
-    (h : PMSubstrate.PersistenceMaximin.Maximin p) (c : Channels) : p c = 1 / 16 := by
+    (h : E8Substrate.PersistenceMaximin.Maximin p) (c : Channels) : p c = 1 / 16 := by
   simpa [channels_card] using
-    (PMSubstrate.PersistenceMaximin.maximin_iff p).mp h c
+    (E8Substrate.PersistenceMaximin.maximin_iff p).mp h c
 
 /-- An alternative uniformity proof when the writer's inputs really inherit
 the invariant 32-carrier preparation by restriction and renormalization.  The
 injective placement `emb` into the substrate channels is supplied by the
 caller (EP: `ChannelPlacement.packetChannel`). -/
 theorem uniform_if_inherited
-    (emb : Channels → Bool × PMSubstrate.ChannelSymmetry.V4)
+    (emb : Channels → Bool × E8Substrate.ChannelSymmetry.V4)
     (_emb_inj : Function.Injective emb)
-    (hmem : ∀ c, emb c ∈ PMSubstrate.ChannelSymmetry.channels)
-    (P : Bool × PMSubstrate.ChannelSymmetry.V4 → ℝ)
-    (hP : ∀ i, ∀ x ∈ PMSubstrate.ChannelSymmetry.channels,
-      P (PMSubstrate.ChannelSymmetry.gen i x) = P x)
+    (hmem : ∀ c, emb c ∈ E8Substrate.ChannelSymmetry.channels)
+    (P : Bool × E8Substrate.ChannelSymmetry.V4 → ℝ)
+    (hP : ∀ i, ∀ x ∈ E8Substrate.ChannelSymmetry.channels,
+      P (E8Substrate.ChannelSymmetry.gen i x) = P x)
     (p : Channels → ℝ) (k : ℝ)
     (hp : ∀ c, p c = k * P (emb c))
     (hsum : ∑ c, p c = 1) (c : Channels) : p c = 1 / 16 := by
-  rw [PMConstants.PreparationSelection.packet_preparation_uniform emb _emb_inj hmem P hP p k hp hsum,
+  rw [E8Constants.PreparationSelection.packet_preparation_uniform emb _emb_inj hmem P hP p k hp hsum,
     PersistenceMechanics.LawSelection.uniform, channels_card]
   norm_num
 
 /-- A packet comparison sees the supplied input populations. Diagonality
 eliminates cross terms even for coherent input; it assigns no populations. -/
 theorem packet_flag (t : ℝ) (φ : Channels → ℂ) :
-    PMAction.CommonResponse.stateFlag (hypercharge t) φ =
+    E8Action.CommonResponse.stateFlag (hypercharge t) φ =
       ∑ c, Complex.normSq (φ c) * ProtocolFlagCosts.hyperchargeFlag t c := by
   simp only [ProtocolFlagCosts.hyperchargeFlag, VacancyProjection.hypercharge_flag]
-  exact PMAction.DiagonalReadout.state_flag charge_hermitian _
+  exact E8Action.DiagonalReadout.state_flag charge_hermitian _
     VacancyProjection.charge_real t φ
 
 /-- Compressing a two-wall pair to one massive state takes the mean of
 the two flags. The weight of that massive state in a traffic law is separate. -/
 theorem massive_pair_flag (t : ℝ) (c : Channels) :
-    PMAction.CommonResponse.stateFlag (hypercharge t)
+    E8Action.CommonResponse.stateFlag (hypercharge t)
       (fun d => if d = ControlledGluedRegister.opposite c ∨ d = c
         then ((Real.sqrt 2)⁻¹ : ℂ) else 0) =
     (ProtocolFlagCosts.hyperchargeFlag t (ControlledGluedRegister.opposite c) +
@@ -92,7 +92,7 @@ theorem massive_pair_flag (t : ℝ) (c : Channels) :
 
 
 open ProtocolFlagCosts ControlledGluedRegister HeavyFlipControl
-open PMAction.DiagonalReadout
+open E8Action.DiagonalReadout
 
 theorem writeFlagCount_opposite (pol : Bool) (c : Channels) :
     WireSchedule.writeFlagCount pol (opposite c) = WireSchedule.writeFlagCount pol c := by

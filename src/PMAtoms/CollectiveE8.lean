@@ -47,7 +47,7 @@ noncomputable def alphaBarrierGeiger (z : Nat) (q : ℝ) : ℝ :=
 theorem alphaBarrierGeiger_eq (z : Nat) (q : ℝ) :
     alphaBarrierGeiger z q = (43 / 14 : ℝ) * (z : ℝ) / Real.sqrt q := by
   unfold alphaBarrierGeiger
-  norm_num [Δ, ν, χ, PMSubstrate.baseline]
+  norm_num [Δ, ν, χ, E8Substrate.baseline]
 
 /-- Alpha energy release from the smooth ledger, in `m_e` units. -/
 noncomputable def alphaQ (p : Nuclide) : ℝ :=
@@ -119,7 +119,7 @@ theorem alphaPreformationShell_le_one (p : Nuclide) :
   unfold alphaPreformationShell
   rw [Real.exp_le_one_iff]
   have hσ : (0 : ℝ) ≤ (σ : ℝ) / 2 := by
-    norm_num [σ, PMSubstrate.baseline]
+    norm_num [σ, E8Substrate.baseline]
   have hd : 0 ≤ daughterShellDistance p := Real.sqrt_nonneg _
   have h : (0 : ℝ) ≤ ((σ : ℝ) / 2) * daughterShellDistance p :=
     mul_nonneg hσ hd

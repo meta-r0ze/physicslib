@@ -47,7 +47,7 @@ saturation, thermodynamic and primordial arguments. It builds on Papers I–V.
 
 ## Build and audit
 
-Lean 4.34.1; the whole tree is one Lake package with `PMSubstrate` through
+Lean 4.34.1; the whole tree is one Lake package with `E8Substrate` through
 `PMElementaryParticles` already in this repository (see `AGENTS.md`). Then:
 
 ```sh

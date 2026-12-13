@@ -39,13 +39,13 @@ theorem muon_cohort_mem :
     ({(.electron, ⟨0, by decide⟩), (.neutrino, ⟨0, by decide⟩),
       (.neutrino, ⟨0, by decide⟩)} : Finset State)
       ∈ candidateCohorts (.electron, ⟨1, by decide⟩) := by
-  simp [candidateCohorts, lowerStates, allStates, baseProtocols, cohortChargeF, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
+  simp [candidateCohorts, lowerStates, allStates, baseProtocols, cohortChargeF, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign]
   norm_num; decide
 
 theorem electron_singleton_mem :
     ({(.electron, ⟨0, by decide⟩)} : Finset State)
       ∈ candidateCohorts (.electron, ⟨1, by decide⟩) := by
-  simp [candidateCohorts, lowerStates, allStates, baseProtocols, cohortChargeF, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
+  simp [candidateCohorts, lowerStates, allStates, baseProtocols, cohortChargeF, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign]
 
 /-- Weak doublet partner: electron↔neutrino, up↔down. -/
 def weakPartner : PMElementaryParticles.ProtocolInventory.BaseProtocol → PMElementaryParticles.ProtocolInventory.BaseProtocol
@@ -66,7 +66,7 @@ theorem muon_cohort_weak :
       (.neutrino, ⟨0, by decide⟩)} : Finset State)
       ∈ candidateCohortsWeak (.electron, ⟨1, by decide⟩) := by
   simp [candidateCohortsWeak, hasWeakPartner, weakPartner, candidateCohorts, lowerStates,
-    allStates, baseProtocols, cohortChargeF, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, PMConstants.Hypercharge.electric, PMConstants.CarrierRepresentation.blAxis, PMConstants.CarrierRepresentation.t3Sign]
+    allStates, baseProtocols, cohortChargeF, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign]
   norm_num; decide
 
 theorem electron_singleton_not_weak :

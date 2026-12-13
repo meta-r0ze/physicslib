@@ -1,10 +1,10 @@
 import PMKAutomaton.FixedWalk
 import PMKAutomaton.TypedModes
-import PMAction.CarrierRatio
-import PMSubstrate.ScheduleReconstruction
-import PMSubstrate.Channels
+import E8Action.CarrierRatio
+import E8Substrate.ScheduleReconstruction
+import E8Substrate.Channels
 import PersistenceMechanics.OperationalClock
-import PMAction.PersistentBackground
+import E8Action.PersistentBackground
 
 /-!
 # Rest-event inventory and a conditional shared-slot budget
@@ -34,7 +34,7 @@ about the current constraints, not admission of every profile as physics.
 -/
 noncomputable section
 namespace PMKAutomaton.RestSchedule
-open PMSubstrate PMSubstrate.E8Values
+open E8Substrate E8Substrate.E8Values
 open scoped BigOperators
 
 /-- Typed operation requests; constructor multiplicity is not an event count. -/
@@ -170,15 +170,15 @@ theorem carrier_ratio_not_narrowed (counts : Kind → ℕ) (h : Fits counts)
   dsimp [t]
   rw [← Real.rpow_natCast,← Real.rpow_mul hrpos.le]
   norm_num
- obtain ⟨he,hn,hd,_⟩ := PMAction.CarrierRatio.free_carrier_family t ht
+ obtain ⟨he,hn,hd,_⟩ := E8Action.CarrierRatio.free_carrier_family t ht
  exact ⟨t,ht.le,ht3,h,he,hn,hd⟩
 
 /-- The unchanged count profile also cannot select the forward reciprocal branch. -/
 theorem reciprocal_schedule (counts : Kind → ℕ) (h : Fits counts) (k t : ℝ) (ht : 0<t) :
  Fits counts ∧
- PMAction.LightSpectrum.plusLarge k (1/t)/PMAction.LightSpectrum.plusSmall k (1/t)=
- PMAction.LightSpectrum.plusLarge k t/PMAction.LightSpectrum.plusSmall k t :=
- ⟨h,PMAction.CarrierRatio.reciprocal_spectrum_ratio k t ht⟩
+ E8Action.LightSpectrum.plusLarge k (1/t)/E8Action.LightSpectrum.plusSmall k (1/t)=
+ E8Action.LightSpectrum.plusLarge k t/E8Action.LightSpectrum.plusSmall k t :=
+ ⟨h,E8Action.CarrierRatio.reciprocal_spectrum_ratio k t ht⟩
 
 
 end PMKAutomaton.RestSchedule

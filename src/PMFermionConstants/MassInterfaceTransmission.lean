@@ -2,7 +2,7 @@ import PMFermionConstants.SectorCapacity
 import PMFermionConstants.ColourRecord
 import PersistenceMechanics.ImpedanceMatching
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import PMAction.RestorationResponse
+import E8Action.RestorationResponse
 /-!
 # Subsystem C: transmission amplitude and the coupling readout
 
@@ -13,7 +13,7 @@ that amplitude. `admissible_coupling`, `coupling_bounds`: `0 < y <= 1`.
 noncomputable section
 namespace PMFermionConstants.MassInterface
 open PMElementaryParticles
-open PersistenceMechanics PMSubstrate
+open PersistenceMechanics E8Substrate
 open ImpedanceMatching
 
 /-- Power-normalized amplitude, not the unnormalized voltage coefficient. -/
@@ -46,16 +46,16 @@ def CouplingReadout (y source load : ℝ) : Prop := y=amplitude source load
 
 /-- **The coupling is the amplitude that carries the transmitted power.** Rule 3 gives
 the transmitted power fraction `T`. Paper II's response scaling (`response_smul`, the
-same law `PMConstants.ReflectionCharge.reflected_response` uses for the reflected part)
+same law `E8Constants.ReflectionCharge.reflected_response` uses for the reflected part)
 says a field `y * psi` has `y^2` times the response of `psi`. The mass law `m = y v / sqrt 2`
 makes `y` the amplitude factor. So a nonnegative `y` that carries exactly the transmitted
 response is `amplitude s l`: `CouplingReadout` is a consequence, not a premise. -/
 theorem coupling_from_response {ι : Type*} [Fintype ι] [DecidableEq ι]
  (U : Matrix ι ι ℂ) (ψ : ι → ℂ) {y s l : ℝ} (hs : 0<s) (hl : 0<l) (hy0 : 0≤y)
- (hψ : PMAction.CommonResponse.stateFlag U ψ≠0)
- (hT : PMAction.CommonResponse.stateFlag U ((y:ℂ)•ψ)=transmission s l*PMAction.CommonResponse.stateFlag U ψ) :
+ (hψ : E8Action.CommonResponse.stateFlag U ψ≠0)
+ (hT : E8Action.CommonResponse.stateFlag U ((y:ℂ)•ψ)=transmission s l*E8Action.CommonResponse.stateFlag U ψ) :
  CouplingReadout y s l := by
- rw [PMAction.RestorationResponse.response_smul,Complex.normSq_ofReal] at hT
+ rw [E8Action.RestorationResponse.response_smul,Complex.normSq_ofReal] at hT
  have hsq : y*y=transmission s l := mul_right_cancel₀ hψ hT
  have ha := amplitude_bounds hs hl
  have h2 := amplitude_sq hs hl

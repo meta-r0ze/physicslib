@@ -1,5 +1,5 @@
 import PMAtoms.NuclearFolding
-import PMAction.CoulombKernel
+import E8Action.CoulombKernel
 import Mathlib.Tactic
 
 /-!
@@ -38,16 +38,16 @@ theorem pathGreen_symm (N : Nat) (i j : Fin N) :
 
 /-- The proved 3-site kernel is the general path Green function at `N=3`. -/
 theorem green3_eq_pathGreen :
-    PMAction.CoulombKernel.green3 = pathGreen 3 := by
+    E8Action.CoulombKernel.green3 = pathGreen 3 := by
   funext i j
   fin_cases i <;> fin_cases j <;>
-    simp [PMAction.CoulombKernel.green3, pathGreen] <;> norm_num
+    simp [E8Action.CoulombKernel.green3, pathGreen] <;> norm_num
 
 /-- The proved 4-site kernel is the general path Green function at `N=4`. -/
 theorem green4_eq_pathGreen :
-    PMAction.CoulombKernel.green4 = pathGreen 4 := by
+    E8Action.CoulombKernel.green4 = pathGreen 4 := by
   funext i j
   fin_cases i <;> fin_cases j <;>
-    simp [PMAction.CoulombKernel.green4, pathGreen] <;> norm_num
+    simp [E8Action.CoulombKernel.green4, pathGreen] <;> norm_num
 
 end PMAtoms

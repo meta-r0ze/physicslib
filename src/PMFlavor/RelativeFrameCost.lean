@@ -55,7 +55,7 @@ measured angle is used anywhere in this file.
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 namespace PMFlavor.RelativeFrameCost
-open Matrix PMAction LabelOrderComparison
+open Matrix E8Action LabelOrderComparison
 abbrev M := Matrix (Fin 3) (Fin 3) ℂ
 
 /-- The **relative-frame cost** of two sector updates: the mean joint-order

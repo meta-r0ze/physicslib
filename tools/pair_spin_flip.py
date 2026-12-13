@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Spin steps of hadrons from the pair flip price (comparison tool; PMAction PairSubRecord,
+"""Spin steps of hadrons from the pair flip price (comparison tool; E8Action PairSubRecord,
 PMHadrons SpinFlip).
 
-Rule (PMAction PairSubRecord): an aligned (spin-1) pair holds an orientation; a spin-0 pair holds
+Rule (E8Action PairSubRecord): an aligned (spin-1) pair holds an orientation; a spin-0 pair holds
 none (PairSpin). The held orientation is re-established on every pair state the composite cannot
 tell apart: a qq pair in a baryon is colour-antisymmetric, C(3,2) = 3 states; a q qbar pair is
 distinguishable, 3 x 3 = 9 states (PersistenceMechanics.PairStates). A hadron's binding lines are

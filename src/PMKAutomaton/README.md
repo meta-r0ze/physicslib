@@ -2,7 +2,7 @@
 
 KA defines the aligned E8 root walk, its clock symmetry and the node machine.
 It supplies the spin lift, the covariant root-link family, the unitary walk, the
-domain-wall fermion on aligned roots and the clock action on PMSubstrate’s canonical generation keys. The node
+domain-wall fermion on aligned roots and the clock action on E8Substrate’s canonical generation keys. The node
 machine handles registration, records and decay. Physical seeds, the coin and
 the factor order remain inputs; the kinetic constraints fix the bare rates
 (`FixedWalk`).

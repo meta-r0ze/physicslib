@@ -1,14 +1,14 @@
-import PMAction.OtherWallFlipEvent
-import PMAction.ReferenceDetuning
-import PMAction.PersistentBackground
-import PMAction.NativeDetuning
-import PMConstants.ReferenceEconomy
-import PMConstants.ReferenceFrames
-import PMConstants.ReferenceAxis
+import E8Action.OtherWallFlipEvent
+import E8Action.ReferenceDetuning
+import E8Action.PersistentBackground
+import E8Action.NativeDetuning
+import E8Constants.ReferenceEconomy
+import E8Constants.ReferenceFrames
+import E8Constants.ReferenceAxis
 import PMKAutomaton.TypedModes
 import PMKAutomaton.RestSchedule
-import PMSubstrate.ScheduleReconstruction
-import PMAction.GenerationEncoding
+import E8Substrate.ScheduleReconstruction
+import E8Action.GenerationEncoding
 
 /-!
 # The substrate refresh before reference and particle execution
@@ -63,7 +63,7 @@ and unassigned phase-borrowing checks are in `tools/cycle_carrier_phase.py`.
 -/
 noncomputable section
 namespace PMKAutomaton.SubstrateSchedule
-open Matrix PMSubstrate PMSubstrate.E8Values PMAction
+open Matrix E8Substrate E8Substrate.E8Values E8Action
 
 /-- D4 sector, input/output address, and one of eight minimal-carrier addresses.
 These are channel service labels, not a physical primitive instruction list. -/
@@ -247,8 +247,8 @@ theorem reference_fits (R : Refresh) (use : Booking) :
 theorem reference_labels :
  CarrierEvents.vector TypedModes.internalReference=![2,0,0,0] ∧
  SectorCharge.axis 0 TypedModes.internalReference=0 ∧
- PMConstants.ReferenceEconomy.servedCount .L=2 ∧
- PMConstants.ReferenceEconomy.readCost true=0 := by
+ E8Constants.ReferenceEconomy.servedCount .L=2 ∧
+ E8Constants.ReferenceEconomy.readCost true=0 := by
  exact ⟨TypedModes.reference_axis.1,TypedModes.reference_axis.2,rfl,rfl⟩
 
 /-- The existing reference-wall stationarity result supplies delta_R=0,
@@ -276,7 +276,7 @@ theorem reference_booking_free (R : Refresh) :
 No map from its 172-cell reference example to these slots is inferred. -/
 theorem reference_frame_residual (R : Refresh) (use : Booking) :
  (Finset.univ \ bookedSlots R use).card=43-use.card := by
- rw [PMConstants.ReferenceFrames.payload_count,booked_card]
+ rw [E8Constants.ReferenceFrames.payload_count,booked_card]
 
 /-- A nonempty reference booking confined to its vector class would require
 that class to be included. The ownership/nonemptiness contract is not derived. -/

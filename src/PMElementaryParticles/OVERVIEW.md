@@ -12,7 +12,7 @@ module docstrings. Older round-by-round notes are in git history.
 
 | Layer | Content | Status |
 | --- | --- | --- |
-| Substrate inputs | E8 integers, the 43-state clock, three generation keys, causal cones, the vacuum ledger | Proved upstream (PMSubstrate, PMAction, KA, PMConstants) |
+| Substrate inputs | E8 integers, the 43-state clock, three generation keys, causal cones, the vacuum ledger | Proved upstream (E8Substrate, E8Action, KA, E8Constants) |
 | Catalogue | 16 channels per generation, gauge directions, Q/B/L, spin fibre | Proved for the supplied representation (premises in SCOPE) |
 | Tier Ladder | Partition coefficients and fermion rows | [PMFermionConstants](../PMFermionConstants/OVERVIEW.md) |
 | Decays | Widths and lifetimes on the rows | [PMElementaryParticlesDecay](../PMElementaryParticlesDecay/OVERVIEW.md) |
@@ -26,15 +26,15 @@ premise or identification. O = open.
 | Symmetry or label | Lean source | Status |
 | --- | --- | --- |
 | Lattice translations | KA `AlignedRootWalk.shift`, `translation_unitary` | D on the periodic domain with homogeneous coefficients |
-| Discrete time translations | PMAction `SplitUpdate`; `RestPhaseBridge.exact_energy_conserved` | D for the fixed momentum block. Tick duration P |
+| Discrete time translations | E8Action `SplitUpdate`; `RestPhaseBridge.exact_energy_conserved` | D for the fixed momentum block. Tick duration P |
 | Clock-fixing point group | KA `ClockSymmetry.Gplus`, `Gpm` | D for the aligned placement |
 | Spin lift | KA `AlignedSpinLift.projective_mul`, `generator_implements` | D projective Clifford action. Full double-group irreps O |
 | Finite spin restriction | `CatalogueSpin.quaternionRepresentation`, `positive_word_irreducible`, `two_copies` | D: two Q8 doublets, irreducible for the positive word action |
 | Rotation sign | `Catalogue.matter_rotation`, `gauge_rotation`; `WalkSpinTransport.spin_rotation_word` | D: minus identity on spin, identity on vectors |
-| Colour | PMConstants `ReferenceAxis.axis_stabilizer` | D SU(3) stabilizer under carrier premises P |
-| Hypercharge | PMConstants `ReferenceAxis.bl_unique`, `CarrierRepresentation.charges_from_carriers` | D under carrier premises P |
-| Weak sign pair | PMConstants `CarrierActions.same_axis_iff` | D sign-pair moves. Continuous SU(2) P |
-| Generations | KA `GenerationClock` (three keys); `PMSubstrate.Generation.card` | D: three keys. Key-to-family and key-to-tier maps O |
+| Colour | E8Constants `ReferenceAxis.axis_stabilizer` | D SU(3) stabilizer under carrier premises P |
+| Hypercharge | E8Constants `ReferenceAxis.bl_unique`, `CarrierRepresentation.charges_from_carriers` | D under carrier premises P |
+| Weak sign pair | E8Constants `CarrierActions.same_axis_iff` | D sign-pair moves. Continuous SU(2) P |
+| Generations | KA `GenerationClock` (three keys); `E8Substrate.Generation.card` | D: three keys. Key-to-family and key-to-tier maps O |
 
 ## Catalogue
 
@@ -81,7 +81,7 @@ module on the constructed fibre. Physical mode admission is O.
 
 ### Gauge and scalar modes (`GaugeModes`)
 
-Gauge modes live on links (PMAction `GaugeTransport`); a link mode of momentum k has a polarization
+Gauge modes live on links (E8Action `GaugeTransport`); a link mode of momentum k has a polarization
 in the four D4 directions, transverse to k. The scalar is the one doublet direction that no
 generator moves.
 
@@ -93,14 +93,14 @@ generator moves.
 | Electroweak count | 4 x 2 + 4 = 3 x 3 + 1 x 2 + 1 = 12 | | `electroweak_mode_count` |
 
 The three moved doublet directions are the scalar budget (`ScalarLedger.scalarBudget_eq_movedCount`).
-The W mass is `PMConstants.GaugeSpectrum.wMassSquared` (tree; `WZOnShell` for Delta r). The scalar is the
+The W mass is `E8Constants.GaugeSpectrum.wMassSquared` (tree; `WZOnShell` for Delta r). The scalar is the
 `Catalogue` entry `Scalar` (`WeakRep.radial`).
 
 ## Persistence filter
 
 | Filter | Certificate | Output | Limit |
 | --- | --- | --- | --- |
-| Matter Map | `Catalogue.map_observable_iff`; PMConstants `ProgramClasses.invisible_iff` | 45 matter components (90 with conjugates) | Removes the sterile class only |
+| Matter Map | `Catalogue.map_observable_iff`; E8Constants `ProgramClasses.invisible_iff` | 45 matter components (90 with conjugates) | Removes the sterile class only |
 | Isolated colour | `ColourConfinement.isolated_colour_records` (`Catalogue.IsolatedColour` for the catalogue's persistence `RecordPersists`) | 18 matter components + 4 electroweak directions + the scalar (`isolated_counts`, `isolated_total` 23) | Derived: Gauss on the D4 shells, the vacuum's colour restoration as the floor |
 | Both | `Catalogue.persistent_subset`, `ColourConfinement.persistent_subset_records` | Necessary membership | Not a recurrence or stability proof |
 
@@ -123,9 +123,9 @@ so no area law is needed.
 | --- | --- | --- |
 | Generation | `ClockWalk.step_keeps_generation`; KA `AlignedRootWalk.walk_preserves_generation` | Glue events change it. No rarity bound |
 | Electric Q | `WalkCharge.free_links`, `wall_charge_iff`; `CatalogueGauge.charged_weak_grade` | Joint charged-vertex conservation |
-| B | PMConstants `BaryonNumber.baryon_flipWeak`, `totalB_perm` | Interacting law |
+| B | E8Constants `BaryonNumber.baryon_flipWeak`, `totalB_perm` | Interacting law |
 | L | `CatalogueSelection.lepton_flipWeak` | Interacting law; neutrino assignment |
-| Energy | PMAction `RestPhaseBridge.exact_energy_conserved`; `CatalogueSelection.negative_threshold` | Thresholds of finals with coloured objects (Hadrons) |
+| Energy | E8Action `RestPhaseBridge.exact_energy_conserved`; `CatalogueSelection.negative_threshold` | Thresholds of finals with coloured objects (Hadrons) |
 | Fermion parity | `CatalogueSelection.Allowed` (condition) | P until transported to all vertices |
 
 `CatalogueSelection.ThresholdStable` tests every allowed isolated final that does not contain the
@@ -173,7 +173,7 @@ Git keeps the former constructions. `NoGo` keeps counterexamples.
 | Supplied-firing ring screen (`ProgramWitness`, `EPSpine.Program`) | Supplied requests do not select firing; superseded by FC `RowRecord` record pillars | git history |
 | Classical autonomous-rule census | Does not select the amplitude generator | KA `ClassicalLimit.closed_cycle_even` |
 | Stored per-site clock | Not derived from the walk | KA `NoGo.Reader` |
-| Flat generator cost minimization | Selects zero or no minimum | PMAction `GeneratorSelection` |
+| Flat generator cost minimization | Selects zero or no minimum | E8Action `GeneratorSelection` |
 
 See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for premises.
 
@@ -182,7 +182,7 @@ See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Catalogue generation identity and placed-channel/root tables | GenerationKeys; KA ClockAlignment/GenerationClock; PMAction.GenerationEncoding/Walls | FC MassHop and derived mass readings; PMFlavor family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
+| Catalogue generation identity and placed-channel/root tables | GenerationKeys; KA ClockAlignment/GenerationClock; E8Action.GenerationEncoding/Walls | FC MassHop and derived mass readings; PMFlavor family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
 
 
 ### Older ledgers still imported

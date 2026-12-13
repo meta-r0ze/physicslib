@@ -13,7 +13,7 @@ whose minimizer is moved by `τ` has no unique minimizer.
 Consequences for a persistence-by-cost argument:
 
 * a **discrete** symmetry with a uniqueness-forcing (generic or strictly convex)
-  cost resolves a choice — e.g. the two D₄ sectors (`PMConstants.SectorExchange`),
+  cost resolves a choice — e.g. the two D₄ sectors (`E8Constants.SectorExchange`),
   or the uniform law (`LawSelection.uniform_law`);
 * a **continuous** symmetry always ties and leaves the choice to a symmetry-breaking
   input — e.g. the CP-sign phase conjugation (`PMFlavor.ReferenceSelection`,

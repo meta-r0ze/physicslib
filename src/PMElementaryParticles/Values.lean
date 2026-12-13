@@ -1,4 +1,4 @@
-import PMConstants.ProgramClasses
+import E8Constants.ProgramClasses
 import PMElementaryParticles.SharedUnits
 import PMElementaryParticles.PhysicalUnits
 import PMElementaryParticles.EPLabelGen
@@ -12,7 +12,7 @@ This module exports these names, and defines no new physical reading.
 * PhysicalUnits: `electronTime`, `electronTime_pos`, `electronTime_tight`.
 * ProgramClasses: `classOf`, `visibleClasses`, `visibleClasses_card`, `visibleChannels`,
   `visible_channels_card`, `invisible_iff`.
-* Generation type and cardinality: `PMSubstrate.Generation`.
+* Generation type and cardinality: `E8Substrate.Generation`.
 
 Lepton masses come from `PMFermionConstants.Values` (the Tier Ladder rows). Lepton decays are
 rebuilt there (FC TODO, Decays).
@@ -26,7 +26,7 @@ export PMElementaryParticles.PhysicalUnits (electronTime electronTime_pos electr
 
 /-! ## Classes -/
 
-export PMConstants.ProgramClasses
+export E8Constants.ProgramClasses
   (classOf visibleClasses visibleClasses_card visibleChannels visible_channels_card invisible_iff)
 
 end PMElementaryParticles.Values

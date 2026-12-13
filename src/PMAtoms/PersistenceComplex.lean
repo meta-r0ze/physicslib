@@ -1,6 +1,6 @@
 import PMHadronsDecay.NeutronPrediction
 import PMAtoms.AlphaPersistence
-import PMSubstrate.Impedance
+import E8Substrate.Impedance
 import Mathlib.Tactic
 
 /-!
@@ -17,7 +17,7 @@ squares, cubes), continued to non-cubic `A` by `n = A^{1/3}`.
 * `packingClosureRank_eq_faces_sub_cells`: the closure layer's cycle rank `E − V + 1` is
   `F − C`. So nucleons, links and closures are the f-vector of one complex.
 
-The surviving-phase factors are the substrate's Governor rule (`PMSubstrate.governorTerm`: a
+The surviving-phase factors are the substrate's Governor rule (`E8Substrate.governorTerm`: a
 credit spread over the `Δ` clock slots) with different credits:
 
 * `phaseMargin_eq_one_add_governor`: the beta margin `41/43` is `1 + governorTerm` (credit `χ`).
@@ -82,33 +82,33 @@ theorem packingCells_cube (n : Nat) :
 
 /-- **The beta margin is `1 + Governor`.** -/
 theorem phaseMargin_eq_one_add_governor :
-    PMSubstrate.E8Margin.phaseMargin = 1 + PMSubstrate.governorTerm PMSubstrate.baseline := by
-  rw [PMSubstrate.E8Margin.phaseMargin_eq]
-  norm_num [PMSubstrate.governorTerm, PMSubstrate.baseline]
+    E8Substrate.E8Margin.phaseMargin = 1 + E8Substrate.governorTerm E8Substrate.baseline := by
+  rw [E8Substrate.E8Margin.phaseMargin_eq]
+  norm_num [E8Substrate.governorTerm, E8Substrate.baseline]
 
 /-- **The alpha suppression is the Governor rule with the isospin gap as credit.** -/
 theorem alphaPhaseFraction_eq_governor (gap : Nat) (h : gap ≤ Δ) :
     alphaPhaseFraction gap = 1 - (gap : ℝ) / (Δ : ℝ) := by
   rw [alphaPhaseFraction_eq gap h, Nat.cast_sub h]
-  have : (Δ : ℝ) ≠ 0 := by norm_num [Δ, PMSubstrate.E8Values.Delta]
+  have : (Δ : ℝ) ≠ 0 := by norm_num [Δ, E8Substrate.E8Values.Delta]
   field_simp
 
 /-- The boundary gap `χ=2` leaves `Δ−χ=41` surviving clock phases. -/
 theorem neutronMargin_survivingPhases :
     (survivingPhases χ).card = 41 := by
-  rw [survivingPhases_card χ (by norm_num [χ, Δ, PMSubstrate.baseline])]
-  norm_num [χ, Δ, PMSubstrate.baseline]
+  rw [survivingPhases_card χ (by norm_num [χ, Δ, E8Substrate.baseline])]
+  norm_num [χ, Δ, E8Substrate.baseline]
 
 /-- The margin is the surviving-phase fraction after a boundary gap `χ`. -/
 theorem neutronMarginFactor_eq_phaseFraction :
     neutronMarginFactor = alphaPhaseFraction χ := by
   rw [neutronMarginFactor_eq]
-  rw [alphaPhaseFraction_eq χ (by norm_num [χ, Δ, PMSubstrate.baseline])]
-  norm_num [χ, Δ, PMSubstrate.baseline]
+  rw [alphaPhaseFraction_eq χ (by norm_num [χ, Δ, E8Substrate.baseline])]
+  norm_num [χ, Δ, E8Substrate.baseline]
 
 /-- **The neutron margin is the substrate phase margin.** -/
 theorem neutronMargin_eq_phaseMargin :
-    neutronMarginFactor = PMSubstrate.E8Margin.phaseMargin := by
-  rw [neutronMarginFactor_eq, PMSubstrate.E8Margin.phaseMargin_eq]
+    neutronMarginFactor = E8Substrate.E8Margin.phaseMargin := by
+  rw [neutronMarginFactor_eq, E8Substrate.E8Margin.phaseMargin_eq]
 
 end PMAtoms

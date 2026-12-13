@@ -14,8 +14,8 @@ Seed supply, the physical joint kicks, and export/reset remain separate.
 noncomputable section
 namespace PMElementaryParticles.ElectricPrimitiveFlagCosts
 
-open Matrix PMAction ElectricCoordinateDecoder ElectricFourPortRecord
-open PMConstants.PacketGaugeActions
+open Matrix E8Action ElectricCoordinateDecoder ElectricFourPortRecord
+open E8Constants.PacketGaugeActions
 
 private abbrev Vec := Fin 4 → ℂ
 private abbrev GVec := Fin 4 → GaussianInt

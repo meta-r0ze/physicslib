@@ -3,9 +3,9 @@ import PMHadrons.MesonMasses
 import PMHadrons.CompositeMasses
 import PMElementaryParticlesDecay.Widths
 import PMElementaryParticles.SharedUnits
-import PMConstants.Values
+import E8Constants.Values
 import PMElementaryParticles.SharedUnits
-import PMSubstrate.E8Values
+import E8Substrate.E8Values
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 
@@ -33,7 +33,7 @@ open PMFermionConstants.Values
 open PMHadrons.CompositeMasses (pionPlus pionPlus_value pionPlus_mev_value)
 
 def pionWidth (fPi : ℝ) : ℝ :=
-  (PMConstants.Values.fermi 1) ^ 2 * fPi ^ 2 * pionPlus * muon ^ 2 *
+  (E8Constants.Values.fermi 1) ^ 2 * fPi ^ 2 * pionPlus * muon ^ 2 *
     (1 - (muon / pionPlus) ^ 2) ^ 2 / (8 * Real.pi)
 
 def pionLifetime (fPi : ℝ) : ℝ :=
@@ -44,9 +44,9 @@ theorem pionLifetime_eq (fPi : ℝ) : pionLifetime fPi = 1 / pionWidth fPi := rf
 /-- E8 pion decay constant in `m_e` units:
 `v/(Δ² + Δ − χ)` with `m_e = 1`. -/
 noncomputable def pionDecayConstantE8 : ℝ :=
-  PMConstants.Values.vev 1 /
-    (((PMSubstrate.E8Values.Delta : ℝ) ^ 2 +
-      ((PMSubstrate.E8Values.Delta - PMSubstrate.E8Values.chi : Nat) : ℝ)))
+  E8Constants.Values.vev 1 /
+    (((E8Substrate.E8Values.Delta : ℝ) ^ 2 +
+      ((E8Substrate.E8Values.Delta - E8Substrate.E8Values.chi : Nat) : ℝ)))
 
 /-- E8 pion width. -/
 noncomputable def pionWidthE8 : ℝ := pionWidth pionDecayConstantE8
@@ -57,11 +57,11 @@ noncomputable def pionLifetimeE8 : ℝ := pionLifetime pionDecayConstantE8
 /-- Broad enclosure of the E8 pion decay constant in `m_e` units. -/
 theorem pionDecayConstantE8_bounds :
     (254.94 : ℝ) < pionDecayConstantE8 ∧ pionDecayConstantE8 < (254.95 : ℝ) := by
-  unfold pionDecayConstantE8 PMConstants.Values.vev PMConstants.ElectroweakE8.vev
-  rw [show (((PMSubstrate.E8Values.Delta : ℝ) ^ 2 +
-      ((PMSubstrate.E8Values.Delta - PMSubstrate.E8Values.chi : Nat) : ℝ))) = 1890 by
-    norm_num [PMSubstrate.E8Values.Delta, PMSubstrate.E8Values.chi]]
-  have h := PMConstants.Values.vev_ratio_bounds
+  unfold pionDecayConstantE8 E8Constants.Values.vev E8Constants.ElectroweakE8.vev
+  rw [show (((E8Substrate.E8Values.Delta : ℝ) ^ 2 +
+      ((E8Substrate.E8Values.Delta - E8Substrate.E8Values.chi : Nat) : ℝ))) = 1890 by
+    norm_num [E8Substrate.E8Values.Delta, E8Substrate.E8Values.chi]]
+  have h := E8Constants.Values.vev_ratio_bounds
   constructor <;> nlinarith [h.1, h.2]
 
 /-- Broad enclosure of the two-body phase-space factor. -/
@@ -98,27 +98,27 @@ theorem pionWidthE8_bounds :
   have hfac := pionPhaseSpaceFactor_bounds
   have hpi1 := Real.pi_gt_d20
   have hpi2 := Real.pi_lt_d20
-  have hFpos : (0 : ℝ) < (PMConstants.Values.fermi 1) := lt_trans (by norm_num) hF.1
+  have hFpos : (0 : ℝ) < (E8Constants.Values.fermi 1) := lt_trans (by norm_num) hF.1
   have hfpos : (0 : ℝ) < pionDecayConstantE8 := lt_trans (by norm_num) hf.1
   have hmpos : (0 : ℝ) < muon := lt_trans (by norm_num) hm.1
   have hppos : (0 : ℝ) < pionPlus := lt_trans (by norm_num) hp.1
   have hfacpos : (0 : ℝ) < (1 - (muon / pionPlus) ^ 2) ^ 2 :=
     lt_trans (by norm_num) hfac.1
-  have hF2lo : (3.04e-12 : ℝ) ^ 2 < (PMConstants.Values.fermi 1) ^ 2 := by nlinarith [hF.1, hF.2]
-  have hF2hi : (PMConstants.Values.fermi 1) ^ 2 < (3.05e-12 : ℝ) ^ 2 := by nlinarith [hF.1, hF.2]
+  have hF2lo : (3.04e-12 : ℝ) ^ 2 < (E8Constants.Values.fermi 1) ^ 2 := by nlinarith [hF.1, hF.2]
+  have hF2hi : (E8Constants.Values.fermi 1) ^ 2 < (3.05e-12 : ℝ) ^ 2 := by nlinarith [hF.1, hF.2]
   have hf2lo : (254.94 : ℝ) ^ 2 < pionDecayConstantE8 ^ 2 := by nlinarith [hf.1, hf.2]
   have hf2hi : pionDecayConstantE8 ^ 2 < (254.95 : ℝ) ^ 2 := by nlinarith [hf.1, hf.2]
   have hm2lo : (206.7682722 : ℝ) ^ 2 < muon ^ 2 := by nlinarith [hm.1, hm.2]
   have hm2hi : muon ^ 2 < (206.7682723 : ℝ) ^ 2 := by nlinarith [hm.1, hm.2]
   have hprodlo :
       (3.04e-12 : ℝ)^2 * (254.94:ℝ)^2 * 273.1 * (206.7682722:ℝ)^2 * 0.182 <
-        (PMConstants.Values.fermi 1)^2 * pionDecayConstantE8^2 * pionPlus * muon^2 *
+        (E8Constants.Values.fermi 1)^2 * pionDecayConstantE8^2 * pionPlus * muon^2 *
           (1 - (muon / pionPlus)^2)^2 := by
     gcongr <;> first
       | exact hF2lo | exact hf2lo | exact hp.1 | exact hm2lo | exact hfac.1
       | exact hFpos | exact hfpos | exact hmpos | exact hppos | exact hfacpos
   have hprodhi :
-      (PMConstants.Values.fermi 1)^2 * pionDecayConstantE8^2 * pionPlus * muon^2 *
+      (E8Constants.Values.fermi 1)^2 * pionDecayConstantE8^2 * pionPlus * muon^2 *
           (1 - (muon / pionPlus)^2)^2 <
         (3.05e-12 : ℝ)^2 * (254.95:ℝ)^2 * 273.2 * (206.7682723:ℝ)^2 * 0.1826 := by
     gcongr <;> first
@@ -149,7 +149,7 @@ theorem pionLifetimeE8_bounds :
 
 /-- Pion two-body width for a daughter of mass `ml` in `m_e` units. -/
 noncomputable def pionWidthTo (fPi ml : ℝ) : ℝ :=
-  (PMConstants.Values.fermi 1) ^ 2 * fPi ^ 2 * pionPlus * ml ^ 2 *
+  (E8Constants.Values.fermi 1) ^ 2 * fPi ^ 2 * pionPlus * ml ^ 2 *
     (1 - (ml / pionPlus) ^ 2) ^ 2 / (8 * Real.pi)
 
 /-- Pion electron width with E8 `fπ`; electron mass is `1` in `m_e` units. -/

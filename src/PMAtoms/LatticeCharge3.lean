@@ -1,17 +1,17 @@
 import Mathlib.Tactic
 import PMAtoms.LatticeCharge
-import PMAction.CubeGreen3
+import E8Action.CubeGreen3
 
 /-!
 # Charge energy on the `3×3×3` cube
 
-The exact Green function of the first volume-persistent cube is `PMAction.LatticeGreen.greenCube3`
-(`PMAction.CubeGreen3`). This module keeps its nuclear consequences: two-proton energies,
+The exact Green function of the first volume-persistent cube is `E8Action.LatticeGreen.greenCube3`
+(`E8Action.CubeGreen3`). This module keeps its nuclear consequences: two-proton energies,
 their sphere calibration, and the general charge energy.
 -/
 
 namespace PMAtoms
-open PMAction.LatticeGreen
+open E8Action.LatticeGreen
 
 def twoProtonEnergy3 (i j : Fin 27) : Rat :=
   greenCube3 i i + greenCube3 j j + 2 * greenCube3 i j

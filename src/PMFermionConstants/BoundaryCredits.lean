@@ -13,7 +13,7 @@ boundary reference (`colour_requires_nothing`). `mapEntry`, `fillMap`: the credi
 noncomputable section
 namespace PMFermionConstants.BoundaryCredits
 open PMElementaryParticles
-open Finset PMSubstrate PMSubstrate.E8Values SectorCurrency SupportDimension
+open Finset E8Substrate E8Substrate.E8Values SectorCurrency SupportDimension
 open CorrectionsII PersistenceMechanics
 abbrev Reference := Fin 2
 

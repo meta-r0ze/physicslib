@@ -93,7 +93,7 @@ def lambdaCore : ℝ := -(1 / 3) * (CompositeMasses.proton / strangeShare)
 
 theorem strangeShare_bounds : (955.0627 : ℝ) < strangeShare ∧ strangeShare < 955.0628 := by
   unfold strangeShare PMHadronConstants.Units.strangeStep
-  rw [PMSubstrate.E8Values.sigma_eq]
+  rw [E8Substrate.E8Values.sigma_eq]
   have hp := CompositeMasses.proton_value
   have hn := CompositeMasses.neutron_value
   have hg := PMElementaryParticles.SharedUnits.g_b

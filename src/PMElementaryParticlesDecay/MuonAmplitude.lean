@@ -1,4 +1,4 @@
-import PMAction.VATrace
+import E8Action.VATrace
 import PMElementaryParticlesDecay.MuonRate
 
 /-!
@@ -29,7 +29,7 @@ Identifying that exchange with the substrate's physical decay interaction remain
 
 noncomputable section
 namespace PMElementaryParticlesDecay.MuonAmplitude
-open PMAction Matrix
+open E8Action Matrix
 
 lemma mdot_cast (a b : Fin 4 → ℝ) :
     VATrace.mdot (fun i => (a i : ℂ)) (fun i => (b i : ℂ)) = (MuonRate.mdot a b : ℂ) := by

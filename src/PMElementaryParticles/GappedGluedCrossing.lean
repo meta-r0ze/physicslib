@@ -1,6 +1,6 @@
 import PMElementaryParticles.ControlledGluedRegister
-import PMAction.ChiralLightBand
-import PMAction.ExactZeroMode
+import E8Action.ChiralLightBand
+import E8Action.ExactZeroMode
 
 /-!
 # Equal-class crossing on the gapped glued register
@@ -49,7 +49,7 @@ the light-state projection. For every forward pair the static-minus-active
 hypercharge is `+1` on even signed indices and `−1` on odd indices
 (`opposite_hypercharge_step`, in the packet's integer `3Y` tags).
 The magnitude and sign agree with the existing scalar link and its
-conjugate from `PMConstants.SectorLinks` (`opposite_scalar_link`).
+conjugate from `E8Constants.SectorLinks` (`opposite_scalar_link`).
 For the neutral Dirac bilinear the conjugate insertion balances the
 static-minus-active difference of `+1`. This fixes the charge budget for
 using the reference link on the glued pair.
@@ -112,7 +112,7 @@ one line, the inventory's static sterile slot. Its orthogonal complement is
 the generator's range (`occupied_fixed_iff`), and the weak and colour
 updates preserve that sector (`gauge_updates_preserve`). This uses the
 existing packet representation. Relative phase to the reference is a
-different readout (`PMConstants.SectorCapabilities.sterile_has_relative_phase`).
+different readout (`E8Constants.SectorCapabilities.sterile_has_relative_phase`).
 
 `staticLight_agrees` transports the occupied projection to the
 static wall in each generation. Applying it to the output of the
@@ -142,8 +142,8 @@ noncomputable section
 namespace PMElementaryParticles.GappedGluedCrossing
 
 open GluedRegister ControlledGluedRegister ProtocolInventory
-open PMConstants.PacketGaugeActions
-open PMAction Matrix
+open E8Constants.PacketGaugeActions
+open E8Action Matrix
 open scoped Kronecker
 
 /-- Same class on the two walls fixes the destination generation. -/

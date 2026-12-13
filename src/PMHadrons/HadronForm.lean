@@ -114,7 +114,7 @@ def coverSum (x : Composite) (t : Bool) : ℤ := (x.map fun o => cover o t).sum
 A first-generation part at rest sits on a closing time step of its record
 (`MassHop.closing_orientations`: d has two, u one). Identical parts that sit on the same step
 coincide, and a coincident pair persists only if a label the composite holds tells it apart
-(PMAction `DistinctionEvents`, `StateIdentity`). In a closed composite colour is not held
+(E8Action `DistinctionEvents`, `StateIdentity`). In a closed composite colour is not held
 (`SingletReference`: a colour axis has no invariant reading, KA `ColourMap`) and the orientation is
 not held (`heldReading_forced`). Spin is (`DistinctionEvents`: an opposite-spin pair is told apart
 by spin). So a flavor has `2 × (closing steps)` rest slots: u two, d four. Rest is strictly
@@ -383,32 +383,32 @@ that cardinality nor the two valid cover returns fixes occupation or a price div
 identities preserve the old total ledger. Deriving this coefficient requires an actual
 service/currency and ownership law, not selection by a spectrum comparison. -/
 def lineCost (x : Composite) : ℝ :=
-  (PMConstants.CarrierDirectionRegister.directions : ℝ) * (lineParts x : ℝ) / 2 *
-    PMSubstrate.geometricIndex
+  (E8Constants.CarrierDirectionRegister.directions : ℝ) * (lineParts x : ℝ) / 2 *
+    E8Substrate.geometricIndex
 
 theorem lineCost_of_zero {x : Composite} (h : lineParts x = 0) : lineCost x = 0 := by
   simp [lineCost, h]
 
-open PMSubstrate.E8Values in
+open E8Substrate.E8Values in
 /-- **The hold.** A closed composite holds the one-cycle causal cone, `Δ²` events
 (`NucleonBase.causalCone_eq_sq`), plus its line parts' cost; an open one holds `χ` cells, each a
-minimal defect (`PMSubstrate.geometricIndex`), plus its line parts' cost. -/
+minimal defect (`E8Substrate.geometricIndex`), plus its line parts' cost. -/
 def hold (x : Composite) : ℝ :=
   if Closes x then (NucleonBase.causalCone : ℝ) + lineCost x
-  else (chi : ℝ) * PMSubstrate.geometricIndex + lineCost x
+  else (chi : ℝ) * E8Substrate.geometricIndex + lineCost x
 
 /-- **The open hold**: `χ` cells plus the line cost. -/
 theorem open_hold_eq {x : Composite} (h : ¬ Closes x) :
-    hold x = (PMSubstrate.E8Values.chi : ℝ) * PMSubstrate.geometricIndex + lineCost x := by
+    hold x = (E8Substrate.E8Values.chi : ℝ) * E8Substrate.geometricIndex + lineCost x := by
   simp [hold, h]
 
 /-- **The closed hold with line parts**: cone plus `σℓ/2` cells. -/
 theorem closed_hold_eq {x : Composite} (h : Closes x) :
     hold x = (NucleonBase.causalCone : ℝ) +
-      (PMSubstrate.E8Values.sigma : ℝ) * (lineParts x : ℝ) / 2 * PMSubstrate.geometricIndex := by
-  simp only [hold, lineCost, h, ↓reduceIte, PMConstants.CarrierDirectionRegister.directions]
+      (E8Substrate.E8Values.sigma : ℝ) * (lineParts x : ℝ) / 2 * E8Substrate.geometricIndex := by
+  simp only [hold, lineCost, h, ↓reduceIte, E8Constants.CarrierDirectionRegister.directions]
 
-open PMSubstrate.E8Values in
+open E8Substrate.E8Values in
 /-- **The covering term.** A closed composite saves its sphere's covering, `-πD` (FC `LightPair`). -/
 def covering (x : Composite) : ℝ := if Closes x then -(Real.pi * (D : ℝ)) else 0
 
@@ -448,10 +448,10 @@ theorem neutron_minus_proton :
     CompositeMasses.neutron - CompositeMasses.proton =
         HadronRest.restNeutron.value - HadronRest.restProton.value ∧
       HadronRest.restNeutron.value - HadronRest.restProton.value =
-        (PMSubstrate.E8Values.sigma : ℝ) / 2 -
-          (PMSubstrate.E8Values.chi : ℝ) * PMSubstrate.tollTerm PMSubstrate.baseline +
-          (1 / (PMSubstrate.E8Values.chi : ℝ) - 1) * PMSubstrate.marginTerm PMSubstrate.baseline +
-            PMConstants.Values.alpha * ((PMSubstrate.E8Values.D : ℝ) + 1 / (PMSubstrate.E8Values.D : ℝ)) := by
+        (E8Substrate.E8Values.sigma : ℝ) / 2 -
+          (E8Substrate.E8Values.chi : ℝ) * E8Substrate.tollTerm E8Substrate.baseline +
+          (1 / (E8Substrate.E8Values.chi : ℝ) - 1) * E8Substrate.marginTerm E8Substrate.baseline +
+            E8Constants.Values.alpha * ((E8Substrate.E8Values.D : ℝ) + 1 / (E8Substrate.E8Values.D : ℝ)) := by
   constructor
   · unfold CompositeMasses.neutron CompositeMasses.proton
     rw [HadronRest.restNeutron_value, HadronRest.restProton_value]
@@ -472,7 +472,7 @@ theorem neutron_minus_proton_mev_bounds :
     (1.29333249 : ℝ) < (CompositeMasses.neutron - CompositeMasses.proton) * CompositeMasses.me ∧
       (CompositeMasses.neutron - CompositeMasses.proton) * CompositeMasses.me < 1.29333255 := by
   have h := neutron_minus_proton_bounds
-  unfold CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV
+  unfold CompositeMasses.me E8Substrate.SIUnits.electronMassMeV
   constructor <;> nlinarith [h.1, h.2]
 
 theorem lineParts_pionPlus : lineParts pionPlus = 0 := by decide +kernel
@@ -497,7 +497,7 @@ theorem kaonPlus_template :
   unfold template strangeStep
   rw [MesonMasses.kaonPlus_cells, open_hold_eq kaonPlus_open]
   simp only [covering, kaonPlus_open, ↓reduceIte, lineCost, lineParts_kaonPlus,
-    PMConstants.CarrierDirectionRegister.directions]
+    E8Constants.CarrierDirectionRegister.directions]
   all_goals (push_cast; ring)
 
 theorem kaon0_template :
@@ -505,7 +505,7 @@ theorem kaon0_template :
   unfold template strangeStep
   rw [MesonMasses.kaon0_cells, open_hold_eq kaon0_open]
   simp only [covering, kaon0_open, ↓reduceIte, lineCost, lineParts_kaon0,
-    PMConstants.CarrierDirectionRegister.directions]
+    E8Constants.CarrierDirectionRegister.directions]
   all_goals (push_cast; ring)
 
 /-! ## Why a closed composite holds an area and an open one lines
@@ -521,7 +521,7 @@ boundary, so it holds dimension 1: lines, one per cell (`Units.cell_is_minimal_d
 open PMFermionConstants.SupportDimension in
 /-- **A composite that regulates a boundary holds dimension 2.** -/
 theorem closed_holds_area {dimension : Invariant → ℕ} {held : ℕ → ℕ}
-    {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface} {increment : Increment}
+    {surface : ℕ → Option E8Substrate.ImpedanceTerms.ClosedSurface} {increment : Increment}
     (ht : SupportTyping dimension) (hs : SupportRule dimension held surface increment)
     (hm : MinimalHeld dimension held increment) {n : ℕ}
     (hb : ∃ c ∈ increment n, kind c = .boundary) : held n = 2 := by
@@ -532,7 +532,7 @@ theorem closed_holds_area {dimension : Invariant → ℕ} {held : ℕ → ℕ}
 open PMFermionConstants.SupportDimension in
 /-- **A composite that regulates configuration and no boundary holds dimension 1.** -/
 theorem open_holds_line {dimension : Invariant → ℕ} {held : ℕ → ℕ}
-    {surface : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface} {increment : Increment}
+    {surface : ℕ → Option E8Substrate.ImpedanceTerms.ClosedSurface} {increment : Increment}
     (ht : SupportTyping dimension) (hs : SupportRule dimension held surface increment)
     (hm : MinimalHeld dimension held increment) {n : ℕ}
     (hcfg : ∃ c ∈ increment n, kind c = .configuration)
@@ -559,9 +559,9 @@ minus N. That cancellation does not remove the reference, boundary or binding.
 and retains exactly its mean nucleon rest. Deriving Lambda's own rest remains open. -/
 
 theorem lambda0_template :
-    template lambda0 = (PMSubstrate.E8Values.Delta : ℝ) ^ 2 +
-      (PMSubstrate.E8Values.sigma : ℝ) / 2 * PMSubstrate.geometricIndex -
-        Real.pi * (PMSubstrate.E8Values.D : ℝ) := by
+    template lambda0 = (E8Substrate.E8Values.Delta : ℝ) ^ 2 +
+      (E8Substrate.E8Values.sigma : ℝ) / 2 * E8Substrate.geometricIndex -
+        Real.pi * (E8Substrate.E8Values.D : ℝ) := by
   unfold template
   rw [closed_hold_eq lambda0_closes, lineParts_lambda0, NucleonBase.causalCone_eq_sq]
   simp only [covering, lambda0_closes, ↓reduceIte]
@@ -574,8 +574,8 @@ theorem lambda0_template_mev :
       template lambda0 * CompositeMasses.me < 1113.47879 := by
   rw [lambda0_template]
   have hg := CompositeMasses.g_b; have hp := CompositeMasses.pi_b
-  unfold CompositeMasses.me PMSubstrate.SIUnits.electronMassMeV
-  rw [PMSubstrate.E8Values.sigma_eq, PMSubstrate.E8Values.D_eq, PMSubstrate.E8Values.Delta_eq]
+  unfold CompositeMasses.me E8Substrate.SIUnits.electronMassMeV
+  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.D_eq, E8Substrate.E8Values.Delta_eq]
   constructor <;> nlinarith [hg.1, hg.2, hp.1, hp.2]
 
 end PMHadrons.HadronForm

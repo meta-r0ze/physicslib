@@ -1,7 +1,7 @@
-import PMAction.LightSpectrum
-import PMKAutomaton.Machine.RefreshSchedule
-import PMConstants.VevEntry
-import PMConstants.ColourWallCrossing
+import E8Action.LightSpectrum
+import E8Action.Machine.RefreshSchedule
+import E8Constants.VevEntry
+import E8Constants.ColourWallCrossing
 
 /-!
 # Conditional flip schedules priced by internal-register reads
@@ -25,7 +25,7 @@ separate flip, not a derived need.
 -/
 noncomputable section
 namespace PMKAutomaton.FlipReadPricing
-open PMAction
+open E8Action
 
 variable {R : Type*} [DecidableEq R]
 
@@ -183,11 +183,11 @@ theorem type_spectrum_selection {I E : Type*} [DecidableEq I] [DecidableEq E]
 
 /-- Canonical colour test reused without identifying independent internal
 species. The price theorem still needs this admission check for its controls. -/
-theorem colour_control_iff (w : PMAction.GenerationWalls.WallNative→ℂ) :
- (∀a b p,PMConstants.ColourWallCrossing.weighted w (PMConstants.ColourWallCrossing.relabel a b p)=
-   (PMConstants.ColourWallCrossing.relabel a b (PMConstants.ColourWallCrossing.weighted w p).1,
-     (PMConstants.ColourWallCrossing.weighted w p).2)) ↔
- ∀a b p,w (PMConstants.ColourWallCrossing.relabel a b p)=w p :=
- PMConstants.ColourWallCrossing.weighted_equivariant_iff w
+theorem colour_control_iff (w : E8Action.GenerationWalls.WallNative→ℂ) :
+ (∀a b p,E8Constants.ColourWallCrossing.weighted w (E8Constants.ColourWallCrossing.relabel a b p)=
+   (E8Constants.ColourWallCrossing.relabel a b (E8Constants.ColourWallCrossing.weighted w p).1,
+     (E8Constants.ColourWallCrossing.weighted w p).2)) ↔
+ ∀a b p,w (E8Constants.ColourWallCrossing.relabel a b p)=w p :=
+ E8Constants.ColourWallCrossing.weighted_equivariant_iff w
 
 end PMKAutomaton.FlipReadPricing

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ceiling on the colour-fluctuation (Toll) price of N-Delta (comparison tool, not a Lean theorem).
 
-PMAction.ColourSinglet / FlatPersistence: inside a colour singlet the persistent links are flat, and
+E8Action.ColourSinglet / FlatPersistence: inside a colour singlet the persistent links are flat, and
 colour couples to spin only through link fluctuations, which cost Toll. The spin-spin price is
 linear in the link fluctuation per colour component, theta^a = -i Tr(T^a (U - U^dag)) (= g A^a at
 small g). This tool compares three numbers per link component:

@@ -1,7 +1,7 @@
 """Clock closure of the encoded root line (exploration; no data).
 
 The clock's states are the discriminant group of the E8 clock plane
-Z cu + Z cv (PMSubstrate.ClockPlane: Gram [[2,1],[1,22]], form x^2+xy+11y^2,
+Z cu + Z cv (E8Substrate.ClockPlane: Gram [[2,1],[1,22]], form x^2+xy+11y^2,
 clock_glue: w -> w1 - 2 w2 mod 43). A lattice point z reads the clock as
 phase(z) = (<z,cu> - 2<z,cv>) mod 43.
 

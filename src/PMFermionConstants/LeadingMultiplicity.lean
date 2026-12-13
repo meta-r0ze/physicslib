@@ -1,5 +1,5 @@
-import PMConstants.RegulatoryLabels
-import PMConstants.ReferenceDirections
+import E8Constants.RegulatoryLabels
+import E8Constants.ReferenceDirections
 import PMFermionConstants.SectorMap
 import PMFermionConstants.ColourRecord
 /-!
@@ -12,8 +12,8 @@ The scalar hop's labels: 16 channels, 5 wires, 2 boundary units (`channelLabels`
 noncomputable section
 namespace PMFermionConstants.LeadingMultiplicity
 open PMElementaryParticles
-open Finset PersistenceMechanics PMSubstrate PMSubstrate.E8Values
-open PMConstants.RegulatoryLabels
+open Finset PersistenceMechanics E8Substrate E8Substrate.E8Values
+open E8Constants.RegulatoryLabels
 
 /-- Tags, not a fitted multiplicity. -/
 def channelLabels : Finset Label := univ.image (fun c : Fin 16 => Sum.inl c)

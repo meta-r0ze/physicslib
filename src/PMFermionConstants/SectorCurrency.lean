@@ -1,6 +1,6 @@
 import PMFermionConstants.MassInterfaceTransmission
 import PMFermionConstants.MassInterfaceCavity
-import PMAction.MassCurrency
+import E8Action.MassCurrency
 import PMFermionConstants.LinkBudget
 /-!
 # Event currency
@@ -13,8 +13,8 @@ before it is added: phase per tick or refresh (`tickPhase`, `refreshPhase`), hel
 noncomputable section
 namespace PMFermionConstants.SectorCurrency
 open PMElementaryParticles
-open PMSubstrate PMSubstrate.E8Values
-open PMSubstrate.OccupancyCost
+open E8Substrate E8Substrate.E8Values
+open E8Substrate.OccupancyCost
 
 inductive UnitTag | phaseTick | phaseRefresh | cell | payload | reflection | coupling | events | metadata
  deriving DecidableEq, Repr

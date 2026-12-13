@@ -4,10 +4,10 @@ import PMFlavor.KronSeries
 /-!
 # The admittance network is the Kron reduction of the generation–class incidence
 
-**The shared object.** A generation is a pair of glue classes (`PMAction.GenerationEncoding.occupiedClasses`),
+**The shared object.** A generation is a pair of glue classes (`E8Action.GenerationEncoding.occupiedClasses`),
 so there is a bipartite incidence graph: three generation vertices, three class vertices, and a
 leg from a generation to each of its two classes. Every class vertex has exactly two legs, the two
-generations that contain it (`PMConstants.ExchangeAxis.one_pair_through`).
+generations that contain it (`E8Constants.ExchangeAxis.one_pair_through`).
 
 * `linkOverlap_eq_gram`: `SubstrateLink`'s glue-class overlap is the Gram matrix `B Bᵀ` of the
   incidence `B`: each entry a sum over classes of a product of two legs with unit denominator.
@@ -38,8 +38,8 @@ open Matrix GenerationLink SubstrateLink
 def incidence : Matrix (Fin 3) (Fin 3) ℂ := of fun i c => if c = i then 0 else 1
 
 theorem incidence_mem (i c : Fin 3) :
-    incidence i c = if c ∈ PMAction.GenerationEncoding.occupiedClasses i then 1 else 0 := by
-  by_cases h : c = i <;> simp [incidence, PMAction.GenerationEncoding.occupiedClasses, h]
+    incidence i c = if c ∈ E8Action.GenerationEncoding.occupiedClasses i then 1 else 0 := by
+  by_cases h : c = i <;> simp [incidence, E8Action.GenerationEncoding.occupiedClasses, h]
 
 /-- **The substrate link is `B Bᵀ`**: a sum over shared classes of a product of two legs. -/
 theorem linkOverlap_eq_gram : linkOverlap = incidence * incidenceᵀ := by
@@ -112,7 +112,7 @@ theorem kronLink_row_sum (a b c : ℝ) (i : Fin 3) : ∑ j, kronLink a b c i j =
   fin_cases i <;> simp [kronLink, Fin.sum_univ_three] <;> ring
 
 /-- The coupling of the pair sharing class `0` is the series admittance of its two legs
-(`PMAction.KronReduction.kron_two` with `g₁ = g₂ = a`). -/
+(`E8Action.KronReduction.kron_two` with `g₁ = g₂ = a`). -/
 theorem pair_is_two_leg_series (a b c : ℝ) (ha : 0 < a) :
     kronLink a b c 1 2 = (-a) * (-a) / (0 - (a + a)) := by
   rw [kron_12, eq_div_iff (by intro h; linarith)]

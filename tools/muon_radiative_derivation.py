@@ -2,7 +2,7 @@
 """Order-alpha correction to the muon width at fixed neutrino-pair invariant, derived from the
 diagrams (external, numerical certificate).
 
-The vertex is the substrate's conserved wall vertex in its continuum form (PMAction.SpinorVertex:
+The vertex is the substrate's conserved wall vertex in its continuum form (E8Action.SpinorVertex:
 Ward identity exact, Z1 = Z2), photons are emitted into continuum modes (PolarMeasure, NullBoost).
 Muon (mass 1) -> electron (mass me) + V(q), V-A current, pair tensor q_a q_b - q^2 g_ab
 (PairSphere). Explicit Dirac matrices; regulators: Pauli-Villars photon (UV), photon mass lam (IR),

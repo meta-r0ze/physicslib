@@ -5,7 +5,7 @@ import Mathlib.Analysis.Normed.Group.Real
 # A stationary record: Capacity and Toll
 
 `PillarNecessity.Model` is for a drifting record (positive drift forces Map; unequal drives force
-Protocol). A stationary record, such as the vacuum's reference background (a zero mode: PMAction
+Protocol). A stationary record, such as the vacuum's reference background (a zero mode: E8Action
 `Execution.ModeRecord.stationary_fixed`), has no drift and nothing to keep coherent. What it still
 owes: its reserve stays nonnegative while it pays its upkeep, and its elapsed time is unbounded for
 every admitted tick schedule.

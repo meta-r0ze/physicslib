@@ -1,5 +1,5 @@
 import PMElementaryParticles.HeavyFlipRecords
-import PMConstants.ReferenceRestoration
+import E8Constants.ReferenceRestoration
 import PMKAutomaton.Interface
 
 /-!
@@ -16,8 +16,8 @@ of the controlled transport and preparation of the seed bank.
 noncomputable section
 namespace PMElementaryParticles.ElectricHeavyRecord
 
-open PMConstants.PacketGaugeActions HeavyFlipControl ControlledGluedRegister
-open PMAction Real Matrix
+open E8Constants.PacketGaugeActions HeavyFlipControl ControlledGluedRegister
+open E8Action Real Matrix
 
 abbrev q (c : Channels) : ℝ := (ChargeProtocols.Q c).re
 

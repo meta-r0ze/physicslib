@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Protocol readout scan on the derived wire's light mass.
 
-Wire (PMAction): M = diag(s, k, k) . (delta + cyc(1, 1, 1)) . diag(s, 1, 1).
+Wire (E8Action): M = diag(s, k, k) . (delta + cyc(1, 1, 1)) . diag(s, 1, 1).
 - Reference wall kappa_R = (K, k, k), K = 1: only the label-v generation has a direct insertion;
-  the other two need a reference-restoring process of amplitude k (PMAction.ReferenceClassHop).
-- Other wall kappa_O = (1, 1, 1): class-blind (PMAction.CarrierAdmittance.uniform_hop).
+  the other two need a reference-restoring process of amplitude k (E8Action.ReferenceClassHop).
+- Other wall kappa_O = (1, 1, 1): class-blind (E8Action.CarrierAdmittance.uniform_hop).
 - s = 1 is the bare wire; s scales the heavy label on both walls (the protocol weight w = s^2).
 - k/K is open: two legs give alpha/2, one leg alpha.
 
 Prints:
-1. the cycle resonance delta^3 = -1 (PMAction.OtherWallStationary) and, for each cube root,
+1. the cycle resonance delta^3 = -1 (E8Action.OtherWallStationary) and, for each cube root,
    the bare-wire m2/m3 (coherent law: singular values) and the lazy law ((m2/m3)^2,
-   PMAction.WallOffset);
+   E8Action.WallOffset);
 2. for each charged protocol, the heavy-label weight w = s^2 that reproduces its m2/m3 on the
    resonance (coherent law), for a few quark-mass ratio choices, and the weight ratios;
 3. the spectrum change on the static vector leg when a local shift matches the determinant

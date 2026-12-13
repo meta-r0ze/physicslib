@@ -15,7 +15,7 @@ owner; the same correction is not copied into three slots.
 noncomputable section
 namespace PMFermionConstants.CorrectionsII
 open PMElementaryParticles
-open PMSubstrate PMSubstrate.E8Values SectorCurrency PersistenceMechanics
+open E8Substrate E8Substrate.E8Values SectorCurrency PersistenceMechanics
 
 /-- [Named disturbance identification] One unit event, not a derived noise floor. -/
 def MarginQuantum (W : ℝ) : Prop := W=OccupancyCost.cost {events := 1}

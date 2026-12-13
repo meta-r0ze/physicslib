@@ -1,5 +1,5 @@
-import PMSubstrate.E8Values
-import PMAction.TextureZero
+import E8Substrate.E8Values
+import E8Action.TextureZero
 import PMFlavor.CKM
 import PMFlavor.Wolfenstein
 import PMFlavor.CabibboDressing
@@ -11,7 +11,7 @@ import PMFlavor.WolfensteinBar
 # PMFlavor canonical values
 
 Single source for the CKM magnitudes used by later libraries, mirroring
-`PMSubstrate.E8Values` and `PMConstants.Values`. Downstream code (`PMElementaryParticles`,
+`E8Substrate.E8Values` and `E8Constants.Values`. Downstream code (`PMElementaryParticles`,
 `PMHadrons`, `e8p`) should import this module and use these names instead of writing
 `c₁₂c₁₃` or `s₁₂c₁₃` again.
 

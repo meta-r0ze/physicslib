@@ -4,7 +4,7 @@ import Mathlib.Tactic
 /-!
 # The spin-spin contact term: hydrogen, muonium and positronium hyperfine
 
-A bound pair of spin-half parts holds its spin pattern pair by pair (PMAction `PairSpin`): an
+A bound pair of spin-half parts holds its spin pattern pair by pair (E8Action `PairSpin`): an
 aligned (spin-1) pair holds one orientation, an anti-aligned (spin-0) pair none. One flip is
 `S₁·S₂` from `−3/4` to `1/4`, a step of one. In an atom the binding fits inside one line
 (`HydrogenInterface.binding_in_one_line`), so the held orientation is not a line of its own: it is
@@ -28,7 +28,7 @@ known `α⁵` and anomaly terms). With PMHadrons' `μ_p` (core `3`, with the pio
 `MagneticShare`) the 21-cm line inherits that moment's `+7%` / `−3%`.
 
 **Why hadrons differ.** A hadron's binding lines are full (PMHadrons `MesonLines`), so the held
-orientation of an aligned pair needs whole lines, not a contact share of one: PMAction
+orientation of an aligned pair needs whole lines, not a contact share of one: E8Action
 `PairSubRecord`. The atomic and nuclear (`pn` link) spin terms stay in this sub-line contact form.
 -/
 

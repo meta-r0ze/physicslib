@@ -1,5 +1,5 @@
 import PMElementaryParticlesDecay.MuonDecay
-import PMAction.LoopSeries
+import E8Action.LoopSeries
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
@@ -10,7 +10,7 @@ tau row: `Gamma(tau -> l nu nubar) = G_F^2 m_tau^5 f(r_l) / (192 pi^3)` with `r_
 The two daughter channels share their parent factor (`common_parent_cancels`). The comparison uses
 the loop series through three loops. The central value sets orders four to six to zero; the
 true-value theorems take free `c₄, c₅, c₆` with `|c_n| ≤ 1000` and a tail below `1e-12`, bounded by
-the shared `PMAction.LoopSeries.loopTail_bound`. The common two- and three-loop terms are bounded in
+the shared `E8Action.LoopSeries.loopTail_bound`. The common two- and three-loop terms are bounded in
 `ratio_bounds`.
 
 * `muOverE`: `Gamma(tau -> mu)/Gamma(tau -> e) = f(r_mu)/f(r_e)`, the phase factors alone
@@ -25,7 +25,7 @@ Threshold running is in `DecayPremises`. The daughter-dependent W factors and lo
 noncomputable section
 namespace PMElementaryParticlesDecay.TauLeptonic
 open PMElementaryParticles
-open PMAction.LoopSeries
+open E8Action.LoopSeries
 
 /-- `(m_mu/m_tau)^2` at the canonical rows. -/
 def rMu : ℝ := (PMFermionConstants.RowTemplate.muon / PMFermionConstants.RowTemplate.tau) ^ 2
@@ -266,12 +266,12 @@ theorem tauCoeff_truncate_eq (Δ : ℝ) :
   ring
 
 def tauWFactor : ℝ := WPropagator.firstOrder
-  (PMFermionConstants.RowTemplate.tau * PMConstants.ElectroweakBounds.electronGeV)
-  (PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling PMConstants.ElectroweakBounds.electronGeV)
+  (PMFermionConstants.RowTemplate.tau * E8Constants.ElectroweakBounds.electronGeV)
+  (E8Constants.GaugeSpectrum.wMassSquared E8Substrate.causalCoupling E8Constants.ElectroweakBounds.electronGeV)
 
 /-- The two-Dirac-lepton beta coefficient; the matching prescription is separate. -/
-theorem tau_running_coefficient : (PMAction.RunningCoefficients.bContent 0 4 0 : ℚ) = -8/3 := by
-  rw [PMAction.RunningCoefficients.bContent_formula]
+theorem tau_running_coefficient : (E8Action.RunningCoefficients.bContent 0 4 0 : ℚ) = -8/3 := by
+  rw [E8Action.RunningCoefficients.bContent_formula]
   norm_num
 
 theorem log_parent_ratio_bounds :
@@ -412,12 +412,12 @@ theorem tauSeriesWith_bounds {Δ c4 c5 c6 rest : ℝ}
 
 theorem tauWFactor_bounds : (1.00030 : ℝ) < tauWFactor ∧ tauWFactor < 1.000305 := by
   have ht := PMFermionConstants.RowTemplate.tau_value
-  have hw := PMConstants.ElectroweakBounds.w_squared_bounds
-  have he : PMConstants.ElectroweakBounds.electronGeV = 0.00051099895069 := by
-    rw [PMConstants.ElectroweakBounds.electronGeV, PMSubstrate.SIUnits.electronMassGeV_eq,
-      ← PMSubstrate.SIUnits.electronMassMeVRat_cast]
-    norm_num [PMSubstrate.SIUnits.electronMassMeVRat]
-  have hp : 0 < PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling PMConstants.ElectroweakBounds.electronGeV := by nlinarith [hw.1]
+  have hw := E8Constants.ElectroweakBounds.w_squared_bounds
+  have he : E8Constants.ElectroweakBounds.electronGeV = 0.00051099895069 := by
+    rw [E8Constants.ElectroweakBounds.electronGeV, E8Substrate.SIUnits.electronMassGeV_eq,
+      ← E8Substrate.SIUnits.electronMassMeVRat_cast]
+    norm_num [E8Substrate.SIUnits.electronMassMeVRat]
+  have hp : 0 < E8Constants.GaugeSpectrum.wMassSquared E8Substrate.causalCoupling E8Constants.ElectroweakBounds.electronGeV := by nlinarith [hw.1]
   have ml : (3477.36 * 0.00051099895069 : ℝ)^2 <
       (PMFermionConstants.RowTemplate.tau * 0.00051099895069)^2 := by nlinarith [sq_nonneg (PMFermionConstants.RowTemplate.tau - 3477.36)]
   have mh : (PMFermionConstants.RowTemplate.tau * 0.00051099895069)^2 <
@@ -427,11 +427,11 @@ theorem tauWFactor_bounds : (1.00030 : ℝ) < tauWFactor ∧ tauWFactor < 1.0003
   rw [he] at hw hp ⊢
   constructor
   · have h : (0.00030 : ℝ) < 3/5 * (PMFermionConstants.RowTemplate.tau * 0.00051099895069)^2 /
-        PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling 0.00051099895069 := by
+        E8Constants.GaugeSpectrum.wMassSquared E8Substrate.causalCoupling 0.00051099895069 := by
       rw [lt_div_iff₀ hp]; nlinarith [hw.2]
     linarith
   · have h : 3/5 * (PMFermionConstants.RowTemplate.tau * 0.00051099895069)^2 /
-        PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling 0.00051099895069 < (0.000305 : ℝ) := by
+        E8Constants.GaugeSpectrum.wMassSquared E8Substrate.causalCoupling 0.00051099895069 < (0.000305 : ℝ) := by
       rw [div_lt_iff₀ hp]; nlinarith [hw.1]
     linarith
 
@@ -565,9 +565,9 @@ daughter's first moment and longitudinal term) and its own one-loop function
 
 /-- `ε_τ = m_τ²/M_W²` (E8 `M_W`). -/
 def tauEps : ℝ :=
-  (PMFermionConstants.RowTemplate.tau * PMConstants.ElectroweakBounds.electronGeV) ^ 2 /
-    PMConstants.GaugeSpectrum.wMassSquared PMSubstrate.causalCoupling
-      PMConstants.ElectroweakBounds.electronGeV
+  (PMFermionConstants.RowTemplate.tau * E8Constants.ElectroweakBounds.electronGeV) ^ 2 /
+    E8Constants.GaugeSpectrum.wMassSquared E8Substrate.causalCoupling
+      E8Constants.ElectroweakBounds.electronGeV
 
 theorem tauWFactor_eq : tauWFactor = 1 + 3 / 5 * tauEps := by
   unfold tauWFactor WPropagator.firstOrder tauEps

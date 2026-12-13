@@ -17,10 +17,10 @@ Absolute sets translated by different initial positions are not identified.
 -/
 
 namespace PMElementaryParticles.FootprintNoGo
-open PMSubstrate (Generation)
+open E8Substrate (Generation)
 open PMKAutomaton.ClockRing PMKAutomaton.ClockAlignment
 open PMElementaryParticles.EPLabel PMElementaryParticles.EPLabelGen
-open PMElementaryParticles.ClockWalk PMConstants.PacketGaugeActions
+open PMElementaryParticles.ClockWalk E8Constants.PacketGaugeActions
 
 /-- The key test holds for all lattice increments, not only roots. -/
 theorem generation_preserved_iff (z r : V) :
@@ -52,7 +52,7 @@ theorem step_preserves_both_iff (z r : V) (hr : r ∈ rootList) :
 
 /-- The finite list covers every norm-two lattice root, by the upstream completeness theorem. -/
 theorem norm_two_preserves_both_iff (z r : V)
-    (hr : PMSubstrate.Lattices.pairing r r = 2) :
+    (hr : E8Substrate.Lattices.pairing r r = 2) :
     (glueKey (z + r) = glueKey z ∧ internalContent (z + r) = internalContent z) ↔
       r ∈ spacetimeRoots := step_preserves_both_iff z r (rootList_complete r hr)
 
@@ -60,8 +60,8 @@ theorem norm_two_preserves_both_iff (z r : V)
 def singleSteps (g : Generation) (c : Channels) : List V :=
   rootList.filter fun r =>
     g.1 + glueKey r = g.1 ∧
-      internalContent (channelE8Gen (PMSubstrate.Generation.index g) c + r) =
-        internalContent (channelE8Gen (PMSubstrate.Generation.index g) c)
+      internalContent (channelE8Gen (E8Substrate.Generation.index g) c + r) =
+        internalContent (channelE8Gen (E8Substrate.Generation.index g) c)
 
 theorem singleSteps_eq (g : Generation) (c : Channels) :
     singleSteps g c = spacetimeRoots := by

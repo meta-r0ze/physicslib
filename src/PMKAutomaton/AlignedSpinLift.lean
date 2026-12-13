@@ -1,6 +1,6 @@
 import PMKAutomaton.AlignedRootWalk
-import PMAction.PinAction
-import PMAction.WallRest
+import E8Action.PinAction
+import E8Action.WallRest
 
 /-!
 # Projective spacetime spin action of the clock stabilizers
@@ -16,8 +16,8 @@ projective phases do not change this grade.
 -/
 noncomputable section
 namespace PMKAutomaton.AlignedSpinLift
-open Matrix ClockRing ClockAlignment ClockSymmetry PMAction
-open PMAction.ConcreteFermion PMAction.WallRest
+open Matrix ClockRing ClockAlignment ClockSymmetry E8Action
+open E8Action.ConcreteFermion E8Action.WallRest
 
 def clifford (z : V) : Spin :=
   (chart z 0 : ℂ) • ConcreteFermion.beta + ∑ j : Fin 3, (chart z ⟨j.val+1,by omega⟩ : ℂ) • alpha j

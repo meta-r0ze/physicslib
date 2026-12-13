@@ -3,7 +3,7 @@
 Two-wall wire per WallSeesaw: components a, b (wall 1), c, d (wall 2); flips D1 = r diag(s, k, k)
 (reference wall) on a-b, D2 = r (delta + cyc) diag(s, 1, 1) (other wall) on c-d, crossing -y on b-c,
 y = 1. r = K_f/|y|. Leakage = weight of a light mode on the gapped components b, c.
-Durations: PMAction.ClassBlindFlip.forwardTimes_total: the class-blind flip program is 32 quarter-times
+Durations: E8Action.ClassBlindFlip.forwardTimes_total: the class-blind flip program is 32 quarter-times
 q of the root phase (q = pi/(2 gap(p)), in ticks). A certain event of duration T has rate pi/(2T)
 (CertainTransferRate), so r = T_crossing / T_flip, independent of the attempt rate p.
 """
@@ -24,7 +24,7 @@ r0 = 1/32
 L = leak(r0)
 print("1. leakage / r^2 for light modes (lightest, middle, heaviest) at the resonance:",
       [round(x/r0**2, 3) for x in L])
-print("2. the lightest mode leaks ~0: it is the exact zero mode (PMAction.ExactZeroMode); with the")
+print("2. the lightest mode leaks ~0: it is the exact zero mode (E8Action.ExactZeroMode); with the")
 print("   EP offsets that give m1 (u eps 0.0024, d 0.14) it is still <= 1e-6 at r = 1/32:")
 for nm, s, eps in (("u", 1.14, 0.0024), ("d", 0.26, 0.14)):
     print(f"     {nm}: {leak(r0, -1+eps, s)[0]:.1e}")

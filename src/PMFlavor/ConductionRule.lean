@@ -15,7 +15,7 @@ How a conductance becomes a mixing observable is the rule the node crossings alr
 * a quark coupling is the admittance between the two generations, and that admittance is the mixing
   amplitude itself (`KronSeries`: the reduced coupling is the series admittance, no further function
   applied);
-* a lepton-axis coupling is a conductance read as a probability (`PMAction.NodeElimination.one_leg`,
+* a lepton-axis coupling is a conductance read as a probability (`E8Action.NodeElimination.one_leg`,
   Landauer).
 
 Applied to the in-cycle share with no sine: `quark_rule`, `s₁₂ = π/14` (`= CKM.s12`), and
@@ -83,17 +83,17 @@ theorem readout_lepton_12 : readout true (share 10) = PMNS.sine 0 := by
 
 theorem readout_quark_13 :
     readout false (VubSeriesPath.seriesAdmittance
-      [PMSubstrate.geometricIndex, PMSubstrate.geometricIndex, Real.pi]) = CKM.s13 := by
+      [E8Substrate.geometricIndex, E8Substrate.geometricIndex, Real.pi]) = CKM.s13 := by
   simp only [readout, Bool.false_eq_true, ↓reduceIte]
   exact VubSeriesPath.vub_is_path
 
 /-- Three one-leg channels in parallel, each of admittance `α = 1/Z`. -/
 theorem parallel_three :
-    (∑ _i : Fin 3, 1 / PMSubstrate.geometricIndex) = PMNS.sineSquared 2 := by
+    (∑ _i : Fin 3, 1 / E8Substrate.geometricIndex) = PMNS.sineSquared 2 := by
   simp [PMNS.sineSquared, div_eq_mul_inv]
 
 theorem readout_lepton_13 :
-    readout true (∑ _i : Fin 3, 1 / PMSubstrate.geometricIndex) = PMNS.sine 2 := by
+    readout true (∑ _i : Fin 3, 1 / E8Substrate.geometricIndex) = PMNS.sine 2 := by
   simp only [readout, ↓reduceIte]
   rw [parallel_three]; rfl
 

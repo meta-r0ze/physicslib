@@ -1,16 +1,16 @@
-import PMAction.WallCoin
+import E8Action.WallCoin
 import PMKAutomaton.TypedModes
-import PMAction.Execution.ModeRecord
-import PMAction.Execution.RestProtocol
-import PMAction.Execution.MovingRecord
+import E8Action.Execution.ModeRecord
+import E8Action.Execution.RestProtocol
+import E8Action.Execution.MovingRecord
 import PMKAutomaton.WilsonRoots
 import PMKAutomaton.RestReversal
-import PMAction.WallChiralCurrent
+import E8Action.WallChiralCurrent
 
 /-!
 # Bridge (b): a record carries an internal label
 
-A record's mass is FC's row and its update acts on its own sites (the walls; PMAction
+A record's mass is FC's row and its update acts on its own sites (the walls; E8Action
 `Execution.ModeRecord`). The walk's labels sit in a separate factor: `TypedModes` puts a mode in
 `Sites × Generation × InternalCarrier c`, and the internal carrier carries species and charge
 (`species`, `chargeOperator`, `charge_of_type`). A label is a joint eigenvalue of an operator that
@@ -46,10 +46,10 @@ commutes with the record's update. So the bridge for the internal labels is the 
   Hamiltonians, the mass coupling) keeps the generation label; only an operator on the generation
   factor (a glue step: PMFlavor's Map) changes it. So the mass coupling, the single wall crossing,
   is not a generation transport: it reverses the orientation and keeps the label
-  (`PMAction.GenerationOrientation.swap_keeps_label`); `single_crossing_unequal` concerns
+  (`E8Action.GenerationOrientation.swap_keeps_label`); `single_crossing_unequal` concerns
   `GenerationWalls`' index, whose orientation is frozen.
 * Electric charge (`onSites_keeps_charge`): the same for the internal charge, so the mass coupling
-  conserves it. Hypercharge needs the scalar doublet's transport (PMConstants, the link transport
+  conserves it. Hypercharge needs the scalar doublet's transport (E8Constants, the link transport
   form).
 * The walk (`rest_record_from_wilson`): the Wilson-root Hamiltonian at rest is the domain-wall
   Hamiltonian with detuning `W - m0` on both walls (`WilsonRoots.hamiltonian_rest`); the record's
@@ -63,7 +63,7 @@ commutes with the record's update. So the bridge for the internal labels is the 
   obstruct it.
 * The sixteen channels (`sixteen_channels`): the 8 internal carriers on the 2 walls. One wall reads
   the left types (`Q` 6, `L` 2), the other the right types (`u` 3, `d` 3, `e` 1, `n` 1)
-  (`PMConstants.CarrierRepresentation.multiplicities_from_carriers`). A moving record occupies both
+  (`E8Constants.CarrierRepresentation.multiplicities_from_carriers`). A moving record occupies both
   walls, joined by `massLink` (`moving_on_sites`), so each massive fermion is one record spanning a
   left and a right channel: a generation is 8 records.
 * Walls and sectors (`light_wall_type`, `hop_hypercharge`, `hop_electric`). Reading (PM-2
@@ -106,7 +106,7 @@ steps change it, PMFlavor) are not internal labels and are not covered by this l
 
 noncomputable section
 namespace PMKAutomaton.RecordLabels
-open Matrix PMKAutomaton.TypedModes PMAction PMConstants
+open Matrix PMKAutomaton.TypedModes E8Action E8Constants
 open scoped Kronecker
 
 variable {X : Type} [Fintype X] [DecidableEq X]
@@ -114,10 +114,10 @@ variable {X : Type} [Fintype X] [DecidableEq X]
 /-- **The lifted update turns a labelled record by the record's own phase.** -/
 theorem lifted_mode (c : Fin 3) (H : Matrix X X ℂ) (v : X → ℂ) (E τ : ℝ)
     (hv : H *ᵥ v = (E : ℂ) • v) (χ : InternalCarrier c → ℂ) :
-    liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) *ᵥ tensor v χ =
+    liftInternal c (E8Action.Execution.ModeRecord.modeUpdate H τ) *ᵥ tensor v χ =
       Complex.exp (((-(E * τ) : ℝ) : ℂ) * Complex.I) • tensor v χ := by
   unfold liftInternal
-  rw [tensor_action, PMAction.Execution.ModeRecord.modeUpdate_mode H v E τ hv, Matrix.one_mulVec]
+  rw [tensor_action, E8Action.Execution.ModeRecord.modeUpdate_mode H v E τ hv, Matrix.one_mulVec]
   ext p
   simp only [tensor, Pi.smul_apply, smul_eq_mul]
   ring
@@ -134,18 +134,18 @@ theorem lifted_charge (c : Fin 3) (t : RequirementTable.Ty) (v : X → ℂ) (w :
 
 /-- **Charge is conserved by the record's update.** -/
 theorem charge_conserved (c : Fin 3) (H : Matrix X X ℂ) (τ : ℝ) :
-    liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) *
+    liftInternal c (E8Action.Execution.ModeRecord.modeUpdate H τ) *
         ((1 : Matrix X X ℂ) ⊗ₖ chargeOperator c) =
       ((1 : Matrix X X ℂ) ⊗ₖ chargeOperator c) *
-        liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) :=
+        liftInternal c (E8Action.Execution.ModeRecord.modeUpdate H τ) :=
   lift_commutes c _ _
 
 /-- **Species is conserved by the record's update.** -/
 theorem species_conserved (c : Fin 3) (t : RequirementTable.Ty) (H : Matrix X X ℂ) (τ : ℝ) :
-    liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) *
+    liftInternal c (E8Action.Execution.ModeRecord.modeUpdate H τ) *
         ((1 : Matrix X X ℂ) ⊗ₖ typeProjector c t) =
       ((1 : Matrix X X ℂ) ⊗ₖ typeProjector c t) *
-        liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) :=
+        liftInternal c (E8Action.Execution.ModeRecord.modeUpdate H τ) :=
   lift_commutes c _ _
 
 /-- **A record carries an internal label.** A record on an eigenmode `v` of energy `E`, labelled by
@@ -153,18 +153,18 @@ an internal carrier `w` of species `t`: the lifted update turns it by the record
 charge `typeCharge t`, and the update keeps its charge and species. -/
 theorem record_labels (c : Fin 3) (t : RequirementTable.Ty) (H : Matrix X X ℂ) (v : X → ℂ)
     (E τ : ℝ) (hv : H *ᵥ v = (E : ℂ) • v) (w : InternalCarrier c) (hw : species c w = t) :
-    liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) *ᵥ tensor v (Pi.single w 1) =
+    liftInternal c (E8Action.Execution.ModeRecord.modeUpdate H τ) *ᵥ tensor v (Pi.single w 1) =
         Complex.exp (((-(E * τ) : ℝ) : ℂ) * Complex.I) • tensor v (Pi.single w 1) ∧
       ((1 : Matrix X X ℂ) ⊗ₖ chargeOperator c) *ᵥ tensor v (Pi.single w 1) =
         (typeCharge t : ℂ) • tensor v (Pi.single w 1) ∧
-      liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) *
+      liftInternal c (E8Action.Execution.ModeRecord.modeUpdate H τ) *
           ((1 : Matrix X X ℂ) ⊗ₖ chargeOperator c) =
         ((1 : Matrix X X ℂ) ⊗ₖ chargeOperator c) *
-          liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) ∧
-      liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) *
+          liftInternal c (E8Action.Execution.ModeRecord.modeUpdate H τ) ∧
+      liftInternal c (E8Action.Execution.ModeRecord.modeUpdate H τ) *
           ((1 : Matrix X X ℂ) ⊗ₖ typeProjector c t) =
         ((1 : Matrix X X ℂ) ⊗ₖ typeProjector c t) *
-          liftInternal c (PMAction.Execution.ModeRecord.modeUpdate H τ) :=
+          liftInternal c (E8Action.Execution.ModeRecord.modeUpdate H τ) :=
   ⟨lifted_mode c H v E τ hv _, lifted_charge c t v w hw, charge_conserved c H τ,
     species_conserved c t H τ⟩
 
@@ -184,22 +184,22 @@ internal carrier `w` of species `t`: an eigenmode of the lifted rest Hamiltonian
 (`ReferenceDetuning.Hw d 0 ⊗ 1` on `Sites × Generation`, `⊗ 1` on the internal factor) with the
 record's energy, so it returns to itself up to its phase every tick and keeps both labels; its
 charge is `typeCharge t`. -/
-theorem rest_record_labels (c : Fin 3) (t : RequirementTable.Ty) (d τ : ℝ) (g : PMSubstrate.Generation)
+theorem rest_record_labels (c : Fin 3) (t : RequirementTable.Ty) (d τ : ℝ) (g : E8Substrate.Generation)
     (w : InternalCarrier c) (hw : species c w = t) :
-    liftInternal c (PMAction.Execution.ModeRecord.modeUpdate
-        (ReferenceDetuning.Hw d 0 ⊗ₖ (1 : Matrix PMSubstrate.Generation PMSubstrate.Generation ℂ)) τ) *ᵥ
-        tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) =
-      Complex.exp (((-(PMAction.Execution.RestProtocol.restEnergy d * τ) : ℝ) : ℂ) * Complex.I) •
-        tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) ∧
+    liftInternal c (E8Action.Execution.ModeRecord.modeUpdate
+        (ReferenceDetuning.Hw d 0 ⊗ₖ (1 : Matrix E8Substrate.Generation E8Substrate.Generation ℂ)) τ) *ᵥ
+        tensor (tensor (E8Action.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) =
+      Complex.exp (((-(E8Action.Execution.RestProtocol.restEnergy d * τ) : ℝ) : ℂ) * Complex.I) •
+        tensor (tensor (E8Action.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) ∧
     ((1 : Matrix External External ℂ) ⊗ₖ chargeOperator c) *ᵥ
-        tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) =
+        tensor (tensor (E8Action.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) =
       (typeCharge t : ℂ) •
-        tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) := by
-  have hv : (ReferenceDetuning.Hw d 0 ⊗ₖ (1 : Matrix PMSubstrate.Generation PMSubstrate.Generation ℂ)) *ᵥ
-      tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1) =
-      ((PMAction.Execution.RestProtocol.restEnergy d : ℝ) : ℂ) •
-        tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1) := by
-    rw [tensor_action, PMAction.Execution.RestProtocol.rest_mode, Matrix.one_mulVec]
+        tensor (tensor (E8Action.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) := by
+  have hv : (ReferenceDetuning.Hw d 0 ⊗ₖ (1 : Matrix E8Substrate.Generation E8Substrate.Generation ℂ)) *ᵥ
+      tensor (E8Action.Execution.RestProtocol.restMode d) (Pi.single g 1) =
+      ((E8Action.Execution.RestProtocol.restEnergy d : ℝ) : ℂ) •
+        tensor (E8Action.Execution.RestProtocol.restMode d) (Pi.single g 1) := by
+    rw [tensor_action, E8Action.Execution.RestProtocol.rest_mode, Matrix.one_mulVec]
     ext p
     simp only [tensor, Pi.smul_apply, smul_eq_mul]
     ring
@@ -279,31 +279,31 @@ open ConcreteFermion in
 /-- **The record at rest has `S_z = +1/2`**, and its spin is conserved. -/
 theorem rest_spin (d : ℝ) :
     (∀ k, Commute (ReferenceDetuning.Hw d 0) (siteSpin k)) ∧
-      siteSpin 2 *ᵥ PMAction.Execution.RestProtocol.restMode d =
-        (1/2 : ℂ) • PMAction.Execution.RestProtocol.restMode d := by
+      siteSpin 2 *ᵥ E8Action.Execution.RestProtocol.restMode d =
+        (1/2 : ℂ) • E8Action.Execution.RestProtocol.restMode d := by
   refine ⟨Hw_spin d, ?_⟩
   ext x
   rcases x with i | i <;> fin_cases i <;>
-    simp [siteSpin, spinGen, PMAction.Execution.RestProtocol.restMode, fromBlocks, Matrix.mulVec,
+    simp [siteSpin, spinGen, E8Action.Execution.RestProtocol.restMode, fromBlocks, Matrix.mulVec,
       dotProduct, Fin.sum_univ_four, Fintype.sum_sum_type]
 
 /-! ## Catalogue entries as records -/
 
 /-- **Every right species, in every generation, is a labelled record at rest.** -/
 theorem catalogue_records (c : Fin 3) (t : RequirementTable.Ty) (ht : RightSpecies t) (d τ : ℝ)
-    (g : PMSubstrate.Generation) :
+    (g : E8Substrate.Generation) :
     ∃ w : InternalCarrier c, species c w = t ∧
-      liftInternal c (PMAction.Execution.ModeRecord.modeUpdate
-          (ReferenceDetuning.Hw d 0 ⊗ₖ (1 : Matrix PMSubstrate.Generation PMSubstrate.Generation ℂ)) τ) *ᵥ
-          tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) =
-        Complex.exp (((-(PMAction.Execution.RestProtocol.restEnergy d * τ) : ℝ) : ℂ) * Complex.I) •
-          tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) ∧
+      liftInternal c (E8Action.Execution.ModeRecord.modeUpdate
+          (ReferenceDetuning.Hw d 0 ⊗ₖ (1 : Matrix E8Substrate.Generation E8Substrate.Generation ℂ)) τ) *ᵥ
+          tensor (tensor (E8Action.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) =
+        Complex.exp (((-(E8Action.Execution.RestProtocol.restEnergy d * τ) : ℝ) : ℂ) * Complex.I) •
+          tensor (tensor (E8Action.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) ∧
       ((1 : Matrix External External ℂ) ⊗ₖ chargeOperator c) *ᵥ
-          tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) =
+          tensor (tensor (E8Action.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) =
         (typeCharge t : ℂ) •
-          tensor (tensor (PMAction.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) ∧
-      siteSpin 2 *ᵥ PMAction.Execution.RestProtocol.restMode d =
-        (1/2 : ℂ) • PMAction.Execution.RestProtocol.restMode d := by
+          tensor (tensor (E8Action.Execution.RestProtocol.restMode d) (Pi.single g 1)) (Pi.single w 1) ∧
+      siteSpin 2 *ᵥ E8Action.Execution.RestProtocol.restMode d =
+        (1/2 : ℂ) • E8Action.Execution.RestProtocol.restMode d := by
   obtain ⟨w, hw⟩ := type_nonempty c t ht
   obtain ⟨h1, h2⟩ := rest_record_labels c t d τ g w hw
   exact ⟨w, hw, h1, h2, (rest_spin d).2⟩
@@ -329,12 +329,12 @@ open ConcreteFermion in
 /-- **The moving record is the moving Hamiltonian on the pair.** -/
 theorem moving_on_sites (κ m : ℝ) (v : Fin 2 → ℂ) :
     movingHamiltonian κ m *ᵥ pairEmbed v =
-      pairEmbed (PMAction.Execution.MovingRecord.recordGenerator (Real.sin κ) m *ᵥ v) := by
+      pairEmbed (E8Action.Execution.MovingRecord.recordGenerator (Real.sin κ) m *ᵥ v) := by
   ext x
   rcases x with i | i <;> fin_cases i <;>
     simp [movingHamiltonian, massLink, hamiltonian, DomainWallSpectrum.H, DomainWallSpectrum.momentum,
       DomainWallSpectrum.hop, DomainWallSpectrum.back, DomainWallSpectrum.plus,
-      DomainWallSpectrum.minus, pairEmbed, PMAction.Execution.MovingRecord.recordGenerator,
+      DomainWallSpectrum.minus, pairEmbed, E8Action.Execution.MovingRecord.recordGenerator,
       PersistenceMechanics.UnitaryPillars.generator, alpha, beta, gamma, fromBlocks, Matrix.mulVec,
       Matrix.vecMul, dotProduct, Fin.sum_univ_four, Fin.sum_univ_three,
       Fin.sum_univ_two, Fintype.sum_sum_type, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply,
@@ -343,10 +343,10 @@ theorem moving_on_sites (κ m : ℝ) (v : Fin 2 → ℂ) :
 /-- **The light record lives on `Sites`.** Its mode, embedded, is an eigenmode of the moving
 Hamiltonian with the same energy, so it is a record there and the RecordLabels lift applies. -/
 theorem moving_record_on_sites (κ m : ℝ) :
-    movingHamiltonian κ m *ᵥ pairEmbed (PMAction.Execution.MovingRecord.lightMode (Real.sin κ) m) =
-      ((PMAction.Execution.MovingRecord.lightEnergy (Real.sin κ) m : ℝ) : ℂ) •
-        pairEmbed (PMAction.Execution.MovingRecord.lightMode (Real.sin κ) m) := by
-  rw [moving_on_sites, PMAction.Execution.MovingRecord.light_mode]
+    movingHamiltonian κ m *ᵥ pairEmbed (E8Action.Execution.MovingRecord.lightMode (Real.sin κ) m) =
+      ((E8Action.Execution.MovingRecord.lightEnergy (Real.sin κ) m : ℝ) : ℂ) •
+        pairEmbed (E8Action.Execution.MovingRecord.lightMode (Real.sin κ) m) := by
+  rw [moving_on_sites, E8Action.Execution.MovingRecord.light_mode]
   ext x
   rcases x with i | i <;> fin_cases i <;> simp [pairEmbed]
 
@@ -363,7 +363,7 @@ theorem moving_spin (v : Fin 2 → ℂ) :
 /-- **An on-site operator keeps the generation label.** -/
 theorem onSites_keeps_generation (c : Fin 3)
     (A : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ)
-    (P : Matrix PMSubstrate.Generation PMSubstrate.Generation ℂ) :
+    (P : Matrix E8Substrate.Generation E8Substrate.Generation ℂ) :
     onSites c A * liftInternal c ((1 : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ) ⊗ₖ P) =
       liftInternal c ((1 : Matrix ConcreteFermion.Sites ConcreteFermion.Sites ℂ) ⊗ₖ P) * onSites c A := by
   unfold onSites liftInternal
@@ -402,53 +402,53 @@ theorem onsite_is_domain_link (m0 : ℝ) :
 
 /-- **Sixteen channels: 8 carriers on 2 walls**, with the left and right multiplicities. -/
 theorem sixteen_channels :
-    Fintype.card (Bool × PMConstants.CarrierRepresentation.V) = 16 ∧
-    (Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
-        PMConstants.CarrierRepresentation.leftType v = .Q).card = 6 ∧
-    (Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
-        PMConstants.CarrierRepresentation.rightType v = .u).card = 3 ∧
-    (Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
-        PMConstants.CarrierRepresentation.rightType v = .d).card = 3 ∧
-    (Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
-        PMConstants.CarrierRepresentation.leftType v = .L).card = 2 ∧
-    (Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
-        PMConstants.CarrierRepresentation.rightType v = .e).card = 1 ∧
-    (Finset.univ.filter fun v : PMConstants.CarrierRepresentation.V =>
-        PMConstants.CarrierRepresentation.rightType v = .n).card = 1 :=
-  ⟨by decide +kernel, PMConstants.CarrierRepresentation.multiplicities_from_carriers⟩
+    Fintype.card (Bool × E8Constants.CarrierRepresentation.V) = 16 ∧
+    (Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
+        E8Constants.CarrierRepresentation.leftType v = .Q).card = 6 ∧
+    (Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
+        E8Constants.CarrierRepresentation.rightType v = .u).card = 3 ∧
+    (Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
+        E8Constants.CarrierRepresentation.rightType v = .d).card = 3 ∧
+    (Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
+        E8Constants.CarrierRepresentation.leftType v = .L).card = 2 ∧
+    (Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
+        E8Constants.CarrierRepresentation.rightType v = .e).card = 1 ∧
+    (Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
+        E8Constants.CarrierRepresentation.rightType v = .n).card = 1 :=
+  ⟨by decide +kernel, E8Constants.CarrierRepresentation.multiplicities_from_carriers⟩
 
 /-! ## Walls as sectors on the light pair -/
 
 /-- The type a carrier reads on a light wall: the left type on the charged-current wall
 (`false`; wall 2, `WallChiralCurrent.kernel_projector`), the right type on the other (`true`). -/
-def lightWallType (w : Bool) (v : PMConstants.CarrierRepresentation.V) : RequirementTable.Ty :=
-  if w then PMConstants.CarrierRepresentation.rightType v else PMConstants.CarrierRepresentation.leftType v
+def lightWallType (w : Bool) (v : E8Constants.CarrierRepresentation.V) : RequirementTable.Ty :=
+  if w then E8Constants.CarrierRepresentation.rightType v else E8Constants.CarrierRepresentation.leftType v
 
 /-- The weak isospin a carrier carries on a light wall: `+-1/2` on the left wall, `0` on the right. -/
-def lightWallIsospin (w : Bool) (v : PMConstants.CarrierRepresentation.V) : ℚ :=
-  if w then 0 else if PMConstants.CarrierRepresentation.positive v then 1/2 else -1/2
+def lightWallIsospin (w : Bool) (v : E8Constants.CarrierRepresentation.V) : ℚ :=
+  if w then 0 else if E8Constants.CarrierRepresentation.positive v then 1/2 else -1/2
 
 /-- The wall swap reads the left type on one wall and the right type on the other. -/
-theorem light_wall_type (v : PMConstants.CarrierRepresentation.V) :
-    lightWallType false v = PMConstants.CarrierRepresentation.leftType v ∧
-      lightWallType true v = PMConstants.CarrierRepresentation.rightType v := ⟨rfl, rfl⟩
+theorem light_wall_type (v : E8Constants.CarrierRepresentation.V) :
+    lightWallType false v = E8Constants.CarrierRepresentation.leftType v ∧
+      lightWallType true v = E8Constants.CarrierRepresentation.rightType v := ⟨rfl, rfl⟩
 
 /-- **The hop carries the link's hypercharge**: `+1` for a positive carrier, `-1` otherwise. -/
-theorem hop_hypercharge : ∀ v : PMConstants.CarrierRepresentation.V,
-    RequirementTable.packetHypercharge PMConstants.CarrierRepresentation.carrierStandard
+theorem hop_hypercharge : ∀ v : E8Constants.CarrierRepresentation.V,
+    RequirementTable.packetHypercharge E8Constants.CarrierRepresentation.carrierStandard
         (lightWallType true v) -
-      RequirementTable.packetHypercharge PMConstants.CarrierRepresentation.carrierStandard
+      RequirementTable.packetHypercharge E8Constants.CarrierRepresentation.carrierStandard
         (lightWallType false v) =
-      if PMConstants.CarrierRepresentation.positive v then 1 else -1 := by
+      if E8Constants.CarrierRepresentation.positive v then 1 else -1 := by
   decide +kernel
 
 /-- **The hop keeps electric charge**, `Q = T_3 + Y/2`, on both walls. -/
-theorem hop_electric : ∀ v : PMConstants.CarrierRepresentation.V,
+theorem hop_electric : ∀ v : E8Constants.CarrierRepresentation.V,
     lightWallIsospin false v +
-        RequirementTable.packetHypercharge PMConstants.CarrierRepresentation.carrierStandard
+        RequirementTable.packetHypercharge E8Constants.CarrierRepresentation.carrierStandard
           (lightWallType false v) / 2 =
       lightWallIsospin true v +
-        RequirementTable.packetHypercharge PMConstants.CarrierRepresentation.carrierStandard
+        RequirementTable.packetHypercharge E8Constants.CarrierRepresentation.carrierStandard
           (lightWallType true v) / 2 := by
   decide +kernel
 
@@ -512,8 +512,8 @@ theorem reversal_hw (a b : ℝ) :
 /-- **Reversal of the record's update**: the update at `tau` goes to the update with the walls'
 detunings exchanged at `-tau`. -/
 theorem reversal_update (a b τ : ℝ) :
-    SpinRootFamily.reversalMatrix * PMAction.Execution.ModeRecord.modeUpdate (ReferenceDetuning.Hw a b) τ =
-      PMAction.Execution.ModeRecord.modeUpdate (ReferenceDetuning.Hw b a) (-τ) *
+    SpinRootFamily.reversalMatrix * E8Action.Execution.ModeRecord.modeUpdate (ReferenceDetuning.Hw a b) τ =
+      E8Action.Execution.ModeRecord.modeUpdate (ReferenceDetuning.Hw b a) (-τ) *
         SpinRootFamily.reversalMatrix := by
   have hRR := reversal_sq
   have hc := Matrix.exp_units_conj
@@ -527,28 +527,28 @@ theorem reversal_update (a b τ : ℝ) :
     congr 1
     push_cast
     ring
-  unfold PMAction.Execution.ModeRecord.modeUpdate
+  unfold E8Action.Execution.ModeRecord.modeUpdate
   rw [← hconj, hc, Matrix.mul_assoc _ SpinRootFamily.reversalMatrix SpinRootFamily.reversalMatrix,
     hRR, Matrix.mul_one]
 
 /-- The reversed rest record is a mode of the exchanged Hamiltonian with energy `-E`. -/
 theorem reversed_rest_mode (d : ℝ) :
-    ReferenceDetuning.Hw 0 d *ᵥ (SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d) =
-      ((-PMAction.Execution.RestProtocol.restEnergy d : ℝ) : ℂ) •
-        (SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d) := by
-  have h := congrArg (fun M => M *ᵥ PMAction.Execution.RestProtocol.restMode d) (reversal_hw d 0)
-  simp only [← Matrix.mulVec_mulVec, Matrix.neg_mulVec, PMAction.Execution.RestProtocol.rest_mode,
+    ReferenceDetuning.Hw 0 d *ᵥ (SpinRootFamily.reversalMatrix *ᵥ E8Action.Execution.RestProtocol.restMode d) =
+      ((-E8Action.Execution.RestProtocol.restEnergy d : ℝ) : ℂ) •
+        (SpinRootFamily.reversalMatrix *ᵥ E8Action.Execution.RestProtocol.restMode d) := by
+  have h := congrArg (fun M => M *ᵥ E8Action.Execution.RestProtocol.restMode d) (reversal_hw d 0)
+  simp only [← Matrix.mulVec_mulVec, Matrix.neg_mulVec, E8Action.Execution.RestProtocol.rest_mode,
     Matrix.mulVec_smul] at h
   push_cast
   rw [neg_smul, h, neg_neg]
 
 /-- **The reversed record's phase** runs backward: `exp(+i E tau)`. -/
 theorem reversed_record_phase (d τ : ℝ) :
-    PMAction.Execution.ModeRecord.modeUpdate (ReferenceDetuning.Hw 0 d) τ *ᵥ
-        (SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d) =
-      Complex.exp (((PMAction.Execution.RestProtocol.restEnergy d * τ : ℝ) : ℂ) * Complex.I) •
-        (SpinRootFamily.reversalMatrix *ᵥ PMAction.Execution.RestProtocol.restMode d) := by
-  rw [PMAction.Execution.ModeRecord.modeUpdate_mode _ _ _ _ (reversed_rest_mode d)]
+    E8Action.Execution.ModeRecord.modeUpdate (ReferenceDetuning.Hw 0 d) τ *ᵥ
+        (SpinRootFamily.reversalMatrix *ᵥ E8Action.Execution.RestProtocol.restMode d) =
+      Complex.exp (((E8Action.Execution.RestProtocol.restEnergy d * τ : ℝ) : ℂ) * Complex.I) •
+        (SpinRootFamily.reversalMatrix *ᵥ E8Action.Execution.RestProtocol.restMode d) := by
+  rw [E8Action.Execution.ModeRecord.modeUpdate_mode _ _ _ _ (reversed_rest_mode d)]
   congr 2
   push_cast
   ring
@@ -560,12 +560,12 @@ scalar part of the detuning, and the wall hop adds the `1`. -/
 theorem wall_rate_is_detuning (a : Fin 3 → ℝ) (m0 : ℝ) :
     RestReversal.rateTotal a = WilsonRoots.W a ∧
     ReferenceDetuning.Hw (RestReversal.rateTotal a - m0) 0 *ᵥ
-        PMAction.Execution.RestProtocol.restMode (RestReversal.rateTotal a - m0) =
-      (PMAction.Execution.RestProtocol.restEnergy (RestReversal.rateTotal a - m0) : ℂ) •
-        PMAction.Execution.RestProtocol.restMode (RestReversal.rateTotal a - m0) ∧
-    PMAction.Execution.RestProtocol.restEnergy (RestReversal.rateTotal a - m0) ^ 2 =
+        E8Action.Execution.RestProtocol.restMode (RestReversal.rateTotal a - m0) =
+      (E8Action.Execution.RestProtocol.restEnergy (RestReversal.rateTotal a - m0) : ℂ) •
+        E8Action.Execution.RestProtocol.restMode (RestReversal.rateTotal a - m0) ∧
+    E8Action.Execution.RestProtocol.restEnergy (RestReversal.rateTotal a - m0) ^ 2 =
       (RestReversal.rateTotal a - m0) ^ 2 + 1 :=
-  ⟨rfl, PMAction.Execution.RestProtocol.rest_mode _, PMAction.Execution.RestProtocol.restEnergy_sq _⟩
+  ⟨rfl, E8Action.Execution.RestProtocol.rest_mode _, E8Action.Execution.RestProtocol.restEnergy_sq _⟩
 
 /-! ### The left label on full `Sites` -/
 
@@ -642,7 +642,7 @@ theorem flip_moves_left (a b : ℝ) :
 to the right one (`massLink_flips`, `massLink_moves_left`), so it carries the link's hypercharge
 (`hop_hypercharge`) everywhere, not only on the light pair. With the left doublet's pair index, the
 coupling is `phi` times the hop (`coupling`); transporting the left doublet by a pair transport `U`
-(`PMConstants.WeakPair`) is transporting `phi` by `U` (`coupling_transport`). The strength `|phi|`
+(`E8Constants.WeakPair`) is transporting `phi` by `U` (`coupling_transport`). The strength `|phi|`
 is the row (FC). -/
 
 theorem massLink_scale (m : ℝ) : massLink m = (m : ℂ) • massLink 1 := by

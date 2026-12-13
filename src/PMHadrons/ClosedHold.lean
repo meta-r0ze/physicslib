@@ -29,7 +29,7 @@ motivates the closed-boundary reading but does not prove full independent displa
 noncomputable section
 namespace PMHadrons.ClosedHold
 open PMFermionConstants.SupportDimension PMFermionConstants.RegulationForcing
-open PMSubstrate.E8Values HadronForm
+open E8Substrate.E8Values HadronForm
 
 /-- The top regulated tier: 2 for a closed composite, 1 for an open one. -/
 def topTier (x : Composite) : ℕ := if Closes x then 2 else 1
@@ -51,7 +51,7 @@ def regulates (x : Composite) : Increment := fun n =>
 def heldDim (_x : Composite) : ℕ → ℕ := fun n => n
 
 /-- The closed surface a closed composite owns at its boundary tier: the sphere. -/
-def surfaceOf (x : Composite) : ℕ → Option PMSubstrate.ImpedanceTerms.ClosedSurface :=
+def surfaceOf (x : Composite) : ℕ → Option E8Substrate.ImpedanceTerms.ClosedSurface :=
   fun n => if n = 2 ∧ Closes x then some (.orientable 0) else none
 
 theorem boundaries_kind : ∀ c ∈ boundaries, kind c = .boundary := by decide +kernel
@@ -130,7 +130,7 @@ theorem open_holds_line' {x : Composite} (hx : ¬ Closes x) : topTier x = 1 ∧ 
 
 /-- **The dimension-2 region of one cycle is the `Δ²` cone.** FC's held region at tier 2 is the
 area cone `{t < Δ, |x| ≤ t}`; it has `NucleonBase.causalCone = Δ²` events. -/
-theorem closed_hold_card (shape : PMSubstrate.PersistenceCounts.CausalCones.Shape) :
+theorem closed_hold_card (shape : E8Substrate.PersistenceCounts.CausalCones.Shape) :
     (PMFermionConstants.Localization.held shape 2).card = NucleonBase.causalCone := by
   rw [NucleonBase.causalCone_eq_sq]
   have h : PMFermionConstants.Localization.held shape 2 =

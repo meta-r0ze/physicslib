@@ -53,17 +53,17 @@ theorem nnWeight_eq : nnWeight = Real.pi * 4 + 5 / 2 := by
 /-- The proton base is exactly `Δ² − coveringWeight − 1/D`. -/
 theorem base_eq : base = (Δ : ℝ) ^ 2 - coveringWeight - 1 / (D : ℝ) := by
   unfold base coveringWeight
-  rw [show (PMSubstrate.E8Values.Delta : ℝ) = (Δ : ℝ) from rfl,
-    show (PMSubstrate.E8Values.D : ℝ) = (D : ℝ) from rfl]
+  rw [show (E8Substrate.E8Values.Delta : ℝ) = (Δ : ℝ) from rfl,
+    show (E8Substrate.E8Values.D : ℝ) = (D : ℝ) from rfl]
 
 /-- The neutron mass adds the boundary weight `σ/2` on top of its base. -/
 theorem neutron_boundary :
-    neutron = base + boundaryWeight + 3 * PMSubstrate.tollTerm PMSubstrate.baseline -
-      PMSubstrate.marginTerm PMSubstrate.baseline := by
+    neutron = base + boundaryWeight + 3 * E8Substrate.tollTerm E8Substrate.baseline -
+      E8Substrate.marginTerm E8Substrate.baseline := by
   unfold neutron boundaryWeight
-  rw [show (PMSubstrate.E8Values.sigma : ℝ) = (σ : ℝ) from rfl,
-    show (PMSubstrate.E8Values.chi : ℝ) = (χ : ℝ) from rfl]
-  norm_num [σ, χ, PMSubstrate.baseline]
+  rw [show (E8Substrate.E8Values.sigma : ℝ) = (σ : ℝ) from rfl,
+    show (E8Substrate.E8Values.chi : ℝ) = (χ : ℝ) from rfl]
+  norm_num [σ, χ, E8Substrate.baseline]
 
 /-- The hetero link is the map weight minus the boundary weight. -/
 theorem pnWeight_map : pnWeight = ppWeight - boundaryWeight := rfl

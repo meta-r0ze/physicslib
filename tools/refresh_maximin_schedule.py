@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The refresh's service schedule under Maximin (scoping test for KA's joint execution).
 
-PMSubstrate.PersistenceMaximin: by Closure any slot or service can be the reference, so the law in
+E8Substrate.PersistenceMaximin: by Closure any slot or service can be the reference, so the law in
 force maximizes the worst case. Applied to the fixed refresh (43 slots, 32 services, 11 idle, no
 adjacent idle; SubstrateSchedule):
 

@@ -1,5 +1,5 @@
 import PMFlavor.ExchangeConventions
-import PMConstants.OnShell
+import E8Constants.OnShell
 import PMFlavor.GenerationBreaking
 import PersistenceMechanics.SelectionSymmetry
 
@@ -17,7 +17,7 @@ balanced_rows_of_reference_pair additionally takes a phased column relation
 to the supplied matrix rows. Calling those rows mu and tau, and taking the
 reference column as nu2, are application inputs. No physical key ordering is
 selected. ExchangeConventions.reference_transport gives the exact key pair.
-The canonical all-time single-frequency theorem is PMConstants.OnShell.
+The canonical all-time single-frequency theorem is E8Constants.OnShell.
 
 column2_difference gives the standard-parameter balance equation; paper_on_rule
 checks the defined PMNS matrix exactly. column2_difference_conj and

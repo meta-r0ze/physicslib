@@ -179,7 +179,7 @@ private def derivation (rest : List String) : IO UInt32 := do
 `light_generations`. -/
 private def printEPClasses : IO Unit := do
   let out ← IO.getStdout
-  let gens := Fintype.card PMSubstrate.Generation
+  let gens := Fintype.card E8Substrate.Generation
   let visible := PMElementaryParticles.Values.visibleClasses.card
   let channels := PMElementaryParticles.Values.visibleChannels.card
   out.putStrLn "EP classes (PMElementaryParticles.Values). Exact counts; no measured input."

@@ -23,7 +23,7 @@ open E8 calculation.
 noncomputable section
 namespace PMAtoms
 open PMHadrons
-open PMHadrons.CompositeMasses PMSubstrate.OccupancyCost
+open PMHadrons.CompositeMasses E8Substrate.OccupancyCost
 
 /-- Levels of the persistence tower. -/
 inductive Level

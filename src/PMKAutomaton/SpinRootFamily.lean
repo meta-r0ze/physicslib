@@ -1,5 +1,5 @@
 import PMKAutomaton.AlignedSpinLift
-import PMAction.RootLinkSymbol
+import E8Action.RootLinkSymbol
 
 /-!
 # All covariant projector-supported root links for the constructed spin action
@@ -18,8 +18,8 @@ fixed order invariant under a permutation of noncommuting factors.
 -/
 noncomputable section
 namespace PMKAutomaton.SpinRootFamily
-open Matrix ClockRing ClockAlignment ClockSymmetry AlignedSpinLift PMAction
-open PMAction.ConcreteFermion PMAction.WallRest
+open Matrix ClockRing ClockAlignment ClockSymmetry AlignedSpinLift E8Action
+open E8Action.ConcreteFermion E8Action.WallRest
 open scoped Kronecker
 abbrev Root := AlignedRootWalk.Root
 abbrev Mat := Matrix Sites Sites ℂ
@@ -193,7 +193,7 @@ theorem rest_matrix (F : Family) (rate : Root → ℝ) (coin : ℝ → Mat) (t :
 
 /-- Principal phase of a rest eigenvalue relative to a supplied vacuum eigenvalue. -/
 theorem rest_phase_bound (z zvac : ℂ) :
-    43*AlignedRestPhase.eigenphase (z*star zvac) ≤ PMSubstrate.capacityTerm PMSubstrate.baseline :=
+    43*AlignedRestPhase.eigenphase (z*star zvac) ≤ E8Substrate.capacityTerm E8Substrate.baseline :=
   AlignedRestPhase.line_phase_bound _
 
 /-- A normalized nilpotent constant link for the canonical graded action.

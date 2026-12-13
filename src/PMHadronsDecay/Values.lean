@@ -9,7 +9,7 @@ import PMHadronsDecay.NeutralPionWidth
 import PMHadronsDecay.ChargedCurrentRate
 import PMHadronsDecay.TauHadronic
 import PMHadronsDecay.PionCloud
-import PMSubstrate.E8Margin
+import E8Substrate.E8Margin
 
 /-!
 # PMHadronsDecay canonical values

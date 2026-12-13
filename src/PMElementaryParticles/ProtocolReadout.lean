@@ -6,7 +6,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 **Status (2026-11).** The algebra below (`partner_difference`, `projector_cross`,
 `reference_reading`, `odd_reference_no_split`) is general. Its application to "a protocol's carrier
 state `(o ± e)/√2` on the wire's axis mode" is withdrawn: wire modes are spinor components, not
-protocols (`DoubletSign`, `PMAction.ColourRegister`).
+protocols (`DoubletSign`, `E8Action.ColourRegister`).
 
 # The protocol readout: how a weak pair reads its shared wire mode
 
@@ -38,7 +38,7 @@ carrier at the channel layer.
 * colour axis `i ≠ 0`: `o_i`, `e_i` are orthogonal to `r`, so up and down read the same at first
   order. Their difference needs an operator that carries axis `i` to axis `0` (the native `β`, at
   second order; colour-symmetric only when averaged over the three colour pairings; this reads
-  colour as carrier axes, which `PMAction.ColourRegister` excludes).
+  colour as carrier axes, which `E8Action.ColourRegister` excludes).
 
 **Prediction (qualitative, a test).** The partner asymmetry is first order for the lepton pair and
 at least second order for the quark pairs, so it must be much larger for leptons. Data: the

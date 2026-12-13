@@ -1,4 +1,4 @@
-import PMAction.MinimalCube
+import E8Action.MinimalCube
 import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Tactic
 
@@ -21,7 +21,7 @@ bulk coordination.  The count is combinatorial, not a fitted coefficient.
 
 noncomputable section
 namespace PMAtoms
-open PMAction.MinimalCube
+open E8Action.MinimalCube
 
 
 /-- The lower endpoint of a step in the first coordinate. -/

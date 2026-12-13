@@ -22,7 +22,7 @@ This module states that arithmetic for any finite label space. It names no subst
 * `survival_factorizes`: with hazard `β · Z_net`, survival per cycle is the product of the
   per-pillar factors `exp(−β Zᵢ)`. The exponential sits outside the sum.
 
-The vacuum instance (uncoordinated vacuum transitions as baseline) is `PMSubstrate.NetCost`.
+The vacuum instance (uncoordinated vacuum transitions as baseline) is `E8Substrate.NetCost`.
 -/
 
 noncomputable section

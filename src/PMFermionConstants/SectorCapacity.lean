@@ -3,9 +3,9 @@ import PersistenceMechanics.Hierarchy
 import PersistenceMechanics.LedgerSigns
 import PMKAutomaton.LineCount
 import PMKAutomaton.SectorPillarsCPG
-import PMSubstrate.PersistenceCounts
+import E8Substrate.PersistenceCounts
 import PMElementaryParticles.TierLedger
-import PMConstants.ElectroweakE8
+import E8Constants.ElectroweakE8
 /-!
 # Subsystem A: line capacity
 
@@ -16,8 +16,8 @@ Capacity ledger entry.
 noncomputable section
 namespace PMFermionConstants.SectorCapacity
 open PMElementaryParticles
-open Finset PersistenceMechanics PMSubstrate PMSubstrate.E8Values
-open PMSubstrate.PersistenceCounts.CausalCones
+open Finset PersistenceMechanics E8Substrate E8Substrate.E8Values
+open E8Substrate.PersistenceCounts.CausalCones
 open PMElementaryParticles.ProtocolDynamics
 
 /-- Reuse the canonical principal-phase intake; no second capacity value. -/

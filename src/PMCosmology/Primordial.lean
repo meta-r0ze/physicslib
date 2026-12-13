@@ -10,7 +10,7 @@ namespace PMCosmology.Primordial
 
 /-- The paper's tilt formula uses the same channel-overhead term as the load. -/
 theorem tilt_channel_link : scalarIndex = 1-SubstrateLoad.channelStress := by
-  norm_num [scalarIndex, SubstrateLoad.channelStress, PMSubstrate.baseline]
+  norm_num [scalarIndex, SubstrateLoad.channelStress, E8Substrate.baseline]
 
 /-- If all 32 labels must remain distinguishable, truncation to 16 alone
 cannot be reversible. This does not equate mode counts with state counts. -/
@@ -33,13 +33,13 @@ theorem retained_record_required (R : ℕ) (f : Fin 32 → Fin 16 × Fin R)
 /-- The adopted conversion/dilution law, parameterized by its CP input.
 It is not obtained from a CP invariant without baryon-changing dynamics. -/
 def baryonRatio (J : ℝ) : ℝ :=
-  J/(PMSubstrate.E8Values.nu : ℝ) /
-    ((Real.pi*PMSubstrate.E8Values.Delta) *
-      (PMSubstrate.E8Values.intrinsicLoad +
-        PMSubstrate.E8Values.chi/(PMSubstrate.E8Values.D : ℝ)))
+  J/(E8Substrate.E8Values.nu : ℝ) /
+    ((Real.pi*E8Substrate.E8Values.Delta) *
+      (E8Substrate.E8Values.intrinsicLoad +
+        E8Substrate.E8Values.chi/(E8Substrate.E8Values.D : ℝ)))
 
 theorem baryon_ratio_reduced (J : ℝ) : baryonRatio J = J/(16168*Real.pi) := by
-  norm_num [baryonRatio, PMSubstrate.baseline, PMSubstrate.Parameters.intrinsicLoad]
+  norm_num [baryonRatio, E8Substrate.baseline, E8Substrate.Parameters.intrinsicLoad]
   ring
 
 theorem baryon_ratio_strictMono : StrictMono baryonRatio := by

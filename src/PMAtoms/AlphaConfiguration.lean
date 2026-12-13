@@ -39,11 +39,11 @@ def alphaMu : ℝ := (χ : ℝ) / (σ : ℝ)
 def alphaDelta : ℝ := 1 / (σ : ℝ)
 
 theorem alphaKappa_eq : alphaKappa = 1 / 16 := by
-  unfold alphaKappa; norm_num [ν, PMSubstrate.baseline]
+  unfold alphaKappa; norm_num [ν, E8Substrate.baseline]
 theorem alphaMu_eq : alphaMu = 2 / 5 := by
-  unfold alphaMu; norm_num [χ, σ, PMSubstrate.baseline]
+  unfold alphaMu; norm_num [χ, σ, E8Substrate.baseline]
 theorem alphaDelta_eq : alphaDelta = 1 / 5 := by
-  unfold alphaDelta; norm_num [σ, PMSubstrate.baseline]
+  unfold alphaDelta; norm_num [σ, E8Substrate.baseline]
 
 /-- Nilsson gap between parent and daughter orbitals. -/
 noncomputable def alphaNilssonGap (parent daughter : NuclearOrbital) : ℝ :=
@@ -61,9 +61,9 @@ theorem alphaMixingHindrance_pos (parent daughter : NuclearOrbital) :
     0 < alphaMixingHindrance parent daughter := by
   unfold alphaMixingHindrance
   apply div_pos
-  · norm_num [σ, PMSubstrate.baseline]
+  · norm_num [σ, E8Substrate.baseline]
   · have hg := alphaNilssonGap_nonneg parent daughter
-    have hc : 0 < 1 / (χ : ℝ) := by norm_num [χ, PMSubstrate.baseline]
+    have hc : 0 < 1 / (χ : ℝ) := by norm_num [χ, E8Substrate.baseline]
     linarith
 
 /-- Apply mixing only to odd-A parents. -/
@@ -105,7 +105,7 @@ theorem alphaMixingHindrance_eq (parent daughter : NuclearOrbital) :
       ((σ : ℝ) * (χ : ℝ)) /
         ((χ : ℝ) * alphaNilssonGap parent daughter + 1) := by
   unfold alphaMixingHindrance
-  have hχ : (χ : ℝ) ≠ 0 := by norm_num [χ, PMSubstrate.baseline]
+  have hχ : (χ : ℝ) ≠ 0 := by norm_num [χ, E8Substrate.baseline]
   field_simp [hχ]
 
 /-- Even-even parents have no configuration hindrance. -/
@@ -131,7 +131,7 @@ theorem alphaMixingHindrance_eq_resolvent (parent daughter : NuclearOrbital) :
       (σ : ℝ) * (χ : ℝ) *
         alphaMixingResolvent (alphaNilssonGap parent daughter) := by
   unfold alphaMixingHindrance alphaMixingResolvent
-  have hχ : (χ : ℝ) ≠ 0 := by norm_num [χ, PMSubstrate.baseline]
+  have hχ : (χ : ℝ) ≠ 0 := by norm_num [χ, E8Substrate.baseline]
   field_simp [hχ]
   ring
 
@@ -165,7 +165,7 @@ theorem alphaMixingHindranceFull_zero (parent daughter : NuclearOrbital) :
       alphaMixingHindrance parent daughter := by
   unfold alphaMixingHindranceFull alphaMixingHindrance
   rw [alphaMixedGap_zero _ (alphaNilssonGap_nonneg parent daughter)]
-  have hχ : (χ : ℝ) ≠ 0 := by norm_num [χ, PMSubstrate.baseline]
+  have hχ : (χ : ℝ) ≠ 0 := by norm_num [χ, E8Substrate.baseline]
   field_simp [hχ]
 
 noncomputable def alphaOddAHindranceFull (V : ℝ)

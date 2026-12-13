@@ -38,6 +38,6 @@ theorem deformation_denominator : (D + χ) * (σ - χ) * ν = 288 := by
 def deformedNeutronShell : Nat := (σ - χ) * Δ + (ν + σ + χ)
 
 theorem deformedNeutronShell_eq : deformedNeutronShell = 152 := by
-  norm_num [deformedNeutronShell, σ, χ, Δ, ν, PMSubstrate.baseline]
+  norm_num [deformedNeutronShell, σ, χ, Δ, ν, E8Substrate.baseline]
 
 end PMAtoms

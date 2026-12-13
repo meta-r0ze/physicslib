@@ -12,7 +12,7 @@ occupied ports, where the reconstructed phases act by bank permutations.
 noncomputable section
 namespace PMElementaryParticles.ElectricDecoderBoundary
 
-open Matrix PMAction ElectricFourPortRecord
+open Matrix E8Action ElectricFourPortRecord
 
 abbrev BankMatrix := Matrix (Fin 4) (Fin 4) ℂ
 

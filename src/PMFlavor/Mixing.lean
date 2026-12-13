@@ -1,4 +1,4 @@
-import PMAction.CommonResponse
+import E8Action.CommonResponse
 import PMFlavor.CKMDressing
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Real.Sqrt
@@ -23,20 +23,20 @@ theorem dressing_squared : (Real.sqrt CKMDressing.q2)^2 = 515/516 := by
   rw [Real.sq_sqrt (by norm_num)]
 
 theorem common_nsq_eq_sum {ι : Type*} [Fintype ι] (row : ι → ℂ) :
-    PMAction.CommonResponse.nsq row=∑ i, Complex.normSq (row i) := by
-  simp [PMAction.CommonResponse.nsq,dotProduct,← Complex.normSq_eq_conj_mul_self]
+    E8Action.CommonResponse.nsq row=∑ i, Complex.normSq (row i) := by
+  simp [E8Action.CommonResponse.nsq,dotProduct,← Complex.normSq_eq_conj_mul_self]
 
 theorem dressed_row_weight {ι : Type*} [Fintype ι] (q : ℝ) (row : ι → ℂ) :
-    PMAction.CommonResponse.nsq (fun i => (q : ℂ)*row i) = q^2*PMAction.CommonResponse.nsq row := by
+    E8Action.CommonResponse.nsq (fun i => (q : ℂ)*row i) = q^2*E8Action.CommonResponse.nsq row := by
   simp only [common_nsq_eq_sum, Complex.normSq_mul, Complex.normSq_ofReal]
   rw [← mul_sum]
   ring
 
 /-- Uniform dressing is a visible-channel probability loss, not a unitary 3×3 change. -/
 theorem dressed_normalization_deficit {ι : Type*} [Fintype ι] (row : ι → ℂ)
-    (h : PMAction.CommonResponse.nsq row = 1) :
-    PMAction.CommonResponse.nsq (fun i => ((Real.sqrt CKMDressing.q2 : ℝ) : ℂ)*row i) = 515/516 ∧
-    PMAction.CommonResponse.nsq (fun i => ((Real.sqrt CKMDressing.q2 : ℝ) : ℂ)*row i) ≠ 1 := by
+    (h : E8Action.CommonResponse.nsq row = 1) :
+    E8Action.CommonResponse.nsq (fun i => ((Real.sqrt CKMDressing.q2 : ℝ) : ℂ)*row i) = 515/516 ∧
+    E8Action.CommonResponse.nsq (fun i => ((Real.sqrt CKMDressing.q2 : ℝ) : ℂ)*row i) ≠ 1 := by
   rw [dressed_row_weight, h, mul_one, dressing_squared]
   norm_num
 

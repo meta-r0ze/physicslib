@@ -12,12 +12,12 @@ puts phases on the legs and finds what survives the reduction.
 
 **Reduction with complex legs.** A class vertex with legs `t₁, t₂` (conductances `g₁ = |t₁|`,
 `g₂ = |t₂|`) is eliminated exactly as in `KronSeries`; the reduced coupling is
-`kronC t₁ t₂ = −t₁ t̄₂ / (g₁ + g₂)` (`kronC_real`: for real legs it is `PMAction.KronReduction.kron_two`).
+`kronC t₁ t₂ = −t₁ t̄₂ / (g₁ + g₂)` (`kronC_real`: for real legs it is `E8Action.KronReduction.kron_two`).
 A phase on a class vertex cancels; a phase on a generation vertex is a basis rephasing. On the
 hexagon this leaves one invariant per sector, the **flux** `(−Y₀₁)(−Y₁₂)(−Y₂₀)` (the reduced
 triangle's product of couplings). The CKM phase can only come from fluxes.
 
-**A wall-side leg phase.** `PMAction.GenerationWalls.side` puts each leg of a generation on one
+**A wall-side leg phase.** `E8Action.GenerationWalls.side` puts each leg of a generation on one
 of the two walls: around the hexagon the legs alternate walls. If a leg's phase depends only on
 its wall (`legA`: `u` on one wall, `ū` on the other, moduli free):
 * `flux_cyclic`: the flux is a positive real times `ū⁶`. Each reduced coupling joins a leg on one
@@ -37,7 +37,7 @@ is in the library.
 **The real network shares its zero mode.** `kronLink_zero_mode`: every real-leg reduced link
 annihilates `(1, 1, 1)`, whatever the legs. Two sectors on real legs therefore share that state;
 it is the heaviest state: `σ = 0` is outside `WallSeesaw`'s `Y⁻¹`, but the exact one-flavor light branch
-`(√(y² + 4δ²) − y)/2` (`PMAction.WallSeesaw.light_heavy`, `PMAction.WallDispersion`) decreases in `y`
+`(√(y² + 4δ²) − y)/2` (`E8Action.WallSeesaw.light_heavy`, `E8Action.WallDispersion`) decreases in `y`
 and is largest, `δ`, at `y = 0`; naming it the third generation assumes the zero mode is
 nondegenerate and the generation labels follow the mass order, and it does not mix with the others.
 So the third-generation CKM entries (`|V_ub|`, `|V_cb|`, `|V_td|`, `|V_ts|`) need something that
@@ -49,14 +49,14 @@ uniform moduli in each sector `J = 0`.
 noncomputable section
 namespace PMFlavor.LinkFlux
 open Matrix ComplexConjugate LinkKronComparison
-open PMAction.GenerationWalls (side)
+open E8Action.GenerationWalls (side)
 
 /-- The reduced coupling of two generations through a class vertex with legs `t₁, t₂` of
 conductances `g₁, g₂` (the vertex's own conductance is `g₁ + g₂`). -/
 def kronC (t₁ t₂ : ℂ) (g₁ g₂ : ℝ) : ℂ := -(t₁ * conj t₂) / ((g₁ : ℂ) + g₂)
 
 /-- For real positive legs this is minus the series admittance `g₁g₂/(g₁ + g₂)`, the value of
-`PMAction.KronReduction.kron_two`. -/
+`E8Action.KronReduction.kron_two`. -/
 theorem kronC_real (g₁ g₂ : ℝ) :
     kronC g₁ g₂ g₁ g₂ = ((-(g₁ * g₂ / (g₁ + g₂)) : ℝ) : ℂ) := by
   simp only [kronC, Complex.conj_ofReal]

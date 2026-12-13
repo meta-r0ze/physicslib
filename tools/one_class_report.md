@@ -1,7 +1,7 @@
 # One-class reference node law
 
 Baseline: main `a24a406`. Read AGENTS, SCOPE, KA TODO, tools/node_laws_report,
-PersistenceSelections part 3 and the PMAction overview, NodeLaws, Flavor maps and CKM.
+PersistenceSelections part 3 and the E8Action overview, NodeLaws, Flavor maps and CKM.
 The cheap tests in tools/one_class_tests.py ran before Lean edits. No numbers or orders changed.
 
 ## Premise check
@@ -38,10 +38,10 @@ support are routed/suppressed, and additional routed exchanges cost strictly mor
 
 To turn this into physical singleton selection requires admissible competing suppression
 programs, complete positively priced work and their strict cost comparison. The existing
-PMConstants.ReferenceEconomy model prices reserved carrier types and served sectors; it is
+E8Constants.ReferenceEconomy model prices reserved carrier types and served sectors; it is
 not this class-exchange suppression price without an additional work identification. Shared work or
 candidate restrictions could change that comparison. No invented support-cardinality price
-is substituted for those operations. The PMAction overview now qualifies its selection claim
+is substituted for those operations. The E8Action overview now qualifies its selection claim
 accordingly; the existing robustness/incidence theorems are unchanged.
 
 Robustness alone does not select one class: X=0 admits every u, U=I fixes every phased u, and

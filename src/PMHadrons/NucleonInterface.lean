@@ -1,6 +1,6 @@
 import PMHadrons.NucleonBase
 import PersistenceMechanics.Execution.CompositeExecution
-import PMAction.Execution.MovingRecord
+import E8Action.Execution.MovingRecord
 import PMHadrons.Nucleon
 import PersistenceMechanics.FluxShells
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -29,7 +29,7 @@ an authority: the capacity term came from this instance, not from the paper.
 
 noncomputable section
 namespace PMHadrons.NucleonInterface
-open PMSubstrate.E8Values PMSubstrate.OccupancyCost PMAction.Execution PersistenceMechanics.Execution
+open E8Substrate.E8Values E8Substrate.OccupancyCost E8Action.Execution PersistenceMechanics.Execution
 open PersistenceMechanics.PillarNecessity
 
 /-- The cone's `Delta^2` events are a phase of `Delta` per tick. -/
@@ -59,7 +59,7 @@ Take colour labels in the triality group `ZMod 3` (D4's three carrier classes). 
 for every `g`: for three parts, every shift (`three_parts_total_readable`); for one part, no nonzero
 shift (`one_part_total_unreadable`). A baryon's total colour is readable; a lone quark's is not.
 
-Boundary: a colour singlet sends no mean colour flux across its boundary (PMAction `ColourSinglet`),
+Boundary: a colour singlet sends no mean colour flux across its boundary (E8Action `ColourSinglet`),
 so the incident load is zero and the transfer is admissible for any nonnegative reserve
 (`no_flux_admissible`). -/
 
@@ -153,16 +153,16 @@ binding Protocol `b`, and the interface: additional demand the unserved cone pha
 labels `0, 1, 2` relative to part `0`, no incident flux. `nucleon_persists`: with each part's
 eigenphase within `pi`, a coherent binding, `Delta <= cap + 3 pi` and a nonnegative reserve, the nucleon
 persists, given its whole (the record of its collective coordinates, `w`) persists. With `nucleon_binding_capacity` (any persisting nucleon has `cap > 10 pi`) this brackets
-the binding's capacity. Inputs: the light masses (PMAction TODO, calibration chain), the binding
+the binding's capacity. Inputs: the light masses (E8Action TODO, calibration chain), the binding
 Protocol, the capacity value. -/
 
-open PMAction.Execution.MovingRecord in
+open E8Action.Execution.MovingRecord in
 private theorem three_light_phase_le (q : Fin 3 → LightParams) (τ : ℝ)
     (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi) :
     ∑ i, lightEnergy (q i).ε (q i).m * τ ≤ 3 * Real.pi := by
   simpa using Finset.sum_le_sum (fun i (_ : i ∈ (Finset.univ : Finset (Fin 3))) => hq i)
 
-open PMAction.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
+open E8Action.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
 /-- A conditional nucleon cone allocation. The interface pays only the unmet part of the
 cone phase; under the one-line part bounds this is exactly `Delta - sum demand`.
 The whole record and the relation of this cone allocation to the full mass ledger are inputs. -/
@@ -183,7 +183,7 @@ def nucleon {Q : Type*} (q : Fin 3 → LightParams) (τ : ℝ) (hτ : 0 < τ) (b
       source := 1
       load := 1 }
 
-open PMAction.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
+open E8Action.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
 /-- The parts and additional interface demand book the cone's total phase once. -/
 theorem nucleon_phase_partition {Q : Type*} (q : Fin 3 → LightParams) (τ : ℝ) (hτ : 0 < τ)
     (b : Q) (cap reserve : ℝ) (w : AdmittedExecution ℝ UnitaryProtocol)
@@ -199,7 +199,7 @@ theorem nucleon_phase_partition {Q : Type*} (q : Fin 3 → LightParams) (τ : �
   rw [max_eq_right hnonneg]
   ring
 
-open PMAction.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
+open E8Action.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
 /-- **The nucleon persists** given its parts, a coherent binding and enough capacity. -/
 theorem nucleon_persists {Q : Type*} [ProtocolReading Q] (q : Fin 3 → LightParams) (τ : ℝ)
     (hτ : 0 < τ) (b : Q) (cap reserve : ℝ) (w : AdmittedExecution ℝ UnitaryProtocol)
@@ -207,7 +207,7 @@ theorem nucleon_persists {Q : Type*} [ProtocolReading Q] (q : Fin 3 → LightPar
     (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap + 3 * Real.pi)
     (hr : 0 ≤ reserve) : (nucleon q τ hτ b cap reserve w).Persists := by
   have hpart : ∀ i, ((nucleon q τ hτ b cap reserve w).part i).Persists := fun i =>
-    PMAction.Execution.RestExecution.restExecution_persists _
+    E8Action.Execution.RestExecution.restExecution_persists _
       (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _ (hq i)
   have hphase := nucleon_phase_partition q τ hτ b cap reserve w hq
   refine ⟨hpart, hb, ?_, no_flux_admissible reserve 1 1 hr, hw⟩

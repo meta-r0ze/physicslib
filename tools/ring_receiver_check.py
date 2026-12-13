@@ -8,7 +8,7 @@ from functools import cache
 from itertools import product
 from math import gcd, lcm, log
 
-PERIOD = 43  # PMSubstrate.E8Values.Delta_eq
+PERIOD = 43  # E8Substrate.E8Values.Delta_eq
 PORT_PERIOD = {3: 12, 4: 24, 5: 120}  # RingReceiver.slot_period_three/four/five
 
 

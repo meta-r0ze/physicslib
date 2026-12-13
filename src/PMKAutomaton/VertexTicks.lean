@@ -1,14 +1,14 @@
 import PMKAutomaton.SubstrateSchedule
 import PMKAutomaton.WallRestPhase
 import PersistenceMechanics.StateIdentity
-import PMSubstrate.PersistenceEvents
+import E8Substrate.PersistenceEvents
 import PersistenceMechanics.EventCount
 
 /-!
 # Toll frequency on the refresh's own labels
 
 System 2 prices Toll as the probability that a vertex transition keeps the defect
-(`PMSubstrate.PersistenceEvents.toll_persistence`). Its label spaces are three legs of
+(`E8Substrate.PersistenceEvents.toll_persistence`). Its label spaces are three legs of
 `nodeCapacity = 32` channels, `σ = 5` interaction directions and `R_M = D·Δ = 172` target
 addresses. This module puts the same count on the labels of one record refresh
 (`SubstrateSchedule.Refresh`): 43 ticks, 32 active, each active tick serving one `Service`.
@@ -37,7 +37,7 @@ follows it (`address_follows_refresh`). The keeping filter is then a theorem abo
 
 noncomputable section
 namespace PMKAutomaton.VertexTicks
-open PMSubstrate PMSubstrate.E8Values PMKAutomaton.SubstrateSchedule
+open E8Substrate E8Substrate.E8Values PMKAutomaton.SubstrateSchedule
 open PersistenceMechanics.EventCount
 
 /-- Active ticks of a refresh. -/
@@ -47,7 +47,7 @@ abbrev ActiveTick (R : Refresh) := {s : Fin Delta // s ∈ R.active}
 def tickService (R : Refresh) (t : ActiveTick R) : Service := R.label.symm t
 
 /-- A leg has the System 2 channel count. -/
-theorem service_card : Fintype.card Service = PMSubstrate.E8Values.N := by
+theorem service_card : Fintype.card Service = E8Substrate.E8Values.N := by
   simp only [Service, Fintype.card_prod, Fintype.card_fin, Channels.channel_capacity.1]
   rfl
 
@@ -55,26 +55,26 @@ theorem service_card : Fintype.card Service = PMSubstrate.E8Values.N := by
 tick, so its per-tick frequency is `1/32` for every refresh labelling. -/
 theorem tick_frequency (R : Refresh) (s : Service) :
     prob (Finset.univ.filter fun t : ActiveTick R => tickService R t = s) =
-      1 / (PMSubstrate.E8Values.N : ℝ) := by
+      1 / (E8Substrate.E8Values.N : ℝ) := by
   have hf : (Finset.univ.filter fun t : ActiveTick R => tickService R t = s) = {R.label s} := by
     ext t
     simp [tickService, Equiv.symm_apply_eq]
-  have hc : Fintype.card (ActiveTick R) = PMSubstrate.E8Values.N :=
+  have hc : Fintype.card (ActiveTick R) = E8Substrate.E8Values.N :=
     (Fintype.card_congr R.label).symm.trans service_card
   simp only [prob, hf, Finset.card_singleton, hc, Nat.cast_one]
 
 /-- Vertex configuration on the refresh labels: three legs and an interaction direction. -/
-abbrev Vertex := Service × Service × Service × Fin PMSubstrate.E8Values.sigma
+abbrev Vertex := Service × Service × Service × Fin E8Substrate.E8Values.sigma
 
 /-- Target address: an axis × tick cell. -/
-abbrev Target := Fin PMSubstrate.E8Values.D × Fin Delta
+abbrev Target := Fin E8Substrate.E8Values.D × Fin Delta
 
 theorem vertex_card : Fintype.card Vertex =
     Fintype.card (Fin 32 × Fin 32 × Fin 32 × Fin 5) := by
   simp only [Vertex, Service, Fintype.card_prod, Fintype.card_fin,
-    Channels.channel_capacity.1, PMSubstrate.E8Values.sigma_eq]
+    Channels.channel_capacity.1, E8Substrate.E8Values.sigma_eq]
 
-theorem target_card : Fintype.card Target = PMSubstrate.E8Values.RM := by
+theorem target_card : Fintype.card Target = E8Substrate.E8Values.RM := by
   simp only [Target, Fintype.card_prod, Fintype.card_fin]
   rfl
 
@@ -82,13 +82,13 @@ theorem target_card : Fintype.card Target = PMSubstrate.E8Values.RM := by
 def orient (s : Service) : Finset Service :=
   Finset.univ.image fun a : Fin 2 => (s.1, a, s.2.2)
 
-theorem orient_card (s : Service) : (orient s).card = PMSubstrate.E8Values.chi := by
+theorem orient_card (s : Service) : (orient s).card = E8Substrate.E8Values.chi := by
   unfold orient
   have hinj : Function.Injective fun a : Fin 2 => ((s.1, a, s.2.2) : Service) := by
     intro a b h
     exact congrArg (fun x : Service => x.2.1) h
   rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin,
-    PMSubstrate.E8Values.chi_eq]
+    E8Substrate.E8Values.chi_eq]
 
 /-- Configurations that keep the defect relative to a reference: two legs and the direction
 return, the third leg carries either orientation. -/
@@ -99,7 +99,7 @@ theorem keep_prob (r : Vertex) :
     prob (keep r) = 2 / ((32 : ℝ) ^ 3 * 5) := by
   have hk : (keep r).card = 2 := by
     simp only [keep, Finset.card_product, Finset.card_singleton, orient_card,
-      PMSubstrate.E8Values.chi_eq, one_mul, mul_one]
+      E8Substrate.E8Values.chi_eq, one_mul, mul_one]
   have hv : Fintype.card Vertex = 32 ^ 3 * 5 := by rw [vertex_card]; simp
   simp only [prob, hk, hv]
   norm_num
@@ -107,7 +107,7 @@ theorem keep_prob (r : Vertex) :
 /-- **Toll on the refresh labels.** For any reference and any injective embedding of the `σ`
 directions into the target cells, `tollTerm` is the keeping probability times the non-aliased
 fraction. -/
-theorem record_toll (r : Vertex) (e : Fin PMSubstrate.E8Values.sigma → Target)
+theorem record_toll (r : Vertex) (e : Fin E8Substrate.E8Values.sigma → Target)
     (he : Function.Injective e) :
     tollTerm baseline = prob (keep r) * prob (Finset.univ \ Finset.univ.image e) := by
   have hs : (Finset.univ \ Finset.univ.image e).card = 167 := by
@@ -217,7 +217,7 @@ theorem recordKeep_prob (r : Vertex) : prob (recordKeep r) = 2 / ((32 : ℝ) ^ 3
 
 /-- **Toll from the record's update.** `tollTerm` is the probability of the record's valid returns
 times the non-aliased fraction. -/
-theorem toll_from_update (r : Vertex) (e : Fin PMSubstrate.E8Values.sigma → Target)
+theorem toll_from_update (r : Vertex) (e : Fin E8Substrate.E8Values.sigma → Target)
     (he : Function.Injective e) :
     tollTerm baseline = prob (recordKeep r) * prob (Finset.univ \ Finset.univ.image e) := by
   rw [recordKeep_prob, ← keep_prob r]
@@ -225,14 +225,14 @@ theorem toll_from_update (r : Vertex) (e : Fin PMSubstrate.E8Values.sigma → Ta
 
 /-- The interaction directions: the tick's three direction factors and the boundary sphere's two
 coordinates. -/
-theorem direction_card : Fintype.card (Fin 3 ⊕ Fin 2) = PMSubstrate.E8Values.sigma := by
-  rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_fin, PMSubstrate.E8Values.sigma_eq]
+theorem direction_card : Fintype.card (Fin 3 ⊕ Fin 2) = E8Substrate.E8Values.sigma := by
+  rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_fin, E8Substrate.E8Values.sigma_eq]
 
 /-- The residual target cells: those the record's `σ` embedded addresses leave free. -/
-abbrev Residual (e : Fin PMSubstrate.E8Values.sigma → Target) :=
+abbrev Residual (e : Fin E8Substrate.E8Values.sigma → Target) :=
   {t : Target // t ∉ Finset.univ.image e}
 
-theorem residual_card (e : Fin PMSubstrate.E8Values.sigma → Target) (he : Function.Injective e) :
+theorem residual_card (e : Fin E8Substrate.E8Values.sigma → Target) (he : Function.Injective e) :
     Fintype.card (Residual e) = 167 := by
   rw [Fintype.card_subtype]
   have h : (Finset.univ.filter fun t : Target => t ∉ Finset.univ.image e) =
@@ -244,7 +244,7 @@ theorem residual_card (e : Fin PMSubstrate.E8Values.sigma → Target) (he : Func
 
 /-- **Protocol from the record's update.** The update is a function: a configuration has one
 successor among the residual cells, and its frequency is `1/167 = −protocolTerm`. -/
-theorem record_protocol (e : Fin PMSubstrate.E8Values.sigma → Target) (he : Function.Injective e)
+theorem record_protocol (e : Fin E8Substrate.E8Values.sigma → Target) (he : Function.Injective e)
     {X : Type*} (succ : X → Residual e) (x : X) :
     -protocolTerm baseline = prob ({succ x} : Finset (Residual e)) := by
   simp only [prob, Finset.card_singleton, residual_card e he]
@@ -255,7 +255,7 @@ theorem record_protocol (e : Fin PMSubstrate.E8Values.sigma → Target) (he : Fu
 A leg is the service of an active tick; what the record observes locally about it is whether its
 slot is served (`legObs`). That is one bit, and both values occur in every refresh (32 active, 11
 idle; `record_leg_binary`). On one-bit legs a symmetric reversible two-leg update cannot couple the
-legs and a three-leg update can (`PMSubstrate.Arity`); Economy takes three (`record_three_legs`). -/
+legs and a three-leg update can (`E8Substrate.Arity`); Economy takes three (`record_three_legs`). -/
 
 /-- The record's local observation of a leg: is its slot served. -/
 def legObs (R : Refresh) (t : Fin Delta) : Bool := decide (t ∈ R.active)
