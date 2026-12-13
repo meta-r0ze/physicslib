@@ -9,7 +9,7 @@ The finite word table is in ClockSymmetryFrames.
 -/
 noncomputable section
 namespace ParticleSubstrate.ClockSymmetry
-open Matrix E8Substrate.Lattices ParticleSubstrate.ClockRing ParticleSubstrate.ClockAlignment
+open Matrix E8Substrate.Lattices ParticleSubstrate.ClockRing E8Action.ClockAlignment
 
 def generatorRootVectors : Fin 6 → V :=
   ![![0,0,0,0,0,0,0,-1],

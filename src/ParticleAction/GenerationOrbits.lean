@@ -52,7 +52,7 @@ using cv still impose different symmetry conditions.
 noncomputable section
 namespace ParticleAction.GenerationOrbits
 open E8Substrate (Generation)
-open ParticleSubstrate.ClockRing ParticleSubstrate.ClockAlignment
+open ParticleSubstrate.ClockRing E8Action.ClockAlignment
 open ParticleSubstrate.ClockTickWeights E8Substrate.Lattices
 open ParticleAction.ClockWalk ParticleAction.EPLabelGen
 open E8Constants.ProgramClasses E8Constants.PacketGaugeActions

@@ -1,4 +1,4 @@
-import PMHadronsDecay.NeutronPrediction
+import HadronsTransitions.NeutronPrediction
 import PMAtoms.AlphaPersistence
 import E8Substrate.Impedance
 import Mathlib.Tactic
@@ -28,8 +28,8 @@ credit spread over the `Δ` clock slots) with different credits:
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction PMHadrons
-open PMHadrons PMHadronsDecay
+open ParticleAction HadronsSubstrate
+open HadronsSubstrate HadronsTransitions
 
 /-! ## The f-vector of the packing complex -/
 

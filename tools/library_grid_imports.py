@@ -103,7 +103,7 @@ VacancyProjection WalkCharge WalkCovariance WalkSpinTransport WireReferenceCost 
 """.split())
 EP_NODE_TRANS = {"FinalChannels"}
 
-# PMHadrons: the composite frame is substrate; mass/ledger/residual modules are
+# HadronsSubstrate: the composite frame is substrate; mass/ledger/residual modules are
 # constants; interface/execution/selection modules are action.
 HADRON_CONST = set("""
 ColemanGlashow CompositeMasses HadronForm HadronRest MagneticShare MesonLines MesonMasses
@@ -155,9 +155,9 @@ LIB_PRIMARY = {
     "ParticleConstants": "Node.Constants",
     "ParticleTransitions": "Node.Transitions",
     "PMFlavor": "Node.Transitions",
-    "PMHadronConstants": "Hadron.Constants",
-    "PMHadrons": "Hadron.Substrate",
-    "PMHadronsDecay": "Hadron.Transitions",
+    "HadronConstants": "Hadron.Constants",
+    "HadronsSubstrate": "Hadron.Substrate",
+    "HadronsTransitions": "Hadron.Transitions",
 }
 KA_ALLOWED = {"Node.Substrate", "Node.Action"}
 
@@ -246,9 +246,9 @@ def assign(mod: str) -> str:
         return "Node.Constants"
     if lib == "ParticleTransitions" or lib == "PMFlavor":
         return "Node.Transitions"
-    if lib == "PMHadronConstants":
+    if lib == "HadronConstants":
         return "Hadron.Constants"
-    if lib == "PMHadrons":
+    if lib == "HadronsSubstrate":
         if s in HADRON_CONST:
             return "Hadron.Constants"
         if s in HADRON_ACTION:
@@ -256,7 +256,7 @@ def assign(mod: str) -> str:
         if s in HADRON_SUBSTRATE:
             return "Hadron.Substrate"
         return "Hadron.Substrate"
-    if lib == "PMHadronsDecay":
+    if lib == "HadronsTransitions":
         return "Hadron.Transitions"
     if lib == "PMAtoms":
         if s in ATOMS_NO_CELL:

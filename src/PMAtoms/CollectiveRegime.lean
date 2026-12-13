@@ -13,7 +13,7 @@ persists only if no allowed channel lowers the collective mass.
 -/
 
 namespace PMAtoms
-open ParticleAction PMHadrons
+open ParticleAction HadronsSubstrate
 
 /-- A collective exit channel with its mass and barrier. -/
 structure CollectiveChannel where

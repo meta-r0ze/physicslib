@@ -52,8 +52,8 @@ def triplet(i,j):
 
 def main():
     allmods={'.'.join(p.relative_to(REPO/'src').with_suffix('').parts)
-             for root in ('PMHadrons','PMHadronConstants') for p in (REPO/'src'/root).glob('*.lean')}
-    c=closure(['PMHadrons','PMHadronConstants'])
+             for root in ('HadronsSubstrate','HadronConstants') for p in (REPO/'src'/root).glob('*.lean')}
+    c=closure(['HadronsSubstrate','HadronConstants'])
     p12,p23,p13=triplet(0,1),triplet(1,2),triplet(0,2)
     a,b=mm(p12,p23),mm(p23,p12)
     comm=[[a[i][j]-b[i][j] for j in range(8)] for i in range(8)]

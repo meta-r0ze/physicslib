@@ -33,7 +33,7 @@ its own docstring and declarations identify another slot or level. In particular
   modules remain E8 Action;
 - catalogue and label modules in `ParticleAction` are Node Substrate, while
   its protocols, walks, records, readouts and flag/rate machinery are Node Action;
-- the mass/ledger/residual modules in `PMHadrons` are Hadron Constants, its
+- the mass/ledger/residual modules in `HadronsSubstrate` are Hadron Constants, its
   interface/execution/selection modules are Hadron Action, and its catalogue
   objects are Hadron Substrate;
 - `E8Constants` stays in E8 Constants as proposed. Several of its modules are
@@ -82,11 +82,11 @@ Full per-module classification is **Appendix A**. Summary:
 | --- | ---: | --- | --- |
 | `E8Action` | 121 | Node Action 106; Node Substrate 8; Hadron Substrate 3; Hadron Action 2; Hadron Constants 1; No cell 1 | `NodeAmplitude`, `NodeElimination`, `ReferenceRouting`, `DomainWall`, `LightSpectrum`, `WallRest`; `GenerationEncoding`; `ColourSinglet`/`SingletJunction`/`PairSpin`; `ConfinedCarrier`/`ConfinedWalk`; `PairSubRecord`; `AppendixChecks` |
 | `ParticleAction` | 58 | Node Action 50; Node Constants 7; Node Transitions 1 | `ProtocolDynamics`, `WireSchedule`, `HeavyFlipControl`, `WalkCovariance`, `VacancyProjection`; `SharedUnits`, `TierLedger`, `ChannelParticleLedger`; `FinalChannels` |
-| `PMHadrons` | 16 | Hadron Constants 11; Hadron Action 5 | `CompositeMasses`, `HadronRest`, `MesonMasses`, `NucleonLedger`, `Values`; `ClosedHold`, `NucleonInterface`, `Occupancy`, `SpinFlip` |
+| `HadronsSubstrate` | 16 | Hadron Constants 11; Hadron Action 5 | `CompositeMasses`, `HadronRest`, `MesonMasses`, `NucleonLedger`, `Values`; `ClosedHold`, `NucleonInterface`, `Occupancy`, `SpinFlip` |
 | `ParticleSubstrate` | 13 | Node Constants 10; E8 Action 3 | `LineCount`, `SectorPillars`, `SectorToll`, `Interface`, `Components`; `ClockAlignment`, `AlignedSectors`, `ClockPlaneProjection` |
 
 `E8Substrate`, `E8Constants`, `ParticleConstants`, `ParticleTransitions`,
-`PMFlavor`, `PMHadronConstants` and `PMHadronsDecay` have no module-level cell
+`PMFlavor`, `HadronConstants` and `HadronsTransitions` have no module-level cell
 mismatch under the stated mapping.
 
 ### No cell
@@ -171,12 +171,12 @@ No single linear order exists for these sets. The shortest two-way witnesses are
 - **Node Constants ↔ Node Action.** `ParticleAction.ChannelParticleLedger`
   imports `ParticleAction.SubstrateFinalStates`; `ControlledGluedRegister`
   imports `ParticleSubstrate.Interface`.
-- **Hadron Substrate ↔ Hadron Constants.** `PMHadrons.Particle` imports
-  `PMHadrons.MesonMasses`; `PMHadrons.HadronForm` (Constants) imports
-  `PMHadrons.Composite` (Substrate). `E8Action.PairSubRecord` (Constants) imports
+- **Hadron Substrate ↔ Hadron Constants.** `HadronsSubstrate.Particle` imports
+  `HadronsSubstrate.MesonMasses`; `HadronsSubstrate.HadronForm` (Constants) imports
+  `HadronsSubstrate.Composite` (Substrate). `E8Action.PairSubRecord` (Constants) imports
   `E8Action.PairSpin` (Substrate).
-- **Hadron Action ↔ Hadron Constants.** `PMHadrons.NucleonLedger` (Constants)
-  imports `PMHadrons.ClosedHold` and `NucleonInterface` (Action); the interface and
+- **Hadron Action ↔ Hadron Constants.** `HadronsSubstrate.NucleonLedger` (Constants)
+  imports `HadronsSubstrate.ClosedHold` and `NucleonInterface` (Action); the interface and
   occupancy modules import the mass ledgers.
 - **Nucleus Constants ↔ Nucleus Substrate.** `NuclearBinding` imports
   `NuclearGraph`; `NuclearCoordination` and `NuclearFolding` import
@@ -231,7 +231,7 @@ The literal empty cells of the proposal are:
 | Proposed cell | Status in this audit | Open TODO items that live there |
 | --- | --- | --- |
 | `E8.Transitions` | Empty: no module and no proposed transitions library. | None. E8 vacuum transitions are not a paper layer. |
-| `Hadron.Action` | **Not physically empty**, but the proposal gives it no library. The audit finds 7 modules (`E8Action.ConfinedCarrier`, `ConfinedWalk`; `PMHadrons.ClosedHold`, `EventPassages`, `NucleonInterface`, `Occupancy`, `SpinFlip`). | PMHadrons TODO §1 (whole, common refresh, operational price), §2 (joint spin/levels/occupation), §4 (closure, reference, binding), §6 (probes/channels/downstream); E8Action TODO “pair-flip occupation reading”; PMHadronConstants TODO §3 (Toll/Governor dynamics) feeds it. |
+| `Hadron.Action` | **Not physically empty**, but the proposal gives it no library. The audit finds 7 modules (`E8Action.ConfinedCarrier`, `ConfinedWalk`; `HadronsSubstrate.ClosedHold`, `EventPassages`, `NucleonInterface`, `Occupancy`, `SpinFlip`). | HadronsSubstrate TODO §1 (whole, common refresh, operational price), §2 (joint spin/levels/occupation), §4 (closure, reference, binding), §6 (probes/channels/downstream); E8Action TODO “pair-flip occupation reading”; HadronConstants TODO §3 (Toll/Governor dynamics) feeds it. |
 
 The PMAtoms split is not empty, but several cells are thin. Open PMAtoms items by
 cell:
@@ -276,23 +276,23 @@ Counterexamples, not bent to fit:
    34 reverse edges. `CarrierAmplitude` reads `WeakVertex`; `ClockWalk` reads
    `ClockSites`; protocol modules read catalogue records. A separate Node-Substrate
    catalogue library would import the action library and be imported by it.
-4. **`PMHadrons` is not substrate.** 11 modules are Hadron Constants and 5 are
+4. **`HadronsSubstrate` is not substrate.** 11 modules are Hadron Constants and 5 are
    Hadron Action. `Particle` imports `MesonMasses` and `CompositeMasses`;
    `HadronForm` imports `Composite`; `NucleonLedger` imports `ClosedHold` and
    `NucleonInterface`. Substrate and Constants import both ways, so splitting
-   PMHadrons creates a cell cycle even without moving `PairSubRecord`.
+   HadronsSubstrate creates a cell cycle even without moving `PairSubRecord`.
 5. **`PMAtoms` does not split cleanly into nucleus and atom.** Nucleus
    Constants/Substrate import both ways; Nucleus Action/Transitions import both
    ways; Atom Substrate imports Atom Action and Atom Constants, and Action imports
    Substrate. `SystemTower`, `E8AtomValues`, `Invariants` and `Values` span more
    than one cell. `CertifiedNumerics`, `System` and `Values` have no cell.
 6. **`Hadron.Action` is already populated.** The proposed missing cell is filled
-   by `E8Action.ConfinedCarrier`/`ConfinedWalk` and five `PMHadrons` modules. The
+   by `E8Action.ConfinedCarrier`/`ConfinedWalk` and five `HadronsSubstrate` modules. The
    absence is a library-assignment artifact, not a missing physics layer.
 7. **Several proposal-external modules are genuinely shared.**
    `E8Action.ColourSinglet`, `SingletJunction`, `PairSpin` and
    `ConfinedCarrier`/`ConfinedWalk` are hadron constructs in the E8-Action
-   library; `ParticleSubstrate.ClockAlignment`/`AlignedSectors`/`ClockPlaneProjection`
+   library; `E8Action.ClockAlignment`/`AlignedSectors`/`ClockPlaneProjection`
    are E8 alignment constructs in the Node-Substrate library.
 
 The pattern would hold only after a prior refactor that resolves the two SCCs,
@@ -307,7 +307,7 @@ the cycles above:
 
 - moving KA `Machine` to Node Action breaks E8 Action/Constants → Node Action;
 - moving PMA node modules to Node Action breaks Node Action → E8 Action;
-- moving PMHadrons ledgers to Hadron Constants breaks both Hadron
+- moving HadronsSubstrate ledgers to Hadron Constants breaks both Hadron
   Substrate/Constants directions;
 - splitting PMAtoms by level breaks Nucleus and Atom slot SCCs;
 - moving `Values`/`System`/`SystemTower` produces cross-level façade edges.
@@ -582,7 +582,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `E8Action.ReferenceLegSymmetry` | `Node.Action` | library-cell mismatch | A reference-conditioned leg response cannot tell the two light classes apart Task: find a wall-side magnitude asymmetry between the two light classes `s`, `c` Candidate: price a... |
 | `E8Action.ReferenceNode` | `Node.Action` | library-cell mismatch | Reference-node class incidence and conditional star admittance `restoring_two_classes` and `direct_three_classes` count classes reached under the supplied wall-incidence convent... |
 | `E8Action.ReferenceNodeBoundary` | `Node.Action` | library-cell mismatch | The restoring node's boundary: floating spectators versus a host load This is the scalar, conserving, zero-energy network of `ReferenceNode`. |
-| `E8Action.ReferenceRouting` | `Node.Action` | library-cell mismatch | Node routing from the reference's class `ParticleSubstrate.NodeBoundary.inCycle_iff` split the three generation transfers (one in-cycle, two node crossings) with the protocols' lepto... |
+| `E8Action.ReferenceRouting` | `Node.Action` | library-cell mismatch | Node routing from the reference's class `ParticleAction.NodeBoundary.inCycle_iff` split the three generation transfers (one in-cycle, two node crossings) with the protocols' lepto... |
 | `E8Action.ReferenceSelection` | `Node.Action` | library-cell mismatch | Selection and supply contracts for the reference This module collects selection and maintenance results for the supplied native reference protocol. |
 | `E8Action.ReferenceWallFactorization` | `Node.Action` | library-cell mismatch | Factorization of the light block with no reference-wall detuning `E8Action.ReferenceDetuning.stationary_iff`: the reference background, on the second wall, is a stationary zero... |
 | `E8Action.ReferenceWallRotation` | `Node.Action` | library-cell mismatch | On the reference's wall the persistence rotation is suppressed by the hierarchy `ReferenceWallFactorization`: the light mass is `M = D_R X`, `D_R = diag(d)` (the reference-wall... |
@@ -726,7 +726,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMAtoms.NuclearShells` | `Nucleus.Substrate` | — | Nuclear magic numbers from E8 The standard spherical magic numbers and the actinide deformed closures all have E8 expressions: `2=χ`, `8=Dχ`, `20=Dσ`, `28=D(σ+χ)`, `50=χσ²`, `82... |
 | `PMAtoms.NuclearTopology` | `Nucleus.Substrate` | — | Closed persistence selects the cycle A persistent closed system has no dangling ends: every nucleon keeps at least two links. |
 | `PMAtoms.Nucleus` | `Nucleus.Substrate` | — | Nuclear ledger: which `(Z, N)` combinations the substrate rules allow A nucleus is a ledger of `Z` protons and `N` neutrons. |
-| `PMAtoms.NucleusInterface` | `Nucleus.Action` | — | The nucleus as a composite: `A` nucleon records, three nested systems The nucleus is the second level of the tower (nucleon → nucleus → atom) and is read the way `PMHadrons.Nucl... |
+| `PMAtoms.NucleusInterface` | `Nucleus.Action` | — | The nucleus as a composite: `A` nucleon records, three nested systems The nucleus is the second level of the tower (nucleon → nucleus → atom) and is read the way `HadronsSubstrate.Nucl... |
 | `PMAtoms.PeriodicTable` | `Atom.Substrate` | — | The periodic table from the E8 shell capacities The shapes of the periodic table follow from the Aufbau order and the E8 subshell capacities `2(2ℓ+1)` (`PMAtoms.Shells`). |
 | `PMAtoms.PersistenceComplex` | `Nucleus.Constants` | — | The nucleus as one persistence complex The packing, closure and alpha layers of the nuclear ledger were built as separate formulas. |
 | `PMAtoms.PersistenceRate` | `Nucleus.Action` | — | Persistence as “the system keeps going” A system has a finite list of decay-channel hazards. |
@@ -757,7 +757,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `E8Constants.Bulk` | `E8.Constants` | — | Bulk propagation Composition fixes the attenuation law after a per-step survival probability has been specified. |
 | `E8Constants.CarrierActions` | `E8.Constants` | — | Actual finite carrier operations behind two representation columns. |
 | `E8Constants.CarrierChannels` | `E8.Constants` | — | The 16 channels as carriers: left/right role, internal axis and sign `E8Constants.CarrierRepresentation` builds the channel content from carriers. |
-| `E8Constants.CarrierDirectionRegister` | `E8.Constants` | — | Canonical carrier direction register Moved from PMHadronConstants.StrangeCarrier so elementary carriers and composites use one definition. |
+| `E8Constants.CarrierDirectionRegister` | `E8.Constants` | — | Canonical carrier direction register Moved from HadronConstants.StrangeCarrier so elementary carriers and composites use one definition. |
 | `E8Constants.CarrierImplementation` | `E8.Constants` | — | A finite register realization of the carrier actions. |
 | `E8Constants.CarrierPhaseComparison` | `E8.Constants` | — | The marker-free comparison identity on the actual packet permutations Weak sign exchange and colour-axis exchange are involutions on the existing packet. |
 | `E8Constants.CarrierPhaseResponse` | `E8.Constants` | — | Hypercharge-sensitive carrier readout. |
@@ -1123,7 +1123,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `ParticleConstants.SharedFlip` | `Node.Constants` | — | Shared flip: the typed placement does not force a shared rate The bare other-wall beta matrix has the type-blind lift `TypedModes.onSites`. |
 | `ParticleConstants.SupportDimension` | `Node.Constants` | — | Geometric support typing: exclusions are not occupation laws DerivedParameters proves q=1, configDim(D,q)=(D-q)+2 and the spherical boundary's Euler characteristic chi. |
 | `ParticleConstants.TierTwoGap` | `Node.Constants` | — | A has no fresh tier-two coordinate The coordinates first regulated at tier two are the boundary family, which C owns, so A adds no fresh coordinate at tier two (`A_has_no_fresh_... |
-| `ParticleConstants.TopReading` | `Node.Constants` | — | The top is read on its own, not through colour A colour record is read only through the colour channel (`ReadoutScale`): colour reads it by binding lines (PMHadrons `MesonLines`... |
+| `ParticleConstants.TopReading` | `Node.Constants` | — | The top is read on its own, not through colour A colour record is read only through the colour channel (`ReadoutScale`): colour reads it by binding lines (HadronsSubstrate `MesonLines`... |
 | `ParticleConstants.TopReserve` | `Node.Constants` | — | The t row's reserve: the cells of the colour read that never completes (candidate) The t row is at the budget level, `m_t = y v/√2`, with `y² = T` the transmitted share of the i... |
 | `ParticleConstants.TopScreening` | `Node.Constants` | — | The t row's custodial term in the W and Z masses The W and Z masses obey the tree relation divided by `1 − Δr` (E8Constants `WZOnShell`), with `Δr = Δα − (c²/s²) Δρ + remainder`. |
 | `ParticleConstants.UnitSubsumption` | `Node.Constants` | — | The record's unit `ConfigurationImpliesExistence`: a record that returns its configuration persists, so its unit is not paid again. |
@@ -1212,73 +1212,73 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMFlavor.Wolfenstein` | `Node.Transitions` | — | Wolfenstein parameters of the geometric CKM matrix Note (2026-11-16). |
 | `PMFlavor.WolfensteinBar` | `Node.Transitions` | — | The barred Wolfenstein parameters `ρ̄`, `η̄` (the PDG definition), and a tight `A` `Wolfenstein.wRho`, `wEta` are the paper's `ρ + iη = conj(V_ub)/(Aλ³)`, the *unbarred* pair. |
 | `PMFlavor.WolfensteinOctant` | `Node.Transitions` | — | The octant the supplied mixing angles actually lie in `FlavorInvariants` exposed the paper's claim that geometric running "resolves the apparent octant anomaly" as having no Lea... |
-| `PMHadronConstants` | `Outside.root` | — | PMHadronConstants Per-line and per-part hadron constants, defined before any composite: one line, one cell's upkeep, the strange step, the channel shares and singlet reference s... |
-| `PMHadronConstants.AxialCount` | `Hadron.Constants` | — | Construction (step 1 of `g_A`). |
-| `PMHadronConstants.ChannelShares` | `Hadron.Constants` | — | Shares over the type-preserving quark channels The 14 type-preserving quark channels are derived in Flavor: 6 colour carriers plus 8 spinor carriers (`quarkChannels_count`). |
-| `PMHadronConstants.SingletReference` | `Hadron.Constants` | — | The singlet reference share A closed composite is a colour singlet, and colour is read only through a reference (KA `ColourMap`). |
-| `PMHadronConstants.SpinFlavor` | `Hadron.Constants` | — | Construction. |
-| `PMHadronConstants.StrangeCarrier` | `Hadron.Constants` | — | Direction-register counts and a proposed meson cell coefficient `lineFootprint_eq` counts the image of an injective placement of `directions` labels. |
-| `PMHadronConstants.StrongDressing` | `Hadron.Constants` | — | Strong dressing of the tau hadronic width The inclusive massless quark-pair rate at the tau mass is `h = S_EW (1 + δ_QCD)`, `δ_QCD = Σ c_n a^n`, `a = α_s^(3)(m_τ)/π`. |
-| `PMHadronConstants.TollGovernor` | `Hadron.Constants` | — | Boundary weights and uniform cycle shares used by composite proposals This module reuses the substrate Toll event's finite cardinality/weight and a uniform cycle-credit identity. |
-| `PMHadronConstants.Units` | `Hadron.Constants` | — | Per-line and per-part units The constants defined before any composite: one line, one cell's upkeep, the proposed strange step and the singlet reference share. |
-| `PMHadrons` | `Outside.root` | — | PMHadrons The hadron level of the system tower: quark composites (the nucleons and the light mesons), their mass ledgers (`CompositeMasses`, `MesonMasses`), composite states, oc... |
-| `PMHadrons.ChannelClass` | `Hadron.Substrate` | — | The first open channel's class, read from labels A lighter cohort with the same conserved labels is an allowed kinematic comparison, not by itself a proof of failure of a specif... |
-| `PMHadrons.ClosedHold` | `Hadron.Action` | library-cell mismatch | The closed hold: tier-indexed regulation and the one-cycle area cone This module gives the composite its own FC `SupportRule` instance. |
-| `PMHadrons.ColemanGlashow` | `Hadron.Constants` | library-cell mismatch | Coleman–Glashow holds for every one-body plus pairwise rule The isospin test of PMHadrons TODO §2: `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data `6.85` against `6.79` MeV). |
-| `PMHadrons.Composite` | `Hadron.Substrate` | — | Composites on the EP catalogue A composite is a list of EP catalogue objects, its constituents (`Composite`). |
-| `PMHadrons.CompositeMasses` | `Hadron.Constants` | library-cell mismatch | Composite masses: the occupancy cost of a persistent carrier cohort Status: proposed ledgers (`M`). |
-| `PMHadrons.EventPassages` | `Hadron.Action` | library-cell mismatch | An event on a coloured constituent moves two records PMFlavor reads a path conductance `G` as a quark amplitude and a lepton probability (`PMFlavor.ConductionRule.readout`), and... |
-| `PMHadrons.HadronForm` | `Hadron.Constants` | library-cell mismatch | The hadron template's switches, read from the composite The proposed general form: the supplied mass ledger is decomposed into a hold and residual terms switched on by catalogue... |
-| `PMHadrons.HadronRest` | `Hadron.Constants` | library-cell mismatch | Six proposed composite rests in one coefficient structure Every proposed composite ledger is `template x + (rest x).value` (`HadronForm`). |
-| `PMHadrons.MagneticShare` | `Hadron.Constants` | library-cell mismatch | Magnetic moments: each part read at its share of the whole An external probe (a magnetic field) reaches a composite through its interface (Impedance Matching). |
-| `PMHadrons.MesonLines` | `Hadron.Constants` | library-cell mismatch | Hadrons as lines: what a cell budget counts At the physical tick one line holds at most `pi Delta` (about `135.09`) electron masses (E8Action `ModeRecord.single_line_iff`); a ma... |
-| `PMHadrons.MesonMasses` | `Hadron.Constants` | library-cell mismatch | Meson masses as whole cell budgets Status: proposed ledgers (`M`), as in `CompositeMasses`: the cell form is proved, the rest terms are not derived. |
-| `PMHadrons.Nucleon` | `Hadron.Substrate` | — | What a proton system and a neutron system are A nucleon is assembled from the substrate, not asserted: take the three colour axes that survive after singling out the lepton axis... |
-| `PMHadrons.NucleonBase` | `Hadron.Constants` | library-cell mismatch | The proposed nucleon base and a causal-cone count The scalar `Delta^2` equals the number of integer events in the supplied one-cycle causal cone. |
-| `PMHadrons.NucleonInterface` | `Hadron.Action` | library-cell mismatch | The nucleon as a composite: its binding holds its own lines The nucleon holds the `Delta^2` events of the causal cone (`NucleonBase.causalCone_eq_sq`). |
-| `PMHadrons.NucleonLedger` | `Hadron.Constants` | library-cell mismatch | The nucleon ledger by the three nested systems A nucleon is a `PersistenceMechanics.Execution.CompositeExecution` (`NucleonInterface.nucleon`): parts, an interface under Paper I... |
-| `PMHadrons.Occupancy` | `Hadron.Action` | library-cell mismatch | Composite occupancy: the minimum room a persistent configuration holds On E8 a composite is a cohort of elementary carriers placed on substrate cells. |
-| `PMHadrons.Particle` | `Hadron.Substrate` | — | Composite particles: what persists, and what decays This is the generic decay ledger above `Nucleon`/`Nucleus`/`Atom`. |
-| `PMHadrons.SpinFlavorMasses` | `Hadron.Constants` | library-cell mismatch | Margin signs from the composite masses The two mass comparisons split from the spin-flavor coefficients: the neutron lies above `p + e`, and the charged pion above the muon. |
-| `PMHadrons.SpinFlip` | `Hadron.Action` | library-cell mismatch | The light hadron spectrum from the pair spin price E8Action `PairSubRecord`: a pair's spin pattern is priced per unit `σᵢ·σⱼ` at one line per colour state over four (`unitPrice`... |
-| `PMHadrons.Values` | `Hadron.Constants` | library-cell mismatch | PMHadrons canonical values Single import for the hadron-level values (masses, radius, emission weight) that `PMHadronsDecay`, `PMAtoms` and `e8p` use. |
-| `PMHadronsDecay` | `Outside.root` | — | PMHadronsDecay Hadron decays: the neutron, pion and kaon widths and lifetimes, their channels, emission and matrix elements, on the masses of `PMHadrons`. |
-| `PMHadronsDecay.BetaCalibration` | `Hadron.Transitions` | — | Experimental/candidate module. |
-| `PMHadronsDecay.BoundStateOverlap` | `Hadron.Transitions` | — | Bound-state overlap interface. |
-| `PMHadronsDecay.ChannelMap` | `Hadron.Transitions` | — | The Map slot of a charged-current channel is `G ^ n` `PersistenceMechanics.Decay.DecayChannel` puts the overlap of the conserved identity between parent and products in its Map... |
-| `PMHadronsDecay.ChargedCurrentRate` | `Hadron.Transitions` | — | One charged-current normalization for the meson rates Counting each factor once, the inclusive muonic width of a charged meson is `Γ(P → μν(γ)) = G_F² \|q V\|² f_P² m_P m_μ² (1 −... |
-| `PMHadronsDecay.CompositePhaseSpace` | `Hadron.Transitions` | — | Composite two-body phase space. |
-| `PMHadronsDecay.CubeScales` | `Hadron.Transitions` | — | Two `3×3×3` cubes: the carrier cube and the lepton cube Two readings use `MinimalCube`'s `3×3×3` cube: * the lepton (final-state) cube of the neutron's spectral channel (`Neutro... |
-| `PMHadronsDecay.Emission` | `Hadron.Transitions` | — | The composite emission overlap and width A composite's decay is a boundary transition (`TollGovernor`): it sheds a carrier through its boundary. |
-| `PMHadronsDecay.EmissionScale` | `Hadron.Transitions` | — | The emission scale: uniform configuration, and a no-go The composite's emission configuration is the persistence-selected uniform state over its emission mode space (`Persistenc... |
-| `PMHadronsDecay.EmissionSpace` | `Hadron.Transitions` | — | Construction (step 1 of the emission space). |
-| `PMHadronsDecay.HadronicMatrixElement` | `Hadron.Transitions` | — | Hadronic matrix-element interface. |
-| `PMHadronsDecay.KaonPionRatio` | `Hadron.Transitions` | — | Comparison / structural. |
-| `PMHadronsDecay.KaonSemileptonic` | `Hadron.Transitions` | — | Leading-order `K_ℓ3` (`K⁺ → π⁰ ℓ⁺ ν`) width The semileptonic kaon modes are not blocked by a bound-state wavefunction at leading order. |
-| `PMHadronsDecay.KaonTransition` | `Hadron.Transitions` | — | K⁺ → e⁺ν as a transition between admitted executions The same shape as π⁺ → e⁺ν (`PionTransition`): `before` the K⁺ composite (seven lines and one binding line, PMHadrons `Meson... |
-| `PMHadronsDecay.KaonWidth` | `Hadron.Transitions` | — | Comparison / structural. |
-| `PMHadronsDecay.MesonFiniteChannels` | `Hadron.Transitions` | — | Experimental/candidate module. |
-| `PMHadronsDecay.NeutralPionWidth` | `Hadron.Transitions` | — | Comparison / E8-input check. |
-| `PMHadronsDecay.NeutronContinuum` | `Hadron.Transitions` | — | Candidate (the neutron's E8 template on the continuum route). |
-| `PMHadronsDecay.NeutronPrediction` | `Hadron.Transitions` | — | Experimental/candidate module. |
-| `PMHadronsDecay.NeutronTransition` | `Hadron.Transitions` | — | Neutron decay as a transition between admitted executions The decay shape is `PersistenceMechanics.Execution.PersistenceMechanics.Execution.CompositeTransition`, as for the muon... |
-| `PMHadronsDecay.ParticleChannels` | `Hadron.Transitions` | — | Experimental/candidate module. |
-| `PMHadronsDecay.PionCloud` | `Hadron.Transitions` | — | The nucleon's axial charge: the confined carrier and its pion cloud `g_A` is the confined carrier's axial charge dressed by its pion cloud, at first order in the cloud (static s... |
-| `PMHadronsDecay.PionTransition` | `Hadron.Transitions` | — | π⁰ → e⁺e⁻ as a transition between admitted executions The same shape as the muon (Decay `MuonTransition`) and the neutron (`NeutronTransition`): * `before`: the π⁰ composite, tw... |
-| `PMHadronsDecay.PionWidth` | `Hadron.Transitions` | — | Comparison / structural. |
-| `PMHadronsDecay.ShortDistanceRunning` | `Hadron.Transitions` | — | Candidate module. |
-| `PMHadronsDecay.TauHadronic` | `Hadron.Transitions` | — | The tau hadronic width on E8 The inclusive hadronic width is split by the final-state quark: `R_τ = R_ud + R_us`, with the massless parts `R_ud = 3 \|V_ud\|² h` and `R_us = 3 \|V_u... |
-| `PMHadronsDecay.Values` | `Hadron.Transitions` | — | PMHadronsDecay canonical values Single import for the hadron decay values that `PMAtoms` and `e8p` use. |
+| `HadronConstants` | `Outside.root` | — | HadronConstants Per-line and per-part hadron constants, defined before any composite: one line, one cell's upkeep, the strange step, the channel shares and singlet reference s... |
+| `HadronConstants.AxialCount` | `Hadron.Constants` | — | Construction (step 1 of `g_A`). |
+| `HadronConstants.ChannelShares` | `Hadron.Constants` | — | Shares over the type-preserving quark channels The 14 type-preserving quark channels are derived in Flavor: 6 colour carriers plus 8 spinor carriers (`quarkChannels_count`). |
+| `HadronConstants.SingletReference` | `Hadron.Constants` | — | The singlet reference share A closed composite is a colour singlet, and colour is read only through a reference (KA `ColourMap`). |
+| `HadronConstants.SpinFlavor` | `Hadron.Constants` | — | Construction. |
+| `HadronConstants.StrangeCarrier` | `Hadron.Constants` | — | Direction-register counts and a proposed meson cell coefficient `lineFootprint_eq` counts the image of an injective placement of `directions` labels. |
+| `HadronConstants.StrongDressing` | `Hadron.Constants` | — | Strong dressing of the tau hadronic width The inclusive massless quark-pair rate at the tau mass is `h = S_EW (1 + δ_QCD)`, `δ_QCD = Σ c_n a^n`, `a = α_s^(3)(m_τ)/π`. |
+| `HadronConstants.TollGovernor` | `Hadron.Constants` | — | Boundary weights and uniform cycle shares used by composite proposals This module reuses the substrate Toll event's finite cardinality/weight and a uniform cycle-credit identity. |
+| `HadronConstants.Units` | `Hadron.Constants` | — | Per-line and per-part units The constants defined before any composite: one line, one cell's upkeep, the proposed strange step and the singlet reference share. |
+| `HadronsSubstrate` | `Outside.root` | — | HadronsSubstrate The hadron level of the system tower: quark composites (the nucleons and the light mesons), their mass ledgers (`CompositeMasses`, `MesonMasses`), composite states, oc... |
+| `HadronsSubstrate.ChannelClass` | `Hadron.Substrate` | — | The first open channel's class, read from labels A lighter cohort with the same conserved labels is an allowed kinematic comparison, not by itself a proof of failure of a specif... |
+| `HadronsSubstrate.ClosedHold` | `Hadron.Action` | library-cell mismatch | The closed hold: tier-indexed regulation and the one-cycle area cone This module gives the composite its own FC `SupportRule` instance. |
+| `HadronsSubstrate.ColemanGlashow` | `Hadron.Constants` | library-cell mismatch | Coleman–Glashow holds for every one-body plus pairwise rule The isospin test of HadronsSubstrate TODO §2: `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data `6.85` against `6.79` MeV). |
+| `HadronsSubstrate.Composite` | `Hadron.Substrate` | — | Composites on the EP catalogue A composite is a list of EP catalogue objects, its constituents (`Composite`). |
+| `HadronsSubstrate.CompositeMasses` | `Hadron.Constants` | library-cell mismatch | Composite masses: the occupancy cost of a persistent carrier cohort Status: proposed ledgers (`M`). |
+| `HadronsSubstrate.EventPassages` | `Hadron.Action` | library-cell mismatch | An event on a coloured constituent moves two records PMFlavor reads a path conductance `G` as a quark amplitude and a lepton probability (`PMFlavor.ConductionRule.readout`), and... |
+| `HadronsSubstrate.HadronForm` | `Hadron.Constants` | library-cell mismatch | The hadron template's switches, read from the composite The proposed general form: the supplied mass ledger is decomposed into a hold and residual terms switched on by catalogue... |
+| `HadronsSubstrate.HadronRest` | `Hadron.Constants` | library-cell mismatch | Six proposed composite rests in one coefficient structure Every proposed composite ledger is `template x + (rest x).value` (`HadronForm`). |
+| `HadronsSubstrate.MagneticShare` | `Hadron.Constants` | library-cell mismatch | Magnetic moments: each part read at its share of the whole An external probe (a magnetic field) reaches a composite through its interface (Impedance Matching). |
+| `HadronsSubstrate.MesonLines` | `Hadron.Constants` | library-cell mismatch | Hadrons as lines: what a cell budget counts At the physical tick one line holds at most `pi Delta` (about `135.09`) electron masses (E8Action `ModeRecord.single_line_iff`); a ma... |
+| `HadronsSubstrate.MesonMasses` | `Hadron.Constants` | library-cell mismatch | Meson masses as whole cell budgets Status: proposed ledgers (`M`), as in `CompositeMasses`: the cell form is proved, the rest terms are not derived. |
+| `HadronsSubstrate.Nucleon` | `Hadron.Substrate` | — | What a proton system and a neutron system are A nucleon is assembled from the substrate, not asserted: take the three colour axes that survive after singling out the lepton axis... |
+| `HadronsSubstrate.NucleonBase` | `Hadron.Constants` | library-cell mismatch | The proposed nucleon base and a causal-cone count The scalar `Delta^2` equals the number of integer events in the supplied one-cycle causal cone. |
+| `HadronsSubstrate.NucleonInterface` | `Hadron.Action` | library-cell mismatch | The nucleon as a composite: its binding holds its own lines The nucleon holds the `Delta^2` events of the causal cone (`NucleonBase.causalCone_eq_sq`). |
+| `HadronsSubstrate.NucleonLedger` | `Hadron.Constants` | library-cell mismatch | The nucleon ledger by the three nested systems A nucleon is a `PersistenceMechanics.Execution.CompositeExecution` (`NucleonInterface.nucleon`): parts, an interface under Paper I... |
+| `HadronsSubstrate.Occupancy` | `Hadron.Action` | library-cell mismatch | Composite occupancy: the minimum room a persistent configuration holds On E8 a composite is a cohort of elementary carriers placed on substrate cells. |
+| `HadronsSubstrate.Particle` | `Hadron.Substrate` | — | Composite particles: what persists, and what decays This is the generic decay ledger above `Nucleon`/`Nucleus`/`Atom`. |
+| `HadronsSubstrate.SpinFlavorMasses` | `Hadron.Constants` | library-cell mismatch | Margin signs from the composite masses The two mass comparisons split from the spin-flavor coefficients: the neutron lies above `p + e`, and the charged pion above the muon. |
+| `HadronsSubstrate.SpinFlip` | `Hadron.Action` | library-cell mismatch | The light hadron spectrum from the pair spin price E8Action `PairSubRecord`: a pair's spin pattern is priced per unit `σᵢ·σⱼ` at one line per colour state over four (`unitPrice`... |
+| `HadronsSubstrate.Values` | `Hadron.Constants` | library-cell mismatch | HadronsSubstrate canonical values Single import for the hadron-level values (masses, radius, emission weight) that `HadronsTransitions`, `PMAtoms` and `e8p` use. |
+| `HadronsTransitions` | `Outside.root` | — | HadronsTransitions Hadron decays: the neutron, pion and kaon widths and lifetimes, their channels, emission and matrix elements, on the masses of `HadronsSubstrate`. |
+| `HadronsTransitions.BetaCalibration` | `Hadron.Transitions` | — | Experimental/candidate module. |
+| `HadronsTransitions.BoundStateOverlap` | `Hadron.Transitions` | — | Bound-state overlap interface. |
+| `HadronsTransitions.ChannelMap` | `Hadron.Transitions` | — | The Map slot of a charged-current channel is `G ^ n` `PersistenceMechanics.Decay.DecayChannel` puts the overlap of the conserved identity between parent and products in its Map... |
+| `HadronsTransitions.ChargedCurrentRate` | `Hadron.Transitions` | — | One charged-current normalization for the meson rates Counting each factor once, the inclusive muonic width of a charged meson is `Γ(P → μν(γ)) = G_F² \|q V\|² f_P² m_P m_μ² (1 −... |
+| `HadronsTransitions.CompositePhaseSpace` | `Hadron.Transitions` | — | Composite two-body phase space. |
+| `HadronsTransitions.CubeScales` | `Hadron.Transitions` | — | Two `3×3×3` cubes: the carrier cube and the lepton cube Two readings use `MinimalCube`'s `3×3×3` cube: * the lepton (final-state) cube of the neutron's spectral channel (`Neutro... |
+| `HadronsTransitions.Emission` | `Hadron.Transitions` | — | The composite emission overlap and width A composite's decay is a boundary transition (`TollGovernor`): it sheds a carrier through its boundary. |
+| `HadronsTransitions.EmissionScale` | `Hadron.Transitions` | — | The emission scale: uniform configuration, and a no-go The composite's emission configuration is the persistence-selected uniform state over its emission mode space (`Persistenc... |
+| `HadronsTransitions.EmissionSpace` | `Hadron.Transitions` | — | Construction (step 1 of the emission space). |
+| `HadronsTransitions.HadronicMatrixElement` | `Hadron.Transitions` | — | Hadronic matrix-element interface. |
+| `HadronsTransitions.KaonPionRatio` | `Hadron.Transitions` | — | Comparison / structural. |
+| `HadronsTransitions.KaonSemileptonic` | `Hadron.Transitions` | — | Leading-order `K_ℓ3` (`K⁺ → π⁰ ℓ⁺ ν`) width The semileptonic kaon modes are not blocked by a bound-state wavefunction at leading order. |
+| `HadronsTransitions.KaonTransition` | `Hadron.Transitions` | — | K⁺ → e⁺ν as a transition between admitted executions The same shape as π⁺ → e⁺ν (`PionTransition`): `before` the K⁺ composite (seven lines and one binding line, HadronsSubstrate `Meson... |
+| `HadronsTransitions.KaonWidth` | `Hadron.Transitions` | — | Comparison / structural. |
+| `HadronsTransitions.MesonFiniteChannels` | `Hadron.Transitions` | — | Experimental/candidate module. |
+| `HadronsTransitions.NeutralPionWidth` | `Hadron.Transitions` | — | Comparison / E8-input check. |
+| `HadronsTransitions.NeutronContinuum` | `Hadron.Transitions` | — | Candidate (the neutron's E8 template on the continuum route). |
+| `HadronsTransitions.NeutronPrediction` | `Hadron.Transitions` | — | Experimental/candidate module. |
+| `HadronsTransitions.NeutronTransition` | `Hadron.Transitions` | — | Neutron decay as a transition between admitted executions The decay shape is `PersistenceMechanics.Execution.PersistenceMechanics.Execution.CompositeTransition`, as for the muon... |
+| `HadronsTransitions.ParticleChannels` | `Hadron.Transitions` | — | Experimental/candidate module. |
+| `HadronsTransitions.PionCloud` | `Hadron.Transitions` | — | The nucleon's axial charge: the confined carrier and its pion cloud `g_A` is the confined carrier's axial charge dressed by its pion cloud, at first order in the cloud (static s... |
+| `HadronsTransitions.PionTransition` | `Hadron.Transitions` | — | π⁰ → e⁺e⁻ as a transition between admitted executions The same shape as the muon (Decay `MuonTransition`) and the neutron (`NeutronTransition`): * `before`: the π⁰ composite, tw... |
+| `HadronsTransitions.PionWidth` | `Hadron.Transitions` | — | Comparison / structural. |
+| `HadronsTransitions.ShortDistanceRunning` | `Hadron.Transitions` | — | Candidate module. |
+| `HadronsTransitions.TauHadronic` | `Hadron.Transitions` | — | The tau hadronic width on E8 The inclusive hadronic width is split by the final-state quark: `R_τ = R_ud + R_us`, with the massless parts `R_ud = 3 \|V_ud\|² h` and `R_us = 3 \|V_u... |
+| `HadronsTransitions.Values` | `Hadron.Transitions` | — | HadronsTransitions canonical values Single import for the hadron decay values that `PMAtoms` and `e8p` use. |
 | `ParticleSubstrate` | `Outside.root` | — | Internal E8 node transport, packet handoff and booked boundary erasure. |
 | `ParticleSubstrate.AlignedAmplitude` | `Node.Substrate` | — | What the aligned root geometry supplies to an amplitude walk The forward roots project to the six cubic neighbours. |
 | `ParticleSubstrate.AlignedRootWalk` | `Node.Substrate` | — | The 24-root ordered walk and generation sectors The finite construction uses the actual integral E8 root addresses reduced modulo an arbitrary positive even period. |
-| `ParticleSubstrate.AlignedSectors` | `E8.Action` | library-cell mismatch | A clock-aligned pair of D4 sectors `E8Substrate.Channels.sectorBasis` is the clock-aligned pair of orthogonal D4 sectors in E8. |
+| `E8Action.AlignedSectors` | `E8.Action` | library-cell mismatch | A clock-aligned pair of D4 sectors `E8Substrate.Channels.sectorBasis` is the clock-aligned pair of orthogonal D4 sectors in E8. |
 | `ParticleSubstrate.AlignedSpinLift` | `Node.Substrate` | — | Projective spacetime spin action of the clock stabilizers This is a pullback along the existing spacetime action of Gplus and Gpm. |
 | `ParticleSubstrate.BoundaryErasure` | `Node.Action` | — | Boundary erasure account The protected update is a permutation. |
 | `ParticleSubstrate.ClassicalLimit` | `Node.Substrate` | — | Classical receiver limits and comparison certificates The particle construction uses the E8Action amplitude walk. |
-| `ParticleSubstrate.ClockAlignment` | `E8.Action` | library-cell mismatch | An aligned D4 and the clock signatures of the E8 glue cosets `ClockRing` defines the E8 roots and the clock reading. |
+| `E8Action.ClockAlignment` | `E8.Action` | library-cell mismatch | An aligned D4 and the clock signatures of the E8 glue cosets `ClockRing` defines the E8 roots and the clock reading. |
 | `ParticleSubstrate.ClockAxis` | `Node.Substrate` | — | The walk's clock axis is D₄ coordinate zero The photon's time axis in `D4Dispersion` (coordinate `0`) is the walk's clock axis. |
-| `ParticleSubstrate.ClockPlaneProjection` | `E8.Action` | library-cell mismatch | Clock-plane projection of the E8 root cosets For a root `r`, `proj r = (⟨r,cu⟩, ⟨r,cv⟩)` is its projection to the clock plane. |
+| `E8Action.ClockPlaneProjection` | `E8.Action` | library-cell mismatch | Clock-plane projection of the E8 root cosets For a root `r`, `proj r = (⟨r,cu⟩, ⟨r,cv⟩)` is its projection to the clock plane. |
 | `ParticleSubstrate.ClockSites` | `Node.Substrate` | — | Receiver sites are clock readings `ClockRing` proves that a `+1` root step is `finRotate 43` on the clock reading. |
 | `ParticleSubstrate.ClockSymmetry` | `Node.Substrate` | — | The full sector-preserving clock-root stabilizer The clock vector in this module is ClockPlane.cu. |
 | `ParticleSubstrate.ClockSymmetryFrames` | `Node.Substrate` | — | Finite signed-frame and root-word certificates There are six ordinary D3 reflections, three in each factor, and one product of two glued-root reflections. |
@@ -1290,13 +1290,13 @@ cell` and `matches no grid cell` are the three requested flags.
 | `ParticleSubstrate.ColourMap` | `Node.Substrate` | — | Physical record Map and the limit of the colour argument Gauge Map (`SectorPillars.Map`) is a finite observability screen. |
 | `ParticleSubstrate.Components` | `Node.Constants` | library-cell mismatch | Component contracts Conditional node-interface results. |
 | `ParticleSubstrate.FixedWalk` | `Node.Substrate` | — | A fixed Wilson walk, and the remaining orientation and zero-mode inputs Reversal, unit speed and leading light isotropy at the Wilson point have one rate solution: `(1/12,1/12,s... |
-| `ParticleSubstrate.FlipReadPricing` | `Node.Action` | — | Conditional flip schedules priced by internal-register reads A read is an explicit required operation, not a consequence of a diagonal matrix. |
+| `ParticleAction.FlipReadPricing` | `Node.Action` | — | Conditional flip schedules priced by internal-register reads A read is an explicit required operation, not a consequence of a diagonal matrix. |
 | `ParticleSubstrate.GenerationClock` | `Node.Constants` | library-cell mismatch | Generation keys and the full clock plane The keys are (0,1), (1,0), (1,1). |
 | `ParticleSubstrate.GenerationIndex` | `Node.Constants` | library-cell mismatch | Generation-index constraints and Wilson-root rate diagnostics Carrier class c, omitted packet class o, and aligned address key are separate indices. |
 | `ParticleSubstrate.GradedWalls` | `Node.Substrate` | — | The E8 spin cover acting on the shared domain-wall Hamiltonian E8Action.WallRest owns the generic block covariance, locking operator, projector-supported directed hop and mass s... |
 | `ParticleSubstrate.HandoffAdmittance` | `Node.Action` | — | The handoff probability is the admittance `α` `DepthEvents` derives the gravitational attenuation `α^{43/2}` from the event law, with one premise left: the probability of the ha... |
 | `ParticleSubstrate.Interface` | `Node.Constants` | library-cell mismatch | Public transport interface Conditional node-interface results. |
-| `ParticleSubstrate.JointSuccessorConstraints` | `Node.Action` | — | Decay and renewal: joint-successor interface limits This work concerns decay and reference restoration. |
+| `ParticleAction.JointSuccessorConstraints` | `Node.Action` | — | Decay and renewal: joint-successor interface limits This work concerns decay and reference restoration. |
 | `ParticleSubstrate.LineCount` | `Node.Constants` | library-cell mismatch | Additive phase capacity and the number of lines One ledger event is defined as one radian of rest phase per refresh of Delta ticks. |
 | `ParticleSubstrate.LinkCrossing` | `Node.Substrate` | — | Common wall coordinates do not identify a scalar vertex This module stops at the first link-identification test. |
 | `ParticleSubstrate.LocalController` | `Node.Action` | — | Autonomous guards for the two-stream update This encoding checks the shift followed by an on-site choice of exchange or bypass. |
@@ -1391,14 +1391,14 @@ cell` and `matches no grid cell` are the three requested flags.
 | `E8Action.Machine.WalkReferenceCycle` | `Node.Action` | — | Finite closed reference flow without per-tick clean-record assumptions On a ring of N sites, prepare N forward reference packets and supply an arbitrary initial live stream. |
 | `E8Action.Machine.WalkReferenceProtocol` | `Node.Action` | — | A local walk/reference interface and its complete named-operation schedule The record and live doublets propagate in opposite velocity channels. |
 | `E8Action.Machine.WalkSpeed` | `Node.Action` | — | Speed of the light species in the twin-free walk With `μ = 0` (`a = −r`, `b = r`) the trace formula gives `tr W = 2(cos² r · cos k + sin² r)`. |
-| `ParticleSubstrate.MaximinRefresh` | `Node.Action` | — | A balanced labelled refresh The idle slots are floor(43 k / 11). |
+| `ParticleAction.MaximinRefresh` | `Node.Action` | — | A balanced labelled refresh The idle slots are floor(43 k / 11). |
 | `ParticleSubstrate.NoGo` | `Node.Substrate` | — | Counterexamples from retired receiver particle constructions These theorems constrain node models and future comparisons. |
-| `ParticleSubstrate.NodeAction` | `Node.Action` | — | The node's operational action: registered inventory and the remaining coupling One refresh has `Delta` substrate ticks. |
-| `ParticleSubstrate.NodeBoundary` | `Node.Action` | — | Node boundaries: crossing counts for the three transfer classes This module derives the node-crossing count of each transfer class. |
+| `ParticleAction.NodeAction` | `Node.Action` | — | The node's operational action: registered inventory and the remaining coupling One refresh has `Delta` substrate ticks. |
+| `ParticleAction.NodeBoundary` | `Node.Action` | — | Node boundaries: crossing counts for the three transfer classes This module derives the node-crossing count of each transfer class. |
 | `ParticleSubstrate.NodeCarriers` | `Node.Action` | — | Reference-node routing is wall-specific, not a carrier-ratio law The reference's vector class supplies the direct class shift; the other two shifts touch that class. |
-| `ParticleSubstrate.NodeInterface` | `Node.Action` | — | The E8 node as a composite of three class services A node is a `PersistenceMechanics.Execution.CompositeExecution` of three parts, the three carrier-class services indexed by `F... |
-| `ParticleSubstrate.NodeLaws` | `Node.Action` | — | H-independent node laws. |
-| `ParticleSubstrate.NodeRecord` | `Node.Action` | — | The node's record reads branch weights The node's record of a unitary transfer reads branch `j` with the Born weight of the row (`branch_is_born`). |
+| `ParticleAction.NodeInterface` | `Node.Action` | — | The E8 node as a composite of three class services A node is a `PersistenceMechanics.Execution.CompositeExecution` of three parts, the three carrier-class services indexed by `F... |
+| `ParticleAction.NodeLaws` | `Node.Action` | — | H-independent node laws. |
+| `ParticleAction.NodeRecord` | `Node.Action` | — | The node's record reads branch weights The node's record of a unitary transfer reads branch `j` with the Born weight of the row (`branch_is_born`). |
 | `ParticleSubstrate.OddReferenceSource` | `Node.Action` | — | Antipodal-odd record-port sources and conditional incoming supply. |
 | `ParticleSubstrate.OpenHandoff` | `Node.Action` | — | Reference supply and record export on an open handoff route Embed the two-stream line in the D₄ address lattice along a primitive root direction. |
 | `ParticleSubstrate.RecordLabels` | `Node.Substrate` | — | Bridge (b): a record carries an internal label A record's mass is FC's row and its update acts on its own sites (the walls; E8Action `Execution.ModeRecord`). |
@@ -1407,12 +1407,12 @@ cell` and `matches no grid cell` are the three requested flags.
 | `ParticleSubstrate.RestWorkload` | `Node.Action` | — | Workload × width ≥ Δ For every returning one-packet orbit in a finite lifted window of width w, T ≤ w R and average ≥ Δ/w: workload × width ≥ Δ. |
 | `ParticleSubstrate.RingReceiver` | `Node.Action` | — | Closed two-stream receiver A periodic identification closes the encoded root line. |
 | `ParticleSubstrate.RootClockCalibration` | `Node.Action` | — | What calibrates the clock of a moving carrier root Coherent samples at integer ticks see the phase gap modulo a full turn. |
-| `ParticleSubstrate.RootCollisionRoutes` | `Node.Action` | — | What pairing and root reflections determine about collisions Two fixed payloads have exactly two outgoing stream permutations: pass and exchange. |
+| `ParticleAction.RootCollisionRoutes` | `Node.Action` | — | What pairing and root reflections determine about collisions Two fixed payloads have exactly two outgoing stream permutations: pass and exchange. |
 | `ParticleSubstrate.RootFermion` | `Node.Substrate` | — | The charged-fermion line on the aligned roots The decay's fermion line is the aligned-root Wilson Hamiltonian (`WilsonRoots.hamiltonian`) at the fixed rates (`FixedWalk.fixedRat... |
 | `ParticleSubstrate.RootPropagator` | `Node.Substrate` | — | The fermion line as a 4D Euclidean kernel `ClockAxis` puts the walk's clock on D₄ coordinate `0`, with one tick `τ` equal to one lattice step along it. |
 | `ParticleSubstrate.RootTick` | `Node.Substrate` | — | The aligned-root tick is `exp(-iτH)` to second order The aligned-root walk's tick at momentum `k` is an ordered product: each of the 24 roots (`AlignedRootWalk.order`) rotates i... |
 | `ParticleSubstrate.RootVertex` | `Node.Substrate` | — | The aligned-root line's vertex and its continuum gap The contracted electromagnetic vertex of a wall line is its block's finite difference (`SpinorVertex.propagator_ward`, `Loop... |
-| `ParticleSubstrate.SectorBudget` | `Node.Action` | — | The aligned clock/capacity instance of E8Action's shared sector budget. |
+| `ParticleAction.SectorBudget` | `Node.Action` | — | The aligned clock/capacity instance of E8Action's shared sector budget. |
 | `ParticleSubstrate.SectorCharge` | `Node.Constants` | library-cell mismatch | Internal-carrier axis/sign/type/charge readout and antipodal geometry. |
 | `ParticleSubstrate.SectorDisturbance` | `Node.Substrate` | — | What the existing backgrounds do and do not count There is no selected background event train, occupied sector state and response contract attached to each aligned generation key. |
 | `ParticleSubstrate.SectorPillars` | `Node.Constants` | library-cell mismatch | Typed sector screens and named physical survival inputs A candidate has one of the existing 16 channel labels, a nonzero generation key and an independent outer-wall label: 96 l... |
@@ -1426,7 +1426,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `ParticleSubstrate.Values` | `Node.Constants` | library-cell mismatch | KAutomaton values The period is a substrate count. |
 | `ParticleSubstrate.VertexTicks` | `Node.Substrate` | — | Toll frequency on the refresh's own labels System 2 prices Toll as the probability that a vertex transition keeps the defect (`E8Substrate.PersistenceEvents.toll_persistence`). |
 | `ParticleSubstrate.WallBridge` | `Node.Substrate` | — | Projector links, the domain-wall generator, and the remaining stabilizer test E8Action.WallRest owns the generic local-link and scaled-Hamiltonian algebra. |
-| `ParticleSubstrate.WallCrossing` | `Node.Action` | — | Glue cosets are wall-crossing steps `ClockAlignment` computes the `D4` glue key `glueKey r = ((<r,a> + <r,c>) mod 2, (<r,a> + <r,beta>) mod 2)` and the clock signatures of its t... |
+| `ParticleAction.WallCrossing` | `Node.Action` | — | Glue cosets are wall-crossing steps `ClockAlignment` computes the `D4` glue key `glueKey r = ((<r,a> + <r,c>) mod 2, (<r,a> + <r,beta>) mod 2)` and the clock signatures of its t... |
 | `ParticleSubstrate.WallRestPhase` | `Node.Substrate` | — | Static reflecting walls: exact phase and turn normalizations Use the existing finite-ring shifts and the TwoStreamDispersion flip, with no additional reflection phase. |
 | `ParticleSubstrate.WilsonRoots` | `Node.Substrate` | — | Wilson roots: the shared domain-wall Hamiltonian on the aligned geometry The link is the affine directional transport of E8Action.LocalUnitary.coefficient, not a second implemen... |
 | `E8Substrate` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |

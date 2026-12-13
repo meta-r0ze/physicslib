@@ -6,13 +6,13 @@ nucleons, then nuclei, then atoms, and ask what persists and what decays. The
 point is to produce **testable lifetime/mass comparisons**, not to restate
 textbook atomic physics.
 
-Sibling libraries: `ParticleAction` — [README](../ParticleAction/README.md), [OVERVIEW](../ParticleAction/OVERVIEW.md), [TODO](../ParticleAction/TODO.md); `PMHadrons` (nucleons and mesons, which `PMAtoms` builds on) — [README](../PMHadrons/README.md), [OVERVIEW](../PMHadrons/OVERVIEW.md), [TODO](../PMHadrons/TODO.md).
+Sibling libraries: `ParticleAction` — [README](../ParticleAction/README.md), [OVERVIEW](../ParticleAction/OVERVIEW.md), [TODO](../ParticleAction/TODO.md); `HadronsSubstrate` (nucleons and mesons, which `PMAtoms` builds on) — [README](../HadronsSubstrate/README.md), [OVERVIEW](../HadronsSubstrate/OVERVIEW.md), [TODO](../HadronsSubstrate/TODO.md).
 
 Build:
 
 ```
 source ~/.elan/env
-./build.sh PMAtoms  # builds ParticleAction + PMHadrons + PMAtoms, then runs the axiom audits
+./build.sh PMAtoms  # builds ParticleAction + HadronsSubstrate + PMAtoms, then runs the axiom audits
 ```
 
 `e8p` consumes the library: its `Atoms` section reports `rydberg_ev`,

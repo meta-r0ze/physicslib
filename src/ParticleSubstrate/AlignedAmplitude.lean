@@ -23,7 +23,7 @@ charge still needs an admitted payload representation and its commutators.
 -/
 noncomputable section
 namespace ParticleSubstrate.AlignedAmplitude
-open Matrix ClockRing ClockAlignment ClockTickWeights ClockSymmetry
+open Matrix ClockRing E8Action.ClockAlignment ClockTickWeights ClockSymmetry
 
 /-- Twice the spatial unit neighbour at a forward clock step. -/
 def forwardChart (j : Fin 3) (negative : Bool) : V :=

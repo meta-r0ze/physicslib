@@ -6,7 +6,7 @@ import E8Substrate.Lattices
 
 * `e8_two_d4_sectors`: `E₈` contains two orthogonal `D₄` root sectors (Postulate B; the sector
   type `D₄` is forced among rank-4 root sectors by `Sectors.sector_selection`). The placement is
-the clock-aligned one; the alignment is certified in `ParticleSubstrate.AlignedSectors`.
+the clock-aligned one; the alignment is certified in `E8Action.AlignedSectors`.
 * A **channel** is a nontrivial glue class of a sector (an element of `D₄*/D₄ ≅ (ℤ/2)²`); its
   **capacity** is its number of minimal, least-cost vectors. `minimal_class_card`: each of the
   three nontrivial classes (vector, spinor, conjugate spinor) has exactly 8. This replaces the
@@ -96,10 +96,10 @@ theorem d4_even_sum_model : d4Basisᵀ * d4Basis = d4Gram ∧
 
 /-- Two orthogonal `D₄` sectors spanned by roots of `E₈`, in the
 **clock-aligned placement**.  The first four columns are the spacetime `D₄`
-(`a,b,c,beta` of `ParticleSubstrate.ClockAlignment`), the last four the internal
+(`a,b,c,beta` of `E8Action.ClockAlignment`), the last four the internal
 `D₄` (`p,q,r,s`).  That the columns are those roots, and that the spacetime
 block's slice roots are clock-silent while the internal block has no silent
-root, is certified in `ParticleSubstrate.AlignedSectors`. -/
+root, is certified in `E8Action.AlignedSectors`. -/
 def sectorBasis : Matrix (Fin 8) (Fin 8) ℤ := (!![
   -2, -3, -4, -6, -5, -4, -3, -2;
   0, 0, 0, 0, 0, 0, 0, 1;

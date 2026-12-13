@@ -11,7 +11,7 @@ Cm/Cf residuals are a regime change, not a missing coefficient.
 -/
 
 namespace PMAtoms
-open ParticleAction PMHadrons
+open ParticleAction HadronsSubstrate
 
 /-- Coarse nuclear regimes. -/
 inductive NuclearRegime

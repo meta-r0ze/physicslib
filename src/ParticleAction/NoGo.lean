@@ -40,7 +40,7 @@ and its countermodels are retired (git history). See OVERVIEW's tried-and-retire
 noncomputable section
 namespace ParticleAction.NoGo
 open E8Substrate (Generation)
-open ParticleSubstrate.ClockRing ParticleSubstrate.ClockAlignment ParticleSubstrate.ClockSites
+open ParticleSubstrate.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSites
 open ParticleAction.ClockWalk ParticleAction.EPLabelGen
 open ParticleAction.IsolatedExcitation
 open ParticleAction.HeavyFlipControl ParticleAction.RingRates

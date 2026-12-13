@@ -28,6 +28,7 @@ open ParticleAction.RingSurvivors
 open ParticleAction.HeavyFlipControl
 
 open ParticleSubstrate
+open E8Action.ClockAlignment
 open E8Substrate.E8Values
 
 /-- A port step preserves the number of occupied Boolean ports. -/
@@ -73,14 +74,14 @@ theorem registrations_le_horizon {n : ℕ} (either : Bool)
     _ = T := by simp
 
 /-- No spacetime root lies on a fixed spatial line in the aligned chart. -/
-theorem no_fixed_spatial_root : ∀ r ∈ ClockAlignment.spacetimeRoots,
+theorem no_fixed_spatial_root : ∀ r ∈ E8Action.ClockAlignment.spacetimeRoots,
     ¬ (ClockSymmetry.chart r 1 = 0 ∧ ClockSymmetry.chart r 2 = 0 ∧
        ClockSymmetry.chart r 3 = 0) := by decide +kernel
 
 /-- One primitive spacetime root per tick, with no extra firing rule. -/
 structure RootExecution where
   position : ℕ → ClockRing.V
-  event : ℕ → {r : ClockRing.V // r ∈ ClockAlignment.spacetimeRoots}
+  event : ℕ → {r : ClockRing.V // r ∈ E8Action.ClockAlignment.spacetimeRoots}
   next : ∀ t, position (t+1) = position t + (event t).val
 
 /-- Already one tick cannot remain on a fixed spatial clock line. -/
@@ -98,12 +99,12 @@ theorem execution_changes_space (p : RootExecution) (t : ℕ) :
 /-- The full allowed displacement words retain the exact upstream step set. -/
 def rootReachable (ticks : ℕ) : Set ClockRing.V :=
   {z | ∃ w : List ClockRing.V, w.length = ticks ∧
-    (∀ r ∈ w, r ∈ ClockAlignment.spacetimeRoots) ∧ w.sum = z}
+    (∀ r ∈ w, r ∈ E8Action.ClockAlignment.spacetimeRoots) ∧ w.sum = z}
 
 /-- A finite enumeration of that set, suitable for small certified horizons. -/
 def rootReachableFinset : ℕ → Finset ClockRing.V
   | 0 => {0}
-  | t + 1 => (ClockAlignment.spacetimeRoots.toFinset ×ˢ rootReachableFinset t).image
+  | t + 1 => (E8Action.ClockAlignment.spacetimeRoots.toFinset ×ˢ rootReachableFinset t).image
       (fun q => q.1 + q.2)
 
 /-- The enumerator is exactly the upstream word-reachability definition. -/
@@ -131,7 +132,7 @@ theorem mem_rootReachableFinset (t : ℕ) (z : ClockRing.V) :
 /-- Restrict to the first supplied number of spatial chart axes.
 This restricts every step, not only its endpoint. -/
 def directionRoots (directions : ℕ) : List ClockRing.V :=
-  ClockAlignment.spacetimeRoots.filter fun r =>
+  E8Action.ClockAlignment.spacetimeRoots.filter fun r =>
     ∀ i : Fin 3, directions ≤ i.val → ClockSymmetry.chart r ⟨i.val+1, by omega⟩ = 0
 
 theorem direction_root_counts :

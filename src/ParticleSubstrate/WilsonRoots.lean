@@ -60,7 +60,7 @@ and charged-insertion selectors do not supply this Wilson-mode intertwiner.
 noncomputable section
 namespace ParticleSubstrate.WilsonRoots
 open Matrix E8Action ConcreteFermion AlignedSpinLift SpinRootFamily
-open ClockAlignment AlignedRootWalk ClockSymmetry
+open E8Action.ClockAlignment AlignedRootWalk ClockSymmetry
 abbrev Root := AlignedRootWalk.Root
 
 /-- Affine directional transport of the imported E8Action coefficients. -/

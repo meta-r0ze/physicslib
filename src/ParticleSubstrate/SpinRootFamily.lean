@@ -18,7 +18,7 @@ fixed order invariant under a permutation of noncommuting factors.
 -/
 noncomputable section
 namespace ParticleSubstrate.SpinRootFamily
-open Matrix ClockRing ClockAlignment ClockSymmetry AlignedSpinLift E8Action
+open Matrix ClockRing E8Action.ClockAlignment ClockSymmetry AlignedSpinLift E8Action
 open E8Action.ConcreteFermion E8Action.WallRest
 open scoped Kronecker
 abbrev Root := AlignedRootWalk.Root

@@ -1,4 +1,4 @@
-import ParticleSubstrate.AlignedSectors
+import E8Action.AlignedSectors
 import ParticleSubstrate.ClockTickWeights
 import Mathlib.Data.Fintype.Pi
 
@@ -19,7 +19,7 @@ This chart differs from the carrier signed-axis chart.
 noncomputable section
 namespace ParticleSubstrate.ClockSymmetry
 open Matrix E8Substrate.Lattices ParticleSubstrate.ClockRing
-open ParticleSubstrate.ClockAlignment ParticleSubstrate.ClockTickWeights
+open E8Action.ClockAlignment ParticleSubstrate.ClockTickWeights
 open E8Action.SubstrateWeylRoots (reflectIn)
 
 def chartMatrix : Matrix (Fin 8) (Fin 8) ℤ :=
@@ -62,8 +62,8 @@ theorem chart_inverse : axesMatrix * chartMatrix = 4 • (1 : Matrix (Fin 8) (Fi
     chartMatrix * axesMatrix = 4 • (1 : Matrix (Fin 8) (Fin 8) ℤ) := by decide +kernel
 
 theorem projector_sectors :
-    projectorMatrix * ParticleSubstrate.AlignedSectors.alignedSectorBasis =
-      ParticleSubstrate.AlignedSectors.alignedSectorBasis *
+    projectorMatrix * E8Action.AlignedSectors.alignedSectorBasis =
+      E8Action.AlignedSectors.alignedSectorBasis *
         Matrix.diagonal (fun i : Fin 8 => if i.val < 4 then 2 else 0) ∧
     projectorMatrix.transpose * E8Substrate.Lattices.gram = E8Substrate.Lattices.gram * projectorMatrix := by decide +kernel
 
@@ -182,7 +182,7 @@ theorem key_coordinates (z : V) : glueKey z = ((z 5 : ZMod 2), ((z 0 + z 5 : ℤ
 /-- The annihilator of D4 plus D4 is two-dimensional. This is the explicit
 index-four discriminant calculation, not an assumed triality action. -/
 theorem sector_annihilator : ∀ f : Fin 8 → ZMod 2,
-    (∀ j, (∑ i, (ParticleSubstrate.AlignedSectors.alignedSectorBasis i j : ZMod 2) * f i) = 0) →
+    (∀ j, (∑ i, (E8Action.AlignedSectors.alignedSectorBasis i j : ZMod 2) * f i) = 0) →
       ∀ i, f i = if i = 0 then f 0 else if i = 5 then f 5 else 0 := by
   decide +kernel
 
@@ -210,10 +210,10 @@ theorem sector_root_keys : (∀ r ∈ spacetimeRoots, glueKey r = 0) ∧
     (∀ r ∈ internalRoots, glueKey r = 0) := by decide +kernel
 
 theorem column_key_zero (w : Weyl) (hw : PreservesSectors w.val) :
-    ∀ j, glueKey (w.val (ParticleSubstrate.AlignedSectors.alignedColumns j)) = 0 := by
+    ∀ j, glueKey (w.val (E8Action.AlignedSectors.alignedColumns j)) = 0 := by
   have hc : ∀ j : Fin 8,
-      ParticleSubstrate.AlignedSectors.alignedColumns j ∈ spacetimeRoots ∨
-      ParticleSubstrate.AlignedSectors.alignedColumns j ∈ internalRoots := by decide +kernel
+      E8Action.AlignedSectors.alignedColumns j ∈ spacetimeRoots ∨
+      E8Action.AlignedSectors.alignedColumns j ∈ internalRoots := by decide +kernel
   intro j
   rcases hc j with hj | hj
   · exact sector_root_keys.1 _ (maps_spacetime w hw _ hj)
@@ -237,8 +237,8 @@ private theorem component_on_basis (w : Weyl) (hw : PreservesSectors w.val) (b :
         if i = 5 then component w b (basis 5) else 0 := by
   apply sector_annihilator
   intro j
-  have h := component_sum w b (ParticleSubstrate.AlignedSectors.alignedColumns j)
-  rw [show component w b (ParticleSubstrate.AlignedSectors.alignedColumns j) = 0 by
+  have h := component_sum w b (E8Action.AlignedSectors.alignedColumns j)
+  rw [show component w b (E8Action.AlignedSectors.alignedColumns j) = 0 by
     change (if b then (glueKey _).2 else (glueKey _).1) = 0
     rw [column_key_zero w hw j]; cases b <;> rfl] at h
   exact h.symm

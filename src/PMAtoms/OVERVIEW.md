@@ -11,7 +11,7 @@ The map of what the atomic/composite extension proves. Open work is in
 elementary protocols (ParticleAction)
         │  three colour-axis protocols
         ▼
-     Nucleon            (uud / udd, Q = +1 / 0, B = 1)   [PMHadrons]
+     Nucleon            (uud / udd, Q = +1 / 0, B = 1)   [HadronsSubstrate]
         │  Z protons + N neutrons
         ▼
      Nucleus            ((Z,N), decay channels, persistence)
@@ -28,12 +28,12 @@ elementary protocols (ParticleAction)
 Each level of the tower is a `PersistenceMechanics.Execution.CompositeExecution`: parts, a
 binding, an interface and the record of the whole. The interface obeys Paper III's three nested
 rules (`CapacityPartitioning`, `ReversibleEncoding`, `ImpedanceMatching`). Each rule is one
-subsystem. PMHadrons reads the nucleon this way (`NucleonInterface`); FC reads the fermion rows
+subsystem. HadronsSubstrate reads the nucleon this way (`NucleonInterface`); FC reads the fermion rows
 this way (A, B, C). This library reads the nucleus and the atom the same way.
 
 | Level | Parts | Composite | Labels | Boundary |
 | --- | --- | --- | --- | --- |
-| Nucleon (PMHadrons) | 3 quark records | `NucleonInterface.nucleon` | colour, up to shift | no colour flux |
+| Nucleon (HadronsSubstrate) | 3 quark records | `NucleonInterface.nucleon` | colour, up to shift | no colour flux |
 | Nucleus | `A = Z + N` nucleon records | `NucleusInterface.nucleus` | charge, absolute; total `Z` (`nuclide_charge`) | flux on every shell if `Z ≠ 0` (`charged_nucleus_shells_carry`); matched (`matched_admissible`) |
 | Atom | the nucleus record and `Z` electrons | `AtomInterface.atom` (hydrogen is `Z = 1`) | charge, absolute (`atom_labels`) | neutral, no flux (`atom_neutral`, `atom_admissible`) |
 
@@ -76,7 +76,7 @@ modules fix the structure, not the values.
 | `LatticeCharge3` | `3×3×3` charge energies on `E8Action.CubeGreen3`'s exact Green function (moved there, Nov 2026); nearest `2591/5712`, face `46/119`, body `19/51`; calibrated nearest equals sphere; face and body are below sphere; `cube3Lap_green` certifies the 27-site Laplacian identity |
 | `LatticeCharge` | `twoProtonEnergy` on the `2×2×2` cube; nearest pair `46/105`; `twoProtonEnergy_le_nearest`; `latticeChargeEnergy`, `latticeChargeEnergy_single`, `latticeChargeEnergy_zero`; `latticeChargeDifference_neg`; `latticeNormalization`/`normalizedTwoProtonEnergy`; `normalized_nearest_eq_sphere`; `latticeChargeDifferential` (zero at nearest, negative at body diagonal) |
 | `LatticeGreen` | `pathGreen N i j = min(i,j)(N+1−max)/(N+1)`; `pathGreen_diag` self-energy; `pathGreen_symm`; exact agreement with `green3`/`green4` | 3D folded lattice |
-| `NuclearPacking3D` | `cubeEdges n = 3n²(n−1)` via `cubeEdges_eq_card`; `cubeEdges_per_vertex` (`E/A=3−3/n`), monotonicity and `3/2 ≤ E/A ≤ 3`; typed partition `cubeEdges_channel_partition`, cardinality `cubeEdges_channel_card_sum`; `mixedPP/PN/NN`, `mixedChannelCounts_sum`; `packingClosureRank`, `packingClosureRank_cube`; the smallest volume-persistent cube `3×3×3` (`PMHadrons.MinimalCube.cube_interior_iff`) | 3D cubic packing + channel + closure counts |
+| `NuclearPacking3D` | `cubeEdges n = 3n²(n−1)` via `cubeEdges_eq_card`; `cubeEdges_per_vertex` (`E/A=3−3/n`), monotonicity and `3/2 ≤ E/A ≤ 3`; typed partition `cubeEdges_channel_partition`, cardinality `cubeEdges_channel_card_sum`; `mixedPP/PN/NN`, `mixedChannelCounts_sum`; `packingClosureRank`, `packingClosureRank_cube`; the smallest volume-persistent cube `3×3×3` (`HadronsSubstrate.MinimalCube.cube_interior_iff`) | 3D cubic packing + channel + closure counts |
 | `NuclearTopology` | `closed_min_edges` (handshake: min degree 2 ⇒ `A ≤ edges`), `triangle_degree`, `triangle_edges`, `triangle_is_minimal_closed`; `tree_edges`; `cycleRank`, `triangle_cycleRank = 1`, `tetrahedron_cycleRank = 3`, `tree_cycleRank = 0` |
 | `AxisSplit` | `axisB` split: reference axis unique (`reference_axis_card = 1`), three colour axes (`colour_axis_card = 3`), `axis_split`, `three_plus_one_axes` |
 | `LinkWeights` | `coveringWeight_eq_covering` ties the common weight to the nucleon's covering, with its sign reversed. `boundaryWeight_eq_boundary` ties the splitting to the neutron boundary. `ppWeight`, `pnWeight`, `nnWeight` reuse these terms. `base_eq` and `neutron_boundary` recover the mass formulas. The weight sits in N2 (Encoding), as the covering does in the nucleon. |
@@ -182,7 +182,7 @@ These modules are exploratory. They are not part of `certifiedMass`. Each module
 
 ## Mass-formula pillar audit
 
-See [`PMHadrons/OVERVIEW.md`](../PMHadrons/OVERVIEW.md). The proton and neutron are the only
+See [`HadronsSubstrate/OVERVIEW.md`](../HadronsSubstrate/OVERVIEW.md). The proton and neutron are the only
 masses that use the full six-pillar ledger, and they are the template the nucleus ledger reuses
 (`LinkWeights`).
 
@@ -275,7 +275,7 @@ The finite `n×n×n` Dirichlet cube gives the mode weight `w = exp(−λ)`, with
 | 8 | 0.552289 | 0.878052 | 0.985674 | 0.999947 |
 | 10 | 0.570565 | 0.882195 | 0.985418 | 0.999949 |
 
-The fraction is not a lifetime. It multiplies the unknown `β·c0`. The old `3³` neutron template with the `41/43` margin (`877 s`) is retired. The current neutron is the PMHadrons continuum route (`923.37–923.39 s`, `PMHadronsDecay.NeutronContinuum`).
+The fraction is not a lifetime. It multiplies the unknown `β·c0`. The old `3³` neutron template with the `41/43` margin (`877 s`) is retired. The current neutron is the HadronsSubstrate continuum route (`923.37–923.39 s`, `HadronsTransitions.NeutronContinuum`).
 
 ### Decay labels
 

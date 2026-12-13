@@ -12,12 +12,12 @@ evaluated, which carries no modelling choice.
 
 | Residue | Size | Owner |
 | --- | --- | --- |
-| Hadronic two-loop term of the muon width, coefficient `[-0.0440,-0.0416]` (about `−0.23 ppm`), and the order-three allowance `[0,0.054] ppm` | below the enclosure width | PMHadrons TODO §7 (hadron spectral function) |
-| Strong dressing of the tau: common colour scale `μ*`, `c5 ∈ [0, 566]`, `c₃ ∈ [0, 92]`, `δNP ∈ [-0.010, 0]` | tau hadronic channel | PMHadrons TODO §4, PMHadronsDecay TODO |
-| Tau hadronic channels: the colour-record transition instance | tau hadronic channel | PMHadronsDecay (`TauHadronic`) |
-| Catalogue states to records beyond the leptons | quarks are records only inside composites | PMHadrons `EventPassages`; the t is FC `TopReserve`, `TopReading` |
+| Hadronic two-loop term of the muon width, coefficient `[-0.0440,-0.0416]` (about `−0.23 ppm`), and the order-three allowance `[0,0.054] ppm` | below the enclosure width | HadronsSubstrate TODO §7 (hadron spectral function) |
+| Strong dressing of the tau: common colour scale `μ*`, `c5 ∈ [0, 566]`, `c₃ ∈ [0, 92]`, `δNP ∈ [-0.010, 0]` | tau hadronic channel | HadronsSubstrate TODO §4, HadronsTransitions TODO |
+| Tau hadronic channels: the colour-record transition instance | tau hadronic channel | HadronsTransitions (`TauHadronic`) |
+| Catalogue states to records beyond the leptons | quarks are records only inside composites | HadronsSubstrate `EventPassages`; the t is FC `TopReserve`, `TopReading` |
 | Nearest cheaper final (`SectorStability.NearestGap`) | needs neutrino energies | FC: no E8 neutrino mass row (`MassHop`); until then the label-level least gap is a many-electron artifact |
-| The rate of the radiative final `μ → eγ` (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`). Its class is settled: a charged-lepton generation change is weak (PMHadrons `ChannelClass.muon_egamma_weak`, `muon_fastest`) | `μ → eγ` | PMFlavor downstream need (radiative suppression from the current and loop kernel) |
+| The rate of the radiative final `μ → eγ` (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`). Its class is settled: a charged-lepton generation change is weak (HadronsSubstrate `ChannelClass.muon_egamma_weak`, `muon_fastest`) | `μ → eγ` | PMFlavor downstream need (radiative suppression from the current and loop kernel) |
 
 When the hadron spectral function exists, read the muon midpoint residual as a test of the E8
 `G_F` (`τ ∝ G_F⁻²`): the hadronic-inclusive true midpoint `2.1969780 us` implies `−0.72 ppm`.

@@ -32,7 +32,7 @@ need. Both are recorded in `OVERVIEW.md` §Comparison.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction PMHadrons
+open ParticleAction HadronsSubstrate
 
 def alphaKappa : ℝ := 1 / (ν : ℝ)
 def alphaMu : ℝ := (χ : ℝ) / (σ : ℝ)

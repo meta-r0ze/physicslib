@@ -26,7 +26,7 @@ explicit obligation; no extra carrier space is identified with a particle.
 -/
 noncomputable section
 namespace ParticleSubstrate.AlignedRootWalk
-open Matrix ClockRing ClockAlignment ClockSymmetry E8Action.AlignedWalk
+open Matrix ClockRing E8Action.ClockAlignment ClockSymmetry E8Action.AlignedWalk
 open scoped Kronecker
 
 abbrev Root := ↥spacetimeRoots.toFinset

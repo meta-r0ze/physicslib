@@ -40,7 +40,7 @@ These are finite lattice facts. They select no rate, occupied state, held
 region or price.
 -/
 namespace ParticleSubstrate.SilentFrame
-open ClockRing ClockAlignment GenerationClock E8Substrate
+open ClockRing E8Action.ClockAlignment GenerationClock E8Substrate
 
 /-- Codes of the four silent basis roots at key (1,0), as in `silentBasisFour`. -/
 def frameCode : Fin 4 → ℕ := ![334225949, 339885434, 402633951, 407460760]

@@ -1,4 +1,4 @@
-import ParticleSubstrate.RootCollisionRoutes
+import ParticleAction.RootCollisionRoutes
 import E8Constants.CarrierChannels
 
 /-!
@@ -9,7 +9,7 @@ keep those pairs intact. This theorem uses E8Constants.CarrierChannels.electric;
 not assign a channel to a bare E8 root or admit either routing as physics.
 -/
 namespace ParticleAction.RootCollisionCharge
-open ParticleSubstrate.RootCollisionRoutes
+open ParticleAction.RootCollisionRoutes
 
 theorem routes_preserve_electric (b g : Bool)
     (p : Ports (ParticleSubstrate.ClockSymmetry.Root × E8Constants.PacketGaugeActions.Channels)) :

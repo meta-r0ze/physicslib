@@ -53,7 +53,7 @@ unimodular, nonzero lattices. `VacuumIndependence` gives, for each postulate, a 
 every other one but not that one (hyperbolic plane, D4, A2, ℤ, E8 ⊕ E8).
 
 `Channels.sectorBasis` is one placement of the two D4 sectors; it is not clock-aligned.
-`ParticleSubstrate.AlignedSectors.alignedSectorBasis` is the clock-aligned placement with the same
+`E8Action.AlignedSectors.alignedSectorBasis` is the clock-aligned placement with the same
 `d4d4` Gram matrix (`aligned_d4d4`).
 
 ## The six terms

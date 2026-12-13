@@ -17,7 +17,7 @@ The upstream template and its selection diagnostics do not import EP.
 noncomputable section
 namespace ParticleAction.GeneratorConstraintBoundary
 open Matrix E8Action.GeneratorConstraints E8Action.ConcreteFermion
-open ParticleSubstrate.ClockRing ParticleSubstrate.ClockAlignment ParticleSubstrate.ClockSymmetry
+open ParticleSubstrate.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSymmetry
 
 /-- Relation to the two existing retained keys, not a particle identity. -/
 def relation (k : E8Substrate.Glue) : BreakerRelation :=

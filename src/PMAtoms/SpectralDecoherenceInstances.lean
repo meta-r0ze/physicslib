@@ -1,8 +1,8 @@
 import ParticleConstants.Values
 import PMAtoms.SpectralWaveBridge
 import ParticleTransitions.BetaLattice
-import PMHadronsDecay.NeutronPrediction
-import PMHadronsDecay.MesonFiniteChannels
+import HadronsTransitions.NeutronPrediction
+import HadronsTransitions.MesonFiniteChannels
 import Mathlib.Tactic
 
 /-! **Model-input phase channels.**
@@ -15,7 +15,7 @@ decoherence rate as separate objects.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction ParticleTransitions PMHadrons PMHadronsDecay
+open ParticleAction ParticleTransitions HadronsSubstrate HadronsTransitions
 
 open PersistenceMechanics
 open PersistenceMechanics.EffectiveAction

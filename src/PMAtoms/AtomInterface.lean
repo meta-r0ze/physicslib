@@ -31,7 +31,7 @@ and the nucleus.
 noncomputable section
 namespace PMAtoms.AtomInterface
 open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord
-open PersistenceMechanics.UnitaryPillars PersistenceMechanics.PillarNecessity PMHadrons
+open PersistenceMechanics.UnitaryPillars PersistenceMechanics.PillarNecessity HadronsSubstrate
 
 /-- The electron's catalogue charge. -/
 theorem electron_charge : Species.charge .electron = -1 := by decide +kernel

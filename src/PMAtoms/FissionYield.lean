@@ -12,7 +12,7 @@ structural object.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction PMHadrons
+open ParticleAction HadronsSubstrate
 
 /-- Split with an arbitrary light fragment. -/
 def fissionSplitWith (z n : Nat) (p : Nuclide) : FissionSplit :=

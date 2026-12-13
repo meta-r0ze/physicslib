@@ -179,7 +179,7 @@ mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open
 for the mechanism missing in each system. No numerical definition changes.
 
 The application audit covers E8Substrate Impedance/RequirementMap; EP DecayLaw;
-PMHadrons MesonMasses/TollGovernor/CompositeMasses/Occupancy; PMAtoms
+HadronsSubstrate MesonMasses/TollGovernor/CompositeMasses/Occupancy; PMAtoms
 DecayInstantiation/ShellSystem/System/SystemTower; and E8Constants
 RequirementTable/RequirementComplement/BalancedAvailability, as well as the
 generic DecayChannel. None supplies the complete admitted model yet. Each

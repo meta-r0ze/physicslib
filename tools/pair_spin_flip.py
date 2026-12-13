@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Spin steps of hadrons from the pair flip price (comparison tool; E8Action PairSubRecord,
-PMHadrons SpinFlip).
+HadronsSubstrate SpinFlip).
 
 Rule (E8Action PairSubRecord): an aligned (spin-1) pair holds an orientation; a spin-0 pair holds
 none (PairSpin). The held orientation is re-established on every pair state the composite cannot
@@ -12,7 +12,7 @@ r_i r_j to the light part (r = m_l/m_s, m_l = (m_p+m_n)/6, m_s = m_l + (sigma/2)
 So one light flip costs 3 lines in a baryon, 9 in a meson. No fitted input.
 Data: PDG 2024 (Breit-Wigner masses; isospin averages where noted).
 
-Spectrum (PMHadrons SpinFlip): signed price per sigma_i.sigma_j unit, 3/4 line (baryon) and 9/4
+Spectrum (HadronsSubstrate SpinFlip): signed price per sigma_i.sigma_j unit, 3/4 line (baryon) and 9/4
 line (meson); a hadron is the nucleon (pion) plus (sigma/2) alpha^-1 per strange part plus the change
 in its spin price.
 

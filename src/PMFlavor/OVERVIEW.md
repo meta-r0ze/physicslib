@@ -5,7 +5,7 @@ event moves a record from one generation to another; its weight is the conductan
 between them, built from the node pieces (through weight `α = 1/Z`, the half-turn aperture `π`, the
 unit boundary crossed `π` or run along `1/π`, legs in series, channels in parallel). The passage
 count reads `G` as an amplitude for a coloured record and a probability for a lepton
-(`ConductionRule.readout`, `PMHadrons.EventPassages`). PM-4's three transfer types are three kinds
+(`ConductionRule.readout`, `HadronsSubstrate.EventPassages`). PM-4's three transfer types are three kinds
 of path. The matrix is the unitary completion of the three amplitudes, ordered inside the event;
 its phase is the event's one holonomy (`EventTransfer`).
 
@@ -233,12 +233,12 @@ stays. With both FC terms, the GST form |Vus| = |sqrt(md/ms) - e^{i phi} sqrt(mu
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Current/mixing rules, including GenerationCurrent/GenerationWeak (the family order is FC's) | GenerationKeys; EP identity; FC masses; E8Action generic identity/algebra | PMHadrons and later decay/mixing adapters | Check ExchangeConventions and the admitted current/basis. Do not redefine the key or infer family names from an index. |
+| Current/mixing rules, including GenerationCurrent/GenerationWeak (the family order is FC's) | GenerationKeys; EP identity; FC masses; E8Action generic identity/algebra | HadronsSubstrate and later decay/mixing adapters | Check ExchangeConventions and the admitted current/basis. Do not redefine the key or infer family names from an index. |
 
 
 ## One-reference CKM factors
 
-CKM now reads KA NodeLaws.OneClassNode and one_class_node. rot23_one_reference,
+CKM now reads ParticleAction.NodeLaws.OneClassNode and one_class_node. rot23_one_reference,
 rot13_one_reference and rot12_one_reference prove fixed reference classes 0,1,2 and hence
 identity reference row/column plus a unitary 2x2 complement. ckm_one_reference_product
 combines these with the unchanged ckm_eq_product. The algebraic acting reference order is

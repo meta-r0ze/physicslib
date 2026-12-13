@@ -23,7 +23,7 @@ rather than global admission. The proof needs coverage only at the target tier a
 
 `ClosedHold.admitted_covers` proves coverage for `n ≤ topTier x` directly from the specified admitted support and `heldDim x n = n`. `regulates_forced` composes the bounds at each earlier tier. Its only remaining named persistence premise is `TierPersistence`; `closed_regulates_boundary` supplies tier 2 from `Closes`, and `open_regulates_configuration` supplies tier 1 from its negation. No global displacement hypothesis remains in these composite theorems.
 
-**Physical boundary of the repair.** `no_flux_admissible` proves `ImpedanceMatching.Admissible 0 reserve source load` when reserve is nonnegative. It contains no coordinate, displacement law, or `Closes` hypothesis. It cannot derive independent boundary displacements or the physical identification of `Closes` with an owned sphere. Bounded coverage is proved for the defined support; it is not a new theorem deriving noise from zero flux. PMHadrons TODO §2 therefore retains/restores **Closed hold reading** for this physical identification. The bounded algebra itself is repaired.
+**Physical boundary of the repair.** `no_flux_admissible` proves `ImpedanceMatching.Admissible 0 reserve source load` when reserve is nonnegative. It contains no coordinate, displacement law, or `Closes` hypothesis. It cannot derive independent boundary displacements or the physical identification of `Closes` with an owned sphere. Bounded coverage is proved for the defined support; it is not a new theorem deriving noise from zero flux. HadronsSubstrate TODO §2 therefore retains/restores **Closed hold reading** for this physical identification. The bounded algebra itself is repaired.
 
 A separate Lean check verifies both the impossibility of the old hypothesis and an explicit witness of `TierPersistence` for the defined composite regulation, establishing that the repaired statement is usable without inconsistent premises. Axiom checks of the new forcing and composite specialization use only `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -101,7 +101,7 @@ Spin 0 removes the orientation sub-record; it does not set the remaining binding
 
 ## (c) Changes and checks
 
-Committed work comprises the bounded FC forcing proof and its full-tier specialization; the `ClosedHold` finite-tier specialization; clarification of the surviving `PairSubRecord` price reading; the reproducible comparison script and this report; and PMHadrons/E8Action/FC OVERVIEW and TODO updates. **Nothing in Lean replaces the spin occupation product: the orientation demand/service law is missing.** No new measured constant enters `src`.
+Committed work comprises the bounded FC forcing proof and its full-tier specialization; the `ClosedHold` finite-tier specialization; clarification of the surviving `PairSubRecord` price reading; the reproducible comparison script and this report; and HadronsSubstrate/E8Action/FC OVERVIEW and TODO updates. **Nothing in Lean replaces the spin occupation product: the orientation demand/service law is missing.** No new measured constant enters `src`.
 
 Targeted Lean checks cover the changed forcing and closed-hold modules, the nonvacuity check, `PairSubRecord`, and downstream `NucleonLedger`. The standalone nonvacuity check is shipped with the diagnostic under `tools/check_closed_hold.lean`. Only fast individual-file checks are used; no full build or whole-tree audit is claimed. A targeted `lake build ParticleConstants.RegulationForcing` initially failed because the sandbox could not remove an external cached artifact; subsequent direct `lake env lean -o ...` checks write only the required module artifacts.
 
@@ -116,14 +116,14 @@ The level-to-line identification; physical colour-blind admission; `Closes` as a
 The report's claims refer to the repository versions in this change:
 
 * `src/ParticleConstants/RegulationForcing.lean`: `forced_fresh_bounded`, `forced_fresh`, `TierPersistence`.
-* `src/PMHadrons/ClosedHold.lean`: `admitted_covers`, `regulates_forced`, closed/open specializations.
-* `src/PMHadrons/NucleonInterface.lean`: `no_flux_admissible`.
+* `src/HadronsSubstrate/ClosedHold.lean`: `admitted_covers`, `regulates_forced`, closed/open specializations.
+* `src/HadronsSubstrate/NucleonInterface.lean`: `no_flux_admissible`.
 * `src/E8Action/Execution/RestExecution.lean`: `model`, `map_gain_covers`.
 * `src/PersistenceMechanics/Execution/CompositeExecution.lean`: interface fields, `Persists`, `own_capacity_needed`.
 * `src/PersistenceMechanics/CapacityPartitioning.lean`: `capacity_of_levels`, `occupied_le_reserved`, `service_balance`, `feasible_family`.
 * `src/E8Action/PairSubRecord.lean` and `PairSpin.lean`: colour counts, encoding levels and aligned-pair weights.
 * `src/ParticleConstants/{RowTemplate,LightPair,ReadoutScale}.lean`: input formulas and scale boundary.
-* `src/PMHadrons/{SpinFlip,NucleonLedger,CompositeMasses}.lean`: existing conditional accounts.
+* `src/HadronsSubstrate/{SpinFlip,NucleonLedger,CompositeMasses}.lean`: existing conditional accounts.
 * `tools/{pair_spin_flip,spin_scaling_tests}.py` and the task: frozen comparison inputs.
 
 ## Complete numerical tables

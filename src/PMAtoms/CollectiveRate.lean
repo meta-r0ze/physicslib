@@ -15,7 +15,7 @@ the channel barrier to a hazard and then to `Rates.meanLife` and `PersistsOn`.
 
 noncomputable section
 namespace PMAtoms
-open PersistenceMechanics PMHadrons
+open PersistenceMechanics HadronsSubstrate
 
 /-- Schematic barrier suppression.  The physical barrier/clock normalization is
 still an open E8 input. -/

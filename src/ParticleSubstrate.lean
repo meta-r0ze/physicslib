@@ -15,19 +15,9 @@ import ParticleSubstrate.LocalController
 import ParticleSubstrate.RingReceiver
 import ParticleSubstrate.BoundaryErasure
 import ParticleSubstrate.Components
-import ParticleSubstrate.ClockAlignment
 import ParticleSubstrate.ClockTickWeights
 import ParticleSubstrate.ClockSites
-import ParticleSubstrate.NodeInterface
-import ParticleSubstrate.NodeBoundary
-import ParticleSubstrate.NodeRecord
-import ParticleSubstrate.NodeAction
-import ParticleSubstrate.WallCrossing
-import ParticleSubstrate.AlignedSectors
-import ParticleSubstrate.ClockPlaneProjection
 import ParticleSubstrate.ClockSymmetryGenerators
-import ParticleSubstrate.JointSuccessorConstraints
-import ParticleSubstrate.RootCollisionRoutes
 import ParticleSubstrate.AlignedAmplitude
 import ParticleSubstrate.AlignedRootWalk
 import ParticleSubstrate.ClockAxis
@@ -37,7 +27,6 @@ import ParticleSubstrate.RestReversal
 import ParticleSubstrate.LineCount
 import ParticleSubstrate.GenerationClock
 import ParticleSubstrate.SilentFrame
-import ParticleSubstrate.SectorBudget
 import ParticleSubstrate.SectorDisturbance
 import ParticleSubstrate.LinkCrossing
 import ParticleSubstrate.GradedWalls
@@ -57,14 +46,11 @@ import E8Action.LightSpectrum
 import E8Action.CarrierRatio
 import ParticleSubstrate.RestSchedule
 import ParticleSubstrate.SubstrateSchedule
-import ParticleSubstrate.MaximinRefresh
 import ParticleSubstrate.VertexTicks
-import ParticleSubstrate.FlipReadPricing
 import ParticleSubstrate.NodeCarriers
 import ParticleSubstrate.SectorPillars
 import ParticleSubstrate.ColourMap
 import ParticleSubstrate.SectorPillarsCPG
 import ParticleSubstrate.SectorToll
-import ParticleSubstrate.NodeLaws
 
 /-! Internal E8 node transport, packet handoff and booked boundary erasure. -/

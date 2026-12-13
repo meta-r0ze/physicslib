@@ -15,7 +15,7 @@ kept separate with an explicit model-input phase cost.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction PMHadrons
+open ParticleAction HadronsSubstrate
 
 open PersistenceMechanics
 open PersistenceMechanics.EffectiveAction

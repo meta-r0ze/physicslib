@@ -8,7 +8,7 @@ noncomputable section
 namespace ParticleAction.GenerationIndexBridge
 open E8Action ParticleSubstrate.GenerationIndex ParticleAction.TrialityWalk
 open ParticleSubstrate.ClockRing ParticleAction.ChannelPlacement
-open ParticleSubstrate.ClockAlignment ParticleSubstrate.ClockSymmetry
+open E8Action.ClockAlignment ParticleSubstrate.ClockSymmetry
 
 theorem carrier_key_table : ∀ (c : Fin 3) (v : CarrierEvents.Carrier c),
     internalClass (sector1Embed (d4FromEps (CarrierEvents.vector v)))=(E8Substrate.Generation.packetToKey c).val := by

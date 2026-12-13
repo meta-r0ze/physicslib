@@ -28,7 +28,7 @@ length), the promotion moves a one-cell envelope (aperture `env(1)`) along one n
 closing path the reference owns (length `Z − πD`, covering saved). PM-4's transfer types fit: a
 capacity promotion moves capacity, an envelope; a coordinate jump moves a point, unit aperture, and
 its other-wall path has no owner on the far side, so no saving and a boundary to cross (`|V_ub|`).
-The one leg is the node-boundary crossing count (`ParticleSubstrate.NodeBoundary.legs`: the reference-
+The one leg is the node-boundary crossing count (`ParticleAction.NodeBoundary.legs`: the reference-
 wall change has one leg); the jump's two legs are the class vertex's degree
 (`LinkKronComparison.two_leg_from_incidence`). Open: the KA reading that the node's interior is the
 reference's wall side, and why the aperture is one cell wide.

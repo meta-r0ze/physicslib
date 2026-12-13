@@ -21,7 +21,7 @@ numerical barrier surface is still a candidate.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction PMHadrons
+open ParticleAction HadronsSubstrate
 
 /-- A two-fragment fission split. -/
 structure FissionSplit where

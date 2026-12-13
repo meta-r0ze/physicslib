@@ -21,7 +21,7 @@ justified; neither is supplied as a new physical premise here.
 noncomputable section
 namespace ParticleAction.WalkCovariance
 open Matrix E8Action
-open ParticleSubstrate.ClockRing ParticleSubstrate.ClockAlignment ParticleSubstrate.ClockSymmetry
+open ParticleSubstrate.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSymmetry
 open ParticleAction.ChannelPlacement
 
 def internalSwapRoot : V := sector1Embed (d4FromEps ![0,1,-1,0])

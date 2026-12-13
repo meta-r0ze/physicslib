@@ -45,7 +45,7 @@ follow from the second):
    (`W(D₄)` with the Hadamard map of `E8Substrate.ChannelSymmetry`, order 384), the stabilizer of the
    lepton axis (order 48) has two orbits on the 14 quark channels, sizes 6 and 8.
 2. **Interface-limited conduction: PM-4.** The in-cycle transfer is the continuous, adjacent mode
-   (`in_cycle_is_boundary_conduction`, from `ParticleSubstrate.NodeBoundary.mode_continuous_iff`), PM-4's boundary
+   (`in_cycle_is_boundary_conduction`, from `ParticleAction.NodeBoundary.mode_continuous_iff`), PM-4's boundary
    conduction, which is interface-limited (`PersistenceMechanics.InformationTransfer`): its
    conductance is the interface measure over the thickness (`interfaceConductance`). The interface
    is the unit-width boundary, Barbier length `π`, the same boundary the node paths run along
@@ -121,8 +121,8 @@ theorem equal_share_from_closure (N : ℕ) (hN : 0 < N) (share : Fin N → ℝ)
 /-- **The in-cycle transfer is PM-4's boundary conduction**: adjacent, continuous, and it does not
 expand capacity. -/
 theorem in_cycle_is_boundary_conduction :
-    ParticleSubstrate.NodeBoundary.mode 0 = .inCycle ∧ (ParticleSubstrate.NodeBoundary.mode 0).continuous = true ∧
-      (ParticleSubstrate.NodeBoundary.mode 0).adjacent = true ∧ (ParticleSubstrate.NodeBoundary.mode 0).expandsCapacity = false := by
+    ParticleAction.NodeBoundary.mode 0 = .inCycle ∧ (ParticleAction.NodeBoundary.mode 0).continuous = true ∧
+      (ParticleAction.NodeBoundary.mode 0).adjacent = true ∧ (ParticleAction.NodeBoundary.mode 0).expandsCapacity = false := by
   decide
 
 /-- **Interface-limited conduction.** The conductance of a transfer limited by an interface is the

@@ -1,7 +1,7 @@
 """MassHop placement robustness (check; no data).
 
 `ParticleConstants.MassHop` uses one certified aligned placement of the spacetime D4
-(`ParticleSubstrate.ClockAlignment`). `tools/clock_slice_alignment.py` finds ten aligned
+(`E8Action.ClockAlignment`). `tools/clock_slice_alignment.py` finds ten aligned
 placements with clock-word readings {-1: 6, +1: 6}. This script recomputes the mass-hop
 data on each: for every ordered pair of internal packets joined by a hop class, the
 per-packet count of branches whose shortest forward-only round trip is >= 42 ticks,

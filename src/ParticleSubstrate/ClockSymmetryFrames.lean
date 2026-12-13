@@ -11,7 +11,7 @@ It uses the normal form of arbitrary elements of the intrinsic stabilizers.
 -/
 noncomputable section
 namespace ParticleSubstrate.ClockSymmetry
-open Matrix E8Substrate.Lattices ParticleSubstrate.ClockRing ParticleSubstrate.ClockAlignment
+open Matrix E8Substrate.Lattices ParticleSubstrate.ClockRing E8Action.ClockAlignment
 
 def allFrames : Fin 48 → SpatialFrame :=
   ![(![0,1,2],![false,false,false]),

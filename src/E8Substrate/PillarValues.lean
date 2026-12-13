@@ -4,7 +4,7 @@ import E8Substrate.Impedance
 # Exact pillar values at the E8 baseline
 
 The Toll and Margin pillars of `impedance` at the E8 parameters, as exact rationals. One copy for
-every library (PMHadrons, PMAtoms, e8p).
+every library (HadronsSubstrate, PMAtoms, e8p).
 -/
 
 namespace E8Substrate

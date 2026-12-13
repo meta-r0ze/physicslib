@@ -21,6 +21,7 @@ still holds for carrier permutations, but it does not exclude this spin action.
 | Factor order | `word_covariant`, `palindrome_not_permutation_invariant` | Covariance also transforms the ordered word. A palindrome alone does not make the tick invariant under a root permutation. |
 | Cubic restriction | `cubic_factor`, `cubic_ordered` | The ordered cubic word gives the existing split. The symmetric tick uses a different finite-step order. |
 | Actual aligned roots | ParticleSubstrate `AlignedRootWalk.order_complete`, `same_orbit_iff`, `invariant_rates_iff` | Gplus has three orbits of sizes 6, 6, 12. Invariant rates are three real scalars. |
+| Clock alignment | `ClockAlignment`, `AlignedSectors`, `ClockPlaneProjection` | Clock-plane projection and the aligned D4 sector basis. Physical sector selection remains open. |
 | Coefficient family | `AlignedWalk.seed_stabilizer`; ParticleSubstrate `AlignedRootWalk.three_seed_formula` | For a supplied unitary carrier representation, three seed matrices determine the family. Each must satisfy its stabilizer commutants, nilpotence and normalization. This is not three unconstrained matrices. |
 | Vector-action obstruction and resolution | EP `WalkCovariance.no_fixed_root_clifford`; `WalkSpinTransport.fixed_root_resolved` | The old vector permutation still fails. The spacetime spin lift of that internal reflection is scalar, so it commutes with every link. |
 | Pin reflection | `PinAction.reflection_unitary`, `fixes_beta`, `reflects_alpha` | Ordinary conjugation uses beta*gamma*alpha(n), the chirality-corrected graded Pin reflection. Matrices and orientation come from the existing Hamiltonian. |
@@ -288,7 +289,7 @@ Hermitian `H`, unitary transport of a normalized `φ`, with two-branch response
 | Execution | `Execution/` (namespace `E8Action.Execution`) | The E8 records, wholes and vacuum cell, instances of `PersistenceMechanics.Execution`: see the section Execution below. |
 | Gauge price scale | `GaugePriceScale.basis_flags`, `survival_is_gibbs` | The flags of all colour basis carriers on a unitary loop sum to `Re tr(1 - U)/2`. With Tolls counted in registrations (`TollAmplitude`, `beta c_0 = 1`) and each loop read once per tick by the complete basis (`FlatPersistence.flat_iff`, Economy), survival is the D4 Gibbs weight at `beta = 1/2` on `Re tr(1 - U)`: `beta_W = N/2` (3/2 for colour), the strong-coupling side. |
 | Colour-singlet flux junction | `SingletJunction` | `sum_abs_ge` and `sum_abs_median` prove the one-axis bound and median equality. `junction_least` and `junction_attained` give the least total L1 length, `spread`. `spread_nonneg` and `spread_le_six` bound it by 0..6 links on the 3x3x3 cube. `spread_eq_zero_iff` says zero means all carriers occupy one site. Link price and interacting dynamics are separate. |
-| Minimal persistent cube | `MinimalCube` | `cube_interior_iff`: an `n³` cube has an interior vertex iff `n ≥ 3`, so `3×3×3` is the smallest volume-persistent cube; vertex counts `1`/`26`/`27` (moved from PMHadrons) | |
+| Minimal persistent cube | `MinimalCube` | `cube_interior_iff`: an `n³` cube has an interior vertex iff `n ≥ 3`, so `3×3×3` is the smallest volume-persistent cube; vertex counts `1`/`26`/`27` (moved from HadronsSubstrate) | |
 | Discrete causal structure | `DiscreteCausal` | The causal preorder on `ℕ × X` induced by the update stencil `Reach` (≤27 sites/tick): `causal_refl`, `causal_trans`, `causal_one_tick`; `CausallyTrapped`; `zero_clock_not_horizon` (a capacity point is not trapped) | Continuum metric / Lorentzian comparison |
 | Spatial metric | `SpatialResponse` | Diagonal optical metric `g_ij = n_i² δ_ij = δ_ij/c_i²` from the same capacity ledger; `spatialMetric_from_index`, `spatialMetric_isotropic` (isotropy from an axis-independent load) | The optical-metric reading; off-diagonal shear |
 | Coulomb kernel | `CoulombKernel`, `LatticeGreen3D`, `CubeGreen3` | Green's-function interface `Kernel` with `lap_green` and `symm`; `pairEnergy`; concrete 2/3/4-site path kernels `green2/green3/green4` with `pathLap*_green*` (`lap G = δ`); exact rational Dirichlet Green functions on the `2×2×2` interior (`greenCube`, `cubeLap_green`) and on the `3×3×3` cube (`greenCube3`, `cube3Lap_green`, `greenCube3_symm`), namespace `E8Action.LatticeGreen` (moved from PMAtoms) | General path/cycle Green's function; Paper 3 charge source |
@@ -356,8 +357,8 @@ OVERVIEW, "Six terms"). `Execution/DefectPrice` holds the bridge theorems. Term 
 | --- | --- | --- | --- |
 | Capacity | `pi Delta`: the largest causal boundary, one transition per boundary edge (`CapacityBarbier.capacity_is_max`) | intake `pi` per tick, `pi Delta` per refresh (KA `LineCount.line_maximum_in_events`, `ModeRecord.single_line_iff`) | **the same number two ways** (`DefectPrice.capacity_two_ways`); a minimal defect saturates one line |
 | Map | `chi` closures of the boundary per cycle (`Descartes.descartes`) | reference held, drift corrected (`map_gain_covers`) | the defect's closures; the lepton rows carry `-chi`, an owned boundary's shared references (FC) |
-| Margin | one configuration among description, local tree and cone (`PersistenceCounts.causal_cone_card`) | robust distance to the site cell (`viable_is_site_cell`) | the cone `Delta^2` is shared with the nucleon base (PMHadrons `NucleonBase`) and FC's margin at provision `Delta` |
-| Governor | `chi/Delta` per slot, removed (`ImpedanceTerms.governor_uniform`) | feedback bounded (conserved norm) | the defect's turning credit per slot; PMHadrons `TollGovernor.governorPerSlot` |
+| Margin | one configuration among description, local tree and cone (`PersistenceCounts.causal_cone_card`) | robust distance to the site cell (`viable_is_site_cell`) | the cone `Delta^2` is shared with the nucleon base (HadronsSubstrate `NucleonBase`) and FC's margin at provision `Delta` |
+| Governor | `chi/Delta` per slot, removed (`ImpedanceTerms.governor_uniform`) | feedback bounded (conserved norm) | the defect's turning credit per slot; HadronsSubstrate `TollGovernor.governorPerSlot` |
 | Toll | the probability a transition preserves the defect (`PersistenceEvents.toll_persistence`) | a positive tick floor (`ClockScale.recordTick`) | two factors of one price `c₀ f`: System 2's term is `f`; the record's floor is a per-transition duration, read as `c₀` (a reading; `DefectPrice`); `f` from the record: KA `VertexTicks.toll_from_update` (the keeping filter is the record's valid returns under its refresh) and `record_protocol` (`1/167`) |
 | Protocol | the coordinated successor among `R_M - sigma` addresses, removed (`PersistenceEvents.protocol_persistence`) | coherent exchange between the walls (`UnitaryProtocol`) | same split: the record's Protocol must be present (its update is a function, one successor); System 2 prices how often that successor is the coordinated one (`1/167`, removed) |
 
@@ -647,7 +648,7 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
   `CarrierStatistics` (exchange is a relative full turn, `−1`; antisymmetry and exclusion).
   `DistinctionEvents` (Pauli coincidence of identical carriers: electrons, `pairs_split`,
   `electronEvents_eq` (Hund); nucleon links and the orientation orbit read downstream in PMAtoms
-  `IsospinLedger` and PMHadrons `HadronForm`). `PairSpin` (a composite's spin pattern, pair by pair,
+  `IsospinLedger` and HadronsSubstrate `HadronForm`). `PairSpin` (a composite's spin pattern, pair by pair,
   any pair: `pairUnits` `Σσᵢ·σⱼ`, `alignedPairs`; π `−3`, ρ `+1`, N `−3`, Δ `+3`; one flip is `4`
   units; `delta_minus_nucleon` `3/2` flips, `rho_minus_pion` one). `PairSubRecord` (an aligned pair
   holds its orientation on every colour state exchange allows, `quarkPairStates` `3`,
@@ -658,7 +659,7 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
   marginal encoding bounds, not independence of overlapping pair records; a line per level is
   reserved capacity, while `flipPrice` retains the unproved product occupation reading;
   `baryon_flip` 3 lines, `meson_flip` 9, `delta_minus_nucleon_lines` `9/2`; hadron rows in
-  PMHadrons `SpinFlip`). FC-row drift/line-count candidates fail the meson and baryon
+  HadronsSubstrate `SpinFlip`). FC-row drift/line-count candidates fail the meson and baryon
   comparisons (`tools/spin_level_occupancy.py`); the orientation demand and service law are missing.
   `PairSpin.alignedPairs` is the canonical triplet-projector sum; its sharp value does not
   construct classical pair records or disjoint service requests.
@@ -759,7 +760,7 @@ the existing covariant root family without a further directed-pair action.
 | Module | Canonical results | Boundary |
 | --- | --- | --- |
 | CyclicSpectrum | `cycle_spectrum`, `cycle_phases`, `cycle_phase_lower`, `cycle_gap_attained` | Generic cyclic-shift spectrum; no chosen clock or occupied mode. |
-| SectorBudget | `energy`, `lattice_time_dilation`, `rate_antitone_central`, `principal_zone_counterexample`, `sector_cKf`, `sector_response_budget` | Existing two-stream dispersion and explicit billing/response premises. KA supplies only its clock-capacity instance. |
+| SectorBudget | `energy`, `lattice_time_dilation`, `rate_antitone_central`, `principal_zone_counterexample`, `sector_cKf`, `sector_response_budget` | Existing two-stream dispersion and explicit billing/response premises. ParticleAction supplies only its clock-capacity instance. |
 | WallRest | `hamiltonian_covariant`, `domainLink`, `directed_projector`, `directed_rank`, `light_eigenvalue`, `directed_generator`, `directed_seesaw_bounds` | Reuses DomainWallSpectrum, DetuningGap, WallDispersion and WallSeesaw; no E8 seeds, physical detuning or flavor link is selected. |
 
 KA imports these results. Its remaining wall theorems instantiate the actual
@@ -788,7 +789,7 @@ Forward t and 1/t have the same delta-normalized invariant pair (`LightSpectrum.
 
 | Question | Result | Lean entry point and contract |
 | --- | --- | --- |
-| Read price | An occurring read has positive price with positive occurrence probability and unit toll. No rate is set here. | KA `FlipReadPricing.positive_read_price`; E8Action `PersistenceSelection.event_price_pos`. The same execution-count rule underlies E8Constants `VevEntry.economy_one_insertion`. |
+| Read price | An occurring read has positive price with positive occurrence probability and unit toll. No rate is set here. | ParticleAction `FlipReadPricing.positive_read_price`; E8Action `PersistenceSelection.event_price_pos`. The same execution-count rule underlies E8Constants `VevEntry.economy_one_insertion`. |
 | Shared implementation | An accessible shared schedule is strictly cheaper than a nonempty conditioned-read schedule when their non-read bill is the same. | `shared_strictly_cheaper`. A zero-event schedule has no strict read saving. The internal read execution is a pricing contract, not inferred from a diagonal operator. |
 | Exact conditioned types | For the exact target spectra and a supplied shared flip, the minimum reads each incompatible type-event once and reads no compatible type-event. | `LightSpectrum.Compatible`, `spectrumRequired`, `type_spectrum_selection`. Requires independent replacement/admission of the same-spectrum implementations and a common non-read bill. |
 | Economy | Positive survival hazard selects exactly that read minimum. | `persistence_selects_reads`; reuse `RefreshSchedule.strict_if_extra` and `PersistenceSelection.survival_strictAnti`. |

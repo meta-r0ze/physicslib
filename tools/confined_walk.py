@@ -162,7 +162,7 @@ for tau in (0.0,0.02,0.05,0.1,0.2,0.3,0.5):
     S=sub.conj().T@np.kron(np.eye(2*V),Sg)@sub; out.append(np.linalg.eigvalsh((S+S.conj().T)/2).max())
   print(n,'tau',tau,'E %.4f deg %d  <Sx> %.4f <Sy> %.4f <Sz> %.4f'%(e,sel.sum(),*out),flush=True)
 
-print('--- lattice scale from the E8 proton radius (PMHadrons.protonRadius_value) ---')
+print('--- lattice scale from the E8 proton radius (HadronsSubstrate.protonRadius_value) ---')
 n=3; Ns=[]
 for j in range(3): M,sites=Nw(n,j,'0'); Ns.append(M)
 V=len(sites); w,Vv=np.linalg.eigh(np.kron(np.eye(V),H0)-sum(Ns))

@@ -10,7 +10,7 @@ across the whole interval, then multiplies by `15/16` ("sterile channel").
 * Flavor thresholds enter as hypotheses (positive log intervals `L₁`, `L₂`). A colour count has
   no scale-free value of its own; only ratios of colour counts persist
   (`ParticleConstants.ReadoutScale`), so no absolute quark mass is available to place a threshold,
-  here or above. `PMHadronConstants.StrongDressing` now derives the thresholds from the rows at one common
+  here or above. `HadronConstants.StrongDressing` now derives the thresholds from the rows at one common
   colour scale `μ*` and gives the `α_s^(3)(m_τ)` interval.
 * `three_flavors_inflate`: for any positive log intervals, using three flavors throughout
   gives a strictly smaller `α_s⁻¹` (larger `α_s`) at the tau mass than the threshold law.

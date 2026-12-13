@@ -13,7 +13,7 @@ finite spectral beta channel.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction PMHadrons
+open ParticleAction HadronsSubstrate
 
 /-- Boltzmann weight of one collective channel. -/
 noncomputable def collectiveBarrierWeight (barrier : ℝ) : ℝ :=

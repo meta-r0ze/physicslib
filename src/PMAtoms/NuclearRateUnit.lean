@@ -1,4 +1,4 @@
-import PMHadronConstants.TollGovernor
+import HadronConstants.TollGovernor
 import ParticleTransitions.RateModel
 import PMAtoms.CollectiveRate
 import PMAtoms.NuclearExitWaveBridge
@@ -11,7 +11,7 @@ import Mathlib.Tactic
 The per-channel rate is `β · c0 · Σ prob` (`ParticleTransitions.channelRate`), with `c0 = 1` the
 toll (`PersistenceMechanics.EventCount`) and `β` the hazard. The one input named by the review is the *absolute
 attempt frequency* `β · c0`. On E8 the per-slot share that keeps a system going is the **Governor**
-credit `χ/Δ = 2/43` (`PMHadronConstants.TollGovernor.governorPerSlot`, from
+credit `χ/Δ = 2/43` (`HadronConstants.TollGovernor.governorPerSlot`, from
 `E8Substrate.ImpedanceTerms.governor_uniform`); it already appears as the phase margin
 (`PMAtoms.PersistenceComplex.phaseMargin_eq_one_add_governor`, `41/43 = 1 + governorTerm`).
 

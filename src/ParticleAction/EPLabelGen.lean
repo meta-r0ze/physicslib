@@ -42,7 +42,7 @@ noncomputable section
 namespace ParticleAction.EPLabelGen
 open E8Substrate (Generation)
 
-open ParticleSubstrate.ClockRing ParticleSubstrate.ClockAlignment ParticleSubstrate.ClockSites
+open ParticleSubstrate.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSites
 open E8Constants.PacketGaugeActions
 open ParticleAction.ChannelVectors ParticleAction.ChannelPlacement
 open ParticleAction.ProtocolInventory
@@ -59,10 +59,10 @@ def channelE8Gen (g : Fin 3) (c : Channels) : V :=
 
 /-- The halved internal pairings: the channel's internal class. -/
 def channelKeyGen (g : Fin 3) (c : Channels) : E8Substrate.Glue :=
-  ((((E8Substrate.Lattices.pairing (channelE8Gen g c) ParticleSubstrate.AlignedSectors.p +
+  ((((E8Substrate.Lattices.pairing (channelE8Gen g c) E8Action.AlignedSectors.p +
       E8Substrate.Lattices.pairing (channelE8Gen g c) t) / 2 : ℤ) : ZMod 2),
-   (((E8Substrate.Lattices.pairing (channelE8Gen g c) ParticleSubstrate.AlignedSectors.p +
-      E8Substrate.Lattices.pairing (channelE8Gen g c) ParticleSubstrate.AlignedSectors.s) / 2 : ℤ) : ZMod 2))
+   (((E8Substrate.Lattices.pairing (channelE8Gen g c) E8Action.AlignedSectors.p +
+      E8Substrate.Lattices.pairing (channelE8Gen g c) E8Action.AlignedSectors.s) / 2 : ℤ) : ZMod 2))
 
 /-- Generation `0` is the reference placement. -/
 theorem channelE8Gen_zero (c : Channels) : channelE8Gen 0 c = channelE8 c := rfl

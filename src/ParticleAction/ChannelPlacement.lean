@@ -1,4 +1,4 @@
-import ParticleSubstrate.AlignedSectors
+import E8Action.AlignedSectors
 import ParticleAction.ChannelVectors
 import E8Constants.PreparationSelection
 import ParticleAction.WireReferenceCost
@@ -7,7 +7,7 @@ import ParticleAction.WireReferenceCost
 # Placing the sixteen channels in the aligned internal D4
 
 `ChannelVectors.channelCoord` writes each channel in the doubled epsilon
-coordinates of a D4. `ParticleSubstrate.AlignedSectors` supplies a clock-aligned
+coordinates of a D4. `E8Action.AlignedSectors` supplies a clock-aligned
 internal D4 with simple roots `p, q, r, s`. This module converts the channel
 coordinates to those simple-root coordinates and embeds them in E8 through the
 sector-1 columns.
@@ -39,8 +39,8 @@ namespace ParticleAction.ChannelPlacement
 
 open Matrix
 open ParticleSubstrate.ClockRing
-open ParticleSubstrate.ClockAlignment
-open ParticleSubstrate.AlignedSectors
+open E8Action.ClockAlignment
+open E8Action.AlignedSectors
 open E8Substrate
 open E8Substrate.Channels
 open ParticleAction.ChannelVectors
@@ -49,7 +49,7 @@ open ParticleAction.ProtocolInventory
 
 /-- The internal simple root named `r` in `AlignedSectors`, renamed here to
 avoid clashes with root variables. -/
-def t : V := ParticleSubstrate.AlignedSectors.r
+def t : V := E8Action.AlignedSectors.r
 
 /-- The internal D4 class key: the two parity pairings with the internal
 simple system. -/

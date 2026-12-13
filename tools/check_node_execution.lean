@@ -1,4 +1,4 @@
-import ParticleSubstrate.NodeAction
+import ParticleAction.NodeAction
 import E8Action.Execution.ModeRecord
 import E8Action.ChiralityConvention
 import Lean
@@ -17,14 +17,14 @@ example : ¬ 0 < (0 : ℝ) * E8Substrate.ClockScale.recordTick.electronUnits := 
 
 #print axioms E8Action.Execution.ModeRecord.stationary_fixed
 #print axioms E8Action.ChiralityConvention.physicalBackground_kernel
-#print axioms ParticleSubstrate.NodeAction.branch_phase_invariant
+#print axioms ParticleAction.NodeAction.branch_phase_invariant
 
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   for mod in env.allImportedModuleNames do
     if ["PMFlavor", "ParticleAction", "ParticleConstants",
-        "PMHadronConstants", "PMHadrons", "PMAtoms", "PMCosmology"].any
+        "HadronConstants", "HadronsSubstrate", "PMAtoms", "PMCosmology"].any
         (fun p => mod.toString.startsWith p) then
       throwError "Later-library import: {mod}"
   logInfo "Node construction diagnostic: no later libraries imported"

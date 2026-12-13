@@ -2,7 +2,7 @@ import E8Constants.CarrierChannels
 import E8Constants.ProgramClasses
 import ParticleAction.FootprintNoGo
 import ParticleAction.TierLedger
-import ParticleSubstrate.ClockPlaneProjection
+import E8Action.ClockPlaneProjection
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
@@ -88,7 +88,7 @@ information from their shapes. The constraints supply no event-count functional.
 
 namespace ParticleAction.GluedExcursions
 open Matrix
-open ParticleSubstrate.ClockRing ParticleSubstrate.ClockAlignment
+open ParticleSubstrate.ClockRing E8Action.ClockAlignment
 open ParticleAction.ClockWalk ParticleAction.EPLabel
 open ParticleAction.EPLabelGen E8Constants.PacketGaugeActions
 

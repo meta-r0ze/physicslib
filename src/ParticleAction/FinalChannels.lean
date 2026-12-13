@@ -21,7 +21,7 @@ the sign (`GluedRegister.neg_class`, `neg_ne`); on the wire mode it acts as the 
   This is the parton channel count of a tau hadronic width (`1` per open lepton pair, `N_c = 3` for the
   quark pair), now from the label rather than stipulated.
 
-Which pairs are open is kinematic (masses, PMHadrons for quark pairs); generation changes at the
+Which pairs are open is kinematic (masses, HadronsSubstrate for quark pairs); generation changes at the
 vertex are PMFlavor's transfer readout. The SM names in the comments are comparison labels.
 -/
 

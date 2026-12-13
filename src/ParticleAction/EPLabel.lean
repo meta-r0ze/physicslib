@@ -32,15 +32,15 @@ noncomputable section
 namespace ParticleAction.EPLabel
 open E8Substrate (Generation)
 
-open ParticleSubstrate.ClockRing ParticleSubstrate.ClockAlignment ParticleSubstrate.ClockSites
+open ParticleSubstrate.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSites
 open E8Constants.PacketGaugeActions
 open ParticleAction.ChannelPlacement
 open E8Constants.ProgramClasses ParticleAction.ClockWalk
 
 /-- Internal content: the pairings with the internal simple roots. -/
 def internalContent (z : V) : Fin 4 → ℤ :=
-  ![E8Substrate.Lattices.pairing z ParticleSubstrate.AlignedSectors.p, E8Substrate.Lattices.pairing z ParticleSubstrate.AlignedSectors.q,
-    E8Substrate.Lattices.pairing z ParticleSubstrate.AlignedSectors.r, E8Substrate.Lattices.pairing z ParticleSubstrate.AlignedSectors.s]
+  ![E8Substrate.Lattices.pairing z E8Action.AlignedSectors.p, E8Substrate.Lattices.pairing z E8Action.AlignedSectors.q,
+    E8Substrate.Lattices.pairing z E8Action.AlignedSectors.r, E8Substrate.Lattices.pairing z E8Action.AlignedSectors.s]
 
 theorem internalContent_add (z w : V) :
     internalContent (z + w) = internalContent z + internalContent w := by

@@ -16,7 +16,7 @@ module docstrings. Older round-by-round notes are in git history.
 | Catalogue | 16 channels per generation, gauge directions, Q/B/L, spin fibre | Proved for the supplied representation (premises in SCOPE) |
 | Tier Ladder | Partition coefficients and fermion rows | [ParticleConstants](../ParticleConstants/OVERVIEW.md) |
 | Decays | Widths and lifetimes on the rows | [ParticleTransitions](../ParticleTransitions/OVERVIEW.md) |
-| Composites | Hadrons, atoms | PMHadrons, PMAtoms |
+| Composites | Hadrons, atoms | HadronsSubstrate, PMAtoms |
 
 Status letters in tables: D = proved for the stated objects. P = supplied
 premise or identification. O = open.
@@ -178,11 +178,142 @@ Git keeps the former constructions. `NoGo` keeps counterexamples.
 See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for premises.
 
 
+## Node
+
+The node interface, boundary, record, laws, operational action and schedule are
+ParticleAction contracts.
+
+### Operational action
+
+`NodeAction.refresh_frequency` gives f=1/Delta refreshes per substrate tick, and
+`refresh_duration` reuses the physical record clock's period. Identifying primitive/walk
+operations with those ticks is still an admission. `registered_count` derives K from the
+sum of per-tick `TickRegistration.registered` cardinalities of supplied execution words;
+it does not replace K with 32 opportunities. Registration excludes the already-paid refresh;
+`nodeCycle` therefore combines a supplied baseline inventory with those extra events, and
+`node_count` gives total K as baseline count plus extra registrations. An empty extra census
+does not remove a coherent mode's positive phase or its baseline work. `registered_count_le_steps` and
+`returning_count_zero` distinguish opportunities, internal steps and registered events.
+
+`serviceCycle` partitions the existing service inventory into a reference subset and its
+complement. The accounts are disjoint and total 32 (`reference_account`, `remaining_account`,
+`service_partition`); a reference booking inside those services is not 32 plus a surcharge.
+Physical reference, record, interface and whole operations are not proved to be exhausted
+by that inventory. Every reference quota remains possible under resource bookkeeping.
+
+`action_eq_work` specializes the generic bridge to explicitly arriving physical work;
+it does not require selecting a node whole generator.
+It derives the global operational-action equality from a calibrated uniform primitive price,
+a bijection to the actual complete primitive inventory, matching slot/charge equations, and
+a repeating bounded debt receiving that demand on the same clock. The inventory bijection
+must include all baseline, reference, record, interface and whole primitives exactly once;
+using sum tags alone does not prove physical non-overlap. It does not construct
+that debt/state law or identify the whole model's demand with the walk's principal phase.
+Different account prices use generic `parent_action_eq_phase`, not a fitted mean price.
+
+The service-only unit-price action is strictly below pi (`unit_service_not_saturated`).
+`service_saturation_iff` states the price that saturation would require; it does not select it.
+A registered transition's duration floor, a calibrated through-leg expected price and a
+substrate event fraction price different objects. `leg_action` retains that distinction;
+zero node legs does not prove a free in-cycle transfer. Do not weight a successful-event count
+by the trial's through probability a second time.
+
+`branch_phase_invariant` shows K2 Born weights alone cannot select absolute phase. Generic
+`retiming_total` also shows that a fixed operation census and prices have the same bill under
+slot relabelling. The missing class/operator/primitive-to-clock intertwiner must select actual
+class-1 placement. A whole-held response could impose order once constructed; the scalar bill
+alone does not. No physical node line count or absolute operational action has been selected.
+Tests and report: `tools/node_action_tests.py`, `tools/node_action_report.md`.
+
+### Interface, boundary and record
+
+These APIs state node processing with explicit inputs. They supply no particle
+mass and no amplitude generator.
+
+| Module family | Certifies | Input or open link |
+| --- | --- | --- |
+| `NodeInterface` | The node as a composite of three class services; labels in `ZMod 3`, relative class reads (`node_reads_relative`), absolute reference read (`node_reads_absolute_of_ref`), one service reads nothing, capacity bound (`node_capacity_needed`) | Reference is an input; class-2 adjacency and the K1/K2/K3 contracts are open |
+| `NodeAction` | Common-period rate, registered operation census; ownership partition; node specialization of the local-debt billing bridge; unsaturated service example and Born-phase invariance | Primitive inventory/update completeness, calibrated prices, physical clock/phase coupling and event order remain admissions |
+| `NodeRecord` | Born branch weights: `branchWeight`, `branch_is_born`, `branch_weights_sum`, `branch_weight_nonneg` | `RingReceiver` port/request identification; registration tolerance |
+| `NodeBoundary` | Class walls and modes moved from Flavor `TransferGraph`; `legs` counts node crossings (0, 1, 2 for classes 0, 2, 1); `adjacent_iff_legs`, `continuous_iff_legs`, `class_two_starts_inside` recover the transfer flags | Supplied transfer classes |
+| Node interior | The reference's support lies on `refWall` (`reference_support_wall`, `reference_support_nonempty`); it couples to that wall and no other (`couples_iff`); `startsInside_iff_couples` derives the interior | The PM reading that a system's interior is what its held record couples to (`CompositeExecution.Interface`) |
+| `JointSuccessorConstraints` | One-way projection, resource limits | Occupied successor |
+| `RootCollisionRoutes` | Reversible port routings; payload and charge conserved | Not a selected vertex |
+| `WallCrossing` | Chirality crossing at a wall | Node work; state identification |
+
+### Laws and stationary reference
+
+The earlier construction boundary in `tools/node_execution_report.md` is superseded as a
+prerequisite: response and schedule geometry do not require selecting H, a mode or theta.
+`tools/node_laws_report.md` contains the E8Action-to-node status table and scope distinctions.
+
+| Result | Lean object | Scope |
+| --- | --- | --- |
+| Stationary reference / repair capacity | `NodeLaws.reference_persists`, `reference_service_iff` | Canonical VacuumCell(1,0); loaded n-line service persists iff w<=n*pi |
+| Stationary parts | `CompositeExecution.WithStationaryParts`, `NodeLaws.withReference_persists` | Reuses host whole/binding/Interface; disjoint additional stationary accounts; no forced Map/Protocol |
+| Unitary response | `NodeLaws.response`, `reference_response`, `hermitian_response` | Every admitted U/H; fixed reference has zero displacement; controlled kinetic remainder reuses Main |
+| Born constraints | `born_rows`, `born_columns`, `born_reference_column`; NodeRecord nonnegativity | Doubly stochastic transfer probabilities; no chosen generator or absolute phase |
+| Schedule ledger | `ledger` via WeakField available/clockSpeed | 43 slots, 32 active, 11 free; residual availability 11/43, not refresh frequency or physical speed |
+| Forward opportunity order | `serviceTime`, `service_gaps`, `service_successor`, `service_next_cycle` | Actual active slots in absolute root time, with Nat's causal preorder |
+
+NodeBoundary's reference-wall coupling permits either a separately owned stationary part or a
+shared binding reference; it does not select ownership. Sites-wall and three-class amplitude
+spaces still need a physical lift before wall support becomes transfer-matrix constraints.
+Zero-leg class 0 is not forced to have identity U or zero total action. Spatial Margin is not
+registration tolerance; stationary reference admission does not itself derive active repair.
+The attachment retains the host label reference and cannot automatically use stationary
+slack to repair an overloaded host. A shared resource/metadata extension remains open.
+
+`NodeAction.action_eq_work` replaces the retired action_eq_demand: the old composite argument
+was used only to project its arbitrary whole demand. Arriving work is now explicit, with the
+same realized inventory, calibrated charge, clock, local phase/service debt and boundedness
+premises. The universal unitary response and stationary service account coexist with that
+bill without selecting H or theta. ReserveSelection still requires persistent cheaper supply
+alternatives and the conserved-reserve/debt identification.
+
+Class-1 event placement remains open: actual opportunity adjacency does not identify entry
+and exit events or break the service naming/booking ambiguity. Choosing an H is not needed
+for the capacity/order results above. The same division applies to a nucleon whole.
+
+### One-reference transition law
+
+`NodeLaws.robust_fixed_iff` applies PersistenceSelections.robust_iff on Fin 3 with X=U-I:
+robust fixation under independent class phases is exactly identity columns on the reference
+support. The earlier dimension objection does not obstruct this theorem. `class_exchange_split`
+is the general diagonal/off-diagonal identity; it does not make a finite update's diagonal
+unit phases or identify that update with the native exchange generator.
+
+`OneClassNode U r` and `one_class_node` give the exact conditional 1 direct-sum U(2) law:
+a unitary fixing e_r fixes its row and column, and its complementary referenceBlock is unitary.
+Physical Economy selection still needs an admitted candidate/price comparison; the three
+PersistenceSelections support theorems do not themselves define that minimizer. Singleton
+support is only a multiple of e_r until normalization and global-phase choice are supplied.
+See `tools/one_class_report.md` for the premise tests and the exact boundary of the claim.
+
+Flavor's rot23, rot13, rot12 satisfy this law with reference classes 0,1,2. Their existing
+rightmost-first product has reference order 2,1,0, while transfer labels have order 0,1,2.
+The service schedule does not assign these events to opportunities; class-1 placement remains
+open. The generic tripled ring Laplacian API is deleted; residualClock is renamed
+availableFraction, which remains 11/43 and carries no clock interpretation.
+
+### Schedule and read price
+
+| Result | Lean | Scope |
+| --- | --- | --- |
+| Read-priced flips | `FlipReadPricing.type_spectrum_selection`, `persistence_selects_reads` | Requires supplied spectra and costs |
+| Balanced refresh | `MaximinRefresh.maximinRefresh`, `active_runs`, `stream_gaps`, `stream_card`, `idle_unique`, `worst_run_lower_bound` | The witness has runs 2/3 and stream gaps 5/6. Idle uniqueness is structural; stream uniqueness is checked by the tool. The latency objective is a reading of probability maximin |
+| Stream naming | `MaximinRefresh.serviceIndex`; `tools/refresh_maximin_schedule.py` | Eight of 24 namings minimize the combined worst wait at four slots. Sector and direction alternation tie. The bank/port/wall map is open |
+| Reference bookings | `MaximinRefresh.bank_booking_sizes`, `bank_booking_subsets`, `every_quota_fits` | Every quota zero through eight fits a supplied stream; its 256 subsets are resource options. The tool retains every best-spread subset at each quota. A maintenance/read contract is open |
+| Event placement | `MaximinRefresh.slotAdjacent`, `adjacency_annotations`; `tools/refresh_maximin_schedule.py --execution` | Ownership changes temporal adjacency. No class-one/class-two primitive is mapped to a service. Both stream families leave event adjacency and phase open |
+| Two-stream dispersion, time dilation | E8Action `SectorBudget.certified_dispersion`, `lattice_time_dilation` | Comparator branch only |
+| Operational action per tick | `NodeAction`; generic `OperationalBilling`; `SectorBudget.refresh_bill` | Global equality follows from calibrated owned operations and local bounded phase/work debt; physical node inventory, clock and coupling remain unconstructed |
+| Clock/capacity instance | `ParticleAction.SectorBudget.refresh_bill` | The aligned refresh length and substrate capacity term; no absolute price selected |
+
 ## Generation chain
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Catalogue generation identity and placed-channel/root tables | GenerationKeys; KA ClockAlignment/GenerationClock; E8Action.GenerationEncoding/Walls | FC MassHop and derived mass readings; PMFlavor family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
+| Catalogue generation identity and placed-channel/root tables | GenerationKeys; E8Action.ClockAlignment / ParticleSubstrate.GenerationClock; E8Action.GenerationEncoding/Walls | FC MassHop and derived mass readings; PMFlavor family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
 
 
 ### Older ledgers still imported

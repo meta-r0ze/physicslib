@@ -38,7 +38,7 @@ clock generation's has long and closing branches, the third generation's has onl
 least `42 * Delta` counts per refresh (`refresh_pricing`). These are finite lattice facts; no rate, price or held
 region is selected here.
 
-All facts here use the certified placement of `ParticleSubstrate.ClockAlignment`. They use only
+All facts here use the certified placement of `E8Action.ClockAlignment`. They use only
 pairings, roots and clock readings. Each of the ten aligned placements is the image of the
 certified one under a word of clock-silent reflections: an isometry that keeps every clock
 reading (`ClockSymmetry.moveBy_preserves_clockReading`, `moved_placements_aligned`). So every
@@ -46,7 +46,7 @@ fact here holds on every placement, with the carriers moved by the same word; on
 of the glue keys may permute. `tools/mass_hop_placements.py` recomputes the data directly.
 -/
 namespace ParticleConstants.MassHop
-open ParticleSubstrate.ClockRing ParticleSubstrate.ClockAlignment ParticleSubstrate.ClockSymmetry
+open ParticleSubstrate.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSymmetry
 open E8Constants.PacketGaugeActions ParticleAction.EPLabelGen
 
 /-- Left-handed lepton channel of sign `s`. -/

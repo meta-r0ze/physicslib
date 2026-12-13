@@ -1,5 +1,5 @@
 import E8Constants.ProgramClasses
-import ParticleSubstrate.ClockAlignment
+import E8Action.ClockAlignment
 import ParticleSubstrate.ClockSites
 import ParticleAction.RingSurvivors
 import PersistenceMechanics.Requirements
@@ -23,7 +23,7 @@ noncomputable section
 namespace ParticleAction.ClockWalk
 open E8Substrate (Generation)
 
-open ParticleSubstrate.ClockRing ParticleSubstrate.ClockAlignment ParticleSubstrate.ClockSites
+open ParticleSubstrate.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSites
 open E8Constants.PacketGaugeActions
 
 /-- Clock-axis roots are spacetime roots, so their glue key is `0`. -/

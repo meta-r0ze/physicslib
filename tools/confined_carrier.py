@@ -8,7 +8,7 @@ confinement mass Mout outside the inner 3^3 cube. The slices are joined by
 -(i*alpha_4 + r*beta)/2, at the Wilson point M = r = 1.
 
 The script prints the lowest positive level, its degeneracy, the largest <Sigma_z> in that
-level, and (5/3)<Sigma_z> with the count 5/3 from PMHadronConstants.AxialCount. That is a single
+level, and (5/3)<Sigma_z> with the count 5/3 from HadronConstants.AxialCount. That is a single
 free carrier's value, not the neutron's g_A.
 
 Usage: python3 tools/confined_carrier.py n Mout [Mout ...]

@@ -40,7 +40,7 @@ operator tests therefore identify no parameter-free node-leg phase.
 noncomputable section
 namespace PMFlavor.NodeHopPhase
 open Matrix ComplexConjugate E8Action E8Action.ConcreteFermion
-open ParticleSubstrate.ClockSymmetry ParticleSubstrate.AlignedSectors
+open ParticleSubstrate.ClockSymmetry E8Action.AlignedSectors
 open ParticleAction.ChannelPlacement
 
 /-- The internal embedding has no spacetime Clifford component. -/

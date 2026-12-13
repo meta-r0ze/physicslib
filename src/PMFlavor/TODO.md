@@ -27,7 +27,7 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
 ## Flavor-native (doable now)
 
 - **The node paths (|Vcb| and the 13 leg).** The remaining timed execution is tracked once in KA TODO,
-  Node machine. `ParticleSubstrate.NodeBoundary` supplies the class walls and
+  Node machine. `ParticleAction.NodeBoundary` supplies the class walls and
   leg counts, not a timed primitive path. KA `MaximinRefresh` proves the balanced service layer, but both tied stream
   families and all conditional reference quotas remain. No class-one/class-two change is mapped
   to a primitive service. The two-leg incidence theorem remains `LinkKronComparison.two_leg_from_incidence`.
@@ -130,6 +130,6 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
   `FootprintNoGo.generation_preserved_iff`); Decay needs the bound before inferring long lifetimes.
 - Derive μ → eγ suppression from the current, mixing and loop kernel (FC `RowRecord.muonComposite`,
   `CompositeTransition`); `CatalogueSelection.radiative_template` gives no amplitude.
-- Keep both first-row readings visible downstream: `PMHadronsDecay.TauHadronic` reports
+- Keep both first-row readings visible downstream: `HadronsTransitions.TauHadronic` reports
   `RtauUndressed`/`BeUndressed` (raw `vud`, `vus`) and `RtauDressed`/`BeDressed` (uniform `q`,
   `q² = 515/516`), neither canonical. Data pulls are in e8p (`tau_be_*`, `r_tau_*`, `tau_lifetime_s_*`).

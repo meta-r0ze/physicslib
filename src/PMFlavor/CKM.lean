@@ -1,4 +1,4 @@
-import ParticleSubstrate.NodeLaws
+import ParticleAction.NodeLaws
 import PMFlavor.FlavorConstants
 import E8Substrate.Impedance
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
@@ -170,21 +170,21 @@ theorem rot13_unitary {c s : ℝ} {u : ℂ} (h : c^2 + s^2 = 1) (hu : u * conj u
 /-- The 23 factor has stationary reference class 0; its complement obeys KA's
 `one_class_node` law. Transfer-class labels and stationary reference labels are distinct. -/
 theorem rot23_one_reference {c s : ℝ} (h : c^2+s^2=1) :
-    ParticleSubstrate.NodeLaws.OneClassNode (rot23 c s) 0 := by
+    ParticleAction.NodeLaws.OneClassNode (rot23 c s) 0 := by
   refine ⟨Matrix.mem_unitaryGroup_iff'.mpr (rot23_unitary h), ?_⟩
   rw [Matrix.mulVec_single_one]
   ext i; fin_cases i <;> simp [rot23, Pi.single_apply]
 
 /-- The phase-carrying 13 factor has stationary reference class 1. -/
 theorem rot13_one_reference {c s : ℝ} {u : ℂ} (h : c^2+s^2=1)
-    (hu : u * conj u=1) : ParticleSubstrate.NodeLaws.OneClassNode (rot13 c s u) 1 := by
+    (hu : u * conj u=1) : ParticleAction.NodeLaws.OneClassNode (rot13 c s u) 1 := by
   refine ⟨Matrix.mem_unitaryGroup_iff'.mpr (rot13_unitary h hu), ?_⟩
   rw [Matrix.mulVec_single_one]
   ext i; fin_cases i <;> simp [rot13, Pi.single_apply]
 
 /-- The 12 factor has stationary reference class 2. -/
 theorem rot12_one_reference {c s : ℝ} (h : c^2+s^2=1) :
-    ParticleSubstrate.NodeLaws.OneClassNode (rot12 c s) 2 := by
+    ParticleAction.NodeLaws.OneClassNode (rot12 c s) 2 := by
   refine ⟨Matrix.mem_unitaryGroup_iff'.mpr (rot12_unitary h), ?_⟩
   rw [Matrix.mulVec_single_one]
   ext i; fin_cases i <;> simp [rot12, Pi.single_apply]
@@ -196,9 +196,9 @@ theorem ckm_one_reference_product {c12 s12 c23 s23 c13 s13 : ℝ} {u : ℂ}
     (hu : u * conj u=1) :
     Matrix.of (ckm c12 s12 c23 s23 c13 s13 u) =
       rot23 c23 s23 * rot13 c13 s13 u * rot12 c12 s12 ∧
-    ParticleSubstrate.NodeLaws.OneClassNode (rot23 c23 s23) 0 ∧
-    ParticleSubstrate.NodeLaws.OneClassNode (rot13 c13 s13 u) 1 ∧
-    ParticleSubstrate.NodeLaws.OneClassNode (rot12 c12 s12) 2 :=
+    ParticleAction.NodeLaws.OneClassNode (rot23 c23 s23) 0 ∧
+    ParticleAction.NodeLaws.OneClassNode (rot13 c13 s13 u) 1 ∧
+    ParticleAction.NodeLaws.OneClassNode (rot12 c12 s12) 2 :=
   ⟨ckm_eq_product _ _ _ _ _ _ _, rot23_one_reference r23,
     rot13_one_reference r13 hu, rot12_one_reference r12⟩
 

@@ -4,7 +4,7 @@ import E8Substrate.ClockScale
 # The top is read on its own, not through colour
 
 A colour record is read only through the colour channel (`ReadoutScale`): colour reads it by
-binding lines (PMHadrons `MesonLines`, `NucleonInterface`), and a binding line needs at least one
+binding lines (HadronsSubstrate `MesonLines`, `NucleonInterface`), and a binding line needs at least one
 root update, `ClockScale.recordTick = 1/Delta` electron time units (`colourReadTime`). The shortest
 read is the one most favourable to colour, so it is the one used here.
 

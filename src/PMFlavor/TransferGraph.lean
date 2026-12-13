@@ -1,9 +1,9 @@
-import ParticleSubstrate.NodeBoundary
+import ParticleAction.NodeBoundary
 import PMFlavor.ExchangeConventions
 import PMFlavor.ExchangeChirality
 
 /-!
-**Status (2026-11).** `ParticleSubstrate.NodeBoundary.inCycle_iff` is a carrier fact. Reading "the other two transfers change the
+**Status (2026-11).** `ParticleAction.NodeBoundary.inCycle_iff` is a carrier fact. Reading "the other two transfers change the
 channel type and cross the reference node" from it uses the lepton-axis rule on wire carriers, which the
 2026-11 correction withdraws (`ExchangeAxis` status). The same routing (only the transfer through the
 reference's class is direct) is derived from the reference's stationarity in `ReferenceRouting`.
@@ -18,7 +18,7 @@ class `c` joins label states `c + 1` and `c − 1` (`ends`). The reference's cla
 reference-free label state.
 
 **What is derived.**
-* `ParticleSubstrate.NodeBoundary.inCycle_iff`: a class has an exchange displacement off the reference axis exactly when it is the
+* `ParticleAction.NodeBoundary.inCycle_iff`: a class has an exchange displacement off the reference axis exactly when it is the
   reference's class (`E8Constants.ExchangeAxis.vector_free`, `spinor_ne`). So exactly one transfer (through `0`,
   label states `1` and `2`) stays inside the maintenance cycle; the other two change the channel type
   and need the reference node's class supply. The class vertex has degree two
@@ -35,9 +35,9 @@ reference-free label state.
 
 **Change assignment (candidate).** `mode`: the in-cycle transfer is the in-cycle change; a node
 crossing whose class sits on the reference's wall is the reference-wall change; the one on the other wall
-is the other-wall change. Derived part: `ParticleSubstrate.NodeBoundary.mode_continuous_iff` with `ParticleSubstrate.NodeBoundary.inCycle_iff`, the continuous mode is
+is the other-wall change. Derived part: `ParticleAction.NodeBoundary.mode_continuous_iff` with `ParticleAction.NodeBoundary.inCycle_iff`, the continuous mode is
 exactly the transfer that stays in the cycle. The crossing count is derived in
-`ParticleSubstrate.NodeBoundary.legs`, from the reading that the node's interior is the reference's
+`ParticleAction.NodeBoundary.legs`, from the reading that the node's interior is the reference's
 wall side. The reference wall is `false`, the wall of the reference background in
 `E8Action.ReferenceDetuning` and `E8Action.ReferenceWallFactorization`.
 
@@ -65,7 +65,7 @@ ParticleAction.
 -/
 
 namespace PMFlavor.TransferGraph
-open ParticleSubstrate.NodeBoundary E8Action.GenerationWalls
+open ParticleAction.NodeBoundary E8Action.GenerationWalls
 
 /-- The transfer through class `c` joins label states `c + 1` and `c − 1`. -/
 def ends (c : Fin 3) : Fin 3 × Fin 3 := (c + 1, c - 1)

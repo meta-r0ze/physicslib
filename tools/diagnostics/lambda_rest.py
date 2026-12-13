@@ -29,9 +29,9 @@ def enclosure(path, name):
 
 
 def main():
-    template, source_template = enclosure('src/PMHadrons/HadronForm.lean', 'lambda0_template_mev')
-    anchored, source_anchored = enclosure('src/PMHadrons/SpinFlip.lean', 'lambda_from_nucleon_mev')
-    shift, source_shift = enclosure('src/PMHadrons/SpinFlip.lean', 'lambda_inherited_rest_mev')
+    template, source_template = enclosure('src/HadronsSubstrate/HadronForm.lean', 'lambda0_template_mev')
+    anchored, source_anchored = enclosure('src/HadronsSubstrate/SpinFlip.lean', 'lambda_from_nucleon_mev')
+    shift, source_shift = enclosure('src/HadronsSubstrate/SpinFlip.lean', 'lambda_inherited_rest_mev')
     reference_path = 'tools/e8p/E8PConstants/Experimental.lean'
     matches = re.findall(r'^\s*\| \.lambda0MeV => \[⟨([\d.]+), ([\d.]+), "([^"]+)"',
                          (ROOT/reference_path).read_text(), re.M)

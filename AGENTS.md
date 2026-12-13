@@ -30,9 +30,9 @@ src/ParticleAction.lean + src/ParticleAction/
 src/ParticleConstants.lean  + src/ParticleConstants/
 src/PMFlavor.lean            + src/PMFlavor/
 src/ParticleTransitions.lean + src/ParticleTransitions/
-src/PMHadronConstants.lean   + src/PMHadronConstants/
-src/PMHadrons.lean           + src/PMHadrons/
-src/PMHadronsDecay.lean      + src/PMHadronsDecay/
+src/HadronConstants.lean   + src/HadronConstants/
+src/HadronsSubstrate.lean           + src/HadronsSubstrate/
+src/HadronsTransitions.lean      + src/HadronsTransitions/
 src/PMAtoms.lean             + src/PMAtoms/
 src/PMCosmology.lean         + src/PMCosmology/
 
@@ -106,7 +106,7 @@ Three groups (`src/AuditDependencies.lean` enforces them):
 | --- | --- | --- |
 | Foundation | PersistenceMechanics, E8Substrate, E8Action with `E8Action.Machine`, E8Constants | Only earlier Foundation libraries |
 | Particles | the rest of ParticleSubstrate (transport), ParticleAction, ParticleConstants, ParticleTransitions, PMFlavor | Foundation and each other. An import against the default order is a back-edge: list it in the audit's `backEdges` and in the importing library's OVERVIEW |
-| Composites | PMHadronConstants, PMHadrons, PMHadronsDecay, PMAtoms, PMCosmology | Everything earlier, one way |
+| Composites | HadronConstants, HadronsSubstrate, HadronsTransitions, PMAtoms, PMCosmology | Everything earlier, one way |
 
 A record's mass and its lifetime are readings of one system, so the Particles libraries may read
 each other. One canonical definition still holds: a back-edge reads a concept, it never redefines it.
@@ -120,14 +120,15 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Generic dynamics, lattice gauge action, mass gap, `beta` | E8Action | `LatticeGibbs`, `GaugePriceScale`, `MassGap/` |
 | Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
 | Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
-| Root walk, node machine, typed modes, colour readout | ParticleSubstrate | `TypedModes`, `ColourMap`, `Values` |
+| Root walk, typed modes, colour readout | ParticleSubstrate | `TypedModes`, `ColourMap`, `Values` |
+| Node machine, records, operational action, boundary | ParticleAction | `NodeInterface`, `NodeBoundary`, `NodeRecord`, `NodeLaws`, `NodeAction` |
 | Particle catalogue, labels, conservation, thresholds | ParticleAction | `Catalogue`, `CatalogueSelection`, `Values` |
 | Fermion masses (Tier Ladder rows) | ParticleConstants | `RowTemplate.row`, `Values` (`muon`, `tau`, quark ratios). The only mass definition. |
 | Decay widths and lifetimes, decay transitions | ParticleTransitions | `Values`, `MuonDecay`, `MuonTransition` |
 | Generation change, CKM/mixing | PMFlavor | `CKM`, `FlavorCurrent`, `Values` |
-| Per-line and per-part hadron constants | PMHadronConstants | `Units` (`line`, `upkeep`, `strangeStep`, `inverseD`), `AxialCount`, `SpinFlavor`, `SingletReference`, `TollGovernor`, `StrangeCarrier`, `StrongDressing` |
-| Composite masses, nucleon interface | PMHadrons | `CompositeMasses`, `NucleonInterface`, `Particle.mass`, `Values` |
-| Hadron decays (neutron, pion, kaon widths and lifetimes) | PMHadronsDecay | `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
+| Per-line and per-part hadron constants | HadronConstants | `Units` (`line`, `upkeep`, `strangeStep`, `inverseD`), `AxialCount`, `SpinFlavor`, `SingletReference`, `TollGovernor`, `StrangeCarrier`, `StrongDressing` |
+| Composite masses, nucleon interface | HadronsSubstrate | `CompositeMasses`, `NucleonInterface`, `Particle.mass`, `Values` |
+| Hadron decays (neutron, pion, kaon widths and lifetimes) | HadronsTransitions | `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |
 | Cosmology readouts | PMCosmology | `Scaling`, `Thermodynamics` |
 | Experimental values and comparisons | `tools/e8p` | never in `src/` |

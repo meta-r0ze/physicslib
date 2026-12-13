@@ -1,4 +1,4 @@
-import ParticleSubstrate.NodeRecord
+import ParticleAction.NodeRecord
 import PMFlavor.CKM
 import ParticleTransitions.MuonTransition
 
@@ -16,7 +16,7 @@ the companion update of the in-cycle word (`InCycleEvent.selected_encode`).
 noncomputable section
 namespace PMFlavor.FlavorTransition
 open Matrix ComplexConjugate E8Action.Measurement
-open ParticleSubstrate PMFlavor.CKM
+open ParticleSubstrate ParticleAction PMFlavor.CKM
 open PersistenceMechanics PersistenceMechanics.Execution PersistenceMechanics.UnitaryPillars
 open E8Action.Execution E8Action.Execution.MovingRecord
 

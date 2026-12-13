@@ -6,7 +6,7 @@ Running inputs:
   * one-loop b0 = 11/3 N - 2/3 nf (E8Action.RunningCoefficients.b0, derived)
   * flavor thresholds from E8Substrate.SpeciesFootprints.Quark.charm and .bottom
   * measured Z anchor for this comparison
-  * carrier cube scale 1/a = 317.5 MeV (PMHadronsDecay.CubeScales: a = (4/m_p)/rho, rho = 1.354 sites)
+  * carrier cube scale 1/a = 317.5 MeV (HadronsTransitions.CubeScales: a = (4/m_p)/rho, rho = 1.354 sites)
 Two-loop b1 = 102 - 38 nf/3 is the standard continuum value (not derived here); shown only to
 test whether the one-loop number is stable.
 

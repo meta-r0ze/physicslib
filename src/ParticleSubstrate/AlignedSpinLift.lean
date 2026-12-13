@@ -16,7 +16,7 @@ projective phases do not change this grade.
 -/
 noncomputable section
 namespace ParticleSubstrate.AlignedSpinLift
-open Matrix ClockRing ClockAlignment ClockSymmetry E8Action
+open Matrix ClockRing E8Action.ClockAlignment ClockSymmetry E8Action
 open E8Action.ConcreteFermion E8Action.WallRest
 
 def clifford (z : V) : Spin :=

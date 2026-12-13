@@ -19,7 +19,7 @@ this can be called a prediction.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction PMHadrons
+open ParticleAction HadronsSubstrate
 
 /-- Nuclear spin and parity.  `spin2` is twice the spin. -/
 structure AlphaLevel where

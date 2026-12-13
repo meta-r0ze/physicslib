@@ -3,7 +3,7 @@ import E8Action.GenerationLabel
 /-!
 # Node routing from the reference's class
 
-`ParticleSubstrate.NodeBoundary.inCycle_iff` split the three generation transfers (one in-cycle, two node crossings)
+`ParticleAction.NodeBoundary.inCycle_iff` split the three generation transfers (one in-cycle, two node crossings)
 with the protocols' lepton-axis rule applied to wire carriers, which the 2026-11 correction withdrew
 (`ExchangeAxis` status). The wire supplies the split another way. `E8Action.ReferenceClassHop`: on
 the reference's wall, a direct (Hamiltonian) exchange into or out of the reference's class would move
@@ -22,7 +22,7 @@ single-wall shift by the class `a` that changes its label (`E8Action.GenerationL
 
 With `GenerationLabel`'s pairing (generations `m`, `m'` transfer through `m + m'`), the one direct
 transfer joins the two generations that contain `r`, and both transfers of the generation labelled
-`r` (the reference-free one) cross the node: the routing `ParticleSubstrate.NodeBoundary` used, now from the
+`r` (the reference-free one) cross the node: the routing `ParticleAction.NodeBoundary` used, now from the
 reference's stationarity instead of the axis rule. Inputs: the reference occupies one class (the
 vector class, `E8Action.ReferenceClassHop`), and the charged current acts on the reference's wall.
 How many legs a node crossing uses (`NodeAmplitude`) is separate.

@@ -1,4 +1,4 @@
-import ParticleSubstrate.ClockAlignment
+import E8Action.ClockAlignment
 import E8Action.Machine.SubstrateWeylRoots
 
 /-!
@@ -29,7 +29,7 @@ reflection is `clockReading_reflect`.
 namespace ParticleSubstrate.ClockTickWeights
 
 open ParticleSubstrate.ClockRing
-open ParticleSubstrate.ClockAlignment
+open E8Action.ClockAlignment
 open E8Substrate
 
 open E8Action.SubstrateWeylRoots (reflectIn)
