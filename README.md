@@ -15,10 +15,10 @@ The Lean proofs are as follows, each building on what comes before it. When some
 ### Lean proofs for Persistence Mechanics
  * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection
 
-### PM applied to the Vacuum
- * [E8Substrate](src/E8Substrate): The E8 lattice with its split on D4, clock 43, invariants, etc.
- * [E8Action](src/E8Action): Dynamics on the substrate resulting in both the Lagrangian and General Relativity and gauge/scalar transport.
- * [E8Constants](src/E8Constants): The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
+### PM applied to the Vacuum to get E8
+ * [E8 Substrate](src/E8Substrate): The E8 lattice with its split on D4, clock 43, invariants, etc.
+ * [E8 Action](src/E8Action): Dynamics on the substrate resulting in both the Lagrangian and General Relativity and gauge/scalar transport.
+ * [E8 Constants](src/E8Constants): The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
 
 Draft paper write ups of these can be found here which provide a more narrative walkthrough.  Note that the Lean is more complete (being Lean) than the text.
 
@@ -26,19 +26,21 @@ Draft paper write ups of these can be found here which provide a more narrative 
 * https://github.com/meta-r0ze/PM_Quantum_Vacuum_II
 * https://github.com/meta-r0ze/PM_Quantum_Vacuum_III
 
-### PM applied to the E8 substrate action
- * [KAutomaton](src/ParticleSubstrate): Each E8 node is a reversible cellular automaton transferring information between nodes (OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
- * [Elementary Particles](src/ParticleAction): Carrier catalogue, labels and generation geometry.
- * [Fermion Constants](src/ParticleConstants): Fermion-sector partition coefficients: Tier Ladder subsystems.
- * [Elementary Particle Decays](src/ParticleTransitions): Lepton decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
+### PM applied to the E8 to get the Particle substrate
+ * [Particle Substrate](src/ParticleSubstrate): Each E8 node is a reversible cellular automaton transferring information between nodes (OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
+ * [Particle Action](src/ParticleAction): Carrier catalogue, labels and generation geometry.
+ * [Particle Constants](src/ParticleConstants): Fermion-sector partition coefficients: Tier Ladder subsystems.
+ * [Particle Transitions](src/ParticleTransitions): Decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
 
 *Status*: Lean above this line has derivations in place with minor todos or work to support what comes below, below this line is currently partially done or drafts.
 
  * [Flavor](src/PMFlavor): Information transfer (flavor mixing, wall spectra, propagation)
 
-### PM applied on top of the Tier Ladder
+### PM applied on particle to get Hadrons
  * [Hadrons](src/PMHadrons): 3 subsystem PM rules resulting in Composite systems: proton, neutron, etc. Their mass and spin spectrum.
  * [Hadrons Decay](src/PMHadronsDecay): Composite transitions: neutron, pion and kaon widths and lifetimes, decay constants (f_π, f_K), g_A dressed by the pion cloud, and the tau's hadronic width. 
+
+### PM applied on hadrons to get atoms
  * [Atoms](src/PMAtoms): Further recursive systems: nucleus (the shape is sort of like chemistry), shell, atom (e8p has full periodic table list of particles that can persist)
 
 ### Looking at the E8 Substrate lifespan
