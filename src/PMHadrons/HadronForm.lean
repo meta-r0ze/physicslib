@@ -1,10 +1,10 @@
 import PMHadrons.Composite
 import PMHadronConstants.StrangeCarrier
-import PMFermionConstants.MassHop
+import ParticleConstants.MassHop
 import PMHadrons.NucleonBase
 import PMHadrons.HadronRest
-import PMFermionConstants.SupportDimension
-import PMKAutomaton.WallRestPhase
+import ParticleConstants.SupportDimension
+import ParticleSubstrate.WallRestPhase
 import PMHadronConstants.Units
 
 /-!
@@ -50,7 +50,7 @@ physical work allocation.
 
 noncomputable section
 namespace PMHadrons.HadronForm
-open PMElementaryParticles Catalogue Composite
+open ParticleAction Catalogue Composite
 open PMHadronConstants.Units
 
 /-- A line-tier part: a down-family constituent on the strange key. -/
@@ -98,10 +98,10 @@ def cover (o : Object) (t : Bool) : ℤ :=
   | .inl (anti, g, .inl (c, s)) =>
       if g = light then
         if anti then
-          (if (!t) ∈ PMFermionConstants.MassHop.closingOrientations 1 (.inl (c, s))
+          (if (!t) ∈ ParticleConstants.MassHop.closingOrientations 1 (.inl (c, s))
               (.inr (.inl (c, s))) then -1 else 0)
         else
-          (if t ∈ PMFermionConstants.MassHop.closingOrientations 1 (.inl (c, s))
+          (if t ∈ ParticleConstants.MassHop.closingOrientations 1 (.inl (c, s))
               (.inr (.inl (c, s))) then 1 else 0)
       else if anti then -1 else 1
   | _ => 0
@@ -131,12 +131,12 @@ def restKey : Object → Option (Bool × Fin 2)
 
 /-- The rest slots of weak sign `s`: two spin states on each closing time step. -/
 def restSlots (s : Fin 2) : ℕ :=
-  2 * (PMFermionConstants.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s)))).card
+  2 * (ParticleConstants.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s)))).card
 
 /-- The closing steps do not depend on the colour axis, so colour `0` reads every colour. -/
 theorem closingOrientations_colour_free : ∀ (c : Fin 3) (s : Fin 2),
-    PMFermionConstants.MassHop.closingOrientations 1 (.inl (c, s)) (.inr (.inl (c, s))) =
-      PMFermionConstants.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s))) := by
+    ParticleConstants.MassHop.closingOrientations 1 (.inl (c, s)) (.inr (.inl (c, s))) =
+      ParticleConstants.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s))) := by
   decide +kernel
 
 /-- u has two rest slots, d four. -/
@@ -154,7 +154,7 @@ def excess (x : Composite) (anti : Bool) (s : Fin 2) : ℕ :=
 cover missed, with the part's sign (`-1` for a conjugate, which runs on the reversed orientation). -/
 def missed (anti : Bool) (s : Fin 2) (t : Bool) : ℤ :=
   if (if anti then !t else t) ∈
-      PMFermionConstants.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s))) then 0
+      ParticleConstants.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s))) then 0
   else if anti then -1 else 1
 
 /-- The moving parts' extra cover. -/
@@ -181,10 +181,10 @@ def Closes (x : Composite) : Prop :=
 theorem strange_ne_light : strange ≠ light := by decide
 
 theorem cover_d (c : Fin 3) (t : Bool) : cover (d c) t = 1 := by
-  simp [cover, d, quark, (PMFermionConstants.MassHop.closing_orientations c).2.1]
+  simp [cover, d, quark, (ParticleConstants.MassHop.closing_orientations c).2.1]
 
 theorem cover_dbar (c : Fin 3) (t : Bool) : cover (dbar c) t = -1 := by
-  simp [cover, dbar, quark, (PMFermionConstants.MassHop.closing_orientations c).2.1]
+  simp [cover, dbar, quark, (ParticleConstants.MassHop.closing_orientations c).2.1]
 
 theorem cover_sbar (c : Fin 3) (t : Bool) : cover (sbar c) t = -1 := by
   simp [cover, sbar, quark, strange_ne_light]
@@ -192,7 +192,7 @@ theorem cover_sbar (c : Fin 3) (t : Bool) : cover (sbar c) t = -1 := by
 /-- u covers one orientation `a`; its conjugate covers the reversed one with `-1`. -/
 theorem cover_u (c : Fin 3) : ∃ a : Bool, ∀ t, cover (u c) t = (if t = a then 1 else 0) ∧
     cover (ubar c) t = (if t = !a then -1 else 0) := by
-  obtain ⟨a, ha⟩ := Finset.card_eq_one.mp (PMFermionConstants.MassHop.closing_orientations c).2.2
+  obtain ⟨a, ha⟩ := Finset.card_eq_one.mp (ParticleConstants.MassHop.closing_orientations c).2.2
   refine ⟨a, fun t => ⟨?_, ?_⟩⟩
   · cases t <;> cases a <;> simp [cover, u, quark, ha]
   · cases t <;> cases a <;> simp [cover, ubar, quark, ha]
@@ -302,11 +302,11 @@ def orientationOrbit (x : Composite) : ℕ := if Closes x then 2 else 1
 `RowRecord.muon_stream_binding_holds`; the nucleon's covering `−πD` is two such covers). An open
 composite's moving part carries no closing cover: no marker. [Reading: a closed cover is a stream
 marker, FC's covering rule.] -/
-def coverBinding (x : Composite) : PMKAutomaton.WallRestPhase.StreamBinding :=
-  if Closes x then ⟨PMKAutomaton.RestWorkload.arcMarkers 43⟩ else ⟨fun _ => false⟩
+def coverBinding (x : Composite) : ParticleSubstrate.WallRestPhase.StreamBinding :=
+  if Closes x then ⟨ParticleSubstrate.RestWorkload.arcMarkers 43⟩ else ⟨fun _ => false⟩
 
 theorem coverBinding_coherent {x : Composite} (h : Closes x) : (coverBinding x).Coherent := by
-  simpa [coverBinding, h] using PMKAutomaton.WallRestPhase.one_marker_binding_coherent
+  simpa [coverBinding, h] using ParticleSubstrate.WallRestPhase.one_marker_binding_coherent
 
 theorem coverBinding_open {x : Composite} (h : ¬ Closes x) : (coverBinding x).marker = fun _ => false := by
   simp [coverBinding, h]
@@ -317,21 +317,21 @@ cover, `netCover`). The closed case is forced, not chosen (`heldReading_forced`)
 def heldReading (x : Composite) : Bool → Bool := if Closes x then fun _ => true else id
 
 /-- The held reading is re-established every refresh under the composite's binding. -/
-theorem heldReading_held (x : Composite) (p : PMKAutomaton.WallRestPhase.Ports) :
-    heldReading x ((PMKAutomaton.WallRestPhase.step (coverBinding x).marker)^[43] p).2 =
+theorem heldReading_held (x : Composite) (p : ParticleSubstrate.WallRestPhase.Ports) :
+    heldReading x ((ParticleSubstrate.WallRestPhase.step (coverBinding x).marker)^[43] p).2 =
       heldReading x p.2 := by
   by_cases h : Closes x
   · simp [heldReading, h]
   · rw [coverBinding_open h]
-    exact PMKAutomaton.WallRestPhase.no_marker_direction_held _ p
+    exact ParticleSubstrate.WallRestPhase.no_marker_direction_held _ p
 
 /-- **A closed composite cannot hold the orientation.** Any reading held under its coherent binding
 takes one value on both orientations (`WallRestPhase.coherent_held_const`). -/
 theorem heldReading_forced {H : Type*} {x : Composite} (h : Closes x) (g : Bool → H)
-    (hg : ∀ p : PMKAutomaton.WallRestPhase.Ports,
-      g ((PMKAutomaton.WallRestPhase.step (coverBinding x).marker)^[43] p).2 = g p.2) (a b : Bool) :
+    (hg : ∀ p : ParticleSubstrate.WallRestPhase.Ports,
+      g ((ParticleSubstrate.WallRestPhase.step (coverBinding x).marker)^[43] p).2 = g p.2) (a b : Bool) :
     g a = g b :=
-  PMKAutomaton.WallRestPhase.coherent_held_const (coverBinding x) (coverBinding_coherent h) g hg a b
+  ParticleSubstrate.WallRestPhase.coherent_held_const (coverBinding x) (coverBinding_coherent h) g hg a b
 
 /-- **The valid returns of a part's cover orientation**: the orientations on which the held
 reading agrees with the reference. -/
@@ -359,13 +359,13 @@ owned boundary's stream coupling (the nucleon's covering `−πD` is two such co
 refresh (KA `WallRestPhase.refresh_reverses`). A held reading is re-established every refresh, so it
 takes one value on both orientations (`WallRestPhase.coherent_held_const`), and both orientations are
 valid returns: two. -/
-theorem stream_cover_returns {H : Type*} [DecidableEq H] (b : PMKAutomaton.WallRestPhase.StreamBinding)
+theorem stream_cover_returns {H : Type*} [DecidableEq H] (b : ParticleSubstrate.WallRestPhase.StreamBinding)
     (hb : b.Coherent) (h : Bool → H)
-    (hinv : ∀ p : PMKAutomaton.WallRestPhase.Ports,
-      h ((PMKAutomaton.WallRestPhase.step b.marker)^[43] p).2 = h p.2) :
+    (hinv : ∀ p : ParticleSubstrate.WallRestPhase.Ports,
+      h ((ParticleSubstrate.WallRestPhase.step b.marker)^[43] p).2 = h p.2) :
     (PersistenceMechanics.StateIdentity.validReturns h Finset.univ true).card = 2 := by
   have hc : ∀ c, h c = h true := fun c =>
-    PMKAutomaton.WallRestPhase.coherent_held_const b hb h hinv c true
+    ParticleSubstrate.WallRestPhase.coherent_held_const b hb h hinv c true
   have e : PersistenceMechanics.StateIdentity.validReturns h Finset.univ true = Finset.univ := by
     ext c
     simp [PersistenceMechanics.StateIdentity.validReturns, hc c]
@@ -518,7 +518,7 @@ coordinate and holds dimension 2: a region of time and one space over one cycle,
 (`NucleonBase.causalCone_eq_sq`). An open composite regulates configuration coordinates and no
 boundary, so it holds dimension 1: lines, one per cell (`Units.cell_is_minimal_defect`). -/
 
-open PMFermionConstants.SupportDimension in
+open ParticleConstants.SupportDimension in
 /-- **A composite that regulates a boundary holds dimension 2.** -/
 theorem closed_holds_area {dimension : Invariant → ℕ} {held : ℕ → ℕ}
     {surface : ℕ → Option E8Substrate.ImpedanceTerms.ClosedSurface} {increment : Increment}
@@ -529,7 +529,7 @@ theorem closed_holds_area {dimension : Invariant → ℕ} {held : ℕ → ℕ}
   exact held_is_support_dimension hs hm ⟨c, hc, by rw [hk]; exact ht.2.2.2⟩
     (fun c _ => no_support_dimension_three ht _)
 
-open PMFermionConstants.SupportDimension in
+open ParticleConstants.SupportDimension in
 /-- **A composite that regulates configuration and no boundary holds dimension 1.** -/
 theorem open_holds_line {dimension : Invariant → ℕ} {held : ℕ → ℕ}
     {surface : ℕ → Option E8Substrate.ImpedanceTerms.ClosedSurface} {increment : Increment}

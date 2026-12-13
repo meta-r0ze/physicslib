@@ -1,7 +1,7 @@
 import PersistenceMechanics.Execution.TransitionExecution
 import PMHadrons.NucleonInterface
 import PMHadrons.ChannelClass
-import PMElementaryParticlesDecay.MuonTransition
+import ParticleTransitions.MuonTransition
 
 /-!
 # Neutron decay as a transition between admitted executions

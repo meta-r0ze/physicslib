@@ -1,7 +1,7 @@
 import PersistenceMechanics.Execution.TransitionExecution
 import PMHadrons.MesonLines
 import PMHadrons.ChannelClass
-import PMElementaryParticlesDecay.MuonTransition
+import ParticleTransitions.MuonTransition
 
 /-!
 # π⁰ → e⁺e⁻ as a transition between admitted executions
@@ -43,7 +43,7 @@ def pion0Transition {Q : Type*} (q : Fin 2 → LightParams) (b : Q)
     (w : PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol)
     (leptons : Fin 2 → LightParams) (n : ℕ) :
     PersistenceMechanics.Execution.CompositeTransition ℝ UnitaryProtocol Q 2 (Fin 2) 2 where
-  before := PMFermionConstants.RowRecord.linesComposite (n := 1) q b w PMHadrons.MesonLines.pion0Overhead
+  before := ParticleConstants.RowRecord.linesComposite (n := 1) q b w PMHadrons.MesonLines.pion0Overhead
     PMHadrons.MesonLines.pion0Overhead_nonneg 0
   products := pion0Products leptons
   handoff := n
@@ -78,7 +78,7 @@ def pionPlusTransition {Q : Type*} (q : Fin 2 → LightParams) (b : Q)
     (w : PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol)
     (leptons : Fin 2 → LightParams) (n : ℕ) :
     PersistenceMechanics.Execution.CompositeTransition ℝ UnitaryProtocol Q 2 (Fin 2) 2 where
-  before := PMFermionConstants.RowRecord.linesComposite (n := 1) q b w
+  before := ParticleConstants.RowRecord.linesComposite (n := 1) q b w
     PMHadrons.MesonLines.pionPlusOverhead PMHadrons.MesonLines.pionPlusOverhead_nonneg Real.pi
   products := pionPlusProducts leptons
   handoff := n

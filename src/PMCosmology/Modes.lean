@@ -1,12 +1,12 @@
 import PMCosmology.Primordial
-import PMKAutomaton.AlignedRootWalk
+import ParticleSubstrate.AlignedRootWalk
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
 # Modes: the substrate's Fourier block, and a generic free-mode lemma
 
 **The substrate mode structure is not chosen here.** The real-space root walk acts on every
-lattice plane wave by its momentum symbol: `PMKAutomaton.AlignedRootWalk.run_plane` proves that a
+lattice plane wave by its momentum symbol: `ParticleSubstrate.AlignedRootWalk.run_plane` proves that a
 root word maps the plane wave `χ(z) v` to `χ(z) (S v)`, with `S` the ordered product of the root
 symbols. That is what the E8 update actually has, and `substrate_mode_evolves` below re-exports it.
 
@@ -24,7 +24,7 @@ open Matrix E8Action
 
 /-- **The substrate's actual mode evolution** (re-export): a lattice plane wave evolves under a
 root word by the word's momentum symbol. This is the E8-grounded mode evolution, not a chosen ODE. -/
-alias substrate_mode_evolves := PMKAutomaton.AlignedRootWalk.run_plane
+alias substrate_mode_evolves := ParticleSubstrate.AlignedRootWalk.run_plane
 
 /-- A **generic** Fourier test function `A cos(k t + φ)` (not the substrate mode). -/
 def mode (k A φ : ℝ) : ℝ → ℝ := fun t => A * Real.cos (k * t + φ)

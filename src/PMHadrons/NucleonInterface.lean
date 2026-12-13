@@ -105,7 +105,7 @@ theorem no_flux_admissible (reserve source load : ℝ) (hr : 0 ≤ reserve) :
 Colour is read relative to a reference part, up to a global shift (`three_parts_total_readable`).
 Charge and baryon number are not read that way. Each part carries them as an eigenvalue of an
 operator with an absolute zero: the charge generator on the part's substrate channel
-(`Nucleon.Q_slotChannel`; for a record, `PMKAutomaton.RecordLabels.lifted_charge`) and the colour
+(`Nucleon.Q_slotChannel`; for a record, `ParticleSubstrate.RecordLabels.lifted_charge`) and the colour
 axis's `1/3` (`Nucleon.baryon_from_three_colours`). So the whole's label is the sum of its parts'
 eigenvalues, with no shift to quotient by, and a lone part's charge is readable too.
 
@@ -123,7 +123,7 @@ not its six-pillar instance. -/
 it is `1` for the proton, `0` for the neutron; baryon number is `1`. -/
 theorem nucleon_labels (n : Nucleon) :
     ((Nucleon.charge n : ℚ) : ℂ) =
-        ∑ i : Fin 3, PMElementaryParticles.ChargeProtocols.Q
+        ∑ i : Fin 3, ParticleAction.ChargeProtocols.Q
           (Nucleon.slotChannel i (Nucleon.content n i)) ∧
       Nucleon.charge .proton = 1 ∧ Nucleon.charge .neutron = 0 ∧ Nucleon.baryon n = 1 := by
   refine ⟨?_, Nucleon.proton_charge, Nucleon.neutron_charge, Nucleon.baryon_one n⟩

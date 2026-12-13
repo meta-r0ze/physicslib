@@ -57,7 +57,7 @@ def report(name, m, md, MW):
 
 if __name__ == "__main__":
     # E8 inputs only (electron units -> GeV via the electron mass): muon and tau rows
-    # (PMFermionConstants.RowTemplate.muon_value, tau_value) and the tree M_W
+    # (ParticleConstants.RowTemplate.muon_value, tau_value) and the tree M_W
     # (E8Constants.ElectroweakBounds.w_squared_bounds: 78.96 < M_W < 78.97 GeV).
     me = 0.00051099895069
     mmu = 206.76827225 * me

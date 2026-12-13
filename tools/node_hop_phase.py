@@ -29,7 +29,7 @@ assert np.array_equal(projector@hop@projector, np.zeros((4,4)))
 assert np.array_equal(projector@beta@projector, np.zeros((4,4)))
 wall = np.block([[np.zeros((4,4)),hop],[hop.conj().T,np.zeros((4,4))]])
 assert np.allclose(np.linalg.eigvalsh(wall),[-1,-1,0,0,0,0,1,1])
-chart = matrix_literal('src/PMKAutomaton/ClockSymmetry.lean','chartMatrix')
+chart = matrix_literal('src/ParticleSubstrate/ClockSymmetry.lean','chartMatrix')
 basis = matrix_literal('src/E8Substrate/Channels.lean','sectorBasis',transpose=True)
 assert all(x==0 for row in matmul(chart,basis)[:4] for x in row[4:])
 

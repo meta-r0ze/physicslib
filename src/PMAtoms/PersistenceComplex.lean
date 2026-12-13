@@ -28,7 +28,7 @@ credit spread over the `Δ` clock slots) with different credits:
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles PMHadrons
+open ParticleAction PMHadrons
 open PMHadrons PMHadronsDecay
 
 /-! ## The f-vector of the packing complex -/

@@ -1,4 +1,4 @@
-import PMFermionConstants.Values
+import ParticleConstants.Values
 import PMHadrons.MesonMasses
 import PMHadrons.CompositeMasses
 
@@ -17,10 +17,10 @@ matrix element is `HadronicMatrixElement.rate`.
 noncomputable section
 namespace PMHadronsDecay.CompositePhaseSpace
 open PMHadrons
-open PMElementaryParticles
+open ParticleAction
 
 open PMHadrons.CompositeMasses
-open PMFermionConstants.Values
+open ParticleConstants.Values
 
 /-- Two-body phase space for `M → m1 + m2`. -/
 def twoBodyPhaseSpace (M m1 m2 : ℝ) : ℝ :=

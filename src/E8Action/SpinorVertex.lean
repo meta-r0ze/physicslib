@@ -9,7 +9,7 @@ electron are wall modes of the fermion line; one wall's block at momentum `k` is
 Gauging its hops with a link phase gives the electromagnetic vertex between `k` and `k + q`, and
 the contracted vertex is the block's finite difference `H (k + q) − H k`. This module states the
 Ward identity for any block function; the aligned-root line's block and its vertex gap are in
-PMKAutomaton `RootVertex`.
+ParticleSubstrate `RootVertex`.
 
 * `propagator_ward`: with `S(k) = (z − H(k))⁻¹`, exactly `S(k + q) · (H(k + q) − H(k)) · S(k) =
   S(k + q) − S(k)`. A photon of momentum `q` inserted in an internal wall line is the difference

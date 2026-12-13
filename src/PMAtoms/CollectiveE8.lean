@@ -20,7 +20,7 @@ barrier energies in `m_e` units.
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles PMHadrons
+open ParticleAction PMHadrons
 
 /-- Fission barrier `shellWeight = Δ/(D+χ)`. -/
 def fissionBarrier : ℝ := shellWeight

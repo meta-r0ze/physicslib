@@ -12,7 +12,7 @@ import E8Action.SpinorCompleteness
   wall Hamiltonian's own matrices (`γ⁰ = β`, `γʲ = β αⱼ`); `γ⁵ = Γ` is `WallChiralCurrent.gammaFive_eq`.
 * `wall_block`: one wall's block of the line Hamiltonian with kinetic vector `v` and detuning `δ`,
   `Σⱼ vⱼ αⱼ + δ β`, is the Dirac Hamiltonian `Hd p δ = Σⱼ pⱼ αⱼ + δ β` at `p⃗ = v` (on the
-  aligned-root line `v` is the root kinetic vector: PMKAutomaton `RootFermion.root_wall_block`).
+  aligned-root line `v` is the root kinetic vector: ParticleSubstrate `RootFermion.root_wall_block`).
 * `kernel_iff_eigen`: `u ∈ ker(p̸ − m)` exactly when `Hd p m u = p₀ u`. So the external spinors of
   `AmplitudeTrace` are the eigenmodes of the native wall block with energy `p₀`, momentum `v` and
   mass the wall's detuning; the antiparticle kernel `ker(p̸ + m)` is the `−p₀` eigenmode at `−p⃗`.
@@ -24,7 +24,7 @@ import E8Action.SpinorCompleteness
 Normalization: `AmplitudeTrace` takes each spinor family as `√(2p₀)` times an orthonormal basis of
 its kernel; with unit-normalized native modes that factor is the Lorentz-invariant state count that
 pairs with the measure `d³p/((2π)³ 2p₀)` (`ElectronMeasure`, `NullBoost`), so the rate is unchanged.
-Not constructed here: which protocol channels are the final states (PMElementaryParticles).
+Not constructed here: which protocol channels are the final states (ParticleAction).
 -/
 
 noncomputable section

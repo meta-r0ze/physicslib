@@ -2,7 +2,7 @@ import E8Substrate.Values
 import PMHadrons.CompositeMasses
 
 /-!
-# Composite-mass measured pulls (moved from the PMElementaryParticles comparison leaf)
+# Composite-mass measured pulls (moved from the ParticleAction comparison leaf)
 
 The E8 composite-mass formulas and their certified `*_value` enclosures stay in
 `PMHadrons.CompositeMasses`; the CODATA/PDG pull comparisons live here.
@@ -12,7 +12,7 @@ The E8 composite-mass formulas and their certified `*_value` enclosures stay in
 
 noncomputable section
 namespace E8PConstants.CompositeMassPulls
-open E8Substrate PMElementaryParticles PMHadrons.CompositeMasses
+open E8Substrate ParticleAction PMHadrons.CompositeMasses
 
 theorem proton_ratio : |(proton - 1836.152673426) / 0.000000032| < 1 := by
   have h := proton_value

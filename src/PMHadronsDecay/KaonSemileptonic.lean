@@ -1,6 +1,6 @@
 import PMHadronsDecay.KaonWidth
 import PMHadrons.MesonMasses
-import PMElementaryParticlesDecay.MassiveWidth
+import ParticleTransitions.MassiveWidth
 import Mathlib.Tactic
 
 /-!
@@ -18,7 +18,7 @@ flavor-symmetric value `f₊(0) = 1` (the corrections start at second order in t
 
 where `z = (m_π⁰/m_K⁺)²` uses the neutral-pion and charged-kaon substrate
 masses. Here `phase` is the muon-decay phase-space function
-(`PMElementaryParticlesDecay.MassiveWidth.phase`): the `λ^{3/2}` Dalitz integral equals
+(`ParticleTransitions.MassiveWidth.phase`): the `λ^{3/2}` Dalitz integral equals
 `phase(z)/4` exactly.
 
 The inventory records this as a leading-order rate. Finite charged-lepton
@@ -29,7 +29,7 @@ noncomputable section
 namespace PMHadronsDecay.KaonSemileptonic
 open PMHadrons
 open PMHadrons.CompositeMasses PMHadronsDecay.KaonWidth
-open PMElementaryParticles PMElementaryParticlesDecay
+open ParticleAction ParticleTransitions
 
 /-- The mass-squared ratio for the neutral pion in this channel. -/
 noncomputable def l3Z : ℝ := (pion0 / kaonPlus) ^ 2
@@ -67,7 +67,7 @@ noncomputable def kaonL3Width : ℝ :=
 
 theorem kaonL3Width_pos : 0 < kaonL3Width := by
   have hF : 0 < (E8Constants.Values.fermi 1) :=
-    PMElementaryParticles.SharedUnits.fermiME_pos
+    ParticleAction.SharedUnits.fermiME_pos
   have hv : 0 < vusE8 := lt_trans (by norm_num) vusE8_bounds.1
   have hk0 : 0 < kaonPlus := lt_trans (by norm_num) kaonPlus_value.1
   unfold kaonL3Width

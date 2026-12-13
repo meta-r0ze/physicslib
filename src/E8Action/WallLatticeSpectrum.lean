@@ -2,7 +2,7 @@ import E8Action.WallSpectrumLink
 
 /-! The wall Hamiltonian `WallDispersion.Hy` at unit link is the line Hamiltonian
 `lineHamiltonian v δ` for every kinetic vector `v` (on the aligned-root line `v` is the root kinetic
-vector, PMKAutomaton `RootFermion.root_is_line`), with its branch and phase bridge. This does not
+vector, ParticleSubstrate `RootFermion.root_is_line`), with its branch and phase bridge. This does not
 select detuning, link strengths or physical branch access. -/
 noncomputable section
 namespace E8Action.WallLatticeSpectrum

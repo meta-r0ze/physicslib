@@ -1,6 +1,6 @@
 import PersistenceMechanics.DecayChannel
-import PMElementaryParticles.PhysicalUnits
-import PMElementaryParticlesDecay.MassiveWidth
+import ParticleAction.PhysicalUnits
+import ParticleTransitions.MassiveWidth
 import PMHadronsDecay.PionWidth
 import PMHadronsDecay.ChargedCurrentRate
 import PMHadronsDecay.KaonSemileptonic
@@ -18,7 +18,7 @@ sum and a rate for every listed channel.
 noncomputable section
 namespace PMHadronsDecay.ParticleChannels
 open PMHadrons
-open PMElementaryParticles
+open ParticleAction
 
 open PersistenceMechanics.Decay
 

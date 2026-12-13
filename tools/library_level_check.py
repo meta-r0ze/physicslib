@@ -10,7 +10,7 @@ for dp,_,fs in os.walk(root):
       p=os.path.join(dp,f); m=p[4:-5].replace('/','.')
       mods[m]=[l.split()[1] for l in open(p,errors='ignore') if l.startswith('import ')]
 order=[('PersistenceMechanics',0),('E8Substrate',1),('E8Action',2),('E8Constants',3),
- ('PMKAutomaton',4),('PMElementaryParticlesDecay',7),('PMElementaryParticles',5),('PMFermionConstants',6),('PMFlavor',8),
+ ('ParticleSubstrate',4),('ParticleTransitions',7),('ParticleAction',5),('ParticleConstants',6),('PMFlavor',8),
  ('PMHadronConstants',9),('PMHadronsDecay',11),('PMHadrons',10),('PMAtoms',12),('PMCosmology',13)]
 names={0:'PM',1:'E8.Substrate',2:'E8.Action(E8Action)',3:'E8.Constants',4:'Particle.Substrate(KA walk)',5:'Particle.Catalogue+Action(EP)',6:'Particle.Constants(FC)',7:'Particle.Transitions(EPDecay)',8:'Particle.Transitions(Flavor)',9:'Hadron.Constants',10:'Hadron.Substrate+Action',11:'Hadron.Transitions',12:'Atoms',13:'Cosmology'}
 def rank(m):

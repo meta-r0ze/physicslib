@@ -1,4 +1,4 @@
-import PMElementaryParticlesDecay.ChargedRowReadout
+import ParticleTransitions.ChargedRowReadout
 import E8Constants.CarrierActions
 import PMFlavor.CKMClosure
 import PMFlavor.DressingEvent
@@ -18,7 +18,7 @@ strength ratio. calibrated_contact_deficit proves inheritance for arbitrary
 contact weights WHEN the outlet acts as a common amplitude scalar on those
 same physical channels. `closure_contact_deficit` derives that uniform action
 from Closure (a node cannot price a crossing by what it carries, the reading of
-`PMKAutomaton.HandoffAdmittance.closure_one_price` and of the in-cycle equal share
+`ParticleSubstrate.HandoffAdmittance.closure_one_price` and of the in-cycle equal share
 `HalfTurnAperture.equal_share_from_closure`): an outlet amplitude that no
 relabeling of the admitted quark channels changes is one common scalar. The
 actual event operator and the undressed muon calibration remain open.
@@ -60,11 +60,11 @@ quark channel, arbitrary contact phase-space weights preserve the exact
 calibrated dressing formula. The muon strength is undressed. -/
 theorem calibrated_contact_deficit {ι : Type*} [Fintype ι] (G m muon : ℝ) (μ : ι → ℝ)
     (a : ι → ℂ) (q : ℂ) (hq : Complex.normSq q = CKMDressing.q2) :
-    let quark := PMElementaryParticlesDecay.ChargedRowReadout.contactStrength G m μ a
-    1 - PMElementaryParticlesDecay.ChargedRowReadout.contactStrength G m μ (fun i => q * a i) / muon =
+    let quark := ParticleTransitions.ChargedRowReadout.contactStrength G m μ a
+    1 - ParticleTransitions.ChargedRowReadout.contactStrength G m μ (fun i => q * a i) / muon =
       1 / 516 + CKMDressing.q2 * (1 - quark / muon) := by
   dsimp only
-  rw [PMElementaryParticlesDecay.ChargedRowReadout.contactStrength_scale, hq]
+  rw [ParticleTransitions.ChargedRowReadout.contactStrength_scale, hq]
   exact calibrated_wall_deficit _ _
 
 /-- **Closure makes the outlet a common scalar.** A per-channel outlet amplitude that no
@@ -82,10 +82,10 @@ theorem closure_contact_deficit {ι : Type*} [Fintype ι] [DecidableEq ι] [None
     (G m muon : ℝ) (μ : ι → ℝ) (a o : ι → ℂ)
     (h : ∀ σ : Equiv.Perm ι, ∀ i, o (σ i) = o i)
     (hq : ∀ i, Complex.normSq (o i) = CKMDressing.q2) :
-    1 - PMElementaryParticlesDecay.ChargedRowReadout.contactStrength G m μ (fun i => o i * a i) /
+    1 - ParticleTransitions.ChargedRowReadout.contactStrength G m μ (fun i => o i * a i) /
         muon =
       1 / 516 + CKMDressing.q2 *
-        (1 - PMElementaryParticlesDecay.ChargedRowReadout.contactStrength G m μ a / muon) := by
+        (1 - ParticleTransitions.ChargedRowReadout.contactStrength G m μ a / muon) := by
   obtain ⟨i0⟩ := ‹Nonempty ι›
   have he : (fun i => o i * a i) = fun i => o i0 * a i :=
     funext fun i => by rw [outlet_common_of_closure o h i i0]

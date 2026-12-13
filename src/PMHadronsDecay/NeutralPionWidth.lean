@@ -27,7 +27,7 @@ two-photon normalization; that loop factor is the one model input left in this f
 noncomputable section
 namespace PMHadronsDecay.NeutralPionWidth
 open PMHadrons
-open PMElementaryParticles
+open ParticleAction
 
 open PMHadronsDecay.PionWidth
 open PMHadrons.CompositeMasses

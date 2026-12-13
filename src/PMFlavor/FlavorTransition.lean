@@ -1,6 +1,6 @@
-import PMKAutomaton.NodeRecord
+import ParticleSubstrate.NodeRecord
 import PMFlavor.CKM
-import PMElementaryParticlesDecay.MuonTransition
+import ParticleTransitions.MuonTransition
 
 /-!
 # The flavor event as an admitted transition
@@ -16,7 +16,7 @@ the companion update of the in-cycle word (`InCycleEvent.selected_encode`).
 noncomputable section
 namespace PMFlavor.FlavorTransition
 open Matrix ComplexConjugate E8Action.Measurement
-open PMKAutomaton PMFlavor.CKM
+open ParticleSubstrate PMFlavor.CKM
 open PersistenceMechanics PersistenceMechanics.Execution PersistenceMechanics.UnitaryPillars
 open E8Action.Execution E8Action.Execution.MovingRecord
 

@@ -1,19 +1,19 @@
-import PMElementaryParticlesDecay.InclusiveMixing
+import ParticleTransitions.InclusiveMixing
 import PMFlavor.PMNS
 
 /-!
 # The on-axis label-change matrix in an inclusive width
 
-`PMElementaryParticlesDecay.InclusiveMixing.equal_kinematics`: for unresolved, orthogonal channels with equal
+`ParticleTransitions.InclusiveMixing.equal_kinematics`: for unresolved, orthogonal channels with equal
 kinematics, any unitary mixing cancels from the inclusive width. Applied to the on-axis matrix e8p
 prints (`PMNS.matrix`, read out as the PMNS), the inclusive muon width is the unmixed one; only
-unitarity is used, not the angle formulas. (Moved from PMElementaryParticles, which no longer
+unitarity is used, not the angle formulas. (Moved from ParticleAction, which no longer
 imports PMFlavor.)
 -/
 
 noncomputable section
 namespace PMFlavor.InclusiveWidth
-open PMElementaryParticlesDecay PMElementaryParticlesDecay.InclusiveMixing
+open ParticleTransitions ParticleTransitions.InclusiveMixing
 
 /-- Apply the on-axis matrix to the inclusive muon width.
 The result uses unitarity only; the numerical angle formulas play no role. -/

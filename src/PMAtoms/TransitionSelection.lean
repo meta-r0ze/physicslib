@@ -1,4 +1,4 @@
-import PMElementaryParticlesDecay.RateModel
+import ParticleTransitions.RateModel
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic
 
@@ -26,7 +26,7 @@ measured rate.
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticlesDecay
+open ParticleTransitions
 
 open PersistenceMechanics.EventCount
 

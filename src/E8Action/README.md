@@ -8,7 +8,7 @@ imports from Papers III–VI**.
 
 The spectral modules expose Hamiltonians, unitary updates and rest-energy branches.
 The [amplitude bridge](OVERVIEW.md#amplitude-walk-and-the-rest-phase-bridge) links the existing lazy classical transfer to expected occupancy cost and a centred phase.
-The aligned assembly supplies unitary factors and exact conditional rest matrices. The spacetime Pin action resolves the earlier vector-action commutator obstruction. PMKAutomaton gives the full covariant seed family. Physical seeds, factor-order covariance, sectors and the energy reference remain open (see OVERVIEW). For accounting,
+The aligned assembly supplies unitary factors and exact conditional rest matrices. The spacetime Pin action resolves the earlier vector-action commutator obstruction. ParticleSubstrate gives the full covariant seed family. Physical seeds, factor-order covariance, sectors and the energy reference remain open (see OVERVIEW). For accounting,
 use `EventAccounting.eventWeight` and `TollAmplitude.weightedFlagCost`.
 The diagonal schedule uses the same sum.
 
@@ -37,7 +37,7 @@ the actual update stencil and adjacency, not postulated.
 
 ## Where to look
 
-- [E8Action.Machine](../PMKAutomaton/OVERVIEW.md#node-registration-records-and-decay) contains the native
+- [E8Action.Machine](../ParticleSubstrate/OVERVIEW.md#node-registration-records-and-decay) contains the native
   operations that build with E8Action.
 
 - **[OVERVIEW.md](OVERVIEW.md)** — what is proved and reusable: the module map,

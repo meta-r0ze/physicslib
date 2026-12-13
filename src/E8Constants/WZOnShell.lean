@@ -19,8 +19,8 @@ direction that executes it; `alpha(0)` is the photon's read):
 * `ratio_kept`: `Delta r` scales W and Z together, so the pole ratio stays `1 - clockRatio`.
 
 `Delta r = Delta alpha - (c^2/s^2) Delta rho + remainder`. The leptonic `Delta alpha` from the
-lepton rows is PMFermionConstants `LeptonScreening.deltaAlphaE8` (`0.0312 .. 0.0315`); the top
-`Delta rho` from the t row is PMFermionConstants `TopScreening.deltaRhoE8` (`507/(5504 pi^2)`,
+lepton rows is ParticleConstants `LeptonScreening.deltaAlphaE8` (`0.0312 .. 0.0315`); the top
+`Delta rho` from the t row is ParticleConstants `TopScreening.deltaRhoE8` (`507/(5504 pi^2)`,
 `0.00933 .. 0.00934`); the hadronic `Delta alpha` and the remainder are open (TODO).
 `read_scale_relation`: the same relation with the screening moved into the coupling read at the
 W's mass. `tools/wz_delta_r_check.py`.

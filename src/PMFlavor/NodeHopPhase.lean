@@ -2,8 +2,8 @@ import PersistenceMechanics.InformationTransfer
 import PMFlavor.LinkFlux
 import E8Action.WallHopPhase
 import E8Action.ConfinedCarrier
-import PMKAutomaton.AlignedSpinLift
-import PMElementaryParticles.ChannelPlacement
+import ParticleSubstrate.AlignedSpinLift
+import ParticleAction.ChannelPlacement
 import E8Constants.ExchangeAxis
 
 /-!
@@ -40,8 +40,8 @@ operator tests therefore identify no parameter-free node-leg phase.
 noncomputable section
 namespace PMFlavor.NodeHopPhase
 open Matrix ComplexConjugate E8Action E8Action.ConcreteFermion
-open PMKAutomaton.ClockSymmetry PMKAutomaton.AlignedSectors
-open PMElementaryParticles.ChannelPlacement
+open ParticleSubstrate.ClockSymmetry ParticleSubstrate.AlignedSectors
+open ParticleAction.ChannelPlacement
 
 /-- The internal embedding has no spacetime Clifford component. -/
 theorem internal_spacetime_zero (w : Fin 4 → ℤ) (i : Fin 4) :
@@ -54,9 +54,9 @@ theorem internal_spacetime_zero (w : Fin 4 → ℤ) (i : Fin 4) :
 
 /-- A clock-axis Clifford vector is beta, not an in-wall alpha hop. -/
 theorem clock_clifford_chiral :
-    (1+gamma) * PMKAutomaton.AlignedSpinLift.clifford
-      (PMKAutomaton.ClockSymmetry.axis 0) * (1+gamma) = 0 := by
-  rw [PMKAutomaton.AlignedSpinLift.clifford_axis]
+    (1+gamma) * ParticleSubstrate.AlignedSpinLift.clifford
+      (ParticleSubstrate.ClockSymmetry.axis 0) * (1+gamma) = 0 := by
+  rw [ParticleSubstrate.AlignedSpinLift.clifford_axis]
   change (1+gamma) * ((4 : ℂ) • beta) * (1+gamma) = 0
   rw [Matrix.mul_smul, Matrix.smul_mul, WallHopPhase.sandwich_beta, smul_zero]
 

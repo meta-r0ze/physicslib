@@ -1,5 +1,5 @@
 import PMHadrons.EventPassages
-import PMElementaryParticlesDecay.MuonDecay
+import ParticleTransitions.MuonDecay
 
 /-!
 # The Map slot of a charged-current channel is `G ^ n`
@@ -27,7 +27,7 @@ its owner, `2`; a colourless record moves itself, `1`).
 -/
 
 namespace PMHadronsDecay.ChannelMap
-open PMFlavor.ConductionRule PMHadrons.EventPassages PMElementaryParticles.Catalogue
+open PMFlavor.ConductionRule PMHadrons.EventPassages ParticleAction.Catalogue
 
 /-- **The Map slot of a current**: `n` records each crossing with probability `G`. -/
 def currentMap (G : ℝ) (n : ℕ) : ℝ := G ^ n
@@ -63,7 +63,7 @@ theorem same_generation_map (n : ℕ) : currentMap 1 n = 1 := one_pow n
 
 /-- **The muon channel's Map is the same-generation case.** -/
 theorem muon_map :
-    PMElementaryParticlesDecay.MuonDecay.muonChannel.map = currentMap 1 (passages true) := by
+    ParticleTransitions.MuonDecay.muonChannel.map = currentMap 1 (passages true) := by
   rw [same_generation_map]; rfl
 
 end PMHadronsDecay.ChannelMap

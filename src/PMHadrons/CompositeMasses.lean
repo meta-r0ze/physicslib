@@ -1,4 +1,4 @@
-import PMElementaryParticles.SharedUnits
+import ParticleAction.SharedUnits
 import E8Constants.Values
 import E8Substrate.PillarValues
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -44,10 +44,10 @@ template + rest form in `HadronForm`, and the `e8p` pulls in `tools/e8p/E8PConst
 
 noncomputable section
 namespace PMHadrons.CompositeMasses
-open PMElementaryParticles
+open ParticleAction
 open E8Substrate
 open E8Substrate.E8Values
-export PMElementaryParticles.SharedUnits (me hbarc pi_b a_b g_b)
+export ParticleAction.SharedUnits (me hbarc pi_b a_b g_b)
 
 /-- The pillar base `Δ² − πD − 1/D` shared by the nucleons. -/
 def base : ℝ := (Delta : ℝ) ^ 2 - Real.pi * (D : ℝ) - 1 / (D : ℝ)

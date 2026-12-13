@@ -148,7 +148,7 @@ def main():
     # ms/md is FC's row ratio; its PDG envelope reference is unscored context.
     msd = json.loads(run(binary, "--json", "--only=ms_over_md").stdout)["constants"][0]
     assert msd["id"] == "ms_over_md"
-    assert msd["theorem"] == "PMFermionConstants.Values.sOverD_value"
+    assert msd["theorem"] == "ParticleConstants.Values.sOverD_value"
     msd_text = run(binary, "--values", "--only=ms_over_md").stdout
     assert "90%" in msd_text
     assert msd["comparisons"][0]["scored"] is False
@@ -165,11 +165,11 @@ def main():
         expected = {r["id"] for r in rows if r["theorem"].split(".")[0] == owner}
         assert ids(owner) == expected
         assert ids(owner, False) == expected
-    assert {"muon_ratio", "tau_ratio", "top_ratio"} <= ids("PMFermionConstants")
-    assert {"muon_lifetime_s", "tau_mu_over_e", "tau_e_over_mu_width"} <= ids("PMElementaryParticlesDecay")
+    assert {"muon_ratio", "tau_ratio", "top_ratio"} <= ids("ParticleConstants")
+    assert {"muon_lifetime_s", "tau_mu_over_e", "tau_e_over_mu_width"} <= ids("ParticleTransitions")
     assert "neutron_lifetime_predicted_s" in ids("PMHadronsDecay")
     assert "light_generations" in ids("E8Substrate")
-    assert not (ids("PMElementaryParticlesDecay") & ids("PMFermionConstants"))
+    assert not (ids("ParticleTransitions") & ids("ParticleConstants"))
 
     # --only filter (space and equals forms)
     only = json.loads(run(binary, "--json", "--only=wolf_rho,omega_ratio").stdout)

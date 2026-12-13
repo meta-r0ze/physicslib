@@ -18,7 +18,7 @@ collects the terms `n = 2L` (two vertex insertions per photon).
 
 The series converges on the finite substrate. The convergence radius depends on the lattice and on
 `Im z`. This gives no continuum tail bound. The continuum values of the coefficients are defined
-integrals (`PMElementaryParticlesDecay.DecayPremises`).
+integrals (`ParticleTransitions.DecayPremises`).
 
 * `truncate` and `tail_bound`: scalar power-series truncation and its geometric tail bound.
 * `neumann`: the resolvent as the Neumann series in `g`.

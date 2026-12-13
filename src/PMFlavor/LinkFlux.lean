@@ -1,6 +1,6 @@
 import PMFlavor.ExchangeConventions
 import PMFlavor.LinkKronComparison
-import PMKAutomaton.Interface
+import ParticleSubstrate.Interface
 
 /-!
 # Where a CP phase can sit on the incidence network: one flux per sector

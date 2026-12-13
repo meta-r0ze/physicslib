@@ -8,7 +8,7 @@ The map of what the atomic/composite extension proves. Open work is in
 ## Hierarchy
 
 ```
-elementary protocols (PMElementaryParticles)
+elementary protocols (ParticleAction)
         │  three colour-axis protocols
         ▼
      Nucleon            (uud / udd, Q = +1 / 0, B = 1)   [PMHadrons]

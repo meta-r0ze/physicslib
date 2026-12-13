@@ -1,6 +1,6 @@
 import E8Constants.Hypercharge
 import E8Constants.CarrierRepresentation
-import PMKAutomaton.Interface
+import ParticleSubstrate.Interface
 import E8Substrate.ChannelSymmetry
 import E8Constants.SectorObligations
 

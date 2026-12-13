@@ -4,7 +4,7 @@ import E8Action.SpinorVertex
 # The Ward–Takahashi identity summed over a loop
 
 `SpinorVertex.propagator_ward` is exact at each loop momentum, for any block function `H` (the
-aligned-root line's is PMKAutomaton `RootFermion.rootBlock`): a photon of momentum `q`
+aligned-root line's is ParticleSubstrate `RootFermion.rootBlock`): a photon of momentum `q`
 inserted in a wall line is the difference of that line at the two momenta. This module sums it
 over any finite set of loop momenta with any photon weights (the substrate's torus modes,
 `StateCounting.modes`, are such a set; so is any truncation of them). Nothing is taken from the

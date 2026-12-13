@@ -1,7 +1,7 @@
 import PersistenceMechanics.Execution.TransitionExecution
 import PMHadrons.MesonLines
 import PMHadrons.ChannelClass
-import PMElementaryParticlesDecay.MuonTransition
+import ParticleTransitions.MuonTransition
 
 /-!
 # K⁺ → e⁺ν as a transition between admitted executions
@@ -29,7 +29,7 @@ def kaonPlusTransition {Q : Type*} (q : Fin 7 → LightParams) (b : Q)
     (w : PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol)
     (leptons : Fin 2 → LightParams) (n : ℕ) :
     PersistenceMechanics.Execution.CompositeTransition ℝ UnitaryProtocol Q 7 (Fin 7) 2 where
-  before := PMFermionConstants.RowRecord.linesComposite (n := 6) q b w
+  before := ParticleConstants.RowRecord.linesComposite (n := 6) q b w
     PMHadrons.MesonLines.kaonPlusOverhead PMHadrons.MesonLines.kaonPlusOverhead_nonneg Real.pi
   products := kaonPlusProducts leptons
   handoff := n

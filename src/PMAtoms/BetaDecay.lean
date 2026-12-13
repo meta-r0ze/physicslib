@@ -8,7 +8,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic
 
-/-! **Continuum comparison.** This uses a continuum beta phase-space integral and is not an E8 assumption. The E8-native route is `PMElementaryParticlesDecay.BetaLattice`.
+/-! **Continuum comparison.** This uses a continuum beta phase-space integral and is not an E8 assumption. The E8-native route is `ParticleTransitions.BetaLattice`.
 
  **Experimental/candidate module.** Not part of `certifiedMass`.
 
@@ -28,7 +28,7 @@ not insert measured half-lives.
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles PMHadrons
+open ParticleAction PMHadrons
 
 /-- Daughter of `β⁻` decay. -/
 def betaDaughter (p : Nuclide) : Nuclide := ⟨p.Z + 1, p.N - 1⟩

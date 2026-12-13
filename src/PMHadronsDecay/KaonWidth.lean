@@ -1,11 +1,11 @@
-import PMFermionConstants.Values
+import ParticleConstants.Values
 import PMHadrons.CompositeMasses
 import PMHadrons.CompositeMasses
-import PMElementaryParticlesDecay.Widths
-import PMElementaryParticles.SharedUnits
+import ParticleTransitions.Widths
+import ParticleAction.SharedUnits
 import PMFlavor.Values
 import E8Constants.Values
-import PMElementaryParticles.SharedUnits
+import ParticleAction.SharedUnits
 import E8Substrate.E8Values
 import Mathlib.Tactic
 
@@ -25,9 +25,9 @@ The E8 width uses `f_K = v/(Δ²−ν²)` (an assigned formula, a model input) a
 noncomputable section
 namespace PMHadronsDecay.KaonWidth
 open PMHadrons
-open PMElementaryParticles
+open ParticleAction
 
-open PMFermionConstants.Values
+open ParticleConstants.Values
 open PMHadrons.CompositeMasses
 
 def kaonWidth (fK : ℝ) : ℝ :=
@@ -111,7 +111,7 @@ theorem kaonWidthE8_bounds :
     (6.1e-14 : ℝ) < kaonWidthE8 ∧ kaonWidthE8 < (6.47e-14 : ℝ) := by
   have hf := kaonDecayConstantE8_bounds
   have hV := vusE8_bounds
-  have hF := PMElementaryParticles.SharedUnits.fermiME_bounds_tight
+  have hF := ParticleAction.SharedUnits.fermiME_bounds_tight
   have hp := kaonPlus_value
   have hm := muon_value
   have hfac := kaonPhaseSpaceFactor_bounds

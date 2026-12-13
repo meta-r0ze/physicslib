@@ -5,7 +5,7 @@ No measured constant is used in src/.  This comparison tool takes only the E8
 strong coupling at the Z, the E8 tree Z mass, and the E8 colour rows.  The
 quark thresholds are solved self-consistently from the rows read at one common
 scale mu*, because colour rows are MS-bar masses m_q(mu*) at that scale
-(PMFermionConstants.ReadoutScale).
+(ParticleConstants.ReadoutScale).
 
 Running: four-loop MS-bar beta function (van Ritbergen-Vermaseren-Larin,
 hep-ph/9701390), three-loop quark-mass anomalous dimension (Chetyrkin,

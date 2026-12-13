@@ -2,7 +2,7 @@ name = "physicslib"
 version = "0.1.0"
 defaultTargets = [
   "PersistenceMechanics", "E8Substrate", "E8Action", "E8Constants",
-  "PMKAutomaton", "PMElementaryParticles", "PMFermionConstants", "PMElementaryParticlesDecay", "PMFlavor", "PMHadronConstants", "PMHadrons", "PMHadronsDecay", "PMAtoms", "PMCosmology",
+  "ParticleSubstrate", "ParticleAction", "ParticleConstants", "ParticleTransitions", "PMFlavor", "PMHadronConstants", "PMHadrons", "PMHadronsDecay", "PMAtoms", "PMCosmology",
   "CN1", "ELEM", "Classification"
 ]
 
@@ -33,19 +33,19 @@ srcDir = "src"
 globs = ["E8Constants", "E8Constants.+"]
 
 [[lean_lib]]
-name = "PMKAutomaton"
+name = "ParticleSubstrate"
 srcDir = "src"
-globs = ["PMKAutomaton", "PMKAutomaton.+"]
+globs = ["ParticleSubstrate", "ParticleSubstrate.+"]
 
 [[lean_lib]]
-name = "PMFermionConstants"
+name = "ParticleConstants"
 srcDir = "src"
-globs = ["PMFermionConstants", "PMFermionConstants.+"]
+globs = ["ParticleConstants", "ParticleConstants.+"]
 
 [[lean_lib]]
-name = "PMElementaryParticlesDecay"
+name = "ParticleTransitions"
 srcDir = "src"
-globs = ["PMElementaryParticlesDecay", "PMElementaryParticlesDecay.+"]
+globs = ["ParticleTransitions", "ParticleTransitions.+"]
 
 [[lean_lib]]
 name = "PMFlavor"
@@ -53,9 +53,9 @@ srcDir = "src"
 globs = ["PMFlavor", "PMFlavor.+"]
 
 [[lean_lib]]
-name = "PMElementaryParticles"
+name = "ParticleAction"
 srcDir = "src"
-globs = ["PMElementaryParticles", "PMElementaryParticles.+", "PMElementaryParticles.ChannelPlacement", "PMElementaryParticles.RingRates", "PMElementaryParticles.RingSurvivors"]
+globs = ["ParticleAction", "ParticleAction.+", "ParticleAction.ChannelPlacement", "ParticleAction.RingRates", "ParticleAction.RingSurvivors"]
 
 [[lean_lib]]
 name = "PMHadronConstants"

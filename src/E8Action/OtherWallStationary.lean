@@ -29,7 +29,7 @@ stationary ones, as for the reference background (`PersistentBackground`). Takin
 flip together with a light state as the option, and any price that is nonnegative and zero exactly on
 stationary states (`energyPrice`, the state's squared energy, is one), the most persistent options are
 exactly the stationary light states, and their flip is a root of `δ³ = −κ_O0κ_O1κ_O2` (a root exists,
-`root_exists`). With `κ_O = (K, k, k)`, `|δ_O| = (K k²)^{1/3}`. PMElementaryParticles finds every
+`root_exists`). With `κ_O = (K, k, k)`, `|δ_O| = (K k²)^{1/3}`. ParticleAction finds every
 charged protocol's light-ratio fit within a few percent of the real root
 (`tools/protocol_readout_scan.py`); the light masses are then corrections to an exactly massless wire
 mode. Inputs: the flip is free to take the value persistence selects (it is part of the option), and

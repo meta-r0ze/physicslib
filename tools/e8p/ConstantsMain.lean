@@ -4,9 +4,9 @@ import E8PConstants.PMAtoms.Nuclear
 import E8PConstants.PMAtoms.Certified
 import E8PConstants.PMAtoms.Shells
 import E8PConstants.Summary
-import PMElementaryParticles.Values
-import PMFermionConstants.Values
-import E8PConstants.PMElementaryParticles.TierLadderPredictions
+import ParticleAction.Values
+import ParticleConstants.Values
+import E8PConstants.ParticleAction.TierLadderPredictions
 
 open E8PConstants
 
@@ -14,7 +14,7 @@ private def usage : String :=
   "Usage: e8p            every report below, in order (values, audit, summary, nuclear, shells, masses, periodic table)\n" ++
   "       e8p --values   the value list only (the other filters below also select one report)\n" ++
   "       e8p [--module=NAME] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [--periodic-table]\n" ++
-  "  --module=NAME     only values owned by the named top-level module (e.g. PMFermionConstants)\n" ++
+  "  --module=NAME     only values owned by the named top-level module (e.g. ParticleConstants)\n" ++
   "  --only=IDS    comma-separated ids (e.g. --only=wolf_rho,omega_ratio)\n" ++
   "  --json        machine-readable report (schema pm.e8p.v2)\n" ++
   "  --latex       %<*tag>...%</tag> blocks for the manuscript\n" ++
@@ -23,7 +23,7 @@ private def usage : String :=
   "  --periodic-table [N]  configuration, Hund multiplicity, E8 nuclear mass vs measured (default 20)\n" ++
   "  --nuclear       typed nuclear-graph diagnostic (H-3/He-3/He-4)\n" ++
   "  --shells        E8 Nilsson single-particle ladder, gaps and closures vs the magic numbers\n" ++
-  "  --tier-ladder  Tier Ladder rows from PMFermionConstants.Values\n" ++
+  "  --tier-ladder  Tier Ladder rows from ParticleConstants.Values\n" ++
   "  --ep-classes  EP classes: generations, visible classes and channels (exact counts)\n" ++
   "  --summary       one Markdown page: scoreboard, every comparison by agreeing digits, tensions\n" ++
   "  --masses        E8 nuclear ledger masses vs measured: residual and z in ledger-scatter units\n" ++
@@ -174,15 +174,15 @@ private def derivation (rest : List String) : IO UInt32 := do
     args := #["env", "lean", "--run", "tools/e8p/Derivation.lean"] ++ rest.toArray }
   child.wait
 
-/-- The EP classes, read from `PMElementaryParticles.Values`. These are exact counts
+/-- The EP classes, read from `ParticleAction.Values`. These are exact counts
 (theorems), not fitted values. The generation count is compared with data in the catalogue row
 `light_generations`. -/
 private def printEPClasses : IO Unit := do
   let out ← IO.getStdout
   let gens := Fintype.card E8Substrate.Generation
-  let visible := PMElementaryParticles.Values.visibleClasses.card
-  let channels := PMElementaryParticles.Values.visibleChannels.card
-  out.putStrLn "EP classes (PMElementaryParticles.Values). Exact counts; no measured input."
+  let visible := ParticleAction.Values.visibleClasses.card
+  let channels := ParticleAction.Values.visibleChannels.card
+  out.putStrLn "EP classes (ParticleAction.Values). Exact counts; no measured input."
   out.putStrLn s!"  generations (nonzero glue keys)              {gens}  [generation_card]"
   out.putStrLn  "  weak x colour classes of the 16 channels     6"
   out.putStrLn s!"  visible classes (total singlet is invisible) {visible}  [visibleClasses_card, invisible_iff]"

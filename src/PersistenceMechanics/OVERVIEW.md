@@ -35,7 +35,7 @@ positive-real law: reflection `r = (Z_l − Z_s)/(Z_l + Z_s)`, transmission
 criterion `P r² ≤ B ⇔ T ≥ 1 − B/P` (`admissible_iff_transmission`), and exact
 matching under zero reserve (`zero_reserve_matched`). It is a budget condition,
 not an optimality claim. The K-Automaton instance is
-`PMElementaryParticles.ImpedanceLedger`. (Compiled.)
+`ParticleAction.ImpedanceLedger`. (Compiled.)
 
 ## Nested Rule 2: Reversible Encoding
 
@@ -47,7 +47,7 @@ reference value with the differences from it is reversible
 (`relational_injective`); `relativeEquiv` removes the redundant self-difference
 with a total inverse. `relative_restrict` proves agreement of the charts. Dropping the reference merges exactly the global
 shifts (`differences_eq_iff`). The protocol-record instance is
-`PMElementaryParticles.RecordEncoding`. (Compiled.)
+`ParticleAction.RecordEncoding`. (Compiled.)
 
 ## Nested Rule 1: Capacity Partitioning
 
@@ -56,7 +56,7 @@ every task and fits every subsystem, so `∑ w + ∑ h ≤ ∑ C` (`global_budge
 equal capacity the subsystem count is at least `(∑ w + ∑ h)/C`
 (`count_lower_bound`). Over a repeating cycle, bounded backlog forces zero drift,
 so service balances demand (`bounded_backlog_zero_drift`, `service_balance`). The
-clock-ring instance is `PMElementaryParticles.CapacityLedger`. (Compiled.)
+clock-ring instance is `ParticleAction.CapacityLedger`. (Compiled.)
 `symmetric_share` gives each indistinguishable row `v/N`; `symmetric_share_unit` gives `1/N` for one shared unit.
 
 ## Shared nested-rule API
@@ -70,7 +70,7 @@ clock-ring instance is `PMElementaryParticles.CapacityLedger`. (Compiled.)
 These are the only general definitions of these rules. E8Constants retains
 its concrete quotient/remainder, finite-frame, clock and substrate applications.
 EP uses native recurring patterns for particle work. Its retired ledger-role
-construction added no general rule definitions; `PMElementaryParticles.NoGo` keeps its counterexamples.
+construction added no general rule definitions; `ParticleAction.NoGo` keeps its counterexamples.
 
 ## Execution: record, interface, transition (`Execution/`)
 

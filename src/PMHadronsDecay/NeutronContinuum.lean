@@ -1,6 +1,6 @@
 import PMHadronsDecay.NeutronPrediction
 import PMFlavor.Values
-import PMElementaryParticles.Values
+import ParticleAction.Values
 import PMHadronsDecay.PionCloud
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -15,7 +15,7 @@ The emitted electron is not a resource of any persistent volume: it leaves throu
 boundary (`TollGovernor`). Only a persistent volume's own sites are refreshed, so nothing confines
 the electron, and its modes are those of the unbounded lattice at its own spacing, whose low-energy
 limit is the continuum (`tools/beta_channel_modes.py`). The
-rate is then the same phase-space construction as the muon's (`PMElementaryParticlesDecay.MuonRate`,
+rate is then the same phase-space construction as the muon's (`ParticleTransitions.MuonRate`,
 `PolarMeasure`):
 
 `Γ = G_F² |q V_ud|² (1 + Δ_R^V) (1 + 3 g_A²) f / (2π³)`,  `f = ∫₁^{E₀} √(E²−1) E (E₀−E)² dE`,
@@ -46,7 +46,7 @@ noncomputable section
 namespace PMHadronsDecay.NeutronContinuum
 open PMHadrons
 open Real Set
-open PMElementaryParticles PMElementaryParticlesDecay
+open ParticleAction ParticleTransitions
 
 /-! ## The phase-space integral -/
 
@@ -195,7 +195,7 @@ theorem neutronContinuum_rate (f : ℝ) (hf : f ≠ 0) :
     neutronContinuumSeconds f = PhysicalUnits.electronTime /
       ((E8Constants.Values.fermi 1) ^ 2 * neutronNorm *
         (1 + 3 * PionCloud.gA ^ 2) * f / (2 * Real.pi ^ 3)) := by
-  have hG : (E8Constants.Values.fermi 1) ≠ 0 := PMElementaryParticles.Values.fermiME_pos.ne'
+  have hG : (E8Constants.Values.fermi 1) ≠ 0 := ParticleAction.Values.fermiME_pos.ne'
   have hpi : Real.pi ≠ 0 := Real.pi_pos.ne'
   have hN : neutronNorm ≠ 0 := by linarith [neutronNorm_bounds.1]
   have hA : axialFactor ≠ 0 := by linarith [axialFactor_bounds.1]
@@ -317,7 +317,7 @@ private lemma seconds_bounds {f lo hi a b : ℝ} (hlo : lo < f) (hhi : f < hi) (
     (hb : 2 * (1.28808867e-21 * 3.14159265358979323847 ^ 3) < b * (3.0456453e-12 ^ 2 * lo))
     (ha0 : 0 ≤ a) (hb0 : 0 ≤ b) :
     a < secondsOf f ∧ secondsOf f < b := by
-  have he := PMElementaryParticles.Values.electronTime_tight
+  have he := ParticleAction.Values.electronTime_tight
   have hG := SharedUnits.fermiME_tight
   have hpi := SharedUnits.pi_b
   have hpi1 : (3.14159265358979323846 : ℝ) ^ 3 < Real.pi ^ 3 :=

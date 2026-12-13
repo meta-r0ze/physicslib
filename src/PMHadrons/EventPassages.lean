@@ -1,6 +1,6 @@
 import PMHadrons.Occupancy
 import PMFlavor.ConductionRule
-import PMKAutomaton.HandoffAdmittance
+import ParticleSubstrate.HandoffAdmittance
 
 /-!
 # An event on a coloured constituent moves two records
@@ -33,7 +33,7 @@ left: t is not read by colour (FC `TopReading.top_unread`), so a top event has n
 -/
 
 namespace PMHadrons.EventPassages
-open PMElementaryParticles.Catalogue
+open ParticleAction.Catalogue
 
 /-- **A coloured carrier is not a colour-neutral record by itself.** -/
 theorem coloured_not_alone {o : Object} (ho : Occupancy.IsColoured o) :

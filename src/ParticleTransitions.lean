@@ -1,0 +1,52 @@
+import ParticleTransitions.MuonRate
+import ParticleTransitions.MassScaling
+import ParticleTransitions.WeakMatching
+import ParticleTransitions.MassiveWidth
+import ParticleTransitions.MassiveDaughterSpectrum
+import ParticleTransitions.MassiveExternalAmplitude
+import ParticleTransitions.MassiveMuon
+import ParticleTransitions.MassivePair
+import ParticleTransitions.MassiveVolume
+import ParticleTransitions.ElectronMeasure
+import ParticleTransitions.PolarMeasure
+import ParticleTransitions.PairTransport
+import ParticleTransitions.PairIsotropy
+import ParticleTransitions.PairShell
+import ParticleTransitions.PairSphere
+import ParticleTransitions.ContinuumPair
+import ParticleTransitions.PairInvariantSpectrum
+import ParticleTransitions.PhaseSpace
+import ParticleTransitions.NullBoost
+import ParticleTransitions.SpinorRateBridge
+import ParticleTransitions.MuonAmplitude
+import ParticleTransitions.MuonRadiativeLog
+import ParticleTransitions.RadiativeIntegrals
+import ParticleTransitions.WExchangeRate
+import ParticleTransitions.DecayLaw
+import ParticleTransitions.MeanLife
+import ParticleTransitions.RateModel
+import ParticleTransitions.Widths
+import ParticleTransitions.SectorStability
+import ParticleTransitions.ElectronThreshold
+import ParticleTransitions.ExternalStates
+import ParticleTransitions.FinalStateBridge
+import ParticleTransitions.MuonTransition
+import ParticleTransitions.InclusiveMixing
+import ParticleTransitions.ChargedRowReadout
+import ParticleTransitions.BetaLattice
+import ParticleTransitions.LatticeSpectral
+import ParticleTransitions.LeptonLattice
+import ParticleTransitions.SubstrateBridge
+import ParticleTransitions.ScalingObligations
+import ParticleTransitions.DecayPremises
+import ParticleTransitions.RadiativeFactor
+import ParticleTransitions.MuonDecay
+import ParticleTransitions.TauLeptonic
+import ParticleTransitions.Values
+import ParticleTransitions.TopWidth
+import ParticleTransitions.RecordNormalization
+import ParticleTransitions.Quadrature
+
+/-! Elementary-particle decays: the mass-free rate machinery (contact widths, phase factors,
+measures, survival law, transitions) and the widths on the Tier Ladder rows (registry, muon, tau
+leptonic). Sits above ParticleConstants and below PMFlavor. -/

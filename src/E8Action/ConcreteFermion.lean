@@ -59,7 +59,7 @@ def kineticVector (v : Fin 3 → ℝ) : Spin := ∑ j, (v j : ℂ) • alpha j
 
 /-- The one fermion-line Hamiltonian `H(spatial v, β, γ, δ)`. The cubic sine model is
 `v = sin k` (`hamiltonian_eq_line`), and the aligned-root line is `v = WilsonRoots.vector`
-(PMKAutomaton `RootFermion.root_is_line`). -/
+(ParticleSubstrate `RootFermion.root_is_line`). -/
 def lineHamiltonian (v : Fin 3 → ℝ) (δ : ℝ) : Matrix Sites Sites ℂ :=
   DomainWallSpectrum.H (kineticVector v) beta gamma δ
 

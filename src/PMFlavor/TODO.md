@@ -27,7 +27,7 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
 ## Flavor-native (doable now)
 
 - **The node paths (|Vcb| and the 13 leg).** The remaining timed execution is tracked once in KA TODO,
-  Node machine. `PMKAutomaton.NodeBoundary` supplies the class walls and
+  Node machine. `ParticleSubstrate.NodeBoundary` supplies the class walls and
   leg counts, not a timed primitive path. KA `MaximinRefresh` proves the balanced service layer, but both tied stream
   families and all conditional reference quotas remain. No class-one/class-two change is mapped
   to a primitive service. The two-leg incidence theorem remains `LinkKronComparison.two_leg_from_incidence`.

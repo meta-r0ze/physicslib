@@ -8,7 +8,7 @@ import E8Substrate.Lattices
 This is an algebraic envelope, not a selected physical generator. The caller
 supplies a finite region in the lattice, the allowed roots, the sector
 readout, invariant configuration data, charge and a unitary symmetry action.
-PMKAutomaton owns the aligned placement. E8Constants owns the physical
+ParticleSubstrate owns the aligned placement. E8Constants owns the physical
 reference and charge representation. E8Action cannot import either layer.
 The six forward, six backward and twelve silent roots can enter as the root
 set after the existing geometry is supplied. No new placement is chosen here.

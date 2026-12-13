@@ -1,10 +1,10 @@
-import PMFermionConstants.Values
+import ParticleConstants.Values
 import PMHadrons.MesonMasses
 import PMHadrons.CompositeMasses
-import PMElementaryParticlesDecay.Widths
-import PMElementaryParticles.SharedUnits
+import ParticleTransitions.Widths
+import ParticleAction.SharedUnits
 import E8Constants.Values
-import PMElementaryParticles.SharedUnits
+import ParticleAction.SharedUnits
 import E8Substrate.E8Values
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
@@ -27,9 +27,9 @@ Computing the overlap from the composite configuration is the open construction
 noncomputable section
 namespace PMHadronsDecay.PionWidth
 open PMHadrons
-open PMElementaryParticles
+open ParticleAction
 
-open PMFermionConstants.Values
+open ParticleConstants.Values
 open PMHadrons.CompositeMasses (pionPlus pionPlus_value pionPlus_mev_value)
 
 def pionWidth (fPi : ℝ) : ℝ :=
@@ -92,7 +92,7 @@ set_option linter.unreachableTactic false in
 theorem pionWidthE8_bounds :
     (4.9e-14 : ℝ) < pionWidthE8 ∧ pionWidthE8 < (5.16e-14 : ℝ) := by
   have hf := pionDecayConstantE8_bounds
-  have hF := PMElementaryParticles.SharedUnits.fermiME_bounds_tight
+  have hF := ParticleAction.SharedUnits.fermiME_bounds_tight
   have hp := pionPlus_value
   have hm := muon_value
   have hfac := pionPhaseSpaceFactor_bounds

@@ -20,7 +20,7 @@ Coulomb measurement.
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles PMHadrons
+open ParticleAction PMHadrons
 open PMHadrons.CompositeMasses
 
 /-- Link weights for the mass ledger: `pp = πD + c/2`, `pn = πD`, `nn = πD − c/2`. -/

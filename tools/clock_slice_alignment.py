@@ -3,7 +3,7 @@
 SliceHop takes a D4 sector, uses coordinate 3 as the clock axis and the roots with
 clock coordinate 0 (the slice, a D3) for within-tick spatial hops; the roots through
 the clock axis (+-e_i +- e_3, "clock words") change the clock coordinate by +-1.
-The receiver-ring proposal (PMKAutomaton.ClockRing) uses the E8 clock plane:
+The receiver-ring proposal (ParticleSubstrate.ClockRing) uses the E8 clock plane:
 a root event is one tick when it changes clockReading by +-1.
 
 The library never placed SliceHop's D4 relative to ClockPlane. This script searches

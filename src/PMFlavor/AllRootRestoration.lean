@@ -1,5 +1,5 @@
 import PMFlavor.ReferenceSafeRestoration
-import PMKAutomaton.Interface
+import ParticleSubstrate.Interface
 import PMFlavor.TransitionSelection
 
 /-!

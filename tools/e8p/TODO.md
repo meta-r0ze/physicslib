@@ -55,7 +55,7 @@ exist unless noted):
 ## Decay comparison and export follow-ups
 
 The physical kernels and channel normalization are owned by
-[PMElementaryParticles](../../src/PMElementaryParticles/TODO.md) and
+[ParticleAction](../../src/ParticleAction/TODO.md) and
 [PMHadrons](../../src/PMHadrons/TODO.md); do not patch catalogue numbers to match data.
 
 - **Follow improved source calculations (upstream dependency).** Add the corrected tau partial-width ratio, full-Fermi/outer-radiative

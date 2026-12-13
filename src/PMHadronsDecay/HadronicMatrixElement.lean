@@ -1,8 +1,8 @@
-import PMFermionConstants.Values
+import ParticleConstants.Values
 import PMHadrons.MesonMasses
 import PMHadronsDecay.CompositePhaseSpace
 import PMHadrons.Composite
-import PMElementaryParticles.TierLedger
+import ParticleAction.TierLedger
 
 /-! **Hadronic matrix-element interface.**
 
@@ -17,11 +17,11 @@ is proved, but the value itself is not derived here.
 noncomputable section
 namespace PMHadronsDecay.HadronicMatrixElement
 open PMHadrons
-open PMElementaryParticles
+open ParticleAction
 
 open PMHadronsDecay.CompositePhaseSpace
 open PMHadrons.CompositeMasses
-open PMFermionConstants.Values
+open ParticleConstants.Values
 
 /-- `K⁺ → π⁺ π⁰` as a composite cohort. -/
 def kaonPionFinal : List Composite :=

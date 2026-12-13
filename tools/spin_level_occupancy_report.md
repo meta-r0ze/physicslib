@@ -13,7 +13,7 @@ The strongest structural finding is conditional but exact: a universal additive 
 
 The old `SupportedDisplaceable` hypothesis is impossible for every composite: at `topTier x + 1`, `admitted` is empty, while the unit coordinate is still eligible. The old theorem was therefore vacuous.
 
-`PMFermionConstants.RegulationForcing.forced_fresh_bounded` now requires
+`ParticleConstants.RegulationForcing.forced_fresh_bounded` now requires
 
 ```
 ∀ m, m ≤ n → eligible dim held m ⊆ admitted m
@@ -103,7 +103,7 @@ Spin 0 removes the orientation sub-record; it does not set the remaining binding
 
 Committed work comprises the bounded FC forcing proof and its full-tier specialization; the `ClosedHold` finite-tier specialization; clarification of the surviving `PairSubRecord` price reading; the reproducible comparison script and this report; and PMHadrons/E8Action/FC OVERVIEW and TODO updates. **Nothing in Lean replaces the spin occupation product: the orientation demand/service law is missing.** No new measured constant enters `src`.
 
-Targeted Lean checks cover the changed forcing and closed-hold modules, the nonvacuity check, `PairSubRecord`, and downstream `NucleonLedger`. The standalone nonvacuity check is shipped with the diagnostic under `tools/check_closed_hold.lean`. Only fast individual-file checks are used; no full build or whole-tree audit is claimed. A targeted `lake build PMFermionConstants.RegulationForcing` initially failed because the sandbox could not remove an external cached artifact; subsequent direct `lake env lean -o ...` checks write only the required module artifacts.
+Targeted Lean checks cover the changed forcing and closed-hold modules, the nonvacuity check, `PairSubRecord`, and downstream `NucleonLedger`. The standalone nonvacuity check is shipped with the diagnostic under `tools/check_closed_hold.lean`. Only fast individual-file checks are used; no full build or whole-tree audit is claimed. A targeted `lake build ParticleConstants.RegulationForcing` initially failed because the sandbox could not remove an external cached artifact; subsequent direct `lake env lean -o ...` checks write only the required module artifacts.
 
 Reproduce the tables with `python3 tools/spin_level_occupancy.py`; use `--json` for machine-readable results. Run the proof diagnostic from the repository with `lake env lean tools/check_closed_hold.lean` after the two changed modules' artifacts are current.
 
@@ -115,14 +115,14 @@ The level-to-line identification; physical colour-blind admission; `Closes` as a
 
 The report's claims refer to the repository versions in this change:
 
-* `src/PMFermionConstants/RegulationForcing.lean`: `forced_fresh_bounded`, `forced_fresh`, `TierPersistence`.
+* `src/ParticleConstants/RegulationForcing.lean`: `forced_fresh_bounded`, `forced_fresh`, `TierPersistence`.
 * `src/PMHadrons/ClosedHold.lean`: `admitted_covers`, `regulates_forced`, closed/open specializations.
 * `src/PMHadrons/NucleonInterface.lean`: `no_flux_admissible`.
 * `src/E8Action/Execution/RestExecution.lean`: `model`, `map_gain_covers`.
 * `src/PersistenceMechanics/Execution/CompositeExecution.lean`: interface fields, `Persists`, `own_capacity_needed`.
 * `src/PersistenceMechanics/CapacityPartitioning.lean`: `capacity_of_levels`, `occupied_le_reserved`, `service_balance`, `feasible_family`.
 * `src/E8Action/PairSubRecord.lean` and `PairSpin.lean`: colour counts, encoding levels and aligned-pair weights.
-* `src/PMFermionConstants/{RowTemplate,LightPair,ReadoutScale}.lean`: input formulas and scale boundary.
+* `src/ParticleConstants/{RowTemplate,LightPair,ReadoutScale}.lean`: input formulas and scale boundary.
 * `src/PMHadrons/{SpinFlip,NucleonLedger,CompositeMasses}.lean`: existing conditional accounts.
 * `tools/{pair_spin_flip,spin_scaling_tests}.py` and the task: frozen comparison inputs.
 

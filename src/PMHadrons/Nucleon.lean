@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import PMElementaryParticles.SubstrateLedger
+import ParticleAction.SubstrateLedger
 import E8Action.WeakVertex
 import E8Constants.BaryonNumber
 import PMHadrons.Composite
@@ -48,28 +48,28 @@ def sign : Quark → Fin 2
   | .down => 1
 
 /-- The flavor as a first-generation catalogue constituent on colour axis `c` (`Composite`). -/
-def object (q : Quark) (c : Fin 3) : PMElementaryParticles.Catalogue.Object :=
+def object (q : Quark) (c : Fin 3) : ParticleAction.Catalogue.Object :=
   Composite.quark Composite.light q.sign c
 
 /-- Charge from the EP catalogue labels (`Catalogue.labels`), not a table. -/
-def charge (q : Quark) : ℚ := (PMElementaryParticles.Catalogue.labels (q.object 0)).electric
+def charge (q : Quark) : ℚ := (ParticleAction.Catalogue.labels (q.object 0)).electric
 
 /-- Baryon number from the EP catalogue labels. -/
-def baryon (q : Quark) : ℚ := (PMElementaryParticles.Catalogue.labels (q.object 0)).baryon
+def baryon (q : Quark) : ℚ := (ParticleAction.Catalogue.labels (q.object 0)).baryon
 
 @[simp] theorem charge_up : charge .up = 2 / 3 := by decide +kernel
 @[simp] theorem charge_down : charge .down = -1 / 3 := by decide +kernel
 @[simp] theorem baryon_eq (q : Quark) : baryon q = 1 / 3 := by cases q <;> decide +kernel
 
 /-- The Paper V protocol corresponding to a quark flavor. -/
-def toProtocol : Quark → PMElementaryParticles.ProtocolInventory.BaseProtocol
+def toProtocol : Quark → ParticleAction.ProtocolInventory.BaseProtocol
   | .up => .up
   | .down => .down
 
 /-- The quark charge is exactly Paper V's protocol charge. -/
 theorem charge_eq_protocol (q : Quark) :
-    charge q = PMElementaryParticles.ProtocolInventory.BaseProtocol.charge (toProtocol q) := by
-  cases q <;> norm_num [charge_up, charge_down, toProtocol, PMElementaryParticles.ProtocolInventory.BaseProtocol.charge, PMElementaryParticles.ProtocolInventory.BaseProtocol.leptonAxis, PMElementaryParticles.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign]
+    charge q = ParticleAction.ProtocolInventory.BaseProtocol.charge (toProtocol q) := by
+  cases q <;> norm_num [charge_up, charge_down, toProtocol, ParticleAction.ProtocolInventory.BaseProtocol.charge, ParticleAction.ProtocolInventory.BaseProtocol.leptonAxis, ParticleAction.ProtocolInventory.BaseProtocol.positiveSign, E8Constants.Hypercharge.electric, E8Constants.CarrierRepresentation.blAxis, E8Constants.CarrierRepresentation.t3Sign]
 
 end Quark
 
@@ -103,14 +103,14 @@ def slotChannel (i : Fin 3) (q : Quark) : E8Constants.PacketGaugeActions.Channel
 
 /-- **The substrate charge generator agrees with the quark charge on each slot.** -/
 theorem Q_slotChannel (i : Fin 3) (q : Quark) :
-    PMElementaryParticles.ChargeProtocols.Q (slotChannel i q) = (Quark.charge q : ℂ) := by
-  cases q <;> simp [slotChannel, PMElementaryParticles.ChargeProtocols.Q_eval, Quark.charge_up,
+    ParticleAction.ChargeProtocols.Q (slotChannel i q) = (Quark.charge q : ℂ) := by
+  cases q <;> simp [slotChannel, ParticleAction.ChargeProtocols.Q_eval, Quark.charge_up,
     Quark.charge_down]
 
 /-- **A nucleon's charge is the sum of three actual substrate channel charges.** -/
 theorem charge_eq_channels (n : Nucleon) :
     (∑ i : Fin 3, (Quark.charge (content n i) : ℂ)) =
-      ∑ i : Fin 3, PMElementaryParticles.ChargeProtocols.Q (slotChannel i (content n i)) := by
+      ∑ i : Fin 3, ParticleAction.ChargeProtocols.Q (slotChannel i (content n i)) := by
   apply Finset.sum_congr rfl
   intro i _
   rw [Q_slotChannel]
@@ -136,7 +136,7 @@ def isospin3 : Nucleon → ℚ
   | .neutron => -1 / 2
 
 /-- The Paper V protocols occupied by a nucleon (three confined quarks). -/
-def protocols (n : Nucleon) : List PMElementaryParticles.ProtocolInventory.BaseProtocol :=
+def protocols (n : Nucleon) : List ParticleAction.ProtocolInventory.BaseProtocol :=
   (contentList n).map Quark.toProtocol
 
 theorem proton_quarks : contentList .proton = [.up, .up, .down] := by

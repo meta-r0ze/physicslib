@@ -1,7 +1,7 @@
 import PMHadrons.ClosedHold
 
 open PMHadrons PMHadrons.ClosedHold
-open PMFermionConstants.SupportDimension PMFermionConstants.RegulationForcing
+open ParticleConstants.SupportDimension ParticleConstants.RegulationForcing
 
 -- The old global admission hypothesis really is impossible.
 example (x : Composite) :
@@ -37,17 +37,17 @@ example (x : Composite) : TierPersistence channels (regulates x) (admitted x) :=
     · rcases c with c | w | b
       · apply Finset.mem_union_left
         apply Finset.mem_union_left
-        simp [channels, PMFermionConstants.LeadingMultiplicity.channelLabels]
+        simp [channels, ParticleConstants.LeadingMultiplicity.channelLabels]
       · have h1 : 1 ≤ n := by simpa [kind, geometricDimension] using hdim
         by_cases hnow : n = 1
         · subst n
           apply Finset.mem_union_right
-          simp [regulates, configurations, PMFermionConstants.LeadingMultiplicity.wireLabels]
+          simp [regulates, configurations, ParticleConstants.LeadingMultiplicity.wireLabels]
         · apply Finset.mem_union_left
           apply Finset.mem_union_right
           apply Finset.mem_biUnion.mpr
           refine ⟨1, by simp; omega, ?_⟩
-          simp [regulates, configurations, PMFermionConstants.LeadingMultiplicity.wireLabels]
+          simp [regulates, configurations, ParticleConstants.LeadingMultiplicity.wireLabels]
       · have h2 : n = 2 := by simp [kind, geometricDimension] at hdim; omega
         subst n
         have hx : HadronForm.Closes x := by
@@ -55,8 +55,8 @@ example (x : Composite) : TierPersistence channels (regulates x) (admitted x) :=
           simp [topTier, hx] at hn
         apply Finset.mem_union_right
         fin_cases b <;>
-          simp [regulates, hx, boundaries, PMFermionConstants.LeadingMultiplicity.boundaryLabels]
+          simp [regulates, hx, boundaries, ParticleConstants.LeadingMultiplicity.boundaryLabels]
   · simp [admitted, hn] at hc
 
-#print axioms PMFermionConstants.RegulationForcing.forced_fresh_bounded
+#print axioms ParticleConstants.RegulationForcing.forced_fresh_bounded
 #print axioms PMHadrons.ClosedHold.regulates_forced

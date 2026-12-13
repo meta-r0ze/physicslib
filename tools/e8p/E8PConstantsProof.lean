@@ -8,7 +8,7 @@ import PMCosmology.SubstrateLoad
 import PMCosmology.Tensions
 import PMCosmology.Primordial
 import E8PConstants.PMHadrons.CompositeMassPulls
-import E8PConstants.PMElementaryParticles.LeptonMassPulls
+import E8PConstants.ParticleAction.LeptonMassPulls
 import E8PConstants.E8Constants.WeakMassPulls
 import E8PConstants.E8Constants.ReadoutPulls
 import E8PConstants.E8Constants.FermionLawPulls
@@ -18,9 +18,9 @@ import PMHadrons.MesonMasses
 import PMHadronsDecay.PionWidth
 import PMHadronsDecay.KaonWidth
 import PMHadronsDecay.KaonPionRatio
-import PMElementaryParticles.Values
-import PMFermionConstants.Values
-import PMElementaryParticlesDecay.Values
+import ParticleAction.Values
+import ParticleConstants.Values
+import ParticleTransitions.Values
 import PMCosmology.Background
 import E8PConstants.E8Substrate.ExperimentalComparison
 import E8PConstants.PMFlavor.ExperimentalPulls
@@ -60,7 +60,7 @@ def value : Key → ℝ
   | .clusteringLate => (832 : ℝ) / 1000 / PMCosmology.loadFactor
   | .protonRatio => PMHadrons.Values.proton
   | .neutronRatio => PMHadrons.Values.neutron
-  | .muonRatio => PMFermionConstants.Values.muon
+  | .muonRatio => ParticleConstants.Values.muon
   | .hubbleSigma => (1 / 2 : ℝ) * PMCosmology.loadFactor
   | .s8Sigma => ((13 : ℝ) / 1000) / PMCosmology.loadFactor
   | .omegaRatio => PMCosmology.Tensions.omegaRatio
@@ -93,9 +93,9 @@ def value : Key → ℝ
   | .nSites => (E8Substrate.E8Values.N : ℝ)
   | .rm => (E8Substrate.E8Values.RM : ℝ)
   | .pm3J => PMFlavor.Values.jarlskogGeo
-  | .msOverMd => PMFermionConstants.Values.sOverD
-  | .msOverMud => PMFermionConstants.Values.sOverMud
-  | .muOverMd => PMFermionConstants.Values.uOverD
+  | .msOverMd => ParticleConstants.Values.sOverD
+  | .msOverMud => ParticleConstants.Values.sOverMud
+  | .muOverMd => ParticleConstants.Values.uOverD
   | .cabibbo => PMFlavor.Values.cabibbo
   | .nc => ((E8Substrate.E8Values.sigma - E8Substrate.E8Values.chi : ℕ) : ℝ)
   | .weinbergGut => ((E8Substrate.E8Values.sigma - E8Substrate.E8Values.chi : ℕ) : ℝ) / (2 * (E8Substrate.E8Values.D : ℝ))
@@ -111,13 +111,13 @@ def value : Key → ℝ
   | .pmnsE31 => PMFlavor.Values.pmnsEntry 2 0
   | .pmnsE32 => PMFlavor.Values.pmnsEntry 2 1
   | .pmnsE33 => PMFlavor.Values.pmnsEntry 2 2
-  | .tauRatio => PMFermionConstants.Values.tau
-  | .topRatio => PMFermionConstants.Values.top
-  | .bOverS => PMFermionConstants.Values.bOverS
-  | .cOverS => PMFermionConstants.Values.cOverS
-  | .bOverC => PMFermionConstants.Values.bOverC
-  | .tauMuOverE => PMElementaryParticlesDecay.Values.muOverECorrected
-  | .tauUniversality => PMElementaryParticlesDecay.Values.universality
+  | .tauRatio => ParticleConstants.Values.tau
+  | .topRatio => ParticleConstants.Values.top
+  | .bOverS => ParticleConstants.Values.bOverS
+  | .cOverS => ParticleConstants.Values.cOverS
+  | .bOverC => ParticleConstants.Values.bOverC
+  | .tauMuOverE => ParticleTransitions.Values.muOverECorrected
+  | .tauUniversality => ParticleTransitions.Values.universality
   | .tauBeUndressed => PMHadronsDecay.TauHadronic.BeUndressed
   | .tauBeDressed => PMHadronsDecay.TauHadronic.BeDressed
   | .rTauUndressed => PMHadronsDecay.TauHadronic.RtauUndressed
@@ -158,7 +158,7 @@ def value : Key → ℝ
   | .vud => PMFlavor.Values.vud
   | .vudDressed => PMFlavor.Values.vudDressed
   | .neutronSpectralFraction => PMHadronsDecay.neutronSpectralFraction
-  | .muonLifetimeSeconds => PMElementaryParticlesDecay.Values.muonLifetimeSeconds
+  | .muonLifetimeSeconds => ParticleTransitions.Values.muonLifetimeSeconds
   | .neutronLifetimePredicted => PMHadronsDecay.Values.neutronLifetimeContinuumCoulombSeconds
   | .pionLifetimePredicted => PMHadronsDecay.Values.pionMuLifetimeSeconds
   | .kaonMuLifetimeSeconds => PMHadronsDecay.Values.kaonMuLifetimeSeconds
@@ -226,7 +226,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | muonRatio =>
-    have h := PMFermionConstants.Values.muon_value
+    have h := ParticleConstants.Values.muon_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | omegaRatio =>
@@ -302,15 +302,15 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | msOverMd =>
-    have h := PMFermionConstants.Values.sOverD_value
+    have h := ParticleConstants.Values.sOverD_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | msOverMud =>
-    have h := PMFermionConstants.Values.sOverMud_value
+    have h := ParticleConstants.Values.sOverMud_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | muOverMd =>
-    have h := PMFermionConstants.Values.uOverD_value
+    have h := ParticleConstants.Values.uOverD_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | cabibbo =>
@@ -376,7 +376,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at h ⊢
     exact h
   | muonLifetimeSeconds =>
-    have h := PMElementaryParticlesDecay.Values.muonLifetimeSeconds_bounds
+    have h := ParticleTransitions.Values.muonLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutronLifetimePredicted =>
@@ -514,27 +514,27 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | tauRatio =>
-    have h := PMFermionConstants.Values.tau_value
+    have h := ParticleConstants.Values.tau_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | topRatio =>
-    have h := PMFermionConstants.Values.top_value
+    have h := ParticleConstants.Values.top_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | bOverS =>
-    have h := PMFermionConstants.Values.bOverS_value
+    have h := ParticleConstants.Values.bOverS_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | cOverS =>
-    have h := PMFermionConstants.Values.cOverS_value
+    have h := ParticleConstants.Values.cOverS_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | tauMuOverE =>
-    have h := PMElementaryParticlesDecay.Values.muOverECorrected_bounds
+    have h := ParticleTransitions.Values.muOverECorrected_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | tauUniversality =>
-    have h := PMElementaryParticlesDecay.Values.universality_bounds
+    have h := ParticleTransitions.Values.universality_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | tauBeUndressed =>
@@ -562,7 +562,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.2.1, h.2.2]
   | bOverC =>
-    have h := PMFermionConstants.Values.bOverC_value
+    have h := ParticleConstants.Values.bOverC_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | protonRadius =>
@@ -669,9 +669,9 @@ def formulaHeads : List Name :=
 
 /-- Namespaces whose definitions the walk may open. -/
 def ownRoots : List Name :=
-  [`E8Substrate, `E8Constants, `PMFlavor, `PMHadrons, `PMHadronsDecay, `PMElementaryParticles,
-   `PMElementaryParticlesDecay, `PMFermionConstants, `PMCosmology, `PMAtoms, `E8Action,
-   `PMKAutomaton, `PersistenceMechanics, `E8PConstants]
+  [`E8Substrate, `E8Constants, `PMFlavor, `PMHadrons, `PMHadronsDecay, `ParticleAction,
+   `ParticleTransitions, `ParticleConstants, `PMCosmology, `PMAtoms, `E8Action,
+   `ParticleSubstrate, `PersistenceMechanics, `E8PConstants]
 
 /-- Compiler-generated matcher names (`foo.match_1`). -/
 def isMatcherName (n : Name) : Bool := (n.toString.splitOn "match_").length > 1

@@ -9,7 +9,7 @@ The substrate's one-loop vertex is a zone sum of a product of substrate propagat
 weights coincide with what the continuum calls Feynman parameters). After that rewriting and the
 shift (`ShiftedKernel`), the finite term is one master integral, `∫ d⁴ℓ / (ℓ² + Δ)³ = π²/(2Δ)`,
 with `Δ > 0` set by the masses and the weights (the `1/(2D)` term of
-`PMElementaryParticlesDecay.RadiativeDiagrams.vertexKernel`, the continuum reference). This module
+`ParticleTransitions.RadiativeDiagrams.vertexKernel`, the continuum reference). This module
 shows that the substrate's kernel gives the same master integral, with an explicit bound on the
 spacing's contribution.
 

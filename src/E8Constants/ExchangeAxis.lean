@@ -6,7 +6,7 @@ import E8Action.GenerationLabel
 belongs to the protocol register (the 16-carrier packet). Applying it to generation-carrier
 displacements on the wire assumes the wire carriers' axis `0` is the protocols' lepton axis; the wire's
 axes are its spinor components and protocol identity is a separate register
-(PMElementaryParticles `DoubletSign`, `E8Action.ColourRegister`). So `vector_free`, `vector_touch`,
+(ParticleAction `DoubletSign`, `E8Action.ColourRegister`). So `vector_free`, `vector_touch`,
 `spinor_touch`, `cospinor_touch` and `one_pair_through` stand as carrier counts, but the in-cycle/node
 split of generation transfers is not derived here. It is derived from the reference's class instead
 (`E8Action.ReferenceRouting.direct_iff`, from `E8Action.ReferenceClassHop`), with the same outcome.

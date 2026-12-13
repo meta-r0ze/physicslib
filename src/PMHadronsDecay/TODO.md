@@ -22,7 +22,7 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 ## Hadron decays
 
 - Rebuild the pi, K and neutron decays on the same factor registry as the leptons
-  (`PMElementaryParticlesDecay.DecayPremises`). The PMHadrons ledger is now organised by the three
+  (`ParticleTransitions.DecayPremises`). The PMHadrons ledger is now organised by the three
   nested systems (`NucleonLedger`); read the composites from there.
 
 ## Weak widths and meson emission

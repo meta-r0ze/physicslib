@@ -1,5 +1,5 @@
-import PMFermionConstants.Values
-import PMElementaryParticlesDecay.BetaLattice
+import ParticleConstants.Values
+import ParticleTransitions.BetaLattice
 import PMHadronsDecay.NeutronPrediction
 import PersistenceMechanics.ChannelMeasure
 import Mathlib.Tactic
@@ -13,7 +13,7 @@ The finite beta spectral weights as a `ChannelMeasure`.
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles PMElementaryParticlesDecay PMHadrons PMHadronsDecay
+open ParticleAction ParticleTransitions PMHadrons PMHadronsDecay
 
 open PersistenceMechanics.ChannelCounting
 
@@ -42,7 +42,7 @@ theorem neutronSelectedProbability_nonneg : 0 ≤ neutronSelectedProbability :=
 
 /-- Probability of the muon-cutoff selected modes in the minimal cube. -/
 noncomputable def muonSelectedProbability : ℝ :=
-  betaSelectedProbability 3 PMFermionConstants.Values.muon
+  betaSelectedProbability 3 ParticleConstants.Values.muon
 
 theorem muonSelectedProbability_nonneg : 0 ≤ muonSelectedProbability :=
   betaSelectedProbability_nonneg 3 _

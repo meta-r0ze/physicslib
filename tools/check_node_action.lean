@@ -1,4 +1,4 @@
-import PMKAutomaton.NodeAction
+import ParticleSubstrate.NodeAction
 
 open PersistenceMechanics PersistenceMechanics.OperationalBilling
 
@@ -21,7 +21,7 @@ example : OperationalClock.demand 1 (Fintype.card Unit) (1 / (1 : ℝ)) = 1 := b
     (by intro n; rfl) (by intro n; norm_num)
   simpa using h
 
-open E8Substrate.E8Values PMKAutomaton.NodeAction
+open E8Substrate.E8Values ParticleSubstrate.NodeAction
 
 def refresh : Fin Delta → Bool := fun _ => false
 def returningWord : Fin Delta → List (TickRegistration.Step Unit Bool) :=
@@ -45,7 +45,7 @@ end NodeActionCheck
 open Lean Elab Command in
 run_cmd do
   for m in (← getEnv).header.modules do
-    if ([`PMElementaryParticles, `PMFermionConstants, `PMElementaryParticlesDecay, `PMFlavor,
+    if ([`ParticleAction, `ParticleConstants, `ParticleTransitions, `PMFlavor,
         `PMHadronConstants, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology].any
         (fun p => p.isPrefixOf m.module)) then
       throwError "NodeAction imported a forbidden later library: {m.module}"
@@ -54,7 +54,7 @@ run_cmd do
 #print axioms PersistenceMechanics.OperationalBilling.Cycle.realized_action_eq_phase
 #print axioms PersistenceMechanics.OperationalBilling.Cycle.parent_action_eq_phase
 #print axioms PersistenceMechanics.OperationalBilling.Cycle.retiming_total
-#print axioms PMKAutomaton.NodeAction.action_eq_work
-#print axioms PMKAutomaton.NodeAction.service_partition
-#print axioms PMKAutomaton.NodeAction.unit_service_not_saturated
-#print axioms PMKAutomaton.NodeAction.branch_phase_invariant
+#print axioms ParticleSubstrate.NodeAction.action_eq_work
+#print axioms ParticleSubstrate.NodeAction.service_partition
+#print axioms ParticleSubstrate.NodeAction.unit_service_not_saturated
+#print axioms ParticleSubstrate.NodeAction.branch_phase_invariant

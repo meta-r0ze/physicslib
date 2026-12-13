@@ -1,11 +1,11 @@
-import PMFermionConstants.Values
+import ParticleConstants.Values
 import PMHadrons.MesonMasses
-import PMElementaryParticlesDecay.BetaLattice
+import ParticleTransitions.BetaLattice
 import PMHadronsDecay.PionWidth
 import PMHadronsDecay.KaonWidth
 import PMHadronsDecay.NeutralPionWidth
-import PMElementaryParticles.PhysicalUnits
-import PMElementaryParticles.Values
+import ParticleAction.PhysicalUnits
+import ParticleAction.Values
 import Mathlib.Tactic
 
 /-! **Experimental/candidate module.** Not part of `certifiedMass`.
@@ -29,9 +29,9 @@ phase-loss channel.
 noncomputable section
 namespace PMHadronsDecay
 open PMHadrons
-open PMElementaryParticles PMElementaryParticlesDecay
+open ParticleAction ParticleTransitions
 
-open PMElementaryParticles
+open ParticleAction
 open PMHadrons
 
 /-- Minimal volume-persistent cube, as in the neutron channel. -/
@@ -187,23 +187,23 @@ theorem neutralPionFiniteLifetime_bounds :
 
 /-- Finite-channel pion lifetime in seconds. -/
 def pionFiniteLifetimeSeconds : ℝ :=
-  pionFiniteLifetime * PMElementaryParticles.PhysicalUnits.electronTime
+  pionFiniteLifetime * ParticleAction.PhysicalUnits.electronTime
 
 /-- Finite-channel kaon lifetime in seconds. -/
 def kaonFiniteLifetimeSeconds : ℝ :=
-  kaonFiniteLifetime * PMElementaryParticles.PhysicalUnits.electronTime
+  kaonFiniteLifetime * ParticleAction.PhysicalUnits.electronTime
 
 /-- Finite-channel neutral-pion lifetime in seconds. -/
 def neutralPionFiniteLifetimeSeconds : ℝ :=
-  neutralPionFiniteLifetime * PMElementaryParticles.PhysicalUnits.electronTime
+  neutralPionFiniteLifetime * ParticleAction.PhysicalUnits.electronTime
 
 theorem pionFiniteLifetimeSeconds_bounds :
     (2.44e-8 : ℝ) < pionFiniteLifetimeSeconds ∧
       pionFiniteLifetimeSeconds < (2.65e-8 : ℝ) := by
   have hl := pionFiniteLifetime_bounds
-  have he := PMElementaryParticles.PhysicalUnits.electronTime_bounds
+  have he := ParticleAction.PhysicalUnits.electronTime_bounds
   have hlpos : (0 : ℝ) < pionFiniteLifetime := lt_trans (by norm_num) hl.1
-  have hepos : (0 : ℝ) < PMElementaryParticles.PhysicalUnits.electronTime :=
+  have hepos : (0 : ℝ) < ParticleAction.PhysicalUnits.electronTime :=
     lt_trans (by norm_num) he.1
   have hlo := mul_lt_mul'' hl.1 he.1 (by norm_num) (by norm_num)
   have hhi := mul_lt_mul'' hl.2 he.2 (le_of_lt hlpos) (le_of_lt hepos)
@@ -214,9 +214,9 @@ theorem kaonFiniteLifetimeSeconds_bounds :
     (1.98e-8 : ℝ) < kaonFiniteLifetimeSeconds ∧
       kaonFiniteLifetimeSeconds < (2.12e-8 : ℝ) := by
   have hl := kaonFiniteLifetime_bounds
-  have he := PMElementaryParticles.PhysicalUnits.electronTime_bounds
+  have he := ParticleAction.PhysicalUnits.electronTime_bounds
   have hlpos : (0 : ℝ) < kaonFiniteLifetime := lt_trans (by norm_num) hl.1
-  have hepos : (0 : ℝ) < PMElementaryParticles.PhysicalUnits.electronTime :=
+  have hepos : (0 : ℝ) < ParticleAction.PhysicalUnits.electronTime :=
     lt_trans (by norm_num) he.1
   have hlo := mul_lt_mul'' hl.1 he.1 (by norm_num) (by norm_num)
   have hhi := mul_lt_mul'' hl.2 he.2 (le_of_lt hlpos) (le_of_lt hepos)
@@ -227,9 +227,9 @@ theorem neutralPionFiniteLifetimeSeconds_bounds :
     (8.44e-17 : ℝ) < neutralPionFiniteLifetimeSeconds ∧
       neutralPionFiniteLifetimeSeconds < (8.48e-17 : ℝ) := by
   have hl := neutralPionFiniteLifetime_bounds
-  have he := PMElementaryParticles.PhysicalUnits.electronTime_bounds
+  have he := ParticleAction.PhysicalUnits.electronTime_bounds
   have hlpos : (0 : ℝ) < neutralPionFiniteLifetime := lt_trans (by norm_num) hl.1
-  have hepos : (0 : ℝ) < PMElementaryParticles.PhysicalUnits.electronTime :=
+  have hepos : (0 : ℝ) < ParticleAction.PhysicalUnits.electronTime :=
     lt_trans (by norm_num) he.1
   have hlo := mul_lt_mul'' hl.1 he.1 (by norm_num) (by norm_num)
   have hhi := mul_lt_mul'' hl.2 he.2 (le_of_lt hlpos) (le_of_lt hepos)

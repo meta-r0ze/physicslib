@@ -11,7 +11,7 @@ The obstruction uses gapped states. On the zero kernel the two matching masks
 agree, consistent with Paper II's chiral-current identification there.
 No physical chiral current or interacting mass link is selected by this test.
 The rest line hamiltonian 0 δ is the aligned-root line at rest
-(`PMKAutomaton.RootFermion.root_rest`).
+(`ParticleSubstrate.RootFermion.root_rest`).
 -/
 noncomputable section
 set_option synthInstance.maxSize 512

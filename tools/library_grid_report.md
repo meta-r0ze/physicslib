@@ -31,7 +31,7 @@ its own docstring and declarations identify another slot or level. In particular
 - a two-wall, carrier, flavour or node-reference module in `E8Action` is Node
   Action, while the lattice, gauge, continuum, metric and generic selection
   modules remain E8 Action;
-- catalogue and label modules in `PMElementaryParticles` are Node Substrate, while
+- catalogue and label modules in `ParticleAction` are Node Substrate, while
   its protocols, walks, records, readouts and flag/rate machinery are Node Action;
 - the mass/ledger/residual modules in `PMHadrons` are Hadron Constants, its
   interface/execution/selection modules are Hadron Action, and its catalogue
@@ -81,11 +81,11 @@ Full per-module classification is **Appendix A**. Summary:
 | Current library | Mismatches | Target cells | Representative exceptions |
 | --- | ---: | --- | --- |
 | `E8Action` | 121 | Node Action 106; Node Substrate 8; Hadron Substrate 3; Hadron Action 2; Hadron Constants 1; No cell 1 | `NodeAmplitude`, `NodeElimination`, `ReferenceRouting`, `DomainWall`, `LightSpectrum`, `WallRest`; `GenerationEncoding`; `ColourSinglet`/`SingletJunction`/`PairSpin`; `ConfinedCarrier`/`ConfinedWalk`; `PairSubRecord`; `AppendixChecks` |
-| `PMElementaryParticles` | 58 | Node Action 50; Node Constants 7; Node Transitions 1 | `ProtocolDynamics`, `WireSchedule`, `HeavyFlipControl`, `WalkCovariance`, `VacancyProjection`; `SharedUnits`, `TierLedger`, `ChannelParticleLedger`; `FinalChannels` |
+| `ParticleAction` | 58 | Node Action 50; Node Constants 7; Node Transitions 1 | `ProtocolDynamics`, `WireSchedule`, `HeavyFlipControl`, `WalkCovariance`, `VacancyProjection`; `SharedUnits`, `TierLedger`, `ChannelParticleLedger`; `FinalChannels` |
 | `PMHadrons` | 16 | Hadron Constants 11; Hadron Action 5 | `CompositeMasses`, `HadronRest`, `MesonMasses`, `NucleonLedger`, `Values`; `ClosedHold`, `NucleonInterface`, `Occupancy`, `SpinFlip` |
-| `PMKAutomaton` | 13 | Node Constants 10; E8 Action 3 | `LineCount`, `SectorPillars`, `SectorToll`, `Interface`, `Components`; `ClockAlignment`, `AlignedSectors`, `ClockPlaneProjection` |
+| `ParticleSubstrate` | 13 | Node Constants 10; E8 Action 3 | `LineCount`, `SectorPillars`, `SectorToll`, `Interface`, `Components`; `ClockAlignment`, `AlignedSectors`, `ClockPlaneProjection` |
 
-`E8Substrate`, `E8Constants`, `PMFermionConstants`, `PMElementaryParticlesDecay`,
+`E8Substrate`, `E8Constants`, `ParticleConstants`, `ParticleTransitions`,
 `PMFlavor`, `PMHadronConstants` and `PMHadronsDecay` have no module-level cell
 mismatch under the stated mapping.
 
@@ -160,17 +160,17 @@ No single linear order exists for these sets. The shortest two-way witnesses are
   `E8Action.EventAccounting` (E8 Action). `E8Action.CommonResponse`,
   `E8Action.EventCoupling` and `E8Action.RestorationResponse` repeat the pattern.
 - **E8 Constants ↔ Node Action.** `E8Constants.BudgetReadout` imports
-  `E8Action.Machine.CoherentRecordRestoration`; `PMElementaryParticles.ChargeProtocols`
+  `E8Action.Machine.CoherentRecordRestoration`; `ParticleAction.ChargeProtocols`
   (Node Action) imports `E8Constants.ReferenceMasses`, `CarrierChannels` and
   `ReferenceAxis`. `E8Constants` also reads `E8Action.Machine` in several
   carrier-response modules.
-- **Node Substrate ↔ Node Action.** `PMElementaryParticles.CarrierAmplitude`
-  imports `E8Action.WeakVertex`; `PMElementaryParticles.ClockWalk` (Node Action)
-  imports `PMKAutomaton.ClockSites` (Node Substrate). The catalogue and protocol
+- **Node Substrate ↔ Node Action.** `ParticleAction.CarrierAmplitude`
+  imports `E8Action.WeakVertex`; `ParticleAction.ClockWalk` (Node Action)
+  imports `ParticleSubstrate.ClockSites` (Node Substrate). The catalogue and protocol
   halves of EP are not separable.
-- **Node Constants ↔ Node Action.** `PMElementaryParticles.ChannelParticleLedger`
-  imports `PMElementaryParticles.SubstrateFinalStates`; `ControlledGluedRegister`
-  imports `PMKAutomaton.Interface`.
+- **Node Constants ↔ Node Action.** `ParticleAction.ChannelParticleLedger`
+  imports `ParticleAction.SubstrateFinalStates`; `ControlledGluedRegister`
+  imports `ParticleSubstrate.Interface`.
 - **Hadron Substrate ↔ Hadron Constants.** `PMHadrons.Particle` imports
   `PMHadrons.MesonMasses`; `PMHadrons.HadronForm` (Constants) imports
   `PMHadrons.Composite` (Substrate). `E8Action.PairSubRecord` (Constants) imports
@@ -292,7 +292,7 @@ Counterexamples, not bent to fit:
 7. **Several proposal-external modules are genuinely shared.**
    `E8Action.ColourSinglet`, `SingletJunction`, `PairSpin` and
    `ConfinedCarrier`/`ConfinedWalk` are hadron constructs in the E8-Action
-   library; `PMKAutomaton.ClockAlignment`/`AlignedSectors`/`ClockPlaneProjection`
+   library; `ParticleSubstrate.ClockAlignment`/`AlignedSectors`/`ClockPlaneProjection`
    are E8 alignment constructs in the Node-Substrate library.
 
 The pattern would hold only after a prior refactor that resolves the two SCCs,
@@ -370,7 +370,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `E8Action.ComparisonFactorization` | `Node.Action` | library-cell mismatch | The comparison controller is a controlled operation between two branch mixers `CoherentComparisonRepair.compare U` has half-amplitude blocks `(1 ± U)/2`, so it is not a permutat... |
 | `E8Action.CompletedCarrierPhase` | `Node.Action` | library-cell mismatch | A completed common i phase from the enlarged root circuit family The three balanced diagonal involutions gamma, alpha_2, and a primitive-root conjugate of gamma multiply to iden... |
 | `E8Action.CompletionSelection` | `E8.Action` | — | Persistence selects the identity completion on invisible modes `LocalIsometricDynamics` completes a local readout update `U` on all labels by the identity on the unobserved comp... |
-| `E8Action.CompositeSchur` | `Node.Action` | library-cell mismatch | The composite light block of the two-wall Schur reduction `PMFermionConstants.GenerationDiagonal`: within one convention a generation-diagonal mass is a composite, an equal-clas... |
+| `E8Action.CompositeSchur` | `Node.Action` | library-cell mismatch | The composite light block of the two-wall Schur reduction `ParticleConstants.GenerationDiagonal`: within one convention a generation-diagonal mass is a composite, an equal-clas... |
 | `E8Action.CompositionalTransport` | `E8.Action` | — | Operational refinement bridge: a single-hop update family that composes exactly under subdivision and has a differentiable infinitesimal response obeys the transport ODE. |
 | `E8Action.ConcreteFermion` | `Node.Action` | library-cell mismatch | A concrete four-component chiral representation of the chosen two-wall model. |
 | `E8Action.ConcreteSpectrum` | `Node.Action` | library-cell mismatch | Characteristic polynomial of the squared two-wall line Hamiltonian `lineHamiltonian v δ` (any kinetic vector `v`; on the aligned-root line `v` is the root kinetic vector, PMKAut... |
@@ -491,7 +491,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `E8Action.LocalUnitary` | `E8.Action` | — | Finite, exactly unitary neighbouring-site factors for a split update. |
 | `E8Action.LoopMeasure` | `E8.Action` | — | The one-loop log coefficient from the 4D measure `ContactRunning` writes the contact's running in units of `(α/4π)·ln(M²/μ²)`. |
 | `E8Action.LoopSeries` | `E8.Action` | — | The loop expansion on a finite substrate On the finite substrate the photon-dressed Hamiltonian is `H = H₀ + g • V`, with `V` Hermitian and `g` real. |
-| `E8Action.LoopWard` | `E8.Action` | — | The Ward–Takahashi identity summed over a loop `SpinorVertex.propagator_ward` is exact at each loop momentum, for any block function `H` (the aligned-root line's is PMKAutomaton... |
+| `E8Action.LoopWard` | `E8.Action` | — | The Ward–Takahashi identity summed over a loop `SpinorVertex.propagator_ward` is exact at each loop momentum, for any block function `H` (the aligned-root line's is ParticleSubstrate... |
 | `E8Action.MainTheorem` | `E8.Action` | — | Constructed action-response model This is the finite Hermitian dynamics/readout theorem, not selection of a microscopic PM update. |
 | `E8Action.MassCurrency` | `E8.Action` | — | One mass currency for admitted rest eigenmodes OccupancyCost.massEvents is the only phase-to-event mass conversion: one radian per Delta-tick refresh is one event. |
 | `E8Action.MassGap` | `E8.Action` | — | The Yang–Mills mass-gap branch of Paper II Root of `E8Action/MassGap/`. |
@@ -582,7 +582,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `E8Action.ReferenceLegSymmetry` | `Node.Action` | library-cell mismatch | A reference-conditioned leg response cannot tell the two light classes apart Task: find a wall-side magnitude asymmetry between the two light classes `s`, `c` Candidate: price a... |
 | `E8Action.ReferenceNode` | `Node.Action` | library-cell mismatch | Reference-node class incidence and conditional star admittance `restoring_two_classes` and `direct_three_classes` count classes reached under the supplied wall-incidence convent... |
 | `E8Action.ReferenceNodeBoundary` | `Node.Action` | library-cell mismatch | The restoring node's boundary: floating spectators versus a host load This is the scalar, conserving, zero-energy network of `ReferenceNode`. |
-| `E8Action.ReferenceRouting` | `Node.Action` | library-cell mismatch | Node routing from the reference's class `PMKAutomaton.NodeBoundary.inCycle_iff` split the three generation transfers (one in-cycle, two node crossings) with the protocols' lepto... |
+| `E8Action.ReferenceRouting` | `Node.Action` | library-cell mismatch | Node routing from the reference's class `ParticleSubstrate.NodeBoundary.inCycle_iff` split the three generation transfers (one in-cycle, two node crossings) with the protocols' lepto... |
 | `E8Action.ReferenceSelection` | `Node.Action` | library-cell mismatch | Selection and supply contracts for the reference This module collects selection and maintenance results for the supplied native reference protocol. |
 | `E8Action.ReferenceWallFactorization` | `Node.Action` | library-cell mismatch | Factorization of the light block with no reference-wall detuning `E8Action.ReferenceDetuning.stationary_iff`: the reference background, on the second wall, is a stationary zero... |
 | `E8Action.ReferenceWallRotation` | `Node.Action` | library-cell mismatch | On the reference's wall the persistence rotation is suppressed by the hierarchy `ReferenceWallFactorization`: the light mass is `M = D_R X`, `D_R = diag(d)` (the reference-wall... |
@@ -720,7 +720,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMAtoms.NuclearOccupancy` | `Nucleus.Substrate` | — | Nuclear occupancy and closures A nucleus is a composite of `A = Z + N` nucleon sites. |
 | `PMAtoms.NuclearPacking` | `Nucleus.Substrate` | — | Tetrahedron packing Two tetrahedra sharing a triangular face: 3 shared vertices, 3 shared edges, 6 + 6 − 3 = 9 union edges. |
 | `PMAtoms.NuclearPacking3D` | `Nucleus.Substrate` | — | 3D nuclear packing: the surface/volume link count A nucleus that persists in three dimensions is not a line/ring. |
-| `PMAtoms.NuclearRateUnit` | `Nucleus.Constants` | — | The nuclear rate unit from the Governor The per-channel rate is `β · c0 · Σ prob` (`PMElementaryParticlesDecay.channelRate`), with `c0 = 1` the toll (`PersistenceMechanics.Event... |
+| `PMAtoms.NuclearRateUnit` | `Nucleus.Constants` | — | The nuclear rate unit from the Governor The per-channel rate is `β · c0 · Σ prob` (`ParticleTransitions.channelRate`), with `c0 = 1` the toll (`PersistenceMechanics.Event... |
 | `PMAtoms.NuclearRegime` | `Nucleus.Substrate` | — | Nuclear regimes and the deformed-actinide frontier The smooth shell/deformation ledger is valid through the deformed closures `Z = 96 = 2(Δ+σ)` and `N = 152 = (σ−χ)Δ + (ν+σ+χ)`. |
 | `PMAtoms.NuclearSelection` | `Nucleus.Action` | — | Persistence selection over nuclear graphs A finite family of labelled graphs has a least-cost member; that member is the persistent configuration. |
 | `PMAtoms.NuclearShells` | `Nucleus.Substrate` | — | Nuclear magic numbers from E8 The standard spherical magic numbers and the actinide deformed closures all have E8 expressions: `2=χ`, `8=Dχ`, `20=Dσ`, `28=D(σ+χ)`, `50=χσ²`, `82... |
@@ -947,187 +947,187 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMCosmology.SubstrateLoad` | `Cosmo` | — | Internal finite-budget bookkeeping and the conditional cosmological load law. |
 | `PMCosmology.Tensions` | `Cosmo` | — | The tension arithmetic, certified in Lean Paper VI quotes several numbers that `check_load_consistency.py` computes in floating point but only partly certifies. |
 | `PMCosmology.Thermodynamics` | `Cosmo` | — | Thermodynamic consistency conditional on area/entropy and energy laws. |
-| `PMElementaryParticles` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
-| `PMElementaryParticles.CapacityLedger` | `Node.Substrate` | — | Capacity Partitioning on the clock ring Conditional node-interface results. |
-| `PMElementaryParticles.CarrierAmplitude` | `Node.Substrate` | — | Experimental/candidate module. |
-| `PMElementaryParticles.CarrierSpecies` | `Node.Substrate` | — | Experimental/candidate module. |
-| `PMElementaryParticles.Catalogue` | `Node.Substrate` | — | Finite catalogue of the supplied carrier representation This inventory is conditional on SCOPE's carrier and representation-content premises. |
-| `PMElementaryParticles.CatalogueGauge` | `Node.Substrate` | — | Gauge generator coordinates used by the catalogue The colour directions are a coordinate basis of the complex traceless three-by-three matrices: six off-diagonal entries and two... |
-| `PMElementaryParticles.CatalogueRecords` | `Node.Substrate` | — | Catalogue channels as records, and Q/B/L at the vertices Channels to records. |
-| `PMElementaryParticles.CatalogueSelection` | `Node.Constants` | library-cell mismatch | Label selection rules and conditional stability Allowed means allowed by the specified additive labels and fermion parity. |
-| `PMElementaryParticles.CatalogueSpin` | `Node.Substrate` | — | A finite little-group restriction Superseded for the spin value: the continuous generators fix `j` on the records (KA `RecordLabels.spin_casimir`: `j = 1/2`; `GaugeModes.vector_... |
-| `PMElementaryParticles.CatalogueVertices` | `Node.Substrate` | — | Vertices that act and neutral observability Vertex contractions. |
-| `PMElementaryParticles.ChannelParticleLedger` | `Node.Constants` | library-cell mismatch | Channel → base protocol → species ledger. |
-| `PMElementaryParticles.ChannelPlacement` | `Node.Substrate` | — | Placing the sixteen channels in the aligned internal D4 `ChannelVectors.channelCoord` writes each channel in the doubled epsilon coordinates of a D4. |
-| `PMElementaryParticles.ChannelStatusLedger` | `Node.Constants` | library-cell mismatch | Channel × tier status ledger. |
-| `PMElementaryParticles.ChannelVectors` | `Node.Substrate` | — | The finite channel code as signed-axis vectors `labelIndex c = 2*axis + sign`. |
-| `PMElementaryParticles.ChargeProtocols` | `Node.Action` | library-cell mismatch | Charge protocols from the carriers Paper V's routing protocols state that colourless packets carry integer charge and coloured packets fractional charge in thirds. |
-| `PMElementaryParticles.ChargedInsertion` | `Node.Substrate` | — | Charge and generation selectors for a static-wall insertion On the static bank the existing packet hypercharge transport at `3π/4` has eigenvalues `1, i, -1, -i` for vacancy, el... |
-| `PMElementaryParticles.ClockWalk` | `Node.Action` | library-cell mismatch | The clock walk is generation-blind A clock step is a clock-axis root of the spacetime `D4`. |
-| `PMElementaryParticles.ColourConfinement` | `Node.Substrate` | — | Confinement as a Capacity statement `PersistenceMechanics.FluxShells.isolated_source_not_persists` excludes an isolated source once three inputs hold. |
-| `PMElementaryParticles.CommonComparator` | `Node.Substrate` | — | The receiver and electric flags share a parent up to normalization The receiver comparison `LocalController.exchangeFlag` is exactly twice `CommonResponse.linkFlag` on the ident... |
-| `PMElementaryParticles.CompanionHeavyFlip` | `Node.Substrate` | — | Use a retained carrier to address the heavy flip The glued root's class and the companion's class select the two directions of the heavy endpoint exchange. |
-| `PMElementaryParticles.ControlledGluedRegister` | `Node.Action` | library-cell mismatch | The glued register with wall-controlled weak refresh Use the active wall for the eight left-handed channels and the static wall for the eight right-handed channels, as in the ze... |
-| `PMElementaryParticles.CycleReadout` | `Node.Action` | library-cell mismatch | Status (2026-11). |
-| `PMElementaryParticles.DoubletReflection` | `Node.Substrate` | — | The doublet sign is not a geometric source of the up/down split Can the wire's geometry tell up from down? |
-| `PMElementaryParticles.DoubletSign` | `Node.Substrate` | — | Internal carrier partner geometry The weak-partner and antipode identities describe the internal D4 carrier table. |
-| `PMElementaryParticles.EPLabel` | `Node.Substrate` | — | The label rides the packet A labelled packet is a coset root plus the label's channel vector: `labelledPacket r c = r + channelE8 c`. |
-| `PMElementaryParticles.EPLabelGen` | `Node.Substrate` | — | Channel placement per generation The library wall rule puts a generation-`g` channel in internal class `ControlledGluedRegister.wallClass g (active c)`. |
-| `PMElementaryParticles.ElectricChiralKick` | `Node.Action` | library-cell mismatch | Abstract electric-kick masks and supplied state-flag accounts on spacetime spin times an independent packet. |
-| `PMElementaryParticles.ElectricCompanionBank` | `Node.Action` | library-cell mismatch | Triality preparation of the companion's electric bank On antipodal-odd carrier amplitudes the actual glue-class transport acts as the coordinate triality matrix. |
-| `PMElementaryParticles.ElectricCompanionSetupFlagCosts` | `Node.Substrate` | — | Primitive state flags of the companion's six-root setup Follow the supplied occupied coordinate seed through the actual glued crossing word. |
-| `PMElementaryParticles.ElectricCoordinateDecoder` | `Node.Action` | library-cell mismatch | The electric decoder on the four-coordinate carrier sector The existing odd coordinate embedding supplies a different bank encoding. |
-| `PMElementaryParticles.ElectricDecoderBoundary` | `Node.Action` | library-cell mismatch | A native implementation boundary for the electric decoder Permutation words and reconstructed root phases acting on the four occupied record states fix the uniform amplitude. |
-| `PMElementaryParticles.ElectricFourPortRecord` | `Node.Action` | library-cell mismatch | Four exact electric records with two fixed kicks A balanced two-bit bank receives controlled electric phases at angles `3π/2` and `3π` in charge-generator units. |
-| `PMElementaryParticles.ElectricHeavyRecord` | `Node.Action` | library-cell mismatch | Two exact record visits from the carriers' electric charge The first visit measures the parity of `3Q`. |
-| `PMElementaryParticles.ElectricPrimitiveFlagCosts` | `Node.Action` | library-cell mismatch | Primitive phase flags of the shortened electric decoder The ledger follows the executed root phases, from the already kicked odd bank. |
-| `PMElementaryParticles.EventRequirements` | `Node.Action` | library-cell mismatch | What a charged-current event must read `E8Action.RefreshSchedule` and `E8Action.CoherentRefresh` show that Economy serves each required item exactly once; the requirement table... |
-| `PMElementaryParticles.FinalChannels` | `Node.Transitions` | library-cell mismatch | Final channels of a charged-current event, from the register In the register reading (OVERVIEW, "Protocol register"; `GluedRegister`) a protocol is a wire mode tensored with a l... |
-| `PMElementaryParticles.FootprintNoGo` | `Node.Action` | library-cell mismatch | Limits of footprints built from preserving root steps A zero-key step keeps the glue generation. |
-| `PMElementaryParticles.FullGenerationOrbits` | `Node.Substrate` | — | Full clock-root stabilizers and the existing channel placement ClockSymmetry.Gplus and Gpm are defined by the full Weyl stabilizer conditions, not by a selected slice subgroup. |
-| `PMElementaryParticles.GappedGluedCrossing` | `Node.Action` | library-cell mismatch | Equal-class crossing on the gapped glued register The wire crosses at fixed glue class. |
-| `PMElementaryParticles.GaugeModes` | `Node.Substrate` | — | Gauge and scalar modes: polarizations, spin and the scalar Fermions are records on sites (KA `RecordLabels`). |
-| `PMElementaryParticles.GenerationIndexBridge` | `Node.Substrate` | — | Downstream table bridge: KA imports no EP module. |
-| `PMElementaryParticles.GenerationOrbits` | `Node.Substrate` | — | Generation orbits of the existing slice symmetries The cited Closure applications supply slice-root reflections, not a bundled full clock stabilizer. |
-| `PMElementaryParticles.GeneratorConstraintBoundary` | `Node.Action` | library-cell mismatch | The aligned root and breaker inputs to the upstream generator interface This adapter certifies the existing 24 spacetime roots and the two retained key relations. |
-| `PMElementaryParticles.GluedExcursions` | `Node.Action` | library-cell mismatch | Two-root excursions: algebraic candidates and the typed-packet boundary No event-count reading is selected here. |
-| `PMElementaryParticles.HeavyCrossingCost` | `Node.Action` | library-cell mismatch | Exact primitive activity of the unconditioned six-root heavy crossing Use the supplied reflection word on the static wall and the reverse word on the active wall. |
-| `PMElementaryParticles.HeavyFlipControl` | `Node.Action` | library-cell mismatch | Finite control of the direct heavy flip The endpoints use the glued crossing word in the forward direction and its inverse on return. |
-| `PMElementaryParticles.HeavyFlipNativeBoundary` | `Node.Action` | library-cell mismatch | Native parity, address and clock obstructions for the heavy flip Modulo-two matched probes and the actual in-band read/undo event tariff cannot detect the orientation of an anti... |
-| `PMElementaryParticles.HeavyFlipRecords` | `Node.Action` | library-cell mismatch | Both-wall hypercharge records on the heavy flip An auxiliary-only readout driven by hypercharge cannot deterministically recover the quark doublet bit from a persisting massive... |
-| `PMElementaryParticles.ImpedanceLedger` | `Node.Substrate` | — | The certified converter is an impedance-matching interface Conditional node-interface results. |
-| `PMElementaryParticles.IsolatedExcitation` | `Node.Action` | library-cell mismatch | Occupied independent banks on canonical TypedModes basis labels and conditional reference supply. |
-| `PMElementaryParticles.IsolatedReceiverTrace` | `Node.Action` | library-cell mismatch | Embedding the isolated excitation into the retained receiver Conditional node-interface results. |
-| `PMElementaryParticles.NoGo` | `Node.Action` | library-cell mismatch | Constraints from retired EP constructions These counterexamples constrain future particle identification. |
-| `PMElementaryParticles.PhaseToRecord` | `Node.Substrate` | — | Phase-to-record conversion by the certified comparator `CoherentComparisonRepair.compare (phase x)` is a certified unitary (`compare_unitary`). |
-| `PMElementaryParticles.PhysicalUnits` | `Node.Constants` | library-cell mismatch | Comparison / unit conversion. |
-| `PMElementaryParticles.ProtocolCaveats` | `Node.Action` | library-cell mismatch | What the routing assumptions do *not* give Paper V's §2.2 states two caveats that are easy to assume away: * "A lower-latency configuration need not be reachable: amplitudes, se... |
-| `PMElementaryParticles.ProtocolDynamics` | `Node.Action` | library-cell mismatch | The tier type `Tier = Fin 4`: the four geometric tiers, a point (`Δ⁰`), a line (`Δ¹`), an area (`Δ²`) and the budget level (FC `MassHop.declared_tier_sets`: leptons and down qua... |
-| `PMElementaryParticles.ProtocolFlagCosts` | `Node.Action` | library-cell mismatch | Constraints on a Toll from the glued protocol label The active channels determine the four comparison protocols. |
-| `PMElementaryParticles.ProtocolInventory` | `Node.Action` | library-cell mismatch | The Paper V protocol inventory: base protocols, anchors, and the sterile vacancy Paper V's §4 claims the 16-channel substrate admits four base routing protocols (electron, up, d... |
-| `PMElementaryParticles.ProtocolReadout` | `Node.Action` | library-cell mismatch | Status (2026-11). |
-| `PMElementaryParticles.RecordCoordinates` | `Node.Action` | library-cell mismatch | Record bits as signed-axis coordinates `ControlledGluedRegister.labelIndex` has eight values. |
-| `PMElementaryParticles.RecordEncoding` | `Node.Action` | library-cell mismatch | Reversible Encoding on the record ledger, and the colour reference Conditional node-interface results. |
-| `PMElementaryParticles.RecordPortIdentification` | `Node.Action` | library-cell mismatch | Reference-background bit rings (candidate model for gap U) Candidate for gap U, hypothesis, not certified. |
-| `PMElementaryParticles.RefreshMap` | `Node.Action` | library-cell mismatch | The least refinement of the protocol inventory that predicts the native weak refresh. |
-| `PMElementaryParticles.ResonanceLift` | `Node.Action` | library-cell mismatch | Lifting the wire's resonant zero The bare wire is singular at the stationary cycle resonance. |
-| `PMElementaryParticles.ReversalEvents` | `Node.Action` | library-cell mismatch | Registration and stream reversal A localized packet has a site and a direction. |
-| `PMElementaryParticles.RingRates` | `Node.Action` | library-cell mismatch | One-site registration on the receiver ring The packet starts on the live stream at `x0`. |
-| `PMElementaryParticles.RingSurvivors` | `Node.Action` | library-cell mismatch | Structural survivor facts on the 43-ring The packet starts on the live stream at `x0`. |
-| `PMElementaryParticles.RootCollisionCharge` | `Node.Action` | library-cell mismatch | Canonical channel charge on the supplied fixed-payload collision family Roots and channel labels are supplied as paired payloads. |
-| `PMElementaryParticles.Routing` | `Node.Action` | library-cell mismatch | Node.Action: module role inferred from path and declarations; no module docstring. |
-| `PMElementaryParticles.SharedUnits` | `Node.Constants` | library-cell mismatch | Shared units and couplings Constants used at every particle level (leptons, quarks, hadrons): the electron mass and `ħc` unit inputs (CODATA 2022), Paper I's `α` and `α⁻¹` with... |
-| `PMElementaryParticles.SpacetimeProgram` | `Node.Action` | library-cell mismatch | Ring capacity and spatial extension Registration bounds on the 43-site receiver ring, for any request field (`registrations_le_horizon`), and the spatial geometry of root execut... |
-| `PMElementaryParticles.SubstrateFinalStates` | `Node.Action` | library-cell mismatch | Substrate-native final states. |
-| `PMElementaryParticles.SubstrateLedger` | `Node.Action` | library-cell mismatch | Does the substrate have the components Paper V identifies? |
-| `PMElementaryParticles.TierLedger` | `Node.Constants` | library-cell mismatch | Tier ledger. |
-| `PMElementaryParticles.TrialityWalk` | `Node.Action` | library-cell mismatch | Triality, retained axes and the existing amplitude flip There are three different indices. |
-| `PMElementaryParticles.TypedModesBridge` | `Node.Action` | library-cell mismatch | The existing EP placement identifies the new internal factor's reference. |
-| `PMElementaryParticles.VacancyPreparation` | `Node.Action` | library-cell mismatch | Occupied packet preparation by finite hypercharge comparisons One packet phase makes every occupied channel a nontrivial fifth root of unity and leaves the sterile direction fixed. |
-| `PMElementaryParticles.VacancyProjection` | `Node.Action` | library-cell mismatch | The occupied light projection from the carrier wall charge The wall charge of the carriers (`E8Constants.CarrierChannels.hyper`, the hypercharge) as a diagonal operator, `wallCh... |
-| `PMElementaryParticles.Values` | `Node.Constants` | library-cell mismatch | Public EP exports This module exports these names, and defines no new physical reading. |
-| `PMElementaryParticles.WalkCharge` | `Node.Action` | library-cell mismatch | Electric charge on an independent channel payload The diagonal reads E8Constants.CarrierChannels.electric. |
-| `PMElementaryParticles.WalkCovariance` | `Node.Action` | library-cell mismatch | A native carrier obstruction to the full clock-group Clifford assignment An existing internal D4 root reflects epsilon coordinates 1 and 2. |
-| `PMElementaryParticles.WalkSpinTransport` | `Node.Action` | library-cell mismatch | The fixed-root obstruction under the spin action The old vector-permutation counterexample remains true. |
-| `PMElementaryParticles.WireReferenceCost` | `Node.Action` | library-cell mismatch | The population cost of the two electric record references The individual flags come from the electric reader. |
-| `PMElementaryParticles.WireSchedule` | `Node.Action` | library-cell mismatch | Finite serial wire-cycle candidates Conditional node-interface results. |
-| `PMElementaryParticlesDecay` | `Outside.root` | — | Elementary-particle decays: the mass-free rate machinery (contact widths, phase factors, measures, survival law, transitions) and the widths on the Tier Ladder rows (registry, m... |
-| `PMElementaryParticlesDecay.BetaLattice` | `Node.Transitions` | — | Experimental/candidate module. |
-| `PMElementaryParticlesDecay.ChargedRowReadout` | `Node.Transitions` | — | Charged density readout on normalized two-wall modes The current retains the negative-chirality sector of a two-wall parent. |
-| `PMElementaryParticlesDecay.ContinuumPair` | `Node.Transitions` | — | Continuum angular integration for a massless pair Use the solid-angle coordinates z = cos θ, φ ∈ [0, 2π], z ∈ [−1, 1]. |
-| `PMElementaryParticlesDecay.DecayLaw` | `Node.Transitions` | — | The exponential decay law from Paper I's survival law `TODO` item 3 asks for the decay law from the dynamics, distinguishing exact finite updates from a continuum limit. |
-| `PMElementaryParticlesDecay.DecayPremises` | `Node.Transitions` | — | The decay registry: every factor of a lepton width and what it rests on Decays are rebuilt on the Tier Ladder rows one at a time (FC TODO, Decays). |
-| `PMElementaryParticlesDecay.ElectronMeasure` | `Node.Transitions` | — | The massive charged daughter's measure, from the `ℝ³` Lebesgue integral `MassiveDaughterSpectrum.pair_density` writes the decay density as `1/(2m) · (P/(4π²)) · 64 G² ⟨pair⟩` wi... |
-| `PMElementaryParticlesDecay.ElectronThreshold` | `Node.Transitions` | — | The electron record is threshold stable `CatalogueSelection.negative_threshold` reduces the stability of a negatively charged record to one fact: every other negative colour-sin... |
-| `PMElementaryParticlesDecay.ExternalStates` | `Node.Transitions` | — | External states are on-shell mass eigenstates, from persistence `TODO` item 1 keeps "positive on-shell energies" of the external states as a hypothesis. |
-| `PMElementaryParticlesDecay.FinalStateBridge` | `Node.Transitions` | — | Comparison final-state charge ledger. |
-| `PMElementaryParticlesDecay.InclusiveMixing` | `Node.Transitions` | — | Inclusive widths for unresolved, orthogonal neutrino mass channels. |
-| `PMElementaryParticlesDecay.LatticeSpectral` | `Node.Transitions` | — | Dirichlet cube eigenvalue The separable Dirichlet eigenvalue of the `n×n×n` cube, `λ_{abc} = 6 − 2cos(πa/(n+1)) − 2cos(πb/(n+1)) − 2cos(πc/(n+1))`. |
-| `PMElementaryParticlesDecay.LeptonLattice` | `Node.Transitions` | — | Experimental/candidate module. |
-| `PMElementaryParticlesDecay.MassScaling` | `Node.Transitions` | — | Dimensional bookkeeping and algebra for a stipulated local four-fermion amplitude. |
-| `PMElementaryParticlesDecay.MassiveDaughterSpectrum` | `Node.Transitions` | — | A massive charged daughter and a massless neutrino pair The all-mass spin-sum theorem leaves the contact amplitude unchanged in form. |
-| `PMElementaryParticlesDecay.MassiveExternalAmplitude` | `Node.Transitions` | — | V−A spin sums with all four external masses retained Paper II supplies completeness and the bilinear-to-trace bridge. |
-| `PMElementaryParticlesDecay.MassiveMuon` | `Node.Transitions` | — | The muon's mass drops out of the V−A trace The muon is massive, so its spin sum is `p̸ + m_μ` (Paper II's `SpinorCompleteness.spin_sums`), not `p̸`. |
-| `PMElementaryParticlesDecay.MassivePair` | `Node.Transitions` | — | A massive pair in its rest frame (review item A4, the tensor part) `PairIsotropy.rest_tensor` gives the rest-frame pair tensor for a massless pair. |
-| `PMElementaryParticlesDecay.MassiveVolume` | `Node.Transitions` | — | The massive two-body volume: `Φ₂(m₁, m₂) = (2P/Q) · Φ₂(0, 0)` `PolarMeasure.two_body_from_lebesgue`: the massless two-body factor `Φ₂ = 1/(8π)` is the energy-shell derivative of... |
-| `PMElementaryParticlesDecay.MassiveWidth` | `Node.Transitions` | — | Closed-form massive-daughter contact width Evaluation of `MassiveDaughterSpectrum.width`, with a massive charged daughter and two massless neutrinos. |
-| `PMElementaryParticlesDecay.MeanLife` | `Node.Transitions` | — | Mean life from an EP cost rate Scale the ledger's cost rate by the persistence hazard coefficient. |
-| `PMElementaryParticlesDecay.MuonAmplitude` | `Node.Transitions` | — | The muon amplitude from the V−A trace `MuonRate` took the spin-averaged amplitude `64 G_F² (p·k̄)(pₑ·k)` as its first input. |
-| `PMElementaryParticlesDecay.MuonDecay` | `Node.Transitions` | — | The muon decay on the Tier Ladder rows Step 1 of the decay plan (TODO). |
-| `PMElementaryParticlesDecay.MuonRadiativeLog` | `Node.Transitions` | — | Muon decay has no radiative log: its correction is one pure number `E8Action.ContactRunning` gives the one-loop photon running of a charged-current contact `[ψ̄₁Γψ₂][ψ̄₃Γψ₄]` as... |
-| `PMElementaryParticlesDecay.MuonRate` | `Node.Transitions` | — | The `192π³` of muon decay `WeakMatching` normalized the V-A spectrum but left the coefficient of `Γ = G_F² m⁵/(192π³)` unproved. |
-| `PMElementaryParticlesDecay.MuonTransition` | `Node.Transitions` | — | Muon decay as a transition between admitted executions The decay shape is `PersistenceMechanics.Execution.CompositeTransition`: a composite `before` whose parts are viable until... |
-| `PMElementaryParticlesDecay.NullBoost` | `Node.Transitions` | — | The massless measure `d³k/\|k\|` is invariant under boosts A massless leg with spatial momentum `k` has energy `\|k\|`. |
-| `PMElementaryParticlesDecay.PairInvariantSpectrum` | `Node.Transitions` | — | Tree contact spectrum in the pair invariant `q²` The existing spectrum is in the charged daughter's energy. |
-| `PMElementaryParticlesDecay.PairIsotropy` | `Node.Transitions` | — | Derive the rest-frame pair moments from an explicitly invariant angular average, rather than assuming the tensor coefficients. |
-| `PMElementaryParticlesDecay.PairShell` | `Node.Transitions` | — | Shell coordinates for a massless pair: the energy-momentum delta, without a delta A massless pair with total spatial momentum `P⃗ = b e₀` (`b > 0`) has legs `k` and `k̄ = P⃗ − k`. |
-| `PMElementaryParticlesDecay.PairSphere` | `Node.Transitions` | — | The pair tensor over the shell is the transported isotropic average The last link of the three-body factorization. |
-| `PMElementaryParticlesDecay.PairTransport` | `Node.Transitions` | — | The two-neutrino pair: an actual average, frame transport, and the muon density `PairIsotropy` derived the rest-frame pair tensor from any linear angular average with flip and s... |
-| `PMElementaryParticlesDecay.PhaseSpace` | `Node.Transitions` | — | First step of the phase-space construction: the angular surface area `MuonRate` and `ContinuumPair` use the angular weight `4π`. |
-| `PMElementaryParticlesDecay.PolarMeasure` | `Node.Transitions` | — | The polar-coordinate decomposition of the 3D momentum measure (Review Part A1–A3) `PhaseSpace` derived the angular weight `4π` from an *iterated* integral over the `(z, φ)` coor... |
-| `PMElementaryParticlesDecay.Quadrature` | `Node.Transitions` | — | A certified-quadrature kit (bridge task B6a) The decay's remaining numbers (the electron-loop envelope `Gamma1`, the W remainder, the tau thresholds) are one-dimensional integrals. |
-| `PMElementaryParticlesDecay.RadiativeDiagrams` | `Node.Transitions` | — | Regulated vertex and real-photon integrands These are continuum Feynman-gauge formulae from the integrand tool, written in E8Action's canonical Dirac basis (`VATrace.g`, `L`, `s... |
-| `PMElementaryParticlesDecay.RadiativeDispersion` | `Node.Transitions` | — | Electron-loop dispersion as a functional of the massive-photon rate This is the integral in `tools/radiative_h2_electron_loop.py`: `Gamma1(lam)` is in units alpha/(2 pi), with p... |
-| `PMElementaryParticlesDecay.RadiativeFactor` | `Node.Transitions` | — | The muon's rate over the neutrino-pair mass The photon touches only the mu-e line: the neutrino pair is neutral. |
-| `PMElementaryParticlesDecay.RadiativeIntegrals` | `Node.Transitions` | — | The logarithmic integral for the one-loop radiative calculation On `[0, 1]` the real dilogarithm series agrees with the integral of `−log(1 − x)/x`. |
-| `PMElementaryParticlesDecay.RateModel` | `Node.Transitions` | — | Per-channel rate from the E8 cost ledger `PersistenceMechanics.EventCount` defines the operational cost of persistence as `toll × expected number of transitions`, with the toll... |
-| `PMElementaryParticlesDecay.RecordNormalization` | `Node.Transitions` | — | The flux and the invariant measure are the records' normalization (bridge task B2) A record has unit norm (E8Action `Execution.ModeRecord`: the feedback reads the norm relative... |
-| `PMElementaryParticlesDecay.ScalingObligations` | `Node.Transitions` | — | The three scaling relations of the `M⁵` bridge, from derived formulas `SubstrateBridge.conditional_exponent` derives the fifth power from three scaling relations (kinetic `2d +... |
-| `PMElementaryParticlesDecay.SectorStability` | `Node.Transitions` | — | Cheaper finals, charged-current-only decay and slow channels `CheaperGaps` holds the positive energy releases to cheaper finals that the labels allow. |
-| `PMElementaryParticlesDecay.SpinorRateBridge` | `Node.Transitions` | — | Paper II's actual bilinear amplitude in Paper V's real momentum conventions. |
-| `PMElementaryParticlesDecay.SubstrateBridge` | `Node.Transitions` | — | An explicit dependency bridge and an E8-internal independence witness. |
-| `PMElementaryParticlesDecay.TauLeptonic` | `Node.Transitions` | — | The tau's leptonic widths on the Tier Ladder rows Step 2 of the decay plan (TODO). |
-| `PMElementaryParticlesDecay.TopWidth` | `Node.Transitions` | — | The top's width: `t → q W` Two-body decay of the top record into a down-type daughter and an on-shell W, through the charged-current vertex `(g/(2√2)) γ^μ (1 − γ⁵)` (E8Action `C... |
-| `PMElementaryParticlesDecay.Values` | `Node.Transitions` | — | Public elementary-particle decay exports. |
-| `PMElementaryParticlesDecay.WExchangeRate` | `Node.Transitions` | — | The rate's amplitude from W exchange `SpinorRateBridge` takes the V−A contact vertex as given. |
-| `PMElementaryParticlesDecay.WPropagator` | `Node.Transitions` | — | First-order propagator moment on the massless contact spectrum The charged-current pairing in `MuonAmplitude.amplitude_matches` is `(k,p)` and `(pe,kbar)`: the W momentum is `p-... |
-| `PMElementaryParticlesDecay.WeakMatching` | `Node.Transitions` | — | Paper V's weak matching from Papers II and III `MassScaling.mediator_matching` takes the mediator mass `M_W = g v/2` as given. |
-| `PMElementaryParticlesDecay.Widths` | `Node.Transitions` | — | Node.Transitions: module role inferred from path and declarations; no module docstring. |
-| `PMFermionConstants` | `Outside.root` | — | Fermion-sector partition coefficients, Tier Ladder subsystems, rows and permanent comparison records. |
-| `PMFermionConstants.BoundaryClosures` | `Node.Constants` | — | The Governor price at minimal provision `MinimalRegulation`: the provision is the required set (Economy). |
-| `PMFermionConstants.BoundaryCredits` | `Node.Constants` | — | Subsystem C: the boundary reference credit The configuration chart has five wires: three position wires and two boundary wires (`configuration_split`, `coordinate_split_counts`). |
-| `PMFermionConstants.BoundaryInterface` | `Node.Constants` | — | Subsystem C: the boundary belongs to the interface PM-3 System 5 assigns defect-boundary regulation to the interface (`BoundaryStabilizedByInterface`). |
-| `PMFermionConstants.BoundaryProtocol` | `Node.Constants` | — | The Governor entry `governorEntry`: a record's Governor ledger entry (`Coefficients`). |
-| `PMFermionConstants.CoefficientPremises` | `Node.Constants` | — | Premise classes behind the partition coefficients Each premise behind a `Coefficients.entry` is put in one of four classes. |
-| `PMFermionConstants.Coefficients` | `Node.Constants` | — | Canonical partition-coefficient references (no new mass values) The registry points to upstream quantities rather than creating another set of scalar definitions. |
-| `PMFermionConstants.ColourLocalization` | `Node.Constants` | — | Colour's regulation fills its held cone The Tier Ladder's subsystems share one chart. |
-| `PMFermionConstants.ColourRecord` | `Node.Constants` | — | Subsystem B: the colour record's reference cell and payload The colour record keeps one reference value in its own `D x Delta` grid. |
-| `PMFermionConstants.CorrectionsII` | `Node.Constants` | — | Subsystem C: reflection legs and the per-leg Toll `LegActivation`, `RestorationByLeg`: a leg exists only to restore a coordinate, by reflection. |
-| `PMFermionConstants.CorrectionsIIMargin` | `Node.Constants` | — | A conditional record Margin in the common refresh account MarginQuantum identifies the admitted disturbance W with one priced event: PM-1 defines Margin as the resolution floor,... |
-| `PMFermionConstants.CorrectionsIIProtocol` | `Node.Constants` | — | Subsystem C: Protocol pricing and the boundary phase `DynamicalPricing`: Protocol merges equivalent attempts, so its saving is the merged structural part of the baseline. |
-| `PMFermionConstants.CorrectionsToll` | `Node.Constants` | — | Subsystem C: the coupling legs `ChannelIsIdentity`: a matter record is its channel. |
-| `PMFermionConstants.GenerationDiagonal` | `Node.Constants` | — | Mass-operator structure for mixing: a generation-diagonal coupling This module gives the STRUCTURE of the mass operator (which walls and classes a mass joins), used for flavor m... |
-| `PMFermionConstants.LeadingMultiplicity` | `Node.Constants` | — | Hop labels and increment multiplicity The scalar hop's labels: 16 channels, 5 wires, 2 boundary units (`channelLabels`, `wireLabels`, `boundaryLabels`). |
-| `PMFermionConstants.LeptonScreening` | `Node.Constants` | — | Leptonic screening of the electric read, from the lepton rows The W and Z execute their reads at their own mass (E8Constants `ReadScale`), so the electric coupling in their mass... |
-| `PMFermionConstants.LightPair` | `Node.Constants` | — | The light pair holds its composite's boundary covering u and d are the only colour records at rest (`MassHop.time_steps_first_generation`, `rest_on_time_steps`), and a lone colo... |
-| `PMFermionConstants.LinkBudget` | `Node.Constants` | — | The link budget in event units `linkScale a = vevRatio a / sqrt 2` is the unsuppressed scalar-link budget at coupling `a`, read in canonical events (`OccupancyCost`). |
-| `PMFermionConstants.Localization` | `Node.Constants` | — | Where an already-admitted deviation is regulated Use the existing four Tier labels, not a new cutoff. |
-| `PMFermionConstants.LocalizationEconomy` | `Node.Constants` | — | Nested regions and the unit event cost `regions_nested`, `line_inside_area`: lower-tier held regions lie inside higher ones. |
-| `PMFermionConstants.LocalizationFloor` | `Node.Constants` | — | The link budget against the held cones `GenerationSharesCone`: a generation's record lies in its tier's cone. |
-| `PMFermionConstants.LocalizationProvision` | `Node.Constants` | — | Held provisions by tier `provision`, `isolated_provisions`: an isolated charged lepton holds `1`, `1 + sigma Delta`, `1 + sigma Delta + chi Delta^2` at tiers 0, 1, 2 (`RowTempla... |
-| `PMFermionConstants.MassHop` | `Node.Constants` | — | The mass hop: the one generation-dependent step KA proves that every spacetime update has glue key zero and the same counts at every key (`PMKAutomaton.LineCount.root_zero_key`,... |
-| `PMFermionConstants.MassInterfaceCavity` | `Node.Constants` | — | Subsystem C: the per-leg bounce series `per_leg_series`, `L_leg_series`: the reflected-load series of one leg is `a / (1 - a)`, of `L` legs `L a / (1 - a)`. |
-| `PMFermionConstants.MassInterfaceTransmission` | `Node.Constants` | — | Subsystem C: transmission amplitude and the coupling readout `amplitude`, `amplitude_sq`, `amplitude_bounds`: the power-normalized transmission amplitude of the Rule 3 ledger (`... |
-| `PMFermionConstants.NestedAccounting` | `Node.Constants` | — | Nested cone events `zeroEmbed`, `zeroEmbed_injective`, `cone_events_nested`: a lower cone's events embed at `x = 0` into the next cone, so nested work is counted once. |
-| `PMFermionConstants.ReadoutScale` | `Node.Constants` | — | At what scale a record's mass is read One upstream rule, two cases. |
-| `PMFermionConstants.RegulationConsequences` | `Node.Constants` | — | Termination, retained records, colour counts and the A slot The forcing theorem fixes fresh regulation. |
-| `PMFermionConstants.RegulationForcing` | `Node.Constants` | — | Regulation forces fresh support at its first eligible tier SupportedDisplaceable is the named full first-order displacement admission; TierPersistence restores all admitted disp... |
-| `PMFermionConstants.RowRecord` | `Node.Constants` | — | Rows to records: line counts, and the electron's record At the physical tick (`E8Substrate.ClockScale.recordTick`, `1/Delta` electron time units) one mode record holds at most `... |
-| `PMFermionConstants.RowTemplate` | `Node.Constants` | — | One template for every fermion row A row is the record's held provision less the unit, plus pillar terms switched on by facts about the record. |
-| `PMFermionConstants.SectorCapacity` | `Node.Constants` | — | Subsystem A: line capacity `lineCapacity`: the principal-phase intake per line (KA). |
-| `PMFermionConstants.SectorCurrency` | `Node.Constants` | — | Event currency Every ledger entry is tagged with its unit (`UnitTag`, `Quantity`, `Entry`) and converted to events before it is added: phase per tick or refresh (`tickPhase`, `r... |
-| `PMFermionConstants.SectorLedger` | `Node.Constants` | — | The A/B/C six-pillar ledger `Subsystem` (A, B, C) and `Pillar` (the six pillars). |
-| `PMFermionConstants.SectorMap` | `Node.Constants` | — | Subsystem A: reference cost and Rule 1 sharing `ReferenceCost`: the cost of maintaining a reference set. |
-| `PMFermionConstants.SectorMargin` | `Node.Constants` | — | The Margin price per refresh `refreshCost`, `refresh_cost_eq`: the correction cost per refresh, `tau price W / R`. |
-| `PMFermionConstants.SectorMassReadings` | `Node.Constants` | — | One canonical mass `MassConsistency`: the event ledger, the mode's mass and `y B` are one mass. |
-| `PMFermionConstants.SharedFlip` | `Node.Constants` | — | Shared flip: the typed placement does not force a shared rate The bare other-wall beta matrix has the type-blind lift `TypedModes.onSites`. |
-| `PMFermionConstants.SupportDimension` | `Node.Constants` | — | Geometric support typing: exclusions are not occupation laws DerivedParameters proves q=1, configDim(D,q)=(D-q)+2 and the spherical boundary's Euler characteristic chi. |
-| `PMFermionConstants.TierTwoGap` | `Node.Constants` | — | A has no fresh tier-two coordinate The coordinates first regulated at tier two are the boundary family, which C owns, so A adds no fresh coordinate at tier two (`A_has_no_fresh_... |
-| `PMFermionConstants.TopReading` | `Node.Constants` | — | The top is read on its own, not through colour A colour record is read only through the colour channel (`ReadoutScale`): colour reads it by binding lines (PMHadrons `MesonLines`... |
-| `PMFermionConstants.TopReserve` | `Node.Constants` | — | The t row's reserve: the cells of the colour read that never completes (candidate) The t row is at the budget level, `m_t = y v/√2`, with `y² = T` the transmitted share of the i... |
-| `PMFermionConstants.TopScreening` | `Node.Constants` | — | The t row's custodial term in the W and Z masses The W and Z masses obey the tree relation divided by `1 − Δr` (E8Constants `WZOnShell`), with `Δr = Δα − (c²/s²) Δρ + remainder`. |
-| `PMFermionConstants.UnitSubsumption` | `Node.Constants` | — | The record's unit `ConfigurationImpliesExistence`: a record that returns its configuration persists, so its unit is not paid again. |
-| `PMFermionConstants.Values` | `Node.Constants` | — | Public Tier Ladder exports: the canonical rows and their certified enclosures (`RowTemplate`). |
+| `ParticleAction` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
+| `ParticleAction.CapacityLedger` | `Node.Substrate` | — | Capacity Partitioning on the clock ring Conditional node-interface results. |
+| `ParticleAction.CarrierAmplitude` | `Node.Substrate` | — | Experimental/candidate module. |
+| `ParticleAction.CarrierSpecies` | `Node.Substrate` | — | Experimental/candidate module. |
+| `ParticleAction.Catalogue` | `Node.Substrate` | — | Finite catalogue of the supplied carrier representation This inventory is conditional on SCOPE's carrier and representation-content premises. |
+| `ParticleAction.CatalogueGauge` | `Node.Substrate` | — | Gauge generator coordinates used by the catalogue The colour directions are a coordinate basis of the complex traceless three-by-three matrices: six off-diagonal entries and two... |
+| `ParticleAction.CatalogueRecords` | `Node.Substrate` | — | Catalogue channels as records, and Q/B/L at the vertices Channels to records. |
+| `ParticleAction.CatalogueSelection` | `Node.Constants` | library-cell mismatch | Label selection rules and conditional stability Allowed means allowed by the specified additive labels and fermion parity. |
+| `ParticleAction.CatalogueSpin` | `Node.Substrate` | — | A finite little-group restriction Superseded for the spin value: the continuous generators fix `j` on the records (KA `RecordLabels.spin_casimir`: `j = 1/2`; `GaugeModes.vector_... |
+| `ParticleAction.CatalogueVertices` | `Node.Substrate` | — | Vertices that act and neutral observability Vertex contractions. |
+| `ParticleAction.ChannelParticleLedger` | `Node.Constants` | library-cell mismatch | Channel → base protocol → species ledger. |
+| `ParticleAction.ChannelPlacement` | `Node.Substrate` | — | Placing the sixteen channels in the aligned internal D4 `ChannelVectors.channelCoord` writes each channel in the doubled epsilon coordinates of a D4. |
+| `ParticleAction.ChannelStatusLedger` | `Node.Constants` | library-cell mismatch | Channel × tier status ledger. |
+| `ParticleAction.ChannelVectors` | `Node.Substrate` | — | The finite channel code as signed-axis vectors `labelIndex c = 2*axis + sign`. |
+| `ParticleAction.ChargeProtocols` | `Node.Action` | library-cell mismatch | Charge protocols from the carriers Paper V's routing protocols state that colourless packets carry integer charge and coloured packets fractional charge in thirds. |
+| `ParticleAction.ChargedInsertion` | `Node.Substrate` | — | Charge and generation selectors for a static-wall insertion On the static bank the existing packet hypercharge transport at `3π/4` has eigenvalues `1, i, -1, -i` for vacancy, el... |
+| `ParticleAction.ClockWalk` | `Node.Action` | library-cell mismatch | The clock walk is generation-blind A clock step is a clock-axis root of the spacetime `D4`. |
+| `ParticleAction.ColourConfinement` | `Node.Substrate` | — | Confinement as a Capacity statement `PersistenceMechanics.FluxShells.isolated_source_not_persists` excludes an isolated source once three inputs hold. |
+| `ParticleAction.CommonComparator` | `Node.Substrate` | — | The receiver and electric flags share a parent up to normalization The receiver comparison `LocalController.exchangeFlag` is exactly twice `CommonResponse.linkFlag` on the ident... |
+| `ParticleAction.CompanionHeavyFlip` | `Node.Substrate` | — | Use a retained carrier to address the heavy flip The glued root's class and the companion's class select the two directions of the heavy endpoint exchange. |
+| `ParticleAction.ControlledGluedRegister` | `Node.Action` | library-cell mismatch | The glued register with wall-controlled weak refresh Use the active wall for the eight left-handed channels and the static wall for the eight right-handed channels, as in the ze... |
+| `ParticleAction.CycleReadout` | `Node.Action` | library-cell mismatch | Status (2026-11). |
+| `ParticleAction.DoubletReflection` | `Node.Substrate` | — | The doublet sign is not a geometric source of the up/down split Can the wire's geometry tell up from down? |
+| `ParticleAction.DoubletSign` | `Node.Substrate` | — | Internal carrier partner geometry The weak-partner and antipode identities describe the internal D4 carrier table. |
+| `ParticleAction.EPLabel` | `Node.Substrate` | — | The label rides the packet A labelled packet is a coset root plus the label's channel vector: `labelledPacket r c = r + channelE8 c`. |
+| `ParticleAction.EPLabelGen` | `Node.Substrate` | — | Channel placement per generation The library wall rule puts a generation-`g` channel in internal class `ControlledGluedRegister.wallClass g (active c)`. |
+| `ParticleAction.ElectricChiralKick` | `Node.Action` | library-cell mismatch | Abstract electric-kick masks and supplied state-flag accounts on spacetime spin times an independent packet. |
+| `ParticleAction.ElectricCompanionBank` | `Node.Action` | library-cell mismatch | Triality preparation of the companion's electric bank On antipodal-odd carrier amplitudes the actual glue-class transport acts as the coordinate triality matrix. |
+| `ParticleAction.ElectricCompanionSetupFlagCosts` | `Node.Substrate` | — | Primitive state flags of the companion's six-root setup Follow the supplied occupied coordinate seed through the actual glued crossing word. |
+| `ParticleAction.ElectricCoordinateDecoder` | `Node.Action` | library-cell mismatch | The electric decoder on the four-coordinate carrier sector The existing odd coordinate embedding supplies a different bank encoding. |
+| `ParticleAction.ElectricDecoderBoundary` | `Node.Action` | library-cell mismatch | A native implementation boundary for the electric decoder Permutation words and reconstructed root phases acting on the four occupied record states fix the uniform amplitude. |
+| `ParticleAction.ElectricFourPortRecord` | `Node.Action` | library-cell mismatch | Four exact electric records with two fixed kicks A balanced two-bit bank receives controlled electric phases at angles `3π/2` and `3π` in charge-generator units. |
+| `ParticleAction.ElectricHeavyRecord` | `Node.Action` | library-cell mismatch | Two exact record visits from the carriers' electric charge The first visit measures the parity of `3Q`. |
+| `ParticleAction.ElectricPrimitiveFlagCosts` | `Node.Action` | library-cell mismatch | Primitive phase flags of the shortened electric decoder The ledger follows the executed root phases, from the already kicked odd bank. |
+| `ParticleAction.EventRequirements` | `Node.Action` | library-cell mismatch | What a charged-current event must read `E8Action.RefreshSchedule` and `E8Action.CoherentRefresh` show that Economy serves each required item exactly once; the requirement table... |
+| `ParticleAction.FinalChannels` | `Node.Transitions` | library-cell mismatch | Final channels of a charged-current event, from the register In the register reading (OVERVIEW, "Protocol register"; `GluedRegister`) a protocol is a wire mode tensored with a l... |
+| `ParticleAction.FootprintNoGo` | `Node.Action` | library-cell mismatch | Limits of footprints built from preserving root steps A zero-key step keeps the glue generation. |
+| `ParticleAction.FullGenerationOrbits` | `Node.Substrate` | — | Full clock-root stabilizers and the existing channel placement ClockSymmetry.Gplus and Gpm are defined by the full Weyl stabilizer conditions, not by a selected slice subgroup. |
+| `ParticleAction.GappedGluedCrossing` | `Node.Action` | library-cell mismatch | Equal-class crossing on the gapped glued register The wire crosses at fixed glue class. |
+| `ParticleAction.GaugeModes` | `Node.Substrate` | — | Gauge and scalar modes: polarizations, spin and the scalar Fermions are records on sites (KA `RecordLabels`). |
+| `ParticleAction.GenerationIndexBridge` | `Node.Substrate` | — | Downstream table bridge: KA imports no EP module. |
+| `ParticleAction.GenerationOrbits` | `Node.Substrate` | — | Generation orbits of the existing slice symmetries The cited Closure applications supply slice-root reflections, not a bundled full clock stabilizer. |
+| `ParticleAction.GeneratorConstraintBoundary` | `Node.Action` | library-cell mismatch | The aligned root and breaker inputs to the upstream generator interface This adapter certifies the existing 24 spacetime roots and the two retained key relations. |
+| `ParticleAction.GluedExcursions` | `Node.Action` | library-cell mismatch | Two-root excursions: algebraic candidates and the typed-packet boundary No event-count reading is selected here. |
+| `ParticleAction.HeavyCrossingCost` | `Node.Action` | library-cell mismatch | Exact primitive activity of the unconditioned six-root heavy crossing Use the supplied reflection word on the static wall and the reverse word on the active wall. |
+| `ParticleAction.HeavyFlipControl` | `Node.Action` | library-cell mismatch | Finite control of the direct heavy flip The endpoints use the glued crossing word in the forward direction and its inverse on return. |
+| `ParticleAction.HeavyFlipNativeBoundary` | `Node.Action` | library-cell mismatch | Native parity, address and clock obstructions for the heavy flip Modulo-two matched probes and the actual in-band read/undo event tariff cannot detect the orientation of an anti... |
+| `ParticleAction.HeavyFlipRecords` | `Node.Action` | library-cell mismatch | Both-wall hypercharge records on the heavy flip An auxiliary-only readout driven by hypercharge cannot deterministically recover the quark doublet bit from a persisting massive... |
+| `ParticleAction.ImpedanceLedger` | `Node.Substrate` | — | The certified converter is an impedance-matching interface Conditional node-interface results. |
+| `ParticleAction.IsolatedExcitation` | `Node.Action` | library-cell mismatch | Occupied independent banks on canonical TypedModes basis labels and conditional reference supply. |
+| `ParticleAction.IsolatedReceiverTrace` | `Node.Action` | library-cell mismatch | Embedding the isolated excitation into the retained receiver Conditional node-interface results. |
+| `ParticleAction.NoGo` | `Node.Action` | library-cell mismatch | Constraints from retired EP constructions These counterexamples constrain future particle identification. |
+| `ParticleAction.PhaseToRecord` | `Node.Substrate` | — | Phase-to-record conversion by the certified comparator `CoherentComparisonRepair.compare (phase x)` is a certified unitary (`compare_unitary`). |
+| `ParticleAction.PhysicalUnits` | `Node.Constants` | library-cell mismatch | Comparison / unit conversion. |
+| `ParticleAction.ProtocolCaveats` | `Node.Action` | library-cell mismatch | What the routing assumptions do *not* give Paper V's §2.2 states two caveats that are easy to assume away: * "A lower-latency configuration need not be reachable: amplitudes, se... |
+| `ParticleAction.ProtocolDynamics` | `Node.Action` | library-cell mismatch | The tier type `Tier = Fin 4`: the four geometric tiers, a point (`Δ⁰`), a line (`Δ¹`), an area (`Δ²`) and the budget level (FC `MassHop.declared_tier_sets`: leptons and down qua... |
+| `ParticleAction.ProtocolFlagCosts` | `Node.Action` | library-cell mismatch | Constraints on a Toll from the glued protocol label The active channels determine the four comparison protocols. |
+| `ParticleAction.ProtocolInventory` | `Node.Action` | library-cell mismatch | The Paper V protocol inventory: base protocols, anchors, and the sterile vacancy Paper V's §4 claims the 16-channel substrate admits four base routing protocols (electron, up, d... |
+| `ParticleAction.ProtocolReadout` | `Node.Action` | library-cell mismatch | Status (2026-11). |
+| `ParticleAction.RecordCoordinates` | `Node.Action` | library-cell mismatch | Record bits as signed-axis coordinates `ControlledGluedRegister.labelIndex` has eight values. |
+| `ParticleAction.RecordEncoding` | `Node.Action` | library-cell mismatch | Reversible Encoding on the record ledger, and the colour reference Conditional node-interface results. |
+| `ParticleAction.RecordPortIdentification` | `Node.Action` | library-cell mismatch | Reference-background bit rings (candidate model for gap U) Candidate for gap U, hypothesis, not certified. |
+| `ParticleAction.RefreshMap` | `Node.Action` | library-cell mismatch | The least refinement of the protocol inventory that predicts the native weak refresh. |
+| `ParticleAction.ResonanceLift` | `Node.Action` | library-cell mismatch | Lifting the wire's resonant zero The bare wire is singular at the stationary cycle resonance. |
+| `ParticleAction.ReversalEvents` | `Node.Action` | library-cell mismatch | Registration and stream reversal A localized packet has a site and a direction. |
+| `ParticleAction.RingRates` | `Node.Action` | library-cell mismatch | One-site registration on the receiver ring The packet starts on the live stream at `x0`. |
+| `ParticleAction.RingSurvivors` | `Node.Action` | library-cell mismatch | Structural survivor facts on the 43-ring The packet starts on the live stream at `x0`. |
+| `ParticleAction.RootCollisionCharge` | `Node.Action` | library-cell mismatch | Canonical channel charge on the supplied fixed-payload collision family Roots and channel labels are supplied as paired payloads. |
+| `ParticleAction.Routing` | `Node.Action` | library-cell mismatch | Node.Action: module role inferred from path and declarations; no module docstring. |
+| `ParticleAction.SharedUnits` | `Node.Constants` | library-cell mismatch | Shared units and couplings Constants used at every particle level (leptons, quarks, hadrons): the electron mass and `ħc` unit inputs (CODATA 2022), Paper I's `α` and `α⁻¹` with... |
+| `ParticleAction.SpacetimeProgram` | `Node.Action` | library-cell mismatch | Ring capacity and spatial extension Registration bounds on the 43-site receiver ring, for any request field (`registrations_le_horizon`), and the spatial geometry of root execut... |
+| `ParticleAction.SubstrateFinalStates` | `Node.Action` | library-cell mismatch | Substrate-native final states. |
+| `ParticleAction.SubstrateLedger` | `Node.Action` | library-cell mismatch | Does the substrate have the components Paper V identifies? |
+| `ParticleAction.TierLedger` | `Node.Constants` | library-cell mismatch | Tier ledger. |
+| `ParticleAction.TrialityWalk` | `Node.Action` | library-cell mismatch | Triality, retained axes and the existing amplitude flip There are three different indices. |
+| `ParticleAction.TypedModesBridge` | `Node.Action` | library-cell mismatch | The existing EP placement identifies the new internal factor's reference. |
+| `ParticleAction.VacancyPreparation` | `Node.Action` | library-cell mismatch | Occupied packet preparation by finite hypercharge comparisons One packet phase makes every occupied channel a nontrivial fifth root of unity and leaves the sterile direction fixed. |
+| `ParticleAction.VacancyProjection` | `Node.Action` | library-cell mismatch | The occupied light projection from the carrier wall charge The wall charge of the carriers (`E8Constants.CarrierChannels.hyper`, the hypercharge) as a diagonal operator, `wallCh... |
+| `ParticleAction.Values` | `Node.Constants` | library-cell mismatch | Public EP exports This module exports these names, and defines no new physical reading. |
+| `ParticleAction.WalkCharge` | `Node.Action` | library-cell mismatch | Electric charge on an independent channel payload The diagonal reads E8Constants.CarrierChannels.electric. |
+| `ParticleAction.WalkCovariance` | `Node.Action` | library-cell mismatch | A native carrier obstruction to the full clock-group Clifford assignment An existing internal D4 root reflects epsilon coordinates 1 and 2. |
+| `ParticleAction.WalkSpinTransport` | `Node.Action` | library-cell mismatch | The fixed-root obstruction under the spin action The old vector-permutation counterexample remains true. |
+| `ParticleAction.WireReferenceCost` | `Node.Action` | library-cell mismatch | The population cost of the two electric record references The individual flags come from the electric reader. |
+| `ParticleAction.WireSchedule` | `Node.Action` | library-cell mismatch | Finite serial wire-cycle candidates Conditional node-interface results. |
+| `ParticleTransitions` | `Outside.root` | — | Elementary-particle decays: the mass-free rate machinery (contact widths, phase factors, measures, survival law, transitions) and the widths on the Tier Ladder rows (registry, m... |
+| `ParticleTransitions.BetaLattice` | `Node.Transitions` | — | Experimental/candidate module. |
+| `ParticleTransitions.ChargedRowReadout` | `Node.Transitions` | — | Charged density readout on normalized two-wall modes The current retains the negative-chirality sector of a two-wall parent. |
+| `ParticleTransitions.ContinuumPair` | `Node.Transitions` | — | Continuum angular integration for a massless pair Use the solid-angle coordinates z = cos θ, φ ∈ [0, 2π], z ∈ [−1, 1]. |
+| `ParticleTransitions.DecayLaw` | `Node.Transitions` | — | The exponential decay law from Paper I's survival law `TODO` item 3 asks for the decay law from the dynamics, distinguishing exact finite updates from a continuum limit. |
+| `ParticleTransitions.DecayPremises` | `Node.Transitions` | — | The decay registry: every factor of a lepton width and what it rests on Decays are rebuilt on the Tier Ladder rows one at a time (FC TODO, Decays). |
+| `ParticleTransitions.ElectronMeasure` | `Node.Transitions` | — | The massive charged daughter's measure, from the `ℝ³` Lebesgue integral `MassiveDaughterSpectrum.pair_density` writes the decay density as `1/(2m) · (P/(4π²)) · 64 G² ⟨pair⟩` wi... |
+| `ParticleTransitions.ElectronThreshold` | `Node.Transitions` | — | The electron record is threshold stable `CatalogueSelection.negative_threshold` reduces the stability of a negatively charged record to one fact: every other negative colour-sin... |
+| `ParticleTransitions.ExternalStates` | `Node.Transitions` | — | External states are on-shell mass eigenstates, from persistence `TODO` item 1 keeps "positive on-shell energies" of the external states as a hypothesis. |
+| `ParticleTransitions.FinalStateBridge` | `Node.Transitions` | — | Comparison final-state charge ledger. |
+| `ParticleTransitions.InclusiveMixing` | `Node.Transitions` | — | Inclusive widths for unresolved, orthogonal neutrino mass channels. |
+| `ParticleTransitions.LatticeSpectral` | `Node.Transitions` | — | Dirichlet cube eigenvalue The separable Dirichlet eigenvalue of the `n×n×n` cube, `λ_{abc} = 6 − 2cos(πa/(n+1)) − 2cos(πb/(n+1)) − 2cos(πc/(n+1))`. |
+| `ParticleTransitions.LeptonLattice` | `Node.Transitions` | — | Experimental/candidate module. |
+| `ParticleTransitions.MassScaling` | `Node.Transitions` | — | Dimensional bookkeeping and algebra for a stipulated local four-fermion amplitude. |
+| `ParticleTransitions.MassiveDaughterSpectrum` | `Node.Transitions` | — | A massive charged daughter and a massless neutrino pair The all-mass spin-sum theorem leaves the contact amplitude unchanged in form. |
+| `ParticleTransitions.MassiveExternalAmplitude` | `Node.Transitions` | — | V−A spin sums with all four external masses retained Paper II supplies completeness and the bilinear-to-trace bridge. |
+| `ParticleTransitions.MassiveMuon` | `Node.Transitions` | — | The muon's mass drops out of the V−A trace The muon is massive, so its spin sum is `p̸ + m_μ` (Paper II's `SpinorCompleteness.spin_sums`), not `p̸`. |
+| `ParticleTransitions.MassivePair` | `Node.Transitions` | — | A massive pair in its rest frame (review item A4, the tensor part) `PairIsotropy.rest_tensor` gives the rest-frame pair tensor for a massless pair. |
+| `ParticleTransitions.MassiveVolume` | `Node.Transitions` | — | The massive two-body volume: `Φ₂(m₁, m₂) = (2P/Q) · Φ₂(0, 0)` `PolarMeasure.two_body_from_lebesgue`: the massless two-body factor `Φ₂ = 1/(8π)` is the energy-shell derivative of... |
+| `ParticleTransitions.MassiveWidth` | `Node.Transitions` | — | Closed-form massive-daughter contact width Evaluation of `MassiveDaughterSpectrum.width`, with a massive charged daughter and two massless neutrinos. |
+| `ParticleTransitions.MeanLife` | `Node.Transitions` | — | Mean life from an EP cost rate Scale the ledger's cost rate by the persistence hazard coefficient. |
+| `ParticleTransitions.MuonAmplitude` | `Node.Transitions` | — | The muon amplitude from the V−A trace `MuonRate` took the spin-averaged amplitude `64 G_F² (p·k̄)(pₑ·k)` as its first input. |
+| `ParticleTransitions.MuonDecay` | `Node.Transitions` | — | The muon decay on the Tier Ladder rows Step 1 of the decay plan (TODO). |
+| `ParticleTransitions.MuonRadiativeLog` | `Node.Transitions` | — | Muon decay has no radiative log: its correction is one pure number `E8Action.ContactRunning` gives the one-loop photon running of a charged-current contact `[ψ̄₁Γψ₂][ψ̄₃Γψ₄]` as... |
+| `ParticleTransitions.MuonRate` | `Node.Transitions` | — | The `192π³` of muon decay `WeakMatching` normalized the V-A spectrum but left the coefficient of `Γ = G_F² m⁵/(192π³)` unproved. |
+| `ParticleTransitions.MuonTransition` | `Node.Transitions` | — | Muon decay as a transition between admitted executions The decay shape is `PersistenceMechanics.Execution.CompositeTransition`: a composite `before` whose parts are viable until... |
+| `ParticleTransitions.NullBoost` | `Node.Transitions` | — | The massless measure `d³k/\|k\|` is invariant under boosts A massless leg with spatial momentum `k` has energy `\|k\|`. |
+| `ParticleTransitions.PairInvariantSpectrum` | `Node.Transitions` | — | Tree contact spectrum in the pair invariant `q²` The existing spectrum is in the charged daughter's energy. |
+| `ParticleTransitions.PairIsotropy` | `Node.Transitions` | — | Derive the rest-frame pair moments from an explicitly invariant angular average, rather than assuming the tensor coefficients. |
+| `ParticleTransitions.PairShell` | `Node.Transitions` | — | Shell coordinates for a massless pair: the energy-momentum delta, without a delta A massless pair with total spatial momentum `P⃗ = b e₀` (`b > 0`) has legs `k` and `k̄ = P⃗ − k`. |
+| `ParticleTransitions.PairSphere` | `Node.Transitions` | — | The pair tensor over the shell is the transported isotropic average The last link of the three-body factorization. |
+| `ParticleTransitions.PairTransport` | `Node.Transitions` | — | The two-neutrino pair: an actual average, frame transport, and the muon density `PairIsotropy` derived the rest-frame pair tensor from any linear angular average with flip and s... |
+| `ParticleTransitions.PhaseSpace` | `Node.Transitions` | — | First step of the phase-space construction: the angular surface area `MuonRate` and `ContinuumPair` use the angular weight `4π`. |
+| `ParticleTransitions.PolarMeasure` | `Node.Transitions` | — | The polar-coordinate decomposition of the 3D momentum measure (Review Part A1–A3) `PhaseSpace` derived the angular weight `4π` from an *iterated* integral over the `(z, φ)` coor... |
+| `ParticleTransitions.Quadrature` | `Node.Transitions` | — | A certified-quadrature kit (bridge task B6a) The decay's remaining numbers (the electron-loop envelope `Gamma1`, the W remainder, the tau thresholds) are one-dimensional integrals. |
+| `ParticleTransitions.RadiativeDiagrams` | `Node.Transitions` | — | Regulated vertex and real-photon integrands These are continuum Feynman-gauge formulae from the integrand tool, written in E8Action's canonical Dirac basis (`VATrace.g`, `L`, `s... |
+| `ParticleTransitions.RadiativeDispersion` | `Node.Transitions` | — | Electron-loop dispersion as a functional of the massive-photon rate This is the integral in `tools/radiative_h2_electron_loop.py`: `Gamma1(lam)` is in units alpha/(2 pi), with p... |
+| `ParticleTransitions.RadiativeFactor` | `Node.Transitions` | — | The muon's rate over the neutrino-pair mass The photon touches only the mu-e line: the neutrino pair is neutral. |
+| `ParticleTransitions.RadiativeIntegrals` | `Node.Transitions` | — | The logarithmic integral for the one-loop radiative calculation On `[0, 1]` the real dilogarithm series agrees with the integral of `−log(1 − x)/x`. |
+| `ParticleTransitions.RateModel` | `Node.Transitions` | — | Per-channel rate from the E8 cost ledger `PersistenceMechanics.EventCount` defines the operational cost of persistence as `toll × expected number of transitions`, with the toll... |
+| `ParticleTransitions.RecordNormalization` | `Node.Transitions` | — | The flux and the invariant measure are the records' normalization (bridge task B2) A record has unit norm (E8Action `Execution.ModeRecord`: the feedback reads the norm relative... |
+| `ParticleTransitions.ScalingObligations` | `Node.Transitions` | — | The three scaling relations of the `M⁵` bridge, from derived formulas `SubstrateBridge.conditional_exponent` derives the fifth power from three scaling relations (kinetic `2d +... |
+| `ParticleTransitions.SectorStability` | `Node.Transitions` | — | Cheaper finals, charged-current-only decay and slow channels `CheaperGaps` holds the positive energy releases to cheaper finals that the labels allow. |
+| `ParticleTransitions.SpinorRateBridge` | `Node.Transitions` | — | Paper II's actual bilinear amplitude in Paper V's real momentum conventions. |
+| `ParticleTransitions.SubstrateBridge` | `Node.Transitions` | — | An explicit dependency bridge and an E8-internal independence witness. |
+| `ParticleTransitions.TauLeptonic` | `Node.Transitions` | — | The tau's leptonic widths on the Tier Ladder rows Step 2 of the decay plan (TODO). |
+| `ParticleTransitions.TopWidth` | `Node.Transitions` | — | The top's width: `t → q W` Two-body decay of the top record into a down-type daughter and an on-shell W, through the charged-current vertex `(g/(2√2)) γ^μ (1 − γ⁵)` (E8Action `C... |
+| `ParticleTransitions.Values` | `Node.Transitions` | — | Public elementary-particle decay exports. |
+| `ParticleTransitions.WExchangeRate` | `Node.Transitions` | — | The rate's amplitude from W exchange `SpinorRateBridge` takes the V−A contact vertex as given. |
+| `ParticleTransitions.WPropagator` | `Node.Transitions` | — | First-order propagator moment on the massless contact spectrum The charged-current pairing in `MuonAmplitude.amplitude_matches` is `(k,p)` and `(pe,kbar)`: the W momentum is `p-... |
+| `ParticleTransitions.WeakMatching` | `Node.Transitions` | — | Paper V's weak matching from Papers II and III `MassScaling.mediator_matching` takes the mediator mass `M_W = g v/2` as given. |
+| `ParticleTransitions.Widths` | `Node.Transitions` | — | Node.Transitions: module role inferred from path and declarations; no module docstring. |
+| `ParticleConstants` | `Outside.root` | — | Fermion-sector partition coefficients, Tier Ladder subsystems, rows and permanent comparison records. |
+| `ParticleConstants.BoundaryClosures` | `Node.Constants` | — | The Governor price at minimal provision `MinimalRegulation`: the provision is the required set (Economy). |
+| `ParticleConstants.BoundaryCredits` | `Node.Constants` | — | Subsystem C: the boundary reference credit The configuration chart has five wires: three position wires and two boundary wires (`configuration_split`, `coordinate_split_counts`). |
+| `ParticleConstants.BoundaryInterface` | `Node.Constants` | — | Subsystem C: the boundary belongs to the interface PM-3 System 5 assigns defect-boundary regulation to the interface (`BoundaryStabilizedByInterface`). |
+| `ParticleConstants.BoundaryProtocol` | `Node.Constants` | — | The Governor entry `governorEntry`: a record's Governor ledger entry (`Coefficients`). |
+| `ParticleConstants.CoefficientPremises` | `Node.Constants` | — | Premise classes behind the partition coefficients Each premise behind a `Coefficients.entry` is put in one of four classes. |
+| `ParticleConstants.Coefficients` | `Node.Constants` | — | Canonical partition-coefficient references (no new mass values) The registry points to upstream quantities rather than creating another set of scalar definitions. |
+| `ParticleConstants.ColourLocalization` | `Node.Constants` | — | Colour's regulation fills its held cone The Tier Ladder's subsystems share one chart. |
+| `ParticleConstants.ColourRecord` | `Node.Constants` | — | Subsystem B: the colour record's reference cell and payload The colour record keeps one reference value in its own `D x Delta` grid. |
+| `ParticleConstants.CorrectionsII` | `Node.Constants` | — | Subsystem C: reflection legs and the per-leg Toll `LegActivation`, `RestorationByLeg`: a leg exists only to restore a coordinate, by reflection. |
+| `ParticleConstants.CorrectionsIIMargin` | `Node.Constants` | — | A conditional record Margin in the common refresh account MarginQuantum identifies the admitted disturbance W with one priced event: PM-1 defines Margin as the resolution floor,... |
+| `ParticleConstants.CorrectionsIIProtocol` | `Node.Constants` | — | Subsystem C: Protocol pricing and the boundary phase `DynamicalPricing`: Protocol merges equivalent attempts, so its saving is the merged structural part of the baseline. |
+| `ParticleConstants.CorrectionsToll` | `Node.Constants` | — | Subsystem C: the coupling legs `ChannelIsIdentity`: a matter record is its channel. |
+| `ParticleConstants.GenerationDiagonal` | `Node.Constants` | — | Mass-operator structure for mixing: a generation-diagonal coupling This module gives the STRUCTURE of the mass operator (which walls and classes a mass joins), used for flavor m... |
+| `ParticleConstants.LeadingMultiplicity` | `Node.Constants` | — | Hop labels and increment multiplicity The scalar hop's labels: 16 channels, 5 wires, 2 boundary units (`channelLabels`, `wireLabels`, `boundaryLabels`). |
+| `ParticleConstants.LeptonScreening` | `Node.Constants` | — | Leptonic screening of the electric read, from the lepton rows The W and Z execute their reads at their own mass (E8Constants `ReadScale`), so the electric coupling in their mass... |
+| `ParticleConstants.LightPair` | `Node.Constants` | — | The light pair holds its composite's boundary covering u and d are the only colour records at rest (`MassHop.time_steps_first_generation`, `rest_on_time_steps`), and a lone colo... |
+| `ParticleConstants.LinkBudget` | `Node.Constants` | — | The link budget in event units `linkScale a = vevRatio a / sqrt 2` is the unsuppressed scalar-link budget at coupling `a`, read in canonical events (`OccupancyCost`). |
+| `ParticleConstants.Localization` | `Node.Constants` | — | Where an already-admitted deviation is regulated Use the existing four Tier labels, not a new cutoff. |
+| `ParticleConstants.LocalizationEconomy` | `Node.Constants` | — | Nested regions and the unit event cost `regions_nested`, `line_inside_area`: lower-tier held regions lie inside higher ones. |
+| `ParticleConstants.LocalizationFloor` | `Node.Constants` | — | The link budget against the held cones `GenerationSharesCone`: a generation's record lies in its tier's cone. |
+| `ParticleConstants.LocalizationProvision` | `Node.Constants` | — | Held provisions by tier `provision`, `isolated_provisions`: an isolated charged lepton holds `1`, `1 + sigma Delta`, `1 + sigma Delta + chi Delta^2` at tiers 0, 1, 2 (`RowTempla... |
+| `ParticleConstants.MassHop` | `Node.Constants` | — | The mass hop: the one generation-dependent step KA proves that every spacetime update has glue key zero and the same counts at every key (`ParticleSubstrate.LineCount.root_zero_key`,... |
+| `ParticleConstants.MassInterfaceCavity` | `Node.Constants` | — | Subsystem C: the per-leg bounce series `per_leg_series`, `L_leg_series`: the reflected-load series of one leg is `a / (1 - a)`, of `L` legs `L a / (1 - a)`. |
+| `ParticleConstants.MassInterfaceTransmission` | `Node.Constants` | — | Subsystem C: transmission amplitude and the coupling readout `amplitude`, `amplitude_sq`, `amplitude_bounds`: the power-normalized transmission amplitude of the Rule 3 ledger (`... |
+| `ParticleConstants.NestedAccounting` | `Node.Constants` | — | Nested cone events `zeroEmbed`, `zeroEmbed_injective`, `cone_events_nested`: a lower cone's events embed at `x = 0` into the next cone, so nested work is counted once. |
+| `ParticleConstants.ReadoutScale` | `Node.Constants` | — | At what scale a record's mass is read One upstream rule, two cases. |
+| `ParticleConstants.RegulationConsequences` | `Node.Constants` | — | Termination, retained records, colour counts and the A slot The forcing theorem fixes fresh regulation. |
+| `ParticleConstants.RegulationForcing` | `Node.Constants` | — | Regulation forces fresh support at its first eligible tier SupportedDisplaceable is the named full first-order displacement admission; TierPersistence restores all admitted disp... |
+| `ParticleConstants.RowRecord` | `Node.Constants` | — | Rows to records: line counts, and the electron's record At the physical tick (`E8Substrate.ClockScale.recordTick`, `1/Delta` electron time units) one mode record holds at most `... |
+| `ParticleConstants.RowTemplate` | `Node.Constants` | — | One template for every fermion row A row is the record's held provision less the unit, plus pillar terms switched on by facts about the record. |
+| `ParticleConstants.SectorCapacity` | `Node.Constants` | — | Subsystem A: line capacity `lineCapacity`: the principal-phase intake per line (KA). |
+| `ParticleConstants.SectorCurrency` | `Node.Constants` | — | Event currency Every ledger entry is tagged with its unit (`UnitTag`, `Quantity`, `Entry`) and converted to events before it is added: phase per tick or refresh (`tickPhase`, `r... |
+| `ParticleConstants.SectorLedger` | `Node.Constants` | — | The A/B/C six-pillar ledger `Subsystem` (A, B, C) and `Pillar` (the six pillars). |
+| `ParticleConstants.SectorMap` | `Node.Constants` | — | Subsystem A: reference cost and Rule 1 sharing `ReferenceCost`: the cost of maintaining a reference set. |
+| `ParticleConstants.SectorMargin` | `Node.Constants` | — | The Margin price per refresh `refreshCost`, `refresh_cost_eq`: the correction cost per refresh, `tau price W / R`. |
+| `ParticleConstants.SectorMassReadings` | `Node.Constants` | — | One canonical mass `MassConsistency`: the event ledger, the mode's mass and `y B` are one mass. |
+| `ParticleConstants.SharedFlip` | `Node.Constants` | — | Shared flip: the typed placement does not force a shared rate The bare other-wall beta matrix has the type-blind lift `TypedModes.onSites`. |
+| `ParticleConstants.SupportDimension` | `Node.Constants` | — | Geometric support typing: exclusions are not occupation laws DerivedParameters proves q=1, configDim(D,q)=(D-q)+2 and the spherical boundary's Euler characteristic chi. |
+| `ParticleConstants.TierTwoGap` | `Node.Constants` | — | A has no fresh tier-two coordinate The coordinates first regulated at tier two are the boundary family, which C owns, so A adds no fresh coordinate at tier two (`A_has_no_fresh_... |
+| `ParticleConstants.TopReading` | `Node.Constants` | — | The top is read on its own, not through colour A colour record is read only through the colour channel (`ReadoutScale`): colour reads it by binding lines (PMHadrons `MesonLines`... |
+| `ParticleConstants.TopReserve` | `Node.Constants` | — | The t row's reserve: the cells of the colour read that never completes (candidate) The t row is at the budget level, `m_t = y v/√2`, with `y² = T` the transmitted share of the i... |
+| `ParticleConstants.TopScreening` | `Node.Constants` | — | The t row's custodial term in the W and Z masses The W and Z masses obey the tree relation divided by `1 − Δr` (E8Constants `WZOnShell`), with `Δr = Δα − (c²/s²) Δρ + remainder`. |
+| `ParticleConstants.UnitSubsumption` | `Node.Constants` | — | The record's unit `ConfigurationImpliesExistence`: a record that returns its configuration persists, so its unit is not paid again. |
+| `ParticleConstants.Values` | `Node.Constants` | — | Public Tier Ladder exports: the canonical rows and their certified enclosures (`RowTemplate`). |
 | `PMFlavor` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
 | `PMFlavor.AllRootRestoration` | `Node.Transitions` | — | Restoration using every reference-preserving D4 root The declared D4 sector has six distinct root reflections avoiding axis 0; the twelve signed roots give these six actions. |
 | `PMFlavor.CKM` | `Node.Transitions` | — | The CKM matrix: unitarity, determinant, Jarlskog invariant and the paper's values * `ckm`: the standard parametrization with real `cᵢⱼ, sᵢⱼ` and a phase `u` (`u = e^{iδ}`). |
@@ -1159,7 +1159,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMFlavor.HalfTurnAperture` | `Node.Transitions` | — | `π` as a length and as an aperture: one Ohmic law for every mixing element The node-crossing paths use `π` as an impedance (a unit boundary, `VubSeriesPath`, `KronSeries`; the e... |
 | `PMFlavor.HalfTurnMixing` | `Node.Transitions` | — | The in-cycle mixing as a half-turn shared over the type-preserving channels (candidate) `ExchangeAxis`: one generation pair per sector mixes inside the cycle, through the refere... |
 | `PMFlavor.InCycleEvent` | `Node.Transitions` | — | The E8 root word for the in-cycle generation edge A four-reflection diagonal inverse triality preserves the transported signed indices and moves the generation back by one withi... |
-| `PMFlavor.InclusiveWidth` | `Node.Transitions` | — | The on-axis label-change matrix in an inclusive width `PMElementaryParticlesDecay.InclusiveMixing.equal_kinematics`: for unresolved, orthogonal channels with equal kinematics, a... |
+| `PMFlavor.InclusiveWidth` | `Node.Transitions` | — | The on-axis label-change matrix in an inclusive width `ParticleTransitions.InclusiveMixing.equal_kinematics`: for unresolved, orthogonal channels with equal kinematics, a... |
 | `PMFlavor.JarlskogReview` | `Node.Transitions` | — | The two Jarlskog values are different quantities The matrix `J` is fixed by its three moduli and the removal-corner phase (`CKM.pm_jarlskog_matrix`): `pmJ ∈ (2.999, 3.000)·10⁻⁵`. |
 | `PMFlavor.KronSeries` | `Node.Transitions` | — | Why a node-crossing amplitude is a series admittance: the link is a conserving network `VubSeriesPath` read `\|V_ub\|` as the admittance of two node legs and a boundary in series,... |
 | `PMFlavor.LabelOrderComparison` | `Node.Transitions` | — | A joint-sector comparison can observe relative flavor mixing The separate uniform comparisons in `LabelResponseSelection` see only individual spectra. |
@@ -1269,37 +1269,37 @@ cell` and `matches no grid cell` are the three requested flags.
 | `PMHadronsDecay.ShortDistanceRunning` | `Hadron.Transitions` | — | Candidate module. |
 | `PMHadronsDecay.TauHadronic` | `Hadron.Transitions` | — | The tau hadronic width on E8 The inclusive hadronic width is split by the final-state quark: `R_τ = R_ud + R_us`, with the massless parts `R_ud = 3 \|V_ud\|² h` and `R_us = 3 \|V_u... |
 | `PMHadronsDecay.Values` | `Hadron.Transitions` | — | PMHadronsDecay canonical values Single import for the hadron decay values that `PMAtoms` and `e8p` use. |
-| `PMKAutomaton` | `Outside.root` | — | Internal E8 node transport, packet handoff and booked boundary erasure. |
-| `PMKAutomaton.AlignedAmplitude` | `Node.Substrate` | — | What the aligned root geometry supplies to an amplitude walk The forward roots project to the six cubic neighbours. |
-| `PMKAutomaton.AlignedRootWalk` | `Node.Substrate` | — | The 24-root ordered walk and generation sectors The finite construction uses the actual integral E8 root addresses reduced modulo an arbitrary positive even period. |
-| `PMKAutomaton.AlignedSectors` | `E8.Action` | library-cell mismatch | A clock-aligned pair of D4 sectors `E8Substrate.Channels.sectorBasis` is the clock-aligned pair of orthogonal D4 sectors in E8. |
-| `PMKAutomaton.AlignedSpinLift` | `Node.Substrate` | — | Projective spacetime spin action of the clock stabilizers This is a pullback along the existing spacetime action of Gplus and Gpm. |
-| `PMKAutomaton.BoundaryErasure` | `Node.Action` | — | Boundary erasure account The protected update is a permutation. |
-| `PMKAutomaton.ClassicalLimit` | `Node.Substrate` | — | Classical receiver limits and comparison certificates The particle construction uses the E8Action amplitude walk. |
-| `PMKAutomaton.ClockAlignment` | `E8.Action` | library-cell mismatch | An aligned D4 and the clock signatures of the E8 glue cosets `ClockRing` defines the E8 roots and the clock reading. |
-| `PMKAutomaton.ClockAxis` | `Node.Substrate` | — | The walk's clock axis is D₄ coordinate zero The photon's time axis in `D4Dispersion` (coordinate `0`) is the walk's clock axis. |
-| `PMKAutomaton.ClockPlaneProjection` | `E8.Action` | library-cell mismatch | Clock-plane projection of the E8 root cosets For a root `r`, `proj r = (⟨r,cu⟩, ⟨r,cv⟩)` is its projection to the clock plane. |
-| `PMKAutomaton.ClockSites` | `Node.Substrate` | — | Receiver sites are clock readings `ClockRing` proves that a `+1` root step is `finRotate 43` on the clock reading. |
-| `PMKAutomaton.ClockSymmetry` | `Node.Substrate` | — | The full sector-preserving clock-root stabilizer The clock vector in this module is ClockPlane.cu. |
-| `PMKAutomaton.ClockSymmetryFrames` | `Node.Substrate` | — | Finite signed-frame and root-word certificates There are six ordinary D3 reflections, three in each factor, and one product of two glued-root reflections. |
-| `PMKAutomaton.ClockSymmetryGenerators` | `Node.Substrate` | — | Exhaustive generators of the aligned clock-root stabilizers Six D3 reflections and one two-root glued word generate the full positive clock-root stabilizer. |
-| `PMKAutomaton.ClockSymmetryNormalForm` | `Node.Substrate` | — | Normal form of the full aligned clock-root stabilizer The clock-adapted chart puts the two projections of cu on axis zero in their own factors. |
-| `PMKAutomaton.ClockTickWeights` | `Node.Substrate` | — | Equal tick weights from the aligned slice symmetries `ClockAlignment` certifies one aligned spacetime `D4`, its twelve clock-silent slice roots, and the six clock-axis roots at... |
-| `PMKAutomaton.ClockedRootTrials` | `Node.Action` | — | A two-tick root trial schedule The boundaries of the native reference excursion provide two consecutive opportunities to apply the same E8 reflection. |
-| `PMKAutomaton.CoinWall` | `Node.Substrate` | — | Within-wall root links: the kinetic placement obstruction The requested identical wall blocks are fromBlocks L 0 0 L, with L preserving gamma chirality. |
-| `PMKAutomaton.ColourMap` | `Node.Substrate` | — | Physical record Map and the limit of the colour argument Gauge Map (`SectorPillars.Map`) is a finite observability screen. |
-| `PMKAutomaton.Components` | `Node.Constants` | library-cell mismatch | Component contracts Conditional node-interface results. |
-| `PMKAutomaton.FixedWalk` | `Node.Substrate` | — | A fixed Wilson walk, and the remaining orientation and zero-mode inputs Reversal, unit speed and leading light isotropy at the Wilson point have one rate solution: `(1/12,1/12,s... |
-| `PMKAutomaton.FlipReadPricing` | `Node.Action` | — | Conditional flip schedules priced by internal-register reads A read is an explicit required operation, not a consequence of a diagonal matrix. |
-| `PMKAutomaton.GenerationClock` | `Node.Constants` | library-cell mismatch | Generation keys and the full clock plane The keys are (0,1), (1,0), (1,1). |
-| `PMKAutomaton.GenerationIndex` | `Node.Constants` | library-cell mismatch | Generation-index constraints and Wilson-root rate diagnostics Carrier class c, omitted packet class o, and aligned address key are separate indices. |
-| `PMKAutomaton.GradedWalls` | `Node.Substrate` | — | The E8 spin cover acting on the shared domain-wall Hamiltonian E8Action.WallRest owns the generic block covariance, locking operator, projector-supported directed hop and mass s... |
-| `PMKAutomaton.HandoffAdmittance` | `Node.Action` | — | The handoff probability is the admittance `α` `DepthEvents` derives the gravitational attenuation `α^{43/2}` from the event law, with one premise left: the probability of the ha... |
-| `PMKAutomaton.Interface` | `Node.Constants` | library-cell mismatch | Public transport interface Conditional node-interface results. |
-| `PMKAutomaton.JointSuccessorConstraints` | `Node.Action` | — | Decay and renewal: joint-successor interface limits This work concerns decay and reference restoration. |
-| `PMKAutomaton.LineCount` | `Node.Constants` | library-cell mismatch | Additive phase capacity and the number of lines One ledger event is defined as one radian of rest phase per refresh of Delta ticks. |
-| `PMKAutomaton.LinkCrossing` | `Node.Substrate` | — | Common wall coordinates do not identify a scalar vertex This module stops at the first link-identification test. |
-| `PMKAutomaton.LocalController` | `Node.Action` | — | Autonomous guards for the two-stream update This encoding checks the shift followed by an on-site choice of exchange or bypass. |
+| `ParticleSubstrate` | `Outside.root` | — | Internal E8 node transport, packet handoff and booked boundary erasure. |
+| `ParticleSubstrate.AlignedAmplitude` | `Node.Substrate` | — | What the aligned root geometry supplies to an amplitude walk The forward roots project to the six cubic neighbours. |
+| `ParticleSubstrate.AlignedRootWalk` | `Node.Substrate` | — | The 24-root ordered walk and generation sectors The finite construction uses the actual integral E8 root addresses reduced modulo an arbitrary positive even period. |
+| `ParticleSubstrate.AlignedSectors` | `E8.Action` | library-cell mismatch | A clock-aligned pair of D4 sectors `E8Substrate.Channels.sectorBasis` is the clock-aligned pair of orthogonal D4 sectors in E8. |
+| `ParticleSubstrate.AlignedSpinLift` | `Node.Substrate` | — | Projective spacetime spin action of the clock stabilizers This is a pullback along the existing spacetime action of Gplus and Gpm. |
+| `ParticleSubstrate.BoundaryErasure` | `Node.Action` | — | Boundary erasure account The protected update is a permutation. |
+| `ParticleSubstrate.ClassicalLimit` | `Node.Substrate` | — | Classical receiver limits and comparison certificates The particle construction uses the E8Action amplitude walk. |
+| `ParticleSubstrate.ClockAlignment` | `E8.Action` | library-cell mismatch | An aligned D4 and the clock signatures of the E8 glue cosets `ClockRing` defines the E8 roots and the clock reading. |
+| `ParticleSubstrate.ClockAxis` | `Node.Substrate` | — | The walk's clock axis is D₄ coordinate zero The photon's time axis in `D4Dispersion` (coordinate `0`) is the walk's clock axis. |
+| `ParticleSubstrate.ClockPlaneProjection` | `E8.Action` | library-cell mismatch | Clock-plane projection of the E8 root cosets For a root `r`, `proj r = (⟨r,cu⟩, ⟨r,cv⟩)` is its projection to the clock plane. |
+| `ParticleSubstrate.ClockSites` | `Node.Substrate` | — | Receiver sites are clock readings `ClockRing` proves that a `+1` root step is `finRotate 43` on the clock reading. |
+| `ParticleSubstrate.ClockSymmetry` | `Node.Substrate` | — | The full sector-preserving clock-root stabilizer The clock vector in this module is ClockPlane.cu. |
+| `ParticleSubstrate.ClockSymmetryFrames` | `Node.Substrate` | — | Finite signed-frame and root-word certificates There are six ordinary D3 reflections, three in each factor, and one product of two glued-root reflections. |
+| `ParticleSubstrate.ClockSymmetryGenerators` | `Node.Substrate` | — | Exhaustive generators of the aligned clock-root stabilizers Six D3 reflections and one two-root glued word generate the full positive clock-root stabilizer. |
+| `ParticleSubstrate.ClockSymmetryNormalForm` | `Node.Substrate` | — | Normal form of the full aligned clock-root stabilizer The clock-adapted chart puts the two projections of cu on axis zero in their own factors. |
+| `ParticleSubstrate.ClockTickWeights` | `Node.Substrate` | — | Equal tick weights from the aligned slice symmetries `ClockAlignment` certifies one aligned spacetime `D4`, its twelve clock-silent slice roots, and the six clock-axis roots at... |
+| `ParticleSubstrate.ClockedRootTrials` | `Node.Action` | — | A two-tick root trial schedule The boundaries of the native reference excursion provide two consecutive opportunities to apply the same E8 reflection. |
+| `ParticleSubstrate.CoinWall` | `Node.Substrate` | — | Within-wall root links: the kinetic placement obstruction The requested identical wall blocks are fromBlocks L 0 0 L, with L preserving gamma chirality. |
+| `ParticleSubstrate.ColourMap` | `Node.Substrate` | — | Physical record Map and the limit of the colour argument Gauge Map (`SectorPillars.Map`) is a finite observability screen. |
+| `ParticleSubstrate.Components` | `Node.Constants` | library-cell mismatch | Component contracts Conditional node-interface results. |
+| `ParticleSubstrate.FixedWalk` | `Node.Substrate` | — | A fixed Wilson walk, and the remaining orientation and zero-mode inputs Reversal, unit speed and leading light isotropy at the Wilson point have one rate solution: `(1/12,1/12,s... |
+| `ParticleSubstrate.FlipReadPricing` | `Node.Action` | — | Conditional flip schedules priced by internal-register reads A read is an explicit required operation, not a consequence of a diagonal matrix. |
+| `ParticleSubstrate.GenerationClock` | `Node.Constants` | library-cell mismatch | Generation keys and the full clock plane The keys are (0,1), (1,0), (1,1). |
+| `ParticleSubstrate.GenerationIndex` | `Node.Constants` | library-cell mismatch | Generation-index constraints and Wilson-root rate diagnostics Carrier class c, omitted packet class o, and aligned address key are separate indices. |
+| `ParticleSubstrate.GradedWalls` | `Node.Substrate` | — | The E8 spin cover acting on the shared domain-wall Hamiltonian E8Action.WallRest owns the generic block covariance, locking operator, projector-supported directed hop and mass s... |
+| `ParticleSubstrate.HandoffAdmittance` | `Node.Action` | — | The handoff probability is the admittance `α` `DepthEvents` derives the gravitational attenuation `α^{43/2}` from the event law, with one premise left: the probability of the ha... |
+| `ParticleSubstrate.Interface` | `Node.Constants` | library-cell mismatch | Public transport interface Conditional node-interface results. |
+| `ParticleSubstrate.JointSuccessorConstraints` | `Node.Action` | — | Decay and renewal: joint-successor interface limits This work concerns decay and reference restoration. |
+| `ParticleSubstrate.LineCount` | `Node.Constants` | library-cell mismatch | Additive phase capacity and the number of lines One ledger event is defined as one radian of rest phase per refresh of Delta ticks. |
+| `ParticleSubstrate.LinkCrossing` | `Node.Substrate` | — | Common wall coordinates do not identify a scalar vertex This module stops at the first link-identification test. |
+| `ParticleSubstrate.LocalController` | `Node.Action` | — | Autonomous guards for the two-stream update This encoding checks the shift followed by an on-site choice of exchange or bypass. |
 | `E8Action.Machine` | `Node.Substrate` | — | Native E8 carrier, register and transport operations. |
 | `E8Action.Machine.ActualRootRepair` | `Node.Action` | — | An actual E8-induced carrier root implements a two-mode record exchange The four moving vector-class carriers encode two live and two record amplitude modes. |
 | `E8Action.Machine.AxisHop` | `Node.Action` | — | The microscopic hop in the aligned clock `ClockEps` proves that in the aligned placement the clock reading of a spacetime `D₄` vector `ε` is `21·(ε₀+ε₁+ε₂+ε₃) mod 43`. |
@@ -1391,44 +1391,44 @@ cell` and `matches no grid cell` are the three requested flags.
 | `E8Action.Machine.WalkReferenceCycle` | `Node.Action` | — | Finite closed reference flow without per-tick clean-record assumptions On a ring of N sites, prepare N forward reference packets and supply an arbitrary initial live stream. |
 | `E8Action.Machine.WalkReferenceProtocol` | `Node.Action` | — | A local walk/reference interface and its complete named-operation schedule The record and live doublets propagate in opposite velocity channels. |
 | `E8Action.Machine.WalkSpeed` | `Node.Action` | — | Speed of the light species in the twin-free walk With `μ = 0` (`a = −r`, `b = r`) the trace formula gives `tr W = 2(cos² r · cos k + sin² r)`. |
-| `PMKAutomaton.MaximinRefresh` | `Node.Action` | — | A balanced labelled refresh The idle slots are floor(43 k / 11). |
-| `PMKAutomaton.NoGo` | `Node.Substrate` | — | Counterexamples from retired receiver particle constructions These theorems constrain node models and future comparisons. |
-| `PMKAutomaton.NodeAction` | `Node.Action` | — | The node's operational action: registered inventory and the remaining coupling One refresh has `Delta` substrate ticks. |
-| `PMKAutomaton.NodeBoundary` | `Node.Action` | — | Node boundaries: crossing counts for the three transfer classes This module derives the node-crossing count of each transfer class. |
-| `PMKAutomaton.NodeCarriers` | `Node.Action` | — | Reference-node routing is wall-specific, not a carrier-ratio law The reference's vector class supplies the direct class shift; the other two shifts touch that class. |
-| `PMKAutomaton.NodeInterface` | `Node.Action` | — | The E8 node as a composite of three class services A node is a `PersistenceMechanics.Execution.CompositeExecution` of three parts, the three carrier-class services indexed by `F... |
-| `PMKAutomaton.NodeLaws` | `Node.Action` | — | H-independent node laws. |
-| `PMKAutomaton.NodeRecord` | `Node.Action` | — | The node's record reads branch weights The node's record of a unitary transfer reads branch `j` with the Born weight of the row (`branch_is_born`). |
-| `PMKAutomaton.OddReferenceSource` | `Node.Action` | — | Antipodal-odd record-port sources and conditional incoming supply. |
-| `PMKAutomaton.OpenHandoff` | `Node.Action` | — | Reference supply and record export on an open handoff route Embed the two-stream line in the D₄ address lattice along a primitive root direction. |
-| `PMKAutomaton.RecordLabels` | `Node.Substrate` | — | Bridge (b): a record carries an internal label A record's mass is FC's row and its update acts on its own sites (the walls; E8Action `Execution.ModeRecord`). |
-| `PMKAutomaton.RestReversal` | `Node.Action` | — | What reversal at rest does and does not force Rest means a nonzero eigenvector of the existing homogeneous symbol with all lattice-character phases equal to one. |
-| `PMKAutomaton.RestSchedule` | `Node.Action` | — | Rest-event inventory and a conditional shared-slot budget A Kind names a requested operation, not an occupied channel or a radian of phase. |
-| `PMKAutomaton.RestWorkload` | `Node.Action` | — | Workload × width ≥ Δ For every returning one-packet orbit in a finite lifted window of width w, T ≤ w R and average ≥ Δ/w: workload × width ≥ Δ. |
-| `PMKAutomaton.RingReceiver` | `Node.Action` | — | Closed two-stream receiver A periodic identification closes the encoded root line. |
-| `PMKAutomaton.RootClockCalibration` | `Node.Action` | — | What calibrates the clock of a moving carrier root Coherent samples at integer ticks see the phase gap modulo a full turn. |
-| `PMKAutomaton.RootCollisionRoutes` | `Node.Action` | — | What pairing and root reflections determine about collisions Two fixed payloads have exactly two outgoing stream permutations: pass and exchange. |
-| `PMKAutomaton.RootFermion` | `Node.Substrate` | — | The charged-fermion line on the aligned roots The decay's fermion line is the aligned-root Wilson Hamiltonian (`WilsonRoots.hamiltonian`) at the fixed rates (`FixedWalk.fixedRat... |
-| `PMKAutomaton.RootPropagator` | `Node.Substrate` | — | The fermion line as a 4D Euclidean kernel `ClockAxis` puts the walk's clock on D₄ coordinate `0`, with one tick `τ` equal to one lattice step along it. |
-| `PMKAutomaton.RootTick` | `Node.Substrate` | — | The aligned-root tick is `exp(-iτH)` to second order The aligned-root walk's tick at momentum `k` is an ordered product: each of the 24 roots (`AlignedRootWalk.order`) rotates i... |
-| `PMKAutomaton.RootVertex` | `Node.Substrate` | — | The aligned-root line's vertex and its continuum gap The contracted electromagnetic vertex of a wall line is its block's finite difference (`SpinorVertex.propagator_ward`, `Loop... |
-| `PMKAutomaton.SectorBudget` | `Node.Action` | — | The aligned clock/capacity instance of E8Action's shared sector budget. |
-| `PMKAutomaton.SectorCharge` | `Node.Constants` | library-cell mismatch | Internal-carrier axis/sign/type/charge readout and antipodal geometry. |
-| `PMKAutomaton.SectorDisturbance` | `Node.Substrate` | — | What the existing backgrounds do and do not count There is no selected background event train, occupied sector state and response contract attached to each aligned generation key. |
-| `PMKAutomaton.SectorPillars` | `Node.Constants` | library-cell mismatch | Typed sector screens and named physical survival inputs A candidate has one of the existing 16 channel labels, a nonzero generation key and an independent outer-wall label: 96 l... |
-| `PMKAutomaton.SectorPillarsCPG` | `Node.Constants` | library-cell mismatch | Sector pillars: Capacity, crossing support, substrate event counts Capacity is intake >= demand in PillarNecessity. |
-| `PMKAutomaton.SectorToll` | `Node.Constants` | library-cell mismatch | Sector Toll: registered tick duration and transition-event prices A RegisteredTransition has strictly ordered integer tick endpoints. |
-| `PMKAutomaton.SilentFrame` | `Node.Substrate` | — | Silent roots: what each generation key can move along within one clock phase A silent root of a key has clock reading zero, so a move along it keeps the clock phase. |
-| `PMKAutomaton.SpinRootFamily` | `Node.Substrate` | — | All covariant projector-supported root links for the constructed spin action The parameters are three two-wall seed matrices. |
-| `PMKAutomaton.SubstrateSchedule` | `Node.Action` | — | The substrate refresh before reference and particle execution Within the existing channel-serialization, gap-only reconstruction and clock-discriminant premises, the refresh has... |
-| `PMKAutomaton.TwoSiteHandoff` | `Node.Action` | — | A two-site handoff on the native carrier ports Sites 1 and 0 are the sender and receiver. |
-| `PMKAutomaton.TypedModes` | `Node.Substrate` | — | Typed modes on separate spacetime and internal D4 factors `Mode c` is the finite carrier-basis realization of Sites tensor InternalCarrier c tensor E8Substrate.Generation. |
-| `PMKAutomaton.Values` | `Node.Constants` | library-cell mismatch | KAutomaton values The period is a substrate count. |
-| `PMKAutomaton.VertexTicks` | `Node.Substrate` | — | Toll frequency on the refresh's own labels System 2 prices Toll as the probability that a vertex transition keeps the defect (`E8Substrate.PersistenceEvents.toll_persistence`). |
-| `PMKAutomaton.WallBridge` | `Node.Substrate` | — | Projector links, the domain-wall generator, and the remaining stabilizer test E8Action.WallRest owns the generic local-link and scaled-Hamiltonian algebra. |
-| `PMKAutomaton.WallCrossing` | `Node.Action` | — | Glue cosets are wall-crossing steps `ClockAlignment` computes the `D4` glue key `glueKey r = ((<r,a> + <r,c>) mod 2, (<r,a> + <r,beta>) mod 2)` and the clock signatures of its t... |
-| `PMKAutomaton.WallRestPhase` | `Node.Substrate` | — | Static reflecting walls: exact phase and turn normalizations Use the existing finite-ring shifts and the TwoStreamDispersion flip, with no additional reflection phase. |
-| `PMKAutomaton.WilsonRoots` | `Node.Substrate` | — | Wilson roots: the shared domain-wall Hamiltonian on the aligned geometry The link is the affine directional transport of E8Action.LocalUnitary.coefficient, not a second implemen... |
+| `ParticleSubstrate.MaximinRefresh` | `Node.Action` | — | A balanced labelled refresh The idle slots are floor(43 k / 11). |
+| `ParticleSubstrate.NoGo` | `Node.Substrate` | — | Counterexamples from retired receiver particle constructions These theorems constrain node models and future comparisons. |
+| `ParticleSubstrate.NodeAction` | `Node.Action` | — | The node's operational action: registered inventory and the remaining coupling One refresh has `Delta` substrate ticks. |
+| `ParticleSubstrate.NodeBoundary` | `Node.Action` | — | Node boundaries: crossing counts for the three transfer classes This module derives the node-crossing count of each transfer class. |
+| `ParticleSubstrate.NodeCarriers` | `Node.Action` | — | Reference-node routing is wall-specific, not a carrier-ratio law The reference's vector class supplies the direct class shift; the other two shifts touch that class. |
+| `ParticleSubstrate.NodeInterface` | `Node.Action` | — | The E8 node as a composite of three class services A node is a `PersistenceMechanics.Execution.CompositeExecution` of three parts, the three carrier-class services indexed by `F... |
+| `ParticleSubstrate.NodeLaws` | `Node.Action` | — | H-independent node laws. |
+| `ParticleSubstrate.NodeRecord` | `Node.Action` | — | The node's record reads branch weights The node's record of a unitary transfer reads branch `j` with the Born weight of the row (`branch_is_born`). |
+| `ParticleSubstrate.OddReferenceSource` | `Node.Action` | — | Antipodal-odd record-port sources and conditional incoming supply. |
+| `ParticleSubstrate.OpenHandoff` | `Node.Action` | — | Reference supply and record export on an open handoff route Embed the two-stream line in the D₄ address lattice along a primitive root direction. |
+| `ParticleSubstrate.RecordLabels` | `Node.Substrate` | — | Bridge (b): a record carries an internal label A record's mass is FC's row and its update acts on its own sites (the walls; E8Action `Execution.ModeRecord`). |
+| `ParticleSubstrate.RestReversal` | `Node.Action` | — | What reversal at rest does and does not force Rest means a nonzero eigenvector of the existing homogeneous symbol with all lattice-character phases equal to one. |
+| `ParticleSubstrate.RestSchedule` | `Node.Action` | — | Rest-event inventory and a conditional shared-slot budget A Kind names a requested operation, not an occupied channel or a radian of phase. |
+| `ParticleSubstrate.RestWorkload` | `Node.Action` | — | Workload × width ≥ Δ For every returning one-packet orbit in a finite lifted window of width w, T ≤ w R and average ≥ Δ/w: workload × width ≥ Δ. |
+| `ParticleSubstrate.RingReceiver` | `Node.Action` | — | Closed two-stream receiver A periodic identification closes the encoded root line. |
+| `ParticleSubstrate.RootClockCalibration` | `Node.Action` | — | What calibrates the clock of a moving carrier root Coherent samples at integer ticks see the phase gap modulo a full turn. |
+| `ParticleSubstrate.RootCollisionRoutes` | `Node.Action` | — | What pairing and root reflections determine about collisions Two fixed payloads have exactly two outgoing stream permutations: pass and exchange. |
+| `ParticleSubstrate.RootFermion` | `Node.Substrate` | — | The charged-fermion line on the aligned roots The decay's fermion line is the aligned-root Wilson Hamiltonian (`WilsonRoots.hamiltonian`) at the fixed rates (`FixedWalk.fixedRat... |
+| `ParticleSubstrate.RootPropagator` | `Node.Substrate` | — | The fermion line as a 4D Euclidean kernel `ClockAxis` puts the walk's clock on D₄ coordinate `0`, with one tick `τ` equal to one lattice step along it. |
+| `ParticleSubstrate.RootTick` | `Node.Substrate` | — | The aligned-root tick is `exp(-iτH)` to second order The aligned-root walk's tick at momentum `k` is an ordered product: each of the 24 roots (`AlignedRootWalk.order`) rotates i... |
+| `ParticleSubstrate.RootVertex` | `Node.Substrate` | — | The aligned-root line's vertex and its continuum gap The contracted electromagnetic vertex of a wall line is its block's finite difference (`SpinorVertex.propagator_ward`, `Loop... |
+| `ParticleSubstrate.SectorBudget` | `Node.Action` | — | The aligned clock/capacity instance of E8Action's shared sector budget. |
+| `ParticleSubstrate.SectorCharge` | `Node.Constants` | library-cell mismatch | Internal-carrier axis/sign/type/charge readout and antipodal geometry. |
+| `ParticleSubstrate.SectorDisturbance` | `Node.Substrate` | — | What the existing backgrounds do and do not count There is no selected background event train, occupied sector state and response contract attached to each aligned generation key. |
+| `ParticleSubstrate.SectorPillars` | `Node.Constants` | library-cell mismatch | Typed sector screens and named physical survival inputs A candidate has one of the existing 16 channel labels, a nonzero generation key and an independent outer-wall label: 96 l... |
+| `ParticleSubstrate.SectorPillarsCPG` | `Node.Constants` | library-cell mismatch | Sector pillars: Capacity, crossing support, substrate event counts Capacity is intake >= demand in PillarNecessity. |
+| `ParticleSubstrate.SectorToll` | `Node.Constants` | library-cell mismatch | Sector Toll: registered tick duration and transition-event prices A RegisteredTransition has strictly ordered integer tick endpoints. |
+| `ParticleSubstrate.SilentFrame` | `Node.Substrate` | — | Silent roots: what each generation key can move along within one clock phase A silent root of a key has clock reading zero, so a move along it keeps the clock phase. |
+| `ParticleSubstrate.SpinRootFamily` | `Node.Substrate` | — | All covariant projector-supported root links for the constructed spin action The parameters are three two-wall seed matrices. |
+| `ParticleSubstrate.SubstrateSchedule` | `Node.Action` | — | The substrate refresh before reference and particle execution Within the existing channel-serialization, gap-only reconstruction and clock-discriminant premises, the refresh has... |
+| `ParticleSubstrate.TwoSiteHandoff` | `Node.Action` | — | A two-site handoff on the native carrier ports Sites 1 and 0 are the sender and receiver. |
+| `ParticleSubstrate.TypedModes` | `Node.Substrate` | — | Typed modes on separate spacetime and internal D4 factors `Mode c` is the finite carrier-basis realization of Sites tensor InternalCarrier c tensor E8Substrate.Generation. |
+| `ParticleSubstrate.Values` | `Node.Constants` | library-cell mismatch | KAutomaton values The period is a substrate count. |
+| `ParticleSubstrate.VertexTicks` | `Node.Substrate` | — | Toll frequency on the refresh's own labels System 2 prices Toll as the probability that a vertex transition keeps the defect (`E8Substrate.PersistenceEvents.toll_persistence`). |
+| `ParticleSubstrate.WallBridge` | `Node.Substrate` | — | Projector links, the domain-wall generator, and the remaining stabilizer test E8Action.WallRest owns the generic local-link and scaled-Hamiltonian algebra. |
+| `ParticleSubstrate.WallCrossing` | `Node.Action` | — | Glue cosets are wall-crossing steps `ClockAlignment` computes the `D4` glue key `glueKey r = ((<r,a> + <r,c>) mod 2, (<r,a> + <r,beta>) mod 2)` and the clock signatures of its t... |
+| `ParticleSubstrate.WallRestPhase` | `Node.Substrate` | — | Static reflecting walls: exact phase and turn normalizations Use the existing finite-ring shifts and the TwoStreamDispersion flip, with no additional reflection phase. |
+| `ParticleSubstrate.WilsonRoots` | `Node.Substrate` | — | Wilson roots: the shared domain-wall Hamiltonian on the aligned geometry The link is the affine directional transport of E8Action.LocalUnitary.coefficient, not a second implemen... |
 | `E8Substrate` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
 | `E8Substrate.Address` | `E8.Substrate` | — | The additive address structure and the integral quadratic cost (S1) The substrate's state space is `ℤⁿ` carrying an integral symmetric quadratic cost. |
 | `E8Substrate.CapacityBarbier` | `E8.Substrate` | — | Capacity: the largest boundary a causal cycle allows is `πΔ` A planar convex envelope is described by its support function `h(θ)`; its width in direction `θ` is `h(θ) + h(θ + π)... |

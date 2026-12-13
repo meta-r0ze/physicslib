@@ -26,7 +26,7 @@ Open: derive that the alpha channels share no gate (they are independent).
 
 noncomputable section
 namespace PMAtoms.AlphaClockComparison
-open PMAtoms PMElementaryParticles E8Constants
+open PMAtoms ParticleAction E8Constants
 
 /-- Capacity-convention period. -/
 def capacityPeriod (workload : ℝ) : ℝ := periodUpdates / workload

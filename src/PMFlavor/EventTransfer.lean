@@ -22,7 +22,7 @@ amplitude `1` for no change and `κ c` for the change that uses a carrier of cla
 * `reverse_zero`: one event does not make the reverse change; that is the conjugate event (`Jᴴ`).
 * `weak_carrier_entry`: the change through the reference's class `0` (labels `2 → 1`) uses the weak
   carrier itself (`PMFlavor.GenerationWeak.weak_carrier_is_vector`, `weak_edge_false`), and it is
-  the in-cycle transfer (`PMKAutomaton.NodeBoundary.inCycle_iff`).
+  the in-cycle transfer (`ParticleSubstrate.NodeBoundary.inCycle_iff`).
 * `node_entries`: the changes through classes `1` and `2` (`0 → 2` and `1 → 0`) need a spinor carrier
   (`PMFlavor.GenerationWeak.heavy_edges_spinor`), which only the reference node supplies (`TransferGraph`).
 
@@ -101,7 +101,7 @@ transitions (`PersistenceMechanics.EventCount.expected_count_linear`). The sign 
 Routes ruled out before the removal corner (2026-12-10): a supplied `arctan(σ/χ)` (a guess);
 in-wall hops (`E8Action.WallHopPhase.quarter_turns_cancel`); counting the conjugate as an added
 event, wall orthogonality, or `V_us V_cb ⟂ V_ub` (all γ = 90°); carrier translations and the
-service schedule (`tools/cycle_carrier_phase.py`, `PMKAutomaton.MaximinRefresh`); an aperture
+service schedule (`tools/cycle_carrier_phase.py`, `ParticleSubstrate.MaximinRefresh`); an aperture
 `χ + iσ` (|V_cb| `+4.7%`); a reactive boundary `2Z + iπ` (`0.66°`); opposite-chirality legs
 (real); node-hop operators, loop flux and a period 21 (`NodeHopPhase`); covering holonomy (a sign).
 
@@ -111,7 +111,7 @@ moves, `PMHadrons.EventPassages`): `ConductionRule` gives the in-cycle one, `Tra
 there are two matrices, `J` for carriers off the axis and for carriers on it. If the persisting states
 are the label states, the observed matrix is `J` (normalized, with the dressing); otherwise it is
 `U_uᴴ J U_d`, with `U` the persistence rotation of each protocol (E8Action's wire; protocols from
-PMElementaryParticles).
+ParticleAction).
 -/
 
 namespace PMFlavor.EventTransfer
@@ -140,15 +140,15 @@ theorem diag_one (g : Fin 3) : J κ g g = 1 := by
 
 /-- **The weak carrier's own change:** through class `0`, labels `2 → 1`, in the cycle. -/
 theorem weak_carrier_entry :
-    J κ 1 2 = κ 0 ∧ (PMKAutomaton.NodeBoundary.InCycle 0) ∧ ((2 : Fin 3) - 1 = 1) := by
-  exact ⟨rfl, (PMKAutomaton.NodeBoundary.inCycle_iff 0).2 rfl, by decide⟩
+    J κ 1 2 = κ 0 ∧ (ParticleSubstrate.NodeBoundary.InCycle 0) ∧ ((2 : Fin 3) - 1 = 1) := by
+  exact ⟨rfl, (ParticleSubstrate.NodeBoundary.inCycle_iff 0).2 rfl, by decide⟩
 
 /-- **The node changes:** through classes `1` (`0 → 2`) and `2` (`1 → 0`), out of the cycle. -/
 theorem node_entries :
-    J κ 2 0 = κ 1 ∧ J κ 0 1 = κ 2 ∧ ¬ PMKAutomaton.NodeBoundary.InCycle 1 ∧ ¬ PMKAutomaton.NodeBoundary.InCycle 2 := by
+    J κ 2 0 = κ 1 ∧ J κ 0 1 = κ 2 ∧ ¬ ParticleSubstrate.NodeBoundary.InCycle 1 ∧ ¬ ParticleSubstrate.NodeBoundary.InCycle 2 := by
   refine ⟨rfl, rfl, ?_, ?_⟩
-  · rw [PMKAutomaton.NodeBoundary.inCycle_iff]; decide
-  · rw [PMKAutomaton.NodeBoundary.inCycle_iff]; decide
+  · rw [ParticleSubstrate.NodeBoundary.inCycle_iff]; decide
+  · rw [ParticleSubstrate.NodeBoundary.inCycle_iff]; decide
 
 /-! ## The actual weak refresh -/
 

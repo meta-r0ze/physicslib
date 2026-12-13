@@ -9,7 +9,7 @@ import E8Substrate.SIUnits
 
 `m_P = m_e/√α_G`. The E8 content is the enclosure of `α_G` in
 `GravityAccounting.channels_as_frame`; the electron mass is the CODATA unit input, as in
-`PMElementaryParticles.PhysicalUnits`. Reported by `e8p` as `planck_mass`.
+`ParticleAction.PhysicalUnits`. Reported by `e8p` as `planck_mass`.
 -/
 
 noncomputable section

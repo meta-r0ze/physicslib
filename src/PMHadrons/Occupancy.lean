@@ -73,7 +73,7 @@ antiquark). A colour-neutral composite (`Composite.ColourNeutral`: equal counts 
 at least two. Under one cell per carrier, that is an occupancy lower bound of `χ = 2`. -/
 
 /-- A coloured carrier: its colour counts differ on some two axes. -/
-def IsColoured (o : PMElementaryParticles.Catalogue.Object) : Prop :=
+def IsColoured (o : ParticleAction.Catalogue.Object) : Prop :=
   ∃ k k' : Fin 3, Composite.colourOn k o ≠ Composite.colourOn k' o
 
 /-- **A colour-neutral nonempty composite of coloured carriers has at least two.** -/

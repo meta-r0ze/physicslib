@@ -26,7 +26,7 @@ one edge whose carrier is the reference's class `v` joins the two generations ot
 one, and both edges at the label-`v` generation use spinor carriers. With `E8Constants.ExchangeAxis`
 (vector displacements mostly in-cycle, spinor ones through the node), the edge between the two light
 generations is unsuppressed and both edges at the heavy generation are node-suppressed: the coarse
-CKM pattern (`|V_us|` large, `|V_ub|`, `|V_cb|` small). The mass composite (`PMFermionConstants.GenerationDiagonal`) and the
+CKM pattern (`|V_us|` large, `|V_ub|`, `|V_cb|` small). The mass composite (`ParticleConstants.GenerationDiagonal`) and the
 generation change share the single-wall carrier, so masses and mixings share its amplitudes.
 -/
 

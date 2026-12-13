@@ -15,7 +15,7 @@ correction to a charged-current contact between the two scales is
   `R = 1 + (3α/4π)(1 + 2Q̄) ln(m_Z²/m_p²)`,  `Q̄ = (Q_u + Q_d)/2`.
 
 Every input here is an E8 value: `α` (Paper I), the carrier charges `2/3`, `−1/3`
-(`PMElementaryParticles.CarrierAmplitude`), the tree-level E8 `m_Z`
+(`ParticleAction.CarrierAmplitude`), the tree-level E8 `m_Z`
 (`ElectroweakBounds.z_mass_bounds`) and the E8 proton (`CompositeMasses.proton_value`). The
 coefficient `(3/4π)(1 + 2Q̄)` is derived in `E8Action.ContactRunning` from Paper II's Dirac
 matrices and the leg charges (`runningFactor_from_contact`). Its log unit is the substrate's: the
@@ -98,7 +98,7 @@ lemma mZ_bounds : (89.57 : ℝ) < mZ ∧ mZ < 89.58 := by
 lemma mp_bounds : (0.938272089 : ℝ) < mpGeV ∧ mpGeV < 0.938272091 := by
   have h := CompositeMasses.proton_value
   unfold mpGeV
-  simp only [PMElementaryParticles.SharedUnits.me, E8Substrate.SIUnits.electronMassMeV]
+  simp only [ParticleAction.SharedUnits.me, E8Substrate.SIUnits.electronMassMeV]
   constructor <;> linarith [h.1, h.2]
 
 lemma ratio_bounds : (95.462 : ℝ) < mZ / mpGeV ∧ mZ / mpGeV < 95.4735 := by
@@ -119,7 +119,7 @@ lemma log_bounds : (4.5587 : ℝ) < Real.log (mZ / mpGeV) ∧ Real.log (mZ / mpG
 /-- **`R` from the running is between `1.021178` and `1.021180`.** -/
 theorem runningFactor_bounds : (1.021178 : ℝ) < runningFactor ∧ runningFactor < 1.021180 := by
   rw [runningFactor_eq]
-  have ha := PMElementaryParticles.SharedUnits.a_b
+  have ha := ParticleAction.SharedUnits.a_b
   have hp1 : (3.14159265358979 : ℝ) < π := by linarith [Real.pi_gt_d20]
   have hp2 : π < (3.1415926535898 : ℝ) := by linarith [Real.pi_lt_d20]
   obtain ⟨l1, l2⟩ := log_bounds

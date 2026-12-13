@@ -1,0 +1,70 @@
+import E8Constants.CarrierChannels
+import ParticleAction.SubstrateFinalStates
+import ParticleAction.CarrierSpecies
+import ParticleAction.ChargeProtocols
+
+/-! **Channel → base protocol → species ledger.**
+
+One row per substrate channel.  The row records the channel index, the base
+protocol (if any), the external species label, colour routing, chirality, anchor,
+and the rational charge.  Generational tiers are not channel labels; they are a
+separate tier ledger.
+-/
+
+noncomputable section
+namespace ParticleAction.ChannelParticleLedger
+
+open ParticleAction.ProtocolInventory
+open ParticleAction.CarrierBridge
+open ParticleAction.SubstrateFinalStates
+
+/-- Rational charge of a channel, read through its base protocol. -/
+def channelCharge (c : E8Constants.PacketGaugeActions.Channels) : ℚ :=
+  E8Constants.CarrierChannels.electric c
+
+/-- One row of the channel/particle ledger. -/
+structure ChannelRow where
+  channel : E8Constants.PacketGaugeActions.Channels
+  index : Fin 16
+  base : Option BaseProtocol
+  species : Option CarrierSpecies
+  colourBulk : Bool
+  active : Bool
+  anchor : Anchor
+  charge : ℚ
+
+/-- Build the ledger row for a channel. -/
+def row (c : E8Constants.PacketGaugeActions.Channels) : ChannelRow where
+  channel := c
+  index := E8Constants.PacketGaugeActions.channelIndex c
+  base := baseProtocol c
+  species := channelSpecies c
+  colourBulk := colourBulk c
+  active := active c
+  anchor := anchor c
+  charge := channelCharge c
+
+/-- The full 16-channel ledger. -/
+def ledger : List ChannelRow :=
+  (Finset.univ : Finset E8Constants.PacketGaugeActions.Channels).toList.map row
+
+theorem ledger_length : ledger.length = 16 := by
+  simp [ledger]
+
+/-- Fifteen active channels; one sterile vacancy. -/
+theorem active_channels_card :
+    (Finset.univ.filter fun c : E8Constants.PacketGaugeActions.Channels =>
+      baseProtocol c ≠ none).card = 15 := by
+  decide +kernel
+
+/-- The ledger charge is the substrate charge. -/
+theorem channelCharge_eq_Q (c : E8Constants.PacketGaugeActions.Channels) :
+    (channelCharge c : ℂ) = ParticleAction.ChargeProtocols.Q c := by
+  rfl
+
+/-- The species field is `none` exactly on the sterile channel. -/
+theorem species_none_iff_sterile (c : E8Constants.PacketGaugeActions.Channels) :
+    (row c).species = none ↔ baseProtocol c = none := by
+  simp [row, channelSpecies]
+
+end ParticleAction.ChannelParticleLedger

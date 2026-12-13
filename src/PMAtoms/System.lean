@@ -20,10 +20,10 @@ the certified nuclide mass sits below the free lattice sum by the binding.
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles PMHadrons
+open ParticleAction PMHadrons
 open PMHadrons
 
-open PMElementaryParticles
+open ParticleAction
 
 /-- A system at any level of the persistence ladder. -/
 inductive System where

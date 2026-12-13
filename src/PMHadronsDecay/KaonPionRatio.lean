@@ -1,4 +1,4 @@
-import PMFermionConstants.Values
+import ParticleConstants.Values
 import PMHadronsDecay.PionWidth
 import PMHadronsDecay.KaonWidth
 import PMHadrons.MesonMasses
@@ -24,7 +24,7 @@ On E8, `|V_us|/|V_ud| = s₁₂/c₁₂` (`c₁₃` cancels) with `s₁₂ = π/
 noncomputable section
 namespace PMHadronsDecay.KaonPionRatio
 open PMHadrons
-open PMElementaryParticles
+open ParticleAction
 
 /-- `Γ(K⁺→μ⁺ν)/Γ(π⁺→μ⁺ν)` with `|V_us|²` on the kaon and `|V_ud|²` on the pion. -/
 def kaonPionWidthRatio : ℝ :=
@@ -50,24 +50,24 @@ lemma meson_masses :
     (273.13248 : ℝ) < CompositeMasses.pionPlus ∧ CompositeMasses.pionPlus < 273.132483 := by
   have hK := CompositeMasses.kaonPlus_mev_value
   have hP := CompositeMasses.pionPlus_mev_value
-  simp only [PMElementaryParticles.SharedUnits.me, E8Substrate.SIUnits.electronMassMeV] at hK hP
+  simp only [ParticleAction.SharedUnits.me, E8Substrate.SIUnits.electronMassMeV] at hK hP
   exact ⟨by linarith [hK.1], by linarith [hK.2], by linarith [hP.1], by linarith [hP.2]⟩
 
 lemma kaon_phase :
     (0.910485988 : ℝ) <
-      (1 - (PMFermionConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 ∧
-    (1 - (PMFermionConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 < 0.910485997 := by
+      (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 ∧
+    (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 < 0.910485997 := by
   obtain ⟨k1, k2, -, -⟩ := meson_masses
-  have hm := PMFermionConstants.Values.muon_value
+  have hm := ParticleConstants.Values.muon_value
   exact phase_bounds (r1 := 0.21402360) (r2 := 0.21402361) (by linarith) (by linarith)
     (by linarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 lemma pion_phase :
     (0.182254087 : ℝ) <
-      (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 ∧
-    (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 < 0.182254114 := by
+      (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 ∧
+    (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 < 0.182254114 := by
   obtain ⟨-, -, p1, p2⟩ := meson_masses
-  have hm := PMFermionConstants.Values.muon_value
+  have hm := ParticleConstants.Values.muon_value
   exact phase_bounds (r1 := 0.75702556) (r2 := 0.75702558) (by linarith) (by linarith)
     (by linarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
@@ -90,8 +90,8 @@ theorem kaonPionWidthRatio_eq :
     kaonPionWidthRatio =
       (PMFlavor.CKM.s12 / PMFlavor.CKM.c12) ^ 2 * (1890 / 1593) ^ 2 *
         (CompositeMasses.kaonPlus / CompositeMasses.pionPlus) *
-        ((1 - (PMFermionConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
-          (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2) := by
+        ((1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
+          (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2) := by
   obtain ⟨hk, hp⟩ := decay_constants
   have hf := PionWidth.pionDecayConstantE8_bounds
   have hV : E8Constants.Values.vev 1 ≠ 0 := by
@@ -99,22 +99,22 @@ theorem kaonPionWidthRatio_eq :
   obtain ⟨k1, -, p1, -⟩ := meson_masses
   have hKne : CompositeMasses.kaonPlus ≠ 0 := by intro h; rw [h] at k1; norm_num at k1
   have hPne : CompositeMasses.pionPlus ≠ 0 := by intro h; rw [h] at p1; norm_num at p1
-  have hmune : PMFermionConstants.Values.muon ≠ 0 := by
-    have := PMFermionConstants.Values.muon_value.1; intro h; rw [h] at this; norm_num at this
+  have hmune : ParticleConstants.Values.muon ≠ 0 := by
+    have := ParticleConstants.Values.muon_value.1; intro h; rw [h] at this; norm_num at this
   have hGne : (E8Constants.Values.fermi 1) ≠ 0 :=
-    PMElementaryParticles.SharedUnits.fermiME_pos.ne'
+    ParticleAction.SharedUnits.fermiME_pos.ne'
   have hc12 : PMFlavor.CKM.c12 ≠ 0 := PMFlavor.Values.c12_pos.ne'
   have hc13 : PMFlavor.CKM.c13 ≠ 0 := PMFlavor.Values.c13_pos.ne'
   have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
-  have hFK : (1 - (PMFermionConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 ≠ 0 := by
+  have hFK : (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 ≠ 0 := by
     have := kaon_phase.1; intro h; rw [h] at this; norm_num at this
-  have hFP : (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 ≠ 0 := by
+  have hFP : (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 ≠ 0 := by
     have := pion_phase.1; intro h; rw [h] at this; norm_num at this
   unfold kaonPionWidthRatio PMFlavor.Values.vud KaonWidth.kaonWidthE8 KaonWidth.kaonWidthCKM
     KaonWidth.kaonWidth KaonWidth.vusE8 PMFlavor.Values.vus PionWidth.pionWidthE8 PionWidth.pionWidth
   rw [hk, hp]
-  generalize (1 - (PMFermionConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 = A at hFK ⊢
-  generalize (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 = B at hFP ⊢
+  generalize (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 = A at hFK ⊢
+  generalize (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 = B at hFP ⊢
   field_simp
 
 /-- **E8 `Γ(K→μν)/Γ(π→μν)` is between `1.318922` and `1.318923`.** -/
@@ -148,21 +148,21 @@ theorem kaonPionWidthRatio_bounds :
   -- phase-space ratio
   obtain ⟨fk1, fk2⟩ := kaon_phase
   obtain ⟨fp1, fp2⟩ := pion_phase
-  have hFPpos : (0 : ℝ) < (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 := by linarith
+  have hFPpos : (0 : ℝ) < (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 := by linarith
   have hQ1 : (0.910485988 / 0.182254114 : ℝ) <
-      (1 - (PMFermionConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
-        (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 := by
+      (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
+        (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 := by
     rw [div_lt_div_iff₀ (by norm_num) hFPpos]; nlinarith
-  have hQ2 : (1 - (PMFermionConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
-        (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 <
+  have hQ2 : (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
+        (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 <
       (0.910485997 / 0.182254087 : ℝ) := by
     rw [div_lt_div_iff₀ hFPpos (by norm_num)]; nlinarith
   -- assemble
   have hTpos : (0 : ℝ) < (PMFlavor.CKM.s12 / PMFlavor.CKM.c12) ^ 2 := by linarith
   have hMpos : (0 : ℝ) < CompositeMasses.kaonPlus / CompositeMasses.pionPlus := by
     linarith [show (0 : ℝ) < 966.10031 / 273.132483 by norm_num]
-  have hQpos : (0 : ℝ) < (1 - (PMFermionConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
-      (1 - (PMFermionConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 := by
+  have hQpos : (0 : ℝ) < (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
+      (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 := by
     linarith [show (0 : ℝ) < 0.910485988 / 0.182254114 by norm_num]
   have l1 := mul_lt_mul'' hT1 hM1 (by norm_num) (by norm_num)
   have l2 := mul_lt_mul'' l1 hQ1 (by norm_num) (by norm_num)

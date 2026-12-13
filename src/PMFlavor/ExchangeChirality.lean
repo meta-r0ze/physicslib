@@ -1,4 +1,4 @@
-import PMKAutomaton.Interface
+import ParticleSubstrate.Interface
 import E8Constants.ExchangeAxis
 
 /-!

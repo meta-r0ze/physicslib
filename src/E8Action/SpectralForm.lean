@@ -21,7 +21,7 @@ states the current makes). The response `x` to the source at parameter `z` solve
   `Gamma1(√λ)` this is the dispersive form `∫ ρ Gamma1` with `ρ = Σᵢ |⟪bᵢ, v⟫|² δ(· − λᵢ)`.
 
 Open: that the substrate's weights tend to the continuum electron-loop density
-(`PMElementaryParticlesDecay.RadiativeDispersion.spectralDensity`) as the torus grows.
+(`ParticleTransitions.RadiativeDispersion.spectralDensity`) as the torus grows.
 -/
 
 noncomputable section

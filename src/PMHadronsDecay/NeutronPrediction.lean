@@ -1,10 +1,10 @@
 import PMHadronsDecay.BetaCalibration
 import E8Action.MinimalCube
-import PMElementaryParticlesDecay.BetaLattice
+import ParticleTransitions.BetaLattice
 import E8Substrate.E8Margin
 import PMHadrons.CompositeMasses
-import PMElementaryParticles.PhysicalUnits
-import PMElementaryParticles.Values
+import ParticleAction.PhysicalUnits
+import ParticleAction.Values
 import Mathlib.Tactic
 import Mathlib.Analysis.Complex.ExponentialBounds
 
@@ -21,7 +21,7 @@ Boltzmann weight ratio, and the lifetime follows from `betaHazardE8`.
 noncomputable section
 namespace PMHadronsDecay
 open PMHadrons
-open PMElementaryParticles PMElementaryParticlesDecay
+open ParticleAction ParticleTransitions
 open E8Action.MinimalCube
 
 /-- Minimal volume-persistent cube. -/
@@ -472,15 +472,15 @@ theorem neutronLifetimeE8_bounds :
 
 /-- Finite-channel neutron lifetime in seconds. -/
 def neutronLifetimeSeconds : ℝ :=
-  neutronLifetimeE8 * PMElementaryParticles.PhysicalUnits.electronTime
+  neutronLifetimeE8 * ParticleAction.PhysicalUnits.electronTime
 
 /-- Broad certified enclosure of the finite-channel neutron lifetime in seconds. -/
 theorem neutronLifetimeSeconds_bounds :
     (3.7e2 : ℝ) < neutronLifetimeSeconds ∧ neutronLifetimeSeconds < 1.04e3 := by
   have hn := neutronLifetimeE8_bounds
-  have he := PMElementaryParticles.PhysicalUnits.electronTime_bounds
+  have he := ParticleAction.PhysicalUnits.electronTime_bounds
   have hnpos : (0 : ℝ) < neutronLifetimeE8 := lt_trans (by norm_num) hn.1
-  have hepos : (0 : ℝ) < PMElementaryParticles.PhysicalUnits.electronTime :=
+  have hepos : (0 : ℝ) < ParticleAction.PhysicalUnits.electronTime :=
     lt_trans (by norm_num) he.1
   have hprodlo := mul_lt_mul'' hn.1 he.1 (by norm_num) (by norm_num)
   have hprodhi := mul_lt_mul'' hn.2 he.2 (le_of_lt hnpos) (le_of_lt hepos)

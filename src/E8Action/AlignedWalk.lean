@@ -17,7 +17,7 @@ assertion of antiunitary physical time reversal or full root-group symmetry.
 Covariance transforms the ordered word as well as its coefficients. A
 palindrome alone does not make a noncommuting product permutation invariant.
 
-The root alphabet and finite region are parameters. PMKAutomaton supplies
+The root alphabet and finite region are parameters. ParticleSubstrate supplies
 the actual aligned roots. The normalized coefficient conditions are c*c=0
 and c*c-adjoint+c-adjoint*c=1. With a partial-isometry shift these imply
 N*N*N=N. A free rotation rate multiplies the angle, not the normalized hop.

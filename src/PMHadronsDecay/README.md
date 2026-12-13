@@ -3,7 +3,7 @@
 Lean 4 proofs for the decays of the composites of [`PMHadrons`](../PMHadrons/README.md): the
 neutron, pion and kaon widths and lifetimes, their channel inventory, emission overlaps and
 matrix elements. Sits above `PMHadrons` (masses) and below [`PMAtoms`](../PMAtoms/README.md);
-the lepton decays are in [`PMElementaryParticlesDecay`](../PMElementaryParticlesDecay/README.md).
+the lepton decays are in [`ParticleTransitions`](../ParticleTransitions/README.md).
 
 The Standard-Model names are comparison labels; measured values live only in `tools/e8p`.
 

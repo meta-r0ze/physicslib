@@ -10,7 +10,7 @@ overlap) without pretending that the wavefunction itself is derived.
 noncomputable section
 namespace PMHadronsDecay.BoundStateOverlap
 open PMHadrons
-open PMElementaryParticles
+open ParticleAction
 
 /-- A finite constituent wavefunction. -/
 structure Wavefunction (ι : Type*) [Fintype ι] where

@@ -1,5 +1,5 @@
 import PersistenceMechanics.DecayChannel
-import PMElementaryParticlesDecay.BetaLattice
+import ParticleTransitions.BetaLattice
 import PMAtoms.AlphaFinite
 import PMAtoms.FissionYield
 import Mathlib.Tactic
@@ -27,7 +27,7 @@ Each factor found for the chains sits in its own pillar slot:
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles PMElementaryParticlesDecay PMHadrons
+open ParticleAction ParticleTransitions PMHadrons
 
 open PersistenceMechanics.Decay
 

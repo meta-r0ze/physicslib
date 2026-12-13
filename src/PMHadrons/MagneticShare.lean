@@ -96,7 +96,7 @@ theorem strangeShare_bounds : (955.0627 : ℝ) < strangeShare ∧ strangeShare <
   rw [E8Substrate.E8Values.sigma_eq]
   have hp := CompositeMasses.proton_value
   have hn := CompositeMasses.neutron_value
-  have hg := PMElementaryParticles.SharedUnits.g_b
+  have hg := ParticleAction.SharedUnits.g_b
   push_cast
   constructor <;> linarith [hp.1, hp.2, hn.1, hn.2, hg.1, hg.2]
 

@@ -1,7 +1,7 @@
 import E8Substrate.OccupancyCost
 import PMHadrons.MesonMasses
 import E8Substrate.PersistenceCounts
-import PMFermionConstants.LightPair
+import ParticleConstants.LightPair
 import Mathlib.Tactic
 
 /-!
@@ -42,8 +42,8 @@ theorem causalCone_eq_sq : causalCone = Delta ^ 2 :=
 
 /-- **The base residual's `πD` is the light pair's covering `2πχ`.** -/
 theorem base_residual_pair_covering :
-    Real.pi * (D : ℝ) = PMFermionConstants.LightPair.pairCovering := by
-  unfold PMFermionConstants.LightPair.pairCovering
+    Real.pi * (D : ℝ) = ParticleConstants.LightPair.pairCovering := by
+  unfold ParticleConstants.LightPair.pairCovering
   rw [D_eq, chi_eq]
   push_cast
   ring
@@ -51,11 +51,11 @@ theorem base_residual_pair_covering :
 /-- **The base residual is what the nucleon's light pair runs.** The `ud` pair runs every boundary
 stream of the nucleon's sphere (FC `LightPair.pair_runs_closure`), carrying `2 pi chi = pi D`. The
 nucleon owns the sphere and saves it: its `-pi D`. -/
-theorem residual_is_pair_run (e : Bool ≃ PMFermionConstants.BoundaryInterface.Stream) (c : Fin 3) :
-    ∑ s ∈ PMFermionConstants.LightPair.runStreams e (.inl (c,0)) (.inr (.inl (c,0))) ∪
-        PMFermionConstants.LightPair.runStreams e (.inl (c,1)) (.inr (.inl (c,1))),
-        2 * PMFermionConstants.BoundaryInterface.streamPrice s = Real.pi * (D : ℝ) :=
-  (PMFermionConstants.LightPair.pair_runs_closure e c).2.trans base_residual_pair_covering.symm
+theorem residual_is_pair_run (e : Bool ≃ ParticleConstants.BoundaryInterface.Stream) (c : Fin 3) :
+    ∑ s ∈ ParticleConstants.LightPair.runStreams e (.inl (c,0)) (.inr (.inl (c,0))) ∪
+        ParticleConstants.LightPair.runStreams e (.inl (c,1)) (.inr (.inl (c,1))),
+        2 * ParticleConstants.BoundaryInterface.streamPrice s = Real.pi * (D : ℝ) :=
+  (ParticleConstants.LightPair.pair_runs_closure e c).2.trans base_residual_pair_covering.symm
 
 theorem causalCone_eq : causalCone = 1849 := by
   rw [causalCone_eq_sq, E8Substrate.E8Values.Delta_eq]

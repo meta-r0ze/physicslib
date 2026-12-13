@@ -49,7 +49,7 @@ The bijection and slot/charge equations prevent a proof about a merely convenien
 
 ## (b) Node instance: what is derived and what remains named
 
-New module: `PMKAutomaton.NodeAction`, exported by the KA root. It imports no PMFlavor or later library.
+New module: `ParticleSubstrate.NodeAction`, exported by the KA root. It imports no PMFlavor or later library.
 
 | Quantity / contract | Node result | Status |
 |---|---|---|
@@ -108,7 +108,7 @@ A physical node could be one line or several; the current census does not decide
 ## (d) Changes and remaining work maps
 
 - Added `PersistenceMechanics/OperationalBilling.lean` and exported it from the generic root. It reuses the existing service-balance proof and canonical demand/parentDemand.
-- Added `PMKAutomaton/NodeAction.lean` and exported it from the KA root. It exposes the clock normalization, time-tagged registration counts, baseline-plus-extras inventory, service ownership partition, conditional physical billing bridge, unsaturated service example, optional leg-price identity and Born-phase invariance.
+- Added `ParticleSubstrate/NodeAction.lean` and exported it from the KA root. It exposes the clock normalization, time-tagged registration counts, baseline-plus-extras inventory, service ownership partition, conditional physical billing bridge, unsaturated service example, optional leg-price identity and Born-phase invariance.
 - Updated OperationalClock documentation to call c*K*f the operational action per tick while retaining its generic Lean name `demand`.
 - Updated KA and PersistenceMechanics README/OVERVIEW/TODO. KA TODO now contains open obligations ordered around K1 execution/ownership/prices, K2 receiver/readout, K3 transport/ordering, then the remaining colour/stream/label work. Completed arithmetic and the known schedule are kept in the overview and report rather than listed as unfinished tasks.
 - Recorded the explicit common-clock/physical-inventory/local-debt premise in SCOPE. No physical frontier is labelled closed.

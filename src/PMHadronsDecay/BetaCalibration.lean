@@ -1,11 +1,11 @@
-import PMElementaryParticlesDecay.BetaLattice
+import ParticleTransitions.BetaLattice
 import PMHadrons.CompositeMasses
-import PMElementaryParticlesDecay.Widths
-import PMElementaryParticles.SharedUnits
-import PMElementaryParticles.SharedUnits
+import ParticleTransitions.Widths
+import ParticleAction.SharedUnits
+import ParticleAction.SharedUnits
 import E8Substrate.E8Values
 import Mathlib.Tactic
-import PMKAutomaton.TypedModes
+import ParticleSubstrate.TypedModes
 
 /-! **Experimental/candidate module.** Not part of `certifiedMass`.
 
@@ -31,7 +31,7 @@ remainder.  This is a candidate, not a fitted number.
 noncomputable section
 namespace PMHadronsDecay
 open PMHadrons
-open PMElementaryParticles
+open ParticleAction
 
 open E8Substrate
 
@@ -40,7 +40,7 @@ def weakAmplitudeSquared : ℝ := (E8Constants.Values.fermi 1) ^ 2
 
 theorem weakAmplitudeSquared_pos : 0 < weakAmplitudeSquared := by
   unfold weakAmplitudeSquared
-  exact sq_pos_of_pos PMElementaryParticles.SharedUnits.fermiME_pos
+  exact sq_pos_of_pos ParticleAction.SharedUnits.fermiME_pos
 
 /-- One weak transition channel: the interaction remainder `σ−χ = 3`. -/
 def weakChannelCost : ℝ :=
@@ -73,7 +73,7 @@ theorem betaHazardE8_pos : 0 < betaHazardE8 := by
 theorem betaHazardE8_bounds :
     (2.8e-24 : ℝ) < betaHazardE8 ∧ betaHazardE8 < 3.42e-24 := by
   rw [betaHazardE8_eq]
-  have h := PMElementaryParticles.SharedUnits.fermiME_bounds
+  have h := ParticleAction.SharedUnits.fermiME_bounds
   constructor <;> nlinarith [h.1, h.2]
 
 /-- Lifetime from a hazard and a spectral fraction. -/
@@ -107,7 +107,7 @@ This is the finite operator model behind `BetaCalibration.betaHazardE8`.
 noncomputable section
 namespace PMHadronsDecay
 open PMHadrons
-open PMElementaryParticles
+open ParticleAction
 
 /-- The `σ−χ = 3` internal weak channels. -/
 abbrev WeakChannel : Type := Fin (E8Substrate.E8Values.sigma - E8Substrate.E8Values.chi)
@@ -202,7 +202,7 @@ theorem weakHazardFromEntries_eq (G : ℝ) :
     weakHazardFromCurrent G weakCurrentEntries = G ^ 2 / 3 :=
   weakHazardFromCurrent_eq G weakCurrentEntries weakCurrentEntries_norm
 
-open PMKAutomaton.TypedModes
+open ParticleSubstrate.TypedModes
 
 /-- The canonical typed identity; this is not a derived relative carrier rate. -/
 private theorem typed_identity (c : Fin 3) : onSites c (1 : Matrix E8Action.ConcreteFermion.Sites _ ℂ)=1 := by

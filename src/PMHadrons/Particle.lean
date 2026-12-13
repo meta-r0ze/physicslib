@@ -1,4 +1,4 @@
-import PMFermionConstants.Values
+import ParticleConstants.Values
 import PMHadrons.MesonMasses
 import PMHadrons.CompositeMasses
 import PMHadrons.Composite
@@ -23,7 +23,7 @@ proton is a baryon-number statement, not a mass coincidence.
 noncomputable section
 namespace PMHadrons
 
-open PMHadrons.CompositeMasses PMFermionConstants.Values
+open PMHadrons.CompositeMasses ParticleConstants.Values
 
 /-- Species with a certified mass in `m_e` units and the three conserved
 quantum numbers used by the substrate ledger. -/
@@ -43,9 +43,9 @@ def mass : Species → ℝ
   | .neutrino => 0
   | .antineutrino => 0
   | .photon => 0
-  | .muon => PMFermionConstants.Values.muon
-  | .antimuon => PMFermionConstants.Values.muon
-  | .tau => PMFermionConstants.Values.tau
+  | .muon => ParticleConstants.Values.muon
+  | .antimuon => ParticleConstants.Values.muon
+  | .tau => ParticleConstants.Values.tau
   | .pion0 => PMHadrons.CompositeMasses.pion0
   | .pionPlus => PMHadrons.CompositeMasses.pionPlus
   | .kaon0 => PMHadrons.CompositeMasses.kaon0
@@ -56,15 +56,15 @@ def mass : Species → ℝ
 def constituents : Species → Composite
   | .proton => Composite.proton
   | .neutron => Composite.neutron
-  | .electron => [PMElementaryParticles.CatalogueSelection.chargedLepton Composite.light]
-  | .positron => [PMElementaryParticles.CatalogueSelection.chargedLepton Composite.light true]
-  | .neutrino => [PMElementaryParticles.CatalogueSelection.neutrino Composite.light]
-  | .antineutrino => [PMElementaryParticles.CatalogueSelection.neutrino Composite.light true]
-  | .photon => [PMElementaryParticles.CatalogueSelection.photon]
-  | .muon => [PMElementaryParticles.CatalogueSelection.chargedLepton (E8Substrate.Generation.key 0)]
+  | .electron => [ParticleAction.CatalogueSelection.chargedLepton Composite.light]
+  | .positron => [ParticleAction.CatalogueSelection.chargedLepton Composite.light true]
+  | .neutrino => [ParticleAction.CatalogueSelection.neutrino Composite.light]
+  | .antineutrino => [ParticleAction.CatalogueSelection.neutrino Composite.light true]
+  | .photon => [ParticleAction.CatalogueSelection.photon]
+  | .muon => [ParticleAction.CatalogueSelection.chargedLepton (E8Substrate.Generation.key 0)]
   | .antimuon =>
-      [PMElementaryParticles.CatalogueSelection.chargedLepton (E8Substrate.Generation.key 0) true]
-  | .tau => [PMElementaryParticles.CatalogueSelection.chargedLepton (E8Substrate.Generation.key 2)]
+      [ParticleAction.CatalogueSelection.chargedLepton (E8Substrate.Generation.key 0) true]
+  | .tau => [ParticleAction.CatalogueSelection.chargedLepton (E8Substrate.Generation.key 2)]
   | .pion0 => Composite.pion0
   | .pionPlus => Composite.pionPlus
   | .kaon0 => Composite.kaon0
@@ -121,9 +121,9 @@ theorem mass_nonneg : ∀ s : Species, 0 ≤ s.mass
   | .neutrino => by norm_num [Species.mass]
   | .antineutrino => by norm_num [Species.mass]
   | .photon => by norm_num [Species.mass]
-  | .muon => le_of_lt (by simp [Species.mass]; linarith [PMFermionConstants.Values.muon_value.1])
-  | .antimuon => le_of_lt (by simp [Species.mass]; linarith [PMFermionConstants.Values.muon_value.1])
-  | .tau => le_of_lt (by simp [Species.mass]; linarith [PMFermionConstants.Values.tau_value.1])
+  | .muon => le_of_lt (by simp [Species.mass]; linarith [ParticleConstants.Values.muon_value.1])
+  | .antimuon => le_of_lt (by simp [Species.mass]; linarith [ParticleConstants.Values.muon_value.1])
+  | .tau => le_of_lt (by simp [Species.mass]; linarith [ParticleConstants.Values.tau_value.1])
   | .pion0 => le_of_lt PMHadrons.CompositeMasses.pion0_pos
   | .pionPlus => le_of_lt (by simp [Species.mass]; linarith [PMHadrons.CompositeMasses.pionPlus_value.1])
   | .kaon0 => le_of_lt PMHadrons.CompositeMasses.kaon0_pos
@@ -241,7 +241,7 @@ theorem neutron_beta :
 /-- **Muon decay is allowed**: `μ → e ν ν̄`. -/
 theorem muon_decay :
     ParticleDecay .muon [.electron, .neutrino, .antineutrino] := by
-  have hm := PMFermionConstants.Values.muon_value
+  have hm := ParticleConstants.Values.muon_value
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
   · decide +kernel
   · decide +kernel
@@ -254,7 +254,7 @@ theorem muon_decay :
 theorem pionPlus_decay :
     ParticleDecay .pionPlus [.antimuon, .neutrino] := by
   have hp := PMHadrons.CompositeMasses.pionPlus_value
-  have hm := PMFermionConstants.Values.muon_value
+  have hm := ParticleConstants.Values.muon_value
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
   · decide +kernel
   · decide +kernel
@@ -266,8 +266,8 @@ theorem pionPlus_decay :
 /-- **Tau decay is allowed**: `τ → μ ν ν̄`. -/
 theorem tau_decay :
     ParticleDecay .tau [.muon, .neutrino, .antineutrino] := by
-  have ht := PMFermionConstants.Values.tau_value
-  have hm := PMFermionConstants.Values.muon_value
+  have ht := ParticleConstants.Values.tau_value
+  have hm := ParticleConstants.Values.muon_value
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
   · decide +kernel
   · decide +kernel
@@ -320,8 +320,8 @@ theorem one_le_mass_of_neutrino_ne {s : Species} (h : s ≠ .neutrino) (h' : s �
     first
       | linarith [PMHadrons.CompositeMasses.proton_value.1]
       | linarith [PMHadrons.CompositeMasses.neutron_value.1]
-      | linarith [PMFermionConstants.Values.muon_value.1]
-      | linarith [PMFermionConstants.Values.tau_value.1]
+      | linarith [ParticleConstants.Values.muon_value.1]
+      | linarith [ParticleConstants.Values.tau_value.1]
       | linarith [PMHadrons.CompositeMasses.pion0_value.1]
       | linarith [PMHadrons.CompositeMasses.pionPlus_value.1]
       | linarith [PMHadrons.CompositeMasses.kaonPlus_value.1]

@@ -15,14 +15,14 @@ e8p            (no options) every report in one output: values, audit, summary, 
 e8p --values   the value list alone
 e8p [--module=NAME] [--only=ID,...] [--json] [--latex] [--audit] [--digits N] [--periodic-table [N]] [--nuclear] [--shells] [--summary] [--masses[=Z,N]]
 
-  --module=NAME     only values owned by a top-level module (e.g. PMFermionConstants)
+  --module=NAME     only values owned by a top-level module (e.g. ParticleConstants)
   --only=IDS    comma-separated ids (cheap debugging), e.g. --only=wolf_rho,omega_ratio
   --json      machine-readable report (schema pm.e8p.v2)
   --latex     %<*tag>...%</tag> blocks for the manuscript
   --audit     compare each value with its experimental reference (σ), per-module χ² and total
   --digits N  0..50 (default 18); more digits do not narrow the intervals
   --periodic-table [N]  configuration, Hund 2S+1, E8 nuclear mass vs measured (default 20 rows)
-  --tier-ladder   Tier Ladder rows from PMFermionConstants.Values against PDG
+  --tier-ladder   Tier Ladder rows from ParticleConstants.Values against PDG
   --nuclear       typed nuclear-graph diagnostic (H-3/He-3/He-4)
   --summary       one Markdown page (scoreboard, comparisons by agreeing digits, tensions); `e8p --summary > PREDICTIONS.md`
   --shells        E8 Nilsson single-particle ladder (PMAtoms.nilssonE8CostQ), gaps, closures vs magic numbers
@@ -37,7 +37,7 @@ Examples:
 e8p                          # everything: values, audit, summary, nuclear, shells, masses, periodic table
 e8p --values                 # grouped, friendly detail: formula, value, theorem, exp, diff, σ
 e8p --module=E8Substrate     # substrate invariants and pillar terms
-e8p --module=PMElementaryParticlesDecay  # elementary-particle widths and lifetimes
+e8p --module=ParticleTransitions  # elementary-particle widths and lifetimes
 e8p --audit                  # per-value σ with ✓ / ~ / ! status, grouped by owning module
 e8p --audit --only=wolf_rho  # debug a single value cheaply
 e8p --latex                  # tags for \CatchFileBetweenTags
@@ -99,7 +99,7 @@ errors, rounded up, assuming independent inputs where covariance is unavailable.
 Sources: [charged-meson review](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-pseudoscalar-meson-decay-cons.pdf)
 and [neutral-pion listing](https://pdg.lbl.gov/2024/listings/rpp2024-list-pi-zero.pdf).
 The muon lifetime is reported from the canonical Tier Ladder row in
-`PMElementaryParticlesDecay.MuonDecay`. Tau leptonic ratios are reported by
+`ParticleTransitions.MuonDecay`. Tau leptonic ratios are reported by
 `TauLeptonic`; a total tau lifetime still needs the hadronic channels.
 
 Small references, errors and residuals use scientific notation rather than printing
@@ -119,7 +119,7 @@ names), `Experimental` (measured references), `Format` (text/JSON/LaTeX).
 |---|---|---|
 | `E8Substrate/` | `ExperimentalComparison` (α⁻¹ against CODATA/Parker/Morel/Fan) | `src/E8Substrate` |
 | `E8Constants/` | `WeakMassPulls`, `ReadoutPulls`, `ScalarAccounting`, `HyperScope` | `src/E8Constants` |
-| `PMElementaryParticles/` | `LeptonMassPulls`, `NeutrinoInputs` | `src/PMElementaryParticles` |
+| `ParticleAction/` | `LeptonMassPulls`, `NeutrinoInputs` | `src/ParticleAction` |
 | `PMFlavor/` | `FlavorPulls`, `ExperimentalPulls` (values only from `PMFlavor.Values`); `CandidateTests` (candidate formulas against data, not reported values) | `src/PMFlavor` |
 | `PMHadrons/` | `CompositeMassPulls` | `src/PMHadrons` |
 | `PMAtoms/` | `Certified` (`--masses`), `Periodic` (`--periodic-table`), `Shells` (`--shells`), `Nuclear` (`--nuclear`) | `src/PMAtoms`, `src/PMAtoms/Values.lean` |
@@ -153,7 +153,7 @@ filtering, audit, and LaTeX blocks; it does not duplicate any formula.
 
 See **[TODO.md](TODO.md)**. Current coverage: 124 values, matched against `PM-1-Arch/calculations/constants.txt`.
 Reports group values by the top-level module in the cited theorem: `E8Substrate`,
-`E8Constants`, `PMFermionConstants`, `PMElementaryParticlesDecay`, `PMFlavor`,
+`E8Constants`, `ParticleConstants`, `ParticleTransitions`, `PMFlavor`,
 `PMHadrons`, `PMHadronsDecay`, `PMAtoms` and `PMCosmology` as applicable.
 This follows refactors automatically. `--module=NAME` filters the same ownership;
 `--paper` has been retired. JSON schema `pm.e8p.v2` uses a `module` field at report
@@ -163,7 +163,7 @@ Caveat: the composite-mass `*_mev` rows and `proton_radius` are enclosures of pu
 theorems (the interval already contains the reference), so their audit `σ` is not
 an independent prediction. The ratio rows (`proton_ratio`, `neutron_ratio`,
 `muon_ratio`, `tau_ratio`) are direct ledger bounds. The muon and tau rows read the canonical conditional Tier Ladder in
-`PMFermionConstants.RowTemplate`; the separate light-spectrum route retains open carrier inputs. The review
+`ParticleConstants.RowTemplate`; the separate light-spectrum route retains open carrier inputs. The review
 lists the values whose Lean theorems already exist (easy catalogue additions), values
 still needing interval proofs, and the Python scripts each addition lets us retire.
 
@@ -180,7 +180,7 @@ adding its bound wherever it is proved.
 
 ## EP classes
 
-Run `e8p --ep-classes` for the EP classes. It reads only `PMElementaryParticles.Values`.
+Run `e8p --ep-classes` for the EP classes. It reads only `ParticleAction.Values`.
 It shows exact counts, not fitted values: 3 generations (the nonzero glue cosets), 5 visible
 classes (the total singlet is invisible), and 15 visible channels per generation. The
 record-level six pillars are FC `RowRecord`; masses are the FC rows.
@@ -197,7 +197,7 @@ e8p reads Values and compares the reported bounds with frozen references.
 ## Light-quark ratios
 
 `ms_over_md`, `ms_over_mud` and `mu_over_md` read FC's row ratios
-(`PMFermionConstants.Values.sOverD`, `sOverMud`, `uOverD`; u and d are template
+(`ParticleConstants.Values.sOverD`, `sOverMud`, `uOverD`; u and d are template
 rows, `LightPair`). `ms_over_mud` and `mu_over_md` compare with FLAG 2024
 (Nf = 2+1+1: 27.227(81), 0.465(24)); `ms_over_md` keeps the PDG input envelope as
 unscored context. The former texture-zero route (`TextureZeroReadout`, up rotation
@@ -215,7 +215,7 @@ No inverse fit or experimental datum enters the model enclosure.
 
 ## Tier Ladder
 
-`e8p --tier-ladder` prints the charged-lepton rows from `PMFermionConstants.Values`
+`e8p --tier-ladder` prints the charged-lepton rows from `ParticleConstants.Values`
 (`RowTemplate` rows and their certified enclosures) against PDG pole masses. It renders only;
 no value is computed here. Quark rows are added when they are derived.
 

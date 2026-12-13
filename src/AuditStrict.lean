@@ -2,10 +2,10 @@ import PersistenceMechanics
 import E8Substrate
 import E8Action
 import E8Constants
-import PMKAutomaton
-import PMElementaryParticles
-import PMFermionConstants
-import PMElementaryParticlesDecay
+import ParticleSubstrate
+import ParticleAction
+import ParticleConstants
+import ParticleTransitions
 import PMFlavor
 import PMHadrons
 import PMHadronsDecay
@@ -27,8 +27,8 @@ open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let prefixes : List Name :=
-    [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `PMKAutomaton,
-     `PMFlavor, `PMElementaryParticles, `PMFermionConstants, `PMElementaryParticlesDecay, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology,
+    [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `ParticleSubstrate,
+     `PMFlavor, `ParticleAction, `ParticleConstants, `ParticleTransitions, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology,
      `Classification, `CN1, `ELEM]
   let isProject (n : Name) : Bool := prefixes.any (fun p => p.isPrefixOf n)
   let mut checked : Nat := 0

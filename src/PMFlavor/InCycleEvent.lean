@@ -1,4 +1,4 @@
-import PMElementaryParticles.ControlledGluedRegister
+import ParticleAction.ControlledGluedRegister
 import E8Action.GenerationHistory
 
 /-!
@@ -15,8 +15,8 @@ generation. With a supplied wall tag the light-pair exchange can be isolated.
 
 namespace PMFlavor.InCycleEvent
 
-open PMElementaryParticles.GluedRegister PMElementaryParticles.ControlledGluedRegister
-open PMElementaryParticles.ProtocolInventory E8Constants.PacketGaugeActions
+open ParticleAction.GluedRegister ParticleAction.ControlledGluedRegister
+open ParticleAction.ProtocolInventory E8Constants.PacketGaugeActions
 
 /-- E8 reflections in application order, with each vector specified by its
 common glue class and its signed index in each D4 factor. -/

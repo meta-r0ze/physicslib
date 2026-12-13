@@ -6,7 +6,7 @@ import E8PConstants.Catalog
 
 Run as `lake env lean --run tools/e8p/Derivation.lean NAME [--depth N] [--flat]`
 (`e8p --derivation NAME` delegates here). `NAME` is an e8p key id (`--only` ids, e.g. `muon_ratio`),
-a full Lean name (`PMFermionConstants.Values.muon_value`), or a unique name suffix.
+a full Lean name (`ParticleConstants.Values.muon_value`), or a unique name suffix.
 
 For a key or full name, the script first tries its most specific compiled module,
 falling back to all libraries when needed; suffix lookup loads all libraries. It walks
@@ -24,7 +24,7 @@ namespace E8PDerivation
 /-- The repository libraries, in paper order. -/
 def roots : List Name :=
   [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `PMFlavor,
-    `PMElementaryParticles, `PMFermionConstants, `PMHadrons, `PMAtoms, `PMCosmology, `Classification, `CN1, `ELEM,
+    `ParticleAction, `ParticleConstants, `PMHadrons, `PMAtoms, `PMCosmology, `Classification, `CN1, `ELEM,
     `E8PConstants, `E8PConstantsProof]
 
 def libOf (mod : Name) : Option Name := roots.find? (·.isPrefixOf mod)

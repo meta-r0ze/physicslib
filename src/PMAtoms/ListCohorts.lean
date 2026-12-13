@@ -1,4 +1,4 @@
-import PMElementaryParticles.ProtocolDynamics
+import ParticleAction.ProtocolDynamics
 import PMAtoms.ProtocolCandidates
 import Mathlib.Tactic
 
@@ -14,7 +14,7 @@ No Standard-Model input is used.
 
 namespace PMAtoms
 
-open PMElementaryParticles.ProtocolDynamics
+open ParticleAction.ProtocolDynamics
 
 def tiersList : List Tier :=
   [⟨0, by decide⟩, ⟨1, by decide⟩, ⟨2, by decide⟩, ⟨3, by decide⟩]
@@ -22,14 +22,14 @@ def tiersList : List Tier :=
 def allStatesList : List State :=
   baseProtocols.flatMap (fun b => tiersList.map (fun t => (b, t)))
 
-def weakPartnerList : PMElementaryParticles.ProtocolInventory.BaseProtocol → PMElementaryParticles.ProtocolInventory.BaseProtocol
+def weakPartnerList : ParticleAction.ProtocolInventory.BaseProtocol → ParticleAction.ProtocolInventory.BaseProtocol
   | .electron => .neutrino
   | .neutrino => .electron
   | .up => .down
   | .down => .up
 
 /-- Charge in thirds, as an integer (`up=2`, `down=-1`, `e=-3`, `ν=0`). -/
-def charge3 : PMElementaryParticles.ProtocolInventory.BaseProtocol → Int
+def charge3 : ParticleAction.ProtocolInventory.BaseProtocol → Int
   | .up => 2
   | .down => -1
   | .electron => -3

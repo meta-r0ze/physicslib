@@ -29,7 +29,7 @@ Hypotheses: real `G`, `m`, `m̄`; every momentum has positive energy and is on s
 are massless; each spinor family is `√(2p₀)` times an orthonormal basis of the relevant kernel.
 The external spinors are the native wall's eigenmodes and the bilinears its charged current
 (`NativeExternal`). Not claimed here: the coupling's value, statistics, mediator or phase-space
-measure (see `WeakVertex`, PMElementaryParticles).
+measure (see `WeakVertex`, ParticleAction).
 -/
 
 noncomputable section

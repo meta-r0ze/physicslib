@@ -1,6 +1,6 @@
 import PMFlavor.ExchangeConventions
 import PMFlavor.InCycleEvent
-import PMElementaryParticles.RefreshMap
+import ParticleAction.RefreshMap
 import Mathlib.Tactic
 
 /-!
@@ -59,8 +59,8 @@ theorem reference_exchange_node_edges :
     (orient 2 1 = false ∧ gen 2 1 = 0) ∧ (orient (ExchangeConventions.referenceOmittedExchange 2) (ExchangeConventions.referenceOmittedExchange 1) = true ∧ gen (ExchangeConventions.referenceOmittedExchange 2) (ExchangeConventions.referenceOmittedExchange 1) = 0) := by
   decide
 
-open PMElementaryParticles.GluedRegister PMElementaryParticles.ControlledGluedRegister
-open PMElementaryParticles.ProtocolInventory E8Constants.PacketGaugeActions
+open ParticleAction.GluedRegister ParticleAction.ControlledGluedRegister
+open ParticleAction.ProtocolInventory E8Constants.PacketGaugeActions
 
 /-- Read the two classes in live/companion order, as in the tagged in-cycle event. -/
 def classOrder (g : Fin 3) (c : Channels) : Fin 3 × Fin 3 :=
@@ -101,7 +101,7 @@ theorem selected_inCycle_preserves_orientation (c : Channels) (amp : Fin 8)
     flipWeak c ≠ c ∧
     orient (classOrder 1 (flipWeak c)).1 (classOrder 1 (flipWeak c)).2 =
       orient (classOrder 2 c).1 (classOrder 2 c).2 := by
-  refine ⟨?_, (PMElementaryParticles.RefreshMap.moves_iff_active c).mpr hc, ?_⟩
+  refine ⟨?_, (ParticleAction.RefreshMap.moves_iff_active c).mpr hc, ?_⟩
   · simpa [hc] using InCycleEvent.selected_encode 2 c amp
   · simp only [classOrder_orientation, weak_active]
 

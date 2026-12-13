@@ -1,6 +1,6 @@
 import PMHadrons.HadronForm
-import PMFermionConstants.Localization
-import PMFermionConstants.RegulationForcing
+import ParticleConstants.Localization
+import ParticleConstants.RegulationForcing
 
 /-!
 # The closed hold: tier-indexed regulation and the one-cycle area cone
@@ -28,7 +28,7 @@ motivates the closed-boundary reading but does not prove full independent displa
 
 noncomputable section
 namespace PMHadrons.ClosedHold
-open PMFermionConstants.SupportDimension PMFermionConstants.RegulationForcing
+open ParticleConstants.SupportDimension ParticleConstants.RegulationForcing
 open E8Substrate.E8Values HadronForm
 
 /-- The top regulated tier: 2 for a closed composite, 1 for an open one. -/
@@ -131,13 +131,13 @@ theorem open_holds_line' {x : Composite} (hx : ¬ Closes x) : topTier x = 1 ∧ 
 /-- **The dimension-2 region of one cycle is the `Δ²` cone.** FC's held region at tier 2 is the
 area cone `{t < Δ, |x| ≤ t}`; it has `NucleonBase.causalCone = Δ²` events. -/
 theorem closed_hold_card (shape : E8Substrate.PersistenceCounts.CausalCones.Shape) :
-    (PMFermionConstants.Localization.held shape 2).card = NucleonBase.causalCone := by
+    (ParticleConstants.Localization.held shape 2).card = NucleonBase.causalCone := by
   rw [NucleonBase.causalCone_eq_sq]
-  have h : PMFermionConstants.Localization.held shape 2 =
-      PMFermionConstants.Localization.areaCone shape Delta := by
-    unfold PMFermionConstants.Localization.held PMFermionConstants.Localization.heldAt
+  have h : ParticleConstants.Localization.held shape 2 =
+      ParticleConstants.Localization.areaCone shape Delta := by
+    unfold ParticleConstants.Localization.held ParticleConstants.Localization.heldAt
     rfl
-  rw [h, PMFermionConstants.Localization.area_card]
+  rw [h, ParticleConstants.Localization.area_card]
 
 /-- The nucleons close and reach dimension 2; the mesons stop at 1. -/
 theorem nucleons_hold_area :

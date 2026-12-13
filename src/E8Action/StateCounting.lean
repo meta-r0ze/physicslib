@@ -16,7 +16,7 @@ On a periodic torus of side `L` the substrate's momenta are `2π c/L`, `c ∈ �
   `2π/L` of momentum.
 * `boxDensity_tendsto`: in three directions, `count · (2π/L)³ → ` the box volume: the number of
   states in a momentum box is `V · vol/(2π)³`, `V = L³`. This is the `d³p/(2π)³` of every
-  phase-space integral (`PMElementaryParticlesDecay.ContinuumPair`, `PolarMeasure`), read from the
+  phase-space integral (`ParticleTransitions.ContinuumPair`, `PolarMeasure`), read from the
   substrate's own states.
 * `phaseSpace_tendsto` (bridge task U2): for any continuous integrand `F` and any bounded region
   with a null boundary, the substrate's mode sum `(1/V) Σ_p F(p)` on the torus of side `L = 2πn`
@@ -25,7 +25,7 @@ On a periodic torus of side `L` the substrate's momenta are `2π c/L`, `c ∈ �
 * `phaseSpace_uniform`: the same limit when the integrand itself converges uniformly on the region
   (a spacing-dependent substrate integrand, spacing tied to the torus: the joint limit).
 
-With `PMElementaryParticlesDecay.RecordNormalization` (the `1/(2E)` and flux are the records' unit
+With `ParticleTransitions.RecordNormalization` (the `1/(2E)` and flux are the records' unit
 normalization) this closes the measure premises of the decay registry. Real emission with photon momenta
 above any fixed cut is such an integrand (the tree amplitudes are continuous there).
 -/

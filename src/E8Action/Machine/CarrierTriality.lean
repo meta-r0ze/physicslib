@@ -10,10 +10,10 @@ The six-root crossing realizes this relabeling on diagonal glued roots.
 -/
 
 noncomputable section
-namespace PMKAutomaton.CarrierTriality
+namespace ParticleSubstrate.CarrierTriality
 
 open Matrix E8Action CarrierEvents
-open PMElementaryParticles
+open ParticleAction
 
 private def transportedBox {c : Fin 3} (v : Carrier c) : Box :=
   fun i => ⟨((GluedRegister.triality (vector v) i + 2).toNat) % 5, Nat.mod_lt _ (by decide)⟩
@@ -113,4 +113,4 @@ theorem glued_triality_step (c : Fin 3) (v : Carrier c) :
   rw [hv, ha, GluedRegister.crossing_word_glued]
   rfl
 
-end PMKAutomaton.CarrierTriality
+end ParticleSubstrate.CarrierTriality

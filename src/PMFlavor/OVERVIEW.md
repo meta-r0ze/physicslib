@@ -13,13 +13,13 @@ its phase is the event's one holonomy (`EventTransfer`).
 ## What flavor is here
 
 Flavor is a generation-label change in a charged-current event between
-entries of the [EP catalogue](../PMElementaryParticles/OVERVIEW.md#catalogue).
+entries of the [EP catalogue](../ParticleAction/OVERVIEW.md#catalogue).
 EP supplies the matter/gauge inventory and its D/P/O status. A label-allowed
 entry is not yet a physical mode. PMFlavor supplies transport, current and
 mixing identities, conditional selection tests, and comparison readouts.
 It adds no dynamics in this sweep.
 
-Masses are PMFermionConstants' Tier Ladder rows (the one mass definition; AGENTS.md, "Where
+Masses are ParticleConstants' Tier Ladder rows (the one mass definition; AGENTS.md, "Where
 things live"); PMFlavor defines none. The charged leptons are records (FC `RowRecord`: the
 electron one line, the muon and tau composites of lines), and the family order is FC's
 `MassHop.ladder_order` (index 1 a point, 0 a line, 2 an area). The E8Action wire
@@ -69,7 +69,7 @@ Its values are (2,0,1), certified by `TrialityWalk.placed_omission_unique` and
 
 `ExchangeConventions.omitted_key_table` certifies the inverse key table.
 `TrialityWalk.key_index_table` certifies the EP index/key table. The family column is
-the charged-lepton mass order from PMFermionConstants `MassHop.ladder_order`: index 1
+the charged-lepton mass order from ParticleConstants `MassHop.ladder_order`: index 1
 holds a point, index 0 a line, index 2 an area. It uses no PMFlavor reading.
 
 | Canonical exchange | Omitted-class action | EP placed action | Key pair exchanged | Fixed key | Certificate |

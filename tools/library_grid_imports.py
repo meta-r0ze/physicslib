@@ -67,7 +67,7 @@ PMA_HADRON_CONST = {"PairSubRecord"}
 PMA_HADRON_ACTION = set("ConfinedCarrier ConfinedWalk".split())
 PMA_NO_CELL = {"AppendixChecks"}
 
-# PMKAutomaton: Machine and the node law/action modules are Node action; the
+# ParticleSubstrate: Machine and the node law/action modules are Node action; the
 # alignment modules are E8 action; the exported constants are Node constants.
 KA_E8_ACTION = set("ClockAlignment AlignedSectors ClockEps ClockPlaneProjection".split())
 KA_NODE_ACTION = set("""
@@ -82,7 +82,7 @@ CarrierRatio Components GenerationClock GenerationIndex Interface LineCount Sect
 SectorPillars SectorPillarsCPG SectorToll Values
 """.split())
 
-# PMElementaryParticles: catalogue objects stay Node substrate; protocols, walks,
+# ParticleAction: catalogue objects stay Node substrate; protocols, walks,
 # records and readouts are Node action; units/ledgers and final-channel inventory
 # are Node constants/transitions.
 EP_NODE_CONST = set("""
@@ -150,10 +150,10 @@ LIB_PRIMARY = {
     "E8Substrate": "E8.Substrate",
     "E8Action": "E8.Action",
     "E8Constants": "E8.Constants",
-    "PMKAutomaton": "Node.Substrate",
-    "PMElementaryParticles": "Node.Substrate",
-    "PMFermionConstants": "Node.Constants",
-    "PMElementaryParticlesDecay": "Node.Transitions",
+    "ParticleSubstrate": "Node.Substrate",
+    "ParticleAction": "Node.Substrate",
+    "ParticleConstants": "Node.Constants",
+    "ParticleTransitions": "Node.Transitions",
     "PMFlavor": "Node.Transitions",
     "PMHadronConstants": "Hadron.Constants",
     "PMHadrons": "Hadron.Substrate",
@@ -226,7 +226,7 @@ def assign(mod: str) -> str:
         return "E8.Action"
     if lib == "E8Constants":
         return "E8.Constants"
-    if lib == "PMKAutomaton":
+    if lib == "ParticleSubstrate":
         if s in KA_E8_ACTION:
             return "E8.Action"
         if s in KA_NODE_ACTION or s.startswith("Machine."):
@@ -234,7 +234,7 @@ def assign(mod: str) -> str:
         if s in KA_NODE_CONST:
             return "Node.Constants"
         return "Node.Substrate"
-    if lib == "PMElementaryParticles":
+    if lib == "ParticleAction":
         if s in EP_NODE_CONST:
             return "Node.Constants"
         if s in EP_NODE_ACTION:
@@ -242,9 +242,9 @@ def assign(mod: str) -> str:
         if s in EP_NODE_TRANS:
             return "Node.Transitions"
         return "Node.Substrate"
-    if lib == "PMFermionConstants":
+    if lib == "ParticleConstants":
         return "Node.Constants"
-    if lib == "PMElementaryParticlesDecay" or lib == "PMFlavor":
+    if lib == "ParticleTransitions" or lib == "PMFlavor":
         return "Node.Transitions"
     if lib == "PMHadronConstants":
         return "Hadron.Constants"
@@ -287,7 +287,7 @@ def module_flags(mod: str, cell: str) -> list[str]:
     flags: list[str] = []
     if lib in LIB_PRIMARY:
         primary = LIB_PRIMARY[lib]
-        if lib == "PMKAutomaton":
+        if lib == "ParticleSubstrate":
             if cell not in KA_ALLOWED:
                 flags.append("library-cell mismatch")
         elif cell != primary:
@@ -393,7 +393,7 @@ def move_batches(cells: dict[str, str], imports: dict[str, list[str]]) -> dict[s
         if lib not in LIB_PRIMARY:
             continue
         primary = LIB_PRIMARY[lib]
-        if lib == "PMKAutomaton":
+        if lib == "ParticleSubstrate":
             if cell == "Node.Action" or cell == "Node.Constants" or cell == "E8.Action":
                 batches[cell].append(mod)
         elif cell != primary:

@@ -1,18 +1,18 @@
 # PMAtoms — the system ladder above elementary particles
 
-`PMAtoms` is a sibling Lake library to `PMElementaryParticles` in the same package. It is an
+`PMAtoms` is a sibling Lake library to `ParticleAction` in the same package. It is an
 experimental extension: take the elementary protocols, combine them into
 nucleons, then nuclei, then atoms, and ask what persists and what decays. The
 point is to produce **testable lifetime/mass comparisons**, not to restate
 textbook atomic physics.
 
-Sibling libraries: `PMElementaryParticles` — [README](../PMElementaryParticles/README.md), [OVERVIEW](../PMElementaryParticles/OVERVIEW.md), [TODO](../PMElementaryParticles/TODO.md); `PMHadrons` (nucleons and mesons, which `PMAtoms` builds on) — [README](../PMHadrons/README.md), [OVERVIEW](../PMHadrons/OVERVIEW.md), [TODO](../PMHadrons/TODO.md).
+Sibling libraries: `ParticleAction` — [README](../ParticleAction/README.md), [OVERVIEW](../ParticleAction/OVERVIEW.md), [TODO](../ParticleAction/TODO.md); `PMHadrons` (nucleons and mesons, which `PMAtoms` builds on) — [README](../PMHadrons/README.md), [OVERVIEW](../PMHadrons/OVERVIEW.md), [TODO](../PMHadrons/TODO.md).
 
 Build:
 
 ```
 source ~/.elan/env
-./build.sh PMAtoms  # builds PMElementaryParticles + PMHadrons + PMAtoms, then runs the axiom audits
+./build.sh PMAtoms  # builds ParticleAction + PMHadrons + PMAtoms, then runs the axiom audits
 ```
 
 `e8p` consumes the library: its `Atoms` section reports `rydberg_ev`,

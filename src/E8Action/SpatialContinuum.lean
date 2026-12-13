@@ -11,7 +11,7 @@ At lattice momentum `k = a p` (spacing `a`, continuum momentum `p`):
 * `sin_sq_close`: `|sin² x − x²| ≤ (3/4) x⁴` for `|x| ≤ 1`.
 
 On a periodic torus of `n+1` sites, the momentum `2πc/(n+1) = a·(2πc/L)` with `a = L/(n+1)`.
-The line's dispersion and its continuum limit are on the aligned-root line (PMKAutomaton
+The line's dispersion and its continuum limit are on the aligned-root line (ParticleSubstrate
 `RootFermion.fermion_energy_uniform`, `charged_energy_uniform`); the time discretization is the
 separate tick bound (`RootTick.root_tick_exp`).
 -/

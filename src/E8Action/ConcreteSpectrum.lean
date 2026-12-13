@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
 /-! Characteristic polynomial of the squared two-wall line Hamiltonian
 `lineHamiltonian v δ` (any kinetic vector `v`; on the aligned-root line `v` is the root kinetic vector,
-PMKAutomaton `RootFermion.root_is_line`). Four coordinate-pair blocks establish occurrence, not only
+ParticleSubstrate `RootFermion.root_is_line`). Four coordinate-pair blocks establish occurrence, not only
 allowed roots. -/
 noncomputable section
 namespace E8Action.ConcreteSpectrum

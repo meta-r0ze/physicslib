@@ -1,6 +1,6 @@
-"""Cheap test for BoundaryHolonomyOwnsPath (PMFermionConstants TODO, lepton rows).
+"""Cheap test for BoundaryHolonomyOwnsPath (ParticleConstants TODO, lepton rows).
 
-The one-marker wall walk (PMKAutomaton.WallRestPhase: ports = site x direction, coin flips the
+The one-marker wall walk (ParticleSubstrate.WallRestPhase: ports = site x direction, coin flips the
 direction at the marker, then stream) is simulated directly. Questions:
 
 1. Does one refresh (43 ticks) reverse every port's direction (orientation)?  -> yes, 86/86

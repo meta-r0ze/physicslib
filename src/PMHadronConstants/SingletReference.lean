@@ -1,5 +1,5 @@
-import PMFermionConstants.ColourRecord
-import PMFermionConstants.LocalizationEconomy
+import ParticleConstants.ColourRecord
+import ParticleConstants.LocalizationEconomy
 import PMHadronConstants.Units
 import PersistenceMechanics.CapacityPartitioning
 
@@ -28,8 +28,8 @@ open PMHadronConstants.Units
 
 /-- One reference cell costs one event. -/
 theorem cell_cost {α : Type*} [DecidableEq α] (r : α) :
-    (PMFermionConstants.Localization.unitEventCost (E := α)).value {r} = 1 := by
-  simp [PMFermionConstants.Localization.unitEventCost]
+    (ParticleConstants.Localization.unitEventCost (E := α)).value {r} = 1 := by
+  simp [ParticleConstants.Localization.unitEventCost]
 
 theorem D_pos : 0 < D := by simp [D_eq]
 
@@ -39,10 +39,10 @@ A's ledger (one row) carries it as the credit `Units.inverseD = −1/D`.
 The row allocation uses `PersistenceMechanics.CapacityPartitioning.symmetric_share`. -/
 theorem singlet_reference_share (r : E8Constants.General.ReferenceCapacity.Grid) (f : Fin D → ℝ)
     (hsym : ∀ σ : Equiv.Perm (Fin D), ∀ i, f (σ i) = f i)
-    (htot : ∑ i, f i = (PMFermionConstants.Localization.unitEventCost).value
+    (htot : ∑ i, f i = (ParticleConstants.Localization.unitEventCost).value
       ((univ : Finset (Fin D)).biUnion fun _ => {r}))
     (i : Fin D) : f i = 1 / (D : ℝ) ∧ -f i = inverseD := by
-  rw [PMFermionConstants.SectorMap.shared_once D D_pos PMFermionConstants.Localization.unitEventCost r,
+  rw [ParticleConstants.SectorMap.shared_once D D_pos ParticleConstants.Localization.unitEventCost r,
     cell_cost] at htot
   have h := PersistenceMechanics.CapacityPartitioning.symmetric_share D_pos f 1 hsym htot i
   exact ⟨h, by rw [h]; rfl⟩

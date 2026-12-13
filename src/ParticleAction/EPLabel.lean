@@ -1,0 +1,110 @@
+import E8Constants.ProgramClasses
+import ParticleAction.ClockWalk
+import ParticleAction.ChannelPlacement
+
+/-!
+# The label rides the packet
+
+A labelled packet is a coset root plus the label's channel vector:
+`labelledPacket r c = r + channelE8 c`. Its state has three parts:
+
+| Part | Read by | Ring step |
+| --- | --- | --- |
+| site | clock reading (`ClockSites.site`) | moves one place (`ClockWalk.forward_walk`) |
+| generation | glue key (`ClockAlignment.glueKey`) | unchanged (`ClockWalk.step_keeps_generation`) |
+| label | internal content: pairings with the internal simple roots `p, q, r, s` (`internalContent`) | unchanged (`step_keeps_label`) |
+
+* Channel vectors carry no glue key (`channel_glueKey`): the label never
+  changes the generation (`labelledPacket_key`).
+* Ring steps are spacetime roots with zero internal content
+  (`clockAxis_internalContent`), so they never change the label
+  (`walk_keeps_label`).
+* Different labels give different internal content
+  (`channel_internalContent_injective`), so the label can be read back from the
+  packet at any time, relative to its coset root (`label_readout`).
+
+`channelE8` is the placement for the reference generation `g = 0`
+(`ChannelPlacement.libraryIndex_channelKey`); the per-generation placement is `EPLabelGen`.
+-/
+
+noncomputable section
+
+namespace ParticleAction.EPLabel
+open E8Substrate (Generation)
+
+open ParticleSubstrate.ClockRing ParticleSubstrate.ClockAlignment ParticleSubstrate.ClockSites
+open E8Constants.PacketGaugeActions
+open ParticleAction.ChannelPlacement
+open E8Constants.ProgramClasses ParticleAction.ClockWalk
+
+/-- Internal content: the pairings with the internal simple roots. -/
+def internalContent (z : V) : Fin 4 → ℤ :=
+  ![E8Substrate.Lattices.pairing z ParticleSubstrate.AlignedSectors.p, E8Substrate.Lattices.pairing z ParticleSubstrate.AlignedSectors.q,
+    E8Substrate.Lattices.pairing z ParticleSubstrate.AlignedSectors.r, E8Substrate.Lattices.pairing z ParticleSubstrate.AlignedSectors.s]
+
+theorem internalContent_add (z w : V) :
+    internalContent (z + w) = internalContent z + internalContent w := by
+  funext i
+  fin_cases i <;> simp [internalContent, pair_add_left]
+
+theorem internalContent_nsmul (z : V) (n : ℕ) :
+    internalContent (n • z) = n • internalContent z := by
+  induction n with
+  | zero =>
+    funext i; fin_cases i <;> simp [internalContent, E8Substrate.Lattices.pairing]
+  | succ n ih => rw [succ_nsmul, internalContent_add, ih, succ_nsmul]
+
+/-- Ring steps have zero internal content. -/
+theorem clockAxis_internalContent : ∀ f ∈ clockAxisRoots, internalContent f = 0 := by
+  decide +kernel
+
+/-- Channel vectors carry no glue key. -/
+theorem channel_glueKey : ∀ c : Channels, glueKey (channelE8 c) = 0 := by
+  decide +kernel
+
+/-- Different labels have different internal content. -/
+theorem channel_internalContent_injective :
+    Function.Injective fun c : Channels => internalContent (channelE8 c) := by
+  decide +kernel
+
+/-- A coset root carrying a label. -/
+def labelledPacket (r : V) (c : Channels) : V := r + channelE8 c
+
+/-- The label never changes the generation. -/
+theorem labelledPacket_key (r : V) (c : Channels) :
+    glueKey (labelledPacket r c) = glueKey r := by
+  rw [labelledPacket, glueKey_add, channel_glueKey, add_zero]
+
+/-- **A ring step never changes the label.** -/
+theorem step_keeps_label (z f : V) (hf : f ∈ clockAxisRoots) :
+    internalContent (z + f) = internalContent z := by
+  rw [internalContent_add, clockAxis_internalContent f hf, add_zero]
+
+theorem walk_keeps_label (z f : V) (hf : f ∈ clockAxisRoots) (n : ℕ) :
+    internalContent (z + n • f) = internalContent z := by
+  rw [internalContent_add, internalContent_nsmul, clockAxis_internalContent f hf,
+    smul_zero, add_zero]
+
+/-- The label is read back from the packet, relative to its coset root. -/
+theorem label_readout (r : V) (c : Channels) (f : V) (hf : f ∈ clockAxisRoots) (n : ℕ) :
+    internalContent (labelledPacket r c + n • f) - internalContent r =
+      internalContent (channelE8 c) := by
+  rw [walk_keeps_label _ f hf, labelledPacket, internalContent_add]
+  abel
+
+/-- Two labels on the same coset root stay distinguishable on the ring. -/
+theorem labels_distinct (r : V) (c c' : Channels) (f : V) (hf : f ∈ clockAxisRoots)
+    (n : ℕ) (h : c ≠ c') :
+    internalContent (labelledPacket r c + n • f) ≠
+      internalContent (labelledPacket r c' + n • f) := by
+  intro he
+  apply h
+  apply channel_internalContent_injective
+  have h1 := label_readout r c f hf n
+  have h2 := label_readout r c' f hf n
+  simp only at h1 h2 ⊢
+  rw [← h1, ← h2, he]
+
+end ParticleAction.EPLabel
+
+end

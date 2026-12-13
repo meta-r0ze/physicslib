@@ -10,7 +10,7 @@ reference, the reference-sampled flag `refFlag E P = Re tr(Eᴴ(1 − P)E)/(2r)`
 * `flag_conj`: if a unitary `F` fixes the reference states (`Fᴴ E = E`) then
   `refFlag E (F P Fᴴ) = refFlag E P` for every unitary `P`.
 
-A colour-axis reflection fixes the reference's axis (`PMElementaryParticles.DoubletReflection
+A colour-axis reflection fixes the reference's axis (`ParticleAction.DoubletReflection
 .flip_keeps_reference_axis`) and exchanges the two spinor classes (`flip_spinor`, `flip_cospinor`),
 and the native words intertwine the classes with one coordinate matrix (`Machine.CarrierWeyl
 .intertwining`). So for a reference fixed by that reflection, an `s` leg and a `c` leg related by it

@@ -2,7 +2,7 @@ import PMHadrons.ClosedHold
 import PMHadronConstants.SingletReference
 import PMHadrons.NucleonInterface
 import E8Substrate.PillarValues
-import PMFermionConstants.LightPair
+import ParticleConstants.LightPair
 import E8Action.PairSubRecord
 import PMHadronConstants.Units
 
@@ -71,7 +71,7 @@ def binding : Nucleon → ℝ
       E8Substrate.marginTerm E8Substrate.baseline
 
 /-- The binding row's overhead per tick. Like the muon's overhead
-(`PMFermionConstants.RowRecord.muonBinding_eq`), it consists of Toll and Margin terms.
+(`ParticleConstants.RowRecord.muonBinding_eq`), it consists of Toll and Margin terms.
 It is positive and below `1/100` per tick (`nucleonBinding_pos`, `nucleonBinding_lt`).
 It is far below one line per tick. These terms do not supply the binding's eleven
 lines (`MesonLines.nucleon_binding_lines`); those lines carry the cone's phase. -/
@@ -101,7 +101,7 @@ def ledger (n : Nucleon) : ℝ := hold + reference + covering + boundary n + bin
 
 /-- The hold is the tier-2 held region of one cycle. -/
 theorem hold_eq_held (shape : E8Substrate.PersistenceCounts.CausalCones.Shape) :
-    hold = ((PMFermionConstants.Localization.held shape 2).card : ℝ) := by
+    hold = ((ParticleConstants.Localization.held shape 2).card : ℝ) := by
   rw [hold, ClosedHold.closed_hold_card]
 
 /-- The hold is `Δ²`. -/
@@ -111,7 +111,7 @@ theorem hold_eq_sq : hold = (Delta : ℝ) ^ 2 := by
 /-- The reference is the singlet's share of one colour reference cell. -/
 theorem reference_eq_share (r : E8Constants.General.ReferenceCapacity.Grid) (f : Fin D → ℝ)
     (hsym : ∀ σ : Equiv.Perm (Fin D), ∀ i, f (σ i) = f i)
-    (htot : ∑ i, f i = (PMFermionConstants.Localization.unitEventCost).value
+    (htot : ∑ i, f i = (ParticleConstants.Localization.unitEventCost).value
       ((Finset.univ : Finset (Fin D)).biUnion fun _ => {r}))
     (i : Fin D) : reference = -f i :=
   ((PMHadronConstants.SingletReference.singlet_reference_share r f hsym htot i).2).symm
@@ -123,33 +123,33 @@ theorem base_eq_share :
   ring
 
 /-- The covering is the light pair's covering `2πχ`, saved. -/
-theorem covering_eq_pair : covering = -PMFermionConstants.LightPair.pairCovering := by
+theorem covering_eq_pair : covering = -ParticleConstants.LightPair.pairCovering := by
   rw [covering, NucleonBase.base_residual_pair_covering]
 
 /-! ## The covering is booked in the pair and saved in the whole -/
 
 /-- The `ud` pair's entry includes the structural covering and has no saving. -/
 def pairEntry (dPair : ℝ) (hdPair : 0 ≤ dPair) : PersistenceMechanics.LedgerSigns.Entry where
-  provision := dPair + PMFermionConstants.LightPair.pairCovering
+  provision := dPair + ParticleConstants.LightPair.pairCovering
   saving := 0
   provision_nonneg := add_nonneg hdPair (by
-    rw [PMFermionConstants.LightPair.pairCovering_eq]
+    rw [ParticleConstants.LightPair.pairCovering_eq]
     positivity)
   saving_nonneg := le_rfl
 
 /-- The owning composite's entry saves the pair's structural covering. -/
 def wholeEntry (dWhole : ℝ) (hdWhole : 0 ≤ dWhole) : PersistenceMechanics.LedgerSigns.Entry where
   provision := dWhole
-  saving := PMFermionConstants.LightPair.pairCovering
+  saving := ParticleConstants.LightPair.pairCovering
   provision_nonneg := hdWhole
   saving_nonneg := by
-    rw [PMFermionConstants.LightPair.pairCovering_eq]
+    rw [ParticleConstants.LightPair.pairCovering_eq]
     positivity
 
 /-- The nucleon entries obey the existing split-pricing contract. -/
 theorem nucleon_split (dPair dWhole : ℝ) (hdPair : 0 ≤ dPair) (hdWhole : 0 ≤ dWhole) :
-    PMFermionConstants.CorrectionsII.SplitPricing dPair dWhole
-      PMFermionConstants.LightPair.pairCovering (pairEntry dPair hdPair) (wholeEntry dWhole hdWhole) :=
+    ParticleConstants.CorrectionsII.SplitPricing dPair dWhole
+      ParticleConstants.LightPair.pairCovering (pairEntry dPair hdPair) (wholeEntry dWhole hdWhole) :=
   ⟨rfl, rfl, rfl, rfl⟩
 
 /-- The negative covering term in the nucleon ledger is the whole's saving. -/
@@ -160,15 +160,15 @@ theorem covering_is_whole_saving (dWhole : ℝ) (hdWhole : 0 ≤ dWhole) :
 /-- The pair carries the covering and the whole saves it. Their merged entry
 includes it once and saves it once. Only the two dynamical parts remain net. -/
 theorem nucleon_split_booking (dPair dWhole : ℝ) (hdPair : 0 ≤ dPair) (hdWhole : 0 ≤ dWhole) :
-    (pairEntry dPair hdPair).net = dPair + PMFermionConstants.LightPair.pairCovering ∧
-    (wholeEntry dWhole hdWhole).net = dWhole - PMFermionConstants.LightPair.pairCovering ∧
-    PMFermionConstants.CorrectionsII.DynamicalPricing (dPair + dWhole)
-      PMFermionConstants.LightPair.pairCovering
-      (PMFermionConstants.CorrectionsII.mergeEntries (pairEntry dPair hdPair) (wholeEntry dWhole hdWhole)) := by
+    (pairEntry dPair hdPair).net = dPair + ParticleConstants.LightPair.pairCovering ∧
+    (wholeEntry dWhole hdWhole).net = dWhole - ParticleConstants.LightPair.pairCovering ∧
+    ParticleConstants.CorrectionsII.DynamicalPricing (dPair + dWhole)
+      ParticleConstants.LightPair.pairCovering
+      (ParticleConstants.CorrectionsII.mergeEntries (pairEntry dPair hdPair) (wholeEntry dWhole hdWhole)) := by
   have h := nucleon_split dPair dWhole hdPair hdWhole
-  exact ⟨(PMFermionConstants.CorrectionsII.split_nets h).1,
-    (PMFermionConstants.CorrectionsII.split_nets h).2,
-    PMFermionConstants.CorrectionsII.split_merges h⟩
+  exact ⟨(ParticleConstants.CorrectionsII.split_nets h).1,
+    (ParticleConstants.CorrectionsII.split_nets h).2,
+    ParticleConstants.CorrectionsII.split_merges h⟩
 
 theorem ledger_proton : ledger .proton = CompositeMasses.proton := by
   simp only [ledger, hold_eq_sq, reference, covering, boundary, binding, inverseD,

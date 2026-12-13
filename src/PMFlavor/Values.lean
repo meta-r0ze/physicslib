@@ -11,7 +11,7 @@ import PMFlavor.WolfensteinBar
 # PMFlavor canonical values
 
 Single source for the CKM magnitudes used by later libraries, mirroring
-`E8Substrate.E8Values` and `E8Constants.Values`. Downstream code (`PMElementaryParticles`,
+`E8Substrate.E8Values` and `E8Constants.Values`. Downstream code (`ParticleAction`,
 `PMHadrons`, `e8p`) should import this module and use these names instead of writing
 `c₁₂c₁₃` or `s₁₂c₁₃` again.
 

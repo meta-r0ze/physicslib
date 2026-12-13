@@ -2,10 +2,10 @@ import PersistenceMechanics
 import E8Substrate
 import E8Action
 import E8Constants
-import PMKAutomaton
-import PMElementaryParticles
-import PMFermionConstants
-import PMElementaryParticlesDecay
+import ParticleSubstrate
+import ParticleAction
+import ParticleConstants
+import ParticleTransitions
 import PMFlavor
 import PMHadronConstants
 import PMHadrons
@@ -19,8 +19,8 @@ import Lean
 
 Three groups. **Foundation**: PersistenceMechanics, E8Substrate, E8Action (with
 `E8Action.Machine`), E8Constants, strictly in that order; it imports nothing from the later
-groups. **Particles**: PMKAutomaton transport, PMElementaryParticles, PMFermionConstants,
-PMElementaryParticlesDecay, PMFlavor. They read the Foundation and each other. The default
+groups. **Particles**: ParticleSubstrate transport, ParticleAction, ParticleConstants,
+ParticleTransitions, PMFlavor. They read the Foundation and each other. The default
 direction is that order; an import against it (a back-edge) must be listed in `backEdges` below.
 **Composites**: PMHadronConstants, PMHadrons, PMHadronsDecay, PMAtoms, PMCosmology, strictly in
 that order, reading everything above. Lean already forbids module cycles. -/
@@ -34,21 +34,21 @@ run_cmd do
   let backEdges : List (Name × Name) := []
   -- Packet-level transport is in the Particles group. The node machine is
   -- part of the E8Action Foundation library.
-  let transport (n : Name) : Bool := (`PMKAutomaton).isPrefixOf n
+  let transport (n : Name) : Bool := (`ParticleSubstrate).isPrefixOf n
   let composites : List Name := [`PMHadronConstants, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology]
   -- Particles-group rank in the default direction (transport first).
   let particleRank (n : Name) : Option Nat :=
     if transport n then some 0
-    else if (`PMElementaryParticlesDecay).isPrefixOf n then some 3
-    else if (`PMElementaryParticles).isPrefixOf n then some 1
-    else if (`PMFermionConstants).isPrefixOf n then some 2
+    else if (`ParticleTransitions).isPrefixOf n then some 3
+    else if (`ParticleAction).isPrefixOf n then some 1
+    else if (`ParticleConstants).isPrefixOf n then some 2
     else if (`PMFlavor).isPrefixOf n then some 4
     else none
   let particle (n : Name) : Bool := (particleRank n).isSome
   -- Modules that make up the checked paper tree (the `src` libraries).
   let paperMod (n : Name) : Bool :=
-    anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `PMKAutomaton, `PMFlavor,
-      `PMElementaryParticles, `PMFermionConstants, `PMElementaryParticlesDecay, `PMHadronConstants, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology] n
+    anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `ParticleSubstrate, `PMFlavor,
+      `ParticleAction, `ParticleConstants, `ParticleTransitions, `PMHadronConstants, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology] n
   -- The `tools/e8p` value tool; it may import `src`, but `src` must not import it.
   let toolsMod (n : Name) : Bool :=
     anyPrefix [`E8PConstants, `E8PConstantsProof, `ConstantsMain] n
@@ -57,9 +57,9 @@ run_cmd do
     if paperMod mod && toolsMod dep then
       true
     else if (`PersistenceMechanics).isPrefixOf mod then
-      anyPrefix [`E8Substrate, `E8Action, `E8Constants, `PMKAutomaton] dep || later dep
+      anyPrefix [`E8Substrate, `E8Action, `E8Constants, `ParticleSubstrate] dep || later dep
     else if (`E8Substrate).isPrefixOf mod then
-      anyPrefix [`E8Action, `E8Constants, `PMKAutomaton] dep || later dep
+      anyPrefix [`E8Action, `E8Constants, `ParticleSubstrate] dep || later dep
     else if (`E8Action).isPrefixOf mod then
       (`E8Constants).isPrefixOf dep || later dep
     else if (`E8Constants).isPrefixOf mod then
@@ -78,8 +78,8 @@ run_cmd do
     else if (`PMAtoms).isPrefixOf mod then
       (`PMCosmology).isPrefixOf dep
     else if (`Classification).isPrefixOf mod || (`CN1).isPrefixOf mod || (`ELEM).isPrefixOf mod then
-      anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `PMKAutomaton, `PMFlavor,
-        `PMElementaryParticles, `PMFermionConstants, `PMElementaryParticlesDecay, `PMHadronConstants, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology] dep
+      anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `ParticleSubstrate, `PMFlavor,
+        `ParticleAction, `ParticleConstants, `ParticleTransitions, `PMHadronConstants, `PMHadrons, `PMHadronsDecay, `PMAtoms, `PMCosmology] dep
     else
       false
   let mut checked : Nat := 0

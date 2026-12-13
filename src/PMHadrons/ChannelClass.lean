@@ -35,7 +35,7 @@ inductive ChannelClass | strong | electromagnetic | weak
   deriving DecidableEq, Repr
 
 /-- `+1` for a quark of key `g` and weak sign `w`, `−1` for its antiquark, else `0`. -/
-def flavorOn (g : E8Substrate.Generation) (w : Fin 2) : PMElementaryParticles.Catalogue.Object → ℤ
+def flavorOn (g : E8Substrate.Generation) (w : Fin 2) : ParticleAction.Catalogue.Object → ℤ
   | .inl (anti, g', .inl (_, w')) => if g' = g ∧ w' = w then (if anti then -1 else 1) else 0
   | _ => 0
 
@@ -58,7 +58,7 @@ def isHadron : Species → Bool
   | _ => false
 
 /-- `+1` for a charged lepton of key `g`, `−1` for its antiparticle, else `0`. -/
-def chargedLeptonOn (g : E8Substrate.Generation) : PMElementaryParticles.Catalogue.Object → ℤ
+def chargedLeptonOn (g : E8Substrate.Generation) : ParticleAction.Catalogue.Object → ℤ
   | .inl (anti, g', .inr (.inr (.inl k))) => if g' = g ∧ k = 1 then (if anti then -1 else 1) else 0
   | _ => 0
 

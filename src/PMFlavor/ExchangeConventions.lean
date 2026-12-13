@@ -1,4 +1,4 @@
-import PMElementaryParticles.TrialityWalk
+import ParticleAction.TrialityWalk
 
 /-!
 # Omitted-class exchanges and aligned E8 keys
@@ -21,7 +21,7 @@ keys (TrialityWalk.reference_ray_fixes_generations).
 -/
 noncomputable section
 namespace PMFlavor.ExchangeConventions
-open PMElementaryParticles
+open ParticleAction
 
 /-- The raw clock group's exchange, expressed in omitted-class coordinates. -/
 def rawClockOmittedExchange : Equiv.Perm (Fin 3) := Equiv.swap 0 1

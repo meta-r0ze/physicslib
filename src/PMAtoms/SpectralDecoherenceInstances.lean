@@ -1,6 +1,6 @@
-import PMFermionConstants.Values
+import ParticleConstants.Values
 import PMAtoms.SpectralWaveBridge
-import PMElementaryParticlesDecay.BetaLattice
+import ParticleTransitions.BetaLattice
 import PMHadronsDecay.NeutronPrediction
 import PMHadronsDecay.MesonFiniteChannels
 import Mathlib.Tactic
@@ -15,7 +15,7 @@ decoherence rate as separate objects.
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticles PMElementaryParticlesDecay PMHadrons PMHadronsDecay
+open ParticleAction ParticleTransitions PMHadrons PMHadronsDecay
 
 open PersistenceMechanics
 open PersistenceMechanics.EffectiveAction
@@ -23,7 +23,7 @@ open PersistenceMechanics.EffectiveAction
 /-- Muon finite-spectrum decoherence channel. -/
 def muonDecoherenceChannel : SpectralDecoherenceChannel :=
   spectralDecoherenceChannel 3
-    (betaOpenModes 3 PMFermionConstants.Values.muon)
+    (betaOpenModes 3 ParticleConstants.Values.muon)
 
 /-- Neutron finite-spectrum decoherence channel. -/
 def neutronDecoherenceChannel : SpectralDecoherenceChannel :=
@@ -48,7 +48,7 @@ def neutralPionDecoherenceChannel : SpectralDecoherenceChannel :=
 theorem muonDecoherenceChannel_rate (β : ℝ) :
     SpectralDecoherenceChannel.rate β muonDecoherenceChannel =
       EffectiveAction.decoherenceRate β
-        (spectralMeanCost 3 (betaOpenModes 3 PMFermionConstants.Values.muon)) 1 :=
+        (spectralMeanCost 3 (betaOpenModes 3 ParticleConstants.Values.muon)) 1 :=
   spectralDecoherenceChannel_rate β 3 _
 
 theorem neutronDecoherenceChannel_rate (β : ℝ) :

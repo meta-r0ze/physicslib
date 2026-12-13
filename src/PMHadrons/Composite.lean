@@ -1,4 +1,4 @@
-import PMElementaryParticles.CatalogueSelection
+import ParticleAction.CatalogueSelection
 
 /-!
 # Composites on the EP catalogue
@@ -24,7 +24,7 @@ and `deltaMinus` (`ddd`). Their labels and colour neutrality are checked by `dec
 
 noncomputable section
 namespace PMHadrons
-open PMElementaryParticles Catalogue
+open ParticleAction Catalogue
 
 /-- A composite: its constituents, as EP catalogue objects. -/
 abbrev Composite := List Object

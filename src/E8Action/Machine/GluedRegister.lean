@@ -29,7 +29,7 @@ the reading uses:
 The physical identification (walls, protocols, gauge) is the reading, not proved here.
 -/
 
-namespace PMElementaryParticles.GluedRegister
+namespace ParticleAction.GluedRegister
 
 /-- Doubled `D₄` weight coordinates. -/
 abbrev Wt := Fin 4 → ℤ
@@ -128,4 +128,4 @@ theorem crossing_word_pure : ∀ (i j : Fin 4) (a b : Bool), i ≠ j →
 /-- Per generation: `8` amplitude carriers `× 8` labels on each wall. -/
 theorem wall_card : Fintype.card (Fin 8 × Fin 8) = 64 := by decide
 
-end PMElementaryParticles.GluedRegister
+end ParticleAction.GluedRegister

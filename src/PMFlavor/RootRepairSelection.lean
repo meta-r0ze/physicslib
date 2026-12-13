@@ -1,5 +1,5 @@
 import PMFlavor.ReferenceSafeRestoration
-import PMKAutomaton.Interface
+import ParticleSubstrate.Interface
 
 /-!
 # Persistence selects a concrete required native repair

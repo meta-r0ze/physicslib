@@ -9,20 +9,20 @@ import tempfile
 
 
 def compose(repo):
-    paths = ['src/E8Action/LightSpectrum.lean', 'src/PMKAutomaton/Values.lean',
+    paths = ['src/E8Action/LightSpectrum.lean', 'src/ParticleSubstrate/Values.lean',
              'tools/diagnostics/light_spectrum/LightSpectrumInput.lean']
     sources = {p: (repo/p).read_text() for p in paths}
     marker = '/-- Computable one-type invariants for comparison tools.'
     values = sources[paths[1]]
-    if values.count(marker) != 1 or not values.rstrip().endswith('end PMKAutomaton.Values'):
+    if values.count(marker) != 1 or not values.rstrip().endswith('end ParticleSubstrate.Values'):
         raise ValueError('Values export section changed; review source composition')
     # Copy the canonical section, including its degree proof and namespace end.
-    tail = 'namespace PMKAutomaton.Values\n' + values[values.index(marker):]
+    tail = 'namespace ParticleSubstrate.Values\n' + values[values.index(marker):]
     light = sources[paths[0]]
     export = sources[paths[2]]
     imports = list(dict.fromkeys(
         line for text in (light, export) for line in text.splitlines()
-        if line.startswith('import ') and line != 'import PMKAutomaton.Values'))
+        if line.startswith('import ') and line != 'import ParticleSubstrate.Values'))
     imports.append('import Mathlib.Tactic.ComputeDegree')
     body = '\n'.join(line for line in light.splitlines() if not line.startswith('import '))
     tool = '\n'.join(line for line in export.splitlines() if not line.startswith('import '))

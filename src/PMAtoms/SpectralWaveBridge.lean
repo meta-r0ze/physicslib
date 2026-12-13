@@ -1,4 +1,4 @@
-import PMElementaryParticlesDecay.BetaLattice
+import ParticleTransitions.BetaLattice
 import PersistenceMechanics.DecayChannel
 import PersistenceMechanics.EffectiveAction
 import Mathlib.Basic.Complex.Basic
@@ -24,7 +24,7 @@ the unknown `β·c0`.
 
 noncomputable section
 namespace PMAtoms
-open PMElementaryParticlesDecay
+open ParticleTransitions
 
 open PersistenceMechanics
 open PersistenceMechanics.EffectiveAction

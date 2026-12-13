@@ -1,4 +1,4 @@
-import PMKAutomaton.Values
+import ParticleSubstrate.Values
 import E8PConstants.Experimental
 import Lean.Data.Json.Basic
 
@@ -6,7 +6,7 @@ import Lean.Data.Json.Basic
 Measured inputs remain the frozen e8p references. This is an inverse comparison,
 not a prediction or a mass-ledger replacement. -/
 namespace E8PConstants.LightSpectrumComparison
-open Lean PMKAutomaton.Values
+open Lean ParticleSubstrate.Values
 
 def ratJSON (q : Rat) : Json := Json.str s!"{q.num}/{q.den}"
 def samples (f : ℚ→ℚ) : Json :=

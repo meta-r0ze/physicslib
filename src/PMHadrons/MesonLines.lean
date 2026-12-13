@@ -1,6 +1,6 @@
 import PMHadrons.CompositeMasses
 import PMHadrons.MesonMasses
-import PMFermionConstants.RowRecord
+import ParticleConstants.RowRecord
 import E8Action.Execution.DefectPrice
 import Mathlib.Analysis.Real.Pi.Bounds
 import PMHadronConstants.Units
@@ -30,7 +30,7 @@ whole's six-pillar execution or a complete equality between actual mode occupati
 
 noncomputable section
 namespace PMHadrons.MesonLines
-open PMFermionConstants.RowRecord
+open ParticleConstants.RowRecord
 open PMHadronConstants.Units
 
 private theorem line_pos : (0 : ℝ) < Real.pi * (E8Substrate.E8Values.Delta : ℝ) := by
