@@ -1,12 +1,12 @@
 import PersistenceMechanics.Execution.CompositeExecution
 
 /-!
-# The E8 node as a composite of three class services
+# Node interface readings
 
-A node is a `PersistenceMechanics.Execution.CompositeExecution` of three parts, the three
-carrier-class services indexed by `Fin 3`. Each part's label is its class index in `ZMod 3`
-(`classLabel`). The reference part is an input `ref : Fin 3`; identifying it with the class-2 service
-is the open adjacency item, not assumed here.
+NodeCarrier.node uses one local generation register. Its class labels are
+internal coordinates, invisible to inter-part differences. The three-part
+lemmas below apply to separately labelled services such as the restricted
+scalar family in NodeDensity. Their reference index is an input.
 
 The three subsystems, with the existing theorems each owns:
 
@@ -65,17 +65,17 @@ theorem node_reads_absolute_of_ref (c d : CompositeExecution E P Q 3 (ZMod 3))
     c.interface.label = d.interface.label :=
   CompositeExecution.reads_absolute c d href hd habs
 
-/-- **A single service reads nothing.** A class change needs at least two services. -/
+/-- A singleton interface has zero differences even when its internal register mixes. -/
 theorem one_service_reads_nothing (c : CompositeExecution E P Q 1 (ZMod 3)) :
     c.differences = 0 :=
   CompositeExecution.single_part_reads_nothing c
 
 /-- **A persisting node pays its overhead from capacity plus slack.** -/
-theorem node_capacity_needed [ProtocolReading P] [ProtocolReading Q]
-    (c : CompositeExecution E P Q 3 (ZMod 3)) (hp : c.Persists)
+theorem node_capacity_needed {n : ℕ} [ProtocolReading P] [ProtocolReading Q]
+    (c : CompositeExecution E P Q n (ZMod 3)) (hp : c.Persists)
     (hin : ∀ i, (c.part i).model.intake ≤ Real.pi)
     (hd : ∀ i, 0 ≤ (c.part i).model.demand) :
-    c.interface.overhead - 3 * Real.pi ≤ c.interface.capacity :=
+    c.interface.overhead - n * Real.pi ≤ c.interface.capacity :=
   c.own_capacity_needed hp hin hd
 
 end ParticleAction.NodeInterface

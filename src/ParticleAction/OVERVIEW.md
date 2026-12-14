@@ -232,7 +232,7 @@ mass and no amplitude generator.
 
 | Module family | Certifies | Input or open link |
 | --- | --- | --- |
-| `NodeInterface` | The node as a composite of three class services; labels in `ZMod 3`, relative class reads (`node_reads_relative`), absolute reference read (`node_reads_absolute_of_ref`), one service reads nothing, capacity bound (`node_capacity_needed`) | Reference is an input; class-2 adjacency and the K1/K2/K3 contracts are open |
+| `NodeInterface` | Restricted three-service comparison; labels in `ZMod 3`, relative class reads (`node_reads_relative`), absolute reference read (`node_reads_absolute_of_ref`), singleton differences vanish, capacity bound (`node_capacity_needed`) | Reference is an input; class-2 adjacency and the K1/K2/K3 contracts are open |
 | `NodeAction` | Common-period rate, registered operation census; ownership partition; node specialization of the local-debt billing bridge; unsaturated service example and Born-phase invariance | Primitive inventory/update completeness, calibrated prices, physical clock/phase coupling and event order remain admissions |
 | `NodeRecord` | Born branch weights: `branchWeight`, `branch_is_born`, `branch_weights_sum`, `branch_weight_nonneg` | `RingReceiver` port/request identification; registration tolerance |
 | `NodeBoundary` | Class walls and modes moved from Flavor `TransferGraph`; `legs` counts node crossings (0, 1, 2 for classes 0, 2, 1); `adjacent_iff_legs`, `continuous_iff_legs`, `class_two_starts_inside` recover the transfer flags | Supplied transfer classes |
