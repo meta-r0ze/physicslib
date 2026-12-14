@@ -91,20 +91,18 @@ The implemented laws and stationary-part attachment are in OVERVIEW and
   actual primitive word, owner, slot allocation and deadlines. Reference-preserving root repair
   is not automatically a reference-changing handoff. Book shared work once. Derive whether
   this contract breaks the two stream-naming families' tie.
-- Map those passages to serviceTime/service_successor. Forward composition alone leaves
+- Identify the physical program at the serviceTime slots in NodeCarrier.service_gate. Forward composition alone leaves
   three reference orders (2,1,0), (2,0,1), (1,2,0), not two. Derive class 1's place from the
   physical contract, not the written CKM product or data. See tools/reference_selection_report.md.
 
 
 ## Induced whole from local rules
 
-- Derive the physical service-to-three-class assembly and its equivariance under the admitted
-  local rules. Scalar local phases give the restricted NodeDensity.node; arbitrary independent
-  qutrit services do not close on their selected three amplitudes, even at density grain.
-  Admit an invariant collective carrier or retain the larger local state; do not introduce
-  cross-part reads to force mixing. Determine the smallest closed grain for the actual family.
-  Independent part-coordinate updates commute, as do their induced passages on an onto
-  quotient; identify the local transport/binding carrier needed for noncommuting passages.
+- Establish whether the physical service acts on NodeCarrier's shared register.
+  Identify the reachable inputs and prove the minimal joint grain there. The full-product
+  cursor bound does not cover codes depending on the payload or a restricted orbit.
+  Supply the physical readout of internal class coordinates. Singleton interface
+  differences cannot perform that read.
 - Realize the physical coarse read model: intake/reserve, viable neighbourhood/tolerance,
   target/reference, drives/drift, positive tick and feedback observable. Density trace
   preservation alone does not prove this model persists or determine occupied lines.

@@ -411,3 +411,27 @@ characterization. For unrestricted unitary future probes, tomography recovers rh
 readings, so no smaller grain preserving those readings suffices. No physical admitted family
 has been selected. See tools/node_density_report.md for scope, interface table and the
 nucleon/nucleus requirements.
+
+## Scheduled generation register
+
+NodeCarrier uses one part with a local 43-position cursor and cumulative
+three-class operator. The columns describe alternative preparations.
+MaximinRefresh.slotEquiv dispatches the 32 supplied net gates. Other slots
+act by identity on the register. service_gate proves agreement at every
+NodeLaws.serviceTime. run folds the chronological nonidentity word from
+the identity. Neither deletion of identity maps nor the number of columns
+is a rule for counting paid events.
+
+The passive observation retains cursor and ordered column projectors.
+closed and local_rule prove descent. node applies ofCoarse on the image
+and attaches NodeLaws.reference. linked certifies the host. The stationary
+account supplies no instruction or changing reference vector. A Reading,
+whole trace and interface are explicit inputs. Linearity suffices here.
+Unitary and one-reference laws must be checked for the supplied gates.
+
+cursor_needed proves an exact restriction on full-product observations
+of the form (clock code, column projectors). If one active gate visibly
+changes one input then no two clock positions can merge. A constant code
+would identify that instruction with an idle step, and 43 is prime.
+This says nothing about physical storage cost or a joint compression
+on a smaller reachable set.
