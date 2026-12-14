@@ -88,6 +88,7 @@ import ParticleAction.NodeRecord
 import ParticleAction.NodeLaws
 import ParticleAction.NodeAction
 import ParticleAction.PassageAction
+import ParticleAction.CrossingProbe
 import ParticleAction.PacketCurrent
 import ParticleAction.NodeFrame
 import ParticleAction.MaximinRefresh

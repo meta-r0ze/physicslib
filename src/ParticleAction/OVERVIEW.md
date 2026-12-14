@@ -541,3 +541,14 @@ lepton pair have coefficient one. The inactive blocks vanish. In fact
 PacketCurrent.vacancy_invisible proves that projecting away the static
 vacancy on both sides preserves every such weak generator. Dynamics
 before or after the vertex could still change an external overlap.
+
+## Phase-sensitive crossing comparisons
+
+CrossingProbe.diagonal uses an ordinary comparison and a quarter-turn
+comparison to reconstruct the complex diagonal relative to a calibrated
+reference. transfer_eq gives the escaping probability. first and second
+identify the isolated crossings under the respective fixed-axis hypotheses.
+For chronological axes 2, 1, 0, third_column gives p, (1−p)q, (1−p)(1−q)
+from transfers p and q. pair_asymmetry reduces the last two outputs to
+2q−1 if the pair survives. This calculation assumes the stated order and
+axes. No physical quarter-turn standard is inferred from the projectors.

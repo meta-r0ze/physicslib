@@ -40,6 +40,10 @@ def test_current():
         p, q = probe(x, 0)[2], probe(y, 1)[2]
         assert isclose(abs(t[0][2])**2, p)
         assert isclose(abs(t[1][2])**2, (1-p)*q)
+        mu, tau = abs(t[1][2])**2, abs(t[2][2])**2
+        assert isclose((mu-tau)/(mu+tau), 2*q-1)
+        before = gate(0, 1, .6, .8)
+        assert [row[2] for row in mul(t, before)] == [row[2] for row in t]
         for col in zip(*t):
             assert isclose(reflected + sum(16*abs(z)**2 for z in col), incident)
         print('13,23 probes', probe(x, 0), probe(y, 1), 'moduli', abs(t[0][2]), abs(t[1][2]))
