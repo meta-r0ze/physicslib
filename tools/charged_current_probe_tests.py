@@ -43,6 +43,14 @@ def test_current():
         for col in zip(*t):
             assert isclose(reflected + sum(16*abs(z)**2 for z in col), incident)
         print('13,23 probes', probe(x, 0), probe(y, 1), 'moduli', abs(t[0][2]), abs(t[1][2]))
+    # No small-transfer bound from a fixed axis: full exchange fits too.
+    full = gate(0, 2, 0, 1)
+    assert probe(full, 0) == (.5, .5, 1)
+    # Keep incident power and reserve fixed, vary mismatch.
+    for r in (0, .3, .6):
+        s, l = 1-r, 1+r
+        assert incident*r*r <= reflected
+        assert isclose(4*s*l/(s+l)**2, 1-r*r)
     # Rephase an input eigenvector. Every ray and probability is unchanged.
     alt = [[z*(1j if j == 0 else 1) for j, z in enumerate(row)] for row in a]
     for i in range(3):
