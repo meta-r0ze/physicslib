@@ -52,7 +52,7 @@ theorem direct_iff (g : Fin 3) : direct g ↔ g = 0 := by
   rw [direct, ← not_or, ReferenceClassHop.touches_reference_class, not_ne_iff]
 
 /-- The untagged glued root alone cannot address this event. -/
-theorem no_root_only_direct_address (read : GluedRegister.Wt × GluedRegister.Wt → Bool)
+theorem no_root_only_direct_address (read : E8Action.GluedRegister.Wt × E8Action.GluedRegister.Wt → Bool)
     (correct : ∀ g c a, read (encode g c a) = true ↔ direct g) : False := by
   let c : Channels := .inl (0, 0)
   let d : Channels := .inr (.inl (0, 0))
@@ -96,7 +96,7 @@ theorem flip_light (r s : Record) (g : Fin 3) (hg : g ≠ 0) (c : Channels) (a :
 
 theorem flip_encoded (c : Channels) (a : Fin 8) (r : Record) (hc : ProtocolInventory.active c = false) :
     let w := (controlledFlip r ((0, c, a), r)).1
-    encode w.1 w.2.1 w.2.2 = GluedRegister.runCrossing (encode 0 c a) := by
+    encode w.1 w.2.1 w.2.2 = E8Action.GluedRegister.runCrossing (encode 0 c a) := by
   simp [controlledFlip, direct_iff, runCrossing_encode 0 c a hc]
 
 /-- The word on the two occupied banks implements the recorded endpoint permutation. -/

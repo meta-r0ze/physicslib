@@ -9,7 +9,7 @@ The library wall rule puts a generation-`g` channel in internal class
 `ControlledGluedRegister.wallClass g (active c)`. `ChannelPlacement.channelE8`
 is the placement for the reference generation `g = 0`
 (`ChannelPlacement.libraryIndex_channelKey`). Generation `g`'s placement is
-the certified internal triality (`GluedRegister.triality`, order three,
+the certified internal triality (`E8Action.GluedRegister.triality`, order three,
 moving each carrier class to the next) applied `g` times to the channel
 coordinates (`channelE8Gen`).
 

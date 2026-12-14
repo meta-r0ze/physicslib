@@ -5,7 +5,7 @@ import E8Substrate.E8Values
 /-!
 # Receiver sites are clock readings
 
-`ClockRing` proves that a `+1` root step is `finRotate 43` on the clock
+`E8Action.ClockRing` proves that a `+1` root step is `finRotate 43` on the clock
 reading. `RingReceiver` runs its two streams on `Fin Δ` by `streamShift` of
 `finRotate`. This module identifies the two: a lattice point `z` has receiver
 site `site z = clockReading z`, the ring size is `Δ = 43`, forward tick roots
@@ -36,7 +36,7 @@ theorem ring_size : (43 : ℕ) = E8Substrate.E8Values.Delta :=
 /-- A forward tick root advances the receiver site. -/
 theorem site_add_forward (f z : V) (hf : clockReading f = 1) :
     site (z + f) = finRotate 43 (site z) :=
-  ClockRing.plus_step_rotates z f hf
+  E8Action.ClockRing.plus_step_rotates z f hf
 
 /-- A backward tick root retreats the receiver site. -/
 theorem site_add_backward (b z : V) (hb : clockReading b = -1) :
@@ -44,7 +44,7 @@ theorem site_add_backward (b z : V) (hb : clockReading b = -1) :
   have hneg : clockReading (-b) = 1 := by
     rw [clockReading_neg, hb]
     norm_num
-  have h := ClockRing.plus_step_rotates (z + b) (-b) hneg
+  have h := E8Action.ClockRing.plus_step_rotates (z + b) (-b) hneg
   have hz : (z + b) + (-b) = z := by abel
   rw [hz] at h
   have h' := congrArg (finRotate 43).symm h.symm

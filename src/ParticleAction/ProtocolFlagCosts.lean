@@ -148,7 +148,7 @@ noncomputable section
 namespace ParticleAction.ProtocolFlagCosts
 
 open E8Constants.PacketGaugeActions ProtocolInventory
-open ControlledGluedRegister GluedRegister
+open ControlledGluedRegister E8Action.GluedRegister
 
 theorem same_active_colour_orbit : ∀ c d : Channels, active c = true → active d = true →
     (baseProtocol c = baseProtocol d ↔ ∃ a b : Fin 3, permuteColour a b c = d) := by

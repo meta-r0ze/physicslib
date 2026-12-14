@@ -28,7 +28,7 @@ def axisIndex (c : E8Constants.PacketGaugeActions.Channels) : Fin 4 :=
   ⟨axis c, by unfold axis; have := (labelIndex c).isLt; omega⟩
 
 /-- Doubled-coordinate vector `sign * 2 e_axis`, aligned with
-`GluedRegister.carrier 0` (even sign positive, odd sign negative). -/
+`E8Action.GluedRegister.carrier 0` (even sign positive, odd sign negative). -/
 def vectorCoord (c : E8Constants.PacketGaugeActions.Channels) : Fin 4 → ℤ :=
   fun i => if i = axisIndex c then (if signBit c then -2 else 2) else 0
 

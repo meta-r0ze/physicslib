@@ -24,7 +24,7 @@ dynamical rule.
 
 namespace ParticleAction.ControlledGluedRegister
 
-open GluedRegister ProtocolInventory E8Constants.PacketGaugeActions
+open E8Action.GluedRegister ProtocolInventory E8Constants.PacketGaugeActions
 
 /-- The signed axis in the vector frame, with axis zero reserved for leptons. -/
 def labelIndex : Channels → Fin 8

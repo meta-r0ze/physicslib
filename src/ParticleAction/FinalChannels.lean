@@ -3,11 +3,11 @@ import ParticleAction.SubstrateFinalStates
 /-!
 # Final channels of a charged-current event, from the register
 
-In the register reading (OVERVIEW, "Protocol register"; `GluedRegister`) a protocol is a wire mode
+In the register reading (OVERVIEW, "Protocol register"; `E8Action.GluedRegister`) a protocol is a wire mode
 tensored with a label, a carrier of the other `D₄` factor. In the vector frame a label is an axis and
 a sign: axis `0` is the lepton axis, axes `1, 2, 3` are the colours, and the
 sign is the doublet. The weak event acts on the label as its antipode, which keeps the axis and flips
-the sign (`GluedRegister.neg_class`, `neg_ne`); on the wire mode it acts as the native charged current
+the sign (`E8Action.GluedRegister.neg_class`, `neg_ne`); on the wire mode it acts as the native charged current
 (`E8Action.NativeExternal.native_current`). The label's charge is its base protocol's
 (`ParticleAction.ProtocolInventory.BaseProtocol.charge`).
 

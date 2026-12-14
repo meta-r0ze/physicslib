@@ -13,7 +13,7 @@ import E8Constants.ExchangeAxis
 an internal/reference carrier. It is not the spacetime coordinate zero in
 `AlignedSpinLift.clifford`. In the existing internal embedding all four
 spacetime chart coordinates vanish (`internal_spacetime_zero`). This does
-not assert zero `ClockRing.clockReading` on arbitrary lattice vectors:
+not assert zero `E8Action.ClockRing.clockReading` on arbitrary lattice vectors:
 `ClockAxis.clock_is_coordinate_zero` is restricted to the aligned root walk.
 A map from a generation-changing carrier to a spacetime motion is still needed.
 

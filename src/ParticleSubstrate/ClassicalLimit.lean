@@ -271,11 +271,11 @@ theorem clock_line_reflection (a : ℤ) :
   rw [ClockSymmetry.reversing_neg,neg_smul]
 
 /-- On the actual 43-state clock reading this is exactly cyclic negation. -/
-theorem clock_site_reflection (z : ClockRing.V) :
+theorem clock_site_reflection (z : E8Action.ClockRing.V) :
     ClockSites.site (ClockSymmetry.reversingWeyl.val z) = -ClockSites.site z := by
   rw [ClockSymmetry.reversing_neg]
-  change ClockRing.toFin (ClockRing.clockReading (-z)) = -ClockRing.toFin (ClockRing.clockReading z)
-  rw [ClockRing.clockReading_neg]
+  change E8Action.ClockRing.toFin (E8Action.ClockRing.clockReading (-z)) = -E8Action.ClockRing.toFin (E8Action.ClockRing.clockReading z)
+  rw [E8Action.ClockRing.clockReading_neg]
   rfl
 
 def reflect {n : ℕ} [NeZero n] (s : State n) : State n :=

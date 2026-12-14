@@ -14,7 +14,7 @@ schedules. Its clock period alone imposes no heavy-flip cadence.
 noncomputable section
 namespace ParticleAction.HeavyFlipNativeBoundary
 
-open HeavyFlipControl ControlledGluedRegister GluedRegister
+open HeavyFlipControl ControlledGluedRegister E8Action.GluedRegister
 open E8Action E8Substrate.Lattices
 open E8Constants.PacketGaugeActions
 open Matrix

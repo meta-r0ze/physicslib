@@ -220,7 +220,7 @@ theorem displacement_split : splitCounts 0 = (1,2,18,12) ∧
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-/-- Clock readings here are the actual ClockRing readings of spacetime sums. -/
+/-- Clock readings here are the actual E8Action.ClockRing readings of spacetime sums. -/
 theorem clock_projection_certificate : ∀ g : Fin 3, ∀ z ∈ displacements g,
     E8Substrate.Lattices.pairing z E8Substrate.ClockPlane.cv = 0 ∧
       4 * E8Substrate.Lattices.pairing z E8Substrate.ClockPlane.cu = -(∑ i, epsilon2 z i) ∧

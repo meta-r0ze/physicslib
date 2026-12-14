@@ -32,7 +32,7 @@ KA overview; they cannot be imported into this earlier library.
 -/
 noncomputable section
 namespace ParticleSubstrate.LineCount
-open Matrix E8Action E8Substrate E8Substrate.E8Values ClockRing E8Action.ClockAlignment
+open Matrix E8Action E8Substrate E8Substrate.E8Values E8Action.ClockRing E8Action.ClockAlignment
 
 private theorem capacity_pos : 0 < capacityTerm baseline := by
   norm_num [capacityTerm,baseline]

@@ -26,7 +26,7 @@ def seed : Fin 4 → ℂ := Pi.single 0 1
 
 theorem triality_balances_seed : trialityMatrix *ᵥ seed = ElectricFourPortRecord.bank 1 1 := by
   ext i
-  fin_cases i <;> norm_num [trialityMatrix, GluedRegister.M, seed, ElectricFourPortRecord.bank]
+  fin_cases i <;> norm_num [trialityMatrix, E8Action.GluedRegister.M, seed, ElectricFourPortRecord.bank]
 
 theorem triality_returns_seed :
     trialityMatrix *ᵥ (trialityMatrix *ᵥ ElectricFourPortRecord.bank 1 1) = seed := by
@@ -88,22 +88,22 @@ def companionTransport (wall : Bool) :
 private theorem companion_vector (wall : Bool)
     (v : Carrier (ControlledGluedRegister.wallClass 0 (!wall))) :
     vector (companionTransport wall v) =
-      if wall then GluedRegister.triality (vector v)
-      else GluedRegister.triality (GluedRegister.triality (vector v)) := by
+      if wall then E8Action.GluedRegister.triality (vector v)
+      else E8Action.GluedRegister.triality (E8Action.GluedRegister.triality (vector v)) := by
   cases wall
   · change vector (carrierTriality 0 (carrierTriality 2 v)) =
-      GluedRegister.triality (GluedRegister.triality (vector v))
+      E8Action.GluedRegister.triality (E8Action.GluedRegister.triality (vector v))
     exact (carrierTriality_vector 0 (carrierTriality 2 v)).trans
-      (congrArg GluedRegister.triality (carrierTriality_vector 2 v))
+      (congrArg E8Action.GluedRegister.triality (carrierTriality_vector 2 v))
   · exact carrierTriality_vector 1 v
 
 set_option maxRecDepth 4096 in
 private theorem reverse_diagonal_root : ∀ a : Fin 8,
-    let w := GluedRegister.carrier 2 a
+    let w := E8Action.GluedRegister.carrier 2 a
     (HeavyCrossingCost.word true).foldl
-      (fun p r => GluedRegister.reflectPair (HeavyCrossingCost.rootPair r) p) (w, w) =
-      (GluedRegister.triality (GluedRegister.triality w),
-        GluedRegister.triality (GluedRegister.triality w)) := by
+      (fun p r => E8Action.GluedRegister.reflectPair (HeavyCrossingCost.rootPair r) p) (w, w) =
+      (E8Action.GluedRegister.triality (E8Action.GluedRegister.triality w),
+        E8Action.GluedRegister.triality (E8Action.GluedRegister.triality w)) := by
   decide +kernel
 
 /-- The companion uses the opposite six-root word from the live root.
@@ -111,18 +111,18 @@ The diagonal code realizes its endpoint update in either direction. -/
 theorem companion_transport_roots (wall : Bool)
     (v : Carrier (ControlledGluedRegister.wallClass 0 (!wall))) :
     (HeavyCrossingCost.word (!wall)).foldl
-      (fun p r => GluedRegister.reflectPair (HeavyCrossingCost.rootPair r) p)
+      (fun p r => E8Action.GluedRegister.reflectPair (HeavyCrossingCost.rootPair r) p)
       (diagonalRoot v) = diagonalRoot (companionTransport wall v) := by
   cases wall
   · change Carrier 2 at v
     obtain ⟨a, ha⟩ := carrier_is_glued 2 v
     have hv : vector (companionTransport false v) =
-        GluedRegister.triality (GluedRegister.triality (vector v)) := companion_vector false v
+        E8Action.GluedRegister.triality (E8Action.GluedRegister.triality (vector v)) := companion_vector false v
     calc
-      _ = let w := GluedRegister.triality (GluedRegister.triality (vector v))
+      _ = let w := E8Action.GluedRegister.triality (E8Action.GluedRegister.triality (vector v))
           (w, w) := by
         change (HeavyCrossingCost.word true).foldl
-          (fun p r => GluedRegister.reflectPair (HeavyCrossingCost.rootPair r) p)
+          (fun p r => E8Action.GluedRegister.reflectPair (HeavyCrossingCost.rootPair r) p)
           (vector v, vector v) = _
         rw [ha]
         exact reverse_diagonal_root a
@@ -186,7 +186,7 @@ theorem written_port_ready_iff (wall : Bool) (port : Fin 4) :
         have h1 := congrFun h (1 : Fin 4)
         have h2 := congrFun h (2 : Fin 4)
         have h3 := congrFun h (3 : Fin 4)
-        norm_num [advanceCoordinates, trialityMatrix, GluedRegister.M, mulVec, dotProduct,
+        norm_num [advanceCoordinates, trialityMatrix, E8Action.GluedRegister.M, mulVec, dotProduct,
           Fin.sum_univ_four, ElectricFourPortRecord.bank, Pi.single_apply] at *
   · rintro ⟨rfl, rfl⟩
     exact triality_balances_seed

@@ -50,7 +50,7 @@ vanish, or that all possible states are invariant.
 -/
 noncomputable section
 namespace ParticleSubstrate.SectorDisturbance
-open Matrix ClockRing E8Action.ClockAlignment ClockSymmetry E8Action
+open Matrix E8Action.ClockRing E8Action.ClockAlignment ClockSymmetry E8Action
 
 /-- The existing native value-change account vanishes on a uniform field. -/
 theorem uniform_reference_changes_zero {X A : Type*} [Fintype X] [DecidableEq X]

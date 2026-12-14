@@ -115,7 +115,7 @@ keeps the machine upstream of E8Constants and packet transport.
 
 ## Areas
 
-The native crossing entry points are `GluedRegister.crossing_word_glued` and
+The native crossing entry points are `E8Action.GluedRegister.crossing_word_glued` and
 `CarrierTriality.glued_triality_step`. See the
 [transport overview](OVERVIEW.md) for their role in a node handoff.
 

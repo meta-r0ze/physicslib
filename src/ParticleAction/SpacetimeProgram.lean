@@ -80,8 +80,8 @@ theorem no_fixed_spatial_root : ∀ r ∈ E8Action.ClockAlignment.spacetimeRoots
 
 /-- One primitive spacetime root per tick, with no extra firing rule. -/
 structure RootExecution where
-  position : ℕ → ClockRing.V
-  event : ℕ → {r : ClockRing.V // r ∈ E8Action.ClockAlignment.spacetimeRoots}
+  position : ℕ → E8Action.ClockRing.V
+  event : ℕ → {r : E8Action.ClockRing.V // r ∈ E8Action.ClockAlignment.spacetimeRoots}
   next : ∀ t, position (t+1) = position t + (event t).val
 
 /-- Already one tick cannot remain on a fixed spatial clock line. -/
@@ -90,25 +90,25 @@ theorem execution_changes_space (p : RootExecution) (t : ℕ) :
        ClockSymmetry.chart (p.position (t+1)) 2 = ClockSymmetry.chart (p.position t) 2 ∧
        ClockSymmetry.chart (p.position (t+1)) 3 = ClockSymmetry.chart (p.position t) 3) := by
   intro h
-  have ha (z w : ClockRing.V) : ClockSymmetry.chart (z+w) =
+  have ha (z w : E8Action.ClockRing.V) : ClockSymmetry.chart (z+w) =
       ClockSymmetry.chart z + ClockSymmetry.chart w := Matrix.mulVec_add _ _ _
   rw [p.next t, ha] at h
   apply no_fixed_spatial_root (p.event t).val (p.event t).property
   exact ⟨by simpa using h.1, by simpa using h.2.1, by simpa using h.2.2⟩
 
 /-- The full allowed displacement words retain the exact upstream step set. -/
-def rootReachable (ticks : ℕ) : Set ClockRing.V :=
-  {z | ∃ w : List ClockRing.V, w.length = ticks ∧
+def rootReachable (ticks : ℕ) : Set E8Action.ClockRing.V :=
+  {z | ∃ w : List E8Action.ClockRing.V, w.length = ticks ∧
     (∀ r ∈ w, r ∈ E8Action.ClockAlignment.spacetimeRoots) ∧ w.sum = z}
 
 /-- A finite enumeration of that set, suitable for small certified horizons. -/
-def rootReachableFinset : ℕ → Finset ClockRing.V
+def rootReachableFinset : ℕ → Finset E8Action.ClockRing.V
   | 0 => {0}
   | t + 1 => (E8Action.ClockAlignment.spacetimeRoots.toFinset ×ˢ rootReachableFinset t).image
       (fun q => q.1 + q.2)
 
 /-- The enumerator is exactly the upstream word-reachability definition. -/
-theorem mem_rootReachableFinset (t : ℕ) (z : ClockRing.V) :
+theorem mem_rootReachableFinset (t : ℕ) (z : E8Action.ClockRing.V) :
     z ∈ rootReachableFinset t ↔ z ∈ rootReachable t := by
   induction t generalizing z with
   | zero => simp [rootReachableFinset, rootReachable]
@@ -131,7 +131,7 @@ theorem mem_rootReachableFinset (t : ℕ) (z : ClockRing.V) :
 
 /-- Restrict to the first supplied number of spatial chart axes.
 This restricts every step, not only its endpoint. -/
-def directionRoots (directions : ℕ) : List ClockRing.V :=
+def directionRoots (directions : ℕ) : List E8Action.ClockRing.V :=
   E8Action.ClockAlignment.spacetimeRoots.filter fun r =>
     ∀ i : Fin 3, directions ≤ i.val → ClockSymmetry.chart r ⟨i.val+1, by omega⟩ = 0
 

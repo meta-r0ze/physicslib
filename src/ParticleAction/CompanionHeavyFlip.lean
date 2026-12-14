@@ -14,7 +14,7 @@ supplied. This is the endpoint word on the encoded states.
 
 namespace ParticleAction.CompanionHeavyFlip
 
-open ControlledGluedRegister GluedRegister HeavyFlipControl
+open ControlledGluedRegister E8Action.GluedRegister HeavyFlipControl
 open E8Constants.PacketGaugeActions
 
 abbrev State := (Wt × Wt) × Wt

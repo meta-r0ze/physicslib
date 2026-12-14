@@ -386,7 +386,7 @@ theorem typed_lazy_zero (c : Fin 3) (t : RequirementTable.Ty) (ht : RightSpecies
 
 
 /-- Clifford sees only the spacetime projection. -/
-theorem clifford_internal_zero (z : ClockRing.V) (hz : ClockSymmetry.sectorProjection z=0) :
+theorem clifford_internal_zero (z : E8Action.ClockRing.V) (hz : ClockSymmetry.sectorProjection z=0) :
  AlignedSpinLift.clifford z=0 := by
  have h0 := congrFun hz 0
  have h5 := congrFun hz 5
@@ -401,7 +401,7 @@ theorem clifford_internal_zero (z : ClockRing.V) (hz : ClockSymmetry.sectorProje
  simp [AlignedSpinLift.clifford,ClockSymmetry.chart,ClockSymmetry.chartMatrix,Matrix.mulVec,
   dotProduct,Fin.sum_univ_eight,Fin.sum_univ_three,z0,z5,z6,z7]
 
-theorem clifford_ignores_internal (x z : ClockRing.V) (hz : ClockSymmetry.sectorProjection z=0) :
+theorem clifford_ignores_internal (x z : E8Action.ClockRing.V) (hz : ClockSymmetry.sectorProjection z=0) :
  AlignedSpinLift.clifford (x+z)=AlignedSpinLift.clifford x := by
  rw [AlignedSpinLift.clifford_add,clifford_internal_zero z hz,add_zero]
 

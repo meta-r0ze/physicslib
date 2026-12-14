@@ -322,10 +322,10 @@ theorem nonzero_phase_needs_some_rate (a : Fin 3 → ℝ) (t : ℝ)
   simp [rateTotal,hn]
 
 /-- A genuine nontrivial lattice character, not an arbitrary list of root phases. -/
-def momentumCharacter (z : ClockRing.V) : ℂ :=
+def momentumCharacter (z : E8Action.ClockRing.V) : ℂ :=
   Complex.exp ((((Real.pi/2*(z 0 : ℝ)) : ℝ) : ℂ)*Complex.I)
 
-theorem momentum_character_add (x y : ClockRing.V) :
+theorem momentum_character_add (x y : E8Action.ClockRing.V) :
     momentumCharacter (x+y) = momentumCharacter x*momentumCharacter y := by
   unfold momentumCharacter
   rw [← Complex.exp_add]
@@ -333,7 +333,7 @@ theorem momentum_character_add (x y : ClockRing.V) :
   simp only [Pi.add_apply,Int.cast_add,Complex.ofReal_mul,Complex.ofReal_add]
   ring
 
-theorem momentum_character_unit (z : ClockRing.V) :
+theorem momentum_character_unit (z : E8Action.ClockRing.V) :
     momentumCharacter z*star (momentumCharacter z) = 1 := by
   unfold momentumCharacter
   rw [RCLike.star_def,← Complex.exp_conj,← Complex.exp_add]

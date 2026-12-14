@@ -24,7 +24,7 @@ matrix for each label.
 The diagonal glue in `E₈ = D₄ ⊕ D₄` supplies two carriers of the same class per
 glued root. Following `GenerationWalls`, wall T of generation `g` uses class
 `g + 1` and carries the amplitude in the first factor. Wall F uses class
-`g − 1` and exchanges the roles of the factors. `GluedRegister` verifies that
+`g − 1` and exchanges the roles of the factors. `E8Action.GluedRegister` verifies that
 triality followed by factor swap takes T to F, and certifies the six-reflection
 word on all 240 roots (`crossing_word_glued`, `crossing_word_pure`).
 
@@ -141,7 +141,7 @@ construction projects the existing neutral-degenerate Hamiltonian.
 noncomputable section
 namespace ParticleAction.GappedGluedCrossing
 
-open GluedRegister ControlledGluedRegister ProtocolInventory
+open E8Action.GluedRegister ControlledGluedRegister ProtocolInventory
 open E8Constants.PacketGaugeActions
 open E8Action Matrix
 open scoped Kronecker

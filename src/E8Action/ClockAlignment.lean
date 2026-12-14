@@ -4,13 +4,13 @@ import E8Action.Machine.ClockRing
 /-!
 # An aligned D4 and the clock signatures of the E8 glue cosets
 
-`ClockRing` defines the E8 roots and the clock reading. This module fixes one
+`E8Action.ClockRing` defines the E8 roots and the clock reading. This module fixes one
 aligned placement of a spacetime `D4`, proves the placement data, and certifies
 the clock signatures of the three `D4` glue cosets.
 
 The simple system used here is
 
-* `a`, `b`, `c`, `beta` from the base-13 codes of `ClockRing.ofCode`;
+* `a`, `b`, `c`, `beta` from the base-13 codes of `E8Action.ClockRing.ofCode`;
 * `b` is the central node: `<a,b> = <b,c> = <b,beta> = -1`, all other pairs
   orthogonal.
 

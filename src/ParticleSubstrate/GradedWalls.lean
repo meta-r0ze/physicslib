@@ -34,7 +34,7 @@ theorem cover_hamiltonian_covariant (p : PositiveCover) (K : Spin) (delta : ℝ)
 
 
 /-- Actual clock geometry, not just a freely renamed momentum matrix. -/
-theorem geometric_covariance (p : PositiveCover) (z : ClockRing.V) (delta : ℝ) :
+theorem geometric_covariance (p : PositiveCover) (z : E8Action.ClockRing.V) (delta : ℝ) :
     (gradedDoubled p).val * DomainWallSpectrum.H (clifford z) beta gamma delta =
       DomainWallSpectrum.H (clifford (p.val.1.val.val z)) beta gamma delta * (gradedDoubled p).val := by
   apply hamiltonian_covariant

@@ -46,7 +46,7 @@ balance under bounded backlog, not positive traffic. None is re-derived here.
 -/
 noncomputable section
 namespace ParticleSubstrate.GenerationClock
-open ClockRing E8Action.ClockAlignment ClockSymmetry
+open E8Action.ClockRing E8Action.ClockAlignment ClockSymmetry
 
 /- Existing nonzero discriminant keys, in EP's certified index order. -/
 
@@ -311,7 +311,7 @@ end ParticleSubstrate.GenerationClock
 
 noncomputable section
 namespace ParticleSubstrate.GenerationClock
-open ClockRing E8Action.ClockAlignment ClockSymmetry
+open E8Action.ClockRing E8Action.ClockAlignment ClockSymmetry
 
 /-- Suggested tier order only: it is not a particle/key identification. -/
 def tierKey (n : Fin 3) : E8Substrate.Generation := E8Substrate.Generation.key (n-1)

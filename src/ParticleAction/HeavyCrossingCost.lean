@@ -11,7 +11,7 @@ amplitude carriers proves a sign tie even for nonuniform same-pair weights.
 
 namespace ParticleAction.HeavyCrossingCost
 
-open ControlledGluedRegister GluedRegister
+open ControlledGluedRegister E8Action.GluedRegister
 open scoped BigOperators
 
 abbrev Point := Wt × Wt
