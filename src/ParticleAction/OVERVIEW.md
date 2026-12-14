@@ -447,3 +447,22 @@ the column record when at least one column projector moves. An occurrence
 moving several columns contributes its price once. Cursor movement alone
 does not count as a change to this observable. The full inventory retains
 any charged clock upkeep.
+
+## Passage action
+
+PassageAction.scheduled evaluates CommonResponse.bookedCapacity for a
+prepared column over any finite run of NodeCarrier. The pre-passage
+projector ρ and supplied local gate U give Tr((1−U)ρ(1−U)†)/4.
+No comparison equipment feeds a decision back into the part. Each
+preparation defines a different experiment. The sum over steps is
+sensitive to intermediate work even for a returning path.
+
+For a unitary basis probe j, basis_flag gives f = (1−Re Ujj)/2.
+escape proves the total Born weight outside j is 4f(1−f)−(Im Ujj)².
+This yields an upper bound without a phase convention. It does not
+identify a paid registration count. A fixed reference has zero flag.
+The one-reference complement remains the unitary block of NodeLaws.
+
+calendar evaluates the WeakField clock-squared reading on the constant
+calendar. bilinear exhausts dimension-at-most-four fermion bilinears
+under Operators' hypotheses. Neither result selects a particle field.
