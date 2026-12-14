@@ -67,7 +67,7 @@ host labels and does not automatically permit borrowing stationary slack for hos
 
 - Identify the admitted invariant joint carrier and observed coarse image; derive fibre
   preservation from local rules without allowing any part to consult the coarse coordinate.
-  On failure, determine the smallest adequate closed refinement and its physical capacity/
+  For reachable states beyond the full-product LocalSchedule test, determine the smallest adequate closed refinement and its physical capacity/
   tolerance. Future observation codes are a characterization, not free physical storage.
 - Supply actual primitive occurrence before/after states, local owners, prices and common
   clock. Read whole demand from only the local work moving the coarse coordinate, with no

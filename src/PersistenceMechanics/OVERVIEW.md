@@ -306,3 +306,9 @@ the current composite has no complete priced primitive inventory. Equal shifts o
 and demand leave reserve drift unchanged. The physical model/local-work identification
 therefore remains an explicit obligation; no independent whole bill is inferred or accepted
 as the physical interpretation of this constructor.
+
+## Scheduled local updates
+
+Execution.LocalSchedule.clocked closes a local register under a cursor and a
+family of individually lumpable actions. On a full product, compress_iff tests
+any cursor code by successor congruence and equality of observed actions.
