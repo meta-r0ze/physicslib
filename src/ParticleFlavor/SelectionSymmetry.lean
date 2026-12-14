@@ -1,4 +1,4 @@
-import ParticleFlavor.GenerationLink
+import ParticleAction.Flavor.GenerationLink
 
 /-!
 # A unique optimum must inherit the symmetries of its admissible cost
@@ -34,7 +34,7 @@ theorem unique_minimum_form (admissible : M → Prop) (cost : M → ℝ) (Y : M)
     (hcost : ∀ σ Z, cost (relabel σ Z) = cost Z)
     (hmin : UniqueMinimum admissible cost Y) :
     ∀ i j, Y i j = if i=j then Y 0 0 else Y 0 1 :=
-  GenerationLink.invariant_form (unique_minimum_invariant admissible cost Y hadm hcost hmin)
+  ParticleAction.Flavor.GenerationLink.invariant_form (unique_minimum_invariant admissible cost Y hadm hcost hmin)
 
 /-- An explicit broken class symmetry rules out a unique minimum for such a cost. -/
 theorem broken_symmetry_not_unique (admissible : M → Prop) (cost : M → ℝ) (Y : M)

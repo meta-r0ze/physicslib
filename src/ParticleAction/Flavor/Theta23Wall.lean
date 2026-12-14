@@ -22,7 +22,7 @@ correlated with the generation readout; the wall asymmetry alone (and so the car
 alone) does not give it.
 -/
 
-namespace ParticleFlavor.Theta23Wall
+namespace ParticleAction.Flavor.Theta23Wall
 
 /-- Normalized asymmetry of two strengths. -/
 noncomputable def asym (a b : ℝ) : ℝ := (a - b) / (a + b)
@@ -46,4 +46,4 @@ theorem wall_only (wμ wτ G : ℝ) (hG : G ≠ 0) :
   unfold asym
   rw [← sub_mul, ← add_mul, mul_div_mul_right _ _ hG]
 
-end ParticleFlavor.Theta23Wall
+end ParticleAction.Flavor.Theta23Wall

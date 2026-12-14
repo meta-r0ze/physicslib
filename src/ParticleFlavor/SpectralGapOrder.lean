@@ -1,6 +1,6 @@
 import ParticleFlavor.TransferWorkLaw
 import E8Action.FlavorEvolution
-import ParticleFlavor.GenerationLink
+import ParticleAction.Flavor.GenerationLink
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 
@@ -36,9 +36,9 @@ measured angle is used.
 
 **Degeneracy makes a route free.** `degenerate_route_free`: equal energies give
 zero gap, hence `doublet_free` prices any weight on that pair at zero. Applied to
-the doubly degenerate light branch of `GenerationLink.sumzero_eigen`, the cost
+the doubly degenerate light branch of `ParticleAction.Flavor.GenerationLink.sumzero_eigen`, the cost
 side cannot separate the two members of a degenerate doublet —
-`GenerationLink.light_mixing_free` re-derived from the price.
+`ParticleAction.Flavor.GenerationLink.light_mixing_free` re-derived from the price.
 
 **The gaps are not three free numbers.** `gap_budget` writes their sum as a
 function of the two adjacent splittings alone; `gap_not_independent` proves two
@@ -53,7 +53,7 @@ needs is a theorem about the spectrum rather than a free choice.
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 namespace ParticleFlavor.SpectralGapOrder
-open Matrix RelativeFrameCost TransferWorkLaw GenerationLink
+open Matrix RelativeFrameCost TransferWorkLaw ParticleAction.Flavor.GenerationLink
 abbrev M := Matrix (Fin 3) (Fin 3) ℂ
 
 /-- The mass-basis eigenphase list of an energy assignment at tick `t`. -/
@@ -414,9 +414,9 @@ theorem price_ignores_aligned_pair (phase : Fin 3 → ℂ) (B : M) (i j : Fin 3)
   rw [h, zero_mul]
 
 /-- **The degenerate doublet route is free.** The symmetric link has a doubly
-degenerate light branch (`GenerationLink.sumzero_eigen`), so its internal gap is
+degenerate light branch (`ParticleAction.Flavor.GenerationLink.sumzero_eigen`), so its internal gap is
 zero and weight on that pair is unpriced. The cost side cannot separate the two
-members of a degenerate doublet — `GenerationLink.light_mixing_free` re-derived
+members of a degenerate doublet — `ParticleAction.Flavor.GenerationLink.light_mixing_free` re-derived
 from the price. -/
 theorem doublet_free (e : Fin 3 → ℝ) (t : ℝ) (hdeg : e 1 = e 2) (c s : ℝ) :
     frameCost (Matrix.diagonal (eigenphase e t)) (rot12 c s) = 0 := by

@@ -11,15 +11,15 @@ namespace ParticleFlavor.SixHundredCell
 
 open ParticleFlavor
 
-local notation "φ" => FlavorConstants.φ
+local notation "φ" => ParticleAction.Flavor.FlavorConstants.φ
 
 lemma phi_sq : φ ^ 2 = φ + 1 := by
-  unfold FlavorConstants.φ
+  unfold ParticleAction.Flavor.FlavorConstants.φ
   have h : (Real.sqrt 5) ^ 2 = 5 := Real.sq_sqrt (by norm_num)
   nlinarith
 
 lemma phi_pos : 0 < φ := by
-  unfold FlavorConstants.φ
+  unfold ParticleAction.Flavor.FlavorConstants.φ
   have h := Real.sqrt_nonneg 5
   linarith
 

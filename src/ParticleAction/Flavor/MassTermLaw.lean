@@ -50,7 +50,7 @@ The exclusions above are conditional on adopting that event contract.
 -/
 
 noncomputable section
-namespace ParticleFlavor.MassTermLaw
+namespace ParticleAction.Flavor.MassTermLaw
 open E8Constants
 
 /-- Hypercharge balance with `a` doublet and `b` conjugate insertions (`Y_H = 1`). -/
@@ -164,4 +164,4 @@ theorem allowed_roots_conserve_axis (r : E8Substrate.ChannelSymmetry.V4) (hr : r
     (E8Substrate.ChannelSymmetry.refl r y 0 ≠ 0) ↔ (y 0 ≠ 0) := by
   rw [colour_root_keeps_axis r hr y]
 
-end ParticleFlavor.MassTermLaw
+end ParticleAction.Flavor.MassTermLaw

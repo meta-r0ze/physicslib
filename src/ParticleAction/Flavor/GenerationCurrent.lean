@@ -30,7 +30,7 @@ CKM pattern (`|V_us|` large, `|V_ub|`, `|V_cb|` small). The mass composite (`Par
 generation change share the single-wall carrier, so masses and mixings share its amplitudes.
 -/
 
-namespace ParticleFlavor.GenerationCurrent
+namespace ParticleAction.Flavor.GenerationCurrent
 open E8Action
 open E8Action.GenerationSector GenerationOrientation
 
@@ -63,4 +63,4 @@ theorem edge_carrier : ∀ e : Fin 3 → E8Substrate.Glue, Good e → ∀ g v : 
     (e (g - 1) = e v ↔ g = v + 1) ∧ (g = v + 1 → g ≠ v ∧ g + 1 ≠ v) := by
   decide +kernel
 
-end ParticleFlavor.GenerationCurrent
+end ParticleAction.Flavor.GenerationCurrent

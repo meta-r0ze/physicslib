@@ -1,4 +1,4 @@
-import ParticleFlavor.ExchangeConventions
+import ParticleAction.Flavor.ExchangeConventions
 import E8Constants.OnShell
 import ParticleFlavor.GenerationBreaking
 import PersistenceMechanics.SelectionSymmetry
@@ -7,7 +7,7 @@ import PersistenceMechanics.SelectionSymmetry
 # A conditional reference-pair balance
 
 In omitted-class coordinates the reference exchange is
-ExchangeConventions.referenceOmittedExchange. A unique global minimizer of a
+ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange. A unique global minimizer of a
 cost invariant under this permutation is fixed by it: v1 = v2. Cost invariance
 and existence/uniqueness are hypotheses, not consequences of Closure. This
 permutation is NOT the raw clock exchange. Keeping both clock and reference
@@ -16,7 +16,7 @@ rays fixes all EP keys instead (TrialityWalk.reference_ray_fixes_generations).
 balanced_rows_of_reference_pair additionally takes a phased column relation
 to the supplied matrix rows. Calling those rows mu and tau, and taking the
 reference column as nu2, are application inputs. No physical key ordering is
-selected. ExchangeConventions.reference_transport gives the exact key pair.
+selected. ParticleAction.Flavor.ExchangeConventions.reference_transport gives the exact key pair.
 The canonical all-time single-frequency theorem is E8Constants.OnShell.
 
 column2_difference gives the standard-parameter balance equation; paper_on_rule
@@ -32,10 +32,10 @@ open Complex
 
 /-- **`Z₂`-invariant generation states are `(x, y, y)`.** -/
 theorem reference_omitted_invariant_iff (v : Fin 3 → ℂ) :
-    (∀ i, v (ExchangeConventions.referenceOmittedExchange i) = v i) ↔ v 1 = v 2 := by
+    (∀ i, v (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange i) = v i) ↔ v 1 = v 2 := by
   constructor
-  · intro h; have := h 2; simpa [ExchangeConventions.referenceOmittedExchange] using this
-  · intro h i; fin_cases i <;> simp [ExchangeConventions.referenceOmittedExchange,h, Equiv.swap_apply_of_ne_of_ne]
+  · intro h; have := h 2; simpa [ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange] using this
+  · intro h i; fin_cases i <;> simp [ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange,h, Equiv.swap_apply_of_ne_of_ne]
 
 /-- **The μ–τ balance is forced by Economy.** If the reference's generation state `v` is the
 unique least-cost state of a cost invariant under the residual `Z₂` (the generation swap
@@ -44,13 +44,13 @@ This reduces the "the residual `Z₂` acts on the reference" premise to invarian
 unique-minimizer (`PersistenceMechanics.SelectionSymmetry.unique_minimizer_fixed`) — a **discrete**
 symmetry. Invariance and uniqueness are explicit inputs, not derived here. -/
 theorem reference_omitted_pair_balance (cost : (Fin 3 → ℂ) → ℝ) (v : Fin 3 → ℂ)
-    (hcost : ∀ w : Fin 3 → ℂ, cost (fun i => w (ExchangeConventions.referenceOmittedExchange i)) = cost w)
+    (hcost : ∀ w : Fin 3 → ℂ, cost (fun i => w (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange i)) = cost w)
     (hmin : ∀ w, cost v ≤ cost w)
     (huniq : ∀ w, (∀ u, cost w ≤ cost u) → w = v) :
     v 1 = v 2 := by
-  have hfix : (fun i => v (ExchangeConventions.referenceOmittedExchange i)) = v :=
+  have hfix : (fun i => v (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange i)) = v :=
     PersistenceMechanics.SelectionSymmetry.unique_minimizer_fixed cost
-      (fun w : Fin 3 → ℂ => fun i => w (ExchangeConventions.referenceOmittedExchange i)) hcost v hmin huniq
+      (fun w : Fin 3 → ℂ => fun i => w (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange i)) hcost v hmin huniq
   exact (reference_omitted_invariant_iff v).mp (fun i => congrFun hfix i)
 
 /-- **The reference column is μ–τ balanced.** -/

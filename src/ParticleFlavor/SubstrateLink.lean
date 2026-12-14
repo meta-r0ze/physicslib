@@ -1,11 +1,11 @@
-import ParticleFlavor.GenerationLink
+import ParticleAction.Flavor.GenerationLink
 import ParticleFlavor.SpectralGapOrder
 import Mathlib.Tactic
 
 /-!
 # A link derived from the substrate, not postulated
 
-`GenerationLink` proved that an `S₃`-invariant link is `α·1 + β·(J − 1)` and
+`ParticleAction.Flavor.GenerationLink` proved that an `S₃`-invariant link is `α·1 + β·(J − 1)` and
 that its light branch is a degenerate doublet, but it took the link `Y` as a
 supplied matrix. This module **derives** the link from the substrate's own glue
 structure and shows the resulting spectrum is forced.
@@ -23,7 +23,7 @@ off-diagonal overlap is exactly one.
 
 **What it forces.**
 * `linkOverlap_eq_form` — it is literally the `α·1 + β·(J − 1)` form of
-  `GenerationLink.invariant_form` with `α = β = 1`, so it is `S₃`-invariant.
+  `ParticleAction.Flavor.GenerationLink.invariant_form` with `α = β = 1`, so it is `S₃`-invariant.
 * `linkOverlap_hermitian` — a real symmetric matrix, hence a valid wall link.
 * `linkOverlap_democratic_eigen` / `linkOverlap_sumzero_eigen` — its eigenvalues
   are `4` on `(1,1,1)` and `1` on the sum-zero plane, i.e. the **light branch is
@@ -31,7 +31,7 @@ off-diagonal overlap is exactly one.
 * `linkOverlap_light_spectrum_degenerate` — fed through the same eigenphase map
   the work law uses, the two light generations have equal energy and the light
   pair gap is zero. This is the substrate origin of `SpectralGapOrder.doublet_free`
-  and of `GenerationLink.light_mixing_free`.
+  and of `ParticleAction.Flavor.GenerationLink.light_mixing_free`.
 
 **What it does not do.** It does not split the degenerate doublet. Any actual
 light mass splitting, and hence the observed mixing, requires a breaking of this
@@ -43,7 +43,7 @@ symmetric case and shows the symmetric case cannot produce mixing.
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 namespace ParticleFlavor.SubstrateLink
-open Matrix GenerationLink SpectralGapOrder RelativeFrameCost
+open Matrix ParticleAction.Flavor.GenerationLink SpectralGapOrder RelativeFrameCost
 
 /-- **The substrate generation link**: the number of glue classes two generations
 share. Every entry is an intersection cardinality of substrate glue classes. -/
@@ -55,7 +55,7 @@ theorem linkOverlap_diag (i : Fin 3) : linkOverlap i i = 2 := by
   simp [linkOverlap, E8Action.GenerationEncoding.occupiedClasses]
 
 /-- Off-diagonal entries are one: two distinct generations share exactly one class
-(`GenerationLink.share_one`). -/
+(`ParticleAction.Flavor.GenerationLink.share_one`). -/
 theorem linkOverlap_offdiag {i j : Fin 3} (h : i ≠ j) : linkOverlap i j = 1 := by
   have := share_one i j h
   simp [linkOverlap, this]
@@ -76,7 +76,7 @@ theorem linkOverlap_invariant (σ : Equiv.Perm (Fin 3)) (i j : Fin 3) :
   · have h' : σ i ≠ σ j := fun e => h (σ.injective e)
     simp [h, h']
 
-/-- It matches `GenerationLink.invariant_form`'s conclusion with the concrete values. -/
+/-- It matches `ParticleAction.Flavor.GenerationLink.invariant_form`'s conclusion with the concrete values. -/
 theorem linkOverlap_eq_invariant_form :
     ∀ i j, linkOverlap i j = if i = j then linkOverlap 0 0 else linkOverlap 0 1 :=
   invariant_form linkOverlap_invariant

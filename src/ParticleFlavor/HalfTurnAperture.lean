@@ -1,4 +1,4 @@
-import ParticleFlavor.HalfTurnMixing
+import ParticleAction.Flavor.HalfTurnMixing
 import ParticleFlavor.KronSeries
 import ParticleFlavor.TransferGraph
 import E8Substrate.CapacityBarbier
@@ -9,7 +9,7 @@ import ParticleSubstrate.Interface
 
 The node-crossing paths use `π` as an impedance (a unit boundary, `VubSeriesPath`, `KronSeries`;
 the envelopes `env w = πw + χ` of the removed unbased envelope candidate; the node's capacity term `πΔ` in `Z_geo`). The
-in-cycle mixing needs `π/N` as an admittance (`HalfTurnMixing`). Both follow from Ohm's geometric
+in-cycle mixing needs `π/N` as an admittance (`ParticleAction.Flavor.HalfTurnMixing`). Both follow from Ohm's geometric
 law, conductance = aperture / length (`ohmic`), once it is said which way the transfer crosses the
 half-turn.
 
@@ -29,7 +29,7 @@ two generations; a lepton-axis mixing probability is a conductance, Landauer), t
 are `s₁₂ = π/14` (quark amplitude, direct coupling, no node to eliminate) and
 `sin²θ₁₂ = π/10` (lepton probability) (`in_cycle_quark`, `in_cycle_lepton`).
 
-This is the generator reading of `HalfTurnMixing`; the quark data exclude the finite rotation
+This is the generator reading of `ParticleAction.Flavor.HalfTurnMixing`; the quark data exclude the finite rotation
 `sin(π/14)`, so the solar value is `π/10 = 0.3142` (`PMNS.sineSquared 0`, `ConductionRule`).
 
 The `π` in both roles is one quantity, the measure of Barbier's half-turn of directions
@@ -79,13 +79,13 @@ theorem in_cycle_quark :
     ohmic (Real.pi / ((Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
       E8Constants.CarrierRepresentation.onLepton v = false).card +
         Fintype.card (E8Action.CarrierEvents.Carrier 1) : ℕ)) 1 = Real.pi / 14 := by
-  rw [HalfTurnMixing.quark_channels, channel_element]; norm_num
+  rw [ParticleAction.Flavor.HalfTurnMixing.quark_channels, channel_element]; norm_num
 
 theorem in_cycle_lepton :
     ohmic (Real.pi / ((Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
       E8Constants.CarrierRepresentation.onLepton v = true).card +
         Fintype.card (E8Action.CarrierEvents.Carrier 1) : ℕ)) 1 = Real.pi / 10 := by
-  rw [HalfTurnMixing.lepton_channels, channel_element]; norm_num
+  rw [ParticleAction.Flavor.HalfTurnMixing.lepton_channels, channel_element]; norm_num
 
 /-- **The aperture is Barbier's half-turn of directions.** `E8Substrate.Capacity.half_turn_split`
 writes an envelope's boundary as an integral over the half-turn `[0, π]` of directions; that

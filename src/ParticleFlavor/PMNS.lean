@@ -1,5 +1,5 @@
 import ParticleFlavor.CKMDressing
-import ParticleFlavor.FlavorConstants
+import ParticleAction.Flavor.FlavorConstants
 
 /-! The complete proposed Dirac-PMNS matrix, not only its four input numbers.
 The solar angle is the in-cycle share `π/10` over the ten type-preserving lepton channels
@@ -19,7 +19,7 @@ def sineSquared : Fin 3 → ℝ :=
 
 theorem sineSquared_range (j : Fin 3) : 0<sineSquared j ∧ sineSquared j<1 := by
   have hai := CKM.ai_bounds
-  have hp := FlavorConstants.pi_b
+  have hp := ParticleAction.Flavor.FlavorConstants.pi_b
   fin_cases j
   · change 0<Real.pi/10 ∧ Real.pi/10<1
     constructor <;> linarith [hp.1,hp.2]

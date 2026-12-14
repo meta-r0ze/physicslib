@@ -1,6 +1,6 @@
 import E8Substrate.E8Values
 import ParticleFlavor.CKM
-import ParticleFlavor.FlavorConstants
+import ParticleAction.Flavor.FlavorConstants
 import ParticleFlavor.PMNS
 
 /-!

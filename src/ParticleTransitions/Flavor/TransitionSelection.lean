@@ -12,7 +12,7 @@ Deriving that work from a physical update, and relating flux to an amplitude,
 are separate obligations. The squared-amplitude version has the same zero-flux
 unconstrained minimum. No particular flavor ratio is postulated here.
 -/
-namespace ParticleFlavor.TransitionSelection
+namespace ParticleTransitions.Flavor.TransitionSelection
 
 def dissipation (impedance mismatch flux : ℝ) : ℝ := impedance * mismatch * flux
 
@@ -49,4 +49,4 @@ theorem amplitude_zero_minimum (c K a : ℝ) (hc : 0 < c) (hK : 0 < K) :
     0 ≤ dissipation c K (a^2) ∧ (dissipation c K (a^2) = 0 ↔ a = 0) := by
   simpa only [sq_eq_zero_iff] using zero_flux_minimum c K (a^2) hc hK (sq_nonneg a)
 
-end ParticleFlavor.TransitionSelection
+end ParticleTransitions.Flavor.TransitionSelection

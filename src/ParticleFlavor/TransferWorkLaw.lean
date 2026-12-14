@@ -36,7 +36,7 @@ is exactly such an extremal frame.
 *angle*, is not fixed by minimization: `zero_weight_minimum` exhibits a
 price-minimal frame of price zero in any admissible family containing an aligned
 pair, exactly the zero-flux obstruction of
-`TransitionSelection.zero_flux_minimum`; and `weight_not_selected` shows the
+`ParticleTransitions.Flavor.TransitionSelection.zero_flux_minimum`; and `weight_not_selected` shows the
 price is blind to the sign of the transfer amplitude. A positive `W` must come
 from the persistence contract `GenerationPersistence.persistence_selects_balanced`
 together with a required transfer whose physical source is still open.
@@ -215,7 +215,7 @@ theorem plane_concentrates (c s : ℝ) :
 
 /-- **The zero-work obstruction survives.** In any admissible family containing
 an aligned pair of frames, price minimization selects a frame of price zero:
-exactly the zero-flux minimum of `TransitionSelection.zero_flux_minimum`. -/
+exactly the zero-flux minimum of `ParticleTransitions.Flavor.TransitionSelection.zero_flux_minimum`. -/
 theorem zero_weight_minimum (phase : Fin 3 → ℂ) (P : Set M)
     (halign : ∃ p q : Fin 3 → ℂ, diagonal p * diagonal q ∈ P) :
     ∃ C ∈ P, (∀ D ∈ P, frameCost (Matrix.diagonal phase) C ≤ frameCost (Matrix.diagonal phase) D) ∧

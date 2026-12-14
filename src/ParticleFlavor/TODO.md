@@ -50,21 +50,21 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
 - **The lepton 23 balance.** The lepton 23 entry is a balance, not a path: maximal `1/2 = 1/χ`
   (`PMNSGeometry.bareBisection`, the μ-τ balance of the sum rule `ReferenceFlavor.paper_on_rule`)
   plus a share `π/42`. Derive the balance, then the share (`42` reads as `2(ν + σ)` or `T − 1`;
-  a common wall multiplier cancels, `Theta23Wall.common_wall_cancels`). Lead (2026-12-10): the
-  observable is the μ–τ asymmetry `2 sin²θ₂₃ − 1 = π/21` (`Theta23Wall.asym_is_theta23`), a
+  a common wall multiplier cancels, `ParticleAction.Flavor.Theta23Wall.common_wall_cancels`). Lead (2026-12-10): the
+  observable is the μ–τ asymmetry `2 sin²θ₂₃ − 1 = π/21` (`ParticleAction.Flavor.Theta23Wall.asym_is_theta23`), a
   half-turn over `21` channels, the in-cycle share's form (`HalfTurnAperture`: the aperture is
   always the half-turn; a full turn over `T − 1` has no role in the library). So `21 = ν + σ` (the
   sector's carriers plus the `σ` directions a line part holds, `StrangeCarrier.lineFootprint`; the
   same `ν + σ` as PMAtoms `AlphaFinite.alphaCostScale`). Derive which channels a 23 transfer may use. The quark 23 has no balance (the second and third ParticleConstants rows are hierarchical).
   The balance's premise is reference-cost invariance: `ReferenceFlavor.reference_omitted_pair_balance`
   needs a cost invariant under the reference-omitted exchange `1 ↔ 2` (not a raw clock symmetry,
-  `ExchangeConventions.reference_not_raw_clock_orbit`). Lead (2026-12-11): that exchange swaps the
+  `ParticleAction.Flavor.ExchangeConventions.reference_not_raw_clock_orbit`). Lead (2026-12-11): that exchange swaps the
   two node-crossing classes and flips the wall (`TransferGraph.reference_omitted_exchange_flips_wall`),
   so it swaps a 2-leg class with a 1-leg class (ParticleAction `NodeBoundary.legs`). A probe that sees the wall
   (the charged current, `TransferGraph.three_types`) is not invariant: this is the quark hierarchy.
   A wall-blind probe sees the two crossings as one type (`TransferGraph.two_types_blind`), so its
   cost is invariant and the balance follows. Test: is the PMNS readout wall-blind?
-  Cheap test (2026-12-11), two facts that bear on it. (1) `Theta23Wall`: a common wall factor
+  Cheap test (2026-12-11), two facts that bear on it. (1) `ParticleAction.Flavor.Theta23Wall`: a common wall factor
   cancels (`common_wall_cancels`), so a wall-blind readout gives the bare `1/2`; the `π/21` share then
   needs wall overlaps that differ between the μ and τ readouts (`wall_only`). (2) The neutrino is the
   one protocol with a copy on one wall only (ParticleAction `ProtocolInventory.wall_inventory`: the static wall
@@ -75,7 +75,7 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
   shown: that the lepton transfer through the other-wall class has no legs, and the PMNS row/column
   map (Frames) that says which label states are μ and τ. Frames first: they decide the labels.
 - **Frames** (no longer blocked: the address tie is the wall-name convention, the glue steps are
-  `GenerationCurrent`, the family order is ParticleConstants `MassHop.ladder_order`). Whether the observed matrix is `J` or `U_uᴴ J U_d`
+  `ParticleAction.Flavor.GenerationCurrent`, the family order is ParticleConstants `MassHop.ladder_order`). Whether the observed matrix is `J` or `U_uᴴ J U_d`
   (`ReferenceSelection.invariant_cost_tie`, `NativeMassBasis.diagonalizes_link`); the wire's three
   coordinates as generation keys (`OtherWallFlipEvent`, `CyclicSeesaw`); the PMNS row/column map
   (`ReferenceFlavor.reference_omitted_pair_balance`, ParticleConstants `MassHop.ladder_order`). Tests so far:
@@ -106,7 +106,7 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
   for every modulus (`EventTransfer` docstring). Ruled-out routes are in the same docstring. The sign
   is a naming convention, not an open input (zoom-out 2026-12-10): swapping the wall names conjugates
   the flux, `J → −J` (`LinkFlux.flux_swapped`), and swaps the forward event with its conjugate (the
-  conjugate runs the other wall's way, `GenerationCurrent`), i.e. matter with antimatter. So `sign J`
+  conjugate runs the other wall's way, `ParticleAction.Flavor.GenerationCurrent`), i.e. matter with antimatter. So `sign J`
   only says which events are called matter; the positive branch names the reference wall's forward
   events matter, the same naming PMCosmology's baryon sign uses (`Downstream.pmJ_pos`). Open: apply
   the same removal booking to the lepton sector once the PMNS row/column map is fixed (Frames, above),
@@ -122,7 +122,7 @@ Each item names the ParticleAction work it waits on (ParticleAction TODO).
 
 - **Admission.** The event is an admitted transition with Born branch weights (`FlavorTransition`).
   Open: each label state's record as its ParticleAction catalogue mode; the companion update
-  (`InCycleEvent.selected_encode`); RingReceiver field identification (ParticleAction K2).
+  (`ParticleAction.Flavor.InCycleEvent.selected_encode`); RingReceiver field identification (ParticleAction K2).
 
 ## Downstream needs
 

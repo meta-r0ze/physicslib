@@ -47,6 +47,8 @@ import ParticleTransitions.TopWidth
 import ParticleTransitions.RecordNormalization
 import ParticleTransitions.Quadrature
 
+import ParticleTransitions.Flavor.TransitionSelection
+
 /-! Elementary-particle decays: the mass-free rate machinery (contact widths, phase factors,
 measures, survival law, transitions) and the widths on the Tier Ladder rows (registry, muon, tau
 leptonic). Sits above ParticleConstants and below ParticleFlavor. -/

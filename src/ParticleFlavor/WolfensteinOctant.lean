@@ -1,5 +1,5 @@
 import ParticleFlavor.FlavorInvariants
-import ParticleFlavor.FlavorConstants
+import ParticleAction.Flavor.FlavorConstants
 import Mathlib.Tactic
 
 /-!

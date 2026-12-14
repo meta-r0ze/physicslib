@@ -29,7 +29,7 @@ by two legs, lepton-axis states by one). The generator reading is fixed by the q
 derivation from the refresh is open (ParticleFlavor TODO).
 -/
 
-namespace ParticleFlavor.HalfTurnMixing
+namespace ParticleAction.Flavor.HalfTurnMixing
 open E8Action.CarrierEvents E8Constants.CarrierRepresentation
 
 theorem spinor_on_no_axis :
@@ -44,4 +44,4 @@ theorem lepton_channels :
     (Finset.univ.filter fun v : V => onLepton v = true).card + Fintype.card (Carrier 1) = 10 := by
   rw [lepton_axis_split.2, carrier_card]
 
-end ParticleFlavor.HalfTurnMixing
+end ParticleAction.Flavor.HalfTurnMixing

@@ -9,7 +9,7 @@ squared residual from any single real frequency. This is algebra, independent
 of the substrate, measured parameters, or a proposed flavor-selection cost.
 -/
 
-namespace ParticleFlavor.SpectralVariance
+namespace ParticleAction.Flavor.SpectralVariance
 
 def mean (w energy : Fin 3 → ℝ) : ℝ := ∑ i, w i * energy i
 
@@ -75,4 +75,4 @@ theorem zero_iff_constant (w energy : Fin 3 → ℝ) (hw : ∀ i, 0 < w i) (f : 
   · intro h
     simp [residual, h]
 
-end ParticleFlavor.SpectralVariance
+end ParticleAction.Flavor.SpectralVariance

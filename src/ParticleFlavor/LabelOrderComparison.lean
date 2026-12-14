@@ -1,12 +1,12 @@
 import E8Action.OrderComparison
 import ParticleFlavor.ReferenceSelection
-import ParticleFlavor.LabelResponseSelection
+import ParticleAction.Flavor.LabelResponseSelection
 import ParticleFlavor.NativeFlavorPropagation
 
 /-!
 # A joint-sector comparison can observe relative flavor mixing
 
-The separate uniform comparisons in `LabelResponseSelection` see only
+The separate uniform comparisons in `ParticleAction.Flavor.LabelResponseSelection` see only
 individual spectra. Compare the two evolution orders instead, using Paper II's
 existing reversible comparison readout. The exact finite response depends on
 noncommutation, so it can distinguish relative frames without choosing unequal

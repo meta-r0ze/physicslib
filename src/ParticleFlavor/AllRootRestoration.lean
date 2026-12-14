@@ -1,6 +1,6 @@
 import ParticleFlavor.ReferenceSafeRestoration
 import ParticleSubstrate.Interface
-import ParticleFlavor.TransitionSelection
+import ParticleTransitions.Flavor.TransitionSelection
 
 /-!
 # Restoration using every reference-preserving D4 root
@@ -215,14 +215,14 @@ theorem required_flux (a : Fin 3) (word : List (Fin 6)) (hw : Restores a word)
 theorem minimum_density (a : Fin 3) (c K period : ℝ) (hc : 0 < c) (hK : 0 < K)
     (ht : 0 < period) :
     IsLeast {d : ℝ | ∃ word, Restores a word ∧
-      TransitionSelection.dissipation c K (price a 1 word / period)=d} (c*K/period) := by
-  have he : TransitionSelection.dissipation c K (price a 1 [1,0] / period)=c*K/period := by
-    simp [TransitionSelection.dissipation,price_formula]
+      ParticleTransitions.Flavor.TransitionSelection.dissipation c K (price a 1 word / period)=d} (c*K/period) := by
+  have he : ParticleTransitions.Flavor.TransitionSelection.dissipation c K (price a 1 [1,0] / period)=c*K/period := by
+    simp [ParticleTransitions.Flavor.TransitionSelection.dissipation,price_formula]
     ring
   constructor
   · exact ⟨[1,0],two_repairs a,he⟩
   · rintro d ⟨word,hw,rfl⟩
-    have hb := (TransitionSelection.strict_flux c K hc hK).monotone (required_flux a word hw period ht)
-    simpa only [TransitionSelection.dissipation,mul_one_div] using hb
+    have hb := (ParticleTransitions.Flavor.TransitionSelection.strict_flux c K hc hK).monotone (required_flux a word hw period ht)
+    simpa only [ParticleTransitions.Flavor.TransitionSelection.dissipation,mul_one_div] using hb
 
 end ParticleFlavor.AllRootRestoration

@@ -31,7 +31,7 @@ models directly. No measured number enters the source derivations.
 
 **Readout names.** The CKM/PMNS names are comparison labels. No wall gap
 fixes the physical generation order. The (2,0,1) omitted-class transport is
-certified in ExchangeConventions, but the mass-ordered key map waits on the
+certified in ParticleAction.Flavor.ExchangeConventions, but the mass-ordered key map waits on the
 selected sector spectra. No e8p readout value is changed by this distinction.
 -/
 

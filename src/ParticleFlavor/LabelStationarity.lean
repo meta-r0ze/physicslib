@@ -1,5 +1,5 @@
 import ParticleFlavor.ReferenceSpectrum
-import ParticleFlavor.SpectralVariance
+import ParticleAction.Flavor.SpectralVariance
 import ParticleFlavor.MassMixing
 
 /-!
@@ -61,7 +61,7 @@ theorem physical_residual (U : M) (hU : U * Uᴴ = 1)
 
 theorem residual_eq (U : M) (hU : U * Uᴴ = 1)
     (energy : Fin 3 → ℝ) (a : Fin 3) (f : ℝ) :
-    residual U energy a f = SpectralVariance.residual (weights U a) energy f := by
+    residual U energy a f = ParticleAction.Flavor.SpectralVariance.residual (weights U a) energy f := by
   unfold residual
   rw [residual_coordinates U hU]
   apply Finset.sum_congr rfl
@@ -73,10 +73,10 @@ theorem residual_eq (U : M) (hU : U * Uᴴ = 1)
 /-- Exact minimum and its unique trial frequency, for any supplied unitary mixing. -/
 theorem minimum_residual (U : M) (hU : U * Uᴴ = 1)
     (energy : Fin 3 → ℝ) (a : Fin 3) (f : ℝ) :
-    residual U energy a f = SpectralVariance.variance (weights U a) energy +
-      (SpectralVariance.mean (weights U a) energy - f) ^ 2 := by
+    residual U energy a f = ParticleAction.Flavor.SpectralVariance.variance (weights U a) energy +
+      (ParticleAction.Flavor.SpectralVariance.mean (weights U a) energy - f) ^ 2 := by
   rw [residual_eq U hU]
-  exact SpectralVariance.residual_decomposition _ _ (weights_sum U hU a) f
+  exact ParticleAction.Flavor.SpectralVariance.residual_decomposition _ _ (weights_sum U hU a) f
 
 /-- Mixing between two split energies imposes a nonzero lower bound on stationarity error. -/
 theorem gap_lower_bound (U : M) (hU : U * Uᴴ = 1)
@@ -84,7 +84,7 @@ theorem gap_lower_bound (U : M) (hU : U * Uᴴ = 1)
     normSq (U a 0) * normSq (U a 1) * (energy 0 - energy 1) ^ 2 ≤
       residual U energy a f := by
   rw [residual_eq U hU]
-  exact SpectralVariance.gap_lower_bound _ _ (weights_sum U hU a)
+  exact ParticleAction.Flavor.SpectralVariance.gap_lower_bound _ _ (weights_sum U hU a)
     (fun i => normSq_nonneg _) f
 
 /-- For the supplied PMNS matrix, a split of energies 0 and 1 excludes zero residual
@@ -102,7 +102,7 @@ theorem pmns_residual_positive (energy : Fin 3 → ℝ) (hgap : energy 0 ≠ ene
 theorem pmns_zero_iff_constant (energy : Fin 3 → ℝ) (a : Fin 3) (f : ℝ) :
     residual PMNS.matrix energy a f = 0 ↔ ∀ i, energy i = f := by
   rw [residual_eq _ PMNS.rows]
-  exact SpectralVariance.zero_iff_constant _ _
+  exact ParticleAction.Flavor.SpectralVariance.zero_iff_constant _ _
     (fun i => normSq_pos.mpr (GenerationBreaking.pmns_all_nonzero a i)) f
 
 end ParticleFlavor.LabelStationarity

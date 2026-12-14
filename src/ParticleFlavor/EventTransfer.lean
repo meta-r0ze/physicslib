@@ -10,9 +10,9 @@ import PersistenceMechanics.EventCount
 A charged-current event changes the protocol (for example up into down). It acts on one wall, the
 reference's (`E8Action.WallChiralCurrent`, `E8Constants.CarrierActions.weak_chiral`), so it can also
 change the label state: on one wall every label change is one single-wall carrier plus one glue move,
-and the changes form a directed 3-cycle (`ParticleFlavor.GenerationCurrent`). On the reference's wall
+and the changes form a directed 3-cycle (`ParticleAction.Flavor.GenerationCurrent`). On the reference's wall
 (`false`, the wall of the reference background) the change `g → g − 1` uses a carrier of class
-`g + 1` (`ParticleFlavor.GenerationCurrent.shift_false_then_glue`).
+`g + 1` (`ParticleAction.Flavor.GenerationCurrent.shift_false_then_glue`).
 
 `J κ` is the label-change matrix of one event (rows: label after, columns: label before), with
 amplitude `1` for no change and `κ c` for the change that uses a carrier of class `c`.
@@ -31,7 +31,7 @@ vector-class carriers (`V = Carrier 0`): it reverses the sign of every carrier i
 sector (`refresh_moves_reference`) and fixes the other sector (`refresh_fixes_other`). It moves no
 spinor carrier, so the entries through classes `1` and `2` need the node. It does not supply the
 in-cycle entry either: a sign flip is a trivial-class glue move and keeps the label
-(`ParticleFlavor.RefreshLabel.refresh_keeps_label`); it exchanges doublet partners, the protocol change.
+(`ParticleAction.Flavor.RefreshLabel.refresh_keeps_label`); it exchanges doublet partners, the protocol change.
 Whether an event makes the class-`0` change at all is ParticleFlavor TODO (native event admission). `J κ` keeps `κ 0` as a
 free entry.
 

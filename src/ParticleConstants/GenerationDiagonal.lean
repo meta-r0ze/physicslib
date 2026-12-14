@@ -38,7 +38,7 @@ generation whose two mixings both cross the node (`E8Action.GenerationSector`,
 fixed here: the size of the node factor (the leg rule gives `α⁻¹` or `α^{−1/2}` and does not match
 the measured heavy/middle ratios, `ParticleFlavor/TODO.md`), and the split of the two light
 generations, which are degenerate at this order (their insertions are the two spinor classes; the
-weak wall distinguishes them, `ParticleFlavor.ExchangeChirality`).
+weak wall distinguishes them, `ParticleAction.Flavor.ExchangeChirality`).
 -/
 
 namespace ParticleConstants.GenerationDiagonal

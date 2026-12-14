@@ -1,5 +1,5 @@
 import ParticleFlavor.VubSeriesPath
-import ParticleFlavor.HalfTurnMixing
+import ParticleAction.Flavor.HalfTurnMixing
 import ParticleFlavor.TransferAmplitude
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Pi.Bounds

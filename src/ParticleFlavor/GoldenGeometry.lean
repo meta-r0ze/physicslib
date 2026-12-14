@@ -1,4 +1,4 @@
-import ParticleFlavor.FlavorConstants
+import ParticleAction.Flavor.FlavorConstants
 
 /-! **Geometric golden ratio.**
 
@@ -21,14 +21,14 @@ open ParticleFlavor
 
 /-- The positive pentagon-diagonal ratio is the golden ratio. -/
 theorem pentagon_ratio_eq_phi {d : ℝ} (hd : 1 < d) (h : d ^ 2 = 1 + d) :
-    d = FlavorConstants.φ := by
+    d = ParticleAction.Flavor.FlavorConstants.φ := by
   have hsq : (2 * d - 1) ^ 2 = 5 := by nlinarith
   have hpos : 0 < 2 * d - 1 := by linarith
   have hroot : 2 * d - 1 = Real.sqrt 5 := by
     calc
       2 * d - 1 = Real.sqrt ((2 * d - 1) ^ 2) := (Real.sqrt_sq hpos.le).symm
       _ = Real.sqrt 5 := by rw [hsq]
-  unfold FlavorConstants.φ
+  unfold ParticleAction.Flavor.FlavorConstants.φ
   linarith
 
 

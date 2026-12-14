@@ -30,7 +30,7 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unnecessarySeqFocus false
 namespace ParticleFlavor.LinkKronComparison
-open Matrix GenerationLink SubstrateLink
+open Matrix ParticleAction.Flavor.GenerationLink SubstrateLink
 
 /-! ## Picture A's link is the Gram matrix of the incidence -/
 

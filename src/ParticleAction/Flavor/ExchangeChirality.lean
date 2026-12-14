@@ -36,7 +36,7 @@ breaking, not an unbroken symmetry. How large the breaking is in each sector, an
 the node passage, are not derived here.
 -/
 
-namespace ParticleFlavor.ExchangeChirality
+namespace ParticleAction.Flavor.ExchangeChirality
 open E8Action.GenerationWalls
 
 theorem hop_class : ∀ g g' : Fin 3, g ≠ g' →
@@ -63,4 +63,4 @@ theorem swap_not_symmetry : ∀ v : Fin 3, ¬ ∀ g c : Fin 3, g ≠ c →
 theorem swap_with_exchange : ∀ v g c : Fin 3, g ≠ c →
     !side (swap v g) (swap v c) = side g c := by decide
 
-end ParticleFlavor.ExchangeChirality
+end ParticleAction.Flavor.ExchangeChirality

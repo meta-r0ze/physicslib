@@ -16,11 +16,11 @@ the other (`refresh_is_sign`, `refresh_fixes_other`).
 
 So the weak refresh changes the protocol (doublet position: up ↔ down, `ν ↔ e`) and never the
 label. In particular it does not supply `EventTransfer.J`'s in-cycle entry `κ₀` (labels `2 → 1`),
-which needs a single-wall shift by the nontrivial vector class (`ParticleFlavor.GenerationCurrent`). Where that
+which needs a single-wall shift by the nontrivial vector class (`ParticleAction.Flavor.GenerationCurrent`). Where that
 change comes from, if anywhere at the event level, is ParticleFlavor TODO (native event admission).
 -/
 
-namespace ParticleFlavor.RefreshLabel
+namespace ParticleAction.Flavor.RefreshLabel
 open E8Constants.CarrierActions E8Constants.CarrierRepresentation E8Action.GenerationSector
 
 /-- **The refresh is the sign exchange on the reference's sector.** -/
@@ -47,4 +47,4 @@ theorem refresh_keeps_label : ∀ b c : E8Substrate.Glue, IsGen b c →
 theorem refresh_not_label_change : ∀ b a : E8Substrate.Glue, a ≠ 0 → b + a ≠ -b :=
   E8Action.SignFlip.flip_not_label_change
 
-end ParticleFlavor.RefreshLabel
+end ParticleAction.Flavor.RefreshLabel

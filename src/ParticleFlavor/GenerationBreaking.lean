@@ -1,5 +1,5 @@
-import ParticleFlavor.ExchangeConventions
-import ParticleFlavor.GenerationLink
+import ParticleAction.Flavor.ExchangeConventions
+import ParticleAction.Flavor.GenerationLink
 import ParticleFlavor.PMNSIntervals
 
 /-!
@@ -26,7 +26,7 @@ open Matrix
 
 /-- **At most a `Z₂` fixes a class.** -/
 theorem stabilizer_of_fixed :
-    ∀ σ : Equiv.Perm (Fin 3), σ 0 = 0 → σ = 1 ∨ σ = ExchangeConventions.referenceOmittedExchange := by decide
+    ∀ σ : Equiv.Perm (Fin 3), σ 0 = 0 → σ = 1 ∨ σ = ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange := by decide
 
 /-- `flip` keeps the lepton axis. -/
 theorem flip_keeps_axis :
@@ -41,13 +41,13 @@ theorem hada_leaves_axis :
 variable {Y : Matrix (Fin 3) (Fin 3) ℂ}
 
 /-- **The `Z₂`-invariant form.** -/
-theorem z2_form (h : ∀ i j, Y (ExchangeConventions.referenceOmittedExchange i) (ExchangeConventions.referenceOmittedExchange j) = Y i j) :
+theorem z2_form (h : ∀ i j, Y (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange i) (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange j) = Y i j) :
     Y 1 1 = Y 2 2 ∧ Y 0 1 = Y 0 2 ∧ Y 1 0 = Y 2 0 ∧ Y 1 2 = Y 2 1 := by
   have a := h 2 2
   have b := h 0 2
   have c := h 2 0
   have d := h 2 1
-  simp [ExchangeConventions.referenceOmittedExchange,Equiv.swap_apply_of_ne_of_ne] at a b c d
+  simp [ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange,Equiv.swap_apply_of_ne_of_ne] at a b c d
   exact ⟨a, b, c, d⟩
 
 /-- The antisymmetric vector `(0, 1, −1)`. -/

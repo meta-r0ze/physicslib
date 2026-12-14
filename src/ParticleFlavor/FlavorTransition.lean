@@ -10,7 +10,7 @@ lands on one branch `j` per event with weight `|V_gj|²`, read by the node's rec
 (`ckm_branch_is_born`); the weights sum to one.
 
 Open: identify each label state's `LightParams` with its EP catalogue mode (EP owns the catalogue);
-the companion update of the in-cycle word (`InCycleEvent.selected_encode`).
+the companion update of the in-cycle word (`ParticleAction.Flavor.InCycleEvent.selected_encode`).
 -/
 
 noncomputable section

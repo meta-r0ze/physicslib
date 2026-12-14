@@ -1,4 +1,4 @@
-import ParticleFlavor.ExchangeConventions
+import ParticleAction.Flavor.ExchangeConventions
 import ParticleFlavor.LinkKronComparison
 import ParticleSubstrate.Interface
 
@@ -25,7 +25,7 @@ its wall (`legA`: `u` on one wall, `ū` on the other, moduli free):
 * `wall_swap_conj`, `flux_swapped`: exchanging the wall names (the other balanced convention of
   `GenerationWalls`) conjugates every leg, so the flux becomes `u⁶` and `J → −J`.
 * `reference_omitted_exchange_reverses_orientation`: the reference omitted-class swap (`1 ↔ 2` on generations and classes) maps every
-  leg to the other wall (the `v = 0` case of `ExchangeChirality.swap_reverses_side`). So a phase pattern invariant under the residual `Z₂` of
+  leg to the other wall (the `v = 0` case of `ParticleAction.Flavor.ExchangeChirality.swap_reverses_side`). So a phase pattern invariant under the residual `Z₂` of
   `GenerationBreaking` has flux equal to its conjugate, a real flux, and conserves CP.
 
 So: CP violation needs the incidence orientation, i.e. the `Z₂` broken by which wall is which;
@@ -129,7 +129,7 @@ theorem flux_swapped (m : Fin 3 → Fin 3 → ℝ) (u : ℂ) :
 A phase pattern invariant under it therefore has a real flux. -/
 theorem reference_omitted_exchange_reverses_orientation :
     ∀ g c : Fin 3, g ≠ c →
-      side (ExchangeConventions.referenceOmittedExchange g) (ExchangeConventions.referenceOmittedExchange c) = !side g c := by
+      side (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange g) (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange c) = !side g c := by
   decide
 
 /-! ## The real network's shared zero mode -/

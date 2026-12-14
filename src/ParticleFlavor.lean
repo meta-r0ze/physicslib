@@ -1,6 +1,6 @@
-import ParticleFlavor.GenerationCurrent
+import ParticleAction.Flavor.GenerationCurrent
 import ParticleFlavor.GenerationWeak
-import ParticleFlavor.ExchangeConventions
+import ParticleAction.Flavor.ExchangeConventions
 import ParticleFlavor.Mixing
 import ParticleFlavor.CKM
 import ParticleFlavor.FlavorInvariants
@@ -8,7 +8,7 @@ import ParticleFlavor.CKMDressing
 import ParticleFlavor.CKMClosure
 import ParticleFlavor.Wolfenstein
 import ParticleFlavor.WolfensteinBar
-import ParticleFlavor.FlavorConstants
+import ParticleAction.Flavor.FlavorConstants
 import ParticleFlavor.GoldenGeometry
 import ParticleFlavor.SixHundredCell
 import ParticleFlavor.PMNSGeometry
@@ -29,13 +29,13 @@ import ParticleFlavor.TriangleGamma
 
 import ParticleFlavor.PMNSIntervals
 
-import ParticleFlavor.MassTermLaw
-import ParticleFlavor.GenerationLink
+import ParticleAction.Flavor.MassTermLaw
+import ParticleAction.Flavor.GenerationLink
 import ParticleFlavor.GenerationBreaking
 import ParticleFlavor.GenerationPersistence
 import ParticleFlavor.ReferenceFlavor
 import ParticleFlavor.ReferenceSpectrum
-import ParticleFlavor.SpectralVariance
+import ParticleAction.Flavor.SpectralVariance
 import ParticleFlavor.LabelStationarity
 
 import ParticleFlavor.NativeFlavorCurrent
@@ -45,9 +45,9 @@ import ParticleFlavor.LightFlavorPreparation
 
 import ParticleFlavor.ReferenceSelection
 import ParticleFlavor.NativeReferenceFreedom
-import ParticleFlavor.LabelResponseSelection
+import ParticleAction.Flavor.LabelResponseSelection
 import ParticleFlavor.SelectionSymmetry
-import ParticleFlavor.TransitionSelection
+import ParticleTransitions.Flavor.TransitionSelection
 import ParticleFlavor.LabelOrderComparison
 import ParticleFlavor.ReferenceSafeRestoration
 import ParticleFlavor.RootRepairSelection
@@ -63,14 +63,14 @@ import ParticleFlavor.FlavorCoherence
 import ParticleFlavor.WolfensteinOctant
 import ParticleFlavor.CabibboDressing
 import E8Constants.ExchangeAxis
-import ParticleFlavor.ExchangeChirality
+import ParticleAction.Flavor.ExchangeChirality
 import ParticleFlavor.TransferGraph
 import E8Action.ReferenceRouting
 import ParticleFlavor.OrientationDoublet
 import ParticleFlavor.EventTransfer
 import ParticleFlavor.FlavorTransition
-import ParticleFlavor.RefreshLabel
-import ParticleFlavor.InCycleEvent
+import ParticleAction.Flavor.RefreshLabel
+import ParticleAction.Flavor.InCycleEvent
 import ParticleFlavor.TransferAmplitude
 import ParticleFlavor.ConductionRule
 import ParticleFlavor.InclusiveWidth
@@ -78,17 +78,17 @@ import E8Action.NodeElimination
 import ParticleFlavor.DressingChannels
 import ParticleFlavor.DressingEvent
 import ParticleFlavor.DressingInheritance
-import ParticleFlavor.HalfTurnMixing
+import ParticleAction.Flavor.HalfTurnMixing
 import ParticleFlavor.VubSeriesPath
 import ParticleFlavor.PromotionPath
 import ParticleFlavor.KronSeries
 import ParticleFlavor.HalfTurnAperture
-import ParticleFlavor.Theta23Wall
+import ParticleAction.Flavor.Theta23Wall
 import ParticleFlavor.TransferAmount
 import ParticleFlavor.LinkKronComparison
 import ParticleFlavor.LinkFlux
 import ParticleFlavor.ThirdGenerationMixing
-import ParticleFlavor.TickPlacement
+import ParticleAction.Flavor.TickPlacement
 import ParticleFlavor.WeakCurrentBridge
 import ParticleFlavor.FalsifiablePredictions
 import ParticleFlavor.Downstream

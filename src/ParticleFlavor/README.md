@@ -4,3 +4,5 @@ Flavor here is a generation-label change in a charged-current event between entr
 
 Generation ownership and upstream/downstream failure lookup are in the
 [Generation chain](OVERVIEW.md#generation-chain) table.
+
+Flavor is being split into ParticleAction/Flavor (mixing, currents, node passages) and ParticleTransitions/Flavor (event rates); see tools/flavor_split_report.md.

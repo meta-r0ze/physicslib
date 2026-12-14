@@ -719,7 +719,7 @@ def Key.leanFormula : Key → String
   | .lSubstrate => "↑E8Substrate.E8Values.substrateLoad"
   | .nSites => "↑E8Substrate.E8Values.N"
   | .rm => "↑E8Substrate.E8Values.RM"
-  | .pm3J => "ParticleFlavor.FlavorConstants.φ ^ 2 * (2 * (172 - 5) / (32 ^ 3 * 5 * 172)) * (171 / 172)"
+  | .pm3J => "ParticleAction.Flavor.FlavorConstants.φ ^ 2 * (2 * (172 - 5) / (32 ^ 3 * 5 * 172)) * (171 / 172)"
   | .cabibbo => "Real.pi / 14"
   | .msOverMd => "ParticleConstants.RowTemplate.strangeRow / ParticleConstants.RowTemplate.downRow"
   | .msOverMud => "ParticleConstants.RowTemplate.strangeRow / ((ParticleConstants.RowTemplate.upRow + ParticleConstants.RowTemplate.downRow) / 2)"

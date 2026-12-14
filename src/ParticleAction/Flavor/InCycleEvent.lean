@@ -13,7 +13,7 @@ record: the untagged glued root also encodes a static state in another
 generation. With a supplied wall tag the light-pair exchange can be isolated.
 -/
 
-namespace ParticleFlavor.InCycleEvent
+namespace ParticleAction.Flavor.InCycleEvent
 
 open E8Action.GluedRegister ParticleAction.ControlledGluedRegister
 open ParticleAction.ProtocolInventory E8Constants.PacketGaugeActions
@@ -171,4 +171,4 @@ theorem selected_twice (g : Fin 3) (c : Channels) (amp : Fin 8) :
     · simpa using hsecond 2
     · simpa using hsecond 1
 
-end ParticleFlavor.InCycleEvent
+end ParticleAction.Flavor.InCycleEvent

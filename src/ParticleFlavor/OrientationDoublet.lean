@@ -1,5 +1,5 @@
-import ParticleFlavor.ExchangeConventions
-import ParticleFlavor.InCycleEvent
+import ParticleAction.Flavor.ExchangeConventions
+import ParticleAction.Flavor.InCycleEvent
 import ParticleAction.RefreshMap
 import Mathlib.Tactic
 
@@ -48,15 +48,15 @@ theorem no_neutral_change : ∀ t f t' f' : Fin 3, t ≠ f → t' ≠ f' →
 /-- **The `s ↔ c` exchange reverses the orientation** of every two-wall pair, and relabels the
 generation by the same exchange. -/
 theorem reference_exchange_reverses : ∀ t f : Fin 3, t ≠ f →
-    orient (ExchangeConventions.referenceOmittedExchange t) (ExchangeConventions.referenceOmittedExchange f) = !orient t f ∧ gen (ExchangeConventions.referenceOmittedExchange t) (ExchangeConventions.referenceOmittedExchange f) = ExchangeConventions.referenceOmittedExchange (gen t f) := by
+    orient (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange t) (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange f) = !orient t f ∧ gen (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange t) (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange f) = ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange (gen t f) := by
   decide
 
 /-- **It maps one node edge onto the other with up and down exchanged**: the up state of generation
 `1` holding the reference's class on wall `F`, `(2, 0)`, goes to the down state of generation `2`
 holding it, `(1, 0)`; the edge `1 → 0` becomes the reverse of the edge `0 → 2`. -/
 theorem reference_exchange_node_edges :
-    (orient 2 0 = true ∧ gen 2 0 = 1) ∧ (orient (ExchangeConventions.referenceOmittedExchange 2) (ExchangeConventions.referenceOmittedExchange 0) = false ∧ gen (ExchangeConventions.referenceOmittedExchange 2) (ExchangeConventions.referenceOmittedExchange 0) = 2) ∧
-    (orient 2 1 = false ∧ gen 2 1 = 0) ∧ (orient (ExchangeConventions.referenceOmittedExchange 2) (ExchangeConventions.referenceOmittedExchange 1) = true ∧ gen (ExchangeConventions.referenceOmittedExchange 2) (ExchangeConventions.referenceOmittedExchange 1) = 0) := by
+    (orient 2 0 = true ∧ gen 2 0 = 1) ∧ (orient (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange 2) (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange 0) = false ∧ gen (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange 2) (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange 0) = 2) ∧
+    (orient 2 1 = false ∧ gen 2 1 = 0) ∧ (orient (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange 2) (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange 1) = true ∧ gen (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange 2) (ParticleAction.Flavor.ExchangeConventions.referenceOmittedExchange 1) = 0) := by
   decide
 
 open E8Action.GluedRegister ParticleAction.ControlledGluedRegister
@@ -97,12 +97,12 @@ theorem weak_classOrder_ne_swap (g : Fin 3) (c : Channels) :
 while preserving the live/companion orientation. -/
 theorem selected_inCycle_preserves_orientation (c : Channels) (amp : Fin 8)
     (hc : active c = true) :
-    InCycleEvent.runSelected true (encode 2 c amp) = encode 1 (flipWeak c) amp ∧
+    ParticleAction.Flavor.InCycleEvent.runSelected true (encode 2 c amp) = encode 1 (flipWeak c) amp ∧
     flipWeak c ≠ c ∧
     orient (classOrder 1 (flipWeak c)).1 (classOrder 1 (flipWeak c)).2 =
       orient (classOrder 2 c).1 (classOrder 2 c).2 := by
   refine ⟨?_, (ParticleAction.RefreshMap.moves_iff_active c).mpr hc, ?_⟩
-  · simpa [hc] using InCycleEvent.selected_encode 2 c amp
+  · simpa [hc] using ParticleAction.Flavor.InCycleEvent.selected_encode 2 c amp
   · simp only [classOrder_orientation, weak_active]
 
 end ParticleFlavor.OrientationDoublet

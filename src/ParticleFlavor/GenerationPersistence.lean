@@ -1,5 +1,5 @@
 import PersistenceMechanics.CapacityPartitioning
-import ParticleFlavor.GenerationLink
+import ParticleAction.Flavor.GenerationLink
 import Mathlib.Tactic
 
 set_option linter.unusedSectionVars false

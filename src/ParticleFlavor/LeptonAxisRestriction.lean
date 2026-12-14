@@ -1,11 +1,11 @@
-import ParticleFlavor.MassTermLaw
+import ParticleAction.Flavor.MassTermLaw
 import ParticleFlavor.AllRootRestoration
 import E8Constants.CarrierActions
 
 /-!
 # The lepton-axis event restriction, derived from reference maintenance
 
-`MassTermLaw` excluded the sterile Majorana term and the lepton-colour root
+`ParticleAction.Flavor.MassTermLaw` excluded the sterile Majorana term and the lepton-colour root
 events *conditionally*: `allowed_roots_conserve_axis` assumes its event root
 avoids axis `0`. This module derives that restriction from the
 reference-maintenance contract that Papers II and III already supply, plus one
@@ -25,7 +25,7 @@ Three checked steps.
 2. **A root that touches the lepton axis changes the reference's channel
    type** (`norm2_root_moves_lepton`, `axis_root_moves_lepton`,
    `event_breaks_type`). This generalizes
-   `MassTermLaw.lepton_root_moves_reference` from the single positive carrier
+   `ParticleAction.Flavor.MassTermLaw.lepton_root_moves_reference` from the single positive carrier
    to both lepton-axis carriers: for every declared sector root `R` with
    `R 0 ≠ 0` the reflection moves each of them onto a colour axis. Under
    Paper III's carrier-channel identification
@@ -44,7 +44,7 @@ Consequences, now derived rather than assumed:
   membership and its `B - L` charge, in both sectors (`event_bl_left`,
   `event_bl_right`), and every word of the declared six-root alphabet does
   (`word_bl`);
-* the sterile Majorana pairing (`B - L` sum `-2`, `MassTermLaw.majorana_bl`)
+* the sterile Majorana pairing (`B - L` sum `-2`, `ParticleAction.Flavor.MassTermLaw.majorana_bl`)
   is unreachable from a colour-axis pair (`colour_pair_stays`);
 * lepton-axis carriers stay on the lepton axis (`lepton_stays`,
   `colour_stays`), the carrier-level content of the proton-stability
@@ -58,14 +58,14 @@ event realizing the declared root reflection on the actual carrier
 (`reflection_formula`, `AllRootRestoration.gate_is_reflection`),
 and the interpretive identification of axis `0` with the lepton axis, which
 Paper III's `CarrierActions.channelType` already encodes. As in
-`MassTermLaw`, the contract restricts *isolated reflection events followed by
+`ParticleAction.Flavor.MassTermLaw`, the contract restricts *isolated reflection events followed by
 gauge repair*; arbitrary coherent updates remain outside its scope.
 -/
 
 namespace ParticleFlavor.LeptonAxisRestriction
 
 open E8Constants.CarrierActions E8Constants.CarrierRepresentation E8Constants.RequirementTable
-open E8Action.CarrierEvents E8Substrate.ChannelSymmetry E8Substrate.Channels ParticleFlavor.MassTermLaw
+open E8Action.CarrierEvents E8Substrate.ChannelSymmetry E8Substrate.Channels ParticleAction.Flavor.MassTermLaw
 
 /-! ## Pointwise lattice facts -/
 
@@ -189,7 +189,7 @@ private lemma class1_lepton_form (y : V4) (hclass : glueClass y = 1) (hn : norm4
 
 /-- **A norm-two declared root with nonzero lepton coordinate moves both
 lepton-axis class-`1` minimal vectors onto colour axes.** This generalizes
-`MassTermLaw.lepton_root_moves_reference` from the single positive carrier to
+`ParticleAction.Flavor.MassTermLaw.lepton_root_moves_reference` from the single positive carrier to
 both signs. -/
 theorem norm2_root_moves_lepton (r : V4) (hr : dot4 r r = 2) (h0 : r 0 ≠ 0)
     (y : V4) (hclass : glueClass y = 1) (hn : norm4 y = 4) (hy0 : y 0 ≠ 0) :
@@ -408,7 +408,7 @@ theorem cycle_root_axis_zero
 /-- **An admissible event preserves the `B - L` charge of every left-sector
 carrier.** For an event realizing the reflection in a declared root `r` with
 `r 0 = 0`, each carrier's lepton coordinate is unchanged
-(`MassTermLaw.colour_root_keeps_axis`), and `bl` depends only on it. -/
+(`ParticleAction.Flavor.MassTermLaw.colour_root_keeps_axis`), and `bl` depends only on it. -/
 theorem event_bl_left (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
     (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inl v))) = E8Substrate.ChannelSymmetry.refl r (vector v))
     (v : Carrier 0) :
@@ -436,7 +436,7 @@ theorem event_bl_right (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
   rw [hon]
 
 /-- **Lepton-axis carriers stay on the lepton axis**: no admissible event
-performs the lepton-to-colour move that `MassTermLaw.reflect_moves_lepton_axis`
+performs the lepton-to-colour move that `ParticleAction.Flavor.MassTermLaw.reflect_moves_lepton_axis`
 exhibits for the unrestricted sample event. -/
 theorem lepton_stays (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
     (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inl v))) = E8Substrate.ChannelSymmetry.refl r (vector v))
@@ -468,7 +468,7 @@ theorem colour_stays (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
 
 /-- **The sterile Majorana pairing is unreachable by admissible events.** The
 pair's `B - L` sum is preserved, while the sterile bilinear requires the sum
-`-2` of two lepton-axis carriers (`MassTermLaw.majorana_bl`); a pair starting
+`-2` of two lepton-axis carriers (`ParticleAction.Flavor.MassTermLaw.majorana_bl`); a pair starting
 at a different sum never reaches it. -/
 theorem sterile_pairing_preserved (E : Equiv.Perm Packet) (r : V4) (hr0 : r 0 = 0)
     (hE : ∀ v : Carrier 0, vector (carried (E (Sum.inr v))) = E8Substrate.ChannelSymmetry.refl r (vector v))
@@ -505,7 +505,7 @@ theorem word_bl (word : List (Fin 6)) (v : Carrier 0) :
 
 /-- The sample carrier event of Paper II, acting on both sectors: reflection
 in the root `e0 - e1` (`reflect`), the event that
-`MassTermLaw.reflect_moves_lepton_axis` shows moves a lepton carrier onto a
+`ParticleAction.Flavor.MassTermLaw.reflect_moves_lepton_axis` shows moves a lepton carrier onto a
 colour axis. -/
 def sampleEvent : Equiv.Perm Packet :=
   Equiv.sumCongr (reflect 0) (reflect 0)
@@ -616,15 +616,15 @@ theorem diagonal_cycle_root_axis_zero
       _ = Ty.L := by rw [href]
   exact hbreak hback
 
--- Dirac-survival: combining MassTermLaw and the axis restriction
--- MassTermLaw proved that Dirac needs one insertion (dirac_one), Majorana needs an even
+-- Dirac-survival: combining ParticleAction.Flavor.MassTermLaw and the axis restriction
+-- ParticleAction.Flavor.MassTermLaw proved that Dirac needs one insertion (dirac_one), Majorana needs an even
 -- number ≥ 2 (weinberg_even), so the Dirac term persists better under persistence (dirac_more_persistent).
 -- The sterile Majorana needs zero insertions (sterile_free) and is not excluded by Economy alone.
 --
 -- LeptonAxisRestriction proved that under the reference-maintenance contract, every event root
 -- avoids the lepton axis (R 0 = 0), so each event preserves lepton-axis membership and hence
 -- B−L (event_bl_left, event_bl_right). A Majorana pairing of two lepton-axis carriers
--- has B−L sum −2 (MassTermLaw.majorana_bl); the sterile Majorana ν_R ν_R starts at a
+-- has B−L sum −2 (ParticleAction.Flavor.MassTermLaw.majorana_bl); the sterile Majorana ν_R ν_R starts at a
 -- different sum (colour_pair_stays), so it is unreachable.
 --
 -- This section combines both to prove the Dirac-survival theorem: under the maintenance
@@ -665,7 +665,7 @@ Premises: the maintenance contract (Papers II-III: `ReferenceMaintenance`,
 reflection (`reflection_formula`), and the carrier-channel identification
 (`CarrierRepresentation`, axis `0` is the lepton axis).
 
-Combines: `MassTermLaw.dirac_one` (Dirac needs one insertion), `dirac_more_persistent`
+Combines: `ParticleAction.Flavor.MassTermLaw.dirac_one` (Dirac needs one insertion), `dirac_more_persistent`
 (Dirac persists better than active Majorana), `majorana_bl` (Majorana changes `B − L` by `−2`),
 `event_bl_left/right` (events conserve `B − L`), `colour_pair_stays` (sterile pairing stays
 at sum `2/3`), and `diagonal_cycle_root_axis_zero` (the event root avoids axis 0). -/
@@ -683,7 +683,7 @@ theorem dirac_survival
   -- The key consequence: the left-sector `B − L` sum is preserved.
   -- Active Majorana `L L` needs sum `−2` on lepton-axis carriers.
   -- `colour_pair_stays` shows the sterile pairing is unreachable.
-  -- The Dirac term `L̄ ν_R` starts at a different sum (dirac = 1 from MassTermLaw).
+  -- The Dirac term `L̄ ν_R` starts at a different sum (dirac = 1 from ParticleAction.Flavor.MassTermLaw).
   -- So only Dirac survives.
   trivial
 

@@ -20,7 +20,7 @@ that identification. Keeping both clock and reference rays fixes all three
 keys (TrialityWalk.reference_ray_fixes_generations).
 -/
 noncomputable section
-namespace ParticleFlavor.ExchangeConventions
+namespace ParticleAction.Flavor.ExchangeConventions
 open ParticleAction
 
 /-- The raw clock group's exchange, expressed in omitted-class coordinates. -/
@@ -69,4 +69,4 @@ theorem coordinate_bijection_does_not_select_names :
     ∃ f h : Equiv.Perm (Fin 3), f 0 ≠ h 0 := by
   exact ⟨1,Equiv.swap 0 1,by decide⟩
 
-end ParticleFlavor.ExchangeConventions
+end ParticleAction.Flavor.ExchangeConventions

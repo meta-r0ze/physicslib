@@ -430,7 +430,7 @@ shows closed injective updates cannot finitely prepare a stationary state.
   Built on it (generation-sector plan, done): `E8Action.GenerationOrientation` (the two encodings
   agree; `GenerationWalls`' index is the label with the orientation frozen), `ParticleConstants.GenerationDiagonal` (the
   diagonal mass is a composite: equal-class crossing plus a carrier of the label class),
-  `ParticleFlavor.GenerationCurrent` and `ParticleFlavor.GenerationWeak` (generation changes are a carrier plus a glue move; the
+  `ParticleAction.Flavor.GenerationCurrent` and `ParticleFlavor.GenerationWeak` (generation changes are a carrier plus a glue move; the
   weak vector carrier makes only the light-pair change), `GenerationParity` (within one convention
   the crossing link is one-directional, never Hermitian), and `E8Action.CyclicSeesaw` (the seesaw on
   that link: masses `δ²/|y_h|`, equal for a class-independent crossing; `det Y` the product of the
@@ -717,10 +717,10 @@ Run `./build.sh E8Action` and `./build.sh audit`. No Paper III–VI imports; per
 
 - **Carrier placement.** The light mass's right factor acts on the other wall's single-wall modes; the
   move between generations `h`, `h + 1` changes the class by `e h` (`ParticleConstants.GenerationDiagonal.single_wall_class`). This
-  fixes the placement (`DetunedWire.shift`). A 2026-11 "correction" that used `ParticleFlavor.GenerationCurrent`'s carrier
+  fixes the placement (`DetunedWire.shift`). A 2026-11 "correction" that used `ParticleAction.Flavor.GenerationCurrent`'s carrier
   `e (h − 1)` (a two-wall label change with a glue move on both walls) mixed two state spaces and was
   withdrawn along with the light-pair placement, GST relation, margins and second-ratio fits.
-- **The weak refresh keeps the label** (`SignFlip`; `ParticleFlavor.RefreshLabel`).
+- **The weak refresh keeps the label** (`SignFlip`; `ParticleAction.Flavor.RefreshLabel`).
 - **The wire's inputs, tested by persistence.** (a) One `δ_O` per wall: forced in size (one `β` event
   per wall; `β` is an involution on every class). Per class `β` fixes `0`, `4`, `0` of the `8` carriers
   (classes `0`, `1`, `2`), so the eigenbasis differs by class, not the magnitude. (b) `|κ(s)| = |κ(c)|`:

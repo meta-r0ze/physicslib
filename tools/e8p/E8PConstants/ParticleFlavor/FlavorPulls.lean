@@ -7,7 +7,7 @@ import ParticleSubstrate.Values
 The flavor values come from `ParticleFlavor.Values` (`vus`, `vcb`, `vub`, `pmnsSin2`, `q2`).
 The conditional serial rate ratios come from `ParticleSubstrate.Values`. The direct measurements
 come from PDG 2024 / NuFIT 6.0 (PMNS: normal ordering, IC19 without SK-atm; with SK-atm
-`θ₂₃` is in the lower octant, `0.470`, and the model value `0.575` is `6σ` above it). (`vub`/`vcb` carry the convention's names; ParticleFlavor.ExchangeConventions; physical family ordering is open.)
+`θ₂₃` is in the lower octant, `0.470`, and the model value `0.575` is `6σ` above it). (`vub`/`vcb` carry the convention's names; ParticleAction.Flavor.ExchangeConventions; physical family ordering is open.)
 -/
 
 noncomputable section

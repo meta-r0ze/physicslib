@@ -1,5 +1,5 @@
 import ParticleAction.NodeLaws
-import ParticleFlavor.FlavorConstants
+import ParticleAction.Flavor.FlavorConstants
 import E8Substrate.Impedance
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
@@ -390,12 +390,12 @@ theorem pm_jarlskog_matrix :
 
 /-! ## Paper III's separate proposal -/
 
-def pm3J : ℝ := FlavorConstants.φ^2 * (2*(172 - 5)/(32^3 * 5 * 172)) * (171/172)
+def pm3J : ℝ := ParticleAction.Flavor.FlavorConstants.φ^2 * (2*(172 - 5)/(32^3 * 5 * 172)) * (171/172)
 
 theorem pm3J_bounds : (3.0848e-5 : ℝ) < pm3J ∧ pm3J < 3.0850e-5 := by
   have h1 : (2.236067 : ℝ) < Real.sqrt 5 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
   have h2 : Real.sqrt 5 < (2.236068 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
-  unfold pm3J FlavorConstants.φ
+  unfold pm3J ParticleAction.Flavor.FlavorConstants.φ
   constructor <;> nlinarith [h1, h2]
 
 theorem papers_disagree : 1.016 * pmJ < pm3J := by

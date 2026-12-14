@@ -1,10 +1,10 @@
-import ParticleFlavor.GenerationCurrent
+import ParticleAction.Flavor.GenerationCurrent
 import E8Constants.CarrierRepresentation
 
 /-!
 # Which generation change the charged current's own carrier can make
 
-Step 4 of the generation sector, continued. `ParticleFlavor.GenerationCurrent`: within the convention, the change
+Step 4 of the generation sector, continued. `ParticleAction.Flavor.GenerationCurrent`: within the convention, the change
 `g → g + 1` on wall `true` is a single-wall carrier of class `g − 1` plus a glue move, and on wall
 `false` the change `g → g − 1` uses a carrier of class `g + 1`. Here the class indices are the actual
 ones (`E8Action.CarrierEvents.classLabel`, `E8Substrate.Channels.glueClass`): index `0` is the vector

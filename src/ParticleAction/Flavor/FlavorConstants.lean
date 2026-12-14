@@ -14,7 +14,7 @@ geometric Jarlskog comparison (`CKM.pm3J`); the solar angle no longer uses it (`
 -/
 
 noncomputable section
-namespace ParticleFlavor.FlavorConstants
+namespace ParticleAction.Flavor.FlavorConstants
 
 /-- The golden ratio; GoldenGeometry derives it from the positive pentagon ratio. -/
 def φ : ℝ := (1 + Real.sqrt 5) / 2
@@ -27,4 +27,4 @@ lemma sqrt5_b : (2.2360679 : ℝ) < Real.sqrt 5 ∧ Real.sqrt 5 < 2.2360680 := b
   have hn := Real.sqrt_nonneg 5
   constructor <;> nlinarith
 
-end ParticleFlavor.FlavorConstants
+end ParticleAction.Flavor.FlavorConstants

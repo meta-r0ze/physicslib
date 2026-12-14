@@ -7,7 +7,7 @@ import E8Action.GenerationSector
 A wall state sits in a glue class of `D₄*/D₄ = ZMod 2 × ZMod 2` (`GenerationSector`). Reversing the
 sign of a carrier, `x ↦ −x`, moves it by `−2x`, and `2x` lies in `D₄`: the move is in the trivial
 class. A label change, in contrast, is a single-wall shift by a nontrivial class
-(`GenerationSector.shift_keeps_iff`, `ParticleFlavor.GenerationCurrent`).
+(`GenerationSector.shift_keeps_iff`, `ParticleAction.Flavor.GenerationCurrent`).
 
 * `neg_class`: negation is the identity on glue classes (exponent `2`).
 * `flip_move_trivial`: the flip's displacement `−b − b` is the trivial class.
@@ -15,7 +15,7 @@ class. A label change, in contrast, is a single-wall shift by a nontrivial class
 * `flip_not_label_change`: no nontrivial shift `a` reproduces the flip's class, so a sign flip is
   never one of the label changes.
 
-Used by `ParticleFlavor.RefreshLabel`: the weak refresh is a sign flip of the reference's sector
+Used by `ParticleAction.Flavor.RefreshLabel`: the weak refresh is a sign flip of the reference's sector
 (`E8Constants.CarrierActions.weak`), so it changes the doublet position and keeps the label.
 -/
 

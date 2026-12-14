@@ -50,7 +50,7 @@ product of the leg phases alone. A crossing time or node energy, however large i
 enter the flux.
 -/
 
-namespace ParticleFlavor.TickPlacement
+namespace ParticleAction.Flavor.TickPlacement
 open Matrix
 
 variable {n : Type*} [Fintype n]
@@ -72,4 +72,4 @@ theorem node_denominator_real (t₁ t₂ : ℂ) (d : ℝ) :
     (starRingEnd ℂ) (t₁ * (starRingEnd ℂ) t₂ / d) = t₂ * (starRingEnd ℂ) t₁ / d := by
   rw [map_div₀, map_mul, Complex.conj_conj, Complex.conj_ofReal, mul_comm]
 
-end ParticleFlavor.TickPlacement
+end ParticleAction.Flavor.TickPlacement

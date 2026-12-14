@@ -9,8 +9,8 @@ import Mathlib.Tactic
 The five selection tests of Paper IV fail for one structural reason. Every
 readout used so far either divides the reference out completely
 (`ReferenceSelection.invariant_cost_tie`), sees only one sector's spectrum
-(`LabelResponseSelection.uniform_tie`), or is minimized at zero throughput
-(`TransitionSelection.zero_flux_minimum`). None of them can price one
+(`ParticleAction.Flavor.LabelResponseSelection.uniform_tie`), or is minimized at zero throughput
+(`ParticleTransitions.Flavor.TransitionSelection.zero_flux_minimum`). None of them can price one
 generation pair against another, so `SelectionSymmetry.unique_minimum_form`
 applies and any unique minimum of such a cost is `S₃`-invariant.
 
