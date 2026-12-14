@@ -32,3 +32,33 @@ theorem clocked (q : X → C) (localRule : ∀ t, Lumpable (act t) q) :
   exact Prod.ext rfl (localRule t x y (congrArg Prod.snd e))
 
 end PersistenceMechanics.ReversibleEncoding.LocalSchedule
+
+namespace PersistenceMechanics.ReversibleEncoding.LocalSchedule
+
+/-- On a prime cycle every deterministic clock quotient is faithful or constant.
+This concerns cursor-only codes, not encodings jointly dependent on the payload. -/
+theorem prime_clock {p : ℕ} [Fact p.Prime] {D : Type*} (code : ZMod p → D)
+    (succ : ∀ t u, code t = code u → code (t+1) = code (u+1))
+    (different : ∃ a b, code a ≠ code b) : Function.Injective code := by
+  intro t u e
+  by_contra h
+  have shift (n : ℕ) : code (t+n) = code (u+n) := by
+    induction n with
+    | zero => simpa using e
+    | succ n ih => simpa [add_assoc] using succ _ _ ih
+  have period (x : ZMod p) : code x = code (x+(u-t)) := by
+    have hs := shift (x-t).val
+    rw [ZMod.natCast_zmod_val, show t+(x-t) = x by abel,
+      show u+(x-t) = x+(u-t) by abel] at hs
+    exact hs
+  obtain ⟨a,b,hab⟩ := different
+  have multiples (n : ℕ) : code a = code (a+n*(u-t)) := by
+    induction n with
+    | zero => simp
+    | succ n ih => simpa [add_mul, add_assoc] using ih.trans (period (a+n*(u-t)))
+  apply hab
+  have hm := multiples ((b-a)/(u-t)).val
+  rwa [ZMod.natCast_zmod_val, div_mul_cancel₀ _ (sub_ne_zero.mpr (Ne.symm h)),
+    add_sub_cancel] at hm
+
+end PersistenceMechanics.ReversibleEncoding.LocalSchedule

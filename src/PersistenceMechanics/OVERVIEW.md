@@ -312,3 +312,5 @@ as the physical interpretation of this constructor.
 Execution.LocalSchedule.clocked closes a local register under a cursor and a
 family of individually lumpable actions. On a full product, compress_iff tests
 any cursor code by successor congruence and equality of observed actions.
+On a prime cycle, prime_clock proves every successor-compatible cursor code
+is constant or injective by propagating a collision around the additive group.
