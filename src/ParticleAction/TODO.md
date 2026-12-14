@@ -87,8 +87,8 @@ The implemented laws and stationary-part attachment are in OVERVIEW and
   Its strict comparison already works for unequal positive edge prices; clock symmetry
   does not supply arbitrary class permutations. Supply exact fixation for the vacuum-style
   reference; merely preserving a ray leaves an eigenphase in its block.
-- Construct any physical reference handoff/local-frame map between one-reference passages:
-  actual primitive word, owner, slot allocation and deadlines. Reference-preserving root repair
+- Identify the physical implementation of NodeFrame.handoff or derive a different frame contract with
+  an actual primitive word, owner, slot allocation and deadlines. Reference-preserving root repair
   is not automatically a reference-changing handoff. Book shared work once. Derive whether
   this contract breaks the two stream-naming families' tie.
 - Identify the physical program at the serviceTime slots in NodeCarrier.service_gate. Forward composition alone leaves

@@ -435,3 +435,9 @@ changes one input then no two clock positions can merge. A constant code
 would identify that instruction with an idle step, and 43 is prime.
 This says nothing about physical storage cost or a joint compression
 on a smaller reachable set.
+
+NodeFrame.transport and unique give the only relabelling that represents
+the same vector in the next supplied permutation frame. fixed and pair
+recover local reference fixation and the global two-gate product.
+same_axis_iff proves that carrying the zeroth component unchanged for
+all inputs works exactly when the two frames name the same global axis.

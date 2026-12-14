@@ -87,6 +87,7 @@ import ParticleAction.NodeBoundary
 import ParticleAction.NodeRecord
 import ParticleAction.NodeLaws
 import ParticleAction.NodeAction
+import ParticleAction.NodeFrame
 import ParticleAction.MaximinRefresh
 import ParticleAction.SectorBudget
 import ParticleAction.FlipReadPricing
