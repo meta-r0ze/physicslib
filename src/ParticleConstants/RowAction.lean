@@ -1,3 +1,4 @@
+import E8Action.MainTheorem
 import ParticleConstants.RowRecord
 
 /-! The charged-row action uses the canonical mode booking. The phase ledger
@@ -71,5 +72,31 @@ theorem line_action {k : ℕ} (q : Fin k → LightParams) (τ : ℝ) (T : ℕ) (
   intro i _
   rw [ModeRecord.mode_flag_value _ _ _ _ (light_mode _ _), ModeRecord.flag_eq_sin_sq]
   ring
+
+open Matrix E8Action.CommonResponse E8Action.HermitianTransport in
+/-- On any normalized occupied eigenmode with this dispersion, the
+quadratic coefficient is fixed, regardless of the generator off the mode. -/
+theorem kinetic_response {ι : Type} [Fintype ι] [DecidableEq ι]
+    {H : Matrix ι ι ℂ} (h : H.IsHermitian) (v : ι → ℂ) (hv : nsq v = 1)
+    (ε m t : ℝ) (mode : H *ᵥ v = (lightEnergy ε m : ℂ) • v) (ht : |t| ≤ radius h) :
+    |4 * stateFlag (transport h t) v - t^2 * (ε^2 + m^2)| ≤ coefficient h v * t^4 := by
+  have e := (E8Action.Main.hermitian_action_response h v hv t ht).2.2.2.2
+  rw [mode, ModeRecord.nsq_smul, Complex.normSq_ofReal, hv, mul_one, ← pow_two,
+    lightEnergy_sq] at e
+  unfold stateFlag
+  rw [show ∀ x : ℝ, 4 * (x / 4) = x from fun x => by ring]
+  exact e
+
+/-- Even at the same nonzero motion there is an interval of admissible
+mass parameters. This is a non-selection result, not a neutral row. -/
+theorem mass_family (m : ℝ) (hm : 0 < m) (hu : m ≤ 1) :
+    let q : LightParams := ⟨1,m,one_ne_zero,hm.ne'⟩
+    let r := (q.record ClockScale.recordTick.electronUnits ClockScale.recordTick.positive).model
+    Capacity r ∧ Margin r ∧ Map r ∧ Protocol r ∧ Toll r ∧ Governor r := by
+  apply (shell ⟨1,m,one_ne_zero,hm.ne'⟩).mpr
+  change (1 : ℝ)^2 ≤ (Real.pi * (E8Values.Delta : ℝ))^2 - m^2
+  rw [E8Values.Delta_eq]
+  push_cast
+  nlinarith [Real.pi_gt_three]
 
 end ParticleConstants.RowAction

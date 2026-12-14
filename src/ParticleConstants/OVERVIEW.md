@@ -222,3 +222,9 @@ on top of the resulting row. Arbitrary part parameters need not sum to
 the row mass. The whole still needs the persistence premise in
 muon_persists_iff or tau_persists_iff, and a physical passive realization
 before interpreting a supplied whole as a local execution.
+
+RowAction.kinetic_response gives the fourth-order error bound for every
+normalized eigenmode with the stated dispersion. Its quadratic displacement
+coefficient is ε² + m². RowAction.mass_family shows directly that all
+positive mass parameters up to one pass the same six tests at ε = 1.
+This counterfamily supplies no neutrino species identification.

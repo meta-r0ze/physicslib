@@ -14,7 +14,7 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 - **Neutrino rows.** No E8 mass row (`MassHop` reads the charged rows). Physics has only
   mass-squared differences and bounds; the substrate should give the rows (or show they are zero).
-  Blocks Decay's nearest cheaper final (`SectorStability.NearestGap`).
+  RowAction.mass_family shows why the moving pillars alone cannot select a mass. Blocks Decay's nearest cheaper final (`SectorStability.NearestGap`).
 
 - **u and d rows (tier 0).** Template rows (`row_u`, `row_d`, `downRow`; derivation in
   `LightPair`; e8p rows `ms_over_mud`, `mu_over_md`, `ms_over_md`). Open only: the stream map
