@@ -441,3 +441,9 @@ the same vector in the next supplied permutation frame. fixed and pair
 recover local reference fixation and the global two-gate product.
 same_axis_iff proves that carrying the zeroth component unchanged for
 all inputs works exactly when the two frames name the same global axis.
+
+NodeAction.carrier_work_by_owner classifies a paid occurrence as changing
+the column record when at least one column projector moves. An occurrence
+moving several columns contributes its price once. Cursor movement alone
+does not count as a change to this observable. The full inventory retains
+any charged clock upkeep.

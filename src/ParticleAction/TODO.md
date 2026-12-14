@@ -109,7 +109,7 @@ The implemented laws and stationary-part attachment are in OVERVIEW and
 - Identify paid primitive occurrences, intermediate states, owners, calibrated prices and
   clock, including stationary-reference maintenance. Prove their local composition realizes
   the admitted update and identify model demand with the rho-changing subtotal in
-  NodeAction.density_work_by_owner. A frozen reference payload supplies no repair inventory.
+  NodeAction.density_work_by_owner or the column subtotal in carrier_work_by_owner. A frozen reference payload supplies no repair inventory.
   A global phase is invisible to rho; identify any claimed absolute phase demand through an
   actual relative-reference readout, not by charging phase-only part upkeep again.
 - Relate physical reference handoffs to left passages on the cumulative column-projector

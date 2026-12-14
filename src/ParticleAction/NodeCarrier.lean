@@ -110,4 +110,3 @@ theorem linked : (node a binding interface read model trace).host.WholeLinked :=
     (local_rule a) read model trace
 
 end ParticleAction.NodeCarrier
-

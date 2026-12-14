@@ -1,6 +1,7 @@
 import PersistenceMechanics.OperationalBilling
 import PersistenceMechanics.TickRegistration
 import ParticleAction.NodeDensity
+import ParticleAction.NodeCarrier
 import ParticleAction.NodeLaws
 import ParticleAction.NodeInterface
 import ParticleAction.NodeBoundary
@@ -165,6 +166,28 @@ theorem density_work_by_owner {Op Account : Type*} [Fintype Op] [Fintype Account
   by_cases hp : DensityGrain.density (after op) = DensityGrain.density (before op)
   · simp [hp]
   · simp [hp]
+
+open Execution.CompositeExecution DensityGrain NodeCarrier in
+/-- One charge per occurrence even if several columns move. The local clock
+is scheduling metadata here. Its upkeep remains in the complete bill. -/
+theorem carrier_work_by_owner {Op Account : Type*} [Fintype Op] [Fintype Account]
+    [DecidableEq Account] (B : Cycle Op Account Delta)
+    (before after : Op → Register) :
+    (classifiedCycle B columnRays before after).accountWork true =
+      ∑ a : Account, ∑ op ∈ B.accountOps a,
+        if ∃ j, density ((after op).col j) ≠ density ((before op).col j)
+        then B.price op else 0 := by
+  classical
+  refine (coarse_work_by_local_owner B columnRays before after).trans ?_
+  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun op _ => ?_
+  by_cases h : columnRays (after op) = columnRays (before op)
+  · have same : ∀ j, density ((after op).col j) = density ((before op).col j) :=
+      fun j => congrFun h j
+    simp [h, same]
+  · have diff : ∃ j, density ((after op).col j) ≠ density ((before op).col j) := by
+      by_contra! same
+      exact h (funext same)
+    simp [h, diff]
 
 /-- Service-only ownership annotation: true is reference, false is remaining class service.
 This is not a claim that these exhaust the node's physical work. -/
