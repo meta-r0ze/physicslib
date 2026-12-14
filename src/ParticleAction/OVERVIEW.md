@@ -532,3 +532,12 @@ with phase requires additional evidence.
   an actual primitive word, owner, slot allocation and deadlines. Reference-preserving root repair
   is not automatically a reference-changing handoff. Book shared work once. Derive whether
   this contract breaks the two stream-naming families' tie.
+
+## Charged packet probe
+
+PacketCurrent.charged_entries evaluates PacketTraceForm.weakGen on the
+Paper II raising generator. Each active colour diagonal and the active
+lepton pair have coefficient one. The inactive blocks vanish. In fact
+PacketCurrent.vacancy_invisible proves that projecting away the static
+vacancy on both sides preserves every such weak generator. Dynamics
+before or after the vertex could still change an external overlap.
