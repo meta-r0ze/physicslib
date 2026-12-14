@@ -88,7 +88,7 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
   three lepton forms. For quarks it would put the in-cycle share on |Vcb|, which the data rule out.
   Open: is the quark readout's one-label shift derived (a property of the up–down pair, `U_uᴴ J U_d`),
   or a fitted naming? Review this first: by the ParticleConstants order the CKM names are the odd ones out.
-- **Lepton phase.** Derive a lepton event law or a different physical
+- **Lepton phase.** Derive a phase-sensitive event law with an oriented reference or a different physical
   modulus map. LeptonAction.removal_excluded rules out applying the same
   quark removal equation to the declared three lepton magnitudes, even
   after permuting them. A column relabelling that changes the magnitudes
@@ -108,7 +108,7 @@ Each item names the ParticleAction work it waits on (ParticleAction TODO).
 
 ## Downstream needs
 
-- Bound the glue (generation-changing) amplitudes once the event exists (ParticleAction
+- Derive the small glue flag or a bound on the complex diagonal deficit from the admitted local update. Bound the generation-changing amplitudes (ParticleAction
   `FootprintNoGo.generation_preserved_iff`); Decay needs the bound before inferring long lifetimes.
 - Derive μ → eγ suppression from the current, mixing and loop kernel (ParticleConstants `RowRecord.muonComposite`,
   `CompositeTransition`); `CatalogueSelection.radiative_template` gives no amplitude.

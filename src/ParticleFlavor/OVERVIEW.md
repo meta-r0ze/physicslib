@@ -332,3 +332,9 @@ different strengths. freedom fixes the node, output frame and incoming
 spectrum and still realizes any unitary current by varying the incoming
 link. This varies the link, not the eigenbasis of one fixed nondegenerate
 operator. The PMNS assignment therefore needs actual neutral projectors.
+
+ProbeLimits.flag_ambiguity gives the same flag and fixed axis with zero
+or complete transfer. ProbeLimits.conjugate_probe proves that conjugating
+the entire unitary preserves branch powers and ordinary diagonal flags
+while reversing the CP quartet. A phase-sensitive comparison needs a
+physical orientation standard.
