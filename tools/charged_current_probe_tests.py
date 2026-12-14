@@ -1,0 +1,63 @@
+"""Synthetic interface tests. No CKM or PMNS inputs."""
+from math import isclose
+
+
+def gate(i, j, a, b):
+    assert isclose(abs(a)**2 + abs(b)**2, 1)
+    u = [[int(r == c) for c in range(3)] for r in range(3)]
+    u[i][i], u[j][j] = a, a.conjugate()
+    u[i][j], u[j][i] = b, -b.conjugate()
+    return u
+
+
+def mul(a, b):
+    return [[sum(x*y for x, y in zip(row, col)) for col in zip(*b)] for row in a]
+
+
+def probe(u, j):
+    z = u[j][j]
+    f, g = (1-z.real)/2, (1-(-1j*z).real)/2
+    assert abs(complex(1-2*f, 1-2*g)-z) < 1e-12
+    escape = sum(abs(u[i][j])**2 for i in range(3) if i != j)
+    assert abs(escape - (4*f*(1-f)-z.imag**2)) < 1e-12
+    return f, g, escape
+
+
+def test_current():
+    incident, source, load = 25, 1, 4
+    reflected = incident*((load-source)/(load+source))**2
+    assert reflected == 9
+    # First crossing. Same flag and reference, different escape.
+    a = gate(0, 2, .6, .8)
+    phase = gate(0, 2, .6+.8j, 0)
+    assert probe(a, 0)[0] == probe(phase, 0)[0]
+    assert probe(phase, 0)[2] == 0
+    # Second crossing and ordered product. A preparatory 12 gate fixes e2.
+    b = gate(1, 2, 5/13, 12/13)
+    for x, y in ((a, b), (gate(0, 2, 5/13, 12/13), gate(1, 2, .6, .8)),
+                 (phase, gate(1, 2, .6, .8))):
+        t = mul(y, x)
+        p, q = probe(x, 0)[2], probe(y, 1)[2]
+        assert isclose(abs(t[0][2])**2, p)
+        assert isclose(abs(t[1][2])**2, (1-p)*q)
+        for col in zip(*t):
+            assert isclose(reflected + sum(16*abs(z)**2 for z in col), incident)
+        print('13,23 probes', probe(x, 0), probe(y, 1), 'moduli', abs(t[0][2]), abs(t[1][2]))
+    # Rephase an input eigenvector. Every ray and probability is unchanged.
+    alt = [[z*(1j if j == 0 else 1) for j, z in enumerate(row)] for row in a]
+    for i in range(3):
+        for j in range(3):
+            assert a[i][0]*a[j][0].conjugate() == alt[i][0]*alt[j][0].conjugate()
+    assert probe(a, 0) != probe(alt, 0)
+    # Active raising only. Removing the static neutral copy cannot change it.
+    for active in (False, True):
+        for static_copy in (False, True):
+            assert int(active)*int(active or static_copy) == int(active)
+    # Common scalar leaves normalized overlaps unchanged. Different frames need not.
+    for u in (a, gate(1, 2, .6, .8)):
+        m, t = abs(u[1][2])**2, abs(u[2][2])**2
+        assert isclose((m-t)/(m+t), (16*m-16*t)/(16*m+16*t))
+
+
+if __name__ == "__main__":
+    test_current()
