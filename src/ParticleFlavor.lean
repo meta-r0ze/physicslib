@@ -3,6 +3,7 @@ import ParticleFlavor.GenerationWeak
 import ParticleAction.Flavor.ExchangeConventions
 import ParticleFlavor.Mixing
 import ParticleFlavor.CKM
+import ParticleFlavor.ScheduledCKM
 import ParticleFlavor.FlavorInvariants
 import ParticleFlavor.CKMDressing
 import ParticleFlavor.CKMClosure

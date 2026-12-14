@@ -44,8 +44,8 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
   reference-class sequence along
   NodeLaws.serviceTime/service_successor: the current product acts with references 2,1,0,
   corresponding to transfer classes 0,1,2. The factor block-form identities do not select
-  that service map or chronological order. Derive the handoff/local-frame identification
-  between factors fixing different references. Keep reference selection's physical price and
+  that service map or chronological order. Derive the physical implementation of the frame change
+  between factors fixing different references (ScheduledCKM and NodeFrame). Keep reference selection's physical price and
   disturbance admissions separate from the proved conditional node law.
 - **The lepton 23 balance.** The lepton 23 entry is a balance, not a path: maximal `1/2 = 1/χ`
   (`PMNSGeometry.bareBisection`, the μ-τ balance of the sum rule `ReferenceFlavor.paper_on_rule`)

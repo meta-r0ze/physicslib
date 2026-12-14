@@ -273,3 +273,11 @@ facade exports need separation. No files or namespaces were moved.
 Both first-row readings remain visible downstream. `HadronTransitions.TauHadronic` reports
   `RtauUndressed`/`BeUndressed` (raw `vud`, `vus`) and `RtauDressed`/`BeDressed` (uniform `q`,
   `q² = 515/516`), neither canonical. Data pulls are in e8p (`tau_be_*`, `r_tau_*`, `tau_lifetime_s_*`).
+
+## Scheduled CKM readout
+
+ScheduledCKM proves CKM.no_common_class. With both outer sines nonzero,
+no single class basis vector is fixed by both outer gates in one frame.
+CKM.scheduled_born recovers every squared modulus from the clocked column
+readout when the nonidentity word is the stated 12, 13, 23 sequence.
+The word is a hypothesis. The calculation does not identify a detector.
