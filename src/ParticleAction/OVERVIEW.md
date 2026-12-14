@@ -466,3 +466,69 @@ The one-reference complement remains the unitary block of NodeLaws.
 calendar evaluates the WeakField clock-squared reading on the constant
 calendar. bilinear exhausts dimension-at-most-four fermion bilinears
 under Operators' hypotheses. Neither result selects a particle field.
+
+## Named implementation premises
+
+The following obligations concern a physical realization or a primitive
+audit. PassageAction works for supplied local operators, prices and times.
+Interpreting its flag as a detector event or equating the primitive bill
+with phase requires additional evidence.
+
+- **Registered primitive inventory and ownership.** Derive each tick's typed execution word and
+  refresh state from the actual update. Apply TickRegistration once within each tick; retain
+  time tags across ticks. Prove that the inventory includes part/service, reference maintenance,
+  record/read/erasure, interface and whole work exactly once. A service opportunity need not
+  perform an operation; several steps can merge or return, and multiple distinct events can
+  occur within one opportunity. Include the already-paid refresh/record baseline separately:
+  a coherent mode can have no extra ray-registered event while carrying positive phase.
+  Discharge the actual-inventory bijection and clock/charge equations; sum tags alone do
+  not establish physical disjointness.
+- **Reference booking.** Derive the primitive maintenance/read contract mapping the reference's
+  carrier, Packet bank and stationary Sites wall to owned services and a quota. Work already
+  booked in an active service is a reassignment, not an additional service charge. Conversely,
+  prove admission and price for any reference work outside that inventory. Resource counting
+  alone does not select among the allowed quotas.
+- **Stream naming.** Derive the service-to-port/bank/wall map and causal input/output deadlines
+  that select the order. Both best latency families still tie. A fixed census operational
+  action per tick is invariant under retiming and cannot select an order by itself.
+- **Workload and width.** Relate RestWorkload's classical reversals and width to the actual
+  registered amplitude execution, including motion, reference and marker maintenance. Its
+  workload-times-width bound does not identify K with turns or select a physical width.
+
+### K2 Record (Reversible Encoding)
+
+- **Receiver contract and tolerance.** Identify RingReceiver ports, requests and packet registers
+  with the physical pointer/readout; prove registration tolerance and count/price read, repair
+  and disposal events on the common clock. Born row weights do not fix the update's absolute
+  phase or identify those operations. Relate actual pointer errors to the viable set and
+  record correction; RestExecution's spatial cell Margin and scalar Map target do not by
+  themselves supply detector tolerance or physical reference restoration.
+- **Primitive/output identification.** Prove that the typed steps used for K are the node's
+  registered transitions, including the read/reference state and any shared work; do not replace
+  the physical contract with injectivity of a supplied coding map.
+
+- Identify paid primitive occurrences, intermediate states, owners, calibrated prices and
+  clock, including stationary-reference maintenance. Prove their local composition realizes
+  the admitted update and identify model demand with the rho-changing subtotal in
+  NodeAction.density_work_by_owner or the column subtotal in carrier_work_by_owner. A frozen reference payload supplies no repair inventory.
+  A global phase is invisible to rho; identify any claimed absolute phase demand through an
+  actual relative-reference readout, not by charging phase-only part upkeep again.
+
+### Physical realization
+
+- **Primitive prices and phase coupling.** Calibrate c for the same primitive being counted in K.
+  Distinguish duration floor, expected through-leg trial price, successful-event count and
+  substrate-filter weight. Do not apply a probability twice or select c from desired saturation.
+  Derive an unwrapped work-debt state receiving the node's actual phase demand, the local
+  discharge law, cycle links and bounded boundaries required by OperationalBilling. For
+  heterogeneous accounts retain their calibrated prices in parentDemand.
+
+- **Event transport and clock.** Derive the class-event-to-service/operator intertwiner and its
+  primitive-to-walk-to-substrate clock. The node-crossing count is not a list of registered
+  one-tick operations. Admit mandatory trials, port conditions and the opposite-wall restoring
+  process before using a leg bill or computing its phase.
+
+- Identify the physical implementation of NodeFrame.handoff or derive a different frame contract with
+  an actual primitive word, owner, slot allocation and deadlines. Reference-preserving root repair
+  is not automatically a reference-changing handoff. Book shared work once. Derive whether
+  this contract breaks the two stream-naming families' tie.

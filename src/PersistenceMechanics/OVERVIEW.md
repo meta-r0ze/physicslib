@@ -322,3 +322,49 @@ and the whole, binding presence, the accumulated intake bound, absolute
 label reconstruction with reference metadata, and boundary admissibility.
 It quantifies over persisting executions and does not assert that an
 arbitrary supplied whole is linked.
+
+## Named implementation premises
+
+These contracts are needed when implementing a service, pricing a primitive
+inventory or realizing an attachment. They do not restrict the abstract
+comparison law. Applications still owe any claimed physical equality.
+
+For queue and hierarchy applications, physical deadlines, work, branching and level
+resource floors remain the owning library's obligations (`Service`, `Hierarchy`).
+
+Applications of `OperationalClock.minimum_response` must supply the constant-fluid arrival
+law, next-tick deadline, service capacity and complete cost partition. Derive a maintenance
+duty before selecting a positive rate in the absence of arrivals; identify phase with cost
+through an actual coupled execution.
+
+For `OperationalBilling`, applications must construct the physical time-tagged operation
+inventory, prove it complete (including reference, registration, interface and whole work),
+prove a bijection to the actual physical primitive inventory and matching slots/charges,
+identify its unique owners, and calibrate each actual or expected primitive charge. They must
+also derive the common clock and an unwrapped, phase-coupled work-debt recurrence with bounded
+cycle boundaries. Unit norm, principal-phase boundedness and a duration floor do not discharge
+this coupling. Capacity does not require a bounded accumulating reserve; a bounded Governor
+observable is not automatically the work-debt variable. Expected trial prices must not be applied again to already probability-weighted
+successful-event counts. ParticleAction owns these missing admissions in `NodeAction` and its K1/K2/K3 items.
+A scalar operational action per tick does not identify a physical generator, eigenphase, line
+count or temporal transport order.
+
+- Supply actual primitive occurrence before/after states, local owners, prices and common
+  clock. Read whole demand from only the local work moving the coarse coordinate, with no
+  separate whole bill. Derive any coarse-only cost prediction via fibre constancy; scalar
+  part totals and endpoint displacement do not determine it.
+
+- Identify stationary realizations with the physical reference, maintenance inventory and
+  calibrated clock. StationaryRealization.frozen provides a local payload/clock substrate,
+  not a derivation of physical repair operations or an encoding contract.
+
+### Physical realization
+
+- ParticleAction and hadrons must discharge the actual inventory, calibrated price, phase coupling and
+  surplus-selection/store premises above, in their owning NodeAction and whole-execution tasks.
+
+Applications of `CompositeExecution.WithStationaryParts` must derive physical ownership and
+clock/currency identification of the attached stationary accounts. Shared host resources need
+a joint allocation rather than added duplicate intake. A stationary reference used in the
+host's encoding needs a physical metadata/reference map; the attachment preserves existing
+host labels and does not automatically permit borrowing stationary slack for host overload.

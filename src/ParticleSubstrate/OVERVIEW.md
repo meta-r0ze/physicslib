@@ -281,3 +281,11 @@ See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for
 The former E8Action `LightSpectrum` and `CarrierRatio` sources are now generic
 E8Action algebra. `SharedFlip` is a ParticleConstants mass-rate reading. ParticleSubstrate keeps its
 geometry and clock instances, with imports from the canonical owners.
+
+## Named implementation premises
+
+Required for resolving primitive timing inside a net update.
+
+- Construct SubstrateSchedule's primitive slot/root-factor map. The substrate record tick's
+  duration is known; the physical implementation of internal root factors and its timing are
+  not. A serial 48-factor inventory and a parallel implementation need separate admission.

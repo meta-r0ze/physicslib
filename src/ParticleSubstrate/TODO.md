@@ -6,9 +6,6 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 
 ## Walk labels and cycle phase
 
-- Construct SubstrateSchedule's primitive slot/root-factor map. The substrate record tick's
-  duration is known; the physical implementation of internal root factors and its timing are
-  not. A serial 48-factor inventory and a parallel implementation need separate admission.
 - Derive cycle transport/holonomy from the joint reference-sector update and a specified
   physical readout/lift. Endpoint carrier angles, a stream spectral gap and slot elapsed time
   do not select the node event's operator, occupied eigenmode or phase. Internal glue spinor
