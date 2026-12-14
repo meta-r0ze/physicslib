@@ -233,3 +233,16 @@ RowAction.occupied_fraction applies WeakField.clockSpeed to the actual
 line intake and demand. It gives 1 − E/(π Δ). occupied_order proves
 strict decrease with squared motion at fixed mass. This is available
 capacity for that record. The substrate tick has not been rescaled.
+
+### Mass frames
+
+D — `MassFrames.endpoint` resolves the generation of a recorded root.
+The branch totals distinguish all three addresses in the same order
+for down, up and charged leptons. `sharp` and `active_gram` give the
+active Schur frame for flips preserving this record. `spectral` keeps
+whole degenerate blocks. `ladder_eigen` and `aligned` give the ordered
+coordinate eigenvectors and their identity overlap.
+
+P — Reading both local flips on these fibres and assigning the
+singular masses in ladder order are extra identifications. See
+[the frame test](../../tools/mass_frames_report.md).

@@ -34,3 +34,10 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   Protocol, Toll legs and Margin; it books no registration toll, and the node's own toll pillar,
   `E8Substrate.tollTerm` = 1.19e-5, is the same size as the gap; that is a reading to test against
   ParticleSubstrate's open primitive registration, not a fit).
+
+## Local flips and mass frames
+
+- Derive the active and static flip amplitudes for one charged pair
+  from the addressed packet returns. Determine whether the flips
+  preserve the branch record and whether the resulting two active
+  Gram matrices commute in the current's copy coordinates.
