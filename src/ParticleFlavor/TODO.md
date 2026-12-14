@@ -59,11 +59,14 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
   A wall-blind probe sees the two crossings as one type (`TransferGraph.two_types_blind`), so its
   cost is invariant and the balance follows. Test: is the PMNS readout wall-blind?
   Derive the external wall overlaps or unequal transport before projection.
-  PacketCurrent.vacancy_invisible rules out deletion of the static vacancy
-  at the bare vertex as the cause. Identify which output projectors are
-  μ and τ and which neutral column is prepared.
-- **Frames** Derive the sector eigenprojectors in the interaction basis. CurrentProbe.freedom rules out a spectrum-only choice. (Existing inputs: the address tie is the wall-name convention, the glue steps are
-  `ParticleAction.Flavor.GenerationCurrent`, the family order is ParticleConstants `MassHop.ladder_order`). Whether the observed matrix is `J` or `U_uᴴ J U_d`
+  Determine whether the other-wall excursion has an occupied intermediate
+  state in the lepton transport and whether an outlet sum replaces the
+  series legs. Identify which output projectors are μ and τ and which
+  neutral column is prepared.
+- **Frames.** Derive the sector eigenprojectors in the interaction basis.
+  Use the wall naming, ParticleAction.Flavor.GenerationCurrent glue steps
+  and ParticleConstants MassHop.ladder_order. Determine whether the
+  observed matrix is `J` or `U_uᴴ J U_d`
   (`ReferenceSelection.invariant_cost_tie`, `NativeMassBasis.diagonalizes_link`); the wire's three
   coordinates as generation keys (`OtherWallFlipEvent`, `CyclicSeesaw`); the PMNS row/column map
   (`ReferenceFlavor.reference_omitted_pair_balance`, ParticleConstants `MassHop.ladder_order`). Tests so far:
@@ -96,7 +99,8 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
 - The undressed muon calibration of the outlet scalar. The common scalar on the admitted quark
   channels follows from Closure (`DressingInheritance.closure_contact_deficit`); why the muon
   strength carries no outlet factor is the application reading (on-axis refresh,
-  `refresh_along_own_axis`), still to be identified with a purely transverse response or another physical outlet law. Derive the impedances or prove zero reflected reserve for the relevant port.
+  `refresh_along_own_axis`), still to be identified with a purely transverse response or another
+  physical outlet law. Derive the impedances or prove zero reflected reserve for the relevant port.
 
 ## Blocked on ParticleAction
 
@@ -108,7 +112,8 @@ Each item names the ParticleAction work it waits on (ParticleAction TODO).
 
 ## Downstream needs
 
-- Derive the small glue flag or a bound on the complex diagonal deficit from the admitted local update. Bound the generation-changing amplitudes (ParticleAction
+- Derive the small glue flag or a bound on the complex diagonal deficit from the
+  admitted local update. Bound the generation-changing amplitudes (ParticleAction
   `FootprintNoGo.generation_preserved_iff`); Decay needs the bound before inferring long lifetimes.
 - Derive μ → eγ suppression from the current, mixing and loop kernel (ParticleConstants `RowRecord.muonComposite`,
   `CompositeTransition`); `CatalogueSelection.radiative_template` gives no amplitude.
