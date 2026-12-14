@@ -13,7 +13,7 @@ Use AuditDependencies for the current import rules:
 - Particles, in default order: ParticleSubstrate transport, ParticleAction,
   ParticleConstants, ParticleTransitions, PMFlavor. Back-edges require
   the audit's explicit allowance and a note in the importing OVERVIEW.
-- Composites: HadronsSubstrate -> HadronsTransitions -> PMAtoms -> PMCosmology.
+- Composites: HadronSubstrate -> HadronTransitions -> PMAtoms -> PMCosmology.
 - src must not import the tools/e8p comparison modules.
 
 Scope and method

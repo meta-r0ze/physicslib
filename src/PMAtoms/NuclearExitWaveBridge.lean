@@ -12,7 +12,7 @@ No numerical lifetime is asserted here.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction HadronsSubstrate
+open ParticleAction HadronSubstrate
 
 open PersistenceMechanics
 open PersistenceMechanics.EffectiveAction

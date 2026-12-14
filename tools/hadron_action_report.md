@@ -1,7 +1,7 @@
 # Surplus selection and the nucleon whole
 
 Source reviewed: physicslib `main`, starting at `34c72784501e162e5a683ed3e4e435ba6e2e28d7`.
-This pass reads AGENTS, SCOPE, tools/ai_lint, the HadronsSubstrate and HadronConstants
+This pass reads AGENTS, SCOPE, tools/ai_lint, the HadronSubstrate and HadronConstants
 README/OVERVIEW/TODO maps, and tools/node_action_report.md before changing proofs.
 The generic dependencies inspected include PillarNecessity, FloorSelection, Selection,
 WorkSelection, LawSelection, MinimumMargin, CapacityPartitioning and OperationalBilling.
@@ -195,14 +195,14 @@ there is no identification with work debt or reserved spin levels.
 
 ## What this settles and what remains
 
-HadronsSubstrate TODO 1 must start with the actual nucleon whole and one common operation/phase
+HadronSubstrate TODO 1 must start with the actual nucleon whole and one common operation/phase
 readout, then establish a physically selected intake or a finite conserved store. Neither
 fourteen lines nor an invocation of Economy supplies it. TODO 2 cannot derive occupation
 from levels alone: it needs the joint spin state, restoration work and service law with
 spectator/whole dependence and ownership. The scalar Delta difference does not fill that gap.
 
 Changed Lean: the floor consequence, the generic ReserveSelection module and its root export.
-Changed maps: PersistenceMechanics, HadronsSubstrate and HadronConstants OVERVIEW/TODO, plus the
+Changed maps: PersistenceMechanics, HadronSubstrate and HadronConstants OVERVIEW/TODO, plus the
 named-premise registry and generic README note. No hadron price, mass, spin coefficient or
 node execution is replaced. No retired implementation is introduced or retained alongside
 a second definition of selection, operational action or queue balance.
@@ -231,7 +231,7 @@ are current. These checks are targeted, not a full build or a whole-tree kernel 
   counterexample. All five new theorems depend only on propext, Classical.choice and Quot.sound.
   The diagnostic also checks the actual imported environment has no downstream PM library.
 - The source import graph has 12 project modules in ReserveSelection's closure, all generic;
-  the new module is reachable from the generic root. HadronsSubstrate and HadronConstants have
+  the new module is reachable from the generic root. HadronSubstrate and HadronConstants have
   551 and 459 project modules in their source closures respectively; NucleonLedger is
   reachable and the constants closure contains no later composite library. This is a source
   reachability/boundary check, not a claim to recheck all those imported proofs.

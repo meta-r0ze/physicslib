@@ -17,7 +17,7 @@ This is only a scale test: it has no fissility/Q dependence yet.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction HadronsSubstrate
+open ParticleAction HadronSubstrate
 
 def fissionCostScale : ℝ :=
   ((Δ : ℝ) ^ 2) / (((ν + D + σ + χ : Nat)) : ℝ)

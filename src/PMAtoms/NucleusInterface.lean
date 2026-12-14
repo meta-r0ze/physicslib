@@ -1,12 +1,12 @@
-import HadronsSubstrate.NucleonInterface
-import HadronsSubstrate.Particle
+import HadronSubstrate.NucleonInterface
+import HadronSubstrate.Particle
 import PMAtoms.Nucleus
 
 /-!
 # The nucleus as a composite: `A` nucleon records, three nested systems
 
 The nucleus is the second level of the tower (nucleon → nucleus → atom) and is read the way
-`HadronsSubstrate.NucleonInterface` reads the nucleon: a `PersistenceMechanics.Execution.CompositeExecution`
+`HadronSubstrate.NucleonInterface` reads the nucleon: a `PersistenceMechanics.Execution.CompositeExecution`
 of `A = Z + N` parts (each a nucleon's whole record), a binding Protocol, the record of the whole,
 and an interface obeying Paper III's three nested rules. Each rule is one subsystem of the nucleus
 (OVERVIEW, "The nucleus and the atom as three nested systems"):
@@ -33,7 +33,7 @@ Protocol `b` and the whole `w` are inputs; this module fixes the structure, not 
 noncomputable section
 namespace PMAtoms.NucleusInterface
 open PersistenceMechanics.Execution PersistenceMechanics.UnitaryPillars
-open PersistenceMechanics.PillarNecessity HadronsSubstrate
+open PersistenceMechanics.PillarNecessity HadronSubstrate
 
 /-- The catalogue charges of the two nucleons. -/
 theorem nucleon_charges : Species.charge .proton = 1 ∧ Species.charge .neutron = 0 :=

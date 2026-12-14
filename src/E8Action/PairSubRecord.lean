@@ -24,7 +24,7 @@ level as a line reserves N lines. This does not fill them: Capacity Partitioning
 by reservation (`occupied_le_reserved`) but does not select the pair's orientation demand.
 `flipPrice` retains the proposed product `rᵢ rⱼ`, motivated by a borrowed moment `1/m` reading;
 its algebraic identities are not a pillar derivation of that product. The drift, service schedule
-and allocation of a multi-line part's orientation record remain open (HadronsSubstrate TODO §3;
+and allocation of a multi-line part's orientation record remain open (HadronSubstrate TODO §3;
 `tools/spin_level_occupancy.py`). A single colour-singlet state needs no separating metadata
 (`singlet_pair_contact`); the physical contact price is still an application input.
 
@@ -39,7 +39,7 @@ pair triplet projectors need not commute. A whole-held orientation is compatible
 spin-alignment sum is `PairSpin.alignedPairs`, not a count of simultaneous classical pair records.
 
 No fitted input. Comparison (`tools/pair_spin_flip.py`; one line is `69.03` MeV, `r = m_l/m_s =
-0.6413` from HadronsSubstrate' strange share): one baryon flip `207.1` MeV against spin-averaged
+0.6413` from HadronSubstrate' strange share): one baryon flip `207.1` MeV against spin-averaged
 `Σ_b − Λ_b` `206.5` (+0.3%), `Σ_c − Λ_c` `210.5` (−1.6%) and lattice bad − good `ud` `198(4)`;
 K* − K `398.4` against `398.0` (+0.1%); ρ − π `621.3` against `637.2` (−2.5%; the pion is the
 light pseudoscalar); Δ − N `310.6` against `293.1` Breit–Wigner (+6%); Σ − Λ `74.3` against `77.5`
@@ -98,7 +98,7 @@ theorem quark_antiquark_held_on_nine {H : Type*} [DecidableEq H]
 `PairSpin.flip_units`). A spin-0 pair (`−3` units) is credited, an aligned one (`+1`) pays: the
 signed form, as the atomic contact term is signed in `S₁·S₂` (PMAtoms `Hyperfine`). Within one
 flavor content only flips matter; across contents the credit of the spin-0 pairs does
-(HadronsSubstrate `SpinFlip`). -/
+(HadronSubstrate `SpinFlip`). -/
 noncomputable def unitPrice (states : ℕ) (line rᵢ rⱼ : ℝ) : ℝ := (states : ℝ) * line * rᵢ * rⱼ / 4
 
 /-- **The proposed price of one flip**: reserved lines times the product reading

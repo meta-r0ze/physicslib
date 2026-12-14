@@ -130,6 +130,6 @@ Each item names the KA work it waits on (KA TODO, "What Flavor needs").
   `FootprintNoGo.generation_preserved_iff`); Decay needs the bound before inferring long lifetimes.
 - Derive μ → eγ suppression from the current, mixing and loop kernel (FC `RowRecord.muonComposite`,
   `CompositeTransition`); `CatalogueSelection.radiative_template` gives no amplitude.
-- Keep both first-row readings visible downstream: `HadronsTransitions.TauHadronic` reports
+- Keep both first-row readings visible downstream: `HadronTransitions.TauHadronic` reports
   `RtauUndressed`/`BeUndressed` (raw `vud`, `vus`) and `RtauDressed`/`BeDressed` (uniform `q`,
   `q² = 515/516`), neither canonical. Data pulls are in e8p (`tau_be_*`, `r_tau_*`, `tau_lifetime_s_*`).

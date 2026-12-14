@@ -219,7 +219,7 @@ directly; the paper's numbers below are converted to our `aPiE` only by their co
 The first two loop orders agree with the paper to about `0.02 ppm`; the earlier `Δq⁽²⁾`
 "MuLan 36.3 − 0.4" gap was the `α(0)` versus MS-bar coupling convention, not a missing term.
 The hadronic terms are deliberately absent from `loopCoeff`'s central value; they enter only the
-true-value enclosure. Their replacement by the E8 hadron spectral function is the open HadronsSubstrate
+true-value enclosure. Their replacement by the E8 hadron spectral function is the open HadronSubstrate
 item.
 
 The W factor is `w = 1 + (3/5) m_μ²/M_W²` with the E8 `M_W` (`wFactor`; the true factor is within

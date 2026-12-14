@@ -5,7 +5,7 @@ import PMAtoms.AtomInterface
 # Hydrogen as a composite: a neutral binding sends no flux out
 
 The first atom, the case `Z = 1` of `AtomInterface.atom`. Two parts: the proton's record (`p`, the
-nucleon's whole, `HadronsSubstrate.NucleonInterface.nucleon`; part `0`, the reference) and the electron's
+nucleon's whole, `HadronSubstrate.NucleonInterface.nucleon`; part `0`, the reference) and the electron's
 record (a light record, `MovingRecord.LightParams`; part `1`). Their interface:
 
 * Labels (`hydrogen_labels`). The parts carry charge `+1` and `-1` (`charges`). Charge is an
@@ -30,7 +30,7 @@ are inputs (as for the nucleon).
 noncomputable section
 namespace PMAtoms.HydrogenInterface
 open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord PersistenceMechanics.UnitaryPillars
-open PersistenceMechanics.PillarNecessity HadronsSubstrate
+open PersistenceMechanics.PillarNecessity HadronSubstrate
 
 /-- The electron's and the proton's charges. -/
 theorem charges : Species.charge .electron = -1 ∧ Species.charge .proton = 1 :=

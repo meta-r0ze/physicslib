@@ -24,7 +24,7 @@ run_cmd do
   let env ← getEnv
   for mod in env.allImportedModuleNames do
     if ["PMFlavor", "ParticleAction", "ParticleConstants",
-        "HadronConstants", "HadronsSubstrate", "PMAtoms", "PMCosmology"].any
+        "HadronConstants", "HadronSubstrate", "PMAtoms", "PMCosmology"].any
         (fun p => mod.toString.startsWith p) then
       throwError "Later-library import: {mod}"
   logInfo "Node construction diagnostic: no later libraries imported"

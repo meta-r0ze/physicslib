@@ -7,7 +7,7 @@ import Mathlib.Tactic
 # The domain-wall carrier confined to a finite region
 
 `DomainWall` gives one chiral mode per D₄ sector on the infinite slab. A hadron needs that mode
-confined to a finite region: the `3×3×3` cube of `HadronsSubstrate`. This file covers the algebra of
+confined to a finite region: the `3×3×3` cube of `HadronSubstrate`. This file covers the algebra of
 the confined construction. The spectrum is computed outside Lean by
 `tools/confined_carrier.py`.
 
@@ -53,7 +53,7 @@ a 4-site cube (`1.265`), a soft wall (`M_out ≈ 0.7`), a finite tick (`τ ≈ 0
 and the ratio `25/27`. The `8%` is what a single free carrier leaves out. Candidates still to
 investigate, each something that touches spin or position: the three carriers' mutual
 interaction beyond pure colour routing (which leaves spin and position unchanged), and the pion
-emission space (`HadronsTransitions.EmissionSpace`). This value is not used in the neutron rate.
+emission space (`HadronTransitions.EmissionSpace`). This value is not used in the neutron rate.
 
 **Numerical result** (`tools/confined_carrier.py`, `M = r = 1`):
 
@@ -79,7 +79,7 @@ Mechanics assigns none. The soft-wall rows are sensitivity checks only.
 **Result:** `⟨Σ_z⟩ = 0.826`, so `(5/3)⟨Σ_z⟩ = 1.377`. This is the **single free carrier's
 value**: the count `5/3` times one free confined carrier's spin fraction. It is **not the
 neutron's `g_A`**: the neutron rate uses the carrier dressed by its pion cloud
-(`HadronsTransitions.PionCloud.gA`, `1.2842–1.2844`). Against the measured `1.2754` the bare value is `+8%`.
+(`HadronTransitions.PionCloud.gA`, `1.2842–1.2844`). Against the measured `1.2754` the bare value is `+8%`.
 
 **Cube size.** With a hard wall, `⟨Σ_z⟩` depends only on the number of sites per edge
 (`r = M = 1` are fixed by `DomainWall`; the lattice-to-energy unit does not enter):

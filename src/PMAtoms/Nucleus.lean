@@ -2,7 +2,7 @@ import Mathlib.Data.List.Basic
 import Mathlib.Tactic
 import PersistenceMechanics.Selection
 import PMAtoms.Shells
-import HadronsSubstrate.Nucleon
+import HadronSubstrate.Nucleon
 
 /-!
 # Nuclear ledger: which `(Z, N)` combinations the substrate rules allow
@@ -27,7 +27,7 @@ decay changes the electron count needed for neutrality.
 -/
 
 namespace PMAtoms
-open HadronsSubstrate
+open HadronSubstrate
 
 /-- A nuclide: `Z` protons and `N` neutrons. -/
 structure Nuclide where

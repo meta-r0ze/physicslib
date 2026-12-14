@@ -46,7 +46,7 @@ open Lean Elab Command in
 run_cmd do
   for m in (← getEnv).header.modules do
     if ([`ParticleAction, `ParticleConstants, `ParticleTransitions, `PMFlavor,
-        `HadronConstants, `HadronsSubstrate, `HadronsTransitions, `PMAtoms, `PMCosmology].any
+        `HadronConstants, `HadronSubstrate, `HadronTransitions, `PMAtoms, `PMCosmology].any
         (fun p => p.isPrefixOf m.module)) then
       throwError "NodeAction imported a forbidden later library: {m.module}"
 

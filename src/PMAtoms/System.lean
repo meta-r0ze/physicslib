@@ -1,7 +1,7 @@
 import PMAtoms.SystemTower
 import PMAtoms.NuclearLedger
 import PMAtoms.ElectronCloud
-import HadronsSubstrate.Particle
+import HadronSubstrate.Particle
 
 /-!
 # The unified system type
@@ -20,8 +20,8 @@ the certified nuclide mass sits below the free lattice sum by the binding.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction HadronsSubstrate
-open HadronsSubstrate
+open ParticleAction HadronSubstrate
+open HadronSubstrate
 
 open ParticleAction
 

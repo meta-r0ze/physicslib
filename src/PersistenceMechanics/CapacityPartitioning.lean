@@ -16,8 +16,8 @@ task (`∑ j, s i j = w i`) and fits every subsystem (`∑ i, s i j + h j ≤ C 
   `ρ ·` cycle-total demand.
 
 One unit shared by N rows that no reading distinguishes gives each row 1/N.
-Instances: a colour singlet's reference cell over its D colour rows (HadronsSubstrate
-`SingletReference`); a whole's mass reading over its parts (HadronsSubstrate `MagneticShare`).
+Instances: a colour singlet's reference cell over its D colour rows (HadronSubstrate
+`SingletReference`); a whole's mass reading over its parts (HadronSubstrate `MagneticShare`).
 
 These are necessary conditions. They do not construct a schedule or select a unique split
 without further conditions such as permutation symmetry.

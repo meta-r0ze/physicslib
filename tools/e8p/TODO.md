@@ -56,7 +56,7 @@ exist unless noted):
 
 The physical kernels and channel normalization are owned by
 [ParticleAction](../../src/ParticleAction/TODO.md) and
-[HadronsSubstrate](../../src/HadronsSubstrate/TODO.md); do not patch catalogue numbers to match data.
+[HadronSubstrate](../../src/HadronSubstrate/TODO.md); do not patch catalogue numbers to match data.
 
 - **Follow improved source calculations (upstream dependency).** Add the corrected tau partial-width ratio, full-Fermi/outer-radiative
   neutron rows, and kaon semileptonic rows as their source proofs become available. The kaon
@@ -85,7 +85,7 @@ until the LaTeX pipeline is pointed at `e8p --latex`.
   form is added there.
 - Add `--particle <spec>`: accept `6 7` aka carbon 13 v.s. the more stable carbon 12, print `Z/N/A`, configuration, shell counts, `2S+1`, E8 nuclear mass (`certifiedMass`), tabulated isotopic mass and half-life/decay. This is a lookup/display feature over frozen isotope data, not a new model value.
 - `AlphaClockComparison` now lives in `src/PMAtoms/`. `ledgerScatterME` is computed from the 26 stable-line residuals.
-- **Candidate scalar rows from `src/`**: `K_ℓ3` at leading order (`HadronsTransitions.KaonSemileptonic`),
+- **Candidate scalar rows from `src/`**: `K_ℓ3` at leading order (`HadronTransitions.KaonSemileptonic`),
   the shell spacing coefficient `χ·m_p/Δ`, the O-17 spin–orbit splitting. Each needs a theorem
   with numeric bounds.
 - Add a `--cite` mode.

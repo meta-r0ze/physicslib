@@ -1,6 +1,6 @@
 # HadronConstants — open structural work
 
-See [OVERVIEW](OVERVIEW.md) for checked declarations and [HadronsSubstrate TODO](../HadronsSubstrate/TODO.md)
+See [OVERVIEW](OVERVIEW.md) for checked declarations and [HadronSubstrate TODO](../HadronSubstrate/TODO.md)
 for the actual composite executions. Tests and review are in `tools/hadron_structure_review.py`
 and `tools/hadron_structure_review_report.md`.
 

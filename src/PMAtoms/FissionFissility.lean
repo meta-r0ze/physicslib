@@ -20,7 +20,7 @@ per-nucleus fit.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction HadronsSubstrate
+open ParticleAction HadronSubstrate
 
 /-- Leading E8 fissility cost. -/
 def fissionFissilityCost (p : Nuclide) : ℝ :=

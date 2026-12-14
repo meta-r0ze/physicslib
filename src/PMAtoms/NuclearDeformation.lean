@@ -22,7 +22,7 @@ It does **not** add a term to the mass ledger yet.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction HadronsSubstrate
+open ParticleAction HadronSubstrate
 
 /-- The five quadrupole components. -/
 structure Quadrupole where

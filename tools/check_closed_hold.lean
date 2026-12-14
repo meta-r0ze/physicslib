@@ -1,6 +1,6 @@
-import HadronsSubstrate.ClosedHold
+import HadronSubstrate.ClosedHold
 
-open HadronsSubstrate HadronsSubstrate.ClosedHold
+open HadronSubstrate HadronSubstrate.ClosedHold
 open ParticleConstants.SupportDimension ParticleConstants.RegulationForcing
 
 -- The old global admission hypothesis really is impossible.
@@ -59,4 +59,4 @@ example (x : Composite) : TierPersistence channels (regulates x) (admitted x) :=
   · simp [admitted, hn] at hc
 
 #print axioms ParticleConstants.RegulationForcing.forced_fresh_bounded
-#print axioms HadronsSubstrate.ClosedHold.regulates_forced
+#print axioms HadronSubstrate.ClosedHold.regulates_forced

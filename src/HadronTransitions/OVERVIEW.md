@@ -1,0 +1,109 @@
+# HadronTransitions — overview of checked results
+
+Hadron decays on the masses of [`HadronSubstrate`](../HadronSubstrate/OVERVIEW.md): the neutron, pion and kaon
+widths and lifetimes, their channels, emission and matrix elements. Open work is in
+[`TODO.md`](TODO.md). Downstream code (`PMAtoms`, `e8p`) imports `HadronTransitions.Values`: decay
+constants, lifetimes and their bounds, the K/π ratio and the neutron margin.
+
+The decay shape for a persisting composite is `PersistenceMechanics.Execution.CompositeTransition`
+(a composite `before` whose whole is viable until the handoff); the lepton instance is Decay
+`MuonTransition`. The failing pillar is Margin: every composite except the proton has a lighter
+cohort with the same labels, and the lifetime class is the Protocol slot of the first open
+channel (HadronSubstrate `ChannelClass`; HadronSubstrate OVERVIEW, "Which pillar fails first"). The hadron
+decays here are rate calculations; their transition instances are open (TODO).
+
+## Modules
+
+Several modules are labelled candidate or comparison in their headers; the neutron has one scored
+route (`NeutronContinuum`, with `g_A` from `PionCloud`); `NeutronPrediction` holds the finite-cube
+comparison.
+
+### Emission
+
+| Module | Checked result | Model inputs (E8 choices not yet derived) |
+| --- | --- | --- |
+| `Emission` | the composite emission overlap and width: `emissionOverlap` (composite configuration vs outgoing carrier — the SM comparison's `fπ`/`fK`), `emissionWidth = emissionWeight · |overlap|² · phaseSpace`, `emissionWidth_eq_partialWidth` (`= |T|²·phaseSpace` with `T = √emissionWeight·overlap`), positivity | the composite configuration (the overlap value) |
+| `EmissionScale` | the emission configuration is the persistence-selected **uniform** law (`emission_configuration_uniform`), so `fπ = v/|Ω_π|`; **no-go**: the emission mode count is **not** the occupancy (`occupancy_reading_excluded` — `fK/fπ > 1` while `χ/(σ+χ) = 2/7 < 1`); `pionModes = 1890 = causalCone + (Δ−χ)`, `kaonModes = 1593` | the emission mode space (separate from the occupancy) |
+| `EmissionSpace` | the pion's emission space as a set: Margin's one-cycle cone plus the Governor's surviving phases, `pionEmission_card = 1890`; six candidate kaon rules (enumerated outside Lean) all miss FLAG `fK/fπ` | the kaon's rule (open) |
+| `CubeScales` | the lepton cube (neutron final state, units `m_e`) and the carrier cube (confined carrier, units `ħc/a`) cannot share one spacing: `single_unit_rms_bound`, `two_units` (the carrier unit exceeds the lepton unit by more than `300`) | the carrier rms radius `ρ = 1.354` (numerical) |
+
+### Weak decays: charged current and normalization
+
+| Module | Checked result | Model inputs (E8 choices not yet derived) |
+| --- | --- | --- |
+| `ChargedCurrentRate` | one charged-current normalization, each factor once: `Γ(P → μν(γ)) = G_F² |qV|² f_P² m_P m_μ²(1 − m_μ²/m_P²)²/(8π)·(1 + δ_P)` with PMFlavor's dressing `q² = 515/516` and the supplied full radiative correction (`δ_π = 0.0176`, `δ_K = 0.0107`); `pionMuLifetimeSeconds_bounds` `2.61592–2.61602×10⁻⁸ s`, `kaonMuLifetimeSeconds_bounds` `1.99692–1.99700×10⁻⁸ s`, `kaonPionRatioRadiative_bounds` `1.309978–1.309980`; the neutron is on the same normalization (`NeutronContinuum`) | `δ_P` (its short-distance part is `ShortDistanceRunning`'s `R`) |
+| `ChannelMap` | the Map slot of a charged-current channel is `G ^ n` (`currentMap`): `n` records cross, each with the path conductance `G` (`HadronSubstrate.EventPassages`); it is the square of Flavor's readout (`currentMap_readout`), `G²` for a quark and `G` for a lepton (`quark_map`, `lepton_map`); the Cabibbo current `s₁₂²` (`quark_12_map`), the solar current `sin²θ₁₂` (`lepton_12_map`); a same-generation current has Map `1` (`same_generation_map`), which is the muon channel's (`muon_map`) | — |
+| `TauHadronic` | the tau inclusive width split as `Rτ = 3h|Vud|² + 3h|Vus|²(1+δms) + δNP`: `RtauUndressed` 3.599–3.671, `RtauDressed` 3.592–3.6642, `BeUndressed` 0.1771–0.1796, `BeDressed` 0.1771–0.1798, `tauLifetimeUndressedSeconds` 2.890–2.932×10⁻¹³ s, `tauLifetimeDressedSeconds` 2.890–2.936×10⁻¹³ s; both first-row CKM readings are named, neither canonical | `m_s(mτ) ∈ [0.087, 0.109] GeV` (tool output), `c₃ ∈ [0, 92]` (twice the last known dimension-two coefficient), `δNP ∈ [-0.010, 0]`; `h`, `μ*`, `c₅` and the `S_EW` remainder are the `StrongDressing` inputs |
+| `ShortDistanceRunning` | the one-loop photon running of the weak contact from the E8 W scale to the E8 proton, `R = 1 + (3α/4π)(1+2Q̄) ln(m_Z²/m_p²)`: `runningFactor_bounds` `1.021178–1.021180`; the short-distance part of every channel's radiative correction (`δ_π`, `δ_K`, `Δ_R^V`) | matching and finite parts |
+| `KaonPionRatio` | `Γ_K/Γ_π` with `|V_us|²` and `|V_ud|²` on the two widths, common factors cancelling: `1.318922…` (`kaonPionWidthRatio_bounds`), `fK/fπ = 1890/1593 = 70/59` | `fK` count |
+| `PionWidth` | two-body `pionWidth(fπ)`, `pionLifetime(fπ)`; `pionDecayConstantE8 = v/(Δ²+Δ−χ)`, `pionWidthTo`, `pionWidthE8`, `pionElectronWidthE8`, `pionLifetimeE8` | `fπ` placeholder `v/(Δ²+Δ−χ)` until the carrier-emission overlap is computed |
+| `KaonWidth` | `kaonWidthCKM`, `kaonDecayConstantE8=v/(Δ²−ν²)`, `vusE8=s₁₂c₁₃` (the `(u,s)` entry of `PMFlavor.CKM.ckm`: `vusE8_eq_ckm`), `kaonWidthE8`, `kaonLifetimeE8` | `fK` placeholder `v/(Δ²−ν²)` until the carrier-emission overlap is computed |
+| `NeutralPionWidth` | `neutralPionWidthE8 = α²mπ⁰³/(32π³fπ²)`, `neutralPionLifetimeE8`; anomaly coefficient `A = N_c(Q_u²−Q_d²) = 1` from the three colour axes and the protocol charges (`anomalyCoefficient_eq_one`, `neutralPionWidthE8_anomaly`) | triangle-loop normalization `1/(32π³)` |
+| `KaonSemileptonic` | leading-order `K_ℓ3` width `G_F²|V_us|² m_K⁵·½·(phase(z)/4)/(192π³)`, `z=(m_π⁰/m_K⁺)²` from the E8 mass ledgers, `f₊(0)=1`, `m_ℓ→0`; positivity (`kaonL3Width_pos`), with `l3Z_lt_charged_ratio` verifying the kinematic change | form factor `f₊(t)`, lepton masses, EW/isospin corrections |
+| `MesonFiniteChannels` | minimal-cube finite channels for π⁺, K⁺, π⁰; `pion/kaon/neutralPion_openModes`, `*SpectralFraction_eq_one`, `*FiniteWidth`, `*FiniteLifetime`, `*FiniteLifetimeSeconds`, certified bounds | all modes open; finite equals continuum |
+
+### Weak decays: the neutron
+
+| Module | Checked result | Model inputs (E8 choices not yet derived) |
+| --- | --- | --- |
+| `NeutronContinuum` | the neutron on the continuum route (the emitted electron is not confined, so its modes are the lattice's continuum limit): `phase_integral` (closed-form `f`, proved as the integral), `coulomb_linear_integral`, `neutronContinuum_rate` (`Γ = G_F² q²|V_ud|²(1+Δ_R^V)(1+3g_A²)f/(2π³)`, `neutronNorm_bounds`, `Δ_R^V = 0.02467` supplied), lifetime bounds without and with the Fermi factor's leading term (`910.95–911.24 s`, `881.41–881.68 s`) | the E8 neutron lifetime; see `src/ParticleAction/PolarMeasure.lean` |
+| `PionCloud` | the nucleon's `g_A`: the `3³` carrier's `(5/3)⟨Σ_z⟩ = 1.377` dressed by its pion cloud at first order (static source, coupling through the on-site spin, `f_π = v/1890`, `m_π`); spin–flavor rationals `vNN`, `vND`, `vDD`, `nN`, `nD` (`norm_total = 57/16`, `degenerate_check`); `gA_bounds` `1.2842–1.2844` (measured `1.2754`) | `⟨Σ_z⟩` and the three cloud integrals at `a ≈ 0.692` fm (`tools/carrier_pion_cloud.py`); `a` from the reading "`r_p` is the dressed proton's charge radius about its centre of mass"; Δ splitting derived (`SpinFlip.delta_minus_nucleon`); first order |
+| `NeutronPrediction` | the finite `3×3×3` neutron channel (comparison; PMAtoms' finite-cube instances use it): `neutronCube = 3`, `neutronCutoff`, `neutronCutoffExact`, `neutron_openModes`, `neutronMarginFactor = E8Margin.phaseMargin = 41/43` (used by PMAtoms); the earlier `41/43` corrected lifetime is removed | numerical fraction is external comparison |
+| `BetaCalibration` | `weakAmplitudeSquared = G_F²`, `weakChannelCost = 1/(σ−χ) = 1/3`, `betaHazardE8 = weakAmplitudeSquared · weakChannelCost`, positivity; the three weak channels behind `/3` (`WeakChannel = Fin (σ−χ)`, `weakTransitionHazard_eq = G²/3`, the equal-weight carrier operator; formerly `WeakTransition`); `betaLifetimeFromFraction`, `betaNeutronLifetimeE8` | independent derivation/validation of the hazard |
+
+### Transitions
+
+| Module | Checked result | Model inputs (E8 choices not yet derived) |
+| --- | --- | --- |
+| `NeutronTransition` | neutron decay as a `PersistenceMechanics.Execution.CompositeTransition` (as the muon's, Decay `MuonTransition`): `before` the nucleon composite (`NucleonInterface.nucleon`), products the proton's record, the electron and the antineutrino; `neutronTransition_holds`; the failing pillar is the whole's Margin; the channel is allowed (`Particle.neutron_beta`) and weak (`ChannelClass.neutron_beta_weak`) | the proton product is its whole's record, not a composite; the carry's weight (one channel) |
+| `PionTransition` | π⁰ → e⁺e⁻ as a `CompositeTransition`: `before` the π⁰ composite (two lines, binding in their slack, `MesonLines`), products the electron and the positron; `pion0Transition_holds`; failing pillar the whole's Margin; allowed and electromagnetic (`ChannelClass.pion0_ee_allowed`, `pion0_ee_em`); π⁺ → e⁺ν (`pionPlusTransition_holds`, weak) | γγ needs the photon as a record |
+| `KaonTransition` | K⁺ → e⁺ν as a `CompositeTransition`: the K⁺ composite (seven lines and one binding line) to the positron and the neutrino; `kaonPlusTransition_holds`; allowed and weak (`ChannelClass.kaonPlus_enu_allowed`, `kaonPlus_enu_weak`) | the dominant channels need decay chains |
+
+**Fastest class.** `ChannelClass.rank` and `FastestClass` order allowed channels strong,
+electromagnetic, weak. π⁰ is electromagnetic (`ChannelClass.pion0_fastest`, witness
+`[γ, γ]`). The weak channels for π⁺, K⁺, K⁰, n and μ are allowed (`*_enu_allowed`,
+`neutron_beta`, `muon_decay`), but excluding every faster strong or electromagnetic channel is
+still open.
+
+### Channel inventory and interfaces
+
+| Module | Checked result | Model inputs (E8 choices not yet derived) |
+| --- | --- | --- |
+| `ParticleChannels` | `ParticleChannel`, `RateStatus`, `totalRate`, `branching`, `totalLifetime`, `modeledLifetime`; concrete π/K inventories with provenance labels (μ/τ rebuilt in FC); `K_ℓ3` at E8 leading order (`e8LeadingOrder`); nonleptonic kaon modes blocked on the bound-state matrix element | hadronic matrix elements |
+| `CompositePhaseSpace` | `twoBodyPhaseSpace`, `kaonPionPhase` and its positivity (K⁺→π⁺π⁰ above threshold). |  |
+| `HadronicMatrixElement` | `BoundStateMatrixElement` with supplied `value`; `kaonPionFinal`, `kaonPion`, `kaonPionRate`, `kaonPionRate_eq`, `kaonPionRate_nonneg`; explicit nonperturbative-input interface. |  |
+| `BoundStateOverlap` | finite constituent `Wavefunction`, `overlap`, `toMatrixElement`, `rate_eq`; overlap as inner product. |  |
+
+
+The pion and kaon muonic entries use the photon-inclusive partial rates from
+`ChargedCurrentRate`. The two entries carry `.modelInput` because their
+radiative terms are supplied. Their natural-unit rates use
+`PhysicalUnits.electronTime / τ_seconds`, and the round-trip theorems recover
+the same lifetimes that e8p reports.
+
+`modeledLifetime` returns a value for a positive sum when every listed
+channel has an assigned rate. It returns `none` for the current kaon list
+because the nonleptonic entries are blocked. `totalRate` and `totalLifetime`
+retain the arithmetic of the listed rates for partial-sum calculations.
+
+The muon and tau inventories were retired with the legacy lepton ledger; they are rebuilt on the
+Tier Ladder rows (FC TODO, Decays).
+
+## E8 decay checks at this level
+
+Values as e8p reports them (`tools/e8p/e8p_output.txt`); a `σ` is a comparison, not an input.
+
+| decay | E8 model | comparison | status |
+|---|---:|---:|---|
+| n → p e ν̄ | 881.41–881.68 s (`NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds`: continuum route, E8 `G_F`, `q²|V_ud|²(1+Δ_R^V)` with `Δ_R^V` supplied, `g_A = 1.2843` from `PionCloud`, `α`, `m_n − m_p`, leading Coulomb) | 878.4 ± 0.5 s (PDG 2024; +0.2%) | the electron's outer radiative correction (`tools/neutron_rc_certificate.py`, about −1.5%) is not in the row; with it about 867 s (−1.3%), within the first-order cloud's accuracy |
+| π⁺ → μ⁺ν | 2.61592–2.61602×10⁻⁸ s (`ChargedCurrentRate.pionMuLifetimeSeconds_bounds`: dressed `|V_ud|`, supplied `δ_π`) | 2.60362×10⁻⁸ s, the inclusive muonic partial (τ/BR); +0.47% | the residual is `f_π`: the measurement implies `130.58(13)` MeV against E8 `v/1890 = 130.275` (−0.24%) |
+| K⁺ → μ⁺ν(γ) | 1.99692–1.99700×10⁻⁸ s (`ChargedCurrentRate.kaonMuLifetimeSeconds_bounds`, e8p `kaon_muonic_partial_lifetime_s`) | 1.9478×10⁻⁸ s from τ/BR (+2.5%) | the residual is `f_K`: implied `156.6` MeV against E8 `v/1593 = 154.56` (−1.3%). e8p shows the lifetime for context alongside the scored K/π ratio, which shares its comparison inputs |
+| `Γ_K/Γ_π` | 1.309978–1.309980 (`kaonPionRatioRadiative_bounds`, with `(1+δ_K)/(1+δ_π)`) | 1.3367 ± 0.0032 (−2.0%) | `fK/fπ = 70/59` against FLAG `1.1934` |
+| π⁰ → γγ | 8.44–8.48×10⁻¹⁷ s (two-photon partial) | 8.530×10⁻¹⁷ s (τ/BR(γγ); −0.5σ) | E8 `fπ`; anomaly `A = 1` derived; triangle normalization supplied |
+| K⁺ → π⁰ ℓ⁺ν | leading order (`kaonL3Width`) with E8 `m_π⁰` | — | numerical check: the neutral-pion assignment raises the massless phase factor by about 3.7% relative to the previous charged-pion assignment |
+| τ → hadrons / τ → eνν̄ | `Rτ` undressed 3.599–3.671, dressed 3.592–3.6642 (`TauHadronic`) | PDG 2024 3.64(12); pulls −0.42 and −1.00 | the strange dimension-two series and `δNP` interval dominate the width; both first-row readings shown |
+| τ → eνν̄ / all | `B_e` undressed 0.1771–0.1796, dressed 0.1771–0.1798 (`TauHadronic`) | PDG 2024 0.1782(4); pulls +0.50 | shares the `Rτ` inputs and `B_μ/B_e` from `TauLeptonic` |
+| τ total lifetime | 2.890–2.932×10⁻¹³ s undressed, 2.890–2.936×10⁻¹³ s dressed (`TauHadronic.tauLifetime_bounds`) | PDG 2024 / HFLAV 290.3(5) fs; interval midpoints +1.4 to +1.8σ | E8 muon lifetime and tau/muon electronic-width ratio; the width interval is the dominant model spread |
+
+The tau channel inventory now receives `B_e` from `TauHadronic`; `ParticleChannels.tauTotalRate`
+still accepts a branching fraction as an argument and defines no measured branch.

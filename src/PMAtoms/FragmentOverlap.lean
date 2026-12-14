@@ -1,4 +1,4 @@
-import HadronsTransitions.Emission
+import HadronTransitions.Emission
 import PMAtoms.CollectiveRate
 import Mathlib.Tactic
 
@@ -8,7 +8,7 @@ import Mathlib.Tactic
 
 An α decay (`nucleus → α + daughter`) and fission (`nucleus → fragments`) are composite →
 fragment-cohort transitions. Their amplitude is a **fragment overlap** — the same object as the
-hadron `HadronsTransitions.BoundStateOverlap` / `Emission`:
+hadron `HadronTransitions.BoundStateOverlap` / `Emission`:
 
 ```
 Γ = boundary × |overlap|² × phase space ,
@@ -27,7 +27,7 @@ hindrance is currently *supplied* (`AlphaHindrance.alphaHindranceScale`,
 
 namespace PMAtoms.FragmentOverlap
 
-open HadronsTransitions.BoundStateOverlap
+open HadronTransitions.BoundStateOverlap
 
 /-- The α / fission fragment overlap: the fragment configuration against the parent nucleus. -/
 def fragmentOverlap {ι : Type*} [Fintype ι] (parent fragments : Wavefunction ι) : ℂ :=

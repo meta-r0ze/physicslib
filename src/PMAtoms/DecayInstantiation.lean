@@ -27,7 +27,7 @@ Each factor found for the chains sits in its own pillar slot:
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction ParticleTransitions HadronsSubstrate
+open ParticleAction ParticleTransitions HadronSubstrate
 
 open PersistenceMechanics.Decay
 

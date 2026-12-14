@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cheap test (2026-12-10): a hadron spectral function R(s) from vector poles plus a perturbative
-continuum, applied to the two downstream uses (HadronsSubstrate TODO §7):
+continuum, applied to the two downstream uses (HadronSubstrate TODO §7):
 
   muon hadronic two-loop coefficient  H_had = (1/6) int ds/s R(s) Gamma1(sqrt s)   (units (alpha/pi)^2)
   hadronic Delta alpha(M_Z)           ~ (alpha/3 pi) int ds/s R(s)               (s << M_Z^2)
@@ -11,10 +11,10 @@ A narrow pole of mass M and leptonic width G_ee adds 9 pi G_ee/(alpha^2 M) delta
 
 COMPARISON INPUTS (not PM values): the pole widths G_ee, the continuum R levels and alpha_s, and the
 target band [-0.0440, -0.0416] (arXiv:2607.02657 eqs. 13-14; MuonDecay.hadronicTwoLoop_lo/hi).
-PM supplies the pole masses (HadronsSubstrate SpinFlip: rho 759.3 MeV). PM does not supply the residues.
+PM supplies the pole masses (HadronSubstrate SpinFlip: rho 759.3 MeV). PM does not supply the residues.
 Result: data masses -0.0431 (inside the band); PM rho mass -0.0445 (just outside, rho part ~ M^-3).
 Delta alpha_had(M_Z): 0.0282 (data 0.0277). So the residues (vector decay constants) are the missing
-PM input; fpi and fK are themselves assigned counts (HadronsTransitions.EmissionScale), so a vector count
+PM input; fpi and fK are themselves assigned counts (HadronTransitions.EmissionScale), so a vector count
 would be a fit until the emission space is derived.
 """
 import os, numpy as np

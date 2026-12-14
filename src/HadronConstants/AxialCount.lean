@@ -12,7 +12,7 @@ from the carriers' confined motion on the `3×3×3` cube.
 Inputs, each already in the tree:
 
 * **three carriers** — a colour-neutral baryon holds one carrier of each of the `σ − χ = 3`
-  colours (`HadronsSubstrate.Occupancy`: colour neutrality);
+  colours (`HadronSubstrate.Occupancy`: colour neutrality);
 * **one bit of spin per carrier** — `E8Substrate.PersistenceCounts.leg_state_binary`;
 * **the `u/d` doublet with unit raising/lowering entries** — `E8Action.ChargedCurrent`
   (`raising_entries`, the su(2) doublet algebra);

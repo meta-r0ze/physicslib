@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Interval-arithmetic enclosure of the E8 neutron lifetime with the full Fermi factor and the
-electron's outer radiative correction (continuum route; HadronsSubstrate REVIEW §0, §2).
+electron's outer radiative correction (continuum route; HadronSubstrate REVIEW §0, §2).
 
 Inputs are the E8 bounds already proved in Lean: alpha (E8Constants.Values.alpha_bounds),
 E0 = m_n - m_p (NeutronContinuum.cutoff_bounds), m_p (CompositeMasses.proton_value), G_F and

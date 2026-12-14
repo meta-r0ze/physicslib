@@ -17,7 +17,7 @@ label tells a coincident pair apart, the pair does not persist.
   spin tells it apart: only the antisymmetric spin states persist, `C(2, 2) = 1` of `2·2 = 4`
   (`IsospinLedger.likePersistingStates_eq_antisymmetric`, `PersistenceMechanics.PairStates`). An
   unlike pair is told apart by isospin: all four persist.
-* The orientation orbit (HadronsSubstrate `HadronForm`, downstream): a closed composite's coherent binding
+* The orientation orbit (HadronSubstrate `HadronForm`, downstream): a closed composite's coherent binding
   reverses both cover orientations every refresh, so no held reading tells them apart
   (`HadronForm.heldReading_forced`, `closed_cover_returns`): orbit 2.
 

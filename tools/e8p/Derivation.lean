@@ -24,7 +24,7 @@ namespace E8PDerivation
 /-- The repository libraries, in paper order. -/
 def roots : List Name :=
   [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `PMFlavor,
-    `ParticleAction, `ParticleConstants, `HadronsSubstrate, `PMAtoms, `PMCosmology, `Classification, `CN1, `ELEM,
+    `ParticleAction, `ParticleConstants, `HadronSubstrate, `PMAtoms, `PMCosmology, `Classification, `CN1, `ELEM,
     `E8PConstants, `E8PConstantsProof]
 
 def libOf (mod : Name) : Option Name := roots.find? (·.isPrefixOf mod)

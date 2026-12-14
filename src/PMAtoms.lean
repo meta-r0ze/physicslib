@@ -1,5 +1,5 @@
-import HadronsSubstrate
-import HadronsTransitions
+import HadronSubstrate
+import HadronTransitions
 import PMAtoms.Invariants
 import PMAtoms.E8AtomValues
 import PMAtoms.NuclearShells

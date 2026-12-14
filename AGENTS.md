@@ -31,8 +31,8 @@ src/ParticleConstants.lean  + src/ParticleConstants/
 src/PMFlavor.lean            + src/PMFlavor/
 src/ParticleTransitions.lean + src/ParticleTransitions/
 src/HadronConstants.lean   + src/HadronConstants/
-src/HadronsSubstrate.lean           + src/HadronsSubstrate/
-src/HadronsTransitions.lean      + src/HadronsTransitions/
+src/HadronSubstrate.lean           + src/HadronSubstrate/
+src/HadronTransitions.lean      + src/HadronTransitions/
 src/PMAtoms.lean             + src/PMAtoms/
 src/PMCosmology.lean         + src/PMCosmology/
 
@@ -106,7 +106,7 @@ Three groups (`src/AuditDependencies.lean` enforces them):
 | --- | --- | --- |
 | Foundation | PersistenceMechanics, E8Substrate, E8Action with `E8Action.Machine`, E8Constants | Only earlier Foundation libraries |
 | Particles | the rest of ParticleSubstrate (transport), ParticleAction, ParticleConstants, ParticleTransitions, PMFlavor | Foundation and each other. An import against the default order is a back-edge: list it in the audit's `backEdges` and in the importing library's OVERVIEW |
-| Composites | HadronConstants, HadronsSubstrate, HadronsTransitions, PMAtoms, PMCosmology | Everything earlier, one way |
+| Composites | HadronConstants, HadronSubstrate, HadronTransitions, PMAtoms, PMCosmology | Everything earlier, one way |
 
 A record's mass and its lifetime are readings of one system, so the Particles libraries may read
 each other. One canonical definition still holds: a back-edge reads a concept, it never redefines it.
@@ -127,8 +127,8 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Decay widths and lifetimes, decay transitions | ParticleTransitions | `Values`, `MuonDecay`, `MuonTransition` |
 | Generation change, CKM/mixing | PMFlavor | `CKM`, `FlavorCurrent`, `Values` |
 | Per-line and per-part hadron constants | HadronConstants | `Units` (`line`, `upkeep`, `strangeStep`, `inverseD`), `AxialCount`, `SpinFlavor`, `SingletReference`, `TollGovernor`, `StrangeCarrier`, `StrongDressing` |
-| Composite masses, nucleon interface | HadronsSubstrate | `CompositeMasses`, `NucleonInterface`, `Particle.mass`, `Values` |
-| Hadron decays (neutron, pion, kaon widths and lifetimes) | HadronsTransitions | `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
+| Composite masses, nucleon interface | HadronSubstrate | `CompositeMasses`, `NucleonInterface`, `Particle.mass`, `Values` |
+| Hadron decays (neutron, pion, kaon widths and lifetimes) | HadronTransitions | `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |
 | Cosmology readouts | PMCosmology | `Scaling`, `Thermodynamics` |
 | Experimental values and comparisons | `tools/e8p` | never in `src/` |

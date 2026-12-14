@@ -12,7 +12,7 @@ import PMFlavor.WolfensteinBar
 
 Single source for the CKM magnitudes used by later libraries, mirroring
 `E8Substrate.E8Values` and `E8Constants.Values`. Downstream code (`ParticleAction`,
-`HadronsSubstrate`, `e8p`) should import this module and use these names instead of writing
+`HadronSubstrate`, `e8p`) should import this module and use these names instead of writing
 `c₁₂c₁₃` or `s₁₂c₁₃` again.
 
 * `vud = c₁₂c₁₃`, `vus = s₁₂c₁₃`, `vub = s₁₃`, `vcb` — the standard-parametrization magnitudes

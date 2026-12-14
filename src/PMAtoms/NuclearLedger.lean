@@ -11,7 +11,7 @@ the deformed-actinide frontier; the post-frontier collective regime is separate.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction HadronsSubstrate
+open ParticleAction HadronSubstrate
 
 /-- The smooth certified mass ledger. -/
 def certifiedMass (z n : Nat) : ℝ :=

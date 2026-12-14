@@ -14,7 +14,7 @@ Imaginary Pauli matrices are written `σ_y = iK` with `K` real; each `y` factor 
 double commutator carries `(−1)^{#y}` (`sgn`).
 -/
 
-namespace HadronsSubstrate.SpinFlavor
+namespace HadronSubstrate.SpinFlavor
 open HadronConstants.AxialCount
 
 /-! ## The double commutator -/
@@ -85,4 +85,4 @@ theorem dc_nucleon_only :
   rw [dc_full, A, axial_count]
   decide +kernel
 
-end HadronsSubstrate.SpinFlavor
+end HadronSubstrate.SpinFlavor

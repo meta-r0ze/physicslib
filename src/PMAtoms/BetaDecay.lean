@@ -28,7 +28,7 @@ not insert measured half-lives.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction HadronsSubstrate
+open ParticleAction HadronSubstrate
 
 /-- Daughter of `β⁻` decay. -/
 def betaDaughter (p : Nuclide) : Nuclide := ⟨p.Z + 1, p.N - 1⟩

@@ -84,7 +84,7 @@ theorem governor_restricts {T : Type*} (B : Finset T) (keep : T → Prop) [Decid
 
 /-! ## Both pillars are already in the cell cost
 
-The composite's per-cell cost is the sum of all six pillars (`HadronsSubstrate.MesonMasses.geometricIndex_pillars`),
+The composite's per-cell cost is the sum of all six pillars (`HadronSubstrate.MesonMasses.geometricIndex_pillars`),
 an algebraic decomposition. It supplies neither the composite's transition duration floor nor
 its feedback law; those require a specified admitted execution. -/
 

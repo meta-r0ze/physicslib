@@ -93,7 +93,7 @@ added event instead gives `Re = 0`, `γ = 90°` (excluded by data). The conjugat
 its own toll (`RouteCount.eventCount`); the toll ledger and the transferred-weight ledger are
 separate. The weights (the hypotheses `hB`, `hA` of `removal_corner`) are the sector readout
 already used for every modulus, not a new reading: a colour event's probability is its route
-amplitude squared (`ConductionRule.readout`, `passages`; `HadronsSubstrate.EventPassages.event_probability`),
+amplitude squared (`ConductionRule.readout`, `passages`; `HadronSubstrate.EventPassages.event_probability`),
 the two-step's route amplitude is `κ₂κ₀` (`forward_two_step`), and Toll's expected counts add over
 transitions (`PersistenceMechanics.EventCount.expected_count_linear`). The sign of `Φ` is the CP-orientation readout, not fixed here.
 `CKM.δ` is this corner.
@@ -107,7 +107,7 @@ service schedule (`tools/cycle_carrier_phase.py`, `ParticleAction.MaximinRefresh
 
 The amplitudes `κ c` are path conductances read by the sector readout (`ConductionRule.readout`:
 amplitude `G` for a coloured record, probability `G` for a lepton; the count of records an event
-moves, `HadronsSubstrate.EventPassages`): `ConductionRule` gives the in-cycle one, `TransferAmplitude` the other-wall node one; the reference-wall node one is open. So
+moves, `HadronSubstrate.EventPassages`): `ConductionRule` gives the in-cycle one, `TransferAmplitude` the other-wall node one; the reference-wall node one is open. So
 there are two matrices, `J` for carriers off the axis and for carriers on it. If the persisting states
 are the label states, the observed matrix is `J` (normalized, with the dressing); otherwise it is
 `U_uᴴ J U_d`, with `U` the persistence rotation of each protocol (E8Action's wire; protocols from

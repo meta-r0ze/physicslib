@@ -44,7 +44,7 @@ directly), nor the time-orientation count (the electron closes on both orientati
 a colour flip by the refresh (the refresh is the doublet sign on every axis). A gap-regime reading
 needs a neutrino spectrum; GST (`|V_us| = √(m_d/m_s)`) moves the square into `m_d/m_s = (π/14)²`
 without explaining it. The count itself is derived above, in
-`HadronsSubstrate.EventPassages.eventPassages_eq_passages` (colour neutrality); the owner's
+`HadronSubstrate.EventPassages.eventPassages_eq_passages` (colour neutrality); the owner's
 passage has the runner's `G` by Closure (`EventPassages.event_probability`).
 
 Premises: Closure's equal share and PM-4's interface-limited conduction across the unit boundary

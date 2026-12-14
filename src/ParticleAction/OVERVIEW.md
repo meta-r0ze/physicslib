@@ -16,7 +16,7 @@ module docstrings. Older round-by-round notes are in git history.
 | Catalogue | 16 channels per generation, gauge directions, Q/B/L, spin fibre | Proved for the supplied representation (premises in SCOPE) |
 | Tier Ladder | Partition coefficients and fermion rows | [ParticleConstants](../ParticleConstants/OVERVIEW.md) |
 | Decays | Widths and lifetimes on the rows | [ParticleTransitions](../ParticleTransitions/OVERVIEW.md) |
-| Composites | Hadrons, atoms | HadronsSubstrate, PMAtoms |
+| Composites | Hadrons, atoms | HadronSubstrate, PMAtoms |
 
 Status letters in tables: D = proved for the stated objects. P = supplied
 premise or identification. O = open.

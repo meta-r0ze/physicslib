@@ -1,0 +1,54 @@
+import ParticleConstants.Values
+import HadronSubstrate.MesonMasses
+import HadronSubstrate.CompositeMasses
+
+/-! **Composite two-body phase space.**
+
+Standard two-body phase space for masses `M → m1 + m2`:
+
+```
+Φ₂ = √((M² − (m1+m2)²)(M² − (m1−m2)²)) / (8π M²).
+```
+
+The masses used for the kaon/pion instance are the E8 composite-mass formulas. The rate with a
+matrix element is `HadronicMatrixElement.rate`.
+-/
+
+noncomputable section
+namespace HadronTransitions.CompositePhaseSpace
+open HadronSubstrate
+open ParticleAction
+
+open HadronSubstrate.CompositeMasses
+open ParticleConstants.Values
+
+/-- Two-body phase space for `M → m1 + m2`. -/
+def twoBodyPhaseSpace (M m1 m2 : ℝ) : ℝ :=
+  Real.sqrt ((M ^ 2 - (m1 + m2) ^ 2) * (M ^ 2 - (m1 - m2) ^ 2)) /
+    (8 * Real.pi * M ^ 2)
+
+theorem twoBodyPhaseSpace_pos {M m1 m2 : ℝ}
+    (hM : 0 < M) (h1 : 0 ≤ m1) (h2 : 0 ≤ m2) (h : m1 + m2 < M) :
+    0 < twoBodyPhaseSpace M m1 m2 := by
+  have hA : 0 < M ^ 2 - (m1 + m2) ^ 2 := by nlinarith
+  have hB : 0 < M ^ 2 - (m1 - m2) ^ 2 := by nlinarith
+  unfold twoBodyPhaseSpace
+  positivity
+
+/-- `K⁺ → π⁺ π⁰` phase space from the E8 composite masses. -/
+def kaonPionPhase : ℝ :=
+  twoBodyPhaseSpace kaonPlus pionPlus pion0
+
+/-- The E8 composite masses put the kaon above the pion-pair threshold. -/
+theorem kaonPionPhase_pos : 0 < kaonPionPhase := by
+  have h1 := pionPlus_value
+  have h2 := pion0_value
+  have h3 := kaonPlus_value
+  unfold kaonPionPhase
+  apply twoBodyPhaseSpace_pos
+  · linarith [h3.1]
+  · linarith [h1.1]
+  · linarith [h2.1]
+  · linarith [h1.2, h2.2, h3.1]
+
+end HadronTransitions.CompositePhaseSpace

@@ -167,7 +167,7 @@ def main():
         assert ids(owner, False) == expected
     assert {"muon_ratio", "tau_ratio", "top_ratio"} <= ids("ParticleConstants")
     assert {"muon_lifetime_s", "tau_mu_over_e", "tau_e_over_mu_width"} <= ids("ParticleTransitions")
-    assert "neutron_lifetime_predicted_s" in ids("HadronsTransitions")
+    assert "neutron_lifetime_predicted_s" in ids("HadronTransitions")
     assert "light_generations" in ids("E8Substrate")
     assert not (ids("ParticleTransitions") & ids("ParticleConstants"))
 

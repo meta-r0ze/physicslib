@@ -1,4 +1,4 @@
-# PM-first structural review of HadronsSubstrate and HadronConstants
+# PM-first structural review of HadronSubstrate and HadronConstants
 
 Reviewed baseline: `7beec81fd3e2b6d255304716c17025ac0121daa3`, branch `main`, 2026-12-12.
 The review follows AGENTS.md, SCOPE.md, tools/ai_lint.txt and both libraries' README/OVERVIEW/TODO.
@@ -93,7 +93,7 @@ No CompositeMasses definition changes. No change to the strange-step coefficient
 
 ## (c) TODO rewrites: open items only
 
-HadronsSubstrate now orders the remaining work as:
+HadronSubstrate now orders the remaining work as:
 
 1. One occupation account and a concrete whole execution, including charged-meson mass equalities.
 2. A joint spin record, metadata and service, avoiding unproved pair-register additivity.
@@ -131,7 +131,7 @@ Neither one-line correction nor whole-held compatibility resolves the strange-pa
 
 ## Coverage and validation limits
 
-The diagnostic finds all **28** Lean modules in the two library directories reachable from their two library roots; no orphan reviewed module is outside that static closure. The project import closure contains 551 modules across PersistenceMechanics, E8Substrate, E8Action, E8Constants, ParticleSubstrate, ParticleAction, ParticleConstants, PMFlavor, HadronConstants and HadronsSubstrate. This is an import-coverage statement, not a claim of semantic review or rechecking of all 551 modules.
+The diagnostic finds all **28** Lean modules in the two library directories reachable from their two library roots; no orphan reviewed module is outside that static closure. The project import closure contains 551 modules across PersistenceMechanics, E8Substrate, E8Action, E8Constants, ParticleSubstrate, ParticleAction, ParticleConstants, PMFlavor, HadronConstants and HadronSubstrate. This is an import-coverage statement, not a claim of semantic review or rechecking of all 551 modules.
 
 The review traces the ledger/record interfaces and the upstream definitions used in the findings. It does not independently certify all finite spin-flavour computations, the external perturbative derivations, or the complete transitive tree. No full build, full AuditStrict or full AuditDependencies run is claimed. Targeted Lean checks and the structural arithmetic checks are recorded separately with their actual results.
 
@@ -146,8 +146,8 @@ The Lean diagnostic needs current artifacts for the changed interface, pair-coun
 
 ### Checks actually completed
 
-All functional edits passed individual `lake env lean` checks. Only the required changed module artifacts were refreshed with `lake env lean -o ...` for dependent checks. Passed modules: PersistenceMechanics.Execution.CompositeExecution, E8Action.PairSubRecord, HadronsSubstrate.NucleonInterface, HadronsSubstrate.MesonLines, HadronsSubstrate.NucleonLedger and HadronsSubstrate.MagneticShare. Targeted downstream source checks also passed for HadronsSubstrate.SpinFlip, HadronsTransitions.NeutronTransition and HadronsTransitions.PionTransition.
+All functional edits passed individual `lake env lean` checks. Only the required changed module artifacts were refreshed with `lake env lean -o ...` for dependent checks. Passed modules: PersistenceMechanics.Execution.CompositeExecution, E8Action.PairSubRecord, HadronSubstrate.NucleonInterface, HadronSubstrate.MesonLines, HadronSubstrate.NucleonLedger and HadronSubstrate.MagneticShare. Targeted downstream source checks also passed for HadronSubstrate.SpinFlip, HadronTransitions.NeutronTransition and HadronTransitions.PionTransition.
 
 `lake env lean tools/check_hadron_structure.lean` passed. It verifies multi-line budget specialization, pi0 conservation, unchanged proposed spin values and absence of the retired duplicate. The seven printed proof dependencies contain only `propext`, `Classical.choice` and `Quot.sound`.
 
-The Python structural tests, exact rational commutator check, source reachability check, source syntax parse and `git diff --check` passed. `git diff --exit-code 7beec81 -- src/HadronsSubstrate/CompositeMasses.lean` confirms that the canonical mass-definition file is unchanged. No full build or whole-tree audit was run.
+The Python structural tests, exact rational commutator check, source reachability check, source syntax parse and `git diff --check` passed. `git diff --exit-code 7beec81 -- src/HadronSubstrate/CompositeMasses.lean` confirms that the canonical mass-definition file is unchanged. No full build or whole-tree audit was run.

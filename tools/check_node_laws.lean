@@ -20,6 +20,6 @@ run_cmd do
         throwError "Unapproved axiom {dep} in {name}"
   for mod in env.allImportedModuleNames do
     if ["PMFlavor", "ParticleAction", "ParticleConstants", "HadronConstants",
-        "HadronsSubstrate", "PMAtoms", "PMCosmology"].any (fun p => mod.toString.startsWith p) then
+        "HadronSubstrate", "PMAtoms", "PMCosmology"].any (fun p => mod.toString.startsWith p) then
       throwError "Later-library import {mod}"
   logInfo m!"Node laws: {names.length} declarations use only standard axioms; no later imports"

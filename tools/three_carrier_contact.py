@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Three confined carriers with a contact spin-spin (colour-magnetic) interaction (comparison tool).
 
-Question (HadronsSubstrate TODO, "Spin-spin term"): can one mutual interaction of the three carriers on the
+Question (HadronSubstrate TODO, "Spin-spin term"): can one mutual interaction of the three carriers on the
 MinimalCube give both the N-Delta step and the reduction of (5/3)<Sigma_z> from 1.377 toward 1.2754?
 
 Single carrier: the plain-truncation Hamiltonian of tools/confined_walk.py (s = 0), ground doublet
@@ -16,7 +16,7 @@ Result (n = 3, 4): the contact term fixed by N-Delta does not lower g_A. With po
 intermediate states only its first-order change is zero; with the negative-energy (pair) states it
 raises g_A (n = 3: 1.377 -> 1.43). kappa is 11-17 in lattice units, so first order is only
 indicative. The g_A excess is not this interaction; the candidates left are the pion emission space
-(HadronsSubstrate SpinFlavor: a static pion self-energy -K sum G^2 also splits N and Delta) and the
+(HadronSubstrate SpinFlavor: a static pion self-energy -K sum G^2 also splits N and Delta) and the
 centre-of-mass projection.
 
 Usage: python3 tools/three_carrier_contact.py   (needs numpy)

@@ -13,7 +13,7 @@ identification; O = open. See [SCOPE](../../SCOPE.md#named-premises).
 | --- | --- |
 | Upstream | PersistenceMechanics, E8Substrate, E8Action, E8Constants, KA, EP |
 | This library | Tier Ladder subsystems, coefficients, rows (`RowTemplate`) |
-| Downstream | PMFlavor, HadronsSubstrate, PMAtoms, PMCosmology |
+| Downstream | PMFlavor, HadronSubstrate, PMAtoms, PMCosmology |
 
 ## Tier Ladder
 
@@ -92,7 +92,7 @@ budget level. Which tier each generation holds follows from its mass link: `Mass
 `RegulationForcing.forced_fresh_bounded` needs eligible-displacement coverage only through
 its target tier. The full-admission `forced_fresh` is its specialization, with the same fresh
 set and no duplicated forcing proof. Finite composite instances use the bounded theorem;
-physical admission remains separate from support typing (HadronsSubstrate `ClosedHold`).
+physical admission remains separate from support typing (HadronSubstrate `ClosedHold`).
 
 `GenerationSharesCone` is a row premise (shared-cone floor), not a coefficient premise.
 

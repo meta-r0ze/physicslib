@@ -7,8 +7,8 @@ import ParticleAction
 import ParticleConstants
 import ParticleTransitions
 import PMFlavor
-import HadronsSubstrate
-import HadronsTransitions
+import HadronSubstrate
+import HadronTransitions
 import PMAtoms
 import PMCosmology
 import Classification
@@ -28,7 +28,7 @@ run_cmd do
   let env ← getEnv
   let prefixes : List Name :=
     [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `ParticleSubstrate,
-     `PMFlavor, `ParticleAction, `ParticleConstants, `ParticleTransitions, `HadronsSubstrate, `HadronsTransitions, `PMAtoms, `PMCosmology,
+     `PMFlavor, `ParticleAction, `ParticleConstants, `ParticleTransitions, `HadronSubstrate, `HadronTransitions, `PMAtoms, `PMCosmology,
      `Classification, `CN1, `ELEM]
   let isProject (n : Name) : Bool := prefixes.any (fun p => p.isPrefixOf n)
   let mut checked : Nat := 0

@@ -20,7 +20,7 @@ All bounds are E8 statements; measured masses are the comparison, never inputs.
 
 noncomputable section
 open PMAtoms
-open HadronsSubstrate.CompositeMasses
+open HadronSubstrate.CompositeMasses
 open ParticleAction.SharedUnits
 
 namespace PMAtoms

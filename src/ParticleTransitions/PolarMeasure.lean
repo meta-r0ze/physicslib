@@ -93,7 +93,7 @@ Neutron decay shows all three rules (`tools/beta_channel_modes.py`).
 3. Apply Rule 2. The electron's modes are continuum modes. The rate then uses the same phase
    space as the muon (`ParticleTransitions.MuonRate`, `PolarMeasure`). All inputs are E8
    values. The result is `954.3 s` without the proton's Coulomb pull and `923.4 s` with it
-   (`HadronsTransitions.NeutronContinuum`). The electron's own low-energy QED, on the same route, gives
+   (`HadronTransitions.NeutronContinuum`). The electron's own low-energy QED, on the same route, gives
    `909.2 s` in the numerical outer-correction calculation. The axial contribution remains separate. Experimental comparisons are in e8p.
 4. The small cube was `0.6%` from the continuum value without Coulomb. That was a coincidence of
    the neutron's energy, not a law.
@@ -132,7 +132,7 @@ not depend on the shape: every boundary of constant width `Δ` has length `πΔ`
 | Muon width, `192π³` | three-body phase space | `ParticleTransitions.MuonRate` |
 | `Φ₂ = 1/(8π)` | `ℝ³` momentum integral and energy shell | `ParticleTransitions.PolarMeasure` |
 | One-loop running unit `(α/4π) ln(M²/μ²)` | 4D shell integral, far below the cutoff | `E8Action.LoopMeasure` |
-| Neutron lifetime | phase space and Fermi factor | `HadronsTransitions.NeutronContinuum` |
+| Neutron lifetime | phase space and Fermi factor | `HadronTransitions.NeutronContinuum` |
 
 ## Places that must stay on the lattice
 

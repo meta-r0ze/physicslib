@@ -105,7 +105,7 @@ The muon lifetime is reported from the canonical Tier Ladder row in
 Small references, errors and residuals use scientific notation rather than printing
 as zero. Arithmetic enclosures certify the stated approximation, not theoretical
 uncertainty from omitted radiation or channels. The normalized kaon row reads
-`HadronsTransitions.ChargedCurrentRate.kaonMuLifetimeSeconds`. Its partial reference
+`HadronTransitions.ChargedCurrentRate.kaonMuLifetimeSeconds`. Its partial reference
 shares the same kaon inputs as the scored kaon/pion width ratio, so it is
 shown for context. The raw finite-kaon row is a tree-level intermediate.
 
@@ -121,7 +121,7 @@ names), `Experimental` (measured references), `Format` (text/JSON/LaTeX).
 | `E8Constants/` | `WeakMassPulls`, `ReadoutPulls`, `ScalarAccounting`, `HyperScope` | `src/E8Constants` |
 | `ParticleAction/` | `LeptonMassPulls`, `NeutrinoInputs` | `src/ParticleAction` |
 | `PMFlavor/` | `FlavorPulls`, `ExperimentalPulls` (values only from `PMFlavor.Values`); `CandidateTests` (candidate formulas against data, not reported values) | `src/PMFlavor` |
-| `HadronsSubstrate/` | `CompositeMassPulls` | `src/HadronsSubstrate` |
+| `HadronSubstrate/` | `CompositeMassPulls` | `src/HadronSubstrate` |
 | `PMAtoms/` | `Certified` (`--masses`), `Periodic` (`--periodic-table`), `Shells` (`--shells`), `Nuclear` (`--nuclear`) | `src/PMAtoms`, `src/PMAtoms/Values.lean` |
 
 Namespaces are unchanged (`E8PConstants.CompositeMassPulls`, …), so theorem names cited in the
@@ -154,7 +154,7 @@ filtering, audit, and LaTeX blocks; it does not duplicate any formula.
 See **[TODO.md](TODO.md)**. Current coverage: 124 values, matched against `PM-1-Arch/calculations/constants.txt`.
 Reports group values by the top-level module in the cited theorem: `E8Substrate`,
 `E8Constants`, `ParticleConstants`, `ParticleTransitions`, `PMFlavor`,
-`HadronsSubstrate`, `HadronsTransitions`, `PMAtoms` and `PMCosmology` as applicable.
+`HadronSubstrate`, `HadronTransitions`, `PMAtoms` and `PMCosmology` as applicable.
 This follows refactors automatically. `--module=NAME` filters the same ownership;
 `--paper` has been retired. JSON schema `pm.e8p.v2` uses a `module` field at report
 and row level; the old `paper` and display `section` fields are removed.

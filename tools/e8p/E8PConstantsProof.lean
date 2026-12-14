@@ -1,23 +1,23 @@
 import E8Constants.Values
-import HadronsSubstrate.Values
-import HadronsTransitions.Values
+import HadronSubstrate.Values
+import HadronTransitions.Values
 import E8Substrate.Values
 import PMFlavor.Values
 import PMCosmology.Scaling
 import PMCosmology.SubstrateLoad
 import PMCosmology.Tensions
 import PMCosmology.Primordial
-import E8PConstants.HadronsSubstrate.CompositeMassPulls
+import E8PConstants.HadronSubstrate.CompositeMassPulls
 import E8PConstants.ParticleAction.LeptonMassPulls
 import E8PConstants.E8Constants.WeakMassPulls
 import E8PConstants.E8Constants.ReadoutPulls
 import E8PConstants.E8Constants.FermionLawPulls
 import E8PConstants.E8Constants.StrongLedgerPulls
 import E8PConstants.E8Constants.VevFormPulls
-import HadronsSubstrate.MesonMasses
-import HadronsTransitions.PionWidth
-import HadronsTransitions.KaonWidth
-import HadronsTransitions.KaonPionRatio
+import HadronSubstrate.MesonMasses
+import HadronTransitions.PionWidth
+import HadronTransitions.KaonWidth
+import HadronTransitions.KaonPionRatio
 import ParticleAction.Values
 import ParticleConstants.Values
 import ParticleTransitions.Values
@@ -26,7 +26,7 @@ import E8PConstants.E8Substrate.ExperimentalComparison
 import E8PConstants.PMFlavor.ExperimentalPulls
 import E8PConstants.E8Constants.ScalarAccounting
 import E8PConstants.PMFlavor.FlavorPulls
-import E8PConstants.HadronsSubstrate.CompositeMassPulls
+import E8PConstants.HadronSubstrate.CompositeMassPulls
 import E8PConstants.E8Constants.HyperScope
 import PMAtoms
 import E8PConstants
@@ -58,8 +58,8 @@ def value : Key → ℝ
   | .load => PMCosmology.loadFactor
   | .hubbleLate => (674 : ℝ) / 10 * PMCosmology.loadFactor
   | .clusteringLate => (832 : ℝ) / 1000 / PMCosmology.loadFactor
-  | .protonRatio => HadronsSubstrate.Values.proton
-  | .neutronRatio => HadronsSubstrate.Values.neutron
+  | .protonRatio => HadronSubstrate.Values.proton
+  | .neutronRatio => HadronSubstrate.Values.neutron
   | .muonRatio => ParticleConstants.Values.muon
   | .hubbleSigma => (1 / 2 : ℝ) * PMCosmology.loadFactor
   | .s8Sigma => ((13 : ℝ) / 1000) / PMCosmology.loadFactor
@@ -118,25 +118,25 @@ def value : Key → ℝ
   | .bOverC => ParticleConstants.Values.bOverC
   | .tauMuOverE => ParticleTransitions.Values.muOverECorrected
   | .tauUniversality => ParticleTransitions.Values.universality
-  | .tauBeUndressed => HadronsTransitions.TauHadronic.BeUndressed
-  | .tauBeDressed => HadronsTransitions.TauHadronic.BeDressed
-  | .rTauUndressed => HadronsTransitions.TauHadronic.RtauUndressed
-  | .rTauDressed => HadronsTransitions.TauHadronic.RtauDressed
-  | .tauLifetimeUndressed => HadronsTransitions.TauHadronic.tauLifetimeUndressedSeconds
-  | .tauLifetimeDressed => HadronsTransitions.TauHadronic.tauLifetimeDressedSeconds
-  | .protonRadius => 4 * HadronsSubstrate.CompositeMasses.hbarc / (HadronsSubstrate.Values.proton * HadronsSubstrate.CompositeMasses.me)
-  | .pion0MeV => HadronsSubstrate.Values.pion0 * HadronsSubstrate.CompositeMasses.me
-  | .kaon0MeV => HadronsSubstrate.Values.kaon0 * HadronsSubstrate.CompositeMasses.me
-  | .kaonPlusMeV => HadronsSubstrate.Values.kaonPlus * HadronsSubstrate.CompositeMasses.me
+  | .tauBeUndressed => HadronTransitions.TauHadronic.BeUndressed
+  | .tauBeDressed => HadronTransitions.TauHadronic.BeDressed
+  | .rTauUndressed => HadronTransitions.TauHadronic.RtauUndressed
+  | .rTauDressed => HadronTransitions.TauHadronic.RtauDressed
+  | .tauLifetimeUndressed => HadronTransitions.TauHadronic.tauLifetimeUndressedSeconds
+  | .tauLifetimeDressed => HadronTransitions.TauHadronic.tauLifetimeDressedSeconds
+  | .protonRadius => 4 * HadronSubstrate.CompositeMasses.hbarc / (HadronSubstrate.Values.proton * HadronSubstrate.CompositeMasses.me)
+  | .pion0MeV => HadronSubstrate.Values.pion0 * HadronSubstrate.CompositeMasses.me
+  | .kaon0MeV => HadronSubstrate.Values.kaon0 * HadronSubstrate.CompositeMasses.me
+  | .kaonPlusMeV => HadronSubstrate.Values.kaonPlus * HadronSubstrate.CompositeMasses.me
   | .baryonPmJ => PMCosmology.Primordial.baryonRatio PMFlavor.Values.jarlskog
   | .baryonPm3J => PMCosmology.Primordial.baryonRatio PMFlavor.Values.jarlskogGeo
-  | .pionPlusMeV => HadronsSubstrate.Values.pionPlus * HadronsSubstrate.CompositeMasses.me
-  | .lambda0MeV => HadronsSubstrate.HadronForm.template HadronsSubstrate.Composite.lambda0 * HadronsSubstrate.CompositeMasses.me
-  | .gANucleon => HadronsTransitions.Values.gA
-  | .lambdaMomentCore => HadronsSubstrate.Values.lambdaCore
-  | .omegaMomentCore => HadronsSubstrate.Values.omegaCore
-  | .fPiMeV => HadronsTransitions.Values.pionDecayConstantE8 * HadronsSubstrate.CompositeMasses.me
-  | .fKMeV => HadronsTransitions.Values.kaonDecayConstantE8 * HadronsSubstrate.CompositeMasses.me
+  | .pionPlusMeV => HadronSubstrate.Values.pionPlus * HadronSubstrate.CompositeMasses.me
+  | .lambda0MeV => HadronSubstrate.HadronForm.template HadronSubstrate.Composite.lambda0 * HadronSubstrate.CompositeMasses.me
+  | .gANucleon => HadronTransitions.Values.gA
+  | .lambdaMomentCore => HadronSubstrate.Values.lambdaCore
+  | .omegaMomentCore => HadronSubstrate.Values.omegaCore
+  | .fPiMeV => HadronTransitions.Values.pionDecayConstantE8 * HadronSubstrate.CompositeMasses.me
+  | .fKMeV => HadronTransitions.Values.kaonDecayConstantE8 * HadronSubstrate.CompositeMasses.me
   | .wRatio => Real.sqrt (1 - E8Constants.clockRatio)
   | .gaugeHyper => E8Constants.Values.ledger E8Constants.Values.reqY
   | .gaugeColour => E8Constants.Values.colourLedger
@@ -157,21 +157,21 @@ def value : Key → ℝ
   | .electronClosure => E8Constants.Values.electronClosureRatio
   | .vud => PMFlavor.Values.vud
   | .vudDressed => PMFlavor.Values.vudDressed
-  | .neutronSpectralFraction => HadronsTransitions.neutronSpectralFraction
+  | .neutronSpectralFraction => HadronTransitions.neutronSpectralFraction
   | .muonLifetimeSeconds => ParticleTransitions.Values.muonLifetimeSeconds
-  | .neutronLifetimePredicted => HadronsTransitions.Values.neutronLifetimeContinuumCoulombSeconds
-  | .pionLifetimePredicted => HadronsTransitions.Values.pionMuLifetimeSeconds
-  | .kaonMuLifetimeSeconds => HadronsTransitions.Values.kaonMuLifetimeSeconds
-  | .kaonPionRatio => HadronsTransitions.Values.kaonPionRatioRadiative
-  | .pionFiniteWidth => HadronsTransitions.pionFiniteWidth
-  | .pionFiniteLifetime => HadronsTransitions.pionFiniteLifetime
-  | .kaonFiniteWidth => HadronsTransitions.kaonFiniteWidth
-  | .kaonFiniteLifetime => HadronsTransitions.kaonFiniteLifetime
-  | .neutralPionFiniteWidth => HadronsTransitions.neutralPionFiniteWidth
-  | .neutralPionFiniteLifetime => HadronsTransitions.neutralPionFiniteLifetime
-  | .pionFiniteLifetimeSeconds => HadronsTransitions.pionFiniteLifetimeSeconds
-  | .kaonFiniteLifetimeSeconds => HadronsTransitions.kaonFiniteLifetimeSeconds
-  | .neutralPionFiniteLifetimeSeconds => HadronsTransitions.Values.neutralPionFiniteLifetimeSeconds
+  | .neutronLifetimePredicted => HadronTransitions.Values.neutronLifetimeContinuumCoulombSeconds
+  | .pionLifetimePredicted => HadronTransitions.Values.pionMuLifetimeSeconds
+  | .kaonMuLifetimeSeconds => HadronTransitions.Values.kaonMuLifetimeSeconds
+  | .kaonPionRatio => HadronTransitions.Values.kaonPionRatioRadiative
+  | .pionFiniteWidth => HadronTransitions.pionFiniteWidth
+  | .pionFiniteLifetime => HadronTransitions.pionFiniteLifetime
+  | .kaonFiniteWidth => HadronTransitions.kaonFiniteWidth
+  | .kaonFiniteLifetime => HadronTransitions.kaonFiniteLifetime
+  | .neutralPionFiniteWidth => HadronTransitions.neutralPionFiniteWidth
+  | .neutralPionFiniteLifetime => HadronTransitions.neutralPionFiniteLifetime
+  | .pionFiniteLifetimeSeconds => HadronTransitions.pionFiniteLifetimeSeconds
+  | .kaonFiniteLifetimeSeconds => HadronTransitions.kaonFiniteLifetimeSeconds
+  | .neutralPionFiniteLifetimeSeconds => HadronTransitions.Values.neutralPionFiniteLifetimeSeconds
   | .bRes => E8Constants.residual E8Constants.Values.alpha
   | .rydbergEV => PMAtoms.rydbergEV
   | .bohrRadius => PMAtoms.bohrRadiusAngstrom
@@ -218,11 +218,11 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | protonRatio =>
-    have h := HadronsSubstrate.Values.proton_value
+    have h := HadronSubstrate.Values.proton_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | neutronRatio =>
-    have h := HadronsSubstrate.Values.neutron_value
+    have h := HadronSubstrate.Values.neutron_value
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | muonRatio =>
@@ -372,7 +372,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutronSpectralFraction =>
-    have h := HadronsTransitions.neutronSpectralFraction_bounds_weighted
+    have h := HadronTransitions.neutronSpectralFraction_bounds_weighted
     norm_num [bounds, value] at h ⊢
     exact h
   | muonLifetimeSeconds =>
@@ -380,55 +380,55 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutronLifetimePredicted =>
-    have h := HadronsTransitions.Values.neutronLifetimeContinuumCoulombSeconds_bounds
+    have h := HadronTransitions.Values.neutronLifetimeContinuumCoulombSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pionLifetimePredicted =>
-    have h := HadronsTransitions.Values.pionMuLifetimeSeconds_bounds
+    have h := HadronTransitions.Values.pionMuLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | kaonMuLifetimeSeconds =>
-    have h := HadronsTransitions.Values.kaonMuLifetimeSeconds_bounds
+    have h := HadronTransitions.Values.kaonMuLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | kaonPionRatio =>
-    have h := HadronsTransitions.Values.kaonPionRatioRadiative_bounds
+    have h := HadronTransitions.Values.kaonPionRatioRadiative_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pionFiniteWidth =>
-    have h := HadronsTransitions.pionFiniteWidth_bounds
+    have h := HadronTransitions.pionFiniteWidth_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pionFiniteLifetime =>
-    have h := HadronsTransitions.pionFiniteLifetime_bounds
+    have h := HadronTransitions.pionFiniteLifetime_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | kaonFiniteWidth =>
-    have h := HadronsTransitions.kaonFiniteWidth_bounds
+    have h := HadronTransitions.kaonFiniteWidth_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | kaonFiniteLifetime =>
-    have h := HadronsTransitions.kaonFiniteLifetime_bounds
+    have h := HadronTransitions.kaonFiniteLifetime_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutralPionFiniteWidth =>
-    have h := HadronsTransitions.neutralPionFiniteWidth_bounds
+    have h := HadronTransitions.neutralPionFiniteWidth_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutralPionFiniteLifetime =>
-    have h := HadronsTransitions.neutralPionFiniteLifetime_bounds
+    have h := HadronTransitions.neutralPionFiniteLifetime_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pionFiniteLifetimeSeconds =>
-    have h := HadronsTransitions.pionFiniteLifetimeSeconds_bounds
+    have h := HadronTransitions.pionFiniteLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | kaonFiniteLifetimeSeconds =>
-    have h := HadronsTransitions.kaonFiniteLifetimeSeconds_bounds
+    have h := HadronTransitions.kaonFiniteLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutralPionFiniteLifetimeSeconds =>
-    have h := HadronsTransitions.Values.neutralPionFiniteLifetimeSeconds_bounds
+    have h := HadronTransitions.Values.neutralPionFiniteLifetimeSeconds_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | bRes =>
@@ -497,16 +497,16 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
   | darkRaw =>
     norm_num [bounds, value, PMCosmology.darkRatio]
   | pionPlusMeV =>
-    have h := HadronsSubstrate.Values.pionPlus_mev_value
-    norm_num [bounds, value, HadronsSubstrate.Values.pionPlus,
-      HadronsSubstrate.CompositeMasses.me, E8Substrate.Values.electronMassMeV] at h ⊢
+    have h := HadronSubstrate.Values.pionPlus_mev_value
+    norm_num [bounds, value, HadronSubstrate.Values.pionPlus,
+      HadronSubstrate.CompositeMasses.me, E8Substrate.Values.electronMassMeV] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | fPiMeV =>
-    have h := HadronsTransitions.Values.pionDecayConstantMeV_bounds
+    have h := HadronTransitions.Values.pionDecayConstantMeV_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | fKMeV =>
-    have h := HadronsTransitions.Values.kaonDecayConstantMeV_bounds
+    have h := HadronTransitions.Values.kaonDecayConstantMeV_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | wRatio =>
@@ -538,27 +538,27 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | tauBeUndressed =>
-    have h := HadronsTransitions.TauHadronic.be_undressed_bounds
+    have h := HadronTransitions.TauHadronic.be_undressed_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | tauBeDressed =>
-    have h := HadronsTransitions.TauHadronic.be_dressed_bounds
+    have h := HadronTransitions.TauHadronic.be_dressed_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | rTauUndressed =>
-    have h := HadronsTransitions.TauHadronic.RtauUndressed_bounds
+    have h := HadronTransitions.TauHadronic.RtauUndressed_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | rTauDressed =>
-    have h := HadronsTransitions.TauHadronic.RtauDressed_bounds
+    have h := HadronTransitions.TauHadronic.RtauDressed_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | tauLifetimeUndressed =>
-    have h := HadronsTransitions.TauHadronic.tauLifetime_bounds
+    have h := HadronTransitions.TauHadronic.tauLifetime_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1.1, h.1.2]
   | tauLifetimeDressed =>
-    have h := HadronsTransitions.TauHadronic.tauLifetime_bounds
+    have h := HadronTransitions.TauHadronic.tauLifetime_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.2.1, h.2.2]
   | bOverC =>
@@ -566,35 +566,35 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | protonRadius =>
-    have h := HadronsSubstrate.Values.protonRadius_value
+    have h := HadronSubstrate.Values.protonRadius_value
     norm_num [bounds, value] at h ⊢
     constructor <;> linarith [h.1, h.2]
   | pion0MeV =>
-    have h := HadronsSubstrate.Values.pion0_mev_value
+    have h := HadronSubstrate.Values.pion0_mev_value
     norm_num [bounds, value] at h ⊢
     constructor <;> linarith [h.1, h.2]
   | lambda0MeV =>
-    have h := HadronsSubstrate.Values.lambda0_template_mev
+    have h := HadronSubstrate.Values.lambda0_template_mev
     norm_num [bounds, value] at h ⊢
     constructor <;> linarith [h.1, h.2]
   | gANucleon =>
-    have h := HadronsTransitions.Values.gA_bounds
+    have h := HadronTransitions.Values.gA_bounds
     norm_num [bounds, value] at h ⊢
     constructor <;> linarith [h.1, h.2]
   | lambdaMomentCore =>
-    have h := HadronsSubstrate.Values.lambdaCore_bounds
+    have h := HadronSubstrate.Values.lambdaCore_bounds
     norm_num [bounds, value] at h ⊢
     constructor <;> linarith [h.1, h.2]
   | omegaMomentCore =>
-    have h := HadronsSubstrate.Values.omegaCore_bounds
+    have h := HadronSubstrate.Values.omegaCore_bounds
     norm_num [bounds, value] at h ⊢
     constructor <;> linarith [h.1, h.2]
   | kaon0MeV =>
-    have h := HadronsSubstrate.Values.kaon0_mev_value
+    have h := HadronSubstrate.Values.kaon0_mev_value
     norm_num [bounds, value] at h ⊢
     constructor <;> linarith [h.1, h.2]
   | kaonPlusMeV =>
-    have h := HadronsSubstrate.Values.kaonPlus_mev_value
+    have h := HadronSubstrate.Values.kaonPlus_mev_value
     norm_num [bounds, value] at h ⊢
     constructor <;> linarith [h.1, h.2]
   | baryonPmJ =>
@@ -669,7 +669,7 @@ def formulaHeads : List Name :=
 
 /-- Namespaces whose definitions the walk may open. -/
 def ownRoots : List Name :=
-  [`E8Substrate, `E8Constants, `PMFlavor, `HadronsSubstrate, `HadronsTransitions, `ParticleAction,
+  [`E8Substrate, `E8Constants, `PMFlavor, `HadronSubstrate, `HadronTransitions, `ParticleAction,
    `ParticleTransitions, `ParticleConstants, `PMCosmology, `PMAtoms, `E8Action,
    `ParticleSubstrate, `PersistenceMechanics, `E8PConstants]
 

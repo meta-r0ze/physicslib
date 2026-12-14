@@ -1,6 +1,6 @@
 # HadronConstants — checked formulas and their admissions
 
-Composite executions and mass ledgers are in [HadronsSubstrate](../HadronsSubstrate/OVERVIEW.md).
+Composite executions and mass ledgers are in [HadronSubstrate](../HadronSubstrate/OVERVIEW.md).
 Open mechanisms are in [TODO](TODO.md). Structural evidence is in
 `tools/hadron_structure_review_report.md` and `tools/hadron_structure_review.py`.
 
@@ -43,4 +43,4 @@ The generic `ReserveSelection` theorem needs selection of intake at fixed necess
 a cheaper persistent alternative at every strict surplus, and identification of the conserved
 reserve with phase-coupled work debt. Those are open physical admissions. Neither cell-budget
 algebra, a finite register nor a uniform Governor credit discharges them; the whole's six-pillar
-map is in [HadronsSubstrate OVERVIEW](../HadronsSubstrate/OVERVIEW.md#nucleon-whole-pillar-and-operational-action-map).
+map is in [HadronSubstrate OVERVIEW](../HadronSubstrate/OVERVIEW.md#nucleon-whole-pillar-and-operational-action-map).

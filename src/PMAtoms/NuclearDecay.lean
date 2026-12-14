@@ -23,7 +23,7 @@ layer is separate.
 
 noncomputable section
 namespace PMAtoms
-open ParticleAction HadronsSubstrate
+open ParticleAction HadronSubstrate
 
 /-- `β⁺` Q-value: parent minus daughter minus the emitted positron. -/
 def nuclearBetaPlusQ (p : Nuclide) : ℝ :=
@@ -101,7 +101,7 @@ def nuclearDecayRegime (p : Nuclide) : NuclearRegime :=
 end PMAtoms
 
 namespace PMAtoms
-open ParticleAction HadronsSubstrate
+open ParticleAction HadronSubstrate
 
 theorem pb_nuclearDecayRegime :
     nuclearDecayRegime ⟨82, 126⟩ = .mid := by
