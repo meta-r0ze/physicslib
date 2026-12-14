@@ -314,3 +314,11 @@ family of individually lumpable actions. On a full product, compress_iff tests
 any cursor code by successor congruence and equality of observed actions.
 On a prime cycle, prime_clock proves every successor-compatible cursor code
 is constant or injective by propagating a collision around the additive group.
+
+## Composite records over a finite horizon
+
+CompositeExecution.record_laws gives all six pillars in every active part
+and the whole, binding presence, the accumulated intake bound, absolute
+label reconstruction with reference metadata, and boundary admissibility.
+It quantifies over persisting executions and does not assert that an
+arbitrary supplied whole is linked.
