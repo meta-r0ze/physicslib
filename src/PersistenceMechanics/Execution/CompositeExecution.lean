@@ -31,7 +31,10 @@ object, not only in its parts. `whole` is that record: the composite's collectiv
 (relative positions, channel amplitudes). A decay is a failure there with every part intact: an
 open channel is a direction in which the whole has no room (`TransitionExecution`). Paper III's
 three rules constrain the interface; they do not give the whole's record, so it is a separate
-field (`not_persists_of_whole`, `whole_pillars`).
+field (`not_persists_of_whole`, `whole_pillars`). The canonical `ofCoarse` constructor and
+`WholeLinked` certificate in `Execution.InducedWhole` instead derive its substrate, tick and
+start from a lumpable part readout and force the model trace to match that same execution.
+Legacy field constructors do not carry this certificate automatically.
 
 The state is the tuple of part states and the tick is the parts' ticks side by side
 (`tick_iterate`). `Persists`: every part persists, the binding is coherent, the overhead fits the
@@ -75,14 +78,24 @@ namespace CompositeExecution
 
 variable {E : Type*} [NormedAddCommGroup E] {P Q : Type*} {n : ℕ} {G : Type*}
 
+/-- Canonical joint state, available before constructing a whole. -/
+abbrev JointState (part : Fin n → AdmittedExecution E P) : Type := ∀ i, (part i).Sub
+
+/-- Canonical side-by-side joint update. A physical interacting update needs its own
+realization; coarse readout does not add interactions absent from this update. -/
+def jointTick (part : Fin n → AdmittedExecution E P) : JointState part → JointState part :=
+  fun s i => (part i).tick (s i)
+
+def jointStart (part : Fin n → AdmittedExecution E P) : JointState part := fun i => (part i).start
+
 /-- The composite substrate state: one state per part. -/
-abbrev Sub (c : CompositeExecution E P Q n G) : Type := ∀ i, (c.part i).Sub
+abbrev Sub (c : CompositeExecution E P Q n G) : Type := JointState c.part
 
 /-- One composite tick: every part ticks. -/
-def tick (c : CompositeExecution E P Q n G) : c.Sub → c.Sub := fun s i => (c.part i).tick (s i)
+def tick (c : CompositeExecution E P Q n G) : c.Sub → c.Sub := jointTick c.part
 
 /-- The composite start: every part at its start. -/
-def start (c : CompositeExecution E P Q n G) : c.Sub := fun i => (c.part i).start
+def start (c : CompositeExecution E P Q n G) : c.Sub := jointStart c.part
 
 /-- The composite trace is the parts' traces side by side. -/
 theorem tick_iterate (c : CompositeExecution E P Q n G) (t : ℕ) (i : Fin n) :

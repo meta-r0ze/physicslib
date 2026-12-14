@@ -47,3 +47,12 @@ selection of intake plus a cheaper persisting alternative at every strict surplu
 conserved reserve. An actual finite upper store bound is another conditional route. Neither
 follows from the six pillars or from minimizing spent action under a budget. See the
 [operational budget map](OVERVIEW.md#operational-budgets-and-clocks).
+
+
+`Execution.InducedWhole` extends the canonical CompositeExecution with `ofCoarse` and
+`WholeLinked`: a passive whole update is uniquely induced by local part updates exactly when
+the onto coarse readout is lumpable. No local rule reads the coarse coordinate. Future
+observations characterize the smallest autonomous refinement preserving a specified grain.
+The whole demand reads the coarse-changing portion of existing local work, not another bill.
+Physical model/cost/clock identifications and legacy instance migration remain application
+obligations. See `tools/induced_whole_report.md`.

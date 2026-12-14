@@ -45,3 +45,4 @@ import PersistenceMechanics.TickRegistration
 import PersistenceMechanics.ReadSurvival
 import PersistenceMechanics.ReserveSelection
 import PersistenceMechanics.Execution.StationaryParts
+import PersistenceMechanics.Execution.InducedWhole

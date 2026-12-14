@@ -350,3 +350,27 @@ The Flavor ownership audit is tools/flavor_split_report.md: 84 modules including
 78 primary Action and 6 Transitions; no moves. Fourteen isolated moves are import-safe and
 70 admit dependency-closed waves. Nine direct violations obstruct the complete partition;
 rate wrappers and facade exports must be separated before those moves.
+
+
+### Passive induced-whole construction
+
+PersistenceMechanics.Execution.InducedWhole supplies CompositeExecution.ofCoarse and
+WholeLinked without a second composite definition. The whole is only the coarse reading of
+local rules; joint_tick_local proves no part reads that coordinate. Lumpability is necessary
+and sufficient for its unique update on the observed image, and the whole trace is forced to
+be the readout of the part trace. Physical read-model fields/pillars remain to be realized.
+The whole demand is the coarse-changing subtotal of existing local work, never a surcharge.
+
+Born weights alone are not generically lumpable: two reference-fixing unitary records can
+have identical Born matrices and different next Born matrices under the same passage. Even
+independent local phases can break an interference grain. At such a grain no autonomous
+persistent induced whole exists under those rules; retain the necessary phase information.
+futureReadout/future_minimal characterize the smallest closed refinement for a specified
+local rule. Density/projector readings are sufficient coherent alternatives, not a selected
+smallest physical node record without its admitted operation family.
+
+The node instance remains gated on actual local service/reference state maps, read-model
+realizability and complete locally owned occurrences. WithStationaryParts currently supplies
+resource models, not a reference amplitude substrate. NodeAction is not placed on an assumed
+Born quotient. No generator, global coordinator or extra whole bill is introduced.
+See tools/induced_whole_report.md for the pillar table and nucleon/nucleus requirements.

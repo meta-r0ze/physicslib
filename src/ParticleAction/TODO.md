@@ -94,3 +94,19 @@ The implemented laws and stationary-part attachment are in OVERVIEW and
 - Map those passages to serviceTime/service_successor. Forward composition alone leaves
   three reference orders (2,1,0), (2,0,1), (1,2,0), not two. Derive class 1's place from the
   physical contract, not the written CKM product or data. See tools/reference_selection_report.md.
+
+
+## Induced whole from local rules
+
+- Supply the local service/reference substrate states and updates, including the stationary
+  reference execution behind its current resource account. Admit the physical joint readout
+  and prove lumpability from those local rules; no part may consult the coarse coordinate.
+- Test the requested class-transfer grain before using ofCoarse. Born weights alone are not
+  generically autonomous. Where closure fails, derive the smallest adequate refinement for
+  the admitted local operation family, retaining phase/metadata with its real capacity cost.
+- Identify each paid local occurrence and its intermediate states/clock, and prove that
+  their local ordered composition realizes the joint tick; whole demand reads
+  the subtotal moving the coarse coordinate, with no new whole bill. Realize the coarse
+  read-model trace and whole pillars; do not infer them from lumpability or scalar part totals.
+- Migrate NodeAction/legacy whole inputs only after the coupling and local-work identifications
+  are proved. See tools/induced_whole_report.md; no node generator selection is required.

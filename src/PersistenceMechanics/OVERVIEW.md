@@ -85,6 +85,7 @@ hydrogen (PMAtoms `HydrogenInterface`).
 | --- | --- | --- |
 | `AdmittedExecution` | record | State, tick, start, reading; the model's trace is the reading of the iterated tick. Persisting gives six pillars (`six_pillars`, `trace_viable`). |
 | `CompositeExecution` | interface | Parts, a binding Protocol, a record of the whole (`whole`: collective coordinates; a decay fails there with every part intact, `not_persists_of_whole`, `whole_pillars`) and an `Interface`: overhead paid from the interface's own capacity and the parts' slack (`slack_le`: at most `n pi` with one line per part; `slack_nonneg` for persisting parts; `own_capacity_needed`; `slack_le_budgets` and `own_capacity_needed_budgets` use arbitrary part intake budgets, and `total_demand_le_capacity` counts part plus additional interface demand once; nucleon instance: Hadrons `NucleonInterface`), labels read relative to a reference part (`reads_up_to_shift`, `single_part_reads_nothing`; an absolute reference label fixes the shift, `reads_absolute`), boundary transfer within reserve (`transfer_admissible`); `pillars`, `unbound_not_persists`, `unbounded_overhead_not_persists`. |
+| `InducedWhole` | passive whole | `factor_iff`, `lumpable_iff_unique_update`, `readout_iterate`; `ofCoarse`, `ofCoarse_linked`, `linked_trace`; local-only `joint_tick_local`; `future_lumpable`/`future_minimal` characterize the smallest autonomous refinement retaining observations. `classified_partition` and `coarse_work_by_local_owner` read the coarse-changing slices of existing local work once. Physical read-model realizability, local inventories/prices and pillar identifications remain admissions. |
 | `TransitionExecution` | transition | A `before` record viable until a handoff tick, carried into products that persist (`history_viable`); a record missing a pillar does not persist (`not_persists_of_missing`). `CompositeTransition`: the same with a composite `before` (heavy objects are composites of lines, `single_line_iff`): every part viable until the handoff (`CompositeExecution.ViableUntil`, `history_viable`, `holds_of_persists`); a failing part sinks the composite (`not_persists_of_part`). First instance: Decay `MuonTransition` (the muon composite to three light records). |
 
 **The binding Protocol: two readings in the tree, both event savings.** A composite's binding is
@@ -263,3 +264,40 @@ StationaryNecessity persistence of each attached part. `stationary_pillars` give
 Toll only; `total_demand_le_capacity` adds disjoint stationary work/intakes once. It does not
 redefine the nested rules, permit hidden shared capacity or change the host's label reference.
 ParticleAction's `NodeLaws.withReference` instantiates the stationary account with the canonical VacuumCell.
+
+
+## Passive induced-whole scope
+
+The whole is a readout, not a controller. CompositeExecution.jointTick advances each part from
+its own state only; joint_tick_local proves this invariant. ofCoarse constructs the existing
+composite type's whole substrate/tick/start from that update and an onto lumpable readout.
+Its read model must have exactly the resulting trace. WholeLinked distinguishes this path
+from legacy independent whole fields; no existing instance is silently certified.
+
+Lumpability is exactly equality of next coarse states on each fibre. Without it there is no
+autonomous persistent induced record at that grain under these local rules; refine the grain,
+not the local rules by global coordination. Uniqueness is on the observed image. Injective
+coarse-plus-metadata encoding always retains enough state, but does not make metadata free.
+futureReadout retains all future observations; future_minimal proves coarsest autonomous
+refinement of a requested observation, not physical implementability of an infinite code.
+
+The whole's work is the subtotal of actual local occurrences moving the coarse coordinate.
+classifiedCycle is a reporting view with identical operations/slots/prices; it adds no actor
+or surcharge. The remaining local work may move metadata or be inert. An occurrence can move
+both coarse state and metadata. Original local owner slices sum to the coarse subtotal;
+unsliced scalar part demands alone do not determine it. parentDemand applies to the corresponding
+coarse-changing counts. A further phase identity uses the canonical OperationalBilling bridge's
+local recurrence/calibration/boundedness admissions, not lumpability alone.
+
+No six-pillar model is inferred from a set quotient. Capacity is bounded by an admitted local
+allocation once its resource reading is identified; Toll carries with the same physical tick;
+Governor carries for a retained bounded observable. Margin, Map and Protocol require their
+actual coarse geometry/record/locally coherent readings. Every transfer needs its readout and
+clock/cost identification; stationary grains do not automatically fit a positive-drift model.
+The exact limits and local/Born counterexamples are in tools/induced_whole_report.md.
+
+The ofCoarse trace proof alone does not certify Model.demand equals that local subtotal:
+the current composite has no complete priced primitive inventory. Equal shifts of intake
+and demand leave reserve drift unchanged. The physical model/local-work identification
+therefore remains an explicit obligation; no independent whole bill is inferred or accepted
+as the physical interpretation of this constructor.

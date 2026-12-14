@@ -44,9 +44,10 @@ of these premises remains open for ParticleAction and hadrons; see `tools/hadron
 
 ## Applications (owned downstream)
 
-- E8Action must construct the composite whole's record, common clock and physical
-  part/binding/whole update/readout. Reuse `PillarNecessity` and the admitted execution API;
-  individual rest/moving examples do not discharge a collective instance.
+- Applications must supply a physical coarse readout and prove lumpability from the local
+  rules for CompositeExecution.ofCoarse, then realize its physical read model on that trace.
+  Migrate legacy independent whole fields only after supplying their WholeLinked map.
+  Individual rest/moving examples do not discharge the collective readout or its pillars.
 - ParticleAction and hadrons must discharge the actual inventory, calibrated price, phase coupling and
   surplus-selection/store premises above, in their owning NodeAction and whole-execution tasks.
 - Transition applications must derive each admitted cohort's probability and coupled handoff
@@ -60,3 +61,20 @@ clock/currency identification of the attached stationary accounts. Shared host r
 a joint allocation rather than added duplicate intake. A stationary reference used in the
 host's encoding needs a physical metadata/reference map; the attachment preserves existing
 host labels and does not automatically permit borrowing stationary slack for host overload.
+
+
+## Local induced-whole applications
+
+- Identify the admitted invariant joint carrier and observed coarse image; derive fibre
+  preservation from local rules without allowing any part to consult the coarse coordinate.
+  On failure, determine the smallest adequate closed refinement and its physical capacity/
+  tolerance. Future observation codes are a characterization, not free physical storage.
+- Supply actual primitive occurrence before/after states, local owners, prices and common
+  clock. Read whole demand from only the local work moving the coarse coordinate, with no
+  separate whole bill. Derive any coarse-only cost prediction via fibre constancy; scalar
+  part totals and endpoint displacement do not determine it.
+- Identify the retained reserve/intake, robust coarse viable neighbourhood, record drift/
+  tolerance, Protocol and feedback observable before claiming whole pillar transfer.
+  Prove coarse clock inheritance; do not invent a positive-drift model for a stationary grain.
+- Give stationary attachments an actual reference substrate/update/readout where needed;
+  their current resource models alone do not provide a joint amplitude state for lumpability.

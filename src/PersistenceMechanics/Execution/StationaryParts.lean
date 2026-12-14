@@ -5,7 +5,9 @@ import PersistenceMechanics.StationaryNecessity
 host's binding, whole and Interface rather than defining a competing interface or composite
 law. Stationary accounts have disjoint additional intake; sharing an existing host line must
 instead be booked in that line's demand. The host's label reference is unchanged: admitting
-stationary metadata into that encoding remains an application contract. -/
+stationary metadata into that encoding remains an application contract. These fields are
+resource models, not stationary amplitude substrate/tick/readout data; an induced physical
+whole needs that local execution link separately. -/
 namespace PersistenceMechanics.Execution.CompositeExecution
 open PersistenceMechanics PillarNecessity
 
