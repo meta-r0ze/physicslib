@@ -78,11 +78,19 @@ The implemented laws and stationary-part attachment are in OVERVIEW and
 
 ## Reference selection and event order
 
-- Discharge the physical independent-class-phase disturbance contract for robust_fixed_iff.
-  For the “Margin then Economy” reading, admit the competing suppression/routing programs,
-  complete costs and strict cheaper comparison. Normalize the selected singleton reference
-  and identify its global-phase representative before calling it e_r. Unitarity/robustness
-  alone do not select it; see tools/one_class_report.md.
-- Map the one-reference transitions to actual service opportunities with causal deadlines.
-  Distinguish reference classes (CKM acting order 2,1,0) from transfer classes (0,1,2).
-  Derive class 1's place from that map, not from the supplied CKM product or measured values.
+- Admit nonzero reference content through the physical readout or normalization; stationary
+  Capacity/Toll alone do not test amplitude content, and StationaryNecessity has no Map slot.
+  Discharge the independent-class-phase disturbance contract for robust_fixed_iff.
+- Identify the actual competing suppression/routing programs with NodeReferenceSelection's
+  positive additive edge account and admit a singleton competitor. Prove complete ownership
+  of baseline, shared/controller and routed work before using selected_support_singleton.
+  Its strict comparison already works for unequal positive edge prices; clock symmetry
+  does not supply arbitrary class permutations. Supply exact fixation for the vacuum-style
+  reference; merely preserving a ray leaves an eigenphase in its block.
+- Construct any physical reference handoff/local-frame map between one-reference passages:
+  actual primitive word, owner, slot allocation and deadlines. Reference-preserving root repair
+  is not automatically a reference-changing handoff. Book shared work once. Derive whether
+  this contract breaks the two stream-naming families' tie.
+- Map those passages to serviceTime/service_successor. Forward composition alone leaves
+  three reference orders (2,1,0), (2,0,1), (1,2,0), not two. Derive class 1's place from the
+  physical contract, not the written CKM product or data. See tools/reference_selection_report.md.

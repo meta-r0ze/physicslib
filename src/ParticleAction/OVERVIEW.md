@@ -285,8 +285,10 @@ unit phases or identify that update with the native exchange generator.
 
 `OneClassNode U r` and `one_class_node` give the exact conditional 1 direct-sum U(2) law:
 a unitary fixing e_r fixes its row and column, and its complementary referenceBlock is unitary.
-Physical Economy selection still needs an admitted candidate/price comparison; the three
-PersistenceSelections support theorems do not themselves define that minimizer. Singleton
+NodeReferenceSelection now proves the strict positive-edge-price comparison; physical use
+still needs the complete routed-work account and an admitted nonempty candidate family with
+a singleton competitor. The three PersistenceSelections support theorems alone do not define
+that physical minimizer. Singleton
 support is only a multiple of e_r until normalization and global-phase choice are supplied.
 See `tools/one_class_report.md` for the premise tests and the exact boundary of the claim.
 
@@ -324,3 +326,27 @@ availableFraction, which remains 11/43 and carries no clock interpretation.
 | `SubstrateLedger` | Hadrons `Nucleon` | Declared comparison ledger; not the ParticleConstants mass mechanism |
 
 Retire each when its importers read the Tier Ladder instead.
+
+
+### Reference Economy and chronological order
+
+`NodeReferenceSelection.routingPrice` explicitly prices reciprocal exchange edges touching
+support. `singleton_price`, `large_support_price`, `singleton_strictly_cheaper` prove that
+any singleton undercuts every larger support for arbitrary positive edge weights. Equal
+prices are unnecessary. `selected_support_singleton` applies FloorSelection.Selected with
+visible nonempty-content and singleton-competitor admissions. Physical work completeness
+and admission remain open; empty content is not excluded by stationary Map, which has no slot.
+
+`singleton_amplitude` and `fixed_singleton_one_class` remove scalar normalization/global-phase
+choice from the exact basis-fixing law. Ray fixation with eigenphase lambda!=1 instead gives
+lambda direct-sum U(2). The canonical zero-mode reference is exactly fixed.
+`forward_reference_order_count` proves that forward reference 2-before-0 admits three orders.
+The node schedule still has no physical handoff word, ownership, deadlines or event/service
+map. Even symmetric positive handoff prices can give one, two or three minimizing orders.
+ClockSymmetry.full_generation_image fixes the clock class and only swaps the other two;
+it does not enforce three equal edge prices. Details: tools/reference_selection_report.md.
+
+The Flavor ownership audit is tools/flavor_split_report.md: 84 modules including the facade,
+78 primary Action and 6 Transitions; no moves. Fourteen isolated moves are import-safe and
+70 admit dependency-closed waves. Nine direct violations obstruct the complete partition;
+rate wrappers and facade exports must be separated before those moves.

@@ -38,7 +38,10 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
 - **Place of class 1 in the event order.** The completion is the ordered product
   (`CKM.ckm_eq_product`); forward composition fixes class 0 before class 2, and class 1's place
   moves J by at most 2.5% (`tools/ckm_order_check.py`). Needs ParticleAction K3 event transport (node slot
-  order). More precisely, derive the chronological reference-class sequence along
+  order). Forward composition leaves three orders, not two. Construct the handoff's physical
+  word, owner, slots and deadlines before assigning a cost or breaking the two stream-family
+  tie. Equal per-handoff cost leaves all three tied. More precisely, derive the chronological
+  reference-class sequence along
   NodeLaws.serviceTime/service_successor: the current product acts with references 2,1,0,
   corresponding to transfer classes 0,1,2. The factor block-form identities do not select
   that service map or chronological order. Derive the handoff/local-frame identification
@@ -130,3 +133,14 @@ Each item names the ParticleAction work it waits on (ParticleAction TODO).
 - Keep both first-row readings visible downstream: `HadronTransitions.TauHadronic` reports
   `RtauUndressed`/`BeUndressed` (raw `vud`, `vus`) and `RtauDressed`/`BeDressed` (uniform `q`,
   `q² = 515/516`), neither canonical. Data pulls are in e8p (`tau_be_*`, `r_tau_*`, `tau_lifetime_s_*`).
+
+
+## Ownership split (audit only)
+
+- Resolve the nine complete-partition boundary edges listed in tools/flavor_split_report.md:
+  separate rate/flux wrappers from AllRootRestoration and TransferWorkLaw's Action core, and
+  split the root facade's Action and Transitions exports. Preserve one work/queue definition.
+- Before executing proposed move waves, settle namespace/API rewrites and mixed-file cuts.
+  The 14 isolated-safe modules and 70-module dependency-closed plan are import audits, not
+  authorization to move files in this task. Keep the remaining 14 modules blocked until their
+  later-library dependencies are removed or the primary ownership proposal is revised.

@@ -11,7 +11,7 @@ Data stay in `tools/e8p`.
 | Catalogue and labels | `Catalogue`, `CatalogueSpin`, `CatalogueGauge`, `CatalogueSelection`, `EPLabelGen` |
 | Stability thresholds | `CatalogueSelection.ThresholdStable`, `threshold_forbids_decay`, `negative_threshold` |
 | Units | `SharedUnits`, `PhysicalUnits` |
-| Node machine | `NodeInterface`, `NodeBoundary`, `NodeRecord`, `NodeLaws`, `NodeAction`; schedule in `MaximinRefresh`, `SectorBudget`, `FlipReadPricing`, `JointSuccessorConstraints`, `RootCollisionRoutes`, `WallCrossing` |
+| Node machine | `NodeInterface`, `NodeBoundary`, `NodeRecord`, `NodeLaws`, `NodeReferenceSelection`, `NodeAction`; schedule in `MaximinRefresh`, `SectorBudget`, `FlipReadPricing`, `JointSuccessorConstraints`, `RootCollisionRoutes`, `WallCrossing` |
 | Public ParticleAction exports | [Values](Values.lean) |
 | Proof map and open work | [OVERVIEW](OVERVIEW.md), [TODO](TODO.md) |
 | Named inputs | [SCOPE](../../SCOPE.md#named-premises) |

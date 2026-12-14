@@ -248,3 +248,22 @@ No angle, phase, number or product ordering changes. This is a conditional block
 identification, not a derivation of those physical factors or of their chronological order.
 Reference Economy selection and the event-to-service map remain admissions described in
 `tools/one_class_report.md`. Flavor imports ParticleSubstrate in the permitted direction.
+
+
+## Reference/order result and proposed ownership
+
+ParticleAction.NodeReferenceSelection proves the singleton-vs-larger-support comparison for
+arbitrary positive edge prices, under explicit nonempty/candidate/complete-cost admissions.
+It also proves exact fixation is invariant under a nonzero scalar representative and counts
+three forward-compatible reference orders. It does not derive a physical handoff, cost,
+deadline or chronological event-to-service map; no angle or CKM order is changed.
+See tools/reference_selection_report.md. The existing ckm_order_check.py compares all six
+orders and leaves three under the forward-composition constraint; data selects none here.
+
+The audit-only tools/flavor_split_report.md covers every ParticleFlavor Lean module and the
+root facade: 78 primary Action (mixing, current/amplitude and node-passage/work laws) and
+6 primary Transitions (population rates, admitted events, widths, flux/density, rate readouts).
+Each row includes a reason, proposed path and every project incoming/outgoing import edge.
+Fourteen modules can move individually under current import ranks, 70 in dependency-closed
+waves; the complete proposed split has nine boundary violations. Mixed work/rate helpers and
+facade exports need separation. No files or namespaces were moved.
