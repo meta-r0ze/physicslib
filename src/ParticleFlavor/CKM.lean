@@ -173,21 +173,21 @@ theorem rot23_one_reference {c s : ℝ} (h : c^2+s^2=1) :
     ParticleAction.NodeLaws.OneClassNode (rot23 c s) 0 := by
   refine ⟨Matrix.mem_unitaryGroup_iff'.mpr (rot23_unitary h), ?_⟩
   rw [Matrix.mulVec_single_one]
-  ext i; fin_cases i <;> simp [rot23, Pi.single_apply]
+  ext i; fin_cases i <;> simp [rot23]
 
 /-- The phase-carrying 13 factor has stationary reference class 1. -/
 theorem rot13_one_reference {c s : ℝ} {u : ℂ} (h : c^2+s^2=1)
     (hu : u * conj u=1) : ParticleAction.NodeLaws.OneClassNode (rot13 c s u) 1 := by
   refine ⟨Matrix.mem_unitaryGroup_iff'.mpr (rot13_unitary h hu), ?_⟩
   rw [Matrix.mulVec_single_one]
-  ext i; fin_cases i <;> simp [rot13, Pi.single_apply]
+  ext i; fin_cases i <;> simp [rot13]
 
 /-- The 12 factor has stationary reference class 2. -/
 theorem rot12_one_reference {c s : ℝ} (h : c^2+s^2=1) :
     ParticleAction.NodeLaws.OneClassNode (rot12 c s) 2 := by
   refine ⟨Matrix.mem_unitaryGroup_iff'.mpr (rot12_unitary h), ?_⟩
   rw [Matrix.mulVec_single_one]
-  ext i; fin_cases i <;> simp [rot12, Pi.single_apply]
+  ext i; fin_cases i <;> simp [rot12]
 
 /-- The supplied CKM product is three one-reference transitions. This is an algebraic
 identification of its factors, not a selection of their physical schedule order. -/
