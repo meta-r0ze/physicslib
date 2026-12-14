@@ -267,3 +267,9 @@ Each row includes a reason, proposed path and every project incoming/outgoing im
 Fourteen modules can move individually under current import ranks, 70 in dependency-closed
 waves; the complete proposed split has nine boundary violations. Mixed work/rate helpers and
 facade exports need separation. No files or namespaces were moved.
+
+## Tau comparisons
+
+Both first-row readings remain visible downstream. `HadronTransitions.TauHadronic` reports
+  `RtauUndressed`/`BeUndressed` (raw `vud`, `vus`) and `RtauDressed`/`BeDressed` (uniform `q`,
+  `q² = 515/516`), neither canonical. Data pulls are in e8p (`tau_be_*`, `r_tau_*`, `tau_lifetime_s_*`).
