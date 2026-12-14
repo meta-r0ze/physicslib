@@ -129,5 +129,28 @@ theorem aligned : ladderFrameᴴ * ladderFrame = 1 := by
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_three, ladderFrame]
 
+/-- Even without record-preserving flips, an off-diagonal active entry
+needs a common static input with nonzero amplitudes to both outputs. -/
+theorem shared_input {M : Mat} {i j : Fin 3} (h : (M * Mᴴ) i j ≠ 0) :
+    ∃ k, M i k ≠ 0 ∧ M j k ≠ 0 := by
+  rw [Matrix.mul_apply] at h
+  obtain ⟨k, _, hk⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
+  exact ⟨k, fun e => hk (by rw [e, zero_mul]),
+    fun e => hk (by rw [conjTranspose_apply, e, star_zero, mul_zero])⟩
+
+/-- If each static input reaches at most one active output, even a
+weighted permutation or a partial pairing leaves the same active lines. -/
+theorem exclusive {M : Mat}
+    (h : ∀ i j k, M i k ≠ 0 → M j k ≠ 0 → i = j) :
+    M * Mᴴ = diagonal (fun i => (M * Mᴴ) i i) := by
+  ext i j
+  by_cases e : i = j
+  · subst j
+    simp
+  rw [diagonal_apply_ne _ e]
+  by_contra hn
+  obtain ⟨k, hi, hj⟩ := shared_input hn
+  exact e (h i j k hi hj)
+
 end
 end ParticleConstants.MassFrames

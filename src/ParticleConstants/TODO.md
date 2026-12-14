@@ -41,3 +41,6 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   from the addressed packet returns. Determine whether the flips
   preserve the branch record and whether the resulting two active
   Gram matrices commute in the current's copy coordinates.
+- For each static input, enumerate the distinct active outputs surviving
+  the light projection. For shared inputs evaluate the coherent sum
+  before inferring nonzero overlap.

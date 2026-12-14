@@ -1,4 +1,5 @@
 """Exact control using the certified MassHop pattern lists, then comparison only."""
+from itertools import product
 from pathlib import Path
 import re
 
@@ -33,6 +34,17 @@ def check():
     m = [[w[g] if h == (g+1)%3 else 0 for h in G] for g in G]
     gram = [[sum(x*y.conjugate() for x,y in zip(r,s)) for s in m] for r in m]
     assert gram == [[1,0,0],[0,4,0],[0,0,25]]
+    # All signed unit/zero row pairs. Shared support can cancel.
+    rows = list(product((0, 1, -1), repeat=3))
+    cancelled = 0
+    for a, b in product(rows, repeat=2):
+        terms = [x*y for x, y in zip(a, b)]
+        if sum(terms):
+            assert any(x and y for x, y in zip(a, b))
+        elif any(terms):
+            cancelled += 1
+    assert cancelled > 0
+    print("shared support with cancellation", cancelled, "of", len(rows)**2)
     charged = frame("lepton")
     for neutral in (identity, charged):
         u = overlap(charged, neutral)

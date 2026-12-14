@@ -246,3 +246,7 @@ coordinate eigenvectors and their identity overlap.
 P — Reading both local flips on these fibres and assigning the
 singular masses in ladder order are extra identifications. See
 [the frame test](../../tools/mass_frames_report.md).
+
+D — `MassFrames.shared_input` and `exclusive` test support directly
+on the pairing, without factoring it into flips. A static input must
+reach two different active outputs to give an off-diagonal Gram entry.
