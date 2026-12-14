@@ -39,6 +39,15 @@ def test_coefficients():
     assert len({tuple((j+k)%3 for j in (0,2,1)) for k in range(3)}) == 3
     x = complex(3,4)/5
     assert x.real == x.conjugate().real and x.imag == -x.conjugate().imag
+    # PMNS formula controls use the geometric index enclosure, not data.
+    for index in (137.0359992, 137.0359993):
+        a, b, d = pi/10, (1+pi/21)/2, 3/index
+        cosine = ((1-a)-a*d)*(1-2*b)/(4*sqrt((1-a)*a*(1-b)*b*d))
+        mags = sqrt(a), sqrt(b*(1-d)), sqrt(d)
+        assert -1 < cosine < -0.5
+        for i, m in enumerate(mags):
+            ratio = m/(mags[(i+1)%3]*mags[(i+2)%3])
+            assert ratio < 0.5 or ratio > 1
     # F6 universal rescaling disappears in ratios. C2 two nonzero fits.
     assert F(2,3)/F(4,3) == F(1,2)
     assert all(1+m*m < (43*pi)**2 for m in (F(1,2), F(1,3)))
