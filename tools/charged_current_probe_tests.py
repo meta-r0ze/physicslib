@@ -67,5 +67,35 @@ def test_current():
         assert isclose((m-t)/(m+t), (16*m-16*t)/(16*m+16*t))
 
 
+def adj(u):
+    return [[z.conjugate() for z in row] for row in zip(*u)]
+
+
+def projector(u, j):
+    return [[x[j]*y[j].conjugate() for y in u] for x in u]
+
+
+def test_mass_frames():
+    # Fix a nontrivial node and output frame. Solve for an input frame,
+    # then verify the overlap trace in the interaction coordinates.
+    n = gate(0, 2, .6, .8)
+    u = gate(1, 2, .8, .6)
+    w = mul(u, mul(gate(0, 2, .6, .8j), gate(0, 1, .6, .8)))
+    wc = [[z.conjugate() for z in row] for row in w]
+    def quartet(v):
+        return (v[0][0]*v[1][1]*(v[0][1]*v[1][0]).conjugate()).imag
+    assert quartet(w) == -quartet(wc) != 0
+    for v in (w, wc):
+        d = mul(adj(n), mul(u, v))
+        current = mul(adj(u), mul(n, d))
+        for i in range(3):
+            for j in range(3):
+                assert abs(current[i][j]-v[i][j]) < 1e-12
+                rho = mul(n, mul(projector(d, j), adj(n)))
+                overlap = mul(projector(u, i), rho)
+                assert abs(sum(overlap[k][k] for k in range(3))-abs(w[i][j])**2) < 1e-12
+
+
 if __name__ == "__main__":
     test_current()
+    test_mass_frames()
