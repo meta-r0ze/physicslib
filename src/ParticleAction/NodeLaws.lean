@@ -75,7 +75,7 @@ theorem born_reference_column (U : Matrix (Fin 3) (Fin 3) ℂ) (k : Fin 3)
   unfold NodeRecord.branchWeight
   change Complex.normSq (U.col k j) = _
   rw [congrFun hcol j]
-  by_cases h : j = k <;> simp [Pi.single_apply, h, eq_comm]
+  by_cases h : j = k <;> simp [h]
 
 /-- A three-class unitary with a specified stationary basis reference. This predicate does
 not assert that Economy has selected the physical reference or a particular generator. -/
