@@ -297,3 +297,19 @@ for a timed crossing. See ParticleAction OVERVIEW, Named implementation
 premises. NodeBoundary gives incidence and walls. The two-leg incidence
 uses LinkKronComparison.two_leg_from_incidence. Identifying the interior
 with what the reference couples to is a reading of NodeBoundary.couples_iff.
+
+## Lepton action tests
+
+LeptonAction.share_iff reduces the supplied atmospheric share to the
+strength condition (21−π)Wμ = (21+π)Wτ for a positive total. A symmetric
+pair with common overlap cannot supply it. transverse_zero proves every
+linear response to the three transverse refresh displacements vanishes
+on the lepton axis. A charged-current outlet need not be that response.
+
+The quark removal rule of EventTransfer fixes the corner cosine under
+the subset booking. Its sign convention for J comes from wall naming.
+For the lepton inputs a = s12, b = s23 c13, d = s13 and k = |cos δ|,
+LeptonAction.removal_excluded proves d < kab, kad < b and kbd < a
+using PMNSIntervals. Thus no assignment obeys the analogous equality,
+even allowing the opposite cosine sign. This is a check of the supplied
+PMNS reading. It does not determine the physical mass frames.

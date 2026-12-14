@@ -49,7 +49,7 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
   half-turn over `21` channels, the in-cycle share's form (`HalfTurnAperture`: the aperture is
   always the half-turn; a full turn over `T − 1` has no role in the library). So `21 = ν + σ` (the
   sector's carriers plus the `σ` directions a line part holds, `StrangeCarrier.lineFootprint`; the
-  same `ν + σ` as PMAtoms `AlphaFinite.alphaCostScale`). Derive which channels a 23 transfer may use. The quark 23 has no balance (the second and third ParticleConstants rows are hierarchical).
+  same `ν + σ` as PMAtoms `AlphaFinite.alphaCostScale`). Derive which channels a 23 transfer may use and the overlap condition in LeptonAction.share_iff. The quark 23 has no balance (the second and third ParticleConstants rows are hierarchical).
   The balance's premise is reference-cost invariance: `ReferenceFlavor.reference_omitted_pair_balance`
   needs a cost invariant under the reference-omitted exchange `1 ↔ 2` (not a raw clock symmetry,
   `ParticleAction.Flavor.ExchangeConventions.reference_not_raw_clock_orbit`). Lead (2026-12-11): that exchange swaps the
@@ -94,21 +94,15 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
   three lepton forms. For quarks it would put the in-cycle share on |Vcb|, which the data rule out.
   Open: is the quark readout's one-label shift derived (a property of the up–down pair, `U_uᴴ J U_d`),
   or a fitted naming? Review this first: by the ParticleConstants order the CKM names are the odd ones out.
-- **The CKM phase: a lepton cross-check.** Its size is derived: the conjugate event's reverse jump
-  removes a subset of the forward two-step's transitions (`EventTransfer.removal_corner`), so
-  `CKM.δ = arccos(s₁₃/(s₁₂|V_cb|)) = 67.10°` (γ `67.06°`). The weights are the sector readout used
-  for every modulus (`EventTransfer` docstring). Ruled-out routes are in the same docstring. The sign
-  is a naming convention, not an open input (zoom-out 2026-12-10): swapping the wall names conjugates
-  the flux, `J → −J` (`LinkFlux.flux_swapped`), and swaps the forward event with its conjugate (the
-  conjugate runs the other wall's way, `ParticleAction.Flavor.GenerationCurrent`), i.e. matter with antimatter. So `sign J`
-  only says which events are called matter; the positive branch names the reference wall's forward
-  events matter, the same naming PMCosmology's baryon sign uses (`Downstream.pmJ_pos`). Open: apply
-  the same removal booking to the lepton sector once the PMNS row/column map is fixed (Frames, above),
-  and compare with the sum-rule phase (`ReferenceFlavor`).
+- **Lepton phase.** Derive a lepton event law or a different physical
+  modulus map. LeptonAction.removal_excluded rules out applying the same
+  quark removal equation to the declared three lepton magnitudes, even
+  after permuting them. A column relabelling that changes the magnitudes
+  would require a new test.
 - The undressed muon calibration of the outlet scalar. The common scalar on the admitted quark
   channels follows from Closure (`DressingInheritance.closure_contact_deficit`); why the muon
   strength carries no outlet factor is the application reading (on-axis refresh,
-  `refresh_along_own_axis`), not yet derived.
+  `refresh_along_own_axis`), still to be identified with a purely transverse response or another physical outlet law.
 
 ## Blocked on ParticleAction
 
@@ -116,7 +110,7 @@ Each item names the ParticleAction work it waits on (ParticleAction TODO).
 
 - **Admission.** The event is an admitted transition with Born branch weights (`FlavorTransition`).
   Open: each label state's record as its ParticleAction catalogue mode; the companion update
-  (`ParticleAction.Flavor.InCycleEvent.selected_encode`); RingReceiver field identification (ParticleAction K2).
+  (`ParticleAction.Flavor.InCycleEvent.selected_encode`); RingReceiver field identification (ParticleAction OVERVIEW, K2).
 
 ## Downstream needs
 

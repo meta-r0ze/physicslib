@@ -30,6 +30,7 @@ import ParticleFlavor.TriangleGamma
 
 
 import ParticleFlavor.PMNSIntervals
+import ParticleFlavor.LeptonAction
 
 import ParticleAction.Flavor.MassTermLaw
 import ParticleAction.Flavor.GenerationLink
