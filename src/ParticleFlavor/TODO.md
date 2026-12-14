@@ -26,15 +26,9 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
 
 ## Flavor-native (doable now)
 
-- **The node paths (|Vcb| and the 13 leg).** The remaining timed execution is tracked once in ParticleAction TODO,
-  Node machine. `ParticleAction.NodeBoundary` supplies the class walls and
-  leg counts, not a timed primitive path. ParticleAction `MaximinRefresh` proves the balanced service layer, but both tied stream
-  families and all conditional reference quotas remain. No class-one/class-two change is mapped
-  to a primitive service. The two-leg incidence theorem remains `LinkKronComparison.two_leg_from_incidence`.
-  The node's interior is derived from the reference's coupling (`NodeBoundary.couples_iff`), under
-  the cited reading that a system's interior is what its record couples to.
-  Flavor's remaining aperture question is why the promotion uses one cell's envelope
-  (`PromotionPath.vcb_eq`); the conductance formulas are unchanged.
+- **Crossing coefficients.** Derive unit aperture width and ownership of
+  the covering saving for promotion. Derive the unit-width boundary and
+  series transport for the 13 jump. QuarkAction gives the necessary tests.
 - **Place of class 1 in the event order.** The completion is the ordered product
   (`CKM.ckm_eq_product`); forward composition fixes class 0 before class 2, and class 1's place
   moves J by at most 2.5% (`tools/ckm_order_check.py`). Needs ParticleAction K3 event transport (node slot

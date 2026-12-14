@@ -281,3 +281,19 @@ no single class basis vector is fixed by both outer gates in one frame.
 CKM.scheduled_born recovers every squared modulus from the clocked column
 readout when the nonidentity word is the stated 12, 13, 23 sequence.
 The word is a hypothesis. The calculation does not identify a detector.
+
+## Crossing coefficients
+
+QuarkAction.crossing_flags identifies the two squared crossing coefficients
+from independent basis probes of the declared rotations. For f on 13 and
+g on 23 they are 4f(1−f) and c13² 4g(1−g). The factor c13 matters for
+the completed matrix. width_iff and boundary_iff show exactly which path
+assumptions reproduce these entries in the supplied conductance families.
+
+## Named implementation premises
+
+The active slot assignment, stream family and reference quota are needed
+for a timed crossing. See ParticleAction OVERVIEW, Named implementation
+premises. NodeBoundary gives incidence and walls. The two-leg incidence
+uses LinkKronComparison.two_leg_from_incidence. Identifying the interior
+with what the reference couples to is a reading of NodeBoundary.couples_iff.

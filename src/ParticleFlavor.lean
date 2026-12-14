@@ -8,6 +8,7 @@ import ParticleFlavor.FlavorInvariants
 import ParticleFlavor.CKMDressing
 import ParticleFlavor.CKMClosure
 import ParticleFlavor.Wolfenstein
+import ParticleFlavor.QuarkAction
 import ParticleFlavor.WolfensteinBar
 import ParticleAction.Flavor.FlavorConstants
 import ParticleFlavor.GoldenGeometry
