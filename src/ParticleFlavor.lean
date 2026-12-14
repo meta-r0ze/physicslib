@@ -43,6 +43,7 @@ import ParticleFlavor.LabelStationarity
 
 import ParticleFlavor.NativeFlavorCurrent
 import ParticleFlavor.NativeMassBasis
+import ParticleFlavor.CurrentProbe
 import ParticleFlavor.NativeFlavorPropagation
 import ParticleFlavor.LightFlavorPreparation
 

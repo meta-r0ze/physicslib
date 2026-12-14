@@ -313,3 +313,22 @@ LeptonAction.removal_excluded proves d < kab, kad < b and kbd < a
 using PMNSIntervals. Thus no assignment obeys the analogous equality,
 even allowing the opposite cosine sign. This is a check of the supplied
 PMNS reading. It does not determine the physical mass frames.
+
+## Positive-flux current
+
+CurrentProbe.charged lifts the transported input frame N D through
+NativeFlavorCurrent. For input column j and output column i, projected
+identifies the branch weight with the trace overlap of the outgoing
+mass projector and the transported incoming projector. The normalized
+current is FlavorCurrent.mixing U (N D). The input and output frames are
+down and up for raising, or charged lepton and neutral for raising.
+Use the adjoint for the reverse current. splice cancels an inserted
+intermediate frame without imposing the one-reference condition.
+
+flux partitions positive incident power between reflection and transmitted
+outputs using MassInterface.amplitude. overlap removes a common factor
+from the asymmetry. outlet_range shows how nonzero reserve permits
+different strengths. freedom fixes the node, output frame and incoming
+spectrum and still realizes any unitary current by varying the incoming
+link. This varies the link, not the eigenbasis of one fixed nondegenerate
+operator. The PMNS assignment therefore needs actual neutral projectors.
