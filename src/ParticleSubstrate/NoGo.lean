@@ -44,7 +44,7 @@ theorem mirror43_not_robust (b : Bool) : ¬ MarkerRateRobust (explicitRule 0 b) 
 end ParticleSubstrate.NoGo
 
 namespace ParticleSubstrate.NoGo.Reader
-open E8Action ParticleSubstrate.ClockRing
+open E8Action E8Action.ClockRing
 
 /-- Equality of two supplied-phase guards, not a physical clock construction. -/
 theorem supplied_reference_guard (s : ClockControlledRoot.State) :
@@ -497,7 +497,7 @@ end ParticleSubstrate.NoGo.Density
 
 namespace ParticleSubstrate.NoGo.CarrierDirections
 open Matrix E8Substrate.Channels E8Substrate.Lattices
-open ParticleSubstrate.ClockRing ParticleSubstrate.ClockSymmetry
+open E8Action.ClockRing ParticleSubstrate.ClockSymmetry
 
 /-- Four times the aligned ambient coordinates of y/2 in one D4 factor.
 This solves d4Basis * coefficients = y/2 before embedding the factor. -/
@@ -689,7 +689,7 @@ theorem silent_generator_moves_slot :
 end ParticleSubstrate.NoGo.CarrierDirections
 
 namespace ParticleSubstrate.NoGo.SerialFrame
-open ParticleSubstrate.ClockRing ParticleSubstrate.ClockSymmetry
+open E8Action.ClockRing ParticleSubstrate.ClockSymmetry
 open ParticleSubstrate.NoGo.CarrierDirections
 
 structure Frame where
@@ -755,7 +755,7 @@ theorem invariant_frames_count : invariantFrames.ncard = 0 := by
 end ParticleSubstrate.NoGo.SerialFrame
 
 namespace ParticleSubstrate.NoGo.AffineClock
-open ParticleSubstrate.ClassicalLimit ParticleSubstrate.ClockRing
+open ParticleSubstrate.ClassicalLimit E8Action.ClockRing
 abbrev Compact := Fin 43 × (Fin 43 × Bool)
 
 def offset (reversed : Bool) (x : Fin 43) : Fin 43 := if reversed then -x else x

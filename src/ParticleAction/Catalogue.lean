@@ -194,7 +194,7 @@ theorem matter_rotation (_m : SignedMatter) (v : Fin 4 → ℂ) :
   simp only [neg_mulVec,one_mulVec]
 
 /-- Gauge vector components have integral parity under the same certified vector rotation. -/
-theorem gauge_rotation (_b : Gauge) (z : ParticleSubstrate.ClockRing.V) :
+theorem gauge_rotation (_b : Gauge) (z : E8Action.ClockRing.V) :
     (ParticleSubstrate.ClockSymmetry.wordElement [0,2,0,2]).val.val z=z := by
   rw [WalkSpinTransport.vector_rotation_word]
   rfl

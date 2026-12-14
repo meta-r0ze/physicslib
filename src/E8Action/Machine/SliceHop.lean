@@ -28,7 +28,7 @@ inter-wall crossing and the substrate clock (`E8Action/TODO.md`).
 noncomputable section
 namespace E8Action.SliceHop
 open AxisHop
-open ParticleSubstrate.ClockRing
+open E8Action.ClockRing
 
 /-- A root event is clock-silent when its aligned clock reading is zero. -/
 def silentRoot (t : Tri) : Prop := clockReading (ClockEps.rootE8 t) = 0

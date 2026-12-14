@@ -105,13 +105,13 @@ theorem aperture_share (N : ℕ) :
   rw [half_turn_measure, channel_element]
 
 /-- **The equal share is Closure.** A share of the half-turn over the `N` channels that no
-relabeling of the channels changes (`E8Constants.HandoffAdmittance.closure_one_price`: a node cannot
+relabeling of the channels changes (`ParticleSubstrate.HandoffAdmittance.closure_one_price`: a node cannot
 price a crossing by what it carries) and that exhausts the half-turn gives each channel `π/N`. -/
 theorem equal_share_from_closure (N : ℕ) (hN : 0 < N) (share : Fin N → ℝ)
     (hsym : ∀ σ : Equiv.Perm (Fin N), ∀ a, share (σ a) = share a)
     (htot : ∑ i, share i = Real.pi) (i : Fin N) : share i = Real.pi / N := by
   have hc : ∀ j, share j = share i := fun j =>
-    E8Constants.HandoffAdmittance.closure_one_price share hsym j i
+    ParticleSubstrate.HandoffAdmittance.closure_one_price share hsym j i
   have hN' : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
   rw [Finset.sum_congr rfl (fun j _ => hc j), Finset.sum_const, Finset.card_univ,
     Fintype.card_fin, nsmul_eq_mul] at htot

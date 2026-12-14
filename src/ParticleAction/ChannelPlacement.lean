@@ -38,7 +38,7 @@ noncomputable section
 namespace ParticleAction.ChannelPlacement
 
 open Matrix
-open ParticleSubstrate.ClockRing
+open E8Action.ClockRing
 open E8Action.ClockAlignment
 open E8Action.AlignedSectors
 open E8Substrate

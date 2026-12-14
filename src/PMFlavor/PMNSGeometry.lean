@@ -19,7 +19,7 @@ The PMNS reactor angle is written `sin²θ₁₃ = (σ − χ)/α⁻¹`. Its pie
 established readings:
 * `α = 1/Z_geo` is the node admittance in units of one open channel (`E8Substrate.causalCoupling`),
   and a node's through weight is its conductance in those units
-  (`E8Constants.HandoffAdmittance.node_current`, Landauer's relation derived from the two streams);
+  (`ParticleSubstrate.HandoffAdmittance.node_current`, Landauer's relation derived from the two streams);
 * `σ − χ = D − 1` are the spatial axes (`E8Constants.VevLedger.noiseDenominator_eq_orthogonal`),
   the axes on which readout events occur (`E8Constants.VevEvent`).
 

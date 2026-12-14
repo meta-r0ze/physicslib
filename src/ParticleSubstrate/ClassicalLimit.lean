@@ -30,7 +30,7 @@ The finite enumeration program is historical; it is not a particle census.
 noncomputable section
 
 namespace ParticleSubstrate.ClassicalLimit.PhaseReading
-open ParticleSubstrate.ClockSymmetry ParticleSubstrate.ClockRing
+open ParticleSubstrate.ClockSymmetry E8Action.ClockRing
 
 abbrev Phase := Fin 43
 

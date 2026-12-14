@@ -20,7 +20,7 @@ namespace ParticleAction.ElectricCompanionBank
 open Matrix E8Action CarrierEvents
 open E8Constants.PacketGaugeActions
 
-open ParticleSubstrate.CarrierTriality
+open E8Action.CarrierTriality
 
 def seed : Fin 4 → ℂ := Pi.single 0 1
 

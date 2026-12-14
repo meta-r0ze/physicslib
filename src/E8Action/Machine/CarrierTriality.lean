@@ -10,7 +10,7 @@ The six-root crossing realizes this relabeling on diagonal glued roots.
 -/
 
 noncomputable section
-namespace ParticleSubstrate.CarrierTriality
+namespace E8Action.CarrierTriality
 
 open Matrix E8Action CarrierEvents
 open ParticleAction
@@ -113,4 +113,4 @@ theorem glued_triality_step (c : Fin 3) (v : Carrier c) :
   rw [hv, ha, GluedRegister.crossing_word_glued]
   rfl
 
-end ParticleSubstrate.CarrierTriality
+end E8Action.CarrierTriality

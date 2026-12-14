@@ -23,7 +23,7 @@ named placement premise; the step-to-cost rule remains open.
 
 namespace ParticleAction.WallCrossing
 
-open ParticleSubstrate.ClockRing
+open E8Action.ClockRing
 open E8Action.ClockAlignment
 
 

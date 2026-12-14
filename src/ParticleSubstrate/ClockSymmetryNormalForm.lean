@@ -11,7 +11,7 @@ factor. The two signs on the clock axes agree.
 -/
 noncomputable section
 namespace ParticleSubstrate.ClockSymmetry
-open Matrix E8Substrate.Lattices ParticleSubstrate.ClockRing E8Action.ClockAlignment
+open Matrix E8Substrate.Lattices E8Action.ClockRing E8Action.ClockAlignment
 
 private theorem pair_symmetry (x y : V) : pairing x y = pairing y x := by
   simpa only [pairing, E8Substrate.Lattices.gram_symmetric] using

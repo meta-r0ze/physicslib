@@ -14,7 +14,7 @@ a particle spectrum. Renewal and resource restoration belong to decay.
 Nested Rule 1 (`PersistenceMechanics.CapacityPartitioning`) on the K-Automaton. One receiver
 ring offers `Δ = 43` exchange opportunities per clock period
 (`ParticleSubstrate.Components.ring_exchange_full_load`; the ring has `Δ` sites,
-`ParticleSubstrate.ClockRing`). Protocols sharing a ring are the tasks. Each protocol's demand is
+`E8Action.ClockRing`). Protocols sharing a ring are the tasks. Each protocol's demand is
 its registrations per period, and its interface overhead is any extra paid comparison.
 
 * `ring_budget`: the shared ring is feasible only if registrations plus overhead fit in

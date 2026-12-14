@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 `NodeAmplitude` normalizes the vector-class carrier to admittance `K = 1`: an in-cycle event passes
 with certainty. `CarrierFlip` puts a carrier of hop amplitude `t` (a Hamiltonian rate) in the
 chirality-flip slot as `−r t/2`. These are different quantities: admittance is a transmission
-probability per event (`E8Constants.HandoffAdmittance`), `t` is a rate.
+probability per event (`ParticleSubstrate.HandoffAdmittance`), `t` is a rate.
 
 Under an update `e^{−iτH}` (the open E8Action item "Update as `e^{−iHt}` on wall modes"), a coupling
 `t` between two states acting for a time `τ` transfers with probability `sin²(tτ)`

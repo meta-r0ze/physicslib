@@ -18,7 +18,7 @@ physical generator, sector boundary or new physical premise is selected.
 noncomputable section
 namespace ParticleAction.WalkSpinTransport
 open Matrix E8Action
-open ParticleSubstrate.ClockRing ParticleSubstrate.ClockSymmetry ParticleSubstrate.AlignedSpinLift
+open E8Action.ClockRing ParticleSubstrate.ClockSymmetry ParticleSubstrate.AlignedSpinLift
 open E8Action.ConcreteFermion
 
 /-- A certificate in integer geometry; the internal reflection has no spacetime component. -/

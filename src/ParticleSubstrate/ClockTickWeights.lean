@@ -28,7 +28,7 @@ reflection is `clockReading_reflect`.
 
 namespace ParticleSubstrate.ClockTickWeights
 
-open ParticleSubstrate.ClockRing
+open E8Action.ClockRing
 open E8Action.ClockAlignment
 open E8Substrate
 

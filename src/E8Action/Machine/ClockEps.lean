@@ -19,7 +19,7 @@ the clock side.
 
 noncomputable section
 namespace E8Action.ClockEps
-open ParticleSubstrate.ClockRing
+open E8Action.ClockRing
 open E8Substrate
 open Matrix
 open E8Action.AxisHop

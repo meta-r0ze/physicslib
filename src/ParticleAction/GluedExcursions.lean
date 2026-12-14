@@ -88,7 +88,7 @@ information from their shapes. The constraints supply no event-count functional.
 
 namespace ParticleAction.GluedExcursions
 open Matrix
-open ParticleSubstrate.ClockRing E8Action.ClockAlignment
+open E8Action.ClockRing E8Action.ClockAlignment
 open ParticleAction.ClockWalk ParticleAction.EPLabel
 open ParticleAction.EPLabelGen E8Constants.PacketGaugeActions
 

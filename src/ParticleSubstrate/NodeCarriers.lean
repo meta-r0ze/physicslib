@@ -152,9 +152,9 @@ theorem unit_not_node_attenuation :
 /-- The existing calibrated current fixes through weight, conditional on
 that current law. It does not fix any Hamiltonian carrier coefficient. -/
 theorem calibrated_weight {w : ℝ}
- (h : ∀ nL nR,E8Constants.HandoffAdmittance.leftOutflow w nL nR-nL=
+ (h : ∀ nL nR,ParticleSubstrate.HandoffAdmittance.leftOutflow w nL nR-nL=
    E8Substrate.causalCoupling*(nR-nL)) : w=E8Substrate.causalCoupling :=
- E8Constants.HandoffAdmittance.through_eq_conductance h
+ ParticleSubstrate.HandoffAdmittance.through_eq_conductance h
 
 /-- Conditional one-leg amplitude identity. Equating this amplitude to k/K
 is a separate carrier identification; it is not supplied by class routing. -/

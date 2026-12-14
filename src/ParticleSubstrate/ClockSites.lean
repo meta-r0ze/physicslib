@@ -22,7 +22,7 @@ model, and Closure for equal weights is the premise stated in
 
 namespace ParticleSubstrate.ClockSites
 
-open ParticleSubstrate.ClockRing
+open E8Action.ClockRing
 open ParticleSubstrate.ClockTickWeights
 open E8Substrate
 

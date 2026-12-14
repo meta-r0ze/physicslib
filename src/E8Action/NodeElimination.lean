@@ -12,7 +12,7 @@ direct link entry between them vanishes. This module shows what eliminating the 
   generations is `c + t₁ t₂/(e − E)`. With `c = 0` (no in-cycle exchange) the whole coupling runs
   through the node, and it is the **product of two legs**.
 * `two_legs`, `one_leg`: if each leg carries through weight `w` (`|t|² = w`, the node's
-  conductance, `E8Constants.HandoffAdmittance.through_eq_conductance`), the two-leg coupling has
+  conductance, `ParticleSubstrate.HandoffAdmittance.through_eq_conductance`), the two-leg coupling has
   size `w` and enters the mixing **amplitude**; a single leg has amplitude `√w`, so `w` is a
   mixing **probability**.
 

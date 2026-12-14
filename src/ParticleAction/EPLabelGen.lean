@@ -42,7 +42,7 @@ noncomputable section
 namespace ParticleAction.EPLabelGen
 open E8Substrate (Generation)
 
-open ParticleSubstrate.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSites
+open E8Action.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSites
 open E8Constants.PacketGaugeActions
 open ParticleAction.ChannelVectors ParticleAction.ChannelPlacement
 open ParticleAction.ProtocolInventory
@@ -51,7 +51,7 @@ open ParticleAction.EPLabel
 
 /-- Generation `g`'s channel coordinates: triality applied `g` times. -/
 def channelCoordGen (g : Fin 3) (c : Channels) : Fin 4 → ℤ :=
-  (ParticleAction.GluedRegister.triality)^[g.val] (channelCoord c)
+  (E8Action.GluedRegister.triality)^[g.val] (channelCoord c)
 
 /-- Generation `g`'s channel vector in E8. -/
 def channelE8Gen (g : Fin 3) (c : Channels) : V :=

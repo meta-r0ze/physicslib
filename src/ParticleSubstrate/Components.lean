@@ -441,7 +441,7 @@ structure Links (linkCapacity successorMargin crossingTariff admittedCrossings :
   protocol : ∀ s : OpenHandoff.State Bool,
     (OpenReferenceFlow.streamShift OpenReferenceFlow.line
       (OpenReferenceFlow.streamShift OpenReferenceFlow.line s) (-1)).2 = (s 1).2
-  toll : (∀ w nL nR : ℝ, E8Constants.HandoffAdmittance.leftOutflow w nL nR - nL =
+  toll : (∀ w nL nR : ℝ, ParticleSubstrate.HandoffAdmittance.leftOutflow w nL nR - nL =
     w * (nR - nL)) ∧ crossingTariff
   governor : admittedCrossings
 
@@ -453,7 +453,7 @@ theorem links {linkCapacity successorMargin crossingTariff admittedCrossings : P
   margin := margin
   map := OpenHandoff.address_step
   protocol := OpenReferenceFlow.bypass_transmits
-  toll := ⟨E8Constants.HandoffAdmittance.node_current, toll⟩
+  toll := ⟨ParticleSubstrate.HandoffAdmittance.node_current, toll⟩
   governor := admission
 
 /-- Wall size, packet slots, reflection and address. The carrier background

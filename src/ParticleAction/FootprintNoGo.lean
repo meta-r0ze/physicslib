@@ -18,7 +18,7 @@ Absolute sets translated by different initial positions are not identified.
 
 namespace ParticleAction.FootprintNoGo
 open E8Substrate (Generation)
-open ParticleSubstrate.ClockRing E8Action.ClockAlignment
+open E8Action.ClockRing E8Action.ClockAlignment
 open ParticleAction.EPLabel ParticleAction.EPLabelGen
 open ParticleAction.ClockWalk E8Constants.PacketGaugeActions
 

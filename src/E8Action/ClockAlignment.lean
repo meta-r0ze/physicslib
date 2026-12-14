@@ -39,7 +39,7 @@ beyond these ten is a numerical check (`tools/clock_slice_alignment.py`).
 
 namespace E8Action.ClockAlignment
 
-open ParticleSubstrate.ClockRing
+open E8Action.ClockRing
 open E8Substrate
 
 /-- First simple root of the aligned spacetime D4. -/

@@ -47,14 +47,14 @@ def ColourSymmetricReading (read : E8Constants.PacketGaugeActions.Channels → Z
 both walls and for both signs. The colour-breaking part comes from the clock plane's
 second vector `cv`, which is purely internal. -/
 theorem clock_reads_colours_apart : ∀ (s : Fin 2) (c c' : Fin 3),c≠c' →
- ParticleSubstrate.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 (.inl (c,s)))≠
-   ParticleSubstrate.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 (.inl (c',s))) ∧
- ParticleSubstrate.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 (.inr (.inl (c,s))))≠
-   ParticleSubstrate.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 (.inr (.inl (c',s)))) := by
+ E8Action.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 (.inl (c,s)))≠
+   E8Action.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 (.inl (c',s))) ∧
+ E8Action.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 (.inr (.inl (c,s))))≠
+   E8Action.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 (.inr (.inl (c',s)))) := by
  decide +kernel
 
 theorem parent_clock_not_colour_symmetric :
- ¬ColourSymmetricReading (fun c => ParticleSubstrate.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 c)) := by
+ ¬ColourSymmetricReading (fun c => E8Action.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 c)) := by
  intro h
  exact (clock_reads_colours_apart 0 0 1 (by decide)).1 (h 0 1 0).1
 
@@ -65,13 +65,13 @@ is not the parent clock's. This does not give zero time subtraction
 (`own_cadence_not_zero_subtraction`). -/
 theorem colour_cadence_not_parent {read : E8Constants.PacketGaugeActions.Channels → ZMod 43}
  (hsym : ColourSymmetricReading read) :
- read≠fun c => ParticleSubstrate.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 c) := by
+ read≠fun c => E8Action.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 c) := by
  rintro rfl
  exact parent_clock_not_colour_symmetric hsym
 
 /-- The parent clock's reading on the channel carriers. -/
 abbrev parentReading : E8Constants.PacketGaugeActions.Channels → ZMod 43 :=
- fun c => ParticleSubstrate.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 c)
+ fun c => E8Action.ClockRing.clockReading (ParticleAction.ChannelPlacement.channelE8 c)
 
 /-- [Rule 1 reading] A record subtracts one time coordinate exactly when the parent
 maintains it, and the parent maintains it exactly when the record reads the parent

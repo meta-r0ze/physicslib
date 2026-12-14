@@ -78,7 +78,7 @@ unchanged.
 -/
 
 noncomputable section
-namespace E8Constants.HandoffAdmittance
+namespace ParticleSubstrate.HandoffAdmittance
 open E8Constants
 
 /-- **A normalized linear transmission law is the identity.** -/
@@ -285,4 +285,4 @@ theorem handoff_from_conductance {w : ℝ}
   have hw := through_eq_conductance h
   exact ⟨hw, by rw [hw, DepthEvents.required_handoffs]⟩
 
-end E8Constants.HandoffAdmittance
+end ParticleSubstrate.HandoffAdmittance

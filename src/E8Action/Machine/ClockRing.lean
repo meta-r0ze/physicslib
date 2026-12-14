@@ -33,7 +33,7 @@ classes, consistency with `SliceHop.silent_words_eq_orbit`). Exploration script:
 `tools/clock_ring_check.py`.
 -/
 
-namespace ParticleSubstrate.ClockRing
+namespace E8Action.ClockRing
 
 open Matrix E8Substrate
 
@@ -205,4 +205,4 @@ theorem plus_step_rotates (z r : V) (hr : clockReading r = 1) :
   rw [finRotate_apply, clockReading_add, hr]
   rfl
 
-end ParticleSubstrate.ClockRing
+end E8Action.ClockRing

@@ -54,7 +54,7 @@ indices hides this difference. No physical mu-tau energy map is proved.
 noncomputable section
 namespace ParticleAction.TrialityWalk
 open Matrix E8Action E8Action.CarrierEvents
-open ParticleSubstrate.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSymmetry
+open E8Action.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSymmetry
 open ParticleAction.ChannelPlacement
 
 /-- The existing lepton-axis direction, embedded in the aligned internal factor. -/

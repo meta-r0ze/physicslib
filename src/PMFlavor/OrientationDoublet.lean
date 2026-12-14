@@ -59,7 +59,7 @@ theorem reference_exchange_node_edges :
     (orient 2 1 = false ∧ gen 2 1 = 0) ∧ (orient (ExchangeConventions.referenceOmittedExchange 2) (ExchangeConventions.referenceOmittedExchange 1) = true ∧ gen (ExchangeConventions.referenceOmittedExchange 2) (ExchangeConventions.referenceOmittedExchange 1) = 0) := by
   decide
 
-open ParticleAction.GluedRegister ParticleAction.ControlledGluedRegister
+open E8Action.GluedRegister ParticleAction.ControlledGluedRegister
 open ParticleAction.ProtocolInventory E8Constants.PacketGaugeActions
 
 /-- Read the two classes in live/companion order, as in the tagged in-cycle event. -/

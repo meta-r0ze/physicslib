@@ -24,7 +24,7 @@ spinor coset, and the vector coset can cancel `-43·p(cu)` with `43` copies of
 
 noncomputable section
 namespace E8Action.ClockPlaneProjection
-open ParticleSubstrate.ClockRing
+open E8Action.ClockRing
 open E8Action.ClockAlignment
 open E8Substrate
 

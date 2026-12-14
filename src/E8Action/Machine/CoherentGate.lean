@@ -28,7 +28,7 @@ difference between weak partners is carried by charged-current events.
 -/
 
 noncomputable section
-namespace ParticleAction.CoherentGate
+namespace E8Action.CoherentGate
 open Matrix
 
 /-- Output of the partner in position `0`, gated at angle `a`. -/
@@ -74,5 +74,5 @@ theorem unequal_needs_orthogonal {n : ℕ} (a b : ℝ) (r₀ r₁ : Fin n → �
     (h : tensor (col0 a) r₀ ⬝ᵥ tensor (col1 b) r₁ = 0) : r₀ ⬝ᵥ r₁ = 0 :=
   ((recorded_orthogonal_iff a b r₀ r₁).mp h).resolve_left hab
 
-end ParticleAction.CoherentGate
+end E8Action.CoherentGate
 end

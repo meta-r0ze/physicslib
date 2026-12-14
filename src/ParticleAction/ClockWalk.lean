@@ -23,7 +23,7 @@ noncomputable section
 namespace ParticleAction.ClockWalk
 open E8Substrate (Generation)
 
-open ParticleSubstrate.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSites
+open E8Action.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSites
 open E8Constants.PacketGaugeActions
 
 /-- Clock-axis roots are spacetime roots, so their glue key is `0`. -/

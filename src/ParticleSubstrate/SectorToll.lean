@@ -78,7 +78,7 @@ theorem registered_not_zeno (schedule : ℕ → RegisteredTransition) (T : ℝ) 
 /-- Under the existing calibrated node-current contract, the one-leg
 through event contributes alpha at unit primitive toll. -/
 theorem calibrated_leg_price (w : ℝ)
-    (h : ∀ nL nR, E8Constants.HandoffAdmittance.leftOutflow w nL nR-nL =
+    (h : ∀ nL nR, ParticleSubstrate.HandoffAdmittance.leftOutflow w nL nR-nL =
       causalCoupling*(nR-nL)) :
     w=causalCoupling ∧ CommonResponse.responseCost 1 1 w=causalCoupling := by
  have hw := NodeCarriers.calibrated_weight h

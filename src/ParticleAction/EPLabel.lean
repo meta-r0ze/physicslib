@@ -32,7 +32,7 @@ noncomputable section
 namespace ParticleAction.EPLabel
 open E8Substrate (Generation)
 
-open ParticleSubstrate.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSites
+open E8Action.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSites
 open E8Constants.PacketGaugeActions
 open ParticleAction.ChannelPlacement
 open E8Constants.ProgramClasses ParticleAction.ClockWalk

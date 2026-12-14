@@ -41,11 +41,11 @@ and 1, so the left-right pair joined by an E8 root would be `(s, 1 - s)` for col
 only. Negating the axis-3 image restores it (`EPLabelGen.colour_preserves_all_pairs`).
 The negation stays in the same spinor class. -/
 def spinorCoord (c : E8Constants.PacketGaugeActions.Channels) : Fin 4 → ℤ :=
-  if axisIndex c = 3 then -ParticleAction.GluedRegister.triality (vectorCoord c)
-  else ParticleAction.GluedRegister.triality (vectorCoord c)
+  if axisIndex c = 3 then -E8Action.GluedRegister.triality (vectorCoord c)
+  else E8Action.GluedRegister.triality (vectorCoord c)
 
 theorem vectorCoord_eq_carrier (c : E8Constants.PacketGaugeActions.Channels) :
-    vectorCoord c = ParticleAction.GluedRegister.carrier 0 (labelIndex c) := by
+    vectorCoord c = E8Action.GluedRegister.carrier 0 (labelIndex c) := by
   revert c
   decide +kernel
 

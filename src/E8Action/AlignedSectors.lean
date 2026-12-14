@@ -21,7 +21,7 @@ gone from `Channels.sectorBasis`.
 
 namespace E8Action.AlignedSectors
 
-open ParticleSubstrate.ClockRing
+open E8Action.ClockRing
 open E8Action.ClockAlignment
 open E8Substrate
 

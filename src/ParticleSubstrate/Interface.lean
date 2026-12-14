@@ -429,7 +429,7 @@ export ParticleSubstrate.TwoSiteHandoff (State step port_count step_trace receiv
 
 export E8Action.OpenReferenceFlow (exchange_reflects bypass_transmits)
 
-export E8Constants.HandoffAdmittance (receiver_exchange_or_bypass repair_receiver_after_exchange
+export ParticleSubstrate.HandoffAdmittance (receiver_exchange_or_bypass repair_receiver_after_exchange
   leftOutflow node_current through_eq_conductance handoff_from_conductance
   transmission_of_linear handoff_is_alpha pulse_calibration_transfers direct_crossing
   direct_crossing_prob closure_one_price)
@@ -462,7 +462,7 @@ approximate. Registration tariff applies only when a comparison is paid.
 
 namespace Record
 
-export ParticleAction.CoherentGate (recorded_orthogonal_iff unequal_needs_orthogonal)
+export E8Action.CoherentGate (recorded_orthogonal_iff unequal_needs_orthogonal)
 export ParticleSubstrate.OpenHandoff (receiver_trace export_trace any_incoming_trace sum_exported
   acceptance_iff_supply population_required basis_population_required basis_loading_iff
   receiver_flag balanced_basis_repair_flag neighbours_do_not_determine_second_visit)
@@ -547,7 +547,7 @@ export E8Action.GenerationOrientation (side_classes type_is_gen type_label swap_
 export E8Action.ReferenceClassHop (stationary_iff out_of_reference_kills_light
   touches_reference_class)
 export E8Action.ReferenceNode (restoring_two_classes direct_three_classes restoring_series)
-export ParticleAction.GluedRegister (crossing_walls crossing_word_glued crossing_word_pure)
+export E8Action.GluedRegister (crossing_walls crossing_word_glued crossing_word_pure)
 
 end Route
 
@@ -576,12 +576,12 @@ namespace Wire
 
 namespace Carrier
 export E8Action.CarrierWeyl (lookup lookup_antipode)
-export ParticleSubstrate.CarrierTriality (carrierTriality carrierTriality_vector carrier_is_glued
+export E8Action.CarrierTriality (carrierTriality carrierTriality_vector carrier_is_glued
   diagonalRoot glued_triality_step trialityMatrix triality_cube triality_observed triality_unitary)
 end Carrier
 
 namespace Glued
-export ParticleAction.GluedRegister (M Wt bit carrier crossing dot neg_class neg_ne
+export E8Action.GluedRegister (M Wt bit carrier crossing dot neg_class neg_ne
   refl reflectPair root runCrossing triality wallStep_class)
 end Glued
 

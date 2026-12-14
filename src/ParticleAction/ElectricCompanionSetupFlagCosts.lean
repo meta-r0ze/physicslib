@@ -15,7 +15,7 @@ namespace ParticleAction.ElectricCompanionSetupFlagCosts
 
 open Matrix E8Action GluedRegister
 open ElectricCompanionBank
-open ParticleSubstrate.CarrierTriality (carrierTriality trialityMatrix triality_unitary triality_observed diagonalRoot glued_triality_step)
+open E8Action.CarrierTriality (carrierTriality trialityMatrix triality_unitary triality_observed diagonalRoot glued_triality_step)
 
 private def seedPath (wall : Bool) (n : ℕ) (a : Fin 8) : Wt × Wt :=
   let v := carrier (seedClass wall) a

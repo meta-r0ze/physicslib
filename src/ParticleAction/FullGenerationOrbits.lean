@@ -31,7 +31,7 @@ is therefore not silently assumed for a clockReading-based execution cost.
 -/
 noncomputable section
 namespace ParticleAction.FullGenerationOrbits
-open ParticleSubstrate.ClockRing E8Action.ClockAlignment
+open E8Action.ClockRing E8Action.ClockAlignment
 open ParticleAction.ClockWalk ParticleAction.EPLabelGen
 open E8Constants.ProgramClasses E8Constants.PacketGaugeActions
 open ParticleSubstrate.ClockSymmetry

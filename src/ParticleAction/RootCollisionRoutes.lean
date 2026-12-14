@@ -27,7 +27,7 @@ collapse to the same pair. No native collision law is chosen here.
 -/
 noncomputable section
 namespace ParticleAction.RootCollisionRoutes
-open ParticleSubstrate.ClockRing ParticleSubstrate.ClassicalLimit E8Action.ClockAlignment
+open E8Action.ClockRing ParticleSubstrate.ClassicalLimit E8Action.ClockAlignment
 open E8Action.SubstrateWeylRoots E8Substrate.Lattices
 
 abbrev Ports (A : Type*) := Option A × Option A

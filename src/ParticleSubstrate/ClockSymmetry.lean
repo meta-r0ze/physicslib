@@ -18,7 +18,7 @@ This chart differs from the carrier signed-axis chart.
 -/
 noncomputable section
 namespace ParticleSubstrate.ClockSymmetry
-open Matrix E8Substrate.Lattices ParticleSubstrate.ClockRing
+open Matrix E8Substrate.Lattices E8Action.ClockRing
 open E8Action.ClockAlignment ParticleSubstrate.ClockTickWeights
 open E8Action.SubstrateWeylRoots (reflectIn)
 

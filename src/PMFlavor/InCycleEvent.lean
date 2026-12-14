@@ -15,7 +15,7 @@ generation. With a supplied wall tag the light-pair exchange can be isolated.
 
 namespace PMFlavor.InCycleEvent
 
-open ParticleAction.GluedRegister ParticleAction.ControlledGluedRegister
+open E8Action.GluedRegister ParticleAction.ControlledGluedRegister
 open ParticleAction.ProtocolInventory E8Constants.PacketGaugeActions
 
 /-- E8 reflections in application order, with each vector specified by its

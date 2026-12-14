@@ -46,7 +46,7 @@ fact here holds on every placement, with the carriers moved by the same word; on
 of the glue keys may permute. `tools/mass_hop_placements.py` recomputes the data directly.
 -/
 namespace ParticleConstants.MassHop
-open ParticleSubstrate.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSymmetry
+open E8Action.ClockRing E8Action.ClockAlignment ParticleSubstrate.ClockSymmetry
 open E8Constants.PacketGaugeActions ParticleAction.EPLabelGen
 
 /-- Left-handed lepton channel of sign `s`. -/

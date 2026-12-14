@@ -7,7 +7,7 @@ index sets and certified placement tables, not an occupied-mode intertwiner. -/
 noncomputable section
 namespace ParticleAction.GenerationIndexBridge
 open E8Action ParticleSubstrate.GenerationIndex ParticleAction.TrialityWalk
-open ParticleSubstrate.ClockRing ParticleAction.ChannelPlacement
+open E8Action.ClockRing ParticleAction.ChannelPlacement
 open E8Action.ClockAlignment ParticleSubstrate.ClockSymmetry
 
 theorem carrier_key_table : ∀ (c : Fin 3) (v : CarrierEvents.Carrier c),
