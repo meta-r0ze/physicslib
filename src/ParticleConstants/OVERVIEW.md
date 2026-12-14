@@ -228,3 +228,8 @@ normalized eigenmode with the stated dispersion. Its quadratic displacement
 coefficient is ε² + m². RowAction.mass_family shows directly that all
 positive mass parameters up to one pass the same six tests at ε = 1.
 This counterfamily supplies no neutrino species identification.
+
+RowAction.occupied_fraction applies WeakField.clockSpeed to the actual
+line intake and demand. It gives 1 − E/(π Δ). occupied_order proves
+strict decrease with squared motion at fixed mass. This is available
+capacity for that record. The substrate tick has not been rescaled.

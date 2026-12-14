@@ -1,3 +1,4 @@
+import E8Action.WeakField
 import E8Action.MainTheorem
 import ParticleConstants.RowRecord
 
@@ -98,5 +99,31 @@ theorem mass_family (m : ℝ) (hm : 0 < m) (hu : m ≤ 1) :
   rw [E8Values.Delta_eq]
   push_cast
   nlinarith [Real.pi_gt_three]
+
+/-- Apply the same availability functional to the actual line ledger.
+This is remaining capacity. A spacetime interpretation needs a clock law. -/
+theorem occupied_fraction (q : LightParams) :
+    let r := (q.record ClockScale.recordTick.electronUnits ClockScale.recordTick.positive).model
+    WeakField.clockSpeed r.intake r.demand =
+      1 - lightEnergy q.ε q.m / (Real.pi * (E8Values.Delta : ℝ)) := by
+  change (Real.pi - lightEnergy q.ε q.m * (1 / (E8Values.Delta : ℝ))) / Real.pi = _
+  rw [sub_div, div_self Real.pi_ne_zero]
+  simp only [div_eq_mul_inv, mul_inv_rev]
+  ring
+
+/-- At fixed rest mass this availability strictly decreases with squared
+motion, even when the node service calendar is unchanged. -/
+theorem occupied_order (p q : LightParams) (hm : p.m = q.m) (he : p.ε^2 < q.ε^2) :
+    let a := (p.record ClockScale.recordTick.electronUnits ClockScale.recordTick.positive).model
+    let b := (q.record ClockScale.recordTick.electronUnits ClockScale.recordTick.positive).model
+    WeakField.clockSpeed b.intake b.demand < WeakField.clockSpeed a.intake a.demand := by
+  have h : lightEnergy p.ε p.m < lightEnergy q.ε q.m := by
+    unfold lightEnergy
+    rw [hm]
+    exact Real.sqrt_lt_sqrt (by positivity) (by linarith)
+  change (Real.pi - lightEnergy q.ε q.m * ClockScale.recordTick.electronUnits) / Real.pi <
+    (Real.pi - lightEnergy p.ε p.m * ClockScale.recordTick.electronUnits) / Real.pi
+  exact div_lt_div_of_pos_right (sub_lt_sub_left
+    (mul_lt_mul_of_pos_right h ClockScale.recordTick.positive) _) Real.pi_pos
 
 end ParticleConstants.RowAction
