@@ -1,0 +1,75 @@
+import ParticleConstants.RowRecord
+
+/-! The charged-row action uses the canonical mode booking. The phase ledger
+and the priced comparison are different readings of the same local run. -/
+noncomputable section
+namespace ParticleConstants.RowAction
+open E8Action E8Action.Execution E8Action.Execution.MovingRecord
+open E8Substrate ParticleConstants.RowTemplate ParticleConstants.RowRecord
+open PersistenceMechanics.PillarNecessity
+
+/-- The electron example, with no normalization convention hidden in the toll. -/
+theorem electron_booking (ε : ℝ) (T : ℕ) (c : ℝ) :
+    ModeRecord.recordBooking (recordGenerator ε (leptonRowValue .e))
+      (lightMode ε (leptonRowValue .e)) (lightEnergy ε (leptonRowValue .e))
+      ClockScale.recordTick.electronUnits T c =
+    c * T * Real.sin (Real.sqrt (ε^2 + 1) * ClockScale.recordTick.electronUnits / 2)^2 *
+      CommonResponse.nsq (lightMode ε 1) := by
+  rw [electron_row, ModeRecord.recordBooking_eq, ModeRecord.mode_flag_value _ _ _ _ (light_mode ε 1),
+    ModeRecord.flag_eq_sin_sq]
+  simp only [lightEnergy, one_pow]
+  ring
+
+/-- Capacity is exactly a kinetic budget. The whole six-pillar test is
+equivalent to this one inequality inside the coherent moving family. -/
+theorem shell (q : LightParams) :
+    let r := (q.record ClockScale.recordTick.electronUnits ClockScale.recordTick.positive).model
+    (Capacity r ∧ Margin r ∧ Map r ∧ Protocol r ∧ Toll r ∧ Governor r) ↔
+      q.ε^2 ≤ (Real.pi * (E8Values.Delta : ℝ))^2 - q.m^2 := by
+  have hb : 0 ≤ Real.pi * (E8Values.Delta : ℝ) := by positivity
+  constructor
+  · intro h
+    have fit : lightEnergy q.ε q.m * ClockScale.recordTick.electronUnits ≤ Real.pi := h.1
+    exact le_sub_iff_add_le.mpr (Real.sqrt_le_iff.mp (ModeRecord.single_line_iff.mp fit)).2
+  · intro h
+    exact lightRecord_six_pillars _ _ q.hε q.hm _ ClockScale.recordTick.positive
+      (ModeRecord.single_line_iff.mpr (Real.sqrt_le_iff.mpr ⟨hb, le_sub_iff_add_le.mp h⟩))
+
+/-- Kinetic excess above the positive rest row is fixed by the mode.
+No small-momentum expansion or velocity interpretation is required. -/
+theorem kinetic_excess (ε m : ℝ) (hm : 0 < m) :
+    lightEnergy ε m - m = ε^2 / (lightEnergy ε m + m) := by
+  have hp := lightEnergy_pos ε m hm.ne'
+  rw [eq_div_iff (by positivity : lightEnergy ε m + m ≠ 0)]
+  nlinarith [lightEnergy_sq ε m]
+
+/-- Fixed motion and principal phases make the normalized comparison
+response identify the mass square, without choosing a sign. -/
+theorem identify_mass_sq (ε m n τ : ℝ) (ht : 0 < τ)
+    (hm : lightEnergy ε m * τ ≤ Real.pi) (hn : lightEnergy ε n * τ ≤ Real.pi)
+    (same : Real.sin (lightEnergy ε m * τ / 2)^2 =
+      Real.sin (lightEnergy ε n * τ / 2)^2) : m^2 = n^2 := by
+  have inj := (ModeRecord.principal_range Real.pi Real.pi_pos.le).mpr le_rfl
+  have eq := inj (show lightEnergy ε m * τ ∈ Set.Icc 0 Real.pi from
+    ⟨mul_nonneg (Real.sqrt_nonneg _) ht.le, hm⟩)
+    (show lightEnergy ε n * τ ∈ Set.Icc 0 Real.pi from
+    ⟨mul_nonneg (Real.sqrt_nonneg _) ht.le, hn⟩) same
+  have e := congrArg (fun x : ℝ => x^2) (mul_right_cancel₀ ht.ne' eq)
+  simpa only [lightEnergy_sq, add_right_inj] using e
+
+/-- The additive rule concerns separate line bookings and funded overhead.
+The whole is never charged again. Includes the five and 26 line models. -/
+theorem line_action {k : ℕ} (q : Fin k → LightParams) (τ : ℝ) (T : ℕ) (c overhead : ℝ) :
+    ModeRecord.compositeBooking (fun i => recordGenerator (q i).ε (q i).m)
+      (fun i => lightMode (q i).ε (q i).m) (fun i => lightEnergy (q i).ε (q i).m)
+      τ T c overhead =
+    c * T * (∑ i, Real.sin (lightEnergy (q i).ε (q i).m * τ / 2)^2 *
+      CommonResponse.nsq (lightMode (q i).ε (q i).m)) + T * overhead := by
+  rw [ModeRecord.compositeBooking_eq]
+  congr 2
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [ModeRecord.mode_flag_value _ _ _ _ (light_mode _ _), ModeRecord.flag_eq_sin_sq]
+  ring
+
+end ParticleConstants.RowAction

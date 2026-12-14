@@ -203,3 +203,22 @@ OVERVIEW or another library.
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
 | Generation masses: the Tier Ladder (`RowTemplate`, `MassHop`); mass-operator structure for mixing (`GenerationDiagonal`) | GenerationKeys; ParticleSubstrate clock/typed walk; ParticleAction placement | `Values` exports to e8p; ParticleFlavor uses `GenerationDiagonal` for mixing | Check the switches (`lepton_switches`) and the pillar terms here. |
+
+## Operational reading of the rows
+
+RowAction.electron_booking and line_action evaluate the canonical mode and
+composite bookings. With tick τ, horizon T and comparison toll c, each line
+contributes c T sin²(Eτ/2) times the input squared norm. Interface overhead
+is added once per tick. RowAction.shell proves that the complete six-pillar
+test on MovingRecord.LightParams at the physical tick is equivalent to
+ε² ≤ (π Δ)² − m². kinetic_excess gives E − m = ε²/(E + m) for m positive.
+identify_mass_sq recovers m² at known motion and tick from the normalized
+principal flag. The argument is conditional on this coherent family.
+
+Use line_action with five coordinate lines and muonBinding, or 26 lines
+and tauBinding. A's provisions, B's payload and C's boundary corrections
+enter through RowTemplate and the interface. They are not extra charges
+on top of the resulting row. Arbitrary part parameters need not sum to
+the row mass. The whole still needs the persistence premise in
+muon_persists_iff or tau_persists_iff, and a physical passive realization
+before interpreting a supplied whole as a local execution.
