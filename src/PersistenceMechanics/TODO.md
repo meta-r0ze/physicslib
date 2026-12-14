@@ -76,5 +76,6 @@ host labels and does not automatically permit borrowing stationary slack for hos
 - Identify the retained reserve/intake, robust coarse viable neighbourhood, record drift/
   tolerance, Protocol and feedback observable before claiming whole pillar transfer.
   Prove coarse clock inheritance; do not invent a positive-drift model for a stationary grain.
-- Give stationary attachments an actual reference substrate/update/readout where needed;
-  their current resource models alone do not provide a joint amplitude state for lumpability.
+- Identify stationary realizations with the physical reference, maintenance inventory and
+  calibrated clock. StationaryRealization.frozen provides a local payload/clock substrate,
+  not a derivation of physical repair operations or an encoding contract.

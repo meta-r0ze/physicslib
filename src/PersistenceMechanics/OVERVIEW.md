@@ -264,6 +264,11 @@ StationaryNecessity persistence of each attached part. `stationary_pillars` give
 Toll only; `total_demand_le_capacity` adds disjoint stationary work/intakes once. It does not
 redefine the nested rules, permit hidden shared capacity or change the host's label reference.
 ParticleAction's `NodeLaws.withReference` instantiates the stationary account with the canonical VacuumCell.
+`StationaryRealization` gives an attached account its own substrate, tick, start and reserve
+readout. `frozen` realizes a stationary payload with a local clock following that account's
+reserve trajectory. WithStationaryParts.JointState/jointTick join these substrates locally
+with the host; no other part or coarse coordinate is consulted. Physical maintenance work,
+clock calibration and metadata contracts remain application obligations.
 
 
 ## Passive induced-whole scope

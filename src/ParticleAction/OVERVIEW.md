@@ -369,8 +369,45 @@ futureReadout/future_minimal characterize the smallest closed refinement for a s
 local rule. Density/projector readings are sufficient coherent alternatives, not a selected
 smallest physical node record without its admitted operation family.
 
-The node instance remains gated on actual local service/reference state maps, read-model
-realizability and complete locally owned occurrences. WithStationaryParts currently supplies
-resource models, not a reference amplitude substrate. NodeAction is not placed on an assumed
-Born quotient. No generator, global coordinator or extra whole bill is introduced.
-See tools/induced_whole_report.md for the pillar table and nucleon/nucleus requirements.
+`DensityGrain.density_update`, `density_lumpable` and `density_iterate` prove the
+pure-state density reading closes under every linear update (hence every unitary).
+`column_update`/`column_lumpable` prove closure of the indexed column-projector record under
+left passages; `born_from_columns` recovers the Born matrix. `passageRecord` retains product
+order, not necessarily the complete word: commuting or cancelling words can coincide.
+Uniqueness is on the observed image by InducedWhole.lumpable_iff_unique_update.
+
+`NodeDensity.node` is an explicit restricted ofCoarse specialization: each supplied local
+service exposes one amplitude evolving by its own unit phase, so the induced three-class
+update is diagonal. `node_linked` proves WholeLinked. `fixed_reference` proves OneClassNode
+when the reference phase is exactly one. This does not construct arbitrary mixing passages:
+independent local qutrit updates need an equivariant assembly into the three-class space;
+diagonal component selection fails even density lumpability (tools/node_density_tests.py).
+No such physical assembly is selected or assumed proved.
+
+`StationaryRealization.frozen` supplies the reference's actual clock/payload substrate;
+`NodeDensity.reference_tick_fixed` and `attach_reference_linked` join it locally without
+altering the host quotient. The canonical VacuumCell account still owes work against its
+own intake; the frozen payload is a realization, not a derived repair inventory.
+`NodeAction.density_work_by_owner` reads exactly the rho-changing subtotal of supplied
+local occurrences, with no whole surcharge. Physical read-model realization, primitive
+prices/clock, and demand/work identification remain inputs.
+A common phase leaves rho unchanged: phase-only upkeep stays in the original local account.
+ModeRecord's eigenphase demand is not automatically a ray whole's coarse-changing demand.
+
+| Whole pillar | Density construction status |
+| --- | --- |
+| Capacity | Open: identify intake, reserve and local-work demand; covariance sets no line count |
+| Margin | Open: identify viable set and robust registration tolerance |
+| Map | Open: identify the physical target/reference and nonzero record content |
+| Protocol | Open: identify drives and drift in the read model |
+| Toll | Inherits a supplied positive tick after clock identification; not a derived primitive price |
+| Governor | Unitarity preserves density trace/norm (`trace_preserved`); identify this with the model's feedback observable |
+
+A fixed admitted family may have a smaller closed grain. NodeDensity.referenceGrain_lumpable
+proves that a fixed-reference family closes on its reference population and complement density,
+forgetting cross-block coherence. Identity/diagonal families already close on Born readings.
+For a fixed update futureReadout/future_minimal give the exact
+characterization. For unrestricted unitary future probes, tomography recovers rho from Born
+readings, so no smaller grain preserving those readings suffices. No physical admitted family
+has been selected. See tools/node_density_report.md for scope, interface table and the
+nucleon/nucleus requirements.

@@ -98,15 +98,22 @@ The implemented laws and stationary-part attachment are in OVERVIEW and
 
 ## Induced whole from local rules
 
-- Supply the local service/reference substrate states and updates, including the stationary
-  reference execution behind its current resource account. Admit the physical joint readout
-  and prove lumpability from those local rules; no part may consult the coarse coordinate.
-- Test the requested class-transfer grain before using ofCoarse. Born weights alone are not
-  generically autonomous. Where closure fails, derive the smallest adequate refinement for
-  the admitted local operation family, retaining phase/metadata with its real capacity cost.
-- Identify each paid local occurrence and its intermediate states/clock, and prove that
-  their local ordered composition realizes the joint tick; whole demand reads
-  the subtotal moving the coarse coordinate, with no new whole bill. Realize the coarse
-  read-model trace and whole pillars; do not infer them from lumpability or scalar part totals.
-- Migrate NodeAction/legacy whole inputs only after the coupling and local-work identifications
-  are proved. See tools/induced_whole_report.md; no node generator selection is required.
+- Derive the physical service-to-three-class assembly and its equivariance under the admitted
+  local rules. Scalar local phases give the restricted NodeDensity.node; arbitrary independent
+  qutrit services do not close on their selected three amplitudes, even at density grain.
+  Admit an invariant collective carrier or retain the larger local state; do not introduce
+  cross-part reads to force mixing. Determine the smallest closed grain for the actual family.
+  Independent part-coordinate updates commute, as do their induced passages on an onto
+  quotient; identify the local transport/binding carrier needed for noncommuting passages.
+- Realize the physical coarse read model: intake/reserve, viable neighbourhood/tolerance,
+  target/reference, drives/drift, positive tick and feedback observable. Density trace
+  preservation alone does not prove this model persists or determine occupied lines.
+- Identify paid primitive occurrences, intermediate states, owners, calibrated prices and
+  clock, including stationary-reference maintenance. Prove their local composition realizes
+  the admitted update and identify model demand with the rho-changing subtotal in
+  NodeAction.density_work_by_owner. A frozen reference payload supplies no repair inventory.
+  A global phase is invisible to rho; identify any claimed absolute phase demand through an
+  actual relative-reference readout, not by charging phase-only part upkeep again.
+- Relate physical reference handoffs to left passages on the cumulative column-projector
+  record. Derive which of the three forward-compatible orders is executed; a cumulative
+  product can distinguish orders but is not an injective encoding of their histories.

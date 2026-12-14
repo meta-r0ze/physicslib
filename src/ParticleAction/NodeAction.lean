@@ -1,5 +1,6 @@
 import PersistenceMechanics.OperationalBilling
 import PersistenceMechanics.TickRegistration
+import ParticleAction.NodeDensity
 import ParticleAction.NodeLaws
 import ParticleAction.NodeInterface
 import ParticleAction.NodeBoundary
@@ -142,6 +143,28 @@ theorem action_eq_work {Base τ σ A Actual : Type*} [Fintype Base] [Fintype Act
       work :=
   (nodeCycle base refresh word owner price hprice).realized_action_eq_phase
     (by norm_num [Delta_eq]) realize actualSlot actualPrice hclock hcharge hc q hstep hlink hbounded
+
+/-- Density-whole demand reads only rho-changing local occurrences. Original local
+owners are retained on the right; the Bool account on the left is a reporting view,
+not a new paid whole actor. Prices, actual occurrences and their common clock are supplied. -/
+theorem density_work_by_owner {Op Account : Type*} [Fintype Op] [Fintype Account]
+    [DecidableEq Account] {period : ℕ} (B : Cycle Op Account period)
+    (before after : Op → Fin 3 → ℂ) :
+    (PersistenceMechanics.Execution.CompositeExecution.classifiedCycle B
+      DensityGrain.density before after).accountWork true =
+      ∑ a : Account, ∑ op ∈ B.accountOps a,
+        if DensityGrain.density (after op) = DensityGrain.density (before op)
+        then 0 else B.price op := by
+  have h := PersistenceMechanics.Execution.CompositeExecution.coarse_work_by_local_owner
+    B DensityGrain.density before after
+  apply h.trans
+  apply Finset.sum_congr rfl
+  intro a _
+  apply Finset.sum_congr rfl
+  intro op _
+  by_cases hp : DensityGrain.density (after op) = DensityGrain.density (before op)
+  · simp [hp]
+  · simp [hp]
 
 /-- Service-only ownership annotation: true is reference, false is remaining class service.
 This is not a claim that these exhaust the node's physical work. -/
