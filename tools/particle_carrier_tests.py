@@ -1,6 +1,6 @@
 """Exact rational controls. No fitted angles, clock placement or prices."""
 from fractions import Fraction as F
-from itertools import permutations
+from itertools import combinations, permutations, product
 
 
 def rotate(r, x):
@@ -14,10 +14,14 @@ def ray(x):
     return tuple(a*b for a in x for b in x)
 
 
-def run(order, x):
+def tuple_after(order, x):
     for r in order:
         x = rotate(r, x)
-    return ray(x)
+    return x
+
+
+def run(order, x):
+    return ray(tuple_after(order, x))
 
 
 def test_carrier():
@@ -47,5 +51,42 @@ def test_carrier():
     assert rotate(2, e2) == e2 and rotate(1, e2) != e2
 
 
+def test_frames_and_slots():
+    # f maps physical indices to local ones. Local coordinate 0 is reserved.
+    frames = {r: [f for f in permutations(range(3)) if f[r] == 0]
+              for r in range(3)}
+
+    def push(f, x):
+        return tuple(x[f.index(i)] for i in range(3))
+
+    def pull(f, x):
+        return tuple(x[i] for i in f)
+
+    x = tuple(map(F, (1, 2, 3)))
+    active = sorted(set(range(43)) - {43*k//11 for k in range(11)})
+    assert len(active) == 32
+    for order in permutations(range(3)):
+        if order.index(2) > order.index(0):
+            continue
+        for fs in product(*(frames[r] for r in order)):
+            y = push(fs[0], x)
+            for k, (r, f) in enumerate(zip(order, fs)):
+                if k:
+                    # Passive change of coordinates, no physical price asserted.
+                    y = push(f, pull(fs[k-1], y))
+                z = push(f, rotate(r, pull(f, y)))
+                assert y[0] == z[0]
+                y = z
+            assert pull(fs[-1], y) == tuple_after(order, x)
+        # One net gate per chosen opportunity. No frame-specific deadlines.
+        count = 0
+        for slots in combinations(active, 3):
+            gates = dict(zip(slots, order))
+            assert tuple_after((gates[t] for t in range(43) if t in gates), x) == tuple_after(order, x)
+            count += 1
+        assert count == 4960
+
+
 if __name__ == "__main__":
+    test_frames_and_slots()
     test_carrier()
