@@ -79,3 +79,26 @@ dynamics. R1–4 and A9–11 require a causal port and reference contract. Neith
 a matrix product. Spectra, frame identification, continuum bounds and repository ownership
 are separate tracks. For composites the same inventory can change classification when a
 record is coarsened. That possibility supplies no negative primitive price or binding law.
+
+## Evidence after construction
+
+The full-product clock test is sharper than expected. Equality of the current
+observable actions alone misses the next instruction. A deterministic collision
+propagates under translation. On the prime 43-cycle a nonzero period generates
+every displacement, so one visible active gate and one idle slot force all
+43 codes apart. This lower bound is for a cursor code independent of the
+payload. It does not force 43 physical lines or a 43-state detector.
+
+particle_carrier_tests.py uses exact rational rotations. It checks all pairs,
+each forward order, all eight frame triples per order with local index zero
+reserved, and all 4,960 increasing triples on the active calendar per order.
+The calendar test assumes one net gate per selected slot and no extra work.
+The counts cannot decide the placement. A gate followed by its inverse also
+shows why intermediate paid occurrences cannot be read from the endpoint.
+
+There are two different handoff questions. Re-expressing one vector in
+another frame has a unique answer for supplied frames. If the axes differ,
+that map cannot preserve the zeroth component for every input. Determining
+whether a device actually has to move or rewrite a reference needs the port
+implementation. Neither charging a swap nor declaring it physically free
+follows from change of coordinates.
