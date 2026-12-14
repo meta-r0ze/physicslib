@@ -72,8 +72,6 @@ Layers: `DecayInstantiation` is transitions (`TransitionExecution`; Decay `MuonT
   binding. Open: the source of the rest (a bound nucleon's lines may change; the interface's own
   capacity; the two parts of a link), then the surface deficit (`NuclearPacking3D` open links) and
   the charge decline (N3). The old link weights and `3/5` sphere factor (`TwoLedger`) are not used.
-  The same tier-indexed regulation instance applies to nucleus N1 and atom A1 once
-  `NucleusInterface`/`AtomInterface` state `Closes` (`ClosedHold.regulates_forced`).
 - **Nucleus boundary (N3).** Derive the charge coefficient as the field's cost through a matched boundary (`matched_admissible`, `FluxShells.persisting_source_no_floor`); see the charge-coefficient item above.
 - **Helium's two electrons (A1, A3).** The shared shell: the second electron's binding with the first electron's screening, through `atom` at `Z = 2`.
 - **The general `ShellSystem`** as `atom` with the shell subsystem (A1) instantiated.

@@ -97,9 +97,6 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
   three lepton forms. For quarks it would put the in-cycle share on |Vcb|, which the data rule out.
   Open: is the quark readout's one-label shift derived (a property of the up–down pair, `U_uᴴ J U_d`),
   or a fitted naming? Review this first: by the ParticleConstants order the CKM names are the odd ones out.
-- **Top check.** t is not read by colour (ParticleConstants `TopReading.top_unread`), so a t event has no owner and
-  `n = 1`. Untestable now (|Vtb| from single top is 1.0(0.04)); |Vtd|, |Vts| come from B mixing
-  (`n = 2`).
 - **The CKM phase: a lepton cross-check.** Its size is derived: the conjugate event's reverse jump
   removes a subset of the forward two-step's transitions (`EventTransfer.removal_corner`), so
   `CKM.δ = arccos(s₁₃/(s₁₂|V_cb|)) = 67.10°` (γ `67.06°`). The weights are the sector readout used

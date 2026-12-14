@@ -1,8 +1,7 @@
 # ParticleSubstrate — open work
 
 Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are in
-[SCOPE](../../SCOPE.md#named-premises). The operational-action evidence is in
-`tools/node_action_report.md` and `tools/node_action_tests.py`. Mass rows are owned by ParticleConstants.
+[SCOPE](../../SCOPE.md#named-premises). Mass rows are owned by ParticleConstants.
 
 
 ## Walk labels and cycle phase

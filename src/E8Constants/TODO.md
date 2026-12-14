@@ -14,21 +14,14 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
 
 ## Premises to name or derive
 
-- **The carrier premises.** `CarrierRepresentation` rests on three: both sectors carried to the vector
-  class by triality, the sign as the doublet index, and the reserved (lepton) axis. Named in SCOPE.
-  The reserved-axis premise carries every charge in the tower and the colour subgroup; nothing else
-  would catch it being wrong. It also carries the charge-unit stiffness: `ReferenceCharge` derives it
-  from one shared electroweak reference untouched by colour, which is the reserved axis.
 - **The wall's hop amplitude in electron units.** For the mixing operator only (bridge (b)); masses
   are those of the ParticleConstants rows with `kappa = 1` (ParticleConstants `RowRecord.row_kappa`).
 
 ## Physical constant selection
 
-- **VEV correction factors.**
 - **Gravitational-handoff interpretation.**
 - **Integrated polarization remainder.**
 - **Unit-transfer history in Lean.** The certificate is external.
-- **Strong-CP.** Rests on the anomaly relation plus least-cost selection among candidate vacua.
 
 ## Nested-rule applications
 

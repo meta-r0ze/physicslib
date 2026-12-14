@@ -23,6 +23,9 @@ elementary protocols (ParticleAction)
      Rates.meanLife     (τ = 1/λ for positive λ)
 ```
 
+The nucleus and atom interfaces use the tier-indexed `ClosedHold` regulation once they state
+`Closes` (`ClosedHold.regulates_forced`).
+
 ## The nucleus and the atom as three nested systems
 
 Each level of the tower is a `PersistenceMechanics.Execution.CompositeExecution`: parts, a

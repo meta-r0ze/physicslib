@@ -46,8 +46,7 @@ In order: the normalization decision comes first because every rate below uses i
 - **Neutron low-energy matching.** Derive the axial radiative shift, including the nucleon
   low-energy constants and counterterm. `g_A = 1.2843` is the carrier dressed by its pion cloud at
   first order (`PionCloud`); the axial radiative shift and electromagnetic effects are separate
-  corrections on top of it. The Δ splitting `9/2` lines `= 310.6` MeV is derived (`SpinFlip`).
-  Formalize the full Fermi-factor and outer-radiative integrals
+  corrections on top of it. Formalize the full Fermi-factor and outer-radiative integrals
   already evaluated in `tools/neutron_rc_certificate.py`. The published 1.4–2.6% axial-shift
   estimate sets an unknown counterterm contribution to zero; its 871–889 s diagnostic band is not
   a parameter-free E8 lifetime prediction. Do not insert measured `g_A` as the derivation.
@@ -58,13 +57,11 @@ In order: the normalization decision comes first because every rate below uses i
   Compute the charged/isospin and photon-inclusive matching in the same convention as the
   emission overlaps. Do not choose a nearby replacement for the count 1593 by matching data.
   Benchmark conventions: [PDG meson review](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-pseudoscalar-meson-decay-cons.pdf).
-- **Tau inclusive hadronic factor (in place).** `TauHadronic` now composes the massless pair
-  dressing `h`, the strange dimension-two series, `δNP` and both first-row CKM readings into
-  `RtauUndressed`/`RtauDressed`, `BeUndressed`/`BeDressed` and the total lifetime; e8p reports the
-  six rows. Open: pin the common colour scale `μ*` on E8 (which fixes `m_s(m_τ)` and `h` together),
-  replace the twice-last-term `c₃` allowance by a computed coefficient, and derive `δNP` rather than
-  carrying the `[-0.010, 0]` model interval (Davier et al. is used only as its scale). The target
-  inferred from `B_e` is a falsification test, not a fitted value of `h`.
+- **Tau inclusive hadronic factor.** Pin the common colour scale `μ*` on E8 (which fixes
+  `m_s(m_τ)` and `h` together), replace the twice-last-term `c₃` allowance by a computed
+  coefficient, and derive `δNP` rather than carrying the `[-0.010, 0]` model interval (Davier
+  et al. is used only as its scale). The target inferred from `B_e` is a falsification test, not
+  a fitted value of `h`.
 
 ## Lean organization
 
