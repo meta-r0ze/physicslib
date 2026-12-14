@@ -22,8 +22,17 @@ def test_passage():
     # Same flag, transfer ranging from zero to the upper bound.
     assert 4*F(1,5)*F(4,5) == F(16,25)
     # An inverse pair can restore a vector after two nonzero flags.
-    assert F(3,5)**2 + F(4,5)**2 == 1
-    assert 2*F(1,5) > 0
+    def flag(x, y):
+        return sum((a-b)**2 for a, b in zip(x, y))/4
+
+    c, s = F(3,5), F(4,5)
+    x = F(1), F(0)
+    y = c*x[0]-s*x[1], s*x[0]+c*x[1]
+    z = c*y[0]+s*y[1], -s*y[0]+c*y[1]
+    assert flag(x, z) == 0 and flag(x, y)+flag(y, z) == F(2,5)
+    for r in (F(1,3), F(3,5)):
+        # Diagonal phase ambiguity persists at fixed comparison response.
+        assert 4*((1-r)/2)*(1-(1-r)/2) == 1-r*r
 
 
 def test_coefficients():
