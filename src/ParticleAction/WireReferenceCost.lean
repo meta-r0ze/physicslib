@@ -219,7 +219,7 @@ theorem packet_record_difference (full probeVacancy : Bool) :
   cases full <;> cases probeVacancy <;> norm_num
 
 
-/-- The packet inventory supplies the event counts in the KAutomaton threshold. -/
+/-- The packet inventory supplies the event counts in the ParticleSubstrate threshold. -/
 theorem packet_record_difference_eq_values (full probeVacancy : Bool) :
     expectedCost 1 (recordEvents full probeVacancy true) -
       expectedCost 1 (recordEvents full probeVacancy false) =

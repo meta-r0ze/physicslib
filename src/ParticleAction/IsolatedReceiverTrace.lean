@@ -558,7 +558,7 @@ theorem localized_period_registrations_eq (either : Bool)
 /-! ## Uniform request fields and ring-size generalization
 
 The retained request field is not forced to be site-independent by any
-certified KAutomaton result.  The following results are therefore conditional
+certified ParticleSubstrate result.  The following results are therefore conditional
 on the named hypothesis of homogeneous requests; the four uniform values stay
 enumerated.
 -/

@@ -74,7 +74,7 @@ theorem occupiedInput_admitted (c : Fin 3) (vacuum : VacuumLabel c) (packet : Pa
 
 /-- Reference supply: if the incoming record cells carry the packet label and
 the retained orbit is open, every receiver visit reads that label.  This is
-`RecordSupply.clean_supply`, exported through the KAutomaton interface. -/
+`RecordSupply.clean_supply`, exported through the ParticleSubstrate interface. -/
 theorem occupiedInput_supply {X : Type*} [DecidableEq X] (o : X)
     (e : Equiv.Perm X) (s : X → Channels × Channels) (packet : PacketLabel) (T : ℕ)
     (hclean : ∀ m, 1 ≤ m → m ≤ T → (s ((e ^ m) o)).2 = packet)
