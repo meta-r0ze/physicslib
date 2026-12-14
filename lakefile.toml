@@ -2,7 +2,7 @@ name = "physicslib"
 version = "0.1.0"
 defaultTargets = [
   "PersistenceMechanics", "E8Substrate", "E8Action", "E8Constants",
-  "ParticleSubstrate", "ParticleAction", "ParticleConstants", "ParticleTransitions", "PMFlavor", "HadronConstants", "HadronSubstrate", "HadronTransitions", "PMAtoms", "PMCosmology",
+  "ParticleSubstrate", "ParticleAction", "ParticleConstants", "ParticleTransitions", "ParticleFlavor", "HadronConstants", "HadronSubstrate", "HadronTransitions", "PMAtoms", "PMCosmology",
   "CN1", "ELEM", "Classification"
 ]
 
@@ -48,9 +48,9 @@ srcDir = "src"
 globs = ["ParticleTransitions", "ParticleTransitions.+"]
 
 [[lean_lib]]
-name = "PMFlavor"
+name = "ParticleFlavor"
 srcDir = "src"
-globs = ["PMFlavor", "PMFlavor.+"]
+globs = ["ParticleFlavor", "ParticleFlavor.+"]
 
 [[lean_lib]]
 name = "ParticleAction"

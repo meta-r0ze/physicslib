@@ -23,7 +23,7 @@ open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   for mod in env.allImportedModuleNames do
-    if ["PMFlavor", "ParticleAction", "ParticleConstants",
+    if ["ParticleFlavor", "ParticleAction", "ParticleConstants",
         "HadronConstants", "HadronSubstrate", "PMAtoms", "PMCosmology"].any
         (fun p => mod.toString.startsWith p) then
       throwError "Later-library import: {mod}"

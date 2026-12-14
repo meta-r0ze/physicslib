@@ -11,7 +11,7 @@ Use AuditDependencies for the current import rules:
 - Foundation: PersistenceMechanics -> E8Substrate -> E8Action (including
   E8Action.Machine and Machine.*) -> E8Constants.
 - Particles, in default order: ParticleSubstrate transport, ParticleAction,
-  ParticleConstants, ParticleTransitions, PMFlavor. Back-edges require
+  ParticleConstants, ParticleTransitions, ParticleFlavor. Back-edges require
   the audit's explicit allowance and a note in the importing OVERVIEW.
 - Composites: HadronSubstrate -> HadronTransitions -> PMAtoms -> PMCosmology.
 - src must not import the tools/e8p comparison modules.

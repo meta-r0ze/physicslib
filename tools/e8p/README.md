@@ -120,7 +120,7 @@ names), `Experimental` (measured references), `Format` (text/JSON/LaTeX).
 | `E8Substrate/` | `ExperimentalComparison` (α⁻¹ against CODATA/Parker/Morel/Fan) | `src/E8Substrate` |
 | `E8Constants/` | `WeakMassPulls`, `ReadoutPulls`, `ScalarAccounting`, `HyperScope` | `src/E8Constants` |
 | `ParticleAction/` | `LeptonMassPulls`, `NeutrinoInputs` | `src/ParticleAction` |
-| `PMFlavor/` | `FlavorPulls`, `ExperimentalPulls` (values only from `PMFlavor.Values`); `CandidateTests` (candidate formulas against data, not reported values) | `src/PMFlavor` |
+| `ParticleFlavor/` | `FlavorPulls`, `ExperimentalPulls` (values only from `ParticleFlavor.Values`); `CandidateTests` (candidate formulas against data, not reported values) | `src/ParticleFlavor` |
 | `HadronSubstrate/` | `CompositeMassPulls` | `src/HadronSubstrate` |
 | `PMAtoms/` | `Certified` (`--masses`), `Periodic` (`--periodic-table`), `Shells` (`--shells`), `Nuclear` (`--nuclear`) | `src/PMAtoms`, `src/PMAtoms/Values.lean` |
 
@@ -153,7 +153,7 @@ filtering, audit, and LaTeX blocks; it does not duplicate any formula.
 
 See **[TODO.md](TODO.md)**. Current coverage: 124 values, matched against `PM-1-Arch/calculations/constants.txt`.
 Reports group values by the top-level module in the cited theorem: `E8Substrate`,
-`E8Constants`, `ParticleConstants`, `ParticleTransitions`, `PMFlavor`,
+`E8Constants`, `ParticleConstants`, `ParticleTransitions`, `ParticleFlavor`,
 `HadronSubstrate`, `HadronTransitions`, `PMAtoms` and `PMCosmology` as applicable.
 This follows refactors automatically. `--module=NAME` filters the same ownership;
 `--paper` has been retired. JSON schema `pm.e8p.v2` uses a `module` field at report

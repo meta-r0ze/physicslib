@@ -20,7 +20,7 @@ class `c`, in generation `omitted true c = c − 1`.
 
 So within one convention the crossing link is never Hermitian unless it vanishes: the wall-parity
 exchange symmetry is broken by the vacuum's choice of convention (`GenerationWalls`'
-`balanced_classification`), as chirality is. For `PMFlavor` this is the directional case of
+`balanced_classification`), as chirality is. For `ParticleFlavor` this is the directional case of
 `InterWallDiagonal`: `WallSeesaw` gives one Dirac pair per class, `δ²/|y_c|`, pairing generation `h`
 on one wall with `h + 1` on the other; with a class-independent crossing (`DomainWall`'s hop is one
 fixed matrix) those three are equal, so the hierarchy comes from the composite of `ParticleConstants.GenerationDiagonal`.

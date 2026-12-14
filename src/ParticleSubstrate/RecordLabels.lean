@@ -44,7 +44,7 @@ commutes with the record's update. So the bridge for the internal labels is the 
   the same energy), both components have `S_z = +1/2`, and the RecordLabels lift applies.
 * Generation (`onSites_keeps_generation`): every operator on the sites alone (the rest and moving
   Hamiltonians, the mass coupling) keeps the generation label; only an operator on the generation
-  factor (a glue step: PMFlavor's Map) changes it. So the mass coupling, the single wall crossing,
+  factor (a glue step: ParticleFlavor's Map) changes it. So the mass coupling, the single wall crossing,
   is not a generation transport: it reverses the orientation and keeps the label
   (`E8Action.GenerationOrientation.swap_keeps_label`); `single_crossing_unequal` concerns
   `GenerationWalls`' index, whose orientation is frozen.
@@ -101,7 +101,7 @@ commutes with the record's update. So the bridge for the internal labels is the 
 Which label is occupied is not selected here: the creating transition's carry sets it, with
 conservation at the vertex (EP, joint Q/B/L). Labels that live on the walls (the wall-dependent
 `Q/L/u/d/nu/e` species before refinement; `TypedModes`) and the generation (the address; glue
-steps change it, PMFlavor) are not internal labels and are not covered by this lift.
+steps change it, ParticleFlavor) are not internal labels and are not covered by this lift.
 -/
 
 noncomputable section

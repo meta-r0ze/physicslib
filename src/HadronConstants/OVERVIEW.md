@@ -27,7 +27,7 @@ as distinct proposed account views; their physical relation is open.
 
 All eight modules are reachable from the HadronConstants library root. Project dependencies
 include PersistenceMechanics, E8Substrate, E8Action, E8Constants, ParticleSubstrate,
-ParticleAction, ParticleConstants and PMFlavor. The review traces the stated admissions;
+ParticleAction, ParticleConstants and ParticleFlavor. The review traces the stated admissions;
 it does not re-prove every transitive theorem or certify a full dependency/axiom audit.
 
 ## Operational-action admission

@@ -29,7 +29,7 @@ actual phase demand and discharged by calibrated primitive prices on the common 
 service balance, Born weights nor a duration floor supplies that physical coupling. The arriving work is explicit and does not require selecting a node generator. `NodeLaws`
 provides the response identity for every admitted unitary and the stationary reference budget;
 identifying physical work with an occupied phase remains separate.
-No PMFlavor or later library is imported, and no phase price is selected to close the equality.
+No ParticleFlavor or later library is imported, and no phase price is selected to close the equality.
 -/
 
 noncomputable section

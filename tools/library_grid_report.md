@@ -86,7 +86,7 @@ Full per-module classification is **Appendix A**. Summary:
 | `ParticleSubstrate` | 13 | Node Constants 10; E8 Action 3 | `LineCount`, `SectorPillars`, `SectorToll`, `Interface`, `Components`; `ClockAlignment`, `AlignedSectors`, `ClockPlaneProjection` |
 
 `E8Substrate`, `E8Constants`, `ParticleConstants`, `ParticleTransitions`,
-`PMFlavor`, `HadronConstants` and `HadronTransitions` have no module-level cell
+`ParticleFlavor`, `HadronConstants` and `HadronTransitions` have no module-level cell
 mismatch under the stated mapping.
 
 ### No cell
@@ -454,7 +454,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `E8Action.GenerationLabel` | `Node.Substrate` | library-cell mismatch | Root moves conserve the generation label; mixing needs a single-wall carrier move A generation puts nontrivial `D₄` glue classes `b` and `c` (`b ≠ c`) on the two walls (`PMActio... |
 | `E8Action.GenerationOrientation` | `Node.Substrate` | library-cell mismatch | The two generation encodings are one, up to a frozen orientation `E8Action.GenerationSector` describes a generation by its glue classes on the two walls, an ordered pair `(b, c)... |
 | `E8Action.GenerationParity` | `Node.Substrate` | library-cell mismatch | Within one convention the wall crossing is one-directional, so it is not Hermitian Step 5 of the generation sector (`E8Action/TODO.md`). |
-| `E8Action.GenerationSector` | `Node.Substrate` | library-cell mismatch | The generation sector of the update: which moves keep or change a generation Foundation for the flavor sector (`PMFlavor`), which reached several forks it could not settle witho... |
+| `E8Action.GenerationSector` | `Node.Substrate` | library-cell mismatch | The generation sector of the update: which moves keep or change a generation Foundation for the flavor sector (`ParticleFlavor`), which reached several forks it could not settle witho... |
 | `E8Action.GenerationWalls` | `Node.Substrate` | library-cell mismatch | Three packets on the two-wall carrier labels The binary distinction in `GenerationEncoding` need not be new memory: there are already two domain-wall sectors. |
 | `E8Action.Generations` | `Node.Substrate` | library-cell mismatch | Three generations as the pairs of distinct glue classes A generation's sixteen channels are two domain-wall sectors of eight carriers each. |
 | `E8Action.GeneratorConstraints` | `E8.Action` | — | A finite root-kernel constraint interface for generator selection This is an algebraic envelope, not a selected physical generator. |
@@ -1128,90 +1128,90 @@ cell` and `matches no grid cell` are the three requested flags.
 | `ParticleConstants.TopScreening` | `Node.Constants` | — | The t row's custodial term in the W and Z masses The W and Z masses obey the tree relation divided by `1 − Δr` (E8Constants `WZOnShell`), with `Δr = Δα − (c²/s²) Δρ + remainder`. |
 | `ParticleConstants.UnitSubsumption` | `Node.Constants` | — | The record's unit `ConfigurationImpliesExistence`: a record that returns its configuration persists, so its unit is not paid again. |
 | `ParticleConstants.Values` | `Node.Constants` | — | Public Tier Ladder exports: the canonical rows and their certified enclosures (`RowTemplate`). |
-| `PMFlavor` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
-| `PMFlavor.AllRootRestoration` | `Node.Transitions` | — | Restoration using every reference-preserving D4 root The declared D4 sector has six distinct root reflections avoiding axis 0; the twelve signed roots give these six actions. |
-| `PMFlavor.CKM` | `Node.Transitions` | — | The CKM matrix: unitarity, determinant, Jarlskog invariant and the paper's values * `ckm`: the standard parametrization with real `cᵢⱼ, sᵢⱼ` and a phase `u` (`u = e^{iδ}`). |
-| `PMFlavor.CKMClosure` | `Node.Transitions` | — | CKM closure conditional on complete three-generation mass bases `basis_change_unitary` proves that Uu† Ud is unitary for supplied complete unitary bases of the same three-dimens... |
-| `PMFlavor.CKMDressing` | `Node.Transitions` | — | What the 1/516 dressing predicts, and what it needs The calculator multiplies every CKM amplitude by `q = √(1 − 1/516)`, `516 = (D − 1)·D·Δ` (`E8Constants.FlavorDressing`, `Dres... |
-| `PMFlavor.CPPhases` | `Node.Transitions` | — | The two CP phases, certified `CKM` bounds `cos δ` and `sin δ` for the removal-corner phase `δ = arccos r`, `r = s₁₃/(s₁₂\|V_cb\|)` (`CKM.cornerRatio`, `EventTransfer.removal_corne... |
-| `PMFlavor.CabibboDressing` | `Node.Transitions` | — | The Cabibbo dressing constant is a derived invariant expression Upstream `E8Constants.FlavorDressing` shows the number is the reference-frame deficit carried by the spatial outl... |
-| `PMFlavor.ChordBranch` | `Node.Transitions` | — | The chord branch is a conditional time window For supplied energies, tStar = pi/(e2-e0). |
-| `PMFlavor.ConductionRule` | `Node.Transitions` | — | One rule for the in-cycle transfer in both sectors `TransferGraph`: the in-cycle transfer is boundary conduction. |
-| `PMFlavor.Downstream` | `Node.Transitions` | — | Downstream handoff: CP violation and its sign (Papers V and VI) Papers V (decay/elementary particles) and VI (cosmology) consume Paper IV's CP input. |
-| `PMFlavor.DressingChannels` | `Node.Transitions` | — | The channels that carry the `1/688`: exactly three, the spatial axes `CKMDressing.dilation_needs_three`: a uniformly dressed block `A = qV` (`AAᴴ = q²·1`, `q² ≠ 1`) inside a uni... |
-| `PMFlavor.DressingEvent` | `Node.Transitions` | — | The dressing loss is an event, so the time axis carries none of it: `1/516` `DressingChannels` reduced the dressing divisor to one question: does the time axis's share of the re... |
-| `PMFlavor.DressingInheritance` | `Node.Transitions` | — | Conditional inheritance of the spatial outlet factor The canonical reference-frame deficit is E8Constants.FlavorDressing. |
-| `PMFlavor.EventTransfer` | `Node.Transitions` | — | The label changes of one charged-current event A charged-current event changes the protocol (for example up into down). |
-| `PMFlavor.ExchangeChirality` | `Node.Transitions` | — | What separates the two node-crossing mixings: the wall a class sits on `ExchangeAxis` derived which generation pair mixes inside the cycle (through the reference's class `v`) an... |
-| `PMFlavor.ExchangeConventions` | `Node.Transitions` | — | Omitted-class exchanges and aligned E8 keys Flavor's pair labels are omitted native classes. |
-| `PMFlavor.FalsifiablePredictions` | `Node.Transitions` | — | The falsifiable prediction ledger An earlier review item asked for a global fit. |
-| `PMFlavor.FlavorCoherence` | `Node.Transitions` | — | Coherence tests for supplied phases These are phase-window and exact restoration predicates. |
-| `PMFlavor.FlavorConstants` | `Node.Transitions` | — | Flavor constants and numerical enclosures This module owns the mathematical golden ratio `φ` and certified numerical enclosures for `π` and `√5`. |
-| `PMFlavor.FlavorCurrent` | `Node.Transitions` | — | Generation mixing in the generation-universal weak current. |
-| `PMFlavor.FlavorInvariants` | `Node.Transitions` | — | The canonical comparison formulas evaluated on substrate invariants CKM and PMNS own the formula definitions. |
-| `PMFlavor.FlavorTransition` | `Node.Transitions` | — | The flavor event as an admitted transition The flavor event is a transition between admitted label records (`flavorTransition_holds`). |
-| `PMFlavor.GenerationBreaking` | `Node.Transitions` | — | The reference-only class stabilizer and its conditional link form A permutation fixing omitted class 0 is identity or the canonical reference exchange (1 with 2). |
-| `PMFlavor.GenerationCurrent` | `Node.Transitions` | — | Generation changes within one convention: a carrier and a glue move, a directed cycle per wall Step 4 of the generation sector (`PMFlavor/TODO.md`). |
-| `PMFlavor.GenerationLink` | `Node.Transitions` | — | The generation update, its symmetric link, and what that selects Under the distinct-pair packet contract, Paper III classifies three unordered pairs of nontrivial glue classes (... |
-| `PMFlavor.GenerationPersistence` | `Node.Transitions` | — | Balanced transfer on a supplied generation policy The policy, its nonnegative rates and its population bound are inputs. |
-| `PMFlavor.GenerationWeak` | `Node.Transitions` | — | Which generation change the charged current's own carrier can make Step 4 of the generation sector, continued. |
-| `PMFlavor.GoldenGeometry` | `Node.Transitions` | — | Geometric golden ratio. |
-| `PMFlavor.HalfTurnAperture` | `Node.Transitions` | — | `π` as a length and as an aperture: one Ohmic law for every mixing element The node-crossing paths use `π` as an impedance (a unit boundary, `VubSeriesPath`, `KronSeries`; the e... |
-| `PMFlavor.HalfTurnMixing` | `Node.Transitions` | — | The in-cycle mixing as a half-turn shared over the type-preserving channels (candidate) `ExchangeAxis`: one generation pair per sector mixes inside the cycle, through the refere... |
-| `PMFlavor.InCycleEvent` | `Node.Transitions` | — | The E8 root word for the in-cycle generation edge A four-reflection diagonal inverse triality preserves the transported signed indices and moves the generation back by one withi... |
-| `PMFlavor.InclusiveWidth` | `Node.Transitions` | — | The on-axis label-change matrix in an inclusive width `ParticleTransitions.InclusiveMixing.equal_kinematics`: for unresolved, orthogonal channels with equal kinematics, a... |
-| `PMFlavor.JarlskogReview` | `Node.Transitions` | — | The two Jarlskog values are different quantities The matrix `J` is fixed by its three moduli and the removal-corner phase (`CKM.pm_jarlskog_matrix`): `pmJ ∈ (2.999, 3.000)·10⁻⁵`. |
-| `PMFlavor.KronSeries` | `Node.Transitions` | — | Why a node-crossing amplitude is a series admittance: the link is a conserving network `VubSeriesPath` read `\|V_ub\|` as the admittance of two node legs and a boundary in series,... |
-| `PMFlavor.LabelOrderComparison` | `Node.Transitions` | — | A joint-sector comparison can observe relative flavor mixing The separate uniform comparisons in `LabelResponseSelection` see only individual spectra. |
-| `PMFlavor.LabelResponseSelection` | `Node.Transitions` | — | What the existing comparison readout can see of flavor mixing Apply Paper II's actual `stateFlag` to the supplied flavor evolution. |
-| `PMFlavor.LabelStationarity` | `Node.Transitions` | — | Quantitative stationarity test for the actual flavor Hamiltonian The energy-basis residual is derived from `E8Action.FlavorEvolution.hamiltonian`, not assigned as a new physical... |
-| `PMFlavor.LeptonAxisRestriction` | `Node.Transitions` | — | The lepton-axis event restriction, derived from reference maintenance `MassTermLaw` excluded the sterile Majorana term and the lepton-colour root events *conditionally*: `allowe... |
-| `PMFlavor.LightFlavorPreparation` | `Node.Transitions` | — | An orthonormal family of the three actual light branches exists Choose one normalized light spinor per diagonal flavor slot, then transport the family through the Hermitian link... |
-| `PMFlavor.LinkFlux` | `Node.Transitions` | — | Where a CP phase can sit on the incidence network: one flux per sector `MassMixing.positive_masses_allow_any_mixing`: the structural constraints fix moduli, not phases. |
-| `PMFlavor.LinkKronComparison` | `Node.Transitions` | — | The admittance network is the Kron reduction of the generation–class incidence The shared object. |
-| `PMFlavor.MassMixing` | `Node.Transitions` | — | Freedom in supplied spectral frames E8Action.FlavorEvolution.hamiltonian and LinkExpansion.genDiag are the canonical operators. |
-| `PMFlavor.MassTermLaw` | `Node.Transitions` | — | Which neutrino mass terms the hypercharge law and Economy allow An earlier review item asked for exclusions from an actual mass-term law. |
-| `PMFlavor.Mixing` | `Node.Transitions` | — | Normalization checks for the proposed mixing construction and uniform amplitude dressing. |
-| `PMFlavor.NativeFlavorCurrent` | `Node.Transitions` | — | Abstract spacetime spin/flavor currents. |
-| `PMFlavor.NativeFlavorPropagation` | `Node.Transitions` | — | Abstract wall-eigenmode preparation with an independent record amplitude. |
-| `PMFlavor.NativeMassBasis` | `Node.Transitions` | — | The current's complete mass frame also diagonalizes the actual constructed up/down wall link. |
-| `PMFlavor.NativeReferenceFreedom` | `Node.Transitions` | — | The same native reference eigenstate survives distinct flavor links The complementary rotations in `ReferenceSelection` fix not just a three-vector or its readout. |
-| `PMFlavor.NodeHopPhase` | `Node.Transitions` | — | Testing a temporal phase for a node hop `ExchangeAxis.spinor_touch` is a statement about epsilon coordinate zero of an internal/reference carrier. |
-| `PMFlavor.OrientationDoublet` | `Node.Transitions` | — | Coordinate orientation and the retained bank The finite two-wall pair has orientation f = t+1 and omitted class -t-f. |
-| `PMFlavor.PMNS` | `Node.Transitions` | — | The complete proposed Dirac-PMNS matrix, not only its four input numbers. |
-| `PMFlavor.PMNSGeometry` | `Node.Transitions` | — | PMNS geometry as chamber/capacity statements. |
-| `PMFlavor.PMNSIntervals` | `Node.Transitions` | — | Certified enclosures for every squared PMNS entry and its CP quartet. |
-| `PMFlavor.PromotionPath` | `Node.Transitions` | — | `\|V_cb\|` as the promotion path: a one-cell envelope through a leg whose covering is saved `TransferGraph`: two generation transfers cross the reference node. |
-| `PMFlavor.ReferenceFlavor` | `Node.Transitions` | — | A conditional reference-pair balance In omitted-class coordinates the reference exchange is ExchangeConventions.referenceOmittedExchange. |
-| `PMFlavor.ReferenceSafeRestoration` | `Node.Transitions` | — | An executable reference-preserving order repair and its minimum ledger Use the three native D4 simple roots avoiding coordinate 0. |
-| `PMFlavor.ReferenceSelection` | `Node.Transitions` | — | What a persistent reference leaves available to a selection law A unitary rotation of the two columns complementary to column 1 keeps that reference exactly fixed, while allowin... |
-| `PMFlavor.ReferenceSpectrum` | `Node.Transitions` | — | The PMNS rows are not stationary references Ray persistence and its single-eigenspace criterion are generic and live in `E8Action.RayPersistence` (`Persists`, `persists_iff_sing... |
-| `PMFlavor.RefreshLabel` | `Node.Transitions` | — | The weak refresh keeps the label `E8Constants.CarrierActions.weak` is the sign exchange on the reference's sector and the identity on the other (`refresh_is_sign`, `refresh_fixe... |
-| `PMFlavor.RelativeFrameCost` | `Node.Transitions` | — | A cost that prices relative sector frames by spectral gap The five selection tests of Paper IV fail for one structural reason. |
-| `PMFlavor.RestorationBudget` | `Node.Transitions` | — | Required-work and capacity bounds for the reference-safe native repair The specified exact-restoration task is feasible exactly with a call budget of at least two, or a uniform... |
-| `PMFlavor.RootRepairSelection` | `Node.Transitions` | — | Persistence selects a concrete required native repair For the reference-preserving order loop, use the stated three-simple-root alphabet and require exact restoration on every i... |
-| `PMFlavor.SelectionSymmetry` | `Node.Transitions` | — | A unique optimum must inherit the symmetries of its admissible cost This is a necessary test of a proposed flavor-selection functional. |
-| `PMFlavor.SixHundredCell` | `Node.Transitions` | — | Explicit 600-cell pentagon. |
-| `PMFlavor.SpectralGapOrder` | `Node.Transitions` | — | The three pair gaps are ordered by the spectrum, not free `RelativeFrameCost` prices each generation pair by its eigenphase gap `gap φ i j = \|φ i − φ j\|²`, and `TransferWorkLaw`... |
-| `PMFlavor.SpectralVariance` | `Node.Transitions` | — | The minimum stationarity residual of three spectral components For nonnegative normalized weights, energy variance is exactly the minimum squared residual from any single real f... |
-| `PMFlavor.SubstrateLink` | `Node.Transitions` | — | A link derived from the substrate, not postulated `GenerationLink` proved that an `S₃`-invariant link is `α·1 + β·(J − 1)` and that its light branch is a degenerate doublet, but... |
-| `PMFlavor.Theta23Wall` | `Node.Transitions` | — | What a `θ₂₃` construction must supply: a common wall factor cancels `θ₂₃`'s deviation from maximal is the lepton `s`/`c` parity breaking (`ExchangeChirality`). |
-| `PMFlavor.ThirdGenerationMixing` | `Node.Transitions` | — | A conserving network does not mix its heaviest generation `LinkFlux.kronLink_zero_mode`: every real-leg reduced link annihilates `(1, 1, 1)`. |
-| `PMFlavor.TickPlacement` | `Node.Transitions` | — | Status (2026-11). |
-| `PMFlavor.TransferAmount` | `Node.Transitions` | — | Any actual transfer costs strictly positive work `TransferWorkLaw` proved the total weight `W` is not selected by minimization: `zero_weight_minimum` shows zero transfer is a fr... |
-| `PMFlavor.TransferAmplitude` | `Node.Transitions` | — | Amplitude rules for the node-crossing transfers `TransferGraph`: two of the three generation transfers cross the reference node, by two legs of impedance `Z = α⁻¹` each, and the... |
-| `PMFlavor.TransferGraph` | `Node.Transitions` | — | Status (2026-11). |
-| `PMFlavor.TransferWorkLaw` | `Node.Transitions` | — | Required work for an actual inter-generation transfer `GenerationPersistence` shows that a transfer policy with nonzero net drift at some generation cannot persist. |
-| `PMFlavor.TransitionSelection` | `Node.Transitions` | — | The variational obligation behind a positive flavor-transfer rate Paper IV writes the dissipation density as impedance × mismatch × flux. |
-| `PMFlavor.TriangleAngles` | `Node.Transitions` | — | `sin 2β`, `\|V_td\|` and `\|V_ts\|` of the geometric CKM matrix, certified The calculator's unitarity-triangle values are now checked in Lean from the same inputs as `CKM.pmJ` (`s₁₂... |
-| `PMFlavor.TriangleGamma` | `Node.Transitions` | — | The actual rephasing-invariant CKM triangle gamma, rather than the parametrization phase delta used as a proxy. |
-| `PMFlavor.UnitarityTriangle` | `Node.Transitions` | — | Every unitarity triangle has area \|J\|/2 Paper IV's §5 explains the factor in `A = J/2` as "the chiral projection" (`N/ν = 2`). |
-| `PMFlavor.Values` | `Node.Transitions` | — | PMFlavor canonical values Single source for the CKM magnitudes used by later libraries, mirroring `E8Substrate.E8Values` and `E8Constants.Values`. |
-| `PMFlavor.VubSeriesPath` | `Node.Transitions` | — | `\|V_ub\|` as the admittance of a two-leg series path `\|V_ub\| = s₁₃ = 1/(χα⁻¹ + π)` (`CKM.s13`). |
-| `PMFlavor.WeakCurrentBridge` | `Node.Transitions` | — | The native flavor current *is* the Paper-II V−A chiral current An earlier review item asked whether the flavor current is a free choice. |
-| `PMFlavor.Wolfenstein` | `Node.Transitions` | — | Wolfenstein parameters of the geometric CKM matrix Note (2026-11-16). |
-| `PMFlavor.WolfensteinBar` | `Node.Transitions` | — | The barred Wolfenstein parameters `ρ̄`, `η̄` (the PDG definition), and a tight `A` `Wolfenstein.wRho`, `wEta` are the paper's `ρ + iη = conj(V_ub)/(Aλ³)`, the *unbarred* pair. |
-| `PMFlavor.WolfensteinOctant` | `Node.Transitions` | — | The octant the supplied mixing angles actually lie in `FlavorInvariants` exposed the paper's claim that geometric running "resolves the apparent octant anomaly" as having no Lea... |
+| `ParticleFlavor` | `Outside.root` | — | Outside.root: module role inferred from path and declarations; no module docstring. |
+| `ParticleFlavor.AllRootRestoration` | `Node.Transitions` | — | Restoration using every reference-preserving D4 root The declared D4 sector has six distinct root reflections avoiding axis 0; the twelve signed roots give these six actions. |
+| `ParticleFlavor.CKM` | `Node.Transitions` | — | The CKM matrix: unitarity, determinant, Jarlskog invariant and the paper's values * `ckm`: the standard parametrization with real `cᵢⱼ, sᵢⱼ` and a phase `u` (`u = e^{iδ}`). |
+| `ParticleFlavor.CKMClosure` | `Node.Transitions` | — | CKM closure conditional on complete three-generation mass bases `basis_change_unitary` proves that Uu† Ud is unitary for supplied complete unitary bases of the same three-dimens... |
+| `ParticleFlavor.CKMDressing` | `Node.Transitions` | — | What the 1/516 dressing predicts, and what it needs The calculator multiplies every CKM amplitude by `q = √(1 − 1/516)`, `516 = (D − 1)·D·Δ` (`E8Constants.FlavorDressing`, `Dres... |
+| `ParticleFlavor.CPPhases` | `Node.Transitions` | — | The two CP phases, certified `CKM` bounds `cos δ` and `sin δ` for the removal-corner phase `δ = arccos r`, `r = s₁₃/(s₁₂\|V_cb\|)` (`CKM.cornerRatio`, `EventTransfer.removal_corne... |
+| `ParticleFlavor.CabibboDressing` | `Node.Transitions` | — | The Cabibbo dressing constant is a derived invariant expression Upstream `E8Constants.FlavorDressing` shows the number is the reference-frame deficit carried by the spatial outl... |
+| `ParticleFlavor.ChordBranch` | `Node.Transitions` | — | The chord branch is a conditional time window For supplied energies, tStar = pi/(e2-e0). |
+| `ParticleFlavor.ConductionRule` | `Node.Transitions` | — | One rule for the in-cycle transfer in both sectors `TransferGraph`: the in-cycle transfer is boundary conduction. |
+| `ParticleFlavor.Downstream` | `Node.Transitions` | — | Downstream handoff: CP violation and its sign (Papers V and VI) Papers V (decay/elementary particles) and VI (cosmology) consume Paper IV's CP input. |
+| `ParticleFlavor.DressingChannels` | `Node.Transitions` | — | The channels that carry the `1/688`: exactly three, the spatial axes `CKMDressing.dilation_needs_three`: a uniformly dressed block `A = qV` (`AAᴴ = q²·1`, `q² ≠ 1`) inside a uni... |
+| `ParticleFlavor.DressingEvent` | `Node.Transitions` | — | The dressing loss is an event, so the time axis carries none of it: `1/516` `DressingChannels` reduced the dressing divisor to one question: does the time axis's share of the re... |
+| `ParticleFlavor.DressingInheritance` | `Node.Transitions` | — | Conditional inheritance of the spatial outlet factor The canonical reference-frame deficit is E8Constants.FlavorDressing. |
+| `ParticleFlavor.EventTransfer` | `Node.Transitions` | — | The label changes of one charged-current event A charged-current event changes the protocol (for example up into down). |
+| `ParticleFlavor.ExchangeChirality` | `Node.Transitions` | — | What separates the two node-crossing mixings: the wall a class sits on `ExchangeAxis` derived which generation pair mixes inside the cycle (through the reference's class `v`) an... |
+| `ParticleFlavor.ExchangeConventions` | `Node.Transitions` | — | Omitted-class exchanges and aligned E8 keys Flavor's pair labels are omitted native classes. |
+| `ParticleFlavor.FalsifiablePredictions` | `Node.Transitions` | — | The falsifiable prediction ledger An earlier review item asked for a global fit. |
+| `ParticleFlavor.FlavorCoherence` | `Node.Transitions` | — | Coherence tests for supplied phases These are phase-window and exact restoration predicates. |
+| `ParticleFlavor.FlavorConstants` | `Node.Transitions` | — | Flavor constants and numerical enclosures This module owns the mathematical golden ratio `φ` and certified numerical enclosures for `π` and `√5`. |
+| `ParticleFlavor.FlavorCurrent` | `Node.Transitions` | — | Generation mixing in the generation-universal weak current. |
+| `ParticleFlavor.FlavorInvariants` | `Node.Transitions` | — | The canonical comparison formulas evaluated on substrate invariants CKM and PMNS own the formula definitions. |
+| `ParticleFlavor.FlavorTransition` | `Node.Transitions` | — | The flavor event as an admitted transition The flavor event is a transition between admitted label records (`flavorTransition_holds`). |
+| `ParticleFlavor.GenerationBreaking` | `Node.Transitions` | — | The reference-only class stabilizer and its conditional link form A permutation fixing omitted class 0 is identity or the canonical reference exchange (1 with 2). |
+| `ParticleFlavor.GenerationCurrent` | `Node.Transitions` | — | Generation changes within one convention: a carrier and a glue move, a directed cycle per wall Step 4 of the generation sector (`ParticleFlavor/TODO.md`). |
+| `ParticleFlavor.GenerationLink` | `Node.Transitions` | — | The generation update, its symmetric link, and what that selects Under the distinct-pair packet contract, Paper III classifies three unordered pairs of nontrivial glue classes (... |
+| `ParticleFlavor.GenerationPersistence` | `Node.Transitions` | — | Balanced transfer on a supplied generation policy The policy, its nonnegative rates and its population bound are inputs. |
+| `ParticleFlavor.GenerationWeak` | `Node.Transitions` | — | Which generation change the charged current's own carrier can make Step 4 of the generation sector, continued. |
+| `ParticleFlavor.GoldenGeometry` | `Node.Transitions` | — | Geometric golden ratio. |
+| `ParticleFlavor.HalfTurnAperture` | `Node.Transitions` | — | `π` as a length and as an aperture: one Ohmic law for every mixing element The node-crossing paths use `π` as an impedance (a unit boundary, `VubSeriesPath`, `KronSeries`; the e... |
+| `ParticleFlavor.HalfTurnMixing` | `Node.Transitions` | — | The in-cycle mixing as a half-turn shared over the type-preserving channels (candidate) `ExchangeAxis`: one generation pair per sector mixes inside the cycle, through the refere... |
+| `ParticleFlavor.InCycleEvent` | `Node.Transitions` | — | The E8 root word for the in-cycle generation edge A four-reflection diagonal inverse triality preserves the transported signed indices and moves the generation back by one withi... |
+| `ParticleFlavor.InclusiveWidth` | `Node.Transitions` | — | The on-axis label-change matrix in an inclusive width `ParticleTransitions.InclusiveMixing.equal_kinematics`: for unresolved, orthogonal channels with equal kinematics, a... |
+| `ParticleFlavor.JarlskogReview` | `Node.Transitions` | — | The two Jarlskog values are different quantities The matrix `J` is fixed by its three moduli and the removal-corner phase (`CKM.pm_jarlskog_matrix`): `pmJ ∈ (2.999, 3.000)·10⁻⁵`. |
+| `ParticleFlavor.KronSeries` | `Node.Transitions` | — | Why a node-crossing amplitude is a series admittance: the link is a conserving network `VubSeriesPath` read `\|V_ub\|` as the admittance of two node legs and a boundary in series,... |
+| `ParticleFlavor.LabelOrderComparison` | `Node.Transitions` | — | A joint-sector comparison can observe relative flavor mixing The separate uniform comparisons in `LabelResponseSelection` see only individual spectra. |
+| `ParticleFlavor.LabelResponseSelection` | `Node.Transitions` | — | What the existing comparison readout can see of flavor mixing Apply Paper II's actual `stateFlag` to the supplied flavor evolution. |
+| `ParticleFlavor.LabelStationarity` | `Node.Transitions` | — | Quantitative stationarity test for the actual flavor Hamiltonian The energy-basis residual is derived from `E8Action.FlavorEvolution.hamiltonian`, not assigned as a new physical... |
+| `ParticleFlavor.LeptonAxisRestriction` | `Node.Transitions` | — | The lepton-axis event restriction, derived from reference maintenance `MassTermLaw` excluded the sterile Majorana term and the lepton-colour root events *conditionally*: `allowe... |
+| `ParticleFlavor.LightFlavorPreparation` | `Node.Transitions` | — | An orthonormal family of the three actual light branches exists Choose one normalized light spinor per diagonal flavor slot, then transport the family through the Hermitian link... |
+| `ParticleFlavor.LinkFlux` | `Node.Transitions` | — | Where a CP phase can sit on the incidence network: one flux per sector `MassMixing.positive_masses_allow_any_mixing`: the structural constraints fix moduli, not phases. |
+| `ParticleFlavor.LinkKronComparison` | `Node.Transitions` | — | The admittance network is the Kron reduction of the generation–class incidence The shared object. |
+| `ParticleFlavor.MassMixing` | `Node.Transitions` | — | Freedom in supplied spectral frames E8Action.FlavorEvolution.hamiltonian and LinkExpansion.genDiag are the canonical operators. |
+| `ParticleFlavor.MassTermLaw` | `Node.Transitions` | — | Which neutrino mass terms the hypercharge law and Economy allow An earlier review item asked for exclusions from an actual mass-term law. |
+| `ParticleFlavor.Mixing` | `Node.Transitions` | — | Normalization checks for the proposed mixing construction and uniform amplitude dressing. |
+| `ParticleFlavor.NativeFlavorCurrent` | `Node.Transitions` | — | Abstract spacetime spin/flavor currents. |
+| `ParticleFlavor.NativeFlavorPropagation` | `Node.Transitions` | — | Abstract wall-eigenmode preparation with an independent record amplitude. |
+| `ParticleFlavor.NativeMassBasis` | `Node.Transitions` | — | The current's complete mass frame also diagonalizes the actual constructed up/down wall link. |
+| `ParticleFlavor.NativeReferenceFreedom` | `Node.Transitions` | — | The same native reference eigenstate survives distinct flavor links The complementary rotations in `ReferenceSelection` fix not just a three-vector or its readout. |
+| `ParticleFlavor.NodeHopPhase` | `Node.Transitions` | — | Testing a temporal phase for a node hop `ExchangeAxis.spinor_touch` is a statement about epsilon coordinate zero of an internal/reference carrier. |
+| `ParticleFlavor.OrientationDoublet` | `Node.Transitions` | — | Coordinate orientation and the retained bank The finite two-wall pair has orientation f = t+1 and omitted class -t-f. |
+| `ParticleFlavor.PMNS` | `Node.Transitions` | — | The complete proposed Dirac-PMNS matrix, not only its four input numbers. |
+| `ParticleFlavor.PMNSGeometry` | `Node.Transitions` | — | PMNS geometry as chamber/capacity statements. |
+| `ParticleFlavor.PMNSIntervals` | `Node.Transitions` | — | Certified enclosures for every squared PMNS entry and its CP quartet. |
+| `ParticleFlavor.PromotionPath` | `Node.Transitions` | — | `\|V_cb\|` as the promotion path: a one-cell envelope through a leg whose covering is saved `TransferGraph`: two generation transfers cross the reference node. |
+| `ParticleFlavor.ReferenceFlavor` | `Node.Transitions` | — | A conditional reference-pair balance In omitted-class coordinates the reference exchange is ExchangeConventions.referenceOmittedExchange. |
+| `ParticleFlavor.ReferenceSafeRestoration` | `Node.Transitions` | — | An executable reference-preserving order repair and its minimum ledger Use the three native D4 simple roots avoiding coordinate 0. |
+| `ParticleFlavor.ReferenceSelection` | `Node.Transitions` | — | What a persistent reference leaves available to a selection law A unitary rotation of the two columns complementary to column 1 keeps that reference exactly fixed, while allowin... |
+| `ParticleFlavor.ReferenceSpectrum` | `Node.Transitions` | — | The PMNS rows are not stationary references Ray persistence and its single-eigenspace criterion are generic and live in `E8Action.RayPersistence` (`Persists`, `persists_iff_sing... |
+| `ParticleFlavor.RefreshLabel` | `Node.Transitions` | — | The weak refresh keeps the label `E8Constants.CarrierActions.weak` is the sign exchange on the reference's sector and the identity on the other (`refresh_is_sign`, `refresh_fixe... |
+| `ParticleFlavor.RelativeFrameCost` | `Node.Transitions` | — | A cost that prices relative sector frames by spectral gap The five selection tests of Paper IV fail for one structural reason. |
+| `ParticleFlavor.RestorationBudget` | `Node.Transitions` | — | Required-work and capacity bounds for the reference-safe native repair The specified exact-restoration task is feasible exactly with a call budget of at least two, or a uniform... |
+| `ParticleFlavor.RootRepairSelection` | `Node.Transitions` | — | Persistence selects a concrete required native repair For the reference-preserving order loop, use the stated three-simple-root alphabet and require exact restoration on every i... |
+| `ParticleFlavor.SelectionSymmetry` | `Node.Transitions` | — | A unique optimum must inherit the symmetries of its admissible cost This is a necessary test of a proposed flavor-selection functional. |
+| `ParticleFlavor.SixHundredCell` | `Node.Transitions` | — | Explicit 600-cell pentagon. |
+| `ParticleFlavor.SpectralGapOrder` | `Node.Transitions` | — | The three pair gaps are ordered by the spectrum, not free `RelativeFrameCost` prices each generation pair by its eigenphase gap `gap φ i j = \|φ i − φ j\|²`, and `TransferWorkLaw`... |
+| `ParticleFlavor.SpectralVariance` | `Node.Transitions` | — | The minimum stationarity residual of three spectral components For nonnegative normalized weights, energy variance is exactly the minimum squared residual from any single real f... |
+| `ParticleFlavor.SubstrateLink` | `Node.Transitions` | — | A link derived from the substrate, not postulated `GenerationLink` proved that an `S₃`-invariant link is `α·1 + β·(J − 1)` and that its light branch is a degenerate doublet, but... |
+| `ParticleFlavor.Theta23Wall` | `Node.Transitions` | — | What a `θ₂₃` construction must supply: a common wall factor cancels `θ₂₃`'s deviation from maximal is the lepton `s`/`c` parity breaking (`ExchangeChirality`). |
+| `ParticleFlavor.ThirdGenerationMixing` | `Node.Transitions` | — | A conserving network does not mix its heaviest generation `LinkFlux.kronLink_zero_mode`: every real-leg reduced link annihilates `(1, 1, 1)`. |
+| `ParticleFlavor.TickPlacement` | `Node.Transitions` | — | Status (2026-11). |
+| `ParticleFlavor.TransferAmount` | `Node.Transitions` | — | Any actual transfer costs strictly positive work `TransferWorkLaw` proved the total weight `W` is not selected by minimization: `zero_weight_minimum` shows zero transfer is a fr... |
+| `ParticleFlavor.TransferAmplitude` | `Node.Transitions` | — | Amplitude rules for the node-crossing transfers `TransferGraph`: two of the three generation transfers cross the reference node, by two legs of impedance `Z = α⁻¹` each, and the... |
+| `ParticleFlavor.TransferGraph` | `Node.Transitions` | — | Status (2026-11). |
+| `ParticleFlavor.TransferWorkLaw` | `Node.Transitions` | — | Required work for an actual inter-generation transfer `GenerationPersistence` shows that a transfer policy with nonzero net drift at some generation cannot persist. |
+| `ParticleFlavor.TransitionSelection` | `Node.Transitions` | — | The variational obligation behind a positive flavor-transfer rate Paper IV writes the dissipation density as impedance × mismatch × flux. |
+| `ParticleFlavor.TriangleAngles` | `Node.Transitions` | — | `sin 2β`, `\|V_td\|` and `\|V_ts\|` of the geometric CKM matrix, certified The calculator's unitarity-triangle values are now checked in Lean from the same inputs as `CKM.pmJ` (`s₁₂... |
+| `ParticleFlavor.TriangleGamma` | `Node.Transitions` | — | The actual rephasing-invariant CKM triangle gamma, rather than the parametrization phase delta used as a proxy. |
+| `ParticleFlavor.UnitarityTriangle` | `Node.Transitions` | — | Every unitarity triangle has area \|J\|/2 Paper IV's §5 explains the factor in `A = J/2` as "the chiral projection" (`N/ν = 2`). |
+| `ParticleFlavor.Values` | `Node.Transitions` | — | ParticleFlavor canonical values Single source for the CKM magnitudes used by later libraries, mirroring `E8Substrate.E8Values` and `E8Constants.Values`. |
+| `ParticleFlavor.VubSeriesPath` | `Node.Transitions` | — | `\|V_ub\|` as the admittance of a two-leg series path `\|V_ub\| = s₁₃ = 1/(χα⁻¹ + π)` (`CKM.s13`). |
+| `ParticleFlavor.WeakCurrentBridge` | `Node.Transitions` | — | The native flavor current *is* the Paper-II V−A chiral current An earlier review item asked whether the flavor current is a free choice. |
+| `ParticleFlavor.Wolfenstein` | `Node.Transitions` | — | Wolfenstein parameters of the geometric CKM matrix Note (2026-11-16). |
+| `ParticleFlavor.WolfensteinBar` | `Node.Transitions` | — | The barred Wolfenstein parameters `ρ̄`, `η̄` (the PDG definition), and a tight `A` `Wolfenstein.wRho`, `wEta` are the paper's `ρ + iη = conj(V_ub)/(Aλ³)`, the *unbarred* pair. |
+| `ParticleFlavor.WolfensteinOctant` | `Node.Transitions` | — | The octant the supplied mixing angles actually lie in `FlavorInvariants` exposed the paper's claim that geometric running "resolves the apparent octant anomaly" as having no Lea... |
 | `HadronConstants` | `Outside.root` | — | HadronConstants Per-line and per-part hadron constants, defined before any composite: one line, one cell's upkeep, the strange step, the channel shares and singlet reference s... |
 | `HadronConstants.AxialCount` | `Hadron.Constants` | — | Construction (step 1 of `g_A`). |
 | `HadronConstants.ChannelShares` | `Hadron.Constants` | — | Shares over the type-preserving quark channels The 14 type-preserving quark channels are derived in Flavor: 6 colour carriers plus 8 spinor carriers (`quarkChannels_count`). |
@@ -1227,7 +1227,7 @@ cell` and `matches no grid cell` are the three requested flags.
 | `HadronSubstrate.ColemanGlashow` | `Hadron.Constants` | library-cell mismatch | Coleman–Glashow holds for every one-body plus pairwise rule The isospin test of HadronSubstrate TODO §2: `Ξ⁻ − Ξ⁰ = (Σ⁻ − Σ⁺) − (n − p)` (data `6.85` against `6.79` MeV). |
 | `HadronSubstrate.Composite` | `Hadron.Substrate` | — | Composites on the EP catalogue A composite is a list of EP catalogue objects, its constituents (`Composite`). |
 | `HadronSubstrate.CompositeMasses` | `Hadron.Constants` | library-cell mismatch | Composite masses: the occupancy cost of a persistent carrier cohort Status: proposed ledgers (`M`). |
-| `HadronSubstrate.EventPassages` | `Hadron.Action` | library-cell mismatch | An event on a coloured constituent moves two records PMFlavor reads a path conductance `G` as a quark amplitude and a lepton probability (`PMFlavor.ConductionRule.readout`), and... |
+| `HadronSubstrate.EventPassages` | `Hadron.Action` | library-cell mismatch | An event on a coloured constituent moves two records ParticleFlavor reads a path conductance `G` as a quark amplitude and a lepton probability (`ParticleFlavor.ConductionRule.readout`), and... |
 | `HadronSubstrate.HadronForm` | `Hadron.Constants` | library-cell mismatch | The hadron template's switches, read from the composite The proposed general form: the supplied mass ledger is decomposed into a hold and residual terms switched on by catalogue... |
 | `HadronSubstrate.HadronRest` | `Hadron.Constants` | library-cell mismatch | Six proposed composite rests in one coefficient structure Every proposed composite ledger is `template x + (rest x).value` (`HadronForm`). |
 | `HadronSubstrate.MagneticShare` | `Hadron.Constants` | library-cell mismatch | Magnetic moments: each part read at its share of the whole An external probe (a magnetic field) reaches a composite through its interface (Impedance Matching). |

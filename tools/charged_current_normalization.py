@@ -2,8 +2,8 @@
 
 Convention, each factor once:
   Gamma(P -> mu nu (gamma)) = G_F^2 |V_eff|^2 f_P^2 m_P m_mu^2 (1 - m_mu^2/m_P^2)^2 / (8 pi) * (1 + delta_P)
-with G_F from muon decay, |V_eff| = q |V| (PMFlavor's dressing q^2 = 515/516 of colour-carrier
-transitions, which muon decay does not carry: PMFlavor.DressingInheritance), and delta_P the full
+with G_F from muon decay, |V_eff| = q |V| (ParticleFlavor's dressing q^2 = 515/516 of colour-carrier
+transitions, which muon decay does not carry: ParticleFlavor.DressingInheritance), and delta_P the full
 radiative correction (short- plus long-distance, hadronic structure): delta_pi = 0.0176(21),
 delta_K = 0.0107(21) (PDG review, Rosner-Stone-Van de Water, arXiv:1509.02220). The same review
 extracts |V_ud| f_pi = 127.13(13) MeV and |V_us| f_K = 35.09(6) MeV from the measured widths in
@@ -17,7 +17,7 @@ with mu = m_p and the E8 M_Z, against the standard (2 alpha/pi) ln(M_Z/m_rho) - 
 import math
 a = 1/137.035999212
 q = math.sqrt(515/516)
-vud, vus = 0.9744945, 0.22435        # E8 (PMFlavor.Values.vud_bounds, KaonWidth.vusE8_bounds)
+vud, vus = 0.9744945, 0.22435        # E8 (ParticleFlavor.Values.vud_bounds, KaonWidth.vusE8_bounds)
 fpi, fK = 130.275, 154.565           # E8 (pionDecayConstantMeV_bounds, kaonDecayConstantMeV_bounds)
 meas = {"pi": (127.13, 0.13), "K": (35.09, 0.06)}   # |V| f from the measured widths, 1509.02220
 dpi, dK = 0.0176, 0.0107

@@ -2,7 +2,7 @@ import ParticleConstants.Values
 import HadronTransitions.PionWidth
 import HadronTransitions.KaonWidth
 import HadronSubstrate.MesonMasses
-import PMFlavor.Values
+import ParticleFlavor.Values
 import Mathlib.Tactic
 
 /-! **Comparison / structural.**
@@ -28,7 +28,7 @@ open ParticleAction
 
 /-- `Γ(K⁺→μ⁺ν)/Γ(π⁺→μ⁺ν)` with `|V_us|²` on the kaon and `|V_ud|²` on the pion. -/
 def kaonPionWidthRatio : ℝ :=
-  KaonWidth.kaonWidthE8 / (PionWidth.pionWidthE8 * PMFlavor.Values.vud ^ 2)
+  KaonWidth.kaonWidthE8 / (PionWidth.pionWidthE8 * ParticleFlavor.Values.vud ^ 2)
 
 /-- `(1 − (m/M)²)²` between the bounds given by `r₁ M < m < r₂ M`. -/
 lemma phase_bounds {m M r1 r2 lo hi : ℝ} (hM : 0 < M) (hm1 : r1 * M < m) (hm2 : m < r2 * M)
@@ -88,7 +88,7 @@ lemma decay_constants :
 /-- The ratio in closed form. -/
 theorem kaonPionWidthRatio_eq :
     kaonPionWidthRatio =
-      (PMFlavor.CKM.s12 / PMFlavor.CKM.c12) ^ 2 * (1890 / 1593) ^ 2 *
+      (ParticleFlavor.CKM.s12 / ParticleFlavor.CKM.c12) ^ 2 * (1890 / 1593) ^ 2 *
         (CompositeMasses.kaonPlus / CompositeMasses.pionPlus) *
         ((1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /
           (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2) := by
@@ -103,15 +103,15 @@ theorem kaonPionWidthRatio_eq :
     have := ParticleConstants.Values.muon_value.1; intro h; rw [h] at this; norm_num at this
   have hGne : (E8Constants.Values.fermi 1) ≠ 0 :=
     ParticleAction.SharedUnits.fermiME_pos.ne'
-  have hc12 : PMFlavor.CKM.c12 ≠ 0 := PMFlavor.Values.c12_pos.ne'
-  have hc13 : PMFlavor.CKM.c13 ≠ 0 := PMFlavor.Values.c13_pos.ne'
+  have hc12 : ParticleFlavor.CKM.c12 ≠ 0 := ParticleFlavor.Values.c12_pos.ne'
+  have hc13 : ParticleFlavor.CKM.c13 ≠ 0 := ParticleFlavor.Values.c13_pos.ne'
   have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
   have hFK : (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 ≠ 0 := by
     have := kaon_phase.1; intro h; rw [h] at this; norm_num at this
   have hFP : (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 ≠ 0 := by
     have := pion_phase.1; intro h; rw [h] at this; norm_num at this
-  unfold kaonPionWidthRatio PMFlavor.Values.vud KaonWidth.kaonWidthE8 KaonWidth.kaonWidthCKM
-    KaonWidth.kaonWidth KaonWidth.vusE8 PMFlavor.Values.vus PionWidth.pionWidthE8 PionWidth.pionWidth
+  unfold kaonPionWidthRatio ParticleFlavor.Values.vud KaonWidth.kaonWidthE8 KaonWidth.kaonWidthCKM
+    KaonWidth.kaonWidth KaonWidth.vusE8 ParticleFlavor.Values.vus PionWidth.pionWidthE8 PionWidth.pionWidth
   rw [hk, hp]
   generalize (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 = A at hFK ⊢
   generalize (1 - (ParticleConstants.Values.muon / CompositeMasses.pionPlus) ^ 2) ^ 2 = B at hFP ⊢
@@ -124,19 +124,19 @@ theorem kaonPionWidthRatio_bounds :
   -- `(s₁₂/c₁₂)² = s₁₂²/(1 − s₁₂²)`, `s₁₂² = π²/196`
   have hp1 : (3.14159265358979 : ℝ) < Real.pi := by linarith [Real.pi_gt_d20]
   have hp2 : Real.pi < (3.14159265358980 : ℝ) := by linarith [Real.pi_lt_d20]
-  have hu : PMFlavor.CKM.s12 ^ 2 = Real.pi ^ 2 / 196 := by unfold PMFlavor.CKM.s12; ring
+  have hu : ParticleFlavor.CKM.s12 ^ 2 = Real.pi ^ 2 / 196 := by unfold ParticleFlavor.CKM.s12; ring
   have hq1 : (9.869604401089 : ℝ) < Real.pi ^ 2 := by nlinarith
   have hq2 : Real.pi ^ 2 < (9.869604401090 : ℝ) := by nlinarith
-  have hu1 : (9.869604401089 / 196 : ℝ) < PMFlavor.CKM.s12 ^ 2 := by rw [hu]; linarith
-  have hu2 : PMFlavor.CKM.s12 ^ 2 < (9.869604401090 / 196 : ℝ) := by rw [hu]; linarith
-  have hupos : 0 < 1 - PMFlavor.CKM.s12 ^ 2 := by linarith
-  have hT : (PMFlavor.CKM.s12 / PMFlavor.CKM.c12) ^ 2 =
-      PMFlavor.CKM.s12 ^ 2 / (1 - PMFlavor.CKM.s12 ^ 2) := by
-    rw [div_pow, show PMFlavor.CKM.c12 ^ 2 = 1 - PMFlavor.CKM.s12 ^ 2 by
-      linarith [PMFlavor.Values.c12_pyth]]
-  have hT1 : (0.05302521584038 : ℝ) < (PMFlavor.CKM.s12 / PMFlavor.CKM.c12) ^ 2 := by
+  have hu1 : (9.869604401089 / 196 : ℝ) < ParticleFlavor.CKM.s12 ^ 2 := by rw [hu]; linarith
+  have hu2 : ParticleFlavor.CKM.s12 ^ 2 < (9.869604401090 / 196 : ℝ) := by rw [hu]; linarith
+  have hupos : 0 < 1 - ParticleFlavor.CKM.s12 ^ 2 := by linarith
+  have hT : (ParticleFlavor.CKM.s12 / ParticleFlavor.CKM.c12) ^ 2 =
+      ParticleFlavor.CKM.s12 ^ 2 / (1 - ParticleFlavor.CKM.s12 ^ 2) := by
+    rw [div_pow, show ParticleFlavor.CKM.c12 ^ 2 = 1 - ParticleFlavor.CKM.s12 ^ 2 by
+      linarith [ParticleFlavor.Values.c12_pyth]]
+  have hT1 : (0.05302521584038 : ℝ) < (ParticleFlavor.CKM.s12 / ParticleFlavor.CKM.c12) ^ 2 := by
     rw [hT, lt_div_iff₀ hupos]; linarith
-  have hT2 : (PMFlavor.CKM.s12 / PMFlavor.CKM.c12) ^ 2 < (0.05302521584040 : ℝ) := by
+  have hT2 : (ParticleFlavor.CKM.s12 / ParticleFlavor.CKM.c12) ^ 2 < (0.05302521584040 : ℝ) := by
     rw [hT, div_lt_iff₀ hupos]; linarith
   -- mass ratio
   obtain ⟨k1, k2, p1, p2⟩ := meson_masses
@@ -158,7 +158,7 @@ theorem kaonPionWidthRatio_bounds :
       (0.910485997 / 0.182254087 : ℝ) := by
     rw [div_lt_div_iff₀ hFPpos (by norm_num)]; nlinarith
   -- assemble
-  have hTpos : (0 : ℝ) < (PMFlavor.CKM.s12 / PMFlavor.CKM.c12) ^ 2 := by linarith
+  have hTpos : (0 : ℝ) < (ParticleFlavor.CKM.s12 / ParticleFlavor.CKM.c12) ^ 2 := by linarith
   have hMpos : (0 : ℝ) < CompositeMasses.kaonPlus / CompositeMasses.pionPlus := by
     linarith [show (0 : ℝ) < 966.10031 / 273.132483 by norm_num]
   have hQpos : (0 : ℝ) < (1 - (ParticleConstants.Values.muon / CompositeMasses.kaonPlus) ^ 2) ^ 2 /

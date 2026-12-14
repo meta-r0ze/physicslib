@@ -154,7 +154,7 @@ LIB_PRIMARY = {
     "ParticleAction": "Node.Substrate",
     "ParticleConstants": "Node.Constants",
     "ParticleTransitions": "Node.Transitions",
-    "PMFlavor": "Node.Transitions",
+    "ParticleFlavor": "Node.Transitions",
     "HadronConstants": "Hadron.Constants",
     "HadronSubstrate": "Hadron.Substrate",
     "HadronTransitions": "Hadron.Transitions",
@@ -244,7 +244,7 @@ def assign(mod: str) -> str:
         return "Node.Substrate"
     if lib == "ParticleConstants":
         return "Node.Constants"
-    if lib == "ParticleTransitions" or lib == "PMFlavor":
+    if lib == "ParticleTransitions" or lib == "ParticleFlavor":
         return "Node.Transitions"
     if lib == "HadronConstants":
         return "Hadron.Constants"

@@ -7,7 +7,7 @@ with the PM moduli (s12 = pi/14, s13 = 1/(2Z + pi), |Vcb| = (pi + chi)/(Z - D pi
 removal corner) and prints |V| and J.
 
 Result: the three orders in which class 0 acts before class 2 (the forward-composition order,
-PMFlavor.EventTransfer.counted_event_corner, w = 0) agree with data (chi2 10-12); the three with
+ParticleFlavor.EventTransfer.counted_event_corner, w = 0) agree with data (chi2 10-12); the three with
 class 2 before class 0 put |Vub| near 0.011 (+36 sigma). |Vub| = s13 exactly only when class 0
 acts first (0 -> 1 -> 2 is CKM.ckm). Within the allowed orders the place of class 1 moves J by at
 most 2.5% (2.999e-5, 2.997e-5, 2.923e-5).

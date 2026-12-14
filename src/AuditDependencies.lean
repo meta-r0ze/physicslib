@@ -6,7 +6,7 @@ import ParticleSubstrate
 import ParticleAction
 import ParticleConstants
 import ParticleTransitions
-import PMFlavor
+import ParticleFlavor
 import HadronConstants
 import HadronSubstrate
 import HadronTransitions
@@ -20,7 +20,7 @@ import Lean
 Three groups. **Foundation**: PersistenceMechanics, E8Substrate, E8Action (with
 `E8Action.Machine`), E8Constants, strictly in that order; it imports nothing from the later
 groups. **Particles**: ParticleSubstrate transport, ParticleAction, ParticleConstants,
-ParticleTransitions, PMFlavor. They read the Foundation and each other. The default
+ParticleTransitions, ParticleFlavor. They read the Foundation and each other. The default
 direction is that order; an import against it (a back-edge) must be listed in `backEdges` below.
 **Composites**: HadronConstants, HadronSubstrate, HadronTransitions, PMAtoms, PMCosmology, strictly in
 that order, reading everything above. Lean already forbids module cycles. -/
@@ -42,12 +42,12 @@ run_cmd do
     else if (`ParticleTransitions).isPrefixOf n then some 3
     else if (`ParticleAction).isPrefixOf n then some 1
     else if (`ParticleConstants).isPrefixOf n then some 2
-    else if (`PMFlavor).isPrefixOf n then some 4
+    else if (`ParticleFlavor).isPrefixOf n then some 4
     else none
   let particle (n : Name) : Bool := (particleRank n).isSome
   -- Modules that make up the checked paper tree (the `src` libraries).
   let paperMod (n : Name) : Bool :=
-    anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `ParticleSubstrate, `PMFlavor,
+    anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `ParticleSubstrate, `ParticleFlavor,
       `ParticleAction, `ParticleConstants, `ParticleTransitions, `HadronConstants, `HadronSubstrate, `HadronTransitions, `PMAtoms, `PMCosmology] n
   -- The `tools/e8p` value tool; it may import `src`, but `src` must not import it.
   let toolsMod (n : Name) : Bool :=
@@ -78,7 +78,7 @@ run_cmd do
     else if (`PMAtoms).isPrefixOf mod then
       (`PMCosmology).isPrefixOf dep
     else if (`Classification).isPrefixOf mod || (`CN1).isPrefixOf mod || (`ELEM).isPrefixOf mod then
-      anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `ParticleSubstrate, `PMFlavor,
+      anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `ParticleSubstrate, `ParticleFlavor,
         `ParticleAction, `ParticleConstants, `ParticleTransitions, `HadronConstants, `HadronSubstrate, `HadronTransitions, `PMAtoms, `PMCosmology] dep
     else
       false

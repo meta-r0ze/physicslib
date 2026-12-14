@@ -23,7 +23,7 @@ namespace E8PDerivation
 
 /-- The repository libraries, in paper order. -/
 def roots : List Name :=
-  [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `PMFlavor,
+  [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `ParticleFlavor,
     `ParticleAction, `ParticleConstants, `HadronSubstrate, `PMAtoms, `PMCosmology, `Classification, `CN1, `ELEM,
     `E8PConstants, `E8PConstantsProof]
 

@@ -2,7 +2,7 @@ import E8Constants.Values
 import HadronSubstrate.Values
 import HadronTransitions.Values
 import E8Substrate.Values
-import PMFlavor.Values
+import ParticleFlavor.Values
 import PMCosmology.Scaling
 import PMCosmology.SubstrateLoad
 import PMCosmology.Tensions
@@ -23,9 +23,9 @@ import ParticleConstants.Values
 import ParticleTransitions.Values
 import PMCosmology.Background
 import E8PConstants.E8Substrate.ExperimentalComparison
-import E8PConstants.PMFlavor.ExperimentalPulls
+import E8PConstants.ParticleFlavor.ExperimentalPulls
 import E8PConstants.E8Constants.ScalarAccounting
-import E8PConstants.PMFlavor.FlavorPulls
+import E8PConstants.ParticleFlavor.FlavorPulls
 import E8PConstants.HadronSubstrate.CompositeMassPulls
 import E8PConstants.E8Constants.HyperScope
 import PMAtoms
@@ -54,7 +54,7 @@ def value : Key → ℝ
   | .vev => E8Constants.Values.vev E8Constants.Values.electronGeV
   | .higgsMass => E8Constants.Values.higgsMass E8Constants.Values.electronGeV
   | .fermi => E8Constants.Values.fermi E8Constants.Values.electronGeV
-  | .jarlskog => PMFlavor.Values.jarlskog
+  | .jarlskog => ParticleFlavor.Values.jarlskog
   | .load => PMCosmology.loadFactor
   | .hubbleLate => (674 : ℝ) / 10 * PMCosmology.loadFactor
   | .clusteringLate => (832 : ℝ) / 1000 / PMCosmology.loadFactor
@@ -64,14 +64,14 @@ def value : Key → ℝ
   | .hubbleSigma => (1 / 2 : ℝ) * PMCosmology.loadFactor
   | .s8Sigma => ((13 : ℝ) / 1000) / PMCosmology.loadFactor
   | .omegaRatio => PMCosmology.Tensions.omegaRatio
-  | .wolfLambda => PMFlavor.Values.wolfLambda
-  | .wolfA => PMFlavor.Values.wolfA
-  | .wolfRho => PMFlavor.Values.wolfRho
-  | .wolfEta => PMFlavor.Values.wolfEta
-  | .sin2Theta12 => PMFlavor.Values.pmnsSin2 0
-  | .sin2Theta23 => PMFlavor.Values.pmnsSin2 1
-  | .sin2Theta13 => PMFlavor.Values.pmnsSin2 2
-  | .pmnsJ => PMFlavor.Values.pmnsJarlskog
+  | .wolfLambda => ParticleFlavor.Values.wolfLambda
+  | .wolfA => ParticleFlavor.Values.wolfA
+  | .wolfRho => ParticleFlavor.Values.wolfRho
+  | .wolfEta => ParticleFlavor.Values.wolfEta
+  | .sin2Theta12 => ParticleFlavor.Values.pmnsSin2 0
+  | .sin2Theta23 => ParticleFlavor.Values.pmnsSin2 1
+  | .sin2Theta13 => ParticleFlavor.Values.pmnsSin2 2
+  | .pmnsJ => ParticleFlavor.Values.pmnsJarlskog
   | .delta => (E8Substrate.E8Values.Delta : ℝ)
   | .nu => (E8Substrate.E8Values.nu : ℝ)
   | .sigma => (E8Substrate.E8Values.sigma : ℝ)
@@ -92,25 +92,25 @@ def value : Key → ℝ
   | .lSubstrate => (E8Substrate.E8Values.substrateLoad : ℝ)
   | .nSites => (E8Substrate.E8Values.N : ℝ)
   | .rm => (E8Substrate.E8Values.RM : ℝ)
-  | .pm3J => PMFlavor.Values.jarlskogGeo
+  | .pm3J => ParticleFlavor.Values.jarlskogGeo
   | .msOverMd => ParticleConstants.Values.sOverD
   | .msOverMud => ParticleConstants.Values.sOverMud
   | .muOverMd => ParticleConstants.Values.uOverD
-  | .cabibbo => PMFlavor.Values.cabibbo
+  | .cabibbo => ParticleFlavor.Values.cabibbo
   | .nc => ((E8Substrate.E8Values.sigma - E8Substrate.E8Values.chi : ℕ) : ℝ)
   | .weinbergGut => ((E8Substrate.E8Values.sigma - E8Substrate.E8Values.chi : ℕ) : ℝ) / (2 * (E8Substrate.E8Values.D : ℝ))
   | .alphaG => E8Constants.Values.gravity E8Constants.Values.alpha
   | .boundaryStorage => (E8Substrate.E8Values.chi : ℝ) / ((E8Substrate.E8Values.sigma : ℝ) - E8Substrate.E8Values.chi)
   | .beta0 => E8Constants.beta0 3
-  | .pmnsE11 => PMFlavor.Values.pmnsEntry 0 0
-  | .pmnsE12 => PMFlavor.Values.pmnsEntry 0 1
-  | .pmnsE13 => PMFlavor.Values.pmnsEntry 0 2
-  | .pmnsE21 => PMFlavor.Values.pmnsEntry 1 0
-  | .pmnsE22 => PMFlavor.Values.pmnsEntry 1 1
-  | .pmnsE23 => PMFlavor.Values.pmnsEntry 1 2
-  | .pmnsE31 => PMFlavor.Values.pmnsEntry 2 0
-  | .pmnsE32 => PMFlavor.Values.pmnsEntry 2 1
-  | .pmnsE33 => PMFlavor.Values.pmnsEntry 2 2
+  | .pmnsE11 => ParticleFlavor.Values.pmnsEntry 0 0
+  | .pmnsE12 => ParticleFlavor.Values.pmnsEntry 0 1
+  | .pmnsE13 => ParticleFlavor.Values.pmnsEntry 0 2
+  | .pmnsE21 => ParticleFlavor.Values.pmnsEntry 1 0
+  | .pmnsE22 => ParticleFlavor.Values.pmnsEntry 1 1
+  | .pmnsE23 => ParticleFlavor.Values.pmnsEntry 1 2
+  | .pmnsE31 => ParticleFlavor.Values.pmnsEntry 2 0
+  | .pmnsE32 => ParticleFlavor.Values.pmnsEntry 2 1
+  | .pmnsE33 => ParticleFlavor.Values.pmnsEntry 2 2
   | .tauRatio => ParticleConstants.Values.tau
   | .topRatio => ParticleConstants.Values.top
   | .bOverS => ParticleConstants.Values.bOverS
@@ -128,8 +128,8 @@ def value : Key → ℝ
   | .pion0MeV => HadronSubstrate.Values.pion0 * HadronSubstrate.CompositeMasses.me
   | .kaon0MeV => HadronSubstrate.Values.kaon0 * HadronSubstrate.CompositeMasses.me
   | .kaonPlusMeV => HadronSubstrate.Values.kaonPlus * HadronSubstrate.CompositeMasses.me
-  | .baryonPmJ => PMCosmology.Primordial.baryonRatio PMFlavor.Values.jarlskog
-  | .baryonPm3J => PMCosmology.Primordial.baryonRatio PMFlavor.Values.jarlskogGeo
+  | .baryonPmJ => PMCosmology.Primordial.baryonRatio ParticleFlavor.Values.jarlskog
+  | .baryonPm3J => PMCosmology.Primordial.baryonRatio ParticleFlavor.Values.jarlskogGeo
   | .pionPlusMeV => HadronSubstrate.Values.pionPlus * HadronSubstrate.CompositeMasses.me
   | .lambda0MeV => HadronSubstrate.HadronForm.template HadronSubstrate.Composite.lambda0 * HadronSubstrate.CompositeMasses.me
   | .gANucleon => HadronTransitions.Values.gA
@@ -147,16 +147,16 @@ def value : Key → ℝ
   | .planckChargeAtt => E8Substrate.planckChargeAttenuation
   | .planckChargeRatio => E8Substrate.planckChargeRatio
   | .planckMass => E8Constants.Values.planckMass
-  | .ckmS13 => PMFlavor.Values.ckmS13
-  | .ckmS23 => PMFlavor.Values.ckmS23
-  | .ckmVcb => PMFlavor.Values.vcb
+  | .ckmS13 => ParticleFlavor.Values.ckmS13
+  | .ckmS23 => ParticleFlavor.Values.ckmS23
+  | .ckmVcb => ParticleFlavor.Values.vcb
   | .wMassUnc => Real.sqrt (E8Constants.Values.wMassSquared E8Constants.Values.alpha E8Constants.Values.electronGeV)
   | .zMassUnc => Real.sqrt (E8Constants.Values.zMassSquared E8Constants.Values.alpha E8Constants.Values.electronGeV)
   | .gWeak => Real.sqrt E8Constants.Values.weakSquared
   | .gPrime => Real.sqrt E8Constants.Values.hyperchargeSquared
   | .electronClosure => E8Constants.Values.electronClosureRatio
-  | .vud => PMFlavor.Values.vud
-  | .vudDressed => PMFlavor.Values.vudDressed
+  | .vud => ParticleFlavor.Values.vud
+  | .vudDressed => ParticleFlavor.Values.vudDressed
   | .neutronSpectralFraction => HadronTransitions.neutronSpectralFraction
   | .muonLifetimeSeconds => ParticleTransitions.Values.muonLifetimeSeconds
   | .neutronLifetimePredicted => HadronTransitions.Values.neutronLifetimeContinuumCoulombSeconds
@@ -214,7 +214,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | jarlskog =>
-    have h := PMFlavor.Values.jarlskog_bounds
+    have h := ParticleFlavor.Values.jarlskog_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | protonRatio =>
@@ -234,41 +234,41 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | wolfLambda =>
-    have h := PMFlavor.Values.wolfLambda_bounds
+    have h := ParticleFlavor.Values.wolfLambda_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | wolfA =>
-    have h := PMFlavor.Values.wolfA_bounds
+    have h := ParticleFlavor.Values.wolfA_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | wolfRho =>
-    have h := PMFlavor.Values.wolfRho_bounds
+    have h := ParticleFlavor.Values.wolfRho_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | wolfEta =>
-    have h := PMFlavor.Values.wolfEta_bounds
+    have h := ParticleFlavor.Values.wolfEta_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | sin2Theta12 =>
-    have h := PMFlavor.Values.pmnsSin2_bounds (0 : Fin 3)
-    have h1 : (0.314159 : ℝ) < PMFlavor.Values.pmnsSin2 (0 : Fin 3) := by simpa using h.1
-    have h2 : PMFlavor.Values.pmnsSin2 (0 : Fin 3) < (0.314160 : ℝ) := by simpa using h.2
+    have h := ParticleFlavor.Values.pmnsSin2_bounds (0 : Fin 3)
+    have h1 : (0.314159 : ℝ) < ParticleFlavor.Values.pmnsSin2 (0 : Fin 3) := by simpa using h.1
+    have h2 : ParticleFlavor.Values.pmnsSin2 (0 : Fin 3) < (0.314160 : ℝ) := by simpa using h.2
     norm_num [bounds, value]
     exact ⟨by linarith, by linarith⟩
   | sin2Theta23 =>
-    have h := PMFlavor.Values.pmnsSin2_bounds (1 : Fin 3)
-    have h1 : (0.57479 : ℝ) < PMFlavor.Values.pmnsSin2 (1 : Fin 3) := by simpa using h.1
-    have h2 : PMFlavor.Values.pmnsSin2 (1 : Fin 3) < (0.57481 : ℝ) := by simpa using h.2
+    have h := ParticleFlavor.Values.pmnsSin2_bounds (1 : Fin 3)
+    have h1 : (0.57479 : ℝ) < ParticleFlavor.Values.pmnsSin2 (1 : Fin 3) := by simpa using h.1
+    have h2 : ParticleFlavor.Values.pmnsSin2 (1 : Fin 3) < (0.57481 : ℝ) := by simpa using h.2
     norm_num [bounds, value]
     exact ⟨by linarith, by linarith⟩
   | sin2Theta13 =>
-    have h := PMFlavor.Values.pmnsSin2_bounds (2 : Fin 3)
-    have h1 : (0.0218920 : ℝ) < PMFlavor.Values.pmnsSin2 (2 : Fin 3) := by simpa using h.1
-    have h2 : PMFlavor.Values.pmnsSin2 (2 : Fin 3) < (0.0218921 : ℝ) := by simpa using h.2
+    have h := ParticleFlavor.Values.pmnsSin2_bounds (2 : Fin 3)
+    have h1 : (0.0218920 : ℝ) < ParticleFlavor.Values.pmnsSin2 (2 : Fin 3) := by simpa using h.1
+    have h2 : ParticleFlavor.Values.pmnsSin2 (2 : Fin 3) < (0.0218921 : ℝ) := by simpa using h.2
     norm_num [bounds, value]
     exact ⟨by linarith, by linarith⟩
   | pmnsJ =>
-    have h := PMFlavor.Values.pmnsJarlskog_bounds
+    have h := ParticleFlavor.Values.pmnsJarlskog_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | delta => norm_num [bounds, value, E8Substrate.E8Values.Delta_eq]
@@ -298,7 +298,7 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
   | weinbergGut => norm_num [bounds, value, E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.D_eq]
   | boundaryStorage => norm_num [bounds, value, E8Substrate.E8Values.chi_eq, E8Substrate.E8Values.sigma_eq]
   | pm3J =>
-    have h := PMFlavor.Values.jarlskogGeo_bounds
+    have h := ParticleFlavor.Values.jarlskogGeo_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | msOverMd =>
@@ -314,41 +314,41 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | cabibbo =>
-    have h := PMFlavor.Values.cabibbo_bounds
+    have h := ParticleFlavor.Values.cabibbo_bounds
     norm_num [bounds, value] at ⊢
     constructor <;> linarith [h.1, h.2]
   | beta0 => norm_num [bounds, value, E8Constants.beta0]
   | pmnsE11 =>
-    have h := PMFlavor.Values.pmnsEntry_bounds 0 0
-    norm_num [bounds, value, PMFlavor.PMNSIntervals.lower, PMFlavor.PMNSIntervals.upper] at h ⊢
+    have h := ParticleFlavor.Values.pmnsEntry_bounds 0 0
+    norm_num [bounds, value, ParticleFlavor.PMNSIntervals.lower, ParticleFlavor.PMNSIntervals.upper] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pmnsE12 =>
-    have h := PMFlavor.Values.pmnsEntry_bounds 0 1
-    norm_num [bounds, value, PMFlavor.PMNSIntervals.lower, PMFlavor.PMNSIntervals.upper] at h ⊢
+    have h := ParticleFlavor.Values.pmnsEntry_bounds 0 1
+    norm_num [bounds, value, ParticleFlavor.PMNSIntervals.lower, ParticleFlavor.PMNSIntervals.upper] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pmnsE13 =>
-    have h := PMFlavor.Values.pmnsEntry_bounds 0 2
-    norm_num [bounds, value, PMFlavor.PMNSIntervals.lower, PMFlavor.PMNSIntervals.upper] at h ⊢
+    have h := ParticleFlavor.Values.pmnsEntry_bounds 0 2
+    norm_num [bounds, value, ParticleFlavor.PMNSIntervals.lower, ParticleFlavor.PMNSIntervals.upper] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pmnsE21 =>
-    have h := PMFlavor.Values.pmnsEntry_bounds 1 0
-    norm_num [bounds, value, PMFlavor.PMNSIntervals.lower, PMFlavor.PMNSIntervals.upper] at h ⊢
+    have h := ParticleFlavor.Values.pmnsEntry_bounds 1 0
+    norm_num [bounds, value, ParticleFlavor.PMNSIntervals.lower, ParticleFlavor.PMNSIntervals.upper] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pmnsE22 =>
-    have h := PMFlavor.Values.pmnsEntry_bounds 1 1
-    norm_num [bounds, value, PMFlavor.PMNSIntervals.lower, PMFlavor.PMNSIntervals.upper] at h ⊢
+    have h := ParticleFlavor.Values.pmnsEntry_bounds 1 1
+    norm_num [bounds, value, ParticleFlavor.PMNSIntervals.lower, ParticleFlavor.PMNSIntervals.upper] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pmnsE23 =>
-    have h := PMFlavor.Values.pmnsEntry_bounds 1 2
-    norm_num [bounds, value, PMFlavor.PMNSIntervals.lower, PMFlavor.PMNSIntervals.upper] at h ⊢
+    have h := ParticleFlavor.Values.pmnsEntry_bounds 1 2
+    norm_num [bounds, value, ParticleFlavor.PMNSIntervals.lower, ParticleFlavor.PMNSIntervals.upper] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pmnsE31 =>
-    have h := PMFlavor.Values.pmnsEntry_bounds 2 0
-    norm_num [bounds, value, PMFlavor.PMNSIntervals.lower, PMFlavor.PMNSIntervals.upper] at h ⊢
+    have h := ParticleFlavor.Values.pmnsEntry_bounds 2 0
+    norm_num [bounds, value, ParticleFlavor.PMNSIntervals.lower, ParticleFlavor.PMNSIntervals.upper] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | pmnsE32 =>
-    have h := PMFlavor.Values.pmnsEntry_bounds 2 1
-    norm_num [bounds, value, PMFlavor.PMNSIntervals.lower, PMFlavor.PMNSIntervals.upper] at h ⊢
+    have h := ParticleFlavor.Values.pmnsEntry_bounds 2 1
+    norm_num [bounds, value, ParticleFlavor.PMNSIntervals.lower, ParticleFlavor.PMNSIntervals.upper] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | rydbergEV =>
     have h := PMAtoms.rydbergEV_bounds
@@ -364,11 +364,11 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     exact ⟨h.2.2.2.le, h.2.2.2.le⟩
   | generations => norm_num [bounds, value, E8Substrate.Generation.card]
   | vud =>
-    have h := PMFlavor.Values.vud_bounds
+    have h := ParticleFlavor.Values.vud_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | vudDressed =>
-    have h := PMFlavor.Values.vudDressed_bounds
+    have h := ParticleFlavor.Values.vudDressed_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | neutronSpectralFraction =>
@@ -473,15 +473,15 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | ckmS13 =>
-    have h := PMFlavor.Values.ckmS13_bounds
+    have h := ParticleFlavor.Values.ckmS13_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | ckmS23 =>
-    have h := PMFlavor.Values.ckmS23_bounds
+    have h := ParticleFlavor.Values.ckmS23_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | ckmVcb =>
-    have h := PMFlavor.Values.vcb_bounds
+    have h := ParticleFlavor.Values.vcb_bounds
     norm_num [bounds, value] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | gaugeHyper =>
@@ -606,8 +606,8 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     norm_num [bounds, value] at h ⊢
     exact ⟨h.2.2.1.le, h.2.2.2.le⟩
   | pmnsE33 =>
-    have h := PMFlavor.Values.pmnsEntry_bounds 2 2
-    norm_num [bounds, value, PMFlavor.PMNSIntervals.lower, PMFlavor.PMNSIntervals.upper] at h ⊢
+    have h := ParticleFlavor.Values.pmnsEntry_bounds 2 2
+    norm_num [bounds, value, ParticleFlavor.PMNSIntervals.lower, ParticleFlavor.PMNSIntervals.upper] at h ⊢
     exact ⟨h.1.le, h.2.le⟩
   | alphaG =>
     have h := E8Constants.Values.channels_as_frame
@@ -669,7 +669,7 @@ def formulaHeads : List Name :=
 
 /-- Namespaces whose definitions the walk may open. -/
 def ownRoots : List Name :=
-  [`E8Substrate, `E8Constants, `PMFlavor, `HadronSubstrate, `HadronTransitions, `ParticleAction,
+  [`E8Substrate, `E8Constants, `ParticleFlavor, `HadronSubstrate, `HadronTransitions, `ParticleAction,
    `ParticleTransitions, `ParticleConstants, `PMCosmology, `PMAtoms, `E8Action,
    `ParticleSubstrate, `PersistenceMechanics, `E8PConstants]
 

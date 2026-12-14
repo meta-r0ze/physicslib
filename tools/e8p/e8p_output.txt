@@ -327,40 +327,40 @@ ParticleTransitions
     diff[3] = -3.650000e-12
     σ[3]    = -1.66
 
-PMFlavor
-  jarlskog  —  PMFlavor.CKM.c12 * PMFlavor.CKM.s12 * PMFlavor.CKM.c23 * PMFlavor.CKM.s23 * PMFlavor.CKM.c13 ^ 2 * PMFlavor.CKM.s13 * Real.sin PMFlavor.CKM.δ
+ParticleFlavor
+  jarlskog  —  ParticleFlavor.CKM.c12 * ParticleFlavor.CKM.s12 * ParticleFlavor.CKM.c23 * ParticleFlavor.CKM.s23 * ParticleFlavor.CKM.c13 ^ 2 * ParticleFlavor.CKM.s13 * Real.sin ParticleFlavor.CKM.δ
     value   = [0.000029990000000000, 0.000030000000000000] dimensionless
-    theorem = PMFlavor.Values.jarlskog_bounds
+    theorem = ParticleFlavor.Values.jarlskog_bounds
     exp  = 0.000031200000 ± 0.000001200000  (navas_review_2024)
     diff = -0.000001205000
     σ    = -1.01
-  wolf_lambda  —  √(Complex.normSq (PMFlavor.Wolfenstein.matrix 0 1))
+  wolf_lambda  —  √(Complex.normSq (ParticleFlavor.Wolfenstein.matrix 0 1))
     value   = [0.224390000000000000, 0.224400000000000000] dimensionless
-    theorem = PMFlavor.Values.wolfLambda_bounds
+    theorem = ParticleFlavor.Values.wolfLambda_bounds
     exp  = 0.224310000000 ± 0.000850000000  (navas_review_2024)
     diff = 0.000085000000
     σ    = +0.10
-  wolf_A  —  PMFlavor.Wolfenstein.mag PMFlavor.Wolfenstein.matrix 1 2 / PMFlavor.Wolfenstein.wLam ^ 2
+  wolf_A  —  ParticleFlavor.Wolfenstein.mag ParticleFlavor.Wolfenstein.matrix 1 2 / ParticleFlavor.Wolfenstein.wLam ^ 2
     value   = [0.820000000000000000, 0.820700000000000000] dimensionless
-    theorem = PMFlavor.Values.wolfA_bounds
+    theorem = ParticleFlavor.Values.wolfA_bounds
     exp  = 0.826000000000 ± 0.015000000000  (navas_review_2024)
     diff = -0.005650000000
     σ    = -0.38
-  wolf_rho  —  PMFlavor.CKM.c12 * PMFlavor.CKM.s13 * (PMFlavor.WolfensteinBar.P * Real.cos PMFlavor.CKM.δ + PMFlavor.WolfensteinBar.R) / (PMFlavor.CKM.s23 * PMFlavor.WolfensteinBar.apexDenominator)
+  wolf_rho  —  ParticleFlavor.CKM.c12 * ParticleFlavor.CKM.s13 * (ParticleFlavor.WolfensteinBar.P * Real.cos ParticleFlavor.CKM.δ + ParticleFlavor.WolfensteinBar.R) / (ParticleFlavor.CKM.s23 * ParticleFlavor.WolfensteinBar.apexDenominator)
     value   = [0.147800000000000000, 0.147900000000000000] dimensionless
-    theorem = PMFlavor.Values.wolfRho_bounds
+    theorem = ParticleFlavor.Values.wolfRho_bounds
     exp  = 0.159100000000 ± 0.009500000000  (navas_review_2024)
     diff = -0.011250000000
     σ    = -1.19
-  wolf_eta  —  PMFlavor.CKM.c12 * PMFlavor.CKM.s13 * PMFlavor.WolfensteinBar.P * Real.sin PMFlavor.CKM.δ / (PMFlavor.CKM.s23 * PMFlavor.WolfensteinBar.apexDenominator)
+  wolf_eta  —  ParticleFlavor.CKM.c12 * ParticleFlavor.CKM.s13 * ParticleFlavor.WolfensteinBar.P * Real.sin ParticleFlavor.CKM.δ / (ParticleFlavor.CKM.s23 * ParticleFlavor.WolfensteinBar.apexDenominator)
     value   = [0.349400000000000000, 0.349500000000000000] dimensionless
-    theorem = PMFlavor.Values.wolfEta_bounds
+    theorem = ParticleFlavor.Values.wolfEta_bounds
     exp  = 0.352300000000 ± 0.007100000000  (navas_review_2024)
     diff = -0.002850000000
     σ    = -0.41
   sin2_theta12  —  ![Real.pi / 10, (1 + Real.pi / 21) / 2, 3 / E8Substrate.geometricIndex] 0
     value   = [0.314159000000000000, 0.314160000000000000] dimensionless
-    theorem = PMFlavor.Values.pmnsSin2_bounds
+    theorem = ParticleFlavor.Values.pmnsSin2_bounds
     exp[1]  = 0.307000000000 ± 0.012000000000  (esteban_nufit-60_2024_no_ic19)
     diff[1] = 0.007159500000
     σ[1]    = +0.59
@@ -375,7 +375,7 @@ PMFlavor
     σ[4]    = +0.77
   sin2_theta23  —  ![Real.pi / 10, (1 + Real.pi / 21) / 2, 3 / E8Substrate.geometricIndex] 1
     value   = [0.574790000000000000, 0.574810000000000000] dimensionless
-    theorem = PMFlavor.Values.pmnsSin2_bounds
+    theorem = ParticleFlavor.Values.pmnsSin2_bounds
     exp[1]  = 0.561000000000 ± 0.012000000000  (esteban_nufit-60_2024_no_ic19)
     diff[1] = 0.013800000000
     σ[1]    = +1.15
@@ -384,83 +384,83 @@ PMFlavor
     σ[2]    = +6.16
   sin2_theta13  —  ![Real.pi / 10, (1 + Real.pi / 21) / 2, 3 / E8Substrate.geometricIndex] 2
     value   = [0.021892000000000000, 0.021892100000000000] dimensionless
-    theorem = PMFlavor.Values.pmnsSin2_bounds
+    theorem = ParticleFlavor.Values.pmnsSin2_bounds
     exp[1]  = 0.021950000000 ± 0.000580000000  (esteban_nufit-60_2024_no_ic19)
     diff[1] = -0.000057950000
     σ[1]    = -0.10
     exp[2]  = 0.022150000000 ± 0.000580000000  (esteban_nufit-60_2024_no_ic24_sk)
     diff[2] = -0.000257950000
     σ[2]    = -0.45
-  pmns_jarlskog  —  (PMFlavor.PMNS.matrix 0 0 * PMFlavor.PMNS.matrix 1 1 * (starRingEnd ℂ) (PMFlavor.PMNS.matrix 0 1) * (starRingEnd ℂ) (PMFlavor.PMNS.matrix 1 0)).im
+  pmns_jarlskog  —  (ParticleFlavor.PMNS.matrix 0 0 * ParticleFlavor.PMNS.matrix 1 1 * (starRingEnd ℂ) (ParticleFlavor.PMNS.matrix 0 1) * (starRingEnd ℂ) (ParticleFlavor.PMNS.matrix 1 0)).im
     value   = [-0.022200000000000000, -0.021900000000000000] dimensionless
-    theorem = PMFlavor.Values.pmnsJarlskog_bounds
-  jarlskog_geo  —  PMFlavor.FlavorConstants.φ ^ 2 * (2 * (172 - 5) / (32 ^ 3 * 5 * 172)) * (171 / 172)
+    theorem = ParticleFlavor.Values.pmnsJarlskog_bounds
+  jarlskog_geo  —  ParticleFlavor.FlavorConstants.φ ^ 2 * (2 * (172 - 5) / (32 ^ 3 * 5 * 172)) * (171 / 172)
     value   = [0.000030848000000000, 0.000030850000000000] dimensionless
-    theorem = PMFlavor.Values.jarlskogGeo_bounds
+    theorem = ParticleFlavor.Values.jarlskogGeo_bounds
     exp  = 0.000031200000 ± 0.000001200000  (navas_review_2024)
     diff = -3.510000e-7
     σ    = -0.30
   cabibbo  —  Real.pi / 14
     value   = [0.224399400000000000, 0.224399500000000000] dimensionless
-    theorem = PMFlavor.Values.cabibbo_bounds
+    theorem = ParticleFlavor.Values.cabibbo_bounds
     exp  = 0.225010000000 ± 0.000680000000  (navas_review_2024)
     diff = -0.000610550000
     σ    = -0.90
-  pmns_e11  —  Complex.normSq (PMFlavor.PMNS.matrix 0 0)
+  pmns_e11  —  Complex.normSq (ParticleFlavor.PMNS.matrix 0 0)
     value   = [0.670800000000000000, 0.670900000000000000] dimensionless
-    theorem = PMFlavor.Values.pmnsEntry_bounds
-  pmns_e12  —  Complex.normSq (PMFlavor.PMNS.matrix 0 1)
+    theorem = ParticleFlavor.Values.pmnsEntry_bounds
+  pmns_e12  —  Complex.normSq (ParticleFlavor.PMNS.matrix 0 1)
     value   = [0.307200000000000000, 0.307300000000000000] dimensionless
-    theorem = PMFlavor.Values.pmnsEntry_bounds
-  pmns_e13  —  Complex.normSq (PMFlavor.PMNS.matrix 0 2)
+    theorem = ParticleFlavor.Values.pmnsEntry_bounds
+  pmns_e13  —  Complex.normSq (ParticleFlavor.PMNS.matrix 0 2)
     value   = [0.021800000000000000, 0.021900000000000000] dimensionless
-    theorem = PMFlavor.Values.pmnsEntry_bounds
-  pmns_e21  —  Complex.normSq (PMFlavor.PMNS.matrix 1 0)
+    theorem = ParticleFlavor.Values.pmnsEntry_bounds
+  pmns_e21  —  Complex.normSq (ParticleFlavor.PMNS.matrix 1 0)
     value   = [0.091400000000000000, 0.091500000000000000] dimensionless
-    theorem = PMFlavor.Values.pmnsEntry_bounds
-  pmns_e22  —  Complex.normSq (PMFlavor.PMNS.matrix 1 1)
+    theorem = ParticleFlavor.Values.pmnsEntry_bounds
+  pmns_e22  —  Complex.normSq (ParticleFlavor.PMNS.matrix 1 1)
     value   = [0.346300000000000000, 0.346400000000000000] dimensionless
-    theorem = PMFlavor.Values.pmnsEntry_bounds
-  pmns_e23  —  Complex.normSq (PMFlavor.PMNS.matrix 1 2)
+    theorem = ParticleFlavor.Values.pmnsEntry_bounds
+  pmns_e23  —  Complex.normSq (ParticleFlavor.PMNS.matrix 1 2)
     value   = [0.562200000000000000, 0.562300000000000000] dimensionless
-    theorem = PMFlavor.Values.pmnsEntry_bounds
-  pmns_e31  —  Complex.normSq (PMFlavor.PMNS.matrix 2 0)
+    theorem = ParticleFlavor.Values.pmnsEntry_bounds
+  pmns_e31  —  Complex.normSq (ParticleFlavor.PMNS.matrix 2 0)
     value   = [0.237700000000000000, 0.237800000000000000] dimensionless
-    theorem = PMFlavor.Values.pmnsEntry_bounds
-  pmns_e32  —  Complex.normSq (PMFlavor.PMNS.matrix 2 1)
+    theorem = ParticleFlavor.Values.pmnsEntry_bounds
+  pmns_e32  —  Complex.normSq (ParticleFlavor.PMNS.matrix 2 1)
     value   = [0.346300000000000000, 0.346400000000000000] dimensionless
-    theorem = PMFlavor.Values.pmnsEntry_bounds
-  pmns_e33  —  Complex.normSq (PMFlavor.PMNS.matrix 2 2)
+    theorem = ParticleFlavor.Values.pmnsEntry_bounds
+  pmns_e33  —  Complex.normSq (ParticleFlavor.PMNS.matrix 2 2)
     value   = [0.415800000000000000, 0.416000000000000000] dimensionless
-    theorem = PMFlavor.Values.pmnsEntry_bounds
+    theorem = ParticleFlavor.Values.pmnsEntry_bounds
   ckm_s13  —  1 / (2 * E8Substrate.geometricIndex + Real.pi)
     value   = [0.003607300000000000, 0.003607400000000000] dimensionless
-    theorem = PMFlavor.Values.ckmS13_bounds
+    theorem = ParticleFlavor.Values.ckmS13_bounds
     exp  = 0.003820000000 ± 0.000200000000  (pdg_2024)
     diff = -0.000212650000
     σ    = -1.07
-  ckm_s23  —  PMFlavor.CKM.vcb / PMFlavor.CKM.c13
+  ckm_s23  —  ParticleFlavor.CKM.vcb / ParticleFlavor.CKM.c13
     value   = [0.041308000000000000, 0.041308400000000000] dimensionless
-    theorem = PMFlavor.Values.ckmS23_bounds
+    theorem = ParticleFlavor.Values.ckmS23_bounds
     exp  = 0.041100000000 ± 0.001200000000  (pdg_2024)
     diff = 0.000208200000
     σ    = +0.17
   ckm_vcb  —  (Real.pi + 2) / (E8Substrate.geometricIndex - 4 * Real.pi)
     value   = [0.041308000000000000, 0.041308100000000000] dimensionless
-    theorem = PMFlavor.Values.vcb_bounds
+    theorem = ParticleFlavor.Values.vcb_bounds
     exp  = 0.041100000000 ± 0.001200000000  (pdg_2024)
     diff = 0.000208050000
     σ    = +0.17
-  vud  —  PMFlavor.CKM.c12 * PMFlavor.CKM.c13
+  vud  —  ParticleFlavor.CKM.c12 * ParticleFlavor.CKM.c13
     value   = [0.974490000000000000, 0.974499000000000000] dimensionless
-    theorem = PMFlavor.Values.vud_bounds
+    theorem = ParticleFlavor.Values.vud_bounds
     note    = undressed; compare vud_dressed
     exp  = 0.973670000000 ± 0.000320000000  (pdg_2024)
     diff = 0.000824500000
     σ    = +2.57
-  vud_dressed  —  √PMFlavor.CKMDressing.q2 * (PMFlavor.CKM.c12 * PMFlavor.CKM.c13)
+  vud_dressed  —  √ParticleFlavor.CKMDressing.q2 * (ParticleFlavor.CKM.c12 * ParticleFlavor.CKM.c13)
     value   = [0.973540000000000000, 0.973570000000000000] dimensionless
-    theorem = PMFlavor.Values.vudDressed_bounds
+    theorem = ParticleFlavor.Values.vudDressed_bounds
     exp  = 0.973670000000 ± 0.000320000000  (pdg_2024)
     diff = -0.000115000000
     σ    = -0.36
@@ -549,7 +549,7 @@ HadronTransitions
     exp  = 0.178200000000 ± 0.000400000000  (pdg_2024)
     diff = 0.000250000000
     σ    = +0.62
-  r_tau_undressed  —  3 * HadronTransitions.TauHadronic.hMtau * (PMFlavor.Values.vud ^ 2 + PMFlavor.Values.vus ^ 2) + 3 * HadronTransitions.TauHadronic.hMtau * PMFlavor.Values.vus ^ 2 * HadronTransitions.TauHadronic.deltaMs HadronTransitions.TauHadronic.msOverMtauSq HadronTransitions.TauHadronic.aMtau 0 + HadronTransitions.TauHadronic.deltaNPMid
+  r_tau_undressed  —  3 * HadronTransitions.TauHadronic.hMtau * (ParticleFlavor.Values.vud ^ 2 + ParticleFlavor.Values.vus ^ 2) + 3 * HadronTransitions.TauHadronic.hMtau * ParticleFlavor.Values.vus ^ 2 * HadronTransitions.TauHadronic.deltaMs HadronTransitions.TauHadronic.msOverMtauSq HadronTransitions.TauHadronic.aMtau 0 + HadronTransitions.TauHadronic.deltaNPMid
     value   = [3.599000000000000000, 3.671000000000000000] dimensionless
     theorem = HadronTransitions.TauHadronic.RtauUndressed_bounds
     decay   = inclusive hadronic width ratio; tau -> hadrons / tau -> e nu nubar; massless pair dressing h, strange dimension-two correction through the last known order, next term bounded, delta_NP interval; undressed or uniformly dressed first-row CKM reading
@@ -558,7 +558,7 @@ HadronTransitions
     exp  = 3.640000000000 ± 0.012000000000  (pdg_2024)
     diff = -0.005000000000
     σ    = -0.42
-  r_tau_dressed  —  3 * HadronTransitions.TauHadronic.hMtau * (PMFlavor.Values.vudDressed ^ 2 + HadronTransitions.TauHadronic.vusDressed ^ 2) + 3 * HadronTransitions.TauHadronic.hMtau * HadronTransitions.TauHadronic.vusDressed ^ 2 * HadronTransitions.TauHadronic.deltaMs HadronTransitions.TauHadronic.msOverMtauSq HadronTransitions.TauHadronic.aMtau 0 + HadronTransitions.TauHadronic.deltaNPMid
+  r_tau_dressed  —  3 * HadronTransitions.TauHadronic.hMtau * (ParticleFlavor.Values.vudDressed ^ 2 + HadronTransitions.TauHadronic.vusDressed ^ 2) + 3 * HadronTransitions.TauHadronic.hMtau * HadronTransitions.TauHadronic.vusDressed ^ 2 * HadronTransitions.TauHadronic.deltaMs HadronTransitions.TauHadronic.msOverMtauSq HadronTransitions.TauHadronic.aMtau 0 + HadronTransitions.TauHadronic.deltaNPMid
     value   = [3.592000000000000000, 3.664200000000000000] dimensionless
     theorem = HadronTransitions.TauHadronic.RtauDressed_bounds
     decay   = inclusive hadronic width ratio; tau -> hadrons / tau -> e nu nubar; massless pair dressing h, strange dimension-two correction through the last known order, next term bounded, delta_NP interval; undressed or uniformly dressed first-row CKM reading
@@ -624,7 +624,7 @@ HadronTransitions
     exp  = 878.400000000000 ± 0.500000000000  (pdg_2024)
     diff = 3.145000000000
     σ    = +6.29
-  pion_lifetime_predicted_s  —  HadronTransitions.ChargedCurrentRate.pionBaseSeconds / (PMFlavor.Values.q2 * PMFlavor.Values.vud ^ 2 * (1 + HadronTransitions.ChargedCurrentRate.deltaPi))
+  pion_lifetime_predicted_s  —  HadronTransitions.ChargedCurrentRate.pionBaseSeconds / (ParticleFlavor.Values.q2 * ParticleFlavor.Values.vud ^ 2 * (1 + HadronTransitions.ChargedCurrentRate.deltaPi))
     value   = [0.000000026159200000, 0.000000026160200000] s
     theorem = HadronTransitions.ChargedCurrentRate.pionMuLifetimeSeconds_bounds
     decay   = inverse muonic partial width; pi+ -> mu+ nu [gamma] comparison; two-body tree times the full radiative correction (supplied delta_pi = 0.0176); E8 G_F; dressed CKM q^2|V_ud|^2 (q^2 = 515/516); each factor counted once
@@ -633,7 +633,7 @@ HadronTransitions
     exp  = 2.603620e-8 ± 5.001000e-12  (pdg_2024_pi_mu2_inclusive_partial)
     diff = 1.234975e-10
     σ    = +24.69
-  kaon_muonic_partial_lifetime_s  —  HadronTransitions.KaonWidth.kaonLifetimeE8 * ParticleAction.PhysicalUnits.electronTime / (PMFlavor.Values.q2 * (1 + HadronTransitions.ChargedCurrentRate.deltaK))
+  kaon_muonic_partial_lifetime_s  —  HadronTransitions.KaonWidth.kaonLifetimeE8 * ParticleAction.PhysicalUnits.electronTime / (ParticleFlavor.Values.q2 * (1 + HadronTransitions.ChargedCurrentRate.deltaK))
     value   = [0.000000019969200000, 0.000000019970000000] s
     theorem = HadronTransitions.ChargedCurrentRate.kaonMuLifetimeSeconds_bounds
     decay   = inverse muonic partial width; K+ -> mu+ nu [gamma]; two-body tree times the full radiative correction (supplied delta_K = 0.0107); E8 G_F; dressed CKM q^2|V_us|^2 (q^2 = 515/516); each factor counted once
@@ -766,14 +766,14 @@ PMCosmology
     exp  = 5.360000000000 ± 0.050000000000  (planck2018)
     diff = 0.017550000000
     σ    = +0.35
-  baryon_pmJ  —  PMFlavor.Values.jarlskog / ↑E8Substrate.baseline.sectorChannels / (Real.pi * ↑E8Substrate.baseline.period * (↑E8Substrate.baseline.intrinsicLoad + ↑E8Substrate.baseline.eulerCharacteristic / ↑E8Substrate.baseline.dimension))
+  baryon_pmJ  —  ParticleFlavor.Values.jarlskog / ↑E8Substrate.baseline.sectorChannels / (Real.pi * ↑E8Substrate.baseline.period * (↑E8Substrate.baseline.intrinsicLoad + ↑E8Substrate.baseline.eulerCharacteristic / ↑E8Substrate.baseline.dimension))
     value   = [0.000000000590000000, 0.000000000591000000] dimensionless
     theorem = PMCosmology.Primordial.baryon_windows
     note    = Paper IV J; disagrees with Paper III (papers_disagree); not scored, compare baryon_pm3J
     exp  = 6.120000e-10 ± 4.000000e-12  (planck_2018)
     diff = -2.150000e-11
     σ    = -5.38
-  baryon_pm3J  —  PMFlavor.Values.jarlskogGeo / ↑E8Substrate.baseline.sectorChannels / (Real.pi * ↑E8Substrate.baseline.period * (↑E8Substrate.baseline.intrinsicLoad + ↑E8Substrate.baseline.eulerCharacteristic / ↑E8Substrate.baseline.dimension))
+  baryon_pm3J  —  ParticleFlavor.Values.jarlskogGeo / ↑E8Substrate.baseline.sectorChannels / (Real.pi * ↑E8Substrate.baseline.period * (↑E8Substrate.baseline.intrinsicLoad + ↑E8Substrate.baseline.eulerCharacteristic / ↑E8Substrate.baseline.dimension))
     value   = [0.000000000607000000, 0.000000000608000000] dimensionless
     theorem = PMCosmology.Primordial.baryon_windows
     exp  = 6.120000e-10 ± 4.000000e-12  (planck_2018)
@@ -910,7 +910,7 @@ ParticleTransitions
       note: Tier Ladder muon: E8 G_F and muon row; corrections added to the phase factor through three loops; Dq1 with the massive electron (H1 = -(1/2) int F1 proved, electron-mass shift a mathematics value); Dq2 = H2 alpha_e^2 - 0.434 ppm + tau loop -0.0032 ppm; X3 = -18.3(1.6); muon loop +0.027 ppm; hadronic order-2 coefficient in [-0.0440,-0.0416] and order-3 in [0,0.054] ppm are a model allowance (needs the E8 hadron spectral function); orders 4-6 bounded; W factor within w_application
       comparison: lifetime average used in arXiv:2607.02657 eq. (20), 2.1969811(22) us; MuLan 2.1969803(22) us and PDG 2024 displayed separately
 
-PMFlavor
+ParticleFlavor
   ~ jarlskog: model [0.000029990000000000, 0.000030000000000000] dimensionless
       exp 0.000031200000 ± 0.000001200000 (navas_review_2024); diff -0.000001205000; σ -1.01
   ✓ wolf_lambda: model [0.224390000000000000, 0.224400000000000000] dimensionless
@@ -1110,7 +1110,7 @@ PMCosmology
   E8Constants: N = 8; χ² = 7.411; reduced χ² = 0.926
   ParticleConstants: N = 12; χ² = 7.556; reduced χ² = 0.629
   ParticleTransitions: N = 5; χ² = 9.187; reduced χ² = 1.837
-  PMFlavor: N = 20; χ² = 52.653; reduced χ² = 2.632
+  ParticleFlavor: N = 20; χ² = 52.653; reduced χ² = 2.632
   HadronSubstrate: N = 10; χ² = 135013.490; reduced χ² = 13501.349
   HadronTransitions: N = 15; χ² = 796.571; reduced χ² = 53.104
   PMAtoms: N = 2; χ² = 3.353; reduced χ² = 1.676
@@ -1175,25 +1175,25 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `hubble_late` | 73.0329 | 73.0000 ± 1.0 | km/s/Mpc | 3 | +0.03 | h0_anchor | riess_sh0es_2022 | `PMCosmology.SubstrateLoad.revised_numerical_outputs` |
 | `ms_over_mud` | 27.2200 | 27.2270 ± 0.081 | dimensionless | 3 | -0.09 | — | flag_2024 | `ParticleConstants.Values.sOverMud_value` |
 | `f_pi_mev` | 130.275 | 130.200 ± 0.80 | MeV | 3 | +0.09 | — | flag_2024 | `HadronTransitions.PionWidth.pionDecayConstantMeV_bounds` |
-| `wolf_lambda` | 0.224395 | 0.224310 ± 8.5e-4 | dimensionless | 3 | +0.10 | — | navas_review_2024 | `PMFlavor.Values.wolfLambda_bounds` |
+| `wolf_lambda` | 0.224395 | 0.224310 ± 8.5e-4 | dimensionless | 3 | +0.10 | — | navas_review_2024 | `ParticleFlavor.Values.wolfLambda_bounds` |
 | `alpha_s` | 0.117995 | 0.117900 ± 9.0e-4 | dimensionless | 3 | +0.10 | — | navas_review_2024 | `E8Constants.CurrentConstants.strong_bounds` |
 | `top_ratio` | 337728 | 337613 ± 646 | dimensionless | 3 | +0.17 | — | atlas_cms_combination_2024 | `ParticleConstants.Values.top_value` |
 | `alpha_G` | 1.75179e-45 | 1.75200e-45 ± 1.0e-48 | dimensionless | 3 | -0.21 | — | mohr_codata_2025 | `E8Constants.GravityAccounting.channels_as_frame` |
-| `vud_dressed` | 0.973555 | 0.973670 ± 3.2e-4 | dimensionless | 3 | -0.36 | — | pdg_2024 | `PMFlavor.Values.vudDressed_bounds` |
+| `vud_dressed` | 0.973555 | 0.973670 ± 3.2e-4 | dimensionless | 3 | -0.36 | — | pdg_2024 | `ParticleFlavor.Values.vudDressed_bounds` |
 | `tau_be_undressed` | 0.178350 | 0.178200 ± 4.0e-4 | dimensionless | 3 | +0.37 | — | pdg_2024 | `HadronTransitions.TauHadronic.be_undressed_bounds` |
 | `mb_over_mc` | 4.58050 | 4.57700 ± 0.0080 | dimensionless | 3 | +0.43 | — | fnal_milc_tumqcd_2018 | `ParticleConstants.Values.bOverC_value` |
 | `mc_over_ms` | 11.7955 | 11.7840 ± 0.022 | dimensionless | 3 | +0.52 | — | fnal_milc_tumqcd_2018 | `ParticleConstants.Values.cOverS_value` |
 | `higgs_mass` | 125.269 | 125.200 ± 0.11 | GeV | 3 | +0.62 | — | navas_review_2024 | `E8Constants.ElectroweakBounds.higgs_bounds` |
 | `proton_radius` | 0.841235 | 0.840750 ± 6.4e-4 | fm | 3 | +0.75 | — | codata_2022 | `HadronSubstrate.CompositeMasses.protonRadius_value` |
 | `w_ratio` | 0.881529 | 0.881355 ± 1.4e-4 | dimensionless | 3 | +1.19 | — | pdg_2024 | `E8Constants.WMassTest.ratio_bounds` |
-| `vud` | 0.974494 | 0.973670 ± 3.2e-4 | dimensionless | 3 | +2.57 | — | pdg_2024 | `PMFlavor.Values.vud_bounds` |
+| `vud` | 0.974494 | 0.973670 ± 3.2e-4 | dimensionless | 3 | +2.57 | — | pdg_2024 | `ParticleFlavor.Values.vud_bounds` |
 | `mu_over_md` | 0.46695 | 0.46500 ± 0.024 | dimensionless | 2 | +0.08 | — | flag_2024 | `ParticleConstants.Values.uOverD_value` |
-| `sin2_theta13` | 0.021892 | 0.021950 ± 5.8e-4 | dimensionless | 2 | -0.10 | — | esteban_nufit-60_2024_no_ic19 | `PMFlavor.Values.pmnsSin2_bounds` |
-| `ckm_vcb` | 0.041308 | 0.041100 ± 0.0012 | dimensionless | 2 | +0.17 | — | pdg_2024 | `PMFlavor.Values.vcb_bounds` |
-| `ckm_s23` | 0.041308 | 0.041100 ± 0.0012 | dimensionless | 2 | +0.17 | — | pdg_2024 | `PMFlavor.Values.ckmS23_bounds` |
+| `sin2_theta13` | 0.021892 | 0.021950 ± 5.8e-4 | dimensionless | 2 | -0.10 | — | esteban_nufit-60_2024_no_ic19 | `ParticleFlavor.Values.pmnsSin2_bounds` |
+| `ckm_vcb` | 0.041308 | 0.041100 ± 0.0012 | dimensionless | 2 | +0.17 | — | pdg_2024 | `ParticleFlavor.Values.vcb_bounds` |
+| `ckm_s23` | 0.041308 | 0.041100 ± 0.0012 | dimensionless | 2 | +0.17 | — | pdg_2024 | `ParticleFlavor.Values.ckmS23_bounds` |
 | `omega_ratio` | 5.3775 | 5.3600 ± 0.050 | dimensionless | 2 | +0.35 | — | planck2018 | `PMCosmology.Tensions.omegaRatio_bounds` |
-| `wolf_A` | 0.82035 | 0.82600 ± 0.015 | dimensionless | 2 | -0.38 | — | navas_review_2024 | `PMFlavor.Values.wolfA_bounds` |
-| `wolf_eta` | 0.34945 | 0.35230 ± 0.0071 | dimensionless | 2 | -0.41 | — | navas_review_2024 | `PMFlavor.Values.wolfEta_bounds` |
+| `wolf_A` | 0.82035 | 0.82600 ± 0.015 | dimensionless | 2 | -0.38 | — | navas_review_2024 | `ParticleFlavor.Values.wolfA_bounds` |
+| `wolf_eta` | 0.34945 | 0.35230 ± 0.0071 | dimensionless | 2 | -0.41 | — | navas_review_2024 | `ParticleFlavor.Values.wolfEta_bounds` |
 | `r_tau_undressed` | 3.6350 | 3.6400 ± 0.012 | dimensionless | 2 | -0.42 | — | pdg_2024 | `HadronTransitions.TauHadronic.RtauUndressed_bounds` |
 | `mb_over_mc` | 4.5805 | 4.5860 ± 0.012 | dimensionless | 2 | -0.46 | — | hpqcd_2021 | `ParticleConstants.Values.bOverC_value` |
 | `z_eq` | 3377.2 | 3387.0 ± 21 | dimensionless | 2 | -0.47 | — | planck_2018 | `PMCosmology.Background.z_eq_bounds` |
@@ -1202,7 +1202,7 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `tau_be_dressed` | 0.17845 | 0.17820 ± 4.0e-4 | dimensionless | 2 | +0.62 | — | pdg_2024 | `HadronTransitions.TauHadronic.be_dressed_bounds` |
 | `tau_e_over_mu_width` | 1345950 | 1348610 ± 3816 | dimensionless | 2 | -0.70 | — | pdg_2024_mulan_2013 | `ParticleTransitions.Values.universality_bounds` |
 | `mb_over_ms` | 54.028 | 53.930 ± 0.12 | dimensionless | 2 | +0.81 | — | fnal_milc_tumqcd_2018 | `ParticleConstants.Values.bOverS_value` |
-| `cabibbo` | 0.22439 | 0.22501 ± 6.8e-4 | dimensionless | 2 | -0.90 | — | navas_review_2024 | `PMFlavor.Values.cabibbo_bounds` |
+| `cabibbo` | 0.22439 | 0.22501 ± 6.8e-4 | dimensionless | 2 | -0.90 | — | navas_review_2024 | `ParticleFlavor.Values.cabibbo_bounds` |
 | `mc_over_ms` | 11.795 | 11.766 ± 0.030 | dimensionless | 2 | +0.98 | — | flag_2024 | `ParticleConstants.Values.cOverS_value` |
 | `r_tau_dressed` | 3.6281 | 3.6400 ± 0.012 | dimensionless | 2 | -1.00 | — | pdg_2024 | `HadronTransitions.TauHadronic.RtauDressed_bounds` |
 | `baryon_pm3J` | 6.0750e-10 | 6.1200e-10 ± 4.0e-12 | dimensionless | 2 | -1.13 | — | planck_2018 | `PMCosmology.Primordial.baryon_windows` |
@@ -1216,22 +1216,22 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `g_a_nucleon` | 1.2843 | 1.2754 ± 0.0013 | dimensionless | 2 | +6.84 | — | pdg_2024 | `HadronTransitions.PionCloud.gA_bounds` |
 | `pion_lifetime_predicted_s` | 2.6159e-8 | 2.6036e-8 ± 5.0e-12 | s | 2 | +24.69 | — | pdg_2024_pi_mu2_inclusive_partial | `HadronTransitions.ChargedCurrentRate.pionMuLifetimeSeconds_bounds` |
 | `lambda0_mev` | 1113.4 | 1115.6 ± 0.0060 | MeV | 2 | -367.37 | — | pdg_2024 | `HadronSubstrate.HadronForm.lambda0_template_mev` |
-| `jarlskog_geo` | 3.084e-5 | 3.120e-5 ± 1.2e-6 | dimensionless | 1 | -0.30 | — | navas_review_2024 | `PMFlavor.Values.jarlskogGeo_bounds` |
+| `jarlskog_geo` | 3.084e-5 | 3.120e-5 ± 1.2e-6 | dimensionless | 1 | -0.30 | — | navas_review_2024 | `ParticleFlavor.Values.jarlskogGeo_bounds` |
 | `clustering_late` | 0.7678 | 0.7590 ± 0.024 | dimensionless | 1 | +0.36 | s8_anchor | kids_1000_2021 | `PMCosmology.SubstrateLoad.revised_numerical_outputs` |
-| `sin2_theta13` | 0.02189 | 0.02215 ± 5.8e-4 | dimensionless | 1 | -0.45 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
+| `sin2_theta13` | 0.02189 | 0.02215 ± 5.8e-4 | dimensionless | 1 | -0.45 | — | esteban_nufit-60_2024_no_ic24_sk | `ParticleFlavor.Values.pmnsSin2_bounds` |
 | `clustering_late` | 0.7678 | 0.7760 ± 0.017 | dimensionless | 1 | -0.49 | s8_anchor | abbott_des_2022 | `PMCosmology.SubstrateLoad.revised_numerical_outputs` |
-| `sin2_theta12` | 0.3141 | 0.3080 ± 0.012 | dimensionless | 1 | +0.51 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
-| `sin2_theta12` | 0.3141 | 0.3092 ± 0.0087 | dimensionless | 1 | +0.57 | — | juno_first_2026 | `PMFlavor.Values.pmnsSin2_bounds` |
-| `sin2_theta12` | 0.3141 | 0.3070 ± 0.012 | dimensionless | 1 | +0.59 | — | esteban_nufit-60_2024_no_ic19 | `PMFlavor.Values.pmnsSin2_bounds` |
-| `sin2_theta12` | 0.3141 | 0.3085 ± 0.0073 | dimensionless | 1 | +0.77 | — | capozzi_post_juno_2025 | `PMFlavor.Values.pmnsSin2_bounds` |
-| `jarlskog` | 2.999e-5 | 3.120e-5 ± 1.2e-6 | dimensionless | 1 | -1.01 | — | navas_review_2024 | `PMFlavor.Values.jarlskog_bounds` |
-| `ckm_s13` | 0.003607 | 0.003820 ± 2.0e-4 | dimensionless | 1 | -1.07 | — | pdg_2024 | `PMFlavor.Values.ckmS13_bounds` |
-| `sin2_theta23` | 0.5748 | 0.5610 ± 0.012 | dimensionless | 1 | +1.15 | — | esteban_nufit-60_2024_no_ic19 | `PMFlavor.Values.pmnsSin2_bounds` |
-| `wolf_rho` | 0.1478 | 0.1591 ± 0.0095 | dimensionless | 1 | -1.19 | — | navas_review_2024 | `PMFlavor.Values.wolfRho_bounds` |
+| `sin2_theta12` | 0.3141 | 0.3080 ± 0.012 | dimensionless | 1 | +0.51 | — | esteban_nufit-60_2024_no_ic24_sk | `ParticleFlavor.Values.pmnsSin2_bounds` |
+| `sin2_theta12` | 0.3141 | 0.3092 ± 0.0087 | dimensionless | 1 | +0.57 | — | juno_first_2026 | `ParticleFlavor.Values.pmnsSin2_bounds` |
+| `sin2_theta12` | 0.3141 | 0.3070 ± 0.012 | dimensionless | 1 | +0.59 | — | esteban_nufit-60_2024_no_ic19 | `ParticleFlavor.Values.pmnsSin2_bounds` |
+| `sin2_theta12` | 0.3141 | 0.3085 ± 0.0073 | dimensionless | 1 | +0.77 | — | capozzi_post_juno_2025 | `ParticleFlavor.Values.pmnsSin2_bounds` |
+| `jarlskog` | 2.999e-5 | 3.120e-5 ± 1.2e-6 | dimensionless | 1 | -1.01 | — | navas_review_2024 | `ParticleFlavor.Values.jarlskog_bounds` |
+| `ckm_s13` | 0.003607 | 0.003820 ± 2.0e-4 | dimensionless | 1 | -1.07 | — | pdg_2024 | `ParticleFlavor.Values.ckmS13_bounds` |
+| `sin2_theta23` | 0.5748 | 0.5610 ± 0.012 | dimensionless | 1 | +1.15 | — | esteban_nufit-60_2024_no_ic19 | `ParticleFlavor.Values.pmnsSin2_bounds` |
+| `wolf_rho` | 0.1478 | 0.1591 ± 0.0095 | dimensionless | 1 | -1.19 | — | navas_review_2024 | `ParticleFlavor.Values.wolfRho_bounds` |
 | `mu_omega_core` | -1.922 | -2.020 ± 0.050 | μ_N | 1 | +1.94 | — | pdg_2024 | `HadronSubstrate.MagneticShare.omegaCore_bounds` |
 | `mu_lambda_core` | -0.6408 | -0.6130 ± 0.0040 | μ_N | 1 | -6.97 | — | pdg_2024 | `HadronSubstrate.MagneticShare.lambdaCore_bounds` |
 | `kaon_pion_width_ratio` | 1.309 | 1.336 ± 0.0031 | dimensionless | 1 | -8.43 | — | pdg_2024_inclusive_muonic_partial_ratio | `HadronTransitions.ChargedCurrentRate.kaonPionRatioRadiative_bounds` |
-| `sin2_theta23` | 0.574 | 0.470 ± 0.017 | dimensionless | 0 | +6.16 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
+| `sin2_theta23` | 0.574 | 0.470 ± 0.017 | dimensionless | 0 | +6.16 | — | esteban_nufit-60_2024_no_ic24_sk | `ParticleFlavor.Values.pmnsSin2_bounds` |
 
 ## Tensions (|σ| > 2)
 
@@ -1243,11 +1243,11 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `mu_lambda_core` | -0.6408 | -0.6130 ± 0.0040 | μ_N | 1 | -6.97 | — | pdg_2024 | `HadronSubstrate.MagneticShare.lambdaCore_bounds` |
 | `g_a_nucleon` | 1.2843 | 1.2754 ± 0.0013 | dimensionless | 2 | +6.84 | — | pdg_2024 | `HadronTransitions.PionCloud.gA_bounds` |
 | `neutron_lifetime_predicted_s` | 881.54 | 878.40 ± 0.50 | s | 2 | +6.29 | — | pdg_2024 | `HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds` |
-| `sin2_theta23` | 0.574 | 0.470 ± 0.017 | dimensionless | 0 | +6.16 | — | esteban_nufit-60_2024_no_ic24_sk | `PMFlavor.Values.pmnsSin2_bounds` |
+| `sin2_theta23` | 0.574 | 0.470 ± 0.017 | dimensionless | 0 | +6.16 | — | esteban_nufit-60_2024_no_ic24_sk | `ParticleFlavor.Values.pmnsSin2_bounds` |
 | `alpha_inv` | 137.03599921 | 137.03599904 ± 2.7e-8 | dimensionless | 8 | +6.16 | — | parker_measurement_2018 | `E8Substrate.geometricIndex_bounds` |
 | `f_k_mev` | 154.56 | 155.70 ± 0.30 | MeV | 2 | -3.79 | — | flag_2024 | `HadronTransitions.KaonWidth.kaonDecayConstantMeV_bounds` |
 | `alpha_inv` | 137.035999212 | 137.035999166 ± 1.5e-8 | dimensionless | 9 | +3.09 | — | fan_measurement_2023 | `E8Substrate.geometricIndex_bounds` |
-| `vud` | 0.974494 | 0.973670 ± 3.2e-4 | dimensionless | 3 | +2.57 | — | pdg_2024 | `PMFlavor.Values.vud_bounds` |
+| `vud` | 0.974494 | 0.973670 ± 3.2e-4 | dimensionless | 3 | +2.57 | — | pdg_2024 | `ParticleFlavor.Values.vud_bounds` |
 | `muon_ratio` | 206.7682722 | 206.7682827 ± 4.6e-6 | dimensionless | 7 | -2.28 | — | mohr_codata_2025 | `ParticleConstants.Values.muon_value` |
 
 ## Decay conventions and comparison errors

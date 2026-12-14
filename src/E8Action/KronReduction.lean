@@ -11,7 +11,7 @@ Schur complement (Kron reduction).
   admittance `1/(1/g₁ + 1/g₂)`.
 * `kron_three`: eliminating a second internal node in a chain adds the next element in series.
 
-Used by the wire's node amplitude (`NodeAmplitude`) and by `PMFlavor.KronSeries`.
+Used by the wire's node amplitude (`NodeAmplitude`) and by `ParticleFlavor.KronSeries`.
 -/
 
 namespace E8Action.KronReduction

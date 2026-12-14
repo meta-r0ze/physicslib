@@ -313,7 +313,7 @@ availableFraction, which remains 11/43 and carries no clock interpretation.
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Catalogue generation identity and placed-channel/root tables | GenerationKeys; E8Action.ClockAlignment / ParticleSubstrate.GenerationClock; E8Action.GenerationEncoding/Walls | ParticleConstants MassHop and derived mass readings; PMFlavor family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
+| Catalogue generation identity and placed-channel/root tables | GenerationKeys; E8Action.ClockAlignment / ParticleSubstrate.GenerationClock; E8Action.GenerationEncoding/Walls | ParticleConstants MassHop and derived mass readings; ParticleFlavor family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
 
 
 ### Older ledgers still imported

@@ -34,7 +34,7 @@ Draft paper write ups of these can be found here which provide a more narrative 
 
 *Status*: Lean above this line has derivations in place with minor todos or work to support what comes below, below this line is currently partially done or drafts.
 
- * [Flavor](src/PMFlavor): Information transfer (flavor mixing, wall spectra, propagation)
+ * [Flavor](src/ParticleFlavor): Information transfer (flavor mixing, wall spectra, propagation)
 
 ### PM applied on particle to get Hadrons
  * [Hadrons](src/PMHadrons): 3 subsystem PM rules resulting in Composite systems: proton, neutron, etc. Their mass and spin spectrum.
@@ -66,7 +66,7 @@ Every value has a Lean proof chain that can also be outputted:
 Some other excellent examples (see complete list in the e8p output) include:
  * E8Constants: fermi_constant or higgs_mass
  * ParticleConstants: muon_ratio
- * PMFlavor: cabibbo
+ * ParticleFlavor: cabibbo
  * PMHadrons: proton_ratio
  * PMHadronsDecay: f_pi_mev
  * PMCosmology: hubble_late and hubble_sigma

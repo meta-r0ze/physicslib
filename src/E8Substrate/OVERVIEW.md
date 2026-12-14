@@ -212,4 +212,4 @@ separate F2 Capacity reading.
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Canonical glue group, nonzero key type, placed-index chart and omitted-class conversion | GenerationKeys; Channels.glueClass | E8Action labels; ParticleSubstrate clock; ParticleAction placement; ParticleConstants and PMFlavor | Check Generation.key/index first. A chart is not a physical family assignment. |
+| Canonical glue group, nonzero key type, placed-index chart and omitted-class conversion | GenerationKeys; Channels.glueClass | E8Action labels; ParticleSubstrate clock; ParticleAction placement; ParticleConstants and ParticleFlavor | Check Generation.key/index first. A chart is not a physical family assignment. |

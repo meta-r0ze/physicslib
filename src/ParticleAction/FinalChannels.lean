@@ -22,7 +22,7 @@ the sign (`GluedRegister.neg_class`, `neg_ne`); on the wire mode it acts as the 
   quark pair), now from the label rather than stipulated.
 
 Which pairs are open is kinematic (masses, HadronSubstrate for quark pairs); generation changes at the
-vertex are PMFlavor's transfer readout. The SM names in the comments are comparison labels.
+vertex are ParticleFlavor's transfer readout. The SM names in the comments are comparison labels.
 -/
 
 namespace ParticleAction.FinalChannels

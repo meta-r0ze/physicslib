@@ -49,7 +49,7 @@ The bijection and slot/charge equations prevent a proof about a merely convenien
 
 ## (b) Node instance: what is derived and what remains named
 
-New module: `ParticleAction.NodeAction`, exported by the ParticleAction root. It imports no PMFlavor or later library.
+New module: `ParticleAction.NodeAction`, exported by the ParticleAction root. It imports no ParticleFlavor or later library.
 
 | Quantity / contract | Node result | Status |
 |---|---|---|
@@ -128,4 +128,4 @@ Reproduce with `python3 tools/node_action_tests.py --json` and `lake env lean to
 
 Both new modules passed individual `lake env lean` checks and were compiled individually with `lake env lean -o ...` for the dependent diagnostic. `lake env lean tools/check_node_action.lean` passed: its nonempty positive-price witness discharges the generic local hypotheses, the locked-return example distinguishes extra registrations from baseline work, and the actual import environment contains no forbidden later library. The eight printed theorem dependencies use only `propext`, `Classical.choice` and `Quot.sound`.
 
-The Python structural tests and syntax parse passed. A separate source-graph check finds 284 project modules in NodeAction's import closure, no forbidden later library, and both new root exports present. `git diff --check` passed. Existing E8Action sector formulas, PMFlavor sources and hadron mass definitions are unchanged. No full build, full AuditStrict or full AuditDependencies run is claimed.
+The Python structural tests and syntax parse passed. A separate source-graph check finds 284 project modules in NodeAction's import closure, no forbidden later library, and both new root exports present. `git diff --check` passed. Existing E8Action sector formulas, ParticleFlavor sources and hadron mass definitions are unchanged. No full build, full AuditStrict or full AuditDependencies run is claimed.

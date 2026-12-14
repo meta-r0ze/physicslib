@@ -25,7 +25,7 @@ carry a left packet to a right packet (`hop_moves_packets`).
 | 1 | (1,0), reference | 0 x4, 1 x4 | 4 | 1/2 |
 | 2 | (1,1), neither | -2 x4, -1 x4 | 0 | 3/2 |
 
-The hop key is EP's placed generation key (PMFlavor OVERVIEW). The in-phase hops over
+The hop key is EP's placed generation key (ParticleFlavor OVERVIEW). The in-phase hops over
 both signs are 2, 8, 0: the silent-root counts of `GenerationClock.silent_tier_square`.
 Those counts are mass-hop facts. Each left packet has four hops (`hops_per_packet`). Only
 the reference generation has a rest packet, one whose four hops all stay in phase
@@ -189,7 +189,7 @@ theorem refresh_pricing (L : ℕ) (hL : 42 ≤ L) :
 /-- **The ladder orders the generations.** Only placed index 1 has no long branch from any
 packet (least price, a point); only placed index 2 has only long branches (an area); index 0
 is between. So the lightest charged-lepton generation is the reference key (1,0), then the
-clock key (0,1), then (1,1). This uses no comparison and no PMFlavor reading. -/
+clock key (0,1), then (1,1). This uses no comparison and no ParticleFlavor reading. -/
 theorem ladder_order : ∀ g : Fin 3,
     ((packets g (leptonL 1)).all fun p => longBranches g p = 0) = decide (g = 1) ∧
     ((packets g (leptonL 1)).all fun p => longBranches g p = (hopsFrom g 1 p).length) =
@@ -604,7 +604,7 @@ theorem neutrino_link_unread : ∀ (b : Bool) (g : E8Substrate.Generation),
 /-- **E8 gives the neutrino no mass row.** A row's terms come from three readers: A's ladder and
 C's interface both read the record at its right partner (`distinct_levels`, `neutrino_link_unread`),
 which for the neutrino is the map-invisible channel; B is the colour record, and the neutrino is a
-colour singlet. So no subsystem reads a neutrino mass. The neutrino keeps its mixing (PMFlavor
+colour singlet. So no subsystem reads a neutrino mass. The neutrino keeps its mixing (ParticleFlavor
 `PMNS`); its mass is not an E8 row. -/
 theorem neutrino_unread_by_all : ∀ (b : Bool) (g : E8Substrate.Generation),
     ¬ ParticleAction.Catalogue.mapReadable (.inl (b, g, leptonR 0)) ∧

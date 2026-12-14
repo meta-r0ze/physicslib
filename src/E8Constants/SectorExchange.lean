@@ -55,7 +55,7 @@ least-cost update. This is the framework's general selection principle
 (`PersistenceMechanics.SelectionSymmetry.unique_minimizer_fixed`) applied to the exchange, so
 "carries no sector label" reduces to those two persistence premises. (The uniqueness premise is
 not automatic: it holds for strictly convex costs (`LawSelection.uniform_law`) and fails for
-continuous symmetry families (`PMFlavor.ReferenceSelection`).) -/
+continuous symmetry families (`ParticleFlavor.ReferenceSelection`).) -/
 theorem exchange_fixed_of_unique (cost : Matrix (n ⊕ n) (n ⊕ n) ℂ → ℝ)
     (H : Matrix (n ⊕ n) (n ⊕ n) ℂ)
     (hcost : ∀ K, cost (swap * K * swap) = cost K)

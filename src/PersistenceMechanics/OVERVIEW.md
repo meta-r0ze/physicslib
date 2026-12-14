@@ -245,7 +245,7 @@ per-pillar factors, so the exponential sits outside the sum.
 conjugate are separate transitions, so a route counts one extra event per
 backward change (`eventCount`). A route inside one counted event has no backward
 change (`one_event_iff`), so its operator is a power of the event's change
-(`one_event_route`, `one_event_second_order`). PMFlavor uses it for the order
+(`one_event_route`, `one_event_second_order`). ParticleFlavor uses it for the order
 inside a charged-current event (`EventTransfer.counted_event_corner`).
 
 `TickRegistration` says what one tick counts: its distinct (type, landing) steps other than the

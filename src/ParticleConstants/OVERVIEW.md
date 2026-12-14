@@ -13,7 +13,7 @@ identification; O = open. See [SCOPE](../../SCOPE.md#named-premises).
 | --- | --- |
 | Upstream | PersistenceMechanics, E8Substrate, E8Action, E8Constants, ParticleSubstrate, ParticleAction |
 | This library | Tier Ladder subsystems, coefficients, rows (`RowTemplate`) |
-| Downstream | PMFlavor, HadronSubstrate, PMAtoms, PMCosmology |
+| Downstream | ParticleFlavor, HadronSubstrate, PMAtoms, PMCosmology |
 
 ## Tier Ladder
 
@@ -127,7 +127,7 @@ its own. Protocol: the owner of a sphere saves its covering on a closing path (m
 | t | saturation | budget level `v/√2` | not read by colour (`TopReading.top_unread`: decays before one colour read) | `y² = 169/172`: the three unfired colour-read cells reflect (`TopReserve.top_reflects_three`) | `TopReserve.top`: 172.578 GeV against 172.57(29), +0.03 sigma; reading from Decay `TopWidth.top_width_bound` |
 | u | 0 | colour cone D at rest (one closing time step, `MassHop.rest_on_time_steps`) | colour record | none at tier 0 | `row_u`; ms/mu = 42.757 (`sOverU_value`; data about 42.9) |
 | d | 0 | the closure 2 pi chi (runs every boundary stream, `LightPair.down_runs_every_stream`) less u's cone D, booked by u (Rule 1) | colour record | none at tier 0 | `row_d`, `downRow`; ms/mud = 27.220 (`s_over_mud`; FLAG 27.23(10)), mu/md = 0.4669 (`u_over_d`), ms/md = 19.965 (`s_over_d`). Rests on `CoveringAtRest` (runner includes, owner saves) and `BoundaryHolonomyOwnsPath` |
-| nu | none | no ladder (read at the map-invisible right partner) | none (colour singlet) | none (`neutrino_link_unread`) | No E8 mass row (`MassHop.neutrino_unread_by_all`); mixing only (PMFlavor `PMNS`) |
+| nu | none | no ladder (read at the map-invisible right partner) | none (colour singlet) | none (`neutrino_link_unread`) | No E8 mass row (`MassHop.neutrino_unread_by_all`); mixing only (ParticleFlavor `PMNS`) |
 
 Comparison scales (`ReadoutScale`): charged leptons and t on shell (t because colour never reads it,
 `TopReading`); colour rows (u, d, s, c, b) only as ratios at one common scale, the part that persists.
@@ -202,4 +202,4 @@ OVERVIEW or another library.
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Generation masses: the Tier Ladder (`RowTemplate`, `MassHop`); mass-operator structure for mixing (`GenerationDiagonal`) | GenerationKeys; ParticleSubstrate clock/typed walk; ParticleAction placement | `Values` exports to e8p; PMFlavor uses `GenerationDiagonal` for mixing | Check the switches (`lepton_switches`) and the pillar terms here. |
+| Generation masses: the Tier Ladder (`RowTemplate`, `MassHop`); mass-operator structure for mixing (`GenerationDiagonal`) | GenerationKeys; ParticleSubstrate clock/typed walk; ParticleAction placement | `Values` exports to e8p; ParticleFlavor uses `GenerationDiagonal` for mixing | Check the switches (`lepton_switches`) and the pillar terms here. |

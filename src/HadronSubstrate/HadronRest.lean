@@ -72,7 +72,7 @@ theorem kaonDoubleLeak_eq : kaonDoubleLeak = -2 * Real.pi / ((nu : ℝ) - (chi :
   ring
 
 theorem kaonDoubleLeak_eq_s12 :
-    kaonDoubleLeak = -(chi : ℝ) * PMFlavor.CKM.s12 := by
+    kaonDoubleLeak = -(chi : ℝ) * ParticleFlavor.CKM.s12 := by
   rw [kaonDoubleLeak, HadronConstants.ChannelShares.halfTurnShare_eq_s12]
 
 /-- Charged kaon's `Dπ` term. -/

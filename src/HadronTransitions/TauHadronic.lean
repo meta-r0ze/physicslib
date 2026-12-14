@@ -1,6 +1,6 @@
 import HadronConstants.StrongDressing
 import ParticleTransitions.Values
-import PMFlavor.Values
+import ParticleFlavor.Values
 import Mathlib.Tactic
 
 /-!
@@ -59,7 +59,7 @@ noncomputable section
 namespace HadronTransitions.TauHadronic
 
 open E8Action.LoopSeries
-open PMFlavor.Values
+open ParticleFlavor.Values
 
 /-! ## The strange mass at the tau scale -/
 
@@ -154,20 +154,20 @@ theorem deltaMs_bounds {r a c3 : ℝ}
 /-! ## The two CKM readings -/
 
 /-- The dressed `|V_us| = q |V_us|`, with `q² = 515/516`. -/
-def vusDressed : ℝ := Real.sqrt PMFlavor.Values.q2 * PMFlavor.Values.vus
+def vusDressed : ℝ := Real.sqrt ParticleFlavor.Values.q2 * ParticleFlavor.Values.vus
 
-theorem vud_sq_add_vus_sq : vud ^ 2 + vus ^ 2 = PMFlavor.CKM.c13 ^ 2 := by
+theorem vud_sq_add_vus_sq : vud ^ 2 + vus ^ 2 = ParticleFlavor.CKM.c13 ^ 2 := by
   unfold vud vus
   calc
-    (PMFlavor.CKM.c12 * PMFlavor.CKM.c13) ^ 2 + (PMFlavor.CKM.s12 * PMFlavor.CKM.c13) ^ 2
-        = (PMFlavor.CKM.c12 ^ 2 + PMFlavor.CKM.s12 ^ 2) * PMFlavor.CKM.c13 ^ 2 := by ring
-    _ = PMFlavor.CKM.c13 ^ 2 := by rw [c12_pyth, one_mul]
+    (ParticleFlavor.CKM.c12 * ParticleFlavor.CKM.c13) ^ 2 + (ParticleFlavor.CKM.s12 * ParticleFlavor.CKM.c13) ^ 2
+        = (ParticleFlavor.CKM.c12 ^ 2 + ParticleFlavor.CKM.s12 ^ 2) * ParticleFlavor.CKM.c13 ^ 2 := by ring
+    _ = ParticleFlavor.CKM.c13 ^ 2 := by rw [c12_pyth, one_mul]
 
 theorem vus_sq_bounds : (0.050354 : ℝ) < vus ^ 2 ∧ vus ^ 2 < 0.050356 := by
-  have hs := PMFlavor.Values.s12_bounds
-  have hc := PMFlavor.Values.c13_bounds
-  have hspos : 0 < PMFlavor.CKM.s12 := by linarith [hs.1]
-  have hcpos : 0 < PMFlavor.CKM.c13 := by linarith [hc.1]
+  have hs := ParticleFlavor.Values.s12_bounds
+  have hc := ParticleFlavor.Values.c13_bounds
+  have hspos : 0 < ParticleFlavor.CKM.s12 := by linarith [hs.1]
+  have hcpos : 0 < ParticleFlavor.CKM.c13 := by linarith [hc.1]
   have hlo : (0.224397 : ℝ) < vus := by
     unfold vus
     have hp := mul_lt_mul'' hs.1 hc.1 (by norm_num) (by norm_num)
@@ -176,9 +176,9 @@ theorem vus_sq_bounds : (0.050354 : ℝ) < vus ^ 2 ∧ vus ^ 2 < 0.050356 := by
   have hhi : vus < (0.224400 : ℝ) := by
     unfold vus
     calc
-      PMFlavor.CKM.s12 * PMFlavor.CKM.c13 ≤ PMFlavor.CKM.s12 * 1 :=
+      ParticleFlavor.CKM.s12 * ParticleFlavor.CKM.c13 ≤ ParticleFlavor.CKM.s12 * 1 :=
         mul_le_mul_of_nonneg_left hc.2 hspos.le
-      _ = PMFlavor.CKM.s12 := by rw [mul_one]
+      _ = ParticleFlavor.CKM.s12 := by rw [mul_one]
       _ < 0.2243995 := hs.2
       _ < 0.224400 := by norm_num
   have hvuspos : (0 : ℝ) ≤ vus := by linarith [hlo]
@@ -192,8 +192,8 @@ theorem vus_sq_bounds : (0.050354 : ℝ) < vus ^ 2 ∧ vus ^ 2 < 0.050356 := by
 
 theorem vSumSq_bounds : (0.999986 : ℝ) < vud ^ 2 + vus ^ 2 ∧ vud ^ 2 + vus ^ 2 ≤ 1 := by
   rw [vud_sq_add_vus_sq]
-  have hc := PMFlavor.Values.c13_bounds
-  have hcpos : 0 < PMFlavor.CKM.c13 := by linarith [hc.1]
+  have hc := ParticleFlavor.Values.c13_bounds
+  have hcpos : 0 < ParticleFlavor.CKM.c13 := by linarith [hc.1]
   constructor
   · have hp := pow_lt_pow_left₀ hc.1 (by norm_num) (by norm_num : (2 : ℕ) ≠ 0)
     have hc0 : (0.999986 : ℝ) < 0.999993 ^ 2 := by norm_num
@@ -203,16 +203,16 @@ theorem vSumSq_bounds : (0.999986 : ℝ) < vud ^ 2 + vus ^ 2 ∧ vud ^ 2 + vus ^
 theorem vusDressed_sq_bounds :
     (0.050256 : ℝ) < vusDressed ^ 2 ∧ vusDressed ^ 2 < 0.050259 := by
   have hv := vus_sq_bounds
-  have hq : PMFlavor.CKMDressing.q2 = (515 : ℝ) / 516 := by
-    norm_num [PMFlavor.CKMDressing.q2]
+  have hq : ParticleFlavor.CKMDressing.q2 = (515 : ℝ) / 516 := by
+    norm_num [ParticleFlavor.CKMDressing.q2]
   unfold vusDressed
-  rw [mul_pow, Real.sq_sqrt (le_of_lt PMFlavor.CabibboDressing.q2_pos), hq]
+  rw [mul_pow, Real.sq_sqrt (le_of_lt ParticleFlavor.CabibboDressing.q2_pos), hq]
   constructor <;> nlinarith [hv.1, hv.2]
 
 theorem vSumSqDressed_bounds :
     (0.99803 : ℝ) < vudDressed ^ 2 + vusDressed ^ 2 ∧
       vudDressed ^ 2 + vusDressed ^ 2 < (0.99810 : ℝ) := by
-  have hvud := PMFlavor.Values.vudDressed_bounds
+  have hvud := ParticleFlavor.Values.vudDressed_bounds
   have hvus := vusDressed_sq_bounds
   have hvudpos : 0 < vudDressed := by linarith [hvud.1]
   have hv1 : (0.97354 : ℝ) ^ 2 < vudDressed ^ 2 :=

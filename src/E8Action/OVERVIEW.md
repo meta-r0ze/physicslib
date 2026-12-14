@@ -220,7 +220,7 @@ E8Action supplies operator spectra and rest-energy branches. It identifies no ph
   give the support of `WallExchange.back` and preserve the transported signed
   label. The directed link has zero direct light-to-light block. See the ParticleAction
   overview for the vacancy projection and the induced Schur mass.
-- Cross-folder calibration checks: `E8Constants.FlavorDressing` and `PMFlavor.DressingEvent` concern reference-outlet dressing under their event/readout premises; identifying that loss with wall leakage is an additional construction. `AmplitudeTrace` already supplies the spin-sum/trace algebra and `WeakVertex` the supplied vertex's contact limit and kernel bases; connecting native external modes and their measured current to these objects remains upstream work.
+- Cross-folder calibration checks: `E8Constants.FlavorDressing` and `ParticleFlavor.DressingEvent` concern reference-outlet dressing under their event/readout premises; identifying that loss with wall leakage is an additional construction. `AmplitudeTrace` already supplies the spin-sum/trace algebra and `WeakVertex` the supplied vertex's contact limit and kernel bases; connecting native external modes and their measured current to these objects remains upstream work.
 - `NativeWallOffset.generator_split` embeds the existing lazy-event generator on one wall and retains the exact scalar offset `gap(p)/2` on that wall. On nonempty walls a nonzero offset is unequal to every global scalar shift (`global_shift_iff`). It commutes with an arbitrary Hermitian coupled block exactly when the offset coefficient or crossing link vanishes (`offset_commutes_iff`). With `p < 1/2` and `p ≠ 0`, adding the lazy generator differs from adding only its flip part by every possible global energy shift (`coupled_generators_differ`). These are generator statements; a wall-dependent time-dependent frame would also transform the crossing. The remaining physical event identification is tracked under other-wall detuning.
 - `CompletionSelection.agreement_iff` characterizes full-operator agreement for an ambient update with the prescribed encoded action: it must fix the invisible complement pointwise.
 - `CarrierGateCompletion.lookup_admission_iff` and `lookup_table` classify identity completion for all six supplied Weyl words. The admissible word indices are `{1,3,5}` in class 0, `{0,5}` in class 1 and `{2,5}` in class 2. The coordinate embedding distinguishes all carriers, so another permutation word cannot repair a failed case. A single involution pulse fixes the even modes at a phase return or when it preserves every antipodal pair. For a non-returning β pulse this holds exactly in class 1 (`beta_pulse`). These tests exclude single-pulse realizations; `PairedRootFlip` constructs a completed coherent beta circuit. Prices and native spatial/wall controls remain open.
@@ -430,7 +430,7 @@ shows closed injective updates cannot finitely prepare a stationary state.
   Built on it (generation-sector plan, done): `E8Action.GenerationOrientation` (the two encodings
   agree; `GenerationWalls`' index is the label with the orientation frozen), `ParticleConstants.GenerationDiagonal` (the
   diagonal mass is a composite: equal-class crossing plus a carrier of the label class),
-  `PMFlavor.GenerationCurrent` and `PMFlavor.GenerationWeak` (generation changes are a carrier plus a glue move; the
+  `ParticleFlavor.GenerationCurrent` and `ParticleFlavor.GenerationWeak` (generation changes are a carrier plus a glue move; the
   weak vector carrier makes only the light-pair change), `GenerationParity` (within one convention
   the crossing link is one-directional, never Hermitian), and `E8Action.CyclicSeesaw` (the seesaw on
   that link: masses `δ²/|y_h|`, equal for a class-independent crossing; `det Y` the product of the
@@ -717,10 +717,10 @@ Run `./build.sh E8Action` and `./build.sh audit`. No Paper III–VI imports; per
 
 - **Carrier placement.** The light mass's right factor acts on the other wall's single-wall modes; the
   move between generations `h`, `h + 1` changes the class by `e h` (`ParticleConstants.GenerationDiagonal.single_wall_class`). This
-  fixes the placement (`DetunedWire.shift`). A 2026-11 "correction" that used `PMFlavor.GenerationCurrent`'s carrier
+  fixes the placement (`DetunedWire.shift`). A 2026-11 "correction" that used `ParticleFlavor.GenerationCurrent`'s carrier
   `e (h − 1)` (a two-wall label change with a glue move on both walls) mixed two state spaces and was
   withdrawn along with the light-pair placement, GST relation, margins and second-ratio fits.
-- **The weak refresh keeps the label** (`SignFlip`; `PMFlavor.RefreshLabel`).
+- **The weak refresh keeps the label** (`SignFlip`; `ParticleFlavor.RefreshLabel`).
 - **The wire's inputs, tested by persistence.** (a) One `δ_O` per wall: forced in size (one `β` event
   per wall; `β` is an involution on every class). Per class `β` fixes `0`, `4`, `0` of the `8` carriers
   (classes `0`, `1`, `2`), so the eigenbasis differs by class, not the magnitude. (b) `|κ(s)| = |κ(c)|`:
@@ -830,7 +830,7 @@ clock map. (The Koide premise module was retired; git history.)
 ## Shared node lemmas
 
 `NodeElimination` and `ReferenceRouting` are in E8Action, so downstream ParticleSubstrate can
-use them without importing PMFlavor. `NodeElimination` proves the scalar Schur and
+use them without importing ParticleFlavor. `NodeElimination` proves the scalar Schur and
 leg identities; `ReferenceRouting` proves reference-class incidence.
 `NodeAmplitude` and `KronReduction` already own the generic equal-leg/Kron
 identities; the flavor-specific `KronSeries` remains downstream.
@@ -870,7 +870,7 @@ Generic wall, Schur and response algebra stays here.
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Key-parametric identity/encoding and generic wall, Schur, response and spectrum algebra | E8Substrate.GenerationKeys; Channels | ParticleSubstrate and E8Constants for algebra; ParticleConstants for mass readings; PMFlavor for currents | Check the generic input hypotheses. Do not add a clock/key/family premise here. |
+| Key-parametric identity/encoding and generic wall, Schur, response and spectrum algebra | E8Substrate.GenerationKeys; Channels | ParticleSubstrate and E8Constants for algebra; ParticleConstants for mass readings; ParticleFlavor for currents | Check the generic input hypotheses. Do not add a clock/key/family premise here. |
 
 Generic `LightSpectrum` and `CarrierRatio` are here. They take symbolic
 coefficients, not clock keys or family names. ParticleConstants supplies generation mass
