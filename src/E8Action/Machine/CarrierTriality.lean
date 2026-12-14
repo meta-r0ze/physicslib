@@ -13,7 +13,6 @@ noncomputable section
 namespace E8Action.CarrierTriality
 
 open Matrix E8Action CarrierEvents
-open ParticleAction
 
 private def transportedBox {c : Fin 3} (v : Carrier c) : Box :=
   fun i => ⟨((GluedRegister.triality (vector v) i + 2).toNat) % 5, Nat.mod_lt _ (by decide)⟩
