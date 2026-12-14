@@ -1,13 +1,13 @@
 # ParticleSubstrate — checked results
 
-## What KA is
+## What ParticleSubstrate is
 
 ParticleSubstrate defines the aligned E8 root walk, its clock symmetry and packet transport.
 It supplies the spin lift, the covariant root-link family, the unitary walk and
 the domain-wall fermion on aligned roots. It also supplies node registration,
-records and decay interfaces. KA does not select physical seeds, the coin, the
-factor order or an occupied sector. EP identifies particles
-([EP OVERVIEW](../ParticleAction/OVERVIEW.md)). E8Action owns the generic
+records and decay interfaces. ParticleSubstrate does not select physical seeds, the coin, the
+factor order or an occupied sector. ParticleAction identifies particles
+([ParticleAction OVERVIEW](../ParticleAction/OVERVIEW.md)). E8Action owns the generic
 wall, cycle and sector mathematics.
 
 The Lean source is the ground truth. This file is a map. Working notes are in
@@ -19,7 +19,7 @@ module docstrings. Older round-by-round notes are in git history.
 | --- | --- | --- |
 | Amplitude propagation | Local unitary split, conserved norm (`SplitUpdate.update_unitary`, `update_population`) | Physical seeds, coin, factor order, sector admission |
 | Fermion on aligned roots | Exact Wilson domain-wall Hamiltonian; bare rates fixed; doublers gapped (`WilsonRoots`, `FixedWalk`) | Interacting coin, occupied mode |
-| Generations | Three keys; the clock reading separates all three (`GenerationClock`) | Key-to-tier and the family order are in FC (`MassHop.ladder_order`, `tierOf`); the frame map for the current is open (TODO, address intertwiner) |
+| Generations | Three keys; the clock reading separates all three (`GenerationClock`) | Key-to-tier and the family order are in ParticleConstants (`MassHop.ladder_order`, `tierOf`); the frame map for the current is open (TODO, address intertwiner) |
 | Light spectrum | Closed-form per-type spectrum under Economy (`LightSpectrum`) | Carrier ratio, flip law, mode map |
 | Mass and cost | Line bound pi*Delta per refresh (`LineCount`); one event currency (`MassCurrency`) | Occupied lines; next-order first-generation phase |
 | Sector pillars | Capacity and Toll mechanisms (`SectorPillarsCPG`, `SectorToll`); Protocol and Governor at rest in E8Action `RestProtocol` | Map and Margin executions; physical instance |
@@ -64,10 +64,10 @@ Check the second vector before applying a root-stabilizer statement.
 
 ## Generation keys
 
-KA supplies the generation count: three nonzero glue keys. EP takes this as an
+ParticleSubstrate supplies the generation count: three nonzero glue keys. ParticleAction takes this as an
 upstream input to the Tier Ladder (`CoefficientPremises`).
 
-| Key | EP index | G+ orbit | Full-reading orbit | Root readings (+1, -1, 0) | Silent count |
+| Key | ParticleAction index | G+ orbit | Full-reading orbit | Root readings (+1, -1, 0) | Silent count |
 | --- | --- | --- | --- | --- | --- |
 | (0,1) | 0 | 1 | 1 | (7,7,2) | 2 |
 | (1,0) | 1 | 2 | 1 | (4,4,8) | 8 |
@@ -87,13 +87,13 @@ upstream input to the Tier Ladder (`CoefficientPremises`).
   (`T_orthonormal`), share one internal direction (`frame_split`) and have
   time component +-1/2 (`time_components`). Key (1,1) has none.
 
-| Index | KA key | Omitted class | Occupied classes |
+| Index | ParticleSubstrate key | Omitted class | Occupied classes |
 | --- | --- | --- | --- |
 | 0 | (0,1) | 2 | {0,1} |
 | 1 | (1,0) | 0 | {1,2} |
 | 2 | (1,1) | 1 | {0,2} |
 
-`GenerationIndex.index_table` and EP `GenerationIndexBridge.table` join the index
+`GenerationIndex.index_table` and ParticleAction `GenerationIndexBridge.table` join the index
 sets. They are not the same state label. `no_unique_root_survivor`,
 `no_full_survivor`: the conservation tests select no unique physical index.
 
@@ -124,7 +124,7 @@ internal carrier factor. The generation key is a third factor.
 | Line additivity | `LineCount.independent_lines_add` | Lines that do not interact run under the Kronecker sum of their Hamiltonians; on the product of their modes the eigenvalue (so the phase per tick) is the sum. Interaction is the binding, priced as the interface overhead |
 | Record labels (bridge (b)) | `RecordLabels.record_labels`, `lifted_mode`, `lifted_charge`, `charge_conserved`, `species_conserved`, `electron_label` | A E8Action record lifted as `A ⊗ 1` keeps its phase, carries its label's charge and conserves charge and species |
 | Left label on full `Sites` | `RecordLabels.chiral_split`, `kinetic_keeps_left`, `flip_moves_left` | The left label is the charged-current projector `(1 - Gamma)/2` everywhere. The kinetic part keeps it; the `beta` part (detunings, wall hop) moves left to right. On the zero kernel the left label is wall 2 (`WallChiralCurrent.kernel_projector`), so wall 2 reads the left types |
-| Scalar coupling on full `Sites` | `RecordLabels.massLink_scale`, `massLink_flips`, `massLink_moves_left`, `coupling`, `coupling_transport` | `massLink m = m · massLink 1`; it flips chirality and moves left to right everywhere; the coupling is `phi` times the inter-wall hop, and transporting the left doublet by `U` is transporting `phi` by `U`. The strength is the row (FC) |
+| Scalar coupling on full `Sites` | `RecordLabels.massLink_scale`, `massLink_flips`, `massLink_moves_left`, `coupling`, `coupling_transport` | `massLink m = m · massLink 1`; it flips chirality and moves left to right everywhere; the coupling is `phi` times the inter-wall hop, and transporting the left doublet by `U` is transporting `phi` by `U`. The strength is the row (ParticleConstants) |
 | Record reversal | `RecordLabels.reversal_hw`, `reversal_update`, `reversed_rest_mode`, `reversed_record_phase` | The graded reversal maps `Hw a b` to `-Hw b a`: the update at `tau` goes to the wall-exchanged update at `-tau`. The rest record goes to energy `-E`, phase `exp(+iE tau)`. The wall family's rest rate is the Wilson scalar `W`, the scalar part of the detuning `W - m0` (`wall_rate_is_detuning`) |
 | Toll on refresh labels | `VertexTicks.tick_frequency`, `record_toll`, `service_card`, `target_card` | Each service is booked once per refresh, so the leg frequency is `1/32` for every labelling. With legs = active-tick services, orientation = input/output address, target = axis × tick cell, `tollTerm` is the keeping probability times the non-aliased fraction. From the update: the refresh reverses every port, so the record's valid returns are a reference and its reversal (`valid_returns_eq`, `toll_from_update`); Protocol is one successor among the `167` residual cells (`record_protocol`) |
 | Charge and species conserved | `operator_preserves_charge_and_species`, `controlled_commutes` | Per-type carrier data allowed |
@@ -175,14 +175,14 @@ reversal is not one radian (`WallRestPhase.one_turn_to_phase`: pi per turn).
 | One currency | E8Action `MassCurrency.energy_events`; `OccupancyCost.massEvents` | Branch and tick identification |
 | First-generation zero | `TypedModes.charged_lepton_currency_tension` | Needs a next-order correction |
 
-The F1/F2 mass-unit fork is resolved in EP by Rule 1 partitioning
+The F1/F2 mass-unit fork is resolved in ParticleAction by Rule 1 partitioning
 (`SectorCapacity`); the electron is the unit and the Margin floor
 (`UnitSubsumption`).
 
 ## Sector pillars
 
 `PersistenceMechanics.PillarNecessity.six_necessary` applies within its robust
-model class. The record's six pillars are theorems of its execution (E8Action `Execution`, FC `RowRecord`); `SectorPillars` keeps the label facts and the gauge-Map screen.
+model class. The record's six pillars are theorems of its execution (E8Action `Execution`, ParticleConstants `RowRecord`); `SectorPillars` keeps the label facts and the gauge-Map screen.
 No physical instance is asserted.
 
 | Pillar | Mechanism | Lean | Status |
@@ -192,11 +192,11 @@ No physical instance is asserted.
 | Governor | Unit norm gain; restricted crossings; gapped doublers | E8Action `RestProtocol.split_update_governor`, `restRecord`; `fixed_doubler_restriction` | Feedback read as the amplitude norm |
 | Toll | Registered tick duration; alpha per node leg | `SectorToll.duration_floor`, `registered_not_zeno`, `calibrated_leg_price`; `PersistenceMechanics.TickRegistration` | Registration settled: distinct (type, landing) steps per tick |
 | Map | Record correction toward the reference | `ColourMap.physical_map_necessary`, `no_signal_not_persistent`, `vacuum_reference_not_persistent`, `lone_colour_not_persistent` | No partner, no gauge-invariant colour readout, no Map; the drift is `UncorrectedWander`'s; `stabilizer_not_readout_blind` |
-| Margin | Energy release to a cheaper final; an open channel leaves no room | Decay `SectorStability`, `MuonTransition.open_channel_not_persists`; E8Action `HandoffUpdate.Split.open_channel_drains` | Record thresholds from EP `CatalogueSelection` |
+| Margin | Energy release to a cheaper final; an open channel leaves no room | Decay `SectorStability`, `MuonTransition.open_channel_not_persists`; E8Action `HandoffUpdate.Split.open_channel_drains` | Record thresholds from ParticleAction `CatalogueSelection` |
 
 Typed enumeration (spin suppressed): 96 raw labels, 90 after gauge Map, 45 with
 the optional vacuum lock (`screen_counts`). Survivors are records with executions, not screen
-completions; isolated colour is excluded by EP `ColourConfinement.isolated_colour_records`.
+completions; isolated colour is excluded by ParticleAction `ColourConfinement.isolated_colour_records`.
 
 ## Sector response and disturbances
 
@@ -250,9 +250,9 @@ mathematical comparisons, not physical premises.
 | Collision occupations do not fix turns | `NoGo.Collision.no_native_collision_turn_readout` |
 | Affine clock trials fail at rest | `NoGo.AffineClock.no_at_rest_return` |
 
-## Ownership: KA versus E8Action
+## Ownership: ParticleSubstrate versus E8Action
 
-| KA module | E8Action owner | KA keeps |
+| ParticleSubstrate module | E8Action owner | ParticleSubstrate keeps |
 | --- | --- | --- |
 | `WallRestPhase` | `CyclicSpectrum`, `TwoStreamDispersion.flip` | The 43-clock marked walk and workload comparisons; `coherent_held_const` (a refresh-reversed direction is not held: one value on both), `no_marker_direction_held` |
 | `GradedWalls` | `WallRest`, `DomainWallSpectrum`, `DetuningGap`, `WallSeesaw` | E8 cover and clock covariance |
@@ -267,7 +267,7 @@ mathematical comparisons, not physical premises.
 | Internal-axis Dirac placement | Spin, walls and type must be separate factors | Replaced by `TypedModes`; the removed declarations are listed in git history (`PLACEMENT_RETIREMENT.md`) |
 | Classical receiver particle census | Does not select the amplitude generator | `ClassicalLimit`, `NoGo` |
 | Stored per-site particle clock | Not derived from the walk | `NoGo.Reader` |
-| Light-spectrum carrier ratio as Margin radius | Wrong identification | EP `SectorStability` owns Margin |
+| Light-spectrum carrier ratio as Margin radius | Wrong identification | ParticleTransitions `SectorStability` owns Margin |
 
 See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for premises.
 
@@ -276,8 +276,8 @@ See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Clock/key actions, aligned geometry, key-preserving walk and indexed mode placement | GenerationKeys; E8Action.GenerationEncoding/Walls; generic wall algebra | EP generation identity; FC MassHop; PMFlavor transport | Check GenerationClock/GenerationIndex, then the EP pairing bridge. A silent count is not a mass or family. |
+| Clock/key actions, aligned geometry, key-preserving walk and indexed mode placement | GenerationKeys; E8Action.GenerationEncoding/Walls; generic wall algebra | ParticleAction generation identity; ParticleConstants MassHop; PMFlavor transport | Check GenerationClock/GenerationIndex, then the ParticleAction pairing bridge. A silent count is not a mass or family. |
 
 The former E8Action `LightSpectrum` and `CarrierRatio` sources are now generic
-E8Action algebra. `SharedFlip` is an FC mass-rate reading. KA keeps its
+E8Action algebra. `SharedFlip` is a ParticleConstants mass-rate reading. ParticleSubstrate keeps its
 geometry and clock instances, with imports from the canonical owners.

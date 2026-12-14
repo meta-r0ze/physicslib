@@ -5,7 +5,7 @@
 The tree on-shell relation is in place (`mW = 78.96`, `mZ = 89.57` at `Delta r = 0`); the pole masses
 need `Delta r ≈ 0.035`, one common factor (`on_shell_relation`, `ratio_kept`; at the read scale,
 `read_scale_relation`). In place from the E8 rows: the leptonic `Delta alpha = 0.0312 .. 0.0315`
-(FC `LeptonScreening`) and the top `Delta rho = 507/(5504 pi^2) = 0.00933` (FC `TopScreening`, from
+(ParticleConstants `LeptonScreening`) and the top `Delta rho = 507/(5504 pi^2) = 0.00933` (ParticleConstants `TopScreening`, from
 the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data hadronic `Delta alpha`
 (0.0277) these give `mW = 80.03`; the SM remainder (about `+0.009`) brings it to 80.40.
 
@@ -20,7 +20,7 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
   would catch it being wrong. It also carries the charge-unit stiffness: `ReferenceCharge` derives it
   from one shared electroweak reference untouched by colour, which is the reserved axis.
 - **The wall's hop amplitude in electron units.** For the mixing operator only (bridge (b)); masses
-  are FC's rows with `kappa = 1` (FC `RowRecord.row_kappa`).
+  are those of the ParticleConstants rows with `kappa = 1` (ParticleConstants `RowRecord.row_kappa`).
 
 ## Physical constant selection
 
@@ -38,4 +38,4 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
   (`General.ReferenceCapacity.Encodable`, `period_reflection`).
 - **Scalar interface.** Reserve allocation and reflected-load service rates
   (`SurfaceBudget.admissible_if_margin_available`, `PersistentGain.Persistent`).
-- **Carrier register.** Tracked in KA TODO, "Stream binding: what a part holds".
+- **Carrier register.** Tracked in ParticleSubstrate TODO, "Stream binding: what a part holds".

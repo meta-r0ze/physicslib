@@ -1,6 +1,6 @@
 # ParticleAction
 
-EP catalogues the matter and gauge content of the E8 substrate. It checks
+ParticleAction catalogues the matter and gauge content of the E8 substrate. It checks
 labels, symmetries, conservation and stability thresholds.
 [ParticleConstants](../ParticleConstants/README.md) owns the Tier Ladder;
 [ParticleTransitions](../ParticleTransitions/README.md) owns decays.
@@ -12,7 +12,7 @@ Data stay in `tools/e8p`.
 | Stability thresholds | `CatalogueSelection.ThresholdStable`, `threshold_forbids_decay`, `negative_threshold` |
 | Units | `SharedUnits`, `PhysicalUnits` |
 | Node machine | `NodeInterface`, `NodeBoundary`, `NodeRecord`, `NodeLaws`, `NodeAction`; schedule in `MaximinRefresh`, `SectorBudget`, `FlipReadPricing`, `JointSuccessorConstraints`, `RootCollisionRoutes`, `WallCrossing` |
-| Public EP exports | [Values](Values.lean) |
+| Public ParticleAction exports | [Values](Values.lean) |
 | Proof map and open work | [OVERVIEW](OVERVIEW.md), [TODO](TODO.md) |
 | Named inputs | [SCOPE](../../SCOPE.md#named-premises) |
 

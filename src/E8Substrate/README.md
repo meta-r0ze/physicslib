@@ -23,7 +23,7 @@ lake exe cache get
   uniform event probability and expected cost. NetCost keeps the vacuum ledger. Use the Toll boundary names
   for the sample and `tollTerm` for the price.
 - **Units.** SIUnits derives the real conversion factors from exact rational
-  inputs. Electron time stays in the EP lifetime conversion.
+  inputs. Electron time stays in the ParticleAction lifetime conversion.
 
 Generation ownership and upstream/downstream failure lookup are in the
 [Generation chain](OVERVIEW.md#generation-chain) table.

@@ -18,7 +18,7 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 - **u and d rows (tier 0).** Template rows (`row_u`, `row_d`, `downRow`; derivation in
   `LightPair`; e8p rows `ms_over_mud`, `mu_over_md`, `ms_over_md`). Open only: the stream map
-  (`LightPair.runStreams`) and `BoundaryHolonomyOwnsPath`, tracked in KA TODO, "Stream binding: what
+  (`LightPair.runStreams`) and `BoundaryHolonomyOwnsPath`, tracked in ParticleSubstrate TODO, "Stream binding: what
   a part holds". Composite checks (kaon residuals, nucleon `-1/D`) are Hadrons items. The PMFlavor
   texture route (ms/md 19.196) is retired: it set the up rotation to zero (PMFlavor OVERVIEW).
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
@@ -33,4 +33,4 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   six-pillar audit of the row is the place to look (the row books Capacity, a Rule-1 credit,
   Protocol, Toll legs and Margin; it books no registration toll, and the node's own toll pillar,
   `E8Substrate.tollTerm` = 1.19e-5, is the same size as the gap; that is a reading to test against
-  KA's open primitive registration, not a fit).
+  ParticleSubstrate's open primitive registration, not a fit).

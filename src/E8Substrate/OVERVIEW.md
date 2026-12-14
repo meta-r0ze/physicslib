@@ -31,7 +31,7 @@ satisfies every postulate, so the set is consistent. Comparison with measured α
 | Toll boundary | `TollSampleSpace`, `TollBoundaryWitness`, `embedTollBoundary`, `tollBoundaryEvent` | Baseline sample, witness, embedding and event. `uniform_toll` proves the baseline probability equals the price. |
 | General Toll event | `ProtocolToll.protocolTollSuccessEvent` | Parametric finite sample. |
 | Physical root-tick duration | `ClockScale.recordTick`, `mass_reading_iff`, `recordTick_period` | kappa = 1/Delta electron time units: the only tick at which `OccupancyCost.massEvents` reads a record's per-tick phase `E kappa` as its mass `E`; one period lasts one electron time unit. Any other tick fails the reading. |
-| SI conversions | `SIUnits` | One rational source for each family. `electronMassMeVRat_cast` relates the two MeV types. The EP lifetime module computes electron time from these units. |
+| SI conversions | `SIUnits` | One rational source for each family. `electronMassMeVRat_cast` relates the two MeV types. The ParticleAction lifetime module computes electron time from these units. |
 | Values facade | `E8Substrate.Values` | Single import for downstream code and e8p: E8 record names, impedance and pillar terms, readouts, SI units, and the generation type. The record entries point at `E8Values`, not at `baseline` fields. |
 
 ## Postulates
@@ -83,7 +83,7 @@ Postulate I). See [`TODO.md`](TODO.md) for the missing implications.
 (Δ ticks). The name m_e denotes this unit; this is a unit definition, not a
 particle-mass theorem. Full cells have the baseline impedance price. In these
 units the cell ledger claims πΔ plus the other pillar terms radians per refresh.
-The maximum principal phase per line is πΔ (KA `LineCount.line_maximum_in_events`);
+The maximum principal phase per line is πΔ (ParticleSubstrate `LineCount.line_maximum_in_events`);
 physical cell realization and classical reversal counting remain separate.
 Extra pillar charges are signed integers. A fixed
 residual gives only countably many possible costs
@@ -204,7 +204,7 @@ are proved by induction for arbitrary period n, not by enumeration at 43.
 `cone_box_two` and `delta_counts` certify these rows.
 `two_dimensions_not_cube` excludes Delta^3 for both two-dimensional shapes.
 These are geometry theorems, not a proof that a fermion holds the cone or
-pays one event per held site; EP's named `TierLedger.TierLadder` supplies that
+pays one event per held site; ParticleAction's named `TierLedger.TierLadder` supplies that
 separate F2 Capacity reading.
 
 
@@ -212,4 +212,4 @@ separate F2 Capacity reading.
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Canonical glue group, nonzero key type, placed-index chart and omitted-class conversion | GenerationKeys; Channels.glueClass | E8Action labels; KA clock; EP placement; FC and PMFlavor | Check Generation.key/index first. A chart is not a physical family assignment. |
+| Canonical glue group, nonzero key type, placed-index chart and omitted-class conversion | GenerationKeys; Channels.glueClass | E8Action labels; ParticleSubstrate clock; ParticleAction placement; ParticleConstants and PMFlavor | Check Generation.key/index first. A chart is not a physical family assignment. |

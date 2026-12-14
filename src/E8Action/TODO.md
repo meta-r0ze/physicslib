@@ -20,7 +20,7 @@ and inputs (Lorentzian signature, complex amplitudes, `AreaLawInput`) are in
   level as a line reserves capacity, not full occupation (`CapacityPartitioning.capacity_of_levels`,
   `occupied_le_reserved`). Derive the held orientation's drift, demand and per-colour service from
   the admitted update, including a multi-line part, before selecting its occupation. The product
-  in `flipPrice` remains a borrowed moment reading. Cheap FC-row tests of demand ratios, inverse
+  in `flipPrice` remains a borrowed moment reading. Cheap ParticleConstants-row tests of demand ratios, inverse
   demand, integer line counts and unused capacity all fail across mesons and baryons
   (`tools/spin_level_occupancy.py`, report beside it). None is promoted to a new Lean price.
   A universal additive pair-only price also forces Σ*−Σ = Ξ*−Ξ with the existing spin weights;

@@ -69,7 +69,7 @@ still open.
 
 | Module | Checked result | Model inputs (E8 choices not yet derived) |
 | --- | --- | --- |
-| `ParticleChannels` | `ParticleChannel`, `RateStatus`, `totalRate`, `branching`, `totalLifetime`, `modeledLifetime`; concrete π/K inventories with provenance labels (μ/τ rebuilt in FC); `K_ℓ3` at E8 leading order (`e8LeadingOrder`); nonleptonic kaon modes blocked on the bound-state matrix element | hadronic matrix elements |
+| `ParticleChannels` | `ParticleChannel`, `RateStatus`, `totalRate`, `branching`, `totalLifetime`, `modeledLifetime`; concrete π/K inventories with provenance labels (μ/τ rebuilt in ParticleConstants); `K_ℓ3` at E8 leading order (`e8LeadingOrder`); nonleptonic kaon modes blocked on the bound-state matrix element | hadronic matrix elements |
 | `CompositePhaseSpace` | `twoBodyPhaseSpace`, `kaonPionPhase` and its positivity (K⁺→π⁺π⁰ above threshold). |  |
 | `HadronicMatrixElement` | `BoundStateMatrixElement` with supplied `value`; `kaonPionFinal`, `kaonPion`, `kaonPionRate`, `kaonPionRate_eq`, `kaonPionRate_nonneg`; explicit nonperturbative-input interface. |  |
 | `BoundStateOverlap` | finite constituent `Wavefunction`, `overlap`, `toMatrixElement`, `rate_eq`; overlap as inner product. |  |
@@ -87,7 +87,7 @@ because the nonleptonic entries are blocked. `totalRate` and `totalLifetime`
 retain the arithmetic of the listed rates for partial-sum calculations.
 
 The muon and tau inventories were retired with the legacy lepton ledger; they are rebuilt on the
-Tier Ladder rows (FC TODO, Decays).
+Tier Ladder rows (ParticleConstants TODO, Decays).
 
 ## E8 decay checks at this level
 

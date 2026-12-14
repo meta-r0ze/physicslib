@@ -56,7 +56,7 @@ nucleon operational-action pass is `tools/hadron_action_report.md` / `tools/hadr
 - Derive the difference in vector/pseudoscalar non-spin work. Spin zero removes orientation
   demand but does not determine pi0's other occupied lines or allocate its residual.
 
-## 3. Constituent records across FC tiers
+## 3. Constituent records across ParticleConstants tiers
 
 - Construct admitted strange/charm/bottom records on the common hadron clock. A support tier
   called line is not one principal-phase line; an aggregate row divided by pi Delta is only a
@@ -65,7 +65,7 @@ nucleon operational-action pass is `tools/hadron_action_report.md` / `tools/hadr
   nested record. Decide whether a multi-line constituent is a lower composite or another
   admitted realization. Flattening its lines requires a proved preservation of update, labels,
   occupation and primitive ownership.
-- Derive the FC-row/common-scale/occupied-phase identification. Colour isolation does not
+- Derive the ParticleConstants-row/common-scale/occupied-phase identification. Colour isolation does not
   remove constituent work or select an absolute clock scale. Check any derived joint response
   against the heavy-part-only and strange-partner patterns in the comparison tools; do not
   choose a law from those patterns.

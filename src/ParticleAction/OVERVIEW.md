@@ -1,8 +1,8 @@
 # ParticleAction
 
-## What EP is
+## What ParticleAction is
 
-EP catalogues the matter and gauge content that the E8 substrate supplies. It
+ParticleAction catalogues the matter and gauge content that the E8 substrate supplies. It
 states which labels each operation conserves and which states are below every
 decay threshold. ParticleConstants owns the Tier Ladder; ParticleTransitions
 owns decays. Comparisons with data live only in `tools/e8p`.
@@ -12,7 +12,7 @@ module docstrings. Older round-by-round notes are in git history.
 
 | Layer | Content | Status |
 | --- | --- | --- |
-| Substrate inputs | E8 integers, the 43-state clock, three generation keys, causal cones, the vacuum ledger | Proved upstream (E8Substrate, E8Action, KA, E8Constants) |
+| Substrate inputs | E8 integers, the 43-state clock, three generation keys, causal cones, the vacuum ledger | Proved upstream (E8Substrate, E8Action, ParticleSubstrate, E8Constants) |
 | Catalogue | 16 channels per generation, gauge directions, Q/B/L, spin fibre | Proved for the supplied representation (premises in SCOPE) |
 | Tier Ladder | Partition coefficients and fermion rows | [ParticleConstants](../ParticleConstants/OVERVIEW.md) |
 | Decays | Widths and lifetimes on the rows | [ParticleTransitions](../ParticleTransitions/OVERVIEW.md) |
@@ -25,16 +25,16 @@ premise or identification. O = open.
 
 | Symmetry or label | Lean source | Status |
 | --- | --- | --- |
-| Lattice translations | KA `AlignedRootWalk.shift`, `translation_unitary` | D on the periodic domain with homogeneous coefficients |
+| Lattice translations | ParticleSubstrate `AlignedRootWalk.shift`, `translation_unitary` | D on the periodic domain with homogeneous coefficients |
 | Discrete time translations | E8Action `SplitUpdate`; `RestPhaseBridge.exact_energy_conserved` | D for the fixed momentum block. Tick duration P |
-| Clock-fixing point group | KA `ClockSymmetry.Gplus`, `Gpm` | D for the aligned placement |
-| Spin lift | KA `AlignedSpinLift.projective_mul`, `generator_implements` | D projective Clifford action. Full double-group irreps O |
+| Clock-fixing point group | ParticleSubstrate `ClockSymmetry.Gplus`, `Gpm` | D for the aligned placement |
+| Spin lift | ParticleSubstrate `AlignedSpinLift.projective_mul`, `generator_implements` | D projective Clifford action. Full double-group irreps O |
 | Finite spin restriction | `CatalogueSpin.quaternionRepresentation`, `positive_word_irreducible`, `two_copies` | D: two Q8 doublets, irreducible for the positive word action |
 | Rotation sign | `Catalogue.matter_rotation`, `gauge_rotation`; `WalkSpinTransport.spin_rotation_word` | D: minus identity on spin, identity on vectors |
 | Colour | E8Constants `ReferenceAxis.axis_stabilizer` | D SU(3) stabilizer under carrier premises P |
 | Hypercharge | E8Constants `ReferenceAxis.bl_unique`, `CarrierRepresentation.charges_from_carriers` | D under carrier premises P |
 | Weak sign pair | E8Constants `CarrierActions.same_axis_iff` | D sign-pair moves. Continuous SU(2) P |
-| Generations | KA `GenerationClock` (three keys); `E8Substrate.Generation.card` | D: three keys. Key-to-family and key-to-tier maps O |
+| Generations | ParticleSubstrate `GenerationClock` (three keys); `E8Substrate.Generation.card` | D: three keys. Key-to-family and key-to-tier maps O |
 
 ## Catalogue
 
@@ -77,7 +77,7 @@ module on the constructed fibre. Physical mode admission is O.
 | The weak vertex acts: a charged weak generator takes each moved channel to its partner | `CatalogueVertices.weak_vertex_nonzero` |
 | The colour vertex acts: a traceless off-diagonal generator recolours a quark channel | `CatalogueVertices.colour_vertex_nonzero` |
 | Every neutral matter channel but the total singlet has a charged weak partner; `ν_R`'s only vertex is the unread mass link | `CatalogueVertices.neutral_matter_observable` |
-| A record spans its left and right channel (`sameRecord`), so stability is over finals without the parent's record; the lightest negative colour-singlet record is stable against every such final; the electron is (FC rows, E8 W) | `CatalogueSelection.negative_threshold`; Decay `ElectronThreshold.electron_threshold_stable` |
+| A record spans its left and right channel (`sameRecord`), so stability is over finals without the parent's record; the lightest negative colour-singlet record is stable against every such final; the electron is (ParticleConstants rows, E8 W) | `CatalogueSelection.negative_threshold`; Decay `ElectronThreshold.electron_threshold_stable` |
 
 ### Gauge and scalar modes (`GaugeModes`)
 
@@ -104,7 +104,7 @@ The W mass is `E8Constants.GaugeSpectrum.wMassSquared` (tree; `WZOnShell` for De
 | Isolated colour | `ColourConfinement.isolated_colour_records` (`Catalogue.IsolatedColour` for the catalogue's persistence `RecordPersists`) | 18 matter components + 4 electroweak directions + the scalar (`isolated_counts`, `isolated_total` 23) | Derived: Gauss on the D4 shells, the vacuum's colour restoration as the floor |
 | Both | `Catalogue.persistent_subset`, `ColourConfinement.persistent_subset_records` | Necessary membership | Not a recurrence or stability proof |
 
-**Confinement is not a record statement.** The Map and Margin routes (KA `ColourMap`:
+**Confinement is not a record statement.** The Map and Margin routes (ParticleSubstrate `ColourMap`:
 `vacuum_reference_not_persistent`, `held_colour_not_persists`, `symmetric_move_free`;
 `UncorrectedWander.robust_set_component`, `robust_set_path`; `lone_colour_no_readout`,
 `pair_readout_invariant`) show that an isolated non-singlet's colour is unreadable and cannot be part
@@ -121,7 +121,7 @@ so no area law is needed.
 
 | Quantity | Certificate | Open |
 | --- | --- | --- |
-| Generation | `ClockWalk.step_keeps_generation`; KA `AlignedRootWalk.walk_preserves_generation` | Glue events change it. No rarity bound |
+| Generation | `ClockWalk.step_keeps_generation`; ParticleSubstrate `AlignedRootWalk.walk_preserves_generation` | Glue events change it. No rarity bound |
 | Electric Q | `WalkCharge.free_links`, `wall_charge_iff`; `CatalogueGauge.charged_weak_grade` | Joint charged-vertex conservation |
 | B | E8Constants `BaryonNumber.baryon_flipWeak`, `totalB_perm` | Interacting law |
 | L | `CatalogueSelection.lepton_flipWeak` | Interacting law; neutrino assignment |
@@ -152,12 +152,12 @@ no vertex or rate. `neutral_radiation_unbounded`: no finite complete final list.
 
 [ParticleConstants](../ParticleConstants/OVERVIEW.md) owns the Tier Ladder:
 held cones, the colour record, mass interfaces, partition coefficients and
-fermion rows. EP supplies its catalogue and label inputs.
+fermion rows. ParticleAction supplies its catalogue and label inputs.
 
 ## Decays
 
 Decay machinery and widths are in ParticleTransitions (contact widths, phase factors,
-measures, survival law, transitions, the lepton widths on the Tier Ladder rows). EP keeps the
+measures, survival law, transitions, the lepton widths on the Tier Ladder rows). ParticleAction keeps the
 catalogue final states it counts (`FinalChannels`, `SubstrateFinalStates`) and the units
 (`PhysicalUnits`, `SharedUnits`).
 
@@ -170,9 +170,9 @@ Git keeps the former constructions. `NoGo` keeps counterexamples.
 | Nested fermion levels with a muon parent | Counts and periods not derived | `NoGo`, `9fbdf9d` |
 | Six charges from six pillar names | Pillar names do not set prices | `NoGo`, `9fbdf9d` |
 | Hamming-code record pricing | Equal-length codes change the distance | `NoGo.encoding_changes_distance` |
-| Supplied-firing ring screen (`ProgramWitness`, `EPSpine.Program`) | Supplied requests do not select firing; superseded by FC `RowRecord` record pillars | git history |
-| Classical autonomous-rule census | Does not select the amplitude generator | KA `ClassicalLimit.closed_cycle_even` |
-| Stored per-site clock | Not derived from the walk | KA `NoGo.Reader` |
+| Supplied-firing ring screen (`ProgramWitness`, `EPSpine.Program`) | Supplied requests do not select firing; superseded by ParticleConstants `RowRecord` record pillars | git history |
+| Classical autonomous-rule census | Does not select the amplitude generator | ParticleSubstrate `ClassicalLimit.closed_cycle_even` |
+| Stored per-site clock | Not derived from the walk | ParticleSubstrate `NoGo.Reader` |
 | Flat generator cost minimization | Selects zero or no minimum | E8Action `GeneratorSelection` |
 
 See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for premises.
@@ -313,14 +313,14 @@ availableFraction, which remains 11/43 and carries no clock interpretation.
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Catalogue generation identity and placed-channel/root tables | GenerationKeys; E8Action.ClockAlignment / ParticleSubstrate.GenerationClock; E8Action.GenerationEncoding/Walls | FC MassHop and derived mass readings; PMFlavor family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
+| Catalogue generation identity and placed-channel/root tables | GenerationKeys; E8Action.ClockAlignment / ParticleSubstrate.GenerationClock; E8Action.GenerationEncoding/Walls | ParticleConstants MassHop and derived mass readings; PMFlavor family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
 
 
 ### Older ledgers still imported
 
 | Module | Used by | Interpretation |
 | --- | --- | --- |
-| `TierLedger` | FC `SectorCapacity`, `Localization`, `SupportDimension`; Hadrons-Decay `Emission`, `HadronicMatrixElement` (import only) | Declared tier sets; a comparison input, not a derived mass |
-| `SubstrateLedger` | Hadrons `Nucleon` | Declared comparison ledger; not the FC mass mechanism |
+| `TierLedger` | ParticleConstants `SectorCapacity`, `Localization`, `SupportDimension`; HadronTransitions `Emission`, `HadronicMatrixElement` (import only) | Declared tier sets; a comparison input, not a derived mass |
+| `SubstrateLedger` | Hadrons `Nucleon` | Declared comparison ledger; not the ParticleConstants mass mechanism |
 
 Retire each when its importers read the Tier Ladder instead.

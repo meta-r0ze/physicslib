@@ -2,7 +2,7 @@
 
 Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are in
 [SCOPE](../../SCOPE.md#named-premises). The operational-action evidence is in
-`tools/node_action_report.md` and `tools/node_action_tests.py`. Mass rows are owned by FC.
+`tools/node_action_report.md` and `tools/node_action_tests.py`. Mass rows are owned by ParticleConstants.
 
 
 ## Walk labels and cycle phase
@@ -17,7 +17,7 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
   and clock map; it cannot be asserted as a return of the full advancing 43-clock state.
 - Prove the catalogue-mode/readout identification, companion updates and physical label-state
   admission needed by downstream charged-current transitions. Flavor consumes these maps;
-  KA must not import Flavor or later libraries to select them.
+  ParticleSubstrate must not import Flavor or later libraries to select them.
 
 ## Map: colour evolution
 
@@ -27,7 +27,7 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 
 ## Stream binding: what a part holds
 
-- Derive the part-to-stream map and the cost of holding it. Connect FC's boundary streams and
+- Derive the part-to-stream map and the cost of holding it. Connect the boundary streams in ParticleConstants and
   BoundaryHolonomyOwnsPath to WallRestPhase.StreamBinding and an admitted common clock.
   Establish physical direction-register occupation, and the joint spin/readout interpretation
   required by E8Action's PairSubRecord. Finite stream returns and direction cardinalities alone

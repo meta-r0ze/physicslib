@@ -28,7 +28,7 @@ elementary protocols (ParticleAction)
 Each level of the tower is a `PersistenceMechanics.Execution.CompositeExecution`: parts, a
 binding, an interface and the record of the whole. The interface obeys Paper III's three nested
 rules (`CapacityPartitioning`, `ReversibleEncoding`, `ImpedanceMatching`). Each rule is one
-subsystem. HadronSubstrate reads the nucleon this way (`NucleonInterface`); FC reads the fermion rows
+subsystem. HadronSubstrate reads the nucleon this way (`NucleonInterface`); ParticleConstants reads the fermion rows
 this way (A, B, C). This library reads the nucleus and the atom the same way.
 
 | Level | Parts | Composite | Labels | Boundary |

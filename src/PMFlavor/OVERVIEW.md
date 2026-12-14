@@ -1,6 +1,6 @@
 # PMFlavor
 
-**What Flavor is.** The charged-current event on KA's node network. A generation-changing
+**What Flavor is.** The charged-current event on ParticleAction's node network. A generation-changing
 event moves a record from one generation to another; its weight is the conductance `G` of the path
 between them, built from the node pieces (through weight `α = 1/Z`, the half-turn aperture `π`, the
 unit boundary crossed `π` or run along `1/π`, legs in series, channels in parallel). The passage
@@ -13,18 +13,18 @@ its phase is the event's one holonomy (`EventTransfer`).
 ## What flavor is here
 
 Flavor is a generation-label change in a charged-current event between
-entries of the [EP catalogue](../ParticleAction/OVERVIEW.md#catalogue).
-EP supplies the matter/gauge inventory and its D/P/O status. A label-allowed
+entries of the [ParticleAction catalogue](../ParticleAction/OVERVIEW.md#catalogue).
+ParticleAction supplies the matter/gauge inventory and its D/P/O status. A label-allowed
 entry is not yet a physical mode. PMFlavor supplies transport, current and
 mixing identities, conditional selection tests, and comparison readouts.
 It adds no dynamics in this sweep.
 
-Masses are ParticleConstants' Tier Ladder rows (the one mass definition; AGENTS.md, "Where
-things live"); PMFlavor defines none. The charged leptons are records (FC `RowRecord`: the
-electron one line, the muon and tau composites of lines), and the family order is FC's
+Masses are the Tier Ladder rows of ParticleConstants (the one mass definition; AGENTS.md, "Where
+things live"); PMFlavor defines none. The charged leptons are records (ParticleConstants `RowRecord`: the
+electron one line, the muon and tau composites of lines), and the family order is set by ParticleConstants
 `MassHop.ladder_order` (index 1 a point, 0 a line, 2 an area). The E8Action wire
-`diag(s,k,k)(delta + cyc kappa_O)diag(s,1,1)` carries only mixing: its three slots are FC's three
-tiers and its diagonal weights come from FC's rows (`tools/wire_tier_check.py`, E8Action TODO).
+`diag(s,k,k)(delta + cyc kappa_O)diag(s,1,1)` carries only mixing: its three slots are those of the three ParticleConstants
+tiers and its diagonal weights come from ParticleConstants rows (`tools/wire_tier_check.py`, E8Action TODO).
 A charged current is a transition between records (`PersistenceMechanics.Execution.TransitionExecution`,
 `CompositeTransition`; Decay `MuonTransition`): the carry lands each product on one branch of its
 record (`MuonTransition.carry_lands_on_a_branch`). Each decay is a six-pillar channel
@@ -50,29 +50,29 @@ A D identity can evaluate a P formula. It need not derive that formula.
 | F. Retired (deleted 2026-12-08, git history) | self-declared retired or legacy; nothing imported them | `TransferGenerator` (excluded route), `ClockRatioIdentity` (legacy arithmetic), `CPQuarterTurn` (trial algebra; selected no phase) |
 
 What finishes the library: the native event (B) as a E8Action `CompositeTransition` whose Map is the
-source/target record overlap, the sector frames (D) on FC's rows, then each P formula in A re-derived
-from them (TODO). FC supplies the rows, the records (`RowRecord`) and the family order
+source/target record overlap, the sector frames (D) on ParticleConstants rows, then each P formula in A re-derived
+from them (TODO). ParticleConstants supplies the rows, the records (`RowRecord`) and the family order
 (`MassHop.ladder_order`).
 
 ## Coordinate map and exchanges
 
 The indices below are library coordinates, not observed mass-ordered families.
-`ExchangeConventions.indexTransport` packages the existing EP placement rule.
+`ExchangeConventions.indexTransport` packages the existing ParticleAction placement rule.
 Its values are (2,0,1), certified by `TrialityWalk.placed_omission_unique` and
 `placed_omission_table`. There is no second placement rule in PMFlavor.
 
-| EP placed index | E8 key | Role | Omitted native class | Physical family |
+| ParticleAction placed index | E8 key | Role | Omitted native class | Physical family |
 | --- | --- | --- | --- | --- |
 | 0 | (0,1) | clock | 2 | second |
 | 1 | (1,0) | reference | 0 | first |
 | 2 | (1,1) | neither | 1 | third |
 
 `ExchangeConventions.omitted_key_table` certifies the inverse key table.
-`TrialityWalk.key_index_table` certifies the EP index/key table. The family column is
+`TrialityWalk.key_index_table` certifies the ParticleAction index/key table. The family column is
 the charged-lepton mass order from ParticleConstants `MassHop.ladder_order`: index 1
 holds a point, index 0 a line, index 2 an area. It uses no PMFlavor reading.
 
-| Canonical exchange | Omitted-class action | EP placed action | Key pair exchanged | Fixed key | Certificate |
+| Canonical exchange | Omitted-class action | ParticleAction placed action | Key pair exchanged | Fixed key | Certificate |
 | --- | --- | --- | --- | --- | --- |
 | `rawClockOmittedExchange` | 0 with 1 | 1 with 2 | reference with neither | clock | `ExchangeConventions.raw_clock_transport` |
 | `referenceOmittedExchange` | 1 with 2 | 0 with 2 | clock with neither | reference | `ExchangeConventions.reference_transport` |
@@ -93,13 +93,13 @@ clock pair 1 and 2 (`raw_clock_balance_on_placed_keys`).
 relation to equal row norms. Calling those rows mu/tau, and choosing the
 reference column as nu2, are physical inputs. `paper_on_rule` checks the
 defined PMNS matrix in its comparison row convention; it does not prove the
-physical key map. It matches EP's reference-exchange transport as a coordinate statement, not
-the raw-clock pair. No EP sector-cost equality follows from that transport.
+physical key map. It matches ParticleAction's reference-exchange transport as a coordinate statement, not
+the raw-clock pair. No ParticleAction sector-cost equality follows from that transport.
 
-The family order comes from FC's rows (`MassHop.ladder_order`), not from the keys: a bijection
+The family order comes from ParticleConstants rows (`MassHop.ladder_order`), not from the keys: a bijection
 alone does not select names (`coordinate_bijection_does_not_select_names`). Reference-label
 arguments constrain geometry or a supplied matrix. Wall-gap order is not a mass order (masses are
-FC's rows). The catalogue key cells remain O for the current/basis admission (the carry, above).
+ParticleConstants rows). The catalogue key cells remain O for the current/basis admission (the carry, above).
 
 ## Derived identities and e8p comparison rows
 
@@ -135,9 +135,9 @@ proved. It is not silently substituted for the CKM quartet invariant.
 | --- | --- | --- |
 | Universal charged generator in supplied sector frames | `FlavorCurrent.charged_in_mass_basis`, `lowering_in_mass_basis` | D Uu-adjoint Ud. Identifying the frames and current with physical catalogue modes is O. |
 | Neutral universal coefficient stays diagonal | `FlavorCurrent.neutral_in_mass_basis` | D for the stated complete unitary bases and common coefficients; not a radiative flavor-change amplitude theorem. |
-| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
-| Directed event J and completion | `EventTransfer.entry_of_class`, `corner_split`, `raw_isometry_iff`, `forward_completion` | The raw J is isometric only when all forward amplitudes vanish. FC is a supplied completion-order reading, not a selected full current. |
-| Flavor event as an admitted transition | `FlavorTransition.flavorTransition_holds`, `ckm_branch_is_born`, `ckm_branch_weights_sum` | D the event hands off between label records with Born branch weights. O each label state's `LightParams` as its EP catalogue mode; the companion update (`InCycleEvent.selected_encode`); RingReceiver field identification (KA K2). |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | ParticleSubstrate `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
+| Directed event J and completion | `EventTransfer.entry_of_class`, `corner_split`, `raw_isometry_iff`, `forward_completion` | The raw J is isometric only when all forward amplitudes vanish. The completion order is supplied by ParticleConstants, not a selected full current. |
+| Flavor event as an admitted transition | `FlavorTransition.flavorTransition_holds`, `ckm_branch_is_born`, `ckm_branch_weights_sum` | D the event hands off between label records with Born branch weights. O each label state's `LightParams` as its ParticleAction catalogue mode; the companion update (`InCycleEvent.selected_encode`); RingReceiver field identification (ParticleAction K2). |
 | Reverse jump as a removal | `EventTransfer.two_step_class`, `jump_in_two_step`, `reverse_jump_in_two_step`, `two_step_minimal_card`, `two_step_not_all_jumps`, `removal_booking_iff`, `removal_corner`, `removal_size`; `PersistenceMechanics.EventCount.removal_subtracts_weight` | D: every two-step net displacement is class 1; its 32 minimal ones are the class-1 jumps (each 4 times). So the reverse jump's transitions are a strict subset of the two-step's. Removal subtracts, so the entry 0 ← 2 has weight |κ₀κ₂|² − |κ₁|² and Re(κ₀κ₁κ₂) = |κ₁|². `CKM.δ` is this corner. P: the weights are the sector readout used for every modulus (`ConductionRule.readout`). The sign of Φ is the wall-naming convention |
 | Node-hop operator test | `NodeHopPhase.internal_spacetime_zero`, `clock_clifford_chiral`, `wall_hop_chiral`, `wall_hop_eigenvalue`, `beta_step_eigenvector`, `beta_step_chiral` | Internal axis zero is not the spacetime clock component. The directed wall hop is nilpotent. Complete beta-step phases depend on a supplied duration; no node-event operator is identified |
 | Mixed vector/node flux | `NodeHopPhase.mixed_flux`, `four_node_legs` | A common vector phase cancels. Opposite wall-side phases on four node legs leave conjugate(u1*u2)^2, or conjugate(u)^4 for equal inputs. The input phases and physical sector/basis map are open |
@@ -145,11 +145,11 @@ proved. It is not silently substituted for the CKM quartet invariant.
 | Phase-selection tests | `NodeHopPhase.channel_phase_free`, `fourth_modulus_cos`; `tools/node_hop_phase.py` | Fixed-cost channel rate and admission ignore phase. An independent fourth modulus would fix cosine. Existing CKM modulus readouts are not independent inputs; node path, reference phase and reactive impedance laws remain open |
 | Weak refresh | `RefreshLabel.refresh_keeps_label` | D sign exchange keeps the paired-class label. It alone is not a flavor-changing event. |
 | In-cycle word | `InCycleEvent.generation_shift_encode`, `selected_encode`, `companion_decodes` | D on the encoded states with a supplied record/companion. Native preparation, firing and amplitude are O. |
-| Three paired-class routes | `TransferGraph.three_types`, `E8Action.ReferenceRouting.direct_iff` | D reference-only incidence and one-wall distinctions. The carrier/wall/slot adjacency execution and physical family names are P/O. Refresh sign reversal is not a label shift. KA `MaximinRefresh` supplies balanced services, not timed event primitives. |
+| Three paired-class routes | `TransferGraph.three_types`, `E8Action.ReferenceRouting.direct_iff` | D reference-only incidence and one-wall distinctions. The carrier/wall/slot adjacency execution and physical family names are P/O. Refresh sign reversal is not a label shift. ParticleAction `MaximinRefresh` supplies balanced services, not timed event primitives. |
 | Pair orientation | `OrientationDoublet.classOrder_orientation`, `weak_classOrder` | D current bank encoding; the weak partner is the signed label, not pair orientation. |
 | Inclusive width | `InclusiveWidth.pmns_muon_width` | D supplied unitary mixing cancels in the inclusive generation sum; physical external-state admission remains upstream. |
 
-EP's `CatalogueSelection.radiative_template` permits a charged lepton of a
+ParticleAction's `CatalogueSelection.radiative_template` permits a charged lepton of a
 different generation plus a photon by its labels. Physical mu to e gamma
 suppression is an [open current/mixing question](TODO.md#radiative-flavor-change).
 A label-only allowance is not a prediction of a nonzero amplitude or rate.
@@ -171,7 +171,7 @@ family. Neither selects the physical generator or external modes.
 | `SpectralGapOrder` | `gap_chord` is exact for the defined diagonal exponential; monotone ordering follows in one chord branch. | Physical energy list and common elapsed time; chosen branch and invariant mode embedding. | No. It does not determine the energy list, branch or selected tick. |
 | `ChordBranch` | `branch_iff_tick_le`, `branch_at_tStar`; conditional Delta-count specialization. | Physical spread and time units. Delta is a frame count, not a derived physical duration. | No. The one-branch condition is a window, not an eliminated spectrum hypothesis. |
 
-The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
+The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 
 ## Canonical sources
 
@@ -198,14 +198,14 @@ Git hash `f0a511e` preserves the pre-sweep text and code.
 
 | Approach | Why retired or limited | Closing certificate / source | Git |
 | --- | --- | --- | --- |
-| Name physical generations by wire light-gap order | A wall-gap model does not order selected sector rest phases. | E8Action/EP degeneracy audit; `TrialityWalk.reference_ray_fixes_generations`. | `4f782e0`, `f0a511e` |
+| Name physical generations by wire light-gap order | A wall-gap model does not order selected sector rest phases. | E8Action/ParticleAction degeneracy audit; `TrialityWalk.reference_ray_fixes_generations`. | `4f782e0`, `f0a511e` |
 | Identify reference exchange with raw clock exchange or physical mu/tau | The transported pairs differ; physical row map is unselected. | `ExchangeConventions.exchanges_distinct`, `reference_not_raw_clock_orbit`. | This sweep |
 | Treat joint energy conservation as generator/mixing selection | It preserves supplied H; it selects no H or required transfer. | `GeneratorSelection`; `ReferenceSelection.invariant_cost_tie`. | `9df4480`, `f0a511e` |
 | Pick angles by flat zero-work minimization | Zero transfer is a minimum; balance adds no nonzero workload. | `TransferWorkLaw.zero_weight_minimum`, `policyOf_balanced`. | `f0a511e` |
 | Equate pair orientation with the weak partner | The current bank and weak sign are separate retained data. | `OrientationDoublet.classOrder_orientation`, `weak_classOrder`. | `f0a511e` |
 | Derive mixing from a fully symmetric incidence link | The doublet basis stays free; a shared protected state forces mixing zeros. | `GenerationLink.light_mixing_free`, `GenerationBreaking.pmns_no_shared_state`. | `f0a511e` |
 | Shared weak-fraction reading of the old clock-ratio formula | It is an algebraic identity, not the current weak-fraction output. | `ClockRatioIdentity` (deleted 2026-12-08). | `f0a511e` |
-| Omitted-class names 2, 1, 0 for e, mu, tau (wall readout) | A different row convention from the PMNS rows; the family order is FC's rows. | `ExchangeConventions`; FC `MassHop.ladder_order`. | `f0a511e` |
+| Omitted-class names 2, 1, 0 for e, mu, tau (wall readout) | A different row convention from the PMNS rows; the family order is set by the ParticleConstants rows. | `ExchangeConventions`; ParticleConstants `MassHop.ladder_order`. | `f0a511e` |
 
 Working details and conditional hypotheses stay in Lean module docstrings.
 The source is the ground truth. Build changed modules with `./build.sh fast`,
@@ -223,17 +223,17 @@ remain in E8Action `KronReduction` and `NodeAmplitude`.
 
 `TextureZeroReadout` read ms/md = cot(pi/14)^2 = 19.196 from the Gatto-Sartori-Tonin relation, with
 the up-side rotation set to zero (`DownSectorCarriesCabibbo.negligible_up`) and the CKM sine entry
-pi/14 read as an angle. FC derives ms/md = 19.965 (`LightPair.s_over_d`; FLAG-based 19.89(48)),
-and FC's rows put the up rotation at sqrt(mu/mc) = 0.0445, not zero: the omitted term is the 4 %
-gap. The module is deleted (git history); e8p's `ms_over_md` reads FC. `TextureZero` (E8Action)
-stays. With both FC terms, the GST form |Vus| = |sqrt(md/ms) - e^{i phi} sqrt(mu/mc)| matches
+pi/14 read as an angle. ParticleConstants derives ms/md = 19.965 (`LightPair.s_over_d`; FLAG-based 19.89(48)),
+and ParticleConstants rows put the up rotation at sqrt(mu/mc) = 0.0445, not zero: the omitted term is the 4 %
+gap. The module is deleted (git history); e8p's `ms_over_md` reads ParticleConstants. `TextureZero` (E8Action)
+stays. With both ParticleConstants terms, the GST form |Vus| = |sqrt(md/ms) - e^{i phi} sqrt(mu/mc)| matches
 `CKM.s12` at phi = 85.1 degrees (PMFlavor TODO).
 
 ## Generation chain
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Current/mixing rules, including GenerationCurrent/GenerationWeak (the family order is FC's) | GenerationKeys; EP identity; FC masses; E8Action generic identity/algebra | HadronSubstrate and later decay/mixing adapters | Check ExchangeConventions and the admitted current/basis. Do not redefine the key or infer family names from an index. |
+| Current/mixing rules, including GenerationCurrent/GenerationWeak (the family order is set by ParticleConstants) | GenerationKeys; ParticleAction identity; ParticleConstants masses; E8Action generic identity/algebra | HadronSubstrate and later decay/mixing adapters | Check ExchangeConventions and the admitted current/basis. Do not redefine the key or infer family names from an index. |
 
 
 ## One-reference CKM factors
@@ -246,4 +246,4 @@ combines these with the unchanged ckm_eq_product. The algebraic acting reference
 No angle, phase, number or product ordering changes. This is a conditional block-form
 identification, not a derivation of those physical factors or of their chronological order.
 Reference Economy selection and the event-to-service map remain admissions described in
-`tools/one_class_report.md`. Flavor imports KA in the permitted direction.
+`tools/one_class_report.md`. Flavor imports ParticleSubstrate in the permitted direction.

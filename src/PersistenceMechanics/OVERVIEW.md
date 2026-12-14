@@ -69,7 +69,7 @@ clock-ring instance is `ParticleAction.CapacityLedger`. (Compiled.)
 
 These are the only general definitions of these rules. E8Constants retains
 its concrete quotient/remainder, finite-frame, clock and substrate applications.
-EP uses native recurring patterns for particle work. Its retired ledger-role
+ParticleAction uses native recurring patterns for particle work. Its retired ledger-role
 construction added no general rule definitions; `ParticleAction.NoGo` keeps its counterexamples.
 
 ## Execution: record, interface, transition (`Execution/`)
@@ -78,7 +78,7 @@ A system's own execution read as a six-pillar `PillarNecessity.Model`, in three 
 substrate. A system built from subsystems is a `CompositeExecution`: parts, a binding, an interface
 under the three nested rules above, and the whole's own record with six pillars. Substrate
 instances (records, wholes, the vacuum cell) are in E8Action `Execution/`; composites built on it
-are FC's heavy leptons (`RowRecord`), the hadrons (`NucleonInterface`, `NucleonLedger`) and
+are those of the heavy leptons in ParticleConstants (`RowRecord`), the hadrons (`NucleonInterface`, `NucleonLedger`) and
 hydrogen (PMAtoms `HydrogenInterface`).
 
 | Module | Layer | Checked results |
@@ -90,7 +90,7 @@ hydrogen (PMAtoms `HydrogenInterface`).
 **The binding Protocol: two readings in the tree, both event savings.** A composite's binding is
 coherent in one of two ways, each priced as events saved per refresh: (1) a closing branch: the parts
 share an owned boundary whose orientation streams are coupled, and the binding saves the covering
-phase once per cover (FC `RowRecord.muon_stream_binding_holds`: the muon's `−πχ`; the nucleon's
+phase once per cover (ParticleConstants `RowRecord.muon_stream_binding_holds`: the muon's `−πχ`; the nucleon's
 `−πD = −2πχ` is two such covers); (2) no closing branch: the parts' returns are coordinated on the
 refresh (`ReturnCoordination.ReturnBinding`, `saves_all`: the tau's `−D`). Neither says where the
 parts sit relative to each other, and nothing here should: as `CompositeExecution` states, each
@@ -146,7 +146,7 @@ bijection to the actual primitive inventory and equations matching its clock and
 and uses canonical `parentDemand`. No global billing equality is a premise. The local
 phase/work coupling is a physical premise, not derived merely by postulating a bounded
 phase modulo 2pi. `retiming_total` shows a fixed census/price bill cannot choose temporal order;
-it is not admission of physically retimed executions. KA's specialization is `NodeAction`.
+it is not admission of physically retimed executions. ParticleAction's specialization is `NodeAction`.
 
 `ReserveSelection.selected_intake_eq_demand` and `selected_reserve_bounded` connect the
 existing `FloorSelection.Selected` predicate to the exact `PillarNecessity.Model` reserve.
@@ -178,7 +178,7 @@ rate factors and routing constraints do not establish the six lifetime
 mechanisms. See [TODO](TODO.md#six-pillar-necessity-execution-bridges-still-open)
 for the mechanism missing in each system. No numerical definition changes.
 
-The application audit covers E8Substrate Impedance/RequirementMap; EP DecayLaw;
+The application audit covers E8Substrate Impedance/RequirementMap; ParticleTransitions DecayLaw;
 HadronSubstrate MesonMasses/TollGovernor/CompositeMasses/Occupancy; PMAtoms
 DecayInstantiation/ShellSystem/System/SystemTower; and E8Constants
 RequirementTable/RequirementComplement/BalancedAvailability, as well as the
@@ -262,4 +262,4 @@ the host whole, binding and Interface; its persistence is host persistence plus 
 StationaryNecessity persistence of each attached part. `stationary_pillars` gives Capacity and
 Toll only; `total_demand_le_capacity` adds disjoint stationary work/intakes once. It does not
 redefine the nested rules, permit hidden shared capacity or change the host's label reference.
-KA's `NodeLaws.withReference` instantiates the stationary account with the canonical VacuumCell.
+ParticleAction's `NodeLaws.withReference` instantiates the stationary account with the canonical VacuumCell.

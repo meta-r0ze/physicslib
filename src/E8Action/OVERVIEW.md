@@ -23,19 +23,19 @@ still holds for carrier permutations, but it does not exclude this spin action.
 | Actual aligned roots | ParticleSubstrate `AlignedRootWalk.order_complete`, `same_orbit_iff`, `invariant_rates_iff` | Gplus has three orbits of sizes 6, 6, 12. Invariant rates are three real scalars. |
 | Clock alignment | `ClockAlignment`, `AlignedSectors`, `ClockPlaneProjection` | Clock-plane projection and the aligned D4 sector basis. Physical sector selection remains open. |
 | Coefficient family | `AlignedWalk.seed_stabilizer`; ParticleSubstrate `AlignedRootWalk.three_seed_formula` | For a supplied unitary carrier representation, three seed matrices determine the family. Each must satisfy its stabilizer commutants, nilpotence and normalization. This is not three unconstrained matrices. |
-| Vector-action obstruction and resolution | EP `WalkCovariance.no_fixed_root_clifford`; `WalkSpinTransport.fixed_root_resolved` | The old vector permutation still fails. The spacetime spin lift of that internal reflection is scalar, so it commutes with every link. |
+| Vector-action obstruction and resolution | ParticleAction `WalkCovariance.no_fixed_root_clifford`; `WalkSpinTransport.fixed_root_resolved` | The old vector permutation still fails. The spacetime spin lift of that internal reflection is scalar, so it commutes with every link. |
 | Pin reflection | `PinAction.reflection_unitary`, `fixes_beta`, `reflects_alpha` | Ordinary conjugation uses beta*gamma*alpha(n), the chirality-corrected graded Pin reflection. Matrices and orientation come from the existing Hamiltonian. |
 | Clock-group lift | ParticleSubstrate `AlignedSpinLift.generator_implements`, `reversal_implements`, `exists_implementer`, `projective_mul` | All seven positive Weyl generators and the reversing word have unitary spin implementers. Their group relations hold up to a scalar unit phase. This is a pullback of the spacetime action, not a faithful Pin(8) construction. |
 | Complete coefficient parameters | `SpinRootFamily.fromSeeds`, `full_family`, `seed_parameters_injective` | Three two-wall seed matrices, each fixed by its actual spin stabilizer and subject to nilpotence and projector support. Transport constructs every member and recovery proves completeness. |
 | Full line-stabilizer constraint | `ReversalCompatible`, `full_clock_covariance`, `full_clock_spin_covariance`, `reversal_seed_classification`, `reversal_rates` | Add 24 linear reversal equations. Forward and backward scalar rates agree; the silent rate stays free. `wallFamily_reversal` proves this subfamily is nonempty. |
-| Native amplitude transport | EP `WalkSpinTransport.carrierLift_unitary`, `carrierLift_intertwining` | The existing odd-carrier isometry transports the spin action, with identity on its complement. This is not equality to a classical label permutation. |
+| Native amplitude transport | ParticleAction `WalkSpinTransport.carrierLift_unitary`, `carrierLift_intertwining` | The existing odd-carrier isometry transports the spin action, with identity on its complement. This is not equality to a classical label permutation. |
 | Whole family and its rest matrix | `RootLinkSymbol.symbol_unitary`, `rest_formula`; `SpinRootFamily.rest_matrix`, `symbol_reverse` | Every projector-supported member is unitary. Its rest matrix is the explicit palindromic product of identity-completed cubic rotations and the supplied on-site path. General seeds need not share a rest involution. |
 | Explicit nonempty member | `SpinRootFamily.wallFamily`, `wall_rest`, `rate_sum` | The existing two-wall multiplicity admits a common transfer link. With identity on-site factor its rest rotation angle is t*(6*aF+6*aB+12*aS). This is a member, not a selected particle or Dirac kinetic law. |
-| Spin rotation and tick return | EP `WalkSpinTransport.vector_rotation_word`, `spin_rotation_word`, `spin_rotation_twice`; `SpinRootFamily.wall_zero_rates` | The specified rotation loop closes on vectors and gives minus identity on spinors. Twice gives plus identity. No theorem maps that loop to 43 ticks; zero-rate ticks disprove a universal doubled-period rule. |
+| Spin rotation and tick return | ParticleAction `WalkSpinTransport.vector_rotation_word`, `spin_rotation_word`, `spin_rotation_twice`; `SpinRootFamily.wall_zero_rates` | The specified rotation loop closes on vectors and gives minus identity on spinors. Twice gives plus identity. No theorem maps that loop to 43 ticks; zero-rate ticks disprove a universal doubled-period rule. |
 | Generation | ParticleSubstrate `AlignedRootWalk.walk_preserves_generation` | Every factor and the on-site coin preserve the actual glue-key projectors on an even periodic root lattice. |
 | Equal sector spectra | `AlignedRootWalk.unitary_sector_intertwiner`, `homogeneous_sector_charpoly` | Common homogeneous links, coin, rates and periodic domain give unitary-equivalent sectors. Different boundary or reference restrictions are outside this theorem. |
-| Payload charge | EP `WalkCharge.charge_blocks`, `free_links`, `wall_charge_iff` | Charge is the canonical rational channel charge. Both directed links commute exactly when every nonzero link joins equal charges. |
-| Charged link counterexample | EP `WalkCharge.charged_entry_obstruction` | A lone neutrino/electron matrix entry violates the charge commutator. No compensating charged boson state is added here. |
+| Payload charge | ParticleAction `WalkCharge.charge_blocks`, `free_links`, `wall_charge_iff` | Charge is the canonical rational channel charge. Both directed links commute exactly when every nonzero link joins equal charges. |
+| Charged link counterexample | ParticleAction `WalkCharge.charged_entry_obstruction` | A lone neutrino/electron matrix entry violates the charge commutator. No compensating charged boson state is added here. |
 | Root Fourier symbol | `AlignedRootWalk.hop_plane`, `step_plane` | A supplied lattice character gives chi(r)c + chi(-r)c-adjoint, then its completed cubic rotation. A physical clock-slice reduction remains open. |
 | Rest matrix | `AlignedRestPhase.rest_symbol_for_coin`, `detuned_rest_eigenphase` | In the Clifford-symbol family, symmetric beta compensation leaves the supplied central evolution exactly. At detuning delta its rest energies are the existing signed Hamiltonian branches. |
 | Relative rest phase | `relative_eigenphase`, `line_phase_bound` | The principal magnitude is arccos(cos(t(E-Evac))). Its period sum is at most pi*Delta. The physical Evac and excitation sector remain inputs. |
@@ -66,13 +66,13 @@ operators; they add no physical generator, species law or measured input.
 | Confined carrier | Open cube, 27 sites times eight components | `ConfinedWalk.cube_axisStep_unitary`, `ConfinedCarrier.twoSlice_hermitian` | Full 216-dimensional spectrum still needs its numerical certificate. |
 | Chirality flip | Wilson part `-(r/2) beta`; kinetic part preserves chirality | `CarrierFlip.hop_split`, `keep_commutes`, `flip_anticommutes` | Neither r nor an attempt rate is a derived species table. |
 | Two-wall rest branches | `WallDispersion.Hy`, with detuning delta and link y | `two_dirac_particles`, `branch_gap_squares` | Spectrum is explicit for supplied inputs. |
-| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | ParticleSubstrate `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
 | Aligned-root weights | Six forward, six backward, twelve silent spacetime roots | ParticleSubstrate `ClockTickWeights.forward_one_orbit`, `backward_one_orbit`; `ClockAlignment` | The weighted root word is the tick (`RootTick`). |
 | Euclidean measure and transfer gaps | Link configurations / distinction-substrate histories | `LatticeGibbs.gibbs_isProbability`; `MassGap.SlabGap.slab_gap_explicit` | Not the free fermion walk or its particle spectrum. |
 
 | Rest-phase question | Exact statement | Lean entry point / limit |
 | --- | --- | --- |
-| Restored two-stream algebra | `cos E = cos(x/2) cos k`; characteristic roots `exp(i x/2) exp(±i E)` | `TwoStreamDispersion.M_trace`, `M_det`, `M_eigenvalue_plus`, `M_eigenvalue_minus`. Restored from the retired EP algebra, upstream. |
+| Restored two-stream algebra | `cos E = cos(x/2) cos k`; characteristic roots `exp(i x/2) exp(±i E)` | `TwoStreamDispersion.M_trace`, `M_det`, `M_eigenvalue_plus`, `M_eigenvalue_minus`. Restored from the retired ParticleAction algebra, upstream. |
 | Same local coin | `compare(phase x) = exp(i x/2) rotation(flip,-x/2)` | `encounter_rotation`. This is not an identification with the full eight-component split. |
 | Centred rest phase | `E0 = arccos(cos theta)`; `E0 = theta` on `[0,pi]` | `rest_phase_eq`, `rest_dispersion`; on the old half-range, `rest_from_amplitude` gives `E0=arcsin(a)`. The scalar phase is removed explicitly. |
 | Principal maximum | `43 E0 ≤ pi*43 = capacityTerm baseline`, with equality at theta = pi | `principal_period_max`. A phase-branch bound, not a Hamiltonian energy ceiling. |
@@ -83,7 +83,7 @@ operators; they add no physical generator, species law or measured input.
 | Classical occupancy | Mean cost of the integer zero/one-event footprints is p; N-step expected reversals are Np | `mean_event_cost`, `classical_flip_weight`, `classical_turns`. No fractional event field or residual is introduced. |
 | Classical Kac limit | `0 ≤ N r-N p ≤ N*2p^2/(1-2p)` for `0 ≤ p < 1/2`; `r/p -> 1` | `frame_kac_error`, `classical_kac_ratio`. This is the lazy-transfer/centred-phase link, not a Born-history identity. |
 | Exact conserved energy | At each fixed momentum, the exact exponential preserves the Wilson Hamiltonian quadratic form | `exact_generator_commutes`, `exact_energy_conserved`. Not a conservation claim for the same Hamiltonian under a finite split tick. |
-| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | ParticleSubstrate `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
 | Electron unit | A nonzero reference divided by itself is one | `unit_normalization`; `SignedSpectrum.origin_charpoly` gives the fixed undetuned origin energies 0 and ±1, so its positive reference gap is 1. This does not identify the electron sector. Free detuning has arbitrarily small positive gaps and no finite ceiling (`arbitrarily_small_positive_gap`, `unbounded_detuning_gap`). |
 
 No existing theorem identifies all of the two-stream block, the full aligned
@@ -102,7 +102,7 @@ selection; it is not by itself a physical species law for the amplitude walk.
 
 `GeneratorConstraints` is an algebraic envelope. It is not a selected native
 update. It keeps the tower direction: E8Action imports no E8Constants,
-ParticleSubstrate transport or EP geometry. The downstream
+ParticleSubstrate transport or ParticleAction geometry. The downstream
 `GeneratorConstraintBoundary` certifies the existing aligned roots and key
 readout for this interface. It does not supply a physical symmetry frame.
 
@@ -119,7 +119,7 @@ readout for this interface. It does not supply a physical symmetry frame.
 
 At fixed breaker relations the three coefficient arrays may differ. Closure
 can restrict their matrices through rho, but the joint fixed-ray stabilizer
-does not permute the three generation keys (EP `reference_ray_fixes_generations`).
+does not permute the three generation keys (ParticleAction `reference_ray_fixes_generations`).
 No theorem supplies the amplitudes, their relative sizes or an ordering.
 The homogeneous matrix conditions admit zero and real rescaling
 (`zero_admissible`, `scale_admissible`). A nonzero current, required occupied
@@ -218,7 +218,7 @@ E8Action supplies operator spectra and rest-energy branches. It identifies no ph
 - `ParticleAction.GappedGluedCrossing` checks the gapped link on the
   glued protocol register. Its equal-class factor swap and amplitude parity
   give the support of `WallExchange.back` and preserve the transported signed
-  label. The directed link has zero direct light-to-light block. See the EP
+  label. The directed link has zero direct light-to-light block. See the ParticleAction
   overview for the vacancy projection and the induced Schur mass.
 - Cross-folder calibration checks: `E8Constants.FlavorDressing` and `PMFlavor.DressingEvent` concern reference-outlet dressing under their event/readout premises; identifying that loss with wall leakage is an additional construction. `AmplitudeTrace` already supplies the spin-sum/trace algebra and `WeakVertex` the supplied vertex's contact limit and kernel bases; connecting native external modes and their measured current to these objects remains upstream work.
 - `NativeWallOffset.generator_split` embeds the existing lazy-event generator on one wall and retains the exact scalar offset `gap(p)/2` on that wall. On nonempty walls a nonzero offset is unequal to every global scalar shift (`global_shift_iff`). It commutes with an arbitrary Hermitian coupled block exactly when the offset coefficient or crossing link vanishes (`offset_commutes_iff`). With `p < 1/2` and `p ≠ 0`, adding the lazy generator differs from adding only its flip part by every possible global energy shift (`coupled_generators_differ`). These are generator statements; a wall-dependent time-dependent frame would also transform the crossing. The remaining physical event identification is tracked under other-wall detuning.
@@ -268,7 +268,7 @@ E8Action supplies operator spectra and rest-energy branches. It identifies no ph
 - `PersistenceSelections` settles three admitted choices by pillars already used in the library. (1) Toll/Economy: holding a spectator port at a host potential is priced maintenance, so the unique cheapest boundary is zero load (`free_boundary_selected`), giving the equal-leg series admittance α/2 (`free_boundary_equal`); its identification with a Hamiltonian carrier ratio remains open. (2) Economy with the squared-energy price: the lazy `β` event's wall offset has positive price on every state with weight on its wall (`offset_price_pos`), the coherent paired-root and class-blind programs have none (`no_offset_price`), so the flip is the coherent event and the light masses are the wire's singular values. (3) Margin then Economy: a reference survives independent class phases exactly when every exchange column on its support vanishes (`robust_iff`); support on two or more classes touches every exchange (`two_classes_touch_all`), one class spares the opposite one (`one_class_spares_one`), under the stated Economy reading that each additional routed native exchange has positive cost, the cheapest robust reference occupies one class. The three formal support/robustness statements do not themselves define that candidate price or minimizer.
 - Earlier class-record maintenance and finite class-pair schedule candidates were removed; details remain in git history. The reference-support selection is in `PersistenceSelections` (3). These retired candidates are not open tasks.
 - `VectorEvenFrame` constructs all four normalized antipodal-pair sums of the eight actual vector-class carriers. `isometry`, `projector` and `range_iff_even` identify the complete even sector, while `odd_orthogonal` separates it from the carrier-coordinate contrasts. `axis_orbits` gives the singleton reference axis and the three other axes under coordinate permutations fixing it. `root_word` and `write_marker` certify explicit existing D4 simple-root words that move the reference-axis marker to each pair marker; their lengths are not minimum prices. `bank_even` retains the internal record-bank parity statement. No physical wall Hamiltonian is identified on these carrier coordinates. This supplies a carrier record space, not an independent protocol factor inside each generation.
-- The earlier protocol-register calculations in `tools/register_candidates_check.py` are internal-coordinate diagnostics. They do not supply a physical Dirac placement or an admitted event price. The canonical spin/type/generation factors are in KA `TypedModes`.
+- The earlier protocol-register calculations in `tools/register_candidates_check.py` are internal-coordinate diagnostics. They do not supply a physical Dirac placement or an admitted event price. The canonical spin/type/generation factors are in ParticleSubstrate `TypedModes`.
 - **The reference's class (numerical, `tools/reference_class_check.py`).** With each native class exchange kept (the common scalar of `uniform_hop`) or suppressed, the stationary references are one class (the opposite exchange kept), an antisymmetric two-class combination (the two exchanges into the third class kept), or anything with no exchange. The numerical two-class test gives two heavy generations and makes the transfer through the reference's class the node one. The selection of one class is `PersistenceSelections` (3).
 - `ConfinedAxialCurrent`: the weak vertex reads the axial current `J^μ Γ` (`vertex_split`), and its spatial part is the on-site spin, `αⱼ Γ = Σⱼ` (`alpha_gamma`, `axial_is_spin`), with `Γ` on both walls. The slice sign `diag(1, −1)` is not the charged chirality (`slice_not_chirality`), so its conserved link current is not the weak axial current. Numerically (`tools/slice_axial.py`) the confined spin-up carrier has weak axial charge `⟨Σ_z⟩ = 0.826, 0.759, 0.717, 0.692` on `n = 3…6` cubes (toward about `0.65`), while the slice current reads `0.22–0.45`. The pion source is the same operator through its divergence.
 
@@ -309,7 +309,7 @@ Hermitian `H`, unitary transport of a normalized `φ`, with two-branch response
 | Finite reference protocol | `RecordTransport`, `WalkRecordTransport`, `WalkReferenceCoupling`, `WalkReferenceProtocol`, `WalkReferenceCycle`, `RootWalkEncoding`, `RootCarrierWalk`, `RootCarrierCycle` | Exact FIFO retention, sharp finite-memory horizon, coupling and full reference walk. No irreversible erasure or free fresh records inferred. |
 | Native states and sources | `RootReferencePreparation`, `ReferenceSourceBoundary`, `NativeCarrierProtocol`, `NativeCarrierState`, `NativeReferenceBackground`, `FullCarrierIdentification` | Known-seed conversion; reversible native configurations and one-hot amplitude lift; stationary reference classification and conditional minimization; obstructions to full-space root/Clifford identifications. |
 | Continuing record supply | `RecordSupply`, `HomogeneousRouting`, `OpenReferenceFlow`, `PrimitiveRecordBoundary` | Disturbances exported into records; for the specified routing/clean-record contract, exact maintenance forever iff the backward orbit is open; finite substrates return. Homogeneous routings are translations **under an explicit homogeneity hypothesis**. |
-| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | ParticleSubstrate `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
 | Full-label observation and locality | `StateIdentification`, `LocalIsometricDynamics`, `ExponentialLocality`, `NativeLocalityBoundary` | Exact observation and two full-label completions. The directional-exponential choice has tails; the on-site isometric/identity-complement choice is unitary with the original finite stencil, all-state readout and no added labels. Primitive admission/prices remain open. |
 | Fermion spectrum and split | `Dirac`, `DomainWall`, `DetuningGap`, `DomainWallSpectrum`, `ConfinedCarrier`, `ConfinedWalk`, `ConcreteFermion`, `ConcreteSpectrum`, `SignedSpectrum`, `EnergyCounts`, `WallDispersion`, `DiracEnergy`, `WallSeesaw`, `WallExchange` | Supplied two-wall Hamiltonian, signed branches, positive-state existence, link-dependent seesaw. Representation, link and occupied branches are not selected by these spectrum modules; statistics is a separate premise (`CarrierStatistics`: exchange sign under the exchange-as-relative-turn reading). |
 | Controlled propagation | `LocalUnitary`, `SplitUpdate`, `WallCoin`, `SpatialContinuum`, `ReferenceWalkParity` | Local unitary factors, the on-site wall algebra and branch dispersion. The tick is the aligned-root word (ParticleSubstrate `RootTick.root_tick_exp`). Physical clock calibration and full field/interacting limits remain open. |
@@ -336,7 +336,7 @@ directory holds the E8 instances. Open work: TODO.
 | `WallDrives`, `MovingRecord` | record | In motion the walls are driven `+-epsilon` (`opposite_drives`), joined by the light mass `m`; `movingProtocol` coherent iff `m != 0`; `lightRecord` (eigenmode of `[[epsilon, m], [m, -epsilon]]`), `lightRecord_six_pillars`; `null_mode_decoheres` (zero light mass cannot persist in motion). |
 | `PersistingSelection` | record | Over persisting (non-stationary) options the energy price has no minimum (`no_persisting_minimum`); with a floor the floor options are selected (`floor_selects`): the lightest moving mass is a floor (`PersistenceMechanics.FloorSelection`). |
 | `HandoffUpdate` | composite whole | One joint update per tick keeps `a` on the parent and hands `b` to a fresh channel slot, `|a|^2 + |b|^2 = 1`. The weight is conserved (`weight_conserved`); the parent's weight is `|a|^(2n)`, and with `|a|^2 = exp(-c)` it is the decay law's survival `exp(-c n)` (`whole_survival`); every `c >= 0` has such a split (`ofCost`); a width `Gamma` gives `c = Gamma/Delta` (`ofWidth_survival`); with no open channel the whole keeps its weight (`closed_persists`: the proton). The whole's record is the parent component; `c` is the channel's (Decay `MuonDecay.tickCost`). |
-| `VacuumCell` | stationary record | The vacuum cell (`PersistenceMechanics.StationaryNecessity`): lines of intake `pi` per tick, demand per tick, Toll the physical tick (`ClockScale.recordTick`). `persists_iff` (persists iff demand fits the lines), `reference_persists` (zero-mode background), `service_persists`. Line count: the payload needs one line per channel, sixteen (a line keeps its internal label, KA `RecordLabels.species_conserved`; Constants `BalancedAvailability.vacuum_cell_serves`); the gauge service two, the least that persists (Constants `VacuumCellService.gauge_lines_least`). |
+| `VacuumCell` | stationary record | The vacuum cell (`PersistenceMechanics.StationaryNecessity`): lines of intake `pi` per tick, demand per tick, Toll the physical tick (`ClockScale.recordTick`). `persists_iff` (persists iff demand fits the lines), `reference_persists` (zero-mode background), `service_persists`. Line count: the payload needs one line per channel, sixteen (a line keeps its internal label, ParticleSubstrate `RecordLabels.species_conserved`; Constants `BalancedAvailability.vacuum_cell_serves`); the gauge service two, the least that persists (Constants `VacuumCellService.gauge_lines_least`). |
 
 **Pillars of the record at rest and in motion** (`restRecord`, `lightRecord`):
 
@@ -345,7 +345,7 @@ directory holds the E8 instances. Open work: TODO.
 | Toll | one tick per update, `tollFloor = 1` | forced (discrete update) |
 | Governor | feedback is the amplitude norm, conserved by the unitary update | derived (`nsq_phase`, `split_update_governor`) |
 | Protocol | two walls as a `UnitaryProtocol`; coupling the hop at rest (gapped branch), the light mass in motion | derived (`restProtocol_coherent`, `movingProtocol_coherent`; necessity `unitary_protocol_necessary`) |
-| Capacity | demand the eigenphase per tick (derived from the update); intake the line budget `pi` per tick | demand derived; the budget `pi` is the readout's principal range (`principal_range`; KA `SectorPillarsCPG.lineIntake`, `AlignedRestPhase.line_phase_bound`); one mode record is one line, which holds at most `pi Delta` electron masses at the forced tick (`single_line_iff`, `tick_forced`); heavier objects span more lines (`LineCount`) |
+| Capacity | demand the eigenphase per tick (derived from the update); intake the line budget `pi` per tick | demand derived; the budget `pi` is the readout's principal range (`principal_range`; ParticleSubstrate `SectorPillarsCPG.lineIntake`, `AlignedRestPhase.line_phase_bound`); one mode record is one line, which holds at most `pi Delta` electron masses at the forced tick (`single_line_iff`, `tick_forced`); heavier objects span more lines (`LineCount`) |
 | Map | reference phase held; drift `theta` per tick from the update; tolerance `pi` (principal branch, the same `pi` as Capacity's intake) | drift derived; the gain bound `theta <= mapGain * pi` derived (`map_gain_covers`, `PillarNecessity.drift_le_gain_bound`); tolerance `pi` derived from the readout (`ModeRecord.principal_range`: the flag `sin^2(x/2)` tells phases apart exactly on `[0, pi]`); `mapGain = 1` is one admissible gain |
 | Margin | displacement from the site; viable the interior of the positions read as the record's site | derived: every site readout that respects lattice translation and reflection (Closure) and reads a site from one cell has the viable cell `(-1/2, 1/2)` (`SiteReadout.site_cell`); `round` is one (`viable_is_site_cell`) |
 
@@ -355,21 +355,21 @@ OVERVIEW, "Six terms"). `Execution/DefectPrice` holds the bridge theorems. Term 
 
 | Pillar | Price per cycle (E8Substrate) | Record (here) | Relation |
 | --- | --- | --- | --- |
-| Capacity | `pi Delta`: the largest causal boundary, one transition per boundary edge (`CapacityBarbier.capacity_is_max`) | intake `pi` per tick, `pi Delta` per refresh (KA `LineCount.line_maximum_in_events`, `ModeRecord.single_line_iff`) | **the same number two ways** (`DefectPrice.capacity_two_ways`); a minimal defect saturates one line |
-| Map | `chi` closures of the boundary per cycle (`Descartes.descartes`) | reference held, drift corrected (`map_gain_covers`) | the defect's closures; the lepton rows carry `-chi`, an owned boundary's shared references (FC) |
-| Margin | one configuration among description, local tree and cone (`PersistenceCounts.causal_cone_card`) | robust distance to the site cell (`viable_is_site_cell`) | the cone `Delta^2` is shared with the nucleon base (HadronSubstrate `NucleonBase`) and FC's margin at provision `Delta` |
-| Governor | `chi/Delta` per slot, removed (`ImpedanceTerms.governor_uniform`) | feedback bounded (conserved norm) | the defect's turning credit per slot; HadronSubstrate `TollGovernor.governorPerSlot` |
-| Toll | the probability a transition preserves the defect (`PersistenceEvents.toll_persistence`) | a positive tick floor (`ClockScale.recordTick`) | two factors of one price `c₀ f`: System 2's term is `f`; the record's floor is a per-transition duration, read as `c₀` (a reading; `DefectPrice`); `f` from the record: KA `VertexTicks.toll_from_update` (the keeping filter is the record's valid returns under its refresh) and `record_protocol` (`1/167`) |
+| Capacity | `pi Delta`: the largest causal boundary, one transition per boundary edge (`CapacityBarbier.capacity_is_max`) | intake `pi` per tick, `pi Delta` per refresh (ParticleSubstrate `LineCount.line_maximum_in_events`, `ModeRecord.single_line_iff`) | **the same number two ways** (`DefectPrice.capacity_two_ways`); a minimal defect saturates one line |
+| Map | `chi` closures of the boundary per cycle (`Descartes.descartes`) | reference held, drift corrected (`map_gain_covers`) | the defect's closures; the lepton rows carry `-chi`, an owned boundary's shared references (ParticleConstants) |
+| Margin | one configuration among description, local tree and cone (`PersistenceCounts.causal_cone_card`) | robust distance to the site cell (`viable_is_site_cell`) | the cone `Delta^2` is shared with the nucleon base (HadronSubstrate `NucleonBase`) and the ParticleConstants margin at provision `Delta` |
+| Governor | `chi/Delta` per slot, removed (`ImpedanceTerms.governor_uniform`) | feedback bounded (conserved norm) | the defect's turning credit per slot; HadronConstants `TollGovernor.governorPerSlot` |
+| Toll | the probability a transition preserves the defect (`PersistenceEvents.toll_persistence`) | a positive tick floor (`ClockScale.recordTick`) | two factors of one price `c₀ f`: System 2's term is `f`; the record's floor is a per-transition duration, read as `c₀` (a reading; `DefectPrice`); `f` from the record: ParticleSubstrate `VertexTicks.toll_from_update` (the keeping filter is the record's valid returns under its refresh) and `record_protocol` (`1/167`) |
 | Protocol | the coordinated successor among `R_M - sigma` addresses, removed (`PersistenceEvents.protocol_persistence`) | coherent exchange between the walls (`UnitaryProtocol`) | same split: the record's Protocol must be present (its update is a function, one successor); System 2 prices how often that successor is the coordinated one (`1/167`, removed) |
 
 ## Shared state/controller and register layer
 
-The native machine files are in [E8Action/Machine](../ParticleSubstrate/OVERVIEW.md#node-registration-records-and-decay).
+The native machine files are in [E8Action/Machine](../E8Action/Machine.lean).
 They share the E8Action build layer. The downstream
 [transport library](../ParticleSubstrate/OVERVIEW.md) owns the node handoff and its
 record lifecycle.
 
-The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
+The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 
 `IndependentRegisters`, `TensorObservation`, `RegisterPrograms` construct two
 disjoint Boolean register banks with exact tensor/composed readout;
@@ -391,7 +391,7 @@ its branch and the packet’s electric charge for the controlled kick.
 The forward/reverse six-root activity ledger and the closed clock’s
 idle and excursion witnesses are checked there too.
 The application and its hypercharge record exclusion are in
-[ParticleAction](../ParticleSubstrate/OVERVIEW.md#node-registration-records-and-decay).
+[ParticleAction](../ParticleAction/OVERVIEW.md#node).
 
 `PersistenceSelection`, `PersistentBackground`, `CompletionSelection` give
 family-restricted selection with the real admissible family; `ReversibleStationarity`
@@ -659,7 +659,7 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
   marginal encoding bounds, not independence of overlapping pair records; a line per level is
   reserved capacity, while `flipPrice` retains the unproved product occupation reading;
   `baryon_flip` 3 lines, `meson_flip` 9, `delta_minus_nucleon_lines` `9/2`; hadron rows in
-  HadronSubstrate `SpinFlip`). FC-row drift/line-count candidates fail the meson and baryon
+  HadronSubstrate `SpinFlip`). ParticleConstants-row drift/line-count candidates fail the meson and baryon
   comparisons (`tools/spin_level_occupancy.py`); the orientation demand and service law are missing.
   `PairSpin.alignedPairs` is the canonical triplet-projector sum; its sharp value does not
   construct classical pair records or disjoint service requests.
@@ -763,7 +763,7 @@ the existing covariant root family without a further directed-pair action.
 | SectorBudget | `energy`, `lattice_time_dilation`, `rate_antitone_central`, `principal_zone_counterexample`, `sector_cKf`, `sector_response_budget` | Existing two-stream dispersion and explicit billing/response premises. ParticleAction supplies only its clock-capacity instance. |
 | WallRest | `hamiltonian_covariant`, `domainLink`, `directed_projector`, `directed_rank`, `light_eigenvalue`, `directed_generator`, `directed_seesaw_bounds` | Reuses DomainWallSpectrum, DetuningGap, WallDispersion and WallSeesaw; no E8 seeds, physical detuning or flavor link is selected. |
 
-KA imports these results. Its remaining wall theorems instantiate the actual
+ParticleSubstrate imports these results. Its remaining wall theorems instantiate the actual
 E8 spin cover, root stabilizers and orbit rates; they do not duplicate the
 mass spectrum. Its directed-root covariance obstruction remains open input
 to a physical sector, not an assumption removed by this source reorganization.
@@ -804,7 +804,7 @@ read-count selection theorem.
 
 | Interface | Content | Scope |
 | --- | --- | --- |
-| KA `Values.lightPlusTraceQ`, `lightPlusProductQ`, `lightReverseTraceQ`, `lightReverseProductSqQ` | Exact rational evaluations of the proved invariant formulas. `light_invariants_degree` certifies their interpolation degree. | No fitted ratio or measured input is in these values. |
+| ParticleSubstrate `Values.lightPlusTraceQ`, `lightPlusProductQ`, `lightReverseTraceQ`, `lightReverseProductSqQ` | Exact rational evaluations of the proved invariant formulas. `light_invariants_degree` certifies their interpolation degree. | No fitted ratio or measured input is in these values. |
 | [light-spectrum inverse diagnostic](../../tools/diagnostics/light_spectrum/LightSpectrumComparison.md) | Per-type inverse ratios, both orientations, reciprocal forward branches and the conditional shared-flip comparison. | Comparison only. Cross-sector interpretation needs common scale, scheme, mass conversion and crossing normalization. Carrier ratios and per-type orientation remain open. |
 
 ## Carrier ratio and reference accounts
@@ -813,7 +813,7 @@ E8Action `CarrierRatio.economy_ratio` gives t cubed equal to the heavy/small car
 magnitude ratio; `economy_real_ratio` gives K/k under nonnegative-real K. The
 forward ratio has reciprocal branches (`reciprocal_spectrum_ratio`). The reversed
 operator does not share this identity (`reverse_reciprocal_invariants_differ`).
-The [KA inventory](../ParticleSubstrate/OVERVIEW.md#carrier-ratio-what-the-tree-supplies)
+The [ParticleSubstrate inventory](../ParticleSubstrate/OVERVIEW.md#carrier-ratio-what-the-tree-supplies)
 lists supplied amplitudes, coordinate counts, and boundary-conditioned admittances.
 None selects the physical carrier ratio without a class/wall-resolved event and
 clock map. (The Koide premise module was retired; git history.)
@@ -829,7 +829,7 @@ clock map. (The Koide premise module was retired; git history.)
 
 ## Shared node lemmas
 
-`NodeElimination` and `ReferenceRouting` are in E8Action, so downstream KA can
+`NodeElimination` and `ReferenceRouting` are in E8Action, so downstream ParticleSubstrate can
 use them without importing PMFlavor. `NodeElimination` proves the scalar Schur and
 leg identities; `ReferenceRouting` proves reference-class incidence.
 `NodeAmplitude` and `KronReduction` already own the generic equal-leg/Kron
@@ -870,12 +870,12 @@ Generic wall, Schur and response algebra stays here.
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Key-parametric identity/encoding and generic wall, Schur, response and spectrum algebra | E8Substrate.GenerationKeys; Channels | KA and E8Constants for algebra; FC for mass readings; PMFlavor for currents | Check the generic input hypotheses. Do not add a clock/key/family premise here. |
+| Key-parametric identity/encoding and generic wall, Schur, response and spectrum algebra | E8Substrate.GenerationKeys; Channels | ParticleSubstrate and E8Constants for algebra; ParticleConstants for mass readings; PMFlavor for currents | Check the generic input hypotheses. Do not add a clock/key/family premise here. |
 
 Generic `LightSpectrum` and `CarrierRatio` are here. They take symbolic
-coefficients, not clock keys or family names. FC supplies generation mass
-readings; KA and EP consume the generic bounds without an upward import.
-Modules that stay here because KA, E8Constants or EP import them: Generations,
+coefficients, not clock keys or family names. ParticleConstants supplies generation mass
+readings; ParticleSubstrate and ParticleAction consume the generic bounds without an upward import.
+Modules that stay here because ParticleSubstrate, E8Constants or ParticleAction import them: Generations,
 GenerationEncoding, GenerationLabel, GenerationSector, GenerationWalls,
 GenerationOrientation, GenerationParity, GenerationHistory (identity and encoding);
 InterWallDiagonal, CyclicSeesaw, CompositeSchur, LightLeakage,

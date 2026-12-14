@@ -22,9 +22,9 @@ readout. The physical ownership and common currency of those demands have to be 
 also no field deriving the whole's update/readout from the part tuple and binding or identifying
 their physical clocks. A scalar phase partition does not fill that missing dynamical link.
 
-FC's support tier "line" is distinct from one principal-phase line. Under the additional
-identification theta = FC row / Delta, the strange, charm and bottom rows exceed one line.
-FC `ReadoutScale` preserves common-scale colour ratios; colour isolation does not prove that
+The support tier in ParticleConstants, "line", is distinct from one principal-phase line. Under the additional
+identification theta = ParticleConstants row / Delta, the strange, charm and bottom rows exceed one line.
+ParticleConstants `ReadoutScale` preserves common-scale colour ratios; colour isolation does not prove that
 constituent work vanishes or that an external probe must read M/3.
 
 ## Nucleon whole: pillar and operational-action map
@@ -67,7 +67,7 @@ price, fixed-work surplus-undercutting family and reserve/debt identification ar
 for this hadron. A finite no-spill conserved store is an alternative unproved premise.
 Minimizing spent action under an upper budget does not fill capacity. TODO items 1 and 2
 therefore need the actual whole update and joint restoration service before occupation can
-be selected. No mass changes, pi0 extension or KA pillar table follow from this pass.
+be selected. No mass changes, pi0 extension or ParticleSubstrate pillar table follow from this pass.
 
 ## Corrected phase allocations
 

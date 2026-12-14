@@ -67,7 +67,7 @@ Layers: `DecayInstantiation` is transitions (`TransitionExecution`; Decay `MuonT
   standard volume coefficient as a hint, is about 0.72 rad per nucleon.
   Candidate source tested: the nucleon's unfilled line. A nucleon holds 14 whole lines against
   overhead `Δ` (`NucleonInterface.nucleon_binding_capacity`), spare `14π − Δ = 0.982` rad per tick;
-  minus its quark demands (FC `upRow = D`, `downRow = 4π − D`; `θ = m/Δ`): proton 0.597, neutron
+  minus its quark demands (ParticleConstants `upRow = D`, `downRow = 4π − D`; `θ = m/Δ`): proton 0.597, neutron
   0.491, mean 0.544. That is below the bulk 0.72, so the unfilled line alone cannot pay the bulk
   binding. Open: the source of the rest (a bound nucleon's lines may change; the interface's own
   capacity; the two parts of a link), then the surface deficit (`NuclearPacking3D` open links) and

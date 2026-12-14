@@ -135,8 +135,8 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 
 Names reused with a different meaning in another library are local helpers, not competing
 definitions. Examples: `E8Substrate.Channels.channelCapacity = 8` (per glue class) vs
-`E8Values.nu = 16`; `E8Constants.Partition.strongCoupling` (the coupling formula) vs EP
-`CarrierAmplitude.strongCharge` (`g_s`); FC `Corrections.weakWidth` (two-body weak width law) vs
+`E8Values.nu = 16`; `E8Constants.Partition.strongCoupling` (the coupling formula) vs ParticleAction
+`CarrierAmplitude.strongCharge` (`g_s`); ParticleConstants `Corrections.weakWidth` (two-body weak width law) vs
 Decay `MassScaling.contactWidth` (`G^2 m^5` scaling).
 
 ## Finding things

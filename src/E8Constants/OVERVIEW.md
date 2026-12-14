@@ -8,7 +8,7 @@ The electron Yukawa is a comparison label, not a premise, and is not scored.
 
 ## Carrier axes in the aligned typed model
 
-The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
+The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 
 ## Entry points
 
@@ -43,7 +43,7 @@ the upstream APIs. The nonnegative queue form and absolute-backlog form agree
 | Electric charge | `Hypercharge.electric` | Read B − L from the axis and isospin from the sign. Add half the axis value to the isospin. |
 | Packet hypercharge | `RequirementTable.packetHypercharge` with `CarrierRepresentation.carrierStandard` | The left wall reads the axis. The right wall adds the signed link charge. `PacketGaugeActions.hyperchargeOperator` and `ChannelOccupancy.hyperchargeThirds` use the same table. |
 | Conjugate hypercharge | `Hypercharge.conjugate` | Reverse the sign of the entries and exchange the labels in the right-wall pairs. |
-| Wall gap | `LinkGapLaw.gapA`, `gapB` | Read a detuning gap in cutoff units (the wall/wire mechanism, mixing only; masses are FC rows, `kappa = 1`, FC `RowRecord.row_kappa`). |
+| Wall gap | `LinkGapLaw.gapA`, `gapB` | Read a detuning gap in cutoff units (the wall/wire mechanism, mixing only; masses are ParticleConstants rows, `kappa = 1`, ParticleConstants `RowRecord.row_kappa`). |
 | Running thresholds | `StrongRunning.three_flavors_inflate` | Thresholds enter as positive log intervals; colour counts have no absolute scale-free value (`ParticleConstants.ReadoutScale`). The `α_s^(3)(m_τ)` flow and the thresholds from the rows at `μ*` are in `HadronConstants.StrongDressing`. |
 | Scalar stiffness cost | `E8Constants.scalarStiffnessCost` | The partition gives twice the scalar coupling. `ScalarLedger.twice_scalarGain_eq_stiffnessCost` relates it to the scalar gain. |
 | Doublet repair chart | `ReferenceDirections.RepairDisplacement`, `ReferenceDirections.DoubletChart` | Use one reference doublet and one chart for the coherent and gauge repairs. |
@@ -111,7 +111,7 @@ independent of class and supplies exact generator/evolution observation. The
 unbroken copies are degenerate and allow arbitrary class superpositions. Physical
 generation/current identification and a breaking law are still required.
 
-The canonical placement is KA `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
+The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 
 `CarrierRegisterChirality` rules out imposing naive packet/wall or packet/Dirac-
 chirality matching as a reducing sector of the complete vacuum Hamiltonian:
@@ -336,7 +336,7 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `RunningLinks` | Paper III's running coefficients come from Paper II |
 | `MatterRunning` | Paper II's dynamics applied to Paper III's derived content |
 | hypercharge scope (measured W-mass selection) | moved to the e8p comparison layer (`E8PConstants.E8Constants.HyperScope`) |
-| `PreparationSelection` | The uniform preparation as an instance of law selection; `packet_preparation_uniform` is placement-free (any injective placement of the packet channels into the 32 substrate channels), with the placement supplied by EP (`ChannelPlacement.packetChannel`) |
+| `PreparationSelection` | The uniform preparation as an instance of law selection; `packet_preparation_uniform` is placement-free (any injective placement of the packet channels into the 32 substrate channels), with the placement supplied by ParticleAction (`ChannelPlacement.packetChannel`) |
 | `StableReadout` | Why the colour formula pairs `α(0)` with `α_s(M_Z)` |
 | `RegulatoryLabels` | The 23 regulatory labels are the coordinates of a link hop |
 | `GenerationParity` | Within one convention the equal-class crossing sits at (wall-`true` generation, wall-`false` generation) `= (h + 1, h)` (`crossing_entry`), never at a transposed position (`transpose_disjoint`), so the link is Hermitian only if zero (`hermitian_only_if_zero`): the wall-parity exchange symmetry is broken by the vacuum's convention. |
@@ -392,8 +392,8 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `RootRepairRule` | The typed repair lengths from the gauge factors |
 | `SectorRepair` | Whether the gauge, scalar and fermion sectors share one repair length |
 | `WeakUniform` | Why the weak refresh acts uniformly on its sector |
-| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
-| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | KA `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | ParticleSubstrate `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
+| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | ParticleSubstrate `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
 | `CarrierRegisterChirality` | Full-state matching obstructions and zero-kernel agreement |
 
 The node handoff uses these constants in
@@ -414,9 +414,9 @@ The reference-wall class routing is separately owned by E8Action `ReferenceRouti
 
 ## Canonical channel observability
 
-`CarrierChannels` and `ProgramClasses` moved here from EP, without duplicate
+`CarrierChannels` and `ProgramClasses` moved here from ParticleAction, without duplicate
 sources. The sixteen-channel axis/sign readout and weak/colour/hypercharge
-invisibility tests can now feed KA without a reverse paper import. These
+invisibility tests can now feed ParticleSubstrate without a reverse paper import. These
 internal gauge tests leave fifteen labels; they do not exhaust the typed
 spacetime/key observables or prove isolated-colour confinement.
 
@@ -441,4 +441,4 @@ a particle's tier and its per-refresh phase execution are not selected.
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Reference axis, carrier charges and colour-equivariant link constraints | GenerationKeys; E8Action.GenerationWalls and CyclicSeesaw | KA typed geometry; EP catalogue; FC carrier/mass readings | Check the carrier/reference contract. GenerationWeak now belongs to PMFlavor. |
+| Reference axis, carrier charges and colour-equivariant link constraints | GenerationKeys; E8Action.GenerationWalls and CyclicSeesaw | ParticleSubstrate typed geometry; ParticleAction catalogue; ParticleConstants carrier/mass readings | Check the carrier/reference contract. GenerationWeak now belongs to PMFlavor. |

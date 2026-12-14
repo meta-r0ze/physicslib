@@ -3,7 +3,7 @@
 ParticleConstants holds the fermion sector's partition coefficients. It
 mirrors E8Constants, which owns the vacuum partition. The Tier Ladder splits
 the fermion sector into A (held cones), B (colour record) and C (mass interface).
-EP supplies the catalogue, labels, stability results, older ledgers and decays.
+ParticleAction supplies the catalogue, labels, stability results and older ledgers; ParticleTransitions supplies the decays.
 
 The Lean source is the ground truth. This map changes no theorem or value.
 Status letters: D = proved for the stated objects; P = named premise or
@@ -11,7 +11,7 @@ identification; O = open. See [SCOPE](../../SCOPE.md#named-premises).
 
 | Layer | Input / owner |
 | --- | --- |
-| Upstream | PersistenceMechanics, E8Substrate, E8Action, E8Constants, KA, EP |
+| Upstream | PersistenceMechanics, E8Substrate, E8Action, E8Constants, ParticleSubstrate, ParticleAction |
 | This library | Tier Ladder subsystems, coefficients, rows (`RowTemplate`) |
 | Downstream | PMFlavor, HadronSubstrate, PMAtoms, PMCosmology |
 
@@ -35,7 +35,7 @@ Main modules: `SectorCapacity`, `SectorMap`, `SectorMargin`, `ColourRecord`,
 
 Charts. A's held cones are sets of `Event` (tick, two space coordinates). B's grid is the D axes
 times A's tier-1 cone. C's chart is the owned boundary S^2. `ColourLocalization.embed` places A's
-events in the D4 sites of EP `ColourConfinement`. There a coloured record has flux on every shell
+events in the D4 sites of ParticleAction `ColourConfinement`. There a coloured record has flux on every shell
 and owns no boundary, so its localization is the whole held cone (`colour_localization`).
 
 ### Partition coefficients
@@ -81,13 +81,13 @@ frame and in-band reference (the vacuum reference has no colour response), and
 `BoundaryReferenceShared` (`BoundaryCredits.credit_independent_of_chart`), and
 `ConeDimensionIdentification` (`SupportDimension.held_is_support_dimension`: a tier holds the
 support dimension of what it regulates), no owned colour boundary
-(EP `ColourConfinement.coloured_support_unbounded`), colour localization over the whole held cone
+(ParticleAction `ColourConfinement.coloured_support_unbounded`), colour localization over the whole held cone
 (`ColourLocalization.colour_localization`), and the family ladder
 (`MassHop.distinct_levels`, `ladder_least`: Nested Rule 2 Reversible Encoding at the mass interface).
 
 Held dimension equals the support dimension of the regulated coordinates; support
 dimensions stop at 2 (`no_support_dimension_three`), so the tier above boundary is the
-budget level. Which tier each generation holds follows from its mass link: `MassHop.closing_pattern` (no, some or only long branches) priced by `PersistenceMechanics.BranchPricing` gives point, line, area (`refresh_pricing`, `ladder_order`). Quarks: after the EP chart fixes the up-quark link is the neutrino's and the down-quark link the electron's (`EPLabelGen.links_follow_sector_links`); with the rest rule (a record at rest sits on a pure time step; those exist only at the first generation, `MassHop.time_steps_first_generation`, `rest_on_time_steps`) and the family ladder (a family's generations need distinct levels by Reversible Encoding, `MassHop.distinct_levels`; Economy takes the least such levels, `ladder_least`) the patterns give leptons and down quarks 0, 1, 2 and up quarks 0, 2, 3 (`MassHop.down_pattern`, `up_pattern`, `declared_tier_sets`). The tier-1 coefficient is A's fresh count sigma per held event (`RegulationForcing.lepton_row`). A has no fresh tier-2 coordinate (`TierTwoGap.A_has_no_fresh_two`) but keeps its line (`Localization.line_inside_area`); the tier-2 area is C's carried subsystem: carried area (Delta^2 per valid return: chi for tau, `MassHop.held_return_counts`), Governor suppression of self-aliasing (`Localization.carried_suppression`), coordinated returns D (`MassHop.third_return_coordination`) and carried legs Delta a/(1-a). The hop data is the same on all ten aligned clock placements up to glue-key labels (`tools/mass_hop_placements.py`); each is the certified placement moved by a word of clock-silent reflections, which keeps every clock reading (`ClockSymmetry.moveBy_preserves_clockReading`, `moved_placements_aligned`, `moved_placements_distinct`). The neutrino link ends on the map-invisible channel, so the charged interface gives nu no ladder (`MassHop.neutrino_link_unread`).
+budget level. Which tier each generation holds follows from its mass link: `MassHop.closing_pattern` (no, some or only long branches) priced by `PersistenceMechanics.BranchPricing` gives point, line, area (`refresh_pricing`, `ladder_order`). Quarks: after the ParticleAction chart fixes the up-quark link is the neutrino's and the down-quark link the electron's (`EPLabelGen.links_follow_sector_links`); with the rest rule (a record at rest sits on a pure time step; those exist only at the first generation, `MassHop.time_steps_first_generation`, `rest_on_time_steps`) and the family ladder (a family's generations need distinct levels by Reversible Encoding, `MassHop.distinct_levels`; Economy takes the least such levels, `ladder_least`) the patterns give leptons and down quarks 0, 1, 2 and up quarks 0, 2, 3 (`MassHop.down_pattern`, `up_pattern`, `declared_tier_sets`). The tier-1 coefficient is A's fresh count sigma per held event (`RegulationForcing.lepton_row`). A has no fresh tier-2 coordinate (`TierTwoGap.A_has_no_fresh_two`) but keeps its line (`Localization.line_inside_area`); the tier-2 area is C's carried subsystem: carried area (Delta^2 per valid return: chi for tau, `MassHop.held_return_counts`), Governor suppression of self-aliasing (`Localization.carried_suppression`), coordinated returns D (`MassHop.third_return_coordination`) and carried legs Delta a/(1-a). The hop data is the same on all ten aligned clock placements up to glue-key labels (`tools/mass_hop_placements.py`); each is the certified placement moved by a word of clock-silent reflections, which keeps every clock reading (`ClockSymmetry.moveBy_preserves_clockReading`, `moved_placements_aligned`, `moved_placements_distinct`). The neutrino link ends on the map-invisible channel, so the charged interface gives nu no ladder (`MassHop.neutrino_link_unread`).
 
 `RegulationForcing.forced_fresh_bounded` needs eligible-displacement coverage only through
 its target tier. The full-admission `forced_fresh` is its specialization, with the same fresh
@@ -99,7 +99,7 @@ physical admission remains separate from support typing (HadronSubstrate `Closed
 ### Generations
 
 The canonical upstream type has three keys (`E8Substrate.Generation.card`).
-KA `GenerationClock` supplies their clock geometry. `silent_tier_square` gives silent-root counts 0, 2, 8 = 2 n^2 at the
+ParticleSubstrate `GenerationClock` supplies their clock geometry. `silent_tier_square` gives silent-root counts 0, 2, 8 = 2 n^2 at the
 reordered keys (observation only). These silent roots are the in-phase lepton mass hops
 (`MassHop.in_phase_hops`); the hop key is the generation key (`MassHop.hop_key`). The
 open item is the key-to-tier map.
@@ -160,7 +160,7 @@ tau area), chi(S^0) (tier-2 slice ends, a retired A-side candidate).
 
 ## Source and record rules
 
-Use `Values` for public Tier Ladder exports. EP `Values` retains catalogue
+Use `Values` for public Tier Ladder exports. ParticleAction `Values` retains catalogue
 and lifetime exports. `Coefficients` is a source registry, not a
 second numeric export API. The existing named premises and derivation limits
 move with their modules; this split does not close any open mechanism.
@@ -178,19 +178,19 @@ OVERVIEW or another library.
 | Which chart carries the boundary references | It does not reach any value | `BoundaryCredits.credit_independent_of_chart` |
 | Record W and R | W = one event, R = the held provision | `CoefficientPremises` (`margin`: `MarginQuantum`, `MarginRadius`) |
 | Primitive A/B/C ownership | Every coefficient has one fixed owner | `Coefficients.entry` (owner field) |
-| Colour Protocol | A moving colour record carries its covering in its line (s, c, b book none); a colour pair at rest books it | FC TODO, u and d rows (`CoveringAtRest`) |
+| Colour Protocol | A moving colour record carries its covering in its line (s, c, b book none); a colour pair at rest books it | ParticleConstants TODO, u and d rows (`CoveringAtRest`) |
 
 ## Tried and retired
 
 | Approach | Why retired | Reference |
 | --- | --- | --- |
 | Toll non-aliasing as the source of tau's -sigma Delta | PM-1's sign rule: Toll spends, only Governor and Protocol lower a count; under Toll's uniform measure the exclusion is sigma Delta / D, not sigma Delta | `PersistenceCounts.restriction_lowers`; now `Localization.carried_suppression` (Governor) |
-| Worldline double-count, per-tick exclusion, Margin-distinction and parent-funding readings of tau's line term | Inconsistent unit, wrong multiplicity, gives chi Delta^2, or no PM rule | FC TODO history in git |
+| Worldline double-count, per-tick exclusion, Margin-distinction and parent-funding readings of tau's line term | Inconsistent unit, wrong multiplicity, gives chi Delta^2, or no PM rule | ParticleConstants TODO history in git |
 | Two-wall Protocol 2 pi | One eigenmode spans both chiralities; a 2 pi rotation gives one sign | Tier Ladder v2 review |
 | Tier-1 leg count sigma; one-flip Protocol pi | Wrong subsystem (A rule applied to C) | `BoundaryInterface` |
 | chi * Delta^2 as tau's tier-2 term | chi belongs to C | `TierTwoGap` |
 | Generation count derived in A | Count is upstream (`GenerationClock`) | `CoefficientPremises` |
-| Generation tier from A-side geometry (lazy walk, cone over the silent span, tier = silent dimension, silent packets, breaker count) | The spacetime walk is generation-blind: key zero, same counts at every key | KA `LineCount.root_zero_key`, `root_counts_at_key`; `GenerationClock.tier_not_silent_dimension`; EP `TierLedger` |
+| Generation tier from A-side geometry (lazy walk, cone over the silent span, tier = silent dimension, silent packets, breaker count) | The spacetime walk is generation-blind: key zero, same counts at every key | ParticleSubstrate `LineCount.root_zero_key`, `root_counts_at_key`; `GenerationClock.tier_not_silent_dimension`; ParticleAction `TierLedger` |
 | Full silent span as the tier-2 holding | A held four-dimensional region exceeds the budget | `Localization.budget_between_volume_and_four` |
 | Up shift from a conjugate-link orientation flip | The two isospin links are antipodal (`MassHop.isospin_links_antipodal`), orientation reversal is PM-1's invisible symmetry, and relative to the vacuum link it is the e/d link that is reversed, not u | `MassHop`, `E8Constants.LinkMass.link_charge_one` |
 | A-side tier-2 area from complete endpoint comparisons on cone slices (`TierTwoRegulation`, `SliceBoundary`, `NerveReading`) and its midpoint line price | A has no fresh tier-2 coordinate and the walk is generation-blind; the tier-2 area comes from carried mass-link round trips | `TierTwoGap.A_has_no_fresh_two`, `MassHop.refresh_pricing`; modules deleted, git history |
@@ -202,4 +202,4 @@ OVERVIEW or another library.
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Generation masses: the Tier Ladder (`RowTemplate`, `MassHop`); mass-operator structure for mixing (`GenerationDiagonal`) | GenerationKeys; KA clock/typed walk; EP placement | `Values` exports to e8p; PMFlavor uses `GenerationDiagonal` for mixing | Check the switches (`lepton_switches`) and the pillar terms here. |
+| Generation masses: the Tier Ladder (`RowTemplate`, `MassHop`); mass-operator structure for mixing (`GenerationDiagonal`) | GenerationKeys; ParticleSubstrate clock/typed walk; ParticleAction placement | `Values` exports to e8p; PMFlavor uses `GenerationDiagonal` for mixing | Check the switches (`lepton_switches`) and the pillar terms here. |

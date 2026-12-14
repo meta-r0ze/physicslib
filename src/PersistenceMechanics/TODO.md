@@ -28,7 +28,7 @@ also derive the common clock and an unwrapped, phase-coupled work-debt recurrenc
 cycle boundaries. Unit norm, principal-phase boundedness and a duration floor do not discharge
 this coupling. Capacity does not require a bounded accumulating reserve; a bounded Governor
 observable is not automatically the work-debt variable. Expected trial prices must not be applied again to already probability-weighted
-successful-event counts. KA owns these missing admissions in `NodeAction` and its K1/K2/K3 items.
+successful-event counts. ParticleAction owns these missing admissions in `NodeAction` and its K1/K2/K3 items.
 A scalar operational action per tick does not identify a physical generator, eigenphase, line
 count or temporal transport order.
 
@@ -40,19 +40,19 @@ select above the demand floor. If the store discards/rejects surplus, account fo
 the no-spill theorem does not apply. Identify the bounded reserve with the unwrapped work
 debt on the common clock before invoking the operational-action bridge. Governor feedback,
 finite metadata and a budget inequality do not make this identification. Physical closure
-of these premises remains open for KA and hadrons; see `tools/hadron_action_report.md`.
+of these premises remains open for ParticleAction and hadrons; see `tools/hadron_action_report.md`.
 
 ## Applications (owned downstream)
 
 - E8Action must construct the composite whole's record, common clock and physical
   part/binding/whole update/readout. Reuse `PillarNecessity` and the admitted execution API;
   individual rest/moving examples do not discharge a collective instance.
-- KA and hadrons must discharge the actual inventory, calibrated price, phase coupling and
+- ParticleAction and hadrons must discharge the actual inventory, calibrated price, phase coupling and
   surplus-selection/store premises above, in their owning NodeAction and whole-execution tasks.
 - Transition applications must derive each admitted cohort's probability and coupled handoff
   dynamics before supplying `DecayChannel` inputs; see Decay's TODO.
-- FC's coefficient applications must derive their physical work lists and shared currency
-  for `MinimumMargin` / `LedgerSigns`; see `CoefficientPremises.workList` and FC's TODO.
+- The coefficient applications in ParticleConstants must derive their physical work lists and shared currency
+  for `MinimumMargin` / `LedgerSigns`; see `CoefficientPremises.workList` and ParticleConstants TODO.
 
 
 Applications of `CompositeExecution.WithStationaryParts` must derive physical ownership and

@@ -8,7 +8,7 @@ and `tools/hadron_structure_review_report.md`.
 
 - Derive the physical line-carrier occupation of `CarrierDirectionRegister`: state, update,
   common tick, phase/service demand and primitive owner. An injective image count is not an
-  occupation law. Distinguish the FC support tier "line" from one principal-phase line.
+  occupation law. Distinguish the support tier in ParticleConstants, "line", from one principal-phase line.
 - Derive the strange-step coefficient and its relation to full direction-register work.
   Orientation-return count two does not force half the occupied cost. Supply the service and
   ownership quotient before relating `StrangeCarrier.mesonOccupancy`, `Units.strangeStep` and
@@ -29,7 +29,7 @@ and `tools/hadron_structure_review_report.md`.
 - Derive the meson channel service: why the pion books one unit share and the neutral kaon
   books the specified negative half-turn multiplicity. Cardinality fixes the denominator
   only after the total and indistinguishable service rows have been admitted.
-- Resolve primitive ownership and currency for cell Toll/Margin terms versus FC's reflection
+- Resolve primitive ownership and currency for cell Toll/Margin terms versus reflection in ParticleConstants
   series and provision-radius Margin. Supply an actual conversion/execution or establish that
   they price different work; matching pillar names is not a conversion.
 - Resolve whether the cone's causal reach and held region are Margin and Capacity constraints

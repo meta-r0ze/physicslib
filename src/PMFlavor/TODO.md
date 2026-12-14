@@ -6,9 +6,9 @@ What Flavor is: OVERVIEW. Status of the six inputs:
 |---|---|---|---|
 | quark 12, abs Vus | pi/14 | in-cycle share (14 channels) | cited readings (Closure, PM-4), +0.2 sigma |
 | lepton 12, sin2 theta12 | pi/10 | in-cycle share (10 channels) | same, +0.8 sigma |
-| quark 13, abs Vub | 1/(2Z + pi) | two node legs and the boundary in series | path form; rests on KA adjacency, -1.1 sigma |
+| quark 13, abs Vub | 1/(2Z + pi) | two node legs and the boundary in series | path form; rests on ParticleAction adjacency, -1.1 sigma |
 | lepton 13, sin2 theta13 | 3/Z | three spatial outlets in parallel | event law (shared with the dressing), -0.1 sigma |
-| quark 23, abs Vcb | (pi + chi)/(Z - D pi) | one-cell envelope over a leg with the covering saved (`PromotionPath`) | lead; rests on KA adjacency and the one-cell aperture, +0.2 sigma |
+| quark 23, abs Vcb | (pi + chi)/(Z - D pi) | one-cell envelope over a leg with the covering saved (`PromotionPath`) | lead; rests on ParticleAction adjacency and the one-cell aperture, +0.2 sigma |
 | lepton 23, sin2 theta23 | 1/2 + pi/42 | balance plus a share | supplied, +1.2 sigma (IC19; the IC24 octant is the other side) |
 | quark phase, delta | arccos(s13/(s12 abs Vcb)) | removal corner (`EventTransfer.removal_corner`) | derived up to its sign, gamma +0.3 sigma |
 
@@ -22,13 +22,13 @@ rows it reads. The supplied row is lepton 23, read only by PMNS outputs.
 is left in Flavor itself: the lepton 23 row (supplied; the one row with no path), the frames
 (which also give the lepton cross-check of the phase), the undressed muon calibration, and the
 aperture question for |Vcb|. The phase's sign is a naming convention (below). The node paths,
-admission and workload wait on KA. Most of what is hard here is KA's open work (the second section). Do those in KA first.
+admission and workload wait on ParticleAction. Most of what is hard here is ParticleAction's open work. Do those in ParticleAction first.
 
 ## Flavor-native (doable now)
 
-- **The node paths (|Vcb| and the 13 leg).** The remaining timed execution is tracked once in KA TODO,
+- **The node paths (|Vcb| and the 13 leg).** The remaining timed execution is tracked once in ParticleAction TODO,
   Node machine. `ParticleAction.NodeBoundary` supplies the class walls and
-  leg counts, not a timed primitive path. KA `MaximinRefresh` proves the balanced service layer, but both tied stream
+  leg counts, not a timed primitive path. ParticleAction `MaximinRefresh` proves the balanced service layer, but both tied stream
   families and all conditional reference quotas remain. No class-one/class-two change is mapped
   to a primitive service. The two-leg incidence theorem remains `LinkKronComparison.two_leg_from_incidence`.
   The node's interior is derived from the reference's coupling (`NodeBoundary.couples_iff`), under
@@ -37,7 +37,7 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   (`PromotionPath.vcb_eq`); the conductance formulas are unchanged.
 - **Place of class 1 in the event order.** The completion is the ordered product
   (`CKM.ckm_eq_product`); forward composition fixes class 0 before class 2, and class 1's place
-  moves J by at most 2.5% (`tools/ckm_order_check.py`). Needs KA K3 event transport (node slot
+  moves J by at most 2.5% (`tools/ckm_order_check.py`). Needs ParticleAction K3 event transport (node slot
   order). More precisely, derive the chronological reference-class sequence along
   NodeLaws.serviceTime/service_successor: the current product acts with references 2,1,0,
   corresponding to transfer classes 0,1,2. The factor block-form identities do not select
@@ -52,19 +52,19 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   half-turn over `21` channels, the in-cycle share's form (`HalfTurnAperture`: the aperture is
   always the half-turn; a full turn over `T − 1` has no role in the library). So `21 = ν + σ` (the
   sector's carriers plus the `σ` directions a line part holds, `StrangeCarrier.lineFootprint`; the
-  same `ν + σ` as PMAtoms `AlphaFinite.alphaCostScale`). Derive which channels a 23 transfer may use. The quark 23 has no balance (FC's second and third rows are hierarchical).
+  same `ν + σ` as PMAtoms `AlphaFinite.alphaCostScale`). Derive which channels a 23 transfer may use. The quark 23 has no balance (the second and third ParticleConstants rows are hierarchical).
   The balance's premise is reference-cost invariance: `ReferenceFlavor.reference_omitted_pair_balance`
   needs a cost invariant under the reference-omitted exchange `1 ↔ 2` (not a raw clock symmetry,
   `ExchangeConventions.reference_not_raw_clock_orbit`). Lead (2026-12-11): that exchange swaps the
   two node-crossing classes and flips the wall (`TransferGraph.reference_omitted_exchange_flips_wall`),
-  so it swaps a 2-leg class with a 1-leg class (KA `NodeBoundary.legs`). A probe that sees the wall
+  so it swaps a 2-leg class with a 1-leg class (ParticleAction `NodeBoundary.legs`). A probe that sees the wall
   (the charged current, `TransferGraph.three_types`) is not invariant: this is the quark hierarchy.
   A wall-blind probe sees the two crossings as one type (`TransferGraph.two_types_blind`), so its
   cost is invariant and the balance follows. Test: is the PMNS readout wall-blind?
   Cheap test (2026-12-11), two facts that bear on it. (1) `Theta23Wall`: a common wall factor
   cancels (`common_wall_cancels`), so a wall-blind readout gives the bare `1/2`; the `π/21` share then
   needs wall overlaps that differ between the μ and τ readouts (`wall_only`). (2) The neutrino is the
-  one protocol with a copy on one wall only (EP `ProtocolInventory.wall_inventory`: the static wall
+  one protocol with a copy on one wall only (ParticleAction `ProtocolInventory.wall_inventory`: the static wall
   has a vacancy there; `ControlledGluedRegister`: the static neutral slot is the neutrino's crossing
   partner). Quark protocols have copies on both walls, so the other-wall class is a 2-leg excursion
   to a real state; for the lepton the same class lands on the vacancy. This may be why the lepton 13
@@ -72,10 +72,10 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   shown: that the lepton transfer through the other-wall class has no legs, and the PMNS row/column
   map (Frames) that says which label states are μ and τ. Frames first: they decide the labels.
 - **Frames** (no longer blocked: the address tie is the wall-name convention, the glue steps are
-  `GenerationCurrent`, the family order is FC `MassHop.ladder_order`). Whether the observed matrix is `J` or `U_uᴴ J U_d`
+  `GenerationCurrent`, the family order is ParticleConstants `MassHop.ladder_order`). Whether the observed matrix is `J` or `U_uᴴ J U_d`
   (`ReferenceSelection.invariant_cost_tie`, `NativeMassBasis.diagonalizes_link`); the wire's three
   coordinates as generation keys (`OtherWallFlipEvent`, `CyclicSeesaw`); the PMNS row/column map
-  (`ReferenceFlavor.reference_omitted_pair_balance`, FC `MassHop.ladder_order`). Tests so far:
+  (`ReferenceFlavor.reference_omitted_pair_balance`, ParticleConstants `MassHop.ladder_order`). Tests so far:
   the frames alone do not give the CKM (|Vub/Vcb| = sqrt(mu/mc) = 0.045 against 0.093); the same
   wire in both sectors gives |V| near the identity (`tools/wire_tier_check.py`); GST matches
   `CKM.s12` at a relative phase 85.1 degrees. Lead for the PMNS sign (2026-12-10): the lepton
@@ -85,19 +85,19 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   opposite sign to `J_CKM` under one wall naming: the negative-sine branch, as the data prefer.
   Test once the row/column map is fixed.
   Frame check (2026-12-11). Label states are omitted classes (generation `g` omits class `g`;
-  `indexTransport`: placed `p` is omitted `p − 1`). FC's derived mass order (`MassHop.ladder_order`,
+  `indexTransport`: placed `p` is omitted `p − 1`). the derived mass order in ParticleConstants (`MassHop.ladder_order`,
   the same for charged leptons, down and up quarks, `declared_tier_sets`) puts the first, second and
   third generations on omitted labels `0, 2, 1`. The quark readout (`TransferGraph.mode_ends`, the
   e8p names: in-cycle = s12, reference wall = |Vcb|, other wall = |Vub|) needs labels `2, 1, 0`. The
   two differ by the cyclic shift `l ↦ l − 1` (orientation kept, so the sign of J is unchanged).
-  With FC's order unshifted, the class transfers read: in-cycle (class 0) = 2–3, other wall
+  With the ParticleConstants order unshifted, the class transfers read: in-cycle (class 0) = 2–3, other wall
   (class 1) = 1–2, reference wall (class 2) = 1–3. For leptons that gives μ–τ in the cycle
   (balanced, lepton 23 ≈ 1/2), e–μ through the other wall (where the neutrino has no copy: a share,
   π/10, not two legs), and e–τ through the reference wall (one leg per outlet, 3/Z), which fits all
   three lepton forms. For quarks it would put the in-cycle share on |Vcb|, which the data rule out.
   Open: is the quark readout's one-label shift derived (a property of the up–down pair, `U_uᴴ J U_d`),
-  or a fitted naming? Review this first: by FC's order the CKM names are the odd ones out.
-- **Top check.** t is not read by colour (FC `TopReading.top_unread`), so a t event has no owner and
+  or a fitted naming? Review this first: by the ParticleConstants order the CKM names are the odd ones out.
+- **Top check.** t is not read by colour (ParticleConstants `TopReading.top_unread`), so a t event has no owner and
   `n = 1`. Untestable now (|Vtb| from single top is 1.0(0.04)); |Vtd|, |Vts| come from B mixing
   (`n = 2`).
 - **The CKM phase: a lepton cross-check.** Its size is derived: the conjugate event's reverse jump
@@ -116,19 +116,19 @@ admission and workload wait on KA. Most of what is hard here is KA's open work (
   strength carries no outlet factor is the application reading (on-axis refresh,
   `refresh_along_own_axis`), not yet derived.
 
-## Blocked on KA
+## Blocked on ParticleAction
 
-Each item names the KA work it waits on (KA TODO, "What Flavor needs").
+Each item names the ParticleAction work it waits on (ParticleAction TODO).
 
 - **Admission.** The event is an admitted transition with Born branch weights (`FlavorTransition`).
-  Open: each label state's record as its EP catalogue mode; the companion update
-  (`InCycleEvent.selected_encode`); RingReceiver field identification (KA K2).
+  Open: each label state's record as its ParticleAction catalogue mode; the companion update
+  (`InCycleEvent.selected_encode`); RingReceiver field identification (ParticleAction K2).
 
 ## Downstream needs
 
-- Bound the glue (generation-changing) amplitudes once the event exists (EP
+- Bound the glue (generation-changing) amplitudes once the event exists (ParticleAction
   `FootprintNoGo.generation_preserved_iff`); Decay needs the bound before inferring long lifetimes.
-- Derive μ → eγ suppression from the current, mixing and loop kernel (FC `RowRecord.muonComposite`,
+- Derive μ → eγ suppression from the current, mixing and loop kernel (ParticleConstants `RowRecord.muonComposite`,
   `CompositeTransition`); `CatalogueSelection.radiative_template` gives no amplitude.
 - Keep both first-row readings visible downstream: `HadronTransitions.TauHadronic` reports
   `RtauUndressed`/`BeUndressed` (raw `vud`, `vus`) and `RtauDressed`/`BeDressed` (uniform `q`,

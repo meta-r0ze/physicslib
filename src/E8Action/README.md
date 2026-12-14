@@ -37,7 +37,7 @@ the actual update stencil and adjacency, not postulated.
 
 ## Where to look
 
-- [E8Action.Machine](../ParticleSubstrate/OVERVIEW.md#node-registration-records-and-decay) contains the native
+- [E8Action.Machine](../E8Action/Machine.lean) contains the native
   operations that build with E8Action.
 
 - **[OVERVIEW.md](OVERVIEW.md)** — what is proved and reusable: the module map,
