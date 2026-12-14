@@ -84,3 +84,38 @@ intermediate states. Nonorthogonality in at least one sector is necessary
 for mixing beyond a permutation with simple masses. A shared rotation
 also cancels, so test the two active Grams for commutation. For neutral
 masses first exhibit an admitted return surviving the vacancy projection.
+
+## Validation and closeout
+
+The construction was committed first in 4ab81674. The comparison in
+df540cd3 reads the proved pattern lists before opening either reference
+table. The identity result differs from Flavor's CKM event construction
+and Values.jarlskog. The common-order neutral extension differs from
+PMNS's channel shares and phase rule. The occupied neutral model has
+no resolved angles to compare. Both existing routes remain unchanged.
+
+MassFrames.shared_input and exclusive strengthen the test independently
+of the flip decomposition. A static column with two active outputs is
+necessary for an off-diagonal Gram entry. It is insufficient. Of the
+729 ordered pairs of three-component rows over {−1,0,1}, 120 share an
+input and cancel exactly. This finite control illustrates interference
+and assigns no physical amplitudes.
+
+| Item | Status | Value or missing input | Commit |
+|---|---|---|---|
+| F1 | Sharp row model excluded as the source of Flavor mixing | CKM I, all angles 0, J=0, phase unobservable | acb15a17, df540cd3 |
+| F3 | Open | No wall strength ratio from the unresolved neutral block | acb15a17 |
+| F4 | Conditional projectors proved | Ordered lines 1,0,2. Need physical overlap of active rows | acb15a17, aca9460e |
+| F5 | Open | No observable neutral phase or lepton phase law | df540cd3 |
+| F6 | Open | Projectors supply no absolute outlet normalization | 4ab81674 |
+| F8 | Open | Identity overlap fixes neither individual glue flags nor passage phases | 4ab81674 |
+| C2 | Occupied model only | Zero Schur block, rank-three zero projector. Physical splittings open | 4ab81674, df540cd3 |
+
+Fast checks passed with `./build.sh lean ParticleConstants.MassFrames`,
+`python3 tools/mass_frames_test.py` and `python3 tools/library_level_check.py`
+(zero upward edges). No full build was run.
+
+Start next with down and one static input. Trace its allowed active
+outputs after projection. If every column is exclusive, repeat for up.
+If a column branches, compute the complex row inner product including
+all shared columns before assigning a rotation.
