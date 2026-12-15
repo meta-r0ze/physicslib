@@ -108,7 +108,7 @@ theorem two_leg_readings (s t : ℝ) (hs : s^2=causalCoupling) (ht : t^2=causalC
 
 /-- Reference-wall incidence only; it does not count primitive passages. -/
 theorem reference_routing (r a : E8Substrate.Glue) (hr : r≠0) (ha : a≠0) :
-    ReferenceRouting.Direct r a ↔ a=r := NodeCarriers.reference_class_direct r a hr ha
+    E8Transfer.ReferenceRouting.Direct r a ↔ a=r := NodeCarriers.reference_class_direct r a hr ha
 
 /-- No-read bypass metadata is not calibrated by a node-current law. Even
 label-invariance admits any constant probability; this is an accounting

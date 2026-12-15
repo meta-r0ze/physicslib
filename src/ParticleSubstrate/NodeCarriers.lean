@@ -37,7 +37,7 @@ open Matrix E8Action ConcreteFermion
 /-- Class-incidence routing on the reference wall, for nonzero glue classes.
 It does not classify each of the eight displacement vectors as a path. -/
 theorem reference_class_direct (r a : E8Substrate.Glue)
- (hr : r≠0) (ha : a≠0) : ReferenceRouting.Direct r a ↔ a=r :=
+ (hr : r≠0) (ha : a≠0) : E8Transfer.ReferenceRouting.Direct r a ↔ a=r :=
  E8Transfer.ReferenceRouting.direct_iff r a hr ha
 
 /-- Every other admissible shift has a starting class touching the reference.
@@ -45,7 +45,7 @@ This is the negation of a universal direct route, not a count of node events. -/
 theorem other_class_touches (r a : E8Substrate.Glue)
  (hr : r≠0) (ha : a≠0) (har : a≠r) :
  ∃ f : E8Substrate.Glue, f≠0 ∧ f+a≠0 ∧ (f=r ∨ f+a=r) := by
- have hn : ¬ReferenceRouting.Direct r a := by
+ have hn : ¬E8Transfer.ReferenceRouting.Direct r a := by
   rw [reference_class_direct r a hr ha]
   exact har
  by_contra h
