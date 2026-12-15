@@ -71,3 +71,10 @@ The implemented laws and stationary-part attachment are in OVERVIEW and
   occupied Schur block for one down and one up protocol. Determine
   whether the other wall is selected at resonance for each protocol
   and identify the common time and phase reference for the two updates.
+
+## First active pair
+
+- Trace the placed 1 to 0 quark event on the active carrier and its
+  actual companion. Determine whether the latter is consumed, restored
+  or retained, and compute the final record overlap for each colour.
+  Test the intermediate classes against reference maintenance.

@@ -562,3 +562,14 @@ and one term per active pair. `cycle_balance` and `not_all_small` exclude
 uniformly smaller shifted entries at stationary resonance, even after
 both diagonal dressings. The flip placement and rates remain inputs.
 See [the leakage report](../../tools/static_leakage_report.md).
+
+## Active and omitted addresses
+
+`Flavor.ActiveAddress.bank_class` reads both native classes directly
+from the placed channel coordinates. The active class is one step
+below the omitted class for both signs and every axis. For the first
+two charged rows `first_pair` separates the direct active difference
+from the joint label difference. `completion` fixes the net classes
+for a single active carrier plus common translations. `colour_test`
+excludes a uniform bare minimal displacement at fixed colour.
+See [the diagnosis](../../tools/flavor_diagnosis_report.md).
