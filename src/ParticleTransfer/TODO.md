@@ -7,7 +7,7 @@ by transfer and route. The Flavor readout (CKM, PMNS) and its conventions come l
 
 | Entry | Route (quarks: active chart) | Form | Status |
 |---|---|---|---|
-| quark 12, abs Vus | Conduction: in-cycle share over 14 channels | pi/14 | cited readings (Closure, Paper V), +0.2 sigma; the half-turn load is a premise (ParticleAction TODO) |
+| quark 12, abs Vus | Conduction: in-cycle share over 14 channels | pi/14 | cited readings (Closure; interface-limited conduction, `HalfTurnAperture`), +0.2 sigma |
 | quark 23, abs Vcb | Promotion: one-cell envelope over a leg with the covering saved (`PromotionPath`) | (pi + chi)/(Z - D pi) | lead; rests on ParticleAction adjacency and the one-cell aperture, +0.2 sigma |
 | quark 13, abs Vub | Jump: two node legs and the boundary in series | 1/(2Z + pi) | path form; rests on ParticleAction adjacency, -1.1 sigma |
 | quark phase, delta | Interference at the removal corner (`EventTransfer.removal_corner`) | arccos(s13/(s12 abs Vcb)) | derived up to its sign, gamma +0.3 sigma |
@@ -21,21 +21,22 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 
 ## The channel: all nine transfers
 
-- **Locate the removal booking.** Identify the local counted set before and
-  after stay factors. Does the complement weight refer to bare event paths
-  or to final td paths? Derive the transport of the subset and its weights.
-- **Select the local blocks.** Establish a coherent single visit per pair
-  and the relative stay phases. Under forward composition, determine whether
-  the isolated series jump reaches ub without another pair filtering it.
-  Resolve whether promotion supplies the local b or the final Hb.
-- **Outlet coupling.** Derive the total loss booking and orthogonality of
-  the three outlet records, or the full outlet Gram if they overlap.
+Settled (OVERVIEW, "The nine transfers"; SCOPE, Named premises): every transfer is a route sum;
+the order conduction → jump → promotion follows from reading V_ub as the isolated series jump and
+gives `CKM.ckm` exactly; the removal is booked at the bare event (the final-path booking would give
+δ = 67.73° instead of 67.10°); the outlet records are registered events on distinct axes, so the
+visible Gram is (515/516)·I; the in-block transfer is coherent by the same event premise.
+
+- **Promotion read locally or at the output.** `CKM.ckm` sets b = p/H; a local reading gives
+  V_cb = Hp (H = c13, a 10⁻⁵ effect). Named booking premise; settle only if a value needs it.
 
 ## Conduction (12)
 
-- **The amplitude.** Tracked in ParticleAction TODO, "Flavour transfer": why the quark port serves
-  a half-turn of amplitude. Also test whether the 6 and 8 carrier orbits pay the same marginal
-  change price under the same load.
+- **Amplitude for quarks, probability for leptons.** s12 = π/14 rests on two cited readings
+  (`HalfTurnAperture`: Closure's equal share; interface-limited conduction carries π). Open: why a
+  quark in-cycle share reads as an amplitude and a lepton one as a probability (`ConductionRule`).
+  Closure, not the lattice symmetry, gives the equal share: the lepton-axis stabilizer has two
+  orbits on the 14 quark channels, sizes 6 and 8.
 
 ## Promotion (23)
 
@@ -80,11 +81,10 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
   Closure (`DressingInheritance.closure_contact_deficit`); why the muon strength carries no outlet
   factor (`refresh_along_own_axis`) still needs a transverse-response or outlet law.
 
-## Blocked
+## Admission
 
-- **Admission.** The event is an admitted transition with Born branch weights (`FlavorTransition`).
-  Which records the current retains, and whether the companion returns before a read, is the
-  coherence item in ParticleAction TODO. Label-state admission is a named premise
+- The event is an admitted transition with Born branch weights (`FlavorTransition`). Coherence of
+  the in-block part is settled (SCOPE); label-state admission is a named premise
   (ParticleSubstrate TODO).
 
 ## Downstream needs

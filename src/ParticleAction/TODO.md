@@ -6,20 +6,14 @@ premises, not open work: OVERVIEW, "Lessons from the node and flavour work".
 
 ## Flavour transfer
 
-- **Why the quark port serves a half-turn of amplitude.** This is the one premise between the
-  coherent first transfer (`Transfer.FirstTransfer`) and s12 = π/14 (ParticleTransfer
-  `HalfTurnMixing`, `HalfTurnAperture`). With a compulsory amplitude load, equal quadratic
-  prices, a positive failed-return toll and an attainable clean budget, equal sharing and a
-  coherent return follow; the load is not derived. Derive it from a pillar or selection
-  constraint, or keep π/14 as a named premise. A possible test: remove one quark change channel
-  but keep the sign refresh, and find which persistence requirement fails.
-- **Coherence of the first transfer.** The schedule admits record export before the current,
-  after it, or never. Coherence is forced exactly when every path-distinguishing execution has a
-  strictly cheaper coherent alternative. Derive that complete cost from the pillars, or record
-  coherence as a named premise. Cross-check only: observed CP violation needs coherence.
-- **The other two routes.** After s12: |Vcb| needs a compulsory service through the reference;
-  s13 needs a compulsory serial flow through both legs. Use the same packet and return
-  template (`Transfer.ActiveAddress`, `Transfer.FirstTransfer`).
+No open item. The transfer amplitudes and their premises are owned by ParticleTransfer TODO:
+- s12 = π/14 rests on two cited readings (ParticleTransfer `HalfTurnAperture`): Closure's equal
+  share over the 14 type-preserving channels, and interface-limited conduction (a unit-width
+  boundary of Barbier length π, one cell thick, carries π in total). That is the "compulsory
+  amplitude load" the first-transfer selection needed.
+- Coherence of the in-block transfer follows from the event premise the dressing already uses:
+  the loss is registered, the in-block part is not, so it leaves no path record
+  (SCOPE, Named premises; `Transfer.FirstTransfer.decoded` is the mechanism).
 
 ## Named premises (not worked unless a value needs them)
 
