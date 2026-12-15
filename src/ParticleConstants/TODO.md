@@ -14,11 +14,7 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 - **Neutrino rows.** Identify the Independent neutral rest reader (SCOPE) outside static gauge comparisons. Derive its price, projectors, ordering and gaps in row units.
 
-- **u and d rows (tier 0).** Template rows (`row_u`, `row_d`, `downRow`; derivation in
-  `LightPair`; e8p rows `ms_over_mud`, `mu_over_md`, `ms_over_md`). Open only: the stream map
-  (`LightPair.runStreams`) and `BoundaryHolonomyOwnsPath`, tracked in ParticleSubstrate TODO, "Stream binding: what
-  a part holds". Composite checks (kaon residuals, nucleon `-1/D`) are Hadrons items. The ParticleTransfer
-  texture route (ms/md 19.196) is retired: it set the up rotation to zero (ParticleTransfer OVERVIEW).
+- **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct
   measurement: it comes from the muonium hyperfine splitting (LAMPF 1999) through the bound-state

@@ -217,6 +217,8 @@ completions; isolated colour is excluded by ParticleAction `ColourConfinement.is
 | Reversal at rest | `RestReversal.rest_reversal_both_beta`, `rest_reversal_both_outer` | Both beta and both outer components |
 | Zero phase vs rates | `cancellation_counterexample`, `zero_rates_no_transport` | Zero phase does not force zero rates |
 
+**Holding directions.** ParticleConstants `LightPair.closed_stream_bill` applies the coherent `StreamBinding` reversal. Any nonempty fixed set closed under refresh contains both directions and costs 2π at `streamPrice`. A single moving direction needs the parity tracking in `tracked_direction`.
+
 ## Node registration, records and decay
 
 These APIs state node processing with explicit inputs. They supply no particle

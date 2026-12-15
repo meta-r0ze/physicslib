@@ -204,6 +204,8 @@ OVERVIEW or another library.
 | --- | --- | --- | --- |
 | Generation masses: the Tier Ladder (`RowTemplate`, `MassHop`); mass-operator structure for mixing (`GenerationDiagonal`) | GenerationKeys; ParticleSubstrate clock/typed walk; ParticleAction placement | `Values` exports to e8p; ParticleTransfer uses `GenerationDiagonal` for mixing | Check the switches (`lepton_switches`) and the pillar terms here. |
 
+**Light pair clock.** `LightPair.pair_clock` works for either direction naming and every colour. A fixed u singleton leaves its set on the first refresh. Tracking parity instead keeps u inside the d boundary. Under Common boundary clock (SCOPE), the runner uses π of the boundary's 2π per refresh, with 4π for the boundary over the two-refresh return. Containment alone does not establish shared physical service.
+
 ## Neutrino rows
 
 **The occupied Dirac channel has three zeros.** For a free link on the

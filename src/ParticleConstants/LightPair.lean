@@ -238,4 +238,53 @@ theorem uOverD_value : (0.4669 : ℝ) < uOverD ∧ uOverD < 0.4670 := u_over_d
 
 theorem sOverD_value : (19.964 : ℝ) < sOverD ∧ sOverD < 19.966 := s_over_d
 
+
+open ParticleSubstrate.WallRestPhase ParticleSubstrate.RestWorkload BoundaryInterface
+
+/-- Every orientation chart must move with refresh parity. Either
+initial naming gives a held decoding after updating that parity. -/
+theorem tracked_direction (e : Bool ≃ Stream) (p : Ports) (odd : Bool) :
+    e.symm (Bool.xor (!odd) (((step (arcMarkers 43))^[43] p).2)) =
+      e.symm (Bool.xor odd p.2) := by
+  rw [refresh_reverses]
+  cases odd <;> cases p.2 <;> rfl
+
+/-- A fixed direction subset closed under the bound refresh has to pay
+for both streams when nonempty. A singleton cannot be held that way. -/
+theorem closed_stream_bill (b : StreamBinding) (hb : b.Coherent)
+    (S : Finset Stream) (hne : S.Nonempty)
+    (held : ∀ p : Ports, p.2 ∈ S → ((step b.marker)^[43] p).2 ∈ S) :
+    S = Finset.univ ∧ (∑ s ∈ S, streamPrice s) = 2 * Real.pi := by
+  obtain ⟨s,hs⟩ := hne
+  have ht := held (0,s) hs
+  rw [hb] at ht
+  have hall : S = Finset.univ := by
+    apply Finset.eq_univ_of_forall
+    intro t
+    change (!s) ∈ S at ht
+    cases s <;> cases t <;> assumption
+  rw [hall]
+  exact ⟨rfl, by rw [Fintype.sum_bool]; simp [streamPrice, two_mul]⟩
+
+/-- On the shared refresh the moving singleton is contained in the
+boundary in either parity. Holding the initial direction fixed would
+fail after the first refresh. -/
+theorem pair_clock (e : Bool ≃ Stream) (c : Fin 3) :
+    let U := runStreams e (.inl (c,0)) (.inr (.inl (c,0)))
+    let B := runStreams e (.inl (c,1)) (.inr (.inl (c,1)))
+    ∃ s : Stream, U = {s} ∧
+      (∀ p : Ports, p.2 = s → ((step (arcMarkers 43))^[43] p).2 ∉ U) ∧
+      ∀ odd : Bool, BoundaryHolonomyOwnsPath ({Bool.xor odd s} : Finset Stream) B ∧
+        streamPrice (Bool.xor odd s) = Real.pi ∧
+        (∑ j ∈ B, streamPrice j) = 2 * Real.pi := by
+  obtain ⟨hd, ⟨s,hs⟩, _⟩ := down_runs_every_stream e c
+  dsimp only
+  rw [hd,hs]
+  refine ⟨s,rfl,?_,fun odd => ⟨path_is_one_stream _, rfl, ?_⟩⟩
+  · intro p hp
+    rw [refresh_reverses,hp]
+    cases s <;> decide
+  · rw [Fintype.sum_bool]
+    simp [streamPrice, two_mul]
+
 end ParticleConstants.LightPair
