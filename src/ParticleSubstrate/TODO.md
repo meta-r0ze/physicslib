@@ -4,12 +4,6 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 [SCOPE](../../SCOPE.md#named-premises). Mass rows are owned by ParticleConstants.
 
 
-## Map: colour evolution
-
-- Admit the actual uncorrected orientation drift as a ReferenceRecord with the required
-  irrational-step disturbance/readout contract. Gauge-invariant no-lone-colour readout and the
-  generic uncorrected-wander theorem do not by themselves construct that drift execution.
-
 ## Stream binding
 
 - Establish shared physical occupation and availability of refresh parity without extra service (Common boundary clock in SCOPE). Establish the joint spin readout required by `PairSubRecord`.

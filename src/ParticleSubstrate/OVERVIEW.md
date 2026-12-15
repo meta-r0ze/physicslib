@@ -208,6 +208,8 @@ completions; isolated colour is excluded by ParticleAction `ColourConfinement.is
 | Background events per refresh | Undefined | Occupied state, interaction and schedule not supplied |
 
 
+**Uncorrected colour.** `ColourMap.colour_step` implements a relative phase increment by a determinant-one diagonal rotation. `drifting` constructs a `ReferenceRecord` over any base reserve, clock and feedback. The two sign flips force an invariant linear probe to vanish. Under the Colour disturbance contract (SCOPE), `drift_fails` proves escape even for periodic viability. A compact angle need only enter the excluded arc.
+
 ## Static walls and reversal
 
 | Result | Lean | Scope |

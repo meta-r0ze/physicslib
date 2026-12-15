@@ -1,3 +1,4 @@
+import PersistenceMechanics.UncorrectedWander
 import ParticleSubstrate.SectorPillars
 import E8Constants.ReferenceAxis
 import E8Action.ColourRegister
@@ -20,11 +21,10 @@ and becomes independent of colour only at fixed colour norm.
 
 GaugeFluctuation.hess and CommonResponse.stateFlag provide fluctuations and
 transport comparisons, not an admitted recurring drift of a typed record.
-FlatPersistence.flag_zero_iff even detects a moved carrier. The missing object
-is an admitted colour-record evolution with its reference-only correction
-algebra and viable tolerance. Compact colour rotations alone do not establish
-unbounded real drift. The last section derives the filter from Map given two
-readings (a drifting colour record; colour read only through the reference):
+FlatPersistence.flag_zero_iff even detects a moved carrier. The construction
+`drifting` admits a lifted angle with periodic viability. The disturbance
+contract supplies recurrence by an irrational step and an excluded open arc.
+For correction through the reference alone,
 the vacuum's reference has no colour response (`vacuum_reference_not_persistent`).
 -/
 noncomputable section
@@ -229,5 +229,60 @@ theorem lone_colour_not_persistent {Signal : Type*} (r : ReferenceRecord E Signa
     ¬ PillarNecessity.Persists (r.model p) := by
   have hw := lone_colour_no_readout w h1 h2
   exact no_signal_not_persistent r p fun t => by rw [hout, hw, zero_dotProduct, hread]
+
+
+/-- A relative orientation in the first two colours. The second
+component fixes a phase reference inside the vector. -/
+def orientedColour (θ : ℝ) : Fin 3 → ℂ :=
+  ![Complex.exp ((θ : ℂ) * (2 * Real.pi * Complex.I)), 1, 0]
+
+/-- A local diagonal colour rotation with opposite first and third
+phases increments the lifted angle. -/
+theorem colour_step (θ ξ : ℝ) :
+    let u := (orientedColour ξ) 0
+    diagonal ![u,1,star u] *ᵥ orientedColour θ = orientedColour (θ+ξ) ∧
+    (diagonal ![u,1,star u]).det = 1 := by
+  constructor
+  · funext i
+    fin_cases i <;> simp [mulVec_diagonal, orientedColour, add_mul, Complex.exp_add, mul_comm]
+  · have h : (orientedColour ξ) 0 * star ((orientedColour ξ) 0) = 1 := by
+      change Complex.exp _ * star (Complex.exp _) = 1
+      rw [Complex.star_def, Complex.mul_conj]
+      simp [Complex.normSq_eq_norm_sq, Complex.norm_exp, Complex.mul_re, Complex.mul_im]
+    simpa [Fin.prod_univ_three] using h
+
+/-- Extend any reserve, clock and Protocol by a drifting colour angle.
+The unwrapped record and position track the same angle. A linear probe
+invariant under the two colour sign flips supplies no repair. -/
+def drifting (base : SectorPillars.Candidate → PillarNecessity.Model ℝ P)
+    (θ ξ : ℝ) (hξ : 0 < ξ) (w : Fin 3 → ℂ)
+    (blind : w = 0) : ReferenceRecord ℝ ℂ P where
+  model p := { base p with
+    trace := fun n => { (base p).trace n with position := θ + n * ξ, record := θ + n * ξ }
+    mapGain := 0
+    mapGain_nonneg := le_rfl
+    mapGain_le_one := zero_le_one
+    drift := ξ
+    drift_pos := hξ
+    record_step := by intro n; simp; ring
+    reserve_step := (base p).reserve_step
+    feedback_initial := (base p).feedback_initial
+    feedback_step := (base p).feedback_step }
+  readout _ n := w ⬝ᵥ orientedColour (θ + n * ξ)
+  referenceSignal := 0
+  correction := Complex.re
+  correction_zero := rfl
+  correction_eq := by intros; simp [blind]
+
+/-- Even a periodic viability test fails on the actual orbit. The
+irrational step is a disturbance contract, not a consequence of blindness. -/
+theorem drift_fails (base : SectorPillars.Candidate → PillarNecessity.Model ℝ P)
+    (p : SectorPillars.Candidate) (θ ξ : ℝ) (hξ : 0 < ξ) (hi : Irrational ξ)
+    (w : Fin 3 → ℂ) (blind : w = 0)
+    (periodic : ∀ y (k : ℤ), y ∈ (base p).viable ↔ y + k ∈ (base p).viable)
+    (x ε : ℝ) (he : 0 < ε) (gap : ∀ y, |y-x| < ε → y ∉ (base p).viable) :
+    ¬ PillarNecessity.Persists ((drifting base θ ξ hξ w blind).model p) :=
+  UncorrectedWander.uncorrected_angle_not_persists _ ξ hi θ (fun _ => rfl)
+    periodic x ε he gap
 
 end ParticleSubstrate.ColourMap
