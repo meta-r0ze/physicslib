@@ -125,3 +125,27 @@ whether a companion return occurs before any irreversible record and
 which local event drives the two branches. HalfTurnAperture's share
 is not tested as a predicted amplitude. The condition for pricing
 s12 and proceeding to the two node angles was not met.
+
+## Verification and conditional amplitude
+
+The report was committed first (56e6d473), followed by the integer
+word controls (e9194778) and the Lean construction (0f728620).
+FirstTransfer.linked applies ofCoarse to the two admitted parts with
+class transpositions (2 1) and (1 0). Their omitted-label identity
+extends to the entire product algebraically. Only valid active pairs
+are physical inputs to that word. The proof does not assume that
+the decoder is a componentwise operation.
+
+Even if the decoder executes cleanly, removing the common sign flip
+and restored k leaves identity and exchange X on the two outputs.
+Since X†=X and X²=I, sqrt(1−t²) I + i t X preserves norm for every
+real |t|≤1. The controls t=1/3 and 2/3 both work and differ from
+π/14. These are counterexamples to amplitude selection by the word
+and norm alone, not proposed rates. No measured input was used.
+
+The targeted Lean check of ParticleAction.Flavor.FirstTransfer,
+first_transfer_test.py, flavor_diagnosis_test.py and the library level
+audit passed with zero upward edges. No full build was run.
+The next test is to locate the first irreversible read of the companion,
+its diagonal partner or a timing record in the physical port schedule,
+and establish whether the controlled return precedes it.

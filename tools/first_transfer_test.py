@@ -1,5 +1,6 @@
 """Exact finite controls for the first two quark families. No angle inputs."""
 from itertools import product
+from math import pi
 from collections import Counter
 import numpy as np
 
@@ -116,5 +117,18 @@ def check():
                 product((0,2),range(3),range(2),range(8),range(8))})==8
 
 
+def decoded_control():
+    # Suppress the common weak sign exchange and the restored index.
+    # The two routes then act as identity and exchange on the active pair.
+    exchange = np.array([[0,1],[1,0]])
+    for t in (1/3, 2/3):
+        u = np.sqrt(1-t*t)*np.eye(2)+1j*t*exchange
+        assert np.allclose(u.conj().T@u,np.eye(2))
+        assert np.isclose(abs(u[1,0]),t)
+        assert not np.isclose(t,pi/14)
+    print("decoded norm-preserving controls admit different amplitudes")
+
+
 if __name__ == "__main__":
     check()
+    decoded_control()
