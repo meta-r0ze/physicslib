@@ -109,6 +109,9 @@ Three groups (`src/AuditDependencies.lean` enforces them):
 | Particles | the rest of ParticleSubstrate (transport), ParticleAction, ParticleConstants, ParticleTransitions, ParticleTransfer | Foundation and each other. An import against the default order is a back-edge: list it in the audit's `backEdges` and in the importing library's OVERVIEW |
 | Composites | HadronConstants, HadronSubstrate, HadronTransitions, PMAtoms, PMCosmology | Everything earlier, one way |
 
+A fast static check of this order at library level: `python3 tools/library_level_check.py` (expect
+`upward edges: 0`). The Lean audit is `src/AuditDependencies.lean`.
+
 A record's mass and its lifetime are readings of one system, so the Particles libraries may read
 each other. One canonical definition still holds: a back-edge reads a concept, it never redefines it.
 

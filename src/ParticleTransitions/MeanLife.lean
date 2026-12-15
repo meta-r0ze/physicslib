@@ -2,7 +2,7 @@ import PersistenceMechanics.HazardForm
 import PersistenceMechanics.Rates
 
 /-!
-# Mean life from an EP cost rate
+# Mean life from an ParticleAction cost rate
 
 Scale the ledger's cost rate by the persistence hazard coefficient.
 A positive hazard gives a finite mean life.

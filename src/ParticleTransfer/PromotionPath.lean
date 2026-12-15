@@ -16,7 +16,7 @@ envelope at the clock period plus the four small pillar terms (`node_envelope`:
 `Z = env(Δ) + (protocol + governor + toll + margin)`).
 
 * The denominator is one leg with the covering saved. `πD = 2πχ` is the sphere's covering, which
-  the owner of a closing path saves (FC `LightPair`, `CorrectionsII.SplitPricing`; the nucleon base
+  the owner of a closing path saves (ParticleConstants `LightPair`, `CorrectionsII.SplitPricing`; the nucleon base
   `Δ² − πD`). Removing it from one leg leaves the envelope at period `Δ − D`
   (`covering_saved`): `Z − Dπ = env(Δ − D) + small terms`. So the earlier pillar form
   `Z_p(1)/Z_p(T − D)` and `(π + χ)/(Z − Dπ)` are the same path; they differ only by the small terms
@@ -30,7 +30,7 @@ capacity promotion moves capacity, an envelope; a coordinate jump moves a point,
 its other-wall path has no owner on the far side, so no saving and a boundary to cross (`|V_ub|`).
 The one leg is the node-boundary crossing count (`ParticleAction.NodeBoundary.legs`: the reference-
 wall change has one leg); the jump's two legs are the class vertex's degree
-(`LinkKronComparison.two_leg_from_incidence`). Open: the KA reading that the node's interior is the
+(`LinkKronComparison.two_leg_from_incidence`). Open: the ParticleSubstrate reading that the node's interior is the
 reference's wall side, and why the aperture is one cell wide.
 -/
 

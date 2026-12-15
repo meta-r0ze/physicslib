@@ -147,7 +147,7 @@ theorem localized_of_support_and_economy {C : Type*} {S : ClosedSurface} (shape 
 regulation reaches every held event at its tier) and its region is a held cone no later than its
 tier (`hrule`), the region is the whole held cone: `LocalizationByBoundary` with no boundary. For
 colour the spread is derived in `ColourLocalization.colour_localization` (the field on every shell,
-EP `ColourConfinement.coloured_support_unbounded`). -/
+ParticleAction `ColourConfinement.coloured_support_unbounded`). -/
 theorem delocalized_of_unconfined {C : Type*} (shape : Shape) (support : C → Tier)
     (reg : C → Tier → Finset Event)
     (hpre : ∀ c n, ¬ support c ≤ n → reg c n = ∅)

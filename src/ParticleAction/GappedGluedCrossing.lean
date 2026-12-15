@@ -28,7 +28,7 @@ glued root. Following `GenerationWalls`, wall T of generation `g` uses class
 triality followed by factor swap takes T to F, and certifies the six-reflection
 word on all 240 roots (`crossing_word_glued`, `crossing_word_pure`).
 
-`ControlledGluedRegister` checks this placement against the EP inventory. Fix a
+`ControlledGluedRegister` checks this placement against the ParticleAction inventory. Fix a
 generation and use F as the active wall, consistent with the second-wall
 convention of `WallChiralCurrent.kernel_projector`. Activity and the
 signed-axis index identify all 16 channels bijectively. The positive lepton

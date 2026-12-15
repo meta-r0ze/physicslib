@@ -7,7 +7,7 @@ import PersistenceMechanics.ReversibleEncoding
 
 Conditional node-interface results. Supplied requests, phases, bookings
 and loads are hypotheses of these APIs. E8Action owns the amplitude walk
-and physical generator. EP identifies conserved-sector rest-phase states.
+and physical generator. ParticleAction identifies conserved-sector rest-phase states.
 These interfaces serve registration, records and decay. They do not select
 a particle spectrum. Renewal and resource restoration belong to decay.
 
@@ -38,7 +38,7 @@ lepton axis, axes 1–3 the colour axes):
   enter the record Toll.
 
 So the colour reference does not force composites, and it does not supply a partial
-comparison angle. See the KA OVERVIEW (node registration, records and decay).
+comparison angle. See the ParticleSubstrate OVERVIEW (node registration, records and decay).
 -/
 
 noncomputable section

@@ -12,7 +12,7 @@ the only remaining branch is saturation also needs the two-branch placement
 admission; the theorem below states exactly the existing model scope.
 
 For colour, unequal clock maps alone do not prove zero time subtraction.
-With no owned boundary (EP `ColourConfinement.coloured_support_unbounded`) and no parent time
+With no owned boundary (ParticleAction `ColourConfinement.coloured_support_unbounded`) and no parent time
 subtracted, the configuration reading gives D (`colour_configuration_D`). A fully displaceable unanchored D-coordinate frame
 needs D regulated coordinates, but if they are all regulated at tier zero,
 NESTED fresh counts are D,0,0,..., not D at every tier. A per-tier D law must
@@ -43,7 +43,7 @@ def ColourSymmetricReading (read : E8Constants.PacketGaugeActions.Channels → Z
    read (.inr (.inl (c,s)))=read (.inr (.inl (c',s)))
 
 /-- **The parent clock reads the three colours differently.** On the channel carriers
-(EP `ChannelPlacement.channelE8`) the clock reading separates every pair of colours, on
+(ParticleAction `ChannelPlacement.channelE8`) the clock reading separates every pair of colours, on
 both walls and for both signs. The colour-breaking part comes from the clock plane's
 second vector `cv`, which is purely internal. -/
 theorem clock_reads_colours_apart : ∀ (s : Fin 2) (c c' : Fin 3),c≠c' →

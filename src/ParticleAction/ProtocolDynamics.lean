@@ -4,7 +4,7 @@ import ParticleAction.ProtocolInventory
 # The tier type
 
 `Tier = Fin 4`: the four geometric tiers, a point (`Δ⁰`), a line (`Δ¹`), an area (`Δ²`) and the
-budget level (FC `MassHop.declared_tier_sets`: leptons and down quarks `0, 1, 2`, up quarks
+budget level (ParticleConstants `MassHop.declared_tier_sets`: leptons and down quarks `0, 1, 2`, up quarks
 `0, 2, 3`). This is the canonical tier type of the tower.
 
 Decay labels live on the signed catalogue (`CatalogueSelection.Allowed`), whose conjugate entry is
@@ -17,7 +17,7 @@ namespace ParticleAction.ProtocolDynamics
 open ParticleAction.ProtocolInventory
 
 /-- The four tiers: a point, a line, an area, and the budget level above the last support dimension
-(FC `SupportDimension.no_support_dimension_three`). Leptons and down quarks hold `0, 1, 2`, up
+(ParticleConstants `SupportDimension.no_support_dimension_three`). Leptons and down quarks hold `0, 1, 2`, up
 quarks `0, 2, 3`. -/
 abbrev Tier := Fin 4
 

@@ -7,7 +7,7 @@ import ParticleAction.CatalogueSelection
 
 **Channels to records.** A catalogue channel names an internal carrier (axis and sign,
 `ParticleSubstrate.SectorPillars.carrier`) on one wall. A massive fermion is one record spanning its left
-and right channel, which share the carrier (KA `RecordLabels`, `moving_on_sites`, `hop_electric`), so
+and right channel, which share the carrier (ParticleSubstrate `RecordLabels`, `moving_on_sites`, `hop_electric`), so
 the record's internal label is the channel's carrier (`channelCarrier`).
 
 * `channel_charge`: the record's internal charge is the catalogue's electric label, for all 16
@@ -89,7 +89,7 @@ theorem scalar_vertex_allowed : ∀ (b : Bool) (g : E8Substrate.Generation) (c :
 /-! ## The conjugate entry -/
 
 /-- **The conjugate entry is the record on the `-E` branch.** The record reversal (wall exchange and
-time reversal, KA `RecordLabels.reversal_update`) maps the rest record to the energy `-E` mode
+time reversal, ParticleSubstrate `RecordLabels.reversal_update`) maps the rest record to the energy `-E` mode
 (`reversed_rest_mode`): its phase runs backward, and its internal label, so its internal charge
 `q`, is unchanged. The catalogue's conjugate entry carries `-q` (`Catalogue.conjugateLabels`). So
 the conjugation flag is the branch sign, and the conjugate's charge is the branch sign times the

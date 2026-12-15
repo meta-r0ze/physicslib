@@ -9,7 +9,7 @@ A permutation fixing omitted class 0 is identity or the canonical reference
 exchange (1 with 2). ChannelSymmetry.flip keeps the lepton axis while hada
 moves its carrier to a spinor class. These facts concern the reference-only
 internal action. They do not prove a residual symmetry of the joint clock
-and reference background: the EP transported pair differs from the raw clock
+and reference background: the ParticleAction transported pair differs from the raw clock
 pair, and retaining both rays fixes all keys.
 
 z2_form, antisym_eigen and antisym_protected classify links that are assumed

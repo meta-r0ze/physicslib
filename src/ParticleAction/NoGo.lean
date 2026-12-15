@@ -13,7 +13,7 @@ import PersistenceMechanics.Requirements
 import Mathlib.InformationTheory.Hamming
 
 /-!
-# Constraints from retired EP constructions
+# Constraints from retired ParticleAction constructions
 
 These counterexamples constrain future particle identification. They do not
 select the amplitude generator, an energy reference or a particle identity.

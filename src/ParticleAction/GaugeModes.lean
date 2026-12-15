@@ -4,7 +4,7 @@ import E8Constants.ScalarLedger
 /-!
 # Gauge and scalar modes: polarizations, spin and the scalar
 
-Fermions are records on sites (KA `RecordLabels`). Gauge modes live on links: every hop update is
+Fermions are records on sites (ParticleSubstrate `RecordLabels`). Gauge modes live on links: every hop update is
 transport by a unique unitary link (E8Action `GaugeTransport.extract_unique`, `extract_unitary`).
 A link has one component per D4 direction, so a plane-wave link mode of momentum `k` has a
 polarization `ε : Fin 4 → ℝ` (time first, one time direction: `E8Substrate` signature postulate).

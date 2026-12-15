@@ -222,6 +222,9 @@ A generation is a packet of three class slots, read from the placed E8 channels
   carrier gives a common record (`decoded`). The active transfer is lumpable for the label
   (`active_lumpable`); with the companion the minimal closed readout is (present label, next
   label) (`future_iff`); `linked` gives the passive whole.
+- Coherence of the in-block transfer follows from the event premise the dressing uses: the loss is
+  registered, the in-block part is not, so it leaves no path record (SCOPE, Named premises).
+  The amplitudes, routes and their premises are ParticleTransfer's (its OVERVIEW and TODO).
 
 ## Lessons from the node and flavour work (2026-12-12 to 2026-12-15)
 

@@ -17,7 +17,7 @@ antipodal-odd restriction. The class c selects an internal triality frame,
 not a second generation index. One existing key chart is used for all types.
 
 The Clifford map annihilates internal directions, and the aligned root shifts
-have no internal displacement. EP's TypedModesBridge certifies the actual
+have no internal displacement. ParticleAction's TypedModesBridge certifies the actual
 reference placement (2,0,0,0) in the aligned internal D4. No Dirac component is
 identified with one of those four internal axes. SectorCharge's raw carrier
 readout is reused; its odd coordinate isometry is not used for the new states.
@@ -43,7 +43,7 @@ real lazy branch needs the existing positive-real-product premise; its offset
 changes the zero's wall, not its charge. No rates or measured masses are chosen.
 
 The statements concern the supplied first-order light operator. The physical
-sector admission, its identification with the full KA coin, and the event/rate
+sector admission, its identification with the full ParticleSubstrate coin, and the event/rate
 law remain open. The internal-axis Dirac realization and its duplicate conflict records are
 retired. ColourRegister.colour_not_on_axes remains the placement-independent
 no-go theorem. This is the canonical spin/type/generation placement.
@@ -435,7 +435,7 @@ theorem onSites_internal_free (c : Fin 3) (A : Matrix ConcreteFermion.Sites Conc
  simp [onSites,liftInternal,kroneckerMap_apply,Matrix.one_apply,h]
 
 /-- This is an internal carrier reference, independent of the spacetime
-Dirac polarizations. Its placement in E8 is certified downstream in EP. -/
+Dirac polarizations. Its placement in E8 is certified downstream in ParticleAction. -/
 abbrev internalReference : InternalCarrier 0 := SectorCharge.nu
 
 theorem reference_axis : CarrierEvents.vector internalReference=![2,0,0,0] ∧

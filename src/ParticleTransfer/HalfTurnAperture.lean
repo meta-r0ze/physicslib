@@ -77,8 +77,9 @@ theorem in_cycle_quark :
         Fintype.card (E8Action.CarrierEvents.Carrier 1) : ℕ)) 1 = Real.pi / 14 := by
   rw [ParticleAction.Transfer.HalfTurnMixing.quark_channels, channel_element]; norm_num
 
-/-- Historical name for a channel count at unit length. No endpoint or mode is asserted. -/
-theorem in_cycle_lepton :
+/-- The lepton share: π over the 10 lepton type-preserving channels at unit length. The lepton
+12 route is the jump on the omitted chart (`LeptonRoutes`); no route is asserted here. -/
+theorem lepton_share :
     ohmic (Real.pi / ((Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
       E8Constants.CarrierRepresentation.onLepton v = true).card +
         Fintype.card (E8Action.CarrierEvents.Carrier 1) : ℕ)) 1 = Real.pi / 10 := by

@@ -10,7 +10,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 At the physical tick (`E8Substrate.ClockScale.recordTick`, `1/Delta` electron time units) one mode
 record holds at most `pi Delta` (about 135) electron masses (`E8Action.Execution.ModeRecord.single_line_iff`).
 A row of mass `m` (electron units) therefore needs at least `lines m = ceil(m/(pi Delta))` lines
-(KA `LineCount.electron_unit_line_count`):
+(ParticleSubstrate `LineCount.electron_unit_line_count`):
 
 | Row | Mass (electron units) | Lines |
 | --- | --- | --- |

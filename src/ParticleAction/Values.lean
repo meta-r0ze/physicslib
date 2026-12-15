@@ -4,7 +4,7 @@ import ParticleAction.PhysicalUnits
 import ParticleAction.EPLabelGen
 
 /-!
-# Public EP exports
+# Public ParticleAction exports
 
 This module exports these names, and defines no new physical reading.
 
@@ -15,7 +15,7 @@ This module exports these names, and defines no new physical reading.
 * Generation type and cardinality: `E8Substrate.Generation`.
 
 Lepton masses come from `ParticleConstants.Values` (the Tier Ladder rows). Lepton decays are
-rebuilt there (FC TODO, Decays).
+rebuilt there (ParticleConstants TODO, Decays).
 -/
 
 namespace ParticleAction.Values

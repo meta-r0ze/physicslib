@@ -9,7 +9,7 @@ import E8Constants.ElectroweakE8
 /-!
 # Subsystem A: line capacity
 
-`lineCapacity`: the principal-phase intake per line (KA). `RefreshAllocation`: all service fits in
+`lineCapacity`: the principal-phase intake per line (ParticleSubstrate). `RefreshAllocation`: all service fits in
 one refresh. `additive_line_reading`: Rule 1 gives the additive line budget. `provisionEntry`: a
 Capacity ledger entry.
 -/

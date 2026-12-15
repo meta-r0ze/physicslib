@@ -124,7 +124,7 @@ theorem held_is_support_dimension {dimension : Invariant → ℕ} {held : ℕ �
 /-- With the support typing, three coordinate types have support dimensions
 0, 1 and 2 (count/channel, configuration, boundary); no type has dimension 3. So a
 tier above the boundary tier has no coordinate type to regulate: it is the budget
-level (EP `TierLedger`: tier 3 is interface saturation). -/
+level (ParticleAction `TierLedger`: tier 3 is interface saturation). -/
 theorem no_support_dimension_three {dimension : Invariant → ℕ} (ht : SupportTyping dimension) :
  ∀ i : Invariant,dimension i≤2 := by
  obtain ⟨h0,h1,h2,h3⟩ := ht

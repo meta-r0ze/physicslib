@@ -3,7 +3,7 @@ import ParticleConstants.CoefficientPremises
 /-!
 # The decay registry: every factor of a lepton width and what it rests on
 
-Decays are rebuilt on the Tier Ladder rows one at a time (FC TODO, Decays). This registry lists
+Decays are rebuilt on the Tier Ladder rows one at a time (ParticleConstants TODO, Decays). This registry lists
 each factor of the muon width and of the tau leptonic widths, its slot in the six-pillar channel
 (`MuonDecay.muonChannel`, one slot convention for every library), and the premises behind it in the four classes of `CoefficientPremises`. A Standard
 Model formula is never `mathematics`: it stays `model` until its substrate counterpart is derived
@@ -20,14 +20,14 @@ value of that integral is `mathematics`. The `model` premises form the decay wor
 | massive daughter phase `f(r)` | Capacity | derived (`MassiveWidth`) |
 | threshold | Margin | nearest cheaper final derived; record threshold derived for the electron (`ElectronThreshold`) |
 | charged-current only | Governor | named premise (`SectorStability.ChargedCurrentOnly`) |
-| lepton number | Map | label filter; vertex conservation derived (EP `CatalogueRecords`) |
+| lepton number | Map | label filter; vertex conservation derived (ParticleAction `CatalogueRecords`) |
 | radiative (QED) factor | Margin | `MuonDecay.radiativeFactor`: H1 proved (`F1_integral`); the inclusive rate is one forward quantity (`E8Action.InclusiveRate`); vertex kernels derived over the zone (`ShiftedZone`); the substrate-to-continuum rate is derived (vertex, real emission, soft share, joint limit; `RealEmission`, `SoftRegion`); the tree amplitude's bounds and continuum integral = F1 are mathematics; H2: substrate-to-continuum by Reisz's power-counting theorem with the D4 conditions proved (`ZoneReduction.reisz_conditions`), values mathematics; the charged-fermion line is the aligned-root line (upstream) |
 | running coupling at the parent mass | Margin (inside the radiative factor) | coefficient from `E8Action.RunningCoefficients` (`MuonDecay.running_coefficient`) |
 | W propagator | Protocol, C (link) | `MuonDecay.wFactor`: E8 M_W; 3/5 coefficient, truncation and the true-factor enclosure derived (`w_application`) |
 | tau hadronic channel | B (colour) | parton count from E8; strong dressing supplied |
 
 The legacy lepton ledger and the decay adapters built on it were retired (git history); the
-generic machinery stays in EP-Decay with masses as parameters (`MuonRate`, `MassiveWidth`,
+generic machinery stays in ParticleAction-Decay with masses as parameters (`MuonRate`, `MassiveWidth`,
 `MassiveDaughterSpectrum`, `ElectronMeasure`, `DecayLaw`, `RateModel`, `SectorStability`).
 -/
 namespace ParticleTransitions.DecayPremises
@@ -75,13 +75,13 @@ def premisesOf : Factor → List Premise
    [⟨"nearest cheaper final with the same Q/B/L (Margin)", upstream,
       "ParticleTransitions.SectorStability.NearestGap; CatalogueSelection.threshold_forbids_decay"⟩,
     ⟨"all-final threshold over many-body states", upstream,
-      "EP CatalogueSelection.negative_threshold (record level: a record spans its left and right channel); electron: ParticleTransitions.ElectronThreshold.electron_threshold_stable (FC rows, E8 W)"⟩]
+      "ParticleAction CatalogueSelection.negative_threshold (record level: a record spans its left and right channel); electron: ParticleTransitions.ElectronThreshold.electron_threshold_stable (ParticleConstants rows, E8 W)"⟩]
  | .chargedCurrentOnly =>
    [⟨"ChargedCurrentOnly decay operator", model,
       "ParticleTransitions.SectorStability (named; radiative_cheaper shows labels alone do not force it)"⟩]
  | .leptonNumber =>
    [⟨"joint Q/B/L conservation at each vertex", upstream,
-      "WalkCharge.wall_charge_iff; EP CatalogueRecords.weak_vertex_allowed, colour_vertex_allowed, scalar_vertex_allowed"⟩]
+      "WalkCharge.wall_charge_iff; ParticleAction CatalogueRecords.weak_vertex_allowed, colour_vertex_allowed, scalar_vertex_allowed"⟩]
  | .radiative =>
    [⟨"int_0^1 F1 = pi^2 - 25/4 for the closed-form candidate", upstream, "proved: RadiativeFactor.F1_integral"⟩,
     ⟨"defined regulated muon self-energy kernel is integrable; local term integrates to 1", upstream,
@@ -143,7 +143,7 @@ def premisesOf : Factor → List Premise
     ⟨"truncation of the squared propagator: second order, at most 12 (m/M_W)^4", upstream,
       "WPropagator.remainder_bounds (pointwise; integrated with F0 >= 0, int F0 = 1)"⟩,
     ⟨"the transverse W factor of any normalized spectrum lies in [1 + 2 eps m1, 1 + 2 eps m1 + 12 eps^2]", upstream,
-      "WPropagator.transverse_bounds (any daughter masses: only q^2 <= m^2 is used); the exchange carries the massive link mode's polarization sum (TopWidth.polSum, EP GaugeModes.massive_polarizations) over q^2 - M_W^2"⟩,
+      "WPropagator.transverse_bounds (any daughter masses: only q^2 <= m^2 is used); the exchange carries the massive link mode's polarization sum (TopWidth.polSum, ParticleAction GaugeModes.massive_polarizations) over q^2 - M_W^2"⟩,
     ⟨"massive-electron first moment m1 in [0.299, 0.301]; longitudinal q^mu q^nu / M_W^2 term |L| <= 1e-9 of the rate", mathematics,
       "values of defined continuum integrals over the massive contact spectrum: m1 = 0.30004, L = -8.4e-11 (E8 rows and tree M_W; interference, the q-slash currents give m_mu and m_e scalar currents), square 2e-19 (tools/w_factor_check.py)"⟩,
     ⟨"the true W factor and the lifetime enclosure", upstream,

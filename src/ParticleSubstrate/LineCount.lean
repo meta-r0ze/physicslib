@@ -26,9 +26,9 @@ The geometric counts below use the existing root lists. A geometric root
 line is the antipodal pair {r,-r}; it is not proved to be an independent
 phase-carrying line. The 6/6/12 root orbits are oriented update directions,
 not three generation populations. Every aligned root update has zero glue
-key and the same counts are available at every generation key. EP channel
+key and the same counts are available at every generation key. ParticleAction channel
 and restricted generation-orbit counts are downstream facts cited in the
-KA overview; they cannot be imported into this earlier library.
+ParticleSubstrate overview; they cannot be imported into this earlier library.
 -/
 noncomputable section
 namespace ParticleSubstrate.LineCount

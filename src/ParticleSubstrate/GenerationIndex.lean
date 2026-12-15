@@ -9,14 +9,14 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 # Generation-index constraints and Wilson-root rate diagnostics
 
 Carrier class c, omitted packet class o, and aligned address key are separate
-indices. In EP's placement order g, o=g-1 and the key is E8Substrate.Generation.key g.
+indices. In ParticleAction's placement order g, o=g-1 and the key is E8Substrate.Generation.key g.
 The native-class internal-key map is key(c+1), so the omitted class has the
 packet key; an occupied component does not. A carrier lies in two packets
 (GenerationEncoding.fibre_card). Bijections of three-element index sets do
 not identify these different state inventories.
 
-EP's existing placement, carrier and charge theorems are packaged downstream
-in ParticleAction.GenerationIndexBridge; KA imports no later paper.
+ParticleAction's existing placement, carrier and charge theorems are packaged downstream
+in ParticleAction.GenerationIndexBridge; ParticleSubstrate imports no later paper.
 The tests here use the supplied address/class sector and the actual spin
 matrices. ReferenceFixed is an inventory support test: the reference internal
 class key is not silently identified with the key of an occupied joint packet. They do not admit a new tensor-product physical mode or identify

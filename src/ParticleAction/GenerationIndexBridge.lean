@@ -2,7 +2,7 @@ import ParticleSubstrate.FixedWalk
 import ParticleAction.TrialityWalk
 import ParticleAction.Catalogue
 
-/-! Downstream table bridge: KA imports no EP module. These are bijections of
+/-! Downstream table bridge: ParticleSubstrate imports no ParticleAction module. These are bijections of
 index sets and certified placement tables, not an occupied-mode intertwiner. -/
 noncomputable section
 namespace ParticleAction.GenerationIndexBridge

@@ -11,7 +11,7 @@ ParticleAction.Transfer.ExchangeConventions.referenceOmittedExchange. A unique g
 cost invariant under this permutation is fixed by it: v1 = v2. Cost invariance
 and existence/uniqueness are hypotheses, not consequences of Closure. This
 permutation is NOT the raw clock exchange. Keeping both clock and reference
-rays fixes all EP keys instead (TrialityWalk.reference_ray_fixes_generations).
+rays fixes all ParticleAction keys instead (TrialityWalk.reference_ray_fixes_generations).
 
 balanced_rows_of_reference_pair additionally takes a phased column relation
 to the supplied matrix rows. Calling those rows mu and tau, and taking the

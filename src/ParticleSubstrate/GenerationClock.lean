@@ -7,7 +7,7 @@ import Mathlib.Tactic
 /-!
 # Generation keys and the full clock plane
 
-The keys are (0,1), (1,0), (1,1). EP's `TrialityWalk.key_index_table`
+The keys are (0,1), (1,0), (1,1). ParticleAction's `TrialityWalk.key_index_table`
 gives this order to `E8Substrate.Generation.key`. No downstream placement
 is imported here. `ClockSymmetry.full_generation_image` already proves the
 cu stabilizer's 1+2 split. Keeping the full clock reading removes its swap:
@@ -36,7 +36,7 @@ crossing or phase workload at the other keys. A required visit once per
 refresh, and a price for that
 visit, need an execution premise; neither follows from the clock geometry.
 
-This differs from retaining the lepton reference ray. EP
+This differs from retaining the lepton reference ray. ParticleAction
 `TrialityWalk.reference_ray_fixes_generations` already treats that case.
 Flavor `ExchangeConventions.reference_transport` and `exchanges_distinct`
 keep its exchange distinct from the raw clock exchange. Flavor
@@ -48,7 +48,7 @@ noncomputable section
 namespace ParticleSubstrate.GenerationClock
 open E8Action.ClockRing E8Action.ClockAlignment ClockSymmetry
 
-/- Existing nonzero discriminant keys, in EP's certified index order. -/
+/- Existing nonzero discriminant keys, in ParticleAction's certified index order. -/
 
 /-- cv is a zero-key vector, so fixing two independent glue classes is
 not the reason that the full plane distinguishes the keys. -/

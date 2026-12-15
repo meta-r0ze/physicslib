@@ -12,7 +12,7 @@ The nonzero keys map injectively to clock, reference and neither.
 A finite region, certified invariant configuration data, a unitary symmetry
 representation and charge operator remain supplied. This is not a selected
 physical covariance representation, periodic particle or action functional.
-The upstream template and its selection diagnostics do not import EP.
+The upstream template and its selection diagnostics do not import ParticleAction.
 -/
 noncomputable section
 namespace ParticleAction.GeneratorConstraintBoundary

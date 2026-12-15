@@ -12,7 +12,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 three inputs hold. Each is read here from the substrate and PM, with no added choice.
 
 * **Gauss.** A physical state is gauge invariant (the gauge layer, `GaugeInvariance`; colour has
-  no invariant readout off the singlet, KA `ColourMap`). Inside a closed shell whose links all
+  no invariant readout off the singlet, ParticleSubstrate `ColourMap`). Inside a closed shell whose links all
   carry the trivial representation, the constant gauge rotations act on the region through the
   source alone, so the source's state must be fixed by all of `SU(3)`. Neither the fundamental
   (`fundamental_no_fixed`), its conjugate (`conjugate_no_fixed`) nor the adjoint

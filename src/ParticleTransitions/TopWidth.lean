@@ -12,7 +12,7 @@ charged-current vertex `(g/(2√2)) γ^μ (1 − γ⁵)` (E8Action `ChargedCurre
 
 * `polSum`: the W polarization sum `−g_{μν} + k_μ k_ν / M²`. At rest (`polSum_rest`) it is the
   projector onto the three spatial directions, the polarizations of a massive link mode
-  (EP `GaugeModes.massive_polarizations`).
+  (ParticleAction `GaugeModes.massive_polarizations`).
 * `polarization_contraction`: the V−A trace (`VATrace.W`) contracted with `polSum`:
   `16 a·b + 8 (2 (a·k)(b·k) − k² a·b)/M²`.
 * Kinematics in the top's rest frame (`pt`, `pb`, `kW`): the daughter along `+z`, the W recoiling

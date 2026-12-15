@@ -7,7 +7,7 @@ import ParticleTransitions.TopWidth
 
 `CatalogueSelection.negative_threshold` reduces the stability of a negatively charged record to one
 fact: every other negative colour-singlet object is heavier. This file proves that fact for the
-electron from the FC rows and the E8 W mass, with no supplied ordering.
+electron from the ParticleConstants rows and the E8 W mass, with no supplied ordering.
 
 * **Which key is the electron.** `RowTemplate.leptonRowOf`: placed index 1 (key `(1,0)`) has no
   long branch, so it is the e row; index 0 is mu, index 2 is tau (`lepton_switches`,

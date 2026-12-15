@@ -62,7 +62,7 @@ theorem readout_lepton_13 :
 
 /-- **Passages per event (candidate reading of the readout).** The records an event moves across
 the interface: a lepton-axis record is its own owner, one passage; a colour record runs inside a
-composite that owns its closing path (FC `BoundaryHolonomyOwnsPath`, `CoveringAtRest`: the runner
+composite that owns its closing path (ParticleConstants `BoundaryHolonomyOwnsPath`, `CoveringAtRest`: the runner
 includes, the owner saves), so the event moves the runner and the owner, two passages. -/
 def passages (onAxis : Bool) : ℕ := if onAxis then 1 else 2
 

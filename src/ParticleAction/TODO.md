@@ -4,17 +4,6 @@ The catalogue has no open items. The node's laws hold for every admitted update 
 "Node"). Its primitive program, prices, owners, ports and deadlines are named implementation
 premises, not open work: OVERVIEW, "Lessons from the node and flavour work".
 
-## Flavour transfer
-
-No open item. The transfer amplitudes and their premises are owned by ParticleTransfer TODO:
-- s12 = π/14 rests on two cited readings (ParticleTransfer `HalfTurnAperture`): Closure's equal
-  share over the 14 type-preserving channels, and interface-limited conduction (a unit-width
-  boundary of Barbier length π, one cell thick, carries π in total). That is the "compulsory
-  amplitude load" the first-transfer selection needed.
-- Coherence of the in-block transfer follows from the event premise the dressing already uses:
-  the loss is registered, the in-block part is not, so it leaves no path record
-  (SCOPE, Named premises; `Transfer.FirstTransfer.decoded` is the mechanism).
-
 ## Named premises (not worked unless a value needs them)
 
 - The order of the three reference passages. Of the three forward-compatible orders, only

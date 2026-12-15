@@ -37,10 +37,3 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   Protocol, Toll legs and Margin; it books no registration toll, and the node's own toll pillar,
   `E8Substrate.tollTerm` = 1.19e-5, is the same size as the gap; that is a reading to test against
   ParticleSubstrate's open primitive registration, not a fit).
-
-## Mixing from the mass operator (parked)
-
-- The hop-record mass operators give CKM = identity (OVERVIEW, "Mass frames"). A mixing route
-  through the mass operator needs one static input that reaches two active outputs without
-  cancellation, and the overlap of their residual records. Parked until the flavour-transfer
-  items in ParticleAction TODO close.

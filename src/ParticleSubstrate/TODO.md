@@ -12,7 +12,8 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 
 ## Stream binding: what a part holds
 
-Needed for the u and d rows (ParticleConstants TODO, "u and d rows").
+Needed for the u and d rows (ParticleConstants TODO, "u and d rows"). Cheap test of
+`BoundaryHolonomyOwnsPath`: `tools/boundary_stream_check.py`.
 
 - Derive the part-to-stream map and the cost of holding it. Connect the boundary streams in ParticleConstants and
   BoundaryHolonomyOwnsPath to WallRestPhase.StreamBinding and an admitted common clock.

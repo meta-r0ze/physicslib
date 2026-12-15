@@ -110,7 +110,7 @@ The carry has three parts. Each is now placed:
 | Part | Status |
 | --- | --- |
 | Overall phase | Free and not observable: persistence is a ray property (`E8Action.RayPersistence.persists_smul`). |
-| Branch sign (`E` or `-E`) | Not selected by the record: its booking is the same on both branches (`ModeRecord.flag_branch_symm`). It is the conjugation label: the conjugate entry is the record on the `-E` branch (EP `CatalogueRecords.conjugate_record`). Lepton-number conservation at the vertex fixes it (EP `CatalogueRecords.weak_vertex_allowed`, `CatalogueSelection.leptonic_template`). |
+| Branch sign (`E` or `-E`) | Not selected by the record: its booking is the same on both branches (`ModeRecord.flag_branch_symm`). It is the conjugation label: the conjugate entry is the record on the `-E` branch (ParticleAction `CatalogueRecords.conjugate_record`). Lepton-number conservation at the vertex fixes it (ParticleAction `CatalogueRecords.weak_vertex_allowed`, `CatalogueSelection.leptonic_template`). |
 | Weight | The channel's share of the total rate (`handoffWeight`). The muon has one channel, so its weight is one. |
 -/
 

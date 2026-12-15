@@ -6,7 +6,7 @@ import E8Action.WallRest
 /-!
 # Common wall coordinates do not identify a scalar vertex
 
-This module stops at the first link-identification test. KA's coefficient
+This module stops at the first link-identification test. ParticleSubstrate's coefficient
 space is exactly ConcreteFermion.Sites = Fin 4 + Fin 4, the space used by
 the concrete DomainWallSpectrum Hamiltonian. There is no second incompatible
 outer-wall index type here. But outer wall, spinor chirality and packet

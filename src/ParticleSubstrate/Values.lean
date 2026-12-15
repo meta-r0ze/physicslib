@@ -33,7 +33,7 @@ its theorem.
 
 ### Periods per route
 
-These bounds describe the supplied serial words and named layouts. The retired EP restoring-capacity mass route used some of these schedules. The clock certificates remain conditional on the stated word and clock.
+These bounds describe the supplied serial words and named layouts. The retired ParticleAction restoring-capacity mass route used some of these schedules. The clock certificates remain conditional on the stated word and clock.
 
 Count elapsed serial ticks, with carry across periods allowed. For a
 block total of `B` whole ticks, a frame-aligned start and exclusive
@@ -124,7 +124,7 @@ explored duration options span `1/8 ≤ r ≤ 1/2`. The two conditional
 six-reflection ratios above are above the preferred range under equal
 normalization. Neither number selects a pulse, a clock, or a record.
 See [first-row wall leakage](../ParticleTransfer/TODO.md#first-row-wall-leakage)
-and the [EP readout comparison](../ParticleSubstrate/OVERVIEW.md#node-registration-records-and-decay).
+and the [ParticleAction readout comparison](../ParticleSubstrate/OVERVIEW.md#node-registration-records-and-decay).
 
 ### Per-instance rates
 
@@ -146,7 +146,7 @@ parallel instances. G and O govern which opportunities are used.
 | Record path | One FIFO output and one incoming packet accepted per FIFO step, with the record bank shifted. | `RecordTransport.tick_fifo`, `Components.fifo_tick_ports`. FIFO steps per physical tick are T. |
 | Boundary | At most one booked exported bit erased per port per tick, and at most 43 per port per period. | `Components.erased_bits_le_one`, `cycle_erased_le_period`. Actual exports and disposition are B. |
 | Maintenance | A specified job uses one root event. | `RootMaintenance.event_is_root`. Jobs fitting simultaneously or per period are J/T. |
-| EP endpoint | Logical comparisons per candidate write or insertion. | [Clock requirements](OVERVIEW.md#retained-classical-limits-and-counterexamples). Clock placements and admitted consumer visits are T/U. |
+| ParticleAction endpoint | Logical comparisons per candidate write or insertion. | [Clock requirements](OVERVIEW.md#retained-classical-limits-and-counterexamples). Clock placements and admitted consumer visits are T/U. |
 
 ### Margin in matching units
 

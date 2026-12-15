@@ -51,7 +51,7 @@ theorem uniform_if_maximin (p : Channels → ℝ)
 /-- An alternative uniformity proof when the writer's inputs really inherit
 the invariant 32-carrier preparation by restriction and renormalization.  The
 injective placement `emb` into the substrate channels is supplied by the
-caller (EP: `ChannelPlacement.packetChannel`). -/
+caller (ParticleAction: `ChannelPlacement.packetChannel`). -/
 theorem uniform_if_inherited
     (emb : Channels → Bool × E8Substrate.ChannelSymmetry.V4)
     (_emb_inj : Function.Injective emb)

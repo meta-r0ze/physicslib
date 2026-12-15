@@ -42,7 +42,7 @@ lepton = `(true,false)` (neutrino), in `(sector,position)` order. -/
 def refRecord (colourReference : Bool) : Record :=
   if colourReference then (false, false) else (true, false)
 
-/-- Task H Step 1: the reference records reproduce both EP rows. -/
+/-- Task H Step 1: the reference records reproduce both ParticleAction rows. -/
 theorem writeFlagCount_eq_hamming :
     ∀ (colourReference : Bool) (c : Channels),
       WireSchedule.writeFlagCount colourReference c =

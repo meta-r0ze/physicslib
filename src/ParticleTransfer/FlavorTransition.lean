@@ -9,7 +9,7 @@ The flavor event is a transition between admitted label records (`flavorTransiti
 lands on one branch `j` per event with weight `|V_gj|²`, read by the node's record
 (`ckm_branch_is_born`); the weights sum to one.
 
-Open: identify each label state's `LightParams` with its EP catalogue mode (EP owns the catalogue);
+Open: identify each label state's `LightParams` with its ParticleAction catalogue mode (ParticleAction owns the catalogue);
 the companion update of the in-cycle word (`ParticleAction.Transfer.InCycleEvent.selected_encode`).
 -/
 

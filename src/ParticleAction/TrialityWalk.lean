@@ -11,7 +11,7 @@ import E8Action.GenerationWalls
 
 There are three different indices. Carrier c labels one D4 minimal-vector
 class. GenerationEncoding.PacketCarriers g contains the two classes other
-than g. EP generation g is a nonzero aligned E8 glue key. Identifying these
+than g. ParticleAction generation g is a nonzero aligned E8 glue key. Identifying these
 encodings with a physical particle sector is not proved by their counts.
 
 The clock and the lepton reference do not belong to one common internal
@@ -28,7 +28,7 @@ They never couple the spinor classes. Raw beta has different fixed-point
 counts in the two spinor classes. On the selected odd coordinate sectors,
 all classes instead realize the same four-mode beta and link matrices.
 The common observed vacuum Hamiltonian is class symmetric even under S3.
-Neither statement identifies the classes with physical EP generations.
+Neither statement identifies the classes with physical ParticleAction generations.
 
 A retained orientation, the fixed root words and the ordered split are
 operators or incidence data, not vectors with a glue class. Their symmetry
@@ -45,7 +45,7 @@ it cannot be inferred from the within-class chirality flip.
 Flavor is read only. GenerationLink uses an omitted-class index and its
 residual exchange is 1 with 2. ReferenceFlavor.reference_omitted_pair_balance assumes
 that exchange on a unique least-cost reference; balanced_rows_of_reference_pair also assumes
-the charged-lepton basis identification. EP placed channels omit native
+the charged-lepton basis identification. ParticleAction placed channels omit native
 classes in order (2,0,1). Under that common
 class transport the raw clock exchange is 0 with 1 on omitted classes,
 whereas the flavor reference uses 1 with 2. An identity of bare Fin 3

@@ -224,7 +224,7 @@ mass and no amplitude generator.
 
 | Module family | Certifies | Input or open link |
 | --- | --- | --- |
-| `RingReceiver`, `LocalController` | Reversible streams, guarded operations | Readout and record interpretation |
+| `RingReceiver`, `LocalController` | Reversible streams, guarded operations (exact enumeration with orbit multiplicity: `tools/ring_receiver_check.py`) | Readout and record interpretation |
 | `Interface`, `Components`, `Values` | Conditional exports, packet banks | Register ownership |
 | `HandoffAdmittance`, `TwoSiteHandoff`, `OpenHandoff`, `OpenReferenceFlow` | Handoff and reference transfer identities | Source preparation, renewal |
 | `RootClockCalibration`, `ClockedRootTrials` | Pulse and trial calibration | Supplied pulses |

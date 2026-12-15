@@ -44,8 +44,8 @@ a0+a1>0 and a2>=0. With only silent links active the all-pi corner remains
 ungapped; no universal doubler claim follows for unrestricted rates.
 
 The Economy light operator in OtherWallFlipEvent/CyclicSeesaw is a distinct
-flavor input. No intertwiner identifies its Fin 3 coordinate with KA's
-address glue keys or with EP's electric-charge catalogue. The Wilson walk
+flavor input. No intertwiner identifies its Fin 3 coordinate with ParticleSubstrate's
+address glue keys or with ParticleAction's electric-charge catalogue. The Wilson walk
 keeps those keys for any on-site coin. At the Wilson point a first-wall,
 positive-gamma zero mode differs from every supplied reference background;
 zero energy alone therefore cannot identify the reference. This does not
@@ -54,7 +54,7 @@ Its generation and electric-charge labels remain undetermined here.
 ReferenceWallFactorization also uses zero detuning on the reference wall
 and a generation-space flip on the other wall. The present scalar coin has
 equal detunings on both walls. No theorem here identifies its W-m0 with
-that asymmetric model's delta_O. EP's conditional glued-register crossing
+that asymmetric model's delta_O. ParticleAction's conditional glued-register crossing
 and charged-insertion selectors do not supply this Wilson-mode intertwiner.
 -/
 noncomputable section
@@ -733,7 +733,7 @@ theorem silent_corner_counterexample (u : ℝ) :
     exact sub_eq_zero.mp hs
   exact ⟨hv,he,by rw [he,sub_self,DetuningGap.light_gap_zero]⟩
 
-/-- A Wilson family still preserves KA address keys for every on-site coin.
+/-- A Wilson family still preserves ParticleSubstrate address keys for every on-site coin.
 This is not the flavor permutation in the separate cyclic light operator. -/
 theorem walk_preserves_keys (q : ℕ) [NeZero q] (hq : 2 ∣ q) (a : Fin 3 → ℝ)
     (coin : ℝ → Mat) (t : ℝ) (key : E8Substrate.Glue) :

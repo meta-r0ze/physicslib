@@ -10,7 +10,7 @@ import ParticleAction.Catalogue
 /-!
 # The mass hop: the one generation-dependent step
 
-KA proves that every spacetime update has glue key zero and the same counts at every
+ParticleSubstrate proves that every spacetime update has glue key zero and the same counts at every
 key (`ParticleSubstrate.LineCount.root_zero_key`, `root_counts_at_key`). So A-side dynamics
 cannot tell generations apart. The mass link from a left-handed lepton record to its
 right-handed partner does change the key: the two sit in different classes.
@@ -19,13 +19,13 @@ right-handed partner does change the key: the two sit in different classes.
 carriers (right minus left) of generation `g`, sign `s`. They are exactly the roots that
 carry a left packet to a right packet (`hop_moves_packets`).
 
-| EP placed index | Hop key | Clock readings (s = 1, charged lepton) | In-phase hops per sign | Mean advance |
+| ParticleAction placed index | Hop key | Clock readings (s = 1, charged lepton) | In-phase hops per sign | Mean advance |
 | --- | --- | --- | --- | --- |
 | 0 | (0,1), clock | 0, 1 x6, 2 | 1 | 1 |
 | 1 | (1,0), reference | 0 x4, 1 x4 | 4 | 1/2 |
 | 2 | (1,1), neither | -2 x4, -1 x4 | 0 | 3/2 |
 
-The hop key is EP's placed generation key (ParticleTransfer OVERVIEW). The in-phase hops over
+The hop key is ParticleAction's placed generation key (ParticleTransfer OVERVIEW). The in-phase hops over
 both signs are 2, 8, 0: the silent-root counts of `GenerationClock.silent_tier_square`.
 Those counts are mass-hop facts. Each left packet has four hops (`hops_per_packet`). Only
 the reference generation has a rest packet, one whose four hops all stay in phase
@@ -63,7 +63,7 @@ def packets (g : Fin 3) (c : Channels) : List V :=
 def hopRoots (g : Fin 3) (s : Fin 2) : List V :=
   rootList.filter fun r => internalProjection r = channelE8Gen g (leptonR s) - channelE8Gen g (leptonL s)
 
-/-- EP's placed generation keys. -/
+/-- ParticleAction's placed generation keys. -/
 
 theorem hop_count : ∀ g s, (hopRoots g s).length = 8 := by decide +kernel
 
@@ -455,7 +455,7 @@ In every mu packet exactly one branch runs on a time orientation (`t+` or `t-`, 
 wires, `RowTemplate.boundary_wires_are_time`) and three on the spatial lines; the time branch is
 long exactly when the spatial ones close. So a packet either closes on its three position wires and
 carries its boundary wire for a refresh, or closes on its boundary wire and carries the three
-position wires. Lattice fact for `BoundaryHolonomyOwnsPath` (FC TODO): which execution owns the
+position wires. Lattice fact for `BoundaryHolonomyOwnsPath` (ParticleConstants TODO): which execution owns the
 closing path depends on the packet. -/
 theorem mu_time_branch_opposes_space : ∀ p ∈ packets 0 (leptonL 1),
     ((hopsFrom 0 1 p).filter (fun r => direction r = some 0 ∨ direction r = some 1)).length = 1 ∧

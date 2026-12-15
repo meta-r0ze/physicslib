@@ -10,7 +10,7 @@ import E8Action.WallChiralCurrent
 /-!
 # Bridge (b): a record carries an internal label
 
-A record's mass is FC's row and its update acts on its own sites (the walls; E8Action
+A record's mass is ParticleConstants's row and its update acts on its own sites (the walls; E8Action
 `Execution.ModeRecord`). The walk's labels sit in a separate factor: `TypedModes` puts a mode in
 `Sites × Generation × InternalCarrier c`, and the internal carrier carries species and charge
 (`species`, `chargeOperator`, `charge_of_type`). A label is a joint eigenvalue of an operator that
@@ -35,7 +35,7 @@ commutes with the record's update. So the bridge for the internal labels is the 
   to `beta` and `gamma` commuting with them, `beta_spin`, `gamma_spin`), and `restMode` has
   `S_z = +1/2`. So the record at rest carries a definite, conserved spin `1/2`. `spin_casimir`:
   `S^2 = 3/4` on all of `Sites`, so the spin is `j = 1/2` (the finite little group of
-  `EP.CatalogueSpin` could not fix `j`; the continuous generators do).
+  `ParticleAction.CatalogueSpin` could not fix `j`; the continuous generators do).
 * The moving record on `Sites` (`moving_on_sites`): with momentum along `z` (`sin kappa = epsilon`)
   and the mass coupling `massLink m` (a `beta`-graded wall swap: it joins wall 1's `Gamma = +1`
   component to wall 2's `Gamma = -1` one, a chirality flip), the pair `(wall 1, e0)`, `(wall 2, e2)` is
@@ -77,7 +77,7 @@ commutes with the record's update. So the bridge for the internal labels is the 
   the link's charge, `+1` for a positive carrier and `-1` otherwise (`hop_hypercharge`; the scalar
   doublet and its conjugate, `SectorLinks.standard_links`), and its electric charge is kept, with
   `T_3 = +-1/2` on the left wall and `0` on the right (`hop_electric`). The coupling's strength is
-  the row (FC), not an input.
+  the row (ParticleConstants), not an input.
 * Left label on full `Sites` (`chiral_split`, `kinetic_keeps_left`, `flip_moves_left`). The left
   label is the charged-current projector `(1 - Gamma)/2` on all of `Sites`. The Hamiltonian splits
   into the kinetic part (`sin k_j alpha_j` on each wall), which keeps it, and the `beta` part
@@ -99,7 +99,7 @@ commutes with the record's update. So the bridge for the internal labels is the 
   (`TypedModes`: wall-dependent `Q/L` labels change under a wall hop, the refinement does not).
 
 Which label is occupied is not selected here: the creating transition's carry sets it, with
-conservation at the vertex (EP, joint Q/B/L). Labels that live on the walls (the wall-dependent
+conservation at the vertex (ParticleAction, joint Q/B/L). Labels that live on the walls (the wall-dependent
 `Q/L/u/d/nu/e` species before refinement; `TypedModes`) and the generation (the address; glue
 steps change it, ParticleTransfer) are not internal labels and are not covered by this lift.
 -/
@@ -643,7 +643,7 @@ to the right one (`massLink_flips`, `massLink_moves_left`), so it carries the li
 (`hop_hypercharge`) everywhere, not only on the light pair. With the left doublet's pair index, the
 coupling is `phi` times the hop (`coupling`); transporting the left doublet by a pair transport `U`
 (`E8Constants.WeakPair`) is transporting `phi` by `U` (`coupling_transport`). The strength `|phi|`
-is the row (FC). -/
+is the row (ParticleConstants). -/
 
 theorem massLink_scale (m : ℝ) : massLink m = (m : ℂ) • massLink 1 := by
   unfold massLink

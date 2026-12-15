@@ -79,7 +79,7 @@ weighted accounting rule (`EventAccounting.weighted_linear`).
 | Records | Logical record preservation and FIFO. | Physical write, hold, export and reuse, plus any reset other than a booked erase. |
 | Boundary | One Toll per booked erased bit. Zero on the certified retained ring. | Which physical bits reach the port and their disposition. |
 | Maintenance | Minimum supplied job ledger under `RefreshSchedule.minimal_is_ledger`. | Job ownership, shared upkeep and remaining prices. |
-| EP | Conditional output flag and balanced reset thresholds. | Booked visits, writer population and the difference in all other work, including any actual erasure reset. |
+| ParticleAction | Conditional output flag and balanced reset thresholds. | Booked visits, writer population and the difference in all other work, including any actual erasure reset. |
 
 `NetIndex.index_as_net_transitions` is the substrate's six-term
 baseline. The partition identity checks equality to the supplied

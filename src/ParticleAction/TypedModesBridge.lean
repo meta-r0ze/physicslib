@@ -1,8 +1,8 @@
 import ParticleSubstrate.TypedModes
 import ParticleAction.TrialityWalk
 
-/-! The existing EP placement identifies the new internal factor's reference.
-KA imports no EP module. This adapter uses the already aligned internal D4;
+/-! The existing ParticleAction placement identifies the new internal factor's reference.
+ParticleSubstrate imports no ParticleAction module. This adapter uses the already aligned internal D4;
 it does not put the spacetime Dirac matrices on its carrier axes. -/
 noncomputable section
 namespace ParticleAction.TypedModesBridge

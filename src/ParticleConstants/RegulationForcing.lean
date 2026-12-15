@@ -19,7 +19,7 @@ definitions (`CoefficientPremises`).
 Scope. The forcing is stated on the full coordinate set. Its tier-2 layer chi is
 the defect boundary, which `BoundaryInterface` assigns to Subsystem C, so A's
 rows read only tiers 0 and 1 from here (`lepton_row`; tier 2: `TierTwoGap`). The generation count is an
-upstream input (KA `GenerationClock`).
+upstream input (ParticleSubstrate `GenerationClock`).
 -/
 noncomputable section
 namespace ParticleConstants.RegulationForcing

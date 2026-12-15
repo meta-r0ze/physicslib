@@ -81,7 +81,7 @@ theorem payload_equivariant {A B : Type*} (w : A → B) (b g : Bool) (p : Ports 
   rcases p with ⟨a,c⟩
   cases a <;> cases c <;> cases b <;> cases g <;> rfl
 
-/-- Instantiates with channel electric charge without importing EP upstream. -/
+/-- Instantiates with channel electric charge without importing ParticleAction upstream. -/
 theorem charge_conserved {A : Type*} (q : A → ℚ) (b g : Bool) (p : Ports A) :
     ((update b g p).1.elim 0 q + (update b g p).2.elim 0 q) =
       p.1.elim 0 q + p.2.elim 0 q := by

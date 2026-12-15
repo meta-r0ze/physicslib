@@ -9,7 +9,7 @@ import ParticleSubstrate.Interface
 
 Conditional node-interface results. Supplied requests, phases, bookings
 and loads are hypotheses of these APIs. E8Action owns the amplitude walk
-and physical generator. EP identifies conserved-sector rest-phase states.
+and physical generator. ParticleAction identifies conserved-sector rest-phase states.
 These interfaces serve registration, records and decay. They do not select
 a particle spectrum. Renewal and resource restoration belong to decay.
 
@@ -154,7 +154,7 @@ The [ParticleSubstrate closeout](../ParticleSubstrate/OVERVIEW.md#node-registrat
 identifies the scope of tagged symmetry, mixed-input differences
 and the conditional rates. O supplies the writer population and H
 its prior. G, U and W attach the writer to a clocked operation on
-that population. See the [EP blockers](TODO.md).
+that population. See the [ParticleAction blockers](TODO.md).
 
 ## Selection and the unresolved minimum
 

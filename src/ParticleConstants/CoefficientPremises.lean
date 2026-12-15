@@ -14,7 +14,7 @@ Each premise behind a `Coefficients.entry` is put in one of four classes.
 A Standard Model formula is never `mathematics`: the substrate is compared with physics, not built
 from it. Such a premise is `model` until its E8 counterpart is derived.
 
-The generation count is an upstream input to Subsystem A (KA `GenerationClock`). Which tier each
+The generation count is an upstream input to Subsystem A (ParticleSubstrate `GenerationClock`). Which tier each
 generation holds follows from its mass link (`MassHop.closing_pattern`, `ladder_order`,
 `declared_tier_sets`).
 
@@ -80,13 +80,13 @@ def premisesOf : Kind → List Premise
       "MassHop.distinct_levels, ladder_admissible, ladder_least, declared_tier_sets; order from ladder_order and BranchPricing.least_cost"⟩,
     ⟨"LocalizationByBoundary, owned boundary: the support-dimensional cone", upstream,
       "Localization.localized_of_support_and_economy (admission, SupportRule, MinimalHeld)"⟩,
-    ⟨"LocalizationByBoundary, no owned boundary: the whole held cone (colour only)", upstream, "ColourLocalization.colour_localization (Gauss on the D4 shells: every site lies in an admissible field; the field's position is not held, PersistenceMechanics.StateIdentity, KA ColourMap)"⟩,
+    ⟨"LocalizationByBoundary, no owned boundary: the whole held cone (colour only)", upstream, "ColourLocalization.colour_localization (Gauss on the D4 shells: every site lies in an admissible field; the field's position is not held, PersistenceMechanics.StateIdentity, ParticleSubstrate ColourMap)"⟩,
     ⟨"ConfigurationImpliesExistence (unit subsumed)", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Toll: a transition preserves the defect when its configuration returns to the reference (PersistenceMechanics.StateIdentity.validReturns, involution_orbit_card); Economy: coordinates suffice (RegulatoryLabels)"⟩]
  | .colourMultiplier =>
    [⟨"ColourConfigurationIdentification (count = configDim - 2, plus 2 if owned boundary)", definition,
       "configDim = (D - q) + 2 with the +2 the two boundary-point coordinates (E8Substrate.DerivedParameters.configDim, boundary_sphere); no owned boundary, no +2"⟩,
-    ⟨"colour record has no owned boundary", upstream, "EP ColourConfinement.coloured_support_unbounded (flux on every D4 shell; PM-5: an owned boundary closes the record's support), isolated_colour_records"⟩,
+    ⟨"colour record has no owned boundary", upstream, "ParticleAction ColourConfinement.coloured_support_unbounded (flux on every D4 shell; PM-5: an owned boundary closes the record's support), isolated_colour_records"⟩,
     ⟨"own colour cadence", upstream,
       "RegulationForcing.colour_cadence_not_parent: the parent clock reads the colours apart (clock_reads_colours_apart) and colour is unbroken (E8Constants.ReferenceStabilizer.colour_unbroken)"⟩,
     ⟨"colour record reading is colour-symmetric", upstream, "E8Constants.ReferenceStabilizer.colour_unbroken"⟩,
@@ -134,7 +134,7 @@ def premisesOf : Kind → List Premise
     ⟨"BoundaryStabilizedByInterface (System 5)", definition, "PM-3-Nested/paper/1_introduction.tex System 5"⟩,
     ⟨"hop boundary unit = boundary orientation", definition, "PM-1-Arch/paper/6_system2_impedance.tex Toll note"⟩,
     ⟨"ChannelIsIdentity", definition,
-      "EP catalogue: matter records are channels (Catalogue.channelLabels; representation premise in SCOPE)"⟩,
+      "ParticleAction catalogue: matter records are channels (Catalogue.channelLabels; representation premise in SCOPE)"⟩,
     ⟨"every support coordinate is restored", definition, "TierPersistence; PM-1 Conservation"⟩,
     ⟨"LegActivation (a leg exists only to restore)", definition,
       "Economy: positive extra cost lowers survival (E8Action.PersistenceSelection.survival_strictAnti)"⟩,
@@ -143,7 +143,7 @@ def premisesOf : Kind → List Premise
  | .holonomy =>
    [⟨"owned spherical boundary", upstream, "E8Substrate.DerivedParameters.boundary_sphere"⟩,
     ⟨"GaussBonnet", mathematics, "total curvature 2 pi chi of a closed surface"⟩,
-    ⟨"SpinHalfHolonomy", mathematics, "the half-angle phase of the spin-1/2 representation over a sphere; applies because EP certifies half-integral central-rotation parity (CatalogueSpin)"⟩,
+    ⟨"SpinHalfHolonomy", mathematics, "the half-angle phase of the spin-1/2 representation over a sphere; applies because ParticleAction certifies half-integral central-rotation parity (CatalogueSpin)"⟩,
     ⟨"DegreeOneBoundaryCovering (one closure per refresh)", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Map: chi full turns to close, one transition per closure (descartes, sphere_two_turns); CorrectionsII.DegreeOneBoundaryCovering"⟩,
     ⟨"DynamicalPricing", definition,

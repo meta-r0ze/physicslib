@@ -4,7 +4,7 @@ import ParticleSubstrate.Interface
 /-!
 # Internal carrier partner geometry
 The weak-partner and antipode identities describe the internal D4 carrier table.
-Spin and wall matrices act on the separate spacetime Sites factor in KA TypedModes.
+Spin and wall matrices act on the separate spacetime Sites factor in ParticleSubstrate TypedModes.
 These coordinate identities supply neither a Dirac placement nor an event price.
 -/
 

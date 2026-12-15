@@ -5,7 +5,7 @@ import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 /-!
 # A finite little-group restriction
 
-Superseded for the spin value: the continuous generators fix `j` on the records (KA
+Superseded for the spin value: the continuous generators fix `j` on the records (ParticleSubstrate
 `RecordLabels.spin_casimir`: `j = 1/2`; `GaugeModes.vector_casimir`: `j = 1`; the scalar `j = 0`).
 This module keeps the finite occurrence certificate and the rotation parities.
 

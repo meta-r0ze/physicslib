@@ -90,7 +90,7 @@ theorem ckm_det {c12 s12 c23 s23 c13 s13 : ℝ} {u : ℂ}
 
 /-! ## The event as an ordered product
 
-The three factors have KA's `NodeLaws.one_class_node` form, proved below by
+The three factors have ParticleSubstrate's `NodeLaws.one_class_node` form, proved below by
 `rot12_one_reference`, `rot13_one_reference` and `rot23_one_reference`. Their stationary
 reference classes are respectively 2, 1 and 0. The existing transfer names are in-cycle
 (class 0), other-wall (class 1, carrying the phase) and reference-wall (class 2); these names
@@ -105,20 +105,20 @@ Forward composition (`EventTransfer.counted_event_corner`, `w = 0`) puts class `
 three allowed orders agree with data (chi2 10–12), the three others put `|Vub|` near 0.011.
 
 Open: the place of class `1` among the allowed orders (it moves `J` by at most 2.5%). It is a node
-slot-order question (KA TODO, K3 event transport).
+slot-order question (ParticleSubstrate TODO, K3 event transport).
 -/
 
-/-- In-cycle transfer class 0; stationary reference class 2. See KA `NodeLaws.one_class_node`
+/-- In-cycle transfer class 0; stationary reference class 2. See ParticleSubstrate `NodeLaws.one_class_node`
 and `rot12_one_reference`. This reference identification does not derive the physical routing. -/
 def rot12 (c s : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=
   !![(c : ℂ), (s : ℂ), 0; -(s : ℂ), (c : ℂ), 0; 0, 0, 1]
 
-/-- Reference-wall transfer class 2; stationary reference class 0. Its KA one-reference
+/-- Reference-wall transfer class 2; stationary reference class 0. Its ParticleSubstrate one-reference
 form is proved by `rot23_one_reference`. -/
 def rot23 (c s : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=
   !![1, 0, 0; 0, (c : ℂ), (s : ℂ); 0, -(s : ℂ), (c : ℂ)]
 
-/-- Other-wall transfer class 1, with the phase; stationary reference class 1. Its KA
+/-- Other-wall transfer class 1, with the phase; stationary reference class 1. Its ParticleSubstrate
 one-reference form is proved by `rot13_one_reference`. -/
 def rot13 (c s : ℝ) (u : ℂ) : Matrix (Fin 3) (Fin 3) ℂ :=
   !![(c : ℂ), 0, (s : ℂ) * conj u; 0, 1, 0; -(s : ℂ) * u, 0, (c : ℂ)]
@@ -167,7 +167,7 @@ theorem rot13_unitary {c s : ℝ} {u : ℂ} (h : c^2 + s^2 = 1) (hu : u * conj u
     | linear_combination -hh
     | ring
 
-/-- The 23 factor has stationary reference class 0; its complement obeys KA's
+/-- The 23 factor has stationary reference class 0; its complement obeys ParticleSubstrate's
 `one_class_node` law. Transfer-class labels and stationary reference labels are distinct. -/
 theorem rot23_one_reference {c s : ℝ} (h : c^2+s^2=1) :
     ParticleAction.NodeLaws.OneClassNode (rot23 c s) 0 := by

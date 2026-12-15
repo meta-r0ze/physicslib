@@ -21,12 +21,6 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 
 ## The channel: all nine transfers
 
-Settled (OVERVIEW, "The nine transfers"; SCOPE, Named premises): every transfer is a route sum;
-the order conduction → jump → promotion follows from reading V_ub as the isolated series jump and
-gives `CKM.ckm` exactly; the removal is booked at the bare event (the final-path booking would give
-δ = 67.73° instead of 67.10°); the outlet records are registered events on distinct axes, so the
-visible Gram is (515/516)·I; the in-block transfer is coherent by the same event premise.
-
 - **Promotion read locally or at the output.** `CKM.ckm` sets b = p/H; a local reading gives
   V_cb = Hp (H = c13, a 10⁻⁵ effect). Named booking premise; settle only if a value needs it.
 

@@ -13,7 +13,7 @@ vertices. Here the vertex operators act:
 * `colour_vertex_nonzero`: for every quark channel and every other colour, a traceless off-diagonal
   colour generator has entry `1` from the channel to its recoloured channel;
 * the scalar vertex is `massLink`, which moves a carrier from its left to its right type
-  (KA `RecordLabels.massLink_flips`, `moving_on_sites`).
+  (ParticleSubstrate `RecordLabels.massLink_flips`, `moving_on_sites`).
 The spin side of the weak vertex is the V-A trace (`E8Action.VATrace.contraction`; with a massive W,
 Decay `TopWidth.top_contraction` is positive).
 
@@ -21,7 +21,7 @@ Decay `TopWidth.top_contraction` is positive).
 except the total singlet (`ProgramClasses.invisible_iff`, class 4) has a weak partner with nonzero
 charge, so a weak vertex reads it. The total singlet `ν_R` has no weak or colour move; its only
 vertex is the mass link to `ν_L` (`CatalogueRecords.scalar_vertex_allowed`), which the labels allow
-but no channel reads: its right partner is map-invisible (FC `MassHop.neutrino_link_unread`). The
+but no channel reads: its right partner is map-invisible (ParticleConstants `MassHop.neutrino_link_unread`). The
 gauge modes and the scalar are read through their vertices (`CatalogueSelection.radiative_template`,
 `neutral_pair`; the mass link).
 

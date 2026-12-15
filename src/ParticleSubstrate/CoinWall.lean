@@ -13,7 +13,7 @@ This is a Nielsen–Ninomiya-type obstruction for this precise covariant,
 chirality-preserving nilpotent ansatz, not the general no-go theorem. The
 lattice answer is a Wilson-type link, already defined in E8Action:
 LocalUnitary.coefficient j = (beta + i alpha j)/2. That coefficient does
-not preserve gamma chirality; KA must import it rather than redefine it.
+not preserve gamma chirality; ParticleSubstrate must import it rather than redefine it.
 
 For the forward/backward seeds, generators 6 and 0 suffice. For the silent
 seed, generators 6 and 1 suffice. Their certified spin products fix a

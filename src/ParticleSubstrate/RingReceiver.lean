@@ -66,7 +66,7 @@ the comparison flag in the same read neighbourhood. Each depends
 on the local requests and the two adjacent arrivals. The guard
 determines outgoing stream identity at that event. Following a stream
 to another node requires its next shift. Local determination provides
-no clock slot or input port to an EP consumer. It does exclude
+no clock slot or input port to an ParticleAction consumer. It does exclude
 reconstructing arbitrary later arrivals from the same initial local
 stencil (`OpenHandoff.neighbours_do_not_determine_second_visit`).
 
@@ -77,7 +77,7 @@ stencil (`OpenHandoff.neighbours_do_not_determine_second_visit`).
 | D → E | Executed comparison and its mismatch result on that input. | May furnish a registration and the Toll in `exp(−T/2)`. A zero flag can accompany an executed exchange. |
 
 All three are cases of W. The clock permits reasoning about when the
-core values are available. The EP read event, its position relative
+core values are available. The ParticleAction read event, its position relative
 to that tick and its attachment still require W/T/U. No case follows
 as the sole physical attachment.
 

@@ -52,7 +52,7 @@ reference wall therefore fixes neither a hop's first primitive nor its slot.
 booking is free. An admitted joint execution must identify the class-2 first
 primitive with reference maintenance on the same carrier, wall and slot, and
 realize the class-1 path as one node entry followed by one exit. This missing
-fact is tracked in KA TODO, Node machine, rather than assumed by a new theorem.
+fact is tracked in ParticleSubstrate TODO, Node machine, rather than assumed by a new theorem.
 
 **Which label states each joins.** `mode_ends`: the in-cycle change joins label states `1` and `2`, the
 promotion `0` and `1`, the other-wall change `0` and `2`; label state `0` is the label-`v` label state, the one whose

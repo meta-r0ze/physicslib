@@ -8,15 +8,15 @@ import Mathlib.Tactic
 
 The finite two-wall pair has orientation f = t+1 and omitted class -t-f.
 The first lemmas describe the legacy candidate that identified this
-orientation with the weak partner. In the current EP encoding the ordered
+orientation with the weak partner. In the current ParticleAction encoding the ordered
 live/companion classes instead retain the bank, while the weak sign is a
 separate label. The later classOrder lemmas check that encoding directly.
 No orientation candidate here is a native charged-current firing law.
 
 The canonical reference omitted-class exchange reverses the coordinate
 orientation and exchanges the two node edges. It fixes the reference key and
-exchanges clock with neither key under the certified EP transport. It is
-not EP's raw clock exchange, and naming it mu/tau needs a physical basis map.
+exchanges clock with neither key under the certified ParticleAction transport. It is
+not ParticleAction's raw clock exchange, and naming it mu/tau needs a physical basis map.
 -/
 
 namespace ParticleTransfer.OrientationDoublet

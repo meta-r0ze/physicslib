@@ -32,7 +32,7 @@ import E8Action.ReferenceNode
 
 Conditional node-interface results. Supplied requests, phases, bookings
 and loads are hypotheses of these APIs. E8Action owns the amplitude walk
-and physical generator. EP identifies conserved-sector rest-phase states.
+and physical generator. ParticleAction identifies conserved-sector rest-phase states.
 These interfaces serve registration, records and decay. They do not select
 a particle spectrum. Renewal and resource restoration belong to decay.
 
@@ -48,7 +48,7 @@ the original hypotheses. See the component contracts in `OVERVIEW.md`.
 The retained requests, firing pattern, occupancy, phase, readout, paid-event
 choice and history family remain supplied hypotheses in this API. A future
 autonomous execution must derive any such data it uses from native state.
-These arguments are not a list of current EP particle-construction tasks.
+These arguments are not a list of current ParticleAction particle-construction tasks.
 The finite identities and transport/renewal results remain available to
 clients; they do not select particle masses.
 
@@ -98,7 +98,7 @@ to these exact core traces. Its packet bank has a certified FIFO
 permutation. The projection supplies no physical FIFO firing time
 or packet operator. The [fan-out result](OVERVIEW.md#node-registration-records-and-decay)
 puts the routed pair and computed comparison in one receiver
-stencil. A clocked EP attachment and detector support are still
+stencil. A clocked ParticleAction attachment and detector support are still
 required to use either one. The retained core routes its values
 without booking that comparison.
 
@@ -115,7 +115,7 @@ merged weights there.
 would forget different destinations and receiver flags.
 `mixed_open_receiver_destinations` and
 `RingReceiver.mixed_ring_flags` exhibit the difference at the
-same input, before disposal. No certified EP consumer maps that
+same input, before disposal. No certified ParticleAction consumer maps that
 mixed trace to a writer or insertion.
 
 **Conditional.** If such a trace is read, keep its routed value
@@ -149,7 +149,7 @@ the calibrated word. A physical common clock would feed
 
 ### Slot requirements for a wire cycle
 
-These bounds describe the supplied serial words and named layouts. The retired EP restoring-capacity mass route used some of these schedules. The clock certificates remain conditional on the stated word and clock.
+These bounds describe the supplied serial words and named layouts. The retired ParticleAction restoring-capacity mass route used some of these schedules. The clock certificates remain conditional on the stated word and clock.
 
 Write `q` for the elapsed substrate ticks per quarter-time on a chosen
 common root clock. Use half-open intervals `[s,s+d)` for a block of
@@ -193,7 +193,7 @@ nonidle masks, so it does not pick an absolute phase for any wire pulse.
 
 ### Which branch drives each pulse
 
-These bounds describe the supplied serial words and named layouts. The retired EP restoring-capacity mass route used some of these schedules. The clock certificates remain conditional on the stated word and clock.
+These bounds describe the supplied serial words and named layouts. The retired ParticleAction restoring-capacity mass route used some of these schedules. The clock certificates remain conditional on the stated word and clock.
 
 `CoherentGate.unequal_needs_orthogonal` requires orthogonal records
 when the two weak outputs would otherwise overlap.
@@ -264,7 +264,7 @@ question, even when its flag is zero.
 | Root phase and carrier response, calibration and order comparisons | `RootPulseEvents.phase_flag`, `CarrierResponse.reflection_flag`, `RootClockCalibration.principal_flag_inj` and `RootOrderComparison.native_flag` evaluate supplied comparisons. The trial retains its requests and probe endpoint. | The trial endpoint is retained. A measured comparison of the endpoint, or a different phase detector, still needs D and the scheduled read. |
 | Reference sampling and preparation/reset comparisons | `ReferenceSampling.ref_flag`, `SummedReference.sum_flag`, `RootReferencePreparation.setup_comparison_flag` and `OpenHandoff.balanced_basis_repair_flag` evaluate supplied reference states and detector comparisons. | Preparation and coherent return can write a state. A booked setup/reset comparison needs the specified support and consumer. Binary erasure is separate. |
 | Matched lattice, parity and in-band readers | `ScheduledReadout.readGate`, `ParityReadoutCircuit.prepared_read`, `InBandRootReadout.clean_record_reads` write a result to the designated register when the prepared read executes. | Recorded within those supplied read operations. Admission of the physical read, detector/accumulator support and its tariff are still D/G/K. |
-| Interference and diagonal phase flags, including EP massive flags | `InterferenceReadout.flag_formula`, `DiagonalReadout.state_flag` and `EventRequirements.massive_flag` are probabilities on supplied detector inputs. | The formula alone makes no registration. Need the detector support and visit. |
+| Interference and diagonal phase flags, including ParticleAction massive flags | `InterferenceReadout.flag_formula`, `DiagonalReadout.state_flag` and `EventRequirements.massive_flag` are probabilities on supplied detector inputs. | The formula alone makes no registration. Need the detector support and visit. |
 | Heavy writer and charged insertion | `HeavyFlipRecords.orbit_record_tolls` and `ElectricHeavyRecord.two_bit_factor_toll` count specified logical comparisons. The guarded companion uses a supplied record. `ChargedInsertion.joint_selector` uses the retained selected branch. | Recorded or read when the stipulated circuit with those banks is executed. Its detector/projection and attachment to the admitted trace are D/W/U. A flag or projector expectation alone is no extra registration. |
 
 The missing detector support specifies the occupied input, clock
@@ -275,17 +275,17 @@ and distinguishes a retained bit from a booked exported bit.
 ### Remaining free inputs by reach
 
 Only KAutomaton machine inputs are ranked. Protocol inputs and the protocol
-halves of split inputs are removed to EP; see the section below.
+halves of split inputs are removed to ParticleAction; see the section below.
 
 | Input | Output count | Affected outputs |
 | --- | ---: | --- |
 | T · Clock placement and calibration | 6 | Physical schedule, elapsed route periods, physical `r`, heavy crossing, lightest insertion, read availability. |
-| U · Common comparator and record port | 4 | Receiver record-port comparison, writer population, heavy crossing, insertion amplitude. The label record, reference and theta are EP. |
-| K · Tariff unit and amplitude conversion | 4 | Per-registration price, wire amplitude, substrate-index reconciliation, reference threshold. The label Toll and paid-event choice are EP. |
+| U · Common comparator and record port | 4 | Receiver record-port comparison, writer population, heavy crossing, insertion amplitude. The label record, reference and theta are ParticleAction. |
+| K · Tariff unit and amplitude conversion | 4 | Per-registration price, wire amplitude, substrate-index reconciliation, reference threshold. The label Toll and paid-event choice are ParticleAction. |
 | B · Export and disposition | 4 | Erased bits per period, renewed readiness, merged-history weights, erasure-reset threshold. |
 | D · Detector support | 4 | Registration count, receiver Toll, insertion amplitude, calibration statistic. |
 | J · Shared jobs and contention | 3 | Physical schedule, incremental maintenance Toll, reused jobs. |
-| Q · Reference supply and acceptance | 3 | Clean visits, sustained renewal, heavy bank readiness. The reference record choice is EP. |
+| Q · Reference supply and acceptance | 3 | Clean visits, sustained renewal, heavy bank readiness. The reference record choice is ParticleAction. |
 | L · Admitted link and successor law | 2 | Realized route, effective through weight. |
 
 Layering is a separate build decision in [the open list](OVERVIEW.md#node-registration-records-and-decay).
@@ -305,7 +305,7 @@ is a certified unitary (`PhaseToRecord.converter_unitary`). Its minus output has
 probability `DiagonalReadout.flag x` (`minus_probability`), the expected receiver
 flag is `flag x` (`expected_receiver_flag`), and the converted branch records are
 orthogonal (`converted_records_orthogonal`, `converted_branch_records_unequal`).
-`writeFlagCount_eq_expected_conversion` recovers the EP row. The factor-two normalization
+`writeFlagCount_eq_expected_conversion` recovers the ParticleAction row. The factor-two normalization
 is the phase encoding (`nsq/4`) versus orthogonal receiver encoding (`nsq/2`).
 Gap U's flag identification is closed for all phases; no new unitary was defined.
 The physical port wiring remains part of the admitted trace, not a new choice.
@@ -323,12 +323,12 @@ normalization. `CommonResponse.stateFlag U φ = nsq (φ - Uφ)/4`;
 `|φ_c|²`-weighted mean. `CommonComparator.exchangeFlag_eq_two_linkFlag` shows
 the receiver comparison is twice `CommonResponse.linkFlag` of the identity,
 while `CommonComparator.flag_eq_stateFlag` shows the electric flag is
-`CommonResponse.stateFlag` of the unit phase. The EP exact record bits are
+`CommonResponse.stateFlag` of the unit phase. The ParticleAction exact record bits are
 `DiagonalReadout.flag` values from `ElectricHeavyRecord` and
 `writeFlagCount_eq_hamming`. This is a common parent, not an exact identification:
 the factor-two normalization remains. Gap U is not closed.
 
-**Protocol inputs moved to EP.** EP owns the retained request field and firing
+**Protocol inputs moved to ParticleAction.** ParticleAction owns the retained request field and firing
 pattern (G), the excitation occupancy and reference-record choice (O), the
 label record/reference/theta part of U, which label record W reads, and the
 label Toll/paid-event part of K, plus the history/prior family H. The certified
@@ -339,7 +339,7 @@ label dependence is `writeFlagCount_eq_hamming`, `refRecord`, `bitRingTotal43_eq
 machine half of U, certify the coherent receiver exchange as a root-transfer
 pulse of area theta, and settle the remaining T/L/B/K machine questions. The
 record-port identification, reference selection, firing requirement and
-checkerboard amplitude belong to EP, not KAutomaton.
+checkerboard amplitude belong to ParticleAction, not KAutomaton.
 
 **Isolated-excitation input.** `ParticleAction.IsolatedExcitation`
 fixes O for the object a mass refers to: the stationary E8 background plus
@@ -365,7 +365,7 @@ applies. Distinct outputs remain possible even at tied booked cost.
 | --- | --- | --- |
 | W, attachment | A common read on a common tagged trace is invariant. Mixed receiver outputs and computed flags are local. | Name the live, record or comparison result read by the writer, and its tick. |
 | B, export | Identity stays bijective when a separate output is disposed of. Tagged exports agree under common disposal. The encoded ring exports zero. | Identify the physical booked output and disposition, including reset and return wiring. |
-| U, carrier to EP | The channel action and conserved totals are explicit on a 16-slot bank. | Intertwine the actual carrier operation and EP label/reader on the same admitted trace. |
+| U, carrier to ParticleAction | The channel action and conserved totals are explicit on a 16-slot bank. | Intertwine the actual carrier operation and ParticleAction label/reader on the same admitted trace. |
 | D, detector | A common mask gives the exact conditional mixed flag rate. | Identify the occupied detector support, reader and booking. |
 
 No input in this table is closed on untagged physical traffic.
@@ -373,7 +373,7 @@ No input in this table is closed on untagged physical traffic.
 **Export contract.** The fixed values in `Values` and `Interface` have no
 receiver-rule argument: they are the same functions at the same arguments. A mixed
 receiver trace can differ only in its routed value and destination, or in the
-executed comparison and its booked flag. No certified EP trace consumes either
+executed comparison and its booked flag. No certified ParticleAction trace consumes either
 datum. A consumer that needs one must expose the equivalent route information and
 keep the destination or branch available through its last use; a flag rate or
 survival amplitude alone needs only the booked comparison.
@@ -392,7 +392,7 @@ difference.
 The conditional interface is complete for the certified operations.
 Use `ParticleSubstrate.Interface` for their original laws and
 `ParticleSubstrate.Values` for rates and thresholds with booking, work and
-erasure inputs visible. The physical joint update and EP admission
+erasure inputs visible. The physical joint update and ParticleAction admission
 remain open.
 
 | Certified interface | Physical contract left to the caller | Why the present laws leave it open |
@@ -403,11 +403,11 @@ remain open.
 | Open restoration, records and terminal erasure | Q/B/J. Give continuing ready inputs, booked outputs and any reuse/contending jobs. | Exact results require supplied reference and export contracts. The retained ring has no disposal event. |
 | Expected booked work, conditional minimum and survival | K/H. Identify distinct physical events, rates and priors. | The units and ordering are fixed on a supplied trace. The classified operations do not choose its event list or accessible masses. |
 
-EP can use the rate and amplitude laws on a specified trace. The
+ParticleAction can use the rate and amplitude laws on a specified trace. The
 booked mixed comparison uses `mixed_and_survives_iff`. A balanced
 reference-reset threshold can be used for a boundary erasure
 account only under `erasure_reset_matches_balanced_iff`.
-The [EP occupancy-cost task](../ParticleAction/TODO.md#identification) needs a physical recurring trace and a capacity unit. The interface supplies the conditional rate and accounting laws for that trace. The [ranked ledger](OVERVIEW.md#node-registration-records-and-decay)
+The [ParticleAction occupancy-cost task](../ParticleAction/TODO.md#identification) needs a physical recurring trace and a capacity unit. The interface supplies the conditional rate and accounting laws for that trace. The [ranked ledger](OVERVIEW.md#node-registration-records-and-decay)
 retains all 12 entries.
 -/
 
@@ -568,7 +568,7 @@ end Symmetry
 
 /-! ## Wire operations
 
-These are the finite carrier, bank and readout operations used by EP.
+These are the finite carrier, bank and readout operations used by ParticleAction.
 The statements retain admission, timing and preparation conditions.
 -/
 

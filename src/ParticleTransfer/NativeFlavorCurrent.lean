@@ -1,7 +1,7 @@
 import E8Action.FlavorWallReduction
 import ParticleTransfer.FlavorCurrent
 
-/-! Abstract spacetime spin/flavor currents. The internal-axis native realization is deleted; KA TypedModes supplies the independent internal factor. -/
+/-! Abstract spacetime spin/flavor currents. The internal-axis native realization is deleted; ParticleSubstrate TypedModes supplies the independent internal factor. -/
 noncomputable section
 namespace ParticleTransfer.NativeFlavorCurrent
 open Matrix E8Action

@@ -12,7 +12,7 @@ The receiver comparison `LocalController.exchangeFlag` is exactly twice
 `CommonResponse.nsq`/`stateFlag` family, but the receiver flag has a factor-two
 normalization relative to the unit phase flag.
 
-This is a relation of flags, not a certification of the EP record-port
+This is a relation of flags, not a certification of the ParticleAction record-port
 identification (gap U).
 -/
 

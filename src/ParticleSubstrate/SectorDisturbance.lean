@@ -45,7 +45,7 @@ background/sector interaction, its occupied state, retained discrepancy or
 comparison readout, and its event schedule and deadline. A nonzero response
 flag needs a specified action and compared state; it is not supplied by a
 clock observable or a root count. The inventory and its premise status are
-in the KA overview. These theorems do not assert that physical disturbances
+in the ParticleSubstrate overview. These theorems do not assert that physical disturbances
 vanish, or that all possible states are invariant.
 -/
 noncomputable section

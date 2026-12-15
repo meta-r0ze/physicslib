@@ -123,7 +123,7 @@ theorem frame_injective : ∀ (x : Fin 3) (a b : Fin 8), frame x a = frame x b �
 theorem frame_class_unique : ∀ (x y : Fin 3) (a b : Fin 8),
     frame x a = frame y b → x = y := by decide +kernel
 
-/-- The EP wall/class readout is the canonical incidence chart with its
+/-- The ParticleAction wall/class readout is the canonical incidence chart with its
 arguments transposed. Its existing active/static convention is unchanged. -/
 def wallClass (g : Fin 3) (b : Bool) : Fin 3 := E8Action.GenerationWalls.omitted b g
 

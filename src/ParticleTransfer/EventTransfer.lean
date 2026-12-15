@@ -54,13 +54,13 @@ exponential of `A` (all three changes at once) gives `w = ½`; the ordered produ
 change (the refresh's own) before the class-`2` change gives `w = 0`; the reverse order gives
 `w = 1`.
 
-**Forward composition (premise FC).** One event makes only forward changes (`reverse_zero`).
-Premise FC: the second-order term of one event is two successive forward changes of that event,
+**Forward composition (premise ParticleConstants).** One event makes only forward changes (`reverse_zero`).
+Premise ParticleConstants: the second-order term of one event is two successive forward changes of that event,
 `N²`, with only the Hermitian depletion `½(N Nᴴ + Nᴴ N)` added; no route uses two reverse changes.
-FC is a unitary completion (`forward_completion`). The two forward steps `2 → 1 → 0` land on
+ParticleConstants is a unitary completion (`forward_completion`). The two forward steps `2 → 1 → 0` land on
 `0 ← 2` with `κ₂ κ₀` (`forward_two_step`), and the class-`1` entry `2 ← 0` gets nothing
-(`forward_corner`): FC is `w = 0`. Any power series in `A` (exponential, Cayley) uses
-reverse-reverse routes (`Nᴴ²/2` in `A²/2`), so it is not FC. FC follows from Toll's count
+(`forward_corner`): ParticleConstants is `w = 0`. Any power series in `A` (exponential, Cayley) uses
+reverse-reverse routes (`Nᴴ²/2` in `A²/2`), so it is not ParticleConstants. ParticleConstants follows from Toll's count
 (`counted_event_corner`): a backward change is a change of the conjugate event, a separate counted
 transition (`reverse_zero`; `PersistenceMechanics.RouteCount.eventCount`), so a route inside one
 counted event has none (`one_event_iff`) and the only second-order route is `N * N`
@@ -73,8 +73,8 @@ both (`+4σ`, `−19σ`); `w = 1` swaps the two. So the data agree with the coun
 
 **The cycle phase.** Rephasing the label states leaves only the product of the three changes round
 the cycle, `κ₀κ₁κ₂` (`cycle_invariant`); its argument `Φ` is the holonomy of the directed 3-cycle,
-the only place a phase of `J` can sit. Under FC the class-`1` entry is `κ₁` and its reverse has size
-`|κ₁ − conj(κ₀κ₂)|`, with `|·|² = |κ₁|² + |κ₀κ₂|² − 2|κ₀κ₁κ₂| cos Φ` (`fc_corner`). So under FC a flat
+the only place a phase of `J` can sit. Under ParticleConstants the class-`1` entry is `κ₁` and its reverse has size
+`|κ₁ − conj(κ₀κ₂)|`, with `|·|² = |κ₁|² + |κ₀κ₂|² − 2|κ₀κ₁κ₂| cos Φ` (`fc_corner`). So under ParticleConstants a flat
 holonomy (`Φ = 0` or `π`) makes the three sizes collinear.
 
 **The reverse jump is a removal.** On entry `0 ← 2` the forward two-step (a class-`0` change, then
@@ -299,7 +299,7 @@ theorem cycle_invariant (κ u : Fin 3 → ℂ) (hu : ∀ g, u g * star (u g) = 1
   linear_combination (κ 0 * κ 1 * κ 2 * (u 1 * star (u 1)) * (u 2 * star (u 2))) * hu 0 +
     (κ 0 * κ 1 * κ 2 * (u 2 * star (u 2))) * hu 1 + (κ 0 * κ 1 * κ 2) * hu 2
 
-/-- **Under FC the two corners and the cycle phase form a triangle.** Under FC the entry `0 ← 2` is
+/-- **Under ParticleConstants the two corners and the cycle phase form a triangle.** Under ParticleConstants the entry `0 ← 2` is
 `−κ̄₁ + κ₂κ₀` (`reverse_entry`, `forward_two_step`; the depletion has no `0 ← 2` entry), so its
 size is `|κ₁ − conj(κ₀κ₂)|`, and the law of cosines holds with the angle `arg(κ₀κ₁κ₂)`, the cycle
 phase. -/
@@ -351,7 +351,7 @@ theorem two_step_not_all_jumps :
         (E8Action.CarrierEvents.vector p.1 + E8Action.CarrierEvents.vector p.2) ≠ 4 := by
   decide +kernel
 
-/-- **The removal booking is the right-angle corner.** Under FC the entry `0 ← 2` has size
+/-- **The removal booking is the right-angle corner.** Under ParticleConstants the entry `0 ← 2` has size
 `|κ₁ − conj(κ₀κ₂)|` (`fc_corner`). Its weight is the two-step's minus the jump's exactly when
 `Re(κ₀κ₁κ₂) = |κ₁|²`. -/
 theorem removal_booking_iff (κ : Fin 3 → ℂ) :

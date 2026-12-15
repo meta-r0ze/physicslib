@@ -12,11 +12,11 @@ provision is `D·Δ` (`Localization.colour_row`), which is the frame grid `R_M =
 
 * `embed`: an event `(t, x, y)` of the held cone is the lattice site `(t, x, y, 0)`.
 * `Admissible`: a colour field's support meets every sup-norm level (Gauss on the D4 shells,
-  EP `ColourConfinement.coloured_gauss`).
+  ParticleAction `ColourConfinement.coloured_gauss`).
 * `every_site_admissible`: every site lies in some admissible field (the site together with a
   field line along the last axis).
 * `colour_spread`: the record regulates wherever an admissible field can sit, because the field's
-  position is not a reading it holds (KA `ColourMap`: a lone colour has no invariant readout;
+  position is not a reading it holds (ParticleSubstrate `ColourMap`: a lone colour has no invariant readout;
   `PersistenceMechanics.StateIdentity`: unheld readings leave every configuration valid). So the
   regulation region covers every event of the held cone.
 * `colour_localization`: with the region a held cone no later than its tier, colour is regulated on

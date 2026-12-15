@@ -7,7 +7,7 @@ import ParticleConstants.LinkBudget
 
 The t row is at the budget level, `m_t = y v/√2`, with `y² = T` the transmitted share of the
 interface (`MassInterface.coupling_bounds`; Rule 3). Both settings of the B reservation are
-excluded by the data (FC TODO, e8p `TopReserve`), so the reserve has another source. This module
+excluded by the data (ParticleConstants TODO, e8p `TopReserve`), so the reserve has another source. This module
 writes the cell reading in E8 terms.
 
 * The record's grid is `D × Δ` cells, direction by tick (`E8Constants.General.ReferenceCapacity.Grid`,
@@ -34,7 +34,7 @@ transmitted amplitude `√(169/172) = 13/√172` (`MassInterface.coupling_from_r
 About 337728 electron masses, 172.578 GeV.
 
 Premises (cited): Closure's even load, Toll's events, Rule 3's ledger, and the event law for the
-time cell. The decay reading (`2Γ/m`) is ruled out by the substrate's clock (FC TODO).
+time cell. The decay reading (`2Γ/m`) is ruled out by the substrate's clock (ParticleConstants TODO).
 e8p `TopReserve.three_cells_fit` compares `y² = 169/172` with the measured mass.
 -/
 

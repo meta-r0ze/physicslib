@@ -105,7 +105,7 @@ theorem converted_records_meet_unequal_condition :
     ∃ (r₀ r₁ : Unit ⊕ Unit → ℂ), r₀ ⬝ᵥ r₁ = 0 :=
   ⟨plusRecord, minusRecord, converted_records_orthogonal⟩
 
-/-- The EP writeFlagCount row is the sum of the two converted expected flags. -/
+/-- The ParticleAction writeFlagCount row is the sum of the two converted expected flags. -/
 theorem writeFlagCount_eq_expected_conversion (colourReference : Bool)
     (c : E8Constants.PacketGaugeActions.Channels) :
     WireSchedule.writeFlagCount colourReference c =

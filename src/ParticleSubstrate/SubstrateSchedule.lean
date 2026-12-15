@@ -22,13 +22,13 @@ not a derivation of its observation model from an unspecified dynamics.
 Each of the two D4 sectors has two distinct eight-carrier classes. The
 omitted class and the input/output order are free. Service uses finite
 addresses for those carriers; the omitted-class coding is exactly
-GenerationEncoding. No D4-sector label is identified with a KA outer wall on full
+GenerationEncoding. No D4-sector label is identified with a ParticleSubstrate outer wall on full
 `Sites`; on the light pair PM-2's two-slice reading identifies them
 (`RecordLabels.light_wall_type`, `hop_hypercharge`).
 Class permutations below are symmetries of this counting/label model,
 not asserted clock-preserving symmetries of the interacting walk.
 
-The KA symmetric tick still has 48 root factors before its coin. Their
+The ParticleSubstrate symmetric tick still has 48 root factors before its coin. Their
 physical durations, resource ownership and parallel realization are absent.
 Neither a multi-slot serial tick nor a one-slot parallel tick is selected.
 The conditional rate conversion states its clock input explicitly. A
@@ -188,8 +188,8 @@ structure Timing where
 theorem timing_free (tau : ℝ) (ht : 0<tau) :
  ∃ timing : Timing,timing.slotsPerTick=tau := ⟨⟨tau,ht⟩,rfl⟩
 
-/-- p is expected work per KA tick, under an explicit constant-flux reading.
-The supplied tau converts KA ticks to substrate slots. No event law is selected. -/
+/-- p is expected work per ParticleSubstrate tick, under an explicit constant-flux reading.
+The supplied tau converts ParticleSubstrate ticks to substrate slots. No event law is selected. -/
 theorem rate_conversion (timing : Timing) (p : ℝ) :
  PersistenceMechanics.OperationalClock.tickCount (p/timing.slotsPerTick) Delta=
  (Delta:ℝ)*p/timing.slotsPerTick := by
@@ -296,7 +296,7 @@ theorem reference_class_eligibility (R : Refresh) (o : Choice) (sector : Fin 2)
 A service reservation removes that many opportunities. It is not itself an
 attempt probability: a serviced channel may execute a lazy identity. The exact
 heat_matches theorem maps TWO primitive transfer ticks to one logarithmic heat
-unit; it does not identify either tick with a KA tick or a substrate slot.
+unit; it does not identify either tick with a ParticleSubstrate tick or a substrate slot.
 The common time scale matters for absolute coefficients, although a common
 factor cancels in their ratio.
 

@@ -5,7 +5,7 @@ import E8Substrate.Descartes
 # The light pair holds its composite's boundary covering
 
 u and d are the only colour records at rest (`MassHop.time_steps_first_generation`,
-`rest_on_time_steps`), and a lone colour record owns no boundary (EP
+`rest_on_time_steps`), and a lone colour record owns no boundary (ParticleAction
 `ColourConfinement.coloured_support_unbounded`); their composites do (Hadrons
 `NucleonInterface.no_flux_admissible`, `ColourSinglet`). One spin-half degree-one cover of an owned
 sphere carries `pi chi` (`CorrectionsII.boundary_phase`, `spherical_phase`), the size of the lepton
@@ -210,7 +210,7 @@ theorem pair_runs_closure (e : Bool ≃ BoundaryInterface.Stream) (c : Fin 3) :
   exact down_streams_close e c
 
 /-- **A quark and an antiquark cover the sphere with opposite orientation, so their phases
-cancel.** The conjugate record runs on the `-E` branch (EP `CatalogueRecords.conjugate_record`),
+cancel.** The conjugate record runs on the `-E` branch (ParticleAction `CatalogueRecords.conjugate_record`),
 which reverses its cover: solid angle `-curvature`. With a degree-one cover for the quark, the two
 spin-half phases sum to zero. This is the candidate reason the pion ledger (`q qbar`) has no
 covering term. -/
