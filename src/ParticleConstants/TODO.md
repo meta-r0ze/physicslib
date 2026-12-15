@@ -12,10 +12,10 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 ## Rows
 
-- **Neutrino rows.** Decide whether a single active ray supplies an admitted
-  neutral record or persistence requires a second occupied wall. In the
-  first case establish whether the projected Dirac operator exhausts the
-  rest provision. In the second identify the maintained neutral static
+- **Neutrino rows.** Establish which free spin transport the occupied neutral
+  packet inherits and whether a second light endpoint survives the vacancy
+  projection. Establish whether the projected Dirac operator exhausts the
+  rest provision. For a paired channel identify the maintained neutral static
   endpoint and its nonzero priced coupling. For a resonant paired wire,
   derive the carrier ratio |d|/k independently of the cycle product,
   orientation and conversion into RowTemplate provision. Check the

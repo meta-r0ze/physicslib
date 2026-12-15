@@ -235,12 +235,36 @@ a mass coefficient. `MassTermLaw.dirac_one` prices an allowed insertion
 conditional on pairing. The lepton-axis restrictions exclude the competing
 Majorana mechanisms under their maintenance contract.
 
-A single occupied moving wall supports a persistent ray at zero coupling
-(`NeutralRows.one_wall`). This is a ray test only. A moving two-wall
-record with both amplitudes present fails Protocol at zero exchange
-(`MovingRecord.null_mode_decoheres`). In that case the projected model
-cannot supply the record. `PersistingSelection.no_persisting_minimum`
-also blocks choosing a smallest positive continuous detuning by Economy.
+**Wall support in motion.** PM requires a coherent Protocol in the
+robust moving model. Its two components need not be opposite walls.
+`NeutralMotion.spin_action` restricts the full undetuned E8 line at
+kinetic vector (−x,0,−z) to `ChiralityConvention.physicalBackground`,
+the two spin components of the weak second wall. The first wall is
+empty. The generator has diagonal z, −z and off-diagonal x. For xz ≠ 0
+the positive mode occupies both spin components and E² = z²+x².
+Removing motion removes both terms. Its rest vector is in the exact
+kernel and the weak projector fixes it. This uses the reference spin
+subspace, without identifying a moving particle with the stationary
+reference itself.
+
+`NeutralMotion.persists` constructs an actual `ModeRecord` for every
+positive tick τ with Eτ ≤ π. Its trace comes from the full exponential
+on the occupied state. `AdmittedExecution.six_pillars` therefore gives
+Capacity (principal band), Margin (open site cell), Map (unit correction),
+Protocol (kinetic spin coupling), Toll (positive tick floor) and Governor
+(conserved norm). This strengthens `NeutralRows.one_wall` beyond a ray
+test. It is a family of examples, with no claim about all momentum
+directions in a fixed spin basis. The energy argument called m in
+`MovingRecord.lightMode` is x here, a momentum component.
+
+**Fixed walk.** The equal-detuning Wilson root walk is a different
+restriction. `NeutralMotion.detuned_support` proves that every nonzero
+Hamiltonian eigenvector at nonzero equal detuning occupies both walls.
+At fixedRates and fixedWilsonPoint, any nonzero kinetic vector forces
+this detuning (`fixed_support`). Equality of the scalar with its rest
+maximum would require all three cosines to be one, killing the vector.
+Wall support here includes gapped spin coordinates. It does not certify
+a second occupied light packet or a sterile right partner.
 
 **What restoring the partner buys.** These are alternative interfaces.
 

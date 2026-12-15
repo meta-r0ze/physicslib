@@ -30,6 +30,7 @@ import ParticleConstants.RegulationConsequences
 import ParticleConstants.RegulationForcing
 import ParticleConstants.RowTemplate
 import ParticleConstants.NeutralRows
+import ParticleConstants.NeutralMotion
 import ParticleConstants.RowRecord
 import ParticleConstants.RowAction
 import ParticleConstants.LeptonScreening
