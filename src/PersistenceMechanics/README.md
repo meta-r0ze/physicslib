@@ -55,4 +55,4 @@ the onto coarse readout is lumpable. No local rule reads the coarse coordinate. 
 observations characterize the smallest autonomous refinement preserving a specified grain.
 The whole demand reads the coarse-changing portion of existing local work, not another bill.
 Physical model/cost/clock identifications and legacy instance migration remain application
-obligations. See `tools/induced_whole_report.md`.
+obligations.

@@ -121,7 +121,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
 | Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
 | Root walk, typed modes, colour readout | ParticleSubstrate | `TypedModes`, `ColourMap`, `Values` |
-| Node machine, records, operational action, boundary | ParticleAction | `NodeInterface`, `NodeBoundary`, `NodeRecord`, `NodeLaws`, `NodeAction` |
+| Node machine, records, laws, boundary, flavour transfer | ParticleAction | `NodeInterface`, `NodeBoundary`, `NodeRecord`, `NodeLaws`, `NodeReferenceSelection`, `DensityGrain`, `Flavor.ActiveAddress`, `Flavor.FirstTransfer` |
 | Particle catalogue, labels, conservation, thresholds | ParticleAction | `Catalogue`, `CatalogueSelection`, `Values` |
 | Fermion masses (Tier Ladder rows) | ParticleConstants | `RowTemplate.row`, `Values` (`muon`, `tau`, quark ratios). The only mass definition. |
 | Decay widths and lifetimes, decay transitions | ParticleTransitions | `Values`, `MuonDecay`, `MuonTransition` |

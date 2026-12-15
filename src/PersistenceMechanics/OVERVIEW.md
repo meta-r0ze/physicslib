@@ -147,7 +147,7 @@ bijection to the actual primitive inventory and equations matching its clock and
 and uses canonical `parentDemand`. No global billing equality is a premise. The local
 phase/work coupling is a physical premise, not derived merely by postulating a bounded
 phase modulo 2pi. `retiming_total` shows a fixed census/price bill cannot choose temporal order;
-it is not admission of physically retimed executions. ParticleAction's specialization is `NodeAction`.
+it is not admission of physically retimed executions. The ParticleAction node specialization was retired (2026-12-15); see ParticleAction OVERVIEW, "Lessons from the node and flavour work".
 
 `ReserveSelection.selected_intake_eq_demand` and `selected_reserve_bounded` connect the
 existing `FloorSelection.Selected` predicate to the exact `PillarNecessity.Model` reserve.
@@ -299,7 +299,7 @@ allocation once its resource reading is identified; Toll carries with the same p
 Governor carries for a retained bounded observable. Margin, Map and Protocol require their
 actual coarse geometry/record/locally coherent readings. Every transfer needs its readout and
 clock/cost identification; stationary grains do not automatically fit a positive-drift model.
-The exact limits and local/Born counterexamples are in tools/induced_whole_report.md.
+The node application is in ParticleAction (`DensityGrain`, `Flavor.FirstTransfer`).
 
 The ofCoarse trace proof alone does not certify Model.demand equals that local subtotal:
 the current composite has no complete priced primitive inventory. Equal shifts of intake
@@ -345,7 +345,7 @@ also derive the common clock and an unwrapped, phase-coupled work-debt recurrenc
 cycle boundaries. Unit norm, principal-phase boundedness and a duration floor do not discharge
 this coupling. Capacity does not require a bounded accumulating reserve; a bounded Governor
 observable is not automatically the work-debt variable. Expected trial prices must not be applied again to already probability-weighted
-successful-event counts. ParticleAction owns these missing admissions in `NodeAction` and its K1/K2/K3 items.
+successful-event counts. At the particle level these are named implementation premises, not open work (ParticleAction OVERVIEW).
 A scalar operational action per tick does not identify a physical generator, eigenphase, line
 count or temporal transport order.
 
@@ -361,7 +361,7 @@ count or temporal transport order.
 ### Physical realization
 
 - ParticleAction and hadrons must discharge the actual inventory, calibrated price, phase coupling and
-  surplus-selection/store premises above, in their owning NodeAction and whole-execution tasks.
+  surplus-selection/store premises above in their whole-execution tasks, or record them as named premises.
 
 Applications of `CompositeExecution.WithStationaryParts` must derive physical ownership and
 clock/currency identification of the attached stationary accounts. Shared host resources need

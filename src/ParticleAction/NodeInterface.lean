@@ -3,10 +3,10 @@ import PersistenceMechanics.Execution.CompositeExecution
 /-!
 # Node interface readings
 
-NodeCarrier.node uses one local generation register. Its class labels are
-internal coordinates, invisible to inter-part differences. The three-part
-lemmas below apply to separately labelled services such as the restricted
-scalar family in NodeDensity. Their reference index is an input.
+The three-part lemmas below apply to separately labelled services. Their
+reference index is an input. Noncommuting transfers cannot act on separate
+parts (independent part updates commute under any lumpable readout); they
+need one shared carrier. See OVERVIEW, "Lessons from the node and flavour work".
 
 The three subsystems, with the existing theorems each owns:
 

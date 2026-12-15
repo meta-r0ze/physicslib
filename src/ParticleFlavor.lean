@@ -3,12 +3,10 @@ import ParticleFlavor.GenerationWeak
 import ParticleAction.Flavor.ExchangeConventions
 import ParticleFlavor.Mixing
 import ParticleFlavor.CKM
-import ParticleFlavor.ScheduledCKM
 import ParticleFlavor.FlavorInvariants
 import ParticleFlavor.CKMDressing
 import ParticleFlavor.CKMClosure
 import ParticleFlavor.Wolfenstein
-import ParticleFlavor.QuarkAction
 import ParticleFlavor.WolfensteinBar
 import ParticleAction.Flavor.FlavorConstants
 import ParticleFlavor.GoldenGeometry
@@ -43,8 +41,6 @@ import ParticleFlavor.LabelStationarity
 
 import ParticleFlavor.NativeFlavorCurrent
 import ParticleFlavor.NativeMassBasis
-import ParticleFlavor.CurrentProbe
-import ParticleFlavor.ProbeLimits
 import ParticleFlavor.NativeFlavorPropagation
 import ParticleFlavor.LightFlavorPreparation
 

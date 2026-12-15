@@ -234,19 +234,10 @@ line intake and demand. It gives 1 − E/(π Δ). occupied_order proves
 strict decrease with squared motion at fixed mass. This is available
 capacity for that record. The substrate tick has not been rescaled.
 
-### Mass frames
+### Mass frames (retired 2026-12-15)
 
-D — `MassFrames.endpoint` resolves the generation of a recorded root.
-The branch totals distinguish all three addresses in the same order
-for down, up and charged leptons. `sharp` and `active_gram` give the
-active Schur frame for flips preserving this record. `spectral` keeps
-whole degenerate blocks. `ladder_eigen` and `aligned` give the ordered
-coordinate eigenvectors and their identity overlap.
+The hop-record mass operators give the same ordered eigenbasis for down, up and charged
+leptons, so CKM = identity under a common ladder identification. A static input must reach two
+different active outputs for an off-diagonal mass Gram entry. The module `MassFrames` is
+retired; git keeps it. See ParticleAction OVERVIEW, "Lessons from the node and flavour work".
 
-P — Reading both local flips on these fibres and assigning the
-singular masses in ladder order are extra identifications. See
-[the frame test](../../tools/mass_frames_report.md).
-
-D — `MassFrames.shared_input` and `exclusive` test support directly
-on the pairing, without factoring it into flips. A static input must
-reach two different active outputs to give an off-diagonal Gram entry.

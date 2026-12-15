@@ -35,13 +35,9 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   `E8Substrate.tollTerm` = 1.19e-5, is the same size as the gap; that is a reading to test against
   ParticleSubstrate's open primitive registration, not a fit).
 
-## Local flips and mass frames
+## Mixing from the mass operator (parked)
 
-- Derive the active and static flip amplitudes for one charged pair
-  from the addressed packet returns. Determine whether the flips
-  preserve the branch record and whether the resulting two active
-  Gram matrices commute in the current's copy coordinates.
-- For the first two down rows, identify which static input records the
-  local mass interface consumes and which remain distinguishable after
-  projection. Derive the overlap of residual records before treating
-  the two output amplitudes as scalar entries of one Schur column.
+- The hop-record mass operators give CKM = identity (OVERVIEW, "Mass frames"). A mixing route
+  through the mass operator needs one static input that reaches two active outputs without
+  cancellation, and the overlap of their residual records. Parked until the flavour-transfer
+  items in ParticleAction TODO close.

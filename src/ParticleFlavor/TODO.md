@@ -26,28 +26,16 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
 
 ## Flavor-native (doable now)
 
-- **First transfer amplitude.** Establish whether the quark half-turn
-  constrains the sum of serviced amplitude magnitudes, the probabilities
-  or the generator angles. Identify the local channel read by s12 and
-  test whether the 6 and 8 carrier orbits pay the same marginal change
-  price under the same load. Apply `FirstSelection.selected_return`
-  only after the service and clean budget are justified.
+- **First transfer amplitude.** Tracked in ParticleAction TODO, "Flavour transfer": why the
+  quark port serves a half-turn of amplitude. Test whether the 6 and 8 carrier orbits pay the
+  same marginal change price under the same load.
 
 - **Crossing coefficients.** Derive unit aperture width and ownership of
   the covering saving for promotion. Derive the unit-width boundary and
-  series transport for the 13 jump. QuarkAction gives the necessary tests.
-- **Place of class 1 in the event order.** The completion is the ordered product
-  (`CKM.ckm_eq_product`); forward composition fixes class 0 before class 2, and class 1's place
-  moves J by at most 2.5% (`tools/ckm_order_check.py`). Needs ParticleAction K3 event transport (node slot
-  order). Forward composition leaves three orders, not two. Construct the handoff's physical
-  word, owner, slots and deadlines before assigning a cost or breaking the two stream-family
-  tie. Equal per-handoff cost leaves all three tied. More precisely, derive the chronological
-  reference-class sequence along
-  NodeLaws.serviceTime/service_successor: the current product acts with references 2,1,0,
-  corresponding to transfer classes 0,1,2. The factor block-form identities do not select
-  that service map or chronological order. Derive the physical implementation of the frame change
-  between factors fixing different references (ScheduledCKM and NodeFrame). Keep reference selection's physical price and
-  disturbance admissions separate from the proved conditional node law.
+  series transport for the 13 jump. Same packet and return template as s12.
+- **Place of class 1 in the event order.** Parked as a named premise. Forward composition leaves
+  three reference orders; J moves by at most 2.5 % (`tools/ckm_order_check.py`), which the data
+  cannot separate. The written product (`CKM.ckm_eq_product`) is the first order.
 - **The lepton 23 balance.** The lepton 23 entry is a balance, not a path: maximal `1/2 = 1/χ`
   (`PMNSGeometry.bareBisection`, the μ-τ balance of the sum rule `ReferenceFlavor.paper_on_rule`)
   plus a share `π/42`. Derive the balance, then the share (`42` reads as `2(ν + σ)` or `T − 1`;
@@ -96,11 +84,11 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
   (balanced, lepton 23 ≈ 1/2), e–μ through the other wall (where the neutrino has no copy: a share,
   π/10, not two legs), and e–τ through the reference wall (one leg per outlet, 3/Z), which fits all
   three lepton forms. For quarks it would put the in-cycle share on |Vcb|, which the data rule out.
-  Derive whether the first quark transfer acts on reduced active classes
-  or on joint omitted labels. Use `ParticleAction.Flavor.ActiveAddress`
-  to check the companion return and colour independence before identifying
-  the reduced amplitude with the in-cycle share. Explain any difference
-  between quark and lepton reductions using their local protocols.
+  Explained (2026-12-15): the current acts on the active class, `TransferGraph` labels the
+  omitted class, and the two charts differ by one cyclic step
+  (`ParticleAction.Flavor.ActiveAddress`). A generation change moves the whole packet; the
+  companion's return is `Flavor.FirstTransfer`. Open: explain any difference between the quark
+  and lepton reductions from their local protocols.
 - **Lepton phase.** Derive a phase-sensitive event law with an oriented reference or a different physical
   modulus map. LeptonAction.removal_excluded rules out applying the same
   quark removal equation to the declared three lepton magnitudes, even

@@ -246,19 +246,22 @@ combines these with the unchanged ckm_eq_product. The algebraic acting reference
 2 -> 1 -> 0 (rightmost first); existing transfer-class names are 0 -> 1 -> 2.
 No angle, phase, number or product ordering changes. This is a conditional block-form
 identification, not a derivation of those physical factors or of their chronological order.
-Reference Economy selection and the event-to-service map remain admissions described in
-`tools/one_class_report.md`. Flavor imports ParticleSubstrate in the permitted direction.
+Reference Economy selection and the event-to-service map are named premises (ParticleAction
+TODO). Flavor imports ParticleSubstrate in the permitted direction.
 
 
 ## Reference/order result and proposed ownership
 
 ParticleAction.NodeReferenceSelection proves the singleton-vs-larger-support comparison for
 arbitrary positive edge prices, under explicit nonempty/candidate/complete-cost admissions.
-It also proves exact fixation is invariant under a nonzero scalar representative and counts
-three forward-compatible reference orders. It does not derive a physical handoff, cost,
-deadline or chronological event-to-service map; no angle or CKM order is changed.
-See tools/reference_selection_report.md. The existing ckm_order_check.py compares all six
-orders and leaves three under the forward-composition constraint; data selects none here.
+Forward composition leaves three reference orders; tools/ckm_order_check.py compares all six
+orders, and the data select none. No angle or CKM order is changed.
+
+What the node and flavour runs of 2026-12-12 to 12-15 showed (the weak vertex is flavour-blind;
+mixing is a relative frame; a generation change moves the whole packet; coherence needs the
+companion's return) is in ParticleAction OVERVIEW, "Flavour transfer" and "Lessons". The probe
+modules `ScheduledCKM`, `QuarkAction`, `CurrentProbe` and `ProbeLimits` were retired then; git
+keeps them.
 
 The audit-only tools/flavor_split_report.md covers every ParticleFlavor Lean module and the
 root facade: 78 primary Action (mixing, current/amplitude and node-passage/work laws) and
@@ -273,30 +276,6 @@ facade exports need separation. No files or namespaces were moved.
 Both first-row readings remain visible downstream. `HadronTransitions.TauHadronic` reports
   `RtauUndressed`/`BeUndressed` (raw `vud`, `vus`) and `RtauDressed`/`BeDressed` (uniform `q`,
   `q² = 515/516`), neither canonical. Data pulls are in e8p (`tau_be_*`, `r_tau_*`, `tau_lifetime_s_*`).
-
-## Scheduled CKM readout
-
-ScheduledCKM proves CKM.no_common_class. With both outer sines nonzero,
-no single class basis vector is fixed by both outer gates in one frame.
-CKM.scheduled_born recovers every squared modulus from the clocked column
-readout when the nonidentity word is the stated 12, 13, 23 sequence.
-The word is a hypothesis. The calculation does not identify a detector.
-
-## Crossing coefficients
-
-QuarkAction.crossing_flags identifies the two squared crossing coefficients
-from independent basis probes of the declared rotations. For f on 13 and
-g on 23 they are 4f(1−f) and c13² 4g(1−g). The factor c13 matters for
-the completed matrix. width_iff and boundary_iff show exactly which path
-assumptions reproduce these entries in the supplied conductance families.
-
-## Named implementation premises
-
-The active slot assignment, stream family and reference quota are needed
-for a timed crossing. See ParticleAction OVERVIEW, Named implementation
-premises. NodeBoundary gives incidence and walls. The two-leg incidence
-uses LinkKronComparison.two_leg_from_incidence. Identifying the interior
-with what the reference couples to is a reading of NodeBoundary.couples_iff.
 
 ## Lepton action tests
 
@@ -313,28 +292,3 @@ LeptonAction.removal_excluded proves d < kab, kad < b and kbd < a
 using PMNSIntervals. Thus no assignment obeys the analogous equality,
 even allowing the opposite cosine sign. This is a check of the supplied
 PMNS reading. It does not determine the physical mass frames.
-
-## Positive-flux current
-
-CurrentProbe.charged lifts the transported input frame N D through
-NativeFlavorCurrent. For input column j and output column i, projected
-identifies the branch weight with the trace overlap of the outgoing
-mass projector and the transported incoming projector. The normalized
-current is FlavorCurrent.mixing U (N D). The input and output frames are
-down and up for raising, or charged lepton and neutral for raising.
-Use the adjoint for the reverse current. splice cancels an inserted
-intermediate frame without imposing the one-reference condition.
-
-flux partitions positive incident power between reflection and transmitted
-outputs using MassInterface.amplitude. overlap removes a common factor
-from the asymmetry. outlet_range shows how nonzero reserve permits
-different strengths. freedom fixes the node, output frame and incoming
-spectrum and still realizes any unitary current by varying the incoming
-link. This varies the link, not the eigenbasis of one fixed nondegenerate
-operator. The PMNS assignment therefore needs actual neutral projectors.
-
-ProbeLimits.flag_ambiguity gives the same flag and fixed axis with zero
-or complete transfer. ProbeLimits.conjugate_probe proves that conjugating
-the entire unitary preserves branch powers and ordinary diagonal flags
-while reversing the CP quartet. A phase-sensitive comparison needs a
-physical orientation standard.
