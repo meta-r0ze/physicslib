@@ -60,8 +60,8 @@ visible Gram is (515/516)·I; the in-block transfer is coherent by the same even
   orientation for its imaginary part. A cyclic chart change preserves
   incidence orientation.
 - **Neutral labels.** Supply the independent rest operator, its ordering
-  and projectors (ParticleConstants, "Neutrino rows"). The conditional
-  route weights can be used before this.
+  and projectors (ParticleConstants, "Neutrino rows"). Identify a reader
+  independent of diagonal charged-output pricing.
 
 ## Flavor readout and conventions
 

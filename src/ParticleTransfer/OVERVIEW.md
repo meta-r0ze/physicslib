@@ -198,6 +198,16 @@ B j ū + H a b instead. Neither chronology follows from the chart.
 The route weights precede mass labels. Physical columns need a neutral
 eigenbasis and a nondegenerate spectrum to distinguish all three.
 
+**Neutral price test.** Let U be the proposed PMNS map from neutral
+columns to charged rows. If U† diag(w) U = diag(m), unitarity gives
+(wᵢ−mⱼ)Uᵢⱼ = 0 (`LeptonBooking.common_price`). Every entry is nonzero,
+so all six prices coincide (`no_split`). This even rules out distinct
+diagonal prices on charged rows as a coherent source of a split operator
+in these columns. Taking only the diagonal of the returned matrix would
+discard coherences and require another physical operation. Conversely
+`same_routes` allows arbitrary supplied neutral energies with the same
+route matrix. These are identifiability tests, with no new mass definition.
+
 ## Flavor readout
 
 Flavor is a generation-label change in a charged-current event between entries of the

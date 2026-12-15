@@ -329,6 +329,25 @@ charged case. The neutral ladder supplies none.
   The family tests the spectral constraints, without presuming every
   carrier choice passes a separate physical capacity or price test.
 
+**Can a lepton transfer book the floor?** The dressing premise registers
+the loss only. There is no path-specific registration on a surviving 12,
+13 or 23 transfer. The stated common outlet Gram assigns each normalized
+incident column loss weight 1/516 per visit. At a common event price c,
+n visits would book expected cost nc/516 for any column. Neither c in
+rest units nor a compulsory visit count per resting neutral refresh is
+specified by conditional loss. With zero visits this booking is zero.
+Even a compulsory common charge would have no splitting information.
+
+Downstream, ParticleTransfer `LeptonBooking.no_split` tests unequal
+diagonal charged-output prices as well. Coherent return through the
+proposed matrix cannot turn those into distinct diagonal neutral prices.
+This comparison adds no import or assumption to the row calculation.
+A neutral-specific off-diagonal operator or a separately maintained
+neutral reader lies outside that test. No Tier Ladder subsystem or
+registered transfer examined here supplies a generation-resolved rest
+floor. The neutral mass source remains a named premise. In particular
+the conditional mixing angles do not reduce the range in `splitting_range`.
+
 **Row boundary.** `NeutralRows.unheld` reduces the existing
 `RowTemplate.row` to P with tier, carry and savings absent. A missing
 reader does not set P to zero. A physical provision needs an admitted
