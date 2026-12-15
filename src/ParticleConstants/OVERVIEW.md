@@ -266,6 +266,43 @@ maximum would require all three cosines to be one, killing the vector.
 Wall support here includes gapped spin coordinates. It does not certify
 a second occupied light packet or a sterile right partner.
 
+**Two walls in motion are compatible with zero rest mass.** On axis 2
+at momentum t, `WilsonRoots.vector_axis` and `scalar_axis` give
+z = −velocity sin(t), d = curvature (cos(t)−1) at fixedWilsonPoint.
+Write g = `DetuningGap.lightGap d`, so g(g+1) = d². In the order
+(wall 1 spin 0, wall 1 spin 2, wall 2 spin 0, wall 2 spin 2),
+the two columns (d,0,g,0) and (0,g,0,d) restrict the full Hamiltonian
+to the generator with drives ±z and exchange g
+(`NeutralAxial.restriction`). They are orthogonal with equal norm
+and each spans both walls when d ≠ 0. These are effective components.
+
+`NeutralAxial.persists` gives a persisting execution on that full
+Hamiltonian for nonzero z,d in the principal band. Its energy satisfies
+E² = z² + g². The Protocol coupling g is positive in motion and the
+rest gap is exactly zero. The embedding itself vanishes at d = 0,
+where the independent rest kernel applies. `NeutralAxial.no_floor`
+gives, for every positive tick and f > 0, such an execution with
+0 < |J| < f on the continuous momentum cell. No finite-volume momentum
+grid or fixed nonzero drive is assumed. `null_mode_decoheres` excludes
+zero exchange at unequal drives with both components occupied. Inferring
+positive rest mass additionally requires a momentum-independent exchange
+identified with that mass. The site disturbance in ModeRecord constrains
+position. `MinimumMargin` would need a separately justified disturbance
+of the relative components and a gain law before it could price J.
+
+**Neutral consequence.** These spin results apply with a spectator
+neutral label. Identifying the physical packet transport with either
+free model remains a premise. In particular, the Wilson operator acts
+on spin and walls, whereas the occupied projection removes a static
+packet label. Do not identify these spaces from dimension alone.
+Neither kinetic coupling supplies a generation-dependent rest term.
+If the projected channel exhausts the row, all three rest masses vanish
+and no vacuum mass phase separates them. If the paired resonant channel
+is admitted instead, the lightest zero survives at rest and the other
+two need the carrier inputs below. A required two-light-wall record with
+constant coupling would need an additional mass interface as in the
+charged case. The neutral ladder supplies none.
+
 **What restoring the partner buys.** These are alternative interfaces.
 
 * At fixed invertible crossing y, static identity and active diagonal

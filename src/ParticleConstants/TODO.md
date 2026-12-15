@@ -18,8 +18,9 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   rest provision. For a paired channel identify the maintained neutral static
   endpoint and its nonzero priced coupling. For a resonant paired wire,
   derive the carrier ratio |d|/k independently of the cycle product,
-  orientation and conversion into RowTemplate provision. Check the
-  admissible floor for a moving two-wall mode. Supply neutral energies
+  orientation and conversion into RowTemplate provision. If a positive
+  rest floor is required, derive the momentum-independent coupling or
+  disturbance that requires it. Supply neutral energies
   to SectorStability.NearestGap and the split frame to ParticleTransfer.
 
 - **u and d rows (tier 0).** Template rows (`row_u`, `row_d`, `downRow`; derivation in

@@ -55,8 +55,12 @@ visible Gram is (515/516)·I; the in-block transfer is coherent by the same even
 
 ## Leptons
 
-- **Neutrino rows first.** PMNS is defined only when the neutrino masses split. The occupied neutral
-  block is zero (ParticleConstants TODO, "Neutrino rows"). Do that before the lepton routes.
+- **Neutrino rows first.** Obtain a split neutral rest operator and its
+  projectors from ParticleConstants ("Neutrino rows"). Distinguish a
+  generation-dependent rest term from the kinetic exchange of NeutralAxial.
+  A common zero block leaves all neutral bases equivalent. A single exact
+  zero permits a resolved PMNS frame if the other two masses are positive
+  and distinct and the relative projectors are supplied.
 - **Lepton routes.** Quarks read the active chart; the frame check reads leptons on the omitted
   chart, one cyclic step apart (`Transfer.ActiveAddress`). On the omitted chart: 23 is in-cycle
   (balanced, about 1/2), 12 is the other wall (a share, pi/10, where the neutrino has no copy), 13
