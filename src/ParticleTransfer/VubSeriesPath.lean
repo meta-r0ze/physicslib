@@ -54,4 +54,34 @@ theorem as_node_elimination (Z : ℝ) (hZ : 0 < Z) :
   have hp := Real.pi_pos
   field_simp
 
+
+/-- No bypass and steady local drops. A positive real width is left
+free. Unit width is equivalent to the isolated series reading. -/
+theorem through_current (Z w I a b : ℝ) (hZ : 0 < Z) (hw : 0 < w)
+    (h₁ : 1 - a = Z * I) (h₂ : a - b = Real.pi * w * I) (h₃ : b = Z * I) :
+    I = seriesAdmittance [Z, Real.pi * w, Z] ∧
+    (I = 1 / (2 * Z + Real.pi) ↔ w = 1) := by
+  have h : I * (Z + (Real.pi * w + Z)) = 1 := by
+    linear_combination -h₁ - h₂ - h₃
+  have hi : I ≠ 0 := by intro he; rw [he, zero_mul] at h; norm_num at h
+  constructor
+  · simp only [seriesAdmittance, List.sum_cons, List.sum_nil, add_zero]
+    exact (eq_div_iff (by positivity)).2 h
+  · rw [eq_div_iff (by positivity)]
+    constructor
+    · intro h'
+      have he := mul_left_cancel₀ hi (h.trans h'.symm)
+      apply mul_left_cancel₀ Real.pi_pos.ne'
+      linarith
+    · intro e
+      rw [e, mul_one] at h
+      linear_combination h
+
+/-- The narrowest feasible nonempty cell count wins whenever one
+cell fits and total cost increases strictly. -/
+theorem least_strip (fits : ℕ → Prop) (cost : ℕ → ℝ) (n : ℕ)
+    (hne : 0 < n) (hone : fits 1) (hc : StrictMono cost)
+    (hmin : ∀ m, fits m → cost n ≤ cost m) : n = 1 :=
+  le_antisymm (hc.le_iff_le.mp (hmin 1 hone)) hne
+
 end ParticleTransfer.VubSeriesPath

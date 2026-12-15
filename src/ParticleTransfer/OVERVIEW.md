@@ -118,6 +118,8 @@ The lepton use of this nine-entry table is in [Leptons](#leptons).
 ParticleAction `NodeBoundary.mode` assigns the modes to the three classes (0 conduction,
 2 promotion, 1 jump). The lepton chart follows conditionally below.
 
+**Jump boundary.** `VubSeriesPath.through_current` eliminates both internal potentials. The current is 1/(2Z+πw), so unit width is necessary and sufficient for the existing jump value. `least_strip` selects one cell under the Jump strip premise in SCOPE. Counting two legs alone leaves both width and possible bypasses unresolved.
+
 ## Leptons
 
 **Which address is compared?** In charged family order the placed indices
