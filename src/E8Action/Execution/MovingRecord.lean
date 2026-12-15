@@ -171,13 +171,16 @@ theorem lightRecord_six_pillars (ε m : ℝ) (hε : ε ≠ 0) (hm : m ≠ 0) (τ
   ModeRecord.modeRecord_six_pillars _ _ _ (light_mode ε m) (lightMode_nsq_pos ε m hm) _
     (movingProtocol_coherent ε m _ hε _ _ hm) τ _ hπ
 
-/-! ## The lightest generation needs a mass
+/-! ## Zero exchange decoheres in this model
 
 At the economy-selected flip the wire's light mass has a null vector (`OtherWallStationary`), and
 it is an exact zero mode of the full two-wall Hamiltonian (`ExactZeroMode.exact_zero_mode`): on the
-wire the lightest generation has `m = 0`. In motion its walls are then uncoupled and its record
-winds apart (`null_mode_decoheres`). So a persisting lightest record (electron, `u`, `d`) needs a
-nonzero light mass from outside the wire at the resonance: Protocol forces it. -/
+wire the lightest generation has `m = 0`. In this model, with unequal drives and both walls
+occupied, zero exchange decoheres (`null_mode_decoheres`). This is not a rest-mass floor: on the
+fixed Wilson walk the exchange is momentum dependent, and a moving record persists with an exact
+zero rest gap (ParticleConstants `NeutralAxial.persists`, `no_floor`). A positive lightest mass
+needs a price floor on persisting options (`PersistingSelection.floor_selects`); for the charged
+records that floor is ParticleConstants' electron Margin floor, one event per refresh. -/
 
 /-- **A moving record with zero light mass has no coherent Protocol.** -/
 theorem null_mode_decoheres (ε E : ℝ) (hε : ε ≠ 0) (v : Fin 2 → ℂ) (hboth : v 0 ≠ 0 ∧ v 1 ≠ 0) :

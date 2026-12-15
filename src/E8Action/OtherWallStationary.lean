@@ -36,7 +36,9 @@ mode. Inputs: the flip is free to take the value persistence selects (it is part
 `κ_O` is fixed. As the lazy `β` event it is the real root (`OtherWallFlipEvent`).
 
 **Scope.** The ranked options include the stationary (massless) null mode. That fixes the flip as a
-background option; as a moving record the null mode cannot persist (`MovingRecord.null_mode_decoheres`),
+background option; in the fixed-exchange moving model the null mode cannot persist
+(`MovingRecord.null_mode_decoheres`), though with momentum-dependent exchange it can
+(ParticleConstants `NeutralAxial.persists`),
 and over persisting options alone the price has no minimum (`PersistingSelection`).
 -/
 

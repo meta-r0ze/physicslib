@@ -21,7 +21,8 @@ substrate, particle interpretation or reference choice.
 **Preparation.** For a record this is what persistence forces about the occupied mode: one
 eigenspace, one energy (so one branch sign); a zero-energy mode is fixed by the update and is the
 vacuum cell's background (`ModeRecord.stationary_fixed`, `VacuumCell.reference_persists`), and a
-moving record needs a nonzero light mass (`MovingRecord.null_mode_decoheres`). Which nonzero
+moving two-wall record needs nonzero exchange at unequal drives (`MovingRecord.null_mode_decoheres`),
+which in motion can be momentum dependent, so it is not a rest-mass floor. Which nonzero
 eigenspace is occupied is not selected by persistence; the creating transition's carry lands it
 (Decay `MuonTransition.carry_lands_on_a_branch`).
 

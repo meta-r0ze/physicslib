@@ -16,7 +16,8 @@ So at the resonance the lightest state of every protocol is exactly massless on 
 orders in the light–gapped coupling. A nonzero lightest mass (`m_e`, `m_u`, `m_d`) is not a
 higher-order wire effect: it needs the flip off the resonance, which the stationary selection
 excludes, or a term from the protocol register (E8Action TODO, bridge (b); light mass per generation is FC's row;
-`MovingRecord.null_mode_decoheres` shows persistence needs it).
+a price floor on persisting options, `PersistingSelection.floor_selects`; persistence in motion
+alone does not force it, ParticleConstants `NeutralAxial.no_floor`).
 -/
 
 noncomputable section

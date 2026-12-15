@@ -55,12 +55,10 @@ visible Gram is (515/516)·I; the in-block transfer is coherent by the same even
 
 ## Leptons
 
-- **Neutrino rows first.** Obtain a split neutral rest operator and its
-  projectors from ParticleConstants ("Neutrino rows"). Distinguish a
-  generation-dependent rest term from the kinetic exchange of NeutralAxial.
-  A common zero block leaves all neutral bases equivalent. A single exact
-  zero permits a resolved PMNS frame if the other two masses are positive
-  and distinct and the relative projectors are supplied.
+- **What the neutral masses block.** The lepton route amplitudes (π/10, 3/Z, the 23 balance) do
+  not need the neutral masses. What needs them is the column labelling (which neutral record is
+  which mass) and the ordering. The neutral mass source is a named premise (ParticleConstants TODO,
+  "Neutrino rows"), so the lepton routes can be worked now.
 - **Lepton routes.** Quarks read the active chart; the frame check reads leptons on the omitted
   chart, one cyclic step apart (`Transfer.ActiveAddress`). On the omitted chart: 23 is in-cycle
   (balanced, about 1/2), 12 is the other wall (a share, pi/10, where the neutrino has no copy), 13

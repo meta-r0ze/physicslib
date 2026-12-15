@@ -6,8 +6,10 @@ import E8Action.Execution.MovingRecord
 
 `OtherWallStationary.economy_selects` ranks every (flip, light state) pair by a price that is zero
 exactly on stationary states, and picks the stationary ones: the flip on the cycle resonance, the
-lightest wire mode massless. As a moving record that mode cannot persist: with zero light mass its
-walls are uncoupled (`MovingRecord.null_mode_decoheres`). Economy ranks options by persistence, so
+lightest wire mode massless. In the fixed-exchange two-wall moving model that mode cannot persist:
+with zero light mass its walls are uncoupled (`MovingRecord.null_mode_decoheres`). (With
+momentum-dependent exchange a zero-rest-gap record can persist, ParticleConstants `NeutralAxial`;
+so the mass comes from the floor below, not from persistence in motion.) Economy ranks options by persistence, so
 the options it compares are the persisting ones. For a moving record they are the non-stationary
 states (`MovingPersists`).
 

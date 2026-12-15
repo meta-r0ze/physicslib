@@ -12,16 +12,16 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 ## Rows
 
-- **Neutrino rows.** Establish which free spin transport the occupied neutral
-  packet inherits and whether a second light endpoint survives the vacancy
-  projection. Establish whether the projected Dirac operator exhausts the
-  rest provision. For a paired channel identify the maintained neutral static
-  endpoint and its nonzero priced coupling. For a resonant paired wire,
-  derive the carrier ratio |d|/k independently of the cycle product,
-  orientation and conversion into RowTemplate provision. If a positive
-  rest floor is required, derive the momentum-independent coupling or
-  disturbance that requires it. Supply neutral energies
-  to SectorStability.NearestGap and the split frame to ParticleTransfer.
+- **Neutrino rows: named premise (2026-12-15).** Persistence does not force a neutral rest mass
+  (`NeutralMotion`, `NeutralAxial.no_floor`: motion supplies Protocol, the rest gap can be exactly
+  zero). A positive lightest mass needs a price floor on persisting options
+  (E8Action `PersistingSelection.floor_selects`); for charged records that floor is the electron
+  Margin floor, booked by the Tier Ladder. No subsystem reads a neutrino (`MassHop.neutrino_unread_by_all`),
+  so the substrate as built books no floor and selects no neutral mass. The source of the neutral
+  masses is a named premise (SCOPE). Cross-check only: oscillations need at least two massive
+  neutral records, so the substrate is missing a reader here, not proving them massless. Work it
+  only if a value needs it: the candidate is a reader that books a floor for the neutral record
+  (which subsystem, and at what price).
 
 - **u and d rows (tier 0).** Template rows (`row_u`, `row_d`, `downRow`; derivation in
   `LightPair`; e8p rows `ms_over_mud`, `mu_over_md`, `ms_over_md`). Open only: the stream map
