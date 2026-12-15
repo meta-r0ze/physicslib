@@ -102,13 +102,10 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
 
 ## Blocked on ParticleAction
 
-Each item names the ParticleAction work it waits on (ParticleAction TODO).
-
 - **Admission.** The event is an admitted transition with Born branch weights (`FlavorTransition`).
-  Identify each label state's catalogue mode and the RingReceiver fields
-  (ParticleAction OVERVIEW, K2). Determine which records the physical
-  current retains after `ParticleAction.Flavor.FirstTransfer.endpoints`
-  and whether it executes the local decoder before reading a branch.
+  Which records the current retains, and whether the companion returns before a read, is the
+  coherence item in ParticleAction TODO, "Flavour transfer". Label-state admission and the
+  catalogue-mode map are named premises (ParticleSubstrate TODO).
 
 ## Downstream needs
 
