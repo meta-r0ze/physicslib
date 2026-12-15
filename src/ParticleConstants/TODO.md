@@ -12,9 +12,15 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 ## Rows
 
-- **Neutrino rows.** No E8 mass row (`MassHop` reads the charged rows). Physics has only
-  mass-squared differences and bounds; the substrate should give the rows (or show they are zero).
-  RowAction.mass_family shows why the moving pillars alone cannot select a mass. Blocks Decay's nearest cheaper final (`SectorStability.NearestGap`).
+- **Neutrino rows.** Decide whether a single active ray supplies an admitted
+  neutral record or persistence requires a second occupied wall. In the
+  first case establish whether the projected Dirac operator exhausts the
+  rest provision. In the second identify the maintained neutral static
+  endpoint and its nonzero priced coupling. For a resonant paired wire,
+  derive the carrier ratio |d|/k independently of the cycle product,
+  orientation and conversion into RowTemplate provision. Check the
+  admissible floor for a moving two-wall mode. Supply neutral energies
+  to SectorStability.NearestGap and the split frame to ParticleTransfer.
 
 - **u and d rows (tier 0).** Template rows (`row_u`, `row_d`, `downRow`; derivation in
   `LightPair`; e8p rows `ms_over_mud`, `mu_over_md`, `ms_over_md`). Open only: the stream map

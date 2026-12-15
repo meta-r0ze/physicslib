@@ -127,7 +127,7 @@ its own. Protocol: the owner of a sphere saves its covering on a closing path (m
 | t | saturation | budget level `v/√2` | not read by colour (`TopReading.top_unread`: decays before one colour read) | `y² = 169/172`: the three unfired colour-read cells reflect (`TopReserve.top_reflects_three`) | `TopReserve.top`: 172.578 GeV against 172.57(29), +0.03 sigma; reading from Decay `TopWidth.top_width_bound` |
 | u | 0 | colour cone D at rest (one closing time step, `MassHop.rest_on_time_steps`) | colour record | none at tier 0 | `row_u`; ms/mu = 42.757 (`sOverU_value`; data about 42.9) |
 | d | 0 | the closure 2 pi chi (runs every boundary stream, `LightPair.down_runs_every_stream`) less u's cone D, booked by u (Rule 1) | colour record | none at tier 0 | `row_d`, `downRow`; ms/mud = 27.220 (`s_over_mud`; FLAG 27.23(10)), mu/md = 0.4669 (`u_over_d`), ms/md = 19.965 (`s_over_d`). Rests on `CoveringAtRest` (runner includes, owner saves) and `BoundaryHolonomyOwnsPath` |
-| nu | none | no ladder (read at the map-invisible right partner) | none (colour singlet) | none (`neutrino_link_unread`) | No E8 mass row (`MassHop.neutrino_unread_by_all`); mixing only (ParticleTransfer `PMNS`) |
+| nu | none | no ladder (read at the map-invisible right partner) | none (colour singlet) | none (`neutrino_link_unread`) | No selected provision. See [Neutrino rows](#neutrino-rows) |
 
 Comparison scales (`ReadoutScale`): charged leptons and t on shell (t because colour never reads it,
 `TopReading`); colour rows (u, d, s, c, b) only as ratios at one common scale, the part that persists.
@@ -203,6 +203,79 @@ OVERVIEW or another library.
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
 | Generation masses: the Tier Ladder (`RowTemplate`, `MassHop`); mass-operator structure for mixing (`GenerationDiagonal`) | GenerationKeys; ParticleSubstrate clock/typed walk; ParticleAction placement | `Values` exports to e8p; ParticleTransfer uses `GenerationDiagonal` for mixing | Check the switches (`lepton_switches`) and the pillar terms here. |
+
+## Neutrino rows
+
+**The occupied Dirac channel has three zeros.** For a free link on the
+independent packet payload, charge conservation is the commutator in
+`WalkCharge.wall_charge_iff`. On the static bank only `MassHop.leptonR 0`
+has the active neutrino's charge (`NeutralRows.endpoint`). This is exactly
+the map-invisible colour singlet (`MassHop.neutrino_unread_by_all`).
+Consequently every generation block of any charge-preserving effective
+link from occupied static channels to the active neutrino vanishes
+(`occupied_zero`). The adjoint gives the reverse statement. This covers
+arbitrary intermediate routes if they return external charge and leave
+this same free Dirac interface. A charged final spectator, an enlarged
+neutral bank or a same-wall term changes the problem.
+
+This zero requires no tuned detuning. In the projected glued model,
+`VacancyProjection.neutral_zero_after_projection` lifts each active basis
+vector to a full zero mode for every invertible cycle and arbitrary
+label-wise flips. Their light projections are independent. Both gaps
+vanish, their ratio is undefined and no neutral eigenframe is distinguished.
+This does not establish that the projected wire exhausts the physical row.
+
+**Reader and persistence.** The active neutral has a weak partner
+(`CatalogueVertices.neutral_matter_observable`). The static vacancy has
+zero hypercharge flag at every phase (`ProtocolFlagCosts.hyperchargeFlag_static_neutral`).
+`ChargedInsertion.select_static` at none can isolate that slot by coherent
+comparison. Neither a selector nor the reference-dependent writer counts
+in `WireReferenceCost.neutral_slot_tolls` supply a propagating partner or
+a mass coefficient. `MassTermLaw.dirac_one` prices an allowed insertion
+conditional on pairing. The lepton-axis restrictions exclude the competing
+Majorana mechanisms under their maintenance contract.
+
+A single occupied moving wall supports a persistent ray at zero coupling
+(`NeutralRows.one_wall`). This is a ray test only. A moving two-wall
+record with both amplitudes present fails Protocol at zero exchange
+(`MovingRecord.null_mode_decoheres`). In that case the projected model
+cannot supply the record. `PersistingSelection.no_persisting_minimum`
+also blocks choosing a smallest positive continuous detuning by Economy.
+
+**What restoring the partner buys.** These are alternative interfaces.
+
+* At fixed invertible crossing y, static identity and active diagonal
+  entries m(g)y(g) give active Schur Gram diag(m²) for any real triple
+  (`paired_profile`). Thus even rank and ordering are free there.
+  This is an existence witness at zero energy, without admission of
+  arbitrary flip prices or identification with full nonzero energies.
+* Even imposing the forward `E8Action.LightSpectrum` wire, swap with
+  exchange, equal spinor magnitudes and economy resonance, fix **any**
+  nonzero complex flip d. `NeutralRows.splitting_range` gives actual
+  carriers (K,k,k) with d³ = −Kk² and squared singular spectrum
+  **0, qL, L** for every 0 < q ≤ 1, for some L > 0 depending on q and d.
+  The zero is exact on the corresponding full wire under the invertible
+  crossing hypothesis of `ExactZeroMode`. The other two values are light
+  operator results. At t = |d|/k = 1 they coincide. The forward bounds at
+  t = 2/r bracket any positive mass ratio r ≤ 1 against t = 1, so
+  continuity supplies r = √q (`ratio_range`). This is sorted by size,
+  with no assignment to packet labels. A shared flip would still leave
+  the entire ratio interval. `SharedFlip` also cautions against assuming
+  such sharing. A nonzero single-leg shift can remove the protected
+  zero under `ResonanceLift.shifted_full_zero_iff`.
+* `tools/neutral_spectrum_test.py` checks the unit-product family,
+  degeneracy, ratio limit, local lift and paired Gram symbolically.
+  The family tests the spectral constraints, without presuming every
+  carrier choice passes a separate physical capacity or price test.
+
+**Row boundary.** `NeutralRows.unheld` reduces the existing
+`RowTemplate.row` to P with tier, carry and savings absent. A missing
+reader does not set P to zero. A physical provision needs an admitted
+local interface and conversion. For the forward branch, fixing d and
+k (or t), the orientation and the wire-to-event identification suffices
+for the sorted spectrum via `LightSpectrum.forward_event_invariants`
+on its principal branch. A common scale cancels from q. PMNS still
+needs the relative eigenframe, and NearestGap needs actual energies.
 
 ## Operational reading of the rows
 
