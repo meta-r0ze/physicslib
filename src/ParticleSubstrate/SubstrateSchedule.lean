@@ -49,8 +49,15 @@ idle. Service opportunities do not determine primitive attempt probabilities.
 Even after the lazy gap law is imposed on a common clock, every nonnegative
 carrier magnitude ratio has scalar witnesses for the same booking; both
 positive reciprocal branches remain. This does not admit those witnesses as
-physical executions. The missing object is one admitted joint labelled
-stochastic execution of reference and sector on the fixed refresh.
+physical executions.
+
+The reference booking is no longer free. Under confinement to the vector
+class, sector exchange, the axis stabilizer and D services, it is the two
+lepton-axis signs in each sector (`VectorChart.unique`), leaving 2·(6+8)
+services (`VectorChart.residual`). Why physical maintenance has those
+properties is open. The rest of the joint labelled stochastic execution of
+reference and sector (wall/class map, attempt and read law, tick-to-slot
+conversion) is also open.
 
 A carrier translation also supplies no rotation path or phase. Flavor's
 `GenerationCurrent` changes glue labels by affine shifts. An angle between
@@ -216,8 +223,9 @@ theorem serial_rate_bound (N : ℕ) (hN : 48≤N) (p : ℝ) (hp : 0≤p) :
 The internal vector-class reference and its lepton axis, zero reference-wall
 detuning, uniform background results and reserved-frame pricing do not assign
 a subset of these D4 channel services. D4 sectors and outer walls are different
-labels. Booking is the still-free service ownership input, not a derived
-maintenance schedule. A zero reserved-cell extra price is not zero read work.
+labels. Counting alone leaves the booking free (`reference_booking_free`);
+`VectorChart.unique` adds the maintenance constraints that select it. A
+zero reserved-cell extra price is not zero read work.
 -/
 
 /-- A proposed set of already-active channel services owned by the reference.
@@ -265,8 +273,8 @@ theorem reference_beta_zero (p : ℝ) (hp : p<1/2)
  apply (NativeDetuning.gap_zero_iff p hp).mp
  linarith
 
-/-- Neither the stationary-vector equations nor the extra read-price table
-select a booking. These are alternative accounting annotations, not claims
+/-- Counting alone: neither the stationary-vector equations nor the extra
+read-price table select a booking (the constrained case is `VectorChart.unique`). These are alternative accounting annotations, not claims
 that a physical reference can omit maintenance or own every service. -/
 theorem reference_booking_free (R : Refresh) :
  (bookedSlots R ∅).card=0 ∧ (bookedSlots R Finset.univ).card=32 := by
@@ -301,8 +309,9 @@ unit; it does not identify either tick with a ParticleSubstrate tick or a substr
 The common time scale matters for absolute coefficients, although a common
 factor cancels in their ratio.
 
-The single missing object is an admitted joint labelled stochastic execution
-of reference and sector on the forced refresh. It must give ownership,
+The remaining missing object is the admitted joint labelled stochastic
+execution of reference and sector on the forced refresh. Ownership is
+conditionally fixed (`VectorChart.unique`). It must still give the
 D4-class/outer-wall/operator identification, opportunities and their clock,
 conditional primitive attempts and the occupied reference response. Only that
 object could make a residual quota determine the p used in heat_matches.

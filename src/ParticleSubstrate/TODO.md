@@ -4,6 +4,16 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 [SCOPE](../../SCOPE.md#named-premises). Mass rows are owned by ParticleConstants.
 
 
+## Reference maintenance
+
+The reference booking (`SubstrateSchedule.VectorChart.unique`) feeds |V_cb| (promotion),
+quark conduction π/14 and the lepton share π/10, so it is open work, not a named premise.
+
+- Establish why physical maintenance of the reference requires D distinct vector services,
+  confined to its vector class, with sector exchange and axis symmetry. The booking is then
+  unique. Reuse of those services by promotion belongs to ParticleTransfer (Reference
+  promotion service in SCOPE).
+
 ## Stream binding
 
 - Establish shared physical occupation and availability of refresh parity without extra service (Common boundary clock in SCOPE). Establish the joint spin readout required by `PairSubRecord`.
@@ -12,10 +22,6 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 
 The node's laws hold for every admitted update; its implementation is not open work
 (ParticleAction OVERVIEW, "Lessons from the node and flavour work").
-
-- Establish why physical maintenance requires D distinct vector services with sector and
-  axis symmetry. The conditional booking is unique. Physical reuse by promotion belongs to
-  ParticleTransfer (Reference promotion service in SCOPE).
 
 - Cycle transport and holonomy from the joint reference-sector update and a physical readout
   or lift. Endpoint carrier angles, a stream spectral gap and slot elapsed time do not select the
