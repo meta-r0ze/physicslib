@@ -1,8 +1,19 @@
-# ParticleTransfer
+# ParticleTransfer — how a particle record's information crosses between generations
 
-Flavor here is a generation-label change in a charged-current event between entries of the [ParticleAction catalogue](../ParticleAction/OVERVIEW.md#catalogue). ParticleTransfer proves label transport, current and mixing identities, conditional selection tests, and bounds for supplied comparison formulas. It does not select the physical generator. The mass ordering and the key-to-family map are those of ParticleConstants (`MassHop.ladder_order`, `RowTemplate.leptonRowOf`). Masses are the Tier Ladder rows of [ParticleConstants](../ParticleConstants/README.md) (`Values`); ParticleTransfer defines none. Key-zero roots preserve generation; glue events can change it. The reference omitted-class exchange and the raw clock exchange are different. See [OVERVIEW](OVERVIEW.md) for their certified transport, D/P/O status and e8p rows; [TODO](TODO.md) lists open work in tower order. [SCOPE](../../SCOPE.md#named-premises) owns the application inputs. Experimental data stay in tools/e8p.
+ParticleTransfer is the Transfer slot of the Particle level, after E8Transfer at the E8 level. A
+particle record is a packet of three class slots; a transfer moves the whole packet to another
+generation by one of three routes (conduction, promotion, jump) through the node. Flavor, the CKM
+and PMNS matrices, is the Standard Model's readout of these transfers.
 
-Generation ownership and upstream/downstream failure lookup are in the
-[Generation chain](OVERVIEW.md#generation-chain) table.
+| Start here | Purpose |
+| --- | --- |
+| [OVERVIEW](OVERVIEW.md) | What a transfer is, the nine transfers, the routes, then the Flavor readout, D/P/O status and e8p rows |
+| [TODO](TODO.md) | Open work by transfer and route |
+| [SCOPE](../../SCOPE.md#named-premises) | Named application inputs |
 
-Flavor is being split into ParticleAction/Flavor (mixing, currents, node passages) and ParticleTransitions/Flavor (event rates); see tools/flavor_split_report.md.
+Masses are the Tier Ladder rows of [ParticleConstants](../ParticleConstants/README.md) (`Values`);
+ParticleTransfer defines none. Experimental data stay in tools/e8p. Generation ownership and
+failure lookup are in the [Generation chain](OVERVIEW.md#generation-chain) table.
+
+Most modules are Action by content (tools/flavor_split_report.md: mixing, currents, node passages);
+some have moved to ParticleAction/Transfer and ParticleTransitions/Transfer.

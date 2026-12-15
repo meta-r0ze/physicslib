@@ -1,42 +1,83 @@
 # ParticleTransfer
 
-**What Flavor is.** The charged-current event on ParticleAction's node network. A generation-changing
-event moves a record from one generation to another; its weight is the conductance `G` of the path
-between them, built from the node pieces (through weight `α = 1/Z`, the half-turn aperture `π`, the
-unit boundary crossed `π` or run along `1/π`, legs in series, channels in parallel). The passage
-count reads `G` as an amplitude for a coloured record and a probability for a lepton
-(`ConductionRule.readout`, `HadronSubstrate.EventPassages`). PM-4's three transfer types are three kinds
-of path. The matrix is the unitary completion of the three amplitudes, ordered inside the event;
-its phase is the event's one holonomy (`EventTransfer`).
+ParticleTransfer is the Transfer slot of the Particle level: how a particle record's information
+crosses from one generation to another on the automaton. Flavor (the CKM and PMNS matrices) is the
+Standard Model's readout of these transfers; it is the last section group below. Masses are
+ParticleConstants rows; this library defines none.
 
+## What a transfer is
 
-## What flavor is here
+- A particle record is a packet of three class slots, read from the placed E8 channels
+  (ParticleAction `Transfer.ActiveAddress.bank_class`):
 
-Flavor is a generation-label change in a charged-current event between
-entries of the [ParticleAction catalogue](../ParticleAction/OVERVIEW.md#catalogue).
-ParticleAction supplies the matter/gauge inventory and its D/P/O status. A label-allowed
-entry is not yet a physical mode. ParticleTransfer supplies transport, current and
-mixing identities, conditional selection tests, and comparison readouts.
-It adds no dynamics in this sweep.
+  | Family | Active | Static (companion) | Omitted (reference) |
+  | --- | --- | --- | --- |
+  | First | 2 | 1 | 0 |
+  | Second | 1 | 0 | 2 |
+  | Third | 0 | 2 | 1 |
 
-Masses are the Tier Ladder rows of ParticleConstants (the one mass definition; AGENTS.md, "Where
-things live"); ParticleTransfer defines none. The charged leptons are records (ParticleConstants `RowRecord`: the
-electron one line, the muon and tau composites of lines), and the family order is set by ParticleConstants
-`MassHop.ladder_order` (index 1 a point, 0 a line, 2 an area). The E8Action wire
-`diag(s,k,k)(delta + cyc kappa_O)diag(s,1,1)` carries only mixing: its three slots are those of the three ParticleConstants
-tiers and its diagonal weights come from ParticleConstants rows (`tools/wire_tier_check.py`, E8Action TODO).
+- A transfer changes a record from one generation's packet to another's. It is information
+  transfer across the boundary between generation tiers (Paper V;
+  `PersistenceMechanics.InformationTransfer`).
+- The charged current moves the active slot only, and it is the same for every generation
+  (ParticleAction `PacketCurrent`). A transfer moves the whole packet: a one-step cyclic shift of
+  all three classes. Moving the active slot alone gives an invalid packet (`first_pair`,
+  `completion`).
+- The transfer passes the node. Each passage fixes one reference class and is a 1 ⊕ U(2) block
+  (ParticleAction `NodeLaws.one_class_node`).
+- The two paths of a transfer interfere only if the companion returns before any irreversible
+  read. A local, reversible return gives a common record (ParticleAction `Transfer.FirstTransfer`).
+- The E8 lemmas that move information between nodes (node elimination, reference routes, wall hop
+  phase, rates) are E8Transfer.
+
+## The nine transfers
+
+Each of the three packets can go to each of the three: nine transfers. With active classes
+2, 1, 0 for the three families, each transfer is a cyclic step: stay, +1 or −1. Quark entries
+(charged current, down → up), CKM notation:
+
+| Transfers | Tier pair | Steps | Route | Amplitude reading |
+| --- | --- | --- | --- | --- |
+| V_ud, V_cs, V_tb | same tier | stay | none | the remainder after the routes and the outlet loss |
+| V_us, V_cd | 12 | −1, +1 | Conduction (in-cycle) | aperture: a half-turn shared over 14 channels |
+| V_cb, V_ts | 23 | −1, +1 | Promotion (through the reference wall) | conductance of the node passage |
+| V_ub, V_td | 13 | +1, −1 | Jump (the other wall: two legs and a boundary in series) | series admittance after node elimination |
+
+Today three amplitudes (V_us, V_cb, V_ub) and the phase are derived or read from routes; the other
+six come from the unitary completion (`CKM.ckm`). Deriving all nine from the routes is open work
+(TODO, "The channel").
+
+## Routes
+
+| Mode (`InformationTransfer`) | Quark route | E8 lemmas (E8Transfer and below) | ParticleTransfer modules |
+| --- | --- | --- | --- |
+| Conduction | in-cycle, avoids the reference | `ReferenceRouting.direct_iff` | `HalfTurnAperture`, ParticleAction `Transfer.HalfTurnMixing`, `ConductionRule` |
+| Promotion | through the reference wall | `NodeElimination.one_leg`, `two_legs`; E8Action `NodeAmplitude` | `PromotionPath`, `LinkFlux` |
+| Jump | the other wall, legs in series | `NodeElimination.eliminate_node`; E8Action `KronReduction` | `VubSeriesPath`, `KronSeries`, `TransferAmplitude` |
+| Phase | interference at the removal corner | `WallHopPhase.quarter_turns_cancel` | `EventTransfer`, `CPPhases` |
+
+ParticleAction `NodeBoundary.mode` assigns the modes to the three classes (0 conduction,
+2 promotion, 1 jump). Leptons: the route map differs by one cyclic step (TODO, "Leptons").
+
+## Flavor readout
+
+Flavor is a generation-label change in a charged-current event between entries of the
+[ParticleAction catalogue](../ParticleAction/OVERVIEW.md#catalogue), read as the CKM (quarks) and
+PMNS (leptons) matrices. The matrix is the unitary completion of the route amplitudes, ordered
+inside the event (`CKM.ckm_eq_product`); its phase is the event's one holonomy (`EventTransfer`).
+The passage count reads a route's conductance as an amplitude for a coloured record and a
+probability for a lepton (`ConductionRule.readout`, `HadronSubstrate.EventPassages`). The CKM
+factors `rot23`, `rot13`, `rot12` satisfy the one-reference node law with reference classes 0, 1, 2.
+
 A charged current is a transition between records (`PersistenceMechanics.Execution.TransitionExecution`,
-`CompositeTransition`; Decay `MuonTransition`): the carry lands each product on one branch of its
-record (`MuonTransition.carry_lands_on_a_branch`). Each decay is a six-pillar channel
-(`PersistenceMechanics.Decay.DecayChannel`) and a cohort's weight is its channel's share of the total
-rate (`handoffWeight`). The flavor-changing part is the channel's Map: the identity overlap of
-source and target records, PM-4's mismatch `K`. Key-zero root steps preserve generation; nonzero glue steps change it
-(`FootprintNoGo.generation_preserved_iff`). No rarity or decay rate follows from that distinction.
+`CompositeTransition`; ParticleTransitions `MuonTransition`). Key-zero root steps preserve
+generation; nonzero glue steps change it (`FootprintNoGo.generation_preserved_iff`). No rarity or
+decay rate follows from that distinction.
 
-D = proved mathematics under the displayed hypotheses. P = supplied formula,
-identification or application input. O = missing physical construction.
-A D identity can evaluate a P formula. It need not derive that formula.
-[SCOPE](../../SCOPE.md#named-premises) owns the premises; [TODO](TODO.md) lists open work.
+D = proved mathematics under the displayed hypotheses. P = supplied formula, identification or
+application input. O = missing physical construction. A D identity can evaluate a P formula. It
+need not derive that formula. [SCOPE](../../SCOPE.md#named-premises) owns the premises;
+[TODO](TODO.md) lists open work.
 
 ## Module map (2026-12-08)
 
