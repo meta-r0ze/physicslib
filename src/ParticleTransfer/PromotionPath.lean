@@ -65,4 +65,38 @@ theorem vcb_eq : CKM.vcb = envelope 1 / (geometricIndex - Real.pi * (D : ℝ)) :
   simp only [chi_eq, D_eq, Nat.cast_ofNat, mul_one]
   all_goals ring_nf
 
+
+/-- Count only services that the reference already performs on this
+very path. Full credit at fixed width requires inclusion, not just
+equal numbers of services. -/
+theorem full_credit_iff {ι : Type*} [DecidableEq ι] (path paid : Finset ι)
+    (hn : path.card = D) :
+    geometricIndex - Real.pi * ((path ∩ paid).card : ℝ) =
+      geometricIndex - Real.pi * (D : ℝ) ↔ path ⊆ paid := by
+  rw [sub_right_inj, mul_right_inj' Real.pi_pos.ne', Nat.cast_inj, ← hn]
+  constructor
+  · intro h
+    have he := Finset.eq_of_subset_of_card_le (Finset.inter_subset_left : path ∩ paid ⊆ path)
+      h.ge
+    exact he ▸ (Finset.inter_subset_right : path ∩ paid ⊆ paid)
+  · intro h
+    rw [Finset.inter_eq_left.mpr h]
+
+/-- Unit aperture and full saving can be selected together only under
+a joint feasibility premise. A monotone cost in both the cell count
+and uncovered service count suffices, without an exchange rate. -/
+theorem least_envelope {ι : Type*} [DecidableEq ι] (path paid : Finset ι)
+    (n : ℕ) (hn : 0 < n) (cost : ℕ → ℕ → ℝ)
+    (hw : ∀ k, StrictMono (fun m => cost m k)) (hp : StrictMono (cost 1))
+    (h : cost n (path \ paid).card ≤ cost 1 0) :
+    n = 1 ∧ path ⊆ paid := by
+  have he : 1 ≤ n := hn
+  have hm : cost 1 (path \ paid).card ≤ cost n (path \ paid).card :=
+    (hw _).monotone he
+  have hz := hp.le_iff_le.mp (hm.trans h)
+  have hzero := Nat.eq_zero_of_le_zero hz
+  rw [hzero] at h
+  exact ⟨le_antisymm ((hw 0).le_iff_le.mp h) he,
+    Finset.sdiff_eq_empty_iff_subset.mp (Finset.card_eq_zero.mp hzero)⟩
+
 end ParticleTransfer.PromotionPath
