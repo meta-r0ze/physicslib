@@ -12,6 +12,7 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 def density (v : ι → ℂ) : Matrix ι ι ℂ := vecMulVec v (star v)
 def conjugateStep (U : Matrix ι ι ℂ) (ρ : Matrix ι ι ℂ) := U * ρ * Uᴴ
 
+omit [DecidableEq ι] in
 theorem density_update (U : Matrix ι ι ℂ) (v : ι → ℂ) :
     density (U *ᵥ v) = conjugateStep U (density v) := by
   simp [density, conjugateStep, Matrix.mul_vecMulVec, Matrix.vecMulVec_mul, Matrix.star_mulVec]
@@ -25,6 +26,7 @@ theorem density_iterate (U : Matrix ι ι ℂ) (v : ι → ℂ) (t : ℕ) :
     (conjugateStep U)^[t] (density v) = density ((fun w => U *ᵥ w)^[t] v) :=
   readout_iterate _ density _ (fun w => (density_update U w).symm) t v
 
+omit [DecidableEq ι] in
 theorem density_trace (v : ι → ℂ) : (density v).trace.re = E8Action.CommonResponse.nsq v := by
   change (∑ i, v i * star (v i)).re = _
   simp [E8Action.CommonResponse.nsq, dotProduct, mul_comm]
@@ -50,10 +52,11 @@ theorem column_lumpable (U : Matrix ι ι ℂ) :
   change columnRays (U*V) j = columnRays (U*W) j
   rw [column_update, column_update, congrFun h j]
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem born_from_columns (V : Matrix ι ι ℂ) (i j : ι) :
     ((columnRays V j) i i).re = Complex.normSq (V i j) := by
   change ((V i j) * star (V i j)).re = _
-  simp [Complex.star_def, Complex.mul_conj]
+  simp [Complex.mul_conj]
 
 /-- Products act rightmost first. The cumulative column record descends under each
 left passage but need not reconstruct the word (commuting/cancelling words can coincide). -/

@@ -31,7 +31,7 @@ theorem large_support_price (w : Fin 3 → ℝ) (s : Finset (Fin 3)) (hs : 2 ≤
   unfold routingPrice
   apply Finset.sum_congr rfl
   intro e _
-  rw [if_pos (large_support_touches s hs e)]
+  simp [large_support_touches s hs e]
 
 /-- Any admitted singleton undercuts every larger support, for arbitrary positive edge prices. -/
 theorem singleton_strictly_cheaper (w : Fin 3 → ℝ) (hw : ∀ e, 0 < w e)
@@ -61,7 +61,7 @@ theorem singleton_amplitude (u : Fin 3 → ℂ) (r : Fin 3)
   funext i
   by_cases hi : i = r
   · subst i; simp
-  · simp [Pi.single_apply, hi, hs i hi, eq_comm]
+  · simp [hi, hs i hi]
 
 /-- Exact stationarity survives changing the nonzero scalar representative. No chosen
 normalization or global phase is needed to obtain the basis-fixing block law. A reference
