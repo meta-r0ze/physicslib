@@ -13,6 +13,10 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 The node's laws hold for every admitted update; its implementation is not open work
 (ParticleAction OVERVIEW, "Lessons from the node and flavour work").
 
+- Establish why physical maintenance requires D distinct vector services with sector and
+  axis symmetry. The conditional booking is unique. Physical reuse by promotion belongs to
+  ParticleTransfer (Reference promotion service in SCOPE).
+
 - Cycle transport and holonomy from the joint reference-sector update and a physical readout
   or lift. Endpoint carrier angles, a stream spectral gap and slot elapsed time do not select the
   node event's operator, occupied eigenmode or phase. A projected shorter cycle needs its own

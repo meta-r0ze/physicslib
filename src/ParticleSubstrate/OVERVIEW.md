@@ -198,6 +198,21 @@ Typed enumeration (spin suppressed): 96 raw labels, 90 after gauge Map, 45 with
 the optional vacuum lock (`screen_counts`). Survivors are records with executions, not screen
 completions; isolated colour is excluded by ParticleAction `ColourConfinement.isolated_colour_records`.
 
+### Reference booking on the refresh
+
+`SubstrateSchedule.VectorChart` permits either direction and any carrier coding per sector.
+For any omitted classes admitting vectors, `exists_chart`, `witness` and `unique` give the
+only vector-confined, sector-symmetric booking of size D invariant under the axis stabilizer.
+Its keys are both signs on axis zero in each sector. A spatial three-cycle alone produces
+three distinct off-axis images, hence six services after sector exchange. Four cannot hold them.
+The witness is invariant under every carrier relabeling preserving axis membership.
+
+The D-service budget is supplied. Eligibility only requires the vector class for a nonempty
+confined booking. Of 32 services, 28 remain. On the chart omitting class 2, `channels` gives
+6+8 residual and 2+8 axis-plus-class-1 channels per sector. The two readings share class 1.
+`reserved_bill` gives zero extra cost when all four reads use the reserved cell.
+This determines neither maintenance price nor a particular assignment to the 43 slots.
+
 ## Sector response and disturbances
 
 | Result | Lean | Limit |

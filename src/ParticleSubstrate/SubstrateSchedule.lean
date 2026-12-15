@@ -1,3 +1,4 @@
+import E8Constants.CarrierRepresentation
 import E8Action.OtherWallFlipEvent
 import E8Action.ReferenceDetuning
 import E8Action.PersistentBackground
@@ -382,5 +383,122 @@ theorem residual_reciprocal_branches (R : Refresh) (use : Booking)
  · obtain ⟨pK,pk,h0,h1,h2,h3,_,he,_,_⟩ :=
      residual_does_not_fix_ratio R use (1/ratio) k (by positivity) hk
    exact ⟨pK,pk,h0,h1,h2,h3,he⟩
+
+open E8Constants.CarrierRepresentation CarrierEvents
+
+/-- A vector direction and carrier coding per sector. Other services
+are left untouched. No preferred ordering of the eight addresses. -/
+structure VectorChart (o : Choice) where
+  dir : Fin 2 → Fin 2
+  code : Fin 2 → V ≃ Fin Channels.channelCapacity
+  vectorClass : ∀ s k, serviceClass o (s, dir s, k) = 0
+
+namespace VectorChart
+variable {o : Choice} (C : VectorChart o)
+
+def key (x : Fin 2 × V) : Service := (x.1, C.dir x.1, C.code x.1 x.2)
+
+theorem inj : Function.Injective C.key := by
+  rintro ⟨s,v⟩ ⟨t,w⟩ h
+  simp only [key, Prod.mk.injEq] at h
+  obtain ⟨rfl,_,he⟩ := h
+  rw [(C.code s).injective he]
+
+def axisBooking : Booking :=
+  (Finset.univ ×ˢ (Finset.univ.filter fun v : V => onLepton v = true)).image C.key
+
+theorem axis_card : C.axisBooking.card = D := by
+  rw [axisBooking, Finset.card_image_of_injective _ C.inj, Finset.card_product,
+    lepton_axis_split.2]
+  simp
+
+theorem booked (s : Fin 2) (v : V) :
+    C.key (s,v) ∈ C.axisBooking ↔ onLepton v = true := by
+  simp [axisBooking, C.inj.eq_iff]
+
+/-- A subgroup of the axis stabilizer suffices. The three rotations
+of a spatial vector are distinct, whatever its sign. -/
+private def turn : Fin 3 → Equiv.Perm (Fin 4) :=
+  ![1, Equiv.swap 1 2 * Equiv.swap 2 3, Equiv.swap 2 3 * Equiv.swap 1 2]
+
+private theorem spatial : ∀ v : V, onLepton v = false →
+    ∀ i j : Fin 3, permute 0 (turn i) v = permute 0 (turn j) v → i = j := by
+  decide +kernel
+
+/-- Confinement, sector symmetry and even just the unsigned axis
+stabilizer force the four keys. The size is an input, not a consequence
+of eligibility. -/
+theorem unique (B : Booking) (size : B.card = D)
+    (confined : ∀ x ∈ B, serviceClass o x = 0)
+    (swap : ∀ s t v, C.key (s,v) ∈ B → C.key (t,v) ∈ B)
+    (symm : ∀ s v (p : Equiv.Perm (Fin 4)), p 0 = 0 →
+      C.key (s,v) ∈ B → C.key (s,permute 0 p v) ∈ B) :
+    B = C.axisBooking := by
+  apply Finset.eq_of_subset_of_card_le _ (by rw [axis_card,size])
+  rintro ⟨s,d,k⟩ hx
+  have hd : d = C.dir s := by
+    apply (finSuccAboveEquiv (o s)).injective
+    exact Subtype.ext ((confined _ hx).trans (C.vectorClass s k).symm)
+  subst d
+  let v := (C.code s).symm k
+  have he : C.key (s,v) = (s,C.dir s,k) := by simp [key,v]
+  rw [← he] at hx ⊢
+  rw [booked]
+  by_contra hf
+  have hv := spatial v (Bool.eq_false_iff.mpr hf)
+  let f := fun x : Fin 2 × Fin 3 => C.key (x.1,permute 0 (turn x.2) v)
+  have hi : Function.Injective f := by
+    rintro ⟨a,i⟩ ⟨b,j⟩ h
+    obtain ⟨hab,hij⟩ := Prod.mk.inj (C.inj h)
+    exact Prod.ext hab (hv i j hij)
+  have sub : Finset.univ.image f ⊆ B := by
+    intro y hy
+    obtain ⟨⟨a,i⟩,_,rfl⟩ := Finset.mem_image.mp hy
+    exact symm a v (turn i) (by fin_cases i <;> rfl) (swap s a v hx)
+  have h := Finset.card_le_card sub
+  rw [Finset.card_image_of_injective _ hi, size] at h
+  simp at h
+
+theorem residual : (remaining C.axisBooking).card = 2 * (6 + 8) := by
+  rw [remaining_card, axis_card, D_eq]
+
+/-- Additional reserved-read cost only. Maintenance and rest comparison
+are separate bills. -/
+theorem reserved_bill :
+    (∑ _x ∈ C.axisBooking, E8Constants.ReferenceEconomy.readCost true) = 0 := by
+  simp [E8Constants.ReferenceEconomy.readCost]
+
+/-- Existence for any choice admitting the vector class. -/
+theorem exists_chart (a : Choice) (h : ∀ s, a s ≠ 0) : Nonempty (VectorChart a) := by
+  obtain ⟨e⟩ := carrier_addresses 0
+  let z := fun s => (⟨0, Ne.symm (h s)⟩ : {i : Fin 3 // i ≠ a s})
+  refine ⟨⟨fun s => (finSuccAboveEquiv (a s)).symm (z s), fun _ => e.symm, ?_⟩⟩
+  intro s k
+  simp [serviceClass,z]
+
+/-- The witness is confined and invariant even under any signed
+relabeling preserving axis membership, with either sector order. -/
+theorem witness :
+    (∀ x ∈ C.axisBooking, serviceClass o x = 0) ∧
+    (∀ s t (p : Equiv.Perm V), (∀ v, onLepton (p v) = onLepton v) →
+      ∀ v, C.key (s,v) ∈ C.axisBooking ↔ C.key (t,p v) ∈ C.axisBooking) := by
+  constructor
+  · intro x hx
+    obtain ⟨⟨s,v⟩,_,rfl⟩ := Finset.mem_image.mp hx
+    exact C.vectorClass s (C.code s v)
+  · intro s t p hp v
+    rw [booked,booked,hp]
+
+/-- The other eight services are shared in the two channel readings.
+Their class is 1 only on the chart omitting 2. -/
+theorem channels (s : Fin 2) (h : o s = 2) :
+    (Finset.univ.filter fun v : V => C.key (s,v) ∉ C.axisBooking).card +
+      (classServices o s 1).card = 14 ∧
+    (Finset.univ.filter fun v : V => C.key (s,v) ∈ C.axisBooking).card +
+      (classServices o s 1).card = 10 := by
+  simp only [booked, Bool.not_eq_true, class_card, h, lepton_axis_split.1, lepton_axis_split.2]
+  decide
+
+end VectorChart
 
 end ParticleSubstrate.SubstrateSchedule
