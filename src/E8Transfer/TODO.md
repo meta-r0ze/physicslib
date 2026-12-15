@@ -1,0 +1,20 @@
+# E8Transfer — open work
+
+## Modules to move here
+
+These are transfer lemmas that E8Action modules still import, so they stay in E8Action for now.
+Move each once its E8Action importers no longer need it (or the importer moves too).
+
+| Module | Held in E8Action by |
+| --- | --- |
+| `KronReduction` | `NodeAmplitude` |
+| `NodeAmplitude` (equal-leg value α/2) | `UndetunedWall` |
+| `ReferenceNode` | `ReferenceNodeBoundary` |
+| `ReferenceNodeBoundary` | `PersistenceSelections` |
+| `CarrierAdmittance` | `Machine.ReferenceClassHop` |
+
+## Open
+
+- The amplitude law of each route as a substrate statement (aperture, conductance, series
+  admittance), and whether the three modes exhaust the stable transfers (a conjecture in
+  `InformationTransfer`).

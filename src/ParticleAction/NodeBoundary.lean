@@ -65,8 +65,8 @@ def refWall : Bool := false
 
 /-- **Mode of each transfer (candidate assignment).** -/
 def mode (c : Fin 3) : TransferMode :=
-  if c = 0 then .inCycle
-  else if classWall c = refWall then .referenceWall else .otherWall
+  if c = 0 then .conduction
+  else if classWall c = refWall then .promotion else .jump
 
 /-- **The continuous mode is exactly the in-cycle transfer.** -/
 theorem mode_continuous_iff : ∀ c : Fin 3, (mode c).continuous = true ↔ c = 0 := by decide
@@ -76,7 +76,7 @@ theorem modes_distinct : Function.Injective mode := by decide
 
 /-- The assignment: through `0` inCycle, through `2` referenceWall, through `1` otherWall. -/
 theorem mode_values :
-    mode 0 = .inCycle ∧ mode 2 = .referenceWall ∧ mode 1 = .otherWall := by
+    mode 0 = .conduction ∧ mode 2 = .promotion ∧ mode 1 = .jump := by
   decide
 
 /-- The adjacent pairs of a wall list that differ. -/

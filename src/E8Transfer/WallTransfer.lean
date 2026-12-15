@@ -25,7 +25,9 @@ lattice topological charge (Lüscher), which `WindingWeights` uses to make the s
 -/
 
 noncomputable section
-namespace E8Action.WallTransfer
+open E8Action
+
+namespace E8Transfer.WallTransfer
 open Matrix
 
 variable {F : Type*}
@@ -66,4 +68,4 @@ theorem history_factor {k : ℕ} (ψ : (Fin k → ℂ) [⋀^Fin k]→ₗ[ℂ] �
     ψ (fun i => (M ^ n) *ᵥ v i) = M.det ^ n * ψ v := by
   rw [FermionFlip.flip_amplitude, Matrix.det_pow]
 
-end E8Action.WallTransfer
+end E8Transfer.WallTransfer

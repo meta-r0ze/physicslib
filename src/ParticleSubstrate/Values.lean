@@ -219,7 +219,7 @@ theorem equal_normalization_rate (long : Bool) (tick q area factor : ℝ)
     (factor * (area / (((if long then 32 else 24) * q) * tick))) /
         (factor * (area / ((12 * q) * tick))) =
       if long then longSerialR else shortSerialR := by
-  rw [E8Action.CertainTransferRate.common_tick_rate_ratio tick _ _ _ _ _ _
+  rw [E8Transfer.CertainTransferRate.common_tick_rate_ratio tick _ _ _ _ _ _
     ht (by cases long <;> simp <;> positivity) (by positivity) ha hf,
     div_self hf, div_self ha, one_mul, one_mul]
   cases long <;> simp [shortSerialR, longSerialR] <;> field_simp

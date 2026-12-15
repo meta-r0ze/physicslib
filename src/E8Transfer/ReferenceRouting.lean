@@ -28,7 +28,9 @@ vector class, `E8Action.ReferenceClassHop`), and the charged current acts on the
 How many legs a node crossing uses (`NodeAmplitude`) is separate.
 -/
 
-namespace E8Action.ReferenceRouting
+open E8Action
+
+namespace E8Transfer.ReferenceRouting
 open E8Action.GenerationLabel
 
 /-- **A wall-class shift avoids the reference's class exactly when it is a shift by that class.** -/
@@ -53,4 +55,4 @@ theorem direct_pair : ∀ r m m' : E8Substrate.Glue, r ≠ 0 → m ≠ 0 → m' 
     (m + m' = r ↔ (m ≠ r ∧ m' ≠ r)) := by
   decide
 
-end E8Action.ReferenceRouting
+end E8Transfer.ReferenceRouting

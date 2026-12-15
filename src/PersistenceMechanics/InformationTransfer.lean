@@ -5,8 +5,8 @@ import Mathlib.Tactic
 
 # Three information-transfer modes
 
-PM-4's transfer classification (PM-4-InfoTransfer `2_ie_dynamics.tex`: boundary leak, capacity
-promotion, coordinate jump; the three exhaust the stable transitions), stated substrate-generally:
+Paper V's transfer classification (PM-5-InfoTransfer `2_ie_dynamics.tex`), stated
+substrate-generally. That the three exhaust the stable transfers is a conjecture.
 
 ```
 Boundary Conduction : adjacent, continuous, interface-limited
@@ -16,6 +16,9 @@ Coordinate Jump     : non-adjacent, discontinuous, address-space leap
 
 A transfer channel carries a phase and a cost; its amplitude and rate use the
 same effective-action form as every other PM process.
+
+On E8 (E8Transfer, ParticleAction `NodeBoundary`, ParticleFlavor) conduction is the in-cycle
+route, promotion the route through the reference wall, and jump the other-wall route.
 -/
 
 noncomputable section
@@ -24,30 +27,30 @@ namespace PersistenceMechanics.InformationTransfer
 open PersistenceMechanics.EffectiveAction
 
 inductive TransferMode
-  | inCycle
-  | referenceWall
-  | otherWall
+  | conduction
+  | promotion
+  | jump
   deriving DecidableEq, Repr
 
 def TransferMode.adjacent : TransferMode → Bool
-  | .inCycle => true
-  | .referenceWall => true
-  | .otherWall => false
+  | .conduction => true
+  | .promotion => true
+  | .jump => false
 
 def TransferMode.continuous : TransferMode → Bool
-  | .inCycle => true
-  | .referenceWall => false
-  | .otherWall => false
+  | .conduction => true
+  | .promotion => false
+  | .jump => false
 
 def TransferMode.expandsCapacity : TransferMode → Bool
-  | .inCycle => false
-  | .referenceWall => true
-  | .otherWall => false
+  | .conduction => false
+  | .promotion => true
+  | .jump => false
 
 theorem modes_pairwise_distinct :
-    TransferMode.inCycle ≠ .referenceWall ∧
-    TransferMode.inCycle ≠ .otherWall ∧
-    TransferMode.referenceWall ≠ .otherWall := by
+    TransferMode.conduction ≠ .promotion ∧
+    TransferMode.conduction ≠ .jump ∧
+    TransferMode.promotion ≠ .jump := by
   decide
 
 /-- A transfer channel: phase action, cost, required capacity, margin. -/
@@ -71,11 +74,11 @@ def TransferChannel.admissible (available : ℝ) (c : TransferChannel) : Prop :=
   c.capacityRequired ≤ available
 
 /-- Boundary conduction is interface-limited: it cannot expand capacity. -/
-theorem inCycle_not_expanding :
-    TransferMode.inCycle.expandsCapacity = false := rfl
+theorem conduction_not_expanding :
+    TransferMode.conduction.expandsCapacity = false := rfl
 
 /-- Capacity promotion is the only mode that expands the capacity bound. -/
-theorem referenceWall_expands :
-    TransferMode.referenceWall.expandsCapacity = true := rfl
+theorem promotion_expands :
+    TransferMode.promotion.expandsCapacity = true := rfl
 
 end PersistenceMechanics.InformationTransfer

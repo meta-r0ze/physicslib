@@ -17,7 +17,9 @@ The factorization isolates this physical admission premise. It selects neither
 the spatial permutation nor the update clock, primitive prices or wall crossing.
 -/
 noncomputable section
-namespace E8Action.SelectiveCarrierRouting
+open E8Action
+
+namespace E8Transfer.SelectiveCarrierRouting
 open Matrix CarrierEvents CarrierParity RootCliffordCompletion
 open scoped Kronecker Matrix.Norms.Operator
 
@@ -310,4 +312,4 @@ theorem no_single_source_realization (c : Fin 3) (j : Fin 3) (t : ℝ)
   rw [he] at h
   exact no_single_source j t hs hc f h
 
-end E8Action.SelectiveCarrierRouting
+end E8Transfer.SelectiveCarrierRouting

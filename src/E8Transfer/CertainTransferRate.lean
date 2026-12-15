@@ -33,7 +33,7 @@ Falsification: a derivation that a carrier event completes within one hop time (
 acts every tick, is a sign exchange of carrier labels, not a carrier hop, so it does not fix `τ`.
 -/
 
-namespace E8Action.CertainTransferRate
+namespace E8Transfer.CertainTransferRate
 
 /-- **A two-state transfer `sin²(tτ)` is certain exactly when `cos(tτ) = 0`.** -/
 theorem certain_iff (θ : ℝ) : Real.sin θ ^ 2 = 1 ↔ Real.cos θ = 0 := by
@@ -116,4 +116,4 @@ theorem principal_transfer_rate_ratio {restoring direct restoringTime directTime
   rw [principal_transfer_area hr hrp hweight, hDirect]
   field_simp [hrt.ne', hdt.ne', Real.pi_ne_zero]
 
-end E8Action.CertainTransferRate
+end E8Transfer.CertainTransferRate

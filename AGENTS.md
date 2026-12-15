@@ -25,6 +25,7 @@ src/PersistenceMechanics.lean + src/PersistenceMechanics/
 src/E8Substrate.lean         + src/E8Substrate/
 src/E8Action.lean            + src/E8Action/
 src/E8Constants.lean         + src/E8Constants/
+src/E8Transfer.lean          + src/E8Transfer/
 src/ParticleSubstrate.lean         + src/ParticleSubstrate/
 src/ParticleAction.lean + src/ParticleAction/
 src/ParticleConstants.lean  + src/ParticleConstants/
@@ -104,7 +105,7 @@ Three groups (`src/AuditDependencies.lean` enforces them):
 
 | Group | Libraries, in default order | May import |
 | --- | --- | --- |
-| Foundation | PersistenceMechanics, E8Substrate, E8Action with `E8Action.Machine`, E8Constants | Only earlier Foundation libraries |
+| Foundation | PersistenceMechanics, E8Substrate, E8Action with `E8Action.Machine`, E8Constants, E8Transfer | Only earlier Foundation libraries |
 | Particles | the rest of ParticleSubstrate (transport), ParticleAction, ParticleConstants, ParticleTransitions, ParticleFlavor | Foundation and each other. An import against the default order is a back-edge: list it in the audit's `backEdges` and in the importing library's OVERVIEW |
 | Composites | HadronConstants, HadronSubstrate, HadronTransitions, PMAtoms, PMCosmology | Everything earlier, one way |
 
@@ -120,6 +121,7 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Generic dynamics, lattice gauge action, mass gap, `beta` | E8Action | `LatticeGibbs`, `GaugePriceScale`, `MassGap/` |
 | Execution: records, interfaces, transitions (pillars applied to E8 objects) | E8Action | `Execution/` (`ModeRecord`, `RestProtocol.restRecord`, `MovingRecord.lightRecord`, `CompositeExecution`, `TransitionExecution`) |
 | Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
+| Transfer between E8 nodes: node elimination, reference routes, wall transfer and phase, transfer rates | E8Transfer | `NodeElimination`, `ReferenceRouting`, `WallTransfer`, `WallHopPhase`, `CertainTransferRate`; modes in PersistenceMechanics `InformationTransfer` |
 | Root walk, typed modes, colour readout | ParticleSubstrate | `TypedModes`, `ColourMap`, `Values` |
 | Node machine, records, laws, boundary, flavour transfer | ParticleAction | `NodeInterface`, `NodeBoundary`, `NodeRecord`, `NodeLaws`, `NodeReferenceSelection`, `DensityGrain`, `Flavor.ActiveAddress`, `Flavor.FirstTransfer` |
 | Particle catalogue, labels, conservation, thresholds | ParticleAction | `Catalogue`, `CatalogueSelection`, `Values` |

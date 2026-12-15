@@ -121,7 +121,7 @@ theorem equal_share_from_closure (N : ℕ) (hN : 0 < N) (share : Fin N → ℝ)
 /-- **The in-cycle transfer is PM-4's boundary conduction**: adjacent, continuous, and it does not
 expand capacity. -/
 theorem in_cycle_is_boundary_conduction :
-    ParticleAction.NodeBoundary.mode 0 = .inCycle ∧ (ParticleAction.NodeBoundary.mode 0).continuous = true ∧
+    ParticleAction.NodeBoundary.mode 0 = .conduction ∧ (ParticleAction.NodeBoundary.mode 0).continuous = true ∧
       (ParticleAction.NodeBoundary.mode 0).adjacent = true ∧ (ParticleAction.NodeBoundary.mode 0).expandsCapacity = false := by
   decide
 

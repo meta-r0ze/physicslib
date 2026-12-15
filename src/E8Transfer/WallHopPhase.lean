@@ -30,7 +30,9 @@ node-event identification is supplied here.
 -/
 
 noncomputable section
-namespace E8Action.WallHopPhase
+open E8Action
+
+namespace E8Transfer.WallHopPhase
 open Matrix ConcreteFermion Complex
 
 theorem gamma_beta : gamma * beta = -(beta * gamma) := by
@@ -73,4 +75,4 @@ theorem quarter_turns_cancel (a b : ℝ) :
   push_cast
   linear_combination (-(a : ℂ) * b) * I_sq
 
-end E8Action.WallHopPhase
+end E8Transfer.WallHopPhase

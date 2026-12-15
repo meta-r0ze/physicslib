@@ -1,5 +1,5 @@
 import ParticleAction.Flavor.ExchangeConventions
-import E8Action.ReferenceRouting
+import E8Transfer.ReferenceRouting
 
 /-! The native class of a placed active channel and the change of a
 two-bank label are different observables. No rate or routing law assumed. -/
@@ -28,8 +28,8 @@ theorem first_pair :
     (packetToKey 2).val + (packetToKey 1).val = (packetToKey 0).val ∧
     (packetToKey 1).val + (packetToKey 0).val = (packetToKey 2).val ∧
     (key 1).val + (key 0).val = (packetToKey 1).val ∧
-    E8Action.ReferenceRouting.Direct (packetToKey 0).val (packetToKey 0).val ∧
-    ¬ E8Action.ReferenceRouting.Direct (packetToKey 0).val (packetToKey 1).val := by
+    E8Transfer.ReferenceRouting.Direct (packetToKey 0).val (packetToKey 0).val ∧
+    ¬ E8Transfer.ReferenceRouting.Direct (packetToKey 0).val (packetToKey 1).val := by
   decide +kernel
 
 /-- The net translation on both banks is g. A carrier a on the active

@@ -93,7 +93,7 @@ theorem leg_service_price (legs : ℕ) (toll : ℝ) :
 theorem one_leg_readings (t : ℝ) (ht : t^2=causalCoupling) :
     |t|=Real.sqrt causalCoupling ∧
       CommonResponse.responseCost 1 1 (t^2)=causalCoupling :=
- ⟨NodeElimination.one_leg t _ ht, by simp [CommonResponse.responseCost, ht]⟩
+ ⟨E8Transfer.NodeElimination.one_leg t _ ht, by simp [CommonResponse.responseCost, ht]⟩
 
 /-- Two fixed leg amplitudes, two counted leg services, and floating-node
 admittance are different contracts. This does not select a physical path. -/
@@ -101,7 +101,7 @@ theorem two_leg_readings (s t : ℝ) (hs : s^2=causalCoupling) (ht : t^2=causalC
     |s*t|=causalCoupling ∧ (s*t)^2=causalCoupling^2 ∧
     CommonResponse.responseCost 1 2 causalCoupling=2*causalCoupling ∧
     1/(1/causalCoupling+1/causalCoupling)=causalCoupling/2 := by
- refine ⟨NodeElimination.two_legs s t _ causalCoupling_bounds.1.le hs ht, ?_, ?_,
+ refine ⟨E8Transfer.NodeElimination.two_legs s t _ causalCoupling_bounds.1.le hs ht, ?_, ?_,
    NodeCarriers.two_leg_admittance⟩
  · rw [mul_pow, hs, ht, pow_two]
  · simp [CommonResponse.responseCost]

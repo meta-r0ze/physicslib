@@ -8,7 +8,7 @@ The E₈ gluing pairs equal glue classes across the two `D₄` walls (`E8Substra
 `GenerationLabel`). An operation joining the walls is then a crossing that keeps the class: a
 class-`c` carrier on one wall goes to a class-`c` carrier on the other. That is the inter-wall hop
 of `E8Action.GenerationWalls` (the native label is kept), and the inter-wall term is the mass
-(`E8Action.WallTransfer`, `WallSeesaw`).
+(`E8Transfer.WallTransfer`, `WallSeesaw`).
 
 * `crossing_changes_generation`: the generation that has class `c` on one wall is never the
   generation that has class `c` on the other wall (`GenerationWalls.omitted`). So an equal-class

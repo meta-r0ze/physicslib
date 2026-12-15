@@ -99,7 +99,7 @@ transitions (`PersistenceMechanics.EventCount.expected_count_linear`). The sign 
 `CKM.δ` is this corner.
 
 Routes ruled out before the removal corner (2026-12-10): a supplied `arctan(σ/χ)` (a guess);
-in-wall hops (`E8Action.WallHopPhase.quarter_turns_cancel`); counting the conjugate as an added
+in-wall hops (`E8Transfer.WallHopPhase.quarter_turns_cancel`); counting the conjugate as an added
 event, wall orthogonality, or `V_us V_cb ⟂ V_ub` (all γ = 90°); carrier translations and the
 service schedule (`tools/cycle_carrier_phase.py`, `ParticleAction.MaximinRefresh`); an aperture
 `χ + iσ` (|V_cb| `+4.7%`); a reactive boundary `2Z + iπ` (`0.66°`); opposite-chirality legs

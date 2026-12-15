@@ -1,5 +1,5 @@
-import E8Action.NodeElimination
-import E8Action.ReferenceRouting
+import E8Transfer.NodeElimination
+import E8Transfer.ReferenceRouting
 import E8Constants.ExchangeAxis
 import E8Action.NodeAmplitude
 import E8Action.Machine.ReferenceClassHop
@@ -38,7 +38,7 @@ open Matrix E8Action ConcreteFermion
 It does not classify each of the eight displacement vectors as a path. -/
 theorem reference_class_direct (r a : E8Substrate.Glue)
  (hr : r≠0) (ha : a≠0) : ReferenceRouting.Direct r a ↔ a=r :=
- ReferenceRouting.direct_iff r a hr ha
+ E8Transfer.ReferenceRouting.direct_iff r a hr ha
 
 /-- Every other admissible shift has a starting class touching the reference.
 This is the negation of a universal direct route, not a count of node events. -/
@@ -159,7 +159,7 @@ theorem calibrated_weight {w : ℝ}
 /-- Conditional one-leg amplitude identity. Equating this amplitude to k/K
 is a separate carrier identification; it is not supplied by class routing. -/
 theorem one_leg_magnitude (t : ℝ) (h : t^2=E8Substrate.causalCoupling) :
- |t|=Real.sqrt E8Substrate.causalCoupling := NodeElimination.one_leg t _ h
+ |t|=Real.sqrt E8Substrate.causalCoupling := E8Transfer.NodeElimination.one_leg t _ h
 
 /-- Conditional floating equal-leg admittance; this is not a fixed-port or
 an opposite-wall carrier-amplitude theorem. -/

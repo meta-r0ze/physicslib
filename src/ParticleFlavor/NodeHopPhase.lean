@@ -1,6 +1,6 @@
 import PersistenceMechanics.InformationTransfer
 import ParticleFlavor.LinkFlux
-import E8Action.WallHopPhase
+import E8Transfer.WallHopPhase
 import E8Action.ConfinedCarrier
 import ParticleSubstrate.AlignedSpinLift
 import ParticleAction.ChannelPlacement
@@ -58,14 +58,14 @@ theorem clock_clifford_chiral :
       (ParticleSubstrate.ClockSymmetry.axis 0) * (1+gamma) = 0 := by
   rw [ParticleSubstrate.AlignedSpinLift.clifford_axis]
   change (1+gamma) * ((4 : ℂ) • beta) * (1+gamma) = 0
-  rw [Matrix.mul_smul, Matrix.smul_mul, WallHopPhase.sandwich_beta, smul_zero]
+  rw [Matrix.mul_smul, Matrix.smul_mul, E8Transfer.WallHopPhase.sandwich_beta, smul_zero]
 
 /-- The extra-direction directed hop leaves a fixed chirality. -/
 theorem wall_hop_chiral :
     (1+gamma) * DomainWallSpectrum.hop beta gamma * (1+gamma) = 0 := by
   simp only [DomainWallSpectrum.hop, DomainWallSpectrum.plus,
     mul_neg, neg_mul, Matrix.mul_smul, Matrix.smul_mul]
-  rw [← Matrix.mul_assoc, WallHopPhase.sandwich_beta]
+  rw [← Matrix.mul_assoc, E8Transfer.WallHopPhase.sandwich_beta]
   simp
 
 /-- Nilpotence forbids a nonzero hop eigenvalue. This is not a unitary spectrum. -/
@@ -94,7 +94,7 @@ theorem beta_step_chiral (a b : ℂ) :
   change P * (a • 1 + b • beta) * P = a • (P*P)
   rw [mul_add P (a • 1) (b • beta), add_mul (P*(a • 1)) (P*(b • beta)) P]
   simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one]
-  rw [show P*beta*P = 0 from WallHopPhase.sandwich_beta, smul_zero, add_zero]
+  rw [show P*beta*P = 0 from E8Transfer.WallHopPhase.sandwich_beta, smul_zero, add_zero]
 
 
 /-! ## Four node legs, not six uniform wall-side legs

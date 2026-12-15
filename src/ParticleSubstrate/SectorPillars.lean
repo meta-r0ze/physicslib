@@ -1,7 +1,7 @@
 import ParticleSubstrate.TypedModes
 import ParticleSubstrate.LineCount
 import E8Constants.ProgramClasses
-import E8Action.NodeElimination
+import E8Transfer.NodeElimination
 import PersistenceMechanics.PillarNecessity
 
 /-!

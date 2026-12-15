@@ -66,7 +66,7 @@ import ParticleFlavor.CabibboDressing
 import E8Constants.ExchangeAxis
 import ParticleAction.Flavor.ExchangeChirality
 import ParticleFlavor.TransferGraph
-import E8Action.ReferenceRouting
+import E8Transfer.ReferenceRouting
 import ParticleFlavor.OrientationDoublet
 import ParticleFlavor.EventTransfer
 import ParticleFlavor.FlavorTransition
@@ -75,7 +75,7 @@ import ParticleAction.Flavor.InCycleEvent
 import ParticleFlavor.TransferAmplitude
 import ParticleFlavor.ConductionRule
 import ParticleFlavor.InclusiveWidth
-import E8Action.NodeElimination
+import E8Transfer.NodeElimination
 import ParticleFlavor.DressingChannels
 import ParticleFlavor.DressingEvent
 import ParticleFlavor.DressingInheritance

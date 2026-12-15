@@ -22,7 +22,7 @@ import E8Action.TollAmplitude
 import E8Action.DiagonalReadout
 import E8Action.PersistenceSelection
 import E8Action.SplitClassBlindFlip
-import E8Action.CertainTransferRate
+import E8Transfer.CertainTransferRate
 import E8Action.GenerationOrientation
 import E8Action.ReferenceNode
 
@@ -448,7 +448,7 @@ theorem principal_through_area_eq (t : ℝ) (ht : 0 ≤ t) (ht' : t ≤ Real.pi 
     (h : ∀ nL nR, leftOutflow (Real.cos t ^ 2) nL nR - nL =
       E8Substrate.causalCoupling * (nR - nL)) :
     t = Real.arccos (Real.sqrt E8Substrate.causalCoupling) :=
-  E8Action.CertainTransferRate.principal_through_area ht ht' (through_weight_eq_alpha t h)
+  E8Transfer.CertainTransferRate.principal_through_area ht ht' (through_weight_eq_alpha t h)
 
 end Handoff
 
@@ -526,7 +526,7 @@ export ParticleSubstrate.ClockedRootTrials (ticks_zero_one ticks_one_two shared_
   iterate_controls quiet_trial_tick trial_period_endpoint historyCount history_count_pos_iff
   all_pairs_history_count shared_request_history_count history_pmf_factorizes
   matches_independent_trial_weight heat_after_two_ticks phase_in_ticks)
-export E8Action.CertainTransferRate (certain_min common_tick_rate_ratio principal_transfer_area
+export E8Transfer.CertainTransferRate (certain_min common_tick_rate_ratio principal_transfer_area
   principal_through_area principal_transfer_rate_ratio)
 
 end Clock

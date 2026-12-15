@@ -10,7 +10,7 @@
 | `Gibbs` | §4.2 | Finite survival weights `exp(−βS)` at equal priors: positivity, ratios, ordering, a finite penalty never deletes a history; the β → ∞ limit concentrates uniformly on the minimum-cost histories. Moved from Paper II (`Survival`, `Concentration`). |
 | `ChannelMeasure` | finite `ChannelMeasure`, `total`, `probability`, `probability_sum`, `probability_nonneg`, `subsetProbability`, `subsetProbability_nonneg`; channel-counting measure over an arbitrary finite label type. |
 | `MarginCorrection` | supplied `correctedWeight`, `correctedRate`, positivity; substrate margin correction interface. |
-| `InformationTransfer` | `TransferMode` (`inCycle`, `referenceWall`, `otherWall`), `TransferChannel`, amplitude/rate, admissibility; Paper IV transfer classification. |
+| `InformationTransfer` | `TransferMode` (`conduction`, `promotion`, `jump`), `TransferChannel`, amplitude/rate, admissibility; Paper V transfer classification. The E8 instance is E8Transfer. |
 | `EffectiveAction` | `amplitude = exp(iφ − (β/2)S_cost)`, `amplitude_normSq = exp(−βS_cost)`, `width = β·cost/time`, `decoherenceRate`; physics `S−iΓt/2` form. |
 | `CoherentAction` | `phaseWeight = exp(iφ)`, `costWeight = exp(−βC)`, `combinedWeight`; phase has unit modulus, cost carries attenuation; `qualityFactor`. |
 | `ReadSurvival` | A reading of duration `τ` needs the record to survive it: `survival = exp(−rτ)`, expected completed readings `q/(1−q)` (`expected_reads_eq`); `unread_of`: with `rτ > log 2` fewer than one reading completes, so the channel does not read the record. |

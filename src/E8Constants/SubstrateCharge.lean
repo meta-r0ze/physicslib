@@ -9,7 +9,7 @@ admissible histories, with histories of charge `0` and `1`; it cites Lüscher's 
 that. The substrate supplies its own.
 
 A history `x` carries the Hermitian operator `H x` whose filled (negative) modes count the carriers
-on a wall (`E8Action.WallTransfer`). The charge is the transfer count relative to the trivial
+on a wall (`E8Transfer.WallTransfer`). The charge is the transfer count relative to the trivial
 history, `negCount (H x) − N₀`.
 
 * `admissible_open`: the histories where `H x` is invertible (no mode at zero) form an open set.
