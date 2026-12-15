@@ -17,11 +17,13 @@ theorem density_update (U : Matrix ι ι ℂ) (v : ι → ℂ) :
     density (U *ᵥ v) = conjugateStep U (density v) := by
   simp [density, conjugateStep, Matrix.mul_vecMulVec, Matrix.vecMulVec_mul, Matrix.star_mulVec]
 
+omit [DecidableEq ι] in
 theorem density_lumpable (U : Matrix ι ι ℂ) : Lumpable (fun v => U *ᵥ v) density := by
   intro v w h
   change density (U *ᵥ v) = density (U *ᵥ w)
   rw [density_update, density_update, h]
 
+omit [DecidableEq ι] in
 theorem density_iterate (U : Matrix ι ι ℂ) (v : ι → ℂ) (t : ℕ) :
     (conjugateStep U)^[t] (density v) = density ((fun w => U *ᵥ w)^[t] v) :=
   readout_iterate _ density _ (fun w => (density_update U w).symm) t v
@@ -39,6 +41,7 @@ theorem trace_preserved (U : Matrix ι ι ℂ) (hu : U ∈ unitary _) (ρ : Matr
 
 def columnRays (V : Matrix ι ι ℂ) (j : ι) : Matrix ι ι ℂ := density (V.col j)
 
+omit [DecidableEq ι] in
 theorem column_update (U V : Matrix ι ι ℂ) (j : ι) :
     columnRays (U*V) j = conjugateStep U (columnRays V j) := by
   have h : (U*V).col j = U *ᵥ V.col j := rfl
