@@ -21,14 +21,15 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 
 ## The channel: all nine transfers
 
-- **Derive the nine transfers as path sums.** Today three amplitudes are derived and the other six
-  come from the unitary completion. On the substrate each of the nine transfers is a route (or a
-  sum of routes) through the node network, with a phase. Derive all nine from the routes
-  (`E8Transfer`, `KronSeries`, `EventTransfer`), then test unitarity and the 515/516 deficit as
-  outputs, not inputs. Hint from data (cheap test, 2026-12-15; not a premise): magnitudes are set
-  by the tier pair and are the same in both directions, except the 13 pair: abs Vtd is about 0.91
-  and abs Vub about 0.39 of the two-step route abs Vus * abs Vcb. A far entry reads as a direct jump
-  plus the composite of the two adjacent transfers; the CP phase is their interference.
+- **Locate the removal booking.** Identify the local counted set before and
+  after stay factors. Does the complement weight refer to bare event paths
+  or to final td paths? Derive the transport of the subset and its weights.
+- **Select the local blocks.** Establish a coherent single visit per pair
+  and the relative stay phases. Under forward composition, determine whether
+  the isolated series jump reaches ub without another pair filtering it.
+  Resolve whether promotion supplies the local b or the final Hb.
+- **Outlet coupling.** Derive the total loss booking and orthogonality of
+  the three outlet records, or the full outlet Gram if they overlap.
 
 ## Conduction (12)
 
@@ -45,8 +46,7 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 ## Jump (13)
 
 - **The series path.** Derive the unit-width boundary and the series transport for the jump
-  (`VubSeriesPath`, `KronSeries`). Derive abs Vtd from the same routes (it is not the mirror of
-  abs Vub: see "The channel").
+  (`VubSeriesPath`, `KronSeries`).
 
 ## Leptons
 
@@ -79,8 +79,6 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 - **Undressed muon calibration.** The common outlet scalar on the quark channels follows from
   Closure (`DressingInheritance.closure_contact_deficit`); why the muon strength carries no outlet
   factor (`refresh_along_own_axis`) still needs a transverse-response or outlet law.
-- **Place of class 1 in the event order.** Named premise: three forward-compatible orders, J moves
-  by at most 2.5 % (`tools/ckm_order_check.py`); the written product is the first order.
 
 ## Blocked
 

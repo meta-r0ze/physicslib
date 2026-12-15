@@ -39,7 +39,10 @@ for order in permutations("CPJ"):
     t,f,g = {"JCP":(H*a*b,B,A),"CJP":(a*b,A*B,1),"CPJ":(H*a*b,A,B)}[word]
     assert expand(v[0,2]-g*j*u.conjugate()) == expand(v[2,0]-t+f*j*u) == 0
     excess = reduce_norm(v[2,0]*v[2,0].conjugate()-t*t+(f*j)**2)
-    assert simplify(excess.subs(x,j/(a*b*H)) - reduce_norm(2*f*j*(f*j-t*x)).subs(x,j/(a*b*H))) == 0
+    # Subtract before reducing squares, then check the actual booked phase.
+    assert reduce_norm(excess - 2*f*j*(f*j-t*x)) == 0
+    assert excess.subs(values).evalf(20) < 0
+    assert (simplify(v[0,2]-j*u.conjugate()) == 0) == (word == "CJP")
     print(word, "removal residual", excess.subs(values).evalf(9))
     print(v.applyfunc(expand))
     print(v.subs(values).evalf(7))

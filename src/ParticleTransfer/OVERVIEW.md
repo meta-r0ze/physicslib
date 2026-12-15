@@ -32,20 +32,77 @@ ParticleConstants rows; this library defines none.
 
 ## The nine transfers
 
-Each of the three packets can go to each of the three: nine transfers. With active classes
-2, 1, 0 for the three families, each transfer is a cyclic step: stay, +1 or −1. Quark entries
-(charged current, down → up), CKM notation:
+Rows are outgoing u,c,t and columns incoming d,s,b. The step is **outgoing minus
+incoming active class** modulo three (the former table used the opposite sign).
+Use C for conduction, P for promotion and J for jump, written in acting order.
+Take one coherent visit each with common residuals, real positive stays A,B,H
+respectively and forward amplitudes a,b,jū. The reverse amplitudes are −a,−b,−ju
+in the determinant-one convention of CKM.rot12, rot23, rot13. Each stay is the
+positive square root of one minus the corresponding change weight. These local
+blocks satisfy OneClassNode. Its general U(2) conclusion alone fixes neither this
+phase convention across passages nor the visits. The whole only reads their output.
 
-| Transfers | Tier pair | Steps | Route | Amplitude reading |
-| --- | --- | --- | --- | --- |
-| V_ud, V_cs, V_tb | same tier | stay | none | the remainder after the routes and the outlet loss |
-| V_us, V_cd | 12 | −1, +1 | Conduction (in-cycle) | aperture: a half-turn shared over 14 channels |
-| V_cb, V_ts | 23 | −1, +1 | Promotion (through the reference wall) | conductance of the node passage |
-| V_ub, V_td | 13 | +1, −1 | Jump (the other wall: two legs and a boundary in series) | series admittance after node elimination |
+**CJP path sums before outlet loss.** Each term follows an intermediate packet
+through the three local blocks. Products include stays, with untouched packets
+contributing 1. The last column gives the status within this conditional model.
 
-Today three amplitudes (V_us, V_cb, V_ub) and the phase are derived or read from routes; the other
-six come from the unitary completion (`CKM.ckm`). Deriving all nine from the routes is open work
-(TODO, "The channel").
+| Entry | Step | Route | Complex amplitude | Status |
+|---|---|---|---|---|
+| us | +1 | C then J stay | aH | filtered aperture |
+| cd | −1 | reverse C or reverse J then P | −aB − Abju | interference |
+| cb | +1 | J stay then P | Hb | promotion readout |
+| ts | −1 | reverse P or C then reverse J | −Ab − aBju | interference |
+| ub | −1 | J alone | jū | bare series path |
+| td | +1 | reverse C then reverse P or reverse J | ab − ABju | interference |
+| ud | 0 | C and J stays | AH | product |
+| cs | 0 | C and P stays or C then reverse J then P | AB − abju | loop interference |
+| tb | 0 | J and P stays | HB | product |
+
+The aperture reading sets a = π/14, the series reading j = 1/(2Z+π).
+Writing p = (π+χ)/(Z−Dπ), CKM sets b = p/H. Reading p as a local
+transition instead gives cb = Hp. Thus us is not exactly a and using p
+at the output is a separate premise. With u = exp(iδ), Re u = j/(ap)
+under the bare removal booking, this table agrees exactly with CKM.ckm
+by ckm_eq_product. Conjugation reverses all phases. The E8 series
+elimination fixes a path admittance given legs and boundary. Local hop
+quarter-turn cancellation does not fix the loop phase.
+
+**Order test.** Grant forward composition (C before P) and hold local
+blocks fixed. QuarkPaths.jump_paths gives the other two possibilities.
+Here t−du is td, with t the two-step and d the filtered jump magnitude.
+
+| Word | ub | t | d | Exact final-path removal would require Re u |
+|---|---|---|---|---|
+| JCP | Ajū | Hab | Bj | Bj/(Hab) |
+| CJP | jū | ab | ABj | ABj/(ab) |
+| CPJ | Bjū | Hab | Aj | Aj/(Hab) |
+
+For 0 < A,B < 1 and j positive, only CJP transmits the full series
+amplitude to ub (filtered). Requiring this selects the written order,
+but identifying an isolated admittance with that output is extra.
+The other words preserve the same local route magnitudes and unitarity.
+
+**Removal test.** EventTransfer.removal_corner books a subset at the
+bare event. Extending the same subtraction to the two actual td paths
+would require |t−du|² = t²−d². The difference is 2d(d−t Re u).
+In every row d < j and t ≥ ap since Hb = p and H ≤ 1. Hence
+the certified phase gives strictly less than the final-path subtraction
+(QuarkPaths.residual, strict_residual). This rules out imposing both
+bookings simultaneously on these paths. It leaves the bare theorem intact.
+
+**Outlet test.** tools/quark_paths_test.py multiplies the local blocks for
+all six orders and checks both Grams symbolically. Both are I, so route
+composition loses zero. For a joint isometry with visible block V and
+outlet L, V†V = I − L†L. Booking the reference deficit 1/172 as total
+loss and conditioning on equivalent spatial events gives 1/516 per outlet
+(DressingEvent). Orthogonal equal input records as in DressingChannels.W
+then give both visible Grams (515/516)I. Equal totals alone fail even
+with equal input losses. The test compares L = I/√516 with the all-ones
+matrix divided by √1548. Both have identical row and column weights,
+but the latter has rank one. Its Gram has largest eigenvalue 1/172,
+so a complementary visible contraction exists. Closure on a scalar
+outlet in DressingInheritance already assumes multiplicative action
+and the squared modulus. No certified reading changes.
 
 ## Routes
 

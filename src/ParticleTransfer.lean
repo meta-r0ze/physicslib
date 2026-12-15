@@ -3,6 +3,7 @@ import ParticleTransfer.GenerationWeak
 import ParticleAction.Transfer.ExchangeConventions
 import ParticleTransfer.Mixing
 import ParticleTransfer.CKM
+import ParticleTransfer.QuarkPaths
 import ParticleTransfer.FlavorInvariants
 import ParticleTransfer.CKMDressing
 import ParticleTransfer.CKMClosure
