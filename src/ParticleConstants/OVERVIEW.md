@@ -357,6 +357,8 @@ for the sorted spectrum via `LightSpectrum.forward_event_invariants`
 on its principal branch. A common scale cancels from q. PMNS still
 needs the relative eigenframe, and NearestGap needs actual energies.
 
+**Static endpoint test.** `NeutralRows.gauge_fixed` fixes the right neutral vector at any amplitude under weak, colour and hypercharge actions. `gauge_bill` therefore gives zero state-flag cost for every finite schedule of finite words, even if prices and visits vary by generation. This excludes a positive floor from that entire class of readers. It leaves active interactions and comparisons outside that class unconstrained. See Independent neutral rest reader in SCOPE.
+
 ## Operational reading of the rows
 
 RowAction.electron_booking and line_action evaluate the canonical mode and

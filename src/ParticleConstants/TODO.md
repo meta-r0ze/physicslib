@@ -12,12 +12,7 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 ## Rows
 
-- **Neutrino rows (named premise, SCOPE).** Identify a compulsory local
-  neutral rest comparison and its price per refresh. Establish what it
-  distinguishes across generations independently of charged-output
-  prices or a common outlet loss. Derive its provision in RowTemplate
-  units, the neutral projectors, ordering and squared gaps. For a paired
-  resonant wire, determine the carrier ratio and crossing normalization.
+- **Neutrino rows.** Identify the Independent neutral rest reader (SCOPE) outside static gauge comparisons. Derive its price, projectors, ordering and gaps in row units.
 
 - **u and d rows (tier 0).** Template rows (`row_u`, `row_d`, `downRow`; derivation in
   `LightPair`; e8p rows `ms_over_mud`, `mu_over_md`, `ms_over_md`). Open only: the stream map

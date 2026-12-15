@@ -1,3 +1,5 @@
+import ParticleAction.VacancyProjection
+import E8Action.CommonResponse
 import ParticleConstants.RowTemplate
 import ParticleAction.WalkCharge
 import ParticleAction.GappedGluedCrossing
@@ -123,5 +125,55 @@ theorem splitting_range (d : ℂ) (hd : d ≠ 0) (q : ℝ) (hq : 0 < q) (hu : q 
   refine ⟨_, k, m^2, hk, by positivity, hr, ?_⟩
   intro x
   rw [plus_spectrum _ _ _ _ k t x hk hn hn hdn hr, hs, hl, mul_pow, Real.sq_sqrt hq.le]
+
+
+open E8Action.CommonResponse
+
+/-- The only neutral static endpoint is fixed by each finite packet
+gauge operation, including arbitrary weak and colour controls. -/
+theorem gauge_fixed (U : Matrix (Fin 2) (Fin 2) ℂ) (V : Matrix (Fin 3) (Fin 3) ℂ)
+    (t : ℝ) (z : ℂ) :
+    (weak U * E8Constants.PacketGaugeActions.colour V * hypercharge t) *ᵥ
+      Pi.single (leptonR 0) z = Pi.single (leptonR 0) z := by
+  have hw : weak U *ᵥ Pi.single (leptonR 0) z = Pi.single (leptonR 0) z := by
+    funext i
+    rcases i with i | i | i | i <;>
+      simp [weak, block, mulVec_single, leptonR, fromBlocks, Pi.single_apply, one_apply]
+  have hc : E8Constants.PacketGaugeActions.colour V *ᵥ Pi.single (leptonR 0) z =
+      Pi.single (leptonR 0) z := by
+    funext i
+    rcases i with i | i | i | i <;>
+      simp [E8Constants.PacketGaugeActions.colour, block, mulVec_single, leptonR,
+        fromBlocks, Pi.single_apply, one_apply]
+  have hh : hypercharge t *ᵥ Pi.single (leptonR 0) z = Pi.single (leptonR 0) z := by
+    funext i
+    by_cases hi : i = leptonR 0
+    · subst i
+      simp [VacancyProjection.hypercharge_eq_diagonal, mulVec_diagonal, leptonR,
+        E8Constants.ChannelOccupancy.hyperchargeThirds_apply]
+    · simp [VacancyProjection.hypercharge_eq_diagonal, mulVec_diagonal, hi]
+  rw [← mulVec_mulVec, hh, ← mulVec_mulVec, hc, hw]
+
+/-- Any finite schedule of comparisons on the unread endpoint costs
+zero under state-flag billing. Prices and schedules may vary by family. -/
+theorem gauge_bill {ι : Type} (visits : Finset ι) (price : ι → ℝ)
+    (words : ι → List M) (z : ℂ)
+    (hg : ∀ i, ∀ A ∈ words i, ∃ U V t,
+      A = weak U * E8Constants.PacketGaugeActions.colour V * hypercharge t) :
+    bookedCapacity visits price
+      (fun i => stateFlag (words i).prod (Pi.single (leptonR 0) z)) = 0 := by
+  rw [booked_capacity_eq]
+  apply Finset.sum_eq_zero
+  intro i _
+  have h : (words i).prod *ᵥ Pi.single (leptonR 0) z = Pi.single (leptonR 0) z := by
+    specialize hg i
+    generalize words i = l at hg ⊢
+    induction l with
+    | nil => rw [List.prod_nil, Matrix.one_mulVec]
+    | cons a l ih =>
+      obtain ⟨U,V,t,rfl⟩ := hg a (by simp)
+      rw [List.prod_cons, ← mulVec_mulVec, ih (fun A ha => hg A (by simp [ha]))]
+      exact gauge_fixed U V t z
+  simp [stateFlag, h, nsq]
 
 end ParticleConstants.NeutralRows
