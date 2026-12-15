@@ -104,6 +104,8 @@ so a complementary visible contraction exists. Closure on a scalar
 outlet in DressingInheritance already assumes multiplicative action
 and the squared modulus. No certified reading changes.
 
+The lepton use of this nine-entry table is in [Leptons](#leptons).
+
 ## Routes
 
 | Mode (`InformationTransfer`) | Quark route | E8 lemmas (E8Transfer and below) | ParticleTransfer modules |
@@ -114,7 +116,87 @@ and the squared modulus. No certified reading changes.
 | Phase | interference at the removal corner | `WallHopPhase.quarter_turns_cancel` | `EventTransfer`, `CPPhases` |
 
 ParticleAction `NodeBoundary.mode` assigns the modes to the three classes (0 conduction,
-2 promotion, 1 jump). Leptons: the route map differs by one cyclic step (TODO, "Leptons").
+2 promotion, 1 jump). The lepton chart follows conditionally below.
+
+## Leptons
+
+**Which address is compared?** In charged family order the placed indices
+are (1,0,2). The active, static and omitted triples are (2,1,0), (1,0,2)
+and (0,2,1). `ActiveAddress.bank_class` is identical for leptons and quarks.
+The two retained coordinates determine the omitted one by
+`GenerationHistory.third` (`LeptonRoutes.packet`). A vacancy does not
+change that coordinate identity or select the observable. In particular
+`PacketCurrent.vacancy_invisible` does not move a weak vertex to another chart.
+
+For a pair the common class is the third class of its two addresses
+(`TransferGraph.ends`). Translating both by s translates the common
+class by s and preserves incidence orientation (`LeptonRoutes.cyclic`).
+Taking s = 0,1,2 from the active chart gives the following exact test.
+
+| Packet reading | 12 | 13 | 23 |
+|---|---|---|---|
+| Active | conduction | jump | promotion |
+| Omitted | jump | promotion | conduction |
+| Static | promotion | conduction | jump |
+
+**One-leg premise.** If each 13 spatial contribution crosses exactly
+one NodeBoundary leg and all pairs read the same packet slot, the omitted
+chart is forced (`one_leg_chart`). The 23 direct route selects the same
+chart independently. This gives the one-step shift relative to quarks.
+Counting three spatial axes alone does not establish a leg count.
+Without the premise the active reading remains available.
+
+| Pair | Omitted route | Local squared sine | Named physical identification |
+|---|---|---|---|
+| 12 | class 1, jump, two legs | π/10 | The whole jump takes one equal half-turn share as its probability |
+| 13 | class 2, promotion, one leg | 3/Z | Three parallel one-leg contributions each carry weight 1/Z |
+| 23 | class 0, conduction | (1+π/21)/2 | The normalized difference of the two strengths is the basin share π/(ν+σ) |
+
+**12.** `HalfTurnAperture.in_cycle_lepton` evaluates a unit-length
+aperture with 2 axis and 8 spinor channels. Its statement contains no
+pair or route. Equal permutation pricing and a total π give π/10.
+Applying in-cycle conduction literally to 12 selects the active chart,
+incompatible with one-leg 13. On the omitted chart the sharing law
+needs the jump identification above. Two independent payments of
+that probability would give (π/10)² instead (`solar_twice`).
+No charged-wall or equal-pricing theorem supplies this identification.
+
+**13 and registration.** `reactor_event_outlets` conditions on an event
+with zero time rate and equivalent spatial axes. The count is three.
+`ConductionRule.parallel_three` adds the conductances. Under SCOPE only
+the escaping branch registers. The surviving transfer uses coherent
+amplitudes with squared moduli given by the lepton rule. A probability
+readout does not imply a path record. An independent distinguishing
+record on each leg would remove the cross term required for the middle
+column (`LeptonRoutes.interference`). A common record cannot select a chart.
+
+**23 and phase.** `LeptonAction.share_iff` requires
+(21−π)Wμ = (21+π)Wτ. A common wall factor cancels. The count 21 does
+not identify the serviced channels. The full proposed readout distinguishes
+the exchanged rows. For Dᵢ = |Uμᵢ|² − |Uτᵢ|², `LeptonRoutes.contrast` gives
+(D₁,D₂,D₃) = (−d,0,d), d = (π/21)(1−3/Z) > 0. A unique exchange-invariant
+minimum could explain the second column alone. Full symmetry cannot
+supply the nonzero strain. This tests the readout, without inferring
+the symmetry of an unseen cost from one column.
+
+The column-two balance fixes the cosine by `ReferenceFlavor.column2_difference`.
+Conjugation preserves every weight and reverses J. The chart translation
+is a cycle, whereas `LinkFlux.reference_omitted_exchange_reverses_orientation`
+uses a transposition. Opposite quark and lepton signs do not follow.
+The negative sine is supplied. `LeptonAction.removal_excluded` rules out
+the quark corner on these inputs.
+
+**The nine transfers.** The table above for quark path sums also gives
+all nine proposed lepton entries after replacing a,b,j by PMNS.sine
+at indices 0,1,2, A,B,H by the corresponding cosines and u by PMNS.phase.
+Relabel C,J,P there as jump, promotion, conduction respectively. The
+acting pair order 12,13,23 is unchanged (`LeptonRoutes.ordered`).
+In particular |Ue2|² = (π/10)(1−3/Z). This is an ordered completion.
+`tools/lepton_routes_test.py` checks all orders. Only JPC leaves the
+13 amplitude symbolically bare. Reusing quark class order CJP gives
+B j ū + H a b instead. Neither chronology follows from the chart.
+The route weights precede mass labels. Physical columns need a neutral
+eigenbasis and a nondegenerate spectrum to distinguish all three.
 
 ## Flavor readout
 
@@ -215,7 +297,7 @@ names/provenance live in [Catalog.lean](../../tools/e8p/E8PConstants/Catalog.lea
 | Separate geometric J: `jarlskog_geo` | `CKM.pm3J_bounds`, `papers_disagree`; `JarlskogReview.ratio_window`. | P separate geometric proposal. It differs from the matrix invariant; these are not two equal definitions of physical J. |
 | Wolfenstein: `wolf_lambda`, `wolf_A`, `wolf_rho`, `wolf_eta` | `Wolfenstein` bounds; `WolfensteinBar.zbar_eq`, `rhoBar_bounds`, `etaBar_bounds`. | D coordinates of the same supplied CKM matrix. The rho/eta rows are barred; physical current/basis identification O. |
 | CKM phase / triangle: [e8p experimental-comparison leaf](../../tools/e8p/E8PConstants/ParticleTransfer/ExperimentalPulls.lean) | `CKM.δ` (`cornerRatio_bounds`, `cosδ_eq`, `sinδ_bounds`), `CPPhases.δ_degrees`, `TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`. | D: δ = arccos(s13/(s12 Vcb)) = 67.10°, the removal corner (`EventTransfer.removal_corner`); γ = 67.06°. P: the sector readout, input angles; the sign is the wall-naming convention (`LinkFlux.flux_swapped`). O: sector frames, and the PMNS sign relative to this naming. |
-| PMNS solar: `sin2_theta12` | `ConductionRule.lepton_rule`, `ParticleAction.Transfer.HalfTurnMixing.lepton_channels`, `HalfTurnAperture.in_cycle_lepton`. | D channel count 10 and share pi/10 (same cited readings as the quark pi/14). P probability reading for leptons. |
+| PMNS solar: `sin2_theta12` | `ConductionRule.lepton_rule`, `ParticleAction.Transfer.HalfTurnMixing.lepton_channels`, `HalfTurnAperture.in_cycle_lepton`. | D count 10 and equal-share arithmetic. P one half-turn probability share for the complete 12 jump. |
 | PMNS atmospheric: `sin2_theta23` | `FlavorInvariants.atmos_eq`, `PMNSGeometry.atmospheric_role_form`; `ParticleAction.Transfer.Theta23Wall.common_wall_cancels`. | P supplied strain formula. O generation-dependent current asymmetry; a common wall factor cancels. |
 | PMNS reactor: `sin2_theta13` | `FlavorInvariants.reactor_eq`, `PMNSGeometry.reactor_event_outlets`, `ConductionRule.readout_lepton_13`. | D three spatial outlets from the dressing's event law; D readout of the parallel path. P that a transfer out of the block is an event (shared with the dressing) and the sector readout. |
 | PMNS entries / J: `pmns_e11` through `pmns_e33`, `pmns_jarlskog` | `PMNS` exact unitarity; `PMNSIntervals.squared_entry_bounds`, `jarlskog_bounds`; `ReferenceFlavor.paper_on_rule`. | P angle formulas, reference-column/basis reading and CP orientation branch. O physical mass eigenstates and key/family map. |

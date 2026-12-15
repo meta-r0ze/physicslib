@@ -11,13 +11,13 @@ by transfer and route. The Flavor readout (CKM, PMNS) and its conventions come l
 | quark 23, abs Vcb | Promotion: one-cell envelope over a leg with the covering saved (`PromotionPath`) | (pi + chi)/(Z - D pi) | lead; rests on ParticleAction adjacency and the one-cell aperture, +0.2 sigma |
 | quark 13, abs Vub | Jump: two node legs and the boundary in series | 1/(2Z + pi) | path form; rests on ParticleAction adjacency, -1.1 sigma |
 | quark phase, delta | Interference at the removal corner (`EventTransfer.removal_corner`) | arccos(s13/(s12 abs Vcb)) | derived up to its sign, gamma +0.3 sigma |
-| lepton 12, sin2 theta12 | share over 10 channels; route open (below) | pi/10 | cited readings, +0.8 sigma |
-| lepton 13, sin2 theta13 | three spatial outlets in parallel | 3/Z | event law (shared with the dressing), -0.1 sigma |
-| lepton 23, sin2 theta23 | balance plus a share | 1/2 + pi/42 | supplied, +1.2 sigma (IC19; the IC24 octant is the other side) |
+| lepton 12, sin2 theta12 | omitted chart jump | pi/10 | named whole-jump share |
+| lepton 13, sin2 theta13 | omitted chart promotion | 3/Z | named parallel one-leg weights |
+| lepton 23, sin2 theta23 | omitted chart conduction | 1/2 + pi/42 | named basin strain |
 
 Everything else the library exports is exact algebra on these seven (`CKM.ckm`, `Wolfenstein`,
-`WolfensteinBar`, `TriangleAngles`, `TriangleGamma`; the PMNS phase is the sum rule in
-`ReferenceFlavor`). An exported value has the worst status of the rows it reads.
+`WolfensteinBar`, `TriangleAngles`, `TriangleGamma`; the PMNS phase uses the sum rule in
+`ReferenceFlavor` and a supplied branch). An exported value has the worst status of the rows it reads.
 
 ## The channel: all nine transfers
 
@@ -30,17 +30,11 @@ visible Gram is (515/516)·I; the in-block transfer is coherent by the same even
 - **Promotion read locally or at the output.** `CKM.ckm` sets b = p/H; a local reading gives
   V_cb = Hp (H = c13, a 10⁻⁵ effect). Named booking premise; settle only if a value needs it.
 
-## Conduction (12)
+## Conduction (quark 12)
 
-- **Amplitude for quarks, probability for leptons.** s12 = π/14 rests on two cited readings
-  (`HalfTurnAperture`: Closure's equal share; interface-limited conduction carries π). Open: why a
-  quark in-cycle share reads as an amplitude and a lepton one as a probability (`ConductionRule`).
-  Closure, not the lattice symmetry, gives the equal share: the lepton-axis stabilizer has two
-  orbits on the 14 quark channels, sizes 6 and 8.
-  Lead (2026-12-15): read the split by registration. A route that leaves no registered record
-  (the coherent in-block transfer, SCOPE) gives an amplitude; a passage that registers (the
-  reference's own passage on the lepton axis, Landauer) gives a probability. Test it against the
-  lepton 12 route (Leptons, below), which this reading needs to be a registering passage.
+- Establish the quark amplitude reading of the equal share across the
+  6 and 8 carrier orbits. Distinguish it from the lepton probability
+  reading without introducing path records inside the coherent block.
 
 ## Promotion (23)
 
@@ -55,34 +49,22 @@ visible Gram is (515/516)·I; the in-block transfer is coherent by the same even
 
 ## Leptons
 
-- **What the neutral masses block.** The lepton route amplitudes (π/10, 3/Z, the 23 balance) do
-  not need the neutral masses. What needs them is the column labelling (which neutral record is
-  which mass) and the ordering. The neutral mass source is a named premise (ParticleConstants TODO,
-  "Neutrino rows"), so the lepton routes can be worked now.
-- **Lepton routes.** Quarks read the active chart; the frame check reads leptons on the omitted
-  chart, one cyclic step apart (`Transfer.ActiveAddress`). On the omitted chart: 23 is in-cycle
-  (balanced, about 1/2), 12 is the other wall (a share, pi/10, where the neutrino has no copy), 13
-  the reference wall (one leg per outlet, 3/Z). The status table still calls lepton 12 an in-cycle
-  share: settle which. Explain the quark/lepton difference from their local protocols.
-- **The lepton 23 balance.** The entry is a balance, not a path: maximal 1/2 = 1/chi
-  (`PMNSGeometry.bareBisection`) plus a share pi/42. The observable mu–tau asymmetry is
-  2 sin2 theta23 − 1 = pi/21 (`Transfer.Theta23Wall.asym_is_theta23`), a half-turn over 21 = nu +
-  sigma channels. The balance needs a cost invariant under the reference-omitted exchange
-  (`ReferenceFlavor.reference_omitted_pair_balance`); that exchange swaps a 2-leg and a 1-leg class
-  (`TransferGraph.reference_omitted_exchange_flips_wall`), so a wall-seeing probe is not invariant
-  and a wall-blind one is (`TransferGraph.three_types`, `two_types_blind`). Test whether the PMNS
-  readout is wall-blind; derive which channels a 23 transfer uses (`LeptonAction.share_iff`).
-- **The lepton phase.** Derive a phase-sensitive event law with an oriented reference.
-  `LeptonAction.removal_excluded` rules out the quark removal equation for the three lepton
-  magnitudes, even after permuting them.
+- **Chart and order.** Establish the one-leg identification for the three
+  13 contributions at the packet interface. Determine whether the bare 13
+  output is compulsory across the admitted passage orders.
+- **12.** Establish the common half-turn aperture for the entire jump
+  across the two carrier orbits and its probability reading.
+- **23.** Identify the serviced channels and the source of the signed
+  basin strain in the two local strengths.
+- **Phase.** Establish a selective balance of column two and a physical
+  orientation for its imaginary part. A cyclic chart change preserves
+  incidence orientation.
+- **Neutral labels.** Supply the independent rest operator, its ordering
+  and projectors (ParticleConstants, "Neutrino rows"). The conditional
+  route weights can be used before this.
 
 ## Flavor readout and conventions
 
-- **CP sign.** The sign of J is the wall-naming convention (`LinkFlux.flux_swapped`). Lead: the
-  reference-omitted exchange reverses incidence orientation
-  (`LinkFlux.reference_omitted_exchange_reverses_orientation`); if the lepton frame is the exchanged
-  one, J_PMNS has the opposite sign to J_CKM, as the data prefer. Test once the lepton route map is
-  fixed.
 - **Undressed muon calibration.** The common outlet scalar on the quark channels follows from
   Closure (`DressingInheritance.closure_contact_deficit`); why the muon strength carries no outlet
   factor (`refresh_along_own_axis`) still needs a transverse-response or outlet law.

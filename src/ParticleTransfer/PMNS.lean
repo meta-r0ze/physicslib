@@ -2,7 +2,7 @@ import ParticleTransfer.CKMDressing
 import ParticleAction.Transfer.FlavorConstants
 
 /-! The complete proposed Dirac-PMNS matrix, not only its four input numbers.
-The solar angle is the in-cycle share `π/10` over the ten type-preserving lepton channels
+The solar squared sine is the proposed jump share `π/10` over the ten type-preserving lepton channels
 (`ConductionRule.lepton_rule`); the atmospheric and reactor angles are supplied formulas. The phase is
 not supplied: it is fixed by the
 persistence sum rule `|U_μ2| = |U_τ2|` (`ReferenceFlavor`), on the `sin δ < 0`
@@ -12,7 +12,7 @@ noncomputable section
 namespace ParticleTransfer.PMNS
 open Matrix
 
-/-- The three squared sines, in 12, 23, 13 order. Solar: the in-cycle share `π/10`
+/-- The three squared sines, in 12, 23, 13 order. Solar: the proposed jump share `π/10`
 (`ConductionRule.lepton_rule`). Atmospheric and reactor: supplied. -/
 def sineSquared : Fin 3 → ℝ :=
   ![Real.pi/10, (1+Real.pi/21)/2, 3/E8Substrate.geometricIndex]

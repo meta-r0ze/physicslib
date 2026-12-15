@@ -5,55 +5,18 @@ import ParticleTransfer.PMNS
 import ParticleTransfer.VubSeriesPath
 
 /-!
-# One rule for the in-cycle transfer in both sectors
+# Conditional readout of channel conductances
 
-`TransferGraph`: the in-cycle transfer is boundary conduction. `HalfTurnAperture` (candidate, premises
-there) gives each type-preserving channel the conductance `π/N` of the half-turn aperture:
-`N = 14` for quarks, `10` for leptons (`in_cycle_quark`, `in_cycle_lepton`).
+The quark 12 share uses interface-limited conduction. The same equal-share
+arithmetic gives π/10 on ten channels. Applying it to lepton 12 on the
+omitted chart requires a separate booking on the entire jump.
+`LeptonRoutes.one_leg_chart` gives the chart test.
 
-How a conductance becomes a mixing observable is the rule the node crossings already use:
-* a quark coupling is the admittance between the two generations, and that admittance is the mixing
-  amplitude itself (`KronSeries`: the reduced coupling is the series admittance, no further function
-  applied);
-* a lepton-axis coupling is a conductance read as a probability (`E8Transfer.NodeElimination.one_leg`,
-  Landauer).
-
-Applied to the in-cycle share with no sine: `quark_rule`, `s₁₂ = π/14` (`= CKM.s12`), and
-`lepton_rule`, `sin²θ₁₂ = π/10`.
-
-`PMNS.sineSquared 0` is this share (`lepton_rule`). The finite-rotation reading `sin(π/N)` (which
-gave the earlier solar form `sin(π/10) = 1/(2φ) = 0.3090`) is retired: on the quark side it gives
-`sin(π/14) = 0.22252`, several sigma below `|V_us|`, while `π/14 = 0.22440` fits
-(`E8PConstants.CandidateTests.quark_share_fits`, `rotation_excluded`). One rule for both sectors
-then fixes `sin²θ₁₂ = π/10 = 0.3142` (JUNO first data `0.3092 ± 0.0087`, `+0.6σ`).
-
-**One readout for both sectors (`readout`).** Every mixing input that is a path conductance `G` is
-read the same way within a sector: a colour (off-axis) transfer has amplitude `G`, a lepton-axis
-transfer has probability `G`, so amplitude `√G`. The rule fixes four entries from their paths:
-`readout_quark_12` (in-cycle share, `π/14`), `readout_lepton_12` (`π/10`), `readout_quark_13` (two
-node legs and the boundary in series, `VubSeriesPath`), `readout_lepton_13` (three one-leg channels in
-parallel, `3α`). The split does not follow the node's leg count: the quark 13 path has two legs and
-the lepton 13 path one, yet both read `G` directly. Candidate (`passages`, `readout_sq_passages`):
-the readout is the number of records the event moves across the interface, each with probability
-`G`. A lepton record is its own owner (one passage); a colour record runs inside a composite that
-owns its closing path (two passages: runner and owner). Candidates tested for the split (2026-12-08), kept here as working notes. The data force it
-(all-amplitude gives `sin²θ₁₂ = 0.099`, all-probability `|V_us| = 0.474`). It cannot be a channel
-property (both sectors share the eight spinor channels), nor the node's leg count (the Kron series
-rule gives `π/28`; the quark and lepton 13 paths have different leg counts yet each reads `G`
-directly), nor the time-orientation count (the electron closes on both orientations, as d does), nor
-a colour flip by the refresh (the refresh is the doublet sign on every axis). A gap-regime reading
-needs a neutrino spectrum; GST (`|V_us| = √(m_d/m_s)`) moves the square into `m_d/m_s = (π/14)²`
-without explaining it. The count itself is derived above, in
-`HadronSubstrate.EventPassages.eventPassages_eq_passages` (colour neutrality); the owner's
-passage has the runner's `G` by Closure (`EventPassages.event_probability`).
-
-Premises: Closure's equal share and PM-4's interface-limited conduction across the unit boundary
-(`HalfTurnAperture`, both cited readings; `in_cycle_share`). Open: that the quark/lepton
-amplitude-versus-probability split of the node crossings applies to the in-cycle transfer. The
-node rule splits by leg count (`NodeElimination`); the in-cycle transfer has no node, so the split
-would have to come from the axis: a lepton-axis state passes through the reference's own conductor
-(Landauer: probability), a colour state couples to its partner through a link admittance
-(`KronSeries`: amplitude).
+The sector rule reads G as an amplitude off the axis and as a probability
+on the axis. `passages` counts probability factors, distinct from the
+geometric legs in NodeBoundary. The lepton 13 proposal adds three
+parallel one-leg weights. No path measurement inside the coherent
+transfer is implied by evaluating its squared amplitude.
 -/
 
 noncomputable section

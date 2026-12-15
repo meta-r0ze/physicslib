@@ -24,13 +24,9 @@ half-turn.
   aperture `π/N` at unit length, conductance `π/N` (`channel_element`), and together they carry the
   whole half-turn (`channels_total`).
 
-With the rule derived for the node (`KronSeries`: a quark coupling is the admittance between the
-two generations; a lepton-axis mixing probability is a conductance, Landauer), the in-cycle mixings
-are `s₁₂ = π/14` (quark amplitude, direct coupling, no node to eliminate) and
-`sin²θ₁₂ = π/10` (lepton probability) (`in_cycle_quark`, `in_cycle_lepton`).
-
-This is the generator reading of `ParticleAction.Transfer.HalfTurnMixing`; the quark data exclude the finite rotation
-`sin(π/14)`, so the solar value is `π/10 = 0.3142` (`PMNS.sineSquared 0`, `ConductionRule`).
+The aperture evaluations are π/14 and π/10. The latter supplies the proposed solar
+probability only with an additional whole-jump booking on the omitted chart.
+`LeptonRoutes.one_leg_chart` distinguishes this from the active-chart conduction reading.
 
 The `π` in both roles is one quantity, the measure of Barbier's half-turn of directions
 (`half_turn_measure`): a boundary is that measure times a width (`boundary_is_measure_times_width`),
@@ -53,7 +49,7 @@ follow from the second):
    together carry `π` (the old normalization reading), through the half-turn (the old aperture
    reading), and each gets `π/N` (`in_cycle_share`).
 
-Open: why a quark in-cycle share is an amplitude and a lepton one a probability (`ConductionRule`).
+The lepton jump application is a separate premise in SCOPE.
 -/
 
 namespace ParticleTransfer.HalfTurnAperture
@@ -81,6 +77,7 @@ theorem in_cycle_quark :
         Fintype.card (E8Action.CarrierEvents.Carrier 1) : ℕ)) 1 = Real.pi / 14 := by
   rw [ParticleAction.Transfer.HalfTurnMixing.quark_channels, channel_element]; norm_num
 
+/-- Historical name for a channel count at unit length. No endpoint or mode is asserted. -/
 theorem in_cycle_lepton :
     ohmic (Real.pi / ((Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
       E8Constants.CarrierRepresentation.onLepton v = true).card +
