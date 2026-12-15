@@ -1,6 +1,7 @@
 import HadronAction.NucleonInterface
 import HadronTransitions.Particle
 import PMAtoms.Nucleus
+import HadronConstants.NucleonBase
 
 /-!
 # The nucleus as a composite: `A` nucleon records, three nested systems

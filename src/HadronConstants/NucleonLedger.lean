@@ -5,6 +5,7 @@ import E8Substrate.PillarValues
 import ParticleConstants.LightPair
 import E8Action.PairSubRecord
 import HadronSubstrate.Units
+import HadronConstants.NucleonBase
 
 /-!
 # The nucleon ledger by the three nested systems

@@ -9,6 +9,8 @@ import PersistenceMechanics.SelectionSymmetry
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.List.Basic
 import Mathlib.Tactic
+import HadronSubstrate.ChannelShares
+import HadronSubstrate.Units
 
 /-!
 # Composite occupancy: the minimum room a persistent configuration holds

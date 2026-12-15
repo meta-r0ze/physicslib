@@ -21,7 +21,6 @@ Boltzmann weight ratio, and the lifetime follows from `betaHazardE8`.
 noncomputable section
 open HadronConstants
 namespace HadronTransitions
-open HadronSubstrate
 open ParticleAction ParticleTransitions
 open E8Action.MinimalCube
 

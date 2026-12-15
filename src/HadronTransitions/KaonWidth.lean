@@ -25,7 +25,6 @@ The E8 width uses `f_K = v/(Δ²−ν²)` (an assigned formula, a model input) a
 noncomputable section
 open HadronConstants
 namespace HadronTransitions.KaonWidth
-open HadronSubstrate
 open ParticleAction
 
 open ParticleConstants.Values

@@ -31,7 +31,6 @@ remainder.  This is a candidate, not a fitted number.
 noncomputable section
 open HadronConstants
 namespace HadronTransitions
-open HadronSubstrate
 open ParticleAction
 
 open E8Substrate
@@ -107,7 +106,6 @@ This is the finite operator model behind `BetaCalibration.betaHazardE8`.
 
 noncomputable section
 namespace HadronTransitions
-open HadronSubstrate
 open ParticleAction
 
 /-- The `σ−χ = 3` internal weak channels. -/

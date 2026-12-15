@@ -3,6 +3,7 @@ import HadronConstants.MesonMasses
 import HadronSubstrate.TollGovernor
 import HadronConstants.HadronTemplate
 import HadronConstants.MagneticShare
+import HadronConstants.NucleonBase
 
 /-!
 # HadronSubstrate canonical values

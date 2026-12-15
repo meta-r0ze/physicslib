@@ -12,6 +12,7 @@ import ParticleAction.SharedUnits
 import E8Constants.Values
 import E8Substrate.PillarValues
 import Mathlib.Analysis.Real.Pi.Bounds
+import HadronSubstrate.ChannelShares
 
 /-!
 # The hadron template's switches, read from the composite

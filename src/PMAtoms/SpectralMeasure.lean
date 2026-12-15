@@ -14,7 +14,7 @@ The finite beta spectral weights as a `ChannelMeasure`.
 noncomputable section
 open HadronConstants HadronTransitions
 namespace PMAtoms
-open ParticleAction ParticleTransitions HadronSubstrate HadronTransitions
+open ParticleAction ParticleTransitions HadronTransitions
 
 open PersistenceMechanics.ChannelCounting
 

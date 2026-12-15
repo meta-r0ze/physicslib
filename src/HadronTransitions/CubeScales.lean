@@ -41,7 +41,6 @@ own definition rather than chosen.
 noncomputable section
 open HadronConstants
 namespace HadronTransitions.CubeScales
-open HadronSubstrate
 open ParticleAction ParticleTransitions
 
 /-- The lowest Dirichlet eigenvalue of the `3×3×3` cube exceeds `1.75`. -/

@@ -3,6 +3,8 @@ import HadronConstants.CompositeMasses
 import HadronSubstrate.CausalCone
 import E8Substrate.PersistenceCounts
 import Mathlib.Tactic
+import HadronConstants.MesonMasses
+import ParticleConstants.LightPair
 
 /-!
 

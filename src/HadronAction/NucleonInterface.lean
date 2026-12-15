@@ -9,6 +9,8 @@ import E8Action.Execution.MovingRecord
 import HadronSubstrate.Nucleon
 import PersistenceMechanics.FluxShells
 import Mathlib.Analysis.Real.Pi.Bounds
+import HadronSubstrate.ChannelShares
+import HadronSubstrate.Units
 
 /-!
 # The nucleon as a composite: its binding holds its own lines
