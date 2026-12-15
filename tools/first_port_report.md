@@ -150,3 +150,31 @@ stage cannot be substituted for a unitary CKM factor when computing
 J. If instead a unitary model sets s12 to zero, its J is zero. The two
 claims are different. The coherence of either node route requires its
 own residual test. No inference about all CP violation follows.
+
+## Closeout
+
+Initial diagnosis e4cb6574, finite tests 036f791a, Lean and ParticleAction
+map and TODO ba1b4e2f. FirstPort.recombine covers arbitrary repeated
+shifts. FirstPort.after_consumer goes beyond an untouched writer.
+Applying the inverse of writeRecord after controlledFlip restores the
+two clean bits, even when the consumer exchanged the wall, because
+opposite preserves the signed label. The consumer may still have
+changed its wire. The theorem clears no exported copy. This inverse
+is a possible local operation, with no scheduled admission inferred.
+
+FirstPort.export_order checks all three schedules directly against
+WireSchedule.admissible. FirstPort.bit_visible and exported hold for
+all common ring ticks and all positive open visit numbers within the
+horizon respectively. The signed-axis prefix guard is a Python control.
+The shared destination obstruction is proved in Lean.
+
+Fast validation used the FirstTransfer dependency build, targeted
+FirstPort Lean check, first_port_test.py, first_transfer_test.py and
+the library level audit with zero upward edges. No full build.
+No amplitude, current definition or certified value was changed.
+
+**Next step.** Identify the source of the first outgoing record line
+during the intermediate down visit. Test whether it carries the
+position bit from the guarded writer or a guard/clock copy before
+the inverse. This distinguishes an inaccessible path record from
+a reversible local comparison. Check the up control at the same port.
