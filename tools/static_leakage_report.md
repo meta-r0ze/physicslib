@@ -19,8 +19,8 @@ B[i,g] conj(A[h,g+1])/y[g]. This is the general answer with supplied
 flips. To resolve the paths use the existing stationary reference
 choice B = cyc(κR), A† = δI + cyc(k), y nonzero.
 ReferenceWallFactorization gives d[i] = κR[i−1]/y[i−1].
-DetunedWire.single_wall_class (the class calculation in DetunedWire)
-places k[h] at (h+1,h). Write q[h] for an optional right diagonal
+ParticleConstants.GenerationDiagonal.single_wall_class and
+DetunedWire.shift_entry place k[h] at (h+1,h). Write q[h] for an optional right diagonal
 weight as in the Flavor overview, unity for the bare wire.
 The following are all nonzero candidates, in placed coordinates.
 
@@ -96,3 +96,56 @@ occupied_light_mass makes every neutral entry zero even for dense
 generation flips within the label. All three neutral modes persist.
 There is no selected PMNS frame or splitting here. Reopening the
 vacancy or mixing signed labels needs a new physical admission.
+
+## Which edge, and which rate?
+
+In the same placed labels, the wire carrier h takes h to h+1.
+EventTransfer.entry_of_class takes c−1 to c+1, so its entry on the
+reverse edge from h+1 to h has class c=h−1. For example, static 0
+to active 1 uses k₀, whereas J[0,1] uses class 2. This distinction
+comes from a single-wall change versus a change of the paired label.
+Even after accounting for orientation and chart, the perturbative
+rotation contains the gap denominator and a difference of sector
+responses. The path conductance alone supplies neither. Adding J to
+the already absorbed node would require independent physical evidence.
+
+NodeAmplitude.node_amplitude_value is an admittance. In the principal
+transfer reading CertainTransferRate.principal_transfer_rate_ratio
+requires the two event durations as well as the transfer weight.
+A common rescaling of k and δ multiplies H by a positive scalar for
+nonzero scale. Thus quoting an electron-unit conversion alone cannot
+resolve this ambiguity. On a common real convention both Grams are
+real symmetric and J vanishes for simple spectra. A claim of physical
+CP violation needs a relative phase surviving both sector conventions.
+
+In the fixed-δ complex control, the three angle slopes in degrees are
+(43.82545,26.36453,29.46640) and the cubic J coefficient is 0.01910714.
+At ε=1/128 numerical diagonalization gives (0.34727,0.20478,0.22985)
+degrees and J=9.0294×10⁻⁹. The test checks the decreasing residuals
+at three successive halvings starting at 1/32. The stationary controls
+above change the ordering of the two smaller angles and admit J of
+either sign. These synthetic checks demonstrate the missing selection.
+The comparison tables are read only after the calculations.
+
+## Closeout
+
+| Item | Status | Value or missing input | Commit |
+|---|---|---|---|
+| F1 | Paths resolved conditionally | One term per pair, no selected angles or hierarchy. Common frame gives I and J=0 | e472630e, cdd900ba |
+| F3 | Open | Charged column weights do not supply a second wall overlap | 26fb415a |
+| F4 | Conditional operator proved | Two candidate outputs per occupied input. Cannot suppress all three shifted entries at resonance | e472630e |
+| F5 | Open | Zero neutral Gram leaves no physical lepton phase | 26fb415a, cdd900ba |
+| F8 | Open | No selected tiny flag or phase. Column ratios are distinct from glue flags | e472630e |
+| C2 | Occupied model closed, physical masses open | Neutral Schur block 0, three zero modes, no resolved PMNS | 26fb415a, cdd900ba |
+
+The next root is a sector-dependent **ratio**. For down label 3, derive
+the complex amplitude of the static 0→1 carrier relative to the on-site
+flip on the same clock. Repeat for up label 2 with the same reference.
+Decide whether the physical event accesses both paths and which record
+of the companion survives. If the records are orthogonal the coherent
+wire sum needs revision. Test stationarity before expanding in that ratio.
+No change to the certified CKM, PMNS or mass values follows here.
+
+Validation used the static leakage and mass frame Python tests, the
+targeted Lean check of ParticleAction.StaticLeakage and the library
+level audit. No full build was run.
