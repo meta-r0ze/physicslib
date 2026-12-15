@@ -1,4 +1,4 @@
-import HadronConstants.AxialCount
+import HadronSubstrate.AxialCount
 
 /-! **Construction (slow kernel check; outside the `src/` library globs).** Check it on its own:
 `lake env lean tools/slow/SpinFlavorDC.lean`.
@@ -15,7 +15,7 @@ double commutator carries `(−1)^{#y}` (`sgn`).
 -/
 
 namespace HadronSubstrate.SpinFlavor
-open HadronConstants.AxialCount
+open HadronSubstrate.AxialCount
 
 /-! ## The double commutator -/
 

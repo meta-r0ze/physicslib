@@ -1,0 +1,15 @@
+# HadronAction — the composite's own execution
+
+The second hadron library: what a composite does, read from its parts. `HadronForm` reads the
+closure and charge switches, the hold and the covering from the composite. `ClosedHold` gives
+the closed hold's tier-indexed regulation. `NucleonInterface` writes the nucleon as a
+`PersistenceMechanics.Execution.CompositeExecution`: parts, binding, interface and whole.
+`EventPassages` counts the records an event on a coloured constituent moves.
+
+The whole's six pillars are an input here (`w`), not a derived instance; that is the main open
+item. Masses that read this execution are in [HadronConstants](../HadronConstants/README.md).
+
+[OVERVIEW](OVERVIEW.md) maps the declarations and their scope. [TODO](TODO.md) lists open work.
+
+Imports: HadronSubstrate and everything earlier. It must not import HadronConstants or a later
+library (`src/AuditDependencies.lean`). Allowed axioms: propext, Classical.choice, Quot.sound.

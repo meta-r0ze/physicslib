@@ -356,8 +356,8 @@ OVERVIEW, "Six terms"). `Execution/DefectPrice` holds the bridge theorems. Term 
 | --- | --- | --- | --- |
 | Capacity | `pi Delta`: the largest causal boundary, one transition per boundary edge (`CapacityBarbier.capacity_is_max`) | intake `pi` per tick, `pi Delta` per refresh (ParticleSubstrate `LineCount.line_maximum_in_events`, `ModeRecord.single_line_iff`) | **the same number two ways** (`DefectPrice.capacity_two_ways`); a minimal defect saturates one line |
 | Map | `chi` closures of the boundary per cycle (`Descartes.descartes`) | reference held, drift corrected (`map_gain_covers`) | the defect's closures; the lepton rows carry `-chi`, an owned boundary's shared references (ParticleConstants) |
-| Margin | one configuration among description, local tree and cone (`PersistenceCounts.causal_cone_card`) | robust distance to the site cell (`viable_is_site_cell`) | the cone `Delta^2` is shared with the nucleon base (HadronSubstrate `NucleonBase`) and the ParticleConstants margin at provision `Delta` |
-| Governor | `chi/Delta` per slot, removed (`ImpedanceTerms.governor_uniform`) | feedback bounded (conserved norm) | the defect's turning credit per slot; HadronConstants `TollGovernor.governorPerSlot` |
+| Margin | one configuration among description, local tree and cone (`PersistenceCounts.causal_cone_card`) | robust distance to the site cell (`viable_is_site_cell`) | the cone `Delta^2` is shared with the nucleon base (HadronConstants `NucleonBase`) and the ParticleConstants margin at provision `Delta` |
+| Governor | `chi/Delta` per slot, removed (`ImpedanceTerms.governor_uniform`) | feedback bounded (conserved norm) | the defect's turning credit per slot; HadronSubstrate `TollGovernor.governorPerSlot` |
 | Toll | the probability a transition preserves the defect (`PersistenceEvents.toll_persistence`) | a positive tick floor (`ClockScale.recordTick`) | two factors of one price `c₀ f`: System 2's term is `f`; the record's floor is a per-transition duration, read as `c₀` (a reading; `DefectPrice`); `f` from the record: ParticleSubstrate `VertexTicks.toll_from_update` (the keeping filter is the record's valid returns under its refresh) and `record_protocol` (`1/167`) |
 | Protocol | the coordinated successor among `R_M - sigma` addresses, removed (`PersistenceEvents.protocol_persistence`) | coherent exchange between the walls (`UnitaryProtocol`) | same split: the record's Protocol must be present (its update is a function, one successor); System 2 prices how often that successor is the coordinated one (`1/167`, removed) |
 
@@ -638,7 +638,7 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
   `CarrierStatistics` (exchange is a relative full turn, `−1`; antisymmetry and exclusion).
   `DistinctionEvents` (Pauli coincidence of identical carriers: electrons, `pairs_split`,
   `electronEvents_eq` (Hund); nucleon links and the orientation orbit read downstream in PMAtoms
-  `IsospinLedger` and HadronSubstrate `HadronForm`). `PairSpin` (a composite's spin pattern, pair by pair,
+  `IsospinLedger` and HadronAction `HadronForm`). `PairSpin` (a composite's spin pattern, pair by pair,
   any pair: `pairUnits` `Σσᵢ·σⱼ`, `alignedPairs`; π `−3`, ρ `+1`, N `−3`, Δ `+3`; one flip is `4`
   units; `delta_minus_nucleon` `3/2` flips, `rho_minus_pion` one). `PairSubRecord` (an aligned pair
   holds its orientation on every colour state exchange allows, `quarkPairStates` `3`,
@@ -649,7 +649,7 @@ TypedModes separates spacetime spin from internal carrier coordinates. Physical 
   marginal encoding bounds, not independence of overlapping pair records; a line per level is
   reserved capacity, while `flipPrice` retains the unproved product occupation reading;
   `baryon_flip` 3 lines, `meson_flip` 9, `delta_minus_nucleon_lines` `9/2`; hadron rows in
-  HadronSubstrate `SpinFlip`). ParticleConstants-row drift/line-count candidates fail the meson and baryon
+  HadronConstants `SpinFlip`). ParticleConstants-row drift/line-count candidates fail the meson and baryon
   comparisons (`tools/spin_level_occupancy.py`); the orientation demand and service law are missing.
   `PairSpin.alignedPairs` is the canonical triplet-projector sum; its sharp value does not
   construct classical pair records or disjoint service requests.

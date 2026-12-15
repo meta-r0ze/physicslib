@@ -3,7 +3,7 @@ import PMAtoms.LinkModes
 import PMAtoms.NuclearLine
 import PMAtoms.NuclearFolding
 import PMAtoms.NuclearPacking3D
-import HadronSubstrate.CompositeMasses
+import HadronConstants.CompositeMasses
 import Mathlib.Tactic
 
 /-!
@@ -19,9 +19,10 @@ Coulomb measurement.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
-open HadronSubstrate.CompositeMasses
+open HadronConstants.CompositeMasses
 
 /-- Link weights for the mass ledger: `pp = πD + c/2`, `pn = πD`, `nn = πD − c/2`. -/
 def massLinkWeight : LinkType → ℝ

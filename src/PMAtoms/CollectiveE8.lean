@@ -19,6 +19,7 @@ barrier energies in `m_e` units.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

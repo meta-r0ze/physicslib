@@ -11,6 +11,7 @@ phase fraction.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

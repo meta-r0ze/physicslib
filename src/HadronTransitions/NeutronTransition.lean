@@ -1,6 +1,6 @@
 import PersistenceMechanics.Execution.TransitionExecution
-import HadronSubstrate.NucleonInterface
-import HadronSubstrate.ChannelClass
+import HadronAction.NucleonInterface
+import HadronTransitions.ChannelClass
 import ParticleTransitions.MuonTransition
 
 /-!
@@ -9,7 +9,7 @@ import ParticleTransitions.MuonTransition
 The decay shape is `PersistenceMechanics.Execution.PersistenceMechanics.Execution.CompositeTransition`, as for the muon
 (Decay `MuonTransition`):
 
-* `before`: the nucleon composite (`HadronSubstrate.NucleonInterface.nucleon`: three light records, the
+* `before`: the nucleon composite (`HadronAction.NucleonInterface.nucleon`: three light records, the
   binding, the interface with overhead the cone's phase `Δ`, and the whole `w`);
 * products: the proton, the electron and the antineutrino, each a free record: the proton is its
   whole's record `pr` (it persists, its channel being closed, E8Action `HandoffUpdate.closed`),
@@ -23,7 +23,7 @@ line, the transition holds (`PersistenceMechanics.Execution.CompositeTransition.
 **Which pillar fails.** The whole's Margin, as for the muon: the parts and the binding hold, and
 the open channel is a coordinate of the whole with viable set `{0}`
 (`MuonTransition.open_channel_not_persists`). The channel `n → p e ν̄` is allowed
-(`HadronSubstrate.Particle.neutron_beta`) and weak (`HadronSubstrate.ChannelClass.neutron_beta_weak`); its rate
+(`HadronTransitions.Particle.neutron_beta`) and weak (`HadronTransitions.ChannelClass.neutron_beta_weak`); its rate
 is `NeutronContinuum`'s.
 
 Open: the proton product as a composite of its own (here its whole's record), and the carry's
@@ -31,6 +31,7 @@ weight (one channel, weight one).
 -/
 
 noncomputable section
+open HadronSubstrate HadronAction HadronConstants
 namespace HadronTransitions.NeutronTransition
 open PersistenceMechanics PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
 open E8Action E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord
@@ -46,7 +47,7 @@ def neutronTransition {Q : Type*} (q : Fin 3 → LightParams) (τ : ℝ) (hτ : 
     (cap reserve : ℝ) (w pr : PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol)
     (leptons : Fin 2 → LightParams) (n : ℕ) :
     PersistenceMechanics.Execution.CompositeTransition ℝ UnitaryProtocol Q 3 (ZMod 3) 3 where
-  before := HadronSubstrate.NucleonInterface.nucleon q τ hτ b cap reserve w
+  before := HadronAction.NucleonInterface.nucleon q τ hτ b cap reserve w
   products := neutronProducts τ hτ pr leptons
   handoff := n
   carry := fun _ j => (neutronProducts τ hτ pr leptons j).start
@@ -61,7 +62,7 @@ theorem neutronTransition_holds {Q : Type*} [ProtocolReading Q] (q : Fin 3 → L
     (hw : w.ViableUntil n) (hpr : pr.Persists)
     (hl : ∀ j, lightEnergy (leptons j).ε (leptons j).m * τ ≤ Real.pi) :
     (neutronTransition q τ hτ b cap reserve w pr leptons n).Holds := by
-  have hpart : ∀ i, ((HadronSubstrate.NucleonInterface.nucleon q τ hτ b cap reserve w).part i).Persists :=
+  have hpart : ∀ i, ((HadronAction.NucleonInterface.nucleon q τ hτ b cap reserve w).part i).Persists :=
     fun i => E8Action.Execution.RestExecution.restExecution_persists _
       (movingProtocol_coherent (q i).ε (q i).m _ (q i).hε _ _ (q i).hm) _ _ (hq i)
   refine ⟨⟨fun i => ((neutronTransition q τ hτ b cap reserve w pr leptons n).before.part i).viableUntil_of_persists

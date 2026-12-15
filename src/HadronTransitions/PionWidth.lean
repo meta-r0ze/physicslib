@@ -1,6 +1,6 @@
 import ParticleConstants.Values
-import HadronSubstrate.MesonMasses
-import HadronSubstrate.CompositeMasses
+import HadronConstants.MesonMasses
+import HadronConstants.CompositeMasses
 import ParticleTransitions.Widths
 import ParticleAction.SharedUnits
 import E8Constants.Values
@@ -25,12 +25,13 @@ Computing the overlap from the composite configuration is the open construction
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.PionWidth
 open HadronSubstrate
 open ParticleAction
 
 open ParticleConstants.Values
-open HadronSubstrate.CompositeMasses (pionPlus pionPlus_value pionPlus_mev_value)
+open HadronConstants.CompositeMasses (pionPlus pionPlus_value pionPlus_mev_value)
 
 def pionWidth (fPi : ℝ) : ℝ :=
   (E8Constants.Values.fermi 1) ^ 2 * fPi ^ 2 * pionPlus * muon ^ 2 *
@@ -163,10 +164,10 @@ noncomputable def pionElectronLifetimeE8 : ℝ :=
 /-- E8 pion decay constant in MeV (`m_e` conversion): ≈ 130.27 MeV, to compare with
 FLAG 2024 `130.2(8)` MeV. -/
 theorem pionDecayConstantMeV_bounds :
-    (130.27 : ℝ) < pionDecayConstantE8 * HadronSubstrate.CompositeMasses.me ∧
-      pionDecayConstantE8 * HadronSubstrate.CompositeMasses.me < (130.28 : ℝ) := by
+    (130.27 : ℝ) < pionDecayConstantE8 * HadronConstants.CompositeMasses.me ∧
+      pionDecayConstantE8 * HadronConstants.CompositeMasses.me < (130.28 : ℝ) := by
   have h := pionDecayConstantE8_bounds
-  have hm : HadronSubstrate.CompositeMasses.me = (0.51099895069 : ℝ) := rfl
+  have hm : HadronConstants.CompositeMasses.me = (0.51099895069 : ℝ) := rfl
   rw [hm]
   constructor <;> nlinarith [h.1, h.2]
 

@@ -1,13 +1,13 @@
 import HadronTransitions.PionWidth
-import HadronConstants.SpinFlavor
+import HadronSubstrate.SpinFlavor
 
 /-!
 # The nucleon's axial charge: the confined carrier and its pion cloud
 
 `g_A` is the confined carrier's axial charge dressed by its pion cloud, at first order in the
-cloud (static source; HadronSubstrate OVERVIEW, "Carrier results used above").
+cloud (static source; HadronConstants OVERVIEW).
 
-* **Bare.** `(5/3)⟨Σ_z⟩`: the spin–flavor count `5/3 = 4⟨G³³⟩` (`HadronConstants.AxialCount`, `x0 = 5/12`) times
+* **Bare.** `(5/3)⟨Σ_z⟩`: the spin–flavor count `5/3 = 4⟨G³³⟩` (`HadronSubstrate.AxialCount`, `x0 = 5/12`) times
   the single carrier's spin fraction on the `3³` cube, `⟨Σ_z⟩ = 0.826` (`E8Action.ConfinedCarrier`,
   `tools/confined_carrier.py`; `sigmaZ`). `1.377`.
 * **Cloud.** The pion couples to each carrier through its on-site spin, the axial current
@@ -16,11 +16,11 @@ cloud (static source; HadronSubstrate OVERVIEW, "Carrier results used above").
   (`f_π` in the `130` MeV convention), with `B, B' ∈ {N, Δ}`:
   - `v_{BB'} = ⟨p↑| Σ_{ia} G^{ia} P_B G³³ P_{B'} G^{ia} |p↑⟩` and `n_B = ⟨p↑| Σ G^{ia} P_B G^{ia} |p↑⟩`,
     exact rationals on the 64 three-carrier states (`vNN`, `vND`, `vDD`, `nN`, `nD`;
-    `norm_total`: `n_N + n_Δ = 57/16`, `HadronConstants.SpinFlavor.sumG2_proton`; `degenerate_check`: with equal
+    `norm_total`: `n_N + n_Δ = 57/16`, `HadronSubstrate.SpinFlavor.sumG2_proton`; `degenerate_check`: with equal
     denominators the bracket is `−⟨G³³⟩/2`, the double commutator of `SpinFlavor`);
   - `J_{BB'} = (1/4π²) ∫ k⁴ s(k)² / (ω (ω + Δ_B)(ω + Δ_{B'})) dk` (MeV²), `s` the carrier's
     spin form factor, `ω² = k² + m_π²`, `Δ_N = 0`, `Δ_Δ = 9/2` lines `= 310.6` MeV
-    (`HadronSubstrate.SpinFlip.delta_minus_nucleon`).
+    (`HadronConstants.SpinFlip.delta_minus_nucleon`).
 * **Scale.** The cube spacing is fixed by the proton's charge radius, read as the dressed
   composite's charge radius about its centre of mass (core plus charged cloud):
   `r_ch(a) = 0.841` fm (`CompositeMasses.protonRadius_value`) gives `a = 0.692` fm.
@@ -36,6 +36,7 @@ composite's charge radius about its centre of mass; first order in the cloud (pr
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.PionCloud
 open HadronSubstrate
 

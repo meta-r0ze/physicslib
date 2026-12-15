@@ -1,9 +1,9 @@
-import HadronSubstrate.CompositeMasses
-import HadronSubstrate.MesonMasses
+import HadronConstants.CompositeMasses
+import HadronConstants.MesonMasses
 import ParticleConstants.RowRecord
 import E8Action.Execution.DefectPrice
 import Mathlib.Analysis.Real.Pi.Bounds
-import HadronConstants.Units
+import HadronSubstrate.Units
 
 /-!
 # Hadrons as lines: what a cell budget counts
@@ -29,9 +29,10 @@ whole's six-pillar execution or a complete equality between actual mode occupati
 -/
 
 noncomputable section
-namespace HadronSubstrate.MesonLines
+open HadronSubstrate
+namespace HadronConstants.MesonLines
 open ParticleConstants.RowRecord
-open HadronConstants.Units
+open HadronSubstrate.Units
 
 private theorem line_pos : (0 : ℝ) < Real.pi * (E8Substrate.E8Values.Delta : ℝ) := by
   rw [E8Substrate.E8Values.Delta_eq]; positivity
@@ -272,4 +273,4 @@ theorem held_state_new_line (m δ : ℝ) (n : ℕ)
   · exact Nat.ceil_le.mpr (by rw [div_le_iff₀ line_pos]; push_cast; exact hle)
   · exact Nat.lt_ceil.mpr (by rw [lt_div_iff₀ line_pos]; exact hover)
 
-end HadronSubstrate.MesonLines
+end HadronConstants.MesonLines

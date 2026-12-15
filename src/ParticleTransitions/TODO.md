@@ -15,9 +15,9 @@ evaluated, which carries no modelling choice.
 | Hadronic two-loop term of the muon width, coefficient `[-0.0440,-0.0416]` (about `−0.23 ppm`), and the order-three allowance `[0,0.054] ppm` | below the enclosure width | HadronSubstrate TODO §7 (hadron spectral function) |
 | Strong dressing of the tau: common colour scale `μ*`, `c5 ∈ [0, 566]`, `c₃ ∈ [0, 92]`, `δNP ∈ [-0.010, 0]` | tau hadronic channel | HadronSubstrate TODO §4, HadronTransitions TODO |
 | Tau hadronic channels: the colour-record transition instance | tau hadronic channel | HadronTransitions (`TauHadronic`) |
-| Catalogue states to records beyond the leptons | quarks are records only inside composites | HadronSubstrate `EventPassages`; the t is ParticleConstants `TopReserve`, `TopReading` |
+| Catalogue states to records beyond the leptons | quarks are records only inside composites | HadronAction `EventPassages`; the t is ParticleConstants `TopReserve`, `TopReading` |
 | Nearest cheaper final (`SectorStability.NearestGap`) | needs neutrino energies | ParticleConstants: no E8 neutrino mass row (`MassHop`); until then the label-level least gap is a many-electron artifact |
-| The rate of the radiative final `μ → eγ` (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`). Its class is settled: a charged-lepton generation change is weak (HadronSubstrate `ChannelClass.muon_egamma_weak`, `muon_fastest`) | `μ → eγ` | ParticleTransfer downstream need (radiative suppression from the current and loop kernel) |
+| The rate of the radiative final `μ → eγ` (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`). Its class is settled: a charged-lepton generation change is weak (HadronTransitions `ChannelClass.muon_egamma_weak`, `muon_fastest`) | `μ → eγ` | ParticleTransfer downstream need (radiative suppression from the current and loop kernel) |
 
 When the hadron spectral function exists, read the muon midpoint residual as a test of the E8
 `G_F` (`τ ∝ G_F⁻²`): the hadronic-inclusive true midpoint `2.1969780 us` implies `−0.72 ppm`.

@@ -146,8 +146,8 @@ The Lean diagnostic needs current artifacts for the changed interface, pair-coun
 
 ### Checks actually completed
 
-All functional edits passed individual `lake env lean` checks. Only the required changed module artifacts were refreshed with `lake env lean -o ...` for dependent checks. Passed modules: PersistenceMechanics.Execution.CompositeExecution, E8Action.PairSubRecord, HadronSubstrate.NucleonInterface, HadronSubstrate.MesonLines, HadronSubstrate.NucleonLedger and HadronSubstrate.MagneticShare. Targeted downstream source checks also passed for HadronSubstrate.SpinFlip, HadronTransitions.NeutronTransition and HadronTransitions.PionTransition.
+All functional edits passed individual `lake env lean` checks. Only the required changed module artifacts were refreshed with `lake env lean -o ...` for dependent checks. Passed modules: PersistenceMechanics.Execution.CompositeExecution, E8Action.PairSubRecord, HadronAction.NucleonInterface, HadronConstants.MesonLines, HadronConstants.NucleonLedger and HadronConstants.MagneticShare. Targeted downstream source checks also passed for HadronConstants.SpinFlip, HadronTransitions.NeutronTransition and HadronTransitions.PionTransition.
 
 `lake env lean tools/check_hadron_structure.lean` passed. It verifies multi-line budget specialization, pi0 conservation, unchanged proposed spin values and absence of the retired duplicate. The seven printed proof dependencies contain only `propext`, `Classical.choice` and `Quot.sound`.
 
-The Python structural tests, exact rational commutator check, source reachability check, source syntax parse and `git diff --check` passed. `git diff --exit-code 7beec81 -- src/HadronSubstrate/CompositeMasses.lean` confirms that the canonical mass-definition file is unchanged. No full build or whole-tree audit was run.
+The Python structural tests, exact rational commutator check, source reachability check, source syntax parse and `git diff --check` passed. `git diff --exit-code 7beec81 -- src/HadronConstants/CompositeMasses.lean` confirms that the canonical mass-definition file is unchanged. No full build or whole-tree audit was run.

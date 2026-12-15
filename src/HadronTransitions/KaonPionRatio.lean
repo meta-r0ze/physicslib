@@ -1,7 +1,7 @@
 import ParticleConstants.Values
 import HadronTransitions.PionWidth
 import HadronTransitions.KaonWidth
-import HadronSubstrate.MesonMasses
+import HadronConstants.MesonMasses
 import ParticleTransfer.Values
 import Mathlib.Tactic
 
@@ -22,6 +22,7 @@ On E8, `|V_us|/|V_ud| = s₁₂/c₁₂` (`c₁₃` cancels) with `s₁₂ = π/
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.KaonPionRatio
 open HadronSubstrate
 open ParticleAction

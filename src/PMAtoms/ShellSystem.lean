@@ -1,6 +1,6 @@
 import PMAtoms.NuclearShells
 import PMAtoms.SingleParticle
-import HadronSubstrate.MesonMasses
+import HadronConstants.MesonMasses
 import HadronTransitions.Emission
 import Mathlib.Tactic
 
@@ -181,9 +181,9 @@ give the wrong scales (5.6, 69 MeV), which is what fixes Governor as the spacing
 
 This is the **size-independent coefficient**, i.e. `ℏω` of a one-cell system (`A = 1`). The
 oscillator quantum of a nucleus is `shellQuantum A = shellEnergyUnit / A^{1/3}`; see below. -/
-noncomputable def shellEnergyUnit : ℝ := HadronSubstrate.CompositeMasses.proton * spinOrbitCoupling
+noncomputable def shellEnergyUnit : ℝ := HadronConstants.CompositeMasses.proton * spinOrbitCoupling
 
-theorem shellEnergyUnit_eq : shellEnergyUnit = HadronSubstrate.CompositeMasses.proton * (2 / 43) := by
+theorem shellEnergyUnit_eq : shellEnergyUnit = HadronConstants.CompositeMasses.proton * (2 / 43) := by
   unfold shellEnergyUnit; rw [spinOrbitCoupling_eq]
 
 /-- `χ/Δ · ℏω` at the one-cell scale. Superseded as the spin–orbit splitting by the E8 Nilsson
@@ -191,7 +191,7 @@ strength `2κ·ℏω`, `κ = 1/ν` (`ShellGaps`). -/
 noncomputable def spinOrbitEnergy : ℝ := shellEnergyUnit * spinOrbitCoupling
 
 theorem spinOrbitEnergy_eq :
-    spinOrbitEnergy = HadronSubstrate.CompositeMasses.proton * (2 / 43) ^ 2 := by
+    spinOrbitEnergy = HadronConstants.CompositeMasses.proton * (2 / 43) ^ 2 := by
   unfold spinOrbitEnergy; rw [shellEnergyUnit_eq, spinOrbitCoupling_eq]; ring
 
 /-! ## The shell quantum scales with the cube side (Q2 item 4, step 1)
@@ -231,14 +231,14 @@ theorem shellSide_mono {a b : Nat} (hab : a ≤ b) : shellSide a ≤ shellSide b
 
 theorem shellEnergyUnit_pos : 0 < shellEnergyUnit := by
   rw [shellEnergyUnit_eq]
-  have hp := HadronSubstrate.CompositeMasses.proton_value
+  have hp := HadronConstants.CompositeMasses.proton_value
   nlinarith [hp.1]
 
 /-- **The shell quantum** `ℏω(A) = χ·m_p/(Δ·A^{1/3})`, in `m_e`. -/
 noncomputable def shellQuantum (a : Nat) : ℝ := shellEnergyUnit / shellSide a
 
 theorem shellQuantum_eq (a : Nat) :
-    shellQuantum a = HadronSubstrate.CompositeMasses.proton * (2 / 43) / (a : ℝ) ^ ((1 : ℝ) / 3) := by
+    shellQuantum a = HadronConstants.CompositeMasses.proton * (2 / 43) / (a : ℝ) ^ ((1 : ℝ) / 3) := by
   unfold shellQuantum shellSide; rw [shellEnergyUnit_eq]
 
 /-- At a cubic size the quantum is the per-cell budget divided by the side. -/
@@ -299,19 +299,19 @@ def shellEmissionOverlap {ι : Type*} [Fintype ι] (ψ φ : HadronTransitions.Bo
 
 /-- **The shell emission boundary is the Toll**: weight `emissionWeight = tollTerm`. -/
 theorem shellEmissionWeight_eq :
-    HadronConstants.TollGovernor.emissionWeight = E8Substrate.tollTerm E8Substrate.baseline := rfl
+    HadronSubstrate.TollGovernor.emissionWeight = E8Substrate.tollTerm E8Substrate.baseline := rfl
 
-theorem shellEmissionWeight_pos : 0 < HadronConstants.TollGovernor.emissionWeight :=
-  HadronConstants.TollGovernor.emissionWeight_pos
+theorem shellEmissionWeight_pos : 0 < HadronSubstrate.TollGovernor.emissionWeight :=
+  HadronSubstrate.TollGovernor.emissionWeight_pos
 
 theorem shellEmissionBoundary_card :
-    Fintype.card HadronConstants.TollGovernor.EmissionBoundary = 334 :=
-  HadronConstants.TollGovernor.emissionBoundary_card
+    Fintype.card HadronSubstrate.TollGovernor.EmissionBoundary = 334 :=
+  HadronSubstrate.TollGovernor.emissionBoundary_card
 
 /-- The shell emission width: `Toll × |overlap|² × phase` — a single-particle de-excitation. -/
 noncomputable def shellEmissionWidth {ι : Type*} [Fintype ι]
     (ψ φ : HadronTransitions.BoundStateOverlap.Wavefunction ι) (phase : ℝ) : ℝ :=
-  HadronConstants.TollGovernor.emissionWeight * Complex.normSq (shellEmissionOverlap ψ φ) * phase
+  HadronSubstrate.TollGovernor.emissionWeight * Complex.normSq (shellEmissionOverlap ψ φ) * phase
 
 theorem shellEmissionWidth_nonneg {ι : Type*} [Fintype ι]
     (ψ φ : HadronTransitions.BoundStateOverlap.Wavefunction ι) {phase : ℝ} (hphase : 0 ≤ phase) :
@@ -324,7 +324,7 @@ theorem shellEmissionWidth_nonneg {ι : Type*} [Fintype ι]
 theorem shellEmissionWidth_eq_partialWidth {ι : Type*} [Fintype ι]
     (ψ φ : HadronTransitions.BoundStateOverlap.Wavefunction ι) (phase : ℝ) :
     shellEmissionWidth ψ φ phase =
-      Complex.normSq ((Real.sqrt HadronConstants.TollGovernor.emissionWeight : ℂ) *
+      Complex.normSq ((Real.sqrt HadronSubstrate.TollGovernor.emissionWeight : ℂ) *
         shellEmissionOverlap ψ φ) * phase := by
   unfold shellEmissionWidth
   rw [Complex.normSq_mul, Complex.normSq_ofReal,

@@ -19,6 +19,7 @@ per-nucleus fit.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

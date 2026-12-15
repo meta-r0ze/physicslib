@@ -22,6 +22,7 @@ layer is separate.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

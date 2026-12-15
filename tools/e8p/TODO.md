@@ -56,7 +56,7 @@ exist unless noted):
 
 The physical kernels and channel normalization are owned by
 [ParticleAction](../../src/ParticleAction/TODO.md) and
-[HadronSubstrate](../../src/HadronSubstrate/TODO.md); do not patch catalogue numbers to match data.
+[HadronConstants](../../src/HadronConstants/TODO.md); do not patch catalogue numbers to match data.
 
 - **Follow improved source calculations (upstream dependency).** Add the corrected tau partial-width ratio, full-Fermi/outer-radiative
   neutron rows, and kaon semileptonic rows as their source proofs become available. The kaon

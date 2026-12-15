@@ -56,6 +56,7 @@ Two CKM readings are kept, neither canonical: the undressed first row
 -/
 
 noncomputable section
+open HadronConstants
 namespace HadronTransitions.TauHadronic
 
 open E8Action.LoopSeries

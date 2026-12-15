@@ -31,6 +31,7 @@ need. Both are recorded in `OVERVIEW.md` §Comparison.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

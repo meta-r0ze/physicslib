@@ -1,4 +1,4 @@
-import HadronSubstrate.HadronForm
+import HadronAction.HadronForm
 import ParticleConstants.Localization
 import ParticleConstants.RegulationForcing
 
@@ -27,7 +27,8 @@ motivates the closed-boundary reading but does not prove full independent displa
 -/
 
 noncomputable section
-namespace HadronSubstrate.ClosedHold
+open HadronSubstrate
+namespace HadronAction.ClosedHold
 open ParticleConstants.SupportDimension ParticleConstants.RegulationForcing
 open E8Substrate.E8Values HadronForm
 
@@ -129,10 +130,10 @@ theorem open_holds_line' {x : Composite} (hx : ¬ Closes x) : topTier x = 1 ∧ 
   simp [topTier, heldDim, hx]
 
 /-- **The dimension-2 region of one cycle is the `Δ²` cone.** FC's held region at tier 2 is the
-area cone `{t < Δ, |x| ≤ t}`; it has `NucleonBase.causalCone = Δ²` events. -/
+area cone `{t < Δ, |x| ≤ t}`; it has `CausalCone.causalCone = Δ²` events. -/
 theorem closed_hold_card (shape : E8Substrate.PersistenceCounts.CausalCones.Shape) :
-    (ParticleConstants.Localization.held shape 2).card = NucleonBase.causalCone := by
-  rw [NucleonBase.causalCone_eq_sq]
+    (ParticleConstants.Localization.held shape 2).card = CausalCone.causalCone := by
+  rw [CausalCone.causalCone_eq_sq]
   have h : ParticleConstants.Localization.held shape 2 =
       ParticleConstants.Localization.areaCone shape Delta := by
     unfold ParticleConstants.Localization.held ParticleConstants.Localization.heldAt
@@ -149,4 +150,4 @@ theorem mesons_hold_line :
       topTier Composite.kaon0 = 1 ∧ topTier Composite.kaonPlus = 1 := by
   simp [topTier, pion0_open, pionPlus_open, kaon0_open, kaonPlus_open]
 
-end HadronSubstrate.ClosedHold
+end HadronAction.ClosedHold

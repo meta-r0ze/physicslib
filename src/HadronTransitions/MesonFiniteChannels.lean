@@ -1,5 +1,5 @@
 import ParticleConstants.Values
-import HadronSubstrate.MesonMasses
+import HadronConstants.MesonMasses
 import ParticleTransitions.BetaLattice
 import HadronTransitions.PionWidth
 import HadronTransitions.KaonWidth
@@ -27,6 +27,7 @@ phase-loss channel.
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions
 open HadronSubstrate
 open ParticleAction ParticleTransitions

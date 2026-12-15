@@ -1,11 +1,17 @@
 import HadronSubstrate.Composite
-import HadronConstants.StrangeCarrier
+import HadronSubstrate.StrangeCarrier
 import ParticleConstants.MassHop
-import HadronSubstrate.NucleonBase
-import HadronSubstrate.HadronRest
 import ParticleConstants.SupportDimension
 import ParticleSubstrate.WallRestPhase
-import HadronConstants.Units
+import HadronSubstrate.Units
+import HadronSubstrate.CausalCone
+import ParticleConstants.LightPair
+import E8Substrate.OccupancyCost
+import E8Substrate.PersistenceCounts
+import ParticleAction.SharedUnits
+import E8Constants.Values
+import E8Substrate.PillarValues
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # The hadron template's switches, read from the composite
@@ -18,7 +24,7 @@ physical work allocation.
 
 * `lineParts`: the line-tier parts. The strange key's down-family record is tier 1 (FC
   `RowTemplate`, a support tier rather than one principal-phase line), so an `s` or `sbar`
-  constituent is a line part. The proposed full meson cell coefficient is `χ + σ ℓ` (`HadronConstants.StrangeCarrier.mesonOccupancy`): `pion_cells_from_parts`,
+  constituent is a line part. The proposed full meson cell coefficient is `χ + σ ℓ` (`HadronSubstrate.StrangeCarrier.mesonOccupancy`): `pion_cells_from_parts`,
   `kaon_cells_from_parts` read `ℓ` from the composite.
 * `Charged`: the composite's electric label is nonzero; the charge-load switch
   (`charged_switches`: `p`, `π⁺`, `K⁺` charged; `n`, `π⁰`, `K⁰` not), exactly the proposed ledgers
@@ -40,18 +46,17 @@ physical work allocation.
 * `template`: hold (closed: the `Δ²` cone plus `σℓ/2` cells; open: `χ + σℓ/2` cells) plus the
   covering term (closed: `-πD`). One line-part rule covers both kinds: `lineCost` is `σℓ/2` cells
   (`open_hold_eq`, `closed_hold_eq`). An open composite's other `σℓ/2` cells in the proposed meson
-  ledgers are the strange step (`strangeStep`, shared with `SpinFlip`), booked once. `lambda0` (`uds`) is the first composite outside the proposed ledgers
-  (`lambda0_template_mev`). Pion/nucleon identities are template plus rest; kaon identities
-  additionally book `strangeStep`: `proton_template`,
-  `neutron_template`, `pionPlus_template`, `pion0_template`, `kaonPlus_template`,
-  `kaon0_template`. The six canonical rests are `HadronRest` rows (OVERVIEW, "General form");
-  `neutron_minus_proton` is the first derived pair.
+  ledgers are the strange step (`strangeStep`, shared with `SpinFlip`), booked once. The identities mass = template + rest
+  (`proton_template`, …, `lambda0_template_mev`) read the ledgers and are in
+  `HadronConstants.HadronTemplate`.
 -/
 
 noncomputable section
-namespace HadronSubstrate.HadronForm
+
+open HadronSubstrate
+namespace HadronAction.HadronForm
 open ParticleAction Catalogue Composite
-open HadronConstants.Units
+open HadronSubstrate.Units
 
 /-- A line-tier part: a down-family constituent on the strange key. -/
 def isLinePart : Object → Bool
@@ -69,15 +74,15 @@ instance (x : Composite) : Decidable (Charged x) := inferInstanceAs (Decidable (
 
 /-- **The pion's hold is `χ` cells, read from its parts** (no line part). -/
 theorem pion_cells_from_parts :
-    HadronConstants.StrangeCarrier.mesonOccupancy (lineParts pionPlus) = 2 ∧
-      HadronConstants.StrangeCarrier.mesonOccupancy (lineParts pion0) = 2 := by
+    HadronSubstrate.StrangeCarrier.mesonOccupancy (lineParts pionPlus) = 2 ∧
+      HadronSubstrate.StrangeCarrier.mesonOccupancy (lineParts pion0) = 2 := by
   decide +kernel
 
 /-- **The kaon's address count is `χ + σ`, read from its parts** (one line part, `sbar`). The
 hold is `χ + σ/2` cells (`open_hold_eq`, `lineCost`); the other `σ/2` is the spin credit step. -/
 theorem kaon_cells_from_parts :
-    HadronConstants.StrangeCarrier.mesonOccupancy (lineParts kaonPlus) = 7 ∧
-      HadronConstants.StrangeCarrier.mesonOccupancy (lineParts kaon0) = 7 := by
+    HadronSubstrate.StrangeCarrier.mesonOccupancy (lineParts kaonPlus) = 7 ∧
+      HadronSubstrate.StrangeCarrier.mesonOccupancy (lineParts kaon0) = 7 := by
   decide +kernel
 
 /-- **The charge-load switch.** -/
@@ -391,10 +396,10 @@ theorem lineCost_of_zero {x : Composite} (h : lineParts x = 0) : lineCost x = 0 
 
 open E8Substrate.E8Values in
 /-- **The hold.** A closed composite holds the one-cycle causal cone, `Δ²` events
-(`NucleonBase.causalCone_eq_sq`), plus its line parts' cost; an open one holds `χ` cells, each a
+(`CausalCone.causalCone_eq_sq`), plus its line parts' cost; an open one holds `χ` cells, each a
 minimal defect (`E8Substrate.geometricIndex`), plus its line parts' cost. -/
 def hold (x : Composite) : ℝ :=
-  if Closes x then (NucleonBase.causalCone : ℝ) + lineCost x
+  if Closes x then (CausalCone.causalCone : ℝ) + lineCost x
   else (chi : ℝ) * E8Substrate.geometricIndex + lineCost x
 
 /-- **The open hold**: `χ` cells plus the line cost. -/
@@ -404,7 +409,7 @@ theorem open_hold_eq {x : Composite} (h : ¬ Closes x) :
 
 /-- **The closed hold with line parts**: cone plus `σℓ/2` cells. -/
 theorem closed_hold_eq {x : Composite} (h : Closes x) :
-    hold x = (NucleonBase.causalCone : ℝ) +
+    hold x = (CausalCone.causalCone : ℝ) +
       (E8Substrate.E8Values.sigma : ℝ) * (lineParts x : ℝ) / 2 * E8Substrate.geometricIndex := by
   simp only [hold, lineCost, h, ↓reduceIte, E8Constants.CarrierDirectionRegister.directions]
 
@@ -412,101 +417,49 @@ open E8Substrate.E8Values in
 /-- **The covering term.** A closed composite saves its sphere's covering, `-πD` (FC `LightPair`). -/
 def covering (x : Composite) : ℝ := if Closes x then -(Real.pi * (D : ℝ)) else 0
 
+/-! ### The covering term: `-πD`
+
+The `-πD` residual (`base_residual_pair_covering`): `πD = 2πχ` (`D = 2χ`), the full curvature of
+the owned sphere, two spin-half covers (FC `LightPair.pairCovering`). Candidate reading
+(`CoveringAtRest`, FC TODO u and d rows; `residual_is_pair_run`: the pair runs every boundary
+stream of the sphere): the composite owns the sphere and saves its covering, as
+the muon saves its `πχ` (`CorrectionsII.DynamicalPricing`: the structural phase is included once and
+saved once); here the inclusion sits in the light pair (`u + d = 2πχ`) and the saving in the
+composite (`-πD`). Both nucleons contain exactly one `ud` pair (`uud`, `udd`), so the term is in the
+shared base. The pion (`q q̄`) has no `ud` pair and its ledger has no such term. The nucleus link
+weight is the same `πD` (PMAtoms `LinkWeights.coveringWeight`). -/
+
+open E8Substrate.E8Values in
+/-- **The base residual's `πD` is the light pair's covering `2πχ`.** -/
+theorem base_residual_pair_covering :
+    Real.pi * (D : ℝ) = ParticleConstants.LightPair.pairCovering := by
+  unfold ParticleConstants.LightPair.pairCovering
+  rw [D_eq, chi_eq]
+  push_cast
+  ring
+
+open E8Substrate.E8Values in
+/-- **The base residual is what the nucleon's light pair runs.** The `ud` pair runs every boundary
+stream of the nucleon's sphere (FC `LightPair.pair_runs_closure`), carrying `2 pi chi = pi D`. The
+nucleon owns the sphere and saves it: its `-pi D`. -/
+theorem residual_is_pair_run (e : Bool ≃ ParticleConstants.BoundaryInterface.Stream) (c : Fin 3) :
+    ∑ s ∈ ParticleConstants.LightPair.runStreams e (.inl (c,0)) (.inr (.inl (c,0))) ∪
+        ParticleConstants.LightPair.runStreams e (.inl (c,1)) (.inr (.inl (c,1))),
+        2 * ParticleConstants.BoundaryInterface.streamPrice s = Real.pi * (D : ℝ) :=
+  (ParticleConstants.LightPair.pair_runs_closure e c).2.trans base_residual_pair_covering.symm
+
 /-- The template: hold plus the covering term. The charge load and the other residual terms are not
 in it yet. -/
 def template (x : Composite) : ℝ := hold x + covering x
-
-/-- Derived view: the proton's canonical rest. -/
-abbrev protonRest : ℝ := HadronRest.restProton.value
-
-/-- Derived view: the neutron's canonical rest. -/
-abbrev neutronRest : ℝ := HadronRest.restNeutron.value
 
 theorem lineParts_proton : lineParts proton = 0 := by decide +kernel
 theorem lineParts_neutron : lineParts neutron = 0 := by decide +kernel
 theorem lineParts_lambda0 : lineParts lambda0 = 1 := by decide +kernel
 
-theorem proton_template : CompositeMasses.proton = template proton + protonRest := by
-  simp only [template, hold, covering, proton_closes, ↓reduceIte, NucleonBase.causalCone_eq_sq,
-    lineCost_of_zero lineParts_proton, add_zero]
-  unfold protonRest
-  rw [HadronRest.restProton_value]
-  unfold CompositeMasses.proton CompositeMasses.base inverseD HadronRest.protonChargeLoad
-  push_cast
-  ring
-
-theorem neutron_template : CompositeMasses.neutron = template neutron + neutronRest := by
-  simp only [template, hold, covering, neutron_closes, ↓reduceIte, NucleonBase.causalCone_eq_sq,
-    lineCost_of_zero lineParts_neutron, add_zero]
-  unfold neutronRest
-  rw [HadronRest.restNeutron_value]
-  unfold CompositeMasses.neutron CompositeMasses.base inverseD HadronRest.neutronSymmetry
-  push_cast
-  ring
-
-theorem neutron_minus_proton :
-    CompositeMasses.neutron - CompositeMasses.proton =
-        HadronRest.restNeutron.value - HadronRest.restProton.value ∧
-      HadronRest.restNeutron.value - HadronRest.restProton.value =
-        (E8Substrate.E8Values.sigma : ℝ) / 2 -
-          (E8Substrate.E8Values.chi : ℝ) * E8Substrate.tollTerm E8Substrate.baseline +
-          (1 / (E8Substrate.E8Values.chi : ℝ) - 1) * E8Substrate.marginTerm E8Substrate.baseline +
-            E8Constants.Values.alpha * ((E8Substrate.E8Values.D : ℝ) + 1 / (E8Substrate.E8Values.D : ℝ)) := by
-  constructor
-  · unfold CompositeMasses.neutron CompositeMasses.proton
-    rw [HadronRest.restNeutron_value, HadronRest.restProton_value]
-    unfold inverseD HadronRest.neutronSymmetry HadronRest.protonChargeLoad
-    ring
-  · rw [HadronRest.restNeutron_value, HadronRest.restProton_value]
-    unfold inverseD HadronRest.neutronSymmetry HadronRest.protonChargeLoad
-    ring
-
-theorem neutron_minus_proton_bounds :
-    (2.530988555 : ℝ) < CompositeMasses.neutron - CompositeMasses.proton ∧
-      CompositeMasses.neutron - CompositeMasses.proton < 2.530988657 := by
-  have hp := CompositeMasses.proton_value
-  have hn := CompositeMasses.neutron_value
-  constructor <;> nlinarith [hp.1, hp.2, hn.1, hn.2]
-
-theorem neutron_minus_proton_mev_bounds :
-    (1.29333249 : ℝ) < (CompositeMasses.neutron - CompositeMasses.proton) * CompositeMasses.me ∧
-      (CompositeMasses.neutron - CompositeMasses.proton) * CompositeMasses.me < 1.29333255 := by
-  have h := neutron_minus_proton_bounds
-  unfold CompositeMasses.me E8Substrate.SIUnits.electronMassMeV
-  constructor <;> nlinarith [h.1, h.2]
-
 theorem lineParts_pionPlus : lineParts pionPlus = 0 := by decide +kernel
 theorem lineParts_pion0 : lineParts pion0 = 0 := by decide +kernel
 theorem lineParts_kaonPlus : lineParts kaonPlus = 1 := by decide +kernel
 theorem lineParts_kaon0 : lineParts kaon0 = 1 := by decide +kernel
-
-theorem pionPlus_template :
-    CompositeMasses.pionPlus = template pionPlus + HadronRest.restPionPlus.value := by
-  unfold template
-  rw [MesonMasses.pionPlus_cells, open_hold_eq pionPlus_open, lineCost_of_zero lineParts_pionPlus]
-  simp [covering, pionPlus_open]
-
-theorem pion0_template :
-    CompositeMasses.pion0 = template pion0 + HadronRest.restPion0.value := by
-  unfold template
-  rw [MesonMasses.pion0_cells, open_hold_eq pion0_open, lineCost_of_zero lineParts_pion0]
-  simp [covering, pion0_open]
-
-theorem kaonPlus_template :
-    CompositeMasses.kaonPlus = template kaonPlus + strangeStep + HadronRest.restKaonPlus.value := by
-  unfold template strangeStep
-  rw [MesonMasses.kaonPlus_cells, open_hold_eq kaonPlus_open]
-  simp only [covering, kaonPlus_open, ↓reduceIte, lineCost, lineParts_kaonPlus,
-    E8Constants.CarrierDirectionRegister.directions]
-  all_goals (push_cast; ring)
-
-theorem kaon0_template :
-    CompositeMasses.kaon0 = template kaon0 + strangeStep + HadronRest.restKaon0.value := by
-  unfold template strangeStep
-  rw [MesonMasses.kaon0_cells, open_hold_eq kaon0_open]
-  simp only [covering, kaon0_open, ↓reduceIte, lineCost, lineParts_kaon0,
-    E8Constants.CarrierDirectionRegister.directions]
-  all_goals (push_cast; ring)
 
 /-! ## Why a closed composite holds an area and an open one lines
 
@@ -515,7 +468,7 @@ regulates, a boundary needs a closed surface and dimension 2, and Economy holds 
 (`MinimalHeld`, `held_is_support_dimension`); no coordinate has support dimension above 2
 (`no_support_dimension_three`). A closed composite owns its sphere, so it regulates a boundary
 coordinate and holds dimension 2: a region of time and one space over one cycle, `Δ²` events
-(`NucleonBase.causalCone_eq_sq`). An open composite regulates configuration coordinates and no
+(`CausalCone.causalCone_eq_sq`). An open composite regulates configuration coordinates and no
 boundary, so it holds dimension 1: lines, one per cell (`Units.cell_is_minimal_defect`). -/
 
 open ParticleConstants.SupportDimension in
@@ -548,34 +501,4 @@ theorem open_holds_line {dimension : Invariant → ℕ} {held : ℕ → ℕ}
   | configuration => simp [h2]
   | boundary => exact absurd hk' hb'
 
-/-! ## Λ: the first composite outside the proposed ledgers
-
-`lambda0` (`uds`) closes (`lambda0_closes`) and has one line part (`lineParts_lambda0`), so its
-template is the closed hold plus `σ/2` cells, less the covering: `Δ² + (σ/2)α⁻¹ − πD`.
-This template omits the rest; it is not a complete mass derivation. Lambda's light
-pair has the nucleon's spin structure, so the common spin term cancels in Lambda
-minus N. That cancellation does not remove the reference, boundary or binding.
-`SpinFlip.lambda_template_rest` compares the existing nucleon-referenced account
-and retains exactly its mean nucleon rest. Deriving Lambda's own rest remains open. -/
-
-theorem lambda0_template :
-    template lambda0 = (E8Substrate.E8Values.Delta : ℝ) ^ 2 +
-      (E8Substrate.E8Values.sigma : ℝ) / 2 * E8Substrate.geometricIndex -
-        Real.pi * (E8Substrate.E8Values.D : ℝ) := by
-  unfold template
-  rw [closed_hold_eq lambda0_closes, lineParts_lambda0, NucleonBase.causalCone_eq_sq]
-  simp only [covering, lambda0_closes, ↓reduceIte]
-  push_cast
-  ring
-
-/-- **Lambda template in MeV**: the certified hold plus covering, with no rest. -/
-theorem lambda0_template_mev :
-    (1113.47878 : ℝ) < template lambda0 * CompositeMasses.me ∧
-      template lambda0 * CompositeMasses.me < 1113.47879 := by
-  rw [lambda0_template]
-  have hg := CompositeMasses.g_b; have hp := CompositeMasses.pi_b
-  unfold CompositeMasses.me E8Substrate.SIUnits.electronMassMeV
-  rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.D_eq, E8Substrate.E8Values.Delta_eq]
-  constructor <;> nlinarith [hg.1, hg.2, hp.1, hp.2]
-
-end HadronSubstrate.HadronForm
+end HadronAction.HadronForm

@@ -39,6 +39,7 @@ own definition rather than chosen.
 -/
 
 noncomputable section
+open HadronConstants
 namespace HadronTransitions.CubeScales
 open HadronSubstrate
 open ParticleAction ParticleTransitions

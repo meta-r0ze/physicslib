@@ -75,7 +75,7 @@ Proposed: `ParticleAction.Transfer.CKM`. Isolated move now: **blocked**.
 
 Outgoing: `ParticleAction.Transfer.CKM → ParticleAction.NodeLaws`; `ParticleAction.Transfer.CKM → ParticleAction.Transfer.FlavorConstants`; `ParticleAction.Transfer.CKM → E8Substrate.Impedance`.
 
-Incoming: `HadronConstants.ChannelShares → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.CKMDressing → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.CPPhases → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.Downstream → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.FlavorInvariants → ParticleAction.Transfer.CKM`; `ParticleTransitions.Transfer.FlavorTransition → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.JarlskogReview → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.PromotionPath → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.TriangleAngles → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.UnitarityTriangle → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.Values → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.VubSeriesPath → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.Wolfenstein → ParticleAction.Transfer.CKM`.
+Incoming: `HadronSubstrate.ChannelShares → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.CKMDressing → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.CPPhases → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.Downstream → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.FlavorInvariants → ParticleAction.Transfer.CKM`; `ParticleTransitions.Transfer.FlavorTransition → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.JarlskogReview → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.PromotionPath → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.TriangleAngles → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.UnitarityTriangle → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.Values → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.VubSeriesPath → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.Wolfenstein → ParticleAction.Transfer.CKM`.
 
 ### ParticleTransfer.CKMClosure
 
@@ -135,7 +135,7 @@ Proposed: `ParticleAction.Transfer.ConductionRule`. Isolated move now: **blocked
 
 Outgoing: `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.HalfTurnAperture`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.PMNS`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.VubSeriesPath`.
 
-Incoming: `HadronSubstrate.EventPassages → ParticleAction.Transfer.ConductionRule`; `ParticleAction.Transfer → ParticleAction.Transfer.ConductionRule`.
+Incoming: `HadronAction.EventPassages → ParticleAction.Transfer.ConductionRule`; `ParticleAction.Transfer → ParticleAction.Transfer.ConductionRule`.
 
 ### ParticleTransfer.Downstream
 
@@ -345,7 +345,7 @@ Proposed: `ParticleAction.Transfer.HalfTurnMixing`. Isolated move now: **import-
 
 Outgoing: `ParticleAction.Transfer.HalfTurnMixing → E8Constants.CarrierRepresentation`.
 
-Incoming: `HadronConstants.ChannelShares → ParticleAction.Transfer.HalfTurnMixing`; `ParticleAction.Transfer → ParticleAction.Transfer.HalfTurnMixing`; `ParticleAction.Transfer.HalfTurnAperture → ParticleAction.Transfer.HalfTurnMixing`.
+Incoming: `HadronSubstrate.ChannelShares → ParticleAction.Transfer.HalfTurnMixing`; `ParticleAction.Transfer → ParticleAction.Transfer.HalfTurnMixing`; `ParticleAction.Transfer.HalfTurnAperture → ParticleAction.Transfer.HalfTurnMixing`.
 
 ### ParticleTransfer.InCycleEvent
 

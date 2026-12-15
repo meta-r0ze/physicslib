@@ -1,6 +1,6 @@
 import ParticleConstants.Values
-import HadronSubstrate.MesonMasses
-import HadronSubstrate.CompositeMasses
+import HadronConstants.MesonMasses
+import HadronConstants.CompositeMasses
 import HadronSubstrate.Composite
 import Mathlib.Tactic
 
@@ -21,9 +21,10 @@ proton is a baryon-number statement, not a mass coincidence.
 -/
 
 noncomputable section
-namespace HadronSubstrate
+open HadronSubstrate HadronConstants
+namespace HadronTransitions
 
-open HadronSubstrate.CompositeMasses ParticleConstants.Values
+open HadronConstants.CompositeMasses ParticleConstants.Values
 
 /-- Species with a certified mass in `m_e` units and the three conserved
 quantum numbers used by the substrate ledger. -/
@@ -36,8 +37,8 @@ namespace Species
 
 /-- Mass in electron-mass units. Neutrinos are massless in this ledger. -/
 def mass : Species → ℝ
-  | .proton => HadronSubstrate.CompositeMasses.proton
-  | .neutron => HadronSubstrate.CompositeMasses.neutron
+  | .proton => HadronConstants.CompositeMasses.proton
+  | .neutron => HadronConstants.CompositeMasses.neutron
   | .electron => 1
   | .positron => 1
   | .neutrino => 0
@@ -46,10 +47,10 @@ def mass : Species → ℝ
   | .muon => ParticleConstants.Values.muon
   | .antimuon => ParticleConstants.Values.muon
   | .tau => ParticleConstants.Values.tau
-  | .pion0 => HadronSubstrate.CompositeMasses.pion0
-  | .pionPlus => HadronSubstrate.CompositeMasses.pionPlus
-  | .kaon0 => HadronSubstrate.CompositeMasses.kaon0
-  | .kaonPlus => HadronSubstrate.CompositeMasses.kaonPlus
+  | .pion0 => HadronConstants.CompositeMasses.pion0
+  | .pionPlus => HadronConstants.CompositeMasses.pionPlus
+  | .kaon0 => HadronConstants.CompositeMasses.kaon0
+  | .kaonPlus => HadronConstants.CompositeMasses.kaonPlus
 
 /-- The species as catalogue objects: a lepton is one EP catalogue entry, a hadron its composite
 (`Composite`). Leptons: first generation key 1, muon key 0, tau key 2 (FC `MassHop.ladder_order`). -/
@@ -114,8 +115,8 @@ theorem decay_lighter {p : Species} {ds : List Species} (h : ParticleDecay p ds)
     pMass ds < p.mass := h.2.2.2.2.2
 
 theorem mass_nonneg : ∀ s : Species, 0 ≤ s.mass
-  | .proton => le_of_lt (by simp [Species.mass]; linarith [HadronSubstrate.CompositeMasses.proton_value.1])
-  | .neutron => le_of_lt (by simp [Species.mass]; linarith [HadronSubstrate.CompositeMasses.neutron_value.1])
+  | .proton => le_of_lt (by simp [Species.mass]; linarith [HadronConstants.CompositeMasses.proton_value.1])
+  | .neutron => le_of_lt (by simp [Species.mass]; linarith [HadronConstants.CompositeMasses.neutron_value.1])
   | .electron => by norm_num [Species.mass]
   | .positron => by norm_num [Species.mass]
   | .neutrino => by norm_num [Species.mass]
@@ -124,10 +125,10 @@ theorem mass_nonneg : ∀ s : Species, 0 ≤ s.mass
   | .muon => le_of_lt (by simp [Species.mass]; linarith [ParticleConstants.Values.muon_value.1])
   | .antimuon => le_of_lt (by simp [Species.mass]; linarith [ParticleConstants.Values.muon_value.1])
   | .tau => le_of_lt (by simp [Species.mass]; linarith [ParticleConstants.Values.tau_value.1])
-  | .pion0 => le_of_lt HadronSubstrate.CompositeMasses.pion0_pos
-  | .pionPlus => le_of_lt (by simp [Species.mass]; linarith [HadronSubstrate.CompositeMasses.pionPlus_value.1])
-  | .kaon0 => le_of_lt HadronSubstrate.CompositeMasses.kaon0_pos
-  | .kaonPlus => le_of_lt HadronSubstrate.CompositeMasses.kaonPlus_pos
+  | .pion0 => le_of_lt HadronConstants.CompositeMasses.pion0_pos
+  | .pionPlus => le_of_lt (by simp [Species.mass]; linarith [HadronConstants.CompositeMasses.pionPlus_value.1])
+  | .kaon0 => le_of_lt HadronConstants.CompositeMasses.kaon0_pos
+  | .kaonPlus => le_of_lt HadronConstants.CompositeMasses.kaonPlus_pos
 
 theorem baryon_nonneg (s : Species) : 0 ≤ s.baryon := by
   cases s <;> decide +kernel
@@ -180,8 +181,8 @@ theorem proton_stable : Stable .proton := by
   have hdge : Species.mass .proton ≤ d.mass := by
     rcases hdcase with rfl | rfl
     · exact le_rfl
-    · have hp := HadronSubstrate.CompositeMasses.proton_value
-      have hn := HadronSubstrate.CompositeMasses.neutron_value
+    · have hp := HadronConstants.CompositeMasses.proton_value
+      have hn := HadronConstants.CompositeMasses.neutron_value
       simp [Species.mass]
       linarith
   have hle : Species.mass .proton ≤ pMass ds :=
@@ -228,8 +229,8 @@ theorem photon_stable : Stable .photon := by
 `m_p + m_e < m_n` from the certified mass enclosures. -/
 theorem neutron_beta :
     ParticleDecay .neutron [.proton, .electron, .antineutrino] := by
-  have hp := HadronSubstrate.CompositeMasses.proton_value
-  have hn := HadronSubstrate.CompositeMasses.neutron_value
+  have hp := HadronConstants.CompositeMasses.proton_value
+  have hn := HadronConstants.CompositeMasses.neutron_value
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
   · decide +kernel
   · decide +kernel
@@ -253,7 +254,7 @@ theorem muon_decay :
 /-- **Charged-pion decay is allowed**: `π⁺ → μ⁺ ν`. -/
 theorem pionPlus_decay :
     ParticleDecay .pionPlus [.antimuon, .neutrino] := by
-  have hp := HadronSubstrate.CompositeMasses.pionPlus_value
+  have hp := HadronConstants.CompositeMasses.pionPlus_value
   have hm := ParticleConstants.Values.muon_value
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
   · decide +kernel
@@ -318,18 +319,18 @@ theorem one_le_mass_of_neutrino_ne {s : Species} (h : s ≠ .neutrino) (h' : s �
   cases s <;> simp_all [Species.mass]
   all_goals
     first
-      | linarith [HadronSubstrate.CompositeMasses.proton_value.1]
-      | linarith [HadronSubstrate.CompositeMasses.neutron_value.1]
+      | linarith [HadronConstants.CompositeMasses.proton_value.1]
+      | linarith [HadronConstants.CompositeMasses.neutron_value.1]
       | linarith [ParticleConstants.Values.muon_value.1]
       | linarith [ParticleConstants.Values.tau_value.1]
-      | linarith [HadronSubstrate.CompositeMasses.pion0_value.1]
-      | linarith [HadronSubstrate.CompositeMasses.pionPlus_value.1]
-      | linarith [HadronSubstrate.CompositeMasses.kaonPlus_value.1]
-      | (unfold HadronSubstrate.CompositeMasses.kaon0
+      | linarith [HadronConstants.CompositeMasses.pion0_value.1]
+      | linarith [HadronConstants.CompositeMasses.pionPlus_value.1]
+      | linarith [HadronConstants.CompositeMasses.kaonPlus_value.1]
+      | (unfold HadronConstants.CompositeMasses.kaon0
          rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq,
            E8Substrate.E8Values.D_eq, E8Substrate.E8Values.nu_eq]
-         linarith [HadronSubstrate.CompositeMasses.g_b.1,
-                   HadronSubstrate.CompositeMasses.pi_b.2])
+         linarith [HadronConstants.CompositeMasses.g_b.1,
+                   HadronConstants.CompositeMasses.pi_b.2])
 
 /-- **The floor mass is below every species' mass** for `mν ∈ [0,1]` — the neutrino is the lightest. -/
 theorem massWith_ge (mν : ℝ) (h1 : mν ≤ 1) (s : Species) :
@@ -379,4 +380,4 @@ theorem antineutrino_stable_massive (mν : ℝ) (h0 : 0 ≤ mν) (h1 : mν ≤ 1
   have hge : mν ≤ pMassWith mν ds := pMassWith_ge_of_ne_nil mν h0 h1 hdec.1
   linarith
 
-end HadronSubstrate
+end HadronTransitions

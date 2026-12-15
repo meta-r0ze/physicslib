@@ -1,6 +1,6 @@
 import ParticleConstants.ColourRecord
 import ParticleConstants.LocalizationEconomy
-import HadronConstants.Units
+import HadronSubstrate.Units
 import PersistenceMechanics.CapacityPartitioning
 
 /-!
@@ -22,9 +22,9 @@ invariant reading (`ColourMap`; `StateIdentity`: an unheld reading leaves every 
 -/
 
 noncomputable section
-namespace HadronConstants.SingletReference
+namespace HadronSubstrate.SingletReference
 open Finset E8Substrate.E8Values
-open HadronConstants.Units
+open HadronSubstrate.Units
 
 /-- One reference cell costs one event. -/
 theorem cell_cost {α : Type*} [DecidableEq α] (r : α) :
@@ -47,4 +47,4 @@ theorem singlet_reference_share (r : E8Constants.General.ReferenceCapacity.Grid)
   have h := PersistenceMechanics.CapacityPartitioning.symmetric_share D_pos f 1 hsym htot i
   exact ⟨h, by rw [h]; rfl⟩
 
-end HadronConstants.SingletReference
+end HadronSubstrate.SingletReference

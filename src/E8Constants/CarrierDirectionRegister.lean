@@ -4,7 +4,7 @@ import Mathlib.Data.Finset.Card
 /-!
 # Canonical carrier direction register
 
-Moved from HadronConstants.StrangeCarrier so elementary carriers and composites
+Moved from HadronSubstrate.StrangeCarrier so elementary carriers and composites
 use one definition. The structural register has sigma directions. A point
 register is a singleton; a line register is the whole direction space by
 DEFINITION. Identifying an actual carrier with the full line register, and

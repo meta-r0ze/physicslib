@@ -13,7 +13,7 @@ composite occupation requires a separate execution and allocation.
 -/
 
 noncomputable section
-namespace HadronConstants.Units
+namespace HadronSubstrate.Units
 open E8Substrate.E8Values
 
 /-- One line: `πΔ` electron masses, the phase budget of one record per refresh
@@ -64,4 +64,4 @@ def strangeStep : ℝ := (sigma : ℝ) / 2 * E8Substrate.geometricIndex
 (`SingletReference.singlet_reference_share`). -/
 def inverseD : ℝ := -(1 / (D : ℝ))
 
-end HadronConstants.Units
+end HadronSubstrate.Units

@@ -8,6 +8,7 @@ overlap) without pretending that the wavefunction itself is derived.
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.BoundStateOverlap
 open HadronSubstrate
 open ParticleAction

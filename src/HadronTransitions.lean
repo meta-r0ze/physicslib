@@ -1,32 +1,34 @@
 import HadronTransitions.BetaCalibration
-import HadronTransitions.NeutronPrediction
+import HadronTransitions.BoundStateOverlap
+import HadronTransitions.ChannelClass
+import HadronTransitions.ChannelMap
+import HadronTransitions.ChargedCurrentRate
+import HadronTransitions.CompositePhaseSpace
 import HadronTransitions.CubeScales
-import HadronTransitions.MesonFiniteChannels
-import HadronTransitions.PionWidth
-import HadronTransitions.KaonWidth
-import HadronTransitions.KaonSemileptonic
-import HadronTransitions.NeutralPionWidth
-import HadronTransitions.ParticleChannels
 import HadronTransitions.Emission
 import HadronTransitions.EmissionScale
-import HadronTransitions.CompositePhaseSpace
-import HadronTransitions.HadronicMatrixElement
-import HadronTransitions.BoundStateOverlap
-import HadronTransitions.PionCloud
-import HadronTransitions.KaonPionRatio
 import HadronTransitions.EmissionSpace
-import HadronTransitions.ShortDistanceRunning
-import HadronTransitions.NeutronContinuum
-import HadronTransitions.NeutronTransition
-import HadronTransitions.PionTransition
+import HadronTransitions.HadronicMatrixElement
+import HadronTransitions.KaonPionRatio
+import HadronTransitions.KaonSemileptonic
 import HadronTransitions.KaonTransition
-import HadronTransitions.ChargedCurrentRate
+import HadronTransitions.KaonWidth
+import HadronTransitions.MesonFiniteChannels
+import HadronTransitions.NeutralPionWidth
+import HadronTransitions.NeutronContinuum
+import HadronTransitions.NeutronPrediction
+import HadronTransitions.NeutronTransition
+import HadronTransitions.Particle
+import HadronTransitions.ParticleChannels
+import HadronTransitions.PionCloud
+import HadronTransitions.PionTransition
+import HadronTransitions.PionWidth
+import HadronTransitions.ShortDistanceRunning
 import HadronTransitions.TauHadronic
 import HadronTransitions.Values
-import HadronTransitions.ChannelMap
 
 /-! # HadronTransitions
 
-Hadron decays: the neutron, pion and kaon widths and lifetimes, their channels, emission and
-matrix elements, on the masses of `HadronSubstrate`. Sits above `HadronSubstrate` and below `PMAtoms`.
--/
+One hadron becomes its products: the species decay ledger (`Particle`), the first open channel's
+class (`ChannelClass`), the neutron, pion and kaon widths and lifetimes, their channels, emission
+and matrix elements. Reads the masses of `HadronConstants`; sits below `HadronTransfer`. -/

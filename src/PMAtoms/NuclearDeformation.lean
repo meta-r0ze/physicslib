@@ -21,6 +21,7 @@ It does **not** add a term to the mass ledger yet.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

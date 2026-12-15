@@ -1,4 +1,4 @@
-import HadronSubstrate.NucleonBase
+import HadronConstants.NucleonBase
 import HadronSubstrate.Nucleon
 import Mathlib.Tactic
 
@@ -8,7 +8,7 @@ import Mathlib.Tactic
 The mass of a composite is not only the sum of its constituents. Each level —
 elementary protocol, nucleon, nucleus, atom — contributes its own CAP/MAP/PRO/
 GOV/TOL/MAR budget. The nucleon level is already fixed by
-`HadronSubstrate.CompositeMasses` (`m_p`, `m_n` include all six pillars).
+`HadronConstants.CompositeMasses` (`m_p`, `m_n` include all six pillars).
 
 This module makes the tower explicit:
 
@@ -21,9 +21,10 @@ open E8 calculation.
 -/
 
 noncomputable section
+open HadronConstants
 namespace PMAtoms
 open HadronSubstrate
-open HadronSubstrate.CompositeMasses E8Substrate.OccupancyCost
+open HadronConstants.CompositeMasses E8Substrate.OccupancyCost
 
 /-- Levels of the persistence tower. -/
 inductive Level

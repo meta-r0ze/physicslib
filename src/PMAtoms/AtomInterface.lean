@@ -29,6 +29,7 @@ and the nucleus.
 -/
 
 noncomputable section
+open HadronAction HadronConstants HadronTransitions
 namespace PMAtoms.AtomInterface
 open E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord
 open PersistenceMechanics.UnitaryPillars PersistenceMechanics.PillarNecessity HadronSubstrate

@@ -1,58 +1,80 @@
-# HadronConstants — open structural work
+# HadronConstants — open work
 
-See [OVERVIEW](OVERVIEW.md) for checked declarations and [HadronSubstrate TODO](../HadronSubstrate/TODO.md)
-for the actual composite executions. Tests and review are in `tools/hadron_structure_review.py`
-and `tools/hadron_structure_review_report.md`.
+Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
+[SCOPE](../../SCOPE.md#named-premises).
 
-## 1. Admit occupation and its currency
+## 1. Joint spin, levels and occupation
 
-- Derive the physical line-carrier occupation of `CarrierDirectionRegister`: state, update,
-  common tick, phase/service demand and primitive owner. An injective image count is not an
-  occupation law. Distinguish the support tier in ParticleConstants, "line", from one principal-phase line.
-- Derive the strange-step coefficient and its relation to full direction-register work.
-  Orientation-return count two does not force half the occupied cost. Supply the service and
-  ownership quotient before relating `StrangeCarrier.mesonOccupancy`, `Units.strangeStep` and
-  `HadronForm.lineCost`; do not choose between them by a phi comparison.
-- Calibrate cell Toll as a primitive phase price only after deriving the actual paid trial
-  or successful-event inventory and common clock/currency. An event probability, duration
-  floor and operation price need separate identifications; do not weight successful counts twice.
-- Establish which physical record the cell-budget decomposition describes. Maximal allowed
-  phase and a six-term scalar sum do not prove saturation or the record's persistence.
-  Derive the selected price and fixed-work surplus-removal alternatives (or a finite no-spill
-  conserved store) before applying `ReserveSelection`; neither discrete reservation nor a
-  uniform credit bounds the phase-coupled debt. See `tools/hadron_action_report.md`.
+- Determine whether the held spin record is whole-held or a genuine persistent pair subsystem.
+  Supply a joint colour/spin candidate space, invariant readout, admitted update and injective
+  metadata encoding. Prove independent/disjoint ownership before summing pair reservations.
+  `E8Action.PairSubRecord.held_on_all_colours` gives 3/9 held states under colour-blindness;
+  injective encoding needs at least that many levels. Reading each level as a line reserves
+  capacity, not full occupation (`CapacityPartitioning.capacity_of_levels`,
+  `occupied_le_reserved`). The product in `flipPrice` remains a borrowed moment reading. Cheap
+  ParticleConstants-row tests of demand ratios, inverse demand, integer line counts and unused
+  capacity all fail across mesons and baryons (`tools/spin_level_occupancy.py`, report beside it);
+  none is promoted to a new Lean price. A universal additive pair-only price also forces
+  Σ*−Σ = Ξ*−Ξ with the existing spin weights; derive an environment-dependent execution or an
+  additional spin-dependent whole term. The single-state encoding result leaves contact occupation
+  unspecified.
+- Derive the orientation demand, drift, tolerance and service schedule, including the spectator
+  and whole feedback. The projector sum `alignedPairs` alone is not a classical count of pair
+  records. Derive total occupation after the demand is known; reserved levels do not saturate it.
+- Replace the universal product price only if a PM derivation supports it. With the existing
+  spin weights any universal additive pair-only price forces Sigma*−Sigma = Xi*−Xi; establish
+  an environment-dependent execution or additional spin-dependent whole contribution.
+- Tie the joint orientation service to the whole's Map (drift, tolerance, restoration),
+  Protocol and Governor. Prove which occupied operations are already in the hold/ledger and
+  which are additional, before giving a pair subsystem its own persistent record or account.
+- Derive the nucleon/Delta reservation and the location of the proposed spin occupation inside
+  the mass ledger, without adding spin and binding work twice. Derive charge-dependent Delta
+  boundary terms and resonance/continuum readout from an actual transition.
+- Derive the difference in vector/pseudoscalar non-spin work. Spin zero removes orientation
+  demand but does not determine pi0's other occupied lines or allocate its residual.
 
-## 2. Reference and residual work
+## 2. Constituent records across ParticleConstants tiers
 
-- Derive the physical total, permutation symmetry, row identity and funded reference saving
-  used by `SingletReference`. Distinguish a resource split from a negative work credit.
-- Derive the meson channel service: why the pion books one unit share and the neutral kaon
-  books the specified negative half-turn multiplicity. Cardinality fixes the denominator
-  only after the total and indistinguishable service rows have been admitted.
-- Resolve primitive ownership and currency for cell Toll/Margin terms versus reflection in ParticleConstants
-  series and provision-radius Margin. Supply an actual conversion/execution or establish that
-  they price different work; matching pillar names is not a conversion.
-- Resolve whether the cone's causal reach and held region are Margin and Capacity constraints
-  on the same work, rather than separate paid rows. Geometry alone does not establish a price
-  or justify two bookings.
+- Construct admitted strange/charm/bottom records on the common hadron clock. A support tier
+  called line is not one principal-phase line; an aggregate row divided by pi Delta is only a
+  conditional capacity count. Supply internal phase/reference modes and Map restoration.
+- Use actual intake budgets in the interface; derive them and the retained slack from the
+  nested record. Decide whether a multi-line constituent is a lower composite or another
+  admitted realization. Flattening its lines requires a proved preservation of update, labels,
+  occupation and primitive ownership.
+- Derive the ParticleConstants-row/common-scale/occupied-phase identification. Colour isolation does not
+  remove constituent work or select an absolute clock scale. Check any derived joint response
+  against the heavy-part-only and strange-partner patterns in the comparison tools; do not
+  choose a law from those patterns.
 
-## 3. Actual Toll and Governor dynamics
+## 3. Residual ledgers and the strange step
 
-- Connect the finite boundary event to a physically admitted transition and its clock.
-  Derive a positive duration floor where `PillarNecessity.Toll` is claimed; the emission weight
-  is a scalar event fraction, not that floor.
-- Supply the composite feedback observable and recurrence for Governor. A uniform specified
-  cycle credit or set restriction does not establish bounded feedback or price controller work.
-  Place any whole-record contribution only after this execution is specified.
+- Derive `HadronForm.lineCost` and `Units.strangeStep` from service/ownership, including whether
+  their half coefficient is required. Two valid orientation returns and a five-address
+  direction register do not divide occupied work by two. Do not choose the coefficient by phi.
+- Derive the pion/kaon cell counts and rest terms from a common update, starting with pi0.
+  Place `-chi sigma`, the channel shares, `-sigma`, `D sigma`, `D pi`, and `-1/sqrt(2)` only when
+  their event identities, prices and owners are known. Channel cardinality alone does not
+  select the signed multiplicity. Determine whether the kaon spin term is already represented;
+  the additional strange step in its template identity is not itself a spin derivation.
+- Derive Lambda-specific reference, boundary/content/electric response and binding. Spin
+  cancellation does not set its rest to zero or prove inheritance of the nucleon rest. Keep
+  the public template until a Lambda execution supplies a rest.
+- Derive proton/neutron boundary and binding coefficients. Separate content and electric
+  response by physical work, not an algebraic decomposition chosen from measured residuals.
+  Extend only after deriving how these terms depend on the whole and charge/flavour content.
 
-## 4. Currents and dressing inputs
+## 4. Probes and dressing
 
-- Derive the physical current/state identification behind the finite axial and spin-flavour
-  coefficients and its coupling to the joint whole spin record. Do not infer pair-independent
-  demand from these matrix elements.
+- Derive MagneticShare's probe-response operator, effective inertia, allocation total and
+  permutation symmetry. Failure of an isolated colour mass reading does not imply a probe
+  reads M/3. Test the resulting response in heavy baryons and hyperons.
 - Derive the common colour read scale and threshold/clock identification for StrongDressing.
   Colour ratios at a common scale do not select that scale or each part's isolated mass.
 - Certify running and electroweak intervals from their specified flows and parameters, and
   derive or explicitly constrain the fifth coefficient and remainder allowance. The supplied
   QCD/FOPT coefficients and model bounds are external mathematical/model inputs; deriving
   them from PM remains separate from evaluating their polynomial interval.
+- **StrongDressing is a Standard Model input.** It evaluates supplied QCD/FOPT coefficients and
+  `α_s(m_τ)`; only `HadronTransitions.TauHadronic` reads it. Either retire both or record the
+  coefficients as a named premise in SCOPE.

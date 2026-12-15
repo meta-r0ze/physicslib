@@ -20,7 +20,7 @@ record that covers it:
   owned path, so it books it as provision: the light pair, one spin-half cover each, holds `2 pi chi`.
 
 Composite side: the nucleon base `Delta^2 - pi D - 1/D` (Hadrons `NucleonBase.base_eq_causalCone`)
-subtracts the same `pi D = 2 pi chi` (`NucleonBase.base_residual_pair_covering`). Under
+subtracts the same `pi D = 2 pi chi` (`HadronForm.base_residual_pair_covering`). Under
 `CorrectionsII.SplitPricing` (`DynamicalPricing` across two levels, `split_merges`) the inclusion
 sits in the light pair and the saving in the composite that owns the sphere (`pair_split`; the two
 spin-half covers, `two_spin_half_covers`), as the muon, which has no

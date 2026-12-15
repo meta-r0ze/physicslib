@@ -1,5 +1,5 @@
 import HadronTransitions.PionWidth
-import HadronSubstrate.CompositeMasses
+import HadronConstants.CompositeMasses
 import E8Action.ContactRunning
 import E8Constants.ElectroweakBounds
 import E8Constants.Values
@@ -30,6 +30,7 @@ long-distance terms) on E8 would replace them.
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.ShortDistanceRunning
 open HadronSubstrate
 open Real

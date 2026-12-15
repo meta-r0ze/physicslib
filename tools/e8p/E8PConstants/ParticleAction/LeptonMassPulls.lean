@@ -1,6 +1,6 @@
 import E8Substrate.Values
 import ParticleConstants.Values
-import HadronSubstrate.CompositeMasses
+import HadronConstants.CompositeMasses
 import ParticleAction.Values
 
 /-!
@@ -19,7 +19,7 @@ The canonical rows (`ParticleConstants.Values`) read muon about -2.3 sigma and t
 noncomputable section
 namespace E8PConstants.LeptonMassPulls
 open ParticleAction.Values
-open HadronSubstrate.CompositeMasses
+open HadronConstants.CompositeMasses
 
 theorem muon_tension : -2.3 < (ParticleConstants.Values.muon - 206.7682827) / 0.0000046 ∧
     (ParticleConstants.Values.muon - 206.7682827) / 0.0000046 < -2.2 := by

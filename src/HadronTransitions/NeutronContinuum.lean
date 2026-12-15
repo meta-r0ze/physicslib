@@ -43,6 +43,7 @@ What remains between `880 s` and `878.4 s`: the electron's outer radiative corre
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.NeutronContinuum
 open HadronSubstrate
 open Real Set

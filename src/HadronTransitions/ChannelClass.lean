@@ -1,4 +1,4 @@
-import HadronSubstrate.Particle
+import HadronTransitions.Particle
 
 /-!
 # The first open channel's class, read from labels
@@ -26,7 +26,8 @@ kept strange count (K⁰) or the baryon number (n) needs the parent itself (too 
 proton, whose up quarks no species cancels (`up_nonneg`). The Δ (strong) is not a `Species`.
 -/
 
-namespace HadronSubstrate.ChannelClass
+open HadronSubstrate HadronConstants
+namespace HadronTransitions.ChannelClass
 open HadronSubstrate
 
 set_option linter.dupNamespace false
@@ -86,7 +87,7 @@ def channelClass (p : Species) (ds : List Species) : ChannelClass :=
   else .electromagnetic
 
 theorem pion0_ee_allowed : ParticleDecay .pion0 [.electron, .positron] := by
-  have hp := HadronSubstrate.CompositeMasses.pion0_value
+  have hp := HadronConstants.CompositeMasses.pion0_value
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
   · decide +kernel
   · decide +kernel
@@ -96,9 +97,9 @@ theorem pion0_ee_allowed : ParticleDecay .pion0 [.electron, .positron] := by
     linarith
 
 theorem kaonPlus_pipi_allowed : ParticleDecay .kaonPlus [.pionPlus, .pion0] := by
-  have hk := HadronSubstrate.CompositeMasses.kaonPlus_value
-  have h1 := HadronSubstrate.CompositeMasses.pionPlus_value
-  have h2 := HadronSubstrate.CompositeMasses.pion0_value
+  have hk := HadronConstants.CompositeMasses.kaonPlus_value
+  have h1 := HadronConstants.CompositeMasses.pionPlus_value
+  have h2 := HadronConstants.CompositeMasses.pion0_value
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
   · decide +kernel
   · decide +kernel
@@ -120,7 +121,7 @@ theorem kaonPlus_pipi_weak : channelClass .kaonPlus [.pionPlus, .pion0] = .weak 
   decide +kernel
 
 theorem pionPlus_enu_allowed : ParticleDecay .pionPlus [.positron, .neutrino] := by
-  have hp := HadronSubstrate.CompositeMasses.pionPlus_value
+  have hp := HadronConstants.CompositeMasses.pionPlus_value
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
   · decide +kernel
   · decide +kernel
@@ -133,7 +134,7 @@ theorem pionPlus_enu_weak : channelClass .pionPlus [.positron, .neutrino] = .wea
   decide +kernel
 
 theorem kaonPlus_enu_allowed : ParticleDecay .kaonPlus [.positron, .neutrino] := by
-  have hk := HadronSubstrate.CompositeMasses.kaonPlus_value
+  have hk := HadronConstants.CompositeMasses.kaonPlus_value
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
   · decide +kernel
   · decide +kernel
@@ -146,7 +147,7 @@ theorem kaonPlus_enu_weak : channelClass .kaonPlus [.positron, .neutrino] = .wea
   decide +kernel
 
 theorem pion0_gammagamma_allowed : ParticleDecay .pion0 [.photon, .photon] := by
-  have hp := HadronSubstrate.CompositeMasses.pion0_value
+  have hp := HadronConstants.CompositeMasses.pion0_value
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
   · decide +kernel
   · decide +kernel
@@ -173,17 +174,17 @@ theorem hadron_mass_ge_pion0 (s : Species) (h : isHadron s = true) :
   cases s <;> simp [isHadron, Species.mass] at h ⊢
   all_goals
     first
-      | linarith [HadronSubstrate.CompositeMasses.proton_value.1,
-          HadronSubstrate.CompositeMasses.pion0_value.2]
-      | linarith [HadronSubstrate.CompositeMasses.neutron_value.1,
-          HadronSubstrate.CompositeMasses.pion0_value.2]
-      | linarith [HadronSubstrate.CompositeMasses.pionPlus_value.1,
-          HadronSubstrate.CompositeMasses.pion0_value.2]
-      | linarith [HadronSubstrate.CompositeMasses.kaonPlus_value.1,
-          HadronSubstrate.CompositeMasses.pion0_value.2]
-      | (have hk := HadronSubstrate.CompositeMasses.kaon0_mev_value
-         unfold HadronSubstrate.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
-         nlinarith [hk.1, HadronSubstrate.CompositeMasses.pion0_value.2])
+      | linarith [HadronConstants.CompositeMasses.proton_value.1,
+          HadronConstants.CompositeMasses.pion0_value.2]
+      | linarith [HadronConstants.CompositeMasses.neutron_value.1,
+          HadronConstants.CompositeMasses.pion0_value.2]
+      | linarith [HadronConstants.CompositeMasses.pionPlus_value.1,
+          HadronConstants.CompositeMasses.pion0_value.2]
+      | linarith [HadronConstants.CompositeMasses.kaonPlus_value.1,
+          HadronConstants.CompositeMasses.pion0_value.2]
+      | (have hk := HadronConstants.CompositeMasses.kaon0_mev_value
+         unfold HadronConstants.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
+         nlinarith [hk.1, HadronConstants.CompositeMasses.pion0_value.2])
 
 theorem pMass_ge_of_all_hadron {ds : List Species} (hne : ds ≠ [])
     (hall : ds.all isHadron = true) :
@@ -208,15 +209,15 @@ theorem pion0_fastest : FastestClass .pion0 .electromagnetic := by
       rw [hc]
 
 theorem kaon0_decay_allowed : ParticleDecay .kaon0 [.pionPlus, .electron, .antineutrino] := by
-  have hk := HadronSubstrate.CompositeMasses.kaon0_mev_value
-  have h1 := HadronSubstrate.CompositeMasses.pionPlus_value
+  have hk := HadronConstants.CompositeMasses.kaon0_mev_value
+  have h1 := HadronConstants.CompositeMasses.pionPlus_value
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
   · decide +kernel
   · decide +kernel
   · decide +kernel
   · decide +kernel
   · simp [pMass, Species.mass]
-    unfold HadronSubstrate.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
+    unfold HadronConstants.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
     nlinarith [hk.1, h1.2]
 
 theorem kaon0_decay_weak : channelClass .kaon0 [.pionPlus, .electron, .antineutrino] = .weak := by
@@ -251,15 +252,15 @@ theorem pionPlus_le_light (s : Species) (h : lightFlavored s = true) :
   cases s <;> simp [lightFlavored, Species.mass] at h ⊢
   all_goals
     first
-      | linarith [HadronSubstrate.CompositeMasses.proton_value.1,
-          HadronSubstrate.CompositeMasses.pionPlus_value.2]
-      | linarith [HadronSubstrate.CompositeMasses.neutron_value.1,
-          HadronSubstrate.CompositeMasses.pionPlus_value.2]
-      | linarith [HadronSubstrate.CompositeMasses.kaonPlus_value.1,
-          HadronSubstrate.CompositeMasses.pionPlus_value.2]
-      | (have hk := HadronSubstrate.CompositeMasses.kaon0_mev_value
-         unfold HadronSubstrate.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
-         nlinarith [hk.1, HadronSubstrate.CompositeMasses.pionPlus_value.2])
+      | linarith [HadronConstants.CompositeMasses.proton_value.1,
+          HadronConstants.CompositeMasses.pionPlus_value.2]
+      | linarith [HadronConstants.CompositeMasses.neutron_value.1,
+          HadronConstants.CompositeMasses.pionPlus_value.2]
+      | linarith [HadronConstants.CompositeMasses.kaonPlus_value.1,
+          HadronConstants.CompositeMasses.pionPlus_value.2]
+      | (have hk := HadronConstants.CompositeMasses.kaon0_mev_value
+         unfold HadronConstants.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
+         nlinarith [hk.1, HadronConstants.CompositeMasses.pionPlus_value.2])
 
 /-- **K⁺ is the lightest strange-flavored species.** -/
 theorem kaonPlus_le_strange (s : Species) (h : strangeFlavored s = true) :
@@ -267,9 +268,9 @@ theorem kaonPlus_le_strange (s : Species) (h : strangeFlavored s = true) :
   cases s <;> simp [strangeFlavored, Species.mass] at h ⊢
   all_goals
     first
-      | (have hk := HadronSubstrate.CompositeMasses.kaon0_mev_value
-         unfold HadronSubstrate.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
-         nlinarith [hk.1, HadronSubstrate.CompositeMasses.kaonPlus_value.2])
+      | (have hk := HadronConstants.CompositeMasses.kaon0_mev_value
+         unfold HadronConstants.CompositeMasses.me E8Substrate.SIUnits.electronMassMeV at hk
+         nlinarith [hk.1, HadronConstants.CompositeMasses.kaonPlus_value.2])
 
 /-- **A kept flavor needs a product that carries it.** -/
 theorem flavored_product {p : Species} {ds : List Species} {g : E8Substrate.Generation}
@@ -365,8 +366,8 @@ theorem up_le_products {ds : List Species} {d : Species} (hd : d ∈ ds) :
   · exact List.mem_map.mpr ⟨d, hd, rfl⟩
 
 theorem neutron_beta_allowed : ParticleDecay .neutron [.proton, .electron, .antineutrino] := by
-  have hn := HadronSubstrate.CompositeMasses.neutron_value
-  have hp := HadronSubstrate.CompositeMasses.proton_value
+  have hn := HadronConstants.CompositeMasses.neutron_value
+  have hp := HadronConstants.CompositeMasses.proton_value
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_⟩
   · decide +kernel
   · decide +kernel
@@ -489,4 +490,4 @@ theorem muon_fastest : FastestClass .muon .weak := by
 theorem muon_egamma_weak : channelClass .muon [.electron, .photon] = .weak := by
   decide +kernel
 
-end HadronSubstrate.ChannelClass
+end HadronTransitions.ChannelClass

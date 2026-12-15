@@ -24,7 +24,7 @@ level as a line reserves N lines. This does not fill them: Capacity Partitioning
 by reservation (`occupied_le_reserved`) but does not select the pair's orientation demand.
 `flipPrice` retains the proposed product `rᵢ rⱼ`, motivated by a borrowed moment `1/m` reading;
 its algebraic identities are not a pillar derivation of that product. The drift, service schedule
-and allocation of a multi-line part's orientation record remain open (HadronSubstrate TODO §3;
+and allocation of a multi-line part's orientation record remain open (HadronConstants TODO §2;
 `tools/spin_level_occupancy.py`). A single colour-singlet state needs no separating metadata
 (`singlet_pair_contact`); the physical contact price is still an application input.
 
@@ -98,7 +98,7 @@ theorem quark_antiquark_held_on_nine {H : Type*} [DecidableEq H]
 `PairSpin.flip_units`). A spin-0 pair (`−3` units) is credited, an aligned one (`+1`) pays: the
 signed form, as the atomic contact term is signed in `S₁·S₂` (PMAtoms `Hyperfine`). Within one
 flavor content only flips matter; across contents the credit of the spin-0 pairs does
-(HadronSubstrate `SpinFlip`). -/
+(HadronConstants `SpinFlip`). -/
 noncomputable def unitPrice (states : ℕ) (line rᵢ rⱼ : ℝ) : ℝ := (states : ℝ) * line * rᵢ * rⱼ / 4
 
 /-- **The proposed price of one flip**: reserved lines times the product reading

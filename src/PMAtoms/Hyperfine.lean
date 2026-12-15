@@ -27,7 +27,7 @@ positronium `+0.5%`, hydrogen `−0.11%` with the measured `μ_p`, muonium `−0
 known `α⁵` and anomaly terms). With HadronSubstrate' `μ_p` (core `3`, with the pion cloud `2.716`,
 `MagneticShare`) the 21-cm line inherits that moment's `+7%` / `−3%`.
 
-**Why hadrons differ.** A hadron's binding lines are full (HadronSubstrate `MesonLines`), so the held
+**Why hadrons differ.** A hadron's binding lines are full (HadronConstants `MesonLines`), so the held
 orientation of an aligned pair needs whole lines, not a contact share of one: E8Action
 `PairSubRecord`. The atomic and nuclear (`pn` link) spin terms stay in this sub-line contact form.
 -/

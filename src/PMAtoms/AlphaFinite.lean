@@ -18,6 +18,7 @@ lifetimes; its absolute E8 value is still open.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

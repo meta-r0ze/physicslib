@@ -1,5 +1,5 @@
 import HadronTransitions.KaonWidth
-import HadronSubstrate.MesonMasses
+import HadronConstants.MesonMasses
 import ParticleTransitions.MassiveWidth
 import Mathlib.Tactic
 
@@ -26,9 +26,10 @@ phase space, form factors, and radiative and isospin corrections are open.
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.KaonSemileptonic
 open HadronSubstrate
-open HadronSubstrate.CompositeMasses HadronTransitions.KaonWidth
+open HadronConstants.CompositeMasses HadronTransitions.KaonWidth
 open ParticleAction ParticleTransitions
 
 /-- The mass-squared ratio for the neutral pion in this channel. -/

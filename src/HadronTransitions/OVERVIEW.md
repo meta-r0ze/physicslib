@@ -1,6 +1,6 @@
 # HadronTransitions — overview of checked results
 
-Hadron decays on the masses of [`HadronSubstrate`](../HadronSubstrate/OVERVIEW.md): the neutron, pion and kaon
+Hadron decays on the masses of [`HadronConstants`](../HadronConstants/OVERVIEW.md): the neutron, pion and kaon
 widths and lifetimes, their channels, emission and matrix elements. Open work is in
 [`TODO.md`](TODO.md). Downstream code (`PMAtoms`, `e8p`) imports `HadronTransitions.Values`: decay
 constants, lifetimes and their bounds, the K/π ratio and the neutron margin.
@@ -9,7 +9,7 @@ The decay shape for a persisting composite is `PersistenceMechanics.Execution.Co
 (a composite `before` whose whole is viable until the handoff); the lepton instance is Decay
 `MuonTransition`. The failing pillar is Margin: every composite except the proton has a lighter
 cohort with the same labels, and the lifetime class is the Protocol slot of the first open
-channel (HadronSubstrate `ChannelClass`; HadronSubstrate OVERVIEW, "Which pillar fails first"). The hadron
+channel (`ChannelClass`). The hadron
 decays here are rate calculations; their transition instances are open (TODO).
 
 ## Modules
@@ -32,7 +32,7 @@ comparison.
 | Module | Checked result | Model inputs (E8 choices not yet derived) |
 | --- | --- | --- |
 | `ChargedCurrentRate` | one charged-current normalization, each factor once: `Γ(P → μν(γ)) = G_F² |qV|² f_P² m_P m_μ²(1 − m_μ²/m_P²)²/(8π)·(1 + δ_P)` with ParticleTransfer's dressing `q² = 515/516` and the supplied full radiative correction (`δ_π = 0.0176`, `δ_K = 0.0107`); `pionMuLifetimeSeconds_bounds` `2.61592–2.61602×10⁻⁸ s`, `kaonMuLifetimeSeconds_bounds` `1.99692–1.99700×10⁻⁸ s`, `kaonPionRatioRadiative_bounds` `1.309978–1.309980`; the neutron is on the same normalization (`NeutronContinuum`) | `δ_P` (its short-distance part is `ShortDistanceRunning`'s `R`) |
-| `ChannelMap` | the Map slot of a charged-current channel is `G ^ n` (`currentMap`): `n` records cross, each with the path conductance `G` (`HadronSubstrate.EventPassages`); it is the square of Flavor's readout (`currentMap_readout`), `G²` for a quark and `G` for a lepton (`quark_map`, `lepton_map`); the Cabibbo current `s₁₂²` (`quark_12_map`), the solar current `sin²θ₁₂` (`lepton_12_map`); a same-generation current has Map `1` (`same_generation_map`), which is the muon channel's (`muon_map`) | — |
+| `ChannelMap` | the Map slot of a charged-current channel is `G ^ n` (`currentMap`): `n` records cross, each with the path conductance `G` (`HadronAction.EventPassages`); it is the square of Flavor's readout (`currentMap_readout`), `G²` for a quark and `G` for a lepton (`quark_map`, `lepton_map`); the Cabibbo current `s₁₂²` (`quark_12_map`), the solar current `sin²θ₁₂` (`lepton_12_map`); a same-generation current has Map `1` (`same_generation_map`), which is the muon channel's (`muon_map`) | — |
 | `TauHadronic` | the tau inclusive width split as `Rτ = 3h|Vud|² + 3h|Vus|²(1+δms) + δNP`: `RtauUndressed` 3.599–3.671, `RtauDressed` 3.592–3.6642, `BeUndressed` 0.1771–0.1796, `BeDressed` 0.1771–0.1798, `tauLifetimeUndressedSeconds` 2.890–2.932×10⁻¹³ s, `tauLifetimeDressedSeconds` 2.890–2.936×10⁻¹³ s; both first-row CKM readings are named, neither canonical | `m_s(mτ) ∈ [0.087, 0.109] GeV` (tool output), `c₃ ∈ [0, 92]` (twice the last known dimension-two coefficient), `δNP ∈ [-0.010, 0]`; `h`, `μ*`, `c₅` and the `S_EW` remainder are the `StrongDressing` inputs |
 | `ShortDistanceRunning` | the one-loop photon running of the weak contact from the E8 W scale to the E8 proton, `R = 1 + (3α/4π)(1+2Q̄) ln(m_Z²/m_p²)`: `runningFactor_bounds` `1.021178–1.021180`; the short-distance part of every channel's radiative correction (`δ_π`, `δ_K`, `Δ_R^V`) | matching and finite parts |
 | `KaonPionRatio` | `Γ_K/Γ_π` with `|V_us|²` and `|V_ud|²` on the two widths, common factors cancelling: `1.318922…` (`kaonPionWidthRatio_bounds`), `fK/fπ = 1890/1593 = 70/59` | `fK` count |
@@ -69,6 +69,8 @@ still open.
 
 | Module | Checked result | Model inputs (E8 choices not yet derived) |
 | --- | --- | --- |
+| `Particle` | species masses, conserved-label/lighter-final channels and stability within the supplied catalogue | dynamical channel admission and complete final catalogue |
+| `ChannelClass` | channel classification from flavour/lepton labels and fastest-class statements | coupling/rate law; labels alone do not establish Margin failure |
 | `ParticleChannels` | `ParticleChannel`, `RateStatus`, `totalRate`, `branching`, `totalLifetime`, `modeledLifetime`; concrete π/K inventories with provenance labels (μ/τ rebuilt in ParticleConstants); `K_ℓ3` at E8 leading order (`e8LeadingOrder`); nonleptonic kaon modes blocked on the bound-state matrix element | hadronic matrix elements |
 | `CompositePhaseSpace` | `twoBodyPhaseSpace`, `kaonPionPhase` and its positivity (K⁺→π⁺π⁰ above threshold). |  |
 | `HadronicMatrixElement` | `BoundStateMatrixElement` with supplied `value`; `kaonPionFinal`, `kaonPion`, `kaonPionRate`, `kaonPionRate_eq`, `kaonPionRate_nonneg`; explicit nonperturbative-input interface. |  |

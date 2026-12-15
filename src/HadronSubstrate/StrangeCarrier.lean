@@ -18,7 +18,7 @@ its currency, common tick and mapping to constituent records remain inputs. The 
 an occupation selection theorem.
 -/
 
-namespace HadronConstants.StrangeCarrier
+namespace HadronSubstrate.StrangeCarrier
 
 open Finset
 open E8Substrate.E8Values
@@ -74,4 +74,4 @@ theorem mesonOccupancy_eq_register (line : ℕ) :
   rw [line_register_card]
   rfl
 
-end HadronConstants.StrangeCarrier
+end HadronSubstrate.StrangeCarrier

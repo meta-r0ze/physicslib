@@ -1,4 +1,4 @@
-import HadronConstants.TollGovernor
+import HadronSubstrate.TollGovernor
 import HadronTransitions.BoundStateOverlap
 import HadronSubstrate.Composite
 import ParticleAction.TierLedger
@@ -27,6 +27,7 @@ boundary. The rate factorises into the three pieces the framework already names:
 remaining open piece of item 2.
 -/
 
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.Emission
 open HadronSubstrate
 open HadronTransitions.BoundStateOverlap
@@ -40,26 +41,26 @@ def emissionOverlap {ι : Type*} [Fintype ι] (ψ φ : Wavefunction ι) : ℂ :=
 phase space. -/
 noncomputable def emissionWidth {ι : Type*} [Fintype ι] (ψ φ : Wavefunction ι)
     (phase : ℝ) : ℝ :=
-  HadronConstants.TollGovernor.emissionWeight * Complex.normSq (emissionOverlap ψ φ) * phase
+  HadronSubstrate.TollGovernor.emissionWeight * Complex.normSq (emissionOverlap ψ φ) * phase
 
 theorem emissionWidth_eq {ι : Type*} [Fintype ι] (ψ φ : Wavefunction ι) (phase : ℝ) :
     emissionWidth ψ φ phase =
-      HadronConstants.TollGovernor.emissionWeight * Complex.normSq (overlap ψ φ) * phase := rfl
+      HadronSubstrate.TollGovernor.emissionWeight * Complex.normSq (overlap ψ φ) * phase := rfl
 
 theorem emissionWidth_nonneg {ι : Type*} [Fintype ι] (ψ φ : Wavefunction ι) {phase : ℝ}
     (hphase : 0 ≤ phase) : 0 ≤ emissionWidth ψ φ phase := by
   unfold emissionWidth emissionOverlap
   exact mul_nonneg
-    (mul_nonneg HadronConstants.TollGovernor.emissionWeight_pos.le (Complex.normSq_nonneg _)) hphase
+    (mul_nonneg HadronSubstrate.TollGovernor.emissionWeight_pos.le (Complex.normSq_nonneg _)) hphase
 
 /-- **The composite decay is the general rate form.** `Γ = |T|²·phaseSpace` with the operator
 `T = √emissionWeight · overlap`. -/
 theorem emissionWidth_eq_partialWidth {ι : Type*} [Fintype ι] (ψ φ : Wavefunction ι) (phase : ℝ) :
     emissionWidth ψ φ phase =
-      Complex.normSq ((Real.sqrt HadronConstants.TollGovernor.emissionWeight : ℂ) * emissionOverlap ψ φ) *
+      Complex.normSq ((Real.sqrt HadronSubstrate.TollGovernor.emissionWeight : ℂ) * emissionOverlap ψ φ) *
         phase := by
   unfold emissionWidth
   rw [Complex.normSq_mul, Complex.normSq_ofReal,
-    Real.mul_self_sqrt HadronConstants.TollGovernor.emissionWeight_pos.le]
+    Real.mul_self_sqrt HadronSubstrate.TollGovernor.emissionWeight_pos.le]
 
 end HadronTransitions.Emission

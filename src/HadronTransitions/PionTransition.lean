@@ -1,6 +1,6 @@
 import PersistenceMechanics.Execution.TransitionExecution
-import HadronSubstrate.MesonLines
-import HadronSubstrate.ChannelClass
+import HadronConstants.MesonLines
+import HadronTransitions.ChannelClass
 import ParticleTransitions.MuonTransition
 
 /-!
@@ -8,7 +8,7 @@ import ParticleTransitions.MuonTransition
 
 The same shape as the muon (Decay `MuonTransition`) and the neutron (`NeutronTransition`):
 
-* `before`: the π⁰ composite, two lines whose binding fits their slack (HadronSubstrate `MesonLines`,
+* `before`: the π⁰ composite, two lines whose binding fits their slack (HadronConstants `MesonLines`,
   `pion0_binding_holds`; `RowRecord.linesComposite` with capacity `0`);
 * products: the electron and the positron, light records at the physical tick;
 * `carry`: each product starts at its own start.
@@ -17,8 +17,8 @@ The same shape as the muon (Decay `MuonTransition`) and the neutron (`NeutronTra
 whole viable until the handoff and both leptons within one line, the transition holds.
 
 **Which pillar fails.** The whole's Margin (`MuonTransition.open_channel_not_persists`). The channel is
-allowed (`HadronSubstrate.ChannelClass.pion0_ee_allowed`) and electromagnetic
-(`HadronSubstrate.ChannelClass.pion0_ee_em`). The dominant π⁰ channel, γγ, needs the photon as a record
+allowed (`HadronTransitions.ChannelClass.pion0_ee_allowed`) and electromagnetic
+(`HadronTransitions.ChannelClass.pion0_ee_em`). The dominant π⁰ channel, γγ, needs the photon as a record
 (HadronTransitions TODO, "First open channel"); this one has stable products only.
 
 π⁺ → e⁺ν (`pionPlusTransition_holds`): the π⁺ composite (two lines and one binding line,
@@ -28,6 +28,7 @@ that decays in turn (TODO: decay chains).
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.PionTransition
 open PersistenceMechanics PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
 open E8Action E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord
@@ -43,8 +44,8 @@ def pion0Transition {Q : Type*} (q : Fin 2 → LightParams) (b : Q)
     (w : PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol)
     (leptons : Fin 2 → LightParams) (n : ℕ) :
     PersistenceMechanics.Execution.CompositeTransition ℝ UnitaryProtocol Q 2 (Fin 2) 2 where
-  before := ParticleConstants.RowRecord.linesComposite (n := 1) q b w HadronSubstrate.MesonLines.pion0Overhead
-    HadronSubstrate.MesonLines.pion0Overhead_nonneg 0
+  before := ParticleConstants.RowRecord.linesComposite (n := 1) q b w HadronConstants.MesonLines.pion0Overhead
+    HadronConstants.MesonLines.pion0Overhead_nonneg 0
   products := pion0Products leptons
   handoff := n
   carry := fun _ j => (pion0Products leptons j).start
@@ -54,11 +55,11 @@ theorem pion0Transition_holds {Q : Type*} [ProtocolReading Q] (q : Fin 2 → Lig
     (w : PersistenceMechanics.Execution.AdmittedExecution ℝ UnitaryProtocol)
     (leptons : Fin 2 → LightParams) (n : ℕ)
     (hb : ProtocolReading.Coherent b)
-    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ HadronSubstrate.MesonLines.pion0Beta * (E8Substrate.E8Values.Delta : ℝ))
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m ≤ HadronConstants.MesonLines.pion0Beta * (E8Substrate.E8Values.Delta : ℝ))
     (hw : w.ViableUntil n)
     (hl : ∀ j, lightEnergy (leptons j).ε (leptons j).m ≤ Real.pi * (E8Substrate.E8Values.Delta : ℝ)) :
     (pion0Transition q b w leptons n).Holds := by
-  have hparts := (HadronSubstrate.MesonLines.pion0_binding_holds q b w hb hq).1
+  have hparts := (HadronConstants.MesonLines.pion0_binding_holds q b w hb hq).1
   refine ⟨⟨fun i => ((pion0Transition q b w leptons n).before.part i).viableUntil_of_persists
       (hparts i) n, hw⟩, fun j => ?_⟩
   exact E8Action.Execution.RestExecution.restExecution_persists _
@@ -79,7 +80,7 @@ def pionPlusTransition {Q : Type*} (q : Fin 2 → LightParams) (b : Q)
     (leptons : Fin 2 → LightParams) (n : ℕ) :
     PersistenceMechanics.Execution.CompositeTransition ℝ UnitaryProtocol Q 2 (Fin 2) 2 where
   before := ParticleConstants.RowRecord.linesComposite (n := 1) q b w
-    HadronSubstrate.MesonLines.pionPlusOverhead HadronSubstrate.MesonLines.pionPlusOverhead_nonneg Real.pi
+    HadronConstants.MesonLines.pionPlusOverhead HadronConstants.MesonLines.pionPlusOverhead_nonneg Real.pi
   products := pionPlusProducts leptons
   handoff := n
   carry := fun _ j => (pionPlusProducts leptons j).start
@@ -93,7 +94,7 @@ theorem pionPlusTransition_holds {Q : Type*} [ProtocolReading Q] (q : Fin 2 → 
     (hw : w.ViableUntil n)
     (hl : ∀ j, lightEnergy (leptons j).ε (leptons j).m ≤ Real.pi * (E8Substrate.E8Values.Delta : ℝ)) :
     (pionPlusTransition q b w leptons n).Holds := by
-  have hparts := (HadronSubstrate.MesonLines.pionPlus_binding_holds q b w hb hq).1
+  have hparts := (HadronConstants.MesonLines.pionPlus_binding_holds q b w hb hq).1
   refine ⟨⟨fun i => ((pionPlusTransition q b w leptons n).before.part i).viableUntil_of_persists
       (hparts i) n, hw⟩, fun j => ?_⟩
   exact E8Action.Execution.RestExecution.restExecution_persists _

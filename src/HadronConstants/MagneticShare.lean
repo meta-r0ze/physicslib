@@ -1,6 +1,6 @@
-import HadronConstants.AxialCount
-import HadronConstants.Units
-import HadronSubstrate.CompositeMasses
+import HadronSubstrate.AxialCount
+import HadronSubstrate.Units
+import HadronConstants.CompositeMasses
 import PersistenceMechanics.CapacityPartitioning
 
 /-!
@@ -32,8 +32,9 @@ current alone (each part at its own mode energy, the bag reading) gives `1.83` a
 -/
 
 noncomputable section
-namespace HadronSubstrate.MagneticShare
-open HadronConstants.AxialCount
+open HadronSubstrate
+namespace HadronConstants.MagneticShare
+open HadronSubstrate.AxialCount
 
 /-- The one-carrier magnetic operator `Q σ_z`, diagonal in the carrier state. -/
 def magSigma (o i : ℕ) : ℚ :=
@@ -85,14 +86,14 @@ theorem coreMoment_neutron :
 plus the closed line-part cost `(σ/2)α⁻¹` (`HadronForm.lineCost`). In `m_e`. -/
 def strangeShare : ℝ :=
   (CompositeMasses.proton + CompositeMasses.neutron) / 6 +
-    HadronConstants.Units.strangeStep
+    HadronSubstrate.Units.strangeStep
 
 /-- The Λ's core moment in nuclear magnetons: the strange carrier, charge `−1/3`, read at its
 share. -/
 def lambdaCore : ℝ := -(1 / 3) * (CompositeMasses.proton / strangeShare)
 
 theorem strangeShare_bounds : (955.0627 : ℝ) < strangeShare ∧ strangeShare < 955.0628 := by
-  unfold strangeShare HadronConstants.Units.strangeStep
+  unfold strangeShare HadronSubstrate.Units.strangeStep
   rw [E8Substrate.E8Values.sigma_eq]
   have hp := CompositeMasses.proton_value
   have hn := CompositeMasses.neutron_value
@@ -138,4 +139,4 @@ theorem omegaCore_eq_three_lambda : omegaCore = 3 * lambdaCore := by
   unfold omegaCore lambdaCore
   ring
 
-end HadronSubstrate.MagneticShare
+end HadronConstants.MagneticShare

@@ -31,9 +31,11 @@ src/ParticleAction.lean + src/ParticleAction/
 src/ParticleConstants.lean  + src/ParticleConstants/
 src/ParticleTransfer.lean            + src/ParticleTransfer/
 src/ParticleTransitions.lean + src/ParticleTransitions/
-src/HadronConstants.lean   + src/HadronConstants/
-src/HadronSubstrate.lean           + src/HadronSubstrate/
-src/HadronTransitions.lean      + src/HadronTransitions/
+src/HadronSubstrate.lean       + src/HadronSubstrate/
+src/HadronAction.lean          + src/HadronAction/
+src/HadronConstants.lean       + src/HadronConstants/
+src/HadronTransitions.lean     + src/HadronTransitions/
+src/HadronTransfer.lean        + src/HadronTransfer/
 src/PMAtoms.lean             + src/PMAtoms/
 src/PMCosmology.lean         + src/PMCosmology/
 
@@ -107,7 +109,7 @@ Three groups (`src/AuditDependencies.lean` enforces them):
 | --- | --- | --- |
 | Foundation | PersistenceMechanics, E8Substrate, E8Action with `E8Action.Machine`, E8Constants, E8Transfer | Only earlier Foundation libraries |
 | Particles | the rest of ParticleSubstrate (transport), ParticleAction, ParticleConstants, ParticleTransitions, ParticleTransfer | Foundation and each other. An import against the default order is a back-edge: list it in the audit's `backEdges` and in the importing library's OVERVIEW |
-| Composites | HadronConstants, HadronSubstrate, HadronTransitions, PMAtoms, PMCosmology | Everything earlier, one way |
+| Composites | HadronSubstrate, HadronAction, HadronConstants, HadronTransitions, HadronTransfer, PMAtoms, PMCosmology | Everything earlier, one way |
 
 A fast static check of this order at library level: `python3 tools/library_level_check.py` (expect
 `upward edges: 0`). The Lean audit is `src/AuditDependencies.lean`.
@@ -131,9 +133,11 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Fermion masses (Tier Ladder rows) | ParticleConstants | `RowTemplate.row`, `Values` (`muon`, `tau`, quark ratios). The only mass definition. |
 | Decay widths and lifetimes, decay transitions | ParticleTransitions | `Values`, `MuonDecay`, `MuonTransition` |
 | Generation change, CKM/mixing | ParticleTransfer | `CKM`, `FlavorCurrent`, `Values` |
-| Per-line and per-part hadron constants | HadronConstants | `Units` (`line`, `upkeep`, `strangeStep`, `inverseD`), `AxialCount`, `SpinFlavor`, `SingletReference`, `TollGovernor`, `StrangeCarrier`, `StrongDressing` |
-| Composite masses, nucleon interface | HadronSubstrate | `CompositeMasses`, `NucleonInterface`, `Particle.mass`, `Values` |
-| Hadron decays (neutron, pion, kaon widths and lifetimes) | HadronTransitions | `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
+| Composites, counts and per-line hadron constants | HadronSubstrate | `Composite`, `Nucleon`, `Occupancy`, `CausalCone`, `Units` (`line`, `upkeep`, `strangeStep`, `inverseD`), `AxialCount`, `SpinFlavor`, `SingletReference`, `TollGovernor`, `StrangeCarrier`, `ChannelShares` |
+| The composite's execution: switches and hold, closed hold, nucleon interface, event passages | HadronAction | `HadronForm`, `ClosedHold`, `NucleonInterface`, `EventPassages` |
+| Composite masses and spectrum | HadronConstants | `CompositeMasses`, `HadronTemplate`, `NucleonLedger`, `SpinFlip`, `StrongDressing`, `Values` |
+| Hadron decays (species ledger, channel class, neutron, pion, kaon widths and lifetimes) | HadronTransitions | `Particle.mass`, `ChannelClass`, `NeutronContinuum`, `ChargedCurrentRate`, `Values` |
+| Transfer between hadrons (none yet) | HadronTransfer | — |
 | Nuclei, atoms, system ladder | PMAtoms | `System`, `SystemTower`, `Values` |
 | Cosmology readouts | PMCosmology | `Scaling`, `Thermodynamics` |
 | Experimental values and comparisons | `tools/e8p` | never in `src/` |

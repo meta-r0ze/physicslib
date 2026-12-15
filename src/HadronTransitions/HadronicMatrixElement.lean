@@ -1,5 +1,5 @@
 import ParticleConstants.Values
-import HadronSubstrate.MesonMasses
+import HadronConstants.MesonMasses
 import HadronTransitions.CompositePhaseSpace
 import HadronSubstrate.Composite
 import ParticleAction.TierLedger
@@ -15,12 +15,13 @@ is proved, but the value itself is not derived here.
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.HadronicMatrixElement
 open HadronSubstrate
 open ParticleAction
 
 open HadronTransitions.CompositePhaseSpace
-open HadronSubstrate.CompositeMasses
+open HadronConstants.CompositeMasses
 open ParticleConstants.Values
 
 /-- `K⁺ → π⁺ π⁰` as a composite cohort. -/

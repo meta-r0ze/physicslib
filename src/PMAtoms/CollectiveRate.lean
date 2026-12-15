@@ -14,6 +14,7 @@ the channel barrier to a hazard and then to `Rates.meanLife` and `PersistsOn`.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open PersistenceMechanics HadronSubstrate
 

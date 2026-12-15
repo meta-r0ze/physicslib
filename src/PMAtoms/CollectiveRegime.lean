@@ -12,6 +12,7 @@ collective channels: shape configurations and fission/alpha exits.  A channel
 persists only if no allowed channel lowers the collective mass.
 -/
 
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

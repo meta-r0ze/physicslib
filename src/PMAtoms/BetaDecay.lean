@@ -27,6 +27,7 @@ not insert measured half-lives.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

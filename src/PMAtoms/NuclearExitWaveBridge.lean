@@ -11,6 +11,7 @@ No numerical lifetime is asserted here.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

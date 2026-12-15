@@ -1,6 +1,6 @@
-import HadronSubstrate.CompositeMasses
-import HadronConstants.Units
-import HadronConstants.ChannelShares
+import HadronConstants.CompositeMasses
+import HadronSubstrate.Units
+import HadronSubstrate.ChannelShares
 
 /-!
 # Six proposed composite rests in one coefficient structure
@@ -15,9 +15,10 @@ with `Toll = E8Substrate.tollTerm baseline` and `Margin = E8Substrate.marginTerm
 -/
 
 noncomputable section
-namespace HadronSubstrate.HadronRest
+open HadronSubstrate
+namespace HadronConstants.HadronRest
 open E8Substrate.E8Values
-open HadronConstants.Units
+open HadronSubstrate.Units
 
 /-- Coefficients of a proposed residual in the substrate's currency. Field names do not
 establish a six-pillar execution or locate the physical owner of the work. -/
@@ -44,11 +45,11 @@ def neutronSymmetry : ℝ := (sigma : ℝ) / 2
 def pionTopologicalRest : ℝ := -((chi : ℝ) * (sigma : ℝ))
 
 /-- Chiral leak: one unit share over the 14 type-preserving quark channels. -/
-def chiralLeak : ℝ := HadronConstants.ChannelShares.unitShare
+def chiralLeak : ℝ := HadronSubstrate.ChannelShares.unitShare
 
 theorem chiralLeak_eq : chiralLeak = 1 / ((nu : ℝ) - (chi : ℝ)) := by
-  unfold chiralLeak HadronConstants.ChannelShares.unitShare
-  rw [HadronConstants.ChannelShares.quarkChannels_eq]
+  unfold chiralLeak HadronSubstrate.ChannelShares.unitShare
+  rw [HadronSubstrate.ChannelShares.quarkChannels_eq]
 
 /-- Pion's `σ` symmetry share. -/
 def pionSymmetryShare : ℝ := (sigma : ℝ)
@@ -64,16 +65,16 @@ def kaonDSigmaShare : ℝ := (D : ℝ) * (sigma : ℝ)
 
 /-- Kaon's double chiral leak: `−χ` half-turn shares over the quark channels. -/
 def kaonDoubleLeak : ℝ :=
-  -(chi : ℝ) * HadronConstants.ChannelShares.halfTurnShare
+  -(chi : ℝ) * HadronSubstrate.ChannelShares.halfTurnShare
 
 theorem kaonDoubleLeak_eq : kaonDoubleLeak = -2 * Real.pi / ((nu : ℝ) - (chi : ℝ)) := by
-  unfold kaonDoubleLeak HadronConstants.ChannelShares.halfTurnShare
-  rw [HadronConstants.ChannelShares.quarkChannels_eq, chi_eq]
+  unfold kaonDoubleLeak HadronSubstrate.ChannelShares.halfTurnShare
+  rw [HadronSubstrate.ChannelShares.quarkChannels_eq, chi_eq]
   ring
 
 theorem kaonDoubleLeak_eq_s12 :
     kaonDoubleLeak = -(chi : ℝ) * ParticleTransfer.CKM.s12 := by
-  rw [kaonDoubleLeak, HadronConstants.ChannelShares.halfTurnShare_eq_s12]
+  rw [kaonDoubleLeak, HadronSubstrate.ChannelShares.halfTurnShare_eq_s12]
 
 /-- Charged kaon's `Dπ` term. -/
 def kaonDPiShare : ℝ := (D : ℝ) * Real.pi
@@ -171,4 +172,4 @@ theorem restKaonPlus_value :
   ring
 
 
-end HadronSubstrate.HadronRest
+end HadronConstants.HadronRest

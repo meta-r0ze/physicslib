@@ -11,6 +11,7 @@ fragment (`Z=50`, `N=82`), the double E8 closure, plus its complement.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

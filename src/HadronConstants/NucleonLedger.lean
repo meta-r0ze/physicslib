@@ -1,10 +1,10 @@
-import HadronSubstrate.ClosedHold
-import HadronConstants.SingletReference
-import HadronSubstrate.NucleonInterface
+import HadronAction.ClosedHold
+import HadronSubstrate.SingletReference
+import HadronAction.NucleonInterface
 import E8Substrate.PillarValues
 import ParticleConstants.LightPair
 import E8Action.PairSubRecord
-import HadronConstants.Units
+import HadronSubstrate.Units
 
 /-!
 # The nucleon ledger by the three nested systems
@@ -18,7 +18,7 @@ nucleon ledger as one term per system row and proves the sum is `CompositeMasses
 | 1. Capacity Partitioning | `hold = Δ²` | `hold_eq_held` (`ClosedHold.closed_hold_card`: FC's tier-2 held area cone); 3 part lines + 11 binding lines (`MesonLines.nucleon_binding_lines`) |
 | 1. Capacity Partitioning | `binding`: Toll legs and Margin, the binding's overhead | named; the muon's are the same pillars (FC `RowRecord.muonBinding_eq`) |
 | 2. Reversible Encoding | `reference = −1/D`, `covering = −πD` | `reference_eq_share` (`SingletReference`), `covering_eq_pair` (FC `LightPair.pairCovering`) |
-| 3. Impedance Matching | `boundary`: proton `−α(D + 1/D)`, neutron `σ/2` | named (coefficient open, HadronSubstrate TODO §1) |
+| 3. Impedance Matching | `boundary`: proton `−α(D + 1/D)`, neutron `σ/2` | named (coefficient open, HadronConstants TODO §3) |
 
 `ledger_proton`, `ledger_neutron`: the four parts sum to the certified ledgers.
 `neutron_minus_proton_systems`: n − p lives only in the boundary and binding rows; the hold, the
@@ -36,7 +36,7 @@ This ledger has no separately labelled whole term. That bookkeeping does not pro
 has zero demand: `CompositeExecution.whole` is an independent supplied admitted execution.
 `HandoffUpdate.closed` is a split-weight identity, not the missing six-pillar instance.
 
-The boundary row read as content and electromagnetism (a reading under test, HadronSubstrate TODO §1):
+The boundary row read as content and electromagnetism (a reading under test, HadronConstants TODO §3):
 the neutron's `σ/2` is `D − (σ − χ)/χ` at the E8 values (`neutron_boundary_split`), one more `d`
 (`dContent`, `2.044` MeV) less the proton's leading self-energy (`protonSelfEnergyCount`, `0.766`
 MeV). The charged pion's self-energy count is `σ + D = 9` (`pionSelfEnergyCount_eq`, `4.599` MeV;
@@ -44,12 +44,13 @@ lattice `4.60(20)`).
 -/
 
 noncomputable section
-namespace HadronSubstrate.NucleonLedger
+open HadronSubstrate HadronAction
+namespace HadronConstants.NucleonLedger
 open E8Substrate.E8Values
-open HadronConstants.Units
+open HadronSubstrate.Units
 
 /-- System 1, Capacity Partitioning: the closed hold, `Δ²` events. -/
-def hold : ℝ := (NucleonBase.causalCone : ℝ)
+def hold : ℝ := (CausalCone.causalCone : ℝ)
 
 /-- System 2, Reversible Encoding: the singlet reference share. -/
 def reference : ℝ := inverseD
@@ -106,7 +107,7 @@ theorem hold_eq_held (shape : E8Substrate.PersistenceCounts.CausalCones.Shape) :
 
 /-- The hold is `Δ²`. -/
 theorem hold_eq_sq : hold = (Delta : ℝ) ^ 2 := by
-  rw [hold, NucleonBase.causalCone_eq_sq, Nat.cast_pow]
+  rw [hold, CausalCone.causalCone_eq_sq, Nat.cast_pow]
 
 /-- The reference is the singlet's share of one colour reference cell. -/
 theorem reference_eq_share (r : E8Constants.General.ReferenceCapacity.Grid) (f : Fin D → ℝ)
@@ -114,7 +115,7 @@ theorem reference_eq_share (r : E8Constants.General.ReferenceCapacity.Grid) (f :
     (htot : ∑ i, f i = (ParticleConstants.Localization.unitEventCost).value
       ((Finset.univ : Finset (Fin D)).biUnion fun _ => {r}))
     (i : Fin D) : reference = -f i :=
-  ((HadronConstants.SingletReference.singlet_reference_share r f hsym htot i).2).symm
+  ((HadronSubstrate.SingletReference.singlet_reference_share r f hsym htot i).2).symm
 
 /-- The nucleon base with its `−1/D` read as the singlet reference share. -/
 theorem base_eq_share :
@@ -124,7 +125,7 @@ theorem base_eq_share :
 
 /-- The covering is the light pair's covering `2πχ`, saved. -/
 theorem covering_eq_pair : covering = -ParticleConstants.LightPair.pairCovering := by
-  rw [covering, NucleonBase.base_residual_pair_covering]
+  rw [covering, HadronForm.base_residual_pair_covering]
 
 /-! ## The covering is booked in the pair and saved in the whole -/
 
@@ -188,7 +189,7 @@ theorem neutron_minus_proton_systems :
 
 /-! ## The boundary row as content and electromagnetism (reading under test)
 
-HadronSubstrate TODO §1, "Lead: the boundary row is electromagnetism plus content". Compared with lattice
+HadronConstants TODO §3, "Lead: the boundary row is electromagnetism plus content". Compared with lattice
 QCD+QED, not derived: n − p is one more `d` (content) less the proton's electromagnetic
 self-energy; π⁺ − π⁰ is almost all electromagnetic. -/
 
@@ -273,4 +274,4 @@ theorem deltaLedger_bounds :
   rw [deltaLedger_proton]
   constructor <;> nlinarith
 
-end HadronSubstrate.NucleonLedger
+end HadronConstants.NucleonLedger

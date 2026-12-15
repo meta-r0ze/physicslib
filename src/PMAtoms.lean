@@ -1,4 +1,6 @@
 import HadronSubstrate
+import HadronAction
+import HadronConstants
 import HadronTransitions
 import PMAtoms.Invariants
 import PMAtoms.E8AtomValues

@@ -1,8 +1,8 @@
-import HadronSubstrate.CompositeMasses
-import HadronSubstrate.MesonMasses
-import HadronConstants.TollGovernor
-import HadronSubstrate.HadronForm
-import HadronSubstrate.MagneticShare
+import HadronConstants.CompositeMasses
+import HadronConstants.MesonMasses
+import HadronSubstrate.TollGovernor
+import HadronConstants.HadronTemplate
+import HadronConstants.MagneticShare
 
 /-!
 # HadronSubstrate canonical values
@@ -20,14 +20,15 @@ Single import for the hadron-level values (masses, radius, emission weight) that
   read at the whole's share, `MagneticShare`).
 -/
 
-namespace HadronSubstrate.Values
+open HadronSubstrate HadronAction
+namespace HadronConstants.Values
 
-export HadronSubstrate.CompositeMasses
+export HadronConstants.CompositeMasses
   (proton neutron proton_value neutron_value protonRadius_value
     pion0 pionPlus kaon0 kaonPlus pion0_value pionPlus_value kaonPlus_value pion0_mev_value
     pionPlus_mev_value kaon0_mev_value kaonPlus_mev_value)
-export HadronConstants.TollGovernor (emissionWeight emissionWeight_pos governorPerSlot)
-export HadronSubstrate.HadronForm (lambda0_template_mev)
-export HadronSubstrate.MagneticShare (lambdaCore omegaCore lambdaCore_bounds omegaCore_bounds)
+export HadronSubstrate.TollGovernor (emissionWeight emissionWeight_pos governorPerSlot)
+export HadronConstants.HadronTemplate (lambda0_template_mev)
+export HadronConstants.MagneticShare (lambdaCore omegaCore lambdaCore_bounds omegaCore_bounds)
 
-end HadronSubstrate.Values
+end HadronConstants.Values

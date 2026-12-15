@@ -16,6 +16,7 @@ This is only a scale test: it has no fissility/Q dependence yet.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

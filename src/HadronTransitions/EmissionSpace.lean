@@ -42,6 +42,7 @@ one-cycle cone; the cone here is one spatial direction (`causal_cone_card`), so 
 the carrier's `σ` directions probably needs the cone in more than one direction.
 -/
 
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.EmissionSpace
 open HadronSubstrate
 open Finset E8Substrate.E8Values

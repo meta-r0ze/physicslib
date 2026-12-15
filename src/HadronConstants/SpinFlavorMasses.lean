@@ -1,4 +1,4 @@
-import HadronSubstrate.CompositeMasses
+import HadronConstants.CompositeMasses
 import ParticleConstants.Values
 import Mathlib.Tactic
 
@@ -10,7 +10,7 @@ The two mass comparisons split from the spin-flavor coefficients: the neutron li
 -/
 
 noncomputable section
-namespace HadronSubstrate.SpinFlavorMasses
+namespace HadronConstants.SpinFlavorMasses
 
 /-- **The neutron lies above `p + e`** (`m_n − m_p − m_e > 0`, `m_e` units). -/
 theorem neutron_margin_pos : 1 < CompositeMasses.neutron - CompositeMasses.proton := by
@@ -25,4 +25,4 @@ theorem pion_margin_pos :
   have hμ := ParticleConstants.Values.muon_value
   linarith [hπ.1, hμ.2]
 
-end HadronSubstrate.SpinFlavorMasses
+end HadronConstants.SpinFlavorMasses

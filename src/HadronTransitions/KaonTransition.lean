@@ -1,19 +1,20 @@
 import PersistenceMechanics.Execution.TransitionExecution
-import HadronSubstrate.MesonLines
-import HadronSubstrate.ChannelClass
+import HadronConstants.MesonLines
+import HadronTransitions.ChannelClass
 import ParticleTransitions.MuonTransition
 
 /-!
 # K⁺ → e⁺ν as a transition between admitted executions
 
 The same shape as π⁺ → e⁺ν (`PionTransition`): `before` the K⁺ composite (seven lines and one
-binding line, HadronSubstrate `MesonLines.kaonPlus_binding_holds`), products the positron and the neutrino.
+binding line, HadronConstants `MesonLines.kaonPlus_binding_holds`), products the positron and the neutrino.
 `kaonPlusTransition_holds`. The failing pillar is the whole's Margin; the channel is allowed and weak
-(`HadronSubstrate.ChannelClass.kaonPlus_enu_allowed`, `kaonPlus_enu_weak`). The dominant channels
+(`HadronTransitions.ChannelClass.kaonPlus_enu_allowed`, `kaonPlus_enu_weak`). The dominant channels
 (μ⁺ν, π⁺π⁰) have products that decay in turn (TODO: decay chains).
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.KaonTransition
 open PersistenceMechanics PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
 open E8Action E8Action.Execution PersistenceMechanics.Execution E8Action.Execution.MovingRecord
@@ -30,7 +31,7 @@ def kaonPlusTransition {Q : Type*} (q : Fin 7 → LightParams) (b : Q)
     (leptons : Fin 2 → LightParams) (n : ℕ) :
     PersistenceMechanics.Execution.CompositeTransition ℝ UnitaryProtocol Q 7 (Fin 7) 2 where
   before := ParticleConstants.RowRecord.linesComposite (n := 6) q b w
-    HadronSubstrate.MesonLines.kaonPlusOverhead HadronSubstrate.MesonLines.kaonPlusOverhead_nonneg Real.pi
+    HadronConstants.MesonLines.kaonPlusOverhead HadronConstants.MesonLines.kaonPlusOverhead_nonneg Real.pi
   products := kaonPlusProducts leptons
   handoff := n
   carry := fun _ j => (kaonPlusProducts leptons j).start
@@ -44,7 +45,7 @@ theorem kaonPlusTransition_holds {Q : Type*} [ProtocolReading Q] (q : Fin 7 → 
     (hw : w.ViableUntil n)
     (hl : ∀ j, lightEnergy (leptons j).ε (leptons j).m ≤ Real.pi * (E8Substrate.E8Values.Delta : ℝ)) :
     (kaonPlusTransition q b w leptons n).Holds := by
-  have hparts := (HadronSubstrate.MesonLines.kaonPlus_binding_holds q b w hb hq).1
+  have hparts := (HadronConstants.MesonLines.kaonPlus_binding_holds q b w hb hq).1
   refine ⟨⟨fun i => ((kaonPlusTransition q b w leptons n).before.part i).viableUntil_of_persists
       (hparts i) n, hw⟩, fun j => ?_⟩
   exact E8Action.Execution.RestExecution.restExecution_persists _

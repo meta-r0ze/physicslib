@@ -30,6 +30,7 @@ convention the residuals are the emission counts behind `f_π` (`1890`) and `f_K
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.ChargedCurrentRate
 open HadronSubstrate
 open ParticleAction

@@ -1,7 +1,7 @@
 import PMAtoms.Shells
 import PMAtoms.Nucleus
 import PMAtoms.Hydrogen
-import HadronSubstrate.CompositeMasses
+import HadronConstants.CompositeMasses
 import Mathlib.Data.Finset.Basic
 import Mathlib.Tactic
 
@@ -127,8 +127,8 @@ theorem neutral_net_zero (a : AtomSystem) (h : a.neutral) : a.netCharge = 0 := b
 
 /-- Combined mass in `m_e` units: nucleons + electrons + cloud binding/c². -/
 def massME (a : AtomSystem) : ℝ :=
-  (a.nucleus.Z : ℝ) * HadronSubstrate.CompositeMasses.proton +
-    (a.nucleus.N : ℝ) * HadronSubstrate.CompositeMasses.neutron +
+  (a.nucleus.Z : ℝ) * HadronConstants.CompositeMasses.proton +
+    (a.nucleus.N : ℝ) * HadronConstants.CompositeMasses.neutron +
     (a.electrons : ℝ) + a.cloud.massCorrectionME
 
 end AtomSystem

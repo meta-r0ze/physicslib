@@ -1,8 +1,9 @@
-import HadronSubstrate.HadronForm
-import HadronSubstrate.NucleonLedger
+import HadronAction.HadronForm
+import HadronConstants.HadronTemplate
+import HadronConstants.NucleonLedger
 import E8Action.PairSubRecord
-import HadronSubstrate.MagneticShare
-import HadronConstants.Units
+import HadronConstants.MagneticShare
+import HadronSubstrate.Units
 
 /-!
 # The light hadron spectrum from the pair spin price
@@ -44,11 +45,12 @@ from it sit 2–3% low (from ρ instead, K* is `+0.1%`).
 -/
 
 noncomputable section
-namespace HadronSubstrate.SpinFlip
+open HadronSubstrate HadronAction
+namespace HadronConstants.SpinFlip
 open E8Action.PairSubRecord
-open HadronSubstrate.NucleonLedger
+open HadronConstants.NucleonLedger
 open HadronForm
-open HadronConstants.Units
+open HadronSubstrate.Units
 
 /-- The light part, `(m_p + m_n)/6`. -/
 def lightPart : ℝ := (CompositeMasses.proton + CompositeMasses.neutron) / 6
@@ -101,14 +103,14 @@ inherits those rows. In particular, Lambda and the nucleon need not have the
 same content, electromagnetic boundary response or binding overhead.
 The short bounds below certify this first test without adding a Lambda mass
 definition or selecting a correction from measured masses. The independent
-uds reference/boundary/binding execution remains open (HadronSubstrate TODO).
+uds reference/boundary/binding execution remains open (HadronConstants TODO).
 -/
 
 /-- The spin-cancelled account retains the mean nucleon rest, not zero rest. -/
 theorem lambda_template_rest :
     baryon (-3) 0 0 1 = HadronForm.template Composite.lambda0 +
       (HadronRest.restProton.value + HadronRest.restNeutron.value) / 2 := by
-  rw [lambda_eq, HadronForm.lambda0_template, HadronRest.restProton_value,
+  rw [lambda_eq, HadronTemplate.lambda0_template, HadronRest.restProton_value,
     HadronRest.restNeutron_value]
   unfold nucleon strangeStep CompositeMasses.proton CompositeMasses.neutron
     CompositeMasses.base inverseD HadronRest.protonChargeLoad HadronRest.neutronSymmetry
@@ -120,7 +122,7 @@ theorem lambda_rest_systems :
       NucleonLedger.reference +
       (NucleonLedger.boundary .proton + NucleonLedger.boundary .neutron) / 2 +
       (NucleonLedger.binding .proton + NucleonLedger.binding .neutron) / 2 := by
-  rw [lambda_eq, HadronForm.lambda0_template]
+  rw [lambda_eq, HadronTemplate.lambda0_template]
   unfold nucleon strangeStep
   rw [← NucleonLedger.ledger_proton, ← NucleonLedger.ledger_neutron]
   simp only [NucleonLedger.ledger, NucleonLedger.hold_eq_sq, NucleonLedger.covering]
@@ -144,7 +146,7 @@ theorem lambda_inherited_rest_mev :
       (baryon (-3) 0 0 1 - HadronForm.template Composite.lambda0) * CompositeMasses.me ∧
     (baryon (-3) 0 0 1 - HadronForm.template Composite.lambda0) * CompositeMasses.me < 0.50312 := by
   have h := lambda_from_nucleon_mev
-  have ht := HadronForm.lambda0_template_mev
+  have ht := HadronTemplate.lambda0_template_mev
   constructor <;> nlinarith [h.1,h.2,ht.1,ht.2]
 
 theorem sigma_eq : baryon 1 (-4) 0 1 = nucleon + strangeStep + 3 * line * (1 - strangeRatio) := by
@@ -210,4 +212,4 @@ theorem kstar_minus_kaon : meson 0 1 0 1 - meson 0 (-3) 0 1 = 9 * line * strange
 theorem rho_minus_pion : meson 1 0 0 0 - meson (-3) 0 0 0 = 9 * line := by
   simp only [meson, mesonSpin, meson_unit]; push_cast; ring
 
-end HadronSubstrate.SpinFlip
+end HadronConstants.SpinFlip

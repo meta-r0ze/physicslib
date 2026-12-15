@@ -1,18 +1,18 @@
 import E8Substrate.Values
-import HadronSubstrate.CompositeMasses
+import HadronConstants.CompositeMasses
 
 /-!
 # Composite-mass measured pulls (moved from the ParticleAction comparison leaf)
 
 The E8 composite-mass formulas and their certified `*_value` enclosures stay in
-`HadronSubstrate.CompositeMasses`; the CODATA/PDG pull comparisons live here.
+`HadronConstants.CompositeMasses`; the CODATA/PDG pull comparisons live here.
 
 `m_e c² = 0.51099895069` MeV and `ħc = 197.3269804` MeV·fm (CODATA 2022) are comparison units.
 -/
 
 noncomputable section
 namespace E8PConstants.CompositeMassPulls
-open E8Substrate ParticleAction HadronSubstrate.CompositeMasses
+open E8Substrate ParticleAction HadronConstants.CompositeMasses
 
 theorem proton_ratio : |(proton - 1836.152673426) / 0.000000032| < 1 := by
   have h := proton_value

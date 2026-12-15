@@ -2,7 +2,7 @@ import HadronTransitions.BetaCalibration
 import E8Action.MinimalCube
 import ParticleTransitions.BetaLattice
 import E8Substrate.E8Margin
-import HadronSubstrate.CompositeMasses
+import HadronConstants.CompositeMasses
 import ParticleAction.PhysicalUnits
 import ParticleAction.Values
 import Mathlib.Tactic
@@ -19,6 +19,7 @@ Boltzmann weight ratio, and the lifetime follows from `betaHazardE8`.
 -/
 
 noncomputable section
+open HadronConstants
 namespace HadronTransitions
 open HadronSubstrate
 open ParticleAction ParticleTransitions
@@ -56,8 +57,8 @@ theorem neutronLifetimeE8_pos (hf : 0 < neutronSpectralFraction) :
 
 /-- Exact neutron endpoint `m_n − m_p` in `m_e` units. -/
 noncomputable def neutronCutoffExact : ℝ :=
-  HadronSubstrate.CompositeMasses.neutron -
-    HadronSubstrate.CompositeMasses.proton
+  HadronConstants.CompositeMasses.neutron -
+    HadronConstants.CompositeMasses.proton
 
 /-- E8 margin factor `1 − χ/Δ = 41/43`: the substrate's `E8Margin.phaseMargin`. -/
 abbrev neutronMarginFactor : ℝ := E8Substrate.E8Margin.phaseMargin

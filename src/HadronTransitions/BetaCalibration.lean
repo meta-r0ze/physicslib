@@ -1,5 +1,5 @@
 import ParticleTransitions.BetaLattice
-import HadronSubstrate.CompositeMasses
+import HadronConstants.CompositeMasses
 import ParticleTransitions.Widths
 import ParticleAction.SharedUnits
 import ParticleAction.SharedUnits
@@ -29,6 +29,7 @@ remainder.  This is a candidate, not a fitted number.
 -/
 
 noncomputable section
+open HadronConstants
 namespace HadronTransitions
 open HadronSubstrate
 open ParticleAction

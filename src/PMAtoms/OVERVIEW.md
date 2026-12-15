@@ -185,7 +185,7 @@ These modules are exploratory. They are not part of `certifiedMass`. Each module
 
 ## Mass-formula pillar audit
 
-See [`HadronSubstrate/OVERVIEW.md`](../HadronSubstrate/OVERVIEW.md). The proton and neutron are the only
+See [`HadronConstants/OVERVIEW.md`](../HadronConstants/OVERVIEW.md). The proton and neutron are the only
 masses that use the full six-pillar ledger, and they are the template the nucleus ledger reuses
 (`LinkWeights`).
 

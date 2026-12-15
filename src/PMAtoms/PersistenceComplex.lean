@@ -27,6 +27,7 @@ credit spread over the `Δ` clock slots) with different credits:
 -/
 
 noncomputable section
+open HadronAction HadronConstants HadronTransitions
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 open HadronSubstrate HadronTransitions

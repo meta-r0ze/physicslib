@@ -8,9 +8,11 @@ import ParticleAction
 import ParticleConstants
 import ParticleTransitions
 import ParticleTransfer
-import HadronConstants
 import HadronSubstrate
+import HadronAction
+import HadronConstants
 import HadronTransitions
+import HadronTransfer
 import PMAtoms
 import PMCosmology
 import Classification
@@ -23,7 +25,7 @@ Three groups. **Foundation**: PersistenceMechanics, E8Substrate, E8Action (with
 groups. **Particles**: ParticleSubstrate transport, ParticleAction, ParticleConstants,
 ParticleTransitions, ParticleTransfer. They read the Foundation and each other. The default
 direction is that order; an import against it (a back-edge) must be listed in `backEdges` below.
-**Composites**: HadronConstants, HadronSubstrate, HadronTransitions, PMAtoms, PMCosmology, strictly in
+**Composites**: HadronSubstrate, HadronAction, HadronConstants, HadronTransitions, HadronTransfer, PMAtoms, PMCosmology, strictly in
 that order, reading everything above. Lean already forbids module cycles. -/
 
 open Lean Elab Command in
@@ -36,7 +38,7 @@ run_cmd do
   -- Packet-level transport is in the Particles group. The node machine is
   -- part of the E8Action Foundation library.
   let transport (n : Name) : Bool := (`ParticleSubstrate).isPrefixOf n
-  let composites : List Name := [`HadronConstants, `HadronSubstrate, `HadronTransitions, `PMAtoms, `PMCosmology]
+  let composites : List Name := [`HadronSubstrate, `HadronAction, `HadronConstants, `HadronTransitions, `HadronTransfer, `PMAtoms, `PMCosmology]
   -- Particles-group rank in the default direction (transport first).
   let particleRank (n : Name) : Option Nat :=
     if transport n then some 0
@@ -49,7 +51,7 @@ run_cmd do
   -- Modules that make up the checked paper tree (the `src` libraries).
   let paperMod (n : Name) : Bool :=
     anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `E8Transfer, `ParticleSubstrate, `ParticleTransfer,
-      `ParticleAction, `ParticleConstants, `ParticleTransitions, `HadronConstants, `HadronSubstrate, `HadronTransitions, `PMAtoms, `PMCosmology] n
+      `ParticleAction, `ParticleConstants, `ParticleTransitions, `HadronSubstrate, `HadronAction, `HadronConstants, `HadronTransitions, `HadronTransfer, `PMAtoms, `PMCosmology] n
   -- The `tools/e8p` value tool; it may import `src`, but `src` must not import it.
   let toolsMod (n : Name) : Bool :=
     anyPrefix [`E8PConstants, `E8PConstantsProof, `ConstantsMain] n
@@ -72,17 +74,21 @@ run_cmd do
       else match particleRank mod, particleRank dep with
         | some r, some s => decide (s > r) && !(backEdges.contains (mod, dep))
         | _, _ => false
-    else if (`HadronConstants).isPrefixOf mod then
-      anyPrefix [`HadronSubstrate, `HadronTransitions, `PMAtoms, `PMCosmology] dep
-    else if (`HadronTransitions).isPrefixOf mod then
-      anyPrefix [`PMAtoms, `PMCosmology] dep
     else if (`HadronSubstrate).isPrefixOf mod then
-      anyPrefix [`HadronTransitions, `PMAtoms, `PMCosmology] dep
+      anyPrefix [`HadronAction, `HadronConstants, `HadronTransitions, `HadronTransfer, `PMAtoms, `PMCosmology] dep
+    else if (`HadronAction).isPrefixOf mod then
+      anyPrefix [`HadronConstants, `HadronTransitions, `HadronTransfer, `PMAtoms, `PMCosmology] dep
+    else if (`HadronConstants).isPrefixOf mod then
+      anyPrefix [`HadronTransitions, `HadronTransfer, `PMAtoms, `PMCosmology] dep
+    else if (`HadronTransitions).isPrefixOf mod then
+      anyPrefix [`HadronTransfer, `PMAtoms, `PMCosmology] dep
+    else if (`HadronTransfer).isPrefixOf mod then
+      anyPrefix [`PMAtoms, `PMCosmology] dep
     else if (`PMAtoms).isPrefixOf mod then
       (`PMCosmology).isPrefixOf dep
     else if (`Classification).isPrefixOf mod || (`CN1).isPrefixOf mod || (`ELEM).isPrefixOf mod then
       anyPrefix [`PersistenceMechanics, `E8Substrate, `E8Action, `E8Constants, `E8Transfer, `ParticleSubstrate, `ParticleTransfer,
-        `ParticleAction, `ParticleConstants, `ParticleTransitions, `HadronConstants, `HadronSubstrate, `HadronTransitions, `PMAtoms, `PMCosmology] dep
+        `ParticleAction, `ParticleConstants, `ParticleTransitions, `HadronSubstrate, `HadronAction, `HadronConstants, `HadronTransitions, `HadronTransfer, `PMAtoms, `PMCosmology] dep
     else
       false
   let mut checked : Nat := 0

@@ -7,7 +7,7 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 - Derive the physical displacement law when a composite truncates the tier range. The generic
   bounded forcing theorem is available; the closed-boundary identification and admission reading
-  are tracked in HadronSubstrate TODO §2. Geometric support typing alone is not independent displacement
+  are tracked in HadronAction TODO §2. Geometric support typing alone is not independent displacement
   admission.
 
 ## Rows

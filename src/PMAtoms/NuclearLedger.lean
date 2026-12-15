@@ -10,6 +10,7 @@ the deformed-actinide frontier; the post-frontier collective regime is separate.
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

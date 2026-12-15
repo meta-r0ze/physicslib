@@ -14,6 +14,7 @@ decoherence rate as separate objects.
 -/
 
 noncomputable section
+open HadronConstants HadronTransitions
 namespace PMAtoms
 open ParticleAction ParticleTransitions HadronSubstrate HadronTransitions
 

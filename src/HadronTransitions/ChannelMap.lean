@@ -1,4 +1,4 @@
-import HadronSubstrate.EventPassages
+import HadronAction.EventPassages
 import ParticleTransitions.MuonDecay
 
 /-!
@@ -8,7 +8,7 @@ import ParticleTransitions.MuonDecay
 and products in its Map slot; PM-4's mismatch `K` (`D = c K f`) is the same number seen from the
 other side. For a charged current that number is the event's probability: the event moves `n`
 records across the interface, each crossing with the path's conductance `G` at one price (Closure),
-independently (`HadronSubstrate.EventPassages.event_probability`), so
+independently (`HadronAction.EventPassages.event_probability`), so
 
   `map = G ^ n`   (`currentMap`),
 
@@ -26,8 +26,9 @@ its owner, `2`; a colourless record moves itself, `1`).
   (`TauLeptonic`, lepton universality), so both are checks of the rule, not inputs.
 -/
 
+open HadronSubstrate HadronAction
 namespace HadronTransitions.ChannelMap
-open ParticleTransfer.ConductionRule HadronSubstrate.EventPassages ParticleAction.Catalogue
+open ParticleTransfer.ConductionRule HadronAction.EventPassages ParticleAction.Catalogue
 
 /-- **The Map slot of a current**: `n` records each crossing with probability `G`. -/
 def currentMap (G : ℝ) (n : ℕ) : ℝ := G ^ n

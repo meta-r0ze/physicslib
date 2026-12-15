@@ -162,7 +162,7 @@ def shellUnitHi : ℚ := (1836152673445 / 10 ^ 9) * 2 / 43
 
 theorem shellEnergyUnit_mem :
     (shellUnitLo : ℝ) ≤ shellEnergyUnit ∧ shellEnergyUnit ≤ (shellUnitHi : ℝ) := by
-  have hp := HadronSubstrate.CompositeMasses.proton_value
+  have hp := HadronConstants.CompositeMasses.proton_value
   have hL : (shellUnitLo : ℝ) = (1836.152673444 : ℝ) * (2 / 43) := by norm_num [shellUnitLo]
   have hH : (shellUnitHi : ℝ) = (1836.152673445 : ℝ) * (2 / 43) := by norm_num [shellUnitHi]
   rw [shellEnergyUnit_eq, hL, hH]

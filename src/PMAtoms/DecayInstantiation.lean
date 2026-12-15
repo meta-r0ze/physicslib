@@ -26,6 +26,7 @@ Each factor found for the chains sits in its own pillar slot:
 -/
 
 noncomputable section
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction ParticleTransitions HadronSubstrate
 

@@ -1,6 +1,6 @@
 import HadronTransitions.PionWidth
 import HadronSubstrate.Nucleon
-import HadronSubstrate.CompositeMasses
+import HadronConstants.CompositeMasses
 import E8Constants.Values
 import Mathlib.Tactic
 
@@ -25,12 +25,13 @@ two-photon normalization; that loop factor is the one model input left in this f
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.NeutralPionWidth
 open HadronSubstrate
 open ParticleAction
 
 open HadronTransitions.PionWidth
-open HadronSubstrate.CompositeMasses
+open HadronConstants.CompositeMasses
 
 /-- `π⁰ → γγ` anomaly coefficient: colour axes × `(Q_u² − Q_d²)`. -/
 def anomalyCoefficient : ℚ :=

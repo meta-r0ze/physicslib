@@ -215,7 +215,7 @@ Flavor is a generation-label change in a charged-current event between entries o
 PMNS (leptons) matrices. The matrix is the unitary completion of the route amplitudes, ordered
 inside the event (`CKM.ckm_eq_product`); its phase is the event's one holonomy (`EventTransfer`).
 The passage count reads a route's conductance as an amplitude for a coloured record and a
-probability for a lepton (`ConductionRule.readout`, `HadronSubstrate.EventPassages`). The CKM
+probability for a lepton (`ConductionRule.readout`, `HadronAction.EventPassages`). The CKM
 factors `rot23`, `rot13`, `rot12` satisfy the one-reference node law with reference classes 0, 1, 2.
 
 A charged current is a transition between records (`PersistenceMechanics.Execution.TransitionExecution`,

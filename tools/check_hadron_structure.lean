@@ -1,6 +1,6 @@
-import HadronSubstrate.NucleonInterface
-import HadronSubstrate.MesonLines
-import HadronSubstrate.NucleonLedger
+import HadronAction.NucleonInterface
+import HadronConstants.MesonLines
+import HadronConstants.NucleonLedger
 
 open PersistenceMechanics.Execution PersistenceMechanics.PillarNecessity
 
@@ -13,18 +13,18 @@ example {E P Q G : Type*} [NormedAddCommGroup E] {n : ℕ}
   simpa only [Finset.sum_mul] using c.slack_le_budgets (fun i => (k i : ℝ) * Real.pi) hin hd
 
 -- The corrected pi0 allocation conserves the existing mass budget.
-example : 2 * HadronSubstrate.MesonLines.pion0Beta + HadronSubstrate.MesonLines.pion0Overhead =
-    HadronSubstrate.CompositeMasses.pion0 / (E8Substrate.E8Values.Delta : ℝ) :=
-  HadronSubstrate.MesonLines.pion0_phase_partition
+example : 2 * HadronConstants.MesonLines.pion0Beta + HadronConstants.MesonLines.pion0Overhead =
+    HadronConstants.CompositeMasses.pion0 / (E8Substrate.E8Values.Delta : ℝ) :=
+  HadronConstants.MesonLines.pion0_phase_partition
 
 -- Canonical spin count preserves the proposed nucleon and Delta values.
-example : HadronSubstrate.NucleonLedger.spinOccupation 1 =
-    (9 / 2 : ℝ) * HadronConstants.Units.line := by
-  simpa [HadronConstants.Units.line] using HadronSubstrate.NucleonLedger.nucleon_spin_occupation
+example : HadronConstants.NucleonLedger.spinOccupation 1 =
+    (9 / 2 : ℝ) * HadronSubstrate.Units.line := by
+  simpa [HadronSubstrate.Units.line] using HadronConstants.NucleonLedger.nucleon_spin_occupation
 
-example : HadronSubstrate.NucleonLedger.spinOccupation 3 =
-    (9 : ℝ) * HadronConstants.Units.line := by
-  simpa [HadronConstants.Units.line] using HadronSubstrate.NucleonLedger.delta_spin_occupation
+example : HadronConstants.NucleonLedger.spinOccupation 3 =
+    (9 : ℝ) * HadronSubstrate.Units.line := by
+  simpa [HadronSubstrate.Units.line] using HadronConstants.NucleonLedger.delta_spin_occupation
 
 open Lean Elab Command in
 run_cmd do
@@ -34,7 +34,7 @@ run_cmd do
 #print axioms PersistenceMechanics.Execution.CompositeExecution.total_demand_le_capacity
 #print axioms PersistenceMechanics.Execution.CompositeExecution.slack_le_budgets
 #print axioms PersistenceMechanics.Execution.CompositeExecution.own_capacity_needed_budgets
-#print axioms HadronSubstrate.NucleonInterface.nucleon_phase_partition
-#print axioms HadronSubstrate.NucleonInterface.nucleon_persists
-#print axioms HadronSubstrate.MesonLines.pion0_phase_partition
-#print axioms HadronSubstrate.NucleonLedger.deltaLedger_eq
+#print axioms HadronAction.NucleonInterface.nucleon_phase_partition
+#print axioms HadronAction.NucleonInterface.nucleon_persists
+#print axioms HadronConstants.MesonLines.pion0_phase_partition
+#print axioms HadronConstants.NucleonLedger.deltaLedger_eq

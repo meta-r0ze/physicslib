@@ -1,16 +1,21 @@
-import HadronConstants.Units
-import HadronConstants.AxialCount
-import HadronConstants.ChannelShares
+import HadronConstants.ColemanGlashow
+import HadronConstants.CompositeMasses
+import HadronConstants.HadronRest
+import HadronConstants.HadronTemplate
+import HadronConstants.MagneticShare
+import HadronConstants.MesonLines
+import HadronConstants.MesonMasses
+import HadronConstants.NucleonBase
+import HadronConstants.NucleonLedger
+import HadronConstants.SpinFlavorMasses
+import HadronConstants.SpinFlip
 import HadronConstants.StrongDressing
-import HadronConstants.SpinFlavor
-import HadronConstants.StrangeCarrier
-import HadronConstants.TollGovernor
-import HadronConstants.SingletReference
+import HadronConstants.Values
 
 /-! # HadronConstants
 
-Per-line and per-part hadron constants, defined before any composite: one line, one cell's upkeep,
-the strange step, the channel shares and singlet reference share, the axial and spin-flavor counts, the Toll and
-Governor shares, the line-carrier footprint and the strong-dressing coefficient. Composite masses,
-ledgers and share readings remain in `HadronSubstrate`.
--/
+Hadron masses and spectrum: the proposed composite ledgers (`CompositeMasses`, `MesonMasses`),
+their rests and template identities (`HadronRest`, `HadronTemplate`), the nucleon base and
+ledger by system rows (`NucleonBase`, `NucleonLedger`), lines, magnetic shares, the pair spin
+price (`SpinFlip`), spin-flavour masses, the Coleman–Glashow relation and the strong-dressing
+interval. Public values are in `Values`. -/

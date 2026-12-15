@@ -16,6 +16,7 @@ sum and a rate for every listed channel.
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.ParticleChannels
 open HadronSubstrate
 open ParticleAction

@@ -16,7 +16,7 @@ sites with the zone cutoff pi/a, or each site spread over its cell (no cutoff); 
 Result at a = r_p / rms = 0.841/1.3536 = 0.621 fm (carrier rms read as the proton radius):
   g_A 1.377 -> 1.282 (point, cutoff) / 1.289 (cells); measured 1.2754.
   Delta - N from the cloud: 83 / 89 MeV, about a third of the measured 293 MeV.
-With the Delta 310.6 MeV above N in the intermediate states (9/2 lines, HadronSubstrate.SpinFlip.delta_minus_nucleon; cells):
+With the Delta 310.6 MeV above N in the intermediate states (9/2 lines, HadronConstants.SpinFlip.delta_minus_nucleon; cells):
   a = 0.621 fm: g_A 1.259;  a = 0.761 fm (radius read relative to the centre of mass,
   r_p = sqrt(2/3) rms): g_A 1.304. The cloud's own N-Delta step falls to about 0-20 MeV (the
   Delta's N-pi channel, principal value).

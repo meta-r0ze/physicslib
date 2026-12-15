@@ -1,6 +1,6 @@
 import ParticleAction.SharedUnits
-import HadronSubstrate.CompositeMasses
-import HadronSubstrate.HadronRest
+import HadronConstants.CompositeMasses
+import HadronConstants.HadronRest
 import E8Substrate.E8Values
 
 /-!
@@ -28,7 +28,8 @@ nucleons use a different hold (`Δ²`) instead of whole cell budgets.
 -/
 
 noncomputable section
-namespace HadronSubstrate.MesonMasses
+open HadronSubstrate
+namespace HadronConstants.MesonMasses
 open E8Substrate.E8Values
 
 /-- **`α⁻¹` is the sum of the six pillar terms** of one cell. -/
@@ -37,37 +38,37 @@ theorem geometricIndex_pillars : E8Substrate.geometricIndex =
     E8Substrate.protocolTerm E8Substrate.baseline + E8Substrate.governorTerm E8Substrate.baseline +
     E8Substrate.tollTerm E8Substrate.baseline + E8Substrate.marginTerm E8Substrate.baseline := rfl
 
-theorem pion0_cells : HadronSubstrate.CompositeMasses.pion0 =
+theorem pion0_cells : HadronConstants.CompositeMasses.pion0 =
     (chi : ℝ) * E8Substrate.geometricIndex + HadronRest.restPion0.value := by
   rw [HadronRest.restPion0_value]
   rw [HadronRest.chiralLeak_eq]
-  unfold HadronSubstrate.CompositeMasses.pion0 HadronRest.pionTopologicalRest
+  unfold HadronConstants.CompositeMasses.pion0 HadronRest.pionTopologicalRest
   simp only [E8Substrate.E8Values.chi_eq, Nat.cast_ofNat]
   ring
 
-theorem pionPlus_cells : HadronSubstrate.CompositeMasses.pionPlus =
+theorem pionPlus_cells : HadronConstants.CompositeMasses.pionPlus =
     (chi : ℝ) * E8Substrate.geometricIndex + HadronRest.restPionPlus.value := by
   rw [HadronRest.restPionPlus_value]
   rw [HadronRest.chiralLeak_eq]
-  unfold HadronSubstrate.CompositeMasses.pionPlus HadronRest.pionTopologicalRest
+  unfold HadronConstants.CompositeMasses.pionPlus HadronRest.pionTopologicalRest
     HadronRest.pionSymmetryShare HadronRest.pionAnchorShare HadronRest.chargeLoadCoeff
   simp only [E8Substrate.E8Values.chi_eq, Nat.cast_ofNat]
   ring
 
-theorem kaon0_cells : HadronSubstrate.CompositeMasses.kaon0 =
+theorem kaon0_cells : HadronConstants.CompositeMasses.kaon0 =
     ((sigma : ℝ) + (chi : ℝ)) * E8Substrate.geometricIndex + HadronRest.restKaon0.value := by
   rw [HadronRest.restKaon0_value]
   rw [HadronRest.kaonDoubleLeak_eq]
-  unfold HadronSubstrate.CompositeMasses.kaon0 HadronRest.kaonSigmaShare
+  unfold HadronConstants.CompositeMasses.kaon0 HadronRest.kaonSigmaShare
     HadronRest.kaonDSigmaShare
   simp only [E8Substrate.E8Values.chi_eq, Nat.cast_ofNat]
   ring
 
-theorem kaonPlus_cells : HadronSubstrate.CompositeMasses.kaonPlus =
+theorem kaonPlus_cells : HadronConstants.CompositeMasses.kaonPlus =
     ((sigma : ℝ) + (chi : ℝ)) * E8Substrate.geometricIndex + HadronRest.restKaonPlus.value := by
   rw [HadronRest.restKaonPlus_value]
-  unfold HadronSubstrate.CompositeMasses.kaonPlus HadronRest.kaonSigmaShare
+  unfold HadronConstants.CompositeMasses.kaonPlus HadronRest.kaonSigmaShare
     HadronRest.kaonDPiShare HadronRest.kaonOctetShare HadronRest.chargeLoadCoeff
   ring
 
-end HadronSubstrate.MesonMasses
+end HadronConstants.MesonMasses

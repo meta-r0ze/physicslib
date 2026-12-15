@@ -337,9 +337,9 @@ def Key.theoremName : Key → String
   | .jarlskog => "ParticleTransfer.Values.jarlskog_bounds"
   | .load => "PMCosmology.Scaling.exact_ratios"
   | .hubbleLate | .clusteringLate => "PMCosmology.SubstrateLoad.revised_numerical_outputs"
-  | .protonRatio => "HadronSubstrate.CompositeMasses.proton_value"
+  | .protonRatio => "HadronConstants.CompositeMasses.proton_value"
   | .muonRatio => "ParticleConstants.Values.muon_value"
-  | .neutronRatio => "HadronSubstrate.CompositeMasses.neutron_value"
+  | .neutronRatio => "HadronConstants.CompositeMasses.neutron_value"
   | .hubbleSigma => "PMCosmology.Tensions.hubbleInputSigma_exact"
   | .s8Sigma => "PMCosmology.Tensions.s8InputSigma_exact"
   | .omegaRatio => "PMCosmology.Tensions.omegaRatio_bounds"
@@ -383,17 +383,17 @@ def Key.theoremName : Key → String
   | .rTauDressed => "HadronTransitions.TauHadronic.RtauDressed_bounds"
   | .tauLifetimeUndressed | .tauLifetimeDressed =>
       "HadronTransitions.TauHadronic.tauLifetime_bounds"
-  | .protonRadius => "HadronSubstrate.CompositeMasses.protonRadius_value"
-  | .pion0MeV => "HadronSubstrate.CompositeMasses.pion0_mev_value"
-  | .kaon0MeV => "HadronSubstrate.CompositeMasses.kaon0_mev_value"
-  | .kaonPlusMeV => "HadronSubstrate.CompositeMasses.kaonPlus_mev_value"
+  | .protonRadius => "HadronConstants.CompositeMasses.protonRadius_value"
+  | .pion0MeV => "HadronConstants.CompositeMasses.pion0_mev_value"
+  | .kaon0MeV => "HadronConstants.CompositeMasses.kaon0_mev_value"
+  | .kaonPlusMeV => "HadronConstants.CompositeMasses.kaonPlus_mev_value"
   | .baryonPmJ => "PMCosmology.Primordial.baryon_windows"
   | .baryonPm3J => "PMCosmology.Primordial.baryon_windows"
-  | .pionPlusMeV => "HadronSubstrate.CompositeMasses.pionPlus_mev_value"
-  | .lambda0MeV => "HadronSubstrate.HadronForm.lambda0_template_mev"
+  | .pionPlusMeV => "HadronConstants.CompositeMasses.pionPlus_mev_value"
+  | .lambda0MeV => "HadronConstants.HadronTemplate.lambda0_template_mev"
   | .gANucleon => "HadronTransitions.PionCloud.gA_bounds"
-  | .lambdaMomentCore => "HadronSubstrate.MagneticShare.lambdaCore_bounds"
-  | .omegaMomentCore => "HadronSubstrate.MagneticShare.omegaCore_bounds"
+  | .lambdaMomentCore => "HadronConstants.MagneticShare.lambdaCore_bounds"
+  | .omegaMomentCore => "HadronConstants.MagneticShare.omegaCore_bounds"
   | .fPiMeV => "HadronTransitions.PionWidth.pionDecayConstantMeV_bounds"
   | .fKMeV => "HadronTransitions.KaonWidth.kaonDecayConstantMeV_bounds"
   | .wRatio => "E8Constants.Values.ratio_bounds"
@@ -442,9 +442,9 @@ def Key.moduleName (k : Key) : String := (k.theoremName.splitOn ".").headD "Unkn
 
 /-- Library-tower display order; new owners are still included by the reporter. -/
 def moduleOrder : List String :=
-  ["PersistenceMechanics", "E8Substrate", "E8Action", "E8Constants", "ParticleSubstrate",
+  ["PersistenceMechanics", "E8Substrate", "E8Action", "E8Constants", "E8Transfer", "ParticleSubstrate",
    "ParticleAction", "ParticleConstants", "ParticleTransitions", "ParticleTransfer",
-   "HadronSubstrate", "HadronTransitions", "PMAtoms", "PMCosmology"]
+   "HadronSubstrate", "HadronAction", "HadronConstants", "HadronTransitions", "HadronTransfer", "PMAtoms", "PMCosmology"]
 
 /-- Within a module, fermion mass readouts come first. -/
 def Key.moduleRank : Key → Nat
@@ -689,8 +689,8 @@ def Key.leanFormula : Key → String
   | .load => "1 + 1 / 32 + 2 / 43 + 1 / 172"
   | .hubbleLate => "674 / 10 * PMCosmology.loadFactor"
   | .clusteringLate => "832 / 1000 / PMCosmology.loadFactor"
-  | .protonRatio => "HadronSubstrate.CompositeMasses.base + ↑E8Substrate.E8Values.sigma * E8Substrate.tollTerm E8Substrate.baseline - E8Substrate.marginTerm E8Substrate.baseline / ↑E8Substrate.E8Values.chi - Values.alpha * (↑E8Substrate.E8Values.D + 1 / ↑E8Substrate.E8Values.D)"
-  | .neutronRatio => "HadronSubstrate.CompositeMasses.base + ↑E8Substrate.E8Values.sigma / 2 + (↑E8Substrate.E8Values.sigma - ↑E8Substrate.E8Values.chi) * E8Substrate.tollTerm E8Substrate.baseline - E8Substrate.marginTerm E8Substrate.baseline"
+  | .protonRatio => "HadronConstants.CompositeMasses.base + ↑E8Substrate.E8Values.sigma * E8Substrate.tollTerm E8Substrate.baseline - E8Substrate.marginTerm E8Substrate.baseline / ↑E8Substrate.E8Values.chi - Values.alpha * (↑E8Substrate.E8Values.D + 1 / ↑E8Substrate.E8Values.D)"
+  | .neutronRatio => "HadronConstants.CompositeMasses.base + ↑E8Substrate.E8Values.sigma / 2 + (↑E8Substrate.E8Values.sigma - ↑E8Substrate.E8Values.chi) * E8Substrate.tollTerm E8Substrate.baseline - E8Substrate.marginTerm E8Substrate.baseline"
   | .muonRatio => "ParticleConstants.RowTemplate.leptonRowValue ParticleConstants.RowTemplate.LeptonRow.mu"
   | .hubbleSigma => "1 / 2 * PMCosmology.loadFactor"
   | .s8Sigma => "13 / 1000 / PMCosmology.loadFactor"
@@ -745,17 +745,17 @@ def Key.leanFormula : Key → String
   | .bOverC => "ParticleConstants.RowTemplate.bottomRow / ParticleConstants.RowTemplate.charmRow"
   | .tauMuOverE => "(ParticleTransitions.MassiveWidth.phase ParticleTransitions.TauLeptonic.rMu * (1 + 2 * ParticleTransitions.TauLeptonic.tauEps * 0.30636 - 34e-7) + E8Action.LoopSeries.truncate (ParticleTransitions.TauLeptonic.tauCoeff 0.283) ParticleTransitions.TauLeptonic.tauAPi 6) / (ParticleTransitions.MassiveWidth.phase ParticleTransitions.TauLeptonic.rE * (1 + 2 * ParticleTransitions.TauLeptonic.tauEps * 0.3) + E8Action.LoopSeries.truncate (ParticleTransitions.TauLeptonic.tauCoeff 268e-7) ParticleTransitions.TauLeptonic.tauAPi 6)"
   | .tauUniversality => "(ParticleConstants.RowTemplate.tau / ParticleConstants.RowTemplate.muon) ^ 5 * (ParticleTransitions.MassiveWidth.phase ParticleTransitions.TauLeptonic.rE * ParticleTransitions.TauLeptonic.tauWFactor + E8Action.LoopSeries.truncate (ParticleTransitions.TauLeptonic.tauCoeff 268e-7) ParticleTransitions.TauLeptonic.tauAPi 6) / (ParticleTransitions.MuonDecay.phaseFactor * (ParticleTransitions.MuonDecay.radiativeFactor * ParticleTransitions.MuonDecay.wFactor))"
-  | .protonRadius => "4 * ParticleAction.SharedUnits.hbarc / (HadronSubstrate.CompositeMasses.proton * ParticleAction.SharedUnits.me)"
-  | .pion0MeV => "HadronSubstrate.CompositeMasses.pion0 * ParticleAction.SharedUnits.me"
-  | .kaon0MeV => "HadronSubstrate.CompositeMasses.kaon0 * ParticleAction.SharedUnits.me"
-  | .kaonPlusMeV => "HadronSubstrate.CompositeMasses.kaonPlus * ParticleAction.SharedUnits.me"
+  | .protonRadius => "4 * ParticleAction.SharedUnits.hbarc / (HadronConstants.CompositeMasses.proton * ParticleAction.SharedUnits.me)"
+  | .pion0MeV => "HadronConstants.CompositeMasses.pion0 * ParticleAction.SharedUnits.me"
+  | .kaon0MeV => "HadronConstants.CompositeMasses.kaon0 * ParticleAction.SharedUnits.me"
+  | .kaonPlusMeV => "HadronConstants.CompositeMasses.kaonPlus * ParticleAction.SharedUnits.me"
   | .baryonPmJ => "ParticleTransfer.Values.jarlskog / ↑E8Substrate.E8Values.nu / (Real.pi * ↑E8Substrate.E8Values.Delta * (↑E8Substrate.E8Values.intrinsicLoad + ↑E8Substrate.E8Values.chi / ↑E8Substrate.E8Values.D))"
   | .baryonPm3J => "ParticleTransfer.Values.jarlskogGeo / ↑E8Substrate.E8Values.nu / (Real.pi * ↑E8Substrate.E8Values.Delta * (↑E8Substrate.E8Values.intrinsicLoad + ↑E8Substrate.E8Values.chi / ↑E8Substrate.E8Values.D))"
-  | .pionPlusMeV => "HadronSubstrate.CompositeMasses.pionPlus * ParticleAction.SharedUnits.me"
-  | .lambda0MeV => "HadronSubstrate.HadronForm.template HadronSubstrate.Composite.lambda0 * ParticleAction.SharedUnits.me"
+  | .pionPlusMeV => "HadronConstants.CompositeMasses.pionPlus * ParticleAction.SharedUnits.me"
+  | .lambda0MeV => "HadronAction.HadronForm.template HadronSubstrate.Composite.lambda0 * ParticleAction.SharedUnits.me"
   | .gANucleon => "4 * HadronTransitions.PionCloud.x0 * HadronTransitions.PionCloud.sigmaZ * (1 + 8 / (3 * HadronTransitions.PionCloud.fpiMeV ^ 2) / HadronTransitions.PionCloud.x0 * HadronTransitions.PionCloud.bracket)"
-  | .lambdaMomentCore => "-(1 / 3) * (HadronSubstrate.CompositeMasses.proton / HadronSubstrate.MagneticShare.strangeShare)"
-  | .omegaMomentCore => "-(HadronSubstrate.CompositeMasses.proton / HadronSubstrate.MagneticShare.strangeShare)"
+  | .lambdaMomentCore => "-(1 / 3) * (HadronConstants.CompositeMasses.proton / HadronConstants.MagneticShare.strangeShare)"
+  | .omegaMomentCore => "-(HadronConstants.CompositeMasses.proton / HadronConstants.MagneticShare.strangeShare)"
   | .fPiMeV => "HadronTransitions.PionWidth.pionDecayConstantE8 * ParticleAction.SharedUnits.me"
   | .fKMeV => "HadronTransitions.KaonWidth.kaonDecayConstantE8 * ParticleAction.SharedUnits.me"
   | .wRatio => "√(1 - clockRatio)"

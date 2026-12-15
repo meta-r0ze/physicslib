@@ -116,8 +116,8 @@ The level-to-line identification; physical colour-blind admission; `Closes` as a
 The report's claims refer to the repository versions in this change:
 
 * `src/ParticleConstants/RegulationForcing.lean`: `forced_fresh_bounded`, `forced_fresh`, `TierPersistence`.
-* `src/HadronSubstrate/ClosedHold.lean`: `admitted_covers`, `regulates_forced`, closed/open specializations.
-* `src/HadronSubstrate/NucleonInterface.lean`: `no_flux_admissible`.
+* `src/HadronAction/ClosedHold.lean`: `admitted_covers`, `regulates_forced`, closed/open specializations.
+* `src/HadronAction/NucleonInterface.lean`: `no_flux_admissible`.
 * `src/E8Action/Execution/RestExecution.lean`: `model`, `map_gain_covers`.
 * `src/PersistenceMechanics/Execution/CompositeExecution.lean`: interface fields, `Persists`, `own_capacity_needed`.
 * `src/PersistenceMechanics/CapacityPartitioning.lean`: `capacity_of_levels`, `occupied_le_reserved`, `service_balance`, `feasible_family`.

@@ -1,6 +1,6 @@
 import ParticleConstants.Values
-import HadronSubstrate.CompositeMasses
-import HadronSubstrate.CompositeMasses
+import HadronConstants.CompositeMasses
+import HadronConstants.CompositeMasses
 import ParticleTransitions.Widths
 import ParticleAction.SharedUnits
 import ParticleTransfer.Values
@@ -23,12 +23,13 @@ The E8 width uses `f_K = v/(Δ²−ν²)` (an assigned formula, a model input) a
 -/
 
 noncomputable section
+open HadronConstants
 namespace HadronTransitions.KaonWidth
 open HadronSubstrate
 open ParticleAction
 
 open ParticleConstants.Values
-open HadronSubstrate.CompositeMasses
+open HadronConstants.CompositeMasses
 
 def kaonWidth (fK : ℝ) : ℝ :=
   (E8Constants.Values.fermi 1) ^ 2 * fK ^ 2 * kaonPlus * muon ^ 2 *
@@ -174,10 +175,10 @@ theorem kaonLifetimeE8_bounds :
 /-- E8 kaon decay constant in MeV (`m_e` conversion): ≈ 154.56 MeV, to compare with
 FLAG 2024 `155.7(3)` MeV. This is the weakest number at the hadron level (~3.8σ low). -/
 theorem kaonDecayConstantMeV_bounds :
-    (154.56 : ℝ) < kaonDecayConstantE8 * HadronSubstrate.CompositeMasses.me ∧
-      kaonDecayConstantE8 * HadronSubstrate.CompositeMasses.me < (154.57 : ℝ) := by
+    (154.56 : ℝ) < kaonDecayConstantE8 * HadronConstants.CompositeMasses.me ∧
+      kaonDecayConstantE8 * HadronConstants.CompositeMasses.me < (154.57 : ℝ) := by
   have h := kaonDecayConstantE8_bounds
-  have hm : HadronSubstrate.CompositeMasses.me = (0.51099895069 : ℝ) := rfl
+  have hm : HadronConstants.CompositeMasses.me = (0.51099895069 : ℝ) := rfl
   rw [hm]
   constructor <;> nlinarith [h.1, h.2]
 

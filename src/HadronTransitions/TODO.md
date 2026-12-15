@@ -1,7 +1,7 @@
 # HadronTransitions — open work
 
 Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premises). Results are in
-[OVERVIEW](OVERVIEW.md). Masses are in [HadronSubstrate](../HadronSubstrate/TODO.md).
+[OVERVIEW](OVERVIEW.md). Masses are in [HadronConstants](../HadronConstants/TODO.md).
 
 ## Connect to the rest of the tower (first)
 
@@ -12,7 +12,7 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
   `before` of its own transition and need only be viable until its handoff). Left: instantiate
   π⁺ → μ⁺ν → e⁺νν̄ (HadronTransitions `PionTransition`, Decay `MuonTransition`), and the same shape for a
   composite `before` if needed. The Δ belongs here: it fails
-  Margin against N π (strong), so it is a transition, not a rest; HadronSubstrate N–Δ waits on it.
+  Margin against N π (strong), so it is a transition, not a rest; HadronConstants N–Δ waits on it.
 - **The W.** The W propagator and the short-distance running (`ShortDistanceRunning`) use the W
   mass; the canonical relation is E8Constants `WZOnShell` (`mW` at `Delta r`; the tree value is
   `Delta r = 0`). `ShortDistanceRunning.mZ` is the tree `mZ` (89.57 against the on-shell 91.19):
@@ -22,7 +22,7 @@ Repo-wide named premises are listed once in [SCOPE](../../SCOPE.md#named-premise
 ## Hadron decays
 
 - Rebuild the pi, K and neutron decays on the same factor registry as the leptons
-  (`ParticleTransitions.DecayPremises`). The HadronSubstrate ledger is now organised by the three
+  (`ParticleTransitions.DecayPremises`). The HadronConstants ledger is now organised by the three
   nested systems (`NucleonLedger`); read the composites from there.
 
 ## Weak widths and meson emission
@@ -68,3 +68,16 @@ In order: the normalization decision comes first because every rate below uses i
 - **Meson finite-cube rows.** e8p still lists the π⁺/K⁺/π⁰ finite-cube widths and lifetimes beside
   the charged-current rows (the π⁰ two-photon row is the scored one). Decide whether the charged
   finite-cube rows stay as labelled intermediates. Keep the finite-cube instances that PMAtoms uses.
+
+## Channels and probes
+
+- Supply complete channel admission and dynamics linking a lighter conserved final to failure
+  of a specified whole pillar. Positive mass gaps and channel classification alone do not
+  establish Margin failure or a nonzero coupling. Unify threshold statements when catalogue
+  objects and composites share a physical final-state model.
+- Derive neutral-meson annihilation/mixing, joint spin response and absolute pseudoscalar rests
+  together. Avoid selecting an eta_s value by fitting eta/eta-prime.
+- Derive pion/kaon cloud dressing, probe recoil and centre-of-mass response from the admitted
+  transition and current. Replace supplied cloud integrals only with a controlled derivation.
+- Construct the hadron spectral current and its residues before using it for vacuum running,
+  hadronic loop terms or strong dressing. A list of mass poles does not select current weights.

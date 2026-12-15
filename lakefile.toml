@@ -2,7 +2,7 @@ name = "physicslib"
 version = "0.1.0"
 defaultTargets = [
   "PersistenceMechanics", "E8Substrate", "E8Action", "E8Constants", "E8Transfer",
-  "ParticleSubstrate", "ParticleAction", "ParticleConstants", "ParticleTransitions", "ParticleTransfer", "HadronConstants", "HadronSubstrate", "HadronTransitions", "PMAtoms", "PMCosmology",
+  "ParticleSubstrate", "ParticleAction", "ParticleConstants", "ParticleTransitions", "ParticleTransfer", "HadronSubstrate", "HadronAction", "HadronConstants", "HadronTransitions", "HadronTransfer", "PMAtoms", "PMCosmology",
   "CN1", "ELEM", "Classification"
 ]
 
@@ -63,19 +63,29 @@ srcDir = "src"
 globs = ["ParticleAction", "ParticleAction.+", "ParticleAction.ChannelPlacement", "ParticleAction.RingRates", "ParticleAction.RingSurvivors"]
 
 [[lean_lib]]
-name = "HadronConstants"
-srcDir = "src"
-globs = ["HadronConstants", "HadronConstants.+"]
-
-[[lean_lib]]
 name = "HadronSubstrate"
 srcDir = "src"
 globs = ["HadronSubstrate", "HadronSubstrate.+"]
 
 [[lean_lib]]
+name = "HadronAction"
+srcDir = "src"
+globs = ["HadronAction", "HadronAction.+"]
+
+[[lean_lib]]
+name = "HadronConstants"
+srcDir = "src"
+globs = ["HadronConstants", "HadronConstants.+"]
+
+[[lean_lib]]
 name = "HadronTransitions"
 srcDir = "src"
 globs = ["HadronTransitions", "HadronTransitions.+"]
+
+[[lean_lib]]
+name = "HadronTransfer"
+srcDir = "src"
+globs = ["HadronTransfer", "HadronTransfer.+"]
 
 [[lean_lib]]
 name = "PMAtoms"

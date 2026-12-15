@@ -15,7 +15,7 @@ half-turn shares.
 -/
 
 noncomputable section
-namespace HadronConstants.ChannelShares
+namespace HadronSubstrate.ChannelShares
 open E8Substrate.E8Values
 
 /-- The type-preserving quark channels: 6 colour carriers plus 8 spinor carriers. -/
@@ -52,4 +52,4 @@ theorem halfTurnShare_symmetric (f : Fin quarkChannels → ℝ)
 theorem halfTurnShare_eq_s12 : halfTurnShare = ParticleTransfer.CKM.s12 := by
   simp [halfTurnShare, ParticleTransfer.CKM.s12, quarkChannels]
 
-end HadronConstants.ChannelShares
+end HadronSubstrate.ChannelShares

@@ -1,6 +1,10 @@
 import E8Substrate.OccupancyCost
-import HadronSubstrate.MesonMasses
 import HadronSubstrate.Composite
+import ParticleAction.SharedUnits
+import E8Substrate.E8Values
+import E8Constants.Values
+import E8Substrate.PillarValues
+import Mathlib.Analysis.Real.Pi.Bounds
 import PersistenceMechanics.SelectionSymmetry
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.List.Basic

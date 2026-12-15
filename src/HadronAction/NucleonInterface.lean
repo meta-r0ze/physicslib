@@ -1,4 +1,9 @@
-import HadronSubstrate.NucleonBase
+import HadronSubstrate.CausalCone
+import E8Substrate.OccupancyCost
+import ParticleConstants.LightPair
+import ParticleAction.SharedUnits
+import E8Constants.Values
+import E8Substrate.PillarValues
 import PersistenceMechanics.Execution.CompositeExecution
 import E8Action.Execution.MovingRecord
 import HadronSubstrate.Nucleon
@@ -8,7 +13,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 /-!
 # The nucleon as a composite: its binding holds its own lines
 
-The nucleon holds the `Delta^2` events of the causal cone (`NucleonBase.causalCone_eq_sq`). In phase
+The nucleon holds the `Delta^2` events of the causal cone (`CausalCone.causalCone_eq_sq`). In phase
 per tick that is `Delta` (`nucleon_phase`: `massEvents Delta = Delta^2`, the electron's one event
 being `1/Delta` per tick). Read the nucleon as a `PersistenceMechanics.Execution.CompositeExecution` of three
 parts whose demands and additional interface overhead sum to that phase.
@@ -28,13 +33,14 @@ an authority: the capacity term came from this instance, not from the paper.
 -/
 
 noncomputable section
-namespace HadronSubstrate.NucleonInterface
+open HadronSubstrate
+namespace HadronAction.NucleonInterface
 open E8Substrate.E8Values E8Substrate.OccupancyCost E8Action.Execution PersistenceMechanics.Execution
 open PersistenceMechanics.PillarNecessity
 
 /-- The cone's `Delta^2` events are a phase of `Delta` per tick. -/
-theorem nucleon_phase : massEvents (Delta : ℝ) = (NucleonBase.causalCone : ℝ) := by
-  rw [massEvents_eq, NucleonBase.causalCone_eq_sq]
+theorem nucleon_phase : massEvents (Delta : ℝ) = (CausalCone.causalCone : ℝ) := by
+  rw [massEvents_eq, CausalCone.causalCone_eq_sq]
   push_cast
   ring
 
@@ -221,4 +227,4 @@ theorem nucleon_persists {Q : Type*} [ProtocolReading Q] (q : Fin 3 → LightPar
   change _ ≤ cap + _
   linarith
 
-end HadronSubstrate.NucleonInterface
+end HadronAction.NucleonInterface

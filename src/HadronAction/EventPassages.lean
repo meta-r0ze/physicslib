@@ -32,7 +32,8 @@ left: t is not read by colour (FC `TopReading.top_unread`), so a top event has n
 `n = 1` (ParticleTransfer TODO).
 -/
 
-namespace HadronSubstrate.EventPassages
+open HadronSubstrate
+namespace HadronAction.EventPassages
 open ParticleAction.Catalogue
 
 /-- **A coloured carrier is not a colour-neutral record by itself.** -/
@@ -115,4 +116,4 @@ theorem colourless_event_probability {L : Type*} [DecidableEq L] (weight : L →
     (crossers.map weight).prod = weight runner := by
   rw [event_probability weight hsym runner crossers, hn, colourless_one ho, pow_one]
 
-end HadronSubstrate.EventPassages
+end HadronAction.EventPassages

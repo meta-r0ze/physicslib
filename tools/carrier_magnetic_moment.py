@@ -11,7 +11,7 @@ radius (a = 0.692 fm). First order in the cloud:
 with Z = 1 - P_cloud. mu0 three ways: the on-site current alpha_j (PM's native current,
 E8Action NativeExternal.native_current: alpha_j = dH/dp_j), the lattice link current (not native,
 for comparison), and the whole's share: each carrier's magnetic inertia is its share of the whole,
-M_N/3 (the parts' own masses do not enter, HadronSubstrate OVERVIEW), mu0 = 3 m_p/M_N n.m.
+M_N/3 (the parts' own masses do not enter, HadronConstants OVERVIEW), mu0 = 3 m_p/M_N n.m.
 No centre-of-mass or recoil correction.
 
 Result at a = 0.692 fm (data 2.793, -1.913):

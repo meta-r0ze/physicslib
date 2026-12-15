@@ -1,4 +1,4 @@
-import HadronSubstrate.Values
+import HadronConstants.Values
 import HadronTransitions.PionWidth
 import HadronTransitions.KaonWidth
 import HadronTransitions.KaonPionRatio
@@ -15,7 +15,7 @@ import E8Substrate.E8Margin
 # HadronTransitions canonical values
 
 Single import for the hadron decay values that `PMAtoms` and `e8p` use. Masses are in
-`HadronSubstrate.Values`.
+`HadronConstants.Values`.
 
 * Decay constants: `pionDecayConstantE8`, `kaonDecayConstantE8` (`v/1890`, `v/1593`) with their
   `m_e` and MeV bounds.
@@ -31,6 +31,7 @@ Single import for the hadron decay values that `PMAtoms` and `e8p` use. Masses a
 * Axial charge: `gA` (`1.2842–1.2844`, the carrier dressed by its pion cloud, `PionCloud`).
 -/
 
+open HadronSubstrate HadronAction HadronConstants
 namespace HadronTransitions.Values
 
 export HadronTransitions.PionWidth

@@ -10,6 +10,7 @@ The smooth shell/deformation ledger is valid through the deformed closures
 Cm/Cf residuals are a regime change, not a missing coefficient.
 -/
 
+open HadronAction HadronConstants
 namespace PMAtoms
 open ParticleAction HadronSubstrate
 

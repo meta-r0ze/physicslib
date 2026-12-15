@@ -39,11 +39,11 @@ occupancy cost. `m_e c² = 0.51099895069` MeV and `ħc = 197.3269804` MeV·fm
 the stated formulas' values. They do not derive the formulas: each term's
 assignment (which dimensions a composite synchronizes, the charge-load factors)
 is the paper's proposed ledger (`M`). The cell form of the mesons is in `MesonMasses`, the
-template + rest form in `HadronForm`, and the `e8p` pulls in `tools/e8p/E8PConstants/HadronSubstrate/CompositeMassPulls.lean`.
+template + rest form in `HadronForm`, and the `e8p` pulls in `tools/e8p/E8PConstants/HadronConstants/CompositeMassPulls.lean`.
 -/
 
 noncomputable section
-namespace HadronSubstrate.CompositeMasses
+namespace HadronConstants.CompositeMasses
 open ParticleAction
 open E8Substrate
 open E8Substrate.E8Values

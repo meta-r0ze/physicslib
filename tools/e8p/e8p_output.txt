@@ -466,65 +466,65 @@ ParticleFlavor
     σ    = -0.36
 
 HadronSubstrate
-  proton_ratio  —  HadronSubstrate.CompositeMasses.base + ↑E8Substrate.E8Values.sigma * E8Substrate.tollTerm E8Substrate.baseline - E8Substrate.marginTerm E8Substrate.baseline / ↑E8Substrate.E8Values.chi - Values.alpha * (↑E8Substrate.E8Values.D + 1 / ↑E8Substrate.E8Values.D)
+  proton_ratio  —  HadronConstants.CompositeMasses.base + ↑E8Substrate.E8Values.sigma * E8Substrate.tollTerm E8Substrate.baseline - E8Substrate.marginTerm E8Substrate.baseline / ↑E8Substrate.E8Values.chi - Values.alpha * (↑E8Substrate.E8Values.D + 1 / ↑E8Substrate.E8Values.D)
     value   = [1836.152673444000000000, 1836.152673445000000000] dimensionless
-    theorem = HadronSubstrate.CompositeMasses.proton_value
+    theorem = HadronConstants.CompositeMasses.proton_value
     exp  = 1836.152673426000 ± 3.200000e-8  (mohr_codata_2025)
     diff = 1.850000e-8
     σ    = +0.57
-  neutron_ratio  —  HadronSubstrate.CompositeMasses.base + ↑E8Substrate.E8Values.sigma / 2 + (↑E8Substrate.E8Values.sigma - ↑E8Substrate.E8Values.chi) * E8Substrate.tollTerm E8Substrate.baseline - E8Substrate.marginTerm E8Substrate.baseline
+  neutron_ratio  —  HadronConstants.CompositeMasses.base + ↑E8Substrate.E8Values.sigma / 2 + (↑E8Substrate.E8Values.sigma - ↑E8Substrate.E8Values.chi) * E8Substrate.tollTerm E8Substrate.baseline - E8Substrate.marginTerm E8Substrate.baseline
     value   = [1838.683662000000000000, 1838.683662100000000000] dimensionless
-    theorem = HadronSubstrate.CompositeMasses.neutron_value
+    theorem = HadronConstants.CompositeMasses.neutron_value
     exp  = 1838.683662000000 ± 7.400000e-7  (mohr_codata_2025)
     diff = 5.000000e-8
     σ    = +0.06
-  proton_radius  —  4 * ParticleAction.SharedUnits.hbarc / (HadronSubstrate.CompositeMasses.proton * ParticleAction.SharedUnits.me)
+  proton_radius  —  4 * ParticleAction.SharedUnits.hbarc / (HadronConstants.CompositeMasses.proton * ParticleAction.SharedUnits.me)
     value   = [0.841235600000000000, 0.841235700000000000] fm
-    theorem = HadronSubstrate.CompositeMasses.protonRadius_value
+    theorem = HadronConstants.CompositeMasses.protonRadius_value
     exp  = 0.840750000000 ± 0.000640000000  (codata_2022)
     diff = 0.000485650000
     σ    = +0.75
-  pion0_mev  —  HadronSubstrate.CompositeMasses.pion0 * ParticleAction.SharedUnits.me
+  pion0_mev  —  HadronConstants.CompositeMasses.pion0 * ParticleAction.SharedUnits.me
     value   = [134.977014000000000000, 134.977015000000000000] MeV
-    theorem = HadronSubstrate.CompositeMasses.pion0_mev_value
+    theorem = HadronConstants.CompositeMasses.pion0_mev_value
     exp  = 134.976800000000 ± 0.000500000000  (pdg_2024)
     diff = 0.000214500000
     σ    = +0.42
-  kaon0_mev  —  HadronSubstrate.CompositeMasses.kaon0 * ParticleAction.SharedUnits.me
+  kaon0_mev  —  HadronConstants.CompositeMasses.kaon0 * ParticleAction.SharedUnits.me
     value   = [497.612411000000000000, 497.612412000000000000] MeV
-    theorem = HadronSubstrate.CompositeMasses.kaon0_mev_value
+    theorem = HadronConstants.CompositeMasses.kaon0_mev_value
     exp  = 497.611000000000 ± 0.013000000000  (pdg_2024)
     diff = 0.001411500000
     σ    = +0.10
-  kaon_plus_mev  —  HadronSubstrate.CompositeMasses.kaonPlus * ParticleAction.SharedUnits.me
+  kaon_plus_mev  —  HadronConstants.CompositeMasses.kaonPlus * ParticleAction.SharedUnits.me
     value   = [493.676245000000000000, 493.676246000000000000] MeV
-    theorem = HadronSubstrate.CompositeMasses.kaonPlus_mev_value
+    theorem = HadronConstants.CompositeMasses.kaonPlus_mev_value
     exp  = 493.677000000000 ± 0.016000000000  (pdg_2024)
     diff = -0.000754500000
     σ    = -0.05
-  pion_plus_mev  —  HadronSubstrate.CompositeMasses.pionPlus * ParticleAction.SharedUnits.me
+  pion_plus_mev  —  HadronConstants.CompositeMasses.pionPlus * ParticleAction.SharedUnits.me
     value   = [139.570411000000000000, 139.570412000000000000] MeV
-    theorem = HadronSubstrate.CompositeMasses.pionPlus_mev_value
+    theorem = HadronConstants.CompositeMasses.pionPlus_mev_value
     exp  = 139.570390000000 ± 0.000180000000  (pdg_2024)
     diff = 0.000021500000
     σ    = +0.11
-  lambda0_mev  —  HadronSubstrate.HadronForm.template HadronSubstrate.Composite.lambda0 * ParticleAction.SharedUnits.me
+  lambda0_mev  —  HadronAction.HadronForm.template HadronSubstrate.Composite.lambda0 * ParticleAction.SharedUnits.me
     value   = [1113.478780000000000000, 1113.478790000000000000] MeV
-    theorem = HadronSubstrate.HadronForm.lambda0_template_mev
+    theorem = HadronConstants.HadronTemplate.lambda0_template_mev
     note    = template only (hold plus covering), no rest term
     exp  = 1115.683000000000 ± 0.006000000000  (pdg_2024)
     diff = -2.204215000000
     σ    = -367.37
-  mu_lambda_core  —  -(1 / 3) * (HadronSubstrate.CompositeMasses.proton / HadronSubstrate.MagneticShare.strangeShare)
+  mu_lambda_core  —  -(1 / 3) * (HadronConstants.CompositeMasses.proton / HadronConstants.MagneticShare.strangeShare)
     value   = [-0.640850000000000000, -0.640840000000000000] μ_N
-    theorem = HadronSubstrate.MagneticShare.lambdaCore_bounds
+    theorem = HadronConstants.MagneticShare.lambdaCore_bounds
     note    = core only: each part read at the whole's share (MagneticShare); no kaon cloud
     exp  = -0.613000000000 ± 0.004000000000  (pdg_2024)
     diff = -0.027845000000
     σ    = -6.97
-  mu_omega_core  —  -(HadronSubstrate.CompositeMasses.proton / HadronSubstrate.MagneticShare.strangeShare)
+  mu_omega_core  —  -(HadronConstants.CompositeMasses.proton / HadronConstants.MagneticShare.strangeShare)
     value   = [-1.922550000000000000, -1.922520000000000000] μ_N
-    theorem = HadronSubstrate.MagneticShare.omegaCore_bounds
+    theorem = HadronConstants.MagneticShare.omegaCore_bounds
     note    = core only: each part read at the whole's share (MagneticShare); no kaon cloud
     exp  = -2.020000000000 ± 0.050000000000  (pdg_2024)
     diff = 0.097465000000
@@ -1148,8 +1148,8 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 
 | quantity | E8 (proved, midpoint) | measured | unit | digits | σ | measured inputs | reference | Lean theorem |
 |---|---:|---:|---|---:|---:|---|---|---|
-| `neutron_ratio` | 1838.683662050 | 1838.683662000 ± 7.4e-7 | dimensionless | 10 | +0.06 | — | mohr_codata_2025 | `HadronSubstrate.CompositeMasses.neutron_value` |
-| `proton_ratio` | 1836.152673444 | 1836.152673426 ± 3.2e-8 | dimensionless | 10 | +0.57 | — | mohr_codata_2025 | `HadronSubstrate.CompositeMasses.proton_value` |
+| `neutron_ratio` | 1838.683662050 | 1838.683662000 ± 7.4e-7 | dimensionless | 10 | +0.06 | — | mohr_codata_2025 | `HadronConstants.CompositeMasses.neutron_value` |
+| `proton_ratio` | 1836.152673444 | 1836.152673426 ± 3.2e-8 | dimensionless | 10 | +0.57 | — | mohr_codata_2025 | `HadronConstants.CompositeMasses.proton_value` |
 | `alpha_inv` | 137.0359992123 | 137.0359992060 ± 1.1e-8 | dimensionless | 10 | +0.58 | — | morel_determination_2020 | `E8Substrate.geometricIndex_bounds` |
 | `bohr_radius` | 0.529177210682 | 0.529177210544 ± 1.8e-10 | Å | 9 | +0.77 | — | codata_2022 | `PMAtoms.bohrRadius_bounds` |
 | `alpha` | 0.00729735256250 | 0.00729735256430 ± 1.1e-12 | dimensionless | 9 | -1.64 | — | mohr_codata_2025 | `E8Constants.CertifiedConstants.alpha_bounds` |
@@ -1161,12 +1161,12 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `vev` | 246.2196381 | 246.2196500 ± 6.0e-5 | GeV | 7 | -0.20 | — | navas_review_2024 | `E8Constants.ElectroweakBounds.vev_bounds` |
 | `muon_ratio` | 206.7682722 | 206.7682770 ± 2.4e-5 | dimensionless | 7 | -0.20 | — | liu_lampf_1999_moment_ratio | `ParticleConstants.Values.muon_value` |
 | `muon_ratio` | 206.7682722 | 206.7682827 ± 4.6e-6 | dimensionless | 7 | -2.28 | — | mohr_codata_2025 | `ParticleConstants.Values.muon_value` |
-| `pion_plus_mev` | 139.570411 | 139.570390 ± 1.8e-4 | MeV | 6 | +0.11 | — | pdg_2024 | `HadronSubstrate.CompositeMasses.pionPlus_mev_value` |
+| `pion_plus_mev` | 139.570411 | 139.570390 ± 1.8e-4 | MeV | 6 | +0.11 | — | pdg_2024 | `HadronConstants.CompositeMasses.pionPlus_mev_value` |
 | `fermi_constant` | 1.16637900e-5 | 1.16637880e-5 ± 6.0e-12 | GeV^-2 | 6 | +0.33 | — | navas_review_2024 | `E8Constants.ElectroweakBounds.fermi_bounds` |
 | `tau_ratio` | 3477.3650 | 3477.3600 ± 0.18 | dimensionless | 5 | +0.02 | — | pdg_2024 | `ParticleConstants.Values.tau_value` |
-| `kaon_plus_mev` | 493.67624 | 493.67700 ± 0.016 | MeV | 5 | -0.05 | — | pdg_2024 | `HadronSubstrate.CompositeMasses.kaonPlus_mev_value` |
-| `kaon0_mev` | 497.61241 | 497.61100 ± 0.013 | MeV | 5 | +0.10 | — | pdg_2024 | `HadronSubstrate.CompositeMasses.kaon0_mev_value` |
-| `pion0_mev` | 134.97701 | 134.97680 ± 5.0e-4 | MeV | 5 | +0.42 | — | pdg_2024 | `HadronSubstrate.CompositeMasses.pion0_mev_value` |
+| `kaon_plus_mev` | 493.67624 | 493.67700 ± 0.016 | MeV | 5 | -0.05 | — | pdg_2024 | `HadronConstants.CompositeMasses.kaonPlus_mev_value` |
+| `kaon0_mev` | 497.61241 | 497.61100 ± 0.013 | MeV | 5 | +0.10 | — | pdg_2024 | `HadronConstants.CompositeMasses.kaon0_mev_value` |
+| `pion0_mev` | 134.97701 | 134.97680 ± 5.0e-4 | MeV | 5 | +0.42 | — | pdg_2024 | `HadronConstants.CompositeMasses.pion0_mev_value` |
 | `muon_lifetime_s` | 2.1969774e-6 | 2.1969803e-6 ± 2.2e-12 | s | 5 | -1.30 | — | mulan_2013 | `ParticleTransitions.Values.muonLifetimeSeconds_bounds` |
 | `muon_lifetime_s` | 2.1969774e-6 | 2.1969811e-6 ± 2.2e-12 | s | 5 | -1.66 | — | pdg_2024 | `ParticleTransitions.Values.muonLifetimeSeconds_bounds` |
 | `muon_lifetime_s` | 2.1969774e-6 | 2.1969811e-6 ± 2.2e-12 | s | 5 | -1.66 | — | arxiv_2607_02657 | `ParticleTransitions.Values.muonLifetimeSeconds_bounds` |
@@ -1184,7 +1184,7 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `mb_over_mc` | 4.58050 | 4.57700 ± 0.0080 | dimensionless | 3 | +0.43 | — | fnal_milc_tumqcd_2018 | `ParticleConstants.Values.bOverC_value` |
 | `mc_over_ms` | 11.7955 | 11.7840 ± 0.022 | dimensionless | 3 | +0.52 | — | fnal_milc_tumqcd_2018 | `ParticleConstants.Values.cOverS_value` |
 | `higgs_mass` | 125.269 | 125.200 ± 0.11 | GeV | 3 | +0.62 | — | navas_review_2024 | `E8Constants.ElectroweakBounds.higgs_bounds` |
-| `proton_radius` | 0.841235 | 0.840750 ± 6.4e-4 | fm | 3 | +0.75 | — | codata_2022 | `HadronSubstrate.CompositeMasses.protonRadius_value` |
+| `proton_radius` | 0.841235 | 0.840750 ± 6.4e-4 | fm | 3 | +0.75 | — | codata_2022 | `HadronConstants.CompositeMasses.protonRadius_value` |
 | `w_ratio` | 0.881529 | 0.881355 ± 1.4e-4 | dimensionless | 3 | +1.19 | — | pdg_2024 | `E8Constants.WMassTest.ratio_bounds` |
 | `vud` | 0.974494 | 0.973670 ± 3.2e-4 | dimensionless | 3 | +2.57 | — | pdg_2024 | `ParticleFlavor.Values.vud_bounds` |
 | `mu_over_md` | 0.46695 | 0.46500 ± 0.024 | dimensionless | 2 | +0.08 | — | flag_2024 | `ParticleConstants.Values.uOverD_value` |
@@ -1215,7 +1215,7 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `neutron_lifetime_predicted_s` | 881.54 | 878.40 ± 0.50 | s | 2 | +6.29 | — | pdg_2024 | `HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds` |
 | `g_a_nucleon` | 1.2843 | 1.2754 ± 0.0013 | dimensionless | 2 | +6.84 | — | pdg_2024 | `HadronTransitions.PionCloud.gA_bounds` |
 | `pion_lifetime_predicted_s` | 2.6159e-8 | 2.6036e-8 ± 5.0e-12 | s | 2 | +24.69 | — | pdg_2024_pi_mu2_inclusive_partial | `HadronTransitions.ChargedCurrentRate.pionMuLifetimeSeconds_bounds` |
-| `lambda0_mev` | 1113.4 | 1115.6 ± 0.0060 | MeV | 2 | -367.37 | — | pdg_2024 | `HadronSubstrate.HadronForm.lambda0_template_mev` |
+| `lambda0_mev` | 1113.4 | 1115.6 ± 0.0060 | MeV | 2 | -367.37 | — | pdg_2024 | `HadronConstants.HadronTemplate.lambda0_template_mev` |
 | `jarlskog_geo` | 3.084e-5 | 3.120e-5 ± 1.2e-6 | dimensionless | 1 | -0.30 | — | navas_review_2024 | `ParticleFlavor.Values.jarlskogGeo_bounds` |
 | `clustering_late` | 0.7678 | 0.7590 ± 0.024 | dimensionless | 1 | +0.36 | s8_anchor | kids_1000_2021 | `PMCosmology.SubstrateLoad.revised_numerical_outputs` |
 | `sin2_theta13` | 0.02189 | 0.02215 ± 5.8e-4 | dimensionless | 1 | -0.45 | — | esteban_nufit-60_2024_no_ic24_sk | `ParticleFlavor.Values.pmnsSin2_bounds` |
@@ -1228,8 +1228,8 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 | `ckm_s13` | 0.003607 | 0.003820 ± 2.0e-4 | dimensionless | 1 | -1.07 | — | pdg_2024 | `ParticleFlavor.Values.ckmS13_bounds` |
 | `sin2_theta23` | 0.5748 | 0.5610 ± 0.012 | dimensionless | 1 | +1.15 | — | esteban_nufit-60_2024_no_ic19 | `ParticleFlavor.Values.pmnsSin2_bounds` |
 | `wolf_rho` | 0.1478 | 0.1591 ± 0.0095 | dimensionless | 1 | -1.19 | — | navas_review_2024 | `ParticleFlavor.Values.wolfRho_bounds` |
-| `mu_omega_core` | -1.922 | -2.020 ± 0.050 | μ_N | 1 | +1.94 | — | pdg_2024 | `HadronSubstrate.MagneticShare.omegaCore_bounds` |
-| `mu_lambda_core` | -0.6408 | -0.6130 ± 0.0040 | μ_N | 1 | -6.97 | — | pdg_2024 | `HadronSubstrate.MagneticShare.lambdaCore_bounds` |
+| `mu_omega_core` | -1.922 | -2.020 ± 0.050 | μ_N | 1 | +1.94 | — | pdg_2024 | `HadronConstants.MagneticShare.omegaCore_bounds` |
+| `mu_lambda_core` | -0.6408 | -0.6130 ± 0.0040 | μ_N | 1 | -6.97 | — | pdg_2024 | `HadronConstants.MagneticShare.lambdaCore_bounds` |
 | `kaon_pion_width_ratio` | 1.309 | 1.336 ± 0.0031 | dimensionless | 1 | -8.43 | — | pdg_2024_inclusive_muonic_partial_ratio | `HadronTransitions.ChargedCurrentRate.kaonPionRatioRadiative_bounds` |
 | `sin2_theta23` | 0.574 | 0.470 ± 0.017 | dimensionless | 0 | +6.16 | — | esteban_nufit-60_2024_no_ic24_sk | `ParticleFlavor.Values.pmnsSin2_bounds` |
 
@@ -1237,10 +1237,10 @@ arithmetic intervals do not include theory uncertainty from omitted channels or 
 
 | quantity | E8 (proved, midpoint) | measured | unit | digits | σ | measured inputs | reference | Lean theorem |
 |---|---:|---:|---|---:|---:|---|---|---|
-| `lambda0_mev` | 1113.4 | 1115.6 ± 0.0060 | MeV | 2 | -367.37 | — | pdg_2024 | `HadronSubstrate.HadronForm.lambda0_template_mev` |
+| `lambda0_mev` | 1113.4 | 1115.6 ± 0.0060 | MeV | 2 | -367.37 | — | pdg_2024 | `HadronConstants.HadronTemplate.lambda0_template_mev` |
 | `pion_lifetime_predicted_s` | 2.6159e-8 | 2.6036e-8 ± 5.0e-12 | s | 2 | +24.69 | — | pdg_2024_pi_mu2_inclusive_partial | `HadronTransitions.ChargedCurrentRate.pionMuLifetimeSeconds_bounds` |
 | `kaon_pion_width_ratio` | 1.309 | 1.336 ± 0.0031 | dimensionless | 1 | -8.43 | — | pdg_2024_inclusive_muonic_partial_ratio | `HadronTransitions.ChargedCurrentRate.kaonPionRatioRadiative_bounds` |
-| `mu_lambda_core` | -0.6408 | -0.6130 ± 0.0040 | μ_N | 1 | -6.97 | — | pdg_2024 | `HadronSubstrate.MagneticShare.lambdaCore_bounds` |
+| `mu_lambda_core` | -0.6408 | -0.6130 ± 0.0040 | μ_N | 1 | -6.97 | — | pdg_2024 | `HadronConstants.MagneticShare.lambdaCore_bounds` |
 | `g_a_nucleon` | 1.2843 | 1.2754 ± 0.0013 | dimensionless | 2 | +6.84 | — | pdg_2024 | `HadronTransitions.PionCloud.gA_bounds` |
 | `neutron_lifetime_predicted_s` | 881.54 | 878.40 ± 0.50 | s | 2 | +6.29 | — | pdg_2024 | `HadronTransitions.NeutronContinuum.neutronLifetimeContinuumCoulombSeconds_bounds` |
 | `sin2_theta23` | 0.574 | 0.470 ± 0.017 | dimensionless | 0 | +6.16 | — | esteban_nufit-60_2024_no_ic24_sk | `ParticleFlavor.Values.pmnsSin2_bounds` |

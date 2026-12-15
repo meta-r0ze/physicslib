@@ -1,20 +1,17 @@
-# HadronConstants — constants and conditional hadron accounts
+# HadronConstants — hadron masses and spectrum
 
-This library supplies substrate formulas, finite register counts, spin-flavour algebra and
-conditional dressing bounds used by [HadronSubstrate](../HadronSubstrate/README.md). It does not construct
-hadron executions or derive their occupied services from register counts.
+The third hadron library: the proposed composite mass ledgers (`CompositeMasses`,
+`MesonMasses`), their rests and template identities (`HadronRest`, `HadronTemplate`), the
+nucleon base and ledger by system rows (`NucleonBase`, `NucleonLedger`), lines, the pair spin
+price (`SpinFlip`), magnetic shares, spin-flavour masses, the Coleman–Glashow relation and the
+strong-dressing interval. Public values are in `Values`.
 
-Modules: `Units`, `AxialCount`, `ChannelShares`, `SingletReference`, `TollGovernor`,
-`StrangeCarrier`, `SpinFlavor`, `StrongDressing`. The strange half-step, full direction-register
-occupation and probe/reference identifications remain application readings. StrongDressing
-also supplies external perturbative coefficients and model intervals; the library is not an
-E8-only dynamical derivation of those inputs.
+The ledgers are proposed (`M`): a proved identity between them does not derive their physical
+allocation. `StrongDressing` evaluates supplied perturbative QCD coefficients; it is not an E8
+derivation of them.
 
-[OVERVIEW](OVERVIEW.md) separates checked mathematics from physical identifications.
-[TODO](TODO.md) lists open mechanisms. Structural review and tests:
-`tools/hadron_structure_review_report.md`, `tools/hadron_structure_review.py`.
+[OVERVIEW](OVERVIEW.md) maps the declarations and their scope. [TODO](TODO.md) lists open work.
 
-The library reads the substrate, generic PM rules and carrier libraries. It must not import
-HadronSubstrate, HadronTransitions, PMAtoms or PMCosmology. See `src/AuditDependencies.lean`.
-For a local check use `lake env lean src/HadronConstants/<Module>.lean`; no full build is
-needed for the structural review. Allowed axioms: propext, Classical.choice, Quot.sound.
+Imports: HadronSubstrate, HadronAction and everything earlier. It must not import
+HadronTransitions or a later library (`src/AuditDependencies.lean`). Allowed axioms: propext,
+Classical.choice, Quot.sound.

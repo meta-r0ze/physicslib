@@ -31,7 +31,7 @@ and `5/3 = σ/(σ − χ)` (`axial_ratio_eq_invariants`). The measured `g_A = 1.
 of this count; that factor is step 2.
 -/
 
-namespace HadronConstants.AxialCount
+namespace HadronSubstrate.AxialCount
 
 /-- A three-carrier vector: 64 rational amplitudes. Carrier state `st = 2·spin + label`
 (`spin 0 = ↑`, `label 0 = u`); carrier `i` sits in base-4 digit `i`. -/
@@ -99,4 +99,4 @@ theorem axial_ratio_eq_invariants :
       ((E8Substrate.E8Values.sigma : ℚ) - E8Substrate.E8Values.chi) := by
   rw [E8Substrate.E8Values.sigma_eq, E8Substrate.E8Values.chi_eq]; norm_num
 
-end HadronConstants.AxialCount
+end HadronSubstrate.AxialCount

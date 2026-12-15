@@ -1,5 +1,5 @@
 import HadronTransitions.Emission
-import HadronSubstrate.NucleonBase
+import HadronConstants.NucleonBase
 import HadronTransitions.PionWidth
 import HadronTransitions.KaonWidth
 import PersistenceMechanics.LawSelection
@@ -33,6 +33,7 @@ mode space is the strongest lead; but since `fπ = v/(Δ²+Δ−χ)` is assigned
 coincidence.
 -/
 
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.EmissionScale
 open HadronSubstrate
 open E8Substrate.E8Values
@@ -75,11 +76,11 @@ def kaonModes : ℕ := Delta ^ 2 - nu ^ 2
 
 theorem kaonModes_eq : kaonModes = 1593 := by decide
 
-/-- The pion emission mode count is the one-cycle **causal cone** (`NucleonBase.causalCone`) plus
+/-- The pion emission mode count is the one-cycle **causal cone** (`CausalCone.causalCone`) plus
 the `Δ − χ` residual slots — the nucleon's Margin cone reappears as the pion's emission scale. -/
 theorem pionModes_eq_causalCone :
-    pionModes = HadronSubstrate.NucleonBase.causalCone + (Delta - chi) := by
+    pionModes = HadronSubstrate.CausalCone.causalCone + (Delta - chi) := by
   unfold pionModes
-  rw [HadronSubstrate.NucleonBase.causalCone_eq_sq]
+  rw [HadronSubstrate.CausalCone.causalCone_eq_sq]
 
 end HadronTransitions.EmissionScale

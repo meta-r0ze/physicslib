@@ -1,6 +1,6 @@
 import ParticleConstants.Values
-import HadronSubstrate.MesonMasses
-import HadronSubstrate.CompositeMasses
+import HadronConstants.MesonMasses
+import HadronConstants.CompositeMasses
 
 /-! **Composite two-body phase space.**
 
@@ -15,11 +15,12 @@ matrix element is `HadronicMatrixElement.rate`.
 -/
 
 noncomputable section
+open HadronSubstrate HadronConstants
 namespace HadronTransitions.CompositePhaseSpace
 open HadronSubstrate
 open ParticleAction
 
-open HadronSubstrate.CompositeMasses
+open HadronConstants.CompositeMasses
 open ParticleConstants.Values
 
 /-- Two-body phase space for `M → m1 + m2`. -/

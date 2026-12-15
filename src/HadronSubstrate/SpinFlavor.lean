@@ -1,4 +1,4 @@
-import HadronConstants.AxialCount
+import HadronSubstrate.AxialCount
 import Mathlib.Tactic
 
 /-! **Construction.** The three-carrier spin–flavor algebra behind the nucleon's pion dressing.
@@ -15,8 +15,8 @@ spin ⊗ label (`AxialCount`), span the nucleon (`S = I = ½`) and the Δ (`S = 
 
 -/
 
-namespace HadronConstants.SpinFlavor
-open HadronConstants.AxialCount
+namespace HadronSubstrate.SpinFlavor
+open HadronSubstrate.AxialCount
 
 /-! ## `Σ G²` from carrier swaps
 
@@ -65,4 +65,4 @@ theorem sumG2_proton : sumG2 protonLit = smul (57 / 16) protonLit := by decide +
 /-- **`Σ G² = 33/16` on the Δ** (`u↑u↑u↑`). -/
 theorem sumG2_delta : sumG2 (ket3 0 0 0) = smul (33 / 16) (ket3 0 0 0) := by decide +kernel
 
-end HadronConstants.SpinFlavor
+end HadronSubstrate.SpinFlavor

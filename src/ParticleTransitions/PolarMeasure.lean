@@ -62,7 +62,7 @@ its resources. Thus the volume has a hard wall, and its modes are discrete.
 
 ## Rule 2: a particle that leaves has no walls
 
-An emitted particle leaves through the Toll boundary (`HadronConstants.TollGovernor`). No persistent
+An emitted particle leaves through the Toll boundary (`HadronSubstrate.TollGovernor`). No persistent
 volume refreshes it, so nothing confines it. Its modes are the modes of the unbounded lattice
 at its own spacing.
 
