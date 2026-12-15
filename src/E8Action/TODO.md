@@ -6,6 +6,10 @@ and inputs (Lorentzian signature, complex amplitudes) are in
 
 ## Open in the continuum, finite on the substrate
 
+- **Area law at `β = 1/2`.** Not a premise of any result (retired as a named input). It would
+  give a string tension, i.e. an upper bound on composite colour overheads beyond the flux floor.
+  Plain surface counting fails (`u · 20 ≈ 1.9 > 1`, `tools/area_law_surface_count.py`); a proof
+  needs correlation inequalities or a renormalization step.
 - **Mass gap of the substrate gauge field.** The continuum Yang-Mills gap is open; the substrate's
   transfer matrix on each finite torus has a spectral gap. The PM question is a lower bound uniform
   in the volume at the fixed spacing.

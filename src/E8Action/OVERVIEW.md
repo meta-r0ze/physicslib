@@ -542,9 +542,11 @@ about `20`, so `u · 20 ≈ 1.9 > 1` (`tools/area_law_surface_count.py`), and it
 input. The colour overhead used downstream is instead derived from the flux floor:
 `ParticleAction.ColourConfinement.fluxFloor = η/Δ` per flux link per tick, and
 `PersistenceMechanics.FluxShells.shells_cost` charges every shell around an isolated colour
-source. Costs are event counts, never negative, so no area law is needed for the colour-overhead
-bound (ParticleAction OVERVIEW, "Conservation and stability"). The Wilson-loop area law and the
-gauge mass gap remain open mathematical questions, not named premises.
+source. Costs are event counts, never negative. This is a lower bound (a floor per flux link);
+with the trivial per-triangle ceiling `0 ≤ Re tr(1 − U) ≤ 2N` (`LatticeGibbs.wilson_bounds`) it
+brackets the overhead, but no string tension or upper bound on a composite's colour overhead
+follows. No Lean result consumed the retired input. The Wilson-loop area law and the gauge mass
+gap remain open mathematical questions (TODO), not named premises.
 
 `GeometricGauge`, `ReciprocalLinks`, `ReciprocalReflection` give the geometric
 configuration-space gauge action and Gibbs invariance, with one reciprocal-link
