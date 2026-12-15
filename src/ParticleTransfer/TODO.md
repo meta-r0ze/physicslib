@@ -37,9 +37,7 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
   across the two carrier orbits.
 - **23.** Identify the serviced channels and the source of the signed
   basin strain in the two local strengths.
-- **Phase.** Establish a selective balance of column two and a physical
-  orientation for its imaginary part. A cyclic chart change preserves
-  incidence orientation.
+- **Phase.** Establish selective column-two balance and the physical ordering and contrast of the quartet ports in both sectors (SCOPE).
 - **Neutral labels.** Supply the independent rest operator, its ordering
   and projectors (ParticleConstants, "Neutrino rows"). Identify a reader
   independent of diagonal charged-output pricing.

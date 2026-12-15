@@ -101,9 +101,9 @@ theorem ckm_normSq_conj (c12 s12 c23 s23 c13 s13 : ℝ) (u : ℂ) (i j : Fin 3) 
 /-- **A mixing-based cost cannot select the CP branch.** Any cost that depends only on the
 squared moduli of the mixing matrix is invariant under `u ↦ ū` (`ckm_normSq_conj`), so the two
 CP branches tie: a conjugation-invariant cost has **no unique minimizer** and cannot pick a sign
-(the same obstruction as `ReferenceSelection.invariant_cost_tie` on the link side). The branch
-is therefore fixed by the **symmetry-breaking** reference orientation
-(`ChiralityConvention.Orientation.referenceOrientation`), not by a symmetric-cost selection. -/
+(the same obstruction as `ReferenceSelection.invariant_cost_tie` on the link side).
+A reference orientation needs a physical assignment to the ports of
+`oriented_ports` to determine the sign. -/
 theorem conjugate_cost_tie (cost : Matrix (Fin 3) (Fin 3) ℝ → ℝ)
     (hcost : ∀ m m', (∀ i j, m i j = m' i j) → cost m = cost m')
     (c12 s12 c23 s23 c13 s13 : ℝ) (u : ℂ) :
@@ -121,5 +121,26 @@ theorem paper_on_rule :
   simp only [PMNSIntervals.expected, PMNSIntervals.crossTerm_exact, PMNSIntervals.ruleNum]
   simp
   ring
+
+
+/-- The difference between opposite quarter-turn comparisons reads the
+oriented quartet. This needs a physical choice of which port is positive
+and coherent access to both products. -/
+theorem oriented_ports (V : Fin 3 → Fin 3 → ℂ) :
+    let a := V 0 0 * V 1 1
+    let b := V 0 1 * V 1 0
+    normSq (a + I*b) - normSq (a - I*b) = 4 * CKM.jarlskog V := by
+  simp [normSq_apply, CKM.jarlskog, mul_re, mul_im]
+  ring
+
+/-- Sector phases can be conjugated independently while preserving
+all entry weights and the real part of the phase. -/
+theorem reverse_branch (c s b t h j : ℝ) (u : ℂ) (hs : c^2+s^2=1) :
+    let V := CKM.ckm c s b t h j
+    (∀ i k, normSq (V (star u) i k) = normSq (V u i k)) ∧
+    (star u).re = u.re ∧ CKM.jarlskog (V (star u)) = -CKM.jarlskog (V u) := by
+  refine ⟨ckm_normSq_conj _ _ _ _ _ _ _ , by simp, ?_⟩
+  rw [CKM.jarlskog_ckm _ hs, CKM.jarlskog_ckm _ hs]
+  simp
 
 end ParticleTransfer.ReferenceFlavor

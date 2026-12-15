@@ -214,6 +214,8 @@ discard coherences and require another physical operation. Conversely
 `same_routes` allows arbitrary supplied neutral energies with the same
 route matrix. These are identifiability tests, with no new mass definition.
 
+**Branch test for both sectors.** `ReferenceFlavor.reverse_branch` preserves every entry weight and phase cosine while reversing J. Conjugation works independently in each sector. With a = V₀₀V₁₁ and b = V₀₁V₁₀, `oriented_ports` gives ‖a+i b‖² − ‖a−i b‖² = 4J. A reference label alone does not identify which comparison wins. Oriented quartet ports in SCOPE specifies the missing signed observation. The removal corner and column balance still supply only cosines.
+
 ## Flavor readout
 
 Flavor is a generation-label change in a charged-current event between entries of the
