@@ -585,3 +585,15 @@ whole for admitted local parts with the specified class actions.
 With static inputs idle, `future_iff` requires the present and next
 labels. Physical admission and the output interface remain open.
 See [the transfer report](../../tools/first_transfer_report.md).
+
+## First-transfer port
+
+`Flavor.FirstPort.recombine` gives a common final packet for change then
+stay and stay then change. `same_record_iff` and `after_consumer` test
+the clean heavy writer and its inverse. `bit_visible` and `exported`
+track a supplied bit through the closed ring or open exchange.
+`returned_flag` distinguishes the registration ledger from a reset.
+`export_order` exhibits serial templates with early, late or absent
+export. `shared_bank_blocked` excludes a shared pointwise protected
+destination for the diagonal companion. The physical port attachment
+is open. See [the port report](../../tools/first_port_report.md).

@@ -74,8 +74,10 @@ The implemented laws and stationary-part attachment are in OVERVIEW and
 
 ## First active pair
 
-- Determine whether the physical output port implements the controlled
-  return in `Flavor.FirstTransfer` before any record is discarded. Account
-  for the diagonal partner, reference maintenance on intermediate roots,
-  timing and control records. Derive the relative firing amplitude and
-  phase only for an admitted coherent execution.
+- Identify the first receiving line for the intermediate down packet
+  in the two equal-endpoint histories. Derive whether the address guard,
+  position bit, diagonal partner or completion time is exported before
+  coupled return or uncomputation. Establish the protected reference
+  register and the physical owner of the matching carrier.
+- Derive the relative firing amplitude and phase for any admitted
+  coherent execution, including the control that selects the path.
