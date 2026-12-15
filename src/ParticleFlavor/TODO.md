@@ -89,8 +89,11 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
   (balanced, lepton 23 ≈ 1/2), e–μ through the other wall (where the neutrino has no copy: a share,
   π/10, not two legs), and e–τ through the reference wall (one leg per outlet, 3/Z), which fits all
   three lepton forms. For quarks it would put the in-cycle share on |Vcb|, which the data rule out.
-  Open: is the quark readout's one-label shift derived (a property of the up–down pair, `U_uᴴ J U_d`),
-  or a fitted naming? Review this first: by the ParticleConstants order the CKM names are the odd ones out.
+  Derive whether the first quark transfer acts on reduced active classes
+  or on joint omitted labels. Use `ParticleAction.Flavor.ActiveAddress`
+  to check the companion return and colour independence before identifying
+  the reduced amplitude with the in-cycle share. Explain any difference
+  between quark and lepton reductions using their local protocols.
 - **Lepton phase.** Derive a phase-sensitive event law with an oriented reference or a different physical
   modulus map. LeptonAction.removal_excluded rules out applying the same
   quark removal equation to the declared three lepton magnitudes, even

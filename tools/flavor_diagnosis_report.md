@@ -166,3 +166,28 @@ same reduced matrix element for every colour. The pointwise weak
 toggle and the bare minimal displacement both fail as implementations.
 Until a local word satisfies this test, no aperture is identified with
 s12 and no new value or later angle is selected.
+
+## Checked result and next step
+
+Report e9a2298a preceded Lean. The diagnostic controls are in 696fd288.
+ParticleAction.Flavor.ActiveAddress (b9ccac29) proves the bank table
+from EPLabelGen for every channel, the first-pair routing distinction,
+the unique net completion and the colour obstruction. For a single
+active carrier plus common glue the required classes are respectively
+1 and 2. Applying the carrier first gives (0,1) in active,static
+order before glue gives (1,0). Thus the intermediate touches the
+reference. These are class equations only. No word, duration or
+probability is inferred from them.
+
+ParticleFlavor now asks which reduction licenses the active reading.
+ParticleAction tracks the local return. ParticleConstants tracks
+which residual records enter the mass-interface overlap. The
+certified values, placement, event definitions and mass rows are
+unchanged. Validation used the diagnosis Python test, the targeted
+Lean check of ParticleAction.Flavor.ActiveAddress and the level audit
+(zero upward edges). No full build was run.
+
+**Single next step.** Trace the first down-to-up 1–2 transition through
+the actual local return with a tagged companion, then compare the
+residual record against the no-change path for each colour. Check
+whether the two paths can interfere before pricing the aperture.
