@@ -552,3 +552,13 @@ For chronological axes 2, 1, 0, third_column gives p, (1−p)q, (1−p)(1−q)
 from transfers p and q. pair_asymmetry reduces the last two outputs to
 2q−1 if the pair survives. This calculation assumes the stated order and
 axes. No physical quarter-turn standard is inferred from the projectors.
+
+## Static input leakage
+
+`StaticLeakage.occupied_wire` specializes the occupied Schur block to
+the existing DetunedWire operator with a right diagonal weight.
+`column` and `gram_edge` give two candidate outputs per static input
+and one term per active pair. `cycle_balance` and `not_all_small` exclude
+uniformly smaller shifted entries at stationary resonance, even after
+both diagonal dressings. The flip placement and rates remain inputs.
+See [the leakage report](../../tools/static_leakage_report.md).

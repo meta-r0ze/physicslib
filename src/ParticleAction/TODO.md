@@ -64,3 +64,10 @@ The implemented laws and stationary-part attachment are in OVERVIEW and
 - Relate physical reference handoffs to left passages on the cumulative column-projector
   record. Derive which of the three forward-compatible orders is executed; a cumulative
   product can distinguish orders but is not an injective encoding of their histories.
+
+## Static inputs
+
+- Derive the relative complex flip rates and their placement in the
+  occupied Schur block for one down and one up protocol. Determine
+  whether the other wall is selected at resonance for each protocol
+  and identify the common time and phase reference for the two updates.
