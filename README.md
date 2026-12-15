@@ -16,9 +16,10 @@ The Lean proofs are as follows, each building on what comes before it. When some
  * [Persistence Mechanics](src/PersistenceMechanics): survival/hazard, selection
 
 ### PM applied to the Vacuum to get E8
- * [E8 Substrate](src/E8Substrate): The E8 lattice with its split on D4, clock 43, invariants, etc.
- * [E8 Action](src/E8Action): Dynamics on the substrate resulting in both the Lagrangian and General Relativity and gauge/scalar transport.
- * [E8 Constants](src/E8Constants): The properties of substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
+ * [E8 Substrate](src/E8Substrate): PM's Six pillars on the vacuum giving the E8 lattice with its split on D4, clock 43, invariants, etc.
+ * [E8 Action](src/E8Action): PM's OperatorAction on the substrate resulting in both the Lagrangian and General Relativity and gauge/scalar transport.
+ * [E8 Constants](src/E8Constants): PM's substrate partitioning (constants: fine-structure α, strong coupling α_s, weak mixing sin²θ_W, scalar quartic λ, electron Yukawa y_e, Higgs VEV v, Higgs mass m_H, Fermi constant G_F, gauge couplings g_W², g_Y², g_3²)
+ * [E8 Transfer](src/E8Transfer): PM's three transfer modes (conduction, promotion, jump).  How information crosses between nodes of the E8 substrate: node elimination, routes through or around the reference, transfer across a wall and its phase, and transfer rates.
 
 Draft paper write ups of these can be found here which provide a more narrative walkthrough.  Note that the Lean is more complete (being Lean) than the text.
 
@@ -31,13 +32,12 @@ Draft paper write ups of these can be found here which provide a more narrative 
  * [Particle Action](src/ParticleAction): Carrier catalogue, labels and generation geometry.
  * [Particle Constants](src/ParticleConstants): Fermion-sector partition coefficients: Tier Ladder subsystems.
  * [Particle Transitions](src/ParticleTransitions): Decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
-
-*Status*: Lean above this line has derivations in place with minor todos or work to support what comes below, below this line is currently partially done or drafts.
-
- * [Flavor](src/ParticleFlavor): Information transfer (flavor mixing, wall spectra, propagation)
+ * [Particle Transfer](src/ParticleTransfer): Particle's information crosses between generations: each transfer moves the whole record packet by one of three routes through the node. Flavor (the CKM and PMNS matrices) is its readout.
 
 ### PM applied on particle to get Hadrons
- * [Hadrons](src/PMHadrons): 3 subsystem PM rules resulting in Composite systems: proton, neutron, etc. Their mass and spin spectrum.
+*Status*: Lean above this line has derivations in place with minor todos or work to support what comes below, below this line is currently partially done or drafts.
+
+* [Hadrons](src/PMHadrons): 3 subsystem PM rules resulting in Composite systems: proton, neutron, etc. Their mass and spin spectrum.
  * [Hadrons Decay](src/PMHadronsDecay): Composite transitions: neutron, pion and kaon widths and lifetimes, decay constants (f_π, f_K), g_A dressed by the pion cloud, and the tau's hadronic width. 
 
 ### PM applied on hadrons to get atoms
@@ -66,7 +66,7 @@ Every value has a Lean proof chain that can also be outputted:
 Some other excellent examples (see complete list in the e8p output) include:
  * E8Constants: fermi_constant or higgs_mass
  * ParticleConstants: muon_ratio
- * ParticleFlavor: cabibbo
+ * ParticleTransfer: cabibbo
  * PMHadrons: proton_ratio
  * PMHadronsDecay: f_pi_mev
  * PMCosmology: hubble_late and hubble_sigma
