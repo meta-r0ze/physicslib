@@ -1,3 +1,4 @@
+import ParticleSubstrate.SubstrateSchedule
 import ParticleTransfer.CKM
 import E8Substrate.E8Values
 
@@ -98,5 +99,18 @@ theorem least_envelope {ι : Type*} [DecidableEq ι] (path paid : Finset ι)
   rw [hzero] at h
   exact ⟨le_antisymm ((hw 0).le_iff_le.mp h) he,
     Finset.sdiff_eq_empty_iff_subset.mp (Finset.card_eq_zero.mp hzero)⟩
+
+open ParticleSubstrate.SubstrateSchedule
+
+/-- With D distinct path keys the full saving is equivalent to exact
+reuse of the refresh booking. A key means the same work in the same
+slot. The equivalence cannot certify physical reuse from equal sizes. -/
+theorem refresh_credit_iff {o : Choice} (C : VectorChart o)
+    (path : Booking) (hn : path.card = D) :
+    geometricIndex - Real.pi * ((path ∩ C.axisBooking).card : ℝ) =
+      geometricIndex - Real.pi * (D : ℝ) ↔ path = C.axisBooking := by
+  rw [full_credit_iff path C.axisBooking hn]
+  exact ⟨fun h => Finset.eq_of_subset_of_card_le h (by rw [C.axis_card, hn]),
+    fun h => h.le⟩
 
 end ParticleTransfer.PromotionPath

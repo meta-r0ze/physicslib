@@ -118,6 +118,22 @@ The lepton use of this nine-entry table is in [Leptons](#leptons).
 ParticleAction `NodeBoundary.mode` assigns the modes to the three classes (0 conduction,
 2 promotion, 1 jump). The lepton chart follows conditionally below.
 
+**Refresh booking.** On the chart omitting class 2, `HalfTurnAperture.refresh_shares`
+reads the same class-1 eight alongside six unbooked vectors for quarks or two booked
+vectors for leptons. Equal sharing gives π/14 and π/10. Only the first channel set
+is the residual per sector. The lepton share still needs a whole-jump interpretation.
+
+**Service identity.** `PromotionPath.refresh_credit_iff` strengthens the coverage test
+for D distinct keys. Full credit holds exactly when the path equals the axis booking.
+One way to establish equality would be to prove vector confinement and both symmetries
+directly for the physical path on the same service keys. The Selection Principle applies
+to recurring costs once the shared return is feasible. It cannot identify two jobs.
+
+**Clock orientation.** Holding the same odd refresh, successor and booking fixed,
+`ReferenceFlavor.reverse_branch` still allows conjugating either phase. The booking
+and class counts do not depend on phase. A rule coupling the directed successor to
+a signed quartet comparison is missing.
+
 **Conduction.** The Particle colour screen agrees with the axis test for every signed matter label. With Minimal coherent closure (SCOPE), the least count is one for leptons and two for quarks. Composing local amplitudes gives squared moduli G and G² respectively, without recording alternatives. This proves the readout distinction conditionally and leaves the common channel share separate.
 
 **Promotion coverage.** `PromotionPath.full_credit_iff` gives the full Dπ saving exactly when every path service belongs to the paid set. Equal counts can hide disjoint services. Under Reference promotion service (SCOPE), `least_envelope` forces width one and full coverage together. This supplies the envelope for `(π+χ)/(Z−Dπ)` and leaves the output booking separate.

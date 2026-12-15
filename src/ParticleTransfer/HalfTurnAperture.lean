@@ -1,3 +1,4 @@
+import ParticleSubstrate.SubstrateSchedule
 import ParticleAction.Transfer.HalfTurnMixing
 import ParticleTransfer.KronSeries
 import ParticleTransfer.TransferGraph
@@ -70,6 +71,21 @@ theorem channels_total (N : ℕ) (hN : 0 < N) :
   have hN' : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
   simp only [ohmic, div_one, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   field_simp
+
+open ParticleSubstrate.SubstrateSchedule
+
+/-- Read both apertures directly on one service chart. The eight
+class-one services occur in both readings. Equal sharing and the
+choice of transfer using each share remain separate. -/
+theorem refresh_shares {o : Choice} (C : VectorChart o) (s : Fin 2) (h : o s = 2) :
+    ohmic (Real.pi / (((Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
+      C.key (s,v) ∉ C.axisBooking).card + (classServices o s 1).card : ℕ) : ℝ)) 1 =
+        Real.pi / 14 ∧
+    ohmic (Real.pi / (((Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>
+      C.key (s,v) ∈ C.axisBooking).card + (classServices o s 1).card : ℕ) : ℝ)) 1 =
+        Real.pi / 10 := by
+  rw [(C.channels s h).1, (C.channels s h).2]
+  norm_num [ohmic]
 
 theorem in_cycle_quark :
     ohmic (Real.pi / ((Finset.univ.filter fun v : E8Constants.CarrierRepresentation.V =>

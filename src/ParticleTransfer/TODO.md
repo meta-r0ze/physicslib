@@ -24,9 +24,12 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 - **Promotion read locally or at the output.** `CKM.ckm` sets b = p/H; a local reading gives
   V_cb = Hp (H = c13, a 10⁻⁵ effect). Named booking premise; settle only if a value needs it.
 
+- **Promotion service identity.** Establish that the one-cell return reuses the four axis
+  jobs on the same refresh (SCOPE). Test confinement and symmetry on its actual keys.
+
 ## Conduction (quark 12)
 
-- Establish the common share across the 6 and 8 carrier orbits and the local feasibility and equal conditional weights in Minimal coherent closure (SCOPE).
+- Establish the local feasibility and equal conditional weights in Minimal coherent closure (SCOPE).
 
 ## Leptons
 
