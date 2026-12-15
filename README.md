@@ -27,20 +27,23 @@ Draft paper write ups of these can be found here which provide a more narrative 
 * https://github.com/meta-r0ze/PM_Quantum_Vacuum_II
 * https://github.com/meta-r0ze/PM_Quantum_Vacuum_III
 
-### PM applied to the E8 to get the Particle substrate
+### PM applied to the E8 to get Particles
  * [Particle Substrate](src/ParticleSubstrate): Each E8 node is a reversible cellular automaton transferring information between nodes (OR, AND), clock symmetry, graded spin lift and the Wilson-root walk; node registration, records and decay.
  * [Particle Action](src/ParticleAction): Carrier catalogue, labels and generation geometry.
  * [Particle Constants](src/ParticleConstants): Fermion-sector partition coefficients: Tier Ladder subsystems.
  * [Particle Transitions](src/ParticleTransitions): Decays on the Tier Ladder rows: decay registry, muon width, tau leptonic widths and QED Loops.
  * [Particle Transfer](src/ParticleTransfer): Particle's information crosses between generations: each transfer moves the whole record packet by one of three routes through the node. Flavor (the CKM and PMNS matrices) is its readout.
 
-### PM applied on particle to get Hadrons
+### PM applied on Particle to get Hadrons
 *Status*: Lean above this line has derivations in place with minor todos or work to support what comes below, below this line is currently partially done or drafts.
 
-* [Hadrons](src/PMHadrons): 3 subsystem PM rules resulting in Composite systems: proton, neutron, etc. Their mass and spin spectrum.
- * [Hadrons Decay](src/PMHadronsDecay): Composite transitions: neutron, pion and kaon widths and lifetimes, decay constants (f_π, f_K), g_A dressed by the pion cloud, and the tau's hadronic width. 
+ * [Hadron Substrate](src/HadronSubstrate): What a hadron is: composites of catalogue objects, the nucleon systems on the colour axes, minimum room, the one-cycle causal cone, and the counts a composite reads (line, cell, spin-flavour, axial, channel shares, strange register).
+ * [Hadron Action](src/HadronAction): The composite's own execution: closure and charge switches, hold and covering, the closed hold, the nucleon as parts + binding + interface + whole, and the records an event moves.
+ * [Hadron Constants](src/HadronConstants): Masses and spectrum: the proton, neutron, pion and kaon ledgers as template + rest, the nucleon ledger by system rows, the pair spin price, magnetic shares.
+ * [Hadron Transitions](src/HadronTransitions): One hadron becomes its products: species decay ledger, channel class, neutron, pion and kaon widths and lifetimes, f_π, f_K, g_A from the pion cloud, the tau's hadronic width.
+ * [Hadron Transfer](src/HadronTransfer): Information transfer between hadrons (nucleon–nucleon).
 
-### PM applied on hadrons to get atoms
+### PM applied on Hadrons to get Atoms
  * [Atoms](src/PMAtoms): Further recursive systems: nucleus (the shape is sort of like chemistry), shell, atom (e8p has full periodic table list of particles that can persist)
 
 ### Looking at the E8 Substrate lifespan
