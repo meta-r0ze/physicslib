@@ -37,6 +37,10 @@ visible Gram is (515/516)·I; the in-block transfer is coherent by the same even
   quark in-cycle share reads as an amplitude and a lepton one as a probability (`ConductionRule`).
   Closure, not the lattice symmetry, gives the equal share: the lepton-axis stabilizer has two
   orbits on the 14 quark channels, sizes 6 and 8.
+  Lead (2026-12-15): read the split by registration. A route that leaves no registered record
+  (the coherent in-block transfer, SCOPE) gives an amplitude; a passage that registers (the
+  reference's own passage on the lepton axis, Landauer) gives a probability. Test it against the
+  lepton 12 route (Leptons, below), which this reading needs to be a registering passage.
 
 ## Promotion (23)
 
