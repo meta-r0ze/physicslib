@@ -3,14 +3,6 @@
 The six terms are derived (OVERVIEW, "Six terms"). Their link to the Execution records is in
 E8Action OVERVIEW ("Necessity and price"); what is open there is E8Action's (bridge (b)).
 
-## Occupancy cost
-
-- **Composite footprints.** Connect admitted configurations to their phase-account footprints and cell
-  ledgers. For a record, events are its mass at the physical tick (`ClockScale.mass_reading_iff`,
-  E8Action `ModeRecord.tick_forced`). Open: the footprint-to-record bridge for the composite ledgers
-  (Hadrons `Occupancy`, `NucleonBase`: their cell counts as a composite's lines, E8Action
-  `CompositeExecution`). Do not identify classical reversal counts with phase units without a bridge.
-
 ## Postulates: missing implications
 
 Not on the work path: these are the substrate's postulates (SCOPE), listed so each stays visible.

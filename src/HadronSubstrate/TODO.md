@@ -35,12 +35,28 @@ nucleon operational-action pass is `tools/hadron_action_report.md` / `tools/hadr
 - Establish the actual persistence predicate and cell-placement map in `Occupancy`. Distinct
   minimum placements may share a derived minimum cardinality; placement uniqueness is a separate
   question, not a prerequisite for deriving the number.
+- Connect admitted composite configurations to their phase-account footprints and cell ledgers.
+  For a record, events are its mass at the physical tick (`E8Substrate.ClockScale.mass_reading_iff`,
+  E8Action `ModeRecord.tick_forced`). Open: the footprint-to-record bridge for the composite
+  ledgers (`Occupancy`, `NucleonBase`: their cell counts as a composite's lines, E8Action
+  `CompositeExecution`). Do not identify classical reversal counts with phase units without a
+  bridge.
 
 ## 2. Joint spin, levels and occupation
 
 - Determine whether the held spin record is whole-held or a genuine persistent pair subsystem.
   Supply a joint colour/spin candidate space, invariant readout, admitted update and injective
   metadata encoding. Prove independent/disjoint ownership before summing pair reservations.
+  `E8Action.PairSubRecord.held_on_all_colours` gives 3/9 held states under colour-blindness;
+  injective encoding needs at least that many levels. Reading each level as a line reserves
+  capacity, not full occupation (`CapacityPartitioning.capacity_of_levels`,
+  `occupied_le_reserved`). The product in `flipPrice` remains a borrowed moment reading. Cheap
+  ParticleConstants-row tests of demand ratios, inverse demand, integer line counts and unused
+  capacity all fail across mesons and baryons (`tools/spin_level_occupancy.py`, report beside it);
+  none is promoted to a new Lean price. A universal additive pair-only price also forces
+  Σ*−Σ = Ξ*−Ξ with the existing spin weights; derive an environment-dependent execution or an
+  additional spin-dependent whole term. The single-state encoding result leaves contact occupation
+  unspecified.
 - Derive the orientation demand, drift, tolerance and service schedule, including the spectator
   and whole feedback. The projector sum `alignedPairs` alone is not a classical count of pair
   records. Derive total occupation after the demand is known; reserved levels do not saturate it.

@@ -535,15 +535,16 @@ shows closed injective updates cannot finitely prepare a stationary state.
 
 ## Gauge, Yang–Mills and limits
 
-**Area law at the derived coupling (named input `AreaLawInput`).** `GaugePriceScale` fixes
-`β = 1/2` on `Re tr(1 − U)` (`β_W = N/2`). At `β = 1/2` the fundamental character coefficient of
-`exp(β Re tr U)` on SU(3) is `u = 0.093` (Haar Monte Carlo), so the leading-order string tension
-`-ln u ≈ 2.4` per plaquette is positive. Proof routes checked (2026-12-06): `MassGap`'s polymer
-criterion (`SlabGap`, `√q ≤ 1/(16 (D+1)^2)`) needs a parameter near `1e-14`, 13 orders below `u`;
-plain surface counting (`tools/area_law_surface_count.py`: 1, 21, 423, 8524, 174510, growth about
-20) gives `u · 20 ≈ 1.9 > 1`. The expansion is far from its edge (tetrahedra weigh `9 u^4 ≈ 7e-4`).
-So the area law is a named lattice input (SCOPE); a proof needs correlation inequalities or a
-renormalization step (see `4D_Wilson_Loop_RG` in the shared folder).
+**Colour overhead bound without an area law.** `GaugePriceScale` fixes the gauge price scale
+`β = 1/2` on `Re tr(1 − U)` (`β_W = N/2`). The earlier named lattice input for a Wilson-loop area
+law is retired: the plain surface-counting bound has character activity `u = 0.093` and growth
+about `20`, so `u · 20 ≈ 1.9 > 1` (`tools/area_law_surface_count.py`), and it does not prove the
+input. The colour overhead used downstream is instead derived from the flux floor:
+`ParticleAction.ColourConfinement.fluxFloor = η/Δ` per flux link per tick, and
+`PersistenceMechanics.FluxShells.shells_cost` charges every shell around an isolated colour
+source. Costs are event counts, never negative, so no area law is needed for the colour-overhead
+bound (ParticleAction OVERVIEW, "Conservation and stability"). The Wilson-loop area law and the
+gauge mass gap remain open mathematical questions, not named premises.
 
 `GeometricGauge`, `ReciprocalLinks`, `ReciprocalReflection` give the geometric
 configuration-space gauge action and Gibbs invariance, with one reciprocal-link
