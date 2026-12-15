@@ -74,10 +74,11 @@ The implemented laws and stationary-part attachment are in OVERVIEW and
 
 ## First active pair
 
-- Identify the first receiving line for the intermediate down packet
-  in the two equal-endpoint histories. Derive whether the address guard,
-  position bit, diagonal partner or completion time is exported before
-  coupled return or uncomputation. Establish the protected reference
-  register and the physical owner of the matching carrier.
-- Derive the relative firing amplitude and phase for any admitted
-  coherent execution, including the control that selects the path.
+- Specify the persistent local service for the equal-endpoint histories.
+  Determine whether it protects the inverse comparison or only the packet
+  label. Test whether every distinguishing residual admits a cheaper clean
+  replacement after pricing inverse work, reset, timing and reference
+  protection. Include the matching carrier in the capacity test.
+- Derive a lower bound on required transfer and the complete marginal
+  account for that service. Test feasibility of the saturated clean
+  budget before inferring a nonzero amplitude.

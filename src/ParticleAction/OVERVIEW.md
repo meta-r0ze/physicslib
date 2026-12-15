@@ -597,3 +597,15 @@ track a supplied bit through the closed ring or open exchange.
 export. `shared_bank_blocked` excludes a shared pointwise protected
 destination for the diagonal companion. The physical port attachment
 is open. See [the port report](../../tools/first_port_report.md).
+
+## Persistence at the first transfer
+
+`Flavor.FirstSelection.export_tie` isolates the unpriced part of
+the record export. `free_remainder` proves that lower bounds on that
+part alone cannot select a schedule. `clean_iff` characterizes clean
+minima by strict admitted replacements. `return_loss` and
+`flag_properties` give the inverse comparison test. Under a compulsory
+amplitude load, common positive marginal price, billed return loss and
+an attainable clean budget, `selected_return` forces equal saturated
+amplitudes and equal residual vectors in the comparison frame. See
+[the selection report](../../tools/first_selection_report.md).
