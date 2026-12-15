@@ -301,9 +301,9 @@ def report():
                ("src/E8Action/Machine/ClockRing.lean", "rootCodes"),
                ("src/E8Action/Machine/CarrierEvents.lean", "classLabel"),
                ("src/E8Action/Machine/CarrierWeyl.lean", "realMatrix"),
-               ("src/ParticleFlavor/GenerationCurrent.lean", "shift_false_then_glue"),
+               ("src/ParticleTransfer/GenerationCurrent.lean", "shift_false_then_glue"),
                ("src/E8Constants/CarrierActions.lean", "weak"),
-               ("src/ParticleFlavor/RefreshLabel.lean", "refresh_not_label_change"),
+               ("src/ParticleTransfer/RefreshLabel.lean", "refresh_not_label_change"),
                ("src/E8Substrate/Impedance.lean", "baseline")]
     return dict(sources=[declaration(p, n)[1] for p, n in sources], geometry=geometry_data,
                 native_rotation_inventory=rotations, comparisons=fixed, all_one_tick_modes=modes,

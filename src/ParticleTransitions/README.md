@@ -1,7 +1,7 @@
 # ParticleTransitions
 
 Elementary-particle decays: the mass-free rate machinery and the widths on the Tier Ladder rows.
-Masses come from `ParticleConstants.Values`. Sits above ParticleConstants and below ParticleFlavor.
+Masses come from `ParticleConstants.Values`. Sits above ParticleConstants and below ParticleTransfer.
 Hadron decays are in [HadronTransitions](../HadronTransitions/README.md).
 
 | Start here | Purpose |

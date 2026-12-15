@@ -13,7 +13,7 @@ configurations its matrix is real; this module asks what reality alone does to t
 * `theta_real_iff`: the weight `e^{iθ}` of the winding-one topological sector is real exactly
   when `θ ∈ πℤ`; `real_weights_iff`: all winding weights `e^{inθ}` are real exactly then. A real
   update therefore leaves only `θ = 0` or `θ = π`.
-* The Jarlskog counterpart is `ParticleFlavor.CKM.jarlskog_real` and `cp_needs_complex_mixing`:
+* The Jarlskog counterpart is `ParticleTransfer.CKM.jarlskog_real` and `cp_needs_complex_mixing`:
   a real mixing matrix has `J = 0`, so the measured `J ≈ 3×10⁻⁵` needs a non-real amplitude.
 
 So reality of the update cannot be the whole strong-CP mechanism: the same reality that forces

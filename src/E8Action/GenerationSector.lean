@@ -6,7 +6,7 @@ import Mathlib.Tactic
 /-!
 # The generation sector of the update: which moves keep or change a generation
 
-Foundation for the flavor sector (`ParticleFlavor`), which reached several forks it could not settle
+Foundation for the flavor sector (`ParticleTransfer`), which reached several forks it could not settle
 without knowing what the update itself does to generations. This module inventories the moves on the
 glue-class labels, exhaustively.
 

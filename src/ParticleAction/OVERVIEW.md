@@ -196,14 +196,14 @@ every admitted update. They select no generator, mass, mixing angle or event ord
 | `JointSuccessorConstraints`, `RootCollisionRoutes`, `WallCrossing` | Successor limits; reversible port routings; chirality crossing at a wall | Not a selected vertex |
 
 The Flavor CKM factors `rot23`, `rot13`, `rot12` satisfy `one_class_node` with reference classes
-0, 1, 2 (ParticleFlavor `CKM`). The written product acts with references 2, 1, 0. Forward
+0, 1, 2 (ParticleTransfer `CKM`). The written product acts with references 2, 1, 0. Forward
 composition admits three reference orders; the data cannot separate them (J moves by at most
 2.5 %, `tools/ckm_order_check.py`). The order is a named premise.
 
 ## Flavour transfer
 
 A generation is a packet of three class slots, read from the placed E8 channels
-(`Flavor.ActiveAddress.bank_class`):
+(`Transfer.ActiveAddress.bank_class`):
 
 | Family | Active | Static | Omitted |
 | --- | --- | --- | --- |
@@ -216,7 +216,7 @@ A generation is a packet of three class slots, read from the placed E8 channels
   (`first_pair`, `completion`; `GenerationCurrent.no_single_shift_changes`).
 - Flavor's `TransferGraph` labels transfers by the omitted class. The current acts on the active
   class. The two charts differ by one cyclic step. This is the frame shift in the Flavor TODO.
-- `Flavor.FirstTransfer` builds the first ↔ second transfer from existing reflection and
+- `Transfer.FirstTransfer` builds the first ↔ second transfer from existing reflection and
   inverse-triality words (`endpoints`). Without a return, the companion records the path and the
   two paths do not interfere (`raw`). A local, reversible return controlled by the outgoing
   carrier gives a common record (`decoded`). The active transfer is lumpable for the label
@@ -242,7 +242,7 @@ retired on 2026-12-15; git keeps them. What they showed:
 | The hop-record mass operators give the same eigenbasis in every charged sector, so CKM = identity under a common ladder identification. Mixing needs one static input that reaches two active outputs without cancellation. | mass-frame run |
 | Stationary leakage cannot be uniformly small (δ³ = −k₀k₁k₂). Mixing must come from the difference between sectors. | static-leakage run |
 | A generation change moves the whole packet. Coherence needs the companion to return before any irreversible read. The schedule admits export before, after or never; selection decides only with the complete persistence cost. | `ActiveAddress`, `FirstTransfer`; port and selection runs |
-| The quark removal rule does not apply to leptons. | ParticleFlavor `LeptonAction.removal_excluded` |
+| The quark removal rule does not apply to leptons. | ParticleTransfer `LeptonAction.removal_excluded` |
 | Method: when a run ends "needs a narrower input" twice, stop tracing. Apply a pillar or selection constraint, or record a named premise. | All of the above |
 
 
@@ -250,7 +250,7 @@ retired on 2026-12-15; git keeps them. What they showed:
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Catalogue generation identity and placed-channel/root tables | GenerationKeys; E8Action.ClockAlignment / ParticleSubstrate.GenerationClock; E8Action.GenerationEncoding/Walls | ParticleConstants MassHop and derived mass readings; ParticleFlavor family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
+| Catalogue generation identity and placed-channel/root tables | GenerationKeys; E8Action.ClockAlignment / ParticleSubstrate.GenerationClock; E8Action.GenerationEncoding/Walls | ParticleConstants MassHop and derived mass readings; ParticleTransfer family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
 
 
 ### Older ledgers still imported

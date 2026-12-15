@@ -16,8 +16,8 @@ Consequences for a persistence-by-cost argument:
   cost resolves a choice — e.g. the two D₄ sectors (`E8Constants.SectorExchange`),
   or the uniform law (`LawSelection.uniform_law`);
 * a **continuous** symmetry always ties and leaves the choice to a symmetry-breaking
-  input — e.g. the CP-sign phase conjugation (`ParticleFlavor.ReferenceSelection`,
-  `ParticleFlavor.ReferenceFlavor.conjugate_cost_tie`).
+  input — e.g. the CP-sign phase conjugation (`ParticleTransfer.ReferenceSelection`,
+  `ParticleTransfer.ReferenceFlavor.conjugate_cost_tie`).
 
 So "is this input derivable?" reduces to "is the relevant symmetry discrete *and*
 does the cost force a unique minimizer?".

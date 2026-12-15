@@ -1,5 +1,5 @@
 import PMCosmology.SubstrateLoad
-import ParticleFlavor.Values
+import ParticleTransfer.Values
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! Bookkeeping and conditional primordial formulas. Channel labels are not
@@ -50,20 +50,20 @@ theorem baryon_ratio_strictMono : StrictMono baryonRatio := by
 /-- The CKM matrix's invariant and the separate geometric formula give
 strictly different primordial outputs under the same conversion rule. -/
 theorem cp_input_changes_prediction :
-    baryonRatio ParticleFlavor.Values.jarlskog < baryonRatio ParticleFlavor.Values.jarlskogGeo := by
+    baryonRatio ParticleTransfer.Values.jarlskog < baryonRatio ParticleTransfer.Values.jarlskogGeo := by
   apply baryon_ratio_strictMono
-  have h1 := ParticleFlavor.Values.jarlskog_bounds
-  have h2 := ParticleFlavor.Values.jarlskogGeo_bounds
+  have h1 := ParticleTransfer.Values.jarlskog_bounds
+  have h2 := ParticleTransfer.Values.jarlskogGeo_bounds
   linarith
 
 /-- Frozen rational windows, not a likelihood analysis or new measurements. -/
 theorem baryon_windows :
-    5.90e-10 < baryonRatio ParticleFlavor.Values.jarlskog ∧
-    baryonRatio ParticleFlavor.Values.jarlskog < 5.91e-10 ∧
-    6.07e-10 < baryonRatio ParticleFlavor.Values.jarlskogGeo ∧
-    baryonRatio ParticleFlavor.Values.jarlskogGeo < 6.08e-10 := by
-  have h1 := ParticleFlavor.Values.jarlskog_bounds
-  have h2 := ParticleFlavor.Values.jarlskogGeo_bounds
+    5.90e-10 < baryonRatio ParticleTransfer.Values.jarlskog ∧
+    baryonRatio ParticleTransfer.Values.jarlskog < 5.91e-10 ∧
+    6.07e-10 < baryonRatio ParticleTransfer.Values.jarlskogGeo ∧
+    baryonRatio ParticleTransfer.Values.jarlskogGeo < 6.08e-10 := by
+  have h1 := ParticleTransfer.Values.jarlskog_bounds
+  have h2 := ParticleTransfer.Values.jarlskogGeo_bounds
   have hp1 := Real.pi_gt_d6
   have hp2 := Real.pi_lt_d6
   have hd : 0 < 16168*Real.pi := by positivity

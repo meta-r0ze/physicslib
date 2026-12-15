@@ -1,12 +1,12 @@
 import HadronSubstrate.Occupancy
-import ParticleFlavor.ConductionRule
+import ParticleTransfer.ConductionRule
 import ParticleSubstrate.HandoffAdmittance
 
 /-!
 # An event on a coloured constituent moves two records
 
-ParticleFlavor reads a path conductance `G` as a quark amplitude and a lepton probability
-(`ParticleFlavor.ConductionRule.readout`), and its candidate reason is the passage count
+ParticleTransfer reads a path conductance `G` as a quark amplitude and a lepton probability
+(`ParticleTransfer.ConductionRule.readout`), and its candidate reason is the passage count
 (`ConductionRule.passages`, `readout_sq_passages`): an event moves `n` records across the interface,
 each with probability `G`, so the event has probability `G ^ n`. This module derives `n` from the
 composite, the level where owners exist.
@@ -29,7 +29,7 @@ composite, the level where owners exist.
 
 Premises (cited): Closure's one price, and independent crossings (the survival law's form). Check
 left: t is not read by colour (FC `TopReading.top_unread`), so a top event has no owner and reads
-`n = 1` (ParticleFlavor TODO).
+`n = 1` (ParticleTransfer TODO).
 -/
 
 namespace HadronSubstrate.EventPassages
@@ -66,8 +66,8 @@ def eventPassages (o : Object) : ℕ := 1 + ownerPassage o
 
 /-- **The passage count of `ConductionRule` is the owner count.** -/
 theorem eventPassages_eq_passages (o : Object) :
-    eventPassages o = ParticleFlavor.ConductionRule.passages (decide (Composite.ColourNeutral [o])) := by
-  unfold eventPassages ownerPassage ParticleFlavor.ConductionRule.passages
+    eventPassages o = ParticleTransfer.ConductionRule.passages (decide (Composite.ColourNeutral [o])) := by
+  unfold eventPassages ownerPassage ParticleTransfer.ConductionRule.passages
   by_cases h : Composite.ColourNeutral [o] <;> simp [h]
 
 /-- **A coloured carrier's event moves two records.** -/

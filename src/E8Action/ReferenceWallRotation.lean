@@ -20,13 +20,13 @@ persistence states on that wall are the eigenvectors of `M Mᴴ`.
 `|dᵢ/dⱼ| · |κ_O/δ_O|`: the ratio of the two label states' masses (at `δ_O` dominant the masses are
 `|δ_O dᵢ|`) times the other wall's carrier-to-detuning ratio. The rotation on the other wall
 (`Mᴴ M = Xᴴ |D_R|² X`) has no such factor. So if the charged current's persisting states are those
-of the wall it acts on, `U` in ParticleFlavor's `U_uᴴ J U_d` is close to `1` wherever the label states'
+of the wall it acts on, `U` in ParticleTransfer's `U_uᴴ J U_d` is close to `1` wherever the label states'
 masses are hierarchical, whatever `δ_O` is (given `|κ_O| ≲ |δ_O|`). For two label states with
 comparable `|dᵢ|` there is no suppression.
 
 * `det_X`, `det_M`: `det X = δ³ + κ₀κ₁κ₂` and `det M = d₀d₁d₂ (δ³ + κ₀κ₁κ₂)`. The product of the three
   masses carries the other wall's carrier cycle product, the same rephasing invariant as the event's
-  (`ParticleFlavor.EventTransfer.cycle_invariant`); with `δ` real, its phase relative to `δ³` is the only
+  (`ParticleTransfer.EventTransfer.cycle_invariant`); with `δ` real, its phase relative to `δ³` is the only
   complex number the wall factor's determinant can carry.
 
 **The charged current reads this side.** `CompositeSchur.composite_schur_blocks`: the light Dirac

@@ -8,7 +8,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 This module is the Hermitian-link route to `θ̄` only. It is superseded for `θ̄` by
 `ThetaBarSelection`, and `E8Action.GenerationParity` shows the generation crossing is never
-Hermitian; `WallParityExchange` and `ParticleFlavor.MassMixing` still use it, and `cp_with_hermitian`
+Hermitian; `WallParityExchange` and `ParticleTransfer.MassMixing` still use it, and `cp_with_hermitian`
 stands on its own. The vacuum weight `Z`, which used to live here and is the current route's
 machinery, is in `VacuumWeight`.
 

@@ -3,7 +3,7 @@ import HadronSubstrate.CompositeMasses
 import HadronSubstrate.CompositeMasses
 import ParticleTransitions.Widths
 import ParticleAction.SharedUnits
-import ParticleFlavor.Values
+import ParticleTransfer.Values
 import E8Constants.Values
 import ParticleAction.SharedUnits
 import E8Substrate.E8Values
@@ -19,7 +19,7 @@ Two-body charged-kaon width:
 
 The E8 width uses `f_K = v/(Δ²−ν²)` (an assigned formula, a model input) and
 `|V_us| = s₁₂ c₁₃`, the `(u,s)` entry of the standard-parametrization CKM matrix
-`ParticleFlavor.CKM.ckm` with Paper IV's angles (`vusE8_eq_ckm`).
+`ParticleTransfer.CKM.ckm` with Paper IV's angles (`vusE8_eq_ckm`).
 -/
 
 noncomputable section
@@ -49,13 +49,13 @@ noncomputable def kaonDecayConstantE8 : ℝ :=
     (((E8Substrate.E8Values.Delta : ℝ) ^ 2 - (E8Substrate.E8Values.nu : ℝ) ^ 2))
 
 /-- E8 `|Vus| = s₁₂ c₁₃`, the `(u,s)` entry of the standard-parametrization CKM matrix. -/
-abbrev vusE8 : ℝ := ParticleFlavor.Values.vus
+abbrev vusE8 : ℝ := ParticleTransfer.Values.vus
 
-/-- `vusE8` is the `(0,1)` entry of `ParticleFlavor.CKM.ckm` with Paper IV's angles, for any phase. -/
+/-- `vusE8` is the `(0,1)` entry of `ParticleTransfer.CKM.ckm` with Paper IV's angles, for any phase. -/
 theorem vusE8_eq_ckm (u : ℂ) :
-    ParticleFlavor.CKM.ckm ParticleFlavor.CKM.c12 ParticleFlavor.CKM.s12 ParticleFlavor.CKM.c23 ParticleFlavor.CKM.s23
-      ParticleFlavor.CKM.c13 ParticleFlavor.CKM.s13 u 0 1 = (vusE8 : ℂ) := by
-  simp [ParticleFlavor.CKM.ckm, vusE8, ParticleFlavor.Values.vus]
+    ParticleTransfer.CKM.ckm ParticleTransfer.CKM.c12 ParticleTransfer.CKM.s12 ParticleTransfer.CKM.c23 ParticleTransfer.CKM.s23
+      ParticleTransfer.CKM.c13 ParticleTransfer.CKM.s13 u 0 1 = (vusE8 : ℂ) := by
+  simp [ParticleTransfer.CKM.ckm, vusE8, ParticleTransfer.Values.vus]
 
 /-- E8 kaon width. -/
 noncomputable def kaonWidthE8 : ℝ :=
@@ -76,9 +76,9 @@ theorem kaonDecayConstantE8_bounds :
 
 /-- Broad enclosure of `|V_us| = s₁₂ c₁₃`. -/
 theorem vusE8_bounds : (0.2242 : ℝ) < vusE8 ∧ vusE8 < (0.2245 : ℝ) := by
-  have hs := ParticleFlavor.Values.s12_bounds
-  have hc := ParticleFlavor.Values.c13_bounds
-  unfold vusE8 ParticleFlavor.Values.vus
+  have hs := ParticleTransfer.Values.s12_bounds
+  have hc := ParticleTransfer.Values.c13_bounds
+  unfold vusE8 ParticleTransfer.Values.vus
   constructor <;> nlinarith [hs.1, hs.2, hc.1, hc.2]
 
 /-- Broad enclosure of the kaon two-body phase-space factor. -/

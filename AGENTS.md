@@ -29,7 +29,7 @@ src/E8Transfer.lean          + src/E8Transfer/
 src/ParticleSubstrate.lean         + src/ParticleSubstrate/
 src/ParticleAction.lean + src/ParticleAction/
 src/ParticleConstants.lean  + src/ParticleConstants/
-src/ParticleFlavor.lean            + src/ParticleFlavor/
+src/ParticleTransfer.lean            + src/ParticleTransfer/
 src/ParticleTransitions.lean + src/ParticleTransitions/
 src/HadronConstants.lean   + src/HadronConstants/
 src/HadronSubstrate.lean           + src/HadronSubstrate/
@@ -106,7 +106,7 @@ Three groups (`src/AuditDependencies.lean` enforces them):
 | Group | Libraries, in default order | May import |
 | --- | --- | --- |
 | Foundation | PersistenceMechanics, E8Substrate, E8Action with `E8Action.Machine`, E8Constants, E8Transfer | Only earlier Foundation libraries |
-| Particles | the rest of ParticleSubstrate (transport), ParticleAction, ParticleConstants, ParticleTransitions, ParticleFlavor | Foundation and each other. An import against the default order is a back-edge: list it in the audit's `backEdges` and in the importing library's OVERVIEW |
+| Particles | the rest of ParticleSubstrate (transport), ParticleAction, ParticleConstants, ParticleTransitions, ParticleTransfer | Foundation and each other. An import against the default order is a back-edge: list it in the audit's `backEdges` and in the importing library's OVERVIEW |
 | Composites | HadronConstants, HadronSubstrate, HadronTransitions, PMAtoms, PMCosmology | Everything earlier, one way |
 
 A record's mass and its lifetime are readings of one system, so the Particles libraries may read
@@ -123,11 +123,11 @@ each other. One canonical definition still holds: a back-edge reads a concept, i
 | Vacuum constants: couplings, VEV, Higgs, gravity, running | E8Constants | `Values` |
 | Transfer between E8 nodes: node elimination, reference routes, wall transfer and phase, transfer rates | E8Transfer | `NodeElimination`, `ReferenceRouting`, `WallTransfer`, `WallHopPhase`, `CertainTransferRate`; modes in PersistenceMechanics `InformationTransfer` |
 | Root walk, typed modes, colour readout | ParticleSubstrate | `TypedModes`, `ColourMap`, `Values` |
-| Node machine, records, laws, boundary, flavour transfer | ParticleAction | `NodeInterface`, `NodeBoundary`, `NodeRecord`, `NodeLaws`, `NodeReferenceSelection`, `DensityGrain`, `Flavor.ActiveAddress`, `Flavor.FirstTransfer` |
+| Node machine, records, laws, boundary, flavour transfer | ParticleAction | `NodeInterface`, `NodeBoundary`, `NodeRecord`, `NodeLaws`, `NodeReferenceSelection`, `DensityGrain`, `Transfer.ActiveAddress`, `Transfer.FirstTransfer` |
 | Particle catalogue, labels, conservation, thresholds | ParticleAction | `Catalogue`, `CatalogueSelection`, `Values` |
 | Fermion masses (Tier Ladder rows) | ParticleConstants | `RowTemplate.row`, `Values` (`muon`, `tau`, quark ratios). The only mass definition. |
 | Decay widths and lifetimes, decay transitions | ParticleTransitions | `Values`, `MuonDecay`, `MuonTransition` |
-| Generation change, CKM/mixing | ParticleFlavor | `CKM`, `FlavorCurrent`, `Values` |
+| Generation change, CKM/mixing | ParticleTransfer | `CKM`, `FlavorCurrent`, `Values` |
 | Per-line and per-part hadron constants | HadronConstants | `Units` (`line`, `upkeep`, `strangeStep`, `inverseD`), `AxialCount`, `SpinFlavor`, `SingletReference`, `TollGovernor`, `StrangeCarrier`, `StrongDressing` |
 | Composite masses, nucleon interface | HadronSubstrate | `CompositeMasses`, `NucleonInterface`, `Particle.mass`, `Values` |
 | Hadron decays (neutron, pion, kaon widths and lifetimes) | HadronTransitions | `NeutronContinuum`, `ChargedCurrentRate`, `Values` |

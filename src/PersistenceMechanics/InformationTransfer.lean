@@ -17,7 +17,7 @@ Coordinate Jump     : non-adjacent, discontinuous, address-space leap
 A transfer channel carries a phase and a cost; its amplitude and rate use the
 same effective-action form as every other PM process.
 
-On E8 (E8Transfer, ParticleAction `NodeBoundary`, ParticleFlavor) conduction is the in-cycle
+On E8 (E8Transfer, ParticleAction `NodeBoundary`, ParticleTransfer) conduction is the in-cycle
 route, promotion the route through the reference wall, and jump the other-wall route.
 -/
 

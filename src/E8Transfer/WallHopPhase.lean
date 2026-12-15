@@ -16,7 +16,7 @@ chirality, with `P = 1 + Γ` (twice the projector):
   a quarter turn `−i` times a Hermitian matrix (`alpha_hermitian`, `alpha_gamma`): its amplitude is
   `−i/2` times a real eigenvalue.
 * `quarter_turns_cancel`: a reduced coupling through a class joins one leg to the conjugate of the
-  other (`ParticleFlavor.LinkFlux.kronC`, `t₁ t̄₂`). Two quarter-turn legs give a real product. So
+  other (`ParticleTransfer.LinkFlux.kronC`, `t₁ t̄₂`). Two quarter-turn legs give a real product. So
   in-wall kinetic hops alone give every reduced coupling a real value, and the loop flux is `0` or
   `π`: no CP phase.
 

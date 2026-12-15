@@ -3,7 +3,7 @@
 Partition coefficients of the fermion sector, mirroring E8Constants for the
 vacuum. The Tier Ladder has three subsystems: A (held cones), B (colour record),
 C (mass interface). It consumes ParticleAction catalogue and label results. Decays on these rows are in
-ParticleTransitions. This library sits between ParticleAction and ParticleFlavor.
+ParticleTransitions. This library sits between ParticleAction and ParticleTransfer.
 
 | Start here | Purpose |
 | --- | --- |

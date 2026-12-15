@@ -131,7 +131,7 @@ Neither one-line correction nor whole-held compatibility resolves the strange-pa
 
 ## Coverage and validation limits
 
-The diagnostic finds all **28** Lean modules in the two library directories reachable from their two library roots; no orphan reviewed module is outside that static closure. The project import closure contains 551 modules across PersistenceMechanics, E8Substrate, E8Action, E8Constants, ParticleSubstrate, ParticleAction, ParticleConstants, ParticleFlavor, HadronConstants and HadronSubstrate. This is an import-coverage statement, not a claim of semantic review or rechecking of all 551 modules.
+The diagnostic finds all **28** Lean modules in the two library directories reachable from their two library roots; no orphan reviewed module is outside that static closure. The project import closure contains 551 modules across PersistenceMechanics, E8Substrate, E8Action, E8Constants, ParticleSubstrate, ParticleAction, ParticleConstants, ParticleTransfer, HadronConstants and HadronSubstrate. This is an import-coverage statement, not a claim of semantic review or rechecking of all 551 modules.
 
 The review traces the ledger/record interfaces and the upstream definitions used in the findings. It does not independently certify all finite spin-flavour computations, the external perturbative derivations, or the complete transitive tree. No full build, full AuditStrict or full AuditDependencies run is claimed. Targeted Lean checks and the structural arithmetic checks are recorded separately with their actual results.
 

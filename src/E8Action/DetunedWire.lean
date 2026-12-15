@@ -12,7 +12,7 @@ wall-`true` mode of class `c` belongs to generation `c − 1`) the move joining 
 choice: the class at `(h + 1, h)` is `h`. This is the assignment of `ParticleConstants.LightSplit.composite_expansion2` (retired; git history)
 and `ParticleConstants.GenerationDiagonal.composite_shift_then_cross`.
 
-`ParticleAction.Flavor.GenerationCurrent.edge_carrier`'s class `e (h − 1)` is the carrier of a two-wall label change, which
+`ParticleAction.Transfer.GenerationCurrent.edge_carrier`'s class `e (h − 1)` is the carrier of a two-wall label change, which
 also needs a glue move `e (h + 1)` on both walls. A one-wall factor cannot contain that move, so it
 does not place the carriers in the single-wall operator. (A 2026-11 "bookkeeping correction" used it; it mixed the two
 state spaces of `GenerationSector` and is withdrawn, E8Action OVERVIEW.)

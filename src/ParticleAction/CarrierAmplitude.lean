@@ -12,8 +12,8 @@ import Mathlib.Tactic
 A base-species amplitude slot with electromagnetic, weak and strong E8 couplings.
 The assignment is a model input: electron/neutrino use the E8 electroweak
 couplings; up/down additionally use the strong coupling. A charged-current event can also change the
-label state; that factor (the entry of `ParticleFlavor.EventTransfer.J`) is applied after this folder, in
-ParticleFlavor and later libraries.
+label state; that factor (the entry of `ParticleTransfer.EventTransfer.J`) is applied after this folder, in
+ParticleTransfer and later libraries.
 -/
 
 noncomputable section

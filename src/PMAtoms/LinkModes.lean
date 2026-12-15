@@ -1,4 +1,4 @@
-import ParticleFlavor.SubstrateLink
+import ParticleTransfer.SubstrateLink
 import Mathlib.Tactic
 
 /-!

@@ -35,20 +35,20 @@ def rank(m):
  p=m.split('.')[0]
  if p in {'PersistenceMechanics','E8Substrate','E8Action','E8Constants'}: return 0
  return {'ParticleSubstrate':1,'ParticleAction':2,'ParticleConstants':3,
-         'ParticleTransitions':4,'ParticleFlavor':5,'HadronConstants':6,
+         'ParticleTransitions':4,'ParticleTransfer':5,'HadronConstants':6,
          'HadronSubstrate':6,'HadronTransitions':6,'PMAtoms':6,'PMCosmology':6}.get(p)
 def run():
  allsrc={'.'.join(p.relative_to(SRC).with_suffix('').parts):p for p in SRC.rglob('*.lean')}
  graph={m:[d for d in imports(p.read_text()) if project(d)] for m,p in allsrc.items()}
- mods=sorted(m for m in allsrc if m=='ParticleFlavor' or m.startswith('ParticleFlavor.'))
+ mods=sorted(m for m in allsrc if m=='ParticleTransfer' or m.startswith('ParticleTransfer.'))
  records={}
  for m in mods:
   leaf=m.split('.')[-1]; text=allsrc[m].read_text()
   category='Transitions' if leaf in TRANSITIONS else 'Action'
   heading=re.search(r'^# (.+)',text,re.M)
   reason=TRANSITIONS.get(leaf,REASONS.get(leaf,('Mixing/node amplitude law: '+heading.group(1)) if heading else 'Mixing/current algebra; no event-rate definition.'))
-  if m=='ParticleFlavor': reason='Mixed umbrella facade: Action ownership proposed, but rate exports must be split before moving.'
-  dest=('ParticleTransitions.Flavor.' if category=='Transitions' else 'ParticleAction.Flavor.')+leaf if m!='ParticleFlavor' else 'ParticleAction.Flavor'
+  if m=='ParticleTransfer': reason='Mixed umbrella facade: Action ownership proposed, but rate exports must be split before moving.'
+  dest=('ParticleTransitions.Transfer.' if category=='Transitions' else 'ParticleAction.Transfer.')+leaf if m!='ParticleTransfer' else 'ParticleAction.Transfer'
   records[m]={'class':category,'reason':reason,'dest':dest,'imports':graph[m]}
  def destination(m): return records[m]['dest'] if m in records else m
  incoming={m:sorted(a for a,ds in graph.items() if m in ds) for m in mods}
@@ -77,8 +77,8 @@ def run():
   if not wave: break
   moved.update(wave); waves.append(wave)
  lines=['# Flavor split audit (no moves)', '',
- 'Current source is `ParticleFlavor` (the user’s former PMFlavor). Baseline `'+subprocess.check_output(['git','rev-parse','--short','HEAD'],cwd=ROOT,text=True).strip()+'`. The inventory covers every Lean module including the root facade.', '',
- 'Proposed paths are `ParticleAction.Flavor.<module>` / `ParticleTransitions.Flavor.<module>`; nested paths avoid basename collisions such as the existing Values facades. These are proposed import paths, not file or namespace mutations.', '',
+ 'Current source is `ParticleTransfer` (the user’s former PMFlavor). Baseline `'+subprocess.check_output(['git','rev-parse','--short','HEAD'],cwd=ROOT,text=True).strip()+'`. The inventory covers every Lean module including the root facade.', '',
+ 'Proposed paths are `ParticleAction.Transfer.<module>` / `ParticleTransitions.Transfer.<module>`; nested paths avoid basename collisions such as the existing Values facades. These are proposed import paths, not file or namespace mutations.', '',
  'Action means mixing matrices, currents/vertices, phase/coherent propagation, node conductance/passages, or work per operation. Transitions means admitted before/product events, population rates, widths, event flux, or rate-calibration readouts. Born/probability algebra alone does not make a module Transitions. Mixed files receive a primary owner and an explicit split warning.', '',
  'Import-safe means rank-compatible under the current AuditDependencies rules, with every direct importer rewired to the proposed path. It is not a proof of namespace/API/build compatibility. The isolated test keeps all other modules in Flavor; outgoing/incoming lists show the complete proposed partition. Audit harness modules are not ranked as Foundation. Every project import and incoming edge is listed below; Mathlib/Lean imports are omitted because they are ownership-neutral.', '',
  f'Inventory: {len(mods)} modules; {sum(r["class"]=="Action" for r in records.values())} Action, {sum(r["class"]=="Transitions" for r in records.values())} Transitions.','',

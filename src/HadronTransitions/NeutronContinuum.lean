@@ -1,5 +1,5 @@
 import HadronTransitions.NeutronPrediction
-import ParticleFlavor.Values
+import ParticleTransfer.Values
 import ParticleAction.Values
 import HadronTransitions.PionCloud
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -20,7 +20,7 @@ rate is then the same phase-space construction as the muon's (`ParticleTransitio
 
 `Γ = G_F² |q V_ud|² (1 + Δ_R^V) (1 + 3 g_A²) f / (2π³)`,  `f = ∫₁^{E₀} √(E²−1) E (E₀−E)² dE`,
 
-the mesons' one charged-current normalization (`ChargedCurrentRate`): ParticleFlavor's dressing
+the mesons' one charged-current normalization (`ChargedCurrentRate`): ParticleTransfer's dressing
 `q² = 515/516`, the E8 `|V_ud|`, and the full inner radiative correction `Δ_R^V = 0.02467(22)`,
 **supplied** (Seng, Gorchtein, Patel, Ramsey-Musolf, arXiv:1807.10197), as `δ_π` is for the pion;
 its short-distance part is `ShortDistanceRunning`'s `R − 1 = 0.0212`. `E₀ = m_n − m_p`
@@ -157,12 +157,12 @@ def neutronCoulombLinear : ℝ := coulombLinear neutronCutoffExact
 def deltaRV : ℝ := 0.02467
 
 /-- The neutron's charged-current normalization, `q²|V_ud|²(1 + Δ_R^V)`. -/
-def neutronNorm : ℝ := ParticleFlavor.Values.q2 * ParticleFlavor.Values.vud ^ 2 * (1 + deltaRV)
+def neutronNorm : ℝ := ParticleTransfer.Values.q2 * ParticleTransfer.Values.vud ^ 2 * (1 + deltaRV)
 
 theorem neutronNorm_bounds : (0.9711723 : ℝ) < neutronNorm ∧ neutronNorm < 0.9711904 := by
-  have hv := ParticleFlavor.Values.vud_bounds
+  have hv := ParticleTransfer.Values.vud_bounds
   unfold neutronNorm deltaRV
-  rw [ParticleFlavor.Values.q2_eq]
+  rw [ParticleTransfer.Values.q2_eq]
   constructor <;> nlinarith [hv.1, hv.2]
 
 /-- Lifetime in seconds for a normalized phase-space factor `x = neutronNorm · f`. -/

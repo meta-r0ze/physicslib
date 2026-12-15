@@ -26,7 +26,7 @@ current, not a complete priced execution. A leg calibrated to the node's
 admittance has through probability alpha and expected unit-toll price alpha.
 For two leg services the sum is 2 alpha; a unique two-amplitude passage has
 squared magnitude alpha^2, while the floating equal-leg network has admittance
-alpha/2. Neither quantity is substituted for the per-leg price. ParticleFlavor's data
+alpha/2. Neither quantity is substituted for the per-leg price. ParticleTransfer's data
 select the series reading for a two-leg path: `readout_quark_13` reads the
 series admittance `1/(2Z + π)` (two legs and a boundary) as the amplitude.
 Port conditions, mandatory trials and same-wall event admission remain inputs.

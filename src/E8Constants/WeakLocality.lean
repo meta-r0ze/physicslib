@@ -22,7 +22,7 @@ ticks, and a spatial row's addresses lie at other sites, `k` steps along `μ`.
   (`E8Action.DomainWall`); the proofs do not use that reading. `CarrierActions.weak` flips all eight
   vector carriers of the reference's sector, six of them on colour axes; this is consistent with `hL`
   because a carrier label is not a site (the library shares axis labels between carrier space and
-  the lattice, `ParticleFlavor.DressingInheritance`, but does not make a label change a hop). So a word of
+  the lattice, `ParticleTransfer.DressingInheritance`, but does not make a label change a hop). So a word of
   weak events has zero spatial displacement (`internal_stays`); between ticks only the clock moves.
 * `weak_covers_iff`: weak's own events, over any number of ticks, reach every address of row `μ`
   exactly when `μ` is the time row.

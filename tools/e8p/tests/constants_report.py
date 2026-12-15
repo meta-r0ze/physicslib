@@ -179,7 +179,7 @@ def main():
 
     assert by_id["rydberg_ev"]["module"] == "PMAtoms"
     assert by_id["alpha_inv"]["module"] == "E8Substrate"
-    assert by_id["wolf_rho"]["module"] == "ParticleFlavor"
+    assert by_id["wolf_rho"]["module"] == "ParticleTransfer"
     assert by_id["hubble_late"]["module"] == "PMCosmology"
     assert by_id["hubble_late"]["inputs"] == ["h0_anchor"]
     assert by_id["clustering_late"]["inputs"] == ["s8_anchor"]

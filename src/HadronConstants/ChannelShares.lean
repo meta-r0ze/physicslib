@@ -1,5 +1,5 @@
-import ParticleAction.Flavor.HalfTurnMixing
-import ParticleFlavor.CKM
+import ParticleAction.Transfer.HalfTurnMixing
+import ParticleTransfer.CKM
 import PersistenceMechanics.CapacityPartitioning
 import E8Substrate.E8Values
 
@@ -24,7 +24,7 @@ def quarkChannels : ℕ := 14
 theorem quarkChannels_count :
     (Finset.univ.filter fun v => E8Constants.CarrierRepresentation.onLepton v = false).card
       + Fintype.card (E8Action.CarrierEvents.Carrier 1) = quarkChannels := by
-  simpa [quarkChannels] using ParticleAction.Flavor.HalfTurnMixing.quark_channels
+  simpa [quarkChannels] using ParticleAction.Transfer.HalfTurnMixing.quark_channels
 
 theorem quarkChannels_eq : (quarkChannels : ℝ) = (nu : ℝ) - (chi : ℝ) := by
   norm_num [quarkChannels, nu, chi]
@@ -49,7 +49,7 @@ theorem halfTurnShare_symmetric (f : Fin quarkChannels → ℝ)
     (N := quarkChannels) (by norm_num [quarkChannels]) f Real.pi hsym htot i
   simpa [halfTurnShare] using h
 
-theorem halfTurnShare_eq_s12 : halfTurnShare = ParticleFlavor.CKM.s12 := by
-  simp [halfTurnShare, ParticleFlavor.CKM.s12, quarkChannels]
+theorem halfTurnShare_eq_s12 : halfTurnShare = ParticleTransfer.CKM.s12 := by
+  simp [halfTurnShare, ParticleTransfer.CKM.s12, quarkChannels]
 
 end HadronConstants.ChannelShares

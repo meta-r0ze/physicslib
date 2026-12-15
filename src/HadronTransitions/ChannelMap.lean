@@ -27,7 +27,7 @@ its owner, `2`; a colourless record moves itself, `1`).
 -/
 
 namespace HadronTransitions.ChannelMap
-open ParticleFlavor.ConductionRule HadronSubstrate.EventPassages ParticleAction.Catalogue
+open ParticleTransfer.ConductionRule HadronSubstrate.EventPassages ParticleAction.Catalogue
 
 /-- **The Map slot of a current**: `n` records each crossing with probability `G`. -/
 def currentMap (G : ℝ) (n : ℕ) : ℝ := G ^ n
@@ -51,11 +51,11 @@ theorem share_nonneg (N : ℕ) : 0 ≤ share N := by
   unfold share; positivity
 
 /-- **The Cabibbo current's Map is `s₁₂²`.** -/
-theorem quark_12_map : currentMap (share 14) (passages false) = ParticleFlavor.CKM.s12 ^ 2 := by
+theorem quark_12_map : currentMap (share 14) (passages false) = ParticleTransfer.CKM.s12 ^ 2 := by
   rw [currentMap_readout false (share_nonneg 14), readout_quark_12]
 
 /-- **The solar current's Map is `sin²θ₁₂`.** -/
-theorem lepton_12_map : currentMap (share 10) (passages true) = ParticleFlavor.PMNS.sine 0 ^ 2 := by
+theorem lepton_12_map : currentMap (share 10) (passages true) = ParticleTransfer.PMNS.sine 0 ^ 2 := by
   rw [currentMap_readout true (share_nonneg 10), readout_lepton_12]
 
 /-- **A same-generation current has Map `1`.** -/

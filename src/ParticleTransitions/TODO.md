@@ -17,7 +17,7 @@ evaluated, which carries no modelling choice.
 | Tau hadronic channels: the colour-record transition instance | tau hadronic channel | HadronTransitions (`TauHadronic`) |
 | Catalogue states to records beyond the leptons | quarks are records only inside composites | HadronSubstrate `EventPassages`; the t is ParticleConstants `TopReserve`, `TopReading` |
 | Nearest cheaper final (`SectorStability.NearestGap`) | needs neutrino energies | ParticleConstants: no E8 neutrino mass row (`MassHop`); until then the label-level least gap is a many-electron artifact |
-| The rate of the radiative final `μ → eγ` (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`). Its class is settled: a charged-lepton generation change is weak (HadronSubstrate `ChannelClass.muon_egamma_weak`, `muon_fastest`) | `μ → eγ` | ParticleFlavor downstream need (radiative suppression from the current and loop kernel) |
+| The rate of the radiative final `μ → eγ` (`CatalogueSelection.radiative_template`, `SectorStability.radiative_cheaper`). Its class is settled: a charged-lepton generation change is weak (HadronSubstrate `ChannelClass.muon_egamma_weak`, `muon_fastest`) | `μ → eγ` | ParticleTransfer downstream need (radiative suppression from the current and loop kernel) |
 
 When the hadron spectral function exists, read the muon midpoint residual as a test of the E8
 `G_F` (`τ ∝ G_F⁻²`): the hadronic-inclusive true midpoint `2.1969780 us` implies `−0.72 ppm`.

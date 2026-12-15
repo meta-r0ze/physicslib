@@ -215,7 +215,7 @@ context, with `·` instead of a glyph:
 * `electron_closure`: a scheme-dependent tree-relation diagnostic, not a scored test;
 * intermediate (tree-level / uncorrected) values, whose corrected counterparts are scored:
   `w_mass_uncorrected`, `z_mass_uncorrected` (→ `w_ratio`), `dark_raw` (→ `omega_ratio`);
-* `baryon_pmJ`, the Paper IV Jarlskog proposal that `ParticleFlavor.CKM.papers_disagree` sets against
+* `baryon_pmJ`, the Paper IV Jarlskog proposal that `ParticleTransfer.CKM.papers_disagree` sets against
   Paper III's `baryon_pm3J` (the scored candidate);
 * early-universe (CMB) references against late-universe values (`hubble_late`, `clustering_late`):
   that gap is the Hubble / `S₈` tension, not a model miss (DES Y1 + BAO + BBN is calibrated by the
@@ -237,7 +237,7 @@ def scoredRef (k : Key) (r : ExpRef) : Bool :=
 /-- Primary experimental reference for display compatibility (first recorded). -/
 def expRef (k : Key) : Option ExpRef := (expRefs k).head?
 
-/-! Frozen legacy comparison checks moved from ParticleFlavor.DressingInheritance.
+/-! Frozen legacy comparison checks moved from ParticleTransfer.DressingInheritance.
 These benchmark numbers are comparison data, not source-theory inputs.
 The row/column figures are the CKM 2023 workshop sums; Z and W figures are
 the legacy LEP/SM-fit benchmarks recorded by that module. No expRefs row or

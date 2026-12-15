@@ -1,6 +1,6 @@
 import HadronTransitions.MesonFiniteChannels
 import HadronTransitions.KaonPionRatio
-import ParticleFlavor.Values
+import ParticleTransfer.Values
 
 /-!
 # One charged-current normalization for the meson rates
@@ -10,9 +10,9 @@ Counting each factor once, the inclusive muonic width of a charged meson is
   `Γ(P → μν(γ)) = G_F² |q V|² f_P² m_P m_μ² (1 − m_μ²/m_P²)² / (8π) · (1 + δ_P)`,
 
 * `G_F` from muon decay (E8, `(E8Constants.Values.fermi 1)`);
-* `q² = 515/516`, ParticleFlavor's dressing of colour-carrier transitions, which muon decay does not carry
-  (`ParticleFlavor.DressingInheritance`, `ParticleFlavor.Values.q2`);
-* `|V|` the E8 CKM entry (`ParticleFlavor.Values.vud`; `KaonWidth.vusE8`, already inside `kaonWidthE8`);
+* `q² = 515/516`, ParticleTransfer's dressing of colour-carrier transitions, which muon decay does not carry
+  (`ParticleTransfer.DressingInheritance`, `ParticleTransfer.Values.q2`);
+* `|V|` the E8 CKM entry (`ParticleTransfer.Values.vud`; `KaonWidth.vusE8`, already inside `kaonWidthE8`);
 * `δ_P` the full radiative correction, short plus long distance with hadronic structure,
   **supplied**: `δ_π = 0.0176(21)`, `δ_K = 0.0107(21)` (PDG review, Rosner, Stone and Van de Water,
   arXiv:1509.02220). Its short-distance part is the derived running
@@ -42,11 +42,11 @@ def deltaK : ℝ := 0.0107
 def pionBaseSeconds : ℝ := PionWidth.pionLifetimeE8 * PhysicalUnits.electronTime
 
 def pionMuLifetimeSeconds : ℝ :=
-  pionBaseSeconds / (ParticleFlavor.Values.q2 * ParticleFlavor.Values.vud ^ 2 * (1 + deltaPi))
+  pionBaseSeconds / (ParticleTransfer.Values.q2 * ParticleTransfer.Values.vud ^ 2 * (1 + deltaPi))
 
 /-- The kaon carries `|V_us|²` inside `kaonWidthE8`. -/
 def kaonMuLifetimeSeconds : ℝ :=
-  KaonWidth.kaonLifetimeE8 * PhysicalUnits.electronTime / (ParticleFlavor.Values.q2 * (1 + deltaK))
+  KaonWidth.kaonLifetimeE8 * PhysicalUnits.electronTime / (ParticleTransfer.Values.q2 * (1 + deltaK))
 
 def kaonPionRatioRadiative : ℝ := KaonPionRatio.kaonPionWidthRatio * ((1 + deltaK) / (1 + deltaPi))
 
@@ -164,9 +164,9 @@ theorem pionBase_bounds : (2.52303515e-8 : ℝ) < pionBaseSeconds ∧ pionBaseSe
       _ < 2.52307394e-8 * _ := mul_lt_mul_of_pos_left hNlo (by norm_num)
 
 
-lemma vud_sq_bounds : (0.974490 : ℝ) ^ 2 < ParticleFlavor.Values.vud ^ 2 ∧
-    ParticleFlavor.Values.vud ^ 2 < (0.974499 : ℝ) ^ 2 := by
-  have h := ParticleFlavor.Values.vud_bounds
+lemma vud_sq_bounds : (0.974490 : ℝ) ^ 2 < ParticleTransfer.Values.vud ^ 2 ∧
+    ParticleTransfer.Values.vud ^ 2 < (0.974499 : ℝ) ^ 2 := by
+  have h := ParticleTransfer.Values.vud_bounds
   exact ⟨pow_lt_pow_left₀ h.1 (by norm_num) (by norm_num),
     pow_lt_pow_left₀ h.2 (by linarith [h.1]) (by norm_num)⟩
 
@@ -174,19 +174,19 @@ theorem pionMuLifetimeSeconds_bounds :
     (2.61592e-8 : ℝ) < pionMuLifetimeSeconds ∧ pionMuLifetimeSeconds < 2.61602e-8 := by
   obtain ⟨b1, b2⟩ := pionBase_bounds
   obtain ⟨v1, v2⟩ := vud_sq_bounds
-  have hq : ParticleFlavor.Values.q2 = 515 / 516 := ParticleFlavor.Values.q2_eq
+  have hq : ParticleTransfer.Values.q2 = 515 / 516 := ParticleTransfer.Values.q2_eq
   unfold pionMuLifetimeSeconds deltaPi
   rw [hq]
-  set V := ParticleFlavor.Values.vud ^ 2
+  set V := ParticleTransfer.Values.vud ^ 2
   have hD : 0 < 515 / 516 * V * (1 + 0.0176 : ℝ) := by nlinarith
   constructor
   · rw [lt_div_iff₀ hD]; nlinarith
   · rw [div_lt_iff₀ hD]; nlinarith
 
 lemma kaonLifetime_eq : KaonWidth.kaonLifetimeE8 * PhysicalUnits.electronTime =
-    pionBaseSeconds / (ParticleFlavor.Values.vud ^ 2 * KaonPionRatio.kaonPionWidthRatio) := by
-  have hv : ParticleFlavor.Values.vud ^ 2 ≠ 0 := by
-    have h := ParticleFlavor.Values.vud_bounds
+    pionBaseSeconds / (ParticleTransfer.Values.vud ^ 2 * KaonPionRatio.kaonPionWidthRatio) := by
+  have hv : ParticleTransfer.Values.vud ^ 2 ≠ 0 := by
+    have h := ParticleTransfer.Values.vud_bounds
     exact pow_ne_zero 2 (by intro h0; rw [h0] at h; norm_num at h)
   have hp : PionWidth.pionWidthE8 ≠ 0 := by
     have h := PionWidth.pionWidthE8_bounds; intro h0; rw [h0] at h; norm_num at h
@@ -195,11 +195,11 @@ lemma kaonLifetime_eq : KaonWidth.kaonLifetimeE8 * PhysicalUnits.electronTime =
   have e1 : KaonWidth.kaonLifetimeE8 = 1 / KaonWidth.kaonWidthE8 := rfl
   have e2 : pionBaseSeconds = 1 / PionWidth.pionWidthE8 * PhysicalUnits.electronTime := rfl
   have e3 : KaonPionRatio.kaonPionWidthRatio =
-      KaonWidth.kaonWidthE8 / (PionWidth.pionWidthE8 * ParticleFlavor.Values.vud ^ 2) := rfl
+      KaonWidth.kaonWidthE8 / (PionWidth.pionWidthE8 * ParticleTransfer.Values.vud ^ 2) := rfl
   rw [e1, e2, e3]
   generalize KaonWidth.kaonWidthE8 = k at hk ⊢
   generalize PionWidth.pionWidthE8 = w at hp ⊢
-  generalize ParticleFlavor.Values.vud ^ 2 = V at hv ⊢
+  generalize ParticleTransfer.Values.vud ^ 2 = V at hv ⊢
   field_simp
 
 theorem kaonMuLifetimeSeconds_bounds :
@@ -207,10 +207,10 @@ theorem kaonMuLifetimeSeconds_bounds :
   obtain ⟨b1, b2⟩ := pionBase_bounds
   obtain ⟨v1, v2⟩ := vud_sq_bounds
   obtain ⟨r1, r2⟩ := KaonPionRatio.kaonPionWidthRatio_bounds
-  have hq : ParticleFlavor.Values.q2 = 515 / 516 := ParticleFlavor.Values.q2_eq
+  have hq : ParticleTransfer.Values.q2 = 515 / 516 := ParticleTransfer.Values.q2_eq
   unfold kaonMuLifetimeSeconds deltaK
   rw [kaonLifetime_eq, hq, div_div]
-  set V := ParticleFlavor.Values.vud ^ 2
+  set V := ParticleTransfer.Values.vud ^ 2
   set Rr := KaonPionRatio.kaonPionWidthRatio
   have hVR1 : (0.974490 : ℝ) ^ 2 * 1.318922 < V * Rr := mul_lt_mul'' v1 r1 (by norm_num) (by norm_num)
   have hVR2 : V * Rr < (0.974499 : ℝ) ^ 2 * 1.318923 := mul_lt_mul'' v2 r2 (by nlinarith) (by linarith)

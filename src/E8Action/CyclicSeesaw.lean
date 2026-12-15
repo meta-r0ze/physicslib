@@ -14,7 +14,7 @@ crossing amplitude `y h` per class.
 * `gram_cyc`: `Yᴴ Y` is diagonal with entries `|y h|²`. With `WallSeesaw.seesaw`
   (`seesaw_cyc`), the light Dirac masses are `δ² / |y h|`, one per class, and each pairs the
   generation `h` of one wall with `h + 1` of the other. The weak current acts on one wall
-  (`ParticleFlavor.GenerationWeak`), so it sees only one of the two labels.
+  (`ParticleTransfer.GenerationWeak`), so it sees only one of the two labels.
 * `gram_equal`: a class-independent crossing (`DomainWall`'s one hop) gives `Yᴴ Y = |a|² · 1`, so
   the three seesaw masses are equal. The seesaw does not carry the hierarchy; the generation-diagonal
   composite of `ParticleConstants.GenerationDiagonal` must.

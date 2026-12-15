@@ -10,5 +10,5 @@ Coordinate Jump. This library is their E8 instance.
 | [OVERVIEW](OVERVIEW.md) | What each module proves, grouped by topic |
 | [TODO](TODO.md) | Modules still to move here, and open work |
 
-The particle-level transfers (the CKM and PMNS readouts) are in ParticleFlavor; they build on
+The particle-level transfers (the CKM and PMNS readouts) are in ParticleTransfer; they build on
 these lemmas (for example `KronSeries` and `VubSeriesPath` on `NodeElimination`).

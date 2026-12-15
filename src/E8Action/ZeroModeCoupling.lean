@@ -23,7 +23,7 @@ The inter-sector hop with Wilson parameter `r` is `−β(r + Γ)/2` (`DomainWall
 
 For flavor: the direct light-mode term needs `r ≠ 1` (or another off-Wilson source) as a common
 factor; the class dependence of the masses is the node passage, not a class-dependent `r`
-(`ParticleAction.Flavor.TickPlacement`). The equal-class crossing, at `r = 1`, stays out of the direct mass; its
+(`ParticleAction.Transfer.TickPlacement`). The equal-class crossing, at `r = 1`, stays out of the direct mass; its
 seesaw contribution (size `δ²/|Y|`) must be small against the direct term for the masses to stay
 generation-diagonal.
 -/

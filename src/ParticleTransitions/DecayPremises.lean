@@ -171,7 +171,7 @@ def premisesOf : Factor → List Premise
     ⟨"non-perturbative remainder delta_NP in [-0.010, 0]", model,
       "HadronTransitions.TauHadronic.deltaNPMid and the interval in tauLifetime/Rtau; Davier et al. arXiv:1312.1501 quotes about -0.006, used only as the scale of the allowance"⟩,
     ⟨"two first-row CKM readings: undressed vud and uniformly dressed q vud", model,
-      "ParticleFlavor.Values.vud, vudDressed and q2 = 515/516; both readings are reported, neither is canonical (ParticleFlavor TODO first-row readings)"⟩]
+      "ParticleTransfer.Values.vud, vudDressed and q2 = 515/516; both readings are reported, neither is canonical (ParticleTransfer TODO first-row readings)"⟩]
 
 theorem premises_nonempty (f : Factor) : premisesOf f ≠ [] := by
  cases f <;> simp [premisesOf]

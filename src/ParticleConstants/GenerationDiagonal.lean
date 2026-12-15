@@ -3,7 +3,7 @@ import E8Action.GenerationOrientation
 # Mass-operator structure for mixing: a generation-diagonal coupling
 
 This module gives the STRUCTURE of the mass operator (which walls and classes a mass joins), used for
-flavor mixing (ParticleFlavor). Mass values come from the Tier Ladder (`RowTemplate`), not from here.
+flavor mixing (ParticleTransfer). Mass values come from the Tier Ladder (`RowTemplate`), not from here.
 
 Within one orientation convention
 (`GenerationWalls.side`: generation `g` carries class `g + 1` on wall `true`, `g − 1` on wall
@@ -36,9 +36,9 @@ node-suppressed for the two others: one heavy generation and two light ones, the
 generation whose two mixings both cross the node (`E8Action.GenerationSector`,
 `E8Action.LabelInsertion`). That is the observed pattern (one heavy, weakly mixed generation). Not
 fixed here: the size of the node factor (the leg rule gives `α⁻¹` or `α^{−1/2}` and does not match
-the measured heavy/middle ratios, `ParticleFlavor/TODO.md`), and the split of the two light
+the measured heavy/middle ratios, `ParticleTransfer/TODO.md`), and the split of the two light
 generations, which are degenerate at this order (their insertions are the two spinor classes; the
-weak wall distinguishes them, `ParticleAction.Flavor.ExchangeChirality`).
+weak wall distinguishes them, `ParticleAction.Transfer.ExchangeChirality`).
 -/
 
 namespace ParticleConstants.GenerationDiagonal

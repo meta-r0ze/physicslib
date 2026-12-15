@@ -11,7 +11,7 @@ electromagnetic (`α²`) or weak (`G_F²`). This module reads the class from lab
 * weak: a neutrino is produced, or the net quark-flavor count changes (`flavorKept` fails), or a
   charged lepton's generation changes (`leptonGenKept` fails: a photon exchange is a zero-key step and
   keeps the glue generation, EP `FootprintNoGo.zero_key_preserves`; a generation change needs the
-  charged-current event, ParticleFlavor `EventTransfer`);
+  charged-current event, ParticleTransfer `EventTransfer`);
 * strong: flavor kept, no neutrino, all products hadrons;
 * electromagnetic: flavor kept, no neutrino, some product not a hadron.
 

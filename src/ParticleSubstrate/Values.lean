@@ -123,7 +123,7 @@ The recorded first-row wall-leakage diagnostic prefers
 explored duration options span `1/8 ≤ r ≤ 1/2`. The two conditional
 six-reflection ratios above are above the preferred range under equal
 normalization. Neither number selects a pulse, a clock, or a record.
-See [first-row wall leakage](../ParticleFlavor/TODO.md#first-row-wall-leakage)
+See [first-row wall leakage](../ParticleTransfer/TODO.md#first-row-wall-leakage)
 and the [EP readout comparison](../ParticleSubstrate/OVERVIEW.md#node-registration-records-and-decay).
 
 ### Per-instance rates

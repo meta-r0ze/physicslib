@@ -61,7 +61,7 @@ At fixed generation, reversing the ordered live and companion classes
 exchanges the banks. The weak refresh instead changes the signed label on
 the active bank. Flavor proves the distinction for its tagged in-cycle word
 in `OrientationDoublet.selected_inCycle_preserves_orientation`.
-[Flavor overview](../ParticleFlavor/OVERVIEW.md#wall-orientation-and-weak-refresh)
+[Flavor overview](../ParticleTransfer/OVERVIEW.md#wall-orientation-and-weak-refresh)
 
 ### Equal-class gapped crossing
 

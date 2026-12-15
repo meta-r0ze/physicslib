@@ -2,7 +2,7 @@
 """Test existing node-hop candidates; select no operator, phase, mode or duration.
 
 Literal matrices come from ConcreteFermion, not a new representation. Algebra
-certificates are in ParticleFlavor.NodeHopPhase. Numerical spectra here are cheap
+certificates are in ParticleTransfer.NodeHopPhase. Numerical spectra here are cheap
 checks, not Lean certificates or physical assignments. The reference carrier's
 axis zero and the spacetime clock axis are different spaces. The extra-direction
 wall hop is not a temporal shift. This script does not change any reported value.
@@ -72,7 +72,7 @@ s12=math.pi/14
 vub=1/(2*z+math.pi)
 vcb=(math.pi+2)/(z-4*math.pi)
 triangle=math.degrees(math.acos(vub/(s12*vcb)))
-pmns_inputs=literal('src/ParticleFlavor/PMNS.lean','sineSquared').replace('E8Substrate.geometricIndex',repr(z))
+pmns_inputs=literal('src/ParticleTransfer/PMNS.lean','sineSquared').replace('E8Substrate.geometricIndex',repr(z))
 sq12,sq23,sq13=real_expression(pmns_inputs)
 cos_pmns=((1-sq12)-sq12*sq13)*(1-2*sq23)/(4*math.sqrt((1-sq12)*sq12*(1-sq23)*sq23*sq13))
 pmns_delta=360-math.degrees(math.acos(cos_pmns))

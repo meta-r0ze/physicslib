@@ -10,7 +10,7 @@ frame cells is reserved for the reference (`ReferenceFrames.optimal_172_overhead
 addresses (`RequirementRows`).
 
 The dressing loss leaves the CKM block through outlet channels, and a registered loss puts no
-weight on the reference's time axis (`ParticleFlavor.DressingEvent`, the event principle of `VevEvent`).
+weight on the reference's time axis (`ParticleTransfer.DressingEvent`, the event principle of `VevEvent`).
 So the exclusion is shared over the `D − 1` spatial directions:
 
     (1 − η)/(D − 1) = 1/(3·172) = 1/516,   q² = 515/516.
