@@ -26,6 +26,13 @@ admission and workload wait on ParticleAction. Most of what is hard here is Part
 
 ## Flavor-native (doable now)
 
+- **First transfer amplitude.** Establish whether the quark half-turn
+  constrains the sum of serviced amplitude magnitudes, the probabilities
+  or the generator angles. Identify the local channel read by s12 and
+  test whether the 6 and 8 carrier orbits pay the same marginal change
+  price under the same load. Apply `FirstSelection.selected_return`
+  only after the service and clean budget are justified.
+
 - **Crossing coefficients.** Derive unit aperture width and ownership of
   the covering saving for promotion. Derive the unit-width boundary and
   series transport for the 13 jump. QuarkAction gives the necessary tests.

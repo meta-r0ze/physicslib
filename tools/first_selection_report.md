@@ -136,3 +136,72 @@ Fourteen disjoint outputs of magnitude π/14 have total probability
 π²/14, so these cannot form a complete normalized column on their
 own. The 14 alternatives and the three generation outcomes must
 not be interchanged. No measured value enters these tests.
+
+## Formal result and stopping point
+
+The setup report e347bfb8 preceded the controls a02e0ff4 and Lean
+proofs 0c60c7a8 in ParticleAction.Flavor.FirstSelection.
+
+* **Schedule theorem.** export_tie covers any two schedules agreeing
+  in polarity and paid flags except for recordExport. free_remainder
+  proves a stronger non-identification result. For any admitted winner
+  and any specified remainder floor, there is a remainder above that
+  floor making just that schedule cheapest in the whole family. This
+  is an adversarial freedom test of the API, never a physical price
+  assignment. clean_iff proves the strict replacement test is also
+  necessary for all minima to be clean in the finite family. If any
+  dirty schedule exists and every minimum is clean, a minimizing clean
+  witness is strictly cheaper than that schedule.
+* **Coherence threshold.** return_loss and flag_properties give the
+  exact local test. Let Δ be the extra cost of a clean alternative
+  relative to a dirty one before pricing failure. At fixed p a clean
+  comparison wins strictly iff Δ < 4 λ p(1−p) flag for positive failure
+  price λ and no other differences. An orthogonal record gives flag
+  1/2, hence a threshold 2 λ p(1−p). A reversible visit by itself
+  does not set either Δ or λ. This comparison concerns a specified
+  local inverse test. The two same-endpoint words need not realize it.
+* **Joint optimum.** selected_return works for any admitted family,
+  including correlated schedule and amplitude choices. The physical
+  bill must bound the sum of a common baseline, a positive common
+  price times the 14 squared amplitudes and the nonnegative return
+  charge on a tested channel. The theorem requires a feasible witness
+  within baseline plus the uniform change budget. It does not assume
+  that witness has equal shares or a clean residual. Those properties
+  follow for every winner, with no price calibration. Apply the bound
+  for each channel whose residual is to be tested. The total floor
+  prevents the trivial all-idle solution. The tested example with
+  distinct orbit prices shows why label symmetry within each orbit
+  alone is insufficient.
+
+**s12 remains a named reading.** For D=π the conditional result is
+s12=π/14 ≈ 0.22439948. A rotation by the same share gives about
+0.22252093 and a probability share gives amplitude about 0.47370822.
+The normalized channel law alone cannot choose these units. A positive
+Toll is compatible with zero action difference if the same compulsory
+work is paid either way. No unique physical schedule, CP phase or new
+certified value is asserted. Selection has not picked an incoherent
+branch. No measured input or comparison is needed.
+
+### Scope for the other two paths
+
+The general replacement criterion applies to both. The 14-channel
+service constraint does not automatically transfer.
+
+| Route | Established algebra | Additional physical obligation |
+|---|---|---|
+| Promotion, abs Vcb | PromotionPath.vcb_eq gives (π+χ)/(Z−Dπ), with D here the spacetime dimension | Show a compulsory unit-width envelope and a single serviced leg with the reference owning the covering saving. Exhibit a clean feasible return and price the saved work once. |
+| Jump, s13 | VubSeriesPath.path_admittance gives 1/(2Z+π) | Establish two sequential legs with the same through-flow, a unit-width boundary, no competing bypass and a common quark amplitude readout. Show that the intermediate node retains no distinguishing copy at the selected return. |
+
+**Recommended next step.** Test the service floor directly. Remove
+one quark channel's change amplitude while retaining its sign refresh
+and offer that aperture to the other channels. Identify a specific
+local requirement that fails, and check whether the deficit is linear
+in amplitude, probability or rotation angle. A loss of label coverage
+alone supplies no numerical floor. This test precedes further clock
+or implementation work.
+
+Checks: targeted Lean typecheck of ParticleAction.Flavor.FirstSelection,
+first_selection_test.py, first_port_test.py and the library level audit.
+No full build was run. The ParticleAction TODO now tracks the service
+and replacement criterion. ParticleFlavor tracks the units, orbit
+prices and observable readout. No ParticleConstants change was needed.
