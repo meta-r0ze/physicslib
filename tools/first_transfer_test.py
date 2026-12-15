@@ -92,6 +92,12 @@ def check():
         assert not np.array_equal(tag,other)
         assert np.array_equal(decode(stay,tag),decode(out,other))
         assert np.array_equal(decode(out,other),frame(0,k))
+        # Undo the controlled return without storing the branch or reading g.
+        for v,w in ((stay,tag),(out,other)):
+            restored = move_tag(decode(v,w),2*int(classes[tuple(v[:4])]==2))
+            assert np.array_equal(restored,w)
+        assert np.array_equal(reflect(reflect(out,weak),shift*(3-n)),live)
+        assert np.array_equal(move_tag(other,3-n),tag)
         counts[g,c]+=1
     print("intermediates g,colour,vector,pure",visits)
     print("omitted input, colour, cases, raw overlap, decoded overlap")

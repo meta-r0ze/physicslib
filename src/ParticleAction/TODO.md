@@ -74,7 +74,8 @@ The implemented laws and stationary-part attachment are in OVERVIEW and
 
 ## First active pair
 
-- Trace the placed 1 to 0 quark event on the active carrier and its
-  actual companion. Determine whether the latter is consumed, restored
-  or retained, and compute the final record overlap for each colour.
-  Test the intermediate classes against reference maintenance.
+- Determine whether the physical output port implements the controlled
+  return in `Flavor.FirstTransfer` before any record is discarded. Account
+  for the diagonal partner, reference maintenance on intermediate roots,
+  timing and control records. Derive the relative firing amplitude and
+  phase only for an admitted coherent execution.

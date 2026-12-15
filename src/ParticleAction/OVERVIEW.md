@@ -573,3 +573,15 @@ from the joint label difference. `completion` fixes the net classes
 for a single active carrier plus common translations. `colour_test`
 excludes a uniform bare minimal displacement at fixed colour.
 See [the diagnosis](../../tools/flavor_diagnosis_report.md).
+
+## First quark transfer
+
+`Flavor.FirstTransfer` uses the existing weak and inverse-triality
+words on omitted addresses 0 and 2. `endpoints` transports the companion
+as well as the live root. The raw tags are distinct. `decoded` shows
+how an output-controlled triality can return them to a common frame.
+The fixed active update is lumpable and `linked` constructs the passive
+whole for admitted local parts with the specified class actions.
+With static inputs idle, `future_iff` requires the present and next
+labels. Physical admission and the output interface remain open.
+See [the transfer report](../../tools/first_transfer_report.md).
