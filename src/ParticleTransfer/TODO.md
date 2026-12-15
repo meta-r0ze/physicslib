@@ -26,9 +26,7 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 
 ## Conduction (quark 12)
 
-- Establish the quark amplitude reading of the equal share across the
-  6 and 8 carrier orbits. Distinguish it from the lepton probability
-  reading without introducing path records inside the coherent block.
+- Establish the common share across the 6 and 8 carrier orbits and the local feasibility and equal conditional weights in Minimal coherent closure (SCOPE).
 
 ## Leptons
 
@@ -36,7 +34,7 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
   13 contributions at the packet interface. Determine whether the bare 13
   output is compulsory across the admitted passage orders.
 - **12.** Establish the common half-turn aperture for the entire jump
-  across the two carrier orbits and its probability reading.
+  across the two carrier orbits.
 - **23.** Identify the serviced channels and the source of the signed
   basin strain in the two local strengths.
 - **Phase.** Establish a selective balance of column two and a physical

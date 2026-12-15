@@ -1,3 +1,5 @@
+import ParticleAction.Catalogue
+import ParticleAction.ProtocolInventory
 import ParticleTransfer.HalfTurnAperture
 import ParticleTransfer.TransferGraph
 import ParticleTransfer.CKM
@@ -73,5 +75,42 @@ theorem readout_sq_passages (onAxis : Bool) {G : ℝ} (hG : 0 ≤ G) :
   cases onAxis
   · simp [readout, passages]
   · simp [readout, passages, Real.sq_sqrt hG]
+
+
+open ParticleAction.Catalogue ParticleAction.ProtocolInventory
+
+/-- The channel's colour screen is independent of sign and generation. -/
+theorem axis_screen : ∀ m : SignedMatter,
+    colourSinglet (.inl m) ↔ colourBulk m.2.2 = false := by decide +kernel
+
+/-- One runner is mandatory. A lone passage needs isolation. If an
+isolated runner can go alone and one additional local closure suffices
+otherwise, Economy fixes the passage count at the particle interface. -/
+theorem least_passages (m : SignedMatter) (fits : ℕ → Prop)
+    (positive : ∀ n, fits n → 0 < n)
+    (alone : fits 1 ↔ colourSinglet (.inl m))
+    (closure : ¬ colourSinglet (.inl m) → fits 2) :
+    IsLeast {n | fits n} (passages (!colourBulk m.2.2)) := by
+  rw [axis_screen] at alone closure
+  cases h : colourBulk m.2.2
+  · exact ⟨alone.mpr h, fun _ hn => positive _ hn⟩
+  · have he : colourBulk m.2.2 ≠ false := by simp [h]
+    refine ⟨closure he, ?_⟩
+    intro n hn
+    have hp := positive n hn
+    have hne : n ≠ 1 := by intro h1; subst n; exact he (alone.mp hn)
+    change 2 ≤ n
+    omega
+
+/-- Local conditional amplitudes compose without retaining a path tag.
+Closure here is equality of the two conditional squared moduli. -/
+theorem coherent_passages (axis : Bool) (a b : ℂ)
+    (hc : ¬axis = true → Complex.normSq b = Complex.normSq a) :
+    Complex.normSq (if axis then a else a*b) =
+      readout axis (Complex.normSq a) ^ 2 := by
+  rw [readout_sq_passages axis (Complex.normSq_nonneg _)]
+  cases axis
+  · simp [passages, hc (by decide), pow_two]
+  · simp [passages]
 
 end ParticleTransfer.ConductionRule
