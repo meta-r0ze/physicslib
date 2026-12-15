@@ -21,11 +21,6 @@ premises, not open work: OVERVIEW, "Lessons from the node and flavour work".
   s13 needs a compulsory serial flow through both legs. Use the same packet and return
   template (`Flavor.ActiveAddress`, `Flavor.FirstTransfer`).
 
-## Node
-
-- **Typed-sector decay contract.** Supply the reference/current contract, admitted channel and
-  event price of a typed-sector decay; connect it to the whole's transition execution.
-
 ## Named premises (not worked unless a value needs them)
 
 - The order of the three reference passages (three forward-compatible orders; J moves by at most
@@ -33,3 +28,5 @@ premises, not open work: OVERVIEW, "Lessons from the node and flavour work".
 - Nonzero reference content and the independent-phase disturbance contract for
   `robust_fixed_iff`; competing programs and complete edge costs for
   `NodeReferenceSelection.selected_support_singleton`.
+- The typed-sector decay contract: the reference/current contract, admitted channel and event
+  price of a typed-sector decay.
