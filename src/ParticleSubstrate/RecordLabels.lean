@@ -1,3 +1,4 @@
+import PersistenceMechanics.ReversibleEncoding
 import E8Action.WallCoin
 import ParticleSubstrate.TypedModes
 import E8Action.Execution.ModeRecord
@@ -441,6 +442,44 @@ theorem hop_hypercharge : ∀ v : E8Constants.CarrierRepresentation.V,
         (lightWallType false v) =
       if E8Constants.CarrierRepresentation.positive v then 1 else -1 := by
   decide +kernel
+
+/-- On the light pair a passive read of the current left-wall component
+already recovers the signed wall difference. A reversible carrier update
+may change its sign. No second stored copy is needed for this value. -/
+theorem hop_from_left (v : CarrierRepresentation.V) :
+    RequirementTable.packetHypercharge CarrierRepresentation.carrierStandard
+        (lightWallType true v) -
+      RequirementTable.packetHypercharge CarrierRepresentation.carrierStandard
+        (lightWallType false v) = 2 * lightWallIsospin false v := by
+  rw [hop_hypercharge]
+  cases h : CarrierRepresentation.positive v <;> norm_num [lightWallIsospin, h]
+
+/-- A retained comparison can be read across arbitrary refreshes exactly
+while the sign agrees. This tests the carrier label, not the independent
+discrepancy of a disturbed wall. -/
+theorem retained_hop_iff (v w : CarrierRepresentation.V) :
+    2 * lightWallIsospin false v =
+      RequirementTable.packetHypercharge CarrierRepresentation.carrierStandard
+        (lightWallType true w) -
+      RequirementTable.packetHypercharge CarrierRepresentation.carrierStandard
+        (lightWallType false w) ↔
+    CarrierRepresentation.positive v = CarrierRepresentation.positive w := by
+  rw [← hop_from_left v, hop_hypercharge, hop_hypercharge]
+  cases CarrierRepresentation.positive v <;> cases CarrierRepresentation.positive w <;> norm_num
+
+/-- In contrast, even one independently variable discrepancy at fixed
+carrier requires two distinguishable metadata states for reversible
+retention. A pre-existing free bit could supply them. -/
+theorem independent_wall_bit {M : Type*} [Fintype M]
+    (store : CarrierRepresentation.V × Bool → M)
+    (h : Function.Injective (PersistenceMechanics.ReversibleEncoding.encode Prod.fst store))
+    (v : CarrierRepresentation.V) : 2 ≤ Fintype.card M := by
+  have hi : Function.Injective (fun b => store (v,b)) := by
+    intro b c he
+    exact congrArg Prod.snd (h (show
+      PersistenceMechanics.ReversibleEncoding.encode Prod.fst store (v,b) =
+      PersistenceMechanics.ReversibleEncoding.encode Prod.fst store (v,c) from Prod.ext rfl he))
+  simpa using Fintype.card_le_of_injective _ hi
 
 /-- **The hop keeps electric charge**, `Q = T_3 + Y/2`, on both walls. -/
 theorem hop_electric : ∀ v : E8Constants.CarrierRepresentation.V,

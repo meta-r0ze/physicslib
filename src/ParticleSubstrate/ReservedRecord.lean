@@ -1,3 +1,4 @@
+import E8Constants.SectorObligations
 import E8Substrate.ClockScale
 import E8Constants.BudgetReadout
 import ParticleSubstrate.SubstrateSchedule
@@ -181,5 +182,27 @@ theorem free_radius (g : ℝ) (hg : 1 ≤ g) (r : ℝ) (hr : 0 < r) :
       (model p b g hg).tollFloor = 1 ∧ Persists (model p b g hg) :=
   ⟨⟨r,r,hr,le_rfl⟩,rfl,rfl,div_self hr.ne',
     E8Substrate.ClockScale.recordTick_period,persists _ _ _ _⟩
+
+/-- The existing moving homogeneous supply restores live error every
+pass while retaining the incoming error on the outgoing record. Thus
+the scalar law on even one nonzero arrival is an exact reset iff W=R.
+The phase identification alone does not supply this open orbit. -/
+theorem routed_response {d : ℕ} (e : Equiv.Perm (Fin d → ℤ))
+    (comm : ∀ w x, e (x + w) = e x + w) (o : Fin d → ℤ) (moves : e o ≠ o)
+    (s : (Fin d → ℤ) → ℝ × ℝ) (clean : ∀ x, (s x).2 = 0) (t : ℕ)
+    (hit : (E8Action.RecordSupply.run o e t s (e⁻¹ o)).1 ≠ 0) :
+    let out := E8Action.RecordSupply.run o e (t+1) s o
+    out.1 = (1 - MinimumMargin.optimalGain a.W a.R) * out.2 ↔ a.W = a.R := by
+  dsimp only
+  rw [SectorObligations.refresh_exact_homogeneous e comm o moves s 0 clean (t+1) (by omega),
+      E8Action.RecordSupply.disturbance_exported, eq_comm, mul_eq_zero, or_iff_left hit,
+      sub_eq_zero, eq_comm (a := (1 : ℝ)), MinimumMargin.optimalGain,
+      div_eq_one_iff_eq a.radius_pos.ne']
+
+/-- Missing a whole correction at saturation violates the closed bound
+under another outward disturbance. This says nothing about which
+wall visits are needed to implement that correction. -/
+theorem missed_at_saturation : a.R < a.R + a.W :=
+  lt_add_of_pos_right _ a.disturbance
 
 end ParticleSubstrate.ReservedRecord

@@ -6,17 +6,9 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 
 ## Reference maintenance
 
-The reference booking (`SubstrateSchedule.VectorChart.unique`) feeds |V_cb| (promotion),
-quark conduction π/14 and the lepton share π/10, so it is open work, not a named premise.
-
-- Establish Clock-row synchronization between the weak resource period and the directed substrate refresh.
-
-- Establish Signed endpoint service (SCOPE). Does each sign of the light-pair
-  hypercharge comparison require separate local visits to both walls, or can a
-  retained comparison supply it? Promotion reuse belongs to ParticleTransfer.
-
-- Establish the live error reading and feedback clipping in Reference controller. Determine the physical disturbance scale under Robust sector-record correction and its price/clock.
-
+- Establish the weak restoration cadence under Physical sector/reference execution. Which event triggers one repair per orbit?
+- Establish Signed endpoint service for promotion and the two channel sets. Identify independently disturbed endpoint data that the current left component and existing records cannot supply.
+- Establish the live error reading, clean supply and clipping in Reference controller. Determine the absolute disturbance under Robust sector-record correction and its price/clock.
 
 ## Stream binding
 

@@ -1,3 +1,4 @@
+import E8Constants.General.ReferenceCapacity
 import ParticleSubstrate.ClockTickWeights
 import ParticleSubstrate.RingReceiver
 import E8Substrate.E8Values
@@ -72,5 +73,20 @@ theorem arrivals_are_lattice_steps
     simpa [site] using h'
   unfold RingReceiver.arrivals E8Action.OpenReferenceFlow.streamShift
   rw [hlive, hrecord]
+
+/-- The frame grid and the receiver advance together on every
+forward tick, for every row and phase origin. On row zero this
+identifies the directed clock addresses. A physical choice to execute
+a weak restoring word once per orbit remains separate. -/
+theorem directed_frame (row : Fin 4) (z : ℕ → V) (f : ℕ → V)
+    (step : ∀ n, z (n+1) = z n + f n) (forward : ∀ n, clockReading (f n) = 1)
+    (n : ℕ) :
+    (E8Constants.General.ReferenceCapacity.gridTick^[n]) (row, site (z 0)) =
+      (row, site (z n)) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', ih, step, site_add_forward _ _ (forward n)]
+    rfl
 
 end ParticleSubstrate.ClockSites

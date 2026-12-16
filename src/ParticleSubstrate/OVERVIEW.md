@@ -202,7 +202,7 @@ completions; isolated colour is excluded by ParticleAction `ColourConfinement.is
 
 Under the requirement table, `SubstrateSchedule.clock_account` restores the weak
 clock resource once on the canonical minimum schedule. Its weight counts all 43
-phase addresses. Under Clock-row synchronization (SCOPE), 32 carry channel services
+phase addresses. `ClockSites.directed_frame` identifies the grid successor with the receiver on every forward tick. Under Physical sector/reference execution (SCOPE), 32 phases carry channel services
 and 11 are channel-idle, for any choice of phase origin. These counts partition a
 single period. The spatial row weight 129 belongs to the hypercharge frame ledger.
 The table is needed because `ReferenceMaintenanceLedger.alternative_same_total`
@@ -233,6 +233,8 @@ extra service action excludes supersets. Weak alone reads one wall.
 The difference equation does not require separate visits or prohibit caching.
 Generator dimension counts directions and cannot identify these jobs.
 
+**Can a visit be skipped?** `RecordLabels.hop_from_left` reads the signed difference from the current left component alone. No independent memory is required for this passive value. `retained_hop_iff` says a stored value works exactly while the sign agrees. An independent discrepancy at a fixed carrier requires at least two metadata states (`independent_wall_bit`). This gives no lower bound on additional jobs when existing metadata is available. `ReferenceAxis.skipped_maintenance_fails` excludes indefinite uncorrected drift. `ReservedRecord.missed_at_saturation` excludes even one missed correction at saturation under a further outward kick. Neither singles out an endpoint.
+
 ### One reserved record
 
 `ReservedRecord.persists` and `six` certify a single steady execution sampled once
@@ -249,6 +251,8 @@ It does not establish that every physical reference runs this controller.
 | Margin | A ball of radius R in the displacement space tolerates perturbations strictly smaller than R. Under a scalar finite-reset identification, `exact_envelope_iff` forces W = R. General vector trace three does not imply this identification. |
 
 `closed_readout_zero` rules out a nonzero autonomous contraction on the whole reversible register. The clean swap resets the live bit and retains the error. A repeated pass undoes it. On the live doublet, `same_response_iff` needs only one nonzero scalar reading of the exact correction derivative to force W = R. The absolute tolerance belongs to the existing robust sector-record premise.
+
+`routed_response` uses `SectorObligations.refresh_exact_homogeneous` to supply fresh clean records on a moving lattice. The incident error leaves on the outgoing record while the live error vanishes. A finite returning ring can reintroduce it (`RecordSupply.ring_returns`). The physical supply and the scalar reading of this output remain in Reference controller.
 
 ## Sector response and disturbances
 
