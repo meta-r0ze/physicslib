@@ -212,9 +212,9 @@ components are occupied the rotating phase is relative.
 | Requirement | Pillar | Invariant and elimination | Remaining choice |
 | --- | --- | --- | --- |
 | Causality | Toll | `serial_iff` gives 24 ordered or 48 symmetric root occurrences plus one separate coin. In one refresh these leave 18 addresses or overrun by six. | Which occurrences pay separately, whether the coin is fused and the tick deadline |
-| Causality | Governor | `ordered_depth` forces 49 slots for a strict chain. With only a central coin barrier, `barrier_width` gives a sharp minimum of two address lanes in one refresh. | Concurrent execution requires compatible operations. Wall count alone gives no schedule. |
+| Causality | Governor | `ordered_depth` forces 49 slots for a strict chain. With only a central coin barrier, `barrier_width` gives a sharp minimum of two address lanes in one refresh. | The coin shares spin indices with the hops. No parallel product or one-refresh deadline follows from orthogonal exchange. |
 | Conservation | Map | `same_orbit_iff`, `map_bound` and `direction_iff` give three orbit tags and a minimum of 12 reusable auxiliary labels for a lossless direction code (fibres 6/6/12). | Distinguish a directional input from a coherent sum. No extra history register follows. |
-| Conservation | Protocol | `protocol` proves bijectivity by the adjoint and commutation with every generation projector on even tori. A merging update fails injectivity. | An exact decoder on Service fails for some unitary coins by service_obstruction. |
+| Conservation | Protocol | `protocol` proves bijectivity by the adjoint and commutation with every generation projector on even tori. A merging update fails injectivity. | The ordered product is reversible too. Requiring the same word at negative time adds ordered_reverse_iff. |
 | Finiteness | Capacity | N = 32 service addresses. `service_bits` gives exactly five bits per address. `address_bits` distinguishes spin labels from directions. | Which discrete records form a closed alphabet under the update? |
 | Finiteness | Margin | `service_return` specializes `bounded_return` to a permutation of addresses, giving period ≤ N for each address. | This is a recurrence bound. Paper I’s embedding load counts intrinsic information and two coordinate locations. A separate walk resolution floor needs its own retained state. |
 
@@ -230,6 +230,43 @@ Thus Economy can prefer 25 over 49 equal-price occurrences only for an
 equivalent task. Even agreement at rest leaves nonzero momentum to check.
 Two lanes are a minimum for addresses under the external deadline.
 Neither concurrency nor that deadline follows from the channel count.
+
+**Where the coin acts.** `SplitUpdate.onsite` and `SpinRootFamily.walk`
+apply identity on positions and Q on spin and wall. In the typed lift
+`coin_sector` gives Q ⊗ I on generation and internal carrier spectators.
+A pure internal operation commutes with lifted hops by `TypedModes.lift_commutes`.
+Paper I’s orthogonal A/B split and `OrthogonalExchange` concern operations
+with zero pairing. The spin coin has no such assignment. For every mass
+parameter `onsite_not_internal` proves the Wilson on-site generator fails
+to commute with each rest root generator. This does not prescribe how to
+exponentiate it. `RootFermion.root_wall_block` concerns the Hamiltonian.
+
+**Which inverse?** PM Conservation and Causality give a bijection. With
+Q(t)† = Q(−t), `AlignedWalk.tick_reverse` gives the stronger same-word
+negative-time identity for the palindrome. `ordered_reverse_iff` tests
+the extra intertwining needed for the ordered product.
+`ordered_counterexample` uses the self-adjoint chiral involution and a
+Wilson rest rotation. The ordered product is unitary but fails that identity.
+This test is distinct from an antiunitary T symmetry. None of these
+conditions singles out a unique factorization. Away from rest, even a
+commuting coin leaves the reversed hop order to check.
+
+**Discrete generators and coherent sums.** `CarrierWeyl.intertwining`
+realizes β on the odd coordinate contrasts by a simple-reflection word.
+On two copies, `coherent_rest_factor` realizes a rest pulse by the sum
+cos(a) I + i sin(a) P with P the doubled lookup. These copies encode
+spin. They do not act on the spectator carrier. `RegisterPrograms`
+permits coherent sums and supplied coefficients. `RootMaintenance`
+certifies permutation words for repair, with no law for those coefficients.
+
+Under `FixedWalk.fixed_unique` (reversal, unit speed and leading isotropy),
+the forward and silent half-angles are t/24 and √2 t/24. For nonzero t
+a common period would force their ratio to be rational. By
+`no_common_period`, `fixed_factors_outside` and `periodic_factors_outside`,
+no finite group representation contains all those factors, even with
+an arbitrary coin. This holds at rest and on every nonempty periodic grid.
+The obstruction concerns individual factors. A whole word can cancel.
+It leaves open a representation by coherent sums for the full walk.
 
 **What is still missing.** The three spatial factors and on-site coin
 (`AlignedAmplitude`), ten aligned placements (`ClockSymmetry`), three
