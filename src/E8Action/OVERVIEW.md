@@ -6,6 +6,10 @@ is in [`TODO.md`](TODO.md); build instructions are in
 `E8Action.lean`; there are no separate research copies. Theorem names are entry
 points, not exhaustive lists. Lean source is the ground truth.
 
+## Phase currency
+
+`OccupancyCost.cost_oneEvent` sets the ledger unit. `ClockScale.mass_reading_iff` forces the duration 1/Δ in that currency for a nonzero unwrapped mode. `MassCurrency.principal_energy_events` needs the selected energy difference in [0,π]. `TwoStreamDispersion.same_born_different_phase` prevents recovering a phase from a probability alone. Independent-line additivity and matching a billed operation to a mode are separate workload questions.
+
 ## Clock workload
 
 `ClockRing.least_site_advance` exhibits an extra circuit at fixed endpoint reading. For a phase-only job one forward root is sufficient and minimal. A packet arriving at the right phase may still owe other local work. `ClockSites.lattice_receiver_supply` tests clean arrival on the lattice, outside the phase projection.

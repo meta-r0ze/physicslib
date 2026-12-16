@@ -14,6 +14,10 @@ and inputs (Lorentzian signature, complex amplitudes) are in
   transfer matrix on each finite torus has a spectral gap. The PM question is a lower bound uniform
   in the volume at the fixed spacing.
 
+## Phase and workload
+
+- Establish which amplitude law follows from the persistence constraints. Identify the occupied branch and vacuum, then prove independent-line addition and the footprint equality for that update.
+
 ## Clock workload
 
 - Determine when the one-root phase advance also completes delivery of the local packet and any retained record. Count registered work on histories with the same endpoint.

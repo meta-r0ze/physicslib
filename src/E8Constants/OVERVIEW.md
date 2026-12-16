@@ -22,8 +22,8 @@ choice affects a substrate conclusion. The last column specifies the boundary.
 |---|---|---|---|
 | 44 | Units · event radian | A | PM occupancy currency, `OccupancyCost.cost_oneEvent`. Naming the unit after an electron is D. |
 | 45 | Units · independent lines | E | `LineCount.sector_needs_lines` assumes additive unwrapped phases. A product phase fixes a sum only modulo a turn. |
-| 46 | Units · root duration | C | `ClockScale.mass_reading_iff`, `ModeRecord.tick_forced` already fix 1/Δ for a nonzero unwrapped mode. |
-| 53 | Clock · receiver tick | E | `ClockSites.arrivals_are_lattice_steps` determines neighbours. Coincident displacements can have different event counts. |
+| 46 | Units · root duration | B | `ClockScale.mass_reading_iff`, `ModeRecord.tick_forced` already fix 1/Δ for a nonzero unwrapped mode. |
+| 53 | Clock · receiver tick | E | `ClockRing.least_site_advance` selects one root for phase alone. It does not decide if a packet job needs more work. |
 | 54 | Clock · weight symmetry | A | Closure on the actual clock stabilizer, `ClockTickWeights`. A symmetry moving the reading needs an extra invariance hypothesis. |
 | 55 | Clock · aligned D4 step | B | `ClockAlignment.clockAxisRoots_counts`, `AxisHop.two_epsAxis_reads` for the displayed placement. |
 | 58 | Units · signature and complex scalars | E | PM-1 G supplies one time direction. PM-2 works over ℂ. Signature alone does not choose a complex amplitude law. |
@@ -36,7 +36,7 @@ choice affects a substrate conclusion. The last column specifies the boundary.
 | 72 | Execution · table | E | `TableConsequences.assignment` requires one owner per job, complete clock correction and weak own-event reach. `alternative_same_total` tests cost alone. |
 | 73 | Execution · sector period | E | `ClockSites.directed_frame` fixes successor. One restoring word per orbit and the attempt law do not follow from a phase projection. |
 | 74 | Execution · controller | E | `ReservedRecord.closed_readout_zero`, `routed_response`. Choose live error, feedback limit and a fresh record stream. Closed reuse can undo a swap. |
-| 75 | Execution · signed visits | E | `VectorChart.least_hop_support` requires independent fresh work at both signs and walls. A retained discrepancy can occupy existing metadata. |
+| 75 | Execution · signed visits | E | `VectorChart.visits_of_fresh_errors` needs two distinguishable histories per key. Existing record inputs could carry the needed distinction. |
 | 77 | Units · phase billing | E | Event counts need a phase-bearing operation and an occupied mode. SI conversion is D. |
 | 78 | Units · unsuppressed link | D | `ScaleConsistency.closure_exact` changes units. Setting y=1 does not exhibit a populated mode. |
 | 79 | Execution · robust margin | E | `MinimumMargin.minimum_iff` fixes W/R. `ReservedRecord.free_radius` leaves any common positive radius at exact reset. |
@@ -48,6 +48,8 @@ choice affects a substrate conclusion. The last column specifies the boundary.
 | 106 | Transfer · orientation | E | `CarrierRatio.reciprocal_spectrum_ratio` leaves a reciprocal tag. Reversing arrows can also change the hierarchy. |
 | 107 | Transfer · beta attempt | E | `OtherWallFlipEvent` maps a supplied probability to a gap. An idle attempt changes the probability without changing the service census. |
 | 108 | Transfer · crossings | E | `ReferenceWallFactorization` allows three complex entries per type. Unit crossings restrict the operator. |
+
+**Closeout on the same 28 baseline rows.** A 2, B 3, C 0, D 4, E 19. The two initial C rows (46 and 69) now point to derived B results. Counts track original questions, not the number of merged SCOPE entries. The four D rows are in [outside comparisons](../../SCOPE.md#outside-comparisons). Rows 72–75 concern the same execution, but fixing its phase clock alone cannot select error inputs or resource ownership.
 
 The recurring question is which alternatives preserve the same local task. Compare
 action only after fixing the work, information delivered, available records and

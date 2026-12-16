@@ -202,7 +202,7 @@ completions; isolated colour is excluded by ParticleAction `ColourConfinement.is
 
 Under the requirement table, `SubstrateSchedule.clock_account` restores the weak
 clock resource once on the canonical minimum schedule. Its weight counts all 43
-phase addresses. `ClockSites.directed_frame` identifies the grid successor with the receiver on every forward tick. Under Physical sector/reference execution (SCOPE), 32 phases carry channel services
+phase addresses. `ClockSites.directed_frame` identifies the grid successor with the receiver on every forward tick. Under Reference period and workload (SCOPE), 32 phases carry channel services
 and 11 are channel-idle, for any choice of phase origin. These counts partition a
 single period. The spatial row weight 129 belongs to the hypercharge frame ledger.
 The table is needed because `ReferenceMaintenanceLedger.alternative_same_total`
@@ -224,7 +224,7 @@ confined booking. Of 32 services, 28 remain. On the chart omitting class 2, `cha
 This determines neither maintenance price nor a particular assignment to the 43 slots.
 
 **Maintenance route.** `VectorChart.least_hop_support` replaces the count and
-symmetry hypotheses by Signed endpoint service. On the light pair
+symmetry hypotheses by the signed comparison task. See Endpoint disturbances in SCOPE. On the light pair
 `RecordLabels.light_wall_type` identifies the sectors and `hop_hypercharge`
 distinguishes the two signed differences. Each sign has one axis carrier.
 Requiring both endpoints for each signed comparison forces all four keys.
