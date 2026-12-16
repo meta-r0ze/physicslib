@@ -12,7 +12,7 @@ The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and wa
 
 `RepairBudget.ExactRepair` concerns the observed displacement after a prepared repair. `BudgetReadout.repair_derivative_id` fixes its derivative and `budget_readout` fixes its normalized additive, frame-independent price. The full reversible storage need not contract. Physical clipping is a separate identification in ParticleSubstrate.
 
-`SectorObligations.refresh_exact_homogeneous` supplies repeated clean repair on a moving homogeneous lattice. `RecordSupply.disturbance_exported` locates the old signal and `ring_returns` shows why finite circulation is different. The directed phase grid fixes a successor, while weak service cadence belongs to the physical execution.
+`SectorObligations.refresh_exact_homogeneous` supplies repeated clean repair on a moving homogeneous lattice. `RecordSupply.disturbance_exported` locates the old signal and `ring_returns` shows why finite circulation is different. `ClockSites.phase_ring_not_supply` rules out indefinite clean supply on the 43 phase labels alone under retained swaps. A physical stream may project onto those labels while its full orbit remains open.
 
 ## Entry points
 

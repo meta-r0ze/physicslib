@@ -16,7 +16,7 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
 
 - Establish the physical weak task and site lift in the Requirement table contract. Show that the clock owner covers all doublet corrections and weak jobs cannot borrow transport or bill separate payload work after uniform restoration.
 
-- Identify the observed doublet displacement on the physical record stream. Determine whether the moving clean-supply hypotheses apply and which independent signed endpoint disturbances enter it.
+- Identify the observed doublet displacement on the physical record stream. Establish an open route with clean incoming records or a priced renewal step. The finite phase ring fails indefinite retained-swap restoration.
 
 - **The wall's hop amplitude in electron units.** For the mixing operator only (bridge (b)); masses
   are those of the ParticleConstants rows with `kappa = 1` (ParticleConstants `RowRecord.row_kappa`).

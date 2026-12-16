@@ -1,3 +1,4 @@
+import E8Action.Machine.HomogeneousRouting
 import E8Constants.General.ReferenceCapacity
 import ParticleSubstrate.ClockTickWeights
 import ParticleSubstrate.RingReceiver
@@ -88,5 +89,18 @@ theorem directed_frame (row : Fin 4) (z : ℕ → V) (f : ℕ → V)
   | succ n ih =>
     rw [Function.iterate_succ_apply', ih, step, site_add_forward _ _ (forward n)]
     rfl
+
+/-- The directed phase labels alone form a finite ring. Even starting
+with clean incoming records, the retained swap on those labels cannot
+restore all possible live disturbances forever. A lattice stream may
+project to this same clock without closing its physical orbit. -/
+theorem phase_ring_not_supply (o : Fin 43) :
+    ¬ ∀ s : Fin 43 → Bool × Bool, (∀ x, (s x).2 = false) →
+      ∀ t : ℕ, 1 ≤ t →
+        (E8Action.RecordSupply.run o (finRotate 43) t s o).1 = false := by
+  intro h
+  have hi := E8Action.HomogeneousRouting.forever_needs_infinite
+    o (finRotate 43) false true (by decide) h
+  exact (not_infinite_iff_finite.mpr (inferInstance : Finite (Fin 43))) hi
 
 end ParticleSubstrate.ClockSites
