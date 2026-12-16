@@ -562,4 +562,21 @@ theorem VectorChart.least_hop_support {o : Choice} (C : VectorChart o) :
       _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,ha,rfl⟩)
     exact he ▸ hk s
 
+/-- Conservation of distinguishability forces each endpoint service
+if there are two allowed histories identical on all other inputs
+(including prior metadata) that require different repairs. No
+independence between all four bits at once is needed. -/
+theorem VectorChart.visits_of_fresh_errors {o : Choice} (C : VectorChart o)
+    {X A Y : Type*} (B : Booking) (signal : X → Service → A) (repair : X → Y)
+    (locality : ∀ x y, (∀ j ∈ B, signal x j = signal y j) → repair x = repair y)
+    (fresh : ∀ i ∈ C.axisBooking, ∃ x y, repair x ≠ repair y ∧
+      ∀ j, j ≠ i → signal x j = signal y j) :
+    C.axisBooking ⊆ B ∧ D ≤ B.card := by
+  have sub : C.axisBooking ⊆ B := by
+    intro i hi
+    obtain ⟨x,y,hne,hagree⟩ := fresh i hi
+    by_contra h
+    exact hne (locality x y fun j hj => hagree j (by rintro rfl; exact h hj))
+  exact ⟨sub, by rw [← C.axis_card]; exact Finset.card_le_card sub⟩
+
 end ParticleSubstrate.SubstrateSchedule

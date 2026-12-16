@@ -61,6 +61,8 @@ The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and wa
 
 `SectorObligations.refresh_exact_homogeneous` supplies repeated clean repair on a moving homogeneous lattice. `RecordSupply.disturbance_exported` locates the old signal and `ring_returns` shows why finite circulation is different. `ClockSites.phase_ring_not_supply` rules out indefinite clean supply on the 43 phase labels alone under retained swaps. A physical stream may project onto those labels while its full orbit remains open.
 
+`WeakConfinement.least_transport` applies Selection at fixed output. The empty transport word wins against paid extra hops. If the job requires displacement or a hop is already paid for another task, this comparison is unavailable. The table still needs the local resource contract.
+
 ## Entry points
 
 - Derive physical typed-sector admission, its reference/current contract and event price. Generic record and transport identities alone do not supply these inputs.

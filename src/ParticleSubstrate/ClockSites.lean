@@ -103,4 +103,24 @@ theorem phase_ring_not_supply (o : Fin 43) :
     o (finRotate 43) false true (by decide) h
   exact (not_infinite_iff_finite.mpr (inferInstance : Finite (Fin 43))) hi
 
+/-- The opposite root pair realizes the receiver arrivals and an
+open supply on the same lattice. The record input comes from z+f,
+even when its phase has wrapped. The initial data here are
+periodic, but the swap is at one lattice site rather than every image
+of its phase. The initial clean stream must still be provided. -/
+theorem lattice_receiver_supply (z f : V) (hf : clockReading f = 1)
+    (field : E8Action.OpenReferenceFlow.State (Fin 43) Bool)
+    (r : Bool) (clean : ∀ i, (field i).2 = r) :
+    RingReceiver.arrivals field (site z) =
+      ((field (site (z - f))).1, (field (site (z + f))).2) ∧
+    ∀ t : ℕ, 1 ≤ t →
+      (E8Action.RecordSupply.run z (Equiv.addRight f) t (field ∘ site) z).1 = r := by
+  have hn : f ≠ 0 := by
+    intro he
+    rw [he, clockReading_zero] at hf
+    exact (by decide : (0 : ZMod 43) ≠ 1) hf
+  constructor
+  · simpa using arrivals_are_lattice_steps field z f (-f) hf (by rw [clockReading_neg,hf])
+  · exact E8Action.RecordSupply.lattice_forever f hn z (field ∘ site) r (fun x => clean (site x))
+
 end ParticleSubstrate.ClockSites

@@ -1,3 +1,4 @@
+import E8Action.Machine.RefreshSchedule
 import E8Constants.SectorObligations
 import E8Constants.WeakLocality
 
@@ -54,5 +55,21 @@ theorem clock_owner (owner : Sector)
       {if owner = .weak then .weak else .hyper}) : owner = .weak := by
   have hw := SectorObligations.weak_mem_of_covers h
   cases owner <;> simp_all
+
+/-- For the same local carrier job, Conservation allows the empty
+transport word. If every additional hop is paid, Economy excludes
+all of them, even cancelling pairs. This comparison fails when
+transport is part of the required output or shares another job. -/
+theorem least_transport (w : (Fin 4 → ℤ) → ℝ) (hw : ∀ d, 0 < w d)
+    (L : List (Fin 4 → ℤ)) (base : ℝ)
+    (h : base + E8Action.RefreshSchedule.cost w L ≤ base) :
+    L = [] ∧ ∀ d ∈ L, d = 0 := by
+  suffices he : L = [] by simp [he]
+  by_contra hn
+  have hs := E8Action.RefreshSchedule.strict_if_extra w hw ∅ L
+    (by simp [E8Action.RefreshSchedule.admissible])
+    (by simp [hn])
+  simp only [Finset.sum_empty] at hs
+  exact (not_lt_of_ge h) (lt_add_of_pos_right _ hs)
 
 end E8Constants.WeakConfinement

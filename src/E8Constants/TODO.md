@@ -14,7 +14,7 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
 
 ## Premises to name or derive
 
-- Establish the physical weak task and site lift in the Requirement table contract. Show that the clock owner covers all doublet corrections and weak jobs cannot borrow transport or bill separate payload work after uniform restoration.
+- Determine whether weak jobs can share a paid translation or require transport. Establish own-event coverage and the clock repair task in Local resource ownership (SCOPE).
 
 - Identify the observed doublet displacement on the physical record stream. Establish an open route with clean incoming records or a priced renewal step. The finite phase ring fails indefinite retained-swap restoration.
 

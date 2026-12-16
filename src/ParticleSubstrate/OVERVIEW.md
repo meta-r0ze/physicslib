@@ -254,6 +254,8 @@ It does not establish that every physical reference runs this controller.
 
 `routed_response` uses `SectorObligations.refresh_exact_homogeneous` to supply fresh clean records on a moving lattice. The incident error leaves on the outgoing record while the live error vanishes. A finite returning ring can reintroduce it (`RecordSupply.ring_returns`). The physical supply and the scalar reading of this output remain in Reference controller.
 
+`ClockSites.lattice_receiver_supply` constructs the opposite-root open lift of the ring arrival law. It uses one swap site on the lattice and clean initial records. `VectorChart.visits_of_fresh_errors` tests each service separately against indistinguishable alternative inputs. Four local witnesses suffice without a joint independence assumption.
+
 ## Sector response and disturbances
 
 | Result | Lean | Limit |
