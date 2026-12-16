@@ -244,9 +244,11 @@ It does not establish that every physical reference runs this controller.
 | Capacity | `SharedReference.reserved_single` gives one reserved cell. The model replenishes one per period. The other 171 cells carry payload. |
 | Protocol | `SharedReference.shared` and `ReferenceMaintenanceLedger.assignment_executable` give a common lepton type and restoring words for both refreshes. `reference_fits` places the booking in active slots. |
 | Map | The restored position is the doublet centre. The pre-repair scalar error R receives correction (W/R)R each period. `cheapest` applies the bounded scalar disturbance law at any positive price. |
-| Governor | `cap_trace` matches the cap to the trace of any finite exact restorer. Reading this as one budget unit per moved direction and clipping feedback there is an admission. |
+| Governor | `cap_readout` fixes the normalized frame-independent budget at three. Physical clipping at this value remains in Reference controller. |
 | Toll | A lower duration mτ for a common positive repair length and elementary duration excludes Zeno execution. One root per required resource does not count elementary sampling events. |
 | Margin | A ball of radius R in the displacement space tolerates perturbations strictly smaller than R. Under a scalar finite-reset identification, `exact_envelope_iff` forces W = R. General vector trace three does not imply this identification. |
+
+`closed_readout_zero` rules out a nonzero autonomous contraction on the whole reversible register. The clean swap resets the live bit and retains the error. A repeated pass undoes it. On the live doublet, `same_response_iff` needs only one nonzero scalar reading of the exact correction derivative to force W = R. The absolute tolerance belongs to the existing robust sector-record premise.
 
 ## Sector response and disturbances
 

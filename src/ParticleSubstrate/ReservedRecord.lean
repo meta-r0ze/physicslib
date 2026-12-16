@@ -1,3 +1,4 @@
+import E8Constants.BudgetReadout
 import ParticleSubstrate.SubstrateSchedule
 import E8Constants.ReferenceMaintenanceLedger
 import E8Constants.ReferenceRestoration
@@ -137,5 +138,42 @@ theorem cap_trace (g : ℝ) (hg : 1 ≤ g)
     (K : (ℝ × ℂ) →ₗ[ℝ] (ℝ × ℂ)) (n : ℕ) (hK : (LinearMap.id - K)^n = 0) :
     (model p a g hg).feedbackBound = LinearMap.trace ℝ (ℝ × ℂ) K :=
   (ReferenceRestoration.finite_restore_trace K n hK).symm
+
+/-- On clean input, the canonical word resets the live coordinate.
+On the *closed* register an autonomous scalar contraction cannot
+read any nonzero error: the second pass recovers the input. -/
+theorem closed_readout_zero (req : Finset Res)
+    (read : E8Action.ReferenceMaintenance.State Res → ℝ)
+    (step : ∀ s, read (run req.toList s) =
+      (1 - MinimumMargin.optimalGain a.W a.R) * read s)
+    (s : E8Action.ReferenceMaintenance.State Res) : read s = 0 := by
+  have h := step (run req.toList s)
+  rw [canonical_twice, step] at h
+  have hp : 0 < MinimumMargin.optimalGain a.W a.R := div_pos a.disturbance a.radius_pos
+  have hu : MinimumMargin.optimalGain a.W a.R ≤ 1 := (div_le_one a.radius_pos).mpr a.fits
+  have hn : 0 < MinimumMargin.optimalGain a.W a.R *
+      (2 - MinimumMargin.optimalGain a.W a.R) := mul_pos hp (by linarith)
+  refine (mul_eq_zero.mp (show _ * read s = 0 from ?_)).resolve_left hn.ne'
+  linear_combination h
+
+/-- Only a single nonzero displacement response is needed. If its
+scalar correction reads the derivative of the exact repair, the
+optimal gain is one, independently of normalization and direction. -/
+theorem same_response_iff (q : RepairBudget.ExactRepair)
+    (read : ReferenceDirections.RepairDisplacement → ℝ)
+    (d : ReferenceDirections.RepairDisplacement) (hd : read d ≠ 0) :
+    read (q.K d) = MinimumMargin.optimalGain a.W a.R * read d ↔ a.W = a.R := by
+  rw [BudgetReadout.repair_derivative_id]
+  change read d = a.W / a.R * read d ↔ _
+  conv_lhs => lhs; rw [← one_mul (read d)]
+  rw [mul_left_inj' hd, eq_comm, div_eq_one_iff_eq a.radius_pos.ne']
+
+/-- The budget readout is forced for the normalized additive,
+frame-independent convention. Actual feedback limiting is separate. -/
+theorem cap_readout (g : ℝ) (hg : 1 ≤ g) (q : RepairBudget.ExactRepair)
+    (f : Module.End ℝ ReferenceDirections.RepairDisplacement →ₗ[ℝ] ℝ)
+    (hf : BudgetReadout.FrameIndependent f) (h : f BudgetReadout.P₁ = 1) :
+    (model p a g hg).feedbackBound = f q.K.toLinearMap :=
+  (BudgetReadout.budget_readout q f hf h).symm
 
 end ParticleSubstrate.ReservedRecord

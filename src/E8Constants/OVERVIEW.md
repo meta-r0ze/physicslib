@@ -10,6 +10,8 @@ The electron Yukawa is a comparison label, not a premise, and is not scored.
 
 The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
 
+`RepairBudget.ExactRepair` concerns the observed displacement after a prepared repair. `BudgetReadout.repair_derivative_id` fixes its derivative and `budget_readout` fixes its normalized additive, frame-independent price. The full reversible storage need not contract. Physical clipping is a separate identification in ParticleSubstrate.
+
 ## Entry points
 
 - Derive physical typed-sector admission, its reference/current contract and event price. Generic record and transport identities alone do not supply these inputs.

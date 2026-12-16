@@ -14,6 +14,8 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
 
 ## Premises to name or derive
 
+- Identify the observed doublet displacement in a repeated prepared root execution, including how clean records are supplied between passes.
+
 - **The wall's hop amplitude in electron units.** For the mixing operator only (bridge (b)); masses
   are those of the ParticleConstants rows with `kappa = 1` (ParticleConstants `RowRecord.row_kappa`).
 
