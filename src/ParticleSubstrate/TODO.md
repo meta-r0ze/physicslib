@@ -4,6 +4,13 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 [SCOPE](../../SCOPE.md#named-premises). Mass rows are owned by ParticleConstants.
 
 
+## Six pillars of the automaton
+
+ParticleSubstrate has no derivation of its own substrate's six pillars (OVERVIEW, "Six pillars of
+the automaton"). Derive the automaton's architecture from PM's requirements as Paper I derives
+E8's, then its cost terms per tick. The open rows below (lines, workload, sector period,
+controller, signed visits, robust margin) are expected to read from it.
+
 ## Reference maintenance
 
 - Derive the period trigger and whether lattice coupling sites repeat. Identify the clean input source.

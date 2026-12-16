@@ -22,6 +22,7 @@ module docstrings. Older round-by-round notes are in git history.
 | Generations | Three keys; the clock reading separates all three (`GenerationClock`) | Key-to-tier and the family order are in ParticleConstants (`MassHop.ladder_order`, `tierOf`); the frame map for the current is open (TODO, address intertwiner) |
 | Light spectrum | Closed-form per-type spectrum under Economy (`LightSpectrum`) | Carrier ratio, flip law, mode map |
 | Mass and cost | Line bound pi*Delta per refresh (`LineCount`); one event currency (`MassCurrency`) | Occupied lines; next-order first-generation phase |
+| Automaton pillars | Invariants proved; Causality test bites (48 > 43) | The six pillars of the automaton ("Six pillars of the automaton") |
 | Sector pillars | Capacity and Toll mechanisms (`SectorPillarsCPG`, `SectorToll`); Protocol and Governor at rest in E8Action `RestProtocol` | Map and Margin executions; physical instance |
 | Registration | What a tick counts: distinct (type, landing) steps other than the refresh (`PersistenceMechanics.TickRegistration`); a locked mode registers nothing beyond its refresh (E8Action `ModeRecord.mode_tick_registers_nothing`); one event has only forward routes (`PersistenceMechanics.RouteCount`); per-leg price `α`, two legs combine in series (`SectorToll`, ParticleTransfer `readout_quark_13`) | Applying it to multi-record events (composite wholes, E8Action TODO) |
 
@@ -178,6 +179,48 @@ reversal is not one radian (`WallRestPhase.one_turn_to_phase`: pi per turn).
 The F1/F2 mass-unit fork is resolved in ParticleAction by Rule 1 partitioning
 (`SectorCapacity`); the electron is the unit and the Margin floor
 (`UnitSubsumption`).
+
+## Six pillars of the automaton (open)
+
+E8Substrate has two six-pillar sets. The first is the architecture (Paper I, "The E8 Lattice
+Substrate System"): Capacity N = 32 channels per cycle, Map σ = 5, Protocol ν = 16, Governor χ = 2,
+Toll M = Δ − N = 11, Margin L_embed = 31, each forced by a PM requirement (Finiteness: Capacity,
+Margin; Conservation: Map, Protocol; Causality: Governor, Toll). The second is the six cost terms
+per cycle that sum to α⁻¹ (E8Substrate OVERVIEW, "The six terms"). ParticleSubstrate has neither
+for its own substrate, the E8 node as a reversible cellular automaton (the aligned root walk).
+"Sector pillars" below are the pillars of a record, not of the automaton.
+
+The 43-slot refresh (32 channel services, 11 idle) is E8 architecture: N and M. It is not
+the automaton's own count. The automaton's discrete invariants are proved:
+
+| Invariant | Value | Lean |
+| --- | --- | --- |
+| Aligned roots per tick | 24 = 6 forward + 6 backward + 12 silent | `AlignedRootWalk.order_complete`, `root_kind_counts` |
+| Spatial support | 3 directional factors (cubic neighbours) and an on-site coin | `AlignedAmplitude.forward_cubic_neighbours`, `silent_spatial_support` |
+| Aligned placements | 10 | `ClockSymmetry.aligned_placements_are_ten` |
+| Generation keys | 3, separated by the clock reading | `GenerationClock` |
+| Walls | 2 (domain-wall fermion, doublers gapped on the whole zone) | `RootFermion.root_wall_block`, `fixed_no_doubler` |
+| Symmetric tick | 48 root factors before the coin | `RestSchedule.root_factor_inventory` |
+
+**PM's Causality test already bites.** Paper I's serialization rule (Δ ≥ N, no causal aliasing)
+applied to the tick: 48 symmetric factors cannot take distinct slots of one 43-slot refresh
+(`RestSchedule.factor_serialization_obstruction`); the 24 ordered roots can. So the automaton's
+architecture is constrained by the same requirements as the vacuum's, and a Paper I style
+elimination is available.
+
+Candidate assignment (hypotheses; none derived yet):
+
+| Pillar | Requirement | E8 architecture | Automaton candidate |
+| --- | --- | --- | --- |
+| Capacity | Finiteness | N = 32 | 24 aligned roots per tick |
+| Margin | Finiteness | L_embed = 31 | doubler gap on the whole zone |
+| Map | Conservation | σ = 5 | 3 spatial directional factors |
+| Protocol | Conservation | ν = 16 | the unitary split update preserving generation |
+| Governor | Causality | χ = 2 | the two walls |
+| Toll | Causality | M = 11 | the tick's serialization into the refresh (24 fits, 48 does not) |
+
+The second set, the automaton's cost terms per tick, follows the first. One bridge is already
+in place: the vacuum's Capacity term 43π = πΔ is the particle line capacity (`LineCount`).
 
 ## Sector pillars
 
