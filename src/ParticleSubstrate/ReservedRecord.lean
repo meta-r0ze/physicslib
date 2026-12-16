@@ -1,0 +1,141 @@
+import ParticleSubstrate.SubstrateSchedule
+import E8Constants.ReferenceMaintenanceLedger
+import E8Constants.ReferenceRestoration
+import PersistenceMechanics.PillarNecessity
+import PersistenceMechanics.MinimumMargin
+
+/-!
+# A common reserved record sampled once per refresh
+
+This is a conditional steady execution. The position is the restored
+doublet displacement, the scalar record is the pre-repair error envelope.
+The latter is not the trace of the three-dimensional restoration map.
+-/
+noncomputable section
+namespace ParticleSubstrate.ReservedRecord
+open PersistenceMechanics PillarNecessity E8Constants SharedReference GaugeLedgers
+open E8Action.ReferenceMaintenance SubstrateSchedule
+
+/-- The two restoring words refer to the same reserved frame layout. -/
+structure Period where
+  layout : ReferenceLayout
+  lepton : layout.refOf 0 = .L
+  table : TableConsequences.Premises
+  refresh : Refresh
+  omitted : Choice
+  chart : VectorChart omitted
+
+instance : ProtocolReading Period where
+  Coherent p := p.layout.refOf 0 = .L ∧ Restores reqSU2 reqSU2.toList ∧
+    Restores reqY reqY.toList
+  Present p := p.layout.refOf 1 = .L ∧
+    bookedSlots p.refresh p.chart.axisBooking ⊆ p.refresh.active ∧
+    ∀ r, p.table.f r = .weak → r ∈ reqSU2.toList
+  necessary := by
+    rintro p ⟨hl,hw,_⟩
+    refine ⟨(shared p.layout).symm.trans hl, (reference_fits _ _).1, fun r hr => restoring_visits hw r ?_⟩
+    exact ((TableConsequences.assignment p.table r).1).mp hr
+
+/-- Margin and event-clock inputs. W is disturbance per synchronized
+period, R the allowed scalar error and the open position radius in the
+same units. Duration per elementary repair is bounded below by τ. -/
+structure Scale where
+  W : ℝ
+  R : ℝ
+  τ : ℝ
+  m : ℕ
+  disturbance : 0 < W
+  fits : W ≤ R
+  duration : 0 < τ
+  length : 0 < m
+
+variable (p : Period) (a : Scale)
+
+theorem Scale.radius_pos : 0 < a.R := a.disturbance.trans_le a.fits
+
+/-- One reserved cell is replenished per period. A cap at one unit per
+moved direction clips a feedback loop with any amplification at least one.
+This cap is a physical input, not implied by the trace identity. -/
+def model (g : ℝ) (hg : 1 ≤ g) : Model ReferenceDirections.RepairDisplacement Period where
+  trace := fun _ => ⟨0,0,a.R,3⟩
+  intake := p.layout.R.card
+  demand := 1
+  intake_nonneg := by positivity
+  demand_nonneg := zero_le_one
+  reserve_step := by
+    intro t
+    rw [reserved_single _ p.layout.nonempty p.layout.maximal]
+    norm_num
+  viable := {x | ‖x‖ < a.R}
+  nonviable := by
+    refine ⟨(a.R,0), ?_⟩
+    change ¬ ‖(a.R,(0 : ℂ))‖ < a.R
+    simp [Prod.norm_def, abs_of_pos a.radius_pos]
+  radius := a.R
+  radius_pos := a.radius_pos
+  reference := 0
+  recordBound := a.R
+  mapGain := MinimumMargin.optimalGain a.W a.R
+  mapGain_nonneg := div_nonneg a.disturbance.le a.radius_pos.le
+  mapGain_le_one := (div_le_one a.radius_pos).mpr a.fits
+  drift := a.W
+  drift_pos := a.disturbance
+  record_step := by
+    intro t
+    simp [MinimumMargin.optimalGain, div_mul_cancel₀ _ a.radius_pos.ne']
+  protocol := p
+  tollFloor := a.m * a.τ
+  toll_nonneg := mul_nonneg (Nat.cast_nonneg _) a.duration.le
+  gain := g
+  feedbackBound := 3
+  capped := true
+  feedback_initial := by norm_num
+  feedback_step := by
+    intro t
+    simp [min_eq_right (show (3 : ℝ) ≤ g * 3 by linarith)]
+
+theorem persists (g : ℝ) (hg : 1 ≤ g) : Persists (model p a g hg) := by
+  refine ⟨?_,?_,?_⟩
+  · intro t d hd
+    change ‖d‖ < a.R at hd
+    exact ⟨le_rfl, by change ‖0 + d‖ < a.R; simpa using hd,
+      by change |a.R - 0| ≤ a.R; simp [abs_of_pos a.radius_pos], le_rfl⟩
+  · intro dt h T
+    have hτ : 0 < (a.m : ℝ) * a.τ := mul_pos (by exact_mod_cast a.length) a.duration
+    obtain ⟨N,hN⟩ := Pillars.toll_excludes_zeno hτ (fun i => (h i).2) T
+    exact ⟨N,hN N le_rfl⟩
+  · obtain ⟨_,hw,hy⟩ := ReferenceMaintenanceLedger.assignment_executable p.table
+    exact ⟨p.lepton,hw,hy⟩
+
+theorem six (g : ℝ) (hg : 1 ≤ g) :
+    let r := model p a g hg
+    Capacity r ∧ Margin r ∧ Map r ∧ Protocol r ∧ Toll r ∧ Governor r :=
+  six_necessary _ (persists p a g hg)
+
+/-- Price independence concerns the scalar law only. -/
+theorem cheapest (g : ℝ) (hg : 1 ≤ g) (price : ℝ) (hp : 0 < price) :
+    MinimumMargin.Minimizes a.W a.R price (model p a g hg).mapGain :=
+  (MinimumMargin.minimum_iff _ _ _ _ a.disturbance a.fits hp).mpr rfl
+
+/-- If one identifies the scalar envelope law itself with finite exact
+restoration, the least-cost gain must be one. This fixes the ratio,
+never the absolute disturbance or radius. -/
+theorem exact_envelope_iff :
+    (∃ n : ℕ, (1 - MinimumMargin.optimalGain a.W a.R)^n = 0) ↔ a.W = a.R := by
+  constructor
+  · rintro ⟨n,hn⟩
+    have he : 1 - a.W/a.R = 0 := by
+      by_contra h
+      exact pow_ne_zero n h hn
+    exact (div_eq_one_iff_eq a.radius_pos.ne').mp (sub_eq_zero.mp he).symm
+  · intro h
+    exact ⟨1, by simp [MinimumMargin.optimalGain,h,div_self a.radius_pos.ne']⟩
+
+/-- The chosen cap matches the total trace of every exact finite
+restorer. Matching the cap to that trace is a service convention. -/
+theorem cap_trace (g : ℝ) (hg : 1 ≤ g)
+    (K : (ℝ × ℂ) →ₗ[ℝ] (ℝ × ℂ)) (n : ℕ) (hK : (LinearMap.id - K)^n = 0) :
+    (model p a g hg).feedbackBound = LinearMap.trace ℝ (ℝ × ℂ) K :=
+  (ReferenceRestoration.finite_restore_trace K n hK).symm
+
+end ParticleSubstrate.ReservedRecord

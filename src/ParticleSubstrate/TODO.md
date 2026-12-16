@@ -15,6 +15,10 @@ quark conduction π/14 and the lepton share π/10, so it is open work, not a nam
   hypercharge comparison require separate local visits to both walls, or can a
   retained comparison supply it? Promotion reuse belongs to ParticleTransfer.
 
+- Identify the physical repair duration and common length m (Reference repair clock),
+  disturbance and viable radius (Reference tolerance), and the feedback cap and scalar
+  error law (Reference controller). Determine whether scalar and vector resets coincide.
+
 ## Stream binding
 
 - Establish shared physical occupation and availability of refresh parity without extra service (Common boundary clock in SCOPE). Establish the joint spin readout required by `PairSubRecord`.

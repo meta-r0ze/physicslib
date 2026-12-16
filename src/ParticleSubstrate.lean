@@ -46,6 +46,7 @@ import E8Action.LightSpectrum
 import E8Action.CarrierRatio
 import ParticleSubstrate.RestSchedule
 import ParticleSubstrate.SubstrateSchedule
+import ParticleSubstrate.ReservedRecord
 import ParticleSubstrate.VertexTicks
 import ParticleSubstrate.NodeCarriers
 import ParticleSubstrate.SectorPillars
