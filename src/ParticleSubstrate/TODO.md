@@ -6,10 +6,9 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 
 ## Six pillars of the automaton
 
-ParticleSubstrate has no derivation of its own substrate's six pillars (OVERVIEW, "Six pillars of
-the automaton"). Derive the automaton's architecture from PM's requirements as Paper I derives
-E8's, then its cost terms per tick. The open rows below (lines, workload, sector period,
-controller, signed visits, robust margin) are expected to read from it.
+- Identify the discrete local configurations and show closure under the spin walk. Decide what direction information must be recoverable and what the disturbance can change.
+- Determine dependencies, coin registration and the deadline for one walk. Prove any proposed parallel product equals the required update.
+- Once the architecture is selected, derive the signed transition counts and prices per tick for its six pillars.
 
 ## Reference maintenance
 

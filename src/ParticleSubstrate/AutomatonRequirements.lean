@@ -141,4 +141,98 @@ theorem protocol (F : SpinRootFamily.Family) (q : ℕ) [NeZero q] (hq : 2 ∣ q)
   ⟨reversible _ (SpinRootFamily.walk_unitary F q rate coin hc t),
     walk_preserves_generation q hq F.link F.nilpotent F.support_projector rate coin t⟩
 
+
+theorem finite_pair : Pillar.capacity.requirement = .finiteness ∧
+    Pillar.margin.requirement = .finiteness := ⟨rfl,rfl⟩
+
+/-- A finite alphabet permits every real configuration price, even
+with the same update. These requirements alone do not price a tick. -/
+def finite_register {ι : Type} [Fintype ι] (e : Equiv.Perm ι) (cost : ι → ℝ) :
+    PMRequirements ι :=
+  ⟨e,cost,fun _ => Set.toFinite _,e.injective,e.surjective⟩
+
+/-- If every amplitude vector is a configuration, even a single
+node contains a real line. No real price has finite sublevels there.
+The argument applies equally to any continuum of distinct records. -/
+theorem no_continuum {S : Type} (f : ℝ → S) (hf : Function.Injective f)
+    (P : PMRequirements S) : False := by
+  have hc : (Set.univ : Set S).Countable := by
+    refine Set.Countable.mono ?_ (Set.countable_iUnion fun n : ℕ =>
+      (P.finiteness (n : ℝ)).countable)
+    intro x _
+    obtain ⟨n,hn⟩ := exists_nat_gt (P.cost x)
+    exact Set.mem_iUnion.mpr ⟨n,hn.le⟩
+  let := Set.countable_univ_iff.mp hc
+  exact Set.not_countable_univ (Set.countable_univ_iff.mpr hf.countable)
+
+theorem full_node_excluded (P : PMRequirements (E8Action.ConcreteFermion.Sites → ℂ)) :
+    False := by
+  apply no_continuum (fun x _ => (x : ℂ)) _ P
+  intro x y h
+  exact Complex.ofReal_injective (congrFun h (.inl 0))
+
+/-- Binary embedding margin at fixed address task. The basis label
+and the incident direction require different widths, even locally. -/
+theorem address_bits (b : ℕ) :
+    (Nonempty (E8Action.ConcreteFermion.Sites ↪ (Fin b → Bool)) ↔ 3 ≤ b) ∧
+    (Nonempty (Root ↪ (Fin b → Bool)) ↔ 5 ≤ b) := by
+  have hr : Fintype.card Root = 24 := by
+    rw [← Finset.card_univ, show (Finset.univ : Finset Root) = order.toFinset from
+      by ext x; simp [order_complete.2.2 x], List.toFinset_card_of_nodup order_complete.2.1]
+    exact order_complete.1
+  simp only [Function.Embedding.nonempty_iff_card_le, Fintype.card_fun,
+    Fintype.card_bool, Fintype.card_fin, hr, E8Action.ConcreteFermion.Sites,
+    Fintype.card_sum]
+  by_cases h : 5 ≤ b
+  · have hp : 2^5 ≤ (2:ℕ)^b := Nat.pow_le_pow_right (by decide) h
+    omega
+  · interval_cases b <;> decide
+
+/-- Finite budget and lossless evolution force an exact return within
+the sublevel cardinal. Apply this to a retained clock register only
+when its entire forward orbit stays inside the budget. A return of
+that register does not count repair attempts. -/
+theorem bounded_return {S : Type} (P : PMRequirements S) (x : S) (c : ℝ)
+    (hb : ∀ i : ℕ, P.cost (P.step^[i] x) ≤ c) :
+    ∃ n : ℕ, 0 < n ∧ n ≤ Nat.card {s : S // P.cost s ≤ c} ∧ P.step^[n] x = x := by
+  let A := {s : S // P.cost s ≤ c}
+  let _ : Fintype A := (P.finiteness c).fintype
+  let f : Fin (Fintype.card A + 1) → A := fun i => ⟨_, hb i⟩
+  have hn : ¬ Function.Injective f := by
+    intro hi
+    have hh := Fintype.card_le_of_injective f hi
+    rw [Fintype.card_fin] at hh
+    omega
+  have aux (i j : Fin (Fintype.card A + 1)) (h : i < j) (he : f i = f j) :
+      ∃ n : ℕ, 0 < n ∧ n ≤ Nat.card A ∧ P.step^[n] x = x := by
+    rw [Nat.card_eq_fintype_card]
+    refine ⟨j.val - i.val, by omega, by omega, P.conservation.iterate i.val ?_⟩
+    rw [← Function.iterate_add_apply, Nat.add_sub_of_le (show i.val ≤ j.val from h.le)]
+    exact congrArg Subtype.val he.symm
+  unfold Function.Injective at hn
+  push Not at hn
+  obtain ⟨i,j,he,hne⟩ := hn
+  exact (lt_or_gt_of_ne hne).elim (fun h => aux i j h he) (fun h => aux j i h he.symm)
+
+
+/-- On a finite node or torus, a finite codebook of amplitudes needs
+only forward closure. Conservation then supplies causal coverage on
+the codebook itself. No inverse-closure or pricing law is assumed. -/
+def closed_register {n : Type} [Fintype n] [DecidableEq n]
+    (U : Matrix n n ℂ) (hu : U ∈ unitary (Matrix n n ℂ))
+    (A : Finset (n → ℂ)) (closed : ∀ x ∈ A, U *ᵥ x ∈ A)
+    (cost : ↥A → ℝ) : PMRequirements ↥A := by
+  let step : ↥A → ↥A := fun x => ⟨_,closed x x.property⟩
+  have hi : Function.Injective step := by
+    intro x y h
+    exact Subtype.ext ((reversible U hu).1 (congrArg Subtype.val h))
+  exact finite_register (Equiv.ofBijective step ⟨hi,Finite.surjective_of_injective hi⟩) cost
+
+/-- The retained observable follows the original walk exactly. -/
+theorem closed_step {n : Type} [Fintype n] [DecidableEq n]
+    (U : Matrix n n ℂ) (hu : U ∈ unitary (Matrix n n ℂ))
+    (A : Finset (n → ℂ)) (closed : ∀ x ∈ A, U *ᵥ x ∈ A)
+    (cost : ↥A → ℝ) (x : ↥A) :
+    ((closed_register U hu A closed cost).step x).val = U *ᵥ x.val := rfl
+
 end ParticleSubstrate.AutomatonRequirements

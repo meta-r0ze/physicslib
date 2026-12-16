@@ -190,15 +190,43 @@ deadline only when a whole walk must finish in one refresh.
 | Requirement | Pillar | Invariant and elimination | Remaining choice |
 | --- | --- | --- | --- |
 | Causality | Toll | `serial_iff` gives 24 ordered or 48 symmetric root occurrences plus one separate coin. In one refresh these leave 18 addresses or overrun by six. | Which occurrences pay separately, whether the coin is fused and the tick deadline |
-| Causality | Governor | `ordered_depth` forces 49 slots for a strict chain. With only a central coin barrier, `barrier_width` requires and suffices for two or more address lanes in one refresh. | Concurrent execution requires compatible operations. Wall count alone gives no schedule. |
-| Conservation | Map | `same_orbit_iff`, `map_bound` and `direction_iff` give three orbit tags and exactly 12 reusable auxiliary labels for a lossless direction code (fibres 6/6/12). | Distinguish a directional input from a coherent sum. No extra history register follows. |
+| Causality | Governor | `ordered_depth` forces 49 slots for a strict chain. With only a central coin barrier, `barrier_width` gives a sharp minimum of two address lanes in one refresh. | Concurrent execution requires compatible operations. Wall count alone gives no schedule. |
+| Conservation | Map | `same_orbit_iff`, `map_bound` and `direction_iff` give three orbit tags and a minimum of 12 reusable auxiliary labels for a lossless direction code (fibres 6/6/12). | Distinguish a directional input from a coherent sum. No extra history register follows. |
 | Conservation | Protocol | `protocol` proves bijectivity by the adjoint and commutation with every generation projector on even tori. A merging update fails injectivity. | The proof covers every supported family, rate and unitary coin. It cannot select them. |
+| Finiteness | Capacity | `address_bits` separates the eight spin-wall basis labels from 24 incident directions. `full_node_excluded` rules out treating every complex vector as a distinct PM configuration at any real price. | Which discrete records form a closed alphabet under the update? |
+| Finiteness | Margin | Lossless binary labels require at least three or five bits respectively, with equality attainable. `bounded_return` bounds the period by the number of configurations within budget. | Neither alphabet specifies a disturbance radius or a gap. |
 
 `SubstrateSchedule.serial_duration` and `serial_rate_bound` price a serial
 service contract. `RestSchedule.factor_serialization_obstruction` already
 excludes the symmetric word even ignoring its coin under that contract.
 `both_words` shows why reversibility alone cannot select the shorter word.
 Economy would require the same output task for both products.
+
+**What is still missing.** The three spatial factors and on-site coin
+(`AlignedAmplitude`), ten aligned placements (`ClockSymmetry`), three
+generation keys (`GenerationClock`) and two walls (`RootFermion`) describe
+different objects. In particular `fixed_no_doubler` bounds a fixed walk by
+a multiple of squared momentum, which vanishes at the origin. This does
+not determine a code margin. The three orbit tags classify directions,
+whereas generation projectors classify states.
+
+Start with the retained local configurations and exhibit a closed,
+lossless update on them. Complex amplitudes can describe transitions
+without each vector being a distinct record. If a continuum of records
+survives, `no_continuum` excludes every real configuration cost by
+covering the records with countably many finite sublevels. For a finite
+set of amplitude records, `closed_register` proves forward closure alone
+suffices to restrict a unitary to a PM permutation, at any configuration
+price. `closed_step` gives exact agreement with the walk. An empty set
+or the zero vector would satisfy closure vacuously or trivially. The
+code must also represent the required distinct inputs.
+
+**Cost per tick remains open.** A maximum principal line phase of π per
+event gives πΔ over one external period (`LineCount.line_maximum_in_events`).
+A capacity bound supplies neither occupied lines nor charged transitions.
+The six signed E8 terms need a transition ledger for the selected task
+before their method can be applied here. The six audit entries below and
+E8Action receiver workload remain open.
 
 ## Sector pillars
 
