@@ -365,4 +365,62 @@ theorem service_bits (b : ℕ) :
   · exact iff_of_true (Nat.pow_le_pow_right (n := 2) (by decide) h) h
   · interval_cases b <;> decide
 
+
+open E8Action E8Action.WallCoin
+
+/-- A genuinely internal operator commutes with every lifted hop.
+The actual coin acts on Sites and leaves the internal factor alone.
+Sharing a site with the hop does not imply zero exchange pairing. -/
+theorem coin_sector (c : Fin 3) (coin : ℝ → Mat) (t : ℝ)
+    (H : Mat) (B : Matrix (TypedModes.InternalCarrier c) (TypedModes.InternalCarrier c) ℂ) :
+    TypedModes.coinLift c coin t =
+      (coin t ⊗ₖ (1 : Matrix Generation Generation ℂ)) ⊗ₖ
+        (1 : Matrix (TypedModes.InternalCarrier c) (TypedModes.InternalCarrier c) ℂ) ∧
+    Commute (TypedModes.liftInternal c H) ((1 : Mat) ⊗ₖ B) :=
+  ⟨rfl,TypedModes.lift_commutes c H B⟩
+
+/-- Even at zero momentum the Wilson on-site generator and every
+root generator fail to commute, independently of the mass parameter.
+This concerns generators. Special pulse durations can still commute. -/
+theorem onsite_not_internal (r : AlignedRootWalk.Root) (m : ℝ) :
+    ¬ Commute (WilsonRoots.onsite m) (RootLinkSymbol.matrix (WilsonRoots.link r) 1) := by
+  rw [WilsonRoots.link_rest]
+  intro h
+  have he := congrArg (fun B : Mat => B (.inl 0) (.inr 0)) h.eq
+  norm_num [WilsonRoots.onsite,beta8,fromBlocks_multiply,DomainWallSpectrum.hop,
+    DomainWallSpectrum.plus,Matrix.mul_apply,Fin.sum_univ_succ,beta,gamma] at he
+  norm_num [Matrix.vecMul,dotProduct,Matrix.one_apply,Fin.sum_univ_succ] at he
+
+/-- For the ordered word the negative-time identity requires exactly
+this intertwining of the reversed and original words. Unitarity by
+itself gives an inverse in the reverse order. -/
+theorem ordered_reverse_iff (N : AlignedRootWalk.Root → AlignedWalk.Hop Sites)
+    (rate : AlignedRootWalk.Root → ℝ) (Q : ℝ → Mat) (hq : ∀ t, (Q t)ᴴ = Q (-t)) (t : ℝ) :
+    (AlignedWalk.word N rate order t * Q t)ᴴ =
+      AlignedWalk.word N rate order (-t) * Q (-t) ↔
+    Q (-t) * AlignedWalk.word N rate order.reverse (-t) =
+      AlignedWalk.word N rate order (-t) * Q (-t) := by
+  rw [conjTranspose_mul,hq,AlignedWalk.word_adjoint]
+
+/-- One Wilson rest rotation followed by the chiral involution is
+unitary, yet running the same order at negative time is not inversion.
+The coin is constant and self-adjoint, as required by tick_reverse. -/
+theorem ordered_counterexample :
+    let Q := WallChiralCurrent.chirality
+    Qᴴ = Q ∧ Q ∈ unitary Mat ∧
+    (WallCoin.rotation (Real.pi/2) * Q)ᴴ ≠ WallCoin.rotation (-(Real.pi/2)) * Q := by
+  have hq : WallChiralCurrent.chiralityᴴ = WallChiralCurrent.chirality := by
+    simp [WallChiralCurrent.chirality,fromBlocks_conjTranspose,gamma_hermitian.eq]
+  refine ⟨hq,⟨?_,?_⟩,?_⟩
+  · exact (congrArg (fun x => x * WallChiralCurrent.chirality) hq).trans
+      WallChiralCurrent.chirality_square
+  · exact (congrArg (fun x => WallChiralCurrent.chirality * x) hq).trans
+      WallChiralCurrent.chirality_square
+  · intro h
+    rw [conjTranspose_mul,hq,WallCoin.rotation,RotationAlgebra.rotation_adjoint _ beta8_hermitian] at h
+    have he := congrArg (fun B : Mat => B (.inl 0) (.inl 2)) h
+    simp [WallCoin.rotation,LocalUnitary.rotation,WallChiralCurrent.chirality,beta8,
+      Matrix.mul_apply,Fin.sum_univ_succ,gamma,beta] at he
+    exact absurd (congrArg Complex.im he) (by norm_num)
+
 end ParticleSubstrate.AutomatonRequirements
