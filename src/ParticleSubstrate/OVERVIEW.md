@@ -180,47 +180,23 @@ The F1/F2 mass-unit fork is resolved in ParticleAction by Rule 1 partitioning
 (`SectorCapacity`); the electron is the unit and the Margin floor
 (`UnitSubsumption`).
 
-## Six pillars of the automaton (open)
+## Six pillars of the automaton
 
-E8Substrate has two six-pillar sets. The first is the architecture (Paper I, "The E8 Lattice
-Substrate System"): Capacity N = 32 channels per cycle, Map σ = 5, Protocol ν = 16, Governor χ = 2,
-Toll M = Δ − N = 11, Margin L_embed = 31, each forced by a PM requirement (Finiteness: Capacity,
-Margin; Conservation: Map, Protocol; Causality: Governor, Toll). The second is the six cost terms
-per cycle that sum to α⁻¹ (E8Substrate OVERVIEW, "The six terms"). ParticleSubstrate has neither
-for its own substrate, the E8 node as a reversible cellular automaton (the aligned root walk).
-"Sector pillars" below are the pillars of a record, not of the automaton.
+`AutomatonRequirements` applies Paper I §4 to the aligned root walk.
+Each bound specifies the distinctions being preserved. The sector records below
+have their own requirements. The 43-slot E8 refresh supplies an external
+deadline only when a whole walk must finish in one refresh.
 
-The 43-slot refresh (32 channel services, 11 idle) is E8 architecture: N and M. It is not
-the automaton's own count. The automaton's discrete invariants are proved:
-
-| Invariant | Value | Lean |
-| --- | --- | --- |
-| Aligned roots per tick | 24 = 6 forward + 6 backward + 12 silent | `AlignedRootWalk.order_complete`, `root_kind_counts` |
-| Spatial support | 3 directional factors (cubic neighbours) and an on-site coin | `AlignedAmplitude.forward_cubic_neighbours`, `silent_spatial_support` |
-| Aligned placements | 10 | `ClockSymmetry.aligned_placements_are_ten` |
-| Generation keys | 3, separated by the clock reading | `GenerationClock` |
-| Walls | 2 (domain-wall fermion, doublers gapped on the whole zone) | `RootFermion.root_wall_block`, `fixed_no_doubler` |
-| Symmetric tick | 48 root factors before the coin | `RestSchedule.root_factor_inventory` |
-
-**PM's Causality test already bites.** Paper I's serialization rule (Δ ≥ N, no causal aliasing)
-applied to the tick: 48 symmetric factors cannot take distinct slots of one 43-slot refresh
-(`RestSchedule.factor_serialization_obstruction`); the 24 ordered roots can. So the automaton's
-architecture is constrained by the same requirements as the vacuum's, and a Paper I style
-elimination is available.
-
-Candidate assignment (hypotheses; none derived yet):
-
-| Pillar | Requirement | E8 architecture | Automaton candidate |
+| Requirement | Pillar | Invariant and elimination | Remaining choice |
 | --- | --- | --- | --- |
-| Capacity | Finiteness | N = 32 | 24 aligned roots per tick |
-| Margin | Finiteness | L_embed = 31 | doubler gap on the whole zone |
-| Map | Conservation | σ = 5 | 3 spatial directional factors |
-| Protocol | Conservation | ν = 16 | the unitary split update preserving generation |
-| Governor | Causality | χ = 2 | the two walls |
-| Toll | Causality | M = 11 | the tick's serialization into the refresh (24 fits, 48 does not) |
+| Causality | Toll | `serial_iff` gives 24 ordered or 48 symmetric root occurrences plus one separate coin. In one refresh these leave 18 addresses or overrun by six. | Which occurrences pay separately, whether the coin is fused and the tick deadline |
+| Causality | Governor | `ordered_depth` forces 49 slots for a strict chain. With only a central coin barrier, `barrier_width` requires and suffices for two or more address lanes in one refresh. | Concurrent execution requires compatible operations. Wall count alone gives no schedule. |
 
-The second set, the automaton's cost terms per tick, follows the first. One bridge is already
-in place: the vacuum's Capacity term 43π = πΔ is the particle line capacity (`LineCount`).
+`SubstrateSchedule.serial_duration` and `serial_rate_bound` price a serial
+service contract. `RestSchedule.factor_serialization_obstruction` already
+excludes the symmetric word even ignoring its coin under that contract.
+`both_words` shows why reversibility alone cannot select the shorter word.
+Economy would require the same output task for both products.
 
 ## Sector pillars
 
