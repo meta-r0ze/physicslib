@@ -351,3 +351,19 @@ Required for resolving primitive timing inside a net update.
 - Construct SubstrateSchedule's primitive slot/root-factor map. The substrate record tick's
   duration is known; the physical implementation of internal root factors and its timing are
   not. A serial 48-factor inventory and a parallel implementation need separate admission.
+
+## Premise audit
+
+A = PM rule or definition, B = proved substrate result, D = comparison convention (moved to SCOPE "Outside comparisons"), E = open choice. Numbers are SCOPE lines at baseline `97c61b17`. Each library keeps its own rows; open (E) rows are also in its TODO.
+Summary and the recurring question: [E8Constants OVERVIEW](../E8Constants/OVERVIEW.md#premise-audit).
+
+| SCOPE | Group and subject | Class | Evidence and remaining choice |
+|---|---|---|---|
+| 45 | Units · independent lines | E | `LineCount.sector_needs_lines` assumes additive unwrapped phases. A product phase fixes a sum only modulo a turn. |
+| 54 | Clock · weight symmetry | A | Closure on the actual clock stabilizer, `ClockTickWeights`. A symmetry moving the reading needs an extra invariance hypothesis. |
+| 66 | Execution · machine parameters | E | `ParticleSubstrate.Interface` takes a workload, detector and tariff. Distinct workloads on the same graph need not have equal price. |
+| 73 | Execution · sector period | E | `ClockSites.directed_frame` fixes successor. One restoring word per orbit and the attempt law do not follow from a phase projection. |
+| 74 | Execution · controller | E | `ReservedRecord.closed_readout_zero`, `routed_response`. Choose live error, feedback limit and a fresh record stream. Closed reuse can undo a swap. |
+| 75 | Execution · signed visits | E | `VectorChart.visits_of_fresh_errors` needs two distinguishable histories per key. Existing record inputs could carry the needed distinction. |
+| 79 | Execution · robust margin | E | `MinimumMargin.minimum_iff` fixes W/R. `ReservedRecord.free_radius` leaves any common positive radius at exact reset. |
+| 101 | Units · electron comparison | D | `TypedModes.charged_lepton_currency_tension` excludes a first-order unit phase. The observed anchor is separate from a correction theorem. |

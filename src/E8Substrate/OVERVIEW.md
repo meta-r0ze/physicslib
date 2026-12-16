@@ -217,3 +217,15 @@ separate F2 Capacity reading.
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
 | Canonical glue group, nonzero key type, placed-index chart and omitted-class conversion | GenerationKeys; Channels.glueClass | E8Action labels; ParticleSubstrate clock; ParticleAction placement; ParticleConstants and ParticleTransfer | Check Generation.key/index first. A chart is not a physical family assignment. |
+
+## Premise audit
+
+A = PM rule or definition, B = proved substrate result, D = comparison convention (moved to SCOPE "Outside comparisons"), E = open choice. Numbers are SCOPE lines at baseline `97c61b17`. Each library keeps its own rows; open (E) rows are also in its TODO.
+Summary and the recurring question: [E8Constants OVERVIEW](../E8Constants/OVERVIEW.md#premise-audit).
+
+| SCOPE | Group and subject | Class | Evidence and remaining choice |
+|---|---|---|---|
+| 44 | Units · event radian | A | PM occupancy currency, `OccupancyCost.cost_oneEvent`. Naming the unit after an electron is D. |
+| 46 | Units · root duration | B | `ClockScale.mass_reading_iff`, `ModeRecord.tick_forced` already fix 1/Δ for a nonzero unwrapped mode. |
+| 58 | Units · signature and complex scalars | E | PM-1 G supplies one time direction. PM-2 works over ℂ. Signature alone does not choose a complex amplitude law. |
+| 71 | Clock · serialization | E | `ScheduleReconstruction` selects 43 given one service per slot, gap-bit observations and discriminant candidates. A richer observer can read longer gaps. |

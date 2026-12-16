@@ -26,3 +26,14 @@ The node's laws hold for every admitted update; its implementation is not open w
 - Catalogue-mode/readout identification, companion updates and physical label-state admission
   for downstream charged-current transitions. Flavor consumes these maps; ParticleSubstrate must
   not import Flavor or later libraries to select them.
+
+## Open premises from the E8 audit
+
+Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE lines at `97c61b17`).
+
+- **Units · independent lines** (SCOPE 45). `LineCount.sector_needs_lines` assumes additive unwrapped phases. A product phase fixes a sum only modulo a turn.
+- **Execution · machine parameters** (SCOPE 66). `ParticleSubstrate.Interface` takes a workload, detector and tariff. Distinct workloads on the same graph need not have equal price.
+- **Execution · sector period** (SCOPE 73). `ClockSites.directed_frame` fixes successor. One restoring word per orbit and the attempt law do not follow from a phase projection.
+- **Execution · controller** (SCOPE 74). `ReservedRecord.closed_readout_zero`, `routed_response`. Choose live error, feedback limit and a fresh record stream. Closed reuse can undo a swap.
+- **Execution · signed visits** (SCOPE 75). `VectorChart.visits_of_fresh_errors` needs two distinguishable histories per key. Existing record inputs could carry the needed distinction.
+- **Execution · robust margin** (SCOPE 79). `MinimumMargin.minimum_iff` fixes W/R. `ReservedRecord.free_radius` leaves any common positive radius at exact reset.

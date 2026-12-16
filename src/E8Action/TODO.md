@@ -45,3 +45,15 @@ and inputs (Lorentzian signature, complex amplitudes) are in
   independent), "lowest positive" needs an inertia count of `H − t` (an exact `LDLᴴ`, Sylvester), and
   the operator must first be a concrete `Matrix` tied to `ConfinedWalk.truncHop`. Several steps, not
   grunt work.
+
+## Open premises from the E8 audit
+
+Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE lines at `97c61b17`).
+
+- **Clock · receiver tick** (SCOPE 53). `ClockRing.least_site_advance` selects one root for phase alone. It does not decide if a packet job needs more work.
+- **Units · phase billing** (SCOPE 77). Event counts need a phase-bearing operation and an occupied mode. SI conversion is D.
+- **Units · coherent rest** (SCOPE 102). `MassCurrency.principal_energy_events` needs a vacuum, ordered evolution and winding branch.
+- **Transfer · light operator** (SCOPE 103). `CarrierRatio.free_carrier_family` leaves scale and ratio in a specified equal-small-norm family.
+- **Transfer · orientation** (SCOPE 106). `CarrierRatio.reciprocal_spectrum_ratio` leaves a reciprocal tag. Reversing arrows can also change the hierarchy.
+- **Transfer · beta attempt** (SCOPE 107). `OtherWallFlipEvent` maps a supplied probability to a gap. An idle attempt changes the probability without changing the service census.
+- **Transfer · crossings** (SCOPE 108). `ReferenceWallFactorization` allows three complex entries per type. Unit crossings restrict the operator.

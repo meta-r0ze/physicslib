@@ -6,48 +6,26 @@ dependencies are in [`TODO.md`](TODO.md).
 
 The electron Yukawa is a comparison label, not a premise, and is not scored.
 
-## E8 premise audit
+## Premise audit
 
-Baseline SCOPE at `97c61b17`. Numbers identify original lines, including comparison
-rows and the requested ParticleSubstrate bridges. No E8 source imports ParticleSubstrate.
-The table follows uses in either direction without treating a downstream test as an
-E8 premise. Purely downstream applications such as writer populations, colour-grid
-placement, the Tier Ladder and flavour bookings are outside this census.
+The E8-layer premise audit (28 SCOPE rows: A 2, B 3, D 4, E 19) is split by owning library.
+A = PM rule or definition, B = proved substrate result, D = comparison convention (moved to SCOPE "Outside comparisons"), E = open choice. Numbers are SCOPE lines at baseline `97c61b17`. Each library keeps its own rows; open (E) rows are also in its TODO.
 
-A = PM rule or definition, B = proved substrate result, C = duplicate to consolidate,
-D = comparison convention, E = open choice. A mixed row gets E if an unresolved
-choice affects a substrate conclusion. The last column specifies the boundary.
+This library's rows:
 
 | SCOPE | Group and subject | Class | Evidence and remaining choice |
 |---|---|---|---|
-| 44 | Units · event radian | A | PM occupancy currency, `OccupancyCost.cost_oneEvent`. Naming the unit after an electron is D. |
-| 45 | Units · independent lines | E | `LineCount.sector_needs_lines` assumes additive unwrapped phases. A product phase fixes a sum only modulo a turn. |
-| 46 | Units · root duration | B | `ClockScale.mass_reading_iff`, `ModeRecord.tick_forced` already fix 1/Δ for a nonzero unwrapped mode. |
-| 53 | Clock · receiver tick | E | `ClockRing.least_site_advance` selects one root for phase alone. It does not decide if a packet job needs more work. |
-| 54 | Clock · weight symmetry | A | Closure on the actual clock stabilizer, `ClockTickWeights`. A symmetry moving the reading needs an extra invariance hypothesis. |
-| 55 | Clock · aligned D4 step | B | `ClockAlignment.clockAxisRoots_counts`, `AxisHop.two_epsAxis_reads` for the displayed placement. |
-| 58 | Units · signature and complex scalars | E | PM-1 G supplies one time direction. PM-2 works over ℂ. Signature alone does not choose a complex amplitude law. |
-| 63 | Units · external particle names | D | `NativeExternal` supplies states. Identifying a detector species is downstream. |
 | 65 | Normalization · strong CP and VEV | E | `UnitTransferWitness` needs the two inertia certificates and the history law of `SubstrateCharge`. `VevClosure` composes factors. `StrongLedgerBounds` tests colour coupling, not CP. |
-| 66 | Execution · machine parameters | E | `ParticleSubstrate.Interface` takes a workload, detector and tariff. Distinct workloads on the same graph need not have equal price. |
 | 68 | Inventory · carrier dictionary | E | `ChannelSymmetry.class_to_vector`, `CarrierActions.same_axis_iff`, `ReferenceAxis` supply possible coordinates. Choosing two banks, a distinguished axis and which operations preserve it defines the task. |
 | 69 | Inventory · representation | B | `CarrierActions.enumeration` and `type_preserved` identify the entire typed table in the two-bank chart. The job inventory is grouped with 68. |
-| 71 | Clock · serialization | E | `ScheduleReconstruction` selects 43 given one service per slot, gap-bit observations and discriminant candidates. A richer observer can read longer gaps. |
 | 72 | Execution · table | E | `TableConsequences.assignment` requires one owner per job, complete clock correction and weak own-event reach. `alternative_same_total` tests cost alone. |
-| 73 | Execution · sector period | E | `ClockSites.directed_frame` fixes successor. One restoring word per orbit and the attempt law do not follow from a phase projection. |
-| 74 | Execution · controller | E | `ReservedRecord.closed_readout_zero`, `routed_response`. Choose live error, feedback limit and a fresh record stream. Closed reuse can undo a swap. |
-| 75 | Execution · signed visits | E | `VectorChart.visits_of_fresh_errors` needs two distinguishable histories per key. Existing record inputs could carry the needed distinction. |
-| 77 | Units · phase billing | E | Event counts need a phase-bearing operation and an occupied mode. SI conversion is D. |
 | 78 | Units · unsuppressed link | D | `ScaleConsistency.closure_exact` changes units. Setting y=1 does not exhibit a populated mode. |
-| 79 | Execution · robust margin | E | `MinimumMargin.minimum_iff` fixes W/R. `ReservedRecord.free_radius` leaves any common positive radius at exact reset. |
-| 101 | Units · electron comparison | D | `TypedModes.charged_lepton_currency_tension` excludes a first-order unit phase. The observed anchor is separate from a correction theorem. |
-| 102 | Units · coherent rest | E | `MassCurrency.principal_energy_events` needs a vacuum, ordered evolution and winding branch. |
-| 103 | Transfer · light operator | E | `CarrierRatio.free_carrier_family` leaves scale and ratio in a specified equal-small-norm family. |
-| 104 | Transfer · GST comparison | D | `TextureZero.arbitrary_basis_linear` limits the texture test. Reading a down angle as Cabibbo is downstream. |
-| 105 | Transfer · node | E | `ReferenceRouting` and `NodeElimination` give incidence and a conditional network response. Port drive and carrier coupling are independent. |
-| 106 | Transfer · orientation | E | `CarrierRatio.reciprocal_spectrum_ratio` leaves a reciprocal tag. Reversing arrows can also change the hierarchy. |
-| 107 | Transfer · beta attempt | E | `OtherWallFlipEvent` maps a supplied probability to a gap. An idle attempt changes the probability without changing the service census. |
-| 108 | Transfer · crossings | E | `ReferenceWallFactorization` allows three complex entries per type. Unit crossings restrict the operator. |
+
+Other libraries:
+- [E8Substrate](../E8Substrate/OVERVIEW.md#premise-audit): A 1, B 1, E 2
+- [E8Action](../E8Action/OVERVIEW.md#premise-audit): B 1, D 2, E 7
+- [E8Transfer](../E8Transfer/OVERVIEW.md#premise-audit): E 1
+- [ParticleSubstrate](../ParticleSubstrate/OVERVIEW.md#premise-audit): A 1, D 1, E 6
 
 **Closeout on the same 28 baseline rows.** A 2, B 3, C 0, D 4, E 19. The two initial C rows (46 and 69) now point to derived B results. Counts track original questions, not the number of merged SCOPE entries. The four D rows are in [outside comparisons](../../SCOPE.md#outside-comparisons). Rows 72–75 concern the same execution, but fixing its phase clock alone cannot select error inputs or resource ownership.
 
@@ -57,9 +35,7 @@ clock. A change of units cannot decide any of these.
 
 **Inventory test.** `CarrierActions.index_bijective` and `type_preserved` match every carrier to the existing representation without fitting multiplicities. The axis and bank task matters. `WeakUniform.odd_counterexamples` permits a smaller support without the even Weyl action. `ReferenceEconomy.economy_unconstrained` prefers Q while `economy_selects_lepton` selects L given unbroken colour. `CarrierImplementation.step` supplies a stationary reversible implementation of the internal task.
 
-## Carrier axes in the aligned typed model
-
-The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
+## Reference maintenance notes
 
 `RepairBudget.ExactRepair` concerns the observed displacement after a prepared repair. `BudgetReadout.repair_derivative_id` fixes its derivative and `budget_readout` fixes its normalized additive, frame-independent price. The full reversible storage need not contract. Physical clipping is a separate identification in ParticleSubstrate.
 
@@ -458,8 +434,6 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `RootRepairRule` | The typed repair lengths from the gauge factors |
 | `SectorRepair` | Whether the gauge, scalar and fermion sectors share one repair length |
 | `WeakUniform` | Why the weak refresh acts uniformly on its sector |
-| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | ParticleSubstrate `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
-| Typed placement | Separate spacetime spin/wall and internal carrier type; generic banks and observations remain supplied. | ParticleSubstrate `TypedModes.onSites`, `liftInternal`; E8Action `SectorObservation`, `RegisterHamiltonian`. |
 | `CarrierRegisterChirality` | Full-state matching obstructions and zero-kernel agreement |
 
 The node handoff uses these constants in

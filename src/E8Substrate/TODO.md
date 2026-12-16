@@ -19,3 +19,10 @@ For selection on a given E8 lattice, determine why the observer has one gap bit,
 Route for all six: specify the microscopic vacuum state, update, probe and physical operator sectors
 without mentioning E8, 43, the six-term expression or the target decimal; then require each
 selection theorem to rule out alternatives within that explicitly stated class.
+
+## Open premises from the E8 audit
+
+Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE lines at `97c61b17`).
+
+- **Units · signature and complex scalars** (SCOPE 58). PM-1 G supplies one time direction. PM-2 works over ℂ. Signature alone does not choose a complex amplitude law.
+- **Clock · serialization** (SCOPE 71). `ScheduleReconstruction` selects 43 given one service per slot, gap-bit observations and discriminant candidates. A richer observer can read longer gaps.

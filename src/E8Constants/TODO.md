@@ -41,3 +41,11 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
 - **Scalar interface.** Reserve allocation and reflected-load service rates
   (`SurfaceBudget.admissible_if_margin_available`, `PersistentGain.Persistent`).
 - **Carrier register.** Tracked in ParticleSubstrate TODO, "Stream binding: what a part holds".
+
+## Open premises from the E8 audit
+
+Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE lines at `97c61b17`).
+
+- **Normalization · strong CP and VEV** (SCOPE 65). `UnitTransferWitness` needs the two inertia certificates and the history law of `SubstrateCharge`. `VevClosure` composes factors. `StrongLedgerBounds` tests colour coupling, not CP.
+- **Inventory · carrier dictionary** (SCOPE 68). `ChannelSymmetry.class_to_vector`, `CarrierActions.same_axis_iff`, `ReferenceAxis` supply possible coordinates. Choosing two banks, a distinguished axis and which operations preserve it defines the task.
+- **Execution · table** (SCOPE 72). `TableConsequences.assignment` requires one owner per job, complete clock correction and weak own-event reach. `alternative_same_total` tests cost alone.

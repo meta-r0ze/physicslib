@@ -20,3 +20,9 @@ Move each once its E8Action importers no longer need it (or the importer moves t
 - The amplitude law of each route as a substrate statement (aperture, conductance, series
   admittance), and whether the three modes exhaust the stable transfers (a conjecture in
   `InformationTransfer`).
+
+## Open premises from the E8 audit
+
+Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE lines at `97c61b17`).
+
+- **Transfer · node** (SCOPE 105). `ReferenceRouting` and `NodeElimination` give incidence and a conditional network response. Port drive and carrier coupling are independent.
