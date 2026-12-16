@@ -192,7 +192,9 @@ deadline only when a whole walk must finish in one refresh.
 (`ConcreteFermion.Sites`, two complex four-vectors, real dimension ν).
 Two such widths equal the cardinality N of the existing
 `SubstrateSchedule.Service`. This dimension check gives no preferred
-identification of wall, chirality and service direction. The internal
+identification of wall, chirality and service direction.
+Indeed `ConfinedAxialCurrent.slice_not_chirality` separates the slice
+sign from the chiral operator on the full space. The internal
 carrier labels are the three eight-element classes. A sector services
 two at a time (`carrier_addresses`, `class_card`, `carrier_overflow`).
 `GenerationEncoding` already distinguishes a tagged mode from a bare carrier.
@@ -212,15 +214,22 @@ components are occupied the rotating phase is relative.
 | Causality | Toll | `serial_iff` gives 24 ordered or 48 symmetric root occurrences plus one separate coin. In one refresh these leave 18 addresses or overrun by six. | Which occurrences pay separately, whether the coin is fused and the tick deadline |
 | Causality | Governor | `ordered_depth` forces 49 slots for a strict chain. With only a central coin barrier, `barrier_width` gives a sharp minimum of two address lanes in one refresh. | Concurrent execution requires compatible operations. Wall count alone gives no schedule. |
 | Conservation | Map | `same_orbit_iff`, `map_bound` and `direction_iff` give three orbit tags and a minimum of 12 reusable auxiliary labels for a lossless direction code (fibres 6/6/12). | Distinguish a directional input from a coherent sum. No extra history register follows. |
-| Conservation | Protocol | `protocol` proves bijectivity by the adjoint and commutation with every generation projector on even tori. A merging update fails injectivity. | The proof covers every supported family, rate and unitary coin. It cannot select them. |
-| Finiteness | Capacity | `address_bits` separates the eight spin-wall basis labels from 24 incident directions. `full_node_excluded` rules out treating every complex vector as a distinct PM configuration at any real price. | Which discrete records form a closed alphabet under the update? |
-| Finiteness | Margin | Lossless binary labels require at least three or five bits respectively, with equality attainable. `bounded_return` bounds the period by the number of configurations within budget. | Neither alphabet specifies a disturbance radius or a gap. |
+| Conservation | Protocol | `protocol` proves bijectivity by the adjoint and commutation with every generation projector on even tori. A merging update fails injectivity. | An exact decoder on Service fails for some unitary coins by service_obstruction. |
+| Finiteness | Capacity | N = 32 service addresses. `service_bits` gives exactly five bits per address. `address_bits` distinguishes spin labels from directions. | Which discrete records form a closed alphabet under the update? |
+| Finiteness | Margin | `service_return` specializes `bounded_return` to a permutation of addresses, giving period ≤ N for each address. | This is a recurrence bound. Paper I’s embedding load counts intrinsic information and two coordinate locations. A separate walk resolution floor needs its own retained state. |
 
 `SubstrateSchedule.serial_duration` and `serial_rate_bound` price a serial
 service contract. `RestSchedule.factor_serialization_obstruction` already
 excludes the symmetric word even ignoring its coin under that contract.
 `both_words` shows why reversibility alone cannot select the shorter word.
-Economy would require the same output task for both products.
+At rest `SpinRootFamily.wall_rest_coin` reduces both half-passes to the
+same rotation A. `fuse_iff` shows that moving the coin to the end gives
+the same product exactly when it commutes with A. Identity passes this test.
+`slice_blocks_fusion` supplies a unitary counterexample at a quarter turn.
+Thus Economy can prefer 25 over 49 equal-price occurrences only for an
+equivalent task. Even agreement at rest leaves nonzero momentum to check.
+Two lanes are a minimum for addresses under the external deadline.
+Neither concurrency nor that deadline follows from the channel count.
 
 **What is still missing.** The three spatial factors and on-site coin
 (`AlignedAmplitude`), ten aligned placements (`ClockSymmetry`), three

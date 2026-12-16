@@ -257,10 +257,12 @@ theorem wallInvolution_square : wallInvolution*wallInvolution=1 := by
   simpa [wallInvolution,RootLinkSymbol.matrix] using
     (RootLinkSymbol.square wallLink wallLink_nilpotent 1 (by simp)).trans wallLink_normalized
 
-/-- A concrete rest formula within the family; its real angle is still free. -/
-theorem wall_rest (rate : Root → ℝ) (t : ℝ) :
-    symbol wallFamily (fun _ => 1) (fun _ => by simp) rate (fun _ => 1) t=
-      LocalUnitary.rotation wallInvolution ((AlignedRootWalk.order.map rate).sum*t) := by
+/-- The two half-passes at zero momentum have equal rotation angles.
+Keep the coin between them until commutation has been proved. -/
+theorem wall_rest_coin (rate : Root → ℝ) (coin : ℝ → Mat) (t : ℝ) :
+    symbol wallFamily (fun _ => 1) (fun _ => by simp) rate coin t =
+      let A := LocalUnitary.rotation wallInvolution ((AlignedRootWalk.order.map rate).sum*(t/2))
+      A * coin t * A := by
   have hf (r : Root) (s : ℝ) :
       AlignedWalk.rotate (RootLinkSymbol.hop (wallFamily.link r) (wallFamily.nilpotent r)
         (wallFamily.support_projector r) 1 (by simp)) s = LocalUnitary.rotation wallInvolution s := by
@@ -270,12 +272,20 @@ theorem wall_rest (rate : Root → ℝ) (t : ℝ) :
   rw [rest_matrix]
   simp only [hf]
   change (AlignedRootWalk.order.map fun r => LocalUnitary.rotation wallInvolution
-    (rate r*(t/2))).prod * 1 *
+    (rate r*(t/2))).prod * coin t *
     (AlignedRootWalk.order.reverse.map fun r => LocalUnitary.rotation wallInvolution
     (rate r*(t/2))).prod=_
   rw [AlignedRestPhase.rotation_word _ wallInvolution_square,
     AlignedRestPhase.rotation_word _ wallInvolution_square]
-  simp only [List.map_reverse,List.sum_reverse,mul_one]
+  simp only [List.map_reverse,List.sum_reverse]
+
+/-- A concrete rest formula within the family; its real angle is still free. -/
+theorem wall_rest (rate : Root → ℝ) (t : ℝ) :
+    symbol wallFamily (fun _ => 1) (fun _ => by simp) rate (fun _ => 1) t=
+      LocalUnitary.rotation wallInvolution ((AlignedRootWalk.order.map rate).sum*t) := by
+  rw [wall_rest_coin]
+  dsimp only
+  rw [mul_one]
   rw [RotationAlgebra.rotation_add _ wallInvolution_square]
   congr 1
   ring

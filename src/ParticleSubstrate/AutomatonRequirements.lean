@@ -1,3 +1,4 @@
+import E8Action.ConfinedAxialCurrent
 import ParticleSubstrate.RestReversal
 import ParticleSubstrate.ClockAxis
 import Mathlib.RingTheory.RootsOfUnity.Complex
@@ -304,5 +305,64 @@ theorem service_obstruction (F : SpinRootFamily.Family) (q : ℕ) [NeZero q] :
   obtain ⟨coin,hc,h⟩ := phase_orbit F q (Fintype.card Service + 1) (by omega)
   exact ⟨coin,hc,fun step v x p hx he =>
     Nat.not_succ_le_self _ (h Service step v x p hx he)⟩
+
+
+/-- If the retained state really is one service address, a reversible
+update returns within N steps. This is independent of the 43-slot clock. -/
+theorem service_return (e : Equiv.Perm Service) (x : Service) :
+    ∃ n : ℕ, 0 < n ∧ n ≤ Channels.channelTotal ∧ e^[n] x = x := by
+  obtain ⟨n,hn,hle,he⟩ := bounded_return (finite_register e (fun _ => 0)) x 0
+    (fun _ => le_rfl)
+  refine ⟨n,hn,?_,he⟩
+  rw [← service_card]
+  exact hle.trans (by rw [Nat.card_eq_fintype_card]; exact Fintype.card_subtype_le _)
+
+open E8Action.LocalUnitary SpinRootFamily E8Action.ConfinedAxialCurrent
+
+/-- At rest the wall factors in either order collapse by rotation_word.
+For half-pass A, fusing the passes across the coin is legitimate
+exactly when the coin commutes with A. -/
+theorem fuse_iff (a : ℝ) (Q : Mat) :
+    let A := rotation wallInvolution a
+    A * Q * A = rotation wallInvolution (a+a) * Q ↔ Commute Q A := by
+  let A := rotation wallInvolution a
+  have hu : A ∈ unitary Mat := rotation_unitary _ _
+    (by simp [Matrix.IsHermitian,wallInvolution,conjTranspose_add,add_comm])
+    wallInvolution_square
+  change A * Q * A = _ ↔ Commute Q A
+  rw [← E8Action.RotationAlgebra.rotation_add _ wallInvolution_square]
+  change A * Q * A = A * A * Q ↔ Commute Q A
+  rw [mul_assoc,mul_assoc A A]
+  constructor
+  · intro h
+    have he := congrArg (fun B => Aᴴ * B) h
+    rw [← mul_assoc Aᴴ A (Q * A),← mul_assoc Aᴴ A (A * Q),show Aᴴ * A = 1 from hu.1,one_mul,one_mul] at he
+    exact he
+  · exact fun h => congrArg (fun B => A * B) h.eq
+
+/-- A unitary on-site sign already obstructs the ordered replacement
+at a quarter turn per half. This tests the rest symbol alone. -/
+theorem slice_blocks_fusion :
+    sliceSign ∈ unitary Mat ∧
+    ¬ Commute sliceSign (rotation wallInvolution (Real.pi/2)) := by
+  constructor
+  · constructor <;> change _ = (1 : Mat) <;>
+      simp [sliceSign, Matrix.star_eq_conjTranspose, fromBlocks_conjTranspose,
+        fromBlocks_multiply, Matrix.fromBlocks_one]
+  · intro h
+    have he := congrArg (fun B : Mat => B (.inl 0) (.inr 0)) h.eq
+    simp [rotation,wallInvolution_blocks,sliceSign,fromBlocks_multiply] at he
+    exact absurd (congrArg Complex.im he) (by norm_num)
+
+
+/-- The address width saturates exactly five bits. This counts a
+single service index, not a configuration of 32 occupied bits. -/
+theorem service_bits (b : ℕ) :
+    Nonempty (Service ↪ (Fin b → Bool)) ↔ 5 ≤ b := by
+  rw [Function.Embedding.nonempty_iff_card_le, service_card, Channels.channel_total,
+    Fintype.card_fun, Fintype.card_fin, Fintype.card_bool]
+  by_cases h : 5 ≤ b
+  · exact iff_of_true (Nat.pow_le_pow_right (n := 2) (by decide) h) h
+  · interval_cases b <;> decide
 
 end ParticleSubstrate.AutomatonRequirements
