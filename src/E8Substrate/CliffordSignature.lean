@@ -1,7 +1,9 @@
+import Mathlib.LinearAlgebra.Complex.Module
+import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
 import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
 import Mathlib.Tactic
 
-/-! Algebraic signature dependence, without physical metric selection. -/
+/-! Signature selection for a prescribed geometric phase generator. -/
 noncomputable section
 namespace E8Substrate.Clifford
 open CliffordAlgebra
@@ -73,5 +75,39 @@ theorem signature_volume_square (q : Fin 5) :
 theorem negative_square_iff (q : Fin 5) :
     (-1 : ℝ) ^ q.val = -1 ↔ q.val = 1 ∨ q.val = 3 := by
   fin_cases q <;> norm_num
+
+
+/-- Paper I, Metric Signature and Causality. With the oriented volume
+specified as the phase generator, the complex copy is unique. This is
+an algebra map into the Clifford algebra, not a scalar action commuting
+with every odd generator or a rule for summing histories. -/
+theorem volume_complex_iff (q : Fin 5) :
+    (∃! f : ℂ →ₐ[ℝ] CliffordAlgebra (form (signs q)),
+      f Complex.I = volume (signs q)) ↔ q.val = 1 ∨ q.val = 3 := by
+  rw [← negative_square_iff]
+  constructor
+  · rintro ⟨f,hf,_⟩
+    let _ : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
+    apply (algebraMap ℝ (CliffordAlgebra (form (signs q)))).injective
+    rw [← signature_volume_square, ← hf, ← map_mul, Complex.I_mul_I,
+      map_neg, map_neg, map_one, map_one]
+  · intro h
+    have hs : volume (signs q) * volume (signs q) = -1 := by
+      rw [signature_volume_square,h,map_neg,map_one]
+    exact ⟨Complex.liftAux _ hs, Complex.liftAux_apply_I _ hs,
+      fun _ hg => Complex.algHom_ext (hg.trans (Complex.liftAux_apply_I _ hs).symm)⟩
+
+/-- A chosen plane also supports a complex copy, even in Euclidean
+signature. It singles out two axes. Phase discrimination alone does
+not impose the volume condition. -/
+theorem euclidean_plane :
+    ∃ f : ℂ →ₐ[ℝ] CliffordAlgebra (form (signs 0)),
+      f Complex.I = generator (signs 0) 0 * generator (signs 0) 1 := by
+  have hs : (generator (signs 0) 0 * generator (signs 0) 1) *
+      (generator (signs 0) 0 * generator (signs 0) 1) = -1 := by
+    rw [mul_assoc, slide (generator_anticommute _ 1 0 (by decide)),
+      generator_square, mul_neg, ← mul_assoc, generator_square]
+    simp [signs]
+  exact ⟨Complex.liftAux _ hs, Complex.liftAux_apply_I _ hs⟩
 
 end E8Substrate.Clifford

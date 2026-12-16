@@ -49,7 +49,7 @@ satisfies every postulate, so the set is consistent. Comparison with measured α
 | Least rank among substrates meeting the above | Economy (PM selection) | `Vacuum.Economical` | rank 8, then E8 (`RankEight.rank_dvd_eight`, `E8Unique.e8_unique`) |
 | Two orthogonal irreducible bit-addressed rank-4 root sectors | Postulate B | `Vacuum.SectorPostulates` | D4 (`Sectors.sector_selection`) |
 | Clock = a substrate plane; states = its discriminant group; unique geometry; gap-only observations | Closure, Map, Causality | `Vacuum.ClockPostulates` | Δ = 43 (`Vacuum.vacuum_selects`) |
-| Volume element squares to −1 | Postulate G | `Derived.SignaturePostulate` | one time direction |
+| Oriented volume represents i | Paper I G | `Clifford.volume_complex_iff`, `Derived.one_time` | unique complex copy and one time direction up to sign |
 | Boundary of least topological complexity | Economy (Postulate H) | `Derived.BoundaryPostulate` | sphere, χ = 2 |
 
 `Vacuum.geometric_iff`: the first four postulates hold exactly for positive-definite, even,
@@ -227,5 +227,5 @@ Summary and the recurring question: [E8Constants OVERVIEW](../E8Constants/OVERVI
 |---|---|---|---|
 | 44 | Units · event radian | A | PM occupancy currency, `OccupancyCost.cost_oneEvent`. Naming the unit after an electron is D. |
 | 46 | Units · root duration | B | `ClockScale.mass_reading_iff`, `ModeRecord.tick_forced` already fix 1/Δ for a nonzero unwrapped mode. |
-| 58 | Units · signature and complex scalars | E | PM-1 G supplies one time direction. PM-2 works over ℂ. Signature alone does not choose a complex amplitude law. |
+| 58 | Units · complex history law | E | Under Paper I G, `Clifford.volume_complex_iff` derives the geometric complex copy. `euclidean_plane` shows the weaker phase requirement allows a chosen plane too. The remaining issue is how histories compose on the representation. |
 | 71 | Clock · serialization | E | `ScheduleReconstruction` selects 43 given one service per slot, gap-bit observations and discriminant candidates. A richer observer can read longer gaps. |

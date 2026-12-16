@@ -24,5 +24,5 @@ selection theorem to rule out alternatives within that explicitly stated class.
 
 Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE lines at `97c61b17`).
 
-- **Units · signature and complex scalars** (SCOPE 58). PM-1 G supplies one time direction. PM-2 works over ℂ. Signature alone does not choose a complex amplitude law.
+- **Units · complex history law** (SCOPE Amplitude law). Derive the action of the oriented volume on retained records and the addition and multiplication rules for histories.
 - **Clock · serialization** (SCOPE 71). `ScheduleReconstruction` selects 43 given one service per slot, gap-bit observations and discriminant candidates. A richer observer can read longer gaps.
