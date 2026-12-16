@@ -25,7 +25,7 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
   V_cb = Hp (H = c13, a 10⁻⁵ effect). Named booking premise; settle only if a value needs it.
 
 - **Promotion service identity.** Establish that the one-cell return reuses the four axis
-  jobs on the same refresh (SCOPE). Test confinement and symmetry on its actual keys.
+  jobs on the same refresh (SCOPE). Test whether both signed wall comparisons do the required work.
 
 ## Conduction (quark 12)
 

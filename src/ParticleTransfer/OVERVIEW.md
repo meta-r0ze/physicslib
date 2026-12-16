@@ -125,8 +125,8 @@ is the residual per sector. The lepton share still needs a whole-jump interpreta
 
 **Service identity.** `PromotionPath.refresh_credit_iff` strengthens the coverage test
 for D distinct keys. Full credit holds exactly when the path equals the axis booking.
-One way to establish equality would be to prove vector confinement and both symmetries
-directly for the physical path on the same service keys. The Selection Principle applies
+Under Signed endpoint service, `VectorChart.least_hop_support` gives the maintenance
+keys. Promotion must still use those same local comparisons in those same slots. The Selection Principle applies
 to recurring costs once the shared return is feasible. It cannot identify two jobs.
 
 **Clock orientation.** Holding the same odd refresh, successor and booking fixed,

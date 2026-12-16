@@ -14,6 +14,11 @@ The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and wa
 
 - Derive physical typed-sector admission, its reference/current contract and event price. Generic record and transport identities alone do not supply these inputs.
 
+The weak clock cost in `ReferenceMaintenanceLedger.standard_prices` is a resource
+weight. ParticleSubstrate `SubstrateSchedule.clock_account` relates it to channel
+phases. One root per required resource does not fix the common repair length in
+`ReferenceStiffness` or the disturbance radius of a physical reference.
+
 ## Nested rules and their applications
 
 | Concept | Canonical source | E8Constants application |
