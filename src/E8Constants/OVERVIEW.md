@@ -31,7 +31,7 @@ choice affects a substrate conclusion. The last column specifies the boundary.
 | 65 | Normalization · strong CP and VEV | E | `UnitTransferWitness` needs the two inertia certificates and the history law of `SubstrateCharge`. `VevClosure` composes factors. `StrongLedgerBounds` tests colour coupling, not CP. |
 | 66 | Execution · machine parameters | E | `ParticleSubstrate.Interface` takes a workload, detector and tariff. Distinct workloads on the same graph need not have equal price. |
 | 68 | Inventory · carrier dictionary | E | `ChannelSymmetry.class_to_vector`, `CarrierActions.same_axis_iff`, `ReferenceAxis` supply possible coordinates. Choosing two banks, a distinguished axis and which operations preserve it defines the task. |
-| 69 | Inventory · representation | C | `CarrierRepresentation.multiplicities_from_carriers` already counts the typed channels under 68. Keep the ledger inventory separate from the count. |
+| 69 | Inventory · representation | B | `CarrierActions.enumeration` and `type_preserved` identify the entire typed table in the two-bank chart. The job inventory is grouped with 68. |
 | 71 | Clock · serialization | E | `ScheduleReconstruction` selects 43 given one service per slot, gap-bit observations and discriminant candidates. A richer observer can read longer gaps. |
 | 72 | Execution · table | E | `TableConsequences.assignment` requires one owner per job, complete clock correction and weak own-event reach. `alternative_same_total` tests cost alone. |
 | 73 | Execution · sector period | E | `ClockSites.directed_frame` fixes successor. One restoring word per orbit and the attempt law do not follow from a phase projection. |
@@ -52,6 +52,8 @@ choice affects a substrate conclusion. The last column specifies the boundary.
 The recurring question is which alternatives preserve the same local task. Compare
 action only after fixing the work, information delivered, available records and
 clock. A change of units cannot decide any of these.
+
+**Inventory test.** `CarrierActions.index_bijective` and `type_preserved` match every carrier to the existing representation without fitting multiplicities. The axis and bank task matters. `WeakUniform.odd_counterexamples` permits a smaller support without the even Weyl action. `ReferenceEconomy.economy_unconstrained` prefers Q while `economy_selects_lepton` selects L given unbroken colour. `CarrierImplementation.step` supplies a stationary reversible implementation of the internal task.
 
 ## Carrier axes in the aligned typed model
 

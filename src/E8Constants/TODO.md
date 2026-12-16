@@ -12,6 +12,10 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
 - **Hadronic `Delta alpha`** (about `0.028`): needs the hadron spectral function ([HadronTransitions TODO, Channels and probes](../HadronTransitions/TODO.md#channels-and-probes); the method gives `0.0282` with data pole residues, `tools/hadron_spectral_test.py`; the vector residues are the missing PM input).
 - **The remainder** (about `+0.009`): vertex, box, Higgs and subleading top terms.
 
+## Inventory
+
+- Identify which persistent register requires the two banks, colour-preserving reference, and the full `GaugeLedgers` inventory. Triality and enumeration determine the representation once that task is fixed.
+
 ## Premises to name or derive
 
 - Determine whether weak jobs can share a paid translation or require transport. Establish own-event coverage and the clock repair task in Local resource ownership (SCOPE).
