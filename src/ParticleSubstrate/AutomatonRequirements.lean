@@ -1,3 +1,6 @@
+import ParticleSubstrate.RestReversal
+import ParticleSubstrate.ClockAxis
+import Mathlib.RingTheory.RootsOfUnity.Complex
 import ParticleSubstrate.SpinRootFamily
 import PersistenceMechanics.ReversibleEncoding
 import ParticleSubstrate.SubstrateSchedule
@@ -234,5 +237,72 @@ theorem closed_step {n : Type} [Fintype n] [DecidableEq n]
     (A : Finset (n → ℂ)) (closed : ∀ x ∈ A, U *ᵥ x ∈ A)
     (cost : ↥A → ℝ) (x : ↥A) :
     ((closed_register U hu A closed cost).step x).val = U *ᵥ x.val := rfl
+
+
+open E8Substrate E8Action.ConcreteFermion SubstrateSchedule
+open scoped Kronecker
+
+/-- Paper I, Node Hardware. Real dimensions of one spin fibre and
+two copies. Equality of widths does not identify wall and sector. -/
+theorem hardware :
+    Module.finrank ℝ (Sites → ℂ) = Channels.nu ∧
+    Module.finrank ℝ (Fin 2 × Sites → ℂ) = Fintype.card Service ∧
+    (AlignedRootWalk.order.map (fun r => ClockAxis.d4Root r.val)).toFinset =
+      E8Action.D4Gauge.roots := by
+  refine ⟨?_,?_,ClockAxis.roots_match.2.2.1⟩ <;>
+    simp [Module.finrank_pi_fintype, Complex.finrank_real_complex, Sites,
+      Channels.nu_eq, Channels.channel_capacity.1]
+
+/-- All three carrier classes cannot be simultaneous addresses
+of a single sector. The selected pair is coded by class_card. -/
+theorem carrier_overflow :
+    ¬ Nonempty ((Σ c : Fin 3, E8Action.CarrierEvents.Carrier c) ↪ Fin Channels.nu) := by
+  simp [Function.Embedding.nonempty_iff_card_le, Fintype.card_sigma,
+    E8Action.CarrierEvents.carrier_card, Channels.nu_eq]
+
+/-- A single allowed relative phase demands arbitrarily long orbits.
+One component rotates, the opposite wall stays fixed. The witness
+uses zero hop rates to isolate the coin, not a transport claim. -/
+theorem phase_orbit (F : SpinRootFamily.Family) (q : ℕ) [NeZero q]
+    (n : ℕ) (hn : n ≠ 0) :
+    ∃ coin : ℝ → SpinRootFamily.Mat, (∀ t, coin t ∈ unitary SpinRootFamily.Mat) ∧
+    ∀ (A : Type) [Fintype A] (step : A → A) (v : A → Site q × Sites → ℂ)
+      (x : A) (p : Site q), v x (p,.inl 0) ≠ 0 →
+      (∀ a, v (step a) = SpinRootFamily.walk F q (fun _ => 0) coin 1 *ᵥ v a) →
+      n ≤ Fintype.card A := by
+  let lam : Sites → ℝ := fun i => if i = .inl 0 then 2 * Real.pi / n else 0
+  refine ⟨E8Action.LinkExpansion.phaseDiag lam,
+    E8Action.HermitianTransport.diagonal_unitary lam, ?_⟩
+  intro A _ step v x p hx h
+  let z := Complex.exp (2 * Real.pi * Complex.I / n)
+  have hz : IsPrimitiveRoot z n := Complex.isPrimitiveRoot_exp n hn
+  have hr (a : A) : v (step a) (p,.inl 0) = z * v a (p,.inl 0) := by
+    rw [h, RestReversal.walk_zero_rates, E8Action.LinkExpansion.phaseDiag,
+      ← diagonal_one, diagonal_kronecker_diagonal, mulVec_diagonal]
+    simp [lam,z,div_mul_eq_mul_div]
+  have hi (k : ℕ) : v (step^[k] x) (p,.inl 0) = z^k * v x (p,.inl 0) := by
+    induction k with
+    | zero => simp
+    | succ k ih => rw [Function.iterate_succ_apply',hr,ih,pow_succ',mul_assoc]
+  have inj : Function.Injective (fun i : Fin n => step^[i.val] x) := by
+    intro i j e
+    apply Fin.ext
+    apply hz.pow_inj i.isLt j.isLt
+    apply mul_right_cancel₀ hx
+    rw [← hi,← hi,show step^[i.val] x = step^[j.val] x from e]
+  simpa using Fintype.card_le_of_injective _ inj
+
+
+/-- The 32 services cannot code the full family, even allowing an
+arbitrary decoding and an arbitrary (possibly irreversible) update.
+The order is just the first integer larger than the proposed bound. -/
+theorem service_obstruction (F : SpinRootFamily.Family) (q : ℕ) [NeZero q] :
+    ∃ coin : ℝ → SpinRootFamily.Mat, (∀ t, coin t ∈ unitary SpinRootFamily.Mat) ∧
+    ∀ (step : Service → Service) (v : Service → Site q × Sites → ℂ)
+      (x : Service) (p : Site q), v x (p,.inl 0) ≠ 0 →
+      ¬ ∀ a, v (step a) = SpinRootFamily.walk F q (fun _ => 0) coin 1 *ᵥ v a := by
+  obtain ⟨coin,hc,h⟩ := phase_orbit F q (Fintype.card Service + 1) (by omega)
+  exact ⟨coin,hc,fun step v x p hx he =>
+    Nat.not_succ_le_self _ (h Service step v x p hx he)⟩
 
 end ParticleSubstrate.AutomatonRequirements

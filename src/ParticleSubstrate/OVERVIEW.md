@@ -187,6 +187,26 @@ Each bound specifies the distinctions being preserved. The sector records below
 have their own requirements. The 43-slot E8 refresh supplies an external
 deadline only when a whole walk must finish in one refresh.
 
+**Paper I hardware.** `hardware` connects the coordinate chart
+(`ClockAxis.roots_match`, all 24 D₄ roots) and the spin fibre
+(`ConcreteFermion.Sites`, two complex four-vectors, real dimension ν).
+Two such widths equal the cardinality N of the existing
+`SubstrateSchedule.Service`. This dimension check gives no preferred
+identification of wall, chirality and service direction. The internal
+carrier labels are the three eight-element classes. A sector services
+two at a time (`carrier_addresses`, `class_card`, `carrier_overflow`).
+`GenerationEncoding` already distinguishes a tagged mode from a bare carrier.
+
+**Addresses versus states.** `phase_orbit` isolates a diagonal coin with
+one component turning by 2π/n and an unchanged opposite component.
+A record with the turning component occupied needs at least n distinct
+decoded states for exact agreement. Taking n = N + 1 rules out even an
+arbitrary update on Service (`service_obstruction`). Taking larger n
+also defeats any fixed larger bound, including a fixed binary register.
+This tests the entire allowed family via its zero-hop subcase. It does
+not exclude a finite orbit for a selected transporting walk. If both
+components are occupied the rotating phase is relative.
+
 | Requirement | Pillar | Invariant and elimination | Remaining choice |
 | --- | --- | --- | --- |
 | Causality | Toll | `serial_iff` gives 24 ordered or 48 symmetric root occurrences plus one separate coin. In one refresh these leave 18 addresses or overrun by six. | Which occurrences pay separately, whether the coin is fused and the tick deadline |
