@@ -29,7 +29,8 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
 
 - **Gravitational-handoff interpretation.**
 - **Integrated polarization remainder.**
-- **Unit-transfer history in Lean.** The certificate is external.
+- **Winding support.** Verify the two Wilson inertia certificates in Lean and derive the history weighting and survival objective. A zero-winding ensemble alone leaves all angles tied.
+- **VEV and sampling.** Establish the series slot task, fan and event population. Distinguish summed doublet action from the single-event calibration.
 
 ## Nested-rule applications
 

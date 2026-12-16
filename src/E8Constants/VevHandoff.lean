@@ -42,4 +42,16 @@ theorem one_repair_handoff {toll : ℝ} (hα : 0 < α)
   have h := handoff_is_footprint_repair hα hcal
   rwa [reference_length.2.1, SectorRepair.scalar_one, Nat.cast_one, mul_one] at h
 
+/-- Summed doublet sampling and one ledger event have distinct
+calibrated action units even at the same coupling and footprint.
+Identifying their raw prices would contradict positivity. -/
+theorem calibration_units {α event summed : ℝ} (hα : 0 < α)
+    (he : event = 1 / (4 * Real.pi * α * footprint))
+    (hs : summed = 1 / (2 * Real.pi * α * footprint)) :
+    summed = 2 * event ∧ summed ≠ event := by
+  have hf : (0 : ℝ) < footprint := by norm_num [footprint, overhead]
+  have hp : 0 < event := by rw [he]; positivity
+  have h : summed = 2 * event := by rw [he,hs]; field_simp; ring
+  exact ⟨h, by linarith⟩
+
 end E8Constants.VevHandoff

@@ -65,6 +65,8 @@ The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and wa
 
 `WeakConfinement.least_transport` applies Selection at fixed output. The empty transport word wins against paid extra hops. If the job requires displacement or a hop is already paid for another task, this comparison is unavailable. The table still needs the local resource contract.
 
+**Normalization and winding.** `VevHandoff.calibration_units` proves that summed doublet sampling doubles the calibrated action product of the single-event convention. That factor belongs to the sampling rule. It is independent of the common factor-repair count. `StrongLedgerBounds` encloses the colour coupling. Strong CP instead uses `ThetaBarSelection.selected_unique` with positive zero and unit winding weights. If the only histories have zero winding, every phase gives the same sum.
+
 ## Entry points
 
 - Derive physical typed-sector admission, its reference/current contract and event price. Generic record and transport identities alone do not supply these inputs.
