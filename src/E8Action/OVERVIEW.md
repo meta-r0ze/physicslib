@@ -6,6 +6,10 @@ is in [`TODO.md`](TODO.md); build instructions are in
 `E8Action.lean`; there are no separate research copies. Theorem names are entry
 points, not exhaustive lists. Lean source is the ground truth.
 
+## Clock workload
+
+`ClockRing.least_site_advance` exhibits an extra circuit at fixed endpoint reading. For a phase-only job one forward root is sufficient and minimal. A packet arriving at the right phase may still owe other local work. `ClockSites.lattice_receiver_supply` tests clean arrival on the lattice, outside the phase projection.
+
 ## Carrier choices on the fixed lattice
 
 `CarrierRatio.free_carrier_family` and `reciprocal_spectrum_ratio` separate the magnitude parameters from the class tag. Reversing the arrows is a different operation. The family assumes equal small norms and unit crossings. A general crossing changes the operator. Only a class-resolved measurement distinguishes the reciprocal branch from its inverse using these norms. Transfer durations are separately tested in E8Transfer.

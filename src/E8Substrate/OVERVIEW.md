@@ -34,6 +34,10 @@ satisfies every postulate, so the set is consistent. Comparison with measured α
 | SI conversions | `SIUnits` | One rational source for each family. `electronMassMeVRat_cast` relates the two MeV types. The ParticleAction lifetime module computes electron time from these units. |
 | Values facade | `E8Substrate.Values` | Single import for downstream code and e8p: E8 record names, impedance and pillar terms, readouts, SI units, and the generation type. The record entries point at `E8Values`, not at `baseline` fields. |
 
+## Clock observation and placement
+
+`ScheduleReconstruction.length_observer` encodes a single run of length m with an alphabet of size m+1, including periods beyond twice the active count. `Sectors.obs_injOn_iff` rules these out for a one-bit gap detector. The difference is the detector budget. Clock alignment is witnessed by `AlignedSectors.aligned_d4d4` and `ClockAlignment.clockAxisRoots_counts`. Closure equates weights on actual clock-preserving orbits (`ClockTickWeights.forward_one_orbit`, `backward_one_orbit`), excluding transformations that change the reading.
+
 ## Postulates
 
 | Postulate | PM requirement | Lean | Consequence |

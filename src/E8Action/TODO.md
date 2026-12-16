@@ -14,6 +14,10 @@ and inputs (Lorentzian signature, complex amplitudes) are in
   transfer matrix on each finite torus has a spectral gap. The PM question is a lower bound uniform
   in the volume at the fixed spacing.
 
+## Clock workload
+
+- Determine when the one-root phase advance also completes delivery of the local packet and any retained record. Count registered work on histories with the same endpoint.
+
 ## Carrier operator
 
 - Determine the crossing matrix, small-norm equality, occupied modes and class orientation from local work. Derive the attempt cadence per service. An unchanged forward ratio cannot distinguish reciprocal carriers.

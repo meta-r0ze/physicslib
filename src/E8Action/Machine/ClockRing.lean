@@ -205,4 +205,29 @@ theorem plus_step_rotates (z r : V) (hr : clockReading r = 1) :
   rw [finRotate_apply, clockReading_add, hr]
   rfl
 
+/-- With only a one-site clock advance required, one forward root
+is cheapest at uniform positive price. An endpoint reading by itself
+also admits a whole extra turn. This does not price packet work. -/
+theorem least_site_advance (z f : V) (hf : f ∈ rootList) (ht : clockReading f = 1) :
+    let costs := {n : ℕ | ∃ L : List V, L.length = n ∧
+      (∀ r ∈ L, r ∈ rootList) ∧ clockReading (z + L.sum) = clockReading z + 1}
+    IsLeast costs 1 ∧ 44 ∈ costs := by
+  constructor
+  · refine ⟨⟨[f],rfl,by simpa using hf,by simp [clockReading_add,ht]⟩,?_⟩
+    rintro n ⟨L,rfl,_,he⟩
+    cases L with
+    | nil => simp at he; exact False.elim ((by decide : (1 : ZMod 43) ≠ 0) he)
+    | cons => simp
+  · refine ⟨List.replicate 44 f, List.length_replicate, ?_, ?_⟩
+    · intro r hr
+      simp at hr
+      subst r
+      exact hf
+    · rw [walk_reading, List.length_replicate]
+      · exact congrArg (clockReading z + ·) (by decide : (44 : ZMod 43) = 1)
+      · intro r hr
+        simp at hr
+        subst r
+        exact ht
+
 end E8Action.ClockRing

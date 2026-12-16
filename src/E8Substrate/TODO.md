@@ -5,7 +5,7 @@ E8Action OVERVIEW ("Necessity and price"); what is open there is E8Action's (bri
 
 ## Postulates: missing implications
 
-Not on the work path: these are the substrate's postulates (SCOPE), listed so each stays visible.
+For selection on a given E8 lattice, determine why the observer has one gap bit, why service is serial and which discriminant candidates compete. A larger alphabet admits longer periods. The following broader questions concern deriving the substrate itself or matching a measurement.
 
 | Intended step | What is needed | Why the current premise is insufficient |
 | --- | --- | --- |

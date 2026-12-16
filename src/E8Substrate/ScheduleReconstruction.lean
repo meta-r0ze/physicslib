@@ -106,4 +106,16 @@ theorem clock_schedule_iff {Δ : ℕ} :
   · rintro ⟨k, g, hk, hi, rfl⟩; exact ⟨k, g, hk, hi, rfl⟩
   · rintro ⟨k, g, hk, hi, rfl⟩; exact ⟨k, g, hk, hi, rfl⟩
 
+/-- Serialization and lossless recovery alone give no upper period
+bound. A length counter records even a single arbitrarily long gap.
+Its alphabet is a distinct resource from a gap bit. -/
+theorem length_observer {N : ℕ} (i : Fin N) (m : ℕ) :
+    ∃ g : Fin N → Fin (m+1), period (fun j => (g j).val) = N + m ∧
+      (N < m → ¬ Reconstructible N (N + m)) := by
+  let g : Fin N → Fin (m+1) := fun j => ⟨if j = i then m else 0, by split <;> omega⟩
+  refine ⟨g, by simp [period,g], ?_⟩
+  intro hm
+  rw [reconstructible_period_iff (Nat.zero_lt_of_lt i.isLt)]
+  omega
+
 end E8Substrate.ScheduleReconstruction
