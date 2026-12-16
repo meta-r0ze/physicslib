@@ -1,35 +1,19 @@
 import E8Constants.SectorObligations
 import E8Constants.WeakLocality
-import E8Constants.TableConsequences
 
 /-!
-# Weak is confined to the clock: the weak fraction end to end
+# Capabilities used by the electroweak resource assignment
 
-`TableConsequences.Premises` asks for a refresh assignment in which weak refreshes the clock row
-and nothing else. `WeakLocality` shows what weak's own events can do for each resource:
-
-* the clock row: reached (`weak_covers_iff`, `μ = 0`);
-* the spatial rows: not reached, weak's events do not move (`weak_covers_iff`);
-* the wires: not reached, a wire is displaced along a root (`weak_misses_wires`);
-* a payload channel: nothing left to restore once the reference is, since every weak displacement
-  that fixes the reference is the identity (`reference_restores_all`).
-
-`WeakReach` collects these, and `weakReach_iff` shows weak can do something only for the clock.
-
-* `premises_from_reach`: an assignment that gives weak the clock and gives weak a resource only
-  where weak can do something is exactly a `TableConsequences.Premises`.
-* `weak_fraction`: so the weak fraction is `1849/8295`, with the strong coupling and the sterile
-  payload in hypercharge (`TableConsequences.end_to_end`).
-
-The hypothesis `hcap` is the repair model of `E8Action.Machine.FactorRepair`, not an extra
-reading: a refresh is a repair, a word of the sector's own root events (the abelian phase riding on
-events that occur), so weak can be given a resource only where such a word does something for it.
-The same model gives the repair counts and the electron's one event (the settled controller in
-[`OVERVIEW.md`](OVERVIEW.md)).
+`clock_owner` assumes the assigned clock owner covers every reference
+displacement. `WeakReach` uses site-fixed weak words after tick motion
+and the uniform sign action. It tests possible weak jobs, without
+assigning jobs to sectors. `TableConsequences.Premises` requires actual
+weak bookings to pass this test. `FactorRepair` counts factor events
+and carries no site or resource-ownership field.
 -/
 
 namespace E8Constants.WeakConfinement
-open E8Constants GaugeLedgers RequirementComplement WeakLocality
+open E8Constants GaugeLedgers RequirementRows WeakLocality
 
 /-- What weak's own events can do for each resource. -/
 def WeakReach : Res → Prop
@@ -65,27 +49,10 @@ theorem lift_with_shift (d : Fin 4 → ℤ) :
 /-- If the one assigned clock owner must cover every doublet
 displacement, the weak assignment follows from the off-diagonal
 displacement. This leaves the clock-to-repair identification explicit. -/
-theorem clock_owner (owner : EW)
+theorem clock_owner (owner : Sector)
     (h : SectorObligations.Covers
       {if owner = .weak then .weak else .hyper}) : owner = .weak := by
   have hw := SectorObligations.weak_mem_of_covers h
   cases owner <;> simp_all
-
-/-- **The premises of the requirement table, from weak's reach.** -/
-def premises_from_reach (f : Res → EW) (hclock : f .clock = .weak)
-    (hcap : ∀ r, f r = .weak → WeakReach r) : TableConsequences.Premises where
-  f := f
-  clock_weak := hclock
-  weak_confined := fun r h => (weakReach_iff r).1 (hcap r h)
-
-/-- **The weak fraction, end to end.** -/
-theorem weak_fraction (f : Res → EW) (hclock : f .clock = .weak)
-    (hcap : ∀ r, f r = .weak → WeakReach r) :
-    (∀ r, (f r = .weak ↔ r ∈ reqSU2) ∧ (f r = .hyper ↔ r ∈ reqY)) ∧
-      ledger reqSU2 / (ledger reqSU2 + ledger reqY) = 1849 / 8295 ∧
-      ((0.11799 : ℝ) < E8Substrate.causalCoupling * (ledger reqSU2 + ledger reqY) / ledger reqColour ∧
-        E8Substrate.causalCoupling * (ledger reqSU2 + ledger reqY) / ledger reqColour < 0.11800) ∧
-      f (.payload 15) = .hyper :=
-  TableConsequences.end_to_end (premises_from_reach f hclock hcap)
 
 end E8Constants.WeakConfinement

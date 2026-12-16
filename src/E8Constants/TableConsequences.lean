@@ -1,14 +1,16 @@
+import E8Constants.WeakConfinement
 import E8Constants.RequirementComplement
 import E8Constants.ReadoutAccounting
 import E8Constants.ColourReference
 
 /-!
-# What the derived requirement table gives end to end
+# The electroweak resource contract and its consequences
 
-`RequirementRows` and `RequirementComplement` derive the table from the reserved reference. Here
-its consequences are stated with the table as a conclusion rather than a premise. `Premises` bundles
-what remains: a refresh assignment of the phase's resources to the electroweak pair, with the clock
-row (the reference's row) to weak and weak confined to it.
+`Premises` supplies one electroweak owner for each inventory resource.
+The clock owner must cover every displacement of the doublet. Weak
+bookings must admit the site-fixed uniform repairs of `WeakReach`.
+Clock ownership and confinement follow from these tasks. The resource
+inventory and the applicability of this repair model are inputs.
 
 * `assignment`: the weak set is `reqSU2` and the hypercharge set is `reqY`.
 * `weak_mixing`: `s = 43/N_sys = 1849/8295`.
@@ -27,11 +29,22 @@ noncomputable section
 namespace E8Constants.TableConsequences
 open E8Constants GaugeLedgers RequirementComplement
 
+/-- The sole requirement-table contract. Tick motion is separate from
+the local weak events used to certify a job. -/
 structure Premises where
-  f : Res → EW
-  clock_weak : f .clock = .weak
-  weak_confined : ∀ r, f r = .weak → r = .clock
+  f : Res → RequirementRows.Sector
+  clock_cover : SectorObligations.Covers
+    {if f .clock = .weak then .weak else .hyper}
+  weak_jobs : ∀ r, f r = .weak → WeakConfinement.WeakReach r
 
+theorem Premises.clock_weak (P : Premises) : P.f .clock = .weak :=
+  WeakConfinement.clock_owner _ P.clock_cover
+
+theorem Premises.weak_confined (P : Premises) (r : Res) (h : P.f r = .weak) :
+    r = .clock := (WeakConfinement.weakReach_iff r).mp (P.weak_jobs r h)
+
+/-- Coverage forces weak on the clock, reach excludes all other weak
+jobs and the binary owner function assigns the complement. -/
 theorem assignment (P : Premises) (r : Res) :
     (P.f r = .weak ↔ r ∈ reqSU2) ∧ (P.f r = .hyper ↔ r ∈ reqY) := by
   refine ⟨⟨fun h => by simp [reqSU2, P.weak_confined r h], fun h => ?_⟩,
@@ -79,7 +92,11 @@ theorem end_to_end (P : Premises) :
 /-- The premises are satisfiable. -/
 def witness : Premises where
   f := fun r => if r = .clock then .weak else .hyper
-  clock_weak := by simp
-  weak_confined := by intro r h; by_contra hc; simp [hc] at h
+  clock_cover := SectorObligations.covers_of_weak (by simp)
+  weak_jobs := by
+    intro r h
+    apply (WeakConfinement.weakReach_iff r).mpr
+    by_contra hc
+    simp [hc] at h
 
 end E8Constants.TableConsequences

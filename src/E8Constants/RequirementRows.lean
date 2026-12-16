@@ -16,21 +16,11 @@ spatial axis would add a maintained distinction (a preferred spatial direction) 
 isotropy; Economy places it on the time axis. So the reserved row is the clock row and the lepton axis
 is temporal; the three colour axes are spatial.
 
-**Which sector covers which row.** Every frame row must be refreshed (Conservation), each exactly once
-(Economy, `E8Action.RefreshSchedule.strict_if_extra`), and only the electroweak refreshes read the frame (colour
-reads the payload, `ColourReference`).
-* Weak moves the reference within its own axis (the doublet index is the carrier's sign), so it must
-  refresh the reference row, and it acts on no other row.
-* `rows_assigned`: under these constraints the assignment is forced: weak refreshes the clock row
-  alone and hypercharge the three spatial rows.
-* `frame_ledgers`: the frame parts of the two ledgers are `43` and `129`, the clock and spatial
-  resources of `GaugeLedgers` (`frame_matches`).
+**Conditional row accounting.** `rows_assigned` assumes weak owns row zero and no other row. `frame_ledgers` counts the resulting 43 and 129 addresses. `WeakLocality.rows_from_locality` replaces the exclusion by weak reach. The full resource contract lives in `TableConsequences.Premises`.
 
 `identification_is_identity`: the only row-to-axis identification commuting with every axis
 permutation is the identity. Premises: frame rows and carrier axes are both the lattice
-directions; weak acts on the
-frame only through the reference. The wire and payload parts of the hypercharge ledger are not
-derived here.
+directions. Wire and payload ownership are outside this row count.
 -/
 
 namespace E8Constants.RequirementRows
@@ -44,8 +34,8 @@ theorem axis_symmetry_kept (a : Fin 4) :
 inductive Sector | weak | hyper
   deriving DecidableEq
 
-/-- **The row assignment is forced.** `f r` is the sector refreshing row `r` (row `0` is the
-reference row). Weak must refresh the reference row and refreshes no other. -/
+/-- Given weak ownership of row zero and exclusion from other rows,
+the binary owner function is determined pointwise. -/
 theorem rows_assigned (f : Fin 4 → Sector) (hw : f 0 = .weak) (hconf : ∀ r, f r = .weak → r = 0) :
     ∀ r, f r = if r = 0 then .weak else .hyper := by
   intro r

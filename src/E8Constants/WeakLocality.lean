@@ -51,8 +51,9 @@ involution.
   its repair is the abelian phase (`E8Action.FactorRepair`), hypercharge's. A weak refresh of a
   payload would restore nothing the clock refresh had not.
 
-A sector refreshes an address only with its own events (or, for the abelian phase, riding on
-events that occur): that is what a repair is in `E8Action.Machine.FactorRepair`.
+The weak booking rule is a physical restriction on resource ownership.
+`FactorRepair` constrains factor products. It supplies no site coordinate
+and does not forbid using another sector's transport.
 -/
 
 namespace E8Constants.WeakLocality
@@ -88,8 +89,7 @@ theorem weak_covers_iff (μ : Fin 4) : WeakCovers μ ↔ μ = 0 := by
   · rintro rfl k _
     exact ⟨k, [], by simp, by simp [address]⟩
 
-/-- **Weak refreshes the clock row alone.** If weak refreshes a row only with its own events, the
-assignment of `rows_assigned` follows. -/
+/-- Given weak ownership of row zero, own-event reach excludes all other rows. -/
 theorem rows_from_locality (f : Fin 4 → Sector) (hw : f 0 = .weak)
     (hcap : ∀ μ, f μ = .weak → WeakCovers μ) :
     ∀ r, f r = if r = 0 then .weak else .hyper :=

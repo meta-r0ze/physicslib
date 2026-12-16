@@ -12,8 +12,8 @@ becomes a persistence statement about where each sector's frame is stored.
 in-band marker that locates every resource of the phase (`ReferenceFrames.unique_marker`). For the
 phase to persist, every one of its resources must be refreshed (Conservation), each once (Economy),
 by the electroweak pair; this is the matching `1/e² = 1/g² + 1/g'²` that already gives the electric
-coupling the whole footprint (`GaugeLedgers.footprint_from_rule`). Weak's frame is the shared
-reference, stored once, so its refresh is confined to the reference's row (`RequirementRows`).
+coupling the whole footprint (`GaugeLedgers.footprint_from_rule`). The complement lemma below takes weak ownership and confinement as inputs.
+`TableConsequences.assignment` supplies both from coverage and reach.
 
 * `hyper_is_complement`: if every resource is refreshed by weak or hypercharge, weak refreshes the
   clock row and nothing else, then hypercharge refreshes exactly `GaugeLedgers.reqY`: the spatial
@@ -38,11 +38,8 @@ noncomputable section
 namespace E8Constants.RequirementComplement
 open E8Constants GaugeLedgers
 
-inductive EW | weak | hyper
-  deriving DecidableEq
-
 /-- **Hypercharge refreshes the complement of the clock row.** -/
-theorem hyper_is_complement (f : Res → EW) (hclock : f .clock = .weak)
+theorem hyper_is_complement (f : Res → RequirementRows.Sector) (hclock : f .clock = .weak)
     (hconf : ∀ r, f r = .weak → r = .clock) (r : Res) : f r = .hyper ↔ r ∈ reqY := by
   constructor
   · intro h

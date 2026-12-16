@@ -339,10 +339,10 @@ Generated from `E8Constants.lean`'s imports (in import order) and each module's 
 | `ReferenceAxis` | The reference singles out the lepton axis |
 | `RequirementRows` | Which frame rows the electroweak refreshes cover |
 | `RequirementComplement` | The rest of the requirement table: complement and per-channel routing |
-| `TableConsequences` | What the derived requirement table gives end to end |
+| `TableConsequences` | Canonical owner, coverage and reach contract (`Premises`), derived resource partition (`assignment`) and `end_to_end` |
 | `SubstrateCharge` | The winding charge from the substrate's transfer count, continuous on invertible histories; `θ = 0` without Lüscher's construction; the unit-transfer history is certified outside Lean (`tools/unit_transfer_certificate.py`) |
 | `WeakLocality` | Weak's events do not move: they reach the clock row only, miss the wires, and are restored with the reference |
-| `WeakConfinement` | Weak confined to the clock from its reach; the weak fraction end to end |
+| `WeakConfinement` | Clock-owner coverage and the weak reach test used by `TableConsequences.assignment` |
 | `ReadoutScales` | Where each readout is matched |
 | `RunningLinks` | Paper III's running coefficients come from Paper II |
 | `MatterRunning` | Paper II's dynamics applied to Paper III's derived content |
