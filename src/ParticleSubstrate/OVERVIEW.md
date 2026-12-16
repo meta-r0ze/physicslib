@@ -223,6 +223,16 @@ confined booking. Of 32 services, 28 remain. On the chart omitting class 2, `cha
 `reserved_bill` gives zero extra cost when all four reads use the reserved cell.
 This determines neither maintenance price nor a particular assignment to the 43 slots.
 
+**Maintenance route.** `VectorChart.least_hop_support` replaces the count and
+symmetry hypotheses by Signed endpoint service. On the light pair
+`RecordLabels.light_wall_type` identifies the sectors and `hop_hypercharge`
+distinguishes the two signed differences. Each sign has one axis carrier.
+Requiring both endpoints for each signed comparison forces all four keys.
+The axis booking suffices and is least by inclusion, so strictly positive
+extra service action excludes supersets. Weak alone reads one wall.
+The difference equation does not require separate visits or prohibit caching.
+Generator dimension counts directions and cannot identify these jobs.
+
 ## Sector response and disturbances
 
 | Result | Lean | Limit |

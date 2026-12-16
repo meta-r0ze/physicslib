@@ -11,10 +11,9 @@ quark conduction π/14 and the lepton share π/10, so it is open work, not a nam
 
 - Establish Clock-row synchronization between the weak resource period and the directed substrate refresh.
 
-- Establish why physical maintenance of the reference requires D distinct vector services,
-  confined to its vector class, with sector exchange and axis symmetry. The booking is then
-  unique. Reuse of those services by promotion belongs to ParticleTransfer (Reference
-  promotion service in SCOPE).
+- Establish Signed endpoint service (SCOPE). Does each sign of the light-pair
+  hypercharge comparison require separate local visits to both walls, or can a
+  retained comparison supply it? Promotion reuse belongs to ParticleTransfer.
 
 ## Stream binding
 

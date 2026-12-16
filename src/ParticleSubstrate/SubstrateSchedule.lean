@@ -535,4 +535,31 @@ theorem clock_account (P : TableConsequences.Premises) (R : Refresh)
     Finset.card_image_of_injective _ phase.injective, ha, hi]
   norm_num
 
+/-- If both signed comparisons must visit both endpoints locally, the
+least supporting booking is the axis booking. Neither its size nor a
+symmetry of the admitted bookings is assumed. This is a service contract:
+a charge difference alone need not cause two physical visits. -/
+theorem VectorChart.least_hop_support {o : Choice} (C : VectorChart o) :
+    IsLeast {B : Booking | ∀ b : Bool, ∃ v : V, onLepton v = true ∧
+      positive v = b ∧ ∀ s, C.key (s,v) ∈ B} C.axisBooking := by
+  have one (b : Bool) :
+      (Finset.univ.filter fun v : V => onLepton v = true ∧ positive v = b).card = 1 := by
+    cases b
+    · exact sign_split.2.2.2
+    · exact sign_split.2.2.1
+  constructor
+  · intro b
+    obtain ⟨v,hv⟩ := Finset.card_pos.mp (by rw [one b]; decide :
+      0 < (Finset.univ.filter fun v : V => onLepton v = true ∧ positive v = b).card)
+    obtain ⟨ha,hb⟩ := (Finset.mem_filter.mp hv).2
+    exact ⟨v,ha,hb,fun s => (C.booked s v).mpr ha⟩
+  · intro B hB x hx
+    obtain ⟨⟨s,v⟩,hv,rfl⟩ := Finset.mem_image.mp hx
+    have ha := (Finset.mem_filter.mp (Finset.mem_product.mp hv).2).2
+    obtain ⟨w,hw,hp,hk⟩ := hB (positive v)
+    have he : w = v := Finset.card_le_one.mp (one (positive v)).le
+      _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hw,hp⟩)
+      _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,ha,rfl⟩)
+    exact he ▸ hk s
+
 end ParticleSubstrate.SubstrateSchedule
