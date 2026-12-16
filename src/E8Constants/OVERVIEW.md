@@ -6,6 +6,53 @@ dependencies are in [`TODO.md`](TODO.md).
 
 The electron Yukawa is a comparison label, not a premise, and is not scored.
 
+## E8 premise audit
+
+Baseline SCOPE at `97c61b17`. Numbers identify original lines, including comparison
+rows and the requested ParticleSubstrate bridges. No E8 source imports ParticleSubstrate.
+The table follows uses in either direction without treating a downstream test as an
+E8 premise. Purely downstream applications such as writer populations, colour-grid
+placement, the Tier Ladder and flavour bookings are outside this census.
+
+A = PM rule or definition, B = proved substrate result, C = duplicate to consolidate,
+D = comparison convention, E = open choice. A mixed row gets E if an unresolved
+choice affects a substrate conclusion. The last column specifies the boundary.
+
+| SCOPE | Group and subject | Class | Evidence and remaining choice |
+|---|---|---|---|
+| 44 | Units · event radian | A | PM occupancy currency, `OccupancyCost.cost_oneEvent`. Naming the unit after an electron is D. |
+| 45 | Units · independent lines | E | `LineCount.sector_needs_lines` assumes additive unwrapped phases. A product phase fixes a sum only modulo a turn. |
+| 46 | Units · root duration | C | `ClockScale.mass_reading_iff`, `ModeRecord.tick_forced` already fix 1/Δ for a nonzero unwrapped mode. |
+| 53 | Clock · receiver tick | E | `ClockSites.arrivals_are_lattice_steps` determines neighbours. Coincident displacements can have different event counts. |
+| 54 | Clock · weight symmetry | A | Closure on the actual clock stabilizer, `ClockTickWeights`. A symmetry moving the reading needs an extra invariance hypothesis. |
+| 55 | Clock · aligned D4 step | B | `ClockAlignment.clockAxisRoots_counts`, `AxisHop.two_epsAxis_reads` for the displayed placement. |
+| 58 | Units · signature and complex scalars | E | PM-1 G supplies one time direction. PM-2 works over ℂ. Signature alone does not choose a complex amplitude law. |
+| 63 | Units · external particle names | D | `NativeExternal` supplies states. Identifying a detector species is downstream. |
+| 65 | Normalization · strong CP and VEV | E | `UnitTransferWitness` needs the two inertia certificates and the history law of `SubstrateCharge`. `VevClosure` composes factors. `StrongLedgerBounds` tests colour coupling, not CP. |
+| 66 | Execution · machine parameters | E | `ParticleSubstrate.Interface` takes a workload, detector and tariff. Distinct workloads on the same graph need not have equal price. |
+| 68 | Inventory · carrier dictionary | E | `ChannelSymmetry.class_to_vector`, `CarrierActions.same_axis_iff`, `ReferenceAxis` supply possible coordinates. Choosing two banks, a distinguished axis and which operations preserve it defines the task. |
+| 69 | Inventory · representation | C | `CarrierRepresentation.multiplicities_from_carriers` already counts the typed channels under 68. Keep the ledger inventory separate from the count. |
+| 71 | Clock · serialization | E | `ScheduleReconstruction` selects 43 given one service per slot, gap-bit observations and discriminant candidates. A richer observer can read longer gaps. |
+| 72 | Execution · table | E | `TableConsequences.assignment` requires one owner per job, complete clock correction and weak own-event reach. `alternative_same_total` tests cost alone. |
+| 73 | Execution · sector period | E | `ClockSites.directed_frame` fixes successor. One restoring word per orbit and the attempt law do not follow from a phase projection. |
+| 74 | Execution · controller | E | `ReservedRecord.closed_readout_zero`, `routed_response`. Choose live error, feedback limit and a fresh record stream. Closed reuse can undo a swap. |
+| 75 | Execution · signed visits | E | `VectorChart.least_hop_support` requires independent fresh work at both signs and walls. A retained discrepancy can occupy existing metadata. |
+| 77 | Units · phase billing | E | Event counts need a phase-bearing operation and an occupied mode. SI conversion is D. |
+| 78 | Units · unsuppressed link | D | `ScaleConsistency.closure_exact` changes units. Setting y=1 does not exhibit a populated mode. |
+| 79 | Execution · robust margin | E | `MinimumMargin.minimum_iff` fixes W/R. `ReservedRecord.free_radius` leaves any common positive radius at exact reset. |
+| 101 | Units · electron comparison | D | `TypedModes.charged_lepton_currency_tension` excludes a first-order unit phase. The observed anchor is separate from a correction theorem. |
+| 102 | Units · coherent rest | E | `MassCurrency.principal_energy_events` needs a vacuum, ordered evolution and winding branch. |
+| 103 | Transfer · light operator | E | `CarrierRatio.free_carrier_family` leaves scale and ratio in a specified equal-small-norm family. |
+| 104 | Transfer · GST comparison | D | `TextureZero.arbitrary_basis_linear` limits the texture test. Reading a down angle as Cabibbo is downstream. |
+| 105 | Transfer · node | E | `ReferenceRouting` and `NodeElimination` give incidence and a conditional network response. Port drive and carrier coupling are independent. |
+| 106 | Transfer · orientation | E | `CarrierRatio.reciprocal_spectrum_ratio` leaves a reciprocal tag. Reversing arrows can also change the hierarchy. |
+| 107 | Transfer · beta attempt | E | `OtherWallFlipEvent` maps a supplied probability to a gap. An idle attempt changes the probability without changing the service census. |
+| 108 | Transfer · crossings | E | `ReferenceWallFactorization` allows three complex entries per type. Unit crossings restrict the operator. |
+
+The recurring question is which alternatives preserve the same local task. Compare
+action only after fixing the work, information delivered, available records and
+clock. A change of units cannot decide any of these.
+
 ## Carrier axes in the aligned typed model
 
 The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and walls are separate from internal carrier type and charge. Generic observation, register-hop and tensor-readout results remain in E8Action. Their physical allocation, preparation, timing and prices remain inputs; the retired internal-axis realization supplies none of them.
