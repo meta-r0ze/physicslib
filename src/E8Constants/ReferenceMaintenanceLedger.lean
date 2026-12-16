@@ -1,3 +1,4 @@
+import E8Constants.WeakConfinement
 import E8Action.Machine.ReferenceMaintenance
 import E8Action.Machine.RefreshSchedule
 import E8Constants.GaugeLedgers
@@ -95,5 +96,14 @@ theorem alternative_same_total :
     ring
   · rw [alternative_weak_price, su2_value]
     norm_num
+
+/-- The equal-total alternative fails weak reach already on space.
+It remains a valid counterexample to selection by total price alone. -/
+theorem alternative_unreachable :
+    ¬ ∀ r ∈ alternativeWeak, WeakConfinement.WeakReach r := by
+  intro h
+  have he := (WeakConfinement.weakReach_iff .space).mp
+    (h .space (by simp [alternativeWeak]))
+  cases he
 
 end E8Constants.ReferenceMaintenanceLedger

@@ -177,7 +177,7 @@ All interval endpoints are exact rationals in Lean.
 These are enclosures of the model formulas, not measurements. A mass input supplies the overall
 unit; lattice dimensionless data do not supply an independent GeV scale.
 
-## The controller (settled)
+## The controller and its assumptions
 
 The physical controller behind the weak fraction, the VEV and the shared repair length:
 
@@ -193,10 +193,13 @@ The physical controller behind the weak fraction, the VEV and the shared repair 
   period (`E8Action.Machine.CarrierRootGate`); refresh events are root reflections on two-carrier
   cells (`E8Action.Machine.RootMaintenance`); the comparison circuit's admission, preparation,
   clean record cell, gates and prices are each discharged (`E8Action.SpatialComparison`).
-- **Weak confined to the clock.** Weak's events are internal and do not move, so they reach the
-  time row only; wires are displaced along a root; the uniform weak action is restored with the
-  reference (`WeakLocality`). So the requirement table's premises follow and the weak fraction is
-  `1849/8295` end to end (`WeakConfinement.weak_fraction`).
+- **Weak assignment.** Given one electroweak owner per resource, require the clock
+  owner to cover all doublet corrections. `WeakConfinement.clock_owner` then forces weak.
+  Count a weak job only if its own site-fixed events can service it. With the uniform
+  sign action, restoring the reference clears the weak component of every payload.
+  `weakReach_iff` leaves the clock alone. Hypercharge owns the complement.
+  `ReferenceMaintenanceLedger.alternative_unreachable` excludes the equal-cost alternative.
+  `lift_with_shift` shows why a label action cannot by itself establish site locality.
 - Not settled, and entering no constant: whether the nine-call comparison circuit
   (`CarrierPhaseComparison`) is the minimal schedule.
 

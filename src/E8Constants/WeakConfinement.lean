@@ -1,3 +1,4 @@
+import E8Constants.SectorObligations
 import E8Constants.WeakLocality
 import E8Constants.TableConsequences
 
@@ -52,6 +53,23 @@ theorem weakReach_iff (r : Res) : WeakReach r ↔ r = .clock := by
   | payload i =>
     refine ⟨fun ⟨n, ref, h, hn⟩ => absurd (reference_restores_all n ref h) hn, fun h => ?_⟩
     cases h
+
+/-- The same label permutation admits a reversible lift with *any*
+translation. The zero choice leaves sites fixed. CarrierActions and
+factor counts alone cannot select that physical lift. -/
+theorem lift_with_shift (d : Fin 4 → ℤ) :
+    ∃ F : Equiv.Perm ((Fin 4 → ℤ) × CarrierActions.Packet),
+      ∀ x v, F (x,v) = (x + d, CarrierActions.weak v) :=
+  ⟨Equiv.prodCongr (Equiv.addRight d) CarrierActions.weak, fun _ _ => rfl⟩
+
+/-- If the one assigned clock owner must cover every doublet
+displacement, the weak assignment follows from the off-diagonal
+displacement. This leaves the clock-to-repair identification explicit. -/
+theorem clock_owner (owner : EW)
+    (h : SectorObligations.Covers
+      {if owner = .weak then .weak else .hyper}) : owner = .weak := by
+  have hw := SectorObligations.weak_mem_of_covers h
+  cases owner <;> simp_all
 
 /-- **The premises of the requirement table, from weak's reach.** -/
 def premises_from_reach (f : Res → EW) (hclock : f .clock = .weak)
