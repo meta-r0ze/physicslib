@@ -9,6 +9,8 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 The reference booking (`SubstrateSchedule.VectorChart.unique`) feeds |V_cb| (promotion),
 quark conduction π/14 and the lepton share π/10, so it is open work, not a named premise.
 
+- Establish Clock-row synchronization between the weak resource period and the directed substrate refresh.
+
 - Establish why physical maintenance of the reference requires D distinct vector services,
   confined to its vector class, with sector exchange and axis symmetry. The booking is then
   unique. Reuse of those services by promotion belongs to ParticleTransfer (Reference

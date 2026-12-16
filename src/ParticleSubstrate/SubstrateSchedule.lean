@@ -1,3 +1,4 @@
+import E8Constants.ReferenceMaintenanceLedger
 import E8Constants.CarrierRepresentation
 import E8Action.OtherWallFlipEvent
 import E8Action.ReferenceDetuning
@@ -509,5 +510,29 @@ theorem channels (s : Fin 2) (h : o s = 2) :
   decide
 
 end VectorChart
+
+open E8Constants GaugeLedgers
+
+/-- Clock-row synchronization is a physical identification of periods.
+A choice of phase origin is harmless. The ledger restores one clock
+resource of weight 43, not 43 independent channel instructions. -/
+theorem clock_account (P : TableConsequences.Premises) (R : Refresh)
+    (phase : Equiv.Perm (Fin Delta)) :
+    (∀ r, P.f r = .weak ↔ r = .clock) ∧
+    ReferenceMaintenance.Restores reqSU2 reqSU2.toList ∧
+    reqSU2.toList.length = 1 ∧
+    RefreshSchedule.cost weight reqSU2.toList =
+      ((R.active.image phase).card : ℝ) +
+      (((Finset.univ \ R.active).image phase).card : ℝ) ∧
+    (R.active.image phase).card = 32 ∧
+    ((Finset.univ \ R.active).image phase).card = 11 := by
+  obtain ⟨_,hw,_⟩ := ReferenceMaintenanceLedger.assignment_executable P
+  obtain ⟨ha,hi,_⟩ := refresh_counts R
+  refine ⟨fun r => ⟨P.weak_confined r, fun h => h.symm ▸ P.clock_weak⟩, hw,
+    by simp [reqSU2], ?_⟩
+  rw [ReferenceMaintenanceLedger.standard_prices.1,
+    Finset.card_image_of_injective _ phase.injective,
+    Finset.card_image_of_injective _ phase.injective, ha, hi]
+  norm_num
 
 end ParticleSubstrate.SubstrateSchedule

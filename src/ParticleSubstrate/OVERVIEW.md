@@ -198,6 +198,16 @@ Typed enumeration (spin suppressed): 96 raw labels, 90 after gauge Map, 45 with
 the optional vacuum lock (`screen_counts`). Survivors are records with executions, not screen
 completions; isolated colour is excluded by ParticleAction `ColourConfinement.isolated_colour_records`.
 
+### Clock-row accounting
+
+Under the requirement table, `SubstrateSchedule.clock_account` restores the weak
+clock resource once on the canonical minimum schedule. Its weight counts all 43
+phase addresses. Under Clock-row synchronization (SCOPE), 32 carry channel services
+and 11 are channel-idle, for any choice of phase origin. These counts partition a
+single period. The spatial row weight 129 belongs to the hypercharge frame ledger.
+The table is needed because `ReferenceMaintenanceLedger.alternative_same_total`
+permits another assignment at the same total cost.
+
 ### Reference booking on the refresh
 
 `SubstrateSchedule.VectorChart` permits either direction and any carrier coding per sector.
