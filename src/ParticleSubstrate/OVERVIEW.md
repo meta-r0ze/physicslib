@@ -245,7 +245,7 @@ It does not establish that every physical reference runs this controller.
 | Protocol | `SharedReference.shared` and `ReferenceMaintenanceLedger.assignment_executable` give a common lepton type and restoring words for both refreshes. `reference_fits` places the booking in active slots. |
 | Map | The restored position is the doublet centre. The pre-repair scalar error R receives correction (W/R)R each period. `cheapest` applies the bounded scalar disturbance law at any positive price. |
 | Governor | `cap_readout` fixes the normalized frame-independent budget at three. Physical clipping at this value remains in Reference controller. |
-| Toll | A lower duration mτ for a common positive repair length and elementary duration excludes Zeno execution. One root per required resource does not count elementary sampling events. |
+| Toll | `ClockScale.recordTick_period` gives one electron time unit per synchronized record sample. `VevHandoff.reference_length` gives one repair event under the factor rule. `free_radius` allows every positive exact-reset radius at this same duration. |
 | Margin | A ball of radius R in the displacement space tolerates perturbations strictly smaller than R. Under a scalar finite-reset identification, `exact_envelope_iff` forces W = R. General vector trace three does not imply this identification. |
 
 `closed_readout_zero` rules out a nonzero autonomous contraction on the whole reversible register. The clean swap resets the live bit and retains the error. A repeated pass undoes it. On the live doublet, `same_response_iff` needs only one nonzero scalar reading of the exact correction derivative to force W = R. The absolute tolerance belongs to the existing robust sector-record premise.

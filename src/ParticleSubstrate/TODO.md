@@ -16,7 +16,7 @@ quark conduction π/14 and the lepton share π/10, so it is open work, not a nam
   retained comparison supply it? Promotion reuse belongs to ParticleTransfer.
 
 - Establish the live error reading and feedback clipping in Reference controller. Determine the physical disturbance scale under Robust sector-record correction and its price/clock.
-- Identify the elementary repair count and duration (Reference repair clock).
+
 
 ## Stream binding
 

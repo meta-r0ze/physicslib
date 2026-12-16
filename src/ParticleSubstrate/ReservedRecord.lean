@@ -1,3 +1,4 @@
+import E8Substrate.ClockScale
 import E8Constants.BudgetReadout
 import ParticleSubstrate.SubstrateSchedule
 import E8Constants.ReferenceMaintenanceLedger
@@ -37,18 +38,13 @@ instance : ProtocolReading Period where
     refine ⟨(shared p.layout).symm.trans hl, (reference_fits _ _).1, fun r hr => restoring_visits hw r ?_⟩
     exact ((TableConsequences.assignment p.table r).1).mp hr
 
-/-- Margin and event-clock inputs. W is disturbance per synchronized
-period, R the allowed scalar error and the open position radius in the
-same units. Duration per elementary repair is bounded below by τ. -/
+/-- Margin inputs in displacement units. The record clock already prices
+one synchronized period. A repair-event price is not a duration. -/
 structure Scale where
   W : ℝ
   R : ℝ
-  τ : ℝ
-  m : ℕ
   disturbance : 0 < W
   fits : W ≤ R
-  duration : 0 < τ
-  length : 0 < m
 
 variable (p : Period) (a : Scale)
 
@@ -85,8 +81,8 @@ def model (g : ℝ) (hg : 1 ≤ g) : Model ReferenceDirections.RepairDisplacemen
     intro t
     simp [MinimumMargin.optimalGain, div_mul_cancel₀ _ a.radius_pos.ne']
   protocol := p
-  tollFloor := a.m * a.τ
-  toll_nonneg := mul_nonneg (Nat.cast_nonneg _) a.duration.le
+  tollFloor := E8Substrate.ClockScale.periodTime E8Substrate.ClockScale.recordTick
+  toll_nonneg := by rw [E8Substrate.ClockScale.recordTick_period]; exact zero_le_one
   gain := g
   feedbackBound := 3
   capped := true
@@ -102,7 +98,9 @@ theorem persists (g : ℝ) (hg : 1 ≤ g) : Persists (model p a g hg) := by
     exact ⟨le_rfl, by change ‖0 + d‖ < a.R; simpa using hd,
       by change |a.R - 0| ≤ a.R; simp [abs_of_pos a.radius_pos], le_rfl⟩
   · intro dt h T
-    have hτ : 0 < (a.m : ℝ) * a.τ := mul_pos (by exact_mod_cast a.length) a.duration
+    have hτ : 0 < (model p a g hg).tollFloor := by
+      change 0 < E8Substrate.ClockScale.periodTime E8Substrate.ClockScale.recordTick
+      rw [E8Substrate.ClockScale.recordTick_period]; exact zero_lt_one
     obtain ⟨N,hN⟩ := Pillars.toll_excludes_zeno hτ (fun i => (h i).2) T
     exact ⟨N,hN N le_rfl⟩
   · obtain ⟨_,hw,hy⟩ := ReferenceMaintenanceLedger.assignment_executable p.table
@@ -175,5 +173,13 @@ theorem cap_readout (g : ℝ) (hg : 1 ≤ g) (q : RepairBudget.ExactRepair)
     (hf : BudgetReadout.FrameIndependent f) (h : f BudgetReadout.P₁ = 1) :
     (model p a g hg).feedbackBound = f q.K.toLinearMap :=
   (BudgetReadout.budget_readout q f hf h).symm
+
+/-- Every positive radius supports exact envelope reset on the same
+period clock. Event calibration alone supplies no displacement scale. -/
+theorem free_radius (g : ℝ) (hg : 1 ≤ g) (r : ℝ) (hr : 0 < r) :
+    ∃ b : Scale, b.W = r ∧ b.R = r ∧ (model p b g hg).mapGain = 1 ∧
+      (model p b g hg).tollFloor = 1 ∧ Persists (model p b g hg) :=
+  ⟨⟨r,r,hr,le_rfl⟩,rfl,rfl,div_self hr.ne',
+    E8Substrate.ClockScale.recordTick_period,persists _ _ _ _⟩
 
 end ParticleSubstrate.ReservedRecord

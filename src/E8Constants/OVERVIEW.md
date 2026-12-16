@@ -18,8 +18,7 @@ The canonical placement is ParticleSubstrate `TypedModes`: spacetime spin and wa
 
 The weak clock cost in `ReferenceMaintenanceLedger.standard_prices` is a resource
 weight. ParticleSubstrate `SubstrateSchedule.clock_account` relates it to channel
-phases. One root per required resource does not fix the common repair length in
-`ReferenceStiffness` or the disturbance radius of a physical reference.
+phases. `VevHandoff.reference_length` ties the electron anchor, lepton doublet, scalar and electroweak links to the same single factor repair. `one_repair_handoff` specializes the event calibration. It does not identify a toll with an elapsed duration. The summed reference convention in `ChainCouplings.chain_calibration` uses a different normalization for the product (twice the handoff value). The shared event count does not equate the two prices. Neither calibration supplies a disturbance amplitude.
 
 ## Nested rules and their applications
 
