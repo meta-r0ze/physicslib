@@ -6,6 +6,10 @@ is in [`TODO.md`](TODO.md); build instructions are in
 `E8Action.lean`; there are no separate research copies. Theorem names are entry
 points, not exhaustive lists. Lean source is the ground truth.
 
+## Carrier choices on the fixed lattice
+
+`CarrierRatio.free_carrier_family` and `reciprocal_spectrum_ratio` separate the magnitude parameters from the class tag. Reversing the arrows is a different operation. The family assumes equal small norms and unit crossings. A general crossing changes the operator. Only a class-resolved measurement distinguishes the reciprocal branch from its inverse using these norms. Transfer durations are separately tested in E8Transfer.
+
 ## Aligned-root assembly and its boundary
 
 The unitary assembly is now explicit. E8Action supplies the generic factors.

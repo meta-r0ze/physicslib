@@ -14,6 +14,10 @@ and inputs (Lorentzian signature, complex amplitudes) are in
   transfer matrix on each finite torus has a spectral gap. The PM question is a lower bound uniform
   in the volume at the fixed spacing.
 
+## Carrier operator
+
+- Determine the crossing matrix, small-norm equality, occupied modes and class orientation from local work. Derive the attempt cadence per service. An unchanged forward ratio cannot distinguish reciprocal carriers.
+
 ## Minor
 
 - **Polarization continuum matching.** Replace the continuum shell by the Brillouin-zone sum,

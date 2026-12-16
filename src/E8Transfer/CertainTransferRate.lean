@@ -116,4 +116,17 @@ theorem principal_transfer_rate_ratio {restoring direct restoringTime directTime
   rw [principal_transfer_area hr hrp hweight, hDirect]
   field_simp [hrt.ne', hdt.ne', Real.pi_ne_zero]
 
+/-- Even with both pulse areas fixed on the principal branch, any
+positive rate ratio is possible if the two durations are independent.
+Use the direct duration as the time unit. -/
+theorem free_duration_ratio (restoring direct q : ℝ)
+    (hr : 0 < restoring) (hd : 0 < direct) (hq : 0 < q) :
+    ∃ t : ℝ, 0 < t ∧ (restoring / t) / (direct / 1) = q ∧
+      Real.sin ((restoring / t) * t) ^ 2 = Real.sin restoring ^ 2 := by
+  let t := restoring / (q * direct)
+  have ht : 0 < t := by unfold t; positivity
+  refine ⟨t, ht, ?_, by rw [div_mul_cancel₀ _ ht.ne']⟩
+  unfold t
+  field_simp
+
 end E8Transfer.CertainTransferRate

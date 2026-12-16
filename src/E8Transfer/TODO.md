@@ -15,6 +15,8 @@ Move each once its E8Action importers no longer need it (or the importer moves t
 
 ## Open
 
+- Derive the two durations and port boundary conditions for one restoring and one direct operation. Identify the local carrier generator before converting the transfer weight to a rate.
+
 - The amplitude law of each route as a substrate statement (aperture, conductance, series
   admittance), and whether the three modes exhaust the stable transfers (a conjecture in
   `InformationTransfer`).

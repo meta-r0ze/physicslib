@@ -2,8 +2,7 @@
 
 ## What E8Transfer is
 
-Information crosses between E8 nodes by one of three modes (`PersistenceMechanics.InformationTransfer`).
-On E8 they are routes relative to the reference:
+`PersistenceMechanics.InformationTransfer` describes three candidate modes. On E8 they are routes relative to the reference:
 
 | Mode | E8 route | Amplitude reading |
 | --- | --- | --- |
@@ -12,6 +11,8 @@ On E8 they are routes relative to the reference:
 | Coordinate Jump | The other wall: two legs and a boundary in series | Series admittance after node elimination |
 
 These lemmas select no Hamiltonian carrier rate, wall-restoring execution or event duration.
+
+**Rate test.** `CertainTransferRate.free_duration_ratio` fixes both pulse areas and one time unit. Varying the other duration realizes every positive rate ratio at the same transfer weight. A common clock unit cancels, while the relative number of ticks matters. `NodeElimination` supplies a coupling only for specified leg amplitudes and energy difference.
 
 ## Modules
 
