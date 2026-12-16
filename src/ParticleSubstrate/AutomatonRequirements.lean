@@ -1,3 +1,5 @@
+import ParticleSubstrate.SpinRootFamily
+import PersistenceMechanics.ReversibleEncoding
 import ParticleSubstrate.SubstrateSchedule
 import PersistenceMechanics.Requirements
 
@@ -67,5 +69,76 @@ theorem both_words {n : Type} [Fintype n] [DecidableEq n]
     E8Action.AlignedWalk.tick N rate order Q t ∈ unitary (Matrix n n ℂ) :=
   ⟨(unitary _).mul_mem (E8Action.AlignedWalk.word_unitary _ _ _ _) (hq t),
    E8Action.AlignedWalk.tick_unitary _ _ _ _ hq t⟩
+
+
+theorem conservation_pair : Pillar.map.requirement = .conservation ∧
+    Pillar.protocol.requirement = .conservation := ⟨rfl,rfl⟩
+
+/-- Three orbit tags are necessary and rootKind attains this minimum
+(same_orbit_iff). They do not recover individual roots. -/
+theorem map_bound {A : Type} [Fintype A] (tag : Root → A)
+    (h : ∀ r s, tag r = tag s → rootKind r = rootKind s) :
+    3 ≤ Fintype.card A := by
+  have hi : Function.Injective (fun i => tag (seed i)) := by
+    intro i j hij
+    simpa only [SpinRootFamily.seed_kind] using h _ _ hij
+  simpa using Fintype.card_le_of_injective _ hi
+
+/-- Sharp extra alphabet for retaining direction alongside the orbit.
+Index within each fibre, reusing indices across different fibres. -/
+theorem direction_iff (m : ℕ) :
+    (∃ tag : Root → Fin m, Function.Injective
+      (PersistenceMechanics.ReversibleEncoding.encode rootKind tag)) ↔ 12 ≤ m := by
+  constructor
+  · rintro ⟨tag,h⟩
+    have hb := PersistenceMechanics.ReversibleEncoding.fiber_card_le rootKind tag h 2
+    rw [root_kind_counts, Fintype.card_fin] at hb
+    exact hb
+  · intro hm
+    let S := fun i : Fin 3 => Finset.univ.filter fun r : Root => rootKind r = i
+    have he : ∀ i, Nonempty (↥(S i) ↪ Fin m) := by
+      intro i
+      rw [Function.Embedding.nonempty_iff_card_le, Fintype.card_fin, Fintype.card_coe]
+      unfold S
+      rw [root_kind_counts]
+      fin_cases i <;> norm_num <;> omega
+    let e := fun i => Classical.choice (he i)
+    refine ⟨fun r => e (rootKind r) ⟨r,by simp [S]⟩, ?_⟩
+    intro r s h
+    obtain ⟨a,b⟩ := Prod.mk.inj h
+    have eq (x : Root) (i : Fin 3) (hx : rootKind x = i) :
+        e (rootKind x) ⟨x,by simp [S]⟩ = e i ⟨x,by simp [S,hx]⟩ := by
+      subst i
+      rfl
+    change rootKind r = rootKind s at a
+    dsimp only at b
+    rw [eq r _ a] at b
+    exact congrArg Subtype.val ((e _).injective b)
+
+open Matrix
+
+/-- Conservation and causal coverage on amplitudes, before imposing
+any finite encoding. The adjoint works in both directions. -/
+theorem reversible {n : Type} [Fintype n] [DecidableEq n]
+    (U : Matrix n n ℂ) (h : U ∈ unitary (Matrix n n ℂ)) :
+    Function.Bijective (fun x => U *ᵥ x) := by
+  have hl : Function.LeftInverse (fun x => Uᴴ *ᵥ x) (fun x => U *ᵥ x) := by
+    intro x
+    dsimp
+    rw [mulVec_mulVec, show Uᴴ * U = 1 from h.1, one_mulVec]
+  have hr : Function.RightInverse (fun x => Uᴴ *ᵥ x) (fun x => U *ᵥ x) := by
+    intro x
+    dsimp
+    rw [mulVec_mulVec, show U * Uᴴ = 1 from h.2, one_mulVec]
+  exact ⟨hl.injective,hr.surjective⟩
+
+theorem protocol (F : SpinRootFamily.Family) (q : ℕ) [NeZero q] (hq : 2 ∣ q)
+    (rate : Root → ℝ) (coin : ℝ → SpinRootFamily.Mat)
+    (hc : ∀ t, coin t ∈ unitary SpinRootFamily.Mat) (t : ℝ) :
+    let U := SpinRootFamily.walk F q rate coin t
+    Function.Bijective (fun x => U *ᵥ x) ∧
+      ∀ k : E8Substrate.Glue, projector q hq k * U = U * projector q hq k :=
+  ⟨reversible _ (SpinRootFamily.walk_unitary F q rate coin hc t),
+    walk_preserves_generation q hq F.link F.nilpotent F.support_projector rate coin t⟩
 
 end ParticleSubstrate.AutomatonRequirements

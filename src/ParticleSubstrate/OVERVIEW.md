@@ -191,6 +191,8 @@ deadline only when a whole walk must finish in one refresh.
 | --- | --- | --- | --- |
 | Causality | Toll | `serial_iff` gives 24 ordered or 48 symmetric root occurrences plus one separate coin. In one refresh these leave 18 addresses or overrun by six. | Which occurrences pay separately, whether the coin is fused and the tick deadline |
 | Causality | Governor | `ordered_depth` forces 49 slots for a strict chain. With only a central coin barrier, `barrier_width` requires and suffices for two or more address lanes in one refresh. | Concurrent execution requires compatible operations. Wall count alone gives no schedule. |
+| Conservation | Map | `same_orbit_iff`, `map_bound` and `direction_iff` give three orbit tags and exactly 12 reusable auxiliary labels for a lossless direction code (fibres 6/6/12). | Distinguish a directional input from a coherent sum. No extra history register follows. |
+| Conservation | Protocol | `protocol` proves bijectivity by the adjoint and commutation with every generation projector on even tori. A merging update fails injectivity. | The proof covers every supported family, rate and unitary coin. It cannot select them. |
 
 `SubstrateSchedule.serial_duration` and `serial_rate_bound` price a serial
 service contract. `RestSchedule.factor_serialization_obstruction` already
