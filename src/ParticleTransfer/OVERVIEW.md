@@ -172,7 +172,7 @@ is therefore a cited reading (SCOPE, Lepton 13), and the omitted chart is forced
 |---|---|---|---|
 | 12 | class 1, jump, two legs | π/10 | The complete jump has total conductance π |
 | 13 | class 2, promotion, one leg | 3/Z | Three parallel one-leg contributions each carry weight 1/Z |
-| 23 | class 0, conduction | (1+π/21)/2 | The normalized difference of the two strengths is the basin share π/(ν+σ) |
+| 23 | class 0, conduction | (1+π/21)/2 | The μ excess is one positive half-turn in mean label units |
 
 **12.** `HalfTurnAperture.lepton_share` evaluates a unit-length
 aperture with 2 axis and 8 spinor channels. Its statement contains no
@@ -194,9 +194,9 @@ readout does not imply a path record. An independent distinguishing
 record on each leg would remove the cross term required for the middle
 column (`LeptonRoutes.interference`). A common record cannot select a chart.
 
-**23 and phase.** `LeptonAction.share_iff` requires
-(21−π)Wμ = (21+π)Wτ. A common wall factor cancels. The count 21 does
-not identify the serviced channels. The full proposed readout distinguishes
+**23 and phase.** `ReferenceRestoration.unique_decomposition` identifies the three parts of the intrinsic load. For a first-order hop with the parent already holding both boundary units, `LeptonAction.residual_service` uses `RegulatoryLabels.restores_iff` to identify exactly `LeadingMultiplicity.channelLabels` and `wireLabels` (16 packet channels and five generator wires). These are restoration labels. Their count alone supplies no strength law. `CarrierActions.same_axis_iff` concerns carrier signs, not the generation ordering. Reindexing channels by the weak sign exchange and permuting wires leaves the sum invariant (`exchange_total`).
+
+Write q = (Wμ+Wτ)/(2·21). At fixed total any excess on μ is a deficit on τ. `oriented_excess_iff` shows that one signed excess +πq on μ suffices and is necessary for `PMNSGeometry.atmospheric_role_form`. The scale and choice of μ remain a single local response premise. The full proposed readout distinguishes
 the exchanged rows. For Dᵢ = |Uμᵢ|² − |Uτᵢ|², `LeptonRoutes.contrast` gives
 (D₁,D₂,D₃) = (−d,0,d), d = (π/21)(1−3/Z) > 0. A unique exchange-invariant
 minimum could explain the second column alone. Full symmetry cannot
@@ -334,7 +334,7 @@ names/provenance live in [Catalog.lean](../../tools/e8p/E8PConstants/Catalog.lea
 | Wolfenstein: `wolf_lambda`, `wolf_A`, `wolf_rho`, `wolf_eta` | `Wolfenstein` bounds; `WolfensteinBar.zbar_eq`, `rhoBar_bounds`, `etaBar_bounds`. | D coordinates of the same supplied CKM matrix. The rho/eta rows are barred; physical current/basis identification O. |
 | CKM phase / triangle: [e8p experimental-comparison leaf](../../tools/e8p/E8PConstants/ParticleTransfer/ExperimentalPulls.lean) | `CKM.δ` (`cornerRatio_bounds`, `cosδ_eq`, `sinδ_bounds`), `CPPhases.δ_degrees`, `TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`. | D: δ = arccos(s13/(s12 Vcb)) = 67.10°, the removal corner (`EventTransfer.removal_corner`); γ = 67.06°. P: the sector readout, input angles; the sign is the wall-naming convention (`LinkFlux.flux_swapped`). O: sector frames, and the PMNS sign relative to this naming. |
 | PMNS solar: `sin2_theta12` | `ConductionRule.lepton_rule`, `ParticleAction.Transfer.HalfTurnMixing.lepton_channels`, `HalfTurnAperture.lepton_share`. | D count 10 and equal-share arithmetic. P total jump conductance π (`solar_current_iff`). |
-| PMNS atmospheric: `sin2_theta23` | `FlavorInvariants.atmos_eq`, `PMNSGeometry.atmospheric_role_form`; `ParticleAction.Transfer.Theta23Wall.common_wall_cancels`. | P supplied strain formula. O generation-dependent current asymmetry; a common wall factor cancels. |
+| PMNS atmospheric: `sin2_theta23` | `FlavorInvariants.atmos_eq`, `PMNSGeometry.atmospheric_role_form`; `ParticleAction.Transfer.Theta23Wall.common_wall_cancels`. | D residual label inventory and opposite offsets. P oriented half-turn excess on μ. |
 | PMNS reactor: `sin2_theta13` | `FlavorInvariants.reactor_eq`, `PMNSGeometry.reactor_event_outlets`, `ConductionRule.readout_lepton_13`. | D three spatial outlets from the dressing's event law; D readout of the parallel path. P that a transfer out of the block is an event (shared with the dressing) and the sector readout. |
 | PMNS entries / J: `pmns_e11` through `pmns_e33`, `pmns_jarlskog` | `PMNS` exact unitarity; `PMNSIntervals.squared_entry_bounds`, `jarlskog_bounds`; `ReferenceFlavor.paper_on_rule`. | P angle formulas, reference-column/basis reading and CP orientation branch. O physical mass eigenstates and key/family map. |
 | Top check | ParticleConstants `TopReading.top_unread` | D: a t event has no colour owner. O: a physical top event; |Vtb| from single top and |Vtd|/|Vts| from B mixing are not E8 inputs. |

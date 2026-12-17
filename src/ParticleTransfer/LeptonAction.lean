@@ -1,3 +1,6 @@
+import ParticleConstants.LeadingMultiplicity
+import ParticleTransfer.PMNSGeometry
+import E8Constants.CarrierActions
 import ParticleTransfer.PMNSIntervals
 import ParticleAction.Transfer.Theta23Wall
 import ParticleTransfer.DressingInheritance
@@ -51,5 +54,59 @@ theorem transverse_zero (v : V) (hv : onLepton v = true)
     rw [DressingInheritance.refresh_along_own_axis v hv k.succ (Fin.succ_ne_zero k)]
     simp
   rw [h, map_zero]
+
+open E8Constants.RegulatoryLabels ParticleConstants.LeadingMultiplicity
+
+/-- With both boundary labels already held, exactly the 16 channel and
+five generator labels remain for first-order restoration without repeats.
+This identifies the residual hop workload, without assuming that its
+restoring effort is a generation strength. -/
+theorem residual_service (S : Finset Label) (hd : Disjoint S boundaryLabels) :
+    ((∀ d h, deviation (regulate (S ∪ boundaryLabels) d) h = 0) ↔
+      S = channelLabels ∪ wireLabels) ∧
+    (channelLabels ∪ wireLabels).card = PMNSGeometry.capacityBasin := by
+  have partition : (Finset.univ : Finset Label) \ boundaryLabels =
+      channelLabels ∪ wireLabels := by decide +kernel
+  refine ⟨?_, ?_⟩
+  · rw [restores_iff, ← partition]
+    constructor
+    · intro he
+      ext x
+      have hx : x ∈ S → x ∉ boundaryLabels := fun h => Finset.disjoint_left.mp hd h
+      have hy : x ∈ S ∨ x ∈ boundaryLabels :=
+        Finset.mem_union.mp (he.symm ▸ Finset.mem_univ x : x ∈ S ∪ boundaryLabels)
+      simp only [Finset.mem_sdiff, Finset.mem_univ, true_and]
+      tauto
+    · rintro rfl
+      ext x
+      simp
+  · rw [PMNSGeometry.capacityBasin_eq]
+    decide +kernel
+
+/-- Sign exchange reindexes the channels. Even an arbitrary wire
+permutation alongside it preserves total strength. An odd response
+summed over the complete label inventory therefore cancels. -/
+theorem exchange_total (f : E8Constants.CarrierActions.Packet → ℝ)
+    (g : Fin 5 → ℝ) (p : Equiv.Perm (Fin 5)) :
+    (∑ x, f (E8Constants.CarrierActions.weak x)) + (∑ j, g (p j)) =
+      (∑ x, f x) + ∑ j, g j := by
+  rw [Equiv.sum_comp E8Constants.CarrierActions.weak f, Equiv.sum_comp p g]
+
+/-- At a fixed total the offsets from equal provisioning necessarily
+have opposite signs. In units of the mean per residual label the sole
+remaining datum is the oriented excess on the muon row. -/
+theorem oriented_excess_iff (a b : ℝ) (h : 0 < a+b) :
+    let q := (a+b) / (2 * (PMNSGeometry.capacityBasin : ℝ))
+    asym a b = 2 * sineSquared 1 - 1 ↔
+      a - (a+b)/2 = Real.pi*q ∧ b - (a+b)/2 = -Real.pi*q := by
+  rw [PMNSGeometry.capacityBasin_eq]
+  dsimp only
+  rw [share_iff a b h]
+  norm_num
+  constructor
+  · intro he
+    constructor <;> linarith
+  · rintro ⟨he,_⟩
+    linarith
 
 end ParticleTransfer.LeptonAction

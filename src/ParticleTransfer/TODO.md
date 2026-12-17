@@ -13,7 +13,7 @@ by transfer and route. The Flavor readout (CKM, PMNS) and its conventions come l
 | quark phase, delta | Interference at the removal corner (`EventTransfer.removal_corner`) | arccos(s13/(s12 abs Vcb)) | derived up to its sign, gamma +0.3 sigma |
 | lepton 12, sin2 theta12 | omitted chart jump | pi/10 | conditional on whole-jump conductance |
 | lepton 13, sin2 theta13 | omitted chart promotion | 3/Z | cited readings (order is a named booking) |
-| lepton 23, sin2 theta23 | omitted chart conduction | 1/2 + pi/42 | named basin strain |
+| lepton 23, sin2 theta23 | omitted chart conduction | 1/2 + pi/42 | conditional on oriented half-turn excess |
 
 Everything else the library exports is exact algebra on these seven (`CKM.ckm`, `Wolfenstein`,
 `WolfensteinBar`, `TriangleAngles`, `TriangleGamma`; the PMNS phase uses the sum rule in
@@ -30,8 +30,7 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
   The ordered completion (jump → promotion → conduction leaves 13 bare) is a named booking, like the
   quark passage order.
 - **12.** Derive the whole jump’s total current law across the ten channels (SCOPE, Lepton 12). A single passive strip also satisfies the port law.
-- **23.** Identify the serviced channels and the source of the signed
-  basin strain in the two local strengths.
+- **23.** Derive the oriented excess of one half-turn on the μ row in units of mean strength per residual label (SCOPE, Lepton 23).
 - **Phase.** Establish selective column-two balance and the physical ordering and contrast of the quartet ports in both sectors (SCOPE).
 - **Neutral labels.** Owned by ParticleConstants TODO, "Neutrino rows" (the PMNS readout needs
   its projectors and ordering).
