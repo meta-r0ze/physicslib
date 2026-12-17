@@ -269,15 +269,19 @@ realizes β on the odd coordinate contrasts by a simple-reflection word.
 On two copies, `coherent_rest_factor` realizes a rest pulse by the sum
 cos(a) I + i sin(a) P with P the doubled lookup. These copies encode
 spin. They do not act on the spectator carrier. `RegisterPrograms`
-permits coherent sums and supplied coefficients. `RootMaintenance`
-certifies permutation words for repair, with no law for those coefficients.
+permits coherent sums. `RootMaintenance` certifies permutation words for repair.
 
-Under `FixedWalk.fixed_unique` (reversal, unit speed and leading isotropy),
-the forward and silent half-angles are t/24 and √2 t/24. For nonzero t
-a common period would force their ratio to be rational. By
-`no_common_period`, `fixed_factors_outside` and `periodic_factors_outside`,
-no finite group representation contains all those factors, even with
-an arbitrary coin. This holds at rest and on every nonempty periodic grid.
+**The rates are derived.** On the light branch saturating PM-2's
+Kinematic Ceiling, speed is one. Together with reversal and leading light
+isotropy, `FixedWalk.fixed_unique` fixes the three rates to
+(1/12, 1/12, √2/12). Thus the ordered angles at duration t are t/12,
+t/12 and √2 t/12. Symmetric half-pulses use half these angles.
+The ceiling alone bounds speed. Saturation specifies the light branch.
+For nonzero t a common period would force the silent-to-forward ratio
+to be rational. `ordered_factors_outside` takes the kinetic conditions
+directly and applies `periodic_factors_outside` at twice the duration.
+The finite-group obstruction is a consequence of the derived coefficients
+on every nonempty periodic grid, independent of the coin.
 The obstruction concerns individual factors. A whole word can cancel.
 It leaves open a representation by coherent sums for the full walk.
 

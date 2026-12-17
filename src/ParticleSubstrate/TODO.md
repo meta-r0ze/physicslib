@@ -6,7 +6,7 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 
 ## Six pillars of the automaton
 
-- Extend the carrier contrast construction from the Wilson rest factor to shifted roots and the on-site coin. Derive the coefficient and duration law and identify which discrete distinctions persist. A finite permutation word for every fixed pulse is excluded.
+- Extend the carrier contrast construction from the Wilson rest factor to shifted roots and the on-site coin. Identify the pulse duration and the discrete distinctions retained by that action.
 - Exhibit a one-refresh service assignment for ordered root and coin registrations. Derive which service performs each operation and whether the tick ends at the refresh boundary.
 - Once the architecture is selected, derive the signed transition counts and prices per tick for its six pillars.
 

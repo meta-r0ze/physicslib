@@ -595,4 +595,20 @@ theorem service_assignment {ι : Type} (R : Refresh) (time : ι ↪ ↥R.active)
   intro i
   exact R.label.injective ((h i).trans (R.label.apply_symm_apply _).symm)
 
+
+/-- The ordered full pulses have the same obstruction as the split
+half-pulses. No coefficient is supplied beyond the kinetic conditions
+of fixed_unique. Speed one is the ceiling-saturating light branch. -/
+theorem ordered_factors_outside (q : ℕ) [NeZero q] {G : Type*} [Group G] [Fintype G]
+    (ρ : G →* Matrix (Site q × Sites) (Site q × Sites) ℂ)
+    (a : Fin 3 → ℝ) (hR : a 0 = a 1) (hV : WilsonRoots.velocity a = 1)
+    (hI : GenerationIndex.DiracIsotropic a) (t : ℝ) (ht : t ≠ 0) :
+    ¬ ∀ r : AlignedRootWalk.Root, ∃ g : G, ρ g =
+      AlignedWalk.rotate (AlignedRootWalk.hop q WilsonRoots.family.link
+        WilsonRoots.family.nilpotent WilsonRoots.family.support_projector r)
+        (a (rootKind r) * t) := by
+  rw [FixedWalk.fixed_unique a hR hV hI]
+  simpa only [mul_div_cancel_right₀ t (by norm_num : (2 : ℝ) ≠ 0)] using
+    periodic_factors_outside q ρ (t * 2) (mul_ne_zero ht (by norm_num))
+
 end ParticleSubstrate.AutomatonRequirements
