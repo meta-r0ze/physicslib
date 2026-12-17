@@ -18,8 +18,6 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
 
 ## Premises to name or derive
 
-- Determine whether weak jobs can share a paid translation or require transport. Establish own-event coverage and the clock repair task in Local resource ownership (SCOPE).
-
 - Identify the observed doublet displacement on the physical record stream. Establish an open route with clean incoming records or a priced renewal step. The finite phase ring fails indefinite retained-swap restoration.
 
 - **The wall's hop amplitude in electron units.** For the mixing operator only (bridge (b)); masses
@@ -48,4 +46,3 @@ Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE li
 
 - **Normalization · strong CP and VEV** (SCOPE 65). `UnitTransferWitness` needs the two inertia certificates and the history law of `SubstrateCharge`. `VevClosure` composes factors. `StrongLedgerBounds` tests colour coupling, not CP.
 - **Inventory · carrier dictionary** (SCOPE 68). `ChannelSymmetry.class_to_vector`, `CarrierActions.same_axis_iff`, `ReferenceAxis` supply possible coordinates. Choosing two banks, a distinguished axis and which operations preserve it defines the task.
-- **Execution · table** (SCOPE 72). `TableConsequences.assignment` requires one owner per job, complete clock correction and weak own-event reach. `alternative_same_total` tests cost alone.

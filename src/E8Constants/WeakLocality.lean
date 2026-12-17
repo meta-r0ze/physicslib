@@ -16,7 +16,8 @@ ticks, and a spatial row's addresses lie at other sites, `k` steps along `μ`.
 * An event acts in one factor (`E8Action.FactorRepair`). Weak's events are internal: the weak
   action permutes internal carrier labels (`CarrierActions.weak`) and moves no site. This enters the
   proofs as the hypothesis that weak's displacements have no spatial component (`hL`; the time
-  component is absorbed into the ticks). An earlier wording justified it by reading the two `D₄` summands of
+  component is absorbed into the ticks). `WeakConfinement.involutive_lift_iff` derives it: a
+  refresh event is a root reflection at its site, an involution, and only the zero shift is. An earlier wording justified it by reading the two `D₄` summands of
   `E₈`'s gluing construction (the sublattice `D₄ ⊕ D₄` plus its glue classes) as "spacetime and
   internal", which conflicts with the two-wall reading of the summands
   (`E8Action.DomainWall`); the proofs do not use that reading. `CarrierActions.weak` flips all eight

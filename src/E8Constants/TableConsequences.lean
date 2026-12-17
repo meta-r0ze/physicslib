@@ -9,8 +9,12 @@ import E8Constants.ColourReference
 `Premises` supplies one electroweak owner for each inventory resource.
 The clock owner must cover every displacement of the doublet. Weak
 bookings must admit the site-fixed uniform repairs of `WeakReach`.
-Clock ownership and confinement follow from these tasks. The resource
-inventory and the applicability of this repair model are inputs.
+Clock ownership and confinement follow from these tasks. Each field is a
+cited reading (SCOPE, Local resource ownership): one owner per job
+(`SectorObligations.economy_single_owner`), clock cover (`weak_is_owner`), and weak reach
+(`WeakConfinement.involutive_lift_iff`; shared transport loses to hypercharge by Economy,
+`FactorRepair.weak_needs_event`, `repair_least`). The resource inventory is the separate
+Inventory row.
 
 * `assignment`: the weak set is `reqSU2` and the hypercharge set is `reqY`.
 * `weak_mixing`: `s = 43/N_sys = 1849/8295`.

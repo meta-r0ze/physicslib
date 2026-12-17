@@ -47,6 +47,24 @@ theorem lift_with_shift (d : Fin 4 → ℤ) :
       ∀ x v, F (x,v) = (x + d, CarrierActions.weak v) :=
   ⟨Equiv.prodCongr (Equiv.addRight d) CarrierActions.weak, fun _ _ => rfl⟩
 
+/-- **An involutive lift moves no site.** A refresh event is the root reflection at its job's site
+(`E8Action.RootMaintenance.event_is_root`), and a root reflection is an involution
+(`CarrierWeyl.simple_twice`; `CarrierActions.weak` is one too, `WeakLocality.weak_sq`). For the lift
+`x ↦ x + d` of `lift_with_shift`, applying it twice returns every site exactly when `d = 0`. So of
+the lifts that `lift_with_shift` allows, only the zero shift is a refresh event, and weak's own
+events have no spatial displacement: the hypothesis `hL` of `WeakLocality`. -/
+theorem involutive_lift_iff (d : Fin 4 → ℤ) : (∀ x : Fin 4 → ℤ, x + d + d = x) ↔ d = 0 := by
+  constructor
+  · intro h
+    have h0 := h 0
+    funext i
+    have := congrFun h0 i
+    simp only [Pi.add_apply, Pi.zero_apply, zero_add] at this
+    simp only [Pi.zero_apply]
+    omega
+  · rintro rfl x
+    simp
+
 /-- If the one assigned clock owner must cover every doublet
 displacement, the weak assignment follows from the off-diagonal
 displacement. This leaves the clock-to-repair identification explicit. -/

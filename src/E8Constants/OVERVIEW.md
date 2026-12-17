@@ -18,7 +18,7 @@ This library's rows:
 | 65 | Normalization · strong CP and VEV | E | `UnitTransferWitness` needs the two inertia certificates and the history law of `SubstrateCharge`. `VevClosure` composes factors. `StrongLedgerBounds` tests colour coupling, not CP. |
 | 68 | Inventory · carrier dictionary | E | `ChannelSymmetry.class_to_vector`, `CarrierActions.same_axis_iff`, `ReferenceAxis` supply possible coordinates. Choosing two banks, a distinguished axis and which operations preserve it defines the task. |
 | 69 | Inventory · representation | B | `CarrierActions.enumeration` and `type_preserved` identify the entire typed table in the two-bank chart. The job inventory is grouped with 68. |
-| 72 | Execution · table | E | `TableConsequences.assignment` requires one owner per job, complete clock correction and weak own-event reach. `alternative_same_total` tests cost alone. |
+| 72 | Execution · table | A | Reduced to cited readings (SCOPE, Local resource ownership): one owner (`SectorObligations.economy_single_owner`), clock cover (`weak_is_owner`, `RequirementRows.axis_symmetry_kept`), site-fixed weak events (`WeakConfinement.involutive_lift_iff` with `RootMaintenance.event_is_root`), and no riding on shared transport (`FactorRepair.weak_needs_event`, `repair_least`, Economy). `alternative_same_total` tests cost alone. |
 | 78 | Units · unsuppressed link | D | `ScaleConsistency.closure_exact` changes units. Setting y=1 does not exhibit a populated mode. |
 
 Other libraries:
