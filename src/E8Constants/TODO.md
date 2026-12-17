@@ -12,10 +12,6 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
 - **Hadronic `Delta alpha`** (about `0.028`): needs the hadron spectral function ([HadronTransitions TODO, Channels and probes](../HadronTransitions/TODO.md#channels-and-probes); the method gives `0.0282` with data pole residues, `tools/hadron_spectral_test.py`; the vector residues are the missing PM input).
 - **The remainder** (about `+0.009`): vertex, box, Higgs and subleading top terms.
 
-## Inventory
-
-- Identify which persistent register requires the two banks, colour-preserving reference, and the full `GaugeLedgers` inventory. Triality and enumeration determine the representation once that task is fixed.
-
 ## Premises to name or derive
 
 - Identify the observed doublet displacement on the physical record stream. Establish an open route with clean incoming records or a priced renewal step. The finite phase ring fails indefinite retained-swap restoration.
@@ -45,4 +41,3 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
 Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE lines at `97c61b17`).
 
 - **Normalization · strong CP and VEV** (SCOPE 65). `UnitTransferWitness` needs the two inertia certificates and the history law of `SubstrateCharge`. `VevClosure` composes factors. `StrongLedgerBounds` tests colour coupling, not CP.
-- **Inventory · carrier dictionary** (SCOPE 68). `ChannelSymmetry.class_to_vector`, `CarrierActions.same_axis_iff`, `ReferenceAxis` supply possible coordinates. Choosing two banks, a distinguished axis and which operations preserve it defines the task.
