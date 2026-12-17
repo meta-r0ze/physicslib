@@ -237,4 +237,44 @@ theorem ordered_count (C : VectorChart o) :
       Fintype.card_fin,Fintype.card_coe,C.residual,order_complete.1]
     decide
 
+
+/-- Bare ChannelSymmetry.gen 9 swaps sectors with the carrier
+unchanged. Requiring the same direction label under this swap is
+equivalent to agreeing on the vector stream, since there are only
+two directions. The aligned clock group preserves each sector. -/
+theorem swap_test (name : Fin 2 → Equiv.Perm (Fin 2)) :
+    (∀ i, name 0 i = name 1 i) ↔ name 0 0 = name 1 0 := by
+  refine ⟨fun h => h 0, fun h i => ?_⟩
+  by_cases hi : i = 0
+  · exact hi.symm ▸ h
+  · have a := (name 0).injective.ne hi
+    have b := (name 1).injective.ne hi
+    omega
+
+/-- Normalize sector A's vector direction to zero. The two relative
+conventions both exist. Only the first preserves the label under the
+bare sector swap. -/
+theorem both_names :
+    ∀ b : Fin 2, ∃ name : Fin 2 → Equiv.Perm (Fin 2),
+      name 0 0 = 0 ∧ name 1 0 = b := by
+  intro b
+  exact ⟨fun s => if s = 0 then Equiv.refl _ else Equiv.swap 0 b,
+    rfl,by simp⟩
+
+/-- No second debit for a pilot. An admissible count leaves three
+services in total, distributed according to the relative convention.
+The coin is forced to side one only in the shared convention. -/
+theorem directional_residue (C : VectorChart o) (name : Fin 2 → Equiv.Perm (Fin 2))
+    (ha : name 0 0 = 0) (coin : Fin 2) :
+    let used := fun d : Fin 2 => 12 +
+      (C.axisBooking.filter fun x => name x.1 x.2.1 = d).card +
+      (if coin = d then 1 else 0)
+    (∀ d, used d ≤ 16) ↔
+      (name 1 0 = 0 ∧ coin = 1 ∧ 16 - used 0 = 0 ∧ 16 - used 1 = 3) ∨
+      (name 1 0 = 1 ∧ ∀ d, 16 - used d = if coin = d then 1 else 2) := by
+  dsimp only
+  simp_rw [axis_traffic,ha]
+  generalize name 1 0 = b
+  fin_cases b <;> fin_cases coin <;> decide
+
 end ParticleSubstrate.TollBooking

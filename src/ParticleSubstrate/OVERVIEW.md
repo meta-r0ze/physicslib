@@ -241,13 +241,24 @@ silent pair, so any invariant weight agrees on the two members
 `coin_freedom` establishes equal counts for all allowed coin positions,
 without asserting that the clock group acts transitively on them.
 
-Assume distinct registrations, separate axis visits and a single coin.
-The support below uses `VectorChart.least_hop_support` for both signs.
+**One relative direction bit.** Paper I §5 assigns input and output
+locally. Only sector A carries the effective time axis. The coordinate
+roots (`D4Gauge`) and the sector decomposition do not orient sector B's
+local zero with respect to A's. The bare `ChannelSymmetry.gen 9` swaps
+sectors without changing the carrier. Requiring it to preserve the traffic
+label forces shared naming (`swap_test`). After clock selection,
+`ClockSymmetry.fullGroup` preserves each sector. It imposes no such
+comparison. The parity action in `WallExchange` also changes momentum
+and is not a relabelling of these service indices.
 
-| Direction convention | Axis visits | Room after 12 roots per side | Consequence |
-|---|---|---|---|
-| Shared local numbering | 4 / 0 | 0 / 4 | Vector is local class address zero in both sectors. The twelve unbooked vector addresses are exhausted. The coin can use any one of the sixteen opposite addresses, leaving three there after the roots. |
-| Opposite sector naming | 2 / 2 | 2 / 2 | Even granting a separate tone on each side, one coin leaves one unused address opposite it. A coin per direction counts 26 walk occurrences. |
+Fix A's vector direction as zero. Both choices exist (`both_names`).
+With the four signed axis visits of `VectorChart.least_hop_support`,
+`directional_residue` gives the following exhaustive counts.
+
+| Naming | Roots | Axis | Coin | Unassigned |
+|---|---|---|---|---|
+| Shared | 12 + 12 | 4 + 0 | side 1 | 0 + 3 |
+| Opposite | 12 + 12 | 2 + 2 | either | 1 on coin side, 2 opposite |
 
 **Pilot and cell.** Paper V §4 locks one vacancy per 16-channel packet
 under its synchronization reading. Paper III §4B counts that flux reference
