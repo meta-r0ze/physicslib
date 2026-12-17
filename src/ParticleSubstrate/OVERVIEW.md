@@ -211,15 +211,29 @@ components are occupied the rotating phase is relative.
 
 | Requirement | Pillar | Invariant and elimination | Remaining choice |
 | --- | --- | --- | --- |
-| Causality | Toll | `serial_iff` gives 24 ordered or 48 symmetric root occurrences plus one separate coin. In one refresh these leave 18 addresses or overrun by six. | Which occurrences pay separately, whether the coin is fused and the tick deadline |
-| Causality | Governor | `ordered_depth` forces 49 slots for a strict chain. With only a central coin barrier, `barrier_width` gives a sharp minimum of two address lanes in one refresh. | The coin shares spin indices with the hops. No parallel product or one-refresh deadline follows from orthogonal exchange. |
+| Causality | Toll | `serial_iff` gives 24 ordered or 48 symmetric root occurrences plus one separate coin. In one refresh these leave 18 addresses or overrun by six. | Does one occurrence including the coin constitute one active service in this refresh? |
+| Causality | Governor | `serial_candidates` forces one distinguishable payload per slot regardless of lane labels. | This bounds distinct registrations, leaving internal operations within a service unspecified. |
 | Conservation | Map | `same_orbit_iff`, `map_bound` and `direction_iff` give three orbit tags and a minimum of 12 reusable auxiliary labels for a lossless direction code (fibres 6/6/12). | Distinguish a directional input from a coherent sum. No extra history register follows. |
 | Conservation | Protocol | `protocol` proves bijectivity by the adjoint and commutation with every generation projector on even tori. A merging update fails injectivity. | The ordered product is reversible too. Requiring the same word at negative time adds ordered_reverse_iff. |
 | Finiteness | Capacity | N = 32 service addresses. `service_bits` gives exactly five bits per address. `address_bits` distinguishes spin labels from directions. | Which discrete records form a closed alphabet under the update? |
 | Finiteness | Margin | `service_return` specializes `bounded_return` to a permutation of addresses, giving period ≤ N for each address. | This is a recurrence bound. Paper I’s embedding load counts intrinsic information and two coordinate locations. A separate walk resolution floor needs its own retained state. |
 
-`serial_iff` is the canonical serialization count (25 ordered, 49 symmetric with the coin);
-it replaces the retired 48-factor serial-slot lemmas.
+**Time alone identifies the payload.** Paper I §4 counts independent orthogonal
+payload states. The timeline projection must be injective even after discarding
+lane labels. Thus `barrier_width` describes a relaxation excluded for distinct
+payloads. With one registration per occurrence and a one-refresh deadline,
+`serial_iff` and `serial_candidates` leave only the ordered candidate among
+these two words. Its minimum serial workload is 25 slots, one payload per
+slot. Paper I's temporal container is still Δ.
+
+Paper I §5 (Relational Time) makes the distinction testable. An inert interval
+has no transition. All 32 active slots already have labels. By `service_budget`
+25 occurrences fit as a subset of these services, leaving seven for other
+work. They cannot fit as 25 additional states even using all 43 slots.
+`service_assignment` recovers the unique service for each proposed active
+time. Prove that each service performs its assigned operation. A matrix
+factorization alone supplies no such booking (`RestSchedule`).
+
 `both_words` shows why reversibility alone cannot select the shorter word.
 At rest `SpinRootFamily.wall_rest_coin` reduces both half-passes to the
 same rotation A. `fuse_iff` shows that moving the coin to the end gives
@@ -227,8 +241,8 @@ the same product exactly when it commutes with A. Identity passes this test.
 `slice_blocks_fusion` supplies a unitary counterexample at a quarter turn.
 Thus Economy can prefer 25 over 49 equal-price occurrences only for an
 equivalent task. Even agreement at rest leaves nonzero momentum to check.
-Two lanes are a minimum for addresses under the external deadline.
-Neither concurrency nor that deadline follows from the channel count.
+The one-refresh condition compares candidate words. It does not prove
+that the ordered update implements the existing symmetric product.
 
 **Where the coin acts.** `SplitUpdate.onsite` and `SpinRootFamily.walk`
 apply identity on positions and Q on spin and wall. In the typed lift

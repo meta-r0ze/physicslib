@@ -12,10 +12,9 @@ import PersistenceMechanics.Requirements
 /-!
 # What the aligned walk forces
 
-Paper I §4 serializes distinguishable addresses. Applying the same test
-to a list of matrix factors requires a separate address per occurrence.
-A slot and a lane distinguish addresses, without asserting that factors
-on different lanes can execute together.
+Paper I §4 serializes orthogonal payload states by time alone.
+Applying that test to matrix factors requires that their occurrences
+are separately registered. Lane labels cannot repair temporal aliasing.
 -/
 noncomputable section
 namespace ParticleSubstrate.AutomatonRequirements
@@ -40,9 +39,10 @@ theorem ordered_depth {slots : ℕ}
     (h : StrictMono time) : 49 ≤ slots :=
   (serial_iff slots).2.mp ⟨⟨time,h.injective⟩⟩
 
-/-- Governor as a width bound, with the coin isolated between passes.
+/-- Relaxed address count only, with the coin isolated between passes.
 Each pass has 24 occurrences. Independent lane labels allow two per
-slot in the address count. This is no commutation theorem. -/
+slot in the address count. This relaxation fails serial_candidates
+for distinct payloads and proves no commutation theorem. -/
 theorem barrier_width (lanes : ℕ) :
     (∃ left right : ℕ, left + 1 + right ≤ Delta ∧
       Nonempty (Fin order.length ↪ Fin left × Fin lanes) ∧
@@ -554,5 +554,45 @@ theorem periodic_factors_outside (q : ℕ) [NeZero q] {G : Type*} [Group G] [Fin
     simpa [LocalUnitary.rotation,hz,-Complex.ofReal_cos] using congrArg Complex.re hi
   change LocalUnitary.rotation beta8 b = 1
   simp [LocalUnitary.rotation,hc,hz]
+
+
+/-- Paper I §4 projects onto time alone. Auxiliary lane labels cannot
+separate two payloads at one time. If occurrences are those payloads,
+only the ordered candidate fits in one refresh, even with extra lanes. -/
+theorem serial_candidates (lanes : ℕ) [NeZero lanes] :
+    (∃ f : Fin (order.length + 1) → Fin Delta × Fin lanes,
+      Function.Injective (fun i => (f i).1)) ∧
+    ¬ ∃ f : Fin ((order ++ order.reverse).length + 1) → Fin Delta × Fin lanes,
+      Function.Injective (fun i => (f i).1) := by
+  obtain ⟨e⟩ := (serial_iff Delta).1.mpr (by rw [Delta_eq]; decide)
+  refine ⟨⟨fun i => (e i,0), e.injective⟩, ?_⟩
+  rintro ⟨f,h⟩
+  have := (serial_iff Delta).2.mp ⟨⟨_,h⟩⟩
+  rw [Delta_eq] at this
+  omega
+
+/-- Every active slot already names exactly one service. A separate
+registration per ordered occurrence can use distinct active addresses
+only by booking existing services. There is room for an injection but
+no room for a disjoint additional payload, even using the idle slots. -/
+theorem service_budget (R : Refresh) :
+    Nonempty (Fin (order.length + 1) ↪ ↥R.active) ∧
+    R.active.card - (order.length + 1) = 7 ∧
+    ¬ Nonempty ((Service ⊕ Fin (order.length + 1)) ↪ Fin Delta) := by
+  rw [Function.Embedding.nonempty_iff_card_le, Fintype.card_coe,
+    Function.Embedding.nonempty_iff_card_le, Fintype.card_sum, service_card,
+    Channels.channel_total, (refresh_counts R).1, order_complete.1, Delta_eq]
+  simp
+
+/-- A time-only serial assignment to active slots is equivalently
+an injective service assignment. The schedule supplies the unique
+owner of each proposed slot, not the operation performed there. -/
+theorem service_assignment {ι : Type} (R : Refresh) (time : ι ↪ ↥R.active) :
+    ∃! owner : ι ↪ Service, ∀ i, R.label (owner i) = time i := by
+  refine ⟨time.trans R.label.symm.toEmbedding, fun i => R.label.apply_symm_apply _, ?_⟩
+  intro owner h
+  apply Function.Embedding.ext
+  intro i
+  exact R.label.injective ((h i).trans (R.label.apply_symm_apply _).symm)
 
 end ParticleSubstrate.AutomatonRequirements
