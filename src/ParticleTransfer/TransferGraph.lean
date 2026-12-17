@@ -48,11 +48,11 @@ check that action. They specify no spinor-class maintenance primitive or slot.
 `ParticleAction.Transfer.RefreshLabel.refresh_not_label_change` separates that sign reversal from a
 single-wall label shift: refresh preserves the generation label. The stationary
 reference wall therefore fixes neither a hop's first primitive nor its slot.
-`SubstrateSchedule.Service` labels channel opportunities, and its reference
-booking is free. An admitted joint execution must identify the class-2 first
-primitive with reference maintenance on the same carrier, wall and slot, and
-realize the class-1 path as one node entry followed by one exit. This missing
-fact is tracked in SCOPE, "Reference promotion service" (ParticleTransfer TODO), rather than assumed by a new theorem.
+`SubstrateSchedule.Service` labels channel opportunities, and the reference
+booking consists of the signed lepton-axis vectors in both banks. The
+class-2 route label does not name any particular return service. Full
+credit needs a feasible return doing the signed comparisons at the booked
+slots (SCOPE, "Signed promotion return", ParticleTransfer TODO).
 
 **Which label states each joins.** `mode_ends`: the in-cycle change joins label states `1` and `2`, the
 promotion `0` and `1`, the other-wall change `0` and `2`; label state `0` is the label-`v` label state, the one whose

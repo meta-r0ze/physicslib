@@ -1,3 +1,4 @@
+import ParticleTransfer.TransferGraph
 import ParticleSubstrate.SubstrateSchedule
 import ParticleTransfer.CKM
 import E8Substrate.E8Values
@@ -31,8 +32,8 @@ capacity promotion moves capacity, an envelope; a coordinate jump moves a point,
 its other-wall path has no owner on the far side, so no saving and a boundary to cross (`|V_ub|`).
 The one leg is the node-boundary crossing count (`ParticleAction.NodeBoundary.legs`: the reference-
 wall change has one leg); the jump's two legs are the class vertex's degree
-(`LinkKronComparison.two_leg_from_incidence`). Open: the ParticleSubstrate reading that the node's interior is the
-reference's wall side, and why the aperture is one cell wide.
+(`LinkKronComparison.two_leg_from_incidence`). The coupled side follows from NodeBoundary.startsInside_iff_couples.
+One-cell feasibility with the same signed endpoint jobs remains the input to selected_return.
 -/
 
 noncomputable section
@@ -112,5 +113,62 @@ theorem refresh_credit_iff {o : Choice} (C : VectorChart o)
   rw [full_credit_iff path C.axisBooking hn]
   exact ⟨fun h => Finset.eq_of_subset_of_card_le h (by rw [C.axis_card, hn]),
     fun h => h.le⟩
+
+open E8Constants.CarrierRepresentation
+
+/-- Promotion starts on the coupled wall. Its one crossing counts
+changes of side, not changes of service class. Every raw class-2 key
+misses the vector booking, including on the coupled wall. On the chart
+omitting 2 there are no such services in the first place. -/
+theorem promotion_keys {o : Choice} (C : VectorChart o) :
+    ParticleAction.NodeBoundary.path 2 = [true, true, false] ∧
+    ParticleAction.NodeBoundary.legs 2 = 1 ∧
+    ∀ j ∈ C.axisBooking, serviceClass o j = 0 := by
+  refine ⟨by decide, ParticleAction.NodeBoundary.legs_values.2.1, ?_⟩
+  intro j hj
+  obtain ⟨⟨s,v⟩,_,rfl⟩ := Finset.mem_image.mp hj
+  exact C.vectorClass s (C.code s v)
+
+/-- At D jobs the test for credit is exactly both signed comparisons
+on both banks. The key includes the carrier and the refresh address.
+An off-axis vector or a different slot fails this test. -/
+theorem signed_credit_iff {o : Choice} (C : VectorChart o)
+    (jobs : Booking) (hn : jobs.card = D) :
+    geometricIndex - Real.pi * ((jobs ∩ C.axisBooking).card : ℝ) =
+      geometricIndex - Real.pi * (D : ℝ) ↔
+    ∀ b : Bool, ∃ v : V, onLepton v = true ∧ positive v = b ∧
+      ∀ s, C.key (s,v) ∈ jobs := by
+  rw [refresh_credit_iff C jobs hn]
+  constructor
+  · rintro rfl
+    exact C.least_hop_support.1
+  · intro h
+    exact (Finset.eq_of_subset_of_card_le (C.least_hop_support.2 h)
+      (by rw [C.axis_card, hn])).symm
+
+/-- The only feasibility witness needed for joint selection is a
+one-cell implementation doing the two signed comparisons in place.
+It need not be the selected implementation. Selection compares
+recurring action with that witness at the same task. -/
+theorem selected_return {o : Choice} (C : VectorChart o)
+    (fits : ℕ → Booking → Prop) (cost : ℕ → ℕ → ℝ)
+    (hw : ∀ k, StrictMono (fun m => cost m k)) (hp : StrictMono (cost 1))
+    (n : ℕ) (jobs : Booking) (hn : 0 < n) (hj : jobs.card = D)
+    (witness : ∃ B : Booking, fits 1 B ∧ B.card = D ∧
+      ∀ b : Bool, ∃ v : V, onLepton v = true ∧ positive v = b ∧ ∀ s, C.key (s,v) ∈ B)
+    (least : ∀ m B, fits m B → cost n (jobs \ C.axisBooking).card ≤
+      cost m (B \ C.axisBooking).card) :
+    n = 1 ∧ jobs = C.axisBooking ∧
+      envelope n / (geometricIndex - Real.pi * ((jobs ∩ C.axisBooking).card : ℝ)) =
+        CKM.vcb := by
+  obtain ⟨B, hB, hc, hs⟩ := witness
+  have hpaid := (signed_credit_iff C B hc).mpr hs
+  have eq := (refresh_credit_iff C B hc).mp hpaid
+  have hm := least 1 B hB
+  rw [eq, Finset.sdiff_self, Finset.card_empty] at hm
+  obtain ⟨width, sub⟩ := least_envelope jobs C.axisBooking n hn cost hw hp hm
+  have credit := (full_credit_iff jobs C.axisBooking hj).mpr sub
+  refine ⟨width, (refresh_credit_iff C jobs hj).mp credit, ?_⟩
+  rw [width, Nat.cast_one, credit, vcb_eq]
 
 end ParticleTransfer.PromotionPath

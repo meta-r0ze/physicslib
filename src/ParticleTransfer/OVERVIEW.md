@@ -50,7 +50,7 @@ contributing 1. The last column gives the status within this conditional model.
 |---|---|---|---|---|
 | us | +1 | C then J stay | aH | filtered aperture |
 | cd | −1 | reverse C or reverse J then P | −aB − Abju | interference |
-| cb | +1 | J stay then P | Hb | promotion readout |
+| cb | +1 | J stay then P | Hb | conditional on signed promotion return |
 | ts | −1 | reverse P or C then reverse J | −Ab − aBju | interference |
 | ub | −1 | J alone | jū | bare series path |
 | td | +1 | reverse C then reverse P or reverse J | ab − ABju | interference |
@@ -123,12 +123,6 @@ reads the same class-1 eight alongside six unbooked vectors for quarks or two bo
 vectors for leptons. Equal sharing gives π/14 and π/10. Only the first channel set
 is the residual per sector. The lepton share still needs a whole-jump interpretation.
 
-**Service identity.** `PromotionPath.refresh_credit_iff` strengthens the coverage test
-for D distinct keys. Full credit holds exactly when the path equals the axis booking.
-Under Signed endpoint service, `VectorChart.least_hop_support` gives the maintenance
-keys. Promotion must still use those same local comparisons in those same slots. The Selection Principle applies
-to recurring costs once the shared return is feasible. It cannot identify two jobs.
-
 **Clock orientation.** Holding the same odd refresh, successor and booking fixed,
 `ReferenceFlavor.reverse_branch` still allows conjugating either phase. The booking
 and class counts do not depend on phase. A rule coupling the directed successor to
@@ -136,7 +130,7 @@ a signed quartet comparison is missing.
 
 **Conduction.** The Particle colour screen agrees with the axis test for every signed matter label. With Minimal coherent closure (SCOPE), the least count is one for leptons and two for quarks. Composing local amplitudes gives squared moduli G and G² respectively, without recording alternatives. This proves the readout distinction conditionally and leaves the common channel share separate.
 
-**Promotion coverage.** `PromotionPath.full_credit_iff` gives the full Dπ saving exactly when every path service belongs to the paid set. Equal counts can hide disjoint services. Under Reference promotion service (SCOPE), `least_envelope` forces width one and full coverage together. This supplies the envelope for `(π+χ)/(Z−Dπ)` and leaves the output booking separate.
+**Promotion coverage.** `promotion_keys` reads class 2 from inside the coupled wall through one crossing. The booked vectors have class 0. The route class cannot itself be the return service label. `RecordLabels.lepton_channels`, `booking_iff_unique` and `channel_visit_iff` identify channels 13–16. `ClockSites.gauge_stream_repair` and `scheduled_repairs` swap the reference on every such arrival. `RecordSupply.run_preserves` preserves a supplied payload property without identifying the promotion payload. For D distinct jobs, any missing signed endpoint on either bank loses credit (`signed_credit_iff`). No actual missing endpoint can be named from the wall path alone. Given one feasible in-place return, PM Selection with increasing costs forces width one, exactly the booked keys and the local ratio (π+χ)/(Z−Dπ) by `selected_return`. Output booking remains separate.
 
 **Jump boundary.** `VubSeriesPath.through_current` eliminates both internal potentials. The current is 1/(2Z+πw), so unit width is necessary and sufficient for the existing jump value. `least_strip` selects one cell under the Jump strip premise in SCOPE. Counting two legs alone leaves both width and possible bypasses unresolved.
 
@@ -326,7 +320,7 @@ names/provenance live in [Catalog.lean](../../tools/e8p/E8PConstants/Catalog.lea
 | Topic / e8p rows or diagnostic leaves | D result | P inputs and O physical link |
 | --- | --- | --- |
 | Cabibbo: `cabibbo`, `vud`; Vus tests in `FlavorPulls` | `CKM.ckm_unitary`, `CKM.ckm_eq_product`, `CKM.ckm_product_unitary`, `FlavorInvariants.s12_eq`; `ParticleAction.Transfer.HalfTurnMixing.quark_channels` counts 14; `HalfTurnAperture.in_cycle_share`. D: the event is the ordered product of three single-class unitaries, acting class 0, then 1, then 2. | D pi/14 from Closure (cited) and PM-4 interface-limited conduction (cited). P amplitude reading for quarks. O native event amplitude, physical basis and any U = I comparison. |
-| Node entries: `ckm_s13`, `ckm_s23`, `ckm_vcb` | `VubSeriesPath.vub_is_path`, `KronSeries.vub_is_kron`; `PromotionPath.vcb_eq` (a one-cell envelope over one leg with the covering `πD` saved, `covering_saved`; a lead); `TransferAmplitude` checks candidate path ratios. | D path admittance; `ConductionRule.readout_quark_13` reads it as the amplitude (P sector readout). P Vcb formula; O asymmetric node-edge readout and completed event. |
+| Node entries: `ckm_s13`, `ckm_s23`, `ckm_vcb` | `VubSeriesPath.vub_is_path`, `KronSeries.vub_is_kron`; `PromotionPath.vcb_eq` (a one-cell envelope over one leg with the covering `πD` saved, `covering_saved`; a lead); `TransferAmplitude` checks candidate path ratios. | D path admittance; `ConductionRule.readout_quark_13` reads it as the amplitude (P sector readout). P signed promotion return (`selected_return`) for Vcb; O asymmetric node-edge readout and completed event. |
 | CKM J: `jarlskog` | `CKM.jarlskog_ckm`, `pm_jarlskog_matrix`; `Downstream.pmJ_pos`. | P four CKM formula inputs. A nonzero J of the supplied matrix is not a derived native CP source. |
 | Separate geometric J: `jarlskog_geo` | `CKM.pm3J_bounds`, `papers_disagree`; `JarlskogReview.ratio_window`. | P separate geometric proposal. It differs from the matrix invariant; these are not two equal definitions of physical J. |
 | Wolfenstein: `wolf_lambda`, `wolf_A`, `wolf_rho`, `wolf_eta` | `Wolfenstein` bounds; `WolfensteinBar.zbar_eq`, `rhoBar_bounds`, `etaBar_bounds`. | D coordinates of the same supplied CKM matrix. The rho/eta rows are barred; physical current/basis identification O. |

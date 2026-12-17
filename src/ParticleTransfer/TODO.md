@@ -8,7 +8,7 @@ by transfer and route. The Flavor readout (CKM, PMNS) and its conventions come l
 | Entry | Route (quarks: active chart) | Form | Status |
 |---|---|---|---|
 | quark 12, abs Vus | Conduction: in-cycle share over 14 channels | pi/14 | cited readings (Closure; interface-limited conduction, `HalfTurnAperture`), +0.2 sigma |
-| quark 23, abs Vcb | Promotion: one-cell envelope over a leg with the covering saved (`PromotionPath`) | (pi + chi)/(Z - D pi) | conditional on Reference promotion service (SCOPE), +0.2 sigma |
+| quark 23, abs Vcb | Promotion: one-cell envelope over a leg with the covering saved (`PromotionPath`) | (pi + chi)/(Z - D pi) | conditional on Signed promotion return (SCOPE), +0.2 sigma |
 | quark 13, abs Vub | Jump: two node legs and the boundary in series | 1/(2Z + pi) | Jump strip reduced to cited readings (SCOPE), -1.1 sigma |
 | quark phase, delta | Interference at the removal corner (`EventTransfer.removal_corner`) | arccos(s13/(s12 abs Vcb)) | derived up to its sign, gamma +0.3 sigma |
 | lepton 12, sin2 theta12 | omitted chart jump | pi/10 | named whole-jump share |
@@ -24,8 +24,7 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 - **Promotion read locally or at the output.** `CKM.ckm` sets b = p/H; a local reading gives
   V_cb = Hp (H = c13, a 10⁻⁵ effect). Named booking premise; settle only if a value needs it.
 
-- **Promotion service identity.** Establish that the one-cell return reuses the four axis
-  jobs on the same refresh (SCOPE). Test whether both signed wall comparisons do the required work.
+- **Promotion service identity.** Exhibit one feasible one-cell return whose payload work is exactly the two signed comparisons on both banks (SCOPE, Signed promotion return).
 
 ## Conduction (quark 12)
 
