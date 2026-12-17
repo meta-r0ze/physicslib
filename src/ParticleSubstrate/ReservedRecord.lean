@@ -1,3 +1,6 @@
+import E8Constants.ReferenceAnchor
+import E8Action.Machine.CoherentRecordRestoration
+import ParticleSubstrate.RefreshCost
 import E8Constants.SectorObligations
 import E8Substrate.ClockScale
 import E8Constants.BudgetReadout
@@ -8,7 +11,7 @@ import PersistenceMechanics.PillarNecessity
 import PersistenceMechanics.MinimumMargin
 
 /-!
-# A common reserved record sampled once per refresh
+# A conditional repair model sampled once per refresh
 
 This is a conditional steady execution. The position is the restored
 doublet displacement, the scalar record is the pre-repair error envelope.
@@ -204,5 +207,60 @@ under another outward disturbance. This says nothing about which
 wall visits are needed to implement that correction. -/
 theorem missed_at_saturation : a.R < a.R + a.W :=
   lt_add_of_pos_right _ a.disturbance
+
+open Matrix E8Action.ConcreteFermion E8Substrate.ClockScale
+  ReferenceDirections.DoubletChart RefreshCost
+
+/-- A charged displacement on the occupied serial ray cannot be
+repaired by waiting, even for a whole refresh. Any fixed linear live
+readout sees the same common phase. CoherentBudget.exact instead
+uses a prepared second copy and exports the input. This obstruction
+allows displaced inputs to leave the ray or couple to other records. -/
+theorem occupied_error_persists (m : ℝ) (v : Sites → ℂ)
+    (hv : serialTick m 0 recordTick.electronUnits *ᵥ v =
+      Complex.exp (((-recordTick.electronUnits : ℝ) : ℂ) * Complex.I) • v)
+    (live : (Sites → ℂ) →ₗ[ℂ] Doublet)
+    (d : ReferenceDirections.RepairDisplacement) (hd : d.2 ≠ 0)
+    (hin : live v = input d) (t : ℕ) :
+    let step := fun w => serialTick m 0 recordTick.electronUnits *ᵥ w
+    ReferenceDirections.DoubletChart.displacement (live (step^[t] v)) ≠ 0 := by
+  intro step
+  let z := Complex.exp (((-recordTick.electronUnits : ℝ) : ℂ) * Complex.I)
+  have hz : z ≠ 0 := Complex.exp_ne_zero _
+  have ht : step^[t] v = z ^ t • v := by
+    induction t with
+    | zero => simp
+    | succ n ih =>
+      rw [Function.iterate_succ_apply', ih]
+      change serialTick m 0 recordTick.electronUnits *ᵥ _ = _
+      rw [Matrix.mulVec_smul, hv, smul_smul, pow_succ]
+  rw [ht, map_smul, hin]
+  intro h
+  have h₂ := congrArg Prod.snd h
+  simp [ReferenceDirections.DoubletChart.displacement, input, tangent, referenceDoublet,
+    hz, hd, Complex.I_ne_zero] at h₂
+
+/-- The two right labels cannot by themselves be a second weak
+doublet. A copy respecting even the sign exchange would have to
+encode the two left labels identically. GaugeWalkBudget.repair_covariant
+uses two copies with the same action instead. -/
+theorem no_right_copy (f : Fin 2 → Fin 2)
+    (equivariant : ∀ s, PacketGaugeActions.flipWeak (.inr (.inr (.inr (f s)))) =
+      .inr (.inr (.inr (f s.rev)))) : ¬ Function.Injective f := by
+  intro hi
+  have h : f 0 = f (0 : Fin 2).rev := by
+    simpa [PacketGaugeActions.flipWeak] using equivariant 0
+  exact (by decide : (0 : Fin 2) ≠ (0 : Fin 2).rev) (hi h)
+
+/-- A sterile complex amplitude alone cannot retain the three real
+directions cleared by an exact linear reset. This bound counts
+independent memory directions, not visits. -/
+theorem single_tone_insufficient
+    (T : (ReferenceDirections.RepairDisplacement × ℂ) →ₗ[ℝ]
+      (ReferenceDirections.RepairDisplacement × ℂ))
+    (hT : Function.Injective T) (reset : ∀ x, (T (x,0)).1 = 0) : False := by
+  have h := E8Action.CoherentRecordRestoration.record_dimension_bound T hT reset
+  rw [ReferenceDirections.displacement_dim, Complex.finrank_real_complex] at h
+  omega
 
 end ParticleSubstrate.ReservedRecord
