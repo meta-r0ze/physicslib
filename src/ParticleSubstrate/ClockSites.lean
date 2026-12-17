@@ -1,3 +1,5 @@
+import E8Constants.GaugeWalkBudget
+import E8Constants.CoherentBudget
 import E8Action.Machine.HomogeneousRouting
 import E8Constants.General.ReferenceCapacity
 import ParticleSubstrate.ClockTickWeights
@@ -122,5 +124,56 @@ theorem lattice_receiver_supply (z f : V) (hf : clockReading f = 1)
   constructor
   · simpa using arrivals_are_lattice_steps field z f (-f) hf (by rw [clockReading_neg,hf])
   · exact E8Action.RecordSupply.lattice_forever f hn z (field ∘ site) r (fun x => clean (site x))
+
+open Matrix E8Action NativeReferenceBackground E8Constants
+  ReferenceDirections.DoubletChart GaugeWalkBudget
+
+/-- The two inputs of the gauge repair are the two arrivals at z.
+Prepare only the backward component from the stationary native field
+in the reference chart. The forward stream may carry any doublets.
+After initialization the dynamics is on the open lattice, with one
+coupling site. No permanent local copy or reinitialization is used.
+The finite phase projection alone would return the exported error. -/
+theorem gauge_stream_repair (z f : V) (hf : clockReading f = 1) (live : V → Doublet) :
+    let bg : NativeCarrierState.Config (Fin 43) ℂ := referenceField referenceDoublet
+    let init := fun x : V => (live x, fun i => (readPair bg i (site x)).2)
+    let e := Equiv.addRight f
+    NativeCarrierState.tick 0 (finRotate 43) bg = bg ∧
+    ∀ t : ℕ,
+      let before := RecordSupply.run z e t init
+      let after := RecordSupply.run z e (t+1) init z
+      let incoming := (before (e⁻¹ z)).1
+      let record := (before (e z)).2
+      let output := run (GaugeRecordEmbedding.embedding *ᵥ packet incoming record)
+      record = referenceDoublet ∧
+      output = GaugeRecordEmbedding.embedding *ᵥ packet after.1 after.2 ∧
+      liveOf output = referenceDoublet ∧ observe output = 0 ∧
+      after = (referenceDoublet, incoming) := by
+  intro bg init e
+  have labels (x : Fin 43) (i : Fin 2) :
+      bg (x, ActualRootRepair.label (.inl i)) = referenceDoublet i ∧
+      bg (x, ActualRootRepair.label (.inr i)) = referenceDoublet i := by
+    simp only [bg, referenceField, RootCarrierWalk.field, ActualRootRepair.pack,
+      ActualRootRepair.encoded_coordinate, Sum.elim_inl, Sum.elim_inr, and_self]
+  refine ⟨(stationary_iff 0 (finRotate 43) (ring_connected 42) bg).mpr
+    ⟨referenceDoublet, labels⟩, ?_⟩
+  have clean (x : V) : (init x).2 = referenceDoublet :=
+    funext fun i => (labels (site x) i).2
+  have hn : f ≠ 0 := by
+    intro h
+    rw [h, clockReading_zero] at hf
+    exact (by decide : (0 : ZMod 43) ≠ 1) hf
+  intro t before after incoming record output
+  have restored : after.1 = referenceDoublet :=
+    RecordSupply.lattice_forever f hn z init referenceDoublet clean (t+1) (by omega)
+  have hr : record = referenceDoublet := by
+    simpa only [after, RecordSupply.run_succ, RecordSupply.step, if_true] using restored
+  have pair : after = (referenceDoublet, incoming) :=
+    Prod.ext restored (RecordSupply.disturbance_exported z e init t)
+  have out : output = GaugeRecordEmbedding.embedding *ᵥ packet referenceDoublet incoming := by
+    rw [show output = _ from run_embedded incoming record, hr]
+  have hl : liveOf output = referenceDoublet := by rw [out, liveOf_embedded]
+  exact ⟨hr, by rw [pair]; exact out, hl,
+    by rw [observe, hl, CoherentBudget.displacement_reference], pair⟩
 
 end ParticleSubstrate.ClockSites
