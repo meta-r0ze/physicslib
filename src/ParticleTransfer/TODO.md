@@ -8,7 +8,7 @@ by transfer and route. The Flavor readout (CKM, PMNS) and its conventions come l
 | Entry | Route (quarks: active chart) | Form | Status |
 |---|---|---|---|
 | quark 12, abs Vus | Conduction: in-cycle share over 14 channels | pi/14 | cited readings (Closure; interface-limited conduction at the node's one boundary; Coherent return interface in SCOPE), +0.2 sigma |
-| quark 23, abs Vcb | Promotion: one-cell envelope over a leg with the covering saved (`PromotionPath`) | (pi + chi)/(Z - D pi) | conditional on Signed promotion return (SCOPE), +0.2 sigma |
+| quark 23, abs Vcb | Promotion: one-cell envelope over a leg with the covering saved (`PromotionPath`) | (pi + chi)/(Z - D pi) | cited readings (Signed promotion return reduced in SCOPE), +0.2 sigma |
 | quark 13, abs Vub | Jump: two node legs and the boundary in series | 1/(2Z + pi) | Jump strip reduced to cited readings (SCOPE), -1.1 sigma |
 | quark phase, delta | Interference at the removal corner (`EventTransfer.removal_corner`) | arccos(s13/(s12 abs Vcb)) | derived up to its sign, gamma +0.3 sigma |
 | lepton 12, sin2 theta12 | omitted chart jump | pi/10 | named whole-jump share |
@@ -23,14 +23,6 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 
 - **Promotion read locally or at the output.** `CKM.ckm` sets b = p/H; a local reading gives
   V_cb = Hp (H = c13, a 10⁻⁵ effect). Named booking premise; settle only if a value needs it.
-
-- **Promotion service identity.** Show that the two refresh traversals of each sign reuse opposite booked walls within one promotion refresh (SCOPE, Signed promotion return).
-  Named premise for now (narrowed three times: witness, key map, timing; lessons rule). Lead if a
-  value needs it: the timing obstruction assumes one runner whose double cover spans two refreshes. The
-  nucleon's `2πχ` instead comes from two runners in one refresh (`LightPair.pair_runs_closure`: u and d
-  together run every stream, two spin-half covers). The reference is also a doublet: its two signs (ν, e)
-  may be the two runners, each giving one cover per refresh, so that all four covering keys fall in the
-  same refresh as the booking.
 
 ## Leptons
 

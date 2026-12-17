@@ -248,7 +248,10 @@ theorem cover_booking_iff {o : Choice} (C : VectorChart o) (v : Bool → V)
 
 /-- If raw stream direction addresses the wall bijectively, reversal
 does supply the bank change. The chart can be named either way.
-This identifies labels only, without merging distinct refresh times. -/
+Read with one runner, the second index is a later refresh. For the
+reference doublet it is the stream within one refresh: each sign is a
+runner and runs both streams per refresh (BoundaryInterface), so the
+four keys fall in one refresh (OVERVIEW, "One refresh, two runners"). -/
 theorem direction_booking {o : Choice} (C : VectorChart o) (v : Bool → V)
     (hv : ∀ b, onLepton (v b) = true ∧ positive (v b) = b)
     (e : Bool ≃ BoundaryInterface.Stream) (bank : BoundaryInterface.Stream ≃ Fin 2) :
