@@ -18,7 +18,8 @@ premises of records that run on the automaton, not open pillars of the automaton
   supply one. A colour event is a colour root reflection (E8Action `RootMaintenance.event_is_root`,
   `FactorRepair`), so colour's own events generate only colour permutations, a finite group, and
   the abelian phase that rides on events is a scalar, which does not move relative colour. The step
-  diag(u, 1, ū) of `colour_step` is a scalar times a permutation only when u = 1. Proposed
+  diag(u, 1, ū) of `colour_step` is a scalar times a permutation only when u = 1
+  (`ColourMap.colour_step_not_permutation`). Proposed
   reframing: drop the irrational step. Take the colour Weyl cycle (order 3) as the recurring action;
   `UncorrectedWander` then needs only one orbit point outside the viable set, not an irrational
   orbit. Open: that viability gap.

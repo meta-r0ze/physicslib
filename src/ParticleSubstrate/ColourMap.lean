@@ -252,6 +252,19 @@ theorem colour_step (θ ξ : ℝ) :
     simpa [Fin.prod_univ_three] using h
 
 
+/-- **Colour events cannot make the step.** Colour's own events are colour root reflections
+(E8Action `RootMaintenance.event_is_root`, `FactorRepair`), so a word of them permutes the colours,
+and the abelian phase riding on events is one scalar `c`. If the step `diag(u, 1, ū)` of
+`colour_step` were such a scalar times a permutation, then `u = 1`: no turn at all, rational or
+irrational. A recurring colour disturbance from E8 events is therefore a finite-order permutation
+(ParticleSubstrate TODO, "Colour record"). -/
+theorem colour_step_not_permutation (u c : ℂ) (hu : u ≠ 0) (σ : Equiv.Perm (Fin 3))
+    (h : ∀ i j, diagonal ![u, 1, star u] i j = c * (if σ i = j then 1 else 0)) : u = 1 := by
+  have h11 := h 1 1
+  have h00 := h 0 0
+  by_cases h1 : σ 1 = 1 <;> by_cases h0 : σ 0 = 0 <;>
+    simp [diagonal_apply_eq, h1, h0] at h11 h00 <;> simp_all
+
 /-- A spin or shift pulse acting as A ⊗ 1 cannot implement the
 irrational colour step, even through a faithful encoding of the colour
 vector on the spectator register. Hold the output spin amplitude fixed
