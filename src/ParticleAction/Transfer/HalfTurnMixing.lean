@@ -3,10 +3,10 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
-# The in-cycle mixing as a half-turn shared over the type-preserving channels (candidate)
+# The in-cycle mixing as a half-turn shared over the type-preserving channels
 
 `ExchangeAxis`: one generation pair per sector mixes inside the cycle, through the reference's
-(vector) class, with no `α`. Candidate mechanism: the weak refresh is the
+(vector) class, with no `α`. Mechanism: the weak refresh is the
 sign exchange, a half-turn (`CarrierActions.same_axis_iff`); shared evenly over the `N` carriers
 the sector's hop may use, each channel carries `π/N`, and the in-cycle mixing is that share.
 
@@ -20,13 +20,15 @@ type. So the type-preserving channels are the sector's own vector carriers plus 
 * `lepton_channels`: `2` lepton-axis carriers + `8` spinor = `10`.
 
 **Values.** Quarks, amplitude: `s₁₂ = π/14`. Leptons, probability: the share `π/10`.
-One rule covers both sectors. The finite rotation `sin(π/N)` is excluded on the quark side
-(`sin(π/14)` is several sigma below `|V_us|`; `E8PConstants.CandidateTests`), so the share is the
-generator element `π/N` in both: `s₁₂ = π/14`, `sin²θ₁₂ = π/10` (`ConductionRule`).
+One rule covers both sectors. The share is the conductance `π/N`, not the rotation
+`sin(π/N)` (`ParticleTransfer.HalfTurnAperture.channel_element`); e8p `CandidateTests` keeps the
+rotation comparison. So `s₁₂ = π/14` and `sin²θ₁₂ = π/10` (`ConductionRule`).
 
 The amplitude-versus-probability split matches `NodeElimination` (quarks reach the reference node
-by two legs, lepton-axis states by one). The generator reading is fixed by the quark data; its
-derivation from the refresh is open (ParticleTransfer TODO).
+by two legs, lepton-axis states by one). The share is derived, not fitted:
+`ParticleTransfer.HalfTurnAperture.in_cycle_share` (PM-4 interface conduction and Closure). The
+quark value is SCOPE "Coherent return interface". The lepton value rides on the 12 jump, which keeps
+one named premise, whole-jump conductance (ParticleTransfer TODO).
 -/
 
 namespace ParticleAction.Transfer.HalfTurnMixing

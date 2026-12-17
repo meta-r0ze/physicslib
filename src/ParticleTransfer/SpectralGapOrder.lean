@@ -15,7 +15,7 @@ module derives their ordering from the spectral data Paper IV already uses.
 Writing the mass-basis eigenphases `φ_j = exp(−i t e_j)` for the energy list
 `e : Fin 3 → ℝ` and tick `t` — exactly the diagonal of
 `E8Action.FlavorEvolution.evolution 1 e t` (`eigenphase_is_evolution_diagonal`) — the
-chord laws `splitting_chord`, `gap_of_splitting` give
+chord laws `gap_chord`, `gap_of_splitting` give
 
     gap i j = 2 − 2 cos(|t · (e i − e j)|).
 
@@ -30,8 +30,8 @@ order** (`gap_order_iff_splitting_order`).
 branch, `extreme_is_widest` derives `gap 0 1 < gap 0 2` and `gap 1 2 < gap 0 2`.
 With `TransferWorkLaw.unique_min_concentrates` that becomes a selection
 statement: **the least-work transfer route is an adjacent pair, never the extreme
-pair** (`route_extreme_carries_nothing`), and **which adjacent pair is chosen is
-exactly which splitting is tighter** (`route_selects_tighter_splitting`). No
+pair** (`extreme_never_cheapest`, `route_extreme_amplitude_vanishes`), and **which adjacent pair is chosen is
+exactly which splitting is tighter** (`route_is_tightest_adjacent`). No
 measured angle is used.
 
 **Degeneracy makes a route free.** `degenerate_route_free`: equal energies give

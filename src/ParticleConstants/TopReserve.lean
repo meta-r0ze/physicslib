@@ -20,7 +20,7 @@ writes the cell reading in E8 terms.
 * Colour never reads the t (`TopReading.top_unread`), so those cells are never transmitted:
   reserve `(D − 1)/(D Δ) = 3/172`, transmitted share `169/172` (`reserve_eq`, `transmitted_eq`).
 
-**Why the unfired cells reflect (`CellLedger` below).** The interface load is spread evenly over the
+**Why the unfired cells reflect (`ledger` below).** The interface load is spread evenly over the
 grid (Closure, `PersistenceMechanics.EventCount.prob`). A cell allocated to an event passes its load
 on only when the event fires (Toll counts every transition as an event; no event, no advance,
 `E8Constants.DepthEvents.no_event_no_advance`); a cell allocated to no event is plain payload. Rule 3

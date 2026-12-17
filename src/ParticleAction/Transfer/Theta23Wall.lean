@@ -19,7 +19,8 @@ so a strength is a wall factor times a generation factor.
 
 So a `θ₂₃` construction must supply either a `μ`–`τ`-asymmetric generation factor or wall overlaps
 correlated with the generation readout; the wall asymmetry alone (and so the carrier's axial current
-alone) does not give it.
+alone) does not give it. The construction uses wall overlaps: μ is on the reference's wall and τ is
+not (ParticleTransfer `LeptonRoutes.atmospheric_wall`, `LeptonAction.conducted_offset`).
 -/
 
 namespace ParticleAction.Transfer.Theta23Wall

@@ -63,7 +63,8 @@ def classWall (c : Fin 3) : Bool := side 0 c
 (`reference_support_wall`). -/
 def refWall : Bool := false
 
-/-- **Mode of each transfer (candidate assignment).** -/
+/-- **Mode of each transfer.** Agrees with the leg counts (`adjacent_iff_legs`,
+`continuous_iff_legs`). -/
 def mode (c : Fin 3) : TransferMode :=
   if c = 0 then .conduction
   else if classWall c = refWall then .promotion else .jump

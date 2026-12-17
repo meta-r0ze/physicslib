@@ -22,7 +22,7 @@ built from `π` and `α⁻¹`.
   (its octant is what the "octant anomaly" is about).
 
 **The reactor angle is small.**
-* `reactor_lt_half`, `reactor_lt_quarter`: `sin²θ₁₃ = 3/α⁻¹` is far below any
+* `reactor_lt_quarter`: `sin²θ₁₃ = 3/α⁻¹` is far below any
   octant boundary, so the reactor octant is trivial.
 
 Together: the model predicts **lower solar, upper atmospheric** octants,

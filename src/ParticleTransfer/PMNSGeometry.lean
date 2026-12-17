@@ -8,7 +8,8 @@ import ParticleTransfer.DressingEvent
 The original Paper IV PMNS formulae are restated as explicit geometric objects:
 the atmospheric angle is a maximal bisection dilated by the bulk strain of the
 `ν+σ` capacity basin, and the reactor angle is the colour-remainder admittance.
-The CP sign and octant are retained as explicit branch choices.
+The upper octant follows from the 23 direction (SCOPE, Lepton 23); the CP sign
+remains an explicit branch choice.
 -/
 
 /-!
@@ -23,16 +24,19 @@ established readings:
 * `σ − χ = D − 1` are the spatial axes (`E8Constants.VevLedger.noiseDenominator_eq_orthogonal`),
   the axes on which readout events occur (`E8Constants.VevEvent`).
 
-**Construction (candidate formula).** Premises named: the outlets are the `D − 1` spatial-axis
-labels, and the mixing probability is read as a conductance (Landauer). A transfer through the node
-into those channels in parallel (admittances add, `E8Substrate.ProtocolToll`) then has probability
-`(D − 1)/Z_geo`. A lepton-axis state is the node passage itself (`NodeElimination`, Landauer), so its
-path has no boundary to cross, unlike the quark path of `VubSeriesPath`, which enters and leaves the
-node. The outlet count is the dressing's, from the same event law (`reactor_event_outlets`): the
-reactor transfer leaves the block through the node, a registered transfer, so as for the dressing
-(`DressingEvent.event_law_spatial`) the time axis carries none of it and the three spatial axes
-share it equally. Both rest on Toll's count (PM-1, `PersistenceMechanics.EventCount`): a transfer out of the block
-is a transition, so it is one counted event. The comparison with data is in e8p (`E8PConstants.FlavorPulls.reactor_pull`).
+**Reactor construction.** The outlets are the `D − 1` spatial axes: the transfer out of the block
+is one counted event (PM-1 Toll, `PersistenceMechanics.EventCount`), the time axis never fires
+(`E8Constants.VevEvent.time_never_fires`), and the spatial axes share equally
+(`DressingEvent.event_law_spatial`, as for the dressing). Each outlet is one leg from the reference
+node, because the reference axis is the lepton axis (`E8Transfer.NodeElimination.one_leg`), at leg
+price `α = 1/Z_geo` (`ParticleSubstrate.SectorToll.calibrated_leg_price`). Admittances add
+(`ConductionRule.parallel_three`), giving `(D − 1)/Z_geo` (`reactor_event_outlets`). These are
+cited readings (SCOPE, Lepton 13). The comparison with data is in e8p
+(`E8PConstants.FlavorPulls.reactor_pull`).
+
+**Atmospheric construction.** `atmospheric_role_form` writes the value as a bisection times
+`1 + π/(ν+σ)`. Its derivation is `LeptonAction.conducted_offset` with `LeptonRoutes.atmospheric_wall`
+(SCOPE, Lepton 23).
 -/
 
 noncomputable section

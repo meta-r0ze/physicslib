@@ -6,7 +6,14 @@ import ParticleAction.Transfer.Theta23Wall
 import ParticleTransfer.DressingInheritance
 import ParticleTransfer.HalfTurnAperture
 
-/-! Coefficient tests conditional on the declared lepton readout. -/
+/-! Lepton 23 and the lepton coefficient tests.
+
+* `share_iff`, `oriented_excess_iff`: what the atmospheric readout requires of the μ and τ strengths.
+* `residual_service`: the 21 residual hop labels are the 16 channels and 5 wires.
+* `half_turn_conductance`, `conducted_offset`: 23 conduction moves π times the mean label strength
+  from one row to the other, which gives the readout exactly. The gaining row is μ
+  (`LeptonRoutes.atmospheric_wall`; SCOPE, Lepton 23).
+* `removal_excluded`: the quark removal corner does not hold for leptons. -/
 noncomputable section
 namespace ParticleTransfer.LeptonAction
 open ParticleAction.Transfer.Theta23Wall PMNS PMNSIntervals

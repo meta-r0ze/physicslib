@@ -25,9 +25,9 @@ half-turn.
   aperture `π/N` at unit length, conductance `π/N` (`channel_element`), and together they carry the
   whole half-turn (`channels_total`).
 
-The aperture evaluations are π/14 and π/10. The latter supplies the proposed solar
-probability only with an additional whole-jump booking on the omitted chart.
-`LeptonRoutes.one_leg_chart` distinguishes this from the active-chart conduction reading.
+The aperture evaluations are π/14 and π/10. On the omitted chart lepton 12 is a jump
+(`LeptonRoutes.one_leg_chart`), which is not continuous, so `in_cycle_share` does not apply to it.
+π/10 there rests on the named premise whole-jump conductance (ParticleTransfer TODO).
 
 The `π` in both roles is one quantity, the measure of Barbier's half-turn of directions
 (`half_turn_measure`): a boundary is that measure times a width (`boundary_is_measure_times_width`),
@@ -50,7 +50,7 @@ follow from the second):
    together carry `π` (the old normalization reading), through the half-turn (the old aperture
    reading), and each gets `π/N` (`in_cycle_share`).
 
-The lepton jump application is a separate premise in SCOPE.
+The lepton jump application is the named premise above.
 -/
 
 namespace ParticleTransfer.HalfTurnAperture
