@@ -30,7 +30,17 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
   The ordered completion (jump → promotion → conduction leaves 13 bare) is a named booking, like the
   quark passage order.
 - **12.** Derive the whole jump’s total current law across the ten channels (SCOPE, Lepton 12). A single passive strip also satisfies the port law.
+  Upstream check: the quark in-cycle total π is PM-4 interface conduction (`HalfTurnAperture.in_cycle_share`),
+  but that reading needs a continuous mode, and the jump is not continuous (`NodeBoundary.mode_continuous_iff`,
+  PM-5 jump: non-adjacent, discontinuous). So `in_cycle_share` does not transfer to 12. A second candidate
+  must also be excluded or adopted: if both lepton ends sit at the node (`NodeElimination` docstring), the
+  strip loses its two Z legs and reads the bare boundary 1/π, not π/10. Decide between the aperture and the
+  legless strip from PM, not from data (the two differ by about 1%).
 - **23.** Derive the oriented excess of one half-turn on the μ row in units of mean strength per residual label (SCOPE, Lepton 23).
+  Upstream lead: the sign is an orientation question, the same kind as Phase (thread G). The reference's
+  wall is derived, not a convention (E8Action `ChiralityConvention.weak_acts_on_reference`), and
+  `NodeBoundary.classWall` compares each class wall with it. Test whether the μ row is the row on the
+  reference wall; if so, the excess sign is a cited reading and only its size π·T/42 needs work.
 - **Phase.** Establish selective column-two balance and the physical ordering and contrast of the quartet ports in both sectors (SCOPE).
 - **Neutral labels.** Owned by ParticleConstants TODO, "Neutrino rows" (the PMNS readout needs
   its projectors and ordering).
