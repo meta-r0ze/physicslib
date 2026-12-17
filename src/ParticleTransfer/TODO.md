@@ -31,10 +31,10 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
   quark passage order.
 - **12.** Moved to Named premises (whole-jump conductance).
 - **23.** Derive the oriented excess of one half-turn on the μ row in units of mean strength per residual label (SCOPE, Lepton 23).
-  Upstream lead: the sign is an orientation question, the same kind as Phase (thread G). The reference's
-  wall is derived, not a convention (E8Action `ChiralityConvention.weak_acts_on_reference`), and
-  `NodeBoundary.classWall` compares each class wall with it. Test whether the μ row is the row on the
-  reference wall; if so, the excess sign is a cited reading and only its size π·T/42 needs work.
+  Sign source found: μ starts inside the reference's interior on the omitted chart and τ does not
+  (`LeptonRoutes.atmospheric_wall`). Remaining: (1) show the refresh half-turn services the interior,
+  which gives the + sign to μ; (2) derive the size π·T/42. This is not the Phase input: Phase needs the
+  port order coupled to the directed clock, not the wall.
 - **Phase.** Establish selective column-two balance and the physical ordering and contrast of the quartet ports in both sectors (SCOPE).
 - **Neutral labels.** Owned by ParticleConstants TODO, "Neutrino rows" (the PMNS readout needs
   its projectors and ordering).

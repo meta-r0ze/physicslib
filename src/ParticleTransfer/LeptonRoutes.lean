@@ -30,6 +30,18 @@ theorem omitted_routes :
     legs (third 0 2) = 2 ∧ legs (third 0 1) = 1 ∧ legs (third 2 1) = 0 := by
   decide +kernel
 
+/-- **The 23 rows differ by wall.** On the omitted chart the μ address
+(`indexTransport 0 = 2`) starts inside the reference's interior and the τ
+address (`indexTransport 2 = 1`) does not. The reference wall is derived
+(`NodeBoundary.reference_support_wall`, from
+`E8Action.ChiralityConvention.weak_acts_on_reference`), and the interior is
+what the reference's record couples to (`startsInside_iff_couples`). So the
+two 23 rows are not exchange-equivalent with respect to the reference, and
+the sign of the 23 strength offset has a derived source. -/
+theorem atmospheric_wall :
+    startsInside (indexTransport 0) = true ∧ startsInside (indexTransport 2) = false := by
+  decide +kernel
+
 /-- Translating all addresses is orientation preserving, unlike the
 reference-omitted exchange in LinkFlux. -/
 theorem cyclic : ∀ a b s : Fin 3,

@@ -202,6 +202,9 @@ the exchanged rows. For Dᵢ = |Uμᵢ|² − |Uτᵢ|², `LeptonRoutes.contrast
 minimum could explain the second column alone. Full symmetry cannot
 supply the nonzero strain. This tests the readout, without inferring
 the symmetry of an unseen cost from one column.
+The strain has a derived source of asymmetry: on the omitted chart the μ address starts
+inside the reference's interior and the τ address does not (`LeptonRoutes.atmospheric_wall`).
+The reference wall is derived, so the two rows are not equivalent with respect to the reference.
 
 The column-two balance fixes the cosine by `ReferenceFlavor.column2_difference`.
 Conjugation preserves every weight and reverses J. The chart translation
