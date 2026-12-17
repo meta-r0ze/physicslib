@@ -1,49 +1,25 @@
-import ParticleSubstrate.SubstrateSchedule
+import ParticleSubstrate.VertexTicks
 import ParticleSubstrate.LineCount
 import ParticleSubstrate.SpinRootFamily
-import PersistenceMechanics.TickRegistration
-import PersistenceMechanics.EventCount
-import PersistenceMechanics.Requirements
+import ParticleSubstrate.SectorToll
+import E8Substrate.PillarValues
+import E8Substrate.ImpedanceTerms
 import E8Substrate.ClosureSymmetry
+import PersistenceMechanics.Requirements
 
 /-!
-# Transition counts for the ordered refresh
+# Price of a minimal record per refresh
 
-Use a uniform observation time for slot fractions. Multiplying by
-the period returns counts per refresh. These are gross registrations,
-not phase radians or six independent additions to the vacuum index.
+Paper I System 2 uses the unconstrained vertex as the trial space.
+VertexTicks gives a record on the active services with one held
+reading up to reversal. Its price is meaningful for that record.
+An ordered list of instructions is neither a trial space closed under
+that reversal nor evidence that a different walk record has this law.
 -/
 noncomputable section
 namespace ParticleSubstrate.RefreshCost
 open Finset AlignedRootWalk SubstrateSchedule PersistenceMechanics
 open E8Substrate E8Substrate.E8Values EventCount
-
-/-- With one registration per occurrence the ordered Toll has
-unit-cost expectation 25 per refresh under any slot assignment.
-The event family samples a single time, without independence. -/
-theorem ordered_toll (slot : Fin (order.length + 1) ↪ Fin Delta) :
-    expectedCost 1 (fun i => {slot i}) = 25 / 43 ∧
-    (Delta : ℝ) * expectedCost 1 (fun i => {slot i}) = 25 := by
-  rw [expected_count_linear]
-  norm_num [prob,order_complete.1,Delta_eq]
-
-/-- The uniform label measure gives the same work fraction for
-every booking. The reference bill here is the additional read
-cost, not the cost of maintaining the cell. -/
-theorem service_shares {o : Choice} (C : VectorChart o)
-    (work : Finset Service) (hw : work.card = 25) (hs : work ⊆ remaining C.axisBooking)
-    (p : Service → ℝ) (inv : ∀ σ : Equiv.Perm Service, ∀ x, p (σ x) = p x)
-    (norm : ∑ x, p x = 1) :
-    (∑ x ∈ work, p x) = 25/32 ∧
-    (∑ x ∈ C.axisBooking, p x) = 4/32 ∧
-    (∑ x ∈ remaining C.axisBooking \ work, p x) = 3/32 ∧
-    (∑ _x ∈ C.axisBooking, E8Constants.ReferenceEconomy.readCost true) = 0 := by
-  have hu (x) : p x = 1/32 := by
-    rw [ClosureSymmetry.invariant_measure_uniform p inv norm x,service_card,
-      Channels.channel_total]
-    norm_num
-  refine ⟨?_,?_,?_,C.reserved_bill⟩ <;>
-    norm_num [hu,hw,C.axis_card,D_eq,card_sdiff_of_subset hs,C.residual]
 
 /-- The weaker clock symmetry alone gives three orbit prices.
 Both the ordered root total and the coin charge are independent
@@ -59,78 +35,82 @@ theorem orbit_bill (w : Root → ℝ) (coin : ℝ)
   conv_lhs => rw [he]
   exact congrArg (· + coin) (SpinRootFamily.rate_sum (fun i => w (seed i)))
 
-/-- Protocol relative to a baseline of one attempted registration
-per ordered occurrence. Remove duplicate attempts first and then
-distinct returns. A return can never earn both credits. -/
-theorem protocol_balance {τ σ : Type} [DecidableEq τ] [DecidableEq σ]
-    (base : σ) (word : List (TickRegistration.Step τ σ))
-    (h : word.length = order.length + 1) :
-    (TickRegistration.registered base word).card +
-      (word.length - word.toFinset.card) +
-      (word.toFinset.filter fun x => x.2 = base).card = 25 := by
-  have hf := card_filter_add_card_filter_not (s := word.toFinset) (fun x => x.2 = base)
-  have hl := List.toFinset_card_le word
-  unfold TickRegistration.registered
-  rw [order_complete.1] at h
+
+/-- The 25 booked occurrences cannot replace the 32 leg labels:
+any set closed under refresh reversal has even cardinality. -/
+theorem word_not_closed (W : Finset Service) (hw : W.card = 25) :
+    ∃ s ∈ W, VertexTicks.flipAddr s ∉ W := by
+  by_contra! h
+  have he : (W.filter fun s => s.2.1 ≠ 0) =
+      (W.filter fun s => s.2.1 = 0).image VertexTicks.flipAddr := by
+    ext ⟨a,i,k⟩
+    rw [mem_filter,mem_image]
+    constructor
+    · rintro ⟨hs,hi⟩
+      have hi' : i ≠ 0 := hi
+      fin_cases i
+      · contradiction
+      · exact ⟨_,mem_filter.mpr ⟨h _ hs,rfl⟩,rfl⟩
+    · rintro ⟨⟨b,j,l⟩,hx,hx'⟩
+      obtain ⟨hm,hj⟩ := mem_filter.mp hx
+      change j = 0 at hj
+      subst j
+      rw [← hx']
+      exact ⟨h _ hm,by change (1 : Fin 2) ≠ 0; decide⟩
+  have hi : Function.Injective VertexTicks.flipAddr := by
+    have hh : Function.Involutive VertexTicks.flipAddr := by
+      rintro ⟨s,i,c⟩
+      simp [VertexTicks.flipAddr]
+    exact hh.injective
+  have hsum := card_filter_add_card_filter_not (s := W) (fun s => s.2.1 = 0)
+  rw [he,card_image_of_injective _ hi] at hsum
   omega
 
-/-- Capacity on any subset of the line's ticks, in the phase unit
-of LineCount. Equality uses the constant eigenvalue −1 on the mask.
-In particular 25 occupied slots allow 25π, while the entire clock
-allows 43π. The mask itself is an input. -/
-theorem masked_capacity (S : Finset (Fin Delta)) :
-    IsGreatest {p : ℝ | ∃ z : Fin Delta → ℂ, (∀ i, z i * star (z i) = 1) ∧
-      p = ∑ i ∈ S, E8Action.AlignedRestPhase.eigenphase (z i)}
-      (S.card * Real.pi) := by
-  constructor
-  · refine ⟨fun _ => -1,by simp,?_⟩
-    simp [E8Action.AlignedRestPhase.eigenphase]
-  · rintro p ⟨z,_,rfl⟩
-    have hb (i : Fin Delta) (_ : i ∈ S) :
-        E8Action.AlignedRestPhase.eigenphase (z i) ≤ Real.pi :=
-      Real.arccos_le_pi _
-    simpa using sum_le_sum hb
+/-- One keeping trial on three independent active ticks and a local
+direction. Pull the valid service vertices back along the actual
+schedule. No independence of successive walk instructions is used. -/
+theorem toll (R : Refresh) (r : VertexTicks.Vertex)
+    (e : Fin E8Values.sigma → VertexTicks.Target) (he : Function.Injective e) :
+    let T := VertexTicks.ActiveTick R
+    let lift : VertexTicks.Vertex ≃ T × T × T × Fin E8Values.sigma :=
+      R.label.prodCongr (R.label.prodCongr (R.label.prodCongr (Equiv.refl _)))
+    prob ((VertexTicks.recordKeep r).map lift.toEmbedding) *
+      prob (univ \ univ.image e) = tollTerm baseline := by
+  dsimp only
+  rw [VertexTicks.toll_from_update r e he]
+  congr 1
+  unfold prob
+  rw [card_map,Fintype.card_congr
+    (R.label.prodCongr (R.label.prodCongr (R.label.prodCongr (Equiv.refl (Fin E8Values.sigma))))).symm]
+
+/-- One uniformly timed regulator trial. Homogeneity fixes the
+density given its total. A unit lane bound supplies no such total.
+For the two boundary turns the credit is the System 2 Governor. -/
+theorem governor (g : ZMod Delta → ℝ) (h : ∀ i, g (i+1) = g i)
+    (mass : ∑ i, g i = mapTerm baseline) (i : ZMod Delta) :
+    -g i = governorTerm baseline := by
+  rw [ImpedanceTerms.governor_uniform g _ h mass i]
+  rfl
+
+/-- Testing the node-leg interpretation requires a calibrated current
+for each direction. With that extra condition the sum prices 24
+through trials, distinct from a single vertex keeping trial. -/
+theorem calibrated_roots (w : Root → ℝ)
+    (h : ∀ r nL nR, HandoffAdmittance.leftOutflow (w r) nL nR - nL =
+      causalCoupling * (nR-nL)) :
+    (order.map w).sum = 24 * causalCoupling := by
+  have he : w = fun _ => causalCoupling := funext fun r =>
+    (SectorToll.calibrated_leg_price _ (h r)).1
+  rw [he]
+  exact (SpinRootFamily.rate_sum (fun _ => causalCoupling)).trans (by ring)
 
 
-/-- A Governor credit needs actual suppressed offers. For a proposed
-offer set inside the non-axis budget, retaining all ordered work
-bounds the credit by three unit offers. The bound is not a booking.
-The comparison is conditional on offering at most one per address. -/
-theorem governor_bound {o : Choice} (C : VectorChart o)
-    (work offers kept : Finset Service) (hw : work.card = 25)
-    (live : work ⊆ kept) (hk : kept ⊆ offers) (ho : offers ⊆ remaining C.axisBooking) :
-    (offers \ kept).card ≤ 3 ∧
-    prob kept = prob offers - prob (offers \ kept) ∧
-    ((offers \ kept).card = 3 ↔ offers = remaining C.axisBooking ∧ kept = work) := by
-  have h1 := card_le_card live
-  have h2 := card_le_card ho
-  have h3 := C.residual
-  have hsub : offers \ kept ⊆ offers := sdiff_subset
-  have he : offers \ (offers \ kept) = kept := by
-    ext x
-    simp only [mem_sdiff]
-    exact ⟨fun h => by by_contra hn; exact h.2 ⟨h.1,hn⟩,
-      fun h => ⟨hk h,fun hu => hu.2 h⟩⟩
-  refine ⟨?_,by simpa only [he] using removal_subtracts _ _ hsub,?_⟩
-  · rw [card_sdiff_of_subset hk]; omega
-  · rw [card_sdiff_of_subset hk]
-    constructor
-    · intro h
-      exact ⟨eq_of_subset_of_card_le ho (by omega),
-        (eq_of_subset_of_card_le live (by omega)).symm⟩
-    · rintro ⟨rfl,rfl⟩
-      omega
-
-/-- The signs are PM's. Only use this identity after putting the
-six expectations in common units and excluding duplicate credits. -/
-theorem signed_refresh (bill : Requirements.Pillar → ℝ) (ht : bill .toll = 25) :
-    (∑ p : Requirements.Pillar, (p.sign : ℝ) * bill p) =
-      bill .capacity + bill .map + 25 + bill .margin -
-        (bill .protocol + bill .governor) := by
-  have h : (univ : Finset Requirements.Pillar) =
-      {.capacity,.map,.protocol,.governor,.toll,.margin} := rfl
-  rw [h]
-  simp [Requirements.Pillar.sign,Requirements.Pillar.regulates,ht]
-  <;> ring
+/-- A root step starting in the nonzero reference class stays
+eligible for the direct route. In every root orbit this is a
+counterexample to inferring a mandatory node leg from the hop label. -/
+theorem direct_at_reference (k : Glue) (hk : k ≠ 0) (r : Root) :
+    E8Transfer.ReferenceRouting.Direct k (k + E8Action.ClockAlignment.glueKey r.val) := by
+  rw [LineCount.update_preserves_key]
+  exact (SectorToll.reference_routing k k hk hk).mpr rfl
 
 end ParticleSubstrate.RefreshCost
