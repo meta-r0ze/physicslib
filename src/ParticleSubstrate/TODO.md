@@ -14,6 +14,14 @@ premises of records that run on the automaton, not open pillars of the automaton
 
 - **Colour disturbance contract.** Identify a recurring internal colour action and its viability gap.
   The walk's √2 rate ratio is excluded (`ColourMap.spectator_excludes_drift`).
+  Zoom-out (2026-12-17): the contract as posed asks for an irrational turn, and E8 events cannot
+  supply one. A colour event is a colour root reflection (E8Action `RootMaintenance.event_is_root`,
+  `FactorRepair`), so colour's own events generate only colour permutations, a finite group, and
+  the abelian phase that rides on events is a scalar, which does not move relative colour. The step
+  diag(u, 1, ū) of `colour_step` is a scalar times a permutation only when u = 1. Proposed
+  reframing: drop the irrational step. Take the colour Weyl cycle (order 3) as the recurring action;
+  `UncorrectedWander` then needs only one orbit point outside the viable set, not an irrational
+  orbit. Open: that viability gap.
 
 ## Stream binding
 
