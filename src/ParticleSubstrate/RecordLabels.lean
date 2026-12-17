@@ -1,3 +1,5 @@
+import ParticleSubstrate.SubstrateSchedule
+import E8Constants.CarrierActions
 import PersistenceMechanics.ReversibleEncoding
 import E8Action.WallCoin
 import ParticleSubstrate.TypedModes
@@ -716,5 +718,49 @@ theorem coupling_transport (U : Matrix (Fin 2) (Fin 2) ℂ) (φ : Fin 2 → ℂ)
   unfold coupling
   rw [← Matrix.mul_kronecker_mul, Matrix.one_mul]
   congr 1
+
+open SubstrateSchedule CarrierRepresentation
+
+/-- The two banks of the carrier enumeration read the two vector
+sectors of the chart. Traffic direction and code remain chart data. -/
+def packetKey {o : Choice} (C : VectorChart o) : CarrierActions.Packet → Service :=
+  Sum.elim (fun v => C.key (0,v)) (fun v => C.key (1,v))
+
+/-- Table indices are zero based. In order the four booked channels
+are νL, eL, eR, νR. The signs distinguish the two copies of L. -/
+theorem lepton_channels {o : Choice} (C : VectorChart o) (p : CarrierActions.Packet) :
+    (packetKey C p ∈ C.axisBooking ↔
+      CarrierActions.index p ∈ ({12,13,14,15} : Finset (Fin 16))) ∧
+    RequirementTable.ty (CarrierActions.index p) =
+      Sum.elim (lightWallType false) (lightWallType true) p := by
+  rw [CarrierActions.type_preserved]
+  cases p with
+  | inl v =>
+    refine ⟨(C.booked 0 v).trans ?_, (light_wall_type v).1.symm⟩
+    revert v
+    decide +kernel
+  | inr v =>
+    refine ⟨(C.booked 1 v).trans ?_, (light_wall_type v).2.symm⟩
+    revert v
+    decide +kernel
+
+/-- Every booked service has exactly one packet preimage. Together
+with index_bijective this rules out aliases and surplus keys. -/
+theorem booking_iff_unique {o : Choice} (C : VectorChart o) (j : Service) :
+    j ∈ C.axisBooking ↔ ∃! p : CarrierActions.Packet,
+      CarrierActions.index p ∈ ({12,13,14,15} : Finset (Fin 16)) ∧ packetKey C p = j := by
+  have hi : Function.Injective (packetKey C) := by
+    rintro (v | v) (w | w) h <;> simp [packetKey, C.inj.eq_iff] at h ⊢ <;> assumption
+  constructor
+  · intro hj
+    obtain ⟨⟨s,v⟩, _, he⟩ := Finset.mem_image.mp hj
+    obtain ⟨p, hp⟩ : ∃ p, packetKey C p = j := by
+      fin_cases s
+      · exact ⟨.inl v, he⟩
+      · exact ⟨.inr v, he⟩
+    exact ⟨p, ⟨(lepton_channels C p).1.mp (hp.symm ▸ hj), hp⟩,
+      fun q hq => hi (hq.2.trans hp.symm)⟩
+  · rintro ⟨p, ⟨hl, rfl⟩, _⟩
+    exact (lepton_channels C p).1.mpr hl
 
 end ParticleSubstrate.RecordLabels
