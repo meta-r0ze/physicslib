@@ -371,6 +371,19 @@ positive-demand hypothesis fails. This family does not select m₀.
 | Toll | Unit resource per visit. Expected booking Δ sin²(θ/2) per unit squared norm by `recordBooking_toll` and `refresh_readings` | Derived for Δ visits |
 | Governor | Conserved norm ratio 1 and gain 1 | No suppressed event count follows without a baseline of offers |
 
+### Set 2 upstream audit
+
+| Term | Existing results | What they settle and what remains |
+|---|---|---|
+| Governor | `SectorPillarsCPG.fixed_doubler_restriction` cites `FixedWalk.fixed_doublers_gapped` for `GenerationIndex.CornersGapped`. `RestProtocol.split_update_governor` uses norm feedback. | Seven nonorigin Boolean corners lose zero energy at critical tuning. The states still exist. A gap alone gives neither their offer frequency nor a rejection rule. Norm feedback gives stability without a removal count. |
+| Margin | `RootFermion.fixed_no_doubler`, `RestExecution.viable_is_site_cell`, `MinimumMargin.minimum_iff`, `ReservedRecord.cheapest` and `free_radius` | The spectral lower bound vanishes at the origin. The open site cell gives radius ½. Optimal gain W/R assumes a scalar disturbance bound W and a repair law. The reserved controller takes its own scale. No mode disturbance is supplied. |
+| Map | `ColourMap.ReferenceRecord` and `physical_map_necessary`, `VectorChart.least_hop_support`, `visits_of_fresh_errors`, `reserved_bill`, `ReservedRecord.cheapest` | Drifting reference records need gain. Signed hop support or fresh independent errors require four services. Reserved reads cost zero and controller corrections depend on scale. Test whether the mode reading needs those independent signals at all. |
+| Protocol | `ModeRecord.mode_tick_registers_nothing`, `NetCost.vacuumLedger` and `vacuum_ledger_value`, `LedgerSigns`, `EventCount.removal_subtracts` | A locked ray adds no landing. The ledger subtracts a subset of supplied offers. The vacuum's 167 targets belong to a different trial. Compare the mode with exchange removed on its own slice. |
+
+`AlignedRootWalk.walk_unitary` uses `AlignedWalk.tick` and
+`RootTick.root_tick_exp` uses the symmetric product too. Neither
+identifies it with the one-pass schedule.
+
 The six predicates do not supply six additive prices. In particular,
 adding the Map drift to demand would count E twice. The Hamiltonian
 flow is exact here. `RootTick.root_tick_exp` bounds the ordered product
