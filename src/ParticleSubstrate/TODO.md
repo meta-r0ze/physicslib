@@ -3,22 +3,42 @@
 Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are in
 [SCOPE](../../SCOPE.md#named-premises). Mass rows are owned by ParticleConstants.
 
+**Status.** The automaton's six pillars are closed: set 1 (architecture) in `AutomatonRequirements`
+and `TollBooking`, set 2 (the unit record on the exact serial tick) in `RefreshCost`, priced by
+ParticleConstants `RowTemplate.row_e` (`RowRecord.serial_unit_iff`). What remains below are named
+premises of records that run on the automaton, not open pillars of the automaton.
 
-## Six pillars of the automaton
+## Reference record (maintenance on the refresh)
 
-- Extend the carrier contrast construction from the Wilson rest factor to shifted roots and the on-site coin. Identify the pulse duration and the discrete distinctions retained by that action.
-- Determine whether the substrate-selected serial coin at zero momentum supports an occupied eigenray with phase 1/Δ and a coherent two-component Protocol (`RowRecord.serial_unit_iff`).
+The reference's six pillars hold conditionally (`ReservedRecord.six`). Open premises (SCOPE rows):
 
-## Reference maintenance
+- **Signed endpoint service** (why four services). `VectorChart.visits_of_fresh_errors` needs two
+  distinguishable histories per key; exhibit the four history pairs and a sufficient repair.
+- **Reference controller.** Live error reading, clean incoming records and feedback clipping
+  (`ReservedRecord.closed_readout_zero`, `routed_response`; closed reuse can undo a swap).
+- **Physical sector/reference execution.** The period trigger (one restoring word per orbit, the
+  attempt law; `ClockSites.directed_frame` fixes only the successor) and the clean input source.
+- **Robust sector-record correction.** The absolute disturbance and its price/clock
+  (`MinimumMargin.minimum_iff` fixes W/R; `ReservedRecord.free_radius` leaves the radius free).
 
-- Identify a recurring internal colour action and its viability gap for the Colour disturbance contract.
-- Derive the period trigger and whether lattice coupling sites repeat. Identify the clean input source.
-- Exhibit the four history pairs and a sufficient repair under Endpoint disturbances (SCOPE).
-- Establish the live error reading, clean supply and clipping in Reference controller. Determine the absolute disturbance under Robust sector-record correction and its price/clock.
+## Colour record
+
+- **Colour disturbance contract.** Identify a recurring internal colour action and its viability gap.
+  The walk's √2 rate ratio is excluded (`ColourMap.spectator_excludes_drift`).
 
 ## Stream binding
 
-- Establish shared physical occupation and availability of refresh parity without extra service (Common boundary clock in SCOPE). Establish the joint spin readout required by `PairSubRecord`.
+- **Common boundary clock.** Shared physical occupation and refresh parity without extra service.
+  Establish the joint spin readout required by `PairSubRecord`.
+
+## Lines and interface
+
+- **Independent lines** (SCOPE 45). `LineCount.sector_needs_lines` assumes additive unwrapped phases;
+  a product phase fixes a sum only modulo a turn. Needed only for multi-line records (ParticleConstants
+  rows above one line).
+- **Machine parameters** (SCOPE 66). `Interface` takes a workload, detector and tariff as client
+  inputs. Test against set 1 (25 registrations per ordered tick) and the Tier Ladder prices before
+  treating them as free.
 
 ## Named premises (not worked unless a value needs them)
 
@@ -32,14 +52,3 @@ The node's laws hold for every admitted update; its implementation is not open w
 - Catalogue-mode/readout identification, companion updates and physical label-state admission
   for downstream charged-current transitions. Flavor consumes these maps; ParticleSubstrate must
   not import Flavor or later libraries to select them.
-
-## Open premises from the E8 audit
-
-Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE lines at `97c61b17`).
-
-- **Units · independent lines** (SCOPE 45). `LineCount.sector_needs_lines` assumes additive unwrapped phases. A product phase fixes a sum only modulo a turn.
-- **Execution · machine parameters** (SCOPE 66). `ParticleSubstrate.Interface` takes a workload, detector and tariff. Distinct workloads on the same graph need not have equal price.
-- **Execution · sector period** (SCOPE 73). `ClockSites.directed_frame` fixes successor. One restoring word per orbit and the attempt law do not follow from a phase projection.
-- **Execution · controller** (SCOPE 74). `ReservedRecord.closed_readout_zero`, `routed_response`. Choose live error, feedback limit and a fresh record stream. Closed reuse can undo a swap.
-- **Execution · signed visits** (SCOPE 75). `VectorChart.visits_of_fresh_errors` needs two distinguishable histories per key. Existing record inputs could carry the needed distinction.
-- **Execution · robust margin** (SCOPE 79). `MinimumMargin.minimum_iff` fixes W/R. `ReservedRecord.free_radius` leaves any common positive radius at exact reset.

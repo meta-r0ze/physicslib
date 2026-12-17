@@ -105,7 +105,7 @@ Forward composition (`EventTransfer.counted_event_corner`, `w = 0`) puts class `
 three allowed orders agree with data (chi2 10–12), the three others put `|Vub|` near 0.011.
 
 Open: the place of class `1` among the allowed orders (it moves `J` by at most 2.5%). It is a node
-slot-order question (ParticleSubstrate TODO, K3 event transport).
+slot-order question (ParticleTransfer TODO, "Reference passage order").
 -/
 
 /-- In-cycle transfer class 0; stationary reference class 2. See ParticleSubstrate `NodeLaws.one_class_node`

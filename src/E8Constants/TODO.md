@@ -40,7 +40,7 @@ the t row's `y² = 169/172`; its share of `Delta r` is `-0.0325`). With the data
   (`General.ReferenceCapacity.Encodable`, `period_reflection`).
 - **Scalar interface.** Reserve allocation and reflected-load service rates
   (`SurfaceBudget.admissible_if_margin_available`, `PersistentGain.Persistent`).
-- **Carrier register.** Tracked in ParticleSubstrate TODO, "Stream binding: what a part holds".
+- **Carrier register.** Tracked in ParticleSubstrate TODO, "Stream binding".
 
 ## Open premises from the E8 audit
 

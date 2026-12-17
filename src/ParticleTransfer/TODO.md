@@ -41,9 +41,15 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 - **23.** Identify the serviced channels and the source of the signed
   basin strain in the two local strengths.
 - **Phase.** Establish selective column-two balance and the physical ordering and contrast of the quartet ports in both sectors (SCOPE).
-- **Neutral labels.** Supply the independent rest operator, its ordering
-  and projectors (ParticleConstants, "Neutrino rows"). Identify a reader
-  independent of diagonal charged-output pricing.
+- **Neutral labels.** Owned by ParticleConstants TODO, "Neutrino rows" (the PMNS readout needs
+  its projectors and ordering).
+
+## Named premises (not worked unless a value needs them)
+
+- **Reference passage order.** Of the three forward-compatible orders, only conduction → jump →
+  promotion passes the bare jump amplitude to V_ub unfiltered and gives `CKM.ckm` exactly
+  (`QuarkPaths.jump_paths`). The order premise reduces to the route reading "V_ub is the isolated
+  series jump" (SCOPE, "Quark transfer bookings"; OVERVIEW, "Order test").
 
 ## Flavor readout and conventions
 

@@ -12,8 +12,8 @@ evaluated, which carries no modelling choice.
 
 | Residue | Size | Owner |
 | --- | --- | --- |
-| Hadronic two-loop term of the muon width, coefficient `[-0.0440,-0.0416]` (about `−0.23 ppm`), and the order-three allowance `[0,0.054] ppm` | below the enclosure width | HadronSubstrate TODO §7 (hadron spectral function) |
-| Strong dressing of the tau: common colour scale `μ*`, `c5 ∈ [0, 566]`, `c₃ ∈ [0, 92]`, `δNP ∈ [-0.010, 0]` | tau hadronic channel | HadronSubstrate TODO §4, HadronTransitions TODO |
+| Hadronic two-loop term of the muon width, coefficient `[-0.0440,-0.0416]` (about `−0.23 ppm`), and the order-three allowance `[0,0.054] ppm` | below the enclosure width | HadronTransitions TODO, "Channels and probes" (hadron spectral function) |
+| Strong dressing of the tau: common colour scale `μ*`, `c5 ∈ [0, 566]`, `c₃ ∈ [0, 92]`, `δNP ∈ [-0.010, 0]` | tau hadronic channel | HadronConstants TODO §4 (StrongDressing), HadronTransitions TODO |
 | Tau hadronic channels: the colour-record transition instance | tau hadronic channel | HadronTransitions (`TauHadronic`) |
 | Catalogue states to records beyond the leptons | quarks are records only inside composites | HadronAction `EventPassages`; the t is ParticleConstants `TopReserve`, `TopReading` |
 | Nearest cheaper final (`SectorStability.NearestGap`) | needs neutrino energies | ParticleConstants: no E8 neutrino mass row (`MassHop`); until then the label-level least gap is a many-electron artifact |
