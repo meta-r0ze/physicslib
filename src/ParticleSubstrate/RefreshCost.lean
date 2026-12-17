@@ -1,3 +1,6 @@
+import PersistenceMechanics.ReversibleEncoding
+import E8Substrate.DefectDescription
+import E8Substrate.PersistenceCounts
 import E8Substrate.Descartes
 import E8Substrate.NetCost
 import ParticleSubstrate.VertexTicks
@@ -136,6 +139,11 @@ theorem coordinated_successor (e : Fin E8Values.sigma → VertexTicks.Target)
     ← VertexTicks.record_protocol e he (fun _ : Unit => y) ()]
   ring
 
+private theorem root_count : Fintype.card Root = 24 := by
+    rw [← card_univ, show (univ : Finset Root) = order.toFinset by
+      ext r; simp [order_complete.2.2 r], List.toFinset_card_of_nodup order_complete.2.1,
+      order_complete.1]
+
 /-- Sampling uniformly before or after forgetting the auxiliary
 label changes the silent frequency. Both events respect the clock.
 Closure on a specified alphabet cannot choose the trial alphabet. -/
@@ -143,13 +151,69 @@ theorem silent_trials :
     (∀ g r, rootKind (rootAction g r) = rootKind r) ∧
     prob (univ.filter fun r : Root => rootKind r = 2) = 1/2 ∧
     prob ({2} : Finset (Fin 3)) = 1/3 := by
-  have hc : Fintype.card Root = 24 := by
-    rw [← card_univ, show (univ : Finset Root) = order.toFinset by
-      ext r; simp [order_complete.2.2 r], List.toFinset_card_of_nodup order_complete.2.1,
-      order_complete.1]
   refine ⟨root_kind_invariant, ?_, by norm_num [prob]⟩
-  rw [prob, root_kind_counts, hc]
+  rw [prob, root_kind_counts, root_count]
   change (↑(12 : ℕ) : ℝ) / ↑(24 : ℕ) = _
   norm_num
+
+
+/-- Closure's unit toll counts expected events even when the trials overlap. -/
+theorem unit_events {Ω : Type} [Fintype Ω] [DecidableEq Ω] {k : ℕ}
+    (E : Fin k → Finset Ω) :
+    expectedCost (OccupancyCost.cost {events := 1}) E = ∑ i, prob (E i) := by
+  rw [OccupancyCost.cost_oneEvent, expected_count_linear, one_mul]
+
+/-- One fully provisioned line. Even allowing time-dependent unit
+phases does not raise the stationary witness's price. -/
+theorem capacity :
+    IsGreatest {p : ℝ | ∃ z : Fin Delta → ℂ, (∀ t, z t * star (z t) = 1) ∧
+      p = ∑ t, E8Action.AlignedRestPhase.eigenphase (z t)} (capacityTerm baseline) := by
+  constructor
+  · refine ⟨fun _ => -1, by simp, ?_⟩
+    simp [E8Action.AlignedRestPhase.eigenphase, capacityTerm, Delta_eq]
+    ring
+  · rintro p ⟨z, _, rfl⟩
+    exact LineCount.refresh_phase_le z
+
+/-- A single vulnerable cell in the defect description × local star
+× one-line causal cone. The star includes the centre. Uniformity is
+on this product, stronger than invariance under aligned root rotations. -/
+theorem margin {X : Type} [Fintype X] [DecidableEq X]
+    (hc : Fintype.card X = Fintype.card (DefectDescription.Description baseline) *
+      (1 + Fintype.card (Fin 3 ⊕ Fin 2)) *
+      ∑ t ∈ range Delta, (Icc (-(t : ℤ)) t).card)
+    (x : X) : prob ({x} : Finset X) = marginTerm baseline := by
+  rw [prob, card_singleton, hc, DefectDescription.description_length.2.1,
+    PersistenceCounts.causal_cone_card, marginTerm_val]
+  norm_num [Delta_eq]
+
+/-- One Paper I minimal vertex trial per refresh, with a single
+provisioned line. This transport identity does not identify the
+ordered spin walk's persistence observable with the vertex. -/
+theorem vertex_price {V F E : ℕ} (T : Descartes.Triangulation V F)
+    (hE : 3 * F = 2 * E) (hχ : (V : ℝ) - E + F = 2)
+    (r : VertexTicks.Vertex) (e : Fin E8Values.sigma → VertexTicks.Target)
+    (he : Function.Injective e) (y : VertexTicks.Residual e)
+    (g : ZMod Delta → ℝ) (hg : ∀ i, g (i+1) = g i)
+    (mass : ∑ i, g i = mapTerm baseline) (i : ZMod Delta) :
+    Real.pi * (Delta : ℝ) + (∑ v, Descartes.defect T v) / (2 * Real.pi)
+      - prob ({y} : Finset (VertexTicks.Residual e)) - g i
+      + prob (VertexTicks.recordKeep r) * prob (univ \ univ.image e)
+      + marginTerm baseline = geometricIndex := by
+  have hcap : Real.pi * (Delta : ℝ) = capacityTerm baseline := by
+    simp [capacityTerm, Delta_eq]
+  rw [hcap, boundary_map T hE hχ, ← VertexTicks.record_protocol e he (fun _ : Unit => y) (),
+    ← VertexTicks.toll_from_update r e he, sub_neg_eq_add, sub_eq_add_neg, governor g hg mass i]
+  rfl
+
+
+/-- Uniform offers on the smallest rectangular direction register
+leave one third invalid. Sampling the ordered roots instead never
+offers an invalid code. Spare codes alone imply no repair charge. -/
+theorem code_occupancy (aux : Root → Fin 12)
+    (h : Function.Injective (ReversibleEncoding.encode rootKind aux)) :
+    prob (univ.image (ReversibleEncoding.encode rootKind aux)) = 2/3 := by
+  rw [prob, card_image_of_injective _ h, card_univ, root_count]
+  norm_num [Fintype.card_prod]
 
 end ParticleSubstrate.RefreshCost

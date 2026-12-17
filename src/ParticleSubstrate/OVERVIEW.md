@@ -341,32 +341,36 @@ price. `closed_step` gives exact agreement with the walk. An empty set
 or the zero vector would satisfy closure vacuously or trivially. The
 code must also represent the required distinct inputs.
 
-## Transition costs per ordered refresh
+## Minimal record price per refresh
 
-`RefreshCost` starts from `EventCount` with unit registrations. The
-architecture counts the ordered word once. A charge needs a specified
-baseline. The PM signs are `Requirements.Pillar.signs` as used by
-`NetIndex`. The rows below have different units until a common
-transition reading is supplied. Do not add the phase ceiling to a
-registration count or add the same 25 transitions a second time.
+`RefreshCost.vertex_price` transports the Paper I minimal vertex to the
+refresh using `VertexTicks` and the one-line bridge in `LineCount`.
+One trial of each indicated kind gives exactly `geometricIndex`.
+`unit_events` counts each event once, even for overlapping trials.
+The negative terms remove offers from an uncoordinated baseline.
 
-| Term | Result | Remaining input |
+| Pillar | Signed vertex term | Derivation and scope for the aligned walk |
 |---|---|---|
-| Capacity (+) | `LineCount.line_maximum_in_events` gives 43π per line. `masked_capacity` gives exactly kπ as the maximum on k occupied slots, hence 25π on the word alone. | Actual occupied lines, slots and phases |
-| Map (+) | A clock-invariant root price has three values. `orbit_bill` gives 6 forward, 6 backward and 12 silent weights plus the coin. Unit prices recover the word count. | Which additional transitions, if any, maintain the map |
-| Protocol (−) | `protocol_balance` separates duplicate attempts from distinct returns to the refresh. When all 25 register distinctly away from refresh the credit inside that word is zero. | Type and landing equivalence for any larger baseline |
-| Governor (−) | `governor_bound` limits suppression to 0–3 unit offers within the 28 non-axis addresses if all 25 registrations survive. Three requires offering all 28 and keeping exactly the word. | Which offers actually exist and are suppressed |
-| Toll (+) | `ordered_toll` gives 25/43 per uniformly sampled clock slot and 25 unit registrations per refresh. | A different tariff needs its own unit conversion |
-| Margin (+) | Recurrence bounds the period of a finite register. No recovery event follows from spare addresses. | Disturbance, viability and charged repairs |
+| Capacity | +43π | `capacity` gives the sharp provisioning price of one full line, attained by constant −1. The walk's required line count remains to be shown. |
+| Map | +2 | `boundary_map` counts the turns of a spherical boundary. The direction code by itself specifies no such boundary. |
+| Protocol | −1/167 | `coordinated_successor` removes one target among 4 × 43 cells less five occupied cells. Requires this target space and successor. |
+| Governor | −2/43 | `governor` spreads two regulator turns uniformly. Seriality alone fixes no suppressed mass. |
+| Toll | +334/(32³ · 5 · 172) | `toll` pulls two orientations of a held reading back to any refresh and excludes five aliased cells. Requires three independently sampled legs and a direction, once per refresh. |
+| Margin | +1/(31 · 6 · 43²) | `margin` counts a single vulnerable cell in the description, local star and causal cone. The walk needs its own vulnerability test or agreement with this one. |
 
-Uniform sampling over active services instead of time gives shares
-25/32 for the word, 4/32 for the axis and 3/32 unassigned
-(`service_shares`). This uses full label invariance on the sampling
-measure. The aligned clock group alone need not make a priced operation
-uniform. The axis reads add zero under `VectorChart.reserved_bill`.
-Repair work is separate. Neither direction convention changes these
-totals. `signed_refresh` gives the common-unit sum conditional on the
-remaining event laws. No numerical net index is asserted.
+**What the ordered word determines.** The 12 + 12 roots and one coin
+cannot replace the 16 + 16 services under port reversal (`word_not_closed`).
+Uniform roots give silent probability 1/2 and uniform orbit tags give 1/3
+(`silent_trials`). The reversible 3 × 12 code uses 2/3 of its cells
+(`code_occupancy`). None of these frequencies by itself counts a failed
+record. The three spare service addresses carry no inferred price.
+The direction numbering drops out of the vertex calculation.
+
+A calibrated through current on every root would cost 24α before the
+coin (`calibrated_roots`). Every orbit also permits direct routing at
+the reference key (`direct_at_reference`). Clock symmetry alone leaves
+the three weights of `orbit_bill`. A separate walk impedance would
+require a local persistence observable and its trial law.
 
 ## Sector pillars
 
