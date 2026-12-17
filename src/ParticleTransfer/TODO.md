@@ -25,12 +25,12 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
   V_cb = Hp (H = c13, a 10⁻⁵ effect). Named booking premise; settle only if a value needs it.
 
 - **Promotion service identity.** Show that the two refresh traversals of each sign reuse opposite booked walls within one promotion refresh (SCOPE, Signed promotion return).
-  Lead: the saving is the sphere's covering πD = 2πχ, two orientation streams at 2π each
-  (`LightPair.pair_runs_closure`, `BoundaryInterface.streams_price`). The booking is the two signs of the
-  temporal lepton axis on both walls. Time orientation ↔ stream is `LightPair.tracked_direction`, and the
-  lepton axis is the clock row (`RequirementRows`). If the covering's D keys are the booked keys under that
-  map, Rule 1 credit (the owner books the covering, `BoundaryCredits.shared_credit`) gives `signed_credit_iff`
-  without a separate witness.
+  Named premise for now (narrowed three times: witness, key map, timing; lessons rule). Lead if a
+  value needs it: the timing obstruction assumes one runner whose double cover spans two refreshes. The
+  nucleon's `2πχ` instead comes from two runners in one refresh (`LightPair.pair_runs_closure`: u and d
+  together run every stream, two spin-half covers). The reference is also a doublet: its two signs (ν, e)
+  may be the two runners, each giving one cover per refresh, so that all four covering keys fall in the
+  same refresh as the booking.
 
 ## Leptons
 
