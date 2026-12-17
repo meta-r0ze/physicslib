@@ -179,7 +179,11 @@ theorem cap_readout (g : ℝ) (hg : 1 ≤ g) (q : RepairBudget.ExactRepair)
   (BudgetReadout.budget_readout q f hf h).symm
 
 /-- Every positive radius supports exact envelope reset on the same
-period clock. Event calibration alone supplies no displacement scale. -/
+period clock. The common radius is an unread freedom of this scalar
+model. CoherentBudget.exact and GaugeWalkBudget.exact accept every
+displacement, and ClockSites.gauge_stream_repair works for every live
+doublet. Neither their reset nor the clock uses this envelope. The
+site tolerance in SectorDisturbance.site_envelope has different units. -/
 theorem free_radius (g : ℝ) (hg : 1 ≤ g) (r : ℝ) (hr : 0 < r) :
     ∃ b : Scale, b.W = r ∧ b.R = r ∧ (model p b g hg).mapGain = 1 ∧
       (model p b g hg).tollFloor = 1 ∧ Persists (model p b g hg) :=
