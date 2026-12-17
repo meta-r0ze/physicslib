@@ -14,16 +14,17 @@ permutation is NOT the raw clock exchange. Keeping both clock and reference
 rays fixes all ParticleAction keys instead (TrialityWalk.reference_ray_fixes_generations).
 
 balanced_rows_of_reference_pair additionally takes a phased column relation
-to the supplied matrix rows. Calling those rows mu and tau, and taking the
-reference column as nu2, are application inputs. No physical key ordering is
+to the supplied matrix rows. On the omitted chart the exchanged rows are mu and tau
+(`LeptonRoutes.reference_exchange_mu_tau`). Taking the reference column as nu2 is an
+application input (neutral column labels: ParticleConstants TODO, "Neutrino rows"). No physical key ordering is
 selected. ParticleAction.Transfer.ExchangeConventions.reference_transport gives the exact key pair.
 The canonical all-time single-frequency theorem is E8Constants.OnShell.
 
 column2_difference gives the standard-parameter balance equation; paper_on_rule
 checks the defined PMNS matrix exactly. column2_difference_conj and
 conjugate_cost_tie show that this equation and squared-entry costs do not
-select a CP sign. The negative-sine branch remains a supplied orientation
-readout. Neither this balance nor its CP branch derives a physical generator.
+select a CP sign. The sign follows from the quark sign through the readout
+(`FlavorCurrent.lepton_readout_reverses`). Neither this balance nor its CP branch derives a physical generator.
 -/
 
 noncomputable section

@@ -42,6 +42,17 @@ theorem atmospheric_wall :
     startsInside (indexTransport 0) = true ∧ startsInside (indexTransport 2) = false := by
   decide +kernel
 
+/-- **The reference exchange is the μ–τ exchange.** On the omitted chart the charged rows
+e, μ, τ have addresses 0, 2, 1 (`packet`), and `referenceOmittedExchange` swaps addresses 1 and 2
+while fixing the reference's 0. So the pair balanced by `ReferenceFlavor.reference_omitted_pair_balance`
+is μ and τ, from the family order (ParticleConstants `MassHop.ladder_order`) and the chart, not as an
+application input. The exchange does not preserve walls (`atmospheric_wall`). -/
+theorem reference_exchange_mu_tau :
+    referenceOmittedExchange (indexTransport 0) = indexTransport 2 ∧
+      referenceOmittedExchange (indexTransport 2) = indexTransport 0 ∧
+      referenceOmittedExchange (indexTransport 1) = indexTransport 1 := by
+  decide +kernel
+
 /-- Translating all addresses is orientation preserving, unlike the
 reference-omitted exchange in LinkFlux. -/
 theorem cyclic : ∀ a b s : Fin 3,

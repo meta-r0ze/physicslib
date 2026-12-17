@@ -32,7 +32,9 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 - **12.** Moved to Named premises (whole-jump conductance).
 - **23.** Reduced to cited readings (SCOPE, Lepton 23: `conducted_offset`, `atmospheric_wall`). Audit one step:
   the conducted share is held on the owner's wall.
-- **Phase.** Establish selective column-two balance (the lepton cosine). The quark–lepton sign
+- **Phase.** Establish selective column-two balance (the lepton cosine). Rows μ, τ are derived
+  (`reference_exchange_mu_tau`). Blocked on ParticleConstants "Neutrino rows" for the ν₂ column.
+  Then: why the reference column's cost is wall-blind when column 3 is not (SCOPE). The quark–lepton sign
   contrast is derived (`FlavorCurrent.lepton_readout_reverses`); the overall sign is the wall-naming
   convention.
 - **Neutral labels.** Owned by ParticleConstants TODO, "Neutrino rows" (the PMNS readout needs
