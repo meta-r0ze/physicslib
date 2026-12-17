@@ -1,3 +1,5 @@
+import E8Substrate.Descartes
+import E8Substrate.NetCost
 import ParticleSubstrate.VertexTicks
 import ParticleSubstrate.LineCount
 import ParticleSubstrate.SpinRootFamily
@@ -112,5 +114,42 @@ theorem direct_at_reference (k : Glue) (hk : k ≠ 0) (r : Root) :
     E8Transfer.ReferenceRouting.Direct k (k + E8Action.ClockAlignment.glueKey r.val) := by
   rw [LineCount.update_preserves_key]
   exact (SectorToll.reference_routing k k hk hk).mpr rfl
+
+
+/-- The minimal spherical defect pays curvature in full turns.
+The three orbit tags are a different code. -/
+theorem boundary_map {V F E : ℕ} (T : Descartes.Triangulation V F)
+    (hE : 3 * F = 2 * E) (hχ : (V : ℝ) - E + F = 2) :
+    (∑ v, Descartes.defect T v) / (2 * Real.pi) = mapTerm baseline := by
+  rw [Descartes.sphere_two_turns T hE hχ]
+  norm_num [mapTerm, baseline]
+
+/-- Coordination removes one residual target from the uncoordinated
+baseline. A target lives on the boundary × time grid, so the three
+unallocated service labels do not form the denominator. -/
+theorem coordinated_successor (e : Fin E8Values.sigma → VertexTicks.Target)
+    (he : Function.Injective e) (y : VertexTicks.Residual e)
+    (B : Finset (VertexTicks.Residual e)) (hy : y ∈ B) :
+    (NetCost.vacuumLedger {y} B).value = prob B + protocolTerm baseline := by
+  have h : ({y} : Finset _) ⊆ B := singleton_subset_iff.mpr hy
+  rw [NetCost.vacuum_ledger_value _ _ h, removal_subtracts _ _ h,
+    ← VertexTicks.record_protocol e he (fun _ : Unit => y) ()]
+  ring
+
+/-- Sampling uniformly before or after forgetting the auxiliary
+label changes the silent frequency. Both events respect the clock.
+Closure on a specified alphabet cannot choose the trial alphabet. -/
+theorem silent_trials :
+    (∀ g r, rootKind (rootAction g r) = rootKind r) ∧
+    prob (univ.filter fun r : Root => rootKind r = 2) = 1/2 ∧
+    prob ({2} : Finset (Fin 3)) = 1/3 := by
+  have hc : Fintype.card Root = 24 := by
+    rw [← card_univ, show (univ : Finset Root) = order.toFinset by
+      ext r; simp [order_complete.2.2 r], List.toFinset_card_of_nodup order_complete.2.1,
+      order_complete.1]
+  refine ⟨root_kind_invariant, ?_, by norm_num [prob]⟩
+  rw [prob, root_kind_counts, hc]
+  change (↑(12 : ℕ) : ℝ) / ↑(24 : ℕ) = _
+  norm_num
 
 end ParticleSubstrate.RefreshCost
