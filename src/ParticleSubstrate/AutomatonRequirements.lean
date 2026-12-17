@@ -1,3 +1,6 @@
+import ParticleSubstrate.VertexTicks
+import ParticleSubstrate.LineCount
+import ParticleSubstrate.SectorToll
 import E8Action.Machine.CarrierWeyl
 import Mathlib.NumberTheory.Real.Irrational
 import E8Action.ConfinedAxialCurrent
@@ -610,5 +613,96 @@ theorem ordered_factors_outside (q : ℕ) [NeZero q] {G : Type*} [Group G] [Fint
   rw [FixedWalk.fixed_unique a hR hV hI]
   simpa only [mul_div_cancel_right₀ t (by norm_num : (2 : ℝ) ≠ 0)] using
     periodic_factors_outside q ρ (t * 2) (mul_ne_zero ht (by norm_num))
+
+open Finset PersistenceMechanics PersistenceMechanics.EventCount
+
+/-- The weaker clock symmetry alone gives three orbit prices.
+Both the ordered root total and the coin charge are independent
+of the traffic convention. Uniform pricing is a special case. -/
+theorem orbit_bill (w : AlignedRootWalk.Root → ℝ) (coin : ℝ)
+    (inv : ∀ g r, w (rootAction g r) = w r) :
+    (order.map w).sum + coin =
+      6*w (seed 0) + 6*w (seed 1) + 12*w (seed 2) + coin := by
+  have he : w = (fun r => w (seed (rootKind r))) := by
+    funext r
+    obtain ⟨g,hg⟩ := orbit_hit r
+    exact (congrArg w hg.symm).trans (inv g _)
+  conv_lhs => rw [he]
+  exact congrArg (· + coin) (SpinRootFamily.rate_sum (fun i => w (seed i)))
+
+/-- The 25 booked occurrences cannot replace the 32 leg labels:
+any set closed under refresh reversal has even cardinality. -/
+theorem word_not_closed (W : Finset Service) (hw : W.card = 25) :
+    ∃ s ∈ W, VertexTicks.flipAddr s ∉ W := by
+  by_contra! h
+  have he : (W.filter fun s => s.2.1 ≠ 0) =
+      (W.filter fun s => s.2.1 = 0).image VertexTicks.flipAddr := by
+    ext ⟨a,i,k⟩
+    rw [mem_filter,mem_image]
+    constructor
+    · rintro ⟨hs,hi⟩
+      have hi' : i ≠ 0 := hi
+      fin_cases i
+      · contradiction
+      · exact ⟨_,mem_filter.mpr ⟨h _ hs,rfl⟩,rfl⟩
+    · rintro ⟨⟨b,j,l⟩,hx,hx'⟩
+      obtain ⟨hm,hj⟩ := mem_filter.mp hx
+      change j = 0 at hj
+      subst j
+      rw [← hx']
+      exact ⟨h _ hm,by change (1 : Fin 2) ≠ 0; decide⟩
+  have hi : Function.Injective VertexTicks.flipAddr := by
+    have hh : Function.Involutive VertexTicks.flipAddr := by
+      rintro ⟨s,i,c⟩
+      simp [VertexTicks.flipAddr]
+    exact hh.injective
+  have hsum := card_filter_add_card_filter_not (s := W) (fun s => s.2.1 = 0)
+  rw [he,card_image_of_injective _ hi] at hsum
+  omega
+
+/-- A root step starting in the nonzero reference class stays
+eligible for the direct route. In every root orbit this is a
+counterexample to inferring a mandatory node leg from the hop label. -/
+theorem direct_at_reference (k : Glue) (hk : k ≠ 0) (r : AlignedRootWalk.Root) :
+    E8Transfer.ReferenceRouting.Direct k (k + E8Action.ClockAlignment.glueKey r.val) := by
+  rw [LineCount.update_preserves_key]
+  exact (SectorToll.reference_routing k k hk hk).mpr rfl
+
+private theorem root_count : Fintype.card AlignedRootWalk.Root = 24 := by
+    rw [← card_univ, show (univ : Finset AlignedRootWalk.Root) = order.toFinset by
+      ext r; simp [order_complete.2.2 r], List.toFinset_card_of_nodup order_complete.2.1,
+      order_complete.1]
+
+/-- Sampling uniformly before or after forgetting the auxiliary
+label changes the silent frequency. Both events respect the clock.
+Closure on a specified alphabet cannot choose the trial alphabet. -/
+theorem silent_trials :
+    (∀ g r, rootKind (rootAction g r) = rootKind r) ∧
+    prob (univ.filter fun r : AlignedRootWalk.Root => rootKind r = 2) = 1/2 ∧
+    prob ({2} : Finset (Fin 3)) = 1/3 := by
+  refine ⟨root_kind_invariant, ?_, by norm_num [prob]⟩
+  rw [prob, root_kind_counts, root_count]
+  change (↑(12 : ℕ) : ℝ) / ↑(24 : ℕ) = _
+  norm_num
+
+/-- Uniform offers on the smallest rectangular direction register
+leave one third invalid. Sampling the ordered roots instead never
+offers an invalid code. Spare codes alone imply no repair charge. -/
+theorem code_occupancy (aux : AlignedRootWalk.Root → Fin 12)
+    (h : Function.Injective (ReversibleEncoding.encode rootKind aux)) :
+    prob (univ.image (ReversibleEncoding.encode rootKind aux)) = 2/3 := by
+  rw [prob, card_image_of_injective _ h, card_univ, root_count]
+  norm_num [Fintype.card_prod]
+
+/-- The nonorigin corners covered by FixedWalk.fixed_doublers_gapped
+occupy seven of eight Boolean addresses. -/
+theorem corner_offers :
+    let B := univ.filter fun b : Fin 3 → Bool => 1 ≤ WilsonRoots.cornerCount b
+    B.card = 7 ∧ prob B = 7/8 := by
+  intro B
+  have h : B.card = 7 := by decide +kernel
+  refine ⟨h, ?_⟩
+  rw [prob, h]
+  norm_num [Fintype.card_fun]
 
 end ParticleSubstrate.AutomatonRequirements

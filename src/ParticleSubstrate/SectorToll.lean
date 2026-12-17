@@ -1,3 +1,4 @@
+import ParticleSubstrate.SpinRootFamily
 import PersistenceMechanics.PillarNecessity
 import ParticleSubstrate.NodeCarriers
 import E8Action.CommonResponse
@@ -124,5 +125,19 @@ its existing filter product remains PersistenceEvents.toll_persistence. -/
 theorem substrate_persistence_price :
     CommonResponse.responseCost 1 1 (tollTerm baseline)=tollTerm baseline := by
  simp [CommonResponse.responseCost]
+
+open AlignedRootWalk
+
+/-- Testing the node-leg interpretation requires a calibrated current
+for each direction. With that extra condition the sum prices 24
+through trials, distinct from a single vertex keeping trial. -/
+theorem calibrated_roots (w : Root → ℝ)
+    (h : ∀ r nL nR, HandoffAdmittance.leftOutflow (w r) nL nR - nL =
+      causalCoupling * (nR-nL)) :
+    (order.map w).sum = 24 * causalCoupling := by
+  have he : w = fun _ => causalCoupling := funext fun r =>
+    (SectorToll.calibrated_leg_price _ (h r)).1
+  rw [he]
+  exact (SpinRootFamily.rate_sum (fun _ => causalCoupling)).trans (by ring)
 
 end ParticleSubstrate.SectorToll

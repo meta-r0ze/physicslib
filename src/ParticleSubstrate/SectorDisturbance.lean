@@ -1,3 +1,4 @@
+import PersistenceMechanics.MinimumMargin
 import ParticleSubstrate.GenerationClock
 import ParticleSubstrate.ClockSites
 import ParticleSubstrate.OddReferenceSource
@@ -235,5 +236,25 @@ theorem forward_step_key_and_site (z : V) :
   refine ⟨?_, ?_⟩
   · rw [glueKey_add, root_key_zero, add_zero]
   · exact ClockSites.site_add_forward _ z (by decide +kernel)
+
+open PersistenceMechanics
+
+/-- Under the scalar repair law at the mode model's unit gain, a
+closed disturbance envelope fits the open site cell exactly below
+half a site. Equality fails already at the first tick. -/
+theorem site_envelope (W : ℝ) (hw : 0 ≤ W) :
+    (∀ w : ℕ → ℝ, (∀ t, |w t| ≤ W) → ∀ t,
+      MinimumMargin.response 1 w t ∈ Set.Ioo (-1/2 : ℝ) (1/2)) ↔ W < 1/2 := by
+  constructor
+  · intro h
+    simpa [MinimumMargin.response] using
+      (h (fun _ => W) (fun _ => (abs_of_nonneg hw).le) 1).2
+  · intro h w hbound t
+    cases t with
+    | zero => norm_num [MinimumMargin.response]
+    | succ t =>
+      have ht := abs_lt.mp ((hbound t).trans_lt h)
+      simp only [MinimumMargin.response, one_mul, sub_self, zero_add, Set.mem_Ioo]
+      exact ⟨by linarith [ht.1], ht.2⟩
 
 end ParticleSubstrate.SectorDisturbance

@@ -1,3 +1,5 @@
+import E8Action.RayPersistence
+import E8Substrate.ClockScale
 import PersistenceMechanics.UnitaryPillars
 import E8Action.ReferenceDetuning
 import E8Action.SplitUpdate
@@ -207,5 +209,28 @@ theorem crossing_removal_cost (baselineEvents : Finset (Fin 3 × Fin 3)) :
   tauto
  rw [he] at h
  exact h
+
+open E8Substrate.ClockScale E8Substrate.E8Values
+
+/-- Remove exchange on the centred Wilson slice while retaining
+the two occupied coordinates. At the actual clock step their free
+drives cannot return to the same ray. The test is independent of
+which occupied vector is offered, including after free evolution. -/
+theorem free_misses (u : Fin 2 → ℂ) (hu : u 0 ≠ 0 ∧ u 1 ≠ 0) :
+    let ω : Fin 2 → ℝ := ![1/2, -1/2]
+    ¬ ∃ c : ℂ, ∀ i, u i * Complex.exp (-((ω i * recordTick.electronUnits : ℝ) : ℂ) *
+      Complex.I) = c * u i := by
+  intro ω
+  have hv : u ≠ 0 := fun h => hu.1 (congrFun h 0)
+  have hb : ∀ i, u i ≠ 0 → -Real.pi ≤ ω i * recordTick.electronUnits ∧
+      ω i * recordTick.electronUnits < Real.pi := by
+    intro i _
+    fin_cases i <;> norm_num [ω, recordTick, Delta_eq] <;> constructor <;>
+      linarith [Real.pi_gt_three]
+  rw [RayPersistence.one_tick_iff_of_band ω u hv _ recordTick.positive.ne' hb,
+    RayPersistence.persists_iff_single_energy ω u hv]
+  rintro ⟨e,h⟩
+  have h' := (h 0 hu.1).trans (h 1 hu.2).symm
+  norm_num [ω] at h'
 
 end ParticleSubstrate.SectorPillarsCPG
