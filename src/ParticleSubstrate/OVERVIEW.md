@@ -218,9 +218,8 @@ components are occupied the rotating phase is relative.
 | Finiteness | Capacity | N = 32 service addresses. `service_bits` gives exactly five bits per address. `address_bits` distinguishes spin labels from directions. | Which discrete records form a closed alphabet under the update? |
 | Finiteness | Margin | `service_return` specializes `bounded_return` to a permutation of addresses, giving period ≤ N for each address. | This is a recurrence bound. Paper I’s embedding load counts intrinsic information and two coordinate locations. A separate walk resolution floor needs its own retained state. |
 
-`SubstrateSchedule.serial_duration` and `serial_rate_bound` price a serial
-service contract. `RestSchedule.factor_serialization_obstruction` already
-excludes the symmetric word even ignoring its coin under that contract.
+`serial_iff` is the canonical serialization count (25 ordered, 49 symmetric with the coin);
+it replaces the retired 48-factor serial-slot lemmas.
 `both_words` shows why reversibility alone cannot select the shorter word.
 At rest `SpinRootFamily.wall_rest_coin` reduces both half-passes to the
 same rotation A. `fuse_iff` shows that moving the coin to the end gives
@@ -326,10 +325,9 @@ permits another assignment at the same total cost.
 ### Reference booking on the refresh
 
 `SubstrateSchedule.VectorChart` permits either direction and any carrier coding per sector.
-For any omitted classes admitting vectors, `exists_chart`, `witness` and `unique` give the
-only vector-confined, sector-symmetric booking of size D invariant under the axis stabilizer.
-Its keys are both signs on axis zero in each sector. A spatial three-cycle alone produces
-three distinct off-axis images, hence six services after sector exchange. Four cannot hold them.
+For any omitted classes admitting vectors, `exists_chart` and `witness` give the axis booking:
+both signs on axis zero in each sector. `least_hop_support` and `visits_of_fresh_errors` select it
+from the signed comparison task (the retired `unique` assumed its size and symmetry instead).
 The witness is invariant under every carrier relabeling preserving axis membership.
 
 The D-service budget is supplied. Eligibility only requires the vector class for a nonempty

@@ -54,7 +54,7 @@ physical executions.
 
 The reference booking is no longer free. Under confinement to the vector
 class, sector exchange, the axis stabilizer and D services, it is the two
-lepton-axis signs in each sector (`VectorChart.unique`), leaving 2·(6+8)
+lepton-axis signs in each sector (`VectorChart.least_hop_support`), leaving 2·(6+8)
 services (`VectorChart.residual`). Why physical maintenance has those
 properties is open. The rest of the joint labelled stochastic execution of
 reference and sector (wall/class map, attempt and read law, tick-to-slot
@@ -205,27 +205,12 @@ theorem rate_conversion (timing : Timing) (p : ℝ) :
  unfold PersistenceMechanics.OperationalClock.tickCount
  ring
 
-/-- If each factor is a distinct serial slot, a tick needs at least 48
-slots before the coin. This does not assume such primitive admission. -/
-theorem serial_duration (N : ℕ)
- (slot : Fin (AlignedRootWalk.order++AlignedRootWalk.order.reverse).length → Fin N)
- (h : Function.Injective slot) : 48≤N := by
- have hb := serialization_bound slot h
- simpa only [RestSchedule.root_factor_inventory] using hb
-
-/-- Under that serial model, nonnegative per-tick work has this refresh upper
-bound. A parallel implementation and its timing need a separate execution proof. -/
-theorem serial_rate_bound (N : ℕ) (hN : 48≤N) (p : ℝ) (hp : 0≤p) :
- (Delta:ℝ)*p/(N:ℝ)≤(Delta:ℝ)*p/48 := by
- have hn : (48:ℝ)≤N := by exact_mod_cast hN
- exact div_le_div_of_nonneg_left (mul_nonneg (by norm_num [Delta_eq]) hp) (by norm_num) hn
-
 /-! ## Reference data and the missing execution ownership
 The internal vector-class reference and its lepton axis, zero reference-wall
 detuning, uniform background results and reserved-frame pricing do not assign
 a subset of these D4 channel services. D4 sectors and outer walls are different
 labels. Counting alone leaves the booking free (`reference_booking_free`);
-`VectorChart.unique` adds the maintenance constraints that select it. A
+`VectorChart.least_hop_support` and `visits_of_fresh_errors` add the maintenance task that selects it. A
 zero reserved-cell extra price is not zero read work.
 -/
 
@@ -275,7 +260,7 @@ theorem reference_beta_zero (p : ℝ) (hp : p<1/2)
  linarith
 
 /-- Counting alone: neither the stationary-vector equations nor the extra
-read-price table select a booking (the constrained case is `VectorChart.unique`). These are alternative accounting annotations, not claims
+read-price table select a booking (the constrained case is `VectorChart.least_hop_support`). These are alternative accounting annotations, not claims
 that a physical reference can omit maintenance or own every service. -/
 theorem reference_booking_free (R : Refresh) :
  (bookedSlots R ∅).card=0 ∧ (bookedSlots R Finset.univ).card=32 := by
@@ -312,7 +297,7 @@ factor cancels in their ratio.
 
 The remaining missing object is the admitted joint labelled stochastic
 execution of reference and sector on the forced refresh. Ownership is
-conditionally fixed (`VectorChart.unique`). It must still give the
+conditionally fixed (`VectorChart.least_hop_support`). It must still give the
 D4-class/outer-wall/operator identification, opportunities and their clock,
 conditional primitive attempts and the occupied reference response. Only that
 object could make a residual quota determine the p used in heat_matches.
@@ -425,49 +410,6 @@ theorem axis_card : C.axisBooking.card = D := by
 theorem booked (s : Fin 2) (v : V) :
     C.key (s,v) ∈ C.axisBooking ↔ onLepton v = true := by
   simp [axisBooking, C.inj.eq_iff]
-
-/-- A subgroup of the axis stabilizer suffices. The three rotations
-of a spatial vector are distinct, whatever its sign. -/
-private def turn : Fin 3 → Equiv.Perm (Fin 4) :=
-  ![1, Equiv.swap 1 2 * Equiv.swap 2 3, Equiv.swap 2 3 * Equiv.swap 1 2]
-
-private theorem spatial : ∀ v : V, onLepton v = false →
-    ∀ i j : Fin 3, permute 0 (turn i) v = permute 0 (turn j) v → i = j := by
-  decide +kernel
-
-/-- Confinement, sector symmetry and even just the unsigned axis
-stabilizer force the four keys. The size is an input, not a consequence
-of eligibility. -/
-theorem unique (B : Booking) (size : B.card = D)
-    (confined : ∀ x ∈ B, serviceClass o x = 0)
-    (swap : ∀ s t v, C.key (s,v) ∈ B → C.key (t,v) ∈ B)
-    (symm : ∀ s v (p : Equiv.Perm (Fin 4)), p 0 = 0 →
-      C.key (s,v) ∈ B → C.key (s,permute 0 p v) ∈ B) :
-    B = C.axisBooking := by
-  apply Finset.eq_of_subset_of_card_le _ (by rw [axis_card,size])
-  rintro ⟨s,d,k⟩ hx
-  have hd : d = C.dir s := by
-    apply (finSuccAboveEquiv (o s)).injective
-    exact Subtype.ext ((confined _ hx).trans (C.vectorClass s k).symm)
-  subst d
-  let v := (C.code s).symm k
-  have he : C.key (s,v) = (s,C.dir s,k) := by simp [key,v]
-  rw [← he] at hx ⊢
-  rw [booked]
-  by_contra hf
-  have hv := spatial v (Bool.eq_false_iff.mpr hf)
-  let f := fun x : Fin 2 × Fin 3 => C.key (x.1,permute 0 (turn x.2) v)
-  have hi : Function.Injective f := by
-    rintro ⟨a,i⟩ ⟨b,j⟩ h
-    obtain ⟨hab,hij⟩ := Prod.mk.inj (C.inj h)
-    exact Prod.ext hab (hv i j hij)
-  have sub : Finset.univ.image f ⊆ B := by
-    intro y hy
-    obtain ⟨⟨a,i⟩,_,rfl⟩ := Finset.mem_image.mp hy
-    exact symm a v (turn i) (by fin_cases i <;> rfl) (swap s a v hx)
-  have h := Finset.card_le_card sub
-  rw [Finset.card_image_of_injective _ hi, size] at h
-  simp at h
 
 theorem residual : (remaining C.axisBooking).card = 2 * (6 + 8) := by
   rw [remaining_card, axis_card, D_eq]

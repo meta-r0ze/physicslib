@@ -138,16 +138,6 @@ theorem root_factor_inventory :
  (AlignedRootWalk.order++AlignedRootWalk.order.reverse).length=48 := by
  rw [List.length_append,List.length_reverse,AlignedRootWalk.order_complete.1]
 
-/-- Assigning one distinct substrate slot to every symmetric root factor
-already overbooks a refresh. The missing factor-to-operation map matters. -/
-theorem factor_serialization_obstruction
- (slot : Fin (AlignedRootWalk.order++AlignedRootWalk.order.reverse).length → Fin Delta) :
- ¬ Function.Injective slot := by
- intro h
- have hb := serialization_bound slot h
- rw [root_factor_inventory] at hb
- norm_num [Delta_eq] at hb
-
 /-- Arbitrary, unspecified sector/reference counts do not automatically fit. -/
 theorem overbooked (counts : Kind → ℕ) (h : 43<total counts) : ¬ Fits counts := by
  intro hf
