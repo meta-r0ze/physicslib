@@ -24,7 +24,7 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 - **Promotion read locally or at the output.** `CKM.ckm` sets b = p/H; a local reading gives
   V_cb = Hp (H = c13, a 10⁻⁵ effect). Named booking premise; settle only if a value needs it.
 
-- **Promotion service identity.** Exhibit one feasible one-cell return whose payload work is exactly the two signed comparisons on both banks (SCOPE, Signed promotion return).
+- **Promotion service identity.** Show that the two refresh traversals of each sign reuse opposite booked walls within one promotion refresh (SCOPE, Signed promotion return).
   Lead: the saving is the sphere's covering πD = 2πχ, two orientation streams at 2π each
   (`LightPair.pair_runs_closure`, `BoundaryInterface.streams_price`). The booking is the two signs of the
   temporal lepton axis on both walls. Time orientation ↔ stream is `LightPair.tracked_direction`, and the

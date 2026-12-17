@@ -1,3 +1,4 @@
+import ParticleConstants.LightPair
 import ParticleTransfer.TransferGraph
 import ParticleSubstrate.SubstrateSchedule
 import ParticleTransfer.CKM
@@ -170,5 +171,92 @@ theorem selected_return {o : Choice} (C : VectorChart o)
   have credit := (full_credit_iff jobs C.axisBooking hj).mpr sub
   refine ⟨width, (refresh_credit_iff C jobs hj).mp credit, ?_⟩
   rw [width, Nat.cast_one, credit, vcb_eq]
+
+open ParticleConstants ParticleSubstrate.WallRestPhase ParticleSubstrate.RestWorkload
+
+/-- The double cover advances refresh parity while retaining the decoded
+sign. Even the projection to a *fixed* wall preserves that sign. -/
+theorem cover_sign (e : Bool ≃ BoundaryInterface.Stream) (p : Ports)
+    (odd : Bool) (v : Bool → V) (s : Fin 2) {o : Choice} (C : VectorChart o) :
+    C.key (s, v (e.symm (Bool.xor (!odd) (((step (arcMarkers 43))^[43] p).2)))) =
+      C.key (s, v (e.symm (Bool.xor odd p.2))) := by
+  rw [LightPair.tracked_direction]
+
+/-- Project the two traversals of each tracked orientation to services.
+The sign representatives exist by the first clause of least_hop_support.
+A sheet is a refresh parity in wall_double_cover. Its destination bank
+is an argument because light_wall_type types banks, not times. -/
+def coverJobs {o : Choice} (C : VectorChart o) (v : Bool → V)
+    (wall : Bool → Bool → Fin 2) : Booking :=
+  Finset.univ.image fun x : Bool × Bool => C.key (wall x.1 x.2, v x.1)
+
+/-- Exact missing-key test. Repeating a bank on one sign loses just
+the opposite bank for that sign, regardless of the other stream. -/
+theorem missing_cover_key {o : Choice} (C : VectorChart o) (v : Bool → V)
+    (hv : ∀ b, onLepton (v b) = true ∧ positive (v b) = b)
+    (wall : Bool → Bool → Fin 2) (b : Bool) (s : Fin 2) :
+    C.key (s,v b) ∈ C.axisBooking \ coverJobs C v wall ↔
+      wall b false ≠ s ∧ wall b true ≠ s := by
+  rw [Finset.mem_sdiff, C.booked, (hv b).1, and_iff_right rfl]
+  constructor
+  · intro h
+    have miss (t : Bool) : wall b t ≠ s := by
+      intro he
+      apply h
+      exact Finset.mem_image.mpr ⟨(b,t), Finset.mem_univ _, by simp [he]⟩
+    exact ⟨miss false, miss true⟩
+  · rintro ⟨hf,ht⟩ h
+    obtain ⟨⟨a,t⟩,_,he⟩ := Finset.mem_image.mp h
+    have eq : (wall a t, v a) = (s,v b) := C.inj he
+    have hab : a = b := (hv a).2.symm.trans
+      ((congrArg positive (congrArg Prod.snd eq)).trans (hv b).2)
+    subst a
+    cases t
+    · exact hf (congrArg Prod.fst eq)
+    · exact ht (congrArg Prod.fst eq)
+
+/-- The projected services exhaust the booking iff each sign changes
+banks. Either starting bank works, independently for each sign.
+Rule 1 credits two shared reference data independently of chart
+(BoundaryCredits.shared_credit and credit_independent_of_chart).
+Neither its attachment nor its credit contains this bank transition. -/
+theorem cover_booking_iff {o : Choice} (C : VectorChart o) (v : Bool → V)
+    (hv : ∀ b, onLepton (v b) = true ∧ positive (v b) = b)
+    (wall : Bool → Bool → Fin 2) :
+    coverJobs C v wall = C.axisBooking ↔ ∀ b, wall b false ≠ wall b true := by
+  constructor
+  · intro he b hab
+    have miss := missing_cover_key C v hv wall b (1 - wall b false)
+    rw [he, Finset.sdiff_self] at miss
+    have hn : wall b false ≠ 1 - wall b false := by
+      generalize wall b false = i
+      fin_cases i <;> decide
+    exact Finset.notMem_empty _ (miss.mpr ⟨hn, hab ▸ hn⟩)
+  · intro h
+    apply Finset.Subset.antisymm
+    · intro j hj
+      obtain ⟨⟨b,t⟩,_,rfl⟩ := Finset.mem_image.mp hj
+      exact (C.booked _ _).mpr (hv b).1
+    · apply C.least_hop_support.2
+      intro b
+      refine ⟨v b,(hv b).1,(hv b).2,fun s => ?_⟩
+      by_contra hn
+      obtain ⟨hf,ht⟩ := (missing_cover_key C v hv wall b s).mp
+        (Finset.mem_sdiff.mpr ⟨(C.booked _ _).mpr (hv b).1,hn⟩)
+      have hd := h b
+      omega
+
+/-- If raw stream direction addresses the wall bijectively, reversal
+does supply the bank change. The chart can be named either way.
+This identifies labels only, without merging distinct refresh times. -/
+theorem direction_booking {o : Choice} (C : VectorChart o) (v : Bool → V)
+    (hv : ∀ b, onLepton (v b) = true ∧ positive (v b) = b)
+    (e : Bool ≃ BoundaryInterface.Stream) (bank : BoundaryInterface.Stream ≃ Fin 2) :
+    coverJobs C v (fun b odd => bank (Bool.xor odd (e b))) = C.axisBooking := by
+  apply (cover_booking_iff C v hv _).mpr
+  intro b h
+  have he := bank.injective h
+  change Bool.xor false (e b) = Bool.xor true (e b) at he
+  cases hdir : e b <;> rw [hdir] at he <;> contradiction
 
 end ParticleTransfer.PromotionPath
