@@ -7,8 +7,7 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 ## Six pillars of the automaton
 
 - Extend the carrier contrast construction from the Wilson rest factor to shifted roots and the on-site coin. Identify the pulse duration and the discrete distinctions retained by that action.
-- Toll service identification — derive the port orientation for silent pairs and the action of each ordered root and the single coin on existing services within a refresh. Establish whether synchronization needs a distinct visit beyond the booked axis key.
-- Once the architecture is selected, derive the signed transition counts and prices per tick for its six pillars.
+- Derive the signed transition counts and prices per tick for its six pillars.
 
 ## Reference maintenance
 

@@ -211,12 +211,12 @@ components are occupied the rotating phase is relative.
 
 | Requirement | Pillar | Invariant and elimination | Remaining choice |
 | --- | --- | --- | --- |
-| Causality | Toll | `serial_iff` gives 24 ordered or 48 symmetric root occurrences plus one separate coin. In one refresh these leave 18 addresses or overrun by six. | One visit per occurrence still needs an action on each service. See Toll booking below. |
-| Causality | Governor | `serial_candidates` forces one distinguishable payload per slot regardless of lane labels. | This bounds distinct registrations, leaving internal operations within a service unspecified. |
+| Causality | Toll | `TollBooking.ordered_count` gives 25 registrations per ordered refresh, 12 roots per direction and one coin. Four separate axis visits leave three other addresses. | Which operations draw a charge belongs to the cost calculation. |
+| Causality | Governor | `serial_candidates` forces one distinguishable payload per time slot. | Operations inside a service are not counted as additional payloads. |
 | Conservation | Map | `same_orbit_iff`, `map_bound` and `direction_iff` give three orbit tags and a minimum of 12 reusable auxiliary labels for a lossless direction code (fibres 6/6/12). | Distinguish a directional input from a coherent sum. No extra history register follows. |
 | Conservation | Protocol | `protocol` proves bijectivity by the adjoint and commutation with every generation projector on even tori. A merging update fails injectivity. | The ordered product is reversible too. Requiring the same word at negative time adds ordered_reverse_iff. |
-| Finiteness | Capacity | N = 32 service addresses. `service_bits` gives exactly five bits per address. `address_bits` distinguishes spin labels from directions. | Which discrete records form a closed alphabet under the update? |
-| Finiteness | Margin | `service_return` specializes `bounded_return` to a permutation of addresses, giving period ≤ N for each address. | This is a recurrence bound. Paper I’s embedding load counts intrinsic information and two coordinate locations. A separate walk resolution floor needs its own retained state. |
+| Finiteness | Capacity | N = 32 service addresses. `service_bits` gives exactly five bits per address. `address_bits` distinguishes spin labels from directions. | Service labels count hardware, not all possible amplitudes. |
+| Finiteness | Margin | `service_return` specializes `bounded_return` to a permutation of addresses, giving period ≤ N for each address. | This is a recurrence bound. Paper I’s embedding load counts intrinsic information and two coordinate locations. This recurrence result makes no claim about a spectral gap. |
 
 **Time alone identifies the payload.** Paper I §4 counts independent orthogonal
 payload states. The timeline projection must be injective even after discarding
@@ -226,23 +226,20 @@ payloads. With one registration per occurrence and a one-refresh deadline,
 these two words. Its minimum serial workload is 25 slots, one payload per
 slot. Paper I's temporal container is still Δ.
 
-Paper I §5 (Relational Time) makes the distinction testable. An inert interval
-has no transition. All 32 active slots already have labels. By `service_budget`
-25 occurrences fit as a subset of these services, leaving seven for other
-work. They cannot fit as 25 additional states even using all 43 slots.
-`service_assignment` recovers the unique service for each proposed active
-time. Prove that each service performs its assigned operation. A matrix
-factorization alone supplies no such booking (`RestSchedule`).
+**Toll booking.** The architecture counts one ordered word per refresh
+and separate reference services. The 25 registrations occupy existing
+active addresses (`service_budget`). They are never added to the 32.
+`TollBooking.ordered_count` proves the count for every placement in the
+28-address complement. It requires no preferred injection. A realization
+of a particular matrix product is a different question.
 
-**Toll booking.** `TollBooking.traffic` gives 16 addresses per direction
-under any sector-by-sector naming of the two streams. Paper I's input and
-output distinction is local. Identifying them with outgoing and returning
-ports needs a common orientation (`MaximinRefresh`). Antipodal separation
-gives 12 roots on each side (`paired_halves`). Forward/backward fix six
-each. An ordering can split the six silent pairs (`orientation_exists`),
-but a clock symmetry exchanges the two members of each silent pair
-(`silent_obstruction`). A fixed direction label cannot separate them
-invariantly. A transforming port or local orientation would change this test.
+`traffic` gives 16 addresses per direction. Forward and backward supply
+six roots each. Splitting the silent antipodes adds six on each side
+(`orientation_exists`, `paired_halves`). A clock symmetry exchanges each
+silent pair, so any invariant weight agrees on the two members
+(`silent_obstruction`). The direction choice drops out of the count.
+`coin_freedom` establishes equal counts for all allowed coin positions,
+without asserting that the clock group acts transitively on them.
 
 Assume distinct registrations, separate axis visits and a single coin.
 The support below uses `VectorChart.least_hop_support` for both signs.
@@ -251,11 +248,6 @@ The support below uses `VectorChart.least_hop_support` for both signs.
 |---|---|---|---|
 | Shared local numbering | 4 / 0 | 0 / 4 | Vector is local class address zero in both sectors. The twelve unbooked vector addresses are exhausted. The coin can use any one of the sixteen opposite addresses, leaving three there after the roots. |
 | Opposite sector naming | 2 / 2 | 2 / 2 | Even granting a separate tone on each side, one coin leaves one unused address opposite it. A coin per direction counts 26 walk occurrences. |
-
-`balanced_iff`, `raw_budget`, `coin_freedom` and `balanced_residue`
-are address counts. They do not certify service order or the operator
-performed at a visit. The ordered Toll is 25 registrations conditional
-on that execution. The proposed partition does not identify it.
 
 **Pilot and cell.** Paper V §4 locks one vacancy per 16-channel packet
 under its synchronization reading. Paper III §4B counts that flux reference
@@ -320,7 +312,7 @@ on every nonempty periodic grid, independent of the coin.
 The obstruction concerns individual factors. A whole word can cancel.
 It leaves open a representation by coherent sums for the full walk.
 
-**What is still missing.** The three spatial factors and on-site coin
+**Scope of the counts.** The three spatial factors and on-site coin
 (`AlignedAmplitude`), ten aligned placements (`ClockSymmetry`), three
 generation keys (`GenerationClock`) and two walls (`RootFermion`) describe
 different objects. In particular `fixed_no_doubler` bounds a fixed walk by
@@ -328,8 +320,7 @@ a multiple of squared momentum, which vanishes at the origin. This does
 not determine a code margin. The three orbit tags classify directions,
 whereas generation projectors classify states.
 
-Start with the retained local configurations and exhibit a closed,
-lossless update on them. Complex amplitudes can describe transitions
+Complex amplitudes can describe transitions
 without each vector being a distinct record. If a continuum of records
 survives, `no_continuum` excludes every real configuration cost by
 covering the records with countably many finite sublevels. For a finite

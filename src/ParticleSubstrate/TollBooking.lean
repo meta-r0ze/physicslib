@@ -58,8 +58,9 @@ theorem axis_traffic (C : VectorChart o) (name : Fin 2 → Equiv.Perm (Fin 2))
   simp [add_mul,ite_mul]
 
 /-- No clock-preserving invariant orientation of opposite silent roots.
-The oriented pair can be exchanged inside a single clock orbit. -/
-theorem silent_obstruction (side : Root → Fin 2)
+Opposites in one clock orbit have equal invariant labels or weights.
+Closure needs no transitivity claim across different root kinds. -/
+theorem silent_obstruction {α : Type*} (side : Root → α)
     (inv : ∀ g r, side (rootAction g r) = side r) :
     ∀ r, rootKind r = 2 → side (SpinRootFamily.negative r) = side r := by
   intro r hr
@@ -215,5 +216,25 @@ theorem coin_freedom (C : VectorChart o) (side : Root → Fin 2)
   · exact ⟨h1,le_trans (by decide : 12 ≤ 15) (le_of_eq h1.symm)⟩
 
 
+
+
+/-- Count the ordered word once per refresh with one coin and separate
+axis visits. The residual admits the word and every injection gives
+the same Toll and slack, with no choice of a distinguished address. -/
+theorem ordered_count (C : VectorChart o) :
+    (∀ side : Root → Fin 2, (∀ r, side (SpinRootFamily.negative r) ≠ side r) →
+      ∀ d, (univ.filter fun r => side r = d).card = 12) ∧
+    C.axisBooking.card = 4 ∧
+    Nonempty (Fin (order.length + 1) ↪ ↥(remaining C.axisBooking)) ∧
+    ∀ f : Fin (order.length + 1) ↪ ↥(remaining C.axisBooking),
+      (univ.map f).card = 25 ∧ (univ \ univ.map f).card = 3 := by
+  refine ⟨paired_halves, C.axis_card.trans E8Substrate.E8Values.D_eq, ?_, ?_⟩
+  · rw [Function.Embedding.nonempty_iff_card_le,Fintype.card_fin,Fintype.card_coe,
+      C.residual,order_complete.1]
+    decide
+  · intro f
+    rw [card_sdiff_of_subset (subset_univ _),card_map,card_univ,card_univ,
+      Fintype.card_fin,Fintype.card_coe,C.residual,order_complete.1]
+    decide
 
 end ParticleSubstrate.TollBooking
