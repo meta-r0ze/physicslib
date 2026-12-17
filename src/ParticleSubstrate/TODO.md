@@ -12,17 +12,15 @@ premises of records that run on the automaton, not open pillars of the automaton
 
 ## Colour record
 
-- **Colour disturbance contract.** Identify a recurring internal colour action and its viability gap.
-  The walk's √2 rate ratio is excluded (`ColourMap.spectator_excludes_drift`).
-  Zoom-out (2026-12-17): the contract as posed asks for an irrational turn, and E8 events cannot
-  supply one. A colour event is a colour root reflection (E8Action `RootMaintenance.event_is_root`,
-  `FactorRepair`), so colour's own events generate only colour permutations, a finite group, and
-  the abelian phase that rides on events is a scalar, which does not move relative colour. The step
-  diag(u, 1, ū) of `colour_step` is a scalar times a permutation only when u = 1
-  (`ColourMap.colour_step_not_permutation`). Proposed
-  reframing: drop the irrational step. Take the colour Weyl cycle (order 3) as the recurring action;
-  `UncorrectedWander` then needs only one orbit point outside the viable set, not an irrational
-  orbit. Open: that viability gap.
+- **Colour disturbance contract.** Reduced; one reading to audit (SCOPE, Colour disturbance contract).
+  No irrational colour turn exists on E8 events (`ColourMap.colour_step_not_permutation`), so the
+  disturbance is a colour exchange: a finite-order permutation. A finite orbit needs only one
+  non-viable reached state (`UncorrectedWander.leaves_viable_not_persists`). For a record whose
+  identity reads its colour, the exchanged label is that state, and every coloured carrier is moved
+  by some exchange (E8Constants `CarrierActions.colour_exists_iff`, `support_counts`: 12).
+  Audit: colour refresh events recur on coloured payload every phase (`GaugeLedgers`, colour
+  requirement), and on an isolated record they act as uncorrected exchanges, because the vacuum
+  holds no colour reference to restore against (`ColourMap.vacuum_reference_not_persistent`).
 
 ## Stream binding
 

@@ -18,7 +18,8 @@ The remaining case is a viable set that contains every angle: then the record's 
 read the angle. For colour (KA `ColourMap`): a non-singlet's colour orientation costs nothing to
 rotate (`symmetric_move_free`) and has no colour reference to correct it
 (`vacuum_reference_not_persistent`); if its identity reads its colour, it does not persist isolated.
-Substrate-independent. A rational step has a finite orbit and is not covered by the angle result;
+Substrate-independent. A rational step has a finite orbit and is not covered by the angle result; it is covered by
+`leaves_viable_not_persists` once one reached state is not viable;
 `robust_set_is_univ` needs no step at all: a record robust to every small uncorrected move on a
 connected group reads no label of it.
 -/
@@ -106,6 +107,14 @@ theorem uncorrected_angle_not_persists {P : Type*} [PillarNecessity.ProtocolRead
   have h := (PillarNecessity.viable_at m hp n).2.1
   rw [htrace] at h
   exact hn h
+
+/-- **A finite orbit that reaches a non-viable state.** The angle result needs an irrational step.
+A finite-order disturbance (a rational step, or a permutation of labels) needs only one reached state
+outside the viable set: a persisting record is viable at every tick. -/
+theorem leaves_viable_not_persists {P : Type*} [PillarNecessity.ProtocolReading P]
+    (m : PillarNecessity.Model ℝ P) (n : ℕ) (hn : (m.trace n).position ∉ m.viable) :
+    ¬ PillarNecessity.Persists m :=
+  fun hp => hn (PillarNecessity.viable_at m hp n).2.1
 
 /-! ## Robust to every small move on a connected group
 
