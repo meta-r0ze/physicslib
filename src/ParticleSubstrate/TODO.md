@@ -8,10 +8,7 @@ and `TollBooking`, set 2 (the unit record on the exact serial tick) in `RefreshC
 ParticleConstants `RowTemplate.row_e` (`RowRecord.serial_unit_iff`). What remains below are named
 premises of records that run on the automaton, not open pillars of the automaton.
 
-## Reference record
-
-- Identify the local repair of a displaced lepton doublet outside the occupied unit ray. Specify the live readout, the error exported to other degrees of freedom and their renewal. See **Reference repair on the unit carrier** in SCOPE.
-- Derive the admissible amplitude errors and when they require a repair. Determine whether any of the four scheduled channels, including ν_R, must supply independent information for that repair. Relate the amplitude tolerance and paid corrections to this task.
+[Reference record](OVERVIEW.md#reference-record) is closed on the open receiver lattice.
 
 ## Colour record
 

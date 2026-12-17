@@ -8,7 +8,7 @@ The electron Yukawa is a comparison label, not a premise, and is not scored.
 
 ## Premise audit
 
-The E8-layer premise audit (28 SCOPE rows: A 2, B 3, D 4, E 19) is split by owning library.
+The E8-layer premise audit (28 SCOPE rows: A 2, B 7, D 4, E 15) is split by owning library.
 A = PM rule or definition, B = proved substrate result, D = comparison convention (moved to SCOPE "Outside comparisons"), E = open choice. Numbers are SCOPE lines at baseline `97c61b17`. Each library keeps its own rows; open (E) rows are also in its TODO.
 
 This library's rows:
@@ -25,9 +25,9 @@ Other libraries:
 - [E8Substrate](../E8Substrate/OVERVIEW.md#premise-audit): A 1, B 1, E 2
 - [E8Action](../E8Action/OVERVIEW.md#premise-audit): B 1, D 2, E 7
 - [E8Transfer](../E8Transfer/OVERVIEW.md#premise-audit): E 1
-- [ParticleSubstrate](../ParticleSubstrate/OVERVIEW.md#premise-audit): A 1, D 1, E 6
+- [ParticleSubstrate](../ParticleSubstrate/OVERVIEW.md#premise-audit): A 1, B 4, D 1, E 2
 
-**Closeout on the same 28 baseline rows.** A 2, B 3, C 0, D 4, E 19. The two initial C rows (46 and 69) now point to derived B results. Counts track original questions, not the number of merged SCOPE entries. The four D rows are in [outside comparisons](../../SCOPE.md#outside-comparisons). Rows 72–75 concern the same execution, but fixing its phase clock alone cannot select error inputs or resource ownership.
+**Closeout on the same 28 baseline rows.** A 2, B 7, C 0, D 4, E 15. The two initial C rows (46 and 69) now point to derived B results. Counts track original questions, not the number of merged SCOPE entries. The four D rows are in [outside comparisons](../../SCOPE.md#outside-comparisons). Rows 73–75 and 79 close for the open receiver. The local resource ownership question in row 72 is separate.
 
 The recurring question is which alternatives preserve the same local task. Compare
 action only after fixing the work, information delivered, available records and
@@ -45,17 +45,23 @@ sets the unit. Restoring a perturbed amplitude is a separate operation.
 `ReferenceRestoration.diagonal_reading_keeps_both` rules out replacing
 the amplitude by a population reading.
 
-`CoherentBudget.exact` and `GaugeWalkBudget.exact` use a clean copy.
-The two bare right singlets cannot provide a second copy of the left
-sign action by an injective relabelling. ParticleSubstrate
-`ReservedRecord.occupied_error_persists` also excludes restoration
-by a common unit phase on a charged error. The open issue is how the
-substrate routes and renews the retained record when an error occurs.
-See [Reference record](../ParticleSubstrate/OVERVIEW.md#reference-record).
+**Maintenance and renewal are closed on the open receiver.**
+`GaugeWalkBudget.run_embedded` exchanges the two incoming doublets
+while `repair_covariant` and `payload_faithful` preserve the gauge
+action. ParticleSubstrate `ClockSites.gauge_stream_repair` supplies the
+record input from the backward stream of the stationary reference
+field. Each arrival at the single coupling site leaves a clean live
+doublet and exports the old input. `scheduled_repairs` covers the four
+lepton slots per refresh. `RecordSupply.ring_returns` explains why
+only the phase clock can be treated as a closed ring here.
 
-`RepairBudget.ExactRepair` concerns the observed displacement after a prepared repair. `BudgetReadout.repair_derivative_id` fixes its derivative and `budget_readout` fixes its normalized additive, frame-independent price. The full reversible storage need not contract. The trace of the repair derivative counts three real directions. It supplies no clipping threshold for mode propagation.
-
-`SectorObligations.refresh_exact_homogeneous` supplies repeated clean repair on a moving homogeneous lattice. `RecordSupply.disturbance_exported` locates the old signal and `ring_returns` shows why finite circulation is different. `ClockSites.phase_ring_not_supply` rules out indefinite clean supply on the 43 phase labels alone under retained swaps. A stream can project onto those labels while its full orbit remains open.
+The stream provides the retained copy. No second weak doublet has to
+be encoded in the two right singlets or in a sterile tone.
+`CoherentBudget.coherent_repair` and `GaugeWalkBudget.gauge_repair`
+both implement `RepairBudget.ExactRepair` for every displacement.
+`BudgetReadout.repair_derivative_id` and `budget_readout` fix the
+normalized gain budget. The scalar envelope radius is unread
+(`ReservedRecord.free_radius`). See [Reference record](../ParticleSubstrate/OVERVIEW.md#reference-record).
 
 `WeakConfinement.least_transport` applies Selection at fixed output. The empty transport word wins against paid extra hops. If the job requires displacement or a hop is already paid for another task, this comparison is unavailable. The table still needs the local resource contract.
 

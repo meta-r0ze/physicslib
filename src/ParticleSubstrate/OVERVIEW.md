@@ -442,55 +442,40 @@ permits another assignment at the same total cost.
 
 ### Reference record
 
-The reserved vector services are exactly the lepton channels.
-`RecordLabels.lepton_channels` and `booking_iff_unique` use
-`CarrierActions.index_bijective`, `type_preserved` and `light_wall_type`.
-For either chart numbering, the left + and − signs read ν_L and e_L
-(table positions 13 and 14), the right − and + signs e_R and ν_R
-(15 and 16). Lean indices run from 12 to 15. `VectorChart.booked`
-tests axis zero for both signs in both sectors. Of 32 services, 28
-remain. The chart omitting class 2 gives 6+8 residual and 2+8
-axis-plus-class-1 channels per sector. `reserved_bill` gives zero
-extra read cost.
+**Closed on the open receiver lattice.** The reference is restored
+at every scheduled visit by exchanging the two arriving streams. The
+site needs no additional persistent register. The clock labels repeat
+after Δ = 43 ticks while the records continue along the lattice.
 
-**What the unit identifies.** `ReferenceAnchor.reference_charges` and
-`electron_unique_charged_reference` select the electron as the charged
-component. The maintained direction in `DoubletChart.referenceDoublet`
-is the neutral component. `VevHandoff.reference_length` gives one
-factor repair for both the electron and the doublet. `SectorRepair.sector_least`
-prices a specified displacement and `one_repair_handoff` uses the
-calibrated toll. Neither the common repair count nor `RowTemplate.row_e`
-turns a scalar phase advance into a doublet reset.
+| Former question | Result |
+|---|---|
+| Period and workload | `ClockSites.scheduled_repairs` gives four booked slots in each refresh and the restored value after every one. The trigger is the coupling swap on arrival. It also operates on other arrivals. Four bookings do not entail four nonzero errors or extra fees. |
+| Controller | `ClockSites.gauge_stream_repair` identifies the embedded gauge update with the two-stream step. Its live output is `referenceDoublet`, its observed displacement is zero and its departing record is the full incoming live doublet. |
+| Endpoints | `RecordLabels.lepton_channels`, `booking_iff_unique` and `channel_visit_iff` match table positions 13–16 to ν_L, e_L, e_R and ν_R once each. `sterile_visit` includes the weak-fixed label. There is no fifth slot. `VectorChart.reserved_bill` gives zero additional read cost. |
+| Robust margin | `GaugeWalkBudget.exact` and `CoherentBudget.exact` cover every displacement. `ReservedRecord.free_radius` leaves the scalar radius unread at fixed clock and unit gain. The site window and the electron's included Margin floor remain as in set 2. |
 
-**Obstruction.** For a unit-phase eigenvector and any fixed linear
-live readout, a nonzero charged error survives every iterate
-(`ReservedRecord.occupied_error_persists`). This tests errors confined
-to the occupied ray. A displaced input could leave it. In particular,
-`CoherentBudget.exact` and `GaugeWalkBudget.exact` restore the amplitude
-by exchanging live and prepared records. The latter acts on two copies
-with the same weak action. Even the sign flip rules out an injective
-equivariant label copy from the left doublet to the two bare right
-singlets (`no_right_copy`). A single complex tone cannot retain all
-three real errors of a reversible linear reset
-(`single_tone_insufficient`, `CoherentRecordRestoration.record_dimension_bound`).
-These tests allow other encodings and coupling to a neighbour.
+**Preparation and renewal.** `NativeReferenceBackground.stationary_iff`
+on the connected finite clock admits a common doublet. The bridge uses
+`referenceField referenceDoublet` for this chart and lifts its backward
+labels through `ClockSites.site`. Stationarity alone leaves the common
+value free. The forward field may be arbitrary. At a single site z
+the live arrival comes from z − f and the record from z + f, where
+the clock reading of f is one. As in `lattice_receiver_supply`, the
+translation never returns. The payload-generic `RecordSupply.lattice_forever`
+uses `open_orbit_forever` and `clean_supply` for these complex doublets.
+`disturbance_exported` traces the other output. A closed ring would
+return the disturbance (`ring_returns`).
 
-| Question | Derived or dissolved | Open only for active repair |
-|---|---|---|
-| Period and workload | `ModeRecord.tick_forced` sets τ = 1/Δ for a nonzero energy reading. `RefreshCost.serial_record` and `recordBooking_toll` give Δ visits and Δ sin²(θ/2) expected registrations per unit squared norm. `RowRecord.serial_unit_iff` tests θ = 1/Δ. | Which disturbances trigger the restoring word? The phase clock gives no reset cadence. |
-| Controller | The locked mode has gain and relative norm 1 without clipping. It requires no incoming clean records for propagation. `ReferenceRestoration.finite_restore_trace` gives total repair gain 3 for finite restoration on the amplitude chart. | Specify the live and retained degrees of freedom, the local restoring update and how a clean record is renewed. Trace 3 does not select a clipping rule. |
-| Endpoints | `RecordLabels.channel_visit_iff` gives one slot per lepton per refresh. `sterile_visit` includes the fixed ν_R sign. `ChannelVectors.sterile_booked` identifies its vector. No fifth slot or separate pilot fee follows. | A scheduled slot need not perform an independent correction. `services_allow_lazy_identity` admits zero transfer. `hop_from_left` already reads the sign. Four independent inputs require a task such as `least_hop_support` or the pairs in `visits_of_fresh_errors`. |
-| Robust margin | Unit price 1 includes the floor. The mode site cell is (−½,½). The scalar-response test at gain 1 requires W < ½ in site units (`SectorDisturbance.site_envelope`). | An amplitude error in ℝ × ℂ has no supplied conversion to site units. Its admitted size, renewal cost and repair frequency depend on the repair law. |
-
-**Scope of the scalar model.** `ReservedRecord.six` and `cheapest`
-remain conditional tests of a period-sampled repair with gain W/R.
-`same_response_iff` forces W = R for the stated nonzero derivative
-reading, while `free_radius` permits any positive common radius.
-`closed_readout_zero` excludes nonzero contraction on the closed
-register. `routed_response` and `ClockSites.lattice_receiver_supply`
-give an open route under clean preparation and a single swap site.
-`RecordSupply.ring_returns` explains the failure of closed reuse.
-See **Reference repair on the unit carrier** in SCOPE.
+**Why the swap matters.** `ReferenceAnchor.reference_charges` and
+`electron_unique_charged_reference` identify the charged unit partner.
+`VevHandoff.reference_length` counts one factor repair. The unit phase
+alone preserves a charged error under a fixed linear readout
+(`ReservedRecord.occupied_error_persists`). The stream carries a full
+doublet, consistent with `no_right_copy` and `single_tone_insufficient`.
+The right singlets and the sterile tone need not store a second copy.
+`ReservedRecord.closed_readout_zero` and `routed_response` distinguish
+closed reuse from open renewal. The normalized repair gain trace three
+(`ReferenceRestoration.finite_restore_trace`) imposes no clipping rule.
 
 ## Sector response and disturbances
 
@@ -606,8 +591,8 @@ Summary and the recurring question: [E8Constants OVERVIEW](../E8Constants/OVERVI
 | 45 | Units · independent lines | E | `LineCount.sector_needs_lines` assumes additive unwrapped phases. A product phase fixes a sum only modulo a turn. |
 | 54 | Clock · weight symmetry | A | Closure on the actual clock stabilizer, `ClockTickWeights`. A symmetry moving the reading needs an extra invariance hypothesis. |
 | 66 | Execution · machine parameters | E | `ParticleSubstrate.Interface` takes a workload, detector and tariff. Distinct workloads on the same graph need not have equal price. |
-| 73 | Execution · sector period | E | The unit clock fixes phase visits. The repair trigger remains open. |
-| 74 | Execution · controller | E | `ReservedRecord.occupied_error_persists` excludes repairing a charged error within one ray. A retained-record implementation needs preparation and renewal. |
-| 75 | Execution · signed visits | E | `RecordLabels.channel_visit_iff` fixes all four slots. The task requiring independent endpoint corrections is open. |
-| 79 | Execution · robust margin | E | The unit site window is fixed. `ReservedRecord.free_radius` leaves the amplitude scale free. |
+| 73 | Execution · sector period | B | `ClockSites.scheduled_repairs` locates the four scheduled arrivals in every refresh. |
+| 74 | Execution · controller | B | `ClockSites.gauge_stream_repair` couples the prepared backward stream at one site and exports the disturbance. |
+| 75 | Execution · signed visits | B | `RecordLabels.channel_visit_iff` and `sterile_visit` give all four slots. Independent errors are unnecessary. |
+| 79 | Execution · robust margin | B | `ReservedRecord.free_radius` and `GaugeWalkBudget.exact` dissolve the unread absolute scale. |
 | 101 | Units · electron comparison | D | `TypedModes.charged_lepton_currency_tension` excludes a first-order unit phase. The observed anchor is separate from a correction theorem. |
