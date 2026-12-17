@@ -4,6 +4,7 @@ import E8Constants.CarrierActions
 import ParticleTransfer.PMNSIntervals
 import ParticleAction.Transfer.Theta23Wall
 import ParticleTransfer.DressingInheritance
+import ParticleTransfer.HalfTurnAperture
 
 /-! Coefficient tests conditional on the declared lepton readout. -/
 noncomputable section
@@ -108,5 +109,30 @@ theorem oriented_excess_iff (a b : ℝ) (h : 0 < a+b) :
     constructor <;> linarith
   · rintro ⟨he,_⟩
     linarith
+
+/-- Conduction across the unit boundary at unit thickness is the half-turn measure `π`
+(PM-4 interface-limited conduction, `HalfTurnAperture.interfaceConductance`). -/
+theorem half_turn_conductance :
+    HalfTurnAperture.interfaceConductance (∫ _θ in (0 : ℝ)..Real.pi, (1 : ℝ)) 1 = Real.pi := by
+  unfold HalfTurnAperture.interfaceConductance HalfTurnAperture.ohmic
+  rw [HalfTurnAperture.half_turn_measure, div_one]
+
+/-- **Size of the 23 offset.** Each 23 row holds the 21 residual labels at mean strength `q`
+(`residual_service`). On the omitted chart the 23 route is class-0 conduction
+(`LeptonRoutes.omitted_routes`), which is PM-4 boundary conduction
+(`HalfTurnAperture.in_cycle_is_boundary_conduction`). Across the unit boundary its conductance is
+the half-turn measure (`half_turn_conductance`). Moving that conductance, in label units, from one
+row to the other gives the atmospheric readout exactly. Which row gains is the direction premise
+(SCOPE, Lepton 23); its asymmetric source is `LeptonRoutes.atmospheric_wall`. -/
+theorem conducted_offset (q : ℝ) (hq : 0 < q) :
+    asym ((PMNSGeometry.capacityBasin : ℝ) * q +
+        HalfTurnAperture.interfaceConductance (∫ _θ in (0 : ℝ)..Real.pi, (1 : ℝ)) 1 * q)
+      ((PMNSGeometry.capacityBasin : ℝ) * q -
+        HalfTurnAperture.interfaceConductance (∫ _θ in (0 : ℝ)..Real.pi, (1 : ℝ)) 1 * q) =
+      2 * sineSquared 1 - 1 := by
+  rw [half_turn_conductance, PMNSGeometry.capacityBasin_eq]
+  rw [share_iff _ _ (by push_cast; linarith)]
+  push_cast
+  ring
 
 end ParticleTransfer.LeptonAction

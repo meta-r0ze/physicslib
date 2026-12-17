@@ -30,11 +30,8 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
   The ordered completion (jump → promotion → conduction leaves 13 bare) is a named booking, like the
   quark passage order.
 - **12.** Moved to Named premises (whole-jump conductance).
-- **23.** Derive the oriented excess of one half-turn on the μ row in units of mean strength per residual label (SCOPE, Lepton 23).
-  Sign source found: μ starts inside the reference's interior on the omitted chart and τ does not
-  (`LeptonRoutes.atmospheric_wall`). Remaining: (1) show the refresh half-turn services the interior,
-  which gives the + sign to μ; (2) derive the size π·T/42. This is not the Phase input: Phase needs the
-  port order coupled to the directed clock, not the wall.
+- **23.** Reduced to cited readings (SCOPE, Lepton 23: `conducted_offset`, `atmospheric_wall`). Audit one step:
+  the conducted share is held on the owner's wall.
 - **Phase.** Establish selective column-two balance and the physical ordering and contrast of the quartet ports in both sectors (SCOPE).
 - **Neutral labels.** Owned by ParticleConstants TODO, "Neutrino rows" (the PMNS readout needs
   its projectors and ordering).

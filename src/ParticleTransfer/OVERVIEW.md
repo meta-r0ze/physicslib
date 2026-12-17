@@ -205,6 +205,12 @@ the symmetry of an unseen cost from one column.
 The strain has a derived source of asymmetry: on the omitted chart the μ address starts
 inside the reference's interior and the τ address does not (`LeptonRoutes.atmospheric_wall`).
 The reference wall is derived, so the two rows are not equivalent with respect to the reference.
+Size and direction follow. On the omitted chart 23 is class-0 conduction, PM-4 boundary
+conduction, and across the unit boundary it conducts the half-turn measure π
+(`LeptonAction.half_turn_conductance`). Each row holds the 21 residual labels at mean strength q.
+Moving π·q from one row to the other gives (1+π/21)/2 exactly (`conducted_offset`). Class 0 is
+the reference's own cycle, so the reference owns the path (`BoundaryHolonomyOwnsPath`). Its
+record couples only to its own wall, where μ sits. So μ gains.
 
 The column-two balance fixes the cosine by `ReferenceFlavor.column2_difference`.
 Conjugation preserves every weight and reverses J. The chart translation
