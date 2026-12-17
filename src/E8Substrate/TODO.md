@@ -5,7 +5,7 @@ E8Action OVERVIEW ("Necessity and price"); what is open there is E8Action's (bri
 
 ## Postulates: missing implications
 
-For selection on a given E8 lattice, determine why the observer has one gap bit, why service is serial and which discriminant candidates compete. A larger alphabet admits longer periods. The following broader questions concern deriving the substrate itself or matching a measurement.
+For selection on a given E8 lattice, 43 is the least admissible period (`Clock.least_unique_clock`: Paper I serialization, a unique clock, Economy); no gap-bit observer is needed. Open: why the clock must be unique (`UniqueClock`). The following broader questions concern deriving the substrate itself or matching a measurement.
 
 | Intended step | What is needed | Why the current premise is insufficient |
 | --- | --- | --- |
@@ -25,4 +25,3 @@ selection theorem to rule out alternatives within that explicitly stated class.
 Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE lines at `97c61b17`).
 
 - **Units · complex history law** (SCOPE Amplitude law). Derive the action of the oriented volume on retained records and the addition and multiplication rules for histories.
-- **Clock · serialization** (SCOPE 71). `ScheduleReconstruction` selects 43 given one service per slot, gap-bit observations and discriminant candidates. A richer observer can read longer gaps.

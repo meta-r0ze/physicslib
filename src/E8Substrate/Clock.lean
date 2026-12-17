@@ -342,4 +342,19 @@ theorem schedule_impedance_bounds_of_clock {Δ : ℕ} (D : ℤ) (hΔ : (Δ : ℤ
   subst h
   exact geometricIndex_bounds
 
+/-- **43 is the least admissible period.** Serialization gives `Δ ≥ 32` (one distinct state per
+slot, Paper I causal aliasing, `serialization_bound`), and the clock must be unique
+(`UniqueClock`). Among those periods 43 is the least. Every slot is a paid tick, so Economy
+(PM Selection, `PersistenceMechanics.Selection.selection`) takes the least admissible period.
+This needs no observation model: neither the one-gap-bit observer of `ScheduleReconstruction`
+nor its bound `Δ ≤ 2N`. -/
+theorem least_unique_clock : IsLeast {Δ : ℕ | 32 ≤ Δ ∧ UniqueClock (-(Δ : ℤ))} 43 := by
+  refine ⟨⟨by norm_num, by simpa using (clock_unique_iff (-43) (by norm_num) (by norm_num)).mpr rfl⟩, ?_⟩
+  rintro Δ ⟨h32, hU⟩
+  by_contra hlt
+  push_neg at hlt
+  have h := (clock_unique_iff (-(Δ : ℤ)) (by omega) (by omega)).mp hU
+  omega
+
+
 end E8Substrate.Clock

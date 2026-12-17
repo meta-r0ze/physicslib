@@ -27,7 +27,8 @@ and different periods.
   older selection theorems with the serialization and `NoAdjacentIdle` hypotheses discharged.
 
 The remaining premise is the observation model: each active slot records only whether an idle
-run follows it. An observation that also records run lengths removes the bound.
+run follows it. An observation that also records run lengths removes the bound. The selection does
+not need it: `Clock.least_unique_clock` gets 43 as the least admissible period by Economy.
 -/
 
 namespace E8Substrate.ScheduleReconstruction

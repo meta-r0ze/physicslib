@@ -228,4 +228,4 @@ Summary and the recurring question: [E8Constants OVERVIEW](../E8Constants/OVERVI
 | 44 | Units · event radian | A | PM occupancy currency, `OccupancyCost.cost_oneEvent`. Naming the unit after an electron is D. |
 | 46 | Units · root duration | B | `ClockScale.mass_reading_iff`, `ModeRecord.tick_forced` already fix 1/Δ for a nonzero unwrapped mode. |
 | 58 | Units · complex history law | E | Under Paper I G, `Clifford.volume_complex_iff` derives the geometric complex copy. `euclidean_plane` shows the weaker phase requirement allows a chosen plane too. The remaining issue is how histories compose on the representation. |
-| 71 | Clock · serialization | E | `ScheduleReconstruction` selects 43 given one service per slot, gap-bit observations and discriminant candidates. A richer observer can read longer gaps. |
+| 71 | Clock · serialization | A | `Clock.least_unique_clock`: Δ ≥ 32 (one distinct state per slot, Paper I causal aliasing, `serialization_bound`), a unique clock, and Economy (every slot is a paid tick) give 43 as the least admissible period. No observation model is needed; the gap-bit route of `ScheduleReconstruction` stays as a second derivation. |
