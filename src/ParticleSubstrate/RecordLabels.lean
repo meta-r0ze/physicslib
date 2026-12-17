@@ -1,3 +1,5 @@
+import ParticleSubstrate.VertexTicks
+import E8Constants.ReferenceLink
 import ParticleSubstrate.SubstrateSchedule
 import E8Constants.CarrierActions
 import PersistenceMechanics.ReversibleEncoding
@@ -762,5 +764,36 @@ theorem booking_iff_unique {o : Choice} (C : VectorChart o) (j : Service) :
       fun q hq => hi (hq.2.trans hp.symm)⟩
   · rintro ⟨p, ⟨hl, rfl⟩, _⟩
     exact (lepton_channels C p).1.mpr hl
+
+/-- Every lepton channel has exactly one booked time in a refresh.
+The sterile slot is included without assigning it a disturbance.
+Conversely no other channel has a time in that booking. -/
+theorem channel_visit_iff {o : Choice} (C : VectorChart o) (R : Refresh)
+    (c : PacketGaugeActions.Channels) :
+    let j := packetKey C (PacketGaugeActions.channelEquiv c)
+    (∃! t : VertexTicks.ActiveTick R, VertexTicks.tickService R t = j ∧
+      t.val ∈ bookedSlots R C.axisBooking) ↔
+      PacketGaugeActions.channelIndex c ∈ ({12,13,14,15} : Finset (Fin 16)) := by
+  intro j
+  rw [← PacketGaugeActions.channelEquiv_index, ← (lepton_channels C _).1]
+  constructor
+  · rintro ⟨t, ⟨ht, hb⟩, _⟩
+    obtain ⟨s,hs,he⟩ := Finset.mem_image.mp hb
+    have h : s = j := (R.label.symm_apply_eq.mpr (Subtype.ext he.symm)).symm.trans ht
+    exact (congrArg (fun key => key ∈ C.axisBooking) h).mp hs
+  · intro hj
+    refine ⟨R.label j, ⟨R.label.symm_apply_apply j, Finset.mem_image_of_mem _ hj⟩, ?_⟩
+    exact fun t ht => R.label.symm_apply_eq.mp ht.1
+
+/-- The scheduled νR service is fixed even by the weak sign flip.
+A slot therefore need not register a change of its label. -/
+theorem sterile_visit {o : Choice} (C : VectorChart o) (R : Refresh) :
+    (∃! t : VertexTicks.ActiveTick R, VertexTicks.tickService R t =
+      packetKey C (PacketGaugeActions.channelEquiv ReferenceLink.nuR) ∧
+      t.val ∈ bookedSlots R C.axisBooking) ∧
+    PacketGaugeActions.flipWeak ReferenceLink.nuR = ReferenceLink.nuR :=
+  ⟨(channel_visit_iff C R ReferenceLink.nuR).mpr (by decide +kernel), rfl⟩
+
+
 
 end ParticleSubstrate.RecordLabels
