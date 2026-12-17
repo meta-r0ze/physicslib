@@ -20,7 +20,7 @@ The other Toll reading is a transition's persistence probability, as in
 PersistenceEvents.toll_persistence. With unit primitive toll a marginal event
 probability contributes that probability to expected price (CommonResponse).
 These probabilities are not Hamiltonian carrier coefficients or the duration
-floor. No phase conversion or LightSpectrum parameter is changed here.
+floor. No phase conversion is changed here.
 
 NodeCarriers supplies reference-wall class incidence and calibrated node
 current, not a complete priced execution. A leg calibrated to the node's

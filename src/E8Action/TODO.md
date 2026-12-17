@@ -22,16 +22,6 @@ and inputs (Lorentzian signature, complex amplitudes) are in
 
 - Determine when the one-root phase advance also completes delivery of the local packet and any retained record. Count registered work on histories with the same endpoint.
 
-## Carrier operator (superseded route)
-
-- **Decide on retirement.** The light-operator / wall-gap mass route (`LightSpectrum`, `CarrierRatio`,
-  `OtherWallFlipEvent`, `ReferenceWallFactorization`) feeds no certified value: masses are
-  ParticleConstants rows. Its users are no-go theorems (ParticleSubstrate `RestSchedule`,
-  `SubstrateSchedule.residual_does_not_fix_ratio`, `FixedWalk`, `TypedModes`, `RootClockCalibration`;
-  ParticleConstants `SharedFlip`) and `tools/diagnostics/light_spectrum`. Audit rows 103, 106, 107,
-  108 are marked S (OVERVIEW). Retiring means deleting these modules and the theorems that only
-  restate their freedoms.
-
 ## Minor
 
 - **Polarization continuum matching.** Replace the continuum shell by the Brillouin-zone sum,

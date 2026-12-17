@@ -1,4 +1,6 @@
-import E8Action.LightSpectrum
+import E8Action.MassCurrency
+import E8Action.OtherWallFlipEvent
+import Mathlib.Analysis.Matrix.Spectrum
 import E8Action.Machine.RefreshSchedule
 import E8Constants.VevEntry
 import E8Constants.ColourWallCrossing
@@ -140,46 +142,6 @@ theorem selected_conditions_exactly {I E : Type*} [DecidableEq I] [DecidableEq E
  obtain ⟨hnd,he⟩ := (cheapest_iff_exact_reads baseline η hη _ L hL).mp hmin
  refine ⟨hnd,fun e=>?_⟩
  rw [← List.mem_toFinset,he,required_iff]
-
-/-- Required reads specialized to the actual exact one-type spectrum.
-Each finite event slot belongs to a species; no event rate is chosen. -/
-def spectrumRequired {I E : Type*} [DecidableEq I] [DecidableEq E]
- (events : Finset (I×E)) (orientation : I→Bool) (shared : ℂ) (second third : I→ℝ) : Finset (I×E) := by
- classical
- exact requiredReads events (fun i=>LightSpectrum.Compatible (orientation i) shared (second i) (third i))
-
-theorem spectrum_required_iff {I E : Type*} [DecidableEq I] [DecidableEq E]
- (events : Finset (I×E)) (orientation : I→Bool) (shared : ℂ) (second third : I→ℝ) (e : I×E) :
- e∈spectrumRequired events orientation shared second third ↔
- e∈events ∧ ¬LightSpectrum.Compatible (orientation e.1) shared (second e.1) (third e.1) := by
- classical
- simp [spectrumRequired,requiredReads]
-
-/-- For admitted same-spectrum schedules, Economy conditions exactly the
-incompatible type-events, once each. The family and price contracts are
-explicit hypotheses, including freedom to replace each compatible branch. -/
-theorem type_spectrum_selection {I E : Type*} [DecidableEq I] [DecidableEq E]
- (events : Finset (I×E)) (orientation : I→Bool) (shared : ℂ) (second third : I→ℝ)
- (realizes : List (I×E)→Prop) (cost : List (I×E)→ℝ)
- (baseline η : ℝ) (hη : 0<η)
- (hfamily : ∀L,realizes L↔RefreshSchedule.admissible
-   (spectrumRequired events orientation shared second third) L)
- (hprice : ∀L,realizes L→cost L=bill baseline η L)
- (L : List (I×E)) (hL : realizes L) :
- (∀L',realizes L'→cost L≤cost L') ↔
- L.Nodup ∧ ∀e,e∈L↔e∈events ∧
-   ¬LightSpectrum.Compatible (orientation e.1) shared (second e.1) (third e.1) := by
- classical
- rw [spectrum_contract_selection realizes cost _ baseline η hη hfamily hprice L hL]
- constructor
- · rintro ⟨hnd,he⟩
-   refine ⟨hnd,fun e=>?_⟩
-   rw [← List.mem_toFinset,he,spectrum_required_iff]
- · rintro ⟨hnd,he⟩
-   refine ⟨hnd,?_⟩
-   ext e
-   rw [List.mem_toFinset,spectrum_required_iff]
-   exact he e
 
 /-- Canonical colour test reused without identifying independent internal
 species. The price theorem still needs this admission check for its controls. -/

@@ -34,9 +34,7 @@ encoding.
 With nonzero extra amplitude and a common bare resonant detuning,
 `full_zero_iff_unselected` removes the selected sector's exact zero mode
 in the full two-wall Hamiltonian, with invertible crossing and reference
-flip. If an unmodified calibration channel stays stationary under the
-same real detuning, `calibrated_detuning` pins it to the negative cube
-root of the positive cycle product. The channel selectors specify
+flip. The channel selectors specify
 where a conditional pulse acts. The native law that admits and fires it,
 its pulse area, and the existence of a shared stationary calibration
 remain open.
@@ -219,18 +217,6 @@ theorem det_flip_at_resonance (s : BaseProtocol) (hs : s ≠ .neutrino)
   rw [flip, ResonanceLift.det_shifted_at_resonance _ _ _ _ hres,
     select_static (some s) (by simpa using hs), diagonal_apply_eq]
   split_ifs <;> simp
-
-/-- If the unmodified calibration wire is kept stationary under the
-same real detuning, that detuning is pinned by its cycle product. -/
-theorem calibrated_detuning (Y R : Matrix (Fin 3) (Fin 3) ℂ)
-    (hY : IsUnit Y.det) (hR : IsUnit R.det) (δ cycle : ℝ) (κ : Fin 3 → ℂ)
-    (hcycle : 0 < cycle) (hκ : κ 0 * κ 1 * κ 2 = (cycle : ℂ))
-    (hcal : ∃ w, w ≠ 0 ∧
-      E8Action.ExactZeroMode.H Y (E8Action.ReferenceWallRotation.X (δ : ℂ) κ)ᴴ R *ᵥ w = 0) :
-    δ = -cycle ^ ((1 : ℝ) / 3) := by
-  have hd := (ResonanceLift.full_zero_iff Y R _ hY hR).mp hcal
-  rw [E8Action.ReferenceWallRotation.det_X, hκ, add_eq_zero_iff_eq_neg] at hd
-  exact E8Action.OtherWallFlipEvent.lazy_root cycle δ hcycle (by exact_mod_cast hd)
 
 /-- At the shared bare resonance the candidate lifts exactly its selected
 static protocol, with no zero-energy approximation in the two-wall model. -/

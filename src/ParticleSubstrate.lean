@@ -42,8 +42,6 @@ import ParticleSubstrate.RootVertex
 import ParticleSubstrate.SectorCharge
 import ParticleSubstrate.TypedModes
 import ParticleSubstrate.RecordLabels
-import E8Action.LightSpectrum
-import E8Action.CarrierRatio
 import ParticleSubstrate.RestSchedule
 import ParticleSubstrate.SubstrateSchedule
 import ParticleSubstrate.TollBooking

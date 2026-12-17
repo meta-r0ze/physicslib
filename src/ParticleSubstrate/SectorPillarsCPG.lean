@@ -6,7 +6,9 @@ import E8Action.SplitUpdate
 import E8Substrate.NetCost
 import PersistenceMechanics.PillarNecessity
 import ParticleSubstrate.LineCount
-import E8Action.LightSpectrum
+import E8Action.MassCurrency
+import E8Action.OtherWallFlipEvent
+import Mathlib.Analysis.Matrix.Spectrum
 import ParticleSubstrate.FixedWalk
 import E8Action.DomainWallSpectrum
 import E8Action.CommonResponse
@@ -20,7 +22,7 @@ import E8Substrate.CapacityBarbier
 Capacity is intake >= demand in PillarNecessity. In the phase currency the
 single-line intake is pi*Delta per refresh and demand is the principal rest
 phase of the mode, using the canonical OccupancyCost.massEvents conversion.
-The bound covers the exact wall branch and the LightSpectrum effective
+The bound covers the exact wall branch and any coherent effective
 energies alike when read as principal tick phases. Unwrapped energies and
 independent-line additivity require their existing branch/admission inputs.
 CapacityBarbier attains the same numerical bound as a boundary measure; this
@@ -72,7 +74,7 @@ theorem principal_mode_capacity (z : ℂ) :
  simpa [Capacity, OccupancyCost.massEvents_eq, E8Substrate.E8Values.Delta_eq]
    using AlignedRestPhase.line_phase_bound z
 
-/-- Applies to lightGap and to each effective LightSpectrum singular energy
+/-- Applies to lightGap and to any coherent tick energy
 when that energy is admitted as the coherent tick energy relative to Evac. -/
 theorem light_energy_capacity (E Evac : ℝ) :
     Capacity (OccupancyCost.massEvents (AlignedRestPhase.eigenphase
@@ -85,15 +87,6 @@ theorem wall_light_capacity (delta Evac : ℝ) :
       (Complex.exp (-Complex.I*(DetuningGap.lightGap delta:ℂ))*
         star (Complex.exp (-Complex.I*(Evac:ℂ)))))) :=
  light_energy_capacity _ _
-
-/-- The two effective forward light energies use the same reading; no
-identification of this effective operator with the exact wall coin is asserted. -/
-theorem effective_light_capacity (k t Evac : ℝ) :
-    (∀ E ∈ ({LightSpectrum.plusSmall k t, LightSpectrum.plusLarge k t} : Set ℝ),
-      Capacity (OccupancyCost.massEvents (AlignedRestPhase.eigenphase
-        (Complex.exp (-Complex.I*(E:ℂ))*star (Complex.exp (-Complex.I*(Evac:ℂ))))))) := by
- intro E _
- exact light_energy_capacity E Evac
 
 theorem excess_demand_fails (d : ℝ) (h : lineIntake < d) : ¬ Capacity d :=
  not_le_of_gt h

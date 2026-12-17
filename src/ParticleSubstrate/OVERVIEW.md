@@ -20,7 +20,6 @@ module docstrings. Older round-by-round notes are in git history.
 | Amplitude propagation | Local unitary split, conserved norm (`SplitUpdate.update_unitary`, `update_population`) | Physical seeds, coin, factor order, sector admission |
 | Fermion on aligned roots | Exact Wilson domain-wall Hamiltonian; bare rates fixed; doublers gapped (`WilsonRoots`, `FixedWalk`) | Interacting coin, occupied mode |
 | Generations | Three keys; the clock reading separates all three (`GenerationClock`) | Key-to-tier and the family order are in ParticleConstants (`MassHop.ladder_order`, `tierOf`); the frame map for the current is open (TODO, address intertwiner) |
-| Light spectrum | Closed-form per-type spectrum under Economy (`LightSpectrum`) | Carrier ratio, flip law, mode map |
 | Mass and cost | Line bound pi*Delta per refresh (`LineCount`); one event currency (`MassCurrency`) | Occupied lines; next-order first-generation phase |
 | Automaton pillars | Invariants proved; Causality test bites (48 > 43) | The six pillars of the automaton ("Six pillars of the automaton") |
 | Sector pillars | Capacity and Toll mechanisms (`SectorPillarsCPG`, `SectorToll`); Protocol and Governor at rest in E8Action `RestProtocol` | Map and Margin executions; physical instance |
@@ -130,38 +129,7 @@ internal carrier factor. The generation key is a third factor.
 | Toll on refresh labels | `VertexTicks.tick_frequency`, `record_toll`, `service_card`, `target_card` | Each service is booked once per refresh, so the leg frequency is `1/32` for every labelling. With legs = active-tick services, orientation = input/output address, target = axis × tick cell, `tollTerm` is the keeping probability times the non-aliased fraction. From the update: the refresh reverses every port, so the record's valid returns are a reference and its reversal (`valid_returns_eq`, `toll_from_update`); Protocol is one successor among the `167` residual cells (`record_protocol`) |
 | Charge and species conserved | `operator_preserves_charge_and_species`, `controlled_commutes` | Per-type carrier data allowed |
 | Economy zero modes | `zeroMode_charge_and_type`, `charge_table` (u 2/3, d -1/3, nu 0, e -1) | Under `SameIncidence`, `EconomyPerType` |
-| Shared flip | `SharedFlip.not_type_blind`, `arbitrarily_small_counter`; `TypedModes.shared_flip_requires_equal_products` | Shared rates are a premise |
 | Raw carrier readout | `SectorCharge.full_carrier_table`, `reserved_axis_table` | Coordinate identities |
-
-## Light spectrum and carriers
-
-| Result | Lean | Scope |
-| --- | --- | --- |
-| Forward spectrum | `LightSpectrum.plus_spectrum`: zero lightest; product k^4 t^2 (t^4+t^2+1) | Economy, equal carrier norms |
-| Forward bounds | `plus_bounds`: m2/|delta|^2 in [1, 1+1/t^2] for t >= 2 | |
-| Reverse spectrum | `reverse_characteristic`; `reversed_exact_counterexample` | Different hierarchy (t^5) |
-| Reciprocal branch | `reciprocal_normalized_invariants`, `CarrierRatio.reciprocal_spectrum_ratio` | Mass ratio does not tag K/k vs k/K |
-| Event currency | `LightSpectrum.forward_event_invariants` | Principal branch |
-| Exported invariants | `Values.lightPlusTraceQ`, `lightPlusProductQ`, `lightReverseTraceQ`, `lightReverseProductSqQ` | No fit |
-
-## Carrier ratio: what the tree supplies
-
-`CarrierRatio.economy_ratio`: t^3 = |K|/k under Economy and equal small norms.
-`free_carrier_family`: a continuous family satisfies Economy. No existing object
-selects a finite positive ratio.
-
-| Kind of object | Examples | Why it does not fix K/k |
-| --- | --- | --- |
-| Labels and counts | `ReferenceAxis`, `ReferenceEconomy.servedCount`, `CarrierEvents.carrier_card` | A count is not an amplitude |
-| Stationarity | `ReferenceDetuning.stationary_iff`, `NativeReferenceBackground.stationary_iff` | Common value stays free |
-| Node networks | `NodeAmplitude.node_series`, `ReferenceNodeBoundary.equal_floating` (alpha/2), `equal_clamped` (alpha/3) | Conditional admittance, not a Hamiltonian rate |
-| Wall routing | `NodeCarriers.reference_wall_direct_zero`, `other_wall_invisible`, `wall_asymmetry` | Opposite-wall process free |
-| Schedules | `RestSchedule.carrier_ratio_not_narrowed`; `SubstrateSchedule.residual_does_not_fix_ratio` | Fixed refresh (43 slots, 32 services, 11 idle) leaves the ratio free. Label-event transport and phase are not assigned |
-| Kinetics | `FixedWalk.fixedRates` | Root kinetics, not carrier entries |
-
-Missing object: an admitted joint labelled execution of the reference and the
-charged sector on the fixed refresh (service ownership, primitive events,
-common clock, reference response, amplitude-to-event map).
 
 ## Phase units, lines and the mass unit
 
@@ -578,8 +546,8 @@ See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for
 | --- | --- | --- | --- |
 | Clock/key actions, aligned geometry, key-preserving walk and indexed mode placement | GenerationKeys; E8Action.GenerationEncoding/Walls; generic wall algebra | ParticleAction generation identity; ParticleConstants MassHop; ParticleTransfer transport | Check GenerationClock/GenerationIndex, then the ParticleAction pairing bridge. A silent count is not a mass or family. |
 
-The former E8Action `LightSpectrum` and `CarrierRatio` sources are now generic
-E8Action algebra. `SharedFlip` is a ParticleConstants mass-rate reading. ParticleSubstrate keeps its
+The light-spectrum / carrier-ratio mass route (E8Action `LightSpectrum`, `CarrierRatio`,
+ParticleConstants `SharedFlip`) was retired 2026-12-17; masses are ParticleConstants rows. ParticleSubstrate keeps its
 geometry and clock instances, with imports from the canonical owners.
 
 ## Named implementation premises

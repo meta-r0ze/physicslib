@@ -187,13 +187,6 @@ record-level six pillars are FC `RowRecord`; masses are the FC rows.
 The generation count has a catalogue row, `light_generations`, compared with `N_ν` from the Z
 invisible width.
 
-## Separate diagnostics
-
-Inverse light-spectrum fits and conditional Koide projections live in
-[tools/diagnostics/light_spectrum](../diagnostics/light_spectrum/README.md).
-They are outside this reporter and do not add fitted values to its catalogue.
-e8p reads Values and compares the reported bounds with frozen references.
-
 ## Light-quark ratios
 
 `ms_over_md`, `ms_over_mud` and `mu_over_md` read FC's row ratios

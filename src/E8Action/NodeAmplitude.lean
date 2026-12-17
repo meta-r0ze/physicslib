@@ -8,7 +8,7 @@ network identities. A floating two-leg network has admittance alpha/2. Reading
 that as kappa/K requires a direct-edge normalization, an admitted restoring
 process, its boundary condition, and a common event-duration and update law.
 None is selected by the scalar identity. `ReferenceNodeBoundary` distinguishes
-floating from clamped ports. KA CarrierRatio reports both accounts without
+floating from clamped ports. The retired carrier-ratio route reported both accounts without
 identifying either admittance with a Hamiltonian carrier rate.
 -/
 

@@ -312,20 +312,6 @@ charged case. The neutral ladder supplies none.
   (`paired_profile`). Thus even rank and ordering are free there.
   This is an existence witness at zero energy, without admission of
   arbitrary flip prices or identification with full nonzero energies.
-* Even imposing the forward `E8Action.LightSpectrum` wire, swap with
-  exchange, equal spinor magnitudes and economy resonance, fix **any**
-  nonzero complex flip d. `NeutralRows.splitting_range` gives actual
-  carriers (K,k,k) with d³ = −Kk² and squared singular spectrum
-  **0, qL, L** for every 0 < q ≤ 1, for some L > 0 depending on q and d.
-  The zero is exact on the corresponding full wire under the invertible
-  crossing hypothesis of `ExactZeroMode`. The other two values are light
-  operator results. At t = |d|/k = 1 they coincide. The forward bounds at
-  t = 2/r bracket any positive mass ratio r ≤ 1 against t = 1, so
-  continuity supplies r = √q (`ratio_range`). This is sorted by size,
-  with no assignment to packet labels. A shared flip would still leave
-  the entire ratio interval. `SharedFlip` also cautions against assuming
-  such sharing. A nonzero single-leg shift can remove the protected
-  zero under `ResonanceLift.shifted_full_zero_iff`.
 * `tools/neutral_spectrum_test.py` checks the unit-product family,
   degeneracy, ratio limit, local lift and paired Gram symbolically.
   The family tests the spectral constraints, without presuming every
@@ -347,17 +333,13 @@ This comparison adds no import or assumption to the row calculation.
 A neutral-specific off-diagonal operator or a separately maintained
 neutral reader lies outside that test. No Tier Ladder subsystem or
 registered transfer examined here supplies a generation-resolved rest
-floor. The neutral mass source remains a named premise. In particular
-the conditional mixing angles do not reduce the range in `splitting_range`.
+floor. The neutral mass source remains a named premise.
 
 **Row boundary.** `NeutralRows.unheld` reduces the existing
 `RowTemplate.row` to P with tier, carry and savings absent. A missing
 reader does not set P to zero. A physical provision needs an admitted
-local interface and conversion. For the forward branch, fixing d and
-k (or t), the orientation and the wire-to-event identification suffices
-for the sorted spectrum via `LightSpectrum.forward_event_invariants`
-on its principal branch. A common scale cancels from q. PMNS still
-needs the relative eigenframe, and NearestGap needs actual energies.
+local interface and conversion. PMNS still needs the relative eigenframe, and NearestGap
+needs actual energies.
 
 **Static endpoint test.** `NeutralRows.gauge_fixed` fixes the right neutral vector at any amplitude under weak, colour and hypercharge actions. `gauge_bill` therefore gives zero state-flag cost for every finite schedule of finite words, even if prices and visits vary by generation. This excludes a positive floor from that entire class of readers. It leaves active interactions and comparisons outside that class unconstrained. See Independent neutral rest reader in SCOPE.
 

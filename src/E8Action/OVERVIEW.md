@@ -14,10 +14,6 @@ points, not exhaustive lists. Lean source is the ground truth.
 
 `ClockRing.least_site_advance` exhibits an extra circuit at fixed endpoint reading. For a phase-only job one forward root is sufficient and minimal. A packet arriving at the right phase may still owe other local work. `ClockSites.lattice_receiver_supply` tests clean arrival on the lattice, outside the phase projection.
 
-## Carrier choices on the fixed lattice
-
-`CarrierRatio.free_carrier_family` and `reciprocal_spectrum_ratio` separate the magnitude parameters from the class tag. Reversing the arrows is a different operation. The family assumes equal small norms and unit crossings. A general crossing changes the operator. Only a class-resolved measurement distinguishes the reciprocal branch from its inverse using these norms. Transfer durations are separately tested in E8Transfer.
-
 ## Aligned-root assembly and its boundary
 
 The unitary assembly is now explicit. E8Action supplies the generic factors.
@@ -770,30 +766,12 @@ E8 spin cover, root stabilizers and orbit rates; they do not duplicate the
 mass spectrum. Its directed-root covariance obstruction remains open input
 to a physical sector, not an assumption removed by this source reorganization.
 
-## Per-type light spectrum
-
-| Test | Checked result | Lean source and limits |
-| --- | --- | --- |
-| Forward spectrum | Zero lightest mass. The two remaining masses have product k^4 t^2 (t^4+t^2+1) and squared sum k^4 (t^8+2t^6+2t^2+1). | E8Action `LightSpectrum.scaled_invariants`, `plus_masses`, `plus_characteristic`, `plus_spectrum`; existing E8Action `DetunedWire.detunedWireOperator`. |
-| Phase and root branch | Carrier phases and cube-root branches do not change the squared spectrum. | `phase_independent`, `cube_root_norm`. Equal carrier norms, swap/exchange order and Economy resonance are stated hypotheses; no reality premise is needed. |
-| Forward bounds | For t >= 2, m2/|delta|^2 lies in [1,1+1/t^2]. The error of m3/|delta|^2 from t^2+1 lies in [-1/t^2,0]. Both errors vanish. | `plus_bounds`, `plus_small_limit`, `plus_large_error_limit`. |
-| Same-order reverse | The proposed exact m3=|delta|^2(t^4+1/2) is false. The exact spectrum has trace k^4(t^12+t^8+2t^2+2) and product of squared masses k^8(t^14+2t^12+2t^10+t^8+t^4+t^2+1). | `reversed_exact_counterexample`, `reverse_characteristic`, `reverse_masses`. The t=2 witness satisfies resonance. |
-| Hierarchy | The forward mass ratio grows as t^2; the same-order reverse ratio grows as t^5. In reverse, m2*t/|delta|^2 and m3/(|delta|^2*t^4) tend to one. | `reverse_bounds`, `reverse_small_limit`, `reverse_large_limit`, `hierarchy_laws`. Whole-word transpose is a different operation. |
-| Conditional universality | With one supplied flip, forward types have second masses within the stated bounds of the same |delta|^2. | `SpeciesBlindFlip`, `conditional_universality`. `SharedFlip` shows that type/charge conservation does not supply this premise. |
-
-The first-order spectrum still needs its physical mode map (`SameIncidence`),
-coherent stationary pricing contract, carrier symmetry and per-type orientation.
-Crossing normalization must be held fixed for a common physical mass conversion.
-
-Forward t and 1/t have the same delta-normalized invariant pair (`LightSpectrum.reciprocal_normalized_invariants`). A large-t ratio fit does not select a carrier-ratio branch.
-
 ## Flip schedules priced by reads
 
 | Question | Result | Lean entry point and contract |
 | --- | --- | --- |
 | Read price | An occurring read has positive price with positive occurrence probability and unit toll. No rate is set here. | ParticleAction `FlipReadPricing.positive_read_price`; E8Action `PersistenceSelection.event_price_pos`. The same execution-count rule underlies E8Constants `VevEntry.economy_one_insertion`. |
 | Shared implementation | An accessible shared schedule is strictly cheaper than a nonempty conditioned-read schedule when their non-read bill is the same. | `shared_strictly_cheaper`. A zero-event schedule has no strict read saving. The internal read execution is a pricing contract, not inferred from a diagonal operator. |
-| Exact conditioned types | For the exact target spectra and a supplied shared flip, the minimum reads each incompatible type-event once and reads no compatible type-event. | `LightSpectrum.Compatible`, `spectrumRequired`, `type_spectrum_selection`. Requires independent replacement/admission of the same-spectrum implementations and a common non-read bill. |
 | Economy | Positive survival hazard selects exactly that read minimum. | `persistence_selects_reads`; reuse `RefreshSchedule.strict_if_extra` and `PersistenceSelection.survival_strictAnti`. |
 | Limits | Positive read price alone does not order different non-read bills. | `total_cost_threshold`, `other_cost_counterexample`. Spectrum feasibility, carriers, event slots and other costs remain inputs. |
 | Colour | Controls must have equal weights along each colour orbit. This does not force a common lepton/colour or up/down flip. | `colour_control_iff`, reusing E8Constants `ColourWallCrossing.weighted_equivariant_iff`. |
@@ -801,24 +779,6 @@ Forward t and 1/t have the same delta-normalized invariant pair (`LightSpectrum.
 The conjugate up-type link (`SectorLinks.standard_links`) may require a different
 flip or orientation. This is an open event-law question, not a conclusion of the
 read-count selection theorem.
-
-## Light-spectrum comparison interface
-
-| Interface | Content | Scope |
-| --- | --- | --- |
-| ParticleSubstrate `Values.lightPlusTraceQ`, `lightPlusProductQ`, `lightReverseTraceQ`, `lightReverseProductSqQ` | Exact rational evaluations of the proved invariant formulas. `light_invariants_degree` certifies their interpolation degree. | No fitted ratio or measured input is in these values. |
-| [light-spectrum inverse diagnostic](../../tools/diagnostics/light_spectrum/LightSpectrumComparison.md) | Per-type inverse ratios, both orientations, reciprocal forward branches and the conditional shared-flip comparison. | Comparison only. Cross-sector interpretation needs common scale, scheme, mass conversion and crossing normalization. Carrier ratios and per-type orientation remain open. |
-
-## Carrier ratio and reference accounts
-
-E8Action `CarrierRatio.economy_ratio` gives t cubed equal to the heavy/small carrier
-magnitude ratio; `economy_real_ratio` gives K/k under nonnegative-real K. The
-forward ratio has reciprocal branches (`reciprocal_spectrum_ratio`). The reversed
-operator does not share this identity (`reverse_reciprocal_invariants_differ`).
-The [ParticleSubstrate inventory](../ParticleSubstrate/OVERVIEW.md#carrier-ratio-what-the-tree-supplies)
-lists supplied amplitudes, coordinate counts, and boundary-conditioned admittances.
-None selects the physical carrier ratio without a class/wall-resolved event and
-clock map. (The Koide premise module was retired; git history.)
 
 ## Mass currency
 
@@ -873,8 +833,8 @@ Generic wall, Schur and response algebra stays here.
 | --- | --- | --- | --- |
 | Key-parametric identity/encoding and generic wall, Schur, response and spectrum algebra | E8Substrate.GenerationKeys; Channels | ParticleSubstrate and E8Constants for algebra; ParticleConstants for mass readings; ParticleTransfer for currents | Check the generic input hypotheses. Do not add a clock/key/family premise here. |
 
-Generic `LightSpectrum` and `CarrierRatio` are here. They take symbolic
-coefficients, not clock keys or family names. ParticleConstants supplies generation mass
+The generic wall algebra here takes symbolic coefficients, not clock keys or family names.
+(The light-spectrum / carrier-ratio mass route was retired 2026-12-17; git history.) ParticleConstants supplies generation mass
 readings; ParticleSubstrate and ParticleAction consume the generic bounds without an upward import.
 Modules that stay here because ParticleSubstrate, E8Constants or ParticleAction import them: Generations,
 GenerationEncoding, GenerationLabel, GenerationSector, GenerationWalls,
@@ -896,8 +856,6 @@ Summary and the recurring question: [E8Constants OVERVIEW](../E8Constants/OVERVI
 | 63 | Units · external particle names | D | `NativeExternal` supplies states. Identifying a detector species is downstream. |
 | 77 | Units · phase billing | E | Event counts need a phase-bearing operation and an occupied mode. SI conversion is D. |
 | 102 | Units · coherent rest | E | `MassCurrency.principal_energy_events` needs a vacuum, ordered evolution and winding branch. |
-| 103 | Transfer · light operator | S | `CarrierRatio.free_carrier_family` leaves scale and ratio in a specified equal-small-norm family. Superseded route (2026-12-17): masses are ParticleConstants rows (`RowTemplate`, `MassHop.ladder_order`); this light-operator/wall-gap route feeds no certified value, only no-go theorems (`RestSchedule`, `SubstrateSchedule.residual_does_not_fix_ratio`, `SharedFlip`, `FixedWalk`) and `tools/diagnostics/light_spectrum`. Not an open choice; candidate for retirement (E8Action TODO). |
 | 104 | Transfer · GST comparison | D | `TextureZero.arbitrary_basis_linear` limits the texture test. Reading a down angle as Cabibbo is downstream. |
-| 106 | Transfer · orientation | S | `CarrierRatio.reciprocal_spectrum_ratio` leaves a reciprocal tag. Reversing arrows can also change the hierarchy. Superseded route (2026-12-17): masses are ParticleConstants rows (`RowTemplate`, `MassHop.ladder_order`); this light-operator/wall-gap route feeds no certified value, only no-go theorems (`RestSchedule`, `SubstrateSchedule.residual_does_not_fix_ratio`, `SharedFlip`, `FixedWalk`) and `tools/diagnostics/light_spectrum`. Not an open choice; candidate for retirement (E8Action TODO). |
-| 107 | Transfer · beta attempt | S | `OtherWallFlipEvent` maps a supplied probability to a gap. An idle attempt changes the probability without changing the service census. Superseded route (2026-12-17): masses are ParticleConstants rows (`RowTemplate`, `MassHop.ladder_order`); this light-operator/wall-gap route feeds no certified value, only no-go theorems (`RestSchedule`, `SubstrateSchedule.residual_does_not_fix_ratio`, `SharedFlip`, `FixedWalk`) and `tools/diagnostics/light_spectrum`. Not an open choice; candidate for retirement (E8Action TODO). |
-| 108 | Transfer · crossings | S | `ReferenceWallFactorization` allows three complex entries per type. Unit crossings restrict the operator. Superseded route (2026-12-17): masses are ParticleConstants rows (`RowTemplate`, `MassHop.ladder_order`); this light-operator/wall-gap route feeds no certified value, only no-go theorems (`RestSchedule`, `SubstrateSchedule.residual_does_not_fix_ratio`, `SharedFlip`, `FixedWalk`) and `tools/diagnostics/light_spectrum`. Not an open choice; candidate for retirement (E8Action TODO). |
+| 107 | Transfer · beta attempt | S | `OtherWallFlipEvent` maps a supplied probability to a gap. An idle attempt changes the probability without changing the service census. Superseded route (2026-12-17): masses are ParticleConstants rows. The light-spectrum and carrier-ratio modules and their no-go theorems are retired; this module remains only because the automaton files (`FixedWalk`, `TypedModes`, `RootClockCalibration`) still use parts of it. |
+| 108 | Transfer · crossings | S | `ReferenceWallFactorization` allows three complex entries per type. Unit crossings restrict the operator. Superseded route (2026-12-17): masses are ParticleConstants rows. The light-spectrum and carrier-ratio modules and their no-go theorems are retired; this module remains only because the automaton files (`FixedWalk`, `TypedModes`, `RootClockCalibration`) still use parts of it. |

@@ -20,7 +20,7 @@ coherent pulse. Their physical admission and time calibration are inputs.
 A moving label reads the full complex phase of the reconstructed pulse.
 Gaps π and 3π give the same coherent history at integer ticks, including
 a reflection on the first tick. See `phase_alias_iff`,
-`integer_samples_agree` and `ambiguous_exchange_clock`.
+and `integer_samples_agree`.
 
 A two-trial test can instead read the probability on the two record-port
 labels of the prepared vector-class odd live seed
@@ -187,41 +187,6 @@ theorem exchange_tick_iff (p : ℝ) (hp : 0 < p) (hp' : p < 1 / 2) (N : ℕ) :
     linarith
   rw [hπ]
   constructor <;> rintro ⟨k, hk⟩ <;> exact ⟨k, by linarith⟩
-
-/-- Two admissible lazy transfers give exactly the same coherent data
-at every integer tick and complete the same exchange at the first tick.
-The independent changed-label test distinguishes them. -/
-theorem ambiguous_exchange_clock :
-    ∃ p q : ℝ, 0 < p ∧ p < 1 / 2 ∧ 0 < q ∧ q < 1 / 2 ∧
-      phase e p 1 = e.permMatrix ℂ ∧
-      (∀ N : ℕ, phase e p N = phase e q N) ∧
-      trialWeight e a p ≠ trialWeight e a q := by
-  let p := OtherWallFlipEvent.attempt (Real.pi / 2)
-  let q := OtherWallFlipEvent.attempt (3 * Real.pi / 2)
-  have hp : 0 < p ∧ p < 1 / 2 := OtherWallFlipEvent.attempt_range (by positivity)
-  have hq : 0 < q ∧ q < 1 / 2 := OtherWallFlipEvent.attempt_range (by positivity)
-  have hgp : gap p = Real.pi := by
-    have h := OtherWallFlipEvent.attempt_probability (Real.pi / 2)
-    change -gap p / 2 = -(Real.pi / 2) at h
-    linarith
-  have hgq : gap q = 3 * Real.pi := by
-    have h := OtherWallFlipEvent.attempt_probability (3 * Real.pi / 2)
-    change -gap q / 2 = -(3 * Real.pi / 2) at h
-    linarith
-  have exchange : phase e p 1 = e.permMatrix ℂ := by
-    have h := (exchange_tick_iff e he a moves p hp.1 hp.2 1).mpr (by
-      rw [← gap_from_trials e he a moves p hp.2, hgp]
-      exact ⟨0, by simp⟩)
-    simpa only [Nat.cast_one] using h
-  have same : phase e p 1 = phase e q 1 := by
-    apply (phase_alias_iff e he a moves p q 1 1).mpr
-    rw [hgp, hgq]
-    exact ⟨-1, by norm_num; ring⟩
-  refine ⟨p, q, hp.1, hp.2, hq.1, hq.2, exchange, integer_samples_agree e he a moves p q same, ?_⟩
-  intro h
-  have hpq := trial_weight_inj e he a moves p q hp.2 hq.2 h
-  rw [hpq, hgq] at hgp
-  linarith [Real.pi_pos]
 
 /-- The principal exchange condition gives the exact required two-trial
 probability for a positive whole-tick duration. -/

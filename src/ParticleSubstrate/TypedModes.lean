@@ -356,35 +356,6 @@ theorem all_species_zero (c : Fin 3) (L : RequirementTable.Ty → Mat3)
  obtain ⟨hdet,ψ,hψ,hp,hm,hq⟩ := per_type_economy c L d k δ z hchart h t ht
  exact ⟨hd,hdet,ψ,hψ,hp,controlled_type_zero c L t ht ψ hp hm,hq⟩
 
-/-- The existing real lazy flip branch needs a positive real cycle product.
-Neither reality nor independent per-type flip freedom follows from the axes. -/
-theorem lazy_flip_value {d k : RequirementTable.Ty → Vec3} {δ : RequirementTable.Ty → ℂ}
- {z : RequirementTable.Ty → Vec3} (h : EconomyPerType d k δ z)
- (t : RequirementTable.Ty) (ht : RightSpecies t) (a r : ℝ) (ha : 0<a)
- (hr : δ t=(r:ℂ)) (hk : k t 0*k t 1*k t 2=(a:ℂ)) : r= -a^((1:ℝ)/3) := by
- have he := (economy_kernel h t ht).2
- rw [hr,hk] at he
- have he' : r^3= -a := by exact_mod_cast he
- exact OtherWallFlipEvent.lazy_root a r ha he'
-
-/-- A retained lazy offset changes the wall of the zero, not its internal
-species or electric charge. Reuse the existing adjoint-null construction. -/
-theorem typed_lazy_zero (c : Fin 3) (t : RequirementTable.Ty) (ht : RightSpecies t)
- (M : Mat3) (hdet : M.det=0) (offset : ℂ) :
- ∃ ψ : (Fin 3 ⊕ Fin 3) × InternalCarrier c → ℂ,ψ≠0 ∧
- ((1 : Matrix (Fin 3 ⊕ Fin 3) _ ℂ) ⊗ₖ typeProjector c t)*ᵥψ=ψ ∧
- ((fromBlocks (offset • (1 : Mat3)) Mᴴ M 0) ⊗ₖ typeProjector c t)*ᵥψ=0 ∧
- ((1 : Matrix (Fin 3 ⊕ Fin 3) _ ℂ) ⊗ₖ chargeOperator c)*ᵥψ=(typeCharge t:ℂ) • ψ := by
- have hd : Mᴴ.det=0 := by rw [Matrix.det_conjTranspose,hdet]; simp
- obtain ⟨y,hy,hMy⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hd
- have hy' : (Sum.elim 0 y : Fin 3 ⊕ Fin 3 → ℂ)≠0 := by
-  intro he
-  apply hy
-  funext i
-  exact congrFun he (.inr i)
- exact typed_zero c t ht _ _ hy' (OtherWallFlipEvent.offset_zero_mode offset M y hMy)
-
-
 /-- Clifford sees only the spacetime projection. -/
 theorem clifford_internal_zero (z : E8Action.ClockRing.V) (hz : ClockSymmetry.sectorProjection z=0) :
  AlignedSpinLift.clifford z=0 := by

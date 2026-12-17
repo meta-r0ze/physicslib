@@ -1,6 +1,9 @@
 import ParticleSubstrate.FixedWalk
 import ParticleSubstrate.TypedModes
-import E8Action.CarrierRatio
+import E8Action.MassCurrency
+import E8Action.OtherWallFlipEvent
+import Mathlib.Analysis.Matrix.Spectrum
+import E8Action.PairedRootFlip
 import E8Substrate.ScheduleReconstruction
 import E8Substrate.Channels
 import PersistenceMechanics.OperationalClock
@@ -143,32 +146,5 @@ theorem overbooked (counts : Kind → ℕ) (h : 43<total counts) : ¬ Fits count
  intro hf
  have hb := (fits_iff counts).mp hf
  omega
-
-/-- Every nonnegative ratio occurs in the current uncoupled Economy and slot
-constraints. No physical amplitude-to-count or duration law is asserted. -/
-theorem carrier_ratio_not_narrowed (counts : Kind → ℕ) (h : Fits counts)
- (ratio : ℝ) (hr : 0≤ratio) :
- ∃ t : ℝ,0≤t ∧ t^3=ratio ∧ Fits counts ∧
- (-(t:ℂ))^3= -(((t:ℂ)^3)*1*1) ∧ ‖(1:ℂ)‖=1 ∧ ‖(-(t:ℂ))‖=t := by
- by_cases hz : ratio=0
- · subst ratio
-   exact ⟨0,le_rfl,by norm_num,h,by norm_num,by norm_num,by norm_num⟩
- have hrpos : 0<ratio := lt_of_le_of_ne hr (Ne.symm hz)
- let t := ratio^((1:ℝ)/3)
- have ht : 0<t := Real.rpow_pos_of_pos hrpos _
- have ht3 : t^3=ratio := by
-  dsimp [t]
-  rw [← Real.rpow_natCast,← Real.rpow_mul hrpos.le]
-  norm_num
- obtain ⟨he,hn,hd,_⟩ := E8Action.CarrierRatio.free_carrier_family t ht
- exact ⟨t,ht.le,ht3,h,he,hn,hd⟩
-
-/-- The unchanged count profile also cannot select the forward reciprocal branch. -/
-theorem reciprocal_schedule (counts : Kind → ℕ) (h : Fits counts) (k t : ℝ) (ht : 0<t) :
- Fits counts ∧
- E8Action.LightSpectrum.plusLarge k (1/t)/E8Action.LightSpectrum.plusSmall k (1/t)=
- E8Action.LightSpectrum.plusLarge k t/E8Action.LightSpectrum.plusSmall k t :=
- ⟨h,E8Action.CarrierRatio.reciprocal_spectrum_ratio k t ht⟩
-
 
 end ParticleSubstrate.RestSchedule

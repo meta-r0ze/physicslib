@@ -1,5 +1,3 @@
-import E8Action.LightSpectrum
-import E8Action.CarrierRatio
 import E8Action.Machine
 import E8Action.ReferenceNode
 import E8Action.KronReduction

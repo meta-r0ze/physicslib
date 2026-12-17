@@ -1,4 +1,3 @@
-import ParticleConstants.SharedFlip
 import ParticleConstants.GenerationDiagonal
 import ParticleConstants.BoundaryClosures
 import ParticleConstants.BoundaryCredits

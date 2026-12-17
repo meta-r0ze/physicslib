@@ -1,4 +1,6 @@
-import E8Action.LightSpectrum
+import E8Action.MassCurrency
+import E8Action.OtherWallFlipEvent
+import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Tactic.ComputeDegree
 import ParticleSubstrate.FixedWalk
 import ParticleSubstrate.Interface
@@ -27,7 +29,7 @@ its theorem.
 | Certified | The shorter word realizes the completed certain beta flip with 12 pulses taking `24Q`. At one tick per quarter-time, one flip and one six-reflection word take 36 elapsed ticks. | `SplitClassBlindFlip.pulse_completed`, `duration_eq`, `one_tick_budget`. The witness exceeds 32 ticks and fits in 43. |
 | Certified | The same-generation glued crossing has a six-reflection word. The equal-class gapped crossing uses four swap reflections and two amplitude parity reflections. It shifts T at `g` to F at `g+2`. | `E8Action.GluedRegister.crossingWord`, `crossing_word_glued`, `crossing_word_pure`; `GappedGluedCrossing.runSwap`, `runGappedCrossing_encode`, `equalClass_iff`, `forward_entry`. These results give words and endpoints. |
 | Certified | The clocked pair retains two requests at consecutive slots. A shared request always returns to its input. For equal marginals `p`, the independent endpoint-change weight needs joint true-true weight `p²`. | `ClockedRootTrials.ticks_zero_one`, `ticks_one_two`, `shared_request_returns`, `matches_independent_trial_weight`. The endpoint-change weight on a moving input is `2(p−j)` for joint weight `j`. |
-| Certified | Coherent integer samples alias gaps modulo a full turn. Under independent trials and `0 ≤ p < 1/2`, the two-trial weight `w = 2p(1−p)` identifies `p` and `gap(p) = −log(1−2w)`. | `RootClockCalibration.phase_alias_iff`, `integer_samples_agree`, `ambiguous_exchange_clock`, `trial_weight_inj`, `gap_from_trials`. A calibrated statistical readout or a principal-range witness can distinguish the aliases. |
+| Certified | Coherent integer samples alias gaps modulo a full turn. Under independent trials and `0 ≤ p < 1/2`, the two-trial weight `w = 2p(1−p)` identifies `p` and `gap(p) = −log(1−2w)`. | `RootClockCalibration.phase_alias_iff`, `integer_samples_agree`, `trial_weight_inj`, `gap_from_trials`. A calibrated statistical readout or a principal-range witness can distinguish the aliases. |
 | Certified | If a statistical pair occupies two coherent substrate ticks, the generator per tick is `G/2`. In that convention the elapsed quarter-time is `π/gap(p)` substrate ticks. | `ClockedRootTrials.heat_after_two_ticks`, `phase_in_ticks`, `exchange_in_ticks_iff`, `principal_weight_in_ticks`. The correspondence of the physical operations is a separate premise. |
 | Certified | A common tick cancels from the flip-to-crossing rate ratio. | `CertainTransferRate.common_tick_rate_ratio`. The formula still uses both pulse areas, coefficient conversions and durations. |
 
@@ -332,27 +334,5 @@ theorem mixedReceiverRate_all_booked (either : Bool) :
   · rw [mixedReceiverRate_or]
     norm_num [Delta_eq]
 
-
-/-- Computable one-type invariants for comparison tools. These are exact
-rational evaluations of the proved formulas, not fitted ratios or masses. -/
-def lightPlusTraceQ (t : ℚ) : ℚ := E8Action.LightSpectrum.plusTrace t
-def lightPlusProductQ (t : ℚ) : ℚ := E8Action.LightSpectrum.plusProduct t
-def lightReverseTraceQ (t : ℚ) : ℚ := E8Action.LightSpectrum.reverseTrace t
-def lightReverseProductSqQ (t : ℚ) : ℚ := E8Action.LightSpectrum.reverseProductSq t
-
-/-- Fifteen rational samples determine each exported invariant. -/
-theorem light_invariants_degree :
- (E8Action.LightSpectrum.plusTrace (Polynomial.X : Polynomial ℚ)).natDegree≤14 ∧
- (E8Action.LightSpectrum.plusProduct (Polynomial.X : Polynomial ℚ)).natDegree≤14 ∧
- (E8Action.LightSpectrum.reverseTrace (Polynomial.X : Polynomial ℚ)).natDegree≤14 ∧
- (E8Action.LightSpectrum.reverseProductSq (Polynomial.X : Polynomial ℚ)).natDegree≤14 := by
- simp only [E8Action.LightSpectrum.plusTrace,E8Action.LightSpectrum.plusProduct,E8Action.LightSpectrum.reverseTrace,E8Action.LightSpectrum.reverseProductSq]
- refine ⟨?_,?_,?_,?_⟩
- all_goals compute_degree!
-
-abbrev lightPlusSmall := E8Action.LightSpectrum.plusSmall
-abbrev lightPlusLarge := E8Action.LightSpectrum.plusLarge
-abbrev lightReverseSmall := E8Action.LightSpectrum.reverseSmall
-abbrev lightReverseLarge := E8Action.LightSpectrum.reverseLarge
 
 end ParticleSubstrate.Values

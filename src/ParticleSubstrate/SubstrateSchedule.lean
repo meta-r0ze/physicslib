@@ -333,52 +333,6 @@ theorem services_allow_lazy_identity (R : Refresh) {n : Type*}
  refine ⟨(refresh_counts R).1,?_⟩
  simp [RootTransferPhase.transfer_eq_sum]
 
-/-- Fix any reference booking and positive small-carrier scale. Every
-nonnegative magnitude ratio is still compatible with the scalar lazy law.
-This is not an admission theorem for a physical charged-lepton execution. -/
-theorem residual_does_not_fix_ratio (R : Refresh) (use : Booking)
- (ratio k : ℝ) (hr : 0≤ratio) (hk : 0<k) :
- ∃ pK pk : ℝ,0≤pK ∧ pK<1/2 ∧ 0<pk ∧ pk<1/2 ∧
- (RootTransferPhase.gap pk/2)=k ∧
- (RootTransferPhase.gap pK/2)/(RootTransferPhase.gap pk/2)=ratio ∧
- (remaining use).card=32-use.card ∧ (bookedSlots R use).card≤32 := by
- let pK := OtherWallFlipEvent.attempt (ratio*k)
- let pk := OtherWallFlipEvent.attempt k
- have hkr : 0≤ratio*k := mul_nonneg hr hk.le
- have hbK : 0≤pK ∧ pK<1/2 := by
-  rcases hkr.eq_or_lt with he | he
-  · simp [pK,← he,OtherWallFlipEvent.attempt]
-  · exact ⟨(OtherWallFlipEvent.attempt_range he).1.le,
-      (OtherWallFlipEvent.attempt_range he).2⟩
- have hbk : 0<pk ∧ pk<1/2 := OtherWallFlipEvent.attempt_range hk
- have hK : RootTransferPhase.gap pK/2=ratio*k := by
-  have h := OtherWallFlipEvent.attempt_probability (ratio*k)
-  change -RootTransferPhase.gap pK/2= -(ratio*k) at h
-  linarith
- have hsmall : RootTransferPhase.gap pk/2=k := by
-  have h := OtherWallFlipEvent.attempt_probability k
-  change -RootTransferPhase.gap pk/2= -k at h
-  linarith
- refine ⟨pK,pk,hbK.1,hbK.2,hbk.1,hbk.2,hsmall,?_,remaining_card use,
-  (reference_fits R use).2⟩
- rw [hK,hsmall]
- exact mul_div_cancel_right₀ ratio hk.ne'
-
-/-- In the supplied scalar-rate identification a fixed nonnegative ratio
-is not a unique branch: positive reciprocals are both allowed. -/
-theorem residual_reciprocal_branches (R : Refresh) (use : Booking)
- (ratio k : ℝ) (hr : 0<ratio) (hk : 0<k) :
- (∃ pK pk : ℝ,0≤pK ∧ pK<1/2 ∧ 0<pk ∧ pk<1/2 ∧
- (RootTransferPhase.gap pK/2)/(RootTransferPhase.gap pk/2)=ratio) ∧
- (∃ pK pk : ℝ,0≤pK ∧ pK<1/2 ∧ 0<pk ∧ pk<1/2 ∧
- (RootTransferPhase.gap pK/2)/(RootTransferPhase.gap pk/2)=1/ratio) := by
- constructor
- · obtain ⟨pK,pk,h0,h1,h2,h3,_,he,_,_⟩ := residual_does_not_fix_ratio R use ratio k hr.le hk
-   exact ⟨pK,pk,h0,h1,h2,h3,he⟩
- · obtain ⟨pK,pk,h0,h1,h2,h3,_,he,_,_⟩ :=
-     residual_does_not_fix_ratio R use (1/ratio) k (by positivity) hk
-   exact ⟨pK,pk,h0,h1,h2,h3,he⟩
-
 open E8Constants.CarrierRepresentation CarrierEvents
 
 /-- A vector direction and carrier coding per sector. Other services
