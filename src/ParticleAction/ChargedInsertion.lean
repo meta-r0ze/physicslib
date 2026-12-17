@@ -1,7 +1,9 @@
 import ParticleAction.VacancyProjection
 import ParticleAction.ResonanceLift
 import E8Action.CoherentComparisonRepair
-import E8Action.OtherWallFlipEvent
+import E8Action.OtherWallStationary
+import E8Action.NativeDetuning
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!

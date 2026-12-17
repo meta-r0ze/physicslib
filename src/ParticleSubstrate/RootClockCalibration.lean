@@ -1,5 +1,7 @@
 import E8Action.Machine.RootPulseEvents
-import E8Action.OtherWallFlipEvent
+import E8Action.OtherWallStationary
+import E8Action.NativeDetuning
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import ParticleSubstrate.OddReferenceSource
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 

@@ -11,7 +11,7 @@ Wire (E8Action): M = diag(s, k, k) . (delta + cyc(1, 1, 1)) . diag(s, 1, 1).
 Prints:
 1. the cycle resonance delta^3 = -1 (E8Action.OtherWallStationary) and, for each cube root,
    the bare-wire m2/m3 (coherent law: singular values) and the lazy law ((m2/m3)^2,
-   E8Action.WallOffset);
+   the retired lazy-offset reading);
 2. for each charged protocol, the heavy-label weight w = s^2 that reproduces its m2/m3 on the
    resonance (coherent law), for a few quark-mass ratio choices, and the weight ratios;
 3. the spectrum change on the static vector leg when a local shift matches the determinant

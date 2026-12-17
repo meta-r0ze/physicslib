@@ -1,5 +1,7 @@
 import E8Action.MassCurrency
-import E8Action.OtherWallFlipEvent
+import E8Action.OtherWallStationary
+import E8Action.NativeDetuning
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Matrix.Spectrum
 import E8Action.Machine.RefreshSchedule
 import E8Constants.VevEntry

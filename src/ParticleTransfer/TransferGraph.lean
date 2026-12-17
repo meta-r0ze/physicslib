@@ -39,7 +39,7 @@ is the other-wall change. Derived part: `ParticleAction.NodeBoundary.mode_contin
 exactly the transfer that stays in the cycle. The crossing count is derived in
 `ParticleAction.NodeBoundary.legs`, from the reading that the node's interior is the reference's
 wall side. The reference wall is `false`, the wall of the reference background in
-`E8Action.ReferenceDetuning` and `E8Action.ReferenceWallFactorization`.
+`E8Action.ReferenceDetuning`.
 
 The adjacency test does not close at the primitive level. `CarrierActions.weak`
 acts on two vector-carrier banks: sign reversal on the reference bank and identity

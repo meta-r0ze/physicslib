@@ -1,5 +1,7 @@
 import ParticleSubstrate.GenerationIndex
-import E8Action.OtherWallFlipEvent
+import E8Action.OtherWallStationary
+import E8Action.NativeDetuning
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import E8Action.CompositeSchur
 import E8Action.ReferenceDetuning
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
@@ -18,15 +20,13 @@ removed 2026-12-17; git history.)
 
 `ReferenceDetuning` keeps the reference-wall flip at zero. For the supplied
 stationary pricing and flip options, `OtherWallStationary.economy_selects`
-gives the resonance; `OtherWallFlipEvent.real_root_unique` and `lazy_root`
-specify its real-event branch. We reuse that equation without choosing kappa.
+gives the resonance. We reuse that equation without choosing kappa.
 The generic resonant right null vectors occupy all three incidence labels.
 Their amplitudes depend on symbolic kappa. In the existing coherent light
 block they lie on the other wall; a supplied spin polarization embeds them
 with positive chirality, disjoint from ReferenceDetuning's negative-chirality
-reference wall. The lazy offset instead retains an adjoint-null mode on the
-reference side (`OtherWallFlipEvent.offset_zero_mode`). Neither construction
-supplies a joint native carrier/address/charge intertwiner. In particular,
+reference wall. This construction does not
+supply a joint native carrier/address/charge intertwiner. In particular,
 a reference-wall kernel is not yet the specified reference background, and
 no electric charge or charged-lepton identification is inferred here.
 The zero-product case is separate and has basis kernels at zero edges.

@@ -43,7 +43,7 @@ At a corner with n pi components, detuning at the Wilson point is
 a0+a1>0 and a2>=0. With only silent links active the all-pi corner remains
 ungapped; no universal doubler claim follows for unrestricted rates.
 
-The Economy light operator in OtherWallFlipEvent/CyclicSeesaw is a distinct
+The Economy light operator in CyclicSeesaw is a distinct
 flavor input. No intertwiner identifies its Fin 3 coordinate with ParticleSubstrate's
 address glue keys or with ParticleAction's electric-charge catalogue. The Wilson walk
 keeps those keys for any on-site coin. At the Wilson point a first-wall,
@@ -51,7 +51,7 @@ positive-gamma zero mode differs from every supplied reference background;
 zero energy alone therefore cannot identify the reference. This does not
 classify the separate Economy-selected mode as reference or charged lepton.
 Its generation and electric-charge labels remain undetermined here.
-ReferenceWallFactorization also uses zero detuning on the reference wall
+The retired light-wire factorization also used zero detuning on the reference wall
 and a generation-space flip on the other wall. The present scalar coin has
 equal detunings on both walls. No theorem here identifies its W-m0 with
 that asymmetric model's delta_O. ParticleAction's conditional glued-register crossing

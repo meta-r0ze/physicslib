@@ -1,6 +1,8 @@
 import E8Action.MassCurrency
 import ParticleSubstrate.FixedWalk
-import E8Action.OtherWallFlipEvent
+import E8Action.OtherWallStationary
+import E8Action.NativeDetuning
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import ParticleSubstrate.SectorCharge
 import E8Action.ColourRegister
 import E8Action.WallCoin

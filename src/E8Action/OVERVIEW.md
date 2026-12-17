@@ -209,7 +209,6 @@ E8Action supplies operator spectra and rest-energy branches. It identifies no ph
 - `CyclicSeesaw.crossing_isometry_iff` characterizes a common crossing weight of unit norm by the isometry of its cyclic link.
 - `CrossingScale` separates the crossing's map norm from its Hamiltonian rate. The actual gapped block `WallSeesaw.G Y` is Hermitian and has unitary coherent evolution for every link `Y`, including a cyclic link of weight 2 that fails `YᴴY = 1`. Evolution unitarity therefore supplies no unit-norm constraint on the Hamiltonian coupling. A common nonzero real rate can be absorbed into the isolated crossing's time parameter (`rate_time`, `normalize_rate`). A standalone isometric crossing contract, ratios to the other Hamiltonian terms, and a clock calibration require their own premises.
 - `OtherWallStationary`: the wire has a nontrivial kernel exactly when the other wall's flip solves `δ³ = −κ_O0κ_O1κ_O2` (`nontrivial_kernel_iff`, `det_factor`); then `(1, −κ_O0/δ, κ_O0κ_O1/δ²)` is a stationary light state on the other wall (`null_vector`, `light_zero_mode`) occupying every label (`null_all_labels`), and `δ ≠ 0` (`flip_nonzero`). Economy selects it: with the flip and a light state as the option and any price zero exactly on stationary states (`energyPrice`), the most persistent options are exactly the stationary light states (`economy_selects`), so the flip is a root (`selected_flip`, `root_exists`): `|δ_O| = (K k²)^{1/3}`.
-- `OtherWallFlipEvent`: as the library's lazy `β` event (`δ = −gap(p)/2`, real and `≤ 0`), the selected flip is the real root `−(κ_O0κ_O1κ_O2)^{1/3}` (`real_root_unique`, `lazy_root`) for every protocol, realized by attempt probability `p = (1 − e^{−d})/2 ∈ (0, 1/2)` (`attempt_probability`, `attempt_realizes`, `attempt_range`). The lazy event's wall-local offset keeps a zero mode exactly when `M` is singular, on the reference wall's side (`offset_zero_mode`, `offset_zero_mode_iff`), so the selection is unchanged.
 - `ColourRegister`: the wall's Dirac generators `β`, `αⱼ` have only scalar commutant on the four carrier axes (`commutant_scalar`), so an internal colour action that commutes with them cannot act on the axes (`colour_not_on_axes`). With colour a separate factor, flavor/wall operators `A ⊗ 1` commute with colour `1 ⊗ C` (`factor_commutes`) and flavor readouts do not see the colour state (`readout_colour_free`).
 - `NativeExternal` connects the native wall to `AmplitudeTrace`. `VATrace.g` is the gamma set rebuilt from the wall Hamiltonian's own matrices (`g_eq`; `γ⁵ = Γ` by `WallChiralCurrent.gammaFive_eq`). One wall's block with kinetic vector `v` and detuning `δ` is the Dirac Hamiltonian at `p⃗ = v`, mass `δ` (`wall_block`; on the aligned-root line `v` is the root kinetic vector, ParticleSubstrate `RootFermion.root_wall_block`), and `u ∈ ker(p̸ − m)` exactly when `u` is its eigenmode of energy `p₀` (`kernel_iff_eigen`): the external spinors are native eigenmodes. The native current operators are the density and the velocities `αⱼ` (`J`, `J_eq`: `γ⁰γ^μ`), and between any two modes `u† J^μ P_L w = ū γ^μ P_L w` (`native_current`), the vertex bilinear. The `√(2p₀)` state normalization pairs with the invariant measure `d³p/(2p₀)`. Which protocol channels are the final states is ParticleAction work.
 - `WallRestChirality` identifies the native density in the `(a, d, b, c)` wall
@@ -449,7 +448,7 @@ shows closed injective updates cannot finitely prepare a stationary state.
   zero mode of the update the flavor fermions see, the on-site chirality flip lives only on the
   wall without the reference: the maximal wall asymmetry `ParticleConstants.LightSplit` (retired; git history) needs, from a
   structural source.
-- `ReferenceWallRotation`: with `M = D_R (δ_O + cyc κ_O)` (`ReferenceWallFactorization`), the reference-wall
+- `ReferenceWallRotation`: with `M = D_R (δ_O + cyc κ_O)` (the retired light-wire factorization), the reference-wall
   Gram matrix is `D_R (X Xᴴ) D_Rᴴ` (`left_gram`); `cyc κ (cyc κ)ᴴ` is diagonal (`cyc_gram_offdiag`), so
   each off-diagonal entry is `dᵢ (δ̄ (cyc κ)ᵢⱼ + δ conj (cyc κ)ⱼᵢ) d̄ⱼ` (`left_gram_entry`): first order
   in the carriers and scaled by `dᵢ d̄ⱼ`. The persistence rotation on the reference's wall is then about
@@ -841,7 +840,7 @@ GenerationEncoding, GenerationLabel, GenerationSector, GenerationWalls,
 GenerationOrientation, GenerationParity, GenerationHistory (identity and encoding);
 InterWallDiagonal, CyclicSeesaw, CompositeSchur, LightLeakage,
 ZeroModeCoupling, ReferenceDetuning, ChiralLightBand, DetunedWire,
-ReferenceWallFactorization, ReferenceWallRotation, UndetunedWall (generic algebra).
+ReferenceWallRotation, UndetunedWall (generic algebra).
 Their generation-mass readings live in ParticleConstants.
 
 ## Premise audit
@@ -857,5 +856,3 @@ Summary and the recurring question: [E8Constants OVERVIEW](../E8Constants/OVERVI
 | 77 | Units · phase billing | E | Event counts need a phase-bearing operation and an occupied mode. SI conversion is D. |
 | 102 | Units · coherent rest | E | `MassCurrency.principal_energy_events` needs a vacuum, ordered evolution and winding branch. |
 | 104 | Transfer · GST comparison | D | `TextureZero.arbitrary_basis_linear` limits the texture test. Reading a down angle as Cabibbo is downstream. |
-| 107 | Transfer · beta attempt | S | `OtherWallFlipEvent` maps a supplied probability to a gap. An idle attempt changes the probability without changing the service census. Superseded route (2026-12-17): masses are ParticleConstants rows. The light-spectrum and carrier-ratio modules and their no-go theorems are retired; this module remains only because the automaton files (`FixedWalk`, `TypedModes`, `RootClockCalibration`) still use parts of it. |
-| 108 | Transfer · crossings | S | `ReferenceWallFactorization` allows three complex entries per type. Unit crossings restrict the operator. Superseded route (2026-12-17): masses are ParticleConstants rows. The light-spectrum and carrier-ratio modules and their no-go theorems are retired; this module remains only because the automaton files (`FixedWalk`, `TypedModes`, `RootClockCalibration`) still use parts of it. |

@@ -12,7 +12,7 @@ The record's two light components are wall 1's `Gamma = +1` mode and wall 2's `G
 the light mass `m`: a singular value of the light block. With the reference wall undetuned
 (`ReferenceDetuning`, `delta_R = 0`) the equal-detuning seesaw `delta^2 / y`
 (`WallSeesaw.effective_light_block`) is absent and the light block is
-`M = D_R (delta_O + cyc kappa_O)` (`ReferenceWallFactorization.reference_wall_factorization`).
+`M = D_R (delta_O + cyc kappa_O)` (the retired light-wire factorization).
 So the record is the two-component unitary generator `[[epsilon, m], [m, -epsilon]]`
 (`UnitaryPillars.generator`).
 

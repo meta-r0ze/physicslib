@@ -4,7 +4,7 @@ import E8Action.UndetunedWall
 /-!
 # The detuned wire operator with carriers placed by glue arithmetic
 
-`ReferenceWallFactorization`: the light-sector operator is `M = D_R (δ_O + cyc κ_O)`, `D_R` the reference wall's carriers
+The retired light-wire factorization: the light-sector operator is `M = D_R (δ_O + cyc κ_O)`, `D_R` the reference wall's carriers
 by label (row `g` carries `κ_R(e g)`), and `cyc c` puts `c h` at `(h + 1, h)` (`CyclicSeesaw.cyc`). The
 right factor acts on the other wall's single-wall modes. On those modes (`GenerationWalls`: a
 wall-`true` mode of class `c` belongs to generation `c − 1`) the move joining generations `h` and

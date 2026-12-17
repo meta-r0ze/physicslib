@@ -7,7 +7,9 @@ import E8Substrate.NetCost
 import PersistenceMechanics.PillarNecessity
 import ParticleSubstrate.LineCount
 import E8Action.MassCurrency
-import E8Action.OtherWallFlipEvent
+import E8Action.OtherWallStationary
+import E8Action.NativeDetuning
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Matrix.Spectrum
 import ParticleSubstrate.FixedWalk
 import E8Action.DomainWallSpectrum

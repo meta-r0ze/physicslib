@@ -173,7 +173,7 @@ theorem colour_cost_wrong_way (n c : ℝ) (hc : 0 ≤ c) :
 /-! ### Which flips a Toll reaches
 
 The wire's light mass is `M = diag(s, k, k) · X · diag(s, 1, 1)`
-(`tools/protocol_readout_scan.py`; `E8Action.ReferenceWallFactorization`). A Toll paid equally by all
+(`tools/protocol_readout_scan.py`; the retired light-wire factorization). A Toll paid equally by all
 three generations' flips scales both diagonal factors by one number, so `M` changes by an
 overall factor and every mass ratio is unchanged (`uniform_weight_cancels`). Protocol upkeep
 that does not depend on the generation (the colour refresh, the doublet readouts as computed

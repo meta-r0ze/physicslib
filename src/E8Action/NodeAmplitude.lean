@@ -1,5 +1,6 @@
 import E8Action.KronReduction
-import E8Action.ReferenceWallFactorization
+import E8Action.CompositeSchur
+import E8Action.ReferenceDetuning
 
 /-!
 # Conditional equal-leg node admittance

@@ -123,13 +123,11 @@ import E8Action.GenerationHistory
 import E8Action.CyclicSeesaw
 import E8Action.CrossingScale
 import E8Action.CompositeSchur
-import E8Action.ReferenceWallFactorization
 import E8Action.ReferenceWallRotation
 import E8Action.LightLeakage
 import E8Action.WallCurrentWeights
 import E8Action.OtherWallStationary
 import E8Action.NativeExternal
-import E8Action.OtherWallFlipEvent
 import E8Action.ConfinedAxialCurrent
 import E8Action.ColourRegister
 import E8Action.CarrierAdmittance
@@ -139,7 +137,6 @@ import E8Action.ReferenceNodeBoundary
 import E8Action.PersistenceSelections
 import E8Action.NativeDetuning
 import E8Action.WilsonPointForced
-import E8Action.WallOffset
 import E8Action.NativeWallOffset
 import E8Action.ReferenceLegSymmetry
 import E8Action.NodeAmplitude

@@ -3,7 +3,7 @@ import E8Action.NodeAmplitude
 /-!
 # The other wall must be detuned
 
-`ReferenceWallFactorization`: the light mass is `D_R (δ_O + cyc κ_O)`. If the other wall were also at the
+The retired light-wire factorization: the light mass is `D_R (δ_O + cyc κ_O)`. If the other wall were also at the
 Wilson point (`δ_O = 0`, no departure from `r = 1`, `E8Action.ZeroModeCoupling`), it would be
 `D_R · cyc κ_O`.
 

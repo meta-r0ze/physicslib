@@ -1,9 +1,10 @@
-import E8Action.ReferenceWallFactorization
+import E8Action.CompositeSchur
+import E8Action.ReferenceDetuning
 
 /-!
 # On the reference's wall the persistence rotation is suppressed by the hierarchy
 
-`ReferenceWallFactorization`: the light mass is `M = D_R X`, `D_R = diag(d)` (the reference-wall carriers of
+The retired light-wire factorization: the light mass is `M = D_R X`, `D_R = diag(d)` (the reference-wall carriers of
 each label class over `y`) and `X = δ_O · 1 + cyc κ_O` (the other wall's detuning and carriers). The
 rows of `M` are the reference's wall (wall `false`, the wall the charged current acts on), so the
 persistence states on that wall are the eigenvectors of `M Mᴴ`.
@@ -30,7 +31,7 @@ comparable `|dᵢ|` there is no suppression.
   complex number the wall factor's determinant can carry.
 
 **The charged current reads this side.** `CompositeSchur.composite_schur_blocks`: the light Dirac
-mass `D₂ Y⁻¹ D₁ᴴ` is the block whose rows are the `D₂` sector; `ReferenceWallFactorization` identifies `D₂`
+mass `D₂ Y⁻¹ D₁ᴴ` is the block whose rows are the `D₂` sector; the retired light-wire factorization identifies `D₂`
 with wall `false`, the reference's wall; `WallChiralCurrent`: the chiral projector `(1 − Γ)/2` selects
 the second, negative-`Γ` wall, the reference's. So the states the charged current couples to are the
 rows of `M`, and their persisting combinations are the eigenvectors of `M Mᴴ`. The one step taken by
