@@ -1,3 +1,4 @@
+import ParticleSubstrate.SubstrateSchedule
 import E8Constants.GaugeWalkBudget
 import E8Constants.CoherentBudget
 import E8Action.Machine.HomogeneousRouting
@@ -167,7 +168,7 @@ theorem gauge_stream_repair (z f : V) (hf : clockReading f = 1) (live : V → Do
   have restored : after.1 = referenceDoublet :=
     RecordSupply.lattice_forever f hn z init referenceDoublet clean (t+1) (by omega)
   have hr : record = referenceDoublet := by
-    simpa only [after, RecordSupply.run_succ, RecordSupply.step, if_true] using restored
+    simpa only [after, RecordSupply.run_succ, RecordSupply.step, ite_true] using restored
   have pair : after = (referenceDoublet, incoming) :=
     Prod.ext restored (RecordSupply.disturbance_exported z e init t)
   have out : output = GaugeRecordEmbedding.embedding *ᵥ packet referenceDoublet incoming := by
@@ -175,5 +176,25 @@ theorem gauge_stream_repair (z f : V) (hf : clockReading f = 1) (live : V → Do
   have hl : liveOf output = referenceDoublet := by rw [out, liveOf_embedded]
   exact ⟨hr, by rw [pair]; exact out, hl,
     by rw [observe, hl, CoherentBudget.displacement_reference], pair⟩
+
+open SubstrateSchedule in
+/-- Count the four scheduled arrivals in every refresh, numbering
+slots from zero and observing the state just after the slot. The
+coupling is unconditional on arrival. This gives no claim of four
+nonzero errors, four paid swaps, or idleness outside these slots. -/
+theorem scheduled_repairs (z f : V) (hf : clockReading f = 1) (live : V → Doublet)
+    {o : Choice} (C : VectorChart o) (R : Refresh) (cycle : ℕ) :
+    let bg : NativeCarrierState.Config (Fin 43) ℂ := referenceField referenceDoublet
+    let init := fun x : V => (live x, fun i => (readPair bg i (site x)).2)
+    let slots := bookedSlots R C.axisBooking
+    slots.card = 4 ∧ ∀ j ∈ slots,
+      (RecordSupply.run z (Equiv.addRight f)
+        (cycle * E8Values.Delta + j.val + 1) init z).1 = referenceDoublet := by
+  intro bg init slots
+  refine ⟨?_, fun j _ => ?_⟩
+  · unfold slots
+    rw [booked_card, C.axis_card, E8Values.D_eq]
+  · exact congrArg Prod.fst ((gauge_stream_repair z f hf live).2
+      (cycle * E8Values.Delta + j.val)).2.2.2.2
 
 end ParticleSubstrate.ClockSites
