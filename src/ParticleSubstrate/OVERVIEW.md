@@ -341,13 +341,42 @@ price. `closed_step` gives exact agreement with the walk. An empty set
 or the zero vector would satisfy closure vacuously or trivially. The
 code must also represent the required distinct inputs.
 
-## Minimal record price per refresh
+**Architecture and sampling** (`AutomatonRequirements`). The 12 + 12 roots and one coin
+cannot replace the 16 + 16 services under port reversal (`word_not_closed`).
+Uniform roots give silent probability 1/2 and uniform orbit tags give 1/3
+(`silent_trials`). The reversible 3 × 12 code uses 2/3 of its cells
+(`code_occupancy`). None of these frequencies by itself counts a failed
+record. The three spare service addresses carry no inferred price.
+The mode readings are independent of direction numbering.
+
+A calibrated through current on every root would cost 24α before the
+coin (`SectorToll.calibrated_roots`). Every orbit also permits direct routing at
+the reference key (`AutomatonRequirements.direct_at_reference`). Clock symmetry alone leaves
+the three weights of `orbit_bill`. None of these schedule prices enters
+the eigenmode booking.
+
+## Set 2: the unit record
 
 E8Substrate prices a vacuum cell at α⁻¹ events
 (`OccupancyCost.cost_oneCell_eq_inverse_coupling`). ParticleSubstrate
 carries a mode on a line of capacity πΔ events. ParticleConstants
 specializes records to rows. These readings share the event unit.
 The cell price is not a surcharge on the line.
+
+The [Tier Ladder](../ParticleConstants/OVERVIEW.md#tier-ladder) owns
+the price through `RowTemplate.row_e`. At tier zero A holds the unit,
+B has no colour payload and C has no active interface terms.
+The table separates execution readings from prices. Every higher
+tier uses the same `RowTemplate.row` switches and `Coefficients` entries.
+
+| Pillar | Unit execution or architecture | Tier-zero price and Tier Ladder source |
+|---|---|---|
+| Capacity | πΔ available on one line. Rest demand Δθ. | 1 held event at θ = 1/Δ. `Coefficients.capacity_reference` gives the ceiling, `leptonProvision 0` the provision. |
+| Margin | `SectorDisturbance.site_envelope` gives W < ½ in site units under unit gain. | Floor included in 1 by `UnitSubsumption.ElectronIsMarginFloor`. No extra `margin P` at tier zero. |
+| Map | `booking_identifies_energy` reads the phase from normalized Toll. `VectorChart.axis_card` and `reserved_bill` give four reference reads at zero read cost. | 0 extra. No B payload or C boundary credit. |
+| Protocol | `SectorPillarsCPG.free_misses` tests the Wilson pair without exchange. `NetCost.vacuum_ledger_value` counts offers removed relative to that baseline. | 0. No tier-zero holonomy or carried return saving. |
+| Toll | `serial_record` gives Δ sin²(θ/2) registrations per unit squared norm. `SectorToll.calibrated_roots` prices conditional transport at 24α. | 0 interface legs billed. The tier switch disables the candidate leg count in `eSwitches`. |
+| Governor | `AutomatonRequirements.corner_offers` counts seven nonorigin corners. `FixedWalk.fixed_doublers_gapped` supplies the spectral filter. | 0 at minimal provision by `Coefficients.governor_price_reference`. No carried suppression. |
 
 **Exact automaton record.** `RefreshCost.serialTick` applies the
 24 full-angle factors in the order product and the on-site coin.
@@ -369,52 +398,9 @@ the relative phase locked. The light energy is E = √(d² + ¼) − ½
 `ModeRecord.modeRecord_six_pillars`. At resonance E = 0 and the
 positive-demand hypothesis fails. This family does not select m₀.
 
-**One refresh.** `tick_forced` fixes the time unit for a nonzero
-energy reading. `refresh_readings` gives the model fields and
-`serial_record` realizes the same model with the discrete eigenphase.
-
-| Pillar | Derived reading | Status of an independent event charge |
-|---|---|---|
-| Capacity | πΔ provisioned, E consumed, πΔ − E left | Derived on one line |
-| Margin | Position 0 in (−½, ½). For the scalar response at gain 1, every disturbance bounded by W fits iff W < ½ (`site_envelope`). | No nominal displacement. A robust repair price needs the disturbance process and charged corrections. The closed W/R bound alone admits the excluded endpoint. |
-| Map | Unit gain, drift θ. Normalized Toll determines E by `principal_range` and `booking_identifies_energy`. A decoder of this booking cannot require fresh axis errors at fixed booking (`map_support`). | No extra energy read required. Four reserved reads cost zero. Independent reference repairs need their own error signal. |
-| Protocol | Zero extra ray landings. On the centred Wilson slice the two occupied free drives miss the ray each visit (`free_misses`). Removing all such offers saves one per offer (`locked_credit`), hence 43 for one per tick. | Conditional comparison. The exact product needs its own exchange-off update and occupied pair to claim this credit. The positive refresh Toll remains. |
-| Toll | Unit resource per visit, Δ sin²(θ/2) expected registrations per unit squared norm | Derived on the exact tick |
-| Governor | Conserved norm ratio 1 and gain 1. At critical Wilson tuning seven of eight corners are gapped (`corner_offers`). | A uniform zero-energy corner test rejects 7/8. No such offer stream is forced by the unitary tick. The gap removes no states. |
-
-### Set 2 upstream audit
-
-| Term | Existing results | What they settle and what remains |
-|---|---|---|
-| Governor | `SectorPillarsCPG.fixed_doubler_restriction` cites `FixedWalk.fixed_doublers_gapped` for `GenerationIndex.CornersGapped`. `RestProtocol.split_update_governor` uses norm feedback. | Seven nonorigin Boolean corners lose zero energy at critical tuning. The states still exist. A gap alone gives neither their offer frequency nor a rejection rule. Norm feedback gives stability without a removal count. |
-| Margin | `RootFermion.fixed_no_doubler`, `RestExecution.viable_is_site_cell`, `MinimumMargin.minimum_iff`, `ReservedRecord.cheapest` and `free_radius` | The spectral lower bound vanishes at the origin. The open site cell gives radius ½. Optimal gain W/R assumes a scalar disturbance bound W and a repair law. The reserved controller takes its own scale. No mode disturbance is supplied. |
-| Map | `ColourMap.ReferenceRecord` and `physical_map_necessary`, `VectorChart.least_hop_support`, `visits_of_fresh_errors`, `reserved_bill`, `ReservedRecord.cheapest` | Drifting reference records need gain. Signed hop support or fresh independent errors require four services. Reserved reads cost zero and controller corrections depend on scale. Test whether the mode reading needs those independent signals at all. |
-| Protocol | `ModeRecord.mode_tick_registers_nothing`, `NetCost.vacuumLedger` and `vacuum_ledger_value`, `LedgerSigns`, `EventCount.removal_subtracts` | A locked ray adds no landing. The ledger subtracts a subset of supplied offers. The vacuum's 167 targets belong to a different trial. Compare the mode with exchange removed on its own slice. |
-
-`AlignedRootWalk.walk_unitary` uses `AlignedWalk.tick` and
-`RootTick.root_tick_exp` uses the symmetric product too. Neither
-identifies it with the one-pass schedule.
-
-Both products have a uniform Cτ² comparison with the Wilson
-exponential (`RootTick.serial_tick_exp` and `root_tick_exp`, with
-schedule-dependent constants). Summing Δ local bounds gives C/Δ.
-This does not identify their eigenvectors. Neither comparison is
-needed to price the exact mode. The readings above do not supply six
-additive prices. Adding Map drift to demand counts E twice.
-
-**What the ordered word determines.** The 12 + 12 roots and one coin
-cannot replace the 16 + 16 services under port reversal (`word_not_closed`).
-Uniform roots give silent probability 1/2 and uniform orbit tags give 1/3
-(`silent_trials`). The reversible 3 × 12 code uses 2/3 of its cells
-(`code_occupancy`). None of these frequencies by itself counts a failed
-record. The three spare service addresses carry no inferred price.
-The mode readings are independent of direction numbering.
-
-A calibrated through current on every root would cost 24α before the
-coin (`calibrated_roots`). Every orbit also permits direct routing at
-the reference key (`direct_at_reference`). Clock symmetry alone leaves
-the three weights of `orbit_bill`. None of these schedule prices enters
-the eigenmode booking.
+The serial and symmetric products have separate continuum estimates
+(`RootTick.serial_tick_exp` and `root_tick_exp`). Neither estimate
+selects a finite-product eigenvector.
 
 ## Sector pillars
 

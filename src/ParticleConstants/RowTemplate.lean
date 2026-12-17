@@ -87,6 +87,17 @@ theorem lepton_switches :
     ((MassHop.packets 2 (MassHop.leptonL 1)).all fun p => MassHop.longBranches 2 p = 4) = true := by
   decide +kernel
 
+/-- The tier-zero provision keeps the unit. By the PM-3 definition
+UnitSubsumption.ElectronIsMarginFloor this includes Margin. The
+half-site bound in SectorDisturbance.site_envelope is a tolerance.
+
+At minimal provision Coefficients.governor_price_reference is zero.
+AutomatonRequirements.corner_offers counts spectral addresses.
+SectorPillarsCPG.free_misses compares execution with exchange off,
+with no Protocol saving in this row. SectorToll.calibrated_roots
+prices conditional transport. The leg switch here is off even though
+eSwitches stores a candidate count. RefreshCost.booking_identifies_energy
+reads the same phase without a second Map charge. -/
 theorem row_e : row eSwitches (leptonProvision 0) = 1 := by
   simp [row, eSwitches, leptonProvision]
 
