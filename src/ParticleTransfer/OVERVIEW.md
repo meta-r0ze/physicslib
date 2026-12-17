@@ -163,8 +163,10 @@ Taking s = 0,1,2 from the active chart gives the following exact test.
 one NodeBoundary leg and all pairs read the same packet slot, the omitted
 chart is forced (`one_leg_chart`). The 23 direct route selects the same
 chart independently. This gives the one-step shift relative to quarks.
-Counting three spatial axes alone does not establish a leg count.
-Without the premise the active reading remains available.
+Counting three spatial axes alone does not establish a leg count. The leg
+count comes from the reference: its axis is the lepton axis (`ReferenceAxis`), so a
+lepton-axis state is one leg from the reference node (`NodeElimination.one_leg`). The premise
+is therefore a cited reading (SCOPE, Lepton 13), and the omitted chart is forced.
 
 | Pair | Omitted route | Local squared sine | Named physical identification |
 |---|---|---|---|
@@ -178,8 +180,11 @@ pair or route. Equal permutation pricing and a total π give π/10.
 Applying in-cycle conduction literally to 12 selects the active chart,
 incompatible with one-leg 13. On the omitted chart the sharing law
 needs the jump identification above. Two independent payments of
-that probability would give (π/10)² instead (`solar_twice`).
-No charged-wall or equal-pricing theorem supplies this identification.
+that probability would give (π/10)² instead (`solar_twice`). This is excluded: both legs
+service the one 12 record in one refresh, and a second payment is a repeat entry
+(`RefreshSchedule.strict_if_extra`).
+No theorem yet shows why the lepton jump is priced through the refresh half-turn and not
+as the quark series strip.
 
 **13 and registration.** `reactor_event_outlets` conditions on an event
 with zero time rate and equivalent spatial axes. The count is three.
