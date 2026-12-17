@@ -1,3 +1,5 @@
+import ParticleSubstrate.RefreshCost
+import ParticleConstants.UnitSubsumption
 import ParticleConstants.RowTemplate
 import E8Action.Execution.MovingRecord
 import PersistenceMechanics.Execution.CompositeExecution
@@ -137,6 +139,36 @@ theorem electron_record_six_pillars (ε : ℝ) (hε : ε ≠ 0)
           Real.sqrt_le_sqrt (by linarith)
       _ = Real.pi * (E8Values.Delta : ℝ) := Real.sqrt_sq line_pos.le
   exact lightRecord_six_pillars ε _ hε electron_row_ne _ _ (ModeRecord.single_line_iff.mpr hle)
+
+open Matrix ParticleSubstrate.RefreshCost E8Action E8Action.ConcreteFermion
+  PersistenceMechanics.UnitaryPillars ClockScale in
+/-- Exact rest-price test on an occupied serial eigenray. The observable
+is the reserve used in one refresh. It agrees with the Tier Ladder unit
+exactly at the unit phase. No assertion that a particular coin realizes
+that eigenphase is needed for the price test. The floor is included in
+the provision, so the extra is measured relative to the held point. -/
+theorem serial_unit_iff (m : ℝ) (v : Sites → ℂ) (E : ℝ)
+    (hn : 0 < CommonResponse.nsq v) (he : 0 < E) (hl : E ≤ Real.pi * (E8Values.Delta : ℝ))
+    (p : UnitaryProtocol) (hp : p.Coherent)
+    (hv : serialTick m 0 recordTick.electronUnits *ᵥ v =
+      Complex.exp (((-(E * recordTick.electronUnits) : ℝ) : ℂ) * Complex.I) • v) :
+    let τ := recordTick.electronUnits
+    let step := fun s : ℕ × (Sites → ℂ) => (s.1 + 1, serialTick m 0 τ *ᵥ s.2)
+    let remaining := (ModeRecord.modeRead v (E * τ) (step^[E8Values.Delta] (0,v))).reserve
+    let P := leptonProvision 0
+    (Coefficients.entry .lineCapacity).reading P = capacityTerm baseline ∧
+    (Coefficients.entry .governor).reading P = 0 ∧
+    UnitSubsumption.ElectronIsMarginFloor P (leptonRowValue .e - P) ∧
+    ((Coefficients.entry .lineCapacity).reading P - remaining = leptonRowValue .e ↔
+      E * τ = 1 / (E8Values.Delta : ℝ)) := by
+  intro τ step remaining P
+  have ht := (serial_record m 0 v E hn he hl p hp hv).1 E8Values.Delta
+  have hr : remaining = (E8Values.Delta : ℝ) * (Real.pi - E * τ) :=
+    (congrArg (fun s => s.reserve) ht).symm
+  refine ⟨rfl, Coefficients.governor_price_reference P, ?_, ?_⟩
+  · simp [UnitSubsumption.ElectronIsMarginFloor, electron_row, P, leptonProvision]
+  · rw [Coefficients.capacity_reference, hr, electron_row, delta_real]
+    constructor <;> intro h <;> linarith
 
 /-! ## The muon -/
 

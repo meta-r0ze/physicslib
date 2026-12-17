@@ -378,6 +378,15 @@ tier uses the same `RowTemplate.row` switches and `Coefficients` entries.
 | Toll | `serial_record` gives Δ sin²(θ/2) registrations per unit squared norm. `SectorToll.calibrated_roots` prices conditional transport at 24α. | 0 interface legs billed. The tier switch disables the candidate leg count in `eSwitches`. |
 | Governor | `AutomatonRequirements.corner_offers` counts seven nonorigin corners. `FixedWalk.fixed_doublers_gapped` supplies the spectral filter. | 0 at minimal provision by `Coefficients.governor_price_reference`. No carried suppression. |
 
+**Agreement with the unit.** `ParticleConstants.RowRecord.serial_unit_iff`
+compares the actual reserve after Δ serial ticks at zero momentum with
+the line coefficient. The difference is the electron row exactly when
+θ = 1/Δ. Thus the line ceiling is `capacityTerm baseline`, the unit
+consumes one event and leaves πΔ − 1. The floor lives in that one event.
+The theorem tests a supplied ray. Finding a coin and occupied coherent
+ray that realize this phase is a spectral question. It leaves the
+Tier Ladder price unchanged.
+
 **Exact automaton record.** `RefreshCost.serialTick` applies the
 24 full-angle factors in the order product and the on-site coin.
 `serial_unitary` proves unitarity. Supply an occupied eigenvector with
