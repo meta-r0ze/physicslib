@@ -13,7 +13,7 @@ by transfer and route. The Flavor readout (CKM, PMNS) and its conventions come l
 | quark phase, delta | Interference at the removal corner (`EventTransfer.removal_corner`) | arccos(s13/(s12 abs Vcb)) | derived up to its sign, gamma +0.3 sigma |
 | lepton 12, sin2 theta12 | omitted chart jump | pi/10 | conditional on whole-jump conductance |
 | lepton 13, sin2 theta13 | omitted chart promotion | 3/Z | cited readings (order is a named booking) |
-| lepton 23, sin2 theta23 | omitted chart conduction | 1/2 + pi/42 | conditional on oriented half-turn excess |
+| lepton 23, sin2 theta23 | omitted chart conduction | 1/2 + pi/42 | cited readings (audit: share held on owner's wall) |
 
 Everything else the library exports is exact algebra on these seven (`CKM.ckm`, `Wolfenstein`,
 `WolfensteinBar`, `TriangleAngles`, `TriangleGamma`; the PMNS phase uses the sum rule in
