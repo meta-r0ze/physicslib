@@ -8,7 +8,7 @@ and `TollBooking`, set 2 (the unit record on the exact serial tick) in `RefreshC
 ParticleConstants `RowTemplate.row_e` (`RowRecord.serial_unit_iff`). What remains below are named
 premises of records that run on the automaton, not open pillars of the automaton.
 
-[Reference record](OVERVIEW.md#reference-record) is closed on the open receiver lattice.
+[Reference record](OVERVIEW.md#reference-record) is closed, on the torus (viable within `W ≤ R` after the first orbit, `RecordSupply.run_preserves`) and on the open lattice (exact).
 
 ## Colour record
 

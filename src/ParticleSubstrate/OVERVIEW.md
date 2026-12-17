@@ -442,10 +442,19 @@ permits another assignment at the same total cost.
 
 ### Reference record
 
-**Closed on the open receiver lattice.** The reference is restored
+**Closed, on the torus as well as the open lattice.** The reference is restored
 at every scheduled visit by exchanging the two arriving streams. The
 site needs no additional persistent register. The clock labels repeat
 after Δ = 43 ticks while the records continue along the lattice.
+
+Paper I requires the substrate to be a torus (bounded and closed), so every backward orbit
+returns (`RecordSupply.ring_returns`, `HomogeneousRouting.torus_returns`) and exact restoration
+forever needs an infinite domain (`HomogeneousRouting.forever_needs_infinite`). PM does not ask for
+exactness forever; it asks for viability. The update only moves values
+(`RecordSupply.run_preserves`): after the first loop the returning records are earlier live values,
+each within the disturbance bound `W`, and the swap replaces rather than adds them. So the reference
+is exact for one orbit and stays within `W ≤ R` at every tick after it. That is Margin
+(`MinimumMargin`, closed radius), and `same_response_iff` already gives `W = R`.
 
 | Former question | Result |
 |---|---|

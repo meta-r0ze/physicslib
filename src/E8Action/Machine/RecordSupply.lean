@@ -23,6 +23,9 @@ substrate.
   repair is exact at every tick.
 * `ring_returns`: on a ring of `N` sites, a disturbance stored at tick `1` comes back to the live
   output at tick `N + 1`. This is the finite-supply bound of `RecordRenewal`.
+* `run_preserves`: the update only moves values, so a bound on every initial value (every
+  disturbance within `W` of the reference) holds at every tick on any domain. On a finite torus
+  repair is exact for the first loop and viable (within `W ≤ R`) forever after.
 
 * `translation_open`, `lattice_forever`: on the infinite lattice `ℤᵈ` with translation routing
   along any nonzero vector (a D₄ root), the backward stream is open, so maintenance is exact
@@ -64,6 +67,24 @@ lemma run_add (o : X) (e : Equiv.Perm X) (s : X → A × A) (a b : ℕ) :
 omit [DecidableEq X] in
 lemma pow_succ_apply (e : Equiv.Perm X) (k : ℕ) (x : X) : (e ^ (k + 1)) x = e ((e ^ k) x) := by
   rw [pow_succ', Equiv.Perm.mul_apply]
+
+/-- **The update only moves values.** Each component after `t` ticks is a component of the
+initial state: the coupling swap exchanges values and the streams shift them, so nothing is ever
+added or combined. A property of every initial value therefore holds at every tick, on any domain,
+finite or not. On a finite torus, where the backward orbit returns (`ring_returns`), this is what
+keeps the site viable after the first loop: with every initial deviation within `W` and `W ≤ R`,
+the live value stays within the closed radius `R` forever, though not exactly at the reference. -/
+theorem run_preserves (o : X) (e : Equiv.Perm X) (P : A → Prop) (s : X → A × A)
+    (h : ∀ x, P (s x).1 ∧ P (s x).2) (t : ℕ) (x : X) :
+    P (run o e t s x).1 ∧ P (run o e t s x).2 := by
+  induction t generalizing x with
+  | zero => exact h x
+  | succ t ih =>
+    rw [run_succ]
+    simp only [step]
+    split_ifs
+    · exact ⟨(ih _).2, (ih _).1⟩
+    · exact ⟨(ih _).1, (ih _).2⟩
 
 /-- **Records flow backward unchanged** until they reach the coupling site. -/
 lemma record_path (o : X) (e : Equiv.Perm X) (s : X → A × A) :

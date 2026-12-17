@@ -134,7 +134,9 @@ Prepare only the backward component from the stationary native field
 in the reference chart. The forward stream may carry any doublets.
 After initialization the dynamics is on the open lattice, with one
 coupling site. No permanent local copy or reinitialization is used.
-The finite phase projection alone would return the exported error. -/
+The finite phase projection alone would return the exported error. On the
+Paper I torus the orbit returns too; `RecordSupply.run_preserves` keeps the site within the
+disturbance bound after the first loop, which is the viability PM requires. -/
 theorem gauge_stream_repair (z f : V) (hf : clockReading f = 1) (live : V → Doublet) :
     let bg : NativeCarrierState.Config (Fin 43) ℂ := referenceField referenceDoublet
     let init := fun x : V => (live x, fun i => (readPair bg i (site x)).2)
