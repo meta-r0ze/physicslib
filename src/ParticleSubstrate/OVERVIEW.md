@@ -343,7 +343,39 @@ code must also represent the required distinct inputs.
 
 ## Minimal record price per refresh
 
-The vacuum vertex price belongs to E8Substrate.
+E8Substrate prices a vacuum cell at α⁻¹ events
+(`OccupancyCost.cost_oneCell_eq_inverse_coupling`). ParticleSubstrate
+carries a mode on a line of capacity πΔ events. ParticleConstants
+specializes records to rows. These readings share the event unit.
+The cell price is not a surcharge on the line.
+
+**An attained light mode.** Put d = fixedWilsonPoint − m₀. At zero
+momentum the two Wilson walls have equal detuning. On the even spin
+slice the generator is `MovingRecord.recordGenerator (1/2) d` minus
+half the identity (`RefreshCost.rest_slice`). This common shift leaves
+the relative phase locked. The light energy is E = √(d² + ¼) − ½
+(`aligned_light`). For d ≠ 0 and E ≤ πΔ, `aligned_record` instantiates
+`ModeRecord.modeRecord_six_pillars`. At resonance E = 0 and the
+positive-demand hypothesis fails. This family does not select m₀.
+
+**One refresh.** For a positive eigenmode the mass reading forces
+τ = 1/Δ by `tick_forced`. Write θ = Eτ and Δ = 43.
+`RefreshCost.refresh_readings` applies at any momentum given an eigenpair.
+
+| Pillar | Derived reading | Status of an independent event charge |
+|---|---|---|
+| Capacity | πΔ provisioned, E consumed, πΔ − E left | Derived on one line |
+| Margin | Position 0 inside (−½, ½) in site units | Repair price needs a disturbance law and repair events |
+| Map | Gain 1, drift θ per tick. The normalized Toll booking distinguishes E throughout [0, πΔ] (`booking_identifies_energy`). | Same phase reading. An additional maintenance cost would require separate operations |
+| Protocol | Coherent exchange d on the centred slice. Zero extra ray registrations by `mode_tick_registers_nothing` | A saving requires an uncoordinated comparison |
+| Toll | Unit resource per visit. Expected booking Δ sin²(θ/2) per unit squared norm by `recordBooking_toll` and `refresh_readings` | Derived for Δ visits |
+| Governor | Conserved norm ratio 1 and gain 1 | No suppressed event count follows without a baseline of offers |
+
+The six predicates do not supply six additive prices. In particular,
+adding the Map drift to demand would count E twice. The Hamiltonian
+flow is exact here. `RootTick.root_tick_exp` bounds the ordered product
+error by C/Δ² per step. Exact preservation of this ray by that product
+does not follow from the bound.
 
 **What the ordered word determines.** The 12 + 12 roots and one coin
 cannot replace the 16 + 16 services under port reversal (`word_not_closed`).
@@ -351,13 +383,13 @@ Uniform roots give silent probability 1/2 and uniform orbit tags give 1/3
 (`silent_trials`). The reversible 3 × 12 code uses 2/3 of its cells
 (`code_occupancy`). None of these frequencies by itself counts a failed
 record. The three spare service addresses carry no inferred price.
-The direction numbering drops out of the vertex calculation.
+The mode readings are independent of direction numbering.
 
 A calibrated through current on every root would cost 24α before the
 coin (`calibrated_roots`). Every orbit also permits direct routing at
 the reference key (`direct_at_reference`). Clock symmetry alone leaves
-the three weights of `orbit_bill`. A separate walk impedance would
-require a local persistence observable and its trial law.
+the three weights of `orbit_bill`. None of these schedule prices enters
+the eigenmode booking.
 
 ## Sector pillars
 

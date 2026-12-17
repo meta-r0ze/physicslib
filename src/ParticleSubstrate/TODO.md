@@ -7,7 +7,8 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 ## Six pillars of the automaton
 
 - Extend the carrier contrast construction from the Wilson rest factor to shifted roots and the on-site coin. Identify the pulse duration and the discrete distinctions retained by that action.
-- Determine the minimal held reading of the ordered root and coin update. Prove whether one refresh induces the one-line vertex trials in RefreshCost, including the boundary, target, regulator and vulnerable cell, or derive the distinct trial spaces and frequencies from the update.
+- Bound the full-refresh change in the Hamiltonian mode's booking under the finite ordered product, or prove exact agreement on a retained ray.
+- For a net event price beyond the mode booking, derive any separate Map maintenance and Margin repairs and the uncoordinated offers removed by Protocol and Governor.
 
 ## Reference maintenance
 
