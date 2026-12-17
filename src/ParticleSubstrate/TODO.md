@@ -7,7 +7,8 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 ## Six pillars of the automaton
 
 - Extend the carrier contrast construction from the Wilson rest factor to shifted roots and the on-site coin. Identify the pulse duration and the discrete distinctions retained by that action.
-- Derive the signed transition counts and prices per tick for its six pillars.
+- Identify the occupied phase lines and a common event unit for the Capacity and Toll readings.
+- Determine any additional Map transitions and the Margin repair events. Establish the baseline of offered steps and any Protocol or Governor removals without counting the same transition twice.
 
 ## Reference maintenance
 

@@ -341,12 +341,32 @@ price. `closed_step` gives exact agreement with the walk. An empty set
 or the zero vector would satisfy closure vacuously or trivially. The
 code must also represent the required distinct inputs.
 
-**Cost per tick remains open.** A maximum principal line phase of π per
-event gives πΔ over one external period (`LineCount.line_maximum_in_events`).
-A capacity bound supplies neither occupied lines nor charged transitions.
-The six signed E8 terms need a transition ledger for the selected task
-before their method can be applied here. The six audit entries below and
-E8Action receiver workload remain open.
+## Transition costs per ordered refresh
+
+`RefreshCost` starts from `EventCount` with unit registrations. The
+architecture counts the ordered word once. A charge needs a specified
+baseline. The PM signs are `Requirements.Pillar.signs` as used by
+`NetIndex`. The rows below have different units until a common
+transition reading is supplied. Do not add the phase ceiling to a
+registration count or add the same 25 transitions a second time.
+
+| Term | Result | Remaining input |
+|---|---|---|
+| Capacity (+) | `LineCount.line_maximum_in_events` gives 43π per line. `masked_capacity` gives exactly kπ as the maximum on k occupied slots, hence 25π on the word alone. | Actual occupied lines, slots and phases |
+| Map (+) | A clock-invariant root price has three values. `orbit_bill` gives 6 forward, 6 backward and 12 silent weights plus the coin. Unit prices recover the word count. | Which additional transitions, if any, maintain the map |
+| Protocol (−) | `protocol_balance` separates duplicate attempts from distinct returns to the refresh. When all 25 register distinctly away from refresh the credit inside that word is zero. | Type and landing equivalence for any larger baseline |
+| Governor (−) | `governor_bound` limits suppression to 0–3 unit offers within the 28 non-axis addresses if all 25 registrations survive. Three requires offering all 28 and keeping exactly the word. | Which offers actually exist and are suppressed |
+| Toll (+) | `ordered_toll` gives 25/43 per uniformly sampled clock slot and 25 unit registrations per refresh. | A different tariff needs its own unit conversion |
+| Margin (+) | Recurrence bounds the period of a finite register. No recovery event follows from spare addresses. | Disturbance, viability and charged repairs |
+
+Uniform sampling over active services instead of time gives shares
+25/32 for the word, 4/32 for the axis and 3/32 unassigned
+(`service_shares`). This uses full label invariance on the sampling
+measure. The aligned clock group alone need not make a priced operation
+uniform. The axis reads add zero under `VectorChart.reserved_bill`.
+Repair work is separate. Neither direction convention changes these
+totals. `signed_refresh` gives the common-unit sum conditional on the
+remaining event laws. No numerical net index is asserted.
 
 ## Sector pillars
 

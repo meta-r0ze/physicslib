@@ -47,6 +47,7 @@ import E8Action.CarrierRatio
 import ParticleSubstrate.RestSchedule
 import ParticleSubstrate.SubstrateSchedule
 import ParticleSubstrate.TollBooking
+import ParticleSubstrate.RefreshCost
 import ParticleSubstrate.AutomatonRequirements
 import ParticleSubstrate.ReservedRecord
 import ParticleSubstrate.VertexTicks
