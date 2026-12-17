@@ -1,3 +1,5 @@
+import ParticleSubstrate.SubstrateSchedule
+import E8Constants.ReferenceLink
 import ParticleAction.RecordCoordinates
 import E8Substrate.Channels
 import E8Action.Machine.GluedRegister
@@ -10,9 +12,9 @@ sector the minimal vectors are `±2 e_axis` in the doubled coordinates of
 `E8Substrate.Channels.boxVec`.  This file defines that explicit coordinate map
 on the active-false part of `Channels` and proves its norm and glue class.
 
-The active-true half is not assigned to a second class here: the vector-class
-coordinate formula has no signed-axis form on either spinor class.  That
-second-class map is the missing object named in the docs.
+The active-true half uses the triality image below. The base sterile
+coordinate is already among the reserved vector visits when addressed
+by the internal chart (`sterile_booked`).
 -/
 
 noncomputable section
@@ -110,5 +112,24 @@ theorem vectorCoord_axis_sign (c : E8Constants.PacketGaugeActions.Channels) :
   constructor
   · rfl
   · simp [vectorCoord]
+
+
+open ParticleSubstrate.SubstrateSchedule E8Constants.CarrierRepresentation
+
+/-- In the base internal chart the sterile payload has the positive
+axis coordinate. If a service uses this coordinate at sector 1, the
+axis booking already contains it. This does not copy the packet table
+onto both traffic directions or create another read. -/
+theorem sterile_booked {o : Choice} (C : VectorChart o) :
+    baseProtocol E8Constants.ReferenceLink.nuR = none ∧
+    ∃! v : V, E8Action.CarrierEvents.vector v =
+        channelCoord E8Constants.ReferenceLink.nuR ∧
+      positive v = true ∧ C.key (1,v) ∈ C.axisBooking := by
+  have hv : ∃ v : V, E8Action.CarrierEvents.vector v =
+      channelCoord E8Constants.ReferenceLink.nuR ∧ positive v = true ∧ onLepton v = true := by
+    decide +kernel
+  obtain ⟨v,he,hp,ha⟩ := hv
+  exact ⟨rfl,v,⟨he,hp,(C.booked 1 v).mpr ha⟩,
+    fun w hw => E8Action.CarrierEvents.vector_injective 0 (hw.1.trans he.symm)⟩
 
 end ParticleAction.ChannelVectors

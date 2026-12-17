@@ -211,7 +211,7 @@ components are occupied the rotating phase is relative.
 
 | Requirement | Pillar | Invariant and elimination | Remaining choice |
 | --- | --- | --- | --- |
-| Causality | Toll | `serial_iff` gives 24 ordered or 48 symmetric root occurrences plus one separate coin. In one refresh these leave 18 addresses or overrun by six. | Does one occurrence including the coin constitute one active service in this refresh? |
+| Causality | Toll | `serial_iff` gives 24 ordered or 48 symmetric root occurrences plus one separate coin. In one refresh these leave 18 addresses or overrun by six. | One visit per occurrence still needs an action on each service. See Toll booking below. |
 | Causality | Governor | `serial_candidates` forces one distinguishable payload per slot regardless of lane labels. | This bounds distinct registrations, leaving internal operations within a service unspecified. |
 | Conservation | Map | `same_orbit_iff`, `map_bound` and `direction_iff` give three orbit tags and a minimum of 12 reusable auxiliary labels for a lossless direction code (fibres 6/6/12). | Distinguish a directional input from a coherent sum. No extra history register follows. |
 | Conservation | Protocol | `protocol` proves bijectivity by the adjoint and commutation with every generation projector on even tori. A merging update fails injectivity. | The ordered product is reversible too. Requiring the same word at negative time adds ordered_reverse_iff. |
@@ -233,6 +233,41 @@ work. They cannot fit as 25 additional states even using all 43 slots.
 `service_assignment` recovers the unique service for each proposed active
 time. Prove that each service performs its assigned operation. A matrix
 factorization alone supplies no such booking (`RestSchedule`).
+
+**Toll booking.** `TollBooking.traffic` gives 16 addresses per direction
+under any sector-by-sector naming of the two streams. Paper I's input and
+output distinction is local. Identifying them with outgoing and returning
+ports needs a common orientation (`MaximinRefresh`). Antipodal separation
+gives 12 roots on each side (`paired_halves`). Forward/backward fix six
+each. An ordering can split the six silent pairs (`orientation_exists`),
+but a clock symmetry exchanges the two members of each silent pair
+(`silent_obstruction`). A fixed direction label cannot separate them
+invariantly. A transforming port or local orientation would change this test.
+
+Assume distinct registrations, separate axis visits and a single coin.
+The support below uses `VectorChart.least_hop_support` for both signs.
+
+| Direction convention | Axis visits | Room after 12 roots per side | Consequence |
+|---|---|---|---|
+| Shared local numbering | 4 / 0 | 0 / 4 | Vector is local class address zero in both sectors. The twelve unbooked vector addresses are exhausted. The coin can use any one of the sixteen opposite addresses, leaving three there after the roots. |
+| Opposite sector naming | 2 / 2 | 2 / 2 | Even granting a separate tone on each side, one coin leaves one unused address opposite it. A coin per direction counts 26 walk occurrences. |
+
+`balanced_iff`, `raw_budget`, `coin_freedom` and `balanced_residue`
+are address counts. They do not certify service order or the operator
+performed at a visit. The ordered Toll is 25 registrations conditional
+on that execution. The proposed partition does not identify it.
+
+**Pilot and cell.** Paper V §4 locks one vacancy per 16-channel packet
+under its synchronization reading. Paper III §4B counts that flux reference
+among the sixteen payloads. The unique gauge singlet is index 15 (zero-based),
+a right-role channel with no base protocol. `TollBooking.pilot` retains its
+hypercharge job under `TableConsequences.sterile_included`. The cheaper
+colour-preserving reserved cell has type L. Neither ledger duplicates the
+packet per direction. In the base internal vector chart the sterile coordinate
+already occupies the positive axis key (`ChannelVectors.sterile_booked` in
+ParticleAction). Charging a separate tone visit at that same key would
+double count it. A distinct recurring lock operation would need its own
+synchronization requirement and address.
 
 `both_words` shows why reversibility alone cannot select the shorter word.
 At rest `SpinRootFamily.wall_rest_coin` reduces both half-passes to the
