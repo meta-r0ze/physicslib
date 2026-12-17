@@ -110,7 +110,6 @@ sets. They are not the same state label. `no_unique_root_survivor`,
 | Directed hop is not a root member | `WallBridge.directed_not_root_member`, `odd_seed_stabilizer` | Blocks the directed-link instance |
 | Within-wall coin family is zero | `CoinWall.within_walls_only_zero` | No moving packet from that placement |
 | Scalar link | `LinkCrossing.no_scalar_repairs_directed_hop`, `domainwall_hop_map` | Common wall space; no scalar vertex defined by charges |
-| Orientation | `FixedWalk.orientation_classes`; `same_order_masses_can_differ` | Two classes; arrow reversal can change masses |
 | Isotropy tests | `GenerationIndex.simultaneous_isotropy`, `light_jet_isotropy_iff` | Detuning free |
 
 ## Typed modes and charge
