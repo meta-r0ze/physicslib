@@ -43,7 +43,7 @@ update multiplies three directional factors and an on-site coin.
 | Root orbits | `same_orbit_iff`, `root_kind_counts` | Three orbits, sizes 6/6/12 |
 | Charged-fermion line | `RootFermion.vector_fixed`, `scalar_fixed`, `root_wall_block`, `root_is_line`, `root_ward`, `fixed_no_doubler`, `charged_energy_uniform` | The aligned-root line at the fixed rates in closed form; its wall block is the Dirac Hamiltonian at the root readings; exact Ward identity; no doublers on the whole zone (Reisz's lower bound); the light energy is within `etaBound → 0` of `√(p² + μ²)` |
 | Clock axis | `ClockAxis.clock_is_coordinate_zero`, `roots_match` | `clockReading = chart 0 / 2`; the 24 roots map bijectively to `D4Gauge.roots`, forward/back/silent to `vec 0 = 1/-1/0` |
-| Root tick | `RootTick.root_tick_exp` | the ordered aligned-root tick is `exp(-iτH)` up to `Cτ²` for `0 ≤ τ ≤ 1`; `C` does not depend on `k` |
+| Root tick | `RootTick.serial_tick_exp`, `RootTick.root_tick_exp` | each product (serial or symmetric) is `exp(-iτH)` up to `Cτ²` for `0 ≤ τ ≤ 1`; `C` does not depend on `k` |
 | 4D Euclidean kernel | `RootPropagator.kernel_limit`, `euclidean_limit`, `kernel_periodic`, `rootTick_unitary`, `kernel_isUnit` | `(e^{−iτz} − U)/τ → −i(z − H)` up to `Cτ`, uniform in `k`; at `z = −ik₀` the limit is `−k₀ + iH`; period `2π/τ` in real `z`; invertible at every `k₀ ≠ 0` |
 | Fourier transport | `hop_plane`, `unitary_sector_intertwiner`, `homogeneous_sector_charpoly` | Equal spectra on a common homogeneous domain |
 
@@ -349,7 +349,18 @@ carries a mode on a line of capacity πΔ events. ParticleConstants
 specializes records to rows. These readings share the event unit.
 The cell price is not a surcharge on the line.
 
-**An attained light mode.** Put d = fixedWilsonPoint − m₀. At zero
+**Exact automaton record.** `RefreshCost.serialTick` applies the
+24 full-angle factors in the order product and the on-site coin.
+`serial_unitary` proves unitarity. Supply an occupied eigenvector with
+eigenvalue exp(−iθ), 0 < θ ≤ π, and a coherent Protocol reading.
+With Δ = 43 and τ = 1/Δ, E = Δθ. `exact_orbit` transports
+`ModeRecord` by equality on this ray at every iterate, using E times
+identity only as a witness on the ray. `serial_record` gives the
+actual trace, six pillars and booking. Unitarity alone does not select
+an occupied eigenphase or its two-component Protocol. The stationary
+and opposite phase branches are outside this positive-demand statement.
+
+**Wilson comparison.** Put d = fixedWilsonPoint − m₀. At zero
 momentum the two Wilson walls have equal detuning. On the even spin
 slice the generator is `MovingRecord.recordGenerator (1/2) d` minus
 half the identity (`RefreshCost.rest_slice`). This common shift leaves
@@ -358,18 +369,18 @@ the relative phase locked. The light energy is E = √(d² + ¼) − ½
 `ModeRecord.modeRecord_six_pillars`. At resonance E = 0 and the
 positive-demand hypothesis fails. This family does not select m₀.
 
-**One refresh.** For a positive eigenmode the mass reading forces
-τ = 1/Δ by `tick_forced`. Write θ = Eτ and Δ = 43.
-`RefreshCost.refresh_readings` applies at any momentum given an eigenpair.
+**One refresh.** `tick_forced` fixes the time unit for a nonzero
+energy reading. `refresh_readings` gives the model fields and
+`serial_record` realizes the same model with the discrete eigenphase.
 
 | Pillar | Derived reading | Status of an independent event charge |
 |---|---|---|
 | Capacity | πΔ provisioned, E consumed, πΔ − E left | Derived on one line |
-| Margin | Position 0 inside (−½, ½) in site units | Repair price needs a disturbance law and repair events |
-| Map | Gain 1, drift θ per tick. The normalized Toll booking distinguishes E throughout [0, πΔ] (`booking_identifies_energy`). | Same phase reading. An additional maintenance cost would require separate operations |
-| Protocol | Coherent exchange d on the centred slice. Zero extra ray registrations by `mode_tick_registers_nothing` | A saving requires an uncoordinated comparison |
-| Toll | Unit resource per visit. Expected booking Δ sin²(θ/2) per unit squared norm by `recordBooking_toll` and `refresh_readings` | Derived for Δ visits |
-| Governor | Conserved norm ratio 1 and gain 1 | No suppressed event count follows without a baseline of offers |
+| Margin | Position 0 in (−½, ½). For the scalar response at gain 1, every disturbance bounded by W fits iff W < ½ (`site_envelope`). | No nominal displacement. A robust repair price needs the disturbance process and charged corrections. The closed W/R bound alone admits the excluded endpoint. |
+| Map | Unit gain, drift θ. Normalized Toll determines E by `principal_range` and `booking_identifies_energy`. A decoder of this booking cannot require fresh axis errors at fixed booking (`map_support`). | No extra energy read required. Four reserved reads cost zero. Independent reference repairs need their own error signal. |
+| Protocol | Zero extra ray landings. On the centred Wilson slice the two occupied free drives miss the ray each visit (`free_misses`). Removing all such offers saves one per offer (`locked_credit`), hence 43 for one per tick. | Conditional comparison. The exact product needs its own exchange-off update and occupied pair to claim this credit. The positive refresh Toll remains. |
+| Toll | Unit resource per visit, Δ sin²(θ/2) expected registrations per unit squared norm | Derived on the exact tick |
+| Governor | Conserved norm ratio 1 and gain 1. At critical Wilson tuning seven of eight corners are gapped (`corner_offers`). | A uniform zero-energy corner test rejects 7/8. No such offer stream is forced by the unitary tick. The gap removes no states. |
 
 ### Set 2 upstream audit
 
@@ -384,11 +395,12 @@ positive-demand hypothesis fails. This family does not select m₀.
 `RootTick.root_tick_exp` uses the symmetric product too. Neither
 identifies it with the one-pass schedule.
 
-The six predicates do not supply six additive prices. In particular,
-adding the Map drift to demand would count E twice. The Hamiltonian
-flow is exact here. `RootTick.root_tick_exp` bounds the ordered product
-error by C/Δ² per step. Exact preservation of this ray by that product
-does not follow from the bound.
+Both products have a uniform Cτ² comparison with the Wilson
+exponential (`RootTick.serial_tick_exp` and `root_tick_exp`, with
+schedule-dependent constants). Summing Δ local bounds gives C/Δ.
+This does not identify their eigenvectors. Neither comparison is
+needed to price the exact mode. The readings above do not supply six
+additive prices. Adding Map drift to demand counts E twice.
 
 **What the ordered word determines.** The 12 + 12 roots and one coin
 cannot replace the 16 + 16 services under port reversal (`word_not_closed`).

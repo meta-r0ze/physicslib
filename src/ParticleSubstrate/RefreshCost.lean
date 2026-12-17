@@ -1,3 +1,4 @@
+import ParticleSubstrate.RootPropagator
 import E8Action.RayPersistence
 import E8Substrate.NetCost
 import PersistenceMechanics.MinimumMargin
@@ -328,6 +329,84 @@ theorem locked_credit (B : Finset (Fin Delta)) :
       sub_self]
   · rw [prob, Fintype.card_fin]
     norm_num [Delta_eq]
-    <;> ring
+    ring
+
+
+/-- The serial candidate has one full rotation for each root and
+one coin. RootTick.factor takes a half angle. Only its duration is
+doubled. The split comparison rootTick_exp has a second pass. -/
+def serialTick (m : ℝ) (k : Fin 3 → ℝ) (τ : ℝ) : Matrix Sites Sites ℂ :=
+  (order.map (RootTick.factor fixedRates k (2 * τ))).prod *
+    modeUpdate (WilsonRoots.onsite m) τ
+
+theorem serial_unitary (m : ℝ) (k : Fin 3 → ℝ) (τ : ℝ) :
+    serialTick m k τ ∈ unitary _ := by
+  refine mul_mem ?_ (WallCoin.exp_unitary _ (RootPropagator.onsite_hermitian m) τ)
+  refine list_prod_mem fun x hx => ?_
+  obtain ⟨r, _, rfl⟩ := List.mem_map.mp hx
+  exact RootPropagator.factor_unitary _ _ _ _
+
+/-- Use E times identity only on the occupied ray. Agreement of the
+iterated states (including the visit clock) transports the existing
+record and every flag to the actual matrix, without a logarithm or
+an approximation. This works for serialTick and the split rootTick. -/
+theorem exact_orbit {ι : Type} [Fintype ι] [DecidableEq ι]
+    (U : Matrix ι ι ℂ) (v : ι → ℂ) (E τ : ℝ)
+    (hv : U *ᵥ v = Complex.exp (((-(E * τ) : ℝ) : ℂ) * Complex.I) • v) :
+    let H := (E : ℂ) • (1 : Matrix ι ι ℂ)
+    let step := fun s : ℕ × (ι → ℂ) => (s.1 + 1, U *ᵥ s.2)
+    ∀ t : ℕ, step^[t] (0,v) = (modeTick H τ)^[t] (0,v) ∧
+      CommonResponse.stateFlag U (step^[t] (0,v)).2 =
+        CommonResponse.stateFlag (modeUpdate H τ) (amplitude v E τ t) := by
+  intro H step
+  have hh : H *ᵥ v = (E : ℂ) • v := by simp [H, Matrix.smul_mulVec]
+  have ha (t : ℕ) : U *ᵥ amplitude v E τ t =
+      modeUpdate H τ *ᵥ amplitude v E τ t := by
+    rw [amplitude, Matrix.mulVec_smul, Matrix.mulVec_smul, hv, modeUpdate_mode _ _ _ _ hh]
+  have eq (t : ℕ) : step^[t] (0,v) = (modeTick H τ)^[t] (0,v) := by
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih,
+        modeTick_iterate _ _ _ _ hh]
+      exact Prod.ext rfl (ha t)
+  intro t
+  refine ⟨eq t, ?_⟩
+  rw [eq, modeTick_iterate _ _ _ _ hh]
+  simp only [CommonResponse.stateFlag, ha]
+
+/-- An exact positive eigenphase on the serial tick. The energy
+parameter E denotes phase divided by recordTick. A coherent Protocol
+is supplied separately. The occupied tick need not preserve the
+Hamiltonian's two-coordinate slice. -/
+theorem serial_record (m : ℝ) (k : Fin 3 → ℝ) (v : Sites → ℂ) (E : ℝ)
+    (hn : 0 < CommonResponse.nsq v) (he : 0 < E) (hl : E ≤ Real.pi * (Delta : ℝ))
+    (p : UnitaryProtocol) (hp : p.Coherent)
+    (hv : serialTick m k recordTick.electronUnits *ᵥ v =
+      Complex.exp (((-(E * recordTick.electronUnits) : ℝ) : ℂ) * Complex.I) • v) :
+    let τ := recordTick.electronUnits
+    let U := serialTick m k τ
+    let step := fun s : ℕ × (Sites → ℂ) => (s.1 + 1, U *ᵥ s.2)
+    let M := RestExecution.model p (E * τ) (mul_pos he recordTick.positive)
+    (∀ t : ℕ, M.trace t = modeRead v (E * τ) (step^[t] (0,v))) ∧
+    (Capacity M ∧ Margin M ∧ Map M ∧ Protocol M ∧ Toll M ∧ Governor M) ∧
+    CommonResponse.bookedCapacity (range Delta) (fun _ => 1)
+      (fun t => CommonResponse.stateFlag U (step^[t] (0,v)).2) =
+        (Delta : ℝ) * Real.sin (E * τ / 2)^2 * CommonResponse.nsq v := by
+  intro τ U step M
+  let H := (E : ℂ) • (1 : Matrix Sites Sites ℂ)
+  have hh : H *ᵥ v = (E : ℂ) • v := by simp [H, Matrix.smul_mulVec]
+  have ht := mul_pos he recordTick.positive
+  have ho := exact_orbit U v E τ hv
+  refine ⟨fun t => ?_, modeRecord_six_pillars H v E hh hn p hp τ ht
+    (single_line_iff.mpr hl), ?_⟩
+  · rw [(ho t).1]
+    exact (modeRecord H v E hh hn p τ ht).reads_trace t
+  · rw [show (fun t : ℕ => CommonResponse.stateFlag U (step^[t] (0,v)).2) =
+        (fun t => CommonResponse.stateFlag (modeUpdate H τ) (amplitude v E τ t)) from
+        funext fun t => (ho t).2]
+    change recordBooking H v E τ Delta 1 = _
+    rw [recordBooking_eq, mode_flag_value _ _ _ _ hh, flag_eq_sin_sq]
+    ring
 
 end ParticleSubstrate.RefreshCost

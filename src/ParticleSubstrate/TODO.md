@@ -7,8 +7,8 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 ## Six pillars of the automaton
 
 - Extend the carrier contrast construction from the Wilson rest factor to shifted roots and the on-site coin. Identify the pulse duration and the discrete distinctions retained by that action.
-- Bound the full-refresh change in the Hamiltonian mode's booking under the finite ordered product, or prove exact agreement on a retained ray.
-- For a net event price beyond the mode booking, derive any separate Map maintenance and Margin repairs and the uncoordinated offers removed by Protocol and Governor.
+- Select the occupied eigenphase of the serial tick and identify its two-component Protocol. Compare with the same finite product with exchange disabled to count off-ray offers.
+- For a separate repair or suppression price, identify which mode disturbances require paid repairs and which offered transitions the Governor actually removes.
 
 ## Reference maintenance
 
