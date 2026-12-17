@@ -274,4 +274,22 @@ theorem site_envelope (W : ℝ) (hw : 0 ≤ W) :
       simp only [MinimumMargin.response, one_mul, sub_self, zero_add, Set.mem_Ioo]
       exact ⟨by linarith [ht.1], ht.2⟩
 
+
+/-- A repair that factors through the mode booking cannot have even
+one fresh axis error with the booking fixed. The reference's four
+reserved comparisons still have their own support and zero read bill.
+This says nothing about an independent reference repair. -/
+theorem map_support {o : Choice} (C : VectorChart o) {X Y : Type}
+    (booking : X → ℝ) (decode : ℝ → Y) :
+    C.axisBooking.card = D ∧
+    (∑ _x ∈ C.axisBooking, E8Constants.ReferenceEconomy.readCost true) = 0 ∧
+    ¬ (∀ _i ∈ C.axisBooking, ∃ x y, decode (booking x) ≠ decode (booking y) ∧
+      booking x = booking y) := by
+  refine ⟨C.axis_card, C.reserved_bill, ?_⟩
+  intro fresh
+  have hp : 0 < C.axisBooking.card := by rw [C.axis_card]; decide
+  obtain ⟨i, hi⟩ := card_pos.mp hp
+  obtain ⟨x, y, hn, he⟩ := fresh i hi
+  exact hn (congrArg decode he)
+
 end ParticleSubstrate.RefreshCost
