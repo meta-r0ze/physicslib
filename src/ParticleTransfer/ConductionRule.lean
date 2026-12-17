@@ -113,4 +113,59 @@ theorem coherent_passages (axis : Bool) (a b : ℂ)
   · simp [passages, hc (by decide), pow_two]
   · simp [passages]
 
+open ParticleSubstrate.SubstrateSchedule E8Substrate.E8Values
+
+/-- Two complete fourteen-offer scans fit, in time order, outside every
+reference visit. This is a capacity witness, without any assumption
+that time order also matches a prescribed carrier ordering. -/
+theorem two_scans {o : Choice} (C : VectorChart o) (R : Refresh) :
+    ∃ t : Fin 28 ↪o Fin Delta,
+      (∀ i, t i ∈ R.active ∧ t i ∉ bookedSlots R C.axisBooking) ∧
+      ∀ i j : Fin 14, t ⟨i.val, by omega⟩ < t ⟨14+j.val, by omega⟩ := by
+  let S := bookedSlots R (remaining C.axisBooking)
+  have h : S.card = 28 := (booked_card R _).trans C.residual
+  refine ⟨S.orderEmbOfFin h, ?_, ?_⟩
+  · intro i
+    have hi := S.orderEmbOfFin_mem h i
+    refine ⟨(reference_fits R _).1 hi, ?_⟩
+    intro hb
+    obtain ⟨x,hx,ex⟩ := Finset.mem_image.mp hi
+    obtain ⟨y,hy,ey⟩ := Finset.mem_image.mp hb
+    have eq : x = y := R.label.injective (Subtype.ext (ex.trans ey.symm))
+    exact (Finset.mem_sdiff.mp hx).2 (eq.symm ▸ hy)
+  · intro i j
+    apply (S.orderEmbOfFin h).strictMono
+    change i.val < 14 + j.val
+    omega
+
+/-- An inverse colour leg closes a runner coherently for arbitrary
+scalar weights. Colour cancellation alone gives no scalar normalization. -/
+theorem colour_return (U : Matrix (Fin 3) (Fin 3) ℂ)
+    (hu : U * star U = 1) (a b : ℂ) :
+    (a • U) * (b • star U) = (a*b) • (1 : Matrix (Fin 3) (Fin 3) ℂ) := by
+  rw [Matrix.smul_mul, Matrix.mul_smul, hu, smul_smul]
+
+/-- Closure on each passage separately leaves exactly the second
+total free. With the runner on the half-turn, matching a single
+conditional weight is equivalent to a second full half-turn. -/
+theorem equal_weight_iff (a b : Fin 14 → ℂ)
+    (ha : ∀ σ : Equiv.Perm (Fin 14), ∀ i, Complex.normSq (a (σ i)) = Complex.normSq (a i))
+    (hb : ∀ σ : Equiv.Perm (Fin 14), ∀ i, Complex.normSq (b (σ i)) = Complex.normSq (b i))
+    (ht : ∑ i, Complex.normSq (a i) = Real.pi) (i j : Fin 14) :
+    Complex.normSq (b j) = Complex.normSq (a i) ↔
+      ∑ k, Complex.normSq (b k) = Real.pi := by
+  constructor
+  · intro h
+    refine Eq.trans (Finset.sum_congr rfl ?_) ht
+    intro k _
+    exact (ParticleSubstrate.HandoffAdmittance.closure_one_price
+      (fun l => Complex.normSq (b l)) hb k j).trans (h.trans
+      (ParticleSubstrate.HandoffAdmittance.closure_one_price
+        (fun l => Complex.normSq (a l)) ha i k))
+  · intro hh
+    exact (HalfTurnAperture.equal_share_from_closure 14 (by decide)
+      (fun l => Complex.normSq (b l)) hb hh j).trans
+      (HalfTurnAperture.equal_share_from_closure 14 (by decide)
+        (fun l => Complex.normSq (a l)) ha ht i).symm
+
 end ParticleTransfer.ConductionRule

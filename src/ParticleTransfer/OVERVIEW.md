@@ -48,7 +48,7 @@ contributing 1. The last column gives the status within this conditional model.
 
 | Entry | Step | Route | Complex amplitude | Status |
 |---|---|---|---|---|
-| us | +1 | C then J stay | aH | filtered aperture |
+| us | +1 | C then J stay | aH | conditional on coherent return interface |
 | cd | −1 | reverse C or reverse J then P | −aB − Abju | interference |
 | cb | +1 | J stay then P | Hb | conditional on signed promotion return |
 | ts | −1 | reverse P or C then reverse J | −Ab − aBju | interference |
@@ -128,7 +128,7 @@ is the residual per sector. The lepton share still needs a whole-jump interpreta
 and class counts do not depend on phase. A rule coupling the directed successor to
 a signed quartet comparison is missing.
 
-**Conduction.** The Particle colour screen agrees with the axis test for every signed matter label. With Minimal coherent closure (SCOPE), the least count is one for leptons and two for quarks. Composing local amplitudes gives squared moduli G and G² respectively, without recording alternatives. This proves the readout distinction conditionally and leaves the common channel share separate.
+**Conduction.** On the chart omitting 2, `refresh_shares` counts 6+8 quark channels per bank. In every refresh `two_scans` orders all 28 unbooked active slots into two consecutive groups of 14, skipping reference visits and idle slots. This tests capacity without allocating the three spare addresses or prescribing carrier order. `colour_return` gives a coherent realization with inverse colour transport and no path tag. Its scalar product is arbitrary. With a required runner and solo passage iff singlet, `axis_screen` and `least_passages` select two for quarks once that return is available. The remaining local question is whether this return can use the runner’s half-turn interface. `HandoffAdmittance.closure_one_price` applies within each label set. By `equal_weight_iff` a uniform return matches the runner exactly when its squared weights also sum to π. Then `coherent_passages` gives G² and hence magnitude G = π/14 for s12. The CKM product adds the c13 factor for |Vus|.
 
 **Promotion coverage.** `promotion_keys` reads class 2 from inside the coupled wall through one crossing. The booked vectors have class 0. The route class cannot itself be the return service label. `RecordLabels.lepton_channels`, `booking_iff_unique` and `channel_visit_iff` identify channels 13–16. `ClockSites.gauge_stream_repair` and `scheduled_repairs` swap the reference on every such arrival. `RecordSupply.run_preserves` preserves a supplied payload property without identifying the promotion payload. For D distinct jobs, any missing signed endpoint on either bank loses credit (`signed_credit_iff`). No actual missing endpoint can be named from the wall path alone. Given one feasible in-place return, PM Selection with increasing costs forces width one, exactly the booked keys and the local ratio (π+χ)/(Z−Dπ) by `selected_return`. Output booking remains separate.
 
@@ -319,7 +319,7 @@ names/provenance live in [Catalog.lean](../../tools/e8p/E8PConstants/Catalog.lea
 
 | Topic / e8p rows or diagnostic leaves | D result | P inputs and O physical link |
 | --- | --- | --- |
-| Cabibbo: `cabibbo`, `vud`; Vus tests in `FlavorPulls` | `CKM.ckm_unitary`, `CKM.ckm_eq_product`, `CKM.ckm_product_unitary`, `FlavorInvariants.s12_eq`; `ParticleAction.Transfer.HalfTurnMixing.quark_channels` counts 14; `HalfTurnAperture.in_cycle_share`. D: the event is the ordered product of three single-class unitaries, acting class 0, then 1, then 2. | D pi/14 from Closure (cited) and PM-4 interface-limited conduction (cited). P amplitude reading for quarks. O native event amplitude, physical basis and any U = I comparison. |
+| Cabibbo: `cabibbo`, `vud`; Vus tests in `FlavorPulls` | `CKM.ckm_unitary`, `CKM.ckm_eq_product`, `CKM.ckm_product_unitary`, `FlavorInvariants.s12_eq`; `ParticleAction.Transfer.HalfTurnMixing.quark_channels` counts 14; `HalfTurnAperture.in_cycle_share`. D: the event is the ordered product of three single-class unitaries, acting class 0, then 1, then 2. | D pi/14 from Closure (cited) and PM-4 interface-limited conduction (cited). P common half-turn interface for the coherent return. O native event amplitude, physical basis and any U = I comparison. |
 | Node entries: `ckm_s13`, `ckm_s23`, `ckm_vcb` | `VubSeriesPath.vub_is_path`, `KronSeries.vub_is_kron`; `PromotionPath.vcb_eq` (a one-cell envelope over one leg with the covering `πD` saved, `covering_saved`; a lead); `TransferAmplitude` checks candidate path ratios. | D path admittance; `ConductionRule.readout_quark_13` reads it as the amplitude (P sector readout). P signed promotion return (`selected_return`) for Vcb; O asymmetric node-edge readout and completed event. |
 | CKM J: `jarlskog` | `CKM.jarlskog_ckm`, `pm_jarlskog_matrix`; `Downstream.pmJ_pos`. | P four CKM formula inputs. A nonzero J of the supplied matrix is not a derived native CP source. |
 | Separate geometric J: `jarlskog_geo` | `CKM.pm3J_bounds`, `papers_disagree`; `JarlskogReview.ratio_window`. | P separate geometric proposal. It differs from the matrix invariant; these are not two equal definitions of physical J. |
