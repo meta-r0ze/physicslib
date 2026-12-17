@@ -37,9 +37,25 @@ clock. A change of units cannot decide any of these.
 
 ## Reference maintenance notes
 
-`RepairBudget.ExactRepair` concerns the observed displacement after a prepared repair. `BudgetReadout.repair_derivative_id` fixes its derivative and `budget_readout` fixes its normalized additive, frame-independent price. The full reversible storage need not contract. Physical clipping is a separate identification in ParticleSubstrate.
+The reserved vector services match the four lepton channels
+(ParticleSubstrate `RecordLabels.lepton_channels` and `channel_visit_iff`).
+The doublet chart holds the neutral direction. `ReferenceAnchor.reference_charges`
+and `electron_unique_charged_reference` identify the charged partner that
+sets the unit. Restoring a perturbed amplitude is a separate operation.
+`ReferenceRestoration.diagonal_reading_keeps_both` rules out replacing
+the amplitude by a population reading.
 
-`SectorObligations.refresh_exact_homogeneous` supplies repeated clean repair on a moving homogeneous lattice. `RecordSupply.disturbance_exported` locates the old signal and `ring_returns` shows why finite circulation is different. `ClockSites.phase_ring_not_supply` rules out indefinite clean supply on the 43 phase labels alone under retained swaps. A physical stream may project onto those labels while its full orbit remains open.
+`CoherentBudget.exact` and `GaugeWalkBudget.exact` use a clean copy.
+The two bare right singlets cannot provide a second copy of the left
+sign action by an injective relabelling. ParticleSubstrate
+`ReservedRecord.occupied_error_persists` also excludes restoration
+by a common unit phase on a charged error. The open issue is how the
+substrate routes and renews the retained record when an error occurs.
+See [Reference record](../ParticleSubstrate/OVERVIEW.md#reference-record).
+
+`RepairBudget.ExactRepair` concerns the observed displacement after a prepared repair. `BudgetReadout.repair_derivative_id` fixes its derivative and `budget_readout` fixes its normalized additive, frame-independent price. The full reversible storage need not contract. The trace of the repair derivative counts three real directions. It supplies no clipping threshold for mode propagation.
+
+`SectorObligations.refresh_exact_homogeneous` supplies repeated clean repair on a moving homogeneous lattice. `RecordSupply.disturbance_exported` locates the old signal and `ring_returns` shows why finite circulation is different. `ClockSites.phase_ring_not_supply` rules out indefinite clean supply on the 43 phase labels alone under retained swaps. A stream can project onto those labels while its full orbit remains open.
 
 `WeakConfinement.least_transport` applies Selection at fixed output. The empty transport word wins against paid extra hops. If the job requires displacement or a hop is already paid for another task, this comparison is unavailable. The table still needs the local resource contract.
 
@@ -210,7 +226,7 @@ unit; lattice dimensionless data do not supply an independent GeV scale.
 
 ## The controller and its assumptions
 
-The physical controller behind the weak fraction, the VEV and the shared repair length:
+The weak fraction, the VEV and the shared repair length use the following local counts.
 
 - **Repair counts.** A root event acts in one gauge factor and the abelian phase rides on its
   amplitude, so Conservation and Economy give one event per displaced factor

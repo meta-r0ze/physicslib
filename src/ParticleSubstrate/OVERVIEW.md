@@ -434,58 +434,63 @@ completions; isolated colour is excluded by ParticleAction `ColourConfinement.is
 
 Under the requirement table, `SubstrateSchedule.clock_account` restores the weak
 clock resource once on the canonical minimum schedule. Its weight counts all 43
-phase addresses. `ClockSites.directed_frame` identifies the grid successor with the receiver on every forward tick. Under Reference period and workload (SCOPE), 32 phases carry channel services
+phase addresses. `ClockSites.directed_frame` identifies the grid successor with the receiver on every forward tick. By `refresh_counts`, 32 phases carry channel services
 and 11 are channel-idle, for any choice of phase origin. These counts partition a
 single period. The spatial row weight 129 belongs to the hypercharge frame ledger.
 The table is needed because `ReferenceMaintenanceLedger.alternative_same_total`
 permits another assignment at the same total cost.
 
-### Reference booking on the refresh
+### Reference record
 
-`SubstrateSchedule.VectorChart` permits either direction and any carrier coding per sector.
-For any omitted classes admitting vectors, `exists_chart` and `witness` give the axis booking:
-both signs on axis zero in each sector. `least_hop_support` and `visits_of_fresh_errors` select it
-from the signed comparison task (the retired `unique` assumed its size and symmetry instead).
-The witness is invariant under every carrier relabeling preserving axis membership.
+The reserved vector services are exactly the lepton channels.
+`RecordLabels.lepton_channels` and `booking_iff_unique` use
+`CarrierActions.index_bijective`, `type_preserved` and `light_wall_type`.
+For either chart numbering, the left + and − signs read ν_L and e_L
+(table positions 13 and 14), the right − and + signs e_R and ν_R
+(15 and 16). Lean indices run from 12 to 15. `VectorChart.booked`
+tests axis zero for both signs in both sectors. Of 32 services, 28
+remain. The chart omitting class 2 gives 6+8 residual and 2+8
+axis-plus-class-1 channels per sector. `reserved_bill` gives zero
+extra read cost.
 
-The D-service budget is supplied. Eligibility only requires the vector class for a nonempty
-confined booking. Of 32 services, 28 remain. On the chart omitting class 2, `channels` gives
-6+8 residual and 2+8 axis-plus-class-1 channels per sector. The two readings share class 1.
-`reserved_bill` gives zero extra cost when all four reads use the reserved cell.
-This determines neither maintenance price nor a particular assignment to the 43 slots.
+**What the unit identifies.** `ReferenceAnchor.reference_charges` and
+`electron_unique_charged_reference` select the electron as the charged
+component. The maintained direction in `DoubletChart.referenceDoublet`
+is the neutral component. `VevHandoff.reference_length` gives one
+factor repair for both the electron and the doublet. `SectorRepair.sector_least`
+prices a specified displacement and `one_repair_handoff` uses the
+calibrated toll. Neither the common repair count nor `RowTemplate.row_e`
+turns a scalar phase advance into a doublet reset.
 
-**Maintenance route.** `VectorChart.least_hop_support` replaces the count and
-symmetry hypotheses by the signed comparison task. See Endpoint disturbances in SCOPE. On the light pair
-`RecordLabels.light_wall_type` identifies the sectors and `hop_hypercharge`
-distinguishes the two signed differences. Each sign has one axis carrier.
-Requiring both endpoints for each signed comparison forces all four keys.
-The axis booking suffices and is least by inclusion, so strictly positive
-extra service action excludes supersets. Weak alone reads one wall.
-The difference equation does not require separate visits or prohibit caching.
-Generator dimension counts directions and cannot identify these jobs.
+**Obstruction.** For a unit-phase eigenvector and any fixed linear
+live readout, a nonzero charged error survives every iterate
+(`ReservedRecord.occupied_error_persists`). This tests errors confined
+to the occupied ray. A displaced input could leave it. In particular,
+`CoherentBudget.exact` and `GaugeWalkBudget.exact` restore the amplitude
+by exchanging live and prepared records. The latter acts on two copies
+with the same weak action. Even the sign flip rules out an injective
+equivariant label copy from the left doublet to the two bare right
+singlets (`no_right_copy`). A single complex tone cannot retain all
+three real errors of a reversible linear reset
+(`single_tone_insufficient`, `CoherentRecordRestoration.record_dimension_bound`).
+These tests allow other encodings and coupling to a neighbour.
 
-**Can a visit be skipped?** `RecordLabels.hop_from_left` reads the signed difference from the current left component alone. No independent memory is required for this passive value. `retained_hop_iff` says a stored value works exactly while the sign agrees. An independent discrepancy at a fixed carrier requires at least two metadata states (`independent_wall_bit`). This gives no lower bound on additional jobs when existing metadata is available. `ReferenceAxis.skipped_maintenance_fails` excludes indefinite uncorrected drift. `ReservedRecord.missed_at_saturation` excludes even one missed correction at saturation under a further outward kick. Neither singles out an endpoint.
+| Question | Derived or dissolved | Open only for active repair |
+|---|---|---|
+| Period and workload | `ModeRecord.tick_forced` sets τ = 1/Δ for a nonzero energy reading. `RefreshCost.serial_record` and `recordBooking_toll` give Δ visits and Δ sin²(θ/2) expected registrations per unit squared norm. `RowRecord.serial_unit_iff` tests θ = 1/Δ. | Which disturbances trigger the restoring word? The phase clock gives no reset cadence. |
+| Controller | The locked mode has gain and relative norm 1 without clipping. It requires no incoming clean records for propagation. `ReferenceRestoration.finite_restore_trace` gives total repair gain 3 for finite restoration on the amplitude chart. | Specify the live and retained degrees of freedom, the local restoring update and how a clean record is renewed. Trace 3 does not select a clipping rule. |
+| Endpoints | `RecordLabels.channel_visit_iff` gives one slot per lepton per refresh. `sterile_visit` includes the fixed ν_R sign. `ChannelVectors.sterile_booked` identifies its vector. No fifth slot or separate pilot fee follows. | A scheduled slot need not perform an independent correction. `services_allow_lazy_identity` admits zero transfer. `hop_from_left` already reads the sign. Four independent inputs require a task such as `least_hop_support` or the pairs in `visits_of_fresh_errors`. |
+| Robust margin | Unit price 1 includes the floor. The mode site cell is (−½,½). The scalar-response test at gain 1 requires W < ½ in site units (`SectorDisturbance.site_envelope`). | An amplitude error in ℝ × ℂ has no supplied conversion to site units. Its admitted size, renewal cost and repair frequency depend on the repair law. |
 
-### One reserved record
-
-`ReservedRecord.persists` and `six` certify a single steady execution sampled once
-per synchronized period. This is a conditional realization of the six pillars.
-It does not establish that every physical reference runs this controller.
-
-| Pillar | What the same record uses |
-|---|---|
-| Capacity | `SharedReference.reserved_single` gives one reserved cell. The model replenishes one per period. The other 171 cells carry payload. |
-| Protocol | `SharedReference.shared` and `ReferenceMaintenanceLedger.assignment_executable` give a common lepton type and restoring words for both refreshes. `reference_fits` places the booking in active slots. |
-| Map | The restored position is the doublet centre. The pre-repair scalar error R receives correction (W/R)R each period. `cheapest` applies the bounded scalar disturbance law at any positive price. |
-| Governor | `cap_readout` fixes the normalized frame-independent budget at three. Physical clipping at this value remains in Reference controller. |
-| Toll | `ClockScale.recordTick_period` gives one electron time unit per synchronized record sample. `VevHandoff.reference_length` gives one repair event under the factor rule. `free_radius` allows every positive exact-reset radius at this same duration. |
-| Margin | A ball of radius R in the displacement space tolerates perturbations strictly smaller than R. Under a scalar finite-reset identification, `exact_envelope_iff` forces W = R. General vector trace three does not imply this identification. |
-
-`closed_readout_zero` rules out a nonzero autonomous contraction on the whole reversible register. The clean swap resets the live bit and retains the error. A repeated pass undoes it. On the live doublet, `same_response_iff` needs only one nonzero scalar reading of the exact correction derivative to force W = R. The absolute tolerance belongs to the existing robust sector-record premise.
-
-`routed_response` uses `SectorObligations.refresh_exact_homogeneous` to supply fresh clean records on a moving lattice. The incident error leaves on the outgoing record while the live error vanishes. A finite returning ring can reintroduce it (`RecordSupply.ring_returns`). The physical supply and the scalar reading of this output remain in Reference controller.
-
-`ClockSites.lattice_receiver_supply` constructs the opposite-root open lift of the ring arrival law. It uses one swap site on the lattice and clean initial records. `VectorChart.visits_of_fresh_errors` tests each service separately against indistinguishable alternative inputs. Four local witnesses suffice without a joint independence assumption.
+**Scope of the scalar model.** `ReservedRecord.six` and `cheapest`
+remain conditional tests of a period-sampled repair with gain W/R.
+`same_response_iff` forces W = R for the stated nonzero derivative
+reading, while `free_radius` permits any positive common radius.
+`closed_readout_zero` excludes nonzero contraction on the closed
+register. `routed_response` and `ClockSites.lattice_receiver_supply`
+give an open route under clean preparation and a single swap site.
+`RecordSupply.ring_returns` explains the failure of closed reuse.
+See **Reference repair on the unit carrier** in SCOPE.
 
 ## Sector response and disturbances
 
@@ -601,8 +606,8 @@ Summary and the recurring question: [E8Constants OVERVIEW](../E8Constants/OVERVI
 | 45 | Units · independent lines | E | `LineCount.sector_needs_lines` assumes additive unwrapped phases. A product phase fixes a sum only modulo a turn. |
 | 54 | Clock · weight symmetry | A | Closure on the actual clock stabilizer, `ClockTickWeights`. A symmetry moving the reading needs an extra invariance hypothesis. |
 | 66 | Execution · machine parameters | E | `ParticleSubstrate.Interface` takes a workload, detector and tariff. Distinct workloads on the same graph need not have equal price. |
-| 73 | Execution · sector period | E | `ClockSites.directed_frame` fixes successor. One restoring word per orbit and the attempt law do not follow from a phase projection. |
-| 74 | Execution · controller | E | `ReservedRecord.closed_readout_zero`, `routed_response`. Choose live error, feedback limit and a fresh record stream. Closed reuse can undo a swap. |
-| 75 | Execution · signed visits | E | `VectorChart.visits_of_fresh_errors` needs two distinguishable histories per key. Existing record inputs could carry the needed distinction. |
-| 79 | Execution · robust margin | E | `MinimumMargin.minimum_iff` fixes W/R. `ReservedRecord.free_radius` leaves any common positive radius at exact reset. |
+| 73 | Execution · sector period | E | The unit clock fixes phase visits. The repair trigger remains open. |
+| 74 | Execution · controller | E | `ReservedRecord.occupied_error_persists` excludes repairing a charged error within one ray. A retained-record implementation needs preparation and renewal. |
+| 75 | Execution · signed visits | E | `RecordLabels.channel_visit_iff` fixes all four slots. The task requiring independent endpoint corrections is open. |
+| 79 | Execution · robust margin | E | The unit site window is fixed. `ReservedRecord.free_radius` leaves the amplitude scale free. |
 | 101 | Units · electron comparison | D | `TypedModes.charged_lepton_currency_tension` excludes a first-order unit phase. The observed anchor is separate from a correction theorem. |
