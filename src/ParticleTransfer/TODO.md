@@ -9,7 +9,7 @@ by transfer and route. The Flavor readout (CKM, PMNS) and its conventions come l
 |---|---|---|---|
 | quark 12, abs Vus | Conduction: in-cycle share over 14 channels | pi/14 | cited readings (Closure; interface-limited conduction, `HalfTurnAperture`), +0.2 sigma |
 | quark 23, abs Vcb | Promotion: one-cell envelope over a leg with the covering saved (`PromotionPath`) | (pi + chi)/(Z - D pi) | conditional on Reference promotion service (SCOPE), +0.2 sigma |
-| quark 13, abs Vub | Jump: two node legs and the boundary in series | 1/(2Z + pi) | conditional on Jump strip (SCOPE), -1.1 sigma |
+| quark 13, abs Vub | Jump: two node legs and the boundary in series | 1/(2Z + pi) | Jump strip reduced to cited readings (SCOPE), -1.1 sigma |
 | quark phase, delta | Interference at the removal corner (`EventTransfer.removal_corner`) | arccos(s13/(s12 abs Vcb)) | derived up to its sign, gamma +0.3 sigma |
 | lepton 12, sin2 theta12 | omitted chart jump | pi/10 | named whole-jump share |
 | lepton 13, sin2 theta13 | omitted chart promotion | 3/Z | named parallel one-leg weights |
