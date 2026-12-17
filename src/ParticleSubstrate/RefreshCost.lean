@@ -33,7 +33,6 @@ theorem orbit_bill (w : Root → ℝ) (coin : ℝ)
   conv_lhs => rw [he]
   exact congrArg (· + coin) (SpinRootFamily.rate_sum (fun i => w (seed i)))
 
-
 /-- The 25 booked occurrences cannot replace the 32 leg labels:
 any set closed under refresh reversal has even cardinality. -/
 theorem word_not_closed (W : Finset Service) (hw : W.card = 25) :
@@ -76,7 +75,6 @@ theorem calibrated_roots (w : Root → ℝ)
   rw [he]
   exact (SpinRootFamily.rate_sum (fun _ => causalCoupling)).trans (by ring)
 
-
 /-- A root step starting in the nonzero reference class stays
 eligible for the direct route. In every root orbit this is a
 counterexample to inferring a mandatory node leg from the hop label. -/
@@ -84,7 +82,6 @@ theorem direct_at_reference (k : Glue) (hk : k ≠ 0) (r : Root) :
     E8Transfer.ReferenceRouting.Direct k (k + E8Action.ClockAlignment.glueKey r.val) := by
   rw [LineCount.update_preserves_key]
   exact (SectorToll.reference_routing k k hk hk).mpr rfl
-
 
 private theorem root_count : Fintype.card Root = 24 := by
     rw [← card_univ, show (univ : Finset Root) = order.toFinset by
@@ -103,7 +100,6 @@ theorem silent_trials :
   change (↑(12 : ℕ) : ℝ) / ↑(24 : ℕ) = _
   norm_num
 
-
 /-- Uniform offers on the smallest rectangular direction register
 leave one third invalid. Sampling the ordered roots instead never
 offers an invalid code. Spare codes alone imply no repair charge. -/
@@ -112,8 +108,6 @@ theorem code_occupancy (aux : Root → Fin 12)
     prob (univ.image (ReversibleEncoding.encode rootKind aux)) = 2/3 := by
   rw [prob, card_image_of_injective _ h, card_univ, root_count]
   norm_num [Fintype.card_prod]
-
-
 
 open Matrix E8Action E8Action.ConcreteFermion E8Action.Execution
 open PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
@@ -154,7 +148,6 @@ theorem aligned_light (m : ℝ) :
   ext x
   rcases x with i | i <;> fin_cases i <;> simp [evenSpin,d]
 
-
 /-- At resonance the gap vanishes and the positive-demand record
 does not apply. Away from it the same detuning gives both occupancy
 and coherent exchange on the centred slice. -/
@@ -184,7 +177,6 @@ theorem aligned_record (m : ℝ) (hd : fixedWilsonPoint - m ≠ 0)
   have ht := mul_pos he recordTick.positive
   exact ⟨hn, ht, modeRecord_six_pillars _ _ _ (aligned_light m) hn p
     (movingProtocol_coherent _ _ _ _ _ _ hd) _ ht (single_line_iff.mpr hline)⟩
-
 
 /-- One visit per record tick. The gross floor and the response-weighted
 booking are two readings of the same visits. The drift is the demand,
@@ -216,5 +208,35 @@ theorem refresh_readings (m : ℝ) (k : Fin 3 → ℝ) (v : Sites → ℂ) (E : 
   · rw [OccupancyCost.cost_oneEvent, recordBooking_eq, mode_flag_value H v E τ hv,
       flag_eq_sin_sq]
     ring
+
+
+/-- Map can read the energy from Toll alone on one line, after
+dividing out the occupied norm. No separate Map visit is needed
+for this distinction. This compares modes even at different momenta. -/
+theorem booking_identifies_energy (m : ℝ) (k : Fin 2 → Fin 3 → ℝ)
+    (v : Fin 2 → Sites → ℂ) (E : Fin 2 → ℝ)
+    (hv : ∀ i, WilsonRoots.hamiltonian fixedRates m (k i) *ᵥ v i = (E i : ℂ) • v i)
+    (hn : ∀ i, 0 < CommonResponse.nsq (v i))
+    (he : ∀ i, 0 ≤ E i) (hl : ∀ i, E i ≤ Real.pi * (Delta : ℝ)) :
+    let τ := recordTick.electronUnits
+    let bill := fun i => recordBooking (WilsonRoots.hamiltonian fixedRates m (k i))
+      (v i) (E i) τ Delta 1 / CommonResponse.nsq (v i)
+    bill 0 = bill 1 ↔ E 0 = E 1 := by
+  intro τ bill
+  have hb (i : Fin 2) : bill i = (Delta : ℝ) * Real.sin (E i * τ / 2)^2 := by
+    dsimp only [bill]
+    rw [recordBooking_eq, mode_flag_value _ _ _ _ (hv i), flag_eq_sin_sq]
+    have h := (hn i).ne'
+    field_simp
+  have hD : (Delta : ℝ) ≠ 0 := by norm_num [Delta_eq]
+  have ht (i : Fin 2) : E i * τ ∈ Set.Icc (0 : ℝ) Real.pi :=
+    ⟨mul_nonneg (he i) recordTick.positive.le, single_line_iff.mpr (hl i)⟩
+  rw [hb, hb, mul_right_inj' hD]
+  constructor
+  · intro h
+    exact mul_right_cancel₀ recordTick.positive.ne'
+      ((principal_range _ Real.pi_pos.le).mpr le_rfl (ht 0) (ht 1) h)
+  · intro h
+    rw [h]
 
 end ParticleSubstrate.RefreshCost
