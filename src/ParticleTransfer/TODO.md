@@ -10,7 +10,7 @@ by transfer and route. The Flavor readout (CKM, PMNS) and its conventions come l
 | quark 12, abs Vus | Conduction: in-cycle share over 14 channels | pi/14 | cited readings (Closure; interface-limited conduction at the node's one boundary; Coherent return interface in SCOPE), +0.2 sigma |
 | quark 23, abs Vcb | Promotion: one-cell envelope over a leg with the covering saved (`PromotionPath`) | (pi + chi)/(Z - D pi) | cited readings (Signed promotion return reduced in SCOPE), +0.2 sigma |
 | quark 13, abs Vub | Jump: two node legs and the boundary in series | 1/(2Z + pi) | Jump strip reduced to cited readings (SCOPE), -1.1 sigma |
-| quark phase, delta | Interference at the removal corner (`EventTransfer.removal_corner`) | arccos(s13/(s12 abs Vcb)) | derived up to its sign, gamma +0.3 sigma |
+| quark phase, delta | Interference at the removal corner (`EventTransfer.removal_corner`) | arccos(s13/(s12 abs Vcb)) | derived; overall sign is the wall-naming convention (lepton sign follows), gamma +0.3 sigma |
 | lepton 12, sin2 theta12 | omitted chart jump | pi/10 | conditional on whole-jump conductance |
 | lepton 13, sin2 theta13 | omitted chart promotion | 3/Z | cited readings (order is a named booking) |
 | lepton 23, sin2 theta23 | omitted chart conduction | 1/2 + pi/42 | cited readings (audit: share held on owner's wall) |
@@ -32,7 +32,9 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 - **12.** Moved to Named premises (whole-jump conductance).
 - **23.** Reduced to cited readings (SCOPE, Lepton 23: `conducted_offset`, `atmospheric_wall`). Audit one step:
   the conducted share is held on the owner's wall.
-- **Phase.** Establish selective column-two balance and the physical ordering and contrast of the quartet ports in both sectors (SCOPE).
+- **Phase.** Establish selective column-two balance (the lepton cosine). The quark–lepton sign
+  contrast is derived (`FlavorCurrent.lepton_readout_reverses`); the overall sign is the wall-naming
+  convention.
 - **Neutral labels.** Owned by ParticleConstants TODO, "Neutrino rows" (the PMNS readout needs
   its projectors and ordering).
 

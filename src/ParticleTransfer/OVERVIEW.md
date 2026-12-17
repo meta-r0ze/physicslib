@@ -215,8 +215,13 @@ record couples only to its own wall, where μ sits. So μ gains.
 The column-two balance fixes the cosine by `ReferenceFlavor.column2_difference`.
 Conjugation preserves every weight and reverses J. The chart translation
 is a cycle, whereas `LinkFlux.reference_omitted_exchange_reverses_orientation`
-uses a transposition. Opposite quark and lepton signs do not follow.
-The negative sine is supplied. `LeptonAction.removal_excluded` rules out
+uses a transposition, so the charts do not give the sign contrast. The readout does.
+The charged vertex is one generation-universal T₊ (`FlavorCurrent.upstream_raising`), read
+in the mass basis as `mixing Uupper Ulower` (`charged_in_mass_basis`). The lepton upper member
+is the neutrino (ParticleConstants `MassHop.isospin_links_antipodal`), so the lepton vertex is
+Uνᴴ Ue. The printed PMNS matrix Ueᴴ Uν is its adjoint, which reverses J
+(`FlavorCurrent.lepton_readout_reverses`). CKM reads the vertex itself. So the positive quark
+sign (the wall-naming convention) gives the negative lepton sine. `LeptonAction.removal_excluded` rules out
 the quark corner on these inputs.
 
 **The nine transfers.** The table above for quark path sums also gives

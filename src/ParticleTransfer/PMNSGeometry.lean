@@ -9,7 +9,7 @@ The original Paper IV PMNS formulae are restated as explicit geometric objects:
 the atmospheric angle is a maximal bisection dilated by the bulk strain of the
 `ν+σ` capacity basin, and the reactor angle is the colour-remainder admittance.
 The upper octant follows from the 23 direction (SCOPE, Lepton 23); the CP sign
-remains an explicit branch choice.
+follows from the quark sign through the readout (`FlavorCurrent.lepton_readout_reverses`).
 -/
 
 /-!
@@ -105,9 +105,10 @@ inductive CPBranch
 /-- **The CP branch is read off the substrate orientation.**
 `ChiralityConvention.Orientation.referenceOrientation` is the substrate object
 that fixes the reference's chirality orientation (`reference_proj`); the branch is
-its image under the stated convention `left ↔ negativeSin`. The mixing data cannot
-select the branch (`ReferenceFlavor.ckm_normSq_conj`), so this is the only
-remaining convention, and it is the substrate's, not a flavor fit. -/
+its image under `left ↔ negativeSin`. The mixing data cannot select the branch
+(`ReferenceFlavor.ckm_normSq_conj`). The map is not a separate convention: the quark sign is the
+wall-naming convention (`CKM`), and the printed PMNS matrix is the adjoint of the lepton vertex,
+so its sign is the opposite (`FlavorCurrent.lepton_readout_reverses`). -/
 def selectedCPBranch : CPBranch :=
   match E8Action.ChiralityConvention.Orientation.referenceOrientation with
   | .left => CPBranch.negativeSin

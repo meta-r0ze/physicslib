@@ -70,4 +70,28 @@ theorem charged_coefficient (Uu Ud : M) (g : ℂ) :
       (g/(2*Real.sqrt 2)) • fromBlocks 0 (mixing Uu Ud) 0 0 := by
   rw [Matrix.mul_smul, Matrix.smul_mul, charged_in_mass_basis]
 
+/-- **Reading the vertex from the other member reverses the Jarlskog sign.** -/
+theorem jarlskog_adjoint (V : M) : CKM.jarlskog Vᴴ = - CKM.jarlskog V := by
+  unfold CKM.jarlskog
+  have h : Vᴴ 0 0 * Vᴴ 1 1 * (starRingEnd ℂ) (Vᴴ 0 1) * (starRingEnd ℂ) (Vᴴ 1 0) =
+      (starRingEnd ℂ) (V 0 0 * V 1 1 * (starRingEnd ℂ) (V 0 1) * (starRingEnd ℂ) (V 1 0)) := by
+    simp only [conjTranspose_apply, RCLike.star_def, map_mul, Complex.conj_conj] <;> ring
+  rw [h, Complex.conj_im]
+
+/-- **The printed PMNS matrix is the lepton vertex read downward.** The charged generator is
+Paper II's `T₊` (`upstream_raising`), and the raising vertex in the mass basis is
+`mixing Uupper Ulower` (`charged_in_mass_basis`). In the lepton doublet the upper member
+(`T₃ = +1/2`) is the neutrino: its hop roots are the up quark's, and the electron's are their
+negatives (ParticleConstants `MassHop.isospin_links_antipodal`). So the lepton vertex is
+`mixing Uν Ue`. The PMNS readout `Ueᴴ Uν` puts the charged leptons, the lower member, on the rows:
+it is the adjoint, and its Jarlskog sign is reversed. The CKM readout `Uuᴴ Ud` is the vertex
+itself. So one oriented vertex phase in both sectors reads with opposite signs in the CKM and
+PMNS conventions. The overall sign remains the wall-naming convention (`CKM`, `LinkFlux.flux_swapped`);
+this fixes the relative sign. -/
+theorem lepton_readout_reverses (Uν Ue : M) :
+    Ueᴴ * Uν = (mixing Uν Ue)ᴴ ∧ CKM.jarlskog (Ueᴴ * Uν) = - CKM.jarlskog (mixing Uν Ue) := by
+  have h : Ueᴴ * Uν = (mixing Uν Ue)ᴴ := by
+    simp [mixing, conjTranspose_mul]
+  exact ⟨h, by rw [h, jarlskog_adjoint]⟩
+
 end ParticleTransfer.FlavorCurrent
