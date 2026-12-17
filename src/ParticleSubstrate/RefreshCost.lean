@@ -239,4 +239,19 @@ theorem booking_identifies_energy (m : ℝ) (k : Fin 2 → Fin 3 → ℝ)
   · intro h
     rw [h]
 
+
+/-- A uniform Boolean corner test would remove seven of eight offers
+from the zero-energy class at critical tuning. All seven still have
+actual light states. This is a spectral filter, not loss of norm. -/
+theorem corner_offers :
+    let B := univ.filter fun b : Fin 3 → Bool => 1 ≤ WilsonRoots.cornerCount b
+    B.card = 7 ∧ prob B = 7/8 ∧
+    ∀ b ∈ B, 0 < DetuningGap.lightGap
+      (WilsonRoots.scalar fixedRates (WilsonRoots.corner b) - fixedWilsonPoint) := by
+  intro B
+  have h : B.card = 7 := by decide +kernel
+  refine ⟨h, ?_, fun b hb => fixed_doublers_gapped b (mem_filter.mp hb).2⟩
+  rw [prob, h]
+  norm_num [Fintype.card_fun]
+
 end ParticleSubstrate.RefreshCost
