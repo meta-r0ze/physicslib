@@ -170,7 +170,7 @@ is therefore a cited reading (SCOPE, Lepton 13), and the omitted chart is forced
 
 | Pair | Omitted route | Local squared sine | Named physical identification |
 |---|---|---|---|
-| 12 | class 1, jump, two legs | π/10 | The whole jump takes one equal half-turn share as its probability |
+| 12 | class 1, jump, two legs | π/10 | The complete jump has total conductance π |
 | 13 | class 2, promotion, one leg | 3/Z | Three parallel one-leg contributions each carry weight 1/Z |
 | 23 | class 0, conduction | (1+π/21)/2 | The normalized difference of the two strengths is the basin share π/(ν+σ) |
 
@@ -183,8 +183,7 @@ needs the jump identification above. Two independent payments of
 that probability would give (π/10)² instead (`solar_twice`). This is excluded: both legs
 service the one 12 record in one refresh, and a second payment is a repeat entry
 (`RefreshSchedule.strict_if_extra`).
-No theorem yet shows why the lepton jump is priced through the refresh half-turn and not
-as the quark series strip.
+`LeptonRoutes.solar_current_iff` reduces the identification to the total two-port conductance of the jump. Under Closure the share is π/10 exactly when the aggregate current is π times the population difference. The order-48 axis stabilizer inside the order-384 group preserves the axis distinction. It supplies no total. PM-5 gives the lepton an owned boundary (`BoundaryInterface.path_is_one_stream`). The omitted jump has two legs, so the continuous-mode argument of `HalfTurnAperture.in_cycle_share` does not apply. `strip_witness` realizes the unit-width drops of `VubSeriesPath.through_current` at a single port for any Z ≥ 1, including the vacuum index (`CKM.ai_bounds`). Even ten copies give less than π. This tests the port equations alone. Neither `NodeElimination.two_legs` nor `HandoffAdmittance.through_eq_conductance` selects the aggregate current.
 
 **13 and registration.** `reactor_event_outlets` conditions on an event
 with zero time rate and equivalent spatial axes. The count is three.
@@ -334,7 +333,7 @@ names/provenance live in [Catalog.lean](../../tools/e8p/E8PConstants/Catalog.lea
 | Separate geometric J: `jarlskog_geo` | `CKM.pm3J_bounds`, `papers_disagree`; `JarlskogReview.ratio_window`. | P separate geometric proposal. It differs from the matrix invariant; these are not two equal definitions of physical J. |
 | Wolfenstein: `wolf_lambda`, `wolf_A`, `wolf_rho`, `wolf_eta` | `Wolfenstein` bounds; `WolfensteinBar.zbar_eq`, `rhoBar_bounds`, `etaBar_bounds`. | D coordinates of the same supplied CKM matrix. The rho/eta rows are barred; physical current/basis identification O. |
 | CKM phase / triangle: [e8p experimental-comparison leaf](../../tools/e8p/E8PConstants/ParticleTransfer/ExperimentalPulls.lean) | `CKM.δ` (`cornerRatio_bounds`, `cosδ_eq`, `sinδ_bounds`), `CPPhases.δ_degrees`, `TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`. | D: δ = arccos(s13/(s12 Vcb)) = 67.10°, the removal corner (`EventTransfer.removal_corner`); γ = 67.06°. P: the sector readout, input angles; the sign is the wall-naming convention (`LinkFlux.flux_swapped`). O: sector frames, and the PMNS sign relative to this naming. |
-| PMNS solar: `sin2_theta12` | `ConductionRule.lepton_rule`, `ParticleAction.Transfer.HalfTurnMixing.lepton_channels`, `HalfTurnAperture.lepton_share`. | D count 10 and equal-share arithmetic. P one half-turn probability share for the complete 12 jump. |
+| PMNS solar: `sin2_theta12` | `ConductionRule.lepton_rule`, `ParticleAction.Transfer.HalfTurnMixing.lepton_channels`, `HalfTurnAperture.lepton_share`. | D count 10 and equal-share arithmetic. P total jump conductance π (`solar_current_iff`). |
 | PMNS atmospheric: `sin2_theta23` | `FlavorInvariants.atmos_eq`, `PMNSGeometry.atmospheric_role_form`; `ParticleAction.Transfer.Theta23Wall.common_wall_cancels`. | P supplied strain formula. O generation-dependent current asymmetry; a common wall factor cancels. |
 | PMNS reactor: `sin2_theta13` | `FlavorInvariants.reactor_eq`, `PMNSGeometry.reactor_event_outlets`, `ConductionRule.readout_lepton_13`. | D three spatial outlets from the dressing's event law; D readout of the parallel path. P that a transfer out of the block is an event (shared with the dressing) and the sector readout. |
 | PMNS entries / J: `pmns_e11` through `pmns_e33`, `pmns_jarlskog` | `PMNS` exact unitarity; `PMNSIntervals.squared_entry_bounds`, `jarlskog_bounds`; `ReferenceFlavor.paper_on_rule`. | P angle formulas, reference-column/basis reading and CP orientation branch. O physical mass eigenstates and key/family map. |

@@ -1,3 +1,4 @@
+import ParticleTransfer.HalfTurnAperture
 import ParticleTransfer.ReferenceFlavor
 import ParticleTransfer.TransferGraph
 import ParticleAction.Transfer.ActiveAddress
@@ -67,5 +68,50 @@ theorem contrast :
     ring
   · rw [h]
     exact mul_pos (by positivity) (sub_pos.mpr (sineSquared_range 2).2)
+
+open ParticleSubstrate.HandoffAdmittance
+
+/-- A single ten-channel Landauer response needs exactly one scalar
+input beyond label blindness: the total conductance of the whole jump.
+This applies to the complete port, with no registration on either leg. -/
+theorem solar_current_iff (w : Fin 10 → ℝ)
+    (hs : ∀ σ : Equiv.Perm (Fin 10), ∀ i, w (σ i) = w i) (i : Fin 10) :
+    w i = sineSquared 0 ↔ ∀ l r : ℝ,
+      (∑ j, (leftOutflow (w j) l r - l)) = Real.pi * (r-l) := by
+  constructor
+  · intro he l r
+    have hc : ∀ j, w j = Real.pi / 10 := fun j =>
+      (closure_one_price w hs j i).trans he
+    simp only [node_current, hc, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, nsmul_eq_mul]
+    ring
+  · intro h
+    apply HalfTurnAperture.equal_share_from_closure 10 (by decide) w hs _ i
+    have ht := h 0 1
+    simp only [node_current] at ht
+    simpa using ht
+
+/-- The same single-port law admits a passive strip. Even with
+ten identical channels, its total current is strictly below the
+half-turn. Axis membership does not occur in the drop equations.
+The PM-5 owned boundary (BoundaryInterface.path_is_one_stream)
+therefore cannot be dismissed by counting lepton channels. -/
+theorem strip_witness (Z : ℝ) (hz : 1 ≤ Z) :
+    ∃ I a b : ℝ, 0 < I ∧ I < 1 ∧
+      1-a = Z*I ∧ a-b = Real.pi*1*I ∧ b = Z*I ∧
+      (∀ l r, leftOutflow I l r - l = I*(r-l)) ∧
+      (∑ _ : Fin 10, I) < Real.pi := by
+  have hp := Real.pi_gt_three
+  have hd : 5 < 2*Z + Real.pi := by linarith
+  let I := 1 / (2*Z + Real.pi)
+  have hi : I < 1/5 := (one_div_lt_one_div_of_lt (by norm_num) hd)
+  have he : (2*Z + Real.pi)*I = 1 := by
+    unfold I
+    field_simp [show 0 < 2*Z + Real.pi by linarith]
+  refine ⟨I, 1-Z*I, Z*I, one_div_pos.mpr (by linarith), by linarith,
+    by ring, by linear_combination -he, rfl, node_current I, ?_⟩
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  norm_num
+  linarith
 
 end ParticleTransfer.LeptonRoutes
