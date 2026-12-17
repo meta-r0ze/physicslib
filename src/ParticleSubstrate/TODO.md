@@ -12,6 +12,7 @@ Checked mathematics is in [OVERVIEW](OVERVIEW.md); named physical admissions are
 
 ## Reference maintenance
 
+- Identify a recurring internal colour action and its viability gap for the Colour disturbance contract.
 - Derive the period trigger and whether lattice coupling sites repeat. Identify the clean input source.
 - Exhibit the four history pairs and a sufficient repair under Endpoint disturbances (SCOPE).
 - Establish the live error reading, clean supply and clipping in Reference controller. Determine the absolute disturbance under Robust sector-record correction and its price/clock.

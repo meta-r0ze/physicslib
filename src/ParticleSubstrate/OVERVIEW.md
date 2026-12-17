@@ -399,6 +399,14 @@ It does not establish that every physical reference runs this controller.
 
 **Uncorrected colour.** `ColourMap.colour_step` implements a relative phase increment by a determinant-one diagonal rotation. `drifting` constructs a `ReferenceRecord` over any base reserve, clock and feedback. The two sign flips force an invariant linear probe to vanish. Under the Colour disturbance contract (SCOPE), `drift_fails` proves escape even for periodic viability. A compact angle need only enter the excluded arc.
 
+`RequirementRows` aligns spatial and colour row labels. The two actions
+remain separate. `TypedModes.root_has_no_internal_step` applies to silent
+roots too. The lift of a relative external pulse acts as A ⊗ I.
+`ColourMap.spectator_excludes_drift` proves this cannot advance a
+faithfully encoded colour vector by any irrational turn on a live
+product state. The irrational rate ratio belongs to the external
+rotation. The internal disturbance still needs an acting operator.
+
 ## Static walls and reversal
 
 | Result | Lean | Scope |

@@ -251,6 +251,36 @@ theorem colour_step (θ ξ : ℝ) :
       simp [Complex.normSq_eq_norm_sq, Complex.norm_exp, Complex.mul_re, Complex.mul_im]
     simpa [Fin.prod_univ_three] using h
 
+
+/-- A spin or shift pulse acting as A ⊗ 1 cannot implement the
+irrational colour step, even through a faithful encoding of the colour
+vector on the spectator register. Hold the output spin amplitude fixed
+on both sides. This applies to a silent pulse and to any relative
+product of such pulses. -/
+theorem spectator_excludes_drift {X Y : Type} [Fintype X] [Fintype Y] [DecidableEq Y]
+    (A : Matrix X X ℂ) (ψ : X → ℂ) (live : A *ᵥ ψ ≠ 0)
+    (encode : (Fin 3 → ℂ) → (Y → ℂ)) (faithful : Function.Injective encode)
+    (θ ξ : ℝ) (hi : Irrational ξ) :
+    (A ⊗ₖ (1 : Matrix Y Y ℂ)) *ᵥ TypedModes.tensor ψ (encode (orientedColour θ)) ≠
+      TypedModes.tensor (A *ᵥ ψ) (encode (orientedColour (θ+ξ))) := by
+  rw [TypedModes.tensor_action,one_mulVec]
+  intro he
+  obtain ⟨i,hi'⟩ := Function.ne_iff.mp live
+  have eq : orientedColour θ = orientedColour (θ+ξ) := by
+    apply faithful
+    funext j
+    exact mul_left_cancel₀ hi' (congrFun he (i,j))
+  have h := congrFun eq 0
+  simp only [orientedColour,Matrix.cons_val_zero,Complex.ofReal_add,add_mul,
+    Complex.exp_add] at h
+  have h1 := mul_left_cancel₀ (Complex.exp_ne_zero _) ((mul_one _).trans h)
+  obtain ⟨k,hk⟩ := Complex.exp_eq_one_iff.mp h1.symm
+  have hp : (2 * (Real.pi : ℂ) * Complex.I) ≠ 0 := by
+    exact mul_ne_zero (mul_ne_zero (by norm_num)
+      (Complex.ofReal_ne_zero.mpr Real.pi_pos.ne')) Complex.I_ne_zero
+  apply hi.ne_int k
+  exact_mod_cast mul_right_cancel₀ hp hk
+
 /-- Extend any reserve, clock and Protocol by a drifting colour angle.
 The unwrapped record and position track the same angle. A linear probe
 invariant under the two colour sign flips supplies no repair. -/
