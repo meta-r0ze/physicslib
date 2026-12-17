@@ -1,3 +1,4 @@
+import PersistenceMechanics.MinimumMargin
 import ParticleSubstrate.FixedWalk
 import ParticleSubstrate.RootTick
 import E8Action.Execution.MovingRecord
@@ -253,5 +254,24 @@ theorem corner_offers :
   refine ⟨h, ?_, fun b hb => fixed_doublers_gapped b (mem_filter.mp hb).2⟩
   rw [prob, h]
   norm_num [Fintype.card_fun]
+
+
+/-- Under the scalar repair law at the mode model's unit gain, a
+closed disturbance envelope fits the open site cell exactly below
+half a site. Equality fails already at the first tick. -/
+theorem site_envelope (W : ℝ) (hw : 0 ≤ W) :
+    (∀ w : ℕ → ℝ, (∀ t, |w t| ≤ W) → ∀ t,
+      MinimumMargin.response 1 w t ∈ Set.Ioo (-1/2 : ℝ) (1/2)) ↔ W < 1/2 := by
+  constructor
+  · intro h
+    simpa [MinimumMargin.response] using
+      (h (fun _ => W) (fun _ => (abs_of_nonneg hw).le) 1).2
+  · intro h w hbound t
+    cases t with
+    | zero => norm_num [MinimumMargin.response]
+    | succ t =>
+      have ht := abs_lt.mp ((hbound t).trans_lt h)
+      simp only [MinimumMargin.response, one_mul, sub_self, zero_add, Set.mem_Ioo]
+      exact ⟨by linarith [ht.1], ht.2⟩
 
 end ParticleSubstrate.RefreshCost
