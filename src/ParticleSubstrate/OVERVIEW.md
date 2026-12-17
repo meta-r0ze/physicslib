@@ -343,20 +343,7 @@ code must also represent the required distinct inputs.
 
 ## Minimal record price per refresh
 
-`RefreshCost.vertex_price` transports the Paper I minimal vertex to the
-refresh using `VertexTicks` and the one-line bridge in `LineCount`.
-One trial of each indicated kind gives exactly `geometricIndex`.
-`unit_events` counts each event once, even for overlapping trials.
-The negative terms remove offers from an uncoordinated baseline.
-
-| Pillar | Signed vertex term | Derivation and scope for the aligned walk |
-|---|---|---|
-| Capacity | +43π | `capacity` gives the sharp provisioning price of one full line, attained by constant −1. The walk's required line count remains to be shown. |
-| Map | +2 | `boundary_map` counts the turns of a spherical boundary. The direction code by itself specifies no such boundary. |
-| Protocol | −1/167 | `coordinated_successor` removes one target among 4 × 43 cells less five occupied cells. Requires this target space and successor. |
-| Governor | −2/43 | `governor` spreads two regulator turns uniformly. Seriality alone fixes no suppressed mass. |
-| Toll | +334/(32³ · 5 · 172) | `toll` pulls two orientations of a held reading back to any refresh and excludes five aliased cells. Requires three independently sampled legs and a direction, once per refresh. |
-| Margin | +1/(31 · 6 · 43²) | `margin` counts a single vulnerable cell in the description, local star and causal cone. The walk needs its own vulnerability test or agreement with this one. |
+The vacuum vertex price belongs to E8Substrate.
 
 **What the ordered word determines.** The 12 + 12 roots and one coin
 cannot replace the 16 + 16 services under port reversal (`word_not_closed`).
