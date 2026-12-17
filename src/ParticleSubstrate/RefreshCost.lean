@@ -1,3 +1,6 @@
+import ParticleSubstrate.FixedWalk
+import ParticleSubstrate.RootTick
+import E8Action.Execution.MovingRecord
 import PersistenceMechanics.ReversibleEncoding
 import ParticleSubstrate.VertexTicks
 import ParticleSubstrate.LineCount
@@ -110,5 +113,108 @@ theorem code_occupancy (aux : Root → Fin 12)
   rw [prob, card_image_of_injective _ h, card_univ, root_count]
   norm_num [Fintype.card_prod]
 
+
+
+open Matrix E8Action E8Action.ConcreteFermion E8Action.Execution
+open PersistenceMechanics.PillarNecessity PersistenceMechanics.UnitaryPillars
+open FixedWalk MovingRecord ModeRecord ClockScale
+
+/-- The reflection-even spin slice of the two identical Wilson walls.
+The two independent coordinates are the first and third left spins. -/
+def evenSpin (u : Fin 2 → ℂ) : Sites → ℂ :=
+  Sum.elim ![u 0, 0, u 1, 0] ![u 1, 0, u 0, 0]
+
+/-- On this slice the root Hamiltonian is the existing two-component
+generator with the common half shift removed. The shift cancels from
+relative phase, but must be removed before pricing the mode. -/
+theorem rest_slice (m : ℝ) (u : Fin 2 → ℂ) :
+    WilsonRoots.hamiltonian fixedRates m 0 *ᵥ evenSpin u =
+      evenSpin (recordGenerator (1/2) (fixedWilsonPoint - m) *ᵥ u -
+        (1/2 : ℂ) • u) := by
+  rw [WilsonRoots.hamiltonian_rest]
+  ext x
+  rcases x with i | i <;> fin_cases i <;>
+    simp [evenSpin, fixedWilsonPoint, recordGenerator, generator, DomainWallSpectrum.H,
+      beta, gamma, DomainWallSpectrum.hop, DomainWallSpectrum.back,
+      DomainWallSpectrum.plus, DomainWallSpectrum.minus, fromBlocks,
+      Matrix.mulVec, Matrix.vecMul, dotProduct, Fin.sum_univ_four, Fin.sum_univ_two, Fintype.sum_sum_type,
+      Matrix.smul_apply, Matrix.add_apply, Matrix.one_apply, Matrix.sub_apply] <;> ring_nf
+
+/-- The light branch actually attained by the fixed-rate aligned walk. -/
+theorem aligned_light (m : ℝ) :
+    let d := fixedWilsonPoint - m
+    WilsonRoots.hamiltonian fixedRates m 0 *ᵥ evenSpin (lightMode (1/2) d) =
+      (DetuningGap.lightGap d : ℂ) • evenSpin (lightMode (1/2) d) := by
+  intro d
+  have h : lightEnergy (1/2) d - 1/2 = DetuningGap.lightGap d := by
+    unfold lightEnergy DetuningGap.lightGap
+    rw [show (1/2 : ℝ)^2 + d^2 = d^2 + 1/4 by ring]
+  rw [rest_slice, light_mode, ← sub_smul, ← h]
+  push_cast
+  ext x
+  rcases x with i | i <;> fin_cases i <;> simp [evenSpin,d]
+
+
+/-- At resonance the gap vanishes and the positive-demand record
+does not apply. Away from it the same detuning gives both occupancy
+and coherent exchange on the centred slice. -/
+theorem aligned_record (m : ℝ) (hd : fixedWilsonPoint - m ≠ 0)
+    (hline : DetuningGap.lightGap (fixedWilsonPoint - m) ≤ Real.pi * (Delta : ℝ)) :
+    let d := fixedWilsonPoint - m
+    let v := evenSpin (lightMode (1/2) d)
+    let p := movingProtocol (1/2) d (lightEnergy (1/2) d) (by norm_num)
+      (lightMode (1/2) d) (lightMode_both _ _ hd)
+    ∃ (hn : 0 < CommonResponse.nsq v)
+      (ht : 0 < DetuningGap.lightGap d * recordTick.electronUnits),
+      let M := (modeRecord (WilsonRoots.hamiltonian fixedRates m 0) v
+        (DetuningGap.lightGap d) (aligned_light m) hn p recordTick.electronUnits ht).model
+      Capacity M ∧ Margin M ∧ Map M ∧ Protocol M ∧ Toll M ∧ Governor M := by
+  intro d v p
+  have hn : 0 < CommonResponse.nsq v := by
+    rw [nsq_eq]
+    apply lt_of_lt_of_le _ (single_le_sum (f := fun i => Complex.normSq (v i))
+      (fun i _ => Complex.normSq_nonneg _) (mem_univ (Sum.inl 0)))
+    exact Complex.normSq_pos.mpr (lightMode_both (1/2) d hd).1
+  have he : 0 < DetuningGap.lightGap d := by
+    refine (DetuningGap.gap_le d).1.lt_of_ne ?_
+    intro hz
+    have h := DetuningGap.gap_relation d
+    rw [← hz, zero_mul] at h
+    exact hd (sq_eq_zero_iff.mp h.symm)
+  have ht := mul_pos he recordTick.positive
+  exact ⟨hn, ht, modeRecord_six_pillars _ _ _ (aligned_light m) hn p
+    (movingProtocol_coherent _ _ _ _ _ _ hd) _ ht (single_line_iff.mpr hline)⟩
+
+
+/-- One visit per record tick. The gross floor and the response-weighted
+booking are two readings of the same visits. The drift is the demand,
+so adding it again as Map maintenance would double count it. -/
+theorem refresh_readings (m : ℝ) (k : Fin 3 → ℝ) (v : Sites → ℂ) (E : ℝ)
+    (hv : WilsonRoots.hamiltonian fixedRates m k *ᵥ v = (E : ℂ) • v)
+    (hn : 0 < CommonResponse.nsq v) (p : UnitaryProtocol) (hE : 0 < E) :
+    let τ := recordTick.electronUnits
+    let H := WilsonRoots.hamiltonian fixedRates m k
+    let M := (modeRecord H v E hv hn p τ (mul_pos hE recordTick.positive)).model
+    OccupancyCost.massEvents M.intake = Real.pi * (Delta : ℝ) ∧
+    OccupancyCost.massEvents M.demand = E ∧
+    (M.trace Delta).reserve = Real.pi * (Delta : ℝ) - E ∧
+    M.drift = M.demand ∧ M.mapGain = 1 ∧
+    M.viable = Set.Ioo (-1/2) (1/2) ∧ (M.trace Delta).position = 0 ∧
+    M.protocol = p ∧ (M.trace Delta).feedback = 1 ∧ M.gain = 1 ∧
+    (Delta : ℝ) * M.tollFloor = Delta ∧
+    recordBooking H v E τ Delta (OccupancyCost.cost {events := 1}) =
+      (Delta : ℝ) * Real.sin (E * τ / 2)^2 * CommonResponse.nsq v := by
+  intro τ H M
+  have he := ((tick_forced _ _ (τ := τ) hv hE.ne').2).mpr rfl
+  have hd := he
+  rw [OccupancyCost.massEvents_eq] at hd
+  refine ⟨?_, he, ?_, rfl, rfl, rfl, rfl, rfl, rfl, rfl, mul_one _, ?_⟩
+  · change OccupancyCost.massEvents Real.pi = _
+    rw [OccupancyCost.massEvents_eq, mul_comm]
+  · change (Delta : ℝ) * (Real.pi - E * τ) = _
+    rw [mul_sub, hd, mul_comm]
+  · rw [OccupancyCost.cost_oneEvent, recordBooking_eq, mode_flag_value H v E τ hv,
+      flag_eq_sin_sq]
+    ring
 
 end ParticleSubstrate.RefreshCost
