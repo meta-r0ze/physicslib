@@ -886,7 +886,7 @@ Their generation-mass readings live in ParticleConstants.
 
 ## Premise audit
 
-A = PM rule or definition, B = proved substrate result, D = comparison convention (moved to SCOPE "Outside comparisons"), E = open choice. Numbers are SCOPE lines at baseline `97c61b17`. Each library keeps its own rows; open (E) rows are also in its TODO.
+S = superseded route (no certified value uses it), A = PM rule or definition, B = proved substrate result, D = comparison convention (moved to SCOPE "Outside comparisons"), E = open choice. Numbers are SCOPE lines at baseline `97c61b17`. Each library keeps its own rows; open (E) rows are also in its TODO.
 Summary and the recurring question: [E8Constants OVERVIEW](../E8Constants/OVERVIEW.md#premise-audit).
 
 | SCOPE | Group and subject | Class | Evidence and remaining choice |
@@ -896,8 +896,8 @@ Summary and the recurring question: [E8Constants OVERVIEW](../E8Constants/OVERVI
 | 63 | Units · external particle names | D | `NativeExternal` supplies states. Identifying a detector species is downstream. |
 | 77 | Units · phase billing | E | Event counts need a phase-bearing operation and an occupied mode. SI conversion is D. |
 | 102 | Units · coherent rest | E | `MassCurrency.principal_energy_events` needs a vacuum, ordered evolution and winding branch. |
-| 103 | Transfer · light operator | E | `CarrierRatio.free_carrier_family` leaves scale and ratio in a specified equal-small-norm family. |
+| 103 | Transfer · light operator | S | `CarrierRatio.free_carrier_family` leaves scale and ratio in a specified equal-small-norm family. Superseded route (2026-12-17): masses are ParticleConstants rows (`RowTemplate`, `MassHop.ladder_order`); this light-operator/wall-gap route feeds no certified value, only no-go theorems (`RestSchedule`, `SubstrateSchedule.residual_does_not_fix_ratio`, `SharedFlip`, `FixedWalk`) and `tools/diagnostics/light_spectrum`. Not an open choice; candidate for retirement (E8Action TODO). |
 | 104 | Transfer · GST comparison | D | `TextureZero.arbitrary_basis_linear` limits the texture test. Reading a down angle as Cabibbo is downstream. |
-| 106 | Transfer · orientation | E | `CarrierRatio.reciprocal_spectrum_ratio` leaves a reciprocal tag. Reversing arrows can also change the hierarchy. |
-| 107 | Transfer · beta attempt | E | `OtherWallFlipEvent` maps a supplied probability to a gap. An idle attempt changes the probability without changing the service census. |
-| 108 | Transfer · crossings | E | `ReferenceWallFactorization` allows three complex entries per type. Unit crossings restrict the operator. |
+| 106 | Transfer · orientation | S | `CarrierRatio.reciprocal_spectrum_ratio` leaves a reciprocal tag. Reversing arrows can also change the hierarchy. Superseded route (2026-12-17): masses are ParticleConstants rows (`RowTemplate`, `MassHop.ladder_order`); this light-operator/wall-gap route feeds no certified value, only no-go theorems (`RestSchedule`, `SubstrateSchedule.residual_does_not_fix_ratio`, `SharedFlip`, `FixedWalk`) and `tools/diagnostics/light_spectrum`. Not an open choice; candidate for retirement (E8Action TODO). |
+| 107 | Transfer · beta attempt | S | `OtherWallFlipEvent` maps a supplied probability to a gap. An idle attempt changes the probability without changing the service census. Superseded route (2026-12-17): masses are ParticleConstants rows (`RowTemplate`, `MassHop.ladder_order`); this light-operator/wall-gap route feeds no certified value, only no-go theorems (`RestSchedule`, `SubstrateSchedule.residual_does_not_fix_ratio`, `SharedFlip`, `FixedWalk`) and `tools/diagnostics/light_spectrum`. Not an open choice; candidate for retirement (E8Action TODO). |
+| 108 | Transfer · crossings | S | `ReferenceWallFactorization` allows three complex entries per type. Unit crossings restrict the operator. Superseded route (2026-12-17): masses are ParticleConstants rows (`RowTemplate`, `MassHop.ladder_order`); this light-operator/wall-gap route feeds no certified value, only no-go theorems (`RestSchedule`, `SubstrateSchedule.residual_does_not_fix_ratio`, `SharedFlip`, `FixedWalk`) and `tools/diagnostics/light_spectrum`. Not an open choice; candidate for retirement (E8Action TODO). |

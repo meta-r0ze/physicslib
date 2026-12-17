@@ -22,9 +22,15 @@ and inputs (Lorentzian signature, complex amplitudes) are in
 
 - Determine when the one-root phase advance also completes delivery of the local packet and any retained record. Count registered work on histories with the same endpoint.
 
-## Carrier operator
+## Carrier operator (superseded route)
 
-- Determine the crossing matrix, small-norm equality, occupied modes and class orientation from local work. Derive the attempt cadence per service. An unchanged forward ratio cannot distinguish reciprocal carriers.
+- **Decide on retirement.** The light-operator / wall-gap mass route (`LightSpectrum`, `CarrierRatio`,
+  `OtherWallFlipEvent`, `ReferenceWallFactorization`) feeds no certified value: masses are
+  ParticleConstants rows. Its users are no-go theorems (ParticleSubstrate `RestSchedule`,
+  `SubstrateSchedule.residual_does_not_fix_ratio`, `FixedWalk`, `TypedModes`, `RootClockCalibration`;
+  ParticleConstants `SharedFlip`) and `tools/diagnostics/light_spectrum`. Audit rows 103, 106, 107,
+  108 are marked S (OVERVIEW). Retiring means deleting these modules and the theorems that only
+  restate their freedoms.
 
 ## Minor
 
@@ -53,7 +59,3 @@ Each row is an unforced choice to eliminate (OVERVIEW, "Premise audit"; SCOPE li
 - **Clock · receiver tick** (SCOPE 53). `ClockRing.least_site_advance` selects one root for phase alone. It does not decide if a packet job needs more work.
 - **Units · phase billing** (SCOPE 77). Event counts need a phase-bearing operation and an occupied mode. SI conversion is D.
 - **Units · coherent rest** (SCOPE 102). `MassCurrency.principal_energy_events` needs a vacuum, ordered evolution and winding branch.
-- **Transfer · light operator** (SCOPE 103). `CarrierRatio.free_carrier_family` leaves scale and ratio in a specified equal-small-norm family.
-- **Transfer · orientation** (SCOPE 106). `CarrierRatio.reciprocal_spectrum_ratio` leaves a reciprocal tag. Reversing arrows can also change the hierarchy.
-- **Transfer · beta attempt** (SCOPE 107). `OtherWallFlipEvent` maps a supplied probability to a gap. An idle attempt changes the probability without changing the service census.
-- **Transfer · crossings** (SCOPE 108). `ReferenceWallFactorization` allows three complex entries per type. Unit crossings restrict the operator.
