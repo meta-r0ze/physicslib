@@ -20,15 +20,10 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   Decomposition (2026-12-18): the kernel is a six-pillar set for the non-reference neutral record.
   1 Map (drift), 2 Protocol (clock character), 3 Margin (tolerance), 4 Toll (handoff depth n),
   5 Capacity (share c), 6 Governor (gain bound). Work in pairs: 1+2, then 3+6, then 4+5.
-  **3+6 next.** Derive the tolerance and attainable gain for each active record. Inputs
-  from completed 1+2 under the per-tick internal reading and one positive turn per period
+  Inputs from 1+2 under the per-tick internal reading and one positive turn per period
   (`NeutralRows.internal_readings`, `relative_steps`, `neutral_map`, `clock_character`,
-  `reference_no_map_bill`) are signed steps 0, −1, −3 and phases 2πr/43. The reference
-  has zero comparison bill. For ν₂ and ν₃ persistence requires positive Map gain with
-  gain × tolerance at least 1/43 and 3/43 turns respectively. These are bounds, not
-  saturation or a mass law. Reference repair alone does not select the internal reading
-  (`ClockSites.gauge_stream_repair`), and elapsed time alone does not fix winding.
-  Leave handoff depth and share to 4+5.
+  `reference_no_map_bill`) are signed steps 0, −1, −3 and phases 2πr/43. Reference repair
+  alone does not select the internal reading, and elapsed time alone does not fix winding.
   System zoom-out (assembly). In `RowTemplate.row` every term except the Protocol savings is read
   at the interface (right partner): provision and Margin(P) (A-side ladder), reference credit,
   Toll legs, carried legs and the Governor suppression (owned boundary, open hops). With νR locked
@@ -49,8 +44,19 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   return branches cannot carry a per-tick correction for ν₃ (every branch is long; returns land at
   42 or 43, `third_return_profile`), and ν₂'s closing branch exists in only four packets. So both
   corrections use the reference's per-tick route, with a common n. Then m₃/m₂ = (c₃/c₂) × 8.87.
-  Hint only: the measured ratio ≈ 5.82 needs c₃/c₂ ≈ 0.656, near 2/3. Open: derive the share c per
-  generation (what the reference's per-tick correction capacity is divided over), and n.
+  **5 — Competing correction claims.** Identify which simultaneous requests consume a
+  common unit of reference capacity and how many belong to each generation. Closure
+  (`HandoffAdmittance.closure_one_price`) equalizes interchangeable claims. Both inventories
+  have eight packets with four hops each. Even unequal subdivisions of a fixed generation
+  total leave its bill unchanged (`NeutralRows.packet_bill`). Extra return visits do not
+  identify per-tick competitors. Equal totals would give a ratio of 8.87257.
+  **4 — Compulsory through layers.** Identify the through events between the active packet
+  and the coupling site in each direction. The local swap reflects and exports the incoming
+  record (`ClockSites.gauge_stream_repair`, `OpenReferenceFlow.exchange_reflects`).
+  It supplies no extra through factor. Equal transmission on two integer-depth legs
+  implies an even total (`NeutralRows.reciprocal_depth`). Neither reciprocity nor the
+  distance to the site follows from the common cadence. A full clock loop would require
+  at least 43 handoffs (`DepthEvents.closed_loop_handoffs`).
 
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,

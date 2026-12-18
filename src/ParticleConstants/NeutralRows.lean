@@ -263,4 +263,40 @@ theorem reference_no_map_bill (T : ℝ →ₗ[ℝ] ℝ) (h1 : T 1 = 1) (n t : �
   rw [comparison_bill T h1]
   simp [relative_steps.1]
 
+/-- Any subdivision of the active packet's capacity gives the same bill.
+The index may refine a packet into branches or visits, with arbitrary weights.
+All claims see the same internal channel before a hop. Even Closure's equal
+split therefore cannot determine the total allocated to this generation. -/
+theorem packet_bill {ι : Type*} [Fintype ι] (g : Fin 3)
+    (p : ι → E8Action.ClockRing.V) (hp : ∀ i, p i ∈ packets g (leptonL 0))
+    (w : ι → ℝ) (T : ℝ →ₗ[ℝ] ℝ) (h1 : T 1 = 1) (n t : ℕ) (ω : ℝ) :
+    (∑ i, bookedCapacity {t}
+      (fun _ => w i * E8Constants.DepthEvents.crossProb (T (1 / E8Substrate.geometricIndex)) n)
+      (fun _ => stateFlag (InterferenceReadout.phase (ω * ((
+        clockReading (ParticleSubstrate.ClockSymmetry.internalProjection (p i)) -
+        clockReading (channelE8Gen 1 (leptonL 0))).valMinAbs : ℝ))) (fun _ => 1))) =
+    (∑ i, w i) * E8Substrate.causalCoupling ^ n *
+      ((1 - Real.cos (ω * relativeSteps g)) / 2) := by
+  rw [Finset.sum_mul, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have hi : ParticleSubstrate.ClockSymmetry.internalProjection (p i) =
+      channelE8Gen g (leptonL 0) := of_decide_eq_true (List.mem_filter.mp (hp i)).2
+  rw [hi]
+  exact comparison_bill T h1 n t (w i) (ω * relativeSteps g)
+
+/-- Test the reciprocal out-and-back reading of DepthEvents.one_way_from_loop.
+If both legs consist solely of integer through layers at the common admittance,
+equal transmission forces equal depth. An odd total would require something
+else. The scheduled local swap is an exchange, not a compulsory through pass
+(OpenReferenceFlow.exchange_reflects). -/
+theorem reciprocal_depth (a b : ℕ)
+    (h : E8Constants.DepthEvents.crossProb E8Substrate.causalCoupling a =
+      E8Constants.DepthEvents.crossProb E8Substrate.causalCoupling b) :
+    a = b ∧ Even (a + b) := by
+  rw [E8Constants.DepthEvents.required_handoffs,
+    E8Constants.DepthEvents.required_handoffs] at h
+  obtain ⟨hp, hl⟩ := E8Substrate.causalCoupling_bounds
+  have e := (pow_right_strictAnti₀ hp hl).injective h
+  exact ⟨e, ⟨b, by rw [e]⟩⟩
+
 end ParticleConstants.NeutralRows
