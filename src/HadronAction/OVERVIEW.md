@@ -54,54 +54,15 @@ on the supplied `w` and `w.Persists`; no nucleon-specific whole execution is con
 | Reversible encoding | Relative labels, `reads_up_to_shift`, invariant three-part triality | Joint colour/spin metadata and its paid restoration operations |
 | Impedance matching | `no_flux_admissible` at incident zero | Boundary response/price and the named proton/neutron coefficients |
 
-With a once-per-Delta refresh on the calibrated `ClockScale.recordTick`, f=1/Delta per tick.
-The common refresh schedule is still an admission: `nucleon` accepts arbitrary positive tau.
-Metadata levels and `ClosedHold` cardinality do not derive K as a complete operation inventory.
-The cell Toll fraction does not calibrate c as a phase price. Literal K=1849 and c=tollTerm
-would give only 0.000509644 per tick versus the proton ledger phase 42.701225.
+## Numbers to keep in view
 
-The proton/neutron ledgers occupy 13.592222/13.610958 line equivalents, leaving
-55.086104/52.555115 electron units of headroom in fourteen pi-Delta lines per refresh.
-The existing Delta-from-proton ledger is 2444.050852, or 18.092222 lines, with 122.630346
-headroom in nineteen lines. These are reservation gaps, not a derived reserve trace.
-The proposed nine-level spin reservation is also distinct from N's 9/2 occupation. Operational action
-could equal occupied phase while remaining strictly below reserved capacity; headroom alone
-does not disprove that future identity or force a physical accumulating reserve.
+- Literal K = 1849 cone points at c = tollTerm per tick gives 0.000509644 per tick, against the
+  proton ledger phase 42.701225: the cone count is not the operation inventory.
+- The proton and neutron ledgers occupy 13.59 and 13.61 line equivalents of 14 πΔ lines per
+  refresh (headroom 55.1 and 52.6 electron units). The Δ ledger is 18.09 lines of 19. These are
+  reservation gaps, not a derived reserve.
+- `nucleon_phase_partition`: part demand plus interface demand is exactly Δ per tick (the
+  interface books `max 0 (Δ − Σ partDemand)`). `pion0_phase_partition` books the π⁰ mass once,
+  with overhead 2·upkeep/Δ.
 
-`ReserveSelection` proves a conditional route to bounded reserve, but a selected intake
-price, fixed-work surplus-undercutting family and reserve/debt identification are not derived
-for this hadron. A finite no-spill conserved store is an alternative unproved premise.
-Minimizing spent action under an upper budget does not fill capacity. TODO items 1 and 2
-therefore need the actual whole update and joint restoration service before occupation can
-be selected. No mass changes, pi0 extension or ParticleSubstrate pillar table follow from this pass.
-
-## Corrected phase allocations
-
-For the proposed nucleon cone account, the total phase is Delta per tick. The constructor now
-books `max 0 (Delta - sum partDemand)` as additional interface work. With its one-line part bounds
-the maximum is inactive and `nucleon_phase_partition` proves part demand plus interface demand
-is exactly Delta. This removes the earlier extra booking of the full cone above the parts.
-The capacity sufficient condition is now `Delta <= cap + 3 pi`; the lower bound above `10 pi`
-uses the total-phase contract and remains valid. The cone-to-final-mass corrections and actual
-constituent modes are not selected by this allocation identity.
-
-For pi0 the interface keeps `pion0Overhead = 2 upkeep / Delta`; its two line-phase budgets now
-exclude that upkeep: `pion0Beta = (pion0 - 2 upkeep)/(2 Delta)`. `pion0_phase_partition` books the
-proposed mass exactly once. The binding-fit theorem remains conditional on supplied light
-modes. The charged-meson theorems bound those modes; they do not prove the modes are saturated
-or that their demands reproduce the mass without an additional equality.
-
-## Operational-action admission
-
-The nucleon pass (`tools/hadron_action_report.md`) distinguishes root clock, reservation,
-occupation and operation count. `Units.line = pi Delta` is capacity per refresh, not full
-selected occupation. The existing N and Delta ledgers leave headroom in their minimum integer
-line reservations. No mass is changed. Encoding cardinalities do not select paid K, and
-`TollGovernor.emissionWeight` does not calibrate c as a phase price. The literal cone-count /
-cell-fraction reading underspends the ledger phase by orders of magnitude.
-
-The generic `ReserveSelection` theorem needs selection of intake at fixed necessary work,
-a cheaper persistent alternative at every strict surplus, and identification of the conserved
-reserve with phase-coupled work debt. Those are open physical admissions. Neither cell-budget
-algebra, a finite register nor a uniform Governor credit discharges them; the whole's six-pillar
-map is above.
+Details and candidate tests: `tools/hadron_action_report.md`, `tools/hadron_action_tests.py`.
