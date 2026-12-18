@@ -24,10 +24,16 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   the spectrum is nondegenerate and the reference is the lightest neutral. Column 3 cannot be the
   balanced one (it would need sin²θ23 = 1/2, excluded by the 23 strain), and in the inverted ordering
   the lightest state is ν₃, so this reading forces normal ordering, reference = ν₁ and
-  cos δ = +0.330 (δ ≈ 289° on the negative-sine branch); reference = ν₂ gives δ ≈ 222°. If the link
-  does not fire, all three neutral phases agree and no oscillation occurs. Mean advance alone
-  (1/2, 1, 3/2) is not the frequency: it gives Δm²31/Δm²21 ≈ 2.7. Decide the firing question from
-  PM (Toll, the sterile channel's role) before building a reader.
+  cos δ = +0.330 (δ ≈ 289° on the negative-sine branch); reference = ν₂ gives δ ≈ 222°. The link
+  fires: per-tick firing is the upstream reading the charged rows already use
+  (`MassCurrency.energy_events`, CoefficientPremises "keyToTier"), the sign-0 link is the sign-1 link
+  reversed (`isospin_links_antipodal`), and Closure makes firing blind to what the crossing carries
+  (`HandoffAdmittance.closure_one_price`). Independently, the reference books νR every refresh
+  (ParticleSubstrate `RecordLabels.lepton_channels`, thread C), so a visit to the sterile channel is a
+  booked Toll event. Consequences: nondegenerate neutral phases; the reference neutral is the rest
+  packet with zero phase advance, so it is the lightest and massless; normal ordering; reference = ν₁.
+  Mean advance alone (1/2, 1, 3/2) is not the frequency (it gives Δm²31/Δm²21 ≈ 2.7), so the other two
+  neutral masses still need a reader. Open: move the PMNS phase to column-1 balance (ParticleTransfer).
 
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,

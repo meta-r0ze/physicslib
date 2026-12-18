@@ -35,8 +35,9 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 - **Phase.** Establish selective column-two balance (the lepton cosine). Rows μ, τ are derived
   (`reference_exchange_mu_tau`). Blocked on ParticleConstants "Neutrino rows".
   Invariance needs no cost: the reference carries only its axis and the neutral endpoint has no
-  gauge response (SCOPE). Remaining from ParticleConstants: a nondegenerate neutral spectrum and
-  which mass column the reference is (ν₂). The quark–lepton sign
+  gauge response (SCOPE). ParticleConstants (TODO, "Neutrino rows") now gives a nondegenerate neutral
+  spectrum and reference = ν₁ (the lightest, massless; normal ordering). Open: move the PMNS phase from
+  column-2 to column-1 balance, cos δ = +0.330 (δ ≈ 289°), and retire the ν₂ reading. The quark–lepton sign
   contrast is derived (`FlavorCurrent.lepton_readout_reverses`); the overall sign is the wall-naming
   convention.
 - **Neutral labels.** Owned by ParticleConstants TODO, "Neutrino rows" (the PMNS readout needs
