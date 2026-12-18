@@ -55,19 +55,9 @@ The node's laws hold for every admitted update; its implementation is not open w
   record), Protocol (exchange versus through-flow, `HandoffAdmittance.through_eq_conductance`,
   E8Transfer NodeElimination), Governor (unitary, no duplication), Toll (the compulsory event sequence),
   Margin (repeatable delivery, `OpenHandoff.acceptance_iff_supply`). Solve in pairs:
-  Map + Protocol, Capacity + Margin, Toll + Governor. First question: is a comparison
-  transport (a record read against the reference) the same execution as a generation
-  transfer? ParticleAction `NodeBoundary` classifies generation transfers only. Also test whether a
-  class-2 (promotion) incidence is a capacity expansion (`InformationTransfer.promotion_expands`)
-  and not a handoff. Consumer: ParticleConstants neutral records (Aν and Cν).
-  Zoom-out 2026-12-18. A node crossing has one library price: transmission α per leg
-  (`HandoffAdmittance.through_eq_conductance`, E8Transfer `NodeElimination.one_leg`). The Toll
-  legs of `RowTemplate.row` are a different object: held-coordinate probes of the record's own
-  provision (`LocalizationProvision.leg_probes`: 0, σ, σ+χ by tier), not route crossings, so a
-  route crossing cannot be booked there. Test: charged e, μ, τ sit on the same placed classes,
-  and their rows carry no α per class crossing; a record with a reader is maintained at its own
-  interface. Neutral records have no reader (`MassHop.neutrino_unread_by_all`), which is why
-  their repair goes through the reference at all. Hint only: an α on ν₃'s correction gives
-  m₃/m₂ ≈ 6α, a 1/α retry cost gives ≈ 6/α, no crossing cost gives 6 (hint 5.82 ± 0.09).
-  Named premise: what a neutral read's crossing of the reference boundary costs, given that
-  the reader is the reference and not the record.
+  Map + Protocol, Capacity + Margin, Toll + Governor.
+  - **Neutral comparison drive.** Identify where the offset is read relative to the
+    coupling swap, and whether the local update sends positive incident load
+    through a calibrated K leg. Specify the outgoing record and the service that
+    pays for it. Coupled wall support and restoring the live reference leave
+    this undecided (OVERVIEW, “What repair holds”). Consumer: ParticleConstants Aν and Cν.

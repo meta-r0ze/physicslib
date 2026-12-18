@@ -12,16 +12,11 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   comparison); check against `TypedModes.charged_lepton_currency_tension` before working it.
 
 - **Neutrino rows.** State in [Neutral record](OVERVIEW.md#neutral-record). Bν is done.
-  - **Aν (Capacity Partitioning).** Certified: the read transport must be clock-silent
-    (`ClockRing.clockReading_add`, `ClockSymmetry.moveBy_preserves_clockReading`), and the
-    shortest silent routes are 0, 1, 2 moves (`silent_minimum`, `silent_paths`). Failed: the
-    claim that the moves cross no node. U is class 0 (conduction, no crossing), but K is
-    class 2 (promotion, one crossing, outside the reference cycle: `offset_carriers`,
-    `NodeBoundary.legs_values`, `inCycle_iff`). Open: does a comparison transport incur the
-    node crossings of a generation transfer? This is the transmission subsystem question
-    (ParticleSubstrate TODO). It decides whether A = 0, 1, 2 and whether K's crossing is ν₃'s extra
-    capacity or an α handoff in Cν.
-  - **Cν (Impedance Matching).** The common scale. Waits for the transmission subsystem.
+  - **Aν and Cν — neutral comparison drive.** Identify the read update and its
+    registered claims (ParticleSubstrate TODO, “Transmission subsystem”). Establish
+    whether U and cu each book a unit event and whether K additionally requires
+    a calibrated through success. Derive the common upstream scale and apply
+    `NeutralRows.linear_assembly` with the resulting transmission per generation.
 
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,

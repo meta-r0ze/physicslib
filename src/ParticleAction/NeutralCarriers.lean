@@ -1,3 +1,6 @@
+import ParticleSubstrate.SectorPillars
+import ParticleAction.NodeBoundary
+import E8Constants.GaugeWalkBudget
 import ParticleAction.MassHop
 import ParticleSubstrate.SilentFrame
 import ParticleAction.Transfer.FirstTransfer
@@ -349,5 +352,46 @@ theorem direct_moving_path :
       clockReading (-x) ≠ 0 ∧ internalProjection (-x) = U + clockInternal ∧
         p + (-x) ∈ packets 2 (leptonL 0) := by
   decide +kernel
+
+open ParticleSubstrate.SectorPillars ParticleAction.NodeBoundary
+
+/-- The active neutral role is true in CarrierChannels, whereas the
+second Sites wall is false in GenerationIndex. The embedding performs
+the conversion. For every key and spin, reference-wall coupling of this
+channel is exactly the vacuum-lock screen, not a consequence of its key. -/
+theorem neutral_wall_iff (r : Fin 2 → ℂ) (hr : r ≠ 0)
+    (g : E8Substrate.Generation) (w : Bool) (spin : Fin 2) :
+    let p : Candidate := ⟨leptonL 0, g, w⟩
+    Couples r (ParticleSubstrate.GenerationIndex.wall (embedding (p, spin)).1.1) ↔
+      Locked p := by
+  dsimp only
+  rw [couples_iff r hr]
+  cases w <;> simp [embedding, ParticleSubstrate.SectorPillars.site,
+    ParticleSubstrate.GenerationIndex.wall, refWall, Locked, leptonL, E8Constants.CarrierChannels.wall]
+
+/-- Being on a coupled wall does not remove a transfer leg. The class
+of the K displacement starts on that very wall and exits the cycle.
+This concerns the transfer path, not the incident load of a read. -/
+theorem coupled_promotion (r : Fin 2 → ℂ) (hr : r ≠ 0) :
+    Couples r (classWall 2) ∧ endsInside 2 = false ∧ legs 2 = 1 :=
+  ⟨(startsInside_iff_couples r hr 2).mp class_two_starts_inside.1,
+    by decide, legs_values.2.1⟩
+
+open E8Constants.ReferenceDirections.DoubletChart
+
+/-- The unconditional coupling swap in ClockSites.gauge_stream_repair
+restores the same live field for all incoming doublets. A read of that
+field alone cannot retain the different neutral offsets. The incoming
+information survives on the outgoing stream (RecordSupply.disturbance_exported). -/
+theorem repaired_live_cannot_read (incoming : Fin 3 → Doublet) (read : Doublet → ℤ) :
+    ¬ ∀ g, read (E8Constants.GaugeWalkBudget.liveOf
+      (E8Constants.GaugeWalkBudget.run (E8Action.GaugeRecordEmbedding.embedding *ᵥ
+        E8Constants.GaugeWalkBudget.packet (incoming g) referenceDoublet))) = relativeSteps g := by
+  intro h
+  simp only [E8Constants.GaugeWalkBudget.run_embedded,
+    E8Constants.GaugeWalkBudget.liveOf_embedded] at h
+  have he := (h 0).symm.trans (h 2)
+  rw [relative_steps.2.1, relative_steps.2.2] at he
+  norm_num at he
 
 end ParticleAction.NeutralCarriers

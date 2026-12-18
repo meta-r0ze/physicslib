@@ -177,4 +177,35 @@ theorem service_successor (cycle : ℕ) (i : Fin 31) :
   unfold serviceTime
   omega
 
+open PersistenceMechanics.ImpedanceMatching
+
+/-- A reference attachment leaves the incident drive unspecified.
+Hold the parts, binding, whole, labels and costs fixed. Even fixing the
+same positive impedances at transmission α, both zero drive and unit
+drive are possible in the PM interface ledger with the same reserve.
+These are interface witnesses, not realizations of a neutral update. -/
+theorem reference_drive_free {E P Q G : Type*} [NormedAddCommGroup E]
+    [PersistenceMechanics.PillarNecessity.ProtocolReading P]
+    [PersistenceMechanics.PillarNecessity.ProtocolReading Q] {n : ℕ}
+    (host : CompositeExecution E P Q n G) (hp : host.Persists) :
+    ∃ s l : ℝ, 0 < s ∧ 0 < l ∧ transmission s l = causalCoupling ∧
+      ∀ d ∈ Set.Icc (0 : ℝ) 1,
+        let c := { host with interface := { host.interface with
+          incident := d, reserve := 1 - causalCoupling, source := s, load := l } }
+        (withReference c).Persists ∧ transmitted d s l = d * causalCoupling := by
+  obtain ⟨ha, hb⟩ := causalCoupling_bounds
+  let t := Real.sqrt (1 - causalCoupling)
+  have ht : t ^ 2 = 1 - causalCoupling := Real.sq_sqrt (by linarith)
+  have he : transmission (1-t) (1+t) = causalCoupling := by
+    rw [transmission, realize, ht]
+    ring
+  refine ⟨1-t, 1+t, by nlinarith [sq_nonneg (t-1)], by nlinarith [sq_nonneg (t+1)],
+    he, ?_⟩
+  intro d hd c
+  refine ⟨withReference_persists c ⟨hp.1, hp.2.1, hp.2.2.1, ?_, hp.2.2.2.2⟩, ?_⟩
+  · change d * reflection (1-t) (1+t) ^ 2 ≤ 1 - causalCoupling
+    rw [realize, ht]
+    exact mul_le_of_le_one_left (by linarith) hd.2
+  · rw [transmitted, he]
+
 end ParticleAction.NodeLaws

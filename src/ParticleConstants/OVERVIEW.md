@@ -181,6 +181,25 @@ active bank. Each is one system with three PM-3 subsystems.
 | Aν Capacity Partitioning | Claims per record | The read transport must be clock-silent. Shortest silent routes: 0, 1, 2 moves; ν₂ by U, ν₃ by U then the clock root cu (`silent_inventory`, `silent_minimum`, `silent_paths`). A non-silent single move exists (`direct_moving_path`) | Open: U crosses no node, K (class 2, promotion) crosses one (`offset_carriers`, `NodeBoundary.legs_values`) |
 | Cν Impedance Matching | Common transmitted fraction | The literal locked three-link cycle has zero amplitude (`internal_cycle`, `locked_cycle`). An active relay can cycle the active packets with the existing companion (`relay_pack`, `relay_needs_tag`, `relay_turn`) | Open: waits for the transmission subsystem (ParticleSubstrate TODO) |
 
+**Interior and price.** `NeutralCarriers.neutral_wall_iff` places the neutral
+channel on the coupled wall exactly under the outer-wall lock. This is a
+vacuum-kernel screen, distinct from the sterile amplitude lock. Every
+generation passes the same wall test there. A class-2 transfer starts
+inside and ends outside (`coupled_promotion`). A record's starting wall
+cannot price its comparison. The maintained live field has no readout
+distinguishing the two offsets (`repaired_live_cannot_read`).
+
+**Neutral comparison drive** is the remaining interface identification.
+Specify the local read of incoming or retained information, the registered
+work and the incident load, if any, at K. The absence of a charged row
+reader supplies none of these. `NodeLaws.reference_drive_free` shows why
+the impedance coefficient alone is insufficient. Counting each shortest
+silent move at unit toll gives A = (0,1,2) conditionally. For a common
+upstream factor C, a local read gives C₂ = C₃ = C. Requiring one extra
+independent calibrated through success gives C₂ = C and C₃ = αC.
+An expected retry cost would require a separate repeat-until-success law.
+The PMNS transfer chart and `NodeElimination.one_leg` are unchanged.
+
 **Assembly.** `linear_assembly`: m_g = C·A_g·2|r_g|/43 at one unit of elapsed time
 (`RowTemplate.row` with no held tier, `unheld`). With common C, m₃/m₂ = 3·A₃/A₂. If A = 1, 2,
 the ratio is 6. No neutral mass is exported.

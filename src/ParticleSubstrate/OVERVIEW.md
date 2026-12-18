@@ -430,6 +430,28 @@ is exact for one orbit and stays within `W ≤ R` at every tick after it. That i
 | Endpoints | `RecordLabels.lepton_channels`, `booking_iff_unique` and `channel_visit_iff` match table positions 13–16 to ν_L, e_L, e_R and ν_R once each. `sterile_visit` includes the weak-fixed label. There is no fifth slot. `VectorChart.reserved_bill` gives zero additional read cost. |
 | Robust margin | `GaugeWalkBudget.exact` and `CoherentBudget.exact` cover every displacement. `ReservedRecord.free_radius` leaves the scalar radius unread at fixed clock and unit gain. The site window and the electron's included Margin floor remain as in set 2. |
 
+**What repair holds.** The local swap in `ClockSites.gauge_stream_repair`
+holds the live reference fixed. The arriving distinction leaves on the record
+stream (`RecordSupply.disturbance_exported`). A function of the restored live
+field alone therefore cannot recover both neutral offsets (ParticleAction
+`NeutralCarriers.repaired_live_cannot_read`). A comparison can still access
+an arrival or an exported record. Repair alone specifies no such read.
+
+The channel role and outer wall use different coordinates. On the vacuum
+kernel screen (`SectorPillars.lock_is_kernel`), the active neutral role maps
+to the second wall at every key. ParticleAction `neutral_wall_iff` and
+`coupled_promotion` distinguish wall support from route incidence. Class 2
+starts on the coupled wall and has one leg as a transfer. This does not
+specify incident traffic from a comparison.
+
+PM-3 §2 budgets the interface of supplied parts. PM-5 Decay §4 reserves
+the sterile slot. Neither rule adds an arriving packet to the held parts.
+`NodeLaws.withReference` preserves the host interface. Even at fixed
+transmission α, the same parts and binding admit zero or positive drive
+with sufficient fixed reserve (`NodeLaws.reference_drive_free`). This is
+a test of the interface ledger, not two implementations of neutral repair.
+`SectorToll.calibrated_leg_price` still applies to a driven calibrated leg.
+
 **Preparation and renewal.** `NativeReferenceBackground.stationary_iff`
 on the connected finite clock admits a common doublet. The bridge uses
 `referenceField referenceDoublet` for this chart and lifts its backward
