@@ -17,6 +17,22 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   clock-only billing excluded by `NeutralRows.clock_only_tie` and `clock_only_excess`.
   Evaluate ν₃ and ν₂ in electron units and determine the gaps and neutral projectors.
 
+  Decomposition (2026-12-18): the kernel is a six-pillar set for the non-reference neutral record.
+  1 Map (drift), 2 Protocol (clock character), 3 Margin (tolerance), 4 Toll (handoff depth n),
+  5 Capacity (share c), 6 Governor (gain bound). Work in pairs: 1+2, then 3+6, then 4+5.
+  1+2 (in progress). The comparison is forced by the neutral record's own persistence, not by the
+  reference's maintenance: its internal clock reading differs from the reference's by −1 (ν₂) and
+  −3 (ν₃), 0 for ν₁ (offsets 0, U, U + clockInternal, commit 3a656811). A clock reading is an
+  advance per tick (the library's use in `MassHop` hop readings and `MassCurrency.energy_events`),
+  so the relative reading is a drift against the parent clock; `PillarNecessity.map_necessary`
+  then forces Map, and the gain bound (`map_gain_covers`, drift ≤ gain × tolerance) sets its size.
+  ν₁ has no drift, hence no Map cost. Protocol: the character is forced, not chosen. One tick
+  advances the clock by one (`Clock.clock_period`), and one period is one turn (one electron time
+  unit, `ClockScale.recordTick_period`), so residue r is r/43 of a turn: the fundamental character.
+  Watch: the drift itself is electron-scale; the mass is the cost of correcting it, so the α^n and
+  share in 4+5 carry the suppression. With drift ∝ |r| and everything else common the ratio is 3,
+  so 3 or 4 must differ between ν₂ and ν₃.
+
   Exclude **reference maintenance alone** as the source of a separate internal clock bill.
   `RegulatoryLabels.restores_iff` covers channel, wire and boundary deviations. The unconditional
   swap restores arbitrary live doublets and exports the displacement (`ClockSites.gauge_stream_repair`,
