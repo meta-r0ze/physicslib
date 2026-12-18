@@ -17,6 +17,15 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   (`hop_readings_reverse`, `rest_packet_iff`, `up_pattern`). The 23 strain excludes
   column three, fixing normal order and ν₁ balance (SCOPE). Mean advance alone
   gives a splitting ratio around 2.7 and does not supply the two frequencies.
+  Scale check (2026-12-18). Read literally, per-tick firing gives each neutral record its hop
+  phase per tick, which is of order the electron's own unit (1/Δ per tick). Measured neutrino masses
+  are about 10⁻⁸ electron units (used as a hint only). So either the link fires but carries no
+  first-order phase (its right end, the sterile channel, is static), or the reading is wrong. If the
+  first-order phase vanishes, the first nonzero neutral energy is second order through the gapped
+  wall states: E8Action `WallSeesaw` (light × heavy = δ², light masses δ²/σᵢ(Y)). Then nondegeneracy
+  and the ordering must be rechecked at second order, and with them reference = ν₁ and the
+  column-one PMNS phase (ParticleTransfer). Next: decide first-order phase versus second order from
+  how a static partner carries phase, then evaluate the seesaw on the neutral link.
 
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
