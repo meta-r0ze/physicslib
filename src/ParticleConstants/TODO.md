@@ -12,6 +12,9 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   comparison); check against `TypedModes.charged_lepton_currency_tension` before working it.
 
 - **Neutrino rows.** Identify the Independent neutral rest reader (SCOPE) outside static gauge comparisons. Derive its price, projectors, ordering and gaps in row units.
+  Flavour needs two outputs (ParticleTransfer, lepton cosine): a nondegenerate neutral spectrum, so
+  the persisting reference is one mass column (`RayPersistence.beats`), and which mass column it is
+  (ν₂ in the PMNS readout). The μ–τ balance itself needs nothing more (SCOPE).
 
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
