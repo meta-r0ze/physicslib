@@ -191,6 +191,29 @@ A full unit-step clock loop requires at least 43. A reciprocal pair of
 integer-depth legs has even total (`reciprocal_depth`). Neither condition
 makes the projected cycle a route.
 
+**Active route.** `NeutralRows.relay_pack` uses the existing companion
+to distinguish the two banks. It can cycle active packets while fixing
+every static endpoint. A bare root collides with a sterile input
+(`relay_needs_tag`). This is a reversible endpoint construction. Its
+intermediate timing and its execution during correction remain unspecified.
+The product of any three scalar edge weights is independent of the starting
+generation (`relay_turn`). Three shifts therefore supply neither a relative
+price nor evidence for three admittance crossings.
+
+**Clock tests.** An operator commuting with the active drift alone is
+diagonal (`drift_commutant`). Adding the companion on the doubled internal
+chart permits just two silent index changes along the directed cycle,
+both from ν₃ to ν₁ (4 → 1 and 6 → 0). The actual shift retains its index
+(`paired_matches`). When the active root includes its spacetime part,
+twice its clock reading plus the internal companion reading has disjoint
+support on ν₃ and ν₁ (`whole_edge_separated`). These are tests of specified
+additive clocks. A driven comparison can exchange phase with its environment.
+
+**Address test.** `no_vector_claim` excludes all twelve shared residual
+vector services for exact matching of a lepton label on either bank.
+The third active vector is already on the booked axis. A claim on an
+off-axis service needs a carrier other than the lepton label itself.
+
 **Assembly.** `NeutralRows.linear_assembly` specializes `SectorMargin.refresh_cost_eq`
 and `RowTemplate.row` at one unit of elapsed time. With allocated capacity A
 in electron units and transmitted fraction C, the provision is C·A·2|r|/43.

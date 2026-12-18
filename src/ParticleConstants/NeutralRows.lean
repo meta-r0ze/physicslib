@@ -1,3 +1,5 @@
+import ParticleAction.Transfer.FirstTransfer
+import ParticleAction.Transfer.ExchangeConventions
 import PersistenceMechanics.LockedChannel
 import ParticleSubstrate.SubstrateSchedule
 import ParticleConstants.SectorMargin
@@ -372,5 +374,124 @@ theorem linear_assembly (g : Fin 3) (A C : ℝ) :
         Real.pi) = C * A * (2 * |(relativeSteps g : ℝ)| / 43) := by
   rw [unheld, SectorMargin.refresh_cost_eq]
   field_simp [Real.pi_ne_zero]
+
+open ParticleAction.CompanionHeavyFlip ParticleAction.Transfer.FirstTransfer
+  ParticleAction.Transfer.ExchangeConventions ParticleAction.ControlledGluedRegister
+
+/-- Route the active bank using the companion already carried by the packet.
+Probe the three class positions on the input. Only the selected shift is
+applied. This is a possible endpoint map, with no time or price assigned. -/
+def activeRelay (p : ParticleAction.CompanionHeavyFlip.State) :=
+  if ready true p || ready true (shiftBoth p) || ready true (shiftBoth (shiftBoth p))
+  then shiftBoth p else p
+
+/-- In the placed chart the active route takes 1 → 0 → 2 → 1. Every
+static packet, including every sterile packet, is fixed. The companion
+moves with the active packet and both signed indices survive. -/
+theorem relay_pack (g : Fin 3) (c : Channels) (a k : Fin 8) :
+    activeRelay (pack (indexTransport g) c a k) =
+    pack (indexTransport (if active c then g-1 else g)) c a k := by
+  have test : ∀ i : Fin 3, ∀ b : Bool,
+      ((i = 0 ∧ b = true) ∨ (i-1 = 0 ∧ b = true)) ∨
+        (i-1-1 = 0 ∧ b = true) ↔ b = true := by decide
+  have step : ∀ i : Fin 3, indexTransport i - 1 = indexTransport (i-1) := by decide
+  simp only [activeRelay, shift_pack, Bool.or_eq_true, ready_pack, test]
+  cases active c <;> simp [step]
+
+/-- At the third active endpoint the bare glued root with amplitude
+index zero is also a sterile root in the clock chart. No function of
+that root alone can realize the route while respecting the lock. -/
+theorem relay_needs_tag (F : E8Action.GluedRegister.Wt × E8Action.GluedRegister.Wt →
+    E8Action.GluedRegister.Wt × E8Action.GluedRegister.Wt)
+    (hs : F (encode (indexTransport 0) (leptonR 0) 0) =
+      encode (indexTransport 0) (leptonR 0) 0) :
+    F (encode (indexTransport 2) (leptonL 0) 0) ≠ encode (indexTransport 1) (leptonL 0) 0 := by
+  have h : encode (indexTransport 2) (leptonL 0) 0 =
+      encode (indexTransport 0) (leptonR 0) 0 := by decide +kernel
+  rw [h, hs]
+  decide +kernel
+
+/-- A complete turn restores the packet. Even arbitrary complex scalar
+transmissions per directed edge have the same product at every starting
+point. The relay cannot by itself select a generation-dependent full-turn
+price. It does not force a particular transmission on any edge. -/
+theorem relay_turn (g : Fin 3) (a k : Fin 8) (w : Fin 3 → ℂ) :
+    let p := pack (indexTransport g) (leptonL 0) a k
+    activeRelay (activeRelay (activeRelay p)) = p ∧
+      w g * w (g-1) * w (g-1-1) = w 1 * w 0 * w 2 := by
+  constructor
+  · have h : ∀ i : Fin 3, i-1-1-1 = i := by decide
+    simp only [relay_pack, show active (leptonL 0) = true from rfl, ↓reduceIte, h]
+  · fin_cases g
+    · change w 0 * w 2 * w 1 = _
+      ring
+    · rfl
+    · change w 2 * w 1 * w 0 = _
+      ring
+
+/-- Exact matching of the internal lepton coordinate never claims a
+residual vector address. In particular the third active coordinate is
+the base sterile vector. The class-zero residuals counted by residual_reach
+are off-axis. Using them would require a different carrier of the metadata. -/
+theorem no_vector_claim {o : Choice} (C : VectorChart o) (s : Fin 2)
+    (v : E8Constants.CarrierRepresentation.V) (hv : C.key (s,v) ∈ remaining C.axisBooking)
+    (g : Fin 3) (b : Bool) (t : Fin 2) :
+    E8Action.CarrierEvents.vector v ≠ channelCoordGen g (if b then leptonL t else leptonR t) := by
+  have axis : ∀ u : E8Constants.CarrierRepresentation.V, ∀ i : Fin 3, ∀ a : Bool,
+      ∀ j : Fin 2, E8Action.CarrierEvents.vector u =
+        channelCoordGen i (if a then leptonL j else leptonR j) →
+        E8Constants.CarrierRepresentation.onLepton u = true := by decide +kernel
+  intro h
+  exact (Finset.mem_sdiff.mp hv).2 ((C.booked s v).mpr (axis v g b t h))
+
+/-- If the relay must commute with the per-tick internal drift on
+the three active modes, its matrix is diagonal. Any generation transfer
+therefore needs a clock difference carried elsewhere or a time-dependent
+operation. This condition is stronger than whole-packet clock closure. -/
+theorem drift_commutant (M : Matrix (Fin 3) (Fin 3) ℂ)
+    (h : Commute M (Matrix.diagonal fun i => ZMod.stdAddChar
+      (relativeSteps i : ZMod 43))) (i j : Fin 3) (hne : i ≠ j) : M i j = 0 := by
+  have sep : ∀ a b : Fin 3, a ≠ b →
+      (relativeSteps a : ZMod 43) ≠ (relativeSteps b : ZMod 43) := by
+    decide +kernel
+  have he := congrArg (fun A : Matrix (Fin 3) (Fin 3) ℂ => A i j) h.eq
+  simp only [Matrix.mul_diagonal, Matrix.diagonal_mul] at he
+  by_contra hx
+  rw [mul_comm _ (M i j)] at he
+  exact sep j i hne.symm (ZMod.injective_stdAddChar (mul_left_cancel₀ hx he))
+
+open ParticleAction.ChannelPlacement
+
+/-- Read the retained companion on the same doubled internal chart as
+the active label. The address is the second component of pack. -/
+def companionReading (g : Fin 3) (k : Fin 8) : ZMod 43 :=
+  clockReading (sector1Embed (d4FromEps
+    (frame (wallClass (indexTransport g) false) k)))
+
+/-- Only two directed index pairs can balance an internal shift.
+Neither retains the signed index as relay_pack does. -/
+theorem paired_matches : ∀ (g : Fin 3) (k l : Fin 8),
+    (clockReading (channelE8Gen g (leptonL 0)) + companionReading g k =
+     clockReading (channelE8Gen (g-1) (leptonL 0)) + companionReading (g-1) l ↔
+     g = 2 ∧ ((k = 4 ∧ l = 1) ∨ (k = 6 ∧ l = 0))) := by
+  decide +kernel
+
+/-- Include arbitrary spacetime parts of the active root. At the
+third-to-reference edge even the two internal matches disappear.
+Use twice the root reading because the companion uses doubled coordinates.
+This excludes a silent edge for this additive readout, without assuming
+that a correction must be silent. -/
+theorem whole_edge_separated :
+    ∀ p ∈ packets 2 (leptonL 0), ∀ q ∈ packets 1 (leptonL 0), ∀ k l : Fin 8,
+      2 * clockReading p + companionReading 2 k ≠
+      2 * clockReading q + companionReading 1 l := by
+  have hp : ∀ p ∈ packets 2 (leptonL 0), clockReading p ∈ ([-3,-4] : List (ZMod 43)) := by
+    decide +kernel
+  have hq : ∀ q ∈ packets 1 (leptonL 0), clockReading q ∈ ([-3,-2,-1] : List (ZMod 43)) := by
+    decide +kernel
+  have sep : ∀ x ∈ ([-3,-4] : List (ZMod 43)), ∀ y ∈ ([-3,-2,-1] : List (ZMod 43)),
+      ∀ k l : Fin 8, 2*x + companionReading 2 k ≠ 2*y + companionReading 1 l := by
+    decide +kernel
+  exact fun p h q j => sep _ (hp p h) _ (hq q j)
 
 end ParticleConstants.NeutralRows

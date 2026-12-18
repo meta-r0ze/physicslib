@@ -13,14 +13,15 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
 
 - **Neutrino rows.** Resolve the two inputs to the Neutral rest comparison kernel
   ([Neutral record](OVERVIEW.md#neutral-record), SCOPE).
-  - **Cν active relay.** Find the local update that transmits the correction while
-    preserving the sterile lock. Identify compulsory through events and establish
-    whether their count is common. Exclude the projected three-link cycle as a
-    transmission route (`NeutralRows.locked_cycle`).
+  - **Cν active relay.** Identify what supplies or takes the clock difference during
+    correction and which passes are compulsory. The tagged shift (`relay_pack`)
+    preserves static endpoints but cannot be a silent full cycle on either tested
+    clock (`paired_matches`, `whole_edge_separated`).
   - **Aν residual allocation.** Map charged occupancy and neutral correction requests
-    to the same service addresses. Determine ownership of the twelve common services,
+    to the same service addresses. Identify the carrier that requests a service,
     any distinct claim from carrying a record without a right reader, and the capacity
-    per claim in electron units. Class access alone is symmetric (`residual_reach`).
+    per claim in electron units. Exact lepton labels cannot use the
+    twelve common off-axis addresses (`no_vector_claim`).
   - Apply `linear_assembly` to the resulting prices. Determine the neutral gaps and
     projectors. Keep read flags separate from linear correction costs.
 
