@@ -1,3 +1,6 @@
+import PersistenceMechanics.LockedChannel
+import ParticleSubstrate.SubstrateSchedule
+import ParticleConstants.SectorMargin
 import E8Substrate.Clock
 import E8Substrate.ClockScale
 import PersistenceMechanics.PillarNecessity
@@ -298,5 +301,76 @@ theorem reciprocal_depth (a b : ℕ)
   obtain ⟨hp, hl⟩ := E8Substrate.causalCoupling_bounds
   have e := (pow_right_strictAnti₀ hp hl).injective h
   exact ⟨e, ⟨b, by rw [e]⟩⟩
+
+/-- The cycle closes in projected coordinates. At each junction the two
+channel labels are distinct, so this equality supplies no carrier update. -/
+theorem internal_cycle :
+    channelE8Gen 1 (leptonR 0) = channelE8Gen 0 (leptonL 0) ∧
+    channelE8Gen 0 (leptonR 0) = channelE8Gen 2 (leptonL 0) ∧
+    channelE8Gen 2 (leptonR 0) = channelE8Gen 1 (leptonL 0) ∧
+    leptonR 0 ≠ leptonL 0 ∧
+    (clockReading (channelE8Gen 1 (leptonR 0)) - clockReading (channelE8Gen 1 (leptonL 0)),
+     clockReading (channelE8Gen 0 (leptonR 0)) - clockReading (channelE8Gen 0 (leptonL 0)),
+     clockReading (channelE8Gen 2 (leptonR 0)) - clockReading (channelE8Gen 2 (leptonL 0))) =
+      (-1, -2, 3) := by
+  decide +kernel
+
+/-- Even granting free relabelling at all three junctions, the literal
+three-link path through the locked partner has zero amplitude. This
+excludes reading it as three open admittance layers. A separate active
+relay would need its own update and compulsory crossings. -/
+theorem locked_cycle (U : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ)
+    (hu : ∀ g, (U g)ᴴ * U g = 1)
+    (hl : ∀ g, ∀ ψ : Fin 2 → ℂ, (U g *ᵥ ψ) 1 = ψ 1) :
+    U 1 1 0 * U 0 1 0 * U 2 1 0 = 0 ∧
+    0 < E8Constants.DepthEvents.crossProb E8Substrate.causalCoupling 3 := by
+  rw [(PersistenceMechanics.LockedChannel.locked_channel_decouples
+    (U 1) (hu 1) (hl 1)).2, zero_mul, zero_mul, E8Constants.DepthEvents.required_handoffs]
+  exact ⟨rfl, pow_pos E8Substrate.causalCoupling_bounds.1 _⟩
+
+/-- Apply the charged long-branch test to sign zero. The clock record
+has neither a closing option on every packet nor universal carry. The
+third has universal carry geometrically. A charged hold would additionally
+require an occupied interface (MassHop.neutrino_unread_by_all). -/
+theorem neutral_long_pattern :
+    (longPattern 0 (leptonL 0) (leptonR 0)).Perm [3,3,3,3,4,4,4,4] ∧
+    (longPattern 2 (leptonL 0) (leptonR 0)).Perm [4,4,4,4,4,4,4,4] := by
+  decide +kernel
+
+open ParticleSubstrate.SubstrateSchedule
+
+/-- Under one sector per non-reference pair, count the services accessible
+by class before any charged bookings. Each pair excludes one nonzero class.
+The common twelve are a single pool. Adding both twenties double counts it. -/
+theorem residual_reach {o : Choice} (C : VectorChart o)
+    (hs : o = ![1, 2] ∨ o = ![2, 1]) :
+    ((remaining C.axisBooking).filter fun x => serviceClass o x ≠ 2).card = 20 ∧
+    ((remaining C.axisBooking).filter fun x => serviceClass o x ≠ 1).card = 20 ∧
+    ((remaining C.axisBooking).filter fun x => serviceClass o x = 0).card = 12 := by
+  have count (P : Fin 3 → Prop) [DecidablePred P] (h : P 0) :
+      ((remaining C.axisBooking).filter fun x => P (serviceClass o x)).card =
+      (Finset.univ.filter fun x => P (serviceClass o x)).card - 4 := by
+    have sub : C.axisBooking ⊆ Finset.univ.filter fun x => P (serviceClass o x) := by
+      intro x hx
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (C.witness.1 x hx).symm ▸ h⟩
+    have eq : (remaining C.axisBooking).filter (fun x => P (serviceClass o x)) =
+        (Finset.univ.filter fun x => P (serviceClass o x)) \ C.axisBooking := by
+      ext x
+      simp [remaining, and_comm]
+    rw [eq, Finset.card_sdiff_of_subset sub, C.axis_card, E8Substrate.E8Values.D_eq]
+  rw [count (fun i => i ≠ 2) (by decide), count (fun i => i ≠ 1) (by decide),
+    count (fun i => i = 0) rfl]
+  rcases hs with rfl | rfl <;> decide +kernel
+
+/-- Conditional assembly at one unit of elapsed time. A is the allocated
+capacity in electron units before attenuation, C its transmitted fraction.
+The principal tolerance is π radians. No claim allocation or route is
+selected by this identity. -/
+theorem linear_assembly (g : Fin 3) (A C : ℝ) :
+    RowTemplate.row ⟨0,false,false,false,0,0⟩
+      (SectorMargin.refreshCost 1 (C * A) (2 * Real.pi * |(relativeSteps g : ℝ)| / 43)
+        Real.pi) = C * A * (2 * |(relativeSteps g : ℝ)| / 43) := by
+  rw [unheld, SectorMargin.refresh_cost_eq]
+  field_simp [Real.pi_ne_zero]
 
 end ParticleConstants.NeutralRows

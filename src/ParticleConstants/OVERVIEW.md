@@ -158,6 +158,45 @@ The meanings of 2: dim S^2 (reference credit), chi(S^2)
 tau area), chi(S^0) (tier-2 slice ends, a retired A-side candidate).
 
 
+## Neutral record
+
+The three PM-3 rules separate the questions of allocation, retained information
+and transmission. The charged readers fail at the locked singlet
+(`MassHop.neutrino_unread_by_all`). The following tests use the active record.
+
+| Rule | Result for ν₂ and ν₃ | Status |
+| --- | --- | --- |
+| Aν Capacity Partitioning | One sector on each non-reference pair gives 28 services after reference booking. Each pair reaches 8 exclusive and 12 common services (`NeutralRows.residual_reach`). | The charged occupation of those addresses and the neutral claims are open. |
+| Bν Reversible Encoding | The active offset is −1 or −3 steps. With one turn per period and principal tolerance π, the optimal linear correction gains are 2/43 and 6/43 (`relative_steps`, `clock_character`, `SectorMargin.cheapest_record`). | Conditional on retaining that internal phase and using the rest tolerance. The reference has zero drift. |
+| Cν Impedance Matching | The projected endpoints cycle with readings −1, −2, +3. The literal product of locked transfers vanishes (`internal_cycle`, `locked_cycle`). | No positive depth law follows. |
+
+**Capacity.** `neutral_long_pattern` uses the same test as `MassHop.lepton_pattern`.
+Four ν₂ packets have three long branches and four have four. Every ν₃ packet
+has four. The charged muon has a closing option on every packet. That switch
+fails for ν₂. The ν₃ pattern resembles tau, but the charged carried hold and
+legs pay for an interface absent here. `third_visits` counts coordinated
+attempts. None of these counts assigns an address. Under exchange symmetry
+a full equal split of the twelve common services would give 14 each before
+charged use. `CapacityPartitioning.symmetric_share` requires interchangeable
+claims, and `Service.cycle_balance` requires a demand schedule. Neither selects
+the requests. PM-3 §6 subtracts boundary storage and gauge load for gravity.
+Its residual is specific to that workload.
+
+**Transmission.** A repeated internal coordinate changes its channel label at
+each junction. Even free relabelling cannot pass amplitude through the locked
+link. The maintenance swap reflects the incoming record
+(`OpenReferenceFlow.exchange_reflects`). For an independent relay,
+`DepthEvents.required_handoffs` prices compulsory crossings once counted.
+A full unit-step clock loop requires at least 43. A reciprocal pair of
+integer-depth legs has even total (`reciprocal_depth`). Neither condition
+makes the projected cycle a route.
+
+**Assembly.** `NeutralRows.linear_assembly` specializes `SectorMargin.refresh_cost_eq`
+and `RowTemplate.row` at one unit of elapsed time. With allocated capacity A
+in electron units and transmitted fraction C, the provision is C·A·2|r|/43.
+For common positive C the ratio is 3 A₃/A₂. This leaves two inputs in SCOPE,
+the active relay and the residual allocation. No neutral masses are exported.
+
 ## Source and record rules
 
 Use `Values` for public Tier Ladder exports. ParticleAction `Values` retains catalogue
@@ -237,21 +276,10 @@ bill exceeds the ν₃ bill by exactly four tick-zero charges
 for a heavier ν₃. This argument leaves comparisons of packet content or
 a separately derived unequal occupation law open.
 
-**One missing law.** The neutral rest comparison kernel (SCOPE) must give
-the local flagged registrations and their capacity in electron units from
-the packet and maintained reference. For a phase θ with share c reaching
-the comparison via n required independent handoffs, `comparison_bill`
-gives c αⁿ(1−cos θ)/2 using `CommonResponse.gauge_case` and
-`HandoffAdmittance.attenuation_from_admittance`. This is a bill for a
-specified comparison. A row needs the compulsory bill per unit period.
-The node law fixes transmission at a given depth. It does not turn return
-ticks into layers. A closed clock loop at one handoff per tick would need
-at least 43 (`DepthEvents.closed_loop_handoffs`). No such loop is required
-here. Four branches are coordinated attempts and 23 regulatory labels
-are restoration coordinates. Neither supplies a sharing rule. No prices
-for ν₂ or ν₃, or splitting ratio, follow yet. The reference assignment
-is retained as the normal-order reading, without deriving a split from
-the locked link.
+**Read versus correction.** `comparison_bill` prices a specified flag read
+at supplied depth and share. The linear correction price is in
+[Neutral record](#neutral-record). The return test above concerns possible
+visits only. It assigns no charge or saving to a closing branch.
 
 **The occupied Dirac channel has three zeros.** For a free link on the
 independent packet payload, charge conservation is the commutator in
