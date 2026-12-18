@@ -48,6 +48,7 @@ theorem column_update (U V : Matrix ι ι ℂ) (j : ι) :
   unfold columnRays
   rw [h, density_update]
 
+omit [DecidableEq ι] in
 theorem column_lumpable (U : Matrix ι ι ℂ) :
     Lumpable (fun V => U*V) columnRays := by
   intro V W h

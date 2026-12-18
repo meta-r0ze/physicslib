@@ -352,7 +352,6 @@ theorem least_unique_clock : IsLeast {Δ : ℕ | 32 ≤ Δ ∧ UniqueClock (-(Δ
   refine ⟨⟨by norm_num, by simpa using (clock_unique_iff (-43) (by norm_num) (by norm_num)).mpr rfl⟩, ?_⟩
   rintro Δ ⟨h32, hU⟩
   by_contra hlt
-  push_neg at hlt
   have h := (clock_unique_iff (-(Δ : ℤ)) (by omega) (by omega)).mp hU
   omega
 
