@@ -29,6 +29,19 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   saturation or a mass law. Reference repair alone does not select the internal reading
   (`ClockSites.gauge_stream_repair`), and elapsed time alone does not fix winding.
   Leave handoff depth and share to 4+5.
+  System zoom-out (assembly). In `RowTemplate.row` every term except the Protocol savings is read
+  at the interface (right partner): provision and Margin(P) (A-side ladder), reference credit,
+  Toll legs, carried legs and the Governor suppression (owned boundary, open hops). With νR locked
+  (`LockedChannel`, `neutrino_link_unread`) those terms have no neutral counterpart, and the row has
+  no Map term (the electron reads its phase without a second Map charge). So the neutral mass is
+  not the charged template with new switches; it is the cost of the Map correction alone.
+  3+6 collapse. The model caps map gain at one (`PillarNecessity.Model.mapGain_le_one`), so
+  `drift_le_gain_bound` gives tolerance ≥ drift = |r|/43. Economy keeps the least held tolerance
+  (CoefficientPremises "MinimalHeld"), so tolerance = |r|/43 with full correction every tick.
+  Governor bounds feedback, not the bill, and drops out. What remains is 4+5: the per-tick
+  comparison bill c α^n (1 − cos θ)/2 at θ = 2π|r|/43 (`comparison_bill`). With c and n common,
+  m₃/m₂ = sin²(3π/43)/sin²(π/43) ≈ 8.87 (a linear cost would give 3). So the open content is
+  exactly c and n per generation.
 
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
