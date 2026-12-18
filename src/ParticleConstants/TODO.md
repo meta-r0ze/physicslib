@@ -15,6 +15,19 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   Flavour needs two outputs (ParticleTransfer, lepton cosine): a nondegenerate neutral spectrum, so
   the persisting reference is one mass column (`RayPersistence.beats`), and which mass column it is
   (ν₂ in the PMNS readout). The μ–τ balance itself needs nothing more (SCOPE).
+  Substrate check (2026-12-17). `MassHop.neutrino_unread_by_all` says no reader gives the neutrino
+  a row; that is about price, not phase. The open question is whether the neutrino link νL → νR
+  fires per tick although νR is the unmoved sterile channel. If it fires, the per-key phase data
+  are already proved: the sign-0 hop readings are the negatives of the charged ones
+  (`hop_readings_reverse`), the reference key keeps a rest packet (`rest_packet_iff`, every sign),
+  and the long patterns are the up pattern (`up_pattern`), ordered reference < clock < third. Then
+  the spectrum is nondegenerate and the reference is the lightest neutral. Column 3 cannot be the
+  balanced one (it would need sin²θ23 = 1/2, excluded by the 23 strain), and in the inverted ordering
+  the lightest state is ν₃, so this reading forces normal ordering, reference = ν₁ and
+  cos δ = +0.330 (δ ≈ 289° on the negative-sine branch); reference = ν₂ gives δ ≈ 222°. If the link
+  does not fire, all three neutral phases agree and no oscillation occurs. Mean advance alone
+  (1/2, 1, 3/2) is not the frequency: it gives Δm²31/Δm²21 ≈ 2.7. Decide the firing question from
+  PM (Toll, the sterile channel's role) before building a reader.
 
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
