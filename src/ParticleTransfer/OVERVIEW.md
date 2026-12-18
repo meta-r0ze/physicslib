@@ -210,8 +210,8 @@ Moving π·q from one row to the other gives (1+π/21)/2 exactly (`conducted_off
 the reference's own cycle, so the reference owns the path (`BoundaryHolonomyOwnsPath`). Its
 record couples only to its own wall, where μ sits. So μ gains.
 
-The reference neutral is massless: its toll is the reference record's, while the other two
-isolated neutral records must pay one (ParticleConstants, Neutrino rows). So it is the lightest
+The reference neutral is massless: the reference is repaired exactly every refresh, so it gains
+no phase, while the other two neutral states are outside that repair (ParticleConstants, Neutrino rows). So it is the lightest
 state; column three is excluded, so the ordering is normal and it is ν₁. Its μ–τ balance fixes the cosine by
 `ReferenceFlavor.column1_difference`. At the exact geometric index the resulting
 cos δ ≈ 0.329509, sin δ ≈ −0.944152, δ ≈ 289.239° and J ≈ −0.031356.
