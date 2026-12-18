@@ -61,16 +61,6 @@ namespace ParticleAction.TierLedger
 open ParticleAction.ProtocolInventory
 open ParticleAction.ProtocolDynamics
 
-/-- Provenance status for a tier row. -/
-inductive Provenance
-  | e8
-  | comparison
-  | partialE8
-  | blocked
-  | notModeled
-  | stable
-  deriving DecidableEq, Repr
-
 def t0 : Tier := ⟨0, by decide⟩
 def t1 : Tier := ⟨1, by decide⟩
 def t2 : Tier := ⟨2, by decide⟩
@@ -107,25 +97,6 @@ abbrev WireTierAssignment := BaseProtocol → Fin 3 → Tier
 is inferred from the order of the declared ledger. -/
 def wireTier (identify : WireTierAssignment) (protocol : BaseProtocol) (address : Fin 3) : Tier :=
   identify protocol address
-
-/-- These rows certify the arithmetic of the declared ledger. Physical
-identification with a wire mode remains a premise. -/
-def massProvenance : State → Provenance
-  | (.neutrino, _) => Provenance.blocked
-  | (protocol, t) =>
-      if t ∈ tiersFor protocol then Provenance.partialE8 else Provenance.notModeled
-
-/-- Decay provenance of a protocol state. -/
-def decayProvenance : State → Provenance
-  | (.up, t) => if t.val = 3 then Provenance.blocked else Provenance.notModeled
-  | (.down, _) => Provenance.notModeled
-  | (.electron, t) =>
-      if t.val = 0 then Provenance.stable
-      else if t.val = 1 then Provenance.e8
-      else if t.val = 2 then Provenance.partialE8
-      else Provenance.notModeled
-  | (.neutrino, _) => Provenance.blocked
-
 
 end ParticleAction.TierLedger
 
