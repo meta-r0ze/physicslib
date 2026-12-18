@@ -5,7 +5,7 @@ import E8Action.FlavorEvolution
 /-!
 # What a persistent reference leaves available to a selection law
 
-A unitary rotation of the two columns complementary to column 1 keeps that
+A unitary rotation of the two columns complementary to the first column (index 0) keeps that
 reference exactly fixed, while allowing different positive Hermitian links
 with the same supplied spectrum. This applies to the actual proposed PMNS
 reference column as well as to arbitrary unitary bases. The links are realized
@@ -43,10 +43,10 @@ open Matrix E8Action
 open scoped ComplexOrder
 abbrev M := Matrix (Fin 3) (Fin 3) ℂ
 
-/-- Rotates only the complement of the reference slot, here column 1. -/
-def turn (c s : ℝ) : M := !![(c:ℂ), 0, s; 0, 1, 0; -(s:ℂ), 0, c]
+/-- Rotates only the complement of the reference slot, here the first column (index 0). -/
+def turn (c s : ℝ) : M := !![1, 0, 0; 0, (c:ℂ), s; 0, -(s:ℂ), c]
 def basis (U : M) (c s : ℝ) : M := U * turn c s
-def reference (U : M) : Fin 3 → ℂ := fun i => U i 1
+def reference (U : M) : Fin 3 → ℂ := fun i => U i 0
 
 theorem turn_unitary (c s : ℝ) (h : c^2+s^2=1) : turn c s * (turn c s)ᴴ = 1 := by
   have hh : (c:ℂ)^2+(s:ℂ)^2=1 := by exact_mod_cast h
@@ -64,35 +64,35 @@ theorem reference_fixed (U : M) (c s : ℝ) : reference (basis U c s) = referenc
   ext i
   simp [reference, basis, turn, Matrix.mul_apply, Fin.sum_univ_three]
 
-theorem reference_column (U : M) : U *ᵥ (Pi.single 1 1) = reference U := by
+theorem reference_column (U : M) : U *ᵥ (Pi.single 0 1) = reference U := by
   ext i
   simp [reference, Matrix.mulVec, dotProduct, Pi.single_apply]
 
 theorem column_formula (U : M) (c s : ℝ) (i : Fin 3) :
-    basis U c s i 0 = (c:ℂ)*U i 0 - (s:ℂ)*U i 2 ∧
-      basis U c s i 2 = (s:ℂ)*U i 0 + (c:ℂ)*U i 2 := by
+    basis U c s i 1 = (c:ℂ)*U i 1 - (s:ℂ)*U i 2 ∧
+      basis U c s i 2 = (s:ℂ)*U i 1 + (c:ℂ)*U i 2 := by
   simp [basis, turn, Matrix.mul_apply, Fin.sum_univ_three]
   constructor <;> ring
 
 theorem reference_eigenstate (U : M) (hu : U * Uᴴ = 1) (c s : ℝ)
     (h : c^2+s^2=1) (m : Fin 3 → ℝ) :
-    E8Action.FlavorEvolution.hamiltonian (basis U c s) m *ᵥ reference U = (m 1:ℂ) • reference U := by
-  have he := MassMixing.eigenvector (basis U c s) m (basis_unitary U hu c s h) 1
+    E8Action.FlavorEvolution.hamiltonian (basis U c s) m *ᵥ reference U = (m 0:ℂ) • reference U := by
+  have he := MassMixing.eigenvector (basis U c s) m (basis_unitary U hu c s h) 0
   simpa only [reference_column, reference_fixed] using he
 
 theorem reference_propagation (U : M) (hu : U * Uᴴ = 1) (c s : ℝ)
     (h : c^2+s^2=1) (energy : Fin 3 → ℝ) (t : ℝ) :
     E8Action.FlavorEvolution.evolution (basis U c s) energy t *ᵥ reference U =
-      Complex.exp (((-t*energy 1:ℝ):ℂ)*Complex.I) • reference U := by
-  have hv : reference U = basis U c s *ᵥ (Pi.single 1 1) := by
+      Complex.exp (((-t*energy 0:ℝ):ℂ)*Complex.I) • reference U := by
+  have hv : reference U = basis U c s *ᵥ (Pi.single 0 1) := by
     rw [reference_column, reference_fixed]
   rw [hv, E8Action.FlavorEvolution.evolution, mulVec_mulVec]
   have hu' := mul_eq_one_comm.mp (basis_unitary U hu c s h)
   rw [Matrix.mul_assoc, hu', Matrix.mul_one, ← mulVec_mulVec]
-  have hd : LinkExpansion.phaseDiag energy (-t) *ᵥ (Pi.single 1 1) =
-      Complex.exp (((-t*energy 1:ℝ):ℂ)*Complex.I) • (Pi.single 1 1 : Fin 3 → ℂ) := by
+  have hd : LinkExpansion.phaseDiag energy (-t) *ᵥ (Pi.single 0 1) =
+      Complex.exp (((-t*energy 0:ℝ):ℂ)*Complex.I) • (Pi.single 0 1 : Fin 3 → ℂ) := by
     ext i
-    by_cases hi : i=1
+    by_cases hi : i=0
     · subst i; simp [LinkExpansion.phaseDiag, mulVec_diagonal]
     · simp [LinkExpansion.phaseDiag, mulVec_diagonal, hi]
   rw [hd, mulVec_smul]
@@ -108,8 +108,8 @@ theorem positive_fixed_spectrum (U : M) (hu : U * Uᴴ = 1) (c s : ℝ)
 
 /-- The proposed reference's balance rule survives every such rotation. -/
 theorem pmns_balance (c s : ℝ) :
-    Complex.normSq (basis PMNS.matrix c s 1 1) =
-      Complex.normSq (basis PMNS.matrix c s 2 1) := by
+    Complex.normSq (basis PMNS.matrix c s 1 0) =
+      Complex.normSq (basis PMNS.matrix c s 2 0) := by
   have hh := reference_fixed PMNS.matrix c s
   change Complex.normSq (reference (basis PMNS.matrix c s) 1) =
     Complex.normSq (reference (basis PMNS.matrix c s) 2)
@@ -134,8 +134,8 @@ theorem reference_transition_cost (U : M) (hu : U * Uᴴ=1) (c s : ℝ)
 
 /-- Relative to the original basis, the changed link has a genuine off-diagonal entry. -/
 theorem link_entry (U : M) (hu : U * Uᴴ=1) (c s : ℝ) (m : Fin 3 → ℝ) :
-    (Uᴴ * E8Action.FlavorEvolution.hamiltonian (basis U c s) m * U) 0 2 =
-      ((c*s*(m 2-m 0):ℝ):ℂ) := by
+    (Uᴴ * E8Action.FlavorEvolution.hamiltonian (basis U c s) m * U) 1 2 =
+      ((c*s*(m 2-m 1):ℝ):ℂ) := by
   have hu' := mul_eq_one_comm.mp hu
   have he : Uᴴ * E8Action.FlavorEvolution.hamiltonian (basis U c s) m * U =
       turn c s * E8Action.LinkExpansion.genDiag m * (turn c s)ᴴ := by
@@ -147,7 +147,7 @@ theorem link_entry (U : M) (hu : U * Uᴴ=1) (c s : ℝ) (m : Fin 3 → ℝ) :
   ring
 
 theorem different_link (U : M) (hu : U * Uᴴ=1) (c s : ℝ)
-    (hc : c ≠ 0) (hs : s ≠ 0) (m : Fin 3 → ℝ) (hm : m 0 ≠ m 2) :
+    (hc : c ≠ 0) (hs : s ≠ 0) (m : Fin 3 → ℝ) (hm : m 1 ≠ m 2) :
     E8Action.FlavorEvolution.hamiltonian (basis U c s) m ≠ E8Action.FlavorEvolution.hamiltonian U m := by
   intro he
   have hh := link_entry U hu c s m
@@ -155,13 +155,13 @@ theorem different_link (U : M) (hu : U * Uᴴ=1) (c s : ℝ)
   have hdiag : Uᴴ * E8Action.FlavorEvolution.hamiltonian U m * U = E8Action.LinkExpansion.genDiag m := by
     simp [E8Action.FlavorEvolution.hamiltonian,E8Action.LinkExpansion.genDiag, Matrix.mul_assoc, ← Matrix.mul_assoc Uᴴ U, mul_eq_one_comm.mp hu]
   rw [hdiag] at hh
-  have hn : c*s*(m 2-m 0) ≠ 0 := mul_ne_zero (mul_ne_zero hc hs) (sub_ne_zero.mpr (Ne.symm hm))
-  have hz : ((c*s*(m 2-m 0):ℝ):ℂ) = 0 := by
+  have hn : c*s*(m 2-m 1) ≠ 0 := mul_ne_zero (mul_ne_zero hc hs) (sub_ne_zero.mpr (Ne.symm hm))
+  have hz : ((c*s*(m 2-m 1):ℝ):ℂ) = 0 := by
     simpa [E8Action.LinkExpansion.genDiag] using hh.symm
   exact hn (Complex.ofReal_eq_zero.mp hz)
 
 /-- This witness mixes two split modes; it is not merely a column phase or relabeling. -/
-theorem rational_alternative (U : M) (hu : U * Uᴴ=1) (m : Fin 3 → ℝ) (hm : m 0 ≠ m 2) :
+theorem rational_alternative (U : M) (hu : U * Uᴴ=1) (m : Fin 3 → ℝ) (hm : m 1 ≠ m 2) :
     basis U (3/5) (4/5) * (basis U (3/5) (4/5))ᴴ = 1 ∧
     reference (basis U (3/5) (4/5)) = reference U ∧
     E8Action.FlavorEvolution.hamiltonian (basis U (3/5) (4/5)) m ≠ E8Action.FlavorEvolution.hamiltonian U m :=

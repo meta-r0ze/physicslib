@@ -29,8 +29,8 @@ its wall (`legA`: `u` on one wall, `ū` on the other, moduli free):
   `GenerationBreaking` has flux equal to its conjugate, a real flux, and conserves CP.
 
 So: CP violation needs the incidence orientation, i.e. the `Z₂` broken by which wall is which;
-its **sign** is the wall-naming convention (the `sin δ` branch the library calls a
-substrate-orientation input, `ReferenceFlavor.column2_difference_conj`), and its **size** is
+its **sign** is the wall-naming convention (the lepton adjoint reverses J,
+`FlavorCurrent.lepton_readout_reverses`, while `ReferenceFlavor.column1_difference_conj` preserves balance), and its **size** is
 `6θ` for a wall-side leg phase `θ` (flux real iff `θ ∈ (π/6)ℤ`). No substrate input fixing `θ`
 is in the library.
 

@@ -129,9 +129,9 @@ theorem PMNS.jarlskog_nonpos : CKM.jarlskog PMNS.matrix ≤ 0 := by
 positive, so `jarlskog PMNS.matrix ≤ 0 ↔ sin δ ≤ 0`. The Jarlskog therefore carries
 no information beyond the choice of `PMNS.delta`'s branch: `jarlskog_nonpos` is
 `sign(sin δ)` in disguise, not independent evidence for the sign. With
-`ReferenceFlavor.column2_difference_conj` (the balance fixes `cos δ` only), the
-`sin δ` branch is a substrate-orientation input, not a consequence of the reference
-sum rule. -/
+`ReferenceFlavor.column1_difference_conj` (the balance fixes `cos δ` only), the
+branch follows from the adjoint readout (`FlavorCurrent.lepton_readout_reverses`)
+given the quark orientation. -/
 theorem PMNS.jarlskog_sign_iff_branch :
     CKM.jarlskog PMNS.matrix ≤ 0 ↔ Real.sin PMNS.delta ≤ 0 := by
   rw [PMNS.jarlskog]

@@ -17,7 +17,7 @@ by transfer and route. The Flavor readout (CKM, PMNS) and its conventions come l
 
 Everything else the library exports is exact algebra on these seven (`CKM.ckm`, `Wolfenstein`,
 `WolfensteinBar`, `TriangleAngles`, `TriangleGamma`; the PMNS phase uses the sum rule in
-`ReferenceFlavor` and a supplied branch). An exported value has the worst status of the rows it reads.
+`ReferenceFlavor` with ν₁ balance and the adjoint sign). An exported value has the worst status of the rows it reads.
 
 ## The channel: all nine transfers
 
@@ -32,16 +32,8 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 - **12.** Moved to Named premises (whole-jump conductance).
 - **23.** Reduced to cited readings (SCOPE, Lepton 23: `conducted_offset`, `atmospheric_wall`). Audit one step:
   the conducted share is held on the owner's wall.
-- **Phase.** Establish selective column-two balance (the lepton cosine). Rows μ, τ are derived
-  (`reference_exchange_mu_tau`). Blocked on ParticleConstants "Neutrino rows".
-  Invariance needs no cost: the reference carries only its axis and the neutral endpoint has no
-  gauge response (SCOPE). ParticleConstants (TODO, "Neutrino rows") now gives a nondegenerate neutral
-  spectrum and reference = ν₁ (the lightest, massless; normal ordering). Open: move the PMNS phase from
-  column-2 to column-1 balance, cos δ = +0.330 (δ ≈ 289°), and retire the ν₂ reading. The quark–lepton sign
-  contrast is derived (`FlavorCurrent.lepton_readout_reverses`); the overall sign is the wall-naming
-  convention.
 - **Neutral labels.** Owned by ParticleConstants TODO, "Neutrino rows" (the PMNS readout needs
-  its projectors and ordering).
+  its projectors).
 
 ## Named premises (not worked unless a value needs them)
 

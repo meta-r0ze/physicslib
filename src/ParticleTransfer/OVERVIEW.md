@@ -191,17 +191,15 @@ with zero time rate and equivalent spatial axes. The count is three.
 the escaping branch registers. The surviving transfer uses coherent
 amplitudes with squared moduli given by the lepton rule. A probability
 readout does not imply a path record. An independent distinguishing
-record on each leg would remove the cross term required for the middle
+record on each leg would remove the positive cross term (≈ 0.022376) required for the first
 column (`LeptonRoutes.interference`). A common record cannot select a chart.
 
 **23 and phase.** `ReferenceRestoration.unique_decomposition` identifies the three parts of the intrinsic load. For a first-order hop with the parent already holding both boundary units, `LeptonAction.residual_service` uses `RegulatoryLabels.restores_iff` to identify exactly `LeadingMultiplicity.channelLabels` and `wireLabels` (16 packet channels and five generator wires). These are restoration labels. Their count alone supplies no strength law. `CarrierActions.same_axis_iff` concerns carrier signs, not the generation ordering. Reindexing channels by the weak sign exchange and permuting wires leaves the sum invariant (`exchange_total`).
 
-Write q = (Wμ+Wτ)/(2·21). At fixed total any excess on μ is a deficit on τ. `oriented_excess_iff` shows that one signed excess +πq on μ suffices and is necessary for `PMNSGeometry.atmospheric_role_form`. The scale and choice of μ remain a single local response premise. The full proposed readout distinguishes
+Write q = (Wμ+Wτ)/(2·21). At fixed total any excess on μ is a deficit on τ. `oriented_excess_iff` shows that one signed excess +πq on μ suffices and is necessary for `PMNSGeometry.atmospheric_role_form`. The full proposed readout distinguishes
 the exchanged rows. For Dᵢ = |Uμᵢ|² − |Uτᵢ|², `LeptonRoutes.contrast` gives
-(D₁,D₂,D₃) = (−d,0,d), d = (π/21)(1−3/Z) > 0. A unique exchange-invariant
-minimum could explain the second column alone. Full symmetry cannot
-supply the nonzero strain. This tests the readout, without inferring
-the symmetry of an unseen cost from one column.
+(D₁,D₂,D₃) = (0,−d,d), d = (π/21)(1−3/Z) > 0. The reference alone is
+exchange-invariant. Balancing the third column would erase the 23 strain.
 The strain has a derived source of asymmetry: on the omitted chart the μ address starts
 inside the reference's interior and the τ address does not (`LeptonRoutes.atmospheric_wall`).
 The reference wall is derived, so the two rows are not equivalent with respect to the reference.
@@ -212,7 +210,10 @@ Moving π·q from one row to the other gives (1+π/21)/2 exactly (`conducted_off
 the reference's own cycle, so the reference owns the path (`BoundaryHolonomyOwnsPath`). Its
 record couples only to its own wall, where μ sits. So μ gains.
 
-The column-two balance fixes the cosine by `ReferenceFlavor.column2_difference`.
+The zero-advance neutral is massless. With per-tick firing and normal ordering
+(ParticleConstants, Neutrino rows), it is ν₁. Its μ–τ balance fixes the cosine by
+`ReferenceFlavor.column1_difference`. At the exact geometric index the resulting
+cos δ ≈ 0.329509, sin δ ≈ −0.944152, δ ≈ 289.239° and J ≈ −0.031356.
 Conjugation preserves every weight and reverses J. The chart translation
 is a cycle, whereas `LinkFlux.reference_omitted_exchange_reverses_orientation`
 uses a transposition, so the charts do not give the sign contrast. The readout does.
@@ -222,14 +223,15 @@ is the neutrino (ParticleConstants `MassHop.isospin_links_antipodal`), so the le
 Uνᴴ Ue. The printed PMNS matrix Ueᴴ Uν is its adjoint, which reverses J
 (`FlavorCurrent.lepton_readout_reverses`). CKM reads the vertex itself. So the positive quark
 sign (the wall-naming convention) gives the negative lepton sine. `LeptonAction.removal_excluded` rules out
-the quark corner on these inputs.
+the quark corner on these inputs, with d/(kab) ≈ 1.068.
 
 **The nine transfers.** The table above for quark path sums also gives
 all nine proposed lepton entries after replacing a,b,j by PMNS.sine
 at indices 0,1,2, A,B,H by the corresponding cosines and u by PMNS.phase.
 Relabel C,J,P there as jump, promotion, conduction respectively. The
 acting pair order 12,13,23 is unchanged (`LeptonRoutes.ordered`).
-In particular |Ue2|² = (π/10)(1−3/Z). This is an ordered completion.
+The first column satisfies |Uμ1|² = |Uτ1|² ≈ 0.16459. The second has
+|Uμ2|² ≈ 0.2732 and |Uτ2|² ≈ 0.4195. As before, |Ue2|² = (π/10)(1−3/Z). This is an ordered completion.
 `tools/lepton_routes_test.py` checks all orders. Only JPC leaves the
 13 amplitude symbolically bare. Reusing quark class order CJP gives
 B j ū + H a b instead. Neither chronology follows from the chart.
@@ -246,7 +248,7 @@ discard coherences and require another physical operation. Conversely
 `same_routes` allows arbitrary supplied neutral energies with the same
 route matrix. These are identifiability tests, with no new mass definition.
 
-**Branch test for both sectors.** `ReferenceFlavor.reverse_branch` preserves every entry weight and phase cosine while reversing J. Conjugation works independently in each sector. With a = V₀₀V₁₁ and b = V₀₁V₁₀, `oriented_ports` gives ‖a+i b‖² − ‖a−i b‖² = 4J. A reference label alone does not identify which comparison wins. Oriented quartet ports in SCOPE specifies the missing signed observation. The removal corner and column balance still supply only cosines.
+**Branch test for both sectors.** `ReferenceFlavor.reverse_branch` preserves every entry weight and phase cosine while reversing J. Conjugation works independently in each sector. With a = V₀₀V₁₁ and b = V₀₁V₁₀, `oriented_ports` gives ‖a+i b‖² − ‖a−i b‖² = 4J. The column-one balance fixes only the cosine. With the quark wall naming fixed, the adjoint lepton readout selects negative J. No separate quartet-port ordering is needed.
 
 ## Flavor readout
 
@@ -315,16 +317,12 @@ background. Keeping both rays fixes all keys
 (`TrialityWalk.reference_ray_fixes_generations`). Closure alone therefore
 does not supply the reference-cost invariance used below.
 
-`ReferenceFlavor.reference_omitted_pair_balance` proves v1 = v2 for a
-supplied invariant cost with a unique minimizer. In placed coordinates this
-balances indices 0 and 2 (`reference_balance_on_placed_keys`), not the raw
-clock pair 1 and 2 (`raw_clock_balance_on_placed_keys`).
-`balanced_rows_of_reference_pair` transports a supplied phased-column
-relation to equal row norms. Calling those rows mu/tau, and choosing the
-reference column as nu2, are physical inputs. `paper_on_rule` checks the
-defined PMNS matrix in its comparison row convention; it does not prove the
-physical key map. It matches ParticleAction's reference-exchange transport as a coordinate statement, not
-the raw-clock pair. No ParticleAction sector-cost equality follows from that transport.
+`ReferenceFlavor.reference_omitted_invariant_iff` gives v₁ = v₂ directly for the
+invariant neutral reference. Its axis is fixed and its endpoint is gauge silent.
+`LeptonRoutes.reference_exchange_mu_tau` identifies the two charged rows on the
+omitted chart. `paper_on_rule` checks their equal norms in column one.
+`ReferenceSelection.turn` fixes index 0 and rotates the two other columns.
+This leaves the reference unchanged without fixing the complementary eigenvectors.
 
 The family order comes from ParticleConstants rows (`MassHop.ladder_order`), not from the keys: a bijection
 alone does not select names (`coordinate_bijection_does_not_select_names`). Reference-label
@@ -334,8 +332,7 @@ ParticleConstants rows). The catalogue key cells remain O for the current/basis 
 ## Derived identities and e8p comparison rows
 
 Main catalogue rows read the existing public `Values` facade. Comparison
-leaves can also read the underlying candidate models directly. No row value or
-reference interval changes in this sweep. Data live in
+leaves can also read the underlying candidate models directly. Data live in
 [Experimental.lean](../../tools/e8p/E8PConstants/Experimental.lean), and row
 names/provenance live in [Catalog.lean](../../tools/e8p/E8PConstants/Catalog.lean).
 
@@ -346,11 +343,11 @@ names/provenance live in [Catalog.lean](../../tools/e8p/E8PConstants/Catalog.lea
 | CKM J: `jarlskog` | `CKM.jarlskog_ckm`, `pm_jarlskog_matrix`; `Downstream.pmJ_pos`. | P four CKM formula inputs. A nonzero J of the supplied matrix is not a derived native CP source. |
 | Separate geometric J: `jarlskog_geo` | `CKM.pm3J_bounds`, `papers_disagree`; `JarlskogReview.ratio_window`. | P separate geometric proposal. It differs from the matrix invariant; these are not two equal definitions of physical J. |
 | Wolfenstein: `wolf_lambda`, `wolf_A`, `wolf_rho`, `wolf_eta` | `Wolfenstein` bounds; `WolfensteinBar.zbar_eq`, `rhoBar_bounds`, `etaBar_bounds`. | D coordinates of the same supplied CKM matrix. The rho/eta rows are barred; physical current/basis identification O. |
-| CKM phase / triangle: [e8p experimental-comparison leaf](../../tools/e8p/E8PConstants/ParticleTransfer/ExperimentalPulls.lean) | `CKM.δ` (`cornerRatio_bounds`, `cosδ_eq`, `sinδ_bounds`), `CPPhases.δ_degrees`, `TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`. | D: δ = arccos(s13/(s12 Vcb)) = 67.10°, the removal corner (`EventTransfer.removal_corner`); γ = 67.06°. P: the sector readout, input angles; the sign is the wall-naming convention (`LinkFlux.flux_swapped`). O: sector frames, and the PMNS sign relative to this naming. |
+| CKM phase / triangle: [e8p experimental-comparison leaf](../../tools/e8p/E8PConstants/ParticleTransfer/ExperimentalPulls.lean) | `CKM.δ` (`cornerRatio_bounds`, `cosδ_eq`, `sinδ_bounds`), `CPPhases.δ_degrees`, `TriangleAngles.sin2β_bounds`, `TriangleGamma.gamma_degrees`. | D: δ = arccos(s13/(s12 Vcb)) = 67.10°, the removal corner (`EventTransfer.removal_corner`); γ = 67.06°. P: the sector readout, input angles; the sign is the wall-naming convention (`LinkFlux.flux_swapped`). The PMNS sign follows by adjunction. |
 | PMNS solar: `sin2_theta12` | `ConductionRule.lepton_rule`, `ParticleAction.Transfer.HalfTurnMixing.lepton_channels`, `HalfTurnAperture.lepton_share`. | D count 10 and equal-share arithmetic. P total jump conductance π (`solar_current_iff`). |
 | PMNS atmospheric: `sin2_theta23` | `FlavorInvariants.atmos_eq`, `PMNSGeometry.atmospheric_role_form`; `ParticleAction.Transfer.Theta23Wall.common_wall_cancels`. | D residual label inventory and opposite offsets. P oriented half-turn excess on μ. |
 | PMNS reactor: `sin2_theta13` | `FlavorInvariants.reactor_eq`, `PMNSGeometry.reactor_event_outlets`, `ConductionRule.readout_lepton_13`. | D three spatial outlets from the dressing's event law; D readout of the parallel path. P that a transfer out of the block is an event (shared with the dressing) and the sector readout. |
-| PMNS entries / J: `pmns_e11` through `pmns_e33`, `pmns_jarlskog` | `PMNS` exact unitarity; `PMNSIntervals.squared_entry_bounds`, `jarlskog_bounds`; `ReferenceFlavor.paper_on_rule`. | P angle formulas, reference-column/basis reading and CP orientation branch. O physical mass eigenstates and key/family map. |
+| PMNS entries / J: `pmns_e11` through `pmns_e33`, `pmns_jarlskog` | `PMNS` exact unitarity; `PMNSIntervals.squared_entry_bounds`, `jarlskog_bounds`; `ReferenceFlavor.paper_on_rule`. | D ν₁ balance and adjoint sign under cited readings. Depends on angle inputs. Neutral eigenvectors remain open. |
 | Top check | ParticleConstants `TopReading.top_unread` | D: a t event has no colour owner. O: a physical top event; |Vtb| from single top and |Vtd|/|Vts| from B mixing are not E8 inputs. |
 | Charged-current outlet dressing: `vud_dressed` | `CKMDressing`, `CabibboDressing.q2_eq_frame_deficit`; `DressingChannels.dilation_three`. | P carrier/site axis identification and physical inheritance. D the common outlet scalar from Closure (`DressingInheritance.closure_contact_deficit`). O the undressed muon calibration and the event operator. |
 
@@ -518,7 +515,7 @@ on the lepton axis. A charged-current outlet need not be that response.
 The quark removal rule of EventTransfer fixes the corner cosine under
 the subset booking. Its sign convention for J comes from wall naming.
 For the lepton inputs a = s12, b = s23 c13, d = s13 and k = |cos δ|,
-LeptonAction.removal_excluded proves d < kab, kad < b and kbd < a
-using PMNSIntervals. Thus no assignment obeys the analogous equality,
+LeptonAction.removal_excluded proves kab < d, kad < b and kbd < a
+using PMNSIntervals. The closest ratio d/(kab) ≈ 1.07. Thus no assignment obeys the analogous equality,
 even allowing the opposite cosine sign. This is a check of the supplied
 PMNS reading. It does not determine the physical mass frames.

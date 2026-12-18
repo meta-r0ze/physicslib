@@ -76,7 +76,7 @@ theorem rotated_unitary (c s : ℝ) (h : c^2+s^2=1) : rotated c s ∈ unitary M 
   exact (unitary M).mul_mem ((unitary M).mul_mem ht flip_unitary) (Unitary.star_mem ht)
 
 theorem reference_fixed (c s : ℝ) :
-    rotated c s *ᵥ (Pi.single 1 1) = (Pi.single 1 1 : Fin 3 → ℂ) := by
+    rotated c s *ᵥ (Pi.single 0 1) = (Pi.single 0 1 : Fin 3 → ℂ) := by
   ext i
   fin_cases i <;>
     simp [rotated, flip, ReferenceSelection.turn, Matrix.mulVec, Matrix.vecMul,
@@ -84,7 +84,7 @@ theorem reference_fixed (c s : ℝ) :
 
 theorem commutator_entries (c s : ℝ) :
     flip * rotated c s - rotated c s * flip =
-      !![0,0,-((4*c*s:ℝ):ℂ); 0,0,0; ((4*c*s:ℝ):ℂ),0,0] := by
+      !![0,0,0; 0,0,-((4*c*s:ℝ):ℂ); 0,((4*c*s:ℝ):ℂ),0] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [rotated, flip, ReferenceSelection.turn, Matrix.mul_apply, Matrix.vecMul,

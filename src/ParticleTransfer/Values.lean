@@ -132,7 +132,7 @@ theorem pmnsSin2_bounds (j : Fin 3) :
 theorem pmnsEntry_bounds (i j : Fin 3) :
     PMNSIntervals.lower i j < pmnsEntry i j ∧ pmnsEntry i j < PMNSIntervals.upper i j :=
   PMNSIntervals.squared_entry_bounds i j
-theorem pmnsJarlskog_bounds : (-0.0222 : ℝ) < pmnsJarlskog ∧ pmnsJarlskog < -0.0219 :=
+theorem pmnsJarlskog_bounds : (-0.0315 : ℝ) < pmnsJarlskog ∧ pmnsJarlskog < -0.0312 :=
   PMNSIntervals.jarlskog_bounds
 theorem q2_eq : q2 = 515 / 516 := rfl
 

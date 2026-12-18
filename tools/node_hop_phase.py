@@ -73,8 +73,13 @@ vub=1/(2*z+math.pi)
 vcb=(math.pi+2)/(z-4*math.pi)
 triangle=math.degrees(math.acos(vub/(s12*vcb)))
 pmns_inputs=literal('src/ParticleTransfer/PMNS.lean','sineSquared').replace('E8Substrate.geometricIndex',repr(z))
-sq12,sq23,sq13=real_expression(pmns_inputs)
-cos_pmns=((1-sq12)-sq12*sq13)*(1-2*sq23)/(4*math.sqrt((1-sq12)*sq12*(1-sq23)*sq23*sq13))
+# Evaluate the canonical balance law directly, including its column choice.
+rule,_=declaration('src/ParticleTransfer/PMNS.lean','cosDelta')
+rule=rule.split(':=',1)[1].split('/-',1)[0]
+for i,x in enumerate(real_expression(pmns_inputs)):
+    for name,v in [('sineSquared',x),('cosine',math.sqrt(1-x)),('sine',math.sqrt(x))]:
+        rule=rule.replace(f'{name} {i}',repr(v))
+cos_pmns=real_expression(rule)
 pmns_delta=360-math.degrees(math.acos(cos_pmns))
 print('\nFlux algebra:')
 print('common vector phase cancels; mixed flux / positive modulus = conj(u1*u2)^2')

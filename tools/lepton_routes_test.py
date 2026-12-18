@@ -30,12 +30,15 @@ for word in permutations("JPC"):
     print(''.join(word), entry)
 assert bare == ["JPC"]
 
-# The real overlap multiplier w retains the second-column cross term.
+# A real overlap w scales the first-column interference.
 solar, atm, reactor, w = symbols("solar atm reactor w", real=True)
-n = (1-solar-solar*reactor)*(1-2*atm)
-mu = (1-solar)*(1-atm)+solar*atm*reactor-w*n/2
-tau = (1-solar)*atm+solar*(1-atm)*reactor+w*n/2
-assert expand(mu-tau-(1-w)*n) == 0
-# Even the minimum first factor over 0 <= reactor <= 1 is positive.
-assert 1-2*pi/10 > 0
-assert 1-2*((1+pi/21)/2) < 0
+n = (solar-(1-solar)*reactor)*(2*atm-1)
+mu = solar*(1-atm)+(1-solar)*atm*reactor+w*n/2
+tau = solar*atm+(1-solar)*(1-atm)*reactor-w*n/2
+assert expand(mu-tau-(w-1)*n) == 0
+mu2 = (1-solar)*(1-atm)+solar*atm*reactor-n/2
+tau2 = (1-solar)*atm+solar*(1-atm)*reactor+n/2
+assert expand(mu2-tau2+(1-reactor)*(2*atm-1)) == 0
+# Z > 10 gives reactor < 3/10 < solar.
+assert pi/10 > 3/10
+assert 2*((1+pi/21)/2)-1 > 0

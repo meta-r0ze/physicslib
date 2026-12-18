@@ -71,16 +71,16 @@ theorem ordered :
   CKM.ckm_eq_product _ _ _ _ _ _ _
 
 /-- Deleting the interference term by a perfect path record changes the
-column-two balance. The change is nonzero for the supplied readout. -/
-theorem interference : crossTerm < 0 := by
+column-one balance. The change is nonzero for the supplied readout. -/
+theorem interference : 0 < crossTerm := by
   rw [crossTerm_exact]
-  linarith [ruleNum_bounds.2]
+  linarith [ruleNum_bounds.1]
 
-/-- The proposed probe balances the middle column only. The signed
+/-- The proposed probe balances the first column only. The signed
 asymmetries on the two other columns cancel exactly. -/
 theorem contrast :
     let D := fun j => Complex.normSq (PMNS.matrix 1 j) - Complex.normSq (PMNS.matrix 2 j)
-    D 1 = 0 ∧ D 0 = -D 2 ∧ D 2 = Real.pi/21 * (1 - sineSquared 2) ∧ 0 < D 2 := by
+    D 0 = 0 ∧ D 1 = -D 2 ∧ D 2 = Real.pi/21 * (1 - sineSquared 2) ∧ 0 < D 2 := by
   intro D
   have h : D 2 = Real.pi/21 * (1 - sineSquared 2) := by
     simp [D, normSq_expected, expected]

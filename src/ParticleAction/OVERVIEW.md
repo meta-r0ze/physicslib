@@ -245,7 +245,7 @@ retired on 2026-12-15; git keeps them. What they showed:
 | The hop-record mass operators give the same eigenbasis in every charged sector, so CKM = identity under a common ladder identification. Mixing needs one static input that reaches two active outputs without cancellation. | mass-frame run |
 | Stationary leakage cannot be uniformly small (δ³ = −k₀k₁k₂). Mixing must come from the difference between sectors. | static-leakage run |
 | A generation change moves the whole packet. Coherence needs the companion to return before any irreversible read. The schedule admits export before, after or never; selection decides only with the complete persistence cost. | `ActiveAddress`, `FirstTransfer`; port and selection runs |
-| The quark removal rule does not apply to leptons. | ParticleTransfer `LeptonAction.removal_excluded` |
+| Column-one balance gives positive interference and excludes quark removal by about 7% (d/(kab) ≈ 1.07). | ParticleTransfer `LeptonAction.removal_excluded`, `LeptonRoutes.interference` |
 | Method: when a run ends "needs a narrower input" twice, stop tracing. Apply a pillar or selection constraint, or record a named premise. | All of the above |
 
 

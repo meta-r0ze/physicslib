@@ -28,19 +28,20 @@ theorem share_iff (a b : ℝ) (h : 0 < a+b) :
 
 /-- Apply the same modulus convention as the quark removal corner:
 s12, |V23|, s13. Even allowing the opposite cosine sign, no permutation
-of these three magnitudes has jump = |cos δ| times the other two. -/
+of these three magnitudes has jump = |cos δ| times the other two.
+For the direct ordering d/(kab) ≈ 1.07, about 7% above equality. -/
 theorem removal_excluded :
     let a := sine 0
     let b := sine 1 * cosine 2
     let d := sine 2
     let k := |Real.cos delta|
-    d < k * (a*b) ∧ k * (a*d) < b ∧ k * (b*d) < a := by
+    k * (a*b) < d ∧ k * (a*d) < b ∧ k * (b*d) < a := by
   have a : 0.5604 < sine 0 ∧ sine 0 < 0.5606 := sine_bounds 0
   have s : 0.7581 < sine 1 ∧ sine 1 < 0.7582 := sine_bounds 1
   have c : 0.9889 < cosine 2 ∧ cosine 2 < 0.9891 := cosine_bounds 2
   have d : 0.1479 < sine 2 ∧ sine 2 < 0.1480 := sine_bounds 2
-  have k : 0.747 < |Real.cos delta| ∧ |Real.cos delta| < 0.749 := by
-    rw [cos_delta, abs_of_neg (by linarith [cosDelta_bounds.2] : cosDelta < 0)]
+  have k : 0.329 < |Real.cos delta| ∧ |Real.cos delta| < 0.330 := by
+    rw [cos_delta, abs_of_pos (by linarith [cosDelta_bounds.1] : 0 < cosDelta)]
     constructor <;> linarith [cosDelta_bounds.1, cosDelta_bounds.2]
   have b := CKM.mul_bounds (by norm_num) (by norm_num) s c
   have ab := CKM.mul_bounds (by norm_num) (by norm_num) a b
@@ -49,7 +50,7 @@ theorem removal_excluded :
   have x := CKM.mul_bounds (by norm_num) (by norm_num) k ab
   have y := CKM.mul_bounds (by norm_num) (by norm_num) k ad
   have z := CKM.mul_bounds (by norm_num) (by norm_num) k bd
-  exact ⟨by linarith [x.1, d.2], by linarith [y.2, b.1], by linarith [z.2, a.1]⟩
+  exact ⟨by linarith [x.2, d.1], by linarith [y.2, b.1], by linarith [z.2, a.1]⟩
 
 open E8Constants.CarrierRepresentation in
 /-- Any linear functional of transverse refresh displacements vanishes

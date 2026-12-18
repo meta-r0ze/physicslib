@@ -5,7 +5,7 @@ import ParticleAction.Transfer.FlavorConstants
 The solar squared sine is the proposed jump share `π/10` over the ten type-preserving lepton channels
 (`ConductionRule.lepton_rule`); the atmospheric and reactor angles are supplied formulas. The phase is
 not supplied: it is fixed by the
-persistence sum rule `|U_μ2| = |U_τ2|` (`ReferenceFlavor`), on the `sin δ < 0`
+persistence sum rule `|U_μ1| = |U_τ1|` (`ReferenceFlavor`), on the `sin δ < 0`
 branch. All unitarity and CP statements are conditional on the angle formulas. No generation selection, neutrino mass spectrum or Dirac-only law
 is obtained by inserting them in a standard parametrization. -/
 noncomputable section
@@ -32,11 +32,11 @@ theorem sineSquared_range (j : Fin 3) : 0<sineSquared j ∧ sineSquared j<1 := b
 
 def sine (j : Fin 3) := Real.sqrt (sineSquared j)
 def cosine (j : Fin 3) := Real.sqrt (1-sineSquared j)
-/-- The persistence sum rule (`ReferenceFlavor`): `|U_μ2| = |U_τ2|` fixes
-`cos δ = (c₁₂² − s₁₂² s₁₃²) cos 2θ₂₃ / (s₁₃ sin 2θ₁₂ sin 2θ₂₃)`, written here with
+/-- The persistence sum rule (`ReferenceFlavor`): `|U_μ1| = |U_τ1|` fixes
+`cos δ = −(s₁₂² − c₁₂² s₁₃²) cos 2θ₂₃ / (s₁₃ sin 2θ₁₂ sin 2θ₂₃)`, written here with
 `cos 2θ₂₃ = 1 − 2 s₂₃²` and `sin 2θ = 2 s c`. -/
 def cosDelta : ℝ :=
-  ((1-sineSquared 0)-sineSquared 0*sineSquared 2)*(1-2*sineSquared 1)/
+  (sineSquared 0-(1-sineSquared 0)*sineSquared 2)*(2*sineSquared 1-1)/
     (4*(cosine 0*sine 0*cosine 1*sine 1*sine 2))
 
 /-- The branch with `sin δ < 0`. The rule fixes `cos δ` only. -/

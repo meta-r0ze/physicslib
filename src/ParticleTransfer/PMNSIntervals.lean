@@ -2,8 +2,8 @@ import ParticleTransfer.PMNS
 import Mathlib.Analysis.Complex.Trigonometric
 
 /-! Certified enclosures for every squared PMNS entry and its CP quartet.
-The solar angle is the in-cycle share `π/10`; the other two angles are supplied; the phase is the persistence sum-rule phase, and
-the cross term is exactly `(c₁₂² − s₁₂² s₁₃²)(1 − 2 s₂₃²)/2` (`crossTerm_exact`). These intervals are not experimental inputs
+The solar angle is the whole-jump share `π/10`; the other two angles are supplied; the phase is the persistence sum-rule phase, and
+the cross term is exactly `(s₁₂² − c₁₂² s₁₃²)(2 s₂₃² − 1)/2` (`crossTerm_exact`). These intervals are not experimental inputs
 or a proof that the proposed values minimize any physical transition cost. -/
 noncomputable section
 namespace ParticleTransfer.PMNSIntervals
@@ -76,25 +76,25 @@ lemma product_bounds : 0.0339252<prod5 ∧ prod5<0.0339794 := by
   unfold prod5
   constructor <;> norm_num at h4 ⊢ <;> linarith
 
-/-- The sum-rule numerator `(c₁₂² − s₁₂² s₁₃²) cos 2θ₂₃`. -/
+/-- The sum-rule numerator `(s₁₂² − c₁₂² s₁₃²) (−cos 2θ₂₃)`. -/
 def ruleNum : ℝ :=
-  ((1-PMNS.sineSquared 0)-PMNS.sineSquared 0*PMNS.sineSquared 2)*(1-2*PMNS.sineSquared 1)
+  (PMNS.sineSquared 0-(1-PMNS.sineSquared 0)*PMNS.sineSquared 2)*(2*PMNS.sineSquared 1-1)
 
-lemma ruleNum_bounds : -0.101587<ruleNum ∧ ruleNum< -0.101559 := by
+lemma ruleNum_bounds : 0.04474<ruleNum ∧ ruleNum< 0.04476 := by
   have ha : 0.314159<PMNS.sineSquared 0 ∧ PMNS.sineSquared 0<0.314160 := input_bounds 0
   have hb : 0.57479<PMNS.sineSquared 1 ∧ PMNS.sineSquared 1<0.57481 := input_bounds 1
   have hc : 0.0218920<PMNS.sineSquared 2 ∧ PMNS.sineSquared 2<0.0218921 := input_bounds 2
-  have hx : 0.678962<(1-PMNS.sineSquared 0)-PMNS.sineSquared 0*PMNS.sineSquared 2 ∧
-      (1-PMNS.sineSquared 0)-PMNS.sineSquared 0*PMNS.sineSquared 2<0.678964 := by
+  have hx : 0.299144<PMNS.sineSquared 0-(1-PMNS.sineSquared 0)*PMNS.sineSquared 2 ∧
+      PMNS.sineSquared 0-(1-PMNS.sineSquared 0)*PMNS.sineSquared 2<0.299146 := by
     constructor <;> nlinarith [ha.1,ha.2,hc.1,hc.2]
-  have hy : -0.14962<1-2*PMNS.sineSquared 1 ∧ 1-2*PMNS.sineSquared 1< -0.14958 := by
+  have hy : 0.14958<2*PMNS.sineSquared 1-1 ∧ 2*PMNS.sineSquared 1-1< 0.14962 := by
     constructor <;> linarith [hb.1,hb.2]
   unfold ruleNum
   constructor <;> nlinarith [hx.1,hx.2,hy.1,hy.2]
 
 lemma cosDelta_eq : PMNS.cosDelta=ruleNum/(4*prod5) := rfl
 
-lemma cosDelta_bounds : -0.749<PMNS.cosDelta ∧ PMNS.cosDelta< -0.747 := by
+lemma cosDelta_bounds : 0.329<PMNS.cosDelta ∧ PMNS.cosDelta< 0.330 := by
   have hp:=product_bounds
   have hn:=ruleNum_bounds
   have h4 : 0<4*prod5 := by linarith [hp.1]
@@ -117,13 +117,13 @@ theorem sin_delta : Real.sin PMNS.delta= -Real.sqrt (1-PMNS.cosDelta^2) := by
     Real.sin_arccos]
 
 lemma phase_parts_bounds :
-    -0.749<Real.cos PMNS.delta ∧ Real.cos PMNS.delta< -0.747 ∧
-    -0.665<Real.sin PMNS.delta ∧ Real.sin PMNS.delta< -0.662 := by
+    0.329<Real.cos PMNS.delta ∧ Real.cos PMNS.delta< 0.330 ∧
+    -0.945<Real.sin PMNS.delta ∧ Real.sin PMNS.delta< -0.943 := by
   have h:=cosDelta_bounds
   rw [cos_delta, sin_delta]
-  have hl : 0.6625<Real.sqrt (1-PMNS.cosDelta^2) := by
+  have hl : 0.9439<Real.sqrt (1-PMNS.cosDelta^2) := by
     rw [Real.lt_sqrt (by norm_num)]; nlinarith [h.1,h.2]
-  have hu : Real.sqrt (1-PMNS.cosDelta^2)<0.6649 := by
+  have hu : Real.sqrt (1-PMNS.cosDelta^2)<0.9445 := by
     rw [Real.sqrt_lt' (by norm_num)]; nlinarith [h.1,h.2]
   exact ⟨h.1,h.2,by linarith,by linarith⟩
 
@@ -146,15 +146,15 @@ theorem crossTerm_exact : crossTerm=ruleNum/2 := by
   field_simp
   ring
 
-lemma cross_bounds : -0.050794<crossTerm ∧ crossTerm< -0.050779 := by
+lemma cross_bounds : 0.02237<crossTerm ∧ crossTerm< 0.02238 := by
   have h:=ruleNum_bounds
   rw [crossTerm_exact]
   constructor <;> linarith [h.1,h.2]
 
-theorem jarlskog_bounds : -0.0222<CKM.jarlskog PMNS.matrix ∧ CKM.jarlskog PMNS.matrix< -0.0219 := by
+theorem jarlskog_bounds : -0.0315<CKM.jarlskog PMNS.matrix ∧ CKM.jarlskog PMNS.matrix< -0.0312 := by
   have h1:=CKM.mul_bounds (by norm_num) (by norm_num) product_bounds (cosine_bounds 2)
   have h2:=CKM.mul_bounds (by norm_num) (by norm_num) h1 (cosine_bounds 2)
-  have hs : 0.662< -Real.sin PMNS.delta ∧ -Real.sin PMNS.delta<0.665 := by
+  have hs : 0.943< -Real.sin PMNS.delta ∧ -Real.sin PMNS.delta<0.945 := by
     constructor <;> linarith [phase_parts_bounds.2.2.1,phase_parts_bounds.2.2.2]
   have h:=CKM.mul_bounds (by norm_num) (by norm_num) h2 hs
   norm_num at h
@@ -209,11 +209,11 @@ lemma normSq_expected (i j : Fin 3) : Complex.normSq (PMNS.matrix i j)=expected 
 
 /-- Conservative outward rational enclosures; no measured entry is used. -/
 def lower : Matrix (Fin 3) (Fin 3) ℝ := !![0.6708,0.3072,0.0218;
-    0.0914,0.3463,0.5622;
-    0.2377,0.3463,0.4158]
+    0.1645,0.2731,0.5622;
+    0.1645,0.4195,0.4158]
 def upper : Matrix (Fin 3) (Fin 3) ℝ := !![0.6709,0.3073,0.0219;
-    0.0915,0.3464,0.5623;
-    0.2378,0.3464,0.4160]
+    0.1646,0.2733,0.5623;
+    0.1646,0.4196,0.4160]
 
 theorem squared_entry_bounds (i j : Fin 3) :
     lower i j<Complex.normSq (PMNS.matrix i j) ∧ Complex.normSq (PMNS.matrix i j)<upper i j := by
@@ -251,15 +251,15 @@ theorem squared_entry_bounds (i j : Fin 3) :
     constructor <;> linarith only [hp01]
   · change 0.0218<c ∧ c<0.0219
     constructor <;> linarith only [hc]
-  · change 0.0914<a*(1-b)+(1-a)*b*c+crossTerm ∧ a*(1-b)+(1-a)*b*c+crossTerm<0.0915
+  · change 0.1645<a*(1-b)+(1-a)*b*c+crossTerm ∧ a*(1-b)+(1-a)*b*c+crossTerm<0.1646
     constructor <;> linarith only [hp10a.1,hp10a.2,hp10b.1,hp10b.2,hx.1,hx.2]
-  · change 0.3463<(1-a)*(1-b)+a*b*c-crossTerm ∧ (1-a)*(1-b)+a*b*c-crossTerm<0.3464
+  · change 0.2731<(1-a)*(1-b)+a*b*c-crossTerm ∧ (1-a)*(1-b)+a*b*c-crossTerm<0.2733
     constructor <;> linarith only [hp11a.1,hp11a.2,hp11b.1,hp11b.2,hx.1,hx.2]
   · change 0.5622<b*(1-c) ∧ b*(1-c)<0.5623
     constructor <;> linarith only [hp12]
-  · change 0.2377<a*b+(1-a)*(1-b)*c-crossTerm ∧ a*b+(1-a)*(1-b)*c-crossTerm<0.2378
+  · change 0.1645<a*b+(1-a)*(1-b)*c-crossTerm ∧ a*b+(1-a)*(1-b)*c-crossTerm<0.1646
     constructor <;> linarith only [hp20a.1,hp20a.2,hp20b.1,hp20b.2,hx.1,hx.2]
-  · change 0.3463<(1-a)*b+a*(1-b)*c+crossTerm ∧ (1-a)*b+a*(1-b)*c+crossTerm<0.3464
+  · change 0.4195<(1-a)*b+a*(1-b)*c+crossTerm ∧ (1-a)*b+a*(1-b)*c+crossTerm<0.4196
     constructor <;> linarith only [hp21a.1,hp21a.2,hp21b.1,hp21b.2,hx.1,hx.2]
   · change 0.4158<(1-b)*(1-c) ∧ (1-b)*(1-c)<0.4160
     constructor <;> linarith only [hp22]

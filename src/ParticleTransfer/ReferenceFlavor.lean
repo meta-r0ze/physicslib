@@ -17,13 +17,13 @@ rays fixes all ParticleAction keys instead (TrialityWalk.reference_ray_fixes_gen
 
 balanced_rows_of_reference_pair additionally takes a phased column relation
 to the supplied matrix rows. On the omitted chart the exchanged rows are mu and tau
-(`LeptonRoutes.reference_exchange_mu_tau`). Taking the reference column as nu2 is an
-application input (neutral column labels: ParticleConstants TODO, "Neutrino rows"). No physical key ordering is
-selected. ParticleAction.Transfer.ExchangeConventions.reference_transport gives the exact key pair.
+(`LeptonRoutes.reference_exchange_mu_tau`). The per-tick neutrino link and zero-advance
+reference select the lightest neutral, ν₁ (ParticleConstants TODO, Neutrino rows).
+ParticleAction.Transfer.ExchangeConventions.reference_transport gives the exact key pair.
 The canonical all-time single-frequency theorem is E8Constants.OnShell.
 
-column2_difference gives the standard-parameter balance equation; paper_on_rule
-checks the defined PMNS matrix exactly. column2_difference_conj and
+column1_difference gives the standard-parameter balance equation; paper_on_rule
+checks the defined PMNS matrix exactly. column1_difference_conj and
 conjugate_cost_tie show that this equation and squared-entry costs do not
 select a CP sign. The sign follows from the quark sign through the readout
 (`FlavorCurrent.lepton_readout_reverses`). Neither this balance nor its CP branch derives a physical generator.
@@ -62,31 +62,31 @@ theorem balanced_rows_of_reference_pair (U : Matrix (Fin 3) (Fin 3) ℂ) (k : Fi
     normSq (U 1 k) = normSq (U 2 k) := by
   rw [hcol, hcol, map_mul, map_mul, hd, hd, hv]
 
-/-- **The column-2 difference.** -/
-theorem column2_difference (c12 s12 c23 s23 s13 : ℝ) (u : ℂ) (hu : normSq u = 1) :
-    normSq ((c12 : ℂ) * c23 - (s12 : ℂ) * s23 * s13 * u) -
-        normSq (-(c12 : ℂ) * s23 - (s12 : ℂ) * c23 * s13 * u) =
-      (c12 ^ 2 - s12 ^ 2 * s13 ^ 2) * (c23 ^ 2 - s23 ^ 2) - 4 * c12 * s12 * c23 * s23 * s13 * u.re := by
+/-- **The column-1 difference.** -/
+theorem column1_difference (c12 s12 c23 s23 s13 : ℝ) (u : ℂ) (hu : normSq u = 1) :
+    normSq (-(s12 : ℂ) * c23 - (c12 : ℂ) * s23 * s13 * u) -
+        normSq ((s12 : ℂ) * s23 - (c12 : ℂ) * c23 * s13 * u) =
+      (s12 ^ 2 - c12 ^ 2 * s13 ^ 2) * (c23 ^ 2 - s23 ^ 2) + 4 * c12 * s12 * c23 * s23 * s13 * u.re := by
   rw [normSq_apply] at hu
   simp only [normSq_apply, sub_re, sub_im, mul_re, mul_im, neg_re, neg_im, ofReal_re,
     ofReal_im]
-  linear_combination (s12 ^ 2 * s13 ^ 2 * (s23 ^ 2 - c23 ^ 2)) * hu
+  linear_combination (c12 ^ 2 * s13 ^ 2 * (s23 ^ 2 - c23 ^ 2)) * hu
 
-/-- **The persistence balance is blind to the CP sign.** The column-2 difference
-`|U_μ2|² − |U_τ2|²` depends only on `u.re = cos δ`, so a phase `u` and its
+/-- **The persistence balance is blind to the CP sign.** The column-1 difference
+`|U_μ1|² − |U_τ1|²` depends only on `u.re = cos δ`, so a phase `u` and its
 conjugate (`δ ↦ −δ`) give the same value. The sum rule therefore fixes `cos δ`
 (hence `|δ|`) and **cannot** select the `sin δ` branch: `selectedCPBranch` is a
-substrate-orientation input, not a consequence of the reference balance. -/
-theorem column2_difference_conj (c12 s12 c23 s23 s13 : ℝ) (u : ℂ) (hu : normSq u = 1) :
-    normSq ((c12 : ℂ) * c23 - (s12 : ℂ) * s23 * s13 * star u) -
-        normSq (-(c12 : ℂ) * s23 - (s12 : ℂ) * c23 * s13 * star u) =
-      normSq ((c12 : ℂ) * c23 - (s12 : ℂ) * s23 * s13 * u) -
-        normSq (-(c12 : ℂ) * s23 - (s12 : ℂ) * c23 * s13 * u) := by
+readout orientation fixed relative to the quark branch by the adjoint. -/
+theorem column1_difference_conj (c12 s12 c23 s23 s13 : ℝ) (u : ℂ) (hu : normSq u = 1) :
+    normSq (-(s12 : ℂ) * c23 - (c12 : ℂ) * s23 * s13 * star u) -
+        normSq ((s12 : ℂ) * s23 - (c12 : ℂ) * c23 * s13 * star u) =
+      normSq (-(s12 : ℂ) * c23 - (c12 : ℂ) * s23 * s13 * u) -
+        normSq ((s12 : ℂ) * s23 - (c12 : ℂ) * c23 * s13 * u) := by
   have hu' : normSq (star u) = 1 := by
     change normSq (starRingEnd ℂ u) = 1
     rw [Complex.normSq_conj, hu]
-  rw [column2_difference c12 s12 c23 s23 s13 (star u) hu',
-      column2_difference c12 s12 c23 s23 s13 u hu]
+  rw [column1_difference c12 s12 c23 s23 s13 (star u) hu',
+      column1_difference c12 s12 c23 s23 s13 u hu]
   have hre : (star u).re = u.re := RCLike.conj_re u
   rw [hre]
 
@@ -117,9 +117,9 @@ theorem conjugate_cost_tie (cost : Matrix (Fin 3) (Fin 3) ℝ → ℝ)
   exact (ckm_normSq_conj c12 s12 c23 s23 c13 s13 u i j).symm
 
 /-- **The paper's PMNS matrix satisfies the rule exactly.** With `δ` fixed by the sum rule
-(`PMNS.cosDelta`), `|U_μ2|² = |U_τ2|²`. -/
+(`PMNS.cosDelta`), `|U_μ1|² = |U_τ1|²`. -/
 theorem paper_on_rule :
-    normSq (PMNS.matrix 1 1) = normSq (PMNS.matrix 2 1) := by
+    normSq (PMNS.matrix 1 0) = normSq (PMNS.matrix 2 0) := by
   rw [PMNSIntervals.normSq_expected, PMNSIntervals.normSq_expected]
   simp only [PMNSIntervals.expected, PMNSIntervals.crossTerm_exact, PMNSIntervals.ruleNum]
   simp
