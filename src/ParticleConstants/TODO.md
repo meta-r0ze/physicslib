@@ -70,7 +70,18 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   asymmetry between ν₂ and ν₃. But it depends on o, an open ParticleSubstrate freedom. Cheap test:
   if both sectors serve the reference's pair, the shared residuals are 12 and 16, so c₃/c₂ is 3/4
   or 4/3 (m₃/m₂ ≈ 6.65 or 11.8); neither the choice nor the class identification is derived.
-  Next: select o in ParticleSubstrate first (tower order), then re-evaluate c.
+  o is not free once the reference is booked. A vector chart needs class 0 serviced in each sector
+  (`SubstrateSchedule.VectorChart.vectorClass`, `exists_chart`: o(s) ≠ 0). So a sector serves
+  {0,1} (the clock generation's pair, o(s) = 2) or {0,2} (the third's, o(s) = 1), never the
+  reference's {1,2}; the 12-versus-16 cheap test above used an impossible choice. The reference
+  exchange swaps omitted classes 1 and 2, i.e. clock and third, and fixes the reference
+  (`ExchangeConventions.referenceOmittedExchange`). A refresh fixed by the reference alone is
+  invariant under it up to sector relabelling, which leaves one sector on each pair. Then each
+  generation has the same residual in reach (14 in its own sector, 6 in the other's class 0), so
+  c₃ = c₂ and m₃/m₂ = 8.87, Δm²₃₁/Δm²₂₁ ≈ 78.7 against ≈ 33.8 measured (hint). Per the review rule,
+  a mismatch this size after so much else matched means a step is wrong or unconstrained. Suspects,
+  in order: the flag form (1 − cos θ)/2 for a per-tick correction (a linear cost gives 3, ratio 9),
+  the per-tick cadence for ν₂ (its closing branch), and the common n. Review these before pricing.
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct
