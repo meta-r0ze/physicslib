@@ -1,3 +1,8 @@
+import E8Substrate.Clock
+import E8Substrate.ClockScale
+import PersistenceMechanics.PillarNecessity
+import Mathlib.Data.ZMod.ValMinAbs
+import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import E8Action.HermitianTransport
 import ParticleSubstrate.HandoffAdmittance
 import ParticleAction.VacancyProjection
@@ -190,5 +195,72 @@ theorem comparison_bill (T : ℝ →ₗ[ℝ] ℝ) (h1 : T 1 = 1) (n t : ℕ) (sh
       share * E8Substrate.causalCoupling ^ n * ((1 - Real.cos θ) / 2) := by
   rw [booked_capacity_eq, Finset.sum_singleton, gauge_case,
     ParticleSubstrate.HandoffAdmittance.attenuation_from_admittance T h1]
+
+open E8Action.ClockRing ParticleAction.EPLabelGen
+
+/-- Active neutral channels in reference, clock and third order. -/
+theorem internal_readings :
+    clockReading (channelE8Gen 1 (leptonL 0)) = -4 ∧
+    clockReading (channelE8Gen 0 (leptonL 0)) = -5 ∧
+    clockReading (channelE8Gen 2 (leptonL 0)) = -7 := by
+  decide +kernel
+
+/-- Signed shortest displacement on the internal clock, relative to the
+maintained channel. The generation indices are placement indices. -/
+def relativeSteps (g : Fin 3) : ℤ :=
+  (clockReading (channelE8Gen g (leptonL 0)) -
+    clockReading (channelE8Gen 1 (leptonL 0))).valMinAbs
+
+theorem relative_steps :
+    relativeSteps 1 = 0 ∧ relativeSteps 0 = -1 ∧ relativeSteps 2 = -3 := by
+  unfold relativeSteps
+  rw [internal_readings.1, internal_readings.2.1, internal_readings.2.2]
+  decide +kernel
+
+open PersistenceMechanics.PillarNecessity
+
+/-- Reading: a clock reading is an advance per tick. Apply the hop convention
+of MassHop and the per-tick reference subtraction of MassCurrency.energy_events
+to the active internal channel. Measure record error in turns, oriented along
+the drift. The general form of RestExecution.map_gain_covers leaves tolerance
+free. This concerns persistence of that record, independently of reference repair. -/
+theorem neutral_map {E P : Type*} [NormedAddCommGroup E] [ProtocolReading P]
+    (g : Fin 3) (m : Model E P) (hp : Persists m)
+    (hd : m.drift = |(relativeSteps g : ℝ)| / 43) :
+    0 < m.mapGain ∧ |(relativeSteps g : ℝ)| / 43 ≤ m.mapGain * m.recordBound :=
+  ⟨map_necessary m hp, hd.symm.le.trans (drift_le_gain_bound m hp)⟩
+
+open E8Substrate.ClockScale
+
+/-- One positive turn per period is the clock reading. The period theorems
+fix the step count and elapsed time. For a uniform lifted phase with this
+winding the step angle is unique, and every signed representative gives
+the standard character. Periodicity alone would also allow higher windings. -/
+theorem clock_character (ω : ℝ)
+    (oneTurn : (addOrderOf (1 : ZMod 43) : ℝ) * ω =
+      2 * Real.pi * periodTime recordTick) (r : ℤ) :
+    ω * r = 2 * Real.pi * r / 43 ∧
+    Complex.exp (↑(ω * r) * Complex.I) = ZMod.stdAddChar (r : ZMod 43) := by
+  have h : addOrderOf (1 : ZMod 43) = 43 :=
+    E8Substrate.Clock.clock_period 43 (by decide)
+  rw [h, recordTick_period, mul_one] at oneTurn
+  norm_num at oneTurn
+  have hw : ω = 2 * Real.pi / 43 := by linarith
+  constructor
+  · rw [hw]; ring
+  · rw [hw, ZMod.stdAddChar_coe]
+    push_cast
+    congr 1
+    ring
+
+/-- The positive-drift model excludes zero by construction. At the reference
+the relative phase vanishes, so the comparison itself costs zero at every
+depth and share. This leaves the background maintenance bill untouched. -/
+theorem reference_no_map_bill (T : ℝ →ₗ[ℝ] ℝ) (h1 : T 1 = 1) (n t : ℕ) (share ω : ℝ) :
+    bookedCapacity {t}
+      (fun _ => share * E8Constants.DepthEvents.crossProb (T (1 / E8Substrate.geometricIndex)) n)
+      (fun _ => stateFlag (InterferenceReadout.phase (ω * relativeSteps 1)) (fun _ => 1)) = 0 := by
+  rw [comparison_bill T h1]
+  simp [relative_steps.1]
 
 end ParticleConstants.NeutralRows
