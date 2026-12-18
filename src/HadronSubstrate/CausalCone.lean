@@ -20,7 +20,9 @@ open E8Substrate.E8Values
 def causalCone : ℕ :=
   ∑ t ∈ range Delta, (Icc (-(t : ℤ)) t).card
 
-/-- **The causal cone of one cycle has `Δ²` events** — Margin's count. -/
+/-- **The causal cone of one cycle has `Δ²` events.** The cone is the reach of one cycle (a
+Margin constraint on where work can be). A closed hold books these events as Capacity, as the tau
+row books its carried area `Δ²` (ParticleConstants `RowTemplate`, column A). -/
 theorem causalCone_eq_sq : causalCone = Delta ^ 2 :=
   E8Substrate.PersistenceCounts.causal_cone_card Delta
 

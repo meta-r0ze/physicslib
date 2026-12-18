@@ -28,9 +28,10 @@ open Finset
 open E8Substrate.E8Values E8Substrate.OccupancyCost
 open HadronSubstrate.CausalCone
 
-/-- **The nucleon base carries Margin's causal cone.** `base = Δ² − πD − 1/D` with `Δ²` the
+/-- **The nucleon base holds the causal cone.** `base = Δ² − πD − 1/D` with `Δ²` the
 one-cycle causal-cone count, so the nucleon's leading room is the cone, not an independent
-integer. -/
+integer. Pillars: the hold `Δ²` is Capacity (the cone sets its shape), `−πD` the covering is a
+Protocol saving, `−1/D` the reference is a Rule-1 credit. -/
 theorem base_eq_causalCone :
     HadronConstants.CompositeMasses.base =
       (causalCone : ℝ) - Real.pi * (D : ℝ) - 1 / (D : ℝ) := by
