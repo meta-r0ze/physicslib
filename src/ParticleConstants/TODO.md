@@ -95,6 +95,24 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   Δm² ratio 36. Needs: that a closing branch discharges a neutral Map correction (against
   `clock_only_excess`, which charged the tick-0 visit), and equal packet weights. Several models have
   now been tried here, so treat this match as weak until (a) is derived.
+  Pillar audit (2026-12-18). The decomposition above mislabelled three pieces. A neutral mass is a
+  row, so the pillars must be the ones `RowTemplate.row` prices (one canonical row), not the
+  `PillarNecessity` necessity model, whose Margin is site viability and whose Toll is a duration
+  floor. Corrected map:
+  | Piece | Was | Is (row term) | Neutral content |
+  | drift r/43 and its character | Map + Protocol | Map: the held reference phase and its drift (`RestExecution` Map row) | 0, −1, −3; fundamental character |
+  | tolerance and the correction cost | Margin (tolerance = drift) | Margin: `SectorMargin.refreshCost` = τ·price·W/R, the row's `margin P` | W = drift, R = π (`ModeRecord.principal_range`) |
+  | map gain ≤ 1 | Governor | part of Map (`Model.mapGain_le_one`) | gain W/R ≤ 1 |
+  | Governor | gain bound | Governor: unitary feedback, gain 1 (`UnitaryPillars.feedback_governor`) and the carried suppression term | drops out of the neutral bill |
+  | handoffs | Toll (α^n) | Toll legs: legs·α/(1−α), additive (`CorrectionsII.toll_formula`) | tension: a neutral bill needs multiplicative α^n (`DepthEvents`), which the row's Toll does not supply; open |
+  | share | Capacity | Capacity: held provision; share of the reference's services | equal (o fixed) |
+  | closing and return structure | (unassigned) | Protocol: holonomy −πχ along a closing branch, return-coordination saving | the generation-dependent term |
+  Closing branch: in the canonical row a closing branch is a Protocol saving ("Closing records drop
+  their long branches and pay none"; holonomy −πχ), not a billable visit. `clock_only_excess`
+  charges the tick-0 return as a visit, which is the non-canonical reading; revise it to the row's.
+  The size of ν₂'s saving is open: per branch (4 of 32, ×7/8, ratio 3.43), per packet (4 of 8, ratio
+  6), or Economy over packets as for tau (all four closing packets kept, full discharge, m₂ = 0,
+  excluded). ν₃'s returns match charged tau's, so tau's coordination saving D applies to it too.
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct
