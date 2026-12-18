@@ -26,6 +26,23 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   and the ordering must be rechecked at second order, and with them reference = ν₁ and the
   column-one PMNS phase (ParticleTransfer). Next: decide first-order phase versus second order from
   how a static partner carries phase, then evaluate the seesaw on the neutral link.
+  Zoom-out (2026-12-18), three findings to work:
+  1. First order is zero. νR is the total singlet (E8Constants `ReferenceLink.sterile_singlet`) and
+     locked reference capacity, not a dynamical partner. A nonzero link to a fixed amplitude is a
+     constant drive on νL, which has no normal mode, so persistence (`RayPersistence.beats`, normal
+     modes only) needs the first-order neutral link to vanish. This removes the 10⁸ scale problem.
+  2. Who is massless: Toll. Every persisting isolated record has a positive toll floor
+     (`PillarNecessity.toll_necessary`). The reference neutral is part of the maintained reference,
+     whose toll is the reference record's (thread C), so it needs none of its own; the other two must
+     pay one. That gives m(reference) = 0 < m₂, m₃ without the per-tick firing argument, so
+     reference = ν₁ and normal ordering survive on this route. Audit: that the reference neutral is not
+     a separately priced record.
+  3. Scale hint (not a derivation; data used only as a hint). With m₁ = 0, m₂ ≈ α³ m_e/23 (0.2%) and
+     m₃ ≈ α³ m_e/4 (0.9%), so Δm²₃₁/Δm²₂₁ ≈ (23/4)². Among k ∈ {2,3,4} and denominators below 200
+     this is the only pair inside 1%. α^n is the existing n-handoff attenuation
+     (`DepthEvents.required_handoffs`, `HandoffAdmittance.attenuation_from_admittance`); 23 = ν+σ+χ
+     (`ReferenceRestoration`) and 4 = D or hops per packet (`MassHop.hops_per_packet`). Open: why
+     three handoffs, and which count divides each generation.
 
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
