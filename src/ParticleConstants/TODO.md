@@ -137,6 +137,17 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   (`required_handoffs`), the hinted scale, and the loop is not an out-and-back, so the even-depth
   result (`reciprocal_depth`) does not apply to it. Open: that each link is a handoff event, and how
   the loop's weight divides between ν₂ and ν₃ (ν₁ is on the loop but repaired exactly).
+  Own subsystems (2026-12-18). A charged row is one six-pillar system built from three
+  subsystems, one per PM-3 nested rule (OVERVIEW "Tier Ladder": A ladder, B colour record, C mass
+  interface). The neutral record has the same three rules, realized differently; this is the frame
+  to work in rather than porting the charged row:
+  | Subsystem | Rule | Charged | Neutral | Status |
+  | Aν | 1 Capacity Partitioning | held cone at the right partner | share of residual capacity left after the charged and reference bookings, as gravity's B_res (PM-3 §6) | open: the competing claims |
+  | Bν | 2 Reversible Encoding | colour record | the locked νR merges states (`LockedChannel`); the retained metadata is the internal offset and its drift (`NeutralRows.internal_readings`, `relative_steps`, `clock_character`, `neutral_map`) | done |
+  | Cν | 3 Impedance Matching | mass interface (System 5) | no first-order interface; attenuated coupling over handoffs, as gravity's core-to-surface Protocol (System 6, `DepthEvents`); candidate α³ from the closed neutral loop | candidate |
+  Existing kinematics (`NeutralMotion`, `NeutralAxial`) belong to the moving-record execution, not the
+  price. The ratio question is Aν's: which claims share the residual capacity (PM-3 Rule 1;
+  `General.Service`: cycle service shares equal cycle demand shares).
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct
