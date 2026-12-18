@@ -60,14 +60,14 @@ The node's laws hold for every admitted update; its implementation is not open w
   transfer? ParticleAction `NodeBoundary` classifies generation transfers only. Also test whether a
   class-2 (promotion) incidence is a capacity expansion (`InformationTransfer.promotion_expands`)
   and not a handoff. Consumer: ParticleConstants neutral records (Aν and Cν).
-  Zoom-out 2026-12-18. The library already prices a node crossing in two ways.
-  Transfer (mixing): one leg is a probability α, two legs an amplitude α
-  (E8Transfer `NodeElimination.one_leg`, `two_legs`). Maintenance (a mass row): each leg adds
-  the reflected-load series a/(1−a), a = α (ParticleConstants `MassInterface.per_leg_series`,
-  `RowTemplate.row` Toll legs). A neutral comparison corrects the record every refresh and is
-  priced by `SectorMargin.refreshCost` (`linear_assembly`), so it is maintenance. Reading: the
-  silent read route crosses legs 0 (U, class 0) then 1 (K, class 2), so ν₃ pays one Toll leg in
-  Cν, and A stays 0, 1, 2. Steps to audit: (i) the read is maintenance, not transfer; (ii)
-  `RowTemplate.row` pays Toll legs only at tier ≥ 1 (the electron lists legs but pays none), so
-  state why that gate does or does not apply to a neutral read. Hint check only: the transfer
-  reading gives m₃/m₂ ≈ 6α ≈ 0.04; the maintenance reading gives 6 to 6.04 (hint 5.82 ± 0.09).
+  Zoom-out 2026-12-18. A node crossing has one library price: transmission α per leg
+  (`HandoffAdmittance.through_eq_conductance`, E8Transfer `NodeElimination.one_leg`). The Toll
+  legs of `RowTemplate.row` are a different object: held-coordinate probes of the record's own
+  provision (`LocalizationProvision.leg_probes`: 0, σ, σ+χ by tier), not route crossings, so a
+  route crossing cannot be booked there. Test: charged e, μ, τ sit on the same placed classes,
+  and their rows carry no α per class crossing; a record with a reader is maintained at its own
+  interface. Neutral records have no reader (`MassHop.neutrino_unread_by_all`), which is why
+  their repair goes through the reference at all. Hint only: an α on ν₃'s correction gives
+  m₃/m₂ ≈ 6α, a 1/α retry cost gives ≈ 6/α, no crossing cost gives 6 (hint 5.82 ± 0.09).
+  Named premise: what a neutral read's crossing of the reference boundary costs, given that
+  the reader is the reference and not the record.
