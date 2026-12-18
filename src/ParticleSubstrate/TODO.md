@@ -60,3 +60,14 @@ The node's laws hold for every admitted update; its implementation is not open w
   transfer? ParticleAction `NodeBoundary` classifies generation transfers only. Also test whether a
   class-2 (promotion) incidence is a capacity expansion (`InformationTransfer.promotion_expands`)
   and not a handoff. Consumer: ParticleConstants neutral records (Aν and Cν).
+  Zoom-out 2026-12-18. The library already prices a node crossing in two ways.
+  Transfer (mixing): one leg is a probability α, two legs an amplitude α
+  (E8Transfer `NodeElimination.one_leg`, `two_legs`). Maintenance (a mass row): each leg adds
+  the reflected-load series a/(1−a), a = α (ParticleConstants `MassInterface.per_leg_series`,
+  `RowTemplate.row` Toll legs). A neutral comparison corrects the record every refresh and is
+  priced by `SectorMargin.refreshCost` (`linear_assembly`), so it is maintenance. Reading: the
+  silent read route crosses legs 0 (U, class 0) then 1 (K, class 2), so ν₃ pays one Toll leg in
+  Cν, and A stays 0, 1, 2. Steps to audit: (i) the read is maintenance, not transfer; (ii)
+  `RowTemplate.row` pays Toll legs only at tier ≥ 1 (the electron lists legs but pays none), so
+  state why that gate does or does not apply to a neutral read. Hint check only: the transfer
+  reading gives m₃/m₂ ≈ 6α ≈ 0.04; the maintenance reading gives 6 to 6.04 (hint 5.82 ± 0.09).
