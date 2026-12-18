@@ -22,7 +22,6 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
     a calibrated through success. Derive the common upstream scale and apply
     `NeutralRows.linear_assembly` with the resulting transmission per generation.
 
-- **u and d rows.** Parity access is reduced (ParticleSubstrate `WallRestPhase.coherent_relative_held`). Open: visit identity under Common boundary clock (SCOPE): the runner's stream is one of the closure's streams on one owned boundary.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct
   measurement: it comes from the muonium hyperfine splitting (LAMPF 1999) through the bound-state
