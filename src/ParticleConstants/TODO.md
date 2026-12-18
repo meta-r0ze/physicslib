@@ -17,13 +17,12 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   clock-only billing excluded by `NeutralRows.clock_only_tie` and `clock_only_excess`.
   Evaluate ν₃ and ν₂ in electron units and determine the gaps and neutral projectors.
 
-  **Test the active internal clock comparison.** Python enumeration of `MassHop.packets` found that
-  the doubled internal projection of each active neutral packet minus the reference neutral’s is
-  0, U, U + clockInternal in family order (`SilentFrame`, `EPLabelGen.channelE8Gen`). The parent
-  `ClockRing.clockReading` gives 0, −1, −3 without visiting νR. Determine whether maintenance
-  must compare this internal offset separately from the compensating spacetime part, which phase
-  character it reads, and what handoffs and capacity share it books. The fundamental character
-  orders the flags, but other faithful characters reverse them.
+  Exclude **reference maintenance alone** as the source of a separate internal clock bill.
+  `RegulatoryLabels.restores_iff` covers channel, wire and boundary deviations. The unconditional
+  swap restores arbitrary live doublets and exports the displacement (`ClockSites.gauge_stream_repair`,
+  `RecordSupply.disturbance_exported`) without reading either projection in `SilentFrame.frame_split`
+  or `clock_split`. The doubled internal offsets 0, U, U + clockInternal read 0, −1, −3, but
+  using them would require an independently compulsory packet comparison and a character selection.
 
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
