@@ -123,6 +123,20 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   this decomposition has ended twice at the same limit. Zoom out on the system choice: the
   decomposition treats ν₂ and ν₃ as separate records with their own rows; the alternative is that
   they are components of the lepton-doublet reference system, priced inside it.
+  System zoom-out (2026-12-18). Classification: the neutral masses are none of the Tier Ladder's
+  three subsystems (A ladder, B colour record, C mass interface = PM-3 System 5), which all read at
+  the right partner or colour (`MassHop.neutrino_unread_by_all`). Their only scale mechanism is
+  multiplicative attenuation over handoffs, which is PM-3 System 6 (Geometric Depth, Rules 1 & 2):
+  E8Constants `DepthEvents` (`required_handoffs`, `one_way_from_loop`, `closed_loop_handoffs`),
+  the gravity attenuation. So the neutral sector is a System-6-type reading, not a System-5 row,
+  which is why the row's additive Toll legs could not supply α^n.
+  Candidate scale (weak until the link handoffs are shown to occur): the three neutral records form
+  a closed internal loop, R_ref = L_clock, R_clock = L_third, R_third = L_ref (commit 3a656811), with
+  link readings −1, −2, +3 summing to 0, so the loop returns its phase after three links, far below
+  the 43-handoff clock loop (which assumes unit advance per handoff). Three handoffs give α³
+  (`required_handoffs`), the hinted scale, and the loop is not an out-and-back, so the even-depth
+  result (`reciprocal_depth`) does not apply to it. Open: that each link is a handoff event, and how
+  the loop's weight divides between ν₂ and ν₃ (ν₁ is on the loop but repaired exactly).
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct
