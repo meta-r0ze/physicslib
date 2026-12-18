@@ -9,7 +9,7 @@ are the sums of the constituents' catalogue labels (`Catalogue.labels`): `electr
 
 A quark constituent is a catalogue matter entry on a colour channel (`quark`): a generation key,
 a weak sign (`0`: up, `1`: down), a colour axis and a conjugation. The first generation is placed
-index 1 (FC `MassHop.ladder_order`), the strange key placed index 0 (FC `RowTemplate`, s row).
+index 1 (`ParticleAction.MassHop.ladder_order`), the strange key placed index 0 (FC `RowTemplate`, s row).
 
 `colourCount`: per colour axis, quarks minus antiquarks. `ColourNeutral`: every axis has the same
 count, the zero colour weight of the constituents (`rgb` for a baryon, `c cbar` for a meson). The

@@ -19,7 +19,7 @@ module docstrings. Older round-by-round notes are in git history.
 | --- | --- | --- |
 | Amplitude propagation | Local unitary split, conserved norm (`SplitUpdate.update_unitary`, `update_population`) | Physical seeds, coin, factor order, sector admission |
 | Fermion on aligned roots | Exact Wilson domain-wall Hamiltonian; bare rates fixed; doublers gapped (`WilsonRoots`, `FixedWalk`) | Interacting coin, occupied mode |
-| Generations | Three keys; the clock reading separates all three (`GenerationClock`) | Key-to-tier and the family order are in ParticleConstants (`MassHop.ladder_order`, `tierOf`); the frame map for the current is open (TODO, address intertwiner) |
+| Generations | Three keys; the clock reading separates all three (`GenerationClock`) | Branch order is in `ParticleAction.MassHop.ladder_order` and tier pricing in `ParticleConstants.MassHop.tierOf`; the frame map for the current is open (TODO, address intertwiner) |
 | Mass and cost | Line bound pi*Delta per refresh (`LineCount`); one event currency (`MassCurrency`) | Occupied lines; next-order first-generation phase |
 | Automaton pillars | Invariants proved; Causality test bites (48 > 43) | The six pillars of the automaton ("Six pillars of the automaton") |
 | Sector pillars | Capacity and Toll mechanisms (`SectorPillarsCPG`, `SectorToll`); Protocol and Governor at rest in E8Action `RestProtocol` | Map and Margin executions; physical instance |
@@ -543,7 +543,7 @@ See [TODO](TODO.md) for open work and [SCOPE](../../SCOPE.md#named-premises) for
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Clock/key actions, aligned geometry, key-preserving walk and indexed mode placement | GenerationKeys; E8Action.GenerationEncoding/Walls; generic wall algebra | ParticleAction generation identity; ParticleConstants MassHop; ParticleTransfer transport | Check GenerationClock/GenerationIndex, then the ParticleAction pairing bridge. A silent count is not a mass or family. |
+| Clock/key actions, aligned geometry, key-preserving walk and indexed mode placement | GenerationKeys; E8Action.GenerationEncoding/Walls; generic wall algebra | ParticleAction generation identity; ParticleAction.MassHop geometry and ParticleConstants.MassHop pricing; ParticleTransfer transport | Check GenerationClock/GenerationIndex, then the ParticleAction pairing bridge. A silent count is not a mass or family. |
 
 The light-spectrum / carrier-ratio mass route (E8Action `LightSpectrum`, `CarrierRatio`,
 ParticleConstants `SharedFlip`) was retired 2026-12-17; masses are ParticleConstants rows. ParticleSubstrate keeps its

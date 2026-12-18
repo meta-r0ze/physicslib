@@ -32,7 +32,7 @@ span holds only `+-cu` (an `A1`). The spans are empty, `A1`, `A4`.
 
 What these roots are: every silent root of a nonzero key is a lepton mass-hop root, a root
 whose internal part is the right-minus-left carrier difference of one generation (see
-ParticleConstants `MassHop`; downstream, not imported here). The silent counts 2, 8, 0 are
+ParticleAction `MassHop`; downstream, not imported here). The silent counts 2, 8, 0 are
 that generation's in-phase hops over both signs. No lepton packet itself is silent; in the
 aligned chart some colour-2 quark carriers coincide with these hop vectors.
 

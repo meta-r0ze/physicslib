@@ -11,7 +11,7 @@ electron from the ParticleConstants rows and the E8 W mass, with no supplied ord
 
 * **Which key is the electron.** `RowTemplate.leptonRowOf`: placed index 1 (key `(1,0)`) has no
   long branch, so it is the e row; index 0 is mu, index 2 is tau (`lepton_switches`,
-  `MassHop.ladder_order`). `electronKey := Generation.key 1`.
+  `ParticleAction.MassHop.ladder_order`). `electronKey := Generation.key 1`.
 * **The energies.** A charged-lepton record (either chirality, either conjugation) weighs its row:
   `e = 1` (`row_e`), `mu`, `tau` (`row_bounds`). A charged gauge mode (W) weighs
   `sqrt (wMassSquared causalCoupling 1)` (`TopWidth.wMass2`), in electron units. Every other entry

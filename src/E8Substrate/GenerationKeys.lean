@@ -4,7 +4,7 @@ import Mathlib.Tactic
 
 /-! Canonical D4 glue group, nonzero generation keys and their existing index chart.
 The chart is the EP/KA placed order. Which key is which charged-lepton row is a lattice
-fact, not a chart choice: FC `MassHop.ladder_order` (key `(1,0)` = e, `(0,1)` = mu, `(1,1)` = tau;
+fact, not a chart choice: `ParticleAction.MassHop.ladder_order` (key `(1,0)` = e, `(0,1)` = mu, `(1,1)` = tau;
 `RowTemplate.leptonRowOf`).
 Omitted-class indices are a cyclic reindexing, not a second generation type. -/
 namespace E8Substrate

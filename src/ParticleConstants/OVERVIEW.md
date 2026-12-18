@@ -17,6 +17,10 @@ identification; O = open. See [SCOPE](../../SCOPE.md#named-premises).
 
 ## Tier Ladder
 
+[ParticleAction.MassHop](../ParticleAction/MassHop.lean) enumerates the
+lattice branches. [ParticleConstants.MassHop](MassHop.lean) prices them
+and assigns held tiers.
+
 The Tier Ladder is the persistence pattern of elementary fermions. Three
 subsystems split the work, one per PM-3 nested rule. Each fermion row is one
 six-pillar system built from their partition coefficients.
@@ -56,7 +60,7 @@ classifies every premise behind it.
 | Boundary credit | C, Rule-1 credit against Map (parent's Map pays; not a negative Map term) | chi (two boundary-point coordinates) | Named premises |
 | Margin | record, Margin | Delta * marginTerm / provision | Named premises |
 | Governor | record, Governor | 0 (minimal provision) | Named premises |
-| Carried area | C, Capacity | valid returns per Delta^2: tau chi, b sigma, c 1 (`MassHop.held_return_counts`) | Named premises |
+| Carried area | C, Capacity | valid returns per Delta^2: tau chi, b sigma, c 1 (`ParticleConstants.MassHop.held_return_counts`) | Named premises |
 | Carried suppression | C, Governor | sigma per line event per boundary coordinate | Named premises |
 | Return coordination | C, Protocol | D (tau, b), D - 1 (c) | Named premises |
 | Carried legs | C, Toll | Delta a / (1 - a) (Delta open carried branches) | Named premises |
@@ -83,11 +87,11 @@ frame and in-band reference (the vacuum reference has no colour response), and
 support dimension of what it regulates), no owned colour boundary
 (ParticleAction `ColourConfinement.coloured_support_unbounded`), colour localization over the whole held cone
 (`ColourLocalization.colour_localization`), and the family ladder
-(`MassHop.distinct_levels`, `ladder_least`: Nested Rule 2 Reversible Encoding at the mass interface).
+(`ParticleConstants.MassHop.distinct_levels`, `ladder_least`: Nested Rule 2 Reversible Encoding at the mass interface).
 
 Held dimension equals the support dimension of the regulated coordinates; support
 dimensions stop at 2 (`no_support_dimension_three`), so the tier above boundary is the
-budget level. Which tier each generation holds follows from its mass link: `MassHop.closing_pattern` (no, some or only long branches) priced by `PersistenceMechanics.BranchPricing` gives point, line, area (`refresh_pricing`, `ladder_order`). Quarks: after the ParticleAction chart fixes the up-quark link is the neutrino's and the down-quark link the electron's (`EPLabelGen.links_follow_sector_links`); with the rest rule (a record at rest sits on a pure time step; those exist only at the first generation, `MassHop.time_steps_first_generation`, `rest_on_time_steps`) and the family ladder (a family's generations need distinct levels by Reversible Encoding, `MassHop.distinct_levels`; Economy takes the least such levels, `ladder_least`) the patterns give leptons and down quarks 0, 1, 2 and up quarks 0, 2, 3 (`MassHop.down_pattern`, `up_pattern`, `declared_tier_sets`). The tier-1 coefficient is A's fresh count sigma per held event (`RegulationForcing.lepton_row`). A has no fresh tier-2 coordinate (`TierTwoGap.A_has_no_fresh_two`) but keeps its line (`Localization.line_inside_area`); the tier-2 area is C's carried subsystem: carried area (Delta^2 per valid return: chi for tau, `MassHop.held_return_counts`), Governor suppression of self-aliasing (`Localization.carried_suppression`), coordinated returns D (`MassHop.third_return_coordination`) and carried legs Delta a/(1-a). The hop data is the same on all ten aligned clock placements up to glue-key labels (`tools/mass_hop_placements.py`); each is the certified placement moved by a word of clock-silent reflections, which keeps every clock reading (`ClockSymmetry.moveBy_preserves_clockReading`, `moved_placements_aligned`, `moved_placements_distinct`). The neutrino link ends on the map-invisible channel, so the charged interface gives nu no ladder (`MassHop.neutrino_link_unread`).
+budget level. Which tier each generation holds follows from its mass link: `ParticleAction.MassHop.closing_pattern` (no, some or only long branches) priced by `PersistenceMechanics.BranchPricing` gives point, line, area (`ParticleConstants.MassHop.refresh_pricing`, `ParticleAction.MassHop.ladder_order`). Quarks: after the ParticleAction chart fixes the up-quark link is the neutrino's and the down-quark link the electron's (`EPLabelGen.links_follow_sector_links`); with the rest rule (a record at rest sits on a pure time step; those exist only at the first generation, `ParticleAction.MassHop.time_steps_first_generation`, `rest_on_time_steps`) and the family ladder (a family's generations need distinct levels by Reversible Encoding, `ParticleConstants.MassHop.distinct_levels`; Economy takes the least such levels, `ladder_least`) the patterns give leptons and down quarks 0, 1, 2 and up quarks 0, 2, 3 (`ParticleAction.MassHop.down_pattern`, `up_pattern`, `ParticleConstants.MassHop.declared_tier_sets`). The tier-1 coefficient is A's fresh count sigma per held event (`RegulationForcing.lepton_row`). A has no fresh tier-2 coordinate (`TierTwoGap.A_has_no_fresh_two`) but keeps its line (`Localization.line_inside_area`); the tier-2 area is C's carried subsystem: carried area (Delta^2 per valid return: chi for tau, `ParticleConstants.MassHop.held_return_counts`), Governor suppression of self-aliasing (`Localization.carried_suppression`), coordinated returns D (`ParticleConstants.MassHop.third_return_coordination`) and carried legs Delta a/(1-a). The hop data is the same on all ten aligned clock placements up to glue-key labels (`tools/mass_hop_placements.py`); each is the certified placement moved by a word of clock-silent reflections, which keeps every clock reading (`ClockSymmetry.moveBy_preserves_clockReading`, `moved_placements_aligned`, `moved_placements_distinct`). The neutrino link ends on the map-invisible channel, so the charged interface gives nu no ladder (`ParticleAction.MassHop.neutrino_link_unread`).
 
 `RegulationForcing.forced_fresh_bounded` needs eligible-displacement coverage only through
 its target tier. The full-admission `forced_fresh` is its specialization, with the same fresh
@@ -101,7 +105,7 @@ physical admission remains separate from support typing (HadronAction `ClosedHol
 The canonical upstream type has three keys (`E8Substrate.Generation.card`).
 ParticleSubstrate `GenerationClock` supplies their clock geometry. `silent_tier_square` gives silent-root counts 0, 2, 8 = 2 n^2 at the
 reordered keys (observation only). These silent roots are the in-phase lepton mass hops
-(`MassHop.in_phase_hops`); the hop key is the generation key (`MassHop.hop_key`). The
+(`ParticleAction.MassHop.in_phase_hops`); the hop key is the generation key (`ParticleAction.MassHop.hop_key`). The
 open item is the key-to-tier map.
 
 `RegulationForcing` termination and the deleted `GenerationCount` tried to derive
@@ -125,7 +129,7 @@ its own. Protocol: the owner of a sphere saves its covering on a closing path (m
 | b | 2 | carried area held in sigma directions, cone inside it (`colour_carried_term`, `colour_cone_inside_carried`) | colour record | Protocol -D, carried legs; no credit, no holonomy, no suppression (`colour_requires_nothing`) | Conditional (`row_b`) |
 | c | 2 | colour line D Delta plus carried area Delta^2 in one direction (`charm_return_profile`) | colour record | Protocol -(D - 1) (`charm_return_coordination`), carried legs | Conditional (`row_c`, `held_return_counts`, `charm_closing_is_time`) |
 | t | saturation | budget level `v/√2` | not read by colour (`TopReading.top_unread`: decays before one colour read) | `y² = 169/172`: the three unfired colour-read cells reflect (`TopReserve.top_reflects_three`) | `TopReserve.top`: 172.578 GeV against 172.57(29), +0.03 sigma; reading from Decay `TopWidth.top_width_bound` |
-| u | 0 | colour cone D at rest (one closing time step, `MassHop.rest_on_time_steps`) | colour record | none at tier 0 | `row_u`; ms/mu = 42.757 (`sOverU_value`; data about 42.9) |
+| u | 0 | colour cone D at rest (one closing time step, `ParticleAction.MassHop.rest_on_time_steps`) | colour record | none at tier 0 | `row_u`; ms/mu = 42.757 (`sOverU_value`; data about 42.9) |
 | d | 0 | the closure 2 pi chi (runs every boundary stream, `LightPair.down_runs_every_stream`) less u's cone D, booked by u (Rule 1) | colour record | none at tier 0 | `row_d`, `downRow`; ms/mud = 27.220 (`s_over_mud`; FLAG 27.23(10)), mu/md = 0.4669 (`u_over_d`), ms/md = 19.965 (`s_over_d`). Rests on `CoveringAtRest` (runner includes, owner saves) and `BoundaryHolonomyOwnsPath` |
 | nu | none | no ladder (read at the map-invisible right partner) | none (colour singlet) | none (`neutrino_link_unread`) | No selected provision. See [Neutral record](#neutral-record) |
 
@@ -149,7 +153,7 @@ Leptonic screening (`LeptonScreening`): the W and Z read the electric coupling a
 | Error | What went wrong | Fix |
 | --- | --- | --- |
 | Wrong owner | Boundary terms were built with A's tier rule | Moved to C (`BoundaryInterface`) |
-| Double duty | chi was both C's boundary and A's tier-2 increment | A keeps no tier-2 coordinate (`TierTwoGap`); tau's area is C's carried subsystem (`MassHop.third_area`) |
+| Double duty | chi was both C's boundary and A's tier-2 increment | A keeps no tier-2 coordinate (`TierTwoGap`); tau's area is C's carried subsystem (`ParticleConstants.MassHop.third_area`) |
 | Wrong pillar | tau's line term was sought in Toll, which only adds | Moved to the carried subsystem's Governor (`Localization.carried_suppression`) |
 | Double count | Unit billed for isolated rows only; Margin added on top of the electron floor | `UnitSubsumption` |
 
@@ -160,8 +164,12 @@ tau area), chi(S^0) (tier-2 slice ends, a retired A-side candidate).
 
 ## Neutral record
 
+[NeutralCarriers](../ParticleAction/NeutralCarriers.lean) owns the endpoint,
+offsets, silent routes and relay tests. [NeutralRows](NeutralRows.lean)
+uses those results for the gain bound and conditional price.
+
 A neutral record has no charged reader: the static neutral endpoint is the locked
-singlet (`MassHop.neutrino_unread_by_all`, `NeutralRows.endpoint`, `occupied_zero`,
+singlet (`ParticleAction.MassHop.neutrino_unread_by_all`, `ParticleAction.NeutralCarriers.endpoint`, `occupied_zero`,
 `gauge_fixed`). The first-order link is zero (`LockedChannel.locked_channel_decouples`).
 The reference ν₁ is repaired exactly every refresh, so it is massless
 (`ClockSites.gauge_stream_repair`, `VevEvent.time_never_fires`). ν₂ and ν₃ are read on the
@@ -169,7 +177,7 @@ active bank. Each is one system with three PM-3 subsystems.
 
 | Subsystem | What it supplies | Result | Status |
 | --- | --- | --- | --- |
-| Bν Reversible Encoding | Internal offset and linear correction gain | Offsets 0, −1, −3 steps (`internal_readings`, `relative_steps`). With one turn per period and tolerance π, gains 2/43 and 6/43 (`neutral_map`, `clock_character`, `SectorMargin.cheapest_record`) | Done |
+| Bν Reversible Encoding | Internal offset and linear correction gain | Offsets 0, −1, −3 steps (`internal_readings`, `relative_steps`). With one turn per period and tolerance π, gains 2/43 and 6/43 (`neutral_map`, `E8Substrate.ClockScale.clock_character`, `SectorMargin.cheapest_record`) | Done |
 | Aν Capacity Partitioning | Claims per record | The read transport must be clock-silent. Shortest silent routes: 0, 1, 2 moves; ν₂ by U, ν₃ by U then the clock root cu (`silent_inventory`, `silent_minimum`, `silent_paths`). A non-silent single move exists (`direct_moving_path`) | Open: U crosses no node, K (class 2, promotion) crosses one (`offset_carriers`, `NodeBoundary.legs_values`) |
 | Cν Impedance Matching | Common transmitted fraction | The literal locked three-link cycle has zero amplitude (`internal_cycle`, `locked_cycle`). An active relay can cycle the active packets with the existing companion (`relay_pack`, `relay_needs_tag`, `relay_turn`) | Open: waits for the transmission subsystem (ParticleSubstrate TODO) |
 
@@ -221,10 +229,10 @@ OVERVIEW or another library.
 | Generation count derived in A | Count is upstream (`GenerationClock`) | `CoefficientPremises` |
 | Generation tier from A-side geometry (lazy walk, cone over the silent span, tier = silent dimension, silent packets, breaker count) | The spacetime walk is generation-blind: key zero, same counts at every key | ParticleSubstrate `LineCount.root_zero_key`, `root_counts_at_key`; `GenerationClock.tier_not_silent_dimension`; ParticleAction `TierLedger` |
 | Full silent span as the tier-2 holding | A held four-dimensional region exceeds the budget | `Localization.budget_between_volume_and_four` |
-| Up shift from a conjugate-link orientation flip | The two isospin links are antipodal (`MassHop.isospin_links_antipodal`), orientation reversal is PM-1's invisible symmetry, and relative to the vacuum link it is the e/d link that is reversed, not u | `MassHop`, `E8Constants.LinkMass.link_charge_one` |
-| A-side tier-2 area from complete endpoint comparisons on cone slices (`TierTwoRegulation`, `SliceBoundary`, `NerveReading`) and its midpoint line price | A has no fresh tier-2 coordinate and the walk is generation-blind; the tier-2 area comes from carried mass-link round trips | `TierTwoGap.A_has_no_fresh_two`, `MassHop.refresh_pricing`; modules deleted, git history |
+| Up shift from a conjugate-link orientation flip | The two isospin links are antipodal (`ParticleAction.MassHop.isospin_links_antipodal`), orientation reversal is PM-1's invisible symmetry, and relative to the vacuum link it is the e/d link that is reversed, not u | `MassHop`, `E8Constants.LinkMass.link_charge_one` |
+| A-side tier-2 area from complete endpoint comparisons on cone slices (`TierTwoRegulation`, `SliceBoundary`, `NerveReading`) and its midpoint line price | A has no fresh tier-2 coordinate and the walk is generation-blind; the tier-2 area comes from carried mass-link round trips | `TierTwoGap.A_has_no_fresh_two`, `ParticleConstants.MassHop.refresh_pricing`; modules deleted, git history |
 | Top saturation from hop-leg reserve (short forward leg of the up third generation) | The left-right hop is the record's internal step, not Rule 3's bulk-to-boundary interface, so its legs carry no reserve meaning | `MassHop`; PM-3 System 5 |
-| Hop lag statistics alone as the tier | Index 1 is a point (rest packet), but indices 0 and 2 scale alike (about Delta by final separation, Delta^2/2 by swept region) under both Economy and uniform branches. Nested repair also fails: the return half-step of a hop reads the negative, so an out-of-phase hop is always undone by the return and failures never nest | `MassHop.rest_packet_iff`, `in_phase_per_packet` |
+| Hop lag statistics alone as the tier | Index 1 is a point (rest packet), but indices 0 and 2 scale alike (about Delta by final separation, Delta^2/2 by swept region) under both Economy and uniform branches. Nested repair also fails: the return half-step of a hop reads the negative, so an out-of-phase hop is always undone by the return and failures never nest | `ParticleAction.MassHop.rest_packet_iff`, `in_phase_per_packet` |
 | State-flag billing of neutral comparisons (per-tick flag (1−cos θ)/2 as cost, return-visit bills, clock-residue ties, packet subdivision) | The library prices correction linearly at tolerance π (`MinimumMargin.correctionCost`); the flag is a read, not a cost. Per-tick firing gives a scale about 10⁸ too large | Removed from `NeutralRows` 2026-12-18, git history |
 | Charged branch tests on the neutral sign (`lepton_pattern` test, reciprocal depth legs, one-wall ray, diagonal-flip Schur profile) | No charged interface reads the neutral record; the tests assign no address or price | Removed from `NeutralRows` 2026-12-18, git history |
 | Kinetic neutral models (Wilson walk, axial two-wall restriction) and lepton-transfer floor bookings as the neutral mass source | They supply no generation-dependent rest term; a transfer booking has no splitting information | `NeutralMotion`, `NeutralAxial`, ParticleTransfer `LeptonBooking.no_split` |

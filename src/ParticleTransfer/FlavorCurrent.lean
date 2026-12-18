@@ -82,7 +82,7 @@ theorem jarlskog_adjoint (V : M) : CKM.jarlskog Vᴴ = - CKM.jarlskog V := by
 Paper II's `T₊` (`upstream_raising`), and the raising vertex in the mass basis is
 `mixing Uupper Ulower` (`charged_in_mass_basis`). In the lepton doublet the upper member
 (`T₃ = +1/2`) is the neutrino: its hop roots are the up quark's, and the electron's are their
-negatives (ParticleConstants `MassHop.isospin_links_antipodal`). So the lepton vertex is
+negatives (`ParticleAction.MassHop.isospin_links_antipodal`). So the lepton vertex is
 `mixing Uν Ue`. The PMNS readout `Ueᴴ Uν` puts the charged leptons, the lower member, on the rows:
 it is the adjoint, and its Jarlskog sign is reversed. The CKM readout `Uuᴴ Ud` is the vertex
 itself. So one oriented vertex phase in both sectors reads with opposite signs in the CKM and

@@ -5,7 +5,7 @@ import ParticleConstants.BoundaryInterface
 The coordinates first regulated at tier two are the boundary family, which C owns, so A adds no
 fresh coordinate at tier two (`A_has_no_fresh_two`). A tier-two record keeps A's line
 (`Localization.line_inside_area`); its area is C's carried subsystem
-(`MassHop.third_area`, `Localization.carried_suppression`).
+(`ParticleConstants.MassHop.third_area`, `Localization.carried_suppression`).
 -/
 noncomputable section
 namespace ParticleConstants.TierTwoGap

@@ -1,6 +1,6 @@
 """MassHop placement robustness (check; no data).
 
-`ParticleConstants.MassHop` uses one certified aligned placement of the spacetime D4
+`ParticleAction.MassHop` uses one certified aligned placement of the spacetime D4
 (`E8Action.ClockAlignment`). `tools/clock_slice_alignment.py` finds ten aligned
 placements with clock-word readings {-1: 6, +1: 6}. This script recomputes the mass-hop
 data on each: for every ordered pair of internal packets joined by a hop class, the

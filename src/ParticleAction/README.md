@@ -9,6 +9,7 @@ Data stay in `tools/e8p`.
 | Start here | Modules / guide |
 | --- | --- |
 | Catalogue and labels | `Catalogue`, `CatalogueSpin`, `CatalogueGauge`, `CatalogueSelection`, `EPLabelGen` |
+| Packet geometry | [MassHop](MassHop.lean), [NeutralCarriers](NeutralCarriers.lean) |
 | Stability thresholds | `CatalogueSelection.ThresholdStable`, `threshold_forbids_decay`, `negative_threshold` |
 | Units | `SharedUnits`, `PhysicalUnits` |
 | Node machine | `NodeInterface`, `NodeBoundary`, `NodeRecord`, `NodeLaws`, `NodeReferenceSelection`, `DensityGrain`, `PacketCurrent`; flavour transfer in `Transfer.ActiveAddress`, `Transfer.FirstTransfer`; schedule in `MaximinRefresh`, `SectorBudget`, `FlipReadPricing`, `JointSuccessorConstraints`, `RootCollisionRoutes`, `WallCrossing` |

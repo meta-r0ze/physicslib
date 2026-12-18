@@ -45,7 +45,7 @@ theorem atmospheric_wall :
 /-- **The reference exchange is the μ–τ exchange.** On the omitted chart the charged rows
 e, μ, τ have addresses 0, 2, 1 (`packet`), and `referenceOmittedExchange` swaps addresses 1 and 2
 while fixing the reference's 0. So the pair balanced by `ReferenceFlavor.reference_omitted_pair_balance`
-is μ and τ, from the family order (ParticleConstants `MassHop.ladder_order`) and the chart, not as an
+is μ and τ, from the family order (`ParticleAction.MassHop.ladder_order`) and the chart, not as an
 application input. The exchange does not preserve walls (`atmospheric_wall`). -/
 theorem reference_exchange_mu_tau :
     referenceOmittedExchange (indexTransport 0) = indexTransport 2 ∧

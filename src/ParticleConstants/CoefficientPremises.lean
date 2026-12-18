@@ -15,7 +15,7 @@ A Standard Model formula is never `mathematics`: the substrate is compared with 
 from it. Such a premise is `model` until its E8 counterpart is derived.
 
 The generation count is an upstream input to Subsystem A (ParticleSubstrate `GenerationClock`). Which tier each
-generation holds follows from its mass link (`MassHop.closing_pattern`, `ladder_order`,
+generation holds follows from its mass link (`ParticleAction.MassHop.closing_pattern`, `ladder_order`,
 `declared_tier_sets`).
 
 The registry records classes and citations. It proves no new physics. A `model` premise stays a named
@@ -65,19 +65,19 @@ def premisesOf : Kind → List Premise
     ⟨"ConeDimensionIdentification: tier n holds an n-dimensional region", upstream,
       "SupportDimension.held_is_support_dimension, given that tier n regulates a coordinate of support dimension n (keyToTier below)"⟩,
     ⟨"keyToTier for leptons and quarks: tier per generation from the mass-link closing pattern", upstream,
-      "MassHop.closing_pattern, ladder_order, lepton_pattern, down_pattern, up_pattern, tierOf, refresh_pricing with PersistenceMechanics.BranchPricing.least_cost (per-tick firing: E8Action.MassCurrency.energy_events); quark links fixed by EPLabelGen.links_follow_sector_links"⟩,
+      "ParticleAction.MassHop.closing_pattern, ParticleAction.MassHop.ladder_order, ParticleAction.MassHop.lepton_pattern, ParticleAction.MassHop.down_pattern, ParticleAction.MassHop.up_pattern, ParticleConstants.MassHop.tierOf, ParticleConstants.MassHop.refresh_pricing with PersistenceMechanics.BranchPricing.least_cost (per-tick firing: E8Action.MassCurrency.energy_events); quark links fixed by EPLabelGen.links_follow_sector_links"⟩,
     ⟨"drop priced once, carry priced per tick in flight", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex: each term is an expected count per cycle; Toll counts only transitions that return the configuration"⟩,
     ⟨"held region covers every admitted history (a long branch may occur at any tick)", definition,
       "PersistenceMechanics.MinimumMargin.Persistent quantifies over every admitted disturbance sequence"⟩,
     ⟨"a record at rest occupies a pure time step (no spatial part)", definition,
-      "rest means no spatial motion; MassHop.isTimeStep"⟩,
+      "rest means no spatial motion; ParticleAction.MassHop.isTimeStep"⟩,
     ⟨"rest packet kept", upstream,
-      "MassHop.time_steps_first_generation (time steps exist only at the first generation), rest_on_time_steps, PersistenceMechanics.BranchPricing.rest_strictly_cheapest"⟩,
+      "ParticleAction.MassHop.time_steps_first_generation (time steps exist only at the first generation), ParticleAction.MassHop.rest_on_time_steps, PersistenceMechanics.BranchPricing.rest_strictly_cheapest"⟩,
     ⟨"mass interface reads a record by family and held level; Reversible Encoding makes it injective", definition,
-      "PM-3-Nested/paper/2_nested_persistence.tex Reversible Encoding (PersistenceMechanics.ReversibleEncoding.encode_injective_iff); MassHop.distinct_levels"⟩,
+      "PM-3-Nested/paper/2_nested_persistence.tex Reversible Encoding (PersistenceMechanics.ReversibleEncoding.encode_injective_iff); ParticleConstants.MassHop.distinct_levels"⟩,
     ⟨"family ladder: least strictly increasing levels above the tier floors (up quarks 0, 2, then budget)", upstream,
-      "MassHop.distinct_levels, ladder_admissible, ladder_least, declared_tier_sets; order from ladder_order and BranchPricing.least_cost"⟩,
+      "ParticleConstants.MassHop.distinct_levels, ParticleConstants.MassHop.ladder_admissible, ParticleConstants.MassHop.ladder_least, ParticleConstants.MassHop.declared_tier_sets; order from ParticleAction.MassHop.ladder_order and BranchPricing.least_cost"⟩,
     ⟨"LocalizationByBoundary, owned boundary: the support-dimensional cone", upstream,
       "Localization.localized_of_support_and_economy (admission, SupportRule, MinimalHeld)"⟩,
     ⟨"LocalizationByBoundary, no owned boundary: the whole held cone (colour only)", upstream, "ColourLocalization.colour_localization (Gauss on the D4 shells: every site lies in an admissible field; the field's position is not held, PersistenceMechanics.StateIdentity, ParticleSubstrate ColourMap)"⟩,
@@ -149,7 +149,7 @@ def premisesOf : Kind → List Premise
     ⟨"DynamicalPricing", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex signs: Protocol merges equivalent attempts and creates none, so its saving is the merged structural part of the uncoordinated baseline (E8Substrate.PersistenceCounts.merging_lowers; LedgerSigns)"⟩,
     ⟨"covering phase saved only along a closing branch (mu yes, tau none)", definition,
-      "PM-1-Arch/paper/6_system2_impedance.tex Toll: a branch that does not return the configuration within its phase is not a valid transition (PersistenceMechanics.BranchPricing); MassHop.loop_within_refresh, long_round_trips"⟩,
+      "PM-1-Arch/paper/6_system2_impedance.tex Toll: a branch that does not return the configuration within its phase is not a valid transition (PersistenceMechanics.BranchPricing); ParticleConstants.MassHop.loop_within_refresh, ParticleAction.MassHop.long_round_trips"⟩,
     ⟨"BoundaryHolonomyOwnsPath (P1 subsumed)", definition,
       "PM-5-Decay/paper/6_protocol_ledger.tex Protocol 1: boundary-coupled protocols route 100% of their flux through the chi = 2 boundary, so a lepton's owned boundary is the ring it runs on; the muon pays one 'double-cover spin phase lag (2pi)'. Proved from that reading: BoundaryInterface.wall_double_cover, refresh_is_orientation_reversal, streams_price, path_is_one_stream"⟩]
  | .boundaryCredit =>
@@ -180,17 +180,17 @@ def premisesOf : Kind → List Premise
       "Economy: positive extra cost lowers survival (E8Action.PersistenceSelection.survival_strictAnti); PM-1 Selection Principle"⟩]
  | .carriedArea =>
    [⟨"tier-two link has no closing branch; carried lifetime exactly one refresh", upstream,
-      "MassHop.long_round_trips, third_lifetime_is_refresh, third_area"⟩,
+      "ParticleAction.MassHop.long_round_trips, ParticleAction.MassHop.third_lifetime_is_refresh, ParticleConstants.MassHop.third_area"⟩,
     ⟨"drop priced once, carry priced per tick in flight", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Toll (PersistenceMechanics.BranchPricing)"⟩,
     ⟨"held region covers every admitted history", definition,
       "PersistenceMechanics.MinimumMargin.Persistent quantifies over every admitted disturbance sequence"⟩,
     ⟨"valid returns agree with the reference on every held reading", upstream,
-      "PersistenceMechanics.StateIdentity.validReturns; MassHop.held_return_counts"⟩,
+      "PersistenceMechanics.StateIdentity.validReturns; ParticleConstants.MassHop.held_return_counts"⟩,
     ⟨"what a record holds is what a persisting component re-establishes every refresh", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Toll: a transition preserves the defect when it returns the configuration up to what the defect cannot see (PersistenceMechanics.StateIdentity)"⟩,
     ⟨"hop roots read interaction directions; boundary wires are the time orientations", upstream,
-      "MassHop.direction, charm_link_directions, charm_closing_is_time, third_links_read_no_direction; RowTemplate.boundary_wires_are_time"⟩,
+      "ParticleAction.MassHop.direction, ParticleAction.MassHop.charm_link_directions, ParticleAction.MassHop.charm_closing_is_time, ParticleAction.MassHop.third_links_read_no_direction; RowTemplate.boundary_wires_are_time"⟩,
     ⟨"tau's boundary-orientation reversal is invisible", upstream, "E8Substrate.PersistenceCounts.toll_identity"⟩,
     ⟨"a colour record's carried hold contains its cone (Rule 1)", upstream, "RowTemplate.colour_cone_inside_carried"⟩]
  | .carriedSuppression =>
@@ -200,17 +200,17 @@ def premisesOf : Kind → List Premise
       "PM-1-Arch/paper/6_system2_impedance.tex Governor restricts transitions that threaten viability; Toll filter Causality: no self-aliasing"⟩,
     ⟨"restriction only lowers a count", upstream, "E8Substrate.PersistenceCounts.restriction_lowers"⟩]
  | .returnCoordination =>
-   [⟨"each packet's hops form a D-direction frame", upstream, "MassHop.hop_frame"⟩,
+   [⟨"each packet's hops form a D-direction frame", upstream, "ParticleAction.MassHop.hop_frame"⟩,
     ⟨"same-tick returns are one event; a return at the refresh is the refresh event", definition,
       "PM-1-Arch/paper/6_system2_impedance.tex Protocol merges equivalent attempts (PersistenceMechanics.ReturnCoordination)"⟩,
     ⟨"Economy keeps the packets with the fewest remaining events", upstream,
-      "PersistenceMechanics.ReturnCoordination.fewest_events; MassHop.third_return_coordination, third_quark_coordination"⟩,
-    ⟨"every c packet saves D - 1", upstream, "MassHop.charm_return_coordination"⟩]
+      "PersistenceMechanics.ReturnCoordination.fewest_events; ParticleConstants.MassHop.third_return_coordination, ParticleConstants.MassHop.third_quark_coordination"⟩,
+    ⟨"every c packet saves D - 1", upstream, "ParticleConstants.MassHop.charm_return_coordination"⟩]
  | .carriedLegs =>
    [⟨"a carried branch is an open hop at the interface", definition,
       "PM-3-Nested/paper/1_introduction.tex System 5 with Rule 3: interface restoration is reflection (CorrectionsII.RestorationByLeg); a branch that has not returned is still reflecting"⟩,
     ⟨"Delta branches open at once (one per tick, lifetime Delta)", upstream,
-      "MassHop.third_lifetime_is_refresh; PersistenceMechanics.BranchPricing"⟩,
+      "ParticleAction.MassHop.third_lifetime_is_refresh; PersistenceMechanics.BranchPricing"⟩,
     ⟨"bounce series a/(1-a) per open leg", upstream, "MassInterfaceCavity.per_leg_series"⟩,
     ⟨"SubstrateLegIdentification (a = causalCoupling)", definition,
       "PM-2-Action/paper/4_appendix_impedance_power_transfer.tex: coupling-event probability scales as 1/Z_vac = alpha; PM-1 Closure c0 = 1 fixes the constant"⟩,

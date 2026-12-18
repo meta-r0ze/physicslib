@@ -93,7 +93,7 @@ def entry : Kind → Entry
    ["MinimalRegulation; viable restriction; removal-price scope; not a proof of B colour isolation or controller cost"],.namedPremise⟩
  | .carriedArea => ⟨.fixed .C,.capacity,fun _ => chi,
    "valid returns times Delta^2 (carried lifetime one refresh): tau chi, b sigma, c 1",
-   "MassHop.third_area; third_lifetime_is_refresh; held_return_counts; RowTemplate.colour_cone_inside_carried",
+   "ParticleConstants.MassHop.third_area; ParticleAction.MassHop.third_lifetime_is_refresh; ParticleConstants.MassHop.held_return_counts; RowTemplate.colour_cone_inside_carried",
    ["carried branches; held region covers every history; valid returns agree on every held reading (state identity)"],.namedPremise⟩
  | .carriedSuppression => ⟨.fixed .C,.governor,fun _ => sigma,
    "E8Substrate.E8Values.sigma per line event per boundary coordinate",
@@ -101,11 +101,11 @@ def entry : Kind → Entry
    ["owned boundary; LocalizationByBoundary; self-aliasing onto the record's own configuration coordinate is suppressed"],.namedPremise⟩
  | .returnCoordination => ⟨.fixed .C,.protocol,fun _ => D,
    "coordinated returns per packet: D for tau and b, D - 1 for c (RowTemplate.Switches.saving)",
-   "MassHop.hop_frame; third_return_coordination; third_quark_coordination; charm_return_coordination; PersistenceMechanics.ReturnCoordination",
+   "ParticleAction.MassHop.hop_frame; ParticleConstants.MassHop.third_return_coordination; ParticleConstants.MassHop.third_quark_coordination; ParticleConstants.MassHop.charm_return_coordination; PersistenceMechanics.ReturnCoordination",
    ["same-tick returns are one event; a return at the refresh is the refresh; Economy keeps the fewest-event packets"],.namedPremise⟩
  | .carriedLegs => ⟨.fixed .C,.toll,fun _ => toll Delta causalCoupling,
    "CorrectionsII.toll Delta E8Substrate.causalCoupling (Delta open carried branches)",
-   "MassInterface.per_leg_series; MassHop.third_lifetime_is_refresh; RowTemplate.row",
+   "MassInterface.per_leg_series; ParticleAction.MassHop.third_lifetime_is_refresh; RowTemplate.row",
    ["a carried branch is an open hop; one per tick, lifetime Delta; SubstrateLegIdentification; carried load is one event"],.namedPremise⟩
 
 theorem capacity_reference (R : ℝ) : (entry .lineCapacity).reading R=Real.pi*(Delta:ℝ) := rfl

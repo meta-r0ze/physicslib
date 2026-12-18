@@ -4,6 +4,9 @@ The catalogue has no open items. The node's laws hold for every admitted update 
 "Node"). Its primitive program, prices, owners, ports and deadlines are named implementation
 premises, not open work: OVERVIEW, "Lessons from the node and flavour work".
 
+Questions about pricing the `MassHop` and `NeutralCarriers` routes belong in the
+[ParticleConstants TODO](../ParticleConstants/TODO.md).
+
 ## Named premises (not worked unless a value needs them)
 
 - Nonzero reference content and the independent-phase disturbance contract for

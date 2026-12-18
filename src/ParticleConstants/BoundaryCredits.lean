@@ -121,7 +121,7 @@ regulates them, so its interaction direction is a held datum and Toll's valid re
 fixed (only the orientation reversal is invisible, `PersistenceMechanics.StateIdentity.involution_orbit_card`).
 A record without an owned boundary (colour) requires no reference at any tier: nothing it holds
 reads the direction, so every interaction direction is a valid return
-(`MassHop.colour_carried_term`). -/
+(`ParticleConstants.MassHop.colour_carried_term`). -/
 theorem colour_requires_nothing {attach : Reference → Coordinate} {required : ℕ → Finset Reference}
  {parent : Finset Reference} (h : BoundaryReferenceShared false attach required parent) (n : ℕ) :
  required n=∅ := by

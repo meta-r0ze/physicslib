@@ -220,7 +220,7 @@ is a cycle, whereas `LinkFlux.reference_omitted_exchange_reverses_orientation`
 uses a transposition, so the charts do not give the sign contrast. The readout does.
 The charged vertex is one generation-universal T₊ (`FlavorCurrent.upstream_raising`), read
 in the mass basis as `mixing Uupper Ulower` (`charged_in_mass_basis`). The lepton upper member
-is the neutrino (ParticleConstants `MassHop.isospin_links_antipodal`), so the lepton vertex is
+is the neutrino (`ParticleAction.MassHop.isospin_links_antipodal`), so the lepton vertex is
 Uνᴴ Ue. The printed PMNS matrix Ueᴴ Uν is its adjoint, which reverses J
 (`FlavorCurrent.lepton_readout_reverses`). CKM reads the vertex itself. So the positive quark
 sign (the wall-naming convention) gives the negative lepton sine. `LeptonAction.removal_excluded` rules out
@@ -285,7 +285,7 @@ need not derive that formula. [SCOPE](../../SCOPE.md#named-premises) owns the pr
 What finishes the library: the native event (B) as a E8Action `CompositeTransition` whose Map is the
 source/target record overlap, the sector frames (D) on ParticleConstants rows, then each P formula in A re-derived
 from them (TODO). ParticleConstants supplies the rows, the records (`RowRecord`) and the family order
-(`MassHop.ladder_order`).
+(`ParticleAction.MassHop.ladder_order`).
 
 ## Coordinate map and exchanges
 
@@ -302,7 +302,7 @@ Its values are (2,0,1), certified by `TrialityWalk.placed_omission_unique` and
 
 `ParticleAction.Transfer.ExchangeConventions.omitted_key_table` certifies the inverse key table.
 `TrialityWalk.key_index_table` certifies the ParticleAction index/key table. The family column is
-the charged-lepton mass order from ParticleConstants `MassHop.ladder_order`: index 1
+the charged-lepton mass order from `ParticleAction.MassHop.ladder_order`: index 1
 holds a point, index 0 a line, index 2 an area. It uses no ParticleTransfer reading.
 
 | Canonical exchange | Omitted-class action | ParticleAction placed action | Key pair exchanged | Fixed key | Certificate |
@@ -325,7 +325,7 @@ omitted chart. `paper_on_rule` checks their equal norms in column one.
 `ReferenceSelection.turn` fixes index 0 and rotates the two other columns.
 This leaves the reference unchanged without fixing the complementary eigenvectors.
 
-The family order comes from ParticleConstants rows (`MassHop.ladder_order`), not from the keys: a bijection
+The family order comes from ParticleConstants rows (`ParticleAction.MassHop.ladder_order`), not from the keys: a bijection
 alone does not select names (`coordinate_bijection_does_not_select_names`). Reference-label
 arguments constrain geometry or a supplied matrix. Wall-gap order is not a mass order (masses are
 ParticleConstants rows). The catalogue key cells remain O for the current/basis admission (the carry, above).
@@ -434,7 +434,7 @@ Git hash `f0a511e` preserves the pre-sweep text and code.
 | Equate pair orientation with the weak partner | The current bank and weak sign are separate retained data. | `OrientationDoublet.classOrder_orientation`, `weak_classOrder`. | `f0a511e` |
 | Derive mixing from a fully symmetric incidence link | The doublet basis stays free; a shared protected state forces mixing zeros. | `ParticleAction.Transfer.GenerationLink.light_mixing_free`, `GenerationBreaking.pmns_no_shared_state`. | `f0a511e` |
 | Shared weak-fraction reading of the old clock-ratio formula | It is an algebraic identity, not the current weak-fraction output. | `ClockRatioIdentity` (deleted 2026-12-08). | `f0a511e` |
-| Omitted-class names 2, 1, 0 for e, mu, tau (wall readout) | A different row convention from the PMNS rows; the family order is set by the ParticleConstants rows. | `ParticleAction.Transfer.ExchangeConventions`; ParticleConstants `MassHop.ladder_order`. | `f0a511e` |
+| Omitted-class names 2, 1, 0 for e, mu, tau (wall readout) | A different row convention from the PMNS rows; the family order is set by the ParticleConstants rows. | `ParticleAction.Transfer.ExchangeConventions`; `ParticleAction.MassHop.ladder_order`. | `f0a511e` |
 
 Working details and conditional hypotheses stay in Lean module docstrings.
 The source is the ground truth. Build changed modules with `./build.sh fast`,

@@ -430,17 +430,17 @@ theorem tau_binding_holds {Q : Type*} [PersistenceMechanics.PillarNecessity.Prot
     (by have := tauBinding_lt; have := Real.pi_gt_d6; push_cast; linarith)
 
 /-- **The tau's binding is its return coordination.** On the lattice some kept tau packet has
-branches that all return exactly at the refresh (`MassHop.loop_within_refresh`): coordinating them
+branches that all return exactly at the refresh (`ParticleConstants.MassHop.loop_within_refresh`): coordinating them
 is a coherent `ReturnBinding`, which saves every return (`ReturnBinding.saves_all`). Its saving is
-the row's Protocol term `-D` (`MassHop.third_return_coordination`). Reading: the binding of a row
+the row's Protocol term `-D` (`ParticleConstants.MassHop.third_return_coordination`). Reading: the binding of a row
 with no closing branch is its return coordination (PM-1 Protocol). -/
 theorem tau_return_binding :
     ∃ b : PersistenceMechanics.ReturnCoordination.ReturnBinding, b.refresh = 43 ∧ b.Coherent := by
-  have h : ∃ p ∈ MassHop.packets 2 (MassHop.leptonL 1), MassHop.hopsFrom 2 1 p ≠ [] ∧
-      ∀ r ∈ MassHop.hopsFrom 2 1 p, MassHop.bestReturn 2 p r = 43 := by
+  have h : ∃ p ∈ ParticleAction.MassHop.packets 2 (ParticleAction.MassHop.leptonL 1), ParticleAction.MassHop.hopsFrom 2 1 p ≠ [] ∧
+      ∀ r ∈ ParticleAction.MassHop.hopsFrom 2 1 p, ParticleAction.MassHop.bestReturn 2 p r = 43 := by
     decide +kernel
   obtain ⟨p, -, hne, hall⟩ := h
-  refine ⟨⟨(MassHop.hopsFrom 2 1 p).map (MassHop.bestReturn 2 p), 43⟩, rfl, ?_, ?_⟩
+  refine ⟨⟨(ParticleAction.MassHop.hopsFrom 2 1 p).map (ParticleAction.MassHop.bestReturn 2 p), 43⟩, rfl, ?_, ?_⟩
   · simpa using hne
   · intro r hr
     obtain ⟨x, hx, rfl⟩ := List.mem_map.1 hr

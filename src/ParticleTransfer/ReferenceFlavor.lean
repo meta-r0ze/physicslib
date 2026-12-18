@@ -10,7 +10,7 @@ In omitted-class coordinates the reference exchange is
 ParticleAction.Transfer.ExchangeConventions.referenceOmittedExchange. A state invariant under it has
 v1 = v2 (`reference_omitted_invariant_iff`). The reference's state is invariant directly: it carries
 only its axis, which the exchange fixes, and its neutral endpoint has no gauge response
-(ParticleConstants `NeutralRows.gauge_fixed`). The cost route below (`reference_omitted_pair_balance`)
+(ParticleAction `NeutralCarriers.gauge_fixed`). The cost route below (`reference_omitted_pair_balance`)
 is an alternative that needs invariance and uniqueness as hypotheses. This
 permutation is NOT the raw clock exchange. Keeping both clock and reference
 rays fixes all ParticleAction keys instead (TrialityWalk.reference_ray_fixes_generations).

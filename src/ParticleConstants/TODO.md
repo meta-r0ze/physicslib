@@ -22,11 +22,7 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
     (ParticleSubstrate TODO). It decides whether A = 0, 1, 2 and whether K's crossing is ν₃'s extra
     capacity or an α handoff in Cν.
   - **Cν (Impedance Matching).** The common scale. Waits for the transmission subsystem.
-  - **Move the lattice layer down.** MassHop's packet and hop geometry (`packets`, `hopRoots`,
-    `hopsFrom`, returns, branches, directions, time steps) are lattice facts in a constants
-    library. Move them to ParticleAction. Then move the structural part of NeutralRows
-    (endpoint, offsets, silent routes, relay) next to them. NeutralRows keeps the pricing
-    (`neutral_map`, `unheld`, `linear_assembly`).
+
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct

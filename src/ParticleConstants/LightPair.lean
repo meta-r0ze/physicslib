@@ -4,7 +4,7 @@ import E8Substrate.Descartes
 /-!
 # The light pair holds its composite's boundary covering
 
-u and d are the only colour records at rest (`MassHop.time_steps_first_generation`,
+u and d are the only colour records at rest (`ParticleAction.MassHop.time_steps_first_generation`,
 `rest_on_time_steps`), and a lone colour record owns no boundary (ParticleAction
 `ColourConfinement.coloured_support_unbounded`); their composites do (Hadrons
 `NucleonInterface.no_flux_admissible`, `ColourSinglet`). One spin-half degree-one cover of an owned
@@ -32,7 +32,7 @@ ratio: with `(u + d)/2 = pi chi`, `s_over_mud` gives `ms/mud = 27.220` (FLAG 202
 
 **The split (reading `ClosureByDown`).** Closing a sphere takes `chi` full turns
 (`E8Substrate.Descartes.sphere_two_turns`). d closes on both time orientations, `chi` of them; u on
-one (`MassHop.closing_time_steps`). The counts agree (`down_orientations_are_turns`); the reading is
+one (`ParticleAction.MassHop.closing_time_steps`). The counts agree (`down_orientations_are_turns`); the reading is
 one full turn per closing orientation, so d closes the sphere. This is proved from the lattice:
 d's closing orientations are both time orientations, so d runs every boundary stream, and each run
 stream turns `2 pi` per double cover (`down_runs_every_stream`, `down_streams_close`). u runs one
@@ -142,25 +142,25 @@ theorem pair_split {dPair dWhole : ℝ} {pair whole : PersistenceMechanics.Ledge
 
 /-- **d has as many closing time orientations as the sphere has full turns to close.** Closing a
 `chi = 2` surface takes two full turns for any triangulation (`E8Substrate.Descartes.sphere_two_turns`);
-d closes on both time orientations, `chi` of them (`MassHop.closing_time_steps`). `ClosureByDown`
+d closes on both time orientations, `chi` of them (`ParticleAction.MassHop.closing_time_steps`). `ClosureByDown`
 reads this equality of counts as one turn per orientation. -/
 theorem down_orientations_are_turns {V F E : ℕ} (T : E8Substrate.Descartes.Triangulation V F)
     (hE : 3 * F = 2 * E) (hχ : (V : ℝ) - E + F = 2) (c : Fin 3) :
     (∑ v, E8Substrate.Descartes.defect T v) / (2 * Real.pi) =
-      (MassHop.closingTimeSteps 1 (.inl (c, 1)) (.inr (.inl (c, 1))) : ℝ) := by
-  rw [E8Substrate.Descartes.sphere_two_turns T hE hχ, (MassHop.closing_time_steps c).2.1, chi_eq]
+      (ParticleAction.MassHop.closingTimeSteps 1 (.inl (c, 1)) (.inr (.inl (c, 1))) : ℝ) := by
+  rw [E8Substrate.Descartes.sphere_two_turns T hE hχ, (ParticleAction.MassHop.closing_time_steps c).2.1, chi_eq]
   norm_num
 
 /-! ## d runs every boundary stream; u runs one inside it -/
 
 /-- The boundary streams a record at rest runs: its closing time orientations
-(`MassHop.closingOrientations`), carried to the wall walk's streams by a bijection `e`. The time
+(`ParticleAction.MassHop.closingOrientations`), carried to the wall walk's streams by a bijection `e`. The time
 orientations are the boundary wires (`RowTemplate.boundary_wires_are_time`), whose orientations the
 walk's direction reads (`Coefficients.hop_orientation_native`). Every result below holds for every
 such `e`. -/
 def runStreams (e : Bool ≃ BoundaryInterface.Stream) (cL cR : E8Constants.PacketGaugeActions.Channels) :
     Finset BoundaryInterface.Stream :=
-  (MassHop.closingOrientations 1 cL cR).map e.toEmbedding
+  (ParticleAction.MassHop.closingOrientations 1 cL cR).map e.toEmbedding
 
 /-- **`ClosureByDown` from the lattice.** d closes on both time orientations, so it runs every
 boundary stream; u closes on one, so it runs one stream, and that stream lies inside d's: u's part
@@ -171,7 +171,7 @@ theorem down_runs_every_stream (e : Bool ≃ BoundaryInterface.Stream) (c : Fin 
       (∃ s, runStreams e (.inl (c,0)) (.inr (.inl (c,0))) = {s}) ∧
       BoundaryInterface.BoundaryHolonomyOwnsPath (runStreams e (.inl (c,0)) (.inr (.inl (c,0))))
         (runStreams e (.inl (c,1)) (.inr (.inl (c,1)))) := by
-  obtain ⟨_, hd, hu⟩ := MassHop.closing_orientations c
+  obtain ⟨_, hd, hu⟩ := ParticleAction.MassHop.closing_orientations c
   have hd' : runStreams e (.inl (c,1)) (.inr (.inl (c,1))) = Finset.univ := by
     simp only [runStreams, hd, Finset.map_univ_equiv]
   obtain ⟨a, ha⟩ := Finset.card_eq_one.mp hu

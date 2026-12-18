@@ -9,6 +9,7 @@ ParticleTransitions. This library sits between ParticleAction and ParticleTransf
 | --- | --- |
 | [OVERVIEW](OVERVIEW.md) | Subsystems, coefficients, premises, rows and recorded comparisons |
 | [TODO](TODO.md) | Open mechanism work in order |
+| [MassHop](MassHop.lean), [NeutralRows](NeutralRows.lean) | Tier pricing and neutral correction costs from ParticleAction packet geometry |
 | [Coefficients](Coefficients.lean), [CoefficientPremises](CoefficientPremises.lean) | Canonical partition registry and premise classes |
 | [Values](Values.lean) | Public Tier Ladder exports |
 | [SCOPE](../../SCOPE.md#named-premises) | Named physical inputs |

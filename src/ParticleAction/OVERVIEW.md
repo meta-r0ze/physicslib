@@ -1,5 +1,12 @@
 # ParticleAction
 
+## Packet geometry
+
+[MassHop](MassHop.lean) enumerates placed packets, hop roots, return
+profiles and clock directions. [NeutralCarriers](NeutralCarriers.lean)
+checks the lock, offsets, service addresses and relay endpoints.
+ParticleConstants applies the tier and correction prices to these results.
+
 ## What ParticleAction is
 
 ParticleAction catalogues the matter and gauge content that the E8 substrate supplies. It
@@ -253,7 +260,7 @@ retired on 2026-12-15; git keeps them. What they showed:
 
 | This library supplies | Takes from below | Used above | If a result fails |
 | --- | --- | --- | --- |
-| Catalogue generation identity and placed-channel/root tables | GenerationKeys; E8Action.ClockAlignment / ParticleSubstrate.GenerationClock; E8Action.GenerationEncoding/Walls | ParticleConstants MassHop and derived mass readings; ParticleTransfer family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
+| Catalogue generation identity and placed-channel/root tables | GenerationKeys; E8Action.ClockAlignment / ParticleSubstrate.GenerationClock; E8Action.GenerationEncoding/Walls | ParticleConstants.MassHop pricing and derived mass readings; ParticleTransfer family assignment | Check ChannelPlacement.generation_key_bridge and TrialityWalk. Look above for a mass or family failure. |
 
 
 ### Older ledgers still imported

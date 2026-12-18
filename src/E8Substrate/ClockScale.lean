@@ -1,3 +1,5 @@
+import E8Substrate.Clock
+import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import E8Substrate.E8Values
 import E8Substrate.OccupancyCost
 import Mathlib.Tactic
@@ -64,5 +66,26 @@ theorem recordTick_period : periodTime recordTick = 1 := by
 
 theorem recordTick_electron_rate : perElectronTime recordTick 1 E8Values.Delta = 1 := by
   norm_num [perElectronTime, recordTick, E8Values.Delta, E8Values.Delta_eq]
+
+/-- One positive turn per period is the clock reading. The period theorems
+fix the step count and elapsed time. For a uniform lifted phase with this
+winding the step angle is unique, and every signed representative gives
+the standard character. Periodicity alone would also allow higher windings. -/
+theorem clock_character (ω : ℝ)
+    (oneTurn : (addOrderOf (1 : ZMod 43) : ℝ) * ω =
+      2 * Real.pi * periodTime recordTick) (r : ℤ) :
+    ω * r = 2 * Real.pi * r / 43 ∧
+    Complex.exp (↑(ω * r) * Complex.I) = ZMod.stdAddChar (r : ZMod 43) := by
+  have h : addOrderOf (1 : ZMod 43) = 43 :=
+    E8Substrate.Clock.clock_period 43 (by decide)
+  rw [h, recordTick_period, mul_one] at oneTurn
+  norm_num at oneTurn
+  have hw : ω = 2 * Real.pi / 43 := by linarith
+  constructor
+  · rw [hw]; ring
+  · rw [hw, ZMod.stdAddChar_coe]
+    push_cast
+    congr 1
+    ring
 
 end E8Substrate.ClockScale

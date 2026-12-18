@@ -21,11 +21,11 @@ coefficients (`Coefficients`).
 Carried legs: a carried branch has not returned, so it is an open hop at the interface and pays
 the per-leg bounce series `a/(1 - a)` (`MassInterface.per_leg_series`; the `perLeg` premises,
 including "carried load is one event"). With one branch per tick and lifetime `Delta`
-(`MassHop.third_lifetime_is_refresh`), `Delta` branches are open at once: `Delta a/(1 - a)`.
+(`ParticleAction.MassHop.third_lifetime_is_refresh`), `Delta` branches are open at once: `Delta a/(1 - a)`.
 Closing records drop their long branches and pay none.
 
 Charged leptons hold `1`, `1 + sigma Delta`, `1 + sigma Delta + chi Delta^2`
-(`Localization.isolated_provisions`). Their switches come from `MassHop.long_round_trips`
+(`Localization.isolated_provisions`). Their switches come from `ParticleAction.MassHop.long_round_trips`
 (`lepton_switches`): the reference generation has no long branch, the clock generation has
 closing branches, the third generation carries every branch.
 
@@ -55,7 +55,7 @@ structure Switches where
   (`Localization.leg_probes`), `D` for a colour record (`Localization.colour_leg_probe`). -/
   legs : ℕ
   /-- Protocol saving of the coordinated carried returns: `D` for tau and b
-  (`MassHop.third_return_coordination`, `third_quark_coordination`), `D - 1 = 3` for c
+  (`ParticleConstants.MassHop.third_return_coordination`, `third_quark_coordination`), `D - 1 = 3` for c
   (`charm_return_coordination`), `0` for a record that carries nothing. -/
   saving : ℕ
 
@@ -81,10 +81,10 @@ def tauSwitches : Switches := ⟨2, false, true, true, sigma + chi, D⟩
 /-- **The lepton switches are lattice facts.** Placed indices 1, 0, 2 (e, mu, tau): no long
 branch; long and closing branches in every packet; every branch long. -/
 theorem lepton_switches :
-    ((MassHop.packets 1 (MassHop.leptonL 1)).all fun p => MassHop.longBranches 1 p = 0) = true ∧
-    ((MassHop.packets 0 (MassHop.leptonL 1)).all fun p =>
-      decide (0 < MassHop.longBranches 0 p ∧ MassHop.longBranches 0 p < 4)) = true ∧
-    ((MassHop.packets 2 (MassHop.leptonL 1)).all fun p => MassHop.longBranches 2 p = 4) = true := by
+    ((ParticleAction.MassHop.packets 1 (ParticleAction.MassHop.leptonL 1)).all fun p => ParticleAction.MassHop.longBranches 1 p = 0) = true ∧
+    ((ParticleAction.MassHop.packets 0 (ParticleAction.MassHop.leptonL 1)).all fun p =>
+      decide (0 < ParticleAction.MassHop.longBranches 0 p ∧ ParticleAction.MassHop.longBranches 0 p < 4)) = true ∧
+    ((ParticleAction.MassHop.packets 2 (ParticleAction.MassHop.leptonL 1)).all fun p => ParticleAction.MassHop.longBranches 2 p = 4) = true := by
   decide +kernel
 
 /-- The tier-zero provision keeps the unit. By the PM-3 definition
@@ -123,7 +123,7 @@ theorem colour_cone (n : ℕ) : colourRow n 0 = (D : ℝ) * Delta ^ n / overhead
   simp [colourRow]
 
 /-- **The colour cone lies inside b's carried hold (Rule 1).** A tier-2 colour record holds its
-carried area in every interaction direction (`MassHop.colour_carried_term`). Its D colour axes are
+carried area in every interaction direction (`ParticleConstants.MassHop.colour_carried_term`). Its D colour axes are
 interaction directions (any placement `f`; `sigma = 1 + D`), so the colour cone's
 coordinate-event pairs are already among the carried pairs and are not paid twice. The union is
 `sigma * Delta^2`: b's leading term. -/
@@ -136,7 +136,7 @@ theorem colour_cone_inside_carried (shape : E8Substrate.PersistenceCounts.Causal
 
 /-- **The boundary wires are the two time orientations.** The configuration wires split as
 `(D - 1) + 2` (`BoundaryCredits.coordinate_split_counts`), the lattice interaction directions as
-three spatial lines and two time orientations (`MassHop.direction`). The position wires are the
+three spatial lines and two time orientations (`ParticleAction.MassHop.direction`). The position wires are the
 spatial lines, so the two boundary wires, where an owned boundary attaches its references, are
 `t+` and `t-`: a record with an owned boundary reads its time orientation. The position wires
 are the `(D - q)` term of `Derived.configDim` with one time coordinate subtracted
@@ -150,7 +150,7 @@ theorem boundary_wires_are_time :
 /-! ## Colour rows (down family)
 
 Switches from the lattice: s (placed index 0) has a closing branch in every packet, b (index 2)
-carries every branch (`MassHop.down_pattern`, `third_quark_coordination`); a colour record owns no
+carries every branch (`ParticleAction.MassHop.down_pattern`, `third_quark_coordination`); a colour record owns no
 boundary (`BoundaryCredits.colour_requires_nothing`). Provisions: s holds the colour line
 `D Delta` (`Localization.colour_row`); b holds `sigma Delta^2` (`colour_cone_inside_carried`).
 Colour rows are compared only as ratios (`ReadoutScale`); the payload `eta` cancels. -/
@@ -173,18 +173,18 @@ theorem row_b : row bSwitches ((sigma : ℝ) * Delta ^ 2) =
 /-! ## Colour row (up family, c)
 
 c (up, placed index 0, level 2 of the ladder [0, 2, 3]) has two kinds of packet
-(`MassHop.charm_return_profile`): with a closing branch, and without one. It must cover every
+(`ParticleAction.MassHop.charm_return_profile`): with a closing branch, and without one. It must cover every
 packet (tier rule), so it holds both: the colour line `D Delta` where long branches are dropped
 (as s), and a carried area `Delta^2` where they are not.
-The carried area is held once (`MassHop.held_return_counts`): c's closing branch is the forward
-time step on the parent clock (`MassHop.charm_closing_is_time`: direction `t+`, clock reading 0),
+The carried area is held once (`ParticleConstants.MassHop.held_return_counts`): c's closing branch is the forward
+time step on the parent clock (`ParticleAction.MassHop.charm_closing_is_time`: direction `t+`, clock reading 0),
 which re-establishes one direction every tick; b, whose hops read no direction, has `sigma`.
 The colour record's D coordinates are the three spatial lines and its own time
 (`RegulationConsequences.colour_configuration_D`), and its time is not the parent clock
 (`RegulationConsequences.colour_cadence_not_parent`). So the held direction is not a colour
 coordinate: the line and the area share no coordinate-event pair.
 So c holds `Delta^2 + D Delta`. Protocol: every c packet saves 3 and leaves one event
-(`MassHop.charm_return_coordination`), so c's saving is `D - 1 = 3`. -/
+(`ParticleConstants.MassHop.charm_return_coordination`), so c's saving is `D - 1 = 3`. -/
 
 def cSwitches : Switches := ⟨2, true, true, false, D, 3⟩
 
@@ -224,7 +224,7 @@ inductive LeptonRow | e | mu | tau deriving DecidableEq, Repr
 
 /-- **The placed-index to lepton-row map is a lattice fact.** Placed index 1 (key `(1,0)`) has no
 long branch (e), index 0 has long and closing branches (mu), index 2 has only long branches (tau)
-(`lepton_switches`, `MassHop.ladder_order`, `MassHop.ladder_keys`). -/
+(`lepton_switches`, `ParticleAction.MassHop.ladder_order`, `ParticleAction.MassHop.ladder_keys`). -/
 def leptonRowOf : Fin 3 → LeptonRow := ![.mu, .e, .tau]
 
 /-- The lepton row values. -/
@@ -312,8 +312,8 @@ theorem b_over_c :
 /-! ## Colour row (up family, u)
 
 u (up, placed index 1, level 0 of the ladder [0, 2, 3]) is a record at rest: rest exists only at
-the first generation (`MassHop.time_steps_first_generation`), and of its two time steps one closes
-every branch (`MassHop.rest_on_time_steps`: long-branch counts 0 and 4), which Economy keeps. At
+the first generation (`ParticleAction.MassHop.time_steps_first_generation`), and of its two time steps one closes
+every branch (`ParticleAction.MassHop.rest_on_time_steps`: long-branch counts 0 and 4), which Economy keeps. At
 tier 0 the template keeps the provision whole (no unit removed, no Toll, no Margin), and the colour
 provision at tier 0 is the cone `D Delta^0 = D` (`colour_cone`). So u is `D`.
 

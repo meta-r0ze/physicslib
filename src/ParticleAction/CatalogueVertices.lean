@@ -21,7 +21,7 @@ Decay `TopWidth.top_contraction` is positive).
 except the total singlet (`ProgramClasses.invisible_iff`, class 4) has a weak partner with nonzero
 charge, so a weak vertex reads it. The total singlet `ν_R` has no weak or colour move; its only
 vertex is the mass link to `ν_L` (`CatalogueRecords.scalar_vertex_allowed`), which the labels allow
-but no channel reads: its right partner is map-invisible (ParticleConstants `MassHop.neutrino_link_unread`). The
+but no channel reads: its right partner is map-invisible (`ParticleAction.MassHop.neutrino_link_unread`). The
 gauge modes and the scalar are read through their vertices (`CatalogueSelection.radiative_template`,
 `neutral_pair`; the mass link).
 

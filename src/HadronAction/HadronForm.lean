@@ -1,6 +1,6 @@
 import HadronSubstrate.Composite
 import HadronSubstrate.StrangeCarrier
-import ParticleConstants.MassHop
+import ParticleAction.MassHop
 import ParticleConstants.SupportDimension
 import ParticleSubstrate.WallRestPhase
 import HadronSubstrate.Units
@@ -33,7 +33,7 @@ physical work allocation.
 
 * `Closes`: the closure switch, FC's covering rule read from the parts. A first-generation quark at
   rest covers the time orientations on which it closes every branch (FC
-  `MassHop.closing_orientations`: d both, u one) with `+1`; its conjugate runs on the `-E` branch,
+  `ParticleAction.MassHop.closing_orientations`: d both, u one) with `+1`; its conjugate runs on the `-E` branch,
   reversing the orientation, with `-1` (`LightPair.conjugate_covers_cancel`); a moving part covers
   both orientations. Identical parts beyond their rest slots move (`restSlots`: colour and
   orientation are not held, spin is; u two, d four), so `uuu` closes (`deltaPlusPlus_closes`).
@@ -95,7 +95,7 @@ theorem charged_switches :
 /-! ## The closure switch -/
 
 /-- A constituent's signed cover of time orientation `t`. A first-generation quark at rest covers
-the orientations on which it closes every branch (`MassHop.closingOrientations`) with `+1`; its
+the orientations on which it closes every branch (`ParticleAction.MassHop.closingOrientations`) with `+1`; its
 conjugate runs on the `-E` branch, reversing the orientation, with `-1`. A moving quark (any other
 key) carries the whole covering in its line (FC `LightPair`, `CoveringAtRest`: no row term, but a
 cover): both orientations, `+1`, or `-1` for its conjugate. Leptons and bosons cover nothing. -/
@@ -104,10 +104,10 @@ def cover (o : Object) (t : Bool) : ℤ :=
   | .inl (anti, g, .inl (c, s)) =>
       if g = light then
         if anti then
-          (if (!t) ∈ ParticleConstants.MassHop.closingOrientations 1 (.inl (c, s))
+          (if (!t) ∈ ParticleAction.MassHop.closingOrientations 1 (.inl (c, s))
               (.inr (.inl (c, s))) then -1 else 0)
         else
-          (if t ∈ ParticleConstants.MassHop.closingOrientations 1 (.inl (c, s))
+          (if t ∈ ParticleAction.MassHop.closingOrientations 1 (.inl (c, s))
               (.inr (.inl (c, s))) then 1 else 0)
       else if anti then -1 else 1
   | _ => 0
@@ -118,7 +118,7 @@ def coverSum (x : Composite) (t : Bool) : ℤ := (x.map fun o => cover o t).sum
 /-! ### How many identical parts can be at rest
 
 A first-generation part at rest sits on a closing time step of its record
-(`MassHop.closing_orientations`: d has two, u one). Identical parts that sit on the same step
+(`ParticleAction.MassHop.closing_orientations`: d has two, u one). Identical parts that sit on the same step
 coincide, and a coincident pair persists only if a label the composite holds tells it apart
 (E8Action `DistinctionEvents`, `StateIdentity`). In a closed composite colour is not held
 (`SingletReference`: a colour axis has no invariant reading, KA `ColourMap`) and the orientation is
@@ -137,12 +137,12 @@ def restKey : Object → Option (Bool × Fin 2)
 
 /-- The rest slots of weak sign `s`: two spin states on each closing time step. -/
 def restSlots (s : Fin 2) : ℕ :=
-  2 * (ParticleConstants.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s)))).card
+  2 * (ParticleAction.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s)))).card
 
 /-- The closing steps do not depend on the colour axis, so colour `0` reads every colour. -/
 theorem closingOrientations_colour_free : ∀ (c : Fin 3) (s : Fin 2),
-    ParticleConstants.MassHop.closingOrientations 1 (.inl (c, s)) (.inr (.inl (c, s))) =
-      ParticleConstants.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s))) := by
+    ParticleAction.MassHop.closingOrientations 1 (.inl (c, s)) (.inr (.inl (c, s))) =
+      ParticleAction.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s))) := by
   decide +kernel
 
 /-- u has two rest slots, d four. -/
@@ -160,7 +160,7 @@ def excess (x : Composite) (anti : Bool) (s : Fin 2) : ℕ :=
 cover missed, with the part's sign (`-1` for a conjugate, which runs on the reversed orientation). -/
 def missed (anti : Bool) (s : Fin 2) (t : Bool) : ℤ :=
   if (if anti then !t else t) ∈
-      ParticleConstants.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s))) then 0
+      ParticleAction.MassHop.closingOrientations 1 (.inl (0, s)) (.inr (.inl (0, s))) then 0
   else if anti then -1 else 1
 
 /-- The moving parts' extra cover. -/
@@ -187,10 +187,10 @@ def Closes (x : Composite) : Prop :=
 theorem strange_ne_light : strange ≠ light := by decide
 
 theorem cover_d (c : Fin 3) (t : Bool) : cover (d c) t = 1 := by
-  simp [cover, d, quark, (ParticleConstants.MassHop.closing_orientations c).2.1]
+  simp [cover, d, quark, (ParticleAction.MassHop.closing_orientations c).2.1]
 
 theorem cover_dbar (c : Fin 3) (t : Bool) : cover (dbar c) t = -1 := by
-  simp [cover, dbar, quark, (ParticleConstants.MassHop.closing_orientations c).2.1]
+  simp [cover, dbar, quark, (ParticleAction.MassHop.closing_orientations c).2.1]
 
 theorem cover_sbar (c : Fin 3) (t : Bool) : cover (sbar c) t = -1 := by
   simp [cover, sbar, quark, strange_ne_light]
@@ -198,7 +198,7 @@ theorem cover_sbar (c : Fin 3) (t : Bool) : cover (sbar c) t = -1 := by
 /-- u covers one orientation `a`; its conjugate covers the reversed one with `-1`. -/
 theorem cover_u (c : Fin 3) : ∃ a : Bool, ∀ t, cover (u c) t = (if t = a then 1 else 0) ∧
     cover (ubar c) t = (if t = !a then -1 else 0) := by
-  obtain ⟨a, ha⟩ := Finset.card_eq_one.mp (ParticleConstants.MassHop.closing_orientations c).2.2
+  obtain ⟨a, ha⟩ := Finset.card_eq_one.mp (ParticleAction.MassHop.closing_orientations c).2.2
   refine ⟨a, fun t => ⟨?_, ?_⟩⟩
   · cases t <;> cases a <;> simp [cover, u, quark, ha]
   · cases t <;> cases a <;> simp [cover, ubar, quark, ha]

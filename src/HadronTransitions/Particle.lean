@@ -53,7 +53,7 @@ def mass : Species → ℝ
   | .kaonPlus => HadronConstants.CompositeMasses.kaonPlus
 
 /-- The species as catalogue objects: a lepton is one EP catalogue entry, a hadron its composite
-(`Composite`). Leptons: first generation key 1, muon key 0, tau key 2 (FC `MassHop.ladder_order`). -/
+(`Composite`). Leptons: first generation key 1, muon key 0, tau key 2 (`ParticleAction.MassHop.ladder_order`). -/
 def constituents : Species → Composite
   | .proton => Composite.proton
   | .neutron => Composite.neutron
@@ -280,7 +280,7 @@ theorem tau_decay :
 /-! ## The massive-neutrino ledger (Review item A5)
 
 `Species.mass` gives the neutrino mass **zero**, so `neutrino_stable` is almost trivial. E8 gives
-the neutrino no mass row (FC `MassHop.neutrino_unread_by_all`), but a physical neutrino may be
+the neutrino no mass row (`ParticleAction.MassHop.neutrino_unread_by_all`), but a physical neutrino may be
 massive. We record the one-parameter **massive
 ledger** `Species.massWith mν` (neutrino/antineutrino carry `mν`; every other species keeps its
 certified mass) and prove that for any `mν ∈ [0,1]` the neutrino stays **stable**: it remains the
