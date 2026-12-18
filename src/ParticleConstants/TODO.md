@@ -42,6 +42,15 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   comparison bill c α^n (1 − cos θ)/2 at θ = 2π|r|/43 (`comparison_bill`). With c and n common,
   m₃/m₂ = sin²(3π/43)/sin²(π/43) ≈ 8.87 (a linear cost would give 3). So the open content is
   exactly c and n per generation.
+  4+5 first pass. Cadence: viability holds at every tick (`PillarNecessity.Persists`, `viable_at`),
+  and the record's coordinate is a lifted angle with a periodic viable set
+  (`UncorrectedWander`), so a drift of r/43 turn per tick crosses any excluded arc within a refresh.
+  The integer winding over a full refresh does not discharge it; correction is per tick. The
+  return branches cannot carry a per-tick correction for ν₃ (every branch is long; returns land at
+  42 or 43, `third_return_profile`), and ν₂'s closing branch exists in only four packets. So both
+  corrections use the reference's per-tick route, with a common n. Then m₃/m₂ = (c₃/c₂) × 8.87.
+  Hint only: the measured ratio ≈ 5.82 needs c₃/c₂ ≈ 0.656, near 2/3. Open: derive the share c per
+  generation (what the reference's per-tick correction capacity is divided over), and n.
 
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
