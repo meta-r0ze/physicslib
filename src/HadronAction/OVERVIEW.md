@@ -33,6 +33,20 @@ identification theta = ParticleConstants row / Delta, the strange, charm and bot
 ParticleConstants `ReadoutScale` preserves common-scale colour ratios; colour isolation does not prove that
 constituent work vanishes or that an external probe must read M/3.
 
+## What the parts derive for the whole (review 2026-12-18)
+
+| Pillar | Derived from the parts | Still an input |
+|---|---|---|
+| Capacity | `Closes` from the quarks' closing orientations; closed holds an area (Δ² cone), open holds lines (`ClosedHold`, `closed_hold_card`); Δ phase per tick (`nucleon_phase`); interface capacity above 10π (`nucleon_binding_capacity`) | Capacity value, part masses |
+| Map | Triality readable for three parts, not one (`three_parts_total_readable`); a closed composite holds no orientation (`heldReading_forced`); cover returns 2 closed, 1 open | Drift and tolerance of the whole |
+| Protocol | A closed composite's binding is its coherent cover binding (`coverBinding_coherent`; used by `closed_nucleon_persists`, `proton_neutron_bindings`); −πD is the ud pair's run (`residual_is_pair_run`) | None for closed composites |
+| Margin / interface | Zero incident colour flux admissible (`no_flux_admissible`); a charged proton's flux shells have no cost floor (`proton_flux_no_floor`) | Boundary response |
+| Toll | An event on a coloured part moves two records: G² (`EventPassages`) | The whole's duration floor |
+| Governor | None | Feedback recurrence |
+
+`nucleon_phase_partition` holds by construction: the interface overhead is defined as
+`max 0 (Δ − Σ part demand)`. It records the booking; it carries no physics.
+
 ## Nucleon whole: pillar and operational-action map
 
 The detailed table, ownership audit and reproducible candidate tests are in
@@ -61,8 +75,6 @@ on the supplied `w` and `w.Persists`; no nucleon-specific whole execution is con
 - The proton and neutron ledgers occupy 13.59 and 13.61 line equivalents of 14 πΔ lines per
   refresh (headroom 55.1 and 52.6 electron units). The Δ ledger is 18.09 lines of 19. These are
   reservation gaps, not a derived reserve.
-- `nucleon_phase_partition`: part demand plus interface demand is exactly Δ per tick (the
-  interface books `max 0 (Δ − Σ partDemand)`). `pion0_phase_partition` books the π⁰ mass once,
-  with overhead 2·upkeep/Δ.
+- `pion0_phase_partition` books the π⁰ mass once, with overhead 2·upkeep/Δ.
 
 Details and candidate tests: `tools/hadron_action_report.md`, `tools/hadron_action_tests.py`.

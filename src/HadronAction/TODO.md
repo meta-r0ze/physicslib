@@ -16,6 +16,12 @@ Results are in [OVERVIEW](OVERVIEW.md). Repo-wide named premises are in
 - **Reserve.** Derive the selected intake price and the cheaper alternatives before applying
   `ReserveSelection`, or derive a finite no-spill reserve bound. The 14 reserved lines leave
   headroom; nothing yet bounds the debt.
+- **Parts from the slots.** Build the three parts of `nucleon` from the `Nucleon` slots (u, u, d)
+  instead of arbitrary `LightParams`, so the closure read by `HadronForm` and the execution
+  describe the same parts.
+- **Prices to HadronConstants.** `HadronForm.hold`, `covering`, `lineCost` and `template` are
+  prices in electron units. Move them to HadronConstants as the start of `CompositeTemplate`;
+  the switches (`Closes`, `Charged`, `lineParts`, cover returns) stay here.
 - **Footprint to record.** Connect the composite cell counts (`Occupancy`, `NucleonBase`) to a
   record's events (`ClockScale.mass_reading_iff`, E8Action `ModeRecord.tick_forced`). Charge part,
   binding and whole work once.

@@ -11,6 +11,7 @@ import PersistenceMechanics.FluxShells
 import Mathlib.Analysis.Real.Pi.Bounds
 import HadronSubstrate.ChannelShares
 import HadronSubstrate.Units
+import HadronAction.HadronForm
 
 /-!
 # The nucleon as a composite: its binding holds its own lines
@@ -228,5 +229,30 @@ theorem nucleon_persists {Q : Type*} [ProtocolReading Q] (q : Fin 3 → LightPar
   rw [hslack]
   change _ ≤ cap + _
   linarith
+
+open E8Action.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
+/-- **The binding of a closed composite is derived.** A closed composite's binding is its cover
+binding (`HadronForm.coverBinding`), which is coherent (`HadronForm.coverBinding_coherent`). So
+the Protocol slot of `nucleon_persists` is no longer an input. -/
+theorem closed_nucleon_persists (x : HadronSubstrate.Composite) (hx : HadronForm.Closes x)
+    (q : Fin 3 → LightParams) (τ : ℝ) (hτ : 0 < τ) (cap reserve : ℝ)
+    (w : AdmittedExecution ℝ UnitaryProtocol) (hw : w.Persists)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap + 3 * Real.pi)
+    (hr : 0 ≤ reserve) :
+    (nucleon q τ hτ (HadronForm.coverBinding x) cap reserve w).Persists :=
+  nucleon_persists q τ hτ _ cap reserve w hw (HadronForm.coverBinding_coherent hx) hq hcap hr
+
+open E8Action.Execution.MovingRecord PersistenceMechanics.UnitaryPillars in
+/-- The proton and neutron close (`HadronForm.proton_closes`, `neutron_closes`), so both use
+their derived cover binding. -/
+theorem proton_neutron_bindings
+    (q : Fin 3 → LightParams) (τ : ℝ) (hτ : 0 < τ) (cap reserve : ℝ)
+    (w : AdmittedExecution ℝ UnitaryProtocol) (hw : w.Persists)
+    (hq : ∀ i, lightEnergy (q i).ε (q i).m * τ ≤ Real.pi) (hcap : (Delta : ℝ) ≤ cap + 3 * Real.pi)
+    (hr : 0 ≤ reserve) :
+    (nucleon q τ hτ (HadronForm.coverBinding HadronSubstrate.Composite.proton) cap reserve w).Persists ∧
+      (nucleon q τ hτ (HadronForm.coverBinding HadronSubstrate.Composite.neutron) cap reserve w).Persists :=
+  ⟨closed_nucleon_persists _ HadronForm.proton_closes q τ hτ cap reserve w hw hq hcap hr,
+    closed_nucleon_persists _ HadronForm.neutron_closes q τ hτ cap reserve w hw hq hcap hr⟩
 
 end HadronAction.NucleonInterface
