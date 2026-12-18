@@ -43,6 +43,13 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
      (`DepthEvents.required_handoffs`, `HandoffAdmittance.attenuation_from_admittance`); 23 = ν+σ+χ
      (`ReferenceRestoration`) and 4 = D or hops per packet (`MassHop.hops_per_packet`). Open: why
      three handoffs, and which count divides each generation.
+     Look-elsewhere: 21 simple expressions in the architecture integers give 23 and 3 give 4, so the
+     divisors are weak evidence; the joint α³ fit is the strong part. Candidates already in the rows:
+     4 = D is tau's Protocol saving (`MassHop.third_return_coordination`, `RowTemplate.tauSwitches`);
+     23 = the reference's restoration labels. Failed readings: mean advance (ratio 2.7), seesaw
+     through the charged partner (masses ∝ 1/m_ℓ), Toll (does not force mass). Missing object: how a
+     neutral state outside the reference repair is compared with the reference, and at how many
+     handoffs (E8Constants `VevEvent`, `CommonResponse.stateFlag` are the existing comparison laws).
 
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
