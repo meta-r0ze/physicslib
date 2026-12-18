@@ -1,6 +1,6 @@
 # Flavor split audit (no moves)
 
-Current source is `ParticleTransfer` (the user’s former PMFlavor). Baseline `4d6a866c`. The inventory covers every Lean module including the root facade.
+Current source is `ParticleTransfer` (the user’s former PMFlavor). Baseline `c8a9c5f5`. The inventory covers every Lean module including the root facade.
 
 Proposed paths are `ParticleAction.Transfer.<module>` / `ParticleTransitions.Transfer.<module>`; nested paths avoid basename collisions such as the existing Values facades. These are proposed import paths, not file or namespace mutations.
 
@@ -8,28 +8,27 @@ Action means mixing matrices, currents/vertices, phase/coherent propagation, nod
 
 Import-safe means rank-compatible under the current AuditDependencies rules, with every direct importer rewired to the proposed path. It is not a proof of namespace/API/build compatibility. The isolated test keeps all other modules in Flavor; outgoing/incoming lists show the complete proposed partition. Audit harness modules are not ranked as Foundation. Every project import and incoming edge is listed below; Mathlib/Lean imports are omitted because they are ownership-neutral.
 
-Inventory: 84 modules; 78 Action, 6 Transitions.
+Inventory: 74 modules; 69 Action, 5 Transitions.
 
 ## Safe isolated moves now
 
-`ParticleTransfer.ExchangeChirality`, `ParticleTransfer.ExchangeConventions`, `ParticleTransfer.FlavorConstants`, `ParticleTransfer.GenerationCurrent`, `ParticleTransfer.GenerationLink`, `ParticleTransfer.HalfTurnMixing`, `ParticleTransfer.InCycleEvent`, `ParticleTransfer.LabelResponseSelection`, `ParticleTransfer.MassTermLaw`, `ParticleTransfer.RefreshLabel`, `ParticleTransfer.SpectralVariance`, `ParticleTransfer.Theta23Wall`, `ParticleTransfer.TickPlacement`, `ParticleTransfer.TransitionSelection`
+`ParticleTransfer.CKM`, `ParticleTransfer.GenerationPersistence`, `ParticleTransfer.GenerationWeak`, `ParticleTransfer.GoldenGeometry`, `ParticleTransfer.OrientationDoublet`, `ParticleTransfer.SelectionSymmetry`, `ParticleTransfer.TransferGraph`
 
 ## Dependency-closed move waves (still audit only)
 
-1. `ParticleTransfer.ExchangeChirality`, `ParticleTransfer.ExchangeConventions`, `ParticleTransfer.FlavorConstants`, `ParticleTransfer.GenerationCurrent`, `ParticleTransfer.GenerationLink`, `ParticleTransfer.HalfTurnMixing`, `ParticleTransfer.InCycleEvent`, `ParticleTransfer.LabelResponseSelection`, `ParticleTransfer.MassTermLaw`, `ParticleTransfer.RefreshLabel`, `ParticleTransfer.SpectralVariance`, `ParticleTransfer.Theta23Wall`, `ParticleTransfer.TickPlacement`, `ParticleTransfer.TransitionSelection`
-2. `ParticleTransfer.CKM`, `ParticleTransfer.GenerationPersistence`, `ParticleTransfer.GenerationWeak`, `ParticleTransfer.GoldenGeometry`, `ParticleTransfer.OrientationDoublet`, `ParticleTransfer.SelectionSymmetry`, `ParticleTransfer.TransferGraph`
-3. `ParticleTransfer.CKMDressing`, `ParticleTransfer.CPPhases`, `ParticleTransfer.EventTransfer`, `ParticleTransfer.FlavorTransition`, `ParticleTransfer.JarlskogReview`, `ParticleTransfer.PromotionPath`, `ParticleTransfer.SixHundredCell`, `ParticleTransfer.TriangleAngles`, `ParticleTransfer.UnitarityTriangle`, `ParticleTransfer.VubSeriesPath`, `ParticleTransfer.Wolfenstein`
-4. `ParticleTransfer.CKMClosure`, `ParticleTransfer.DressingChannels`, `ParticleTransfer.KronSeries`, `ParticleTransfer.Mixing`, `ParticleTransfer.PMNS`, `ParticleTransfer.TriangleGamma`, `ParticleTransfer.WolfensteinBar`
-5. `ParticleTransfer.Downstream`, `ParticleTransfer.DressingEvent`, `ParticleTransfer.FlavorCurrent`, `ParticleTransfer.FlavorInvariants`, `ParticleTransfer.HalfTurnAperture`, `ParticleTransfer.InclusiveWidth`, `ParticleTransfer.PMNSIntervals`, `ParticleTransfer.TransferAmplitude`
-6. `ParticleTransfer.CabibboDressing`, `ParticleTransfer.ConductionRule`, `ParticleTransfer.DressingInheritance`, `ParticleTransfer.GenerationBreaking`, `ParticleTransfer.MassMixing`, `ParticleTransfer.NativeFlavorCurrent`, `ParticleTransfer.PMNSGeometry`, `ParticleTransfer.WolfensteinOctant`
-7. `ParticleTransfer.NativeFlavorPropagation`, `ParticleTransfer.NativeMassBasis`, `ParticleTransfer.ReferenceFlavor`, `ParticleTransfer.Values`, `ParticleTransfer.WeakCurrentBridge`
-8. `ParticleTransfer.LightFlavorPreparation`, `ParticleTransfer.ReferenceSelection`, `ParticleTransfer.ReferenceSpectrum`
-9. `ParticleTransfer.LabelOrderComparison`, `ParticleTransfer.LabelStationarity`, `ParticleTransfer.NativeReferenceFreedom`
-10. `ParticleTransfer.ReferenceSafeRestoration`, `ParticleTransfer.RelativeFrameCost`
-11. `ParticleTransfer.RootRepairSelection`
-12. `ParticleTransfer.RestorationBudget`
+1. `ParticleTransfer.CKM`, `ParticleTransfer.GenerationPersistence`, `ParticleTransfer.GenerationWeak`, `ParticleTransfer.GoldenGeometry`, `ParticleTransfer.OrientationDoublet`, `ParticleTransfer.SelectionSymmetry`, `ParticleTransfer.TransferGraph`
+2. `ParticleTransfer.CKMDressing`, `ParticleTransfer.CPPhases`, `ParticleTransfer.EventTransfer`, `ParticleTransfer.FlavorTransition`, `ParticleTransfer.JarlskogReview`, `ParticleTransfer.QuarkPaths`, `ParticleTransfer.SixHundredCell`, `ParticleTransfer.TriangleAngles`, `ParticleTransfer.UnitarityTriangle`, `ParticleTransfer.VubSeriesPath`, `ParticleTransfer.Wolfenstein`
+3. `ParticleTransfer.CKMClosure`, `ParticleTransfer.DressingChannels`, `ParticleTransfer.KronSeries`, `ParticleTransfer.Mixing`, `ParticleTransfer.PMNS`, `ParticleTransfer.TriangleGamma`, `ParticleTransfer.WolfensteinBar`
+4. `ParticleTransfer.Downstream`, `ParticleTransfer.DressingEvent`, `ParticleTransfer.FlavorCurrent`, `ParticleTransfer.FlavorInvariants`, `ParticleTransfer.HalfTurnAperture`, `ParticleTransfer.InclusiveWidth`, `ParticleTransfer.PMNSIntervals`, `ParticleTransfer.TransferAmplitude`
+5. `ParticleTransfer.CabibboDressing`, `ParticleTransfer.ConductionRule`, `ParticleTransfer.DressingInheritance`, `ParticleTransfer.GenerationBreaking`, `ParticleTransfer.MassMixing`, `ParticleTransfer.NativeFlavorCurrent`, `ParticleTransfer.PMNSGeometry`, `ParticleTransfer.WolfensteinOctant`
+6. `ParticleTransfer.LeptonBooking`, `ParticleTransfer.NativeFlavorPropagation`, `ParticleTransfer.NativeMassBasis`, `ParticleTransfer.ReferenceFlavor`, `ParticleTransfer.Values`, `ParticleTransfer.WeakCurrentBridge`
+7. `ParticleTransfer.LeptonRoutes`, `ParticleTransfer.LightFlavorPreparation`, `ParticleTransfer.ReferenceSelection`, `ParticleTransfer.ReferenceSpectrum`
+8. `ParticleTransfer.LabelOrderComparison`, `ParticleTransfer.LabelStationarity`, `ParticleTransfer.NativeReferenceFreedom`
+9. `ParticleTransfer.ReferenceSafeRestoration`, `ParticleTransfer.RelativeFrameCost`
+10. `ParticleTransfer.RootRepairSelection`
+11. `ParticleTransfer.RestorationBudget`
 
-70 modules are import-safe in these waves; 14 remain blocked. No wave was executed.
+58 modules are import-safe in these waves; 16 remain blocked. No wave was executed.
 
 ## Boundaries violated by the complete proposed partition
 
@@ -40,6 +39,9 @@ Inventory: 84 modules; 78 Action, 6 Transitions.
 - `ParticleAction.Transfer → ParticleTransitions.Transfer.RestorationBudget`
 - `ParticleAction.Transfer → ParticleTransitions.Transfer.TransitionSelection`
 - `ParticleAction.Transfer.AllRootRestoration → ParticleTransitions.Transfer.TransitionSelection`
+- `ParticleAction.Transfer.LeptonAction → ParticleConstants.LeadingMultiplicity`
+- `ParticleAction.Transfer.LeptonAction → ParticleTransitions.Transfer.DressingInheritance`
+- `ParticleAction.Transfer.PromotionPath → ParticleConstants.LightPair`
 - `ParticleAction.Transfer.TransferWorkLaw → ParticleTransitions.Transfer.GenerationPersistence`
 - `ParticleAction.Transfer.TransferWorkLaw → ParticleTransitions.Transfer.RestorationBudget`
 
@@ -53,7 +55,7 @@ These direct edges must be split, moved to a genuinely earlier owner, or replace
 
 Proposed: `ParticleAction.Transfer`. Isolated move now: **blocked**.
 
-Outgoing: `ParticleAction.Transfer → ParticleAction.Transfer.GenerationCurrent`; `ParticleAction.Transfer → ParticleAction.Transfer.GenerationWeak`; `ParticleAction.Transfer → ParticleAction.Transfer.ExchangeConventions`; `ParticleAction.Transfer → ParticleAction.Transfer.Mixing`; `ParticleAction.Transfer → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer → ParticleAction.Transfer.FlavorInvariants`; `ParticleAction.Transfer → ParticleAction.Transfer.CKMDressing`; `ParticleAction.Transfer → ParticleAction.Transfer.CKMClosure`; `ParticleAction.Transfer → ParticleAction.Transfer.Wolfenstein`; `ParticleAction.Transfer → ParticleAction.Transfer.WolfensteinBar`; `ParticleAction.Transfer → ParticleAction.Transfer.FlavorConstants`; `ParticleAction.Transfer → ParticleAction.Transfer.GoldenGeometry`; `ParticleAction.Transfer → ParticleAction.Transfer.SixHundredCell`; `ParticleAction.Transfer → ParticleAction.Transfer.PMNSGeometry`; `ParticleAction.Transfer → ParticleAction.Transfer.UnitarityTriangle`; `ParticleAction.Transfer → ParticleAction.Transfer.JarlskogReview`; `ParticleAction.Transfer → ParticleAction.Transfer.CPPhases`; `ParticleAction.Transfer → ParticleAction.Transfer.TriangleAngles`; `ParticleAction.Transfer → ParticleAction.Transfer.FlavorCurrent`; `ParticleAction.Transfer → ParticleAction.Transfer.MassMixing`; `ParticleAction.Transfer → ParticleAction.Transfer.PMNS`; `ParticleAction.Transfer → ParticleAction.Transfer.TriangleGamma`; `ParticleAction.Transfer → ParticleAction.Transfer.PMNSIntervals`; `ParticleAction.Transfer → ParticleAction.Transfer.MassTermLaw`; `ParticleAction.Transfer → ParticleAction.Transfer.GenerationLink`; `ParticleAction.Transfer → ParticleAction.Transfer.GenerationBreaking`; `ParticleAction.Transfer → ParticleTransitions.Transfer.GenerationPersistence`; `ParticleAction.Transfer → ParticleAction.Transfer.ReferenceFlavor`; `ParticleAction.Transfer → ParticleAction.Transfer.ReferenceSpectrum`; `ParticleAction.Transfer → ParticleAction.Transfer.SpectralVariance`; `ParticleAction.Transfer → ParticleAction.Transfer.LabelStationarity`; `ParticleAction.Transfer → ParticleAction.Transfer.NativeFlavorCurrent`; `ParticleAction.Transfer → ParticleAction.Transfer.NativeMassBasis`; `ParticleAction.Transfer → ParticleAction.Transfer.NativeFlavorPropagation`; `ParticleAction.Transfer → ParticleAction.Transfer.LightFlavorPreparation`; `ParticleAction.Transfer → ParticleAction.Transfer.ReferenceSelection`; `ParticleAction.Transfer → ParticleAction.Transfer.NativeReferenceFreedom`; `ParticleAction.Transfer → ParticleAction.Transfer.LabelResponseSelection`; `ParticleAction.Transfer → ParticleAction.Transfer.SelectionSymmetry`; `ParticleAction.Transfer → ParticleTransitions.Transfer.TransitionSelection`; `ParticleAction.Transfer → ParticleAction.Transfer.LabelOrderComparison`; `ParticleAction.Transfer → ParticleAction.Transfer.ReferenceSafeRestoration`; `ParticleAction.Transfer → ParticleAction.Transfer.RootRepairSelection`; `ParticleAction.Transfer → ParticleTransitions.Transfer.RestorationBudget`; `ParticleAction.Transfer → ParticleAction.Transfer.AllRootRestoration`; `ParticleAction.Transfer → ParticleAction.Transfer.LeptonAxisRestriction`; `ParticleAction.Transfer → ParticleAction.Transfer.RelativeFrameCost`; `ParticleAction.Transfer → ParticleAction.Transfer.TransferWorkLaw`; `ParticleAction.Transfer → ParticleAction.Transfer.SpectralGapOrder`; `ParticleAction.Transfer → ParticleAction.Transfer.SubstrateLink`; `ParticleAction.Transfer → ParticleAction.Transfer.ChordBranch`; `ParticleAction.Transfer → ParticleAction.Transfer.FlavorCoherence`; `ParticleAction.Transfer → ParticleAction.Transfer.WolfensteinOctant`; `ParticleAction.Transfer → ParticleAction.Transfer.CabibboDressing`; `ParticleAction.Transfer → E8Constants.ExchangeAxis`; `ParticleAction.Transfer → ParticleAction.Transfer.ExchangeChirality`; `ParticleAction.Transfer → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer → E8Transfer.ReferenceRouting`; `ParticleAction.Transfer → ParticleAction.Transfer.OrientationDoublet`; `ParticleAction.Transfer → ParticleAction.Transfer.EventTransfer`; `ParticleAction.Transfer → ParticleTransitions.Transfer.FlavorTransition`; `ParticleAction.Transfer → ParticleAction.Transfer.RefreshLabel`; `ParticleAction.Transfer → ParticleAction.Transfer.InCycleEvent`; `ParticleAction.Transfer → ParticleAction.Transfer.TransferAmplitude`; `ParticleAction.Transfer → ParticleAction.Transfer.ConductionRule`; `ParticleAction.Transfer → ParticleTransitions.Transfer.InclusiveWidth`; `ParticleAction.Transfer → E8Transfer.NodeElimination`; `ParticleAction.Transfer → ParticleAction.Transfer.DressingChannels`; `ParticleAction.Transfer → ParticleAction.Transfer.DressingEvent`; `ParticleAction.Transfer → ParticleTransitions.Transfer.DressingInheritance`; `ParticleAction.Transfer → ParticleAction.Transfer.HalfTurnMixing`; `ParticleAction.Transfer → ParticleAction.Transfer.VubSeriesPath`; `ParticleAction.Transfer → ParticleAction.Transfer.PromotionPath`; `ParticleAction.Transfer → ParticleAction.Transfer.KronSeries`; `ParticleAction.Transfer → ParticleAction.Transfer.HalfTurnAperture`; `ParticleAction.Transfer → ParticleAction.Transfer.Theta23Wall`; `ParticleAction.Transfer → ParticleAction.Transfer.TransferAmount`; `ParticleAction.Transfer → ParticleAction.Transfer.LinkKronComparison`; `ParticleAction.Transfer → ParticleAction.Transfer.LinkFlux`; `ParticleAction.Transfer → ParticleAction.Transfer.ThirdGenerationMixing`; `ParticleAction.Transfer → ParticleAction.Transfer.TickPlacement`; `ParticleAction.Transfer → ParticleAction.Transfer.WeakCurrentBridge`; `ParticleAction.Transfer → ParticleAction.Transfer.FalsifiablePredictions`; `ParticleAction.Transfer → ParticleAction.Transfer.Downstream`; `ParticleAction.Transfer → ParticleAction.Transfer.Values`; `ParticleAction.Transfer → ParticleAction.Transfer.NodeHopPhase`.
+Outgoing: `ParticleAction.Transfer → ParticleAction.Transfer.GenerationCurrent`; `ParticleAction.Transfer → ParticleAction.Transfer.GenerationWeak`; `ParticleAction.Transfer → ParticleAction.Transfer.ExchangeConventions`; `ParticleAction.Transfer → ParticleAction.Transfer.Mixing`; `ParticleAction.Transfer → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer → ParticleAction.Transfer.QuarkPaths`; `ParticleAction.Transfer → ParticleAction.Transfer.FlavorInvariants`; `ParticleAction.Transfer → ParticleAction.Transfer.CKMDressing`; `ParticleAction.Transfer → ParticleAction.Transfer.CKMClosure`; `ParticleAction.Transfer → ParticleAction.Transfer.Wolfenstein`; `ParticleAction.Transfer → ParticleAction.Transfer.WolfensteinBar`; `ParticleAction.Transfer → ParticleAction.Transfer.FlavorConstants`; `ParticleAction.Transfer → ParticleAction.Transfer.GoldenGeometry`; `ParticleAction.Transfer → ParticleAction.Transfer.SixHundredCell`; `ParticleAction.Transfer → ParticleAction.Transfer.PMNSGeometry`; `ParticleAction.Transfer → ParticleAction.Transfer.UnitarityTriangle`; `ParticleAction.Transfer → ParticleAction.Transfer.JarlskogReview`; `ParticleAction.Transfer → ParticleAction.Transfer.CPPhases`; `ParticleAction.Transfer → ParticleAction.Transfer.TriangleAngles`; `ParticleAction.Transfer → ParticleAction.Transfer.FlavorCurrent`; `ParticleAction.Transfer → ParticleAction.Transfer.MassMixing`; `ParticleAction.Transfer → ParticleAction.Transfer.PMNS`; `ParticleAction.Transfer → ParticleAction.Transfer.TriangleGamma`; `ParticleAction.Transfer → ParticleAction.Transfer.PMNSIntervals`; `ParticleAction.Transfer → ParticleAction.Transfer.LeptonAction`; `ParticleAction.Transfer → ParticleAction.Transfer.MassTermLaw`; `ParticleAction.Transfer → ParticleAction.Transfer.GenerationLink`; `ParticleAction.Transfer → ParticleAction.Transfer.GenerationBreaking`; `ParticleAction.Transfer → ParticleTransitions.Transfer.GenerationPersistence`; `ParticleAction.Transfer → ParticleAction.Transfer.ReferenceFlavor`; `ParticleAction.Transfer → ParticleAction.Transfer.LeptonRoutes`; `ParticleAction.Transfer → ParticleAction.Transfer.LeptonBooking`; `ParticleAction.Transfer → ParticleAction.Transfer.ReferenceSpectrum`; `ParticleAction.Transfer → ParticleAction.Transfer.SpectralVariance`; `ParticleAction.Transfer → ParticleAction.Transfer.LabelStationarity`; `ParticleAction.Transfer → ParticleAction.Transfer.NativeFlavorCurrent`; `ParticleAction.Transfer → ParticleAction.Transfer.NativeMassBasis`; `ParticleAction.Transfer → ParticleAction.Transfer.NativeFlavorPropagation`; `ParticleAction.Transfer → ParticleAction.Transfer.LightFlavorPreparation`; `ParticleAction.Transfer → ParticleAction.Transfer.ReferenceSelection`; `ParticleAction.Transfer → ParticleAction.Transfer.NativeReferenceFreedom`; `ParticleAction.Transfer → ParticleAction.Transfer.LabelResponseSelection`; `ParticleAction.Transfer → ParticleAction.Transfer.SelectionSymmetry`; `ParticleAction.Transfer → ParticleTransitions.Transfer.TransitionSelection`; `ParticleAction.Transfer → ParticleAction.Transfer.LabelOrderComparison`; `ParticleAction.Transfer → ParticleAction.Transfer.ReferenceSafeRestoration`; `ParticleAction.Transfer → ParticleAction.Transfer.RootRepairSelection`; `ParticleAction.Transfer → ParticleTransitions.Transfer.RestorationBudget`; `ParticleAction.Transfer → ParticleAction.Transfer.AllRootRestoration`; `ParticleAction.Transfer → ParticleAction.Transfer.LeptonAxisRestriction`; `ParticleAction.Transfer → ParticleAction.Transfer.RelativeFrameCost`; `ParticleAction.Transfer → ParticleAction.Transfer.TransferWorkLaw`; `ParticleAction.Transfer → ParticleAction.Transfer.SpectralGapOrder`; `ParticleAction.Transfer → ParticleAction.Transfer.SubstrateLink`; `ParticleAction.Transfer → ParticleAction.Transfer.ChordBranch`; `ParticleAction.Transfer → ParticleAction.Transfer.FlavorCoherence`; `ParticleAction.Transfer → ParticleAction.Transfer.WolfensteinOctant`; `ParticleAction.Transfer → ParticleAction.Transfer.CabibboDressing`; `ParticleAction.Transfer → E8Constants.ExchangeAxis`; `ParticleAction.Transfer → ParticleAction.Transfer.ExchangeChirality`; `ParticleAction.Transfer → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer → E8Transfer.ReferenceRouting`; `ParticleAction.Transfer → ParticleAction.Transfer.OrientationDoublet`; `ParticleAction.Transfer → ParticleAction.Transfer.EventTransfer`; `ParticleAction.Transfer → ParticleTransitions.Transfer.FlavorTransition`; `ParticleAction.Transfer → ParticleAction.Transfer.RefreshLabel`; `ParticleAction.Transfer → ParticleAction.Transfer.InCycleEvent`; `ParticleAction.Transfer → ParticleAction.Transfer.TransferAmplitude`; `ParticleAction.Transfer → ParticleAction.Transfer.ConductionRule`; `ParticleAction.Transfer → ParticleTransitions.Transfer.InclusiveWidth`; `ParticleAction.Transfer → E8Transfer.NodeElimination`; `ParticleAction.Transfer → ParticleAction.Transfer.DressingChannels`; `ParticleAction.Transfer → ParticleAction.Transfer.DressingEvent`; `ParticleAction.Transfer → ParticleTransitions.Transfer.DressingInheritance`; `ParticleAction.Transfer → ParticleAction.Transfer.HalfTurnMixing`; `ParticleAction.Transfer → ParticleAction.Transfer.VubSeriesPath`; `ParticleAction.Transfer → ParticleAction.Transfer.PromotionPath`; `ParticleAction.Transfer → ParticleAction.Transfer.KronSeries`; `ParticleAction.Transfer → ParticleAction.Transfer.HalfTurnAperture`; `ParticleAction.Transfer → ParticleAction.Transfer.Theta23Wall`; `ParticleAction.Transfer → ParticleAction.Transfer.TransferAmount`; `ParticleAction.Transfer → ParticleAction.Transfer.LinkKronComparison`; `ParticleAction.Transfer → ParticleAction.Transfer.LinkFlux`; `ParticleAction.Transfer → ParticleAction.Transfer.ThirdGenerationMixing`; `ParticleAction.Transfer → ParticleAction.Transfer.TickPlacement`; `ParticleAction.Transfer → ParticleAction.Transfer.WeakCurrentBridge`; `ParticleAction.Transfer → ParticleAction.Transfer.FalsifiablePredictions`; `ParticleAction.Transfer → ParticleAction.Transfer.Downstream`; `ParticleAction.Transfer → ParticleAction.Transfer.Values`; `ParticleAction.Transfer → ParticleAction.Transfer.NodeHopPhase`.
 
 Incoming: `AuditDependencies → ParticleAction.Transfer`; `AuditStrict → ParticleAction.Transfer`.
 
@@ -71,11 +73,11 @@ Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.AllRootRestoratio
 
 **Action** — Mixing/node amplitude law: The CKM matrix: unitarity, determinant, Jarlskog invariant and the paper's values
 
-Proposed: `ParticleAction.Transfer.CKM`. Isolated move now: **blocked**.
+Proposed: `ParticleAction.Transfer.CKM`. Isolated move now: **import-safe**.
 
 Outgoing: `ParticleAction.Transfer.CKM → ParticleAction.NodeLaws`; `ParticleAction.Transfer.CKM → ParticleAction.Transfer.FlavorConstants`; `ParticleAction.Transfer.CKM → E8Substrate.Impedance`.
 
-Incoming: `HadronSubstrate.ChannelShares → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.CKMDressing → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.CPPhases → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.Downstream → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.FlavorInvariants → ParticleAction.Transfer.CKM`; `ParticleTransitions.Transfer.FlavorTransition → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.JarlskogReview → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.PromotionPath → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.TriangleAngles → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.UnitarityTriangle → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.Values → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.VubSeriesPath → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.Wolfenstein → ParticleAction.Transfer.CKM`.
+Incoming: `HadronSubstrate.ChannelShares → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.CKMDressing → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.CPPhases → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.Downstream → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.FlavorInvariants → ParticleAction.Transfer.CKM`; `ParticleTransitions.Transfer.FlavorTransition → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.JarlskogReview → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.PromotionPath → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.QuarkPaths → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.TriangleAngles → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.UnitarityTriangle → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.Values → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.VubSeriesPath → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.Wolfenstein → ParticleAction.Transfer.CKM`.
 
 ### ParticleTransfer.CKMClosure
 
@@ -129,11 +131,11 @@ Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.ChordBranch`; `Pa
 
 ### ParticleTransfer.ConductionRule
 
-**Action** — Mixing/node amplitude law: One rule for the in-cycle transfer in both sectors
+**Action** — Mixing/node amplitude law: Conditional readout of channel conductances
 
 Proposed: `ParticleAction.Transfer.ConductionRule`. Isolated move now: **blocked**.
 
-Outgoing: `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.HalfTurnAperture`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.PMNS`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.VubSeriesPath`.
+Outgoing: `ParticleAction.Transfer.ConductionRule → ParticleAction.Catalogue`; `ParticleAction.Transfer.ConductionRule → ParticleAction.ProtocolInventory`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.HalfTurnAperture`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.PMNS`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.VubSeriesPath`.
 
 Incoming: `HadronAction.EventPassages → ParticleAction.Transfer.ConductionRule`; `ParticleAction.Transfer → ParticleAction.Transfer.ConductionRule`.
 
@@ -175,7 +177,7 @@ Proposed: `ParticleTransitions.Transfer.DressingInheritance`. Isolated move now:
 
 Outgoing: `ParticleTransitions.Transfer.DressingInheritance → ParticleTransitions.ChargedRowReadout`; `ParticleTransitions.Transfer.DressingInheritance → E8Constants.CarrierActions`; `ParticleTransitions.Transfer.DressingInheritance → ParticleAction.Transfer.CKMClosure`; `ParticleTransitions.Transfer.DressingInheritance → ParticleAction.Transfer.DressingEvent`.
 
-Incoming: `ParticleAction.Transfer → ParticleTransitions.Transfer.DressingInheritance`.
+Incoming: `ParticleAction.Transfer → ParticleTransitions.Transfer.DressingInheritance`; `ParticleAction.Transfer.LeptonAction → ParticleTransitions.Transfer.DressingInheritance`.
 
 ### ParticleTransfer.EventTransfer
 
@@ -186,26 +188,6 @@ Proposed: `ParticleAction.Transfer.EventTransfer`. Isolated move now: **blocked*
 Outgoing: `ParticleAction.Transfer.EventTransfer → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.EventTransfer → ParticleAction.Transfer.GenerationWeak`; `ParticleAction.Transfer.EventTransfer → E8Constants.CarrierActions`; `ParticleAction.Transfer.EventTransfer → PersistenceMechanics.RouteCount`; `ParticleAction.Transfer.EventTransfer → PersistenceMechanics.EventCount`.
 
 Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.EventTransfer`.
-
-### ParticleTransfer.ExchangeChirality
-
-**Action** — Mixing/node amplitude law: What separates the two node-crossing mixings: the wall a class sits on
-
-Proposed: `ParticleAction.Transfer.ExchangeChirality`. Isolated move now: **import-safe**.
-
-Outgoing: `ParticleAction.Transfer.ExchangeChirality → ParticleSubstrate.Interface`; `ParticleAction.Transfer.ExchangeChirality → E8Constants.ExchangeAxis`.
-
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.ExchangeChirality`; `ParticleAction.Transfer.TransferGraph → ParticleAction.Transfer.ExchangeChirality`.
-
-### ParticleTransfer.ExchangeConventions
-
-**Action** — Mixing/node amplitude law: Omitted-class exchanges and aligned E8 keys
-
-Proposed: `ParticleAction.Transfer.ExchangeConventions`. Isolated move now: **import-safe**.
-
-Outgoing: `ParticleAction.Transfer.ExchangeConventions → ParticleAction.TrialityWalk`.
-
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.ExchangeConventions`; `ParticleAction.Transfer.GenerationBreaking → ParticleAction.Transfer.ExchangeConventions`; `ParticleAction.Transfer.LinkFlux → ParticleAction.Transfer.ExchangeConventions`; `ParticleAction.Transfer.OrientationDoublet → ParticleAction.Transfer.ExchangeConventions`; `ParticleAction.Transfer.ReferenceFlavor → ParticleAction.Transfer.ExchangeConventions`; `ParticleAction.Transfer.TransferGraph → ParticleAction.Transfer.ExchangeConventions`.
 
 ### ParticleTransfer.FalsifiablePredictions
 
@@ -226,16 +208,6 @@ Proposed: `ParticleAction.Transfer.FlavorCoherence`. Isolated move now: **blocke
 Outgoing: `ParticleAction.Transfer.FlavorCoherence → ParticleAction.Transfer.ChordBranch`; `ParticleAction.Transfer.FlavorCoherence → PersistenceMechanics.CoherentAction`.
 
 Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.FlavorCoherence`.
-
-### ParticleTransfer.FlavorConstants
-
-**Action** — Mixing/node amplitude law: Flavor constants and numerical enclosures
-
-Proposed: `ParticleAction.Transfer.FlavorConstants`. Isolated move now: **import-safe**.
-
-Outgoing: none.
-
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.FlavorConstants`; `ParticleAction.Transfer.CKM → ParticleAction.Transfer.FlavorConstants`; `ParticleAction.Transfer.FlavorInvariants → ParticleAction.Transfer.FlavorConstants`; `ParticleAction.Transfer.GoldenGeometry → ParticleAction.Transfer.FlavorConstants`; `ParticleAction.Transfer.PMNS → ParticleAction.Transfer.FlavorConstants`; `ParticleAction.Transfer.WolfensteinOctant → ParticleAction.Transfer.FlavorConstants`.
 
 ### ParticleTransfer.FlavorCurrent
 
@@ -275,33 +247,13 @@ Proposed: `ParticleAction.Transfer.GenerationBreaking`. Isolated move now: **blo
 
 Outgoing: `ParticleAction.Transfer.GenerationBreaking → ParticleAction.Transfer.ExchangeConventions`; `ParticleAction.Transfer.GenerationBreaking → ParticleAction.Transfer.GenerationLink`; `ParticleAction.Transfer.GenerationBreaking → ParticleAction.Transfer.PMNSIntervals`.
 
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.GenerationBreaking`; `ParticleAction.Transfer.ReferenceFlavor → ParticleAction.Transfer.GenerationBreaking`.
-
-### ParticleTransfer.GenerationCurrent
-
-**Action** — Mixing/node amplitude law: Generation changes within one convention: a carrier and a glue move, a directed cycle per wall
-
-Proposed: `ParticleAction.Transfer.GenerationCurrent`. Isolated move now: **import-safe**.
-
-Outgoing: `ParticleAction.Transfer.GenerationCurrent → E8Action.GenerationOrientation`.
-
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.GenerationCurrent`; `ParticleAction.Transfer.GenerationWeak → ParticleAction.Transfer.GenerationCurrent`.
-
-### ParticleTransfer.GenerationLink
-
-**Action** — Mixing/node amplitude law: The generation update, its symmetric link, and what that selects
-
-Proposed: `ParticleAction.Transfer.GenerationLink`. Isolated move now: **import-safe**.
-
-Outgoing: `ParticleAction.Transfer.GenerationLink → E8Action.GenerationEncoding`; `ParticleAction.Transfer.GenerationLink → E8Action.Generations`; `ParticleAction.Transfer.GenerationLink → E8Substrate.ChannelSymmetry`.
-
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.GenerationLink`; `ParticleAction.Transfer.GenerationBreaking → ParticleAction.Transfer.GenerationLink`; `ParticleTransitions.Transfer.GenerationPersistence → ParticleAction.Transfer.GenerationLink`; `ParticleAction.Transfer.SelectionSymmetry → ParticleAction.Transfer.GenerationLink`; `ParticleAction.Transfer.SpectralGapOrder → ParticleAction.Transfer.GenerationLink`; `ParticleAction.Transfer.SubstrateLink → ParticleAction.Transfer.GenerationLink`.
+Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.GenerationBreaking`; `ParticleAction.Transfer.LeptonBooking → ParticleAction.Transfer.GenerationBreaking`; `ParticleAction.Transfer.ReferenceFlavor → ParticleAction.Transfer.GenerationBreaking`.
 
 ### ParticleTransfer.GenerationPersistence
 
 **Transitions** — Population transfer rates, bounded inflow/outflow and balance.
 
-Proposed: `ParticleTransitions.Transfer.GenerationPersistence`. Isolated move now: **blocked**.
+Proposed: `ParticleTransitions.Transfer.GenerationPersistence`. Isolated move now: **import-safe**.
 
 Outgoing: `ParticleTransitions.Transfer.GenerationPersistence → PersistenceMechanics.CapacityPartitioning`; `ParticleTransitions.Transfer.GenerationPersistence → ParticleAction.Transfer.GenerationLink`.
 
@@ -311,7 +263,7 @@ Incoming: `ParticleAction.Transfer → ParticleTransitions.Transfer.GenerationPe
 
 **Action** — Mixing/node amplitude law: Which generation change the charged current's own carrier can make
 
-Proposed: `ParticleAction.Transfer.GenerationWeak`. Isolated move now: **blocked**.
+Proposed: `ParticleAction.Transfer.GenerationWeak`. Isolated move now: **import-safe**.
 
 Outgoing: `ParticleAction.Transfer.GenerationWeak → ParticleAction.Transfer.GenerationCurrent`; `ParticleAction.Transfer.GenerationWeak → E8Constants.CarrierRepresentation`.
 
@@ -321,7 +273,7 @@ Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.GenerationWeak`; 
 
 **Action** — Geometric comparison angles, not an event rate.
 
-Proposed: `ParticleAction.Transfer.GoldenGeometry`. Isolated move now: **blocked**.
+Proposed: `ParticleAction.Transfer.GoldenGeometry`. Isolated move now: **import-safe**.
 
 Outgoing: `ParticleAction.Transfer.GoldenGeometry → ParticleAction.Transfer.FlavorConstants`.
 
@@ -333,29 +285,9 @@ Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.GoldenGeometry`; 
 
 Proposed: `ParticleAction.Transfer.HalfTurnAperture`. Isolated move now: **blocked**.
 
-Outgoing: `ParticleAction.Transfer.HalfTurnAperture → ParticleAction.Transfer.HalfTurnMixing`; `ParticleAction.Transfer.HalfTurnAperture → ParticleAction.Transfer.KronSeries`; `ParticleAction.Transfer.HalfTurnAperture → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.HalfTurnAperture → E8Substrate.CapacityBarbier`; `ParticleAction.Transfer.HalfTurnAperture → ParticleSubstrate.Interface`.
+Outgoing: `ParticleAction.Transfer.HalfTurnAperture → ParticleSubstrate.SubstrateSchedule`; `ParticleAction.Transfer.HalfTurnAperture → ParticleAction.Transfer.HalfTurnMixing`; `ParticleAction.Transfer.HalfTurnAperture → ParticleAction.Transfer.KronSeries`; `ParticleAction.Transfer.HalfTurnAperture → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.HalfTurnAperture → E8Substrate.CapacityBarbier`; `ParticleAction.Transfer.HalfTurnAperture → ParticleSubstrate.Interface`.
 
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.HalfTurnAperture`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.HalfTurnAperture`.
-
-### ParticleTransfer.HalfTurnMixing
-
-**Action** — Mixing/node amplitude law: The in-cycle mixing as a half-turn shared over the type-preserving channels (candidate)
-
-Proposed: `ParticleAction.Transfer.HalfTurnMixing`. Isolated move now: **import-safe**.
-
-Outgoing: `ParticleAction.Transfer.HalfTurnMixing → E8Constants.CarrierRepresentation`.
-
-Incoming: `HadronSubstrate.ChannelShares → ParticleAction.Transfer.HalfTurnMixing`; `ParticleAction.Transfer → ParticleAction.Transfer.HalfTurnMixing`; `ParticleAction.Transfer.HalfTurnAperture → ParticleAction.Transfer.HalfTurnMixing`.
-
-### ParticleTransfer.InCycleEvent
-
-**Action** — Mixing/node amplitude law: The E8 root word for the in-cycle generation edge
-
-Proposed: `ParticleAction.Transfer.InCycleEvent`. Isolated move now: **import-safe**.
-
-Outgoing: `ParticleAction.Transfer.InCycleEvent → ParticleAction.ControlledGluedRegister`; `ParticleAction.Transfer.InCycleEvent → E8Action.GenerationHistory`.
-
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.InCycleEvent`; `ParticleAction.Transfer.OrientationDoublet → ParticleAction.Transfer.InCycleEvent`.
+Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.HalfTurnAperture`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.HalfTurnAperture`; `ParticleAction.Transfer.LeptonAction → ParticleAction.Transfer.HalfTurnAperture`; `ParticleAction.Transfer.LeptonRoutes → ParticleAction.Transfer.HalfTurnAperture`.
 
 ### ParticleTransfer.InclusiveWidth
 
@@ -397,16 +329,6 @@ Outgoing: `ParticleAction.Transfer.LabelOrderComparison → E8Action.OrderCompar
 
 Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.LabelOrderComparison`; `ParticleAction.Transfer.ReferenceSafeRestoration → ParticleAction.Transfer.LabelOrderComparison`; `ParticleAction.Transfer.RelativeFrameCost → ParticleAction.Transfer.LabelOrderComparison`.
 
-### ParticleTransfer.LabelResponseSelection
-
-**Action** — Unitary comparison overlaps and phase response, not an admitted decay rate.
-
-Proposed: `ParticleAction.Transfer.LabelResponseSelection`. Isolated move now: **import-safe**.
-
-Outgoing: `ParticleAction.Transfer.LabelResponseSelection → E8Action.FlavorEvolution`; `ParticleAction.Transfer.LabelResponseSelection → E8Action.CommonResponse`.
-
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.LabelResponseSelection`; `ParticleAction.Transfer.LabelOrderComparison → ParticleAction.Transfer.LabelResponseSelection`.
-
 ### ParticleTransfer.LabelStationarity
 
 **Action** — Mixing/node amplitude law: Quantitative stationarity test for the actual flavor Hamiltonian
@@ -417,6 +339,16 @@ Outgoing: `ParticleAction.Transfer.LabelStationarity → ParticleAction.Transfer
 
 Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.LabelStationarity`.
 
+### ParticleTransfer.LeptonAction
+
+**Action** — Mixing/current algebra; no event-rate definition.
+
+Proposed: `ParticleAction.Transfer.LeptonAction`. Isolated move now: **blocked**.
+
+Outgoing: `ParticleAction.Transfer.LeptonAction → ParticleConstants.LeadingMultiplicity`; `ParticleAction.Transfer.LeptonAction → ParticleAction.Transfer.PMNSGeometry`; `ParticleAction.Transfer.LeptonAction → E8Constants.CarrierActions`; `ParticleAction.Transfer.LeptonAction → ParticleAction.Transfer.PMNSIntervals`; `ParticleAction.Transfer.LeptonAction → ParticleAction.Transfer.Theta23Wall`; `ParticleAction.Transfer.LeptonAction → ParticleTransitions.Transfer.DressingInheritance`; `ParticleAction.Transfer.LeptonAction → ParticleAction.Transfer.HalfTurnAperture`.
+
+Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.LeptonAction`.
+
 ### ParticleTransfer.LeptonAxisRestriction
 
 **Action** — Mixing/node amplitude law: The lepton-axis event restriction, derived from reference maintenance
@@ -426,6 +358,26 @@ Proposed: `ParticleAction.Transfer.LeptonAxisRestriction`. Isolated move now: **
 Outgoing: `ParticleAction.Transfer.LeptonAxisRestriction → ParticleAction.Transfer.MassTermLaw`; `ParticleAction.Transfer.LeptonAxisRestriction → ParticleAction.Transfer.AllRootRestoration`; `ParticleAction.Transfer.LeptonAxisRestriction → E8Constants.CarrierActions`.
 
 Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.LeptonAxisRestriction`.
+
+### ParticleTransfer.LeptonBooking
+
+**Action** — Mixing/current algebra; no event-rate definition.
+
+Proposed: `ParticleAction.Transfer.LeptonBooking`. Isolated move now: **blocked**.
+
+Outgoing: `ParticleAction.Transfer.LeptonBooking → ParticleAction.Transfer.MassMixing`; `ParticleAction.Transfer.LeptonBooking → ParticleAction.Transfer.GenerationBreaking`.
+
+Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.LeptonBooking`.
+
+### ParticleTransfer.LeptonRoutes
+
+**Action** — Mixing/current algebra; no event-rate definition.
+
+Proposed: `ParticleAction.Transfer.LeptonRoutes`. Isolated move now: **blocked**.
+
+Outgoing: `ParticleAction.Transfer.LeptonRoutes → ParticleAction.Transfer.HalfTurnAperture`; `ParticleAction.Transfer.LeptonRoutes → ParticleAction.Transfer.ReferenceFlavor`; `ParticleAction.Transfer.LeptonRoutes → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.LeptonRoutes → ParticleAction.Transfer.ActiveAddress`; `ParticleAction.Transfer.LeptonRoutes → E8Action.GenerationHistory`.
+
+Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.LeptonRoutes`.
 
 ### ParticleTransfer.LightFlavorPreparation
 
@@ -465,17 +417,7 @@ Proposed: `ParticleAction.Transfer.MassMixing`. Isolated move now: **blocked**.
 
 Outgoing: `ParticleAction.Transfer.MassMixing → E8Action.FlavorEvolution`; `ParticleAction.Transfer.MassMixing → ParticleAction.Transfer.FlavorCurrent`; `ParticleAction.Transfer.MassMixing → E8Constants.HermitianMass`; `ParticleAction.Transfer.MassMixing → E8Action.WallExchange`.
 
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.MassMixing`; `ParticleAction.Transfer.LabelStationarity → ParticleAction.Transfer.MassMixing`; `ParticleAction.Transfer.NativeFlavorPropagation → ParticleAction.Transfer.MassMixing`; `ParticleAction.Transfer.NativeMassBasis → ParticleAction.Transfer.MassMixing`.
-
-### ParticleTransfer.MassTermLaw
-
-**Action** — Mixing/node amplitude law: Which neutrino mass terms the hypercharge law and Economy allow
-
-Proposed: `ParticleAction.Transfer.MassTermLaw`. Isolated move now: **import-safe**.
-
-Outgoing: `ParticleAction.Transfer.MassTermLaw → E8Constants.Hypercharge`; `ParticleAction.Transfer.MassTermLaw → E8Constants.CarrierRepresentation`; `ParticleAction.Transfer.MassTermLaw → ParticleSubstrate.Interface`; `ParticleAction.Transfer.MassTermLaw → E8Substrate.ChannelSymmetry`; `ParticleAction.Transfer.MassTermLaw → E8Constants.SectorObligations`.
-
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.MassTermLaw`; `ParticleAction.Transfer.LeptonAxisRestriction → ParticleAction.Transfer.MassTermLaw`.
+Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.MassMixing`; `ParticleAction.Transfer.LabelStationarity → ParticleAction.Transfer.MassMixing`; `ParticleAction.Transfer.LeptonBooking → ParticleAction.Transfer.MassMixing`; `ParticleAction.Transfer.NativeFlavorPropagation → ParticleAction.Transfer.MassMixing`; `ParticleAction.Transfer.NativeMassBasis → ParticleAction.Transfer.MassMixing`.
 
 ### ParticleTransfer.Mixing
 
@@ -541,7 +483,7 @@ Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.NodeHopPhase`.
 
 **Action** — Mixing/node amplitude law: Coordinate orientation and the retained bank
 
-Proposed: `ParticleAction.Transfer.OrientationDoublet`. Isolated move now: **blocked**.
+Proposed: `ParticleAction.Transfer.OrientationDoublet`. Isolated move now: **import-safe**.
 
 Outgoing: `ParticleAction.Transfer.OrientationDoublet → ParticleAction.Transfer.ExchangeConventions`; `ParticleAction.Transfer.OrientationDoublet → ParticleAction.Transfer.InCycleEvent`; `ParticleAction.Transfer.OrientationDoublet → ParticleAction.RefreshMap`.
 
@@ -565,7 +507,7 @@ Proposed: `ParticleAction.Transfer.PMNSGeometry`. Isolated move now: **blocked**
 
 Outgoing: `ParticleAction.Transfer.PMNSGeometry → ParticleAction.Transfer.PMNS`; `ParticleAction.Transfer.PMNSGeometry → ParticleAction.Transfer.FlavorInvariants`; `ParticleAction.Transfer.PMNSGeometry → E8Action.ChiralityConvention`; `ParticleAction.Transfer.PMNSGeometry → ParticleAction.Transfer.DressingEvent`.
 
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.PMNSGeometry`.
+Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.PMNSGeometry`; `ParticleAction.Transfer.LeptonAction → ParticleAction.Transfer.PMNSGeometry`.
 
 ### ParticleTransfer.PMNSIntervals
 
@@ -575,7 +517,7 @@ Proposed: `ParticleAction.Transfer.PMNSIntervals`. Isolated move now: **blocked*
 
 Outgoing: `ParticleAction.Transfer.PMNSIntervals → ParticleAction.Transfer.PMNS`.
 
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.PMNSIntervals`; `ParticleAction.Transfer.GenerationBreaking → ParticleAction.Transfer.PMNSIntervals`; `ParticleAction.Transfer.Values → ParticleAction.Transfer.PMNSIntervals`.
+Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.PMNSIntervals`; `ParticleAction.Transfer.GenerationBreaking → ParticleAction.Transfer.PMNSIntervals`; `ParticleAction.Transfer.LeptonAction → ParticleAction.Transfer.PMNSIntervals`; `ParticleAction.Transfer.Values → ParticleAction.Transfer.PMNSIntervals`.
 
 ### ParticleTransfer.PromotionPath
 
@@ -583,9 +525,19 @@ Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.PMNSIntervals`; `
 
 Proposed: `ParticleAction.Transfer.PromotionPath`. Isolated move now: **blocked**.
 
-Outgoing: `ParticleAction.Transfer.PromotionPath → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.PromotionPath → E8Substrate.E8Values`.
+Outgoing: `ParticleAction.Transfer.PromotionPath → ParticleConstants.LightPair`; `ParticleAction.Transfer.PromotionPath → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.PromotionPath → ParticleSubstrate.SubstrateSchedule`; `ParticleAction.Transfer.PromotionPath → ParticleAction.Transfer.CKM`; `ParticleAction.Transfer.PromotionPath → E8Substrate.E8Values`.
 
 Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.PromotionPath`.
+
+### ParticleTransfer.QuarkPaths
+
+**Action** — Mixing/current algebra; no event-rate definition.
+
+Proposed: `ParticleAction.Transfer.QuarkPaths`. Isolated move now: **blocked**.
+
+Outgoing: `ParticleAction.Transfer.QuarkPaths → ParticleAction.Transfer.CKM`.
+
+Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.QuarkPaths`.
 
 ### ParticleTransfer.ReferenceFlavor
 
@@ -595,7 +547,7 @@ Proposed: `ParticleAction.Transfer.ReferenceFlavor`. Isolated move now: **blocke
 
 Outgoing: `ParticleAction.Transfer.ReferenceFlavor → ParticleAction.Transfer.ExchangeConventions`; `ParticleAction.Transfer.ReferenceFlavor → E8Constants.OnShell`; `ParticleAction.Transfer.ReferenceFlavor → ParticleAction.Transfer.GenerationBreaking`; `ParticleAction.Transfer.ReferenceFlavor → PersistenceMechanics.SelectionSymmetry`.
 
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.ReferenceFlavor`; `ParticleAction.Transfer.ReferenceSelection → ParticleAction.Transfer.ReferenceFlavor`; `ParticleAction.Transfer.ReferenceSpectrum → ParticleAction.Transfer.ReferenceFlavor`.
+Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.ReferenceFlavor`; `ParticleAction.Transfer.LeptonRoutes → ParticleAction.Transfer.ReferenceFlavor`; `ParticleAction.Transfer.ReferenceSelection → ParticleAction.Transfer.ReferenceFlavor`; `ParticleAction.Transfer.ReferenceSpectrum → ParticleAction.Transfer.ReferenceFlavor`.
 
 ### ParticleTransfer.ReferenceSafeRestoration
 
@@ -626,16 +578,6 @@ Proposed: `ParticleAction.Transfer.ReferenceSpectrum`. Isolated move now: **bloc
 Outgoing: `ParticleAction.Transfer.ReferenceSpectrum → ParticleAction.Transfer.ReferenceFlavor`.
 
 Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.ReferenceSpectrum`; `ParticleAction.Transfer.LabelStationarity → ParticleAction.Transfer.ReferenceSpectrum`.
-
-### ParticleTransfer.RefreshLabel
-
-**Action** — Mixing/node amplitude law: The weak refresh keeps the label
-
-Proposed: `ParticleAction.Transfer.RefreshLabel`. Isolated move now: **import-safe**.
-
-Outgoing: `ParticleAction.Transfer.RefreshLabel → E8Constants.CarrierActions`; `ParticleAction.Transfer.RefreshLabel → E8Action.SignFlip`.
-
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.RefreshLabel`.
 
 ### ParticleTransfer.RelativeFrameCost
 
@@ -671,7 +613,7 @@ Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.RootRepairSelecti
 
 **Action** — Mixing/node amplitude law: A unique optimum must inherit the symmetries of its admissible cost
 
-Proposed: `ParticleAction.Transfer.SelectionSymmetry`. Isolated move now: **blocked**.
+Proposed: `ParticleAction.Transfer.SelectionSymmetry`. Isolated move now: **import-safe**.
 
 Outgoing: `ParticleAction.Transfer.SelectionSymmetry → ParticleAction.Transfer.GenerationLink`.
 
@@ -697,16 +639,6 @@ Outgoing: `ParticleAction.Transfer.SpectralGapOrder → ParticleAction.Transfer.
 
 Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.SpectralGapOrder`; `ParticleAction.Transfer.ChordBranch → ParticleAction.Transfer.SpectralGapOrder`; `ParticleAction.Transfer.SubstrateLink → ParticleAction.Transfer.SpectralGapOrder`.
 
-### ParticleTransfer.SpectralVariance
-
-**Action** — Mixing/node amplitude law: The minimum stationarity residual of three spectral components
-
-Proposed: `ParticleAction.Transfer.SpectralVariance`. Isolated move now: **import-safe**.
-
-Outgoing: none.
-
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.SpectralVariance`; `ParticleAction.Transfer.LabelStationarity → ParticleAction.Transfer.SpectralVariance`.
-
 ### ParticleTransfer.SubstrateLink
 
 **Action** — Mixing/node amplitude law: A link derived from the substrate, not postulated
@@ -717,16 +649,6 @@ Outgoing: `ParticleAction.Transfer.SubstrateLink → ParticleAction.Transfer.Gen
 
 Incoming: `PMAtoms.LinkModes → ParticleAction.Transfer.SubstrateLink`; `ParticleAction.Transfer → ParticleAction.Transfer.SubstrateLink`; `ParticleAction.Transfer.FalsifiablePredictions → ParticleAction.Transfer.SubstrateLink`; `ParticleAction.Transfer.LinkKronComparison → ParticleAction.Transfer.SubstrateLink`.
 
-### ParticleTransfer.Theta23Wall
-
-**Action** — Mixing/node amplitude law: What a `θ₂₃` construction must supply: a common wall factor cancels
-
-Proposed: `ParticleAction.Transfer.Theta23Wall`. Isolated move now: **import-safe**.
-
-Outgoing: none.
-
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.Theta23Wall`.
-
 ### ParticleTransfer.ThirdGenerationMixing
 
 **Action** — Mixing/node amplitude law: A conserving network does not mix its heaviest generation
@@ -736,16 +658,6 @@ Proposed: `ParticleAction.Transfer.ThirdGenerationMixing`. Isolated move now: **
 Outgoing: `ParticleAction.Transfer.ThirdGenerationMixing → ParticleAction.Transfer.LinkFlux`.
 
 Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.ThirdGenerationMixing`.
-
-### ParticleTransfer.TickPlacement
-
-**Action** — Mixing/node amplitude law: Where in the tick an insertion sits does not change its light-mode element
-
-Proposed: `ParticleAction.Transfer.TickPlacement`. Isolated move now: **import-safe**.
-
-Outgoing: `ParticleAction.Transfer.TickPlacement → E8Constants.ExchangeAxis`; `ParticleAction.Transfer.TickPlacement → E8Action.LabelInsertion`.
-
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.TickPlacement`.
 
 ### ParticleTransfer.TransferAmount
 
@@ -771,11 +683,11 @@ Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.TransferAmplitude
 
 **Action** — Mixing/node amplitude law: The label state transfers on E8 and their types
 
-Proposed: `ParticleAction.Transfer.TransferGraph`. Isolated move now: **blocked**.
+Proposed: `ParticleAction.Transfer.TransferGraph`. Isolated move now: **import-safe**.
 
 Outgoing: `ParticleAction.Transfer.TransferGraph → ParticleAction.NodeBoundary`; `ParticleAction.Transfer.TransferGraph → ParticleAction.Transfer.ExchangeConventions`; `ParticleAction.Transfer.TransferGraph → ParticleAction.Transfer.ExchangeChirality`.
 
-Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.EventTransfer → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.HalfTurnAperture → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.TransferAmplitude → ParticleAction.Transfer.TransferGraph`.
+Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.ConductionRule → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.EventTransfer → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.HalfTurnAperture → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.LeptonRoutes → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.PromotionPath → ParticleAction.Transfer.TransferGraph`; `ParticleAction.Transfer.TransferAmplitude → ParticleAction.Transfer.TransferGraph`.
 
 ### ParticleTransfer.TransferWorkLaw
 
@@ -786,16 +698,6 @@ Proposed: `ParticleAction.Transfer.TransferWorkLaw`. Isolated move now: **blocke
 Outgoing: `ParticleAction.Transfer.TransferWorkLaw → ParticleAction.Transfer.RelativeFrameCost`; `ParticleAction.Transfer.TransferWorkLaw → ParticleTransitions.Transfer.GenerationPersistence`; `ParticleAction.Transfer.TransferWorkLaw → ParticleTransitions.Transfer.RestorationBudget`.
 
 Incoming: `ParticleAction.Transfer → ParticleAction.Transfer.TransferWorkLaw`; `ParticleAction.Transfer.SpectralGapOrder → ParticleAction.Transfer.TransferWorkLaw`; `ParticleAction.Transfer.TransferAmount → ParticleAction.Transfer.TransferWorkLaw`.
-
-### ParticleTransfer.TransitionSelection
-
-**Transitions** — Required-work constraints on flux and dissipation/rate minima.
-
-Proposed: `ParticleTransitions.Transfer.TransitionSelection`. Isolated move now: **import-safe**.
-
-Outgoing: none.
-
-Incoming: `ParticleAction.Transfer → ParticleTransitions.Transfer.TransitionSelection`; `ParticleAction.Transfer.AllRootRestoration → ParticleTransitions.Transfer.TransitionSelection`; `ParticleTransitions.Transfer.RestorationBudget → ParticleTransitions.Transfer.TransitionSelection`.
 
 ### ParticleTransfer.TriangleAngles
 

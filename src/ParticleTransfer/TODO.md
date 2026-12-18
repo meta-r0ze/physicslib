@@ -32,8 +32,6 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 - **12.** Moved to Named premises (whole-jump conductance).
 - **23.** Reduced to cited readings (SCOPE, Lepton 23: `conducted_offset`, `atmospheric_wall`). Audit one step:
   the conducted share is held on the owner's wall.
-- **Neutral labels.** Owned by ParticleConstants TODO, "Neutrino rows" (the PMNS readout needs
-  its projectors).
 
 ## Named premises (not worked unless a value needs them)
 
@@ -78,7 +76,8 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 
 ## Ownership split (audit only)
 
-- Resolve the nine complete-partition boundary edges in tools/flavor_split_report.md: separate
-  rate/flux wrappers from AllRootRestoration and TransferWorkLaw's Action core, and split the root
-  facade's Action and Transitions exports. The audit predates the ParticleTransfer rename and the
-  retirement of four probe modules; rerun tools/flavor_split_audit.py before the next move wave.
+- Resolve the 12 partition boundary conflicts in tools/flavor_split_report.md (rerun 2026-12-18:
+  74 modules, 7 isolated-safe, 58 in 11 waves). Most are ParticleAction.Transfer modules that
+  would import ParticleTransitions.Transfer; two import ParticleConstants (`LeptonAction` →
+  `LeadingMultiplicity`, `PromotionPath` → `LightPair`). Rerun tools/flavor_split_audit.py before
+  the next move wave.
