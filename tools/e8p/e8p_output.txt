@@ -391,9 +391,9 @@ ParticleFlavor
     exp[2]  = 0.022150000000 ± 0.000580000000  (esteban_nufit-60_2024_no_ic24_sk)
     diff[2] = -0.000257950000
     σ[2]    = -0.45
-  pmns_jarlskog  —  (ParticleFlavor.PMNS.matrix 0 0 * ParticleFlavor.PMNS.matrix 1 1 * (starRingEnd ℂ) (ParticleFlavor.PMNS.matrix 0 1) * (starRingEnd ℂ) (ParticleFlavor.PMNS.matrix 1 0)).im
-    value   = [-0.022200000000000000, -0.021900000000000000] dimensionless
-    theorem = ParticleFlavor.Values.pmnsJarlskog_bounds
+  pmns_jarlskog  —  (ParticleTransfer.PMNS.matrix 0 0 * ParticleTransfer.PMNS.matrix 1 1 * (starRingEnd ℂ) (ParticleTransfer.PMNS.matrix 0 1) * (starRingEnd ℂ) (ParticleTransfer.PMNS.matrix 1 0)).im
+    value   = [-0.031500000000000000, -0.031200000000000000] dimensionless
+    theorem = ParticleTransfer.Values.pmnsJarlskog_bounds
   jarlskog_geo  —  ParticleFlavor.FlavorConstants.φ ^ 2 * (2 * (172 - 5) / (32 ^ 3 * 5 * 172)) * (171 / 172)
     value   = [0.000030848000000000, 0.000030850000000000] dimensionless
     theorem = ParticleFlavor.Values.jarlskogGeo_bounds
@@ -415,21 +415,21 @@ ParticleFlavor
   pmns_e13  —  Complex.normSq (ParticleFlavor.PMNS.matrix 0 2)
     value   = [0.021800000000000000, 0.021900000000000000] dimensionless
     theorem = ParticleFlavor.Values.pmnsEntry_bounds
-  pmns_e21  —  Complex.normSq (ParticleFlavor.PMNS.matrix 1 0)
-    value   = [0.091400000000000000, 0.091500000000000000] dimensionless
-    theorem = ParticleFlavor.Values.pmnsEntry_bounds
-  pmns_e22  —  Complex.normSq (ParticleFlavor.PMNS.matrix 1 1)
-    value   = [0.346300000000000000, 0.346400000000000000] dimensionless
-    theorem = ParticleFlavor.Values.pmnsEntry_bounds
+  pmns_e21  —  Complex.normSq (ParticleTransfer.PMNS.matrix 1 0)
+    value   = [0.164500000000000000, 0.164600000000000000] dimensionless
+    theorem = ParticleTransfer.Values.pmnsEntry_bounds
+  pmns_e22  —  Complex.normSq (ParticleTransfer.PMNS.matrix 1 1)
+    value   = [0.273100000000000000, 0.273300000000000000] dimensionless
+    theorem = ParticleTransfer.Values.pmnsEntry_bounds
   pmns_e23  —  Complex.normSq (ParticleFlavor.PMNS.matrix 1 2)
     value   = [0.562200000000000000, 0.562300000000000000] dimensionless
     theorem = ParticleFlavor.Values.pmnsEntry_bounds
-  pmns_e31  —  Complex.normSq (ParticleFlavor.PMNS.matrix 2 0)
-    value   = [0.237700000000000000, 0.237800000000000000] dimensionless
-    theorem = ParticleFlavor.Values.pmnsEntry_bounds
-  pmns_e32  —  Complex.normSq (ParticleFlavor.PMNS.matrix 2 1)
-    value   = [0.346300000000000000, 0.346400000000000000] dimensionless
-    theorem = ParticleFlavor.Values.pmnsEntry_bounds
+  pmns_e31  —  Complex.normSq (ParticleTransfer.PMNS.matrix 2 0)
+    value   = [0.164500000000000000, 0.164600000000000000] dimensionless
+    theorem = ParticleTransfer.Values.pmnsEntry_bounds
+  pmns_e32  —  Complex.normSq (ParticleTransfer.PMNS.matrix 2 1)
+    value   = [0.419500000000000000, 0.419600000000000000] dimensionless
+    theorem = ParticleTransfer.Values.pmnsEntry_bounds
   pmns_e33  —  Complex.normSq (ParticleFlavor.PMNS.matrix 2 2)
     value   = [0.415800000000000000, 0.416000000000000000] dimensionless
     theorem = ParticleFlavor.Values.pmnsEntry_bounds

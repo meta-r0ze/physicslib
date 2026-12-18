@@ -269,8 +269,8 @@ theorem catalog_sound (k : Key) : ((bounds k).1 : ℝ) ≤ value k ∧ value k �
     exact ⟨by linarith, by linarith⟩
   | pmnsJ =>
     have h := ParticleTransfer.Values.pmnsJarlskog_bounds
-    norm_num [bounds, value] at ⊢
-    constructor <;> linarith [h.1, h.2]
+    norm_num [bounds, value] at h ⊢
+    exact ⟨h.1.le, h.2.le⟩
   | delta => norm_num [bounds, value, E8Substrate.E8Values.Delta_eq]
   | nu => norm_num [bounds, value, E8Substrate.E8Values.nu_eq]
   | sigma => norm_num [bounds, value, E8Substrate.E8Values.sigma_eq]
