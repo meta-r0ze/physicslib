@@ -214,6 +214,29 @@ vector services for exact matching of a lepton label on either bank.
 The third active vector is already on the booked axis. A claim on an
 off-axis service needs a carrier other than the lepton label itself.
 
+**Clock difference.** The offset itself has a different address from the
+lepton label. In the reference → clock → third → reference direction,
+`offset_carriers` identifies U, K and −(U+K) as signed index 6 transported
+through classes 0, 2 and 1. K is the doubled internal part of cu. Its
+reading −2 cancels the spacetime contribution +2. Under direct coordinate
+matching U has one off-axis vector address in each sector. K has none
+(`offset_service`). Only the sector serving {0,2} serves its class under
+the split schedule. The vector chart supplies no choice of code for that
+class. The same transported coordinates occur on the static colour-2,
+sign-1 chart (`charged_address`). This identifies a possible collision,
+without establishing simultaneous occupation.
+
+**Shortest silent paths.** `silent_inventory` exhausts the 22 silent roots.
+Their internal projections are drawn from 0, ±U, ±K. From the all-in-phase
+reference packet there are four U steps into the clock chart. Each can
+continue by cu into the third chart (`silent_paths`). Every two-step
+silent realization of U+K uses cu and a U step (`silent_minimum`).
+A moving root can realize U+K directly (`direct_moving_path`).
+Counting silent root additions gives 1 and 2 only under the shortest
+silent path reading. These endpoint counts do not measure transmitted
+layers or simultaneous capacity claims. In particular there is no reason
+to multiply both the price and the attenuation by a path count.
+
 **Assembly.** `NeutralRows.linear_assembly` specializes `SectorMargin.refresh_cost_eq`
 and `RowTemplate.row` at one unit of elapsed time. With allocated capacity A
 in electron units and transmitted fraction C, the provision is C·A·2|r|/43.

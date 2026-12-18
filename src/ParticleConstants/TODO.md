@@ -11,19 +11,15 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   identification (SCOPE "Physical calibration of the event to the observed electron", an outside
   comparison); check against `TypedModes.charged_lepton_currency_tension` before working it.
 
-- **Neutrino rows.** Resolve the two inputs to the Neutral rest comparison kernel
-  ([Neutral record](OVERVIEW.md#neutral-record), SCOPE).
-  - **Cν active relay.** Identify what supplies or takes the clock difference during
-    correction and which passes are compulsory. The tagged shift (`relay_pack`)
-    preserves static endpoints but cannot be a silent full cycle on either tested
-    clock (`paired_matches`, `whole_edge_separated`).
-  - **Aν residual allocation.** Map charged occupancy and neutral correction requests
-    to the same service addresses. Identify the carrier that requests a service,
-    any distinct claim from carrying a record without a right reader, and the capacity
-    per claim in electron units. Exact lepton labels cannot use the
-    twelve common off-axis addresses (`no_vector_claim`).
-  - Apply `linear_assembly` to the resulting prices. Determine the neutral gaps and
-    projectors. Keep read flags separate from linear correction costs.
+- **Neutrino rows.** Two named inputs remain ([Neutral record](OVERVIEW.md#neutral-record), SCOPE).
+  - **Active relay.** Specify the compulsory local correction update under the sterile
+    lock, its clock exchange and which moves transmit across independent layers.
+    Shortest silent paths need U for ν₂ and U plus cu for ν₃. A moving root can
+    bypass that decomposition. Neither root count gives the transmission price.
+  - **Residual allocation.** Specify charged occupancy and the capacity in electron
+    units assigned to each neutral request on the same service chart. U matches one
+    residual vector per sector. K belongs to class 2 outside the common vector pool.
+    Both have charged coordinate aliases. Resolve ownership before using `linear_assembly`.
 
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,

@@ -1,3 +1,4 @@
+import ParticleSubstrate.SilentFrame
 import ParticleAction.Transfer.FirstTransfer
 import ParticleAction.Transfer.ExchangeConventions
 import PersistenceMechanics.LockedChannel
@@ -493,5 +494,89 @@ theorem whole_edge_separated :
       ∀ k l : Fin 8, 2*x + companionReading 2 k ≠ 2*y + companionReading 1 l := by
     decide +kernel
   exact fun p h q j => sep _ (hp p h) _ (hq q j)
+
+open ParticleSubstrate.SilentFrame (U clockInternal)
+open ParticleSubstrate.ClockSymmetry (internalProjection)
+open E8Substrate.ClockPlane (cu)
+
+/-- Read the three directed differences in the transported frame.
+All use signed index 6, in classes 0, 2 and 1 in that order.
+The last edge points back toward the reference. -/
+theorem offset_carriers :
+    channelE8Gen 0 (leptonL 0) - channelE8Gen 1 (leptonL 0) = U ∧
+    channelE8Gen 2 (leptonL 0) - channelE8Gen 0 (leptonL 0) = clockInternal ∧
+    sector1Embed (d4FromEps (frame 0 6)) = U ∧
+    sector1Embed (d4FromEps (frame 2 6)) = clockInternal ∧
+    sector1Embed (d4FromEps (frame 1 6)) = -(U + clockInternal) ∧
+    clockReading clockInternal = -2 ∧ clockReading cu = 0 := by
+  decide +kernel
+
+/-- Direct matching uses one off-axis vector per sector for U. K has
+no vector-class representative. This counts eligible addresses only. -/
+theorem offset_service {o : Choice} (C : VectorChart o) (s : Fin 2) :
+    (∃! v : E8Constants.CarrierRepresentation.V,
+      E8Action.CarrierEvents.vector v = frame 0 6 ∧ C.key (s,v) ∈ remaining C.axisBooking) ∧
+    (∀ v : E8Constants.CarrierRepresentation.V,
+      sector1Embed (d4FromEps (E8Action.CarrierEvents.vector v)) ≠ clockInternal) := by
+  have hv : ∃ v : E8Constants.CarrierRepresentation.V,
+      E8Action.CarrierEvents.vector v = frame 0 6 ∧
+      E8Constants.CarrierRepresentation.onLepton v = false := by decide +kernel
+  obtain ⟨v,he,ha⟩ := hv
+  refine ⟨⟨v, ⟨he, ?_⟩, fun w hw =>
+    E8Action.CarrierEvents.vector_injective 0 (hw.1.trans he.symm)⟩, ?_⟩
+  · simp [remaining, C.booked, ha]
+  · decide +kernel
+
+/-- A silent root has one of five doubled internal projections. Only
+the positive clock root carries K with zero total clock reading. -/
+theorem silent_inventory : ∀ x ∈ rootList, clockReading x = 0 →
+    (internalProjection x ∈ ([0,U,-U,clockInternal,-clockInternal] : List E8Action.ClockRing.V)) ∧
+    (internalProjection x = clockInternal ↔ x = cu) := by
+  decide +kernel
+
+/-- On the additive silent-root reading the third offset costs at
+least two moves. At length two the clock root is compulsory, in
+either order with a U move. No identification with a through pass. -/
+theorem silent_minimum {x y : E8Action.ClockRing.V}
+    (hx : x ∈ rootList) (tx : clockReading x = 0)
+    (hy : y ∈ rootList) (ty : clockReading y = 0) :
+    internalProjection x ≠ U + clockInternal ∧
+    (internalProjection x + internalProjection y = U + clockInternal ↔
+      (internalProjection x = U ∧ y = cu) ∨ (x = cu ∧ internalProjection y = U)) := by
+  have table : ∀ a ∈ ([0,U,-U,clockInternal,-clockInternal] : List E8Action.ClockRing.V),
+      ∀ b ∈ ([0,U,-U,clockInternal,-clockInternal] : List E8Action.ClockRing.V),
+      a ≠ U + clockInternal ∧ (a + b = U + clockInternal ↔
+        (a = U ∧ b = clockInternal) ∨ (a = clockInternal ∧ b = U)) := by decide +kernel
+  obtain ⟨ax,bx⟩ := silent_inventory x hx tx
+  obtain ⟨ay,by'⟩ := silent_inventory y hy ty
+  rw [← bx, ← by']
+  exact table _ ax _ ay
+
+/-- The transported index also has a charged address on the static
+chart. Equality of coordinates gives no right to use that service
+and does not make the neutral record a charged particle. -/
+theorem charged_address : ∀ g : Fin 3,
+    frame g 6 = channelCoordGen g (.inr (.inl (2,1))) := by
+  decide +kernel
+
+/-- The silent lower bounds are attained on actual active packet roots.
+From the all-in-phase reference packet each of the four U moves lands
+on a clock packet, then cu lands on a third packet. These are endpoints
+in the active chart, without a dynamical transition through νR. -/
+theorem silent_paths :
+    cu ∈ rootList ∧ internalProjection cu = clockInternal ∧
+    ∃ p ∈ packets 1 (leptonL 0), inPhaseFrom 1 0 p = 4 ∧
+      ∀ x ∈ hopsFrom 1 0 p, clockReading x = 0 ∧ internalProjection x = U ∧
+        p + x ∈ packets 0 (leptonL 0) ∧ p + x + cu ∈ packets 2 (leptonL 0) := by
+  decide +kernel
+
+/-- Dropping silence permits a single root between the reference and
+third charts. Thus one cannot infer the event count from the internal
+offset alone. The start here need not be the all-in-phase packet. -/
+theorem direct_moving_path :
+    ∃ p ∈ packets 1 (leptonL 0), ∃ x ∈ hopRoots 2 0,
+      clockReading (-x) ≠ 0 ∧ internalProjection (-x) = U + clockInternal ∧
+        p + (-x) ∈ packets 2 (leptonL 0) := by
+  decide +kernel
 
 end ParticleConstants.NeutralRows
