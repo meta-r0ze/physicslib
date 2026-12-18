@@ -1,3 +1,5 @@
+import E8Action.HermitianTransport
+import ParticleSubstrate.HandoffAdmittance
 import ParticleAction.VacancyProjection
 import E8Action.CommonResponse
 import ParticleConstants.RowTemplate
@@ -112,5 +114,81 @@ theorem gauge_bill {ι : Type} (visits : Finset ι) (price : ι → ℝ)
       rw [List.prod_cons, ← mulVec_mulVec, ih (fun A ha => hg A (by simp [ha]))]
       exact gauge_fixed U V t z
   simp [stateFlag, h, nsq]
+
+open E8Action E8Action.LinkExpansion PersistenceMechanics.ReturnCoordination
+
+/-- The locked sterile coordinate leaves the active comparison free.
+Every flag in [0,1] occurs for a unitary diagonal transport with the
+same lock. This is a test of the response law, not an assigned mass. -/
+theorem locked_flag_range (q : ℝ) (hq : q ∈ Set.Icc (0 : ℝ) 1) :
+    ∃ U : Matrix (Fin 2) (Fin 2) ℂ, U ∈ unitary (Matrix (Fin 2) (Fin 2) ℂ) ∧
+      (∀ ψ : Fin 2 → ℂ, (U *ᵥ ψ) 1 = ψ 1) ∧ stateFlag U (Pi.single 0 1) = q := by
+  let θ := Real.arccos (1 - 2*q)
+  let lam : Fin 2 → ℝ := ![θ,0]
+  have hu := HermitianTransport.diagonal_unitary lam 1
+  refine ⟨phaseDiag lam 1, hu, ?_, ?_⟩
+  · intro ψ
+    simp [phaseDiag, mulVec_diagonal, lam]
+  · rw [basis_case _ hu, InterferenceReadout.flag_formula _ hu]
+    have hc : Real.cos θ = 1 - 2*q :=
+      Real.cos_arccos (by linarith [hq.2]) (by linarith [hq.1])
+    simp [phaseDiag, lam, Complex.exp_ofReal_mul_I_re, hc]
+
+/-- Kinematic return opportunities on the neutral sign. A shortest
+round trip in the lattice does not itself unlock the right endpoint.
+Only distinct non-refresh ticks survive Protocol coordination. -/
+def neutralVisits (g : Fin 3) : List (Finset ℕ) :=
+  (packets g (leptonL 0)).map fun p =>
+    newEvents ((branchesC g (leptonL 0) (leptonR 0) p).map
+      (bestReturnC g (leptonL 0) (leptonR 0) p)) 43
+
+/-- Four third-generation packets need no additional attempt. The
+others have a single attempt one tick before the refresh. -/
+theorem third_visits : (neutralVisits 2).Perm
+    [∅, ∅, ∅, ∅, {42}, {42}, {42}, {42}] := by
+  decide +kernel
+
+/-- A closing clock packet leaves a tick-zero attempt. The other
+packets have the same early attempt as the third generation. -/
+theorem clock_visits : (neutralVisits 0).Perm
+    [{0}, {0}, {0}, {0}, {42}, {42}, {42}, {42}] := by
+  decide +kernel
+
+/-- A comparison of return *clock residues alone* with the maintained
+origin cannot separate the two bills. This holds for every common
+per-tick price (including attenuation), with no uniformity between
+ticks. It asserts equality of multisets, not a packet distribution. -/
+theorem clock_only_tie (price f : ℕ → ℝ) (h0 : f 0 = 0) :
+    (List.map (fun S => bookedCapacity S price f) (neutralVisits 2)).Perm
+      (List.map (fun S => bookedCapacity S price f) (neutralVisits 0)) := by
+  let bill := fun S => bookedCapacity S price f
+  have hz : bill {0} = bill ∅ := by simp [bill, booked_capacity_eq, h0]
+  refine (third_visits.map bill).trans (List.Perm.trans ?_ (clock_visits.map bill).symm)
+  simp only [List.map_cons, List.map_nil, hz]
+  exact List.Perm.refl _
+
+/-- Even allowing a positive tick-zero signal does not make the third
+inventory more expensive. With a common service rule the entire excess
+is on the clock side. This compares exhaustive bookings, not a mass
+definition or a choice to average packet histories. -/
+theorem clock_only_excess (price f : ℕ → ℝ) :
+    let bill := fun S => bookedCapacity S price f
+    ((neutralVisits 0).map bill).sum - ((neutralVisits 2).map bill).sum =
+      4 * price 0 * f 0 := by
+  intro bill
+  rw [(clock_visits.map bill).sum_eq, (third_visits.map bill).sum_eq]
+  simp [bill, booked_capacity_eq]
+  ring
+
+/-- One registered phase comparison, at supplied depth and capacity
+share. DepthEvents counts compulsory layer handoffs, not branches,
+labels or the two roots in the kinematic round trip. -/
+theorem comparison_bill (T : ℝ →ₗ[ℝ] ℝ) (h1 : T 1 = 1) (n t : ℕ) (share θ : ℝ) :
+    bookedCapacity {t}
+      (fun _ => share * E8Constants.DepthEvents.crossProb (T (1 / E8Substrate.geometricIndex)) n)
+      (fun _ => stateFlag (InterferenceReadout.phase θ) (fun _ => 1)) =
+      share * E8Substrate.causalCoupling ^ n * ((1 - Real.cos θ) / 2) := by
+  rw [booked_capacity_eq, Finset.sum_singleton, gauge_case,
+    ParticleSubstrate.HandoffAdmittance.attenuation_from_admittance T h1]
 
 end ParticleConstants.NeutralRows

@@ -208,6 +208,51 @@ OVERVIEW or another library.
 
 ## Neutrino rows
 
+**Neutral comparison at rest.** The reference ν₁ has zero rest price on the
+exact repair reading (`ClockSites.gauge_stream_repair`, `VevEvent.time_never_fires`).
+The sterile vacancy is locked at every step (PM-5, `ReferenceLink.sterile_singlet`,
+`LockedChannel.locked_channel_decouples`). Per-tick link opportunities therefore
+cannot be read as first-order transfer amplitudes. Being outside repair does
+not by itself make a comparison fire. With exactly the same lock, unitary
+diagonal transports realize every active flag from zero to one
+(`NeutralRows.locked_flag_range`). This tests the lock alone.
+
+**Return test.** `MassHop.bestReturnC` and `branchesC` on sign 0 give the
+following possible attempts after `ReturnCoordination.newEvents` merges
+coincident returns and removes the paid refresh. These are lattice paths.
+They do not authorize transport through the locked endpoint.
+
+| Neutral record | Placed key | Four packets | Other four packets |
+|---|---|---|---|
+| ν₃ | 2 | No extra visit | Tick 42 |
+| ν₂ | 0 | Tick 0 | Tick 42 |
+
+`NeutralRows.third_visits` and `clock_visits` count packets without choosing
+a distribution. At the maintained origin a clock-residue comparison has
+zero flag. Hence the two lists of bills agree up to permutation for **any**
+common price and flag by tick (`clock_only_tie`). This includes a common
+minimum or equal weighting. Even if tick zero fires, the exhaustive ν₂
+bill exceeds the ν₃ bill by exactly four tick-zero charges
+(`clock_only_excess`). A positive price there goes in the wrong direction
+for a heavier ν₃. This argument leaves comparisons of packet content or
+a separately derived unequal occupation law open.
+
+**One missing law.** The neutral rest comparison kernel (SCOPE) must give
+the local flagged registrations and their capacity in electron units from
+the packet and maintained reference. For a phase θ with share c reaching
+the comparison via n required independent handoffs, `comparison_bill`
+gives c αⁿ(1−cos θ)/2 using `CommonResponse.gauge_case` and
+`HandoffAdmittance.attenuation_from_admittance`. This is a bill for a
+specified comparison. A row needs the compulsory bill per unit period.
+The node law fixes transmission at a given depth. It does not turn return
+ticks into layers. A closed clock loop at one handoff per tick would need
+at least 43 (`DepthEvents.closed_loop_handoffs`). No such loop is required
+here. Four branches are coordinated attempts and 23 regulatory labels
+are restoration coordinates. Neither supplies a sharing rule. No prices
+for ν₂ or ν₃, or splitting ratio, follow yet. The reference assignment
+is retained as the normal-order reading, without deriving a split from
+the locked link.
+
 **The occupied Dirac channel has three zeros.** For a free link on the
 independent packet payload, charge conservation is the commutator in
 `WalkCharge.wall_charge_iff`. On the static bank only `MassHop.leptonR 0`
@@ -341,7 +386,7 @@ reader does not set P to zero. A physical provision needs an admitted
 local interface and conversion. PMNS still needs the relative eigenframe, and NearestGap
 needs actual energies.
 
-**Static endpoint test.** `NeutralRows.gauge_fixed` fixes the right neutral vector at any amplitude under weak, colour and hypercharge actions. `gauge_bill` therefore gives zero state-flag cost for every finite schedule of finite words, even if prices and visits vary by generation. This excludes a positive floor from that entire class of readers. It leaves active interactions and comparisons outside that class unconstrained. See Independent neutral rest reader in SCOPE.
+**Static endpoint test.** `NeutralRows.gauge_fixed` fixes the right neutral vector at any amplitude under weak, colour and hypercharge actions. `gauge_bill` therefore gives zero state-flag cost for every finite schedule of finite words, even if prices and visits vary by generation. This excludes a positive floor from that entire class of readers. It leaves active interactions and comparisons outside that class unconstrained. See Neutral rest comparison kernel in SCOPE.
 
 ## Operational reading of the rows
 
