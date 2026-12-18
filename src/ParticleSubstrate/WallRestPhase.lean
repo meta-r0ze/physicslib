@@ -270,6 +270,17 @@ theorem coherent_held_const {H : Type*} (b : StreamBinding) (hb : b.Coherent) (h
   · exact hf false
   · rfl
 
+/-- **A relative direction is held.** Under a coherent binding the refresh reverses every port
+together, so the direction of one port relative to another is unchanged. With
+`coherent_held_const`: a record cannot hold an absolute direction, but it holds a direction
+relative to its own port, with no parity count. -/
+theorem coherent_relative_held (b : StreamBinding) (hb : b.Coherent) (p q : Ports) :
+    Bool.xor ((step b.marker)^[43] p).2 ((step b.marker)^[43] q).2 = Bool.xor p.2 q.2 := by
+  rw [hb p, hb q]
+  rcases p with ⟨_, x⟩
+  rcases q with ⟨_, y⟩
+  cases x <;> cases y <;> rfl
+
 /-- **Without the marker every direction reading is re-established**: the refresh returns every
 port (`no_marker_returns`), so the direction itself can be held. -/
 theorem no_marker_direction_held {H : Type*} (h : Bool → H) (p : Ports) :

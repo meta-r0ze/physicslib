@@ -24,8 +24,10 @@ premises of records that run on the automaton, not open pillars of the automaton
 
 ## Stream binding
 
-- **Common boundary clock.** Shared physical occupation and refresh parity without extra service.
-  Establish the joint spin readout required by `PairSubRecord`.
+- **Common boundary clock.** Parity access is reduced (`coherent_relative_held`: a relative
+  direction is held with no parity count). Open: visit identity, that the u runner's stream is
+  one of d's closure streams on the same owned boundary. Separately, for HadronConstants:
+  the joint spin readout that `PairSubRecord` needs.
 
 ## Lines and interface
 
