@@ -82,6 +82,19 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   a mismatch this size after so much else matched means a step is wrong or unconstrained. Suspects,
   in order: the flag form (1 − cos θ)/2 for a per-tick correction (a linear cost gives 3, ratio 9),
   the per-tick cadence for ν₂ (its closing branch), and the common n. Review these before pricing.
+  Review, suspect 1 (2026-12-18): the assembly used the wrong cost form. The library prices a Map
+  correction linearly: `MinimumMargin.correctionCost price (optimalGain W R)` with optimal gain W/R
+  (`SectorMargin.refresh_cost_eq`: τ·price·W/R). `comparison_bill` prices a read at phase θ, a
+  different object. Margin also reopens: the existing rest record holds tolerance π, the principal
+  branch the flag readout tells apart (E8Action `RestExecution`, `ModeRecord.principal_range`),
+  not tolerance = drift; the MinimalHeld collapse above conflicts with that convention. With the
+  linear cost, tolerance π and equal shares, m₃/m₂ = 3 (Δm² ratio 9, hint ≈ 33.8), now off the other
+  way. Candidate, not derived: the clock generation's closing branch (four of eight neutral
+  packets, along t+) discharging the correction within the tick, as the muon's closing branch
+  saves its holonomy (`MassHop.loop_within_refresh`). Half of ν₂'s packets free gives m₃/m₂ = 6,
+  Δm² ratio 36. Needs: that a closing branch discharges a neutral Map correction (against
+  `clock_only_excess`, which charged the tick-0 visit), and equal packet weights. Several models have
+  now been tried here, so treat this match as weak until (a) is derived.
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct
