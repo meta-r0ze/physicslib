@@ -148,6 +148,16 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   Existing kinematics (`NeutralMotion`, `NeutralAxial`) belong to the moving-record execution, not the
   price. The ratio question is Aν's: which claims share the residual capacity (PM-3 Rule 1;
   `General.Service`: cycle service shares equal cycle demand shares).
+  Sketch test (2026-12-18; measured splittings with m₁ = 0 as a hint only; m₂ ≈ 1.686e-8, m₃ ≈ 9.80e-8 m_e):
+  | Assembly | m₂ | m₃ | m₃/m₂ |
+  | Cν·Bν linear: α³ · 2|r|/43 (gain W/R, R = π) | 1.07× | 0.55× | 3 |
+  | Cν·Aν demand share: α³ · |r|/4 | 5.8× | 3.0× | 3 |
+  | Cν·Aν·Bν: α³ · (|r|/4)(2|r|/43) | 0.27× | 0.41× | 9 |
+  | Cν·read flag: α³ (1 − cos θ)/2 | 0.12× | 0.19× | 8.87 |
+  The derived pieces alone (α³ and the linear correction of the drift) put ν₂ within 7% with no
+  share at all, so the scale reading looks right. ν₃ is low by 1.8×, so Aν must give ν₃ about 1.8
+  times ν₂'s claim. A demand-proportional share overshoots (factor 3). Open: Aν's rule. Do not choose
+  a factor to fit; derive which claims ν₃ makes that ν₂ does not.
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct
