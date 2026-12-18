@@ -40,9 +40,16 @@ Everything else the library exports is exact algebra on these seven (`CKM.ckm`, 
 - **Whole-jump conductance (lepton 12).** The complete omitted-chart jump carries total current
   π(r−l) over the ten channels (`LeptonRoutes.solar_current_iff`); Closure then gives π/10.
   Recorded under the lessons rule after two reductions. `in_cycle_share` does not apply: the jump
-  is not continuous (`NodeBoundary.mode_continuous_iff`). The open alternative is a legless strip
-  (both ends at the node), which reads the bare boundary 1/π. Reopen only with a PM reason that
-  picks the aperture or the strip.
+  is not continuous (`NodeBoundary.mode_continuous_iff`). The open alternative is the series strip.
+  It keeps the two legs that the omitted chart forces (`LeptonRoutes.omitted_routes`: legs 2), so it
+  reads like |V_ub|, 1/(2Z+π), not the bare boundary 1/π (an earlier note here assumed no legs; that
+  contradicts the leg count). In `HalfTurnAperture.across_along_dual` terms the question is whether
+  the jump crosses the half-turn (π, shared over ten channels) or runs along it (1/π per length).
+  Lead: lepton states sit on the reference axis, and the sign is the only move that keeps an axis
+  (E8Constants `CarrierActions.same_axis_iff`). Running along the boundary sweeps directions
+  (Barbier), so a transfer that keeps the lepton axis can only cross. Open: why the quark jump may run
+  along (its colour carriers enter the reference node, off their own axis) while the lepton jump may not.
+  Reopen only with that argument as a theorem.
 
 - **Reference passage order.** Of the three forward-compatible orders, only conduction → jump →
   promotion passes the bare jump amplitude to V_ub unfiltered and gives `CKM.ckm` exactly
