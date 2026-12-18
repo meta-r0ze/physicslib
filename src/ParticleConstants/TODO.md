@@ -113,6 +113,16 @@ premise left (`BoundaryHolonomyOwnsPath` is a cited reading; SCOPE, Tier Ladder 
   The size of ν₂'s saving is open: per branch (4 of 32, ×7/8, ratio 3.43), per packet (4 of 8, ratio
   6), or Economy over packets as for tau (all four closing packets kept, full discharge, m₂ = 0,
   excluded). ν₃'s returns match charged tau's, so tau's coordination saving D applies to it too.
+  Protocol zoom (2026-12-18). The canonical switches are statements over every packet
+  (`RowTemplate.lepton_switches`: closing in every packet, every branch long in every packet), and
+  where packets differ the row takes the Economy choice (`third_return_coordination`). For ν₂ (four
+  closing packets, four without) the every-packet rule gives no closing switch and no saving; the
+  Economy choice keeps the closing packets and discharges ν₂ fully (m₂ = 0, excluded). Per-packet
+  weighting (ratio 6) is neither canonical rule. ν₃ matches tau and takes the saving D, which lowers
+  ν₃. So no canonical Protocol reading lifts m₃/m₂ above 3. With the scale (Toll) also unresolved,
+  this decomposition has ended twice at the same limit. Zoom out on the system choice: the
+  decomposition treats ν₂ and ν₃ as separate records with their own rows; the alternative is that
+  they are components of the lepton-doublet reference system, priced inside it.
 - **u and d rows.** Establish physical sharing of visits and parity under Common boundary clock (SCOPE). See ParticleSubstrate TODO for joint spin readout.
 - **The muon (zoom-out 2026-12-08).** The row is 206.76827225. Against CODATA 2022,
   206.7682827(46), it is -2.3 sigma (1.05(46)e-5 low, 5e-8 relative). That value is not a direct
