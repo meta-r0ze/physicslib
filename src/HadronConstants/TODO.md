@@ -41,6 +41,6 @@ If a rest cannot come from a common template, record that; do not fit per hadron
 
 ## 4. Probes and dressing
 
-- **MagneticShare.** Derive the probe operator, inertia and allocation (μ_Λ core is −7σ).
+- **MagneticShare.** Derive the probe operator, inertia and allocation (the μ_Λ core is 7 standard deviations off).
 - **StrongDressing is a Standard Model input.** It evaluates supplied QCD coefficients and
   `α_s(m_τ)`; only `HadronTransitions.TauHadronic` reads it. Retire both or name it in SCOPE.
