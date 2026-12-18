@@ -7,8 +7,8 @@ Results are in [OVERVIEW](OVERVIEW.md). This library holds counts. Their executi
 ## Counts that need an occupation law
 
 - **Direction register (`StrangeCarrier`).** Derive the occupation of the strange carrier's
-  direction register: state, update, tick and owner. Then derive `Units.strangeStep` and its
-  factor 1/2. A register count is not an occupation. Do not select the factor by a φ comparison.
+  direction register: state, update, tick and owner. HadronConstants uses it for
+  `strangeStep` and its factor 1/2. A register count is not an occupation.
 - **Cell budget (`Units`).** Show which record the cell budget `line + upkeep` describes, and
   that the record occupies it. The largest allowed line phase does not prove saturation.
 - **Occupancy.** State the persistence predicate and the cell-placement map.

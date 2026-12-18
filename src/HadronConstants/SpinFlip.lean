@@ -14,7 +14,7 @@ a meson (quark and antiquark, 9), each part scaled by its light-to-own mass rati
 (`−3` units) is credited, an aligned pair (`+1`) pays. One line is `πΔ` electron masses (`Units.line`);
 `r = m_l/m_s` (`strangeRatio`), with the light part `(m_p + m_n)/6` and the strange part
 `MagneticShare.strangeShare`, which is the light part plus the closed line-part cost
-`(σ/2)α⁻¹` (`Units.strangeStep`).
+`(σ/2)α⁻¹` (`HadronConstants.strangeStep`).
 
 A hadron is then the nucleon (or the pion) plus `strangeStep` per strange part plus the change in
 its spin price. The `σᵢ·σⱼ` totals by pair type (light–light, light–strange, strange–strange;

@@ -86,14 +86,14 @@ theorem coreMoment_neutron :
 plus the closed line-part cost `(σ/2)α⁻¹` (`HadronForm.lineCost`). In `m_e`. -/
 def strangeShare : ℝ :=
   (CompositeMasses.proton + CompositeMasses.neutron) / 6 +
-    HadronSubstrate.Units.strangeStep
+    HadronConstants.strangeStep
 
 /-- The Λ's core moment in nuclear magnetons: the strange carrier, charge `−1/3`, read at its
 share. -/
 def lambdaCore : ℝ := -(1 / 3) * (CompositeMasses.proton / strangeShare)
 
 theorem strangeShare_bounds : (955.0627 : ℝ) < strangeShare ∧ strangeShare < 955.0628 := by
-  unfold strangeShare HadronSubstrate.Units.strangeStep
+  unfold strangeShare HadronConstants.strangeStep
   rw [E8Substrate.E8Values.sigma_eq]
   have hp := CompositeMasses.proton_value
   have hn := CompositeMasses.neutron_value

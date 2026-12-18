@@ -1,35 +1,44 @@
-# HadronSubstrate — checked declarations and physical obligations
+# HadronSubstrate — overview
 
-The composite's execution is in [HadronAction](../HadronAction/OVERVIEW.md); masses are in
+This library holds what a composite is and the counts it reads before any price. The
+composite's execution is in [HadronAction](../HadronAction/OVERVIEW.md); masses are in
 [HadronConstants](../HadronConstants/OVERVIEW.md). Open work is in [TODO](TODO.md).
+
+A count is not a price. A register cardinality is not an occupation law.
 
 ## Composites
 
-| Module | Checked content | Additional physical obligation |
+| Module | Proved content | Still needed |
 |---|---|---|
-| `Composite` | catalogue lists, additive labels, colour-neutrality predicates | occupied state and colour/readout realization |
-| `Nucleon` | three colour-axis slots, absolute charge and baryon labels | carrier modes and common execution |
-| `Occupancy` | minimum-cardinality properties for supplied persistence; carrier-count lower bound under placement assumption | persistence dynamics and placement/occupation map |
-| `CausalCone` | one-cycle cone cardinality `Δ²` (`causalCone_eq_sq`) | which work occupies the cone; the count is not a price |
+| `Composite` | Catalogue lists, additive labels, colour neutrality | Occupied state and colour readout |
+| `Nucleon` | Three colour-axis slots, charge and baryon labels | Carrier modes and a common execution |
+| `Occupancy` | Minimum room of a persistent placement; a colour-neutral composite of coloured carriers has at least χ = 2 cells; tied placements | The persistence predicate and the placement map |
 
-## Counts and per-line constants
+## Counts
 
-| Module | Checked mathematics | What it does not derive |
+| Module | Proved content | Still needed |
 |---|---|---|
-| `Units` | line budget pi Delta; cell-budget decomposition into line plus upkeep; bounds; maximal permitted line phase; proposed strange step and reference coefficient | occupied saturation, a persisting minimal defect, a hadron Model or the strange half coefficient |
-| `AxialCount` | vector/axial spin-flavour matrix counts and invariant ratio | physical confined carrier, current, dressing or measured axial response |
-| `ChannelShares` | canonical 14-channel count; symmetric unit/half-turn shares; equality to the CKM scalar expression | physical channel occupation, total work and signed multiplicity in meson rests |
-| `SingletReference` | one-event reference-cell cost and equal 1/D allocation under explicit symmetry and total | physical row identity, negative-credit funding, reference execution |
-| `TollGovernor` | finite boundary-event weight, positive scalar, nonaliasing fraction, uniform cycle-credit arithmetic and restriction cardinality | a composite duration floor, feedback recurrence, per-slot persistence or decay rate |
-| `StrangeCarrier` | injective direction-register image/complement cardinalities; proposed chi+sigma*line coefficient | full-register occupied duty, phase/mass price, a one-line strange execution or its half-step allocation |
-| `SpinFlavor` | supplied finite spin-flavour states and matrix coefficients | joint spin service, independent pair records, a hadron generator or occupation law |
+| `CausalCone` | The one-cycle cone has Δ² = 1849 events | Which work occupies it |
+| `Units` | One line πΔ; cell budget α⁻¹ = line + upkeep (the node's other five pillar terms); the largest line phase per cycle; the reference share −1/D | That a record occupies the cell |
+| `StrangeCarrier` | Direction-register footprint σ and complement R_M − σ = 167; meson cell coefficient χ + σℓ (π: 2, K: 7) | The register's occupation |
+| `ChannelShares` | 14 type-preserving quark channels; unit and half-turn shares; the half-turn share equals the CKM s12 expression | The occupation and signed multiplicity in meson rests |
+| `SingletReference` | Equal 1/D reference share under a stated symmetry and total | Funding and execution (HadronAction TODO) |
+| `AxialCount`, `SpinFlavor` | Vector and axial spin-flavour counts and ratios; spin-flavour states and coefficients | The current and the joint spin record |
+| `TollGovernor` | Emission boundary of χ·167 = 334 addresses with weight tollTerm; self-aliasing fraction σ/R_M; uniform χ/Δ per-slot credit | A duration floor and a feedback recurrence |
 
-A formula containing six named substrate terms does not instantiate a composite's own six
-pillars. A finite register count does not identify service demand, nor does a period-uniform
-credit establish Governor feedback. Shared credits additionally require a physically admitted
-owner, baseline and funded saving; algebra alone cannot select their sign.
+## Pillar map (review 2026-12-18)
 
-`Units.strangeStep` remains the canonical proposed half-step. MagneticShare reads this definition
-rather than repeating its formula. The structural review does not change its coefficient or any
-mass value. The full `StrangeCarrier.mesonOccupancy` and half-step template views are retained
-as distinct proposed account views; their physical relation is open.
+The substrate gives each cell the node's six-term impedance α⁻¹ = πΔ + χ − 1/167 − χ/Δ + Toll
++ Margin (`Units.cell_is_minimal_defect`). The hadron rows spend these terms on composite work.
+
+| Pillar | Hadron booking now | Particle pricing (`RowTemplate`) | State |
+|---|---|---|---|
+| Capacity | Closed hold Δ² (the cone sets its shape); open holds count cells | Held provision; tau's carried area Δ² | Consistent |
+| Rule-1 credit | −1/D reference | −χ reference credit | Consistent |
+| Protocol | −πD covering on a closed hold | −πχ holonomy | Consistent |
+| Toll | n · tollTerm, the node's Toll term (about 1.2e-5) | legs · α/(1−α) per interface leg | Two currencies; may be different events (emission at the composite boundary versus reflection at an interface) |
+| Margin | marginTerm / j, a node term | margin P, the correction cost | Two currencies |
+| Governor | Uniform χ/Δ per-slot credit only | Carried suppression −χσΔ | No feedback instance |
+
+The nucleon Toll and Margin coefficients (n, j) were selected by data
+(`tools/e8p/.../CompositeMassPulls`: `protonWith`, `neutronWith`). They are not derived.

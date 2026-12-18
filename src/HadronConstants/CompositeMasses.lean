@@ -204,3 +204,15 @@ theorem protonRadius_value :
   constructor
   · rw [lt_div_iff₀ hpos]; unfold hbarc E8Substrate.SIUnits.hbarcMeVFm me E8Substrate.SIUnits.electronMassMeV; nlinarith
   · rw [div_lt_iff₀ hpos]; unfold hbarc E8Substrate.SIUnits.hbarcMeVFm me E8Substrate.SIUnits.electronMassMeV; nlinarith
+
+end HadronConstants.CompositeMasses
+
+namespace HadronConstants
+open E8Substrate.E8Values
+
+/-- Proposed strange-part step over the light part, `σ/2` cells (`(σ/2)α⁻¹`). A proposed mass
+account, not a substrate count; shared by `HadronTemplate`, `SpinFlip` and `MagneticShare`. Its
+coefficient and allocation are not derived (HadronConstants TODO). -/
+def strangeStep : ℝ := (sigma : ℝ) / 2 * E8Substrate.geometricIndex
+
+end HadronConstants

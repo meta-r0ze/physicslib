@@ -385,7 +385,7 @@ theorem closed_cover_returns {x : Composite} (h : Closes x) : (coverReturns x).c
 
 /-- **Proposed line-part cost.** The direction register has `sigma` addresses, but neither
 that cardinality nor the two valid cover returns fixes occupation or a price divided by two.
-`lineCost` retains the proposed half-step allocation; `Units.strangeStep` and the kaon
+`lineCost` retains the proposed half-step allocation; `HadronConstants.strangeStep` and the kaon
 identities preserve the old total ledger. Deriving this coefficient requires an actual
 service/currency and ownership law, not selection by a spectrum comparison. -/
 def lineCost (x : Composite) : ℝ :=

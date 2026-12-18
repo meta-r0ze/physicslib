@@ -7,8 +7,8 @@ import Mathlib.Tactic
 /-!
 # Per-line and per-part units
 
-The constants defined before any composite: one line, one cell's upkeep, the proposed strange
-step and the singlet reference share. Their formulas use substrate terms; interpreting them as
+The counts defined before any composite: one line, one cell's upkeep and the singlet reference
+share. The proposed strange step is a mass account and lives in HadronConstants (`strangeStep`). Their formulas use substrate terms; interpreting them as
 composite occupation requires a separate execution and allocation.
 -/
 
@@ -55,10 +55,6 @@ theorem cell_is_minimal_defect :
   refine ⟨by unfold upkeep; ring, ?_, E8Action.Execution.DefectPrice.line_capacity⟩
   unfold upkeep E8Substrate.geometricIndex E8Substrate.impedance
   ring
-
-/-- Proposed strange-part step over the light part, `σ/2` cells (`(σ/2)α⁻¹`). Shared with
-`SpinFlip` (`SpinFlip.kaon_eq`). Its coefficient and physical allocation are not derived here; its value is not an FC row. -/
-def strangeStep : ℝ := (sigma : ℝ) / 2 * E8Substrate.geometricIndex
 
 /-- `−1/D`: the singlet's reference share, one colour reference cell over `D` rows
 (`SingletReference.singlet_reference_share`). -/

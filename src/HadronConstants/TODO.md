@@ -22,7 +22,7 @@ If a rest cannot come from a common template, record that; do not fit per hadron
 - **Nucleons.** Proton −(D+1/D)α, σ Toll legs, −1/χ Margin; neutron (σ−χ) Toll legs, σ/2.
   Separate content and electric response by physical work.
 - **Mesons.** Pion −χσ and the chiral leak; kaon −σ, Dσ, Dπ, −1/√2, the half-turn shares and the
-  extra `strangeStep` (`HadronForm.lineCost`, `Units.strangeStep`).
+  extra `strangeStep` (`HadronForm.lineCost`, `HadronConstants.strangeStep`).
 - **Λ.** Reference, boundary and binding. Keep the public template until a Λ execution exists.
 
 ## 2. Spin
